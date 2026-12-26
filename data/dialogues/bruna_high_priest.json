@@ -21,12 +21,12 @@
     {
       "id": "greet",
       "text": {
-        "ko": "브루나가 흰 사제복을 입고 계단을 막고 서 있습니다. 허리의 종은 울리지 못하게 천으로 칭칭 감아 두었고, 손등은 호박빛으로 타고 있습니다. 「왔네요. 올라가지 마요. 해가 지면 다들 죽어요. 장례가 너무 많아. 삽 들 사람도 모자라요. 나 이제 그거 못 해요.」",
-        "en": "Bruna stands across the stairs in white robes. The bell at his waist is bound round and round with cloth so it can't ring, and the back of his hand burns amber. \"You came. Don't go up. If the sun sets, everyone dies. Too many funerals. Not enough hands to hold a shovel. I can't do that anymore.\""
+        "ko": "브루나가 흰 사제복을 입고 계단을 막고 서 있습니다. 허리의 종은 울리지 못하게 천으로 칭칭 감아 두었고, 손등은 호박빛으로 타고 있습니다. 「[tired]왔네요. 올라가지 마요. 해가 지면 다들 죽어요. 장례가 너무 많아. 삽 들 사람도 모자라요. 나 이제 그거 못 해요.[/tired]」",
+        "en": "Bruna stands across the stairs in white robes. The bell at his waist is bound round and round with cloth so it can't ring, and the back of his hand burns amber. \"[tired]You came. Don't go up. If the sun sets, everyone dies. Too many funerals. Not enough hands to hold a shovel. I can't do that anymore.[/tired]\""
       },
       "options": [
         {
-          "fail_reply": {"ko": "브루나의 입이 그 이름을 부르려다 맙니다. 「…양조장은요, 장례 끝나고 한잔하는 데예요. 끝이 없으면 그런 집도 필요 없어요. 그러니까 그 얘기는 하지 마요.」 그러고는 종을 감은 천을 한 번 더 조입니다. 「이런 염병, 왜 하필 당신들이에요. [tremble]미안해요. 진짜로.[/tremble]」", "en": "Bruna's mouth starts to shape the name, and stops. \"...A brewery's where you drink when the funeral's over. If nothing's ever over, nobody needs one. So don't talk to me about that.\" Then he pulls the cloth round the bell one turn tighter. \"Oh, for — shit. Why did it have to be you. [tremble]I'm sorry. Really.[/tremble]\""}, "text": {
+          "fail_reply": {"ko": "브루나의 입이 그 이름을 부르려다 맙니다. 「[sad]…양조장은요, 장례 끝나고 한잔하는 데예요. 끝이 없으면 그런 집도 필요 없어요. 그러니까 그 얘기는 하지 마요.[/sad]」 그러고는 종을 감은 천을 한 번 더 조입니다. 「[sad]이런 염병, 왜 하필 당신들이에요. [tremble]미안해요. 진짜로.[/tremble][/sad]」", "en": "Bruna's mouth starts to shape the name, and stops. \"[sad]...A brewery's where you drink when the funeral's over. If nothing's ever over, nobody needs one. So don't talk to me about that.[/sad]\" Then he pulls the cloth round the bell one turn tighter. \"[sad]Oh, for — shit. Why did it have to be you. [tremble]I'm sorry. Really.[/tremble][/sad]\""}, "text": {
             "ko": "양조장 이름이 뭐였죠?",
             "en": "What was the brewery going to be called?"
           },
@@ -42,7 +42,7 @@
           "fail": "fight"
         },
         {
-          "fail_reply": {"ko": "미오의 이름이 나오자 브루나의 손등이 더 환하게 타오릅니다. 「멈추면 어때요. 살아 있잖아요. 난 그 애 관은 못 짜요. [shake]그것만은 못 한다고요.[/shake]」 브루나는 종을 감은 천을 한 번 더 조입니다. 「이런 염병, 왜 하필 당신들이에요. 미안해요. 진짜로.」", "en": "At Mio's name, the back of Bruna's hand burns brighter. \"So he stops. So what? He's alive. I can't build that kid's coffin. [shake]Not that one, I can't.[/shake]\" He pulls the cloth round the bell one turn tighter. \"Oh, for — shit. Why did it have to be you. I'm sorry. Really.\""}, "text": {
+          "fail_reply": {"ko": "미오의 이름이 나오자 브루나의 손등이 더 환하게 타오릅니다. 「[sad]멈추면 어때요. 살아 있잖아요. 난 그 애 관은 못 짜요. [shake]그것만은 못 한다고요.[/shake][/sad]」 브루나는 종을 감은 천을 한 번 더 조입니다. 「[sad]이런 염병, 왜 하필 당신들이에요. 미안해요. 진짜로.[/sad]」", "en": "At Mio's name, the back of Bruna's hand burns brighter. \"[sad]So he stops. So what? He's alive. I can't build that kid's coffin. [shake]Not that one, I can't.[/shake][/sad]\" He pulls the cloth round the bell one turn tighter. \"[sad]Oh, for — shit. Why did it have to be you. I'm sorry. Really.[/sad]\""}, "text": {
             "ko": "그 목소리, 미오를 살리려고 불렀잖아요. 지금 그 손은 미오를 영영 멈추려는 손이에요.",
             "en": "You called that voice to save Mio. The hand you've got now would stop Mio forever."
           },
@@ -66,8 +66,8 @@
     {
       "id": "brewery",
       "text": {
-        "ko": "브루나의 손에서 종이 미끄러집니다. 감아 둔 천이 풀리면서, 종은 바닥에 떨어져 [gold]맑게 웁니다.[/gold] 「…하루 끝. 하루가 안 끝나면 [tremble]미오는 언제 커서 한잔해.[/tremble]」 브루나는 다리가 풀린 듯 계단에 주저앉습니다. 「올라가요. 난 여기서… 장례 노래 연습이나 할게요.」",
-        "en": "The bell slips from Bruna's hand. The cloth unwinds as it falls, and it hits the floor and [gold]rings out clear.[/gold] \"...Day's End. If the day never ends, [tremble]when does Mio grow up and have a drink there?[/tremble]\" Bruna sits down on the stairs as if his legs had given way. \"Go on up. I'll stay here and... practise the funeral song.\""
+        "ko": "브루나의 손에서 종이 미끄러집니다. 감아 둔 천이 풀리면서, 종은 바닥에 떨어져 [gold]맑게 웁니다.[/gold] 「[sad]…하루 끝. 하루가 안 끝나면 [tremble]미오는 언제 커서 한잔해.[/tremble][/sad]」 브루나는 다리가 풀린 듯 계단에 주저앉습니다. 「[tired]올라가요. 난 여기서… 장례 노래 연습이나 할게요.[/tired]」",
+        "en": "The bell slips from Bruna's hand. The cloth unwinds as it falls, and it hits the floor and [gold]rings out clear.[/gold] \"[sad]...Day's End. If the day never ends, [tremble]when does Mio grow up and have a drink there?[/tremble][/sad]\" Bruna sits down on the stairs as if his legs had given way. \"[tired]Go on up. I'll stay here and... practise the funeral song.[/tired]\""
       },
       "effects": [
         {
@@ -83,8 +83,8 @@
     {
       "id": "fight",
       "text": {
-        "ko": "브루나는 종을 감은 천을 한 번 더 단단히 조입니다. 비켜 줄 생각은 없는 모양입니다. 「이런 염병, 왜 하필 당신들이에요. [tremble]미안해요. 진짜로.[/tremble]」",
-        "en": "Bruna pulls the cloth round the bell one turn tighter. He isn't going to let you by, it seems. \"Oh, for — shit. Why did it have to be you. [tremble]I'm sorry. Really.[/tremble]\""
+        "ko": "브루나는 종을 감은 천을 한 번 더 단단히 조입니다. 비켜 줄 생각은 없는 모양입니다. 「[sad]이런 염병, 왜 하필 당신들이에요. [tremble]미안해요. 진짜로.[/tremble][/sad]」",
+        "en": "Bruna pulls the cloth round the bell one turn tighter. He isn't going to let you by, it seems. \"[sad]Oh, for — shit. Why did it have to be you. [tremble]I'm sorry. Really.[/tremble][/sad]\""
       },
       "effects": [
         {

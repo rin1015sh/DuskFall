@@ -111,8 +111,8 @@
       ]
     },
     {"id": "ashcloak", "text": {"ko": "마로크가 해시계탑과 당신을 번갈아 재어 보더니 손짓을 합니다. 그러자 재 망토들이 당신 곁으로 와서 섭니다. 마로크 엘스: 「문은 점등인이 지키네. 등불은 우리가 붙잡지. 자네들은 올라가게.」", "en": "Marok measures the Gnomon with his eyes, then you, and gives a sign. The Ashcloaks come and fall in beside you. Marok Els: \"The Lamplighter has the door. We'll hold his lamp. You go up.\""}, "effects": [{"type": "set_flag", "flag": "act3_with_ashcloak"}], "end": true, "pose": "nod"},
-    {"id": "ashcloak_cut", "text": {"ko": "마로크가 손짓을 하자 재 망토들이 당신 곁으로 와서 섭니다. 마로크 엘스: 「문은 점등인이 지키네. 등불은 우리가 붙잡지. 자네들은 올라가게.」 그는 돌아서려다가 멈춰 섭니다. 마로크 엘스: 「[slow]…카스 일은, 고맙네.[/slow] 말을 못 했더군.」", "en": "Marok gives a sign, and the Ashcloaks come and fall in beside you. Marok Els: \"The Lamplighter has the door. We'll hold his lamp. You go up.\" He starts to turn away, and then he stops. Marok Els: \"[slow]...About Kas. Thank you.[/slow] I find I never said it.\""}, "effects": [{"type": "set_flag", "flag": "act3_with_ashcloak"}], "end": true, "pose": "nod"},
-    {"id": "house", "text": {"ko": "세레이는 잠시 망설이다가 고개를 숙입니다. 세레이 담: 「왕의 손님이신데 문 앞에 세워 둘 수는 없겠지요? 수사님들, 문으로 가 주세요.」 그러고는 당신 곁을 지나며 목소리를 낮춥니다. 세레이 담: 「[whisper]그분이 정말 돌려주실까요? …아니요, 대답하지 마세요.[/whisper]」", "en": "Serei hesitates for a moment, and then she bows. Serei Dahm: \"We can't very well leave the King's guests standing at the door, can we? Brothers, to the gate, please.\" As she passes you, she lowers her voice. Serei Dahm: \"[whisper]Will he truly give them back? ...No. Don't answer.[/whisper]\""}, "effects": [{"type": "set_flag", "flag": "act3_with_house"}], "end": true, "pose": "bow"},
+    {"id": "ashcloak_cut", "text": {"ko": "마로크가 손짓을 하자 재 망토들이 당신 곁으로 와서 섭니다. 마로크 엘스: 「문은 점등인이 지키네. 등불은 우리가 붙잡지. 자네들은 올라가게.」 그는 돌아서려다가 멈춰 섭니다. 마로크 엘스: 「[sad][slow]…카스 일은, 고맙네.[/slow] 말을 못 했더군.[/sad]」", "en": "Marok gives a sign, and the Ashcloaks come and fall in beside you. Marok Els: \"The Lamplighter has the door. We'll hold his lamp. You go up.\" He starts to turn away, and then he stops. Marok Els: \"[sad][slow]...About Kas. Thank you.[/slow] I find I never said it.[/sad]\""}, "effects": [{"type": "set_flag", "flag": "act3_with_ashcloak"}], "end": true, "pose": "nod"},
+    {"id": "house", "text": {"ko": "세레이는 잠시 망설이다가 고개를 숙입니다. 세레이 담: 「왕의 손님이신데 문 앞에 세워 둘 수는 없겠지요? 수사님들, 문으로 가 주세요.」 그러고는 당신 곁을 지나며 목소리를 낮춥니다. 세레이 담: 「[sad][whisper]그분이 정말 돌려주실까요? …아니요, 대답하지 마세요.[/whisper][/sad]」", "en": "Serei hesitates for a moment, and then she bows. Serei Dahm: \"We can't very well leave the King's guests standing at the door, can we? Brothers, to the gate, please.\" As she passes you, she lowers her voice. Serei Dahm: \"[sad][whisper]Will he truly give them back? ...No. Don't answer.[/whisper][/sad]\""}, "effects": [{"type": "set_flag", "flag": "act3_with_house"}], "end": true, "pose": "bow"},
     {
       "id": "house_seized",
       "text": {
@@ -130,8 +130,8 @@
     {
       "id": "osrel",
       "text": {
-        "ko": "이세른이 마법사들 사이로 걸어 들어가 한 사람의 소매를 붙듭니다. 오스렐의 입이 멎고, 나머지 마법사들도 하나둘 주문을 그칩니다. 오스렐: 「…계산이 틀렸어, 이세른. 답이 늘 같아.」 이세른: 「알아. 같은 식을 같은 순서로 풀었으니까. 이번엔 같이 고치자.」 말을 마치고도 이세른은 붙든 소매를 놓지 않습니다.",
-        "en": "Isern walks in among the mages and takes one of them by the sleeve. Osrel's lips stop moving, and one by one the other mages fall silent too. Osrel: \"...The calculation's wrong, Isern. The answer's always the same.\" Isern: \"I know. Same equation, same order. This time we'll fix it together.\" Even when she's done speaking, Isern doesn't let go of the sleeve."
+        "ko": "이세른이 마법사들 사이로 걸어 들어가 한 사람의 소매를 붙듭니다. 오스렐의 입이 멎고, 나머지 마법사들도 하나둘 주문을 그칩니다. 오스렐: 「[tired]…계산이 틀렸어, 이세른. 답이 늘 같아.[/tired]」 이세른: 「알아. 같은 식을 같은 순서로 풀었으니까. 이번엔 같이 고치자.」 말을 마치고도 이세른은 붙든 소매를 놓지 않습니다.",
+        "en": "Isern walks in among the mages and takes one of them by the sleeve. Osrel's lips stop moving, and one by one the other mages fall silent too. Osrel: \"[tired]...The calculation's wrong, Isern. The answer's always the same.[/tired]\" Isern: \"I know. Same equation, same order. This time we'll fix it together.\" Even when she's done speaking, Isern doesn't let go of the sleeve."
       },
       "effects": [
         {
@@ -148,8 +148,8 @@
     {
       "id": "ashcloak_heir",
       "text": {
-        "ko": "기사들이 서로 눈치를 보다가, 가장 나이 든 기사가 앞으로 나옵니다. 재망토 고참 기사: 「단장님은 당신들 손에 쓰러졌지. [shake]여기 그걸 잊은 놈은 없어.[/shake] 그래도 단장님이 맺은 약속이다. 등불은 우리가 붙잡겠다. 고맙다는 말은 하지 마라.」 그는 말하는 내내 당신과 눈을 맞추지 않습니다.",
-        "en": "The knights glance at one another, until the oldest of them steps forward. Ashcloak Veteran: \"The Commander fell by your hand. [shake]There's not a bastard here who's forgotten.[/shake] Still, it was his promise. We'll hold the lamp. Don't thank us.\" The whole time he's speaking, he never once meets your eyes."
+        "ko": "기사들이 서로 눈치를 보다가, 가장 나이 든 기사가 앞으로 나옵니다. 재망토 고참 기사: 「[stern]단장님은 당신들 손에 쓰러졌지. [shake]여기 그걸 잊은 놈은 없어.[/shake] 그래도 단장님이 맺은 약속이다. 등불은 우리가 붙잡겠다. 고맙다는 말은 하지 마라.[/stern]」 그는 말하는 내내 당신과 눈을 맞추지 않습니다.",
+        "en": "The knights glance at one another, until the oldest of them steps forward. Ashcloak Veteran: \"[stern]The Commander fell by your hand. [shake]There's not a bastard here who's forgotten.[/shake] Still, it was his promise. We'll hold the lamp. Don't thank us.[/stern]\" The whole time he's speaking, he never once meets your eyes."
       },
       "effects": [
         {
@@ -162,8 +162,8 @@
     {
       "id": "house_heir",
       "text": {
-        "ko": "오렐은 원장의 열쇠를 꺼내다가 두 번이나 떨어뜨립니다. 오렐 수사: 「저녁의 집은 누구도 서두르게 하지 않습니다. 저녁의 집은… [tremble]죄송해요.[/tremble] 원장님은 돌려주실 거라고 믿으셨는데, 저는 뭘 믿어야 할지 모르겠어요. 그래도 문은 열 수 있습니다. 수사님들, 문으로.」",
-        "en": "Orel takes out the Abbess's key, and he drops it twice in doing so. Brother Orel: \"The House of Evening hurries no one. The House of Evening... [tremble]I'm sorry.[/tremble] The Abbess believed he'd give them back. I don't know what to believe. But I can open a door. Brothers, to the gate.\""
+        "ko": "오렐은 원장의 열쇠를 꺼내다가 두 번이나 떨어뜨립니다. 오렐 수사: 「[sad]저녁의 집은 누구도 서두르게 하지 않습니다. 저녁의 집은… [tremble]죄송해요.[/tremble] 원장님은 돌려주실 거라고 믿으셨는데, 저는 뭘 믿어야 할지 모르겠어요. 그래도 문은 열 수 있습니다. 수사님들, 문으로.[/sad]」",
+        "en": "Orel takes out the Abbess's key, and he drops it twice in doing so. Brother Orel: \"[sad]The House of Evening hurries no one. The House of Evening... [tremble]I'm sorry.[/tremble] The Abbess believed he'd give them back. I don't know what to believe. But I can open a door. Brothers, to the gate.[/sad]\""
       },
       "effects": [
         {
@@ -200,7 +200,7 @@
           "fail": "blocked"
         },
         {
-          "fail_reply": {"ko": "발코니 난간까지 손이 닿았는데, 디딘 돌이 빠지면서 당신은 광장으로 도로 미끄러져 떨어집니다. 일어서 보니 칼끝이 벌써 당신을 에워싸고 있습니다. 누군가: 「거긴 왕이 서던 자리다. 탑에는 손 못 댄다. 돌아가든가, [red]여기서 뒈지든가.[/red]」", "en": "You get a hand on the balcony rail, but the stone under your foot gives way and you slide back down into the square. By the time you're up, there are blades all around you. Someone: \"That's where the King used to stand. Nobody touches the tower. Turn around, or [red]drop dead right here.[/red]\""}, "text": {
+          "fail_reply": {"ko": "발코니 난간까지 손이 닿았는데, 디딘 돌이 빠지면서 당신은 광장으로 도로 미끄러져 떨어집니다. 일어서 보니 칼끝이 벌써 당신을 에워싸고 있습니다. 누군가: 「[stern]거긴 왕이 서던 자리다. 탑에는 손 못 댄다. 돌아가든가, [red]여기서 뒈지든가.[/red][/stern]」", "en": "You get a hand on the balcony rail, but the stone under your foot gives way and you slide back down into the square. By the time you're up, there are blades all around you. Someone: \"[stern]That's where the King used to stand. Nobody touches the tower. Turn around, or [red]drop dead right here.[/red][/stern]\""}, "text": {
             "ko": "(이름의 발코니로 기어올라 지붕 쪽으로 넘어간다)",
             "en": "(Climb the Balcony of Names and cross by the roofs)"
           },
@@ -252,8 +252,8 @@
     {
       "id": "blocked",
       "text": {
-        "ko": "길을 막은 이들의 칼끝이 모두 당신 쪽으로 모입니다. 누군가: 「탑에는 손 못 댄다. 돌아가든가, [red]여기서 뒈지든가.[/red]」",
-        "en": "The people blocking your way all swing their blades round to you. Someone: \"Nobody touches the tower. Turn around, or [red]drop dead right here.[/red]\""
+        "ko": "길을 막은 이들의 칼끝이 모두 당신 쪽으로 모입니다. 누군가: 「[stern]탑에는 손 못 댄다. 돌아가든가, [red]여기서 뒈지든가.[/red][/stern]」",
+        "en": "The people blocking your way all swing their blades round to you. Someone: \"[stern]Nobody touches the tower. Turn around, or [red]drop dead right here.[/red][/stern]\""
       },
       "effects": [
         {

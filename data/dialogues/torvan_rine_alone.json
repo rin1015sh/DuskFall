@@ -46,8 +46,8 @@
     {
       "id": "no",
       "text": {
-        "ko": "「난 한 번 문을 닫았다. 두 번은 안 한다고 했지. [b]너희는 했고.[/b]」 토르방은 그 말만 하고 다시 아이를 봅니다. 「가라.」",
-        "en": "\"I shut a gate once. I said I wouldn't do it twice. [b]You did.[/b]\" That's all he has to say, and he turns back to the child. \"Go.\""
+        "ko": "「난 한 번 문을 닫았다. 두 번은 안 한다고 했지. [b]너희는 했고.[/b]」 토르방은 그 말만 하고 다시 아이를 봅니다. 「[stern]가라.[/stern]」",
+        "en": "\"I shut a gate once. I said I wouldn't do it twice. [b]You did.[/b]\" That's all he has to say, and he turns back to the child. \"[stern]Go.[/stern]\""
       },
       "options": [
         {
@@ -84,8 +84,8 @@
     {
       "id": "woken",
       "text": {
-        "ko": "리네가 숨을 몰아쉬더니 앞에 있는 낯선 남자를 올려다봅니다. 리네: 「…아저씨 누구야?」 토르방은 대답하지 않고 다리가 셋인 나무 말을 내밉니다. 아이가 그것을 받아 들자, 그제야 당신 쪽을 봅니다. 「…고맙다는 말은 안 하겠다. [b]너희한텐.[/b]」",
-        "en": "Rine gasps for breath, then looks up at the stranger in front of her. Rine: \"...Who are you, mister?\" Torvan doesn't answer. He holds out a wooden horse with three legs, and only when the child has taken it does he look your way. \"...I won't thank you. [b]Not you.[/b]\""
+        "ko": "리네가 숨을 몰아쉬더니 앞에 있는 낯선 남자를 올려다봅니다. 리네: 「[wary]…아저씨 누구야?[/wary]」 토르방은 대답하지 않고 다리가 셋인 나무 말을 내밉니다. 아이가 그것을 받아 들자, 그제야 당신 쪽을 봅니다. 「…고맙다는 말은 안 하겠다. [b]너희한텐.[/b]」",
+        "en": "Rine gasps for breath, then looks up at the stranger in front of her. Rine: \"[wary]...Who are you, mister?[/wary]\" Torvan doesn't answer. He holds out a wooden horse with three legs, and only when the child has taken it does he look your way. \"...I won't thank you. [b]Not you.[/b]\""
       },
       "effects": [
         {

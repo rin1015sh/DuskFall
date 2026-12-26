@@ -34,8 +34,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "사이라가 편지 한 통을 쥐고 있습니다. 재망토 인장이 찍혀 있고, 얼마나 꽉 쥐었는지 귀퉁이가 벌써 구겨졌습니다. 「전령이 왔었어. 마지막 명령이래.」",
-        "en": "Sayra is holding a letter with the Ashcloak seal on it. She's been gripping it so hard that one corner is already crushed. \"A runner came. Last order, he says.\""
+        "ko": "사이라가 편지 한 통을 쥐고 있습니다. 재망토 인장이 찍혀 있고, 얼마나 꽉 쥐었는지 귀퉁이가 벌써 구겨졌습니다. 「[stern]전령이 왔었어. 마지막 명령이래.[/stern]」",
+        "en": "Sayra is holding a letter with the Ashcloak seal on it. She's been gripping it so hard that one corner is already crushed. \"[stern]A runner came. Last order, he says.[/stern]\""
       },
       "options": [
         {
@@ -73,8 +73,8 @@
     {
       "id": "spread",
       "text": {
-        "ko": "사이라가 당신의 손등을 보고, 자기 활을 보고, 다시 손등을 봅니다. 「…그래서 보내셨구나.」",
-        "en": "Sayra looks at your hand, then at her own bow, then at your hand again. \"...So that's why he sent it.\""
+        "ko": "사이라가 당신의 손등을 보고, 자기 활을 보고, 다시 손등을 봅니다. 「[sad]…그래서 보내셨구나.[/sad]」",
+        "en": "Sayra looks at your hand, then at her own bow, then at your hand again. \"[sad]...So that's why he sent it.[/sad]\""
       },
       "options": [
         {
@@ -125,8 +125,8 @@
     {
       "id": "letter_left",
       "text": {
-        "ko": "「쓰러지기 전에 써 두신 거래. '사이라. 꼭대기에서 누군가 해에 손을 뻗으면 — 그게 누구든 — [red]쏘아라.[/red] 해를 잡는 손이 없어야 해가 진다. 너만 할 수 있다. 미안하다. — 마로크'」 여기까지 읽고 사이라의 목소리가 갈라집니다. 「[tremble]시발.[/tremble] …단장님 죽인 사람 옆에서 이걸 읽고 있네, 내가.」",
-        "en": "\"He wrote it before he fell. 'Sayra. At the top, if anyone reaches for the sun — whoever it is — [red]shoot.[/red] The sun sets only if no hand catches it. Only you can do it. I'm sorry. — Marok'\" She gets that far, and her voice cracks. \"[tremble]Fuck.[/tremble] ...And I'm reading it next to the one who killed him.\""
+        "ko": "「쓰러지기 전에 써 두신 거래. '사이라. 꼭대기에서 누군가 해에 손을 뻗으면 — 그게 누구든 — [red]쏘아라.[/red] 해를 잡는 손이 없어야 해가 진다. 너만 할 수 있다. 미안하다. — 마로크'」 여기까지 읽고 사이라의 목소리가 갈라집니다. 「[sad][tremble]시발.[/tremble] …단장님 죽인 사람 옆에서 이걸 읽고 있네, 내가.[/sad]」",
+        "en": "\"He wrote it before he fell. 'Sayra. At the top, if anyone reaches for the sun — whoever it is — [red]shoot.[/red] The sun sets only if no hand catches it. Only you can do it. I'm sorry. — Marok'\" She gets that far, and her voice cracks. \"[sad][tremble]Fuck.[/tremble] ...And I'm reading it next to the one who killed him.[/sad]\""
       },
       "options": [
         {
@@ -148,8 +148,8 @@
     {
       "id": "oath",
       "text": {
-        "ko": "「…그래. 누군가는 그 활을 들어야 하니까. 나라서 다행이야. 네가 안 뻗으면 쏠 일도 없어.」 사이라가 당신의 손을 봅니다. 「그러니까… [slow]뻗지 마.[/slow]」",
-        "en": "\"...All right. Someone has to hold that bow. Glad it's me. If you don't reach, I don't shoot.\" Sayra looks at your hand. \"So... [slow]don't reach.[/slow]\""
+        "ko": "「…그래. 누군가는 그 활을 들어야 하니까. 나라서 다행이야. 네가 안 뻗으면 쏠 일도 없어.」 사이라가 당신의 손을 봅니다. 「[sad]그러니까… [slow]뻗지 마.[/slow][/sad]」",
+        "en": "\"...All right. Someone has to hold that bow. Glad it's me. If you don't reach, I don't shoot.\" Sayra looks at your hand. \"[sad]So... [slow]don't reach.[/slow][/sad]\""
       },
       "effects": [
         {

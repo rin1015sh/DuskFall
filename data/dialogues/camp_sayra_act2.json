@@ -94,8 +94,8 @@
     {
       "id": "forgiven",
       "text": {
-        "ko": "「아침에 깃을 같이 손질했어. 말은 한마디도 안 하고. 근데 그게… 좋더라.」 사이라가 깃 하나를 들어 빛에 비춰 봅니다. 이번 것은 버리지 않습니다.",
-        "en": "\"We did fletchings together this morning. Not one word. And it was... nice.\" Sayra holds a feather up to the light. She doesn't throw this one away."
+        "ko": "「[smile]아침에 깃을 같이 손질했어. 말은 한마디도 안 하고. 근데 그게… 좋더라.[/smile]」 사이라가 깃 하나를 들어 빛에 비춰 봅니다. 이번 것은 버리지 않습니다.",
+        "en": "\"[smile]We did fletchings together this morning. Not one word. And it was... nice.[/smile]\" Sayra holds a feather up to the light. She doesn't throw this one away."
       },
       "options": [
         {
@@ -110,8 +110,8 @@
     {
       "id": "cold",
       "text": {
-        "ko": "「응. 괜찮아. 나라도 그래. 15년 동안 미워할 사람이 필요했던 건… 나도니까.」",
-        "en": "\"Yeah. It's fine. I'd be the same. Needing someone to hate, fifteen years... that was me too.\""
+        "ko": "「[sad]응. 괜찮아. 나라도 그래. 15년 동안 미워할 사람이 필요했던 건… 나도니까.[/sad]」",
+        "en": "\"[sad]Yeah. It's fine. I'd be the same. Needing someone to hate, fifteen years... that was me too.[/sad]\""
       },
       "options": [
         {
@@ -126,8 +126,8 @@
     {
       "id": "kept",
       "text": {
-        "ko": "「언젠가는. …열다섯 해째 그 소리네. 젠장.」",
-        "en": "\"Someday. ...Fifteen years I've been saying that. Damn it.\""
+        "ko": "「[tired]언젠가는. …열다섯 해째 그 소리네. 젠장.[/tired]」",
+        "en": "\"[tired]Someday. ...Fifteen years I've been saying that. Damn it.[/tired]\""
       },
       "options": [
         {
@@ -158,8 +158,8 @@
     {
       "id": "accepted",
       "text": {
-        "ko": "「'번지지 않는 한.' 단장님은 꼭 조건을 달아. 근데 조건이 있으면… 지킬 수 있잖아. 고맙더라, 그게.」",
-        "en": "\"'As long as it doesn't spread.' He always puts a condition on it. But a condition, you can... you can keep that. I was glad of it.\""
+        "ko": "「[smile]'번지지 않는 한.' 단장님은 꼭 조건을 달아. 근데 조건이 있으면… 지킬 수 있잖아. 고맙더라, 그게.[/smile]」",
+        "en": "\"[smile]'As long as it doesn't spread.' He always puts a condition on it. But a condition, you can... you can keep that. I was glad of it.[/smile]\""
       },
       "options": [
         {

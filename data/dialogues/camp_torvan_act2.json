@@ -98,8 +98,8 @@
     {
       "id": "woken",
       "text": {
-        "ko": "「'아저씨.'」 그 말을 하면서 토르방의 칼이 멈춥니다. 「…괜찮다. 아저씨면 됐다. 살아만 있으면.」",
-        "en": "\"'Mister.'\" As he says it, Torvan's knife comes to a stop. \"...It's fine. Mister is fine. As long as she's alive.\""
+        "ko": "「'아저씨.'」 그 말을 하면서 토르방의 칼이 멈춥니다. 「[sad]…괜찮다. 아저씨면 됐다. 살아만 있으면.[/sad]」",
+        "en": "\"'Mister.'\" As he says it, Torvan's knife comes to a stop. \"[sad]...It's fine. Mister is fine. As long as she's alive.[/sad]\""
       },
       "options": [
         {
@@ -120,8 +120,8 @@
     {
       "id": "woken2",
       "text": {
-        "ko": "「…[b]안[/b] 괜찮다.」 토르방은 무릎에 쌓인 나무 부스러기를 털어 냅니다. 「그래도 신발은 사 줘야 한다. 발이 시리더라. 아저씨가 사 줘도 신발은 신발이지.」",
-        "en": "\"...It's [b]not[/b] fine.\" Torvan brushes the shavings off his knee. \"Still have to buy her shoes. Her feet are cold. Shoes are shoes, even from a mister.\""
+        "ko": "「[sad]…[b]안[/b] 괜찮다.[/sad]」 토르방은 무릎에 쌓인 나무 부스러기를 털어 냅니다. 「그래도 신발은 사 줘야 한다. 발이 시리더라. 아저씨가 사 줘도 신발은 신발이지.」",
+        "en": "\"[sad]...It's [b]not[/b] fine.[/sad]\" Torvan brushes the shavings off his knee. \"Still have to buy her shoes. Her feet are cold. Shoes are shoes, even from a mister.\""
       },
       "effects": [
         {
@@ -190,8 +190,8 @@
     {
       "id": "leave_seized",
       "text": {
-        "ko": "「이 집은 사람을 닳게 한다. 그걸 너희가 차지했다. 애를 여기 못 둔다.」 토르방이 리네의 손을 잡습니다. 당신이 붙잡을 틈은 없어 보입니다. 「피난처로 간다. 잘 있어라.」",
-        "en": "\"That house wears people away. And you lot took it over. I can't keep her near that.\" Torvan takes Rine by the hand. He doesn't look like a man waiting to be talked round. \"We're going to the refuge. Take care.\""
+        "ko": "「[stern]이 집은 사람을 닳게 한다. 그걸 너희가 차지했다. 애를 여기 못 둔다.[/stern]」 토르방이 리네의 손을 잡습니다. 당신이 붙잡을 틈은 없어 보입니다. 「[stern]피난처로 간다. 잘 있어라.[/stern]」",
+        "en": "\"[stern]That house wears people away. And you lot took it over. I can't keep her near that.[/stern]\" Torvan takes Rine by the hand. He doesn't look like a man waiting to be talked round. \"[stern]We're going to the refuge. Take care.[/stern]\""
       },
       "effects": [
         {
@@ -208,8 +208,8 @@
     {
       "id": "bitter",
       "text": {
-        "ko": "「딸 때문에 있다. 그 얘긴 끝났다.」 토르방은 당신과 말하면서도 칼을 쉬지 않습니다.",
-        "en": "\"I'm here for my daughter. That's been said.\" Torvan's knife doesn't pause for you."
+        "ko": "「[stern]딸 때문에 있다. 그 얘긴 끝났다.[/stern]」 토르방은 당신과 말하면서도 칼을 쉬지 않습니다.",
+        "en": "\"[stern]I'm here for my daughter. That's been said.[/stern]\" Torvan's knife doesn't pause for you."
       },
       "options": [
         {
@@ -224,8 +224,8 @@
     {
       "id": "daily",
       "text": {
-        "ko": "「애들 입맛은 모르겠다. 그 짠 걸.」 토르방이 리네가 비운 그릇을 제 그릇 밑에 포개 놓습니다. 툴툴대기는 해도 싫지 않은 눈치입니다. 「…맛있다더라.」",
-        "en": "\"I don't understand children. That salty stuff.\" Torvan stacks Rine's empty bowl under his own. He's grumbling, but he doesn't seem to mind. \"...She says it's good.\""
+        "ko": "「애들 입맛은 모르겠다. 그 짠 걸.」 토르방이 리네가 비운 그릇을 제 그릇 밑에 포개 놓습니다. 툴툴대기는 해도 싫지 않은 눈치입니다. 「[smile]…맛있다더라.[/smile]」",
+        "en": "\"I don't understand children. That salty stuff.\" Torvan stacks Rine's empty bowl under his own. He's grumbling, but he doesn't seem to mind. \"[smile]...She says it's good.[/smile]\""
       },
       "options": [
         {

@@ -35,12 +35,12 @@
   "priority": 40
  },
  "nodes": [
-  {"id": "greet", "text": {"ko": "오르소가 줄을 퉁기는데 셋째 줄이 오늘따라 더 낮게 울립니다. 오르소: 「어이, 흰 천 손님. 우리 엄마는 열다섯 해째 길 한복판에 서 계셔. 너희 집에선 그걸 '쉰다'고 부르더라? [shake]그럼 두고 온 놈은 뭐라고 불러 주나?[/shake]」 이렌은 바로 대답하지 못하고 숨부터 고릅니다. 이렌: 「…저희는 떠나는 분만 적었어요. 남은 분을 적는 칸은, 없었어요.」", "en": "Orso is plucking at his lute, and the third string sounds even flatter than usual tonight. Orso: \"Hey, you, customer in the white cloth. My mum's been standing in the middle of a street for fifteen years. Your House calls that 'rest,' does it? [shake]So what do you call the bastard who left her there?[/shake]\" Iren can't answer at once. He has to find his breath first. Iren: \"...We only wrote down the ones who came. For the ones who stayed, there wasn't a column.\""}, "options": [{"text": {"ko": "오르소 말이 맞아요. 남은 사람도 사람이에요.", "en": "Orso's right. The ones left behind are people, too."}, "goto": "with_leaver"}, {"text": {"ko": "이렌은 몰랐어요. 이렌도 남겨진 사람이고요.", "en": "Iren didn't know. Iren was left behind as well."}, "goto": "with_other"}, {"fail_reply": {"ko": "이렌이 얼른 종이를 꺼내는데, 오르소가 손바닥으로 그 종이를 덮어 버립니다. 오르소: 「칸? 우리 엄마를 너희 장부에 올리라고? 됐어, 거기 올라간 사람치고 돌아온 사람이 없더라.」 오르소는 류트를 자루에 넣고 요란하게 끈을 묶습니다. 이렌은 숨을 멈춘 채 그 끈만 보고 있습니다.", "en": "Iren is quick to bring out some paper, but Orso puts his palm flat on top of it. Orso: \"A column? You want my mum in your ledger? No thanks. I've not noticed anyone in there coming back.\" He puts the lute in its sack and makes a lot of noise tying the string. Iren watches the knot and doesn't breathe."}, "text": {"ko": "그럼 칸을 만들어요. 남은 사람, 오르소부터.", "en": "Then make a column. The ones left behind, starting with Orso."}, "check": {"ability": "cha", "skill": "persuasion", "dc": 13}, "success": "calmed", "fail": "ignored"}, {"text": {"ko": "(끼어들지 않는다)", "en": "(Stay out of it)"}, "goto": "ignored"}]},
+  {"id": "greet", "text": {"ko": "오르소가 줄을 퉁기는데 셋째 줄이 오늘따라 더 낮게 울립니다. 오르소: 「어이, 흰 천 손님. 우리 엄마는 열다섯 해째 길 한복판에 서 계셔. 너희 집에선 그걸 '쉰다'고 부르더라? [shake]그럼 두고 온 놈은 뭐라고 불러 주나?[/shake]」 이렌은 바로 대답하지 못하고 숨부터 고릅니다. 이렌: 「[sad]…저희는 떠나는 분만 적었어요. 남은 분을 적는 칸은, 없었어요.[/sad]」", "en": "Orso is plucking at his lute, and the third string sounds even flatter than usual tonight. Orso: \"Hey, you, customer in the white cloth. My mum's been standing in the middle of a street for fifteen years. Your House calls that 'rest,' does it? [shake]So what do you call the bastard who left her there?[/shake]\" Iren can't answer at once. He has to find his breath first. Iren: \"[sad]...We only wrote down the ones who came. For the ones who stayed, there wasn't a column.[/sad]\""}, "options": [{"text": {"ko": "오르소 말이 맞아요. 남은 사람도 사람이에요.", "en": "Orso's right. The ones left behind are people, too."}, "goto": "with_leaver"}, {"text": {"ko": "이렌은 몰랐어요. 이렌도 남겨진 사람이고요.", "en": "Iren didn't know. Iren was left behind as well."}, "goto": "with_other"}, {"fail_reply": {"ko": "이렌이 얼른 종이를 꺼내는데, 오르소가 손바닥으로 그 종이를 덮어 버립니다. 오르소: 「[angry]칸? 우리 엄마를 너희 장부에 올리라고? 됐어, 거기 올라간 사람치고 돌아온 사람이 없더라.[/angry]」 오르소는 류트를 자루에 넣고 요란하게 끈을 묶습니다. 이렌은 숨을 멈춘 채 그 끈만 보고 있습니다.", "en": "Iren is quick to bring out some paper, but Orso puts his palm flat on top of it. Orso: \"[angry]A column? You want my mum in your ledger? No thanks. I've not noticed anyone in there coming back.[/angry]\" He puts the lute in its sack and makes a lot of noise tying the string. Iren watches the knot and doesn't breathe."}, "text": {"ko": "그럼 칸을 만들어요. 남은 사람, 오르소부터.", "en": "Then make a column. The ones left behind, starting with Orso."}, "check": {"ability": "cha", "skill": "persuasion", "dc": 13}, "success": "calmed", "fail": "ignored"}, {"text": {"ko": "(끼어들지 않는다)", "en": "(Stay out of it)"}, "goto": "ignored"}]},
   {
    "id": "with_leaver",
    "text": {
-    "ko": "이렌이 조심스럽게 입을 엽니다. 이렌: 「…어머님 성함을, 여쭤봐도 될까요?」 오르소는 대답 대신 줄만 퉁깁니다. 그런데 듣고 있자니, 그 소리가 어느새 노래가 되어 있습니다.",
-    "en": "Iren asks it carefully. Iren: \"...May I ask your mother's name?\" Orso only plucks a string instead of answering. But as you listen, the plucking has turned into a song."
+    "ko": "이렌이 조심스럽게 입을 엽니다. 이렌: 「[wary]…어머님 성함을, 여쭤봐도 될까요?[/wary]」 오르소는 대답 대신 줄만 퉁깁니다. 그런데 듣고 있자니, 그 소리가 어느새 노래가 되어 있습니다.",
+    "en": "Iren asks it carefully. Iren: \"[wary]...May I ask your mother's name?[/wary]\" Orso only plucks a string instead of answering. But as you listen, the plucking has turned into a song."
    },
    "effects": [
     {
@@ -53,8 +53,8 @@
   {
    "id": "with_other",
    "text": {
-    "ko": "오르소가 활짝 웃습니다. 동료가 아니라 손님에게 보여 주는 웃음입니다. 오르소: 「그럼, 그럼! 다들 몰랐대. 나도 상자에 뭐가 들었는지 몰랐고. 몰랐다는 놈들끼리 합창이나 할까?」",
-    "en": "Orso gives a broad smile. It's not the one for friends, it's the one he keeps for customers. Orso: \"Sure, sure! Nobody knew. I didn't know what was in the crates, either. Shall all us poor ignorant bastards form a choir?\""
+    "ko": "오르소가 활짝 웃습니다. 동료가 아니라 손님에게 보여 주는 웃음입니다. 오르소: 「[grin]그럼, 그럼! 다들 몰랐대. 나도 상자에 뭐가 들었는지 몰랐고. 몰랐다는 놈들끼리 합창이나 할까?[/grin]」",
+    "en": "Orso gives a broad smile. It's not the one for friends, it's the one he keeps for customers. Orso: \"[grin]Sure, sure! Nobody knew. I didn't know what was in the crates, either. Shall all us poor ignorant bastards form a choir?[/grin]\""
    },
    "effects": [
     {
@@ -107,8 +107,8 @@
   {
    "id": "again",
    "text": {
-    "ko": "오르소가 오늘은 불가에 와서 앉지 않습니다. 오르소: 「저 천 쓴 친구 옆에선 노래가 안 나와. 나 도망 잘 치는 거 알지? 이번엔 특별히 예고편까지 해 주는 거야. 다음엔 자리가 비어 있을 거다.」",
-    "en": "Orso won't come and sit by the fire tonight. Orso: \"I can't sing next to that cloth. You know I'm good at running, right? This time, special treat, you get it announced in advance. Next time there'll just be an empty place.\""
+    "ko": "오르소가 오늘은 불가에 와서 앉지 않습니다. 오르소: 「[stern]저 천 쓴 친구 옆에선 노래가 안 나와. 나 도망 잘 치는 거 알지? 이번엔 특별히 예고편까지 해 주는 거야. 다음엔 자리가 비어 있을 거다.[/stern]」",
+    "en": "Orso won't come and sit by the fire tonight. Orso: \"[stern]I can't sing next to that cloth. You know I'm good at running, right? This time, special treat, you get it announced in advance. Next time there'll just be an empty place.[/stern]\""
    },
    "options": [
     {
@@ -155,8 +155,8 @@
   {
    "id": "warned",
    "text": {
-    "ko": "오르소: 「그래, 그럴 줄 알았어.」 오르소는 손님에게 보여 주는 그 웃음조차 꺼내지 않습니다.",
-    "en": "Orso: \"Yeah. Thought so.\" He doesn't even bother with the smile he keeps for customers."
+    "ko": "오르소: 「[tired]그래, 그럴 줄 알았어.[/tired]」 오르소는 손님에게 보여 주는 그 웃음조차 꺼내지 않습니다.",
+    "en": "Orso: \"[tired]Yeah. Thought so.[/tired]\" He doesn't even bother with the smile he keeps for customers."
    },
    "effects": [
     {
@@ -173,12 +173,12 @@
   {
    "id": "last",
    "text": {
-    "ko": "오르소의 자리가 비어 있고 류트 자루만 남아 있습니다. 그때 덤불 뒤에서 목소리가 들립니다. 오르소: 「…빌어먹을, 류트를 두고 갈 수가 있어야지. 못 본 걸로 해, 응?」",
-    "en": "Orso's place is empty, and only the lute sack is left. Then you hear a voice from behind the bush. Orso: \"...Damn it, I can't leave without the lute, can I? You didn't see me, all right?\""
+    "ko": "오르소의 자리가 비어 있고 류트 자루만 남아 있습니다. 그때 덤불 뒤에서 목소리가 들립니다. 오르소: 「[surprise]…빌어먹을, 류트를 두고 갈 수가 있어야지. 못 본 걸로 해, 응?[/surprise]」",
+    "en": "Orso's place is empty, and only the lute sack is left. Then you hear a voice from behind the bush. Orso: \"[surprise]...Damn it, I can't leave without the lute, can I? You didn't see me, all right?[/surprise]\""
    },
    "options": [
     {
-     "fail_reply": {"ko": "덤불에서 손 하나가 나와 류트 자루를 끌고 들어갑니다. 줄은 울리지 않습니다. 오르소: 「화난 거 알면, 그날 알았어야지. 줄 하나 고쳤다고 퉁치는 거래는 안 해. 진짜로 간다고 했잖아.」 노래가 어둠 속으로 멀어집니다. 끝까지 반음이 낮습니다.", "en": "A hand comes out of the bush and drags the lute sack in after it. No string sounds. Orso: \"If you know I'm angry, you should've known it that night. One mended string doesn't settle the bill. I said I meant it.\" A song moves off into the dark, half a tone flat to the end."}, "text": {
+     "fail_reply": {"ko": "덤불에서 손 하나가 나와 류트 자루를 끌고 들어갑니다. 줄은 울리지 않습니다. 오르소: 「[angry]화난 거 알면, 그날 알았어야지. 줄 하나 고쳤다고 퉁치는 거래는 안 해. 진짜로 간다고 했잖아.[/angry]」 노래가 어둠 속으로 멀어집니다. 끝까지 반음이 낮습니다.", "en": "A hand comes out of the bush and drags the lute sack in after it. No string sounds. Orso: \"[angry]If you know I'm angry, you should've known it that night. One mended string doesn't settle the bill. I said I meant it.[/angry]\" A song moves off into the dark, half a tone flat to the end."}, "text": {
       "ko": "화난 거 알아. 셋째 줄 한 번만 쳐 보고 가. 이렌이 고쳐 놨어.",
       "en": "I know you're angry. Play the third string once before you go. Iren fixed it."
      },
@@ -194,7 +194,7 @@
      "fail": "goes"
     },
     {
-     "fail_reply": {"ko": "덤불에서 손 하나가 나와 류트 자루를 끌고 들어갑니다. 한동안 기다려 봐도 줄은 울리지 않습니다. 오르소: 「…안 쳐. 쳤다가 맞으면 못 가잖아. 진짜로 간다고 했지, 나.」 노래가 어둠 속으로 멀어집니다. [fade]끝까지 반음이 낮습니다.[/fade]", "en": "A hand comes out of the bush and drags the lute sack in after it. You wait a while, but no string sounds. Orso: \"...I'm not playing it. If it's in tune, I can't go, can I? I said I meant it.\" A song moves off into the dark, [fade]half a tone flat to the end.[/fade]"}, "text": {
+     "fail_reply": {"ko": "덤불에서 손 하나가 나와 류트 자루를 끌고 들어갑니다. 한동안 기다려 봐도 줄은 울리지 않습니다. 오르소: 「[sad]…안 쳐. 쳤다가 맞으면 못 가잖아. 진짜로 간다고 했지, 나.[/sad]」 노래가 어둠 속으로 멀어집니다. [fade]끝까지 반음이 낮습니다.[/fade]", "en": "A hand comes out of the bush and drags the lute sack in after it. You wait a while, but no string sounds. Orso: \"[sad]...I'm not playing it. If it's in tune, I can't go, can I? I said I meant it.[/sad]\" A song moves off into the dark, [fade]half a tone flat to the end.[/fade]"}, "text": {
       "ko": "셋째 줄, 이렌이 고쳐 놨어. 한 번만 쳐 봐.",
       "en": "Iren fixed the third string. Play it, just once."
      },
@@ -221,8 +221,8 @@
   {
    "id": "stays",
    "text": {
-    "ko": "덤불 속에서 셋째 줄이 한 번 울립니다. 정말로 음이 맞습니다. 그러고는 덤불이 조용해집니다. 오르소: 「…누가 고쳐 놓으면 도망간다고 했는데.」 잠시 뒤 오르소가 머리에 잎을 붙인 채 걸어 나옵니다. 오르소: 「늙었나 봐.」",
-    "en": "From inside the bush, the third string sounds once. It really is in tune. Then the bush goes quiet. Orso: \"...I said if anyone fixed it, I'd run.\" A moment later Orso walks out with leaves in his hair. Orso: \"Must be getting old.\""
+    "ko": "덤불 속에서 셋째 줄이 한 번 울립니다. 정말로 음이 맞습니다. 그러고는 덤불이 조용해집니다. 오르소: 「…누가 고쳐 놓으면 도망간다고 했는데.」 잠시 뒤 오르소가 머리에 잎을 붙인 채 걸어 나옵니다. 오르소: 「[smile]늙었나 봐.[/smile]」",
+    "en": "From inside the bush, the third string sounds once. It really is in tune. Then the bush goes quiet. Orso: \"...I said if anyone fixed it, I'd run.\" A moment later Orso walks out with leaves in his hair. Orso: \"[smile]Must be getting old.[/smile]\""
    },
    "effects": [
     {
@@ -235,8 +235,8 @@
   {
    "id": "goes",
    "text": {
-    "ko": "류트는 어느새 오르소의 품에 안겨 있습니다. 그런데 줄은 한 번도 퉁기지 않습니다. 오르소: 「거 봐, 진짜로 간다고 했지.」 어둠 속으로 노래가 멀어집니다. [fade]끝까지 반음이 낮습니다.[/fade]",
-    "en": "Before you know it, the lute is in Orso's arms. But he doesn't touch the strings, not once. Orso: \"See? I said I meant it.\" A song moves off into the dark, [fade]half a tone flat to the end.[/fade]"
+    "ko": "류트는 어느새 오르소의 품에 안겨 있습니다. 그런데 줄은 한 번도 퉁기지 않습니다. 오르소: 「[sad]거 봐, 진짜로 간다고 했지.[/sad]」 어둠 속으로 노래가 멀어집니다. [fade]끝까지 반음이 낮습니다.[/fade]",
+    "en": "Before you know it, the lute is in Orso's arms. But he doesn't touch the strings, not once. Orso: \"[sad]See? I said I meant it.[/sad]\" A song moves off into the dark, [fade]half a tone flat to the end.[/fade]"
    },
    "effects": [
     {

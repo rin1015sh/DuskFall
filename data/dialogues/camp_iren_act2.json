@@ -21,8 +21,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "이렌이 두 손을 펴서 불을 쬐고 있다가, 당신을 보고 옆자리를 내줍니다. 「앉으세요. 이쪽이 연기가 덜 와요.」",
-        "en": "Iren is warming his open hands at the fire. When he sees you, he makes room beside him. \"Please, sit. There's less smoke on this side.\""
+        "ko": "이렌이 두 손을 펴서 불을 쬐고 있다가, 당신을 보고 옆자리를 내줍니다. 「[smile]앉으세요. 이쪽이 연기가 덜 와요.[/smile]」",
+        "en": "Iren is warming his open hands at the fire. When he sees you, he makes room beside him. \"[smile]Please, sit. There's less smoke on this side.[/smile]\""
       },
       "options": [
         {
@@ -84,8 +84,8 @@
     {
       "id": "turned",
       "text": {
-        "ko": "이렌은 웃으면서 이야기하는데, 말 사이마다 일부러 숨을 쉬는 것이 보입니다. 「괜찮아요. …오늘은 숨을 안 멈추려고요. 멈추면, 세게 될까 봐. [whisper]남은 숨을.[/whisper] 웃기죠. 평생 시간이 멈추길 바랐는데, 이제 하나 쉴 때마다 하나 줄어요.」",
-        "en": "Iren smiles as he talks, but you can see him taking care to breathe between the words. \"I'm all right. ...I'm not going to hold my breath tonight. If I hold it, I'll start counting. [whisper]The breaths I have left.[/whisper] Funny, isn't it. All my life I wanted time to stop, and now every breath is one fewer.\""
+        "ko": "이렌은 웃으면서 이야기하는데, 말 사이마다 일부러 숨을 쉬는 것이 보입니다. 「[smile]괜찮아요. …오늘은 숨을 안 멈추려고요. 멈추면, 세게 될까 봐. [whisper]남은 숨을.[/whisper] 웃기죠. 평생 시간이 멈추길 바랐는데, 이제 하나 쉴 때마다 하나 줄어요.[/smile]」",
+        "en": "Iren smiles as he talks, but you can see him taking care to breathe between the words. \"[smile]I'm all right. ...I'm not going to hold my breath tonight. If I hold it, I'll start counting. [whisper]The breaths I have left.[/whisper] Funny, isn't it. All my life I wanted time to stop, and now every breath is one fewer.[/smile]\""
       },
       "options": [
         {
@@ -132,8 +132,8 @@
     {
       "id": "bargain",
       "text": {
-        "ko": "이렌이 불빛에 손을 대고 있는데, 손끝으로 빛이 조금 비쳐 나옵니다. 「첫 번째로요. 그 말, 좋네요. 저는 첫 번째였던 적이 없어서요. 원정대에서도… 마지막까지 남았을 뿐이에요.」",
-        "en": "Iren holds his hand to the firelight, and a little of it shows through his fingertips. \"First. I like that word. I've never been first. Even in the expedition, I was only... the last one left.\""
+        "ko": "이렌이 불빛에 손을 대고 있는데, 손끝으로 빛이 조금 비쳐 나옵니다. 「[smile]첫 번째로요. 그 말, 좋네요. 저는 첫 번째였던 적이 없어서요. 원정대에서도… 마지막까지 남았을 뿐이에요.[/smile]」",
+        "en": "Iren holds his hand to the firelight, and a little of it shows through his fingertips. \"[smile]First. I like that word. I've never been first. Even in the expedition, I was only... the last one left.[/smile]\""
       },
       "options": [
         {
@@ -148,8 +148,8 @@
     {
       "id": "daily",
       "text": {
-        "ko": "「다시 첫 한 입 맛만 나요. 경계 밖에서 먹은 그 스튜, 짠 거. 그게 자꾸 생각나요. 혀가 아릴 만큼 짰는데.」",
-        "en": "\"It's all the first bite again. I keep thinking of that stew outside the border, the salty one. It was so salty it stung.\""
+        "ko": "「[sad]다시 첫 한 입 맛만 나요. 경계 밖에서 먹은 그 스튜, 짠 거. 그게 자꾸 생각나요. 혀가 아릴 만큼 짰는데.[/sad]」",
+        "en": "\"[sad]It's all the first bite again. I keep thinking of that stew outside the border, the salty one. It was so salty it stung.[/sad]\""
       },
       "options": [
         {

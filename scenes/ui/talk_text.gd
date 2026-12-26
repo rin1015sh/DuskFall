@@ -3,7 +3,7 @@ extends RefCounted
 ##   말의 임자가 대화 상대가 아니면 `이름: 「말」` — 이름은 글에서 빠지고 쪽의 이름표가 된다.
 ## 연출 표식(성우가 없는 대신 글자가 연기한다 — 쓰는 법은 docs/story/VOICE_GUIDE.md 0.5):
 ##   [b]굵게 [red]피·위협 [gold]해·낙인 [shout]고함(굵게·거칠게 흔들림·창이 튐) [shake]분노의 떨림 [tremble]두려움의 잔떨림
-##   표정: [smile]·[grin]·[proud]·[stern]·[angry]·[wary]·[sad]·[tired]·[fear]·[surprise] — 글자는 그대로, 그 말을 하는 초상의 얼굴만 바뀐다
+##   표정: [calm]·[smile]·[grin]·[proud]·[stern]·[angry]·[wary]·[sad]·[tired]·[fear]·[surprise] — 글자는 그대로, 그 말을 하는 초상의 얼굴만 바뀐다
 ##   [whisper]속삭임(작고 흐리게) [slow]또박또박 [wave]꿈·노래의 일렁임 [drop]한 글자씩 내리꽂힘 [fade]꺼져 가는 목소리
 ## 글만 다룬다 — 규칙도 노드도 모른다.
 
@@ -28,10 +28,10 @@ const TAGS := {
 	"fade": ["[dying]", "[/dying]"],
 	"letter": ["", ""],  # 편지·문서: 양피지(letter_view.gd)에 펼친다. 문단은 " / "
 	"del": ["[s]", "[/s]"],  # 줄을 그어 지운 글
-	"smile": ["", ""], "grin": ["", ""], "proud": ["", ""], "stern": ["", ""], "angry": ["", ""], "wary": ["", ""],
+	"calm": ["", ""], "smile": ["", ""], "grin": ["", ""], "proud": ["", ""], "stern": ["", ""], "angry": ["", ""], "wary": ["", ""],
 	"sad": ["", ""], "tired": ["", ""], "fear": ["", ""], "surprise": ["", ""],
 }
-const MOODS := ["smile", "grin", "proud", "stern", "angry", "wary", "sad", "tired", "fear", "surprise"]  # pixel_portrait.gd MOODS
+const MOODS := ["calm", "smile", "grin", "proud", "stern", "angry", "wary", "sad", "tired", "fear", "surprise"]  # pixel_portrait.gd MOODS
 const TONE_MOOD := {"shout": "angry", "shake": "angry", "tremble": "fear", "fade": "sad"}  # 표정을 적지 않으면 어조가 얼굴이 된다
 const INK := {  # 양피지 위의 글씨(움직이는 표식은 쓰지 않는다)
 	"b": ["[b]", "[/b]"], "drop": ["[b]", "[/b]"], "shout": ["[b]", "[/b]"], "del": ["[s]", "[/s]"],

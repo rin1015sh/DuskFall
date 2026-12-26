@@ -13,8 +13,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "모닥불 가장자리에 재로 물들인 망토를 두른 궁수가 서 있습니다. 활은 등에 메고 있으니 싸우러 온 것은 아닌 모양입니다. 「헌납 막았다며. 바르탄 영주한테서 일흔 명을. …우린 그런 거 안 해. 막는 쪽이 아니라, 쏘는 쪽이라.」",
-        "en": "An archer in an ash-dyed cloak is standing at the edge of the firelight. Her bow is slung on her back, so she doesn't seem to have come for a fight. \"Heard you stopped the tithe. Seventy people, right out of Vartan's hands. ...We don't do that. We don't stop things. We shoot them.\""
+        "ko": "모닥불 가장자리에 재로 물들인 망토를 두른 궁수가 서 있습니다. 활은 등에 메고 있으니 싸우러 온 것은 아닌 모양입니다. 「[wary]헌납 막았다며. 바르탄 영주한테서 일흔 명을. …우린 그런 거 안 해. 막는 쪽이 아니라, 쏘는 쪽이라.[/wary]」",
+        "en": "An archer in an ash-dyed cloak is standing at the edge of the firelight. Her bow is slung on her back, so she doesn't seem to have come for a fight. \"[wary]Heard you stopped the tithe. Seventy people, right out of Vartan's hands. ...We don't do that. We don't stop things. We shoot them.[/wary]\""
       },
       "auto": [
         {
@@ -65,8 +65,8 @@
     {
       "id": "why",
       "text": {
-        "ko": "「단장님 편지. 전하러. [fade]그리고…[/fade]」 말은 거기서 끊기고, 사이라의 손이 장갑으로 갑니다.",
-        "en": "\"The Commander's letter. Bringing it. [fade]And...[/fade]\" She breaks off there, and her hand goes to her glove."
+        "ko": "「[wary]단장님 편지. 전하러. [fade]그리고…[/fade][/wary]」 말은 거기서 끊기고, 사이라의 손이 장갑으로 갑니다.",
+        "en": "\"[wary]The Commander's letter. Bringing it. [fade]And...[/fade][/wary]\" She breaks off there, and her hand goes to her glove."
       },
       "options": [
         {
@@ -104,8 +104,8 @@
     {
       "id": "mark",
       "text": {
-        "ko": "사이라가 장갑을 벗어 손등을 보여 줍니다. 당신의 것과 닮은 [gold]잿빛 반원[/gold]이 있습니다. 「너희랑 같은 밤에 생겼어. 언덕길에서 너희 손등 보는데 내 손이 화끈거리더라. 재망토는 낙인자를 쏴. 예외 없어. 단장님이 알면… 못 쏘실 거야. 나는. 그럼 단장님이 무너져. [tremble]시발, 차라리 쏘시면 좋겠는데.[/tremble]」",
-        "en": "Sayra pulls off the glove and shows you the back of her hand. There's a [gold]grey half-circle[/gold] on it, much like yours. \"Same night as yours. On the hill road, looking at your hands, mine was burning. Ashcloaks shoot the marked. No exceptions. If the Commander finds out... he won't be able to. Not me. And that breaks him. [tremble]Fuck, I'd rather he just shot me.[/tremble]\""
+        "ko": "사이라가 장갑을 벗어 손등을 보여 줍니다. 당신의 것과 닮은 [gold]잿빛 반원[/gold]이 있습니다. 「[sad]너희랑 같은 밤에 생겼어. 언덕길에서 너희 손등 보는데 내 손이 화끈거리더라. 재망토는 낙인자를 쏴. 예외 없어. 단장님이 알면… 못 쏘실 거야. 나는. 그럼 단장님이 무너져. [tremble]시발, 차라리 쏘시면 좋겠는데.[/tremble][/sad]」",
+        "en": "Sayra pulls off the glove and shows you the back of her hand. There's a [gold]grey half-circle[/gold] on it, much like yours. \"[sad]Same night as yours. On the hill road, looking at your hands, mine was burning. Ashcloaks shoot the marked. No exceptions. If the Commander finds out... he won't be able to. Not me. And that breaks him. [tremble]Fuck, I'd rather he just shot me.[/tremble][/sad]\""
       },
       "options": [
         {
@@ -160,8 +160,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "「…그래. 맞는 말이네.」 사이라가 장갑을 고쳐 끼고 어둠 속으로 물러납니다.",
-        "en": "\"...Yeah. Fair.\" She tugs her glove straight and steps back into the dark."
+        "ko": "「[sad]…그래. 맞는 말이네.[/sad]」 사이라가 장갑을 고쳐 끼고 어둠 속으로 물러납니다.",
+        "en": "\"[sad]...Yeah. Fair.[/sad]\" She tugs her glove straight and steps back into the dark."
       },
       "end": true
     }

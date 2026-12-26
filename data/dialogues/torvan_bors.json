@@ -21,8 +21,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "늙은 남자 하나가 술병을 끌어안고 천막 기둥에 기대 있습니다. 「[shout]염병, 뭐야.[/shout] 술 없으면 꺼져.」 그러다 무엇을 알아봤는지 눈을 가늘게 뜹니다. 「잠깐. 그 턱. 하르크? 일곱째 관문의 꼬마 하르크?」",
-        "en": "An old man is propped against a tent pole, hugging a bottle. \"[shout]What the hell do you want.[/shout] No drink, then piss off.\" Then he squints, as if he's recognised something. \"Wait. That jaw. Hark? Little Hark from the Seventh Gate?\""
+        "ko": "늙은 남자 하나가 술병을 끌어안고 천막 기둥에 기대 있습니다. 「[shout]염병, 뭐야.[/shout] 술 없으면 꺼져.」 그러다 무엇을 알아봤는지 눈을 가늘게 뜹니다. 「[wary]잠깐. 그 턱. 하르크? 일곱째 관문의 꼬마 하르크?[/wary]」",
+        "en": "An old man is propped against a tent pole, hugging a bottle. \"[shout]What the hell do you want.[/shout] No drink, then piss off.\" Then he squints, as if he's recognised something. \"[wary]Wait. That jaw. Hark? Little Hark from the Seventh Gate?[/wary]\""
       },
       "options": [
         {
@@ -47,8 +47,8 @@
     {
       "id": "torvan",
       "text": {
-        "ko": "토르방: 「…대장.」 그 한마디에 보르스가 켁켁거리며 웃습니다. 「개새끼, 살아 있었네. 나도 안 뒈졌다. 둘 다 더럽게 재수도 없지.」 보르스가 끌어안고 있던 술병을 내밉니다. 「마셔. 15년 만이다.」",
-        "en": "Torvan: \"...Captain.\" That one word sets Bors off, wheezing with laughter. \"You bastard, you lived. I'm not dead either. Rotten luck, the pair of us.\" He holds out the bottle he's been hugging. \"Drink. It's been fifteen years.\""
+        "ko": "토르방: 「[surprise]…대장.[/surprise]」 그 한마디에 보르스가 켁켁거리며 웃습니다. 「[grin]개새끼, 살아 있었네. 나도 안 뒈졌다. 둘 다 더럽게 재수도 없지.[/grin]」 보르스가 끌어안고 있던 술병을 내밉니다. 「[grin]마셔. 15년 만이다.[/grin]」",
+        "en": "Torvan: \"[surprise]...Captain.[/surprise]\" That one word sets Bors off, wheezing with laughter. \"[grin]You bastard, you lived. I'm not dead either. Rotten luck, the pair of us.[/grin]\" He holds out the bottle he's been hugging. \"[grin]Drink. It's been fifteen years.[/grin]\""
       },
       "options": [
         {
@@ -77,8 +77,8 @@
     {
       "id": "order",
       "text": {
-        "ko": "「내가 내렸지. 이 주둥이로. 근데 거기 처넣어 준 건 위야. 재 망토 두른 왕실 기사 놈들이 천문원 봉인 찍힌 명령서를 들고 왔어. '지금 나오는 자는 왕의 씨앗을 품는다. 문을 닫아라.' 밑에 [b]마로크 엘스[/b]라고 써 있더라.」 보르스가 그 이름을 말하고는 바닥에 침을 뱉습니다. 「그 새끼 지금 재망토 우두머리라며. 평생 남의 집 문만 닫고 다녀.」",
-        "en": "\"I gave it. With this mouth. But it was the top that stuffed it in there. Royal bastards in ash cloaks, with orders under the Observatory's seal. 'Those who come out now carry the king's seed. Shut the gate.' Signed at the bottom, [b]Marok Els.[/b]\" Bors says the name and spits on the ground. \"Runs the Ashcloaks now, I hear. Whole life shutting other people's gates, that prick.\""
+        "ko": "「[angry]내가 내렸지. 이 주둥이로. 근데 거기 처넣어 준 건 위야. 재 망토 두른 왕실 기사 놈들이 천문원 봉인 찍힌 명령서를 들고 왔어. '지금 나오는 자는 왕의 씨앗을 품는다. 문을 닫아라.' 밑에 [b]마로크 엘스[/b]라고 써 있더라.[/angry]」 보르스가 그 이름을 말하고는 바닥에 침을 뱉습니다. 「[grin]그 새끼 지금 재망토 우두머리라며. 평생 남의 집 문만 닫고 다녀.[/grin]」",
+        "en": "\"[angry]I gave it. With this mouth. But it was the top that stuffed it in there. Royal bastards in ash cloaks, with orders under the Observatory's seal. 'Those who come out now carry the king's seed. Shut the gate.' Signed at the bottom, [b]Marok Els.[/b][/angry]\" Bors says the name and spits on the ground. \"[grin]Runs the Ashcloaks now, I hear. Whole life shutting other people's gates, that prick.[/grin]\""
       },
       "effects": [
         {
@@ -109,8 +109,8 @@
     {
       "id": "ashcloak",
       "text": {
-        "ko": "「아직도 그 지랄이야? 손등 까 보고 활 쏘고?」 웃던 보르스의 눈이 토르방의 손등에서 멎습니다. 거기 있는 [gold]반원[/gold]을 본 겁니다. 얼굴에서 웃음이 싹 가십니다. 「…너도냐, 하르크. 너도 그 씨앗이야? 염병. 그럼 그날 문은 뭐 하러 닫았어. [fade]뭐 하러.[/fade]」",
-        "en": "\"Still at that shit, are they? Checking hands, loosing arrows?\" Bors is laughing, until his eyes stop on the back of Torvan's hand. He's seen [gold]the half-circle[/gold] there. The laugh goes right out of his face. \"...You too, Hark? You're one of the seeds? Hell. Then what did we shut it for. [fade]What for.[/fade]\""
+        "ko": "「[grin]아직도 그 지랄이야? 손등 까 보고 활 쏘고?[/grin]」 웃던 보르스의 눈이 토르방의 손등에서 멎습니다. 거기 있는 [gold]반원[/gold]을 본 겁니다. 얼굴에서 웃음이 싹 가십니다. 「[surprise]…너도냐, 하르크. 너도 그 씨앗이야? 염병. 그럼 그날 문은 뭐 하러 닫았어. [fade]뭐 하러.[/fade][/surprise]」",
+        "en": "\"[grin]Still at that shit, are they? Checking hands, loosing arrows?[/grin]\" Bors is laughing, until his eyes stop on the back of Torvan's hand. He's seen [gold]the half-circle[/gold] there. The laugh goes right out of his face. \"[surprise]...You too, Hark? You're one of the seeds? Hell. Then what did we shut it for. [fade]What for.[/fade][/surprise]\""
       },
       "options": [
         {
@@ -125,8 +125,8 @@
     {
       "id": "house",
       "text": {
-        "ko": "「어, 간다. 간이 썩었대. 저 수사 놈 말이, 거기 가면 안 아프대. 시간이 안 가서.」 보르스가 술을 한 모금 넘기고 얼굴을 찡그립니다. 그 한 모금도 아픈 모양입니다. 「멈춘 채로 사는 게 사는 거냐고? 밤새 피 토해 보고 말해.」",
-        "en": "\"Yeah, I'm going. Liver's rotten. That friar says it won't hurt there. No time, see.\" Bors takes a swallow and winces. Even that much seems to hurt him. \"Is it living, being stopped? Spend a night coughing blood, then ask me.\""
+        "ko": "「[tired]어, 간다. 간이 썩었대. 저 수사 놈 말이, 거기 가면 안 아프대. 시간이 안 가서.[/tired]」 보르스가 술을 한 모금 넘기고 얼굴을 찡그립니다. 그 한 모금도 아픈 모양입니다. 「[tired]멈춘 채로 사는 게 사는 거냐고? 밤새 피 토해 보고 말해.[/tired]」",
+        "en": "\"[tired]Yeah, I'm going. Liver's rotten. That friar says it won't hurt there. No time, see.[/tired]\" Bors takes a swallow and winces. Even that much seems to hurt him. \"[tired]Is it living, being stopped? Spend a night coughing blood, then ask me.[/tired]\""
       },
       "options": [
         {
@@ -141,8 +141,8 @@
     {
       "id": "choice",
       "text": {
-        "ko": "「뭘 꼬나봐. 뽑게? 애비란 새끼가 제 딸 면전에 문을 처닫아 놓고, 이제 와서 나한테?」 토르방의 손은 벌써 칼자루에 가 있습니다. 그런데 목소리는 오히려 더 낮아집니다. 토르방: 「[shake]…시발.[/shake] 그 애 얘기는 하지 마라.」 보르스가 먼저 눈을 돌립니다. 토르방은 칼을 뽑지도 놓지도 않은 채 당신을 봅니다. 당신의 말을 기다리는 것 같습니다.",
-        "en": "\"What're you staring at? Going to draw? Some fucking father, slammed a gate in his own girl's face, and now it's my doing?\" Torvan's hand is already on his hilt, and yet his voice only gets lower. Torvan: \"[shake]...Fuck you.[/shake] Don't talk about her.\" Bors is the first to look away. Torvan neither draws the sword nor lets go of it. He looks at you, and seems to be waiting for you to speak."
+        "ko": "「[angry]뭘 꼬나봐. 뽑게? 애비란 새끼가 제 딸 면전에 문을 처닫아 놓고, 이제 와서 나한테?[/angry]」 토르방의 손은 벌써 칼자루에 가 있습니다. 그런데 목소리는 오히려 더 낮아집니다. 토르방: 「[shake]…시발.[/shake] 그 애 얘기는 하지 마라.」 보르스가 먼저 눈을 돌립니다. 토르방은 칼을 뽑지도 놓지도 않은 채 당신을 봅니다. 당신의 말을 기다리는 것 같습니다.",
+        "en": "\"[angry]What're you staring at? Going to draw? Some fucking father, slammed a gate in his own girl's face, and now it's my doing?[/angry]\" Torvan's hand is already on his hilt, and yet his voice only gets lower. Torvan: \"[shake]...Fuck you.[/shake] Don't talk about her.\" Bors is the first to look away. Torvan neither draws the sword nor lets go of it. He looks at you, and seems to be waiting for you to speak."
       },
       "options": [
         {
@@ -177,8 +177,8 @@
     {
       "id": "killed",
       "text": {
-        "ko": "칼이 다 뽑히기도 전에 보르스가 술병을 내려놓습니다. 넘어지지 않게, 아주 조심스럽게 놓습니다. 「염병, 손은 왜 떠냐, 꼬마. 그날은 [b]한 번에[/b] 닫더니.」 [red]그다음은 금방 끝났습니다.[/red] 토르방은 칼을 닦고, 다 닦은 칼을 또 닦습니다. 천막 밖에서는 누가 밥 먹으라고 소리치고 있습니다.",
-        "en": "Before the sword is even all the way out, Bors sets down his bottle. He does it very carefully, so it won't tip over. \"Hell, what are you shaking for, boy? You shut it [b]in one go[/b] that day.\" [red]The rest is over quickly.[/red] Torvan wipes the blade, and then wipes the clean blade again. Outside the tent, someone is shouting that supper's ready."
+        "ko": "칼이 다 뽑히기도 전에 보르스가 술병을 내려놓습니다. 넘어지지 않게, 아주 조심스럽게 놓습니다. 「[sad]염병, 손은 왜 떠냐, 꼬마. 그날은 [b]한 번에[/b] 닫더니.[/sad]」 [red]그다음은 금방 끝났습니다.[/red] 토르방은 칼을 닦고, 다 닦은 칼을 또 닦습니다. 천막 밖에서는 누가 밥 먹으라고 소리치고 있습니다.",
+        "en": "Before the sword is even all the way out, Bors sets down his bottle. He does it very carefully, so it won't tip over. \"[sad]Hell, what are you shaking for, boy? You shut it [b]in one go[/b] that day.[/sad]\" [red]The rest is over quickly.[/red] Torvan wipes the blade, and then wipes the clean blade again. Outside the tent, someone is shouting that supper's ready."
       },
       "effects": [
         {
@@ -209,8 +209,8 @@
     {
       "id": "spared_cold",
       "text": {
-        "ko": "토르방: 「도구는 입이 없다. 이 사람은 [b]입으로[/b] 시켰다.」 토르방은 그렇게 말하고 돌아섭니다. 그래도 칼은 뽑지 않았습니다. 그 등에 대고 보르스가 말합니다. 「[slow]미안하다, 하르크.[/slow]」 토르방은 걸음을 멈추지 않습니다.",
-        "en": "Torvan: \"Tools don't have mouths. He [b]used[/b] his.\" With that, Torvan turns away. The sword is still in its sheath, at least. Bors speaks to his back. \"[slow]I'm sorry, Hark.[/slow]\" Torvan doesn't stop walking."
+        "ko": "토르방: 「[stern]도구는 입이 없다. 이 사람은 [b]입으로[/b] 시켰다.[/stern]」 토르방은 그렇게 말하고 돌아섭니다. 그래도 칼은 뽑지 않았습니다. 그 등에 대고 보르스가 말합니다. 「[sad][slow]미안하다, 하르크.[/slow][/sad]」 토르방은 걸음을 멈추지 않습니다.",
+        "en": "Torvan: \"[stern]Tools don't have mouths. He [b]used[/b] his.[/stern]\" With that, Torvan turns away. The sword is still in its sheath, at least. Bors speaks to his back. \"[sad][slow]I'm sorry, Hark.[/slow][/sad]\" Torvan doesn't stop walking."
       },
       "effects": [
         {
@@ -223,8 +223,8 @@
     {
       "id": "given",
       "text": {
-        "ko": "토르방: 「…가서 아프지 마쇼, 대장. 거기 가면 누굴 보게 될지 모르니까.」 보르스가 그 말에 웃다가, 뭔가 떠올랐는지 웃음을 멈춥니다. 「…관문 마을도 [fade]저 안에 있지.[/fade]」 토르방은 대답하지 않습니다. 보르스의 병에 남아 있던 술이 바닥으로 쏟아집니다.",
-        "en": "Torvan: \"...Go, and don't hurt, Captain. You never know who you'll see in there.\" Bors laughs at that, and then something seems to occur to him, and he stops. \"...The gate village is [fade]in there too.[/fade]\" Torvan doesn't answer. What was left in the bottle runs out onto the ground."
+        "ko": "토르방: 「…가서 아프지 마쇼, 대장. 거기 가면 누굴 보게 될지 모르니까.」 보르스가 그 말에 웃다가, 뭔가 떠올랐는지 웃음을 멈춥니다. 「[surprise]…관문 마을도 [fade]저 안에 있지.[/fade][/surprise]」 토르방은 대답하지 않습니다. 보르스의 병에 남아 있던 술이 바닥으로 쏟아집니다.",
+        "en": "Torvan: \"...Go, and don't hurt, Captain. You never know who you'll see in there.\" Bors laughs at that, and then something seems to occur to him, and he stops. \"[surprise]...The gate village is [fade]in there too.[/fade][/surprise]\" Torvan doesn't answer. What was left in the bottle runs out onto the ground."
       },
       "effects": [
         {
@@ -237,8 +237,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "「그럼 꺼져. 술도 없이 와서 지랄이야.」",
-        "en": "\"Then piss off. Coming round here with no drink.\""
+        "ko": "「[angry]그럼 꺼져. 술도 없이 와서 지랄이야.[/angry]」",
+        "en": "\"[angry]Then piss off. Coming round here with no drink.[/angry]\""
       },
       "end": true
     },

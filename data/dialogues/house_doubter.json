@@ -27,8 +27,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "어린 수련자가 등불 심지를 다듬고 있는데 가위가 자꾸 헛나갑니다. 「저녁은 기다려요. …기다려요, 가 아니라 기다립니다, 인가. 죄송해요. 온 지 석 달이에요.」",
-    "en": "A young novice is trimming the lamp wick, but the scissors keep missing. \"The evening waits. ...Is it 'waits,' or 'will wait'? Sorry. I've only been here three months.\""
+    "ko": "어린 수련자가 등불 심지를 다듬고 있는데 가위가 자꾸 헛나갑니다. 「[surprise]저녁은 기다려요. …기다려요, 가 아니라 기다립니다, 인가. 죄송해요. 온 지 석 달이에요.[/surprise]」",
+    "en": "A young novice is trimming the lamp wick, but the scissors keep missing. \"[surprise]The evening waits. ...Is it 'waits,' or 'will wait'? Sorry. I've only been here three months.[/surprise]\""
    },
    "options": [
     {
@@ -57,8 +57,8 @@
   {
    "id": "lamp",
    "text": {
-    "ko": "유트가 비어 있는 종 고리를 올려다봅니다. 「종은 끝날 때 치는 거라서요. 여긴 끝나는 게 없대요. …저는 종소리가 좋았는데.」",
-    "en": "Yut looks up at the empty hook where a bell should hang. \"Bells are for when something ends. They say nothing ends here. ...I liked bells.\""
+    "ko": "유트가 비어 있는 종 고리를 올려다봅니다. 「[sad]종은 끝날 때 치는 거라서요. 여긴 끝나는 게 없대요. …저는 종소리가 좋았는데.[/sad]」",
+    "en": "Yut looks up at the empty hook where a bell should hang. \"[sad]Bells are for when something ends. They say nothing ends here. ...I liked bells.[/sad]\""
    },
    "options": [
     {
@@ -97,7 +97,7 @@
      "fail": "scared"
     },
     {
-     "fail_reply": {"ko": "유트는 그 말을 입속으로 따라 해 보다가, 회랑 쪽을 보고 얼른 입을 다뭅니다. 「여기선 같은 말이라고 배웠어요. 다르면… 제가 갈아입혀 드린 분들은 뭐예요? 아니에요. 제가 석 달밖에 안 돼서 그래요. 다들 익숙해진대요.」 유트는 다시 심지를 집는데, 집자마자 또 놓칩니다.", "en": "Yut tries the words over silently, then glances at the cloister and quickly closes their mouth. \"They taught us it's the same thing. If it isn't... then the people I dressed, what are they? No. It's just that I've only been here three months. They say you get used to it.\" Yut picks up the wick again, and drops it at once."}, "text": {
+     "fail_reply": {"ko": "유트는 그 말을 입속으로 따라 해 보다가, 회랑 쪽을 보고 얼른 입을 다뭅니다. 「[fear]여기선 같은 말이라고 배웠어요. 다르면… 제가 갈아입혀 드린 분들은 뭐예요? 아니에요. 제가 석 달밖에 안 돼서 그래요. 다들 익숙해진대요.[/fear]」 유트는 다시 심지를 집는데, 집자마자 또 놓칩니다.", "en": "Yut tries the words over silently, then glances at the cloister and quickly closes their mouth. \"[fear]They taught us it's the same thing. If it isn't... then the people I dressed, what are they? No. It's just that I've only been here three months. They say you get used to it.[/fear]\" Yut picks up the wick again, and drops it at once."}, "text": {
       "ko": "쉬게 한다는 말과 보내 준다는 말은 달라요. 여긴 하나만 하네요.",
       "en": "Giving rest and letting go aren't the same. This place only does the one."
      },
@@ -121,8 +121,8 @@
   {
    "id": "helps",
    "text": {
-    "ko": "유트가 가위를 내려놓습니다. 떨리던 손이 이제는 떨리지 않습니다. 「…회랑 순찰, 제가 저녁 기도 시간이라고 할게요. 두 분 다 예배당에 앉으면 안 일어나실 거예요. 원래 기도가 길거든요.」 그러고는 가려다가 당신을 돌아봅니다. 「저, 종 치는 사람이 되고 싶었어요.」",
-    "en": "Yut puts the scissors down. The hand that was shaking is steady now. \"...I'll tell the cloister patrol it's evening prayer. Once they sit down in the chapel, both of them, they won't get up. It's a long prayer.\" They start to go, then turn back to you. \"I wanted to be a bell-ringer, you know.\""
+    "ko": "유트가 가위를 내려놓습니다. 떨리던 손이 이제는 떨리지 않습니다. 「[stern]…회랑 순찰, 제가 저녁 기도 시간이라고 할게요. 두 분 다 예배당에 앉으면 안 일어나실 거예요. 원래 기도가 길거든요.[/stern]」 그러고는 가려다가 당신을 돌아봅니다. 「[smile]저, 종 치는 사람이 되고 싶었어요.[/smile]」",
+    "en": "Yut puts the scissors down. The hand that was shaking is steady now. \"[stern]...I'll tell the cloister patrol it's evening prayer. Once they sit down in the chapel, both of them, they won't get up. It's a long prayer.[/stern]\" They start to go, then turn back to you. \"[smile]I wanted to be a bell-ringer, you know.[/smile]\""
    },
    "effects": [
     {
@@ -139,8 +139,8 @@
   {
    "id": "scared",
    "text": {
-    "ko": "유트는 고개를 젓고 다시 심지를 집는데, 집자마자 또 놓칩니다. 「그런 말씀 하시면… 아니에요. 제가 석 달밖에 안 돼서 그래요. 다들 익숙해진대요.」",
-    "en": "Yut shakes their head and picks up the wick, and drops it again at once. \"You shouldn't say things like... no. It's just that I've only been here three months. They say you get used to it.\""
+    "ko": "유트는 고개를 젓고 다시 심지를 집는데, 집자마자 또 놓칩니다. 「[sad]그런 말씀 하시면… 아니에요. 제가 석 달밖에 안 돼서 그래요. 다들 익숙해진대요.[/sad]」",
+    "en": "Yut shakes their head and picks up the wick, and drops it again at once. \"[sad]You shouldn't say things like... no. It's just that I've only been here three months. They say you get used to it.[/sad]\""
    },
    "end": true
   },
@@ -155,8 +155,8 @@
   {
    "id": "leave",
    "text": {
-    "ko": "「저녁은… 기다립니다.」 이번에는 맞게 말했는데도 유트는 입술을 깨뭅니다.",
-    "en": "\"The evening... will wait.\" Yut got it right this time, and still they bite their lip."
+    "ko": "「[sad]저녁은… 기다립니다.[/sad]」 이번에는 맞게 말했는데도 유트는 입술을 깨뭅니다.",
+    "en": "\"[sad]The evening... will wait.[/sad]\" Yut got it right this time, and still they bite their lip."
    },
    "end": true
   },
@@ -171,8 +171,8 @@
   {
    "id": "freed",
    "text": {
-    "ko": "종이 걸려 있어야 할 자리에 양동이가 매달려 있습니다. 유트가 숟가락으로 한 번 치는데, 솔직히 소리는 형편없습니다. 「끝났다는 소리예요. 이제 있어야 할 것 같아서.」 유트는 웃느라 숟가락까지 떨어뜨립니다.",
-    "en": "A bucket hangs where the bell should be. Yut hits it once with a spoon, and to be honest it sounds awful. \"It means something's over. I thought we'd need one now.\" They laugh so hard they drop the spoon."
+    "ko": "종이 걸려 있어야 할 자리에 양동이가 매달려 있습니다. 유트가 숟가락으로 한 번 치는데, 솔직히 소리는 형편없습니다. 「[grin]끝났다는 소리예요. 이제 있어야 할 것 같아서.[/grin]」 유트는 웃느라 숟가락까지 떨어뜨립니다.",
+    "en": "A bucket hangs where the bell should be. Yut hits it once with a spoon, and to be honest it sounds awful. \"[grin]It means something's over. I thought we'd need one now.[/grin]\" They laugh so hard they drop the spoon."
    },
    "end": true
   }

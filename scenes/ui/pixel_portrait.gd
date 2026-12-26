@@ -31,6 +31,7 @@ const CACHE_MAX := 96
 static var _cache := {}  # 열쇠 → ImageTexture(다 그리면 그 자리에서 채워진다)
 static var _faces := {}
 static var _jobs := {}  # 열쇠 → 작업 번호
+static var _blank := {}  # 아직 빈 그림(그리는 중)
 static var _waiting: Array[Callable] = []  # 스레드 없는 웹: 한 프레임에 한 장씩(한꺼번에 그리면 화면이 멈춰 단추가 안 눌린 것처럼 보인다)
 static var threaded := true  # 끄면 그 자리에서 그린다(시트·검사)
 
@@ -86,9 +87,12 @@ static func texture(lk: Dictionary, seed: int, mood := "") -> ImageTexture:
 	blank.generate_mipmaps()
 	var tex := ImageTexture.create_from_image(blank)
 	_cache[key] = tex
+	_blank[tex] = true
 	var copy := lk.duplicate(true)
 	if not OS.has_feature("threads"):
-		_waiting.append(func() -> void: tex.set_image(screen_image(paint(copy, seed, mood))))
+		_waiting.append(func() -> void:
+			tex.set_image(screen_image(paint(copy, seed, mood)))
+			_blank.erase(tex))
 		var tree := Engine.get_main_loop() as SceneTree
 		if not tree.process_frame.is_connected(_paint_next):
 			tree.process_frame.connect(_paint_next)
@@ -99,6 +103,11 @@ static func texture(lk: Dictionary, seed: int, mood := "") -> ImageTexture:
 	return tex
 
 
+## 아직 그리는 중인 그림인가(표정이 바뀔 때 빈 칸이 번쩍이지 않게 — dialog_pages.gd)
+static func pending(t: Texture2D) -> bool:
+	return _blank.has(t)
+
+
 static func _paint_next() -> void:
 	if not _waiting.is_empty():
 		(_waiting.pop_front() as Callable).call()
@@ -107,6 +116,7 @@ static func _paint_next() -> void:
 
 
 static func _ready_image(key: String, tex: ImageTexture, im: Image) -> void:
+	_blank.erase(tex)
 	WorkerThreadPool.wait_for_task_completion(_jobs[key])
 	_jobs.erase(key)
 	tex.set_image(im)

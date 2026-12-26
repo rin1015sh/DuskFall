@@ -13,8 +13,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "「저… 이제 이 집은 당신들 거라고 들었습니다. 그럼 여쭤봐도 됩니까. 아침 기도는 뭐라고 하면 됩니까? 아침이 없어서 안 했는데, 주인이 바뀌면 하는 건지. 그리고 쉼터의 사람들은요. 등에 기름은 계속 채웁니까?」",
-    "en": "\"Um… they say the House is yours now. May I ask, then? What do we say at morning prayer? We never said it, there being no morning, but with a new master I wasn't sure. And the people in the sanctuary. Do we go on filling the lamp?\""
+    "ko": "「[wary]저… 이제 이 집은 당신들 거라고 들었습니다. 그럼 여쭤봐도 됩니까. 아침 기도는 뭐라고 하면 됩니까? 아침이 없어서 안 했는데, 주인이 바뀌면 하는 건지. 그리고 쉼터의 사람들은요. 등에 기름은 계속 채웁니까?[/wary]」",
+    "en": "\"[wary]Um… they say the House is yours now. May I ask, then? What do we say at morning prayer? We never said it, there being no morning, but with a new master I wasn't sure. And the people in the sanctuary. Do we go on filling the lamp?[/wary]\""
    },
    "options": [
     {
@@ -45,8 +45,8 @@
   {
    "id": "free",
    "text": {
-    "ko": "「…저희가요?」 수사가 뒤를 돌아보고, 뒤에 선 수사들도 덩달아 자기 뒤를 돌아봅니다. 수사는 애꿎은 빈 물통만 들었다 놓습니다. 「정해 본 적이 없어서요. 저는, [slow]저는 물을 데우고 싶습니다.[/slow]」",
-    "en": "\"…Us?\" The friar looks behind him, and the friars behind him look behind them. He picks up an empty pail for no reason and puts it down again. \"We've never decided anything. I — [slow]I'd like to heat some water.[/slow]\""
+    "ko": "「[surprise]…저희가요?[/surprise]」 수사가 뒤를 돌아보고, 뒤에 선 수사들도 덩달아 자기 뒤를 돌아봅니다. 수사는 애꿎은 빈 물통만 들었다 놓습니다. 「정해 본 적이 없어서요. 저는, [slow]저는 물을 데우고 싶습니다.[/slow]」",
+    "en": "\"[surprise]…Us?[/surprise]\" The friar looks behind him, and the friars behind him look behind them. He picks up an empty pail for no reason and puts it down again. \"We've never decided anything. I — [slow]I'd like to heat some water.[/slow]\""
    },
    "effects": [
     {

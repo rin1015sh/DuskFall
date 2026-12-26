@@ -53,8 +53,8 @@
     {
       "id": "silent",
       "text": {
-        "ko": "이세른은 편지를 쥔 채 꼼짝도 하지 않습니다. 「[slow]…당신이 정해 줘요.[/slow] 내가 정해야 한다는 말은 옳지만, 나는 15년 전에도 남이 정한 대로 계산한 사람이에요.」",
-        "en": "Isern holds the letter and doesn't move at all. \"[slow]...You decide.[/slow] You're right that it ought to be me, but fifteen years ago, too, I was someone who calculated what others had decided.\""
+        "ko": "이세른은 편지를 쥔 채 꼼짝도 하지 않습니다. 「[sad][slow]…당신이 정해 줘요.[/slow] 내가 정해야 한다는 말은 옳지만, 나는 15년 전에도 남이 정한 대로 계산한 사람이에요.[/sad]」",
+        "en": "Isern holds the letter and doesn't move at all. \"[sad][slow]...You decide.[/slow] You're right that it ought to be me, but fifteen years ago, too, I was someone who calculated what others had decided.[/sad]\""
       },
       "options": [
         {
@@ -76,8 +76,8 @@
     {
       "id": "chose",
       "text": {
-        "ko": "이세른이 편지의 마지막 줄을 손톱으로 짚고 있습니다. 「깰게요. 마렌의 얼굴이 보고 싶어요. 더 그럴듯한 이유를 대고 싶은데, 그게 다라서 부끄럽네요.」 이세른이 서랍 바닥의 봉인을 누릅니다. 두 눈이 텅 비었다가, 잃었던 것이 밀려들듯 가득 찹니다. 「아. 그래. 그랬지. [fade]그날 내가—[/fade]」 이세른은 그 문장을 끝맺지 못합니다.",
-        "en": "Isern has a fingernail resting on the letter's last line. \"I'll break it. I want to see Maren's face. I'd like to offer you a better reason, but that's the whole of it, and I'm ashamed.\" She presses the seal at the bottom of the drawer. Her eyes go empty, and then they fill, as if everything lost were rushing back in. \"Ah. Yes. That's how it was. [fade]That day, I—[/fade]\" She can't finish the sentence."
+        "ko": "이세른이 편지의 마지막 줄을 손톱으로 짚고 있습니다. 「깰게요. 마렌의 얼굴이 보고 싶어요. 더 그럴듯한 이유를 대고 싶은데, 그게 다라서 부끄럽네요.」 이세른이 서랍 바닥의 봉인을 누릅니다. 두 눈이 텅 비었다가, 잃었던 것이 밀려들듯 가득 찹니다. 「[surprise]아. 그래. 그랬지. [fade]그날 내가—[/fade][/surprise]」 이세른은 그 문장을 끝맺지 못합니다.",
+        "en": "Isern has a fingernail resting on the letter's last line. \"I'll break it. I want to see Maren's face. I'd like to offer you a better reason, but that's the whole of it, and I'm ashamed.\" She presses the seal at the bottom of the drawer. Her eyes go empty, and then they fill, as if everything lost were rushing back in. \"[surprise]Ah. Yes. That's how it was. [fade]That day, I—[/fade][/surprise]\" She can't finish the sentence."
       },
       "effects": [
         {
@@ -94,8 +94,8 @@
     {
       "id": "restored",
       "text": {
-        "ko": "이세른이 봉인을 누르자 두 눈이 텅 비었다가 다시 가득 찹니다. 구부정하던 등이 곧게 펴져, 잠깐 다른 사람을 보는 것 같습니다. 「기억났어. 계산도, 마렌 얼굴도. [slow]그날 내가 웃은 것도.[/slow]」 이세른은 편지를 네모반듯하게 접습니다. 「[shake]빌어먹게 정확했네.[/shake] …고맙다는 말은 아직 할 줄 아는지 모르겠어.」",
-        "en": "Isern presses the seal, and her eyes go empty, then fill again. Her back straightens, and for a moment you could be looking at someone else. \"I remember. The calculation. Maren's face. [slow]That I smiled that day.[/slow]\" She folds the letter into a neat square. \"[shake]It was so damned exact.[/shake] ...As for thank you, I'm not sure I still know how.\""
+        "ko": "이세른이 봉인을 누르자 두 눈이 텅 비었다가 다시 가득 찹니다. 구부정하던 등이 곧게 펴져, 잠깐 다른 사람을 보는 것 같습니다. 「기억났어. 계산도, 마렌 얼굴도. [slow]그날 내가 웃은 것도.[/slow]」 이세른은 편지를 네모반듯하게 접습니다. 「[tired][shake]빌어먹게 정확했네.[/shake] …고맙다는 말은 아직 할 줄 아는지 모르겠어.[/tired]」",
+        "en": "Isern presses the seal, and her eyes go empty, then fill again. Her back straightens, and for a moment you could be looking at someone else. \"I remember. The calculation. Maren's face. [slow]That I smiled that day.[/slow]\" She folds the letter into a neat square. \"[tired][shake]It was so damned exact.[/shake] ...As for thank you, I'm not sure I still know how.[/tired]\""
       },
       "effects": [
         {

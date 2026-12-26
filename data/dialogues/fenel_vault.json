@@ -76,8 +76,8 @@
   {
    "id": "self",
    "text": {
-    "ko": "줄을 훑던 손가락이 뚝 멎고, 페넬이 그제야 고개를 듭니다. 「…저는 저녁의 집 문 앞에 놓여 있었대요. 이름표도 없이. 이름은 원장님이 지어 주셨고요. 그러니까 어느 장부엔가 저를 들여온 줄이 있어야 해요. 없으면 저는, [slow]셈 밖이에요.[/slow]」",
-    "en": "The finger stops dead, and at last Fenel looks up. \"…They tell me I was left at the door of the House. No name tag. The Abbess gave me the name. So there has to be a line, in some ledger, that enters me. If there isn't, then [slow]I'm not part of the sum.[/slow]\""
+    "ko": "줄을 훑던 손가락이 뚝 멎고, 페넬이 그제야 고개를 듭니다. 「[sad]…저는 저녁의 집 문 앞에 놓여 있었대요. 이름표도 없이. 이름은 원장님이 지어 주셨고요. 그러니까 어느 장부엔가 저를 들여온 줄이 있어야 해요. 없으면 저는, [slow]셈 밖이에요.[/slow][/sad]」",
+    "en": "The finger stops dead, and at last Fenel looks up. \"[sad]…They tell me I was left at the door of the House. No name tag. The Abbess gave me the name. So there has to be a line, in some ledger, that enters me. If there isn't, then [slow]I'm not part of the sum.[/slow][/sad]\""
    },
    "options": [
     {
@@ -112,8 +112,8 @@
   {
    "id": "share",
    "text": {
-    "ko": "당신이 이름을 하나씩 부르자 페넬이 전부 받아 적습니다. 한 번도 되묻지 않습니다. 「…교환이니까 저도 하나 드릴게요. 판결문은 [b]셋째 선반[/b]이에요. 간수장이 '태움'이라고 적어 놓고 태우지 않았어요. 거짓 기재예요. 사람을 때리는 것보다 나쁘죠.」",
-    "en": "You read out the names one after another, and Fenel writes down every one without asking you to repeat it. \"…It's an exchange, so here's one for you. The verdict is on the [b]third shelf[/b]. The Warden entered it as burned and never burned it. A false entry. That's worse than hitting a person.\""
+    "ko": "당신이 이름을 하나씩 부르자 페넬이 전부 받아 적습니다. 한 번도 되묻지 않습니다. 「[stern]…교환이니까 저도 하나 드릴게요. 판결문은 [b]셋째 선반[/b]이에요. 간수장이 '태움'이라고 적어 놓고 태우지 않았어요. 거짓 기재예요. 사람을 때리는 것보다 나쁘죠.[/stern]」",
+    "en": "You read out the names one after another, and Fenel writes down every one without asking you to repeat it. \"[stern]…It's an exchange, so here's one for you. The verdict is on the [b]third shelf[/b]. The Warden entered it as burned and never burned it. A false entry. That's worse than hitting a person.[/stern]\""
    },
    "effects": [
     {
@@ -134,8 +134,8 @@
   {
    "id": "found",
    "text": {
-    "ko": "페넬이 당신 손가락이 짚은 자리를 들여다봅니다. 「…원장님 글씨네요. 십구 년 전. '아이 하나. [slow]셈에 넣지 말 것.[/slow]'」 페넬은 장부를 덮었다가 다시 펴 보고, 또 덮습니다. 「칼레단으로 가야겠어요. 원본은 거기 있으니까.」",
-    "en": "Fenel leans in to see the place under your fingertip. \"…It's the Abbess's hand. Nineteen years ago. 'One child. [slow]Not to be counted.[/slow]'\" Fenel closes the ledger, opens it to look again, and closes it once more. \"I'll have to go to Calledan. That's where the original is.\""
+    "ko": "페넬이 당신 손가락이 짚은 자리를 들여다봅니다. 「[surprise]…원장님 글씨네요. 십구 년 전. '아이 하나. [slow]셈에 넣지 말 것.[/slow]'[/surprise]」 페넬은 장부를 덮었다가 다시 펴 보고, 또 덮습니다. 「칼레단으로 가야겠어요. 원본은 거기 있으니까.」",
+    "en": "Fenel leans in to see the place under your fingertip. \"[surprise]…It's the Abbess's hand. Nineteen years ago. 'One child. [slow]Not to be counted.[/slow]'[/surprise]\" Fenel closes the ledger, opens it to look again, and closes it once more. \"I'll have to go to Calledan. That's where the original is.\""
    },
    "effects": [
     {
@@ -176,8 +176,8 @@
   {
    "id": "race",
    "text": {
-    "ko": "페넬이 장부를 품에 꼭 안고 일어섭니다. 「싫은데요.」 그러면서 문까지 깔린 바닥 돌을 눈으로 하나씩 짚어 갑니다. 아무래도 달아날 길을 재는 모양입니다.",
-    "en": "Fenel stands up, hugging the ledger tight. \"No, thank you.\" As the words come out, those eyes are going over the floor stones one by one, all the way to the door. It looks very much like someone measuring an escape."
+    "ko": "페넬이 장부를 품에 꼭 안고 일어섭니다. 「[wary]싫은데요.[/wary]」 그러면서 문까지 깔린 바닥 돌을 눈으로 하나씩 짚어 갑니다. 아무래도 달아날 길을 재는 모양입니다.",
+    "en": "Fenel stands up, hugging the ledger tight. \"[wary]No, thank you.[/wary]\" As the words come out, those eyes are going over the floor stones one by one, all the way to the door. It looks very much like someone measuring an escape."
    },
    "options": [
     {
@@ -194,7 +194,7 @@
      "fail": "slip"
     },
     {
-     "fail_reply": {"ko": "「간수들은 스무 밤째 같은 길로만 걸어요. 이 시각에 이 계단은 비어 있고요. 적어 뒀거든요.」 말이 끝났을 때 페넬은 벌써 당신 옆을 지나 문밖에 있습니다. 장부도 함께 사라졌고, 계단에서 목소리만 올라옵니다. 「거짓 기재는 수고비에서 뺄게요!」", "en": "\"The turnkeys have walked the same route for twenty nights. At this hour these stairs are empty. I wrote it down.\" By the end of the sentence Fenel is already past you and out of the door. The ledger has gone too, and only a voice comes back up the stairs. \"I'm taking the false entry off your pay!\""}, "text": {
+     "fail_reply": {"ko": "「[proud]간수들은 스무 밤째 같은 길로만 걸어요. 이 시각에 이 계단은 비어 있고요. 적어 뒀거든요.[/proud]」 말이 끝났을 때 페넬은 벌써 당신 옆을 지나 문밖에 있습니다. 장부도 함께 사라졌고, 계단에서 목소리만 올라옵니다. 「[grin]거짓 기재는 수고비에서 뺄게요![/grin]」", "en": "\"[proud]The turnkeys have walked the same route for twenty nights. At this hour these stairs are empty. I wrote it down.[/proud]\" By the end of the sentence Fenel is already past you and out of the door. The ledger has gone too, and only a voice comes back up the stairs. \"[grin]I'm taking the false entry off your pay![/grin]\""}, "text": {
       "ko": "간수가 올라와요. 장부를 안고 있으면 볼만하겠네요.",
       "en": "There's a turnkey on the stairs. You'll make a fine sight, hugging that."
      },
@@ -218,8 +218,8 @@
   {
    "id": "beaten",
    "text": {
-    "ko": "페넬이 장부를 선반에 내려놓더니, 그 와중에도 모서리를 반듯하게 맞춥니다. 「…일 대 영으로 적어 둘게요. 다음 장에서 봬요.」",
-    "en": "Fenel puts the ledger down on the shelf and, even now, takes the time to square up its corners. \"…I'll enter that as one to nothing. See you on the next page.\""
+    "ko": "페넬이 장부를 선반에 내려놓더니, 그 와중에도 모서리를 반듯하게 맞춥니다. 「[tired]…일 대 영으로 적어 둘게요. 다음 장에서 봬요.[/tired]」",
+    "en": "Fenel puts the ledger down on the shelf and, even now, takes the time to square up its corners. \"[tired]…I'll enter that as one to nothing. See you on the next page.[/tired]\""
    },
    "effects": [
     {
@@ -240,8 +240,8 @@
   {
    "id": "slip",
    "text": {
-    "ko": "막아섰다고 생각한 순간, 페넬이 당신 겨드랑이 밑으로 쏙 빠져나갑니다. 장부도 함께 사라졌고, 계단에서 목소리만 올라옵니다. 「수고비는 두 배로 달아 뒀어요!」",
-    "en": "Just when you think you've blocked the way, Fenel ducks under your arm and is gone. So is the ledger, and only a voice comes back up the stairs. \"I've put you down for double!\""
+    "ko": "막아섰다고 생각한 순간, 페넬이 당신 겨드랑이 밑으로 쏙 빠져나갑니다. 장부도 함께 사라졌고, 계단에서 목소리만 올라옵니다. 「[grin]수고비는 두 배로 달아 뒀어요![/grin]」",
+    "en": "Just when you think you've blocked the way, Fenel ducks under your arm and is gone. So is the ledger, and only a voice comes back up the stairs. \"[grin]I've put you down for double![/grin]\""
    },
    "effects": [
     {

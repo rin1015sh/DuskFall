@@ -6,9 +6,9 @@
  "start": "a",
  "starts": [{"requires": ["lm_sand_burned"], "node": "dark"}, {"requires": ["lm_market_freed"], "node": "freed"}, {"requires": ["lm_share"], "node": "share"}],
  "nodes": [
-  {"id": "a", "text": {"ko": "노인이 편지 한 장을 쥐고 있습니다. 얼마나 자주 펴 보았는지 접힌 자리가 닳아서 갈라졌습니다. 「손주가 온다고 했어. 편지에 그랬지. 그래서 하루씩 사 두는 거야. 오는 날 굳어 있으면 안 되잖아.」", "en": "The old man is holding a letter. It has been opened so many times that it has worn through at the folds. \"My grandchild is coming. The letter said so. That's why I buy a day at a time. I can't be standing here stilled when they arrive.\""}, "end": true},
-  {"id": "freed", "text": {"ko": "노인이 텅 빈 모래 주머니를 만지작거립니다. 「여태 사다 쓴 날들 말이야. 그게 다 누구 거였는지, 이름이라도 알면 좋겠는데.」", "en": "The old man keeps turning an empty sand pouch over in his fingers. \"All those days I bought and used up. I wish I at least knew the names.\""}, "end": true},
-  {"id": "dark", "text": {"ko": "노인은 북문을 바라보고 앉아 있습니다. 손주가 온다면 그리로 올 겁니다. 당신을 알아보고 아주 천천히 웃습니다. 「[slow]…굳어도… 이쪽을 보고… 굳을 거야.[/slow]」", "en": "The old man sits facing the north gate. If his grandchild comes, that must be the way. He notices you and, very slowly, he smiles. \"[slow]...If I go still... I'll do it... facing this way.[/slow]\""}, "end": true},
+  {"id": "a", "text": {"ko": "노인이 편지 한 장을 쥐고 있습니다. 얼마나 자주 펴 보았는지 접힌 자리가 닳아서 갈라졌습니다. 「[smile]손주가 온다고 했어. 편지에 그랬지. 그래서 하루씩 사 두는 거야. 오는 날 굳어 있으면 안 되잖아.[/smile]」", "en": "The old man is holding a letter. It has been opened so many times that it has worn through at the folds. \"[smile]My grandchild is coming. The letter said so. That's why I buy a day at a time. I can't be standing here stilled when they arrive.[/smile]\""}, "end": true},
+  {"id": "freed", "text": {"ko": "노인이 텅 빈 모래 주머니를 만지작거립니다. 「[sad]여태 사다 쓴 날들 말이야. 그게 다 누구 거였는지, 이름이라도 알면 좋겠는데.[/sad]」", "en": "The old man keeps turning an empty sand pouch over in his fingers. \"[sad]All those days I bought and used up. I wish I at least knew the names.[/sad]\""}, "end": true},
+  {"id": "dark", "text": {"ko": "노인은 북문을 바라보고 앉아 있습니다. 손주가 온다면 그리로 올 겁니다. 당신을 알아보고 아주 천천히 웃습니다. 「[smile][slow]…굳어도… 이쪽을 보고… 굳을 거야.[/slow][/smile]」", "en": "The old man sits facing the north gate. If his grandchild comes, that must be the way. He notices you and, very slowly, he smiles. \"[smile][slow]...If I go still... I'll do it... facing this way.[/slow][/smile]\""}, "end": true},
   {"id": "share", "text": {"ko": "「조합에 말 좀 전해 주게. 하루 값이 또 올랐어.」", "en": "\"Put in a word with the Guild, would you? The price of a day's gone up again.\""}, "end": true}
  ],
  "source": "original"

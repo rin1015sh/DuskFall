@@ -13,8 +13,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "한 사람이 벽에 기대서서 사과를 깎고 있습니다. 길게 늘어진 껍질이 한 번도 끊어지지 않았습니다. 「여긴 가게가 아니에요. 그러니까 살 것도 없고, 팔 것도 없고, 저는 당신을 못 봤어요. …뭐 찾아요?」",
-    "en": "Someone is leaning on the wall, peeling an apple. The peel hangs down in one long strip, and it hasn't broken once. \"This isn't a shop. So there's nothing to buy, nothing to sell, and I never saw you. …What're you after?\""
+    "ko": "한 사람이 벽에 기대서서 사과를 깎고 있습니다. 길게 늘어진 껍질이 한 번도 끊어지지 않았습니다. 「[wary]여긴 가게가 아니에요. 그러니까 살 것도 없고, 팔 것도 없고, 저는 당신을 못 봤어요. …뭐 찾아요?[/wary]」",
+    "en": "Someone is leaning on the wall, peeling an apple. The peel hangs down in one long strip, and it hasn't broken once. \"[wary]This isn't a shop. So there's nothing to buy, nothing to sell, and I never saw you. …What're you after?[/wary]\""
    },
    "options": [
     {
@@ -74,8 +74,8 @@
   {
    "id": "tis",
    "text": {
-    "ko": "사과를 깎던 칼이 멈추고, 여태 이어지던 껍질이 툭 끊어집니다. 「아. 저 사람 살아 있었네. 제 첫 손님이에요. 가짜 금반지를 진짜 값에 사 줬어요. 다음 날 진짜 금반지를 가짜 값에 팔아먹고 갔고. 어느 쪽이 손해인지 아직도 계산 중이에요. 다섯 해째.」",
-    "en": "The knife stops, and the peel that had held all this time snaps. \"Oh. So that one's alive. My first customer. Bought a fake gold ring off me at the real price. Next day sold me a real one at the fake price. I'm still working out who lost. Five years now.\""
+    "ko": "사과를 깎던 칼이 멈추고, 여태 이어지던 껍질이 툭 끊어집니다. 「[surprise]아. 저 사람 살아 있었네. 제 첫 손님이에요. 가짜 금반지를 진짜 값에 사 줬어요. 다음 날 진짜 금반지를 가짜 값에 팔아먹고 갔고. 어느 쪽이 손해인지 아직도 계산 중이에요. 다섯 해째.[/surprise]」",
+    "en": "The knife stops, and the peel that had held all this time snaps. \"[surprise]Oh. So that one's alive. My first customer. Bought a fake gold ring off me at the real price. Next day sold me a real one at the fake price. I'm still working out who lost. Five years now.[/surprise]\""
    },
    "options": [
     {

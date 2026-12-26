@@ -19,7 +19,7 @@
     {"id": "a1", "text": {"ko": "「바깥. 바람 냄새가 났다. 감개는 셋이 돌리면 빠르다. 하나는 남아야 한다.」", "en": "\"Outside. We could smell the wind. Three can turn it fast. One has to stay.\""}, "effects": [{"type": "set_flag", "flag": "dead_gaol_eight_q1"}, {"type": "set_flag", "flag": "lg_drain_known"}], "options": [
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "ask"}
     ]},
-    {"id": "a2", "text": {"ko": "「[slow]이름을 불러 다오.[/slow] 번호 말고. 명부에 있다. 사십일부터 사십팔.」", "en": "\"[slow]Say our names.[/slow] Not the numbers. They're in the register. Forty-one to forty-eight.\""}, "effects": [{"type": "set_flag", "flag": "dead_gaol_eight_q2"}, {"type": "xp", "add": 40}], "options": [
+    {"id": "a2", "text": {"ko": "「[sad][slow]이름을 불러 다오.[/slow] 번호 말고. 명부에 있다. 사십일부터 사십팔.[/sad]」", "en": "\"[sad][slow]Say our names.[/slow] Not the numbers. They're in the register. Forty-one to forty-eight.[/sad]\""}, "effects": [{"type": "set_flag", "flag": "dead_gaol_eight_q2"}, {"type": "xp", "add": 40}], "options": [
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "ask"}
     ]},
     {"id": "rest", "text": {"ko": "쇠살을 붙들고 있던 손가락뼈들이 달그락 떨어져 내립니다. 여덟 사람이 한꺼번에 손을 놓았습니다.", "en": "The finger bones that were gripping the bars come loose with a clatter. All eight of them let go at once."}, "effects": [{"type": "set_flag", "flag": "dead_gaol_eight_done"}], "end": true}

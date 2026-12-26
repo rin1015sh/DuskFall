@@ -84,8 +84,8 @@
     {
       "id": "restored",
       "text": {
-        "ko": "이세른이 손끝에 밴 묵은 잉크를 문지르며 말합니다. 「이제 안 써. 쓸 필요가 없지. 얼굴이 선명하니까. 마렌 얼굴이 선명해지니까 내가 한 짓도 선명해졌어. [drop]둘이 한 묶음이더라.[/drop]」",
-        "en": "Isern rubs at the old ink on her fingertips while she talks. \"I've stopped. No need. His face is clear. Maren's face came clear, and so did what I did. [drop]Turns out they're one set.[/drop]\""
+        "ko": "이세른이 손끝에 밴 묵은 잉크를 문지르며 말합니다. 「[sad]이제 안 써. 쓸 필요가 없지. 얼굴이 선명하니까. 마렌 얼굴이 선명해지니까 내가 한 짓도 선명해졌어. [drop]둘이 한 묶음이더라.[/drop][/sad]」",
+        "en": "Isern rubs at the old ink on her fingertips while she talks. \"[sad]I've stopped. No need. His face is clear. Maren's face came clear, and so did what I did. [drop]Turns out they're one set.[/drop][/sad]\""
       },
       "options": [
         {
@@ -116,8 +116,8 @@
     {
       "id": "burned",
       "text": {
-        "ko": "이세른이 편지지를 돌려 당신에게 보여 줍니다. '마렌에게. 미안하다.'라고 적혀 있습니다. 「계속 쓰고는 있는데, 첫 줄이 바뀌었어요. 무엇이 미안한지 모르고 쓰는 사과라서, 이것도 사과로 쳐도 되는지는 아직 검산하지 못했어요.」",
-        "en": "Isern turns the page around so you can read it. It says, 'To Maren. I'm sorry.' \"I am still writing, but the first line has changed. It's an apology written without knowing what it's for, and I haven't yet checked whether that still counts as one.\""
+        "ko": "이세른이 편지지를 돌려 당신에게 보여 줍니다. '마렌에게. 미안하다.'라고 적혀 있습니다. 「[sad]계속 쓰고는 있는데, 첫 줄이 바뀌었어요. 무엇이 미안한지 모르고 쓰는 사과라서, 이것도 사과로 쳐도 되는지는 아직 검산하지 못했어요.[/sad]」",
+        "en": "Isern turns the page around so you can read it. It says, 'To Maren. I'm sorry.' \"[sad]I am still writing, but the first line has changed. It's an apology written without knowing what it's for, and I haven't yet checked whether that still counts as one.[/sad]\""
       },
       "options": [
         {
@@ -132,9 +132,9 @@
     {
       "id": "student",
       "text": {
-        "ko": "「그 노인이 나를 그렇게 불렀을 때 나는 기뻤어요. 정확히는 숨 한 번 쉴 동안이었는데, 그 한 번 때문에 나머지를 전부 의심하게 돼요.」",
-        "en": "\"When he called me that, I was glad. For the length of one breath, to be exact, and that one breath makes me doubt all the others.\""
-      }, "says": [{"requires": ["isern_memory_restored"], "text": {"ko": "이세른은 별 없는 하늘에서 눈을 떼지 않고 대답합니다. 「기뻤어. 숨 한 번 쉴 동안. 15년 전에는 더 오래 기뻤지. [slow]그게 일곱 명 값이었고.[/slow]」", "en": "Isern answers without taking her eyes off the starless sky. \"I was glad. For one breath. Fifteen years ago I was glad for longer. [slow]That cost seven people.[/slow]\""}}],
+        "ko": "「[sad]그 노인이 나를 그렇게 불렀을 때 나는 기뻤어요. 정확히는 숨 한 번 쉴 동안이었는데, 그 한 번 때문에 나머지를 전부 의심하게 돼요.[/sad]」",
+        "en": "\"[sad]When he called me that, I was glad. For the length of one breath, to be exact, and that one breath makes me doubt all the others.[/sad]\""
+      }, "says": [{"requires": ["isern_memory_restored"], "text": {"ko": "이세른은 별 없는 하늘에서 눈을 떼지 않고 대답합니다. 「[sad]기뻤어. 숨 한 번 쉴 동안. 15년 전에는 더 오래 기뻤지. [slow]그게 일곱 명 값이었고.[/slow][/sad]」", "en": "Isern answers without taking her eyes off the starless sky. \"[sad]I was glad. For one breath. Fifteen years ago I was glad for longer. [slow]That cost seven people.[/slow][/sad]\""}}],
       "options": [
         {
           "text": {
@@ -148,8 +148,8 @@
     {
       "id": "accuse",
       "text": {
-        "ko": "이세른이 변명 한마디 없이 당신을 똑바로 보다가 자리에서 일어섭니다. 「[drop]맞아. 공범이야.[/drop] 그럼 공범답게 주인에게 돌아가지. 칼레단에서 봐. 어느 쪽에 서 있을지는 그때 계산할게.」",
-        "en": "Isern looks straight at you, offers no excuse, and gets to her feet. \"[drop]Right. I am.[/drop] Then I'll do what accomplices do and go back to my master. See you in Calledan. Which side I'm on, I'll work out then.\""
+        "ko": "이세른이 변명 한마디 없이 당신을 똑바로 보다가 자리에서 일어섭니다. 「[stern][drop]맞아. 공범이야.[/drop] 그럼 공범답게 주인에게 돌아가지. 칼레단에서 봐. 어느 쪽에 서 있을지는 그때 계산할게.[/stern]」",
+        "en": "Isern looks straight at you, offers no excuse, and gets to her feet. \"[stern][drop]Right. I am.[/drop] Then I'll do what accomplices do and go back to my master. See you in Calledan. Which side I'm on, I'll work out then.[/stern]\""
       },
       "effects": [
         {
@@ -168,7 +168,7 @@
       "text": {
         "ko": "「별이요. 여기서는 뜨지 않지만 위치는 외우고 있어서, 지금 당신 머리 위에 류트자리가 있다는 것도 알아요. 정식 이름은 아니고 마렌이 붙인 거예요.」",
         "en": "\"Stars. They don't rise here, but I have their places by heart, so I know that the Lute is directly above your head just now. That isn't its proper name; Maren gave it that one.\""
-      }, "says": [{"requires": ["isern_memory_restored"], "text": {"ko": "이세른이 손가락으로 허공에 줄을 몇 개 그어 보입니다. 「별. 안 떠도 자리는 외우니까. 지금 당신 머리 위에 류트자리가 있어. 정식 이름 아니야. 마렌이 붙였어. 이제 기억나.」", "en": "Isern draws a few lines in the air with her finger. \"Stars. They don't rise, but I know their places. The Lute's right over your head. Not its proper name. Maren gave it that. I remember him doing it now.\""}}],
+      }, "says": [{"requires": ["isern_memory_restored"], "text": {"ko": "이세른이 손가락으로 허공에 줄을 몇 개 그어 보입니다. 「[smile]별. 안 떠도 자리는 외우니까. 지금 당신 머리 위에 류트자리가 있어. 정식 이름 아니야. 마렌이 붙였어. 이제 기억나.[/smile]」", "en": "Isern draws a few lines in the air with her finger. \"[smile]Stars. They don't rise, but I know their places. The Lute's right over your head. Not its proper name. Maren gave it that. I remember him doing it now.[/smile]\""}}],
       "options": [
         {
           "text": {

@@ -93,8 +93,8 @@
     {
       "id": "rine",
       "text": {
-        "ko": "「…딸. 리네. [b]다섯 살[/b]이었다.」 숫돌 소리가 멎습니다. 「다리 하나만 더 깎으면 됐는데. 생일에 주려고. 그날 관문 마을에서 나를 보러 오다가—」 토르방은 말을 잇지 않고 천으로 칼날을 닦습니다. 이미 닦은 데를 자꾸 또 닦습니다. 「지금 스물이겠지. 아니. 아직 다섯이겠군. 저 안은 시간이 안 가니까.」",
-        "en": "\"...My daughter. Rine. She was [b]five.[/b]\" The scrape of the whetstone stops. \"One more leg to carve. For her birthday. That day, she was coming from the gate village to see me —\" Torvan doesn't finish. He wipes the blade with a cloth, and goes on wiping the part he's already cleaned. \"She'd be twenty now. No. She'd still be five. Time doesn't move in there.\""
+        "ko": "「[sad]…딸. 리네. [b]다섯 살[/b]이었다.[/sad]」 숫돌 소리가 멎습니다. 「[sad]다리 하나만 더 깎으면 됐는데. 생일에 주려고. 그날 관문 마을에서 나를 보러 오다가—[/sad]」 토르방은 말을 잇지 않고 천으로 칼날을 닦습니다. 이미 닦은 데를 자꾸 또 닦습니다. 「[tired]지금 스물이겠지. 아니. 아직 다섯이겠군. 저 안은 시간이 안 가니까.[/tired]」",
+        "en": "\"[sad]...My daughter. Rine. She was [b]five.[/b][/sad]\" The scrape of the whetstone stops. \"[sad]One more leg to carve. For her birthday. That day, she was coming from the gate village to see me —[/sad]\" Torvan doesn't finish. He wipes the blade with a cloth, and goes on wiping the part he's already cleaned. \"[tired]She'd be twenty now. No. She'd still be five. Time doesn't move in there.[/tired]\""
       },
       "effects": [
         {
@@ -192,8 +192,8 @@
     {
       "id": "daily",
       "text": {
-        "ko": "「저녁밥. 우르사 스튜는 소금이 너무 많아.」 토르방은 불가에 누가 있는지부터 살피고 나서 목소리를 낮춥니다. 「[whisper]말하진 마라.[/whisper]」",
-        "en": "\"Dinner. Ursa's stew has too much salt.\" Torvan checks who's by the fire before he lowers his voice. \"[whisper]Don't tell her.[/whisper]\""
+        "ko": "「저녁밥. 우르사 스튜는 소금이 너무 많아.」 토르방은 불가에 누가 있는지부터 살피고 나서 목소리를 낮춥니다. 「[stern][whisper]말하진 마라.[/whisper][/stern]」",
+        "en": "\"Dinner. Ursa's stew has too much salt.\" Torvan checks who's by the fire before he lowers his voice. \"[stern][whisper]Don't tell her.[/whisper][/stern]\""
       },
       "options": [
         {
@@ -208,12 +208,12 @@
     {
       "id": "leaving",
       "text": {
-        "ko": "짐은 벌써 다 꾸려져 있습니다. 당신이 오기 전에 마음을 정한 모양입니다. 「난 [b]한 번[/b] 문을 닫았다. 두 번은 안 한다.」 토르방이 자리에서 일어섭니다. 「저 줄에 아이는 없었다. 다음엔 있을 거다. …잘 있어라.」",
-        "en": "The pack is already tied. He must have made up his mind before you came over. \"I shut a gate [b]once.[/b] I won't do it twice.\" Torvan gets to his feet. \"There were no children in that line. Next time there will be. ...Take care.\""
+        "ko": "짐은 벌써 다 꾸려져 있습니다. 당신이 오기 전에 마음을 정한 모양입니다. 「[stern]난 [b]한 번[/b] 문을 닫았다. 두 번은 안 한다.[/stern]」 토르방이 자리에서 일어섭니다. 「[stern]저 줄에 아이는 없었다. 다음엔 있을 거다. …잘 있어라.[/stern]」",
+        "en": "The pack is already tied. He must have made up his mind before you came over. \"[stern]I shut a gate [b]once.[/b] I won't do it twice.[/stern]\" Torvan gets to his feet. \"[stern]There were no children in that line. Next time there will be. ...Take care.[/stern]\""
       },
       "options": [
         {
-          "fail_reply": {"ko": "「혼자가 낫다. 너희랑 찾다간 또 누굴 줄에 묶어 보내겠지. 딸은 [b]내가[/b] 찾는다.」 토르방이 짐을 집니다. 그러고는 피난민 천막들 사이를 지나 바르탄 캠프 쪽으로 걸어갑니다. 당신이 지켜보는 동안 한 번도 돌아보지 않습니다.", "en": "\"Better alone. Look for her with you lot, and you'd be sending someone else off on a rope. [b]I'll[/b] find her.\" Torvan shoulders his pack and walks off between the refugee tents, toward the Vartan camp. You watch him go, and he doesn't look back once."}, "text": {
+          "fail_reply": {"ko": "「[stern]혼자가 낫다. 너희랑 찾다간 또 누굴 줄에 묶어 보내겠지. 딸은 [b]내가[/b] 찾는다.[/stern]」 토르방이 짐을 집니다. 그러고는 피난민 천막들 사이를 지나 바르탄 캠프 쪽으로 걸어갑니다. 당신이 지켜보는 동안 한 번도 돌아보지 않습니다.", "en": "\"[stern]Better alone. Look for her with you lot, and you'd be sending someone else off on a rope. [b]I'll[/b] find her.[/stern]\" Torvan shoulders his pack and walks off between the refugee tents, toward the Vartan camp. You watch him go, and he doesn't look back once."}, "text": {
             "ko": "경계 안에 당신 딸이 있어요. 혼자 가서 어떻게 찾을 건데요?",
             "en": "Your daughter's beyond the border. How do you mean to find her alone?"
           },
@@ -237,8 +237,8 @@
     {
       "id": "stays_bitter",
       "text": {
-        "ko": "토르방이 꾸려 둔 짐을 내려다봅니다. 떠나지는 않지만, 짐의 끈을 풀지도 않습니다. 「…딸 때문이다. 너희 때문이 아니라. 그걸 잊지 마.」",
-        "en": "Torvan looks down at the pack he tied. He isn't leaving, but he isn't untying it either. \"...For her. Not for you lot. Don't forget that.\""
+        "ko": "토르방이 꾸려 둔 짐을 내려다봅니다. 떠나지는 않지만, 짐의 끈을 풀지도 않습니다. 「[stern]…딸 때문이다. 너희 때문이 아니라. 그걸 잊지 마.[/stern]」",
+        "en": "Torvan looks down at the pack he tied. He isn't leaving, but he isn't untying it either. \"[stern]...For her. Not for you lot. Don't forget that.[/stern]\""
       },
       "effects": [
         {
@@ -251,8 +251,8 @@
     {
       "id": "gone",
       "text": {
-        "ko": "「딸은 내가 찾는다.」 토르방이 짐을 집니다. 그러고는 피난민 천막들 사이를 지나 바르탄 캠프 쪽으로 걸어갑니다. 당신이 지켜보는 동안 한 번도 돌아보지 않습니다.",
-        "en": "\"I'll find her myself.\" Torvan shoulders his pack and walks off between the refugee tents, toward the Vartan camp. You watch him go, and he doesn't look back once."
+        "ko": "「[stern]딸은 내가 찾는다.[/stern]」 토르방이 짐을 집니다. 그러고는 피난민 천막들 사이를 지나 바르탄 캠프 쪽으로 걸어갑니다. 당신이 지켜보는 동안 한 번도 돌아보지 않습니다.",
+        "en": "\"[stern]I'll find her myself.[/stern]\" Torvan shoulders his pack and walks off between the refugee tents, toward the Vartan camp. You watch him go, and he doesn't look back once."
       },
       "effects": [
         {

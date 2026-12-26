@@ -132,8 +132,8 @@
     {
       "id": "dream",
       "text": {
-        "ko": "당신은 다시 그 정원에 와 있습니다. 꽃잎은 여전히 떨어지지 않고 허공에 떠 있습니다. 노인이 다가와 당신 옆에 앉습니다. 노인: 「[wave]넘어오겠느냐?[/wave] 그래, 다들 결국에는 넘어오더구나. 너 같은 아이들이 전에도 일곱 있었는데, 얼마나 착했는지 나를 위해 해를 붙들어 주었단다. 걱정 마라, 이번에는 누구도 [slow]혼자 서 있지 않아도 된단다.[/slow]」",
-        "en": "You're in the garden again. The petals still hang in the air and never fall. The old man comes over and sits down beside you. Old man: \"[wave]Will you come across?[/wave] Yes, they all do, in the end. There were children like you once before, seven of them, and so good that they took hold of the sun for me. Don't you worry, child. This time no one will have to [slow]stand there alone.[/slow]\""
+        "ko": "당신은 다시 그 정원에 와 있습니다. 꽃잎은 여전히 떨어지지 않고 허공에 떠 있습니다. 노인이 다가와 당신 옆에 앉습니다. 노인: 「[smile][wave]넘어오겠느냐?[/wave] 그래, 다들 결국에는 넘어오더구나. 너 같은 아이들이 전에도 일곱 있었는데, 얼마나 착했는지 나를 위해 해를 붙들어 주었단다. 걱정 마라, 이번에는 누구도 [slow]혼자 서 있지 않아도 된단다.[/slow][/smile]」",
+        "en": "You're in the garden again. The petals still hang in the air and never fall. The old man comes over and sits down beside you. Old man: \"[smile][wave]Will you come across?[/wave] Yes, they all do, in the end. There were children like you once before, seven of them, and so good that they took hold of the sun for me. Don't you worry, child. This time no one will have to [slow]stand there alone.[/slow][/smile]\""
       },
       "effects": [
         {

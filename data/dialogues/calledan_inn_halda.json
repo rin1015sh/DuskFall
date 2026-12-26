@@ -13,8 +13,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "「왔네요. 문이 닫히기 전에 우리도 들어왔어요. 여관이 비어 있길래 불부터 피웠어요. 장작이 줄지를 않네요. 여기선 아무것도 안 줄어요. 그러니까 푹 쉬어요. 끝나기 전에 한 번은.」",
-    "en": "\"You made it. We slipped in before the gate closed. The inn was empty, so I lit the fire first. The wood never burns down. Nothing runs out here. So rest. Once, before it ends.\""
+    "ko": "「[smile]왔네요. 문이 닫히기 전에 우리도 들어왔어요. 여관이 비어 있길래 불부터 피웠어요. 장작이 줄지를 않네요. 여기선 아무것도 안 줄어요. 그러니까 푹 쉬어요. 끝나기 전에 한 번은.[/smile]」",
+    "en": "\"[smile]You made it. We slipped in before the gate closed. The inn was empty, so I lit the fire first. The wood never burns down. Nothing runs out here. So rest. Once, before it ends.[/smile]\""
    },
    "options": [
     {
@@ -119,8 +119,8 @@
   {
    "id": "vartan",
    "text": {
-    "ko": "「바르탄 댁 땅이 반이나 먹혔다네요. 영주님은 사람들을 데리고 경계 안으로 들어왔대요. 왕한테 뭘 바치러 간다나. 나는 그 댁에서 '바친다'는 소리만 나오면 목덜미가 서늘해요. 장작을 하나 더 넣어야겠네.」",
-    "en": "\"Half the Vartan land's been swallowed, I hear. The lord's come inside the border with some of his people. Off to make an offering to the King, they say. Whenever that house says 'offering', the back of my neck goes cold. I'd better put another log on.\""
+    "ko": "「[wary]바르탄 댁 땅이 반이나 먹혔다네요. 영주님은 사람들을 데리고 경계 안으로 들어왔대요. 왕한테 뭘 바치러 간다나. 나는 그 댁에서 '바친다'는 소리만 나오면 목덜미가 서늘해요. 장작을 하나 더 넣어야겠네.[/wary]」",
+    "en": "\"[wary]Half the Vartan land's been swallowed, I hear. The lord's come inside the border with some of his people. Off to make an offering to the King, they say. Whenever that house says 'offering', the back of my neck goes cold. I'd better put another log on.[/wary]\""
    },
    "options": [
     {
@@ -135,8 +135,8 @@
   {
    "id": "gob",
    "text": {
-    "ko": "「농가 고블린들이 버섯을 한 자루 보냈어요. '할매가 그랬다, 먹고 이겨라'래요. 국 끓여 놨으니까 먹고 가요. 내가 먼저 먹어 봤는데, 멀쩡해요.」",
-    "en": "\"The farm goblins sent a sack of mushrooms. 'Gran says eat and win,' it says. I've made soup, so have some before you go. I tried it first, and I'm still standing.\""
+    "ko": "「[smile]농가 고블린들이 버섯을 한 자루 보냈어요. '할매가 그랬다, 먹고 이겨라'래요. 국 끓여 놨으니까 먹고 가요. 내가 먼저 먹어 봤는데, 멀쩡해요.[/smile]」",
+    "en": "\"[smile]The farm goblins sent a sack of mushrooms. 'Gran says eat and win,' it says. I've made soup, so have some before you go. I tried it first, and I'm still standing.[/smile]\""
    },
    "options": [
     {

@@ -117,8 +117,8 @@
     {
       "id": "free_yielded",
       "text": {
-        "ko": "베스페론이 마지막 이름을 읽습니다. 자기 이름입니다. 그리고 해가 집니다. 늙은 왕은 고개를 젖혀 별을 올려다봅니다. 베스페론: 「[slow]…이렇게 생겼었지.[/slow]」",
-        "en": "Vesperon reads the last name, and it's his own. And then the sun sets. The old king tips back his head and looks up at the stars. Vesperon: \"[slow]...So this is what they looked like.[/slow]\""
+        "ko": "베스페론이 마지막 이름을 읽습니다. 자기 이름입니다. 그리고 해가 집니다. 늙은 왕은 고개를 젖혀 별을 올려다봅니다. 베스페론: 「[sad][slow]…이렇게 생겼었지.[/slow][/sad]」",
+        "en": "Vesperon reads the last name, and it's his own. And then the sun sets. The old king tips back his head and looks up at the stars. Vesperon: \"[sad][slow]...So this is what they looked like.[/slow][/sad]\""
       },
       "effects": [
         {

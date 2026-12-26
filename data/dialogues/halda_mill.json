@@ -49,8 +49,8 @@
     {
       "id": "well",
       "text": {
-        "ko": "「괜찮아요. 너무 괜찮아요. 기침하던 애도 뚝 그치고, 손톱은 깎을 일이 없고. 그런데 이다 아주머니가 매일 같은 노래를 불러요. 부를 때마다 새로 배운 노래래요.」",
-        "en": "\"We're fine. Too fine. The boy with the cough just stopped, and nobody's needed to cut their nails. But Ida sings the same song every day. And every day she says it's one she's just learned.\""
+        "ko": "「[wary]괜찮아요. 너무 괜찮아요. 기침하던 애도 뚝 그치고, 손톱은 깎을 일이 없고. 그런데 이다 아주머니가 매일 같은 노래를 불러요. 부를 때마다 새로 배운 노래래요.[/wary]」",
+        "en": "\"[wary]We're fine. Too fine. The boy with the cough just stopped, and nobody's needed to cut their nails. But Ida sings the same song every day. And every day she says it's one she's just learned.[/wary]\""
       },
       "options": [
         {

@@ -35,8 +35,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "이렌이 반쯤 비쳐 보이는 첫 줄 앞에 서서 한 사람의 얼굴을 들여다봅니다. 「…이분. 제가 처음 모셔 온 분이에요. 열 살쯤 된 여자아이— 아니, 아니에요. 할머니였어요. 제가 손을 잡았어요. 이렇게 흐렸나요? [tremble]이렇게… 비쳐 보였나요?[/tremble]」",
-        "en": "Iren stands before the half-transparent first row, looking into one face. \"...This one. The first person I brought. A girl of about ten — no. No. An old woman. I held her hand. Was she this faded? [tremble]This... see-through?[/tremble]\""
+        "ko": "이렌이 반쯤 비쳐 보이는 첫 줄 앞에 서서 한 사람의 얼굴을 들여다봅니다. 「[surprise]…이분. 제가 처음 모셔 온 분이에요. 열 살쯤 된 여자아이— 아니, 아니에요. 할머니였어요. 제가 손을 잡았어요. 이렇게 흐렸나요? [tremble]이렇게… 비쳐 보였나요?[/tremble][/surprise]」",
+        "en": "Iren stands before the half-transparent first row, looking into one face. \"[surprise]...This one. The first person I brought. A girl of about ten — no. No. An old woman. I held her hand. Was she this faded? [tremble]This... see-through?[/tremble][/surprise]\""
       },
       "options": [
         {
@@ -81,8 +81,8 @@
     {
       "id": "truth",
       "text": {
-        "ko": "등 뒤에서 원장의 상냥한 목소리가 들려옵니다. 원장 세레이 담: 「멈춘 게 아니란다, 이렌. 기다리는 거야. 왕께서 해를 잡으시는 날, 이분들 남은 시간이 그 손이 되고, 왕께서 모두 돌려주실 거야. [slow]너도.[/slow]」 그 말에 이렌이 숨을 들이쉽니다. 「…저도요? 제 시간도요?」",
-        "en": "The Abbess's gentle voice comes from behind you. Abbess Serei Dahm: \"They haven't stopped, Iren. They're waiting. The day the King catches the sun, their time becomes his hand, and he'll return everyone. [slow]You too.[/slow]\" At that, Iren draws a breath. \"...Me too? My time too?\""
+        "ko": "등 뒤에서 원장의 상냥한 목소리가 들려옵니다. 원장 세레이 담: 「[smile]멈춘 게 아니란다, 이렌. 기다리는 거야. 왕께서 해를 잡으시는 날, 이분들 남은 시간이 그 손이 되고, 왕께서 모두 돌려주실 거야. [slow]너도.[/slow][/smile]」 그 말에 이렌이 숨을 들이쉽니다. 「[surprise]…저도요? 제 시간도요?[/surprise]」",
+        "en": "The Abbess's gentle voice comes from behind you. Abbess Serei Dahm: \"[smile]They haven't stopped, Iren. They're waiting. The day the King catches the sun, their time becomes his hand, and he'll return everyone. [slow]You too.[/slow][/smile]\" At that, Iren draws a breath. \"[surprise]...Me too? My time too?[/surprise]\""
       },
       "options": [
         {
@@ -93,7 +93,7 @@
           "goto": "faith"
         },
         {
-          "fail_reply": {"ko": "이렌은 당신의 말을 듣고 원장을 돌아봅니다. 원장은 그저 고개를 끄덕여 줍니다. 「저장고라면… 저는 창고지기예요? 아니에요. 왕께서 돌려주실 거예요. 그렇게 말씀하셨어요.」 이렌은 첫 줄 할머니의 소매를 여며 줍니다. 「저는… 믿어야 해요. 안 믿으면, [tremble]제가 이분들한테 한 게 뭐가 돼요?[/tremble]」", "en": "Iren hears you, then looks round at the Abbess. She only nods to him. \"If it's a storehouse... then what am I, its keeper? No. The King will return them. He said so.\" He closes the old woman's sleeve for her. \"I... have to believe it. If I don't, [tremble]then what is it I did to them?[/tremble]\""}, "text": {
+          "fail_reply": {"ko": "이렌은 당신의 말을 듣고 원장을 돌아봅니다. 원장은 그저 고개를 끄덕여 줍니다. 「[fear]저장고라면… 저는 창고지기예요? 아니에요. 왕께서 돌려주실 거예요. 그렇게 말씀하셨어요.[/fear]」 이렌은 첫 줄 할머니의 소매를 여며 줍니다. 「[sad]저는… 믿어야 해요. 안 믿으면, [tremble]제가 이분들한테 한 게 뭐가 돼요?[/tremble][/sad]」", "en": "Iren hears you, then looks round at the Abbess. She only nods to him. \"[fear]If it's a storehouse... then what am I, its keeper? No. The King will return them. He said so.[/fear]\" He closes the old woman's sleeve for her. \"[sad]I... have to believe it. If I don't, [tremble]then what is it I did to them?[/tremble][/sad]\""}, "text": {
             "ko": "이건 자비가 아니라 저장고예요.",
             "en": "This isn't mercy. It's a storehouse."
           },
@@ -106,7 +106,7 @@
           "fail": "faith"
         },
         {
-          "fail_reply": {"ko": "이렌은 하스킨의 손을 놓았던 제 손을 내려다봅니다. 「그분은 돌아갈 데가 있었어요. 손녀가 있었고요. 이분들은… 놓아 드리면 어디로 가세요? 왕께서 돌려주실 거예요.」 이렌은 그 손으로 첫 줄 할머니의 소매를 여며 줍니다. 「저는… 믿어야 해요. 안 믿으면, [tremble]제가 이분들한테 한 게 뭐가 돼요?[/tremble]」", "en": "Iren looks down at the hand that let go of Haskin's. \"He had somewhere to go back to. He had a granddaughter. These people... if I let go, where do they go? The King will return them.\" With that same hand he closes the old woman's sleeve. \"I... have to believe it. If I don't, [tremble]then what is it I did to them?[/tremble]\""}, "text": {
+          "fail_reply": {"ko": "이렌은 하스킨의 손을 놓았던 제 손을 내려다봅니다. 「[sad]그분은 돌아갈 데가 있었어요. 손녀가 있었고요. 이분들은… 놓아 드리면 어디로 가세요? 왕께서 돌려주실 거예요.[/sad]」 이렌은 그 손으로 첫 줄 할머니의 소매를 여며 줍니다. 「[sad]저는… 믿어야 해요. 안 믿으면, [tremble]제가 이분들한테 한 게 뭐가 돼요?[/tremble][/sad]」", "en": "Iren looks down at the hand that let go of Haskin's. \"[sad]He had somewhere to go back to. He had a granddaughter. These people... if I let go, where do they go? The King will return them.[/sad]\" With that same hand he closes the old woman's sleeve. \"[sad]I... have to believe it. If I don't, [tremble]then what is it I did to them?[/tremble][/sad]\""}, "text": {
             "ko": "하스킨 씨 손은 놓았잖아요. 놓아도 된다는 걸 당신은 알아요.",
             "en": "You let go of Haskin's hand. You know it can be done."
           },
@@ -133,8 +133,8 @@
     {
       "id": "faith",
       "text": {
-        "ko": "이렌은 첫 줄 할머니의 소매를 가만히 여며 줍니다. 「왕께서 돌려주실 거예요. 그렇게 말씀하셨어요. 저는… 믿어야 해요. 안 믿으면, [tremble]제가 이분들한테 한 게 뭐가 돼요?[/tremble]」",
-        "en": "Iren quietly closes the old woman's sleeve for her. \"The King will return them. He said so. I... have to believe it. If I don't, [tremble]then what is it I did to them?[/tremble]\""
+        "ko": "이렌은 첫 줄 할머니의 소매를 가만히 여며 줍니다. 「[sad]왕께서 돌려주실 거예요. 그렇게 말씀하셨어요. 저는… 믿어야 해요. 안 믿으면, [tremble]제가 이분들한테 한 게 뭐가 돼요?[/tremble][/sad]」",
+        "en": "Iren quietly closes the old woman's sleeve for her. \"[sad]The King will return them. He said so. I... have to believe it. If I don't, [tremble]then what is it I did to them?[/tremble][/sad]\""
       },
       "effects": [
         {
@@ -147,8 +147,8 @@
     {
       "id": "turned",
       "text": {
-        "ko": "이렌이 두르고 있던 흰 천을 벗어 첫 줄 할머니의 발치에 놓습니다. 반듯하게 접으려는데 모서리가 자꾸 어긋납니다. 「원장님. 저는 이제 이분들 손을 못 잡겠어요. 잡으면, 무게가 느껴져요. [slow]15년 치가요.[/slow] …죄송해요.」",
-        "en": "Iren takes off his white mantle and lays it at the old woman's feet. He tries to fold it neatly, but he can't get the corners to meet. \"Abbess. I can't hold their hands anymore. When I do, I feel the weight. [slow]Fifteen years of it.[/slow] ...I'm sorry.\""
+        "ko": "이렌이 두르고 있던 흰 천을 벗어 첫 줄 할머니의 발치에 놓습니다. 반듯하게 접으려는데 모서리가 자꾸 어긋납니다. 「[sad]원장님. 저는 이제 이분들 손을 못 잡겠어요. 잡으면, 무게가 느껴져요. [slow]15년 치가요.[/slow] …죄송해요.[/sad]」",
+        "en": "Iren takes off his white mantle and lays it at the old woman's feet. He tries to fold it neatly, but he can't get the corners to meet. \"[sad]Abbess. I can't hold their hands anymore. When I do, I feel the weight. [slow]Fifteen years of it.[/slow] ...I'm sorry.[/sad]\""
       },
       "effects": [
         {
@@ -165,8 +165,8 @@
     {
       "id": "freed",
       "text": {
-        "ko": "이렌이 첫 줄 할머니의 손을 두 손으로 감쌉니다. 「아프시겠죠. 남은 시간만큼. …그래도 그 시간은 이분들 거예요. 제가 모셔 왔으니까, [drop]제가 깨울게요.[/drop] 말리지 말아 주세요, 원장님.」",
-        "en": "Iren takes the old woman's hand in both of his. \"It'll hurt them. For whatever time they have left. ...But that time is theirs. I brought them. [drop]I'll wake them.[/drop] Please don't stop me, Abbess.\""
+        "ko": "이렌이 첫 줄 할머니의 손을 두 손으로 감쌉니다. 「[stern]아프시겠죠. 남은 시간만큼. …그래도 그 시간은 이분들 거예요. 제가 모셔 왔으니까, [drop]제가 깨울게요.[/drop] 말리지 말아 주세요, 원장님.[/stern]」",
+        "en": "Iren takes the old woman's hand in both of his. \"[stern]It'll hurt them. For whatever time they have left. ...But that time is theirs. I brought them. [drop]I'll wake them.[/drop] Please don't stop me, Abbess.[/stern]\""
       },
       "effects": [
         {
@@ -187,8 +187,8 @@
     {
       "id": "after_faith",
       "text": {
-        "ko": "이렌이 눈을 감고 기도하고 있습니다. 모은 손끝으로 빛이 비쳐 나옵니다. 「…믿어야 해요.」",
-        "en": "Iren is praying with his eyes shut. Light shows through his joined fingertips. \"...I have to believe.\""
+        "ko": "이렌이 눈을 감고 기도하고 있습니다. 모은 손끝으로 빛이 비쳐 나옵니다. 「[sad]…믿어야 해요.[/sad]」",
+        "en": "Iren is praying with his eyes shut. Light shows through his joined fingertips. \"[sad]...I have to believe.[/sad]\""
       },
       "end": true
     }

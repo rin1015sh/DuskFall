@@ -23,8 +23,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "줄지어 선 꺼진 가로등 끝에서, 등 하나가 레오닉 쪽을 비춥니다. 「열한 해 동안 네 눈으로 저녁 밖을 보았다, 내 눈. 덕분에 고를 수 있었지. 어느 마을이 다음인지.」 그러고 나서 점등인은 나머지 일행에게 고개를 숙입니다. 「값을 받으러 왔습니다. 반쪽 해를 지닌 눈 하나. 영원히.」",
-        "en": "At the end of a row of dead streetlamps, one lamp turns its light on Leonic. \"For eleven years I looked beyond the evening through you, my eyes. That is how I chose. Which village would be next.\" And then the Lamplighter bows to the rest of you. \"I have come to collect. One eye that bears the half-sun. Forever.\""
+        "ko": "줄지어 선 꺼진 가로등 끝에서, 등 하나가 레오닉 쪽을 비춥니다. 「[proud]열한 해 동안 네 눈으로 저녁 밖을 보았다, 내 눈. 덕분에 고를 수 있었지. 어느 마을이 다음인지.[/proud]」 그러고 나서 점등인은 나머지 일행에게 고개를 숙입니다. 「값을 받으러 왔습니다. 반쪽 해를 지닌 눈 하나. 영원히.」",
+        "en": "At the end of a row of dead streetlamps, one lamp turns its light on Leonic. \"[proud]For eleven years I looked beyond the evening through you, my eyes. That is how I chose. Which village would be next.[/proud]\" And then the Lamplighter bows to the rest of you. \"I have come to collect. One eye that bears the half-sun. Forever.\""
       },
       "options": [
         {
@@ -83,8 +83,8 @@
     {
       "id": "leonic",
       "text": {
-        "ko": "레오닉: 「…제 눈으로 고르셨다고요. 다음 마을을. 그러면 아버지 장부의 일흔 명은, 제가, [tremble]제가 인사를 드리고 지나온 분들이었습니까.[/tremble]」 레오닉은 고개를 들지 못하는데, 레오닉의 그림자가 먼저 고개를 듭니다.",
-        "en": "Leonic: \"...You chose with my eyes. The next village. Then the seventy in my father's ledger, were they, [tremble]were they people I had stopped to wish good day?[/tremble]\" Leonic can't raise her head. Her shadow raises its own before she does."
+        "ko": "레오닉: 「[sad]…제 눈으로 고르셨다고요. 다음 마을을. 그러면 아버지 장부의 일흔 명은, 제가, [tremble]제가 인사를 드리고 지나온 분들이었습니까.[/tremble][/sad]」 레오닉은 고개를 들지 못하는데, 레오닉의 그림자가 먼저 고개를 듭니다.",
+        "en": "Leonic: \"[sad]...You chose with my eyes. The next village. Then the seventy in my father's ledger, were they, [tremble]were they people I had stopped to wish good day?[/tremble][/sad]\" Leonic can't raise her head. Her shadow raises its own before she does."
       },
       "options": [
         {
@@ -108,7 +108,7 @@
           "fail": "insist"
         },
         {
-          "fail_reply": {"ko": "레오닉은 모자를 벗고 다른 값을 부르려 합니다. 하지만 등불이 얼굴을 비추자 눈을 내리깔고 맙니다. 「모자를 벗으니 열두 살 때 얼굴 그대로구나, 내 눈. 그때도 값을 깎지는 못했지. 눈 하나, 영원히. 그 밖의 것은 받지 않는다.」", "en": "Leonic takes off her hat and tries to name a different price. But the lamp shines in her face, and she lowers her eyes. \"Without the hat you have the very face you had at twelve, my eyes. You could not bargain me down then, either. One eye, forever. I accept nothing else.\""}, "text": {
+          "fail_reply": {"ko": "레오닉은 모자를 벗고 다른 값을 부르려 합니다. 하지만 등불이 얼굴을 비추자 눈을 내리깔고 맙니다. 「[stern]모자를 벗으니 열두 살 때 얼굴 그대로구나, 내 눈. 그때도 값을 깎지는 못했지. 눈 하나, 영원히. 그 밖의 것은 받지 않는다.[/stern]」", "en": "Leonic takes off her hat and tries to name a different price. But the lamp shines in her face, and she lowers her eyes. \"[stern]Without the hat you have the very face you had at twelve, my eyes. You could not bargain me down then, either. One eye, forever. I accept nothing else.[/stern]\""}, "text": {
             "ko": "모자 벗은 얼굴로 말해요, 레오닉. 다른 값을 부르겠다고.",
             "en": "Tell him bareheaded, Leonic, the way you told us. You're naming a different price."
           },
@@ -164,8 +164,8 @@
     {
       "id": "broken",
       "text": {
-        "ko": "레오닉이 모자를 벗고 자기 그림자를 밟습니다. 천이 찢어지는 것 같은 소리가 납니다. 레오닉: 「[drop]계약은 끝났습니다.[/drop] 예의상 드리는 말씀이 아닙니다.」 등불이 흔들립니다. 「그럼 네 아버지 땅도 끝났다, 내 눈.」 멀리 경계 쪽에서 빛의 벽이 한 걸음 내딛는 것이 보입니다.",
-        "en": "Leonic takes off her hat and steps on her own shadow. You hear a sound like cloth tearing. Leonic: \"[drop]The pact is over.[/drop] I do not say so out of courtesy.\" The lamp wavers. \"Then so is your father's land, my eyes.\" And far away, at the border, you see the wall of light take a step forward."
+        "ko": "레오닉이 모자를 벗고 자기 그림자를 밟습니다. 천이 찢어지는 것 같은 소리가 납니다. 레오닉: 「[stern][drop]계약은 끝났습니다.[/drop] 예의상 드리는 말씀이 아닙니다.[/stern]」 등불이 흔들립니다. 「[stern]그럼 네 아버지 땅도 끝났다, 내 눈.[/stern]」 멀리 경계 쪽에서 빛의 벽이 한 걸음 내딛는 것이 보입니다.",
+        "en": "Leonic takes off her hat and steps on her own shadow. You hear a sound like cloth tearing. Leonic: \"[stern][drop]The pact is over.[/drop] I do not say so out of courtesy.[/stern]\" The lamp wavers. \"[stern]Then so is your father's land, my eyes.[/stern]\" And far away, at the border, you see the wall of light take a step forward."
       },
       "effects": [
         {
@@ -182,8 +182,8 @@
     {
       "id": "reneg",
       "text": {
-        "ko": "레오닉이 허리를 곧게 폅니다. 레오닉: 「그림자 하나의 눈을 드리겠습니다. 반쪽 해를 지닌 자의 그림자, [b]제 것입니다.[/b]」 점등인이 소리 없이 웃습니다. 「영리해졌구나. 받으마.」 그러자 그림자가 땅에 납작하게 붙습니다. 레오닉이 걸음을 옮겨도 그림자의 모양은 바뀌지 않습니다.",
-        "en": "Leonic straightens her back. Leonic: \"I offer you the eye of a shadow. The shadow of one who bears the half-sun: [b]mine.[/b]\" The Lamplighter laughs without making a sound. \"You have grown clever. Accepted.\" At that, the shadow goes flat against the ground. When Leonic takes a step, its shape no longer changes."
+        "ko": "레오닉이 허리를 곧게 폅니다. 레오닉: 「[stern]그림자 하나의 눈을 드리겠습니다. 반쪽 해를 지닌 자의 그림자, [b]제 것입니다.[/b][/stern]」 점등인이 소리 없이 웃습니다. 「[smile]영리해졌구나. 받으마.[/smile]」 그러자 그림자가 땅에 납작하게 붙습니다. 레오닉이 걸음을 옮겨도 그림자의 모양은 바뀌지 않습니다.",
+        "en": "Leonic straightens her back. Leonic: \"[stern]I offer you the eye of a shadow. The shadow of one who bears the half-sun: [b]mine.[/b][/stern]\" The Lamplighter laughs without making a sound. \"[smile]You have grown clever. Accepted.[/smile]\" At that, the shadow goes flat against the ground. When Leonic takes a step, its shape no longer changes."
       },
       "effects": [
         {
@@ -193,6 +193,6 @@
       ],
       "end": true
     },
-    {"id": "paid", "text": {"ko": "레오닉이 모자를 깊이 눌러쓰고 일행을 둘러봅니다. 입술이 조금씩 움직입니다. 아무래도 사람을 세고 있는 것 같습니다. 레오닉: 「[slow]…하나와 이천.[/slow]」 레오닉의 손이 한 사람을 가리킵니다. 손은 떨리지 않습니다. 등불이 그쪽으로 기웁니다.", "en": "Leonic pulls her hat down low and looks round at the party. Her lips are moving slightly, and you realise that she's counting. Leonic: \"[slow]...One, and two thousand.[/slow]\" She points at one of you, and her hand doesn't shake. The lamp leans that way."}, "effects": [{"type": "set_flag", "flag": "leonic_paid_with_ally"}, {"type": "brand", "op": "lend_ally", "by": "leonic"}], "end": true, "pose": "point"}
+    {"id": "paid", "text": {"ko": "레오닉이 모자를 깊이 눌러쓰고 일행을 둘러봅니다. 입술이 조금씩 움직입니다. 아무래도 사람을 세고 있는 것 같습니다. 레오닉: 「[sad][slow]…하나와 이천.[/slow][/sad]」 레오닉의 손이 한 사람을 가리킵니다. 손은 떨리지 않습니다. 등불이 그쪽으로 기웁니다.", "en": "Leonic pulls her hat down low and looks round at the party. Her lips are moving slightly, and you realise that she's counting. Leonic: \"[sad][slow]...One, and two thousand.[/slow][/sad]\" She points at one of you, and her hand doesn't shake. The lamp leans that way."}, "effects": [{"type": "set_flag", "flag": "leonic_paid_with_ally"}, {"type": "brand", "op": "lend_ally", "by": "leonic"}], "end": true, "pose": "point"}
   ]
 }

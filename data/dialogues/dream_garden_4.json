@@ -21,8 +21,8 @@
     {
       "id": "petals",
       "text": {
-        "ko": "「그래, 다 떨어졌지. 그런데 잘 보렴, 하나도 끝나지는 않았단다. 떨어진 채로 이렇게 다 여기 있지 않느냐.」 노인이 꽃잎 한 장을 집어 당신에게 들어 보입니다. 「[wave]끝이 없는 세상[/wave]이라는 건 이런 거란다. 무서우냐?」",
-        "en": "\"Yes, all of them. But look closely, and you'll see that not one of them has ended. They've fallen, and here they all still are.\" The old man picks up a petal and holds it out for you to see. \"That's all [wave]a world without endings[/wave] is, child. Does it frighten you?\""
+        "ko": "「그래, 다 떨어졌지. 그런데 잘 보렴, 하나도 끝나지는 않았단다. 떨어진 채로 이렇게 다 여기 있지 않느냐.」 노인이 꽃잎 한 장을 집어 당신에게 들어 보입니다. 「[smile][wave]끝이 없는 세상[/wave]이라는 건 이런 거란다. 무서우냐?[/smile]」",
+        "en": "\"Yes, all of them. But look closely, and you'll see that not one of them has ended. They've fallen, and here they all still are.\" The old man picks up a petal and holds it out for you to see. \"[smile]That's all [wave]a world without endings[/wave] is, child. Does it frighten you?[/smile]\""
       },
       "options": [
         {
@@ -66,8 +66,8 @@
     {
       "id": "accept",
       "text": {
-        "ko": "손등의 반원이 차올라 온전한 원이 됩니다. [gold]해[/gold] 하나가 통째로 당신 손에 들어 있는데, 이상하게도 뜨겁지 않습니다. 「…고맙구나. 네 손이라면 이 늙은이도 마음을 놓을 수 있겠다. 끝을 남길지 없앨지는 그때 가서 네가 정하렴.」",
-        "en": "The half-circle on your hand fills in until it's a whole circle. There's an entire [gold]sun[/gold] in your hand now, and strangely enough, it doesn't burn. \"...Thank you. If it's to be your hand, then even this old man can rest easy. Whether to keep endings or be rid of them, you can decide when the time comes.\""
+        "ko": "손등의 반원이 차올라 온전한 원이 됩니다. [gold]해[/gold] 하나가 통째로 당신 손에 들어 있는데, 이상하게도 뜨겁지 않습니다. 「[smile]…고맙구나. 네 손이라면 이 늙은이도 마음을 놓을 수 있겠다. 끝을 남길지 없앨지는 그때 가서 네가 정하렴.[/smile]」",
+        "en": "The half-circle on your hand fills in until it's a whole circle. There's an entire [gold]sun[/gold] in your hand now, and strangely enough, it doesn't burn. \"[smile]...Thank you. If it's to be your hand, then even this old man can rest easy. Whether to keep endings or be rid of them, you can decide when the time comes.[/smile]\""
       },
       "effects": [
         {
@@ -80,8 +80,8 @@
     {
       "id": "refuse",
       "text": {
-        "ko": "노인은 내민 손을 거두지 못한 채 당신의 손을 바라봅니다. 「세 번째로 내민 손인데, 뿌리치는구나.」 웃고는 있는데, 얼굴의 주름이 그제야 모두 보입니다. 「그러면 내 손이 네게 닿을 일은 없겠지. [slow]네 손은 끝내 내 것이 아니었던 게야.[/slow]」",
-        "en": "The old man is looking at your hand, and he can't seem to draw back his own. \"The third time I've offered it, and you pull away.\" He's smiling, but now you can see every line in his face. \"Then my hand won't ever reach you. [slow]Yours was never going to be mine, was it.[/slow]\""
+        "ko": "노인은 내민 손을 거두지 못한 채 당신의 손을 바라봅니다. 「[sad]세 번째로 내민 손인데, 뿌리치는구나.[/sad]」 웃고는 있는데, 얼굴의 주름이 그제야 모두 보입니다. 「[sad]그러면 내 손이 네게 닿을 일은 없겠지. [slow]네 손은 끝내 내 것이 아니었던 게야.[/slow][/sad]」",
+        "en": "The old man is looking at your hand, and he can't seem to draw back his own. \"[sad]The third time I've offered it, and you pull away.[/sad]\" He's smiling, but now you can see every line in his face. \"[sad]Then my hand won't ever reach you. [slow]Yours was never going to be mine, was it.[/slow][/sad]\""
       },
       "effects": [
         {
@@ -91,6 +91,6 @@
       ],
       "end": true
     },
-  {"id": "tint", "text": {"ko": "노인이 당신 손을 자기 손 옆에 나란히 놓습니다. 두 손의 색이 똑같습니다. 「보기 좋구나. 이것 보렴. 이렇게 두니 [slow]어느 쪽이 누구 손인지[/slow] 나도 잘 모르겠구나.」", "en": "The old man lays your hand down beside his own. The two of them are exactly the same colour. \"It suits you. Look at that. Side by side like this, I can hardly tell myself [slow]which of them is whose.[/slow]\""}, "options": [{"text": {"ko": "(내 손을 빼낸다. 이쪽이 내 손이다)", "en": "(Pull back a hand. This one is mine)"}, "goto": "greet"}]}
+  {"id": "tint", "text": {"ko": "노인이 당신 손을 자기 손 옆에 나란히 놓습니다. 두 손의 색이 똑같습니다. 「[smile]보기 좋구나. 이것 보렴. 이렇게 두니 [slow]어느 쪽이 누구 손인지[/slow] 나도 잘 모르겠구나.[/smile]」", "en": "The old man lays your hand down beside his own. The two of them are exactly the same colour. \"[smile]It suits you. Look at that. Side by side like this, I can hardly tell myself [slow]which of them is whose.[/slow][/smile]\""}, "options": [{"text": {"ko": "(내 손을 빼낸다. 이쪽이 내 손이다)", "en": "(Pull back a hand. This one is mine)"}, "goto": "greet"}]}
   ]
 }

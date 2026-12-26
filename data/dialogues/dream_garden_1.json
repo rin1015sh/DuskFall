@@ -19,8 +19,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "저녁 빛이 든 정원입니다. 떨어지던 꽃잎들이 공중에 그대로 멈춰 있습니다. 백발의 노인이 시든 꽃 하나를 두 손으로 받치고 앉아 있다가, 당신을 보고 고개를 듭니다. 「아, 왔구나. 이리 와서 앉거라. [wave]여기서는 아무것도 서두르지 않아도 된단다.[/wave]」",
-        "en": "You're in a garden, in evening light. The petals that were falling have simply stopped in the air. A white-haired old man sits cupping a withered flower in both hands, and he looks up when he sees you. \"Ah, there you are. Come and sit by me. [wave]There's nothing here, you know, that needs to be hurried.[/wave]\""
+        "ko": "저녁 빛이 든 정원입니다. 떨어지던 꽃잎들이 공중에 그대로 멈춰 있습니다. 백발의 노인이 시든 꽃 하나를 두 손으로 받치고 앉아 있다가, 당신을 보고 고개를 듭니다. 「[smile]아, 왔구나. 이리 와서 앉거라. [wave]여기서는 아무것도 서두르지 않아도 된단다.[/wave][/smile]」",
+        "en": "You're in a garden, in evening light. The petals that were falling have simply stopped in the air. A white-haired old man sits cupping a withered flower in both hands, and he looks up when he sees you. \"[smile]Ah, there you are. Come and sit by me. [wave]There's nothing here, you know, that needs to be hurried.[/wave][/smile]\""
       },
       "auto": [
         {
@@ -87,8 +87,8 @@
     {
       "id": "who",
       "text": {
-        "ko": "「늙은이지. 보다시피 정원 일을 하는. 이름은, 글쎄, 이름 같은 것은 다 끝난 사람들 묘비에나 새기는 것이라서 아직 끝나지 않은 나는 쓸 일이 별로 없단다.」",
-        "en": "\"An old man who keeps a garden, as you see. A name? Well, names are what they carve on the stones of people who are finished, and since I'm not finished yet, I've very little use for mine.\""
+        "ko": "「[smile]늙은이지. 보다시피 정원 일을 하는. 이름은, 글쎄, 이름 같은 것은 다 끝난 사람들 묘비에나 새기는 것이라서 아직 끝나지 않은 나는 쓸 일이 별로 없단다.[/smile]」",
+        "en": "\"[smile]An old man who keeps a garden, as you see. A name? Well, names are what they carve on the stones of people who are finished, and since I'm not finished yet, I've very little use for mine.[/smile]\""
       },
       "options": [
         {
@@ -133,8 +133,8 @@
     {
       "id": "cost",
       "text": {
-        "ko": "노인이 웃습니다. 「대가라. 젊은 사람들은 늘 셈부터 하더구나. 쓰면 쓸수록 저녁이 네 몸에 조금씩 더 오래 머물 게다. 그뿐이야. 그리고 저녁은, 있어 보면 알겠지만, [wave]참 따뜻하단다.[/wave]」",
-        "en": "The old man smiles. \"What it costs. The young always begin with the sums. The more you use it, the longer the evening will linger in you, a little at a time. That's all. And the evening is [wave]so very warm[/wave], as you'll find once you've sat in it.\""
+        "ko": "노인이 웃습니다. 「[smile]대가라. 젊은 사람들은 늘 셈부터 하더구나. 쓰면 쓸수록 저녁이 네 몸에 조금씩 더 오래 머물 게다. 그뿐이야. 그리고 저녁은, 있어 보면 알겠지만, [wave]참 따뜻하단다.[/wave][/smile]」",
+        "en": "The old man smiles. \"[smile]What it costs. The young always begin with the sums. The more you use it, the longer the evening will linger in you, a little at a time. That's all. And the evening is [wave]so very warm[/wave], as you'll find once you've sat in it.[/smile]\""
       },
       "options": [
         {
@@ -156,8 +156,8 @@
     {
       "id": "accept",
       "text": {
-        "ko": "「그래, 착하구나.」 당신 손등의 반원이 [gold]호박빛[/gold]으로 달아오릅니다. 막 떨어지려던 꽃잎 하나가 공중에 멈춰 섭니다. 「끝이라는 건 고를 수 있는 것이고, 너는 그걸 고르지 않아도 된단다. 그 말만 기억해 두렴.」",
-        "en": "\"There. Good child.\" The half-circle on your hand begins to glow [gold]amber[/gold]. A petal that was just about to fall stops still in the air. \"An ending is a thing one chooses, and you needn't ever choose it. Only remember that much for me.\""
+        "ko": "「[smile]그래, 착하구나.[/smile]」 당신 손등의 반원이 [gold]호박빛[/gold]으로 달아오릅니다. 막 떨어지려던 꽃잎 하나가 공중에 멈춰 섭니다. 「끝이라는 건 고를 수 있는 것이고, 너는 그걸 고르지 않아도 된단다. 그 말만 기억해 두렴.」",
+        "en": "\"[smile]There. Good child.[/smile]\" The half-circle on your hand begins to glow [gold]amber[/gold]. A petal that was just about to fall stops still in the air. \"An ending is a thing one chooses, and you needn't ever choose it. Only remember that much for me.\""
       },
       "effects": [
         {
@@ -192,8 +192,8 @@
     {
       "id": "flower",
       "text": {
-        "ko": "노인이 꽃을 더 꼭 감쌉니다. 「놓으면 떨어지고, 떨어지면 그걸로 끝인데, 그래도 놓으라는 말이구나. …너는 아직 젊어서 그 말을 쉽게 하는 거란다.」",
-        "en": "The old man cups the flower closer. \"If I let go it will fall, and once it's fallen that's the end of it, and still you tell me to let go. ...You're young yet, child. That's why it's so easy for you to say.\""
+        "ko": "노인이 꽃을 더 꼭 감쌉니다. 「[sad]놓으면 떨어지고, 떨어지면 그걸로 끝인데, 그래도 놓으라는 말이구나. …너는 아직 젊어서 그 말을 쉽게 하는 거란다.[/sad]」",
+        "en": "The old man cups the flower closer. \"[sad]If I let go it will fall, and once it's fallen that's the end of it, and still you tell me to let go. ...You're young yet, child. That's why it's so easy for you to say.[/sad]\""
       },
       "options": [
         {

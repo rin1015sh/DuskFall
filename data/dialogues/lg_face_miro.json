@@ -6,7 +6,7 @@
  "attitude": "friendly",
  "start": "greet",
  "nodes": [
-  {"id": "greet", "text": {"ko": "똑똑똑. 미로가 기둥을 두드리는 소리입니다. 그러고는 굳어 버린 사람들을 한 명씩 찾아다니며 어깨를 살살 두드립니다. 「혹시 안에서 듣고 있을까 봐요. 들리는 건 중요하거든요.」", "en": "Knock, knock, knock. That's Miro, rapping on a pillar. Then Miro goes around the people who have stopped, one at a time, and taps each of them gently on the shoulder. \"In case they can hear, in there. It matters, being heard.\""}, "options": [{"text": {"ko": "(옆 사람 어깨를 같이 두드린다. 똑똑똑)", "en": "(Tap the next shoulder along with Miro. Knock, knock, knock)"}, "effects": [{"type": "end"}]}]}
+  {"id": "greet", "text": {"ko": "똑똑똑. 미로가 기둥을 두드리는 소리입니다. 그러고는 굳어 버린 사람들을 한 명씩 찾아다니며 어깨를 살살 두드립니다. 「[smile]혹시 안에서 듣고 있을까 봐요. 들리는 건 중요하거든요.[/smile]」", "en": "Knock, knock, knock. That's Miro, rapping on a pillar. Then Miro goes around the people who have stopped, one at a time, and taps each of them gently on the shoulder. \"[smile]In case they can hear, in there. It matters, being heard.[/smile]\""}, "options": [{"text": {"ko": "(옆 사람 어깨를 같이 두드린다. 똑똑똑)", "en": "(Tap the next shoulder along with Miro. Knock, knock, knock)"}, "effects": [{"type": "end"}]}]}
  ],
  "source": "original"
 }

@@ -15,7 +15,7 @@
     {"id": "gob", "text": {"ko": "「움푹 땅에 고블린 한 무리가 있다 들었소. 데려오면 머릿수대로 쳐 주겠소. 사슬은 우리 쪽에서 준비하고.」 브렉은 무슨 말을 더 하려다가 그만둡니다. 당신이 묻지 않은 이야기인 모양입니다. 「…밥은 진짜로 나오오.」", "en": "\"I hear there's a goblin band in the hollow. Bring them in and I pay by the head. We supply the chains.\" Brek is about to add something, and thinks better of it. It must be something you haven't asked. \"...The food's real.\""}, "effects": [{"type": "set_flag", "flag": "vartan_recruiter_met"}], "options": [
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
     ]},
-    {"id": "estate", "text": {"ko": "「경계 바로 앞인데 경계가 안 넘어오는 땅이오. 영주님 덕이라고들 하오. 어떻게 하시는지는… [whisper]나는 광산 일만 보오.[/whisper]」", "en": "\"Right up against the border, but the border never crosses it. Thanks to the lord, they say. As to how he does it... [whisper]I only see to the mines.[/whisper]\""}, "options": [
+    {"id": "estate", "text": {"ko": "「[wary]경계 바로 앞인데 경계가 안 넘어오는 땅이오. 영주님 덕이라고들 하오. 어떻게 하시는지는… [whisper]나는 광산 일만 보오.[/whisper][/wary]」", "en": "\"[wary]Right up against the border, but the border never crosses it. Thanks to the lord, they say. As to how he does it... [whisper]I only see to the mines.[/whisper][/wary]\""}, "options": [
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
     ]},
     {"id": "leave", "text": {"ko": "「마음 바뀌면 오시오. 나는 여기 있으니.」", "en": "\"Come back if you change your mind. I'll be here.\""}, "end": true},

@@ -68,7 +68,7 @@
       "text": {
         "ko": "「15년 전의 식을 고치려면 지워지는 것으로 써야 해요. 잉크로 쓴 건 지울 수 없으니까요.」 이세른이 손끝에 묻은 하얀 가루를 가만히 들여다봅니다. 「…사람도 그런지는 아직 증명하지 못했어요.」",
         "en": "\"To correct an equation fifteen years old, one has to write in something that rubs out. Ink can't be erased.\" Isern studies the white dust on her fingertips. \"...Whether that holds for people, I haven't yet been able to prove.\""
-      }, "says": [{"requires": ["isern_memory_restored"], "text": {"ko": "「내 식을 고치러 가니까. 지워지는 걸로 써야지. 잉크로 썼다가 15년이 갔어.」 이세른이 손끝에 묻은 가루를 탁탁 털어 냅니다. 「…사람도 고쳐지는지는 몰라. [b]증명 안 됐어.[/b]」", "en": "\"I'm going to correct my own equation. You use something that rubs out. I used ink, and it cost fifteen years.\" Isern slaps the dust off her fingertips. \"...Whether people can be corrected, I don't know. [b]Not proven.[/b]\""}}],
+      }, "says": [{"requires": ["isern_memory_restored"], "text": {"ko": "「[stern]내 식을 고치러 가니까. 지워지는 걸로 써야지. 잉크로 썼다가 15년이 갔어.[/stern]」 이세른이 손끝에 묻은 가루를 탁탁 털어 냅니다. 「…사람도 고쳐지는지는 몰라. [b]증명 안 됐어.[/b]」", "en": "\"[stern]I'm going to correct my own equation. You use something that rubs out. I used ink, and it cost fifteen years.[/stern]\" Isern slaps the dust off her fingertips. \"...Whether people can be corrected, I don't know. [b]Not proven.[/b]\""}}],
       "options": [
         {
           "text": {

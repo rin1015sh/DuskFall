@@ -57,8 +57,8 @@
     {
       "id": "iren",
       "text": {
-        "ko": "이렌이 앞으로 나섭니다. 숨이 멎었다가, 다시 이어집니다. 이렌: 「…죽지 않고, 영원히 멈추는 거죠. 제가 원하던 거였어요.」 그러고는 빛에 가만히 손을 대 봅니다. 이렌: 「따뜻하네요. 이렇게 될 줄은 몰랐는데. 가요. 올라가요. 별은… [fade]다음에.[/fade]」",
-        "en": "Iren steps forward. His breath stops, and then it starts again. Iren: \"...Never dying, just stopping forever. It's what I wanted.\" Gently, he puts a hand into the light. Iren: \"It's warm. I didn't think it'd be like this. Go. Go up. The stars... [fade]another time.[/fade]\""
+        "ko": "이렌이 앞으로 나섭니다. 숨이 멎었다가, 다시 이어집니다. 이렌: 「…죽지 않고, 영원히 멈추는 거죠. 제가 원하던 거였어요.」 그러고는 빛에 가만히 손을 대 봅니다. 이렌: 「[smile]따뜻하네요. 이렇게 될 줄은 몰랐는데. 가요. 올라가요. 별은… [fade]다음에.[/fade][/smile]」",
+        "en": "Iren steps forward. His breath stops, and then it starts again. Iren: \"...Never dying, just stopping forever. It's what I wanted.\" Gently, he puts a hand into the light. Iren: \"[smile]It's warm. I didn't think it'd be like this. Go. Go up. The stars... [fade]another time.[/fade][/smile]\""
       },
       "effects": [
         {
@@ -80,8 +80,8 @@
     {
       "id": "isern",
       "text": {
-        "ko": "이세른이 빛줄기가 닿는 바닥을 눈으로 재어 봅니다. 이세른: 「일곱째 점은 내가 계산한 자리야. 그러니 거기 설 사람을 고르라면, 정확히는, 나 말고 답이 없지.」 그러고는 당신을 돌아봅니다. 이세른: 「계산은 맞아. 이번에도. [drop]가.[/drop]」",
-        "en": "Isern measures with her eyes the spot where the beam meets the floor. Isern: \"The seventh point is the place I calculated. So if someone has to be chosen to stand in it, there is, to be precise, no answer but me.\" Then she looks back at you. Isern: \"The calculation is right. Again. [drop]Go.[/drop]\""
+        "ko": "이세른이 빛줄기가 닿는 바닥을 눈으로 재어 봅니다. 이세른: 「[proud]일곱째 점은 내가 계산한 자리야. 그러니 거기 설 사람을 고르라면, 정확히는, 나 말고 답이 없지.[/proud]」 그러고는 당신을 돌아봅니다. 이세른: 「계산은 맞아. 이번에도. [drop]가.[/drop]」",
+        "en": "Isern measures with her eyes the spot where the beam meets the floor. Isern: \"[proud]The seventh point is the place I calculated. So if someone has to be chosen to stand in it, there is, to be precise, no answer but me.[/proud]\" Then she looks back at you. Isern: \"The calculation is right. Again. [drop]Go.[/drop]\""
       }, "says": [{"requires": ["!isern_memory_restored"], "text": {"ko": "이세른이 빛줄기가 닿는 바닥을 눈으로 재어 봅니다. 이세른: 「일곱째 점은, 벽의 글씨가 맞다면, 제가 계산한 자리예요. 그러니 거기 설 사람을 고르라면 정확히는 저 말고 답이 없는 셈이죠.」 그러고는 당신을 돌아봅니다. 이세른: 「계산은 맞아요. 기억은 안 나지만요. [drop]가요.[/drop]」", "en": "Isern measures with her eyes the spot where the beam meets the floor. Isern: \"The seventh point, if that is my writing on the wall, is a place that I calculated. If someone has to be chosen to stand in it, there is, to be precise, no answer but me.\" Then she looks back at you. Isern: \"The calculation is right, though I don't remember making it. [drop]Go.[/drop]\""}}],
       "effects": [
         {

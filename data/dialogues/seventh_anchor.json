@@ -50,8 +50,8 @@
     {
       "id": "father",
       "text": {
-        "ko": "카스가 웃습니다. 놀란 얼굴은 아닙니다. 「그분답습니다. 직접은 못 오시고. 끊으시면 저는 끝납니다. 그건 괜찮습니다. 문제는 [b]해가 빨리 진다는 겁니다.[/b] 아버지는 그걸 해방이라고 믿으십니다. 왕은 그날을 기다립니다. 지는 해를 잡으려고요. 닻이 빨리 끊길수록 그날도 빨리 옵니다.」",
-        "en": "Kas laughs. He doesn't look surprised. \"That's him. Can't come himself. If you cut it, I end. That's quite all right. The trouble is that [b]the sun will set sooner.[/b] My father believes that's freedom. The King is waiting for that day, to catch the sun as it falls. The faster the anchors break, the sooner it comes.\""
+        "ko": "카스가 웃습니다. 놀란 얼굴은 아닙니다. 「[smile]그분답습니다. 직접은 못 오시고. 끊으시면 저는 끝납니다. 그건 괜찮습니다. 문제는 [b]해가 빨리 진다는 겁니다.[/b] 아버지는 그걸 해방이라고 믿으십니다. 왕은 그날을 기다립니다. 지는 해를 잡으려고요. 닻이 빨리 끊길수록 그날도 빨리 옵니다.[/smile]」",
+        "en": "Kas laughs. He doesn't look surprised. \"[smile]That's him. Can't come himself. If you cut it, I end. That's quite all right. The trouble is that [b]the sun will set sooner.[/b] My father believes that's freedom. The King is waiting for that day, to catch the sun as it falls. The faster the anchors break, the sooner it comes.[/smile]\""
       },
       "effects": [
         {
@@ -72,8 +72,8 @@
     {
       "id": "want",
       "text": {
-        "ko": "「…그걸 물어보신 분은 처음입니다.」 카스는 한동안 대답을 찾지 못합니다. 「[slow]끝내고 싶습니다.[/slow] 근무가 이렇게 길 줄은 몰랐습니다. 하지만 원하는 것과 해야 하는 건 다릅니다. 아버지도 그걸 아셔서 못 올라오시는 겁니다.」",
-        "en": "\"...You're the first to ask me that.\" It takes Kas a while to find the answer. \"[slow]I want it to end.[/slow] I didn't expect the watch to be this long. But what I want and what I must do are different things. My father knows that too. That's why he can't climb up here.\""
+        "ko": "「[surprise]…그걸 물어보신 분은 처음입니다.[/surprise]」 카스는 한동안 대답을 찾지 못합니다. 「[slow]끝내고 싶습니다.[/slow] 근무가 이렇게 길 줄은 몰랐습니다. 하지만 원하는 것과 해야 하는 건 다릅니다. 아버지도 그걸 아셔서 못 올라오시는 겁니다.」",
+        "en": "\"[surprise]...You're the first to ask me that.[/surprise]\" It takes Kas a while to find the answer. \"[slow]I want it to end.[/slow] I didn't expect the watch to be this long. But what I want and what I must do are different things. My father knows that too. That's why he can't climb up here.\""
       },
       "options": [
         {

@@ -67,8 +67,8 @@
     {
       "id": "breath",
       "text": {
-        "ko": "「멈추는 게 아니라 쉬는 거예요. 아팠을 때는 한 번 들이쉬는 데 손을 꼭 쥐어야 했거든요. 그래서 가끔, 보는 분이 없을 때 쉬어요. …들켰네요.」",
-        "en": "\"It isn't stopping, it's resting. When I was ill, I had to clench my fists for every breath in. So sometimes, when nobody's looking, I rest. ...You caught me.\""
+        "ko": "「[smile]멈추는 게 아니라 쉬는 거예요. 아팠을 때는 한 번 들이쉬는 데 손을 꼭 쥐어야 했거든요. 그래서 가끔, 보는 분이 없을 때 쉬어요. …들켰네요.[/smile]」",
+        "en": "\"[smile]It isn't stopping, it's resting. When I was ill, I had to clench my fists for every breath in. So sometimes, when nobody's looking, I rest. ...You caught me.[/smile]\""
       },
       "options": [
         {
@@ -105,8 +105,8 @@
     {
       "id": "oldman",
       "text": {
-        "ko": "「당신이 그러자고 하셔서요. …아니, 거짓말이네요. 그분 손이 저 아팠을 때처럼 떨렸어요. 데려가지 않은 분은, 그분이 처음이에요. [whisper]원장님께는 말하지 말아 주세요.[/whisper]」",
-        "en": "\"Because you said so. ...No, that's a lie. His hands shook the way mine did when I was ill. He's the first one I ever didn't take. [whisper]Please don't tell the Abbess.[/whisper]\""
+        "ko": "「[sad]당신이 그러자고 하셔서요. …아니, 거짓말이네요. 그분 손이 저 아팠을 때처럼 떨렸어요. 데려가지 않은 분은, 그분이 처음이에요. [whisper]원장님께는 말하지 말아 주세요.[/whisper][/sad]」",
+        "en": "\"[sad]Because you said so. ...No, that's a lie. His hands shook the way mine did when I was ill. He's the first one I ever didn't take. [whisper]Please don't tell the Abbess.[/whisper][/sad]\""
       },
       "options": [
         {
@@ -121,8 +121,8 @@
     {
       "id": "daily",
       "text": {
-        "ko": "이렌은 그제야 숟가락을 들어 스튜를 한 입 떠먹습니다. 「먹어요. 경계 밖에서는 맛이 나거든요. 저녁 안에서는 뭘 먹어도 처음 한 입 맛만 계속 나요. 아. 우르사 님 스튜는… 소금이 많네요. 좋아요.」",
-        "en": "Only now does Iren pick up his spoon and try a mouthful of the stew. \"I do. Outside the border, food has a taste. Inside the evening, everything tastes like the first bite, over and over. Ah. Ursa's stew is... very salty. I like it.\""
+        "ko": "이렌은 그제야 숟가락을 들어 스튜를 한 입 떠먹습니다. 「[smile]먹어요. 경계 밖에서는 맛이 나거든요. 저녁 안에서는 뭘 먹어도 처음 한 입 맛만 계속 나요. 아. 우르사 님 스튜는… 소금이 많네요. 좋아요.[/smile]」",
+        "en": "Only now does Iren pick up his spoon and try a mouthful of the stew. \"[smile]I do. Outside the border, food has a taste. Inside the evening, everything tastes like the first bite, over and over. Ah. Ursa's stew is... very salty. I like it.[/smile]\""
       },
       "options": [
         {

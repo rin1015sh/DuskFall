@@ -22,8 +22,8 @@
     {
       "id": "what",
       "text": {
-        "ko": "「내가 있지. 그리고 네가 묻고 싶어 하는 것들의 답도 있단다. 전부는 아니고. 늙은이는 늘 조금 남겨 두어야 다음에 또 찾아와 주지 않겠느냐.」",
-        "en": "\"I am. And so are the answers to the things you've been wanting to ask. Not quite all of them. An old man has to keep a little back, or who would ever come and see him twice?\""
+        "ko": "「[smile]내가 있지. 그리고 네가 묻고 싶어 하는 것들의 답도 있단다. 전부는 아니고. 늙은이는 늘 조금 남겨 두어야 다음에 또 찾아와 주지 않겠느냐.[/smile]」",
+        "en": "\"[smile]I am. And so are the answers to the things you've been wanting to ask. Not quite all of them. An old man has to keep a little back, or who would ever come and see him twice?[/smile]\""
       },
       "options": [
         {
@@ -38,8 +38,8 @@
     {
       "id": "flower",
       "text": {
-        "ko": "노인이 자기 빈손을 내려다봅니다. 「떨어졌단다. 네가 내 손을 뿌리친 날이었는지 다른 날이었는지, 이제는 잘 모르겠구나. 상관없다. [slow]꽃은 또 있으니까.[/slow]」",
-        "en": "The old man looks down at his own empty hands. \"It fell. Whether that was the day you pulled away from me or some other day, I can't quite tell anymore. It doesn't matter. [slow]There are other flowers.[/slow]\""
+        "ko": "노인이 자기 빈손을 내려다봅니다. 「[sad]떨어졌단다. 네가 내 손을 뿌리친 날이었는지 다른 날이었는지, 이제는 잘 모르겠구나. 상관없다. [slow]꽃은 또 있으니까.[/slow][/sad]」",
+        "en": "The old man looks down at his own empty hands. \"[sad]It fell. Whether that was the day you pulled away from me or some other day, I can't quite tell anymore. It doesn't matter. [slow]There are other flowers.[/slow][/sad]\""
       },
       "options": [
         {
@@ -91,8 +91,8 @@
     {
       "id": "refuse",
       "text": {
-        "ko": "「그래도 된단다. 문은 늘— 아, 이 말은 전에도 했던가. 기다리고 있으마.」 노인은 멋쩍게 웃으면서 손을 거둡니다.",
-        "en": "\"That's quite all right. The door is always— ah, have I said that one already? I'll be waiting for you.\" The old man smiles, a little embarrassed, and takes back his hand."
+        "ko": "「[smile]그래도 된단다. 문은 늘— 아, 이 말은 전에도 했던가. 기다리고 있으마.[/smile]」 노인은 멋쩍게 웃으면서 손을 거둡니다.",
+        "en": "\"[smile]That's quite all right. The door is always— ah, have I said that one already? I'll be waiting for you.[/smile]\" The old man smiles, a little embarrassed, and takes back his hand."
       },
       "effects": [
         {

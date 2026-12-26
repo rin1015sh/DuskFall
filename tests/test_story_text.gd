@@ -208,3 +208,18 @@ func test_device_words_fit_the_device() -> void:
 func test_plain_reading_needs_no_roll() -> void:
 	var ex := {"id": "sign", "dc": 0, "success": {"text": {"ko": "읽힌다", "en": "Read"}}, "fail": {"text": {"ko": "모르겠다", "en": "No"}}}
 	assert_eq(str(load("res://scripts/rules/interact.gd").examine({}, null, ex)["result"]["text"]["ko"]), "읽힌다")
+
+
+## 표정 표식은 초상 창구가 아는 표정이어야 하고, 대화 데이터의 표식은 여닫음이 맞는다
+func test_mood_marks_are_faces() -> void:
+	var P: GDScript = load("res://scenes/ui/pixel_portrait.gd")
+	for m: String in TalkText.MOODS + TalkText.TONE_MOOD.values():
+		assert_true(P.MOODS.has(m) and (TalkText.TAGS.has(m) or m in TalkText.TONE_MOOD.values()), m)
+	var marked := 0
+	for d: Dictionary in RulesDB.entries_ro("dialogue"):
+		var text := JSON.stringify(d)
+		for m: String in TalkText.MOODS:
+			marked += text.count("[%s]" % m)
+			assert_eq(text.count("[%s]" % m), text.count("[/%s]" % m), "%s %s" % [d["id"], m])
+	assert_true(marked > 2000, "표정을 단 말(한·영) %d" % marked)
+	assert_eq(TalkText.pages("「[calm][shout]와라.[/shout][/calm]」")[0]["mood"], "calm")

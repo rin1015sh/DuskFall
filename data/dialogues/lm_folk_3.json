@@ -6,8 +6,8 @@
  "start": "a",
  "starts": [{"requires": ["lm_sand_burned"], "node": "dark"}, {"requires": ["lm_market_freed"], "node": "freed"}, {"requires": ["lm_share"], "node": "share"}],
  "nodes": [
-  {"id": "a", "text": {"ko": "「저 앞에 마흔 명이에요. 한 시간 사려고 두 시간 섰어요. 웃기죠? 웃을 시간도 아까운데.」", "en": "\"Forty people ahead of me. I've stood two hours to buy one. Funny, isn't it? I can't even spare the time to laugh.\""}, "end": true},
-  {"id": "freed", "text": {"ko": "「줄이 없어졌어요. 저도 모르게 그 자리에 계속 서 있었네.」", "en": "\"The line's gone. I've just been standing where it was.\""}, "end": true},
+  {"id": "a", "text": {"ko": "「[tired]저 앞에 마흔 명이에요. 한 시간 사려고 두 시간 섰어요. 웃기죠? 웃을 시간도 아까운데.[/tired]」", "en": "\"[tired]Forty people ahead of me. I've stood two hours to buy one. Funny, isn't it? I can't even spare the time to laugh.[/tired]\""}, "end": true},
+  {"id": "freed", "text": {"ko": "「[surprise]줄이 없어졌어요. 저도 모르게 그 자리에 계속 서 있었네.[/surprise]」", "en": "\"[surprise]The line's gone. I've just been standing where it was.[/surprise]\""}, "end": true},
   {"id": "dark", "text": {"ko": "여행자가 손에 쥔 밧줄을 흔들어 보입니다. 「[slow]줄을… 서 있어요.[/slow] 이번엔… 밧줄이요.」", "en": "The traveler gives the rope a little shake to show you. \"[slow]I'm standing... in line.[/slow] This time... it's a rope.\""}, "end": true},
   {"id": "share", "text": {"ko": "「먼저 가세요. 인장 있는 분은 줄 안 서잖아요.」", "en": "\"After you. People with a seal don't wait in line.\""}, "end": true}
  ],

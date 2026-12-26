@@ -48,7 +48,7 @@
      "goto": "ahead"
     },
     {
-     "fail_reply": {"ko": "여자가 사발을 얼른 포개어 등 뒤로 치웁니다. 남자는 못 들은 척 당신 손등만 보고 껄껄 웃습니다. 「사발이야 많으면 좋지. 그 손이 마음에 걸리오? 우리 손은 뭐 하얗소? 물은 색을 안 가려요.」", "en": "The woman quickly stacks the bowls and moves them behind her. The man acts as if he hadn't heard, looks at the back of your hand and laughs. \"Can't have too many bowls. Is it that hand that's bothering you? Are ours any whiter? Water doesn't look at colour.\""}, "text": {
+     "fail_reply": {"ko": "여자가 사발을 얼른 포개어 등 뒤로 치웁니다. 남자는 못 들은 척 당신 손등만 보고 껄껄 웃습니다. 「[grin]사발이야 많으면 좋지. 그 손이 마음에 걸리오? 우리 손은 뭐 하얗소? 물은 색을 안 가려요.[/grin]」", "en": "The woman quickly stacks the bowls and moves them behind her. The man acts as if he hadn't heard, looks at the back of your hand and laughs. \"[grin]Can't have too many bowls. Is it that hand that's bothering you? Are ours any whiter? Water doesn't look at colour.[/grin]\""}, "text": {
       "ko": "사발이 일곱 개예요. 두 분인데.",
       "en": "There are seven bowls here. And two of you."
      },
@@ -72,8 +72,8 @@
   {
    "id": "hand",
    "text": {
-    "ko": "남자가 껄껄 웃습니다. 웃는 입에 이가 하나 비어 있습니다. 「우리 손은 뭐 하얗소? 물은 색을 안 가려요. 목이 마른가 안 마른가만 보지.」",
-    "en": "The man laughs out loud, and you can see he's missing a tooth. \"Are ours any whiter? Water doesn't look at colour. Only whether you're thirsty.\""
+    "ko": "남자가 껄껄 웃습니다. 웃는 입에 이가 하나 비어 있습니다. 「[grin]우리 손은 뭐 하얗소? 물은 색을 안 가려요. 목이 마른가 안 마른가만 보지.[/grin]」",
+    "en": "The man laughs out loud, and you can see he's missing a tooth. \"[grin]Are ours any whiter? Water doesn't look at colour. Only whether you're thirsty.[/grin]\""
    },
    "options": [
     {
@@ -88,8 +88,8 @@
   {
    "id": "bowls",
    "text": {
-    "ko": "여자는 이미 깨끗한 사발을 앞치마로 닦고 또 닦습니다. 「…다섯이 자고 갔어요. 재 묻은 망토에. 예의 바른 애들이에요. 설거지도 하고.」 그러고는 남편을 봅니다. 남편은 말리지 않습니다. 「[b]바위 위에 있어요. 양쪽에.[/b] 당신 같은 손을 기다려요.」",
-    "en": "The woman keeps wiping a bowl on her apron, though it's already clean. \"...Five of them slept here. Ashy cloaks. Nice manners. They did the washing up.\" Then she looks at her husband, and he doesn't stop her. \"[b]They're up on the rocks. Both sides.[/b] Waiting for a hand like yours.\""
+    "ko": "여자는 이미 깨끗한 사발을 앞치마로 닦고 또 닦습니다. 「[wary]…다섯이 자고 갔어요. 재 묻은 망토에. 예의 바른 애들이에요. 설거지도 하고.[/wary]」 그러고는 남편을 봅니다. 남편은 말리지 않습니다. 「[b]바위 위에 있어요. 양쪽에.[/b] 당신 같은 손을 기다려요.」",
+    "en": "The woman keeps wiping a bowl on her apron, though it's already clean. \"[wary]...Five of them slept here. Ashy cloaks. Nice manners. They did the washing up.[/wary]\" Then she looks at her husband, and he doesn't stop her. \"[b]They're up on the rocks. Both sides.[/b] Waiting for a hand like yours.\""
    },
    "effects": [
     {
@@ -121,8 +121,8 @@
   {
    "id": "ahead",
    "text": {
-    "ko": "두 사람이 서로 눈치를 봅니다. 남자는 괜히 부지깽이로 재를 뒤적입니다. 「바위요. 바위가 많아요. 요즘은 바위를 잘 보고 다녀야 해요. 위쪽을.」",
-    "en": "The two of them exchange a look. The man stirs the ash with his poker, though it doesn't need stirring. \"Rocks. Lots of rocks. You want to watch the rocks these days. The tops of them.\""
+    "ko": "두 사람이 서로 눈치를 봅니다. 남자는 괜히 부지깽이로 재를 뒤적입니다. 「[wary]바위요. 바위가 많아요. 요즘은 바위를 잘 보고 다녀야 해요. 위쪽을.[/wary]」",
+    "en": "The two of them exchange a look. The man stirs the ash with his poker, though it doesn't need stirring. \"[wary]Rocks. Lots of rocks. You want to watch the rocks these days. The tops of them.[/wary]\""
    },
    "options": [
     {
@@ -173,8 +173,8 @@
   {
    "id": "rocks",
    "text": {
-    "ko": "바위 이야기가 나오자 남자는 갑자기 전문가 같은 얼굴이 됩니다. 「길 서쪽 것 말이오, [b]쐐기 하나[/b]로 버텨요. 내가 받쳐 놨으니 알지. 동쪽 것도. 우리 마차 지나갈 때 구를까 봐. …빼면 굴러요. [whisper]그 말은 내가 안 한 걸로 합시다.[/whisper]」",
-    "en": "Now that you're asking about rocks, the man suddenly looks like an expert. \"The one west of the road, that's held up by [b]a single wedge[/b]. I should know, I put it there. Same on the east. So they wouldn't roll when our cart went by. ...Pull it, and it rolls. [whisper]Let's say I never said that.[/whisper]\""
+    "ko": "바위 이야기가 나오자 남자는 갑자기 전문가 같은 얼굴이 됩니다. 「[proud]길 서쪽 것 말이오, [b]쐐기 하나[/b]로 버텨요. 내가 받쳐 놨으니 알지. 동쪽 것도. 우리 마차 지나갈 때 구를까 봐. …빼면 굴러요. [whisper]그 말은 내가 안 한 걸로 합시다.[/whisper][/proud]」",
+    "en": "Now that you're asking about rocks, the man suddenly looks like an expert. \"[proud]The one west of the road, that's held up by [b]a single wedge[/b]. I should know, I put it there. Same on the east. So they wouldn't roll when our cart went by. ...Pull it, and it rolls. [whisper]Let's say I never said that.[/whisper][/proud]\""
    },
    "options": [
     {
@@ -223,8 +223,8 @@
   {
    "id": "eaten",
    "text": {
-    "ko": "「짜죠? 걔가 울면서 먹어서 그래요.」",
-    "en": "\"Salty, isn't it? She was crying in it.\""
+    "ko": "「[smile]짜죠? 걔가 울면서 먹어서 그래요.[/smile]」",
+    "en": "\"[smile]Salty, isn't it? She was crying in it.[/smile]\""
    },
    "effects": [
     {
@@ -242,8 +242,8 @@
   {
    "id": "after_slain",
    "text": {
-    "ko": "나와 있는 사발은 두 개뿐입니다. 나머지 다섯은 씻어서 엎어 놓았습니다. 여자가 당신 신발에 묻은 피를 보고 고개를 돌립니다. 그래도 물은 따라 줍니다. 「…마시고 가요.」",
-    "en": "Only two bowls are out. The other five have been washed and turned over. The woman sees the blood on your boots and looks away. She pours you water all the same. \"...Drink, and go.\""
+    "ko": "나와 있는 사발은 두 개뿐입니다. 나머지 다섯은 씻어서 엎어 놓았습니다. 여자가 당신 신발에 묻은 피를 보고 고개를 돌립니다. 그래도 물은 따라 줍니다. 「[sad]…마시고 가요.[/sad]」",
+    "en": "Only two bowls are out. The other five have been washed and turned over. The woman sees the blood on your boots and looks away. She pours you water all the same. \"[sad]...Drink, and go.[/sad]\""
    },
    "end": true
   }

@@ -21,8 +21,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "하늘이 손가락 한 마디만큼 내려앉았습니다. 멀리 해시계탑에서 [gold]종[/gold]이 한 번 웁니다. 탑 밖에서는 사람들이 숨을 몰아쉬고 넘어지면서, 15년이나 늦어진 하루를 이어 가고 있습니다. 문가에는 바구니를 든 여자가 서 있습니다. 「…방금까지 저녁이었는데. 아직 저녁이네요.」",
-        "en": "The sky has sunk by about a finger's breadth. Far off, at the Gnomon, the [gold]bell[/gold] tolls once. Outside the tower people are gasping and stumbling and picking up a day that's fifteen years late. A woman with a basket is standing by the door. \"...It was evening just now. It's still evening.\""
+        "ko": "하늘이 손가락 한 마디만큼 내려앉았습니다. 멀리 해시계탑에서 [gold]종[/gold]이 한 번 웁니다. 탑 밖에서는 사람들이 숨을 몰아쉬고 넘어지면서, 15년이나 늦어진 하루를 이어 가고 있습니다. 문가에는 바구니를 든 여자가 서 있습니다. 「[surprise]…방금까지 저녁이었는데. 아직 저녁이네요.[/surprise]」",
+        "en": "The sky has sunk by about a finger's breadth. Far off, at the Gnomon, the [gold]bell[/gold] tolls once. Outside the tower people are gasping and stumbling and picking up a day that's fifteen years late. A woman with a basket is standing by the door. \"[surprise]...It was evening just now. It's still evening.[/surprise]\""
       },
       "options": [
         {
@@ -44,8 +44,8 @@
     {
       "id": "cost",
       "text": {
-        "ko": "여자가 누운 사람들을 세어 봅니다. 다 세고 나서 다시 셉니다. 「저는 멀쩡해요. 저 사람들은… 15년 치가 한꺼번에 왔나 봐요. 깨자마자 졸리다고 하더니 눕고는… [tremble]안 일어나요.[/tremble] 버틴 사람이 반쯤. 나는 왜 버텼는지 모르겠어요.」",
-        "en": "The woman counts the people lying on the ground. When she gets to the end, she counts them again. \"I'm fine. Those people... I think all fifteen years came at once. They woke, said they were sleepy, lay down, and... [tremble]they don't get up.[/tremble] About half of us held. I don't know why I did.\""
+        "ko": "여자가 누운 사람들을 세어 봅니다. 다 세고 나서 다시 셉니다. 「[sad]저는 멀쩡해요. 저 사람들은… 15년 치가 한꺼번에 왔나 봐요. 깨자마자 졸리다고 하더니 눕고는… [tremble]안 일어나요.[/tremble] 버틴 사람이 반쯤. 나는 왜 버텼는지 모르겠어요.[/sad]」",
+        "en": "The woman counts the people lying on the ground. When she gets to the end, she counts them again. \"[sad]I'm fine. Those people... I think all fifteen years came at once. They woke, said they were sleepy, lay down, and... [tremble]they don't get up.[/tremble] About half of us held. I don't know why I did.[/sad]\""
       },
       "options": [
         {
@@ -67,8 +67,8 @@
     {
       "id": "truth",
       "text": {
-        "ko": "여자가 탑 꼭대기를 올려다봅니다. 「…카스 도련님이 저기 있었어요? 해 질 때마다 손을 흔들어 주던 분인데.」 그러고는 들고 있던 바구니를 내려놓습니다. 「[slow]그럼 이제 좀 쉬시겠네.[/slow]」",
-        "en": "The woman looks up at the top of the tower. \"...Young Kas was up there? He used to wave to us at every sundown.\" And she sets down the basket she's been holding. \"[slow]Then he can rest a little now.[/slow]\""
+        "ko": "여자가 탑 꼭대기를 올려다봅니다. 「[surprise]…카스 도련님이 저기 있었어요? 해 질 때마다 손을 흔들어 주던 분인데.[/surprise]」 그러고는 들고 있던 바구니를 내려놓습니다. 「[slow]그럼 이제 좀 쉬시겠네.[/slow]」",
+        "en": "The woman looks up at the top of the tower. \"[surprise]...Young Kas was up there? He used to wave to us at every sundown.[/surprise]\" And she sets down the basket she's been holding. \"[slow]Then he can rest a little now.[/slow]\""
       },
       "end": true
     },

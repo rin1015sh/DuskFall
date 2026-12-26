@@ -128,8 +128,8 @@
   {
    "id": "bye",
    "text": {
-    "ko": "「이기십시오. 외상값 받으러 가야 하니까.」",
-    "en": "\"Win, would you? I've debts to collect.\""
+    "ko": "「[smile]이기십시오. 외상값 받으러 가야 하니까.[/smile]」",
+    "en": "\"[smile]Win, would you? I've debts to collect.[/smile]\""
    },
    "end": true
   }

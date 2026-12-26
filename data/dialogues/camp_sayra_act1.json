@@ -68,8 +68,8 @@
     {
       "id": "secret",
       "text": {
-        "ko": "「몰라. 단장님이 나 열네 살 때 주워서, 밥 먹이고 활 쥐여 주고… 그런 사람한테 뭐라고 해. '저도 쏘셔야 돼요', 그래?」",
-        "en": "\"Don't know. He picked me up at fourteen. Fed me, put a bow in my hand, and... what do you say to someone like that? 'You'll have to shoot me too'?\""
+        "ko": "「[sad]몰라. 단장님이 나 열네 살 때 주워서, 밥 먹이고 활 쥐여 주고… 그런 사람한테 뭐라고 해. '저도 쏘셔야 돼요', 그래?[/sad]」",
+        "en": "\"[sad]Don't know. He picked me up at fourteen. Fed me, put a bow in my hand, and... what do you say to someone like that? 'You'll have to shoot me too'?[/sad]\""
       },
       "options": [
         {
@@ -97,8 +97,8 @@
     {
       "id": "will_tell",
       "text": {
-        "ko": "사이라가 닦던 활을 내려놓습니다. 「…경계 안에서 만나면, 말할게. 남한테 듣는 것보단… 응. [drop]내 입으로.[/drop]」",
-        "en": "Sayra stops polishing and sets the bow down. \"...When we find him, inside the border. I'll say it. Better than hearing it from some... yeah. [drop]From me.[/drop]\""
+        "ko": "사이라가 닦던 활을 내려놓습니다. 「[stern]…경계 안에서 만나면, 말할게. 남한테 듣는 것보단… 응. [drop]내 입으로.[/drop][/stern]」",
+        "en": "Sayra stops polishing and sets the bow down. \"[stern]...When we find him, inside the border. I'll say it. Better than hearing it from some... yeah. [drop]From me.[/drop][/stern]\""
       },
       "effects": [
         {
@@ -135,8 +135,8 @@
     {
       "id": "kept",
       "text": {
-        "ko": "「고마워. 그런 말 처음 들어. 재망토에선 다들 맹세가 먼저라고… 됐어. 아무튼.」 사이라가 왼손 장갑을 당겨 고쳐 낍니다.",
-        "en": "\"Thanks. Nobody's ever said that. With the Ashcloaks it's always the oath comes first and... never mind. Anyway.\" She tugs her left glove straight."
+        "ko": "「[smile]고마워. 그런 말 처음 들어. 재망토에선 다들 맹세가 먼저라고… 됐어. 아무튼.[/smile]」 사이라가 왼손 장갑을 당겨 고쳐 낍니다.",
+        "en": "\"[smile]Thanks. Nobody's ever said that. With the Ashcloaks it's always the oath comes first and... never mind. Anyway.[/smile]\" She tugs her left glove straight."
       },
       "effects": [
         {
@@ -179,8 +179,8 @@
     {
       "id": "torvan",
       "text": {
-        "ko": "활을 닦던 천이 멎습니다. 사이라가 모닥불 건너, 열두 걸음쯤 떨어진 토르방의 얼굴을 뜯어봅니다. 「…뭐? 그 문 닫던 사람, 나 얼굴 기억해. 근데… 아니야. 수염이 없었어. [whisper]아닐 거야.[/whisper]」",
-        "en": "The cloth stops on the bow. Sayra looks across the fire, a good twelve paces, and goes over Torvan's face inch by inch. \"...What? The man who shut that gate. I remember his face. But... no. No beard. [whisper]It can't be.[/whisper]\""
+        "ko": "활을 닦던 천이 멎습니다. 사이라가 모닥불 건너, 열두 걸음쯤 떨어진 토르방의 얼굴을 뜯어봅니다. 「[surprise]…뭐? 그 문 닫던 사람, 나 얼굴 기억해. 근데… 아니야. 수염이 없었어. [whisper]아닐 거야.[/whisper][/surprise]」",
+        "en": "The cloth stops on the bow. Sayra looks across the fire, a good twelve paces, and goes over Torvan's face inch by inch. \"[surprise]...What? The man who shut that gate. I remember his face. But... no. No beard. [whisper]It can't be.[/whisper][/surprise]\""
       },
       "effects": [
         {

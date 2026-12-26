@@ -62,8 +62,8 @@
     {
       "id": "hands",
       "text": {
-        "ko": "이렌이 얼른 손을 등 뒤로 숨깁니다. 「등불 때문에 그래요. 계단 어두우니 조심하세요.」",
-        "en": "Iren quickly hides his hands behind his back. \"It's just the lamp. The stairs are dark, please be careful.\""
+        "ko": "이렌이 얼른 손을 등 뒤로 숨깁니다. 「[wary]등불 때문에 그래요. 계단 어두우니 조심하세요.[/wary]」",
+        "en": "Iren quickly hides his hands behind his back. \"[wary]It's just the lamp. The stairs are dark, please be careful.[/wary]\""
       },
       "options": [
         {
@@ -78,8 +78,8 @@
     {
       "id": "stood_aside",
       "text": {
-        "ko": "이렌의 가슴이 멎었다가 다시 움직입니다. 「…첫 줄이요. 제가 처음 모셔 온 분들이 거기 계세요. 혼자서는 못 보겠더라고요. [slow]같이… 가 주세요.[/slow]」",
-        "en": "Iren's chest goes still, then moves again. \"...The first row. The first people I brought are there. I couldn't look, not alone. [slow]Come with me... please.[/slow]\""
+        "ko": "이렌의 가슴이 멎었다가 다시 움직입니다. 「[fear]…첫 줄이요. 제가 처음 모셔 온 분들이 거기 계세요. 혼자서는 못 보겠더라고요. [slow]같이… 가 주세요.[/slow][/fear]」",
+        "en": "Iren's chest goes still, then moves again. \"[fear]...The first row. The first people I brought are there. I couldn't look, not alone. [slow]Come with me... please.[/slow][/fear]\""
       },
       "effects": [
         {
@@ -96,8 +96,8 @@
     {
       "id": "blocked",
       "text": {
-        "ko": "이렌이 천천히 검을 뽑습니다. 그러면서도 목소리는 조금도 커지지 않습니다. 「못 비켜요. 저 안을 보면, 제가 못 서 있을 것 같아서요. 미안해요. 쉬게 해 드릴게요. …수사님들, 이쪽이에요.」",
-        "en": "Iren slowly draws his sword, and his voice doesn't get any louder for it. \"I can't move. If I look in there, I don't think I could go on standing. I'm sorry. I'll help you rest. ...Brothers, over here.\""
+        "ko": "이렌이 천천히 검을 뽑습니다. 그러면서도 목소리는 조금도 커지지 않습니다. 「[sad]못 비켜요. 저 안을 보면, 제가 못 서 있을 것 같아서요. 미안해요. 쉬게 해 드릴게요. …수사님들, 이쪽이에요.[/sad]」",
+        "en": "Iren slowly draws his sword, and his voice doesn't get any louder for it. \"[sad]I can't move. If I look in there, I don't think I could go on standing. I'm sorry. I'll help you rest. ...Brothers, over here.[/sad]\""
       },
       "effects": [
         {

@@ -101,8 +101,8 @@
   {
    "id": "why",
    "text": {
-    "ko": "들여다보니 등에는 기름이 가득합니다. 줄어드는 기색이 없습니다. 「문간이… 어두우면… 못 찾습니다. 다 나가시면… 끄려고요. …몇 분이… 남으셨는지… [fade]제가… 셈이 느려서.[/fade]」",
-    "en": "You look at the lamp and find it full of oil. It doesn't seem to be going down at all. \"If the doorway's... dark... they won't find it. When everyone's out... I'll put it out. ...How many are... still in... [fade]I'm slow... at sums.[/fade]\""
+    "ko": "들여다보니 등에는 기름이 가득합니다. 줄어드는 기색이 없습니다. 「[calm]문간이… 어두우면… 못 찾습니다. 다 나가시면… 끄려고요. …몇 분이… 남으셨는지… [fade]제가… 셈이 느려서.[/fade][/calm]」",
+    "en": "You look at the lamp and find it full of oil. It doesn't seem to be going down at all. \"[calm]If the doorway's... dark... they won't find it. When everyone's out... I'll put it out. ...How many are... still in... [fade]I'm slow... at sums.[/fade][/calm]\""
    },
    "options": [
     {
@@ -139,8 +139,8 @@
   {
    "id": "leonic",
    "text": {
-    "ko": "노인이 든 등이 흔들립니다. 「아가씨. …모자가… 크십니다. 아버님 것을… 또.」 레오닉은 벗은 모자를 가슴에 댑니다. 레오닉: 「…엠릭. 이제 나오셔도 됩니다. [slow]제가 마지막입니다.[/slow]」 엠릭이 고개를 기울여 레오닉의 뒤를 살핍니다. 정말 남은 사람이 없는지 확인하려는 모양입니다.",
-    "en": "The lamp wavers in the old man's hand. \"Miss. ...That hat's... too big. Your father's... again.\" Leonic holds the hat to her chest. Leonic: \"...Emric. You may come out now. [slow]I'm the last.[/slow]\" Emric tilts his head to look past her. He wants to be sure, it seems, that there is really no one left behind."
+    "ko": "노인이 든 등이 흔들립니다. 「[smile]아가씨. …모자가… 크십니다. 아버님 것을… 또.[/smile]」 레오닉은 벗은 모자를 가슴에 댑니다. 레오닉: 「[sad]…엠릭. 이제 나오셔도 됩니다. [slow]제가 마지막입니다.[/slow][/sad]」 엠릭이 고개를 기울여 레오닉의 뒤를 살핍니다. 정말 남은 사람이 없는지 확인하려는 모양입니다.",
+    "en": "The lamp wavers in the old man's hand. \"[smile]Miss. ...That hat's... too big. Your father's... again.[/smile]\" Leonic holds the hat to her chest. Leonic: \"[sad]...Emric. You may come out now. [slow]I'm the last.[/slow][/sad]\" Emric tilts his head to look past her. He wants to be sure, it seems, that there is really no one left behind."
    },
    "options": [
     {
@@ -171,8 +171,8 @@
   {
    "id": "home",
    "text": {
-    "ko": "노인이 캠프 쪽을 봅니다. 등을 든 손이 떨리고 있습니다. 「예. …올해는 아무도… 안 부르셔서… 다들 저녁을… 드시고 계셨지요. 국이… 식기 전에… 앉으라고… [tremble]제가… 종을 쳤습니다.[/tremble]」",
-    "en": "The old man looks toward the camp. The hand that holds the lamp is shaking. \"Yes. ...No one was called... this year... so they were all... having supper. So it wouldn't... get cold... [tremble]I rang... the bell.[/tremble]\""
+    "ko": "노인이 캠프 쪽을 봅니다. 등을 든 손이 떨리고 있습니다. 「[sad]예. …올해는 아무도… 안 부르셔서… 다들 저녁을… 드시고 계셨지요. 국이… 식기 전에… 앉으라고… [tremble]제가… 종을 쳤습니다.[/tremble][/sad]」",
+    "en": "The old man looks toward the camp. The hand that holds the lamp is shaking. \"[sad]Yes. ...No one was called... this year... so they were all... having supper. So it wouldn't... get cold... [tremble]I rang... the bell.[/tremble][/sad]\""
    },
    "options": [
     {
@@ -207,8 +207,8 @@
   {
    "id": "home_lamp",
    "text": {
-    "ko": "당신의 말이 노인에게 닿는 데도 시간이 걸립니다. 떨리던 등이 천천히 멎습니다. 「…[slow]웃고… 계셨군요.[/slow] 그럼… 상은… 안 치워도… 되겠습니다.」 노인이 당신에게 등을 내밉니다.",
-    "en": "Your words take a while to reach him, too. Slowly, the lamp stops shaking. \"...[slow]Smiling... were they.[/slow] Then I needn't... clear the table.\" The old man holds out the lamp to you."
+    "ko": "당신의 말이 노인에게 닿는 데도 시간이 걸립니다. 떨리던 등이 천천히 멎습니다. 「[smile]…[slow]웃고… 계셨군요.[/slow] 그럼… 상은… 안 치워도… 되겠습니다.[/smile]」 노인이 당신에게 등을 내밉니다.",
+    "en": "Your words take a while to reach him, too. Slowly, the lamp stops shaking. \"[smile]...[slow]Smiling... were they.[/slow] Then I needn't... clear the table.[/smile]\" The old man holds out the lamp to you."
    },
    "options": [
     {
@@ -223,8 +223,8 @@
   {
    "id": "given",
    "text": {
-    "ko": "노인이 안주머니에서 접은 종이를 꺼냅니다. 접힌 자리가 닳은 걸 보니 여러 번 펴 본 모양입니다. 「압니다. [slow]제가… 깨끗이… 옮겨 적었으니까요.[/slow] 글씨가… 좋다고… 하셔서. …그분들 몫으로… 켜 둔 겁니다. 이건… 못… 드립니다.」",
-    "en": "The old man takes a folded sheet from inside his coat. It's worn through at the folds, so he must have opened it many times. \"I know. [slow]I made... the fair copy.[/slow] He always said... I had a good hand. ...It's them... I keep this lit for. This one... I can't... give you.\""
+    "ko": "노인이 안주머니에서 접은 종이를 꺼냅니다. 접힌 자리가 닳은 걸 보니 여러 번 펴 본 모양입니다. 「[sad]압니다. [slow]제가… 깨끗이… 옮겨 적었으니까요.[/slow] 글씨가… 좋다고… 하셔서. …그분들 몫으로… 켜 둔 겁니다. 이건… 못… 드립니다.[/sad]」",
+    "en": "The old man takes a folded sheet from inside his coat. It's worn through at the folds, so he must have opened it many times. \"[sad]I know. [slow]I made... the fair copy.[/slow] He always said... I had a good hand. ...It's them... I keep this lit for. This one... I can't... give you.[/sad]\""
    },
    "effects": [
     {
@@ -266,8 +266,8 @@
   {
    "id": "lied",
    "text": {
-    "ko": "노인이 눈을 감습니다. 다 감는 데 숨 다섯 번이 걸립니다. 「…[slow]다행… 입니다.[/slow] 제가… 적은… 이름들이라.」 노인은 가벼운 손짓으로 등을 내밉니다. 하지만 받아 들 당신에게 그 등은 가볍지 않을 겁니다.",
-    "en": "The old man closes his eyes, and it takes him five breaths to do it. \"...[slow]Thank... goodness.[/slow] I... wrote those... names.\" He holds out the lamp, and his hand looks light. The lamp won't be, not for you."
+    "ko": "노인이 눈을 감습니다. 다 감는 데 숨 다섯 번이 걸립니다. 「[smile]…[slow]다행… 입니다.[/slow] 제가… 적은… 이름들이라.[/smile]」 노인은 가벼운 손짓으로 등을 내밉니다. 하지만 받아 들 당신에게 그 등은 가볍지 않을 겁니다.",
+    "en": "The old man closes his eyes, and it takes him five breaths to do it. \"[smile]...[slow]Thank... goodness.[/slow] I... wrote those... names.[/smile]\" He holds out the lamp, and his hand looks light. The lamp won't be, not for you."
    },
    "effects": [
     {
@@ -310,8 +310,8 @@
   {
    "id": "stay",
    "text": {
-    "ko": "노인이 고개를 젓습니다. 한 번 젓는 동안 구름 하나가 지나갈 만큼 느립니다. 「…저는… 등을… 돌리고 있어서… [tremble]얼굴은… 못… 뵈었습니다.[/tremble]」",
-    "en": "The old man shakes his head, so slowly that a cloud could cross the sky before he's done. \"...I had... my back turned... [tremble]I never... saw... their faces.[/tremble]\""
+    "ko": "노인이 고개를 젓습니다. 한 번 젓는 동안 구름 하나가 지나갈 만큼 느립니다. 「[sad]…저는… 등을… 돌리고 있어서… [tremble]얼굴은… 못… 뵈었습니다.[/tremble][/sad]」",
+    "en": "The old man shakes his head, so slowly that a cloud could cross the sky before he's done. \"[sad]...I had... my back turned... [tremble]I never... saw... their faces.[/tremble][/sad]\""
    },
    "options": [
     {
@@ -348,8 +348,8 @@
   {
    "id": "leave",
    "text": {
-    "ko": "「살펴…」 노인의 인사가 끝나기도 전에 당신은 벌써 안에 들어와 있습니다. 「[fade]…가십시오.[/fade]」",
-    "en": "\"Mind...\" You're already inside before the old man can finish. \"[fade]...how you go.[/fade]\""
+    "ko": "「살펴…」 노인의 인사가 끝나기도 전에 당신은 벌써 안에 들어와 있습니다. 「[calm][fade]…가십시오.[/fade][/calm]」",
+    "en": "\"Mind...\" You're already inside before the old man can finish. \"[calm][fade]...how you go.[/fade][/calm]\""
    },
    "end": true
   }

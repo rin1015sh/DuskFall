@@ -88,8 +88,8 @@
   {
    "id": "again",
    "text": {
-    "ko": "그 사람은 제 주머니를 만져 보고서야 비어 있는 걸 압니다. 그러더니 어깨를 들썩이며 웃습니다. 「아. 아아. 가져가. 돌려받으면 내가 못 배우잖아.」",
-    "en": "They pat their pocket, and only then find it empty. Their shoulders start to shake with laughter. \"Oh. Ohh. Keep it. If I took it back I'd learn nothing.\""
+    "ko": "그 사람은 제 주머니를 만져 보고서야 비어 있는 걸 압니다. 그러더니 어깨를 들썩이며 웃습니다. 「[grin]아. 아아. 가져가. 돌려받으면 내가 못 배우잖아.[/grin]」",
+    "en": "They pat their pocket, and only then find it empty. Their shoulders start to shake with laughter. \"[grin]Oh. Ohh. Keep it. If I took it back I'd learn nothing.[/grin]\""
    },
    "options": [
     {

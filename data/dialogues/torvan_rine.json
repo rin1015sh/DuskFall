@@ -40,8 +40,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "관문 안쪽에 다섯 살쯤 된 아이가 서 있습니다. 문을 향해 손을 뻗은 채 [gold]호박빛[/gold]으로 굳었고, 바람에 날리던 머리끈도 그대로 멈춰 있습니다. 토르방이 그 앞에 무릎을 꿇습니다. 「…문이 닫히는 게 보였을 거다. 내가 보였을 거고. [slow]아빠가 문을 닫는 게.[/slow]」",
-        "en": "Just inside the gate stands a child of about five. She's frozen in [gold]amber[/gold] with one hand reaching for the gate, and even her hair ribbon has stopped mid-flutter. Torvan kneels in front of her. \"...She would've seen the gate closing. Would've seen me. [slow]Her father, shutting the gate.[/slow]\""
+        "ko": "관문 안쪽에 다섯 살쯤 된 아이가 서 있습니다. 문을 향해 손을 뻗은 채 [gold]호박빛[/gold]으로 굳었고, 바람에 날리던 머리끈도 그대로 멈춰 있습니다. 토르방이 그 앞에 무릎을 꿇습니다. 「[sad]…문이 닫히는 게 보였을 거다. 내가 보였을 거고. [slow]아빠가 문을 닫는 게.[/slow][/sad]」",
+        "en": "Just inside the gate stands a child of about five. She's frozen in [gold]amber[/gold] with one hand reaching for the gate, and even her hair ribbon has stopped mid-flutter. Torvan kneels in front of her. \"[sad]...She would've seen the gate closing. Would've seen me. [slow]Her father, shutting the gate.[/slow][/sad]\""
       },
       "options": [
         {
@@ -121,8 +121,8 @@
     {
       "id": "torvan_decides",
       "text": {
-        "ko": "「…못 정하겠다. 깨우면 그 애는 서른일곱 살 먹은 낯선 놈이랑 산다. 기다리면 언젠가 해가 지고, 늙은 아빠를 만난다.」 토르방이 손을 폈다가 쥡니다. 그래도 손은 계속 떨립니다. 「네가 정해라. [tremble]이번 한 번만.[/tremble]」",
-        "en": "\"...I can't. Wake her, and she lives with some stranger of thirty-seven. Wait, and someday the sun sets and she meets an old father.\" Torvan opens his hand and closes it, but it goes on shaking. \"You decide. [tremble]Just this once.[/tremble]\""
+        "ko": "「[sad]…못 정하겠다. 깨우면 그 애는 서른일곱 살 먹은 낯선 놈이랑 산다. 기다리면 언젠가 해가 지고, 늙은 아빠를 만난다.[/sad]」 토르방이 손을 폈다가 쥡니다. 그래도 손은 계속 떨립니다. 「[sad]네가 정해라. [tremble]이번 한 번만.[/tremble][/sad]」",
+        "en": "\"[sad]...I can't. Wake her, and she lives with some stranger of thirty-seven. Wait, and someday the sun sets and she meets an old father.[/sad]\" Torvan opens his hand and closes it, but it goes on shaking. \"[sad]You decide. [tremble]Just this once.[/tremble][/sad]\""
       },
       "options": [
         {
@@ -172,8 +172,8 @@
     {
       "id": "rine_knows",
       "text": {
-        "ko": "리네가 남자의 수염을 보다가, 손을 보고, 그 손에 들린 나무 말을 봅니다. 리네: 「…그거 내 거야. [tremble]다리 하나 없어.[/tremble]」 리네는 울음을 터뜨립니다. 그러면서도 토르방의 소매는 놓지 않습니다.",
-        "en": "Rine looks at the man's beard, then at his hand, and then at the wooden horse in it. Rine: \"...That's mine. [tremble]It's missing a leg.[/tremble]\" She bursts into tears. But all the while she doesn't let go of Torvan's sleeve."
+        "ko": "리네가 남자의 수염을 보다가, 손을 보고, 그 손에 들린 나무 말을 봅니다. 리네: 「[sad]…그거 내 거야. [tremble]다리 하나 없어.[/tremble][/sad]」 리네는 울음을 터뜨립니다. 그러면서도 토르방의 소매는 놓지 않습니다.",
+        "en": "Rine looks at the man's beard, then at his hand, and then at the wooden horse in it. Rine: \"[sad]...That's mine. [tremble]It's missing a leg.[/tremble][/sad]\" She bursts into tears. But all the while she doesn't let go of Torvan's sleeve."
       },
       "effects": [
         {
@@ -186,8 +186,8 @@
     {
       "id": "rine_hides",
       "text": {
-        "ko": "리네: 「아니야. 우리 아빠 수염 없어.」 리네가 겁을 먹고 뒤로 물러섭니다. 토르방은 내밀던 손을 거둡니다. 「…괜찮다. [slow]괜찮아.[/slow] 아저씨가 아빠한테 데려다주마.」",
-        "en": "Rine: \"No. My dad doesn't have a beard.\" Rine backs away, frightened. Torvan pulls back the hand he was holding out. \"...It's all right. [slow]It's all right.[/slow] I'll take you to your dad.\""
+        "ko": "리네: 「[fear]아니야. 우리 아빠 수염 없어.[/fear]」 리네가 겁을 먹고 뒤로 물러섭니다. 토르방은 내밀던 손을 거둡니다. 「[sad]…괜찮다. [slow]괜찮아.[/slow] 아저씨가 아빠한테 데려다주마.[/sad]」",
+        "en": "Rine: \"[fear]No. My dad doesn't have a beard.[/fear]\" Rine backs away, frightened. Torvan pulls back the hand he was holding out. \"[sad]...It's all right. [slow]It's all right.[/slow] I'll take you to your dad.[/sad]\""
       },
       "end": true
     },

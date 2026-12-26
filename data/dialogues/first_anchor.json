@@ -13,8 +13,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "망루 꼭대기에 늙은 마법사가 빛줄기에 묶여 있습니다. 그런 채로도 지팡이는 손에서 놓지 않았습니다. 「손님이 다 오는군. 15년 만에. 마지막에 오는 손님은 대개 장의사지. …줄자는 가져왔나?」",
-        "en": "At the top of the watchtower, an old mage is bound by a beam of light. Even so, he has never let go of his staff. \"Visitors, after fifteen years. The last visitor is usually the undertaker. ...Did you bring your tape measure?\""
+        "ko": "망루 꼭대기에 늙은 마법사가 빛줄기에 묶여 있습니다. 그런 채로도 지팡이는 손에서 놓지 않았습니다. 「[tired]손님이 다 오는군. 15년 만에. 마지막에 오는 손님은 대개 장의사지. …줄자는 가져왔나?[/tired]」",
+        "en": "At the top of the watchtower, an old mage is bound by a beam of light. Even so, he has never let go of his staff. \"[tired]Visitors, after fifteen years. The last visitor is usually the undertaker. ...Did you bring your tape measure?[/tired]\""
       },
       "options": [
         {
@@ -43,8 +43,8 @@
     {
       "id": "why",
       "text": {
-        "ko": "「왕이 울었거든. 140년 왕 노릇에 처음이었네. 리세아 왕비 기일이었지. 그 늙은이가 코까지 푸는 걸 보니, 이 사람이 다시 안 울 수만 있다면 해 하나쯤이야 싶더군.」 테반이 웃다가 기침을 합니다. 「틀렸지. [slow]그래도 그땐 맞았네.[/slow]」",
-        "en": "\"The King wept, you see. First time in a hundred and forty years on the throne. It was Queen Lisea's death-day. I watched that old man blow his nose and thought, if he never has to weep again, what's one sun?\" Teven laughs until he starts to cough. \"I was wrong. [slow]But at the time, I was right.[/slow]\""
+        "ko": "「왕이 울었거든. 140년 왕 노릇에 처음이었네. 리세아 왕비 기일이었지. 그 늙은이가 코까지 푸는 걸 보니, 이 사람이 다시 안 울 수만 있다면 해 하나쯤이야 싶더군.」 테반이 웃다가 기침을 합니다. 「[smile]틀렸지. [slow]그래도 그땐 맞았네.[/slow][/smile]」",
+        "en": "\"The King wept, you see. First time in a hundred and forty years on the throne. It was Queen Lisea's death-day. I watched that old man blow his nose and thought, if he never has to weep again, what's one sun?\" Teven laughs until he starts to cough. \"[smile]I was wrong. [slow]But at the time, I was right.[/slow][/smile]\""
       },
       "effects": [
         {
@@ -65,8 +65,8 @@
     {
       "id": "cut",
       "text": {
-        "ko": "빛줄기가 끊어지고, [gold]종이 웁니다.[/gold] 테반이 지팡이에 몸을 기댄 채 웃습니다. 「고맙네. 관은 작은 걸로 하게. 서 있는 동안 좀 줄었어. …왕한테 전하게. [fade]울어도 된다고.[/fade]」",
-        "en": "The beam snaps, and [gold]a bell tolls.[/gold] Teven leans on his staff and smiles at you. \"Thank you. Get me a small coffin. I've shrunk a bit, standing here. ...And tell the King [fade]it's all right to weep.[/fade]\""
+        "ko": "빛줄기가 끊어지고, [gold]종이 웁니다.[/gold] 테반이 지팡이에 몸을 기댄 채 웃습니다. 「[smile]고맙네. 관은 작은 걸로 하게. 서 있는 동안 좀 줄었어. …왕한테 전하게. [fade]울어도 된다고.[/fade][/smile]」",
+        "en": "The beam snaps, and [gold]a bell tolls.[/gold] Teven leans on his staff and smiles at you. \"[smile]Thank you. Get me a small coffin. I've shrunk a bit, standing here. ...And tell the King [fade]it's all right to weep.[/fade][/smile]\""
       },
       "effects": [
         {

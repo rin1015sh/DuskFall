@@ -61,8 +61,8 @@
     {
       "id": "why",
       "text": {
-        "ko": "「저는 해가 지지 않아서 살아 있는 사람이에요. 십 년 전에 이 집 분들이 저를 저녁 안으로 데려갔고, 거기서 병이 멈췄어요. 여러분이 해를 지게 하려는 거라면, 음, [slow]저를 죽이겠다는 말이 되거든요.[/slow]」 그런 말을 해 놓고 이렌은 당신을 안심시키듯 미소를 짓습니다. 「괜찮아요. 화나지 않았어요.」",
-        "en": "\"I'm alive because the sun doesn't set. Ten years ago the people of this house took me into the evening, and my illness stopped there. If you mean to make the sun go down, well, [slow]that comes to killing me.[/slow]\" And having said that, Iren smiles, as if to put you at ease. \"It's all right. I'm not angry.\""
+        "ko": "「저는 해가 지지 않아서 살아 있는 사람이에요. 십 년 전에 이 집 분들이 저를 저녁 안으로 데려갔고, 거기서 병이 멈췄어요. 여러분이 해를 지게 하려는 거라면, 음, [slow]저를 죽이겠다는 말이 되거든요.[/slow]」 그런 말을 해 놓고 이렌은 당신을 안심시키듯 미소를 짓습니다. 「[smile]괜찮아요. 화나지 않았어요.[/smile]」",
+        "en": "\"I'm alive because the sun doesn't set. Ten years ago the people of this house took me into the evening, and my illness stopped there. If you mean to make the sun go down, well, [slow]that comes to killing me.[/slow]\" And having said that, Iren smiles, as if to put you at ease. \"[smile]It's all right. I'm not angry.[/smile]\""
       },
       "effects": [
         {
@@ -83,8 +83,8 @@
     {
       "id": "withdrew",
       "text": {
-        "ko": "대답하려던 이렌의 숨이 멎습니다. 「…[slow]세 분이요. 일흔 분 중에, 세 분.[/slow]」 그러고는 수사들을 돌아봅니다. 「물러나 주세요. 오늘 밤은 저녁이 기다릴 수 있어요.」 이렌은 당신 곁을 지나다가, 당신에게만 들리게 말합니다. 「[whisper]그 세 분은 진심이었어요. 그건 기억해 주세요.[/whisper]」",
-        "en": "Iren starts to answer, and his breath stops. \"...[slow]Three. Out of seventy. Three.[/slow]\" Then he turns to the friars. \"Fall back, please. Tonight the evening can wait.\" As he passes, he speaks so that only you can hear. \"[whisper]Those three meant it. Please remember that.[/whisper]\""
+        "ko": "대답하려던 이렌의 숨이 멎습니다. 「[surprise]…[slow]세 분이요. 일흔 분 중에, 세 분.[/slow][/surprise]」 그러고는 수사들을 돌아봅니다. 「[stern]물러나 주세요. 오늘 밤은 저녁이 기다릴 수 있어요.[/stern]」 이렌은 당신 곁을 지나다가, 당신에게만 들리게 말합니다. 「[whisper]그 세 분은 진심이었어요. 그건 기억해 주세요.[/whisper]」",
+        "en": "Iren starts to answer, and his breath stops. \"[surprise]...[slow]Three. Out of seventy. Three.[/slow][/surprise]\" Then he turns to the friars. \"[stern]Fall back, please. Tonight the evening can wait.[/stern]\" As he passes, he speaks so that only you can hear. \"[whisper]Those three meant it. Please remember that.[/whisper]\""
       },
       "effects": [
         {
@@ -109,8 +109,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "이렌은 비키지 않고, 노인의 손을 더 단단히 고쳐 잡습니다. 「미안해요. 이 손은 지금 놓으면 안 돼요.」",
-        "en": "Iren doesn't move. He only takes a firmer hold of the old man's hand. \"I'm sorry. This isn't a hand I can let go of just now.\""
+        "ko": "이렌은 비키지 않고, 노인의 손을 더 단단히 고쳐 잡습니다. 「[stern]미안해요. 이 손은 지금 놓으면 안 돼요.[/stern]」",
+        "en": "Iren doesn't move. He only takes a firmer hold of the old man's hand. \"[stern]I'm sorry. This isn't a hand I can let go of just now.[/stern]\""
       },
       "end": true
     }

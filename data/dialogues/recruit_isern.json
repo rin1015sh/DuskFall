@@ -142,8 +142,8 @@
     {
       "id": "corrected_back",
       "text": {
-        "ko": "「틀렸어요. 아, 기분 나빠하지는 마요. 틀리는 것은 배움의 첫 단계이고, 보통은 거기서 그만두지만 않으면 돼요. 두 번째 단계는 제 말을 듣는 것이고요.」",
-        "en": "\"Wrong. Oh, please don't take offence. Being wrong is the first stage of learning, and most people need only refrain from stopping there. The second stage is listening to me.\""
+        "ko": "「[proud]틀렸어요. 아, 기분 나빠하지는 마요. 틀리는 것은 배움의 첫 단계이고, 보통은 거기서 그만두지만 않으면 돼요. 두 번째 단계는 제 말을 듣는 것이고요.[/proud]」",
+        "en": "\"[proud]Wrong. Oh, please don't take offence. Being wrong is the first stage of learning, and most people need only refrain from stopping there. The second stage is listening to me.[/proud]\""
       },
       "options": [
         {
@@ -182,8 +182,8 @@
     {
       "id": "doubt",
       "text": {
-        "ko": "「…짐작이 좋은 편이에요.」 대답은 태연한데 펜을 쥔 손에는 힘이 들어가 있습니다. 「변경을 오래 떠돌다 보면 낯선 글자도 낯이 익는 법이고, 그건 특별히 이상한 일이 아니에요. 전혀요.」",
-        "en": "\"...I am a good guesser.\" She says it calmly enough, but you can see her grip tighten on the pen. \"Wander the borderlands long enough and even strange letters begin to look familiar, which is not a remarkable thing. Not at all.\""
+        "ko": "「[wary]…짐작이 좋은 편이에요.[/wary]」 대답은 태연한데 펜을 쥔 손에는 힘이 들어가 있습니다. 「[wary]변경을 오래 떠돌다 보면 낯선 글자도 낯이 익는 법이고, 그건 특별히 이상한 일이 아니에요. 전혀요.[/wary]」",
+        "en": "\"[wary]...I am a good guesser.[/wary]\" She says it calmly enough, but you can see her grip tighten on the pen. \"[wary]Wander the borderlands long enough and even strange letters begin to look familiar, which is not a remarkable thing. Not at all.[/wary]\""
       },
       "options": [
         {
@@ -227,8 +227,8 @@
     {
       "id": "join",
       "text": {
-        "ko": "「…동굴 벽. 그렇죠, 그게 있었죠.」 대답이 끝나기도 전에 이세른은 벌써 책을 챙기고 있습니다. 「좋아요, 잠깐만 동행할게요. 잠깐이라는 건, 정확히는, 그 벽을 다 읽을 때까지예요.」",
-        "en": "\"...The cave wall. Yes, there was that.\" Isern is packing up her books before she has even given you an answer. \"Very well, I'll accompany you for a while. By 'a while' I mean, to be precise, until I have finished reading that wall.\""
+        "ko": "「[surprise]…동굴 벽. 그렇죠, 그게 있었죠.[/surprise]」 대답이 끝나기도 전에 이세른은 벌써 책을 챙기고 있습니다. 「좋아요, 잠깐만 동행할게요. 잠깐이라는 건, 정확히는, 그 벽을 다 읽을 때까지예요.」",
+        "en": "\"[surprise]...The cave wall. Yes, there was that.[/surprise]\" Isern is packing up her books before she has even given you an answer. \"Very well, I'll accompany you for a while. By 'a while' I mean, to be precise, until I have finished reading that wall.\""
       },
       "effects": [
         {

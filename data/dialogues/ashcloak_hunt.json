@@ -74,8 +74,8 @@
     {
       "id": "spread",
       "text": {
-        "ko": "「가려도 보인다. 거기까지 번졌잖아. …[shake]시발,[/shake] 안 번지길 바랐는데.」",
-        "en": "\"Cover it all you like, we can see. It's gone that far. ...[shake]Fuck.[/shake] I was hoping it wouldn't.\""
+        "ko": "「[sad]가려도 보인다. 거기까지 번졌잖아. …[shake]시발,[/shake] 안 번지길 바랐는데.[/sad]」",
+        "en": "\"[sad]Cover it all you like, we can see. It's gone that far. ...[shake]Fuck.[/shake] I was hoping it wouldn't.[/sad]\""
       },
       "effects": [
         {
@@ -87,8 +87,8 @@
     {
       "id": "vengeance",
       "text": {
-        "ko": "「언덕길에서 다섯. 전부 내 밥을 나눠 먹던 놈들이다. 이름은 하나씩 불러 주지. [red]네놈들이 뒈질 때까지,[/red] [slow]천천히.[/slow]」",
-        "en": "\"Five, on the hill road. Every one of them ate from my pot. I'll say their names, one at a time. [slow]Nice and slow,[/slow] [red]till you bastards drop.[/red]\""
+        "ko": "「[angry]언덕길에서 다섯. 전부 내 밥을 나눠 먹던 놈들이다. 이름은 하나씩 불러 주지. [red]네놈들이 뒈질 때까지,[/red] [slow]천천히.[/slow][/angry]」",
+        "en": "\"[angry]Five, on the hill road. Every one of them ate from my pot. I'll say their names, one at a time. [slow]Nice and slow,[/slow] [red]till you bastards drop.[/red][/angry]\""
       },
       "effects": [
         {

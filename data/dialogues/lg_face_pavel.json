@@ -6,7 +6,7 @@
  "attitude": "friendly",
  "start": "greet",
  "nodes": [
-  {"id": "greet", "text": {"ko": "파벨이 광장 끝에 혼자 떨어져 서 있습니다. 손에 밀가루가 묻은 걸 보니 다시 빵을 굽는 모양입니다. 「다섯 사람한테 말했어요. 미로는 물통을 걷어찼고, 시에나는 아무 말 안 했고, 하벨은 빵을 달라더군요. [slow]그게 제일 힘들었어요.[/slow]」", "en": "Pavel is standing at the edge of the square, away from everyone. There's flour on both hands, so the baking must have started again. \"I told all five. Miro kicked a pail. Siena said nothing. Havel asked me for bread. [slow]That was the hardest.[/slow]\""}, "options": [{"text": {"ko": "다섯 번 다 했네요. 도망 안 가고.", "en": "All five of them. And you didn't run."}, "effects": [{"type": "end"}]}]}
+  {"id": "greet", "text": {"ko": "파벨이 광장 끝에 혼자 떨어져 서 있습니다. 손에 밀가루가 묻은 걸 보니 다시 빵을 굽는 모양입니다. 「[sad]다섯 사람한테 말했어요. 미로는 물통을 걷어찼고, 시에나는 아무 말 안 했고, 하벨은 빵을 달라더군요. [slow]그게 제일 힘들었어요.[/slow][/sad]」", "en": "Pavel is standing at the edge of the square, away from everyone. There's flour on both hands, so the baking must have started again. \"[sad]I told all five. Miro kicked a pail. Siena said nothing. Havel asked me for bread. [slow]That was the hardest.[/slow][/sad]\""}, "options": [{"text": {"ko": "다섯 번 다 했네요. 도망 안 가고.", "en": "All five of them. And you didn't run."}, "effects": [{"type": "end"}]}]}
  ],
  "source": "original"
 }

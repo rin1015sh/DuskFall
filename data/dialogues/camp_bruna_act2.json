@@ -22,8 +22,8 @@
     {
       "id": "released",
       "text": {
-        "ko": "브루나가 웃으면서 이야기를 시작합니다. 「칠 일이 생기긴 하더라고요. 딱 한 번. 내가 내 신 장례를 치렀어요. 사제 이십 년에 이런 장례는 또 처음이네. 노래도 끝까지 안 틀리고, [fade]나 진짜 잘했—[/fade]」 웃던 얼굴 그대로, 뒷말이 나오지 않습니다.",
-        "en": "Bruna is laughing as he starts. \"Turns out there was a reason to ring it. Just the once. I held my own god's funeral. Twenty years a priest, and that's a new one. Didn't miss a note either, [fade]I was really pretty g—[/fade]\" The laugh is still on his face, but the rest of the sentence won't come."
+        "ko": "브루나가 웃으면서 이야기를 시작합니다. 「[smile]칠 일이 생기긴 하더라고요. 딱 한 번. 내가 내 신 장례를 치렀어요. 사제 이십 년에 이런 장례는 또 처음이네. 노래도 끝까지 안 틀리고, [fade]나 진짜 잘했—[/fade][/smile]」 웃던 얼굴 그대로, 뒷말이 나오지 않습니다.",
+        "en": "Bruna is laughing as he starts. \"[smile]Turns out there was a reason to ring it. Just the once. I held my own god's funeral. Twenty years a priest, and that's a new one. Didn't miss a note either, [fade]I was really pretty g—[/fade][/smile]\" The laugh is still on his face, but the rest of the sentence won't come."
       },
       "options": [
         {
@@ -54,8 +54,8 @@
     {
       "id": "mantle",
       "text": {
-        "ko": "브루나가 빛나는 손을 이리저리 뒤집어 봅니다. 「뜨겁죠. 이게 신 되는 느낌이면 별로예요, 새 신발보다 별로야. 다들 나한테 기도 안 했으면 좋겠어요. 들리거든요. 다. 지금도 누가 신발 한 짝을 찾아 달래.」",
-        "en": "Bruna turns his glowing hand this way and that. \"It burns, yes. If this is what becoming a god feels like, it's worse than new boots. I wish people wouldn't pray to me. I can hear them. All of them. Right now someone wants help finding a shoe.\""
+        "ko": "브루나가 빛나는 손을 이리저리 뒤집어 봅니다. 「[tired]뜨겁죠. 이게 신 되는 느낌이면 별로예요, 새 신발보다 별로야. 다들 나한테 기도 안 했으면 좋겠어요. 들리거든요. 다. 지금도 누가 신발 한 짝을 찾아 달래.[/tired]」",
+        "en": "Bruna turns his glowing hand this way and that. \"[tired]It burns, yes. If this is what becoming a god feels like, it's worse than new boots. I wish people wouldn't pray to me. I can hear them. All of them. Right now someone wants help finding a shoe.[/tired]\""
       },
       "options": [
         {
@@ -86,8 +86,8 @@
     {
       "id": "serei",
       "text": {
-        "ko": "브루나는 대답하면서 종을 꼭 쥡니다. 「그 사람이 나예요. 그 목소리를 계속 불렀으면 딱 그렇게 됐을 나. 근데 [whisper]손이 따뜻하더라고요.[/whisper] 이런 젠— …나빠 보였으면 얼마나 좋아요.」",
-        "en": "Bruna grips the bell tight as he answers. \"She's me. Exactly the me I'd be if I'd kept calling that voice. And [whisper]her hand was warm.[/whisper] God d— ...I'd have liked it so much better if she'd seemed bad.\""
+        "ko": "브루나는 대답하면서 종을 꼭 쥡니다. 「[sad]그 사람이 나예요. 그 목소리를 계속 불렀으면 딱 그렇게 됐을 나. 근데 [whisper]손이 따뜻하더라고요.[/whisper] 이런 젠— …나빠 보였으면 얼마나 좋아요.[/sad]」",
+        "en": "Bruna grips the bell tight as he answers. \"[sad]She's me. Exactly the me I'd be if I'd kept calling that voice. And [whisper]her hand was warm.[/whisper] God d— ...I'd have liked it so much better if she'd seemed bad.[/sad]\""
       },
       "options": [
         {
@@ -123,6 +123,6 @@
       },
       "end": true
     },
-  {"id": "names", "text": {"ko": "브루나는 책을 받아 불빛 쪽으로 기울이고 [gold]종을 한 번 울립니다.[/gold] 이름과 무엇을 하던 사람인지만 읽는데, 가끔 아는 사람에게 하듯 말을 건넵니다. 「…고생했다. 누워. 너는, 아이고, [whisper]너는 왜 벌써 여기 있냐.[/whisper]」 다 읽은 이름에는 줄을 긋습니다. 「됐어요. 이제 당신 혼자 아는 이름 아니에요.」", "en": "Bruna takes the book, tilts it to the fire and [gold]rings the bell once.[/gold] He reads only the names and what they did, but now and then he speaks to one as if they'd met. \"...You worked hard. Lie down now. And you, oh, [whisper]what are you doing in here already?[/whisper]\" He draws a line through each one he has read. \"There. You're not the only one who knows them now.\""}, "effects": [{"type": "names_rite"}], "options": [{"text": {"ko": "(그은 줄을 본다)", "en": "(Look at the lines he's drawn)"}, "goto": "greet"}]}
+  {"id": "names", "text": {"ko": "브루나는 책을 받아 불빛 쪽으로 기울이고 [gold]종을 한 번 울립니다.[/gold] 이름과 무엇을 하던 사람인지만 읽는데, 가끔 아는 사람에게 하듯 말을 건넵니다. 「[sad]…고생했다. 누워. 너는, 아이고, [whisper]너는 왜 벌써 여기 있냐.[/whisper][/sad]」 다 읽은 이름에는 줄을 긋습니다. 「됐어요. 이제 당신 혼자 아는 이름 아니에요.」", "en": "Bruna takes the book, tilts it to the fire and [gold]rings the bell once.[/gold] He reads only the names and what they did, but now and then he speaks to one as if they'd met. \"[sad]...You worked hard. Lie down now. And you, oh, [whisper]what are you doing in here already?[/whisper][/sad]\" He draws a line through each one he has read. \"There. You're not the only one who knows them now.\""}, "effects": [{"type": "names_rite"}], "options": [{"text": {"ko": "(그은 줄을 본다)", "en": "(Look at the lines he's drawn)"}, "goto": "greet"}]}
   ]
 }

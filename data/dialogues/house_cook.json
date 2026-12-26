@@ -21,8 +21,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "큰 솥 네 개는 텅 비어 있고 작은 솥 하나만 끓고 있습니다. 부엌 수사는 그 옆에서 반죽을 내리칩니다. 「빵은 마흔 개. 매일 마흔 개. 예전엔 삼백을 구웠는데. 손목은 편하지, 뭐.」",
-    "en": "Four big pots stand empty, and only one small one is on the boil. The kitchen friar is slapping down dough beside it. \"Forty loaves. Forty a day. Used to be three hundred. Kinder on the wrists, I suppose.\""
+    "ko": "큰 솥 네 개는 텅 비어 있고 작은 솥 하나만 끓고 있습니다. 부엌 수사는 그 옆에서 반죽을 내리칩니다. 「[tired]빵은 마흔 개. 매일 마흔 개. 예전엔 삼백을 구웠는데. 손목은 편하지, 뭐.[/tired]」",
+    "en": "Four big pots stand empty, and only one small one is on the boil. The kitchen friar is slapping down dough beside it. \"[tired]Forty loaves. Forty a day. Used to be three hundred. Kinder on the wrists, I suppose.[/tired]\""
    },
    "options": [
     {
@@ -61,8 +61,8 @@
   {
    "id": "fewer",
    "text": {
-    "ko": "「늘었지. 아래층이 꽉 찼는데.」 그렇게 말하던 수사가 반죽하던 손을 멈춥니다. 「…꽉 찼는데 안 먹어. 나는 부엌 사람이라 그것만 알아. 삼백이 들어갔는데 빵이 안 줄어.」 그러고는 아까보다 더 세게 반죽을 내리칩니다. 「젠장, 배고프단 소리를 한 번만 들었으면 좋겠어.」",
-    "en": "\"More of them. Downstairs is full.\" The friar's hands stop in the dough as he says it. \"...Full, and they don't eat. I'm a kitchen man, that's all I know. Three hundred went in and the bread doesn't go down.\" Then he starts slapping it down again, harder than before. \"Damn it, I'd give a lot to hear one of them say they're hungry.\""
+    "ko": "「늘었지. 아래층이 꽉 찼는데.」 그렇게 말하던 수사가 반죽하던 손을 멈춥니다. 「[wary]…꽉 찼는데 안 먹어. 나는 부엌 사람이라 그것만 알아. 삼백이 들어갔는데 빵이 안 줄어.[/wary]」 그러고는 아까보다 더 세게 반죽을 내리칩니다. 「[angry]젠장, 배고프단 소리를 한 번만 들었으면 좋겠어.[/angry]」",
+    "en": "\"More of them. Downstairs is full.\" The friar's hands stop in the dough as he says it. \"[wary]...Full, and they don't eat. I'm a kitchen man, that's all I know. Three hundred went in and the bread doesn't go down.[/wary]\" Then he starts slapping it down again, harder than before. \"[angry]Damn it, I'd give a lot to hear one of them say they're hungry.[/angry]\""
    },
    "effects": [
     {
@@ -105,8 +105,8 @@
   {
    "id": "bread",
    "text": {
-    "ko": "수사는 빵을 세 개나 두드려 본 다음에야 제일 잘 부푼 놈을 골라 당신에게 쥐여 줍니다. 「뜨거워. 지금 먹어. 지금. …그렇지. 그 소리. 바삭하는 거.」",
-    "en": "The friar raps on three loaves before he settles on the best risen one and puts it in your hands. \"It's hot. Eat it now. Now. ...There. That sound. That crunch.\""
+    "ko": "수사는 빵을 세 개나 두드려 본 다음에야 제일 잘 부푼 놈을 골라 당신에게 쥐여 줍니다. 「[smile]뜨거워. 지금 먹어. 지금. …그렇지. 그 소리. 바삭하는 거.[/smile]」",
+    "en": "The friar raps on three loaves before he settles on the best risen one and puts it in your hands. \"[smile]It's hot. Eat it now. Now. ...There. That sound. That crunch.[/smile]\""
    },
    "effects": [
     {
@@ -140,8 +140,8 @@
   {
    "id": "freed",
    "text": {
-    "ko": "솥 다섯 개가 한꺼번에 끓고 있습니다. 밀가루를 뒤집어쓴 수사의 얼굴에는 땀이 흘러 두 줄로 길이 났습니다. 「[shout]삼백 개![/shout] 모자라! 짜다고 욕하는 놈도 있어! 소금 좀 집어 줘, 거기!」",
-    "en": "All five pots are boiling at once. The friar's face is white with flour, and sweat has run two tracks down through it. \"[shout]Three hundred![/shout] It's not enough! One of them even swore at me, said it's too salty! Pass the salt, will you, there!\""
+    "ko": "솥 다섯 개가 한꺼번에 끓고 있습니다. 밀가루를 뒤집어쓴 수사의 얼굴에는 땀이 흘러 두 줄로 길이 났습니다. 「[grin][shout]삼백 개![/shout] 모자라! 짜다고 욕하는 놈도 있어! 소금 좀 집어 줘, 거기![/grin]」",
+    "en": "All five pots are boiling at once. The friar's face is white with flour, and sweat has run two tracks down through it. \"[grin][shout]Three hundred![/shout] It's not enough! One of them even swore at me, said it's too salty! Pass the salt, will you, there![/grin]\""
    },
    "end": true
   }

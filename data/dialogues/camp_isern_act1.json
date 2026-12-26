@@ -103,8 +103,8 @@
     {
       "id": "pressed",
       "text": {
-        "ko": "이세른이 쓰던 편지지를 계산서 옆에 나란히 놓습니다. 손이 떨리자 다른 손으로 꾹 눌러 둡니다. 「…같은 필체네요. 그런데 나는 해의 길을 일곱 점에 묶는 계산 같은 건 해 본 적이 없고, 했다면 그런 걸 잊었을 리도 없어요. [slow]기억은 없다는데 손은 안다고 하면,[/slow] 둘 중 어느 쪽을 고쳐야 하는 걸까요. …오늘은 여기까지만 할게요.」",
-        "en": "Isern lays her letter down beside the calculation. Her hand starts to shake, so she presses it still with the other one. \"...It's the same hand. But I have never calculated how to bind the sun's path at seven points, and if I had, it isn't a thing I could have forgotten. [slow]If my memory says no and my hand says yes,[/slow] which of the two am I supposed to correct? ...I'd like to stop here for today.\""
+        "ko": "이세른이 쓰던 편지지를 계산서 옆에 나란히 놓습니다. 손이 떨리자 다른 손으로 꾹 눌러 둡니다. 「[fear]…같은 필체네요. 그런데 나는 해의 길을 일곱 점에 묶는 계산 같은 건 해 본 적이 없고, 했다면 그런 걸 잊었을 리도 없어요. [slow]기억은 없다는데 손은 안다고 하면,[/slow] 둘 중 어느 쪽을 고쳐야 하는 걸까요. …오늘은 여기까지만 할게요.[/fear]」",
+        "en": "Isern lays her letter down beside the calculation. Her hand starts to shake, so she presses it still with the other one. \"[fear]...It's the same hand. But I have never calculated how to bind the sun's path at seven points, and if I had, it isn't a thing I could have forgotten. [slow]If my memory says no and my hand says yes,[/slow] which of the two am I supposed to correct? ...I'd like to stop here for today.[/fear]\""
       },
       "effects": [
         {
@@ -139,8 +139,8 @@
     {
       "id": "maren",
       "text": {
-        "ko": "이세른이 쓰던 편지를 접으며 대답합니다. 「수도에 두고 온 동반자예요. 류트를 탔고, 내가 별 이야기를 하면 그걸 곡으로 만들었는데, 틀린 데를 고쳐 주면 곡이 망가진다고 화를 냈어요. 부칠 데가 없으니 부치지는 않아요. [slow]얼굴이 자꾸 흐려져서,[/slow] 쓰는 동안만이라도 붙잡아 두려는 거예요.」",
-        "en": "Isern folds up the letter as she answers. \"My companion, whom I left behind in the capital. He played the lute, and when I talked about the stars he made songs of it, and when I corrected the errors he was furious with me for ruining the tune. There's nowhere to send them, so I don't. [slow]His face keeps blurring,[/slow] and while I'm writing, at least, I can hold it still.\""
+        "ko": "이세른이 쓰던 편지를 접으며 대답합니다. 「[sad]수도에 두고 온 동반자예요. 류트를 탔고, 내가 별 이야기를 하면 그걸 곡으로 만들었는데, 틀린 데를 고쳐 주면 곡이 망가진다고 화를 냈어요. 부칠 데가 없으니 부치지는 않아요. [slow]얼굴이 자꾸 흐려져서,[/slow] 쓰는 동안만이라도 붙잡아 두려는 거예요.[/sad]」",
+        "en": "Isern folds up the letter as she answers. \"[sad]My companion, whom I left behind in the capital. He played the lute, and when I talked about the stars he made songs of it, and when I corrected the errors he was furious with me for ruining the tune. There's nowhere to send them, so I don't. [slow]His face keeps blurring,[/slow] and while I'm writing, at least, I can hold it still.[/sad]\""
       },
       "effects": [
         {

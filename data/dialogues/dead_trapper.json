@@ -7,7 +7,7 @@
   "on_spot": {"map": "ashbrook_vale", "examine": "den_victim", "requires": ["corpse", "!dead_trapper_done"]},
   "start": "ask",
   "nodes": [
-    {"id": "ask", "text": {"ko": "거미줄에 칭칭 감긴 채로 입이 있는 자리만 움찔거립니다. 실에 막혀 목소리가 먹먹합니다. 「[wave]…이빨. 이빨 조심.[/wave]」", "en": "The trapper is wound tight in silk, and only the place where the mouth should be is moving. The threads muffle the voice. \"[wave]...Teeth. Mind the teeth.[/wave]\""}, "options": [
+    {"id": "ask", "text": {"ko": "거미줄에 칭칭 감긴 채로 입이 있는 자리만 움찔거립니다. 실에 막혀 목소리가 먹먹합니다. 「[fear][wave]…이빨. 이빨 조심.[/wave][/fear]」", "en": "The trapper is wound tight in silk, and only the place where the mouth should be is moving. The threads muffle the voice. \"[fear][wave]...Teeth. Mind the teeth.[/wave][/fear]\""}, "options": [
       {"text": {"ko": "덫은 어디에 묻었어요?", "en": "Where did you bury the traps?"}, "requires": ["!dead_trapper_q0"], "goto": "a0"},
       {"text": {"ko": "짐은 어디 있어요?", "en": "Where's your pack?"}, "requires": ["!dead_trapper_q1"], "goto": "a1"},
       {"text": {"ko": "거미가 왜 당신을 안 먹었어요?", "en": "Why didn't the spiders eat you?"}, "requires": ["!dead_trapper_q2"], "goto": "a2"},
@@ -19,7 +19,7 @@
     {"id": "a1", "text": {"ko": "「안쪽 굴. 자루. 물약 둘. 아껴 뒀다. 아끼면 안 되는 거였다.」", "en": "\"Inner burrow. A sack. Two potions. I was saving them. That was the mistake.\""}, "effects": [{"type": "set_flag", "flag": "dead_trapper_q1"}], "options": [
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "ask"}
     ]},
-    {"id": "a2", "text": {"ko": "「새끼 넷. 덫에. 나는 못 봤다고 했다. [slow]봤다.[/slow]」", "en": "\"Four little ones. In my traps. I said I hadn't seen. [slow]I saw.[/slow]\""}, "effects": [{"type": "set_flag", "flag": "dead_trapper_q2"}], "options": [
+    {"id": "a2", "text": {"ko": "「[sad]새끼 넷. 덫에. 나는 못 봤다고 했다. [slow]봤다.[/slow][/sad]」", "en": "\"[sad]Four little ones. In my traps. I said I hadn't seen. [slow]I saw.[/slow][/sad]\""}, "effects": [{"type": "set_flag", "flag": "dead_trapper_q2"}], "options": [
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "ask"}
     ]},
     {"id": "rest", "text": {"ko": "몸을 감싼 거미줄이 숨을 쉬듯 한 번 부풀었다가 푹 꺼집니다. 그 뒤로는 움직이지 않습니다.", "en": "The silk around the body swells once, like a breath, and then sinks. After that it doesn't move again."}, "effects": [{"type": "set_flag", "flag": "dead_trapper_done"}], "end": true}

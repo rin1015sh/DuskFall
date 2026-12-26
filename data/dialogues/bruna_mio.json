@@ -60,8 +60,8 @@
     {
       "id": "bruna",
       "text": {
-        "ko": "브루나가 아이의 이마에 손을 얹고 기도합니다. 끝나면 처음부터 다시 하는데, 세 번째가 되어도 아이의 숨은 그대로 가쁩니다. 브루나: 「잠깐만요, 제가 한 줄 빼먹었나 봐요. …안 들으시네. 이런 염— 아니, 죄송해요, 어머니.」 그러다 브루나의 고개가 천막의 빈 구석으로 돌아갑니다. 브루나: 「저기서 누가 대답을 해요. 자기를 부르래요. 그럼 애가 안 아플 거래요. [whisper]목소리가, 참 다정해요.[/whisper]」",
-        "en": "Bruna lays a hand on the boy's brow and prays. When he finishes he starts over, but even the third time the boy's breath comes just as fast. Bruna: \"Hang on, I must've skipped a line. ...She's not listening. Oh, for fu— sorry. Sorry, mother.\" Then his head turns toward an empty corner of the tent. Bruna: \"Someone's answering, over there. Says to call them. Says he won't hurt any more. [whisper]It's such a kind voice.[/whisper]\""
+        "ko": "브루나가 아이의 이마에 손을 얹고 기도합니다. 끝나면 처음부터 다시 하는데, 세 번째가 되어도 아이의 숨은 그대로 가쁩니다. 브루나: 「[surprise]잠깐만요, 제가 한 줄 빼먹었나 봐요. …안 들으시네. 이런 염— 아니, 죄송해요, 어머니.[/surprise]」 그러다 브루나의 고개가 천막의 빈 구석으로 돌아갑니다. 브루나: 「저기서 누가 대답을 해요. 자기를 부르래요. 그럼 애가 안 아플 거래요. [whisper]목소리가, 참 다정해요.[/whisper]」",
+        "en": "Bruna lays a hand on the boy's brow and prays. When he finishes he starts over, but even the third time the boy's breath comes just as fast. Bruna: \"[surprise]Hang on, I must've skipped a line. ...She's not listening. Oh, for fu— sorry. Sorry, mother.[/surprise]\" Then his head turns toward an empty corner of the tent. Bruna: \"Someone's answering, over there. Says to call them. Says he won't hurt any more. [whisper]It's such a kind voice.[/whisper]\""
       },
       "options": [
         {
@@ -102,8 +102,8 @@
     {
       "id": "refused_ok",
       "text": {
-        "ko": "당신과 브루나는 밤새 번갈아 천을 갈아 줍니다. 천막 밖은 똑같은 저녁빛이지만 이쯤을 새벽이라 부르기로 했을 때, 열이 조금씩 내리기 시작합니다. 브루나는 물통에 걸터앉아 젖은 양말을 벗어 짭니다. 브루나: 「봐요. 신 없이도 되네. 발이 좀 젖을 뿐이지.」",
-        "en": "You and Bruna take turns with the cloths all night. Outside the tent the light is the same evening light as ever, but around the time you agree to call it dawn, the fever begins to ease. Bruna sits down on the bucket, pulls off his wet socks and wrings them out. Bruna: \"See? Works without a god. You just get wet feet.\""
+        "ko": "당신과 브루나는 밤새 번갈아 천을 갈아 줍니다. 천막 밖은 똑같은 저녁빛이지만 이쯤을 새벽이라 부르기로 했을 때, 열이 조금씩 내리기 시작합니다. 브루나는 물통에 걸터앉아 젖은 양말을 벗어 짭니다. 브루나: 「[smile]봐요. 신 없이도 되네. 발이 좀 젖을 뿐이지.[/smile]」",
+        "en": "You and Bruna take turns with the cloths all night. Outside the tent the light is the same evening light as ever, but around the time you agree to call it dawn, the fever begins to ease. Bruna sits down on the bucket, pulls off his wet socks and wrings them out. Bruna: \"[smile]See? Works without a god. You just get wet feet.[/smile]\""
       },
       "effects": [
         {
@@ -134,24 +134,24 @@
     {
       "id": "med_ok",
       "text": {
-        "ko": "당신은 아이의 겉옷을 벗기고 목과 겨드랑이에 찬 천을 대 줍니다. 열은 그대로지만 가쁘던 숨이 고르게 잦아듭니다. 어머니도 곁에서 그 숨을 하나하나 세고 있습니다. 「숨소리가 달라졌어요. 고마워요. …사제님이 오시면, 그때는 열도 내릴까요?」",
-        "en": "You strip off the boy's outer clothes and lay cold cloths at his neck and under his arms. The fever holds, but his quick breathing steadies. Beside you his mother is counting every breath. \"He sounds different. Thank you. ...If a priest came, would the fever go too?\""
+        "ko": "당신은 아이의 겉옷을 벗기고 목과 겨드랑이에 찬 천을 대 줍니다. 열은 그대로지만 가쁘던 숨이 고르게 잦아듭니다. 어머니도 곁에서 그 숨을 하나하나 세고 있습니다. 「[smile]숨소리가 달라졌어요. 고마워요. …사제님이 오시면, 그때는 열도 내릴까요?[/smile]」",
+        "en": "You strip off the boy's outer clothes and lay cold cloths at his neck and under his arms. The fever holds, but his quick breathing steadies. Beside you his mother is counting every breath. \"[smile]He sounds different. Thank you. ...If a priest came, would the fever go too?[/smile]\""
       },
       "end": true
     },
     {
       "id": "med_fail",
       "text": {
-        "ko": "아이의 이마가 불덩이 같습니다. 그런데 상처도 물린 자국도 없어서, 당신의 손은 어디를 짚어야 할지 모르고 멈춥니다. 어머니가 그 손을 보고 있습니다. 「…괜찮아요. 다들 거기서 멈추더라고요. 사제님을 찾아봐야겠어요.」",
-        "en": "The boy's forehead is burning. But there's no wound and no bite, and your hand stops in the air with nowhere to go. His mother is watching it. \"...It's all right. Everyone stops there. I'll have to find a priest.\""
+        "ko": "아이의 이마가 불덩이 같습니다. 그런데 상처도 물린 자국도 없어서, 당신의 손은 어디를 짚어야 할지 모르고 멈춥니다. 어머니가 그 손을 보고 있습니다. 「[sad]…괜찮아요. 다들 거기서 멈추더라고요. 사제님을 찾아봐야겠어요.[/sad]」",
+        "en": "The boy's forehead is burning. But there's no wound and no bite, and your hand stops in the air with nowhere to go. His mother is watching it. \"[sad]...It's all right. Everyone stops there. I'll have to find a priest.[/sad]\""
       },
       "end": true
     },
     {
       "id": "leave",
       "text": {
-        "ko": "「…네.」 어머니는 당신을 돌아보지 않습니다. 다 짜서 물도 안 나오는 천을 또 짜고 있습니다.",
-        "en": "\"...Yes.\" The mother doesn't turn to look at you. She goes on wringing a cloth that has no water left in it."
+        "ko": "「[sad]…네.[/sad]」 어머니는 당신을 돌아보지 않습니다. 다 짜서 물도 안 나오는 천을 또 짜고 있습니다.",
+        "en": "\"[sad]...Yes.[/sad]\" The mother doesn't turn to look at you. She goes on wringing a cloth that has no water left in it."
       },
       "end": true
     },

@@ -20,8 +20,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "축제 거리 끝에서 오르소가 걸음을 멈춥니다. 앞에는 늙은 하프오크 여인이 굳은 채 서 있습니다. 흰 꽃을 던지려고 한 손을 들었고, 입은 누군가의 이름을 부르다 만 모양입니다. 「…엄마. 집 나와서 여기까지 15년 걸렸네. 빨리 온 편이지?」",
-        "en": "At the end of the festival street, Orso stops walking. In front of him stands an old half-orc woman, frozen in place. One hand is raised to throw a white flower, and her mouth is halfway through calling someone's name. \"...Mother. Fifteen years, from the front door to here. That's not bad going, is it?\""
+        "ko": "축제 거리 끝에서 오르소가 걸음을 멈춥니다. 앞에는 늙은 하프오크 여인이 굳은 채 서 있습니다. 흰 꽃을 던지려고 한 손을 들었고, 입은 누군가의 이름을 부르다 만 모양입니다. 「[sad]…엄마. 집 나와서 여기까지 15년 걸렸네. 빨리 온 편이지?[/sad]」",
+        "en": "At the end of the festival street, Orso stops walking. In front of him stands an old half-orc woman, frozen in place. One hand is raised to throw a white flower, and her mouth is halfway through calling someone's name. \"[sad]...Mother. Fifteen years, from the front door to here. That's not bad going, is it?[/sad]\""
       },
       "options": [
         {
@@ -36,8 +36,8 @@
     {
       "id": "note",
       "text": {
-        "ko": "쪽지에는 이렇게 적혀 있습니다. '오르소. 올해 이름 읽기 끝나면 술집에 가 볼게. 네 노래 들으러. 성가대 얘기는 안 할게. — 엄마' 오르소가 어머니의 굳은 입 모양을 천천히 따라 해 봅니다. 「[slow]오. 르. 소.[/slow]」",
-        "en": "You read what's written on the note. 'Orso. When this year's names are read, I'll come by the tavern to hear you sing. I won't mention the choir. — Mother' Slowly, Orso tries the shape of his mother's frozen mouth with his own. \"[slow]Or. So.[/slow]\""
+        "ko": "쪽지에는 이렇게 적혀 있습니다. '오르소. 올해 이름 읽기 끝나면 술집에 가 볼게. 네 노래 들으러. 성가대 얘기는 안 할게. — 엄마' 오르소가 어머니의 굳은 입 모양을 천천히 따라 해 봅니다. 「[sad][slow]오. 르. 소.[/slow][/sad]」",
+        "en": "You read what's written on the note. 'Orso. When this year's names are read, I'll come by the tavern to hear you sing. I won't mention the choir. — Mother' Slowly, Orso tries the shape of his mother's frozen mouth with his own. \"[sad][slow]Or. So.[/slow][/sad]\""
       },
       "options": [
         {
@@ -59,8 +59,8 @@
     {
       "id": "ring",
       "text": {
-        "ko": "오르소가 어머니 손가락의 반지를 잡습니다. 수백 번은 해 본 일일 텐데, 손이 자꾸 미끄러집니다. 「…왜 이렇게 안 빠져. [shake]시발.[/shake]」 그러다 반지가 빠집니다. 「기념품이야. 수집가는 늘 하나쯤 남기거든.」 농담인데 웃는 사람이 없습니다. 반지가 있던 자리에는 눌린 자국이 하얗게 남았습니다.",
-        "en": "Orso takes hold of the ring on his mother's finger. He must have done this hundreds of times, but his hands keep slipping. \"...Why won't it come off. [shake]Fuck.[/shake]\" Then it comes free. \"A keepsake. A collector always keeps one.\" It's a joke, and no one laughs. Where the ring used to be, the skin is dented and white."
+        "ko": "오르소가 어머니 손가락의 반지를 잡습니다. 수백 번은 해 본 일일 텐데, 손이 자꾸 미끄러집니다. 「[sad]…왜 이렇게 안 빠져. [shake]시발.[/shake][/sad]」 그러다 반지가 빠집니다. 「[sad]기념품이야. 수집가는 늘 하나쯤 남기거든.[/sad]」 농담인데 웃는 사람이 없습니다. 반지가 있던 자리에는 눌린 자국이 하얗게 남았습니다.",
+        "en": "Orso takes hold of the ring on his mother's finger. He must have done this hundreds of times, but his hands keep slipping. \"[sad]...Why won't it come off. [shake]Fuck.[/shake][/sad]\" Then it comes free. \"[sad]A keepsake. A collector always keeps one.[/sad]\" It's a joke, and no one laughs. Where the ring used to be, the skin is dented and white."
       },
       "effects": [
         {
@@ -73,8 +73,8 @@
     {
       "id": "sing",
       "text": {
-        "ko": "오르소가 노래를 부릅니다. 술집 노래가 아니라 [wave]올루네 성가대의 저녁 노래[/wave], 15년 동안 부르지 않은 노래입니다. 악기 줄 하나가 반음 낮은데도 고치지 않고 끝까지 갑니다. 노래가 끝나고도 반지에는 손을 대지 않습니다. 「술집 노래는 술집에 와서 들어, 엄마. 온다며. 오늘은 엄마 노래야.」",
-        "en": "Orso sings. It isn't a tavern song. It's [wave]the evening hymn of Olune's choir[/wave], and he hasn't sung it in fifteen years. One string is flat, and he plays right through to the end without fixing it. When it's over, he doesn't touch the ring. \"For the tavern songs you'll have to come to the tavern, Mother. You said you would. Today it's yours.\""
+        "ko": "오르소가 노래를 부릅니다. 술집 노래가 아니라 [wave]올루네 성가대의 저녁 노래[/wave], 15년 동안 부르지 않은 노래입니다. 악기 줄 하나가 반음 낮은데도 고치지 않고 끝까지 갑니다. 노래가 끝나고도 반지에는 손을 대지 않습니다. 「[sad]술집 노래는 술집에 와서 들어, 엄마. 온다며. 오늘은 엄마 노래야.[/sad]」",
+        "en": "Orso sings. It isn't a tavern song. It's [wave]the evening hymn of Olune's choir[/wave], and he hasn't sung it in fifteen years. One string is flat, and he plays right through to the end without fixing it. When it's over, he doesn't touch the ring. \"[sad]For the tavern songs you'll have to come to the tavern, Mother. You said you would. Today it's yours.[/sad]\""
       },
       "effects": [
         {

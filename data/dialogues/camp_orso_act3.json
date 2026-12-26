@@ -63,8 +63,8 @@
     {
       "id": "sang",
       "text": {
-        "ko": "「성가대 저녁 노래. 엄마가 부르라고, 부르라고 하던 거. 신청곡을 15년 늦게 받았네. 해 지고 엄마가 깨면 그다음은 술집 노래야. 한 곡씩 주고받아야 공평하지.」",
-        "en": "\"The choir's evening hymn. The one she was forever at me to sing. Took her request fifteen years late. When the sun's down and she wakes, the next one's a tavern song. A song each, that's only fair.\""
+        "ko": "「[smile]성가대 저녁 노래. 엄마가 부르라고, 부르라고 하던 거. 신청곡을 15년 늦게 받았네. 해 지고 엄마가 깨면 그다음은 술집 노래야. 한 곡씩 주고받아야 공평하지.[/smile]」",
+        "en": "\"[smile]The choir's evening hymn. The one she was forever at me to sing. Took her request fifteen years late. When the sun's down and she wakes, the next one's a tavern song. A song each, that's only fair.[/smile]\""
       },
       "options": [
         {
@@ -79,8 +79,8 @@
     {
       "id": "ring",
       "text": {
-        "ko": "「주머니에.」 오르소는 주머니에 손을 얹기만 하고 꺼내 보이지는 않습니다. 「[slow]무거워.[/slow] 수백 개를 팔았는데, 이렇게 무거운 건 없었어.」",
-        "en": "\"In my pocket.\" Orso only rests a hand on the pocket. He doesn't take the ring out to show you. \"[slow]It's heavy.[/slow] I've sold hundreds. None of them weighed this much.\""
+        "ko": "「주머니에.」 오르소는 주머니에 손을 얹기만 하고 꺼내 보이지는 않습니다. 「[sad][slow]무거워.[/slow] 수백 개를 팔았는데, 이렇게 무거운 건 없었어.[/sad]」",
+        "en": "\"In my pocket.\" Orso only rests a hand on the pocket. He doesn't take the ring out to show you. \"[sad][slow]It's heavy.[/slow] I've sold hundreds. None of them weighed this much.[/sad]\""
       },
       "options": [
         {
@@ -95,8 +95,8 @@
     {
       "id": "daily",
       "text": {
-        "ko": "「술집 차릴 거야! 간판은 크게, 외상은 없이, 이 줄은 반음 낮은 그대로. 손님이 고치라고 하면 원래 그런 노래라고 우기고.」",
-        "en": "\"I'm opening a tavern! Big sign, no credit, and this string stays half a step flat. If a customer tells me to fix it, I'll swear that's how the song goes.\""
+        "ko": "「[grin]술집 차릴 거야! 간판은 크게, 외상은 없이, 이 줄은 반음 낮은 그대로. 손님이 고치라고 하면 원래 그런 노래라고 우기고.[/grin]」",
+        "en": "\"[grin]I'm opening a tavern! Big sign, no credit, and this string stays half a step flat. If a customer tells me to fix it, I'll swear that's how the song goes.[/grin]\""
       },
       "options": [
         {

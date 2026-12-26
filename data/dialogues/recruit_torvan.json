@@ -13,8 +13,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "「[b]멈춰.[/b] 거기서. …고블린 아니군. 됐다. 가던 길 가.」",
-        "en": "\"[b]Stop.[/b] Right there. ...Not goblins. Fine. Go on your way.\""
+        "ko": "「[wary][b]멈춰.[/b] 거기서. …고블린 아니군. 됐다. 가던 길 가.[/wary]」",
+        "en": "\"[wary][b]Stop.[/b] Right there. ...Not goblins. Fine. Go on your way.[/wary]\""
       },
       "auto": [
         {
@@ -47,7 +47,7 @@
           "goto": "caravan"
         },
         {
-          "fail_reply": {"ko": "당신이 천에 손을 대자 토르방이 이를 악물고 그 손을 밀어냅니다. 「놔라. 그렇게 감으면 더 샌다. …내려간다. 내 발로. 시간이 좀 걸릴 뿐이다.」", "en": "You get as far as touching the cloth before Torvan grits his teeth and pushes your hand away. \"Leave it. Wrap it like that and it bleeds worse. ...I'll get down. On my own feet. It takes time, that's all.\""}, "text": {
+          "fail_reply": {"ko": "당신이 천에 손을 대자 토르방이 이를 악물고 그 손을 밀어냅니다. 「[stern]놔라. 그렇게 감으면 더 샌다. …내려간다. 내 발로. 시간이 좀 걸릴 뿐이다.[/stern]」", "en": "You get as far as touching the cloth before Torvan grits his teeth and pushes your hand away. \"[stern]Leave it. Wrap it like that and it bleeds worse. ...I'll get down. On my own feet. It takes time, that's all.[/stern]\""}, "text": {
             "ko": "그 다리로는 못 내려가요. 천부터 다시 감죠.",
             "en": "You won't get down on that leg. Let me rebind it first."
           },
@@ -169,8 +169,8 @@
     {
       "id": "horse",
       "text": {
-        "ko": "「…그거.」 말보다 손이 먼저 나옵니다. 「다리 하나 덜 깎았다. 뭐 하러 주워 왔어.」 토르방은 나무 말을 받아 주머니에 넣습니다. 그런데 넣은 손이 주머니에서 나오지 않습니다. 「…고맙다.」",
-        "en": "\"...That.\" His hand is out before the word is. \"One leg's not finished. What'd you pick that up for.\" Torvan takes the wooden horse and puts it in his pocket. But the hand that put it there doesn't come back out. \"...Thanks.\""
+        "ko": "「[surprise]…그거.[/surprise]」 말보다 손이 먼저 나옵니다. 「다리 하나 덜 깎았다. 뭐 하러 주워 왔어.」 토르방은 나무 말을 받아 주머니에 넣습니다. 그런데 넣은 손이 주머니에서 나오지 않습니다. 「…고맙다.」",
+        "en": "\"[surprise]...That.[/surprise]\" His hand is out before the word is. \"One leg's not finished. What'd you pick that up for.\" Torvan takes the wooden horse and puts it in his pocket. But the hand that put it there doesn't come back out. \"...Thanks.\""
       },
       "effects": [
         {
@@ -208,8 +208,8 @@
     {
       "id": "stubborn",
       "text": {
-        "ko": "「내려간다. 내 발로. 시간이 좀 걸릴 뿐이다.」",
-        "en": "\"I'll get down. On my own feet. It takes time, that's all.\""
+        "ko": "「[stern]내려간다. 내 발로. 시간이 좀 걸릴 뿐이다.[/stern]」",
+        "en": "\"[stern]I'll get down. On my own feet. It takes time, that's all.[/stern]\""
       },
       "options": [
         {
@@ -245,8 +245,8 @@
     {
       "id": "forced",
       "text": {
-        "ko": "「하. 말 한번 더럽게 하는군. 틀린 말은 아니고.」 토르방이 벽을 짚고 겨우 일어섭니다. 「가자. 너희가 앞에 서라. [b]내 뒤엔 서지 마.[/b]」",
-        "en": "\"Hah. That's a filthy way to say it. Not wrong, though.\" Torvan hauls himself up, one hand on the wall. \"Move. You lot in front. [b]Nobody stands behind me.[/b]\""
+        "ko": "「[grin]하. 말 한번 더럽게 하는군. 틀린 말은 아니고.[/grin]」 토르방이 벽을 짚고 겨우 일어섭니다. 「가자. 너희가 앞에 서라. [b]내 뒤엔 서지 마.[/b]」",
+        "en": "\"[grin]Hah. That's a filthy way to say it. Not wrong, though.[/grin]\" Torvan hauls himself up, one hand on the wall. \"Move. You lot in front. [b]Nobody stands behind me.[/b]\""
       },
       "effects": [
         {
@@ -266,8 +266,8 @@
     {
       "id": "scoff",
       "text": {
-        "ko": "「이 칼?」 토르방은 칼을 뽑지도 않고 손만 얹어 둡니다. 「와서 가져가 봐. …못 하겠으면 꺼져.」",
-        "en": "\"This sword?\" Torvan doesn't even draw it. He just rests a hand on it. \"Come and take it. ...No? Then piss off.\""
+        "ko": "「이 칼?」 토르방은 칼을 뽑지도 않고 손만 얹어 둡니다. 「[angry]와서 가져가 봐. …못 하겠으면 꺼져.[/angry]」",
+        "en": "\"This sword?\" Torvan doesn't even draw it. He just rests a hand on it. \"[angry]Come and take it. ...No? Then piss off.[/angry]\""
       },
       "end": true
     },

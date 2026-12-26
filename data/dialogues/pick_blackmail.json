@@ -12,8 +12,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "누가 당신의 손목을 덥석 잡습니다. 그런데 소리를 지르기는커녕 오히려 목소리를 낮춥니다. 「[whisper]쉿.[/whisper] 소리 지르면 저도 귀찮아져요. 금화 서른 닢이면 저는 그냥 손이 따뜻했던 걸로 할게요.」",
-    "en": "A hand closes on your wrist. You brace for a shout, but the voice only drops lower. \"[whisper]Shh.[/whisper] If I shout, it's a bother for me as well. Thirty gold, and I'll remember it as a warm hand.\""
+    "ko": "누가 당신의 손목을 덥석 잡습니다. 그런데 소리를 지르기는커녕 오히려 목소리를 낮춥니다. 「[grin][whisper]쉿.[/whisper] 소리 지르면 저도 귀찮아져요. 금화 서른 닢이면 저는 그냥 손이 따뜻했던 걸로 할게요.[/grin]」",
+    "en": "A hand closes on your wrist. You brace for a shout, but the voice only drops lower. \"[grin][whisper]Shh.[/whisper] If I shout, it's a bother for me as well. Thirty gold, and I'll remember it as a warm hand.[/grin]\""
    },
    "options": [
     {
@@ -55,8 +55,8 @@
   {
    "id": "ok",
    "text": {
-    "ko": "그 사람은 당신의 손목을 놓고 구겨진 소매까지 매만져 줍니다. 「좋은 하루 보내세요. 아, 저쪽 큰 모자 쓴 사람은 안 돼요. 제 사촌이에요.」",
-    "en": "They let go of your wrist and even smooth out your crumpled cuff. \"Have a pleasant day. Oh, and not the one in the big hat. That's my cousin.\""
+    "ko": "그 사람은 당신의 손목을 놓고 구겨진 소매까지 매만져 줍니다. 「[smile]좋은 하루 보내세요. 아, 저쪽 큰 모자 쓴 사람은 안 돼요. 제 사촌이에요.[/smile]」",
+    "en": "They let go of your wrist and even smooth out your crumpled cuff. \"[smile]Have a pleasant day. Oh, and not the one in the big hat. That's my cousin.[/smile]\""
    },
    "options": [
     {

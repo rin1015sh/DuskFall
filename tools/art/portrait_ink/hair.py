@@ -123,11 +123,11 @@ def s_bun(): d=tied(); b=Pic(); bun(b,119,32,11.5,361); merge(b,d['back']); d['b
 @style
 def s_twin_buns(): d=new(); b_short(d['back']); b=Pic(); bun(b,50,16,9.5,371); bun(b,112,18,11,381); merge(b,d['back']); d['back']=b; f_bangs(d['front']); return d
 @style
-def s_twin_tails(): d=new(); b_short(d['back']); b=Pic(); tail(b,[(110,44),(127,46),(133,70),(130,96),(124,118)],13,6,391); tail(b,[(46,46),(31,48),(24,70),(26,96),(30,112)],11,5,399); merge(b,d['back']); d['back']=b; f_bangs(d['front']); tie(d['front'],112,45); return d
+def s_twin_tails(): d=new(); b_short(d['back']); b=Pic(); tail(b,[(104,30),(122,27),(133,46),(133,74),(127,98)],14,6,391); tail(b,[(56,32),(39,28),(27,46),(26,72),(31,94)],12,5,399); merge(b,d['back']); d['back']=b; f_bangs(d['front']); tie(d['front'],113,29); tie(d['front'],47,31); return d
 @style
 def s_braid(): d=new(); b_short(d['back']); f_side(d['front']); braid(d['over'],[(107,80),(112,96),(111,114),(106,132),(98,150)],12,401,10); return d
 @style
-def s_twin_braids(): d=new(); b_short(d['back']); f_bangs(d['front']); braid(d['over'],[(108,82),(113,98),(113,116),(110,134),(106,150)],11,421,10); braid(d['over'],[(45,84),(38,100),(36,116),(38,132),(42,146)],9,441,9); return d
+def s_twin_braids(): d=new(); b_short(d['back']); f_bangs(d['front']); braid(d['over'],[(108,56),(115,74),(116,96),(113,118),(108,140)],15,421,9); braid(d['over'],[(46,50),(38,66),(35,88),(36,110),(40,132)],12,441,9); return d
 def merge(p,q):
     """q 밑에 p: 그림 q를 p 위에 얹는다(결과는 p)"""
     p.slot[q.a]=q.slot[q.a]; p.step[q.a]=q.step[q.a]; p.a|=q.a

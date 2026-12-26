@@ -32,8 +32,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "꿈에서 본 바로 그 정원입니다. 이번에는 꿈이 아닌데도 꽃잎이 정말로 공중에 떠 있습니다. 돌 의자 곁에 서 있던 노인이 돌아봅니다. 하얗게 센 머리 위에 가는 금관을 쓰고 있습니다. 「왔구나, 이번에는 네 발로 걸어서. 앉거라. 이제는 이름을 말해도 되겠지. [drop]베스페론이란다.[/drop] 에셀모어의 왕이었고, 아직도 그렇지.」",
-        "en": "This is the very garden from your dream. You're awake this time, and the petals really are hanging in the air. An old man by a stone chair turns round, and you see the thin gold circlet on his white hair. \"There you are, and on your own two feet. Sit. I suppose I may tell you my name now. [drop]It's Vesperon.[/drop] I was the king of Ethelmore, and I still am.\""
+        "ko": "꿈에서 본 바로 그 정원입니다. 이번에는 꿈이 아닌데도 꽃잎이 정말로 공중에 떠 있습니다. 돌 의자 곁에 서 있던 노인이 돌아봅니다. 하얗게 센 머리 위에 가는 금관을 쓰고 있습니다. 「[smile]왔구나, 이번에는 네 발로 걸어서. 앉거라. 이제는 이름을 말해도 되겠지. [drop]베스페론이란다.[/drop] 에셀모어의 왕이었고, 아직도 그렇지.[/smile]」",
+        "en": "This is the very garden from your dream. You're awake this time, and the petals really are hanging in the air. An old man by a stone chair turns round, and you see the thin gold circlet on his white hair. \"[smile]There you are, and on your own two feet. Sit. I suppose I may tell you my name now. [drop]It's Vesperon.[/drop] I was the king of Ethelmore, and I still am.[/smile]\""
       },
       "auto": [
         {
@@ -213,8 +213,8 @@
     {
       "id": "hidden",
       "text": {
-        "ko": "노인이 웃습니다. 「늙은이는 늘 조금 남겨 둔다고 했지 않느냐. 내가 남겨 둔 것은, [gold]해를 잡는 손이 꼭 내 손이 아니어도 좋다[/gold]는 말의 뜻이란다. 그날이 오면 너도 알게 될 게다.」",
-        "en": "The old man smiles. \"I did say that old men always keep a little back. What I've kept is what it means when I say that [gold]the hand which catches the sun needn't be mine.[/gold] When the day comes, you'll understand it too.\""
+        "ko": "노인이 웃습니다. 「[smile]늙은이는 늘 조금 남겨 둔다고 했지 않느냐. 내가 남겨 둔 것은, [gold]해를 잡는 손이 꼭 내 손이 아니어도 좋다[/gold]는 말의 뜻이란다. 그날이 오면 너도 알게 될 게다.[/smile]」",
+        "en": "The old man smiles. \"[smile]I did say that old men always keep a little back. What I've kept is what it means when I say that [gold]the hand which catches the sun needn't be mine.[/gold] When the day comes, you'll understand it too.[/smile]\""
       },
       "options": [
         {
@@ -229,8 +229,8 @@
     {
       "id": "why1",
       "text": {
-        "ko": "「나는 해마다 이름을 읽었단다. 큰 해넘이제 날, 그해에 죽은 이들의 이름을, 백마흔 해 동안. [slow]왕비 리세아. 첫째. 둘째. 셋째. 손자. 스승.[/slow] 사람들은 그걸 슬픔이라 부르더구나. 나는 세금이라 불렀다. 올루네는 묻지도 않고 해마다 거둬 갔으니까.」",
-        "en": "\"Every year I read names. On the day of the Great Sunset, the names of that year's dead, for a hundred and forty years. [slow]Queen Lisea. My first. My second. My third. A grandson. My teacher.[/slow] People call that grief. I called it a tax, since every year Olune came and collected it, and never once asked.\""
+        "ko": "「[sad]나는 해마다 이름을 읽었단다. 큰 해넘이제 날, 그해에 죽은 이들의 이름을, 백마흔 해 동안. [slow]왕비 리세아. 첫째. 둘째. 셋째. 손자. 스승.[/slow] 사람들은 그걸 슬픔이라 부르더구나. 나는 세금이라 불렀다. 올루네는 묻지도 않고 해마다 거둬 갔으니까.[/sad]」",
+        "en": "\"[sad]Every year I read names. On the day of the Great Sunset, the names of that year's dead, for a hundred and forty years. [slow]Queen Lisea. My first. My second. My third. A grandson. My teacher.[/slow] People call that grief. I called it a tax, since every year Olune came and collected it, and never once asked.[/sad]\""
       },
       "options": [
         {
@@ -252,8 +252,8 @@
     {
       "id": "why2",
       "text": {
-        "ko": "「굶주림도 끝이 두려워서 아픈 것이고, 전쟁도 남의 끝을 가져오겠다는 짓이 아니더냐. 그러니 끝을 뽑아내면 고통은 뿌리째 마를 게다. 나는 올루네의 자리, 하루를 닫는 손의 자리에 앉으려 한단다. [wave]그리고 다시는 닫지 않으마.[/wave]」",
-        "en": "\"Hunger hurts because we fear the end, and what is war but going to fetch someone else's? Pull up endings, then, and suffering will wither at the root. I mean to sit in Olune's seat, child, the seat of the hand that closes the day. [wave]And I shall never close it again.[/wave]\""
+        "ko": "「[stern]굶주림도 끝이 두려워서 아픈 것이고, 전쟁도 남의 끝을 가져오겠다는 짓이 아니더냐. 그러니 끝을 뽑아내면 고통은 뿌리째 마를 게다. 나는 올루네의 자리, 하루를 닫는 손의 자리에 앉으려 한단다. [wave]그리고 다시는 닫지 않으마.[/wave][/stern]」",
+        "en": "\"[stern]Hunger hurts because we fear the end, and what is war but going to fetch someone else's? Pull up endings, then, and suffering will wither at the root. I mean to sit in Olune's seat, child, the seat of the hand that closes the day. [wave]And I shall never close it again.[/wave][/stern]\""
       },
       "effects": [
         {
@@ -307,8 +307,8 @@
     {
       "id": "fade2",
       "text": {
-        "ko": "「그 순간에 머무는 거지. 아이는 아이로, 연인은 연인으로, 아프지 않고, [wave]영원히.[/wave]」 노인이 떠 있던 꽃잎 하나를 손끝으로 받칩니다. 「…그건 사는 게 아니라고 말하고 싶은 얼굴이구나. 너는 아직 젊어서 그 말을 쉽게 하는 거란다.」",
-        "en": "\"They stay in that moment. The child still a child, the lovers still in love, without pain, [wave]forever.[/wave]\" The old man catches one of the floating petals on a fingertip. \"...I can see from your face that you'd like to tell me that isn't living. You're young yet, child. That's why it's so easy for you to say.\""
+        "ko": "「그 순간에 머무는 거지. 아이는 아이로, 연인은 연인으로, 아프지 않고, [wave]영원히.[/wave]」 노인이 떠 있던 꽃잎 하나를 손끝으로 받칩니다. 「[sad]…그건 사는 게 아니라고 말하고 싶은 얼굴이구나. 너는 아직 젊어서 그 말을 쉽게 하는 거란다.[/sad]」",
+        "en": "\"They stay in that moment. The child still a child, the lovers still in love, without pain, [wave]forever.[/wave]\" The old man catches one of the floating petals on a fingertip. \"[sad]...I can see from your face that you'd like to tell me that isn't living. You're young yet, child. That's why it's so easy for you to say.[/sad]\""
       },
       "options": [
         {
@@ -346,8 +346,8 @@
     {
       "id": "heard",
       "text": {
-        "ko": "「끝까지 들어 주어서 고맙구나. 백마흔 해 동안 사람들은 내가 읽는 이름만 들었지, 내 말을 끝까지 들어 준 적은 없었단다. …이제 가 보거라. 정원은 늘 여기 있을 테니.」",
-        "en": "\"Thank you for hearing me to the end. For a hundred and forty years people listened to the names I read, and never stayed for what I had to say after. ...Go along now. The garden will always be here.\""
+        "ko": "「[smile]끝까지 들어 주어서 고맙구나. 백마흔 해 동안 사람들은 내가 읽는 이름만 들었지, 내 말을 끝까지 들어 준 적은 없었단다. …이제 가 보거라. 정원은 늘 여기 있을 테니.[/smile]」",
+        "en": "\"[smile]Thank you for hearing me to the end. For a hundred and forty years people listened to the names I read, and never stayed for what I had to say after. ...Go along now. The garden will always be here.[/smile]\""
       },
       "effects": [
         {
@@ -380,8 +380,8 @@
     {
       "id": "b_torvan",
       "text": {
-        "ko": "토르방이 숨을 멈춥니다. 「돌려주다마다. 내가 신이 되면 그 아이는 다섯 살 그대로, 아픈 데 없이, [wave]언제까지나[/wave] 아버지 곁에 있을 게다.」 토르방은 대답하지 않습니다. 배낭끈을 확인하던 손이 매듭 위에 놓인 채 움직이지 않습니다.",
-        "en": "Torvan stops breathing. \"But of course I can. When I'm a god she'll be at her father's side, five years old just as she is, with nothing to hurt her, [wave]for always.[/wave]\" Torvan doesn't answer. He'd been checking a strap, and his hand just stays there on the knot."
+        "ko": "토르방이 숨을 멈춥니다. 「[smile]돌려주다마다. 내가 신이 되면 그 아이는 다섯 살 그대로, 아픈 데 없이, [wave]언제까지나[/wave] 아버지 곁에 있을 게다.[/smile]」 토르방은 대답하지 않습니다. 배낭끈을 확인하던 손이 매듭 위에 놓인 채 움직이지 않습니다.",
+        "en": "Torvan stops breathing. \"[smile]But of course I can. When I'm a god she'll be at her father's side, five years old just as she is, with nothing to hurt her, [wave]for always.[/wave][/smile]\" Torvan doesn't answer. He'd been checking a strap, and his hand just stays there on the knot."
       },
       "effects": [
         {
@@ -446,8 +446,8 @@
     {
       "id": "b_iren",
       "text": {
-        "ko": "「이렌. 내 첫 기사가 되어 줄 아이로구나. 내가 신이 되면 누구보다 너부터 고쳐 주마. [slow]약속한단다.[/slow]」 이렌의 숨이 멎었다가 돌아옵니다. 그러더니 당신이 보는 앞에서 무릎을 꿇습니다.",
-        "en": "\"Iren. The child who is to be my first knight. When I'm a god I shall heal you before anyone else. [slow]You have my promise.[/slow]\" Iren's breath stops, and then it comes back. And as you watch, he goes down on his knees."
+        "ko": "「[smile]이렌. 내 첫 기사가 되어 줄 아이로구나. 내가 신이 되면 누구보다 너부터 고쳐 주마. [slow]약속한단다.[/slow][/smile]」 이렌의 숨이 멎었다가 돌아옵니다. 그러더니 당신이 보는 앞에서 무릎을 꿇습니다.",
+        "en": "\"[smile]Iren. The child who is to be my first knight. When I'm a god I shall heal you before anyone else. [slow]You have my promise.[/slow][/smile]\" Iren's breath stops, and then it comes back. And as you watch, he goes down on his knees."
       },
       "effects": [
         {
@@ -479,8 +479,8 @@
     {
       "id": "defied",
       "text": {
-        "ko": "「막겠다고. 그래, 그래도 된단다. [wave]문은 늘 열려 있으니까.[/wave]」 노인의 모습이 웃는 얼굴 그대로 흐려집니다. 떠 있던 꽃잎이 한꺼번에 떨어지기 시작합니다. 그 사이로 정원지기 석상들이 고개를 돌립니다. [slow]하나도 빠짐없이 당신들 쪽입니다.[/slow]",
-        "en": "\"You'll stop me. Well, that's quite all right, child. [wave]The door is always open.[/wave]\" The old man blurs and fades, still smiling. All the petals that were hanging in the air begin to fall at once. And through them, the garden's stone keepers are turning their heads. [slow]Every single one of them is turning toward you.[/slow]"
+        "ko": "「[smile]막겠다고. 그래, 그래도 된단다. [wave]문은 늘 열려 있으니까.[/wave][/smile]」 노인의 모습이 웃는 얼굴 그대로 흐려집니다. 떠 있던 꽃잎이 한꺼번에 떨어지기 시작합니다. 그 사이로 정원지기 석상들이 고개를 돌립니다. [slow]하나도 빠짐없이 당신들 쪽입니다.[/slow]",
+        "en": "\"[smile]You'll stop me. Well, that's quite all right, child. [wave]The door is always open.[/wave][/smile]\" The old man blurs and fades, still smiling. All the petals that were hanging in the air begin to fall at once. And through them, the garden's stone keepers are turning their heads. [slow]Every single one of them is turning toward you.[/slow]"
       },
       "effects": [
         {

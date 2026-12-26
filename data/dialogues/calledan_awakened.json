@@ -13,8 +13,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "「우리도 보러 왔어요. 해가 지는 거. 15년 동안 못 봤으니까.」",
-    "en": "\"We came to watch too. The sun setting. We haven't seen it in fifteen years.\""
+    "ko": "「[smile]우리도 보러 왔어요. 해가 지는 거. 15년 동안 못 봤으니까.[/smile]」",
+    "en": "\"[smile]We came to watch too. The sun setting. We haven't seen it in fifteen years.[/smile]\""
    },
    "options": [
     {
@@ -36,16 +36,16 @@
   {
    "id": "stay",
    "text": {
-    "ko": "「걱정 마요. 천천히 걸으니까. 넘어지기 전에 잡아 줄 사람도 많고요.」",
-    "en": "\"Don't worry. We walk slowly. And there are plenty of us to catch the one who stumbles.\""
+    "ko": "「[smile]걱정 마요. 천천히 걸으니까. 넘어지기 전에 잡아 줄 사람도 많고요.[/smile]」",
+    "en": "\"[smile]Don't worry. We walk slowly. And there are plenty of us to catch the one who stumbles.[/smile]\""
    },
    "end": true
   },
   {
    "id": "hurt",
    "text": {
-    "ko": "「알아요. 깨어날 때도 아팠어요. 그래도 그날 아침에 배가 고팠어요. 15년 만에. 그게 얼마나 좋았는지 몰라요.」 그러면서 손으로 배를 문지르며 웃습니다.",
-    "en": "\"I know. Waking hurt too. But I was hungry that morning. After fifteen years. You can't imagine how good it was.\" They rub their belly as they say it, and they're smiling."
+    "ko": "「[smile]알아요. 깨어날 때도 아팠어요. 그래도 그날 아침에 배가 고팠어요. 15년 만에. 그게 얼마나 좋았는지 몰라요.[/smile]」 그러면서 손으로 배를 문지르며 웃습니다.",
+    "en": "\"[smile]I know. Waking hurt too. But I was hungry that morning. After fifteen years. You can't imagine how good it was.[/smile]\" They rub their belly as they say it, and they're smiling."
    },
    "end": true
   }

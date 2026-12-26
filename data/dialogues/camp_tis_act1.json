@@ -20,8 +20,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "티스가 손가락 사이로 동전을 굴리고 있습니다. 당신이 다가가는 동안 한 번도 떨어뜨리지 않습니다. 「왜, 점 봐 줄까? 동료 할인 있어. 1할.」",
-        "en": "Tis is rolling a coin across her knuckles. She doesn't drop it once, all the while you're walking over. \"What, want a reading? Friend discount. Ten percent.\""
+        "ko": "티스가 손가락 사이로 동전을 굴리고 있습니다. 당신이 다가가는 동안 한 번도 떨어뜨리지 않습니다. 「[grin]왜, 점 봐 줄까? 동료 할인 있어. 1할.[/grin]」",
+        "en": "Tis is rolling a coin across her knuckles. She doesn't drop it once, all the while you're walking over. \"[grin]What, want a reading? Friend discount. Ten percent.[/grin]\""
       },
       "options": [
         {
@@ -100,8 +100,8 @@
     {
       "id": "father",
       "text": {
-        "ko": "「열여섯. 경계가 우리 마을을 스치고 간 밤에, 아침에 보니 엄마가 없었어. 아빠가 하도 울길래 커튼 뒤에서 '[wave]나 여기 있어, 페르. 자.[/wave]' 했지. 자더라.」 쉬지 않고 구르던 동전이 여기서 멈춥니다. 「그 뒤로 매일 밤. 요즘 아빠는 엄마 사라진 걸 날마다 처음 들어. 지금은 옆집 아줌마가 대신해 줘. 나보다 못해. 음이 반이나 높다니까.」",
-        "en": "\"Sixteen. The night the border brushed our village. Come morning, no Mum. Dad wouldn't stop crying, so I got behind the curtain and said, '[wave]I'm here, Per. Sleep.[/wave]' And he slept.\" The coin has been rolling all this time, and here it stops. \"Every night since. These days Dad hears she's gone for the first time, every day. The neighbour's covering for me. She's worse at it. Pitches it way too high.\""
+        "ko": "「열여섯. 경계가 우리 마을을 스치고 간 밤에, 아침에 보니 엄마가 없었어. 아빠가 하도 울길래 커튼 뒤에서 '[wave]나 여기 있어, 페르. 자.[/wave]' 했지. 자더라.」 쉬지 않고 구르던 동전이 여기서 멈춥니다. 「[sad]그 뒤로 매일 밤. 요즘 아빠는 엄마 사라진 걸 날마다 처음 들어. 지금은 옆집 아줌마가 대신해 줘. 나보다 못해. 음이 반이나 높다니까.[/sad]」",
+        "en": "\"Sixteen. The night the border brushed our village. Come morning, no Mum. Dad wouldn't stop crying, so I got behind the curtain and said, '[wave]I'm here, Per. Sleep.[/wave]' And he slept.\" The coin has been rolling all this time, and here it stops. \"[sad]Every night since. These days Dad hears she's gone for the first time, every day. The neighbour's covering for me. She's worse at it. Pitches it way too high.[/sad]\""
       },
       "effects": [
         {
@@ -144,8 +144,8 @@
     {
       "id": "told",
       "text": {
-        "ko": "「후련하긴. 단골을 하나 날렸는데. …근데 이상하게 가벼워.」 그렇게 말해 놓고 티스는 웃어 버립니다. 「이러다 정직해지면 어떡해. 굶어 죽어.」",
-        "en": "\"Better? I lost a regular. ...I do feel lighter, though. Weird.\" Having said that, Tis has to laugh. \"What if I turn honest? I'll starve.\""
+        "ko": "「후련하긴. 단골을 하나 날렸는데. …근데 이상하게 가벼워.」 그렇게 말해 놓고 티스는 웃어 버립니다. 「[grin]이러다 정직해지면 어떡해. 굶어 죽어.[/grin]」",
+        "en": "\"Better? I lost a regular. ...I do feel lighter, though. Weird.\" Having said that, Tis has to laugh. \"[grin]What if I turn honest? I'll starve.[/grin]\""
       },
       "options": [
         {
@@ -160,8 +160,8 @@
     {
       "id": "coerced",
       "text": {
-        "ko": "「어머, 사과? 협박범이 사과하는 건 처음 보네. 이건 값을 어떻게 매기나.」 티스가 진짜인지 확인하듯 동전을 깨물어 봅니다. 「…받아 줄게. 이자 붙여서.」",
-        "en": "\"Ooh, an apology? First one I've ever had from a blackmailer. How do you even price that?\" Tis bites her coin, as if to check that it's real. \"...Accepted. With interest.\""
+        "ko": "「[grin]어머, 사과? 협박범이 사과하는 건 처음 보네. 이건 값을 어떻게 매기나.[/grin]」 티스가 진짜인지 확인하듯 동전을 깨물어 봅니다. 「[smile]…받아 줄게. 이자 붙여서.[/smile]」",
+        "en": "\"[grin]Ooh, an apology? First one I've ever had from a blackmailer. How do you even price that?[/grin]\" Tis bites her coin, as if to check that it's real. \"[smile]...Accepted. With interest.[/smile]\""
       },
       "options": [
         {
@@ -192,8 +192,8 @@
     {
       "id": "outconned",
       "text": {
-        "ko": "「형편없었지. 눈썹이 다 불던데. 근데 말이야, 거짓말 못하는 손님은 외상을 줘도 돼. 외상 주면 안 되는 건 잘하는 놈들이지. 나 같은.」",
-        "en": "\"Terrible. Your eyebrows confessed to everything. But listen, a customer who can't lie, you can give credit. It's the good liars you never give credit. Like me.\""
+        "ko": "「[grin]형편없었지. 눈썹이 다 불던데. 근데 말이야, 거짓말 못하는 손님은 외상을 줘도 돼. 외상 주면 안 되는 건 잘하는 놈들이지. 나 같은.[/grin]」",
+        "en": "\"[grin]Terrible. Your eyebrows confessed to everything. But listen, a customer who can't lie, you can give credit. It's the good liars you never give credit. Like me.[/grin]\""
       },
       "options": [
         {
@@ -208,8 +208,8 @@
     {
       "id": "daily",
       "text": {
-        "ko": "「어디 보자아. 저녁. 내일도 저녁. 모레도 저녁. 점쟁이 하기 참 쉬운 동네야. 동전 한 닢.」",
-        "en": "\"Let me seeee. Evening. Tomorrow, evening. Day after, evening. Easiest town in the world for a fortune-teller. That'll be one coin.\""
+        "ko": "「[grin]어디 보자아. 저녁. 내일도 저녁. 모레도 저녁. 점쟁이 하기 참 쉬운 동네야. 동전 한 닢.[/grin]」",
+        "en": "\"[grin]Let me seeee. Evening. Tomorrow, evening. Day after, evening. Easiest town in the world for a fortune-teller. That'll be one coin.[/grin]\""
       },
       "options": [
         {
@@ -224,8 +224,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "「잘 자. 코 골면 흉내 낼 거야.」",
-        "en": "\"Night. If you snore, I'll do an impression.\""
+        "ko": "「[grin]잘 자. 코 골면 흉내 낼 거야.[/grin]」",
+        "en": "\"[grin]Night. If you snore, I'll do an impression.[/grin]\""
       },
       "end": true
     }

@@ -40,6 +40,8 @@ var _open := false
 var _since := 0.0
 var _read := {}     # 이 대화에서 읽은 글
 var _dlg: RefCounted
+var _next_face: Texture2D
+var _shown_who := ""
 var _key := ""
 
 
@@ -185,6 +187,10 @@ func start(dlg: RefCounted, who: String) -> void:
 		return
 	pages = TalkText.turns(fresh)
 	_open = false
+	for p: Dictionary in pages:  # 이 노드에 나올 얼굴을 미리 그려 둔다
+		var c := _find(p["who"] if p["who"] != "" else speaker)
+		if c != null and p["speech"]:
+			_face(c, p["mood"])
 	_blank()
 	if s.args.has("shot"):  # 캡처: 마지막 차례(또는 --page=<n>)까지 다 보인 채로
 		_show(0)
@@ -239,8 +245,14 @@ func _dress(i: int) -> void:
 	if mood == "" and who == speaker:
 		mood = POSE_MOOD.get(str(s.dlg.node().get("pose", "")), "")
 	var c := _find(who)
-	s.dlg_portrait.texture = _face(c, mood) if c != null else (_figure_face(mood) if who == speaker else null)
-	var seen: bool = s.dlg_portrait.texture != null
+	var face: Texture2D = _face(c, mood) if c != null else (_figure_face(mood) if who == speaker else null)
+	_next_face = null
+	if face != null and who == _shown_who and s.dlg_portrait.texture != null and Portrait.pending(face):
+		_next_face = face  # 새 표정이 다 그려질 때까지 하던 얼굴
+	else:
+		s.dlg_portrait.texture = face
+	_shown_who = who
+	var seen: bool = face != null
 	s.dlg_portrait.get_parent().visible = seen
 	_gap.visible = seen
 	_plate.position = Vector2(FACE.x + 22 if seen else 0.0, -36)
@@ -264,9 +276,14 @@ func _find(who: String) -> Node:
 	return null
 
 
+## 표정을 적지 않은 말은 담담한 얼굴(calm) — 다쳤거나 모습 데이터에 평소 표정(mood)이 있으면 그 얼굴
 static func _face(c: Node, mood := "") -> Texture2D:
 	var t := S.portrait_tex(c)
-	return Portrait.texture_for(c, mood) if mood != "" and t is ImageTexture and t.get_width() == Portrait.W * Portrait.UP else t
+	if not (t is ImageTexture and t.get_width() == Portrait.W * Portrait.UP):
+		return t
+	if mood == "" and Portrait.mood_of(c) == "" and not Portrait.Cutout.look(c).has("mood"):
+		mood = "calm"
+	return Portrait.texture_for(c, mood) if mood != "" else t
 
 
 ## 대화 상대가 생물이 아니라 맵에 놓인 모습(figures)일 때
@@ -361,6 +378,9 @@ func _kick() -> void:
 
 func _process(delta: float) -> void:
 	_since += delta
+	if _next_face != null and not Portrait.pending(_next_face):
+		s.dlg_portrait.texture = _next_face
+		_next_face = null
 	caption.visible = s.dlg != null and s.dlg_panel.visible and tale.get_total_character_count() > 0 and not letter.visible
 	if reading() and not _cur.typing:
 		next_label.modulate.a = 0.55 + 0.45 * sin(_since * 5.0)

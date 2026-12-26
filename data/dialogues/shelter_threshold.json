@@ -37,8 +37,8 @@
     {
       "id": "steps",
       "text": {
-        "ko": "등 뒤에서 촛불이 다가옵니다. 원장 세레이가 계단을 내려오고 있습니다. 몰래 들어온 당신을 보고도 놀라거나 화난 기색이 없습니다. 「여기까지 오셨어요? 어두우셨겠다. 괜찮아요, 깨는 분은 없어요. 이리 오세요. 보여 드릴게요.」",
-        "en": "Candlelight comes up behind you. Abbess Serei is coming down the stairs. You've crept in without asking, but she looks neither startled nor angry. \"You came all this way? It must have been dark. It's all right, no one wakes. Come here. Let me show you.\""
+        "ko": "등 뒤에서 촛불이 다가옵니다. 원장 세레이가 계단을 내려오고 있습니다. 몰래 들어온 당신을 보고도 놀라거나 화난 기색이 없습니다. 「[smile]여기까지 오셨어요? 어두우셨겠다. 괜찮아요, 깨는 분은 없어요. 이리 오세요. 보여 드릴게요.[/smile]」",
+        "en": "Candlelight comes up behind you. Abbess Serei is coming down the stairs. You've crept in without asking, but she looks neither startled nor angry. \"[smile]You came all this way? It must have been dark. It's all right, no one wakes. Come here. Let me show you.[/smile]\""
       },
       "effects": [
         {

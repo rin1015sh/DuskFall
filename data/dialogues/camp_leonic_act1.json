@@ -20,8 +20,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "레오닉이 모자를 무릎에 올려놓고 앉아 있습니다. 모닥불에 뿔 그림자가 길게 늘어졌는데, 가만 보니 그 그림자만 반 박자 늦게 흔들립니다. 「아, 예. 마땅한 자리를 권해 드려야 하는데 보시다시피 통나무밖에 없어서… 아니, 그냥 앉으세요.」",
-        "en": "Leonic is sitting with her hat on her knee. The campfire throws a long shadow of her horns, and when you look closely, the shadow alone sways half a beat late. \"Ah, yes. I ought to offer you a proper seat, but as you see there is only the log, and... no. Just sit.\""
+        "ko": "레오닉이 모자를 무릎에 올려놓고 앉아 있습니다. 모닥불에 뿔 그림자가 길게 늘어졌는데, 가만 보니 그 그림자만 반 박자 늦게 흔들립니다. 「[surprise]아, 예. 마땅한 자리를 권해 드려야 하는데 보시다시피 통나무밖에 없어서… 아니, 그냥 앉으세요.[/surprise]」",
+        "en": "Leonic is sitting with her hat on her knee. The campfire throws a long shadow of her horns, and when you look closely, the shadow alone sways half a beat late. \"[surprise]Ah, yes. I ought to offer you a proper seat, but as you see there is only the log, and... no. Just sit.[/surprise]\""
       },
       "options": [
         {
@@ -73,8 +73,8 @@
     {
       "id": "defied",
       "text": {
-        "ko": "레오닉은 눈을 내리깔고 모자만 만지작거립니다. 「괜찮다고 말씀드리는 것이 옳겠지만, 괜찮지 않습니다. 사람들 앞에 모자를 벗고 선 적이 없었습니다. 다들 제 뿔을 봤는데 아무도 웃지 않았어요. …아버지만 저를 보지 않으셨습니다. 줄 선 사람들만 보고 계셨어요. [whisper]끝까지요.[/whisper]」",
-        "en": "Leonic keeps her eyes down and fiddles with the hat. \"It would be proper to tell you that I am, but I'm not. I had never stood bareheaded in front of people before. Everyone saw my horns, and no one laughed. ...Only Father didn't look at me. He was looking at the people in line. [whisper]To the very end.[/whisper]\""
+        "ko": "레오닉은 눈을 내리깔고 모자만 만지작거립니다. 「[sad]괜찮다고 말씀드리는 것이 옳겠지만, 괜찮지 않습니다. 사람들 앞에 모자를 벗고 선 적이 없었습니다. 다들 제 뿔을 봤는데 아무도 웃지 않았어요. …아버지만 저를 보지 않으셨습니다. 줄 선 사람들만 보고 계셨어요. [whisper]끝까지요.[/whisper][/sad]」",
+        "en": "Leonic keeps her eyes down and fiddles with the hat. \"[sad]It would be proper to tell you that I am, but I'm not. I had never stood bareheaded in front of people before. Everyone saw my horns, and no one laughed. ...Only Father didn't look at me. He was looking at the people in line. [whisper]To the very end.[/whisper][/sad]\""
       },
       "effects": [
         {
@@ -124,8 +124,8 @@
     {
       "id": "doubts",
       "text": {
-        "ko": "레오닉이 예의에 맞는 대답을 고르는 듯하더니 그만둡니다. 「…모르겠습니다. 열두 살 때부터 아버지의 땅은 제가 지키는 줄로 알았습니다. 그게 아니라는 것은 오늘 알았습니다만, 아는 것과 아버지께 맞서는 것은 다른 일이더군요.」 그러고는 모자를 벗어 듭니다. 「다음에는 벗고 서 보겠습니다. 아마도요.」",
-        "en": "Leonic seems to be hunting for the polite answer, and then she gives it up. \"...I don't know. Ever since I was twelve, I believed that I was the one keeping Father's land safe. Today I learned that it wasn't so, but learning it and standing against him turn out to be different things.\" With that, she takes off the hat. \"Next time I'll try standing without it. Perhaps.\""
+        "ko": "레오닉이 예의에 맞는 대답을 고르는 듯하더니 그만둡니다. 「[sad]…모르겠습니다. 열두 살 때부터 아버지의 땅은 제가 지키는 줄로 알았습니다. 그게 아니라는 것은 오늘 알았습니다만, 아는 것과 아버지께 맞서는 것은 다른 일이더군요.[/sad]」 그러고는 모자를 벗어 듭니다. 「다음에는 벗고 서 보겠습니다. 아마도요.」",
+        "en": "Leonic seems to be hunting for the polite answer, and then she gives it up. \"[sad]...I don't know. Ever since I was twelve, I believed that I was the one keeping Father's land safe. Today I learned that it wasn't so, but learning it and standing against him turn out to be different things.[/sad]\" With that, she takes off the hat. \"Next time I'll try standing without it. Perhaps.\""
       },
       "effects": [
         {
@@ -184,8 +184,8 @@
     {
       "id": "ledger",
       "text": {
-        "ko": "「'그 애는 이걸로 경계가 멈춘 줄 안다.' 그렇게 이어지지요. 예, 정말로 그런 줄 알았습니다. 열두 살 때 계약을 했습니다. 그림자하고요.」 레오닉은 웃음 비슷한 소리를 내더니, 손을 들어 보이려다 도로 내립니다. 「그다음은… 죄송합니다. 아직은 말씀드리지 못하겠어요. 정말로요.」",
-        "en": "\"'The girl thinks she's the reason the border stopped.' That is how it goes on. Yes, I truly believed that. I made a pact when I was twelve. With a shadow.\" Leonic makes a sound something like a laugh. She begins to raise a hand to show you, then lowers it again. \"As for the rest... I'm sorry. I can't tell you yet. I truly can't.\""
+        "ko": "「[tired]'그 애는 이걸로 경계가 멈춘 줄 안다.' 그렇게 이어지지요. 예, 정말로 그런 줄 알았습니다. 열두 살 때 계약을 했습니다. 그림자하고요.[/tired]」 레오닉은 웃음 비슷한 소리를 내더니, 손을 들어 보이려다 도로 내립니다. 「[sad]그다음은… 죄송합니다. 아직은 말씀드리지 못하겠어요. 정말로요.[/sad]」",
+        "en": "\"[tired]'The girl thinks she's the reason the border stopped.' That is how it goes on. Yes, I truly believed that. I made a pact when I was twelve. With a shadow.[/tired]\" Leonic makes a sound something like a laugh. She begins to raise a hand to show you, then lowers it again. \"[sad]As for the rest... I'm sorry. I can't tell you yet. I truly can't.[/sad]\""
       },
       "effects": [
         {

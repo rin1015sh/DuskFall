@@ -21,8 +21,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "창고 선반마다 이름표가 붙은 상자가 빼곡합니다. 상자 안에는 반지와 편지, 털실 모자 같은 것이 들어 있습니다. 오르소가 휘파람을 붑니다. 「이야, 11년 치! 영주님 금고 이자보다 낫겠는데. 자, 동업자, 어떻게 나눌까? 반반? 아니면 내가 감정 수수료 얹어서 6할?」",
-        "en": "Every shelf in the storeroom is packed with labelled boxes. Inside them you can see rings, letters, a knitted cap. Orso whistles. \"Well now, eleven years' worth! Beats the interest on his lordship's vault. So, partner, how do we split it? Half and half? Or sixty to me, with the appraisal fee?\""
+        "ko": "창고 선반마다 이름표가 붙은 상자가 빼곡합니다. 상자 안에는 반지와 편지, 털실 모자 같은 것이 들어 있습니다. 오르소가 휘파람을 붑니다. 「[grin]이야, 11년 치! 영주님 금고 이자보다 낫겠는데. 자, 동업자, 어떻게 나눌까? 반반? 아니면 내가 감정 수수료 얹어서 6할?[/grin]」",
+        "en": "Every shelf in the storeroom is packed with labelled boxes. Inside them you can see rings, letters, a knitted cap. Orso whistles. \"[grin]Well now, eleven years' worth! Beats the interest on his lordship's vault. So, partner, how do we split it? Half and half? Or sixty to me, with the appraisal fee?[/grin]\""
       },
       "options": [
         {
@@ -61,8 +61,8 @@
     {
       "id": "tis",
       "text": {
-        "ko": "상자 하나를 집어 든 티스가 이름표를 보고 그대로 굳어 버립니다. 티스: 「[tremble]…'바렌'.[/tremble] 이다 아줌마 남편이야. 이 반지.」 오르소도 휘파람을 그칩니다. 「아는 사람이야? 그럼 이건 빼 줄게. 나도 그 정도 예의는 있어.」",
-        "en": "Tis picks up one of the boxes, sees the label, and goes completely still. Tis: \"[tremble]...'Baren'.[/tremble] That's Ida's husband. This ring.\" Orso stops whistling, too. \"Someone you know? Then I'll leave that one out. I have that much decency.\""
+        "ko": "상자 하나를 집어 든 티스가 이름표를 보고 그대로 굳어 버립니다. 티스: 「[surprise][tremble]…'바렌'.[/tremble] 이다 아줌마 남편이야. 이 반지.[/surprise]」 오르소도 휘파람을 그칩니다. 「아는 사람이야? 그럼 이건 빼 줄게. 나도 그 정도 예의는 있어.」",
+        "en": "Tis picks up one of the boxes, sees the label, and goes completely still. Tis: \"[surprise][tremble]...'Baren'.[/tremble] That's Ida's husband. This ring.[/surprise]\" Orso stops whistling, too. \"Someone you know? Then I'll leave that one out. I have that much decency.\""
       },
       "options": [
         {
@@ -77,8 +77,8 @@
     {
       "id": "took",
       "text": {
-        "ko": "「역시 동업자, 말이 통하네. 이름표야 떼면 그만이고, 편지는 불쏘시개, [fade]반지는—[/fade]」 신이 나서 상자를 열던 오르소의 손이 멎습니다. 안에 든 것은 아주 작은 털실 모자입니다. 오르소는 그것만 선반에 도로 올려놓습니다. 「…이건 안 팔려. 가자.」",
-        "en": "\"That's my partner, we speak the same language. Labels peel off, letters make kindling, [fade]rings—[/fade]\" Orso has been opening boxes with a will, but now his hand stops. Inside this one is a knitted cap, a very small one. He puts just that back on the shelf. \"...This won't sell. Let's go.\""
+        "ko": "「[grin]역시 동업자, 말이 통하네. 이름표야 떼면 그만이고, 편지는 불쏘시개, [fade]반지는—[/fade][/grin]」 신이 나서 상자를 열던 오르소의 손이 멎습니다. 안에 든 것은 아주 작은 털실 모자입니다. 오르소는 그것만 선반에 도로 올려놓습니다. 「…이건 안 팔려. 가자.」",
+        "en": "\"[grin]That's my partner, we speak the same language. Labels peel off, letters make kindling, [fade]rings—[/fade][/grin]\" Orso has been opening boxes with a will, but now his hand stops. Inside this one is a knitted cap, a very small one. He puts just that back on the shelf. \"...This won't sell. Let's go.\""
       },
       "effects": [
         {
@@ -95,8 +95,8 @@
     {
       "id": "returned",
       "text": {
-        "ko": "「[b]돌려준다고? 이걸? 공짜로?[/b]」 오르소가 펄쩍 뛰더니, 이름표를 하나씩 뒤집어 보면서 말이 느려집니다. 「…하긴, 이름 붙은 물건은 잘 안 팔려. 그래, 그래, 돌려주자고. 대신 내가 들고 간다. 박수는 나한테 오게.」",
-        "en": "\"[b]Return them? These? For free?[/b]\" Orso is outraged, but he slows down as he turns the labels over one by one. \"...Mind you, things with names on don't sell. Fine, fine, we'll return them. But I'm carrying them. So the applause comes to me.\""
+        "ko": "「[surprise][b]돌려준다고? 이걸? 공짜로?[/b][/surprise]」 오르소가 펄쩍 뛰더니, 이름표를 하나씩 뒤집어 보면서 말이 느려집니다. 「…하긴, 이름 붙은 물건은 잘 안 팔려. 그래, 그래, 돌려주자고. 대신 내가 들고 간다. 박수는 나한테 오게.」",
+        "en": "\"[surprise][b]Return them? These? For free?[/b][/surprise]\" Orso is outraged, but he slows down as he turns the labels over one by one. \"...Mind you, things with names on don't sell. Fine, fine, we'll return them. But I'm carrying them. So the applause comes to me.\""
       },
       "effects": [
         {
@@ -113,8 +113,8 @@
     {
       "id": "left",
       "text": {
-        "ko": "「아깝다. 아까워 죽겠는데… 이상하게 손이 안 가긴 하네. 남이 턴 집을 또 터는 건, 뭐랄까, 앙코르도 없는데 다시 나가는 거지. 품위가 없어.」",
-        "en": "\"Shame. It's killing me, but... funny, my hands won't move. Robbing what's already been robbed is like going back out with nobody calling for an encore. No class.\""
+        "ko": "「[tired]아깝다. 아까워 죽겠는데… 이상하게 손이 안 가긴 하네. 남이 턴 집을 또 터는 건, 뭐랄까, 앙코르도 없는데 다시 나가는 거지. 품위가 없어.[/tired]」",
+        "en": "\"[tired]Shame. It's killing me, but... funny, my hands won't move. Robbing what's already been robbed is like going back out with nobody calling for an encore. No class.[/tired]\""
       },
       "effects": [
         {

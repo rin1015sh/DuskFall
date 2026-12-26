@@ -21,8 +21,8 @@
     {
       "id": "after",
       "text": {
-        "ko": "「장례요. 아주 큰 거, 15년 치. 그다음에 술. 흑맥주, 꿀술, 쓴 거, 순서대로 다. 그다음에… 잘 거예요. 맨발로.」",
-        "en": "\"A funeral. A huge one, fifteen years' worth. Then beer. Stout, mead, the bitter one, all of them, in order. Then... I'll sleep. Barefoot.\""
+        "ko": "「[smile]장례요. 아주 큰 거, 15년 치. 그다음에 술. 흑맥주, 꿀술, 쓴 거, 순서대로 다. 그다음에… 잘 거예요. 맨발로.[/smile]」",
+        "en": "\"[smile]A funeral. A huge one, fifteen years' worth. Then beer. Stout, mead, the bitter one, all of them, in order. Then... I'll sleep. Barefoot.[/smile]\""
       },
       "options": [
         {
@@ -37,8 +37,8 @@
     {
       "id": "scared",
       "text": {
-        "ko": "「에이, 장례 사제는 남들 무서운 날이 일하는 날인데.」 브루나는 그렇게 말하며 웃다가 종을 놓칩니다. 「…아, 시발. [tremble]무서워. 무서워 죽겠어.[/tremble]」 말해 놓고는 숨을 길게 내쉽니다. 「와. 이십 년 참은 건데. 시원하네요, 이거.」",
-        "en": "\"Oh, come on, other people's scary days are a funeral priest's working days.\" Bruna laughs as he says it, and drops the bell. \"...Ah, fuck. [tremble]I'm scared. I'm scared to death.[/tremble]\" Then he lets out a long breath. \"Wow. Twenty years I've held that in. That felt good.\""
+        "ko": "「[smile]에이, 장례 사제는 남들 무서운 날이 일하는 날인데.[/smile]」 브루나는 그렇게 말하며 웃다가 종을 놓칩니다. 「…아, 시발. [tremble]무서워. 무서워 죽겠어.[/tremble]」 말해 놓고는 숨을 길게 내쉽니다. 「[smile]와. 이십 년 참은 건데. 시원하네요, 이거.[/smile]」",
+        "en": "\"[smile]Oh, come on, other people's scary days are a funeral priest's working days.[/smile]\" Bruna laughs as he says it, and drops the bell. \"...Ah, fuck. [tremble]I'm scared. I'm scared to death.[/tremble]\" Then he lets out a long breath. \"[smile]Wow. Twenty years I've held that in. That felt good.[/smile]\""
       },
       "options": [
         {
@@ -53,8 +53,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "「잘 자요. 내일 해 지면, 그땐 진짜 밤이에요. 이불 덮는 밤.」",
-        "en": "\"Good night. When the sun sets tomorrow, it'll be real night. The kind with blankets.\""
+        "ko": "「[smile]잘 자요. 내일 해 지면, 그땐 진짜 밤이에요. 이불 덮는 밤.[/smile]」",
+        "en": "\"[smile]Good night. When the sun sets tomorrow, it'll be real night. The kind with blankets.[/smile]\""
       },
       "end": true
     },

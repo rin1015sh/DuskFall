@@ -27,8 +27,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "이다가 티스를 알아보고 두 손을 덥석 잡습니다. 「어머, 그때 그분이죠? 우리 바렌 목소리 들려준 분! 덕분에 일 년을 버텼어요. 정말로요.」",
-        "en": "Ida recognises Tis and seizes both her hands. \"Oh, it's you, isn't it? You let me hear my Baren's voice! I got through a whole year because of you. Truly.\""
+        "ko": "이다가 티스를 알아보고 두 손을 덥석 잡습니다. 「[smile]어머, 그때 그분이죠? 우리 바렌 목소리 들려준 분! 덕분에 일 년을 버텼어요. 정말로요.[/smile]」",
+        "en": "Ida recognises Tis and seizes both her hands. \"[smile]Oh, it's you, isn't it? You let me hear my Baren's voice! I got through a whole year because of you. Truly.[/smile]\""
       },
       "auto": [
         {
@@ -65,8 +65,8 @@
     {
       "id": "tis",
       "text": {
-        "ko": "티스: 「…아, 네. 그랬죠.」 티스가 웃기는 하는데 반 박자 늦습니다. 이다는 잡은 손을 놓지 않습니다. 「염치없지만 한 번만 더 해 주실래요? 여기 떠나기 전에. 그 사람이 '이다야' 하고 부르는 거, [whisper]한 번만.[/whisper]」",
-        "en": "Tis: \"...Ah, yes. That was me.\" Tis does smile, but it comes half a beat late. Ida hasn't let go of her hands. \"I know it's shameless, but — once more? Before I leave here. Him calling 'Ida, love', [whisper]just once.[/whisper]\""
+        "ko": "티스: 「[smile]…아, 네. 그랬죠.[/smile]」 티스가 웃기는 하는데 반 박자 늦습니다. 이다는 잡은 손을 놓지 않습니다. 「염치없지만 한 번만 더 해 주실래요? 여기 떠나기 전에. 그 사람이 '이다야' 하고 부르는 거, [whisper]한 번만.[/whisper]」",
+        "en": "Tis: \"[smile]...Ah, yes. That was me.[/smile]\" Tis does smile, but it comes half a beat late. Ida hasn't let go of her hands. \"I know it's shameless, but — once more? Before I leave here. Him calling 'Ida, love', [whisper]just once.[/whisper]\""
       },
       "options": [
         {
@@ -98,8 +98,8 @@
     {
       "id": "told",
       "text": {
-        "ko": "티스: 「그거… 저였어요. 제 목소리요. 바렌 씨 목소리는 몰라요. 동네 사람들한테 말버릇 물어보고 흉내 낸 거예요. 돈은 돌려드릴게요.」 티스가 주머니를 털어 돈을 내밀자, 이다는 그 손을 도로 감싸 쥡니다. 「[b]알고 있었어요.[/b] 그 사람은 '이다야'라고 안 했거든요. '이다' 했지. 그래도 고마웠어요. 일 년을 살았으니까.」",
-        "en": "Tis: \"That... was me. My voice. I never knew Baren's. I asked the neighbours how he talked and copied it. I'll give the money back.\" Tis empties her pocket and holds out the coins, and Ida folds her own hands around them. \"[b]I knew.[/b] He never said 'Ida, love'. He just said 'Ida'. I was still grateful. It got me through a year.\""
+        "ko": "티스: 「[sad]그거… 저였어요. 제 목소리요. 바렌 씨 목소리는 몰라요. 동네 사람들한테 말버릇 물어보고 흉내 낸 거예요. 돈은 돌려드릴게요.[/sad]」 티스가 주머니를 털어 돈을 내밀자, 이다는 그 손을 도로 감싸 쥡니다. 「[smile][b]알고 있었어요.[/b] 그 사람은 '이다야'라고 안 했거든요. '이다' 했지. 그래도 고마웠어요. 일 년을 살았으니까.[/smile]」",
+        "en": "Tis: \"[sad]That... was me. My voice. I never knew Baren's. I asked the neighbours how he talked and copied it. I'll give the money back.[/sad]\" Tis empties her pocket and holds out the coins, and Ida folds her own hands around them. \"[smile][b]I knew.[/b] He never said 'Ida, love'. He just said 'Ida'. I was still grateful. It got me through a year.[/smile]\""
       },
       "effects": [
         {
@@ -113,12 +113,12 @@
       ],
       "end": true
     },
-    {"id": "knew", "text": {"ko": "이다가 순순히 웃습니다. 「네. 알아요. 거짓말이면 어때요, 듣는 동안은 부엌이 안 조용했는데.」 티스가 뭐라고 말하려다 못 합니다. 농담도 나오지 않는 모양입니다. 「돈은 됐어요. 대신 진짜 이름 알려 줘요.」 티스: 「…티스예요. [slow]티스 마르로우.[/slow]」", "en": "Ida smiles and doesn't deny it. \"Yes. I know. So what if it was a lie? While I was listening, the kitchen wasn't quiet.\" Tis starts to say something and can't. Even the jokes seem to have run out. \"Keep the money. Just tell me your real name.\" Tis: \"...Tis. [slow]Tis Marrow.[/slow]\""}, "effects": [{"type": "set_flag", "flag": "tis_widow_told"}, {"type": "xp", "add": 100}], "end": true, "pose": "bow"},
+    {"id": "knew", "text": {"ko": "이다가 순순히 웃습니다. 「[smile]네. 알아요. 거짓말이면 어때요, 듣는 동안은 부엌이 안 조용했는데.[/smile]」 티스가 뭐라고 말하려다 못 합니다. 농담도 나오지 않는 모양입니다. 「돈은 됐어요. 대신 진짜 이름 알려 줘요.」 티스: 「…티스예요. [slow]티스 마르로우.[/slow]」", "en": "Ida smiles and doesn't deny it. \"[smile]Yes. I know. So what if it was a lie? While I was listening, the kitchen wasn't quiet.[/smile]\" Tis starts to say something and can't. Even the jokes seem to have run out. \"Keep the money. Just tell me your real name.\" Tis: \"...Tis. [slow]Tis Marrow.[/slow]\""}, "effects": [{"type": "set_flag", "flag": "tis_widow_told"}, {"type": "xp", "add": 100}], "end": true, "pose": "bow"},
     {
       "id": "voiced",
       "text": {
-        "ko": "티스가 눈을 감고 숨을 고릅니다. 다음 순간 티스의 입에서 낮은 남자 목소리가 나옵니다. 티스: 「'[wave]이다. 결혼식 날 내가 넘어졌을 때, 당신이 웃어서 다행이었어. 지금도 웃어.[/wave]'」 이다가 그 자리에 주저앉습니다. 「그건… 누구한테도 말 안 한 건데.」 눈을 뜬 티스의 얼굴이 하얗게 질려 있습니다. 티스: 「[tremble]나 그런 말 준비 안 했어요.[/tremble]」 당신은 티스의 장갑 밑에서 호박빛이 천천히 식어 가는 것을 봅니다.",
-        "en": "Tis closes her eyes and steadies her breath. The next moment, a man's low voice comes out of her mouth. Tis: \"'[wave]Ida. When I fell at our wedding, I'm glad you laughed. Laugh now too.[/wave]'\" Ida sinks to the ground where she stands. \"That's... I never told anyone that.\" Tis opens her eyes, and her face has gone white. Tis: \"[tremble]That's not what I'd prepared.[/tremble]\" Under her glove, you see an amber glow slowly cooling."
+        "ko": "티스가 눈을 감고 숨을 고릅니다. 다음 순간 티스의 입에서 낮은 남자 목소리가 나옵니다. 티스: 「'[wave]이다. 결혼식 날 내가 넘어졌을 때, 당신이 웃어서 다행이었어. 지금도 웃어.[/wave]'」 이다가 그 자리에 주저앉습니다. 「[surprise]그건… 누구한테도 말 안 한 건데.[/surprise]」 눈을 뜬 티스의 얼굴이 하얗게 질려 있습니다. 티스: 「[tremble]나 그런 말 준비 안 했어요.[/tremble]」 당신은 티스의 장갑 밑에서 호박빛이 천천히 식어 가는 것을 봅니다.",
+        "en": "Tis closes her eyes and steadies her breath. The next moment, a man's low voice comes out of her mouth. Tis: \"'[wave]Ida. When I fell at our wedding, I'm glad you laughed. Laugh now too.[/wave]'\" Ida sinks to the ground where she stands. \"[surprise]That's... I never told anyone that.[/surprise]\" Tis opens her eyes, and her face has gone white. Tis: \"[tremble]That's not what I'd prepared.[/tremble]\" Under her glove, you see an amber glow slowly cooling."
       },
       "effects": [
         {
@@ -135,8 +135,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "「아… 미안해요. 닮은 사람을.」",
-        "en": "\"Oh... sorry. You look like someone.\""
+        "ko": "「[sad]아… 미안해요. 닮은 사람을.[/sad]」",
+        "en": "\"[sad]Oh... sorry. You look like someone.[/sad]\""
       },
       "end": true
     },

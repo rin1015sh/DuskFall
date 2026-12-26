@@ -59,8 +59,8 @@
   {
    "id": "seen",
    "text": {
-    "ko": "당신이 빼낸 끈이 책상을 스치며 작은 소리를 냅니다. 원장은 여전히 등을 돌리고 있는데, 아무래도 다 알고 있는 것 같습니다. 원장: 「그 아이 글씨가 참 예쁘지요? 나중에 보여 드릴게요. [slow]나중에요.[/slow]」",
-    "en": "The string brushes the desk as you pull, and makes a small sound. The Abbess still has her back to you, but you have the feeling she knows exactly what you're doing. Abbess: \"He has a lovely hand, that boy, hasn't he? I'll show you later. [slow]Later.[/slow]\""
+    "ko": "당신이 빼낸 끈이 책상을 스치며 작은 소리를 냅니다. 원장은 여전히 등을 돌리고 있는데, 아무래도 다 알고 있는 것 같습니다. 원장: 「[smile]그 아이 글씨가 참 예쁘지요? 나중에 보여 드릴게요. [slow]나중에요.[/slow][/smile]」",
+    "en": "The string brushes the desk as you pull, and makes a small sound. The Abbess still has her back to you, but you have the feeling she knows exactly what you're doing. Abbess: \"[smile]He has a lovely hand, that boy, hasn't he? I'll show you later. [slow]Later.[/slow][/smile]\""
    },
    "end": true
   },

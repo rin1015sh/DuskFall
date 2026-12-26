@@ -7,7 +7,7 @@
  "starts": [{"requires": ["lm_market_freed"], "node": "b"}],
  "nodes": [
   {"id": "a", "text": {"ko": "「도리깨는 쳐 봤어도 창은 처음이에요. 끝이 뾰족한 도리깨라고 생각하려고요.」", "en": "\"I've swung a flail, but never a spear. I'm telling myself it's a flail with a point.\""}, "end": true},
-  {"id": "b", "text": {"ko": "「이겼는데 배가 고파요. 이기면 안 고플 줄 알았어요.」", "en": "\"We won, and I'm hungry. I thought winning would fix that.\""}, "end": true}
+  {"id": "b", "text": {"ko": "「[tired]이겼는데 배가 고파요. 이기면 안 고플 줄 알았어요.[/tired]」", "en": "\"[tired]We won, and I'm hungry. I thought winning would fix that.[/tired]\""}, "end": true}
  ],
  "source": "original"
 }

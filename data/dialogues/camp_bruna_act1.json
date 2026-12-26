@@ -21,8 +21,8 @@
     {
       "id": "voice",
       "text": {
-        "ko": "브루나가 닦던 종을 신발 옆에 내려놓습니다. 「몰라요. 안 물어봤어요, [whisper]물으면 바로 대답할 것 같아서.[/whisper] 들어 보고 마음에 안 들면요, 그 애 열은 누가 내려 준 게 되는 거예요? 도로 물러요?」",
-        "en": "Bruna sets the bell down beside his boots. \"I don't know. I didn't ask, [whisper]because I think it'd answer straight off.[/whisper] And say I don't like what I hear. Then who broke that kid's fever? Do I give it back?\""
+        "ko": "브루나가 닦던 종을 신발 옆에 내려놓습니다. 「[wary]몰라요. 안 물어봤어요, [whisper]물으면 바로 대답할 것 같아서.[/whisper] 들어 보고 마음에 안 들면요, 그 애 열은 누가 내려 준 게 되는 거예요? 도로 물러요?[/wary]」",
+        "en": "Bruna sets the bell down beside his boots. \"[wary]I don't know. I didn't ask, [whisper]because I think it'd answer straight off.[/whisper] And say I don't like what I hear. Then who broke that kid's fever? Do I give it back?[/wary]\""
       },
       "options": [
         {
@@ -37,8 +37,8 @@
     {
       "id": "refused",
       "text": {
-        "ko": "브루나는 멀쩡한 신발 끈을 풀었다가 고쳐 맵니다. 「힘들었죠. 애는 끙끙대지, 나는 해 줄 게 없지, 이런 염— 아니, 죄송해요, 입이. 근데 고마워요. 한 번 불렀으면 계속 불렀을 거예요. 쉽거든요. 삽질보다 훨씬.」",
-        "en": "Bruna undoes a perfectly good bootlace and ties it again. \"It was. The kid moaning away, me with nothing to give him, son of a — no, sorry, my mouth. But thanks. If I'd called it once, I'd have kept on calling. It's easy. A lot easier than digging.\""
+        "ko": "브루나는 멀쩡한 신발 끈을 풀었다가 고쳐 맵니다. 「[smile]힘들었죠. 애는 끙끙대지, 나는 해 줄 게 없지, 이런 염— 아니, 죄송해요, 입이. 근데 고마워요. 한 번 불렀으면 계속 불렀을 거예요. 쉽거든요. 삽질보다 훨씬.[/smile]」",
+        "en": "Bruna undoes a perfectly good bootlace and ties it again. \"[smile]It was. The kid moaning away, me with nothing to give him, son of a — no, sorry, my mouth. But thanks. If I'd called it once, I'd have kept on calling. It's easy. A lot easier than digging.[/smile]\""
       },
       "options": [
         {
@@ -53,8 +53,8 @@
     {
       "id": "olune",
       "text": {
-        "ko": "「하루 닫아 주는 엄마요. 일 끝내고 신발 벗을 때 있죠, 발가락 쫙 펴지고, 아, 오늘은 끝났다. 그게 올루네예요. …요즘은 다들 신발을 못 벗어요. 하루가 안 끝나서.」",
-        "en": "\"The mum who closes up the day. You know when you finish work and pull your boots off, and your toes spread out, and, ah, that's today done? That's Olune. ...Nobody gets their boots off these days. The day won't end.\""
+        "ko": "「[smile]하루 닫아 주는 엄마요. 일 끝내고 신발 벗을 때 있죠, 발가락 쫙 펴지고, 아, 오늘은 끝났다. 그게 올루네예요. …요즘은 다들 신발을 못 벗어요. 하루가 안 끝나서.[/smile]」",
+        "en": "\"[smile]The mum who closes up the day. You know when you finish work and pull your boots off, and your toes spread out, and, ah, that's today done? That's Olune. ...Nobody gets their boots off these days. The day won't end.[/smile]\""
       },
       "options": [
         {
@@ -69,8 +69,8 @@
     {
       "id": "dream",
       "text": {
-        "ko": "「양조장이요. 동생 헤다랑. 이름도 정했어요, '하루 끝'. 장례 끝나면 다들 한잔하잖아요, 난 평생 남이 따라 주는 것만 봤거든.」 그러더니 신이 나서 손가락까지 꼽아 가며 술을 셉니다. 「흑맥주 하나, 꿀술 하나, 그리고 아주 쓴 거 하나. 쓴 건 장례용.」",
-        "en": "\"A brewery. With my sister Heda. I've even picked the name, 'Day's End'. After a funeral everyone has a drink, right, and all my life I've just watched other people pour.\" He's enjoying himself now, and he counts the beers off on his fingers. \"A stout, a mead, and something very bitter. The bitter one's for funerals.\""
+        "ko": "「[smile]양조장이요. 동생 헤다랑. 이름도 정했어요, '하루 끝'. 장례 끝나면 다들 한잔하잖아요, 난 평생 남이 따라 주는 것만 봤거든.[/smile]」 그러더니 신이 나서 손가락까지 꼽아 가며 술을 셉니다. 「[grin]흑맥주 하나, 꿀술 하나, 그리고 아주 쓴 거 하나. 쓴 건 장례용.[/grin]」",
+        "en": "\"[smile]A brewery. With my sister Heda. I've even picked the name, 'Day's End'. After a funeral everyone has a drink, right, and all my life I've just watched other people pour.[/smile]\" He's enjoying himself now, and he counts the beers off on his fingers. \"[grin]A stout, a mead, and something very bitter. The bitter one's for funerals.[/grin]\""
       },
       "effects": [
         {
@@ -107,8 +107,8 @@
     {
       "id": "leaving",
       "text": {
-        "ko": "브루나는 벌써 길 떠나는 옷으로 갈아입고 허리에 종을 달고 있습니다. 「난 사람을 묻는 사람이에요. 산 사람을 묶어서 보내는 사람이 아니라. [shake]당신들한텐 종도 안—[/shake]」 거기까지 말하고는 입을 꾹 다뭅니다. 「…아니에요. 그 말은 안 할래요. 잘 있어요.」",
-        "en": "Bruna has already changed into his travelling robe, and he is hanging the bell at his waist. \"I bury people. I don't tie up the living and send them off. [shake]For you lot I wouldn't even ring the —[/shake]\" There he shuts his mouth hard. \"...No. I'm not saying that one. Take care of yourselves.\""
+        "ko": "브루나는 벌써 길 떠나는 옷으로 갈아입고 허리에 종을 달고 있습니다. 「난 사람을 묻는 사람이에요. 산 사람을 묶어서 보내는 사람이 아니라. [shake]당신들한텐 종도 안—[/shake]」 거기까지 말하고는 입을 꾹 다뭅니다. 「[sad]…아니에요. 그 말은 안 할래요. 잘 있어요.[/sad]」",
+        "en": "Bruna has already changed into his travelling robe, and he is hanging the bell at his waist. \"I bury people. I don't tie up the living and send them off. [shake]For you lot I wouldn't even ring the —[/shake]\" There he shuts his mouth hard. \"[sad]...No. I'm not saying that one. Take care of yourselves.[/sad]\""
       },
       "effects": [
         {
@@ -125,8 +125,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "「잘 자요. 아침까지 일어나지 마요. 아, 아침이 없지.」",
-        "en": "\"Sleep well. Don't get up till morning. Oh, right, there isn't one.\""
+        "ko": "「[smile]잘 자요. 아침까지 일어나지 마요. 아, 아침이 없지.[/smile]」",
+        "en": "\"[smile]Sleep well. Don't get up till morning. Oh, right, there isn't one.[/smile]\""
       },
       "end": true
     },
