@@ -1,0 +1,81 @@
+{
+ "schema": "cutscene_v1",
+ "id": "frozen_ford_arrive",
+ "map": "frozen_ford",
+ "on": {
+  "arrive": true
+ },
+ "steps": [
+  {
+   "cam": [
+    31,
+    55
+   ],
+   "zoom": 1.0,
+   "cut": true,
+   "fade": 1,
+   "fade_sec": 0.0,
+   "wait": 0.3
+  },
+  {
+   "cam": [
+    31,
+    52
+   ],
+   "zoom": 1.0,
+   "sec": 3.0,
+   "text": {
+    "ko": "눈송이가 떨어지다 말고 떠 있다. 손으로 밀면 밀린다.",
+    "en": "The snowflakes have stopped halfway down. Push one with your finger and it moves."
+   },
+   "fade": 0,
+   "fade_sec": 1.2
+  },
+  {
+   "cam": [
+    33,
+    34
+   ],
+   "zoom": 0.5,
+   "sec": 3.8,
+   "text": {
+    "ko": "강이 통째로 얼었다. 그 가운데에 나룻배가 한 척. 뱃사공이 손을 흔든다. 계속, 흔든다.",
+    "en": "The whole river is frozen. There's a ferry in the middle of it, and a ferryman, waving. He never stops. He never moves."
+   }
+  },
+  {
+   "cam": [
+    38,
+    18
+   ],
+   "zoom": 0.5,
+   "sec": 3.4,
+   "text": {
+    "ko": "건너편 둑에 언덕이 하나 앉아 있다. 언덕이 숨을 쉰다.",
+    "en": "On the far bank there sits a hill. The hill is breathing."
+   }
+  },
+  {
+   "cam": [
+    38,
+    18
+   ],
+   "zoom": 0.5,
+   "sec": 2.6,
+   "title": {
+    "ko": "얼어붙은 여울",
+    "en": "The Frozen Ford"
+   },
+   "sub": {
+    "ko": "새벽이 오기 한 시각 전",
+    "en": "One Hour Before Dawn"
+   }
+  },
+  {
+   "cam": "party",
+   "zoom": 1.0,
+   "sec": 1.6
+  }
+ ],
+ "source": "original"
+}

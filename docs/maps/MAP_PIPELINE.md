@@ -147,3 +147,5 @@
 | sunless_trial | 48×42 | 도형 층 + 도면 | 2막 해 없는 시험(퍼즐 스테이지) — 올루네 사원 납골당 아래. 등불 복도·별길·압력판·거울·제단, `trials.gd` |
 
 | charcoal_wood | 60×54 | 도형 층 + 굴 | 1막 숯굽는 숲(4레벨) — 숯마당·말뚝 진영·숯광·도랑·통나무 비탈·늑대 웅덩이, → ember_road(북쪽 샛길). 생성기 tools/maps/charcoal_wood.py(대화·퀘스트·몬스터 JSON은 이미 있으면 그대로 둔다) |
+
+| frozen_ford | 66×60 | 도형 층 + 굴 | 2막 얼어붙은 여울(9레벨) — 나루터·얼어붙은 강(ff_thaw면 깊은 물)·여울목·화로 셋·용 바위·얼음 밑 굴, → amber_fields(북쪽 눈길). 생성기 tools/maps/frozen_ford.py |

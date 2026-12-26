@@ -5,6 +5,7 @@ extends RefCounted
 ##   당길 때마다 on이 뒤집히고 links를 차례로 적용한다(문·함정·플래그 — devices.gd apply_links, 압력판과 같음). 두 번 당기면 원래대로.
 ##   판정 장치(2026-12-23 — 꺼진 가로등): "check": {"ability","skill","dc"} — 성공해야 켜진다. 전투 중에는 시도마다 행동 1회(실패해도 쓴다), 다시 할 수 있다.
 ##     "requires": [...] — 대화 선택지와 같은 문법. 안 맞으면 시도할 수 없다(틀린 주문 고치기 — 기억을 찾은 이세른이 있을 때만, 2026-12-24)
+##     "why": {ko, en} — requires가 안 맞을 때 보여 줄 까닭(없으면 "지금은 어떻게 하는지 모른다")
 ##     "once": true — 한 번 켜지면 끝. "verb": {ko,en} — 화면 글("가로등 켜기"). 화면은 needs_check면 굴림 창 뒤 attempt를 부른다.
 
 const Devices := preload("res://scripts/rules/devices.gd")
@@ -36,7 +37,7 @@ static func why_not(world: Dictionary, c: Vector2i, by: Node) -> String:
 	if is_spent(obj):
 		return "이미 켜져 있다"
 	if not load("res://scripts/rules/dialogue.gd").requires_met(world, obj["lever"].get("requires", [])):
-		return "지금은 어떻게 하는지 모른다"
+		return str(obj["lever"].get("why", {}).get("ko", "지금은 어떻게 하는지 모른다"))
 	if world["grid"].distance(world["grid"].cell_of(by), c) > ADJACENT:
 		return "너무 멀다"
 	if by.is_incapacitated():

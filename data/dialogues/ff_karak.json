@@ -1,0 +1,17 @@
+{
+  "schema": "dialogue_v1",
+  "id": "ff_karak",
+  "note_ko": "얼어붙은 여울 — 숯을 싣고 돌아온 카락(숯굽는 숲에서 흥정했거나 쫓아냈을 때).",
+  "starts": [{"requires": ["ff_thaw"], "node": "spring"}, {"requires": ["cw_drove"], "node": "drove"}],
+  "speaker": {"ko": "카락 검은손", "en": "Karak Blackhand"},
+  "attitude": "indifferent",
+  "start": "deal",
+  "nodes": [
+    {"id": "deal", "text": {"ko": "카락이 양어깨에 아이를 하나씩 태우고 서 있습니다. 「왔나. 숯값은 치렀다. 영수증도 있다.」 그가 [slow]아주 진지하게[/slow] 덧붙입니다. 「마고가 나를 '손님'이라고 불렀다.」", "en": "Karak is standing with a child on each shoulder. \"You came. I paid for the charcoal. I have a receipt.\" Then he adds, [slow]very seriously,[/slow] \"Mago called me a customer.\""}, "options": [{"text": {"ko": "엄지가 두 개인 장갑은 누가 껴요?", "en": "Who's wearing the mittens with two thumbs?"}, "requires": ["cw_mittens|cw_truth"], "goto": "thumb"}, {"text": {"ko": "또 봐요.", "en": "See you around."}, "goto": "bye"}]},
+    {"id": "drove", "text": {"ko": "카락의 손이 도끼로 갔다가, 어깨 위의 아이 때문에 멈춥니다. 「반으로도 겨울은 난다. [drop]반으로 나는 법을 배웠거든.[/drop] …여기서는 싸우지 않는다. 너도 그래라.」", "en": "Karak's hand goes to his axe, then stops because of the child on his shoulder. \"You can get through a winter on half. [drop]I've learned how.[/drop] ...I won't fight here. Don't you, either.\""}, "options": [{"text": {"ko": "엄지가 두 개인 장갑은 누가 껴요?", "en": "Who's wearing the mittens with two thumbs?"}, "requires": ["cw_mittens|cw_truth"], "goto": "thumb"}, {"text": {"ko": "(고개를 끄덕인다)", "en": "(Nod)"}, "goto": "bye"}]},
+    {"id": "thumb", "text": {"ko": "「한 아이가 그것만 낀다. [proud]엄지가 하나 더 따뜻하다고.[/proud]」 카락이 헛기침을 합니다. 「기술이다. 실수가 아니라.」", "en": "\"One of them won't wear any others. [proud]She says it keeps an extra thumb warm.\"[/proud] Karak clears his throat. \"It was technique. Not a mistake.\""}, "end": true},
+    {"id": "spring", "text": {"ko": "아이들이 물가에서 비명을 지르며 도망쳤다가 다시 몰려갑니다. 「[smile]흐르는 물을 처음 보거든.[/smile]」 카락은 도끼 대신 수건 마흔한 장을 들고 있습니다.", "en": "The children run shrieking from the water's edge, then all rush back again. \"[smile]They've never seen water that moves.\"[/smile] Instead of his axe, Karak is holding forty-one towels."}, "end": true},
+    {"id": "bye", "text": {"ko": "「[stern]발밑을 봐라.[/stern] 애들이 낮아서 안 보인다.」", "en": "\"[stern]Watch your feet.[/stern] They're low to the ground, and hard to see.\""}, "end": true}
+  ],
+  "source": "original"
+}

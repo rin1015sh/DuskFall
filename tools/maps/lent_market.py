@@ -182,7 +182,7 @@ for i,c in enumerate(((32,43),(37,44),(40,45))): r.d["spawns"].append({"id":"ris
 # 굳은 사람(밀밭·체질장 상)
 for i,(c,f,p) in enumerate((((36,6),(1,0),"cast_point"),((49,9),(-1,0),"walk"),((53,5),(0,1),"idle"))): r.fig("reaper_%d"%i,c,person(),f,(p,0.3))
 for i,c in enumerate(((17,13),(21,13),(25,13),(17,18),(21,18),(26,18),(15,22),(20,23))): r.fig("sifted_%d"%i,sift(*c),person(),(0,1),("idle",0.3),size=0.7 if i in(3,6) else 1.0,when=["!lm_market_freed"])
-for i,c in enumerate(((33,5),(34,11),(39,10),(47,4),(52,11),(55,8))): r.fig("returned_%d"%i,c,person(),((1,0),(-1,0),(0,1))[i%3],("idle",0.3),size=0.7 if i==3 else 1.0,when=["lm_market_freed"])
+for i,c in enumerate(((33,5),(34,11),(39,10),(47,4),(52,11),(55,8))): r.fig("returned_%d"%i,c,person(),((1,0),(-1,0),(0,1))[i%3],("idle",0.3),size=0.7 if i==3 else 1.0,when=["lm_market_freed"],amber=False)
 r.fig("dariya_taken",sift(28,21),{**DARI},(0,1),("walk",0.3),when=["lm_dariya_lost"])
 # ── 소품 ──
 r.solid(("signpost","two",47,11),("cart","sacks",47,7),("market_stall","produce",25,33),("market_stall","cloth",30,36),("market_stall","pottery",41,43),("market_stall","empty",46,43),("market_stall","bread",22,49),("plaza_monument","sundial",36,38),("fountain","dry",28,40),

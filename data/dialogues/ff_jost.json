@@ -1,0 +1,16 @@
+{
+  "schema": "dialogue_v1",
+  "id": "ff_jost",
+  "note_ko": "얼어붙은 여울 — 얼음에서 나온 뱃사공. 스물둘. 어제 결혼했다.",
+  "speaker": {"ko": "뱃사공 요스트", "en": "Jost the Ferryman"},
+  "attitude": "friendly",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "「[surprise]눈 깜짝할 새였어요.[/surprise] 손을 흔들고, 그 손을 내렸는데… 저기 서 있는 사람이 [slow]엘케보다 더 엘케 같은 거예요.[/slow]」", "en": "\"[surprise]It was the blink of an eye.[/surprise] I waved, and then I put my hand down, and the woman standing there was... [slow]more like Elke than Elke.\"[/slow]"}, "options": [{"text": {"ko": "괜찮아요?", "en": "Are you all right?"}, "goto": "ok"}, {"text": {"ko": "배에 탔던 손님은요?", "en": "What about your passenger?"}, "goto": "rider"}]},
+    {"id": "ok", "text": {"ko": "「모르겠어요. 저는 지난주에 결혼했거든요. 엘케는 열다섯 해 전에 했고.」 요스트가 자기 손을 뒤집어 봅니다. 「들을 얘기가 열다섯 해어치 있대요. [slow]듣는 데 열다섯 해쯤 걸리겠죠.[/slow] 급할 거 없어요.」", "en": "\"I don't know. I got married last week. Elke got married fifteen years ago.\" Jost turns his hand over and looks at it. \"She's got fifteen years of things to tell me. [slow]I expect it'll take fifteen years to hear them.[/slow] I'm in no hurry.\""}, "options": [{"text": {"ko": "(웃는다)", "en": "(Smile)"}, "requires": ["!ff_ring"], "goto": "gift"}, {"text": {"ko": "잘 지내요.", "en": "Take care."}, "goto": "bye"}]},
+    {"id": "rider", "text": {"ko": "「아, 그 손님. 내리자마자 뛰어갔어요. [grin]약속에 늦었다고.[/grin] 얼마나 늦었는지는 차마 말을 못 했어요.」", "en": "\"Oh, him. He took off running the moment we landed. [grin]He said he was late to meet someone.[/grin] I didn't have the heart to tell him how late.\""}, "options": [{"text": {"ko": "당신은 괜찮아요?", "en": "And are you all right?"}, "goto": "ok"}]},
+    {"id": "gift", "text": {"ko": "「이거 받아요. 뱃삯으로 받은 반진데, 저는 반지 낄 손가락이 하나뿐이고 [smile]거긴 찼어요.[/smile]」", "en": "\"Here, take this. Someone paid their fare with it. But I've only got one finger for rings, [smile]and it's taken.\"[/smile]"}, "effects": [{"type": "give_item", "item": "ring_of_protection", "count": 1}, {"type": "set_flag", "flag": "ff_ring"}], "end": true},
+    {"id": "bye", "text": {"ko": "「배 타러 와요. 노는 젓지 말고요. 그건 제가 해요.」", "en": "\"Come and ride the ferry sometime. Just don't touch the oar. That's my job.\""}, "end": true}
+  ],
+  "source": "original"
+}

@@ -6,7 +6,7 @@ extends RefCounted
 
 const FAMILY: Array[String] = ["grass", "grass_dry", "moss"]
 const STONES := {"cobble": 0, "flag": 1, "paver": 2}  # 거리 그림 색 채널
-const RANK := {"floorboard": -1, "grass": 0, "grass_dry": 0, "moss": 0, "sand": 1, "cave": 2, "furrow": 3, "dirt": 4, "gravel_road": 5, "rock_top": 6,
+const RANK := {"floorboard": -1, "grass": 0, "grass_dry": 0, "moss": 0, "sand": 1, "cave": 2, "furrow": 3, "dirt": 4, "gravel_road": 5, "ice": 5.5, "rock_top": 6, "snow": 6.5,
 	"cobble": 7, "flag": 8, "paver": 9, "mosaic": 10}  # 마루는 밖 흙이 문지방을 넘어 들어온다
 const NEAR: Array[Vector2i] = [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(1, 1)]
 const OUT := 1.0 / 3.0  # 이웃 칸으로 넘치는 폭(칸)
@@ -23,8 +23,8 @@ func _init(terrain: RefCounted) -> void:
 	t = terrain
 
 
-static func rank(k: String) -> int:
-	return int(RANK.get(k, 4))
+static func rank(k: String) -> float:
+	return float(RANK.get(k, 4))
 
 
 ## 그릴 재질: 풀 무리는 한 재질로 모은다(셰이더가 자리마다 고른다)

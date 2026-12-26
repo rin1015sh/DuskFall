@@ -94,8 +94,8 @@ r.npc("benno",[24,32],"cw_benno",("숯쟁이 벤노","Benno the Burner"),BEN,fac
 r.npc("rud",cv(7,7),"cw_rud",("마고의 남편 루드","Rud, Mago's Husband"),RUD,story="rud",faction="cw_burners",when=["!cw_free","!cw_deal","!cw_drove"],f=(1,0))
 r.npc("rud_yard",[32,31],"cw_rud",("마고의 남편 루드","Rud, Mago's Husband"),RUD,story="rud",faction="cw_burners",when=[F2],f=(-1,0))
 KID=lambda i:look(SKIN[i%8],HAIR[(i+3)%8],FEST[(i*3)%10],"hair_short_curly" if i%2 else "hair_bob",body_mul={"head_r":1.1},weapon="")
-for i,c in enumerate(((5,10),(9,10),(11,6),(8,4))): r.fig("held_%d"%i,cv(*c),KID(i) if i<2 else person(),(1,0),("idle",0.0),**({"size":0.82} if i<2 else {}),when=["!cw_free","!cw_deal","!cw_drove","!dead_cw_captain"])
-for i,c in enumerate(((33,33),(34,32),(26,34))): r.fig("back_%d"%i,list(c),KID(i) if i<2 else person(),(-1,0),("idle",0.0),**({"size":0.82} if i<2 else {}),when=[F2])
+for i,c in enumerate(((5,10),(9,10),(11,6),(8,4))): r.fig("held_%d"%i,cv(*c),KID(i) if i<2 else person(),(1,0),("idle",0.0),amber=False,**({"size":0.82} if i<2 else {}),when=["!cw_free","!cw_deal","!cw_drove","!dead_cw_captain"])
+for i,c in enumerate(((33,33),(34,32),(26,34))): r.fig("back_%d"%i,list(c),KID(i) if i<2 else person(),(-1,0),("idle",0.0),amber=False,**({"size":0.82} if i<2 else {}),when=[F2])
 r.npc("tobi",[39,31],"cw_tobi",("가마 속의 아이 토비","Tobi, the Boy in the Kiln"),KID(4),faction="cw_burners",when=["cw_kiln_cold","!cw_tobi_home"],f=(0,1))
 r.npc("tobi_home",[29,31],"cw_tobi",("토비","Tobi"),KID(4),faction="cw_burners",when=["cw_tobi_home"],f=(1,0))
 STAY=["!cw_deal","!cw_drove"]

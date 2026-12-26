@@ -58,3 +58,7 @@ arrive("charcoal_wood", T("숯굽는 숲", "Charcoal Wood"), T("추운 쪽이 �
     ([29, 46], 3.0, T("나무 타는 냄새가 난다. 숲은 타고 있지 않다.", "You smell burning wood. The forest isn't on fire.")),
     ([28, 29], 3.8, T("흙무더기 넷이 숨을 쉰다. 하나는 희게, 하나는 누렇게, 하나는 푸르게. 하나는 숨을 쉬지 않는다.", "Four mounds of earth are breathing. One breathes white, one yellow, one blue. One isn't breathing at all.")),
     ([18, 16], 3.2, T("울타리 너머에서 투구 쓴 자가 숯 자루를 센다. 조심스럽게, 달걀을 세듯이.", "Beyond the stakes, someone in a helmet is counting sacks of charcoal, as carefully as if they were eggs."))])
+arrive("frozen_ford", T("얼어붙은 여울", "The Frozen Ford"), T("새벽이 오기 한 시각 전", "One Hour Before Dawn"), [31, 55], [
+    ([31, 52], 3.0, T("눈송이가 떨어지다 말고 떠 있다. 손으로 밀면 밀린다.", "The snowflakes have stopped halfway down. Push one with your finger and it moves.")),
+    ([33, 34], 3.8, T("강이 통째로 얼었다. 그 가운데에 나룻배가 한 척. 뱃사공이 손을 흔든다. 계속, 흔든다.", "The whole river is frozen. There's a ferry in the middle of it, and a ferryman, waving. He never stops. He never moves.")),
+    ([38, 18], 3.4, T("건너편 둑에 언덕이 하나 앉아 있다. 언덕이 숨을 쉰다.", "On the far bank there sits a hill. The hill is breathing."))])

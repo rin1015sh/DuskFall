@@ -1,0 +1,18 @@
+{
+  "schema": "dialogue_v1",
+  "id": "ff_orm",
+  "note_ko": "얼어붙은 여울 — 얼음에서 나온 거인. 흐루나를 죽였다면 그 앞에 서야 한다.",
+  "starts": [{"requires": ["dead_ff_hruna", "ff_orm_told"], "node": "lone2"}, {"requires": ["dead_ff_hruna"], "node": "lone"}],
+  "speaker": {"ko": "흐루나의 남편 오름", "en": "Orm, Hruna's Husband"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "「아이가 손을 안 놓는다.」 거인이 물기를 털자 비가 옵니다. 「[smile]나도 안 놓는다.[/smile] 셋이서 걸으려면 다리가 꼬인다.」", "en": "\"The child won't let go of her hand.\" The giant shakes himself dry, and for a moment it rains. \"[smile]Neither will I.[/smile] It's hard to walk, three abreast.\""}, "end": true},
+    {"id": "lone", "text": {"ko": "거인이 얼음이 있던 자리를 보고 있습니다. 「내 여자가 위에 있었다. 손이 닿아 있었다. [slow]그런데 마지막에는 손이 없었다.[/slow]」 거인이 당신에게 고개를 돌립니다. 「너는 아느냐.」", "en": "The giant is staring at the place where the ice was. \"My wife was up here. Their hands were touching. [slow]Then, at the end, hers was gone.\"[/slow] He turns his head toward you. \"Do you know why?\""}, "options": [{"text": {"ko": "내가 죽였습니다.", "en": "I killed her."}, "marks": ["honesty"], "goto": "told"}, {"text": {"ko": "모릅니다.", "en": "I don't."}, "marks": ["deceit"], "goto": "lied"}, {"text": {"ko": "(아무 말도 하지 못한다)", "en": "(You can't say anything)"}, "goto": "quiet"}]},
+    {"id": "told", "text": {"ko": "오래 바람 소리만 납니다. 「[drop]그렇구나.[/drop]」 거인이 아이의 눈을 손바닥으로 가립니다. 「아이가 보고 있다. 가라. [stern]이 아이가 크면, 그때 네 이름을 말해 주겠다.[/stern]」", "en": "For a long time there's only the wind. \"[drop]I see.\"[/drop] The giant covers the child's eyes with his palm. \"My child is watching. Go. [stern]When this one is grown, I'll pass on your name.\"[/stern]"}, "effects": [{"type": "set_flag", "flag": "ff_orm_told"}, {"type": "favor", "who": "torvan", "add": 2}, {"type": "favor", "who": "bruna", "add": -3}, {"type": "favor", "who": "iren", "add": -3}], "end": true},
+    {"id": "lied", "text": {"ko": "「작은 것은 거짓말을 하면 [slow]더 작아진다.[/slow]」 거인은 더 묻지 않습니다. 당신의 무기에서 녹은 서리가 떨어집니다.", "en": "\"Little ones get [slow]even smaller[/slow] when they lie.\" The giant asks nothing more. Melted frost is dripping from your weapon."}, "effects": [{"type": "set_flag", "flag": "ff_orm_told"}, {"type": "favor", "who": "bruna", "add": -4}, {"type": "favor", "who": "iren", "add": -4}], "end": true},
+    {"id": "quiet", "text": {"ko": "거인이 당신의 손을 봅니다. 그리고 당신의 얼굴을 봅니다. 「[drop]…말하지 않아도 된다.[/drop]」", "en": "The giant looks at your hands. Then he looks at your face. \"[drop]...You don't have to say it.\"[/drop]"}, "effects": [{"type": "set_flag", "flag": "ff_orm_told"}, {"type": "favor", "who": "iren", "add": -2}], "end": true},
+    {"id": "lone2", "text": {"ko": "거인은 아이를 안고 강을 봅니다. 당신을 돌아보지 않습니다.", "en": "The giant is watching the river with the child in his arms. He doesn't turn to look at you."}, "end": true}
+  ],
+  "source": "original"
+}

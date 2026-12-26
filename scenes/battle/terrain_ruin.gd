@@ -26,7 +26,7 @@ const ROOF_KEYS: Array[String] = ["thatch", "shingle", "slate", "tile"]  # 그�
 const FLOOR_KEYS := {"ground_grass": "grass", "ground_meadow": "grass", "ground_thicket": "grass", "ground_hardpan": "grass_dry",
 	"floor_dirt": "dirt", "ground_mud": "dirt", "ground_ash": "dirt", "floor_cobble": "cobble", "floor_flag": "flag", "floor_brick": "paver",
 	"floor_old": "flag", "room_wood": "floorboard", "ground_rock": "rock_top", "floor_wet": "moss", "ground_sand": "sand",
-	"street_gravel": "gravel_road", "ground_forest": "moss", "ground_redsoil": "dirt", "floor_stained": "flag", "floor_cracked": "flag"}
+	"street_gravel": "gravel_road", "ground_forest": "moss", "ground_redsoil": "dirt", "ground_snow": "snow", "ground_ice": "ice", "floor_stained": "flag", "floor_cracked": "flag"}
 const BUILT := ["flag", "cobble", "paver", "mosaic", "floorboard"]
 const CARD_KEYS := ["ivy", "leaves_red", "leaves_green", "leaves_dark", "fern", "dress", "wallart"]  # 그림 UV 판(잎·담쟁이)
 const LOW_DIR := {"^": Vector2i(0, 1), "v": Vector2i(0, -1), "<": Vector2i(1, 0), ">": Vector2i(-1, 0)}
@@ -86,7 +86,7 @@ func _init(host) -> void:
 ## 재질 키 목록(맵이 만들 재질) — 윗면·섞임판·절벽·계단·담쟁이
 static func mat_keys() -> Array[String]:
 	var out: Array[String] = []
-	for k: String in TOP_KEYS + (["cave"] if tex_dir != "" else []):
+	for k: String in TOP_KEYS + (["cave", "snow", "ice"] if tex_dir != "" else []):
 		out.append(k)
 		out.append(k + "_blend")
 	out.append_array(["rock", "masonry", "ashlar", "block_top", "ivy", "carved", "void", "bark", "leaves_red", "leaves_green", "leaves_dark", "fern", "iron"])
@@ -276,12 +276,14 @@ func top_key(c: Vector2i) -> String:
 		k = "moss" if is_rock(c) and int(_rock_d[c]) >= 2 else "rock_top"
 		if is_rock(c) and c.y == grid.size.y - 1 and mv.art().get("surround", true):
 			k = "grass"  # 화면 앞 맨 끝 줄(낮게 눌린 벽): 바위 띠가 일자로 보였다 — 둘레 풀밭과 잇는다
+		if is_rock(c) and mv.art().has("wall_cover"):
+			k = String(mv.art()["wall_cover"])  # 바위 벽 윗면을 덮은 것(눈 덮인 맵 — "snow")
 	else:
 		var fid: String = mv._floor_id(c)
 		k = String(_floor_over.get(fid, FLOOR_KEYS.get(fid, "")))
 		if k == "":
 			k = "grass" if fid.contains("grass") or fid.contains("meadow") else ("dirt" if fid.contains("dirt") or fid.contains("mud") else "flag")
-		k = "cave" if Cave.at(mv, c) and not k in BUILT else _varied(c, k)
+		k = "cave" if Cave.at(mv, c) and not k in BUILT and k != "ice" else _varied(c, k)
 	_key_memo[c] = k
 	return k
 
@@ -619,7 +621,7 @@ func _rock(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: flo
 	var along := (c1 - c0).normalized()
 	# 풀 턱(2026-12-20 다시 — 고른 0.12 띠가 돌벽 위에 덮어씌운 판처럼 보였다): 가장자리를 6토막으로, 꼭짓점마다 세계 위치 잡음으로
 	# 내밂 0.06~0.14·늘어짐 0.06~0.24(옆 칸과 같은 자리 = 같은 값 — 이음 없음), 턱 밑 바위에 그늘 띠(내민 풀이 드리움)
-	if tk in ["grass", "grass_dry", "moss"]:
+	if tk in ["grass", "grass_dry", "moss", "snow"]:
 		var K := 6
 		var lp: Array = []
 		for k in K + 1:

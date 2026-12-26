@@ -225,6 +225,7 @@
    "look": {"skin": "#d8b090", "hair": "#6a3a1e", "tunic": "#a84038", "hair_style": "hair_bob", "body_mul": {"head_r": 1.1}, "weapon": ""},
    "facing": [1, 0],
    "pose": ["idle", 0.0],
+   "amber": false,
    "size": 0.82,
    "when": ["!cw_free", "!cw_deal", "!cw_drove", "!dead_cw_captain"]
   },
@@ -234,6 +235,7 @@
    "look": {"skin": "#c8a080", "hair": "#c8c0b0", "tunic": "#5a7a4a", "hair_style": "hair_short_curly", "body_mul": {"head_r": 1.1}, "weapon": ""},
    "facing": [1, 0],
    "pose": ["idle", 0.0],
+   "amber": false,
    "size": 0.82,
    "when": ["!cw_free", "!cw_deal", "!cw_drove", "!dead_cw_captain"]
   },
@@ -243,6 +245,7 @@
    "look": {"skin": "#a87850", "hair": "#8a8074", "tunic": "#8a5a3a"},
    "facing": [1, 0],
    "pose": ["idle", 0.0],
+   "amber": false,
    "when": ["!cw_free", "!cw_deal", "!cw_drove", "!dead_cw_captain"]
   },
   {
@@ -251,6 +254,7 @@
    "look": {"skin": "#d8b090", "hair": "#2e241c", "tunic": "#b8564a"},
    "facing": [1, 0],
    "pose": ["idle", 0.0],
+   "amber": false,
    "when": ["!cw_free", "!cw_deal", "!cw_drove", "!dead_cw_captain"]
   },
   {
@@ -259,6 +263,7 @@
    "look": {"skin": "#d8b090", "hair": "#6a3a1e", "tunic": "#a84038", "hair_style": "hair_bob", "body_mul": {"head_r": 1.1}, "weapon": ""},
    "facing": [-1, 0],
    "pose": ["idle", 0.0],
+   "amber": false,
    "size": 0.82,
    "when": ["cw_free|cw_deal|cw_drove|dead_cw_captain"]
   },
@@ -268,10 +273,19 @@
    "look": {"skin": "#c8a080", "hair": "#c8c0b0", "tunic": "#5a7a4a", "hair_style": "hair_short_curly", "body_mul": {"head_r": 1.1}, "weapon": ""},
    "facing": [-1, 0],
    "pose": ["idle", 0.0],
+   "amber": false,
    "size": 0.82,
    "when": ["cw_free|cw_deal|cw_drove|dead_cw_captain"]
   },
-  {"id": "back_2", "cell": [26, 34], "look": {"skin": "#c8a080", "hair": "#5a3a24", "tunic": "#6a5a9a"}, "facing": [-1, 0], "pose": ["idle", 0.0], "when": ["cw_free|cw_deal|cw_drove|dead_cw_captain"]}
+  {
+   "id": "back_2",
+   "cell": [26, 34],
+   "look": {"skin": "#c8a080", "hair": "#5a3a24", "tunic": "#6a5a9a"},
+   "facing": [-1, 0],
+   "pose": ["idle", 0.0],
+   "amber": false,
+   "when": ["cw_free|cw_deal|cw_drove|dead_cw_captain"]
+  }
  ],
  "waypoints": [{"id": "charcoal_yard", "cell": [30, 37], "name": {"ko": "숯마당", "en": "The Kiln Yard"}}, {"id": "charcoal_path", "cell": [29, 46], "name": {"ko": "숲길 들머리", "en": "The Forest Path"}}],
  "transitions": [

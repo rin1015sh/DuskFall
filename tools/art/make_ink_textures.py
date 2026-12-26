@@ -317,6 +317,60 @@ def cave():
     return rgb
 
 
+SNOW = pal("#5f7088", "#7c8ca1", "#96a4b5", "#aeb9c6", "#c0c9d2", "#d0d7dc", "#dfe3e4", "#ecedea")
+
+
+def snow():
+    """눈: 넓게 쉬는 밝은 면 + 바람이 쓸고 간 얕은 물결 그늘 + 드문 눈덩이. 해질녘이라 그늘이 푸르다."""
+    m = warp(fbm(7, 401), 402, 9.0)
+    lv = np.where(m > 0.62, 6, np.where(m < 0.34, 4, 5))
+    lv = np.where(m < 0.22, 3, lv)
+    rng = np.random.default_rng(403)
+    for _ in range(64):  # 바람 물결: 가늘고 긴 그늘 한 줄, 위쪽 모서리에 빛
+        px, py = rng.random(2) * N
+        a, ln = rng.normal(0.1, 0.16), int(rng.integers(14, 46))
+        for t in range(ln):
+            px += np.cos(a); py += np.sin(a) * 0.6; a += rng.normal(0, 0.05)
+            if rng.random() < 0.86:
+                y, x = int(py) % N, int(px) % N
+                lv[y, x] = 3; lv[(y - 1) % N, x] = 7
+                if 6 < t < ln - 6 and rng.random() < 0.5:
+                    lv[(y + 1) % N, x] = 4
+    for _ in range(44):  # 눈덩이·파인 자리
+        x, y, w = int(rng.integers(N)), int(rng.integers(N)), int(rng.integers(2, 5))
+        for ox in range(w):
+            lv[y, (x + ox) % N] = 7; lv[(y + 1) % N, (x + ox) % N] = 3 if ox else 2
+    return E.paint(lv, SNOW)
+
+
+ICE = pal("#1f3346", "#2c465b", "#3a5a70", "#4c6f85", "#62869a", "#7e9fb0", "#a3bcc7", "#d3dee2")
+
+
+def ice():
+    """두꺼운 강 얼음: 깊이가 비치는 어두운 면 + 길게 갈라진 흰 금(가지 침) + 얇게 덮인 눈가루."""
+    m = warp(fbm(6, 411), 412, 10.0)
+    lv = np.where(m > 0.66, 4, np.where(m < 0.36, 2, 3))
+    lv = np.where(m < 0.24, 1, lv)
+    f = fbm(30, 413)
+    lv = np.where((f > 0.74) & (m > 0.4), lv + 1, lv)
+    rng = np.random.default_rng(414)
+
+    def crack(px, py, a, ln, dep):
+        for t in range(ln):
+            px += np.cos(a); py += np.sin(a) * 0.8; a += rng.normal(0, 0.11)
+            y, x = int(py) % N, int(px) % N
+            lv[y, x] = 7 if rng.random() < 0.55 else 6
+            if rng.random() < 0.4:
+                lv[(y + 1) % N, x] = 1
+            if dep and rng.random() < 0.03:
+                crack(px, py, a + rng.choice([-0.9, 0.8]), int(ln * 0.35), dep - 1)
+    for _ in range(9):
+        crack(*(rng.random(2) * N), rng.uniform(0, 6.28), int(rng.integers(50, 120)), 2)
+    rgb = E.paint(np.clip(lv, 0, 7), ICE)
+    dust = warp(fbm(9, 415), 416, 7.0) + (f - 0.5) * 0.35
+    return np.where((dust > 0.73)[..., None], E.paint(np.where(dust > 0.8, 5, 3), SNOW), rgb)
+
+
 def rock():
     """절벽·바위 면: 모난 면 조각마다 밝기가 다르고, 조각 사이만 드문 먹선."""
     s, e = stones(110, 73, sy=0.75)
@@ -526,7 +580,7 @@ def stone_ids():
         Image.fromarray(np.clip(np.round(im), 0, 255).astype(np.uint8), "RGBA").save(os.path.join(OUT, name + "_id.png"))
 
 
-ALL = ["grass", "grass_dry", "moss", "dirt", "gravel_road", "furrow", "flag", "cobble", "paver", "rock_top", "cave", "rock", "masonry", "ashlar",
+ALL = ["grass", "grass_dry", "moss", "dirt", "gravel_road", "furrow", "flag", "cobble", "paver", "rock_top", "cave", "snow", "ice", "rock", "masonry", "ashlar",
        "block_top", "sandstone", "whitestone", "brick", "planks", "timber", "floorboard", "plaster", "plaster_in", "shingle", "tile", "slate", "thatch"]
 
 

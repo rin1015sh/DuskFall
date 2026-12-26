@@ -230,3 +230,5 @@
 
 - `actor_focus`: 캐릭터 한 칸쯤 안쪽 배경의 튀는 밝은 점만 이웃 평균으로 가라앉힌다. `actor_lift`: 어두운 자리에서 인형만 조금 올린다. 인물 외곽선은 없다(기존 결정).
 - 큰 볼거리 march_mesh의 `curtain`은 `flip`이면 너머가 서쪽이다(먹힌 바르탄).
+
+- **눈·얼음 땅(2026-12-26)**: 바닥 `ground_snow`·`ground_ice`는 먹선 재질 snow·ice(tools/art/make_ink_textures.py)로 칠한다. 어우러짐 순서는 얼음 5.5 < 눈 6.5(눈이 얼음 위로 번진다). `art.wall_cover: "snow"` = 바위 벽 윗면을 그 재질로 덮는다(눈 덮인 숲 둘레). 그림 사람(figures) `ice: true` = 얼음 속 푸른 사람. **`amber`는 기본이 참이라 멈추지 않은 사람 그림에는 `amber: false`를 적는다.**

@@ -1,7 +1,7 @@
 extends "res://tests/region_case.gd"
 ## 월드 확장 지역의 공통 점검(2026-12-24): 닿는 자리, 오가는 길, 죽은 깃발(켜는 곳 없는 조건), 퀘스트의 끝, 보상 물건, 도전.
 
-const REGIONS := ["drowned_bells", "greyear_warren", "noonhold", "lent_market", "lightless_gaol", "starwreck", "charcoal_wood"]
+const REGIONS := ["drowned_bells", "greyear_warren", "noonhold", "lent_market", "lightless_gaol", "starwreck", "charcoal_wood", "frozen_ford"]
 
 
 func _maps() -> Array:

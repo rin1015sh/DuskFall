@@ -272,3 +272,5 @@
 - **개수 조건**: 대화 `requires`의 `item:<id>*N` — 파티가 N개 이상 지닐 때(talk_tokens.gd).
 - **값을 치르는 선택지**: `cost_gold`는 살 수 있는지만 본다. 같은 선택지나 다음 노드에 `{"type": "gold", "add": -N}`을 꼭 둔다(tests/test_small_quests_b.gd가 지킨다). 되살리기·다시 배우기는 창에서 낸다.
 - 맵 자리는 `tools/maps/small_quests.py`(march·cats·wreck·bells). 구역과 물체의 id가 같으면 도구가 앞의 것을 지우므로 다르게 짓는다.
+
+- **물 차고 빠지기(floods) 보탬(2026-12-26)**: `keep` = 차지 않는 칸(징검다리), `dry: ["!깃발"]` = 거꾸로(깃발이 켜지면 찬다). 물이 차는 칸에 서 있던 생물은 가까운 마른 칸으로 옮긴다(`_push_out`). 레버 `why {ko,en}` = `requires`가 모자랄 때 보여 줄 까닭.

@@ -1,0 +1,10 @@
+{
+ "schema": "encounter_v1",
+ "note_ko": "얼어붙은 여울 조우 보탬",
+ "encounters": [
+  {"id": "ff_dragon", "map": "frozen_ford", "zone": "dragon_rock", "source": "original", "waves": [{"round": 2, "min": "normal", "sign": {"ko": "조각상들의 얼음에 금이 갑니다", "en": "Cracks run through the ice on the statues"}, "text": {"ko": "용이 모은 얼음 조각들이 눈을 뜹니다", "en": "The dragon's frozen treasures open their eyes"}, "foes": [{"monster": "rime_shade", "cell": [11, 5]}, {"monster": "rime_shade", "cell": [6, 10]}]}]},
+  {"id": "ff_ice", "map": "frozen_ford", "zone": "ice_field", "source": "original"},
+  {"id": "ff_worm", "map": "frozen_ford", "zone": "worm_den", "source": "original"},
+  {"id": "ff_giant", "map": "frozen_ford", "zone": "giant_bank", "source": "original", "waves": [{"round": 2, "min": "normal", "sign": {"ko": "거인이 짚고 있던 얼음이 갈라집니다", "en": "The ice under the giant's hand is splitting"}, "text": {"ko": "거인이 손을 뗀 자리로 물에 빠졌던 이들이 기어오릅니다", "en": "Where the giant's hand was, the drowned come crawling up"}, "foes": [{"monster": "rime_shade", "cell": [36, 24]}, {"monster": "rime_shade", "cell": [41, 24]}]}]}
+ ]
+}

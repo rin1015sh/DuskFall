@@ -1,0 +1,21 @@
+{
+  "schema": "dialogue_v1",
+  "id": "ff_mog",
+  "note_ko": "얼어붙은 여울 — 마흔한 번째 아이. 용이 혼자라서 가 있다.",
+  "starts": [{"requires": ["ff_mog_home", "dead_iskil"], "node": "tent2"}, {"requires": ["ff_mog_home", "ff_iskil_yes"], "node": "tent"}, {"requires": ["ff_mog_home"], "node": "tent0"}, {"requires": ["dead_iskil"], "node": "dead"}],
+  "speaker": {"ko": "고블린 아이 모그", "en": "Mog, a Goblin Child"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "「[whisper]조용히 해. 얘 지금 버섯이 걱정돼서 그래.[/whisper]」 아이가 용의 앞발을 토닥입니다. 장갑을 끼지 않은 손입니다.", "en": "\"[whisper]Shh. He's worried about the mushroom.\"[/whisper] The child pats the dragon's foreleg. She isn't wearing mittens."}, "effects": [{"type": "set_flag", "flag": "ff_mog_met"}], "options": [{"text": {"ko": "뭅 할머니가 너를 찾아.", "en": "Granny Mup is looking for you."}, "requires": ["ff_mup_asked"], "goto": "granny"}, {"text": {"ko": "안 무서워?", "en": "Aren't you scared?"}, "goto": "scared"}, {"text": {"ko": "같이 내려가자.", "en": "Come down with us."}, "goto": "no"}]},
+    {"id": "granny", "text": {"ko": "「장갑이 마흔 켤레잖아. 나만 없으면 [slow]딱 맞아.[/slow]」 아이가 손가락을 접었다 폅니다. 「할매한테 나 잘 있다고 해. 여기 안 추워. 얘가 바람 막아 줘.」", "en": "\"There are forty pairs of mittens. Without me, [slow]it comes out even.\"[/slow] The child curls and uncurls her fingers. \"Tell Granny I'm fine. It isn't cold here. He keeps the wind off me.\""}, "options": [{"text": {"ko": "같이 내려가자.", "en": "Come down with us."}, "goto": "no"}]},
+    {"id": "scared", "text": {"ko": "「뭐가? 얘가? [grin]얘 천둥 무서워해.[/grin]」 뒤에서 용이 헛기침을 합니다.", "en": "\"Of what? Him? [grin]He's afraid of thunder.\"[/grin] Behind her, the dragon clears his throat."}, "options": [{"text": {"ko": "같이 내려가자.", "en": "Come down with us."}, "goto": "no"}]},
+    {"id": "no", "text": {"ko": "「얘 혼자 두고? [stern]아저씨들은 얘 우는 거 못 봤지.[/stern] 얘가 가라고 하면 갈게. 진짜로 가라고 하면.」", "en": "\"And leave him alone? [stern]You haven't seen him cry.[/stern] I'll go if he says go. If he really means it.\""}, "end": true},
+    {"id": "dead", "text": {"ko": "「…눈이 안 감겨.」 아이가 용의 눈꺼풀을 쓸어내려 보지만 너무 무겁습니다. 「[sad]아직 안 끝났는데. 얘기.[/sad]」", "en": "\"...His eyes won't close.\" The child is trying to push down the dragon's eyelid, but it's too heavy for her. \"[sad]I wasn't finished. With the story.\"[/sad]"}, "options": [{"text": {"ko": "(함께 눈을 감겨 준다)", "en": "(Help her close his eyes)"}, "marks": ["mercy"], "goto": "home"}, {"text": {"ko": "집에 가자.", "en": "Let's go home."}, "goto": "home"}]},
+    {"id": "home", "text": {"ko": "아이가 고개를 끄덕입니다. 내려가는 동안 [slow]한마디도 하지 않습니다.[/slow]", "en": "The child nods. All the way down, she [slow]doesn't say a word.[/slow]"}, "effects": [{"type": "set_flag", "flag": "ff_mog_home"}], "end": true},
+    {"id": "tent", "text": {"ko": "「걔 엄마 찾으러 간대. 크면.」 아이가 팔을 한껏 벌려 봅니다. 「[proud]내가 이만해지면 타도 된댔어.[/proud]」", "en": "\"He's going to go find his mama. When he's big.\" The child stretches her arms out as wide as they'll go. \"[proud]He says when I'm this big, I can ride him.\"[/proud]"}, "end": true},
+    {"id": "tent0", "text": {"ko": "「내일 또 갈 거야. 할매 몰래.」 아이가 [whisper]할멈이 듣고 있는 줄 모르고[/whisper] 말합니다.", "en": "\"I'm going back tomorrow. Don't tell Granny,\" says the child. [whisper]Granny is standing right behind her.[/whisper]"}, "end": true},
+    {"id": "tent2", "text": {"ko": "「얘기 안 해. 끝까지 들을 사람이 없어.」 아이는 새 장갑을 끼고 있습니다. 손을 [slow]꼭 쥐고[/slow] 있습니다.", "en": "\"I don't tell stories. There's nobody who listens to the end.\" The child is wearing new mittens. Her fists are [slow]clenched tight[/slow] inside them."}, "end": true}
+  ],
+  "source": "original"
+}

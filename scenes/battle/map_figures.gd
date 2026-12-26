@@ -12,6 +12,7 @@ const Actor := preload("res://scenes/battle/actor_view.gd")
 const Figures := preload("res://scripts/rules/figures.gd")
 const Dialogue := preload("res://scripts/rules/dialogue.gd")
 const AMBER := Color(1.5, 1.2, 0.8)
+const ICE := Color(0.62, 0.84, 1.0)  # ice = 얼음 속에 언 사람(얼어붙은 여울 2026-12-26 — amber와 같은 방식, 푸른빛)
 const RESIN := Color(0.93, 0.62, 0.2)  # 옷·살·머리 색을 이쪽으로 당긴다
 const FOOT := 0.18   # 칸 가운데에서 발까지(actor_view와 같다)
 
@@ -67,9 +68,10 @@ func _build(f: Dictionary) -> Node3D:
 	src.set_meta("monster", "figure")
 	src.set_meta("art", {"doll": f["look"]})
 	var lk := Cutout.look(src)
-	if bool(f.get("amber", true)):
-		lk = _amber_look(lk)
-		lk["key"] = str(lk["key"]) + ":amber"
+	var iced := bool(f.get("ice", false))
+	if iced or bool(f.get("amber", true)):
+		lk = _amber_look(lk, ICE if iced else RESIN)
+		lk["key"] = str(lk["key"]) + (":ice" if iced else ":amber")
 	src.free()
 	var vp := SubViewport.new()
 	vp.transparent_bg = true
@@ -99,9 +101,9 @@ func _build(f: Dictionary) -> Node3D:
 	var sz := Vector2(vp.size)
 	var foot: float = rig.foot_px()
 	sp.position = (Vector3(0, sz.y * 0.5 - foot, 0) + Kit3D.footprint_shift(4.0)) * Actor.PIXEL_DOT_PX / V.T
-	var amber := bool(f.get("amber", true))
+	var amber := bool(f.get("amber", true)) and not iced
 	var k: Color = view._tint(cell)
-	sp.modulate = Color(AMBER.r * k.r, AMBER.g * k.g, AMBER.b * k.b) if amber else k
+	sp.modulate = Color(AMBER.r * k.r, AMBER.g * k.g, AMBER.b * k.b) if amber else (Color(k.r, k.g * 1.08, k.b * 1.25) if iced else k)
 	body.add_child(sp)
 	if Kit3D.cast_strength > 0.0:
 		var at := Vector2(sz.x * 0.5, sz.y - foot)
@@ -110,18 +112,18 @@ func _build(f: Dictionary) -> Node3D:
 
 
 ## 모습의 색 전부(살·머리·옷·갑옷·무기 — "#rrggbb" 글)를 호박빛으로 당긴다
-static func _amber_look(v: Variant) -> Variant:
+static func _amber_look(v: Variant, resin := RESIN) -> Variant:
 	if v is Dictionary:
 		var out := {}
 		for k: Variant in v:
-			out[k] = _amber_look(v[k])
+			out[k] = _amber_look(v[k], resin)
 		return out
 	if v is Array:
-		return (v as Array).map(_amber_look)
+		return (v as Array).map(_amber_look.bind(resin))
 	if v is String and (v as String).length() == 7 and (v as String).begins_with("#"):
 		var c := Color(v as String)
 		var lum := 0.45 + 0.75 * c.get_luminance()
-		return "#" + c.lerp(Color(RESIN.r * lum, RESIN.g * lum, RESIN.b * lum), 0.72).to_html(false)
+		return "#" + c.lerp(Color(resin.r * lum, resin.g * lum, resin.b * lum), 0.72).to_html(false)
 	return v
 
 

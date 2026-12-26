@@ -1,0 +1,1063 @@
+{
+ "schema": "map_v2",
+ "id": "frozen_ford",
+ "name": {"ko": "얼어붙은 여울", "en": "The Frozen Ford"},
+ "note_ko": "2막 곁 지역(66×60, 8~9레벨) — 남쪽 눈길(3) → 나루터와 엘케의 집(3) · 서남 고블린 아이들 천막(3) → 얼어붙은 강(2, 나룻배·화로 셋·미끄러운 얼음) → 북쪽 둑(4, 서리 거인) → 서북 용 바위(8) · 동북 얼음 굴(레모라즈). 화로를 켜고 엘케에게 말하면 강이 풀린다(floods — 여울목 바위 줄은 남는다).",
+ "area_level": 9,
+ "size": [150, 60],
+ "seed": 4127,
+ "light": "bright",
+ "zones": [
+  {"id": "under_ice", "points": [[110, 2], [148, 2], [148, 31], [110, 31]]},
+  {"id": "worm_den", "points": [[134, 6], [148, 6], [148, 23], [134, 23]]},
+  {"id": "landing", "points": [[25, 39], [45, 39], [45, 53], [25, 53]]},
+  {"id": "goblin_tents", "points": [[7, 40], [25, 40], [25, 52], [7, 52]]},
+  {"id": "ice_field", "points": [[0, 24], [14, 25], [28, 27], [44, 26], [55, 28], [66, 28], [66, 39], [55, 39], [44, 37], [30, 38], [14, 36], [0, 35]]},
+  {"id": "giant_bank", "points": [[28, 10], [47, 10], [47, 25], [28, 25]]},
+  {"id": "dragon_rock", "points": [[3, 2], [24, 2], [24, 18], [3, 18]]}
+ ],
+ "spawns": [
+  {"id": "fighter", "cell": [31, 55]},
+  {"id": "rogue", "cell": [32, 55]},
+  {"id": "cleric", "cell": [31, 56]},
+  {"id": "wizard", "cell": [32, 56]},
+  {"id": "amber_entry", "cell": [31, 55]},
+  {
+   "id": "elke",
+   "cell": [33, 41],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "ff_landing",
+   "facing": [0, -1],
+   "dialogue": "ff_elke",
+   "name": {"ko": "나루터의 엘케", "en": "Elke of the Landing"},
+   "look": {
+    "skin": "#c89878",
+    "hair": "#9a8a78",
+    "tunic": "#4a5a6a",
+    "hair_style": "hair_braid",
+    "outfit_parts": ["scarf", "belt"],
+    "accent": "#a04a3a",
+    "accent2": "#2e3640",
+    "cloak": "cloak_of_protection",
+    "cloak_color": "#5a4a3a",
+    "weapon": "",
+    "body_type": "body_f"
+   },
+   "story_id": "ff_elke",
+   "when": ["!dead_ff_elke"]
+  },
+  {
+   "id": "jost",
+   "cell": [34, 42],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "ff_landing",
+   "facing": [-1, 0],
+   "dialogue": "ff_jost",
+   "name": {"ko": "뱃사공 요스트", "en": "Jost the Ferryman"},
+   "look": {
+    "skin": "#d0a080",
+    "hair": "#7a5030",
+    "tunic": "#6a7a5a",
+    "hair_style": "hair_short",
+    "outfit_parts": ["suspenders", "rolled_sleeves"],
+    "accent": "#3a302a",
+    "weapon": "",
+    "beard": "beard_short",
+    "body_type": "body_m"
+   },
+   "story_id": "ff_jost",
+   "when": ["ff_thaw", "!dead_ff_jost"]
+  },
+  {
+   "id": "ff_hruna",
+   "cell": [38, 20],
+   "monster": "frost_giant",
+   "team": "neutral",
+   "faction": "ff_giants",
+   "facing": [0, 1],
+   "dialogue": "ff_hruna",
+   "name": {"ko": "서리 거인 흐루나", "en": "Hruna of the Frost"},
+   "story_id": "ff_hruna",
+   "when": ["!dead_ff_hruna"]
+  },
+  {
+   "id": "ff_orm",
+   "cell": [42, 16],
+   "monster": "frost_giant",
+   "team": "neutral",
+   "faction": "ff_giants",
+   "facing": [0, 1],
+   "dialogue": "ff_orm",
+   "name": {"ko": "흐루나의 남편 오름", "en": "Orm, Hruna's Husband"},
+   "when": ["ff_thaw"]
+  },
+  {
+   "id": "iskil",
+   "cell": [9, 7],
+   "monster": "iskil",
+   "team": "neutral",
+   "faction": "ff_dragon",
+   "facing": [1, 0],
+   "dialogue": "ff_iskil",
+   "name": {"ko": "흰 이빨 이스킬", "en": "Iskil Whitefang"},
+   "story_id": "iskil",
+   "when": ["!dead_iskil"]
+  },
+  {
+   "id": "mog_rock",
+   "cell": [13, 9],
+   "monster": "goblin_minion",
+   "team": "neutral",
+   "faction": "ff_kids",
+   "facing": [-1, 0],
+   "dialogue": "ff_mog",
+   "name": {"ko": "고블린 아이 모그", "en": "Mog, a Goblin Child"},
+   "look": {
+    "template": "small",
+    "skin": "#7a8a4a",
+    "hair": "#00000000",
+    "extras": ["ears_big"],
+    "body_mul": {"head_r": 1.34},
+    "eye_color": "#d8b030",
+    "tunic": "#c88a3a",
+    "weapon": "",
+    "hunch": 6,
+    "anatomy": {"skull": "goblin", "feet": "bare", "hands": "claw", "stance": {"crouch": 16, "splay": 8, "arms": 8, "neck": 12}, "weight": "light"}
+   },
+   "when": ["!ff_mog_home"]
+  },
+  {
+   "id": "mog_tent",
+   "cell": [16, 44],
+   "monster": "goblin_minion",
+   "team": "neutral",
+   "faction": "ff_kids",
+   "facing": [1, 0],
+   "dialogue": "ff_mog",
+   "name": {"ko": "모그", "en": "Mog"},
+   "look": {
+    "template": "small",
+    "skin": "#7a8a4a",
+    "hair": "#00000000",
+    "extras": ["ears_big"],
+    "body_mul": {"head_r": 1.34},
+    "eye_color": "#d8b030",
+    "tunic": "#c88a3a",
+    "weapon": "",
+    "hunch": 6,
+    "anatomy": {"skull": "goblin", "feet": "bare", "hands": "claw", "stance": {"crouch": 16, "splay": 8, "arms": 8, "neck": 12}, "weight": "light"}
+   },
+   "when": ["ff_mog_home"]
+  },
+  {
+   "id": "mup",
+   "cell": [17, 46],
+   "monster": "goblin_minion",
+   "team": "neutral",
+   "faction": "ff_kids",
+   "facing": [1, 0],
+   "dialogue": "ff_mup",
+   "name": {"ko": "보모 할멈 뭅", "en": "Granny Mup"},
+   "look": {
+    "template": "small",
+    "skin": "#8a9450",
+    "hair": "#00000000",
+    "extras": ["ears_big"],
+    "body_mul": {"head_r": 1.34},
+    "eye_color": "#d8b030",
+    "tunic": "#6a4a5a",
+    "weapon": "",
+    "hunch": 22,
+    "anatomy": {"skull": "goblin", "feet": "bare", "hands": "claw", "stance": {"crouch": 16, "splay": 8, "arms": 8, "neck": 12}, "weight": "light"}
+   },
+   "story_id": "ff_mup",
+   "when": ["!dead_ff_mup"]
+  },
+  {
+   "id": "karak_ford",
+   "cell": [20, 44],
+   "monster": "karak_blackhand",
+   "team": "neutral",
+   "faction": "ff_kids",
+   "facing": [-1, 0],
+   "dialogue": "ff_karak",
+   "name": {"ko": "카락 검은손", "en": "Karak Blackhand"},
+   "story_id": "cw_captain",
+   "when": ["cw_deal|cw_drove", "!dead_cw_captain"]
+  },
+  {"id": "ff_shade_0", "cell": [28, 30], "monster": "rime_shade", "faction": "ff_shades", "facing": [0, 1], "when": ["!ff_thaw"]},
+  {"id": "ff_shade_1", "cell": [18, 31], "monster": "rime_shade", "faction": "ff_shades", "facing": [0, 1], "when": ["!ff_thaw"]},
+  {"id": "ff_shade_2", "cell": [14, 27], "monster": "rime_shade", "faction": "ff_shades", "facing": [0, 1], "when": ["!ff_thaw"]},
+  {"id": "ff_worm", "cell": [140, 13], "monster": "remorhaz", "faction": "ff_worm", "facing": [-1, 0], "story_id": "ff_worm", "death_flags": ["ff_worm_dead"], "when": ["!ff_thaw"]}
+ ],
+ "figures": [
+  {
+   "id": "jost_ice",
+   "cell": [33, 31],
+   "look": {
+    "skin": "#d0a080",
+    "hair": "#7a5030",
+    "tunic": "#6a7a5a",
+    "hair_style": "hair_short",
+    "outfit_parts": ["suspenders", "rolled_sleeves"],
+    "accent": "#3a302a",
+    "weapon": "",
+    "beard": "beard_short",
+    "body_type": "body_m"
+   },
+   "facing": [0, 1],
+   "pose": ["cast_point", 0.3],
+   "ice": true,
+   "when": ["!ff_thaw"]
+  },
+  {"id": "rider_a", "cell": [34, 31], "look": {"skin": "#c09070", "hair": "#4a3a2a", "tunic": "#7a4a3a"}, "facing": [1, 0], "pose": ["idle", 0.0], "ice": true, "when": ["!ff_thaw"]},
+  {
+   "id": "orm_ice",
+   "cell": [127, 10],
+   "look": {
+    "skin": "#a8b8c8",
+    "hair": "#e0e8f0",
+    "tunic": "#3a4a5a",
+    "weapon": "",
+    "body_mul": {"head_r": 0.95, "shoulder": 1.1, "arm_r": 1.2, "leg_r": 1.15},
+    "anatomy": {"skull": "giant", "body": ["loin"], "weight": "heavy"},
+    "extras": ["beard"],
+    "helmet": "#7a8088"
+   },
+   "facing": [0, 1],
+   "pose": ["cast_point", 0.3],
+   "size": 2.0,
+   "ice": true,
+   "when": ["!ff_thaw"]
+  },
+  {
+   "id": "giant_child_ice",
+   "cell": [130, 11],
+   "look": {
+    "skin": "#a8b8c8",
+    "hair": "#e0e8f0",
+    "tunic": "#3a4a5a",
+    "weapon": "",
+    "body_mul": {"head_r": 0.95, "shoulder": 1.1, "arm_r": 1.2, "leg_r": 1.15},
+    "anatomy": {"skull": "giant", "body": ["loin"], "weight": "heavy"}
+   },
+   "facing": [0, 1],
+   "pose": ["cast_point", 0.3],
+   "size": 1.35,
+   "ice": true,
+   "when": ["!ff_thaw"]
+  },
+  {
+   "id": "giant_child",
+   "cell": [39, 17],
+   "look": {
+    "skin": "#a8b8c8",
+    "hair": "#e0e8f0",
+    "tunic": "#3a4a5a",
+    "weapon": "",
+    "body_mul": {"head_r": 0.95, "shoulder": 1.1, "arm_r": 1.2, "leg_r": 1.15},
+    "anatomy": {"skull": "giant", "body": ["loin"], "weight": "heavy"}
+   },
+   "facing": [0, 1],
+   "pose": ["idle", 0.0],
+   "size": 1.35,
+   "amber": false,
+   "when": ["ff_thaw"]
+  },
+  {
+   "id": "gob_kid_0",
+   "cell": [11, 44],
+   "look": {
+    "template": "small",
+    "skin": "#7a8a4a",
+    "hair": "#00000000",
+    "extras": ["ears_big"],
+    "body_mul": {"head_r": 1.34},
+    "eye_color": "#d8b030",
+    "tunic": "#c88a3a",
+    "weapon": "",
+    "hunch": 6,
+    "anatomy": {"skull": "goblin", "feet": "bare", "hands": "claw", "stance": {"crouch": 16, "splay": 8, "arms": 8, "neck": 12}, "weight": "light"}
+   },
+   "facing": [1, 0],
+   "pose": ["idle", 0.0],
+   "size": 0.72,
+   "amber": false
+  },
+  {
+   "id": "gob_kid_1",
+   "cell": [13, 43],
+   "look": {
+    "template": "small",
+    "skin": "#8a9450",
+    "hair": "#00000000",
+    "extras": ["ears_big"],
+    "body_mul": {"head_r": 1.34},
+    "eye_color": "#d8b030",
+    "tunic": "#7a4a6a",
+    "weapon": "",
+    "hunch": 6,
+    "anatomy": {"skull": "goblin", "feet": "bare", "hands": "claw", "stance": {"crouch": 16, "splay": 8, "arms": 8, "neck": 12}, "weight": "light"}
+   },
+   "facing": [1, 0],
+   "pose": ["idle", 0.0],
+   "size": 0.72,
+   "amber": false
+  },
+  {
+   "id": "gob_kid_2",
+   "cell": [12, 47],
+   "look": {
+    "template": "small",
+    "skin": "#6e8248",
+    "hair": "#00000000",
+    "extras": ["ears_big"],
+    "body_mul": {"head_r": 1.34},
+    "eye_color": "#d8b030",
+    "tunic": "#2e6a6a",
+    "weapon": "",
+    "hunch": 6,
+    "anatomy": {"skull": "goblin", "feet": "bare", "hands": "claw", "stance": {"crouch": 16, "splay": 8, "arms": 8, "neck": 12}, "weight": "light"}
+   },
+   "facing": [1, 0],
+   "pose": ["idle", 0.0],
+   "size": 0.72,
+   "amber": false
+  },
+  {
+   "id": "gob_kid_3",
+   "cell": [14, 48],
+   "look": {
+    "template": "small",
+    "skin": "#7a8a4a",
+    "hair": "#00000000",
+    "extras": ["ears_big"],
+    "body_mul": {"head_r": 1.34},
+    "eye_color": "#d8b030",
+    "tunic": "#a84038",
+    "weapon": "",
+    "hunch": 6,
+    "anatomy": {"skull": "goblin", "feet": "bare", "hands": "claw", "stance": {"crouch": 16, "splay": 8, "arms": 8, "neck": 12}, "weight": "light"}
+   },
+   "facing": [1, 0],
+   "pose": ["idle", 0.0],
+   "size": 0.72,
+   "amber": false
+  },
+  {
+   "id": "gob_kid_4",
+   "cell": [19, 48],
+   "look": {
+    "template": "small",
+    "skin": "#8a9450",
+    "hair": "#00000000",
+    "extras": ["ears_big"],
+    "body_mul": {"head_r": 1.34},
+    "eye_color": "#d8b030",
+    "tunic": "#5a7a4a",
+    "weapon": "",
+    "hunch": 6,
+    "anatomy": {"skull": "goblin", "feet": "bare", "hands": "claw", "stance": {"crouch": 16, "splay": 8, "arms": 8, "neck": 12}, "weight": "light"}
+   },
+   "facing": [-1, 0],
+   "pose": ["idle", 0.0],
+   "size": 0.72,
+   "amber": false
+  },
+  {
+   "id": "gob_kid_5",
+   "cell": [10, 46],
+   "look": {
+    "template": "small",
+    "skin": "#6e8248",
+    "hair": "#00000000",
+    "extras": ["ears_big"],
+    "body_mul": {"head_r": 1.34},
+    "eye_color": "#d8b030",
+    "tunic": "#8a5a3a",
+    "weapon": "",
+    "hunch": 6,
+    "anatomy": {"skull": "goblin", "feet": "bare", "hands": "claw", "stance": {"crouch": 16, "splay": 8, "arms": 8, "neck": 12}, "weight": "light"}
+   },
+   "facing": [-1, 0],
+   "pose": ["idle", 0.0],
+   "size": 0.72,
+   "amber": false
+  }
+ ],
+ "waypoints": [{"id": "ford_landing", "cell": [33, 44], "name": {"ko": "엘케의 나루터", "en": "Elke's Landing"}}, {"id": "ford_bank", "cell": [30, 19], "name": {"ko": "북쪽 둑", "en": "The North Bank"}}],
+ "transitions": [
+  {"cell": [30, 58], "to": "amber_fields", "spawn": "frozen_entry", "name": {"ko": "멈춘 들판으로", "en": "To the Amber Fields"}},
+  {"cell": [31, 58], "to": "amber_fields", "spawn": "frozen_entry", "name": {"ko": "멈춘 들판으로", "en": "To the Amber Fields"}},
+  {"cell": [32, 58], "to": "amber_fields", "spawn": "frozen_entry", "name": {"ko": "멈춘 들판으로", "en": "To the Amber Fields"}}
+ ],
+ "objects": [
+  {
+   "id": "brazier_low",
+   "cell": [54, 33],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "brazier.cold",
+   "lever": {
+    "on": false,
+    "verb": {"ko": "화로에 숯을 붓고 불 피우기", "en": "Load the brazier with charcoal and light it"},
+    "art_off": "brazier.cold",
+    "art_on": "brazier.lit",
+    "links": [
+     {
+      "sequence": "ford_ice",
+      "step": 1,
+      "of": 3,
+      "flag": "ff_lit",
+      "note": {"ko": "강 전체가 낮게 운다. 엘케에게 알려야 한다", "en": "The whole river groans, low and long. You'd better tell Elke"},
+      "wrong": [
+       {
+        "flag": "ff_jammed",
+        "do": "on",
+        "note": {"ko": "위쪽 얼음이 먼저 갈라져 밀려 내려온다. 갈 데 없는 얼음이 화로를 덮친다", "en": "The ice upstream breaks first and has nowhere to go. It piles up over the braziers and puts them out"}
+       },
+       {"surface": "ice", "cell": [54, 34], "radius": 2}
+      ]
+     }
+    ],
+    "requires": ["ff_fuel", "ff_hruna_yes|dead_ff_hruna"],
+    "why": {"ko": "숯이 있어야 하고, 얼음을 지키는 거인이 허락해야 한다", "en": "You need charcoal, and the giant guarding the ice has to allow it"}
+   }
+  },
+  {
+   "id": "brazier_mid",
+   "cell": [40, 31],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "brazier.cold",
+   "lever": {
+    "on": false,
+    "verb": {"ko": "화로에 숯을 붓고 불 피우기", "en": "Load the brazier with charcoal and light it"},
+    "art_off": "brazier.cold",
+    "art_on": "brazier.lit",
+    "links": [
+     {
+      "sequence": "ford_ice",
+      "step": 2,
+      "of": 3,
+      "flag": "ff_lit",
+      "note": {"ko": "강 전체가 낮게 운다. 엘케에게 알려야 한다", "en": "The whole river groans, low and long. You'd better tell Elke"},
+      "wrong": [
+       {
+        "flag": "ff_jammed",
+        "do": "on",
+        "note": {"ko": "위쪽 얼음이 먼저 갈라져 밀려 내려온다. 갈 데 없는 얼음이 화로를 덮친다", "en": "The ice upstream breaks first and has nowhere to go. It piles up over the braziers and puts them out"}
+       },
+       {"surface": "ice", "cell": [40, 32], "radius": 2}
+      ]
+     }
+    ],
+    "requires": ["ff_fuel", "ff_hruna_yes|dead_ff_hruna"],
+    "why": {"ko": "숯이 있어야 하고, 얼음을 지키는 거인이 허락해야 한다", "en": "You need charcoal, and the giant guarding the ice has to allow it"}
+   }
+  },
+  {
+   "id": "brazier_up",
+   "cell": [9, 29],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "brazier.cold",
+   "lever": {
+    "on": false,
+    "verb": {"ko": "화로에 숯을 붓고 불 피우기", "en": "Load the brazier with charcoal and light it"},
+    "art_off": "brazier.cold",
+    "art_on": "brazier.lit",
+    "links": [
+     {
+      "sequence": "ford_ice",
+      "step": 3,
+      "of": 3,
+      "flag": "ff_lit",
+      "note": {"ko": "강 전체가 낮게 운다. 엘케에게 알려야 한다", "en": "The whole river groans, low and long. You'd better tell Elke"},
+      "wrong": [
+       {
+        "flag": "ff_jammed",
+        "do": "on",
+        "note": {"ko": "위쪽 얼음이 먼저 갈라져 밀려 내려온다. 갈 데 없는 얼음이 화로를 덮친다", "en": "The ice upstream breaks first and has nowhere to go. It piles up over the braziers and puts them out"}
+       },
+       {"surface": "ice", "cell": [9, 30], "radius": 2}
+      ]
+     }
+    ],
+    "requires": ["ff_fuel", "ff_hruna_yes|dead_ff_hruna"],
+    "why": {"ko": "숯이 있어야 하고, 얼음을 지키는 거인이 허락해야 한다", "en": "You need charcoal, and the giant guarding the ice has to allow it"}
+   }
+  },
+  {"cell": [35, 40], "id": "landing_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"supply_pack": 2, "gold": 12}},
+  {
+   "cell": [6, 5],
+   "id": "hoard_chest",
+   "material": "wood",
+   "hp": 12,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "chest.locked",
+   "art_open": "chest.open",
+   "lock": {"dc": 20, "key": "", "locked": true},
+   "loot": {"gold": 240, "arrow_of_dragon_slaying": 2, "spell_scroll_freezing_sphere": 1}
+  },
+  {"cell": [13, 4], "id": "hoard_bag", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 60, "potion_of_superior_healing": 1}},
+  {"cell": [118, 15], "id": "drowned_pack", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 45, "malice": 1, "potion_of_greater_healing": 1}}
+ ],
+ "examines": [
+  {
+   "id": "ferry_ice",
+   "cell": [33, 33],
+   "ability": "wis",
+   "skill": "insight",
+   "dc": 12,
+   "name": {"ko": "얼음 속의 나룻배", "en": "The Ferry in the Ice"},
+   "success": {
+    "text": {
+     "ko": "뱃사공이 노를 짚은 채 뒤를 돌아보고 있습니다. 남쪽 나루터에 선 누군가에게 손을 흔들던 참입니다. 등불의 불꽃이 [slow]흔들리다 만 모양 그대로[/slow] 서 있습니다. 얼음이 아니라 시간이 언 것입니다.",
+     "en": "The ferryman is leaning on his oar and looking back over his shoulder. He was waving to someone on the south landing. The flame in his lantern [slow]has stopped halfway through a flicker.[/slow] It isn't the water that froze here. It's the hour."
+    }
+   },
+   "fail": {"text": {"ko": "뱃사공 하나가 얼음 속에서 웃고 있습니다. 스물을 갓 넘긴 얼굴입니다.", "en": "A ferryman is smiling inside the ice. He can't be much past twenty."}}
+  },
+  {
+   "id": "ford_notches",
+   "cell": [30, 41],
+   "ability": "int",
+   "skill": "investigation",
+   "dc": 12,
+   "name": {"ko": "나루터 말뚝의 눈금", "en": "Notches on the Mooring Post"},
+   "success": {
+    "text": {
+     "ko": "해마다 얼음이 풀린 날을 새긴 눈금입니다. 줄마다 끌로 판 화살표가 셋, 모두 [b]아래쪽 화로에서 위쪽으로[/b] 갑니다. 그 밑에 작게 적혀 있습니다. 「물이 갈 데부터 만들어라.」 마지막 눈금은 열다섯 해 전 것입니다.",
+     "en": "Notches mark the day the ice broke each year. Beside each one are three chiseled arrows, always running [b]from the downstream brazier up.[/b] Beneath them, in small letters: \"First give the water somewhere to go.\" The last notch is fifteen years old."
+    },
+    "unlock": ["ff_order"]
+   },
+   "fail": {
+    "text": {
+     "ko": "해마다 얼음이 풀린 날을 새긴 눈금입니다. 줄마다 화살표가 셋씩 있는데, 눈이 얼어붙어 방향이 잘 보이지 않습니다. 마지막 눈금은 열다섯 해 전 것입니다.",
+     "en": "Notches mark the day the ice broke each year. There are three arrows beside each one, but the frost has filled them in, and you can't tell which way they point. The last notch is fifteen years old."
+    }
+   }
+  },
+  {
+   "id": "hand_in_ice",
+   "cell": [38, 22],
+   "ability": "wis",
+   "skill": "perception",
+   "dc": 13,
+   "name": {"ko": "얼음에 파인 손자국", "en": "A Handprint Worn into the Ice"},
+   "success": {
+    "text": {
+     "ko": "얼음에 문짝만 한 손자국이 깊이 파여 있습니다. 같은 자리를 [slow]아주 오래[/slow] 짚고 있었던 자국입니다. 바로 아래 얼음 속에 작은 손 하나가 마주 대고 있습니다. 작다고 해도 당신의 머리만 합니다.",
+     "en": "A handprint as big as a door is sunk deep into the ice. Someone has been leaning on this same spot for [slow]a very long time.[/slow] Right beneath it, inside the ice, a smaller hand is pressed up against the other side. It's still as big as your head."
+    }
+   },
+   "fail": {"text": {"ko": "얼음에 문짝만 한 손자국이 파여 있습니다. 눈이 쌓일 틈이 없었는지 거기만 맑습니다.", "en": "A handprint as big as a door is worn into the ice. It must never have had time to snow over. The ice is clear only there."}}
+  },
+  {
+   "id": "claw_tally",
+   "cell": [16, 8],
+   "ability": "int",
+   "skill": "history",
+   "dc": 13,
+   "name": {"ko": "발톱으로 그은 줄", "en": "Lines Scored by a Claw"},
+   "success": {
+    "text": {
+     "ko": "바위에 발톱으로 그은 줄이 열다섯. 줄의 높이가 모두 같습니다. 해마다 여기 서서 [slow]키를 잰 것입니다.[/slow] 한 번도 자라지 않았습니다.",
+     "en": "Fifteen lines are scored into the rock, all at the same height. Someone stood here once a year [slow]to see how tall they'd grown.[/slow] They hadn't."
+    },
+    "unlock": ["ff_tally"]
+   },
+   "fail": {"text": {"ko": "바위에 발톱으로 그은 줄이 열다섯. 모두 같은 높이입니다.", "en": "Fifteen lines are scored into the rock, all at the same height."}}
+  },
+  {
+   "id": "small_boots",
+   "cell": [20, 18],
+   "ability": "wis",
+   "skill": "survival",
+   "dc": 12,
+   "name": {"ko": "눈 위의 작은 발자국", "en": "Small Footprints in the Snow"},
+   "success": {
+    "text": {
+     "ko": "맨발 자국 하나가 용 바위 쪽으로 올라갔습니다. 발가락이 넷입니다. 끌려간 자국은 없습니다. 중간중간 [slow]깡충 뛴 자리[/slow]까지 있습니다.",
+     "en": "One set of bare footprints goes up toward the dragon's rock. There are four toes on each foot. Nobody was dragged. Here and there, whoever it was [slow]was skipping.[/slow]"
+    },
+    "unlock": ["ff_mog_trail"]
+   },
+   "fail": {"text": {"ko": "맨발 자국 하나가 용 바위 쪽으로 올라갔습니다. 아이 발입니다.", "en": "One set of bare footprints goes up toward the dragon's rock. They're a child's."}}
+  },
+  {
+   "id": "worm_glow",
+   "cell": [133, 12],
+   "ability": "int",
+   "skill": "nature",
+   "dc": 13,
+   "name": {"ko": "녹아내리는 벽", "en": "The Melting Wall"},
+   "success": {
+    "text": {
+     "ko": "벽이 땀을 흘립니다. 안쪽에서 무언가 뜨거운 것이 자고 있습니다. 이 속도면 거인들이 갇힌 얼음은 [b]밑에서부터[/b] 무너집니다. 깨어나는 게 아니라, 깔립니다.",
+     "en": "The wall is sweating. Something hot is asleep on the other side. At this rate the ice that holds the giants will give way [b]from below.[/b] They won't wake up. They'll be crushed."
+    },
+    "unlock": ["ff_worm_seen"]
+   },
+   "fail": {"text": {"ko": "벽이 땀을 흘립니다. 여름날의 돌담처럼 따뜻합니다.", "en": "The wall is sweating. It's as warm as a garden wall in summer."}}
+  }
+ ],
+ "light_sources": [
+  {"id": "ff_fire", "cell": [15, 46], "bright": 3, "dim": 5},
+  {"id": "ff_lantern", "cell": [33, 31], "bright": 2, "dim": 4},
+  {"id": "ff_elke_door", "cell": [39, 48], "bright": 2, "dim": 4},
+  {"id": "ff_worm_heat", "cell": [141, 14], "bright": 4, "dim": 7},
+  {"id": "ff_ice_a", "cell": [127, 11], "bright": 3, "dim": 6},
+  {"id": "ff_ice_b", "cell": [115, 13], "bright": 2, "dim": 5}
+ ],
+ "flags": [
+  {"cell": [39, 47], "flags": ["impassable"]},
+  {"cell": [5, 11], "flags": ["impassable"]},
+  {"cell": [5, 33], "flags": ["impassable"]},
+  {"cell": [6, 11], "flags": ["impassable"]},
+  {"cell": [7, 9], "flags": ["impassable"]},
+  {"cell": [9, 42], "flags": ["impassable"]},
+  {"cell": [9, 49], "flags": ["impassable"]},
+  {"cell": [10, 4], "flags": ["impassable"]},
+  {"cell": [10, 42], "flags": ["impassable"]},
+  {"cell": [10, 49], "flags": ["impassable"]},
+  {"cell": [12, 11], "flags": ["impassable"]},
+  {"cell": [12, 41], "flags": ["impassable"]},
+  {"cell": [13, 41], "flags": ["impassable"]},
+  {"cell": [15, 5], "flags": ["impassable"]},
+  {"cell": [15, 46], "flags": ["impassable"]},
+  {"cell": [18, 26], "flags": ["impassable"]},
+  {"cell": [21, 42], "flags": ["impassable"]},
+  {"cell": [28, 42], "flags": ["impassable"]},
+  {"cell": [29, 42], "flags": ["impassable"]},
+  {"cell": [29, 52], "flags": ["impassable"]},
+  {"cell": [30, 40], "flags": ["impassable"]},
+  {"cell": [32, 30], "flags": ["impassable"]},
+  {"cell": [33, 14], "flags": ["impassable"]},
+  {"cell": [33, 30], "flags": ["impassable"]},
+  {"cell": [34, 30], "flags": ["impassable"]},
+  {"cell": [35, 31], "flags": ["impassable"]},
+  {"cell": [43, 13], "flags": ["impassable"]},
+  {"cell": [45, 45], "flags": ["impassable"]},
+  {"cell": [46, 14], "flags": ["impassable"]},
+  {"cell": [48, 20], "flags": ["impassable"]},
+  {"cell": [50, 27], "flags": ["impassable"]},
+  {"cell": [56, 16], "flags": ["impassable"]},
+  {"cell": [60, 34], "flags": ["impassable"]},
+  {"cell": [119, 10], "flags": ["impassable"]},
+  {"cell": [122, 14], "flags": ["impassable"]},
+  {"cell": [125, 10], "flags": ["impassable"]},
+  {"cell": [129, 9], "flags": ["impassable"]},
+  {"cell": [131, 10], "flags": ["impassable"]},
+  {"cell": [134, 10], "flags": ["impassable"]},
+  {"cell": [138, 18], "flags": ["impassable"]},
+  {"cell": [143, 10], "flags": ["impassable"]}
+ ],
+ "discoveries": [
+  {"zone": "under_ice", "size": "medium", "name": {"ko": "얼음 밑 굴", "en": "Under the Ice"}},
+  {"zone": "landing", "size": "medium", "name": {"ko": "엘케의 나루터", "en": "Elke's Landing"}},
+  {"zone": "goblin_tents", "size": "small", "name": {"ko": "마흔한 켤레의 천막", "en": "The Tents of Forty-One"}},
+  {"zone": "ice_field", "size": "medium", "name": {"ko": "멈춘 강", "en": "The Stopped River"}},
+  {"zone": "giant_bank", "size": "small", "name": {"ko": "거인이 앉은 둑", "en": "Where the Giant Sits"}},
+  {"zone": "dragon_rock", "size": "medium", "name": {"ko": "흰 이빨 바위", "en": "Whitefang Rock"}}
+ ],
+ "zone_rewards": [{"zone": "ice_field", "step": "combat_close_main"}, {"zone": "giant_bank", "step": "combat_close_booster"}, {"zone": "dragon_rock", "step": "combat_close_main"}],
+ "links": [
+  {
+   "a": [52, 14],
+   "b": [114, 13],
+   "kind": "cave",
+   "name": {"ko": "얼음 틈으로 들어가기", "en": "Go in through the cleft in the ice"},
+   "name_b": {"ko": "밖으로", "en": "Out to the bank"},
+   "art_a": "wall_hole.b",
+   "art_b": "stairs_ice.ice"
+  }
+ ],
+ "floods": [
+  {
+   "id": "river",
+   "dry": ["!ff_thaw"],
+   "points": [[0, 24], [14, 25], [28, 27], [44, 26], [55, 28], [66, 28], [66, 39], [55, 39], [44, 37], [30, 38], [14, 36], [0, 35]],
+   "surface": "deep_water",
+   "max_height": 2,
+   "keep": [
+    [21, 22],
+    [21, 23],
+    [21, 24],
+    [21, 25],
+    [21, 26],
+    [21, 27],
+    [21, 28],
+    [21, 29],
+    [21, 30],
+    [21, 31],
+    [21, 32],
+    [21, 33],
+    [21, 34],
+    [21, 35],
+    [21, 36],
+    [21, 37],
+    [21, 38],
+    [21, 39],
+    [22, 22],
+    [22, 23],
+    [22, 24],
+    [22, 25],
+    [22, 26],
+    [22, 27],
+    [22, 28],
+    [22, 29],
+    [22, 30],
+    [22, 31],
+    [22, 32],
+    [22, 33],
+    [22, 34],
+    [22, 35],
+    [22, 36],
+    [22, 37],
+    [22, 38],
+    [22, 39],
+    [23, 22],
+    [23, 23],
+    [23, 24],
+    [23, 25],
+    [23, 26],
+    [23, 27],
+    [23, 28],
+    [23, 29],
+    [23, 30],
+    [23, 31],
+    [23, 32],
+    [23, 33],
+    [23, 34],
+    [23, 35],
+    [23, 36],
+    [23, 37],
+    [23, 38],
+    [23, 39]
+   ]
+  }
+ ],
+ "art": {
+  "look": "ink",
+  "terrain": "ruin",
+  "ruin_walls": "rock",
+  "ruin_walls_built": ["stone", "wood"],
+  "wall": "stone",
+  "wall_top": "a",
+  "cliff": "cave",
+  "cliff_rock": "cave",
+  "climb_art": "ladder",
+  "buildings": [
+   {
+    "note_ko": "엘케의 집",
+    "rect": [36, 42, 43, 47],
+    "style": "timber",
+    "house": "closed_1",
+    "storey": 0,
+    "base": 3,
+    "outer": [[3, 2.4]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ns", "key": "shingle", "rise": 0.7}
+   }
+  ],
+  "water": {"col": "#5f8069", "deep": "#2a4540", "k": 0.8, "lift": 0.7},
+  "ruin_prop_gain": 0.85,
+  "wall_cover": "snow",
+  "surround": {
+   "biome": "forest",
+   "floor": "ground_snow",
+   "patch": "ground_snow",
+   "wall": [["tree_pine", 6, ["snowy"]], ["rock_ice", 1, ["snowcap"]]],
+   "low": [["bush", 2, ["snowy"]], ["weeds", 2, ["dead_bush"]]],
+   "far": [["tree_pine", 1, ["snowy"]]]
+  },
+  "air": {"motes": [["dust", 3]], "density": 1.0, "haze": 0.2, "mist_col": [0.62, 0.68, 0.78], "mist": [1.2, 1.7, 0.3, 0.02]},
+  "moods": [
+   {"zone": "under_ice", "exposure": 0.92, "tint": [0.86, 0.98, 1.12], "shadow": [0.42, 0.54, 0.74]},
+   {"zone": "worm_den", "exposure": 0.96, "tint": [1.14, 0.94, 0.86], "shadow": [0.6, 0.5, 0.58]},
+   {"when": ["!ff_thaw"], "exposure": 0.9, "tint": [0.92, 0.97, 1.08], "shadow": [0.56, 0.62, 0.82]},
+   {"when": ["ff_thaw"], "exposure": 0.94, "tint": [1.1, 0.97, 0.88], "shadow": [0.7, 0.62, 0.72]}
+  ],
+  "caves": [[110, 2, 38, 29]],
+  "props": [
+   {"id": "boat", "v": "mast", "at": [33, 30]},
+   {"id": "rock_ice", "v": "block", "at": [32, 30]},
+   {"id": "rock_ice", "v": "shards_b", "at": [35, 31]},
+   {"id": "boat", "v": "beached", "at": [28, 42]},
+   {"id": "wood_post", "v": "plain", "at": [30, 40]},
+   {"id": "signpost", "v": "leaning", "at": [29, 52]},
+   {"id": "stump", "v": "axe", "at": [45, 45]},
+   {"id": "tent", "v": "hide", "at": [9, 42]},
+   {"id": "tent", "v": "collapsed", "at": [12, 41]},
+   {"id": "boat", "v": "wreck", "at": [9, 49]},
+   {"id": "firepit", "v": "embers", "at": [15, 46]},
+   {"id": "palisade", "v": "broken", "at": [21, 42]},
+   {"id": "giant_bone", "v": "rib_arch", "at": [43, 13]},
+   {"id": "log", "v": "a", "at": [33, 14]},
+   {"id": "rock_ice", "v": "pillar", "at": [46, 14]},
+   {"id": "rock_ice", "v": "pillar_broken", "at": [56, 16]},
+   {"id": "rock_ice", "v": "block_cracked", "at": [50, 27]},
+   {"id": "rock_ice", "v": "block", "at": [18, 26]},
+   {"id": "rock_ice", "v": "pillar_frozen", "at": [60, 34]},
+   {"id": "rock_ice", "v": "block", "at": [5, 33]},
+   {"id": "rock_ice", "v": "snowcap", "at": [48, 20]},
+   {"id": "statue", "v": "headless", "at": [10, 4]},
+   {"id": "pillar", "v": "broken", "at": [7, 9]},
+   {"id": "great_bell", "v": "leaning", "at": [15, 5]},
+   {"id": "cart", "v": "broken", "at": [5, 11]},
+   {"id": "planted_sword", "v": "cluster", "at": [12, 11]},
+   {"id": "rock_ice", "v": "block", "at": [125, 10]},
+   {"id": "rock_ice", "v": "block_cracked", "at": [129, 9]},
+   {"id": "rock_ice", "v": "shards_a", "at": [131, 10]},
+   {"id": "rock_ice", "v": "pillar", "at": [119, 10]},
+   {"id": "rock_ice", "v": "pillar_broken", "at": [134, 10]},
+   {"id": "rock_ice", "v": "shards_b", "at": [122, 14]},
+   {"id": "bones", "v": "ribcage", "at": [143, 10]},
+   {"id": "bones", "v": "pile", "at": [138, 18]},
+   {"id": "footprints", "v": "dust", "at": [26, 46]},
+   {"id": "dishes", "v": "bowls", "at": [16, 47]},
+   {"id": "blanket", "v": "crumpled", "at": [11, 45]},
+   {"id": "blanket", "v": "folded", "at": [12, 45]},
+   {"id": "straw_pile", "v": "a", "at": [10, 45]},
+   {"id": "bones", "v": "scatter_a", "at": [8, 12]},
+   {"id": "coin_piles", "v": "silver", "at": [7, 5]},
+   {"id": "coin_piles", "v": "heap", "at": [8, 4]},
+   {"id": "puddle", "v": "large", "at": [137, 12]},
+   {"id": "puddle", "v": "medium", "at": [140, 17]},
+   {"id": "icicles", "v": "a", "at": [124, 8]},
+   {"id": "icicles", "v": "b", "at": [116, 10]},
+   {"id": "scorch", "v": "a", "at": [142, 14]},
+   {"id": "drag_marks", "v": "curved", "at": [137, 15]}
+  ]
+ },
+ "world_rect": [0, 0, 66, 60],
+ "floors": [{"id": "under_ice", "rect": [110, 2, 38, 29], "kind": "cave", "name": {"ko": "얼음 밑 굴", "en": "Under the Ice"}, "dark": true}],
+ "layers": [
+  {"type": "fill", "material": "earth", "floor": "ground_snow", "height": 3},
+  {
+   "type": "region",
+   "note_ko": "북쪽 둑",
+   "points": [[0, 0], [66, 0], [66, 22], [50, 22], [40, 21], [26, 22], [14, 20], [0, 19]],
+   "height": 4,
+   "wobble": 0.9,
+   "material": "earth",
+   "floor": "ground_snow",
+   "edge": "slope",
+   "run": 2
+  },
+  {"type": "region", "note_ko": "용 바위 아랫단", "points": [[3, 2], [21, 2], [23, 9], [20, 16], [12, 18], [3, 17]], "height": 6, "wobble": 0.7, "material": "earth", "floor": "ground_snow", "edge": "cliff"},
+  {"type": "region", "note_ko": "용 바위 꼭대기", "points": [[4, 3], [17, 3], [18, 9], [14, 13], [4, 13]], "height": 8, "wobble": 0.6, "material": "earth", "floor": "ground_snow", "edge": "cliff"},
+  {"type": "region", "note_ko": "얼음 굴 벼랑", "points": [[46, 1], [64, 1], [64, 12], [57, 14], [46, 12]], "height": 8, "wobble": 0.8, "material": "stone", "floor": "ground_snow", "edge": "cliff"},
+  {
+   "type": "region",
+   "note_ko": "얼어붙은 강",
+   "points": [[0, 24], [14, 25], [28, 27], [44, 26], [55, 28], [66, 28], [66, 39], [55, 39], [44, 37], [30, 38], [14, 36], [0, 35]],
+   "height": 2,
+   "wobble": 0.7,
+   "material": "stone",
+   "floor": "ground_ice",
+   "edge": "slope",
+   "run": 1
+  },
+  {"type": "region", "note_ko": "엘케의 집 터", "points": [[36, 42], [44, 42], [44, 48], [36, 48]], "height": 3, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "엘케의 집", "points": [[40, 47], [43, 47], [43, 42], [36, 42], [36, 47], [38, 47]], "material": "stone"},
+  {"type": "flags", "note_ko": "엘케의 집 안(닫힘)", "points": [[37, 43], [43, 43], [43, 47], [37, 47]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "용 바위 오름길 아래 5", "points": [[20, 13], [22, 13], [22, 17], [20, 17]], "height": 5, "wobble": 0, "material": "earth", "floor": "ground_snow", "edge": "none"},
+  {"type": "region", "note_ko": "용 바위 오름길 위 7", "points": [[10, 13], [15, 13], [15, 14], [10, 14]], "height": 7, "wobble": 0, "material": "earth", "floor": "ground_snow", "edge": "none"},
+  {"type": "wall", "note_ko": "맵 테두리", "points": [[0, 0], [65, 0], [65, 22], [65, 23]], "material": "earth"},
+  {"type": "wall", "note_ko": "맵 테두리 남", "points": [[65, 42], [65, 59], [0, 59], [0, 42]], "material": "earth"},
+  {"type": "wall", "note_ko": "맵 테두리 서북", "points": [[0, 19], [0, 0]], "material": "earth"},
+  {
+   "type": "scatter",
+   "note_ko": "북쪽 눈숲",
+   "points": [[24, 2], [44, 2], [44, 9], [26, 9]],
+   "props": [["tree_pine", 5, "snowy"], ["tree_pine", 1, "dead"], ["tree_broadleaf", 1, "bare"]],
+   "density": 0.24,
+   "min_gap": 3,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "남쪽 눈숲 서",
+   "points": [[3, 51], [27, 51], [27, 58], [3, 58]],
+   "props": [["tree_pine", 5, "snowy"], ["tree_pine", 1, "dead"], ["tree_broadleaf", 1, "bare"]],
+   "density": 0.26,
+   "min_gap": 3,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "남쪽 눈숲 동",
+   "points": [[36, 49], [63, 47], [63, 58], [36, 58]],
+   "props": [["tree_pine", 5, "snowy"], ["tree_pine", 1, "dead"], ["tree_broadleaf", 1, "bare"]],
+   "density": 0.24,
+   "min_gap": 3,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "동쪽 둑 숲",
+   "points": [[52, 15], [63, 15], [63, 23], [52, 23]],
+   "props": [["tree_pine", 5, "snowy"], ["tree_pine", 1, "dead"], ["tree_broadleaf", 1, "bare"]],
+   "density": 0.18,
+   "min_gap": 3,
+   "block": true
+  },
+  {"type": "path", "note_ko": "눈길: 남쪽 → 나루터", "points": [[31, 58], [31, 51], [32, 45], [32, 39]], "width": 2.4, "material": "earth", "floor": "floor_dirt"},
+  {"type": "path", "note_ko": "나루터 → 아이들 천막", "points": [[31, 46], [24, 46], [17, 46]], "width": 2.0, "material": "earth", "floor": "floor_dirt"},
+  {"type": "path", "note_ko": "둑길: 여울목 → 거인", "points": [[22, 24], [25, 20], [33, 17], [38, 16]], "width": 2.2, "material": "earth", "floor": "ground_snow", "grade": false},
+  {"type": "path", "note_ko": "둑길 → 용 바위", "points": [[27, 18], [25, 15.5], [23, 15]], "width": 2.0, "material": "earth", "floor": "ground_snow", "grade": false},
+  {"type": "path", "note_ko": "둑길 → 얼음 굴", "points": [[40, 16], [47, 17], [51, 16], [52, 14]], "width": 2.2, "material": "earth", "floor": "ground_snow", "grade": false},
+  {"type": "region", "note_ko": "여울목 바위", "points": [[21, 23], [24, 23], [24, 39], [21, 39]], "height": 2, "wobble": 0, "material": "stone", "floor": "ground_snow", "edge": "none"},
+  {
+   "type": "region",
+   "note_ko": "화로 바위 아래",
+   "points": [[53.1, 32.5], [55.7, 32.1], [56.5, 34.3], [54.9, 35.5], [53.3, 35.1]],
+   "height": 3,
+   "wobble": 0.3,
+   "material": "stone",
+   "floor": "ground_snow",
+   "edge": "none"
+  },
+  {
+   "type": "region",
+   "note_ko": "화로 바위 가운데",
+   "points": [[39.1, 30.5], [41.7, 30.1], [42.5, 32.3], [40.9, 33.5], [39.3, 33.1]],
+   "height": 3,
+   "wobble": 0.3,
+   "material": "stone",
+   "floor": "ground_snow",
+   "edge": "none"
+  },
+  {
+   "type": "region",
+   "note_ko": "화로 바위 위",
+   "points": [[8.1, 28.5], [10.7, 28.1], [11.5, 30.3], [9.9, 31.5], [8.3, 31.1]],
+   "height": 3,
+   "wobble": 0.3,
+   "material": "stone",
+   "floor": "ground_snow",
+   "edge": "none"
+  },
+  {
+   "type": "region",
+   "note_ko": "미끄러운 얼음 0",
+   "points": [[26, 28], [33, 28.5], [34, 33], [27, 33]],
+   "height": 2,
+   "wobble": 0.6,
+   "material": "stone",
+   "floor": "ground_ice",
+   "edge": "none",
+   "surface": "ice"
+  },
+  {
+   "type": "region",
+   "note_ko": "미끄러운 얼음 1",
+   "points": [[44, 28], [50, 29], [50, 34], [45, 33]],
+   "height": 2,
+   "wobble": 0.6,
+   "material": "stone",
+   "floor": "ground_ice",
+   "edge": "none",
+   "surface": "ice"
+  },
+  {
+   "type": "region",
+   "note_ko": "미끄러운 얼음 2",
+   "points": [[12, 28], [18, 29], [18, 34], [13, 33]],
+   "height": 2,
+   "wobble": 0.6,
+   "material": "stone",
+   "floor": "ground_ice",
+   "edge": "none",
+   "surface": "ice"
+  },
+  {
+   "type": "region",
+   "note_ko": "미끄러운 얼음 3",
+   "points": [[57, 30], [63, 30], [63, 36], [57, 36]],
+   "height": 2,
+   "wobble": 0.6,
+   "material": "stone",
+   "floor": "ground_ice",
+   "edge": "none",
+   "surface": "ice"
+  },
+  {"type": "flags", "note_ko": "북쪽 숲", "points": [[0, 0], [66, 0], [66, 2], [0, 2]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "용 바위 서벽", "points": [[0, 2], [3, 2], [3, 19], [0, 19]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "동쪽 숲", "points": [[64, 2], [66, 2], [66, 24], [64, 24]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "강 서쪽 끝", "points": [[0, 19], [2, 19], [2, 43], [0, 43]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "강 동쪽 끝", "points": [[64, 24], [66, 24], [66, 43], [64, 43]], "flags": ["impassable"]},
+  {
+   "type": "scatter",
+   "note_ko": "눈더미",
+   "props": [["bush", 4, "snowy"], ["rock_ice", 2, "snowcap"], ["weeds", 3, "dead_bush"], ["stump", 1, "a"]],
+   "density": 0.02,
+   "min_gap": 1,
+   "block": false,
+   "avoid_floors": ["ground_ice", "floor_dirt", "floor_flag"]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "얼음 조각",
+   "props": [["rock_ice", 3, "shards_a"], ["rock_ice", 3, "shards_b"], ["ground_crack", 2, "b"]],
+   "density": 0.03,
+   "min_gap": 1,
+   "block": false,
+   "avoid_floors": ["ground_rock"],
+   "points": [[0, 24], [14, 25], [28, 27], [44, 26], [55, 28], [66, 28], [66, 39], [55, 39], [44, 37], [30, 38], [14, 36], [0, 35]]
+  },
+  {"type": "flags", "note_ko": "[under_ice] 층 구역 띠(본 지역 밖)", "points": [[66, 0], [150, 0], [150, 60], [66, 60]], "flags": ["wall"]},
+  {"type": "flags", "note_ko": "[under_ice] 굴 자리", "points": [[110, 2], [148, 2], [148, 31], [110, 31]], "flags": ["wall"], "remove": true},
+  {"type": "region", "note_ko": "[under_ice] 굴 바위 덩이", "points": [[110, 2], [148, 2], [148, 31], [110, 31]], "height": 6, "wobble": 0, "edge": "none", "material": "stone", "floor": "ground_rock"},
+  {"type": "flags", "note_ko": "[under_ice] 굴 바위", "points": [[110, 2], [148, 2], [148, 31], [110, 31]], "flags": ["impassable", "blocks_sight"]},
+  {
+   "type": "region",
+   "note_ko": "[under_ice] 굴 방",
+   "points": [[112, 11], [116, 8], [121, 9], [122, 15], [117, 17], [113, 16]],
+   "height": 2,
+   "wobble": 0,
+   "edge": "none",
+   "material": "stone",
+   "floor": "ground_ice"
+  },
+  {"type": "flags", "note_ko": "[under_ice] 굴 방", "points": [[112, 11], [116, 8], [121, 9], [122, 15], [117, 17], [113, 16]], "flags": ["impassable", "blocks_sight"], "remove": true},
+  {
+   "type": "region",
+   "note_ko": "[under_ice] 굴 방",
+   "points": [[120, 10], [126, 6], [133, 6], [135, 12], [131, 16], [124, 16], [120, 14]],
+   "height": 2,
+   "wobble": 0,
+   "edge": "none",
+   "material": "stone",
+   "floor": "ground_ice"
+  },
+  {"type": "flags", "note_ko": "[under_ice] 굴 방", "points": [[120, 10], [126, 6], [133, 6], [135, 12], [131, 16], [124, 16], [120, 14]], "flags": ["impassable", "blocks_sight"], "remove": true},
+  {
+   "type": "region",
+   "note_ko": "[under_ice] 굴 방",
+   "points": [[133, 9], [138, 7], [145, 8], [146, 16], [141, 21], [135, 19], [132, 13]],
+   "height": 2,
+   "wobble": 0,
+   "edge": "none",
+   "material": "stone",
+   "floor": "ground_ice"
+  },
+  {"type": "flags", "note_ko": "[under_ice] 굴 방", "points": [[133, 9], [138, 7], [145, 8], [146, 16], [141, 21], [135, 19], [132, 13]], "flags": ["impassable", "blocks_sight"], "remove": true},
+  {"type": "light", "note_ko": "[under_ice] 굴 어둠", "points": [[110, 2], [148, 2], [148, 31], [110, 31]], "light": "dark"}
+ ],
+ "source": "original"
+}
