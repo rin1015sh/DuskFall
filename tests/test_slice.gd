@@ -1,5 +1,5 @@
 extends "res://tests/test_case.gd"
-## 7단계 수직 슬라이스: 경험치·레벨 업·동료 영입, 구역 보상, 발견 시 대화, 평화 해결, 구역 맵(fallen_watch) 점검.
+## 7단계 수직 슬라이스: 경험치·레벨 업·동료 영입, 구역 보상, 발견 시 대화, 평화 해결, 남쪽 길 점검.
 
 const Progression := preload("res://scripts/rules/progression.gd")
 const Builder := preload("res://scripts/rules/character_builder.gd")
@@ -112,40 +112,26 @@ func test_zone_reward_includes_defeated_monster_xp() -> void:
 	assert_eq(w["xp"], 10 + 5, "고블린 전사 1레벨 전투원 10(BG3) + 구역 보상 5")
 
 
-func test_fallen_watch_map_is_sound() -> void:
-	var b := WorldBuilder.build("fallen_watch")
+func test_south_road_is_sound() -> void:
+	var b := WorldBuilder.build("ashbrook_vale")
 	for n: Node in b["nodes"]:
 		own(n)
 	var w: Dictionary = b["world"]
 	var g: Node = w["grid"]
-	assert_eq(b["party"].size(), 2, "시작 파티 2명 + 영입 동료 2명")
-	var comps: Array = b["foes"].filter(func(c: Node) -> bool: return c.team == "neutral")
-	assert_eq(comps.size(), 3, "영입 동료 2(토르방·이세른) + 쓰러진 상인 하몬")
-	# 적대 생물은 모두 전투 구역 안
+	var by := {}
 	for c: Node in b["foes"]:
-		if c.team == "enemy":
-			var inz := false
-			for cell in g.occupied_cells(c):
-				inz = inz or not g.zones(cell).is_empty()
-			assert_true(inz, "%s가 전투 구역 밖" % c.name)
-	# 구역마다 시작 지점에서 도달 가능(파티가 걸어서)
+		by[str(c.name)] = c
+	assert_eq(by["torvan"].team, "neutral")
+	assert_eq(by["hamon"].team, "neutral")
 	var f: Node = b["party"][0]
-	for target: Vector2i in [Vector2i(14, 7), Vector2i(10, 20), Vector2i(33, 20), Vector2i(27, 10)]:
-		var p: Dictionary = g.find_path(f, target, -1, g.creatures())
-		assert_false(p.is_empty(), "%s에 갈 수 없다" % target)
-	# 동굴 바위 턱은 어둠, 바깥은 낮
-	assert_eq(g.light_at(Vector2i(26, 2)), 0, "바위 턱 어둠")
-	assert_eq(g.light_at(Vector2i(10, 22)), 2, "공터 낮")
-	assert_eq(g.light_at(Vector2i(18, 8)), 1, "웅덩이 어스름(빛나는 균열)")
-	assert_eq(g.height(Vector2i(41, 5)), 3, "높은 바위")
-	assert_true(g.has_flag(Vector2i(20, 5), "no_camp"), "전투 구역은 캠프 불가")
-	# 오우거 A는 높은 바위 위 2×2 전체
-	var ogre: Node = b["foes"].filter(func(c: Node) -> bool: return c.name == "cliff_ogre_a")[0]
-	for cell in g.occupied_cells(ogre):
-		assert_eq(g.height(cell), 3)
-	assert_eq(w["zone_rewards"]["cave"], "combat_close_major")
-	assert_eq(w["area_level"], 1)
-	assert_eq(w["discoveries"].size(), 3, "두 곳 + 쓰러진 탑 속(2026-12-24)")
+	# 그루샥 무리는 구역 안에, 물건·무덤·표석·석 줄은 시작 자리에서 걸어서 닿는다
+	for id: String in ["grushak", "road_gob_a", "road_gob_b", "road_gob_c"]:
+		assert_true("south_road" in g.zones(g.cell_of(by[id])), id)
+	for at: Vector2i in [Vector2i(84, 125), Vector2i(76, 91), Vector2i(63, 109), Vector2i(56, 101), Vector2i(73, 86), Vector2i(85, 104), Vector2i(147, 74)]:
+		var near := false
+		for d: Vector2i in [Vector2i(0, 1), Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, -1)]:
+			near = near or not g.find_path(f, at + d, -1, []).is_empty()
+		assert_true(near, "%s 곁에 갈 수 없다" % at)
 	load("res://scripts/rules/spellcasting.gd").instances.clear()
 
 

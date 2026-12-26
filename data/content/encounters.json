@@ -2,9 +2,6 @@
   "schema": "encounter_v1",
   "note_ko": "조우 보탬(2026-12-24) — 맵 전투 구역마다 증원과 전리품. 기본 적 배치는 맵 spawns. 재는 법: tools/sim_curve.sh. 규칙은 scripts/rules/encounters.gd 머리말, 목표 곡선은 docs/DIFFICULTY.md.",
   "encounters": [
-    {"id": "fw_cliff", "map": "fallen_watch", "zone": "cliff", "source": "original",
-      "spoils": [{"item": "raider_key", "on": "cliff_ogre_a"}]
-    },
     {"id": "av_farm", "map": "ashbrook_vale", "zone": "farm", "source": "original",
       "waves": [
         {"foes": [{"cell": [39, 112], "monster": "wolf"}], "min": "normal", "round": 3, "sign": {"en": "Past the wall a wolf howls, long and low. There are more of them", "ko": "담 너머에서 늑대가 길게 웁니다. 무리가 더 있는 모양입니다"}, "text": {"en": "Another wolf cuts across the field", "ko": "늑대 한 마리가 더 밭을 가로질러 옵니다"}},

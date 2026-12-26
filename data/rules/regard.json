@@ -4,6 +4,7 @@
  "companions": [
   {
    "id": "torvan",
+   "met": "torvan_met",
    "likes": {
     "mercy": 1,
     "honesty": 1,
@@ -15,6 +16,7 @@
   },
   {
    "id": "tis",
+   "met": "tis_met",
    "likes": {
     "deceit": 1,
     "freedom": 1,
@@ -26,6 +28,7 @@
   },
   {
    "id": "isern",
+   "met": "isern_met",
    "likes": {
     "honesty": 1,
     "order": 1,

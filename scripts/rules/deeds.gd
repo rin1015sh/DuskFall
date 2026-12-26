@@ -10,6 +10,8 @@ extends RefCounted
 const MARKS := {"mercy": {"ko": "자비", "en": "mercy"}, "cruelty": {"ko": "잔혹", "en": "cruelty"},
 	"honesty": {"ko": "정직", "en": "honesty"}, "deceit": {"ko": "기만", "en": "deceit"}, "greed": {"ko": "욕심", "en": "greed"},
 	"sacrifice": {"ko": "희생", "en": "sacrifice"}, "freedom": {"ko": "자유", "en": "freedom"}, "order": {"ko": "질서", "en": "order"}}
+const NEAR := 12  # 칸 — 이 안에서 한 일은 본다
+const WARM := 2  # 마음이 기울기 시작(대화 조건 warm:)
 const STEADY := 3  # 이만큼 쌓이면 그 사람을 두고 "그런 사람"이라고 말한다
 const STEPS := {-2: {"ko": "원수", "en": "Enemy"}, -1: {"ko": "꺼림", "en": "Shunned"}, 0: {"ko": "모름", "en": "Unknown"},
 	1: {"ko": "이웃", "en": "Neighbor"}, 2: {"ko": "은인", "en": "Benefactor"}}
@@ -22,27 +24,56 @@ static func sync(world: Dictionary) -> void:
 	var fresh: Array = RulesDB.entries_ro("deed").filter(func(d: Dictionary) -> bool: return flags.has(str(d["flag"])) and not seen.has(d["id"]))
 	for d: Dictionary in fresh:
 		seen[d["id"]] = true
-		mark(world, d.get("marks", []), fresh.size() > 3)
+		mark(world, d.get("marks", []), fresh.size() > 3, not d.get("standing", {}).is_empty())
 		for com: String in d.get("standing", {}):
 			shift(world, com, int(d["standing"][com]), d.get("text", {}))
 
 
-## 곁에 있는(파티의) 동료가 이 표식을 본다.
-static func mark(world: Dictionary, marks: Array, quiet: bool = false) -> void:
+## 곁에 있는 동료가 이 표식을 본다. 파티, 그리고 아직 합류하지 않았지만 만난 사람(regard.json met — 2026-12-26):
+## 그 자리에서 가까이 보았거나(NEAR), 소문난 일(heard — 공동체의 마음이 바뀐 일)이면 헤아린다.
+## who가 있으면 그 사람만(대화에서 직접 말해 준 일).
+static func mark(world: Dictionary, marks: Array, quiet: bool = false, heard: bool = false, who: String = "") -> void:
 	var all: Dictionary = world.get_or_add("regard", {})
+	var names := {}
 	for c: Variant in world.get("party", []):
-		if not is_instance_valid(c) or c.dead:
-			continue
-		var likes: Dictionary = RulesDB.get_entry("regard", str(c.name)).get("likes", {})
+		if is_instance_valid(c) and not c.dead:
+			names[str(c.name)] = c
+	for r: Dictionary in RulesDB.entries_ro("regard"):
+		var id := str(r["id"])
+		if not names.has(id) and _knows_you(world, r):
+			var c: Node = _near(world, id)
+			if c != null or heard or who == id:
+				names[id] = c
+	for n: String in names if who == "" else [who]:
+		var c: Variant = names.get(n)
+		var likes: Dictionary = RulesDB.get_entry("regard", n).get("likes", {})
 		if likes.is_empty():
 			continue
-		var mine: Dictionary = all.get_or_add(str(c.name), {})
+		var mine: Dictionary = all.get_or_add(n, {})
 		var sum := 0
 		for m: String in marks:
 			mine[m] = int(mine.get(m, 0)) + 1
 			sum += int(likes.get(m, 0))
-		if sum != 0 and not quiet:
+		if sum != 0 and not quiet and c != null:
 			EventBus.on_regard.emit(c, signi(sum))
+
+
+## 만났고 아직 어디에도 들지 않은 사람인가(캠프에서 쉬는 동료는 보지 못한 일)
+static func _knows_you(world: Dictionary, r: Dictionary) -> bool:
+	var f: Dictionary = world.get("flags", {})
+	return r.has("met") and f.has(r["met"]) and not f.has("dead_" + str(r["id"])) and not f.has(str(r["id"]) + "_recruited")
+
+
+static func _near(world: Dictionary, id: String) -> Node:
+	var grid: Variant = world.get("grid")
+	if not grid is Node:
+		return null
+	for c: Node in grid.creatures():
+		if str(c.name) == id and not c.dead:
+			var at: Vector2i = grid.cell_of(c)
+			return c if world.get("party", []).any(func(p: Variant) -> bool:
+				return is_instance_valid(p) and grid.has_creature(p) and maxi(absi(grid.cell_of(p).x - at.x), absi(grid.cell_of(p).y - at.y)) <= NEAR) else null
+	return null
 
 
 static func seen_count(world: Dictionary, who: String, m: String) -> int:

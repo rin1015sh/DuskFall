@@ -515,7 +515,6 @@
     }
    ],
    "regions": [
-    "fallen_watch",
     "ashbrook_vale",
     "ember_road",
     "hill_path"
@@ -710,11 +709,11 @@
    "at": "dome_chest"
   },
   {
-   "id": "p_fallen_watch_raider_chest_lookouts_shield",
-   "map": "fallen_watch",
+   "id": "p_ashbrook_vale_tower_chest_lookouts_shield",
+   "map": "ashbrook_vale",
    "item": "lookouts_shield",
    "source": "original",
-   "at": "raider_chest"
+   "at": "tower_chest"
   },
   {
    "id": "p_ashbrook_vale_den_egg_cache_gloves_of_quiet_fingers",

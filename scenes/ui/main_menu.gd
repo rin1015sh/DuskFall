@@ -13,7 +13,7 @@ const SaveWindow := preload("res://scenes/ui/save_window.gd")
 const TitleArt := preload("res://scenes/ui/title_art.gd")
 const Panels := preload("res://scenes/ui/menu_panels.gd")
 const START_MAP := "tithe_cells"  # 새 게임 = 초소 지하 감방(튜토리얼, 2026-12-26)
-const SKIP_MAP := "fallen_watch"  # 튜토리얼 건너뛰기 = 무너진 초소
+const SKIP_MAP := "ashbrook_vale"  # 튜토리얼 건너뛰기 = 골짜기 남쪽 길
 const DESCEND_SEC := 3.4  # 그림 600도트(폭포를 따라 내려감)
 
 var difficulty := "normal"

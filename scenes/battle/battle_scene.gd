@@ -196,9 +196,9 @@ func _ready() -> void:
 			if pick.has("new_game"):
 				args["tutorial"] = "1" if pick.get("tutorial", false) else "0"
 		else:
-			map_id = "fallen_watch"
+			map_id = "ashbrook_vale"
 	if not snap.is_empty():
-		map_id = str(snap["world"].get("map_id", "fallen_watch"))
+		map_id = str(snap["world"].get("map_id", "ashbrook_vale"))
 	# 새 게임: 캐릭터 생성 화면(BG3식) → 만든 캐릭터가 파티 리더 자리에. 캡처·헤드리스·--create=0·불러오기면 건너뜀
 	var leader: Dictionary = {}
 	if snap.is_empty() and DisplayServer.get_name() != "headless" and not args.has("shot") and not args.has("autoplay") and not args.has("combat") \

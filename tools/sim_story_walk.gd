@@ -570,7 +570,7 @@ func _todo(here: Dictionary) -> Array:
 				out.append({"kind": "corpse", "key": ck, "cell": grid.cell_of(c), "beside": true, "who": c})
 			continue
 		if c.team == "neutral" and c.has_meta("dialogue") and not c.get_meta("dialogue_done", false):
-			var k := "talk:%s" % c.name
+			var k := "talk:%s/%s" % [c.name, c.get_meta("dialogue")]  # 볼일을 보러 옮겨 간 동료는 다른 대화
 			var k2 := "%s:%d" % [k, nf]
 			var n := here.keys().filter(func(x: String) -> bool: return x.begins_with(k + ":")).size()
 			if not here.has(k2) and n < 3:
@@ -741,13 +741,15 @@ func _go_zone(z: String) -> void:
 
 func _minimal(map: String) -> void:
 	match map:
-		"tithe_cells", "fallen_watch", "ashbrook_vale", "ember_road", "vartan_march":
-			for c: Node in w["grid"].creatures():
-				if c.team == "neutral" and c.has_meta("companion_seen") == false and str(c.get_meta("dialogue", "")).begins_with("recruit_") and w["party"].size() < 4:
-					var at := _stand(w["grid"].cell_of(c), true)
-					if at.x >= 0 and go(at):
-						talker.talk(str(c.get_meta("dialogue")), c, leader(), "click")
-						_drain()
+		"tithe_cells", "ashbrook_vale", "ember_road", "vartan_march":
+			for _round in 2 if map == "ashbrook_vale" else 1:  # 골짜기의 동료는 거절하고 옮겨 간 자리에서 한 번 더
+				for c: Node in w["grid"].creatures():
+					var id := str(c.get_meta("dialogue", ""))
+					if c.team == "neutral" and (id.begins_with("recruit_") or id in ["torvan_graves", "tis_road"]) and w["party"].size() < 4:
+						var at := _stand(w["grid"].cell_of(c), true)
+						if at.x >= 0 and go(at):
+							talker.talk(str(c.get_meta("dialogue")), c, leader(), "click")
+							_drain()
 			if map == "vartan_march":
 				_go_zone("tithe_gate")
 		"amber_fields":

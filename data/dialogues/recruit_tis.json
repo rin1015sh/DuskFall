@@ -1,54 +1,540 @@
 {
   "schema": "dialogue_v1",
   "id": "recruit_tis",
-  "note_ko": "[1-09] 다리 통행소 산적들 틈의 '점쟁이' 티스. 통찰로 정체를 알아채면 협박·덮어 주기·되속이기로 영입. 산적에게 고자질하면 달아남(tis_fled_toll — 바르탄 캠프에서 재등장).",
-  "speaker": {"ko": "점쟁이 티스", "en": "Tis the Seer"},
+  "note_ko": "[1-09] 다리 통행소 산적들 틈의 '점쟁이' 티스. 여기서는 합류하지 않는다(2026-12-26). 덮어 주기·되속이기·낙인 이야기는 tis_owes를 켜고 티스는 동쪽 고갯길(tis_road)에서 제 발로 기다린다. 협박하면 알겠다고 하고 달아난다(tis_fled_toll — 바르탄 캠프). 고자질해도 달아난다.",
+  "speaker": {
+    "ko": "점쟁이 티스",
+    "en": "Tis the Seer"
+  },
   "attitude": "indifferent",
   "start": "greet",
-  "starts": [{"requires": ["tc_tis_met", "!tc_tis_again"], "node": "tc_again"}],
+  "starts": [
+    {
+      "requires": [
+        "tis_owes"
+      ],
+      "node": "owes"
+    },
+    {
+      "requires": [
+        "tc_tis_met",
+        "!tc_tis_again"
+      ],
+      "node": "tc_again"
+    }
+  ],
   "nodes": [
-    {"id": "tc_again", "text": {"ko": "점괘 판 뒤에 낯익은 장갑이 보입니다. 「[grin]오, 손님! 운명 봐 드릴…[/grin]」 웃음이 반 박자 멈춥니다. 「[wary][whisper]…모르는 척해. 나 여기서는 점쟁이야.[/whisper][/wary]」", "en": "Behind the fortune board is a glove you know. \"[grin]Oh, a customer! Care for your for...[/grin]\" The smile stops for half a beat. \"[wary][whisper]...Pretend you don't know me. Round here I'm a seer.[/whisper][/wary]\""}, "effects": [{"type": "set_flag", "flag": "tc_tis_again"}], "options": [{"text": {"ko": "내 금화부터 내놔.", "en": "My gold. Now."}, "goto": "tc_gold", "requires": ["tc_tis_gold", "!tc_gold_back"]}, {"text": {"ko": "그 자루에 들어간 손, 여전하네.", "en": "Still putting your hand in other people's sacks, I see."}, "goto": "caught"}, {"text": {"ko": "(처음 보는 손님인 척한다)", "en": "(Play along, as if you'd never met)"}, "goto": "greet"}]},
-    {"id": "tc_gold", "text": {"ko": "「[whisper]아, 그거. 빌린 거야. 봐, 여기 있잖아.[/whisper]」 티스가 점괘 판 밑에서 금화를 꺼내 줍니다. 세어 보니 다섯 닢이 더 많습니다. 「[whisper]…이자. 묻지 마. 물으면 도로 가져간다.[/whisper]」", "en": "\"[whisper]Oh, that. It was a loan. See, here it is.[/whisper]\" Tis brings the coins out from under the fortune board. You count five more than there should be. \"[whisper]...Interest. Don't ask. If you ask, I'm taking it back.[/whisper]\""}, "effects": [{"type": "set_flag", "flag": "tc_gold_back"}, {"type": "gold", "add": 20}], "options": [{"text": {"ko": "그 자루에 들어간 손, 여전하네.", "en": "Still putting your hand in other people's sacks, I see."}, "goto": "caught"}, {"text": {"ko": "(처음 보는 손님인 척한다)", "en": "(Play along, as if you'd never met)"}, "goto": "greet"}]},
-    {"id": "greet", "text": {"ko": "「[grin]오, 손님! 운명 봐 드릴까? 산적 나리들 단골집이라 할인은 없는데 정확도는 보장해. 어머, 손등에 해가 반쯤 걸렸네. 이런 손금은 특별 요금… 아, 이거 손금이 아니구나.[/grin]」", "en": "\"[grin]Oh, a customer! Care for your fortune? The gentlemen bandits are regulars, so no discounts, but accuracy's guaranteed. Oh my, half a sun on your hand. Palm lines like that cost ext— ah. That's not a palm line.[/grin]\""}, "auto": [{"ability": "wis", "skill": "insight", "dc": 13, "tag": "tis_not_bandit", "line": {"ko": "이 점쟁이는 산적들이 웃을 때마다 반 박자 늦게 따라 웃습니다. 그러면서도 손은 통행세 자루 곁을 떠나지 않습니다.", "en": "Whenever the bandits laugh, this fortune-teller joins in half a beat late. And all the while her hand never leaves the side of the toll sack."}}, {"ability": "wis", "skill": "perception", "dc": 14, "tag": "tis_glove_mark", "line": {"ko": "장갑 끝이 살짝 들린 틈으로 [gold]잿빛 반원[/gold]이 비쳐 보입니다.", "en": "Where the edge of her glove has ridden up, you can make out [gold]a grey half-circle.[/gold]"}}], "options": [
-      {"text": {"ko": "점이나 봐 줘. 비싸면 안 믿을 거야.", "en": "Read my fortune, then. If it's expensive I won't believe it."}, "goto": "fortune"},
-      {"text": {"ko": "손금 보는 손 말고, 자루에 들어가 있는 손 얘기 좀 하자.", "en": "Never mind the hand reading my palm. Let's talk about the one in the toll sack."}, "requires": ["tis_not_bandit"], "goto": "caught"},
-      {"text": {"ko": "네 장갑 밑에도 있네. 이 표식.", "en": "There's one under your glove, too. This mark."}, "requires": ["tis_glove_mark"], "goto": "mark"},
-      {"text": {"ko": "운명은 다음에 볼게.", "en": "My fate can wait."}, "goto": "leave"},
-      {"text": {"ko": "마지막 음을 반 박자 끌었네. 좋은 손님은 거기서 지갑을 열지.", "en": "You held that last note half a beat. That's where a good customer opens the purse."}, "requires": ["class:bard|background:entertainer|background:charlatan", "!tl_trade_said"], "goto": "tl_trade"},
-      {"text": {"ko": "점괘 판 밑에 동전 숨겼지? 나도 거기 숨겼어.", "en": "The coins are under the fortune board, right? That's where I hid mine."}, "requires": ["background:urchin|class:rogue", "!tl_stash_said"], "goto": "tl_stash"}
-    ]},
-    {"id": "fortune", "text": {"ko": "티스가 눈을 감습니다. 그러더니 갑자기 늙은 남자처럼 갈라진 목소리가 나옵니다. 「'[wave]길 위에서 잃은 걸 길 끝에서 찾으리라.[/wave]'」 잠시 뒤 티스가 한쪽 눈만 뜨고 당신을 살핍니다. 「…뭐, 웬만하면 다 맞는 말이야. 동전 한 닢.」", "en": "Tis shuts her eyes. All at once the voice coming out of her is an old man's, cracked and dry. \"'[wave]What you lost on the road, you'll find at the road's end.[/wave]'\" A moment later she opens one eye to see how you took it. \"...Eh, fits pretty much anybody. One coin.\""}, "options": [
-      {"text": {"ko": "(동전을 준다)", "en": "(Pay her)"}, "goto": "fortune_paid", "cost_gold": 1},
-      {"text": {"ko": "방금 그 목소리, 누구 거야?", "en": "Whose voice was that just now?"}, "goto": "voice"},
-      {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
-    ]},
-    {"id": "fortune_paid", "text": {"ko": "「고마워. 어머, 이거 오늘 번 것 중에 유일하게 정직한 돈이네. 따로 넣어 둬야지.」", "en": "\"Thanks. Oh my, that's the only honest money I've made all day. Better keep it separate.\""}, "effects": [{"type": "gold", "add": -1}], "options": [
-      {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
-    ]},
-    {"id": "voice", "text": {"ko": "티스가 웃기는 하는데, 그 웃음이 반 박자 늦습니다. 「[smile]재주야, 재주. 돌아가신 분 목소리로 한 말씀 해 드리면 다들 울면서 지갑을 열거든. 할아버지는 두 닢, 남편은 다섯 닢. …방금 그건 누구 건지 몰라. [whisper]안 배운 건데.[/whisper][/smile]」", "en": "Tis does laugh, but it comes half a beat late. \"[smile]It's a trick. Say a few words in a dead man's voice and they all cry and open their purses. Grandfathers two coins, husbands five. ...That one, I don't know whose it was. [whisper]I never learned it.[/whisper][/smile]\""}, "options": [
-      {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
-    ]},
-    {"id": "caught", "text": {"ko": "티스의 입은 여전히 웃고 있는데, 목소리만 뚝 떨어집니다. 「[wary][whisper]…목소리 낮춰. 저 나리들, 숫자 세는 건 느려도 칼은 빨라.[/whisper] 얼마야? 반? 삼 분의 일?[/wary]」", "en": "Tis's mouth is still smiling. Only her voice has dropped. \"[wary][whisper]...Keep it down. Those gentlemen are slow with sums but quick with knives.[/whisper] How much? Half? A third?[/wary]\""}, "options": [
-      {"text": {"ko": "우리랑 가. 싫으면 지금 여기서 크게 말할게.", "en": "You're coming with us. Or I say it out loud, right here."}, "check": {"ability": "cha", "skill": "intimidation", "dc": 12}, "success": "coerced", "fail": "calls_bluff"},
-      {"text": {"ko": "입 다물게. 여기서 언제까지 버틸 거야? 우리랑 가자.", "en": "I won't say a word. But how long can you keep this up? Come with us."}, "goto": "covered"},
-      {"text": {"ko": "사실 나도 저 자루 보고 왔어. 같이 털까?", "en": "Truth is, I came for that sack too. Rob it together?"}, "check": {"ability": "cha", "skill": "deception", "dc": 14}, "success": "outconned", "fail": "laughs"},
-      {"text": {"ko": "(산적들에게) 어이, 너희 점쟁이가 자루에 손을 대는데.", "en": "(To the bandits) Hey, your seer's got her hand in the sack."}, "goto": "exposed"},
-      {"reply": {"ko": "티스가 제 손목을 슬쩍 내려다봅니다. 값을 부르기만 기다리던 얼굴이 조금 멍해집니다. 「[surprise]…그게 다야? 공짜로? 별 손님을 다 보네. 또 와. 다음엔 진짜로 봐 줄게. 아마.[/surprise]」", "en": "Tis sneaks a look down at her own wrist. She was waiting for you to name a price, and now her face goes a little blank. \"[surprise]...That's it? For free? You do meet all sorts. Come again. Next time I'll do a real one. Maybe.[/surprise]\""}, "text": {"ko": "네 일은 네 일이지. 손목이나 조심해.", "en": "Your business is your business. Mind your wrists."}, "goto": "leave"}
-    ]},
-    {"id": "coerced", "text": {"ko": "「[grin]어머, 협박이네. 다정하기도 하지. 좋아, 따라갈게. 대신 앞으로 지갑은 자주 세어 봐. 나는 매일 셀 거니까.[/grin]」", "en": "\"[grin]Oh my, blackmail. How sweet. Fine, I'll come. Only, from now on, count your purse often. I'll be counting it daily.[/grin]\""}, "effects": [{"type": "set_flag", "flag": "tis_recruited"}, {"type": "set_flag", "flag": "tis_coerced"}, {"type": "recruit"}], "end": true},
-    {"id": "covered", "text": {"ko": "티스의 웃음이 잠깐 사라졌다가 돌아옵니다. 이런 대답은 예상하지 못한 모양입니다. 「[surprise]…공짜는 싫은데. 그럼 빚으로 달아 둬. 나 빚은 꼭 갚아. 돈으로는 안 갚고.[/surprise]」", "en": "Tis's smile goes missing for a second, then comes back. That can't have been the answer she was expecting. \"[surprise]...I don't like free. Put it down as a debt, then. I always pay my debts. Just not with money.[/surprise]\""}, "effects": [{"type": "set_flag", "flag": "tis_recruited"}, {"type": "set_flag", "flag": "tis_covered"}, {"type": "recruit"}], "end": true},
-    {"id": "outconned", "text": {"ko": "티스가 눈을 동그랗게 뜨고 당신을 봅니다. 「[surprise]당신… 거짓말 [b]진짜[/b] 못한다.[/surprise]」 그러고는 참지 못하고 킥킥 웃습니다. 「[grin]근데 얼굴 하나 안 빨개지네? 그건 돈 주고도 못 배워. 털지는 말고 그냥 같이 가자. 다들 당신만 쳐다볼 테니까, 난 그 옆이 제일 안전하겠어.[/grin]」", "en": "Tis stares at you, round-eyed. \"[surprise]You... are a [b]terrible[/b] liar.[/surprise]\" Then she can't hold it in any more, and starts to giggle. \"[grin]And you don't even blush? Money can't buy that. Let's not rob them, let's just go. Everyone'll be staring at you, so the safest spot's right next to you.[/grin]\""}, "effects": [{"type": "set_flag", "flag": "tis_recruited"}, {"type": "set_flag", "flag": "tis_outconned"}, {"type": "recruit"}], "end": true},
-    {"id": "calls_bluff", "text": {"ko": "티스가 팔짱을 끼고 당신을 빤히 봅니다. 하나도 겁먹지 않은 얼굴입니다. 「[proud]해 봐. 크게. 누구 말을 믿겠어? 단골 점쟁이야, 떠돌이야? …그래도 표정은 좋았어. 동전 한 닢어치. 마음 바뀌면 와.[/proud]」", "en": "Tis folds her arms and looks you over. She isn't the least bit frightened. \"[proud]Go on. Loud as you like. Who'll they believe, their own seer or some drifter? ...Good face, though. Worth a coin. Come back if you change your mind.[/proud]\""}, "end": true, "pose": "fold"},
-    {"id": "laughs", "text": {"ko": "「[grin]푸흡. 미안, 미안. '[wave]나도 저 자루 보고 왔어.[/wave]'[/grin]」 티스의 입에서 당신 목소리가 나왔습니다. 토씨 하나, 숨 쉬는 데까지 똑같습니다. 「[grin]계속해 봐. 응원할게.[/grin]」", "en": "\"[grin]Pfft. Sorry, sorry. '[wave]I came for that sack too.[/wave]'[/grin]\" That was your voice, coming out of her mouth. She has it word for word, right down to where you took a breath. \"[grin]Do go on. I'm rooting for you.[/grin]\""}, "end": true},
-    {"id": "exposed", "text": {"ko": "티스가 당신보다 더 크게 외칩니다. 「[surprise][shout]아이고 나리들![/shout] 이 사람들이 자루를 노린대요![/surprise]」 산적 하나가 자루를 들어 무게를 가늠해 보더니 침을 뱉습니다. 산적: 「[grin]야, 점쟁이. 느그 어미가 손버릇을 그렇게 가르치디?[/grin]」 그 말에 티스의 웃음이 뚝 끊깁니다. 산적들이 당신을 노려보는 사이, 티스는 다리 밑으로 사라지고 없습니다.", "en": "Tis shouts, even louder than you did. \"[surprise][shout]Oh, sirs![/shout] These people are after the sack![/surprise]\" One of the bandits lifts the sack, feels the weight of it, and spits. Bandit: \"[grin]Oi, seer. Your fucking mother teach you those hands?[/grin]\" At that, Tis's smile snaps off. While the bandits are busy glaring at you, she vanishes under the bridge."}, "effects": [{"type": "set_flag", "flag": "tis_fled_toll"}], "end": true},
-    {"id": "mark", "text": {"ko": "티스가 얼른 장갑을 고쳐 낍니다. 「[surprise]이건 패션이야. 이번 철 유행. 다들 하나씩…[/surprise]」 점점 빨라지던 말이 툭 끊깁니다. 「[fear]…어젯밤에 생겼어. [b]너도?[/b][/fear]」 농담이 더 나오지 않는 걸 보니 정말 무서웠던 모양입니다. 「[grin]그럼 같은 병이네. 같이 의사 찾으러 갈래? 산적 점쟁이, 슬슬 질렸거든.[/grin]」", "en": "Tis quickly tugs her glove straight. \"[surprise]It's fashion. All the rage this season, everyone's got one...[/surprise]\" The words come faster and faster, then just stop. \"[fear]...It came last night. [b]You too?[/b][/fear]\" No more jokes arrive. It must have really scared her. \"[grin]Then it's the same sickness. Want to go find a doctor? I'm sick of telling bandits their fortunes.[/grin]\""}, "effects": [{"type": "set_flag", "flag": "tis_recruited"}, {"type": "recruit"}], "end": true},
-    {"id": "leave", "text": {"ko": "「또 와. 다음엔 진짜로 봐 줄게. 아마. 요금은 진짜로 받고.」", "en": "\"Come again. Next time I'll do a real one. Maybe. The price'll be real, anyway.\""}, "end": true},
-    {"id": "tl_trade", "text": {"ko": "티스의 웃음이 멎더니, 조금 있다가 다른 웃음이 나옵니다. 아까보다 조금 못생긴 웃음인데, 아마 이쪽이 진짜일 겁니다. 「…동업자네. 어디서 배웠어? 아니, 말하지 마. 나도 안 할 거니까.」", "en": "Tis's smile stops, and after a moment a different one comes out. It's slightly uglier than the last, so this is probably the real one. \"...You're in the trade. Where'd you learn? No, don't tell me. I'm not telling you either.\""}, "effects": [{"type": "set_flag", "flag": "tl_trade_said"}], "options": [
-      {"text": {"ko": "그럼 동업자끼리 묻자. 저 자루에서 얼마나 뺐어?", "en": "One professional to another, then. How much have you skimmed from that sack?"}, "goto": "caught"}
-    ]},
-    {"id": "tl_stash", "text": {"ko": "티스가 점괘 판 위에 슬그머니 팔꿈치를 올립니다. 너무 자연스러워서 오히려 수상합니다. 「[wary]무슨 소리야, 손님. …몇 살 때?[/wary]」", "en": "Tis casually rests an elbow on the fortune board. It's so natural that it looks suspicious. \"[wary]No idea what you mean, dear customer. ...How old were you?[/wary]\""}, "effects": [{"type": "set_flag", "flag": "tl_stash_said"}], "options": [
-      {"text": {"ko": "동전 숨길 데가 필요할 만큼 어릴 때. 저 자루에서 빼는 거지?", "en": "Young enough to need a place for coins. They're from that sack, aren't they?"}, "goto": "caught"}
-    ]}
+    {
+      "id": "tc_again",
+      "text": {
+        "ko": "점괘 판 뒤에 낯익은 장갑이 보입니다. 「[grin]오, 손님! 운명 봐 드릴…[/grin]」 웃음이 반 박자 멈춥니다. 「[wary][whisper]…모르는 척해. 나 여기서는 점쟁이야.[/whisper][/wary]」",
+        "en": "Behind the fortune board is a glove you know. \"[grin]Oh, a customer! Care for your for...[/grin]\" The smile stops for half a beat. \"[wary][whisper]...Pretend you don't know me. Round here I'm a seer.[/whisper][/wary]\""
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tc_tis_again"
+        },
+        {
+          "type": "set_flag",
+          "flag": "tis_met"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "내 금화부터 내놔.",
+            "en": "My gold. Now."
+          },
+          "goto": "tc_gold",
+          "requires": [
+            "tc_tis_gold",
+            "!tc_gold_back"
+          ]
+        },
+        {
+          "text": {
+            "ko": "그 자루에 들어간 손, 여전하네.",
+            "en": "Still putting your hand in other people's sacks, I see."
+          },
+          "goto": "caught"
+        },
+        {
+          "text": {
+            "ko": "(처음 보는 손님인 척한다)",
+            "en": "(Play along, as if you'd never met)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "tc_gold",
+      "text": {
+        "ko": "「[whisper]아, 그거. 빌린 거야. 봐, 여기 있잖아.[/whisper]」 티스가 점괘 판 밑에서 금화를 꺼내 줍니다. 세어 보니 다섯 닢이 더 많습니다. 「[whisper]…이자. 묻지 마. 물으면 도로 가져간다.[/whisper]」",
+        "en": "\"[whisper]Oh, that. It was a loan. See, here it is.[/whisper]\" Tis brings the coins out from under the fortune board. You count five more than there should be. \"[whisper]...Interest. Don't ask. If you ask, I'm taking it back.[/whisper]\""
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tc_gold_back"
+        },
+        {
+          "type": "gold",
+          "add": 20
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "그 자루에 들어간 손, 여전하네.",
+            "en": "Still putting your hand in other people's sacks, I see."
+          },
+          "goto": "caught"
+        },
+        {
+          "text": {
+            "ko": "(처음 보는 손님인 척한다)",
+            "en": "(Play along, as if you'd never met)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "greet",
+      "text": {
+        "ko": "「[grin]오, 손님! 운명 봐 드릴까? 산적 나리들 단골집이라 할인은 없는데 정확도는 보장해. 어머, 손등에 해가 반쯤 걸렸네. 이런 손금은 특별 요금… 아, 이거 손금이 아니구나.[/grin]」",
+        "en": "\"[grin]Oh, a customer! Care for your fortune? The gentlemen bandits are regulars, so no discounts, but accuracy's guaranteed. Oh my, half a sun on your hand. Palm lines like that cost ext— ah. That's not a palm line.[/grin]\""
+      },
+      "auto": [
+        {
+          "ability": "wis",
+          "skill": "insight",
+          "dc": 13,
+          "tag": "tis_not_bandit",
+          "line": {
+            "ko": "이 점쟁이는 산적들이 웃을 때마다 반 박자 늦게 따라 웃습니다. 그러면서도 손은 통행세 자루 곁을 떠나지 않습니다.",
+            "en": "Whenever the bandits laugh, this fortune-teller joins in half a beat late. And all the while her hand never leaves the side of the toll sack."
+          }
+        },
+        {
+          "ability": "wis",
+          "skill": "perception",
+          "dc": 14,
+          "tag": "tis_glove_mark",
+          "line": {
+            "ko": "장갑 끝이 살짝 들린 틈으로 [gold]잿빛 반원[/gold]이 비쳐 보입니다.",
+            "en": "Where the edge of her glove has ridden up, you can make out [gold]a grey half-circle.[/gold]"
+          }
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "점이나 봐 줘. 비싸면 안 믿을 거야.",
+            "en": "Read my fortune, then. If it's expensive I won't believe it."
+          },
+          "goto": "fortune"
+        },
+        {
+          "text": {
+            "ko": "손금 보는 손 말고, 자루에 들어가 있는 손 얘기 좀 하자.",
+            "en": "Never mind the hand reading my palm. Let's talk about the one in the toll sack."
+          },
+          "requires": [
+            "tis_not_bandit",
+            "!tis_owes"
+          ],
+          "goto": "caught"
+        },
+        {
+          "text": {
+            "ko": "네 장갑 밑에도 있네. 이 표식.",
+            "en": "There's one under your glove, too. This mark."
+          },
+          "requires": [
+            "tis_glove_mark",
+            "!tis_owes"
+          ],
+          "goto": "mark"
+        },
+        {
+          "text": {
+            "ko": "운명은 다음에 볼게.",
+            "en": "My fate can wait."
+          },
+          "goto": "leave"
+        },
+        {
+          "text": {
+            "ko": "마지막 음을 반 박자 끌었네. 좋은 손님은 거기서 지갑을 열지.",
+            "en": "You held that last note half a beat. That's where a good customer opens the purse."
+          },
+          "requires": [
+            "class:bard|background:entertainer|background:charlatan",
+            "!tl_trade_said"
+          ],
+          "goto": "tl_trade"
+        },
+        {
+          "text": {
+            "ko": "점괘 판 밑에 동전 숨겼지? 나도 거기 숨겼어.",
+            "en": "The coins are under the fortune board, right? That's where I hid mine."
+          },
+          "requires": [
+            "background:urchin|class:rogue",
+            "!tl_stash_said"
+          ],
+          "goto": "tl_stash"
+        }
+      ],
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tis_met"
+        }
+      ]
+    },
+    {
+      "id": "fortune",
+      "text": {
+        "ko": "티스가 눈을 감습니다. 그러더니 갑자기 늙은 남자처럼 갈라진 목소리가 나옵니다. 「'[wave]길 위에서 잃은 걸 길 끝에서 찾으리라.[/wave]'」 잠시 뒤 티스가 한쪽 눈만 뜨고 당신을 살핍니다. 「…뭐, 웬만하면 다 맞는 말이야. 동전 한 닢.」",
+        "en": "Tis shuts her eyes. All at once the voice coming out of her is an old man's, cracked and dry. \"'[wave]What you lost on the road, you'll find at the road's end.[/wave]'\" A moment later she opens one eye to see how you took it. \"...Eh, fits pretty much anybody. One coin.\""
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(동전을 준다)",
+            "en": "(Pay her)"
+          },
+          "goto": "fortune_paid",
+          "cost_gold": 1
+        },
+        {
+          "text": {
+            "ko": "방금 그 목소리, 누구 거야?",
+            "en": "Whose voice was that just now?"
+          },
+          "goto": "voice"
+        },
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "fortune_paid",
+      "text": {
+        "ko": "「고마워. 어머, 이거 오늘 번 것 중에 유일하게 정직한 돈이네. 따로 넣어 둬야지.」",
+        "en": "\"Thanks. Oh my, that's the only honest money I've made all day. Better keep it separate.\""
+      },
+      "effects": [
+        {
+          "type": "gold",
+          "add": -1
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "voice",
+      "text": {
+        "ko": "티스가 웃기는 하는데, 그 웃음이 반 박자 늦습니다. 「[smile]재주야, 재주. 돌아가신 분 목소리로 한 말씀 해 드리면 다들 울면서 지갑을 열거든. 할아버지는 두 닢, 남편은 다섯 닢. …방금 그건 누구 건지 몰라. [whisper]안 배운 건데.[/whisper][/smile]」",
+        "en": "Tis does laugh, but it comes half a beat late. \"[smile]It's a trick. Say a few words in a dead man's voice and they all cry and open their purses. Grandfathers two coins, husbands five. ...That one, I don't know whose it was. [whisper]I never learned it.[/whisper][/smile]\""
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "caught",
+      "text": {
+        "ko": "티스의 입은 여전히 웃고 있는데, 목소리만 뚝 떨어집니다. 「[wary][whisper]…목소리 낮춰. 저 나리들, 숫자 세는 건 느려도 칼은 빨라.[/whisper] 얼마야? 반? 삼 분의 일?[/wary]」",
+        "en": "Tis's mouth is still smiling. Only her voice has dropped. \"[wary][whisper]...Keep it down. Those gentlemen are slow with sums but quick with knives.[/whisper] How much? Half? A third?[/wary]\""
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "우리랑 가. 싫으면 지금 여기서 크게 말할게.",
+            "en": "You're coming with us. Or I say it out loud, right here."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "intimidation",
+            "dc": 12
+          },
+          "success": "coerced",
+          "fail": "calls_bluff"
+        },
+        {
+          "text": {
+            "ko": "입 다물게. 여기서 언제까지 버틸 거야? 우리랑 가자.",
+            "en": "I won't say a word. But how long can you keep this up? Come with us."
+          },
+          "goto": "covered"
+        },
+        {
+          "text": {
+            "ko": "사실 나도 저 자루 보고 왔어. 같이 털까?",
+            "en": "Truth is, I came for that sack too. Rob it together?"
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "deception",
+            "dc": 14
+          },
+          "success": "outconned",
+          "fail": "laughs"
+        },
+        {
+          "text": {
+            "ko": "(산적들에게) 어이, 너희 점쟁이가 자루에 손을 대는데.",
+            "en": "(To the bandits) Hey, your seer's got her hand in the sack."
+          },
+          "goto": "exposed"
+        },
+        {
+          "reply": {
+            "ko": "티스가 제 손목을 슬쩍 내려다봅니다. 값을 부르기만 기다리던 얼굴이 조금 멍해집니다. 「[surprise]…그게 다야? 공짜로? 별 손님을 다 보네. 또 와. 다음엔 진짜로 봐 줄게. 아마.[/surprise]」",
+            "en": "Tis sneaks a look down at her own wrist. She was waiting for you to name a price, and now her face goes a little blank. \"[surprise]...That's it? For free? You do meet all sorts. Come again. Next time I'll do a real one. Maybe.[/surprise]\""
+          },
+          "text": {
+            "ko": "네 일은 네 일이지. 손목이나 조심해.",
+            "en": "Your business is your business. Mind your wrists."
+          },
+          "goto": "leave"
+        }
+      ],
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tis_met"
+        }
+      ]
+    },
+    {
+      "id": "coerced",
+      "text": {
+        "ko": "「[grin]어머, 협박이네. 다정하기도 하지. 좋아, 갈게. 짐만 챙기고. 다리 밑에서 봐.[/grin]」 티스가 점괘 판을 접어 옆구리에 끼고 다리 밑으로 내려갑니다. 한참을 기다려도 올라오는 사람은 없습니다. 다리 밑에는 점괘 판만 놓여 있습니다. '[wave]잃은 건 길 끝에서 찾으리라.[/wave]'",
+        "en": "\"[grin]Oh my, blackmail. How sweet. Fine, I'll come. Just let me get my things. Under the bridge.[/grin]\" Tis folds the fortune board under one arm and goes down below the bridge. You wait a good while, but nobody comes back up. Down there you find only the board. '[wave]What you lost, you'll find at the road's end.[/wave]'"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tis_coerced"
+        },
+        {
+          "type": "set_flag",
+          "flag": "tis_fled_toll"
+        },
+        {
+          "type": "regard",
+          "marks": [
+            "cruelty"
+          ],
+          "who": "tis"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "covered",
+      "text": {
+        "ko": "티스의 웃음이 잠깐 사라졌다가 돌아옵니다. 이런 대답은 예상하지 못한 모양입니다. 「[surprise]…공짜는 싫은데. 그럼 빚으로 달아 둬.[/surprise]」 그러고는 고개를 젓습니다. 「같이는 안 가. [whisper]빚진 사람 옆에서 자면 잠이 안 와.[/whisper] 나 빚은 꼭 갚아. 돈으로는 안 갚고.」",
+        "en": "Tis's smile goes missing for a second, then comes back. That can't have been the answer she was expecting. \"[surprise]...I don't like free. Put it down as a debt, then.[/surprise]\" Then she shakes her head. \"I'm not coming with you. [whisper]Can't sleep next to someone I owe.[/whisper] I always pay my debts, though. Just not with money.\""
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tis_covered"
+        },
+        {
+          "type": "set_flag",
+          "flag": "tis_owes"
+        },
+        {
+          "type": "regard",
+          "marks": [
+            "mercy"
+          ],
+          "who": "tis"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "outconned",
+      "text": {
+        "ko": "티스가 눈을 동그랗게 뜨고 당신을 봅니다. 「[surprise]당신… 거짓말 [b]진짜[/b] 못한다.[/surprise]」 그러고는 참지 못하고 킥킥 웃습니다. 「[grin]근데 얼굴 하나 안 빨개지네? 그건 돈 주고도 못 배워. 털지는 말자. 이 자루는 내가 석 달을 들여다본 거야.[/grin]」 웃음 끝에 덧붙입니다. 「…가는 길에 고개 있지. 거기 물가 의자가 앉기 좋아. 그냥 그렇다고.」",
+        "en": "Tis stares at you, round-eyed. \"[surprise]You... are a [b]terrible[/b] liar.[/surprise]\" Then she can't hold it in any more, and starts to giggle. \"[grin]And you don't even blush? Money can't buy that. Let's not rob it, though. I've been working this sack for three months.[/grin]\" As the giggles die down, she adds: \"...There's a pass, further along the road. Nice bench there, by the water. I'm just saying.\""
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tis_outconned"
+        },
+        {
+          "type": "set_flag",
+          "flag": "tis_owes"
+        },
+        {
+          "type": "regard",
+          "marks": [
+            "deceit"
+          ],
+          "who": "tis"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "calls_bluff",
+      "text": {
+        "ko": "티스가 팔짱을 끼고 당신을 빤히 봅니다. 하나도 겁먹지 않은 얼굴입니다. 「[proud]해 봐. 크게. 누구 말을 믿겠어? 단골 점쟁이야, 떠돌이야? …그래도 표정은 좋았어. 동전 한 닢어치. 마음 바뀌면 와.[/proud]」",
+        "en": "Tis folds her arms and looks you over. She isn't the least bit frightened. \"[proud]Go on. Loud as you like. Who'll they believe, their own seer or some drifter? ...Good face, though. Worth a coin. Come back if you change your mind.[/proud]\""
+      },
+      "end": true,
+      "pose": "fold"
+    },
+    {
+      "id": "laughs",
+      "text": {
+        "ko": "「[grin]푸흡. 미안, 미안. '[wave]나도 저 자루 보고 왔어.[/wave]'[/grin]」 티스의 입에서 당신 목소리가 나왔습니다. 토씨 하나, 숨 쉬는 데까지 똑같습니다. 「[grin]계속해 봐. 응원할게.[/grin]」",
+        "en": "\"[grin]Pfft. Sorry, sorry. '[wave]I came for that sack too.[/wave]'[/grin]\" That was your voice, coming out of her mouth. She has it word for word, right down to where you took a breath. \"[grin]Do go on. I'm rooting for you.[/grin]\""
+      },
+      "end": true
+    },
+    {
+      "id": "exposed",
+      "text": {
+        "ko": "티스가 당신보다 더 크게 외칩니다. 「[surprise][shout]아이고 나리들![/shout] 이 사람들이 자루를 노린대요![/surprise]」 산적 하나가 자루를 들어 무게를 가늠해 보더니 침을 뱉습니다. 산적: 「[grin]야, 점쟁이. 느그 어미가 손버릇을 그렇게 가르치디?[/grin]」 그 말에 티스의 웃음이 뚝 끊깁니다. 산적들이 당신을 노려보는 사이, 티스는 다리 밑으로 사라지고 없습니다.",
+        "en": "Tis shouts, even louder than you did. \"[surprise][shout]Oh, sirs![/shout] These people are after the sack![/surprise]\" One of the bandits lifts the sack, feels the weight of it, and spits. Bandit: \"[grin]Oi, seer. Your fucking mother teach you those hands?[/grin]\" At that, Tis's smile snaps off. While the bandits are busy glaring at you, she vanishes under the bridge."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tis_fled_toll"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "mark",
+      "text": {
+        "ko": "티스가 얼른 장갑을 고쳐 낍니다. 「[surprise]이건 패션이야. 이번 철 유행. 다들 하나씩…[/surprise]」 점점 빨라지던 말이 툭 끊깁니다. 「[fear]…[b]너도?[/b][/fear]」 농담이 더 나오지 않는 걸 보니 정말 무서웠던 모양입니다. 「그거 고치는 데 알면… 아니야. 됐어. 손님, 뒤에 줄 섰어.」 뒤에는 아무도 없습니다.",
+        "en": "Tis quickly tugs her glove straight. \"[surprise]It's fashion. All the rage this season, everyone's got one...[/surprise]\" The words come faster and faster, then just stop. \"[fear]...[b]You too?[/b][/fear]\" No more jokes arrive. It must have really scared her. \"If you know somewhere that fixes... No. Never mind. You're holding up the line, dear customer.\" There's nobody behind you."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tis_shared_mark"
+        },
+        {
+          "type": "set_flag",
+          "flag": "tis_owes"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "「또 와. 다음엔 진짜로 봐 줄게. 아마. 요금은 진짜로 받고.」",
+        "en": "\"Come again. Next time I'll do a real one. Maybe. The price'll be real, anyway.\""
+      },
+      "end": true
+    },
+    {
+      "id": "tl_trade",
+      "text": {
+        "ko": "티스의 웃음이 멎더니, 조금 있다가 다른 웃음이 나옵니다. 아까보다 조금 못생긴 웃음인데, 아마 이쪽이 진짜일 겁니다. 「…동업자네. 어디서 배웠어? 아니, 말하지 마. 나도 안 할 거니까.」",
+        "en": "Tis's smile stops, and after a moment a different one comes out. It's slightly uglier than the last, so this is probably the real one. \"...You're in the trade. Where'd you learn? No, don't tell me. I'm not telling you either.\""
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tl_trade_said"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "그럼 동업자끼리 묻자. 저 자루에서 얼마나 뺐어?",
+            "en": "One professional to another, then. How much have you skimmed from that sack?"
+          },
+          "goto": "caught",
+          "requires": [
+            "!tis_owes"
+          ]
+        },
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "tl_stash",
+      "text": {
+        "ko": "티스가 점괘 판 위에 슬그머니 팔꿈치를 올립니다. 너무 자연스러워서 오히려 수상합니다. 「[wary]무슨 소리야, 손님. …몇 살 때?[/wary]」",
+        "en": "Tis casually rests an elbow on the fortune board. It's so natural that it looks suspicious. \"[wary]No idea what you mean, dear customer. ...How old were you?[/wary]\""
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tl_stash_said"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "동전 숨길 데가 필요할 만큼 어릴 때. 저 자루에서 빼는 거지?",
+            "en": "Young enough to need a place for coins. They're from that sack, aren't they?"
+          },
+          "goto": "caught",
+          "requires": [
+            "!tis_owes"
+          ]
+        },
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "owes",
+      "text": {
+        "ko": "「[whisper]아는 척하지 말라니까.[/whisper]」 티스가 입술을 거의 움직이지 않고 말합니다. 「[grin]오늘 운세! 볼일 끝난 손님은 갈 길을 간다![/grin]」",
+        "en": "\"[whisper]I said, don't look like you know me.[/whisper]\" Tis's lips barely move. \"[grin]Today's fortune! A customer who's finished goes on their way![/grin]\""
+      },
+      "end": true
+    }
   ],
   "source": "original"
 }

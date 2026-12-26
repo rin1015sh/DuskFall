@@ -28,6 +28,11 @@
       "type": "string",
       "pattern": "^[a-z][a-z0-9_]*$"
      },
+     "met": {
+      "$comment": "이 깃발이 켜지면 아직 합류하지 않았어도 당신이 하는 일을 마음에 둔다(deeds.gd)",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
      "likes": {
       "type": "object",
       "additionalProperties": false,

@@ -160,18 +160,18 @@ func test_corpse_stays_when_death_flag_hides_the_person() -> void:
 
 
 func test_picked_up_corpse_does_not_come_back_alive() -> void:
-	var w := _built("fallen_watch")
-	var gob := _by_id(w, "cave_gob_a")
+	var w := _built("ashbrook_vale")
+	var gob := _by_id(w, "road_gob_a")
 	gob.dead = true
 	gob.hp = 0
 	w["party"][0].abilities["str"] = 30
 	assert_true(Interact.pick_up_corpse(w, w["party"][0], gob)["ok"])
 	var w2 := _own(SaveGame.rebuild(SaveGame.parse(JSON.stringify(SaveGame.snapshot(w)))))
-	assert_true(_by_id(w2, "cave_gob_a") == null, "챙긴 시체가 산 채로 돌아오지 않는다")
+	assert_true(_by_id(w2, "road_gob_a") == null, "챙긴 시체가 산 채로 돌아오지 않는다")
 
 
 func test_companion_who_stays_is_still_there_after_load() -> void:
-	var w := _built("fallen_watch")
+	var w := _built("ashbrook_vale")
 	var m: Node = w["party"][1]
 	var who := str(m.name)
 	var at: Vector2i = w["grid"].cell_of(m)
@@ -239,7 +239,7 @@ func test_the_dead_do_not_reappear_on_the_next_map() -> void:
 	assert_true(_by_id(_built("vartan_march", {"dead_torvan": true, "dead_bruna": true}), "torvan") == null, "영입 전에 죽은 토르방")
 	assert_true(_by_id(_built("ember_road", {"dead_isern": true}), "isern") == null)
 	assert_true(_by_id(_built("vartan_march", {"torvan_captain_killed": true}), "bors") == null, "토르방이 갚은 보르스")
-	var w := _built("fallen_watch")
+	var w := _built("ashbrook_vale")
 	var t := _by_id(w, "torvan")
 	t.dead = true
 	w["explore"].record_story_deaths()

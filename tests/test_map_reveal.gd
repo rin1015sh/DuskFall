@@ -45,21 +45,21 @@ func test_reveal_around_party_and_keeps_record() -> void:
 
 
 func test_waypoints_found_nearby_and_fast_travel_same_map() -> void:
-	var b := WorldBuilder.build("fallen_watch")
+	var b := WorldBuilder.build("ashbrook_vale")
 	_own_all(b)
 	var w: Dictionary = b["world"]
 	MapReveal.update(w)
-	assert_true(MapReveal.found(w, "fallen_watch", "watch_yard"), "시작 자리 옆 길잡이 지점")
-	assert_false(MapReveal.found(w, "fallen_watch", "south_trail"))
+	assert_true(MapReveal.found(w, "ashbrook_vale", "vale_gate"), "시작 자리 옆 길잡이 지점")
+	assert_false(MapReveal.found(w, "ashbrook_vale", "farm_lane"))
 	var list := MapReveal.travel_targets(w)
 	assert_eq(list.size(), 1)
-	assert_eq(list[0]["id"], "watch_yard")
+	assert_eq(list[0]["id"], "vale_gate")
 	assert_eq(MapReveal.blocked_reason(w), "", "적이 안 보면 갈 수 있다")
-	MapReveal.teleport(w, Vector2i(5, 16))
+	MapReveal.teleport(w, Vector2i(52, 106))
 	var g: Node = w["grid"]
 	for c: Node in b["party"]:
-		assert_true(g.distance(g.cell_of(c), Vector2i(5, 16)) <= 2, "파티가 그 둘레로")
-	assert_true(MapReveal.found(w, "fallen_watch", "south_trail"), "도착하면 그 지점도 찾는다")
+		assert_true(g.distance(g.cell_of(c), Vector2i(52, 106)) <= 2, "파티가 그 둘레로")
+	assert_true(MapReveal.found(w, "ashbrook_vale", "farm_lane"), "도착하면 그 지점도 찾는다")
 	w["turns"].in_combat = true
 	assert_eq(MapReveal.blocked_reason(w), "in_combat")
 	w["turns"].in_combat = false
@@ -93,7 +93,7 @@ func test_blocked_when_enemy_watches() -> void:
 
 
 func test_fast_travel_to_other_map_waypoint() -> void:
-	var b := WorldBuilder.build("fallen_watch")
+	var b := WorldBuilder.build("ashbrook_vale")
 	_own_all(b)
 	var w: Dictionary = b["world"]
 	var party: Array = b["party"]

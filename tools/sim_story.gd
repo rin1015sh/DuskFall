@@ -8,7 +8,7 @@ extends SceneTree
 
 const Walker := "res://tools/sim_story_walk.gd"
 const ROUTES := {
-	"talk": {"style": "talk", "recruit": true},
+	"talk": {"style": "talk", "recruit": true, "want": {"recruit_tis": "covered"}},
 	"fight": {"style": "fight", "recruit": true, "want": {"vesperon_last": "fight", "last_bell": "free_fell"}},
 	"min": {"style": "talk", "recruit": true, "min": true},
 	"min_fight": {"style": "fight", "recruit": true, "min": true, "want": {"vesperon_last": "fight", "last_bell": "free_fell"}},
@@ -25,13 +25,13 @@ const ROUTES := {
 	"seat": {"style": "talk", "recruit": true, "want": {"vesperon_last": "claim", "last_bell": "player", "sayra_last": "lower"}},
 }
 ## 이야기 차례. 허브(호박 평원)는 곁 맵을 하나씩 다녀온다
-const ORDER := ["tithe_cells", "fallen_watch", "ashbrook_vale", "ember_road", "vartan_march", "amber_fields", "house_of_evening", "amber_fields", "old_observatory",
+const ORDER := ["tithe_cells", "ashbrook_vale", "ember_road", "vartan_march", "amber_fields", "house_of_evening", "amber_fields", "old_observatory",
 	"amber_fields", "seventh_gate", "amber_fields", "olune_sanctum", "amber_fields", "amber_garden", "amber_fields", "calledan", "gnomon"]
 ## 월드 확장 여섯 지역을 모두 들르는 길(본편은 꼭 지나야 하는 곳만)
 const REGIONS := ["drowned_bells", "noonhold", "lent_market", "greyear_warren", "starwreck", "lightless_gaol"]
-const ORDER_SIDE := ["tithe_cells", "fallen_watch", "ashbrook_vale", "drowned_bells", "ashbrook_vale", "ember_road", "noonhold", "ember_road", "vartan_march", "amber_fields",
+const ORDER_SIDE := ["tithe_cells", "ashbrook_vale", "drowned_bells", "ashbrook_vale", "ember_road", "noonhold", "ember_road", "vartan_march", "amber_fields",
 	"lent_market", "amber_fields", "greyear_warren", "amber_fields", "starwreck", "amber_fields", "calledan", "lightless_gaol", "calledan", "gnomon"]
-const ORDER_MIN := ["tithe_cells", "fallen_watch", "ashbrook_vale", "ember_road", "vartan_march", "amber_fields", "calledan", "gnomon"]
+const ORDER_MIN := ["tithe_cells", "ashbrook_vale", "ember_road", "vartan_march", "amber_fields", "calledan", "gnomon"]
 
 var _done := false
 var args := {}

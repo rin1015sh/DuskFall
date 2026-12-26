@@ -9,24 +9,33 @@
 
 | 이름 | 종류 | 뜻 | 켜는 곳 | 읽는 곳 |
 | --- | --- | --- | --- | --- |
-| `tc_prisoner` | 플래그 | 감방에서 깨어남(튜토리얼로 시작) | 컷신 `cells_wake` | 컷신 `watch_arrive`·`watch_from_below`<br>`dying_merchant` 선택지<br>배움 카드 |
+| `tc_prisoner` | 플래그 | 감방에서 깨어남(튜토리얼로 시작) | 컷신 `cells_wake` | 컷신 `vale_arrive`·`vale_from_below`<br>`dying_merchant` 선택지<br>배움 카드 |
 | `tc_tis_joined` | 플래그 | 티스와 잠깐 함께 나감(영입 아님) | `tc_tis` | `recruit_tis` 시작<br>기름 창고의 조장(spawn when) |
 | `tc_tis_gold`·`tc_tis_caught`·`tc_tis_asked` | 플래그 | 티스가 금화를 가져감 / 손을 붙잡힘 / 함께 가자는 말을 들음 | `tc_tis_exit` | `recruit_tis` 선택지(2단계에서 더 씀) |
 | `tc_freed_corin`·`tc_left_corin`·`tc_braced`·`tc_tis_helped` | 플래그 | 갇힌 부녀를 꺼냄 / 두고 감 / 등으로 받침 / 티스가 도움 | `tc_trapped` | `tc_tis_exit` 시작, deeds, 퀘스트 `mq_cells` |
 | `bruna_graves_laid`·`bruna_camp_funeral` | 플래그 | 사당의 죽은 이들을 다 눕힘 / 캠프에서 장례 | 조우 `ab_shrine`·`recruit_bruna_camp` | `recruit_bruna`, 퀘스트 `shrine_graves` |
-| `goblin_toll_passed` | 플래그 | 공터 고블린과 말로 길을 틈(기존) | `goblin_toll` | 퀘스트 `fallen_watch_goblins` |
-| `knows_cave_chest` | 플래그 | 동굴 잠긴 식량 상자를 앎(기존) — 맵 flag_effects mark | `goblin_toll` | 퀘스트 `fallen_watch_goblins` |
-| `knows_cave_ledge` | 플래그 | 동굴 바위 턱의 숨은 고블린(기존) | 기존 대화·조사(현행 유지) | 퀘스트 `fallen_watch_goblins`<br>fallen_watch flag_effects |
+| `goblin_toll_passed` | 플래그 | 공터 고블린과 말로 길을 틈(기존) | `goblin_toll` | 퀘스트 `road_goblins` |
+| `knows_wagon_chest` | 플래그 | 마차의 잠긴 식량 궤짝을 앎 — 맵 flag_effects mark | `goblin_toll` | 퀘스트 `road_goblins` |
+| `knows_brush_goblin` | 플래그 | 동쪽 덤불의 숨은 고블린 | 기존 대화·조사(현행 유지) | 퀘스트 `road_goblins`<br>ashbrook_vale flag_effects |
 | `bandit_toll_passed` | 플래그 | 다리 통행소를 싸우지 않고 지남(기존) | bandit_toll(기존) | 퀘스트 `ashbrook_toll` |
 | `tower_bluff` | 플래그 | 통행소에서 탑의 두목이 보냈다고 속임(기존) | bandit_toll(기존) | 퀘스트 `ashbrook_toll` |
 | `thoughts` | 태그·엔진 | 주문 '속마음 읽기' 해금 태그(기존) | 엔진(주문 dialogue_unlock) | `goblin_toll` 선택지 |
 | `goblin_bluffing` | 태그 | 고블린 두목이 허세임을 간파 | `goblin_toll(auto)` | `goblin_toll` 선택지 |
 | `goblin_starving` | 태그 | 고블린이 굶주렸음을 간파 | `goblin_toll(auto)` | `goblin_toll` 선택지 |
-| `goblins_fed_watch` | 플래그 | 그루샥 무리에게 식량을 나누기로 함 → 움푹 땅 평화 갈래 | `goblin_toll` | `greyear_hollow` 선택지<br>퀘스트 `ashbrook_hollow`<br>퀘스트 `fallen_watch_goblins` |
+| `goblins_fed_watch` | 플래그 | 그루샥 무리에게 식량을 나누기로 함 → 움푹 땅 평화 갈래 | `goblin_toll` | `greyear_hollow` 선택지<br>퀘스트 `ashbrook_hollow`<br>퀘스트 `road_goblins` |
+| `grushak_ran` | 플래그 | 그루샥이 반쯤 다쳐 무리와 달아남 | 스폰 retreat | `recruit_torvan` 시작, 퀘스트 `road_goblins` |
 | `heard_ashbrook_healer` | 플래그 | 잿개울 사당의 치유사 소문 | `dying_merchant` | 퀘스트 `mq_halfsun`<br>퀘스트 `mq_healer` |
-| `found_wooden_horse` | 태그 | 행렬 짐 더미에서 나무 말 인형 발견 | fallen_watch 조사 `caravan_packs`(새 examine, 아이템 wooden_horse) | `recruit_torvan` 선택지 |
+| `found_wooden_horse` | 태그 | 행렬 짐 더미에서 나무 말 인형 발견 | ashbrook_vale 조사 `caravan_packs`(새 examine, 아이템 wooden_horse) | `recruit_torvan` 선택지 |
 | `torvan_leg_hurt` | 태그 | 토르방의 다친 다리를 알아봄 | `recruit_torvan(auto)` | `recruit_torvan` 선택지 |
 | `torvan_sees_mark` | 태그 | 토르방이 낙인을 알아봄 | `recruit_torvan(auto)` | `recruit_torvan` 선택지 |
+| `wagon_latch_known` | 플래그 | 궤짝 바닥 고리를 앎(자물쇠가 열림) | `dying_merchant`·`dead_caravan` | ashbrook_vale flag_effects |
+| `torvan_met`·`isern_met`·`tis_met` | 플래그 | 만남 — 이때부터 곁에서 한 일을 본다 | 첫 대화 | regard.json `met`, 스폰 posts, 퀘스트 |
+| `torvan_asked`·`torvan_knows_cargo`·`torvan_told_freed`·`torvan_leg_tended` | 플래그 | 같이 가자고 함 / 짐이 사람이었다고 말함 / 꺼낸 부녀 이야기 / 다리를 봐 줌 | `recruit_torvan`·`torvan_graves` | 같은 대화, 퀘스트 `torvan_thirteen` |
+| `torvan_graves_done`·`torvan_unsure`·`torvan_pushed`·`torvan_at_march` | 플래그 | 무덤을 같이 팜 / 아직 모르겠다고 함 / 위협이 안 통함 / 바르탄 캠프에서 만남 | `torvan_graves`·`recruit_torvan_march` | 같은 대화, 스폰 when |
+| `isern_line_shrine`·`_farm`·`_bridge` | 태그 | 떼어 간 석 줄을 찾음 | ashbrook_vale 조사 셋 | `recruit_isern`, 퀘스트 `watch_inscription` |
+| `isern_asked`·`isern_got_*`·`isern_lied`·`isern_lines_done`·`isern_at_wagon` | 플래그 | 부탁받음 / 한 줄씩 건넴 / 지어냄 / 석 줄 완성 / 불탄 마차에서 만남 | `recruit_isern`·`recruit_isern_wagon` | 같은 대화, 스폰 when |
+| `tis_owes`·`tis_covered`·`tis_outconned`·`tis_shared_mark` | 플래그 | 티스가 빚을 짐(고갯길에서 기다림)과 그 까닭 | `recruit_tis` | 스폰 posts, `tis_road` |
+| `tis_coerced`·`tis_road_met`·`tis_at_march` | 플래그 | 협박당해 달아남 / 고갯길에서 만남 / 먼저 떠남 | `recruit_tis`·`tis_road` | `recruit_tis_camp` 시작 |
 | `torvan_recruited` | 플래그 | 토르방 영입 | `recruit_torvan` | 퀘스트 `cq_torvan`<br>companions.md [C-토르방-1] 시작 조건 |
 | `torvan_coerced` | 플래그 | 위협으로 영입 — 1막 첫 캠프 대화 하나가 닫힘 | `recruit_torvan` | `camp_torvan_act1` 선택지<br>companions.md 1막 캠프 대화(토르방) 분기 |
 | `torvan_horse_returned` | 플래그 | 나무 말을 돌려줌 — 딸 이야기가 처음 나오는 열쇠 | `recruit_torvan` | `camp_torvan_act1` 선택지<br>companions.md 1막 캠프 대화 '리네' 해금 |

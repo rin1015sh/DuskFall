@@ -3,7 +3,7 @@
 from region import *
 W0,H0=48,30; X,Y=1,1
 r=Region("tithe_cells",("초소 지하 감방","The Cells Below the Watch"),W0,H0,1701,1,1,4.0,
- "튜토리얼(2026-12-26). 바르탄의 수금꾼들이 경계로 넘길 사람을 모아 두는 지하 감방 — 플레이어는 까닭을 모른다(첫 시간에는 바르탄 이름을 말하지 않는다). 감방 → 복도(등 돌린 간수) → 압수품 창고 → 초소 → 기름 창고 → 무너진 통로 → 계단 → fallen_watch. 깃발 tc_*.",
+ "튜토리얼(2026-12-26). 바르탄의 수금꾼들이 경계로 넘길 사람을 모아 두는 지하 감방 — 플레이어는 까닭을 모른다(첫 시간에는 바르탄 이름을 말하지 않는다). 감방 → 복도(등 돌린 간수) → 압수품 창고 → 초소 → 기름 창고 → 무너진 통로 → 계단 → ashbrook_vale 남쪽 길. 깃발 tc_*.",
  {"air":{"motes":[["dust",2]],"density":0.8,"haze":0.08,"mist_col":[0.6,0.52,0.42],"mist":[0.8,1.2,0.15,0.03]},
   "moods":[{"exposure":1.06,"tint":[1.06,0.98,0.88],"shadow":[0.66,0.7,0.86]},{"zone":"oil_store","exposure":1.04,"tint":[1.12,0.98,0.82],"shadow":[0.7,0.66,0.76]},{"zone":"fallen_way","exposure":1.0,"tint":[0.94,0.98,1.06],"shadow":[0.62,0.7,0.88]}]})
 r.d["light"]="dim"
@@ -87,7 +87,7 @@ col("collector_a",(31,6),(0,1),("수금꾼","Collector"),g="guard"); col("collec
 col("carter",(29,17),(1,0),("짐꾼","Carter"),g="oil",lk={"hair":"#2a2420"}); col("lookout",(41,17),(-1,0),("다락의 쇠뇌잡이","Loft Crossbowman"),g="oil",m="bandit"); col("foreman",(35,17),(0,-1),("수금꾼 조장","Head Collector"),g="oil",when=["tc_tis_joined"],lk={"head":{"shape":"hood","color":"#7a3a2a"}})
 r.npc("corin",A(8,20),"tc_trapped",("들보에 깔린 남자","The Man Under the Beam"),look("#c8a080","#4a3020","#7a6a50",None,["shawl"],"#8a7a5a"),story="tc_corin",faction="tc_prisoners",when=["!tc_freed_corin"])
 r.npc("bessa",A(9,20),"tc_trapped",("돌을 파내는 아이","The Child Digging"),look("#d8b090","#6a3a1e","#6a5a6a","hair_braid",["scarf"],"#a84038"),faction="tc_prisoners",when=["!tc_freed_corin"],f=(-1,0))
-r.exit([A(x,23) for x in(2,3,4)],"fallen_watch","cells_entry","계단을 올라 밖으로","Up the stairs and out")
+r.exit([A(x,23) for x in(2,3,4)],"ashbrook_vale","cells_entry","계단을 올라 밖으로","Up the stairs and out")
 for z,n,sz,rw in(("belongings",("압수품 창고","The Confiscation Room"),"small",None),("guardroom",("수금꾼의 방","The Collectors' Room"),"small","combat_close_major"),("ledger_room",("장부방","The Ledger Room"),"small",None),("oil_store",("기름 창고","The Oil Store"),"small","combat_close_main"),("fallen_way",("무너진 통로","The Fallen Passage"),"small",None)): r.meta(z,n,sz,rw)
 r.add("flag_effects",{"flag":"tc_cell_open","effects":[{"type":"unlock","object":"cell_a"},{"type":"mark","object":"cell_a","text":T("열린 감방 문","The open cell door")}]})
 r.extra={"confiscate":"belongings_chest"}
@@ -99,8 +99,4 @@ cut("cells_wake","tithe_cells",{"arrive":True},[
  {"light":{"exposure":1.0,"tint":[1.06,0.98,0.88]},"light_sec":1.6,"wait":1.2,"text":T("그리고 당신의 손등에 [gold]잿빛 반쪽 해[/gold]가 떠올랐습니다. 아프지는 않습니다.","And on the back of your hand, [gold]half a grey sun[/gold] came up. It doesn't hurt.")},
  {"cam":A(9,4),"zoom":1.0,"sec":2.0,"title":T("초소 지하 감방","The Cells Below the Watch"),"sub":T("해가 흔들린 밤","The night the sky lurched")},
  {"cam":A(3,3),"zoom":1.0,"sec":1.4}],set=["tc_prisoner"])
-cut("watch_from_below","fallen_watch",{"arrive":True},[
- {"cam":[5,9],"zoom":1.5,"cut":True,"fade":1,"fade_sec":0.0,"wait":1.0,"text":T("계단 끝의 문을 밀자 [slow]바깥 공기[/slow]가 들어옵니다. 사흘 만입니다.","You push the door at the top of the stairs, and [slow]outside air[/slow] comes in. The first in three days.")},
- {"fade":0,"fade_sec":0.9,"sfx":"far_bell","wait":1.6},
- {"cam":[24,15],"zoom":0.5,"sec":4.0,"title":T("무너진 초소","The Fallen Watch"),"sub":T("감방 위의 탑은 그날 밤 골짜기 위로 쓰러졌다","The tower above the cells came down across the ridge that same night")},
- {"cam":[8,10],"zoom":1.0,"sec":2.2,"text":T("북쪽 길에 마차 여러 대가 뒤집혀 있습니다. 창살 달린 마차도 한 대 있습니다. 당신이 실려 온 마차입니다.","Several wagons lie overturned on the north road. One of them has bars. It's the one that brought you here.")}],req=["tc_prisoner"])
+# 밖으로 나온 첫 장면은 골짜기 쪽 data/cutscenes/vale_from_below.json

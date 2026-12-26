@@ -26,7 +26,7 @@ func test_world_keys_cover_travel_carry() -> void:
 
 
 func test_rebuild_other_map_keeps_world() -> void:
-	var b := WorldBuilder.build("fallen_watch")
+	var b := WorldBuilder.build("ashbrook_vale")
 	_own_all(b)
 	var w: Dictionary = b["world"]
 	var party: Array = b["party"]
@@ -34,10 +34,10 @@ func test_rebuild_other_map_keeps_world() -> void:
 	party[1].hp = 3
 	Shop.stock(w, "camp_quartermaster")
 	w["shop_stock"]["camp_quartermaster"]["honeyed_ham"] = 0  # 다 사 감
-	var gob: Node = b["foes"].filter(func(c: Node) -> bool: return c.name == "cave_gob_a")[0]
+	var gob: Node = b["foes"].filter(func(c: Node) -> bool: return c.name == "road_gob_a")[0]
 	gob.dead = true
 	# 캠프에 갔다가(맵 상태 맡김) 캠프에서 저장
-	w["return_to"] = {"map": "fallen_watch", "cell": [6, 6]}
+	w["return_to"] = {"map": "ashbrook_vale", "cell": [79, 133]}
 	var carry := Travel.leave(w)
 	for c: Node in party:
 		w["grid"].remove(c)
@@ -45,8 +45,8 @@ func test_rebuild_other_map_keeps_world() -> void:
 	_own_all(camp)
 	var snap := _roundtrip(SaveGame.snapshot(camp["world"]))
 	assert_false(snap.is_empty(), "JSON 왕복")
-	assert_true(snap["world"]["map_states"].has("fallen_watch"), "다른 맵 상태도 저장")
-	assert_false(snap["world"]["map_states"]["fallen_watch"]["world"].has("map_states"), "맵 상태가 겹겹이 커지지 않는다")
+	assert_true(snap["world"]["map_states"].has("ashbrook_vale"), "다른 맵 상태도 저장")
+	assert_false(snap["world"]["map_states"]["ashbrook_vale"]["world"].has("map_states"), "맵 상태가 겹겹이 커지지 않는다")
 	# 새로 짓기(시작 화면 '이어하기'와 같은 경로)
 	var r := SaveGame.rebuild(snap)
 	_own_all(r)
@@ -57,20 +57,20 @@ func test_rebuild_other_map_keeps_world() -> void:
 	assert_eq(int(r["party"][0].inventory["gold"]), 321, "소지품")
 	assert_eq(r["party"][1].hp, 3, "HP")
 	assert_eq(int(w2["shop_stock"]["camp_quartermaster"]["honeyed_ham"]), 0, "상점 재고(불러와도 다시 차지 않는다)")
-	assert_eq(w2["return_to"]["map"], "fallen_watch", "캠프에서 돌아갈 자리")
+	assert_eq(w2["return_to"]["map"], "ashbrook_vale", "캠프에서 돌아갈 자리")
 	# 돌아가면 쓰러뜨린 적은 그대로
 	var carry2 := Travel.leave(w2)
 	for c: Node in r["party"]:
 		w2["grid"].remove(c)
-	var back := Travel.enter("fallen_watch", r["party"], carry2, "return")
+	var back := Travel.enter("ashbrook_vale", r["party"], carry2, "return")
 	_own_all(back)
-	var gob2: Node = back["foes"].filter(func(c: Node) -> bool: return c.name == "cave_gob_a")[0]
+	var gob2: Node = back["foes"].filter(func(c: Node) -> bool: return c.name == "road_gob_a")[0]
 	assert_true(gob2.dead, "맵 상태가 불러오기를 거쳐도 남는다")
 	load("res://scripts/rules/spellcasting.gd").instances.clear()
 
 
 func test_resting_companion_and_surfaces_saved() -> void:
-	var b := WorldBuilder.build("fallen_watch")
+	var b := WorldBuilder.build("ashbrook_vale")
 	_own_all(b)
 	var w: Dictionary = b["world"]
 	var comp: Node = Builder.build(Builder.default_spec("wizard", 1))["creature"]
@@ -95,15 +95,12 @@ func test_resting_companion_and_surfaces_saved() -> void:
 
 
 func test_carried_torch_survives_load() -> void:
-	# 맵 자리의 횃불(fallen_watch 전사)은 파티를 저장 명세로 다시 만들 때 사라졌었다
-	var b := WorldBuilder.build("fallen_watch")
+	# 들고 있는 횃불은 파티를 저장 명세로 다시 만들 때 사라졌었다
+	var b := WorldBuilder.build("ashbrook_vale")
 	_own_all(b)
 	var w: Dictionary = b["world"]
-	var fighter: Node = null
-	for src: Dictionary in w["grid"].light_sources:
-		if src.get("creature") != null:
-			fighter = src["creature"]
-	assert_true(fighter != null, "fallen_watch 전사는 횃불을 든다")
+	var fighter: Node = b["party"][0]
+	w["grid"].light_sources.append({"id": "carried_fighter", "cell": w["grid"].cell_of(fighter), "creature": fighter, "bright": 4, "dim": 4})
 	var r := SaveGame.rebuild(_roundtrip(SaveGame.snapshot(w)))
 	_own_all(r)
 	var held := false
@@ -115,14 +112,14 @@ func test_carried_torch_survives_load() -> void:
 
 
 func test_old_v1_save_still_reads() -> void:
-	var b := WorldBuilder.build("fallen_watch")
+	var b := WorldBuilder.build("ashbrook_vale")
 	_own_all(b)
 	var snap := _roundtrip(SaveGame.snapshot(b["world"]))
 	snap["version"] = 1
 	snap.erase("surfaces")
 	var r := SaveGame.rebuild(_roundtrip(snap))
 	_own_all(r)
-	assert_eq(r["world"]["map_id"], "fallen_watch")
+	assert_eq(r["world"]["map_id"], "ashbrook_vale")
 	assert_eq(r["party"].size(), b["party"].size())
 	load("res://scripts/rules/spellcasting.gd").instances.clear()
 
@@ -134,14 +131,14 @@ func test_parse_rejects_non_save() -> void:
 
 
 func test_write_read_file_atomic() -> void:
-	var b := WorldBuilder.build("fallen_watch")
+	var b := WorldBuilder.build("ashbrook_vale")
 	_own_all(b)
 	var snap := SaveGame.snapshot(b["world"])
 	snap["meta"] = SaveGame.header(b["world"])
 	assert_eq(SaveGame.write_snap("zz_test", snap), OK)
 	assert_false(FileAccess.file_exists(SaveGame.path_of("zz_test") + ".tmp"), "임시 파일이 남지 않는다")
 	var back := SaveGame.read("zz_test")
-	assert_eq(back["meta"]["map_id"], "fallen_watch")
+	assert_eq(back["meta"]["map_id"], "ashbrook_vale")
 	SaveGame.delete("zz_test")
 	assert_false(FileAccess.file_exists(SaveGame.path_of("zz_test")))
 	load("res://scripts/rules/spellcasting.gd").instances.clear()

@@ -14,6 +14,7 @@ const Physics := preload("res://scripts/rules/physics.gd")
 const Plates := preload("res://scripts/rules/plates.gd")
 const Secrets := preload("res://scripts/rules/secrets.gd")
 const Banter := preload("res://scripts/rules/banter.gd")
+const StorySpawns := preload("res://scripts/rules/story_spawns.gd")
 const ZoneTalk := preload("res://scripts/rules/zone_talk.gd")
 const Trespass := preload("res://scripts/rules/trespass.gd")
 const Law := preload("res://scripts/rules/law.gd")
@@ -295,6 +296,7 @@ func _on_enter_tile(c: Object, cell: Vector2i) -> void:
 		Plates.on_party_enter(world, c)  # 숨은 압력판·숨은 통로 자동 지각(함정과 같은 규칙)
 		Secrets.on_party_enter(world, c)
 		_check_discovery(cell)
+		StorySpawns.walk_posts(world)  # 영입 전 동료가 볼일 보러 옮겨 간다
 		MapReveal.update(world)  # 큰 지도: 가 본 칸·길잡이 지점
 		ZoneTalk.on_party_enter(world, c, cell)  # 구역 진입 대화(대화 데이터 on_enter)
 		_check_trespass(c, false)

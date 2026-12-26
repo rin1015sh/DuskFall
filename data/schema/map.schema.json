@@ -970,6 +970,22 @@
               "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?(\\|!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?)*$"
             }
           },
+          "posts": {
+            "$comment": "영입 전 동료가 볼일을 따라 옮겨 다니는 자리(story_spawns.gd) — 조건이 맞는 마지막 것이 지금 자리",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["cell", "when"],
+              "properties": {
+                "cell": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}},
+                "facing": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": -1, "maximum": 1}},
+                "dialogue": {"type": "string"},
+                "when": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?(\\|!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?)*$"}}
+              }
+            }
+          },
           "look": {
             "$comment": "몬스터 인형 겉모습만 덮는다(art.doll 키 — 수치는 그대로, 2026-12-23)",
             "type": "object"

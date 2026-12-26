@@ -1,10 +1,10 @@
 {
   "schema": "dialogue_v1",
   "id": "dead_caravan",
-  "note_ko": "무너진 감시탑 행렬의 죽은 마부",
+  "note_ko": "남쪽 길 행렬의 죽은 마부",
   "speaker": {"ko": "죽은 마부", "en": "A Dead Drover"},
   "attitude": "indifferent",
-  "on_spot": {"map": "fallen_watch", "examine": "caravan_wreck", "requires": ["corpse", "!dead_caravan_done"]},
+  "on_spot": {"map": "ashbrook_vale", "examine": "caravan_wreck", "requires": ["corpse", "!dead_caravan_done"]},
   "start": "ask",
   "nodes": [
     {"id": "ask", "text": {"ko": "죽은 마부의 턱이 삐걱 열립니다. 눈은 감긴 그대로이고, 목소리는 아주 먼 데서 오는 것처럼 들립니다. 「[wave]…묻는 말에만. 답한다.[/wave]」", "en": "The dead driver's jaw creaks open, but the eyes stay shut. The voice sounds as if it's coming from a long way off. \"[wave]...Only what is asked. I will answer.[/wave]\""}, "options": [
@@ -19,7 +19,7 @@
     {"id": "a1", "text": {"ko": "「작은 손. 빵을 먼저 집었다. 그다음에 나를 봤다. [slow]울면서 찔렀다.[/slow]」", "en": "\"Small hands. They took the bread first. Then they saw me. [slow]It was crying when it stabbed.[/slow]\""}, "effects": [{"type": "set_flag", "flag": "dead_caravan_q1"}, {"type": "set_flag", "flag": "goblin_starving"}], "options": [
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "ask"}
     ]},
-    {"id": "a2", "text": {"ko": "「절벽 위 큰 것이 목에 건 열쇠. 우리 상자 열쇠. 동굴에 있다. 훈제한 것. 겨울 것.」", "en": "\"The key the big one wears, up on the cliff. It opens our chest. In the cave. Smoked meat. For the winter.\""}, "effects": [{"type": "set_flag", "flag": "dead_caravan_q2"}, {"type": "set_flag", "flag": "knows_cave_chest"}], "options": [
+    {"id": "a2", "text": {"ko": "「마차 궤짝. 바닥에 고리. 당기면 열린다. 훈제한 것. 빵. 겨울 것.」", "en": "\"The chest on the wagon. A ring underneath. Pull it and it opens. Smoked meat. Bread. For the winter.\""}, "effects": [{"type": "set_flag", "flag": "dead_caravan_q2"}, {"type": "set_flag", "flag": "knows_wagon_chest"}, {"type": "set_flag", "flag": "wagon_latch_known"}], "options": [
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "ask"}
     ]},
     {"id": "rest", "text": {"ko": "턱이 천천히 닫힙니다. 손을 대 보니 손등에 난 반원 자국부터 식어 가고 있습니다.", "en": "The jaw slowly closes. When you touch the hand, the half-circle on the back of it is the first part to go cold."}, "effects": [{"type": "set_flag", "flag": "dead_caravan_done"}], "end": true}

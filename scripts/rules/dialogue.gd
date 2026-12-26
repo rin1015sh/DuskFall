@@ -361,7 +361,7 @@ func _apply(effects: Array) -> void:
 			"pocket":
 				load("res://scripts/rules/pickpocket.gd").act(world, str(e["do"]), npc)
 			"regard":
-				Deeds.mark(world, e["marks"])
+				Deeds.mark(world, e["marks"], false, false, str(e.get("who", "")))
 			"standing":
 				Deeds.shift(world, str(e["community"]), int(e["add"]), e.get("why", {}))
 			"xp":

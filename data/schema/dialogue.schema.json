@@ -404,7 +404,7 @@
           "pattern": "^[a-z][a-z0-9_]*$"
         },
         "who": {
-          "$comment": "leave_party: 떠나는 동료의 스폰 id(없으면 대화 상대)",
+          "$comment": "leave_party: 떠나는 동료의 스폰 id(없으면 대화 상대) · regard: 이 사람만 듣는다(말해 준 일 — 합류 전이어도)",
           "type": "string",
           "pattern": "^[a-z][a-z0-9_]*$"
         },

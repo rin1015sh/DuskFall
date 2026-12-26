@@ -1,0 +1,34 @@
+{
+ "schema": "dialogue_v1",
+ "id": "recruit_isern_wagon",
+ "note_ko": "[1-13] 불탄 마차의 이세른 — 1막의 마지막 기회. 궤짝의 계산서(wreck_calc_found)를 보여 주면 합류. 거짓말로 마음이 상했으면 사과나 약속이 필요하다. 표석에서 못 만났으면 stranger.",
+ "speaker": {"ko": "이세른 몰라스", "en": "Isern Mollas"},
+ "attitude": "indifferent",
+ "start": "greet",
+ "starts": [{"requires": ["!isern_met"], "node": "stranger"}],
+ "nodes": [
+  {"id": "greet", "text": {"ko": "재 속에 쪼그려 앉은 이세른이 손가락에 침을 묻혀 탄 종이를 넘깁니다. 「세 줄은 다 못 봤지만, 돌은 어디 안 가니까요. 종이는 타고요. 순서를 정하는 건 제가 잘해요.」", "en": "Isern is crouched in the ash, licking a finger to turn a scorched page. \"I never did see all three lines, but stone stays where it is. Paper burns. I am good at putting things in order.\""}, "effects": [{"type": "set_flag", "flag": "isern_at_wagon"}], "says": [{"requires": ["cool:isern"], "text": {"ko": "재 속에 쪼그려 앉은 이세른이 당신을 알아보고도 인사를 고르지 못합니다. 「…안녕하세요. 정확히는, 그 말로 충분한지 모르겠네요.」", "en": "Isern, crouched in the ash, recognizes you and can't settle on a greeting. \"...Hello. To be precise, I am not sure that covers it.\""}}], "options": [
+   {"text": {"ko": "이 계산서도 거기서 나온 거예요?", "en": "Is this calculation sheet from the same lot?"}, "requires": ["wreck_calc_found"], "goto": "calc"},
+   {"text": {"ko": "내가 하나 보태 줄까요? 뭘 찾는데요?", "en": "Want a hand? What are you looking for?"}, "goto": "ask"},
+   {"text": {"ko": "(자리를 뜬다)", "en": "(Walk away)"}, "goto": "leave"}
+  ]},
+  {"id": "stranger", "text": {"ko": "불탄 마차의 재 속에 엘프 하나가 쪼그려 앉아 있습니다. 당신 그림자가 종이 위에 떨어지자 손만 휘휘 젓습니다. 「그림자 좀 치워 줄래요? 글자가 안 보여서요.」 그 손등에 [gold]잿빛 반원[/gold]이 있습니다.", "en": "An elf is crouched in the ashes of the burnt wagon. When your shadow falls across the page she only flaps a hand at you. \"Would you kindly move your shadow? I can't see the letters.\" There is [gold]a grey half-circle[/gold] on the back of that hand."}, "effects": [{"type": "set_flag", "flag": "isern_met"}, {"type": "set_flag", "flag": "isern_at_wagon"}], "options": [
+   {"text": {"ko": "이 계산서도 거기서 나온 거예요?", "en": "Is this calculation sheet from the same lot?"}, "requires": ["wreck_calc_found"], "goto": "calc"},
+   {"text": {"ko": "뭘 찾는데요?", "en": "What are you looking for?"}, "goto": "ask"},
+   {"text": {"ko": "(자리를 뜬다)", "en": "(Walk away)"}, "goto": "leave"}
+  ]},
+  {"id": "ask", "text": {"ko": "「천문원 계산서요. 이 마차가 나르던 것 중에 한 장이 [b]궤짝[/b]에 있다는데, 궤짝은 잠겼고 저는 자물쇠를 글로만 배웠어요.」", "en": "\"A calculation sheet from the Observatory. One of the things this wagon was carrying should be in the [b]strongbox,[/b] but it is locked, and I have only ever read about locks.\""}, "options": [
+   {"text": {"ko": "찾아볼게요.", "en": "I'll see what I can do."}, "goto": "leave"}
+  ]},
+  {"id": "calc", "text": {"ko": "이세른이 종이를 받아 들고 읽습니다. 아니, 읽는 것보다 눈이 먼저 갑니다. 「…맞아요. 이거예요.」 서명 위에 엄지가 얹혀 있어서 글자가 보이지 않습니다. 「이 계산이 가리키는 데로 가야겠어요. 혼자 갈 거리는 아니네요. …물어보는 거예요, 지금.」", "en": "Isern takes the page and reads. No, her eyes get there before the reading does. \"...Yes. This is it.\" Her thumb has come to rest over the signature, so you can't see the letters. \"I shall have to go where this points. It is not a distance to go alone. ...That was a question, by the way.\""}, "options": [
+   {"text": {"ko": "같은 방향이네요. 우연히.", "en": "Then we're going the same way. By coincidence."}, "requires": ["!cool:isern"], "goto": "join"},
+   {"text": {"ko": "표석에서 지어낸 말, 미안했어요. 같이 가요.", "en": "I'm sorry I made things up, back at the stone. Come with us."}, "requires": ["cool:isern", "isern_lied"], "goto": "join_cold"},
+   {"text": {"ko": "같이 가요. 못 믿겠으면 내 말은 다 받아 적어요.", "en": "Come with us. If you don't trust me, write down everything I say."}, "requires": ["cool:isern", "!isern_lied"], "goto": "join_cold"},
+   {"text": {"ko": "혼자 가세요.", "en": "You'll have to go alone."}, "goto": "leave"}
+  ]},
+  {"id": "join", "text": {"ko": "「정확히는, 우연은 아니에요.」 이세른이 재를 털고 일어납니다. 소매가 까맣습니다. 「그래도 그렇게 말해 줘서 고마워요.」", "en": "\"To be precise, it is not a coincidence.\" Isern gets up and brushes off the ash. Her sleeves are black with it. \"But thank you for calling it one.\""}, "effects": [{"type": "set_flag", "flag": "isern_recruited"}, {"type": "recruit"}], "end": true},
+  {"id": "join_cold", "text": {"ko": "이세른이 새 장을 폅니다. 맨 위에 당신 이름을 적고 그 아래를 비워 둡니다. 「빈칸으로 시작할게요. 오늘부터요.」", "en": "Isern opens to a fresh page. She writes your name at the top and leaves the rest blank. \"We begin with an empty page. As of today.\""}, "effects": [{"type": "set_flag", "flag": "isern_recruited"}, {"type": "regard", "marks": ["honesty"], "who": "isern"}, {"type": "recruit"}], "end": true},
+  {"id": "leave", "text": {"ko": "「네.」 이세른은 벌써 다음 장을 넘기고 있습니다.", "en": "\"Yes.\" Isern is already turning to the next page."}, "end": true}
+ ],
+ "source": "original"
+}

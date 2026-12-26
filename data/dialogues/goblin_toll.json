@@ -1,58 +1,521 @@
 {
   "schema": "dialogue_v1",
   "id": "goblin_toll",
-  "note_ko": "[1-02] 공터의 회색귀 고블린 선발대 두목 그루샥(기존 대화 개정). 통행세 → 굶주림 → 식량 약속 평화 해결. 기존 플래그 goblin_toll_passed·knows_cave_chest 유지.",
-  "speaker": {"ko": "고블린 두목 그루샥", "en": "Grushak, Goblin Boss"},
+  "note_ko": "[1-02] 남쪽 길을 막은 회색귀 고블린 선발대 두목 그루샥. 통행세 → 굶주림 → 식량 약속 평화 해결. 마차 궤짝의 식량은 잠겨 있고 토르방이 막고 섰다(2026-12-26 무너진 초소에서 옮김).",
+  "speaker": {
+    "ko": "고블린 두목 그루샥",
+    "en": "Grushak, Goblin Boss"
+  },
   "attitude": "hostile",
   "start": "greet",
-  "starts": [{"requires": ["goblin_toll_passed"], "node": "settled"}],
+  "starts": [
+    {
+      "requires": [
+        "goblin_toll_passed"
+      ],
+      "node": "settled"
+    }
+  ],
   "nodes": [
-    {"id": "greet", "text": {"ko": "「[shout]멈춰![/shout] 이 길 우리 거다. 지나가려면 금화 20닢. 없으면 신발.」", "en": "\"[shout]Halt![/shout] This road ours. Twenty gold to pass. No gold, boots.\""}, "auto": [{"ability": "wis", "skill": "insight", "dc": 12, "tag": "goblin_bluffing", "line": {"ko": "큰소리를 치는데 말끝이 떨립니다. 자꾸 덤불 쪽을 돌아보지만 거기서 대답하는 놈은 없습니다. 아무래도 보이는 것만큼 수가 많지는 않은 모양입니다.", "en": "He talks big, but his voice wobbles at the end. He keeps glancing back at the bushes, and nobody there answers him. There may not be as many of them as he'd like you to think."}}, {"ability": "wis", "skill": "survival", "dc": 10, "tag": "goblin_starving", "line": {"ko": "당신은 고블린의 갈비뼈가 그대로 드러난 것을 알아차립니다. 활을 쥔 손보다 배를 움켜쥔 손에 힘이 더 들어가 있습니다. 분명 며칠은 굶었을 겁니다.", "en": "You notice that you can count every rib on the goblin. The hand clutching his belly is gripping harder than the one on his bow. He can't have eaten for days."}}], "options": [
-      {"fail_reply": {"ko": "「손해? 우리는 벌써 손해다. 그냥 보내면 오늘도 못 먹는다. 싸우면 너희 짐이라도 먹는다. [shout]쳐라![/shout]」", "en": "\"Costs us? We already lost. Let you pass, no food today. Fight, maybe we eat your bags. [shout]Get them![/shout]\""}, "text": {"ko": "우리끼리 싸워 봐야 둘 다 손해야. 그냥 보내 줘.", "en": "Fighting costs us both. Just let us pass."}, "check": {"ability": "cha", "skill": "persuasion"}, "success": "let_pass", "fail": "angry"},
-      {"fail_reply": {"ko": "그루샥이 발끈해서 활을 치켜듭니다. 「몇 안 돼도 이빨은 다 있다! 비키면 또 걷는다. 이제 안 걷는다. [shout]쳐라![/shout]」", "en": "Grushak bristles and jerks up his bow. \"Hardly any, but all got teeth! We move, we walk again. No more walking. [shout]Get them![/shout]\""}, "text": {"ko": "덤불에 숨은 놈까지 다 해도 몇 안 되잖아. 비켜.", "en": "Even counting the ones in the bushes, there's hardly any of you. Move."}, "requires": ["goblin_bluffing"], "check": {"ability": "cha", "skill": "intimidation", "dc": 12}, "success": "flee", "fail": "angry", "effects": [{"type": "inspiration_goal", "goal": "intimidate_foe"}]},
-      {"text": {"ko": "너희, 며칠 굶었지?", "en": "You haven't eaten in days, have you?"}, "requires": ["goblin_starving"], "goto": "hungry"},
-      {"text": {"ko": "(속마음 읽기) 네가 정말 원하는 게 뭐지?", "en": "(Detect Thoughts) What do you really want?"}, "requires": ["thoughts"], "goto": "secret"},
-      {"text": {"ko": "어디서 왔어? 이 근처 고블린은 아닌 것 같은데.", "en": "Where are you from? You're not from around here."}, "goto": "origin"},
-      {"text": {"ko": "자, 20닢. 세어 봐. (금화 20닢)", "en": "Here, twenty. Count it. (20 gold)"}, "goto": "paid", "cost_gold": 20},
-      {"text": {"ko": "금화 대신 칼을 주지.", "en": "You can have steel instead of gold."}, "goto": "fight"},
-      {"fail_reply": {"ko": "상자가 무릎까지 올라왔다가 손에서 미끄러져 쿵 떨어집니다. 고블린 하나가 킥킥 웃고, 그루샥의 귀가 쫑긋 섭니다. 「못 든다! 우리는 셋이서 들었다. 우리가 세다! [shout]쳐라![/shout]」", "en": "The chest gets as far as your knees, slips out of your grip and hits the ground with a thud. One of the goblins snickers, and Grushak's ears prick up. \"Can't lift it! Three of us lifted it. We're stronger! [shout]Get them![/shout]\""}, "text": {"ko": "(통행세 상자를 한 팔로 들어 올린다) 이거 몇이서 날랐어?", "en": "(Lift the toll chest with one arm) How many of you did it take to carry this?"}, "requires": ["class:barbarian|species:half_orc|species:dragonborn", "!tl_lift_said"], "check": {"ability": "str", "skill": "athletics", "dc": 12}, "success": "tl_lift", "fail": "angry"},
-      {"text": {"ko": "저 돌무더기, 새로 쌓은 거네. 이름을 알려 주면 내가 불러 줄게.", "en": "Those stones are freshly piled. Tell me the name and I'll say it for you."}, "requires": ["class:cleric|class:paladin|background:acolyte", "!tl_grave_said"], "goto": "tl_grave"},
-      {"text": {"ko": "나도 키 큰 것들 사이에서 살아. 하루 종일 무릎만 보면서.", "en": "I live among tall ones too. Nothing but knees all day."}, "requires": ["species:gnome|species:halfling|species:dwarf", "!tl_short_said"], "goto": "tl_short"}
-    ]},
-    {"id": "origin", "text": {"ko": "「[sad]해 지는 쪽. 거기 우리 굴이 있었다. 회색귀 굴. 저녁이 와서 먹었다. 굴도, 버섯밭도, 할매 동생도. 그래서 걸었다. 여기까지.[/sad]」", "en": "\"[sad]Sunset-way. Our warren was there. Greyear warren. The evening came and ate it. Warren, mushroom beds, Gran's brother. So we walked. All the way here.[/sad]\""}, "options": [
-      {"text": {"ko": "저녁이 먹었다니?", "en": "The evening ate it?"}, "goto": "origin2"},
-      {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
-    ]},
-    {"id": "origin2", "text": {"ko": "「해 안 지는 저녁. 들어가면 안 나온다. 서서 굳는다. 니브 할매가 그랬다. 할매는 서쪽 움푹 땅에 있다. 나머지 애들이랑.」", "en": "\"Evening where sun never sets. Go in, don't come out. Stand and go stiff. Gran Niv says so. Gran's in the hollow, west. With the rest of the little ones.\""}, "options": [
-      {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
-    ]},
-    {"id": "hungry", "text": {"ko": "「[sad][shake]…배고픈 게 죄냐.[/shake] 동굴 상자에 먹을 거 있다. 열쇠는 절벽 위 큰 놈이 목에 걸었다. 우리 배 다 합쳐도 그놈 배 하나다. 못 이긴다.[/sad]」", "en": "\"[sad][shake]...Is hungry a crime?[/shake] Food in the cave chest. Big one on the cliff wears the key. All our bellies together make one of his. Can't win.[/sad]\""}, "effects": [{"type": "set_flag", "flag": "knows_cave_chest"}], "options": [
-      {"fail_reply": {"ko": "「반 준다는 말, 키 큰 것들 다 한다. 상자 열면 다 들고 간다. [shake]말은 못 먹는다.[/shake] 네 짐은 먹는다. [shout]쳐라![/shout]」", "en": "\"Half, half. Tall ones all say half. Then the chest opens and they take the lot. [shake]Can't eat talk.[/shake] Can eat your bags. [shout]Get them![/shout]\""}, "text": {"ko": "상자를 열면 반은 너희 거야. 대신 길을 비켜.", "en": "I open the chest, you get half. You clear the road."}, "check": {"ability": "cha", "skill": "persuasion", "dc": 10}, "success": "deal", "fail": "angry"},
-      {"text": {"ko": "내 식량 나눠 줄게. 지금, 여기서.", "en": "I'll share my rations. Right here, right now."}, "goto": "fed"},
-      {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
-    ]},
-    {"id": "deal", "text": {"ko": "「[surprise]반? 진짜 반? …약속이다, 키 큰 것. 약속 깨면 우리가 네 신발을 먹는다.[/surprise]」", "en": "\"[surprise]Half? Real half? ...A promise, tall one. Break it and we eat your boots.[/surprise]\""}, "effects": [{"type": "set_flag", "flag": "goblin_toll_passed"}, {"type": "set_flag", "flag": "goblins_fed_watch"}, {"type": "pacify", "faction": "cave_goblins"}, {"type": "pacify"}], "end": true},
-    {"id": "fed", "text": {"ko": "고블린들이 두 손으로 빵을 받아 듭니다. 그중 한 마리가 울음을 터뜨리자 그루샥이 녀석의 뒤통수를 때립니다. 「울지 마, 멍청아. …지나가라. 서쪽 움푹 땅에 가면 할매한테 그루샥이 보냈다고 해. 그럼 안 찌른다. 아마.」", "en": "The goblins take the bread in both hands. One of them bursts out crying, and Grushak smacks it on the back of the head. \"Don't cry, idiot. ...Go on. If you go to the western hollow, tell Gran that Grushak sent you. Then she won't stab you. Probably.\""}, "effects": [{"type": "set_flag", "flag": "goblin_toll_passed"}, {"type": "set_flag", "flag": "goblins_fed_watch"}, {"type": "pacify", "faction": "cave_goblins"}, {"type": "pacify"}, {"type": "xp", "add": 50}], "end": true},
-    {"id": "let_pass", "text": {"ko": "「…좋다. 오늘만이다. 내일 오면 또 받는다.」", "en": "\"...Fine. Just today. Come tomorrow, pay again.\""}, "effects": [{"type": "set_flag", "flag": "goblin_toll_passed"}, {"type": "pacify"}], "end": true},
-    {"id": "flee", "text": {"ko": "고블린들이 슬금슬금 물러납니다. 그런데 한 놈이 동굴 쪽 바위 턱을 힐끔 올려다보다가 그루샥에게 발등을 밟힙니다. 거기 뭔가 있는 모양입니다. 「[wary]안 봤다. 아무것도 안 봤다. 가라.[/wary]」", "en": "The goblins slink back out of your way. But one of them sneaks a look up at the ledge above the cave, and Grushak stamps on its foot. There must be something up there. \"[wary]He didn't look. Looked at nothing. Go.[/wary]\""}, "effects": [{"type": "set_flag", "flag": "goblin_toll_passed"}, {"type": "set_flag", "flag": "knows_cave_ledge"}, {"type": "pacify"}], "end": true},
-    {"id": "secret", "text": {"ko": "고블린의 머릿속을 들여다보니 온통 한 가지 생각뿐입니다. 「[whisper]배고프다. 배고프다.[/whisper] 동굴 안 상자에 먹을 거. 냄새가 난다. 열쇠가 없다. [whisper]배고프다.[/whisper]」", "en": "You look inside the goblin's head, and there is room in there for only one thought. \"[whisper]Hungry. Hungry.[/whisper] Food in the cave chest. Can smell it. No key. [whisper]Hungry.[/whisper]\""}, "effects": [{"type": "set_flag", "flag": "knows_cave_chest"}], "options": [
-      {"text": {"ko": "(머릿속에서 빠져나온다)", "en": "(Slip back out of its head)"}, "goto": "greet"}
-    ]},
-    {"id": "paid", "text": {"ko": "「[grin]히히. 진짜 금이다. 지나가라. 신발은 봐준다.[/grin]」", "en": "\"[grin]Hee. Real gold. Go on. Keep the boots.[/grin]\""}, "effects": [{"type": "gold", "add": -20}, {"type": "set_flag", "flag": "goblin_toll_passed"}, {"type": "pacify"}], "end": true},
-    {"id": "angry", "text": {"ko": "「말 많다! 말은 못 먹는다! [shout]쳐라![/shout]」", "en": "\"Too much talk! Can't eat talk! [shout]Get them![/shout]\""}, "effects": [{"type": "hostile"}], "end": true},
-    {"id": "fight", "text": {"ko": "「[grin]좋다! 이긴 쪽이 진 쪽 짐 다 먹는다![/grin]」", "en": "\"[grin]Good! Winners eat everything in the losers' bags![/grin]\""}, "effects": [{"type": "hostile"}], "end": true},
-    {"id": "settled", "text": {"ko": "「지나가라니까. 두 번 말하면 배고프다.」", "en": "\"Said pass. Saying it twice makes me hungry.\""}, "end": true},
-    {"id": "tl_lift", "text": {"ko": "고블린 셋이 상자를 봤다가 당신 팔을 봤다가 합니다. 그루샥은 침을 꿀꺽 삼킵니다. 「[surprise]…셋이서. 쉬면서.[/surprise]」", "en": "Three goblins look at the chest, then at your arm, then at the chest again. Grushak swallows hard. \"[surprise]...Three. With rests.[/surprise]\""}, "effects": [{"type": "set_flag", "flag": "tl_lift_said"}], "options": [
-      {"text": {"ko": "(상자를 내려놓는다) 그럼 비켜 줄 거지?", "en": "(Put the chest down) So you'll be moving aside, then?"}, "goto": "flee"}
-    ]},
-    {"id": "tl_grave", "text": {"ko": "그루샥이 들고 있던 활을 내립니다. 「피크. 빵 제일 작은 거 먹던 놈.」 당신이 돌무더기 앞에서 그 이름을 불러 주자, 고블린들이 하나둘 귀를 접습니다. 「[sad][slow]…그놈 배고파서 죽었다.[/slow] 우리도 배고프다.[/sad]」", "en": "Grushak lowers his bow. \"Pik. Always took the smallest bread.\" You speak the name over the stones, and one by one the goblins fold down their ears. \"[sad][slow]...Hungry killed him.[/slow] We're hungry too.[/sad]\""}, "effects": [{"type": "set_flag", "flag": "tl_grave_said"}], "options": [
-      {"text": {"ko": "그래서 길을 막은 거야? 먹을 게 없어서?", "en": "Is that why you're blocking the road? Because there's no food?"}, "goto": "hungry"}
-    ]},
-    {"id": "tl_short", "text": {"ko": "그루샥이 당신을 위아래로 훑어봅니다. 그러더니 손가락을 꼽아 셈을 하는데, 두 번이나 틀립니다. 「[wary]…너도냐. 목 아프지. 반값. 키 작은 값. 열 닢.[/wary]」", "en": "Grushak looks you up and down. Then he does some sums on his fingers, and gets them wrong twice. \"[wary]…You too, huh. Neck hurts. Half price. Short price. Ten coins.[/wary]\""}, "effects": [{"type": "set_flag", "flag": "tl_short_said"}], "options": [
-      {"text": {"ko": "(금화를 꺼낸다)", "en": "(Take out the coins)"}, "goto": "tl_short_paid", "cost_gold": 10},
-      {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
-    ]},
-    {"id": "tl_short_paid", "text": {"ko": "「[grin]히히. 키 작은 것끼리는 속이는 거 아니다. 한 닢은 도로 가져가라.[/grin]」", "en": "\"[grin]Hee hee. Short ones don't cheat short ones. Take one coin back.[/grin]\""}, "effects": [{"type": "gold", "add": -9}, {"type": "set_flag", "flag": "goblin_toll_passed"}, {"type": "pacify"}], "end": true}
+    {
+      "id": "greet",
+      "text": {
+        "ko": "「[shout]멈춰![/shout] 이 길 우리 거다. 지나가려면 금화 20닢. 없으면 신발.」",
+        "en": "\"[shout]Halt![/shout] This road ours. Twenty gold to pass. No gold, boots.\""
+      },
+      "auto": [
+        {
+          "ability": "wis",
+          "skill": "insight",
+          "dc": 12,
+          "tag": "goblin_bluffing",
+          "line": {
+            "ko": "큰소리를 치는데 말끝이 떨립니다. 자꾸 덤불 쪽을 돌아보지만 거기서 대답하는 놈은 없습니다. 아무래도 보이는 것만큼 수가 많지는 않은 모양입니다.",
+            "en": "He talks big, but his voice wobbles at the end. He keeps glancing back at the bushes, and nobody there answers him. There may not be as many of them as he'd like you to think."
+          }
+        },
+        {
+          "ability": "wis",
+          "skill": "survival",
+          "dc": 10,
+          "tag": "goblin_starving",
+          "line": {
+            "ko": "당신은 고블린의 갈비뼈가 그대로 드러난 것을 알아차립니다. 활을 쥔 손보다 배를 움켜쥔 손에 힘이 더 들어가 있습니다. 분명 며칠은 굶었을 겁니다.",
+            "en": "You notice that you can count every rib on the goblin. The hand clutching his belly is gripping harder than the one on his bow. He can't have eaten for days."
+          }
+        }
+      ],
+      "options": [
+        {
+          "fail_reply": {
+            "ko": "「손해? 우리는 벌써 손해다. 그냥 보내면 오늘도 못 먹는다. 싸우면 너희 짐이라도 먹는다. [shout]쳐라![/shout]」",
+            "en": "\"Costs us? We already lost. Let you pass, no food today. Fight, maybe we eat your bags. [shout]Get them![/shout]\""
+          },
+          "text": {
+            "ko": "우리끼리 싸워 봐야 둘 다 손해야. 그냥 보내 줘.",
+            "en": "Fighting costs us both. Just let us pass."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion"
+          },
+          "success": "let_pass",
+          "fail": "angry"
+        },
+        {
+          "fail_reply": {
+            "ko": "그루샥이 발끈해서 활을 치켜듭니다. 「몇 안 돼도 이빨은 다 있다! 비키면 또 걷는다. 이제 안 걷는다. [shout]쳐라![/shout]」",
+            "en": "Grushak bristles and jerks up his bow. \"Hardly any, but all got teeth! We move, we walk again. No more walking. [shout]Get them![/shout]\""
+          },
+          "text": {
+            "ko": "덤불에 숨은 놈까지 다 해도 몇 안 되잖아. 비켜.",
+            "en": "Even counting the ones in the bushes, there's hardly any of you. Move."
+          },
+          "requires": [
+            "goblin_bluffing"
+          ],
+          "check": {
+            "ability": "cha",
+            "skill": "intimidation",
+            "dc": 12
+          },
+          "success": "flee",
+          "fail": "angry",
+          "effects": [
+            {
+              "type": "inspiration_goal",
+              "goal": "intimidate_foe"
+            }
+          ]
+        },
+        {
+          "text": {
+            "ko": "너희, 며칠 굶었지?",
+            "en": "You haven't eaten in days, have you?"
+          },
+          "requires": [
+            "goblin_starving"
+          ],
+          "goto": "hungry"
+        },
+        {
+          "text": {
+            "ko": "(속마음 읽기) 네가 정말 원하는 게 뭐지?",
+            "en": "(Detect Thoughts) What do you really want?"
+          },
+          "requires": [
+            "thoughts"
+          ],
+          "goto": "secret"
+        },
+        {
+          "text": {
+            "ko": "어디서 왔어? 이 근처 고블린은 아닌 것 같은데.",
+            "en": "Where are you from? You're not from around here."
+          },
+          "goto": "origin"
+        },
+        {
+          "text": {
+            "ko": "자, 20닢. 세어 봐. (금화 20닢)",
+            "en": "Here, twenty. Count it. (20 gold)"
+          },
+          "goto": "paid",
+          "cost_gold": 20
+        },
+        {
+          "text": {
+            "ko": "금화 대신 칼을 주지.",
+            "en": "You can have steel instead of gold."
+          },
+          "goto": "fight"
+        },
+        {
+          "fail_reply": {
+            "ko": "상자가 무릎까지 올라왔다가 손에서 미끄러져 쿵 떨어집니다. 고블린 하나가 킥킥 웃고, 그루샥의 귀가 쫑긋 섭니다. 「못 든다! 우리는 셋이서 들었다. 우리가 세다! [shout]쳐라![/shout]」",
+            "en": "The chest gets as far as your knees, slips out of your grip and hits the ground with a thud. One of the goblins snickers, and Grushak's ears prick up. \"Can't lift it! Three of us lifted it. We're stronger! [shout]Get them![/shout]\""
+          },
+          "text": {
+            "ko": "(통행세 상자를 한 팔로 들어 올린다) 이거 몇이서 날랐어?",
+            "en": "(Lift the toll chest with one arm) How many of you did it take to carry this?"
+          },
+          "requires": [
+            "class:barbarian|species:half_orc|species:dragonborn",
+            "!tl_lift_said"
+          ],
+          "check": {
+            "ability": "str",
+            "skill": "athletics",
+            "dc": 12
+          },
+          "success": "tl_lift",
+          "fail": "angry"
+        },
+        {
+          "text": {
+            "ko": "저 돌무더기, 새로 쌓은 거네. 이름을 알려 주면 내가 불러 줄게.",
+            "en": "Those stones are freshly piled. Tell me the name and I'll say it for you."
+          },
+          "requires": [
+            "class:cleric|class:paladin|background:acolyte",
+            "!tl_grave_said"
+          ],
+          "goto": "tl_grave"
+        },
+        {
+          "text": {
+            "ko": "나도 키 큰 것들 사이에서 살아. 하루 종일 무릎만 보면서.",
+            "en": "I live among tall ones too. Nothing but knees all day."
+          },
+          "requires": [
+            "species:gnome|species:halfling|species:dwarf",
+            "!tl_short_said"
+          ],
+          "goto": "tl_short"
+        }
+      ]
+    },
+    {
+      "id": "origin",
+      "text": {
+        "ko": "「[sad]해 지는 쪽. 거기 우리 굴이 있었다. 회색귀 굴. 저녁이 와서 먹었다. 굴도, 버섯밭도, 할매 동생도. 그래서 걸었다. 여기까지.[/sad]」",
+        "en": "\"[sad]Sunset-way. Our warren was there. Greyear warren. The evening came and ate it. Warren, mushroom beds, Gran's brother. So we walked. All the way here.[/sad]\""
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "저녁이 먹었다니?",
+            "en": "The evening ate it?"
+          },
+          "goto": "origin2"
+        },
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "origin2",
+      "text": {
+        "ko": "「해 안 지는 저녁. 들어가면 안 나온다. 서서 굳는다. 니브 할매가 그랬다. 할매는 서쪽 움푹 땅에 있다. 나머지 애들이랑.」",
+        "en": "\"Evening where sun never sets. Go in, don't come out. Stand and go stiff. Gran Niv says so. Gran's in the hollow, west. With the rest of the little ones.\""
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "hungry",
+      "text": {
+        "ko": "「[sad][shake]…배고픈 게 죄냐.[/shake] 저 마차 궤짝에 먹을 거 있다. 냄새 난다. 안 열린다. 그리고 칼 든 놈이 앞에 섰다. 절뚝이는데 안 넘어진다. 넷이서 못 이긴다.[/sad]」",
+        "en": "\"[sad][shake]...Is hungry a crime?[/shake] Food in the box on that wagon. We smell it. Won't open. And the one with the sword stands in front. He limps, but he doesn't fall. Four of us, and we can't beat him.[/sad]\""
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "knows_wagon_chest"
+        }
+      ],
+      "options": [
+        {
+          "fail_reply": {
+            "ko": "「반 준다는 말, 키 큰 것들 다 한다. 상자 열면 다 들고 간다. [shake]말은 못 먹는다.[/shake] 네 짐은 먹는다. [shout]쳐라![/shout]」",
+            "en": "\"Half, half. Tall ones all say half. Then the chest opens and they take the lot. [shake]Can't eat talk.[/shake] Can eat your bags. [shout]Get them![/shout]\""
+          },
+          "text": {
+            "ko": "상자를 열면 반은 너희 거야. 대신 길을 비켜.",
+            "en": "I open the chest, you get half. You clear the road."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 10
+          },
+          "success": "deal",
+          "fail": "angry"
+        },
+        {
+          "text": {
+            "ko": "내 식량 나눠 줄게. 지금, 여기서.",
+            "en": "I'll share my rations. Right here, right now."
+          },
+          "goto": "fed"
+        },
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "deal",
+      "text": {
+        "ko": "「[surprise]반? 진짜 반? …약속이다, 키 큰 것. 약속 깨면 우리가 네 신발을 먹는다.[/surprise]」",
+        "en": "\"[surprise]Half? Real half? ...A promise, tall one. Break it and we eat your boots.[/surprise]\""
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "goblin_toll_passed"
+        },
+        {
+          "type": "set_flag",
+          "flag": "goblins_fed_watch"
+        },
+        {
+          "type": "pacify"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "fed",
+      "text": {
+        "ko": "고블린들이 두 손으로 빵을 받아 듭니다. 그중 한 마리가 울음을 터뜨리자 그루샥이 녀석의 뒤통수를 때립니다. 「울지 마, 멍청아. …지나가라. 서쪽 움푹 땅에 가면 할매한테 그루샥이 보냈다고 해. 그럼 안 찌른다. 아마.」",
+        "en": "The goblins take the bread in both hands. One of them bursts out crying, and Grushak smacks it on the back of the head. \"Don't cry, idiot. ...Go on. If you go to the western hollow, tell Gran that Grushak sent you. Then she won't stab you. Probably.\""
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "goblin_toll_passed"
+        },
+        {
+          "type": "set_flag",
+          "flag": "goblins_fed_watch"
+        },
+        {
+          "type": "pacify"
+        },
+        {
+          "type": "xp",
+          "add": 50
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "let_pass",
+      "text": {
+        "ko": "「…좋다. 오늘만이다. 내일 오면 또 받는다.」",
+        "en": "\"...Fine. Just today. Come tomorrow, pay again.\""
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "goblin_toll_passed"
+        },
+        {
+          "type": "pacify"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "flee",
+      "text": {
+        "ko": "고블린들이 슬금슬금 물러납니다. 그런데 한 놈이 동쪽 덤불을 힐끔 돌아보다가 그루샥에게 발등을 밟힙니다. 거기 뭔가 있는 모양입니다. 「[wary]안 봤다. 아무것도 안 봤다. 가라.[/wary]」",
+        "en": "The goblins edge away. Then one of them glances back at the brush to the east, and Grushak stamps on its foot. There must be something there. \"[wary]Didn't look. Didn't look at anything. Go.[/wary]\""
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "goblin_toll_passed"
+        },
+        {
+          "type": "set_flag",
+          "flag": "knows_brush_goblin"
+        },
+        {
+          "type": "pacify"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "secret",
+      "text": {
+        "ko": "고블린의 머릿속을 들여다보니 온통 한 가지 생각뿐입니다. 「[whisper]배고프다. 배고프다.[/whisper] 마차 궤짝에 먹을 거. 냄새가 난다. 안 열린다. [whisper]배고프다.[/whisper]」",
+        "en": "You look inside the goblin's head and find only one thought there. \"[whisper]Hungry. Hungry.[/whisper] Food in the wagon box. I smell it. It won't open. [whisper]Hungry.[/whisper]\""
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "knows_wagon_chest"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "(머릿속에서 빠져나온다)",
+            "en": "(Slip back out of its head)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "paid",
+      "text": {
+        "ko": "「[grin]히히. 진짜 금이다. 지나가라. 신발은 봐준다.[/grin]」",
+        "en": "\"[grin]Hee. Real gold. Go on. Keep the boots.[/grin]\""
+      },
+      "effects": [
+        {
+          "type": "gold",
+          "add": -20
+        },
+        {
+          "type": "set_flag",
+          "flag": "goblin_toll_passed"
+        },
+        {
+          "type": "pacify"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "angry",
+      "text": {
+        "ko": "「말 많다! 말은 못 먹는다! [shout]쳐라![/shout]」",
+        "en": "\"Too much talk! Can't eat talk! [shout]Get them![/shout]\""
+      },
+      "effects": [
+        {
+          "type": "hostile"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "fight",
+      "text": {
+        "ko": "「[grin]좋다! 이긴 쪽이 진 쪽 짐 다 먹는다![/grin]」",
+        "en": "\"[grin]Good! Winners eat everything in the losers' bags![/grin]\""
+      },
+      "effects": [
+        {
+          "type": "hostile"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "settled",
+      "text": {
+        "ko": "「지나가라니까. 두 번 말하면 배고프다.」",
+        "en": "\"Said pass. Saying it twice makes me hungry.\""
+      },
+      "end": true
+    },
+    {
+      "id": "tl_lift",
+      "text": {
+        "ko": "고블린 셋이 상자를 봤다가 당신 팔을 봤다가 합니다. 그루샥은 침을 꿀꺽 삼킵니다. 「[surprise]…셋이서. 쉬면서.[/surprise]」",
+        "en": "Three goblins look at the chest, then at your arm, then at the chest again. Grushak swallows hard. \"[surprise]...Three. With rests.[/surprise]\""
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tl_lift_said"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "(상자를 내려놓는다) 그럼 비켜 줄 거지?",
+            "en": "(Put the chest down) So you'll be moving aside, then?"
+          },
+          "goto": "flee"
+        }
+      ]
+    },
+    {
+      "id": "tl_grave",
+      "text": {
+        "ko": "그루샥이 들고 있던 활을 내립니다. 「피크. 빵 제일 작은 거 먹던 놈.」 당신이 돌무더기 앞에서 그 이름을 불러 주자, 고블린들이 하나둘 귀를 접습니다. 「[sad][slow]…그놈 배고파서 죽었다.[/slow] 우리도 배고프다.[/sad]」",
+        "en": "Grushak lowers his bow. \"Pik. Always took the smallest bread.\" You speak the name over the stones, and one by one the goblins fold down their ears. \"[sad][slow]...Hungry killed him.[/slow] We're hungry too.[/sad]\""
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tl_grave_said"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "그래서 길을 막은 거야? 먹을 게 없어서?",
+            "en": "Is that why you're blocking the road? Because there's no food?"
+          },
+          "goto": "hungry"
+        }
+      ]
+    },
+    {
+      "id": "tl_short",
+      "text": {
+        "ko": "그루샥이 당신을 위아래로 훑어봅니다. 그러더니 손가락을 꼽아 셈을 하는데, 두 번이나 틀립니다. 「[wary]…너도냐. 목 아프지. 반값. 키 작은 값. 열 닢.[/wary]」",
+        "en": "Grushak looks you up and down. Then he does some sums on his fingers, and gets them wrong twice. \"[wary]…You too, huh. Neck hurts. Half price. Short price. Ten coins.[/wary]\""
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tl_short_said"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "(금화를 꺼낸다)",
+            "en": "(Take out the coins)"
+          },
+          "goto": "tl_short_paid",
+          "cost_gold": 10
+        },
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "tl_short_paid",
+      "text": {
+        "ko": "「[grin]히히. 키 작은 것끼리는 속이는 거 아니다. 한 닢은 도로 가져가라.[/grin]」",
+        "en": "\"[grin]Hee hee. Short ones don't cheat short ones. Take one coin back.[/grin]\""
+      },
+      "effects": [
+        {
+          "type": "gold",
+          "add": -9
+        },
+        {
+          "type": "set_flag",
+          "flag": "goblin_toll_passed"
+        },
+        {
+          "type": "pacify"
+        }
+      ],
+      "end": true
+    }
   ],
   "source": "original"
 }

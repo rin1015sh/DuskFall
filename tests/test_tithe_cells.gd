@@ -113,8 +113,8 @@ func test_prisoners_can_always_be_saved() -> void:
 	assert_true(flag(w2, "tc_freed_corin"), "마음을 바꿀 수 있다")
 
 
-func test_skipping_starts_alone_in_the_watch() -> void:
-	var w := _new_game("wizard", "fallen_watch")
+func test_skipping_starts_alone_on_the_south_road() -> void:
+	var w := _new_game("wizard", "ashbrook_vale")
 	assert_eq(w["party"].size(), 1)
 	assert_true(str(w["party"][0].equipment.get("melee_main", "")) != "", "짐을 빼앗기지 않는다")
 	assert_true(who(w, "torvan") != null and who(w, "isern") != null and who(w, "hamon") != null)
@@ -126,8 +126,19 @@ func test_waking_scene_marks_where_you_came_from() -> void:
 	assert_eq(str(d.get("id", "")), "cells_wake")
 	Cutscenes.finish(w, d)
 	assert_true(flag(w, "tc_prisoner"))
-	assert_eq(str(Cutscenes.due(_new_game("fighter", "fallen_watch", {"tc_prisoner": true})).get("id", "")), "watch_from_below")
-	assert_eq(str(Cutscenes.due(_new_game("fighter", "fallen_watch")).get("id", "")), "watch_arrive")
+	assert_eq(str(Cutscenes.due(_new_game("fighter", "ashbrook_vale", {"tc_prisoner": true})).get("id", "")), "vale_from_below")
+	assert_eq(str(Cutscenes.due(_new_game("fighter", "ashbrook_vale")).get("id", "")), "vale_arrive")
+
+
+## 건너뛴 사람도 감방을 나온 사람과 같은 레벨에서 첫 싸움을 만난다
+func test_skipping_starts_at_the_level_of_the_road() -> void:
+	const Roster := preload("res://scenes/battle/test_roster.gd")
+	const Progression := preload("res://scripts/rules/progression.gd")
+	for map: String in ["tithe_cells", "ashbrook_vale"]:
+		var b := Roster.build(map, 1, "", Builder.default_spec("wizard", 1), true)
+		for n: Node in b["nodes"]:
+			own(n)
+		assert_eq(Progression.can_level_up(b["world"], b["party"][0]), map == "ashbrook_vale", map)
 
 
 # ---------- 배움 카드 ----------

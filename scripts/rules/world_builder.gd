@@ -103,8 +103,12 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 		if info.get("ambush", false):
 			c.sneaking = true  # 매복: 숨어서 기다린다(먼저 발견하면 알아채지 못한 파티원 기습 — Stealth.ambush_surprised)
 		var when: Array = StorySpawns.when_of(story, info)
-		if not when.is_empty():
+		if not when.is_empty() or info.has("posts"):
 			held[sid] = {"c": c, "cell": loaded["spawns"][sid], "when": when}
+			if info.has("posts"):
+				held[sid].merge({"posts": info["posts"], "info": info, "base": loaded["spawns"][sid]})
+				loaded["spawns"][sid] = StorySpawns.dress(c, info, StorySpawns.post_of(story, info["posts"]), loaded["spawns"][sid])
+				held[sid]["cell"] = loaded["spawns"][sid]
 			if not StorySpawns.wanted(story, when):
 				held_off.append(c)  # 플래그가 맞으면 나타난다(StorySpawns.sync)
 				continue

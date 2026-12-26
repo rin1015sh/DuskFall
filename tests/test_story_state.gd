@@ -74,7 +74,7 @@ func test_long_rest_starts_first_dream_once() -> void:
 
 func test_act1_slice_npcs_reachable() -> void:
 	var WB: Variant = load("res://scripts/rules/world_builder.gd")
-	for spec: Array in [["fallen_watch", ["torvan", "isern", "hamon"]], ["ashbrook_vale", ["tis", "bruna", "brek", "hollow_boss"]]]:
+	for spec: Array in [["ashbrook_vale", ["torvan", "isern", "hamon", "tis", "bruna", "brek", "hollow_boss"]]]:
 		var b: Dictionary = WB.build(spec[0])
 		for n: Node in b["nodes"] + b["party"] + b["foes"]:
 			own(n)

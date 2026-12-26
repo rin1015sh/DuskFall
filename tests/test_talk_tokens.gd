@@ -124,19 +124,19 @@ func test_wolves_can_be_fed_and_leave() -> void:
 
 func test_the_dead_answer_each_question_once() -> void:
 	var who := _pc("cleric")
-	var w := _build("fallen_watch", who)
-	assert_eq(TalkSpots.at_cell(w, Vector2i(5, 26), who), "", "주문 없이는 대답하지 않는다")
+	var w := _build("ashbrook_vale", who)
+	assert_eq(TalkSpots.at_cell(w, Vector2i(76, 130), who), "", "주문 없이는 대답하지 않는다")
 	w["dialogue_tags"] = {"corpse": true}
-	assert_eq(TalkSpots.at_cell(w, Vector2i(5, 26), who), "dead_caravan")
+	assert_eq(TalkSpots.at_cell(w, Vector2i(76, 130), who), "dead_caravan")
 	var d: RefCounted = Dialogue.start(w, "dead_caravan", who, null)
 	var n: int = d.options().size()
 	d.choose(2)
-	assert_true(w["flags"].has("knows_cave_chest"), "죽은 이의 말이 길을 연다")
+	assert_true(w["flags"].has("knows_wagon_chest"), "죽은 이의 말이 길을 연다")
 	d.choose(0)
 	assert_eq(d.options().size(), n - 1, "한 물음은 한 번")
 	d.choose(d.options()[-1]["index"])
 	assert_true(d.finished)
-	assert_eq(TalkSpots.at_cell(w, Vector2i(5, 26), who), "", "쉬게 한 뒤에는 부르지 않는다")
+	assert_eq(TalkSpots.at_cell(w, Vector2i(76, 130), who), "", "쉬게 한 뒤에는 부르지 않는다")
 
 
 func test_tower_captain_can_be_dismissed() -> void:

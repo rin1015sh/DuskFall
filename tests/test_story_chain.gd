@@ -5,7 +5,7 @@ extends "res://tests/test_case.gd"
 const Travel := preload("res://scripts/rules/travel.gd")
 
 ## 앞 맵 → 다음 맵(대화로 넘어가는 곳은 대화 id)
-const CHAIN := [["fallen_watch", "ashbrook_vale", ""], ["ashbrook_vale", "ember_road", ""], ["ember_road", "vartan_march", ""],
+const CHAIN := [["ashbrook_vale", "ember_road", ""], ["ember_road", "vartan_march", ""],
 	["vartan_march", "amber_fields", "border_threshold"], ["amber_fields", "house_of_evening", ""]]
 
 
@@ -75,6 +75,6 @@ func test_every_transition_lands_on_a_spawn() -> void:
 
 func test_camp_leave_goes_back_to_entered_map() -> void:
 	var w := {"return_to": {"map": "ember_road", "cell": [10, 10]}}
-	assert_eq(Travel.target("fallen_watch", "return", w), "ember_road", "캠프 떠나기 = 들어오기 전 맵")
-	assert_eq(Travel.target("fallen_watch", "return", {}), "fallen_watch", "적힌 곳이 없으면 기본값")
+	assert_eq(Travel.target("ashbrook_vale", "return", w), "ember_road", "캠프 떠나기 = 들어오기 전 맵")
+	assert_eq(Travel.target("ashbrook_vale", "return", {}), "ashbrook_vale", "적힌 곳이 없으면 기본값")
 	assert_eq(Travel.target("amber_fields", "border_entry", w), "amber_fields", "보통 이동은 그대로")

@@ -15,6 +15,8 @@ static func build(map_id: String = "test_arena", level: int = 1, monster: String
 	if map_id == "test_arena":
 		opts["monster_for"] = func(sid: String, mid: String) -> String: return monster if sid.begins_with("goblin") else mid
 	var b := WorldBuilder.build(map_id, opts)
+	if solo:
+		preload("res://scripts/rules/pacing.gd").arrive(b["world"])  # 튜토리얼을 건너뛰고 골짜기에서 시작하면 그 맵의 최소 레벨로
 	for c: Node in b["party"] + b["foes"]:
 		add_art(c)
 	return b

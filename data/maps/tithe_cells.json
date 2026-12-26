@@ -2,7 +2,7 @@
  "schema": "map_v2",
  "id": "tithe_cells",
  "name": {"ko": "초소 지하 감방", "en": "The Cells Below the Watch"},
- "note_ko": "튜토리얼(2026-12-26). 바르탄의 수금꾼들이 경계로 넘길 사람을 모아 두는 지하 감방 — 플레이어는 까닭을 모른다(첫 시간에는 바르탄 이름을 말하지 않는다). 감방 → 복도(등 돌린 간수) → 압수품 창고 → 초소 → 기름 창고 → 무너진 통로 → 계단 → fallen_watch. 깃발 tc_*.",
+ "note_ko": "튜토리얼(2026-12-26). 바르탄의 수금꾼들이 경계로 넘길 사람을 모아 두는 지하 감방 — 플레이어는 까닭을 모른다(첫 시간에는 바르탄 이름을 말하지 않는다). 감방 → 복도(등 돌린 간수) → 압수품 창고 → 초소 → 기름 창고 → 무너진 통로 → 계단 → ashbrook_vale 남쪽 길. 깃발 tc_*.",
  "area_level": 1,
  "size": [48, 30],
  "seed": 1701,
@@ -101,9 +101,9 @@
   }
  ],
  "transitions": [
-  {"cell": [3, 24], "to": "fallen_watch", "spawn": "cells_entry", "name": {"ko": "계단을 올라 밖으로", "en": "Up the stairs and out"}},
-  {"cell": [4, 24], "to": "fallen_watch", "spawn": "cells_entry", "name": {"ko": "계단을 올라 밖으로", "en": "Up the stairs and out"}},
-  {"cell": [5, 24], "to": "fallen_watch", "spawn": "cells_entry", "name": {"ko": "계단을 올라 밖으로", "en": "Up the stairs and out"}}
+  {"cell": [3, 24], "to": "ashbrook_vale", "spawn": "cells_entry", "name": {"ko": "계단을 올라 밖으로", "en": "Up the stairs and out"}},
+  {"cell": [4, 24], "to": "ashbrook_vale", "spawn": "cells_entry", "name": {"ko": "계단을 올라 밖으로", "en": "Up the stairs and out"}},
+  {"cell": [5, 24], "to": "ashbrook_vale", "spawn": "cells_entry", "name": {"ko": "계단을 올라 밖으로", "en": "Up the stairs and out"}}
  ],
  "discoveries": [
   {"zone": "belongings", "size": "small", "name": {"ko": "압수품 창고", "en": "The Confiscation Room"}},

@@ -82,14 +82,6 @@ func test_fenel_killed_in_the_fields_stays_dead() -> void:
 	assert_eq(who(built("calledan", w["flags"]), "fenel_last"), null)
 
 
-func test_cliff_ogre_carries_the_chest_key() -> void:
-	var w := built("fallen_watch")
-	assert_eq(int(who(w, "cliff_ogre_a").inventory.get("raider_key", 0)), 1)
-	var hero: Node = w["party"][0]
-	hero.inventory["raider_key"] = 1
-	assert_true(Interact.open_lock(w, hero, cell(w, "raider_chest")).get("key", false), "그 열쇠로 상자가 열린다")
-
-
 ## 자물쇠의 열쇠와 대화가 주고받는 물건은 모두 정의된 아이템이다
 func test_every_key_and_gift_is_a_real_item() -> void:
 	var real := func(id: String) -> bool:

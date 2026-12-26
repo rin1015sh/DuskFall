@@ -66,14 +66,14 @@ func test_story_data_no_longer_presets() -> void:
 
 
 func test_marked_result_is_saved() -> void:
-	var b := WorldBuilder.build("fallen_watch")
+	var b := WorldBuilder.build("ashbrook_vale")
 	for n: Node in b["nodes"]:
 		own(n)
 	var w: Dictionary = b["world"]
 	var boss: Node = null
 	for c: Node in w["grid"].creatures():
-		if str(c.name) == "camp_boss":
+		if str(c.name) == "grushak":
 			boss = c
 	BattleResults.mark(w, boss, "death", ["goblins_slain"])
 	var snap := SaveGame.snapshot(w)
-	assert_true(snap["creatures"]["camp_boss"]["metas"].has("result_flags"), "저장 사이에도 남는다")
+	assert_true(snap["creatures"]["grushak"]["metas"].has("result_flags"), "저장 사이에도 남는다")

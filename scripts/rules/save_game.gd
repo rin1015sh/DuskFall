@@ -129,7 +129,8 @@ static func restore(world: Dictionary, snap: Dictionary, opts: Dictionary = {}) 
 		for k: String in CREATURE_KEYS:
 			if e.has(k):
 				c.set(k, _typed(c.get(k), e[k]))
-		if e.get("cell") is Array and grid.has_creature(c):
+		var on_errand: bool = not c.dead and c.team == "neutral" and world.get("held_spawns", {}).get(n, {}).has("posts")  # 영입 전 동료는 깃발이 정한 자리에
+		if e.get("cell") is Array and grid.has_creature(c) and not on_errand:
 			grid.move_creature(c, Vector2i(int(e["cell"][0]), int(e["cell"][1])))
 		c.facing = Vector2i(int(e["facing"][0]), int(e["facing"][1]))
 		for id: String in e.get("resources", {}):
@@ -151,6 +152,8 @@ static func restore(world: Dictionary, snap: Dictionary, opts: Dictionary = {}) 
 			c.extra_modifiers.append(x)
 		c.concentration = {}
 		for m: String in e.get("metas", {}):
+			if on_errand and m == "dialogue":
+				continue
 			c.set_meta(m, e["metas"][m])
 		if c.has_meta("beast_form"):
 			load("res://scripts/rules/effects/wild_shape.gd").shape_stats(c, str(c.get_meta("beast_form")), true)  # 야생 형상 중 저장(HP는 저장값)
@@ -266,7 +269,7 @@ static func parse(text: String) -> Dictionary:
 	var d: Variant = j.data
 	if typeof(d) != TYPE_DICTIONARY or not d.has("world") or not d.has("creatures") or not int(d.get("version", 0)) in [1, VERSION]:
 		return {}
-	return d
+	return load("res://scripts/rules/save_migrate.gd").apply(d)  # 없어진 맵에서 저장한 파일
 
 
 static func delete(slot: String) -> void:

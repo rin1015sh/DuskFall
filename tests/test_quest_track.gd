@@ -16,7 +16,7 @@ func _world(map: String, flags: Dictionary = {}) -> Dictionary:
 
 
 func test_most_quests_know_where_to_go() -> void:
-	var w := _world("fallen_watch")
+	var w := _world("ashbrook_vale")
 	var lost: Array = []
 	for q: Dictionary in RulesDB.entries("quest"):
 		if Track.target(w, q["id"]).is_empty():
@@ -41,7 +41,7 @@ func test_following_marks_the_map() -> void:
 
 
 func test_done_quest_drops_its_mark() -> void:
-	var w := _world("fallen_watch")
+	var w := _world("ashbrook_vale")
 	var q: Dictionary = RulesDB.entries("quest").filter(func(x: Dictionary) -> bool:
 		return x["steps"].any(func(s: Dictionary) -> bool: return s.get("completes", false) and s["when"].has("flag")))[0]
 	w["tracked"] = q["id"]

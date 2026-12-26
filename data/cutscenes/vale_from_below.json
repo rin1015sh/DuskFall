@@ -1,0 +1,16 @@
+{
+ "schema": "cutscene_v1",
+ "id": "vale_from_below",
+ "map": "ashbrook_vale",
+ "on": {"arrive": true},
+ "requires": ["tc_prisoner"],
+ "steps": [
+  {"cam": "party", "zoom": 1.5, "cut": true, "fade": 1, "fade_sec": 0.0, "wait": 1.0, "text": {"ko": "계단 끝의 뚜껑문을 밀자 [slow]바깥 공기[/slow]가 들어옵니다. 사흘 만입니다.", "en": "You push up the hatch at the top of the stairs, and [slow]outside air[/slow] comes in. The first in three days."}},
+  {"fade": 0, "fade_sec": 0.9, "sfx": "far_bell", "wait": 1.6},
+  {"cam": [80, 126], "zoom": 1.0, "sec": 3.0, "text": {"ko": "숲길에 마차 여러 대가 부서져 있습니다. 창살 달린 마차도 한 대 있습니다. 당신이 실려 온 마차입니다.", "en": "Several wagons lie smashed on the forest road. One of them has bars. It's the one that brought you here."}},
+  {"cam": "grushak", "zoom": 1.0, "sec": 2.4, "text": {"ko": "그 앞에서 남자 하나가 칼을 짚고 고블린 넷과 마주 서 있습니다.", "en": "In front of it, a man leaning on his sword is facing down four goblins."}},
+  {"cam": [74, 104], "zoom": 0.5, "sec": 3.4, "light": {"exposure": 1.06, "tint": [1.2, 1.0, 0.8]}, "light_sec": 2.5, "title": {"ko": "잿개울 골짜기", "en": "Ashbrook Vale"}, "sub": {"ko": "저녁이 먼저 닿은 골짜기", "en": "The First Valley the Evening Touched"}},
+  {"cam": "party", "zoom": 1.0, "cut": true, "fade": 0}
+ ],
+ "source": "original"
+}

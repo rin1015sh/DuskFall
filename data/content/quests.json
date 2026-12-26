@@ -2,14 +2,14 @@
   "schema": "quest_v1",
   "note_ko": "퀘스트 일지(2026-12-05, B17 기반). 저장 상태 없이 세계 플래그(대화 set_flag)·대화 태그·구역 정리·배경 목표에서 일지를 만든다(scripts/rules/quests.gd). start 중 하나가 맞으면 일지에 오르고, 단계 when이 맞으면 그 줄이 보인다. completes 단계가 맞으면 끝. 2026-12-15: 황혼낙하 스토리보드 퀘스트 전체(28개)로 교체 — 원본 docs/story/quests_draft.json.",
   "quests": [
-    {"id": "mq_cells", "name": {"ko": "밀가루 열일곱 자루", "en": "Seventeen Sacks of Flour"}, "desc": {"ko": "누군가 당신을 붙잡아 초소 지하 감방에 가두었다. 먼저 여기서 나가야 한다.", "en": "Someone took you off the road and locked you up below an old watchpost. First you need to get out."}, "start": [{"map": "tithe_cells"}], "steps": [{"id": "cell", "when": {"map": "tithe_cells"}, "text": {"ko": "감방 문을 열 방법을 찾자. 창살 하나가 녹슬었고, 옆방 사람은 깨어 있다.", "en": "Find a way to open the cell door. One of the bars is rusted, and someone in the next cell is awake."}}, {"id": "tis", "when": {"flag": "tc_tis_joined"}, "text": {"ko": "옆방의 티스와 밖에 나갈 때까지만 함께 가기로 했다.", "en": "Tis from the next cell will come along, but only until we're outside."}}, {"id": "ledger", "when": {"tag": "tc_ledger"}, "text": {"ko": "장부에는 갇힌 사람들이 '밀가루 자루'로 적혀 있다. 밀 이삭 셋을 묶은 도장이 찍혀 있다.", "en": "The ledger lists the prisoners as 'sacks of flour'. The seal shows three ears of wheat, bound together."}}, {"id": "corin", "when": {"flag": "tc_freed_corin"}, "text": {"ko": "무너진 들보 밑에서 빵집 주인 코린과 딸 베사를 꺼냈다.", "en": "Pulled Corin the baker and his daughter Bessa out from under a fallen beam."}}, {"id": "out", "when": {"map": "fallen_watch"}, "text": {"ko": "감방에서 나왔다. 누가, 왜 사람을 모으는지는 아직 모른다.", "en": "Out of the cells. Who is gathering people, and why, is still a mystery."}, "completes": true}], "source": "original"},
+    {"id": "mq_cells", "name": {"ko": "밀가루 열일곱 자루", "en": "Seventeen Sacks of Flour"}, "desc": {"ko": "누군가 당신을 붙잡아 초소 지하 감방에 가두었다. 먼저 여기서 나가야 한다.", "en": "Someone took you off the road and locked you up below an old watchpost. First you need to get out."}, "start": [{"map": "tithe_cells"}], "steps": [{"id": "cell", "when": {"map": "tithe_cells"}, "text": {"ko": "감방 문을 열 방법을 찾자. 창살 하나가 녹슬었고, 옆방 사람은 깨어 있다.", "en": "Find a way to open the cell door. One of the bars is rusted, and someone in the next cell is awake."}}, {"id": "tis", "when": {"flag": "tc_tis_joined"}, "text": {"ko": "옆방의 티스와 밖에 나갈 때까지만 함께 가기로 했다.", "en": "Tis from the next cell will come along, but only until we're outside."}}, {"id": "ledger", "when": {"tag": "tc_ledger"}, "text": {"ko": "장부에는 갇힌 사람들이 '밀가루 자루'로 적혀 있다. 밀 이삭 셋을 묶은 도장이 찍혀 있다.", "en": "The ledger lists the prisoners as 'sacks of flour'. The seal shows three ears of wheat, bound together."}}, {"id": "corin", "when": {"flag": "tc_freed_corin"}, "text": {"ko": "무너진 들보 밑에서 빵집 주인 코린과 딸 베사를 꺼냈다.", "en": "Pulled Corin the baker and his daughter Bessa out from under a fallen beam."}}, {"id": "out", "when": {"map": "ashbrook_vale"}, "text": {"ko": "감방에서 나왔다. 누가, 왜 사람을 모으는지는 아직 모른다.", "en": "Out of the cells. Who is gathering people, and why, is still a mystery."}, "completes": true}], "source": "original"},
     {
       "id": "mq_halfsun",
       "name": {"ko": "반해 낙인", "en": "The Halfsun Brand"},
       "desc": {"ko": "해가 흔들린 밤, 손등에 지평선에 반쯤 걸린 해 같은 잿빛 낙인이 생겼다. 이게 무엇인지, 어떻게 없애는지 알아내야 한다.", "en": "The night the sky lurched, a grey mark like a half-set sun came up on the back of the hand. We need to learn what it is, and how to be rid of it."},
-      "start": [{"map": "fallen_watch"}],
+      "start": [{"map": "ashbrook_vale"}],
       "steps": [
-        {"id": "marked", "when": {"map": "fallen_watch"}, "text": {"ko": "습격당한 행렬의 생존자들 손등에도 같은 낙인이 있다.", "en": "The caravan's survivors bear the same mark."}},
+        {"id": "marked", "when": {"map": "ashbrook_vale"}, "text": {"ko": "습격당한 행렬의 생존자들 손등에도 같은 낙인이 있다.", "en": "The caravan's survivors bear the same mark."}},
         {"id": "healer_hint", "when": {"flag": "heard_ashbrook_healer"}, "text": {"ko": "죽어 가던 상인: 잿개울 길가 사당에 사제가 있다.", "en": "The dying merchant: there's a priest at the Ashbrook roadside shrine."}},
         {"id": "dream", "when": {"flag": "dream1_seen"}, "text": {"ko": "꿈속 정원의 노인: '너는 아픈 게 아니라 남겨진 거다.'", "en": "The old man in the dream garden: 'You're not ill. You're left behind.'"}},
         {"id": "handprint", "when": {"flag": "knows_dusk_handprint"}, "text": {"ko": "장례 사제 브루나: '저녁 손자국' — 경계 쪽에서 묻어 오는 것. 그는 고칠 수 없다.", "en": "Funeral priest Bruna: an 'evening handprint', something that comes from the border. He can't cure it."}},
@@ -137,31 +137,48 @@
       "source": "original"
     },
     {
-      "id": "fallen_watch_goblins",
-      "name": {"ko": "무너진 감시탑의 고블린", "en": "Goblins of the Fallen Watch"},
-      "desc": {"ko": "감시탑 아래 동굴과 공터에 고블린이 자리를 잡았다. 행렬을 덮친 것도 그들이다.", "en": "Goblins have settled in the cave and clearing below the watchtower. They're the ones who hit the caravan."},
-      "start": [{"map": "fallen_watch"}, {"flag": "goblin_toll_passed"}, {"flag": "knows_cave_chest"}, {"flag": "knows_cave_ledge"}],
+      "id": "road_goblins",
+      "name": {"ko": "남쪽 길의 고블린", "en": "Goblins on the South Road"},
+      "desc": {"ko": "습격당한 행렬 앞에서 고블린 무리가 길을 막고 있다. 용병 하나가 혼자 마차를 지키고 섰다.", "en": "A band of goblins is blocking the road by the wrecked caravan. A lone mercenary stands guard over the wagon."},
+      "start": [{"flag": "goblin_toll_passed"}, {"flag": "knows_wagon_chest"}, {"flag": "knows_brush_goblin"}, {"flag": "dead_grushak"}, {"flag": "grushak_ran"}],
       "steps": [
-        {"id": "toll", "when": {"flag": "goblin_toll_passed"}, "text": {"ko": "공터의 고블린 두목 그루샥과 말로 길을 텄다.", "en": "We talked our way past Grushak, the goblin boss in the clearing."}},
+        {"id": "toll", "when": {"flag": "goblin_toll_passed"}, "text": {"ko": "길을 막은 고블린 두목 그루샥과 말로 길을 텄다.", "en": "We talked our way past Grushak, the goblin boss on the road."}},
         {"id": "fed", "when": {"flag": "goblins_fed_watch"}, "text": {"ko": "고블린들은 굶주린 피난민이었다. 식량을 나누기로 했다. 서쪽 움푹 땅에 '할매'와 나머지 무리가 있다.", "en": "The goblins were starving refugees. We agreed to share food. 'Gran' and the rest are in the western hollow."}},
-        {"id": "chest", "when": {"flag": "knows_cave_chest"}, "text": {"ko": "동굴 안 잠긴 상자에 식량이 있다 — 열쇠는 절벽 위 큰 놈이 목에 걸었다.", "en": "Food in the locked cave chest — the big one on the cliff wears the key."}},
-        {"id": "ledge", "when": {"flag": "knows_cave_ledge"}, "text": {"ko": "동굴 바위 턱 위 어둠에 고블린이 숨어 있다. 빛을 가져가자.", "en": "Goblins hide on a dark ledge in the cave. Bring light."}},
-        {"id": "clearing", "when": {"zone_cleared": "clearing"}, "text": {"ko": "공터가 조용해졌다.", "en": "The clearing is quiet."}},
-        {"id": "peace", "when": {"all": [{"flag": "goblins_fed_watch"}, {"not": {"flag": "dead_grushak"}}]}, "text": {"ko": "동굴의 무리도 창을 내렸다. 그루샥이 턱 위를 보고 휘파람을 불자 숨어 있던 녀석까지 내려왔다.", "en": "The band in the cave put down their spears too. Grushak whistled at the ledge, and even the hidden one climbed down."}, "completes": true},
-        {"id": "cave", "when": {"all": [{"zone_cleared": "cave"}, {"not": {"flag": "goblins_fed_watch"}}]}, "text": {"ko": "동굴이 조용해졌다.", "en": "The cave is quiet."}, "completes": true}
+        {"id": "chest", "when": {"flag": "knows_wagon_chest"}, "text": {"ko": "마차의 잠긴 궤짝에 식량이 있다.", "en": "There is food in the locked chest on the wagon."}},
+        {"id": "ledge", "when": {"flag": "knows_brush_goblin"}, "text": {"ko": "동쪽 덤불에 고블린이 하나 숨어 있다.", "en": "One goblin is hiding in the brush to the east."}},
+        {"id": "peace", "when": {"all": [{"flag": "goblins_fed_watch"}, {"not": {"flag": "dead_grushak"}}]}, "text": {"ko": "그루샥이 창을 내리게 했다. 휘파람을 불자 덤불에 숨어 있던 녀석까지 나왔다.", "en": "Grushak had them put down their spears. He whistled, and even the one in the brush came out."}, "completes": true},
+        {"id": "clear", "when": {"all": [{"zone_cleared": "south_road"}, {"not": {"flag": "goblins_fed_watch"}}]}, "text": {"ko": "남쪽 길이 조용해졌다.", "en": "The south road is quiet."}, "completes": true}
       ],
       "source": "original"
     },
     {
       "id": "watch_inscription",
-      "name": {"ko": "감시탑의 비문", "en": "The Watchtower Inscription"},
-      "desc": {"ko": "무너진 감시탑에 사라진 왕국 글자로 쓴 비문이 있다. 엘프 학자가 그것을 베끼고 있다.", "en": "The fallen watchtower bears an inscription in a lost kingdom's script. An elven scholar is copying it."},
-      "start": [{"map": "fallen_watch"}],
+      "name": {"ko": "떼어 간 석 줄", "en": "Three Missing Lines"},
+      "desc": {"ko": "통행소 남쪽 길가의 국경 표석에서 누가 석 줄을 떼어 갔다. 엘프 학자가 남은 것을 베끼고 있다.", "en": "Someone has cut three lines out of the border stone south of the tollpost. An elven scholar is copying what is left."},
+      "start": [{"flag": "isern_met"}, {"tag": "border_stone_read"}],
       "steps": [
         {"id": "rune", "when": {"tag": "inscription_dusk_rune"}, "text": {"ko": "비문 끝에 덧새긴 문양이 손등의 낙인과 같다.", "en": "The symbol carved at the end matches the mark on the hand."}},
         {"id": "scholar", "when": {"tag": "isern_knows_script"}, "text": {"ko": "이세른은 처음 보는 글자라면서 막힘없이 읽는다.", "en": "Isern says she's never seen the script, yet she reads it without pause."}},
-        {"id": "joined", "when": {"flag": "isern_recruited"}, "text": {"ko": "이세른이 동행한다. 동굴 벽의 더 오래된 글을 보고 싶어 한다.", "en": "Isern travels with us. She wants to see the older writing on the cave wall."}},
-        {"id": "cave", "when": {"zone_cleared": "cave"}, "text": {"ko": "동굴 벽의 경고문: '절벽 위 큰 놈은 열쇠를 목에 건다.' 이세른이 보고 싶다던 더 오래된 글이 이것이다.", "en": "The warning on the cave wall: 'The big one on the cliff wears the key.' This is the older writing Isern wanted to see."}, "completes": true}
+        {"id": "asked", "when": {"flag": "isern_asked"}, "text": {"ko": "이세른은 돌을 두고 떠나지 않는다. 떼어 간 돌은 이 골짜기의 문턱이나 담 밑, 물가에 쓰였을 것이다.", "en": "Isern will not leave the stone. The missing pieces will be somewhere in the valley: a doorstep, under a wall, by the water."}},
+        {"id": "line_shrine", "when": {"tag": "isern_line_shrine"}, "text": {"ko": "사당 문턱: '저녁이 오면 문을 닫고.'", "en": "The shrine's doorstep: 'When evening comes, shut the gate.'"}},
+        {"id": "line_farm", "when": {"tag": "isern_line_farm"}, "text": {"ko": "농가 울타리: '종이 울리면 열어라.'", "en": "The farm fence: 'When the bell rings, open it.'"}},
+        {"id": "line_bridge", "when": {"tag": "isern_line_bridge"}, "text": {"ko": "다리 옆 빨랫돌: '닫는 손은 안쪽에 남는다.'", "en": "The washing stone by the bridge: 'The hand that shuts it stays inside.'"}},
+        {"id": "done", "when": {"flag": "isern_lines_done"}, "text": {"ko": "석 줄이 제자리를 찾았다. 순찰 수칙이 아니라 교대 순번이었다.", "en": "The three lines are back in place. It was not a patrol order but a duty roster."}, "completes": true},
+        {"id": "wagon", "when": {"all": [{"flag": "isern_recruited"}, {"not": {"flag": "isern_lines_done"}}]}, "text": {"ko": "돌은 그대로 두고, 이세른과는 불탄 마차에서 길을 함께하게 되었다.", "en": "The stone stays as it is. Isern joined us at the burnt wagon instead."}, "completes": true}
+      ],
+      "source": "original"
+    },
+    {
+      "id": "torvan_thirteen",
+      "name": {"ko": "열셋", "en": "Thirteen"},
+      "desc": {"ko": "행렬 호위 토르방은 짐이 사람인 줄 모르고 지켰다. 죽은 열셋을 묻기 전에는 어디에도 가지 않는다.", "en": "Torvan guarded the caravan without knowing its cargo was people. He is going nowhere until the thirteen dead are buried."},
+      "start": [{"flag": "torvan_met"}],
+      "steps": [
+        {"id": "cargo", "when": {"flag": "torvan_knows_cargo"}, "text": {"ko": "토르방에게 창살 달린 마차에 무엇이 실렸는지 말했다.", "en": "Told Torvan what the barred wagon was carrying."}},
+        {"id": "asked", "when": {"flag": "torvan_asked"}, "text": {"ko": "같이 가자는 말은 거절당했다. 그는 사당 옆에 사람들을 묻겠다고 했다.", "en": "He would not come along. He means to bury them by the shrine."}},
+        {"id": "graves", "when": {"flag": "torvan_graves_done"}, "text": {"ko": "마지막 무덤을 같이 팠다.", "en": "Dug the last grave with him."}},
+        {"id": "unsure", "when": {"flag": "torvan_unsure"}, "text": {"ko": "토르방은 아직 우리를 모르겠다고 한다. 하는 일을 보고 정하겠다고.", "en": "Torvan says he does not know us yet. He will decide by what we do."}},
+        {"id": "joined", "when": {"flag": "torvan_recruited"}, "text": {"ko": "토르방이 왼쪽에 섰다.", "en": "Torvan took the left side."}, "completes": true}
       ],
       "source": "original"
     },

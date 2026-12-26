@@ -157,16 +157,16 @@ func test_disguised_thief_is_not_recognised() -> void:
 
 # ---------- A9: 첫 퀘스트의 평화 ----------
 
-func test_feeding_the_goblins_settles_the_cave_too() -> void:
-	var w := _build("fallen_watch")
-	var boss := _who(w, "camp_boss")
+func test_feeding_the_goblins_settles_the_whole_road() -> void:
+	var w := _build("ashbrook_vale")
+	var boss := _who(w, "grushak")
 	var hero := own(Builder.build(legacy_spec("fighter", 1))["creature"]) as Node
 	w["party"] = [hero]
 	var d: RefCounted = Dialogue.start(w, "goblin_toll", hero, boss)
 	d._enter("fed")
-	for id: String in ["camp_boss", "cave_gob_a", "cave_gob_b", "cave_gob_d"]:
-		assert_eq(_who(w, id).team, "neutral", id + " — 약속한 부족은 동굴에서도 창을 내린다")
-	var q: Dictionary = Quests.journal(w).filter(func(x: Dictionary) -> bool: return x["id"] == "fallen_watch_goblins")[0]
+	for id: String in ["grushak", "road_gob_a", "road_gob_b", "road_gob_c"]:
+		assert_eq(_who(w, id).team, "neutral", id + " — 약속한 부족은 덤불 속까지 창을 내린다")
+	var q: Dictionary = Quests.journal(w).filter(func(x: Dictionary) -> bool: return x["id"] == "road_goblins")[0]
 	assert_true(q["done"], "나눠 주기로 끝난다")
 
 

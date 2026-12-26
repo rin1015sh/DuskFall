@@ -3,9 +3,11 @@
  "id": "vale_arrive",
  "map": "ashbrook_vale",
  "on": {"arrive": true},
+ "requires": ["!tc_prisoner"],
  "steps": [
   {"cam": "party", "zoom": 1.0, "cut": true, "fade": 1, "fade_sec": 0.0, "wait": 0.3},
-  {"fade": 0, "fade_sec": 1.0, "cam": [74, 112], "zoom": 0.5, "sec": 3.4, "text": {"ko": "숲이 끝나고 골짜기가 눈앞에 열립니다.", "en": "The forest ends, and the valley opens out in front of you."}},
+  {"wait": 2.2, "sfx": "far_bell", "text": {"ko": "그날 밤, 하늘이 한 번 [wave]꿀렁했습니다.[/wave] 아침에 보니 손등에 잿빛 반원이 있었습니다.", "en": "That night, the sky gave a single [wave]lurch.[/wave] In the morning, there was a grey half-circle on the back of your hand."}},
+  {"fade": 0, "fade_sec": 1.0, "cam": [80, 124], "zoom": 1.0, "sec": 3.4, "text": {"ko": "숲길을 막고 마차 여러 대가 부서져 있습니다. 남자 하나가 고블린 넷과 마주 서 있습니다.", "en": "Several wagons lie smashed across the forest road. A lone man is facing down four goblins."}},
   {"cam": [71, 78], "zoom": 0.5, "sec": 3.6, "text": {"ko": "십오 년 전, 저녁이 가장 먼저 내려온 곳이 바로 여기입니다.", "en": "Fifteen years ago, this is the place where the evening came down first."}},
   {"cam": [82, 20], "zoom": 0.5, "sec": 4.4, "light": {"exposure": 1.06, "tint": [1.2, 1.0, 0.8]}, "light_sec": 2.5, "title": {"ko": "잿개울 골짜기", "en": "Ashbrook Vale"}, "sub": {"ko": "저녁이 먼저 닿은 골짜기", "en": "The First Valley the Evening Touched"}},
   {"cam": "party", "zoom": 1.0, "cut": true, "fade": 0}

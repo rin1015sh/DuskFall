@@ -27,8 +27,7 @@ Godot 4.7을 켜고 프로젝트 관리자에서 **가져오기(Import)** → �
 
 ## 수직 슬라이스(7단계)
 
-- 실행하면 구역 '무너진 초소'(`data/maps/fallen_watch.json`)에서 시작한다: 캠프에서 동료 2명(클레릭·위저드)을 대화로 영입하고,
-  동굴(1레벨) → 공터(3레벨) → 절벽 길(5레벨) 순서로 룰북 9단계 예시 전투 1·2·3을 치른다. 구역을 정리하면 경험치를 받고 '레벨 업' 버튼이 뜬다.
+- 실행하면 시작 화면이 뜬다. '새 이야기'는 감방 탈출(튜토리얼, `data/maps/tithe_cells.json`)에서, '튜토리얼 건너뛰기'는 잿개울 골짜기 남쪽 길(`data/maps/ashbrook_vale.json`)에서 시작한다.
 - 예전 시험 전투: `godot --path . -- --map=test_arena --combat`
-- 슬라이스 자동 플레이(밸런스·버그 점검): `godot --headless --path . -s res://tools/sim_slice.gd -- --runs=12`
+- 이야기 자동 플레이(밸런스·버그 점검): `godot --headless --path . -s res://tools/sim_story.gd`
 - 버그·남은 일 목록: `docs/BUGS.md`

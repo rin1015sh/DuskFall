@@ -172,7 +172,7 @@ func test_dialogue_spell_unlock_and_hostile() -> void:
 	assert_eq(d.options().size(), 5, "통찰 실패: 위협·굶주림 숨김, 속마음 읽기 보임")
 	d.choose(3)
 	assert_eq(d.node_id, "secret")
-	assert_true(w["flags"].has("knows_cave_chest"))
+	assert_true(w["flags"].has("knows_wagon_chest"))
 	d.choose(0)
 	assert_eq(d.node_id, "greet")
 	d.choose(6)

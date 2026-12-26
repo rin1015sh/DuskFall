@@ -109,7 +109,7 @@ node("camp_leonic_act2", N("eye", "(모자챙을 만지던 손이 멎는다) …
     "(Her hand stops on the brim of the hat.) …The one I pointed at hands me the lantern. Every night. Can't see in the dark, so they'd sooner sit by the fire, they say. They aren't angry. I wish they would be, as a courtesy if nothing else.", [E_("greet")]))
 
 # ── 이름의 책에 적힐 사람들: 이야기 이름이 없어 죽어도 기록되지 않던 이들(칼레단의 '!dead_odric'은 켜지는 곳이 없었다) ──
-for m, ids in {"calledan": "odric fence_ruka", "vartan_march": "odric mio_mother", "amber_fields": "ose per_neighbor feran mio mio_mother", "noonhold": "gav", "fallen_watch": "hamon",
-               "ashbrook_vale": "hollow_boss tower_captain", "lent_market": "vello salome orven trick berge"}.items():
+for m, ids in {"calledan": "odric fence_ruka", "vartan_march": "odric mio_mother", "amber_fields": "ose per_neighbor feran mio mio_mother", "noonhold": "gav", "ashbrook_vale": "hamon hollow_boss tower_captain",
+               "lent_market": "vello salome orven trick berge"}.items():
     for i in ids.split():
         spawn_set(m, i, {"story_id": i})

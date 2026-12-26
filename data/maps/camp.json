@@ -181,7 +181,7 @@
         5,
         8
       ],
-      "to": "fallen_watch",
+      "to": "ashbrook_vale",
       "spawn": "return",
       "name": {
         "ko": "캠프 떠나기",
@@ -193,7 +193,7 @@
         6,
         8
       ],
-      "to": "fallen_watch",
+      "to": "ashbrook_vale",
       "spawn": "return",
       "name": {
         "ko": "캠프 떠나기",

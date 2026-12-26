@@ -13,15 +13,15 @@ func _own_all(b: Dictionary) -> void:
 
 
 func test_travel_to_camp_and_back_keeps_state() -> void:
-	var b := WorldBuilder.build("fallen_watch")
+	var b := WorldBuilder.build("ashbrook_vale")
 	_own_all(b)
 	var w: Dictionary = b["world"]
 	var party: Array = b["party"]
-	var gob: Node = b["foes"].filter(func(c: Node) -> bool: return c.name == "cave_gob_a")[0]
+	var gob: Node = b["foes"].filter(func(c: Node) -> bool: return c.name == "road_gob_a")[0]
 	gob.dead = true
 	party[0].inventory["gold"] = 123
 	w["stash"] = {"honeyed_ham": 7}
-	w["return_to"] = {"map": "fallen_watch", "cell": [6, 6]}
+	w["return_to"] = {"map": "ashbrook_vale", "cell": [79, 133]}
 	var carry := Travel.leave(w)
 	for c: Node in party:
 		w["grid"].remove(c)
@@ -35,11 +35,11 @@ func test_travel_to_camp_and_back_keeps_state() -> void:
 	var back_carry := Travel.leave(camp["world"])
 	for c: Node in party:
 		camp["world"]["grid"].remove(c)
-	var back := Travel.enter("fallen_watch", party, back_carry, "return")
+	var back := Travel.enter("ashbrook_vale", party, back_carry, "return")
 	_own_all(back)
 	var g2: Node = back["world"]["grid"]
-	assert_eq(g2.cell_of(party[0]), Vector2i(6, 6), "떠난 자리로 돌아온다")
-	var gob2: Node = back["foes"].filter(func(c: Node) -> bool: return c.name == "cave_gob_a")[0]
+	assert_eq(g2.cell_of(party[0]), Vector2i(79, 133), "떠난 자리로 돌아온다")
+	var gob2: Node = back["foes"].filter(func(c: Node) -> bool: return c.name == "road_gob_a")[0]
 	assert_true(gob2.dead, "쓰러뜨린 적은 그대로")
 	load("res://scripts/rules/spellcasting.gd").instances.clear()
 
@@ -119,7 +119,7 @@ func test_camp_keeper_dialogue_revive_and_shop() -> void:
 
 func test_merchant_gold_limits_selling_and_refills_on_long_rest() -> void:
 	# BG3 상인 금화(감사 D-5): 팔면 상인 금화가 줄고, 모자라면 못 판다. 사면 늘고, 긴 휴식에 처음 값으로.
-	var b := WorldBuilder.build("fallen_watch")
+	var b := WorldBuilder.build("ashbrook_vale")
 	_own_all(b)
 	var w: Dictionary = b["world"]
 	var c: Node = b["party"][0]

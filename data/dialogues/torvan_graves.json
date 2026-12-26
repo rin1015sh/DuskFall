@@ -1,0 +1,53 @@
+{
+ "schema": "dialogue_v1",
+ "id": "torvan_graves",
+ "note_ko": "[1-04b] 사당 동쪽에서 행렬 사람 열셋을 묻는 토르방(torvan_met 뒤 옮겨 온다). 마지막 무덤을 같이 파고(torvan_graves_done) 마음이 기울었으면(warm:torvan) 제 조건을 내걸고 합류. 아니면 따로 길을 가서 바르탄 영지에서 한 번 더(recruit_torvan_march). 위협하면 일찍 오지만 torvan_coerced.",
+ "speaker": {"ko": "토르방 하르크", "en": "Torvan Hark"},
+ "attitude": "indifferent",
+ "start": "greet",
+ "nodes": [
+  {"id": "greet", "text": {"ko": "토르방이 삽을 땅에 꽂습니다. 흙더미가 나란히 늘어섰는데, 맨 끝 구덩이는 아직 비어 있습니다. 「열둘. 하나 남았다. …따라왔나.」", "en": "Torvan drives his shovel into the ground. There's a neat line of mounds, and the last pit is still empty. \"Twelve. One to go. ...Did you follow me?\""}, "says": [{"requires": ["torvan_graves_done"], "text": {"ko": "흙더미 열셋 앞에 토르방이 서 있습니다. 삽은 내려놓았는데, 떠나지는 않았습니다. 「…뭐.」", "en": "Torvan stands before thirteen mounds. He's put the shovel down, but he hasn't left. \"...What.\""}}], "options": [
+   {"text": {"ko": "(말없이 삽을 하나 더 집는다)", "en": "(Pick up another shovel without a word)"}, "requires": ["!torvan_graves_done"], "goto": "dig"},
+   {"text": {"ko": "같이 가자는 말, 아직 유효해요.", "en": "The offer still stands. Come with me."}, "requires": ["!torvan_graves_done"], "goto": "ask"},
+   {"text": {"ko": "같이 가자는 말, 아직 유효해요.", "en": "The offer still stands. Come with me."}, "requires": ["torvan_graves_done", "warm:torvan"], "goto": "ask_warm"},
+   {"text": {"ko": "같이 가자는 말, 아직 유효해요.", "en": "The offer still stands. Come with me."}, "requires": ["torvan_graves_done", "!warm:torvan"], "goto": "ask_cold"},
+   {"text": {"ko": "창살 달린 마차요. 저, 거기 실려 왔어요.", "en": "The wagon with the bars. That's how I got here."}, "requires": ["tc_prisoner", "!torvan_knows_cargo"], "goto": "cargo"},
+   {"text": {"ko": "지하에 있던 사람을 둘 꺼냈어요. 살아 있어요.", "en": "I got two people out from under the watch. They're alive."}, "requires": ["tc_freed_corin", "torvan_knows_cargo", "!torvan_told_freed"], "goto": "freed"},
+   {"text": {"ko": "이거, 행렬 짐에서 나왔어요. (나무 말 인형)", "en": "This was in the caravan's packs. (Wooden horse)"}, "requires": ["found_wooden_horse", "!torvan_horse_returned"], "goto": "horse"},
+   {"text": {"ko": "다리 좀 봐요. 삽질하느라 또 벌어졌잖아요.", "en": "Let me see that leg. The digging's opened it again."}, "requires": ["!torvan_leg_tended"], "goto": "leg"},
+   {"text": {"ko": "일어나. 죽은 놈들은 어디 안 가. 네 칼이 필요해.", "en": "Get up. The dead aren't going anywhere. I need your sword."}, "requires": ["!torvan_pushed"], "check": {"ability": "cha", "skill": "intimidation", "dc": 14}, "success": "forced", "fail": "forced_no"},
+   {"text": {"ko": "방해 안 할게요.", "en": "I'll leave you to it."}, "goto": "leave"}
+  ]},
+  {"id": "dig", "text": {"ko": "둘이서 파니 금방입니다. 마지막 사람을 내리고 흙을 덮을 때까지 토르방은 한마디도 하지 않습니다. 삽을 털면서야 입을 엽니다. 「하몬 자리도 파 뒀다. 며칠 못 갈 거다. …너, 삽질은 못하는군.」", "en": "It goes quickly with two. Torvan doesn't say a word until the last of them is down and covered. Only when he's knocking the dirt off the shovel does he speak. \"Dug one for Hamon as well. He's a few days left at most. ...You're no good with a shovel.\""}, "effects": [{"type": "set_flag", "flag": "torvan_graves_done"}, {"type": "regard", "marks": ["sacrifice"], "who": "torvan"}], "options": [
+   {"text": {"ko": "(다른 이야기를 꺼낸다)", "en": "(Bring up something else)"}, "goto": "greet"}
+  ]},
+  {"id": "ask", "text": {"ko": "「아직 하나 남았다고 했다.」 토르방이 다시 삽을 듭니다. 「이걸 두고 가면, 나는 두 번 두고 간 놈이 된다.」", "en": "\"I said there's one left.\" Torvan takes up the shovel again. \"Walk away from this and I'm a man who's walked away twice.\""}, "options": [
+   {"text": {"ko": "(다른 이야기를 꺼낸다)", "en": "(Bring up something else)"}, "goto": "greet"},
+   {"text": {"ko": "다 묻으면 다시 올게요.", "en": "I'll come back when you're done."}, "goto": "leave"}
+  ]},
+  {"id": "ask_cold", "text": {"ko": "「[stern]너를 모르겠다.[/stern]」 나쁜 말은 아닙니다. 정말로 모르겠다는 얼굴입니다. 「나는 한 번 안 묻고 따라갔다가 저 꼴을 봤다. 이번엔 보고 정한다. …바르탄 영지까지는 같은 길이다. 따로 간다.」", "en": "\"[stern]I don't know you.[/stern]\" He doesn't mean it unkindly. He really doesn't know. \"I went along once without asking, and that's what came of it. This time I look first. ...It's the same road as far as the Vartan estate. I'll walk it on my own.\""}, "effects": [{"type": "set_flag", "flag": "torvan_unsure"}], "end": true},
+  {"id": "ask_warm", "text": {"ko": "토르방은 대답하기 전에 당신을 한참 봅니다. 길에서 만난 뒤로 당신이 한 일을 하나씩 되짚는 눈입니다. 그러고는 삽을 흙더미 옆에 눕히고 칼을 집습니다. 「조건이 있다. 무슨 짐인지 모르고는 안 나른다. 누굴 치는지 모르고는 안 친다. [b]묻는 말엔 대답해라.[/b]」", "en": "Torvan looks at you for some time before he answers, like a man going back over everything you've done since the road. Then he lays the shovel down beside the mounds and picks up his sword. \"One condition. I don't carry anything without knowing what it is. I don't fight anyone without knowing who they are. [b]When I ask, you answer.[/b]\""}, "options": [
+   {"text": {"ko": "그럴게요. 몇 번을 물어도요.", "en": "I will. However many times you ask."}, "goto": "join"},
+   {"text": {"ko": "대답 못 할 때도 있을 거예요. 그때는 그렇다고 말할게요.", "en": "There'll be times I can't. When there are, I'll say so."}, "goto": "join_honest"},
+   {"text": {"ko": "조건은 안 받아요.", "en": "I don't take conditions."}, "goto": "ask_cold"}
+  ]},
+  {"id": "join", "text": {"ko": "「[smile]…세어 보겠다.[/smile]」 토르방이 절뚝이며 당신 왼쪽에 섭니다. 「왼쪽은 비워 둬라. 내 자리다.」", "en": "\"[smile]...I'll keep count.[/smile]\" Torvan limps round to your left side. \"Leave this side clear. It's mine.\""}, "effects": [{"type": "set_flag", "flag": "torvan_recruited"}, {"type": "recruit"}], "end": true},
+  {"id": "join_honest", "text": {"ko": "「그게 낫군.」 토르방이 절뚝이며 당신 왼쪽에 섭니다. 「뭐든 대답한다는 놈이 밀가루라고 했었다.」", "en": "\"That's better.\" Torvan limps round to your left side. \"The last man who said he'd answer anything told me it was flour.\""}, "effects": [{"type": "set_flag", "flag": "torvan_recruited"}, {"type": "regard", "marks": ["honesty"], "who": "torvan"}, {"type": "recruit"}], "end": true},
+  {"id": "cargo", "text": {"ko": "토르방의 삽이 멈춥니다. 「밀가루라고 했다.」 한참 뒤에 덧붙입니다. 「…열일곱 자루. 한 번 물었다. [sad]한 번만 물었다.[/sad]」", "en": "Torvan's shovel stops. \"They told me flour.\" It's a long time before he adds to that. \"...Seventeen sacks. I asked once. [sad]I only asked once.[/sad]\""}, "effects": [{"type": "set_flag", "flag": "torvan_knows_cargo"}], "options": [
+   {"text": {"ko": "(그가 다시 삽을 들 때까지 기다린다)", "en": "(Wait until he picks up the shovel again)"}, "goto": "greet"}
+  ]},
+  {"id": "freed", "text": {"ko": "「…둘.」 토르방이 흙더미를 세던 눈으로 당신을 봅니다. 「그럼 열다섯이 아니라 열셋이군. 여기 온 게.」", "en": "\"...Two.\" Torvan looks at you with the same eyes he's been counting the mounds with. \"So it's thirteen here. Could have been fifteen.\""}, "effects": [{"type": "set_flag", "flag": "torvan_told_freed"}, {"type": "regard", "marks": ["mercy"], "who": "torvan"}], "options": [
+   {"text": {"ko": "(다른 이야기를 꺼낸다)", "en": "(Bring up something else)"}, "goto": "greet"}
+  ]},
+  {"id": "horse", "text": {"ko": "「[surprise]…그거.[/surprise]」 말보다 손이 먼저 나옵니다. 「다리 하나 덜 깎았다. 뭐 하러 주워 왔어.」 토르방은 나무 말을 받아 주머니에 넣습니다. 그런데 넣은 손이 주머니에서 나오지 않습니다. 「…고맙다.」", "en": "\"[surprise]...That.[/surprise]\" His hand is out before the word is. \"One leg's not finished. What'd you pick that up for.\" Torvan takes the wooden horse and puts it in his pocket. But the hand that put it there doesn't come back out. \"...Thanks.\""}, "effects": [{"type": "set_flag", "flag": "torvan_horse_returned"}, {"type": "regard", "marks": ["mercy"], "who": "torvan"}], "options": [
+   {"text": {"ko": "(다른 이야기를 꺼낸다)", "en": "(Bring up something else)"}, "goto": "greet"}
+  ]},
+  {"id": "leg", "text": {"ko": "토르방이 삽에 기대서 다리를 내밉니다. 이제는 고집부릴 기운도 없나 봅니다. 「…빨리 해라. 해 지기 전에 끝내야 한다.」 말해 놓고 하늘을 올려다봅니다. 「하긴. 안 지지.」", "en": "Torvan leans on the shovel and puts his leg out. He seems too tired to be stubborn about it. \"...Be quick. I want this done before sundown.\" Then he glances up at the sky. \"Not that it does that.\""}, "effects": [{"type": "set_flag", "flag": "torvan_leg_tended"}, {"type": "regard", "marks": ["mercy"], "who": "torvan"}], "options": [
+   {"text": {"ko": "(다른 이야기를 꺼낸다)", "en": "(Bring up something else)"}, "goto": "greet"}
+  ]},
+  {"id": "forced", "text": {"ko": "토르방이 빈 구덩이를 봅니다. 그다음 당신을 봅니다. 「[grin]하. 말 한번 더럽게 하는군. 틀린 말은 아니고.[/grin]」 삽이 구덩이 안으로 떨어집니다. 「가자. 너희가 앞에 서라. [b]내 뒤엔 서지 마.[/b]」", "en": "Torvan looks at the empty pit. Then he looks at you. \"[grin]Hah. That's an ugly way to put it. You're not wrong, though.[/grin]\" The shovel drops into the pit. \"Come on. You walk in front. [b]Don't stand behind me.[/b]\""}, "effects": [{"type": "set_flag", "flag": "torvan_recruited"}, {"type": "set_flag", "flag": "torvan_coerced"}, {"type": "regard", "marks": ["cruelty"], "who": "torvan"}, {"type": "recruit"}], "end": true},
+  {"id": "forced_no", "text": {"ko": "「어디 안 가지.」 토르방이 삽을 고쳐 쥡니다. 「[angry]그러니까 내가 여기 있는 거다. 꺼져.[/angry]」", "en": "\"No, they're not going anywhere.\" Torvan shifts his grip on the shovel. \"[angry]That's why I'm here. Get out.[/angry]\""}, "effects": [{"type": "set_flag", "flag": "torvan_pushed"}, {"type": "regard", "marks": ["cruelty"], "who": "torvan"}], "end": true},
+  {"id": "leave", "text": {"ko": "「그래.」 등 뒤에서 다시 삽질 소리가 들립니다.", "en": "\"Aye.\" Behind you, the sound of the shovel starts up again."}, "end": true}
+ ],
+ "source": "original"
+}

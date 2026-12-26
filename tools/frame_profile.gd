@@ -1,7 +1,7 @@
 extends SceneTree
 ## 프레임 시간 측정: 실제 게임 화면(battle_scene)을 띄워 N프레임 동안 프레임마다 걸린 시간을 잰다.
 ## 화면이 필요하다(GPU 없는 컨테이너는 xvfb + 소프트웨어 렌더러 — GPU 시간은 참고만, CPU 시간이 기준).
-##   xvfb-run -a godot --path . --rendering-driver opengl3 -s res://tools/frame_profile.gd -- --map=fallen_watch --pf_frames=240
+##   xvfb-run -a godot --path . --rendering-driver opengl3 -s res://tools/frame_profile.gd -- --map=ashbrook_vale --pf_frames=240
 ## 게임 인자(--map·--pixel_light=0 …)는 그대로 넘긴다. --pf_warm=<워밍업 프레임>, --pf_frames=<잴 프레임>,
 ## --pf_walk=1이면 재는 동안 고른 캐릭터를 왕복으로 걷게 한다(걷기·따라가는 카메라·탐험 틱 포함).
 ## 결과: 프레임 시간(평균·95%·최대), 스크립트 처리 시간, 그리기 호출·물체·삼각형 수, 노드 수, 뷰포트별 렌더 CPU/GPU 시간.

@@ -3,9 +3,12 @@ extends RefCounted
 ##   맵 스폰의 `when`: 대화 선택지 requires와 같은 문법(`x`·`!x`·`a|b`·`<이름>_in_party`). 맞으면 맵에 있고, 아니면 없다.
 ##   맵을 지을 때(WorldBuilder — opts.story의 플래그로) 한 번, 그 뒤 세계 플래그가 바뀔 때마다(Quests.apply_flags) 다시 맞춘다.
 ##   조건부 스폰은 늘 world["held_spawns"] {spawn id: {"c", "cell", "when"}}에 있다(맵 밖에 있어도 노드는 산다 — 치울 때 같이 치운다).
+##   스폰의 `posts` [{cell, when, facing, dialogue}]: 영입 전 동료가 볼일을 따라 옮겨 다니는 자리(2026-12-26). 조건이 맞는 마지막 것이 지금 자리.
+##     보는 앞에서 사라지지 않게, 파티가 지금 자리와 다음 자리에서 모두 멀 때(POST_FAR) 옮긴다.
 ##   영입한 동료(파티·캠프)는 건드리지 않는다. 전투 중에는 바꾸지 않는다(끝난 뒤 다음 플래그 변화나 맵 진입 때).
 
 const Dialogue := preload("res://scripts/rules/dialogue.gd")
+const POST_FAR := 8  # 칸
 
 
 ## 맵을 지을 때 쓸 이야기 상태(플래그·대화 태그·파티·떠난 인물) — travel·불러오기가 만든다.
@@ -41,6 +44,62 @@ static func wanted(world: Dictionary, when: Array) -> bool:
 	return Dialogue.requires_met(world, when)
 
 
+## 지금 있을 자리(posts 중 조건이 맞는 마지막 것, 없으면 {} = 스폰 칸).
+static func post_of(world: Dictionary, posts: Array) -> Dictionary:
+	var out := {}
+	for p: Dictionary in posts:
+		if wanted(world, p["when"]):
+			out = p
+	return out
+
+
+## 자리에 맞는 방향·대화를 입힌다. 결과: 그 자리 칸.
+static func dress(c: Node, info: Dictionary, post: Dictionary, base: Vector2i) -> Vector2i:
+	c.set_meta("dialogue", str(post.get("dialogue", info.get("dialogue", ""))))
+	if post.is_empty():
+		return base
+	if post.has("facing"):
+		c.facing = Vector2i(int(post["facing"][0]), int(post["facing"][1]))
+	return Vector2i(int(post["cell"][0]), int(post["cell"][1]))
+
+
+## 볼일을 보러 옮겨 간다(플래그 변화·파티가 걸을 때마다). 결과: 옮긴 수.
+static func walk_posts(world: Dictionary) -> int:
+	if world.get("grid") == null or (world.get("turns") != null and world["turns"].in_combat):
+		return 0
+	var grid: Node = world["grid"]
+	var n := 0
+	for e: Dictionary in world.get("held_spawns", {}).values():
+		if not e.has("posts"):
+			continue
+		var c: Node = e["c"]
+		if not is_instance_valid(c) or c.dead or c.team != "neutral" or not grid.has_creature(c) or c in world.get("party", []) or c in world.get("roster", []):
+			continue
+		var post := post_of(world, e["posts"])
+		var to: Vector2i = e["base"] if post.is_empty() else Vector2i(int(post["cell"][0]), int(post["cell"][1]))
+		if to == e["cell"]:
+			continue
+		if _party_near(world, grid.cell_of(c)) or _party_near(world, to):
+			continue
+		var cell := _free_near(grid, to)
+		if cell.x < 0:
+			continue
+		e["cell"] = dress(c, e["info"], post, e["base"])
+		grid.remove(c)
+		grid.place(c, cell, int(c.get_meta("cells", 1)))
+		n += 1
+	return n
+
+
+static func _party_near(world: Dictionary, at: Vector2i) -> bool:
+	var grid: Node = world["grid"]
+	return world.get("party", []).any(func(p: Node) -> bool:
+		if not is_instance_valid(p) or not grid.has_creature(p):
+			return false
+		var d: Vector2i = grid.cell_of(p) - at
+		return maxi(absi(d.x), absi(d.y)) < POST_FAR)
+
+
 ## 세계 플래그에 맞춰 조건부 인물을 놓거나 치운다. 결과: 바뀐 수.
 static func sync(world: Dictionary) -> int:
 	var held: Dictionary = world.get("held_spawns", {})
@@ -68,7 +127,7 @@ static func sync(world: Dictionary) -> int:
 			# 죽은 이는 치우지 않는다(when에 !dead_<id>가 있으면 죽는 순간 시체·전리품이 사라졌다 — 2026-12-24)
 			grid.remove(c)
 			n += 1
-	return n
+	return n + walk_posts(world)
 
 
 ## 불러오기·다시 온 맵: 저장에는 있는데 새로 지은 맵에는 없는 이를 제자리에 놓는다(2026-12-24).

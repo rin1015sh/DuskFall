@@ -1,7 +1,7 @@
 {
   "schema": "dialogue_v1",
   "id": "recruit_tis_camp",
-  "note_ko": "[1-14] 통행소에서 달아난 티스(tis_fled_toll)가 바르탄 캠프 과부 이다 곁에 있음. 재영입.",
+  "note_ko": "[1-14] 바르탄 캠프 과부 이다 곁의 티스 — 1막의 마지막 기회. 협박당해 달아났거나(tis_coerced)·고자질당했거나(tis_fled_toll)·먼저 떠났거나(tis_at_march)·그냥 흘러왔거나.",
   "speaker": {
     "ko": "티스 마르로우",
     "en": "Tis Marrow"
@@ -80,6 +80,148 @@
         "en": "\"Cold. I'll be selling that bridge story, then, a coin a go. If you change your mind, I'm at Ida's tent.\""
       },
       "end": true
+    },
+    {
+      "id": "threat",
+      "text": {
+        "ko": "「[wary]어머, 협박범이네.[/wary]」 티스가 천막 기둥을 사이에 두고 섭니다. 농담처럼 굴지만 출구 쪽 발이 벌써 틀어져 있습니다. 「이번엔 뭐로 협박할 거야? 여기 산적은 없는데.」",
+        "en": "\"[wary]Oh my, it's the blackmailer.[/wary]\" Tis keeps the tent pole between you. She's making a joke of it, but one foot is already turned toward the way out. \"What'll it be this time? There aren't any bandits here.\""
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "미안해. 이번엔 그냥 물어보는 거야. 같이 갈래?",
+            "en": "I'm sorry. I'm only asking, this time. Will you come?"
+          },
+          "goto": "asked"
+        },
+        {
+          "text": {
+            "ko": "협박 아니야. 손등 그거, 나도 있어.",
+            "en": "It's not a threat. That mark on your hand. I've got one too."
+          },
+          "goto": "mark"
+        },
+        {
+          "text": {
+            "ko": "(물러난다)",
+            "en": "(Back off)"
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "asked",
+      "text": {
+        "ko": "티스가 기둥 뒤에서 한쪽 눈만 내밉니다. 「…'싫어' 하면?」 당신이 아무것도 하지 않자, 나머지 한쪽 눈도 나옵니다. 「[surprise]어머. 진짜 물어본 거네.[/surprise]」",
+        "en": "Tis pokes one eye out from behind the pole. \"...And if I say no?\" When you don't do anything, the other eye comes out too. \"[surprise]Oh my. You really were asking.[/surprise]\""
+      },
+      "effects": [
+        {
+          "type": "regard",
+          "marks": [
+            "freedom"
+          ],
+          "who": "tis"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "그래도 '응'이면 좋겠는데.",
+            "en": "I'd still like a yes."
+          },
+          "goto": "join"
+        },
+        {
+          "text": {
+            "ko": "싫으면 안 가도 돼.",
+            "en": "You don't have to come."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "ahead",
+      "text": {
+        "ko": "「[grin]어머, 또 우연이네.[/grin]」 티스가 이다의 솥을 저으면서 말합니다. 솥 안에는 물이 더 많습니다. 「나 여기서 사흘째 죽 저어. 돈은 안 받아. [whisper]…소문내지 마.[/whisper]」",
+        "en": "\"[grin]Oh my, another coincidence.[/grin]\" Tis is stirring Ida's pot. There's more water in it than anything else. \"This is my third day stirring porridge. I'm not even charging. [whisper]...Don't spread that around.[/whisper]\""
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "그 솥, 다 저으면 같이 가자.",
+            "en": "When that's done, come with us."
+          },
+          "goto": "join"
+        },
+        {
+          "text": {
+            "ko": "손등 그거 때문에 여기 온 거지?",
+            "en": "You came because of your hand, didn't you?"
+          },
+          "goto": "mark"
+        },
+        {
+          "text": {
+            "ko": "(지나간다)",
+            "en": "(Walk on)"
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "stranger",
+      "text": {
+        "ko": "피난민 솥을 젓던 하플링이 당신 손등을 보고 국자를 멈춥니다. 「[grin]어머, 손등에 해가 반쯤 걸렸네. 이런 손금은 특별 요금…[/grin]」 말이 끊깁니다. 장갑 낀 손이 국자를 꽉 쥡니다. 「[fear]…아프진 않지? 나도 안 아파. 그게 더 이상하지?[/fear]」",
+        "en": "A halfling stirring the refugees' pot sees the back of your hand, and the ladle stops. \"[grin]Oh my, half a sun on your hand. Palm lines like that cost ext...[/grin]\" The words run out. A gloved hand tightens on the ladle. \"[fear]...It doesn't hurt, does it? Mine doesn't either. Isn't that worse?[/fear]\""
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tis_met"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "응. 그래서 고치러 가는 길이야.",
+            "en": "It is. That's why I'm off to get it fixed."
+          },
+          "goto": "mark"
+        },
+        {
+          "text": {
+            "ko": "(지나간다)",
+            "en": "(Walk on)"
+          },
+          "goto": "leave"
+        }
+      ]
+    }
+  ],
+  "starts": [
+    {
+      "requires": [
+        "tis_coerced"
+      ],
+      "node": "threat"
+    },
+    {
+      "requires": [
+        "!tis_fled_toll",
+        "tis_met"
+      ],
+      "node": "ahead"
+    },
+    {
+      "requires": [
+        "!tis_fled_toll"
+      ],
+      "node": "stranger"
     }
   ]
 }
