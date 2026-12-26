@@ -56,6 +56,18 @@
 | `tis_covered` | 플래그 | 비밀을 덮어 주고 영입 | `recruit_tis` | `camp_tis_act1` 선택지<br>companions.md 1막 캠프 대화(티스) 분기 |
 | `tis_outconned` | 플래그 | 되속이기로 영입 | `recruit_tis` | `camp_tis_act1` 선택지<br>companions.md 1막 캠프 대화(티스) 분기 |
 | `tis_fled_toll` | 플래그 | 고자질 → 티스가 달아남 | `recruit_tis` | 퀘스트 `ashbrook_toll`<br>[1-14] 바르탄 캠프에 티스 재등장(spawn 조건 — engine_needs), companions.md recruit_tis_camp |
+| `bruna_met`·`leonic_met`·`iren_met`·`sayra_met`·`orso_met` | 플래그 | 만남 — 이때부터 하는 일을 본다 | 첫 대화 | regard.json `met` |
+| `bruna_asked` | 플래그 | 같이 가자고 했고 "무덤을 두고는 못 간다"고 함 | `recruit_bruna` | 같은 대화 시작, 퀘스트 `bruna_six` |
+| `bruna_names_found` | 태그 | 여섯 사람의 이름을 봄 | ashbrook_vale 조사 `toll_board`(굴림 없음) | `recruit_bruna`·`recruit_bruna_camp` |
+| `bruna_names_given`·`bruna_graves_minded` | 플래그 | 이름을 불러 줌 / 니브가 무덤을 맡음 | `recruit_bruna`(`_camp`) | 같은 대화, 퀘스트 `bruna_six` |
+| `bruna_at_march` | 플래그 | 바르탄 캠프에서 만남(사당에서는 사라짐) | `recruit_bruna_camp` | 스폰 when |
+| `leonic_asked`·`leonic_pressed` | 플래그 | 사양함 / 명단을 보고도 망설임 | `recruit_leonic` | `tithe_night` 선택지(leonic_comes), 퀘스트 `leonic_roll` |
+| `leonic_secret_kept`·`leonic_secret_told` | 플래그 | 그림자를 비밀로 하기로 함 / 영주 앞에서 말함 | `recruit_leonic` / `tithe_night` | `recruit_leonic` 갈래 |
+| `leonic_read_ledger` | 플래그 | 레오닉이 아버지의 장부를 읽음 | `recruit_leonic` | 퀘스트 `leonic_roll` |
+| `iren_asked`·`iren_weighed`·`iren_went_home` | 플래그 | 호송 길에서 거절 / 이백 냥 이야기로 하룻밤 더 / 저녁의 집으로 돌아감 | `iren_convoy`·`recruit_iren_camp`·`iren_shelter_guard` | `recruit_iren_camp` 시작, camp 스폰 when |
+| `sayra_asked` | 플래그 | 하룻밤 지켜보겠다고 함 | `recruit_sayra` | 같은 대화 시작 |
+| `orso_freed`·`orso_came`·`orso_slept` | 플래그 | 철창에서 풀려남 / 캠프에 옴 / 신발을 신고 하룻밤 | `recruit_orso`·`recruit_orso_camp` | `orso_relics` 진입, 스폰 when |
+| `wait_iren`·`wait_sayra`·`wait_orso` | 플래그 | 하룻밤 기다림(긴 휴식에 지워짐) | 각 캠프 대화 | 같은 대화 시작 |
 | `knows_olune` | 태그 | 브루나가 올루네 사제임을 앎 | `recruit_bruna(auto)` | `recruit_bruna` 선택지 |
 | `bruna_exhausted` | 태그 | 브루나가 지쳤음을 간파 | `recruit_bruna(auto)` | `recruit_bruna` 선택지 |
 | `bruna_hides_mark` | 태그 | 브루나도 낙인을 숨김 | `recruit_bruna(auto)` | `recruit_bruna` 선택지 |
@@ -129,7 +141,7 @@
 | `leonic_pact_mentioned` | 플래그 | 계약이 있다고 처음 말함 | `camp_leonic_act1` | 퀘스트 `cq_leonic` |
 | `iren_told_illness` | 플래그 | 이렌의 병 이야기(선 루트에서도) | `iren_tithe` | 퀘스트 `cq_iren` |
 | **`iren_withdrew`** | 플래그 | 선 루트 — 이렌이 헌납에서 물러남 | `iren_tithe` | `vesperon_last` 선택지<br>퀘스트 `cq_iren`<br>[C-이렌-2] 선 루트 NPC로 재등장 |
-| **`iren_recruited`** | 플래그 | 악 루트 — 이렌 영입 | `iren_convoy` | `abbess_serei` 선택지<br>퀘스트 `cq_iren` |
+| **`iren_recruited`** | 플래그 | 악 루트 — 이렌 영입 | `recruit_iren_camp` | `abbess_serei` 선택지<br>퀘스트 `cq_iren` |
 | `iren_let_one_go` | 플래그 | 노인 하스킨을 놓아줌 — 이렌의 첫 흔들림 | `iren_convoy` | `camp_iren_act1` 선택지<br>`iren_hospice` 선택지<br>`iren_last` 선택지<br>퀘스트 `cq_iren` |
 | `iren_convoy_complete` | 플래그 | 끝까지 호송 | `iren_convoy` | 퀘스트 `cq_iren` |
 | `iren_mentioned_stars` | 플래그 | 고향 별 이야기 | `camp_iren_act1` | 퀘스트 `cq_iren` |
@@ -293,7 +305,7 @@
 | **`sayra_lowered_bow`** | 플래그 | [C-사이라-3] 꼭대기에서 활을 놓음 | `sayra_last` | 퀘스트 `cq_sayra`<br>결말 슬라이드 |
 | **`sayra_fought_last`** | 플래그 | [C-사이라-3] 꼭대기에서 쏨(전투) | `sayra_last` | 퀘스트 `cq_sayra`<br>결말 슬라이드 |
 | `orso_scared` | 태그 | 오르소가 사흘 굶었음을 간파 | `recruit_orso(auto)` | `recruit_orso` 선택지 |
-| **`orso_recruited`** | 플래그 | [1-S06] 오르소 영입 — 기회주의 루트 전용(act1_odric_blackmailed의 서고 열쇠) | `recruit_orso` | 퀘스트 `cq_orso`<br>companions.md [C-오르소-1] |
+| **`orso_recruited`** | 플래그 | [1-S06] 오르소 영입 — 기회주의 루트 전용(act1_odric_blackmailed의 서고 열쇠) | `recruit_orso_camp` | 퀘스트 `cq_orso`<br>companions.md [C-오르소-1] |
 | `knows_relic_trade` | 플래그 | 영주가 헌납된 이들의 물건을 사들임을 앎 | `recruit_orso` | 퀘스트 `cq_orso` |
 | `orso_took_loot` | 플래그 | [C-오르소-1] 유물을 챙김(+250 금화) | `orso_relics` | `camp_orso_act2` 선택지<br>퀘스트 `cq_orso` |
 | `orso_returned_relics` | 플래그 | [C-오르소-1] 피난민 캠프에 돌려줌 | `orso_relics` | `camp_orso_act1` 선택지<br>퀘스트 `cq_orso` |

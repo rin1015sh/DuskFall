@@ -1,0 +1,40 @@
+{
+ "schema": "dialogue_v1",
+ "id": "recruit_iren_camp",
+ "note_ko": "[C-이렌-1 뒤] 호송을 마친 밤, 이렌이 야영지로 찾아온다. 마음이 상했으면(cool) 이백 냥의 무게를 묻고, 답이 가벼우면 하룻밤 더 생각한다(wait_iren). 돌려보내면(iren_went_home) 저녁의 집 쉼터 계단에 선다.",
+ "speaker": {"ko": "이렌 콜", "en": "Sir Iren Kol"},
+ "attitude": "friendly",
+ "start": "greet",
+ "starts": [{"requires": ["wait_iren"], "node": "waiting"}, {"requires": ["iren_weighed"], "node": "morning"}],
+ "nodes": [
+  {"id": "greet", "text": {"ko": "이렌이 모닥불에서 가장 먼 자리에 앉아 있습니다. 언제 왔는지 아무도 못 봤습니다. 「[whisper]깨울 생각은 아니었어요. 예순아홉 분은 넘으셨어요. 다들 안 아프대요.[/whisper] 그런데 하스킨 씨 손을 놓은 뒤로, 제 손이 따뜻해요. 이게 왜 이러는지 여쭤볼 분이 없어서요.」", "en": "Iren is sitting in the place farthest from the fire. No one saw him arrive. \"[whisper]I didn't mean to wake anyone. The sixty-nine are across. They say it doesn't hurt.[/whisper] But my hand's been warm, ever since I let go of Haskin's. I didn't have anyone to ask why.\""}, "says": [{"requires": ["iren_convoy_complete"], "text": {"ko": "이렌이 모닥불에서 가장 먼 자리에 앉아 있습니다. 언제 왔는지 아무도 못 봤습니다. 「[whisper]깨울 생각은 아니었어요. 일흔 분 다 넘으셨어요.[/whisper] 넘으면 안 아프다고 제가 그랬잖아요. 하스킨 씨는 안 아파졌는데, 얼굴은 울던 그대로예요. [sad]그것까지는 제가 말씀을 안 드렸어요.[/sad]」", "en": "Iren is sitting in the place farthest from the fire. No one saw him arrive. \"[whisper]I didn't mean to wake anyone. All seventy are across.[/whisper] I told him it wouldn't hurt, once he crossed. And it doesn't. But his face is still crying. It stayed that way. [sad]I hadn't told him about that part.[/sad]\""}}], "options": [
+   {"text": {"ko": "왜 온 거예요?", "en": "Why did you come?"}, "goto": "why"},
+   {"text": {"ko": "같이 가요. 이번엔 걸어야 할 줄도 없잖아요.", "en": "Come with us. There's no line for you to walk beside, this time."}, "requires": ["cool:iren"], "goto": "price"},
+   {"text": {"ko": "같이 가요. 이번엔 걸어야 할 줄도 없잖아요.", "en": "Come with us. There's no line for you to walk beside, this time."}, "requires": ["!cool:iren"], "goto": "join"},
+   {"text": {"ko": "저녁의 집으로 돌아가요. 여기 있을 사람이 아니에요.", "en": "Go back to the House. You don't belong here."}, "goto": "home"},
+   {"text": {"ko": "불 쬐고 있어요. 나중에 얘기해요.", "en": "Warm yourself. We'll talk later."}, "goto": "leave"}
+  ]},
+  {"id": "why", "text": {"ko": "「여쭤본 분이 당신뿐이라서요.」 이렌은 자기 손바닥을 들여다봅니다. 「원장님은 늘 정해 주셨고, 저는 그게 편했어요. 그런데 오늘은 손을 잡으면서 자꾸 생각이 났어요. 이분은 어떻게 하고 싶으실까. [tremble]십 년 동안 한 번도 안 여쭤봤더라고요.[/tremble]」", "en": "\"Because you were the one who was there.\" Iren studies his own palm. \"The Abbess always decided for me, and that was easier. But today, every hand I took, I kept thinking. What does this one want? [tremble]Ten years, and I'd never once asked.[/tremble]\""}, "options": [
+   {"text": {"ko": "같이 가요. 이번엔 걸어야 할 줄도 없잖아요.", "en": "Come with us. There's no line for you to walk beside, this time."}, "requires": ["cool:iren"], "goto": "price"},
+   {"text": {"ko": "같이 가요. 이번엔 걸어야 할 줄도 없잖아요.", "en": "Come with us. There's no line for you to walk beside, this time."}, "requires": ["!cool:iren"], "goto": "join"},
+   {"text": {"ko": "저녁의 집으로 돌아가요. 여기 있을 사람이 아니에요.", "en": "Go back to the House. You don't belong here."}, "goto": "home"},
+   {"text": {"ko": "불 쬐고 있어요. 나중에 얘기해요.", "en": "Warm yourself. We'll talk later."}, "goto": "leave"}
+  ]},
+  {"id": "price", "text": {"ko": "이렌은 고개를 젓지도, 끄덕이지도 않습니다. 「이백 냥이요. 받으셨잖아요. 나쁘다는 말이 아니에요. 저는 이백 냥이 어떤 건지 잘 몰라서요. [slow]그건, 무거워요?[/slow]」", "en": "Iren neither shakes his head nor nods. \"The two hundred gold. You took it. I'm not saying that's wrong. I don't really know what two hundred is. [slow]Is it heavy?[/slow]\""}, "options": [
+   {"text": {"ko": "무거워요. 생각보다 훨씬.", "en": "It is. Much more than I thought."}, "goto": "join"},
+   {"text": {"ko": "가벼워요. 벌써 반은 썼어요.", "en": "It's light. I've spent half already."}, "goto": "light"},
+   {"text": {"ko": "그건 당신이 상관할 일이 아니에요.", "en": "That's none of your business."}, "goto": "light"}
+  ]},
+  {"id": "light", "text": {"ko": "「그렇구나.」 이렌은 정말로 몰랐던 것을 배운 얼굴입니다. 「그럼 오늘은 같이 못 가겠어요. 저는 이제 막 무거워졌거든요. [sad]한 밤만 더 여기 있어도 될까요. 돌아가는 길이 어두워서요.[/sad]」", "en": "\"I see.\" Iren looks as if he has truly just learned something. \"Then I can't come with you today. I've only just started to feel the weight. [sad]May I stay one more night? The way back is dark.[/sad]\""}, "effects": [{"type": "set_flag", "flag": "wait_iren"}, {"type": "set_flag", "flag": "iren_weighed"}], "end": true},
+  {"id": "waiting", "text": {"ko": "이렌은 눈을 뜬 채 불을 보고 있습니다. 「[whisper]아직 밤이에요. 조금만 더 생각할게요.[/whisper]」", "en": "Iren is watching the fire with his eyes open. \"[whisper]It's still night. Let me think a little longer.[/whisper]\""}, "end": true},
+  {"id": "morning", "text": {"ko": "이렌이 담요를 네모나게 개어 놓고 당신을 기다리고 있습니다. 「하룻밤 생각했어요. 안 무거운 분 옆에도, 무거운 사람이 하나는 있어야 할 것 같아서요. 제가 할게요, 그거.」", "en": "Iren has folded his blanket into a neat square and is waiting for you. \"I thought about it all night. If someone doesn't feel the weight, there ought to be someone beside them who does. I could do that.\""}, "options": [
+   {"text": {"ko": "그래요. 같이 가요.", "en": "All right. Come with us."}, "goto": "join"},
+   {"text": {"ko": "저녁의 집으로 돌아가요.", "en": "Go back to the House."}, "goto": "home"},
+   {"text": {"ko": "아직 모르겠어요.", "en": "I'm still not sure."}, "goto": "leave"}
+  ]},
+  {"id": "join", "text": {"ko": "이렌이 숨을 들이쉽니다. 이번에는 끝까지 들이쉬고, 내쉽니다. 「[smile]경계 안까지 같이 갈게요. 원장님께 소개해 드릴게요. 낙인을 거둬 주실 거예요.[/smile] …그리고 저도, 여쭤볼 게 생겼어요. 원장님께요.」", "en": "Iren draws a breath. This time he draws it all the way in, and lets it go. \"[smile]I'll come with you into the border. I'll introduce you to the Abbess. She'll lift your marks.[/smile] ...And there's something I'd like to ask her, now. For myself.\""}, "effects": [{"type": "set_flag", "flag": "iren_recruited"}, {"type": "recruit"}], "end": true},
+  {"id": "home", "text": {"ko": "「…네. 그게 맞을 거예요.」 이렌이 일어나 옷자락의 재를 텁니다. 「불, 고마웠어요. 여기 불은 줄어드네요. [sad]보고 있으니까 좀 무섭고, 좋았어요.[/sad]」", "en": "\"...Yes. That's probably right.\" Iren stands and brushes the ash from his robe. \"Thank you for the fire. It gets smaller, here. [sad]It was a little frightening to watch, and I liked it.[/sad]\""}, "effects": [{"type": "set_flag", "flag": "iren_went_home"}], "end": true},
+  {"id": "leave", "text": {"ko": "「네. 여기 있을게요. 조용히요.」", "en": "\"Yes. I'll be here. Quietly.\""}, "end": true}
+ ],
+ "source": "original"
+}

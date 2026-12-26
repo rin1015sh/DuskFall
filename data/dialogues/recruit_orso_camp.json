@@ -1,0 +1,43 @@
+{
+ "schema": "dialogue_v1",
+ "id": "recruit_orso_camp",
+ "note_ko": "[1-S06 뒤] 풀려난 오르소가 그날 밤 야영지로 찾아온다(유물을 어떻게 했는지에 따라 첫마디가 다르다). '얼마면 나를 팔 거야?' — 마음이 상했으면(cool) 하룻밤 신발을 신고 잔다(wait_orso).",
+ "speaker": {"ko": "오르소 케인", "en": "Orso Kane"},
+ "attitude": "friendly",
+ "start": "greet",
+ "starts": [{"requires": ["wait_orso"], "node": "sleeping"}, {"requires": ["orso_slept"], "node": "morning"}],
+ "nodes": [
+  {"id": "greet", "text": {"ko": "모닥불 앞 제일 좋은 자리에 오르소가 앉아 있습니다. 당신 냄비에서 당신 숟가락으로 스튜를 먹는 중입니다. 「[grin][shout]오, 주인장![/shout] 문이 열려 있길래. 아, 문이 없구나, 여긴. 더 좋네.[/grin]」", "en": "Orso is sitting in the best seat by the fire, eating stew out of your pot with your spoon. \"[grin][shout]Ah, the hosts![/shout] The door was open, so. Oh, you haven't got a door. Even better.[/grin]\""}, "effects": [{"type": "set_flag", "flag": "orso_came"}], "says": [{"requires": ["orso_returned_relics"], "text": {"ko": "모닥불 앞 제일 좋은 자리에 오르소가 앉아 있습니다. 당신 냄비를 안고 있는데 먹지는 않습니다. 「[grin]오, 주인장![/grin] 상자를 다 돌렸어. 한 집에 하나씩. …박수를 치는 사람이 없더라고. [slow]다들 손에 뭘 쥐고 있어서.[/slow] 그런 객석은 처음이라, 어디 말할 데가 있어야지.」", "en": "Orso is sitting in the best seat by the fire. He has your pot in his arms, but he isn't eating. \"[grin]Ah, the hosts![/grin] I took all the boxes round. One to a tent. ...Nobody clapped. [slow]They all had their hands full.[/slow] I never played a house like that. I had to tell somebody.\""}}, {"requires": ["orso_took_loot"], "text": {"ko": "모닥불 앞 제일 좋은 자리에 오르소가 앉아 있습니다. 당신 냄비에서 당신 숟가락으로 스튜를 먹는 중입니다. 「[grin]오, 동업자! 정산하러 왔지. 250을 혼자 다 들고 가는 건 어느 업계 관행이야?[/grin]」 농담인데, 눈은 당신 짐을 보고 있습니다. 「…편지 상자. 그거 설마 태웠어?」", "en": "Orso is sitting in the best seat by the fire, eating stew out of your pot with your spoon. \"[grin]Ah, partner! I've come to settle up. Walking off with all two hundred and fifty, what trade does that?[/grin]\" It's a joke, but his eyes are on your packs. \"...The box of letters. You didn't burn that, did you?\""}}], "options": [
+   {"text": {"ko": "여긴 어떻게 알고 왔어?", "en": "How did you find us?"}, "goto": "how"},
+   {"text": {"ko": "같이 가자. 이번엔 '대신' 없어.", "en": "Come with us. No 'in return' this time."}, "goto": "sold"},
+   {"text": {"ko": "노래나 한 곡 하고 가.", "en": "Give us a song before you go."}, "goto": "leave"}
+  ]},
+  {"id": "how", "text": {"ko": "「[grin]연기, 냄새, 그리고 코 고는 소리. 특히 코. B플랫이야.[/grin]」 오르소가 숟가락으로 박자를 맞추다가 멈춥니다. 「[tired]…영주네 개들이 길에 나와 있더라. 낙인자는 비싸다며. 혼자 걷는 낙인자는 더 싸게 잡히고.[/tired]」", "en": "\"[grin]The smoke, the smell, and the snoring. Mostly the snoring. It's in B flat.[/grin]\" Orso taps out a beat with the spoon, then stops. \"[tired]...His lordship's dogs are out on the road. We're worth a lot, they say, us marked ones. Cheaper to catch when we walk alone.[/tired]\""}, "options": [
+   {"text": {"ko": "같이 가자. 이번엔 '대신' 없어.", "en": "Come with us. No 'in return' this time."}, "goto": "sold"},
+   {"text": {"ko": "노래나 한 곡 하고 가.", "en": "Give us a song before you go."}, "goto": "leave"}
+  ]},
+  {"id": "sold", "text": {"ko": "오르소가 냄비를 내려놓습니다. 처음으로 무대가 아닌 얼굴입니다. 「하나만 묻자. 농담 빼고. 저녁의 집에서 나를 얼마에 사겠다고 하면, [slow]너희는 얼마부터 생각해 볼 거야?[/slow]」", "en": "Orso puts the pot down. For the first time, he isn't on stage. \"One question. No jokes. Say the House offers to buy me. [slow]How much would it take before you'd think about it?[/slow]\""}, "options": [
+   {"text": {"ko": "안 팔아.", "en": "You're not for sale."}, "requires": ["!cool:orso"], "goto": "join"},
+   {"text": {"ko": "안 팔아.", "en": "You're not for sale."}, "requires": ["cool:orso"], "goto": "heard"},
+   {"text": {"ko": "솔직히, 들어는 볼 것 같아.", "en": "Honestly? I'd hear them out."}, "goto": "honest"},
+   {"text": {"ko": "너 같은 걸 누가 사.", "en": "Who'd buy you?"}, "goto": "joke"}
+  ]},
+  {"id": "heard", "text": {"ko": "「[wary]대사는 좋은데, 네 다른 공연 얘기를 좀 들었거든. 거기선 팔더라, 사람을.[/wary]」 오르소가 불을 한참 봅니다. 「…오늘 밤만 잘게. 신발 신고. 아침에 내가 여기 그대로 있으면, 그럼 믿어 볼게.」", "en": "\"[wary]Good line. But I've heard about your other shows. There was some selling in those. Of people.[/wary]\" Orso watches the fire for a long while. \"...I'll sleep here tonight. With my shoes on. If I'm still here in the morning, then I'll believe you.\""}, "effects": [{"type": "set_flag", "flag": "wait_orso"}, {"type": "set_flag", "flag": "orso_slept"}], "end": true},
+  {"id": "joke", "text": {"ko": "「[grin]와, 상처![/grin]」 오르소가 가슴을 움켜쥐고 쓰러지는 시늉을 합니다. 그러고는 정말로 웃습니다. 「[smile]그래, 그 대답이 제일 낫네. 값을 안 부르잖아.[/smile]」", "en": "\"[grin]Oh, that hurts![/grin]\" Orso clutches his chest and pretends to collapse. Then he laughs, and means it. \"[smile]No, that's the best answer yet. You didn't name a price.[/smile]\""}, "options": [
+   {"text": {"ko": "그럼 같이 가는 거지?", "en": "So you're coming?"}, "goto": "join"},
+   {"text": {"ko": "냄비는 씻어 놔.", "en": "Wash the pot."}, "goto": "leave"}
+  ]},
+  {"id": "honest", "text": {"ko": "오르소가 눈을 껌뻑입니다. 「[surprise]…보통은 거기서 거짓말을 하는데.[/surprise] 이상하네. '안 팔아'보다 덜 무서워.」 그가 숟가락을 당신에게 돌려줍니다. 「그럼 약속 하나만. 들어 본 다음에, [b]나한테 먼저 말해.[/b]」", "en": "Orso blinks. \"[surprise]...This is where people usually lie.[/surprise] Funny. It scares me less than 'you're not for sale'.\" He hands you back your spoon. \"One promise, then. After you've heard them out, [b]you tell me first.[/b]\""}, "effects": [{"type": "regard", "marks": ["honesty"], "who": "orso"}], "options": [
+   {"text": {"ko": "약속할게.", "en": "I promise."}, "goto": "join"},
+   {"text": {"ko": "그건 못 하겠어.", "en": "I can't promise that."}, "goto": "leave"}
+  ]},
+  {"id": "sleeping", "text": {"ko": "오르소가 신발을 신은 채 누워 있습니다. 눈은 감았는데, 콧노래가 너무 정확합니다. 「[whisper]자는 중이야.[/whisper]」", "en": "Orso is lying down with his shoes on. His eyes are closed, but the humming is much too precise. \"[whisper]I'm asleep.[/whisper]\""}, "end": true},
+  {"id": "morning", "text": {"ko": "오르소가 앉아서 자기 두 손을 뒤집어 봅니다. 「[surprise]있네. 나 그대로 있네. 신발도 있고.[/surprise]」 그러고는 신발을 벗어 불가에 나란히 놓습니다. 「[grin]좋아. 이 극장, 마음에 들어.[/grin]」", "en": "Orso sits up and turns both hands over. \"[surprise]Still here. I'm still here. So are my shoes.[/surprise]\" Then he takes them off and sets them side by side by the fire. \"[grin]All right. I like this theatre.[/grin]\""}, "options": [
+   {"text": {"ko": "그럼 같이 가는 거지?", "en": "So you're coming?"}, "goto": "join"},
+   {"text": {"ko": "아침이나 먹고 얘기해.", "en": "Let's eat first."}, "goto": "leave"}
+  ]},
+  {"id": "join", "text": {"ko": "「[grin]거래! 아니, 거래 말고. 뭐라고 하지, 이런 건? 아무튼 그거![/grin] 나는 목청을 대고, 너희는 불을 대고. 앞자리는 늘 내 거야.」 오르소는 벌써 류트 줄을 고르고 있습니다. 한 줄이 반음 낮습니다.", "en": "\"[grin]It's a deal! No, not a deal. What do you call it when it isn't one? That![/grin] I bring the voice, you bring the fire. And the front seat's always mine.\" Orso is already tuning his lute. One string is a half-tone flat."}, "effects": [{"type": "set_flag", "flag": "orso_recruited"}, {"type": "recruit"}], "end": true},
+  {"id": "leave", "text": {"ko": "「[grin]그래, 그래. 난 안 움직여. 이 자리 따뜻하거든.[/grin]」", "en": "\"[grin]All right, all right. I'm not going anywhere. This seat's warm.[/grin]\""}, "end": true}
+ ],
+ "source": "original"
+}

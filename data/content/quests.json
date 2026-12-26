@@ -245,6 +245,34 @@
       "source": "original"
     },
     {
+      "id": "bruna_six",
+      "name": {"ko": "여섯 사람의 이름", "en": "Six Names"},
+      "desc": {"ko": "브루나는 이름도 못 불러 준 무덤 여섯을 두고는 떠나지 못한다. 다리에서 통행세 대신 신발을 빼앗긴 사람들이라고 한다.", "en": "Bruna can't leave six graves with no names on them. The bridge took these people's shoes in place of a toll."},
+      "start": [{"flag": "bruna_asked"}],
+      "steps": [
+        {"id": "found", "when": {"flag": "bruna_names_found"}, "text": {"ko": "다리 통행세 판 뒤에 여섯 사람의 이름이 적혀 있었다.", "en": "The six names were on the back of the toll board at the bridge."}},
+        {"id": "named", "when": {"flag": "bruna_names_given"}, "text": {"ko": "브루나가 여섯 이름을 불러 주었다.", "en": "Bruna said the six names aloud."}},
+        {"id": "minded", "when": {"flag": "bruna_graves_minded"}, "text": {"ko": "농가에 들어온 니브 할매가 무덤을 봐 주기로 했다.", "en": "Old Nib at the farm will mind the graves."}},
+        {"id": "march", "when": {"flag": "bruna_at_march"}, "text": {"ko": "브루나는 바르탄 캠프에 와 있다.", "en": "Bruna has come to the camp at Vartan."}},
+        {"id": "joined", "when": {"flag": "bruna_recruited"}, "text": {"ko": "브루나가 삽을 메고 따라나섰다.", "en": "Bruna shouldered the shovel and came along."}, "completes": true}
+      ],
+      "source": "original"
+    },
+    {
+      "id": "leonic_roll",
+      "name": {"ko": "점 찍힌 이름", "en": "Dotted Names"},
+      "desc": {"ko": "바르탄의 둘째 딸 레오닉은 아버지를 의심하지 못한다. 근거를 보기 전에는 믿지 않는 것이 자식의 도리라고 한다.", "en": "Leonic, Vartan's second daughter, can't bring herself to doubt her father. A child's duty, she says, is not to believe it until there is something to be seen."},
+      "start": [{"flag": "leonic_asked"}],
+      "steps": [
+        {"id": "roll", "when": {"flag": "camp_roll_seen"}, "text": {"ko": "피난민 명단에 점 찍힌 이름이 일흔 개 있다.", "en": "Seventy names on the refugee roll have a dot beside them."}},
+        {"id": "secret", "when": {"flag": "leonic_secret_kept"}, "text": {"ko": "레오닉의 그림자 이야기는 아무에게도 하지 않기로 했다.", "en": "Promised to tell no one about Leonic's shadow."}},
+        {"id": "ledger", "when": {"flag": "leonic_read_ledger"}, "text": {"ko": "레오닉이 아버지의 장부를 읽었다.", "en": "Leonic read her father's ledger."}},
+        {"id": "told", "when": {"flag": "leonic_secret_told"}, "text": {"ko": "영주 앞에서 레오닉의 비밀을 꺼냈다.", "en": "Brought up Leonic's secret in front of the lord."}},
+        {"id": "joined", "when": {"flag": "leonic_recruited"}, "text": {"ko": "레오닉이 영지를 나섰다.", "en": "Leonic left the estate."}, "completes": true}
+      ],
+      "source": "original"
+    },
+    {
       "id": "mq_seven_anchors",
       "name": {"ko": "일곱 닻", "en": "The Seven Anchors"},
       "desc": {"ko": "해를 지평선에 묶은 일곱 사람. 재망토는 그들을 끊으면 해가 진다고 믿는다.", "en": "Seven people who pin the sun to the horizon. The Ashcloaks believe cutting them will make the sun set."},

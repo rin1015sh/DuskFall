@@ -742,16 +742,12 @@ func _go_zone(z: String) -> void:
 func _minimal(map: String) -> void:
 	match map:
 		"tithe_cells", "ashbrook_vale", "ember_road", "vartan_march":
-			for _round in 2 if map == "ashbrook_vale" else 1:  # 골짜기의 동료는 거절하고 옮겨 간 자리에서 한 번 더
-				for c: Node in w["grid"].creatures():
-					var id := str(c.get_meta("dialogue", ""))
-					if c.team == "neutral" and (id.begins_with("recruit_") or id in ["torvan_graves", "tis_road"]) and w["party"].size() < 4:
-						var at := _stand(w["grid"].cell_of(c), true)
-						if at.x >= 0 and go(at):
-							talker.talk(str(c.get_meta("dialogue")), c, leader(), "click")
-							_drain()
+			_meet_companions()
+			if map == "ashbrook_vale":  # 골짜기의 동료는 거절하고 옮겨 간 자리에서 한 번 더
+				_meet_companions()
 			if map == "vartan_march":
 				_go_zone("tithe_gate")
+				_meet_companions()  # 헌납의 밤 뒤에야 따라나서는 사람(레오닉)
 		"amber_fields":
 			_go_zone("hill")
 		"calledan":
@@ -765,6 +761,16 @@ func _minimal(map: String) -> void:
 		"gnomon":
 			_go_zone("last_stair")
 			_go_zone("gnomon_top")
+
+
+func _meet_companions() -> void:
+	for c: Node in w["grid"].creatures():
+		var id := str(c.get_meta("dialogue", ""))
+		if c.team == "neutral" and (id.begins_with("recruit_") or id in ["torvan_graves", "tis_road"]) and w["party"].size() < 4:
+			var at := _stand(w["grid"].cell_of(c), true)
+			if at.x >= 0 and go(at):
+				talker.talk(id, c, leader(), "click")
+				_drain()
 
 
 # ---------- 맵 나가기·캠프 ----------

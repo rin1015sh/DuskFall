@@ -30,8 +30,8 @@ func test_the_dead_rise_and_must_be_laid_down() -> void:
 	_lay_down(w)
 	assert_true(flag(w, "bruna_graves_laid"))
 	assert_true(quest(w, "shrine_graves")["done"])
-	talk(w, "recruit_bruna", "bruna", ["after_fight"])
-	assert_true(flag(w, "bruna_recruited"))
+	talk(w, "recruit_bruna", "bruna", ["ask", "terms"])
+	assert_false(flag(w, "bruna_recruited"), "눕힌 것만으로는 무덤을 두고 못 간다")
 	assert_true(who(w, DEAD[0]) != null, "눕힌 이들의 자리는 남는다")
 
 

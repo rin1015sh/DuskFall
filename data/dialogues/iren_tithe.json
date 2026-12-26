@@ -1,118 +1,22 @@
 {
-  "schema": "dialogue_v1",
-  "id": "iren_tithe",
-  "note_ko": "[1-18] 헌납 집결지의 이렌(선 루트·전투 전). 설득 16으로 저녁의 집 쪽을 물러나게 함(iren_withdrew).",
-  "speaker": {
-    "ko": "이렌 콜",
-    "en": "Sir Iren Kol"
-  },
-  "attitude": "indifferent",
-  "start": "greet",
-  "source": "original",
-  "nodes": [
-    {
-      "id": "greet",
-      "text": {
-        "ko": "이렌이 줄 맨 앞에 선 노인의 손을 잡고 있습니다. 목소리가 하도 낮아서, 당신은 한 걸음 다가서야 알아듣습니다. 「[whisper]소란은 피우지 말아 주세요. 이분들 놀라요.[/whisper]」",
-        "en": "Iren is holding the hand of the old man at the head of the line. He speaks so low that you have to step closer to make it out. \"[whisper]Please don't make a scene. You'll frighten them.[/whisper]\""
-      },
-      "auto": [
-        {
-          "ability": "wis",
-          "skill": "perception",
-          "dc": 12,
-          "tag": "saw_iren_pause",
-          "line": {
-            "ko": "이렌은 말을 꺼내기 전에 숨이 멎습니다. 속으로 둘을 셀 만큼 지나서야 다시 숨을 쉽니다.",
-            "en": "Before Iren speaks, his breath stops. You could count to two before he breathes again."
-          }
-        }
-      ],
-      "options": [
-        {
-          "text": {
-            "ko": "이 줄에서 몇 분이나 가고 싶어 했어요? 당신은 물어봤죠?",
-            "en": "How many in this line wanted to go? You asked them, didn't you?"
-          },
-          "check": {
-            "ability": "cha",
-            "skill": "persuasion",
-            "dc": 16
-          },
-          "success": "withdrew",
-          "fail": "peace"
-        },
-        {
-          "text": {
-            "ko": "다정한 사람이 왜 이런 줄 앞에 서 있어요?",
-            "en": "You seem kind. Why are you at the head of a line like this?"
-          },
-          "goto": "why"
-        },
-        {
-          "text": {
-            "ko": "비켜. 그 손도 놓고.",
-            "en": "Out of the way. And let go of him."
-          },
-          "goto": "leave"
-        }
-      ]
-    },
-    {
-      "id": "why",
-      "text": {
-        "ko": "「저는 해가 지지 않아서 살아 있는 사람이에요. 십 년 전에 이 집 분들이 저를 저녁 안으로 데려갔고, 거기서 병이 멈췄어요. 여러분이 해를 지게 하려는 거라면, 음, [slow]저를 죽이겠다는 말이 되거든요.[/slow]」 그런 말을 해 놓고 이렌은 당신을 안심시키듯 미소를 짓습니다. 「[smile]괜찮아요. 화나지 않았어요.[/smile]」",
-        "en": "\"I'm alive because the sun doesn't set. Ten years ago the people of this house took me into the evening, and my illness stopped there. If you mean to make the sun go down, well, [slow]that comes to killing me.[/slow]\" And having said that, Iren smiles, as if to put you at ease. \"[smile]It's all right. I'm not angry.[/smile]\""
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "iren_told_illness"
-        }
-      ],
-      "options": [
-        {
-          "text": {
-            "ko": "…그래서 저 사람들도 묶어서 데려가요?",
-            "en": "...And that's why you tie them up and take them too?"
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "withdrew",
-      "text": {
-        "ko": "대답하려던 이렌의 숨이 멎습니다. 「[surprise]…[slow]세 분이요. 일흔 분 중에, 세 분.[/slow][/surprise]」 그러고는 수사들을 돌아봅니다. 「[stern]물러나 주세요. 오늘 밤은 저녁이 기다릴 수 있어요.[/stern]」 이렌은 당신 곁을 지나다가, 당신에게만 들리게 말합니다. 「[whisper]그 세 분은 진심이었어요. 그건 기억해 주세요.[/whisper]」",
-        "en": "Iren starts to answer, and his breath stops. \"[surprise]...[slow]Three. Out of seventy. Three.[/slow][/surprise]\" Then he turns to the friars. \"[stern]Fall back, please. Tonight the evening can wait.[/stern]\" As he passes, he speaks so that only you can hear. \"[whisper]Those three meant it. Please remember that.[/whisper]\""
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "iren_withdrew"
-        },
-        {
-          "type": "xp",
-          "add": 150
-        }
-      ],
-      "end": true
-    },
-    {
-      "id": "peace",
-      "text": {
-        "ko": "「여쭤봤어요. 그런데 무서운 사람은 다 싫다고 해요. 저도 그랬고요. 아이가 쓴 약을 싫어한다고… 아, 영주님 말투가 옮았네요. 미안해요. 그래도 안 비킬게요.」",
-        "en": "\"I did ask. But anyone who's frightened says no. I did too. You don't stop giving a child medicine because... oh, I've caught his lordship's way of talking. I'm sorry. I still won't move.\""
-      },
-      "end": true
-    },
-    {
-      "id": "leave",
-      "text": {
-        "ko": "이렌은 비키지 않고, 노인의 손을 더 단단히 고쳐 잡습니다. 「[stern]미안해요. 이 손은 지금 놓으면 안 돼요.[/stern]」",
-        "en": "Iren doesn't move. He only takes a firmer hold of the old man's hand. \"[stern]I'm sorry. This isn't a hand I can let go of just now.[/stern]\""
-      },
-      "end": true
-    }
-  ]
+ "schema": "dialogue_v1",
+ "id": "iren_tithe",
+ "note_ko": "[1-18] 헌납 집결지의 이렌(선 루트·전투 전). 설득 16으로 저녁의 집 쪽을 물러나게 함(iren_withdrew).",
+ "speaker": {"ko": "이렌 콜", "en": "Sir Iren Kol"},
+ "attitude": "indifferent",
+ "start": "greet",
+ "nodes": [
+  {"id": "greet", "text": {"ko": "이렌이 줄 맨 앞에 선 노인의 손을 잡고 있습니다. 목소리가 하도 낮아서, 당신은 한 걸음 다가서야 알아듣습니다. 「[whisper]소란은 피우지 말아 주세요. 이분들 놀라요.[/whisper]」", "en": "Iren is holding the hand of the old man at the head of the line. He speaks so low that you have to step closer to make it out. \"[whisper]Please don't make a scene. You'll frighten them.[/whisper]\""}, "auto": [{"ability": "wis", "skill": "perception", "dc": 12, "tag": "saw_iren_pause", "line": {"ko": "이렌은 말을 꺼내기 전에 숨이 멎습니다. 속으로 둘을 셀 만큼 지나서야 다시 숨을 쉽니다.", "en": "Before Iren speaks, his breath stops. You could count to two before he breathes again."}}], "effects": [{"type": "set_flag", "flag": "iren_met"}], "options": [
+   {"text": {"ko": "이 줄에서 몇 분이나 가고 싶어 했어요? 당신은 물어봤죠?", "en": "How many in this line wanted to go? You asked them, didn't you?"}, "requires": ["!act1_refugees_given"], "check": {"ability": "cha", "skill": "persuasion", "dc": 16}, "success": "withdrew", "fail": "peace"},
+   {"text": {"ko": "다정한 사람이 왜 이런 줄 앞에 서 있어요?", "en": "You seem kind. Why are you at the head of a line like this?"}, "goto": "why"},
+   {"text": {"ko": "비켜. 그 손도 놓고.", "en": "Out of the way. And let go of him."}, "goto": "leave"}
+  ]},
+  {"id": "why", "text": {"ko": "「저는 해가 지지 않아서 살아 있는 사람이에요. 십 년 전에 이 집 분들이 저를 저녁 안으로 데려갔고, 거기서 병이 멈췄어요. 여러분이 해를 지게 하려는 거라면, 음, [slow]저를 죽이겠다는 말이 되거든요.[/slow]」 그런 말을 해 놓고 이렌은 당신을 안심시키듯 미소를 짓습니다. 「[smile]괜찮아요. 화나지 않았어요.[/smile]」", "en": "\"I'm alive because the sun doesn't set. Ten years ago the people of this house took me into the evening, and my illness stopped there. If you mean to make the sun go down, well, [slow]that comes to killing me.[/slow]\" And having said that, Iren smiles, as if to put you at ease. \"[smile]It's all right. I'm not angry.[/smile]\""}, "effects": [{"type": "set_flag", "flag": "iren_told_illness"}], "options": [
+   {"text": {"ko": "…그래서 저 사람들도 묶어서 데려가요?", "en": "...And that's why you tie them up and take them too?"}, "goto": "greet"}
+  ]},
+  {"id": "withdrew", "text": {"ko": "대답하려던 이렌의 숨이 멎습니다. 「[surprise]…[slow]세 분이요. 일흔 분 중에, 세 분.[/slow][/surprise]」 그러고는 수사들을 돌아봅니다. 「[stern]물러나 주세요. 오늘 밤은 저녁이 기다릴 수 있어요.[/stern]」 이렌은 당신 곁을 지나다가, 당신에게만 들리게 말합니다. 「[whisper]그 세 분은 진심이었어요. 그건 기억해 주세요.[/whisper]」", "en": "Iren starts to answer, and his breath stops. \"[surprise]...[slow]Three. Out of seventy. Three.[/slow][/surprise]\" Then he turns to the friars. \"[stern]Fall back, please. Tonight the evening can wait.[/stern]\" As he passes, he speaks so that only you can hear. \"[whisper]Those three meant it. Please remember that.[/whisper]\""}, "effects": [{"type": "set_flag", "flag": "iren_withdrew"}, {"type": "xp", "add": 150}], "end": true},
+  {"id": "peace", "text": {"ko": "「여쭤봤어요. 그런데 무서운 사람은 다 싫다고 해요. 저도 그랬고요. 아이가 쓴 약을 싫어한다고… 아, 영주님 말투가 옮았네요. 미안해요. 그래도 안 비킬게요.」", "en": "\"I did ask. But anyone who's frightened says no. I did too. You don't stop giving a child medicine because... oh, I've caught his lordship's way of talking. I'm sorry. I still won't move.\""}, "end": true},
+  {"id": "leave", "text": {"ko": "이렌은 비키지 않고, 노인의 손을 더 단단히 고쳐 잡습니다. 「[stern]미안해요. 이 손은 지금 놓으면 안 돼요.[/stern]」", "en": "Iren doesn't move. He only takes a firmer hold of the old man's hand. \"[stern]I'm sorry. This isn't a hand I can let go of just now.[/stern]\""}, "end": true}
+ ],
+ "source": "original"
 }

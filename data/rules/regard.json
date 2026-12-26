@@ -39,6 +39,7 @@
   },
   {
    "id": "bruna",
+   "met": "bruna_met",
    "likes": {
     "mercy": 1,
     "sacrifice": 1,
@@ -49,6 +50,7 @@
   },
   {
    "id": "leonic",
+   "met": "leonic_met",
    "likes": {
     "order": 1,
     "honesty": 1,
@@ -60,6 +62,7 @@
   },
   {
    "id": "iren",
+   "met": "iren_met",
    "likes": {
     "mercy": 1,
     "order": 1,
@@ -70,6 +73,7 @@
   },
   {
    "id": "sayra",
+   "met": "sayra_met",
    "likes": {
     "freedom": 1,
     "honesty": 1,
@@ -81,6 +85,7 @@
   },
   {
    "id": "orso",
+   "met": "orso_met",
    "likes": {
     "freedom": 1,
     "mercy": 1,

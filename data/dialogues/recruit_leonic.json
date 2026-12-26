@@ -1,136 +1,94 @@
 {
-  "schema": "dialogue_v1",
-  "id": "recruit_leonic",
-  "note_ko": "[1-15] 바르탄 피난민 캠프의 레오닉. 낙인 공유로 먼저 다가옴. 그림자 떡밥(점등인 계약).",
-  "speaker": {
-    "ko": "레오닉 바르탄",
-    "en": "Leonic Vartan"
-  },
-  "attitude": "friendly",
-  "start": "greet",
-  "source": "original",
-  "nodes": [
-    {
-      "id": "greet",
-      "text": {
-        "ko": "한 아가씨가 당신의 손등을 보고 다가옵니다. 모자를 들어 인사하려다가, 뿔이 보일까 봐 얼른 도로 눌러씁니다. 「같은 걸 지니셨군요. 레오닉 바르탄이라고 합니다. 이 영지를 맡고 계신 분의… [whisper]둘째 딸이고요.[/whisper] 예의상 먼저 말씀드리자면, 후계자는 아닙니다.」",
-        "en": "A young woman notices the back of your hand and comes over. She begins to lift her hat in greeting, then quickly presses it back down so that her horns won't show. \"You bear the same thing I do. My name is Leonic Vartan. I am the... [whisper]second daughter[/whisper] of the lord of this estate. For courtesy's sake, I should say at once that I am not the heir.\""
-      },
-      "auto": [
-        {
-          "ability": "wis",
-          "skill": "perception",
-          "dc": 13,
-          "tag": "leonic_shadow_lag",
-          "line": {
-            "ko": "레오닉이 고개를 숙일 때 당신은 이상한 것을 봅니다. 발밑의 그림자가 반 박자 늦게 고개를 숙입니다.",
-            "en": "You notice something odd when Leonic bows her head. The shadow at her feet bows half a beat later."
-          }
-        }
-      ],
-      "options": [
-        {
-          "text": {
-            "ko": "같은 거라니요? 이 손등 말이에요?",
-            "en": "The same thing? You mean my hand?"
-          },
-          "goto": "mark"
-        },
-        {
-          "text": {
-            "ko": "그림자가 늦게 움직이네요. 당신 것만.",
-            "en": "Your shadow moves late. Only yours."
-          },
-          "requires": [
-            "leonic_shadow_lag"
-          ],
-          "goto": "shadow"
-        },
-        {
-          "text": {
-            "ko": "이 캠프는 뭐예요? 영주님이 만든 거예요?",
-            "en": "What is this camp? Did the lord set it up?"
-          },
-          "goto": "camp"
-        },
-        {
-          "text": {
-            "ko": "같이 다닐래요? 손등 얘기할 사람도 필요하잖아요.",
-            "en": "Will you travel with us? You could use someone to talk to about that hand."
-          },
-          "goto": "join"
-        },
-        {
-          "text": {
-            "ko": "인사는 다음에 제대로 할게요.",
-            "en": "I'll greet you properly another time."
-          },
-          "goto": "leave"
-        }
-      ]
-    },
-    {
-      "id": "mark",
-      "text": {
-        "ko": "레오닉이 장갑을 벗자 손등에 [gold]반원[/gold]이 드러납니다. 「어젯밤에 생겼습니다. 아버지께는 아직 말씀드리지 못했습니다. 말씀드리면 아마 걱정하실 테고, 걱정하시면 또 여러 가지를 살피셔야 할 테니까요. [whisper]…예. 걱정하시겠지요.[/whisper]」",
-        "en": "Leonic takes off a glove, and there on the back of her hand is [gold]the half-circle[/gold]. \"It appeared last night. I have not yet been able to tell my father. If I did, he would worry, I expect, and if he worried there would be a great many things for him to see to. [whisper]...Yes. He would worry.[/whisper]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "(다른 걸 묻는다)",
-            "en": "(Ask something else)"
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "shadow",
-      "text": {
-        "ko": "레오닉의 웃음이 그대로 굳습니다. 「[wary]빛 때문입니다. 이 지방의 빛은 어디서나 조금씩 이상하니까요.[/wary]」 모자를 고쳐 쓰는데, 시간을 벌려는 듯 손이 느립니다. 「[sad][tremble]…그렇다고 해 주시겠습니까.[/tremble] 부탁드립니다.[/sad]」",
-        "en": "Leonic's smile freezes in place. \"[wary]It is the light. All the light in these parts is a little strange.[/wary]\" She straightens her hat, slowly, as if she were buying time. \"[sad][tremble]...Would you let it be that?[/tremble] Please.[/sad]\""
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "leonic_pact_glimpsed"
-        }
-      ],
-      "options": [
-        {
-          "text": {
-            "ko": "(다른 걸 묻는다)",
-            "en": "(Ask something else)"
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "camp",
-      "text": {
-        "ko": "「[sad]잿개울 쪽에서 오신 분들입니다. 아버지께서 먹을 것과 잠자리를 내주고 계시지요. 엄격하다는 말씀은 많이 듣는 분입니다만, 그래도 이 영지를 지켜 내신 분입니다. 그건… 사실입니다.[/sad]」",
-        "en": "\"[sad]These people come from Ashbrook way. My father provides them with food and a place to sleep. He is often called strict, but he is nonetheless the one who kept this land safe. That much... is true.[/sad]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "(다른 걸 묻는다)",
-            "en": "(Ask something else)"
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {"id": "join", "text": {"ko": "레오닉이 자기 말고 누가 또 있나 싶었는지 뒤를 돌아봅니다. 뒤에는 다른 사람이 없습니다. 「[surprise]저와 말씀입니까? 캠프 일을 맡은 몸이라 사양하는 것이 도리입니다만… 이 손 이야기를 나눌 분은 여러분뿐이군요. 따라가겠습니다. 우선은, 영지 안에서만요.[/surprise]」", "en": "Leonic looks behind her, as if you might have meant someone else. There is no one else there. \"[surprise]With me? I have been given charge of the camp, so the proper thing would be to decline, but... you are the only people I can speak to about this hand. I will come. For now, only as far as the estate goes.[/surprise]\""}, "effects": [{"type": "set_flag", "flag": "leonic_recruited"}, {"type": "recruit"}], "end": true, "pose": "startle"},
-    {
-      "id": "leave",
-      "text": {
-        "ko": "「살펴 가십시오. 밤길이 어두울 테니… 아, 밤이 없지요. 그래도 살펴 가십시오.」",
-        "en": "\"Do take care on your way. The night road will be dark... ah, there is no night. Take care all the same.\""
-      },
-      "end": true
-    }
-  ]
+ "schema": "dialogue_v1",
+ "id": "recruit_leonic",
+ "note_ko": "[1-15] 바르탄 피난민 캠프의 레오닉. 낙인 공유로 먼저 다가오지만 같이 가자는 말은 사양한다(leonic_asked — 아버지를 의심하지 못한다). 여는 길: 비밀(leonic_secret_kept) + 피난민 명단(camp_roll_seen) / 장부(tithe_ledger_found) / 헌납의 밤 뒤(맞섬·남음·비밀을 말함 leonic_secret_told·호송). 마음이 상했으면 cold. 그림자 떡밥(점등인 계약).",
+ "speaker": {"ko": "레오닉 바르탄", "en": "Leonic Vartan"},
+ "attitude": "friendly",
+ "start": "greet",
+ "starts": [{"requires": ["leonic_defied_father"], "node": "after_defied"}, {"requires": ["leonic_stood_by_father"], "node": "after_stood"}, {"requires": ["act1_refugees_given"], "node": "after_given"}, {"requires": ["act1_refugees_saved|act1_odric_blackmailed"], "node": "after_saved"}],
+ "nodes": [
+  {"id": "greet", "text": {"ko": "한 아가씨가 당신의 손등을 보고 다가옵니다. 모자를 들어 인사하려다가, 뿔이 보일까 봐 얼른 도로 눌러씁니다. 「같은 걸 지니셨군요. 레오닉 바르탄이라고 합니다. 이 영지를 맡고 계신 분의… [whisper]둘째 딸이고요.[/whisper] 예의상 먼저 말씀드리자면, 후계자는 아닙니다.」", "en": "A young woman notices the back of your hand and comes over. She begins to lift her hat in greeting, then quickly presses it back down so that her horns won't show. \"You bear the same thing I do. My name is Leonic Vartan. I am the... [whisper]second daughter[/whisper] of the lord of this estate. For courtesy's sake, I should say at once that I am not the heir.\""}, "auto": [{"ability": "wis", "skill": "perception", "dc": 13, "tag": "leonic_shadow_lag", "line": {"ko": "레오닉이 고개를 숙일 때 당신은 이상한 것을 봅니다. 발밑의 그림자가 반 박자 늦게 고개를 숙입니다.", "en": "You notice something odd when Leonic bows her head. The shadow at her feet bows half a beat later."}}], "effects": [{"type": "set_flag", "flag": "leonic_met"}], "says": [{"requires": ["leonic_asked"], "text": {"ko": "레오닉이 모자챙을 잡고 고개를 숙입니다. 「다시 뵙는군요. 캠프의 잠자리는 세 번 살폈습니다. 불편하신 분이 안 계시다고들 하시는데, [whisper]다들 저를 보시면 그렇게 대답하십니다.[/whisper]」", "en": "Leonic takes the brim of her hat and bows her head. \"We meet again. I have looked over the beds in the camp three times. Everyone tells me they are comfortable. [whisper]That is what they all say, when it is I who ask.[/whisper]\""}}], "options": [
+   {"text": {"ko": "같은 거라니요? 이 손등 말이에요?", "en": "The same thing? You mean my hand?"}, "goto": "mark"},
+   {"text": {"ko": "그림자가 늦게 움직이네요. 당신 것만.", "en": "Your shadow moves late. Only yours."}, "requires": ["leonic_shadow_lag"], "goto": "shadow"},
+   {"text": {"ko": "이 캠프는 뭐예요? 영주님이 만든 거예요?", "en": "What is this camp? Did the lord set it up?"}, "goto": "camp"},
+   {"text": {"ko": "같이 다닐래요? 손등 얘기할 사람도 필요하잖아요.", "en": "Come with us? You could use someone to talk to about that hand."}, "requires": ["!leonic_asked"], "goto": "ask"},
+   {"text": {"ko": "피난민 명단에 점이 찍힌 이름이 있어요. 세어 보니 일흔이에요.", "en": "There are dots beside some of the names on the refugee roll. I counted seventy."}, "requires": ["camp_roll_seen"], "goto": "roll"},
+   {"text": {"ko": "당신 아버지 장부예요. 읽어 볼래요?", "en": "This is your father's ledger. Do you want to read it?"}, "requires": ["tithe_ledger_found"], "goto": "ledger"},
+   {"text": {"ko": "인사는 다음에 제대로 할게요.", "en": "I'll greet you properly another time."}, "goto": "leave"}
+  ]},
+  {"id": "mark", "text": {"ko": "레오닉이 장갑을 벗자 손등에 [gold]반원[/gold]이 드러납니다. 「어젯밤에 생겼습니다. 아버지께는 아직 말씀드리지 못했습니다. 말씀드리면 아마 걱정하실 테고, 걱정하시면 또 여러 가지를 살피셔야 할 테니까요. [whisper]…예. 걱정하시겠지요.[/whisper]」", "en": "Leonic takes off a glove, and there on the back of her hand is [gold]the half-circle[/gold]. \"It appeared last night. I have not yet been able to tell my father. If I did, he would worry, I expect, and if he worried there would be a great many things for him to see to. [whisper]...Yes. He would worry.[/whisper]\""}, "options": [
+   {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
+  ]},
+  {"id": "shadow", "text": {"ko": "레오닉의 웃음이 그대로 굳습니다. 「[wary]빛 때문입니다. 이 지방의 빛은 어디서나 조금씩 이상하니까요.[/wary]」 모자를 고쳐 쓰는데, 시간을 벌려는 듯 손이 느립니다. 「[sad][tremble]…그렇다고 해 주시겠습니까.[/tremble] 부탁드립니다.[/sad]」", "en": "Leonic's smile freezes in place. \"[wary]It is the light. All the light in these parts is a little strange.[/wary]\" She straightens her hat, slowly, as if she were buying time. \"[sad][tremble]...Would you let it be that?[/tremble] Please.[/sad]\""}, "effects": [{"type": "set_flag", "flag": "leonic_pact_glimpsed"}], "options": [
+   {"text": {"ko": "아무한테도 말 안 할게요. 아버지한테도요.", "en": "I won't tell anyone. Your father included."}, "requires": ["!leonic_secret_kept"], "goto": "kept"},
+   {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
+  ]},
+  {"id": "kept", "text": {"ko": "레오닉은 대답하지 않고 모자를 벗어 들었다가, 뿔이 드러난 것을 뒤늦게 알고 도로 씁니다. 「…감사합니다. 저를 보신 분들은 대개 모자부터 말씀하십니다. 그림자를 먼저 보신 분은 처음입니다. [whisper]그리고 말씀하지 않겠다고 하신 분도요.[/whisper]」", "en": "Leonic says nothing. She takes off her hat, realises too late that her horns are showing, and puts it back on. \"...Thank you. Most people who look at me mention the hat first. You are the first to see the shadow. [whisper]And the first to say you will not speak of it.[/whisper]\""}, "effects": [{"type": "set_flag", "flag": "leonic_secret_kept"}, {"type": "regard", "marks": ["honesty"], "who": "leonic"}], "options": [
+   {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
+  ]},
+  {"id": "camp", "text": {"ko": "「[sad]잿개울 쪽에서 오신 분들입니다. 아버지께서 먹을 것과 잠자리를 내주고 계시지요. 엄격하다는 말씀은 많이 듣는 분입니다만, 그래도 이 영지를 지켜 내신 분입니다. 그건… 사실입니다.[/sad]」", "en": "\"[sad]These people come from Ashbrook way. My father provides them with food and a place to sleep. He is often called strict, but he is nonetheless the one who kept this land safe. That much... is true.[/sad]\""}, "options": [
+   {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
+  ]},
+  {"id": "ask", "text": {"ko": "레오닉이 자기 말고 누가 또 있나 싶었는지 뒤를 돌아봅니다. 뒤에는 다른 사람이 없습니다. 「[surprise]저와 말씀입니까?[/surprise] …과분한 말씀입니다만, 사양하겠습니다. 캠프를 맡은 몸이고, 아버지께 여쭙지 않고 영지를 나선 적이 없습니다. 이 명단에 계신 분들이 모두 편히 쉬시는 것을 볼 때까지는요.」 그러면서 옆 탁자의 [b]명단[/b]을 반듯하게 맞춰 놓습니다.", "en": "Leonic looks behind her, as if you might have meant someone else. There is no one else there. \"[surprise]With me?[/surprise] ...You are too kind, but I must decline. I have charge of this camp, and I have never left the estate without asking my father. Not until I have seen everyone on this list properly at rest.\" As she speaks she squares up the [b]roll[/b] on the table beside her."}, "effects": [{"type": "set_flag", "flag": "leonic_asked"}], "options": [
+   {"text": {"ko": "아버지가 숨기는 게 있다는 소문은 들었어요?", "en": "Have you heard what they say your father is hiding?"}, "goto": "rumor"},
+   {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
+  ]},
+  {"id": "rumor", "text": {"ko": "「들었습니다. 듣지 않기로 하였고요.」 레오닉의 목소리는 여전히 공손한데, 장갑 낀 손이 탁자 모서리를 꽉 쥐고 있습니다. 「아버지는 엄격하신 분입니다. 엄격한 분에게는 그런 말이 붙기 마련이지요. 근거를 보기 전에는 믿지 않는 것이 자식의 도리입니다.」", "en": "\"I have. I have decided not to listen.\" Her voice is as polite as ever, but her gloved hand is clenched on the corner of the table. \"My father is a strict man, and strict men attract that sort of talk. A child's duty is not to believe it until there is something to be seen.\""}, "options": [
+   {"text": {"ko": "그럼 볼 만한 걸 찾아올게요.", "en": "Then I'll find you something to see."}, "goto": "leave"},
+   {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
+  ]},
+  {"id": "roll", "text": {"ko": "레오닉이 명단을 들고 점을 하나씩 짚어 갑니다. 스물쯤에서 손가락이 느려집니다. 「[wary]…의원이 다녀가며 표시한 것이라고 서기가 그랬습니다. 편찮으신 분들일 겁니다. 그런데 이분은 어제 저와 장작을 패셨는데요.[/wary]」", "en": "Leonic takes the roll and goes down the dots one by one. Around the twentieth her finger slows. \"[wary]...The clerk told me the physician made these. They must be the ones who are ill. But this man was splitting firewood with me yesterday.[/wary]\""}, "options": [
+   {"text": {"ko": "직접 확인해 봐요. 아무한테도 말 안 할 테니까.", "en": "See for yourself. I won't tell a soul."}, "requires": ["leonic_secret_kept", "!cool:leonic"], "goto": "join"},
+   {"text": {"ko": "서기 말고, 당신 눈으로 본 걸 믿어 봐요.", "en": "Never mind the clerk. Trust what you've seen yourself."}, "requires": ["!leonic_secret_kept", "!cool:leonic", "!leonic_pressed"], "check": {"ability": "cha", "skill": "persuasion", "dc": 14}, "success": "join", "fail": "not_yet"},
+   {"text": {"ko": "아버지한테 물어보면 되겠네요.", "en": "You could always ask your father."}, "goto": "not_yet"},
+   {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
+  ]},
+  {"id": "not_yet", "text": {"ko": "「아버지께요.」 레오닉이 명단을 도로 내려놓습니다. 모서리가 탁자와 나란해질 때까지 두 번 고쳐 놓습니다. 「…여쭙겠습니다. 오늘은 바쁘시고, 내일은 더 바쁘시겠지만요. [sad]무엇이라고 적힌 것이라도 있다면, 제가 여쭙기가 조금은 쉽겠습니다.[/sad]」", "en": "\"My father.\" Leonic puts the roll back down, and straightens it twice, until its edge is level with the table's. \"...I will ask him. He is busy today, and will be busier tomorrow. [sad]If there were only something in writing, it would be a little easier to ask.[/sad]\""}, "effects": [{"type": "set_flag", "flag": "leonic_pressed"}], "options": [
+   {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
+  ]},
+  {"id": "ledger", "text": {"ko": "레오닉은 선 채로 장부를 읽습니다. 넷째 해, 다섯째 해, 한 장씩 넘기다가 마지막 줄에서 멈춥니다. 「[tremble]…‘레오닉에게는 말하지 말 것.’[/tremble]」 장부를 덮고, 모자를 바로 쓰고, 다시 폅니다. 줄은 그대로 있습니다. 「[sad]잠자리를 세 번 살폈습니다. 한 분도 불편하시지 않게. [slow]…보내실 분들이라서, 깨끗한 데서 재우신 거군요.[/slow][/sad]」", "en": "Leonic reads the ledger standing up. The fourth year, the fifth, a page at a time, until she stops at the last line. \"[tremble]...'Do not tell Leonic.'[/tremble]\" She closes the book, straightens her hat, and opens it again. The line is still there. \"[sad]I looked over those beds three times, so that no one should be uncomfortable. [slow]...He kept them clean because he was sending them away.[/slow][/sad]\""}, "effects": [{"type": "set_flag", "flag": "leonic_read_ledger"}, {"type": "regard", "marks": ["honesty"], "who": "leonic"}], "options": [
+   {"text": {"ko": "아버지한테 직접 물어봐요. 우리가 옆에 있을게요.", "en": "Ask him yourself. We'll be beside you."}, "requires": ["!act1_refugees_saved", "!act1_refugees_given", "!act1_odric_blackmailed", "!cool:leonic"], "goto": "join_ask"},
+   {"text": {"ko": "이제 어떻게 할래요?", "en": "What will you do now?"}, "requires": ["act1_refugees_saved|act1_refugees_given|act1_odric_blackmailed", "!cool:leonic"], "goto": "join_after"},
+   {"text": {"ko": "이걸 왜 우리가 갖고 있는지는 안 물어봐요?", "en": "Aren't you going to ask why we have it?"}, "requires": ["cool:leonic"], "goto": "cold"},
+   {"text": {"ko": "혼자 읽게 둘게요.", "en": "I'll leave you to read."}, "goto": "leave"}
+  ]},
+  {"id": "join", "text": {"ko": "레오닉이 명단을 접어 품에 넣습니다. 「…아버지의 서재에 장부가 있습니다. 중요한 것은 늘 거기 두십니다. 제가 함께 가면 경비도 막지 않을 겁니다. [slow]영지 안에서만입니다.[/slow] 아무것도 없으면, 그때는 여러분께서 제 아버지께 사과해 주셔야 합니다.」", "en": "Leonic folds the roll and tucks it inside her coat. \"...There are ledgers in my father's study. He keeps everything important there. If I am with you, the guards will let you by. [slow]Only as far as the estate goes.[/slow] And if there is nothing, you will owe my father an apology.\""}, "effects": [{"type": "set_flag", "flag": "leonic_recruited"}, {"type": "recruit"}], "end": true},
+  {"id": "join_ask", "text": {"ko": "「[stern]예. 여쭙겠습니다.[/stern]」 레오닉이 장부를 두 손으로 돌려줍니다. 「이것은 여러분이 갖고 계십시오. 제가 들고 있으면, 여쭙기 전에 태울지도 모르겠습니다. [whisper]저는 그런 자식이었습니다. 지금까지는요.[/whisper]」", "en": "\"[stern]Yes. I will ask him.[/stern]\" Leonic hands the ledger back to you with both hands. \"Please keep hold of this. If I carried it, I might burn it before I asked. [whisper]I have been that sort of daughter. Until now.[/whisper]\""}, "effects": [{"type": "set_flag", "flag": "leonic_recruited"}, {"type": "recruit"}], "end": true},
+  {"id": "join_after", "text": {"ko": "「이 집에서 제가 아는 일은, 제가 알아도 되는 일뿐이었군요.」 레오닉은 캠프를 한 번 둘러보고 장갑을 고쳐 낍니다. 「경계 안에는 다른 답이 있을지도 모르겠습니다. 따라가겠습니다. 이번에는 아무께도 여쭙지 않고요. …[whisper]죄송합니다, 방금 여러분께 여쭌 것이 되었습니다.[/whisper]」", "en": "\"So the only things I knew in this house were the things I was allowed to know.\" Leonic looks once around the camp and straightens her gloves. \"There may be other answers inside the border. I will come with you. And this time I am asking no one's leave. ...[whisper]Forgive me. I believe I just asked yours.[/whisper]\""}, "effects": [{"type": "set_flag", "flag": "leonic_recruited"}, {"type": "recruit"}], "end": true},
+  {"id": "cold", "text": {"ko": "레오닉이 당신을 똑바로 봅니다. 예의 바른 얼굴인데 웃음은 없습니다. 「여러분이 하신 일은 들었습니다. 저는 지금 사람을 잘못 보는 데 자신이 있는 처지라, 두 번 여쭙겠습니다. [stern]왜 저를 데려가려 하십니까.[/stern]」", "en": "Leonic looks straight at you. Her face is polite, and there is no smile in it. \"I have heard what you did. I have just learned how badly I can misjudge a person, so I will ask this carefully. [stern]Why do you want me with you?[/stern]\""}, "options": [
+   {"text": {"ko": "내가 또 그런 짓을 하려고 하면, 말해 줄 사람이 필요해서요.", "en": "Because I need someone who'll say so, if I'm about to do it again."}, "goto": "join_cold"},
+   {"text": {"ko": "쓸모가 있으니까요.", "en": "You're useful."}, "goto": "turned"},
+   {"text": {"ko": "대답할 말이 없네요.", "en": "I don't have an answer."}, "goto": "leave"}
+  ]},
+  {"id": "join_cold", "text": {"ko": "「…그 일이라면, 해 본 적은 없지만 배우겠습니다.」 레오닉이 따라나섭니다. 나란히 걷지는 않습니다. 그림자도 한 걸음 떨어져서 따라옵니다.", "en": "\"...I have never done that for anyone. But I will learn.\" Leonic comes with you. She doesn't walk beside you, and her shadow keeps a pace apart as well."}, "effects": [{"type": "set_flag", "flag": "leonic_recruited"}, {"type": "recruit"}], "end": true},
+  {"id": "turned", "text": {"ko": "「솔직하게 말씀해 주셔서 감사합니다. 아버지께서도 저를 그렇게 보셨을 것 같군요.」 레오닉은 모자를 들어 인사하고 돌아섭니다. 뿔이 보이는데도 신경 쓰지 않습니다.", "en": "\"Thank you for being frank. I expect that is how my father saw me, too.\" Leonic lifts her hat to you and turns away. Her horns are showing, and she doesn't seem to care."}, "end": true},
+  {"id": "after_defied", "text": {"ko": "레오닉이 캠프 한가운데 모자를 들고 서 있습니다. 지나가는 사람들이 그 뿔을 보고, 고개를 숙이고, 그냥 지나갑니다. 「[surprise]…아무도 웃지 않으시네요.[/surprise] 집에는 못 돌아가겠습니다. 돌아가도, 제가 앉던 자리가 어디인지 모르겠고요.」", "en": "Leonic is standing in the middle of the camp with her hat in her hand. The people going by see her horns, bow their heads to her, and go on their way. \"[surprise]...No one is laughing.[/surprise] I cannot go home. If I did, I am not sure I would know which chair was mine.\""}, "options": [
+   {"text": {"ko": "그럼 우리랑 가요.", "en": "Then come with us."}, "goto": "join_after"},
+   {"text": {"ko": "좀 쉬어요. 다시 올게요.", "en": "Get some rest. I'll come back."}, "goto": "leave"}
+  ]},
+  {"id": "after_stood", "text": {"ko": "레오닉이 명단에서 점 찍힌 이름을 하나씩 소리 내지 않고 읽고 있습니다. 당신을 보고도 끝까지 읽습니다. 「[sad]…아버지 편에 섰습니다. 말씀대로 들어가 있었고요. 그런데 잠이 오지 않습니다. 예순아홉째 이름을 자꾸 잊어버립니다.[/sad]」", "en": "Leonic is going down the dotted names on the roll, reading each one without a sound. She sees you, and reads on to the end. \"[sad]...I took my father's side. I did as I was told and stayed out of it. But I cannot sleep. I keep forgetting the sixty-ninth name.[/sad]\""}, "options": [
+   {"text": {"ko": "같이 가요. 잊어버리면 내가 말해 줄게요.", "en": "Come with us. If you forget it, I'll tell you."}, "requires": ["!cool:leonic"], "goto": "join_after"},
+   {"text": {"ko": "같이 가요.", "en": "Come with us."}, "requires": ["cool:leonic"], "goto": "cold"},
+   {"text": {"ko": "이천 명은 살았잖아요. 그렇게 생각해요.", "en": "Two thousand people are alive. Think of that."}, "goto": "leave"}
+  ]},
+  {"id": "after_saved", "text": {"ko": "레오닉이 피난민들 사이에 서 있습니다. 누가 밤새 있었던 일을 이야기해 준 모양입니다. 그런데 아무도 그 앞에서는 영주의 이름을 말하지 않습니다. 「[sad]다들 저를 보시면 말씀을 멈추십니다. 그러니 여러분께 여쭙겠습니다. [tremble]아버지께서, 보내신 것이었습니까. 해마다.[/tremble][/sad]」", "en": "Leonic is standing among the refugees. Someone must have told her what happened in the night, but no one will say the lord's name in front of her. \"[sad]They all stop talking when they see me. So I will ask you. [tremble]Was it my father who sent them? Every year?[/tremble][/sad]\""}, "effects": [{"type": "set_flag", "flag": "leonic_met"}], "says": [{"requires": ["!leonic_met"], "text": {"ko": "큰 모자를 눌러쓴 젊은 귀족이 다가옵니다. 손등에 당신과 같은 반원이 있습니다. 「레오닉 바르탄입니다. 이 영지를 맡고 계신 분의 둘째 딸이고요. 처음 뵙는 분께 여쭐 일은 아닙니다만, 다른 분들은 저를 보면 말씀을 멈추십니다. [tremble]아버지께서, 보내신 것이었습니까. 해마다.[/tremble]」", "en": "A young noblewoman comes up to you with a large hat pulled low. On the back of her hand is the same half-circle as yours. \"I am Leonic Vartan, second daughter of the lord of this estate. This is no question for someone I have only just met, but the others all stop talking when they see me. [tremble]Was it my father who sent them? Every year?[/tremble]\""}}], "options": [
+   {"text": {"ko": "그림자 얘기는 내가 했어요. 줄을 풀려고요. 미안해요.", "en": "I'm the one who told him about your shadow. To get them untied. I'm sorry."}, "requires": ["leonic_secret_told"], "goto": "told"},
+   {"text": {"ko": "장부예요. 11년 치가 다 적혀 있어요.", "en": "This is the ledger. All eleven years are in it."}, "requires": ["tithe_ledger_found", "!leonic_read_ledger"], "goto": "ledger"},
+   {"text": {"ko": "당신 아버지가 해마다 보낸 거예요. 이제 어떻게 할래요?", "en": "It was your father who sent them, every year. What will you do now?"}, "requires": ["!leonic_secret_told", "!cool:leonic"], "goto": "join_after"},
+   {"text": {"ko": "당신 아버지가 해마다 보낸 거예요. 이제 어떻게 할래요?", "en": "It was your father who sent them, every year. What will you do now?"}, "requires": ["!leonic_secret_told", "cool:leonic"], "goto": "cold"},
+   {"text": {"ko": "(인사하고 물러난다)", "en": "(Take your leave)"}, "goto": "leave"}
+  ]},
+  {"id": "told", "text": {"ko": "「…아버지께서 그렇게 놀라신 것은 처음 보았다고, 경비병이 전해 주었습니다.」 레오닉이 모자챙을 만지다가 손을 내립니다. 「[sad]일흔 분이 무사하십니다. 그러니 원망하는 것은 옳지 않겠지요. 그래도 여러분은 제게 여쭙지 않으셨습니다. [slow]제 것이었는데요.[/slow][/sad]」", "en": "\"...One of the guards told me he had never seen my father so shaken.\" Leonic touches the brim of her hat, then lowers her hand. \"[sad]Seventy people are safe, so it would not be right to resent it. But you did not ask me. [slow]And it was mine.[/slow][/sad]\""}, "options": [
+   {"text": {"ko": "맞아요. 물어봤어야 했어요.", "en": "You're right. I should have asked."}, "goto": "join_cold"},
+   {"text": {"ko": "물어봤으면 못 했을 거예요.", "en": "If I'd asked, I couldn't have done it."}, "goto": "leave"}
+  ]},
+  {"id": "after_given", "text": {"ko": "레오닉은 빈 천막들 앞에 서 있습니다. 이불이 하나같이 반듯하게 개켜져 있습니다. 「[sad]호송대 앞에 계신 것을 보았습니다. 다들 편히 쉬러 가신다고 들었습니다만… 아무도 이불을 가져가지 않으셨더군요.[/sad]」", "en": "Leonic is standing in front of the empty tents. The blankets have all been folded, neatly, every one. \"[sad]I saw you at the head of the convoy. I was told they were going somewhere to rest. But... not one of them took a blanket.[/sad]\""}, "effects": [{"type": "set_flag", "flag": "leonic_met"}], "options": [
+   {"text": {"ko": "장부예요. 11년 치가 다 적혀 있어요.", "en": "This is the ledger. All eleven years are in it."}, "requires": ["tithe_ledger_found", "!leonic_read_ledger"], "goto": "ledger"},
+   {"text": {"ko": "알고 했어요. 이백 받았고요.", "en": "I knew, and I did it. I was paid two hundred."}, "goto": "cold"},
+   {"text": {"ko": "당신 아버지가 시킨 일이에요.", "en": "It was your father's doing."}, "goto": "blame"}
+  ]},
+  {"id": "blame", "text": {"ko": "「예. 그러니 그것은 아버지께 여쭙겠습니다.」 레오닉이 이불 한 장을 들어 다시 갭니다. 이미 반듯한 이불입니다. 「여러분께는 여러분이 하신 일을 여쭈었습니다.」", "en": "\"Yes. And I will ask my father about that.\" Leonic picks up a blanket and folds it again. It was already perfectly folded. \"What I asked you about was what you did.\""}, "end": true},
+  {"id": "leave", "text": {"ko": "「살펴 가십시오. 밤길이 어두울 테니… 아, 밤이 없지요. 그래도 살펴 가십시오.」", "en": "\"Do take care on your way. The night road will be dark... ah, there is no night. Take care all the same.\""}, "end": true}
+ ],
+ "source": "original"
 }

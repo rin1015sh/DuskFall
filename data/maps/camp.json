@@ -167,6 +167,12 @@
         "ashcloak_truce"
       ]
     },
+    {"id": "iren", "cell": [9, 4], "team": "neutral", "facing": [-1, 0], "dialogue": "recruit_iren_camp",
+      "companion": {"class": "paladin", "build": {"species": "astran", "astral_knowledge": "cha", "background": "outlander", "skills": ["insight", "religion"]}, "name": {"ko": "이렌 콜", "en": "Sir Iren Kol"}},
+      "when": ["iren_let_one_go|iren_convoy_complete", "!iren_went_home"]},
+    {"id": "orso", "cell": [6, 4], "team": "neutral", "facing": [-1, 0], "dialogue": "recruit_orso_camp",
+      "companion": {"class": "bard", "build": {"species": "half_orc"}, "name": {"ko": "오르소 케인", "en": "Orso Kane"}},
+      "when": ["orso_freed"]},
     {
       "id": "camp_entry",
       "cell": [

@@ -1,101 +1,31 @@
 {
-  "schema": "dialogue_v1",
-  "id": "iren_convoy",
-  "note_ko": "[C-이렌-1] 악 루트: 헌납 호송 길. 가고 싶지 않다는 노인 하스킨. 놓아주기(iren_let_one_go)/끝까지(iren_convoy_complete). 이렌 영입.",
-  "speaker": {
-    "ko": "이렌 콜",
-    "en": "Sir Iren Kol"
-  },
-  "on_enter": {
-    "map": "vartan_march",
-    "zone": "border",
-    "npc": "iren",
-    "requires": [
-      "act1_refugees_given",
-      "!iren_convoy_complete"
-    ],
-    "priority": 10
-  },
-  "attitude": "friendly",
-  "start": "greet",
-  "source": "original",
-  "nodes": [
-    {
-      "id": "greet",
-      "text": {
-        "ko": "경계를 앞둔 마지막 언덕에서, 줄 가운데 있던 노인 하나가 주저앉습니다. 하스킨: 「난 안 가오. 아파도 좋소. 손녀가 바르탄에 있소. [tremble]아파도 그 애 얼굴 보다 죽겠소.[/tremble]」 이렌이 무릎을 꿇고 노인의 손을 잡습니다. 그러고는 어떻게 할지 묻는 듯 당신을 올려다봅니다.",
-        "en": "On the last hill before the border, an old man in the middle of the line sits down. Haskin: \"I won't go. I don't care if it hurts. My granddaughter's in Vartan. [tremble]I'd rather hurt, and die looking at her face.[/tremble]\" Iren kneels and takes the old man's hand. Then he looks up at you, as if to ask what happens now."
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "풀어 줘요. 손녀 보고 싶다잖아요.",
-            "en": "Untie him. He wants to see his granddaughter."
-          },
-          "goto": "let_go"
-        },
-        {
-          "text": {
-            "ko": "일으켜요. 일흔 명이라고 했으면 일흔 명이에요.",
-            "en": "Get him up. We said seventy, so it's seventy."
-          },
-          "goto": "complete"
-        },
-        {
-          "text": {
-            "ko": "당신은 어떻게 하고 싶어요?",
-            "en": "What do you want to do?"
-          },
-          "goto": "ask"
-        }
-      ]
-    },
-    {"id": "ask", "text": {"ko": "이렌이 눈을 깜빡입니다. 아무래도 그런 질문은 받아 본 적이 없는 모양입니다. 「[surprise]저요? …저는 모셔 가고 싶어요. 그게 자비니까요. 그런데 이분 손이, 차갑고 자꾸 떨려요. 제 손도 이랬거든요. 그래서… 모르겠어요. 당신이 정해 주세요.[/surprise]」", "en": "Iren blinks. It seems no one has ever asked him that before. \"[surprise]Me? ...I'd like to take him. That's the mercy. But his hand's cold, and it keeps shaking. Mine used to. So... I don't know. You decide, please.[/surprise]\""}, "options": [{"text": {"ko": "그 손 놓고 줄을 풀어요. 보내 줘요.", "en": "Let go of his hand and untie the rope. Send him home."}, "goto": "let_go"}, {"text": {"ko": "그럼 하던 대로 해요. 데려가요.", "en": "Then do what you came to do. Take him."}, "goto": "complete"}], "pose": "startle"},
-    {
-      "id": "let_go",
-      "text": {
-        "ko": "이렌의 숨이 멎었다가 다시 이어집니다. 「…[slow]한 분쯤은요.[/slow] 저녁은 한 분쯤은 기다릴 수 있으니까요.」 이렌이 줄을 풀어 주자 노인은 비틀거리며 언덕을 내려갑니다. 이렌은 그 등이 보이지 않을 때까지 서 있습니다. 「경계 안까지 같이 가요. 원장님께 당신들을 소개해 드릴게요. 낙인을 거둬 주실 거예요.」",
-        "en": "Iren's breath stops, then goes on. \"...[slow]One, perhaps.[/slow] The evening can wait for one.\" He unties the rope, and the old man stumbles off down the hill. Iren stands there until his back is out of sight. \"Come with me into the border. I'll introduce you to the Abbess. She'll lift your marks.\""
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "iren_let_one_go"
-        },
-        {
-          "type": "set_flag",
-          "flag": "iren_recruited"
-        },
-        {
-          "type": "recruit"
-        },
-        {
-          "type": "xp",
-          "add": 100
-        }
-      ],
-      "end": true
-    },
-    {
-      "id": "complete",
-      "text": {
-        "ko": "이렌이 노인을 부축해 일으킵니다. 「[smile]그래요. 그게 자비예요. 아프지 않을 거예요. 정말이에요. 저도 넘기 전엔 울었는데, 넘어가니까 안 아팠어요.[/smile]」 노인은 그 말을 들으면서 웁니다. 이렌은 끝까지 노인의 손을 놓지 않습니다. 「…경계 안까지 같이 가요. 원장님께 소개해 드릴게요.」",
-        "en": "Iren helps the old man to his feet. \"[smile]Yes. That's the mercy. It won't hurt. Truly. I cried before I crossed, and once I was across, nothing hurt.[/smile]\" The old man weeps as he listens. Iren never once lets go of his hand. \"...Come with me into the border. I'll introduce you to the Abbess.\""
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "iren_convoy_complete"
-        },
-        {
-          "type": "set_flag",
-          "flag": "iren_recruited"
-        },
-        {
-          "type": "recruit"
-        }
-      ],
-      "end": true
-    }
-  ]
+ "schema": "dialogue_v1",
+ "id": "iren_convoy",
+ "note_ko": "[C-이렌-1] 악 루트: 헌납 호송 길. 가고 싶지 않다는 노인 하스킨. 놓아주기(iren_let_one_go)/끝까지(iren_convoy_complete). 이렌은 여기서 합류하지 않는다 — 그날 밤 캠프로 찾아온다(recruit_iren_camp).",
+ "speaker": {"ko": "이렌 콜", "en": "Sir Iren Kol"},
+ "attitude": "friendly",
+ "on_enter": {"map": "vartan_march", "zone": "border", "npc": "iren", "requires": ["act1_refugees_given", "!iren_convoy_complete", "!iren_let_one_go"], "priority": 10},
+ "start": "greet",
+ "nodes": [
+  {"id": "greet", "text": {"ko": "경계를 앞둔 마지막 언덕에서, 줄 가운데 있던 노인 하나가 주저앉습니다. 하스킨: 「난 안 가오. 아파도 좋소. 손녀가 바르탄에 있소. [tremble]아파도 그 애 얼굴 보다 죽겠소.[/tremble]」 이렌이 무릎을 꿇고 노인의 손을 잡습니다. 그러고는 어떻게 할지 묻는 듯 당신을 올려다봅니다.", "en": "On the last hill before the border, an old man in the middle of the line sits down. Haskin: \"I won't go. I don't care if it hurts. My granddaughter's in Vartan. [tremble]I'd rather hurt, and die looking at her face.[/tremble]\" Iren kneels and takes the old man's hand. Then he looks up at you, as if to ask what happens now."}, "effects": [{"type": "set_flag", "flag": "iren_met"}], "options": [
+   {"text": {"ko": "풀어 줘요. 손녀 보고 싶다잖아요.", "en": "Untie him. He wants to see his granddaughter."}, "goto": "let_go"},
+   {"text": {"ko": "일으켜요. 일흔 명이라고 했으면 일흔 명이에요.", "en": "Get him up. We said seventy, so it's seventy."}, "goto": "complete"},
+   {"text": {"ko": "당신은 어떻게 하고 싶어요?", "en": "What do you want to do?"}, "goto": "ask"}
+  ]},
+  {"id": "ask", "text": {"ko": "이렌이 눈을 깜빡입니다. 아무래도 그런 질문은 받아 본 적이 없는 모양입니다. 「[surprise]저요? …저는 모셔 가고 싶어요. 그게 자비니까요. 그런데 이분 손이, 차갑고 자꾸 떨려요. 제 손도 이랬거든요. 그래서… 모르겠어요. 당신이 정해 주세요.[/surprise]」", "en": "Iren blinks. It seems no one has ever asked him that before. \"[surprise]Me? ...I'd like to take him. That's the mercy. But his hand's cold, and it keeps shaking. Mine used to. So... I don't know. You decide, please.[/surprise]\""}, "pose": "startle", "options": [
+   {"text": {"ko": "그 손 놓고 줄을 풀어요. 보내 줘요.", "en": "Let go of his hand and untie the rope. Send him home."}, "goto": "let_go"},
+   {"text": {"ko": "그럼 하던 대로 해요. 데려가요.", "en": "Then do what you came to do. Take him."}, "goto": "complete"}
+  ]},
+  {"id": "let_go", "text": {"ko": "이렌의 숨이 멎었다가 다시 이어집니다. 「…[slow]한 분쯤은요.[/slow] 저녁은 한 분쯤은 기다릴 수 있으니까요.」 이렌이 줄을 풀어 주자 노인은 비틀거리며 언덕을 내려갑니다. 이렌은 그 등이 보이지 않을 때까지 서 있습니다.", "en": "Iren's breath stops, then goes on. \"...[slow]One, perhaps.[/slow] The evening can wait for one.\" He unties the rope, and the old man stumbles off down the hill. Iren stands there until his back is out of sight."}, "effects": [{"type": "set_flag", "flag": "iren_let_one_go"}, {"type": "xp", "add": 100}], "options": [
+   {"text": {"ko": "경계 안까지 같이 가요. 우리도 그쪽이에요.", "en": "Come with us into the border. We're headed that way."}, "goto": "refuse"},
+   {"text": {"ko": "(줄이 지나가도록 비켜선다)", "en": "(Stand aside and let the line go by)"}, "goto": "go_on"}
+  ]},
+  {"id": "complete", "text": {"ko": "이렌이 노인을 부축해 일으킵니다. 「[smile]그래요. 그게 자비예요. 아프지 않을 거예요. 정말이에요. 저도 넘기 전엔 울었는데, 넘어가니까 안 아팠어요.[/smile]」 노인은 그 말을 들으면서 웁니다. 이렌은 끝까지 노인의 손을 놓지 않습니다.", "en": "Iren helps the old man to his feet. \"[smile]Yes. That's the mercy. It won't hurt. Truly. I cried before I crossed, and once I was across, nothing hurt.[/smile]\" The old man weeps as he listens. Iren never once lets go of his hand."}, "effects": [{"type": "set_flag", "flag": "iren_convoy_complete"}], "options": [
+   {"text": {"ko": "경계 안까지 같이 가요. 우리도 그쪽이에요.", "en": "Come with us into the border. We're headed that way."}, "goto": "refuse"},
+   {"text": {"ko": "(줄이 지나가도록 비켜선다)", "en": "(Stand aside and let the line go by)"}, "goto": "go_on"}
+  ]},
+  {"id": "refuse", "text": {"ko": "「아니에요.」 이렌이 줄 쪽을 봅니다. 다들 그의 손을 보고 있습니다. 「이분들은 아직 걷고 계세요. 넘으실 때까지는 제가 옆에 있어야 해요. 말씀은 고마워요. [smile]발 조심하세요. 여기서부터는 돌이 안 굴러요, 멈춰 있어서. 걸리면 그냥 넘어져요.[/smile]」", "en": "\"No.\" Iren looks over at the line. They are all watching his hands. \"They're still walking. I have to be beside them until they're across. It's kind of you, though. [smile]Mind your feet. Stones don't roll from here on. They've stopped. If you catch one, you just fall.[/smile]\""}, "effects": [{"type": "set_flag", "flag": "iren_asked"}], "end": true},
+  {"id": "go_on", "text": {"ko": "이렌이 줄 맨 앞으로 돌아갑니다. 걸음을 떼기 전에 당신 쪽을 한 번 봅니다. 무슨 말을 하려다가, 숨을 쉬는 것을 잊은 사람처럼 잠깐 멈췄다가, 그냥 고개를 숙입니다.", "en": "Iren goes back to the head of the line. Before he sets off he looks at you once. He seems about to say something, stops for a moment like a man who has forgotten to breathe, and then only bows his head."}, "end": true}
+ ],
+ "source": "original"
 }

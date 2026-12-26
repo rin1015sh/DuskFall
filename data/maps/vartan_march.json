@@ -368,7 +368,7 @@
    "dialogue": "recruit_orso",
    "companion": {"class": "bard", "build": {"species": "half_orc"}, "name": {"ko": "오르소 케인", "en": "Orso Kane"}},
    "facing": [0, 1],
-   "when": ["act1_odric_blackmailed", "!orso_recruited"]
+   "when": ["act1_odric_blackmailed", "!orso_recruited", "!orso_came"]
   },
   {
    "id": "chained_greyear_0",
@@ -409,7 +409,7 @@
    "companion": {"class": "paladin", "build": {"species": "astran", "astral_knowledge": "cha", "background": "outlander", "skills": ["insight", "religion"]}, "name": {"ko": "이렌 콜", "en": "Sir Iren Kol"}},
    "faction": "vartan",
    "facing": [-1, 0],
-   "when": ["!iren_withdrew", "!iren_recruited", "!act1_refugees_saved", "!act1_odric_blackmailed"],
+   "when": ["!iren_withdrew", "!iren_recruited", "!act1_refugees_saved", "!act1_odric_blackmailed", "!iren_let_one_go", "!iren_convoy_complete"],
    "retreat": {"at_hp": 0.15, "set": ["iren_fled_tithe"], "line": {"ko": "…여기까지입니다. 경계 안에서 다시 뵙지요.", "en": "...That's enough. We'll meet again inside the border."}}
   },
   {
