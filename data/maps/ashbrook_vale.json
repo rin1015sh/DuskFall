@@ -1015,6 +1015,7 @@
   {"zone": "shrine", "size": "small", "name": {"ko": "길가 사당", "en": "Wayside Shrine"}}
  ],
  "zone_rewards": [
+  {"zone": "south_road", "step": "combat_close_major"},
   {"zone": "farm", "step": "combat_close_major"},
   {"zone": "toll", "step": "combat_close_major"},
   {"zone": "hollow", "step": "combat_close_major"},

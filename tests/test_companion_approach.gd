@@ -183,3 +183,26 @@ func test_a_save_that_passed_the_watch_keeps_going() -> void:
 	assert_false(snap["world"]["map_states"].has("fallen_watch"))
 	assert_eq(snap["world"]["map_id"], "ember_road")
 	assert_true(snap["world"]["gone"].has("ashbrook_vale:grushak"))
+
+
+## 남쪽 길의 고블린(2026-12-26): 물리치거나 통행세를 내면 구역이 정리되어 일지가 끝난다. 처음 섰을 때는 끝나지 않는다
+func test_south_road_quest_closes_either_way() -> void:
+	for way: String in ["slain", "ran", "toll"]:
+		var w := built("ashbrook_vale")
+		_solo(w, Vector2i(79, 131))
+		var ex: Node = own(load("res://scripts/rules/exploration.gd").new().setup(w, w["party"]))
+		ex.check_zone_rewards()
+		assert_false(w.get("quest_zones", {}).has("south_road"), "고블린이 길을 막고 있다")
+		for id: String in ["grushak", "road_gob_a", "road_gob_b", "road_gob_c"]:
+			var g := who(w, id)
+			match way:
+				"slain":
+					g.dead = true
+				"ran":
+					w["grid"].remove(g)
+				"toll":
+					g.team = "neutral"
+		w["flags"][{"slain": "dead_grushak", "ran": "grushak_ran", "toll": "goblin_toll_passed"}[way]] = true
+		ex.check_zone_rewards()
+		var q: Array = load("res://scripts/rules/quests.gd").journal(w).filter(func(x: Dictionary) -> bool: return x["id"] == "road_goblins")
+		assert_true(q.size() == 1 and q[0]["done"], way)
