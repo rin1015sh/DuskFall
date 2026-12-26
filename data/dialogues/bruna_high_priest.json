@@ -26,6 +26,8 @@
       },
       "options": [
         {
+          "marks": ["mercy"],
+          "favor": {"bruna": 3},
           "fail_reply": {"ko": "브루나의 입이 그 이름을 부르려다 맙니다. 「[sad]…양조장은요, 장례 끝나고 한잔하는 데예요. 끝이 없으면 그런 집도 필요 없어요. 그러니까 그 얘기는 하지 마요.[/sad]」 그러고는 종을 감은 천을 한 번 더 조입니다. 「[sad]이런 염병, 왜 하필 당신들이에요. [tremble]미안해요. 진짜로.[/tremble][/sad]」", "en": "Bruna's mouth starts to shape the name, and stops. \"[sad]...A brewery's where you drink when the funeral's over. If nothing's ever over, nobody needs one. So don't talk to me about that.[/sad]\" Then he pulls the cloth round the bell one turn tighter. \"[sad]Oh, for — shit. Why did it have to be you. [tremble]I'm sorry. Really.[/tremble][/sad]\""}, "text": {
             "ko": "양조장 이름이 뭐였죠?",
             "en": "What was the brewery going to be called?"
@@ -42,6 +44,8 @@
           "fail": "fight"
         },
         {
+          "marks": ["mercy"],
+          "favor": {"bruna": 2},
           "fail_reply": {"ko": "미오의 이름이 나오자 브루나의 손등이 더 환하게 타오릅니다. 「[sad]멈추면 어때요. 살아 있잖아요. 난 그 애 관은 못 짜요. [shake]그것만은 못 한다고요.[/shake][/sad]」 브루나는 종을 감은 천을 한 번 더 조입니다. 「[sad]이런 염병, 왜 하필 당신들이에요. 미안해요. 진짜로.[/sad]」", "en": "At Mio's name, the back of Bruna's hand burns brighter. \"[sad]So he stops. So what? He's alive. I can't build that kid's coffin. [shake]Not that one, I can't.[/shake][/sad]\" He pulls the cloth round the bell one turn tighter. \"[sad]Oh, for — shit. Why did it have to be you. I'm sorry. Really.[/sad]\""}, "text": {
             "ko": "그 목소리, 미오를 살리려고 불렀잖아요. 지금 그 손은 미오를 영영 멈추려는 손이에요.",
             "en": "You called that voice to save Mio. The hand you've got now would stop Mio forever."
@@ -55,6 +59,7 @@
           "fail": "fight"
         },
         {
+          "marks": ["cruelty"],
           "text": {
             "ko": "비켜. 안 비키면 베고 간다.",
             "en": "Move, or I cut my way through."

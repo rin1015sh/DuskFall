@@ -39,6 +39,7 @@
       },
       "options": [
         {
+          "favor": {"sayra": 1},
           "text": {
             "ko": "읽어 봐.",
             "en": "Read it."
@@ -59,6 +60,8 @@
           "goto": "letter_left"
         },
         {
+          "marks": ["honesty"],
+          "favor": {"sayra": 1},
           "text": {
             "ko": "(꽉 찬 원이 된 손등을 보여 준다)",
             "en": "(Show her the mark on your hand, a full circle now)"
@@ -107,6 +110,8 @@
       },
       "options": [
         {
+          "marks": ["honesty"],
+          "favor": {"sayra": 2},
           "text": {
             "ko": "명령이잖아. 지켜도 돼.",
             "en": "It's an order. You can keep it."
@@ -114,6 +119,8 @@
           "goto": "oath"
         },
         {
+          "marks": ["freedom"],
+          "favor": {"sayra": 2},
           "text": {
             "ko": "태워 버려.",
             "en": "Burn it."
@@ -130,6 +137,8 @@
       },
       "options": [
         {
+          "marks": ["honesty"],
+          "favor": {"sayra": 2},
           "text": {
             "ko": "명령이잖아. 지켜도 돼.",
             "en": "It's an order. You can keep it."
@@ -137,6 +146,8 @@
           "goto": "oath"
         },
         {
+          "marks": ["freedom"],
+          "favor": {"sayra": 2},
           "text": {
             "ko": "태워 버려.",
             "en": "Burn it."

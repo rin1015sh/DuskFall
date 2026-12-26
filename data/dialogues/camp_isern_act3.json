@@ -55,6 +55,7 @@
       }, "says": [{"requires": ["isern_memory_restored"], "text": {"ko": "「'고맙다'부터. 연습했어. 그 애는 순서가 틀렸다고 하겠지. 미안하다가 먼저라고.」 이세른의 손안에서 분필이 한 바퀴 돕니다. 「맞는 말이라서 더 싫어.」", "en": "\"'Thank you' first. I've practised. He'll say the order's wrong. Sorry comes first.\" The chalk makes one full turn in Isern's palm. \"He'll be right, which is worse.\""}}],
       "options": [
         {
+          "favor": {"isern": 2},
           "text": {
             "ko": "틀리면 고쳐 달라고 해요.",
             "en": "Then let him correct you."
@@ -71,6 +72,7 @@
       }, "says": [{"requires": ["isern_memory_restored"], "text": {"ko": "「[stern]내 식을 고치러 가니까. 지워지는 걸로 써야지. 잉크로 썼다가 15년이 갔어.[/stern]」 이세른이 손끝에 묻은 가루를 탁탁 털어 냅니다. 「…사람도 고쳐지는지는 몰라. [b]증명 안 됐어.[/b]」", "en": "\"[stern]I'm going to correct my own equation. You use something that rubs out. I used ink, and it cost fifteen years.[/stern]\" Isern slaps the dust off her fingertips. \"...Whether people can be corrected, I don't know. [b]Not proven.[/b]\""}}],
       "options": [
         {
+          "favor": {"isern": 2},
           "text": {
             "ko": "못 지우면 옆에 이어 써요.",
             "en": "If it won't rub out, write on beside it."

@@ -43,6 +43,7 @@
    },
    "options": [
     {
+     "favor": {"sayra": 2, "bruna": -1},
      "text": {
       "ko": "사이라 말이 맞아. 뒤를 더 볼게.",
       "en": "Sayra's right. I'll watch our backs."
@@ -50,6 +51,7 @@
      "goto": "with_leaver"
     },
     {
+     "favor": {"bruna": 2, "sayra": -1},
      "text": {
       "ko": "브루나 말이 맞아. 돌아오면 그때 생각해.",
       "en": "Bruna's right. If one comes back, we'll think about it then."
@@ -57,6 +59,7 @@
      "goto": "with_other"
     },
     {
+     "favor": {"sayra": 1, "bruna": 1},
      "fail_reply": {"ko": "사이라가 코웃음을 칩니다. 사이라: 「[tired]지켜보다 늦은 게 나야. 둘이면, 뭐. 둘 다 늦지.[/tired]」 브루나는 뭐라고 말하려다가 삽날로 눈을 내립니다. 그 뒤로는 삽날 긁는 소리와 화살 세는 소리만 들립니다.", "en": "Sayra snorts. Sayra: \"[tired]I was the one watching, and I was too late. So make it two. Then we're both late.[/tired]\" Bruna is about to say something, but he looks down at his shovel instead. After that, all you can hear is the scraping, and arrows being counted."}, "text": {
       "ko": "놓아주는 사람, 지켜보는 사람. 둘 다 있어야 돼.",
       "en": "One of us to let them go, one to watch them leave. We need both."
@@ -154,6 +157,7 @@
    },
    "options": [
     {
+     "favor": {"sayra": 3},
      "text": {
       "ko": "너 요즘 못 자는 거, 이제 알았어. 미안해.",
       "en": "I only just noticed you're not sleeping. I'm sorry."
@@ -161,6 +165,7 @@
      "goto": "calmed2"
     },
     {
+     "favor": {"sayra": -2, "bruna": 1},
      "text": {
       "ko": "그래도 난 놓아줄 거야.",
       "en": "I'm still going to let them go."
@@ -168,6 +173,7 @@
      "goto": "warned"
     },
     {
+     "favor": {"sayra": -1},
      "text": {
       "ko": "(활시위만 본다)",
       "en": "(Look at her bowstring)"
@@ -220,6 +226,7 @@
    },
    "options": [
     {
+     "favor": {"sayra": 2},
      "fail_reply": {"ko": "사이라: 「[tired]알면. 알면서 또 놓아줬네.[/tired]」 사이라는 삽을 피해 브루나 옆을 지나갑니다. 사이라: 「[sad]안 돌아온 놈은 안 세. [b]쏜 놈만 세지.[/b] 벗을 망토도 없고. 편하네.[/sad]」 한 걸음은 들렸는데, [fade]두 걸음째부터는 소리가 없습니다.[/fade]", "en": "Sayra: \"[tired]You know. You knew, and you let another one go.[/tired]\" She steps round the shovel and past Bruna. Sayra: \"[sad]I don't count the ones who didn't come back. [b]I count the one who shot.[/b] No cloak to hand in. That's easy, then.[/sad]\" You hear the first step, but [fade]after the second there's no sound at all.[/fade]"}, "text": {
       "ko": "돌아온 놈 때문에 이러는 거 알아. 안 돌아온 놈들도 보고 가.",
       "en": "I know this is about the one who came back. See the ones who didn't, before you go."
@@ -236,6 +243,7 @@
      "fail": "goes"
     },
     {
+     "favor": {"sayra": 2},
      "fail_reply": {"ko": "사이라의 발이 멈칫하지만, 끝내 돌아보지는 않습니다. 사이라: 「[sad]…안 돌아온 게 아니라, 아직 안 온 거면. 난 그 생각만 해. 밤새. 벗을 망토도 없고, 편하네.[/sad]」 사이라는 삽을 피해 어둠 속으로 들어갑니다. [fade]두 걸음째부터는 소리가 없습니다.[/fade]", "en": "Sayra's step falters, but in the end she doesn't look round. Sayra: \"[sad]...What if it's not that they didn't come back. What if they just haven't yet. That's all I think about. All night. No cloak to hand in. That's easy, then.[/sad]\" She steps round the shovel and into the dark. [fade]After the second step there's no sound at all.[/fade]"}, "text": {
       "ko": "돌아온 놈은 네가 봤잖아. 안 돌아온 놈들도 봐 줘.",
       "en": "You saw the one who came back. See the ones who don't, too."
@@ -252,6 +260,7 @@
      "fail": "goes"
     },
     {
+     "favor": {"sayra": 1},
      "text": {
       "ko": "말해 줘서 고마워. 가.",
       "en": "Thanks for telling me. Go."

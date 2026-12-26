@@ -8,34 +8,34 @@
  "starts": [{"requires": ["torvan_met"], "node": "talk"}, {"requires": ["!goblin_toll_passed", "!dead_grushak", "!grushak_ran"], "node": "standoff"}],
  "nodes": [
   {"id": "standoff", "text": {"ko": "부서진 마차 앞에 남자 하나가 칼을 짚고 서 있습니다. 고블린 쪽에서 눈을 떼지 않은 채 당신에게 말합니다. 「[wary][b]멈춰.[/b] …고블린 아니군. 됐다. 뒤로 돌아가. 이 앞은 내가 본다.[/wary]」", "en": "A man stands in front of the wrecked wagon, leaning on his sword. He speaks to you without taking his eyes off the goblins. \"[wary][b]Stop.[/b] ...Not a goblin. Good enough. Go back around. I've got this side.[/wary]\""}, "options": [
-   {"text": {"ko": "혼자서 넷을요? 같이 칠게요.", "en": "Four of them, alone? I'll fight with you."}, "goto": "fight"},
-   {"text": {"ko": "싸우지 않고 끝낼 수도 있어요. 제가 말해 볼게요.", "en": "It might not have to be a fight. Let me talk to them."}, "goto": "let_talk"},
-   {"text": {"ko": "그럼 수고하세요.", "en": "Good luck with that, then."}, "goto": "leave0"}
+   {"marks": ["sacrifice"], "favor": {"torvan": 1}, "text": {"ko": "혼자서 넷을요? 같이 칠게요.", "en": "Four of them, alone? I'll fight with you."}, "goto": "fight"},
+   {"marks": ["mercy"], "text": {"ko": "싸우지 않고 끝낼 수도 있어요. 제가 말해 볼게요.", "en": "It might not have to be a fight. Let me talk to them."}, "goto": "let_talk"},
+   {"favor": {"torvan": -3}, "text": {"ko": "그럼 수고하세요.", "en": "Good luck with that, then."}, "goto": "leave0"}
   ]},
   {"id": "fight", "text": {"ko": "남자가 처음으로 당신을 곁눈질합니다. 「왼쪽을 맡아라. [stern]내 앞으로는 나오지 말고.[/stern]」", "en": "He glances at you for the first time. \"Take the left. [stern]And stay out from in front of me.[/stern]\""}, "effects": [{"type": "hostile", "faction": "road_goblins"}], "end": true},
   {"id": "let_talk", "text": {"ko": "「말.」 남자는 그 낱말을 처음 들어 본 사람처럼 되풀이합니다. 「해 봐라. 안 되면 옆으로 비켜. 칼 길이만큼.」", "en": "\"Talk.\" He repeats it as if he's never heard the word before. \"Go on, then. If it doesn't work, step aside. A sword's length.\""}, "end": true},
   {"id": "leave0", "text": {"ko": "「그래. 가.」 남자는 끝까지 돌아보지 않습니다.", "en": "\"Aye. Go.\" He never does turn around."}, "end": true},
   {"id": "greet", "text": {"ko": "고블린이 물러난 길을 남자가 한참 더 노려봅니다. 그제야 칼을 내리는데, 칼이 아니라 지팡이처럼 짚습니다. 「…끝났군. 토르방이다. 이 행렬 호위였다. [slow]였다.[/slow]」", "en": "The man goes on staring down the road where the goblins stood. Only then does he lower his sword, and he leans on it like a walking stick. \"...That's that. Torvan. I guarded this caravan. [slow]Guarded.[/slow]\""}, "effects": [{"type": "set_flag", "flag": "torvan_met"}], "auto": [{"ability": "wis", "skill": "medicine", "dc": 10, "tag": "torvan_leg_hurt", "line": {"ko": "왼쪽 다리에 감은 천이 [red]검붉게[/red] 젖어 있습니다. 벽에서 등을 떼지 않는 걸 보니 혼자 서 있기도 힘든 모양입니다.", "en": "The cloth around his left leg is soaked [red]dark with blood.[/red] He keeps his back against the wall, so he probably has trouble standing without it."}}, {"ability": "wis", "skill": "insight", "dc": 12, "tag": "torvan_sees_mark", "line": {"ko": "남자의 눈이 당신 손등의 [gold]낙인[/gold]에 꽂혔다가, 들킬까 봐 그러는지 얼른 비켜 갑니다.", "en": "The man's eyes catch on [gold]the mark[/gold] on your hand, then slide away quickly, as if he'd rather you hadn't noticed."}}], "options": [
    {"text": {"ko": "행렬은 어떻게 됐어요?", "en": "What happened to the caravan?"}, "goto": "caravan"},
-   {"text": {"ko": "(그의 이야기를 더 듣는다)", "en": "(Hear him out)"}, "goto": "talk"}
+   {"favor": {"torvan": 1}, "text": {"ko": "(그의 이야기를 더 듣는다)", "en": "(Hear him out)"}, "goto": "talk"}
   ]},
   {"id": "talk", "text": {"ko": "토르방이 다친 다리에서 무게를 옮깁니다. 「뭐. 더 있나.」", "en": "Torvan shifts his weight off the bad leg. \"What. There's more?\""}, "options": [
    {"text": {"ko": "행렬은 어떻게 됐어요?", "en": "What happened to the caravan?"}, "goto": "caravan"},
    {"text": {"ko": "창살 달린 마차요. 저, 거기 실려 왔어요.", "en": "The wagon with the bars. That's how I got here."}, "requires": ["tc_prisoner", "!torvan_knows_cargo"], "goto": "cargo"},
-   {"text": {"ko": "지하에 있던 사람을 둘 꺼냈어요. 살아 있어요.", "en": "I got two people out from under the watch. They're alive."}, "requires": ["tc_freed_corin", "torvan_knows_cargo", "!torvan_told_freed"], "goto": "freed"},
-   {"text": {"ko": "그 다리로는 얼마 못 가요. 천부터 다시 감죠.", "en": "You won't get far on that leg. Let me redo the wrapping."}, "requires": ["torvan_leg_hurt", "!torvan_leg_tended"], "check": {"ability": "wis", "skill": "medicine", "dc": 10}, "success": "leg", "fail": "leg_no"},
+   {"marks": ["mercy"], "text": {"ko": "지하에 있던 사람을 둘 꺼냈어요. 살아 있어요.", "en": "I got two people out from under the watch. They're alive."}, "requires": ["tc_freed_corin", "torvan_knows_cargo", "!torvan_told_freed"], "goto": "freed"},
+   {"marks": ["mercy"], "favor": {"torvan": 1}, "text": {"ko": "그 다리로는 얼마 못 가요. 천부터 다시 감죠.", "en": "You won't get far on that leg. Let me redo the wrapping."}, "requires": ["torvan_leg_hurt", "!torvan_leg_tended"], "check": {"ability": "wis", "skill": "medicine", "dc": 10}, "success": "leg", "fail": "leg_no"},
    {"text": {"ko": "왜 제 손을 봐요? 당신도 있는 거죠, 이 표식.", "en": "Why look at my hand? You've got one too, don't you?"}, "requires": ["torvan_sees_mark"], "goto": "mark"},
-   {"text": {"ko": "이거, 행렬 짐에서 나왔어요. (나무 말 인형)", "en": "This was in the caravan's packs. (Wooden horse)"}, "requires": ["found_wooden_horse", "!torvan_horse_returned"], "goto": "horse"},
+   {"marks": ["honesty"], "favor": {"torvan": 3}, "text": {"ko": "이거, 행렬 짐에서 나왔어요. (나무 말 인형)", "en": "This was in the caravan's packs. (Wooden horse)"}, "requires": ["found_wooden_horse", "!torvan_horse_returned"], "goto": "horse"},
    {"text": {"ko": "같이 가요. 혼자서는 무리예요.", "en": "Come with me. You can't do this alone."}, "goto": "refuse"},
-   {"text": {"ko": "그 칼, 두고 가. 어차피 못 쓸 텐데.", "en": "Leave me the sword. You won't be using it."}, "check": {"ability": "cha", "skill": "intimidation", "dc": 14}, "success": "scoff", "fail": "scoff"},
-   {"text": {"ko": "그럼 알아서 버텨요.", "en": "Suit yourself, then."}, "goto": "later"}
+   {"marks": ["cruelty"], "favor": {"torvan": -3}, "text": {"ko": "그 칼, 두고 가. 어차피 못 쓸 텐데.", "en": "Leave me the sword. You won't be using it."}, "check": {"ability": "cha", "skill": "intimidation", "dc": 14}, "success": "scoff", "fail": "scoff"},
+   {"favor": {"torvan": -1}, "text": {"ko": "그럼 알아서 버텨요.", "en": "Suit yourself, then."}, "goto": "later"}
   ]},
   {"id": "caravan", "text": {"ko": "「열넷이었다. 지금은 나 하나. 하늘이 꿀렁했고, 다들 손을 쥐고 쓰러졌다. 그다음이 고블린. 서 있던 건 나뿐이었다. 호위는 나였고.」", "en": "\"There were fourteen of us. Now it's me. The sky lurched, everyone grabbed their hands and dropped. Then goblins. I was the only one standing. And I was the guard.\""}, "options": [
    {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "talk"}
   ]},
   {"id": "cargo", "text": {"ko": "토르방이 처음으로 당신 얼굴을 똑바로 봅니다. 「밀가루라고 했다.」 그 말을 하고 나서 한참 동안 아무 말도 하지 않습니다. 「…열일곱 자루. 가벼웠다. 한 번 물었다. [sad]한 번만 물었다.[/sad]」", "en": "For the first time, Torvan looks you full in the face. \"They told me flour.\" After that he says nothing for a long while. \"...Seventeen sacks. They were light. I asked once. [sad]I only asked once.[/sad]\""}, "effects": [{"type": "set_flag", "flag": "torvan_knows_cargo"}], "options": [
-   {"text": {"ko": "당신이 알고 한 일은 아니잖아요.", "en": "You didn't know."}, "goto": "cargo_kind"},
-   {"text": {"ko": "한 번 더 물었어야죠.", "en": "You should have asked twice."}, "goto": "cargo_hard"}
+   {"marks": ["mercy"], "favor": {"torvan": 1}, "text": {"ko": "당신이 알고 한 일은 아니잖아요.", "en": "You didn't know."}, "goto": "cargo_kind"},
+   {"marks": ["honesty"], "text": {"ko": "한 번 더 물었어야죠.", "en": "You should have asked twice."}, "goto": "cargo_hard"}
   ]},
   {"id": "cargo_kind", "text": {"ko": "「[stern]그 말은 하지 마라.[/stern]」 화난 목소리는 아닙니다. 「편해진다. 편해지면 또 안 묻는다.」", "en": "\"[stern]Don't say that.[/stern]\" He doesn't sound angry. \"It makes it easier. And if it's easier, I won't ask next time either.\""}, "options": [
    {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "talk"}
@@ -63,7 +63,7 @@
    {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "talk"}
   ]},
   {"id": "refuse", "text": {"ko": "「안 간다.」 생각해 보지도 않은 대답입니다. 「묻을 사람이 열셋이다. 그거 하고, 그다음은 그다음에.」", "en": "\"No.\" He doesn't even think about it. \"I've thirteen to bury. I do that. Then I'll see about the rest.\""}, "effects": [{"type": "set_flag", "flag": "torvan_asked"}], "says": [{"requires": ["torvan_knows_cargo"], "text": {"ko": "「안 간다.」 토르방은 창살 달린 마차를 턱으로 가리킵니다. 「저걸 지킨 놈이다, 나는. 그런 놈한테 등을 맡기겠다고? …정신 차려라. 묻을 사람도 열셋이다.」", "en": "\"No.\" Torvan jerks his chin at the wagon with the bars. \"I'm the man who guarded that. And you'd trust me with your back? ...Think. And I've thirteen to bury.\""}}], "options": [
-   {"text": {"ko": "그럼 도와줄게요.", "en": "Then I'll help."}, "goto": "refuse2"},
+   {"marks": ["mercy"], "text": {"ko": "그럼 도와줄게요.", "en": "Then I'll help."}, "goto": "refuse2"},
    {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "talk"}
   ]},
   {"id": "refuse2", "text": {"ko": "「네가 죽인 사람들 아니다.」 토르방이 돌아섭니다. 「사당에 땅이 있다더군. 거기 묻는다. 너는 네 길 가라.」", "en": "\"You didn't get them killed.\" Torvan turns away. \"I hear there's ground at the shrine. That's where they'll go. You go your own way.\""}, "options": [

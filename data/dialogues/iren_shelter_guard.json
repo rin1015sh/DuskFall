@@ -8,9 +8,9 @@
  "start": "greet",
  "nodes": [
   {"id": "greet", "text": {"ko": "계단 아래에서 흰 천을 두른 기사가 길을 막고 서 있습니다. 헌납의 밤에 본 얼굴입니다. 「여기는 쉬는 곳이에요. 소란을 피우실 거면, 돌아가 주세요. …부탁드려요.」", "en": "At the foot of the stairs, a knight wrapped in white cloth is standing in your way. You know his face from the night of the tithe. \"This is a place of rest. If you've come to make trouble, please, turn back. ...I'm asking you.\""}, "effects": [{"type": "set_flag", "flag": "iren_met"}, {"type": "set_flag", "flag": "iren_went_home"}], "options": [
-   {"text": {"ko": "당신이 데려온 사람들, 지금 닳고 있어요. 같이 보러 가요.", "en": "The people you brought here are wearing away. Come and look with me."}, "check": {"ability": "cha", "skill": "persuasion", "dc": 18}, "success": "stood_aside", "fail": "blocked"},
-   {"text": {"ko": "당신 손끝, 비쳐 보여요.", "en": "Your fingertips. I can see through them."}, "goto": "hands"},
-   {"text": {"ko": "비켜. 안 비키면 밀고 간다.", "en": "Move, or I go through you."}, "goto": "blocked"},
+   {"marks": ["honesty"], "text": {"ko": "당신이 데려온 사람들, 지금 닳고 있어요. 같이 보러 가요.", "en": "The people you brought here are wearing away. Come and look with me."}, "check": {"ability": "cha", "skill": "persuasion", "dc": 18}, "success": "stood_aside", "fail": "blocked"},
+   {"marks": ["mercy"], "favor": {"iren": 1}, "text": {"ko": "당신 손끝, 비쳐 보여요.", "en": "Your fingertips. I can see through them."}, "goto": "hands"},
+   {"marks": ["cruelty"], "favor": {"iren": -2}, "text": {"ko": "비켜. 안 비키면 밀고 간다.", "en": "Move, or I go through you."}, "goto": "blocked"},
    {"text": {"ko": "(돌아선다)", "en": "(Turn back)"}, "goto": "leave"}
   ]},
   {"id": "hands", "text": {"ko": "이렌이 얼른 손을 등 뒤로 숨깁니다. 「[wary]등불 때문에 그래요. 계단 어두우니 조심하세요.[/wary]」", "en": "Iren quickly hides his hands behind his back. \"[wary]It's just the lamp. The stairs are dark, please be careful.[/wary]\""}, "options": [

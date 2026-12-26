@@ -26,6 +26,7 @@
       },
       "options": [
         {
+          "favor": {"bruna": 1},
           "text": {
             "ko": "애는 나았어요.",
             "en": "The boy got better."
@@ -42,6 +43,7 @@
       },
       "options": [
         {
+          "favor": {"bruna": 2},
           "text": {
             "ko": "욕은 하셔도 돼요.",
             "en": "You're allowed to swear, you know."
@@ -58,6 +60,7 @@
       },
       "options": [
         {
+          "favor": {"bruna": 1},
           "text": {
             "ko": "그래서 신고 자는군요.",
             "en": "So that's why you sleep in them."
@@ -80,6 +83,7 @@
       ],
       "options": [
         {
+          "favor": {"bruna": 2},
           "text": {
             "ko": "쓴 걸로 한 잔 예약할게요.",
             "en": "Put me down for the bitter one."
@@ -96,6 +100,7 @@
       },
       "options": [
         {
+          "favor": {"bruna": 2},
           "text": {
             "ko": "칠 날이 오겠죠.",
             "en": "You'll get to ring it one day."

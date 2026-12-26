@@ -38,6 +38,7 @@
       },
       "options": [
         {
+          "favor": {"tis": 1},
           "text": {
             "ko": "[티스] (티스가 앞으로 나선다)",
             "en": "[Tis] (Tis steps forward)"
@@ -93,6 +94,7 @@
       ],
       "options": [
         {
+          "favor": {"tis": 1},
           "text": {
             "ko": "왜 떠나셨어요? 티스가 찾았어요.",
             "en": "Why did you leave? Tis has been looking for you."
@@ -125,6 +127,8 @@
       },
       "options": [
         {
+          "marks": ["deceit"],
+          "favor": {"tis": -1},
           "text": {
             "ko": "티스, 거짓말로라도 데리고 나가자. 아빠가 죽어 간다고 해.",
             "en": "Tis, lie if that gets her out. Tell her your dad is dying."
@@ -138,6 +142,8 @@
           "fail": "caught"
         },
         {
+          "marks": ["freedom"],
+          "favor": {"tis": 3},
           "text": {
             "ko": "티스, 네 엄마야. 네가 정해.",
             "en": "She's your mother, Tis. You decide."
@@ -145,6 +151,8 @@
           "goto": "let_go"
         },
         {
+          "marks": ["cruelty"],
+          "favor": {"tis": -5},
           "text": {
             "ko": "그럼 재망토에 이 마을을 알릴게요. 그 사람들이 다 끝내 주겠죠.",
             "en": "Then I'll tell the Ashcloaks where this village is. They'll put an end to it."

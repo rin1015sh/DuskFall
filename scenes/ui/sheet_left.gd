@@ -2,6 +2,7 @@ extends RefCounted
 ## 캐릭터 창 왼쪽 열(2026-12-08 — BG3 캐릭터 창 분석): 종족 → 클래스 인장 → 하위 직업 → 'N레벨 클래스',
 ## 능력치(내성 숙련 = 육각 판, 주문 능력 = 별), 덩굴 제목 아래 상태·저항·주목할 만한 특성(아이콘 + 이름, 누르면 살펴보기).
 
+const FavorFeed := preload("res://scenes/ui/favor_feed.gd")
 const S := preload("res://scenes/ui/ui_style.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const Parts := preload("res://scenes/ui/ornate_parts.gd")
@@ -46,6 +47,10 @@ static func build(c: Node, world: Dictionary = {}) -> Control:
 		parts.append(UiText.t("class_level") % [c.level, UiText.name_of(cls.get("name", {"ko": "", "en": ""}))])
 	var lv := _center(_label(" / ".join(parts), 17, S.TEXT, true))
 	v.add_child(lv)
+	if not world.is_empty() and RulesDB.has_entry("regard", str(c.name)):
+		var fb := FavorFeed.bar(FavorFeed.Favor.value(world, str(c.name)))
+		fb.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		v.add_child(fb)
 	var note := _story_line(c, world)
 	if not note.is_empty():
 		var l := _center(_label(UiText.name_of(note[0]), 13, note[1], false))
@@ -109,6 +114,8 @@ static func _story_line(c: Node, world: Dictionary) -> Array:
 	if world.is_empty():
 		return []
 	if RulesDB.has_entry("regard", str(c.name)):
+		if Deeds.strongest(world, str(c.name)) == "":
+			return []  # 아직 본 일이 없다 — 막대만
 		return [Deeds.regard_line(world, str(c.name)), S.TEXT_DIM]
 	if Brand.holder(world) != c or c.get_meta("spec").get("brand", []).is_empty() or "clear_eyes" in c.get_meta("spec")["brand"]:
 		return []

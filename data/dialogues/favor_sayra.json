@@ -1,0 +1,231 @@
+{
+ "schema": "dialogue_v1",
+ "id": "favor_sayra",
+ "note_ko": "사이라의 호감도가 바닥에 닿을 때(−20 · −40 · −50) — scripts/rules/favor.gd가 연다",
+ "speaker": {
+  "ko": "사이라",
+  "en": "Sayra"
+ },
+ "attitude": "friendly",
+ "start": "first",
+ "source": "original",
+ "starts": [
+  {
+   "requires": [
+    "favor_sayra_3"
+   ],
+   "node": "last"
+  },
+  {
+   "requires": [
+    "favor_sayra_2"
+   ],
+   "node": "second"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "first",
+   "text": {
+    "ko": "사이라가 당신과 열 걸음쯤 떨어져 걷고 있습니다. 어제는 다섯 걸음이었습니다. 「[wary]야. 너 요즘… 아니다.[/wary]」 몇 걸음 더 가더니 결국 멈춰 섭니다. 「아니, 말할래. 요즘 네 등이 과녁으로 보여. 나 그거 싫거든.」",
+    "en": "Sayra is walking about ten paces away from you. Yesterday it was five. \"[wary]Hey. Lately you've been... never mind.[/wary]\" She goes a few more steps and then stops after all. \"No, I'm saying it. Lately your back looks like a target. And I hate that.\""
+   },
+   "options": [
+    {
+     "favor": {
+      "sayra": 5
+     },
+     "text": {
+      "ko": "말해 줘서 다행이야. 고칠게.",
+      "en": "I'm glad you told me. I'll fix it."
+     },
+     "goto": "first_0"
+    },
+    {
+     "favor": {
+      "sayra": 3
+     },
+     "text": {
+      "ko": "뭐가 싫었는지 말해 줘.",
+      "en": "Tell me what you hated."
+     },
+     "goto": "first_1"
+    },
+    {
+     "favor": {
+      "sayra": -5
+     },
+     "text": {
+      "ko": "그럼 쏘든가.",
+      "en": "Shoot, then."
+     },
+     "goto": "first_2"
+    }
+   ]
+  },
+  {
+   "id": "first_0",
+   "text": {
+    "ko": "「…진짜지?」 사이라가 걸음을 셉니다. 아홉, 여덟, 일곱. 거기서 멈춥니다. 「일단 여기까지.」",
+    "en": "\"...You mean it?\" Sayra counts her steps. Nine, eight, seven. There she stops. \"This far, for now.\""
+   },
+   "end": true
+  },
+  {
+   "id": "first_1",
+   "text": {
+    "ko": "사이라가 땅을 보며 띄엄띄엄 말합니다. 다 듣는 데 꽤 걸렸습니다. 「…끝. 이렇게 길게 말한 거 오랜만이다. 목 아파.」",
+    "en": "Sayra looks at the ground and tells you, in bits and pieces. It takes quite a while to hear it all. \"...That's it. Haven't talked that long in ages. My throat hurts.\""
+   },
+   "end": true
+  },
+  {
+   "id": "first_2",
+   "text": {
+    "ko": "「그런 말 하지 마.」 사이라가 장갑을 고쳐 낍니다. 「[whisper]농담으로도 하지 마.[/whisper]」",
+    "en": "\"Don't say that.\" Sayra pulls her glove straight. \"[whisper]Not even as a joke.[/whisper]\""
+   },
+   "end": true
+  },
+  {
+   "id": "second",
+   "text": {
+    "ko": "사이라가 활줄을 풀어 손에 감고 있습니다. 「단장님이 그랬어. 사람이 변할 때는 눈이 아니라 발이 먼저 변한다고. 안 돌아보고 걷는다고.」 줄을 감던 손이 멈춥니다. 「[sad]너, 이제 안 돌아봐. 우리가 뭘 두고 왔는지.[/sad]」",
+    "en": "Sayra has unstrung her bow and is winding the string round her hand. \"The captain used to say it. When people change, it isn't the eyes that go first, it's the feet. They stop looking back.\" The hand stops winding. \"[sad]You don't look back anymore. At what we left.[/sad]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(돌아선다. 지나온 길을 본다)",
+      "en": "(Turn around. Look back down the road)"
+     },
+     "check": {
+      "ability": "wis",
+      "skill": "perception",
+      "dc": 12
+     },
+     "success": "second_0",
+     "fail": "second_0_no"
+    },
+    {
+     "favor": {
+      "sayra": 3
+     },
+     "text": {
+      "ko": "미안. 앞만 봤어.",
+      "en": "Sorry. I was only looking ahead."
+     },
+     "goto": "second_1"
+    },
+    {
+     "favor": {
+      "sayra": -5
+     },
+     "text": {
+      "ko": "돌아보면 못 걸어.",
+      "en": "If I look back, I can't walk."
+     },
+     "goto": "second_2"
+    }
+   ]
+  },
+  {
+   "id": "second_0",
+   "text": {
+    "ko": "당신은 오래 봅니다. 사이라가 옆에 와서 섭니다. 다섯 걸음입니다. 「…응. 그거면 돼.」 활줄이 다시 활에 걸립니다.",
+    "en": "You look for a long time. Sayra comes and stands beside you, five paces off. \"...Yeah. That'll do.\" The string goes back on the bow."
+   },
+   "effects": [
+    {
+     "type": "favor",
+     "who": "sayra",
+     "add": 10
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "second_0_no",
+   "text": {
+    "ko": "당신은 돌아봅니다. 하지만 무엇을 봐야 하는지 찾지 못합니다. 「…거기 말고.」 사이라가 고개를 돌립니다.",
+    "en": "You turn and look. But you can't find what it is you ought to see. \"...Not there.\" Sayra looks away."
+   },
+   "end": true
+  },
+  {
+   "id": "second_1",
+   "text": {
+    "ko": "「알아. 나도 도망칠 땐 그랬어.」 사이라가 활줄을 풀어 주머니에 넣습니다.",
+    "en": "\"I know. So did I, when I was running.\" Sayra unwinds the string and puts it in her pocket."
+   },
+   "end": true
+  },
+  {
+   "id": "second_2",
+   "text": {
+    "ko": "「못 걸으면, 서면 되잖아.」 사이라는 열 걸음 밖으로 물러납니다.",
+    "en": "\"Then stop walking.\" Sayra moves off again, past ten paces."
+   },
+   "end": true
+  },
+  {
+   "id": "last",
+   "text": {
+    "ko": "사이라가 스무 걸음 밖에 서 있습니다. 활은 등에 메었고, 두 손은 비어 있습니다. 빈손을 일부러 보여 주는 것 같습니다. 「[stern]안 쏴. 근데 같이도 안 가.[/stern] 옛날엔 표식 있는 사람은 다 쏘라고 배웠거든. 이제 표식은 안 봐. [drop]하는 짓을 봐.[/drop]」",
+    "en": "Sayra is standing twenty paces off. Her bow is on her back and her hands are empty. She seems to be showing you that on purpose. \"[stern]I won't shoot. But I won't come with you either.[/stern] I used to be taught, anyone with the mark, you shoot. I don't look at the mark now. [drop]I look at what they do.[/drop]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "잘 봤어. 너는 맞게 본 거야.",
+      "en": "You saw right. You did."
+     },
+     "goto": "last_0"
+    },
+    {
+     "text": {
+      "ko": "다음에 만나면?",
+      "en": "And if we meet again?"
+     },
+     "goto": "last_1"
+    }
+   ]
+  },
+  {
+   "id": "last_0",
+   "text": {
+    "ko": "「…그런 말 하지 마. 가기 힘들잖아.」 사이라가 뒷걸음으로 다섯 걸음을 물러나고서야 돌아섭니다. 끝까지 등을 보이지 않으려던 것은 아닌 듯합니다. 얼굴을 더 보고 싶었던 모양입니다.",
+    "en": "\"...Don't say that. It makes it hard to go.\" Sayra backs away five paces before she turns. You don't think she was afraid to show you her back. It looked more as if she wanted to see your face a little longer."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "sayra_walked_out"
+    },
+    {
+     "type": "leave_party",
+     "who": "sayra"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "last_1",
+   "text": {
+    "ko": "「그때도 네가 뭘 하는지 볼 거야.」 사이라가 한 손을 들어 보입니다. 장갑을 끼지 않은 손입니다. 반원이 보입니다.",
+    "en": "\"Then I'll look at what you're doing.\" Sayra lifts one hand. There's no glove on it. You can see the half-circle."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "sayra_walked_out"
+    },
+    {
+     "type": "leave_party",
+     "who": "sayra"
+    }
+   ],
+   "end": true
+  }
+ ]
+}

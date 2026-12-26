@@ -41,6 +41,7 @@
       },
       "options": [
         {
+          "favor": {"orso": -1},
           "text": {
             "ko": "반지, 네가 챙겨.",
             "en": "The ring. Take it, it's yours."
@@ -48,6 +49,8 @@
           "goto": "ring"
         },
         {
+          "marks": ["mercy"],
+          "favor": {"orso": 3},
           "text": {
             "ko": "노래를 불러 드려.",
             "en": "Sing for her."

@@ -68,6 +68,7 @@
           "goto": "house"
         },
         {
+          "marks": ["order"],
           "text": {
             "ko": "(오렐 수사에게) 원장님 열쇠, 당신이 갖고 있죠. 문을 열어요.",
             "en": "(To Brother Orel) You have the Abbess's key, don't you. Open the door."
@@ -80,6 +81,7 @@
           "goto": "house_heir"
         },
         {
+          "marks": ["cruelty"],
           "text": {
             "ko": "(수사들에게) 이 집이 누구 말을 듣는지 잊었어? 문으로 가.",
             "en": "(To the friars) Forgotten who this House answers to? Get to the gate."
@@ -102,6 +104,7 @@
           "goto": "osrel"
         },
         {
+          "marks": ["freedom"],
           "text": {
             "ko": "어느 쪽 편도 안 들어요. 다들 비켜요.",
             "en": "We're on nobody's side. All of you, move."

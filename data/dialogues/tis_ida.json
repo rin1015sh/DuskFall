@@ -44,6 +44,7 @@
       ],
       "options": [
         {
+          "favor": {"tis": 1},
           "text": {
             "ko": "[티스] (티스의 손이 굳는다)",
             "en": "[Tis] (Tis's hands go stiff)"
@@ -54,6 +55,7 @@
           "goto": "tis"
         },
         {
+          "marks": ["deceit"],
           "text": {
             "ko": "사람을 잘못 보셨어요.",
             "en": "You have the wrong person."
@@ -70,6 +72,8 @@
       },
       "options": [
         {
+          "marks": ["honesty"],
+          "favor": {"tis": 1},
           "text": {
             "ko": "티스, 이분한테는 사실대로 말해.",
             "en": "Tis, tell her the truth. She deserves it."
@@ -87,6 +91,8 @@
           "goto": "knew"
         },
         {
+          "marks": ["deceit"],
+          "favor": {"tis": -1},
           "text": {
             "ko": "티스, 해 드려. 한 번만 더.",
             "en": "Do it for her, Tis. Once more."

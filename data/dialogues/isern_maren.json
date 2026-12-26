@@ -81,6 +81,7 @@
       },
       "options": [
         {
+          "favor": {"isern": 3},
           "text": {
             "ko": "계산을 뒤집어요, 이세른.",
             "en": "Reverse the calculation, Isern."
@@ -91,6 +92,7 @@
           "goto": "reversed"
         },
         {
+          "favor": {"isern": 3},
           "text": {
             "ko": "기억이 없어도 식은 눈앞에 있잖아요. 뒤집어 봐요.",
             "en": "You don't have the memory, but the equation's right there. Try to reverse it."
@@ -107,6 +109,8 @@
           "fail": "fail_calc"
         },
         {
+          "marks": ["cruelty"],
+          "favor": {"isern": -3},
           "text": {
             "ko": "왕의 제안을 받아들여요.",
             "en": "Accept the King's offer."
@@ -114,6 +118,8 @@
           "goto": "heir"
         },
         {
+          "marks": ["cruelty"],
+          "favor": {"isern": -5},
           "text": {
             "ko": "왕과는 얘기가 끝났어요. 당신 자리는 그쪽이에요.",
             "en": "It's settled with the King. Your place is on his side."
@@ -124,6 +130,8 @@
           "goto": "heir"
         },
         {
+          "marks": ["mercy"],
+          "favor": {"isern": 2},
           "text": {
             "ko": "계산은 두고, 마렌을 데리고 가요.",
             "en": "Leave the sums. Take Maren and go."
@@ -140,6 +148,8 @@
       },
       "options": [
         {
+          "marks": ["mercy"],
+          "favor": {"isern": 2},
           "text": {
             "ko": "마렌을 데리고 가요.",
             "en": "Take Maren and go."
@@ -147,6 +157,8 @@
           "goto": "fled"
         },
         {
+          "marks": ["cruelty"],
+          "favor": {"isern": -3},
           "text": {
             "ko": "그럼 왕의 제안을 받아들여요.",
             "en": "Then accept the King's offer."

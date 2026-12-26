@@ -1,0 +1,231 @@
+{
+ "schema": "dialogue_v1",
+ "id": "favor_orso",
+ "note_ko": "오르소의 호감도가 바닥에 닿을 때(−20 · −40 · −50) — scripts/rules/favor.gd가 연다",
+ "speaker": {
+  "ko": "오르소",
+  "en": "Orso"
+ },
+ "attitude": "friendly",
+ "start": "first",
+ "source": "original",
+ "starts": [
+  {
+   "requires": [
+    "favor_orso_3"
+   ],
+   "node": "last"
+  },
+  {
+   "requires": [
+    "favor_orso_2"
+   ],
+   "node": "second"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "first",
+   "text": {
+    "ko": "오르소가 류트를 튕기며 따라옵니다. 「[grin]자, 여러분! 오늘의 공연은 '우리 대장이 요즘 왜 이러나'입니다![/grin]」 한 소절을 치더니 줄을 손바닥으로 덮습니다. 「박수가 없네. …나도 웃자고 한 소린데 웃기질 않더라고. 객석이 자꾸 비어서.」",
+    "en": "Orso follows along behind you, strumming his lute. \"[grin]Ladies and gentlemen! Tonight's performance is 'What's Got Into Our Leader Lately'![/grin]\" He plays one bar and lays his palm across the strings. \"No applause. ...I meant it for a laugh, only it isn't funny. The seats keep emptying.\""
+   },
+   "options": [
+    {
+     "favor": {
+      "orso": 5
+     },
+     "text": {
+      "ko": "그 노래, 끝은 다르게 만들어 볼게.",
+      "en": "Let me see if I can give that song a different ending."
+     },
+     "goto": "first_0"
+    },
+    {
+     "favor": {
+      "orso": 3
+     },
+     "text": {
+      "ko": "누가 나갔는데?",
+      "en": "Who walked out?"
+     },
+     "goto": "first_1"
+    },
+    {
+     "favor": {
+      "orso": -5
+     },
+     "text": {
+      "ko": "웃기지도 않는 노래는 집어치워.",
+      "en": "If it isn't funny, drop it."
+     },
+     "goto": "first_2"
+    }
+   ]
+  },
+  {
+   "id": "first_0",
+   "text": {
+    "ko": "「[smile]오, 후원자가 직접 결말을 고치시겠다?[/smile]」 오르소가 줄을 고릅니다. 셋째 줄은 여전히 반음 낮습니다. 「좋아, 거래 성립. 악보는 비워 둘게.」",
+    "en": "\"[smile]Oh, the patron wants to rewrite the ending personally?[/smile]\" Orso tunes up. The third string is still a half-step flat. \"Fine, we've got a deal. I'll leave the page blank.\""
+   },
+   "end": true
+  },
+  {
+   "id": "first_1",
+   "text": {
+    "ko": "오르소는 손가락을 꼽다가 이름을 셋이나 댑니다. 장난기가 하나도 없습니다. 「…내가 이름을 다 외우고 있더라. 나도 놀랐어.」",
+    "en": "Orso counts on his fingers and gives you three names. There isn't a scrap of play in it. \"...I knew all of them. Surprised me, too.\""
+   },
+   "end": true
+  },
+  {
+   "id": "first_2",
+   "text": {
+    "ko": "「[grin]예, 손님! 환불은 안 됩니다![/grin]」 오르소의 농담이 평소보다 훨씬 빠릅니다. 그날은 류트 소리가 들리지 않습니다.",
+    "en": "\"[grin]Right you are, customer! No refunds![/grin]\" The jokes come much faster than usual. You don't hear the lute again that day."
+   },
+   "end": true
+  },
+  {
+   "id": "second",
+   "text": {
+    "ko": "오르소가 류트를 뒤집어 놓고 그 위에 팔을 괴고 있습니다. 「장사 얘기 하나 할까. 나 열다섯 해 동안 굳은 사람들 주머니를 털었어. 그 손님들은 화를 안 내거든. 그래서 [slow]괜찮은 줄 알았어.[/slow] 근데 넌 화낼 수 있는 사람들한테 그러더라. 난 그거, 밑지는 장사로 보여.」",
+    "en": "Orso has laid his lute face down and is leaning his arms on it. \"Let me talk shop for a minute. Fifteen years I went through the pockets of people who'd stopped. Those customers never get angry. So [slow]I thought it was all right.[/slow] You're doing it to people who can. And that, to me, looks like a losing trade.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "네 말이 맞아. 갚을 건 갚자.",
+      "en": "You're right. What we owe, we pay."
+     },
+     "check": {
+      "ability": "cha",
+      "skill": "persuasion",
+      "dc": 13
+     },
+     "success": "second_0",
+     "fail": "second_0_no"
+    },
+    {
+     "favor": {
+      "orso": 3
+     },
+     "text": {
+      "ko": "너도 힘들었겠네.",
+      "en": "That can't have been easy on you either."
+     },
+     "goto": "second_1"
+    },
+    {
+     "favor": {
+      "orso": -5
+     },
+     "text": {
+      "ko": "도둑이 장사를 가르치네.",
+      "en": "A thief, teaching me trade."
+     },
+     "goto": "second_2"
+    }
+   ]
+  },
+  {
+   "id": "second_0",
+   "text": {
+    "ko": "「[proud]…들었어? 방금 들었지, 셋째 줄?[/proud]」 오르소가 류트를 바로 세웁니다. 「좋아. 외상 장부 하나 만들자. 우리 둘 이름으로.」",
+    "en": "\"[proud]...Did you hear that? You heard that, third string?[/proud]\" Orso turns the lute the right way up. \"All right. Let's open a tab. In both our names.\""
+   },
+   "effects": [
+    {
+     "type": "favor",
+     "who": "orso",
+     "add": 10
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "second_0_no",
+   "text": {
+    "ko": "「대사는 좋은데 박자가 안 맞아.」 오르소가 류트를 메고 일어섭니다.",
+    "en": "\"Good line. Bad timing.\" Orso slings the lute on his back and gets up."
+   },
+   "end": true
+  },
+  {
+   "id": "second_1",
+   "text": {
+    "ko": "「내 얘기로 넘기지 마. …뭐, 조금.」 오르소가 목을 만집니다. 방울이 있던 자리입니다.",
+    "en": "\"Don't turn it round on me. ...Well. A bit.\" Orso touches his throat, where the little bell used to hang."
+   },
+   "end": true
+  },
+  {
+   "id": "second_2",
+   "text": {
+    "ko": "「그럼, 도둑이 제일 잘 알지. 뭘 훔치면 안 되는지.」 오르소는 웃지 않습니다.",
+    "en": "\"Course. Who'd know better what you shouldn't steal?\" Orso isn't laughing."
+   },
+   "end": true
+  },
+  {
+   "id": "last",
+   "text": {
+    "ko": "오르소가 류트를 메고 서 있습니다. 무대에 오르는 얼굴이 아닙니다. 농담도 없습니다. 「나 갈게.」 그러고는 어색한지 뒷머리를 긁습니다. 「[sad]마지막 공연은 멋지게 하려고 했는데, 할 말이 이것밖에 없네.[/sad]」",
+    "en": "Orso is standing there with his lute on his back. It isn't the face he wears on stage. There's no joke, either. \"I'm off.\" He scratches the back of his head, as if that felt strange to say. \"[sad]I meant to go out with a real show, and that's all I've got.[/sad]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "한 곡만 하고 가.",
+      "en": "One song before you go."
+     },
+     "goto": "last_0"
+    },
+    {
+     "text": {
+      "ko": "몫은 챙겨 가.",
+      "en": "Take your share."
+     },
+     "goto": "last_1"
+    }
+   ]
+  },
+  {
+   "id": "last_0",
+   "text": {
+    "ko": "오르소가 한참 줄을 고르다가, 노래 대신 셋째 줄 하나만 튕깁니다. 반음 낮은 소리가 길게 남습니다. 「…이게 오늘 치야.」 그는 그 소리가 다 사라지기 전에 떠납니다.",
+    "en": "Orso tunes for a long time, and then instead of a song he plucks just the third string. The flat note hangs there. \"...That's today's.\" He's gone before it has died away."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "orso_walked_out"
+    },
+    {
+     "type": "leave_party",
+     "who": "orso"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "last_1",
+   "text": {
+    "ko": "「됐어. 네 돈은 좀 무거워.」 오르소가 빈손을 털어 보입니다. 처음으로 값을 부르지 않고 떠나는 오르소입니다.",
+    "en": "\"Keep it. Your money's a bit heavy.\" Orso shows you his empty hands. It's the first time you have seen him leave without naming a price."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "orso_walked_out"
+    },
+    {
+     "type": "leave_party",
+     "who": "orso"
+    }
+   ],
+   "end": true
+  }
+ ]
+}

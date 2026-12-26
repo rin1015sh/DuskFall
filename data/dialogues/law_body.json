@@ -18,6 +18,7 @@
    },
    "options": [
     {
+     "marks": ["deceit"],
      "text": {
       "ko": "저도 방금 보고 달려왔어요. 피가 아직 안 굳었어요. 멀리 못 갔을 거예요.",
       "en": "I just saw it and came running. The blood's still wet. Whoever did it can't be far."
@@ -35,6 +36,7 @@
      }
     },
     {
+     "marks": ["deceit"],
      "text": {
       "ko": "저를 붙잡아 두면 진짜 한 사람은 도망가요. 같이 찾아요.",
       "en": "Hold me here and the one who did it gets away. Let's look together."
@@ -52,6 +54,7 @@
      }
     },
     {
+     "marks": ["cruelty"],
      "text": {
       "ko": "그다음이 당신이어도 괜찮으면 계속 물어봐요.",
       "en": "Keep asking, if you don't mind being next."
@@ -69,6 +72,7 @@
      }
     },
     {
+     "marks": ["honesty"],
      "text": {
       "ko": "(두 손을 내민다) 제가 그랬어요.",
       "en": "(Hold out your hands) It was me."
@@ -76,6 +80,7 @@
      "goto": "jail"
     },
     {
+     "marks": ["freedom"],
      "text": {
       "ko": "(뛴다)",
       "en": "(Run)"
@@ -83,6 +88,7 @@
      "goto": "flee"
     },
     {
+     "marks": ["cruelty"],
      "text": {
       "ko": "(칼을 뽑는다)",
       "en": "(Draw steel)"

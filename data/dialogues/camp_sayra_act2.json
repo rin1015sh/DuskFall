@@ -66,6 +66,7 @@
           "goto": "exiled"
         },
         {
+          "favor": {"sayra": 1},
           "text": {
             "ko": "단장이 받아 줬네.",
             "en": "The Commander took you back."

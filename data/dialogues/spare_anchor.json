@@ -26,6 +26,8 @@
       },
       "options": [
         {
+          "marks": ["cruelty"],
+          "favor": {"iren": -10},
           "text": {
             "ko": "[이렌] 이렌. 저 빛 속에 서 줘요.",
             "en": "[Iren] Iren. Stand in that light for us."
@@ -36,6 +38,8 @@
           "goto": "iren"
         },
         {
+          "marks": ["cruelty"],
+          "favor": {"isern": -10},
           "text": {
             "ko": "[이세른] 이세른. 저 자리를 맡아 줘요.",
             "en": "[Isern] Isern. Take that place for us."
@@ -46,6 +50,7 @@
           "goto": "isern"
         },
         {
+          "marks": ["sacrifice"],
           "text": {
             "ko": "하나도 안 줘. 다들 뛰어!",
             "en": "You're not getting anyone. Everybody, run!"

@@ -35,6 +35,7 @@
      ]
     },
     {
+     "marks": ["cruelty"],
      "text": {
       "ko": "그 장부 내려놔요. 우리가 먼저 필요해요.",
       "en": "Put that ledger down. We need it first."
@@ -65,6 +66,7 @@
      "goto": "self"
     },
     {
+     "marks": ["mercy"],
      "reply": {"ko": "「네. 그러시면 저야 좋죠.」 페넬은 고개도 들지 않고 다음 줄로 손가락을 내립니다. 종이 스치는 소리만 사각사각 이어집니다.", "en": "\"Good. That suits me.\" Fenel doesn't look up, and the finger moves down to the next line. The only sound is skin brushing over paper."}, "text": {
       "ko": "계속해요. 방해 안 할게요.",
       "en": "Carry on. I won't disturb you."
@@ -81,6 +83,7 @@
    },
    "options": [
     {
+     "marks": ["mercy"],
      "text": {
       "ko": "같이 찾아요. 우리가 본 이름을 다 불러 줄게요.",
       "en": "Let's look together. I'll read you every name we've seen."
@@ -88,6 +91,7 @@
      "goto": "share"
     },
     {
+     "marks": ["honesty"],
      "text": {
       "ko": "(어깨 너머로 읽는다) 남는 하나 옆에 글씨가 달라요. 나중에 끼워 넣은 줄이에요.",
       "en": "(Read over their shoulder) The hand's different beside the extra one. Someone added that line later."
@@ -101,6 +105,7 @@
      "fail": "miss"
     },
     {
+     "marks": ["cruelty"],
      "reply": {"ko": "「그렇죠. 제 사정이에요.」 페넬은 화난 기색도 없이 다시 장부로 고개를 숙입니다. 다만 손가락이 방금 읽던 줄을 찾지 못해 처음부터 다시 내려갑니다. 「볼일 보세요.」", "en": "\"Yes. It is my problem.\" Fenel bends over the ledger again without any sign of anger. But the finger can't find the line it was on, and has to start again from the top. \"Go on with what you came for.\""}, "text": {
       "ko": "그건 그쪽 사정이고요.",
       "en": "That's your problem."
@@ -181,6 +186,7 @@
    },
    "options": [
     {
+     "marks": ["cruelty"],
      "text": {
       "ko": "(문을 먼저 막는다)",
       "en": "(Get to the door first)"
@@ -194,6 +200,7 @@
      "fail": "slip"
     },
     {
+     "marks": ["deceit"],
      "fail_reply": {"ko": "「[proud]간수들은 스무 밤째 같은 길로만 걸어요. 이 시각에 이 계단은 비어 있고요. 적어 뒀거든요.[/proud]」 말이 끝났을 때 페넬은 벌써 당신 옆을 지나 문밖에 있습니다. 장부도 함께 사라졌고, 계단에서 목소리만 올라옵니다. 「[grin]거짓 기재는 수고비에서 뺄게요![/grin]」", "en": "\"[proud]The turnkeys have walked the same route for twenty nights. At this hour these stairs are empty. I wrote it down.[/proud]\" By the end of the sentence Fenel is already past you and out of the door. The ledger has gone too, and only a voice comes back up the stairs. \"[grin]I'm taking the false entry off your pay![/grin]\""}, "text": {
       "ko": "간수가 올라와요. 장부를 안고 있으면 볼만하겠네요.",
       "en": "There's a turnkey on the stairs. You'll make a fine sight, hugging that."
@@ -207,6 +214,7 @@
      "fail": "slip"
     },
     {
+     "marks": ["mercy"],
      "reply": {"ko": "「네.」 페넬은 정말로 도로 앉습니다. 안고 있던 장부를 무릎에 펴고 읽던 줄을 금방 찾아냅니다. 그래도 문 쪽으로 난 길은 비워 두고 앉았습니다. 「수고비는 그대로 달아 둘게요.」", "en": "\"All right.\" And Fenel really does sit back down, opens the ledger and finds the line again at once. Still, you notice the way to the door has been left clear. \"Your labour stays on account.\""}, "text": {
       "ko": "됐어요. 앉아요.",
       "en": "Never mind. Sit down."

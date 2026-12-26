@@ -35,7 +35,7 @@
   "priority": 40
  },
  "nodes": [
-  {"id": "greet", "text": {"ko": "오르소가 줄을 퉁기는데 셋째 줄이 오늘따라 더 낮게 울립니다. 오르소: 「어이, 흰 천 손님. 우리 엄마는 열다섯 해째 길 한복판에 서 계셔. 너희 집에선 그걸 '쉰다'고 부르더라? [shake]그럼 두고 온 놈은 뭐라고 불러 주나?[/shake]」 이렌은 바로 대답하지 못하고 숨부터 고릅니다. 이렌: 「[sad]…저희는 떠나는 분만 적었어요. 남은 분을 적는 칸은, 없었어요.[/sad]」", "en": "Orso is plucking at his lute, and the third string sounds even flatter than usual tonight. Orso: \"Hey, you, customer in the white cloth. My mum's been standing in the middle of a street for fifteen years. Your House calls that 'rest,' does it? [shake]So what do you call the bastard who left her there?[/shake]\" Iren can't answer at once. He has to find his breath first. Iren: \"[sad]...We only wrote down the ones who came. For the ones who stayed, there wasn't a column.[/sad]\""}, "options": [{"text": {"ko": "오르소 말이 맞아요. 남은 사람도 사람이에요.", "en": "Orso's right. The ones left behind are people, too."}, "goto": "with_leaver"}, {"text": {"ko": "이렌은 몰랐어요. 이렌도 남겨진 사람이고요.", "en": "Iren didn't know. Iren was left behind as well."}, "goto": "with_other"}, {"fail_reply": {"ko": "이렌이 얼른 종이를 꺼내는데, 오르소가 손바닥으로 그 종이를 덮어 버립니다. 오르소: 「[angry]칸? 우리 엄마를 너희 장부에 올리라고? 됐어, 거기 올라간 사람치고 돌아온 사람이 없더라.[/angry]」 오르소는 류트를 자루에 넣고 요란하게 끈을 묶습니다. 이렌은 숨을 멈춘 채 그 끈만 보고 있습니다.", "en": "Iren is quick to bring out some paper, but Orso puts his palm flat on top of it. Orso: \"[angry]A column? You want my mum in your ledger? No thanks. I've not noticed anyone in there coming back.[/angry]\" He puts the lute in its sack and makes a lot of noise tying the string. Iren watches the knot and doesn't breathe."}, "text": {"ko": "그럼 칸을 만들어요. 남은 사람, 오르소부터.", "en": "Then make a column. The ones left behind, starting with Orso."}, "check": {"ability": "cha", "skill": "persuasion", "dc": 13}, "success": "calmed", "fail": "ignored"}, {"text": {"ko": "(끼어들지 않는다)", "en": "(Stay out of it)"}, "goto": "ignored"}]},
+  {"id": "greet", "text": {"ko": "오르소가 줄을 퉁기는데 셋째 줄이 오늘따라 더 낮게 울립니다. 오르소: 「어이, 흰 천 손님. 우리 엄마는 열다섯 해째 길 한복판에 서 계셔. 너희 집에선 그걸 '쉰다'고 부르더라? [shake]그럼 두고 온 놈은 뭐라고 불러 주나?[/shake]」 이렌은 바로 대답하지 못하고 숨부터 고릅니다. 이렌: 「[sad]…저희는 떠나는 분만 적었어요. 남은 분을 적는 칸은, 없었어요.[/sad]」", "en": "Orso is plucking at his lute, and the third string sounds even flatter than usual tonight. Orso: \"Hey, you, customer in the white cloth. My mum's been standing in the middle of a street for fifteen years. Your House calls that 'rest,' does it? [shake]So what do you call the bastard who left her there?[/shake]\" Iren can't answer at once. He has to find his breath first. Iren: \"[sad]...We only wrote down the ones who came. For the ones who stayed, there wasn't a column.[/sad]\""}, "options": [{"favor": {"orso": 2, "iren": -1}, "text": {"ko": "오르소 말이 맞아요. 남은 사람도 사람이에요.", "en": "Orso's right. The ones left behind are people, too."}, "goto": "with_leaver"}, {"favor": {"iren": 2, "orso": -1}, "text": {"ko": "이렌은 몰랐어요. 이렌도 남겨진 사람이고요.", "en": "Iren didn't know. Iren was left behind as well."}, "goto": "with_other"}, {"favor": {"orso": 1, "iren": 1}, "fail_reply": {"ko": "이렌이 얼른 종이를 꺼내는데, 오르소가 손바닥으로 그 종이를 덮어 버립니다. 오르소: 「[angry]칸? 우리 엄마를 너희 장부에 올리라고? 됐어, 거기 올라간 사람치고 돌아온 사람이 없더라.[/angry]」 오르소는 류트를 자루에 넣고 요란하게 끈을 묶습니다. 이렌은 숨을 멈춘 채 그 끈만 보고 있습니다.", "en": "Iren is quick to bring out some paper, but Orso puts his palm flat on top of it. Orso: \"[angry]A column? You want my mum in your ledger? No thanks. I've not noticed anyone in there coming back.[/angry]\" He puts the lute in its sack and makes a lot of noise tying the string. Iren watches the knot and doesn't breathe."}, "text": {"ko": "그럼 칸을 만들어요. 남은 사람, 오르소부터.", "en": "Then make a column. The ones left behind, starting with Orso."}, "check": {"ability": "cha", "skill": "persuasion", "dc": 13}, "success": "calmed", "fail": "ignored"}, {"text": {"ko": "(끼어들지 않는다)", "en": "(Stay out of it)"}, "goto": "ignored"}]},
   {
    "id": "with_leaver",
    "text": {
@@ -112,6 +112,7 @@
    },
    "options": [
     {
+     "favor": {"orso": 3},
      "text": {
       "ko": "너희 엄마 얘기, 내가 들을게. 끝까지.",
       "en": "Tell me about your mum. I'll listen. All of it."
@@ -119,6 +120,7 @@
      "goto": "calmed2"
     },
     {
+     "favor": {"orso": -2},
      "text": {
       "ko": "그건 둘이 풀어.",
       "en": "Sort it out between the two of you."
@@ -126,6 +128,7 @@
      "goto": "warned"
     },
     {
+     "favor": {"orso": -1},
      "text": {
       "ko": "(불만 뒤적인다)",
       "en": "(Poke the fire)"
@@ -178,6 +181,7 @@
    },
    "options": [
     {
+     "favor": {"orso": 2},
      "fail_reply": {"ko": "덤불에서 손 하나가 나와 류트 자루를 끌고 들어갑니다. 줄은 울리지 않습니다. 오르소: 「[angry]화난 거 알면, 그날 알았어야지. 줄 하나 고쳤다고 퉁치는 거래는 안 해. 진짜로 간다고 했잖아.[/angry]」 노래가 어둠 속으로 멀어집니다. 끝까지 반음이 낮습니다.", "en": "A hand comes out of the bush and drags the lute sack in after it. No string sounds. Orso: \"[angry]If you know I'm angry, you should've known it that night. One mended string doesn't settle the bill. I said I meant it.[/angry]\" A song moves off into the dark, half a tone flat to the end."}, "text": {
       "ko": "화난 거 알아. 셋째 줄 한 번만 쳐 보고 가. 이렌이 고쳐 놨어.",
       "en": "I know you're angry. Play the third string once before you go. Iren fixed it."
@@ -194,6 +198,7 @@
      "fail": "goes"
     },
     {
+     "favor": {"orso": 2},
      "fail_reply": {"ko": "덤불에서 손 하나가 나와 류트 자루를 끌고 들어갑니다. 한동안 기다려 봐도 줄은 울리지 않습니다. 오르소: 「[sad]…안 쳐. 쳤다가 맞으면 못 가잖아. 진짜로 간다고 했지, 나.[/sad]」 노래가 어둠 속으로 멀어집니다. [fade]끝까지 반음이 낮습니다.[/fade]", "en": "A hand comes out of the bush and drags the lute sack in after it. You wait a while, but no string sounds. Orso: \"[sad]...I'm not playing it. If it's in tune, I can't go, can I? I said I meant it.[/sad]\" A song moves off into the dark, [fade]half a tone flat to the end.[/fade]"}, "text": {
       "ko": "셋째 줄, 이렌이 고쳐 놨어. 한 번만 쳐 봐.",
       "en": "Iren fixed the third string. Play it, just once."
@@ -210,6 +215,7 @@
      "fail": "goes"
     },
     {
+     "favor": {"orso": -1},
      "text": {
       "ko": "(류트를 던져 준다) 가.",
       "en": "(Toss him the lute) Go on, then."

@@ -1,0 +1,231 @@
+{
+ "schema": "dialogue_v1",
+ "id": "favor_iren",
+ "note_ko": "이렌의 호감도가 바닥에 닿을 때(−20 · −40 · −50) — scripts/rules/favor.gd가 연다",
+ "speaker": {
+  "ko": "이렌",
+  "en": "Iren"
+ },
+ "attitude": "friendly",
+ "start": "first",
+ "source": "original",
+ "starts": [
+  {
+   "requires": [
+    "favor_iren_3"
+   ],
+   "node": "last"
+  },
+  {
+   "requires": [
+    "favor_iren_2"
+   ],
+   "node": "second"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "first",
+   "text": {
+    "ko": "이렌이 조용히 다가와 당신의 짐 한쪽을 나눠 듭니다. 「힘드시죠. 요즘, 손이 많이 바쁘셨으니까.」 한동안 말이 없습니다. 「[sad]미안해요, 이런 말. 그런데 그 손이 지나간 자리에, 아파하는 분들이 계셨어요.[/sad] 저는 그런 걸 못 본 척하는 데 오래 있었거든요. 그래서 알아요.」",
+    "en": "Iren comes up quietly and takes one side of your load. \"You must be tired. Your hands have been so busy lately.\" He's silent for a time. \"[sad]I'm sorry to say this. But where those hands have been, there were people left hurting.[/sad] I spent a long time in a place where we pretended not to see that. So I know what it looks like.\""
+   },
+   "options": [
+    {
+     "favor": {
+      "iren": 5
+     },
+     "text": {
+      "ko": "못 본 척했어요. 맞아요.",
+      "en": "I pretended not to see. You're right."
+     },
+     "goto": "first_0"
+    },
+    {
+     "favor": {
+      "iren": 3
+     },
+     "text": {
+      "ko": "돌아가서 살펴볼게요.",
+      "en": "I'll go back and look in on them."
+     },
+     "goto": "first_1"
+    },
+    {
+     "favor": {
+      "iren": -5
+     },
+     "text": {
+      "ko": "당신이 할 말은 아니죠.",
+      "en": "You're hardly the one to say it."
+     },
+     "goto": "first_2"
+    }
+   ]
+  },
+  {
+   "id": "first_0",
+   "text": {
+    "ko": "「보셨으면, 됐어요. 거기서부터예요.」 이렌이 웃으며 짐을 조금 더 자기 쪽으로 옮깁니다.",
+    "en": "\"If you've seen it now, that's all right. It starts from there.\" Iren smiles and shifts a little more of the load to his side."
+   },
+   "end": true
+  },
+  {
+   "id": "first_1",
+   "text": {
+    "ko": "「같이 가요. 물은 제가 데울게요.」 이렌의 숨이 고르게 이어집니다.",
+    "en": "\"I'll come with you. I can heat the water.\" Iren's breath goes on, slow and even."
+   },
+   "end": true
+  },
+  {
+   "id": "first_2",
+   "text": {
+    "ko": "「…네. 그렇네요. 미안해요.」 이렌이 짐을 돌려주고 물러납니다. 끝까지 부드러운 목소리였습니다.",
+    "en": "\"...No. I'm not. I'm sorry.\" Iren gives you back the load and steps away. His voice stayed gentle to the end."
+   },
+   "end": true
+  },
+  {
+   "id": "second",
+   "text": {
+    "ko": "이렌이 당신 앞에 앉아 두 손을 폅니다. 「여기, 이 손으로 일흔 분을 묶었어요. 저는 그때, 친절했어요. [slow]끝까지 친절했어요.[/slow]」 숨이 한 번 멎었다가 돌아옵니다. 「당신도 요즘 그래요. 하는 일은 무거운데, 얼굴이 가벼워요. 저는 그게 무서워요.」",
+    "en": "Iren sits down in front of you and opens both hands. \"These hands tied up seventy people. I was kind to them while I did it. [slow]I was kind right to the end.[/slow]\" His breath stops once, and comes back. \"You've been like that lately. The things you do are heavy, and your face is light. It frightens me.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(그 손을 잡는다) 무거워할게요.",
+      "en": "(Take his hands) I'll let it be heavy."
+     },
+     "check": {
+      "ability": "wis",
+      "skill": "insight",
+      "dc": 13
+     },
+     "success": "second_0",
+     "fail": "second_0_no"
+    },
+    {
+     "favor": {
+      "iren": 3
+     },
+     "text": {
+      "ko": "그렇게 보였군요. 미안해요.",
+      "en": "So that's how I looked. I'm sorry."
+     },
+     "goto": "second_1"
+    },
+    {
+     "favor": {
+      "iren": -5
+     },
+     "text": {
+      "ko": "무거워한다고 달라질 건 없어요.",
+      "en": "Feeling it doesn't change anything."
+     },
+     "goto": "second_2"
+    }
+   ]
+  },
+  {
+   "id": "second_0",
+   "text": {
+    "ko": "이렌의 손은 차갑고, 끝이 조금 비칩니다. 그가 마주 쥡니다. 「네. 무거워야, 멈출 수 있어요.」",
+    "en": "Iren's hands are cold, and you can see a little way through the fingertips. He holds on in return. \"Yes. It has to be heavy, or you can't stop.\""
+   },
+   "effects": [
+    {
+     "type": "favor",
+     "who": "iren",
+     "add": 10
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "second_0_no",
+   "text": {
+    "ko": "이렌이 당신 얼굴을 살피다가 가만히 손을 뺍니다. 「[whisper]…아직 가벼워요.[/whisper]」",
+    "en": "Iren searches your face, then gently draws his hands away. \"[whisper]...It's still light.[/whisper]\""
+   },
+   "end": true
+  },
+  {
+   "id": "second_1",
+   "text": {
+    "ko": "「저한테 하실 말은 아니에요. 그래도, 들었어요.」 이렌이 담요를 당신 쪽으로 밀어 줍니다.",
+    "en": "\"It isn't me you should be telling. But I heard it.\" Iren pushes the blanket over to you."
+   },
+   "end": true
+  },
+  {
+   "id": "second_2",
+   "text": {
+    "ko": "「제 원장님도 그러셨어요.」 이렌이 미안하다는 듯 웃습니다. 그 웃음이 더 멀게 느껴집니다.",
+    "en": "\"The abbess used to say that.\" Iren smiles as though to apologize. It makes him seem further away."
+   },
+   "end": true
+  },
+  {
+   "id": "last",
+   "text": {
+    "ko": "이렌이 흰 천을 개어 당신 앞에 내려놓습니다. 저녁의 집을 나올 때 벗은 천입니다. 「이걸 벗을 때, 다시는 그런 줄 옆에 서지 않겠다고 했어요. [sad]그런데 어느새, 또 서 있네요.[/sad] 미안해요. 저, 숨이 붙어 있는 동안은 다른 데 서 있을게요.」",
+    "en": "Iren folds a white cloth and sets it down in front of you. It's the one he took off when he left the House of Evening. \"When I took this off, I said I'd never stand beside a line like that again. [sad]And here I am, standing beside one.[/sad] I'm sorry. For as long as I have breath, I'd like to stand somewhere else.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "밤이 오면, 별을 봐요.",
+      "en": "When night comes, look at the stars."
+     },
+     "goto": "last_0"
+    },
+    {
+     "text": {
+      "ko": "(천을 돌려준다)",
+      "en": "(Give the cloth back)"
+     },
+     "goto": "last_1"
+    }
+   ]
+  },
+  {
+   "id": "last_0",
+   "text": {
+    "ko": "「네. 당신 몫까지 볼게요.」 이렌이 천천히 멀어집니다. 걸음마다 숨을 한 번씩, 일부러 쉬고 있습니다.",
+    "en": "\"Yes. I'll look for you as well.\" Iren goes away slowly. With each step he takes one breath, on purpose."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "iren_walked_out"
+    },
+    {
+     "type": "leave_party",
+     "who": "iren"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "last_1",
+   "text": {
+    "ko": "「…고마워요. 추운 분이 계시면, 덮어 드릴게요.」 이렌이 천을 받아 들고 고개를 숙입니다. 끝까지 원망하는 말은 하지 않습니다.",
+    "en": "\"...Thank you. If I find someone who's cold, I'll put it round them.\" Iren takes the cloth and bows his head. To the last he doesn't say one word of blame."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "iren_walked_out"
+    },
+    {
+     "type": "leave_party",
+     "who": "iren"
+    }
+   ],
+   "end": true
+  }
+ ]
+}

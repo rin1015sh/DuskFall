@@ -34,6 +34,7 @@
           "goto": "lamps"
         },
         {
+          "favor": {"torvan": -1},
           "text": {
             "ko": "아는 얼굴이라도, 덤비면 어쩔 수 없어요.",
             "en": "Faces you know or not, if they come at us there's no choice."

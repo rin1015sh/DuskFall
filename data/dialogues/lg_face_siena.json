@@ -6,7 +6,7 @@
  "attitude": "friendly",
  "start": "greet",
  "nodes": [
-  {"id": "greet", "text": {"ko": "시에나가 분수 가에 앉아 노래하고 있습니다. 노랫소리가 굳은 사람들 사이를 지나 광장 끝까지 퍼집니다. 이윽고 금지됐던 끝 소절, '[wave]아침에 보자[/wave]'까지 다 부릅니다. 「[smile]다 불렀어요. 그런데 아무도 안 잡아가네요.[/smile]」", "en": "Siena is sitting at the edge of the fountain, singing. The song drifts between the stopped people, all the way across the square. At last she reaches the line that was forbidden, '[wave]see you in the morning[/wave]', and sings that too. \"[smile]I sang all of it. And nobody came to take me.[/smile]\""}, "options": [{"text": {"ko": "한 번 더 불러 줘요. 이번엔 저도 따라 부르게.", "en": "Sing it again. I'll join in this time."}, "effects": [{"type": "end"}]}]}
+  {"id": "greet", "text": {"ko": "시에나가 분수 가에 앉아 노래하고 있습니다. 노랫소리가 굳은 사람들 사이를 지나 광장 끝까지 퍼집니다. 이윽고 금지됐던 끝 소절, '[wave]아침에 보자[/wave]'까지 다 부릅니다. 「[smile]다 불렀어요. 그런데 아무도 안 잡아가네요.[/smile]」", "en": "Siena is sitting at the edge of the fountain, singing. The song drifts between the stopped people, all the way across the square. At last she reaches the line that was forbidden, '[wave]see you in the morning[/wave]', and sings that too. \"[smile]I sang all of it. And nobody came to take me.[/smile]\""}, "options": [{"marks": ["mercy"], "text": {"ko": "한 번 더 불러 줘요. 이번엔 저도 따라 부르게.", "en": "Sing it again. I'll join in this time."}, "effects": [{"type": "end"}]}]}
  ],
  "source": "original"
 }

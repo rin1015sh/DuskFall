@@ -31,6 +31,7 @@
      ]
     },
     {
+     "marks": ["cruelty"],
      "fail_reply": {"ko": "손목을 쥔 손에 도리어 힘이 들어갑니다. 「다섯 개요? 지금 잡힌 쪽이 누군데요. 그 값은 못 깎아 드려요. [shout]도둑이야![/shout]」 사방에서 고개가 돌아옵니다. 소리가 어찌나 큰지, 지른 사람도 놀란 얼굴입니다.", "en": "The grip on your wrist only gets tighter. \"Five fingers? Which of us has been caught here? No discount for that. [shout]Thief![/shout]\" Heads turn on every side. It was so loud that even the one who shouted looks startled."}, "text": {
       "ko": "그 손목, 놔. 손가락 다섯 개 다 쓰고 싶으면.",
       "en": "Let go of the wrist. If you want to keep using all five fingers."
@@ -44,6 +45,7 @@
      "fail": "shout"
     },
     {
+     "marks": ["freedom"],
      "text": {
       "ko": "질러 봐요. 당신도 귀찮아진다면서요.",
       "en": "Go on, shout. You said it'd be a bother for you too."

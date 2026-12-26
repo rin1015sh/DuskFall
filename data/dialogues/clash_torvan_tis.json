@@ -43,6 +43,7 @@
    },
    "options": [
     {
+     "favor": {"torvan": 2, "tis": -1},
      "text": {
       "ko": "토르방이 맞아요. 다음엔 그냥 말할게요.",
       "en": "Torvan's right. Next time I'll just say it."
@@ -50,6 +51,7 @@
      "goto": "with_leaver"
     },
     {
+     "favor": {"tis": 2, "torvan": -1},
      "text": {
       "ko": "티스가 맞아요. 거짓말이 칼보다 싸요.",
       "en": "Tis is right. A lie comes cheaper than a sword."
@@ -57,6 +59,7 @@
      "goto": "with_other"
     },
     {
+     "favor": {"torvan": 1, "tis": 1},
      "text": {
       "ko": "둘이 같은 걱정을 하면서 왜 싸워요. 사람 다칠까 봐 그러는 거잖아요.",
       "en": "Why fight when you're worried about the same thing? You don't want anyone hurt."
@@ -154,6 +157,8 @@
    },
    "options": [
     {
+     "marks": ["honesty"],
+     "favor": {"torvan": 2},
      "text": {
       "ko": "…미안해요. 편해서 그랬어요.",
       "en": "...I'm sorry. It was easier, that's all."
@@ -161,6 +166,7 @@
      "goto": "calmed2"
     },
     {
+     "favor": {"torvan": -2, "tis": 1},
      "text": {
       "ko": "필요하면 또 할 거예요. 미안하지만.",
       "en": "I'll do it again if I have to. Sorry."
@@ -168,6 +174,7 @@
      "goto": "warned"
     },
     {
+     "favor": {"torvan": -1},
      "text": {
       "ko": "(대답하지 않는다)",
       "en": "(Don't answer)"
@@ -220,6 +227,7 @@
    },
    "options": [
     {
+     "favor": {"torvan": 2},
      "fail_reply": {"ko": "토르방: 「[tired]불렀다. [b]두 번.[/b] 너희는 안 멈췄고. 세 번 부른다고 멈추겠나.[/tired]」 토르방이 짐을 지고 걸음을 옮깁니다. 토르방: 「[sad]스튜는 소금 반만 넣어라.[/sad]」 여기에는 문이 없습니다. 그런데도 토르방은 나가면서 뒤로 손을 뻗어 문을 닫는 시늉을 합니다.", "en": "Torvan: \"[tired]I called. [b]Twice.[/b] You didn't stop. You think a third would do it?[/tired]\" Torvan shoulders his pack and starts walking. Torvan: \"[sad]Half the salt, in the stew.[/sad]\" There's no door here. Even so, on his way out he reaches behind him as if to close one."}, "text": {
       "ko": "가지 말아요. 당신이 부르는 소리가 있어야 우리가 멈춰요.",
       "en": "Don't go. We need someone who calls out. It's how we know to stop."
@@ -236,6 +244,7 @@
      "fail": "goes"
     },
     {
+     "favor": {"torvan": 2},
      "fail_reply": {"ko": "토르방: 「[tired]이제 너희끼리 불러라. 할 줄 알잖나. …난 더 부를 목이 없다.[/tired]」 토르방이 짐을 지고 걸음을 옮깁니다. 토르방: 「[sad]스튜는 소금 반만 넣어라.[/sad]」 여기에는 문이 없습니다. 그런데도 토르방은 나가면서 뒤로 손을 뻗어 문을 닫는 시늉을 합니다.", "en": "Torvan: \"[tired]Call out for each other, then. You know how. ...I've no voice left for it.[/tired]\" Torvan shoulders his pack and starts walking. Torvan: \"[sad]Half the salt, in the stew.[/sad]\" There's no door here. Even so, on his way out he reaches behind him as if to close one."}, "text": {
       "ko": "가지 말아요. 당신이 부르는 소리가 있어야 우리가 멈춰요.",
       "en": "Don't go. We need someone who calls out. It's how we know to stop."
@@ -252,6 +261,7 @@
      "fail": "goes"
     },
     {
+     "favor": {"torvan": 1},
      "text": {
       "ko": "…못 잡겠네요. 조심히 가요.",
       "en": "...I can't make you stay. Travel safe."

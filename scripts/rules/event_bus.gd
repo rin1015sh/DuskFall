@@ -48,7 +48,7 @@ signal on_chore(ctx: Dictionary)
 ## 마을 사람들이 말을 주고받는다: cast = 생물들, lines = [{"by", "text"}]
 signal on_gossip(cast: Array, lines: Array)
 ## 동료가 플레이어의 일을 마음에 둔다(deeds.gd — sign 1 좋게, −1 언짢게)
-signal on_regard(creature: Object, sign: int)
+signal on_regard(creature: Object, change: int)
 ## 회복될 때
 signal on_heal(ctx: Dictionary)
 ## 내성 굴림 전후

@@ -18,6 +18,7 @@
       },
       "options": [
         {
+          "marks": ["honesty"],
           "text": {
             "ko": "비슷해요. 당신을 끊으러 왔어요.",
             "en": "Close enough. We've come to cut you free."

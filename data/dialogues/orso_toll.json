@@ -44,6 +44,7 @@
           "goto": "orso"
         },
         {
+          "marks": ["deceit"],
           "text": {
             "ko": "아내분 일은 유감이에요.",
             "en": "I'm sorry about your wife."
@@ -60,6 +61,8 @@
       },
       "options": [
         {
+          "marks": ["honesty"],
+          "favor": {"orso": 1},
           "text": {
             "ko": "사실대로 말해, 오르소.",
             "en": "Tell him the truth, Orso."
@@ -67,6 +70,8 @@
           "goto": "confessed"
         },
         {
+          "marks": ["deceit"],
+          "favor": {"orso": -1},
           "text": {
             "ko": "세상에 가수가 한둘이에요? 다른 사람이었겠죠.",
             "en": "There's more than one singer in the world. It must have been someone else."
@@ -80,6 +85,7 @@
           "fail": "caught"
         },
         {
+          "marks": ["mercy"],
           "text": {
             "ko": "보상할게요. 금화 100닢이에요.",
             "en": "We'll pay you back. Here's 100 gold."
@@ -107,7 +113,7 @@
       ],
       "end": true
     },
-    {"id": "caught", "text": {"ko": "남자가 고개를 젓습니다. 「[calm]반음 낮은 줄까지, 아이가 흉내 낸 그대로요. 당신 어머니는 아시오? [shake]아들이 산 사람 손에서 반지를 빼 먹고사는 걸.[/shake][/calm]」 어머니 이야기가 나오자 오르소의 얼굴에서 웃음이 사라집니다. 무슨 말이든 농담으로 받던 사람이 이번에는 대꾸를 못 합니다.", "en": "The man shakes his head. \"[calm]It's just as the child hummed it to me, down to the flat string. Does your mother know? [shake]That her son lives off rings pulled from the hands of living people?[/shake][/calm]\" At the mention of his mother, the smile goes from Orso's face. He has a joke for everything, but he has no answer for this."}, "options": [{"text": {"ko": "사실대로 말해, 오르소.", "en": "Tell him the truth, Orso."}, "goto": "confessed"}], "pose": "shake"},
+    {"id": "caught", "text": {"ko": "남자가 고개를 젓습니다. 「[calm]반음 낮은 줄까지, 아이가 흉내 낸 그대로요. 당신 어머니는 아시오? [shake]아들이 산 사람 손에서 반지를 빼 먹고사는 걸.[/shake][/calm]」 어머니 이야기가 나오자 오르소의 얼굴에서 웃음이 사라집니다. 무슨 말이든 농담으로 받던 사람이 이번에는 대꾸를 못 합니다.", "en": "The man shakes his head. \"[calm]It's just as the child hummed it to me, down to the flat string. Does your mother know? [shake]That her son lives off rings pulled from the hands of living people?[/shake][/calm]\" At the mention of his mother, the smile goes from Orso's face. He has a joke for everything, but he has no answer for this."}, "options": [{"marks": ["honesty"], "text": {"ko": "사실대로 말해, 오르소.", "en": "Tell him the truth, Orso."}, "goto": "confessed"}], "pose": "shake"},
     {
       "id": "lied",
       "text": {

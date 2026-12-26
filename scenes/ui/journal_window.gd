@@ -2,6 +2,7 @@ extends Control
 ## 일지 창(J 키·왼쪽 위 버튼). 왼쪽 = 묶음(본편·동료·고장·끝난 일)과 들려온 것(소식·이름의 책·사람들), 오른쪽 = 고른 것.
 ## 내용은 규칙 쪽이 세계 상태에서 만든다(Quests.journal · quest_track.gd · bells.gd · names_book.gd · deeds.gd). 2026-12-25 두 단으로(C14).
 
+const FavorFeed := preload("res://scenes/ui/favor_feed.gd")
 const S := preload("res://scenes/ui/ui_style.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const Quests := preload("res://scripts/rules/quests.gd")
@@ -251,7 +252,9 @@ func _people(world: Dictionary) -> void:
 		if is_instance_valid(c) and RulesDB.has_entry("regard", str(c.name)):
 			any = true
 			_line(c.label(), S.GOLD_SOFT, 16)
-			_line(UiText.name_of(Deeds.regard_line(world, str(c.name))), S.TEXT)
+			body.add_child(FavorFeed.bar(FavorFeed.Favor.value(world, str(c.name)), 220.0))
+			if Deeds.strongest(world, str(c.name)) != "":
+				_line(UiText.name_of(Deeds.regard_line(world, str(c.name))), S.TEXT)
 	if not any:
 		_line(UiText.t("journal_alone"), S.TEXT_DIM)
 	var known: Array = RulesDB.entries_ro("community").filter(func(k: Dictionary) -> bool: return world.get("standing", {}).has(k["id"]))

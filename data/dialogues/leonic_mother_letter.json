@@ -26,6 +26,7 @@
    },
    "options": [
     {
+     "favor": {"leonic": 1},
      "text": {
       "ko": "첫 줄에 자기 이름을 적으셨네요.",
       "en": "She put her own name on the first line."
@@ -40,6 +41,7 @@
      "goto": "hat"
     },
     {
+     "favor": {"leonic": 2},
      "text": {
       "ko": "(말없이 옆에 앉는다)",
       "en": "(Sit down beside Leonic, saying nothing)"

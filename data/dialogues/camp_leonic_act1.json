@@ -35,6 +35,7 @@
           "goto": "defied"
         },
         {
+          "favor": {"leonic": -1},
           "text": {
             "ko": "끝까지 아버지 편에 섰네요.",
             "en": "You stood by your father to the end."
@@ -45,6 +46,7 @@
           "goto": "stood"
         },
         {
+          "marks": ["honesty"],
           "text": {
             "ko": "장부에 이런 줄이 있었어요. '레오닉에게는 말하지 말 것.'",
             "en": "There was a line in the ledger. 'Do not tell Leonic.'"
@@ -100,6 +102,7 @@
       },
       "options": [
         {
+          "favor": {"leonic": 2},
           "text": {
             "ko": "도리 말고요. 당신은 뭘 원했어요?",
             "en": "Never mind what's right and proper. What did you want?"
@@ -113,6 +116,7 @@
           "fail": "hardens"
         },
         {
+          "favor": {"leonic": 1},
           "text": {
             "ko": "잘한 거예요. 셈할 줄 아는 게 죄는 아니에요.",
             "en": "You did right. Knowing how to count isn't a crime."

@@ -26,6 +26,7 @@
       },
       "options": [
         {
+          "favor": {"torvan": 1},
           "text": {
             "ko": "[토르방] (토르방이 앞으로 나선다)",
             "en": "[Torvan] (Torvan steps forward)"
@@ -66,6 +67,7 @@
           "goto": "house"
         },
         {
+          "favor": {"torvan": 1},
           "text": {
             "ko": "토르방, 할 말 있으면 지금 해요.",
             "en": "Torvan, if you've got something to say, say it now."
@@ -88,6 +90,7 @@
       ],
       "options": [
         {
+          "marks": ["honesty"],
           "text": {
             "ko": "[토르방] 재망토라면 우리도 만났어요. 언덕길에서.",
             "en": "[Torvan] We've met the Ashcloaks too. On the hill road."
@@ -98,6 +101,7 @@
           "goto": "ashcloak"
         },
         {
+          "favor": {"torvan": 1},
           "text": {
             "ko": "들었죠, 토르방. 이제 당신 차례예요.",
             "en": "You heard him, Torvan. Your turn."
@@ -146,6 +150,7 @@
       },
       "options": [
         {
+          "marks": ["cruelty"],
           "text": {
             "ko": "저 입으로 문을 닫으라고 했어요. 갚아 줘요, 토르방.",
             "en": "That's the mouth that said shut the gate. Pay him back, Torvan."
@@ -153,6 +158,8 @@
           "goto": "killed"
         },
         {
+          "marks": ["mercy"],
+          "favor": {"torvan": 1},
           "text": {
             "ko": "명령은 위에서 왔어요. 이 사람도 도구였을 뿐이에요.",
             "en": "The order came from above. He was only a tool."
@@ -166,6 +173,8 @@
           "fail": "spared_cold"
         },
         {
+          "marks": ["mercy"],
+          "favor": {"torvan": 1},
           "text": {
             "ko": "저녁의 집에 가겠다는 사람이에요. 그냥 보내 줘요.",
             "en": "He wants to go to the House of Evening. Let him go."

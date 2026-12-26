@@ -2,7 +2,7 @@ extends RefCounted
 ## 사건 장부와 관계(룰북 5단계, 2026-12-25 — 기획서 6-1). 한 일은 한 곳에 적고, 관계마다 다르게 읽는다.
 ##   world["deeds"]    [{id, kind, who, as, victim, community, map, worth, settled}] 저지른 일(law.gd·pickpocket.gd가 적는다)
 ##   world["deeds_seen"] {deed id: true} 이야기 깃발로 정해지는 일(data/content/deeds.json) 중 이미 헤아린 것
-##   world["regard"]   {동료: {표식: 횟수}} 동료가 곁에서 본 일. 점수로 합치지 않는다. 표식 여덟: MARKS
+##   world["regard"]   {동료: {표식: 횟수}} 동료가 곁에서 본 일. 표식 여덟: MARKS. 점수(호감도)는 favor.gd — 같은 일이 둘 다 바꾼다
 ##   world["standing"] {공동체: {"value": −3~3, "why": [까닭 셋까지 {ko, en}]}}
 ##   world["memory"]   {인물: [일 최대 넷]} 그 사람이 기억하는 일(대화 조건 knows:)
 ## 동료마다 어떤 표식을 좋게·언짢게 보는지는 data/rules/regard.json. 코드에는 이름을 적지 않는다.
@@ -24,19 +24,21 @@ static func sync(world: Dictionary) -> void:
 	var fresh: Array = RulesDB.entries_ro("deed").filter(func(d: Dictionary) -> bool: return flags.has(str(d["flag"])) and not seen.has(d["id"]))
 	for d: Dictionary in fresh:
 		seen[d["id"]] = true
-		mark(world, d.get("marks", []), fresh.size() > 3, not d.get("standing", {}).is_empty())
+		mark(world, d.get("marks", []), fresh.size() > 3, not d.get("standing", {}).is_empty(), "", int(d.get("size", 5)))
+		for who: String in d.get("favor", {}):  # 그 사람 제 일(캠프에서 쉬고 있어도 안다)
+			var c: Node = load("res://scripts/rules/party_leave.gd").find(world, who)
+			if c != null:
+				load("res://scripts/rules/favor.gd").add(world, who, int(d["favor"][who]), c, fresh.size() > 3)
 		for com: String in d.get("standing", {}):
 			shift(world, com, int(d["standing"][com]), d.get("text", {}))
 
 
-## 곁에 있는 동료가 이 표식을 본다. 파티, 그리고 아직 합류하지 않았지만 만난 사람(regard.json met — 2026-12-26):
-## 그 자리에서 가까이 보았거나(NEAR), 소문난 일(heard — 공동체의 마음이 바뀐 일)이면 헤아린다.
-## who가 있으면 그 사람만(대화에서 직접 말해 준 일).
-static func mark(world: Dictionary, marks: Array, quiet: bool = false, heard: bool = false, who: String = "") -> void:
-	var all: Dictionary = world.get_or_add("regard", {})
+## 지금 당신을 보고 있는 동료 {id: 생물}: 파티, 그리고 아직 합류하지 않았지만 만난 사람(regard.json met — 2026-12-26)이 가까이 있을 때(NEAR).
+## heard = 소문난 일(공동체의 마음이 바뀐 일)이면 만난 사람 모두, who = 그 사람만(대화에서 직접 말해 준 일). 눈앞에 없으면 값이 null.
+static func watchers(world: Dictionary, heard: bool = false, who: String = "") -> Dictionary:
 	var names := {}
 	for c: Variant in world.get("party", []):
-		if is_instance_valid(c) and not c.dead:
+		if is_instance_valid(c) and not c.dead and RulesDB.has_entry("regard", str(c.name)):
 			names[str(c.name)] = c
 	for r: Dictionary in RulesDB.entries_ro("regard"):
 		var id := str(r["id"])
@@ -44,18 +46,21 @@ static func mark(world: Dictionary, marks: Array, quiet: bool = false, heard: bo
 			var c: Node = _near(world, id)
 			if c != null or heard or who == id:
 				names[id] = c
-	for n: String in names if who == "" else [who]:
-		var c: Variant = names.get(n)
-		var likes: Dictionary = RulesDB.get_entry("regard", n).get("likes", {})
-		if likes.is_empty():
+	return names if who == "" else {who: names.get(who)}
+
+
+## 곁에 있는 동료가 이 표식을 본다. size = 호감도가 바뀌는 크기(favor.gd: 말 1 · 일 5 · 큰일 10)
+static func mark(world: Dictionary, marks: Array, quiet: bool = false, heard: bool = false, who: String = "", size: int = 5) -> void:
+	var all: Dictionary = world.get_or_add("regard", {})
+	var names := watchers(world, heard, who)
+	for n: String in names:
+		if RulesDB.get_entry("regard", n).get("likes", {}).is_empty():
 			continue
 		var mine: Dictionary = all.get_or_add(n, {})
-		var sum := 0
 		for m: String in marks:
 			mine[m] = int(mine.get(m, 0)) + 1
-			sum += int(likes.get(m, 0))
-		if sum != 0 and not quiet and c != null:
-			EventBus.on_regard.emit(c, signi(sum))
+		var Favor: Variant = load("res://scripts/rules/favor.gd")
+		Favor.add(world, n, Favor.taste(n, marks) * size, names[n], quiet)
 
 
 ## 만났고 아직 어디에도 들지 않은 사람인가(캠프에서 쉬는 동료는 보지 못한 일)

@@ -35,6 +35,7 @@
      ]
     },
     {
+     "marks": ["greed"],
      "text": {
       "ko": "어디서 났는지 안 물어봐 줬으면 하는 물건이 있는데요.",
       "en": "I've something I'd rather you didn't ask about."
@@ -49,6 +50,7 @@
      "goto": "long"
     },
     {
+     "marks": ["deceit"],
      "text": {
       "ko": "나도 당신 못 봤어요. 갈게요.",
       "en": "Then I never saw you either. I'm off."

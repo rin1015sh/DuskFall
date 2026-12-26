@@ -49,6 +49,7 @@
       },
       "options": [
         {
+          "marks": ["honesty"],
           "text": {
             "ko": "우리가 닻을 끊었어요. 그래서 해가 내려갔고요.",
             "en": "We cut the anchor. That's why the sun sank."
@@ -56,6 +57,7 @@
           "goto": "truth"
         },
         {
+          "marks": ["deceit"],
           "text": {
             "ko": "(말하지 못하고 누운 사람들을 본다)",
             "en": "(Look at the sleepers, and can't say it)"

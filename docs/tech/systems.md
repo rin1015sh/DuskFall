@@ -206,6 +206,9 @@
 
 ## 살아 있는 세계 (2026-12-25 — 결정 rules/changes/2·3·5)
 - **대화 조건** `talk_tokens.gd`: `class: species: item: regard: fond: kin: wanted:` 같은 말머리. 자리에 붙은 말(시체·짐승)은 `talk_spots.gd` — 대화 데이터 `on_spot`.
+- **호감도** `favor.gd`: `world["favor"]`(−100~100). 들어오는 길 셋 — 대화 선택지 `marks`·`favor`(Favor.hear, 같은 말은 `favor_said`로 한 번), 사건(Deeds.mark → deeds.json `size`·`favor`), 대화 효과 `favor {who, add}`. 바뀌면 `EventBus.on_regard(동료, 바뀐 점수)`. 조건 토큰 `favor:tis_40`.
+  따지기·떠나기는 대화 `favor_<동료>` 하나에 세 노드(`starts`로 고름), `StoryNext.check`가 이야기 장면이 없을 때 연다. 깃발 `favor_<동료>_1~3`, 떠나면 `<동료>_walked_out`. 옛 저장은 장부에서 옮긴다(from_ledger).
+  선택지 표식은 표 `tools/story/data/option_marks.txt` → `python3 tools/story/option_marks.py`(`--check`로 표와 데이터 견주기). patch.py로 선택지를 갈아 끼웠으면 다시 돌린다. 동료별 끝 점수는 `sim_story.gd`의 '호감도' 줄.
 - **사건 장부** `deeds.gd`(동료의 표식 여덟·공동체의 마음·상대의 기억) · **법** `law.gd`(추궁·벌금·수배) · **소매치기** `pickpocket.gd`. 데이터 regard·crimes·communities·deeds·pockets.
 - **목격** `witness.gd`(2026-12-26): 탐험 중 적대 행동 → Actions.execute가 strike()를 불러 전투·들키지 않음을 가른다. 중립은 Resolver.provoke가 맞은 이만 돌리고 `world["struck"]`에 적는다(무리째는 turn_hostile). 메타 `slain`(몰래 죽은 시체)·`body_found`·`inquest`(살피는 이웃)·`strike_wait`(6초 한 번). 시체를 본 이웃의 추궁은 law.gd + 대화 law_body(crimes.json의 dialogue·lasting).
 - **전리품** `loot.gd` + loot_tables(묶음 `bag`, 줄의 `pick`)·loot_items, **상점** `shop.gd`(신뢰·선물·되사기·마법 진열).

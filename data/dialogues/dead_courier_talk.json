@@ -11,7 +11,7 @@
       {"text": {"ko": "누구에게 가는 편지였어요?", "en": "Who was the letter for?"}, "requires": ["!dead_courier_talk_q0"], "goto": "a0"},
       {"text": {"ko": "불은 누가 질렀어요?", "en": "Who set the fire?"}, "requires": ["!dead_courier_talk_q1"], "goto": "a1"},
       {"text": {"ko": "더 전할 말이 있어요?", "en": "Is there anything else to pass on?"}, "requires": ["!dead_courier_talk_q2"], "goto": "a2"},
-      {"text": {"ko": "다 받았어요. 이제 쉬세요.", "en": "Message received. Rest now."}, "goto": "rest"}
+      {"marks": ["mercy"], "text": {"ko": "다 받았어요. 이제 쉬세요.", "en": "Message received. Rest now."}, "goto": "rest"}
     ]},
     {"id": "a0", "text": {"ko": "「받는 이. 바르탄 영주 오드릭. 보내는 이. 저녁의 집. '올해는 열로 모자랍니다.' 이상.」", "en": "\"To. Lord Odric of Vartan. From. The House of Evening. 'Ten will not be enough this year.' Ends.\""}, "effects": [{"type": "set_flag", "flag": "dead_courier_talk_q0"}, {"type": "xp", "add": 40}], "options": [
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "ask"}

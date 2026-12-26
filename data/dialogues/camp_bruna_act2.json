@@ -18,7 +18,7 @@
   "start": "greet",
   "source": "original",
   "nodes": [
-    {"id": "greet", "text": {"ko": "브루나가 종을 닦지도 않고 그냥 쥐고 있습니다. 옆에 둔 헝겊은 접힌 그대로입니다. 「앉아요. 신발 말리는 중이에요.」 그런데 당신이 보기에 신발은 벌써 말라 있습니다.", "en": "Bruna isn't polishing the bell, he's just holding it. The rag beside him is still folded. \"Sit down. I'm drying my boots.\" As far as you can see, his boots are already dry."}, "options": [{"text": {"ko": "(이름의 책을 내민다) 읽어 줄 이름이 있어요.", "en": "(Hold out the Book of Names) There are names I'd like read."}, "goto": "names", "requires": ["names:unread"]}, {"text": {"ko": "그 종소리, 아직 귀에 있어요.", "en": "I can still hear that bell."}, "requires": ["bruna_goddess_released"], "goto": "released"}, {"text": {"ko": "브루나, 손이 빛나요.", "en": "Bruna, your hand's glowing."}, "requires": ["bruna_mantle_taken"], "goto": "mantle"}, {"text": {"ko": "세레이 원장, 어땠어요?", "en": "What did you make of Abbess Serei?"}, "requires": ["serei_met_bruna"], "goto": "serei"}, {"text": {"ko": "헤다한테 편지는 썼어요?", "en": "Did you write to Heda?"}, "goto": "daily"}, {"text": {"ko": "잘 자요.", "en": "Good night."}, "goto": "leave"}]},
+    {"id": "greet", "text": {"ko": "브루나가 종을 닦지도 않고 그냥 쥐고 있습니다. 옆에 둔 헝겊은 접힌 그대로입니다. 「앉아요. 신발 말리는 중이에요.」 그런데 당신이 보기에 신발은 벌써 말라 있습니다.", "en": "Bruna isn't polishing the bell, he's just holding it. The rag beside him is still folded. \"Sit down. I'm drying my boots.\" As far as you can see, his boots are already dry."}, "options": [{"text": {"ko": "(이름의 책을 내민다) 읽어 줄 이름이 있어요.", "en": "(Hold out the Book of Names) There are names I'd like read."}, "goto": "names", "requires": ["names:unread"]}, {"favor": {"bruna": 1}, "text": {"ko": "그 종소리, 아직 귀에 있어요.", "en": "I can still hear that bell."}, "requires": ["bruna_goddess_released"], "goto": "released"}, {"text": {"ko": "브루나, 손이 빛나요.", "en": "Bruna, your hand's glowing."}, "requires": ["bruna_mantle_taken"], "goto": "mantle"}, {"text": {"ko": "세레이 원장, 어땠어요?", "en": "What did you make of Abbess Serei?"}, "requires": ["serei_met_bruna"], "goto": "serei"}, {"text": {"ko": "헤다한테 편지는 썼어요?", "en": "Did you write to Heda?"}, "goto": "daily"}, {"text": {"ko": "잘 자요.", "en": "Good night."}, "goto": "leave"}]},
     {
       "id": "released",
       "text": {
@@ -43,6 +43,7 @@
       },
       "options": [
         {
+          "favor": {"bruna": 2},
           "text": {
             "ko": "첫 손님은 나예요.",
             "en": "I'm your first customer."
@@ -75,6 +76,7 @@
       },
       "options": [
         {
+          "favor": {"bruna": 2},
           "text": {
             "ko": "뒤쪽은 내가 들게요.",
             "en": "I'll take the back end."
@@ -91,6 +93,7 @@
       },
       "options": [
         {
+          "favor": {"bruna": 3},
           "text": {
             "ko": "당신은 멈췄잖아요.",
             "en": "You stopped."
@@ -107,6 +110,7 @@
       },
       "options": [
         {
+          "favor": {"bruna": 1},
           "text": {
             "ko": "나가서 직접 줘요.",
             "en": "Hand it to her yourself."

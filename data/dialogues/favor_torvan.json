@@ -1,0 +1,231 @@
+{
+ "schema": "dialogue_v1",
+ "id": "favor_torvan",
+ "note_ko": "토르방의 호감도가 바닥에 닿을 때(−20 · −40 · −50) — scripts/rules/favor.gd가 연다",
+ "speaker": {
+  "ko": "토르방",
+  "en": "Torvan"
+ },
+ "attitude": "friendly",
+ "start": "first",
+ "source": "original",
+ "starts": [
+  {
+   "requires": [
+    "favor_torvan_3"
+   ],
+   "node": "last"
+  },
+  {
+   "requires": [
+    "favor_torvan_2"
+   ],
+   "node": "second"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "first",
+   "text": {
+    "ko": "토르방이 앞서가다 멈춰 서서 당신을 기다립니다. 칼은 칼집에 있고, 끈은 두 번 확인한 뒤입니다. 「[stern]요즘 너희가 한 일을 세어 봤다. 좋은 쪽보다 나쁜 쪽이 많더군.[/stern] 까닭이 있으면 들어 두지.」",
+    "en": "Torvan has gone on ahead, and he stops to wait for you. His sword is in its sheath and he has checked the strap twice. \"[stern]I've been counting up what you lot have done lately. More bad than good.[/stern] If there's a reason, I'll hear it.\""
+   },
+   "options": [
+    {
+     "favor": {
+      "torvan": 5
+     },
+     "text": {
+      "ko": "당신 말이 맞아요. 부끄러워요.",
+      "en": "You're right. I'm ashamed of it."
+     },
+     "goto": "first_0"
+    },
+    {
+     "favor": {
+      "torvan": 3
+     },
+     "text": {
+      "ko": "까닭은 있었어요. 다 말할게요.",
+      "en": "There were reasons. I'll tell you all of them."
+     },
+     "goto": "first_1"
+    },
+    {
+     "favor": {
+      "torvan": -5
+     },
+     "text": {
+      "ko": "세지 말고 따라오기나 해요.",
+      "en": "Stop counting and just follow."
+     },
+     "goto": "first_2"
+    }
+   ]
+  },
+  {
+   "id": "first_0",
+   "text": {
+    "ko": "「됐다. 부끄러우면 됐어.」 토르방은 그 말만 하고 다시 앞장섭니다. 이번에는 당신이 따라오는지 한 번 돌아봅니다.",
+    "en": "\"That'll do. Ashamed is enough.\" That's all Torvan says before he takes the lead again. This time he looks back once to see that you're following."
+   },
+   "end": true
+  },
+  {
+   "id": "first_1",
+   "text": {
+    "ko": "토르방은 끝까지 듣고 나서 턱수염을 문지릅니다. 「까닭은 까닭이군. [drop]나도 까닭은 있었다.[/drop]」 그러고는 물통을 건넵니다.",
+    "en": "Torvan hears you out, then rubs his beard. \"Those are reasons, all right. [drop]I had reasons too.[/drop]\" Then he hands you his flask."
+   },
+   "end": true
+  },
+  {
+   "id": "first_2",
+   "text": {
+    "ko": "「그래. 너희가 앞이다.」 토르방이 길을 비켜 줍니다. 지금까지는 늘 토르방이 앞이었습니다.",
+    "en": "\"Right. You go first, then.\" Torvan steps aside to let you by. Until now it has always been him in front."
+   },
+   "end": true
+  },
+  {
+   "id": "second",
+   "text": {
+    "ko": "토르방이 모닥불도 없는 길가에 짐을 내려놓습니다. 「[stern]두 번째로 묻는다.[/stern] 네가 시키면 나는 칼을 뽑는다. 그런데 요즘은 뽑고 나서 네 얼굴을 보게 돼. 관문에서도 그랬다. 명령한 놈 얼굴을 봤어야 했는데.」",
+    "en": "Torvan sets his pack down by the roadside, with no fire to sit at. \"[stern]I'm asking a second time.[/stern] You give the word and I draw. But lately, after I draw, I catch myself looking at your face. Same at the gate. I should've looked at the face of the man giving the order.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "내가 틀리면 멈춰 줘요. 그 말은 들을게요.",
+      "en": "If I'm wrong, stop me. I'll listen."
+     },
+     "check": {
+      "ability": "cha",
+      "skill": "persuasion",
+      "dc": 13
+     },
+     "success": "second_0",
+     "fail": "second_0_no"
+    },
+    {
+     "favor": {
+      "torvan": 3
+     },
+     "text": {
+      "ko": "미안해요. 달라질게요.",
+      "en": "I'm sorry. I'll do better."
+     },
+     "goto": "second_1"
+    },
+    {
+     "favor": {
+      "torvan": -5
+     },
+     "text": {
+      "ko": "싫으면 뽑지 말든가요.",
+      "en": "Then don't draw, if you hate it so much."
+     },
+     "goto": "second_2"
+    }
+   ]
+  },
+  {
+   "id": "second_0",
+   "text": {
+    "ko": "토르방이 오랫동안 당신을 봅니다. 「…그 말, 외워 둬라. 나도 외워 두마.」 짐을 다시 지는 동안 당신이 끈을 잡아 주자, 그는 손을 치우지 않습니다.",
+    "en": "Torvan looks at you for a long while. \"...Remember you said that. I will.\" You hold the strap for him while he shoulders his pack, and he doesn't push your hand away."
+   },
+   "effects": [
+    {
+     "type": "favor",
+     "who": "torvan",
+     "add": 10
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "second_0_no",
+   "text": {
+    "ko": "「말은 좋다. 관문에서도 말은 좋았어.」 토르방은 짐을 지고 먼저 걸음을 옮깁니다.",
+    "en": "\"Fine words. They were fine at the gate, too.\" Torvan shoulders his pack and starts walking."
+   },
+   "end": true
+  },
+  {
+   "id": "second_1",
+   "text": {
+    "ko": "「두고 보지.」 토르방은 짧게 고개를 끄덕입니다. 믿는다는 뜻은 아닙니다. 기다려 보겠다는 뜻 같습니다.",
+    "en": "\"We'll see.\" Torvan gives a short nod. It doesn't mean he believes you. It seems to mean he'll wait."
+   },
+   "end": true
+  },
+  {
+   "id": "second_2",
+   "text": {
+    "ko": "「그것도 생각 중이다.」 토르방이 짐의 끈을 확인하고, 또 확인합니다.",
+    "en": "\"I've been thinking about that too.\" Torvan checks the straps on his pack, and then checks them again."
+   },
+   "end": true
+  },
+  {
+   "id": "last",
+   "text": {
+    "ko": "토르방의 짐이 벌써 다 싸여 있습니다. 칼은 등에 메었고, 손에는 솥 하나만 들려 있습니다. 「[drop]여기까지다.[/drop] 나는 한 번, 시키는 대로 문을 닫았다. 두 번은 안 한다. 리네를 찾아도 너희 옆에서는 못 보겠더군.」",
+    "en": "Torvan's pack is already tied. His sword is on his back, and there's nothing in his hand but a pot. \"[drop]This is as far as I go.[/drop] I shut a gate once because I was told to. I won't do it twice. If I find Rine, I couldn't look at her. Not standing next to you.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "리네를 꼭 찾아요.",
+      "en": "Find Rine."
+     },
+     "goto": "last_0"
+    },
+    {
+     "text": {
+      "ko": "가요. 안 잡아요.",
+      "en": "Go, then. I won't stop you."
+     },
+     "goto": "last_1"
+    }
+   ]
+  },
+  {
+   "id": "last_0",
+   "text": {
+    "ko": "「그래야지.」 토르방이 솥을 당신 발치에 내려놓습니다. 「너희가 써라. 소금은 반만.」 그는 돌아서서, 이번에는 끈을 확인하지 않고 걸어갑니다.",
+    "en": "\"I'd better.\" Torvan puts the pot down at your feet. \"You lot use it. Half the salt.\" He turns and walks away, and this time he doesn't check his straps."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "torvan_walked_out"
+    },
+    {
+     "type": "leave_party",
+     "who": "torvan"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "last_1",
+   "text": {
+    "ko": "「안 잡힐 거였다.」 토르방은 돌아보지 않습니다. 모퉁이를 돌기 전에 딱 한 번 걸음이 느려졌다가, 그대로 갑니다.",
+    "en": "\"Wouldn't have worked.\" Torvan doesn't look back. Just before the bend his step slows, once, and then he goes on."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "torvan_walked_out"
+    },
+    {
+     "type": "leave_party",
+     "who": "torvan"
+    }
+   ],
+   "end": true
+  }
+ ]
+}

@@ -39,12 +39,13 @@
           "goto": "cut"
         },
         {
+          "marks": ["cruelty"],
           "text": {
             "ko": "아직은 못 끊어요. 더 버텨 줘요.",
             "en": "We can't cut it yet. Hold on a while longer."
           },
           "goto": "kept"
-        }, {"text": {"ko": "아버지라는 분은 만난 적이 없어요. 우리가 스스로 올라왔어요.", "en": "I've never met your father. We climbed up here on our own."}, "requires": ["!marok_asked_cut", "!knows_marok_order"], "reply": {"ko": "「…그렇습니까.」 카스의 시선이 계단 쪽에 조금 더 머물다가 당신에게 돌아옵니다. 「마로크 엘스. 재망토의 단장입니다. 저를 묶으라는 명을 전하신 분이고, 끊고 싶어 하시는 분입니다. 끊으시면 저는 끝납니다. 그건 괜찮습니다. 문제는 [b]해가 빨리 진다는 겁니다.[/b] 왕은 그날을 기다립니다. 지는 해를 잡으려고요. 닻이 빨리 끊길수록 그날도 빨리 옵니다.」", "en": "\"...I see.\" Kas's gaze rests on the stairs a little longer, and then it comes back to you. \"Marok Els. He commands the Ashcloaks. He carried the order that bound me here, and he wants it cut. If you cut it, I end. That's quite all right. The trouble is that [b]the sun will set sooner.[/b] The King is waiting for that day, to catch the sun as it falls. The faster the anchors break, the sooner it comes.\""}, "goto": "father"}
+        }, {"marks": ["honesty"], "text": {"ko": "아버지라는 분은 만난 적이 없어요. 우리가 스스로 올라왔어요.", "en": "I've never met your father. We climbed up here on our own."}, "requires": ["!marok_asked_cut", "!knows_marok_order"], "reply": {"ko": "「…그렇습니까.」 카스의 시선이 계단 쪽에 조금 더 머물다가 당신에게 돌아옵니다. 「마로크 엘스. 재망토의 단장입니다. 저를 묶으라는 명을 전하신 분이고, 끊고 싶어 하시는 분입니다. 끊으시면 저는 끝납니다. 그건 괜찮습니다. 문제는 [b]해가 빨리 진다는 겁니다.[/b] 왕은 그날을 기다립니다. 지는 해를 잡으려고요. 닻이 빨리 끊길수록 그날도 빨리 옵니다.」", "en": "\"...I see.\" Kas's gaze rests on the stairs a little longer, and then it comes back to you. \"Marok Els. He commands the Ashcloaks. He carried the order that bound me here, and he wants it cut. If you cut it, I end. That's quite all right. The trouble is that [b]the sun will set sooner.[/b] The King is waiting for that day, to catch the sun as it falls. The faster the anchors break, the sooner it comes.\""}, "goto": "father"}
       ]
     },
     {

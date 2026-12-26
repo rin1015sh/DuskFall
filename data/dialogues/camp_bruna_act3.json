@@ -26,6 +26,7 @@
       },
       "options": [
         {
+          "favor": {"bruna": 2},
           "text": {
             "ko": "삽은 같이 들어요.",
             "en": "I'll bring a shovel."
@@ -42,6 +43,7 @@
       },
       "options": [
         {
+          "favor": {"bruna": 2},
           "text": {
             "ko": "(종을 주워 준다)",
             "en": "(Pick up the bell for him)"
@@ -58,6 +60,6 @@
       },
       "end": true
     },
-  {"id": "names", "text": {"ko": "당신이 말을 꺼내기도 전에 브루나가 손부터 내밉니다. 책을 받아 종을 울리고, 하나씩 읽어 나갑니다. 목이 쉬어 가는데도 한 이름도 건너뛰지 않고, 마지막 이름까지 줄을 긋습니다. 「…됐다. 다들 누웠어요. 내일은 새로 쓸 이름 없게 해요, 우리. 난 빈칸 좋아해요.」", "en": "Bruna holds out his hand for the book before you can say another word. He takes it, rings the bell, and reads them one at a time. His voice goes hoarse, but he doesn't skip a single name, and he crosses out the last of them. \"...There. They're all lying down. Let's not have any new ones tomorrow, you and me. I like a blank.\""}, "effects": [{"type": "names_rite"}], "options": [{"text": {"ko": "빈칸으로 둬요.", "en": "Let's leave it blank."}, "goto": "greet"}]}
+  {"id": "names", "text": {"ko": "당신이 말을 꺼내기도 전에 브루나가 손부터 내밉니다. 책을 받아 종을 울리고, 하나씩 읽어 나갑니다. 목이 쉬어 가는데도 한 이름도 건너뛰지 않고, 마지막 이름까지 줄을 긋습니다. 「…됐다. 다들 누웠어요. 내일은 새로 쓸 이름 없게 해요, 우리. 난 빈칸 좋아해요.」", "en": "Bruna holds out his hand for the book before you can say another word. He takes it, rings the bell, and reads them one at a time. His voice goes hoarse, but he doesn't skip a single name, and he crosses out the last of them. \"...There. They're all lying down. Let's not have any new ones tomorrow, you and me. I like a blank.\""}, "effects": [{"type": "names_rite"}], "options": [{"favor": {"bruna": 2}, "text": {"ko": "빈칸으로 둬요.", "en": "Let's leave it blank."}, "goto": "greet"}]}
   ]
 }

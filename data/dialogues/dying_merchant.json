@@ -17,6 +17,7 @@
       },
       "options": [
         {
+          "marks": ["mercy"],
           "text": {
             "ko": "정신 차려요. 손 치워 봐요, 상처 좀 볼게요.",
             "en": "Stay with me. Move your hand, let me see the wound."
@@ -24,6 +25,7 @@
           "goto": "wound"
         },
         {
+          "marks": ["honesty"],
           "text": {
             "ko": "당신 마차에 창살이 달려 있네요. 나도 저기 실려 왔어요.",
             "en": "There are bars on your wagon. I came here in it."
@@ -82,6 +84,7 @@
           "goto": "tc_guard"
         },
         {
+          "marks": ["mercy"],
           "text": {
             "ko": "…손 치워 봐요. 상처 좀 볼게요.",
             "en": "...Move your hand. Let me see the wound."
@@ -104,6 +107,7 @@
       ],
       "options": [
         {
+          "marks": ["mercy"],
           "text": {
             "ko": "…손 치워 봐요. 상처 좀 볼게요.",
             "en": "...Move your hand. Let me see the wound."
@@ -148,6 +152,7 @@
       ],
       "options": [
         {
+          "marks": ["mercy"],
           "text": {
             "ko": "당신은요? 배에서 피가 나잖아요.",
             "en": "What about you? Your belly's bleeding."
@@ -164,6 +169,7 @@
       },
       "options": [
         {
+          "marks": ["mercy", "sacrifice"],
           "text": {
             "ko": "얘기는 그만하고, 당신부터 봐요. 두고는 못 가요.",
             "en": "Never mind that. Let me look at you. I'm not leaving you here."
@@ -190,6 +196,7 @@
       ],
       "options": [
         {
+          "marks": ["mercy"],
           "text": {
             "ko": "하몬. 손 치워 봐요. 배 좀 볼게요.",
             "en": "Harmon. Move your hand. Let me see your belly."

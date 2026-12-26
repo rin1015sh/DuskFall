@@ -18,6 +18,7 @@
    },
    "options": [
     {
+     "marks": ["mercy"],
      "text": {
       "ko": "위험해요. 여관에 있어요.",
       "en": "It's dangerous. Stay at the inn."
@@ -25,6 +26,7 @@
      "goto": "stay"
     },
     {
+     "marks": ["honesty"],
      "text": {
       "ko": "해가 지면, 깨어날 때처럼 아플지도 몰라요.",
       "en": "When it sets, it may hurt. Like waking did."

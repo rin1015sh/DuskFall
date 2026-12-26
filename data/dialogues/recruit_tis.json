@@ -53,6 +53,7 @@
           ]
         },
         {
+          "favor": {"tis": 1},
           "text": {
             "ko": "그 자루에 들어간 손, 여전하네.",
             "en": "Still putting your hand in other people's sacks, I see."
@@ -60,6 +61,8 @@
           "goto": "caught"
         },
         {
+          "marks": ["deceit"],
+          "favor": {"tis": 1},
           "text": {
             "ko": "(처음 보는 손님인 척한다)",
             "en": "(Play along, as if you'd never met)"
@@ -93,6 +96,8 @@
           "goto": "caught"
         },
         {
+          "marks": ["deceit"],
+          "favor": {"tis": 1},
           "text": {
             "ko": "(처음 보는 손님인 척한다)",
             "en": "(Play along, as if you'd never met)"
@@ -131,6 +136,7 @@
       ],
       "options": [
         {
+          "favor": {"tis": 1},
           "text": {
             "ko": "점이나 봐 줘. 비싸면 안 믿을 거야.",
             "en": "Read my fortune, then. If it's expensive I won't believe it."
@@ -167,6 +173,7 @@
           "goto": "leave"
         },
         {
+          "favor": {"tis": 1},
           "text": {
             "ko": "마지막 음을 반 박자 끌었네. 좋은 손님은 거기서 지갑을 열지.",
             "en": "You held that last note half a beat. That's where a good customer opens the purse."
@@ -178,6 +185,7 @@
           "goto": "tl_trade"
         },
         {
+          "favor": {"tis": 2},
           "text": {
             "ko": "점괘 판 밑에 동전 숨겼지? 나도 거기 숨겼어.",
             "en": "The coins are under the fortune board, right? That's where I hid mine."
@@ -204,6 +212,7 @@
       },
       "options": [
         {
+          "favor": {"tis": 1},
           "text": {
             "ko": "(동전을 준다)",
             "en": "(Pay her)"
@@ -273,6 +282,8 @@
       },
       "options": [
         {
+          "marks": ["cruelty"],
+          "favor": {"tis": -3},
           "text": {
             "ko": "우리랑 가. 싫으면 지금 여기서 크게 말할게.",
             "en": "You're coming with us. Or I say it out loud, right here."
@@ -286,6 +297,7 @@
           "fail": "calls_bluff"
         },
         {
+          "favor": {"tis": -1},
           "text": {
             "ko": "입 다물게. 여기서 언제까지 버틸 거야? 우리랑 가자.",
             "en": "I won't say a word. But how long can you keep this up? Come with us."
@@ -293,6 +305,8 @@
           "goto": "covered"
         },
         {
+          "marks": ["greed"],
+          "favor": {"tis": 2},
           "text": {
             "ko": "사실 나도 저 자루 보고 왔어. 같이 털까?",
             "en": "Truth is, I came for that sack too. Rob it together?"
@@ -306,6 +320,8 @@
           "fail": "laughs"
         },
         {
+          "marks": ["cruelty"],
+          "favor": {"tis": -5},
           "text": {
             "ko": "(산적들에게) 어이, 너희 점쟁이가 자루에 손을 대는데.",
             "en": "(To the bandits) Hey, your seer's got her hand in the sack."
@@ -313,6 +329,8 @@
           "goto": "exposed"
         },
         {
+          "marks": ["freedom"],
+          "favor": {"tis": 2},
           "reply": {
             "ko": "티스가 제 손목을 슬쩍 내려다봅니다. 값을 부르기만 기다리던 얼굴이 조금 멍해집니다. 「[surprise]…그게 다야? 공짜로? 별 손님을 다 보네. 또 와. 다음엔 진짜로 봐 줄게. 아마.[/surprise]」",
             "en": "Tis sneaks a look down at her own wrist. She was waiting for you to name a price, and now her face goes a little blank. \"[surprise]...That's it? For free? You do meet all sorts. Come again. Next time I'll do a real one. Maybe.[/surprise]\""

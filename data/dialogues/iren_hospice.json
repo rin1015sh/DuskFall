@@ -40,6 +40,8 @@
       },
       "options": [
         {
+          "marks": ["deceit"],
+          "favor": {"iren": -3},
           "text": {
             "ko": "저녁의 집은 아이를 받지 않았어요. 당신 기억이 흐려지는 거예요.",
             "en": "The House never took children. It's your memory that's fading."
@@ -47,6 +49,8 @@
           "goto": "fading"
         },
         {
+          "marks": ["honesty"],
+          "favor": {"iren": 1},
           "text": {
             "ko": "이분들은 닳고 있어요. 당신이 데려온 분들이요.",
             "en": "They're wearing away. The people you brought."
@@ -54,6 +58,8 @@
           "goto": "truth"
         },
         {
+          "marks": ["mercy"],
+          "favor": {"iren": 2},
           "text": {
             "ko": "(곁에서 그 얼굴을 같이 본다)",
             "en": "(Look at the face with him)"
@@ -70,6 +76,8 @@
       },
       "options": [
         {
+          "marks": ["mercy"],
+          "favor": {"iren": 2},
           "text": {
             "ko": "숨 쉬어요.",
             "en": "Breathe."
@@ -86,6 +94,8 @@
       },
       "options": [
         {
+          "marks": ["deceit"],
+          "favor": {"iren": 1},
           "text": {
             "ko": "믿음을 지켜요, 이렌.",
             "en": "Keep your faith, Iren."
@@ -93,6 +103,8 @@
           "goto": "faith"
         },
         {
+          "marks": ["honesty"],
+          "favor": {"iren": 1},
           "fail_reply": {"ko": "이렌은 당신의 말을 듣고 원장을 돌아봅니다. 원장은 그저 고개를 끄덕여 줍니다. 「[fear]저장고라면… 저는 창고지기예요? 아니에요. 왕께서 돌려주실 거예요. 그렇게 말씀하셨어요.[/fear]」 이렌은 첫 줄 할머니의 소매를 여며 줍니다. 「[sad]저는… 믿어야 해요. 안 믿으면, [tremble]제가 이분들한테 한 게 뭐가 돼요?[/tremble][/sad]」", "en": "Iren hears you, then looks round at the Abbess. She only nods to him. \"[fear]If it's a storehouse... then what am I, its keeper? No. The King will return them. He said so.[/fear]\" He closes the old woman's sleeve for her. \"[sad]I... have to believe it. If I don't, [tremble]then what is it I did to them?[/tremble][/sad]\""}, "text": {
             "ko": "이건 자비가 아니라 저장고예요.",
             "en": "This isn't mercy. It's a storehouse."
@@ -106,6 +118,8 @@
           "fail": "faith"
         },
         {
+          "marks": ["mercy"],
+          "favor": {"iren": 2},
           "fail_reply": {"ko": "이렌은 하스킨의 손을 놓았던 제 손을 내려다봅니다. 「[sad]그분은 돌아갈 데가 있었어요. 손녀가 있었고요. 이분들은… 놓아 드리면 어디로 가세요? 왕께서 돌려주실 거예요.[/sad]」 이렌은 그 손으로 첫 줄 할머니의 소매를 여며 줍니다. 「[sad]저는… 믿어야 해요. 안 믿으면, [tremble]제가 이분들한테 한 게 뭐가 돼요?[/tremble][/sad]」", "en": "Iren looks down at the hand that let go of Haskin's. \"[sad]He had somewhere to go back to. He had a granddaughter. These people... if I let go, where do they go? The King will return them.[/sad]\" With that same hand he closes the old woman's sleeve. \"[sad]I... have to believe it. If I don't, [tremble]then what is it I did to them?[/tremble][/sad]\""}, "text": {
             "ko": "하스킨 씨 손은 놓았잖아요. 놓아도 된다는 걸 당신은 알아요.",
             "en": "You let go of Haskin's hand. You know it can be done."
@@ -122,6 +136,8 @@
           "fail": "faith"
         },
         {
+          "marks": ["freedom"],
+          "favor": {"iren": 1},
           "text": {
             "ko": "깨워요. 당신이 앞장서요.",
             "en": "Wake them. You lead."

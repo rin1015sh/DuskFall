@@ -6,7 +6,7 @@
  "attitude": "friendly",
  "start": "greet",
  "nodes": [
-  {"id": "greet", "text": {"ko": "하벨이 분수에 등을 기대고 광장의 문을 하나씩 살펴보다가, 해시계탑에서 눈을 멈춥니다. 「[sad]저기, 열렸소. 저기도 열렸소. 닫힌 게 하나 남았소. …[slow]딸을 찾았소.[/slow] 빵을 굽더군. 손이 나보다 거칠었소. 나를 보고 웃었고.[/sad]」", "en": "Havel is leaning against the fountain, looking over the gates of the square one by one, until his eyes stop at the Gnomon. \"[sad]That one, open. That one, open. One left shut. ...[slow]I found my daughter.[/slow] She bakes. Her hands are rougher than mine. She laughed when she saw me.[/sad]\""}, "options": [{"text": {"ko": "그 빵, 남겨 두라고 해 줘요. 저 문 열고 먹으러 갈게요.", "en": "Ask her to save us a loaf. We'll come for it when that gate's open."}, "effects": [{"type": "end"}]}]}
+  {"id": "greet", "text": {"ko": "하벨이 분수에 등을 기대고 광장의 문을 하나씩 살펴보다가, 해시계탑에서 눈을 멈춥니다. 「[sad]저기, 열렸소. 저기도 열렸소. 닫힌 게 하나 남았소. …[slow]딸을 찾았소.[/slow] 빵을 굽더군. 손이 나보다 거칠었소. 나를 보고 웃었고.[/sad]」", "en": "Havel is leaning against the fountain, looking over the gates of the square one by one, until his eyes stop at the Gnomon. \"[sad]That one, open. That one, open. One left shut. ...[slow]I found my daughter.[/slow] She bakes. Her hands are rougher than mine. She laughed when she saw me.[/sad]\""}, "options": [{"marks": ["mercy"], "text": {"ko": "그 빵, 남겨 두라고 해 줘요. 저 문 열고 먹으러 갈게요.", "en": "Ask her to save us a loaf. We'll come for it when that gate's open."}, "effects": [{"type": "end"}]}]}
  ],
  "source": "original"
 }

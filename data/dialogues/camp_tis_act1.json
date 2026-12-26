@@ -52,6 +52,8 @@
           "goto": "told"
         },
         {
+          "marks": ["honesty"],
+          "favor": {"tis": 3},
           "text": {
             "ko": "협박한 거, 미안해.",
             "en": "Sorry for blackmailing you."
@@ -62,6 +64,7 @@
           "goto": "coerced"
         },
         {
+          "favor": {"tis": 1},
           "text": {
             "ko": "산적 자루는 왜 털었어? 걸리면 죽었을 텐데.",
             "en": "Why skim from the bandits? They'd have killed you."
@@ -111,6 +114,7 @@
       ],
       "options": [
         {
+          "favor": {"tis": 2},
           "text": {
             "ko": "(동전이 다시 구를 때까지 기다린다)",
             "en": "(Wait until the coin rolls again)"
@@ -133,6 +137,7 @@
       ],
       "options": [
         {
+          "favor": {"tis": 1},
           "text": {
             "ko": "(더 묻지 않는다)",
             "en": "(Don't press it)"

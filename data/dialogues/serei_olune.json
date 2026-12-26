@@ -38,6 +38,7 @@
       },
       "options": [
         {
+          "favor": {"bruna": 1},
           "text": {
             "ko": "[브루나] 원장님도 들었죠, 그 목소리.",
             "en": "[Bruna] You heard it too. That voice."
@@ -94,6 +95,7 @@
       },
       "options": [
         {
+          "marks": ["honesty"],
           "text": {
             "ko": "그건 직접 말해요. 먼저 들어갈게요.",
             "en": "You'll have to tell her that yourself. We're going in."

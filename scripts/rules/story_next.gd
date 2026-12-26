@@ -6,6 +6,7 @@ extends RefCounted
 ## 화면이 쉬는 틈마다 check를 부른다(대부분의 맵은 목록이 비어 바로 끝난다). 불러온 뒤에도 같은 자리에서 이어진다.
 
 const Dialogue := preload("res://scripts/rules/dialogue.gd")
+const Favor := preload("res://scripts/rules/favor.gd")
 
 static var _cache := {}  # map_id → [{"id", "on_flags"}] (priority 큰 차례)
 
@@ -24,11 +25,13 @@ static func candidates(map_id: String) -> Array:
 
 ## 열 장면이 있으면 world.pending_dialogue를 채우고 true.
 static func check(world: Dictionary) -> bool:
-	var cands := candidates(str(world.get("map_id", "")))
-	if cands.is_empty() or world.has("pending_dialogue") or world.has("pending_travel"):
+	if world.has("pending_dialogue") or world.has("pending_travel"):
 		return false
 	if world.get("turns") != null and world["turns"].in_combat:
 		return false
+	var cands := candidates(str(world.get("map_id", "")))
+	if cands.is_empty():
+		return Favor.scene(world)  # 마음이 상한 동료가 따지러 온다(favor.gd) — 이야기 장면이 있는 자리에서는 아래에서 마지막에
 	var who: Node = null
 	for p: Node in world.get("party", []):
 		if is_instance_valid(p) and not p.dead and not p.is_down():
@@ -52,4 +55,4 @@ static func check(world: Dictionary) -> bool:
 					break
 		world["pending_dialogue"] = {"id": str(d["id"]), "npc": npc, "reason": "flags", "speaker": who}
 		return true
-	return false
+	return Favor.scene(world)

@@ -81,6 +81,7 @@
           "goto": "b_torvan"
         },
         {
+          "favor": {"isern": 1},
           "text": {
             "ko": "마렌을 놓아줄 수 있어요? 이세른이 듣고 있어요.",
             "en": "Can you let Maren go? Isern is listening."
@@ -103,6 +104,7 @@
           "goto": "b_iren"
         },
         {
+          "marks": ["honesty"],
           "text": {
             "ko": "아직 말 안 한 게 있죠. 거짓말은 안 했지만.",
             "en": "There's something you haven't said. You didn't lie, but you left it out."
@@ -113,6 +115,7 @@
           "goto": "hidden"
         },
         {
+          "marks": ["order"],
           "text": {
             "ko": "더 들을 것 없어요. 여기서 당신을 막을 거예요.",
             "en": "I've heard enough. I'm stopping you, here and now."
@@ -155,6 +158,7 @@
           "goto": "b_torvan"
         },
         {
+          "favor": {"isern": 1},
           "text": {
             "ko": "마렌을 놓아줄 수 있어요? 이세른이 듣고 있어요.",
             "en": "Can you let Maren go? Isern is listening."
@@ -177,6 +181,7 @@
           "goto": "b_iren"
         },
         {
+          "marks": ["honesty"],
           "text": {
             "ko": "아직 말 안 한 게 있죠. 거짓말은 안 했지만.",
             "en": "There's something you haven't said. You didn't lie, but you left it out."
@@ -187,6 +192,7 @@
           "goto": "hidden"
         },
         {
+          "marks": ["order"],
           "text": {
             "ko": "더 들을 것 없어요. 여기서 당신을 막을 거예요.",
             "en": "I've heard enough. I'm stopping you, here and now."
@@ -263,6 +269,7 @@
       ],
       "options": [
         {
+          "marks": ["mercy"],
           "text": {
             "ko": "(끝까지 듣는다)",
             "en": "(Hear him out)"
@@ -328,6 +335,7 @@
       },
       "options": [
         {
+          "marks": ["honesty"],
           "text": {
             "ko": "기억은 해 둘게요. 약속은 아니에요.",
             "en": "I'll remember. That's not a promise."

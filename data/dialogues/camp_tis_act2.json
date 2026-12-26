@@ -25,6 +25,7 @@
       },
       "options": [
         {
+          "favor": {"tis": 1},
           "text": {
             "ko": "티스. 고요골에서 나온 뒤로 농담을 한 번도 안 했어.",
             "en": "Tis. You haven't made one joke since Stillvale."
@@ -55,6 +56,8 @@
           "goto": "tricked"
         },
         {
+          "marks": ["cruelty"],
+          "favor": {"tis": -5},
           "text": {
             "ko": "다들 모아 놓고 말할 거야. 네가 그동안 뭘 팔고 다녔는지.",
             "en": "I'm calling everyone together. They should hear what you've been selling."
@@ -62,6 +65,7 @@
           "goto": "expose"
         },
         {
+          "favor": {"tis": -2},
           "text": {
             "ko": "내 말투 흉내 내지 마.",
             "en": "Stop copying how I talk."
@@ -85,6 +89,7 @@
       },
       "options": [
         {
+          "favor": {"tis": 3},
           "text": {
             "ko": "엄마 목소리 말고. 네 목소리로 네 이름을 불러 봐.",
             "en": "Not hers. Say your name in your own voice."
@@ -113,6 +118,7 @@
       ],
       "options": [
         {
+          "favor": {"tis": 2},
           "text": {
             "ko": "(동전을 주워 건넨다)",
             "en": "(Pick up the coin and hand it to her)"
@@ -129,6 +135,7 @@
       },
       "options": [
         {
+          "favor": {"tis": 1},
           "text": {
             "ko": "(더 묻지 않는다)",
             "en": "(Don't press it)"

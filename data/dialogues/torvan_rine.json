@@ -55,6 +55,7 @@
           "goto": "woken"
         },
         {
+          "favor": {"torvan": 2},
           "text": {
             "ko": "새벽 조각이 있어요. 지금 깨울 수 있어요.",
             "en": "We have the dawn shard. We can wake her now."
@@ -72,6 +73,8 @@
           "goto": "left"
         },
         {
+          "marks": ["freedom"],
+          "favor": {"torvan": 2},
           "text": {
             "ko": "토르방, 당신 딸이에요. 당신이 정해요.",
             "en": "She's your daughter, Torvan. You decide."
@@ -148,6 +151,7 @@
       ],
       "options": [
         {
+          "favor": {"torvan": 1},
           "text": {
             "ko": "리네, 이 아저씨가 네 아빠야.",
             "en": "Rine, this man is your dad."
@@ -161,6 +165,7 @@
           "fail": "rine_hides"
         },
         {
+          "favor": {"torvan": 2},
           "text": {
             "ko": "(끼어들지 않는다. 토르방이 대답하게 둔다)",
             "en": "(Stay out of it. Let Torvan answer)"

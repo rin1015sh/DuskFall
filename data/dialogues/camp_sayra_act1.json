@@ -73,6 +73,8 @@
       },
       "options": [
         {
+          "marks": ["honesty"],
+          "favor": {"sayra": 1},
           "text": {
             "ko": "네 입으로 말해. 숨기다 들키면 더 아파.",
             "en": "Tell him yourself. It'll hurt worse if he finds out."
@@ -86,6 +88,7 @@
           "fail": "not_yet"
         },
         {
+          "favor": {"sayra": 1},
           "text": {
             "ko": "말하지 마. 네 일이잖아.",
             "en": "Don't, then. It's your business."

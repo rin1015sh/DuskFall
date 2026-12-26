@@ -26,6 +26,7 @@
       },
       "options": [
         {
+          "favor": {"torvan": 1},
           "text": {
             "ko": "곧 올 거야. 아주 가까이 있어.",
             "en": "Soon. He's really close."
@@ -49,6 +50,7 @@
       },
       "options": [
         {
+          "favor": {"torvan": 2},
           "text": {
             "ko": "아빠가 너 많이 기다렸어.",
             "en": "Your dad waited for you a long time."

@@ -66,6 +66,8 @@
           "goto": "torvan"
         },
         {
+          "marks": ["mercy"],
+          "favor": {"sayra": 3},
           "text": {
             "ko": "네 잘못 아니야.",
             "en": "It wasn't your fault."
@@ -73,6 +75,8 @@
           "goto": "comfort"
         },
         {
+          "marks": ["deceit"],
+          "favor": {"sayra": 1},
           "text": {
             "ko": "아무한테도 말 안 할게.",
             "en": "I won't tell anyone."
@@ -89,6 +93,8 @@
       },
       "options": [
         {
+          "marks": ["honesty"],
+          "favor": {"sayra": 2, "torvan": -1},
           "text": {
             "ko": "토르방, 그 손을 놓게 만든 건 당신이 닫던 문이에요.",
             "en": "Torvan, it was the gate you were closing that made her let go."

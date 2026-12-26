@@ -72,6 +72,7 @@
       },
       "options": [
         {
+          "favor": {"iren": 2},
           "text": {
             "ko": "안 숨겨도 돼요.",
             "en": "You don't have to hide it."
@@ -94,6 +95,7 @@
       ],
       "options": [
         {
+          "favor": {"iren": 2},
           "text": {
             "ko": "다음은 있어요.",
             "en": "There'll be another time."
@@ -110,6 +112,7 @@
       },
       "options": [
         {
+          "favor": {"iren": 1},
           "text": {
             "ko": "말 안 할게요.",
             "en": "I won't."
@@ -126,6 +129,7 @@
       },
       "options": [
         {
+          "favor": {"iren": 1},
           "text": {
             "ko": "식기 전에 먹어요.",
             "en": "Eat it before it gets cold."

@@ -9,8 +9,8 @@
  "nodes": [
   {"id": "greet", "text": {"ko": "토르방이 천막 말뚝에 기대서서 영지 경비들이 짐을 내리는 것을 지켜보고 있습니다. 「저 자루. [b]무슨 짐이냐고[/b] 물었다. 세 번. 세 번 다 밀가루라더군.」", "en": "Torvan is leaning on a tent stake, watching the estate guards unload. \"Those sacks. I asked them [b]what's in there.[/b] Three times. Three times they said flour.\""}, "effects": [{"type": "set_flag", "flag": "torvan_at_march"}], "auto": [{"ability": "wis", "skill": "insight", "dc": 12, "tag": "torvan_sees_mark", "line": {"ko": "남자의 눈이 당신 손등의 [gold]낙인[/gold]에 꽂혔다가, 들킬까 봐 그러는지 얼른 비켜 갑니다.", "en": "The man's eyes catch on [gold]the mark[/gold] on your hand, then slide away quickly, as if he'd rather you hadn't noticed."}}], "options": [
    {"text": {"ko": "밀가루가 아니라는 거, 우리 둘은 알죠. 같이 알아봐요.", "en": "We both know it isn't flour. Let's find out together."}, "requires": ["!cool:torvan"], "goto": "join"},
-   {"text": {"ko": "내가 한 일은 들었겠죠. 변명은 안 해요.", "en": "You'll have heard what I did. I won't make excuses."}, "requires": ["cool:torvan"], "goto": "cold"},
-   {"text": {"ko": "같이 가요. 이번에는 대답을 들려줄게요.", "en": "Come with me. This time you'll get your answers."}, "requires": ["cool:torvan"], "goto": "cold2"},
+   {"marks": ["honesty"], "favor": {"torvan": 1}, "text": {"ko": "내가 한 일은 들었겠죠. 변명은 안 해요.", "en": "You'll have heard what I did. I won't make excuses."}, "requires": ["cool:torvan"], "goto": "cold"},
+   {"marks": ["honesty"], "favor": {"torvan": 2}, "text": {"ko": "같이 가요. 이번에는 대답을 들려줄게요.", "en": "Come with me. This time you'll get your answers."}, "requires": ["cool:torvan"], "goto": "cold2"},
    {"text": {"ko": "(지나간다)", "en": "(Walk on)"}, "goto": "leave"}
   ]},
   {"id": "stranger", "text": {"ko": "절뚝이는 용병 하나가 경비들이 짐을 내리는 것을 지켜보고 있습니다. 당신 손등을 보더니 시선이 멈춥니다. 「토르방. 행렬 호위였다. 밀가루를 지키는 줄 알았다. …사람이었다. 열일곱.」", "en": "A mercenary with a limp is watching the guards unload. His eyes catch on the back of your hand and stay there. \"Torvan. I guarded a caravan. Thought I was guarding flour. ...It was people. Seventeen.\""}, "effects": [{"type": "set_flag", "flag": "torvan_met"}, {"type": "set_flag", "flag": "torvan_at_march"}], "options": [
@@ -19,19 +19,19 @@
    {"text": {"ko": "(지나간다)", "en": "(Walk on)"}, "goto": "leave"}
   ]},
   {"id": "one_of", "text": {"ko": "토르방이 입을 열었다가 닫습니다. 사과는 하지 않습니다. 사과로 될 일이 아니라는 것을 아는 얼굴입니다. 「…뭘 하면 되나.」", "en": "Torvan opens his mouth, and closes it. He doesn't apologize. You can see that he knows it isn't the kind of thing you apologize for. \"...What do you need done?\""}, "effects": [{"type": "set_flag", "flag": "torvan_knows_cargo"}], "options": [
-   {"text": {"ko": "저 자루가 어디로 가는지 알아내는 거요. 같이.", "en": "Finding out where those sacks go. With me."}, "goto": "join"},
-   {"text": {"ko": "아무것도요. 비켜요.", "en": "Nothing. Get out of my way."}, "goto": "leave"}
+   {"marks": ["honesty"], "favor": {"torvan": 1}, "text": {"ko": "저 자루가 어디로 가는지 알아내는 거요. 같이.", "en": "Finding out where those sacks go. With me."}, "goto": "join"},
+   {"favor": {"torvan": -2}, "text": {"ko": "아무것도요. 비켜요.", "en": "Nothing. Get out of my way."}, "goto": "leave"}
   ]},
   {"id": "followed", "text": {"ko": "「한 번 안 물은 값이다.」 토르방이 다친 다리를 고쳐 딛습니다. 「혼자 들어갔다간 못 나온다. 그 정도는 안다.」", "en": "\"It's what I owe for not asking.\" Torvan shifts his bad leg. \"If I go in there alone, I don't come out. I know that much.\""}, "options": [
-   {"text": {"ko": "그럼 혼자 가지 마요.", "en": "Then don't go alone."}, "goto": "join"},
+   {"favor": {"torvan": 1}, "text": {"ko": "그럼 혼자 가지 마요.", "en": "Then don't go alone."}, "goto": "join"},
    {"text": {"ko": "(지나간다)", "en": "(Walk on)"}, "goto": "leave"}
   ]},
   {"id": "cold", "text": {"ko": "「들었다.」 토르방은 당신을 보지 않습니다. 「변명했으면 갔을 거다.」 말뚝에서 등을 떼는 데 한참이 걸립니다. 「한 번. [b]한 번만 본다.[/b] 두 번째는 말 안 하고 간다.」", "en": "\"I heard.\" Torvan doesn't look at you. \"If you'd made excuses, I'd have walked.\" It takes him a while to push himself off the stake. \"Once. [b]You get one chance.[/b] The second time, I'll just be gone.\""}, "options": [
    {"text": {"ko": "그거면 돼요.", "en": "That's enough."}, "goto": "join_cold"},
-   {"text": {"ko": "그럼 됐어요.", "en": "Forget it, then."}, "goto": "leave"}
+   {"favor": {"torvan": -1}, "text": {"ko": "그럼 됐어요.", "en": "Forget it, then."}, "goto": "leave"}
   ]},
   {"id": "cold2", "text": {"ko": "「대답을 듣고 싶은 게 아니다. 이미 들었다. 네가 한 일을.」", "en": "\"I don't need answers. I've had them. I heard what you did.\""}, "options": [
-   {"text": {"ko": "…맞아요. 변명은 안 할게요.", "en": "...You're right. I won't make excuses."}, "goto": "cold"},
+   {"marks": ["honesty"], "favor": {"torvan": 2}, "text": {"ko": "…맞아요. 변명은 안 할게요.", "en": "...You're right. I won't make excuses."}, "goto": "cold"},
    {"text": {"ko": "(지나간다)", "en": "(Walk on)"}, "goto": "leave"}
   ]},
   {"id": "join", "text": {"ko": "「그래.」 토르방이 말뚝에서 등을 떼고 당신 왼쪽에 섭니다. 「왼쪽은 비워 둬라. 내 자리다.」", "en": "\"Aye.\" Torvan pushes himself off the stake and takes your left side. \"Leave this side clear. It's mine.\""}, "effects": [{"type": "set_flag", "flag": "torvan_recruited"}, {"type": "recruit"}], "end": true},

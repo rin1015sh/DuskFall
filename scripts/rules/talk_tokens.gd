@@ -2,6 +2,7 @@ extends RefCounted
 ## 대화 조건의 말머리 토큰(룰북 5단계, 2026-12-25): "말하는 사람이 누구인가"를 묻는 조건.
 ##   class:cleric · subclass:… · species:dwarf(혈통 id도) · background:sage · cap:<능력 태그> · prof:religion(숙련 기술)
 ##   마음과 소문(deeds.gd·law.gd): regard:tis_deceit(그 동료가 그 표식을 세 번 이상 봤다) · fond:tis · sour:tis(기운 마음 ±3) · warm:tis(+2 이상 — 합류할 만하다) · cool:tis(−1 이하 — 마음이 상했다)
+##   favor:tis_40(호감도가 40 이상 — favor.gd. 아래는 !favor:tis_40)
 ##   kin:<공동체>(이웃 이상) · shunned:<공동체>(꺼림 이하) · knows:theft(지금 말하는 상대가 기억) · law:<추궁 상태> · wanted:any(어디서든 쫓기는 중) · names:read(이름의 책을 다 읽어 줬다)
 ##   spell:speak_with_dead(쓸 수 있는 주문) · item:tithe_ledger(파티 소지품) · level:5(그 레벨 이상)
 ##   most:tis_deceit(세 번 이상 본 표식 중 그 동료가 가장 많이 본 것)
@@ -44,6 +45,8 @@ static func met(w: Dictionary, who: Variant, k: String) -> bool:
 			return Deeds.leaning(w, v) >= Deeds.WARM
 		"cool":
 			return Deeds.leaning(w, v) < 0
+		"favor":  # favor:tis_40 — 호감도가 그 점수 이상
+			return load("res://scripts/rules/favor.gd").value(w, v.get_slice("_", 0)) >= int(v.get_slice("_", 1))
 		"kin":
 			return Deeds.step(w, v) > 0
 		"shunned":
@@ -117,6 +120,8 @@ static func problem(k: String, exists: Callable) -> String:
 		return "" if v.is_valid_int() else "level은 숫자"
 	if head in ["fond", "sour", "warm", "cool"]:
 		return "" if exists.call("regard", v) else "동료 '%s'이(가) regard.json에 없다" % v
+	if head == "favor":
+		return "" if exists.call("regard", v.get_slice("_", 0)) and v.get_slice("_", 1).is_valid_int() else "favor:<동료>_<점수> '%s'" % v
 	if head in ["regard", "most"]:
 		return "" if exists.call("regard", v.get_slice("_", 0)) and Deeds.MARKS.has(v.get_slice("_", 1)) else "동료·표식 '%s'" % v
 	if head in ["kin", "shunned"]:

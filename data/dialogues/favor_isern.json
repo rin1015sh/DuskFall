@@ -1,0 +1,231 @@
+{
+ "schema": "dialogue_v1",
+ "id": "favor_isern",
+ "note_ko": "이세른의 호감도가 바닥에 닿을 때(−20 · −40 · −50) — scripts/rules/favor.gd가 연다",
+ "speaker": {
+  "ko": "이세른",
+  "en": "Isern"
+ },
+ "attitude": "friendly",
+ "start": "first",
+ "source": "original",
+ "starts": [
+  {
+   "requires": [
+    "favor_isern_3"
+   ],
+   "node": "last"
+  },
+  {
+   "requires": [
+    "favor_isern_2"
+   ],
+   "node": "second"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "first",
+   "text": {
+    "ko": "이세른이 수첩을 펴 든 채 당신을 불러 세웁니다. 「당신의 판단을 기록해 두고 있었어요. 정확히는, 어긋난 판단을요. 처음에는 오차라고 생각했는데 [stern]오차는 양쪽으로 흩어지거든요. 이건 한쪽으로만 가요.[/stern]」",
+    "en": "Isern stops you, notebook open in her hand. \"I have been keeping a record of your judgements. To be precise, of the ones that went wrong. At first I took it for error, but [stern]error scatters to both sides. This goes only one way.[/stern]\""
+   },
+   "options": [
+    {
+     "favor": {
+      "isern": 5
+     },
+     "text": {
+      "ko": "보여 주세요. 어디가 틀렸는지 볼게요.",
+      "en": "Show me. I want to see where I went wrong."
+     },
+     "goto": "first_0"
+    },
+    {
+     "favor": {
+      "isern": 2
+     },
+     "text": {
+      "ko": "그때 아는 것만으로 고른 거예요.",
+      "en": "I chose with what I knew at the time."
+     },
+     "goto": "first_1"
+    },
+    {
+     "favor": {
+      "isern": -5
+     },
+     "text": {
+      "ko": "사람은 별이 아니에요. 적지 말아요.",
+      "en": "People aren't stars. Stop writing it down."
+     },
+     "goto": "first_2"
+    }
+   ]
+  },
+  {
+   "id": "first_0",
+   "text": {
+    "ko": "이세른이 놀란 얼굴로 수첩을 건넵니다. 줄마다 날짜와 시각이 있습니다. 「…보여 달라고 한 사람은 당신이 처음이에요. 보통은 수첩을 빼앗거든요.」",
+    "en": "Isern looks startled, and hands you the notebook. Every line has a date and an hour. \"...You're the first who has asked to see it. Usually they take the notebook away.\""
+   },
+   "end": true
+  },
+  {
+   "id": "first_1",
+   "text": {
+    "ko": "「그 단서는 적어 둘게요.」 이세른이 여백에 한 줄을 더합니다. 「다만 정확히 하자면, 모른다는 것도 알고 있었어요.」",
+    "en": "\"I'll note that qualification.\" Isern adds a line in the margin. \"Though to be exact, you also knew that you didn't know.\""
+   },
+   "end": true
+  },
+  {
+   "id": "first_2",
+   "text": {
+    "ko": "이세른이 수첩을 덮습니다. 「맞아요. 별은 적어 두면 돌아오는데.」 그 뒤로 수첩은 보이지 않습니다. 적기를 멈췄는지는 알 수 없습니다.",
+    "en": "Isern shuts the notebook. \"Quite so. Stars come back, if you write them down.\" You don't see the notebook again. Whether she has stopped writing in it, you can't tell."
+   },
+   "end": true
+  },
+  {
+   "id": "second",
+   "text": {
+    "ko": "이세른의 수첩이 다시 나와 있습니다. 이번에는 펴지 않습니다. 「내가 셈을 지운 사람이라는 건 당신도 알 거예요. 무엇을 지웠는지 모르니까, 옆에 있는 사람을 기준점으로 삼을 수밖에 없어요. [slow]그런데 기준점이 움직이고 있어요.[/slow]」",
+    "en": "Isern's notebook is out again. This time she doesn't open it. \"You know that I am someone who has erased her own work. I don't know what I erased, so I have no choice but to take the person beside me as my fixed point. [slow]And my fixed point is moving.[/slow]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "내가 어긋나면 고쳐 줘요. 나도 당신을 고칠게요.",
+      "en": "Correct me when I drift. I'll do the same for you."
+     },
+     "check": {
+      "ability": "int",
+      "skill": "insight",
+      "dc": 13
+     },
+     "success": "second_0",
+     "fail": "second_0_no"
+    },
+    {
+     "favor": {
+      "isern": 3
+     },
+     "text": {
+      "ko": "흔들린 거 알아요. 미안해요.",
+      "en": "I know I've drifted. I'm sorry."
+     },
+     "goto": "second_1"
+    },
+    {
+     "favor": {
+      "isern": -5
+     },
+     "text": {
+      "ko": "나를 기준으로 삼으라고 한 적 없어요.",
+      "en": "I never asked to be your fixed point."
+     },
+     "goto": "second_2"
+    }
+   ]
+  },
+  {
+   "id": "second_0",
+   "text": {
+    "ko": "이세른이 한참 만에 고개를 끄덕입니다. 「두 점이 서로를 재면, 적어도 거리는 알 수 있죠.」 그러고는 수첩의 새 장을 폅니다. 첫 줄에 날짜만 적고, 나머지는 비워 둡니다.",
+    "en": "It is some time before Isern nods. \"If two points measure each other, one can at least know the distance.\" Then she turns to a new page. She writes only the date on the first line, and leaves the rest empty."
+   },
+   "effects": [
+    {
+     "type": "favor",
+     "who": "isern",
+     "add": 10
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "second_0_no",
+   "text": {
+    "ko": "「좋은 문장이에요. 증명은 없지만요.」 이세른이 수첩을 품에 넣습니다.",
+    "en": "\"A well-made sentence. There's no proof, though.\" Isern puts the notebook inside her coat."
+   },
+   "end": true
+  },
+  {
+   "id": "second_1",
+   "text": {
+    "ko": "「사과는 값이 아니라 방향이에요. 다음 관측까지 기다려 볼게요.」",
+    "en": "\"An apology isn't a value, it's a direction. I'll wait for the next observation.\""
+   },
+   "end": true
+  },
+  {
+   "id": "second_2",
+   "text": {
+    "ko": "「그랬죠. 정확한 지적이에요.」 이세른의 문장은 흠잡을 데가 없습니다. 화가 난 모양입니다.",
+    "en": "\"You did not. That is an accurate correction.\" There's nothing wrong with the sentence anywhere. She must be angry."
+   },
+   "end": true
+  },
+  {
+   "id": "last",
+   "text": {
+    "ko": "이세른이 짐을 정리해 두었습니다. 편지지 묶음이 맨 위에 있습니다. 「결론이 나왔어요. 내가 예전에 어떤 사람이었는지는 몰라도, 당신 곁에 계속 있으면 [drop]그 사람이 될 것 같아요.[/drop] 그건 피하고 싶어요. 근거는 이 수첩 한 권이에요.」",
+    "en": "Isern has put her things in order. The sheaf of letter paper is on top. \"I have reached a conclusion. I don't know what sort of person I used to be, but if I stay beside you, [drop]I think I shall become her.[/drop] I would rather not. My evidence is this notebook, all of it.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "그 수첩, 저한테 주고 가요. 읽을게요.",
+      "en": "Leave the notebook with me. I'll read it."
+     },
+     "goto": "last_0"
+    },
+    {
+     "text": {
+      "ko": "마렌에게 안부 전해요.",
+      "en": "Give Maren my regards."
+     },
+     "goto": "last_1"
+    }
+   ]
+  },
+  {
+   "id": "last_0",
+   "text": {
+    "ko": "이세른이 망설이다 수첩을 내밀지만, 마지막 장은 찢어서 가져갑니다. 「거기에는 맞은 것도 몇 개 있어요. 그건 내가 가질게요.」",
+    "en": "Isern hesitates, then holds the notebook out. She tears off the last page and keeps it. \"There were a few you got right. Those I shall take with me.\""
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "isern_walked_out"
+    },
+    {
+     "type": "leave_party",
+     "who": "isern"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "last_1",
+   "text": {
+    "ko": "「…네. 첫 줄에 쓸게요.」 이세른이 편지지를 품에 안고 걸어갑니다. 한 번 멈춰 서서 무언가를 고쳐 적고, 다시 걷습니다.",
+    "en": "\"...Yes. I'll put it in the first line.\" Isern walks away with the letter paper held to her chest. She stops once to correct something, and goes on."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "isern_walked_out"
+    },
+    {
+     "type": "leave_party",
+     "who": "isern"
+    }
+   ],
+   "end": true
+  }
+ ]
+}

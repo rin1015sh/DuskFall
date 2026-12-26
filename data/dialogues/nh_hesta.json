@@ -11,40 +11,40 @@
     {"id": "greet", "text": {"ko": "젊은 여자가 샌들을 깁고 있습니다. 한 켤레는 다 됐고, 다른 한 켤레에는 아직 끈이 없습니다. 「올라가요? 그럼 사람 하나만 찾아 줘요. [b]욜 하른.[/b] 엿새 전에 올라갔어요. 손등에 그 해가 있는데, 정오에 태우면 없어진대서. [shake]태우면요.[/shake] 그걸 또 믿고.」 바늘이 가죽을 푹 뚫습니다. 아무래도 가죽에 화풀이를 하는 것 같습니다.", "en": "A young woman is mending sandals. One pair is finished, and the other still has no straps. \"Going up? Then find someone for me. [b]Yol Harn.[/b] He went up six days ago. He has that sun on his hand, and they told him noon would burn it off. [shake]Burn it off.[/shake] And he believed them.\" The needle punches through the leather. It looks very much as if the leather is taking the blame."}, "options": [
       {"text": {"ko": "내려온 사람은 있어요?", "en": "Has anyone come back down?"}, "goto": "down"},
       {"text": {"ko": "(손등을 보인다) 이 표식이요?", "en": "(Show your hand) This mark?"}, "goto": "mark"},
-      {"text": {"ko": "찾아볼게요.", "en": "We'll look for him."}, "goto": "bye", "effects": [{"type": "set_flag", "flag": "nh_hesta_met"}]},
+      {"marks": ["mercy"], "text": {"ko": "찾아볼게요.", "en": "We'll look for him."}, "goto": "bye", "effects": [{"type": "set_flag", "flag": "nh_hesta_met"}]},
       {"text": {"ko": "끈이 모자라면 두 가닥을 엇갈려 꿰 봐요. 하나로도 버텨요.", "en": "If you're short on strap, try crossing two strands. One length will hold."}, "requires": ["background:guild_crafter|background:village_champion|species:gnome", "!tl_strap_said"], "goto": "tl_strap"}
     ]},
     {"id": "down", "text": {"ko": "헤스타의 바늘이 멎습니다. 「노나 할머니는 다들 산 너머로 내려간대요. 나은 사람은 좋은 데로 간다고. 좋은 데 가는데 신발은 왜 두고 가요? [shake]말이 돼요, 그게?[/shake]」", "en": "Hesta's needle stops. \"Nona says they all go down the far side. The cured go on to better places. Then why leave their shoes? [shake]Does that make any sense to you?[/shake]\""}, "options": [
-      {"text": {"ko": "안 되죠. 가서 볼게요.", "en": "No. It doesn't. We'll go and see."}, "goto": "bye", "effects": [{"type": "set_flag", "flag": "nh_hesta_met"}]}
+      {"marks": ["mercy"], "text": {"ko": "안 되죠. 가서 볼게요.", "en": "No. It doesn't. We'll go and see."}, "goto": "bye", "effects": [{"type": "set_flag", "flag": "nh_hesta_met"}]}
     ]},
     {"id": "mark", "text": {"ko": "헤스타가 당신의 손을 덥석 잡고 엄지로 표식을 문질러 봅니다. 물론 지워지지 않습니다. 「[sad]욜은 밤마다 이걸 씻었어요. 피가 나도록요. 나는 있어도 된다고, 입이 닳게 말했어요. 자기가 안 된대요. [shake]누구 맘대로.[/shake][/sad]」", "en": "Hesta grabs your hand and rubs at the mark with her thumb. It doesn't come off, of course. \"[sad]Yol washed his every night until it bled. I told him I didn't mind it, I told him till I was hoarse. He said he did. [shake]As if it were only up to him.[/shake][/sad]\""}, "options": [
-      {"text": {"ko": "욜 하른이라고 했죠. 찾아볼게요.", "en": "Yol Harn, you said. We'll look for him."}, "goto": "bye", "effects": [{"type": "set_flag", "flag": "nh_hesta_met"}]}
+      {"marks": ["mercy"], "text": {"ko": "욜 하른이라고 했죠. 찾아볼게요.", "en": "Yol Harn, you said. We'll look for him."}, "goto": "bye", "effects": [{"type": "set_flag", "flag": "nh_hesta_met"}]}
     ]},
     {"id": "again", "text": {"ko": "끈 없는 샌들은 아직 그대로 놓여 있습니다. 헤스타가 당신을 올려다봅니다. 「[wary]…[tremble]있어요?[/tremble][/wary]」", "en": "The second pair of sandals is lying where it was, still without straps. Hesta looks up at you. \"[wary]...[tremble]Is he there?[/tremble][/wary]\""}, "options": [
       {"text": {"ko": "참회방에 있어요. 살아 있고요.", "en": "He's in the penance room. He's alive."}, "requires": ["nh_yol_met", "!nh_yol_free"], "goto": "alive"},
       {"reply": {"ko": "헤스타는 고개만 끄덕이고 다시 바늘을 듭니다. 「…빨리요.」", "en": "Hesta only nods and picks up her needle again. \"...Be quick.\""}, "text": {"ko": "아직 찾는 중이에요.", "en": "We're still looking."}, "goto": "bye"}
     ]},
     {"id": "alive", "text": {"ko": "헤스타가 벌떡 일어섰다가 도로 주저앉습니다. 「[sad]됐어요. [tremble]살았으면 됐어.[/tremble] …나는 못 올라가요. 내가 가면 데리러 온 줄 알고 더 안 내려와요. 그런 인간이에요. 그러니까 그쪽이 가요. 내가 화났다고 해요.[/sad]」", "en": "Hesta springs to her feet, and then drops back down again. \"[sad]Fine. [tremble]Alive is enough.[/tremble] ...I can't go up. If I do, he'll think he's being fetched and dig in. That's the sort he is. So you go. Tell him I'm angry.[/sad]\""}, "options": [
-      {"reply": {"ko": "「끌 때 머리는 부딪쳐도 돼요. 발은 말고요. 신발을 신겨야 하니까.」 헤스타가 끈 없는 샌들을 무릎에 올리고 다시 바늘을 듭니다.", "en": "\"If you have to drag him, you can knock his head. Not his feet. I've got shoes to put on those.\" Hesta sets the strapless sandals on her knee and picks up the needle again."}, "text": {"ko": "끌고라도 내려올게요.", "en": "We'll drag him down if we have to."}, "goto": "bye"}
+      {"marks": ["mercy"], "reply": {"ko": "「끌 때 머리는 부딪쳐도 돼요. 발은 말고요. 신발을 신겨야 하니까.」 헤스타가 끈 없는 샌들을 무릎에 올리고 다시 바늘을 듭니다.", "en": "\"If you have to drag him, you can knock his head. Not his feet. I've got shoes to put on those.\" Hesta sets the strapless sandals on her knee and picks up the needle again."}, "text": {"ko": "끌고라도 내려올게요.", "en": "We'll drag him down if we have to."}, "goto": "bye"}
     ]},
     {"id": "home", "text": {"ko": "욜과 헤스타가 한 뼘쯤 사이를 두고 나란히 앉아 있습니다. 헤스타가 욜의 손을 끌어다 제 무릎에 올리는데, 하필 표식이 있는 쪽입니다. 「[smile]이거 가져가요. 이이 주려고 지었는데, 발이 퉁퉁 부어서 안 들어가요. 맨발로 좀 걸어 보라죠.[/smile]」", "en": "Yol and Hesta are sitting side by side with a hand's breadth between them. She reaches over and pulls his hand onto her knee, and of the two she has picked the marked one. \"[smile]Take these. I made them for him, but his feet have swollen and they won't go on. Let him walk barefoot a while.[/smile]\""}, "options": [
       {"text": {"ko": "(샌들을 받는다)", "en": "(Take the sandals)"}, "effects": [{"type": "set_flag", "flag": "nh_hesta_reunited"}, {"type": "give_item", "item": "thousand_step_sandals"}, {"type": "xp", "add": 75}, {"type": "end"}]}
     ]},
     {"id": "ash", "text": {"ko": "헤스타는 당신의 얼굴부터 살핍니다. 아직 아무것도 묻지 않았는데, 손에 든 샌들을 먼저 내려놓습니다. 「…[tremble]산 너머로 갔어요?[/tremble]」", "en": "Hesta searches your face first. She hasn't asked you anything yet, and already she has put the sandals down. \"...[tremble]Did he go down the far side?[/tremble]\""}, "options": [
-      {"text": {"ko": "정오에 들어갔어요. 거기서 돌아온 사람은… 없어요.", "en": "He went into the noon. No one... no one comes back from it."}, "goto": "truth"},
-      {"text": {"ko": "네. 다 나아서 동쪽으로 갔어요.", "en": "Yes. He was cured. He went east."}, "check": {"ability": "cha", "skill": "deception", "dc": 13}, "success": "lie", "fail": "seen"}
+      {"marks": ["honesty"], "text": {"ko": "정오에 들어갔어요. 거기서 돌아온 사람은… 없어요.", "en": "He went into the noon. No one... no one comes back from it."}, "goto": "truth"},
+      {"marks": ["deceit"], "text": {"ko": "네. 다 나아서 동쪽으로 갔어요.", "en": "Yes. He was cured. He went east."}, "check": {"ability": "cha", "skill": "deception", "dc": 13}, "success": "lie", "fail": "seen"}
     ]},
     {"id": "truth", "text": {"ko": "헤스타는 대답하지 않고, 끈 없는 샌들에 끈을 꿰기 시작합니다. 너무 세게 당기는 바람에 한 가닥이 끊어지고, 그러면 또 처음부터 다시 뀁니다. 다 꿴 샌들은 앞코를 아래로 돌려 계단 끝에 놓아둡니다. 「[sad]…[tremble]내려오는 길은 알아야 할 거 아니에요.[/tremble][/sad]」", "en": "Hesta doesn't answer. She starts lacing straps into the unfinished pair. She pulls so hard that one snaps, and she threads it again. When they're done, she sets them on the edge of the stair with the toes pointing down. \"[sad]...[tremble]Well, he's got to know which way is home, hasn't he?[/tremble][/sad]\""}, "options": [
-      {"text": {"ko": "(곁에 앉아 있는다)", "en": "(Sit with her a while)"}, "effects": [{"type": "set_flag", "flag": "nh_hesta_truth"}, {"type": "xp", "add": 45}, {"type": "give_item", "item": "ash_glass_beads"}, {"type": "end"}]}
+      {"marks": ["mercy"], "text": {"ko": "(곁에 앉아 있는다)", "en": "(Sit with her a while)"}, "effects": [{"type": "set_flag", "flag": "nh_hesta_truth"}, {"type": "xp", "add": 45}, {"type": "give_item", "item": "ash_glass_beads"}, {"type": "end"}]}
     ]},
     {"id": "seen", "text": {"ko": "헤스타가 샌들을 내려놓습니다. 당신 얼굴에서 벌써 다 읽은 모양입니다. 「[stern]그 얼굴로 동쪽이래. 봐주지 마요. 다들 나만 보면 봐줘요. [slow]진짜를 말해요.[/slow] 들을 테니까.[/stern]」", "en": "Hesta puts the sandals down. She seems to have read it all in your face already. \"[stern]East. With that face. Don't be kind to me. Everyone here is so kind to me. [slow]Tell me the real one.[/slow] I'll hear it.[/stern]\""}, "options": [
-      {"text": {"ko": "…정오에 들어갔어요. 돌아온 사람은 없어요.", "en": "...He went into the noon. No one comes back from it."}, "goto": "truth"}
+      {"marks": ["honesty"], "text": {"ko": "…정오에 들어갔어요. 돌아온 사람은 없어요.", "en": "...He went into the noon. No one comes back from it."}, "goto": "truth"}
     ]},
     {"id": "lie", "text": {"ko": "「[sad]동쪽. …동쪽.[/sad]」 헤스타가 그 말을 몇 번 입에 굴려 보더니 웃습니다. 「[smile]말도 없이. 만나면 가만 안 둬.[/smile]」 헤스타는 그날로 짐을 싸서 샌들 두 켤레를 들고 동쪽 길로 떠납니다. 처마 사람들은 아무 말 없이 빵 굽는 연기만 쳐다봅니다.", "en": "\"[sad]East. ...East.[/sad]\" Hesta tries the word a few times, and then she smiles. \"[smile]Without a word to me. Wait till I get hold of him.[/smile]\" That same day she packs up and takes the east road, carrying two pairs of sandals. The others under the eaves say nothing, and keep their eyes on the oven smoke."}, "options": [
-      {"text": {"ko": "(보낸다)", "en": "(Let her go)"}, "effects": [{"type": "set_flag", "flag": "nh_hesta_lie"}, {"type": "xp", "add": 30}, {"type": "end"}]}
+      {"marks": ["deceit"], "text": {"ko": "(보낸다)", "en": "(Let her go)"}, "effects": [{"type": "set_flag", "flag": "nh_hesta_lie"}, {"type": "xp", "add": 30}, {"type": "end"}]}
     ]},
     {"id": "after", "text": {"ko": "헤스타가 고개를 들고 계단 쪽을 봅니다. 「계단이 조용하네요. 이제 신발 치워도 되겠어요.」", "en": "Hesta lifts her head and looks over at the stair. \"The stair's quiet. I suppose we can take the shoes in now.\""}, "options": [
-      {"text": {"ko": "같이 치워요.", "en": "I'll give you a hand."}, "effects": [{"type": "end"}]}
+      {"marks": ["mercy"], "text": {"ko": "같이 치워요.", "en": "I'll give you a hand."}, "effects": [{"type": "end"}]}
     ]},
     {"id": "after_truth", "text": {"ko": "계단 끝에 샌들 한 켤레가 놓여 있습니다. 날마다 헤스타가 털어 주는지, 먼지 하나 앉지 않았습니다.", "en": "A pair of sandals stands at the edge of the stair. There isn't a speck of dust on them, because Hesta brushes them off every day."}, "options": [
       {"text": {"ko": "(지나간다)", "en": "(Move on)"}, "effects": [{"type": "end"}]}

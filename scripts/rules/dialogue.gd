@@ -16,6 +16,7 @@ const TalkTokens := preload("res://scripts/rules/talk_tokens.gd")
 const Bells := preload("res://scripts/rules/bells.gd")
 const Law := preload("res://scripts/rules/law.gd")
 const Deeds := preload("res://scripts/rules/deeds.gd")
+const Favor := preload("res://scripts/rules/favor.gd")
 
 const ATTITUDE_DC := {"friendly": -5, "indifferent": 0, "hostile": 5}
 ## 캠프 대기 동료와의 대화 첫 노드에 엔진이 덧붙이는 '파티 교대' 선택지 번호(companion_talk.gd)
@@ -196,6 +197,9 @@ func choose(index: int, opts: Dictionary = {}) -> Dictionary:
 	if not _open(o):
 		return {"ok": false, "reason": "고를 수 없다"}
 	history.append({"node": node_id, "option": index})
+	Favor.hear(world, o, "%s/%d" % [data["id"], hash(str(o["text"]["ko"]))], npc)  # 고른 말을 곁의 동료가 듣는다 — 같은 대화의 같은 말은 한 번만
+	if str(data["id"]).begins_with("favor_"):
+		Favor.settle(world, str(data["id"]).trim_prefix("favor_"))
 	var res := {"ok": true}
 	var next: String = o.get("goto", "")
 	if o.has("check"):
@@ -361,7 +365,9 @@ func _apply(effects: Array) -> void:
 			"pocket":
 				load("res://scripts/rules/pickpocket.gd").act(world, str(e["do"]), npc)
 			"regard":
-				Deeds.mark(world, e["marks"], false, false, str(e.get("who", "")))
+				Deeds.mark(world, e["marks"], false, false, str(e.get("who", "")), Favor.WORD)
+			"favor":  # 한 사람의 호감도를 바로(따지는 자리의 대답, 동료 이야기의 고비)
+				Favor.add(world, str(e["who"]), int(e["add"]), load("res://scripts/rules/party_leave.gd").find(world, str(e["who"])))
 			"standing":
 				Deeds.shift(world, str(e["community"]), int(e["add"]), e.get("why", {}))
 			"xp":

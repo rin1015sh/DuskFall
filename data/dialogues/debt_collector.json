@@ -34,6 +34,7 @@
       },
       "options": [
         {
+          "marks": ["order"],
           "fail_reply": {"ko": "「서명은 영주님이 하셨지요. 그런데 미뤄진 건 여러분 때문이에요. 장부에는 미루게 한 분도 적는답니다.」 페넬이 읽던 쪽에 끈을 끼우고 장부를 덮습니다. 「[stern]'징수 곤란.' 이제 저녁이 직접 받으러 와요.[/stern]」", "en": "\"His lordship signed, yes. But it was deferred on your account, and the ledger lists whoever caused the delay as well.\" Fennel lays a ribbon in the page and closes the book. \"[stern]'Collection difficult.' Now the evening comes for it in person.[/stern]\""}, "text": {
             "ko": "빚은 영주가 졌잖아요. 서명한 사람한테 가서 받아요.",
             "en": "The debt's the lord's. Go and collect from the one who signed."
@@ -47,6 +48,7 @@
           "fail": "fight"
         },
         {
+          "marks": ["deceit"],
           "fail_reply": {"ko": "페넬은 영수증을 끝까지 읽더니 반듯하게 접어 당신에게 돌려줍니다. 「잘 쓰셨네요. 그런데 영수증은 저희가 드리는 거예요. 저는 이걸 써 드린 적이 없고요. '징수 곤란.' [slow]이제 저녁이 직접 받으러 와요.[/slow]」", "en": "Fennel reads the receipt to the end, folds it neatly and hands it back to you. \"Nicely written. But receipts are what we issue, and I never issued this one. 'Collection difficult.' [slow]Now the evening comes for it in person.[/slow]\""}, "text": {
             "ko": "여기 영수증이에요. 영주가 벌써 치렀어요.",
             "en": "Here's the receipt. The lord's already paid."
@@ -60,6 +62,8 @@
           "fail": "fight"
         },
         {
+          "marks": ["cruelty"],
+          "favor": {"orso": -10},
           "text": {
             "ko": "[오르소] 이 사람으로 하죠. 오르소요. 반쪽 해도 있어요.",
             "en": "[Orso] Put this one down. Orso. He's got the half-sun."
@@ -70,6 +74,7 @@
           "goto": "give_orso"
         },
         {
+          "marks": ["sacrifice"],
           "text": {
             "ko": "장부 내려놔. 한 명도 못 데려가.",
             "en": "Put the ledger down. You're not taking anyone."

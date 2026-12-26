@@ -22,6 +22,8 @@
       },
       "options": [
         {
+          "marks": ["honesty"],
+          "favor": {"isern": 1},
           "text": {
             "ko": "봉인을 깨요. 알아야 고칠 수 있어요.",
             "en": "Break the seal. You can't correct what you don't know."
@@ -29,6 +31,8 @@
           "goto": "restored"
         },
         {
+          "marks": ["mercy"],
+          "favor": {"isern": 1},
           "text": {
             "ko": "태워요. 지금의 당신으로 충분해요.",
             "en": "Burn it. Who you are now is enough."
@@ -36,6 +40,8 @@
           "goto": "burned"
         },
         {
+          "marks": ["freedom"],
+          "favor": {"isern": 3},
           "text": {
             "ko": "당신이 당신한테 쓴 편지예요. 당신이 정해요.",
             "en": "You wrote it to yourself. You decide."
@@ -58,6 +64,7 @@
       },
       "options": [
         {
+          "marks": ["honesty"],
           "text": {
             "ko": "그럼 깨요.",
             "en": "Then break it."
@@ -65,6 +72,7 @@
           "goto": "restored"
         },
         {
+          "marks": ["mercy"],
           "text": {
             "ko": "그럼 태워요.",
             "en": "Then burn it."

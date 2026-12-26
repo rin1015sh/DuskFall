@@ -11,25 +11,25 @@
    {"text": {"ko": "왜 온 거예요?", "en": "Why did you come?"}, "goto": "why"},
    {"text": {"ko": "같이 가요. 이번엔 걸어야 할 줄도 없잖아요.", "en": "Come with us. There's no line for you to walk beside, this time."}, "requires": ["cool:iren"], "goto": "price"},
    {"text": {"ko": "같이 가요. 이번엔 걸어야 할 줄도 없잖아요.", "en": "Come with us. There's no line for you to walk beside, this time."}, "requires": ["!cool:iren"], "goto": "join"},
-   {"text": {"ko": "저녁의 집으로 돌아가요. 여기 있을 사람이 아니에요.", "en": "Go back to the House. You don't belong here."}, "goto": "home"},
+   {"favor": {"iren": -1}, "text": {"ko": "저녁의 집으로 돌아가요. 여기 있을 사람이 아니에요.", "en": "Go back to the House. You don't belong here."}, "goto": "home"},
    {"text": {"ko": "불 쬐고 있어요. 나중에 얘기해요.", "en": "Warm yourself. We'll talk later."}, "goto": "leave"}
   ]},
   {"id": "why", "text": {"ko": "「여쭤본 분이 당신뿐이라서요.」 이렌은 자기 손바닥을 들여다봅니다. 「원장님은 늘 정해 주셨고, 저는 그게 편했어요. 그런데 오늘은 손을 잡으면서 자꾸 생각이 났어요. 이분은 어떻게 하고 싶으실까. [tremble]십 년 동안 한 번도 안 여쭤봤더라고요.[/tremble]」", "en": "\"Because you were the one who was there.\" Iren studies his own palm. \"The Abbess always decided for me, and that was easier. But today, every hand I took, I kept thinking. What does this one want? [tremble]Ten years, and I'd never once asked.[/tremble]\""}, "options": [
    {"text": {"ko": "같이 가요. 이번엔 걸어야 할 줄도 없잖아요.", "en": "Come with us. There's no line for you to walk beside, this time."}, "requires": ["cool:iren"], "goto": "price"},
    {"text": {"ko": "같이 가요. 이번엔 걸어야 할 줄도 없잖아요.", "en": "Come with us. There's no line for you to walk beside, this time."}, "requires": ["!cool:iren"], "goto": "join"},
-   {"text": {"ko": "저녁의 집으로 돌아가요. 여기 있을 사람이 아니에요.", "en": "Go back to the House. You don't belong here."}, "goto": "home"},
+   {"favor": {"iren": -1}, "text": {"ko": "저녁의 집으로 돌아가요. 여기 있을 사람이 아니에요.", "en": "Go back to the House. You don't belong here."}, "goto": "home"},
    {"text": {"ko": "불 쬐고 있어요. 나중에 얘기해요.", "en": "Warm yourself. We'll talk later."}, "goto": "leave"}
   ]},
   {"id": "price", "text": {"ko": "이렌은 고개를 젓지도, 끄덕이지도 않습니다. 「이백 냥이요. 받으셨잖아요. 나쁘다는 말이 아니에요. 저는 이백 냥이 어떤 건지 잘 몰라서요. [slow]그건, 무거워요?[/slow]」", "en": "Iren neither shakes his head nor nods. \"The two hundred gold. You took it. I'm not saying that's wrong. I don't really know what two hundred is. [slow]Is it heavy?[/slow]\""}, "options": [
-   {"text": {"ko": "무거워요. 생각보다 훨씬.", "en": "It is. Much more than I thought."}, "goto": "join"},
-   {"text": {"ko": "가벼워요. 벌써 반은 썼어요.", "en": "It's light. I've spent half already."}, "goto": "light"},
-   {"text": {"ko": "그건 당신이 상관할 일이 아니에요.", "en": "That's none of your business."}, "goto": "light"}
+   {"marks": ["honesty"], "favor": {"iren": 1}, "text": {"ko": "무거워요. 생각보다 훨씬.", "en": "It is. Much more than I thought."}, "goto": "join"},
+   {"marks": ["cruelty"], "favor": {"iren": -2}, "text": {"ko": "가벼워요. 벌써 반은 썼어요.", "en": "It's light. I've spent half already."}, "goto": "light"},
+   {"favor": {"iren": -1}, "text": {"ko": "그건 당신이 상관할 일이 아니에요.", "en": "That's none of your business."}, "goto": "light"}
   ]},
   {"id": "light", "text": {"ko": "「그렇구나.」 이렌은 정말로 몰랐던 것을 배운 얼굴입니다. 「그럼 오늘은 같이 못 가겠어요. 저는 이제 막 무거워졌거든요. [sad]한 밤만 더 여기 있어도 될까요. 돌아가는 길이 어두워서요.[/sad]」", "en": "\"I see.\" Iren looks as if he has truly just learned something. \"Then I can't come with you today. I've only just started to feel the weight. [sad]May I stay one more night? The way back is dark.[/sad]\""}, "effects": [{"type": "set_flag", "flag": "wait_iren"}, {"type": "set_flag", "flag": "iren_weighed"}], "end": true},
   {"id": "waiting", "text": {"ko": "이렌은 눈을 뜬 채 불을 보고 있습니다. 「[whisper]아직 밤이에요. 조금만 더 생각할게요.[/whisper]」", "en": "Iren is watching the fire with his eyes open. \"[whisper]It's still night. Let me think a little longer.[/whisper]\""}, "end": true},
   {"id": "morning", "text": {"ko": "이렌이 담요를 네모나게 개어 놓고 당신을 기다리고 있습니다. 「하룻밤 생각했어요. 안 무거운 분 옆에도, 무거운 사람이 하나는 있어야 할 것 같아서요. 제가 할게요, 그거.」", "en": "Iren has folded his blanket into a neat square and is waiting for you. \"I thought about it all night. If someone doesn't feel the weight, there ought to be someone beside them who does. I could do that.\""}, "options": [
    {"text": {"ko": "그래요. 같이 가요.", "en": "All right. Come with us."}, "goto": "join"},
-   {"text": {"ko": "저녁의 집으로 돌아가요.", "en": "Go back to the House."}, "goto": "home"},
+   {"favor": {"iren": -1}, "text": {"ko": "저녁의 집으로 돌아가요.", "en": "Go back to the House."}, "goto": "home"},
    {"text": {"ko": "아직 모르겠어요.", "en": "I'm still not sure."}, "goto": "leave"}
   ]},
   {"id": "join", "text": {"ko": "이렌이 숨을 들이쉽니다. 이번에는 끝까지 들이쉬고, 내쉽니다. 「[smile]경계 안까지 같이 갈게요. 원장님께 소개해 드릴게요. 낙인을 거둬 주실 거예요.[/smile] …그리고 저도, 여쭤볼 게 생겼어요. 원장님께요.」", "en": "Iren draws a breath. This time he draws it all the way in, and lets it go. \"[smile]I'll come with you into the border. I'll introduce you to the Abbess. She'll lift your marks.[/smile] ...And there's something I'd like to ask her, now. For myself.\""}, "effects": [{"type": "set_flag", "flag": "iren_recruited"}, {"type": "recruit"}], "end": true},

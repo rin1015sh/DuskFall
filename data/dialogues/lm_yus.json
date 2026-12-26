@@ -6,8 +6,8 @@
  "attitude": "friendly",
  "start": "a",
  "nodes": [
-  {"id": "a", "text": {"ko": "유스가 말을 하는데, 이제는 말이 제때 끝납니다. 그게 스스로도 놀라운지 눈이 동그래집니다. 「[surprise][b]물.[/b] …맛있다. 이 말 한 달 전부터 하고 싶었어요.[/surprise]」", "en": "Yus speaks, and now the word ends when it should. His eyes go round, as if he's the one most surprised by it. \"[surprise][b]Water.[/b] ...It's good. I've been wanting to say that for a month.[/surprise]\""}, "options": [{"text": {"ko": "느린 동안에는 뭐가 보였어요?", "en": "What did you see while you were slow?"}, "goto": "b"}, {"text": {"ko": "천천히 마셔요. 아니, 빨리 마셔도 돼요.", "en": "Take your time with it. Or don't. You can gulp it now."}, "effects": [{"type": "end"}]}], "pose": "startle"},
-  {"id": "b", "text": {"ko": "「[smile]다리야가요. 번개처럼 왔다 갔다 했어요. 울다가 웃다가 자다가. 저는 '물' 하나 말하는 동안 다 봤어요.[/smile]」", "en": "\"[smile]Dariya. Back and forth like lightning. Crying, laughing, sleeping. I saw all of it in the time it took me to say one word.[/smile]\""}, "options": [{"text": {"ko": "이제는 둘이 같은 빠르기네요.", "en": "Now you're both at the same speed."}, "effects": [{"type": "end"}]}]}
+  {"id": "a", "text": {"ko": "유스가 말을 하는데, 이제는 말이 제때 끝납니다. 그게 스스로도 놀라운지 눈이 동그래집니다. 「[surprise][b]물.[/b] …맛있다. 이 말 한 달 전부터 하고 싶었어요.[/surprise]」", "en": "Yus speaks, and now the word ends when it should. His eyes go round, as if he's the one most surprised by it. \"[surprise][b]Water.[/b] ...It's good. I've been wanting to say that for a month.[/surprise]\""}, "options": [{"text": {"ko": "느린 동안에는 뭐가 보였어요?", "en": "What did you see while you were slow?"}, "goto": "b"}, {"marks": ["mercy"], "text": {"ko": "천천히 마셔요. 아니, 빨리 마셔도 돼요.", "en": "Take your time with it. Or don't. You can gulp it now."}, "effects": [{"type": "end"}]}], "pose": "startle"},
+  {"id": "b", "text": {"ko": "「[smile]다리야가요. 번개처럼 왔다 갔다 했어요. 울다가 웃다가 자다가. 저는 '물' 하나 말하는 동안 다 봤어요.[/smile]」", "en": "\"[smile]Dariya. Back and forth like lightning. Crying, laughing, sleeping. I saw all of it in the time it took me to say one word.[/smile]\""}, "options": [{"marks": ["mercy"], "text": {"ko": "이제는 둘이 같은 빠르기네요.", "en": "Now you're both at the same speed."}, "effects": [{"type": "end"}]}]}
  ],
  "source": "original"
 }

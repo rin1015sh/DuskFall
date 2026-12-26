@@ -18,6 +18,7 @@ const MAX_ROWS := 5
 const ROW_W := 260.0
 
 var feed: VBoxContainer
+var favor: VBoxContainer  # 왼쪽 위: 동료의 호감도(favor_feed.gd)
 var big_box: VBoxContainer
 var _big: Dictionary = {}  # 열쇠 → {label, n, base, timer}
 var error_label: Label
@@ -41,6 +42,9 @@ func _ready() -> void:
 	feed.add_theme_constant_override("separation", 4)
 	feed.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(feed)
+	favor = preload("res://scenes/ui/favor_feed.gd").new()
+	favor.position = Vector2(94, 92)  # 파티 초상 줄 오른쪽
+	add_child(favor)
 	big_box = VBoxContainer.new()
 	big_box.anchor_left = 0.5
 	big_box.anchor_right = 0.5

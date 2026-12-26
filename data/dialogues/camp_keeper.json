@@ -73,6 +73,7 @@
       },
       "options": [
         {
+          "marks": ["mercy"],
           "text": {
             "ko": "고마워요. 정말로요.",
             "en": "Thank you. I mean it."

@@ -171,8 +171,6 @@ const TEXT := {
 	"brand_glow_1": {"ko": "손등의 반원이 가끔 미지근하다.", "en": "The half-circle on the hand is warm now and then."},
 	"brand_glow_2": {"ko": "손등의 반원에 불빛이 남아 있다.", "en": "A light lingers in the half-circle on the hand."},
 	"brand_glow_3": {"ko": "손등의 빛이 손목까지 번졌다.", "en": "The light on the hand has spread to the wrist."},
-	"regard_up": {"ko": "%s: 이 일을 좋게 기억한다", "en": "%s will remember this fondly"},
-	"regard_down": {"ko": "%s: 이 일이 마음에 걸린다", "en": "%s is troubled by this"},
 	"take_all": {"ko": "모두 가져가기", "en": "Take all"},
 	"pick_corpse": {"ko": "시체 챙기기 (%.0f kg)", "en": "Pick up corpse (%.0f kg)"},
 	"loot_empty": {"ko": "비어 있다", "en": "Empty"},

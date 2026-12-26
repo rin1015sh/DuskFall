@@ -57,6 +57,7 @@
           "goto": "mark"
         },
         {
+          "marks": ["mercy"],
           "text": {
             "ko": "그 꽃, 놓아 주세요. 벌써 졌어요.",
             "en": "That flower. Let it go. It's already wilted."

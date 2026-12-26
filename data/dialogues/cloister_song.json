@@ -28,6 +28,8 @@
       },
       "options": [
         {
+          "marks": ["mercy"],
+          "favor": {"bruna": 1},
           "fail_reply": {"ko": "첫 줄은 지난번처럼 잘 맞았는데, 둘째 줄에서 어긋나고 맙니다. 그러자 사제들의 고개가 한꺼번에 이쪽으로 돌아옵니다. 눈마다 호박빛이 타고 있습니다. 「[surprise]이런 염— 아니, 당신은 잘 따라왔어요! 잿개울에선 그걸로 됐는데, 여긴 15년이잖아요. [shout]종![/shout] 안뜰에 떨어진 종을 세워요, 종소리는 알아들을 거예요![/surprise]」", "en": "The first line holds together, just like last time, but the second one slips. Every one of the priests turns its head toward you at once, with amber burning in its eyes. \"[surprise]Oh, for f— no, you followed me fine! It was enough at the roadside, but this lot's waited fifteen years. [shout]The bells![/shout] Right the fallen bells in the court, they'll still know a bell![/surprise]\""}, "text": {
             "ko": "둘이 부르면 장례라면서요. 불러요. 이번에도 따라갈게요.",
             "en": "Sung by two, it's a funeral. You said so. Sing. I'll follow you again."
@@ -44,6 +46,7 @@
           "fail": "off"
         },
         {
+          "marks": ["mercy"],
           "text": {
             "ko": "장례 노래를 불러요. 모르는 데는 흥얼거릴게요.",
             "en": "Sing them the funeral song. I'll hum the parts I don't know."
@@ -60,6 +63,7 @@
           "fail": "off"
         },
         {
+          "marks": ["cruelty"],
           "text": {
             "ko": "노래로 될 상대가 아니에요. 무기 들어요.",
             "en": "They're past singing to. Weapons up."

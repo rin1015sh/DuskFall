@@ -58,6 +58,7 @@
    },
    "options": [
     {
+     "marks": ["mercy"],
      "reply": {"ko": "「네. 비워 둘게요.」 페넬은 바람에 들썩이는 장을 손바닥으로 꾹 누릅니다. 비워 둔 칸이 있는 장인 모양입니다. 「더 보실 게 있으세요? 발밑만 조심하시고요.」", "en": "\"All right. It stays blank.\" Fenel presses a palm down on a page the wind is trying to lift. That must be the one with the empty column. \"Was there anything else? Just mind where you put your feet.\""}, "text": {
       "ko": "그 칸은 비워 둬요.",
       "en": "Leave that one blank."
@@ -74,6 +75,7 @@
    },
    "options": [
     {
+     "marks": ["honesty"],
      "text": {
       "ko": "그 줄에 이름을 적어요. 당신 손으로.",
       "en": "Write a name on that line. In your own hand."
@@ -81,6 +83,7 @@
      "goto": "named"
     },
     {
+     "marks": ["mercy"],
      "text": {
       "ko": "첫 줄 사람들, 깨어났어요. 장부엔 아직 안 적혔겠지만.",
       "en": "The first row woke up. That won't be in your ledger yet."
@@ -163,6 +166,7 @@
    },
    "options": [
     {
+     "marks": ["freedom"],
      "reply": {"ko": "「[surprise]제가요?[/surprise]」 페넬은 펜을 든 채 잠깐 생각하더니, 항목 이름이 들어갈 자리를 자로 반듯하게 비워 둡니다. 「정하는 건 처음이라서요. 시간이 좀 걸리겠어요. 다른 볼일은요?」", "en": "\"[surprise]I do?[/surprise]\" Fenel thinks about it, pen in the air, then rules off a neat space where the name will go. \"I've never been the one to decide. It may take me a while. Was there anything else?\""}, "text": {
       "ko": "항목 이름은 당신이 정해요.",
       "en": "You get to name the heading."
@@ -186,6 +190,7 @@
      "goto": "king_yes"
     },
     {
+     "marks": ["mercy"],
      "text": {
       "ko": "숫자가 아니라 이름이라고요. 당신도 이름을 찾았잖아요.",
       "en": "That they're names, not numbers. You were looking for one yourself."

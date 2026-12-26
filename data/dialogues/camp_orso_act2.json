@@ -26,6 +26,7 @@
       },
       "options": [
         {
+          "favor": {"orso": 1},
           "text": {
             "ko": "엄마가 준 방울을 내줬네.",
             "en": "You gave away your mother's bell."
@@ -36,6 +37,7 @@
           "goto": "confessed"
         },
         {
+          "favor": {"orso": -1},
           "text": {
             "ko": "거짓말, 잘하던데.",
             "en": "You lied well back there."
@@ -46,6 +48,7 @@
           "goto": "lied"
         },
         {
+          "favor": {"orso": -1},
           "text": {
             "ko": "금화로 끝냈네.",
             "en": "So gold settled it."

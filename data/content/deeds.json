@@ -38,6 +38,7 @@
   {
    "id": "d_goblins_sold",
    "flag": "goblins_sold",
+   "size": 10,
    "marks": [
     "cruelty",
     "greed"
@@ -142,6 +143,7 @@
   {
    "id": "d_act1_refugees_saved",
    "flag": "act1_refugees_saved",
+   "size": 10,
    "marks": [
     "sacrifice",
     "mercy"
@@ -159,6 +161,8 @@
   {
    "id": "d_act1_refugees_given",
    "flag": "act1_refugees_given",
+   "size": 10,
+   "favor": {"leonic": -5},
    "marks": [
     "cruelty",
     "order"
@@ -193,6 +197,8 @@
   {
    "id": "d_house_kept_freed",
    "flag": "house_kept_freed",
+   "size": 10,
+   "favor": {"iren": 5},
    "marks": [
     "freedom"
    ],
@@ -209,6 +215,7 @@
   {
    "id": "d_house_protected",
    "flag": "house_protected",
+   "size": 10,
    "marks": [
     "order",
     "mercy"
@@ -226,6 +233,7 @@
   {
    "id": "d_house_seized",
    "flag": "house_seized",
+   "size": 10,
    "marks": [
     "cruelty",
     "greed"
@@ -391,6 +399,7 @@
   {
    "id": "d_lm_market_freed",
    "flag": "lm_market_freed",
+   "size": 10,
    "marks": [
     "freedom"
    ],
@@ -465,6 +474,7 @@
   {
    "id": "d_nh_yol_burned",
    "flag": "nh_yol_burned",
+   "size": 10,
    "marks": [
     "cruelty"
    ],
@@ -480,6 +490,7 @@
   {
    "id": "d_nh_yol_free",
    "flag": "nh_yol_free",
+   "size": 10,
    "marks": [
     "freedom",
     "mercy"
@@ -523,6 +534,7 @@
   {
    "id": "d_sw_ain_ashore",
    "flag": "sw_ain_ashore",
+   "size": 10,
    "marks": [
     "mercy"
    ],
@@ -551,6 +563,7 @@
   {
    "id": "d_lg_sold",
    "flag": "lg_sold",
+   "size": 10,
    "marks": [
     "cruelty",
     "greed"
@@ -565,6 +578,7 @@
   {
    "id": "d_lg_home",
    "flag": "lg_home",
+   "size": 10,
    "marks": [
     "freedom",
     "sacrifice"
@@ -594,6 +608,7 @@
   {
    "id": "d_gw_mother_burned",
    "flag": "gw_mother_burned",
+   "size": 10,
    "marks": [
     "cruelty"
    ],
@@ -624,6 +639,8 @@
   {
    "id": "d_ashcloak_slain",
    "flag": "ashcloak_slain",
+   "size": 10,
+   "favor": {"sayra": -10},
    "marks": [
     "cruelty"
    ],
@@ -639,6 +656,8 @@
   {
    "id": "d_ashcloak_truce",
    "flag": "ashcloak_truce",
+   "size": 10,
+   "favor": {"sayra": 5},
    "marks": [
     "mercy",
     "honesty"
@@ -670,6 +689,7 @@
   {
    "id": "d_sayra_exiled",
    "flag": "sayra_exiled",
+   "favor": {"sayra": 5},
    "marks": [
     "freedom"
    ],
@@ -711,6 +731,8 @@
   {
    "id": "d_torvan_daughter_woken",
    "flag": "torvan_daughter_woken",
+   "size": 10,
+   "favor": {"torvan": 15},
    "marks": [
     "mercy",
     "sacrifice"
@@ -738,6 +760,7 @@
   {
    "id": "d_leonic_stood_by_father",
    "flag": "leonic_stood_by_father",
+   "favor": {"leonic": -5},
    "marks": [
     "order"
    ],
@@ -751,6 +774,7 @@
   {
    "id": "d_leonic_defied_father",
    "flag": "leonic_defied_father",
+   "favor": {"leonic": 10},
    "marks": [
     "freedom"
    ],
@@ -764,6 +788,8 @@
   {
    "id": "d_bruna_goddess_released",
    "flag": "bruna_goddess_released",
+   "size": 10,
+   "favor": {"bruna": 10},
    "marks": [
     "freedom",
     "mercy"
@@ -791,6 +817,8 @@
   {
    "id": "d_olune_given_to_king",
    "flag": "olune_given_to_king",
+   "size": 10,
+   "favor": {"bruna": -20},
    "marks": [
     "order",
     "cruelty"
@@ -804,6 +832,6 @@
   },
   {"id": "d_vs_lamp_carried", "flag": "vs_lamp_carried", "marks": ["mercy"], "standing": {"manor": 1}, "text": {"ko": "바르탄의 집사에게서 등을 넘겨받았다.", "en": "Took the lamp from Vartan's steward."}, "source": "original"},
   {"id": "d_vs_lied_to_steward", "flag": "vs_lied_to_steward", "marks": ["deceit"], "standing": {}, "text": {"ko": "집사에게 다 나갔다고 거짓말했다.", "en": "Told the steward everyone got out. They didn't."}, "source": "original"},
-  {"id": "d_odric_freed_ten", "flag": "odric_freed_ten", "marks": ["freedom"], "standing": {"calledan": 1, "manor": 1}, "text": {"ko": "오드릭이 사슬에 묶인 열 사람의 이름을 불러 풀어 주게 했다.", "en": "Got Odric to name the ten in chains, and free them."}, "source": "original"}
+  {"id": "d_odric_freed_ten", "flag": "odric_freed_ten", "favor": {"leonic": 10}, "marks": ["freedom"], "standing": {"calledan": 1, "manor": 1}, "text": {"ko": "오드릭이 사슬에 묶인 열 사람의 이름을 불러 풀어 주게 했다.", "en": "Got Odric to name the ten in chains, and free them."}, "source": "original"}
  ]
 }

@@ -18,6 +18,7 @@
       },
       "options": [
         {
+          "favor": {"torvan": 3},
           "text": {
             "ko": "새벽 조각을 가져왔어요. 이거면 깨울 수 있어요.",
             "en": "I brought a dawn shard. It can wake her."
@@ -28,6 +29,7 @@
           "goto": "shard"
         },
         {
+          "favor": {"torvan": 1},
           "text": {
             "ko": "같이 가요, 토르방.",
             "en": "Come with us, Torvan."
@@ -35,6 +37,7 @@
           "goto": "no"
         },
         {
+          "favor": {"torvan": -2},
           "text": {
             "ko": "(두고 간다)",
             "en": "(Leave him)"
@@ -51,6 +54,7 @@
       },
       "options": [
         {
+          "favor": {"torvan": 1},
           "text": {
             "ko": "(말없이 물러선다)",
             "en": "(Step back without a word)"

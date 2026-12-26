@@ -18,6 +18,7 @@
    },
    "options": [
     {
+     "marks": ["honesty"],
      "text": {
       "ko": "수문을 닫은 건 오다예요. 우리는 알고도 덮었고요.",
       "en": "It was Oda who closed the gate. We knew, and we covered it up."
@@ -25,6 +26,7 @@
      "goto": "told"
     },
     {
+     "marks": ["honesty"],
      "text": {
       "ko": "쉰셋째는 바엘 둔이에요. 도둑이 아니었어요. 우리가 말을 안 했어요.",
       "en": "The fifty-third is Bael Dunn. He was no thief. We kept that from you."
@@ -32,6 +34,7 @@
      "goto": "told"
     },
     {
+     "marks": ["deceit", "cruelty"],
      "text": {
       "ko": "나이 들면 다들 숫자를 틀려요. 신경 쓰지 마세요.",
       "en": "People lose count when they get old. I wouldn't worry about it."

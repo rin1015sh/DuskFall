@@ -25,6 +25,7 @@
           "goto": "go"
         },
         {
+          "marks": ["mercy"],
           "text": {
             "ko": "빵 식기 전에 드세요. 몸조심하고요.",
             "en": "Eat that before it cools. And take care."

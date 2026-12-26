@@ -43,6 +43,7 @@
    },
    "options": [
     {
+     "favor": {"leonic": 2, "isern": -1},
      "text": {
       "ko": "레오닉 말이 맞아요. 누군가는 세야 해요.",
       "en": "Leonic's right. Someone has to count them."
@@ -50,6 +51,7 @@
      "goto": "with_leaver"
     },
     {
+     "favor": {"isern": 2, "leonic": -1},
      "text": {
       "ko": "이세른은 이미 알아요. 벌은 그걸로 충분해요.",
       "en": "Isern knows. That's punishment enough."
@@ -57,6 +59,7 @@
      "goto": "with_other"
     },
     {
+     "favor": {"leonic": 1, "isern": 1},
      "fail_reply": {"ko": "이세른이 편지지를 접으며 고개를 젓습니다. 이세른: 「난 물려받은 게 아니야. 내 손으로 썼어.」 레오닉: 「예. 그래서 여쭌 것입니다. 저는 제 것이 아닌 줄도 세고 있으니까요.」 두 사람을 한데 묶은 말이 오히려 둘을 갈라놓은 모양입니다. 레오닉이 자리를 뜨고, 그림자는 한 박자 늦게 물러납니다.", "en": "Isern folds her paper and shakes her head. Isern: \"I didn't inherit mine. I wrote it, with this hand.\" Leonic: \"Yes. That is why I asked. I am counting lines that aren't even my own.\" You tried to put the two of them together, and it seems to have pushed them apart. Leonic leaves, and the shadow draws back a beat late."}, "text": {
       "ko": "두 사람 다 남의 장부를 물려받았잖아요. 서로 겨눌 일이 아니에요.",
       "en": "You've both been left with someone else's ledger. Don't point it at each other."
@@ -154,6 +157,8 @@
    },
    "options": [
     {
+     "marks": ["honesty"],
+     "favor": {"leonic": 1},
      "text": {
       "ko": "용서한 적 없어요. 다만 이세른은 지금 고치러 가고 있어요. 차이는 그거 하나예요.",
       "en": "I never said forgiven. Isern's on the way to put it right. That's the one difference."
@@ -161,6 +166,7 @@
      "goto": "calmed2"
     },
     {
+     "favor": {"leonic": -2, "isern": 1},
      "text": {
       "ko": "그건 아버지한테 가서 따져요. 이세른 말고.",
       "en": "Take that up with your father, not Isern."
@@ -168,6 +174,7 @@
      "goto": "warned"
     },
     {
+     "favor": {"leonic": -1},
      "text": {
       "ko": "(대답하지 못한다)",
       "en": "(You have no answer)"
@@ -220,6 +227,7 @@
    },
    "options": [
     {
+     "favor": {"leonic": 2},
      "fail_reply": {"ko": "레오닉이 가방을 고쳐 듭니다. 레오닉: 「[tired]이번에도 달라져야 하는 쪽은 저로군요. 여쭌 것에는 끝내 답이 없으셨고요. …[drop]바르탄은 빼 주십시오.[/drop][/tired]」 레오닉은 돌아보지 않고 떠납니다. 그림자만 한 박자 늦게 손을 흔드는데, 그쪽은 섭섭했던 모양입니다.", "en": "Leonic shifts her grip on the case. Leonic: \"[tired]So once again I am the one who must be different. And what I asked you never did get an answer. ...[drop]Leave off the Vartan, please.[/drop][/tired]\" She goes without looking back. Only the shadow waves, a beat late. That one, it seems, was sorry to go."}, "text": {
       "ko": "하나만 더 달라져 봐요. 남아요.",
       "en": "Be unlike him one more way. Stay."
@@ -236,6 +244,7 @@
      "fail": "goes"
     },
     {
+     "favor": {"leonic": 2},
      "fail_reply": {"ko": "레오닉이 잠깐 망설이다가 고개를 젓습니다. 레오닉: 「[sad]붙잡아 주셔서 감사합니다. 하지만 간다고 해 놓고 남으면, [slow]약속을 지킨다는 그 하나마저 없어집니다.[/slow] …바르탄은 빼고 기억해 주십시오.[/sad]」 레오닉이 길로 나서고, 그림자가 한 박자 늦게 손을 흔듭니다. 그쪽은 섭섭했던 모양입니다.", "en": "Leonic hesitates, then shakes her head. Leonic: \"[sad]Thank you for trying to keep me. But if I say I'm going and then stay, [slow]I lose even that one thing, that I keep my word.[/slow] ...Remember me without the Vartan, please.[/sad]\" She sets off down the road, and a beat late, the shadow waves. That one, it seems, was sorry to go."}, "text": {
       "ko": "하나만 더 달라져 봐요. 남아요.",
       "en": "Be unlike him one more way. Stay."
@@ -252,6 +261,7 @@
      "fail": "goes"
     },
     {
+     "favor": {"leonic": 1},
      "text": {
       "ko": "잘 가요, 레오닉 바르탄.",
       "en": "Goodbye, Leonic Vartan."

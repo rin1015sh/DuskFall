@@ -9,7 +9,7 @@
   "start": "greet",
   "nodes": [
     {"id": "greet", "text": {"ko": "지성소 안에는 늙은 여인이 해 질 녘 빛 속에 누워 있습니다. 한 손은 문고리를 쥔 모양으로 허공에 들려 있습니다. 「[smile]왔구나. 늦었구나. 다들 늦지. 괜찮다.[/smile]」", "en": "In the inner sanctum, an old woman lies in the light of dusk. One of her hands is raised in the air, closed as if on a latch. \"[smile]You've come. You're late. Everyone is. It's all right.[/smile]\""}, "options": [
-      {"text": {"ko": "[브루나] (한 걸음 나가 무릎을 꿇는다)", "en": "[Bruna] (Step forward and kneel)"}, "requires": ["bruna_in_party"], "goto": "bruna"},
+      {"favor": {"bruna": 1}, "text": {"ko": "[브루나] (한 걸음 나가 무릎을 꿇는다)", "en": "[Bruna] (Step forward and kneel)"}, "requires": ["bruna_in_party"], "goto": "bruna"},
       {"text": {"ko": "왜 아직 못 떠나셨어요?", "en": "Why haven't you been able to go?"}, "goto": "why"},
       {"text": {"ko": "사제들한테 대답한 목소리, 당신은 아니죠. 누구예요?", "en": "The voice that answered your priests wasn't you. Whose is it?"}, "goto": "voice"}
     ]},
@@ -19,15 +19,15 @@
     ]},
     {"id": "why", "text": {"ko": "「[tired]나는 하루를 닫는 손이다. 해가 안 진다. 닫을 하루가 없다. 열다섯 해, 문고리만 잡고 있었다. 이제 손이 안 펴진다. 끝맺는 신이 못 끝나면, 그냥 이렇게 된다.[/tired]」", "en": "\"[tired]I am the hand that closes the day. The sun won't set. There's no day to close. Fifteen years I've held the latch. Now my hand won't open. A god of endings who can't end. This is what's left.[/tired]\""}, "options": [
       {"text": {"ko": "사제들한테 대답한 그 목소리는요?", "en": "And the voice that answered your priests?"}, "goto": "voice"},
-      {"text": {"ko": "씨앗도 저물어야 싹이 나요. 문을 닫는 건 끝내는 게 아니에요.", "en": "A seed has to go dark before it sprouts. Closing the door isn't ending it."}, "requires": ["class:druid|class:ranger|class:monk", "!tl_seed_said"], "goto": "tl_seed"}
+      {"marks": ["mercy"], "favor": {"bruna": 1}, "text": {"ko": "씨앗도 저물어야 싹이 나요. 문을 닫는 건 끝내는 게 아니에요.", "en": "A seed has to go dark before it sprouts. Closing the door isn't ending it."}, "requires": ["class:druid|class:ranger|class:monk", "!tl_seed_said"], "goto": "tl_seed"}
     ]},
     {"id": "voice", "text": {"ko": "「늙은 왕이다. 내 자리에 앉고 싶어 한다. 나쁜 아이는 아니다. 장례를 너무 많이 봤지. 문을 영영 열어 둘 셈이다. 아무도 못 나가게.」", "en": "\"An old king. He wants my seat. Not a bad child. He's seen too many funerals. He means to leave the door open forever. So no one ever goes.\""}, "says": [{"requires": ["bruna_in_party"], "text": {"ko": "「늙은 왕이다. 내 자리에 앉고 싶어 한다. 나쁜 아이는 아니다. 장례를 너무 많이 봤지.」 그러면서 여신은 브루나를 바라봅니다. 「너처럼. 그 아이는 문을 영영 열어 둘 셈이다. 아무도 못 나가게.」", "en": "\"An old king. He wants my seat. Not a bad child. He's seen too many funerals.\" As she says it, the goddess looks at Bruna. \"Like you. He means to leave the door open forever. So no one ever goes.\""}}], "effects": [{"type": "set_flag", "flag": "knows_vesperon_goal"}], "options": [
-      {"text": {"ko": "편히 보내 드려요, 브루나. 당신 일이잖아요.", "en": "Let her rest, Bruna. It's what you do."}, "requires": ["bruna_in_party"], "goto": "released"},
-      {"text": {"ko": "마지막 빛을 받아요, 브루나. 누군가는 이어야 해요.", "en": "Take her last light, Bruna. Someone has to carry it on."}, "requires": ["bruna_in_party"], "goto": "mantle"},
-      {"text": {"ko": "그 목소리는 대답이라도 해 줬잖아요. 받아들여요, 브루나.", "en": "That voice at least answered you. Accept it, Bruna."}, "requires": ["bruna_in_party", "bruna_voice_answered"], "goto": "embraced"},
+      {"marks": ["mercy"], "favor": {"bruna": 2}, "text": {"ko": "편히 보내 드려요, 브루나. 당신 일이잖아요.", "en": "Let her rest, Bruna. It's what you do."}, "requires": ["bruna_in_party"], "goto": "released"},
+      {"marks": ["sacrifice"], "favor": {"bruna": 1}, "text": {"ko": "마지막 빛을 받아요, 브루나. 누군가는 이어야 해요.", "en": "Take her last light, Bruna. Someone has to carry it on."}, "requires": ["bruna_in_party"], "goto": "mantle"},
+      {"favor": {"bruna": -3}, "text": {"ko": "그 목소리는 대답이라도 해 줬잖아요. 받아들여요, 브루나.", "en": "That voice at least answered you. Accept it, Bruna."}, "requires": ["bruna_in_party", "bruna_voice_answered"], "goto": "embraced"},
       {"text": {"ko": "이대로 해가 지면 어떻게 돼요?", "en": "What happens if the sun sets just as things are?"}, "goto": "cost"},
-      {"text": {"ko": "내가 손을 잡을게요. 이제 쉬세요.", "en": "I'll hold your hand. You can rest now."}, "goto": "o_released"},
-      {"text": {"ko": "그 자리, 왕에게 넘겨요. 당신은 이제 못 닫잖아요.", "en": "Give that seat to the King. You can't close it any more."}, "goto": "o_given"}
+      {"marks": ["mercy"], "text": {"ko": "내가 손을 잡을게요. 이제 쉬세요.", "en": "I'll hold your hand. You can rest now."}, "goto": "o_released"},
+      {"marks": ["cruelty"], "favor": {"bruna": -5}, "text": {"ko": "그 자리, 왕에게 넘겨요. 당신은 이제 못 닫잖아요.", "en": "Give that seat to the King. You can't close it any more."}, "goto": "o_given"}
     ]},
     {"id": "cost", "text": {"ko": "「열다섯 해 치 끝이 한꺼번에 온다. 끝은 하루에 하나씩 오는 거다. 한꺼번에 오면 못 버틴다. 절반쯤은.」 여신은 허공에 들린 제 손을 올려다봅니다. 「[tired]나라면 천천히 닫는다. 이 손으로는 못 한다. 누가 내 손을 이으면 모를까.[/tired]」", "en": "\"Fifteen years of endings, all at once. They should come one a day. All at once, they won't bear it. About half of them.\" The goddess looks up at her own raised hand. \"[tired]I would close it slowly. Not with this hand. Unless someone takes it up after me.[/tired]\""}, "effects": [{"type": "set_flag", "flag": "knows_sunset_cost"}], "options": [
       {"text": {"ko": "절반이나요.", "en": "Half of them."}, "goto": "voice"}

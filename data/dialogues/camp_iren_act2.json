@@ -26,6 +26,7 @@
       },
       "options": [
         {
+          "favor": {"iren": 1},
           "text": {
             "ko": "흰 천이 없으니 추워 보여요.",
             "en": "You look cold without the white cloth."
@@ -89,6 +90,7 @@
       },
       "options": [
         {
+          "favor": {"iren": 2},
           "text": {
             "ko": "숨 말고 별 얘기 해요. 고향 별.",
             "en": "Tell me about stars instead. Your home star."
@@ -105,6 +107,7 @@
       },
       "options": [
         {
+          "favor": {"iren": 2},
           "text": {
             "ko": "같이 봐요. 그 별.",
             "en": "Let's see it together."
@@ -121,6 +124,7 @@
       },
       "options": [
         {
+          "favor": {"iren": 1},
           "text": {
             "ko": "숨 쉬어요. 지금.",
             "en": "Breathe. Now."
@@ -153,6 +157,7 @@
       },
       "options": [
         {
+          "favor": {"iren": 1},
           "text": {
             "ko": "나가면 또 먹어요.",
             "en": "We'll have it again when we're out."

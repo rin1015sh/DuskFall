@@ -27,6 +27,7 @@
       },
       "options": [
         {
+          "favor": {"bruna": 2},
           "text": {
             "ko": "쳐요, 브루나.",
             "en": "Ring it, Bruna."
@@ -34,6 +35,7 @@
           "goto": "rang"
         },
         {
+          "favor": {"bruna": -1},
           "text": {
             "ko": "치지 말아요.",
             "en": "Don't."

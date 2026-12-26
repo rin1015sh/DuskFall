@@ -58,6 +58,7 @@ func _process(_d: float) -> bool:
 		print("== 길 %s: %s" % [name, end])
 		for r: Dictionary in s.rows:
 			print("   ", JSON.stringify(r))
+		print("   호감도 ", JSON.stringify(s.w.get("favor", {})), " 따짐·떠남 ", s.w["flags"].keys().filter(func(f: String) -> bool: return f.begins_with("favor_") or f.ends_with("_walked_out")))
 		for f: String in s.fights:
 			print("   전투 ", f)
 		for b: String in s.bugs:

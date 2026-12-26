@@ -11,7 +11,7 @@
       {"text": {"ko": "그날 밤 무슨 일이 있었어요?", "en": "What happened that night?"}, "requires": ["!dead_caravan_q0"], "goto": "a0"},
       {"text": {"ko": "누가 당신을 죽였어요?", "en": "Who killed you?"}, "requires": ["!dead_caravan_q1"], "goto": "a1"},
       {"text": {"ko": "어디 숨겨 둔 게 있어요?", "en": "Did you hide anything?"}, "requires": ["!dead_caravan_q2"], "goto": "a2"},
-      {"text": {"ko": "고마워요. 이제 쉬세요.", "en": "Thank you. Rest now."}, "goto": "rest"}
+      {"marks": ["mercy"], "text": {"ko": "고마워요. 이제 쉬세요.", "en": "Thank you. Rest now."}, "goto": "rest"}
     ]},
     {"id": "a0", "text": {"ko": "「하늘이 접혔다. 천처럼. 손이 뜨거웠다. 넘어졌다. 말이 울었다. 말은 안 넘어졌다.」", "en": "\"The sky folded. Like cloth. My hand burned. I fell. The horses cried. The horses did not fall.\""}, "effects": [{"type": "set_flag", "flag": "dead_caravan_q0"}], "options": [
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "ask"}

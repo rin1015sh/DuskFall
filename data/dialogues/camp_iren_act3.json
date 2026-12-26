@@ -25,6 +25,7 @@
       },
       "options": [
         {
+          "favor": {"iren": 1},
           "text": {
             "ko": "손이 다 비쳐요.",
             "en": "I can see right through your hand."
@@ -32,6 +33,7 @@
           "goto": "hand"
         },
         {
+          "favor": {"iren": 2},
           "text": {
             "ko": "별 얘기 해 주세요. 내일 밤에, 진짜 별을 보면서요.",
             "en": "Tell me about the stars. Tomorrow night, with real ones overhead."
@@ -55,6 +57,7 @@
       },
       "options": [
         {
+          "favor": {"iren": 3},
           "text": {
             "ko": "(그 손을 잡는다)",
             "en": "(Take the hand)"
@@ -71,6 +74,7 @@
       },
       "options": [
         {
+          "favor": {"iren": 2},
           "text": {
             "ko": "그 사과는 안 받아요.",
             "en": "I'm not taking that apology."

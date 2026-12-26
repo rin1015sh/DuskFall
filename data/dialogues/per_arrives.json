@@ -18,6 +18,7 @@
       },
       "options": [
         {
+          "favor": {"tis": 1},
           "text": {
             "ko": "[티스] (티스가 달려간다)",
             "en": "[Tis] (Tis runs to them)"
@@ -28,6 +29,7 @@
           "goto": "tis"
         },
         {
+          "marks": ["mercy"],
           "text": {
             "ko": "우선 내려놓으세요. 쉴 곳을 찾아 드릴게요.",
             "en": "Set him down first. We'll find you somewhere to rest."

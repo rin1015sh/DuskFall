@@ -25,6 +25,7 @@
       },
       "options": [
         {
+          "marks": ["honesty"],
           "text": {
             "ko": "(손등을 들어 보인다)",
             "en": "(Hold up the back of your hand)"
@@ -36,6 +37,7 @@
           "goto": "pass"
         },
         {
+          "marks": ["deceit"],
           "text": {
             "ko": "(소매를 내려 손등을 가린다)",
             "en": "(Tug your sleeve down over your hand)"

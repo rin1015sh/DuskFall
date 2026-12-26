@@ -13,11 +13,11 @@
    {"text": {"ko": "다리 옆에서 빨랫돌로 쓰고 있던데요. '닫는 손은 안쪽에 남는다.'", "en": "They were using it as a washing stone by the bridge. 'The hand that shuts it stays inside.'"}, "requires": ["isern_asked", "isern_line_bridge", "!isern_got_bridge"], "goto": "got_bridge"},
    {"text": {"ko": "세 줄이 다 모였어요. 이제 뭐라고 읽혀요?", "en": "That's all three lines. How does it read now?"}, "requires": ["isern_got_shrine", "isern_got_farm", "isern_got_bridge", "!cool:isern"], "goto": "whole"},
    {"text": {"ko": "세 줄이 다 모였어요. 이제 뭐라고 읽혀요?", "en": "That's all three lines. How does it read now?"}, "requires": ["isern_got_shrine", "isern_got_farm", "isern_got_bridge", "cool:isern"], "goto": "whole_cold"},
-   {"text": {"ko": "나머지는 이렇게 적혀 있었어요. (지어낸다)", "en": "This is what the rest said. (Make it up)"}, "requires": ["isern_asked", "!isern_lied", "!isern_got_shrine|isern_got_farm", "!isern_got_bridge"], "goto": "lied"},
+   {"marks": ["deceit"], "text": {"ko": "나머지는 이렇게 적혀 있었어요. (지어낸다)", "en": "This is what the rest said. (Make it up)"}, "requires": ["isern_asked", "!isern_lied", "!isern_got_shrine|isern_got_farm", "!isern_got_bridge"], "goto": "lied"},
    {"text": {"ko": "뭘 그렇게 읽고 있어요?", "en": "What are you reading so hard?"}, "goto": "reading"},
-   {"text": {"ko": "그 셋째 줄, 경고문이 아니라 순찰 기록이에요.", "en": "That third line is a patrol log, not a warning."}, "requires": ["!isern_corrected"], "check": {"ability": "int", "skill": "history", "dc": 14}, "success": "impressed", "fail": "corrected_back"},
+   {"marks": ["honesty"], "text": {"ko": "그 셋째 줄, 경고문이 아니라 순찰 기록이에요.", "en": "That third line is a patrol log, not a warning."}, "requires": ["!isern_corrected"], "check": {"ability": "int", "skill": "history", "dc": 14}, "success": "impressed", "fail": "corrected_back"},
    {"text": {"ko": "비문 끝의 문양, 제 손에 있는 거랑 같아요.", "en": "That symbol at the end. It's the same as the one on my hand."}, "requires": ["inscription_dusk_rune", "!isern_shared_mark"], "goto": "rune"},
-   {"text": {"ko": "처음 보는 글자를 참 잘 읽으시네요.", "en": "You read very well, for someone who's never seen those letters."}, "requires": ["isern_knows_script"], "goto": "doubt"},
+   {"favor": {"isern": 1}, "text": {"ko": "처음 보는 글자를 참 잘 읽으시네요.", "en": "You read very well, for someone who's never seen those letters."}, "requires": ["isern_knows_script"], "goto": "doubt"},
    {"text": {"ko": "같이 갈래요? 혼자 있기엔 위험한 데예요.", "en": "Come with us? This is no place to be alone."}, "requires": ["!isern_asked"], "goto": "offer"},
    {"text": {"ko": "그림자째로 비켜 드릴게요.", "en": "I'll be going. And I'll take my shadow with me."}, "goto": "leave"}
   ]},
@@ -27,11 +27,11 @@
    {"text": {"ko": "다리 옆에서 빨랫돌로 쓰고 있던데요. '닫는 손은 안쪽에 남는다.'", "en": "They were using it as a washing stone by the bridge. 'The hand that shuts it stays inside.'"}, "requires": ["isern_asked", "isern_line_bridge", "!isern_got_bridge"], "goto": "got_bridge"},
    {"text": {"ko": "세 줄이 다 모였어요. 이제 뭐라고 읽혀요?", "en": "That's all three lines. How does it read now?"}, "requires": ["isern_got_shrine", "isern_got_farm", "isern_got_bridge", "!cool:isern"], "goto": "whole"},
    {"text": {"ko": "세 줄이 다 모였어요. 이제 뭐라고 읽혀요?", "en": "That's all three lines. How does it read now?"}, "requires": ["isern_got_shrine", "isern_got_farm", "isern_got_bridge", "cool:isern"], "goto": "whole_cold"},
-   {"text": {"ko": "나머지는 이렇게 적혀 있었어요. (지어낸다)", "en": "This is what the rest said. (Make it up)"}, "requires": ["isern_asked", "!isern_lied", "!isern_got_shrine|isern_got_farm", "!isern_got_bridge"], "goto": "lied"},
+   {"marks": ["deceit"], "text": {"ko": "나머지는 이렇게 적혀 있었어요. (지어낸다)", "en": "This is what the rest said. (Make it up)"}, "requires": ["isern_asked", "!isern_lied", "!isern_got_shrine|isern_got_farm", "!isern_got_bridge"], "goto": "lied"},
    {"text": {"ko": "뭘 그렇게 읽고 있어요?", "en": "What are you reading so hard?"}, "goto": "reading"},
-   {"text": {"ko": "그 셋째 줄, 경고문이 아니라 순찰 기록이에요.", "en": "That third line is a patrol log, not a warning."}, "requires": ["!isern_corrected"], "check": {"ability": "int", "skill": "history", "dc": 14}, "success": "impressed", "fail": "corrected_back"},
+   {"marks": ["honesty"], "text": {"ko": "그 셋째 줄, 경고문이 아니라 순찰 기록이에요.", "en": "That third line is a patrol log, not a warning."}, "requires": ["!isern_corrected"], "check": {"ability": "int", "skill": "history", "dc": 14}, "success": "impressed", "fail": "corrected_back"},
    {"text": {"ko": "비문 끝의 문양, 제 손에 있는 거랑 같아요.", "en": "That symbol at the end. It's the same as the one on my hand."}, "requires": ["inscription_dusk_rune", "!isern_shared_mark"], "goto": "rune"},
-   {"text": {"ko": "처음 보는 글자를 참 잘 읽으시네요.", "en": "You read very well, for someone who's never seen those letters."}, "requires": ["isern_knows_script"], "goto": "doubt"},
+   {"favor": {"isern": 1}, "text": {"ko": "처음 보는 글자를 참 잘 읽으시네요.", "en": "You read very well, for someone who's never seen those letters."}, "requires": ["isern_knows_script"], "goto": "doubt"},
    {"text": {"ko": "같이 갈래요? 혼자 있기엔 위험한 데예요.", "en": "Come with us? This is no place to be alone."}, "requires": ["!isern_asked"], "goto": "offer"},
    {"text": {"ko": "그림자째로 비켜 드릴게요.", "en": "I'll be going. And I'll take my shadow with me."}, "goto": "leave"}
   ]},
@@ -48,7 +48,7 @@
    {"text": {"ko": "비석하고 말씀 나누세요. 우린 갈게요.", "en": "I'll leave you to talk to the stone, then."}, "goto": "leave"}
   ]},
   {"id": "rune", "text": {"ko": "쉬지 않고 움직이던 이세른의 펜이 멈춥니다. 소매를 걷어 보이는데, 거기에도 잿빛 반원이 있습니다. 「…저도 있어요. 며칠 전에 생겼고요. 표본이 둘이면 비교는 할 수 있어요. 결론은 못 내지만요.」 소매를 도로 내리는 손이 조금 빠릅니다.", "en": "Isern's pen, which hasn't rested until now, stops. She rolls up a sleeve to show you, and there is a grey half-circle there, too. \"...I have one. It appeared a few days ago. With two samples one can compare. One cannot conclude.\" She pulls the sleeve back down a little too quickly."}, "effects": [{"type": "set_flag", "flag": "isern_shared_mark"}], "options": [
-   {"text": {"ko": "결론은 같이 찾으면 되죠.", "en": "Then let's look for the conclusion together."}, "goto": "offer"},
+   {"favor": {"isern": 1}, "text": {"ko": "결론은 같이 찾으면 되죠.", "en": "Then let's look for the conclusion together."}, "goto": "offer"},
    {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "talk"}
   ]},
   {"id": "doubt", "text": {"ko": "「[wary]…짐작이 좋은 편이에요.[/wary]」 대답은 태연한데 펜을 쥔 손에는 힘이 들어가 있습니다. 「[wary]변경을 오래 떠돌다 보면 낯선 글자도 낯이 익는 법이고, 그건 특별히 이상한 일이 아니에요. 전혀요.[/wary]」", "en": "\"[wary]...I am a good guesser.[/wary]\" She says it calmly enough, but you can see her grip tighten on the pen. \"[wary]Wander the borderlands long enough and even strange letters begin to look familiar, which is not a remarkable thing. Not at all.[/wary]\""}, "options": [
@@ -56,7 +56,7 @@
   ]},
   {"id": "offer", "text": {"ko": "「아니요.」 이세른이 뜻밖에도 바로 대답합니다. 「읽던 줄을 끝내지 않고 일어나 본 적이 없어요. 그런데 이 돌은 끝이 없네요, 떼어 갔으니까. 반듯한 돌은 귀해요. 이 골짜기 어느 집 [b]문턱이나 담 밑, 물가[/b]에 박혀 있을 거예요.」 펜이 당신을 가리킵니다. 「저는 여기서 베끼고, 당신은 돌아다니시고. 공평하지 않아요?」", "en": "\"No.\" Isern's answer is surprisingly quick. \"I have never stood up in the middle of an inscription. But this one has no end; someone took it. Good square stones are scarce. They will be in this valley somewhere, [b]in a doorstep, under a wall, by the water.[/b]\" The pen points at you. \"I stay here and copy. You walk about. Isn't that fair?\""}, "effects": [{"type": "set_flag", "flag": "isern_asked"}], "options": [
    {"text": {"ko": "찾으면 같이 가 주는 거예요?", "en": "And if I find them, you'll come with me?"}, "goto": "terms"},
-   {"text": {"ko": "돌은 직접 찾으세요.", "en": "Find your own stones."}, "goto": "leave"}
+   {"favor": {"isern": -1}, "text": {"ko": "돌은 직접 찾으세요.", "en": "Find your own stones."}, "goto": "leave"}
   ]},
   {"id": "terms", "text": {"ko": "「읽을 게 더 있는 쪽으로 가겠어요. 그게 당신 쪽이라면, 정확히는, 우연히 같은 방향인 거고요.」", "en": "\"I shall go wherever there is more to read. Should that happen to be with you, then, to be precise, we will be going the same way by coincidence.\""}, "options": [
    {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "talk"}
@@ -71,7 +71,7 @@
    {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "talk"}
   ]},
   {"id": "lied", "text": {"ko": "이세른은 끝까지 듣고, 받아 적지 않습니다. 「세 번째 낱말이 이 글자로는 쓸 수 없는 소리예요. 백 년쯤 뒤에 생긴 말이거든요.」 화를 내지도 않습니다. 그냥 펜을 당신에게서 돌려놓습니다. 「모르겠다고 했으면 더 좋았을 텐데요.」", "en": "Isern hears you out, and writes down none of it. \"The third word uses a sound this script has no letter for. It came into the language about a century later.\" She isn't even angry. She just turns her pen away from you. \"'I don't know' would have been better.\""}, "effects": [{"type": "set_flag", "flag": "isern_lied"}, {"type": "regard", "marks": ["deceit"], "who": "isern"}], "options": [
-   {"text": {"ko": "…미안해요. 모르겠어요. 찾아볼게요.", "en": "...I'm sorry. I don't know. I'll go and look."}, "goto": "sorry"},
+   {"marks": ["honesty"], "text": {"ko": "…미안해요. 모르겠어요. 찾아볼게요.", "en": "...I'm sorry. I don't know. I'll go and look."}, "goto": "sorry"},
    {"text": {"ko": "(자리를 뜬다)", "en": "(Walk away)"}, "goto": "leave"}
   ]},
   {"id": "sorry", "text": {"ko": "「그게 두 번째 단계예요.」 이세른이 펜을 도로 듭니다.", "en": "\"That is the second stage.\" Isern picks her pen up again."}, "effects": [{"type": "regard", "marks": ["honesty"], "who": "isern"}], "options": [

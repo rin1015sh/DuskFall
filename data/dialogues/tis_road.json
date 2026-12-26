@@ -7,11 +7,11 @@
  "start": "greet",
  "nodes": [
   {"id": "greet", "text": {"ko": "고갯길 긴 의자에 티스가 앉아 있습니다. 점괘 판은 없고, 입술이 터졌습니다. 「[grin]어머, 우연이네.[/grin]」 우연이 아니라는 것은 둘 다 압니다. 「나 잘렸어. 산적한테도 잘리더라. 자루가 문제가 아니래. [b]웃는 게 반 박자 늦대.[/b]」", "en": "Tis is sitting on the bench by the pass. The fortune board is gone, and her lip is split. \"[grin]Oh my, what a coincidence.[/grin]\" You both know it isn't. \"I got sacked. Turns out bandits can do that. It wasn't even about the sack. [b]They said I laugh half a beat late.[/b]\""}, "effects": [{"type": "set_flag", "flag": "tis_road_met"}], "says": [{"requires": ["tis_road_met"], "text": {"ko": "티스가 의자에 다리를 뻗고 동전을 굴립니다. 「응. 아직 우연이야.」", "en": "Tis has her legs stretched out along the bench, rolling a coin over her fingers. \"Yep. Still a coincidence.\""}}], "options": [
-   {"text": {"ko": "입술부터 봐요. 가만있어요.", "en": "Let me see that lip. Hold still."}, "requires": ["!tis_lip_done"], "goto": "lip"},
-   {"text": {"ko": "내 금화는 아직 안 돌려줬는데.", "en": "You still haven't given my gold back."}, "requires": ["tc_tis_gold", "!tc_gold_back"], "goto": "gold"},
+   {"marks": ["mercy"], "favor": {"tis": 2}, "text": {"ko": "입술부터 봐요. 가만있어요.", "en": "Let me see that lip. Hold still."}, "requires": ["!tis_lip_done"], "goto": "lip"},
+   {"favor": {"tis": 1}, "text": {"ko": "내 금화는 아직 안 돌려줬는데.", "en": "You still haven't given my gold back."}, "requires": ["tc_tis_gold", "!tc_gold_back"], "goto": "gold"},
    {"text": {"ko": "빚 갚으러 온 거야?", "en": "Here to pay your debt?"}, "requires": ["warm:tis"], "goto": "debt"},
    {"text": {"ko": "빚 갚으러 온 거야?", "en": "Here to pay your debt?"}, "requires": ["!warm:tis"], "goto": "debt_cool"},
-   {"text": {"ko": "(손만 흔들어 주고 지나간다)", "en": "(Wave and walk on)"}, "goto": "leave"}
+   {"favor": {"tis": -1}, "text": {"ko": "(손만 흔들어 주고 지나간다)", "en": "(Wave and walk on)"}, "goto": "leave"}
   ]},
   {"id": "lip", "text": {"ko": "티스는 얼굴을 맡긴 채로 눈을 이리저리 굴립니다. 어디를 봐야 할지 모르는 것 같습니다. 「…아야. 이것도 달아 둬. 아, 진짜. 늘기만 하네.」", "en": "Tis lets you see to it, her eyes wandering all over the place. She doesn't seem to know where to look. \"...Ow. Put that on the bill too. Oh, honestly. It just keeps going up.\""}, "effects": [{"type": "set_flag", "flag": "tis_lip_done"}, {"type": "regard", "marks": ["mercy"], "who": "tis"}], "options": [
    {"text": {"ko": "(다른 이야기를 꺼낸다)", "en": "(Bring up something else)"}, "goto": "greet"}
@@ -20,14 +20,14 @@
    {"text": {"ko": "(다른 이야기를 꺼낸다)", "en": "(Bring up something else)"}, "goto": "greet"}
   ]},
   {"id": "debt", "text": {"ko": "「아니.」 티스가 장갑 한 짝을 벗습니다. 손등에 반원이 있습니다. 「빚 갚으러 온 거면 쉬운데. [slow]이건 부탁이야.[/slow] 나 그거 할 줄 몰라. 어떻게 하는 거야? '주세요' 하면 되나?」", "en": "\"No.\" Tis pulls off one glove. There's a half-circle on the back of her hand. \"If I were here to pay a debt it'd be easy. [slow]This is me asking.[/slow] I don't know how to do that. How does it go? Do I just say 'please'?\""}, "options": [
-   {"text": {"ko": "그냥 '같이 가자' 하면 돼.", "en": "You just say, 'let's go.'"}, "goto": "join"},
-   {"text": {"ko": "값은 나중에 정하자. 가자.", "en": "We'll settle the price later. Come on."}, "goto": "join_price"},
-   {"text": {"ko": "미안. 지금은 안 돼.", "en": "Sorry. Not now."}, "goto": "leave"}
+   {"favor": {"tis": 2}, "text": {"ko": "그냥 '같이 가자' 하면 돼.", "en": "You just say, 'let's go.'"}, "goto": "join"},
+   {"favor": {"tis": 1}, "text": {"ko": "값은 나중에 정하자. 가자.", "en": "We'll settle the price later. Come on."}, "goto": "join_price"},
+   {"favor": {"tis": -1}, "text": {"ko": "미안. 지금은 안 돼.", "en": "Sorry. Not now."}, "goto": "leave"}
   ]},
   {"id": "debt_cool", "text": {"ko": "「응. 갚으러 왔어.」 티스가 무릎을 털고 일어나지만 가까이 오지는 않습니다. 「통행소 놈들이 그러더라. 언덕길에 [b]재 망토[/b]들이 깔렸다고. 낙인 있는 사람만 골라 잡는대. 자, 빚 끝.」 그러고는 당신을 재 보듯 봅니다. 「…같이 가잔 말은 안 할게. [whisper]당신 옆이 안전한지 아직 모르겠어.[/whisper]」", "en": "\"Yep. Here to pay.\" Tis dusts off her knees and gets up, but she doesn't come any closer. \"The toll lot were talking. There are [b]Ashcloaks[/b] all over the hill road. Only stopping people with the mark. There, debt's done.\" Then she looks you over, as if she were working out your price. \"...I won't say let's go together. [whisper]I can't tell yet if it's safe next to you.[/whisper]\""}, "options": [
-   {"text": {"ko": "통행소에서 네 이름, 한 번도 안 불었어.", "en": "I never gave you up at the toll."}, "requires": ["tis_covered"], "goto": "proof"},
-   {"text": {"ko": "안전하진 않아. 그래도 등 뒤는 봐 줄게.", "en": "It isn't safe. But I'll watch your back."}, "check": {"ability": "cha", "skill": "persuasion", "dc": 12}, "success": "proof", "fail": "ahead"},
-   {"text": {"ko": "그래. 조심해서 가.", "en": "All right. Go carefully."}, "goto": "ahead"}
+   {"favor": {"tis": 2}, "text": {"ko": "통행소에서 네 이름, 한 번도 안 불었어.", "en": "I never gave you up at the toll."}, "requires": ["tis_covered"], "goto": "proof"},
+   {"marks": ["honesty"], "favor": {"tis": 2}, "text": {"ko": "안전하진 않아. 그래도 등 뒤는 봐 줄게.", "en": "It isn't safe. But I'll watch your back."}, "check": {"ability": "cha", "skill": "persuasion", "dc": 12}, "success": "proof", "fail": "ahead"},
+   {"marks": ["freedom"], "text": {"ko": "그래. 조심해서 가.", "en": "All right. Go carefully."}, "goto": "ahead"}
   ]},
   {"id": "proof", "text": {"ko": "티스가 웃는데, 이번에는 늦지 않습니다. 「[smile]그러네. 그건 그렇네.[/smile]」 그러고는 당신 옆에 섭니다. 딱 한 걸음 떨어져서.", "en": "Tis laughs, and this time it isn't late. \"[smile]True. That is true.[/smile]\" Then she comes and stands next to you. Exactly one step away."}, "options": [
    {"text": {"ko": "가자.", "en": "Let's go."}, "goto": "join"}

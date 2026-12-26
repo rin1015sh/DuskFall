@@ -25,6 +25,7 @@
       },
       "options": [
         {
+          "favor": {"isern": 1},
           "text": {
             "ko": "불탄 마차에서 계산서가 나왔어요. 서명이 I. M.이던데요.",
             "en": "A calculation turned up in the burnt wagons. It's signed I. M."
@@ -75,6 +76,8 @@
       },
       "options": [
         {
+          "marks": ["honesty"],
+          "favor": {"isern": 1},
           "text": {
             "ko": "베스페론 이름이 나왔을 때 펜을 떨어뜨렸죠. 그리고 이 필체, 당신 편지랑 같아요.",
             "en": "You dropped your pen when Vesperon's name came up. And this handwriting is the same as your letters."
@@ -92,6 +95,8 @@
           "goto": "pressed"
         },
         {
+          "marks": ["deceit"],
+          "favor": {"isern": -1},
           "text": {
             "ko": "그럼 다른 I. M.이겠네요. 넘어가요.",
             "en": "Some other I. M., then. Let's leave it."

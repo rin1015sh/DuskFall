@@ -40,6 +40,7 @@
      "goto": "pair"
     },
     {
+     "marks": ["honesty"],
      "text": {
       "ko": "앞줄 사람들은 닳고 있어요. 팔 건너로 손이 보여요.",
       "en": "The front row's wearing away. You can see a hand through their arms."
@@ -88,6 +89,7 @@
    ],
    "options": [
     {
+     "marks": ["mercy"],
      "text": {
       "ko": "그럼 겨울은 아직 안 온 거네요. 둘 다.",
       "en": "Then winter hasn't come yet. For either of you."
@@ -95,6 +97,7 @@
      "goto": "winter"
     },
     {
+     "marks": ["mercy"],
      "text": {
       "ko": "(담요를 여며 준다)",
       "en": "(Tuck the blanket in)"
@@ -111,6 +114,7 @@
    },
    "options": [
     {
+     "marks": ["mercy"],
      "text": {
       "ko": "여기서는 말할 사람이 있잖아요.",
       "en": "Out here you've got someone to talk to."
@@ -121,6 +125,7 @@
      ]
     },
     {
+     "marks": ["honesty"],
      "fail_reply": {"ko": "약 이야기를 꺼냈지만, 무슨 약이냐는 물음에 당신의 대답이 조금 늦습니다. 소프는 그 틈을 알아차리고 웃어 줍니다. 소프: 「[smile]의사도 꼭 거기서 말이 느려졌어요. 마음은 고마워요. 그래도… 여긴 안 아프다고, 바로 대답해 줬거든요.[/smile]」 소프의 눈이 다시 문으로 갑니다.", "en": "You tell them about the remedy, but when they ask which one, your answer comes a little late. Soph notices, and smiles for your sake. Soph: \"[smile]That's just where the doctor slowed down, too. It's kind of you. But... here they told us right away that it wouldn't hurt.[/smile]\" Soph's eyes go back to the door."}, "text": {
       "ko": "피 쪽은 약이 있어요. 고요한 게 아니라 낫는 약이요.",
       "en": "There's a remedy for the blood. The kind that cures you, not the kind that stills you."
@@ -134,6 +139,7 @@
      "fail": "unsure"
     },
     {
+     "marks": ["deceit"],
      "fail_reply": {"ko": "번호표에 손을 뻗는데, 소프의 손이 그 위를 먼저 덮습니다. 화를 내는 것 같지는 않습니다. 소프: 「한 달을 쥐고 있었어요. 자면서도요. 그러니까 알아요, 누가 만지면. …마음은 고마워요.」 소프는 번호표 둘을 가지런히 모아 쥐고 문을 봅니다.", "en": "You reach for the tags, but Soph's hand covers them first. There's no anger in it. Soph: \"I've held on to these for a month. In my sleep, even. So I know when someone touches them. ...It's kind of you.\" Soph squares up the two tags and looks at the door."}, "text": {
       "ko": "(이야기하는 사이 번호표 둘을 맨 뒷번호와 바꿔 놓는다)",
       "en": "(While you talk, switch both tags for the last ones in the pile)"
@@ -147,6 +153,7 @@
      "fail": "unsure"
     },
     {
+     "marks": ["freedom"],
      "text": {
       "ko": "선택은 두 분이 하세요.",
       "en": "The choice is yours."
@@ -224,6 +231,7 @@
    },
    "options": [
     {
+     "marks": ["freedom"],
      "text": {
       "ko": "선택은 두 분이 하세요.",
       "en": "The choice is yours."

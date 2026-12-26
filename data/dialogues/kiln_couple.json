@@ -34,6 +34,7 @@
    },
    "options": [
     {
+     "marks": ["honesty"],
      "text": {
       "ko": "손등을 보고도 주네요.",
       "en": "You saw my hand, and you're still offering."
@@ -77,6 +78,7 @@
    },
    "options": [
     {
+     "marks": ["mercy"],
      "text": {
       "ko": "…그럼 염치없이 한 잔만 더요.",
       "en": "...In that case, could I be shameless and have another?"
@@ -162,6 +164,7 @@
      "goto": "rocks"
     },
     {
+     "marks": ["mercy"],
      "text": {
       "ko": "전할게요.",
       "en": "I'll tell her."
@@ -188,6 +191,7 @@
      ]
     },
     {
+     "marks": ["deceit"],
      "text": {
       "ko": "못 들은 걸로 할게요.",
       "en": "Never heard a thing."
@@ -212,6 +216,7 @@
    },
    "options": [
     {
+     "marks": ["mercy"],
      "text": {
       "ko": "(먹는다)",
       "en": "(Eat)"

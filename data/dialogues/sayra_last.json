@@ -27,6 +27,8 @@
       },
       "options": [
         {
+          "marks": ["honesty"],
+          "favor": {"sayra": 2},
           "fail_reply": {"ko": "「[sad]믿어. 믿는데… 그 자리에 앉으면 다들 그렇게 말했을 거 아냐. 난 맹세했어.[/sad]」 당신을 겨눈 화살촉이 내내 떨리고 있었는데, 이제 떨리지 않습니다. 「[sad]…미안해. [drop]셋, 안 셀게.[/drop][/sad]」", "en": "\"[sad]I do. I do trust you, but... anyone in that spot would say the same, wouldn't they. I swore.[/sad]\" The arrowhead has been shaking all this while, and now it isn't. \"[sad]...I'm sorry. [drop]I won't count to three.[/drop][/sad]\""}, "text": {
             "ko": "사이라. 나는 끝을 남길 거야. 믿어 줘.",
             "en": "Sayra. I'm going to leave endings in the world. Trust me."
@@ -40,6 +42,7 @@
           "fail": "fight"
         },
         {
+          "favor": {"sayra": 3},
           "fail_reply": {"ko": "사이라의 왼손이 활에서 떨어질 듯하다가, 다시 꽉 쥡니다. 「[sad][tremble]그 손을 잡으면 활을 놓아야 하잖아.[/tremble] 이번엔… 이번엔 내가 할 일을 놓으면 안 돼.[/sad]」 화살촉의 떨림이 멎습니다. 「[sad]…미안해. [drop]셋, 안 셀게.[/drop][/sad]」", "en": "Sayra's left hand almost comes off the bow, and then it clenches tight again. \"[sad][tremble]I'd have to let go of the bow to take it.[/tremble] This time... this time I can't let go of what I'm supposed to do.[/sad]\" The arrowhead stops shaking. \"[sad]...I'm sorry. [drop]I won't count to three.[/drop][/sad]\""}, "text": {
             "ko": "이번엔 놓지 마. 쏘지 말고, 내 손을 잡아.",
             "en": "Don't let go this time. Don't shoot. Take my hand."
@@ -56,6 +59,8 @@
           "fail": "fight"
         },
         {
+          "marks": ["sacrifice"],
+          "favor": {"sayra": 1},
           "text": {
             "ko": "그럼 쏴. 이 손은 안 거둬.",
             "en": "Then shoot. I'm not taking this hand back."

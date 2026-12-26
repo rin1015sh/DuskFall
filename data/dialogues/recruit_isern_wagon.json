@@ -21,10 +21,10 @@
    {"text": {"ko": "찾아볼게요.", "en": "I'll see what I can do."}, "goto": "leave"}
   ]},
   {"id": "calc", "text": {"ko": "이세른이 종이를 받아 들고 읽습니다. 아니, 읽는 것보다 눈이 먼저 갑니다. 「…맞아요. 이거예요.」 서명 위에 엄지가 얹혀 있어서 글자가 보이지 않습니다. 「이 계산이 가리키는 데로 가야겠어요. 혼자 갈 거리는 아니네요. …물어보는 거예요, 지금.」", "en": "Isern takes the page and reads. No, her eyes get there before the reading does. \"...Yes. This is it.\" Her thumb has come to rest over the signature, so you can't see the letters. \"I shall have to go where this points. It is not a distance to go alone. ...That was a question, by the way.\""}, "options": [
-   {"text": {"ko": "같은 방향이네요. 우연히.", "en": "Then we're going the same way. By coincidence."}, "requires": ["!cool:isern"], "goto": "join"},
-   {"text": {"ko": "표석에서 지어낸 말, 미안했어요. 같이 가요.", "en": "I'm sorry I made things up, back at the stone. Come with us."}, "requires": ["cool:isern", "isern_lied"], "goto": "join_cold"},
-   {"text": {"ko": "같이 가요. 못 믿겠으면 내 말은 다 받아 적어요.", "en": "Come with us. If you don't trust me, write down everything I say."}, "requires": ["cool:isern", "!isern_lied"], "goto": "join_cold"},
-   {"text": {"ko": "혼자 가세요.", "en": "You'll have to go alone."}, "goto": "leave"}
+   {"marks": ["deceit"], "text": {"ko": "같은 방향이네요. 우연히.", "en": "Then we're going the same way. By coincidence."}, "requires": ["!cool:isern"], "goto": "join"},
+   {"marks": ["honesty"], "favor": {"isern": 2}, "text": {"ko": "표석에서 지어낸 말, 미안했어요. 같이 가요.", "en": "I'm sorry I made things up, back at the stone. Come with us."}, "requires": ["cool:isern", "isern_lied"], "goto": "join_cold"},
+   {"marks": ["honesty"], "favor": {"isern": 2}, "text": {"ko": "같이 가요. 못 믿겠으면 내 말은 다 받아 적어요.", "en": "Come with us. If you don't trust me, write down everything I say."}, "requires": ["cool:isern", "!isern_lied"], "goto": "join_cold"},
+   {"favor": {"isern": -1}, "text": {"ko": "혼자 가세요.", "en": "You'll have to go alone."}, "goto": "leave"}
   ]},
   {"id": "join", "text": {"ko": "「정확히는, 우연은 아니에요.」 이세른이 재를 털고 일어납니다. 소매가 까맣습니다. 「그래도 그렇게 말해 줘서 고마워요.」", "en": "\"To be precise, it is not a coincidence.\" Isern gets up and brushes off the ash. Her sleeves are black with it. \"But thank you for calling it one.\""}, "effects": [{"type": "set_flag", "flag": "isern_recruited"}, {"type": "recruit"}], "end": true},
   {"id": "join_cold", "text": {"ko": "이세른이 새 장을 폅니다. 맨 위에 당신 이름을 적고 그 아래를 비워 둡니다. 「빈칸으로 시작할게요. 오늘부터요.」", "en": "Isern opens to a fresh page. She writes your name at the top and leaves the rest blank. \"We begin with an empty page. As of today.\""}, "effects": [{"type": "set_flag", "flag": "isern_recruited"}, {"type": "regard", "marks": ["honesty"], "who": "isern"}, {"type": "recruit"}], "end": true},

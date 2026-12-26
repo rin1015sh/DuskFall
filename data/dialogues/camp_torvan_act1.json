@@ -75,6 +75,7 @@
           "goto": "saved"
         },
         {
+          "favor": {"torvan": 1},
           "text": {
             "ko": "무슨 생각을 그렇게 해요? 칼 다 닳겠네.",
             "en": "What are you thinking about? You'll wear that blade away."
@@ -104,6 +105,7 @@
       ],
       "options": [
         {
+          "favor": {"torvan": 5},
           "text": {
             "ko": "(나무 말을 돌려준다)",
             "en": "(Hand the horse back)"
@@ -120,6 +122,8 @@
       },
       "options": [
         {
+          "marks": ["honesty"],
+          "favor": {"torvan": 2},
           "text": {
             "ko": "이거요. 손등에 있는 거.",
             "en": "This. What's on my hand."
@@ -127,6 +131,7 @@
           "goto": "coerced2"
         },
         {
+          "favor": {"torvan": -2},
           "reply": {"ko": "「그래. 알 거 없지.」 토르방은 더 캐묻지 않고 다시 칼을 갈기 시작합니다. 「또 뭐.」", "en": "\"Right. None of mine.\" Torvan doesn't push. He goes back to whetting his blade. \"What else.\""}, "text": {
             "ko": "그건 당신이 알 거 없어요.",
             "en": "That's none of your business."
@@ -213,6 +218,7 @@
       },
       "options": [
         {
+          "favor": {"torvan": 2},
           "fail_reply": {"ko": "「[stern]혼자가 낫다. 너희랑 찾다간 또 누굴 줄에 묶어 보내겠지. 딸은 [b]내가[/b] 찾는다.[/stern]」 토르방이 짐을 집니다. 그러고는 피난민 천막들 사이를 지나 바르탄 캠프 쪽으로 걸어갑니다. 당신이 지켜보는 동안 한 번도 돌아보지 않습니다.", "en": "\"[stern]Better alone. Look for her with you lot, and you'd be sending someone else off on a rope. [b]I'll[/b] find her.[/stern]\" Torvan shoulders his pack and walks off between the refugee tents, toward the Vartan camp. You watch him go, and he doesn't look back once."}, "text": {
             "ko": "경계 안에 당신 딸이 있어요. 혼자 가서 어떻게 찾을 건데요?",
             "en": "Your daughter's beyond the border. How do you mean to find her alone?"
@@ -226,6 +232,7 @@
           "fail": "gone"
         },
         {
+          "favor": {"torvan": -2},
           "text": {
             "ko": "안 잡아요. 가요.",
             "en": "I won't stop you. Go."

@@ -49,6 +49,7 @@
           "goto": "bruna"
         },
         {
+          "favor": {"orso": 1},
           "text": {
             "ko": "이다 아주머니가 반지를 받았다며.",
             "en": "I hear Ida got the ring back."
@@ -59,6 +60,7 @@
           "goto": "returned"
         },
         {
+          "favor": {"orso": 2},
           "text": {
             "ko": "노래 하나 해 줘.",
             "en": "Sing something."

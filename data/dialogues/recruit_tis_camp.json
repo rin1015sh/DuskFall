@@ -18,6 +18,7 @@
       },
       "options": [
         {
+          "favor": {"tis": 1},
           "text": {
             "ko": "무서워서 못 살겠네. 가자.",
             "en": "I'm shaking in my boots. Let's go."
@@ -32,6 +33,8 @@
           "goto": "mark"
         },
         {
+          "marks": ["freedom"],
+          "favor": {"tis": 1},
           "text": {
             "ko": "떠들어. 난 너 안 데려가.",
             "en": "Tell whoever you like. You're not coming."
@@ -48,6 +51,8 @@
       },
       "options": [
         {
+          "marks": ["mercy"],
+          "favor": {"tis": 2},
           "text": {
             "ko": "혼자 안 있어도 돼. 가자.",
             "en": "You don't have to be on your own. Let's go."
@@ -96,6 +101,8 @@
           "goto": "asked"
         },
         {
+          "marks": ["honesty"],
+          "favor": {"tis": 1},
           "text": {
             "ko": "협박 아니야. 손등 그거, 나도 있어.",
             "en": "It's not a threat. That mark on your hand. I've got one too."
@@ -128,6 +135,7 @@
       ],
       "options": [
         {
+          "favor": {"tis": 1},
           "text": {
             "ko": "그래도 '응'이면 좋겠는데.",
             "en": "I'd still like a yes."
@@ -135,6 +143,8 @@
           "goto": "join"
         },
         {
+          "marks": ["freedom"],
+          "favor": {"tis": 2},
           "text": {
             "ko": "싫으면 안 가도 돼.",
             "en": "You don't have to come."
@@ -151,6 +161,7 @@
       },
       "options": [
         {
+          "favor": {"tis": 1},
           "text": {
             "ko": "그 솥, 다 저으면 같이 가자.",
             "en": "When that's done, come with us."

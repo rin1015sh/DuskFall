@@ -9,9 +9,9 @@
  "nodes": [
   {"id": "greet", "text": {"ko": "창고 선반마다 이름표가 붙은 상자가 빼곡합니다. 상자 안에는 반지와 편지, 털실 모자 같은 것이 들어 있습니다. 오르소가 휘파람을 붑니다. 「[grin]이야, 11년 치! 영주님 금고 이자보다 낫겠는데. 자, 동업자, 어떻게 나눌까? 반반? 아니면 내가 감정 수수료 얹어서 6할?[/grin]」", "en": "Every shelf in the storeroom is packed with labelled boxes. Inside them you can see rings, letters, a knitted cap. Orso whistles. \"[grin]Well now, eleven years' worth! Beats the interest on his lordship's vault. So, partner, how do we split it? Half and half? Or sixty to me, with the appraisal fee?[/grin]\""}, "options": [
    {"text": {"ko": "[티스] (티스가 상자 하나의 이름표를 본다)", "en": "[Tis] (Tis reads the label on one box)"}, "requires": ["tis_in_party"], "goto": "tis"},
-   {"text": {"ko": "다 가져가자. 주인들은 안 돌아와.", "en": "Take it all. The owners aren't coming back."}, "goto": "took"},
-   {"text": {"ko": "피난민 캠프에 돌려주자. 가족이 있을 거야.", "en": "Return them to the refugee camp. There'll be family."}, "goto": "returned"},
-   {"text": {"ko": "손대지 말자. 이름표가 붙어 있잖아.", "en": "Hands off. They've got names on them."}, "goto": "left"}
+   {"marks": ["greed"], "text": {"ko": "다 가져가자. 주인들은 안 돌아와.", "en": "Take it all. The owners aren't coming back."}, "goto": "took"},
+   {"marks": ["mercy"], "favor": {"orso": 1}, "text": {"ko": "피난민 캠프에 돌려주자. 가족이 있을 거야.", "en": "Return them to the refugee camp. There'll be family."}, "goto": "returned"},
+   {"marks": ["order"], "text": {"ko": "손대지 말자. 이름표가 붙어 있잖아.", "en": "Hands off. They've got names on them."}, "goto": "left"}
   ]},
   {"id": "tis", "text": {"ko": "상자 하나를 집어 든 티스가 이름표를 보고 그대로 굳어 버립니다. 티스: 「[surprise][tremble]…'바렌'.[/tremble] 이다 아줌마 남편이야. 이 반지.[/surprise]」 오르소도 휘파람을 그칩니다. 「아는 사람이야? 그럼 이건 빼 줄게. 나도 그 정도 예의는 있어.」", "en": "Tis picks up one of the boxes, sees the label, and goes completely still. Tis: \"[surprise][tremble]...'Baren'.[/tremble] That's Ida's husband. This ring.[/surprise]\" Orso stops whistling, too. \"Someone you know? Then I'll leave that one out. I have that much decency.\""}, "options": [
    {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}

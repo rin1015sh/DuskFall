@@ -10,7 +10,7 @@
  "start": "greet",
  "source": "original",
  "nodes": [
-  {"id": "greet", "text": {"ko": "빈 자루 셋을 깔고 앉아 있던 할다가 당신을 보고 벌떡 일어섭니다. 「[smile]거기도 살아 있었네! 빵 그냥 줬던 거, 기억해요? 그 빵이 마지막 밀이었어요. 말 안 했죠. 말하면 안 먹을 얼굴이라.[/smile]」", "en": "Halda has been sitting on three empty sacks, and she jumps up the moment she sees you. \"[smile]You're alive too! That bread I wouldn't take money for, remember? That was the last of the flour. I didn't say. You had the face of someone who wouldn't have eaten it.[/smile]\""}, "options": [{"text": {"ko": "방앗간 사람들은 어때요?", "en": "How's everyone at the mill?"}, "goto": "mill"}, {"text": {"ko": "여긴 왜 왔어요?", "en": "What brings you here?"}, "goto": "why"}, {"text": {"ko": "(가진 보급품을 나눈다)", "en": "(Share your supplies)"}, "goto": "fed", "requires": ["item:supply_pack", "!halda_fed"], "effects": [{"type": "take_item", "item": "supply_pack"}]}, {"text": {"ko": "광장이 위험해질지도 몰라요. 사람들을 뒤로 물려 두세요.", "en": "The square may get dangerous. Keep your people back."}, "goto": "square", "requires": ["!halda_square"]}, {"text": {"ko": "또 봐요.", "en": "See you."}, "goto": "bye"}]},
+  {"id": "greet", "text": {"ko": "빈 자루 셋을 깔고 앉아 있던 할다가 당신을 보고 벌떡 일어섭니다. 「[smile]거기도 살아 있었네! 빵 그냥 줬던 거, 기억해요? 그 빵이 마지막 밀이었어요. 말 안 했죠. 말하면 안 먹을 얼굴이라.[/smile]」", "en": "Halda has been sitting on three empty sacks, and she jumps up the moment she sees you. \"[smile]You're alive too! That bread I wouldn't take money for, remember? That was the last of the flour. I didn't say. You had the face of someone who wouldn't have eaten it.[/smile]\""}, "options": [{"text": {"ko": "방앗간 사람들은 어때요?", "en": "How's everyone at the mill?"}, "goto": "mill"}, {"text": {"ko": "여긴 왜 왔어요?", "en": "What brings you here?"}, "goto": "why"}, {"marks": ["mercy", "sacrifice"], "text": {"ko": "(가진 보급품을 나눈다)", "en": "(Share your supplies)"}, "goto": "fed", "requires": ["item:supply_pack", "!halda_fed"], "effects": [{"type": "take_item", "item": "supply_pack"}]}, {"marks": ["mercy"], "text": {"ko": "광장이 위험해질지도 몰라요. 사람들을 뒤로 물려 두세요.", "en": "The square may get dangerous. Keep your people back."}, "goto": "square", "requires": ["!halda_square"]}, {"text": {"ko": "또 봐요.", "en": "See you."}, "goto": "bye"}]},
   {
    "id": "mill",
    "text": {
@@ -35,6 +35,7 @@
    },
    "options": [
     {
+     "marks": ["mercy"],
      "text": {
       "ko": "하루 치라. 꼭 받아 가요.",
       "en": "The price of a day. I hope you get it."
@@ -58,6 +59,7 @@
    ],
    "options": [
     {
+     "marks": ["mercy"],
      "text": {
       "ko": "네. 손 놓지 말라고 해 주세요.",
       "en": "Good. Tell them not to let go."

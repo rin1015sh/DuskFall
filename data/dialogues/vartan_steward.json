@@ -42,6 +42,7 @@
      ]
     },
     {
+     "marks": ["honesty"],
      "text": {
       "ko": "일흔 명은 걸어서 나갔어요. 전부.",
       "en": "The seventy walked out. All of them."
@@ -52,6 +53,7 @@
      ]
     },
     {
+     "marks": ["honesty"],
      "text": {
       "ko": "캠프 사람들은… 집에 있었어요.",
       "en": "The people in the camp... were at home."
@@ -63,6 +65,7 @@
      ]
     },
     {
+     "marks": ["honesty"],
      "text": {
       "ko": "일흔은 문으로 갔어요. 내가 거들었어요.",
       "en": "The seventy went to the gate. I helped."
@@ -73,6 +76,7 @@
      ]
     },
     {
+     "marks": ["deceit"],
      "text": {
       "ko": "다 나갔어요. 마지막 한 사람까지요.",
       "en": "Everyone's out. Every last one of them."
@@ -90,6 +94,7 @@
      "fail": "caught"
     },
     {
+     "marks": ["cruelty"],
      "text": {
       "ko": "(말이 끝나기 전에 지나간다)",
       "en": "(Go past before he finishes)"
@@ -176,6 +181,7 @@
    },
    "options": [
     {
+     "marks": ["mercy"],
      "text": {
       "ko": "저녁 먹으라고 부른 거잖아요. 그 사람들 웃고 있어요. 내가 봤어요.",
       "en": "You called them to supper. They're smiling. I saw them."
@@ -189,6 +195,7 @@
      "fail": "stay"
     },
     {
+     "marks": ["honesty", "sacrifice"],
      "text": {
       "ko": "그날 장부를 쥐고 있던 건 나예요. 당신이 아니라.",
       "en": "I was the one holding the ledger that day. Not you."
@@ -234,6 +241,7 @@
    ],
    "options": [
     {
+     "marks": ["mercy"],
      "text": {
       "ko": "그럼 켜 두세요.",
       "en": "Then keep it lit."

@@ -47,6 +47,7 @@
       ],
       "options": [
         {
+          "marks": ["mercy"],
           "fail_reply": {
             "ko": "「손해? 우리는 벌써 손해다. 그냥 보내면 오늘도 못 먹는다. 싸우면 너희 짐이라도 먹는다. [shout]쳐라![/shout]」",
             "en": "\"Costs us? We already lost. Let you pass, no food today. Fight, maybe we eat your bags. [shout]Get them![/shout]\""
@@ -63,6 +64,7 @@
           "fail": "angry"
         },
         {
+          "marks": ["cruelty"],
           "fail_reply": {
             "ko": "그루샥이 발끈해서 활을 치켜듭니다. 「몇 안 돼도 이빨은 다 있다! 비키면 또 걷는다. 이제 안 걷는다. [shout]쳐라![/shout]」",
             "en": "Grushak bristles and jerks up his bow. \"Hardly any, but all got teeth! We move, we walk again. No more walking. [shout]Get them![/shout]\""
@@ -109,6 +111,7 @@
           "goto": "secret"
         },
         {
+          "marks": ["mercy"],
           "text": {
             "ko": "어디서 왔어? 이 근처 고블린은 아닌 것 같은데.",
             "en": "Where are you from? You're not from around here."
@@ -124,6 +127,7 @@
           "cost_gold": 20
         },
         {
+          "marks": ["cruelty"],
           "text": {
             "ko": "금화 대신 칼을 주지.",
             "en": "You can have steel instead of gold."
@@ -152,6 +156,7 @@
           "fail": "angry"
         },
         {
+          "marks": ["mercy"],
           "text": {
             "ko": "저 돌무더기, 새로 쌓은 거네. 이름을 알려 주면 내가 불러 줄게.",
             "en": "Those stones are freshly piled. Tell me the name and I'll say it for you."
@@ -163,6 +168,7 @@
           "goto": "tl_grave"
         },
         {
+          "marks": ["mercy"],
           "text": {
             "ko": "나도 키 큰 것들 사이에서 살아. 하루 종일 무릎만 보면서.",
             "en": "I live among tall ones too. Nothing but knees all day."
@@ -228,6 +234,7 @@
       ],
       "options": [
         {
+          "marks": ["mercy"],
           "fail_reply": {
             "ko": "「반 준다는 말, 키 큰 것들 다 한다. 상자 열면 다 들고 간다. [shake]말은 못 먹는다.[/shake] 네 짐은 먹는다. [shout]쳐라![/shout]」",
             "en": "\"Half, half. Tall ones all say half. Then the chest opens and they take the lot. [shake]Can't eat talk.[/shake] Can eat your bags. [shout]Get them![/shout]\""
@@ -245,6 +252,7 @@
           "fail": "angry"
         },
         {
+          "marks": ["mercy", "sacrifice"],
           "text": {
             "ko": "내 식량 나눠 줄게. 지금, 여기서.",
             "en": "I'll share my rations. Right here, right now."
@@ -358,6 +366,7 @@
       ],
       "options": [
         {
+          "marks": ["mercy"],
           "text": {
             "ko": "(머릿속에서 빠져나온다)",
             "en": "(Slip back out of its head)"
@@ -479,6 +488,7 @@
       ],
       "options": [
         {
+          "marks": ["mercy"],
           "text": {
             "ko": "(금화를 꺼낸다)",
             "en": "(Take out the coins)"

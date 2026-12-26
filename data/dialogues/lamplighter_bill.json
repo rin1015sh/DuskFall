@@ -28,6 +28,7 @@
       },
       "options": [
         {
+          "favor": {"leonic": 1},
           "text": {
             "ko": "[레오닉] (레오닉이 앞으로 나선다. 막지 않는다)",
             "en": "[Leonic] (Leonic steps forward. Let her)"
@@ -64,6 +65,8 @@
           "goto": "leonic"
         },
         {
+          "marks": ["sacrifice"],
+          "favor": {"leonic": 2},
           "text": {
             "ko": "오늘은 아무 눈도 못 줘요. (등불이 꺼질 때까지 노려본다)",
             "en": "You get no eyes today. (Stare at the lamp until it goes out)"
@@ -88,6 +91,8 @@
       },
       "options": [
         {
+          "marks": ["freedom"],
+          "favor": {"leonic": 3},
           "text": {
             "ko": "계약을 깨요, 레오닉. 뒷일은 같이 감당해요.",
             "en": "Break the pact, Leonic. Whatever comes, we'll face it together."
@@ -95,6 +100,7 @@
           "goto": "broken"
         },
         {
+          "marks": ["deceit"],
           "text": {
             "ko": "눈이라고만 했지, 누구 눈인지는 안 정했죠. 다른 걸 내밀어 봐요, 레오닉.",
             "en": "It only said an eye. It never said what sort. Offer him something else, Leonic."
@@ -108,6 +114,7 @@
           "fail": "insist"
         },
         {
+          "favor": {"leonic": 2},
           "fail_reply": {"ko": "레오닉은 모자를 벗고 다른 값을 부르려 합니다. 하지만 등불이 얼굴을 비추자 눈을 내리깔고 맙니다. 「[stern]모자를 벗으니 열두 살 때 얼굴 그대로구나, 내 눈. 그때도 값을 깎지는 못했지. 눈 하나, 영원히. 그 밖의 것은 받지 않는다.[/stern]」", "en": "Leonic takes off her hat and tries to name a different price. But the lamp shines in her face, and she lowers her eyes. \"[stern]Without the hat you have the very face you had at twelve, my eyes. You could not bargain me down then, either. One eye, forever. I accept nothing else.[/stern]\""}, "text": {
             "ko": "모자 벗은 얼굴로 말해요, 레오닉. 다른 값을 부르겠다고.",
             "en": "Tell him bareheaded, Leonic, the way you told us. You're naming a different price."
@@ -124,6 +131,8 @@
           "fail": "insist"
         },
         {
+          "marks": ["cruelty"],
+          "favor": {"leonic": -2},
           "text": {
             "ko": "값을 치러요, 레오닉. 누구 눈을 줄지는 당신이 고르고요.",
             "en": "Pay it, Leonic. You pick whose eye."
@@ -143,6 +152,8 @@
       },
       "options": [
         {
+          "marks": ["freedom"],
+          "favor": {"leonic": 2},
           "text": {
             "ko": "그럼 거래는 없어요. 레오닉, 계약을 깨요.",
             "en": "Then there's no deal. Leonic, break the pact."
@@ -150,6 +161,8 @@
           "goto": "broken"
         },
         {
+          "marks": ["cruelty"],
+          "favor": {"leonic": -3},
           "text": {
             "ko": "안 통하네요. 레오닉, 그냥 치러요. 누구든 하나 골라서.",
             "en": "He's not buying it. Just pay, Leonic. Pick someone."

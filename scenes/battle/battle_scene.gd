@@ -973,8 +973,8 @@ func _on_bark(c: Object, text: Dictionary) -> void:
 
 
 ## 동료가 이 일을 마음에 둔다(deeds.gd) — 숫자는 보이지 않는다
-func _on_regard(c: Object, sign: int) -> void:
-	notify.push("regard:%s" % c.name, UiText.t("regard_up" if sign > 0 else "regard_down") % c.label(), 0, S.GOLD_SOFT if sign > 0 else Color(0.78, 0.62, 0.55))
+func _on_regard(c: Object, change: int) -> void:
+	notify.favor.show_change(c, change)
 
 
 ## 증원 예고·도착(encounters.gd) — 화면 가운데 큰 글

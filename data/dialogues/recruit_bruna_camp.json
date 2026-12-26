@@ -14,20 +14,20 @@
   ]},
   {"id": "names", "text": {"ko": "브루나가 젖은 천을 든 채로 이름 여섯을 듣습니다. 메르타, 콜, 하니, 늙은 도브, 윈, 윈의 동생. 다 듣고 나서 사당 쪽을 보고 하나씩 도로 불러 줍니다. 「[sad]들렸을 거예요. 해가 안 지면 소리가 멀리 가요. …찾아 줬네, 진짜로.[/sad]」", "en": "Bruna listens to the six names with the wet cloth still in hand. Merta, Cole, Hanny, Old Dove, Wyn, Wyn's brother. Then, facing back toward the shrine, Bruna says them again one by one. \"[sad]They'll have heard. Sound carries, when the sun won't set. ...You really went and found them.[/sad]\""}, "effects": [{"type": "set_flag", "flag": "bruna_names_given"}, {"type": "xp", "add": 50}], "options": [
    {"text": {"ko": "이제 같이 가요.", "en": "Come with us now."}, "goto": "join"},
-   {"text": {"ko": "여기 일도 바쁘겠네요. 다음에 올게요.", "en": "You've plenty to do here. I'll come again."}, "goto": "leave"}
+   {"favor": {"bruna": -1}, "text": {"ko": "여기 일도 바쁘겠네요. 다음에 올게요.", "en": "You've plenty to do here. I'll come again."}, "goto": "leave"}
   ]},
   {"id": "mark", "text": {"ko": "브루나가 천을 내려놓고 당신 손을 뒤집어 봅니다. 「[sad]…[gold]저녁 손자국[/gold]이네. 죽은 사람 몸에는 가끔 묻어 와요. 산 사람 건 처음 보고. 난 못 고쳐요. 미안해요.[/sad] 저기 흰 천막, 저녁의 집 사람들은 뭐든 고친다던데. 난 거기서 걸어 나온 사람을 못 봤지만.」", "en": "Bruna sets the cloth down and turns your hand over. \"[sad]...[gold]An evening handprint.[/gold] They come in on the dead sometimes. Never seen it on the living. I can't fix it. Sorry.[/sad] The House of Evening, in the white tents there, they say they can fix anything. I've not seen anyone walk back out, mind.\""}, "effects": [{"type": "set_flag", "flag": "knows_dusk_handprint"}, {"type": "set_flag", "flag": "heard_house_rumor"}], "options": [
    {"text": {"ko": "발 쪽을 들게요. 어디로 모셔요?", "en": "I'll take the feet. Where to?"}, "goto": "carry"},
    {"text": {"ko": "(인사하고 물러난다)", "en": "(Say goodbye)"}, "goto": "leave"}
   ]},
   {"id": "carry", "text": {"ko": "둘이서 사람을 옮기고, 흙을 덮고, 다음 사람을 옮깁니다. 넷째쯤에서 브루나가 노래를 부르기 시작합니다. 목이 쉬어서 자꾸 끊깁니다. 「[whisper]올루네의 노래는요, 원래 둘이 불러야 장례가 되거든요.[/whisper]」", "en": "The two of you carry one, cover them with earth, then carry the next. Around the fourth, Bruna starts to sing, the voice worn so raw it keeps breaking off. \"[whisper]Olune's song wants two voices, see. Or it isn't a funeral.[/whisper]\""}, "options": [
-   {"text": {"ko": "(끊기는 자리를 이어 부른다)", "en": "(Pick up the song where it breaks)"}, "goto": "sung"},
-   {"text": {"ko": "(말없이 흙을 덮는다)", "en": "(Keep shovelling)"}, "goto": "sung"}
+   {"favor": {"bruna": 2}, "text": {"ko": "(끊기는 자리를 이어 부른다)", "en": "(Pick up the song where it breaks)"}, "goto": "sung"},
+   {"favor": {"bruna": 1}, "text": {"ko": "(말없이 흙을 덮는다)", "en": "(Keep shovelling)"}, "goto": "sung"}
   ]},
   {"id": "sung", "text": {"ko": "마지막 흙을 덮고 나서야 브루나가 허리를 폅니다. 「[sad]…고마워요. 이름을 다 못 물어봤네, 오늘은.[/sad] 저기, 어디로 가는지는 모르겠는데요. 가는 길에도 묻을 사람은 있을 거잖아요. [whisper]같이 가도 돼요?[/whisper]」", "en": "Only when the last of the earth is down does Bruna straighten up. \"[sad]...Thank you. I didn't get all their names, today.[/sad] Look, I don't know where you're going. But there'll be people to bury along the way, won't there. [whisper]Can I come?[/whisper]\""}, "effects": [{"type": "set_flag", "flag": "bruna_camp_funeral"}], "says": [{"requires": ["cool:bruna"], "text": {"ko": "마지막 흙을 덮고 나서야 브루나가 허리를 폅니다. 「[sad]…고마워요. 이름을 다 못 물어봤네, 오늘은.[/sad] 원래 여기서 같이 가도 되냐고 물으려고 했거든요. 근데 들은 얘기가 있어서, 그 말이 잘 안 나오네. 당신이 한 일이요.」", "en": "Only when the last of the earth is down does Bruna straighten up. \"[sad]...Thank you. I didn't get all their names, today.[/sad] This is where I was going to ask if I could come with you. But I've heard some things, and now it won't come out. Things you did.\""}}], "options": [
-   {"text": {"ko": "같이 가요. 삽은 제가 들게요.", "en": "Come with us. I'll carry the shovel."}, "goto": "join", "requires": ["!cool:bruna"]},
-   {"text": {"ko": "맞아요. 내가 했어요. 변명은 안 할게요.", "en": "It's true. I did it. I won't make excuses."}, "requires": ["cool:bruna"], "goto": "cold"},
-   {"text": {"ko": "다 사정이 있었어요.", "en": "I had my reasons."}, "requires": ["cool:bruna"], "goto": "excuse"},
+   {"favor": {"bruna": 1}, "text": {"ko": "같이 가요. 삽은 제가 들게요.", "en": "Come with us. I'll carry the shovel."}, "goto": "join", "requires": ["!cool:bruna"]},
+   {"marks": ["honesty"], "favor": {"bruna": 1}, "text": {"ko": "맞아요. 내가 했어요. 변명은 안 할게요.", "en": "It's true. I did it. I won't make excuses."}, "requires": ["cool:bruna"], "goto": "cold"},
+   {"marks": ["deceit"], "favor": {"bruna": -1}, "text": {"ko": "다 사정이 있었어요.", "en": "I had my reasons."}, "requires": ["cool:bruna"], "goto": "excuse"},
    {"text": {"ko": "여기 사람들이 더 급해 보여요.", "en": "These people need you more."}, "goto": "leave", "requires": ["!cool:bruna"]}
   ]},
   {"id": "cold", "text": {"ko": "브루나는 한참 동안 손톱 밑의 흙만 파냅니다. 「…그럼 됐어요. 아니, 된 건 아니고요. 그런 일 뒤에도 묻을 사람은 남잖아요. 그건 내가 할게요. [stern]근데 또 그러면, 나 종만 들고 갈 거예요. 말도 안 하고.[/stern]」", "en": "For a long while Bruna only picks the earth from under one fingernail after another. \"...All right, then. No, it's not all right. But after a thing like that there's still people to bury. I'll do that part. [stern]Do it again, though, and I'll take my bell and go. I won't even say goodbye.[/stern]\""}, "effects": [{"type": "set_flag", "flag": "bruna_recruited"}, {"type": "recruit"}], "end": true},

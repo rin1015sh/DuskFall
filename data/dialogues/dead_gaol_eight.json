@@ -11,7 +11,7 @@
       {"text": {"ko": "왜 감개를 돌리지 않았어요?", "en": "Why did no one turn the winch?"}, "requires": ["!dead_gaol_eight_q0"], "goto": "a0"},
       {"text": {"ko": "이 물길은 어디로 나가요?", "en": "Where does this drain lead?"}, "requires": ["!dead_gaol_eight_q1"], "goto": "a1"},
       {"text": {"ko": "밖에 전할 말이 있어요?", "en": "Any word to carry outside?"}, "requires": ["!dead_gaol_eight_q2"], "goto": "a2"},
-      {"text": {"ko": "이제 쉬세요. 여덟 분 다.", "en": "Rest now. All eight of you."}, "goto": "rest"}
+      {"marks": ["mercy"], "text": {"ko": "이제 쉬세요. 여덟 분 다.", "en": "Rest now. All eight of you."}, "goto": "rest"}
     ]},
     {"id": "a0", "text": {"ko": "「다들 남겠다고 했다. 제비를 뽑았다. 짧은 게 나왔는데 다들 제 것이 짧다고 했다. 물이 찼다.」", "en": "\"We all said we'd stay. We drew lots. The short one came up, and all of us said it was ours. The water rose.\""}, "effects": [{"type": "set_flag", "flag": "dead_gaol_eight_q0"}, {"type": "xp", "add": 50}], "options": [
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "ask"}

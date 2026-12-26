@@ -26,6 +26,7 @@
       },
       "options": [
         {
+          "favor": {"iren": 3},
           "fail_reply": {"ko": "이렌이 하늘을 올려다봅니다. 아직 별은 하나도 없습니다. 「[sad]보고 싶어요. 그런데 별이 뜰 때쯤이면, 볼 눈이 없을 거예요. 저한테는요. …미안해요. 아프지 않게 할게요.[/sad]」 이렌의 숨이 멎습니다. 그리고 검이 움직입니다.", "en": "Iren looks up at the sky. There isn't a single star yet. \"[sad]I do want to. But by the time they're out, there'll be no eyes to see them with. Not mine. ...I'm sorry. I'll try not to let it hurt.[/sad]\" His breath stops. Then the blade moves."}, "text": {
             "ko": "별을 보고 싶다고 했잖아요. 밤이 와야 떠요.",
             "en": "You said you wanted to see the stars. Night has to come for them to rise."
@@ -39,6 +40,7 @@
           "fail": "fight"
         },
         {
+          "favor": {"iren": 3},
           "fail_reply": {"ko": "이렌의 손이 흰 천이 있던 어깨를 더듬습니다. 「[sad]골랐죠. 그날은 밤이 멀었으니까요. 지금은 바로 저기예요. [tremble]다시 고르라면, 못 고르겠어요.[/tremble] …미안해요. 아프지 않게 할게요.[/sad]」 이렌의 숨이 멎습니다. 그리고 검이 움직입니다.", "en": "Iren's hand feels along his shoulder, where the white cloth used to be. \"[sad]I did choose. Night was far away that day. Now it's right there. [tremble]I can't choose it twice.[/tremble] ...I'm sorry. I'll try not to let it hurt.[/sad]\" His breath stops. Then the blade moves."}, "text": {
             "ko": "흰 천을 벗은 날 이미 골랐잖아요. 깜빡이는 별, 같이 봐요.",
             "en": "You already chose, the day you took off the white cloth. Let's go and see that blinking star."
@@ -55,6 +57,8 @@
           "fail": "fight"
         },
         {
+          "marks": ["mercy"],
+          "favor": {"iren": 3},
           "fail_reply": {"ko": "하스킨의 이름에 이렌이 잠깐 웃습니다. 「[smile]보셨을까요. 그랬으면 좋겠어요. 그분은 보고 싶은 얼굴이 있었으니까, 아파도 괜찮았던 거예요. 저는… 기다려 주는 분이 없어요. 미안해요. 아프지 않게 할게요.[/smile]」 이렌의 숨이 멎습니다. 그리고 검이 움직입니다.", "en": "Haskin's name makes Iren smile for a moment. \"[smile]Did he see her? I hope so. He had a face he wanted to see, so he didn't mind the pain. I... don't have anyone waiting. I'm sorry. I'll try not to let it hurt.[/smile]\" His breath stops. Then the blade moves."}, "text": {
             "ko": "하스킨 씨는 손녀를 봤을 거예요. 당신이 보내 줘서. 당신도 봐야죠.",
             "en": "Haskin will have seen his granddaughter, because you let him go. Now you should see what you want to see."
@@ -81,6 +85,7 @@
           "goto": "begged"
         },
         {
+          "marks": ["cruelty"],
           "text": {
             "ko": "우리도 왕의 편이에요. 왕의 곁에 서요.",
             "en": "We're on the King's side too. Go and stand by him."
@@ -91,6 +96,8 @@
           "goto": "king"
         },
         {
+          "marks": ["cruelty"],
+          "favor": {"iren": -5},
           "text": {
             "ko": "검 내려놔. 아니면 여기서 베겠어.",
             "en": "Put the sword down, or I cut you down here."

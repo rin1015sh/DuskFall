@@ -17,6 +17,7 @@
    },
    "options": [
     {
+     "marks": ["honesty"],
      "text": {
       "ko": "(훔친 것을 꺼내 돌려준다. 벌금이 반으로 준다)",
       "en": "(Hand back what was taken. The fine is halved)"
@@ -33,6 +34,7 @@
      ]
     },
     {
+     "marks": ["order"],
      "text": {
       "ko": "(벌금 {fine}닢을 낸다)",
       "en": "(Pay the {fine} gold fine)"
@@ -71,6 +73,7 @@
      ]
     },
     {
+     "marks": ["deceit"],
      "text": {
       "ko": "아이 먹일 게 필요했어요. 두 번은 없을 거예요.",
       "en": "There was a mouth to feed. It won't happen twice."
@@ -84,6 +87,7 @@
      "fail": "unmoved"
     },
     {
+     "marks": ["deceit"],
      "fail_reply": {"ko": "「[wary]방금요?[/wary]」 상대가 수첩을 펴서 당신 얼굴과 번갈아 봅니다. 「[stern]여기 적힌 옷이랑 똑같은데요. 거짓말까지 했으니 벌금을 더 적을게요. 이제 {fine}닢이에요.[/stern]」", "en": "\"[wary]Only just?[/wary]\" They open the notebook and look from the page to your face and back. \"[stern]That's the very coat I have written here. And now you've lied about it, so I'm adding to the fine. That's {fine} gold now.[/stern]\""}, "text": {
       "ko": "사람 잘못 봤어요. 저 방금 왔는데요.",
       "en": "You've got the wrong person. I only just got here."
@@ -97,6 +101,7 @@
      "fail": "insulted"
     },
     {
+     "marks": ["cruelty"],
      "fail_reply": {"ko": "「[stern]혼자 온 건 말로 끝내려고 그런 거예요. 소리 한 번 지르면 혼자가 아니고요.[/stern]」 상대는 물러서지 않고 수첩에 줄 하나를 더 긋습니다. 「[stern]겁준 값도 적을게요. 이제 {fine}닢이에요.[/stern]」", "en": "\"[stern]I came alone because I meant to settle this by talking. One shout, and I'm not alone.[/stern]\" They don't step back. Another line goes into the notebook. \"[stern]I'm adding the threat to it. That's {fine} gold now.[/stern]\""}, "text": {
       "ko": "혼자 왔네요. 정말로 여기서 이걸 하고 싶어요?",
       "en": "You came alone. Do you really want to do this here?"
@@ -110,6 +115,7 @@
      "fail": "insulted"
     },
     {
+     "marks": ["honesty"],
      "text": {
       "ko": "(두 손을 내민다) 가죠.",
       "en": "(Hold out your hands) Let's go, then."
@@ -124,6 +130,7 @@
      "goto": "flee"
     },
     {
+     "marks": ["cruelty"],
      "text": {
       "ko": "(칼을 뽑는다)",
       "en": "(Draw steel)"
@@ -140,6 +147,7 @@
    },
    "options": [
     {
+     "marks": ["order"],
      "text": {
       "ko": "(벌금 {fine}닢을 낸다)",
       "en": "(Pay the {fine} gold fine)"
@@ -156,6 +164,7 @@
      ]
     },
     {
+     "marks": ["honesty"],
      "text": {
       "ko": "물건은 다 있는데, 돈은 없어요.",
       "en": "That's all the goods. I haven't any money."

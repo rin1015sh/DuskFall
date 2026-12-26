@@ -1,0 +1,231 @@
+{
+ "schema": "dialogue_v1",
+ "id": "favor_leonic",
+ "note_ko": "레오닉의 호감도가 바닥에 닿을 때(−20 · −40 · −50) — scripts/rules/favor.gd가 연다",
+ "speaker": {
+  "ko": "레오닉",
+  "en": "Leonic"
+ },
+ "attitude": "friendly",
+ "start": "first",
+ "source": "original",
+ "starts": [
+  {
+   "requires": [
+    "favor_leonic_3"
+   ],
+   "node": "last"
+  },
+  {
+   "requires": [
+    "favor_leonic_2"
+   ],
+   "node": "second"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "first",
+   "text": {
+    "ko": "레오닉이 모자를 벗어 들고 곁으로 옵니다. 「[wary]드릴 말씀이 있습니다. 듣기 좋은 말은 아니어서, 어떻게 시작해야 예에 어긋나지 않을지 한참 생각했습니다만…[/wary] 요즘 하신 일들이, 제가 아는 어떤 집의 셈과 닮았습니다. 저는 그 집에서 도망쳐 나온 사람입니다.」",
+    "en": "Leonic comes over with her hat in her hand. \"[wary]There is something I should like to say. It isn't pleasant to hear, and I have been considering for some time how to begin without giving offense, but...[/wary] what you have been doing lately resembles the arithmetic of a house I know. I am someone who ran away from that house.\""
+   },
+   "options": [
+    {
+     "favor": {
+      "leonic": 5
+     },
+     "text": {
+      "ko": "말해 줘서 고마워요. 새겨들을게요.",
+      "en": "Thank you for telling me. I'll take it to heart."
+     },
+     "goto": "first_0"
+    },
+    {
+     "favor": {
+      "leonic": 3
+     },
+     "text": {
+      "ko": "그 집이랑 뭐가 닮았는지 말해 봐요.",
+      "en": "Tell me how it's like that house."
+     },
+     "goto": "first_1"
+    },
+    {
+     "favor": {
+      "leonic": -5
+     },
+     "text": {
+      "ko": "귀족 아가씨한테는 어려운 얘기겠죠.",
+      "en": "It must be hard for a noble lady to follow."
+     },
+     "goto": "first_2"
+    }
+   ]
+  },
+  {
+   "id": "first_0",
+   "text": {
+    "ko": "레오닉이 눈을 크게 뜹니다. 「…말해도 되는 거였군요.」 모자를 다시 쓰려다 그만두고, 그대로 손에 들고 걷습니다.",
+    "en": "Leonic's eyes go wide. \"...So one is allowed to say it.\" She begins to put the hat back on, thinks better of it, and walks on with it in her hand."
+   },
+   "end": true
+  },
+  {
+   "id": "first_1",
+   "text": {
+    "ko": "레오닉은 손가락을 하나씩 꼽으며 말합니다. 당신이 잊고 있던 일까지 들어 있습니다. 「세는 버릇은 집에서 배웠습니다. 달리 쓸 데가 있어 다행입니다.」",
+    "en": "Leonic counts it off for you on her fingers. There are things in it you'd forgotten. \"I learned to count at home. I am glad it's good for something else.\""
+   },
+   "end": true
+  },
+  {
+   "id": "first_2",
+   "text": {
+    "ko": "「[drop]예.[/drop]」 레오닉이 모자를 깊이 눌러씁니다. 그날은 그 한마디뿐입니다.",
+    "en": "\"[drop]Quite.[/drop]\" Leonic pulls her hat down low. It's the only word you get from her that day."
+   },
+   "end": true
+  },
+  {
+   "id": "second",
+   "text": {
+    "ko": "레오닉이 당신을 기다리고 서 있습니다. 모자는 쓰지 않았습니다. 「아버지께도 한 번은 여쭈었습니다. 꼭 그래야 하느냐고요. 아버지는 장부를 보여 주셨습니다.」 목소리가 떨리는데 눈은 피하지 않습니다. 「[tremble]당신께도 여쭙겠습니다. 꼭 그래야 했습니까.[/tremble]」",
+    "en": "Leonic is standing there waiting for you. She isn't wearing the hat. \"I asked my father once, too. Whether it had to be so. He showed me the ledger.\" Her voice shakes, but she doesn't look away. \"[tremble]So I am asking you. Did it have to be so?[/tremble]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "아니요. 안 그래도 됐어요.",
+      "en": "No. It didn't have to be."
+     },
+     "check": {
+      "ability": "cha",
+      "skill": "persuasion",
+      "dc": 13
+     },
+     "success": "second_0",
+     "fail": "second_0_no"
+    },
+    {
+     "favor": {
+      "leonic": 3
+     },
+     "text": {
+      "ko": "모르겠어요. 나도 계속 생각해요.",
+      "en": "I don't know. I keep thinking about it too."
+     },
+     "goto": "second_1"
+    },
+    {
+     "favor": {
+      "leonic": -5
+     },
+     "text": {
+      "ko": "그래야 했어요. 셈이 그래요.",
+      "en": "It had to be. That's how the sum comes out."
+     },
+     "goto": "second_2"
+    }
+   ]
+  },
+  {
+   "id": "second_0",
+   "text": {
+    "ko": "레오닉이 참고 있던 숨을 내쉽니다. 「그 대답을 열한 해 기다렸습니다. 다른 분께 듣게 될 줄은 몰랐지만요.」 그러고는 서툴게, 악수를 청합니다.",
+    "en": "Leonic lets out the breath she has been holding. \"I waited eleven years for that answer. I didn't expect to hear it from someone else.\" Then, awkwardly, she offers you her hand."
+   },
+   "effects": [
+    {
+     "type": "favor",
+     "who": "leonic",
+     "add": 10
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "second_0_no",
+   "text": {
+    "ko": "「…말씀이 매끄러우시군요.」 레오닉이 한 걸음 물러납니다. 「아버지도 그러셨습니다.」",
+    "en": "\"...That was very smooth.\" Leonic takes a step back. \"So was he.\""
+   },
+   "end": true
+  },
+  {
+   "id": "second_1",
+   "text": {
+    "ko": "「장부를 꺼내지 않으셨으니, 우선은 그것으로 됐습니다.」 레오닉이 고개를 숙입니다.",
+    "en": "\"You haven't brought out a ledger. For now, that will do.\" Leonic bows her head."
+   },
+   "end": true
+  },
+  {
+   "id": "second_2",
+   "text": {
+    "ko": "레오닉의 얼굴에서 표정이 사라집니다. 「예. 저도 그 말로 배웠습니다.」",
+    "en": "The expression goes out of Leonic's face. \"Yes. Those are the words I was taught.\""
+   },
+   "end": true
+  },
+  {
+   "id": "last",
+   "text": {
+    "ko": "레오닉이 모자를 쓰지 않은 채 길 한가운데 서 있습니다. 「예의상 드리는 말씀이 아닙니다.」 문장이 짧습니다. 결심한 모양입니다. 「[drop]떠나겠습니다.[/drop] 그 집을 나올 때는 밤에 몰래 나왔습니다. 이번에는 말씀드리고, 낮에 나갑니다.」",
+    "en": "Leonic is standing in the middle of the road with her head bare. \"I am not saying this out of courtesy.\" Her sentences are short. She must have made up her mind. \"[drop]I'm leaving.[/drop] When I left that house, I crept out at night. This time I'm telling you, and going in the daylight.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "그쪽이 더 어려운 거예요. 잘 가요.",
+      "en": "That's the harder way. Go well."
+     },
+     "goto": "last_0"
+    },
+    {
+     "text": {
+      "ko": "아버지한테 돌아갈 거예요?",
+      "en": "Are you going back to your father?"
+     },
+     "goto": "last_1"
+    }
+   ]
+  },
+  {
+   "id": "last_0",
+   "text": {
+    "ko": "「예. 어렵습니다.」 레오닉이 웃습니다. 손가락 끝이 떨립니다. 「그래도 숨은 쉬어지는군요.」 그녀의 그림자가 반 박자 늦게 따라갑니다.",
+    "en": "\"Yes. It is hard.\" Leonic smiles. The tips of her fingers are shaking. \"But I find I can breathe.\" Her shadow goes after her, half a beat late."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "leonic_walked_out"
+    },
+    {
+     "type": "leave_party",
+     "who": "leonic"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "last_1",
+   "text": {
+    "ko": "「아니요. 셈하지 않는 집을 찾아볼 생각입니다. 없으면, 하나 지어 보지요.」 레오닉이 깊이 허리를 숙이고, 돌아서서 걷기 시작합니다.",
+    "en": "\"No. I mean to look for a house where no one counts. If there isn't one, I shall have to build it.\" Leonic bows deeply, turns, and starts to walk."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "leonic_walked_out"
+    },
+    {
+     "type": "leave_party",
+     "who": "leonic"
+    }
+   ],
+   "end": true
+  }
+ ]
+}

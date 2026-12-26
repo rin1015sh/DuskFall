@@ -37,13 +37,15 @@
           "goto": "bargain"
         },
         {
+          "marks": ["freedom"],
+          "favor": {"torvan": 2},
           "text": {
             "ko": "문은 맡길게요. 가요, 토르방.",
             "en": "The gate's yours. Go, Torvan."
           },
           "goto": "held"
         },
-        {"requires": ["!torvan_trusts_party"], 
+        {"marks": ["mercy"], "favor": {"torvan": 2}, "requires": ["!torvan_trusts_party"], 
           "fail_reply": {"ko": "「다른 놈을 세우면, 겁날 때 닫는다. 나도 그랬으니까. 난 두 번은 안 닫는다. …이번엔 [b]내가[/b] 정한다.」 토르방이 끈을 당겨 보고, 같은 끈을 한 번 더 당겨 봅니다. 그러고는 자리에서 일어섭니다. 「됐다. …됐다. 고맙다는 말은 살아서 돌아온 다음에.」", "en": "\"Put someone else there, and he shuts it when he gets scared. I did. I won't do it twice. ...This time [b]I[/b] decide.\" Torvan pulls a strap tight, then pulls the same one again. After that he gets to his feet. \"Good. ...Good. Thanks, once I'm back alive.\""}, "text": {
             "ko": "문 앞에는 다른 사람도 설 수 있어요. 아이 곁에는 당신뿐이에요.",
             "en": "Someone else can stand at a gate. Only you can stand by your child."
@@ -57,6 +59,7 @@
           "fail": "held_sorry"
         },
         {
+          "favor": {"torvan": 2},
           "fail_reply": {"ko": "「그래. 그 줄은 같이 끊었지. 그래서 간다. 이번엔 더 많이 나온다. 막아서는 놈이 없어야 하고. …이번엔 [b]내가[/b] 정한다.」 토르방이 끈을 당겨 보고, 같은 끈을 한 번 더 당겨 봅니다. 그러고는 자리에서 일어섭니다. 「됐다. …됐다. 고맙다는 말은 살아서 돌아온 다음에.」", "en": "\"We did. We cut that rope together. That's why I'm going. There'll be more of them this time, and nobody should be in their way. ...This time [b]I[/b] decide.\" Torvan pulls a strap tight, then pulls the same one again. After that he gets to his feet. \"Good. ...Good. Thanks, once I'm back alive.\""}, "text": {
             "ko": "묶인 사람들도 같이 풀어 줬잖아요. 한 번만 더 내 말 듣고, 리네한테 가요.",
             "en": "We untied those people together, didn't we? Listen to me once more, and go to Rine."
@@ -73,6 +76,7 @@
           "fail": "held_sorry"
         },
         {
+          "favor": {"torvan": 1},
           "fail_reply": {"ko": "「해는 너희가 맡아라. 그 애는 관문 안에 있다. 깨면 문으로 뛸 거다. 그때 문이 [b]열려 있어야[/b] 한다. …이번엔 내가 정한다.」 토르방이 끈을 당겨 보고, 같은 끈을 한 번 더 당겨 봅니다. 그러고는 자리에서 일어섭니다. 「됐다. …됐다. 고맙다는 말은 살아서 돌아온 다음에.」", "en": "\"The sun's your job. She's inside that gate. When she wakes, she'll run for it. It has to be [b]open.[/b] ...This time I decide.\" Torvan pulls a strap tight, then pulls the same one again. After that he gets to his feet. \"Good. ...Good. Thanks, once I'm back alive.\""}, "text": {
             "ko": "리네 곁에 있으려면 해를 잡는 손부터 막아야죠. 같이 올라가요.",
             "en": "If you want to be with Rine, we have to stop the hand that catches the sun. Climb with us."

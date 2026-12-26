@@ -1,0 +1,231 @@
+{
+ "schema": "dialogue_v1",
+ "id": "favor_tis",
+ "note_ko": "티스의 호감도가 바닥에 닿을 때(−20 · −40 · −50) — scripts/rules/favor.gd가 연다",
+ "speaker": {
+  "ko": "티스",
+  "en": "Tis"
+ },
+ "attitude": "friendly",
+ "start": "first",
+ "source": "original",
+ "starts": [
+  {
+   "requires": [
+    "favor_tis_3"
+   ],
+   "node": "last"
+  },
+  {
+   "requires": [
+    "favor_tis_2"
+   ],
+   "node": "second"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "first",
+   "text": {
+    "ko": "티스가 옆으로 와서 나란히 걷습니다. 동전은 굴리지 않습니다. 「있잖아, 나 사기꾼이거든. 나쁜 놈 냄새는 내가 제일 잘 맡아. [wary]근데 요즘 그 냄새가 자꾸 우리 쪽에서 나.[/wary] 바람 방향이 바뀐 거지? 그치?」",
+    "en": "Tis comes up and falls into step beside you. She isn't rolling her coin. \"So, I'm a con artist, right? Nobody's got a better nose for a wrong one. [wary]Only lately the smell keeps coming from our side.[/wary] Wind's changed, that's all. Isn't it?\""
+   },
+   "options": [
+    {
+     "favor": {
+      "tis": 5
+     },
+     "text": {
+      "ko": "아니야. 네 코가 맞아. 미안.",
+      "en": "No. Your nose is right. Sorry."
+     },
+     "goto": "first_0"
+    },
+    {
+     "favor": {
+      "tis": 1
+     },
+     "text": {
+      "ko": "먹고살려면 어쩔 수 없잖아.",
+      "en": "We've all got to eat."
+     },
+     "goto": "first_1"
+    },
+    {
+     "favor": {
+      "tis": -5
+     },
+     "text": {
+      "ko": "사기꾼한테 설교 들을 생각 없어.",
+      "en": "I'm not taking a sermon from a con artist."
+     },
+     "goto": "first_2"
+    }
+   ]
+  },
+  {
+   "id": "first_0",
+   "text": {
+    "ko": "「…와. 변명 안 하는 손님은 처음이네.」 티스가 그제야 동전을 꺼냅니다. 「[smile]깎아 줄게. 이번 건 반값.[/smile]」",
+    "en": "\"...Wow. First customer I've had who didn't make excuses.\" Only now does Tis take her coin out. \"[smile]I'll knock some off. Half price, this once.[/smile]\""
+   },
+   "end": true
+  },
+  {
+   "id": "first_1",
+   "text": {
+    "ko": "「그거 내 대사야.」 티스가 웃습니다. 반 박자 늦게요. 「내가 하면 귀엽거든. 네가 하니까 좀 무섭다.」",
+    "en": "\"That's my line.\" Tis laughs, half a beat late. \"It's cute when I say it. It's a bit scary when you do.\""
+   },
+   "end": true
+  },
+  {
+   "id": "first_2",
+   "text": {
+    "ko": "「그럼, 그럼. 손님 말이 맞지.」 티스가 장사할 때 쓰는 웃음을 짓습니다. 당신에게 그 얼굴을 보인 것은 오랜만입니다.",
+    "en": "\"Of course, of course. The customer's always right.\" Tis puts on the smile she uses for work. It's a long time since she has shown you that one."
+   },
+   "end": true
+  },
+  {
+   "id": "second",
+   "text": {
+    "ko": "티스가 당신 앞을 막아섭니다. 웃고 있지 않습니다. 「나 요새 잠을 못 자. 네가 어제 한 말이 자꾸 들려. [fear]근데 그게 네 목소리가 아니라 내 입에서 나와.[/fear] 나 그거 배우기 싫어. 다른 건 다 배웠는데 그건 싫어.」",
+    "en": "Tis steps in front of you. She isn't smiling. \"I can't sleep lately. I keep hearing what you said yesterday. [fear]Only it isn't in your voice, it's coming out of my mouth.[/fear] I don't want to learn that one. I've learned all the others, but I don't want that one.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "나도 듣기 싫었어. 이제 안 할게.",
+      "en": "I hated the sound of it too. I'm done with it."
+     },
+     "check": {
+      "ability": "cha",
+      "skill": "persuasion",
+      "dc": 13
+     },
+     "success": "second_0",
+     "fail": "second_0_no"
+    },
+    {
+     "favor": {
+      "tis": 3
+     },
+     "text": {
+      "ko": "무서웠겠다. 미안해.",
+      "en": "That must have been frightening. I'm sorry."
+     },
+     "goto": "second_1"
+    },
+    {
+     "favor": {
+      "tis": -5
+     },
+     "text": {
+      "ko": "그럼 귀를 막든가.",
+      "en": "Cover your ears, then."
+     },
+     "goto": "second_2"
+    }
+   ]
+  },
+  {
+   "id": "second_0",
+   "text": {
+    "ko": "티스가 당신 얼굴을 요모조모 뜯어봅니다. 「…거짓말 아니네.」 그러더니 주머니에서 사탕 하나를 꺼내 당신 손에 쥐여 줍니다. 「[drop]외상이야.[/drop] 갚아.」",
+    "en": "Tis studies your face from one side and then the other. \"...You're not lying.\" Then she digs a sweet out of her pocket and presses it into your hand. \"[drop]That's on credit.[/drop] You pay me back.\""
+   },
+   "effects": [
+    {
+     "type": "favor",
+     "who": "tis",
+     "add": 10
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "second_0_no",
+   "text": {
+    "ko": "「…반 박자 늦었어.」 티스가 고개를 젓습니다. 「나 그거 전문이잖아. 다음엔 좀 더 연습하고 와.」",
+    "en": "\"...Half a beat late.\" Tis shakes her head. \"That's my trade, remember? Practice a bit more next time.\""
+   },
+   "end": true
+  },
+  {
+   "id": "second_1",
+   "text": {
+    "ko": "「무섭긴, 누가.」 티스가 손을 겨드랑이에 끼웁니다. 그래도 옆에서 떨어지지는 않습니다.",
+    "en": "\"Frightened? Who's frightened?\" Tis tucks her hands under her arms. She doesn't move away from you, though."
+   },
+   "end": true
+  },
+  {
+   "id": "second_2",
+   "text": {
+    "ko": "「[whisper]귀로 듣는 게 아니라니까.[/whisper]」 티스는 그 말을 하고 뒤로 처집니다. 그날은 농담을 한 번도 하지 않습니다.",
+    "en": "\"[whisper]I told you, it isn't my ears.[/whisper]\" With that Tis drops back. She doesn't make a single joke for the rest of the day."
+   },
+   "end": true
+  },
+  {
+   "id": "last",
+   "text": {
+    "ko": "티스가 벌써 가방을 메고 있습니다. 가방이 평소보다 홀쭉한 것을 보니 훔친 것은 두고 가는 모양입니다. 「도망치는 거 내 특기잖아. 근데 이번엔 말하고 가려고. [sad]너한테는 말하고 가고 싶더라. 웃기지.[/sad]」",
+    "en": "Tis already has her bag on her shoulder. It's thinner than usual; it looks as if she's leaving the stolen things behind. \"Running off is what I'm good at. But I thought I'd say so first, this time. [sad]I wanted to say it to you. Funny, isn't it.[/sad]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "그 목소리, 네 목소리네.",
+      "en": "That's your own voice."
+     },
+     "goto": "last_0"
+    },
+    {
+     "text": {
+      "ko": "금화는 두고 가.",
+      "en": "Leave the gold."
+     },
+     "goto": "last_1"
+    }
+   ]
+  },
+  {
+   "id": "last_0",
+   "text": {
+    "ko": "「…응. 하필 지금.」 티스가 당신 손에 동전을 쥐여 줍니다. 한 번도 남에게 준 적이 없던 동전입니다. 「[drop]거스름돈이야.[/drop]」 그러고는 뛰어갑니다.",
+    "en": "\"...Yeah. Of all times.\" Tis presses her coin into your hand, the one she has never given to anybody. \"[drop]Keep the change.[/drop]\" And then she runs."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "tis_walked_out"
+    },
+    {
+     "type": "leave_party",
+     "who": "tis"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "last_1",
+   "text": {
+    "ko": "「벌써 뒀어. 네 베개 밑에.」 티스가 손을 흔듭니다. 「[grin]한 닢은 수고비.[/grin]」 웃는 얼굴이 이번에도 반 박자 늦습니다.",
+    "en": "\"Already did. Under your pillow.\" Tis waves. \"[grin]Kept one for my trouble.[/grin]\" The smile comes half a beat late again."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "tis_walked_out"
+    },
+    {
+     "type": "leave_party",
+     "who": "tis"
+    }
+   ],
+   "end": true
+  }
+ ]
+}

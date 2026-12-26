@@ -49,6 +49,8 @@
        ]
       }
      },
+     "size": {"$comment": "호감도가 바뀌는 크기(없으면 5, 큰일 10)", "enum": [5, 10]},
+     "favor": {"$comment": "호감도(favor.gd): 이 동료에게만 더", "type": "object", "additionalProperties": false, "properties": {"torvan": {"type": "integer", "minimum": -25, "maximum": 25}, "tis": {"type": "integer", "minimum": -25, "maximum": 25}, "isern": {"type": "integer", "minimum": -25, "maximum": 25}, "bruna": {"type": "integer", "minimum": -25, "maximum": 25}, "leonic": {"type": "integer", "minimum": -25, "maximum": 25}, "iren": {"type": "integer", "minimum": -25, "maximum": 25}, "sayra": {"type": "integer", "minimum": -25, "maximum": 25}, "orso": {"type": "integer", "minimum": -25, "maximum": 25}}},
      "standing": {
       "type": "object",
       "additionalProperties": {

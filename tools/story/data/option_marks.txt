@@ -1,0 +1,184 @@
+# 선택지마다 곁의 동료가 듣는 것(tools/story/option_marks.py가 data/dialogues에 넣는다)
+# <대화>: <노드>.<번호> <표식 글자들> <동료±점수>…; …
+# 표식: m 자비 · c 잔혹 · h 정직 · d 기만 · g 욕심 · s 희생 · f 자유 · o 질서
+abbess_serei: greet.7 bruna+1; shelter.0 h; shelter.3 mf; shelter.4 m; shelter.5 f; shelter.6 gc; shelter.7 c; shelter.8 c; shelter.10 m bruna+1; shelter.11 h; tl_breath.0 m
+af_mio: greet.0 m; greet.3 m; bruna.0 m; bell.0 f; bell.1 m
+ashcloak_ambush: greet.0 m; greet.1 h; greet.4 c; greet.5 c; decide.0 h; decide.1 m; decide.2 h; decide.3 c; decide.4 c; mera.0 m
+ashcloak_hunt: greet.0 h; greet.1 d
+bandit_toll: greet.0 d; greet.1 d; greet.2 c; greet.6 d; tl_spear.0 m; tl_sack.0 d
+beast_den_alpha: greet.2 m; greet.3 m; greet.4 c; pup.0 m; pup.1 c
+beast_farm_wolves: greet.1 m; greet.2 m; greet.3 c; speech.0 m; speech.1 m; speech.2 c
+beast_grove_spiders: greet.0 m; greet.2 m; greet.3 c; trapper.0 m
+border_threshold: greet.0 torvan+1; torvan.0 s torvan+2; torvan.1 torvan+1
+bruna_bell: greet.0 bruna+2; greet.1 bruna-1
+bruna_high_priest: greet.0 m bruna+3; greet.1 m bruna+2; greet.2 c
+bruna_mio: greet.0 m bruna+1; greet.1 m; greet.2 h bruna-1; bruna.0 s bruna+1; bruna.1 o; refused.0 m bruna+3
+calledan_awakened: greet.0 m; greet.1 h
+calledan_factions: greet.4 o; greet.5 c; greet.7 f
+calledan_fence: greet.2 g; greet.4 d
+calledan_halda: greet.2 ms; greet.3 m; why.0 m; square.0 m
+calledan_house_asks: greet.0 m; greet.2 f
+calledan_inn_orel: greet.1 h; letters.0 d; letters.1 m; letters.2 c; meant.0 m
+calledan_odric: greet.0 h; lost.0 m; lost.1 c; people.0 o; ledger.0 m; ledger.1 h; thanks.0 h; thanks.1 m; hard.0 c; seventy.1 h; page_wife.0 m; page_ten.0 m
+calledan_renna: greet.0 h; greet.1 h; greet.2 dc
+camp_bruna_act1: voice.0 bruna+1; refused.0 bruna+2; olune.0 bruna+1; dream.0 bruna+2; bell.0 bruna+2
+camp_bruna_act2: greet.1 bruna+1; released2.0 bruna+2; mantle2.0 bruna+2; serei.0 bruna+3; daily.0 bruna+1
+camp_bruna_act3: after.0 bruna+2; scared.0 bruna+2; names.0 bruna+2
+camp_iren_act1: breath.0 iren+2; stars.0 iren+2; oldman.0 iren+1; daily.0 iren+1
+camp_iren_act2: greet.0 iren+1; turned.0 iren+2; stars.0 iren+2; faith.0 iren+1; daily.0 iren+1
+camp_iren_act3: greet.0 iren+1; greet.1 iren+2; hand.0 iren+3; stars.0 iren+2
+camp_isern_act1: greet.0 isern+1; calc.0 h isern+1; calc.2 d isern-1
+camp_isern_act2: greet.1 isern+1; greet.3 h isern-3; restored.0 isern-2; restored2.0 isern+2
+camp_isern_act3: maren.0 isern+2; chalk.0 isern+2
+camp_keeper: revived.0 m
+camp_last_night: torvan.0 torvan+3; tis.0 tis+3; tis.2 tis+2; isern.0 isern+3; bruna.0 bruna+3; leonic.0 leonic+3; leonic.1 leonic+3; leonic.2 leonic+2; iren.0 iren+3; sayra.0 sayra+3; sayra.1 sayra+2; orso.0 orso+3
+camp_leonic_act1: greet.1 leonic-1; greet.2 h; stood.0 leonic+2; stood.1 leonic+1
+camp_leonic_act2: greet.0 leonic+1; greet.3 leonic+3
+camp_orso_act1: greet.3 orso+1; greet.4 orso+2
+camp_orso_act2: greet.0 orso+1; greet.1 orso-1; greet.2 orso-1
+camp_sayra_act1: secret.0 h sayra+1; secret.1 sayra+1
+camp_sayra_act2: greet.4 sayra+1
+camp_sayra_act3: greet.0 sayra+1; greet.2 h sayra+1; letter.0 h sayra+2; letter.1 f sayra+2; letter_left.0 h sayra+2; letter_left.1 f sayra+2
+camp_tis_act1: greet.3 h tis+3; greet.4 tis+1; father.0 tis+2; voiced.0 tis+1
+camp_tis_act2: greet.0 tis+1; greet.3 c tis-5; greet.4 tis-2; night.0 tis+3; own.0 tis+2; not_yet.0 tis+1
+camp_torvan_act1: greet.5 torvan+1; rine.0 torvan+5; coerced.0 h torvan+2; coerced.1 torvan-2; leaving.0 torvan+2; leaving.1 torvan-2
+camp_torvan_act2: greet.1 torvan+1; greet.5 torvan+2; woken.0 torvan+2; woken2.0 torvan+1; woken3.0 torvan+1; left.0 torvan+1
+clash_leonic_isern: greet.0 leonic+2 isern-1; greet.1 isern+2 leonic-1; greet.2 leonic+1 isern+1; again.0 h leonic+1; again.1 leonic-2 isern+1; again.2 leonic-1; last.0 leonic+2; last.1 leonic+2; last.2 leonic+1
+clash_orso_iren: greet.0 orso+2 iren-1; greet.1 iren+2 orso-1; greet.2 orso+1 iren+1; again.0 orso+3; again.1 orso-2; again.2 orso-1; last.0 orso+2; last.1 orso+2; last.2 orso-1
+clash_sayra_bruna: greet.0 sayra+2 bruna-1; greet.1 bruna+2 sayra-1; greet.2 sayra+1 bruna+1; again.0 sayra+3; again.1 sayra-2 bruna+1; again.2 sayra-1; last.0 sayra+2; last.1 sayra+2; last.2 sayra+1
+clash_torvan_tis: greet.0 torvan+2 tis-1; greet.1 tis+2 torvan-1; greet.2 torvan+1 tis+1; again.0 h torvan+2; again.1 torvan-2 tis+1; again.2 torvan-1; last.0 torvan+2; last.1 torvan+2; last.2 torvan+1
+cloister_song: greet.0 m bruna+1; greet.1 m; greet.2 c
+db_hagen: greet.0 h; greet.1 m; greet.2 m; greet.3 m; greet.4 s; greet.5 c; greet.6 m; pull.0 h; pull.1 d; pull.2 s; peace.0 m; tl_last_note.0 m
+db_lasko: greet.1 o; greet.2 h; greet.4 c; greet.5 c; again.0 h; again.2 c; when.0 o; when.1 h; friend.0 m; after.0 h
+db_oda: greet.5 m; truth.0 h; truth.1 h; truth.2 d; confess.0 m; refuse.0 h; refuse.1 d; cover.0 g; quiet.1 m
+db_pim: greet.4 m; way.1 m; lasko.0 m
+db_pim_bell: greet.0 m; greet.1 f; greet.2 g
+db_renna: greet.2 m; night.1 m; why.0 h; calm.1 m
+dead_caravan: ask.3 m
+dead_courier_talk: ask.3 m
+dead_gaol_eight: ask.3 m
+dead_trapper: ask.3 m
+dead_wet_walker: ask.3 m
+debt_collector: greet.0 o; greet.1 d; greet.2 c orso-10; greet.3 s
+dream_garden_1: greet.3 m
+dying_merchant: greet.0 m; greet.1 h; mark.0 m; goblins.0 ms; tl_stay.0 m; tc_wagon.1 m; tc_guard.0 m
+fenel_last: spared.0 m; line.0 h; line.1 m; void.0 f; king.1 m
+fenel_vault: greet.2 c; what.1 m; self.0 m; self.1 h; self.2 c; race.0 c; race.1 d; race.2 m
+first_anchor: greet.0 h
+garden_vesperon: greet.3 isern+1; greet.5 h; greet.6 o; ask.3 isern+1; ask.5 h; ask.6 o; why2.0 m; why3.0 h
+gate_villager: greet.1 m
+gnomon_gate: greet.1 h; greet.5 m; greet.9 c; leonic.0 h leonic+1; leonic.1 leonic+2; leonic.2 m leonic+1; leonic.3 c leonic-5; leonic.4 f leonic+2; price.0 s; names.0 m; lamp_out.0 s leonic+2
+goblin_toll: greet.0 m; greet.1 c; greet.4 m; greet.6 c; greet.8 m; greet.9 m; hungry.0 m; hungry.1 ms; secret.0 m; tl_short.0 m
+greyear_hollow: greet.0 h; greet.3 m; greet.4 m; greet.5 m; greet.6 d; greet.7 c; greet.8 c; greet.9 m; grushak.0 m; refuse.1 o; sold_offer.0 dc; sold_offer.1 h; tl_deed.0 m
+gw_grushak: greet.2 m; home.0 m; way.1 s; stay.0 m
+gw_grushak_well: greet.0 m; greet.3 m; carry.0 m; done.0 m
+gw_mother: greet.1 c; greet.2 c; why.1 s; why.2 c; why.3 c; three.0 m; three.1 s; three.2 c; gone.0 m; gone.1 m; gone.2 c; spare.0 g; full.1 d
+gw_pib: greet.2 m; greet.3 m; gone.0 m; talk.1 m
+gw_pib_after: greet.0 m; song.0 m; names.0 m
+house_doubter: lamp.0 m; wrong.0 h; wrong.1 h; wrong.2 d
+house_waiting: greet.2 h; pair.0 m; pair.1 m; truth.0 m; truth.1 h; truth.2 d; truth.3 f; unsure.0 f
+iren_convoy: greet.0 m iren+1; greet.1 co; ask.0 m; ask.1 c; let_go.0 m; let_go.1 iren-1; complete.0 iren+1
+iren_hospice: greet.0 d iren-3; greet.1 h iren+1; greet.2 m iren+2; fading.0 m iren+2; truth.0 d iren+1; truth.1 h iren+1; truth.2 m iren+2; truth.3 f iren+1
+iren_last: greet.0 iren+3; greet.1 iren+3; greet.2 m iren+3; greet.4 c; greet.5 c iren-5
+iren_shelter_guard: greet.0 h; greet.1 m iren+1; greet.2 c iren-2
+iren_tithe: greet.0 h; greet.2 c iren-2
+isern_letter: greet.0 h isern+1; greet.1 m isern+1; greet.2 f isern+3; silent.0 h; silent.1 m
+isern_maren: isern.0 isern+3; isern.1 isern+3; isern.2 c isern-3; isern.3 c isern-5; isern.4 m isern+2; fail_calc.0 m isern+2; fail_calc.1 c isern-3
+kiln_couple: greet.0 h; hand.0 m; why.1 m; rocks.1 d; after_truce.0 m
+lamplighter_bells: greet.6 f; deal.0 c; deal.1 s; deal.2 s leonic+5; deal.5 o; debt.0 leonic+2; name.0 g; name.1 m
+lamplighter_bill: greet.0 leonic+1; leonic.0 f leonic+3; leonic.1 d; leonic.2 leonic+2; leonic.3 c leonic-2; insist.0 f leonic+2; insist.1 c leonic-3; whose.1 s leonic+2
+law_body: greet.0 d; greet.1 d; greet.2 c; greet.3 h; greet.4 f; greet.5 c
+law_confront: greet.0 h; greet.1 o; greet.3 d; greet.4 d; greet.5 c; greet.6 h; greet.8 c; returned.0 o; returned.1 h
+leonic_mother_letter: greet.0 leonic+1; greet.2 leonic+2
+lg_after: one.0 m
+lg_bask: greet.0 m; greet.1 f; greet.2 d; greet.3 c; terms.0 m; terms.1 cg; terms.2 h; terms.3 cf; terms.5 d; page.0 h; turn.0 m; sell.0 g; sell_full.0 g; tl_relief.0 m
+lg_dorna: greet.0 m; again.0 m
+lg_face_havel: greet.0 m
+lg_face_miro: greet.0 m
+lg_face_pavel: greet.0 m
+lg_face_siena: greet.0 m
+lg_havel: greet.0 h; fight.0 f
+lg_miro: way.0 s; again.0 m
+lg_pavel: greet.2 h; greet.3 f; bowl.0 m; bowl.1 h; bowl.2 c; turned.0 m; shame.1 c; again.1 h; left.0 m; left.1 c
+lg_roen: greet.1 f; rest.1 o; out.0 o; out.1 o; write.2 o; ask.0 m; ask.1 m; sold.0 g; sold.1 h
+lg_siena: song.0 f
+lg_taul: why.0 h; why.1 f; why.2 s; why.4 c; want.0 m; want.1 h; want.2 f; want.3 h; wild_warn.0 f; wild_warn.1 o; again.2 s
+lg_turnkey: greet.0 d; greet.3 c; greet2.1 m; hand.0 m
+lg_vera: greet.1 f; go.0 m
+lg_waiting: greet.0 s
+lm_berge: three.0 f; prize.0 g; prize.3 m
+lm_bern: greet.0 h; greet.2 m; told.0 h; told.1 s; afraid.0 m; again.0 h; again.1 m; done.0 m
+lm_dariya: greet.1 m; debt.0 m; debt.2 h; again.0 m; burn.0 f; thanks.0 m; later.0 m; still.0 m
+lm_dariya_calledan: greet.2 m; stand.0 m
+lm_orven: greet.2 m; news.0 m; later.1 m
+lm_pim: well.1 m
+lm_rally_talk: start.1 h; start.2 h; start.3 h; crowd.0 h; crowd.1 f; crowd.2 m; crowd.3 c; doubt.0 c; doubt.1 o
+lm_salome: greet.0 m; greet.1 h; greet.2 h; greet.3 h; debt.0 s; debt.1 h; debt.3 cg; half.0 s; nohalf.0 s; loophole.1 h; sold.0 cg; inform.0 g; giveback.0 g; giveback.1 m; truth.0 gd; truth.2 h; asked.0 gd; asked.1 h; share.0 g; partner.0 m; partner.1 h; partner.2 d; tl_patron.0 m
+lm_stall_folk: a.1 m
+lm_trick: greet.1 o; offer.0 g; filed.0 g; ring.1 m; ring.2 g; true.0 m; true.1 g; true.2 gc; unsure.0 m; unsure.1 g; keep.0 c; keep.2 c
+lm_vello: greet.0 d; greet.1 d; up.0 d
+lm_yus: a.1 m; b.0 m
+marok_camp: greet.0 h; greet.3 torvan+1; greet.4 sayra+1; greet.5 sayra+1; greet.6 m; sayra.0 h sayra+2; sayra.1 m sayra+2; sayra.2 f sayra+2; vengeance.0 h; vengeance.1 c; vengeance.2 hs
+nh_edwin: harun.0 m; harun.1 m
+nh_edwin_after: a.0 m; b.0 m
+nh_edwin_noon: greet.0 m; greet.1 f
+nh_gav: greet.0 h; greet.3 c; greet.4 c; shoes.0 d
+nh_gert: egg.0 m; egg.1 c
+nh_harun: greet.1 h; greet.2 h; greet.4 gc; greet.5 c; greet.7 m; count.0 m; count.1 h; count.2 c; count.4 m; supper.0 m; yield.0 m; deal_yol.0 gc; deal.0 g; tl_own_light.0 m
+nh_hesta: greet.2 m; down.0 m; mark.0 m; alive.0 m; ash.0 h; ash.1 d; truth.0 m; seen.0 h; lie.0 d; after.0 m
+nh_monk: greet.0 h; greet.1 h; told.0 f; after.0 s; dusk.0 m
+nh_wyvern: greet.0 m; greet.1 m; greet.2 c
+nh_yol: greet.0 m; greet.1 h; greet.2 h; greet.4 c
+nh_yuni: noon.0 f; noon.1 m; eaves2.0 m
+nh_yuni_mill: help.1 m
+olune_last: greet.0 bruna+1; why.1 m bruna+1; voice.0 m bruna+2; voice.1 s bruna+1; voice.2 bruna-3; voice.4 m; voice.5 c bruna-5
+orel_letters: read.0 d; read.1 d; read.2 h
+orso_mother: note.0 orso-1; note.1 m orso+3
+orso_relics: greet.1 g; greet.2 m orso+1; greet.3 o
+orso_toll: greet.1 d; orso.0 h orso+1; orso.1 d orso-1; orso.2 m; caught.0 h
+osrel: greet.0 h isern+1; greet.1 h; greet.2 c
+per_arrives: greet.0 tis+1; greet.1 m
+pick_blackmail: greet.1 c; greet.2 f
+recruit_bruna: greet.2 m bruna+1; greet.3 m; greet.5 m bruna+1; greet.7 bruna-1; help.0 s; help.1 m; help.2 c; song_offer.0 m bruna+1; song_offer.1 m bruna+1; early.0 m; ask.3 bruna-1; terms.2 m; names.1 dc
+recruit_bruna_camp: carry.0 bruna+2; carry.1 bruna+1; sung.0 bruna+1; sung.1 h bruna+1; sung.2 d bruna-1; names.1 bruna-1
+recruit_iren_camp: price.0 h iren+1; price.1 c iren-2; price.2 iren-1; greet.3 iren-1; why.2 iren-1; morning.1 iren-1
+recruit_isern: greet.5 d; talk.5 d; greet.7 h; talk.7 h; greet.9 isern+1; talk.9 isern+1; rune.0 isern+1; offer.1 isern-1; lied.0 h
+recruit_isern_wagon: calc.0 d; calc.1 h isern+2; calc.2 h isern+2; calc.3 isern-1
+recruit_leonic: greet.1 leonic-1; greet.3 leonic+1; shadow.0 m leonic+2; roll.0 h leonic+1; roll.1 f leonic+1; roll.2 leonic-1; ledger.0 leonic+2; ledger.3 leonic-1; cold.0 h leonic+3; cold.1 leonic-3; cold.2 h; after_stood.0 leonic+2; after_stood.2 leonic-1; after_saved.0 h leonic+2; told.0 h leonic+2; told.1 leonic-1; after_given.1 h leonic-3; after_given.2 leonic-2
+recruit_orso: greet.2 h orso+1; greet.4 orso-1; greet.5 orso-1; free.1 f orso+2
+recruit_orso_camp: greet.1 orso+2; how.0 orso+2; sold.0 orso+2; sold.1 orso+2; sold.2 h orso-1; sold.3 orso+1; honest.0 orso+2; honest.1 h orso-1
+recruit_sayra: greet.3 sayra-1; tell_first.0 sayra+1; refuse.1 h sayra+1; morning.2 h sayra+1; morning.3 sayra+1; doubt.0 h sayra+2; doubt.1 sayra-1; tell_after.0 sayra+1; tell_after.1 sayra+1
+recruit_tis: tc_gold.1 d tis+1; tc_again.1 tis+1; tc_again.2 d tis+1; greet.0 tis+1; greet.4 tis+1; greet.5 tis+2; fortune.0 tis+1; caught.0 c tis-3; caught.1 tis-1; caught.2 g tis+2; caught.3 c tis-5; caught.4 f tis+2
+recruit_tis_camp: greet.0 tis+1; greet.2 f tis+1; mark.0 m tis+2; threat.1 h tis+1; asked.0 tis+1; asked.1 f tis+2; ahead.0 tis+1
+recruit_torvan: standoff.0 s torvan+1; standoff.1 m; standoff.2 torvan-3; greet.1 torvan+1; talk.2 m; talk.3 m torvan+1; talk.5 h torvan+3; talk.7 c torvan-3; talk.8 torvan-1; cargo.0 m torvan+1; cargo.1 h; refuse.0 m
+recruit_torvan_march: greet.1 h torvan+1; greet.2 h torvan+2; one_of.0 h torvan+1; one_of.1 torvan-2; followed.0 torvan+1; cold.1 torvan-1; cold2.0 h torvan+2
+rine_camp: greet.0 torvan+1; greet_knows.0 torvan+2
+sayra_gate: know.1 m sayra+3; know.2 d sayra+1; torvan.0 h sayra+2 torvan-1
+sayra_last: greet.0 h sayra+2; greet.1 sayra+3; greet.2 s sayra+1
+serei_olune: greet.0 bruna+1; door.0 h
+seventh_anchor: greet.3 c; greet.4 h
+sky_sinks: cost.0 h; cost.1 d
+spare_anchor: greet.0 c iren-10; greet.1 c isern-10; greet.2 s
+sw_ain: greet.0 d; greet.1 h; safe.0 m; years.0 h; years.1 m; years.2 h; choice.0 s; choice.1 m; choice.2 isern+1; word.0 m
+sw_ain_camp: greet.2 m; note.0 m
+sw_captain: greet.0 m; greet.2 h; greet.3 c; greet.4 c; watch.0 o; again.0 m
+sw_madi: greet.3 g; heart.1 m
+sw_warden: greet.1 d; greet.3 c
+sw_yug: alive.1 m; quiet.1 m
+tc_tis: greet.2 tis+1; greet.4 tis+1; greet.5 tis-1; again.2 tis+1; again.4 tis+1; again.5 tis-1; where.2 tis+1; where.4 tis+1; where.5 tis-1; quake.2 tis+1; quake.4 tis+1; quake.5 tis-1; bait.2 tis+1; bait.4 tis+1; bait.5 tis-1; no_bait.2 tis+1; no_bait.4 tis+1; no_bait.5 tis-1; tools.2 tis+1; tools.4 tis+1; tools.5 tis-1
+tc_tis_exit: greet.0 tis+1; saved.0 tis+1; left.0 tis+1
+tis_ida: greet.0 tis+1; greet.1 d; tis.0 h tis+1; tis.2 d tis-1
+tis_last_night: greet.0 tis+3; greet.1 tis+3; greet.2 tis-1; greet.3 m tis+1
+tis_road: greet.0 m tis+2; greet.1 tis+1; debt.0 tis+2; debt.1 tis+1; debt.2 tis-1; debt_cool.0 tis+2; debt_cool.1 h tis+2; debt_cool.2 f; greet.4 tis-1
+tis_rowena: greet.0 tis+1; tis.0 tis+1; slip.0 d tis-1; slip.1 f tis+3; slip.2 c tis-5
+tithe_night: greet.0 m; greet.1 h; greet.6 f; want.0 h; bound.0 m; ledger.0 h; leonic.0 leonic+1; leonic.1 c leonic-3; leonic_comes.0 leonic+1; leonic_comes.1 c leonic-3; decide.0 m; decide.1 f; decide.2 gc; decide.5 m; decide.7 o; told_shadow.0 d leonic-5; told_shadow.1 m leonic+1; help.0 gc; help.1 h; tl_sum.0 h
+torvan_bors: greet.0 torvan+1; torvan.2 torvan+1; order.0 h; order.1 torvan+1; choice.0 c; choice.1 m torvan+1; choice.2 m torvan+1
+torvan_faces: greet.1 torvan-1
+torvan_gate: greet.1 f torvan+2; greet.2 m torvan+2; greet.3 torvan+2; greet.4 torvan+1
+torvan_graves: greet.0 torvan+3; greet.5 m; greet.6 h torvan+3; greet.7 m torvan+1; greet.8 c torvan-3; ask.1 torvan+1; ask_warm.0 h torvan+2; ask_warm.1 h torvan+2; ask_warm.2 torvan-1; cargo.0 torvan+1
+torvan_rine: greet.1 torvan+2; greet.3 f torvan+2; woken.0 torvan+1; woken.1 torvan+2
+torvan_rine_alone: greet.0 torvan+3; greet.1 torvan+1; greet.2 torvan-2; no.0 torvan+1
+tower_captain: greet.0 d; greet.1 m; greet.3 c; greet.4 c; why.0 m; why.1 o; money.0 m; money.1 m; song.0 m
+vartan_recruiter: greet.3 h; tl_chains.0 h
+vartan_steward: greet.3 h; greet.4 h; greet.5 h; greet.6 d; greet.7 c; home.0 m; home.1 hs; given.0 m
+vesperon_last: greet.0 m; greet.1 m; greet.2 o; greet.3 c; greet.4 s; talk.0 m; talk.1 c; q2.7 m; q3.5 h

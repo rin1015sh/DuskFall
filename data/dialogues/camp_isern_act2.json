@@ -36,6 +36,7 @@
           "goto": "restored"
         },
         {
+          "favor": {"isern": 1},
           "text": {
             "ko": "그걸 태우고도 편지를 쓰네요.",
             "en": "You burned that one, and you're still writing."
@@ -56,6 +57,8 @@
           "goto": "student"
         },
         {
+          "marks": ["honesty"],
+          "favor": {"isern": -3},
           "text": {
             "ko": "당신도 공범이에요. 아침이 되면 모두에게 말하겠어요.",
             "en": "You're an accomplice. In the morning I'm telling everyone."
@@ -89,6 +92,7 @@
       },
       "options": [
         {
+          "favor": {"isern": -2},
           "text": {
             "ko": "예전 당신이 더 좋았어요.",
             "en": "I liked the old you better."
@@ -105,6 +109,7 @@
       },
       "options": [
         {
+          "favor": {"isern": 2},
           "text": {
             "ko": "연습치고는 괜찮았어요.",
             "en": "Not bad, for practice."

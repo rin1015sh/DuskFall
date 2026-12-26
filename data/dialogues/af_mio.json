@@ -18,6 +18,7 @@
    },
    "options": [
     {
+     "marks": ["mercy"],
      "text": {
       "ko": "[브루나] (브루나가 이마에 손등을 댄다)",
       "en": "[Bruna] (Bruna lays the back of his hand on the boy's forehead)"
@@ -47,6 +48,7 @@
      ]
     },
     {
+     "marks": ["mercy"],
      "text": {
       "ko": "이마 식었네. 다행이다.",
       "en": "Nice and cool. Good."
@@ -71,7 +73,7 @@
     }
    ]
   },
-  {"id": "bruna", "text": {"ko": "브루나가 이마에서 손등을 떼는 동안, 아이는 벌써 브루나의 허리에 달린 종을 만지작거립니다. 브루나: 「[smile]식었네요. 진짜로. …이거 고장 난 거 아니에요. 차례를 기다리는 거예요. 누가 다 끝냈을 때, 잘 끝냈을 때 치는 거라서.[/smile]」 「못 끝내면요?」 그 말에 종을 쥔 브루나의 손이 멈춥니다. 브루나: 「그때도 쳐요. [slow]그때는 더 크게요.[/slow]」", "en": "Before Bruna has even taken the back of his hand from the boy's brow, the boy is fiddling with the bell on Bruna's belt. Bruna: \"[smile]Cool as anything. It really is. …It's not broken. It's waiting its turn. You ring it when somebody's finished. Finished properly.[/smile]\" \"What if they don't?\" At that, Bruna's hand goes still on the bell. Bruna: \"Then too. [slow]Louder, then.[/slow]\""}, "effects": [{"type": "set_flag", "flag": "mio_met"}, {"type": "xp", "add": 80}], "options": [{"text": {"ko": "그 차례, 천천히 왔으면 좋겠네요.", "en": "I hope its turn is a long way off."}, "goto": "greet"}]},
+  {"id": "bruna", "text": {"ko": "브루나가 이마에서 손등을 떼는 동안, 아이는 벌써 브루나의 허리에 달린 종을 만지작거립니다. 브루나: 「[smile]식었네요. 진짜로. …이거 고장 난 거 아니에요. 차례를 기다리는 거예요. 누가 다 끝냈을 때, 잘 끝냈을 때 치는 거라서.[/smile]」 「못 끝내면요?」 그 말에 종을 쥔 브루나의 손이 멈춥니다. 브루나: 「그때도 쳐요. [slow]그때는 더 크게요.[/slow]」", "en": "Before Bruna has even taken the back of his hand from the boy's brow, the boy is fiddling with the bell on Bruna's belt. Bruna: \"[smile]Cool as anything. It really is. …It's not broken. It's waiting its turn. You ring it when somebody's finished. Finished properly.[/smile]\" \"What if they don't?\" At that, Bruna's hand goes still on the bell. Bruna: \"Then too. [slow]Louder, then.[/slow]\""}, "effects": [{"type": "set_flag", "flag": "mio_met"}, {"type": "xp", "add": 80}], "options": [{"marks": ["mercy"], "text": {"ko": "그 차례, 천천히 왔으면 좋겠네요.", "en": "I hope its turn is a long way off."}, "goto": "greet"}]},
   {
    "id": "bell",
    "text": {
@@ -80,6 +82,7 @@
    },
    "options": [
     {
+     "marks": ["freedom"],
      "text": {
       "ko": "미오가 하면 되겠네요. 끝까지 손을 안 떼니까.",
       "en": "Mio, then. He doesn't take his hand away."
@@ -87,6 +90,7 @@
      "goto": "keeper"
     },
     {
+     "marks": ["mercy"],
      "text": {
       "ko": "아이한테는 너무 무거운 일이에요. 어른이 하세요.",
       "en": "That's a heavy thing for a child. Let a grown-up do it."
