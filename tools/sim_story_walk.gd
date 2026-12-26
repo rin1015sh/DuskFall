@@ -681,7 +681,8 @@ func _do(a: Dictionary) -> void:
 			_dice().clear_forced()
 		"lever":
 			var o: Dictionary = w["grid"].object_at(c)
-			_force(true)
+			if R["levers"].needs_check(o):  # 판정 없는 지레가 쏟는 표면은 d4를 굴린다 — 강제 눈을 남기지 않는다
+				_force(true)
 			var r: Dictionary = R["levers"].attempt(w, c, leader()) if R["levers"].needs_check(o) else R["levers"].pull(w, c, leader())
 			_dice().clear_forced()
 			if not r["ok"]:
