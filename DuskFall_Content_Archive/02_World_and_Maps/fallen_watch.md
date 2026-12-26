@@ -58,7 +58,7 @@
 - 살펴볼 것: 절벽 위 바위(감지 DC 11)
 - 물체·장치: 상자·담긴 물건(잠김) 1개(`raider_chest`); 굴릴 수 있는 바위 1개(`cliff_boulder`); 부수면 일이 생기는 물체 1개(`cliff_wedge`)
 - 함정: `cliff_rockfall`
-- 사건: 컷신 `watch_torvan`([무너진 초소](../02_World_and_Maps/fallen_watch.md))
+- 사건: 컷신 `watch_torvan`([무너진 초소](../02_World_and_Maps/fallen_watch.md)); 조우 `fw_cliff`
 
 ### 쓰러진 감시탑 속
 
@@ -94,6 +94,12 @@
 | 남쪽 오솔길 | 고블린 전사 (`goblin_warrior`) | 3 | 항상 | — | `306` |
 | 절벽 위 | 오우거 (`ogre`) | 2 | 항상 | — | `309` |
 | 절벽 위 | 고블린 전사 (`goblin_warrior`) | 4 | 항상 | — | `311` |
+
+### 조우 덧붙임(증원·정예·전리품)
+
+**fw_cliff** 구역 「절벽 위」 `data/content/encounters.json:5`
+
+- 전리품: [약탈자 상자의 열쇠](../07_Item_and_Equipment_Database/item_misc.md#raider_key) — `cliff_ogre_a`가 지님
 
 전투 구역을 정리하면 경험치와 「구역 정리」 기록이 남는 곳: 고블린 동굴(`cave`), 남쪽 오솔길(`clearing`)
 
@@ -153,7 +159,7 @@
 | `oil_barrel` | 쏟아지는 통 | 남쪽 오솔길 | 15,21 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 15 | `113` |
 | `oil_barrel` | 쏟아지는 통 | 남쪽 오솔길 | 12,23 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 15 | `113` |
 | `goblin_stash` | 상자·담긴 물건 | 남쪽 오솔길 | 18,19 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×80, [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) ×2, [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×1<br>내구 12 · AC 15 | `117` |
-| `raider_chest` | 상자·담긴 물건(잠김) | 절벽 위 | 43,2 | 잠김 DC 20, 열쇠 `raider_key` ⚠ 없는 아이템<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×200, [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) ×1<br>정해진 전리품: [망꾼의 방패](../07_Item_and_Equipment_Database/magic_armor.md#lookouts_shield)<br>내구 12 · AC 15 | `128` |
+| `raider_chest` | 상자·담긴 물건(잠김) | 절벽 위 | 43,2 | 잠김 DC 20, 열쇠 `raider_key`<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×200, [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) ×1<br>정해진 전리품: [망꾼의 방패](../07_Item_and_Equipment_Database/magic_armor.md#lookouts_shield)<br>내구 12 · AC 15 | `128` |
 | `cave_boulder` | 굴릴 수 있는 바위 | 고블린 동굴 | 27,4 | 굴리면 3d6 bludgeoning(내성 민첩 DC 13, 최대 10칸)<br>내구 60 · AC 17 | `139` |
 | `cave_wedge` | 부수면 일이 생기는 물체 | 고블린 동굴 | 27,3 | 부수면 → 굴러가는 바위 cave_boulder<br>내구 6 · AC 12 | `148` |
 | `cliff_boulder` | 굴릴 수 있는 바위 | 절벽 위 | 41,7 | 굴리면 3d6 bludgeoning(내성 민첩 DC 13, 최대 14칸)<br>내구 60 · AC 17 | `150` |
@@ -237,6 +243,7 @@
 | [뼈 호루라기](../07_Item_and_Equipment_Database/item_material.md#bone_whistle) | 시체 — 고블린 전사 2명(총 ×2)<br>시체 — 오우거 `cliff_ogre_a` |
 | [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) | 물체·상자 `goblin_stash` |
 | [시미터](../07_Item_and_Equipment_Database/basic_weapons_armor.md#scimitar) | 시체 — 고블린 두목 `camp_boss`<br>시체 — 고블린 전사 11명(총 ×11)<br>시체 — 산적 `hamon` |
+| [약탈자 상자의 열쇠](../07_Item_and_Equipment_Database/item_misc.md#raider_key) | 이름 있는 전리품 — 오우거 `cliff_ogre_a` |
 | [짐승 송곳니](../07_Item_and_Equipment_Database/item_material.md#beast_fang) | 시체 — 고블린 두목 `camp_boss`<br>시체 — 오우거 `cliff_ogre_b` |
 | [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) | 물체·상자 `raider_chest`(잠김 DC 20) |
 | [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) | 물체·상자 `cave_chest`(잠김 DC 15)<br>시체 — 고블린 두목 `camp_boss`<br>시체 — 산적 `hamon`<br>대화 [dying_merchant/tl_stay](../04_Dialogue_Database/dying_merchant.md#node-tl_stay)<br>새 게임 시작 소지품 |

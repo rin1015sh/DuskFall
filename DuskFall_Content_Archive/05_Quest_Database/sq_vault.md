@@ -362,10 +362,10 @@ flowchart TD
 - 대화 [lm_riser](../04_Dialogue_Database/lm_riser.md) — 시작 노드 갈림(b)
 - [하루장터](../02_World_and_Maps/lent_market.md)의 [저울지기 벨로](../03_NPC_Database/vello.md)(`vello`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [하루장터](../02_World_and_Maps/lent_market.md)의 [조합장 살로메 바인](../03_NPC_Database/salome.md)(`salome`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [하루장터](../02_World_and_Maps/lent_market.md)의 [밀을 파는 사람](../03_NPC_Database/lent_market__folk_0.md)(`folk_0`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [하루장터](../02_World_and_Maps/lent_market.md)의 [하루를 사는 노인](../03_NPC_Database/lent_market__folk_1.md)(`folk_1`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [하루장터](../02_World_and_Maps/lent_market.md)의 [짐꾼](../03_NPC_Database/lent_market__folk_2.md)(`folk_2`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [하루장터](../02_World_and_Maps/lent_market.md)의 [줄 선 여행자](../03_NPC_Database/lent_market__folk_3.md)(`folk_3`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [하루장터](../02_World_and_Maps/lent_market.md)의 [밀을 파는 사람](../03_NPC_Database/lent_market__folk_0.md)(`folk_0`) — 인물·적 등장 조건
+- [하루장터](../02_World_and_Maps/lent_market.md)의 [하루를 사는 노인](../03_NPC_Database/lent_market__folk_1.md)(`folk_1`) — 인물·적 등장 조건
+- [하루장터](../02_World_and_Maps/lent_market.md)의 [짐꾼](../03_NPC_Database/lent_market__folk_2.md)(`folk_2`) — 인물·적 등장 조건
+- [하루장터](../02_World_and_Maps/lent_market.md)의 [줄 선 여행자](../03_NPC_Database/lent_market__folk_3.md)(`folk_3`) — 인물·적 등장 조건
 - [하루장터](../02_World_and_Maps/lent_market.md)의 [조합 가게 점원](../03_NPC_Database/lent_market__stall_guild.md)(`stall_guild`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [하루장터](../02_World_and_Maps/lent_market.md)의 [빚꾼 장사꾼](../03_NPC_Database/lent_market__stall_folk.md)(`stall_folk`) — 인물·적 등장 조건
 - [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__gate_guard_0.md)(`gate_guard_0`) — 인물·적 등장 조건(꺼져 있어야 함)

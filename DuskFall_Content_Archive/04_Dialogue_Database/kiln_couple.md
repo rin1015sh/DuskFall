@@ -43,7 +43,7 @@ flowchart TD
   n6(["leave<br/>떠나는 당신 뒤에서 여자가 사발 헹구는 …"])
   class n6 fin
   n7["after_truce<br/>사발이 여덟 개로 늘었습니다. 여자가 그…"]
-  n8(["eaten<br/>「짜죠? 걔가 울면서 먹어서 그래요.」<br/>⚑kiln_porridge<br/>＋stew_pot"])
+  n8(["eaten<br/>「짜죠? 걔가 울면서 먹어서 그래요.」<br/>⚑kiln_porridge<br/>＋gruel"])
   class n8 fin
   n9(["after_slain<br/>나와 있는 사발은 두 개뿐입니다. 나머지…"])
   class n9 fin
@@ -162,7 +162,7 @@ flowchart TD
 
 > 「[smile]짜죠? 걔가 울면서 먹어서 그래요.[/smile]」
 
-도착 효과: 깃발 켬: [`kiln_porridge`](../10_World_State_and_Flags/flags_klmn.md#kiln_porridge) / 아이템 얻음: `stew_pot`(정의되지 않은 아이템) ×1
+도착 효과: 깃발 켬: [`kiln_porridge`](../10_World_State_and_Flags/flags_klmn.md#kiln_porridge) / 아이템 얻음: [묽은 죽](../07_Item_and_Equipment_Database/item_food.md#gruel) ×1
 
 ### node after_slain
 
@@ -175,7 +175,7 @@ flowchart TD
 | 끝 노드 | 가장 짧은 길 | 이때 일어나는 일 |
 |---|---|---|
 | [leave](#node-leave) | greet「(물을 마시고 일어난다)」 | 변화 없음 |
-| [eaten](#node-eaten) | after_truce「(먹는다)」 | 깃발 켬: [`kiln_porridge`](../10_World_State_and_Flags/flags_klmn.md#kiln_porridge)<br>아이템 얻음: `stew_pot`(정의되지 않은 아이템) ×1 |
+| [eaten](#node-eaten) | after_truce「(먹는다)」 | 깃발 켬: [`kiln_porridge`](../10_World_State_and_Flags/flags_klmn.md#kiln_porridge)<br>아이템 얻음: [묽은 죽](../07_Item_and_Equipment_Database/item_food.md#gruel) ×1 |
 | [after_slain](#node-after_slain) | 바로 | 변화 없음 |
 
 ## 이 대화가 바꾸는 월드

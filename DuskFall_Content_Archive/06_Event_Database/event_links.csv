@@ -829,10 +829,10 @@ dialogue:lm_rally_talk#0,lm_market_freed,dialogue:lm_pim,시작 노드 갈림(fr
 dialogue:lm_rally_talk#0,lm_market_freed,dialogue:lm_riser,시작 노드 갈림(b),False
 dialogue:lm_rally_talk#0,lm_market_freed,spawn:lent_market/vello,인물·적 등장 조건,True
 dialogue:lm_rally_talk#0,lm_market_freed,spawn:lent_market/salome,인물·적 등장 조건,True
-dialogue:lm_rally_talk#0,lm_market_freed,spawn:lent_market/folk_0,인물·적 등장 조건,True
-dialogue:lm_rally_talk#0,lm_market_freed,spawn:lent_market/folk_1,인물·적 등장 조건,True
-dialogue:lm_rally_talk#0,lm_market_freed,spawn:lent_market/folk_2,인물·적 등장 조건,True
-dialogue:lm_rally_talk#0,lm_market_freed,spawn:lent_market/folk_3,인물·적 등장 조건,True
+dialogue:lm_rally_talk#0,lm_market_freed,spawn:lent_market/folk_0,인물·적 등장 조건,False
+dialogue:lm_rally_talk#0,lm_market_freed,spawn:lent_market/folk_1,인물·적 등장 조건,False
+dialogue:lm_rally_talk#0,lm_market_freed,spawn:lent_market/folk_2,인물·적 등장 조건,False
+dialogue:lm_rally_talk#0,lm_market_freed,spawn:lent_market/folk_3,인물·적 등장 조건,False
 dialogue:lm_rally_talk#0,lm_market_freed,spawn:lent_market/stall_guild,인물·적 등장 조건,True
 dialogue:lm_rally_talk#0,lm_market_freed,spawn:lent_market/stall_folk,인물·적 등장 조건,False
 dialogue:lm_rally_talk#0,lm_market_freed,spawn:lent_market/gate_guard_0,인물·적 등장 조건,True
@@ -1415,6 +1415,15 @@ death:amber_fields/marok,dead_marok,name_line:marok,이름의 책에 적힘,Fals
 death:amber_fields/marok,spared_marok,name_line:marok,이름의 책에 적힘,True
 death:amber_fields/rowena,dead_rowena,name_line:rowena,이름의 책에 적힘,False
 death:amber_fields/rowena,spared_rowena,name_line:rowena,이름의 책에 적힘,True
+death:amber_fields/fenel,dead_fenel,dialogue:fenel_note,자리 대화 조건,True
+death:amber_fields/fenel,dead_fenel,spawn:calledan/fenel_last,인물·적 등장 조건,True
+death:amber_fields/fenel,dead_fenel,spawn:lightless_gaol/fenel_vault,인물·적 등장 조건,True
+death:amber_fields/fenel,dead_fenel,name_line:fenel,이름의 책에 적힘,False
+death:amber_fields/fenel,spared_fenel,option:fenel_last/greet/0,선택지 조건,False
+death:amber_fields/fenel,spared_fenel,dialogue:fenel_note,자리 대화 조건,False
+death:amber_fields/fenel,spared_fenel,spawn:calledan/fenel_last,인물·적 등장 조건,False
+death:amber_fields/fenel,spared_fenel,spawn:lightless_gaol/fenel_vault,인물·적 등장 조건,False
+death:amber_fields/fenel,spared_fenel,name_line:fenel,이름의 책에 적힘,True
 death:amber_fields/feran,dead_feran,name_line:feran,이름의 책에 적힘,False
 death:amber_fields/feran,spared_feran,name_line:feran,이름의 책에 적힘,True
 death:amber_fields/yuni_mill,dead_nh_yuni,spawn:noonhold/yuni_eaves,인물·적 등장 조건,True
@@ -1812,8 +1821,8 @@ death:calledan/fenel_last,dead_fenel,dialogue:fenel_note,자리 대화 조건,Tr
 death:calledan/fenel_last,dead_fenel,spawn:lightless_gaol/fenel_vault,인물·적 등장 조건,True
 death:calledan/fenel_last,dead_fenel,name_line:fenel,이름의 책에 적힘,False
 death:calledan/fenel_last,spared_fenel,option:fenel_last/greet/0,선택지 조건,False
-death:calledan/fenel_last,spared_fenel,dialogue:fenel_note,자리 대화 조건,True
-death:calledan/fenel_last,spared_fenel,spawn:lightless_gaol/fenel_vault,인물·적 등장 조건,True
+death:calledan/fenel_last,spared_fenel,dialogue:fenel_note,자리 대화 조건,False
+death:calledan/fenel_last,spared_fenel,spawn:lightless_gaol/fenel_vault,인물·적 등장 조건,False
 death:calledan/fenel_last,spared_fenel,name_line:fenel,이름의 책에 적힘,True
 death:calledan/renna_asks,dead_renna,option:db_pim/greet/1,선택지 조건,False
 death:calledan/renna_asks,dead_renna,name_line:renna,이름의 책에 적힘,False
@@ -2063,6 +2072,7 @@ object:gnomon/mirror_d,act3_vesperon_fell,object:gnomon/mirror_c,장치 작동 �
 object:gnomon/mirror_d,act3_vesperon_fell,cutscene:gnomon_king,컷신 조건,True
 object:gnomon/mirror_d,act3_vesperon_fell,quest:mq_gnomon,퀘스트 단계 fell,False
 object:gnomon/mirror_d,act3_vesperon_fell,bell:bell_7,종이 울리는 조건,False
+death:gnomon/high_priest_bruna,dead_bruna_foe,quest:cq_bruna,퀘스트 단계 end_hp_fought (완료),False
 death:gnomon/high_priest_bruna,dead_bruna_foe,name_line:bruna_foe,이름의 책에 적힘,False
 death:gnomon/high_priest_bruna,spared_bruna_foe,name_line:bruna_foe,이름의 책에 적힘,True
 death:gnomon/maren,dead_maren,name_line:maren,이름의 책에 적힘,False
@@ -2310,10 +2320,10 @@ combat:lent_market/plaza,lm_market_freed,dialogue:lm_rally_talk,이어지는 장
 combat:lent_market/plaza,lm_market_freed,dialogue:lm_riser,시작 노드 갈림(b),False
 combat:lent_market/plaza,lm_market_freed,spawn:lent_market/vello,인물·적 등장 조건,True
 combat:lent_market/plaza,lm_market_freed,spawn:lent_market/salome,인물·적 등장 조건,True
-combat:lent_market/plaza,lm_market_freed,spawn:lent_market/folk_0,인물·적 등장 조건,True
-combat:lent_market/plaza,lm_market_freed,spawn:lent_market/folk_1,인물·적 등장 조건,True
-combat:lent_market/plaza,lm_market_freed,spawn:lent_market/folk_2,인물·적 등장 조건,True
-combat:lent_market/plaza,lm_market_freed,spawn:lent_market/folk_3,인물·적 등장 조건,True
+combat:lent_market/plaza,lm_market_freed,spawn:lent_market/folk_0,인물·적 등장 조건,False
+combat:lent_market/plaza,lm_market_freed,spawn:lent_market/folk_1,인물·적 등장 조건,False
+combat:lent_market/plaza,lm_market_freed,spawn:lent_market/folk_2,인물·적 등장 조건,False
+combat:lent_market/plaza,lm_market_freed,spawn:lent_market/folk_3,인물·적 등장 조건,False
 combat:lent_market/plaza,lm_market_freed,spawn:lent_market/stall_guild,인물·적 등장 조건,True
 combat:lent_market/plaza,lm_market_freed,spawn:lent_market/stall_folk,인물·적 등장 조건,False
 combat:lent_market/plaza,lm_market_freed,spawn:lent_market/gate_guard_0,인물·적 등장 조건,True
@@ -2377,10 +2387,10 @@ combat:lent_market/sift_hall,lm_market_freed,dialogue:lm_rally_talk,이어지는
 combat:lent_market/sift_hall,lm_market_freed,dialogue:lm_riser,시작 노드 갈림(b),False
 combat:lent_market/sift_hall,lm_market_freed,spawn:lent_market/vello,인물·적 등장 조건,True
 combat:lent_market/sift_hall,lm_market_freed,spawn:lent_market/salome,인물·적 등장 조건,True
-combat:lent_market/sift_hall,lm_market_freed,spawn:lent_market/folk_0,인물·적 등장 조건,True
-combat:lent_market/sift_hall,lm_market_freed,spawn:lent_market/folk_1,인물·적 등장 조건,True
-combat:lent_market/sift_hall,lm_market_freed,spawn:lent_market/folk_2,인물·적 등장 조건,True
-combat:lent_market/sift_hall,lm_market_freed,spawn:lent_market/folk_3,인물·적 등장 조건,True
+combat:lent_market/sift_hall,lm_market_freed,spawn:lent_market/folk_0,인물·적 등장 조건,False
+combat:lent_market/sift_hall,lm_market_freed,spawn:lent_market/folk_1,인물·적 등장 조건,False
+combat:lent_market/sift_hall,lm_market_freed,spawn:lent_market/folk_2,인물·적 등장 조건,False
+combat:lent_market/sift_hall,lm_market_freed,spawn:lent_market/folk_3,인물·적 등장 조건,False
 combat:lent_market/sift_hall,lm_market_freed,spawn:lent_market/stall_guild,인물·적 등장 조건,True
 combat:lent_market/sift_hall,lm_market_freed,spawn:lent_market/stall_folk,인물·적 등장 조건,False
 combat:lent_market/sift_hall,lm_market_freed,spawn:lent_market/gate_guard_0,인물·적 등장 조건,True
@@ -2497,10 +2507,10 @@ retreat:lent_market/salome_plaza,lm_market_freed,dialogue:lm_rally_talk,이어�
 retreat:lent_market/salome_plaza,lm_market_freed,dialogue:lm_riser,시작 노드 갈림(b),False
 retreat:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/vello,인물·적 등장 조건,True
 retreat:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/salome,인물·적 등장 조건,True
-retreat:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/folk_0,인물·적 등장 조건,True
-retreat:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/folk_1,인물·적 등장 조건,True
-retreat:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/folk_2,인물·적 등장 조건,True
-retreat:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/folk_3,인물·적 등장 조건,True
+retreat:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/folk_0,인물·적 등장 조건,False
+retreat:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/folk_1,인물·적 등장 조건,False
+retreat:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/folk_2,인물·적 등장 조건,False
+retreat:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/folk_3,인물·적 등장 조건,False
 retreat:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/stall_guild,인물·적 등장 조건,True
 retreat:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/stall_folk,인물·적 등장 조건,False
 retreat:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/gate_guard_0,인물·적 등장 조건,True
@@ -2563,10 +2573,10 @@ death:lent_market/salome_plaza,lm_market_freed,dialogue:lm_rally_talk,이어지�
 death:lent_market/salome_plaza,lm_market_freed,dialogue:lm_riser,시작 노드 갈림(b),False
 death:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/vello,인물·적 등장 조건,True
 death:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/salome,인물·적 등장 조건,True
-death:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/folk_0,인물·적 등장 조건,True
-death:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/folk_1,인물·적 등장 조건,True
-death:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/folk_2,인물·적 등장 조건,True
-death:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/folk_3,인물·적 등장 조건,True
+death:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/folk_0,인물·적 등장 조건,False
+death:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/folk_1,인물·적 등장 조건,False
+death:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/folk_2,인물·적 등장 조건,False
+death:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/folk_3,인물·적 등장 조건,False
 death:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/stall_guild,인물·적 등장 조건,True
 death:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/stall_folk,인물·적 등장 조건,False
 death:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/gate_guard_0,인물·적 등장 조건,True
@@ -2629,10 +2639,10 @@ retreat:lent_market/salome_sift,lm_market_freed,dialogue:lm_rally_talk,이어지
 retreat:lent_market/salome_sift,lm_market_freed,dialogue:lm_riser,시작 노드 갈림(b),False
 retreat:lent_market/salome_sift,lm_market_freed,spawn:lent_market/vello,인물·적 등장 조건,True
 retreat:lent_market/salome_sift,lm_market_freed,spawn:lent_market/salome,인물·적 등장 조건,True
-retreat:lent_market/salome_sift,lm_market_freed,spawn:lent_market/folk_0,인물·적 등장 조건,True
-retreat:lent_market/salome_sift,lm_market_freed,spawn:lent_market/folk_1,인물·적 등장 조건,True
-retreat:lent_market/salome_sift,lm_market_freed,spawn:lent_market/folk_2,인물·적 등장 조건,True
-retreat:lent_market/salome_sift,lm_market_freed,spawn:lent_market/folk_3,인물·적 등장 조건,True
+retreat:lent_market/salome_sift,lm_market_freed,spawn:lent_market/folk_0,인물·적 등장 조건,False
+retreat:lent_market/salome_sift,lm_market_freed,spawn:lent_market/folk_1,인물·적 등장 조건,False
+retreat:lent_market/salome_sift,lm_market_freed,spawn:lent_market/folk_2,인물·적 등장 조건,False
+retreat:lent_market/salome_sift,lm_market_freed,spawn:lent_market/folk_3,인물·적 등장 조건,False
 retreat:lent_market/salome_sift,lm_market_freed,spawn:lent_market/stall_guild,인물·적 등장 조건,True
 retreat:lent_market/salome_sift,lm_market_freed,spawn:lent_market/stall_folk,인물·적 등장 조건,False
 retreat:lent_market/salome_sift,lm_market_freed,spawn:lent_market/gate_guard_0,인물·적 등장 조건,True
@@ -2695,10 +2705,10 @@ death:lent_market/salome_sift,lm_market_freed,dialogue:lm_rally_talk,이어지�
 death:lent_market/salome_sift,lm_market_freed,dialogue:lm_riser,시작 노드 갈림(b),False
 death:lent_market/salome_sift,lm_market_freed,spawn:lent_market/vello,인물·적 등장 조건,True
 death:lent_market/salome_sift,lm_market_freed,spawn:lent_market/salome,인물·적 등장 조건,True
-death:lent_market/salome_sift,lm_market_freed,spawn:lent_market/folk_0,인물·적 등장 조건,True
-death:lent_market/salome_sift,lm_market_freed,spawn:lent_market/folk_1,인물·적 등장 조건,True
-death:lent_market/salome_sift,lm_market_freed,spawn:lent_market/folk_2,인물·적 등장 조건,True
-death:lent_market/salome_sift,lm_market_freed,spawn:lent_market/folk_3,인물·적 등장 조건,True
+death:lent_market/salome_sift,lm_market_freed,spawn:lent_market/folk_0,인물·적 등장 조건,False
+death:lent_market/salome_sift,lm_market_freed,spawn:lent_market/folk_1,인물·적 등장 조건,False
+death:lent_market/salome_sift,lm_market_freed,spawn:lent_market/folk_2,인물·적 등장 조건,False
+death:lent_market/salome_sift,lm_market_freed,spawn:lent_market/folk_3,인물·적 등장 조건,False
 death:lent_market/salome_sift,lm_market_freed,spawn:lent_market/stall_guild,인물·적 등장 조건,True
 death:lent_market/salome_sift,lm_market_freed,spawn:lent_market/stall_folk,인물·적 등장 조건,False
 death:lent_market/salome_sift,lm_market_freed,spawn:lent_market/gate_guard_0,인물·적 등장 조건,True
@@ -3037,9 +3047,8 @@ death:lightless_gaol/fenel_vault,dead_fenel,dialogue:fenel_note,자리 대화 �
 death:lightless_gaol/fenel_vault,dead_fenel,spawn:calledan/fenel_last,인물·적 등장 조건,True
 death:lightless_gaol/fenel_vault,dead_fenel,name_line:fenel,이름의 책에 적힘,False
 death:lightless_gaol/fenel_vault,spared_fenel,option:fenel_last/greet/0,선택지 조건,False
-death:lightless_gaol/fenel_vault,spared_fenel,dialogue:fenel_note,자리 대화 조건,True
+death:lightless_gaol/fenel_vault,spared_fenel,dialogue:fenel_note,자리 대화 조건,False
 death:lightless_gaol/fenel_vault,spared_fenel,spawn:calledan/fenel_last,인물·적 등장 조건,False
-death:lightless_gaol/fenel_vault,spared_fenel,spawn:calledan/fenel_last,인물·적 등장 조건,True
 death:lightless_gaol/fenel_vault,spared_fenel,name_line:fenel,이름의 책에 적힘,True
 death:lightless_gaol/taul_wild,dead_lg_taul,spawn:lightless_gaol/taul,인물·적 등장 조건,True
 death:lightless_gaol/taul_wild,dead_lg_taul,spawn:lightless_gaol/taul_ally,인물·적 등장 조건,True

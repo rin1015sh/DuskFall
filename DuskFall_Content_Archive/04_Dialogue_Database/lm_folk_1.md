@@ -4,7 +4,7 @@
 |---|---|
 | 화자 | 하루를 사는 노인 / Old Man Buying a Day |
 | 인물 | [하루를 사는 노인](../03_NPC_Database/lent_market__folk_1.md) |
-| 상태 | **부분 구현** |
+| 상태 | **구현 완료** |
 | 맵 | [하루장터](../02_World_and_Maps/lent_market.md) |
 | 태도 | friendly |
 | 규모 | 노드 4 · 선택지 0(조건 0, 판정 0) · 끝 4 |
@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [하루를 사는 노인](../03_NPC_Database/lent_market__folk_1.md)에게 말 걸기(칸 22,35) | 모두 꺼짐(`lm_uprising` 또는 `lm_market_freed`) | `data/maps/lent_market.json:120` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [하루를 사는 노인](../03_NPC_Database/lent_market__folk_1.md)에게 말 걸기(칸 22,35) | (`lm_market_freed` 또는 꺼짐(`lm_uprising`)) | `data/maps/lent_market.json:120` |
 
 ## 시작 노드
 
@@ -39,7 +39,6 @@ flowchart TD
   class n0 fin
   n1(["freed<br/>노인이 텅 빈 모래 주머니를 만지작거립니…"])
   class n1 fin
-  class n1 dead
   n2(["dark<br/>노인은 북문을 바라보고 앉아 있습니다. …"])
   class n2 fin
   n3(["share<br/>「조합에 말 좀 전해 주게. 하루 값이 …"])
@@ -59,7 +58,7 @@ flowchart TD
 
 ### node freed
 
-`data/dialogues/lm_folk_1.json:10` · 화자 하루를 사는 노인 · **대화 끝** · ⚠ **어떤 길로도 도달할 수 없음(사용되지 않음)**
+`data/dialogues/lm_folk_1.json:10` · 화자 하루를 사는 노인 · **대화 끝**
 
 > 노인이 텅 빈 모래 주머니를 만지작거립니다. 「[sad]여태 사다 쓴 날들 말이야. 그게 다 누구 거였는지, 이름이라도 알면 좋겠는데.[/sad]」
 
@@ -80,7 +79,7 @@ flowchart TD
 | 끝 노드 | 가장 짧은 길 | 이때 일어나는 일 |
 |---|---|---|
 | [a](#node-a) | 바로 | 변화 없음 |
-| [freed](#node-freed) | 도달 불가 | 변화 없음 |
+| [freed](#node-freed) | 바로 | 변화 없음 |
 | [dark](#node-dark) | 바로 | 변화 없음 |
 | [share](#node-share) | 바로 | 변화 없음 |
 

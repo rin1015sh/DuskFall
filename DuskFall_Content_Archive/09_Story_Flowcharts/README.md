@@ -14,7 +14,7 @@
 | 맵 | 칸 | 화살표 |
 |---|---|---|
 | [무너진 초소](map_fallen_watch.md) | 24 | 32 |
-| [잿개울 골짜기](map_ashbrook_vale.md) | 57 | 79 |
+| [잿개울 골짜기](map_ashbrook_vale.md) | 57 | 80 |
 | [언덕길](map_ember_road.md) | 23 | 29 |
 | [바르탄 영지](map_vartan_march.md) | 71 | 94 |
 | [호박 평원](map_amber_fields.md) | 66 | 78 |
@@ -24,7 +24,7 @@
 | [올루네 사원](map_olune_sanctum.md) | 15 | 16 |
 | [호박 정원](map_amber_garden.md) | 10 | 15 |
 | [왕도 칼레단](map_calledan.md) | 88 | 102 |
-| [해시계탑](map_gnomon.md) | 70 | 106 |
+| [해시계탑](map_gnomon.md) | 72 | 108 |
 
 ## 곁가지 지역
 
@@ -44,7 +44,7 @@
 |---|---|---|
 | [이세른 몰라스](companion_isern.md) | 30 | 34 |
 | [토르방 하르크](companion_torvan.md) | 31 | 33 |
-| [브루나 오스케](companion_bruna.md) | 22 | 24 |
+| [브루나 오스케](companion_bruna.md) | 24 | 25 |
 | [티스 마르로우](companion_tis.md) | 28 | 33 |
 | [레오닉 바르탄](companion_leonic.md) | 25 | 25 |
 | [오르소 케인](companion_orso.md) | 29 | 23 |

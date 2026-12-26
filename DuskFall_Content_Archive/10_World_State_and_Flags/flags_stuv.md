@@ -725,13 +725,13 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_last`) (조건 (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 모두 꺼짐(`dead_fenel` 또는 `spared_fenel`); `fenel_last` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:1496`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_vault`) (조건 꺼짐(`fenel_vault_done`) 그리고 꺼짐(`lg_gate_up`) 그리고 모두 꺼짐(`dead_fenel` 또는 `spared_fenel`); `fenel_vault` 비살상으로 쓰러뜨림) · `data/maps/lightless_gaol.json:406`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel`) (조건 `act1_odric_blackmailed`; `fenel` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:611`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_last`) (조건 (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)); `fenel_last` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:1496`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_vault`) (조건 꺼짐(`fenel_vault_done`) 그리고 꺼짐(`lg_gate_up`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)); `fenel_vault` 비살상으로 쓰러뜨림) · `data/maps/lightless_gaol.json:406`
 - 바꿈: 대화 [fenel_last/greet](../04_Dialogue_Database/fenel_last.md#node-greet) 선택지 1 — 선택지 조건
-- 바꿈: 대화 [fenel_note](../04_Dialogue_Database/fenel_note.md) — 자리 대화 조건(꺼져 있어야 함)
+- 바꿈: 대화 [fenel_note](../04_Dialogue_Database/fenel_note.md) — 자리 대화 조건
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_last`) — 인물·적 등장 조건
-- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_last`) — 인물·적 등장 조건(꺼져 있어야 함)
-- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_vault`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_vault`) — 인물·적 등장 조건
 - 바꿈: 이름의 책 `fenel` — 이름의 책에 적힘(꺼져 있어야 함)
 
 ## spared_feran

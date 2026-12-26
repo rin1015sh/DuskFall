@@ -103,18 +103,18 @@
 | --- | --- |
 | 테스트 ID | LD-006 |
 | 목적 | 수금 수사 페넬을(를) 죽인다 |
-| 시작 조건 | 왕도 칼레단 · 켤 깃발: `fenel_trail_1` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=fenel_trail_1 --goto=66,75 --debug=1` |
+| 시작 조건 | 호박 평원 · 켤 깃발: `act1_odric_blackmailed` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=act1_odric_blackmailed --goto=48,90 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 수금 수사 페넬을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
 | 예상 결과 | 대화 [fenel_note](../04_Dialogue_Database/fenel_note.md): 달라지거나 나오지 않는다 |
 | 확인할 월드 상태 | `dead_fenel` 켜짐 |
-| 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel`), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_vault`) |
+| 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_last`), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_vault`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:1496` |
+| 원본 | `data/maps/amber_fields.json:611` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
-| 관련 문서 | [수금 수사 페넬](../03_NPC_Database/fenel.md), [`dead_fenel`](../10_World_State_and_Flags/flags_def.md#dead_fenel), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
+| 관련 문서 | [수금 수사 페넬](../03_NPC_Database/fenel.md), [`dead_fenel`](../10_World_State_and_Flags/flags_def.md#dead_fenel), [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
 ## LD-007 수금 수사 페넬을(를) 비살상으로 쓰러뜨린다
 
@@ -122,18 +122,18 @@
 | --- | --- |
 | 테스트 ID | LD-007 |
 | 목적 | 수금 수사 페넬을(를) 비살상으로 쓰러뜨린다 |
-| 시작 조건 | 왕도 칼레단 · 켤 깃발: `fenel_trail_1` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=fenel_trail_1 --goto=66,75 --debug=1` |
+| 시작 조건 | 호박 평원 · 켤 깃발: `act1_odric_blackmailed` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=act1_odric_blackmailed --goto=48,90 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 수금 수사 페넬을(를) 공격해 쓰러뜨린다(마지막 일격은 비살상).<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
-| 예상 결과 | 대화 [fenel_last/greet](../04_Dialogue_Database/fenel_last.md#node-greet) 선택지 1: 나온다<br>대화 [fenel_note](../04_Dialogue_Database/fenel_note.md): 달라지거나 나오지 않는다 |
+| 예상 결과 | 대화 [fenel_last/greet](../04_Dialogue_Database/fenel_last.md#node-greet) 선택지 1: 나온다<br>대화 [fenel_note](../04_Dialogue_Database/fenel_note.md): 나온다 |
 | 확인할 월드 상태 | `spared_fenel` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:1496` |
+| 원본 | `data/maps/amber_fields.json:611` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
-| 관련 문서 | [수금 수사 페넬](../03_NPC_Database/fenel.md), [`spared_fenel`](../10_World_State_and_Flags/flags_stuv.md#spared_fenel), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
+| 관련 문서 | [수금 수사 페넬](../03_NPC_Database/fenel.md), [`spared_fenel`](../10_World_State_and_Flags/flags_stuv.md#spared_fenel), [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
 ## LD-008 회색귀 두목 그루샥을(를) 죽인다
 

@@ -1503,19 +1503,19 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-080 왕도 칼레단의 수금 수사 페넬(`fenel_last`): debt_shifted_to_odric + debt_forged + orso_given_to_house + spared_fenel + 꺼짐 dead_fenel + 꺼짐 spared_fenel
+## MX-080 왕도 칼레단의 수금 수사 페넬(`fenel_last`): debt_shifted_to_odric + debt_forged + orso_given_to_house + spared_fenel
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | MX-080 |
-| 목적 | 왕도 칼레단의 수금 수사 페넬(`fenel_last`): debt_shifted_to_odric + debt_forged + orso_given_to_house + spared_fenel + 꺼짐 dead_fenel + 꺼짐 spared_fenel |
-| 시작 조건 | 왕도 칼레단. 켤 깃발: `fenel_trail_1` · 끌 깃발: `fenel_closed`, `dead_fenel`, `spared_fenel` |
+| 목적 | 왕도 칼레단의 수금 수사 페넬(`fenel_last`): debt_shifted_to_odric + debt_forged + orso_given_to_house + spared_fenel |
+| 시작 조건 | 왕도 칼레단. 켤 깃발: `fenel_trail_1` · 끌 깃발: `fenel_closed` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=fenel_trail_1 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
-| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`debt_shifted_to_odric`을(를) 켜는 곳: 수금 수사 페넬 대화 `debt_collector/odric` 「빚은 영주가 졌잖아요. 서명한 사람한테 가서 받아요.」<br>`debt_forged`을(를) 켜는 곳: 수금 수사 페넬 대화 `debt_collector/forged` 「여기 영수증이에요. 영주가 벌써 치렀어요.」<br>`orso_given_to_house`을(를) 켜는 곳: 수금 수사 페넬 대화 `debt_collector/give_orso` 「[오르소] 이 사람으로 하죠. 오르소요. 반쪽 해도 있어요.」<br>`spared_fenel`을(를) 켜는 곳: 왕도 칼레단의 수금 수사 페넬(`fenel_last`)(`fenel_last` 비살상으로 쓰러뜨림) / 빛 없는 옥의 수금 수사 페넬(`fenel_vault`)(`fenel_vault` 비살상으로 쓰러뜨림)<br>`dead_fenel`을(를) 켜는 곳: 왕도 칼레단의 수금 수사 페넬(`fenel_last`)(`fenel_last` 죽음) / 빛 없는 옥의 수금 수사 페넬(`fenel_vault`)(`fenel_vault` 죽음) |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`debt_shifted_to_odric`을(를) 켜는 곳: 수금 수사 페넬 대화 `debt_collector/odric` 「빚은 영주가 졌잖아요. 서명한 사람한테 가서 받아요.」<br>`debt_forged`을(를) 켜는 곳: 수금 수사 페넬 대화 `debt_collector/forged` 「여기 영수증이에요. 영주가 벌써 치렀어요.」<br>`orso_given_to_house`을(를) 켜는 곳: 수금 수사 페넬 대화 `debt_collector/give_orso` 「[오르소] 이 사람으로 하죠. 오르소요. 반쪽 해도 있어요.」<br>`spared_fenel`을(를) 켜는 곳: 호박 평원의 수금 수사 페넬(`fenel`)(`fenel` 비살상으로 쓰러뜨림) / 왕도 칼레단의 수금 수사 페넬(`fenel_last`)(`fenel_last` 비살상으로 쓰러뜨림) |
 | 대화 선택지 | [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_last`) |
 | 예상 결과 | 조건이 다 맞으면 수금 수사 페넬이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
-| 확인할 월드 상태 | 조건: (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 모두 꺼짐(`dead_fenel` 또는 `spared_fenel`) |
+| 확인할 월드 상태 | 조건: (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
 | 원본 | `data/maps/calledan.json:1496` |

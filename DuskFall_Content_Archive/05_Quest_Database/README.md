@@ -28,7 +28,7 @@
 | [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md) | [통행소 산적](../03_NPC_Database/ashbrook_vale__toll_boss.md) | 잿개울 골짜기, 바르탄 영지 | 10 | 1 | — | 구현 완료 |
 | [움푹 땅의 회색귀](../05_Quest_Database/ashbrook_hollow.md) | [회색귀 두목 그루샥](../03_NPC_Database/grushak.md), [goblin_a](../03_NPC_Database/test_arena__goblin_a.md) | 잿개울 골짜기, 무너진 초소, 시험 동굴 | 7 | 4 | alt, black, king, leave, seat, solo, talk, x_rite, x_walk | 구현 완료 |
 | [잿개울 골짜기의 짐승들](../05_Quest_Database/ashbrook_beasts.md) | — | 잿개울 골짜기 | 5 | 1 | — | 구현 완료 |
-| [사당의 무덤](../05_Quest_Database/shrine_graves.md) | [브루나 오스케](../03_NPC_Database/bruna.md) | 잿개울 골짜기, 바르탄 영지 | 3 | 2 | alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk | 부분 구현 (laid) |
+| [사당의 무덤](../05_Quest_Database/shrine_graves.md) | [브루나 오스케](../03_NPC_Database/bruna.md) | 잿개울 골짜기, 바르탄 영지 | 3 | 2 | alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk | 구현 완료 |
 
 ## 지역·곁가지 퀘스트
 
@@ -62,7 +62,7 @@
 | [일곱째 관문](../05_Quest_Database/cq_torvan.md) | [토르방 하르크](../03_NPC_Database/torvan.md) | 무너진 초소, 바르탄 영지, 호박 평원, 일곱째 관문 | 15 | 3 | alt, black, fight, king, leave, seat, side, side_fight, talk, x_erase, x_rite, x_walk | 구현 완료 |
 | [마지막 인사](../05_Quest_Database/cq_tis.md) | [티스 마르로우](../03_NPC_Database/tis.md) | 잿개울 골짜기, 바르탄 영지, 호박 평원 | 14 | 3 | alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk | 구현 완료 |
 | [부치지 못한 편지](../05_Quest_Database/cq_isern.md) | [이세른 몰라스](../03_NPC_Database/isern.md) | 언덕길, 무너진 초소, 옛 천문관, 해시계탑 | 16 | 5 | fight, king, leave, min, min_fight, seat, side, side_fight, talk, x_erase, x_rite, x_walk | 구현 완료 |
-| [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md) | [브루나 오스케](../03_NPC_Database/bruna.md) | 잿개울 골짜기, 바르탄 영지, 올루네 사원, 해시계탑 | 13 | 5 | alt, dead, leave, x_rite, x_walk | 부분 구현 (end_hp_fought) |
+| [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md) | [브루나 오스케](../03_NPC_Database/bruna.md) | 잿개울 골짜기, 바르탄 영지, 올루네 사원, 해시계탑 | 13 | 5 | alt, dead, leave, x_rite, x_walk | 구현 완료 |
 | [등불 값](../05_Quest_Database/cq_leonic.md) | [레오닉 바르탄](../03_NPC_Database/leonic.md) | 바르탄 영지, 왕도 칼레단 | 12 | 3 | alt | 구현 완료 |
 | [멈춘 숨](../05_Quest_Database/cq_iren.md) | [이렌 콜](../03_NPC_Database/iren.md) | 바르탄 영지, 저녁의 집 본원, 해시계탑 | 14 | 4 | — | 구현 완료 |
 | [놓은 손](../05_Quest_Database/cq_sayra.md) | [사이라 벨](../03_NPC_Database/sayra.md) | 캠프, 호박 평원, 일곱째 관문, 해시계탑 | 18 | 5 | alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk | 구현 완료 |

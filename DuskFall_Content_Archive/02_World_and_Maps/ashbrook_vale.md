@@ -139,29 +139,29 @@
 
 ### 조우 덧붙임(증원·정예·전리품)
 
-**av_farm** 구역 「불탄 농가」 `data/content/encounters.json:5`
+**av_farm** 구역 「불탄 농가」 `data/content/encounters.json:8`
 
 - 3라운드 증원(난이도 normal 이상): 늑대 ×1 — 예고 「담 너머에서 늑대가 길게 웁니다. 무리가 더 있는 모양입니다」 → 「늑대 한 마리가 더 밭을 가로질러 옵니다」
 - 4라운드 증원(난이도 hard 이상): 늑대 ×1 — 예고 「담 너머에서 늑대가 길게 웁니다. 무리가 더 있는 모양입니다」 → 「무리의 마지막 늑대가 담을 넘어옵니다」
 
-**av_toll** 구역 「다리 통행소」 `data/content/encounters.json:11`
+**av_toll** 구역 「다리 통행소」 `data/content/encounters.json:14`
 
 - 3라운드 증원(난이도 normal 이상, `toll_boss`가 살아 있으면): 산적 ×1 — 예고 「산적 하나가 뿔피리를 붑니다. 그자를 쓰러뜨리지 않으면 다리 건너에서 더 옵니다」 → 「다리 건너에서 산적이 달려옵니다」
 - 3라운드 증원(난이도 hard 이상, `toll_boss`가 살아 있으면): 산적 ×1 — 예고 「산적 하나가 뿔피리를 붑니다. 그자를 쓰러뜨리지 않으면 다리 건너에서 더 옵니다」 → 「망을 보던 산적도 뒤따라옵니다」
 - 전리품: [나그네의 반지](../07_Item_and_Equipment_Database/magic_accessories.md#wayfarers_ring) — `toll_boss`가 지님
 
-**av_hollow** 구역 「고블린 움푹 땅」 `data/content/encounters.json:18`
+**av_hollow** 구역 「고블린 움푹 땅」 `data/content/encounters.json:21`
 
 - 3라운드 증원(난이도 normal 이상, `hollow_boss`가 살아 있으면): 고블린 전사 ×1 — 예고 「고블린 두목이 냄비 뚜껑을 두드립니다. 두목을 쓰러뜨리지 않으면 숨은 고블린이 더 나옵니다」 → 「움푹 꺼진 땅 뒤에서 고블린이 기어 나옵니다」
 - 3라운드 증원(난이도 hard 이상, `hollow_boss`가 살아 있으면): 고블린 전사 ×1 — 예고 「고블린 두목이 냄비 뚜껑을 두드립니다. 두목을 쓰러뜨리지 않으면 숨은 고블린이 더 나옵니다」 → 「숨어 있던 고블린이 하나 더 뛰어듭니다」
 - 전리품: [가시덤불 사수의 장갑](../07_Item_and_Equipment_Database/magic_accessories.md#gloves_of_the_bramble_archer) — `hollow_boss`가 지님
 
-**av_tower** 구역 「무너진 감시탑」 `data/content/encounters.json:25`
+**av_tower** 구역 「무너진 감시탑」 `data/content/encounters.json:28`
 
 - 2라운드 증원(난이도 normal 이상, `tower_captain`가 살아 있으면): 산적 ×1 — 예고 「산적 두목이 탑에 대고 다 나오라고 고함칩니다. 두목이 서 있는 한 안에서 더 나옵니다」 → 「탑 안에서 산적 하나가 뛰어나옵니다」
 - 전리품: [롱소드 +1](../07_Item_and_Equipment_Database/magic_weapons.md#longsword_plus_1) — `tower_captain`가 지님
 
-**av_grove** 구역 「거미 숲」 `data/content/encounters.json:31`
+**av_grove** 구역 「거미 숲」 `data/content/encounters.json:34`
 
 - 3라운드 증원(난이도 normal 이상): 거대 거미 ×1 — 예고 「멀리서부터 거미줄이 떨려 옵니다」 → 「나무 위에서 거미가 내려옵니다」
 - 3라운드 증원(난이도 hard 이상): 거대 거미 ×1 — 예고 「멀리서부터 거미줄이 떨려 옵니다」 → 「거미가 한 마리 더 내려옵니다」
@@ -341,7 +341,7 @@
 | [반해 낙인](../05_Quest_Database/mq_halfsun.md) | 퀘스트 단계 handprint, 퀘스트 단계 handprint_record, 퀘스트 단계 rumor |
 | [잿개울의 치유사](../05_Quest_Database/mq_healer.md) | 퀘스트 단계 met (완료), 퀘스트 단계 met_record (완료), 퀘스트 시작 |
 | [저녁의 집](../05_Quest_Database/mq_house_of_evening.md) | 퀘스트 단계 rumor, 퀘스트 시작 |
-| [사당의 무덤](../05_Quest_Database/shrine_graves.md) | 퀘스트 단계 fight, 퀘스트 단계 song (완료), 퀘스트 시작 |
+| [사당의 무덤](../05_Quest_Database/shrine_graves.md) | 퀘스트 단계 fight, 퀘스트 단계 laid (완료), 퀘스트 단계 song (완료), 퀘스트 시작 |
 
 ## 찾을 수 있는 아이템
 

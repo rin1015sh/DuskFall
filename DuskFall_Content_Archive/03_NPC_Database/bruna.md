@@ -13,7 +13,7 @@
 | 대화 | 가능 |
 | 거래 | 없음 |
 | 죽을 수 있는가 | 생물로 배치되어 공격할 수 있다(중립이면 범죄로 처리 — `scripts/rules/law.gd`). 죽으면 [`dead_bruna`](../10_World_State_and_Flags/flags_def.md#dead_bruna), [`dead_bruna_foe`](../10_World_State_and_Flags/flags_def.md#dead_bruna_foe)이(가) 켜진다. |
-| 관련 퀘스트 | [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md)(퀘스트 단계 brewery, 퀘스트 단계 end_bruna_left (완료), 퀘스트 단계 end_bruna_put_down_bell (완료), 퀘스트 단계 left, 퀘스트 단계 putdown, 퀘스트 단계 rang (완료), 퀘스트 단계 silent (완료), 퀘스트 시작); [반해 낙인](../05_Quest_Database/mq_halfsun.md)(퀘스트 단계 handprint, 퀘스트 단계 handprint_record, 퀘스트 단계 rumor); [잿개울의 치유사](../05_Quest_Database/mq_healer.md)(퀘스트 단계 met (완료), 퀘스트 단계 met_record (완료), 퀘스트 시작); [저녁의 집](../05_Quest_Database/mq_house_of_evening.md)(퀘스트 단계 rumor, 퀘스트 시작); [사당의 무덤](../05_Quest_Database/shrine_graves.md)(퀘스트 단계 fight, 퀘스트 단계 song (완료), 퀘스트 시작) |
+| 관련 퀘스트 | [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md)(퀘스트 단계 brewery, 퀘스트 단계 end_bruna_left (완료), 퀘스트 단계 end_bruna_put_down_bell (완료), 퀘스트 단계 end_hp_fought (완료), 퀘스트 단계 left, 퀘스트 단계 putdown, 퀘스트 단계 rang (완료), 퀘스트 단계 silent (완료), 퀘스트 시작); [반해 낙인](../05_Quest_Database/mq_halfsun.md)(퀘스트 단계 handprint, 퀘스트 단계 handprint_record, 퀘스트 단계 rumor); [잿개울의 치유사](../05_Quest_Database/mq_healer.md)(퀘스트 단계 met (완료), 퀘스트 단계 met_record (완료), 퀘스트 시작); [저녁의 집](../05_Quest_Database/mq_house_of_evening.md)(퀘스트 단계 rumor, 퀘스트 시작); [사당의 무덤](../05_Quest_Database/shrine_graves.md)(퀘스트 단계 fight, 퀘스트 단계 laid (완료), 퀘스트 단계 song (완료), 퀘스트 시작) |
 | 실행 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
 | 좋아하고 싫어하는 것 | 자비 +1, 희생 +1, 잔혹 -1, 욕심 -1 (`data/rules/regard.json`) |
 
@@ -38,7 +38,7 @@
 | 깃발 | 바뀌는 콘텐츠 |
 |---|---|
 | [`dead_bruna`](../10_World_State_and_Flags/flags_def.md#dead_bruna) | [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)(`bruna`) — 인물·적 등장 조건(꺼져 있어야 함) |
-| [`dead_bruna_foe`](../10_World_State_and_Flags/flags_def.md#dead_bruna_foe) | 이름의 책 `bruna_foe` — 이름의 책에 적힘 |
+| [`dead_bruna_foe`](../10_World_State_and_Flags/flags_def.md#dead_bruna_foe) | 퀘스트 [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md) — 퀘스트 단계 end_hp_fought (완료)<br>이름의 책 `bruna_foe` — 이름의 책에 적힘 |
 | [`spared_bruna_foe`](../10_World_State_and_Flags/flags_stuv.md#spared_bruna_foe) | 이름의 책 `bruna_foe` — 이름의 책에 적힘(꺼져 있어야 함) |
 
 **관계·상태 변화**

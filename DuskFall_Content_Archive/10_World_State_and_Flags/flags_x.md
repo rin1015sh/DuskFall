@@ -1,6 +1,6 @@
 # 깃발 — 구역 정리·배경 목표
 
-65개
+63개
 
 ## goal:decipher_text
 
@@ -201,13 +201,6 @@
 - 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 구역 해시계탑 정문 광장 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/calledan.json:1419`
 - 바꾸는 것 없음
 
-## zone_cleared:gn_floor4
-
-구역 정리 · **읽지만 켜는 곳 없음** · 시뮬레이션에서 켜지지 않음
-
-- 켜는 곳 없음
-- 바꿈: 퀘스트 [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md) — 퀘스트 단계 end_hp_fought (완료)
-
 ## zone_cleared:grove
 
 구역 정리 · **구현 완료** · 시뮬레이션에서 켜지지 않음
@@ -334,13 +327,6 @@
 
 - 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 구역 기운 갑판 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/starwreck.json:310`
 - 바꾸는 것 없음
-
-## zone_cleared:shrine
-
-구역 정리 · **읽지만 켜는 곳 없음** · 시뮬레이션에서 켜지지 않음
-
-- 켜는 곳 없음
-- 바꿈: 퀘스트 [사당의 무덤](../05_Quest_Database/shrine_graves.md) — 퀘스트 단계 laid (완료)
 
 ## zone_cleared:sift_hall
 

@@ -520,13 +520,13 @@ def page(c, r):
         o += ['화면이 바뀌는 것(규칙에는 영향 없음):', '', table(['조건', '바뀌는 것'], [[x['cond'], x['desc']] for x in r['scenery']])]
     fl = collections.defaultdict(list)
     for e in r['npcs'] + r['enemies']:
-        for neg, a in atoms(e['requires']):
-            for f in a:
-                fl[f].append(('사라짐: ' if neg else '나타남: ') + e['name'])
+        for neg, a in raw_atoms(e['requires']):
+            for f, off in a:
+                fl[f].append(('사라짐: ' if neg != off else '나타남: ') + e['name'])
     for f in r['figures']:
-        for neg, a in atoms(f['requires']):
-            for q in a:
-                fl[q].append(('사라짐: ' if neg else '나타남: ') + '장면 인물 %s' % (f['label'] or f['id']))
+        for neg, a in raw_atoms(f['requires']):
+            for q, off in a:
+                fl[q].append(('사라짐: ' if neg != off else '나타남: ') + '장면 인물 %s' % (f['label'] or f['id']))
     if fl:
         o += ['깃발에 따라 나타나거나 사라지는 인물:', '', table(['깃발', '바뀌는 인물'], [[L('flag', f) if is_flag_atom(f) else '`%s`' % f, '; '.join('%s%s' % (k, ' ×%d' % n if n > 1 else '') for k, n in collections.Counter(v).items())] for f, v in sorted(fl.items())])]
     for x in r['holds']:

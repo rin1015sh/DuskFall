@@ -7,7 +7,7 @@
 | 영어 이름 | The Song That Closes the Day |
 | 영어 설명 | Bruna asks, and his goddess Olune doesn't answer. It happens a lot lately, he says, as if it were nothing. He keeps his sleeve pulled down over the mark. |
 | 갈래 | 동료 퀘스트 |
-| 상태 | **부분 구현** — 채울 수 없는 단계: end_hp_fought |
+| 상태 | **구현 완료** |
 | 시작하게 하는 인물 | [브루나 오스케](../03_NPC_Database/bruna.md) |
 | 관련 인물 | [브루나 오스케](../03_NPC_Database/bruna.md), [미오의 어머니](../03_NPC_Database/mio_mother.md), [올루네](../03_NPC_Database/olune.md) |
 | 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md), [올루네 사원](../02_World_and_Maps/olune_sanctum.md), [해시계탑](../02_World_and_Maps/gnomon.md) |
@@ -58,7 +58,7 @@ flowchart TD
   s_end_bruna_put_down_bell(["완료<br/>대사제 브루나가 종을 내려놓았다."]):::done
   s_end_bruna_left(["완료<br/>브루나는 피난민을 넘긴 밤에 떠났다."]):::done
   s_end_hp_fought(["완료<br/>4층 예배당에서 대사제 브루나와 싸웠다."]):::done
-  b_zone_cleared_gn_floor4["켜는 곳 없음 zone_cleared:gn_floor4"]:::bad
+  p14["해시계탑의 브루나 오스케( high_priest_bruna )<br/> high_priest_bruna  죽음"]:::src
   Q -.-> p11
   Q -.-> p13
   Q -.-> p3
@@ -68,13 +68,13 @@ flowchart TD
   Q -.-> p7
   Q -.-> p8
   Q -.-> p9
-  b_zone_cleared_gn_floor4 --> s_end_hp_fought
   p1 --> Q
   p10 --> s_voice
   p11 --> s_rang
   p12 --> s_end_bruna_put_down_bell
   p12 --> s_putdown
   p13 --> s_silent
+  p14 --> s_end_hp_fought
   p2 --> Q
   p3 --> s_brewery
   p4 --> s_answered
@@ -87,6 +87,7 @@ flowchart TD
   s_answered -. "bruna_voice_answered" .-> p10
   s_brewery -. "bruna_told_brewery" .-> p12
   s_voice -. "bruna_voice_embraced" .-> p12
+  s_voice -. "bruna_voice_embraced" .-> p14
 ```
 
 ## 시작 조건
@@ -240,9 +241,9 @@ flowchart TD
 
 영어: We fought High Priest Bruna in the fourth-floor chapel.
 
-조건: 구역 정리 `gn_floor4` · ⚠ **연결 누락**
+조건: 깃발 `dead_bruna_foe`
 
-- `zone_cleared:gn_floor4`: 켜는 곳이 없다
+- [해시계탑](../02_World_and_Maps/gnomon.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)(`high_priest_bruna`) (조건 `bruna_voice_embraced`; `high_priest_bruna` 죽음) → [`dead_bruna_foe`](../10_World_State_and_Flags/flags_def.md#dead_bruna_foe) · `data/maps/gnomon.json:621`
 
 ## 닫히는 조건
 
@@ -338,3 +339,7 @@ flowchart TD
 **`bruna_put_down_bell`** (단계 end_bruna_put_down_bell)
 
 - 에필로그 `bruna/bruna_2` — 에필로그 장면
+
+**`dead_bruna_foe`** (단계 end_hp_fought)
+
+- 이름의 책 `bruna_foe` — 이름의 책에 적힘

@@ -84,7 +84,7 @@
 - 값 25 gp · 무게 0.1 kg · 수치 drink_cost=bonus_action, feed_cost=action
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 마시기·던지기·쓰기
-- 아이콘 `assets/icons/items.png#620(x=576,y=912,48px)` · 원본 `data/content/items.json:4127`
+- 아이콘 `assets/icons/items.png#621(x=624,y=912,48px)` · 원본 `data/content/items.json:4127`
 
 ### potion_of_feather_fall
 

@@ -1,6 +1,6 @@
 # 월드 상태와 깃발
 
-깃발과 대화 태그 1057개. 게임에는 변수 이름이 아니라 켜짐·꺼짐 깃발이 세계 상태를 정한다. 깃발은 `world.flags`, 살펴보기·자동 판정이 켜는 것은 `world.dialogue_tags`에 있고, 대화 조건은 둘을 가리지 않고 읽는다.
+깃발과 대화 태그 1055개. 게임에는 변수 이름이 아니라 켜짐·꺼짐 깃발이 세계 상태를 정한다. 깃발은 `world.flags`, 살펴보기·자동 판정이 켜는 것은 `world.dialogue_tags`에 있고, 대화 조건은 둘을 가리지 않고 읽는다.
 
 파일: [flags.json](flags.json) · [flags.csv](flags.csv) · [큰 갈림길의 변화 추적](key_flag_chains.md)
 
@@ -11,14 +11,13 @@
 | 구현 완료 | 898 |
 | 켜지지만 읽는 곳 없음 | 155 |
 | 사용되지 않음 | 2 |
-| 읽지만 켜는 곳 없음 | 2 |
 
 | 종류 | 수 |
 |---|---|
 | 이야기 깃발 | 610 |
 | 인물의 생사 | 177 |
 | 대화 태그(살펴보기·자동 판정·주문) | 114 |
-| 구역 정리 | 64 |
+| 구역 정리 | 62 |
 | 한 번 열린 대화 | 43 |
 | 본 컷신 | 41 |
 | 종 | 7 |
@@ -37,7 +36,7 @@
 
 | 깃발 | 종류 | 켜는 곳 | 바꾸는 곳 | 막는 곳 | 시뮬레이션 |
 |---|---|---|---|---|---|
-| [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) | 이야기 깃발 | 5 | 26 | 41 | 2 |
+| [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) | 이야기 깃발 | 5 | 30 | 37 | 2 |
 | [`seventh_anchor_cut`](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_cut) | 이야기 깃발 | 2 | 29 | 32 | 11 |
 | [`house_kept_freed`](../10_World_State_and_Flags/flags_ghij.md#house_kept_freed) | 이야기 깃발 | 3 | 39 | 18 | 9 |
 | [`act1_refugees_given`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_given) | 이야기 깃발 | 1 | 20 | 28 | 2 |
@@ -106,4 +105,4 @@
 
 ## 읽지만 켜는 곳이 없는 깃발
 
-`zone_cleared:gn_floor4`, `zone_cleared:shrine`
+없음

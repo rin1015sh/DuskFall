@@ -1,6 +1,6 @@
 # 플레이테스트 계획
 
-시험 482개를 열 갈래로 나누었다. 본편을 처음부터 끝까지 하는 것은 10번이면 되고, 나머지는 `빠른 시작` 명령으로 그 자리에서 바로 본다.
+시험 483개를 열 갈래로 나누었다. 본편을 처음부터 끝까지 하는 것은 10번이면 되고, 나머지는 `빠른 시작` 명령으로 그 자리에서 바로 본다.
 
 | 갈래 | 시험 수 |
 |---|---|
@@ -9,7 +9,7 @@
 | [퀘스트별 대안 경로](03_quest_alternatives.md) | 44 |
 | [인물의 생존과 사망](04_npc_life_death.md) | 45 |
 | [적대와 평화](05_hostile_peaceful.md) | 109 |
-| [아이템에 따른 분기](06_item_branches.md) | 21 |
+| [아이템에 따른 분기](06_item_branches.md) | 22 |
 | [조건을 채우지 못했을 때](07_unmet_conditions.md) | 37 |
 | [퀘스트를 미루거나 건너뛸 때](08_skipped_content.md) | 18 |
 | [여러 분기가 겹칠 때](09_combined_branches.md) | 110 |
@@ -28,7 +28,7 @@
 
 ## 권하는 차례
 
-1. 12절의 [확실한 오류](../12_Issues_and_Validation/README.md)부터 해당 맵에서 확인한다.
+1. 12절의 [확실한 오류](../12_Issues_and_Validation/README.md)부터 해당 맵에서 확인한다. 고친 항목은 고친 대로 되는지 본다.
 2. 아래 맵별 표를 따라 한 맵 안의 시험을 몰아서 한다. 갈림길 앞에서 F5를 누르고 결과마다 F8로 되돌리면 한 번의 방문으로 끝난다.
 3. 통주행은 아래 표의 차례대로 한다. 앞 줄일수록 새로 확인되는 큰 결과가 많다.
 4. 서로 배타인 결과는 다른 통주행에 나눠 두었다.
@@ -54,24 +54,24 @@
 
 | 맵 | 시험 |
 |---|---|
-| [무너진 초소](../02_World_and_Maps/fallen_watch.md) | QA-008, QA-009, QA-020, QA-021, LD-008, HP-050, HP-051, HP-052, HP-053, HP-054, HP-055, HP-056, HP-057, UC-013, UC-014 |
+| [무너진 초소](../02_World_and_Maps/fallen_watch.md) | QA-008, QA-009, QA-020, QA-021, LD-008, HP-050, HP-051, HP-052, HP-053, HP-054, HP-055, HP-056, HP-057, IT-005, UC-013, UC-014 |
 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | DB-006, DB-007, DB-008, DB-009, QA-002, QA-010, QA-011, QA-012, QA-013, HP-013, HP-014, HP-015, HP-016, HP-017, HP-018, HP-024, HP-025, HP-026, HP-027, HP-028, HP-029, HP-030, HP-058, HP-059, HP-060, HP-061, HP-102, HP-103, HP-104, HP-105, IT-002, IT-003, IT-004, UC-004, UC-005 |
 | [언덕길](../02_World_and_Maps/ember_road.md) | DB-010, DB-011, DB-012, HP-007, HP-008, HP-009, HP-019, HP-020, HP-021, HP-022, HP-023, UC-011, UC-012, MX-090 |
 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) | DB-001, DB-002, DB-003, DB-004, DB-005, QA-006, QA-007, HP-097, HP-098, HP-099, HP-100, HP-101, UC-034, UC-035, MX-105, MX-106, MX-107, MX-108, MX-109, MX-110 |
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | QA-015, QA-017, LD-003, LD-009, LD-030, LD-033, LD-036, HP-010, HP-011, HP-012, HP-038, HP-039, HP-040, HP-041, HP-080, HP-081, UC-001, UC-002, MX-060, MX-061, MX-062, MX-063, MX-064, MX-065, MX-066, MX-067, MX-068, MX-069 |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | QA-015, QA-017, LD-003, LD-006, LD-007, LD-009, LD-030, LD-033, LD-036, HP-010, HP-011, HP-012, HP-038, HP-039, HP-040, HP-041, HP-080, HP-081, UC-001, UC-002, MX-060, MX-061, MX-062, MX-063, MX-064, MX-065, MX-066, MX-067, MX-068, MX-069 |
 | [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | DB-013, DB-014, DB-015, DB-016, DB-017, DB-018, QA-005, HP-001, HP-002, HP-003, HP-004, HP-005, HP-006, HP-068, HP-069, HP-070, UC-019, UC-020, SK-007, MX-093, MX-094 |
 | [옛 천문관](../02_World_and_Maps/old_observatory.md) | HP-086, HP-087, UC-027, SK-008 |
-| [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | DB-019, DB-020, QA-014, QA-016, IT-005, IT-006, UC-030, UC-031, SK-009, MX-104 |
+| [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | DB-019, DB-020, QA-014, QA-016, IT-006, IT-007, UC-030, UC-031, SK-009, MX-104 |
 | [올루네 사원](../02_World_and_Maps/olune_sanctum.md) | DB-021, DB-022, DB-023, DB-024, DB-025, UC-028, UC-029, SK-010 |
 | [호박 정원](../02_World_and_Maps/amber_garden.md) | DB-026, DB-027, DB-028, DB-029, DB-030, LD-012, LD-013, LD-014, LD-015, LD-016, LD-017, HP-042, HP-043, HP-044, UC-003, SK-011 |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | DB-037, DB-038, DB-039, DB-040, DB-041, DB-042, DB-043, DB-044, QA-004, QA-019, QA-024, QA-027, QA-028, QA-037, QA-038, QA-039, LD-004, LD-006, LD-007, LD-018, LD-021, LD-022, LD-023, LD-024, LD-025, LD-026, LD-028, LD-035, LD-037, LD-040, LD-041, LD-042, HP-045, HP-046, HP-047, HP-048, HP-049, IT-001, UC-006, UC-007, MX-070, MX-071, MX-072, MX-073, MX-074, MX-075, MX-076, MX-077, MX-078, MX-079, MX-080, MX-081, MX-082, MX-083, MX-084 |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | DB-037, DB-038, DB-039, DB-040, DB-041, DB-042, DB-043, DB-044, QA-004, QA-019, QA-024, QA-027, QA-028, QA-037, QA-038, QA-039, LD-004, LD-018, LD-021, LD-022, LD-023, LD-024, LD-025, LD-026, LD-028, LD-035, LD-037, LD-040, LD-041, LD-042, HP-045, HP-046, HP-047, HP-048, HP-049, IT-001, UC-006, UC-007, MX-070, MX-071, MX-072, MX-073, MX-074, MX-075, MX-076, MX-077, MX-078, MX-079, MX-080, MX-081, MX-082, MX-083, MX-084 |
 | [해시계탑](../02_World_and_Maps/gnomon.md) | DB-045, DB-046, DB-047, DB-048, DB-049, DB-050, DB-051, DB-052, DB-053, DB-054, DB-055, DB-056, DB-057, DB-058, DB-059, DB-060, DB-061, DB-062, DB-063, DB-064, QA-001, QA-003, QA-018, QA-022, QA-023, QA-025, QA-026, HP-031, HP-032, HP-065, HP-066, HP-067, HP-088, HP-089, HP-106, HP-107, HP-108, HP-109, UC-015, UC-016 |
 | [종골](../02_World_and_Maps/drowned_bells.md) | QA-029, QA-030, QA-031, LD-019, LD-034, LD-039, HP-033, HP-034, HP-035, HP-036, HP-037, UC-009, UC-010, SK-012, MX-087, MX-088, MX-089 |
 | [한낮 수도원](../02_World_and_Maps/noonhold.md) | QA-040, QA-041, QA-042, LD-005, LD-010, LD-011, LD-031, LD-032, LD-043, HP-082, HP-083, HP-084, HP-085, UC-025, UC-026, SK-016, MX-099, MX-100, MX-101, MX-102, MX-103 |
-| [하루장터](../02_World_and_Maps/lent_market.md) | QA-034, QA-035, QA-036, LD-002, LD-045, HP-078, HP-079, IT-007, IT-008, IT-009, UC-021, UC-022, SK-014, MX-095, MX-096 |
+| [하루장터](../02_World_and_Maps/lent_market.md) | QA-034, QA-035, QA-036, LD-002, LD-045, HP-078, HP-079, IT-008, IT-009, IT-010, UC-021, UC-022, SK-014, MX-095, MX-096 |
 | [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) | QA-032, QA-033, LD-038, HP-062, HP-063, HP-064, UC-017, UC-018, SK-013, MX-091, MX-092 |
-| [별배 무덤](../02_World_and_Maps/starwreck.md) | QA-043, QA-044, LD-001, LD-029, LD-044, HP-090, HP-091, HP-092, HP-093, HP-094, HP-095, HP-096, IT-020, IT-021, UC-032, UC-033, SK-017 |
-| [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | LD-020, LD-027, HP-072, HP-073, HP-074, HP-075, HP-076, HP-077, IT-010, IT-011, IT-012, IT-013, IT-014, IT-015, IT-016, IT-017, IT-018, IT-019, UC-023, UC-024, SK-015, MX-097, MX-098 |
+| [별배 무덤](../02_World_and_Maps/starwreck.md) | QA-043, QA-044, LD-001, LD-029, LD-044, HP-090, HP-091, HP-092, HP-093, HP-094, HP-095, HP-096, IT-021, IT-022, UC-032, UC-033, SK-017 |
+| [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | LD-020, LD-027, HP-072, HP-073, HP-074, HP-075, HP-076, HP-077, IT-011, IT-012, IT-013, IT-014, IT-015, IT-016, IT-017, IT-018, IT-019, IT-020, UC-023, UC-024, SK-015, MX-097, MX-098 |
 | [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) | UC-036, UC-037, SK-018 |
 | [캠프](../02_World_and_Maps/camp.md) | DB-031, DB-032, DB-033, DB-034, DB-035, DB-036, HP-071, UC-008, MX-085, MX-086 |
 

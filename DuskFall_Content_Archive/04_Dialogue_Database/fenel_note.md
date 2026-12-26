@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| 자리·물건에 말 걸기(살펴보기): [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 `fenel_note` | 꺼짐(`fenel_trail_1`) 그리고 모두 꺼짐(`dead_fenel` 또는 `spared_fenel`) | `data/dialogues/fenel_note.json:73` |
+| 자리·물건에 말 걸기(살펴보기): [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 `fenel_note` | 꺼짐(`fenel_trail_1`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)) | `data/dialogues/fenel_note.json:73` |
 
 ## 시작 노드
 

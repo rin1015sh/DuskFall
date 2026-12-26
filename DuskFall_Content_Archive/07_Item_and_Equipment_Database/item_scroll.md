@@ -10,7 +10,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 황혼 물든 마법사 `square_mage_1` — 조건: 꺼짐(`square_blocked`); [해시계탑](../02_World_and_Maps/gnomon.md): 시체 — 궁정 마법사 `court_mage_2`; [옛 천문관](../02_World_and_Maps/old_observatory.md): 물체·상자 `stacks_chest`(잠김 DC 15); [옛 천문관](../02_World_and_Maps/old_observatory.md): 시체 — 황혼 물든 마법사 `stacks_mage_0`; [옛 천문관](../02_World_and_Maps/old_observatory.md): 증원 시체 — 황혼 물든 마법사(조우 `ob_calc`)
 - 쓰는 곳: 주문 시전: 마력탄
-- 아이콘 `assets/icons/items.png#816(x=768,y=1200,48px)` · 원본 `data/content/items.json:163`
+- 아이콘 `assets/icons/items.png#817(x=816,y=1200,48px)` · 원본 `data/content/items.json:163`
 
 ### spell_scroll_cure_wounds
 
@@ -20,7 +20,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `lost_pack`; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `den_egg_cache`; [언덕길](../02_World_and_Maps/ember_road.md): 물체·상자 `wagon_strongbox`(잠김 DC 10); [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 물체·상자 `abbess_chest`(잠김 DC 15); [바르탄 영지](../02_World_and_Maps/vartan_march.md): 물체·상자 `manor_strongbox`(잠김 DC 15)
 - 쓰는 곳: 주문 시전: 상처 치료
-- 아이콘 `assets/icons/items.png#743(x=336,y=1104,48px)` · 원본 `data/content/items.json:180`
+- 아이콘 `assets/icons/items.png#744(x=384,y=1104,48px)` · 원본 `data/content/items.json:180`
 
 ### spell_scroll_acid_arrow
 
@@ -31,7 +31,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 산성 화살
-- 아이콘 `assets/icons/items.png#711(x=336,y=1056,48px)` · 원본 `data/content/items.json:5858`
+- 아이콘 `assets/icons/items.png#712(x=384,y=1056,48px)` · 원본 `data/content/items.json:5858`
 
 ### spell_scroll_aid
 
@@ -42,7 +42,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 지원
-- 아이콘 `assets/icons/items.png#712(x=384,y=1056,48px)` · 원본 `data/content/items.json:5876`
+- 아이콘 `assets/icons/items.png#713(x=432,y=1056,48px)` · 원본 `data/content/items.json:5876`
 
 ### spell_scroll_animate_dead
 
@@ -53,7 +53,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 망자 조종
-- 아이콘 `assets/icons/items.png#713(x=432,y=1056,48px)` · 원본 `data/content/items.json:5894`
+- 아이콘 `assets/icons/items.png#714(x=480,y=1056,48px)` · 원본 `data/content/items.json:5894`
 
 ### spell_scroll_arcane_lock
 
@@ -64,7 +64,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 비전 자물쇠
-- 아이콘 `assets/icons/items.png#715(x=528,y=1056,48px)` · 원본 `data/content/items.json:5912`
+- 아이콘 `assets/icons/items.png#716(x=576,y=1056,48px)` · 원본 `data/content/items.json:5912`
 
 ### spell_scroll_bane
 
@@ -75,7 +75,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 액운
-- 아이콘 `assets/icons/items.png#716(x=576,y=1056,48px)` · 원본 `data/content/items.json:5930`
+- 아이콘 `assets/icons/items.png#717(x=624,y=1056,48px)` · 원본 `data/content/items.json:5930`
 
 ### spell_scroll_beacon_of_hope
 
@@ -86,7 +86,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 희망의 등불
-- 아이콘 `assets/icons/items.png#719(x=720,y=1056,48px)` · 원본 `data/content/items.json:5948`
+- 아이콘 `assets/icons/items.png#720(x=768,y=1056,48px)` · 원본 `data/content/items.json:5948`
 
 ### spell_scroll_bestow_curse
 
@@ -97,7 +97,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 저주 부여
-- 아이콘 `assets/icons/items.png#720(x=768,y=1056,48px)` · 원본 `data/content/items.json:5966`
+- 아이콘 `assets/icons/items.png#721(x=816,y=1056,48px)` · 원본 `data/content/items.json:5966`
 
 ### spell_scroll_bless
 
@@ -108,7 +108,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: [언덕길](../02_World_and_Maps/ember_road.md): 살펴보기 「엎어진 전령」 성공; 상점 「캠프 보급관」 재고
 - 쓰는 곳: 주문 시전: 축복
-- 아이콘 `assets/icons/items.png#723(x=912,y=1056,48px)` · 원본 `data/content/items.json:5984`
+- 아이콘 `assets/icons/items.png#724(x=960,y=1056,48px)` · 원본 `data/content/items.json:5984`
 
 ### spell_scroll_blindness_deafness
 
@@ -119,7 +119,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 실명/난청
-- 아이콘 `assets/icons/items.png#725(x=1008,y=1056,48px)` · 원본 `data/content/items.json:6002`
+- 아이콘 `assets/icons/items.png#726(x=1056,y=1056,48px)` · 원본 `data/content/items.json:6002`
 
 ### spell_scroll_blink
 
@@ -130,7 +130,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 점멸
-- 아이콘 `assets/icons/items.png#726(x=1056,y=1056,48px)` · 원본 `data/content/items.json:6020`
+- 아이콘 `assets/icons/items.png#727(x=1104,y=1056,48px)` · 원본 `data/content/items.json:6020`
 
 ### spell_scroll_blur
 
@@ -141,7 +141,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 잔상
-- 아이콘 `assets/icons/items.png#727(x=1104,y=1056,48px)` · 원본 `data/content/items.json:6038`
+- 아이콘 `assets/icons/items.png#728(x=1152,y=1056,48px)` · 원본 `data/content/items.json:6038`
 
 ### spell_scroll_burning_hands
 
@@ -152,7 +152,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 불타는 손길길
-- 아이콘 `assets/icons/items.png#728(x=1152,y=1056,48px)` · 원본 `data/content/items.json:6056`
+- 아이콘 `assets/icons/items.png#729(x=1200,y=1056,48px)` · 원본 `data/content/items.json:6056`
 
 ### spell_scroll_calm_emotions
 
@@ -163,7 +163,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 평정심
-- 아이콘 `assets/icons/items.png#730(x=1248,y=1056,48px)` · 원본 `data/content/items.json:6074`
+- 아이콘 `assets/icons/items.png#731(x=1296,y=1056,48px)` · 원본 `data/content/items.json:6074`
 
 ### spell_scroll_charm_person
 
@@ -174,7 +174,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 인간형 매혹
-- 아이콘 `assets/icons/items.png#732(x=1344,y=1056,48px)` · 원본 `data/content/items.json:6092`
+- 아이콘 `assets/icons/items.png#733(x=1392,y=1056,48px)` · 원본 `data/content/items.json:6092`
 
 ### spell_scroll_chromatic_orb
 
@@ -185,7 +185,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 오색 보주
-- 아이콘 `assets/icons/items.png#733(x=1392,y=1056,48px)` · 원본 `data/content/items.json:6110`
+- 아이콘 `assets/icons/items.png#734(x=1440,y=1056,48px)` · 원본 `data/content/items.json:6110`
 
 ### spell_scroll_color_spray
 
@@ -196,7 +196,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 색채 분사
-- 아이콘 `assets/icons/items.png#736(x=0,y=1104,48px)` · 원본 `data/content/items.json:6128`
+- 아이콘 `assets/icons/items.png#737(x=48,y=1104,48px)` · 원본 `data/content/items.json:6128`
 
 ### spell_scroll_command
 
@@ -207,7 +207,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 명령
-- 아이콘 `assets/icons/items.png#737(x=48,y=1104,48px)` · 원본 `data/content/items.json:6146`
+- 아이콘 `assets/icons/items.png#738(x=96,y=1104,48px)` · 원본 `data/content/items.json:6146`
 
 ### spell_scroll_counterspell
 
@@ -218,7 +218,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 주문 방해
-- 아이콘 `assets/icons/items.png#741(x=240,y=1104,48px)` · 원본 `data/content/items.json:6164`
+- 아이콘 `assets/icons/items.png#742(x=288,y=1104,48px)` · 원본 `data/content/items.json:6164`
 
 ### spell_scroll_create_or_destroy_water
 
@@ -229,7 +229,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 물 생성 또는 제거
-- 아이콘 `assets/icons/items.png#742(x=288,y=1104,48px)` · 원본 `data/content/items.json:6182`
+- 아이콘 `assets/icons/items.png#743(x=336,y=1104,48px)` · 원본 `data/content/items.json:6182`
 
 ### spell_scroll_darkness
 
@@ -240,7 +240,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 어둠
-- 아이콘 `assets/icons/items.png#744(x=384,y=1104,48px)` · 원본 `data/content/items.json:6200`
+- 아이콘 `assets/icons/items.png#745(x=432,y=1104,48px)` · 원본 `data/content/items.json:6200`
 
 ### spell_scroll_darkvision
 
@@ -251,7 +251,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 암시야
-- 아이콘 `assets/icons/items.png#745(x=432,y=1104,48px)` · 원본 `data/content/items.json:6218`
+- 아이콘 `assets/icons/items.png#746(x=480,y=1104,48px)` · 원본 `data/content/items.json:6218`
 
 ### spell_scroll_daylight
 
@@ -262,7 +262,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `sewer_pack`; 상점 「느린 해 여관 물건」 재고 ×2
 - 쓰는 곳: 주문 시전: 햇빛
-- 아이콘 `assets/icons/items.png#746(x=480,y=1104,48px)` · 원본 `data/content/items.json:6236`
+- 아이콘 `assets/icons/items.png#747(x=528,y=1104,48px)` · 원본 `data/content/items.json:6236`
 
 ### spell_scroll_detect_thoughts
 
@@ -273,7 +273,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 생각 탐지
-- 아이콘 `assets/icons/items.png#749(x=624,y=1104,48px)` · 원본 `data/content/items.json:6254`
+- 아이콘 `assets/icons/items.png#750(x=672,y=1104,48px)` · 원본 `data/content/items.json:6254`
 
 ### spell_scroll_disguise_self
 
@@ -284,7 +284,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 변장
-- 아이콘 `assets/icons/items.png#751(x=720,y=1104,48px)` · 원본 `data/content/items.json:6272`
+- 아이콘 `assets/icons/items.png#752(x=768,y=1104,48px)` · 원본 `data/content/items.json:6272`
 
 ### spell_scroll_enhance_ability
 
@@ -295,7 +295,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 능력 강화
-- 아이콘 `assets/icons/items.png#758(x=1056,y=1104,48px)` · 원본 `data/content/items.json:6290`
+- 아이콘 `assets/icons/items.png#759(x=1104,y=1104,48px)` · 원본 `data/content/items.json:6290`
 
 ### spell_scroll_enlarge_reduce
 
@@ -306,7 +306,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 확대/축소
-- 아이콘 `assets/icons/items.png#759(x=1104,y=1104,48px)` · 원본 `data/content/items.json:6308`
+- 아이콘 `assets/icons/items.png#760(x=1152,y=1104,48px)` · 원본 `data/content/items.json:6308`
 
 ### spell_scroll_expeditious_retreat
 
@@ -317,7 +317,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 신속 후퇴
-- 아이콘 `assets/icons/items.png#764(x=1344,y=1104,48px)` · 원본 `data/content/items.json:6326`
+- 아이콘 `assets/icons/items.png#765(x=1392,y=1104,48px)` · 원본 `data/content/items.json:6326`
 
 ### spell_scroll_faerie_fire
 
@@ -328,7 +328,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 요정불
-- 아이콘 `assets/icons/items.png#765(x=1392,y=1104,48px)` · 원본 `data/content/items.json:6344`
+- 아이콘 `assets/icons/items.png#766(x=1440,y=1104,48px)` · 원본 `data/content/items.json:6344`
 
 ### spell_scroll_false_life
 
@@ -339,7 +339,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 거짓 목숨
-- 아이콘 `assets/icons/items.png#766(x=1440,y=1104,48px)` · 원본 `data/content/items.json:6362`
+- 아이콘 `assets/icons/items.png#767(x=1488,y=1104,48px)` · 원본 `data/content/items.json:6362`
 
 ### spell_scroll_fear
 
@@ -350,7 +350,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 공포
-- 아이콘 `assets/icons/items.png#767(x=1488,y=1104,48px)` · 원본 `data/content/items.json:6380`
+- 아이콘 `assets/icons/items.png#768(x=0,y=1152,48px)` · 원본 `data/content/items.json:6380`
 
 ### spell_scroll_feather_fall
 
@@ -361,7 +361,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 깃털 낙하
-- 아이콘 `assets/icons/items.png#768(x=0,y=1152,48px)` · 원본 `data/content/items.json:6398`
+- 아이콘 `assets/icons/items.png#769(x=48,y=1152,48px)` · 원본 `data/content/items.json:6398`
 
 ### spell_scroll_find_familiar
 
@@ -372,7 +372,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 소환수 찾기
-- 아이콘 `assets/icons/items.png#769(x=48,y=1152,48px)` · 원본 `data/content/items.json:6416`
+- 아이콘 `assets/icons/items.png#770(x=96,y=1152,48px)` · 원본 `data/content/items.json:6416`
 
 ### spell_scroll_fireball
 
@@ -383,7 +383,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `archive_strongbox`(잠김 DC 20) ×2
 - 쓰는 곳: 주문 시전: 화염구
-- 아이콘 `assets/icons/items.png#771(x=144,y=1152,48px)` · 원본 `data/content/items.json:6434`
+- 아이콘 `assets/icons/items.png#772(x=192,y=1152,48px)` · 원본 `data/content/items.json:6434`
 
 ### spell_scroll_flaming_sphere
 
@@ -394,7 +394,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 화염 구체
-- 아이콘 `assets/icons/items.png#774(x=288,y=1152,48px)` · 원본 `data/content/items.json:6452`
+- 아이콘 `assets/icons/items.png#775(x=336,y=1152,48px)` · 원본 `data/content/items.json:6452`
 
 ### spell_scroll_fly
 
@@ -405,7 +405,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 비행
-- 아이콘 `assets/icons/items.png#776(x=384,y=1152,48px)` · 원본 `data/content/items.json:6470`
+- 아이콘 `assets/icons/items.png#777(x=432,y=1152,48px)` · 원본 `data/content/items.json:6470`
 
 ### spell_scroll_fog_cloud
 
@@ -416,7 +416,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 안개 구름
-- 아이콘 `assets/icons/items.png#777(x=432,y=1152,48px)` · 원본 `data/content/items.json:6488`
+- 아이콘 `assets/icons/items.png#778(x=480,y=1152,48px)` · 원본 `data/content/items.json:6488`
 
 ### spell_scroll_glyph_of_warding
 
@@ -427,7 +427,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 결계 문양
-- 아이콘 `assets/icons/items.png#782(x=672,y=1152,48px)` · 원본 `data/content/items.json:6506`
+- 아이콘 `assets/icons/items.png#783(x=720,y=1152,48px)` · 원본 `data/content/items.json:6506`
 
 ### spell_scroll_grease
 
@@ -438,7 +438,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 기름칠
-- 아이콘 `assets/icons/items.png#784(x=768,y=1152,48px)` · 원본 `data/content/items.json:6524`
+- 아이콘 `assets/icons/items.png#785(x=816,y=1152,48px)` · 원본 `data/content/items.json:6524`
 
 ### spell_scroll_guiding_bolt
 
@@ -449,7 +449,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 유도 화살
-- 아이콘 `assets/icons/items.png#787(x=912,y=1152,48px)` · 원본 `data/content/items.json:6542`
+- 아이콘 `assets/icons/items.png#788(x=960,y=1152,48px)` · 원본 `data/content/items.json:6542`
 
 ### spell_scroll_gust_of_wind
 
@@ -460,7 +460,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 돌풍
-- 아이콘 `assets/icons/items.png#788(x=960,y=1152,48px)` · 원본 `data/content/items.json:6560`
+- 아이콘 `assets/icons/items.png#789(x=1008,y=1152,48px)` · 원본 `data/content/items.json:6560`
 
 ### spell_scroll_haste
 
@@ -471,7 +471,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 가속
-- 아이콘 `assets/icons/items.png#790(x=1056,y=1152,48px)` · 원본 `data/content/items.json:6578`
+- 아이콘 `assets/icons/items.png#791(x=1104,y=1152,48px)` · 원본 `data/content/items.json:6578`
 
 ### spell_scroll_healing_word
 
@@ -482,7 +482,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 치유의 단어
-- 아이콘 `assets/icons/items.png#792(x=1152,y=1152,48px)` · 원본 `data/content/items.json:6596`
+- 아이콘 `assets/icons/items.png#793(x=1200,y=1152,48px)` · 원본 `data/content/items.json:6596`
 
 ### spell_scroll_hellish_rebuke
 
@@ -493,7 +493,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 지옥의 질책
-- 아이콘 `assets/icons/items.png#794(x=1248,y=1152,48px)` · 원본 `data/content/items.json:6614`
+- 아이콘 `assets/icons/items.png#795(x=1296,y=1152,48px)` · 원본 `data/content/items.json:6614`
 
 ### spell_scroll_hideous_laughter
 
@@ -504,7 +504,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 끔찍한 웃음
-- 아이콘 `assets/icons/items.png#798(x=1440,y=1152,48px)` · 원본 `data/content/items.json:6632`
+- 아이콘 `assets/icons/items.png#799(x=1488,y=1152,48px)` · 원본 `data/content/items.json:6632`
 
 ### spell_scroll_hold_person
 
@@ -515,7 +515,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 인간형 포박
-- 아이콘 `assets/icons/items.png#800(x=0,y=1200,48px)` · 원본 `data/content/items.json:6650`
+- 아이콘 `assets/icons/items.png#801(x=48,y=1200,48px)` · 원본 `data/content/items.json:6650`
 
 ### spell_scroll_hypnotic_pattern
 
@@ -526,7 +526,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 최면 문양
-- 아이콘 `assets/icons/items.png#802(x=96,y=1200,48px)` · 원본 `data/content/items.json:6668`
+- 아이콘 `assets/icons/items.png#803(x=144,y=1200,48px)` · 원본 `data/content/items.json:6668`
 
 ### spell_scroll_ice_knife
 
@@ -537,7 +537,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 얼음 칼
-- 아이콘 `assets/icons/items.png#803(x=144,y=1200,48px)` · 원본 `data/content/items.json:6686`
+- 아이콘 `assets/icons/items.png#804(x=192,y=1200,48px)` · 원본 `data/content/items.json:6686`
 
 ### spell_scroll_inflict_wounds
 
@@ -548,7 +548,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 상처 유발
-- 아이콘 `assets/icons/items.png#805(x=240,y=1200,48px)` · 원본 `data/content/items.json:6704`
+- 아이콘 `assets/icons/items.png#806(x=288,y=1200,48px)` · 원본 `data/content/items.json:6704`
 
 ### spell_scroll_invisibility
 
@@ -559,7 +559,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 투명화
-- 아이콘 `assets/icons/items.png#807(x=336,y=1200,48px)` · 원본 `data/content/items.json:6722`
+- 아이콘 `assets/icons/items.png#808(x=384,y=1200,48px)` · 원본 `data/content/items.json:6722`
 
 ### spell_scroll_jump
 
@@ -570,7 +570,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 도약
-- 아이콘 `assets/icons/items.png#809(x=432,y=1200,48px)` · 원본 `data/content/items.json:6740`
+- 아이콘 `assets/icons/items.png#810(x=480,y=1200,48px)` · 원본 `data/content/items.json:6740`
 
 ### spell_scroll_knock
 
@@ -581,7 +581,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 노크
-- 아이콘 `assets/icons/items.png#810(x=480,y=1200,48px)` · 원본 `data/content/items.json:6758`
+- 아이콘 `assets/icons/items.png#811(x=528,y=1200,48px)` · 원본 `data/content/items.json:6758`
 
 ### spell_scroll_lesser_restoration
 
@@ -592,7 +592,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: [올루네 사원](../02_World_and_Maps/olune_sanctum.md): 물체·상자 `crypt_chest`(잠김 DC 15); [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 물체·상자 `kas_chest`(잠김 DC 15)
 - 쓰는 곳: 주문 시전: 하급 회복
-- 아이콘 `assets/icons/items.png#811(x=528,y=1200,48px)` · 원본 `data/content/items.json:6776`
+- 아이콘 `assets/icons/items.png#812(x=576,y=1200,48px)` · 원본 `data/content/items.json:6776`
 
 ### spell_scroll_lightning_bolt
 
@@ -603,7 +603,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 번개 줄기
-- 아이콘 `assets/icons/items.png#812(x=576,y=1200,48px)` · 원본 `data/content/items.json:6794`
+- 아이콘 `assets/icons/items.png#813(x=624,y=1200,48px)` · 원본 `data/content/items.json:6794`
 
 ### spell_scroll_longstrider
 
@@ -614,7 +614,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 활보
-- 아이콘 `assets/icons/items.png#813(x=624,y=1200,48px)` · 원본 `data/content/items.json:6812`
+- 아이콘 `assets/icons/items.png#814(x=672,y=1200,48px)` · 원본 `data/content/items.json:6812`
 
 ### spell_scroll_mage_armor
 
@@ -625,7 +625,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 마법사 갑옷
-- 아이콘 `assets/icons/items.png#815(x=720,y=1200,48px)` · 원본 `data/content/items.json:6830`
+- 아이콘 `assets/icons/items.png#816(x=768,y=1200,48px)` · 원본 `data/content/items.json:6830`
 
 ### spell_scroll_magic_weapon
 
@@ -636,7 +636,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 마법 무기
-- 아이콘 `assets/icons/items.png#817(x=816,y=1200,48px)` · 원본 `data/content/items.json:6848`
+- 아이콘 `assets/icons/items.png#818(x=864,y=1200,48px)` · 원본 `data/content/items.json:6848`
 
 ### spell_scroll_mass_healing_word
 
@@ -647,7 +647,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 다중 치유의 단어
-- 아이콘 `assets/icons/items.png#819(x=912,y=1200,48px)` · 원본 `data/content/items.json:6866`
+- 아이콘 `assets/icons/items.png#820(x=960,y=1200,48px)` · 원본 `data/content/items.json:6866`
 
 ### spell_scroll_mirror_image
 
@@ -658,7 +658,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 거울 분신
-- 아이콘 `assets/icons/items.png#821(x=1008,y=1200,48px)` · 원본 `data/content/items.json:6884`
+- 아이콘 `assets/icons/items.png#822(x=1056,y=1200,48px)` · 원본 `data/content/items.json:6884`
 
 ### spell_scroll_misty_step
 
@@ -669,7 +669,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `roof_chest`(잠김 DC 20); [옛 천문관](../02_World_and_Maps/old_observatory.md): 물체·상자 `ring_chest`(잠김 DC 20)
 - 쓰는 곳: 주문 시전: 안개 걸음
-- 아이콘 `assets/icons/items.png#822(x=1056,y=1200,48px)` · 원본 `data/content/items.json:6902`
+- 아이콘 `assets/icons/items.png#823(x=1104,y=1200,48px)` · 원본 `data/content/items.json:6902`
 
 ### spell_scroll_pass_without_trace
 
@@ -680,7 +680,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 신출귀몰
-- 아이콘 `assets/icons/items.png#824(x=1152,y=1200,48px)` · 원본 `data/content/items.json:6920`
+- 아이콘 `assets/icons/items.png#825(x=1200,y=1200,48px)` · 원본 `data/content/items.json:6920`
 
 ### spell_scroll_prayer_of_healing
 
@@ -691,7 +691,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 치유의 기도
-- 아이콘 `assets/icons/items.png#828(x=1344,y=1200,48px)` · 원본 `data/content/items.json:6938`
+- 아이콘 `assets/icons/items.png#829(x=1392,y=1200,48px)` · 원본 `data/content/items.json:6938`
 
 ### spell_scroll_protection_from_energy
 
@@ -702,7 +702,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 에너지 보호
-- 아이콘 `assets/icons/items.png#829(x=1392,y=1200,48px)` · 원본 `data/content/items.json:6956`
+- 아이콘 `assets/icons/items.png#830(x=1440,y=1200,48px)` · 원본 `data/content/items.json:6956`
 
 ### spell_scroll_protection_from_evil_and_good
 
@@ -713,7 +713,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 선악 보호
-- 아이콘 `assets/icons/items.png#830(x=1440,y=1200,48px)` · 원본 `data/content/items.json:6974`
+- 아이콘 `assets/icons/items.png#831(x=1488,y=1200,48px)` · 원본 `data/content/items.json:6974`
 
 ### spell_scroll_protection_from_poison
 
@@ -724,7 +724,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 독 보호
-- 아이콘 `assets/icons/items.png#831(x=1488,y=1200,48px)` · 원본 `data/content/items.json:6992`
+- 아이콘 `assets/icons/items.png#832(x=0,y=1248,48px)` · 원본 `data/content/items.json:6992`
 
 ### spell_scroll_ray_of_enfeeblement
 
@@ -735,7 +735,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 약화 광선
-- 아이콘 `assets/icons/items.png#833(x=48,y=1248,48px)` · 원본 `data/content/items.json:7010`
+- 아이콘 `assets/icons/items.png#834(x=96,y=1248,48px)` · 원본 `data/content/items.json:7010`
 
 ### spell_scroll_ray_of_sickness
 
@@ -746,7 +746,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 독 광선
-- 아이콘 `assets/icons/items.png#834(x=96,y=1248,48px)` · 원본 `data/content/items.json:7028`
+- 아이콘 `assets/icons/items.png#835(x=144,y=1248,48px)` · 원본 `data/content/items.json:7028`
 
 ### spell_scroll_remove_curse
 
@@ -757,7 +757,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 저주 해제
-- 아이콘 `assets/icons/items.png#835(x=144,y=1248,48px)` · 원본 `data/content/items.json:7046`
+- 아이콘 `assets/icons/items.png#836(x=192,y=1248,48px)` · 원본 `data/content/items.json:7046`
 
 ### spell_scroll_revivify
 
@@ -768,7 +768,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `garden_chest`(잠김 DC 15); 상점 「느린 해 여관 물건」 재고 ×2
 - 쓰는 곳: 주문 시전: 생환
-- 아이콘 `assets/icons/items.png#836(x=192,y=1248,48px)` · 원본 `data/content/items.json:7064`
+- 아이콘 `assets/icons/items.png#837(x=240,y=1248,48px)` · 원본 `data/content/items.json:7064`
 
 ### spell_scroll_sanctuary
 
@@ -779,7 +779,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 성역
-- 아이콘 `assets/icons/items.png#838(x=288,y=1248,48px)` · 원본 `data/content/items.json:7082`
+- 아이콘 `assets/icons/items.png#839(x=336,y=1248,48px)` · 원본 `data/content/items.json:7082`
 
 ### spell_scroll_scorching_ray
 
@@ -790,7 +790,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 작열 광선
-- 아이콘 `assets/icons/items.png#839(x=336,y=1248,48px)` · 원본 `data/content/items.json:7100`
+- 아이콘 `assets/icons/items.png#840(x=384,y=1248,48px)` · 원본 `data/content/items.json:7100`
 
 ### spell_scroll_see_invisibility
 
@@ -801,7 +801,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 투명체 감지
-- 아이콘 `assets/icons/items.png#841(x=432,y=1248,48px)` · 원본 `data/content/items.json:7118`
+- 아이콘 `assets/icons/items.png#842(x=480,y=1248,48px)` · 원본 `data/content/items.json:7118`
 
 ### spell_scroll_shatter
 
@@ -812,7 +812,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 파쇄
-- 아이콘 `assets/icons/items.png#842(x=480,y=1248,48px)` · 원본 `data/content/items.json:7136`
+- 아이콘 `assets/icons/items.png#843(x=528,y=1248,48px)` · 원본 `data/content/items.json:7136`
 
 ### spell_scroll_shield
 
@@ -823,7 +823,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 시체 — 황혼 물든 마법사 `rr_house_0` — 조건: `house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 황혼 물든 마법사 3명(총 ×3); 상점 「캠프 보급관」 재고
 - 쓰는 곳: 주문 시전: 방어막
-- 아이콘 `assets/icons/items.png#843(x=528,y=1248,48px)` · 원본 `data/content/items.json:7154`
+- 아이콘 `assets/icons/items.png#844(x=576,y=1248,48px)` · 원본 `data/content/items.json:7154`
 
 ### spell_scroll_shield_of_faith
 
@@ -834,7 +834,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 신앙의 방패
-- 아이콘 `assets/icons/items.png#844(x=576,y=1248,48px)` · 원본 `data/content/items.json:7172`
+- 아이콘 `assets/icons/items.png#845(x=624,y=1248,48px)` · 원본 `data/content/items.json:7172`
 
 ### spell_scroll_silence
 
@@ -845,7 +845,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 침묵
-- 아이콘 `assets/icons/items.png#845(x=624,y=1248,48px)` · 원본 `data/content/items.json:7190`
+- 아이콘 `assets/icons/items.png#846(x=672,y=1248,48px)` · 원본 `data/content/items.json:7190`
 
 ### spell_scroll_sleep
 
@@ -856,7 +856,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 상점 「저녁의 집 물품」 재고 ×2
 - 쓰는 곳: 주문 시전: 수면
-- 아이콘 `assets/icons/items.png#846(x=672,y=1248,48px)` · 원본 `data/content/items.json:7208`
+- 아이콘 `assets/icons/items.png#847(x=720,y=1248,48px)` · 원본 `data/content/items.json:7208`
 
 ### spell_scroll_sleet_storm
 
@@ -867,7 +867,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 진눈깨비 폭풍
-- 아이콘 `assets/icons/items.png#847(x=720,y=1248,48px)` · 원본 `data/content/items.json:7226`
+- 아이콘 `assets/icons/items.png#848(x=768,y=1248,48px)` · 원본 `data/content/items.json:7226`
 
 ### spell_scroll_slow
 
@@ -878,7 +878,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 둔화
-- 아이콘 `assets/icons/items.png#848(x=768,y=1248,48px)` · 원본 `data/content/items.json:7244`
+- 아이콘 `assets/icons/items.png#849(x=816,y=1248,48px)` · 원본 `data/content/items.json:7244`
 
 ### spell_scroll_speak_with_animals
 
@@ -889,7 +889,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 동물과 대화
-- 아이콘 `assets/icons/items.png#849(x=816,y=1248,48px)` · 원본 `data/content/items.json:7262`
+- 아이콘 `assets/icons/items.png#850(x=864,y=1248,48px)` · 원본 `data/content/items.json:7262`
 
 ### spell_scroll_speak_with_dead
 
@@ -900,7 +900,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 망자와 대화
-- 아이콘 `assets/icons/items.png#850(x=864,y=1248,48px)` · 원본 `data/content/items.json:7280`
+- 아이콘 `assets/icons/items.png#851(x=912,y=1248,48px)` · 원본 `data/content/items.json:7280`
 
 ### spell_scroll_spirit_guardians
 
@@ -911,7 +911,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 영혼 수호자
-- 아이콘 `assets/icons/items.png#852(x=960,y=1248,48px)` · 원본 `data/content/items.json:7298`
+- 아이콘 `assets/icons/items.png#853(x=1008,y=1248,48px)` · 원본 `data/content/items.json:7298`
 
 ### spell_scroll_spiritual_weapon
 
@@ -922,7 +922,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 영적 무기
-- 아이콘 `assets/icons/items.png#853(x=1008,y=1248,48px)` · 원본 `data/content/items.json:7316`
+- 아이콘 `assets/icons/items.png#854(x=1056,y=1248,48px)` · 원본 `data/content/items.json:7316`
 
 ### spell_scroll_stinking_cloud
 
@@ -933,7 +933,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 악취 구름
-- 아이콘 `assets/icons/items.png#855(x=1104,y=1248,48px)` · 원본 `data/content/items.json:7334`
+- 아이콘 `assets/icons/items.png#856(x=1152,y=1248,48px)` · 원본 `data/content/items.json:7334`
 
 ### spell_scroll_thunderwave
 
@@ -944,7 +944,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 천둥파
-- 아이콘 `assets/icons/items.png#863(x=1488,y=1248,48px)` · 원본 `data/content/items.json:7352`
+- 아이콘 `assets/icons/items.png#864(x=0,y=1296,48px)` · 원본 `data/content/items.json:7352`
 
 ### spell_scroll_vampiric_touch
 
@@ -955,7 +955,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 흡혈의 손길
-- 아이콘 `assets/icons/items.png#866(x=96,y=1296,48px)` · 원본 `data/content/items.json:7370`
+- 아이콘 `assets/icons/items.png#867(x=144,y=1296,48px)` · 원본 `data/content/items.json:7370`
 
 ### spell_scroll_warding_bond
 
@@ -966,7 +966,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 수호의 결속
-- 아이콘 `assets/icons/items.png#869(x=240,y=1296,48px)` · 원본 `data/content/items.json:7388`
+- 아이콘 `assets/icons/items.png#870(x=288,y=1296,48px)` · 원본 `data/content/items.json:7388`
 
 ### spell_scroll_web
 
@@ -977,7 +977,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 거미줄
-- 아이콘 `assets/icons/items.png#870(x=288,y=1296,48px)` · 원본 `data/content/items.json:7406`
+- 아이콘 `assets/icons/items.png#871(x=336,y=1296,48px)` · 원본 `data/content/items.json:7406`
 
 ### spell_scroll_hunters_mark
 
@@ -988,7 +988,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 사냥꾼의 표식
-- 아이콘 `assets/icons/items.png#801(x=48,y=1200,48px)` · 원본 `data/content/items.json:7424`
+- 아이콘 `assets/icons/items.png#802(x=96,y=1200,48px)` · 원본 `data/content/items.json:7424`
 
 ### spell_scroll_ensnaring_strike
 
@@ -999,7 +999,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 속박의 일격
-- 아이콘 `assets/icons/items.png#760(x=1152,y=1104,48px)` · 원본 `data/content/items.json:7442`
+- 아이콘 `assets/icons/items.png#761(x=1200,y=1104,48px)` · 원본 `data/content/items.json:7442`
 
 ### spell_scroll_entangle
 
@@ -1010,7 +1010,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 휘감기
-- 아이콘 `assets/icons/items.png#761(x=1200,y=1104,48px)` · 원본 `data/content/items.json:7460`
+- 아이콘 `assets/icons/items.png#762(x=1248,y=1104,48px)` · 원본 `data/content/items.json:7460`
 
 ### spell_scroll_goodberry
 
@@ -1021,7 +1021,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 맛있는 열매
-- 아이콘 `assets/icons/items.png#783(x=720,y=1152,48px)` · 원본 `data/content/items.json:7478`
+- 아이콘 `assets/icons/items.png#784(x=768,y=1152,48px)` · 원본 `data/content/items.json:7478`
 
 ### spell_scroll_barkskin
 
@@ -1032,7 +1032,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 나무껍질 피부
-- 아이콘 `assets/icons/items.png#718(x=672,y=1056,48px)` · 원본 `data/content/items.json:7496`
+- 아이콘 `assets/icons/items.png#719(x=720,y=1056,48px)` · 원본 `data/content/items.json:7496`
 
 ### spell_scroll_spike_growth
 
@@ -1043,7 +1043,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 가시밭
-- 아이콘 `assets/icons/items.png#851(x=912,y=1248,48px)` · 원본 `data/content/items.json:7514`
+- 아이콘 `assets/icons/items.png#852(x=960,y=1248,48px)` · 원본 `data/content/items.json:7514`
 
 ### spell_scroll_divine_smite
 
@@ -1054,7 +1054,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 신성한 강타
-- 아이콘 `assets/icons/items.png#756(x=960,y=1104,48px)` · 원본 `data/content/items.json:7532`
+- 아이콘 `assets/icons/items.png#757(x=1008,y=1104,48px)` · 원본 `data/content/items.json:7532`
 
 ### spell_scroll_searing_smite
 
@@ -1065,7 +1065,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 작열의 강타
-- 아이콘 `assets/icons/items.png#840(x=384,y=1248,48px)` · 원본 `data/content/items.json:7550`
+- 아이콘 `assets/icons/items.png#841(x=432,y=1248,48px)` · 원본 `data/content/items.json:7550`
 
 ### spell_scroll_divine_favor
 
@@ -1076,7 +1076,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 신의 은총
-- 아이콘 `assets/icons/items.png#755(x=912,y=1104,48px)` · 원본 `data/content/items.json:7568`
+- 아이콘 `assets/icons/items.png#756(x=960,y=1104,48px)` · 원본 `data/content/items.json:7568`
 
 ### spell_scroll_heroism
 
@@ -1087,7 +1087,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 영웅심
-- 아이콘 `assets/icons/items.png#796(x=1344,y=1152,48px)` · 원본 `data/content/items.json:7586`
+- 아이콘 `assets/icons/items.png#797(x=1392,y=1152,48px)` · 원본 `data/content/items.json:7586`
 
 ### spell_scroll_dissonant_whispers
 
@@ -1098,7 +1098,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 불협화음의 속삭임
-- 아이콘 `assets/icons/items.png#754(x=864,y=1104,48px)` · 원본 `data/content/items.json:7604`
+- 아이콘 `assets/icons/items.png#755(x=912,y=1104,48px)` · 원본 `data/content/items.json:7604`
 
 ### spell_scroll_hex
 
@@ -1109,7 +1109,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 주술
-- 아이콘 `assets/icons/items.png#797(x=1392,y=1152,48px)` · 원본 `data/content/items.json:7622`
+- 아이콘 `assets/icons/items.png#798(x=1440,y=1152,48px)` · 원본 `data/content/items.json:7622`
 
 ### spell_scroll_banishment
 
@@ -1120,7 +1120,7 @@
 - 값 200 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `archive_strongbox`(잠김 DC 20)
 - 쓰는 곳: 주문 시전: 추방
-- 아이콘 `assets/icons/items.png#717(x=624,y=1056,48px)` · 원본 `data/content/items.json:7640`
+- 아이콘 `assets/icons/items.png#718(x=672,y=1056,48px)` · 원본 `data/content/items.json:7640`
 
 ### spell_scroll_black_tentacles
 
@@ -1131,7 +1131,7 @@
 - 값 200 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 검은 촉수
-- 아이콘 `assets/icons/items.png#722(x=864,y=1056,48px)` · 원본 `data/content/items.json:7658`
+- 아이콘 `assets/icons/items.png#723(x=912,y=1056,48px)` · 원본 `data/content/items.json:7658`
 
 ### spell_scroll_blight
 
@@ -1142,7 +1142,7 @@
 - 값 200 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 역병
-- 아이콘 `assets/icons/items.png#724(x=960,y=1056,48px)` · 원본 `data/content/items.json:7676`
+- 아이콘 `assets/icons/items.png#725(x=1008,y=1056,48px)` · 원본 `data/content/items.json:7676`
 
 ### spell_scroll_death_ward
 
@@ -1153,7 +1153,7 @@
 - 값 200 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 죽음 방비
-- 아이콘 `assets/icons/items.png#747(x=528,y=1104,48px)` · 원본 `data/content/items.json:7694`
+- 아이콘 `assets/icons/items.png#748(x=576,y=1104,48px)` · 원본 `data/content/items.json:7694`
 
 ### spell_scroll_dimension_door
 
@@ -1164,7 +1164,7 @@
 - 값 200 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `librarian_chest`(잠김 DC 15)
 - 쓰는 곳: 주문 시전: 차원문
-- 아이콘 `assets/icons/items.png#750(x=672,y=1104,48px)` · 원본 `data/content/items.json:7712`
+- 아이콘 `assets/icons/items.png#751(x=720,y=1104,48px)` · 원본 `data/content/items.json:7712`
 
 ### spell_scroll_fire_shield
 
@@ -1175,7 +1175,7 @@
 - 값 200 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 화염 방패
-- 아이콘 `assets/icons/items.png#770(x=96,y=1152,48px)` · 원본 `data/content/items.json:7730`
+- 아이콘 `assets/icons/items.png#771(x=144,y=1152,48px)` · 원본 `data/content/items.json:7730`
 
 ### spell_scroll_freedom_of_movement
 
@@ -1186,7 +1186,7 @@
 - 값 200 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 자유 이동
-- 아이콘 `assets/icons/items.png#778(x=480,y=1152,48px)` · 원본 `data/content/items.json:7748`
+- 아이콘 `assets/icons/items.png#779(x=528,y=1152,48px)` · 원본 `data/content/items.json:7748`
 
 ### spell_scroll_greater_invisibility
 
@@ -1197,7 +1197,7 @@
 - 값 200 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `teven_chest`(잠김 DC 15)
 - 쓰는 곳: 주문 시전: 상급 투명
-- 아이콘 `assets/icons/items.png#785(x=816,y=1152,48px)` · 원본 `data/content/items.json:7766`
+- 아이콘 `assets/icons/items.png#786(x=864,y=1152,48px)` · 원본 `data/content/items.json:7766`
 
 ### spell_scroll_ice_storm
 
@@ -1208,7 +1208,7 @@
 - 값 200 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 얼음 폭풍
-- 아이콘 `assets/icons/items.png#804(x=192,y=1200,48px)` · 원본 `data/content/items.json:7784`
+- 아이콘 `assets/icons/items.png#805(x=240,y=1200,48px)` · 원본 `data/content/items.json:7784`
 
 ### spell_scroll_phantasmal_killer
 
@@ -1219,7 +1219,7 @@
 - 값 200 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 환영 살해자
-- 아이콘 `assets/icons/items.png#826(x=1248,y=1200,48px)` · 원본 `data/content/items.json:7802`
+- 아이콘 `assets/icons/items.png#827(x=1296,y=1200,48px)` · 원본 `data/content/items.json:7802`
 
 ### spell_scroll_stoneskin
 
@@ -1230,7 +1230,7 @@
 - 값 200 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 바위 피부
-- 아이콘 `assets/icons/items.png#856(x=1152,y=1248,48px)` · 원본 `data/content/items.json:7820`
+- 아이콘 `assets/icons/items.png#857(x=1200,y=1248,48px)` · 원본 `data/content/items.json:7820`
 
 ### spell_scroll_wall_of_fire
 
@@ -1241,7 +1241,7 @@
 - 값 200 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 화염 벽
-- 아이콘 `assets/icons/items.png#868(x=192,y=1296,48px)` · 원본 `data/content/items.json:7838`
+- 아이콘 `assets/icons/items.png#869(x=240,y=1296,48px)` · 원본 `data/content/items.json:7838`
 
 ### spell_scroll_conjure_woodland_beings
 
@@ -1252,7 +1252,7 @@
 - 값 200 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 숲 정령 소환
-- 아이콘 `assets/icons/items.png#739(x=144,y=1104,48px)` · 원본 `data/content/items.json:7856`
+- 아이콘 `assets/icons/items.png#740(x=192,y=1104,48px)` · 원본 `data/content/items.json:7856`
 
 ### spell_scroll_cloudkill
 
@@ -1263,7 +1263,7 @@
 - 값 290 gp · 무게 0.0 kg · 수치 save_dc=17, attack_bonus=9
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 죽음 구름
-- 아이콘 `assets/icons/items.png#735(x=1488,y=1056,48px)` · 원본 `data/content/items.json:7874`
+- 아이콘 `assets/icons/items.png#736(x=0,y=1104,48px)` · 원본 `data/content/items.json:7874`
 
 ### spell_scroll_cone_of_cold
 
@@ -1274,7 +1274,7 @@
 - 값 290 gp · 무게 0.0 kg · 수치 save_dc=17, attack_bonus=9
 - 얻는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `teven_chest`(잠김 DC 15)
 - 쓰는 곳: 주문 시전: 냉기 분사
-- 아이콘 `assets/icons/items.png#738(x=96,y=1104,48px)` · 원본 `data/content/items.json:7892`
+- 아이콘 `assets/icons/items.png#739(x=144,y=1104,48px)` · 원본 `data/content/items.json:7892`
 
 ### spell_scroll_contagion
 
@@ -1285,7 +1285,7 @@
 - 값 290 gp · 무게 0.0 kg · 수치 save_dc=17, attack_bonus=9
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 감염
-- 아이콘 `assets/icons/items.png#740(x=192,y=1104,48px)` · 원본 `data/content/items.json:7910`
+- 아이콘 `assets/icons/items.png#741(x=240,y=1104,48px)` · 원본 `data/content/items.json:7910`
 
 ### spell_scroll_dispel_evil_and_good
 
@@ -1296,7 +1296,7 @@
 - 값 290 gp · 무게 0.0 kg · 수치 save_dc=17, attack_bonus=9
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 선악 해제
-- 아이콘 `assets/icons/items.png#753(x=816,y=1104,48px)` · 원본 `data/content/items.json:7928`
+- 아이콘 `assets/icons/items.png#754(x=864,y=1104,48px)` · 원본 `data/content/items.json:7928`
 
 ### spell_scroll_flame_strike
 
@@ -1307,7 +1307,7 @@
 - 값 290 gp · 무게 0.0 kg · 수치 save_dc=17, attack_bonus=9
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 화염 일격
-- 아이콘 `assets/icons/items.png#773(x=240,y=1152,48px)` · 원본 `data/content/items.json:7946`
+- 아이콘 `assets/icons/items.png#774(x=288,y=1152,48px)` · 원본 `data/content/items.json:7946`
 
 ### spell_scroll_greater_restoration
 
@@ -1318,7 +1318,7 @@
 - 값 290 gp · 무게 0.0 kg · 수치 save_dc=17, attack_bonus=9
 - 얻는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `librarian_chest`(잠김 DC 15); [해시계탑](../02_World_and_Maps/gnomon.md): 물체·상자 `king_chest`(잠김 DC 20); 상점 「느린 해 여관 물건」 재고
 - 쓰는 곳: 주문 시전: 상급 회복
-- 아이콘 `assets/icons/items.png#786(x=864,y=1152,48px)` · 원본 `data/content/items.json:7964`
+- 아이콘 `assets/icons/items.png#787(x=912,y=1152,48px)` · 원본 `data/content/items.json:7964`
 
 ### spell_scroll_hold_monster
 
@@ -1329,7 +1329,7 @@
 - 값 290 gp · 무게 0.0 kg · 수치 save_dc=17, attack_bonus=9
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 괴물 포박
-- 아이콘 `assets/icons/items.png#799(x=1488,y=1152,48px)` · 원본 `data/content/items.json:7982`
+- 아이콘 `assets/icons/items.png#800(x=0,y=1200,48px)` · 원본 `data/content/items.json:7982`
 
 ### spell_scroll_insect_plague
 
@@ -1340,7 +1340,7 @@
 - 값 290 gp · 무게 0.0 kg · 수치 save_dc=17, attack_bonus=9
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 곤충 떼
-- 아이콘 `assets/icons/items.png#806(x=288,y=1200,48px)` · 원본 `data/content/items.json:8000`
+- 아이콘 `assets/icons/items.png#807(x=336,y=1200,48px)` · 원본 `data/content/items.json:8000`
 
 ### spell_scroll_mass_cure_wounds
 
@@ -1351,7 +1351,7 @@
 - 값 290 gp · 무게 0.0 kg · 수치 save_dc=17, attack_bonus=9
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 다중 상처 치료
-- 아이콘 `assets/icons/items.png#818(x=864,y=1200,48px)` · 원본 `data/content/items.json:8018`
+- 아이콘 `assets/icons/items.png#819(x=912,y=1200,48px)` · 원본 `data/content/items.json:8018`
 
 ### spell_scroll_chain_lightning
 
@@ -1362,7 +1362,7 @@
 - 값 400 gp · 무게 0.0 kg · 수치 save_dc=17, attack_bonus=9
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 연쇄 번개
-- 아이콘 `assets/icons/items.png#731(x=1296,y=1056,48px)` · 원본 `data/content/items.json:8036`
+- 아이콘 `assets/icons/items.png#732(x=1344,y=1056,48px)` · 원본 `data/content/items.json:8036`
 
 ### spell_scroll_circle_of_death
 
@@ -1373,7 +1373,7 @@
 - 값 400 gp · 무게 0.0 kg · 수치 save_dc=17, attack_bonus=9
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 죽음의 원
-- 아이콘 `assets/icons/items.png#734(x=1440,y=1056,48px)` · 원본 `data/content/items.json:8054`
+- 아이콘 `assets/icons/items.png#735(x=1488,y=1056,48px)` · 원본 `data/content/items.json:8054`
 
 ### spell_scroll_disintegrate
 
@@ -1384,7 +1384,7 @@
 - 값 400 gp · 무게 0.0 kg · 수치 save_dc=17, attack_bonus=9
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 분해
-- 아이콘 `assets/icons/items.png#752(x=768,y=1104,48px)` · 원본 `data/content/items.json:8072`
+- 아이콘 `assets/icons/items.png#753(x=816,y=1104,48px)` · 원본 `data/content/items.json:8072`
 
 ### spell_scroll_flesh_to_stone
 
@@ -1395,7 +1395,7 @@
 - 값 400 gp · 무게 0.0 kg · 수치 save_dc=17, attack_bonus=9
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 육신 석화
-- 아이콘 `assets/icons/items.png#775(x=336,y=1152,48px)` · 원본 `data/content/items.json:8090`
+- 아이콘 `assets/icons/items.png#776(x=384,y=1152,48px)` · 원본 `data/content/items.json:8090`
 
 ### spell_scroll_freezing_sphere
 
@@ -1406,7 +1406,7 @@
 - 값 400 gp · 무게 0.0 kg · 수치 save_dc=17, attack_bonus=9
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 얼어붙는 구체
-- 아이콘 `assets/icons/items.png#779(x=528,y=1152,48px)` · 원본 `data/content/items.json:8108`
+- 아이콘 `assets/icons/items.png#780(x=576,y=1152,48px)` · 원본 `data/content/items.json:8108`
 
 ### spell_scroll_harm
 
@@ -1417,7 +1417,7 @@
 - 값 400 gp · 무게 0.0 kg · 수치 save_dc=17, attack_bonus=9
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 해악
-- 아이콘 `assets/icons/items.png#789(x=1008,y=1152,48px)` · 원본 `data/content/items.json:8126`
+- 아이콘 `assets/icons/items.png#790(x=1056,y=1152,48px)` · 원본 `data/content/items.json:8126`
 
 ### spell_scroll_heal
 
@@ -1428,7 +1428,7 @@
 - 값 400 gp · 무게 0.0 kg · 수치 save_dc=17, attack_bonus=9
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 치유
-- 아이콘 `assets/icons/items.png#791(x=1104,y=1152,48px)` · 원본 `data/content/items.json:8144`
+- 아이콘 `assets/icons/items.png#792(x=1152,y=1152,48px)` · 원본 `data/content/items.json:8144`
 
 ### spell_scroll_heroes_feast
 
@@ -1439,7 +1439,7 @@
 - 값 400 gp · 무게 0.0 kg · 수치 save_dc=17, attack_bonus=9
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 영웅의 연회
-- 아이콘 `assets/icons/items.png#795(x=1296,y=1152,48px)` · 원본 `data/content/items.json:8162`
+- 아이콘 `assets/icons/items.png#796(x=1344,y=1152,48px)` · 원본 `data/content/items.json:8162`
 
 ### spell_scroll_irresistible_dance
 
@@ -1450,7 +1450,7 @@
 - 값 400 gp · 무게 0.0 kg · 수치 save_dc=17, attack_bonus=9
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 참을 수 없는 춤
-- 아이콘 `assets/icons/items.png#808(x=384,y=1200,48px)` · 원본 `data/content/items.json:8180`
+- 아이콘 `assets/icons/items.png#809(x=432,y=1200,48px)` · 원본 `data/content/items.json:8180`
 
 ### spell_scroll_sunbeam
 
@@ -1461,7 +1461,7 @@
 - 값 400 gp · 무게 0.0 kg · 수치 save_dc=17, attack_bonus=9
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 햇살
-- 아이콘 `assets/icons/items.png#859(x=1296,y=1248,48px)` · 원본 `data/content/items.json:8198`
+- 아이콘 `assets/icons/items.png#860(x=1344,y=1248,48px)` · 원본 `data/content/items.json:8198`
 
 ### spell_scroll_rime_mantle
 
@@ -1472,7 +1472,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 서리 갑주
-- 아이콘 `assets/icons/items.png#837(x=240,y=1248,48px)` · 원본 `data/content/items.json:8216`
+- 아이콘 `assets/icons/items.png#838(x=288,y=1248,48px)` · 원본 `data/content/items.json:8216`
 
 ### spell_scroll_umbral_grasp
 
@@ -1483,7 +1483,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 그늘의 손아귀
-- 아이콘 `assets/icons/items.png#865(x=48,y=1296,48px)` · 원본 `data/content/items.json:8234`
+- 아이콘 `assets/icons/items.png#866(x=96,y=1296,48px)` · 원본 `data/content/items.json:8234`
 
 ### spell_scroll_binding_challenge
 
@@ -1494,7 +1494,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 결투 강요
-- 아이콘 `assets/icons/items.png#721(x=816,y=1056,48px)` · 원본 `data/content/items.json:8252`
+- 아이콘 `assets/icons/items.png#722(x=864,y=1056,48px)` · 원본 `data/content/items.json:8252`
 
 ### spell_scroll_thorn_volley
 
@@ -1505,7 +1505,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 가시 세례
-- 아이콘 `assets/icons/items.png#861(x=1392,y=1248,48px)` · 원본 `data/content/items.json:8270`
+- 아이콘 `assets/icons/items.png#862(x=1440,y=1248,48px)` · 원본 `data/content/items.json:8270`
 
 ### spell_scroll_thunderclap_strike
 
@@ -1516,7 +1516,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 천둥 일격
-- 아이콘 `assets/icons/items.png#862(x=1440,y=1248,48px)` · 원본 `data/content/items.json:8288`
+- 아이콘 `assets/icons/items.png#863(x=1488,y=1248,48px)` · 원본 `data/content/items.json:8288`
 
 ### spell_scroll_arc_tether
 
@@ -1527,7 +1527,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 번개 사슬
-- 아이콘 `assets/icons/items.png#714(x=480,y=1056,48px)` · 원본 `data/content/items.json:8306`
+- 아이콘 `assets/icons/items.png#715(x=528,y=1056,48px)` · 원본 `data/content/items.json:8306`
 
 ### spell_scroll_wrath_strike
 
@@ -1538,7 +1538,7 @@
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 분노 일격
-- 아이콘 `assets/icons/items.png#872(x=384,y=1296,48px)` · 원본 `data/content/items.json:8324`
+- 아이콘 `assets/icons/items.png#873(x=432,y=1296,48px)` · 원본 `data/content/items.json:8324`
 
 ### spell_scroll_radiant_brand
 
@@ -1549,7 +1549,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 광휘 낙인
-- 아이콘 `assets/icons/items.png#832(x=0,y=1248,48px)` · 원본 `data/content/items.json:8342`
+- 아이콘 `assets/icons/items.png#833(x=48,y=1248,48px)` · 원본 `data/content/items.json:8342`
 
 ### spell_scroll_whirling_blades
 
@@ -1560,7 +1560,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 칼날 회오리
-- 아이콘 `assets/icons/items.png#871(x=336,y=1296,48px)` · 원본 `data/content/items.json:8360`
+- 아이콘 `assets/icons/items.png#872(x=384,y=1296,48px)` · 원본 `data/content/items.json:8360`
 
 ### spell_scroll_maddening_crown
 
@@ -1571,7 +1571,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 광기의 관
-- 아이콘 `assets/icons/items.png#814(x=672,y=1200,48px)` · 원본 `data/content/items.json:8378`
+- 아이콘 `assets/icons/items.png#815(x=720,y=1200,48px)` · 원본 `data/content/items.json:8378`
 
 ### spell_scroll_enthrall
 
@@ -1582,7 +1582,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 미혹
-- 아이콘 `assets/icons/items.png#762(x=1248,y=1104,48px)` · 원본 `data/content/items.json:8396`
+- 아이콘 `assets/icons/items.png#763(x=1296,y=1104,48px)` · 원본 `data/content/items.json:8396`
 
 ### spell_scroll_flame_blade
 
@@ -1593,7 +1593,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 화염 검
-- 아이콘 `assets/icons/items.png#772(x=192,y=1152,48px)` · 원본 `data/content/items.json:8414`
+- 아이콘 `assets/icons/items.png#773(x=240,y=1152,48px)` · 원본 `data/content/items.json:8414`
 
 ### spell_scroll_heat_metal
 
@@ -1604,7 +1604,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 금속 가열
-- 아이콘 `assets/icons/items.png#793(x=1200,y=1152,48px)` · 원본 `data/content/items.json:8432`
+- 아이콘 `assets/icons/items.png#794(x=1248,y=1152,48px)` · 원본 `data/content/items.json:8432`
 
 ### spell_scroll_moonbeam
 
@@ -1615,7 +1615,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 달빛 광선
-- 아이콘 `assets/icons/items.png#823(x=1104,y=1200,48px)` · 원본 `data/content/items.json:8450`
+- 아이콘 `assets/icons/items.png#824(x=1152,y=1200,48px)` · 원본 `data/content/items.json:8450`
 
 ### spell_scroll_phantasmal_force
 
@@ -1626,7 +1626,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 환영력
-- 아이콘 `assets/icons/items.png#825(x=1200,y=1200,48px)` · 원본 `data/content/items.json:8468`
+- 아이콘 `assets/icons/items.png#826(x=1248,y=1200,48px)` · 원본 `data/content/items.json:8468`
 
 ### spell_scroll_gloom_blade
 
@@ -1637,7 +1637,7 @@
 - 값 80 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 그늘 칼날
-- 아이콘 `assets/icons/items.png#781(x=624,y=1152,48px)` · 원본 `data/content/items.json:8486`
+- 아이콘 `assets/icons/items.png#782(x=672,y=1152,48px)` · 원본 `data/content/items.json:8486`
 
 ### spell_scroll_glare_strike
 
@@ -1648,7 +1648,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 섬광 일격
-- 아이콘 `assets/icons/items.png#780(x=576,y=1152,48px)` · 원본 `data/content/items.json:8504`
+- 아이콘 `assets/icons/items.png#781(x=624,y=1152,48px)` · 원본 `data/content/items.json:8504`
 
 ### spell_scroll_call_lightning
 
@@ -1659,7 +1659,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 낙뢰 소환
-- 아이콘 `assets/icons/items.png#729(x=1200,y=1056,48px)` · 원본 `data/content/items.json:8522`
+- 아이콘 `assets/icons/items.png#730(x=1248,y=1056,48px)` · 원본 `data/content/items.json:8522`
 
 ### spell_scroll_steel_barrage
 
@@ -1670,7 +1670,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 강철 세례
-- 아이콘 `assets/icons/items.png#854(x=1056,y=1248,48px)` · 원본 `data/content/items.json:8540`
+- 아이콘 `assets/icons/items.png#855(x=1104,y=1248,48px)` · 원본 `data/content/items.json:8540`
 
 ### spell_scroll_zealots_mantle
 
@@ -1681,7 +1681,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 열성의 망토
-- 아이콘 `assets/icons/items.png#873(x=432,y=1296,48px)` · 원본 `data/content/items.json:8558`
+- 아이콘 `assets/icons/items.png#874(x=480,y=1296,48px)` · 원본 `data/content/items.json:8558`
 
 ### spell_scroll_elemental_edge
 
@@ -1692,7 +1692,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 원소 무기화
-- 아이콘 `assets/icons/items.png#757(x=1008,y=1104,48px)` · 원본 `data/content/items.json:8576`
+- 아이콘 `assets/icons/items.png#758(x=1056,y=1104,48px)` · 원본 `data/content/items.json:8576`
 
 ### spell_scroll_deathly_repose
 
@@ -1703,7 +1703,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 죽은 듯한 잠
-- 아이콘 `assets/icons/items.png#748(x=576,y=1104,48px)` · 원본 `data/content/items.json:8594`
+- 아이콘 `assets/icons/items.png#749(x=624,y=1104,48px)` · 원본 `data/content/items.json:8594`
 
 ### spell_scroll_void_hunger
 
@@ -1714,7 +1714,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 허공의 굶주림
-- 아이콘 `assets/icons/items.png#867(x=144,y=1296,48px)` · 원본 `data/content/items.json:8612`
+- 아이콘 `assets/icons/items.png#868(x=192,y=1296,48px)` · 원본 `data/content/items.json:8612`
 
 ### spell_scroll_storm_arrow
 
@@ -1725,7 +1725,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 폭풍 화살
-- 아이콘 `assets/icons/items.png#857(x=1200,y=1248,48px)` · 원본 `data/content/items.json:8630`
+- 아이콘 `assets/icons/items.png#858(x=1248,y=1248,48px)` · 원본 `data/content/items.json:8630`
 
 ### spell_scroll_plant_growth
 
@@ -1736,7 +1736,7 @@
 - 값 140 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 식물 성장
-- 아이콘 `assets/icons/items.png#827(x=1296,y=1200,48px)` · 원본 `data/content/items.json:8648`
+- 아이콘 `assets/icons/items.png#828(x=1344,y=1200,48px)` · 원본 `data/content/items.json:8648`
 
 ### spell_scroll_strangling_vine
 
@@ -1747,7 +1747,7 @@
 - 값 200 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 휘감는 덩굴
-- 아이콘 `assets/icons/items.png#858(x=1248,y=1248,48px)` · 원본 `data/content/items.json:8666`
+- 아이콘 `assets/icons/items.png#859(x=1296,y=1248,48px)` · 원본 `data/content/items.json:8666`
 
 ### spell_scroll_mind_jolt_strike
 
@@ -1758,7 +1758,7 @@
 - 값 200 gp · 무게 0.0 kg · 수치 save_dc=15, attack_bonus=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 정신 충격 일격
-- 아이콘 `assets/icons/items.png#820(x=960,y=1200,48px)` · 원본 `data/content/items.json:8684`
+- 아이콘 `assets/icons/items.png#821(x=1008,y=1200,48px)` · 원본 `data/content/items.json:8684`
 
 ### spell_scroll_exile_strike
 
@@ -1769,7 +1769,7 @@
 - 값 290 gp · 무게 0.0 kg · 수치 save_dc=17, attack_bonus=9
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 추방 일격
-- 아이콘 `assets/icons/items.png#763(x=1296,y=1104,48px)` · 원본 `data/content/items.json:8702`
+- 아이콘 `assets/icons/items.png#764(x=1344,y=1104,48px)` · 원본 `data/content/items.json:8702`
 
 ### spell_scroll_sundering_wave
 
@@ -1780,7 +1780,7 @@
 - 값 290 gp · 무게 0.0 kg · 수치 save_dc=17, attack_bonus=9
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 분쇄의 파동
-- 아이콘 `assets/icons/items.png#860(x=1344,y=1248,48px)` · 원본 `data/content/items.json:8720`
+- 아이콘 `assets/icons/items.png#861(x=1392,y=1248,48px)` · 원본 `data/content/items.json:8720`
 
 ### spell_scroll_twin_gate
 
@@ -1791,4 +1791,4 @@
 - 값 400 gp · 무게 0.0 kg · 수치 save_dc=17, attack_bonus=9
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 주문 시전: 쌍둥이 관문
-- 아이콘 `assets/icons/items.png#864(x=0,y=1296,48px)` · 원본 `data/content/items.json:8738`
+- 아이콘 `assets/icons/items.png#865(x=48,y=1296,48px)` · 원본 `data/content/items.json:8738`

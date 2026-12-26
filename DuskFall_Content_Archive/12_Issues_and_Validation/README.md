@@ -1,11 +1,11 @@
 # 문제와 누락 감사
 
-자동 검사 18가지와 손으로 확인한 항목 32개다. 게임 파일은 고치지 않았다.
+자동 검사 18가지와 손으로 확인한 항목 33개다. 이 가운데 8개는 고쳤고, 제목에 「고침」이라고 적었다.
 
 | 분류 | 뜻 | 수 |
 |---|---|---|
 | A | 확실한 오류 | 7 |
-| B | 콘텐츠 연결 누락 | 9 |
+| B | 콘텐츠 연결 누락 | 10 |
 | C | 분기 설계상 문제 | 4 |
 | D | 구현 여부 확인 필요 | 7 |
 | E | 의도된 설계일 가능성 | 5 |
@@ -19,17 +19,17 @@
 | 존재하지 않는 대화 노드 참조 | 2332 | 0 | 없음 | 모든 goto·success·fail·start를 노드 목록과 대조 |
 | 겹치는 노드 id | 1492 | 0 | 없음 | 대화 안에서 id가 두 번 나오는지 |
 | 엔진에서 선택지 실행 실패 | 2215 | 0 | 없음 | 모든 선택지를 dialogue.gd로 실행(판정은 20과 1 두 번) |
-| 도달할 수 없는 노드와 선택지 | 3521 | 8 | fenel_last/greet 선택지 1<br>fenel_last/spared 선택지 1<br>torvan_rine/greet 선택지 1<br>fenel_last/spared(노드)<br>lm_folk_0/freed(노드)<br>lm_folk_1/freed(노드)<br>lm_folk_2/freed(노드)<br>lm_folk_3/freed(노드) | 대화 안의 조건을 함께 들고 모든 길을 따라감 |
+| 도달할 수 없는 노드와 선택지 | 3521 | 1 | torvan_rine/greet 선택지 1 | 대화 안의 조건을 함께 들고 모든 길을 따라감 |
 | 여는 곳이 없는 대화 | 216 | 0 | 없음 | 배치·구역·깃발·휴식·코드 트리거를 모두 모음 |
-| 채울 수 없는 퀘스트 단계 | 409 | 2 | shrine_graves 단계 laid<br>cq_bruna 단계 end_hp_fought | 단계 조건의 깃발·구역을 켜는 곳이 있는지 |
+| 채울 수 없는 퀘스트 단계 | 409 | 0 | 없음 | 단계 조건의 깃발·구역을 켜는 곳이 있는지 |
 | 끝낼 수 없는 퀘스트 | 44 | 0 | 없음 | 채울 수 있는 완료 단계가 하나도 없는지 |
-| 잘못된 맵·인물·물체·구역 참조 | 1072 | 0 | 없음 | 이동 도착 자리, 맵 변화 대상, 구역, 조우 소환자, 배치 몬스터·대화 |
+| 잘못된 맵·인물·물체·구역 참조 | 1073 | 0 | 없음 | 이동 도착 자리, 맵 변화 대상, 구역, 조우 소환자, 배치 몬스터·대화 |
 | 스스로 어긋나는 조건 | 2916 | 0 | 없음 | 같은 조건 안에서 켜짐과 꺼짐을 함께 요구하는지 |
-| 정의되지 않은 아이템 참조 | 1015 | 5 | fallen_watch/raider_chest 열쇠 raider_key<br>kiln_couple/eaten 아이템 stew_pot<br>배경 acolyte 장비 holy_symbol<br>배경 acolyte 장비 robe<br>배경 sage 장비 robe | 조건·열쇠·대화 보상·배경 장비의 아이템 id를 아이템 데이터와 대조 |
-| 여러 맵에 나오는데 죽음이 기록되지 않는 인물 | 28 | 1 | fenel(amber_fields/fenel) | story_id가 없으면 dead_ 깃발이 켜지지 않는다 |
-| 보상을 되풀이해 받는 선택지 | 80 | 1 | lm_pim/cart 선택지 1(경험치 +20(맵별 배율 적용)) | 보상을 받은 상태로 대화를 다시 열어 같은 선택지에 닿는지 |
+| 정의되지 않은 아이템 참조 | 1016 | 3 | 배경 acolyte 장비 holy_symbol<br>배경 acolyte 장비 robe<br>배경 sage 장비 robe | 조건·열쇠·대화 보상·배경 장비의 아이템 id를 아이템 데이터와 대조 |
+| 여러 맵에 나오는데 죽음이 기록되지 않는 인물 | 28 | 0 | 없음 | story_id가 없으면 dead_ 깃발이 켜지지 않는다 |
+| 보상을 되풀이해 받는 선택지 | 80 | 0 | 없음 | 보상을 받은 상태로 대화를 다시 열어 같은 선택지에 닿는지. 엔진이 한 번만 주는 보상은 뺀다 |
 | 배타여야 할 결과가 함께 켜짐 | 15 | 1 | seventh_anchor_kept 뒤에 seventh_anchor_cut(node:seventh_anchor/cut) | 큰 갈림길 15묶음에서 한 결과를 낸 뒤 다른 결과에 닿는지 |
-| `!a\|b` 조건(엔진은 「둘 다 꺼짐」으로 읽는다) | 10 | 7 | data/dialogues/fenel_note.json `!dead_fenel\|spared_fenel`<br>data/maps/calledan.json `!dead_fenel\|spared_fenel`<br>data/maps/lightless_gaol.json `!dead_fenel\|spared_fenel`<br>data/maps/lent_market.json `!lm_uprising\|lm_market_freed`<br>data/maps/lent_market.json `!lm_uprising\|lm_market_freed`<br>data/maps/lent_market.json `!lm_uprising\|lm_market_freed`<br>data/maps/lent_market.json `!lm_uprising\|lm_market_freed` | 나온 곳을 모두 찾아 앞뒤 내용과 대조. 여기 적은 것은 뜻이 어긋난 것만이다 |
+| `!a\|b` 조건(엔진은 「둘 다 꺼짐」으로 읽는다) | 3 | 0 | 없음 | 나온 곳을 모두 찾아 앞뒤 내용과 대조. 여기 적은 것은 뜻이 어긋난 것만이다 |
 | 없는 리소스 경로 | 211 | 0 | 없음 | 데이터 JSON의 res:// 경로가 파일로 있는지 |
 | 재료를 얻을 곳이 없는 연금술 | 28 | 9 | 상급 치유 물약 ← 흐르는 물방울<br>최상급 치유 물약 ← 흐르는 물방울<br>화염 저항의 영약 ← 꺼지지 않는 불씨<br>냉기 저항의 영약 ← 꺼지지 않는 불씨<br>나무껍질의 영약 ← 두근거리는 돌<br>영웅의 영약 ← 꺼지지 않는 불씨<br>연금술사의 불 ← 꺼지지 않는 불씨<br>성수 ← 흐르는 물방울<br>연기 화약 폭탄 ← 꺼지지 않는 불씨 | 재료마다 전리품(실제로 굴린 결과)·상점·상자·대화 보상을 확인 |
 | 이룰 곳이 없는 배경 영감 목표 | 35 | 30 | appraise_goods<br>calm_beast<br>command_respect<br>con_a_mark<br>daring_stunt<br>defend_commoners<br>escape_pursuit<br>face_the_dark<br>false_identity<br>forage_wilds<br>help_the_poor<br>hold_the_line<br>honor_contract<br>identify_magic<br>learn_secret<br>lie_successfully<br>perform_crowd<br>protect_ally<br>resist_whispers<br>respect_nature<br>save_a_victim<br>show_mercy<br>show_noblesse<br>stand_up_to_tyrant<br>strike_bargain<br>talk_out_of_trouble<br>track_quarry<br>uphold_faith<br>use_family_name<br>win_audience | 살펴보기 goal, 대화 inspiration_goal, 코드의 Goals.complete를 확인 |
@@ -37,17 +37,25 @@
 
 ## A. 확실한 오류
 
-### A-01 사당의 무덤: 브루나와 싸워 이겨도 퀘스트가 끝나지 않음
+### A-01 (고침) 사당의 무덤: 브루나와 싸워 이겨도 퀘스트가 끝나지 않음
+
+**고침(2026-12-26):** 단계 `laid`가 「함께 막기로 함 + 브루나 합류(노래로 재운 것이 아닐 때)」에서 끝난다. 이미 이 길을 지난 저장 파일도 닫힌다.
+
+고치기 전의 기록:
 
 단계 `laid`는 `zone_cleared: shrine`을 기다린다. 잿개울 골짜기의 `zone_rewards`에 `shrine`이 없어 이 기록이 켜지지 않는다.
 
-- 위치: `data/content/quests.json:216`, `data/content/quests.json:224`, `data/maps/ashbrook_vale.json:955`
+- 위치: `data/content/quests.json:216`, `data/content/quests.json:224`
 - 근거: 구역 정리 기록은 `zone_rewards`에 적힌 구역만 남긴다(`scripts/rules/exploration.gd:560`~584). 노래를 함께 부른 길(`bruna_song_sung`)만 완료된다.
 - 영향: 싸우는 길을 고르면 일지에 끝없이 진행 중으로 남는다.
 - 확인 방법: 정적 분석. 엔진 코드로 조건 확인
 - 관련: [사당의 무덤](../05_Quest_Database/shrine_graves.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)
 
-### A-02 하루를 닫는 노래: 대사제 브루나와 싸운 결말이 기록되지 않음
+### A-02 (고침) 하루를 닫는 노래: 대사제 브루나와 싸운 결말이 기록되지 않음
+
+**고침(2026-12-26):** 단계 `end_hp_fought`가 대사제 브루나의 죽음 깃발 `dead_bruna_foe`를 본다.
+
+고치기 전의 기록:
 
 단계 `end_hp_fought`는 `zone_cleared: gn_floor4`를 기다리는데 해시계탑의 `zone_rewards`에 그 구역이 없다.
 
@@ -57,7 +65,11 @@
 - 확인 방법: 정적 분석
 - 관련: [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md), [해시계탑](../02_World_and_Maps/gnomon.md)
 
-### A-03 하루장터 사람들이 해방 뒤에 사라짐
+### A-03 (고침) 하루장터 사람들이 해방 뒤에 사라짐
+
+**고침(2026-12-26):** 조건 문법에 `a|!b`(a가 있거나 b가 없거나)를 더하고 네 사람의 조건을 `lm_market_freed|!lm_uprising`으로 바꿨다.
+
+고치기 전의 기록:
 
 하루장터 사람 네 무리의 등장 조건 `!lm_uprising|lm_market_freed`를 엔진은 「봉기도 해방도 없을 때」로 읽는다. 해방 뒤를 위해 써 둔 대사 `freed`가 `lm_folk_0`~`lm_folk_3`에 있는 것으로 보아, 뜻은 「봉기 전이거나 해방 뒤」로 보인다.
 
@@ -67,7 +79,11 @@
 - 확인 방법: 정적 분석(도달할 수 없는 노드 4개). 엔진의 조건 함수로 확인
 - 관련: [lm_folk_0](../04_Dialogue_Database/lm_folk_0.md), [lm_folk_1](../04_Dialogue_Database/lm_folk_1.md), [lm_folk_2](../04_Dialogue_Database/lm_folk_2.md), [lm_folk_3](../04_Dialogue_Database/lm_folk_3.md), [하루장터](../02_World_and_Maps/lent_market.md)
 
-### A-04 페넬: 살려 준 뒤의 대사를 볼 수 없음
+### A-04 (고침) 페넬: 살려 준 뒤의 대사를 볼 수 없음
+
+**고침(2026-12-26):** 조건을 `spared_fenel|!dead_fenel`로 바꾸고, 살려 준 기록이 남도록 호박 평원의 페넬에 `story_id`를 달았다.
+
+고치기 전의 기록:
 
 페넬의 등장 조건 `!dead_fenel|spared_fenel`이 같은 까닭으로 「죽지도 살려 주지도 않았을 때」가 된다. 비살상으로 쓰러뜨려 `spared_fenel`이 켜지면 페넬이 나오지 않는다.
 
@@ -77,7 +93,11 @@
 - 확인 방법: 정적 분석(도달할 수 없는 노드·선택지)
 - 관련: [fenel_last](../04_Dialogue_Database/fenel_last.md), [fenel_note](../04_Dialogue_Database/fenel_note.md), [수금 수사 페넬](../03_NPC_Database/fenel.md)
 
-### A-05 약탈자 상자의 열쇠가 없음
+### A-05 (고침) 약탈자 상자의 열쇠가 없음
+
+**고침(2026-12-26):** `raider_key` 아이템을 만들고 절벽 위 오우거 `cliff_ogre_a`가 지니게 했다(`data/content/encounters.json` `fw_cliff`).
+
+고치기 전의 기록:
 
 절벽 위 상자 `raider_chest`는 열쇠 `raider_key`를 요구하지만 그런 아이템은 정의되지 않았고 누구도 지니지 않는다. 벽의 글은 「절벽 위 큰 놈은 열쇠를 목에 건다」고 알려 준다.
 
@@ -87,7 +107,11 @@
 - 확인 방법: 정적 분석 + 엔진에서 만든 소지품 확인
 - 관련: [무너진 초소](../02_World_and_Maps/fallen_watch.md), [`raider_key_hint`](../10_World_State_and_Flags/flags_opqr.md#raider_key_hint)
 
-### A-06 가마 부부가 주는 냄비가 정의되지 않은 아이템
+### A-06 (고침) 가마 부부가 주는 냄비가 정의되지 않은 아이템
+
+**고침(2026-12-26):** 남겨 둔 죽 한 그릇이라는 대사에 맞춰 이미 있는 아이템 `gruel`(묽은 죽)을 준다.
+
+고치기 전의 기록:
 
 `kiln_couple`의 노드 `eaten`이 `stew_pot`을 준다. 이 id는 아이템 데이터에 없다.
 
@@ -97,7 +121,11 @@
 - 확인 방법: 엔진 실행
 - 관련: [kiln_couple](../04_Dialogue_Database/kiln_couple.md)
 
-### A-07 하루장터 핌에게 말을 걸 때마다 경험치를 받음
+### A-07 (고침) 하루장터 핌에게 말을 걸 때마다 경험치를 받음
+
+**고침(2026-12-26):** 선택지에 붙은 보상도 상대마다 한 번만 준다(`scripts/rules/dialogue.gd` `choose`). 물건을 내주고 받는 거래는 그대로다.
+
+고치기 전의 기록:
 
 노드 보상은 한 번만 주지만(`scripts/rules/dialogue.gd` `_first_time`) 선택지에 붙은 보상에는 그 막음이 없다. `lm_pim/cart` 1번 선택지의 경험치 20은 다시 말을 걸면 또 받는다.
 
@@ -109,7 +137,17 @@
 
 ## B. 콘텐츠 연결 누락
 
-### B-01 배경 영감 목표 대부분이 이루어질 곳이 없음
+### B-01 사당의 죽은 이들이 실제로는 일어나지 않음
+
+브루나는 무덤에서 죽은 이들이 일어난다며 칼을 들라고 하지만, 잿개울 골짜기의 사당 둘레에는 적이 한 명도 놓여 있지 않다. 말을 다시 걸면 「다 눕혔어요」를 바로 고를 수 있다.
+
+- 위치: `data/dialogues/recruit_bruna.json:72`, `docs/story/01_act1.md:240`
+- 근거: 기획 문서에는 조우 `ab_shrine`(좀비 4, 해골 2, 권장 2레벨)과 구역 `shrine`이 있지만 맵 데이터에는 둘 다 없다.
+- 영향: 싸움 없이 브루나가 합류하고 퀘스트가 끝난다.
+- 확인 방법: 정적 분석. A-01을 고치며 확인했다
+- 관련: [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [사당의 무덤](../05_Quest_Database/shrine_graves.md)
+
+### B-02 배경 영감 목표 대부분이 이루어질 곳이 없음
 
 배경마다 목표가 셋씩 있다. 그 가운데 달성을 기록하는 곳이 있는 것은 자물쇠 따기·들키지 않고 훔치기·글 풀기·위협하기 등 몇 가지뿐이다.
 
@@ -118,7 +156,7 @@
 - 영향: 여러 배경은 영감을 얻을 방법이 없거나 거의 없다.
 - 확인 방법: 정적 분석
 
-### B-02 배경의 시작 장비와 금화가 쓰이지 않음
+### B-03 배경의 시작 장비와 금화가 쓰이지 않음
 
 배경 12개에 `equipment`와 `gold`가 적혀 있지만 이 값을 읽는 코드가 없다. 복사의 `holy_symbol`, 복사와 현자의 `robe`는 아이템으로 정의되어 있지도 않다.
 
@@ -127,7 +165,7 @@
 - 영향: 배경을 골라도 장비와 금화는 달라지지 않는다.
 - 확인 방법: 정적 분석(코드 전체 검색)
 
-### B-03 연금술 9가지는 재료를 구할 수 없음
+### B-04 연금술 9가지는 재료를 구할 수 없음
 
 불·물·흙의 정수는 정령의 전리품으로만 정해져 있는데, 정령은 어느 맵에도 적으로 놓이지 않았다.
 
@@ -136,7 +174,7 @@
 - 영향: 상급·최상급 치유 물약, 화염·냉기 저항, 나무껍질, 영웅심, 연금술사의 불, 성수, 연막탄을 만들 수 없다(다른 데서 완제품을 얻을 수는 있다).
 - 확인 방법: 정적 분석 + 엔진에서 굴린 전리품
 
-### B-04 장면 일러스트 16장이 없음
+### B-05 장면 일러스트 16장이 없음
 
 `data/content/plates.json`에 그림 자리 16곳의 글과 그림 지시가 있지만 그림 파일이 없다.
 
@@ -145,7 +183,7 @@
 - 영향: 글과 함께 그 장면이 통째로 나오지 않는다.
 - 확인 방법: 파일 확인
 
-### B-05 주문으로 켜지는 대화 표시를 읽는 대화가 없음
+### B-06 주문으로 켜지는 대화 표시를 읽는 대화가 없음
 
 매혹·변장·암시·언어 이해 주문은 대화 표시 `charmed`, `disguised`, `suggested`, `ancient_text`를 켠다. 꼬리표 이름까지 있지만 이 표시를 조건으로 쓰는 선택지는 없다. 주문 데이터의 `truth`, `omen`, `any_creature`도 같다.
 
@@ -155,7 +193,7 @@
 - 확인 방법: 정적 분석
 - 관련: [`charmed`](../10_World_State_and_Flags/flags_abc.md#charmed), [`disguised`](../10_World_State_and_Flags/flags_def.md#disguised), [`suggested`](../10_World_State_and_Flags/flags_stuv.md#suggested), [`ancient_text`](../10_World_State_and_Flags/flags_abc.md#ancient_text)
 
-### B-06 스스로 「나중에」라고 적은 클래스 기능 8개
+### B-07 스스로 「나중에」라고 적은 클래스 기능 8개
 
 성직자의 생각 읽기, 드루이드의 곰팡이 감염, 로그의 손재주·위장 신분, 워락의 저주받은 망령, 위저드의 언데드 노예·실험적 연금술·셰이프 체인저는 동작 장치가 없고 메모에 보류라고 적혀 있다.
 
@@ -164,7 +202,7 @@
 - 영향: 레벨이 올라도 이름만 생기고 하는 일이 없다.
 - 확인 방법: 정적 분석
 
-### B-07 일지의 「따라가기」가 찾지 못하는 자리
+### B-08 일지의 「따라가기」가 찾지 못하는 자리
 
 `scripts/rules/quest_track.gd`는 대화의 `on_enter`가 한 덩이일 때와 `on_spot`만 자리로 친다. `on_enter`가 목록인 대화, `on_flags`·`on_long_rest`·캠프 대화, 컷신, 버티기 전투, 물러남이 켜는 깃발은 목적지가 되지 않는다.
 
@@ -174,7 +212,7 @@
 - 확인 방법: 정적 분석
 - 관련: [isern_letter](../04_Dialogue_Database/isern_letter.md), [torvan_rine](../04_Dialogue_Database/torvan_rine.md)
 
-### B-08 켜지지만 아무도 읽지 않는 깃발
+### B-09 켜지지만 아무도 읽지 않는 깃발
 
 이야기 결과를 적는 깃발 가운데 뒤 콘텐츠가 읽지 않는 것이 있다. 예: `farm_cellar_known`, `den_wolves_spared`, `gw_grushak_home`, `mio_mother_keeps_bell`, `orel_sent_away`, `sw_madi_offer`, `lm_heist_gift`, `renna_told`.
 
@@ -184,7 +222,11 @@
 - 확인 방법: 정적 분석
 - 관련: [`den_wolves_spared`](../10_World_State_and_Flags/flags_def.md#den_wolves_spared), [`gw_grushak_home`](../10_World_State_and_Flags/flags_ghij.md#gw_grushak_home)
 
-### B-09 페넬을 호박 평원에서 죽여도 기록되지 않음
+### B-10 (고침) 페넬을 호박 평원에서 죽여도 기록되지 않음
+
+**고침(2026-12-26):** 호박 평원의 페넬에 `story_id: fenel`을 달았다.
+
+고치기 전의 기록:
 
 호박 평원의 수금 수사 페넬에는 `story_id`가 없다. 칼레단과 빛 없는 옥의 페넬에는 있다.
 
@@ -267,12 +309,12 @@
 - 영향: 앞으로 쓸 재고인지 버린 것인지 데이터로는 알 수 없다.
 - 확인 방법: 정적 분석
 
-### D-04 얻는 곳이 없는 아이템 386개
+### D-04 얻는 곳이 없는 아이템 385개
 
 아이템 데이터에는 있지만 상점·전리품·상자·대화·제작·주문 어디서도 나오지 않는다.
 
 - 위치: `data/content/items.json`
-- 근거: 갈래별: 음식(야영 보급) 172, 주문 두루마리 148, 도구·잡화 26, 물약 9, 마법 물품 8, martial_melee 8, heavy 4, 연금술 재료 3, medium 3, simple_melee 2, 이야기 물건 1, simple_ranged 1, light 1
+- 근거: 갈래별: 음식(야영 보급) 171, 주문 두루마리 148, 도구·잡화 26, 물약 9, 마법 물품 8, martial_melee 8, heavy 4, 연금술 재료 3, medium 3, simple_melee 2, 이야기 물건 1, simple_ranged 1, light 1
 - 영향: 음식과 두루마리가 대부분이다. 디버그 창으로는 넣을 수 있다. 재고로 둔 것인지 확인이 필요하다.
 - 확인 방법: 정적 분석 + 엔진에서 굴린 전리품
 

@@ -33,7 +33,7 @@
 | [재망토 정찰대](../03_NPC_Database/amber_fields__hunt_scout_0.md) | `ashcloak_hunt` | [호박 평원](../02_World_and_Maps/amber_fields.md) | 1 | 4 | — | 중립 | — | 구현 완료 |
 | [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md) | `ashcloak_hunt` | [호박 평원](../02_World_and_Maps/amber_fields.md) | 1 | 4 | — | 중립 | — | 구현 완료 |
 | [로웨나 마르로우](../03_NPC_Database/rowena.md) | `house` | [호박 평원](../02_World_and_Maps/amber_fields.md) | 1 | 13 | [마지막 인사](../05_Quest_Database/cq_tis.md) | 중립 | — | 구현 완료 |
-| [수금 수사 페넬](../03_NPC_Database/fenel.md) | `house_debt` | [호박 평원](../02_World_and_Maps/amber_fields.md), [왕도 칼레단](../02_World_and_Maps/calledan.md), [하루장터](../02_World_and_Maps/lent_market.md), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 4 | 28 | [입장료](../05_Quest_Database/cq_orso.md), [미뤄진 헌납](../05_Quest_Database/sq_deferred_tithe.md) | 중립 | — | 부분 구현 |
+| [수금 수사 페넬](../03_NPC_Database/fenel.md) | `house_debt` | [호박 평원](../02_World_and_Maps/amber_fields.md), [왕도 칼레단](../02_World_and_Maps/calledan.md), [하루장터](../02_World_and_Maps/lent_market.md), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 4 | 28 | [입장료](../05_Quest_Database/cq_orso.md), [미뤄진 헌납](../05_Quest_Database/sq_deferred_tithe.md) | 중립 | — | 구현 완료 |
 | [페란](../03_NPC_Database/feran.md) | `amber_folk` | [호박 평원](../02_World_and_Maps/amber_fields.md) | 1 | 8 | [입장료](../05_Quest_Database/cq_orso.md) | 중립 | — | 구현 완료 |
 | [황혼 물든 마법사](../03_NPC_Database/rr_house_0.md) | `house_revenge` | [호박 평원](../02_World_and_Maps/amber_fields.md) | 0 | 0 | — | 적 | — | 구현 완료 |
 | [재망토 복수조](../03_NPC_Database/rr_ashcloak_0.md) | `ashcloak_hunt` | [호박 평원](../02_World_and_Maps/amber_fields.md) | 0 | 0 | — | 적 | — | 구현 완료 |
@@ -103,10 +103,10 @@
 | [트릭의 칼잡이](../03_NPC_Database/lent_market__trick_knife_0.md) | `lm_trick` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 1 | — | 중립 | — | 구현 완료 |
 | [체질꾼 베른](../03_NPC_Database/bern_sifter.md) | `lm_folk` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 10 | [모래의 출처](../05_Quest_Database/sq_sand_source.md) | 중립 | — | 구현 완료 |
 | [투기장 주인 베르게](../03_NPC_Database/berge.md) | `lm_pit` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 12 | [빌린 하루](../05_Quest_Database/sq_borrowed_day.md) | 중립 | — | 구현 완료 |
-| [밀을 파는 사람](../03_NPC_Database/lent_market__folk_0.md) | `lm_folk` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 4 | — | 중립 | — | 부분 구현 |
-| [하루를 사는 노인](../03_NPC_Database/lent_market__folk_1.md) | `lm_folk` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 4 | — | 중립 | — | 부분 구현 |
-| [짐꾼](../03_NPC_Database/lent_market__folk_2.md) | `lm_folk` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 4 | — | 중립 | — | 부분 구현 |
-| [줄 선 여행자](../03_NPC_Database/lent_market__folk_3.md) | `lm_folk` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 4 | — | 중립 | — | 부분 구현 |
+| [밀을 파는 사람](../03_NPC_Database/lent_market__folk_0.md) | `lm_folk` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 4 | — | 중립 | — | 구현 완료 |
+| [하루를 사는 노인](../03_NPC_Database/lent_market__folk_1.md) | `lm_folk` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 4 | — | 중립 | — | 구현 완료 |
+| [짐꾼](../03_NPC_Database/lent_market__folk_2.md) | `lm_folk` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 4 | — | 중립 | — | 구현 완료 |
+| [줄 선 여행자](../03_NPC_Database/lent_market__folk_3.md) | `lm_folk` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 4 | — | 중립 | — | 구현 완료 |
 | [조합 가게 점원](../03_NPC_Database/lent_market__stall_guild.md) | `lm_guild` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 2 | — | 중립 | 있음 | 구현 완료 |
 | [빚꾼 장사꾼](../03_NPC_Database/lent_market__stall_folk.md) | `lm_folk` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 1 | — | 중립 | 있음 | 구현 완료 |
 | [모래시계 조합 경비](../03_NPC_Database/lent_market__gate_guard_0.md) | `lm_guild` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 2 | — | 중립 | — | 구현 완료 |

@@ -234,18 +234,18 @@
 
 ### 조우 덧붙임(증원·정예·전리품)
 
-**vm_manor** 구역 「바르탄 장원」 `data/content/encounters.json:55`
+**vm_manor** 구역 「바르탄 장원」 `data/content/encounters.json:58`
 
 - 어려운 난이도 정예 배율 {"hp": 1.3, "dmg": 1.6, "hit": 1}
 - 2라운드 증원(난이도 normal 이상, `manor_guard_5`가 살아 있으면): 영지 경비 ×3 — 예고 「경비 하나가 마당 종을 칩니다. 그자를 쓰러뜨리지 않으면 숙소에서 더 뛰어옵니다」 → 「숙소에서 경비 셋이 뛰어옵니다」
 - 4라운드 증원(난이도 hard 이상, `manor_guard_5`가 살아 있으면): 영지 경비 ×1, 사제 시종 ×1 — 예고 「경비 하나가 마당 종을 칩니다. 그자를 쓰러뜨리지 않으면 숙소에서 더 뛰어옵니다」 → 「안채에서 경비와 수사가 나옵니다」
 - 전리품: [파수꾼의 방패](../07_Item_and_Equipment_Database/magic_armor.md#sentinel_shield) — `manor_guard_5`가 지님
 
-**vm_tithe** 구역 「tithe_gate」 `data/content/encounters.json:62`
+**vm_tithe** 구역 「tithe_gate」 `data/content/encounters.json:65`
 
 - 전리품: [스며드는 그늘의 건틀릿](../07_Item_and_Equipment_Database/magic_accessories.md#gauntlets_of_creeping_shade) — `tithe_guard_0`가 지님
 
-**vm_border_watch** 구역 「버려진 초소」 `data/content/encounters.json:65`
+**vm_border_watch** 구역 「버려진 초소」 `data/content/encounters.json:68`
 
 - 어려운 난이도 정예 배율 {"hp": 1.2, "dmg": 1.4, "hit": 1}
 - 2라운드 증원(난이도 normal 이상): 호박 망령 ×2 — 예고 「초소 밖에서 빈 고삐 끄는 소리가 다가옵니다」 → 「초소 밖에서 망령들이 걸어 들어옵니다」
@@ -493,7 +493,7 @@
 | [잿개울의 치유사](../05_Quest_Database/mq_healer.md) | 퀘스트 단계 met (완료), 퀘스트 단계 met_record (완료), 퀘스트 시작 |
 | [저녁의 집](../05_Quest_Database/mq_house_of_evening.md) | 퀘스트 단계 iren, 퀘스트 단계 lord, 퀘스트 단계 offer, 퀘스트 단계 rumor, 퀘스트 시작 |
 | [바르탄의 헌납](../05_Quest_Database/mq_vartan_tithe.md) | 퀘스트 단계 blackmail (완료), 퀘스트 단계 given (완료), 퀘스트 단계 ledger, 퀘스트 단계 saved (완료), 퀘스트 단계 sends, 퀘스트 시작 |
-| [사당의 무덤](../05_Quest_Database/shrine_graves.md) | 퀘스트 단계 fight, 퀘스트 단계 song (완료), 퀘스트 시작 |
+| [사당의 무덤](../05_Quest_Database/shrine_graves.md) | 퀘스트 단계 fight, 퀘스트 단계 laid (완료), 퀘스트 단계 song (완료), 퀘스트 시작 |
 | [미뤄진 헌납](../05_Quest_Database/sq_deferred_tithe.md) | 퀘스트 시작 |
 | [등을 켜 둔 집](../05_Quest_Database/sq_swallowed_vartan.md) | 퀘스트 단계 hall |
 

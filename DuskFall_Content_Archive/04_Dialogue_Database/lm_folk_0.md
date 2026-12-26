@@ -4,7 +4,7 @@
 |---|---|
 | 화자 | 밀을 파는 사람 / Grain-Seller |
 | 인물 | [밀을 파는 사람](../03_NPC_Database/lent_market__folk_0.md) |
-| 상태 | **부분 구현** |
+| 상태 | **구현 완료** |
 | 맵 | [하루장터](../02_World_and_Maps/lent_market.md) |
 | 태도 | friendly |
 | 규모 | 노드 4 · 선택지 0(조건 0, 판정 0) · 끝 4 |
@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [밀을 파는 사람](../03_NPC_Database/lent_market__folk_0.md)에게 말 걸기(칸 34,40) | 모두 꺼짐(`lm_uprising` 또는 `lm_market_freed`) | `data/maps/lent_market.json:108` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [밀을 파는 사람](../03_NPC_Database/lent_market__folk_0.md)에게 말 걸기(칸 34,40) | (`lm_market_freed` 또는 꺼짐(`lm_uprising`)) | `data/maps/lent_market.json:108` |
 
 ## 시작 노드
 
@@ -39,7 +39,6 @@ flowchart TD
   class n0 fin
   n1(["freed<br/>「오늘은 값을 안 매겨요. 다들 손이 떨…"])
   class n1 fin
-  class n1 dead
   n2(["dark<br/>「밀을… 베는데… 한나절. 그래도… 내 …"])
   class n2 fin
   n3(["share<br/>밀 파는 사람은 당신의 인장을 보고 나서…"])
@@ -59,7 +58,7 @@ flowchart TD
 
 ### node freed
 
-`data/dialogues/lm_folk_0.json:10` · 화자 밀을 파는 사람 · **대화 끝** · ⚠ **어떤 길로도 도달할 수 없음(사용되지 않음)**
+`data/dialogues/lm_folk_0.json:10` · 화자 밀을 파는 사람 · **대화 끝**
 
 > 「[wary]오늘은 값을 안 매겨요. 다들 손이 떨려서 저울을 못 보거든요.[/wary]」
 
@@ -80,7 +79,7 @@ flowchart TD
 | 끝 노드 | 가장 짧은 길 | 이때 일어나는 일 |
 |---|---|---|
 | [a](#node-a) | 바로 | 변화 없음 |
-| [freed](#node-freed) | 도달 불가 | 변화 없음 |
+| [freed](#node-freed) | 바로 | 변화 없음 |
 | [dark](#node-dark) | 바로 | 변화 없음 |
 | [share](#node-share) | 바로 | 변화 없음 |
 

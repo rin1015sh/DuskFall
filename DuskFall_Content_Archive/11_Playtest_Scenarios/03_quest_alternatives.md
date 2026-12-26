@@ -239,14 +239,14 @@
 | 시작 조건 | 퀘스트가 시작된 상태. 시작하는 곳: 브루나 오스케 대화 `recruit_bruna/mark` 「치유사를 찾고 있어요. 이 손등의 낙인 때문에.」 / 잿개울 골짜기 살펴보기 장례 기록장 `shrine_register`(살펴보기 성공) / 브루나 오스케 대화 `recruit_bruna/fight_prep` 「같이 막을게요.」 / 브루나 오스케 대화 `recruit_bruna/song_fail` 「(노래를 따라 부른다)」 |
 | 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다 |
-| 행동 | 완료 `song` 「브루나와 함께 장례 노래를 불렀다. 무덤이 조용히 가라앉았다.」: 브루나 오스케 대화 `recruit_bruna/song_success` 「(노래를 따라 부른다)」<br>완료 `laid` 「일어선 이들을 다시 눕혔다.」: 켜는 곳이 없음(문제 감사 참고): `zone_cleared:shrine` |
+| 행동 | 완료 `song` 「브루나와 함께 장례 노래를 불렀다. 무덤이 조용히 가라앉았다.」: 브루나 오스케 대화 `recruit_bruna/song_success` 「(노래를 따라 부른다)」<br>완료 `laid` 「일어선 이들을 다시 눕혔다.」: 브루나 오스케 대화 `recruit_bruna/fight_prep` 「같이 막을게요.」 / 브루나 오스케 대화 `recruit_bruna/song_fail` 「(노래를 따라 부른다)」 / 브루나 오스케 대화 `recruit_bruna/song_success` 「(노래를 따라 부른다)」 / 브루나 오스케 대화 `recruit_bruna/after_fight` 「다 눕혔어요. 이제 삽 내려놔도 돼요.」 / `bruna_song_sung`이(가) 꺼져 있을 때 |
 | 대화 선택지 | 정확한 말은 [사당의 무덤](../05_Quest_Database/shrine_graves.md)의 단계 표와 흐름도에 있다 |
 | 예상 결과 | 일지에 그 단계의 글이 나오고 퀘스트가 끝난 것으로 옮겨간다<br>보상: 퀘스트 문서의 보상 표 |
-| 확인할 월드 상태 | 다음 가운데 고른 길의 것만 켜진다: `bruna_song_sung`, `zone_cleared:shrine` |
-| 후속 콘텐츠 | 없음 |
+| 확인할 월드 상태 | 다음 가운데 고른 길의 것만 켜진다: `bruna_song_sung`, `bruna_fight_together`, `bruna_recruited` |
+| 후속 콘텐츠 | 이어지는 퀘스트: [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md) |
 | 실패 시 확인할 사항 | 단계 조건은 data/content/quests.json:216에서 본다 |
 | 원본 | `data/content/quests.json:216` |
-| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk |
+| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
 | 관련 문서 | [사당의 무덤](../05_Quest_Database/shrine_graves.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
 ## QA-014 일곱 닻: 끝나는 길 2가지
@@ -429,10 +429,10 @@
 | 시작 조건 | 퀘스트가 시작된 상태. 시작하는 곳: 브루나 오스케 대화 `recruit_bruna/song_success` 「(노래를 따라 부른다)」 / 브루나 오스케 대화 `recruit_bruna/after_fight` 「다 눕혔어요. 이제 삽 내려놔도 돼요.」 |
 | 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다 |
-| 행동 | 완료 `rang` 「마지막 해넘이에 브루나가 종을 쳤다. 15년 만에.」: 브루나 오스케 대화 `bruna_bell/rang` 「쳐요, 브루나.」<br>완료 `silent` 「브루나는 종을 치지 않았다.」: 브루나 오스케 대화 `bruna_bell/silent` 「치지 말아요.」<br>완료 `end_bruna_put_down_bell` 「대사제 브루나가 종을 내려놓았다.」: 브루나 오스케 대화 `bruna_high_priest/brewery` 「양조장 이름이 뭐였죠?」<br>완료 `end_bruna_left` 「브루나는 피난민을 넘긴 밤에 떠났다.」: 브루나 오스케 대화 `camp_bruna_act1/leaving` 「브루나, 짐은 왜 싸요?」<br>완료 `end_hp_fought` 「4층 예배당에서 대사제 브루나와 싸웠다.」: 켜는 곳이 없음(문제 감사 참고): `zone_cleared:gn_floor4` |
+| 행동 | 완료 `rang` 「마지막 해넘이에 브루나가 종을 쳤다. 15년 만에.」: 브루나 오스케 대화 `bruna_bell/rang` 「쳐요, 브루나.」<br>완료 `silent` 「브루나는 종을 치지 않았다.」: 브루나 오스케 대화 `bruna_bell/silent` 「치지 말아요.」<br>완료 `end_bruna_put_down_bell` 「대사제 브루나가 종을 내려놓았다.」: 브루나 오스케 대화 `bruna_high_priest/brewery` 「양조장 이름이 뭐였죠?」<br>완료 `end_bruna_left` 「브루나는 피난민을 넘긴 밤에 떠났다.」: 브루나 오스케 대화 `camp_bruna_act1/leaving` 「브루나, 짐은 왜 싸요?」<br>완료 `end_hp_fought` 「4층 예배당에서 대사제 브루나와 싸웠다.」: 해시계탑의 브루나 오스케(`high_priest_bruna`)(`high_priest_bruna` 죽음) |
 | 대화 선택지 | 정확한 말은 [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md)의 단계 표와 흐름도에 있다 |
 | 예상 결과 | 일지에 그 단계의 글이 나오고 퀘스트가 끝난 것으로 옮겨간다<br>보상: 퀘스트 문서의 보상 표 |
-| 확인할 월드 상태 | 다음 가운데 고른 길의 것만 켜진다: `bruna_rang_bell`, `bruna_silenced_bell`, `bruna_put_down_bell`, `bruna_left`, `zone_cleared:gn_floor4` |
+| 확인할 월드 상태 | 다음 가운데 고른 길의 것만 켜진다: `bruna_rang_bell`, `bruna_silenced_bell`, `bruna_put_down_bell`, `bruna_left`, `dead_bruna_foe` |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 단계 조건은 data/content/quests.json:398에서 본다 |
 | 원본 | `data/content/quests.json:398` |

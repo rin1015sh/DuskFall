@@ -4,7 +4,7 @@
 |---|---|
 | 화자 | 수금 수사 페넬 / Fenel the Collector |
 | 인물 | [수금 수사 페넬](../03_NPC_Database/fenel.md) |
-| 상태 | **부분 구현** |
+| 상태 | **구현 완료** |
 | 맵 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 | 태도 | friendly |
 | 규모 | 노드 9 · 선택지 13(조건 3, 판정 0) · 끝 3 |
@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)에게 말 걸기(칸 66,75) | (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 모두 꺼짐(`dead_fenel` 또는 `spared_fenel`) | `data/maps/calledan.json:1496` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)에게 말 걸기(칸 66,75) | (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)) | `data/maps/calledan.json:1496` |
 
 ## 시작 노드
 
@@ -31,7 +31,6 @@ flowchart TD
   S(["시작"]) --> n0
   n0["greet<br/>길바닥에 장부 여덟 권이 활짝 펼쳐져 있…"]
   n1["spared<br/>「네. 갈비뼈 두 대. 거기서 끝내지 않…"]
-  class n1 dead
   n2["line<br/>페넬이 가장 얇은 장부를 집어 마지막 장…"]
   n3(["woke<br/>페넬의 손에서 펜이 떨어지는데, 주울 생…<br/>⚑fenel_named<br/>⚑fenel_mother_woke<br/>⚑fenel_ledger_given<br/>⚑fenel_closed"])
   class n3 fin
@@ -42,11 +41,11 @@ flowchart TD
   n7["king_yes<br/>페넬이 가장 두꺼운 장부를 골라 당신 쪽…<br/>⚑fenel_ledger_given"]
   n8(["leave<br/>몇 걸음 멀어지자 등 뒤에서 종이 누르는…"])
   class n8 fin
-  n0 -.->|"🔒1. 들판에서 쓰러뜨렸었죠. 멀쩡하네요…"| n1
+  n0 -->|"🔒1. 들판에서 쓰러뜨렸었죠. 멀쩡하네요…"| n1
   n0 -->|"2. 찾던 줄, 찾았어요?"| n2
   n0 -->|"3. 그 장부, 왕한테 보여 줘야겠어요…"| n6
   n0 -->|"4. (발을 조심해서 지나간다)"| n8
-  n1 -.->|"1. 그 칸은 비워 둬요."| n0
+  n1 -->|"1. 그 칸은 비워 둬요."| n0
   n2 -->|"1. 그 줄에 이름을 적어요. 당신 손…"| n4
   n2 -->|"🔒2. 첫 줄 사람들, 깨어났어요. 장부…"| n3
   n2 -->|"3. 그럼 그 빚은 받을 사람이 없네요…"| n5
@@ -70,20 +69,20 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 들판에서 쓰러뜨렸었죠. 멀쩡하네요. | `spared_fenel` | → [spared](#node-spared) | 사용되지 않음 — 엔진 실행 | `20` |
+| 1 | 들판에서 쓰러뜨렸었죠. 멀쩡하네요. | `spared_fenel` | → [spared](#node-spared) | 구현 완료 — 엔진 실행 | `20` |
 | 2 | 찾던 줄, 찾았어요? | — | → [line](#node-line) | 구현 완료 — 줄거리 시뮬레이션(black) · 엔진 실행 | `30` |
 | 3 | 그 장부, 왕한테 보여 줘야겠어요. | — | → [king](#node-king) | 구현 완료 — 줄거리 시뮬레이션(black) · 엔진 실행 | `37` |
 | 4 | (발을 조심해서 지나간다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `44` |
 
 ### node spared
 
-`data/dialogues/fenel_last.json:53` · 화자 수금 수사 페넬 · ⚠ **어떤 길로도 도달할 수 없음(사용되지 않음)**
+`data/dialogues/fenel_last.json:53` · 화자 수금 수사 페넬
 
 > 「네. 갈비뼈 두 대. 거기서 끝내지 않으셨더라고요. 그런 건 어느 칸에 적는지 규정이 없어서 비워 뒀어요. 저는 빈칸을 싫어하는데, 그 칸은 덜 싫네요.」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 그 칸은 비워 둬요. | — | → [greet](#node-greet)<br>대답(도착 글 대신): 「네. 비워 둘게요.」 페넬은 바람에 들썩이는 장을 손바닥으로 꾹 누릅니다. 비워 둔 칸이 있는 장인 모양입니다. 「더 보실 게 있으세요? 발밑만 조심하시고요.」 | 사용되지 않음 — 엔진 실행 | `60` |
+| 1 | 그 칸은 비워 둬요. | — | → [greet](#node-greet)<br>대답(도착 글 대신): 「네. 비워 둘게요.」 페넬은 바람에 들썩이는 장을 손바닥으로 꾹 누릅니다. 비워 둔 칸이 있는 장인 모양입니다. 「더 보실 게 있으세요? 발밑만 조심하시고요.」 | 구현 완료 — 엔진 실행 | `60` |
 
 ### node line
 

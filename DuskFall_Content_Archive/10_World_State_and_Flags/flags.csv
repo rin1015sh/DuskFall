@@ -44,16 +44,16 @@ bell_7,종,켜지지만 읽는 곳 없음,bell:bell_7,,,,alt black dead fight ki
 brand_tinted,이야기 깃발,구현 완료,code:brand,code:brand,option:dream_garden_4/greet/2 | code:sheet,,
 brand_used,이야기 깃발,구현 완료,code:brand,code:brand,option:dream_garden_3/greet/2 | option:lamplighter_bells/deal/0 | option:lamplighter_bells/deal/1 | code:sheet,,
 bruna_exhausted,대화 태그(살펴보기·자동 판정·주문),구현 완료,node:recruit_bruna/greet,,option:recruit_bruna/greet/5,,
-bruna_fight_together,이야기 깃발,구현 완료,node:recruit_bruna/fight_prep | node:recruit_bruna/song_fail,,option:recruit_bruna/greet/3 | quest:shrine_graves | quest:shrine_graves,,solo
+bruna_fight_together,이야기 깃발,구현 완료,node:recruit_bruna/fight_prep | node:recruit_bruna/song_fail,,option:recruit_bruna/greet/3 | quest:shrine_graves | quest:shrine_graves | quest:shrine_graves,,solo
 bruna_goddess_released,이야기 깃발,구현 완료,node:olune_last/released,,option:camp_bruna_act2/greet/1 | dialogue:serei_olune | scenery:olune_sanctum/mood1 | scenery:olune_sanctum/mover22_olune_after | cutscene:olune_rest | quest:cq_bruna | bell:bell_5 | bell:bell_5 | deed:d_bruna_goddess_released | banter:banter_god_invoice,dialogue:olune_last | figure:olune_sanctum/olune | scenery:olune_sanctum/mover21_olune_open | cutscene:olune_goddess,dead
 bruna_hides_mark,대화 태그(살펴보기·자동 판정·주문),구현 완료,node:recruit_bruna/mark,,option:recruit_bruna/mark/0,,
 bruna_left,이야기 깃발,구현 완료,node:camp_bruna_act1/leaving,,quest:cq_bruna | quest:cq_bruna,,leave
 bruna_mantle_taken,이야기 깃발,구현 완료,node:olune_last/mantle,,option:camp_bruna_act2/greet/2 | option:last_bell/greet/5 | dialogue:serei_olune | option:vesperon_last/q2/6 | scenery:olune_sanctum/mover22_olune_after | quest:cq_bruna | epilogue:bruna/bruna_1 | bell:bell_5 | bell:bell_5,dialogue:olune_last | figure:olune_sanctum/olune | scenery:olune_sanctum/mover21_olune_open | cutscene:olune_goddess,alt x_rite
 bruna_put_down_bell,이야기 깃발,구현 완료,node:bruna_high_priest/brewery,,quest:cq_bruna | quest:cq_bruna | epilogue:bruna/bruna_2,,x_walk
 bruna_rang_bell,이야기 깃발,구현 완료,node:bruna_bell/rang,,quest:cq_bruna | epilogue:bruna/bruna_4,,alt dead x_rite
-bruna_recruited,이야기 깃발,구현 완료,node:recruit_bruna/song_success | node:recruit_bruna/after_fight,,quest:cq_bruna | epilogue:bruna,spawn:vartan_march/bruna,alt black dead fight king leave seat talk x_erase x_rite x_walk
+bruna_recruited,이야기 깃발,구현 완료,node:recruit_bruna/song_success | node:recruit_bruna/after_fight,,quest:shrine_graves | quest:cq_bruna | epilogue:bruna,spawn:vartan_march/bruna,alt black dead fight king leave seat talk x_erase x_rite x_walk
 bruna_silenced_bell,이야기 깃발,구현 완료,node:bruna_bell/silent,,quest:cq_bruna,,
-bruna_song_sung,이야기 깃발,구현 완료,node:recruit_bruna/song_success,,option:cloister_song/greet/0 | quest:shrine_graves,option:cloister_song/greet/1,alt black dead fight king leave seat talk x_erase x_rite x_walk
+bruna_song_sung,이야기 깃발,구현 완료,node:recruit_bruna/song_success,,option:cloister_song/greet/0 | quest:shrine_graves,option:cloister_song/greet/1 | quest:shrine_graves,alt black dead fight king leave seat talk x_erase x_rite x_walk
 bruna_told_brewery,이야기 깃발,구현 완료,node:camp_bruna_act1/dream,,option:bruna_high_priest/greet/0 | quest:cq_bruna,,alt black dead fight king leave seat talk x_erase x_rite x_walk
 bruna_voice_answered,이야기 깃발,구현 완료,node:bruna_mio/answered,,dialogue:bruna_mio | option:camp_bruna_act1/greet/2 | option:olune_last/voice/2 | spawn:amber_fields/mio_mother | spawn:amber_fields/mio | quest:cq_bruna,,x_walk
 bruna_voice_embraced,이야기 깃발,구현 완료,node:olune_last/embraced,,dialogue:bruna_high_priest | dialogue:serei_olune | spawn:gnomon/high_priest_bruna | spawn:gnomon/chapel_brother_0 | spawn:gnomon/chapel_brother_1 | spawn:gnomon/chapel_brother_2 | scenery:olune_sanctum/mover22_olune_after | quest:cq_bruna | epilogue:bruna/bruna_2 | epilogue:bruna/bruna_3 | bell:bell_5 | bell:bell_5,dialogue:olune_last | figure:olune_sanctum/olune | scenery:olune_sanctum/mover21_olune_open | cutscene:olune_goddess,x_walk
@@ -167,7 +167,7 @@ dead_berge,인물의 생사,구현 완료,spawn:lent_market/berge,,name_line:ber
 dead_bern_sifter,인물의 생사,구현 완료,spawn:lent_market/bern,,name_line:bern_sifter,option:lm_rally_talk/start/0 | spawn:lent_market/bern,
 dead_bors,인물의 생사,구현 완료,spawn:amber_fields/bors | spawn:vartan_march/bors,,quest:cq_torvan | name_line:bors,,
 dead_bruna,인물의 생사,구현 완료,spawn:ashbrook_vale/bruna,,,spawn:vartan_march/bruna,
-dead_bruna_foe,인물의 생사,구현 완료,spawn:gnomon/high_priest_bruna,,name_line:bruna_foe,,
+dead_bruna_foe,인물의 생사,구현 완료,spawn:gnomon/high_priest_bruna,,quest:cq_bruna | name_line:bruna_foe,,
 dead_caravan_done,인물의 생사,구현 완료,node:dead_caravan/rest,,,dialogue:dead_caravan,
 dead_caravan_q0,인물의 생사,구현 완료,node:dead_caravan/a0,,,option:dead_caravan/ask/0,
 dead_caravan_q1,인물의 생사,구현 완료,node:dead_caravan/a1,,,option:dead_caravan/ask/1,
@@ -179,7 +179,7 @@ dead_courier_talk_q2,인물의 생사,구현 완료,node:dead_courier_talk/a2,,,
 dead_dariya,인물의 생사,구현 완료,spawn:calledan/dariya_square | spawn:calledan/dariya_gate | spawn:lent_market/dariya,,quest:sq_borrowed_day | name_line:dariya,spawn:calledan/dariya_square | spawn:calledan/lm_debtor_square | spawn:calledan/dariya_gate | spawn:calledan/lm_debtor_gate | ally:calledan/gate_square | ally:calledan/square | spawn:lent_market/dariya,
 dead_edwin_sorel,인물의 생사,구현 완료,spawn:noonhold/edwin | spawn:noonhold/edwin_noon | spawn:noonhold/edwin_court,,object:noonhold/noon_great_mirror | name_line:edwin_sorel,spawn:noonhold/edwin | spawn:noonhold/edwin_noon | spawn:noonhold/edwin_court,
 dead_fence_ruka,인물의 생사,구현 완료,spawn:calledan/fence_ruka,,name_line:fence_ruka,,
-dead_fenel,인물의 생사,구현 완료,spawn:calledan/fenel_last | spawn:lightless_gaol/fenel_vault,,name_line:fenel,dialogue:fenel_note | spawn:calledan/fenel_last | spawn:lightless_gaol/fenel_vault,
+dead_fenel,인물의 생사,구현 완료,spawn:amber_fields/fenel | spawn:calledan/fenel_last | spawn:lightless_gaol/fenel_vault,,name_line:fenel,dialogue:fenel_note | spawn:calledan/fenel_last | spawn:lightless_gaol/fenel_vault,
 dead_feran,인물의 생사,구현 완료,spawn:amber_fields/feran,,name_line:feran,,
 dead_gaol_eight_done,인물의 생사,구현 완료,node:dead_gaol_eight/rest,,,dialogue:dead_gaol_eight,
 dead_gaol_eight_q0,인물의 생사,구현 완료,node:dead_gaol_eight/a0,,,option:dead_gaol_eight/ask/0,
@@ -524,7 +524,7 @@ lm_heist_returned,이야기 깃발,구현 완료,option:lm_trick/given/0 | optio
 lm_heist_sold,이야기 깃발,구현 완료,option:lm_salome/inform/0 | option:lm_salome/giveback/0,,quest:sq_vault | deed:d_lm_heist_sold,option:lm_salome/greet/2 | option:lm_salome/greet/3 | option:lm_salome/partner/1 | dialogue:lm_trick,
 lm_ledger,대화 태그(살펴보기·자동 판정·주문),구현 완료,examine:lent_market/debt_ledger | examine:lent_market/debt_ledger,,option:lm_dariya/again/0 | option:lm_rally_talk/crowd/1 | quest:sq_borrowed_day | quest:sq_borrowed_day,,
 lm_loophole,대화 태그(살펴보기·자동 판정·주문),구현 완료,examine:lent_market/lent_contract,,option:lm_rally_talk/crowd/0 | option:lm_salome/debt/1 | quest:sq_borrowed_day,,
-lm_market_freed,이야기 깃발,구현 완료,option:lm_rally_talk/peace/0 | spawn:lent_market/salome_plaza | spawn:lent_market/salome_plaza | spawn:lent_market/salome_sift | spawn:lent_market/salome_sift,,dialogue:lm_after | dialogue:lm_bern | dialogue:lm_dariya | dialogue:lm_folk_0 | dialogue:lm_folk_1 | dialogue:lm_folk_2 | dialogue:lm_folk_3 | dialogue:lm_pim | dialogue:lm_riser | spawn:lent_market/stall_folk | figure:lent_market/returned_0 | figure:lent_market/returned_1 | figure:lent_market/returned_2 | figure:lent_market/returned_3 | figure:lent_market/returned_4 | figure:lent_market/returned_5 | private:lent_market/hall_upper | private:lent_market/vault_front | private:lent_market/hall_vault | quest:sq_vault | quest:sq_sand_source | quest:sq_sand_source | epilogue:byroads/lm_free | bell:bell_6 | deed:d_lm_market_freed | gossip:gossip_lent_market_13,dialogue:lm_arrive | option:lm_berge/prize/3 | option:lm_orven/later/0 | dialogue:lm_rally_talk | spawn:lent_market/vello | spawn:lent_market/salome | spawn:lent_market/folk_0 | spawn:lent_market/folk_1 | spawn:lent_market/folk_2 | spawn:lent_market/folk_3 | spawn:lent_market/stall_guild | spawn:lent_market/gate_guard_0 | spawn:lent_market/gate_guard_1 | spawn:lent_market/gate_guard_2 | spawn:lent_market/hall_guard_0 | spawn:lent_market/hall_guard_1 | spawn:lent_market/hall_guard_2 | spawn:lent_market/hall_guard_3 | spawn:lent_market/salome_plaza | spawn:lent_market/rise_guard_0 | spawn:lent_market/rise_guard_1 | spawn:lent_market/rise_guard_2 | spawn:lent_market/rise_guard_3 | spawn:lent_market/rise_guard_4 | spawn:lent_market/salome_sift | spawn:lent_market/sift_guard_0 | spawn:lent_market/sift_guard_1 | spawn:lent_market/sift_guard_2 | spawn:lent_market/sift_guard_3 | figure:lent_market/sifted_0 | figure:lent_market/sifted_1 | figure:lent_market/sifted_2 | figure:lent_market/sifted_3 | figure:lent_market/sifted_4 | figure:lent_market/sifted_5 | figure:lent_market/sifted_6 | figure:lent_market/sifted_7 | object:lent_market/market_bell | object:lent_market/sift_furnace | bell:bell_6 | gossip:gossip_lent_market_12,side side_fight
+lm_market_freed,이야기 깃발,구현 완료,option:lm_rally_talk/peace/0 | spawn:lent_market/salome_plaza | spawn:lent_market/salome_plaza | spawn:lent_market/salome_sift | spawn:lent_market/salome_sift,,dialogue:lm_after | dialogue:lm_bern | dialogue:lm_dariya | dialogue:lm_folk_0 | dialogue:lm_folk_1 | dialogue:lm_folk_2 | dialogue:lm_folk_3 | dialogue:lm_pim | dialogue:lm_riser | spawn:lent_market/folk_0 | spawn:lent_market/folk_1 | spawn:lent_market/folk_2 | spawn:lent_market/folk_3 | spawn:lent_market/stall_folk | figure:lent_market/returned_0 | figure:lent_market/returned_1 | figure:lent_market/returned_2 | figure:lent_market/returned_3 | figure:lent_market/returned_4 | figure:lent_market/returned_5 | private:lent_market/hall_upper | private:lent_market/vault_front | private:lent_market/hall_vault | quest:sq_vault | quest:sq_sand_source | quest:sq_sand_source | epilogue:byroads/lm_free | bell:bell_6 | deed:d_lm_market_freed | gossip:gossip_lent_market_13,dialogue:lm_arrive | option:lm_berge/prize/3 | option:lm_orven/later/0 | dialogue:lm_rally_talk | spawn:lent_market/vello | spawn:lent_market/salome | spawn:lent_market/stall_guild | spawn:lent_market/gate_guard_0 | spawn:lent_market/gate_guard_1 | spawn:lent_market/gate_guard_2 | spawn:lent_market/hall_guard_0 | spawn:lent_market/hall_guard_1 | spawn:lent_market/hall_guard_2 | spawn:lent_market/hall_guard_3 | spawn:lent_market/salome_plaza | spawn:lent_market/rise_guard_0 | spawn:lent_market/rise_guard_1 | spawn:lent_market/rise_guard_2 | spawn:lent_market/rise_guard_3 | spawn:lent_market/rise_guard_4 | spawn:lent_market/salome_sift | spawn:lent_market/sift_guard_0 | spawn:lent_market/sift_guard_1 | spawn:lent_market/sift_guard_2 | spawn:lent_market/sift_guard_3 | figure:lent_market/sifted_0 | figure:lent_market/sifted_1 | figure:lent_market/sifted_2 | figure:lent_market/sifted_3 | figure:lent_market/sifted_4 | figure:lent_market/sifted_5 | figure:lent_market/sifted_6 | figure:lent_market/sifted_7 | object:lent_market/market_bell | object:lent_market/sift_furnace | bell:bell_6 | gossip:gossip_lent_market_12,side side_fight
 lm_nail,대화 태그(살펴보기·자동 판정·주문),구현 완료,examine:lent_market/broken_lamp,,option:lm_bern/greet/0 | option:lm_dariya/debt/2 | option:lm_rally_talk/start/2 | option:lm_salome/greet/1 | object:lent_market/market_bell | quest:sq_sand_source | quest:sq_sand_source,,
 lm_orven_fed,이야기 깃발,구현 완료,option:lm_orven/greet/1,,dialogue:lm_orven,,
 lm_pim_told,이야기 깃발,구현 완료,option:lm_pim/cart/0,,quest:sq_sand_source | quest:sq_sand_source,,side side_fight
@@ -767,7 +767,7 @@ spared_bruna_foe,인물의 생사,구현 완료,spawn:gnomon/high_priest_bruna,,
 spared_dariya,인물의 생사,구현 완료,spawn:calledan/dariya_square | spawn:calledan/dariya_gate | spawn:lent_market/dariya,,,name_line:dariya,
 spared_edwin_sorel,인물의 생사,구현 완료,spawn:noonhold/edwin | spawn:noonhold/edwin_noon | spawn:noonhold/edwin_court,,,name_line:edwin_sorel,
 spared_fence_ruka,인물의 생사,구현 완료,spawn:calledan/fence_ruka,,,name_line:fence_ruka,
-spared_fenel,인물의 생사,구현 완료,spawn:calledan/fenel_last | spawn:lightless_gaol/fenel_vault,,option:fenel_last/greet/0 | spawn:calledan/fenel_last,dialogue:fenel_note | spawn:calledan/fenel_last | spawn:lightless_gaol/fenel_vault | name_line:fenel,
+spared_fenel,인물의 생사,구현 완료,spawn:amber_fields/fenel | spawn:calledan/fenel_last | spawn:lightless_gaol/fenel_vault,,option:fenel_last/greet/0 | dialogue:fenel_note | spawn:calledan/fenel_last | spawn:lightless_gaol/fenel_vault,name_line:fenel,
 spared_feran,인물의 생사,구현 완료,spawn:amber_fields/feran,,,name_line:feran,
 spared_gav,인물의 생사,구현 완료,spawn:noonhold/gav,,,name_line:gav,
 spared_grushak,인물의 생사,구현 완료,spawn:fallen_watch/camp_boss | spawn:greyear_warren/grushak | spawn:greyear_warren/grushak_well,,,name_line:grushak,
@@ -1019,7 +1019,6 @@ zone_cleared:gallery,구역 정리,켜지지만 읽는 곳 없음,zone:gnomon/ga
 zone_cleared:gaol_yard,구역 정리,켜지지만 읽는 곳 없음,zone:lightless_gaol/gaol_yard,,,,
 zone_cleared:garden,구역 정리,켜지지만 읽는 곳 없음,zone:amber_garden/garden,,,,
 zone_cleared:gate_square,구역 정리,켜지지만 읽는 곳 없음,zone:calledan/gate_square,,,,
-zone_cleared:gn_floor4,구역 정리,읽지만 켜는 곳 없음,,,quest:cq_bruna,,
 zone_cleared:grove,구역 정리,구현 완료,zone:ashbrook_vale/grove,,quest:ashbrook_beasts,,
 zone_cleared:hall,구역 정리,켜지지만 읽는 곳 없음,zone:gnomon/hall,,,,
 zone_cleared:heart_hold,구역 정리,켜지지만 읽는 곳 없음,zone:starwreck/heart_hold,,,,
@@ -1038,7 +1037,6 @@ zone_cleared:salvage,구역 정리,켜지지만 읽는 곳 없음,zone:drowned_b
 zone_cleared:sewer,구역 정리,켜지지만 읽는 곳 없음,zone:calledan/sewer,,,,
 zone_cleared:shelter,구역 정리,켜지지만 읽는 곳 없음,zone:house_of_evening/shelter,,,,
 zone_cleared:ship_deck,구역 정리,켜지지만 읽는 곳 없음,zone:starwreck/ship_deck,,,,
-zone_cleared:shrine,구역 정리,읽지만 켜는 곳 없음,,,quest:shrine_graves,,
 zone_cleared:sift_hall,구역 정리,켜지지만 읽는 곳 없음,zone:lent_market/sift_hall,,,,
 zone_cleared:square,구역 정리,켜지지만 읽는 곳 없음,zone:seventh_gate/square,,,,
 zone_cleared:stacks,구역 정리,켜지지만 읽는 곳 없음,zone:old_observatory/stacks,,,,

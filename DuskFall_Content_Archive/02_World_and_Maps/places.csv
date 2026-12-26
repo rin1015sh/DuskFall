@@ -99,7 +99,7 @@ ember_road,wolf_tunnel,floor,재가 스민 굴,층 이름,748,,,burrow_marks,bur
 ember_road,_outside,outside,구역 밖,,0,isern kiln_man kiln_wife,,ambush_tracks dead_courier roadside_shrine noon_milestone,ridge_cache wayside_supplies wayside_water,road_trip_a den_trap_a,,,
 fallen_watch,cave,zone,고블린 동굴,발견 이름,216,,cave_gob_a cave_gob_b cave_gob_c cave_gob_d,cave_runes caravan_packs,cave_chest cave_boulder cave_wedge,cave_dart_plate,,,data/maps/fallen_watch.json:87
 fallen_watch,clearing,zone,남쪽 오솔길,이동 지점,312,camp_boss hamon,camp_gob_a camp_gob_b camp_gob_c,clearing_tracks hamon_note caravan_wreck,oil_barrel goblin_stash clearing_meat_rack clearing_keg,,,,data/maps/fallen_watch.json:87
-fallen_watch,cliff,zone,절벽 위,발견 이름,364,torvan,cliff_ogre_a cliff_ogre_b cliff_gob_a cliff_gob_b cliff_gob_c cliff_gob_d,cliff_boulder_look,raider_chest cliff_boulder cliff_wedge,cliff_rockfall,,cutscene:watch_torvan,data/maps/fallen_watch.json:87
+fallen_watch,cliff,zone,절벽 위,발견 이름,364,torvan,cliff_ogre_a cliff_ogre_b cliff_gob_a cliff_gob_b cliff_gob_c cliff_gob_d,cliff_boulder_look,raider_chest cliff_boulder cliff_wedge,cliff_rockfall,,cutscene:watch_torvan encounter:fw_cliff,data/maps/fallen_watch.json:87
 fallen_watch,toppled_tower_f2,floor,쓰러진 감시탑 속,층 이름,175,,,tower_crack tower_log,tower_crate,,,,data/maps/fallen_watch.json:87
 fallen_watch,_outside,outside,구역 밖,,0,isern,,watch_inscription_stone,supply_crate camp_water,,,,
 forest_ford,hill,zone,여울 언덕,발견 이름,736,,plateau_goblin_a plateau_goblin_b slope_goblin plateau_goblin_c,,,,,,data/maps/forest_ford.json:30

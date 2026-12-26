@@ -241,25 +241,25 @@
 
 ### 조우 덧붙임(증원·정예·전리품)
 
-**gn_floor1** 구역 「hall」 `data/content/encounters.json:185`
+**gn_floor1** 구역 「hall」 `data/content/encounters.json:188`
 
 - 어려운 난이도 정예 배율 {"hp": 1.55, "dmg": 2.1, "hit": 2}
 - 2라운드 증원(난이도 normal 이상): 호박 망령 ×3 — 예고 「홀 기둥 뒤마다 호박빛이 하나씩 켜집니다」 → 「홀의 기둥 뒤에서 망령들이 나옵니다」
 - 3라운드 증원(난이도 hard 이상): 깊은 그림자 ×1, 호박 망령 ×1 — 예고 「홀 기둥 뒤마다 호박빛이 하나씩 켜집니다」 → 「홀이 더 어두워지더니, 그 어둠이 걸어 나옵니다」
 
-**gn_floor2** 구역 「gallery」 `data/content/encounters.json:191`
+**gn_floor2** 구역 「gallery」 `data/content/encounters.json:194`
 
 - 어려운 난이도 정예 배율 {"hp": 1.15, "dmg": 1.3, "hit": 1}
 - 3라운드 증원(난이도 normal 이상, `court_mage_0`가 살아 있으면): 궁정 마법사 ×1 — 예고 「궁정 마법사 하나가 벽의 설렁줄을 당깁니다. 그자를 쓰러뜨리지 않으면 하나가 더 옵니다」 → 「회랑 끝에서 궁정 마법사가 옵니다」
 - 전리품: [깜박이는 반지](../07_Item_and_Equipment_Database/magic_accessories.md#flickering_ring) — `court_mage_0`가 지님
 
-**gn_chapel** 구역 「chapel」 `data/content/encounters.json:197`
+**gn_chapel** 구역 「chapel」 `data/content/encounters.json:200`
 
 - 어려운 난이도 정예 배율 {"hp": 1.25, "dmg": 1.5, "hit": 1}
 - 3라운드 증원(난이도 normal 이상, `high_priest_bruna`가 살아 있으면): 사제 ×1 — 예고 「사제들이 저녁 기도를 부릅니다. 브루나가 서 있는 동안 신도가 계속 모입니다」 → 「신도들이 예배당으로 들어옵니다」
 - 전리품: [맹세지기 반지](../07_Item_and_Equipment_Database/magic_accessories.md#vowkeeper_ring) — `chapel_brother_0`가 지님
 
-**gn_top** 구역 「gnomon_top」 `data/content/encounters.json:217`
+**gn_top** 구역 「gnomon_top」 `data/content/encounters.json:220`
 
 - 어려운 난이도 정예 배율 {"hp": 1.35, "dmg": 1.7, "hit": 1}
 
@@ -433,7 +433,7 @@
 
 | 퀘스트 | 여기서 진행되는 단계 |
 |---|---|
-| [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md) | 퀘스트 단계 end_bruna_put_down_bell (완료), 퀘스트 단계 putdown, 퀘스트 단계 rang (완료), 퀘스트 단계 silent (완료) |
+| [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md) | 퀘스트 단계 end_bruna_put_down_bell (완료), 퀘스트 단계 end_hp_fought (완료), 퀘스트 단계 putdown, 퀘스트 단계 rang (완료), 퀘스트 단계 silent (완료) |
 | [멈춘 숨](../05_Quest_Database/cq_iren.md) | 퀘스트 단계 anchor, 퀘스트 단계 begged (완료), 퀘스트 단계 end (완료), 퀘스트 단계 end_iren_made_anchor (완료), 퀘스트 단계 fought, 퀘스트 단계 king (완료) |
 | [부치지 못한 편지](../05_Quest_Database/cq_isern.md) | 퀘스트 단계 anchor, 퀘스트 단계 end_isern_made_anchor (완료), 퀘스트 단계 fled (완료), 퀘스트 단계 heir (완료), 퀘스트 단계 holds, 퀘스트 단계 maren_freed, 퀘스트 단계 maren_met, 퀘스트 단계 reversed (완료) |
 | [입장료](../05_Quest_Database/cq_orso.md) | 퀘스트 단계 end_unvisited (완료) |

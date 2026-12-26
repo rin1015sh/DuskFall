@@ -1,6 +1,16 @@
 # 이야기 물건
 
-4개. 설명은 게임 카드에 실제로 보이는 줄(엔진 출력)이고, 「분위기 글」은 데이터의 flavor 원문이다. 얻는 곳의 시체·품 내용은 엔진이 굴린 실제 결과다(맵과 인물 이름으로 정해져 매번 같다).
+5개. 설명은 게임 카드에 실제로 보이는 줄(엔진 출력)이고, 「분위기 글」은 데이터의 flavor 원문이다. 얻는 곳의 시체·품 내용은 엔진이 굴린 실제 결과다(맵과 인물 이름으로 정해져 매번 같다).
+
+### raider_key
+
+**약탈자 상자의 열쇠** / Raider's Chest Key — 일반 · 구현 완료
+
+- 데이터 메모: 무너진 초소 절벽의 잠긴 상자(raider_chest) 열쇠. 절벽 위 오우거가 목에 걸고 있다.
+- 값 1 gp · 무게 0.1 kg
+- 얻는 곳: [무너진 초소](../02_World_and_Maps/fallen_watch.md): 이름 있는 전리품 — 오우거 `cliff_ogre_a`
+- 쓰는 곳: 자물쇠 `raider_chest`의 열쇠 — [무너진 초소](../02_World_and_Maps/fallen_watch.md) 물체·장치 `raider_chest`
+- 아이콘 `assets/icons/items.png#609(x=48,y=912,48px)` · 원본 `data/content/items.json:25038`
 
 ### dawn_shard
 
@@ -10,7 +20,7 @@
 - 값 0 gp · 무게 0.1 kg
 - 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 살펴보기 「유리 흙」 성공; 대화 [marok_camp/truce](../04_Dialogue_Database/marok_camp.md#node-truce)
 - 쓰는 곳: 대화에서 건넴(노드 `torvan_rine/shard`) — 대화 [torvan_rine/shard](../04_Dialogue_Database/torvan_rine.md#node-shard); 대화에서 건넴(노드 `torvan_rine_alone/shard`) — 대화 [torvan_rine_alone/shard](../04_Dialogue_Database/torvan_rine_alone.md#node-shard)
-- 아이콘 `assets/icons/items.png#205(x=624,y=288,48px)` · 원본 `data/content/items.json:25038`
+- 아이콘 `assets/icons/items.png#205(x=624,y=288,48px)` · 원본 `data/content/items.json:25053`
 
 ### lump_of_coal
 
@@ -20,7 +30,7 @@
 - 값 0 gp · 무게 0.05 kg
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: ⚠ 데이터에서 쓰임을 찾지 못함
-- 아이콘 `assets/icons/items.png#492(x=576,y=720,48px)` · 원본 `data/content/items.json:25092`
+- 아이콘 `assets/icons/items.png#492(x=576,y=720,48px)` · 원본 `data/content/items.json:25107`
 
 ### lg_cell_keys
 

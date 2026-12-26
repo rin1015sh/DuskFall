@@ -7,7 +7,7 @@
 | 영어 이름 | Graves of the Shrine |
 | 영어 설명 | Every night the dead rise from the refugee graves at the Ashbrook shrine. |
 | 갈래 | 1막 퀘스트 |
-| 상태 | **부분 구현** — 채울 수 없는 단계: laid |
+| 상태 | **구현 완료** |
 | 시작하게 하는 인물 | [브루나 오스케](../03_NPC_Database/bruna.md) |
 | 관련 인물 | [브루나 오스케](../03_NPC_Database/bruna.md) |
 | 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
@@ -15,7 +15,7 @@
 | 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
-| 완료 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk에서 완료 깃발이 켜짐 |
+| 완료 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk에서 완료 깃발이 켜짐 |
 | 원본 | `data/content/quests.json:216` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
@@ -40,16 +40,24 @@ flowchart TD
   p5["브루나 오스케<br/>대화 recruit_bruna/song_success<br/>(노래를 따라 부른다)<br/>판정 종교(지능) DC 13 성공"]:::src
   s_fight["브루나와 함께 일어선 죽은 이들을 막기로 했다."]
   s_laid(["완료<br/>일어선 이들을 다시 눕혔다."]):::done
-  b_zone_cleared_shrine["켜는 곳 없음 zone_cleared:shrine"]:::bad
+  p6["브루나 오스케<br/>대화 recruit_bruna/after_fight<br/>다 눕혔어요. 이제 삽 내려놔도 돼요."]:::src
+  n_bruna_song_sung{{"bruna_song_sung 꺼져 있음"}}
+  z1["이어지는 퀘스트<br/>하루를 닫는 노래"]:::next
+  Q -. "bruna_fight_together" .-> p6
   Q -.-> p5
-  b_zone_cleared_shrine --> s_laid
+  n_bruna_song_sung --> s_laid
   p1 --> Q
   p2 --> Q
   p3 --> Q
   p3 --> s_fight
+  p3 --> s_laid
   p4 --> Q
   p4 --> s_fight
+  p4 --> s_laid
+  p5 --> s_laid
   p5 --> s_song
+  p6 --> s_laid
+  s_laid ==> z1
 ```
 
 ## 시작 조건
@@ -96,9 +104,16 @@ flowchart TD
 
 영어: Laid the risen to rest again.
 
-조건: 구역 정리 `shrine` · ⚠ **연결 누락**
+조건: (깃발 `bruna_fight_together` 그리고 깃발 `bruna_recruited` 그리고 아님 깃발 `bruna_song_sung`)
 
-- `zone_cleared:shrine`: 켜는 곳이 없다
+- 대화 [recruit_bruna/fight_prep](../04_Dialogue_Database/recruit_bruna.md#node-fight_prep) 「같이 막을게요.」 → [`bruna_fight_together`](../10_World_State_and_Flags/flags_abc.md#bruna_fight_together) · `data/dialogues/recruit_bruna.json:257`
+- 대화 [recruit_bruna/song_fail](../04_Dialogue_Database/recruit_bruna.md#node-song_fail) 「(노래를 따라 부른다)」 (조건 `knows_olune`; 종교(지능) DC 13 실패) → [`bruna_fight_together`](../10_World_State_and_Flags/flags_abc.md#bruna_fight_together) · `data/dialogues/recruit_bruna.json:331`
+- 시뮬레이션에서 켜짐: solo
+- 대화 [recruit_bruna/song_success](../04_Dialogue_Database/recruit_bruna.md#node-song_success) 「(노래를 따라 부른다)」 (조건 `knows_olune`; 종교(지능) DC 13 성공) → [`bruna_recruited`](../10_World_State_and_Flags/flags_abc.md#bruna_recruited) · `data/dialogues/recruit_bruna.json:310`
+- 대화 [recruit_bruna/after_fight](../04_Dialogue_Database/recruit_bruna.md#node-after_fight) 「다 눕혔어요. 이제 삽 내려놔도 돼요.」 (조건 `bruna_fight_together`) → [`bruna_recruited`](../10_World_State_and_Flags/flags_abc.md#bruna_recruited) · `data/dialogues/recruit_bruna.json:345`
+- 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +100(맵별 배율 적용); 동료 영입: 브루나 오스케
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
+- `bruna_song_sung`이(가) 꺼져 있어야 한다
 
 ## 결과가 바꾸는 것
 
@@ -110,3 +125,24 @@ flowchart TD
 **`bruna_fight_together`** (단계 fight)
 
 - 대화 [recruit_bruna/greet](../04_Dialogue_Database/recruit_bruna.md#node-greet) 선택지 4 — 선택지 조건
+
+**`bruna_fight_together`** (단계 laid)
+
+- 대화 [recruit_bruna/greet](../04_Dialogue_Database/recruit_bruna.md#node-greet) 선택지 4 — 선택지 조건
+
+**`bruna_recruited`** (단계 laid)
+
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)(`bruna`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 퀘스트 [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md) — 퀘스트 시작
+- 에필로그 `bruna` — 에필로그 묶음 bruna
+
+**`bruna_song_sung`** (단계 laid)
+
+- 대화 [cloister_song/greet](../04_Dialogue_Database/cloister_song.md#node-greet) 선택지 1 — 선택지 조건
+- 대화 [cloister_song/greet](../04_Dialogue_Database/cloister_song.md#node-greet) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+
+## 다른 퀘스트와의 관계
+
+| 퀘스트 | 함께 쓰는 깃발 |
+|---|---|
+| [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md) | `bruna_recruited` — 퀘스트 시작 |

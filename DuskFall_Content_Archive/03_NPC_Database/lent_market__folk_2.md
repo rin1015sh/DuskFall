@@ -4,7 +4,7 @@
 |---|---|
 | 게임 화면 이름 | 짐꾼 |
 | 영어 이름 | Porter |
-| 상태 | **부분 구현** |
+| 상태 | **구현 완료** |
 | 한 사람으로 묶은 근거 | 맵·이름·대화·세력이 같음 |
 | 소속(세력) | `lm_folk` — 공동체 하루장터 |
 | 맵 | [하루장터](../02_World_and_Maps/lent_market.md) |
@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 47,46 | `folk_2` | 중립 | 모두 꺼짐(`lm_uprising` 또는 `lm_market_freed`) | [lm_folk_2](../04_Dialogue_Database/lm_folk_2.md) | `data/maps/lent_market.json:132` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 47,46 | `folk_2` | 중립 | (`lm_market_freed` 또는 꺼짐(`lm_uprising`)) | [lm_folk_2](../04_Dialogue_Database/lm_folk_2.md) | `data/maps/lent_market.json:132` |
 
 겉모습: 인형 설정 `{"hair": "#2e241c", "skin": "#a87850", "tunic": "#5a7a4a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 
@@ -30,7 +30,7 @@
 
 전체 분기: [lm_folk_2](../04_Dialogue_Database/lm_folk_2.md)
 
-- 언제: 하루장터의 짐꾼에게 말 걸기(칸 47,46) — 모두 꺼짐(`lm_uprising` 또는 `lm_market_freed`)
+- 언제: 하루장터의 짐꾼에게 말 걸기(칸 47,46) — (`lm_market_freed` 또는 꺼짐(`lm_uprising`))
 - 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `a`
 - 말머리: `lm_sand_burned`이면 → `dark`
 - 말머리: `lm_market_freed`이면 → `freed`

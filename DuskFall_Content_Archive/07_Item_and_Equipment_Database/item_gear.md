@@ -31,7 +31,7 @@
 - 설명: 던지기: 반경 1칸, 민첩 내성 DC 13 실패 시 3d6 광휘 피해, 물 표면
 - 데이터 메모: BG3: 공격 하나 대신 던진다(던지기 거리). 반경 1칸(2m) 악마·언데드 민첩 내성 DC 13 — 3d6 광휘(성공 절반), 물 표면.
 - 값 20 gp · 무게 0.45 kg
-- 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 저녁의 집 수사 2명(총 ×2); [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 수금 수사 페넬 `fenel` — 조건: `act1_odric_blackmailed`; [호박 평원](../02_World_and_Maps/amber_fields.md): 시체 — 저녁의 집 수사 `rr_house_3` — 조건: `house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 저녁의 집 수사 `block_priest_0` — 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed`; [왕도 칼레단](../02_World_and_Maps/calledan.md): 품·시체 — 수금 수사 페넬 `fenel_last` — 조건: (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 모두 꺼짐(`dead_fenel` 또는 `spared_fenel`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 품·시체 — 저녁의 집 수사 2명(총 ×2); [종골](../02_World_and_Maps/drowned_bells.md): 물체·상자 `nave_crate`; [해시계탑](../02_World_and_Maps/gnomon.md): 물체·상자 `chapel_crate` ×2; [해시계탑](../02_World_and_Maps/gnomon.md): 품·시체 — 저녁의 수사 3명(총 ×3); [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 경비 수사 2명(총 ×2); [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 저녁의 집 수사 `shelter_brother_3`; [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `sift_chest`(잠김 DC 15); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md): 물체·상자 `store_chest`(잠김 DC 15) ×2; [한낮 수도원](../02_World_and_Maps/noonhold.md): 물체·상자 `nave_pantry`; [한낮 수도원](../02_World_and_Maps/noonhold.md): 시체 — 한낮의 파수 수사 `abbot_guard_0` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 숙사 지기 수사 `dorm_monk` — 조건: 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`nh_monks_told`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 저녁을 보는 수사 2명(총 ×2); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 한낮의 파수 수사 `gate_warden_2` — 조건: 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 한낮의 수사 `nave_monk_0` — 조건: 꺼짐(`nh_mirror_broken`); 상점 「캠프 보급관」 재고; 상점 「물방앗간 보급」 재고 ×2; 상점 「레나의 베틀 가게」 재고; 연금술: 흐르는 물방울 ×2, 기도 패 ×1
+- 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 저녁의 집 수사 2명(총 ×2); [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 수금 수사 페넬 `fenel` — 조건: `act1_odric_blackmailed`; [호박 평원](../02_World_and_Maps/amber_fields.md): 시체 — 저녁의 집 수사 `rr_house_3` — 조건: `house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 저녁의 집 수사 `block_priest_0` — 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed`; [왕도 칼레단](../02_World_and_Maps/calledan.md): 품·시체 — 수금 수사 페넬 `fenel_last` — 조건: (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)); [왕도 칼레단](../02_World_and_Maps/calledan.md): 품·시체 — 저녁의 집 수사 2명(총 ×2); [종골](../02_World_and_Maps/drowned_bells.md): 물체·상자 `nave_crate`; [해시계탑](../02_World_and_Maps/gnomon.md): 물체·상자 `chapel_crate` ×2; [해시계탑](../02_World_and_Maps/gnomon.md): 품·시체 — 저녁의 수사 3명(총 ×3); [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 경비 수사 2명(총 ×2); [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 저녁의 집 수사 `shelter_brother_3`; [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `sift_chest`(잠김 DC 15); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md): 물체·상자 `store_chest`(잠김 DC 15) ×2; [한낮 수도원](../02_World_and_Maps/noonhold.md): 물체·상자 `nave_pantry`; [한낮 수도원](../02_World_and_Maps/noonhold.md): 시체 — 한낮의 파수 수사 `abbot_guard_0` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 숙사 지기 수사 `dorm_monk` — 조건: 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`nh_monks_told`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 저녁을 보는 수사 2명(총 ×2); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 한낮의 파수 수사 `gate_warden_2` — 조건: 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 한낮의 수사 `nave_monk_0` — 조건: 꺼짐(`nh_mirror_broken`); 상점 「캠프 보급관」 재고; 상점 「물방앗간 보급」 재고 ×2; 상점 「레나의 베틀 가게」 재고; 연금술: 흐르는 물방울 ×2, 기도 패 ×1
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#432(x=768,y=624,48px)` · 원본 `data/content/items.json:547`
 
@@ -88,7 +88,7 @@
 - 값 30 gp · 무게 0.5 kg
 - 얻는 곳: [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 거간꾼 트릭 `trick` — 조건: 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`); [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 트릭의 칼잡이 2명(총 ×2); 상점 「캠프 보급관」 재고; 상점 「이름 없는 가게」 재고 ×2; 연금술: 꺼지지 않는 불씨 ×3, 병사의 허리띠 고리 ×2
 - 쓰는 곳: 마시기·던지기·쓰기
-- 아이콘 `assets/icons/items.png#696(x=1152,y=1008,48px)` · 원본 `data/content/items.json:4915`
+- 아이콘 `assets/icons/items.png#697(x=1200,y=1008,48px)` · 원본 `data/content/items.json:4915`
 
 ### spiked_bulb
 
@@ -99,7 +99,7 @@
 - 값 20 gp · 무게 0.5 kg
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 마시기·던지기·쓰기
-- 아이콘 `assets/icons/items.png#883(x=912,y=1296,48px)` · 원본 `data/content/items.json:4952`
+- 아이콘 `assets/icons/items.png#884(x=960,y=1296,48px)` · 원본 `data/content/items.json:4952`
 
 ### web_grenade
 
@@ -110,7 +110,7 @@
 - 값 20 gp · 무게 0.5 kg
 - 얻는 곳: 연금술: 거미줄 타래 ×5, 태엽 부스러기 ×1
 - 쓰는 곳: 마시기·던지기·쓰기
-- 아이콘 `assets/icons/items.png#1001(x=432,y=1488,48px)` · 원본 `data/content/items.json:4984`
+- 아이콘 `assets/icons/items.png#1002(x=480,y=1488,48px)` · 원본 `data/content/items.json:4984`
 
 ### concussion_grenade
 
@@ -264,7 +264,7 @@
 - 값 80 gp · 무게 0.05 kg
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 마시기·던지기·쓰기
-- 아이콘 `assets/icons/items.png#695(x=1104,y=1008,48px)` · 원본 `data/content/items.json:5380`
+- 아이콘 `assets/icons/items.png#696(x=1152,y=1008,48px)` · 원본 `data/content/items.json:5380`
 
 ### arrow_of_aberration_slaying
 
@@ -429,7 +429,7 @@
 - 값 40 gp · 무게 0.2 kg
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 마시기·던지기·쓰기
-- 아이콘 `assets/icons/items.png#664(x=1152,y=960,48px)` · 원본 `data/content/items.json:5732`
+- 아이콘 `assets/icons/items.png#665(x=1200,y=960,48px)` · 원본 `data/content/items.json:5732`
 
 ### simple_toxin
 
@@ -440,7 +440,7 @@
 - 값 25 gp · 무게 0.2 kg
 - 얻는 곳: 연금술: 독샘 ×4, 수의 조각 ×1
 - 쓰는 곳: 마시기·던지기·쓰기
-- 아이콘 `assets/icons/items.png#690(x=864,y=1008,48px)` · 원본 `data/content/items.json:5753`
+- 아이콘 `assets/icons/items.png#691(x=912,y=1008,48px)` · 원본 `data/content/items.json:5753`
 
 ### wyvern_toxin
 
@@ -451,7 +451,7 @@
 - 값 65 gp · 무게 0.2 kg
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 마시기·던지기·쓰기
-- 아이콘 `assets/icons/items.png#1018(x=1248,y=1488,48px)` · 원본 `data/content/items.json:5774`
+- 아이콘 `assets/icons/items.png#1019(x=1296,y=1488,48px)` · 원본 `data/content/items.json:5774`
 
 ### oil_of_bane
 
@@ -506,7 +506,7 @@
 - 값 45 gp · 무게 0.3 kg
 - 얻는 곳: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md): 물체·상자 `terrace_chest`(잠김 DC 15) ×2; [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md): 물체·상자 `gallery_chest`(잠김 DC 10) ×2
 - 쓰는 곳: 마시기·던지기·쓰기
-- 아이콘 `assets/icons/items.png#895(x=1488,y=1296,48px)` · 원본 `data/content/regions/greyear_warren_items.json:10`
+- 아이콘 `assets/icons/items.png#896(x=0,y=1344,48px)` · 원본 `data/content/regions/greyear_warren_items.json:10`
 
 ### hourglass_sand
 
@@ -515,7 +515,7 @@
 - 설명: 던지기: 반경 1칸, 지혜 내성 DC 13 실패 시 둔화 2턴
 - 데이터 메모: 던지기: 반경 1칸, 지혜 DC 13 실패 시 2턴 느려짐(감속 주문과 같은 상태).
 - 값 40 gp · 무게 0.2 kg
-- 얻는 곳: [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `yard_goods`; [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `sift_chest`(잠김 DC 15) ×2; [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `archive_chest`(잠김 DC 15); [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `hours_chest`(잠김 DC 15) ×2; [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 밀을 파는 사람 `folk_0` — 조건: 모두 꺼짐(`lm_uprising` 또는 `lm_market_freed`); [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 짐꾼 `folk_2` — 조건: 모두 꺼짐(`lm_uprising` 또는 `lm_market_freed`); [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 모래시계 조합 경비 `gate_guard_2` — 조건: 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_uprising`) 그리고 꺼짐(`lm_sand_burned`); [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 심부름꾼 핌 `pim_runner` — 조건: `db_pim_leaves` 그리고 꺼짐(`dead_pim`); [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 조합장 살로메 바인 `salome` — 조건: 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) 그리고 꺼짐(`lm_uprising`); [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 빚꾼 장사꾼 `stall_folk` — 조건: `lm_market_freed`; [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 저울지기 벨로 `vello` ×3 — 조건: 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`); 상점 「조합 가게」 재고 ×2; 상점 「조합 가게(지분 가진 이)」 재고 ×6
+- 얻는 곳: [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `yard_goods`; [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `sift_chest`(잠김 DC 15) ×2; [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `archive_chest`(잠김 DC 15); [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `hours_chest`(잠김 DC 15) ×2; [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 밀을 파는 사람 `folk_0` — 조건: (`lm_market_freed` 또는 꺼짐(`lm_uprising`)); [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 짐꾼 `folk_2` — 조건: (`lm_market_freed` 또는 꺼짐(`lm_uprising`)); [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 모래시계 조합 경비 `gate_guard_2` — 조건: 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_uprising`) 그리고 꺼짐(`lm_sand_burned`); [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 심부름꾼 핌 `pim_runner` — 조건: `db_pim_leaves` 그리고 꺼짐(`dead_pim`); [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 조합장 살로메 바인 `salome` — 조건: 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) 그리고 꺼짐(`lm_uprising`); [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 빚꾼 장사꾼 `stall_folk` — 조건: `lm_market_freed`; [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 저울지기 벨로 `vello` ×3 — 조건: 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`); 상점 「조합 가게」 재고 ×2; 상점 「조합 가게(지분 가진 이)」 재고 ×6
 - 쓰는 곳: 마시기·던지기·쓰기; 품에서 훔치면 쪽지 글이 나옴 — pocket `vello`
 - 아이콘 `assets/icons/items.png#441(x=1200,y=624,48px)` · 원본 `data/content/regions/lent_market_items.json:6`
 
@@ -550,4 +550,4 @@
 - 값 50 gp · 무게 0.1 kg
 - 얻는 곳: [별배 무덤](../02_World_and_Maps/starwreck.md): 물체·상자 `field_crate`; [별배 무덤](../02_World_and_Maps/starwreck.md): 물체·상자 `camp_cache`(잠김 DC 15) ×2; [별배 무덤](../02_World_and_Maps/starwreck.md): 물체·상자 `hold_locker`(잠김 DC 20) ×3; [별배 무덤](../02_World_and_Maps/starwreck.md): 물체·상자 `captain_chest`(잠김 DC 15) ×2; [별배 무덤](../02_World_and_Maps/starwreck.md): 물체·상자 `prow_chest`(잠김 DC 15) ×2; 상점 「마디의 유리 자루」 재고 ×4
 - 쓰는 곳: 마시기·던지기·쓰기
-- 아이콘 `assets/icons/items.png#912(x=768,y=1344,48px)` · 원본 `data/content/regions/starwreck_items.json:11`
+- 아이콘 `assets/icons/items.png#913(x=816,y=1344,48px)` · 원본 `data/content/regions/starwreck_items.json:11`

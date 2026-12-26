@@ -10,7 +10,7 @@
 - 값 4000 gp · 무게 0.0 kg
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 마디의 유리 자루, 이름 없는 가게, 저녁의 집 물품, 조합 가게, 조합 가게(지분 가진 이))
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#631(x=1104,y=912,48px)` · 원본 `data/content/items.json:409`
+- 아이콘 `assets/icons/items.png#632(x=1152,y=912,48px)` · 원본 `data/content/items.json:409`
 
 ### cloak_of_protection
 
@@ -205,7 +205,7 @@
 - 값 450 gp · 무게 0.5 kg
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 이름 없는 가게, 조합 가게, 조합 가게(지분 가진 이), 레나의 베틀 가게)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#949(x=1008,y=1392,48px)` · 원본 `data/content/items.json:12282`
+- 아이콘 `assets/icons/items.png#950(x=1056,y=1392,48px)` · 원본 `data/content/items.json:12282`
 
 ### gloves_of_the_sure_hand
 
@@ -370,7 +370,7 @@
 - 값 35 gp · 무게 0.55 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: [하루장터](../02_World_and_Maps/lent_market.md): 정해진 상자 `roof_chest`
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#963(x=144,y=1440,48px)` · 원본 `data/content/items.json:12915`
+- 아이콘 `assets/icons/items.png#964(x=192,y=1440,48px)` · 원본 `data/content/items.json:12915`
 
 ### sidestep_shoes
 
@@ -381,7 +381,7 @@
 - 값 95 gp · 무게 0.55 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 이름 있는 전리품 — 재망토 복수조 `rr_ashcloak_0` — 조건: 꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#684(x=576,y=1008,48px)` · 원본 `data/content/items.json:12948`
+- 아이콘 `assets/icons/items.png#685(x=624,y=1008,48px)` · 원본 `data/content/items.json:12948`
 
 ### boots_of_the_folded_step
 
@@ -403,7 +403,7 @@
 - 값 35 gp · 무게 0.55 kg
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 이름 없는 가게, 조합 가게, 조합 가게(지분 가진 이), 레나의 베틀 가게)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#898(x=96,y=1344,48px)` · 원본 `data/content/items.json:12997`
+- 아이콘 `assets/icons/items.png#899(x=144,y=1344,48px)` · 원본 `data/content/items.json:12997`
 
 ### boots_of_the_bone_leaper
 
@@ -745,7 +745,7 @@
 - 값 240 gp · 무게 2 kg
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 이름 없는 가게, 조합 가게, 조합 가게(지분 가진 이), 레나의 베틀 가게)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#707(x=144,y=1056,48px)` · 원본 `data/content/items.json:14282`
+- 아이콘 `assets/icons/items.png#708(x=192,y=1056,48px)` · 원본 `data/content/items.json:14282`
 
 ### forgotten_masterwork_greaves
 
@@ -802,7 +802,7 @@
 - 값 300 gp · 무게 0.5 kg
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 처마 밑 보따리, 저녁의 집 물품, 레나의 베틀 가게)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#661(x=1008,y=960,48px)` · 원본 `data/content/items.json:14461`
+- 아이콘 `assets/icons/items.png#662(x=1056,y=960,48px)` · 원본 `data/content/items.json:14461`
 
 ### keen_scholars_cap
 
@@ -869,7 +869,7 @@
 - 값 450 gp · 무게 0.5 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md): 정해진 상자 `alley_chest`
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#687(x=720,y=1008,48px)` · 원본 `data/content/items.json:14651`
+- 아이콘 `assets/icons/items.png#688(x=768,y=1008,48px)` · 원본 `data/content/items.json:14651`
 
 ### mask_of_inner_sight
 
@@ -947,7 +947,7 @@
 - 값 300 gp · 무게 0.5 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md): 이름 있는 전리품 — 황혼 물든 마법사 `block_mage_0` — 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 꺼짐(`house_kept_freed`)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#877(x=624,y=1296,48px)` · 원본 `data/content/items.json:14921`
+- 아이콘 `assets/icons/items.png#878(x=672,y=1296,48px)` · 원본 `data/content/items.json:14921`
 
 ### mantle_of_the_zealous_knight
 
@@ -992,7 +992,7 @@
 - 값 210 gp · 무게 0.3 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: [한낮 수도원](../02_World_and_Maps/noonhold.md): 이름 있는 전리품 — 원장 하룬 벨 `abbot_harun` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#917(x=1008,y=1344,48px)` · 원본 `data/content/items.json:15065`
+- 아이콘 `assets/icons/items.png#918(x=1056,y=1344,48px)` · 원본 `data/content/items.json:15065`
 
 ### spined_bone_helm
 
@@ -1003,7 +1003,7 @@
 - 값 450 gp · 무게 0.5 kg
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 저녁의 집 물품)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#886(x=1056,y=1296,48px)` · 원본 `data/content/items.json:15087`
+- 아이콘 `assets/icons/items.png#887(x=1104,y=1296,48px)` · 원본 `data/content/items.json:15087`
 
 ### wildgrowth_hat
 
@@ -1014,7 +1014,7 @@
 - 값 70 gp · 무게 0.5 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: [호박 정원](../02_World_and_Maps/amber_garden.md): 정해진 상자 `arbor_chest`
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#1008(x=768,y=1488,48px)` · 원본 `data/content/items.json:15140`
+- 아이콘 `assets/icons/items.png#1009(x=816,y=1488,48px)` · 원본 `data/content/items.json:15140`
 
 ### shadowed_cowl
 
@@ -1026,7 +1026,7 @@
 - 값 70 gp · 무게 0.5 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: 상점 「레나의 베틀 가게」 특별 물건
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#667(x=1296,y=960,48px)` · 원본 `data/content/items.json:15171`
+- 아이콘 `assets/icons/items.png#668(x=1344,y=960,48px)` · 원본 `data/content/items.json:15171`
 
 ### helm_of_battle_focus
 
@@ -1126,7 +1126,7 @@
 - 값 40 gp · 무게 0.05 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: [언덕길](../02_World_and_Maps/ember_road.md): 이름 있는 전리품 — 재망토 기사 `ashcloak_nw_a`
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#923(x=1296,y=1344,48px)` · 원본 `data/content/items.json:15568`
+- 아이콘 `assets/icons/items.png#924(x=1344,y=1344,48px)` · 원본 `data/content/items.json:15568`
 
 ### phantom_grip_ring
 
@@ -1159,7 +1159,7 @@
 - 값 40 gp · 무게 0.05 kg
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 마디의 유리 자루, 이름 없는 가게, 저녁의 집 물품, 조합 가게, 조합 가게(지분 가진 이))
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#633(x=1200,y=912,48px)` · 원본 `data/content/items.json:15639`
+- 아이콘 `assets/icons/items.png#634(x=1248,y=912,48px)` · 원본 `data/content/items.json:15639`
 
 ### ring_of_dazzling_hues
 
@@ -1170,7 +1170,7 @@
 - 값 40 gp · 무게 0.05 kg
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 마디의 유리 자루, 이름 없는 가게, 저녁의 집 물품, 조합 가게, 조합 가게(지분 가진 이))
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#627(x=912,y=912,48px)` · 원본 `data/content/items.json:15672`
+- 아이콘 `assets/icons/items.png#628(x=960,y=912,48px)` · 원본 `data/content/items.json:15672`
 
 ### leapers_ring
 
@@ -1225,7 +1225,7 @@
 - 값 40 gp · 무게 0.05 kg
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 마디의 유리 자루, 이름 없는 가게, 저녁의 집 물품, 조합 가게, 조합 가게(지분 가진 이))
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#921(x=1200,y=1344,48px)` · 원본 `data/content/items.json:15794`
+- 아이콘 `assets/icons/items.png#922(x=1248,y=1344,48px)` · 원본 `data/content/items.json:15794`
 
 ### ring_of_the_vanishing_thief
 
@@ -1237,7 +1237,7 @@
 - 값 70 gp · 무게 0.05 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: 상점 「이름 없는 가게」 특별 물건
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#635(x=1296,y=912,48px)` · 원본 `data/content/items.json:15820`
+- 아이콘 `assets/icons/items.png#636(x=1344,y=912,48px)` · 원본 `data/content/items.json:15820`
 
 ### flickering_ring
 
@@ -1259,7 +1259,7 @@
 - 값 160 gp · 무게 0.05 kg
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 마디의 유리 자루, 이름 없는 가게, 저녁의 집 물품, 조합 가게, 조합 가게(지분 가진 이))
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#967(x=336,y=1440,48px)` · 원본 `data/content/items.json:15876`
+- 아이콘 `assets/icons/items.png#968(x=384,y=1440,48px)` · 원본 `data/content/items.json:15876`
 
 ### antivenom_band
 
@@ -1281,7 +1281,7 @@
 - 값 70 gp · 무게 0.05 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: [바르탄 영지](../02_World_and_Maps/vartan_march.md): 정해진 상자 `watch_locker`
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#991(x=1488,y=1440,48px)` · 원본 `data/content/items.json:15926`
+- 아이콘 `assets/icons/items.png#992(x=0,y=1488,48px)` · 원본 `data/content/items.json:15926`
 
 ### ring_of_keen_insight
 
@@ -1292,7 +1292,7 @@
 - 값 70 gp · 무게 0.05 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: [하루장터](../02_World_and_Maps/lent_market.md): 정해진 상자 `sift_chest`
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#630(x=1056,y=912,48px)` · 원본 `data/content/items.json:15947`
+- 아이콘 `assets/icons/items.png#631(x=1104,y=912,48px)` · 원본 `data/content/items.json:15947`
 
 ### gamblers_ring
 
@@ -1314,7 +1314,7 @@
 - 값 70 gp · 무게 0.05 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 이름 있는 전리품 — 와이번 `field_wyvern`
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#636(x=1344,y=912,48px)` · 원본 `data/content/items.json:16010`
+- 아이콘 `assets/icons/items.png#637(x=1392,y=912,48px)` · 원본 `data/content/items.json:16010`
 
 ### vowkeeper_ring
 
@@ -1325,7 +1325,7 @@
 - 값 70 gp · 무게 0.05 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: [해시계탑](../02_World_and_Maps/gnomon.md): 이름 있는 전리품 — 저녁의 수사 `chapel_brother_0` — 조건: `bruna_voice_embraced`; [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md): 정해진 상자 `vs_cradle_box`
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#982(x=1056,y=1440,48px)` · 원본 `data/content/items.json:16041`
+- 아이콘 `assets/icons/items.png#983(x=1104,y=1440,48px)` · 원본 `data/content/items.json:16041`
 
 ### ring_of_wild_sparks
 
@@ -1336,7 +1336,7 @@
 - 값 140 gp · 무게 0.05 kg
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 이름 없는 가게, 저녁의 집 물품)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#637(x=1392,y=912,48px)` · 원본 `data/content/items.json:16067`
+- 아이콘 `assets/icons/items.png#638(x=1440,y=912,48px)` · 원본 `data/content/items.json:16067`
 
 ### wayfarers_ring
 
@@ -1347,7 +1347,7 @@
 - 값 40 gp · 무게 0.05 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 이름 있는 전리품 — 산적 `toll_boss`
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#999(x=336,y=1488,48px)` · 원본 `data/content/items.json:16115`
+- 아이콘 `assets/icons/items.png#1000(x=384,y=1488,48px)` · 원본 `data/content/items.json:16115`
 
 ### hagglers_ring
 
@@ -1369,7 +1369,7 @@
 - 값 40 gp · 무게 0.05 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `archive_strongbox`(잠김 DC 20)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#657(x=816,y=960,48px)` · 원본 `data/content/items.json:16160`
+- 아이콘 `assets/icons/items.png#658(x=864,y=960,48px)` · 원본 `data/content/items.json:16160`
 
 ### ring_of_easy_charm
 
@@ -1380,7 +1380,7 @@
 - 값 40 gp · 무게 0.05 kg
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 마디의 유리 자루, 이름 없는 가게, 저녁의 집 물품, 조합 가게, 조합 가게(지분 가진 이))
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#628(x=960,y=912,48px)` · 원본 `data/content/items.json:16183`
+- 아이콘 `assets/icons/items.png#629(x=1008,y=912,48px)` · 원본 `data/content/items.json:16183`
 
 ### ring_of_quiet_pockets
 
@@ -1391,7 +1391,7 @@
 - 값 40 gp · 무게 0.05 kg
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 마디의 유리 자루, 이름 없는 가게, 저녁의 집 물품, 조합 가게, 조합 가게(지분 가진 이))
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#632(x=1152,y=912,48px)` · 원본 `data/content/items.json:16205`
+- 아이콘 `assets/icons/items.png#633(x=1200,y=912,48px)` · 원본 `data/content/items.json:16205`
 
 ### ring_of_false_luster
 
@@ -1402,7 +1402,7 @@
 - 값 45 gp · 무게 0.05 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 이름 있는 전리품 — 수금 수사 페넬 `fenel` — 조건: `act1_odric_blackmailed`
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#629(x=1008,y=912,48px)` · 원본 `data/content/items.json:16230`
+- 아이콘 `assets/icons/items.png#630(x=1056,y=912,48px)` · 원본 `data/content/items.json:16230`
 
 ### ring_of_the_guarded_will
 
@@ -1414,7 +1414,7 @@
 - 값 70 gp · 무게 0.05 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: 상점 「물방앗간 보급」 특별 물건(신뢰 60↑)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#634(x=1248,y=912,48px)` · 원본 `data/content/items.json:16263`
+- 아이콘 `assets/icons/items.png#635(x=1296,y=912,48px)` · 원본 `data/content/items.json:16263`
 
 ### braggarts_pendant
 
@@ -1436,7 +1436,7 @@
 - 값 65 gp · 무게 0.05 kg
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 마디의 유리 자루, 처마 밑 보따리, 저녁의 집 물품, 조합 가게(지분 가진 이))
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#942(x=672,y=1392,48px)` · 원본 `data/content/items.json:16313`
+- 아이콘 `assets/icons/items.png#943(x=720,y=1392,48px)` · 원본 `data/content/items.json:16313`
 
 ### fogstep_pendant
 
@@ -1469,7 +1469,7 @@
 - 값 65 gp · 무게 0.05 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: [종골](../02_World_and_Maps/drowned_bells.md): 정해진 상자 `quarry_chest`
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#624(x=768,y=912,48px)` · 원본 `data/content/items.json:16397`
+- 아이콘 `assets/icons/items.png#625(x=816,y=912,48px)` · 원본 `data/content/items.json:16397`
 
 ### mistveil_amulet
 
@@ -1514,7 +1514,7 @@
 - 값 65 gp · 무게 0.05 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 정해진 상자 `dorm_cellar_box`
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#974(x=672,y=1440,48px)` · 원본 `data/content/items.json:16506`
+- 아이콘 `assets/icons/items.png#975(x=720,y=1440,48px)` · 원본 `data/content/items.json:16506`
 
 ### pendant_of_quiet_counsel
 
@@ -1536,7 +1536,7 @@
 - 값 3 gp · 무게 0.05 kg
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 마디의 유리 자루, 처마 밑 보따리, 저녁의 집 물품, 조합 가게(지분 가진 이))
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#995(x=144,y=1488,48px)` · 원본 `data/content/items.json:16556`
+- 아이콘 `assets/icons/items.png#996(x=192,y=1488,48px)` · 원본 `data/content/items.json:16556`
 
 ### amulet_of_mending_words
 
@@ -1558,7 +1558,7 @@
 - 값 125 gp · 무게 0.05 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: [올루네 사원](../02_World_and_Maps/olune_sanctum.md): 정해진 상자 `ringer_chest`
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#700(x=1344,y=1008,48px)` · 원본 `data/content/items.json:16612`
+- 아이콘 `assets/icons/items.png#701(x=1392,y=1008,48px)` · 원본 `data/content/items.json:16612`
 
 ### murmuring_spirit_pendant
 
@@ -1580,7 +1580,7 @@
 - 값 190 gp · 무게 0.05 kg
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 마디의 유리 자루, 처마 밑 보따리, 저녁의 집 물품, 조합 가게(지분 가진 이))
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#1016(x=1152,y=1488,48px)` · 원본 `data/content/items.json:16708`
+- 아이콘 `assets/icons/items.png#1017(x=1200,y=1488,48px)` · 원본 `data/content/items.json:16708`
 
 ### amulet_of_silent_echoes
 
@@ -1635,7 +1635,7 @@
 - 값 230 gp · 무게 0.05 kg
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 저녁의 집 물품)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#615(x=336,y=912,48px)` · 원본 `data/content/items.json:16852`
+- 아이콘 `assets/icons/items.png#616(x=384,y=912,48px)` · 원본 `data/content/items.json:16852`
 
 ### amulet_of_the_glamoured_mind
 
@@ -1668,7 +1668,7 @@
 - 값 210 gp · 무게 0.05 kg
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 저녁의 집 물품)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#985(x=1200,y=1440,48px)` · 원본 `data/content/items.json:16971`
+- 아이콘 `assets/icons/items.png#986(x=1248,y=1440,48px)` · 원본 `data/content/items.json:16971`
 
 ### olunes_little_bell
 
@@ -1679,7 +1679,7 @@
 - 값 160 gp · 무게 0.1 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: [올루네 사원](../02_World_and_Maps/olune_sanctum.md): 물체·상자 `ringer_chest`
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#547(x=144,y=816,48px)` · 원본 `data/content/items.json:25053`
+- 아이콘 `assets/icons/items.png#547(x=144,y=816,48px)` · 원본 `data/content/items.json:25068`
 
 ### evening_bell_pendant
 
@@ -1734,7 +1734,7 @@
 - 값 340 gp · 무게 0.5 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md): 물체·상자 `gallery_chest`(잠김 DC 10)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#896(x=0,y=1344,48px)` · 원본 `data/content/regions/greyear_warren_items.json:7`
+- 아이콘 `assets/icons/items.png#897(x=48,y=1344,48px)` · 원본 `data/content/regions/greyear_warren_items.json:7`
 
 ### greyear_charm
 
@@ -1778,7 +1778,7 @@
 - 값 260 gp · 무게 0.2 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: 대화 [lm_bern/gloves](../04_Dialogue_Database/lm_bern.md#node-gloves) 선택지 1
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#685(x=624,y=1008,48px)` · 원본 `data/content/regions/lent_market_items.json:8`
+- 아이콘 `assets/icons/items.png#686(x=672,y=1008,48px)` · 원본 `data/content/regions/lent_market_items.json:8`
 
 ### guild_seal
 
@@ -1800,7 +1800,7 @@
 - 값 300 gp · 무게 0.9 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: 대화 [lm_berge/prize](../04_Dialogue_Database/lm_berge.md#node-prize) 선택지 2
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#693(x=1008,y=1008,48px)` · 원본 `data/content/regions/lent_market_items.json:12`
+- 아이콘 `assets/icons/items.png#694(x=1056,y=1008,48px)` · 원본 `data/content/regions/lent_market_items.json:12`
 
 ### houndmasters_hood
 
@@ -1844,7 +1844,7 @@
 - 값 300 gp · 무게 0.2 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: 대화 [lg_roen/stays](../04_Dialogue_Database/lg_roen.md#node-stays) 선택지 1
 - 쓰는 곳: 장비하면 효과; 선택하면 건넴 — 대화 [lg_bask/sell_full](../04_Dialogue_Database/lg_bask.md#node-sell_full) 선택지 1
-- 아이콘 `assets/icons/items.png#644(x=192,y=960,48px)` · 원본 `data/content/regions/lightless_gaol_items.json:8`
+- 아이콘 `assets/icons/items.png#645(x=240,y=960,48px)` · 원본 `data/content/regions/lightless_gaol_items.json:8`
 
 ### condemned_hood
 
@@ -1888,7 +1888,7 @@
 - 값 280 gp · 무게 0.1 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: 대화 [nh_wyvern/calm](../04_Dialogue_Database/nh_wyvern.md#node-calm) 선택지 1
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#1010(x=864,y=1488,48px)` · 원본 `data/content/regions/noonhold_items.json:9`
+- 아이콘 `assets/icons/items.png#1011(x=912,y=1488,48px)` · 원본 `data/content/regions/noonhold_items.json:9`
 
 ### thousand_step_sandals
 
@@ -1899,7 +1899,7 @@
 - 값 90 gp · 무게 0.4 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: 대화 [nh_hesta/home](../04_Dialogue_Database/nh_hesta.md#node-home) 선택지 1
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#948(x=960,y=1392,48px)` · 원본 `data/content/regions/noonhold_items.json:10`
+- 아이콘 `assets/icons/items.png#949(x=1008,y=1392,48px)` · 원본 `data/content/regions/noonhold_items.json:10`
 
 ### noon_lens
 
@@ -1921,7 +1921,7 @@
 - 값 400 gp · 무게 0.2 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: 대화 [sw_ain/signal](../04_Dialogue_Database/sw_ain.md#node-signal) 선택지 1; 대화 [sw_ain/ashore](../04_Dialogue_Database/sw_ain.md#node-ashore) 선택지 1; 대화 [sw_ain/isern](../04_Dialogue_Database/sw_ain.md#node-isern) 선택지 1
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#906(x=480,y=1344,48px)` · 원본 `data/content/regions/starwreck_items.json:5`
+- 아이콘 `assets/icons/items.png#907(x=528,y=1344,48px)` · 원본 `data/content/regions/starwreck_items.json:5`
 
 ### navigators_coat
 
@@ -1943,4 +1943,4 @@
 - 값 520 gp · 무게 0.3 kg · 상점 무작위 진열에서 빠짐(unique)
 - 얻는 곳: [별배 무덤](../02_World_and_Maps/starwreck.md): 물체·상자 `starheart`; 대화 [sw_ain/isern](../04_Dialogue_Database/sw_ain.md#node-isern) 선택지 1
 - 쓰는 곳: 장비하면 효과; 선택하면 건넴 — 대화 [sw_madi/greet](../04_Dialogue_Database/sw_madi.md#node-greet) 선택지 4
-- 아이콘 `assets/icons/items.png#914(x=864,y=1344,48px)` · 원본 `data/content/regions/starwreck_items.json:10`
+- 아이콘 `assets/icons/items.png#915(x=912,y=1344,48px)` · 원본 `data/content/regions/starwreck_items.json:10`

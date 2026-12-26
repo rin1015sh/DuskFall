@@ -111,18 +111,18 @@
 
 ### 조우 덧붙임(증원·정예·전리품)
 
-**er_ambush** 구역 「바위 협로」 `data/content/encounters.json:37`
+**er_ambush** 구역 「바위 협로」 `data/content/encounters.json:40`
 
 - 3라운드 증원(난이도 hard 이상, `sayra`가 살아 있으면): 재망토 기사 ×1 — 예고 「재망토 부관이 손가락을 물고 휘파람을 붑니다. 부관을 쓰러뜨리지 않으면 바위 뒤에서 기사가 옵니다」 → 「바위 뒤에서 재망토 기사가 나와 합류합니다」
 - 전리품: [성큼걸음 반지](../07_Item_and_Equipment_Database/magic_accessories.md#striders_band) — `ashcloak_nw_a`가 지님
 
-**er_wreck** 구역 「불탄 마차 행렬」 `data/content/encounters.json:43`
+**er_wreck** 구역 「불탄 마차 행렬」 `data/content/encounters.json:46`
 
 - 어려운 난이도 정예 배율 {"hp": 1.4, "dmg": 1.85, "hit": 2}
 - 2라운드 증원(난이도 normal 이상): 늘어진 그림자 ×2 — 예고 「불탄 마차의 그림자가 마차보다 깁니다. 게다가 아직도 길어지고 있습니다」 → 「불탄 마차 밑에서 그림자들이 더 늘어져 나옵니다」
 - 3라운드 증원(난이도 hard 이상): 늘어진 그림자 ×1 — 예고 「불탄 마차의 그림자가 마차보다 깁니다. 게다가 아직도 길어지고 있습니다」 → 「재 속에서 그림자가 일어섭니다」
 
-**er_den** 구역 「늑대 굴」 `data/content/encounters.json:49`
+**er_den** 구역 「늑대 굴」 `data/content/encounters.json:52`
 
 - 어려운 난이도 정예 배율 {"hp": 1.25, "dmg": 1.5, "hit": 1}
 - 2라운드 증원(난이도 normal 이상): 늑대 ×2 — 예고 「굴 밖에서 다른 울음소리가 답합니다. 사냥 나간 늑대들이 돌아오고 있습니다」 → 「사냥 나갔던 늑대들이 굴로 돌아옵니다」
@@ -293,6 +293,7 @@
 | [늑대 가죽](../07_Item_and_Equipment_Database/item_material.md#wolf_pelt) | 시체 — 다이어 울프 `den_alpha`<br>시체 — 늑대 2명(총 ×2)<br>증원 시체 — 늑대(조우 `er_den`) |
 | [도약꾼의 반지](../07_Item_and_Equipment_Database/magic_accessories.md#leapers_ring) | 정해진 상자 `gorge_strongbox` |
 | [말린 소시지 꿰미](../07_Item_and_Equipment_Database/item_food.md#dried_sausage_links) | 물체·상자 `wreck_spill` |
+| [묽은 죽](../07_Item_and_Equipment_Database/item_food.md#gruel) | 대화 [kiln_couple/eaten](../04_Dialogue_Database/kiln_couple.md#node-eaten) |
 | [병사의 허리띠 고리](../07_Item_and_Equipment_Database/item_material.md#soldier_buckle) | 시체 — 재망토 기사 2명(총 ×2)<br>증원 시체 — 재망토 기사(조우 `er_ambush`) |
 | [보호의 망토](../07_Item_and_Equipment_Database/magic_accessories.md#cloak_of_protection) | 물체·상자 `den_hoard` |
 | [부장 은화](../07_Item_and_Equipment_Database/item_material.md#grave_silver) | 시체 — 늘어진 그림자 3명(총 ×4)<br>증원 시체 — 늘어진 그림자(조우 `er_wreck`) ×2 |

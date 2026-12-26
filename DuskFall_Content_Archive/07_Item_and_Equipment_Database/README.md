@@ -1,6 +1,6 @@
 # 아이템과 장비 데이터베이스
 
-총 1015종(아이템 967, 기본 무기 35, 기본 갑옷 13). 엔진이 몬스터마다 만들어 내는 시체 물건(`corpse_*`) 128종은 콘텐츠가 아니라 자동 생성물이라 목록에서 뺐다.
+총 1016종(아이템 968, 기본 무기 35, 기본 갑옷 13). 엔진이 몬스터마다 만들어 내는 시체 물건(`corpse_*`) 128종은 콘텐츠가 아니라 자동 생성물이라 목록에서 뺐다.
 
 파일: [items.json](items.json) · [items.csv](items.csv) · [item_sources.csv](item_sources.csv) · [shops.md](shops.md) · [alchemy.md](alchemy.md) · [loot_rules.md](loot_rules.md)
 
@@ -16,8 +16,8 @@
 | [마법 갑옷·방패](magic_armor.md) | 96 | 16 | 79 | 1 |
 | [마법 장신구(머리·망토·장갑·장화·목걸이·반지)](magic_accessories.md) | 176 | 85 | 90 | 1 |
 | [도구·잡화](item_gear.md) | 50 | 24 | 0 | 26 |
-| [음식(야영 보급품)](item_food.md) | 182 | 10 | 0 | 172 |
-| [이야기 물건](item_misc.md) | 4 | 3 | 0 | 1 |
+| [음식(야영 보급품)](item_food.md) | 182 | 11 | 0 | 171 |
+| [이야기 물건](item_misc.md) | 5 | 4 | 0 | 1 |
 | [연금술 재료](item_material.md) | 32 | 29 | 0 | 3 |
 | [기본 무기·갑옷](basic_weapons_armor.md) | 48 | 29 | 0 | 19 |
 
@@ -30,8 +30,9 @@
 | [빨간 사과](../07_Item_and_Equipment_Database/item_food.md#red_apple) | [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 할다 `halda` ×2 — 조건: `act1_refugees_saved` 그리고 꺼짐(`bell_5`); [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 고요골 사람 2명(총 ×2); [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 치유사 유니 `yuni_mill` — 조건: `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `gate_crate` ×5; [왕도 칼레단](../02_World_and_Maps/calledan.md): 품·시체 — 할다 `halda` ×2 — 조건: `bell_5` 그리고 `act1_refugees_saved` 그리고 꺼짐(`dead_halda`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 품·시체 — 늦게 온 상인 `inn_keeper_other` — 조건: 꺼짐(`act1_refugees_saved`) 그리고 `dead_orel` | 품에서 훔치면 쪽지 글이 나옴 — pocket `halda` |
 | [수면 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_sleep) | [호박 평원](../02_World_and_Maps/amber_fields.md): 물체·상자 `house_offering_box`(잠김 DC 15) ×2; [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 오렐 수사 `orel` — 조건: `act1_refugees_given` 그리고 꺼짐(`dead_orel`); [바르탄 영지](../02_World_and_Maps/vartan_march.md): 품·시체 — 오렐 수사 `orel`; 상점 「저녁의 집 물품」 재고 ×3; 연금술: 흘린 한 시간 ×3, 저녁 향 ×3 | 품에서 훔치면 쪽지 글이 나옴 — pocket `orel` |
 | [기본 독](../07_Item_and_Equipment_Database/item_gear.md#basic_poison) | [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 정원지기 수사 `gardener`; 상점 「캠프 보급관」 재고 ×2; 상점 「저녁의 집 물품」 재고 ×3; 연금술: 독샘 ×3, 짐승 송곳니 ×1 | 품에서 훔치면 쪽지 글이 나옴 — pocket `odd_gardener` |
+| [약탈자 상자의 열쇠](../07_Item_and_Equipment_Database/item_misc.md#raider_key) | [무너진 초소](../02_World_and_Maps/fallen_watch.md): 이름 있는 전리품 — 오우거 `cliff_ogre_a` | 자물쇠 `raider_chest`의 열쇠 — [무너진 초소](../02_World_and_Maps/fallen_watch.md) 물체·장치 `raider_chest` |
 | [새벽 조각](../07_Item_and_Equipment_Database/item_misc.md#dawn_shard) | [호박 평원](../02_World_and_Maps/amber_fields.md): 살펴보기 「유리 흙」 성공; 대화 [marok_camp/truce](../04_Dialogue_Database/marok_camp.md#node-truce) | 대화에서 건넴(노드 `torvan_rine/shard`) — 대화 [torvan_rine/shard](../04_Dialogue_Database/torvan_rine.md#node-shard); 대화에서 건넴(노드 `torvan_rine_alone/shard`) — 대화 [torvan_rine_alone/shard](../04_Dialogue_Database/torvan_rine_alone.md#node-shard) |
-| [시간 모래 한 줌](../07_Item_and_Equipment_Database/item_gear.md#hourglass_sand) | [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `yard_goods`; [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `sift_chest`(잠김 DC 15) ×2; [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `archive_chest`(잠김 DC 15); [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `hours_chest`(잠김 DC 15) ×2; [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 밀을 파는 사람 `folk_0` — 조건: 모두 꺼짐(`lm_uprising` 또는 `lm_market_freed`); [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 짐꾼 `folk_2` — 조건: 모두 꺼짐(`lm_uprising` 또는 `lm_market_freed`) | 품에서 훔치면 쪽지 글이 나옴 — pocket `vello` |
+| [시간 모래 한 줌](../07_Item_and_Equipment_Database/item_gear.md#hourglass_sand) | [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `yard_goods`; [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `sift_chest`(잠김 DC 15) ×2; [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `archive_chest`(잠김 DC 15); [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `hours_chest`(잠김 DC 15) ×2; [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 밀을 파는 사람 `folk_0` — 조건: (`lm_market_freed` 또는 꺼짐(`lm_uprising`)); [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 짐꾼 `folk_2` — 조건: (`lm_market_freed` 또는 꺼짐(`lm_uprising`)) | 품에서 훔치면 쪽지 글이 나옴 — pocket `vello` |
 | [첫 시간](../07_Item_and_Equipment_Database/magic_accessories.md#first_hour) | 대화 [lm_ring_talk/start](../04_Dialogue_Database/lm_ring_talk.md#node-start) 선택지 1 | 선택하면 건넴 — 대화 [lm_salome/giveback](../04_Dialogue_Database/lm_salome.md#node-giveback) 선택지 1; 선택하면 건넴 — 대화 [lm_trick/given](../04_Dialogue_Database/lm_trick.md#node-given) 선택지 1; 선택하면 건넴 — 대화 [lm_trick/gift](../04_Dialogue_Database/lm_trick.md#node-gift) 선택지 1 |
 | [로엔의 판결문](../07_Item_and_Equipment_Database/magic_accessories.md#roens_verdict) | 대화 [lg_roen/stays](../04_Dialogue_Database/lg_roen.md#node-stays) 선택지 1 | 선택하면 건넴 — 대화 [lg_bask/sell_full](../04_Dialogue_Database/lg_bask.md#node-sell_full) 선택지 1 |
 | [감방 열쇠 뭉치](../07_Item_and_Equipment_Database/item_misc.md#lg_cell_keys) | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md): 물체·상자 `key_board` | 자물쇠 `drain_wicket`의 열쇠 — [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `drain_wicket`; 자물쇠 `cell_havel`의 열쇠 — [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `cell_havel`; 자물쇠 `cell_siena`의 열쇠 — [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `cell_siena`; 자물쇠 `cell_empty`의 열쇠 — [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `cell_empty`; 자물쇠 `cell_pavel`의 열쇠 — [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `cell_pavel`; 자물쇠 `cell_miro`의 열쇠 — [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `cell_miro`; 자물쇠 `store_door`의 열쇠 — [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `store_door`; 자물쇠 `question_door`의 열쇠 — [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `question_door`; 자물쇠 `deep_door`의 열쇠 — [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `deep_door` |
@@ -298,7 +299,6 @@
 | [단단한 치즈 조각](../07_Item_and_Equipment_Database/item_food.md#hard_cheese_wedge) | 음식(야영 보급) | 일반 | 2 |
 | [흰 버섯](../07_Item_and_Equipment_Database/item_food.md#white_mushroom) | 음식(야영 보급) | 일반 | 2 |
 | [생선 머리](../07_Item_and_Equipment_Database/item_food.md#fish_head) | 음식(야영 보급) | 일반 | 1 |
-| [묽은 죽](../07_Item_and_Equipment_Database/item_food.md#gruel) | 음식(야영 보급) | 일반 | 1 |
 | [먹다 남은 사과](../07_Item_and_Equipment_Database/item_food.md#half_eaten_apple) | 음식(야영 보급) | 일반 | 1 |
 | [이상한 남은 음식](../07_Item_and_Equipment_Database/item_food.md#odd_leftovers) | 음식(야영 보급) | 일반 | 1 |
 | [라즈베리](../07_Item_and_Equipment_Database/item_food.md#raspberry) | 음식(야영 보급) | 일반 | 1 |

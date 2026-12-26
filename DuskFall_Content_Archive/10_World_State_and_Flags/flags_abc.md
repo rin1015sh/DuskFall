@@ -745,6 +745,7 @@
 - 바꿈: 대화 [recruit_bruna/greet](../04_Dialogue_Database/recruit_bruna.md#node-greet) 선택지 4 — 선택지 조건
 - 바꿈: 퀘스트 [사당의 무덤](../05_Quest_Database/shrine_graves.md) — 퀘스트 시작
 - 바꿈: 퀘스트 [사당의 무덤](../05_Quest_Database/shrine_graves.md) — 퀘스트 단계 fight
+- 바꿈: 퀘스트 [사당의 무덤](../05_Quest_Database/shrine_graves.md) — 퀘스트 단계 laid (완료)
 
 ## bruna_goddess_released
 
@@ -824,6 +825,7 @@
 - 켬: 대화 [recruit_bruna/song_success](../04_Dialogue_Database/recruit_bruna.md#node-song_success) 「(노래를 따라 부른다)」 (조건 `knows_olune`; 종교(지능) DC 13 성공) · `data/dialogues/recruit_bruna.json:310`
 - 켬: 대화 [recruit_bruna/after_fight](../04_Dialogue_Database/recruit_bruna.md#node-after_fight) 「다 눕혔어요. 이제 삽 내려놔도 돼요.」 (조건 `bruna_fight_together`) · `data/dialogues/recruit_bruna.json:345`
 - 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)(`bruna`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [사당의 무덤](../05_Quest_Database/shrine_graves.md) — 퀘스트 단계 laid (완료)
 - 바꿈: 퀘스트 [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md) — 퀘스트 시작
 - 바꿈: 에필로그 `bruna` — 에필로그 묶음 bruna
 
@@ -842,6 +844,7 @@
 - 바꿈: 대화 [cloister_song/greet](../04_Dialogue_Database/cloister_song.md#node-greet) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [cloister_song/greet](../04_Dialogue_Database/cloister_song.md#node-greet) 선택지 2 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 퀘스트 [사당의 무덤](../05_Quest_Database/shrine_graves.md) — 퀘스트 단계 song (완료)
+- 바꿈: 퀘스트 [사당의 무덤](../05_Quest_Database/shrine_graves.md) — 퀘스트 단계 laid (완료)(꺼져 있어야 함)
 
 ## bruna_told_brewery
 

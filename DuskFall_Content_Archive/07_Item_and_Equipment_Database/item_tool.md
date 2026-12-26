@@ -10,7 +10,7 @@
 - 얻는 곳: [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 거간꾼 트릭 `trick` — 조건: 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`); [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 트릭의 칼잡이 2명(총 ×2); 상점 「캠프 보급관」 재고 ×2; 상점 「느린 해 여관 물건」 재고 ×2; 상점 「이름 없는 가게」 재고 ×4; 상점 「레나의 베틀 가게」 재고; 상점 「조합 가게」 재고 ×2; 상점 「조합 가게(지분 가진 이)」 재고 ×2; 상점 「빚꾼들의 장」 재고 ×2; 상점 「마디의 유리 자루」 재고; [무너진 초소](../02_World_and_Maps/fallen_watch.md): 새 게임 시작 소지품
 - 개발용 맵에만 있는 자리: test_arena
 - 쓰는 곳: 팔기만 할 수 있음
-- 아이콘 `assets/icons/items.png#945(x=816,y=1392,48px)` · 원본 `data/content/items.json:135`
+- 아이콘 `assets/icons/items.png#946(x=864,y=1392,48px)` · 원본 `data/content/items.json:135`
 
 ### trap_disarm_kit
 
@@ -19,4 +19,4 @@
 - 값 25 gp · 무게 0.45 kg
 - 얻는 곳: 상점 「캠프 보급관」 재고 ×2; 상점 「이름 없는 가게」 재고 ×2; [무너진 초소](../02_World_and_Maps/fallen_watch.md): 새 게임 시작 소지품
 - 쓰는 곳: 팔기만 할 수 있음
-- 아이콘 `assets/icons/items.png#959(x=1488,y=1392,48px)` · 원본 `data/content/items.json:149`
+- 아이콘 `assets/icons/items.png#960(x=0,y=1440,48px)` · 원본 `data/content/items.json:149`

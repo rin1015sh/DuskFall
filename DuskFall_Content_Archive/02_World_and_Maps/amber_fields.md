@@ -345,41 +345,41 @@
 
 ### 조우 덧붙임(증원·정예·전리품)
 
-**af_crater** 구역 「떨어진 해 구덩이」 `data/content/encounters.json:71`
+**af_crater** 구역 「떨어진 해 구덩이」 `data/content/encounters.json:74`
 
 - 어려운 난이도 정예 배율 {"hp": 1.35, "dmg": 1.7, "hit": 1}
 - 2라운드 증원(난이도 normal 이상): 호박 망령 ×2 — 예고 「구덩이 가장자리에서 흙이 굴러떨어집니다. 누가 내려오고 있습니다」 → 「구덩이 비탈로 망령들이 내려옵니다」
 - 3라운드 증원(난이도 hard 이상): 호박 망령 ×2 — 예고 「구덩이 가장자리에서 흙이 굴러떨어집니다. 누가 내려오고 있습니다」 → 「비탈 양쪽에서 망령이 하나씩 더 내려옵니다」
 
-**af_wraiths_b** 구역 「field_wraiths_b」 `data/content/encounters.json:77`
+**af_wraiths_b** 구역 「field_wraiths_b」 `data/content/encounters.json:80`
 
 - 어려운 난이도 정예 배율 {"hp": 1.1, "dmg": 1.2, "hit": 0}
 - 3라운드 증원(난이도 normal 이상): 호박 망령 ×2 — 예고 「바람도 없는데 굳은 밀이 서걱거립니다」 → 「굳은 밀 사이에서 망령들이 걸어 나옵니다」
 
-**af_ashcloak_camp** 구역 「재망토 야영지」 `data/content/encounters.json:82`
+**af_ashcloak_camp** 구역 「재망토 야영지」 `data/content/encounters.json:85`
 
 - 전리품: [재기수의 장궁](../07_Item_and_Equipment_Database/magic_weapons.md#ashrider_longbow) — `ashcloak_camp_0`가 지님
 
-**af_ashcloak_hunt** 구역 「ashcloak_hunt」 `data/content/encounters.json:85`
+**af_ashcloak_hunt** 구역 「ashcloak_hunt」 `data/content/encounters.json:88`
 
 - 어려운 난이도 정예 배율 {"hp": 1.05, "dmg": 1.1, "hit": 0}
 - 3라운드 증원(난이도 hard 이상, `hunt_avenger_0`가 살아 있으면): 재망토 고참 기사 ×1 — 예고 「재망토 하나가 칼등으로 바위를 세 번 칩니다. 그자를 쓰러뜨리지 않으면 뒤처진 기사가 옵니다」 → 「뒤처졌던 기사가 협곡으로 들어섭니다」
 - 전리품: [잊힌 명장의 건틀릿](../07_Item_and_Equipment_Database/magic_accessories.md#forgotten_masterwork_gauntlets) — `hunt_avenger_0`가 지님
 
-**af_debt** 구역 「debt_ambush」 `data/content/encounters.json:91`
+**af_debt** 구역 「debt_ambush」 `data/content/encounters.json:94`
 
 - 어려운 난이도 정예 배율 {"hp": 1.4, "dmg": 1.85, "hit": 2}
 - 3라운드 증원(난이도 normal 이상, `fenel`가 살아 있으면): 영지 경비 ×2 — 예고 「페넬이 장부를 덮고 손을 듭니다. 페넬을 쓰러뜨리지 않으면 뒷길을 막던 이들이 옵니다」 → 「뒷길을 막고 있던 경비 둘이 다가옵니다」
 - 3라운드 증원(난이도 hard 이상, `fenel`가 살아 있으면): 사제 시종 ×1, 영지 경비 ×1 — 예고 「페넬이 장부를 덮고 손을 듭니다. 페넬을 쓰러뜨리지 않으면 뒷길을 막던 이들이 옵니다」 → 「수금하러 온 사람이 둘 더 옵니다」
 - 전리품: [치유의 단어 목걸이](../07_Item_and_Equipment_Database/magic_accessories.md#amulet_of_mending_words) — `fenel`가 지님
 
-**af_lamps** 구역 「꺼진 등불 길」 `data/content/encounters.json:98`
+**af_lamps** 구역 「꺼진 등불 길」 `data/content/encounters.json:101`
 
 - 어려운 난이도 정예 배율 {"hp": 1.5, "dmg": 1.95, "hit": 2}
 - 2라운드 증원(난이도 normal 이상): 늘어진 그림자 ×3 — 예고 「땅에 누운 가로등 그림자가 가로등보다 많습니다」 → 「꺼진 등불마다 그림자가 하나씩 떨어집니다」
 - 3라운드 증원(난이도 hard 이상): 깊은 그림자 ×1 — 예고 「땅에 누운 가로등 그림자가 가로등보다 많습니다」 → 「그림자들이 하나로 뭉쳐 짙어집니다」
 
-**af_royal_road** 구역 「멈춘 축제 행렬」 `data/content/encounters.json:104`
+**af_royal_road** 구역 「멈춘 축제 행렬」 `data/content/encounters.json:107`
 
 - 3라운드 증원(난이도 normal 이상, `rr_house_0`가 살아 있으면): 황혼 물든 마법사 ×1, 사제 시종 ×1 — 예고 「마법사 하나가 호박빛 불꽃을 쏘아 올립니다. 그자를 쓰러뜨리지 않으면 언덕 너머에서 더 옵니다」 → 「저녁의 집 사람들이 언덕을 넘어옵니다」
 - 3라운드 증원(난이도 normal 이상, `rr_hound_0`가 있으면): 황혼 사냥개 ×1 — 예고 「사냥개 하나가 먼 데를 보고 짖습니다. 그놈을 쓰러뜨리지 않으면 한 마리가 더 따라옵니다」 → 「사냥개 한 마리가 더 냄새를 맡고 찾아옵니다」

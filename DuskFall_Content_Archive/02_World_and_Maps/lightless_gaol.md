@@ -141,7 +141,7 @@
 
 `evidence_vault` · 구역 · `data/maps/lightless_gaol.json:622`
 
-- 사람: [수금 수사 페넬](../03_NPC_Database/fenel.md) (꺼짐(`fenel_vault_done`) 그리고 꺼짐(`lg_gate_up`) 그리고 모두 꺼짐(`dead_fenel` 또는 `spared_fenel`))
+- 사람: [수금 수사 페넬](../03_NPC_Database/fenel.md) (꺼짐(`fenel_vault_done`) 그리고 꺼짐(`lg_gate_up`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)))
 - 살펴볼 것: 압수품 선반(조사 DC 12)
 - 물체·장치: 상자·담긴 물건(잠김) 1개(`royal_seizures`)
 
@@ -188,7 +188,7 @@
 
 `gaol_cellar` · 층·지하·굴 · 어두움 · `data/maps/lightless_gaol.json:1`
 
-- 사람: [등지기 베라](../03_NPC_Database/lg_vera.md) (꺼짐(`lg_free_vera`) 그리고 `lg_water_dry` 그리고 꺼짐(`dead_lg_vera`)); [형리 타울](../03_NPC_Database/lg_taul.md) (꺼짐(`lg_taul_oath`) 그리고 꺼짐(`lg_taul_wild`) 그리고 꺼짐(`lg_taul_ended`) 그리고 꺼짐(`dead_lg_taul`)); [수금 수사 페넬](../03_NPC_Database/fenel.md) (꺼짐(`fenel_vault_done`) 그리고 꺼짐(`lg_gate_up`) 그리고 모두 꺼짐(`dead_fenel` 또는 `spared_fenel`))
+- 사람: [등지기 베라](../03_NPC_Database/lg_vera.md) (꺼짐(`lg_free_vera`) 그리고 `lg_water_dry` 그리고 꺼짐(`dead_lg_vera`)); [형리 타울](../03_NPC_Database/lg_taul.md) (꺼짐(`lg_taul_oath`) 그리고 꺼짐(`lg_taul_wild`) 그리고 꺼짐(`lg_taul_ended`) 그리고 꺼짐(`dead_lg_taul`)); [수금 수사 페넬](../03_NPC_Database/fenel.md) (꺼짐(`fenel_vault_done`) 그리고 꺼짐(`lg_gate_up`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)))
 - 적: 물 밑의 죄수 ×4 (`lg_water_dry`)
 - 살펴볼 것: 압수품 선반(조사 DC 12), 문에 새긴 글(통찰 DC 13)
 - 물체·장치: 문(잠김) 2개(`vault_door`, `deep_door`); 문 1개(`last_door`); 장치 11개(`nine_1`, `nine_2`, `nine_3`, `nine_4`, `nine_5`, `nine_6`, `nine_7`, `nine_8` 등); 상자·담긴 물건(잠김) 1개(`royal_seizures`); 상자·담긴 물건 1개(`deep_crate`)
@@ -243,7 +243,7 @@
 | [등불 간수](../03_NPC_Database/lightless_gaol__upper_a.md) | (이름 없는 구역 `gaol_upper`) | 157,12 | lg_upper | 꺼짐(`lg_riot`) 그리고 꺼짐(`lg_gate_up`) | [lg_turnkey](../04_Dialogue_Database/lg_turnkey.md) | `323` |
 | [등불 간수](../03_NPC_Database/lightless_gaol__upper_a.md) | 간수장의 방 | 165,4 | lg_upper | 꺼짐(`lg_gate_up`) | [lg_turnkey](../04_Dialogue_Database/lg_turnkey.md) | `335` |
 | [간수장 바스크](../03_NPC_Database/lg_bask.md) | 간수장의 방 | 170,6 | lg_upper | 꺼짐(`lg_gate_up`) 그리고 꺼짐(`dead_lg_bask`) | [lg_bask](../04_Dialogue_Database/lg_bask.md) | `346` |
-| [수금 수사 페넬](../03_NPC_Database/fenel.md) | 왕의 압수품 | 199,5 | house_debt | 꺼짐(`fenel_vault_done`) 그리고 꺼짐(`lg_gate_up`) 그리고 모두 꺼짐(`dead_fenel` 또는 `spared_fenel`) | [fenel_vault](../04_Dialogue_Database/fenel_vault.md) | `406` |
+| [수금 수사 페넬](../03_NPC_Database/fenel.md) | 왕의 압수품 | 199,5 | house_debt | 꺼짐(`fenel_vault_done`) 그리고 꺼짐(`lg_gate_up`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)) | [fenel_vault](../04_Dialogue_Database/fenel_vault.md) | `406` |
 
 ### 굳은 사람·장면 인물(그림만 있고 대화하지 않는 인물)
 
@@ -487,7 +487,7 @@
 | [`lg_taul_oath`](../10_World_State_and_Flags/flags_klmn.md#lg_taul_oath) | 사라짐: 형리 타울; 나타남: 형리 타울 |
 | [`lg_taul_wild`](../10_World_State_and_Flags/flags_klmn.md#lg_taul_wild) | 사라짐: 형리 타울; 나타남: 형리 타울 |
 | [`lg_water_dry`](../10_World_State_and_Flags/flags_klmn.md#lg_water_dry) | 나타남: 등지기 베라; 나타남: 물 밑의 죄수 ×4 |
-| [`spared_fenel`](../10_World_State_and_Flags/flags_stuv.md#spared_fenel) | 사라짐: 수금 수사 페넬 |
+| [`spared_fenel`](../10_World_State_and_Flags/flags_stuv.md#spared_fenel) | 나타남: 수금 수사 페넬 |
 
 - 버티기 전투(구역 「큰 배수로」): 4라운드. 조건 `lg_gate_up`. 예고 「사슬 끄는 소리가 뒤에서 온다 — 네 라운드를 버티거나 수문 밖으로 달려라」 → 끝 「마지막 사람이 수문을 빠져나갔습니다. 등불들이 멈칫하더니 돌아섭니다」 → 켜지는 깃발 [`lg_held`](../10_World_State_and_Flags/flags_klmn.md#lg_held)
 - 빠져나갈 수 있는 전투(구역 「큰 배수로」, 세력 `lg_pursuit`): 켜짐 lg_fled 꺼짐 없음
@@ -502,7 +502,7 @@
 | 종류 | 이름 | 언제 |
 |---|---|---|
 | 대화 | [dead_gaol_eight](../04_Dialogue_Database/dead_gaol_eight.md) | 자리·물건에 말 걸기(살펴보기):  살펴보기 `gate_dead` — `corpse` 그리고 꺼짐(`dead_gaol_eight_done`) |
-| 대화 | [fenel_vault](../04_Dialogue_Database/fenel_vault.md) | 의 수금 수사 페넬에게 말 걸기(칸 199,5) — 꺼짐(`fenel_vault_done`) 그리고 꺼짐(`lg_gate_up`) 그리고 모두 꺼짐(`dead_fenel` 또는 `spared_fenel`) |
+| 대화 | [fenel_vault](../04_Dialogue_Database/fenel_vault.md) | 의 수금 수사 페넬에게 말 걸기(칸 199,5) — 꺼짐(`fenel_vault_done`) 그리고 꺼짐(`lg_gate_up`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)) |
 | 대화 | [lg_bask](../04_Dialogue_Database/lg_bask.md) | 의 간수장 바스크에게 말 걸기(칸 170,6) — 꺼짐(`lg_gate_up`) 그리고 꺼짐(`dead_lg_bask`) |
 | 대화 | [lg_descend](../04_Dialogue_Database/lg_descend.md) | 구역 진입:  구역 「우물 바닥」(`well_bottom`) — 꺼짐(`lg_gate_up`) |
 | 대화 | [lg_dorna](../04_Dialogue_Database/lg_dorna.md) | 의 서기 도르나에게 말 걸기(칸 154,6) — 꺼짐(`lg_free_dorna`) 그리고 꺼짐(`dead_lg_dorna`) |
@@ -535,13 +535,13 @@
 | [강철 칙령의 건틀릿](../07_Item_and_Equipment_Database/magic_accessories.md#gauntlet_of_the_iron_decree) | 이름 있는 전리품 — 등불 간수 `upper_a` — 조건: 꺼짐(`lg_riot`) 그리고 꺼짐(`lg_gate_up`) |
 | [곤봉](../07_Item_and_Equipment_Database/basic_weapons_armor.md#club) | 품·시체 — 서기 도르나 2명(총 ×2)<br>품·시체 — 재망토 하벨 `havel` — 조건: 꺼짐(`lg_free_havel`) 그리고 꺼짐(`dead_lg_havel`)<br>품·시체 — 심부름꾼 미로 2명(총 ×2)<br>품·시체 — 빵장수 파벨 2명(총 ×2)<br>품·시체 — 판사 로엔 하스트 2명(총 ×2)<br>품·시체 — 노래꾼 시에나 2명(총 ×2)<br>품·시체 — 등지기 베라 2명(총 ×2) |
 | [그늘 두른 가죽 갑옷](../07_Item_and_Equipment_Database/magic_armor.md#shade_cloaked_leather) | 정해진 상자 `drain_chest` |
-| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `yard_crate` ×18<br>물체·상자 `drain_chest`(잠김 DC 15) ×70<br>물체·상자 `store_chest`(잠김 DC 15) ×90<br>물체·상자 `mess_crate` ×14<br>물체·상자 `warden_chest`(잠김 DC 20) ×160<br>물체·상자 `barrack_crate` ×26<br>물체·상자 `royal_seizures`(잠김 DC 0) ×240<br>시체 — 간수장 바스크 2명(총 ×8)<br>시체 — 등불 간수 13명(총 ×58)<br>시체 — 사슬잡이 간수 2명(총 ×15)<br>품·시체 — 서기 도르나 2명(총 ×3)<br>품·시체 — 수금 수사 페넬 `fenel_vault` ×11 — 조건: 꺼짐(`fenel_vault_done`) 그리고 꺼짐(`lg_gate_up`) 그리고 모두 꺼짐(`dead_fenel` 또는 `spared_fenel`)<br>품·시체 — 재망토 하벨 2명(총 ×20)<br>품·시체 — 심부름꾼 미로 2명(총 ×3)<br>품·시체 — 빵장수 파벨 2명(총 ×3)<br>품·시체 — 판사 로엔 하스트 2명(총 ×14)<br>품·시체 — 노래꾼 시에나 2명(총 ×2)<br>품·시체 — 등지기 베라 2명(총 ×2)<br>시체 — 물 밑의 죄수 3명(총 ×10)<br>증원 시체 — 등불 간수(조우 `lg_block`) ×6<br>증원 시체 — 등불 간수(조우 `lg_drain`) ×3<br>증원 시체 — 물 밑의 죄수(조우 `lg_water`) ×2<br>증원 시체 — 등불 간수(조우 `lg_yard`) ×3 |
+| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `yard_crate` ×18<br>물체·상자 `drain_chest`(잠김 DC 15) ×70<br>물체·상자 `store_chest`(잠김 DC 15) ×90<br>물체·상자 `mess_crate` ×14<br>물체·상자 `warden_chest`(잠김 DC 20) ×160<br>물체·상자 `barrack_crate` ×26<br>물체·상자 `royal_seizures`(잠김 DC 0) ×240<br>시체 — 간수장 바스크 2명(총 ×8)<br>시체 — 등불 간수 13명(총 ×58)<br>시체 — 사슬잡이 간수 2명(총 ×15)<br>품·시체 — 서기 도르나 2명(총 ×3)<br>품·시체 — 수금 수사 페넬 `fenel_vault` ×11 — 조건: 꺼짐(`fenel_vault_done`) 그리고 꺼짐(`lg_gate_up`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`))<br>품·시체 — 재망토 하벨 2명(총 ×20)<br>품·시체 — 심부름꾼 미로 2명(총 ×3)<br>품·시체 — 빵장수 파벨 2명(총 ×3)<br>품·시체 — 판사 로엔 하스트 2명(총 ×14)<br>품·시체 — 노래꾼 시에나 2명(총 ×2)<br>품·시체 — 등지기 베라 2명(총 ×2)<br>시체 — 물 밑의 죄수 3명(총 ×10)<br>증원 시체 — 등불 간수(조우 `lg_block`) ×6<br>증원 시체 — 등불 간수(조우 `lg_drain`) ×3<br>증원 시체 — 물 밑의 죄수(조우 `lg_water`) ×2<br>증원 시체 — 등불 간수(조우 `lg_yard`) ×3 |
 | [기름병](../07_Item_and_Equipment_Database/item_gear.md#oil_flask) | 물체·상자 `store_crate` ×2 |
 | [날을 센 나무패](../07_Item_and_Equipment_Database/item_material.md#gaol_tally) | 시체 — 등불 간수 7명(총 ×8)<br>시체 — 사슬잡이 간수 4명(총 ×4)<br>시체 — 물 밑의 죄수 `water_1` ×2 — 조건: `lg_water_dry`<br>증원 시체 — 등불 간수(조우 `lg_block`)<br>증원 시체 — 등불 간수(조우 `lg_drain`)<br>증원 시체 — 물 밑의 죄수(조우 `lg_water`) |
 | [낮을 세던 검](../07_Item_and_Equipment_Database/magic_weapons.md#day_counter) | 물체·상자 `royal_seizures`(잠김 DC 0) |
 | [대검](../07_Item_and_Equipment_Database/basic_weapons_armor.md#greatsword) | 품·시체 — 재망토 하벨 `havel_wait` — 조건: `lg_free_havel` 그리고 꺼짐(`lg_held`) 그리고 꺼짐(`lg_fled`) 그리고 꺼짐(`dead_lg_havel`) |
 | [로엔의 판결문](../07_Item_and_Equipment_Database/magic_accessories.md#roens_verdict) | 대화 [lg_roen/stays](../04_Dialogue_Database/lg_roen.md#node-stays) 선택지 1 |
-| [메이스](../07_Item_and_Equipment_Database/basic_weapons_armor.md#mace) | 품·시체 — 수금 수사 페넬 `fenel_vault` — 조건: 꺼짐(`fenel_vault_done`) 그리고 꺼짐(`lg_gate_up`) 그리고 모두 꺼짐(`dead_fenel` 또는 `spared_fenel`) |
+| [메이스](../07_Item_and_Equipment_Database/basic_weapons_armor.md#mace) | 품·시체 — 수금 수사 페넬 `fenel_vault` — 조건: 꺼짐(`fenel_vault_done`) 그리고 꺼짐(`lg_gate_up`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)) |
 | [보급 꾸러미](../07_Item_and_Equipment_Database/item_food.md#supply_pack) | 물체·상자 `yard_crate`<br>물체·상자 `store_crate`<br>물체·상자 `deep_crate` |
 | [부장 은화](../07_Item_and_Equipment_Database/item_material.md#grave_silver) | 시체 — 간수장 바스크 `bask` ×2 — 조건: 꺼짐(`lg_gate_up`) 그리고 꺼짐(`dead_lg_bask`)<br>시체 — 등불 간수 8명(총 ×11)<br>시체 — 사슬잡이 간수 2명(총 ×3)<br>시체 — 물 밑의 죄수 4명(총 ×7)<br>증원 시체 — 물 밑의 죄수(조우 `lg_water`)<br>증원 시체 — 등불 간수(조우 `lg_yard`) ×2 |
 | [사형수의 두건](../07_Item_and_Equipment_Database/magic_accessories.md#condemned_hood) | 이름 있는 전리품 — 형리 타울 `taul_wild` — 조건: `lg_taul_wild` 그리고 `lg_gate_up` 그리고 꺼짐(`lg_held`) 그리고 꺼짐(`lg_fled`) 그리고 꺼짐(`dead_lg_taul`)<br>대화 [lg_taul/oath](../04_Dialogue_Database/lg_taul.md#node-oath) 선택지 1<br>대화 [lg_taul/ended](../04_Dialogue_Database/lg_taul.md#node-ended) 선택지 1 |

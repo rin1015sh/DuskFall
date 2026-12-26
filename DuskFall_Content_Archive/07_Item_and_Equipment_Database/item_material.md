@@ -10,7 +10,7 @@
 - 값 4 gp · 무게 0.5 kg
 - 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 늑대 2명(총 ×2); [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 증원 시체 — 늑대(조우 `av_farm`); [언덕길](../02_World_and_Maps/ember_road.md): 시체 — 다이어 울프 `den_alpha`; [언덕길](../02_World_and_Maps/ember_road.md): 시체 — 늑대 2명(총 ×2); [언덕길](../02_World_and_Maps/ember_road.md): 증원 시체 — 늑대(조우 `er_den`)
 - 쓰는 곳: 연금술 재료 → 멋진 도약 물약 — recipe `potion_of_glorious_vaulting`; 연금술 재료 → 나무껍질의 영약 — recipe `elixir_of_barkskin`
-- 아이콘 `assets/icons/items.png#1013(x=1008,y=1488,48px)` · 원본 `data/content/loot_items.json:5`
+- 아이콘 `assets/icons/items.png#1014(x=1056,y=1488,48px)` · 원본 `data/content/loot_items.json:5`
 
 ### beast_fang
 
@@ -31,7 +31,7 @@
 - 값 3 gp · 무게 0.1 kg
 - 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 거대 거미 2명(총 ×2); [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 증원 시체 — 거대 거미(조우 `av_grove`) 2명(총 ×2); [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 거대 거미 2명(총 ×2); [왕도 칼레단](../02_World_and_Maps/calledan.md): 증원 시체 — 거대 거미(조우 `ca_sewer`)
 - 쓰는 곳: 연금술 재료 → 깃털 낙하 물약 — recipe `potion_of_feather_fall`; 연금술 재료 → 거미줄 수류탄 — recipe `web_grenade`
-- 아이콘 `assets/icons/items.png#881(x=816,y=1296,48px)` · 원본 `data/content/loot_items.json:41`
+- 아이콘 `assets/icons/items.png#882(x=864,y=1296,48px)` · 원본 `data/content/loot_items.json:41`
 
 ### venom_gland
 
@@ -41,7 +41,7 @@
 - 값 6 gp · 무게 0.1 kg
 - 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 시체 — 와이번 `field_wyvern`; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 증원 시체 — 거대 거미(조우 `av_grove`) 2명(총 ×2); [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 거대 거미 `sewer_spider_3`; [한낮 수도원](../02_World_and_Maps/noonhold.md): 시체 — 벼랑의 푸른 어미 `wyvern_baited` — 조건: `nh_bait_set` 그리고 꺼짐(`nh_wyvern_left`)
 - 쓰는 곳: 연금술 재료 → 해독제 — recipe `antidote`; 연금술 재료 → 산 약병 — recipe `acid_vial`; 연금술 재료 → 기본 독 — recipe `basic_poison`; 연금술 재료 → 간단한 독소 — recipe `simple_toxin`; 연금술 재료 → 어둠 엘프 독 — recipe `dark_elf_poison`
-- 아이콘 `assets/icons/items.png#975(x=720,y=1440,48px)` · 원본 `data/content/loot_items.json:59`
+- 아이콘 `assets/icons/items.png#976(x=768,y=1440,48px)` · 원본 `data/content/loot_items.json:59`
 
 ### wyvern_plume
 
@@ -51,7 +51,7 @@
 - 값 8 gp · 무게 0.1 kg
 - 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 시체 — 와이번 `field_wyvern`; [한낮 수도원](../02_World_and_Maps/noonhold.md): 시체 — 벼랑의 푸른 어미 2명(총 ×2)
 - 쓰는 곳: 연금술 재료 → 깃털 낙하 물약 — recipe `potion_of_feather_fall`; 연금술 재료 → 비행 물약 — recipe `potion_of_flying`
-- 아이콘 `assets/icons/items.png#1017(x=1200,y=1488,48px)` · 원본 `data/content/loot_items.json:77`
+- 아이콘 `assets/icons/items.png#1018(x=1248,y=1488,48px)` · 원본 `data/content/loot_items.json:77`
 
 ### goblin_trinket
 
@@ -72,7 +72,7 @@
 - 값 2 gp · 무게 0.1 kg
 - 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 시체 — 재망토 정찰병 `crater_scout_1` — 조건: 꺼짐(`ashcloak_truce`) 그리고 꺼짐(`ashcloak_allied`); [호박 평원](../02_World_and_Maps/amber_fields.md): 시체 — 마로크 엘스 `marok`; [호박 평원](../02_World_and_Maps/amber_fields.md): 시체 — 재망토 복수조 3명(총 ×3); [호박 평원](../02_World_and_Maps/amber_fields.md): 증원 시체 — 영지 경비(조우 `af_debt`) 2명(총 ×2); [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 재망토 기사 3명(총 ×3); [왕도 칼레단](../02_World_and_Maps/calledan.md): 증원 시체 — 재망토 고참 기사(조우 `ca_square`) 2명(총 ×2); [언덕길](../02_World_and_Maps/ember_road.md): 시체 — 재망토 기사 2명(총 ×2); [언덕길](../02_World_and_Maps/ember_road.md): 증원 시체 — 재망토 기사(조우 `er_ambush`); [바르탄 영지](../02_World_and_Maps/vartan_march.md): 시체 — 사슬에 묶인 회색귀 `chained_greyear_2` — 조건: `goblins_sold`; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 증원 시체 — 호박 망령(조우 `vm_border_watch`); [바르탄 영지](../02_World_and_Maps/vartan_march.md): 증원 시체 — 영지 경비(조우 `vm_manor`) 2명(총 ×2)
 - 쓰는 곳: 연금술 재료 → 연기 화약 폭탄 — recipe `smokepowder_bomb`
-- 아이콘 `assets/icons/items.png#698(x=1248,y=1008,48px)` · 원본 `data/content/loot_items.json:113`
+- 아이콘 `assets/icons/items.png#699(x=1296,y=1008,48px)` · 원본 `data/content/loot_items.json:113`
 
 ### knight_signet
 
@@ -92,7 +92,7 @@
 - 값 1 gp · 무게 0.1 kg
 - 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 산적 2명(총 ×2); [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 증원 시체 — 산적(조우 `av_tower`)
 - 쓰는 곳: 팔기만 할 수 있음
-- 아이콘 `assets/icons/items.png#957(x=1392,y=1392,48px)` · 원본 `data/content/loot_items.json:149`
+- 아이콘 `assets/icons/items.png#958(x=1440,y=1392,48px)` · 원본 `data/content/loot_items.json:149`
 
 ### pawned_ring
 
@@ -142,7 +142,7 @@
 - 값 4 gp · 무게 0.1 kg
 - 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 시체 — 황혼 물든 마법사 `rr_house_0` — 조건: `house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 황혼 물든 마법사 5명(총 ×5); [해시계탑](../02_World_and_Maps/gnomon.md): 시체 — 궁정 마법사 `court_mage_2`; [옛 천문관](../02_World_and_Maps/old_observatory.md): 시체 — 황혼 물든 마법사 2명(총 ×2); [옛 천문관](../02_World_and_Maps/old_observatory.md): 증원 시체 — 황혼 물든 마법사(조우 `ob_calc`); [옛 천문관](../02_World_and_Maps/old_observatory.md): 증원 시체 — 황혼 물든 마법사(조우 `ob_stacks`)
 - 쓰는 곳: 연금술 재료 → 산 약병 — recipe `acid_vial`; 연금술 재료 → 정확의 기름 — recipe `oil_of_accuracy`
-- 아이콘 `assets/icons/items.png#908(x=576,y=1344,48px)` · 원본 `data/content/loot_items.json:239`
+- 아이콘 `assets/icons/items.png#909(x=624,y=1344,48px)` · 원본 `data/content/loot_items.json:239`
 
 ### grave_silver
 
@@ -162,7 +162,7 @@
 - 값 1 gp · 무게 0.1 kg
 - 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 시체 — 호박 망령 6명(총 ×6); [호박 평원](../02_World_and_Maps/amber_fields.md): 시체 — 늘어진 그림자 2명(총 ×2); [호박 평원](../02_World_and_Maps/amber_fields.md): 증원 시체 — 호박 망령(조우 `af_crater`) 2명(총 ×2); [호박 평원](../02_World_and_Maps/amber_fields.md): 증원 시체 — 늘어진 그림자(조우 `af_lamps`) 2명(총 ×2); [호박 평원](../02_World_and_Maps/amber_fields.md): 증원 시체 — 깊은 그림자(조우 `af_lamps`); [호박 평원](../02_World_and_Maps/amber_fields.md): 증원 시체 — 호박 망령(조우 `af_wraiths_b`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 호박 망령 2명(총 ×2); [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 축제 종지기 `fest_wraith_2`; [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 늘어진 그림자 3명(총 ×3); [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 점등인 카일렌 모르 `lamplighter`; [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 깊은 그림자 `west_shade_4`; [왕도 칼레단](../02_World_and_Maps/calledan.md): 증원 시체 — 호박 망령(조우 `ca_festival`) 3명(총 ×3); [왕도 칼레단](../02_World_and_Maps/calledan.md): 증원 시체 — 깊은 그림자(조우 `ca_west_tower`) 2명(총 ×2); [왕도 칼레단](../02_World_and_Maps/calledan.md): 증원 시체 — 깊은 그림자(조우 `gt_lamplighter`); [종골](../02_World_and_Maps/drowned_bells.md): 시체 — 물에 묻힌 사람 3명(총 ×3); [종골](../02_World_and_Maps/drowned_bells.md): 시체 — 물에 묻힌 종장이 하겐 `hagen_rote` — 조건: 꺼짐(`db_hagen_done`); [종골](../02_World_and_Maps/drowned_bells.md): 시체 — 종 울리는 망자 `pit_crier` — 조건: 꺼짐(`db_hagen_done`); [종골](../02_World_and_Maps/drowned_bells.md): 증원 시체 — 물에 묻힌 사람(조우 `db_belfry`); [종골](../02_World_and_Maps/drowned_bells.md): 증원 시체 — 종 울리는 망자(조우 `db_belfry`); [종골](../02_World_and_Maps/drowned_bells.md): 증원 시체 — 물에 묻힌 사람(조우 `db_street`); [언덕길](../02_World_and_Maps/ember_road.md): 시체 — 늘어진 그림자 2명(총 ×2); [해시계탑](../02_World_and_Maps/gnomon.md): 시체 — 호박 망령 3명(총 ×3); [해시계탑](../02_World_and_Maps/gnomon.md): 시체 — 베스페론 `vesperon`; [해시계탑](../02_World_and_Maps/gnomon.md): 증원 시체 — 깊은 그림자(조우 `gn_floor1`); [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md): 시체 — 굴에 돌아온 망령 2명(총 ×2); [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 시체 — 늘어진 그림자 3명(총 ×3); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md): 시체 — 간수장 바스크 `bask_chase` — 조건: `lg_gate_up` 그리고 꺼짐(`lg_dealt`) 그리고 꺼짐(`lg_held`) 그리고 꺼짐(`lg_fled`) 그리고 꺼짐(`dead_lg_bask`); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md): 시체 — 등불 간수 7명(총 ×7); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md): 시체 — 사슬잡이 간수 2명(총 ×2); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md): 시체 — 물 밑의 죄수 2명(총 ×2); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md): 증원 시체 — 등불 간수(조우 `lg_block`); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md): 증원 시체 — 등불 간수(조우 `lg_yard`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 시체 — 재가 된 순례자 4명(총 ×4); [올루네 사원](../02_World_and_Maps/olune_sanctum.md): 시체 — 일어선 사제 3명(총 ×3); [올루네 사원](../02_World_and_Maps/olune_sanctum.md): 증원 시체 — 호박 망령(조우 `os_bell_tower`); [올루네 사원](../02_World_and_Maps/olune_sanctum.md): 증원 시체 — 호박 망령(조우 `os_cloister`) 2명(총 ×2); [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 시체 — 호박 망령 `square_wraith_0` — 조건: 꺼짐(`seventh_anchor_cut`); [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 시체 — 성문 밑에서 굶던 이 `square_wraith_4` — 조건: 꺼짐(`seventh_anchor_cut`); [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 시체 — 늘어진 그림자 2명(총 ×2); [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 증원 시체 — 호박 망령(조우 `sg_square`) 2명(총 ×2); [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 증원 시체 — 늘어진 그림자(조우 `sg_tower_stair`) 2명(총 ×2); [별배 무덤](../02_World_and_Maps/starwreck.md): 시체 — 되풀이하는 포수 `echo_3` — 조건: 꺼짐(`sw_loop_broken`); [별배 무덤](../02_World_and_Maps/starwreck.md): 증원 시체 — 되풀이하는 선원(조우 `sw_deck`); [별배 무덤](../02_World_and_Maps/starwreck.md): 증원 시체 — 되풀이하는 포수(조우 `sw_deck`); [바르탄 영지](../02_World_and_Maps/vartan_march.md): 시체 — 호박 망령 `amber_wraith_1`; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 증원 시체 — 호박 망령(조우 `vm_border_watch`) 2명(총 ×2); [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md): 시체 — 호박 망령 3명(총 ×3)
 - 쓰는 곳: 연금술 재료 → 냉기 저항의 영약 — recipe `elixir_of_cold_resistance`; 연금술 재료 → 간단한 독소 — recipe `simple_toxin`
-- 아이콘 `assets/icons/items.png#683(x=528,y=1008,48px)` · 원본 `data/content/loot_items.json:275`
+- 아이콘 `assets/icons/items.png#684(x=576,y=1008,48px)` · 원본 `data/content/loot_items.json:275`
 
 ### amber_petal
 
@@ -202,7 +202,7 @@
 - 값 9 gp · 무게 0.1 kg
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 연금술 재료 → 상급 치유 물약 — recipe `potion_of_greater_healing`; 연금술 재료 → 최상급 치유 물약 — recipe `potion_of_superior_healing`; 연금술 재료 → 성수 — recipe `holy_water`
-- 아이콘 `assets/icons/items.png#997(x=240,y=1488,48px)` · 원본 `data/content/loot_items.json:347`
+- 아이콘 `assets/icons/items.png#998(x=288,y=1488,48px)` · 원본 `data/content/loot_items.json:347`
 
 ### earth_core
 
@@ -244,7 +244,7 @@
 - 값 4 gp · 무게 0.1 kg
 - 얻는 곳: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md): 시체 — 어미버섯 `mother_cap` ×2 — 조건: 꺼짐(`gw_mother_asleep`); [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md): 시체 — 버섯 걸음이 6명(총 ×7); [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md): 시체 — 잠든 채 걷는 핍 `pib` — 조건: 꺼짐(`gw_kids_moved`) 그리고 꺼짐(`dead_pib`); [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md): 시체 — 핍 `pib_well` — 조건: `gw_kids_moved` 그리고 꺼짐(`dead_pib`); [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md): 시체 — 굴에 돌아온 망령 `shade_1` — 조건: (`goblins_slain` 또는 `goblins_scattered`); [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md): 시체 — 홀씨 피리꾼 2명(총 ×3); [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md): 증원 시체 — 버섯 걸음이(조우 `gw_mother`); [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md): 증원 시체 — 버섯 걸음이(조우 `gw_warren`)
 - 쓰는 곳: 연금술 재료 → 치유 물약 — recipe `potion_of_healing`; 연금술 재료 → 해독제 — recipe `antidote`; 연금술 재료 → 독 점액 폭탄 — recipe `poisonous_slime_bomb`
-- 아이콘 `assets/icons/items.png#894(x=1440,y=1296,48px)` · 원본 `data/content/loot_items.json:419`
+- 아이콘 `assets/icons/items.png#895(x=1488,y=1296,48px)` · 원본 `data/content/loot_items.json:419`
 
 ### bone_whistle
 
@@ -284,7 +284,7 @@
 - 값 5 gp · 무게 0.1 kg
 - 얻는 곳: [하루장터](../02_World_and_Maps/lent_market.md): 시체 — 유리 사냥개 `vault_glass_1` — 조건: `lm_alarm` 그리고 꺼짐(`lm_golem_down`); [옛 천문관](../02_World_and_Maps/old_observatory.md): 시체 — 황혼 물든 마법사 2명(총 ×2); [별배 무덤](../02_World_and_Maps/starwreck.md): 시체 — 되풀이하는 포수 `echo_4` — 조건: 꺼짐(`sw_loop_broken`); [별배 무덤](../02_World_and_Maps/starwreck.md): 시체 — 별심장 파수 `heart_warden`; [별배 무덤](../02_World_and_Maps/starwreck.md): 시체 — 별벌레 `mite_1`; [별배 무덤](../02_World_and_Maps/starwreck.md): 증원 시체 — 별벌레(조우 `sw_heart`) ×2
 - 쓰는 곳: 연금술 재료 → 번개 저항의 영약 — recipe `elixir_of_lightning_resistance`; 연금술 재료 → 묽은 예리함의 기름 — recipe `diluted_oil_of_sharpness`
-- 아이콘 `assets/icons/items.png#911(x=720,y=1344,48px)` · 원본 `data/content/loot_items.json:491`
+- 아이콘 `assets/icons/items.png#912(x=768,y=1344,48px)` · 원본 `data/content/loot_items.json:491`
 
 ### lost_hour
 
@@ -314,7 +314,7 @@
 - 값 6 gp · 무게 0.1 kg
 - 얻는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 황혼 물든 마법사 4명(총 ×4); [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 호박 망령 2명(총 ×2); [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 축제 종지기 `fest_wraith_2`; [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 장터에서 온 빚꾼 `lm_debtor_square` — 조건: `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 원장 세레이 담 `serei_square` — 조건: (`house_protected` 또는 `house_seized`) 그리고 꺼짐(`dead_serei`) 그리고 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 깊은 그림자 `sewer_shade_1`; [왕도 칼레단](../02_World_and_Maps/calledan.md): 증원 시체 — 황혼 물든 마법사(조우 `ca_observatory`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 증원 시체 — 깊은 그림자(조우 `ca_west_tower`) 2명(총 ×2); [왕도 칼레단](../02_World_and_Maps/calledan.md): 증원 시체 — 깊은 그림자(조우 `gt_lamplighter`) 2명(총 ×2); [해시계탑](../02_World_and_Maps/gnomon.md): 시체 — 호박 망령 `hall_wraith_3`; [해시계탑](../02_World_and_Maps/gnomon.md): 시체 — 베스페론 `vesperon`; [해시계탑](../02_World_and_Maps/gnomon.md): 증원 시체 — 궁정 마법사(조우 `gn_floor2`)
 - 쓰는 곳: 연금술 재료 → 경계의 영약 — recipe `elixir_of_vigilance`
-- 아이콘 `assets/icons/items.png#927(x=1488,y=1344,48px)` · 원본 `data/content/loot_items.json:545`
+- 아이콘 `assets/icons/items.png#928(x=0,y=1392,48px)` · 원본 `data/content/loot_items.json:545`
 
 ### vartan_scrip
 
@@ -324,4 +324,4 @@
 - 값 1 gp · 무게 0.1 kg
 - 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 증원 시체 — 영지 경비(조우 `af_debt`) 3명(총 ×3); [바르탄 영지](../02_World_and_Maps/vartan_march.md): 시체 — 오드릭 바르탄 `odric` — 조건: 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`); [바르탄 영지](../02_World_and_Maps/vartan_march.md): 증원 시체 — 영지 경비(조우 `vm_manor`)
 - 쓰는 곳: 팔기만 할 수 있음
-- 아이콘 `assets/icons/items.png#970(x=480,y=1440,48px)` · 원본 `data/content/loot_items.json:563`
+- 아이콘 `assets/icons/items.png#971(x=528,y=1440,48px)` · 원본 `data/content/loot_items.json:563`

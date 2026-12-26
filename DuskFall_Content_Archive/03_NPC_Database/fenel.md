@@ -4,8 +4,8 @@
 |---|---|
 | 게임 화면 이름 | 수금 수사 페넬 |
 | 영어 이름 | Fenel the Collector |
-| 상태 | **부분 구현** |
-| 한 사람으로 묶은 근거 | 같은 이름의 story_id 인물 |
+| 상태 | **구현 완료** |
+| 한 사람으로 묶은 근거 | story_id |
 | 소속(세력) | `house_debt` |
 | 맵 | [호박 평원](../02_World_and_Maps/amber_fields.md), [왕도 칼레단](../02_World_and_Maps/calledan.md), [하루장터](../02_World_and_Maps/lent_market.md), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 | 처음 태도 | 중립 |
@@ -27,8 +27,8 @@
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
 | [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `debt_ambush`) | 48,90 | `fenel` | 중립 | `act1_odric_blackmailed` | [debt_collector](../04_Dialogue_Database/debt_collector.md) | `data/maps/amber_fields.json:611` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 66,75 | `fenel_last` | 중립 | (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 모두 꺼짐(`dead_fenel` 또는 `spared_fenel`) | [fenel_last](../04_Dialogue_Database/fenel_last.md) | `data/maps/calledan.json:1496` |
-| [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 왕의 압수품 > 물 감옥 | 199,5 | `fenel_vault` | 중립 | 꺼짐(`fenel_vault_done`) 그리고 꺼짐(`lg_gate_up`) 그리고 모두 꺼짐(`dead_fenel` 또는 `spared_fenel`) | [fenel_vault](../04_Dialogue_Database/fenel_vault.md) | `data/maps/lightless_gaol.json:406` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 66,75 | `fenel_last` | 중립 | (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)) | [fenel_last](../04_Dialogue_Database/fenel_last.md) | `data/maps/calledan.json:1496` |
+| [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 왕의 압수품 > 물 감옥 | 199,5 | `fenel_vault` | 중립 | 꺼짐(`fenel_vault_done`) 그리고 꺼짐(`lg_gate_up`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)) | [fenel_vault](../04_Dialogue_Database/fenel_vault.md) | `data/maps/lightless_gaol.json:406` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/dried_pilgrim.webp`
 
@@ -37,7 +37,7 @@
 | 깃발 | 바뀌는 콘텐츠 |
 |---|---|
 | [`dead_fenel`](../10_World_State_and_Flags/flags_def.md#dead_fenel) | 대화 [fenel_note](../04_Dialogue_Database/fenel_note.md) — 자리 대화 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_last`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_vault`) — 인물·적 등장 조건(꺼져 있어야 함)<br>이름의 책 `fenel` — 이름의 책에 적힘 |
-| [`spared_fenel`](../10_World_State_and_Flags/flags_stuv.md#spared_fenel) | 대화 [fenel_last/greet](../04_Dialogue_Database/fenel_last.md#node-greet) 선택지 1 — 선택지 조건<br>대화 [fenel_note](../04_Dialogue_Database/fenel_note.md) — 자리 대화 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_last`) — 인물·적 등장 조건<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_last`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_vault`) — 인물·적 등장 조건(꺼져 있어야 함)<br>이름의 책 `fenel` — 이름의 책에 적힘(꺼져 있어야 함) |
+| [`spared_fenel`](../10_World_State_and_Flags/flags_stuv.md#spared_fenel) | 대화 [fenel_last/greet](../04_Dialogue_Database/fenel_last.md#node-greet) 선택지 1 — 선택지 조건<br>대화 [fenel_note](../04_Dialogue_Database/fenel_note.md) — 자리 대화 조건<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_last`) — 인물·적 등장 조건<br>[빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_vault`) — 인물·적 등장 조건<br>이름의 책 `fenel` — 이름의 책에 적힘(꺼져 있어야 함) |
 
 **관계·상태 변화**
 
@@ -73,7 +73,7 @@
 
 전체 분기: [fenel_last](../04_Dialogue_Database/fenel_last.md) · 기획 메모: 칼레단의 페넬(기획서 6-6 세 번째) — 장부의 마지막 줄. fenel_ledger_given → 왕의 둘째 물음, fenel_named → 결말 한 장
 
-- 언제: 왕도 칼레단의 수금 수사 페넬에게 말 걸기(칸 66,75) — (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 모두 꺼짐(`dead_fenel` 또는 `spared_fenel`)
+- 언제: 왕도 칼레단의 수금 수사 페넬에게 말 걸기(칸 66,75) — (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`))
 - 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
@@ -92,7 +92,7 @@
 
 전체 분기: [fenel_vault](../04_Dialogue_Database/fenel_vault.md) · 기획 메모: 빛 없는 옥 증거 보관실의 페넬(기획서 6-6 두 번째) — 압수 장부에서 자기 이름을 찾는다. fenel_shared(정보 교환) · fenel_beaten(앞지르기) · fenel_left
 
-- 언제: 빛 없는 옥의 수금 수사 페넬에게 말 걸기(칸 199,5) — 꺼짐(`fenel_vault_done`) 그리고 꺼짐(`lg_gate_up`) 그리고 모두 꺼짐(`dead_fenel` 또는 `spared_fenel`)
+- 언제: 빛 없는 옥의 수금 수사 페넬에게 말 걸기(칸 199,5) — 꺼짐(`fenel_vault_done`) 그리고 꺼짐(`lg_gate_up`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`))
 - 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
@@ -112,7 +112,7 @@
 
 전체 분기: [fenel_note](../04_Dialogue_Database/fenel_note.md) · 기획 메모: 하루장터 금고 앞, 수금 수사 페넬이 한발 먼저 다녀간 자리(기획서 6-6 첫 번째)
 
-- 언제: 자리·물건에 말 걸기(살펴보기): 하루장터 살펴보기 `fenel_note` — 꺼짐(`fenel_trail_1`) 그리고 모두 꺼짐(`dead_fenel` 또는 `spared_fenel`)
+- 언제: 자리·물건에 말 걸기(살펴보기): 하루장터 살펴보기 `fenel_note` — 꺼짐(`fenel_trail_1`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`))
 - 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |

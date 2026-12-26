@@ -742,11 +742,11 @@ eve_of_border,greet,4,(그냥 눈을 감는다),(Just close your eyes),,,,dream,
 eve_of_border,letter,1,(눈을 감는다),(Close your eyes),,,,dream,,,,dream: 깃발 켬: `act1_seven_truth` / 깃발 켬: `dream2_seen`,,,구현 완료,"줄거리 시뮬레이션(alt, black, king, leave, seat, solo, talk, x_rite, x_walk) · 엔진 실행",data/dialogues/eve_of_border.json:79
 eve_of_border,hymn,1,(눈을 감는다),(Close your eyes),,,,dream,,,,dream: 깃발 켬: `act1_seven_truth` / 깃발 켬: `dream2_seen`,,,구현 완료,줄거리 시뮬레이션(dead) · 엔진 실행,data/dialogues/eve_of_border.json:101
 eve_of_border,decree,1,(눈을 감는다),(Close your eyes),,,,dream,,,,dream: 깃발 켬: `act1_seven_truth` / 깃발 켬: `dream2_seen`,,,구현 완료,엔진 실행,data/dialogues/eve_of_border.json:123
-fenel_last,greet,1,들판에서 쓰러뜨렸었죠. 멀쩡하네요.,"We put you on the ground, back in the fields. You look well.",`spared_fenel`,,,spared,,,,,,,사용되지 않음,엔진 실행,data/dialogues/fenel_last.json:20
+fenel_last,greet,1,들판에서 쓰러뜨렸었죠. 멀쩡하네요.,"We put you on the ground, back in the fields. You look well.",`spared_fenel`,,,spared,,,,,,,구현 완료,엔진 실행,data/dialogues/fenel_last.json:20
 fenel_last,greet,2,"찾던 줄, 찾았어요?",Did you find the line you were looking for?,,,,line,,,,,,,구현 완료,줄거리 시뮬레이션(black) · 엔진 실행,data/dialogues/fenel_last.json:30
 fenel_last,greet,3,"그 장부, 왕한테 보여 줘야겠어요.",I need to show those to the King.,,,,king,,,,,,,구현 완료,줄거리 시뮬레이션(black) · 엔진 실행,data/dialogues/fenel_last.json:37
 fenel_last,greet,4,(발을 조심해서 지나간다),(Step round them carefully),,,,leave,,,,,,,구현 완료,엔진 실행,data/dialogues/fenel_last.json:44
-fenel_last,spared,1,그 칸은 비워 둬요.,Leave that one blank.,,,,greet,,,,,「네. 비워 둘게요.」 페넬은 바람에 들썩이는 장을 손바닥으로 꾹 누릅니다. 비워 둔 칸이 있는 장인 모양입니다. 「더 보실 게 있으세요? 발밑만 조심하시고요.」,,사용되지 않음,엔진 실행,data/dialogues/fenel_last.json:60
+fenel_last,spared,1,그 칸은 비워 둬요.,Leave that one blank.,,,,greet,,,,,「네. 비워 둘게요.」 페넬은 바람에 들썩이는 장을 손바닥으로 꾹 누릅니다. 비워 둔 칸이 있는 장인 모양입니다. 「더 보실 게 있으세요? 발밑만 조심하시고요.」,,구현 완료,엔진 실행,data/dialogues/fenel_last.json:60
 fenel_last,line,1,그 줄에 이름을 적어요. 당신 손으로.,Write a name on that line. In your own hand.,,,,named,,,,named: 깃발 켬: `fenel_named` / 깃발 켬: `fenel_ledger_given` / 깃발 켬: `fenel_closed` / 경험치 +250(맵별 배율 적용),,,구현 완료,엔진 실행,data/dialogues/fenel_last.json:76
 fenel_last,line,2,"첫 줄 사람들, 깨어났어요. 장부엔 아직 안 적혔겠지만.",The first row woke up. That won't be in your ledger yet.,`house_kept_freed`,,,woke,,,,woke: 깃발 켬: `fenel_named` / 깃발 켬: `fenel_mother_woke` / 깃발 켬: `fenel_ledger_given` / 깃발 켬: `fenel_closed` / 경험치 +300(맵별 배율 적용),,,구현 완료,줄거리 시뮬레이션(black) · 엔진 실행,data/dialogues/fenel_last.json:83
 fenel_last,line,3,그럼 그 빚은 받을 사람이 없네요. 떼였다고 쳐요.,Then there's no one left to collect it. Call it a bad debt.,,,,void,,,,,,,구현 완료,줄거리 시뮬레이션(black) · 엔진 실행,data/dialogues/fenel_last.json:93
@@ -1031,7 +1031,7 @@ kiln_couple,why,1,"그 바위, 얼마나 단단해요?",How solid are those rock
 kiln_couple,why,2,전할게요.,I'll tell her.,,,,leave,,,,,,,구현 완료,엔진 실행,data/dialogues/kiln_couple.json:164
 kiln_couple,rocks,1,그런 걸 왜 우리한테 알려 줘요?,Why would you tell us a thing like that?,꺼짐(`kiln_message`),,,why,,,,why: 깃발 켬: `kiln_message`,,,구현 완료,엔진 실행,data/dialogues/kiln_couple.json:180
 kiln_couple,rocks,2,못 들은 걸로 할게요.,Never heard a thing.,,,,leave,,,,,,,구현 완료,"줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행",data/dialogues/kiln_couple.json:190
-kiln_couple,after_truce,1,(먹는다),(Eat),,,,eaten,,,,eaten: 깃발 켬: `kiln_porridge` / 아이템 얻음: `stew_pot`(정의되지 않은 아이템) ×1,,,구현 완료,"줄거리 시뮬레이션(alt, black, king, leave, seat, solo, talk, x_rite, x_walk) · 엔진 실행",data/dialogues/kiln_couple.json:214
+kiln_couple,after_truce,1,(먹는다),(Eat),,,,eaten,,,,eaten: 깃발 켬: `kiln_porridge` / 아이템 얻음: 묽은 죽 ×1,,,구현 완료,"줄거리 시뮬레이션(alt, black, king, leave, seat, solo, talk, x_rite, x_walk) · 엔진 실행",data/dialogues/kiln_couple.json:214
 lamplighter_bells,greet,1,"몇 번 울렸는데요, 저 종?",That bell. How many times has it rung?,,,,bells,,,,,,,구현 완료,"줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행",data/dialogues/lamplighter_bells.json:17
 lamplighter_bells,greet,2,닻이 저절로도 무너져요? 우리가 안 끊어도?,The anchors fail by themselves? Even if we don't cut them?,,,,failing,,,,,,,구현 완료,"줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행",data/dialogues/lamplighter_bells.json:17
 lamplighter_bells,greet,3,우릴 기다렸다는 당신은 누구예요?,"And who are you, to be expecting us?",,,,who,,,,,,,구현 완료,"줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행",data/dialogues/lamplighter_bells.json:17

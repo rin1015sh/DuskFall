@@ -17,12 +17,12 @@
 {"item":"말하는 사람이 정해진 대화","source":216,"archive":201,"missing":["border_threshold","calledan_arrival","calledan_factions","calledan_threshold","camp_last_night","db_arrive","eve_of_border","gnomon_threshold","last_bell","lg_after","lg_descend","lg_well","lm_after","lm_rally_talk","lm_ring_talk"],"how":"대화마다 인물이 있는지. 해설이나 자리에 붙은 장면은 사람이 없다"},
 {"item":"퀘스트","source":44,"archive":44,"missing":[],"how":"quests.json과 지역 파일"},
 {"item":"퀘스트 단계","source":409,"archive":409,"missing":[],"how":"steps[]"},
-{"item":"아이템(글로 적힌 것)","source":1015,"archive":1015,"missing":[],"how":"items·weapons·armor 목록(지역 파일 포함)"},
+{"item":"아이템(글로 적힌 것)","source":1016,"archive":1016,"missing":[],"how":"items·weapons·armor 목록(지역 파일 포함)"},
 {"item":"주문","source":309,"archive":309,"missing":[],"how":"spells.json"},
 {"item":"몬스터","source":122,"archive":122,"missing":[],"how":"data/monsters/*.json"},
 {"item":"클래스","source":12,"archive":12,"missing":[],"how":"data/classes/*.json"},
 {"item":"대화와 효과가 켜는 깃발","source":551,"archive":551,"missing":[],"how":"데이터 전체의 set_flag"},
 {"item":"JSON 문법","source":65,"archive":65,"missing":[],"how":"파이썬 json으로 읽기"},
-{"item":"문서 사이 연결","source":17271,"archive":17271,"missing":[],"how":"모든 상대 연결의 파일과 머리글"},
-{"item":"원본 위치(파일:줄)","source":13995,"archive":13995,"missing":[],"how":"적어 둔 위치의 파일과 줄이 있는지"}
+{"item":"문서 사이 연결","source":17284,"archive":17284,"missing":[],"how":"모든 상대 연결의 파일과 머리글"},
+{"item":"원본 위치(파일:줄)","source":14004,"archive":14004,"missing":[],"how":"적어 둔 위치의 파일과 줄이 있는지"}
 ]

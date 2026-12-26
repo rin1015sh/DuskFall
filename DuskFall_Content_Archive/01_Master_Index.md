@@ -1,17 +1,17 @@
 # 전체 색인
 
-게임 커밋 `5e8b78a`의 데이터다.
+게임 커밋 `4d36f15`의 데이터다.
 
 ## 콘텐츠 수와 상태
 
 | 종류 | 전체 | 구현 완료 | 부분 구현 | 미구현 | 사용되지 않음 | 확인 필요 |
 |---|---|---|---|---|---|---|
 | [맵](02_World_and_Maps/README.md) | 26 | 20 | — | — | 6 | — |
-| [인물](03_NPC_Database/README.md) | 183 | 176 | 6 | — | 1 | — |
-| [대화](04_Dialogue_Database/README.md) | 216 | 209 | 7 | — | — | — |
-| [퀘스트](05_Quest_Database/README.md) | 44 | 42 | 2 | — | — | — |
-| [이벤트](06_Event_Database/README.md) | 994 | 982 | — | — | 12 | — |
-| [아이템](07_Item_and_Equipment_Database/README.md) | 1015 | 629 | — | — | 386 | — |
+| [인물](03_NPC_Database/README.md) | 183 | 181 | 1 | — | 1 | — |
+| [대화](04_Dialogue_Database/README.md) | 216 | 214 | 2 | — | — | — |
+| [퀘스트](05_Quest_Database/README.md) | 44 | 44 | — | — | — | — |
+| [이벤트](06_Event_Database/README.md) | 995 | 983 | — | — | 12 | — |
+| [아이템](07_Item_and_Equipment_Database/README.md) | 1016 | 631 | — | — | 385 | — |
 | [몬스터](08_Combat_and_Character_Database/monsters.md) | 122 | 94 | — | — | 28 | — |
 | [주문](08_Combat_and_Character_Database/README.md) | 309 | 190 | — | — | 119 | — |
 | [클래스 기능](08_Combat_and_Character_Database/README.md) | 375 | 367 | — | 8 | — | — |
@@ -20,7 +20,7 @@
 
 퀘스트는 단계 409개이고, 그 가운데 끝나는 단계(완료·실패)가 147개다.
 
-깃발은 1,057개다. 켜는 곳과 읽는 곳이 모두 있는 것 898개, 켜지지만 읽는 곳이 없는 것 155개, 읽지만 켜는 곳이 없는 것 2개, 개발용 2개다.
+깃발은 1,055개다. 켜는 곳과 읽는 곳이 모두 있는 것 898개, 켜지지만 읽는 곳이 없는 것 155개, 읽지만 켜는 곳이 없는 것 0개, 개발용 2개다.
 
 ## 맵
 
@@ -69,7 +69,7 @@
 | 1막 퀘스트 | [다리 통행소의 산적](05_Quest_Database/ashbrook_toll.md) | 10 | 1 | 구현 완료 |
 | 1막 퀘스트 | [움푹 땅의 회색귀](05_Quest_Database/ashbrook_hollow.md) | 7 | 4 | 구현 완료 |
 | 1막 퀘스트 | [잿개울 골짜기의 짐승들](05_Quest_Database/ashbrook_beasts.md) | 5 | 1 | 구현 완료 |
-| 1막 퀘스트 | [사당의 무덤](05_Quest_Database/shrine_graves.md) | 3 | 2 | 부분 구현 |
+| 1막 퀘스트 | [사당의 무덤](05_Quest_Database/shrine_graves.md) | 3 | 2 | 구현 완료 |
 | 메인 퀘스트 | [일곱 닻](05_Quest_Database/mq_seven_anchors.md) | 9 | 2 | 구현 완료 |
 | 메인 퀘스트 | [일곱 번의 종](05_Quest_Database/mq_seven_bells.md) | 5 | 1 | 구현 완료 |
 | 지역·곁가지 퀘스트 | [새벽 조각](05_Quest_Database/sq_dawn_shard.md) | 4 | 2 | 구현 완료 |
@@ -79,7 +79,7 @@
 | 동료 퀘스트 | [일곱째 관문](05_Quest_Database/cq_torvan.md) | 15 | 3 | 구현 완료 |
 | 동료 퀘스트 | [마지막 인사](05_Quest_Database/cq_tis.md) | 14 | 3 | 구현 완료 |
 | 동료 퀘스트 | [부치지 못한 편지](05_Quest_Database/cq_isern.md) | 16 | 5 | 구현 완료 |
-| 동료 퀘스트 | [하루를 닫는 노래](05_Quest_Database/cq_bruna.md) | 13 | 5 | 부분 구현 |
+| 동료 퀘스트 | [하루를 닫는 노래](05_Quest_Database/cq_bruna.md) | 13 | 5 | 구현 완료 |
 | 동료 퀘스트 | [등불 값](05_Quest_Database/cq_leonic.md) | 12 | 3 | 구현 완료 |
 | 동료 퀘스트 | [멈춘 숨](05_Quest_Database/cq_iren.md) | 14 | 4 | 구현 완료 |
 | 동료 퀘스트 | [놓은 손](05_Quest_Database/cq_sayra.md) | 18 | 5 | 구현 완료 |

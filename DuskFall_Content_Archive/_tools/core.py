@@ -173,8 +173,13 @@ TOKEN_KO = {'class': '직업', 'subclass': '하위 직업', 'species': '종족',
 
 
 def atoms(req):
-    """requires 목록 → [(부정?, [원자...])]"""
-    return [(t.startswith('!'), t.lstrip('!').split('|')) for t in (req or [])]
+    """requires 목록 → [(부정?, [원자...])]. `a|!b`(a가 있거나 b가 없거나)는 처음부터 채워져 있어 닿을 수 있는지 볼 때는 뺀다(raw_atoms에는 있다)"""
+    return [(t.startswith('!'), t.lstrip('!').split('|')) for t in (req or []) if '|!' not in t]
+
+
+def raw_atoms(req):
+    """[(항목 전체 부정?, [(원자, 그 이름만 부정?)...])] — 맨 앞 `!`는 항목 전체, 둘째부터의 `!`는 그 이름만"""
+    return [(t.startswith('!'), [(a.lstrip('!'), a.startswith('!')) for a in (t[1:] if t.startswith('!') else t).split('|')]) for t in (req or [])]
 
 
 def is_flag_atom(a):
@@ -185,9 +190,9 @@ def cond_ko(req, names=None):
     if not req:
         return '조건 없음(항상)'
     out = []
-    for neg, al in atoms(req):
+    for neg, al in raw_atoms(req):
         ps = []
-        for a in al:
+        for a, off in al:
             if ':' in a:
                 h, v = a.split(':', 1)
                 ps.append('[%s: %s]' % (TOKEN_KO.get(h, h), v))
@@ -195,6 +200,8 @@ def cond_ko(req, names=None):
                 ps.append('[동행: %s]' % a[:-9])
             else:
                 ps.append('`%s`' % a)
+            if off:
+                ps[-1] = '꺼짐(%s)' % ps[-1]
         s = ' 또는 '.join(ps)
         out.append(('모두 꺼짐(%s)' if neg and len(ps) > 1 else '꺼짐(%s)' if neg else ('(%s)' if len(ps) > 1 else '%s')) % s)
     return ' 그리고 '.join(out)
@@ -251,9 +258,9 @@ class Graph:
         self.prod[f].append(dict(op=op, how=how, ref=ref, at=at, req=req or [], **kw))
 
     def C(self, req, how, ref, at, **kw):
-        for neg, al in atoms(req):
-            for a in al:
-                self.cons[a].append(dict(how=how, ref=ref, at=at, neg=neg, **kw))
+        for neg, al in raw_atoms(req):
+            for a, off in al:
+                self.cons[a].append(dict(how=how, ref=ref, at=at, neg=neg != off, **kw))
 
     def CQ(self, c, how, ref, at, **kw):
         for k, v, neg in qcond_flags(c):

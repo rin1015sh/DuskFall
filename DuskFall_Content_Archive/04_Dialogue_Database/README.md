@@ -67,7 +67,7 @@
 | [calledan_inn_orel](../04_Dialogue_Database/calledan_inn_orel.md) | 오렐 수사 | [오렐 수사](../03_NPC_Database/orel.md) | 13 | 18 | 1 | 4 | 구현 완료 |
 | [calledan_odric](../04_Dialogue_Database/calledan_odric.md) | 오드릭 바르탄 | [오드릭 바르탄](../03_NPC_Database/odric.md) | 17 | 25 | 0 | 3 | 구현 완료 |
 | [calledan_renna](../04_Dialogue_Database/calledan_renna.md) | 베 짜는 레나 | [베 짜는 레나](../03_NPC_Database/renna.md) | 3 | 3 | 0 | 2 | 구현 완료 |
-| [fenel_last](../04_Dialogue_Database/fenel_last.md) | 수금 수사 페넬 | [수금 수사 페넬](../03_NPC_Database/fenel.md) | 9 | 13 | 0 | 3 | 부분 구현 |
+| [fenel_last](../04_Dialogue_Database/fenel_last.md) | 수금 수사 페넬 | [수금 수사 페넬](../03_NPC_Database/fenel.md) | 9 | 13 | 0 | 3 | 구현 완료 |
 | [first_anchor](../04_Dialogue_Database/first_anchor.md) | 닻 테반 루크 | [테반 루크](../03_NPC_Database/teven.md) | 4 | 4 | 0 | 2 | 구현 완료 |
 | [gnomon_gate](../04_Dialogue_Database/gnomon_gate.md) | 점등인 카일렌 모르 | [점등인 카일렌 모르](../03_NPC_Database/lamplighter.md) | 17 | 24 | 5 | 8 | 구현 완료 |
 | [lg_after](../04_Dialogue_Database/lg_after.md) | 배수로 밖 | — | 6 | 6 | 0 | 0 | 구현 완료 |
@@ -172,10 +172,10 @@
 | [lm_berge](../04_Dialogue_Database/lm_berge.md) | 투기장 주인 베르게 | [투기장 주인 베르게](../03_NPC_Database/berge.md) | 12 | 18 | 0 | 2 | 구현 완료 |
 | [lm_bern](../04_Dialogue_Database/lm_bern.md) | 체질꾼 베른 | [체질꾼 베른](../03_NPC_Database/bern_sifter.md) | 10 | 14 | 3 | 1 | 구현 완료 |
 | [lm_dariya](../04_Dialogue_Database/lm_dariya.md) | 빚꾼 다리야 | [다리야](../03_NPC_Database/dariya.md) | 12 | 17 | 1 | 1 | 구현 완료 |
-| [lm_folk_0](../04_Dialogue_Database/lm_folk_0.md) | 밀을 파는 사람 | [밀을 파는 사람](../03_NPC_Database/lent_market__folk_0.md) | 4 | 0 | 0 | 4 | 부분 구현 |
-| [lm_folk_1](../04_Dialogue_Database/lm_folk_1.md) | 하루를 사는 노인 | [하루를 사는 노인](../03_NPC_Database/lent_market__folk_1.md) | 4 | 0 | 0 | 4 | 부분 구현 |
-| [lm_folk_2](../04_Dialogue_Database/lm_folk_2.md) | 짐꾼 | [짐꾼](../03_NPC_Database/lent_market__folk_2.md) | 4 | 0 | 0 | 4 | 부분 구현 |
-| [lm_folk_3](../04_Dialogue_Database/lm_folk_3.md) | 줄 선 여행자 | [줄 선 여행자](../03_NPC_Database/lent_market__folk_3.md) | 4 | 0 | 0 | 4 | 부분 구현 |
+| [lm_folk_0](../04_Dialogue_Database/lm_folk_0.md) | 밀을 파는 사람 | [밀을 파는 사람](../03_NPC_Database/lent_market__folk_0.md) | 4 | 0 | 0 | 4 | 구현 완료 |
+| [lm_folk_1](../04_Dialogue_Database/lm_folk_1.md) | 하루를 사는 노인 | [하루를 사는 노인](../03_NPC_Database/lent_market__folk_1.md) | 4 | 0 | 0 | 4 | 구현 완료 |
+| [lm_folk_2](../04_Dialogue_Database/lm_folk_2.md) | 짐꾼 | [짐꾼](../03_NPC_Database/lent_market__folk_2.md) | 4 | 0 | 0 | 4 | 구현 완료 |
+| [lm_folk_3](../04_Dialogue_Database/lm_folk_3.md) | 줄 선 여행자 | [줄 선 여행자](../03_NPC_Database/lent_market__folk_3.md) | 4 | 0 | 0 | 4 | 구현 완료 |
 | [lm_guard](../04_Dialogue_Database/lm_guard.md) | 모래시계 조합 경비 | [모래시계 조합 경비](../03_NPC_Database/lent_market__gate_guard_0.md), [모래시계 조합 경비](../03_NPC_Database/lent_market__hall_guard_0.md), [모래 재는 이](../03_NPC_Database/lent_market__hall_guard_1.md) | 2 | 2 | 0 | 0 | 구현 완료 |
 | [lm_knife](../04_Dialogue_Database/lm_knife.md) | 트릭의 칼잡이 | [트릭의 칼잡이](../03_NPC_Database/lent_market__trick_knife_0.md) | 1 | 0 | 0 | 1 | 구현 완료 |
 | [lm_orven](../04_Dialogue_Database/lm_orven.md) | 여인숙 주인 오르벤 | [여인숙 주인 오르벤](../03_NPC_Database/orven.md) | 4 | 7 | 0 | 0 | 구현 완료 |

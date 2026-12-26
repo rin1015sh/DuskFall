@@ -2,7 +2,7 @@
 
 [브루나 오스케](../03_NPC_Database/bruna.md)의 합류, 개인 퀘스트, 에필로그 장면이다. 퀘스트 문서: [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md)
 
-화살표 글은 그 결과로 가는 가장 짧은 길에서 마지막으로 고르는 말과 그 길의 마지막 판정이다. 다른 길은 대화 문서에 있다. 화살표 24개의 근거 줄은 [story_edges.json](story_edges.json)에 있다.
+화살표 글은 그 결과로 가는 가장 짧은 길에서 마지막으로 고르는 말과 그 길의 마지막 판정이다. 다른 길은 대화 문서에 있다. 화살표 25개의 근거 줄은 [story_edges.json](story_edges.json)에 있다.
 
 ```mermaid
 flowchart LR
@@ -29,11 +29,13 @@ flowchart LR
   n14{"브루나 오스케<br/>bruna_high_priest"}:::dlg
   n15(["bruna_put_down_bell"]):::flag
   n16(["bruna_silenced_bell"]):::flag
-  n17(["에필로그<br/>bruna"]):::epi
-  n18(["에필로그<br/>bruna/bruna_1"]):::epi
-  n19(["에필로그<br/>bruna/bruna_2"]):::epi
-  n20(["에필로그<br/>bruna/bruna_3"]):::epi
-  n21(["에필로그<br/>bruna/bruna_4"]):::epi
+  n17["해시계탑의 브루나 오스케( high_priest_bruna )<br/> high_priest_bruna  죽음"]:::fight
+  n18(["dead_bruna_foe"]):::flag
+  n19(["에필로그<br/>bruna"]):::epi
+  n20(["에필로그<br/>bruna/bruna_1"]):::epi
+  n21(["에필로그<br/>bruna/bruna_2"]):::epi
+  n22(["에필로그<br/>bruna/bruna_3"]):::epi
+  n23(["에필로그<br/>bruna/bruna_4"]):::epi
   n0 -->|"(노래를 따라 부른다) 판정 종교(지능) DC 13"| n1
   n0 -->|"다 눕혔어요. 이제 삽 내려놔도 돼요…"| n1
   n2 -->|"사제 말고, 하고 싶은 거 있어요?"| n3
@@ -47,17 +49,18 @@ flowchart LR
   n12 -->|"쳐요, 브루나."| n13
   n14 -->|"양조장 이름이 뭐였죠? 판정 설득(매력) DC 15"| n15
   n12 -->|"치지 말아요."| n16
-  n1 --> n17
+  n17 --> n18
+  n1 --> n19
   n3 -.->|"조건"| n14
   n5 -.->|"조건"| n2
   n5 -.->|"조건"| n8
   n6 -.->|"조건"| n2
-  n10 --> n18
+  n10 --> n20
   n11 -.->|"조건"| n14
-  n11 --> n19
-  n11 --> n20
-  n13 --> n21
-  n15 --> n19
+  n11 --> n21
+  n11 --> n22
+  n13 --> n23
+  n15 --> n21
 ```
 
 ## 이 그림의 대화

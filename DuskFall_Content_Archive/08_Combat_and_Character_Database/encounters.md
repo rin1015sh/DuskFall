@@ -60,7 +60,7 @@
 |---|---|---|---|
 | 고블린 동굴 | 적: 고블린 전사 ×4 | — | alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
 | 남쪽 오솔길 | 적: 고블린 두목 ×1, 고블린 전사 ×3 | — | dead, fight, min_fight, side_fight, x_erase |
-| 절벽 위 | 적: 오우거 ×2, 고블린 전사 ×4 | — | alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk |
+| 절벽 위 | 적: 오우거 ×2, 고블린 전사 ×4 | `fw_cliff` | alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk |
 
 ## 해시계탑
 

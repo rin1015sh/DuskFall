@@ -4,7 +4,7 @@
 |---|---|
 | 화자 | 줄 선 여행자 / Traveler in Line |
 | 인물 | [줄 선 여행자](../03_NPC_Database/lent_market__folk_3.md) |
-| 상태 | **부분 구현** |
+| 상태 | **구현 완료** |
 | 맵 | [하루장터](../02_World_and_Maps/lent_market.md) |
 | 태도 | friendly |
 | 규모 | 노드 4 · 선택지 0(조건 0, 판정 0) · 끝 4 |
@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [줄 선 여행자](../03_NPC_Database/lent_market__folk_3.md)에게 말 걸기(칸 30,22) | 모두 꺼짐(`lm_uprising` 또는 `lm_market_freed`) | `data/maps/lent_market.json:144` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [줄 선 여행자](../03_NPC_Database/lent_market__folk_3.md)에게 말 걸기(칸 30,22) | (`lm_market_freed` 또는 꺼짐(`lm_uprising`)) | `data/maps/lent_market.json:144` |
 
 ## 시작 노드
 
@@ -39,7 +39,6 @@ flowchart TD
   class n0 fin
   n1(["freed<br/>「줄이 없어졌어요. 저도 모르게 그 자리…"])
   class n1 fin
-  class n1 dead
   n2(["dark<br/>여행자가 손에 쥔 밧줄을 흔들어 보입니다…"])
   class n2 fin
   n3(["share<br/>「먼저 가세요. 인장 있는 분은 줄 안 …"])
@@ -59,7 +58,7 @@ flowchart TD
 
 ### node freed
 
-`data/dialogues/lm_folk_3.json:10` · 화자 줄 선 여행자 · **대화 끝** · ⚠ **어떤 길로도 도달할 수 없음(사용되지 않음)**
+`data/dialogues/lm_folk_3.json:10` · 화자 줄 선 여행자 · **대화 끝**
 
 > 「[surprise]줄이 없어졌어요. 저도 모르게 그 자리에 계속 서 있었네.[/surprise]」
 
@@ -80,7 +79,7 @@ flowchart TD
 | 끝 노드 | 가장 짧은 길 | 이때 일어나는 일 |
 |---|---|---|
 | [a](#node-a) | 바로 | 변화 없음 |
-| [freed](#node-freed) | 도달 불가 | 변화 없음 |
+| [freed](#node-freed) | 바로 | 변화 없음 |
 | [dark](#node-dark) | 바로 | 변화 없음 |
 | [share](#node-share) | 바로 | 변화 없음 |
 

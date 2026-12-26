@@ -218,7 +218,7 @@ function vFlag(f, el) {
 }
 function vIssue(x, el) {
   const R = { dialogue: 'dlg', monster: 'mon' };
-  el.innerHTML = head('issue', x) + `<p>${rich(x.what)}</p>` + dl([['분류', `${x.cls}. ${esc(x.class_ko)}`], ['위치', x.where.map(w => `<span class="src">${esc(w)}</span>`).join('<br>')], ['근거', rich(x.evidence)], ['영향', rich(x.effect)], ['확인 방법', esc(x.how)], ['관련', x.refs.map(r => { const [k, v] = r.split(':'); return A(R[k] || k, v); }).join(', ')]]);
+  el.innerHTML = head('issue', x) + (x.fixed ? `<p><b>고침(2026-12-26):</b> ${rich(x.fixed)}</p><p>고치기 전의 기록:</p>` : '') + `<p>${rich(x.what)}</p>` + dl([['분류', `${x.cls}. ${esc(x.class_ko)}`], ['위치', x.where.map(w => `<span class="src">${esc(w)}</span>`).join('<br>')], ['근거', rich(x.evidence)], ['영향', rich(x.effect)], ['확인 방법', esc(x.how)], ['관련', x.refs.map(r => { const [k, v] = r.split(':'); return A(R[k] || k, v); }).join(', ')]]);
 }
 function vTest(x, el) {
   const li = L => arr(L).map(rich).join('<br>') || '없음';

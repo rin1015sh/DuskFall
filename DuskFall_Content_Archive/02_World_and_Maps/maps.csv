@@ -5,8 +5,8 @@ ashbrook_vale,잿개울 골짜기,Ashbrook Vale,1막,구현 완료,244,140,2.0,8
 calledan,왕도 칼레단,"Calledan, the Royal City",3막,구현 완료,298,140,10.0,30,49,33,70,25,34,2,0,13,3,27,2,57,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/calledan.json
 camp,캠프,Camp,공용,구현 완료,12,9,,1,3,0,0,0,0,0,0,0,1,3,0,4,,data/maps/camp.json
 drowned_bells,종골,Bellhollow,곁가지 지역,구현 완료,219,84,3.0,18,12,12,5,9,20,0,0,8,1,11,1,23,side side_fight,data/maps/drowned_bells.json
-ember_road,언덕길,The Hill Road,1막,구현 완료,162,80,3.0,6,3,13,0,13,18,4,0,4,3,5,2,27,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/ember_road.json
-fallen_watch,무너진 초소,Fallen Watch,1막,구현 완료,116,30,1.0,5,3,14,0,9,14,2,0,3,1,5,2,16,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/fallen_watch.json
+ember_road,언덕길,The Hill Road,1막,구현 완료,162,80,3.0,6,3,13,0,13,18,4,0,4,3,5,2,28,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/ember_road.json
+fallen_watch,무너진 초소,Fallen Watch,1막,구현 완료,116,30,1.0,5,3,14,0,9,14,2,0,3,1,5,2,17,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/fallen_watch.json
 forest_ford,숲 여울,Forest Ford,개발·시범(본편과 이어지지 않음),사용되지 않음,64,52,1.0,1,0,4,0,0,0,0,0,0,0,0,0,7,,data/maps/forest_ford.json
 gnomon,해시계탑,The Gnomon,3막,구현 완료,256,62,11.0,20,6,10,17,15,13,0,2,13,2,9,7,31,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/gnomon.json
 greyear_warren,회색귀 옛 굴,The Old Greyear Warren,곁가지 지역,구현 완료,330,40,7.0,7,4,14,17,6,17,5,0,7,1,5,1,23,side side_fight,data/maps/greyear_warren.json

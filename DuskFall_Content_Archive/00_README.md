@@ -1,11 +1,11 @@
 # DuskFall 콘텐츠 아카이브
 
-게임을 켜지 않고 콘텐츠, 대화, 분기를 확인하기 위한 자료다. 게임 파일은 읽기만 했고 고치지 않았다. 기준은 게임 커밋 `5e8b78a`다.
+게임을 켜지 않고 콘텐츠, 대화, 분기를 확인하기 위한 자료다. 아카이브를 만드는 도구는 게임 파일을 읽기만 한다. 감사에서 찾은 확실한 오류 7건은 2026-12-26에 게임에서 고쳤다(12절). 기준은 게임 커밋 `4d36f15`다.
 
 ## 먼저 볼 것
 
 - [explorer/index.html](explorer/index.html)을 브라우저로 연다. 검색하고, 대화 선택지를 눌러 다음 노드로 넘어가고, 인물·퀘스트·맵·깃발 사이를 오갈 수 있다.
-- [확실한 오류 7건](12_Issues_and_Validation/README.md)을 본다.
+- [문제 감사](12_Issues_and_Validation/README.md)를 본다. 확실한 오류 7건 가운데 7건은 고쳤다.
 - [플레이테스트 계획](11_Playtest_Scenarios/README.md)대로 시험한다.
 
 ## 폴더
@@ -17,12 +17,12 @@
 | [03 인물](03_NPC_Database/README.md) | 인물 183명의 자리, 대사 전부, 죽었을 때의 변화 | npcs.json, CSV 2개 |
 | [04 대화](04_Dialogue_Database/README.md) | 대화 216개의 노드와 선택지 전문 | dialogues.json, CSV 2개 |
 | [05 퀘스트](05_Quest_Database/README.md) | 퀘스트 44개의 시작, 단계, 보상, 갈림길 | quests.json, CSV 2개 |
-| [06 이벤트](06_Event_Database/README.md) | 트리거, 컷신, 살펴보기, 장치, 에필로그 994개 | events.json, CSV 2개 |
-| [07 아이템](07_Item_and_Equipment_Database/README.md) | 아이템 1,015개의 얻는 곳과 쓰는 곳 | items.json, shops.json, CSV |
+| [06 이벤트](06_Event_Database/README.md) | 트리거, 컷신, 살펴보기, 장치, 에필로그 995개 | events.json, CSV 2개 |
+| [07 아이템](07_Item_and_Equipment_Database/README.md) | 아이템 1,016개의 얻는 곳과 쓰는 곳 | items.json, shops.json, CSV |
 | [08 전투와 캐릭터](08_Combat_and_Character_Database/README.md) | 클래스, 주문, 몬스터, 상태, 규칙 장치 | JSON과 CSV |
 | [09 흐름도](09_Story_Flowcharts/README.md) | 본편, 맵별 갈림길, 결말, 동료 | story_edges.json |
-| [10 월드 상태](10_World_State_and_Flags/README.md) | 깃발 1,057개를 켜는 행동과 바뀌는 콘텐츠 | flags.json, flags.csv |
-| [11 플레이테스트](11_Playtest_Scenarios/README.md) | 시험 482개, 경로 16개, 시작용 저장 파일 | scenarios.json, scenarios.csv, saves.zip |
+| [10 월드 상태](10_World_State_and_Flags/README.md) | 깃발 1,055개를 켜는 행동과 바뀌는 콘텐츠 | flags.json, flags.csv |
+| [11 플레이테스트](11_Playtest_Scenarios/README.md) | 시험 483개, 경로 16개, 시작용 저장 파일 | scenarios.json, scenarios.csv, saves.zip |
 | [12 문제와 검증](12_Issues_and_Validation/README.md) | 오류와 누락, 기획만 있는 것, 검증 결과 | issues.json, issues.csv |
 | 13_Raw_Data | 엔진 덤프와 시뮬레이션 기록 | JSON |
 
