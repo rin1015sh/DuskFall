@@ -177,7 +177,9 @@ func _explore_preview(cell: Vector2i) -> Dictionary:
 			if s.selected.sneaking:
 				lines.append(UiText.t("sneaking"))
 		"attack":
-			lines.append(UiText.t("start_fight"))
+			lines.append(UiText.t("strike_here"))
+			var eyes: int = load("res://scripts/rules/witness.gd").onlookers(s.world, s.selected, a["creature"])
+			lines.append(UiText.t("strike_eyes") % eyes if eyes > 0 else UiText.t("strike_alone"))
 			if s.selected.sneaking:
 				lines.append(UiText.t("surprise_hint"))
 		"talk":
@@ -314,8 +316,8 @@ func _explore_execute(cell: Vector2i) -> void:
 			else:
 				s.explore.move_to(s.selected, cell)
 		"attack":
-			s.views[s.selected].face_toward(cell)
-			s.explore.hostile_action(s.selected, a["creature"])
+			if _approach(cell):  # 옆까지 가서 때린다 — 싸움이 열리는지는 누가 보았는지로(witness.gd)
+				s.act_ui._act_execute("attack", cell)
 		"talk":
 			if _approach(cell):
 				s.dialog_ui._open_dialogue(a.get("dialogue", a["creature"].get_meta("dialogue", "")), a["creature"])

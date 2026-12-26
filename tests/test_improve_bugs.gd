@@ -49,6 +49,7 @@ func test_throwing_fire_or_acid_starts_combat() -> void:
 		for cell: Vector2i in [Vector2i(5, 1), Vector2i(5, 0)]:  # 적 칸과 옆 빈칸
 			Dice.set_seed(3)
 			var s := _field()
+			s[2].facing = Vector2i(-1, 0)  # 이쪽을 본다 — 등을 돌렸으면 은신 대 지각으로 갈린다(test_witness.gd)
 			Interact.give(s[0], item, 3, s[1])
 			for _i in 3:
 				if not s[0]["turns"].in_combat:

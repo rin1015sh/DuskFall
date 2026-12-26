@@ -488,6 +488,7 @@ func _tick_rest() -> void:
 	for p: Node in party:
 		_check_trespass(p, true)
 	Pickpocket.tick(world)
+	load("res://scripts/rules/witness.gd").tick(world)  # 시체 발견·이웃의 살펴보기
 
 
 ## 무단 침입(trespass.gd): 경고 뒤에도 보이면 주인 세력이 적대 → 전투

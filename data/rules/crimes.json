@@ -1,6 +1,6 @@
 {
  "schema": "crime_v1",
- "note_ko": "무게는 수배 단계에 더해지고(상한 4) 종이 한 번 울리면 1 낮아진다. 벌금 = max(fine, 물건값 × fine_mult).",
+ "note_ko": "무게는 수배 단계에 더해지고(상한 4) 종이 한 번 울리면 1 낮아진다. 벌금 = max(fine, 물건값 × fine_mult). dialogue = 추궁 대화(없으면 law_confront), lasting = 종이 울려도 잊지 않는다. 폭행·살인(2026-12-26)은 벌금으로 끝나지 않는다(fine 0).",
  "crimes": [
   {
    "id": "trespass",
@@ -43,6 +43,29 @@
    "weight": 1,
    "fine": 10,
    "fine_mult": 1,
+   "source": "original"
+  },
+  {
+   "id": "assault",
+   "name": {
+    "ko": "폭행",
+    "en": "Assault"
+   },
+   "weight": 2,
+   "fine": 0,
+   "dialogue": "law_body",
+   "source": "original"
+  },
+  {
+   "id": "murder",
+   "name": {
+    "ko": "살인",
+    "en": "Murder"
+   },
+   "weight": 4,
+   "fine": 0,
+   "dialogue": "law_body",
+   "lasting": true,
    "source": "original"
   }
  ]

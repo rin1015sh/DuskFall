@@ -19,6 +19,7 @@ func _setup(spell: String) -> Array:
 	var e := make_creature({"team": "enemy", "hp_max": 200})
 	g.place(wz, Vector2i(0, 1))
 	g.place(e, Vector2i(8, 1))
+	e.facing = Vector2i(-1, 0)  # 이쪽을 본다 — 등을 돌렸으면 은신 대 지각으로 갈린다(test_witness.gd)
 	own(ExplorationScript.new().setup(w, [wz]))
 	wz.reset_turn()
 	return [w, wz, e]

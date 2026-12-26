@@ -207,7 +207,8 @@
 ## 살아 있는 세계 (2026-12-25 — 결정 rules/changes/2·3·5)
 - **대화 조건** `talk_tokens.gd`: `class: species: item: regard: fond: kin: wanted:` 같은 말머리. 자리에 붙은 말(시체·짐승)은 `talk_spots.gd` — 대화 데이터 `on_spot`.
 - **사건 장부** `deeds.gd`(동료의 표식 여덟·공동체의 마음·상대의 기억) · **법** `law.gd`(추궁·벌금·수배) · **소매치기** `pickpocket.gd`. 데이터 regard·crimes·communities·deeds·pockets.
-- **전리품** `loot.gd` + loot_tables·loot_items, **상점** `shop.gd`(신뢰·선물·되사기·마법 진열).
+- **목격** `witness.gd`(2026-12-26): 탐험 중 적대 행동 → Actions.execute가 strike()를 불러 전투·들키지 않음을 가른다. 중립은 Resolver.provoke가 맞은 이만 돌리고 `world["struck"]`에 적는다(무리째는 turn_hostile). 메타 `slain`(몰래 죽은 시체)·`body_found`·`inquest`(살피는 이웃)·`strike_wait`(6초 한 번). 시체를 본 이웃의 추궁은 law.gd + 대화 law_body(crimes.json의 dialogue·lasting).
+- **전리품** `loot.gd` + loot_tables(묶음 `bag`, 줄의 `pick`)·loot_items, **상점** `shop.gd`(신뢰·선물·되사기·마법 진열).
 - **던지기** `throwing.gd`(행동 키 `throw:<x>_<y>`) · **비살상** `nonlethal.gd`(`options.nonlethal`, 메타 `spared`, 깃발 `spared_<이름>`).
 - **종** `bells.gd` + bells.json: `quests.apply_flags`가 맨 먼저 부른다. 깃발 `bell_<n>`이 켜지면 스폰 `when`·빛 대본·대화 조건이 저절로 따라온다. 새 종 뒤 변화는 새 코드 없이 데이터에 `bell_<n>`만 쓴다.
 - **일감표** `daily.gd` + chores.json·gossips.json: 탐험 틱에서 0.2초마다. 화면은 `scenes/battle/town_life.gd`(동작 `chore_*`는 `tools/base_motions.py`). 캡처 `--daily=1`.

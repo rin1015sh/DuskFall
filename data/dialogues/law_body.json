@@ -1,0 +1,256 @@
+{
+ "schema": "dialogue_v1",
+ "id": "law_body",
+ "note_ko": "사람이 다치거나 죽은 자리에서 파티가 눈에 띄었을 때의 추궁(witness.gd → law.gd, 2026-12-26). 어느 이웃이든 이 하나로 묻는다. 벌금으로 끝나지 않는다. {name}은 추궁받는 사람.",
+ "speaker": {
+  "ko": "추궁하는 사람",
+  "en": "The One Who Saw"
+ },
+ "attitude": "hostile",
+ "start": "greet",
+ "source": "original",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "상대가 쓰러진 사람과 당신을 번갈아 봅니다. 손은 이미 허리춤에 가 있습니다. 「[stern]{name}. 거기 그대로 있어요. 여기서 사람이 당했는데, 둘레에 있는 건 당신뿐이에요. 언제부터 있었어요?[/stern]」",
+    "en": "They look from the body on the ground to you and back. One hand is already at their belt. \"[stern]{name}. Stay right there. Someone's been attacked here, and you're the only one around. How long have you been here?[/stern]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "저도 방금 보고 달려왔어요. 피가 아직 안 굳었어요. 멀리 못 갔을 거예요.",
+      "en": "I just saw it and came running. The blood's still wet. Whoever did it can't be far."
+     },
+     "check": {
+      "ability": "cha",
+      "skill": "deception",
+      "dc_law": true
+     },
+     "success": "believed",
+     "fail": "doubted",
+     "fail_reply": {
+      "ko": "「[wary]달려왔다고요.[/wary]」 상대가 당신의 신발을 내려다봅니다. 「[stern]그런데 숨이 하나도 안 차네요.[/stern]」",
+      "en": "\"[wary]You came running.[/wary]\" They look down at your boots. \"[stern]You're not even out of breath.[/stern]\""
+     }
+    },
+    {
+     "text": {
+      "ko": "저를 붙잡아 두면 진짜 한 사람은 도망가요. 같이 찾아요.",
+      "en": "Hold me here and the one who did it gets away. Let's look together."
+     },
+     "check": {
+      "ability": "cha",
+      "skill": "persuasion",
+      "dc_law": true
+     },
+     "success": "believed",
+     "fail": "doubted",
+     "fail_reply": {
+      "ko": "「[stern]찾는 건 우리가 해요. 당신은 여기 있고요.[/stern]」 상대가 길을 막고 섭니다.",
+      "en": "\"[stern]We'll do the looking. You'll stay here.[/stern]\" They step across your path."
+     }
+    },
+    {
+     "text": {
+      "ko": "그다음이 당신이어도 괜찮으면 계속 물어봐요.",
+      "en": "Keep asking, if you don't mind being next."
+     },
+     "check": {
+      "ability": "cha",
+      "skill": "intimidation",
+      "dc_law": true
+     },
+     "success": "scared",
+     "fail": "fight",
+     "fail_reply": {
+      "ko": "상대의 얼굴에서 핏기가 가시지만 발은 물러나지 않습니다. 「[shout]여기예요! 여기 있어요![/shout]」",
+      "en": "The blood drains from their face, but their feet don't move. \"[shout]Here! They're over here![/shout]\""
+     }
+    },
+    {
+     "text": {
+      "ko": "(두 손을 내민다) 제가 그랬어요.",
+      "en": "(Hold out your hands) It was me."
+     },
+     "goto": "jail"
+    },
+    {
+     "text": {
+      "ko": "(뛴다)",
+      "en": "(Run)"
+     },
+     "goto": "flee"
+    },
+    {
+     "text": {
+      "ko": "(칼을 뽑는다)",
+      "en": "(Draw steel)"
+     },
+     "goto": "fight"
+    }
+   ]
+  },
+  {
+   "id": "believed",
+   "text": {
+    "ko": "상대가 어깨 너머로 어두운 쪽을 살핍니다. 「…저쪽으로 사람을 보낼게요. 당신도 혼자 다니지 마요.」 아무래도 당신 말을 믿기로 한 모양입니다.",
+    "en": "They look past you into the dark. \"...I'll send someone that way. Don't walk alone tonight.\" It seems they've decided to believe you."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(자리를 뜬다)",
+      "en": "(Leave)"
+     },
+     "effects": [
+      {
+       "type": "law",
+       "do": "let_go"
+      },
+      {
+       "type": "regard",
+       "marks": [
+        "deceit"
+       ]
+      },
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doubted",
+   "text": {
+    "ko": "「[stern]같이 가요. 할 말은 거기서 해요.[/stern]」",
+    "en": "\"[stern]Come with me. You can say the rest there.[/stern]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(따라간다)",
+      "en": "(Go with them)"
+     },
+     "goto": "jail"
+    },
+    {
+     "text": {
+      "ko": "(뛴다)",
+      "en": "(Run)"
+     },
+     "goto": "flee"
+    },
+    {
+     "text": {
+      "ko": "(칼을 뽑는다)",
+      "en": "(Draw steel)"
+     },
+     "goto": "fight"
+    }
+   ]
+  },
+  {
+   "id": "scared",
+   "text": {
+    "ko": "상대가 뒷걸음질을 칩니다. 「[tremble]저, 저는 아무도 못 봤어요.[/tremble]」 등을 돌리지도 못하고 그대로 멀어집니다.",
+    "en": "They back away from you. \"[tremble]I... I didn't see anyone.[/tremble]\" They keep backing up, never once turning around."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(자리를 뜬다)",
+      "en": "(Leave)"
+     },
+     "effects": [
+      {
+       "type": "law",
+       "do": "let_go"
+      },
+      {
+       "type": "regard",
+       "marks": [
+        "cruelty"
+       ]
+      },
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jail",
+   "text": {
+    "ko": "당신은 좁은 방에 갇힙니다. 밤새 문밖에서 사람들이 낮은 목소리로 다툽니다. 아침이 되자 문이 열립니다. 당신을 봤다는 사람은 있어도 하는 걸 봤다는 사람은 없었던 모양입니다.",
+    "en": "They lock you in a narrow room. All night, people argue in low voices outside the door. In the morning it opens. Plenty of people saw you there, it seems, but nobody saw you do it."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(밖으로 나온다)",
+      "en": "(Step outside)"
+     },
+     "effects": [
+      {
+       "type": "law",
+       "do": "jail"
+      },
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flee",
+   "text": {
+    "ko": "고함이 몇 걸음 따라오다가 멀어집니다. 얼굴은 이미 봤습니다. 이런 일은 쉽게 잊히지 않을 겁니다.",
+    "en": "The shouting follows you for a few steps, then falls behind. They saw your face. People don't forget a thing like this quickly."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(숨을 고른다)",
+      "en": "(Catch your breath)"
+     },
+     "effects": [
+      {
+       "type": "law",
+       "do": "flee"
+      },
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fight",
+   "text": {
+    "ko": "상대가 무기를 뽑습니다. 「[stern]역시 당신이었군요.[/stern]」",
+    "en": "They draw their weapon. \"[stern]So it was you.[/stern]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(싸운다)",
+      "en": "(Fight)"
+     },
+     "effects": [
+      {
+       "type": "hostile"
+      },
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

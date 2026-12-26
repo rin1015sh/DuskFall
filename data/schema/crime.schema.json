@@ -54,6 +54,12 @@
        "original",
        "SRD 5.2.1"
       ]
+     },
+     "dialogue": {
+      "type": "string"
+     },
+     "lasting": {
+      "type": "boolean"
      }
     }
    }

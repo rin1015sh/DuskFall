@@ -81,7 +81,7 @@ func _show_dialogue() -> void:
 	for ch in s.dlg_options.get_children():
 		ch.queue_free()
 	s.dlg_me.get_parent().visible = false
-	pages.start(s.dlg, who.label() if s.world.has("law_case") and s.dlg.data["id"] == "law_confront" and who != null else UiText.name_of(s.dlg.data["speaker"]))
+	pages.start(s.dlg, who.label() if s.world.has("law_case") and s.dlg.data["id"] in ["law_confront", "law_body"] and who != null else UiText.name_of(s.dlg.data["speaker"]))
 	_fit_options.call_deferred()
 
 

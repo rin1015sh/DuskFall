@@ -38,17 +38,33 @@ const DEATH_SAVE_DC := 10
 ## 1. 선언: 공격할 수 없으면 이유를 돌려준다. 할 수 있으면 "".
 ## 도발(BG3): 파티가 중립 생물을 공격하거나 해치면 그 생물과 같은 세력(faction) 전원이 적대가 된다.
 ## 세력이 없으면 그 생물만. 전투 중이면 다음 라운드부터 참가한다.
+## 탐험 중 파티가 때린 것이면 맞은 이만 돌아서고, 무리는 들켰을 때 돌아선다(witness.gd, 2026-12-26).
 static func provoke(attacker: Variant, target: Node) -> void:
 	if not (attacker is Node) or target == null or target.team != "neutral" or attacker.team == "neutral" or attacker == target:
 		return
-	var hostile_team: String = "enemy" if attacker.team == "party" else "party"
-	var group: Array = [target]
+	var world := _live_world()
+	var W: Variant = load("res://scripts/rules/witness.gd")
+	if attacker.team == "party" and W.applies(world):
+		W.struck(world, attacker, target)
+		return
+	turn_hostile(attacker, target)
+
+
+static func _live_world() -> Dictionary:
 	var rq: Node = EventBus.reaction_queue
-	var world: Dictionary = rq.world if rq != null and is_instance_valid(rq) else {}
+	return rq.world if rq != null and is_instance_valid(rq) else {}
+
+
+## 그 생물과 같은 세력의 중립 전원이 적대가 된다.
+static func turn_hostile(attacker: Node, target: Node) -> void:
+	var world := _live_world()
+	var group: Array = []
 	if target.faction != "" and world.has("grid"):
 		group = world["grid"].creatures().filter(func(o: Node) -> bool: return o.faction == target.faction and o.team == "neutral")
+	if not target in group:
+		group.append(target)
 	for o: Node in group:
-		o.team = hostile_team
+		o.team = "enemy" if attacker.team == "party" else "party"
 		if world.get("turns") != null:
 			world["turns"].notify_hostile_action(o)
 	Dice.log_text("%s: %s 무리가 적대로 돌아섰다" % [attacker.label(), target.label()])

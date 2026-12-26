@@ -498,6 +498,7 @@ static func execute(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 	var grid: Node = world["grid"]
 	if explore:
 		c.reset_turn()  # 탐험 중에는 행동 비용이 없다
+	var W: Variant = load("res://scripts/rules/witness.gd")
 	var why := unavailable(world, c, key, explore)
 	if why != "":
 		return {"ok": false, "reason": why}
@@ -513,6 +514,8 @@ static func execute(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 		if held != null and c.is_hostile_to(held):
 			hostile = true
 			t = held
+	if hostile and explore and c.has_meta("strike_wait"):
+		return {"ok": false, "reason": "방금 공격했다 — 한 턴(6초) 뒤에 다시"}
 	# 탐험 중 숨은 채 하는 적대 행동: 알아채지 못한 적에게는 숨은 상태의 공격(유리 — 5단계 은신 공격)
 	if explore and hostile and c.sneaking and t != null and t.awareness.get(c, {}).get("state", "") != "alerted":
 		c.apply_condition("invisible", -1, "hide", {"stealth_total": int(c.get_meta("stealth_total", 10))})
@@ -527,8 +530,12 @@ static func execute(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 		hostile = true
 		t = hurt
 	r["hostile"] = hostile
+	if (explore or manual) and world.has("struck"):  # 중립을 때렸다
+		hostile = true
+		t = world["struck"][0][1] if t == null or not t.has_meta("struck_neutral") else t
+		r["hostile"] = true
 	if (explore or manual) and hostile and world.get("explore") != null and t != null:
-		world["explore"].hostile_action(c, t)
+		r["seen"] = W.strike(world, c, t) == "combat"  # 누가 보았는지로 전투가 갈린다
 	return r
 
 

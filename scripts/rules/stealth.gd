@@ -122,7 +122,8 @@ static func search(grid: Node, observer: Node, target: Node) -> String:
 	if grid.distance_between(observer, target) > SEARCH_TILES:
 		return ""  # 멀면 마지막 위치 쪽을 바라보기만 한다(의심 유지)
 	var dc: int = int(target.get_meta("stealth_total", 10 + stealth_bonus(target)))
-	var r := Resolver.ability_check(observer, "wis", dc, {"skill": "perception"})
+	var keen: bool = aw.get("keen", false) and int(aw.get("turns", 0)) < 5  # 숨은 공격을 받은 쪽은 5턴 동안 지각 유리(BG3)
+	var r := Resolver.ability_check(observer, "wis", dc, {"skill": "perception", "advantage": ["찾는 중"] if keen else []})
 	if r["success"]:
 		return _mark(observer, target, "alerted", grid)
 	observer.awareness[target]["state"] = "searching"

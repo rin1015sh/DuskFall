@@ -28,7 +28,7 @@ static func caught(world: Dictionary, who: Node, witness: Node, kind: String, wo
 	Deeds.record(world, kind, who, witness, worth)
 	var com := Deeds.community_of(witness.faction)
 	if com.is_empty() or str(com.get("law", "fine")) == "none":
-		Resolver.provoke(who, witness)
+		Resolver.turn_hostile(who, witness)
 		return "hostile"
 	var c := crime(kind)
 	var ch: Dictionary = world.get_or_add("wanted", {}).get_or_add(com["id"], {}).get_or_add(str(who.name), {"level": 0, "fine": 0, "worth": 0, "goods": {}, "quiet": 0})
@@ -37,8 +37,10 @@ static func caught(world: Dictionary, who: Node, witness: Node, kind: String, wo
 	ch["level"] = mini(MAX_LEVEL, int(ch["level"]) + int(c.get("weight", 1)))
 	for item: String in goods:
 		ch["goods"][item] = int(ch["goods"].get(item, 0)) + int(goods[item])
+	ch["dialogue"] = str(c.get("dialogue", ch.get("dialogue", DIALOGUE)))  # 사람이 다친 일은 묻는 말이 다르다(law_body)
+	ch["lasting"] = bool(c.get("lasting", ch.get("lasting", false)))
 	for f: String in world.get("flags", {}).keys():
-		if f.begins_with("failed_%s_" % DIALOGUE):
+		if f.begins_with("failed_%s_" % ch["dialogue"]):
 			world["flags"].erase(f)  # 새 죄에는 새로 변명할 수 있다
 	_confront(world, who, witness, str(com["id"]))
 	return "confront"
@@ -46,7 +48,7 @@ static func caught(world: Dictionary, who: Node, witness: Node, kind: String, wo
 
 static func _confront(world: Dictionary, who: Node, witness: Node, com: String) -> void:
 	world["law_case"] = {"community": com, "who": str(who.name)}
-	world["pending_dialogue"] = {"id": DIALOGUE, "npc": witness, "reason": "law", "speaker": who}
+	world["pending_dialogue"] = {"id": str(world["wanted"][com][str(who.name)].get("dialogue", DIALOGUE)), "npc": witness, "reason": "law", "speaker": who}
 
 
 ## 지금 추궁받는 사건(없으면 {})
@@ -193,6 +195,8 @@ static func cool(world: Dictionary) -> void:
 	for com: String in world.get("wanted", {}):
 		for who: String in world["wanted"][com].keys():
 			var ch: Dictionary = world["wanted"][com][who]
+			if ch.get("lasting", false):
+				continue
 			ch["level"] = int(ch["level"]) - 1
 			if int(ch["level"]) <= 0:
 				world["wanted"][com].erase(who)

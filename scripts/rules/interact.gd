@@ -423,6 +423,7 @@ static func pick_up_corpse(world: Dictionary, c: Node, corpse: Node) -> Dictiona
 		return {"ok": false, "reason": "너무 무겁다"}
 	take_from_corpse(world, c, corpse)
 	gain(world, item, 1, c)
+	load("res://scripts/rules/witness.gd").body_taken(world, c, corpse)
 	grid.remove(corpse)
 	load("res://scripts/rules/story_spawns.gd").mark_gone(world, corpse, false)  # 다시 오거나 불러와도 산 채로 되살아나지 않게(2026-12-24)
 	update_load(c)
