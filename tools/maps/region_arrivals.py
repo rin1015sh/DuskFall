@@ -70,3 +70,7 @@ arrive("name_library", T("이름의 서고", "The Library of Names"), T("번호�
     ([23, 36], 3.0, T("왕립 서고 아래에 서고가 하나 더 있다. 책장 넘기는 소리와 동전 세는 소리가 난다.", "Beneath the Royal Archive there's another library. You can hear pages turning, and someone counting coins.")),
     ([23, 23], 3.4, T("쇠로 된 사서가 발소리도 없이 책을 꽂는다. 벽에 글이 붙어 있다. 정숙.", "An iron librarian is shelving books without a sound. There's a sign on the wall. Silence.")),
     ([6, 24], 3.8, T("긴 의자마다 사람들이 앉아 있다. 이름을 부르면 일어날 텐데, 아무도 부르지 않는다. 부를 이름이 없다.", "People are sitting on every bench. They'd get up if someone called their names. But no one can. They don't have any."))])
+arrive("memory_arena", T("기억의 투기장", "The Arena of Memory"), T("왕이 이긴 싸움들 — 여덟 장", "The Victories of the King, in Eight Pages"), [26, 43], [
+    ([26, 40], 3.0, T("발밑에서 글자가 바스락거린다. 문장 하나를 지나자 모래가 된다.", "Letters crackle under your feet. One sentence further on, they turn into sand.")),
+    ([26, 26], 3.4, T("투기장이다. 관중석이 꽉 찼는데 아무도 소리를 내지 않는다. 소리는 아직 안 적혔다.", "It's an arena. Every seat is taken, and no one makes a sound. The sound hasn't been written yet.")),
+    ([26, 12], 3.6, T("높은 자리에서 젊은 왕이 손을 든다. 이 책에서 그는 한 번도 지지 않는다.", "High above, a young king raises his hand. In this book, he never loses."))])

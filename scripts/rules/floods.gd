@@ -5,6 +5,7 @@ extends RefCounted
 ##   "keep"?: [[x, y]…] 잠기지 않는 칸(여울목 바위 줄). 거꾸로 "dry": ["!깃발"]이면 깃발이 설 때 물이 찬다(얼음이 풀린 강 — 2026-12-26):
 ##   그때 잠기는 칸에 서 있던 생물은 가장 가까운 마른 칸으로 옮긴다(갇히지 않게).
 ##   잠김 = 원래 지나갈 수 있던 칸에 못 지나감 + 물 표면. 빠짐 = 둘 다 걷는다. 규칙 수치는 없다(깊은 물 표면·못 지나감은 있던 것).
+##   "walk"?: true — 표면만 깔고 길은 막지 않는다(얼음·화염 바닥 — 기억의 투기장 2026-12-26).
 ## 언제: 맵을 지을 때(world_builder)·깃발이 바뀔 때(quests.apply_flags — 대화·장치·불러오기). 물이 빠지면 EventBus.on_contraption {"kind": "drain"}.
 ## 상태는 저장하지 않는다 — 깃발에서 다시 정해진다. 그리드 meta "floods" {id: {"cells": 잠긴 칸들, "open": 원래 지나갈 수 있던 칸들, "dry"}}
 
@@ -59,15 +60,17 @@ static func update(world: Dictionary) -> void:
 		for c: Vector2i in st["open"]:
 			if dry and _covered(state, id, c):  # 다른 물이 아직 덮은 칸(겹친 수문 둘 — 종골 2026-12-24)
 				continue
+			if bool(f.get("walk", false)):  # 깔리기만 하고 지나갈 수 있는 표면(기억의 투기장 — 용마다 바뀌는 바닥)
+				continue
 			grid.set_flag(c, "impassable", not dry)
 			if dry:
 				wet.erase(c)
 			else:
 				wet[c] = true
 		grid.set_meta("flooded", wet)
-		if not dry:
+		if not dry and not bool(f.get("walk", false)):
 			_push_out(grid, st["open"])
-		if dry and not first:
+		if dry and not first and not bool(f.get("walk", false)):
 			var gap := str(f.get("surface", "")) == "none"
 			Dice.log_text("길이 이어진다" if gap else "물이 빠진다")
 			EventBus.on_contraption.emit({"kind": "bridge" if gap else "drain", "id": id, "cells": st["cells"]})

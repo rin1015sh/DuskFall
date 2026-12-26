@@ -101,5 +101,13 @@
  "nl_office": {"note": "이름 대부계 — 벨리크", "level": 11, "map": "name_library", "zone": "nl_office", "party_at": [[23, 12], [24, 12], [23, 13], [24, 13]], "foes": [["belic", "nl_belic"]]},
  "nl_stacks": {"note": "되돌아온 책 — 못 갚은 것 셋", "level": 11, "map": "name_library", "zone": "nl_stacks", "party_at": [[37, 24], [37, 25], [38, 25], [38, 26]], "foes": [["unpaid", "nl_unpaid_0"], ["unpaid", "nl_unpaid_1"], ["unpaid", "nl_unpaid_2"]]},
  "nl_audit": {"note": "감사관 시세라", "level": 11, "map": "name_library", "zone": "nl_audit", "party_at": [[36, 8], [36, 9], [37, 10], [38, 11]], "foes": [["ice_devil", "nl_sissera"]]},
- "nl_reading": {"note": "사서 골렘", "level": 11, "map": "name_library", "zone": "nl_reading", "party_at": [[21, 21], [23, 21], [24, 21], [26, 21]], "foes": [["iron_golem", "nl_golem"]]}
+ "nl_reading": {"note": "사서 골렘", "level": 11, "map": "name_library", "zone": "nl_reading", "party_at": [[21, 21], [23, 21], [24, 21], [26, 21]], "foes": [["iron_golem", "nl_golem"]]},
+ "ma_fire": {"note": "기억의 투기장 — 불 거인 형제", "level": 12, "map": "memory_arena", "zone": "ma_sand", "party_at": [[24, 33], [26, 34], [28, 33], [30, 32]], "foes": [["fire_giant", "ma_fire_a"], ["fire_giant", "ma_fire_b"]]},
+ "ma_white": {"note": "기억의 투기장 — 흰 용", "level": 12, "map": "memory_arena", "zone": "ma_sand", "party_at": [[24, 33], [26, 34], [28, 33], [30, 32]], "foes": [["adult_white_dragon", "ma_white"]]},
+ "ma_black": {"note": "기억의 투기장 — 검은 용", "level": 12, "map": "memory_arena", "zone": "ma_sand", "party_at": [[24, 33], [26, 34], [28, 33], [30, 32]], "foes": [["adult_black_dragon", "ma_black"]]},
+ "ma_green": {"note": "기억의 투기장 — 초록 용", "level": 12, "map": "memory_arena", "zone": "ma_sand", "party_at": [[24, 33], [26, 34], [28, 33], [30, 32]], "foes": [["adult_green_dragon", "ma_green"]]},
+ "ma_blue": {"note": "기억의 투기장 — 푸른 용", "level": 12, "map": "memory_arena", "zone": "ma_sand", "party_at": [[24, 33], [26, 34], [28, 33], [30, 32]], "foes": [["adult_blue_dragon", "ma_blue"]]},
+ "ma_red": {"note": "기억의 투기장 — 붉은 용", "level": 12, "map": "memory_arena", "zone": "ma_sand", "party_at": [[24, 33], [26, 34], [28, 33], [30, 32]], "foes": [["adult_red_dragon", "ma_red"]]},
+ "ma_balor": {"note": "기억의 투기장 — 발로르", "level": 12, "map": "memory_arena", "zone": "ma_sand", "party_at": [[24, 33], [26, 34], [28, 33], [30, 32]], "foes": [["balor", "ma_balor"]]},
+ "ma_pit": {"note": "기억의 투기장 — 구덩이 악마", "level": 12, "map": "memory_arena", "zone": "ma_sand", "party_at": [[24, 33], [26, 34], [28, 33], [30, 32]], "foes": [["contract_writer", "ma_pit"]]}
 }}

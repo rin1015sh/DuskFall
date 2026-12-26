@@ -1,0 +1,81 @@
+{
+ "schema": "cutscene_v1",
+ "id": "memory_arena_arrive",
+ "map": "memory_arena",
+ "on": {
+  "arrive": true
+ },
+ "steps": [
+  {
+   "cam": [
+    26,
+    43
+   ],
+   "zoom": 1.0,
+   "cut": true,
+   "fade": 1,
+   "fade_sec": 0.0,
+   "wait": 0.3
+  },
+  {
+   "cam": [
+    26,
+    40
+   ],
+   "zoom": 1.0,
+   "sec": 3.0,
+   "text": {
+    "ko": "발밑에서 글자가 바스락거린다. 문장 하나를 지나자 모래가 된다.",
+    "en": "Letters crackle under your feet. One sentence further on, they turn into sand."
+   },
+   "fade": 0,
+   "fade_sec": 1.2
+  },
+  {
+   "cam": [
+    26,
+    26
+   ],
+   "zoom": 0.5,
+   "sec": 3.4,
+   "text": {
+    "ko": "투기장이다. 관중석이 꽉 찼는데 아무도 소리를 내지 않는다. 소리는 아직 안 적혔다.",
+    "en": "It's an arena. Every seat is taken, and no one makes a sound. The sound hasn't been written yet."
+   }
+  },
+  {
+   "cam": [
+    26,
+    12
+   ],
+   "zoom": 0.5,
+   "sec": 3.6,
+   "text": {
+    "ko": "높은 자리에서 젊은 왕이 손을 든다. 이 책에서 그는 한 번도 지지 않는다.",
+    "en": "High above, a young king raises his hand. In this book, he never loses."
+   }
+  },
+  {
+   "cam": [
+    26,
+    12
+   ],
+   "zoom": 0.5,
+   "sec": 2.6,
+   "title": {
+    "ko": "기억의 투기장",
+    "en": "The Arena of Memory"
+   },
+   "sub": {
+    "ko": "왕이 이긴 싸움들 — 여덟 장",
+    "en": "The Victories of the King, in Eight Pages"
+   }
+  },
+  {
+   "cam": "party",
+   "zoom": 1.0,
+   "sec": 1.6
+  }
+ ],
+ "source": "original"
+}

@@ -28,9 +28,9 @@ const ROUTES := {
 const ORDER := ["tithe_cells", "ashbrook_vale", "ember_road", "vartan_march", "amber_fields", "house_of_evening", "amber_fields", "old_observatory",
 	"amber_fields", "seventh_gate", "amber_fields", "olune_sanctum", "amber_fields", "amber_garden", "amber_fields", "calledan", "gnomon"]
 ## 월드 확장 여섯 지역을 모두 들르는 길(본편은 꼭 지나야 하는 곳만)
-const REGIONS := ["drowned_bells", "noonhold", "lent_market", "greyear_warren", "starwreck", "lightless_gaol", "charcoal_wood", "frozen_ford", "giant_stair", "name_library"]
+const REGIONS := ["drowned_bells", "noonhold", "lent_market", "greyear_warren", "starwreck", "lightless_gaol", "charcoal_wood", "frozen_ford", "giant_stair", "name_library", "memory_arena"]
 const ORDER_SIDE := ["tithe_cells", "ashbrook_vale", "drowned_bells", "ashbrook_vale", "ember_road", "charcoal_wood", "ember_road", "noonhold", "ember_road", "vartan_march", "amber_fields",
-	"lent_market", "amber_fields", "greyear_warren", "amber_fields", "starwreck", "amber_fields", "frozen_ford", "amber_fields", "giant_stair", "amber_fields", "calledan", "lightless_gaol", "calledan", "name_library", "calledan", "gnomon"]
+	"lent_market", "amber_fields", "greyear_warren", "amber_fields", "starwreck", "amber_fields", "frozen_ford", "amber_fields", "giant_stair", "amber_fields", "calledan", "lightless_gaol", "calledan", "name_library", "memory_arena", "name_library", "calledan", "gnomon"]
 const ORDER_MIN := ["tithe_cells", "ashbrook_vale", "ember_road", "vartan_march", "amber_fields", "calledan", "gnomon"]
 
 var _done := false

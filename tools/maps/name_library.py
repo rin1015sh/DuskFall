@@ -1,4 +1,4 @@
-"""이름의 서고(2026-12-26, docs/plan/CONTENT_IMMERSION.md 5절). `python3 tools/maps/name_library.py` → data/maps/name_library.json + 칼레단 왕립 서고 이음.
+"""이름의 서고(2026-12-26, docs/plan/CONTENT_IMMERSION.md 5절). `python3 tools/maps/name_library.py` → data/maps/name_library.json + 칼레단 왕립 서고 이음. 다시 구우면 뒤이어 memory_arena.py도 돌린다(책 이음).
 이야기: 왕립 서고 아래, 책을 지키는 강철 골렘의 서가를 악마가 빌려 '이름 대부계'를 열었다. 얼어붙은 이를 깨워 준다는 약속에 사람들이 이름을 맡겼다. 갚을 날은 '다음 해가 뜰 때'.
  해가 멈춰서 만기가 오지 않는다 — 해를 풀면 모든 빚이 한꺼번에 돌아온다. 끝내는 길: 계약의 허점(위층 이름의 책) · 도서관 규칙 · 몰래 이름병 열기 · 싸움. 대화 nl_*, 깃발 nl_*."""
 from content import monster,atk,burst,quest,book,placed
@@ -45,7 +45,7 @@ SHELF=["full","full_b","half","full","ladder","full_b"]
 shelves=lambda y,xs,o=0:[["bookshelf_tall",SHELF[(i+o)%6],x,y] for i,x in enumerate(xs)]
 props=[["stairs_up","stone",22,38],["shop_counter","tidy",19,33],["shop_counter","busy",20,33],["shop_counter","tidy",26,33],["shop_counter","tidy",25,33],["statue_robed","intact",16,31],["statue_robed","intact",29,31],["carpet","blue",22,35,W],["books","stack",18,33],["pew","facing_n",17,37],["candelabra","lit",28,36],
  *shelves(17,range(14,21)),*shelves(17,range(25,32),3),*shelves(20,(15,16,17,18)),*shelves(20,(27,28,29,30),2),*shelves(26,(15,16,17,18),4),*shelves(26,(27,28,29,30),1),
- ["long_table","set",14,23],["long_table","empty",29,23],["stool","base",15,24,W],["stool","base",30,24,W],["carpet","blue",22,22,W],["carpet","blue",22,25,W],["books","open",20,28,W],["papers","a",25,19,W],["chandelier","lit",22,20,W] ,["globe","base",24,28] if "globe" in kit else ["books","tall",24,28],
+ ["long_table","set",14,23],["long_table","empty",29,23],["stool","base",15,24,W],["stool","base",30,24,W],["carpet","blue",22,22,W],["carpet","blue",22,25,W],["lectern","open",13,20],["books","open",20,28,W],["papers","a",25,19,W],["chandelier","lit",22,20,W] ,["globe","base",24,28] if "globe" in kit else ["books","tall",24,28],
  ["bench","base",2,20],["bench","base",6,20],["bench","base",2,24],["bench","base",6,24],["bench","base",2,28],["papers","b",5,22,W],["bones","scatter_a",8,28,W],["candles","stubs",4,18],["cobweb","corner_l",1,18,W],["painting","empty_frame",7,18,W],
  *shelves(15,range(36,45)),*shelves(19,(37,38,39,40),1),*shelves(23,(39,40,41,42),2),*shelves(27,(37,38,39,40),5),["collapsed_shelf","books",43,29],["books","scattered",42,25,W],["books","scattered",38,21,W],["lectern","open",43,17],["cobweb","corner_r",44,30,W],
  ["teller_counter","closed",17,9],["teller_counter","open",18,9],["teller_counter","plain",19,9],["teller_counter","plain",26,9],["teller_counter","open",27,9],["teller_counter","closed",28,9],["deposit_lockers","closed",15,2],["deposit_lockers","one_open",17,2],["big_safe","closed",31,3],["desk","cluttered",24,4],["armchair","s",25,3],["carpet","red",22,6,W],["carpet","red",22,11,W],["candelabra","lit",13,12],["candelabra","lit",32,12],["ledger","stack",20,3],["ledger","open",27,4],["painting","portrait",22,2,W],["papers","stack",29,6,W],["banner_wall","red",14,2,W] if "banner_wall" in kit else ["papers","a",14,4,W],
@@ -67,7 +67,7 @@ r.add("objects",door("nl_door_a",22,15,0,"wood_unlocked"),door("nl_door_b",23,15
  lever("nl_vault_bar",A(16,5),("이름장 빗장 당기기","Draw back the bolt to the name vault"),[{"door":A(11,8),"do":"open"}],requires=["nl_void|nl_evicted|dead_nl_belic"],why=T("창구 안쪽이다. 벨리크가 보고 있다.","It's behind the counter, and Belic is watching you.")),
  lever("nl_jars",A(5,6),("이름병의 마개를 모두 뽑는다","Pull the stopper out of every jar"),[{"flag":"nl_names_free","do":"on","note":T("삼천 개의 이름이 한꺼번에 속삭인다. 그리고 저마다 주인을 찾아 천장으로 스며든다","Three thousand names whisper at once. Then they seep up through the ceiling, each looking for its owner")}],off="storage_jar.group",on="storage_jar.broken"),
  chest("nl_safe",A(29,3),25,{"gold":900,"spell_scroll_disintegrate":1,"spell_scroll_irresistible_dance":1}),
- crate("nl_returns",A(44,28),{"spell_scroll_flesh_to_stone":1,"gold":60}),crate("nl_lost",A(9,20),{"crawler_mucus":1,"gold":35,"potion_of_greater_healing":1}),
+ crate("nl_returns",A(44,28),{"spell_scroll_flesh_to_stone":1,"arrow_of_aberration_slaying":3,"gold":60}),crate("nl_lost",A(9,20),{"crawler_mucus":1,"gold":35,"potion_of_greater_healing":1}),
  crate("nl_loan_box",A(17,32),{"potion_of_superior_healing":1,"gold":48}))
 r.add("examines",
  ex("nl_rules",A(21,32),"wis","perception",10,T("도서관 규칙","The Library Rules"),

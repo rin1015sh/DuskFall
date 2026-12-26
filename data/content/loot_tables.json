@@ -1701,6 +1701,13 @@
   {"id": "p_giant_stair_borun_returning_stonehammer", "map": "giant_stair", "item": "returning_stonehammer", "source": "original", "on": "borun"},
   {"id": "p_giant_stair_nest_hoard_gauntlets_of_titan_grip", "map": "giant_stair", "item": "gauntlets_of_titan_grip", "source": "original", "at": "nest_hoard"},
   {"id": "p_name_library_nl_belic_hellforged_plate", "map": "name_library", "item": "hellforged_plate", "source": "original", "on": "nl_belic"},
-  {"id": "p_name_library_nl_golem_spell_scroll_heroes_feast", "map": "name_library", "item": "spell_scroll_heroes_feast", "source": "original", "on": "nl_golem"}
+  {"id": "p_name_library_nl_golem_spell_scroll_heroes_feast", "map": "name_library", "item": "spell_scroll_heroes_feast", "source": "original", "on": "nl_golem"},
+  {"id": "p_memory_arena_ma_white_spell_scroll_circle_of_death", "map": "memory_arena", "item": "spell_scroll_circle_of_death", "source": "original", "on": "ma_white"},
+  {"id": "p_memory_arena_ma_black_spell_scroll_harm", "map": "memory_arena", "item": "spell_scroll_harm", "source": "original", "on": "ma_black"},
+  {"id": "p_memory_arena_ma_green_purple_worm_toxin", "map": "memory_arena", "item": "purple_worm_toxin", "source": "original", "on": "ma_green"},
+  {"id": "p_memory_arena_ma_blue_spell_scroll_twin_gate", "map": "memory_arena", "item": "spell_scroll_twin_gate", "source": "original", "on": "ma_blue"},
+  {"id": "p_memory_arena_ma_red_spell_scroll_heal", "map": "memory_arena", "item": "spell_scroll_heal", "source": "original", "on": "ma_red"},
+  {"id": "p_memory_arena_ma_balor_crimson_fang_dagger", "map": "memory_arena", "item": "crimson_fang_dagger", "source": "original", "on": "ma_balor"},
+  {"id": "p_memory_arena_ma_pit_crimson_fang_shortsword", "map": "memory_arena", "item": "crimson_fang_shortsword", "source": "original", "on": "ma_pit"}
  ]
 }

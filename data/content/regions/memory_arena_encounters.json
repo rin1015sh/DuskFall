@@ -1,0 +1,7 @@
+{
+ "schema": "encounter_v1",
+ "note_ko": "기억의 투기장 조우 보탬",
+ "encounters": [
+  {"id": "ma_sand", "map": "memory_arena", "zone": "ma_sand", "source": "original"}
+ ]
+}

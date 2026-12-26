@@ -2221,7 +2221,7 @@
       "$comment": "물에 잠긴 곳 — 깃발이 서면 물이 빠져 길이 드러난다(scripts/rules/floods.gd, 2026-12-24)",
       "type": "array",
       "items": {"type": "object", "required": ["id", "dry"], "additionalProperties": false, "properties": {
-        "id": {"type": "string"}, "note_ko": {"type": "string"}, "dry": {"type": "array", "items": {"type": "string"}}, "max_height": {"type": "integer"}, "keep": {"type": "array"}, "cells": {"type": "array"}, "points": {"type": "array"}, "surface": {"type": "string"}}}
+        "id": {"type": "string"}, "note_ko": {"type": "string"}, "dry": {"type": "array", "items": {"type": "string"}}, "max_height": {"type": "integer"}, "keep": {"type": "array"}, "cells": {"type": "array"}, "points": {"type": "array"}, "walk": {"type": "boolean"}, "surface": {"type": "string"}}}
     },
     "arenas": {
       "$comment": "보스 싸움터 장치 — 도는 그림자·무너지는 고리(scripts/rules/arena.gd, 2026-12-24)",

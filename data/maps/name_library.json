@@ -13,95 +13,16 @@
   {"id": "cleric", "cell": [23, 38]},
   {"id": "wizard", "cell": [24, 38]},
   {"id": "archive_entry", "cell": [23, 37]},
-  {
-   "id": "nl_golem",
-   "cell": [23, 27],
-   "monster": "iron_golem",
-   "team": "neutral",
-   "faction": "nl_library",
-   "facing": [0, 1],
-   "dialogue": "nl_golem",
-   "name": {"ko": "사서", "en": "The Librarian"},
-   "story_id": "nl_golem",
-   "when": ["!dead_nl_golem"]
-  },
-  {
-   "id": "nl_belic",
-   "cell": [23, 6],
-   "monster": "belic",
-   "team": "neutral",
-   "faction": "nl_debt",
-   "facing": [0, 1],
-   "dialogue": "nl_belic",
-   "name": {"ko": "채권관 벨리크", "en": "Belic, Officer of Debts"},
-   "story_id": "nl_belic",
-   "when": ["!nl_void", "!nl_evicted", "!dead_nl_belic"]
-  },
-  {
-   "id": "nl_sissera",
-   "cell": [41, 8],
-   "monster": "ice_devil",
-   "team": "neutral",
-   "faction": "nl_audit",
-   "facing": [0, 1],
-   "dialogue": "nl_sissera",
-   "name": {"ko": "감사관 시세라", "en": "Auditor Sissera"},
-   "story_id": "nl_sissera",
-   "when": ["!dead_nl_sissera"]
-  },
-  {
-   "id": "nl_marthe",
-   "cell": [5, 22],
-   "monster": "commoner",
-   "team": "neutral",
-   "faction": "nl_folk",
-   "facing": [0, 1],
-   "dialogue": "nl_marthe",
-   "name": {"ko": "이름 없는 여자", "en": "A Woman with No Name"},
-   "look": {"skin": "#c8a080", "hair": "#8a8078", "tunic": "#5a5048", "hair_style": "hair_bun", "outfit_parts": ["scarf"], "accent": "#6a5a4a", "accent2": "#38322c", "weapon": "", "body_type": "body_f"},
-   "story_id": "nl_marthe",
-   "when": ["!nl_names_free", "!dead_nl_marthe"]
-  },
-  {
-   "id": "nl_marthe_named",
-   "cell": [25, 35],
-   "monster": "commoner",
-   "team": "neutral",
-   "faction": "nl_folk",
-   "facing": [0, 1],
-   "dialogue": "nl_marthe",
-   "name": {"ko": "마르테", "en": "Marthe"},
-   "look": {"skin": "#c8a080", "hair": "#8a8078", "tunic": "#5a5048", "hair_style": "hair_bun", "outfit_parts": ["scarf"], "accent": "#6a5a4a", "accent2": "#38322c", "weapon": "", "body_type": "body_f"},
-   "story_id": "nl_marthe",
-   "when": ["nl_names_free", "!dead_nl_marthe"]
-  },
-  {
-   "id": "nl_cornel",
-   "cell": [8, 26],
-   "monster": "commoner",
-   "team": "neutral",
-   "faction": "nl_folk",
-   "facing": [-1, 0],
-   "dialogue": "nl_cornel",
-   "name": {"ko": "이름 없는 남자", "en": "A Man with No Name"},
-   "look": {
-    "skin": "#b89070",
-    "hair": "#4a4038",
-    "tunic": "#3a4048",
-    "hair_style": "hair_short",
-    "outfit_parts": ["belt"],
-    "accent": "#5a5a60",
-    "accent2": "#2a2a30",
-    "weapon": "",
-    "body_type": "body_m",
-    "beard": "beard_short"
-   },
-   "story_id": "nl_cornel",
-   "when": ["!dead_nl_cornel"]
-  },
+  {"id": "nl_golem", "cell": [23, 27], "monster": "iron_golem", "team": "neutral", "faction": "nl_library", "facing": [0, 1], "dialogue": "nl_golem", "name": {"ko": "사서", "en": "The Librarian"}, "story_id": "nl_golem", "when": ["!dead_nl_golem"]},
+  {"id": "nl_belic", "cell": [23, 6], "monster": "belic", "team": "neutral", "faction": "nl_debt", "facing": [0, 1], "dialogue": "nl_belic", "name": {"ko": "채권관 벨리크", "en": "Belic, Officer of Debts"}, "story_id": "nl_belic", "when": ["!nl_void", "!nl_evicted", "!dead_nl_belic"]},
+  {"id": "nl_sissera", "cell": [41, 8], "monster": "ice_devil", "team": "neutral", "faction": "nl_audit", "facing": [0, 1], "dialogue": "nl_sissera", "name": {"ko": "감사관 시세라", "en": "Auditor Sissera"}, "story_id": "nl_sissera", "when": ["!dead_nl_sissera"]},
+  {"id": "nl_marthe", "cell": [5, 22], "monster": "commoner", "team": "neutral", "faction": "nl_folk", "facing": [0, 1], "dialogue": "nl_marthe", "name": {"ko": "이름 없는 여자", "en": "A Woman with No Name"}, "look": {"skin": "#c8a080", "hair": "#8a8078", "tunic": "#5a5048", "hair_style": "hair_bun", "outfit_parts": ["scarf"], "accent": "#6a5a4a", "accent2": "#38322c", "weapon": "", "body_type": "body_f"}, "story_id": "nl_marthe", "when": ["!nl_names_free", "!dead_nl_marthe"]},
+  {"id": "nl_marthe_named", "cell": [25, 35], "monster": "commoner", "team": "neutral", "faction": "nl_folk", "facing": [0, 1], "dialogue": "nl_marthe", "name": {"ko": "마르테", "en": "Marthe"}, "look": {"skin": "#c8a080", "hair": "#8a8078", "tunic": "#5a5048", "hair_style": "hair_bun", "outfit_parts": ["scarf"], "accent": "#6a5a4a", "accent2": "#38322c", "weapon": "", "body_type": "body_f"}, "story_id": "nl_marthe", "when": ["nl_names_free", "!dead_nl_marthe"]},
+  {"id": "nl_cornel", "cell": [8, 26], "monster": "commoner", "team": "neutral", "faction": "nl_folk", "facing": [-1, 0], "dialogue": "nl_cornel", "name": {"ko": "이름 없는 남자", "en": "A Man with No Name"}, "look": {"skin": "#b89070", "hair": "#4a4038", "tunic": "#3a4048", "hair_style": "hair_short", "outfit_parts": ["belt"], "accent": "#5a5a60", "accent2": "#2a2a30", "weapon": "", "body_type": "body_m", "beard": "beard_short"}, "story_id": "nl_cornel", "when": ["!dead_nl_cornel"]},
   {"id": "nl_unpaid_0", "cell": [39, 18], "monster": "unpaid", "faction": "nl_unpaid", "facing": [0, 1], "when": ["!nl_names_free"]},
   {"id": "nl_unpaid_1", "cell": [43, 22], "monster": "unpaid", "faction": "nl_unpaid", "facing": [0, 1], "when": ["!nl_names_free"]},
-  {"id": "nl_unpaid_2", "cell": [39, 30], "monster": "unpaid", "faction": "nl_unpaid", "facing": [0, 1], "when": ["!nl_names_free"]}
+  {"id": "nl_unpaid_2", "cell": [39, 30], "monster": "unpaid", "faction": "nl_unpaid", "facing": [0, 1], "when": ["!nl_names_free"]},
+  {"id": "book_entry", "cell": [15, 23]}
  ],
  "figures": [
   {
@@ -145,7 +66,8 @@
  "transitions": [
   {"cell": [22, 39], "to": "calledan", "spawn": "library_entry", "name": {"ko": "왕립 서고로 올라가기", "en": "Up to the Royal Archive"}},
   {"cell": [23, 39], "to": "calledan", "spawn": "library_entry", "name": {"ko": "왕립 서고로 올라가기", "en": "Up to the Royal Archive"}},
-  {"cell": [24, 39], "to": "calledan", "spawn": "library_entry", "name": {"ko": "왕립 서고로 올라가기", "en": "Up to the Royal Archive"}}
+  {"cell": [24, 39], "to": "calledan", "spawn": "library_entry", "name": {"ko": "왕립 서고로 올라가기", "en": "Up to the Royal Archive"}},
+  {"cell": [14, 22], "to": "memory_arena", "spawn": "page_entry", "name": {"ko": "책 속으로 들어가기 — 『왕이 이긴 싸움들』", "en": "Step into the book: \"The Victories of the King\""}}
  ],
  "objects": [
   {
@@ -233,95 +155,26 @@
    "lock": {"dc": 25, "key": "", "locked": true},
    "loot": {"gold": 900, "spell_scroll_disintegrate": 1, "spell_scroll_irresistible_dance": 1}
   },
-  {"cell": [45, 29], "id": "nl_returns", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"spell_scroll_flesh_to_stone": 1, "gold": 60}},
+  {
+   "cell": [45, 29],
+   "id": "nl_returns",
+   "material": "wood",
+   "hp": 8,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "crate.intact",
+   "loot": {"spell_scroll_flesh_to_stone": 1, "arrow_of_aberration_slaying": 3, "gold": 60}
+  },
   {"cell": [10, 21], "id": "nl_lost", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"crawler_mucus": 1, "gold": 35, "potion_of_greater_healing": 1}},
   {"cell": [18, 33], "id": "nl_loan_box", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"potion_of_superior_healing": 1, "gold": 48}}
  ],
  "examines": [
-  {
-   "id": "nl_rules",
-   "cell": [22, 33],
-   "ability": "wis",
-   "skill": "perception",
-   "dc": 10,
-   "name": {"ko": "도서관 규칙", "en": "The Library Rules"},
-   "success": {
-    "text": {
-     "ko": "「하나. 정숙. 둘. 불을 가지고 들어오지 말 것. 셋. 책을 [b]훼손한 자[/b]는 신분을 가리지 않고 퇴실시킨다. 넷. 연체료는 하루 한 닢.」 넷째 줄 밑에 다른 글씨가 있습니다. 「해가 멈춰서 하루가 안 감. 연체료 없음. —학생 일동」",
-     "en": "\"One. Silence. Two. No open flame. Three. Anyone who [b]damages a book[/b] will be removed, whoever they may be. Four. Fines are one coin a day.\" Someone has added a line under the fourth. \"The sun has stopped, so there are no days. No fines. —The Students\""
-    },
-    "unlock": ["nl_rules"]
-   },
-   "fail": {"text": {"ko": "규칙 네 가지가 적혀 있습니다. 조용히 하고, 불을 들이지 말고, 책을 훼손하지 말고, 제때 돌려줄 것.", "en": "There are four rules. Be quiet, bring no fire, don't damage the books, and return them on time."}}
-  },
-  {
-   "id": "nl_cards",
-   "cell": [21, 35],
-   "ability": "int",
-   "skill": "investigation",
-   "dc": 12,
-   "name": {"ko": "대출 카드", "en": "The Loan Cards"},
-   "success": {
-    "text": {
-     "ko": "벨리크라는 이름의 카드가 있습니다. 『계약법 총론』 한 권. 반납일은 '큰 해넘이제 다음 날'입니다. [slow]그다음 날은 오지 않았습니다.[/slow] 이자 받는 사람답게 딱 맞춰 빌렸군요. 책은 카드에 '되돌아온 책' 칸으로 적혀 있습니다.",
-     "en": "There's a card in the name of Belic: one copy of \"Principles of Contract,\" due the day after the Great Sunset. [slow]That day never came.[/slow] Trust a moneylender to time it perfectly. According to the card, the book itself is in Returns."
-    },
-    "unlock": ["nl_card"]
-   },
-   "fail": {"text": {"ko": "벨리크라는 이름의 카드가 있습니다. 『계약법 총론』. 책은 '되돌아온 책' 칸에 있습니다.", "en": "There's a card in the name of Belic: \"Principles of Contract.\" The book itself is in Returns."}}
-  },
-  {
-   "id": "nl_margin",
-   "cell": [44, 19],
-   "ability": "int",
-   "skill": "investigation",
-   "dc": 13,
-   "name": {"ko": "『계약법 총론』", "en": "\"Principles of Contract\""},
-   "success": {
-    "text": {
-     "ko": "여백마다 붉은 잉크로 [b]빽빽하게[/b] 메모가 적혀 있습니다. 「이 해석은 틀렸음.」 「이것도.」 「저자는 지옥에서 하루도 못 버틸 것.」 마지막 장은 찢겨 나갔고, 그 자리에 서명까지 있습니다. 「필요해서 가져감. 벨리크.」",
-     "en": "The margins are [b]crammed[/b] with notes in red ink. \"This reading is wrong.\" \"So is this one.\" \"The author wouldn't last a day in hell.\" The last page has been torn out, and there's a note in its place. It's even signed. \"Taken for official use. Belic.\""
-    },
-    "unlock": ["nl_margin"]
-   },
-   "fail": {"text": {"ko": "여백마다 붉은 잉크로 메모가 적혀 있습니다. 도서관 책인데 말입니다. 서명까지 있습니다. 「벨리크.」", "en": "The margins are full of notes in red ink. In a library book! They're even signed. \"Belic.\""}}
-  },
-  {
-   "id": "nl_contract",
-   "cell": [22, 12],
-   "ability": "int",
-   "skill": "history",
-   "dc": 14,
-   "name": {"ko": "대부 약정서", "en": "The Loan Agreement"},
-   "success": {
-    "text": {
-     "ko": "「담보: 채무자의 이름. 단, [b]왕의 이름책에 오를 수 있는 이름[/b]에 한한다. 만기: 다음 해가 뜰 때. 만기에 갚지 못한 이름은 채권자의 것이 된다.」 글씨가 갈수록 작아져서 마지막 줄은 개미만 합니다. 이 약정은 해를 풀어 주는 날 [slow]삼천 명에게 한꺼번에[/slow] 돌아옵니다.",
-     "en": "\"Collateral: the borrower's name, being [b]a name fit to be entered in the King's Book of Names.[/b] Due: at the next sunrise. Any name not redeemed when due becomes the property of the lender.\" The writing keeps shrinking until the last line is the size of ants. On the day the sun is set free, this falls due for [slow]three thousand people at once.[/slow]"
-    },
-    "unlock": ["nl_clause"]
-   },
-   "fail": {
-    "text": {
-     "ko": "「담보: 채무자의 이름, [b]왕의 이름책에 오를 수 있는 이름[/b]에 한한다. 만기: 다음 해가 뜰 때.」 그 뒤는 글씨가 너무 작습니다.",
-     "en": "\"Collateral: the borrower's name, being [b]a name fit to be entered in the King's Book of Names.[/b] Due: at the next sunrise.\" The rest is too small to read."
-    }
-   }
-  },
-  {
-   "id": "nl_jar_look",
-   "cell": [6, 10],
-   "ability": "wis",
-   "skill": "insight",
-   "dc": 13,
-   "name": {"ko": "이름병", "en": "The Name Jars"},
-   "success": {
-    "text": {
-     "ko": "병마다 귀를 대면 한 사람의 이름이 들립니다. 부르는 목소리는 저마다 다릅니다. 저녁 먹으라고 부르는 소리, 야단치는 소리, [slow]잠결에 부르는 소리.[/slow] 맡긴 것은 이름만이 아니었습니다. 그 이름을 [b]불러 주던 목소리[/b]까지였습니다.",
-     "en": "Put your ear to a jar and you hear someone's name. The voice is different every time. One is calling them in to supper. One is scolding. [slow]One is half asleep.[/slow] They didn't just hand over their names. They handed over [b]the voices that used to say them.[/b]"
-    }
-   },
-   "fail": {"text": {"ko": "병마다 귀를 대면 이름 하나가 들립니다. 삼천 개쯤 됩니다.", "en": "Put your ear to a jar and you hear a name. There must be three thousand of them."}}
-  }
+  {"id": "nl_rules", "cell": [22, 33], "ability": "wis", "skill": "perception", "dc": 10, "name": {"ko": "도서관 규칙", "en": "The Library Rules"}, "success": {"text": {"ko": "「하나. 정숙. 둘. 불을 가지고 들어오지 말 것. 셋. 책을 [b]훼손한 자[/b]는 신분을 가리지 않고 퇴실시킨다. 넷. 연체료는 하루 한 닢.」 넷째 줄 밑에 다른 글씨가 있습니다. 「해가 멈춰서 하루가 안 감. 연체료 없음. —학생 일동」", "en": "\"One. Silence. Two. No open flame. Three. Anyone who [b]damages a book[/b] will be removed, whoever they may be. Four. Fines are one coin a day.\" Someone has added a line under the fourth. \"The sun has stopped, so there are no days. No fines. —The Students\""}, "unlock": ["nl_rules"]}, "fail": {"text": {"ko": "규칙 네 가지가 적혀 있습니다. 조용히 하고, 불을 들이지 말고, 책을 훼손하지 말고, 제때 돌려줄 것.", "en": "There are four rules. Be quiet, bring no fire, don't damage the books, and return them on time."}}},
+  {"id": "nl_cards", "cell": [21, 35], "ability": "int", "skill": "investigation", "dc": 12, "name": {"ko": "대출 카드", "en": "The Loan Cards"}, "success": {"text": {"ko": "벨리크라는 이름의 카드가 있습니다. 『계약법 총론』 한 권. 반납일은 '큰 해넘이제 다음 날'입니다. [slow]그다음 날은 오지 않았습니다.[/slow] 이자 받는 사람답게 딱 맞춰 빌렸군요. 책은 카드에 '되돌아온 책' 칸으로 적혀 있습니다.", "en": "There's a card in the name of Belic: one copy of \"Principles of Contract,\" due the day after the Great Sunset. [slow]That day never came.[/slow] Trust a moneylender to time it perfectly. According to the card, the book itself is in Returns."}, "unlock": ["nl_card"]}, "fail": {"text": {"ko": "벨리크라는 이름의 카드가 있습니다. 『계약법 총론』. 책은 '되돌아온 책' 칸에 있습니다.", "en": "There's a card in the name of Belic: \"Principles of Contract.\" The book itself is in Returns."}}},
+  {"id": "nl_margin", "cell": [44, 19], "ability": "int", "skill": "investigation", "dc": 13, "name": {"ko": "『계약법 총론』", "en": "\"Principles of Contract\""}, "success": {"text": {"ko": "여백마다 붉은 잉크로 [b]빽빽하게[/b] 메모가 적혀 있습니다. 「이 해석은 틀렸음.」 「이것도.」 「저자는 지옥에서 하루도 못 버틸 것.」 마지막 장은 찢겨 나갔고, 그 자리에 서명까지 있습니다. 「필요해서 가져감. 벨리크.」", "en": "The margins are [b]crammed[/b] with notes in red ink. \"This reading is wrong.\" \"So is this one.\" \"The author wouldn't last a day in hell.\" The last page has been torn out, and there's a note in its place. It's even signed. \"Taken for official use. Belic.\""}, "unlock": ["nl_margin"]}, "fail": {"text": {"ko": "여백마다 붉은 잉크로 메모가 적혀 있습니다. 도서관 책인데 말입니다. 서명까지 있습니다. 「벨리크.」", "en": "The margins are full of notes in red ink. In a library book! They're even signed. \"Belic.\""}}},
+  {"id": "nl_contract", "cell": [22, 12], "ability": "int", "skill": "history", "dc": 14, "name": {"ko": "대부 약정서", "en": "The Loan Agreement"}, "success": {"text": {"ko": "「담보: 채무자의 이름. 단, [b]왕의 이름책에 오를 수 있는 이름[/b]에 한한다. 만기: 다음 해가 뜰 때. 만기에 갚지 못한 이름은 채권자의 것이 된다.」 글씨가 갈수록 작아져서 마지막 줄은 개미만 합니다. 이 약정은 해를 풀어 주는 날 [slow]삼천 명에게 한꺼번에[/slow] 돌아옵니다.", "en": "\"Collateral: the borrower's name, being [b]a name fit to be entered in the King's Book of Names.[/b] Due: at the next sunrise. Any name not redeemed when due becomes the property of the lender.\" The writing keeps shrinking until the last line is the size of ants. On the day the sun is set free, this falls due for [slow]three thousand people at once.[/slow]"}, "unlock": ["nl_clause"]}, "fail": {"text": {"ko": "「담보: 채무자의 이름, [b]왕의 이름책에 오를 수 있는 이름[/b]에 한한다. 만기: 다음 해가 뜰 때.」 그 뒤는 글씨가 너무 작습니다.", "en": "\"Collateral: the borrower's name, being [b]a name fit to be entered in the King's Book of Names.[/b] Due: at the next sunrise.\" The rest is too small to read."}}},
+  {"id": "nl_jar_look", "cell": [6, 10], "ability": "wis", "skill": "insight", "dc": 13, "name": {"ko": "이름병", "en": "The Name Jars"}, "success": {"text": {"ko": "병마다 귀를 대면 한 사람의 이름이 들립니다. 부르는 목소리는 저마다 다릅니다. 저녁 먹으라고 부르는 소리, 야단치는 소리, [slow]잠결에 부르는 소리.[/slow] 맡긴 것은 이름만이 아니었습니다. 그 이름을 [b]불러 주던 목소리[/b]까지였습니다.", "en": "Put your ear to a jar and you hear someone's name. The voice is different every time. One is calling them in to supper. One is scolding. [slow]One is half asleep.[/slow] They didn't just hand over their names. They handed over [b]the voices that used to say them.[/b]"}}, "fail": {"text": {"ko": "병마다 귀를 대면 이름 하나가 들립니다. 삼천 개쯤 됩니다.", "en": "Put your ear to a jar and you hear a name. There must be three thousand of them."}}},
+  {"id": "ma_book_look", "cell": [15, 22], "ability": "int", "skill": "history", "dc": 12, "name": {"ko": "펼쳐진 책 『왕이 이긴 싸움들』", "en": "An Open Book: \"The Victories of the King\""}, "success": {"text": {"ko": "글자가 [slow]조금씩 움직입니다.[/slow] 용이 불을 뿜는 대목에서는 종이가 따뜻합니다. 책갈피 자리에 사서의 쪽지가 있습니다. 「[whisper]열람 주의. 읽던 사람이 [b]안 나옴.[/b] 노련한 이용자만.[/whisper]」", "en": "The letters are [slow]moving, very slightly.[/slow] The page is warm where a dragon breathes fire. The Librarian has left a slip of paper as a bookmark. \"[whisper]Read with care. Last reader [b]did not come out.[/b] Experienced patrons only.\"[/whisper]"}, "unlock": ["ma_book_seen"]}, "fail": {"text": {"ko": "글자가 조금씩 움직입니다. 사서의 쪽지가 끼워져 있습니다. 「[whisper]열람 주의. 노련한 이용자만.[/whisper]」", "en": "The letters are moving, very slightly. The Librarian has left a slip of paper in it. \"[whisper]Read with care. Experienced patrons only.\"[/whisper]"}}}
  ],
  "discoveries": [
   {"zone": "nl_loan", "size": "small", "name": {"ko": "대출대", "en": "The Loan Desk"}},
@@ -533,6 +386,7 @@
       ["stool", "base", 30, 24, "walk"],
       ["carpet", "blue", 22, 22, "walk"],
       ["carpet", "blue", 22, 25, "walk"],
+      ["lectern", "open", 13, 20],
       ["books", "open", 20, 28, "walk"],
       ["papers", "a", 25, 19, "walk"],
       ["chandelier", "lit", 22, 20, "walk"],
