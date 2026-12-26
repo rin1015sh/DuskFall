@@ -46,9 +46,13 @@ func test_not_in_combat() -> void:
 	assert_eq(Alchemy.problem(w, "potion_of_healing"), "전투 중에는 만들 수 없다")
 
 
-## 되팔아 벌 수 없다: 만든 것의 값 ≤ 재료 값의 합. 재료는 모두 전리품 표에 있다
+## 되팔아 벌 수 없다: 만든 것의 값 ≤ 재료 값의 합. 재료는 모두 전리품 표나 맵 위에 있다
 func test_no_profit_and_obtainable() -> void:
 	var tables := FileAccess.get_file_as_string(Tables)
+	for md: Dictionary in RulesDB.entries_ro("map"):  # 맵 위에 놓인 것도 얻을 곳이다(별쇠 못)
+		if str(md["id"]) != "sandbox":
+			for o: Dictionary in md.get("objects", []):
+				tables += JSON.stringify(o.get("loot", {}))
 	for r: Dictionary in RulesDB.entries_ro("recipe"):
 		var it := Shop.entry(str(r["id"]))
 		assert_false(it.is_empty(), str(r["id"]))

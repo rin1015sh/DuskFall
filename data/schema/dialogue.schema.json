@@ -23,7 +23,7 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "requires": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?(\\|!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?)*$"}},
+        "requires": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+(\\*[0-9]+)?)?(\\|!?[a-z][a-z0-9_]*(:[a-z0-9_]+(\\*[0-9]+)?)?)*$"}},
         "who": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
         "priority": {"type": "integer"}
       }
@@ -35,7 +35,7 @@
       "required": ["map", "requires"],
       "properties": {
         "map": {"type": "string"},
-        "requires": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?(\\|!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?)*$"}},
+        "requires": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+(\\*[0-9]+)?)?(\\|!?[a-z][a-z0-9_]*(:[a-z0-9_]+(\\*[0-9]+)?)?)*$"}},
         "priority": {"type": "integer"},
         "npc": {"type": "string"}
       }
@@ -53,7 +53,7 @@
         "map": {"type": "string"},
         "examine": {"type": "string"},
         "faction": {"type": "string"},
-        "requires": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?(\\|!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?)*$"}}
+        "requires": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+(\\*[0-9]+)?)?(\\|!?[a-z][a-z0-9_]*(:[a-z0-9_]+(\\*[0-9]+)?)?)*$"}}
       }
     },
     "companion_talk": {
@@ -63,7 +63,7 @@
       "required": ["who"],
       "properties": {
         "who": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
-        "requires": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?(\\|!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?)*$"}},
+        "requires": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+(\\*[0-9]+)?)?(\\|!?[a-z][a-z0-9_]*(:[a-z0-9_]+(\\*[0-9]+)?)?)*$"}},
         "priority": {"type": "integer"}
       }
     },
@@ -112,7 +112,7 @@
         "additionalProperties": false,
         "required": ["requires", "node"],
         "properties": {
-          "requires": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?(\\|!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?)*$"}},
+          "requires": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+(\\*[0-9]+)?)?(\\|!?[a-z][a-z0-9_]*(:[a-z0-9_]+(\\*[0-9]+)?)?)*$"}},
           "node": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}
         }
       }
@@ -141,7 +141,7 @@
         "zone": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
         "npc": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
         "once": {"type": "boolean"},
-        "requires": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?(\\|!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?)*$"}},
+        "requires": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+(\\*[0-9]+)?)?(\\|!?[a-z][a-z0-9_]*(:[a-z0-9_]+(\\*[0-9]+)?)?)*$"}},
         "priority": {"type": "integer"}
       }
     },
@@ -271,7 +271,7 @@
           "type": "array",
           "items": {
             "type": "string",
-            "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?(\\|!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?)*$"
+            "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+(\\*[0-9]+)?)?(\\|!?[a-z][a-z0-9_]*(:[a-z0-9_]+(\\*[0-9]+)?)?)*$"
           }
         },
         "goto": {

@@ -15,6 +15,7 @@
   {"id": "debris_bridge", "points": [[17, 21], [22, 21], [22, 35], [17, 35]]}
  ],
  "spawns": [
+  {"id": "osk", "cell": [28, 40], "monster": "commoner", "team": "neutral", "faction": "wreck_folk", "facing": [0, -1], "name": {"ko": "별 줍는 노인", "en": "The Old Star Picker"}, "dialogue": "sq_osk", "look": {"skin": "#c09070", "hair": "#d8d4cc", "tunic": "#4a5a5a", "weapon": ""}},
   {"id": "fighter", "cell": [30, 43]},
   {"id": "rogue", "cell": [31, 43]},
   {"id": "cleric", "cell": [30, 44]},
@@ -166,6 +167,11 @@
   {"cell": [31, 46], "to": "amber_fields", "spawn": "starwreck_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}}
  ],
  "objects": [
+  {"id": "star_rivet_4", "cell": [28, 24], "material": "metal", "hp": 12, "ac": 13, "blocks_movement": false, "art": "crystal.blue_small", "loot": {"star_rivet": 1}},
+  {"id": "star_rivet_3", "cell": [50, 27], "material": "metal", "hp": 12, "ac": 13, "blocks_movement": false, "art": "crystal.blue_small", "loot": {"star_rivet": 1}},
+  {"id": "star_rivet_2", "cell": [36, 29], "material": "metal", "hp": 12, "ac": 13, "blocks_movement": false, "art": "crystal.blue_small", "loot": {"star_rivet": 1}},
+  {"id": "star_rivet_1", "cell": [8, 19], "material": "metal", "hp": 12, "ac": 13, "blocks_movement": false, "art": "crystal.blue_small", "loot": {"star_rivet": 1}},
+  {"id": "star_rivet_0", "cell": [13, 11], "material": "metal", "hp": 12, "ac": 13, "blocks_movement": false, "art": "crystal.blue_small", "loot": {"star_rivet": 1}},
   {"cell": [40, 42], "id": "camp_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"supply_pack": 2, "gold": 18}},
   {"cell": [9, 17], "id": "field_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"star_powder": 1, "gold": 45}},
   {

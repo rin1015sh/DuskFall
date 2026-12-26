@@ -1,4 +1,4 @@
-"""작은 퀘스트의 자리(2026-12-26) — 이미 구운 맵 JSON에 사람·집·살펴보기를 한 줄씩 얹는다. 다시 돌려도 결과가 같다.
+"""작은 퀘스트의 자리(2026-12-26, 둘째 묶음 march·cats·wreck·bells) — 이미 구운 맵 JSON에 사람·집·살펴보기를 한 줄씩 얹는다. 다시 돌려도 결과가 같다.
 맵 생성기(lent_market.py·calledan.py·calledan_city.py)를 다시 돌렸으면 이것도 다시 돌린다.
   python3 tools/maps/small_quests.py"""
 import json,re,sys
@@ -114,5 +114,48 @@ def calledan():
          lc("lc_corbin",2,7,"코빈","Corbin","sq_corbin",V("#c89a78","#6a3a1e","#7a5a2a"),(0,1)),
          {**lc("lc_gatekeeper",10,7,"이름 없는 문지기","The Nameless Gatekeeper","sq_gatekeeper",{"skin":"#d8b090","hair":"#4a3020"},(-1,0)),"monster":"vartan_guard"}]}]}])
     add(m,"discoveries",[{"zone":"last_cup","size":"small","name":T("술집 '마지막 잔'","The Last Cup")}],"zone")
+
+# ── 둘째 묶음 ──
+ROWAN=V("#d8b090","#6a4a2a","#5a6a7a",body_mul={"head_r":1.08}); LIS=V("#d8b090","#6a4a2a","#7a5a4a")
+DENNA=V("#c8a080","#d8d4cc","#6a4a5a")
+def thing(i,c,art,loot=None,**k): return {"id":i,"cell":list(c),"material":k.pop("material","stone"),"hp":k.pop("hp",12),"ac":13,"blocks_movement":k.pop("block",True),"art":art,**({"loot":loot} if loot else {}),**k}
+def march():
+    m="vartan_march"; a="amber_fields"
+    add(m,"spawns",[
+      who("denna",(48,106),("간장독 할머니","The Grandmother with No Crock"),"sq_denna",DENNA,(0,1),None,faction="refugees"),
+      who("rowan_boy",(50,106),("로완","Rowan"),"sq_rowan",ROWAN,(-1,0),["wl_out"],faction="refugees")])
+    add(m,"objects",[
+      thing("denna_cart",(17,120),"cart.broken",material="wood",hp=16),
+      thing("denna_crock",(19,121),"storage_jar.crock",{"soy_crock":1}),
+      thing("camp_crock",(57,109),"storage_jar.jar",{"plain_crock":1}),
+      thing("singing_well",(30,105),"well.plain",hp=60)])
+    add(m,"zones",[{"id":"old_well","points":rect(28,104,32,107)}])
+    add(a,"spawns",[
+      who("denna_mill",(27,112),("간장독 할머니","The Grandmother with No Crock"),"sq_denna",DENNA,(0,1),["act1_refugees_saved","cr_done"],faction="refugees"),
+      who("rowan_mill",(29,111),("로완","Rowan"),"sq_rowan",ROWAN,(0,1),["act1_refugees_saved","wl_saved|wl_gone"],faction="refugees"),
+      who("lis_mill",(30,111),("로완의 누이 리스","Lis, Rowan's Sister"),"sq_rowan",LIS,(-1,0),["act1_refugees_saved","wl_saved"],faction="refugees")])
+def cats():
+    m="lent_market"
+    fur=lambda a,b,c:{"skin":a,"skin2":b,"hair":c}
+    C=[("soot",(14,23),("까망이","Soot"),fur("#20222a","#2c2e36","#16181e")),("butter",(23,48),("버터","Butter"),fur("#d8a04a","#f0dcae","#b87a2e")),
+       ("mittens",(10,38),("반장갑","Mittens"),fur("#5a5a62","#ecebe6","#44444c")),("patch",(51,47),("세모","Patch"),fur("#e4ddd0","#f4f0e8","#2a2622")),
+       ("dozy",(12,54),("잠꾸러기","Dozy"),fur("#a87a52","#dcc4a0","#7a5434")),("granny",(44,61),("할멈","Granny"),fur("#8a8478","#c4beb0","#6a6458"))]
+    add(m,"spawns",[who("cat_"+i,c,n,"sq_cat_"+i,k,(0,1),["!ct_cruel"],"cat","lm_cats") for i,c,n,k in C]+[
+      who("cat_pepper",(66,48),("후추","Pepper"),"sq_pepper",fur("#7a7e88","#b4b8c0","#5a5e68"),(0,1),None,"cat","lm_cats"),
+      who("mila",(42,44),("그릇 장수 밀라","Mila the Potter"),"sq_mila",V("#d0a080","#5a3a24","#8a5a4a"),(0,1),None,faction="lm_small")])
+def wreck():
+    m="starwreck"
+    add(m,"spawns",[who("osk",(28,40),("별 줍는 노인","The Old Star Picker"),"sq_osk",V("#c09070","#d8d4cc","#4a5a5a"),(0,-1),None,faction="wreck_folk")])
+    add(m,"objects",[thing("star_rivet_%d"%i,c,"crystal.blue_small",{"star_rivet":1},material="metal",block=False) for i,c in enumerate([(13,11),(8,19),(36,29),(50,27),(28,24)])])
+def bells():
+    m="drowned_bells"
+    add(m,"spawns",[who("gren",(36,19),("종지기 그렌","Gren the Bell Ringer"),"sq_gren",V("#b88860","#c8c4bc","#3e5a6a"),(0,-1),None,faction="stilts")])
+    R4=[(33,"a",3,"다섯","five"),(35,"b",1,"두","two"),(37,"c",4,"일곱","seven"),(39,"d",2,"세","three")]
+    add(m,"objects",[{"id":"supper_bell_"+i,"cell":[x,17],"material":"metal","hp":30,"ac":19,"blocks_movement":True,"art":"temple_bell.frame",
+       "lever":{"on":False,"verb":T("종을 치기","Ring the bell"),"art_off":"temple_bell.frame","art_on":"temple_bell.frame",
+        "links":[{"sequence":"supper","step":k,"of":4,"flag":"qb_right","note":T("네 번째 물결이 잦아든다","The fourth set of ripples fades")}]}} for x,i,k,_,_ in R4])
+    add(m,"examines",[ex("supper_bowl_"+i,[x,17],"wis","perception",5,T("종 앞의 물그릇","The Bowl by the Bell"),
+        T("손끝으로 종을 톡 건드려 봅니다. 그릇의 물에 동그란 물결이 [b]%s 겹[/b] 번졌다가 사라집니다."%ko,"You tap the bell with a fingertip. In the bowl of water, [b]%s rings[/b] spread out and fade away."%en),
+        T("종을 건드리자 물이 흔들립니다. 눈을 가늘게 뜨고 세어 봅니다. 동그라미가 %s 개입니다."%ko,"You touch the bell, and the water trembles. You squint and count. There are %s circles."%en)) for x,i,_,ko,en in R4])
 if __name__=="__main__":
-    vale(); ember(); lent(); calledan(); print("작은 퀘스트 자리: 네 맵")
+    vale(); ember(); lent(); calledan(); march(); cats(); wreck(); bells(); print("작은 퀘스트 자리: 아홉 맵")

@@ -225,6 +225,13 @@
     "construct_plate": 2
    },
    "source": "original"
+  },
+  {
+   "id": "elixir_of_hill_giant_strength",
+   "needs": {
+    "star_rivet": 1
+   },
+   "source": "original"
   }
  ]
 }

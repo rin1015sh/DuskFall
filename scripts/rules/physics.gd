@@ -136,6 +136,7 @@ static func fall(creature: Node, levels: int, landing: String = "") -> Dictionar
 	var out := {"levels": levels, "meters": meters, "damage": 0, "prevented": ctx["prevented"]}
 	if ctx["prevented"] or meters < FALL_SAFE_M:
 		return out
+	load("res://scripts/rules/fragile.gd").jolt(creature)
 	var amount := fall_damage(creature, levels)
 	Dice.log_text("%s 낙하 %.1fm: %d" % [creature.label(), meters, amount])
 	if creature.has_cap("slow_fall") and creature.can_react() and creature.reaction_setting("slow_fall") != "off":

@@ -1,0 +1,22 @@
+{
+  "schema": "dialogue_v1",
+  "id": "sq_pepper",
+  "note_ko": "고양이 회의 — 지붕 위의 대장. 짐승의 말이거나 여섯 마리와 다 친해지면 사정을 알려 준다(ct_truth).",
+  "starts": [{"requires": ["ct_cruel"], "node": "scorn"}, {"requires": ["ct_done"], "node": "sleep"}],
+  "speaker": {"ko": "후추", "en": "Pepper"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "지붕 한가운데에 회색 고양이가 앉아 있습니다. 둘레의 기왓장에는 발자국이 [b]둥글게[/b] 나 있습니다. 회의라도 하는 자리 같습니다.", "en": "A gray cat is sitting in the middle of the roof. Paw prints form [b]a perfect circle[/b] in the dust around it. It looks like a place for meetings."}, "options": [{"text": {"ko": "네가 대장이야?", "en": "Are you the one in charge?"}, "requires": ["spell:speak_with_animals|animals"], "goto": "talk"}, {"text": {"ko": "(고양이처럼 둥글게 앉는다)", "en": "(Sit down in the circle, like a cat)"}, "requires": ["ct_soot", "ct_butter", "ct_mittens", "ct_patch", "ct_dozy", "ct_granny"], "goto": "circle"}, {"text": {"ko": "(물고기를 내민다)", "en": "(Offer it a fish)"}, "requires": ["item:fish"], "goto": "proud"}, {"text": {"ko": "(내려간다)", "en": "(Go back down)"}, "goto": "leave"}]},
+    {"id": "talk", "text": {"ko": "「앉아라. 회의 중이다. 안건은 하나다.」 후추의 꼬리가 기와를 탁 칩니다. 「밀라가 우리 낮잠을 팔았다. 한 마리에 은화 하나. [stern]나는 거절했다. 그래서 나만 잔다. 대장이 혼자 자는 것은 옳지 않다.[/stern]」", "en": "\"Sit. We are in session. There is one item.\" Pepper's tail smacks a roof tile. \"Mila sold our naps. One silver a cat. [stern]I refused, so I alone can sleep. It is not right for a leader to sleep alone.\"[/stern]"}, "effects": [{"type": "set_flag", "flag": "ct_truth"}], "options": [{"text": {"ko": "밀라도 빚 때문에 못 자는 것 같던데.", "en": "I don't think Mila can sleep either. She's in debt."}, "goto": "debt"}, {"text": {"ko": "어떻게 하면 돌아갈 거야?", "en": "What would it take for you to go home?"}, "goto": "terms"}]},
+    {"id": "circle", "text": {"ko": "당신이 빈자리에 앉자 여섯 마리가 어디선가 하나씩 나타나 제자리에 앉습니다. 후추가 발밑에서 종이 한 장을 밀어냅니다. [b]낮잠 여섯, 은화 여섯. 파는 이의 자리에는 발도장, 받은 이의 자리에는 밀라.[/b]", "en": "When you sit down in the empty place, the six cats appear one by one and take their seats. Pepper pushes a sheet of paper out from underneath one paw. [b]Six naps, six silver. There are paw prints where the seller signs, and Mila's name where the money was received.[/b]"}, "effects": [{"type": "set_flag", "flag": "ct_truth"}], "options": [{"text": {"ko": "(고개를 끄덕인다) 밀라한테 얘기해 볼게.", "en": "(Nod) I'll talk to Mila."}, "goto": "go"}]},
+    {"id": "debt", "text": {"ko": "후추가 눈을 가늘게 뜹니다. 한참 만에 말합니다. 「…그건 회의에 없던 말이다.」 기와 위의 꼬리가 조금 느려집니다.", "en": "Pepper's eyes narrow. It takes a long time to answer. \"...That was not brought up in the meeting.\" The tail on the roof tiles slows down a little."}, "options": [{"text": {"ko": "그럼 어떻게 하면 돌아갈 거야?", "en": "So what would it take for you to go home?"}, "goto": "terms"}]},
+    {"id": "terms", "text": {"ko": "「낮잠을 돌려주면 돌아간다. 못 돌려주면 와서 말해라. 여기까지, 제 발로. 거짓말은 필요 없다. [slow]고양이는 냄새를 맡는다.[/slow]」", "en": "\"Give back the naps, and we go home. If they can't be given back, come and say so. Up here, on your own feet. No lies. [slow]Cats can smell it.\"[/slow]"}, "options": [{"text": {"ko": "밀라한테 전할게.", "en": "I'll tell Mila."}, "goto": "go"}]},
+    {"id": "proud", "text": {"ko": "후추가 물고기를 봅니다. 당신을 봅니다. 앞발로 물고기를 지붕 밖으로 [drop]툭[/drop] 밀어 버립니다. 아래에서 버터의 환호성이 들립니다.", "en": "Pepper looks at the fish. Pepper looks at you. Then, with one paw, Pepper pushes the fish [drop]off the roof.[/drop] Somewhere below, you hear Butter rejoice."}, "effects": [{"type": "take_item", "item": "fish", "count": 1}], "end": true},
+    {"id": "go", "text": {"ko": "후추가 눈을 천천히 감았다가 뜹니다. 고양이들 사이에서는 악수 같은 것입니다.", "en": "Pepper closes both eyes slowly, then opens them again. Among cats, it's something like a handshake."}, "end": true},
+    {"id": "sleep", "text": {"ko": "후추가 여섯 마리의 한가운데에서 자고 있습니다. 회의는 끝난 모양입니다. 한쪽 눈이 떠지더니 당신을 확인하고 다시 감깁니다.", "en": "Pepper is asleep in the middle of the other six. The meeting seems to be over. One eye opens, checks who you are, and closes again."}, "end": true},
+    {"id": "scorn", "text": {"ko": "후추가 당신에게서 등을 돌리고 앉습니다. 회의에서 당신의 이름이 나왔던 모양입니다.", "en": "Pepper sits with its back to you. It seems your name came up in the meeting."}, "end": true},
+    {"id": "leave", "text": {"ko": "발자국 하나가 비어 있습니다. 당신 자리인지도 모릅니다.", "en": "One place in the circle is empty. It might be yours."}, "end": true}
+  ],
+  "source": "original"
+}

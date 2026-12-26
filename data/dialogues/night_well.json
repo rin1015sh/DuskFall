@@ -1,0 +1,15 @@
+{
+  "schema": "dialogue_v1",
+  "id": "night_well",
+  "note_ko": "우는 우물 — 노래를 듣고도 아이를 올리지 않은 채 긴 휴식을 하면 노래가 멎는다(wl_gone).",
+  "on_long_rest": {"requires": ["wl_heard", "!wl_done", "!wl_out", "!wl_gone", "!act2_started"], "priority": 20},
+  "speaker": {"ko": "잠결", "en": "Half Asleep"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "잠결에 우물의 노래가 떠오릅니다. 기억 속에서도 노래는 같은 자리에서 멈춥니다. 귀를 기울여 봅니다. [slow]…오늘은 들리지 않습니다.[/slow]", "en": "Half asleep, you remember the song from the well. Even in your memory it stops at the same place. You listen for it. [slow]...There's no singing tonight.[/slow]"}, "effects": [{"type": "set_flag", "flag": "wl_gone"}], "options": [{"text": {"ko": "(일어나 앉는다)", "en": "(Sit up)"}, "goto": "up"}, {"text": {"ko": "(다시 눈을 감는다)", "en": "(Close your eyes again)"}, "goto": "shut"}]},
+    {"id": "up", "text": {"ko": "밖은 여전히 노을입니다. 바람 소리뿐입니다. 멀리서 헌납 행렬의 종이 [slow]한 번[/slow] 울립니다.", "en": "Outside it's still sunset, and there's nothing but wind. Far off, the bell for the tithe rings. [slow]Once.[/slow]"}, "end": true},
+    {"id": "shut", "text": {"ko": "눈을 감아도 노래의 다음 소절이 무엇이었는지 떠오르지 않습니다.", "en": "You close your eyes, but you can't remember how the next line went."}, "end": true}
+  ],
+  "source": "original"
+}

@@ -741,6 +741,7 @@ static func jump(world: Dictionary, c: Node, to: Vector2i) -> Dictionary:
 	c.turn["movement"] = int(c.turn["movement"]) - JUMP_MOVE_COST
 	grid.move_creature(c, to)
 	var drop: int = grid.height(from) - grid.height(to)
+	load("res://scripts/rules/fragile.gd").jolt(c)
 	var out := {"ok": true}
 	if drop >= 2:
 		out["fall"] = Physics.fall(c, drop, grid.surface_id(to))

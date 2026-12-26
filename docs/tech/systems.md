@@ -265,3 +265,10 @@
 - `{"kind": "veil", id, cells, path, back, dice, out, text}`: 디딘 칸은 깃발 `veil_<id>_<x>_<y>`. 길 찾기는 아직 드러나지 않은 칸에 큰 벌점을 주어 저절로 드러난 길로만 간다.
 - 그림: `map_movers`의 `follow: 등불 id`, 그물은 `scenes/battle/trial_mesh.gd`. 새 custom 그물은 test_trials의 `test_every_custom_mover_builds`가 모두 한 번 만들어 본다(읽히지 않는 그물 파일은 화면에서 조용히 사라진다).
 - 맵 `sunless_trial`(올루네 사원 납골당 아래), 도구 `tools/maps/sunless_trial.py`. 시험 tests/test_trials.gd — 등불 복도를 실제 걸음으로 지날 수 있는지도 잰다.
+
+## 작은 퀘스트 둘째 묶음의 장치 (2026-12-26)
+
+- **깨지는 물건** `scripts/rules/fragile.gd`: 아이템 `"fragile": {"into": "<남는 아이템>"}`(빈 글이면 남지 않음). 도약(combat·exploration)과 낙하(physics.fall)가 `jolt(생물)`를 부른다. 걷기·던져 놓기는 괜찮다.
+- **개수 조건**: 대화 `requires`의 `item:<id>*N` — 파티가 N개 이상 지닐 때(talk_tokens.gd).
+- **값을 치르는 선택지**: `cost_gold`는 살 수 있는지만 본다. 같은 선택지나 다음 노드에 `{"type": "gold", "add": -N}`을 꼭 둔다(tests/test_small_quests_b.gd가 지킨다). 되살리기·다시 배우기는 창에서 낸다.
+- 맵 자리는 `tools/maps/small_quests.py`(march·cats·wreck·bells). 구역과 물체의 id가 같으면 도구가 앞의 것을 지우므로 다르게 짓는다.

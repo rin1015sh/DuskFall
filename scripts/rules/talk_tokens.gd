@@ -5,7 +5,7 @@ extends RefCounted
 ##   favor:tis_40(호감도가 40 이상 — favor.gd. 아래는 !favor:tis_40)
 ##   here:tis(파티나 캠프에 살아 있다) · love:tis(연인) · love:any · love:two — bonds.gd
 ##   kin:<공동체>(이웃 이상) · shunned:<공동체>(꺼림 이하) · knows:theft(지금 말하는 상대가 기억) · law:<추궁 상태> · wanted:any(어디서든 쫓기는 중) · names:read(이름의 책을 다 읽어 줬다)
-##   spell:speak_with_dead(쓸 수 있는 주문) · item:tithe_ledger(파티 소지품) · level:5(그 레벨 이상)
+##   spell:speak_with_dead(쓸 수 있는 주문) · item:tithe_ledger(파티 소지품 — item:star_rivet*5는 다섯 개) · level:5(그 레벨 이상)
 ##   most:tis_deceit(세 번 이상 본 표식 중 그 동료가 가장 많이 본 것)
 ## 말하는 사람(who)을 모르는 자리(시작 노드·구역 대화·맵 조건)에서는 살아 있는 파티원 중 한 명이라도 맞으면 된다.
 ## 선택지 앞 꼬리표는 label이 만든다(글에 적지 않는다).
@@ -33,7 +33,7 @@ static func met(w: Dictionary, who: Variant, k: String) -> bool:
 	var v := k.substr(head.length() + 1)
 	match head:
 		"item":
-			return Interact.count(w, v) > 0
+			return Interact.count(w, v.get_slice("*", 0)) >= maxi(1, int(v.get_slice("*", 1)) if "*" in v else 1)  # item:star_rivet*5 = 다섯 개
 		"regard":
 			return Deeds.seen_count(w, v.get_slice("_", 0), v.get_slice("_", 1)) >= Deeds.STEADY
 		"most":  # most:tis_deceit — 그 동료가 가장 많이 본 표식(세 번 이상)
@@ -103,7 +103,7 @@ static func label(w: Dictionary, who: Node, requires: Array) -> Dictionary:
 
 static func _name(k: String, who: Node) -> Dictionary:
 	var head := k.get_slice(":", 0)
-	var v := k.substr(head.length() + 1)
+	var v := k.substr(head.length() + 1).get_slice("*", 0)
 	if head == "prof":
 		return {"ko": SKILLS.get(v, v), "en": v.capitalize()}
 	if HEADS.has(head):
@@ -116,7 +116,7 @@ static func problem(k: String, exists: Callable) -> String:
 	var head := k.get_slice(":", 0)
 	var v := k.substr(head.length() + 1)
 	if HEADS.has(head):
-		return "" if exists.call(HEADS[head], v) else "%s '%s'이(가) 없다" % [head, v]
+		return "" if exists.call(HEADS[head], v.get_slice("*", 0)) else "%s '%s'이(가) 없다" % [head, v]
 	if head == "prof":
 		return "" if SKILLS.has(v) else "기술 '%s'이(가) 없다" % v
 	if head == "level":

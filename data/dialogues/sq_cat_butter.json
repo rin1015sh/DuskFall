@@ -1,0 +1,21 @@
+{
+  "schema": "dialogue_v1",
+  "id": "sq_cat_butter",
+  "note_ko": "고양이 회의 — 여섯 마리 가운데 하나. 짐승의 말·쓰다듬기·물고기. ct_butter",
+  "starts": [{"requires": ["ct_paid"], "node": "home"}, {"requires": ["ct_butter"], "node": "known"}],
+  "speaker": {"ko": "버터", "en": "Butter"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "빵 가판 밑에 누런 고양이가 반듯하게 앉아 있습니다. 수염에 밀가루가 묻었습니다.", "en": "A yellow cat is sitting very straight under the bread stall. There's flour on its whiskers."}, "options": [{"text": {"ko": "왜 집에 안 가?", "en": "Why won't you go home?"}, "requires": ["spell:speak_with_animals|animals"], "goto": "talk"}, {"text": {"ko": "(물고기를 하나 내민다)", "en": "(Offer it a fish)"}, "requires": ["item:fish"], "goto": "fish"}, {"text": {"ko": "(손등을 내밀고 기다린다)", "en": "(Hold out the back of your hand and wait)"}, "check": {"ability": "wis", "skill": "animal_handling", "dc": 11}, "success": "pet", "fail": "no"}, {"text": {"ko": "(지나간다)", "en": "(Walk on)"}, "goto": "leave"}]},
+    {"id": "talk", "text": {"ko": "「나는 안 화났다. 나는 그냥 집에 안 가는 것이다. 다르다.」", "en": "\"I'm not angry. I'm just not going home. It's different.\""}, "effects": [{"type": "set_flag", "flag": "ct_butter"}], "options": [{"text": {"ko": "누가 그랬는데?", "en": "Who did this to you?"}, "goto": "boss"}, {"text": {"ko": "(턱 밑을 긁어 준다)", "en": "(Scratch its chin)"}, "goto": "pet"}]},
+    {"id": "boss", "text": {"ko": "「후추한테 물어라. 지붕 위. 후추가 대장이다.」", "en": "\"Ask Pepper. On the roof. Pepper is in charge.\""}, "effects": [{"type": "set_flag", "flag": "ct_roof"}], "end": true},
+    {"id": "fish", "text": {"ko": "물고기가 사라지는 데에는 눈 한 번 깜빡할 시간이면 충분합니다. 고양이가 당신의 신발에 뺨을 한 번 문지르고, 지붕 쪽을 봅니다.", "en": "The fish is gone in the blink of an eye. The cat rubs its cheek once against your boot, then looks up at the rooftops."}, "effects": [{"type": "take_item", "item": "fish", "count": 1}, {"type": "set_flag", "flag": "ct_butter"}, {"type": "set_flag", "flag": "ct_roof"}], "end": true},
+    {"id": "pet", "text": {"ko": "한참을 기다리자 고양이가 먼저 이마를 손등에 댑니다. 고르릉 소리는 나는데 [slow]눈은 감지 않습니다.[/slow] 못 감는 것 같기도 합니다.", "en": "You wait for a long time, and at last the cat presses its forehead against your hand. It's purring, but [slow]it doesn't close its eyes.[/slow] Maybe it can't."}, "effects": [{"type": "set_flag", "flag": "ct_butter"}], "end": true},
+    {"id": "no", "text": {"ko": "고양이가 당신의 손을 봅니다. 그리고 당신을 봅니다. 그리고 [slow]다른 데를 봅니다.[/slow]", "en": "The cat looks at your hand. Then it looks at you. Then [slow]it looks at something else.[/slow]"}, "end": true},
+    {"id": "known", "text": {"ko": "고양이가 당신을 알아보고 꼬리 끝을 한 번 까딱합니다. 이 정도면 대단한 환영입니다.", "en": "The cat recognizes you and flicks the tip of its tail once. As welcomes go, that's a warm one."}, "end": true},
+    {"id": "home", "text": {"ko": "고양이가 배를 드러내고 깊이 잠들어 있습니다. 건드리면 안 될 것 같습니다.", "en": "The cat is fast asleep with its belly showing. It seems best not to touch it."}, "end": true},
+    {"id": "leave", "text": {"ko": "고양이는 당신이 가는 것도 지켜봅니다. 아주 피곤한 눈으로요.", "en": "The cat watches you go, too, with very tired eyes."}, "end": true}
+  ],
+  "source": "original"
+}

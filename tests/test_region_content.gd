@@ -81,7 +81,7 @@ static func _collect(v: Variant, out: Dictionary) -> void:
 
 func test_no_condition_waits_for_a_flag_nobody_sets() -> void:
 	var made := setters()
-	var auto := RegEx.create_from_string("^(dead|seen|cut|failed|got|bell|spared)_|_in_party$")
+	var auto := RegEx.create_from_string("^(dead|seen|cut|failed|got|bell|spared)_|_in_party$|^(animals|thoughts)$")  # 뒤 둘은 주문이 켜는 대화 표시(talk_tokens TAG_NAMES)
 	var ask := func(where: String, tags: Array) -> void:
 		for t: String in tags:
 			for f: String in Array(t.split("|")).map(func(x: String) -> String: return x.trim_prefix("!")):

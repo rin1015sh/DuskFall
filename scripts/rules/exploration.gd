@@ -175,6 +175,7 @@ func jump(c: Node, to: Vector2i) -> bool:
 	walks.erase(c)
 	grid.move_creature(c, to)
 	pos[c] = center_of(c, to)
+	load("res://scripts/rules/fragile.gd").jolt(c)
 	var drop: int = grid.height(from) - grid.height(to)
 	if drop >= 2:
 		Physics.fall(c, drop, grid.surface_id(to))

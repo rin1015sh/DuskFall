@@ -17,6 +17,7 @@
   {"id": "lower_town", "points": [[11, 28.5], [57, 28.5], [57, 64], [26, 66], [12, 60]]}
  ],
  "spawns": [
+  {"id": "gren", "cell": [36, 19], "monster": "commoner", "team": "neutral", "faction": "stilts", "facing": [0, -1], "name": {"ko": "종지기 그렌", "en": "Gren the Bell Ringer"}, "dialogue": "sq_gren", "look": {"skin": "#b88860", "hair": "#c8c4bc", "tunic": "#3e5a6a", "weapon": ""}},
   {"id": "tower_drowned_0", "cell": [208, 9], "monster": "drowned_villager", "faction": "db_tower", "facing": [0, -1], "when": ["db_tower_rung", "!db_tower_held"]},
   {"id": "tower_drowned_1", "cell": [211, 10], "monster": "drowned_villager", "faction": "db_tower", "facing": [0, -1], "when": ["db_tower_rung", "!db_tower_held"]},
   {"id": "tower_drowned_2", "cell": [214, 9], "monster": "drowned_villager", "faction": "db_tower", "facing": [0, -1], "when": ["db_tower_rung", "!db_tower_held"]},
@@ -159,6 +160,10 @@
   {"cell": [82, 62], "to": "ashbrook_vale", "spawn": "drowned_bells_entry", "name": {"ko": "잿개울 골짜기로", "en": "To Ashbrook Vale"}}
  ],
  "objects": [
+  {"id": "supper_bell_d", "cell": [39, 17], "material": "metal", "hp": 30, "ac": 19, "blocks_movement": true, "art": "temple_bell.frame", "lever": {"on": false, "verb": {"ko": "종을 치기", "en": "Ring the bell"}, "art_off": "temple_bell.frame", "art_on": "temple_bell.frame", "links": [{"sequence": "supper", "step": 2, "of": 4, "flag": "qb_right", "note": {"ko": "네 번째 물결이 잦아든다", "en": "The fourth set of ripples fades"}}]}},
+  {"id": "supper_bell_c", "cell": [37, 17], "material": "metal", "hp": 30, "ac": 19, "blocks_movement": true, "art": "temple_bell.frame", "lever": {"on": false, "verb": {"ko": "종을 치기", "en": "Ring the bell"}, "art_off": "temple_bell.frame", "art_on": "temple_bell.frame", "links": [{"sequence": "supper", "step": 4, "of": 4, "flag": "qb_right", "note": {"ko": "네 번째 물결이 잦아든다", "en": "The fourth set of ripples fades"}}]}},
+  {"id": "supper_bell_b", "cell": [35, 17], "material": "metal", "hp": 30, "ac": 19, "blocks_movement": true, "art": "temple_bell.frame", "lever": {"on": false, "verb": {"ko": "종을 치기", "en": "Ring the bell"}, "art_off": "temple_bell.frame", "art_on": "temple_bell.frame", "links": [{"sequence": "supper", "step": 1, "of": 4, "flag": "qb_right", "note": {"ko": "네 번째 물결이 잦아든다", "en": "The fourth set of ripples fades"}}]}},
+  {"id": "supper_bell_a", "cell": [33, 17], "material": "metal", "hp": 30, "ac": 19, "blocks_movement": true, "art": "temple_bell.frame", "lever": {"on": false, "verb": {"ko": "종을 치기", "en": "Ring the bell"}, "art_off": "temple_bell.frame", "art_on": "temple_bell.frame", "links": [{"sequence": "supper", "step": 3, "of": 4, "flag": "qb_right", "note": {"ko": "네 번째 물결이 잦아든다", "en": "The fourth set of ripples fades"}}]}},
   {
    "id": "sluice_winch",
    "cell": [59, 47],
@@ -279,6 +284,10 @@
   }
  ],
  "examines": [
+  {"id": "supper_bowl_d", "cell": [39, 17], "ability": "wis", "skill": "perception", "dc": 5, "name": {"ko": "종 앞의 물그릇", "en": "The Bowl by the Bell"}, "success": {"text": {"ko": "손끝으로 종을 톡 건드려 봅니다. 그릇의 물에 동그란 물결이 [b]세 겹[/b] 번졌다가 사라집니다.", "en": "You tap the bell with a fingertip. In the bowl of water, [b]three rings[/b] spread out and fade away."}}, "fail": {"text": {"ko": "종을 건드리자 물이 흔들립니다. 눈을 가늘게 뜨고 세어 봅니다. 동그라미가 세 개입니다.", "en": "You touch the bell, and the water trembles. You squint and count. There are three circles."}}},
+  {"id": "supper_bowl_c", "cell": [37, 17], "ability": "wis", "skill": "perception", "dc": 5, "name": {"ko": "종 앞의 물그릇", "en": "The Bowl by the Bell"}, "success": {"text": {"ko": "손끝으로 종을 톡 건드려 봅니다. 그릇의 물에 동그란 물결이 [b]일곱 겹[/b] 번졌다가 사라집니다.", "en": "You tap the bell with a fingertip. In the bowl of water, [b]seven rings[/b] spread out and fade away."}}, "fail": {"text": {"ko": "종을 건드리자 물이 흔들립니다. 눈을 가늘게 뜨고 세어 봅니다. 동그라미가 일곱 개입니다.", "en": "You touch the bell, and the water trembles. You squint and count. There are seven circles."}}},
+  {"id": "supper_bowl_b", "cell": [35, 17], "ability": "wis", "skill": "perception", "dc": 5, "name": {"ko": "종 앞의 물그릇", "en": "The Bowl by the Bell"}, "success": {"text": {"ko": "손끝으로 종을 톡 건드려 봅니다. 그릇의 물에 동그란 물결이 [b]두 겹[/b] 번졌다가 사라집니다.", "en": "You tap the bell with a fingertip. In the bowl of water, [b]two rings[/b] spread out and fade away."}}, "fail": {"text": {"ko": "종을 건드리자 물이 흔들립니다. 눈을 가늘게 뜨고 세어 봅니다. 동그라미가 두 개입니다.", "en": "You touch the bell, and the water trembles. You squint and count. There are two circles."}}},
+  {"id": "supper_bowl_a", "cell": [33, 17], "ability": "wis", "skill": "perception", "dc": 5, "name": {"ko": "종 앞의 물그릇", "en": "The Bowl by the Bell"}, "success": {"text": {"ko": "손끝으로 종을 톡 건드려 봅니다. 그릇의 물에 동그란 물결이 [b]다섯 겹[/b] 번졌다가 사라집니다.", "en": "You tap the bell with a fingertip. In the bowl of water, [b]five rings[/b] spread out and fade away."}}, "fail": {"text": {"ko": "종을 건드리자 물이 흔들립니다. 눈을 가늘게 뜨고 세어 봅니다. 동그라미가 다섯 개입니다.", "en": "You touch the bell, and the water trembles. You squint and count. There are five circles."}}},
   {
    "id": "sluice_ledger",
    "cell": [60, 44],

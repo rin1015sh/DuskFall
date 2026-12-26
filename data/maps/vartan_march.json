@@ -291,6 +291,8 @@
   }
  ],
  "spawns": [
+  {"id": "rowan_boy", "cell": [50, 106], "monster": "commoner", "team": "neutral", "faction": "refugees", "facing": [-1, 0], "name": {"ko": "로완", "en": "Rowan"}, "dialogue": "sq_rowan", "look": {"skin": "#d8b090", "hair": "#6a4a2a", "tunic": "#5a6a7a", "weapon": "", "body_mul": {"head_r": 1.08}}, "when": ["wl_out"]},
+  {"id": "denna", "cell": [48, 106], "monster": "commoner", "team": "neutral", "faction": "refugees", "facing": [0, 1], "name": {"ko": "간장독 할머니", "en": "The Grandmother with No Crock"}, "dialogue": "sq_denna", "look": {"skin": "#c8a080", "hair": "#d8d4cc", "tunic": "#6a4a5a", "weapon": ""}},
   {"id": "hada", "cell": [68, 95], "monster": "commoner", "team": "neutral", "faction": "refugees", "facing": [0, 1], "name": {"ko": "하다", "en": "Hada"}, "look": {"skin": "#a87850", "hair": "#2e241c", "tunic": "#5a5048", "hair_style": "hair_bun", "outfit_parts": ["shawl"], "accent": "#8a4a30", "weapon": "club"}, "dialogue": "hada_march", "when": ["tc_rebels_free"]},
   {"id": "obin", "cell": [71, 95], "monster": "commoner", "team": "neutral", "faction": "refugees", "facing": [-1, 0], "name": {"ko": "오빈", "en": "Obin"}, "look": {"skin": "#d8b090", "hair": "#c8c0b0", "tunic": "#6a5a6a", "outfit_parts": ["scarf"], "accent": "#7a7a4a", "weapon": "club"}, "when": ["tc_rebels_free"]},
   {"id": "jent", "cell": [69, 93], "monster": "commoner", "team": "neutral", "faction": "refugees", "facing": [-1, 0], "name": {"ko": "젠트", "en": "Jent"}, "look": {"skin": "#c8a080", "hair": "#6a3a1e", "tunic": "#7a6a50", "weapon": "club"}, "when": ["tc_rebels_free"]},
@@ -1176,6 +1178,7 @@
   "caves": [[206, 2, 42, 28]]
  },
  "zones": [
+  {"id": "old_well", "points": [[28, 104], [33, 104], [33, 108], [28, 108]]},
   {"id": "camp", "points": [[42, 80], [98, 80], [98, 120], [42, 120]]},
   {"id": "outpost", "points": [[14, 60], [34, 60], [34, 80], [14, 80]]},
   {"id": "manor", "points": [[51, 17], [85, 17], [85, 45], [51, 45]]},
@@ -1195,6 +1198,10 @@
   }
  ],
  "objects": [
+  {"id": "singing_well", "cell": [30, 105], "material": "stone", "hp": 60, "ac": 13, "blocks_movement": true, "art": "well.plain"},
+  {"id": "camp_crock", "cell": [57, 109], "material": "stone", "hp": 12, "ac": 13, "blocks_movement": true, "art": "storage_jar.jar", "loot": {"plain_crock": 1}},
+  {"id": "denna_crock", "cell": [19, 121], "material": "stone", "hp": 12, "ac": 13, "blocks_movement": true, "art": "storage_jar.crock", "loot": {"soy_crock": 1}},
+  {"id": "denna_cart", "cell": [17, 120], "material": "wood", "hp": 16, "ac": 13, "blocks_movement": true, "art": "cart.broken"},
   {
    "cell": [50, 34],
    "id": "servant_door",

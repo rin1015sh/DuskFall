@@ -562,6 +562,9 @@
   {"type": "flags", "note_ko": "[하루장터 길] 남쪽 테두리(길이 지운 자리)", "points": [[50, 139], [54, 139], [54, 140], [50, 140]], "flags": ["impassable"]}
  ],
  "spawns": [
+  {"id": "lis_mill", "cell": [30, 111], "monster": "commoner", "team": "neutral", "faction": "refugees", "facing": [-1, 0], "name": {"ko": "로완의 누이 리스", "en": "Lis, Rowan's Sister"}, "dialogue": "sq_rowan", "look": {"skin": "#d8b090", "hair": "#6a4a2a", "tunic": "#7a5a4a", "weapon": ""}, "when": ["act1_refugees_saved", "wl_saved"]},
+  {"id": "rowan_mill", "cell": [29, 111], "monster": "commoner", "team": "neutral", "faction": "refugees", "facing": [0, 1], "name": {"ko": "로완", "en": "Rowan"}, "dialogue": "sq_rowan", "look": {"skin": "#d8b090", "hair": "#6a4a2a", "tunic": "#5a6a7a", "weapon": "", "body_mul": {"head_r": 1.08}}, "when": ["act1_refugees_saved", "wl_saved|wl_gone"]},
+  {"id": "denna_mill", "cell": [27, 112], "monster": "commoner", "team": "neutral", "faction": "refugees", "facing": [0, 1], "name": {"ko": "간장독 할머니", "en": "The Grandmother with No Crock"}, "dialogue": "sq_denna", "look": {"skin": "#c8a080", "hair": "#d8d4cc", "tunic": "#6a4a5a", "weapon": ""}, "when": ["act1_refugees_saved", "cr_done"]},
   {"id": "garden_entry", "cell": [154, 95]},
   {"id": "temple_entry", "cell": [154, 4]},
   {"id": "fighter", "cell": [8, 70]},
