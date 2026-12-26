@@ -10,13 +10,13 @@
 | 상태 | **구현 완료** |
 | 시작하게 하는 인물 | [티스 마르로우](../03_NPC_Database/tis.md) |
 | 관련 인물 | [티스 마르로우](../03_NPC_Database/tis.md), [과부 이다](../03_NPC_Database/ida.md), [로웨나 마르로우](../03_NPC_Database/rowena.md) |
-| 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md), [호박 평원](../02_World_and_Maps/amber_fields.md) |
+| 맵 | [바르탄 영지](../02_World_and_Maps/vartan_march.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [호박 평원](../02_World_and_Maps/amber_fields.md) |
 | 끝나는 단계 | `curtain`, `last_lie`, `end_tis_left` |
 | 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
-| 완료 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk에서 완료 깃발이 켜짐 |
-| 원본 | `data/content/quests.json:350` |
+| 완료 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, seat, side, side_fight, talk, x_erase, x_rite, x_walk에서 완료 깃발이 켜짐 |
+| 원본 | `data/content/quests.json:397` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
 
@@ -32,85 +32,79 @@ flowchart TD
   classDef bad fill:#fff2b8,stroke:#b08a00,stroke-dasharray:4 3,color:#111;
   classDef next fill:#e8def5,stroke:#6a4a9a,color:#111;
   Q(["퀘스트 시작<br/>마지막 인사"])
-  p1["티스 마르로우<br/>대화 recruit_tis/coerced<br/>우리랑 가. 싫으면 지금 여기서 크게 말할게…<br/>판정 위협(매력) DC 12 성공"]:::src
-  p2["티스 마르로우<br/>대화 recruit_tis/covered<br/>입 다물게. 여기서 언제까지 버틸 거야? 우…"]:::src
-  p3["티스 마르로우<br/>대화 recruit_tis/outconned<br/>사실 나도 저 자루 보고 왔어. 같이 털까?<br/>판정 기만(매력) DC 14 성공"]:::src
-  p4["티스 마르로우<br/>대화 recruit_tis/mark<br/>네 장갑 밑에도 있네. 이 표식."]:::src
-  ms_tis_recruited["그 밖의 시작 1곳"]:::src
+  p1["티스 마르로우<br/>대화 recruit_tis_camp/join<br/>그 솥, 다 저으면 같이 가자."]:::src
+  p2["티스 마르로우<br/>대화 tis_road/join<br/>그냥 '같이 가자' 하면 돼."]:::src
+  p3["티스 마르로우<br/>대화 tis_road/join_price<br/>값은 나중에 정하자. 가자."]:::src
   s_father["엄마 로웨나는 8년 전 경계가 마을을 스친 밤 사라졌다. 티스…"]
-  p5["티스 마르로우<br/>대화 camp_tis_act1/father<br/>목소리 흉내, 언제부터 했어?"]:::src
+  p4["티스 마르로우<br/>대화 camp_tis_act1/father<br/>목소리 흉내, 언제부터 했어?"]:::src
   s_told["과부 이다에게 사실을 말했다. 이다는 알고 있었다."]
-  p6["과부 이다<br/>대화 tis_ida/told<br/>티스, 이분한테는 사실대로 말해."]:::src
-  p7["과부 이다<br/>대화 tis_ida/knew<br/>이다 씨. 그 목소리가 누구 건지, 이미 알…"]:::src
+  p5["과부 이다<br/>대화 tis_ida/told<br/>티스, 이분한테는 사실대로 말해."]:::src
+  p6["과부 이다<br/>대화 tis_ida/knew<br/>이다 씨. 그 목소리가 누구 건지, 이미 알…"]:::src
   s_voiced["티스가 한 번 더 이다 남편의 목소리를 냈다. 티스가 모르는 …"]
-  p8["과부 이다<br/>대화 tis_ida/voiced<br/>티스, 해 드려. 한 번만 더."]:::src
+  p7["과부 이다<br/>대화 tis_ida/voiced<br/>티스, 해 드려. 한 번만 더."]:::src
   s_scared["표식이 누구 목소리를 빌려 오는지 티스도 모른다."]
-  p9["티스 마르로우<br/>대화 camp_tis_act1/voiced<br/>이다 씨 남편 목소리… 그거 뭐였어?"]:::src
+  p8["티스 마르로우<br/>대화 camp_tis_act1/voiced<br/>이다 씨 남편 목소리… 그거 뭐였어?"]:::src
   s_tricked["티스가 엄마를 속여 데리고 나왔다. 아버지가 엄마 이름만 부른…"]
-  p10["로웨나 마르로우<br/>대화 tis_rowena/tricked<br/>티스, 거짓말로라도 데리고 나가자. 아빠가 …<br/>판정 기만(매력) DC 17 성공"]:::src
+  p9["로웨나 마르로우<br/>대화 tis_rowena/tricked<br/>티스, 거짓말로라도 데리고 나가자. 아빠가 …<br/>판정 기만(매력) DC 17 성공"]:::src
   s_let_go["엄마는 스스로 걸어 들어갔다. 티스는 혼자 돌아섰다."]
-  p11["로웨나 마르로우<br/>대화 tis_rowena/let_go<br/>티스, 네 엄마야. 네가 정해."]:::src
+  p10["로웨나 마르로우<br/>대화 tis_rowena/let_go<br/>티스, 네 엄마야. 네가 정해."]:::src
   s_exposed["티스가 엄마에게 화를 퍼붓고, 숨은 마을이 어디인지 넘겼다."]
-  p12["로웨나 마르로우<br/>대화 tis_rowena/exposed<br/>그럼 재망토에 이 마을을 알릴게요. 그 사람…"]:::src
+  p11["로웨나 마르로우<br/>대화 tis_rowena/exposed<br/>그럼 재망토에 이 마을을 알릴게요. 그 사람…"]:::src
   s_own["티스가 자기 목소리로 자기 이름을 불렀다."]
-  p13["티스 마르로우<br/>대화 camp_tis_act2/own<br/>엄마 목소리 말고. 네 목소리로 네 이름을 …<br/>판정 설득(매력) DC 13 성공"]:::src
+  p12["티스 마르로우<br/>대화 camp_tis_act2/own<br/>엄마 목소리 말고. 네 목소리로 네 이름을 …<br/>판정 설득(매력) DC 13 성공"]:::src
   s_tis_left["티스가 떠났다. 우리 거스름돈은 남겨 두었다."]
-  p14["티스 마르로우<br/>대화 camp_tis_act2/expose<br/>다들 모아 놓고 말할 거야. 네가 그동안 뭘…"]:::src
+  p13["티스 마르로우<br/>대화 camp_tis_act2/expose<br/>다들 모아 놓고 말할 거야. 네가 그동안 뭘…"]:::src
   s_curtain(["완료<br/>티스가 커튼을 걷고 자기 목소리로 아버지와 작별했다."]):::done
-  p15["티스 마르로우<br/>대화 tis_last_night/curtain<br/>엄마 말고 네가 대답해, 티스. 네 목소리로…<br/>판정 설득(매력) DC 16 성공"]:::src
-  p16["티스 마르로우<br/>대화 tis_last_night/mother<br/>(밖에서 서성이는 로웨나를 들여보낸다)"]:::src
+  p14["티스 마르로우<br/>대화 tis_last_night/curtain<br/>엄마 말고 네가 대답해, 티스. 네 목소리로…<br/>판정 설득(매력) DC 16 성공"]:::src
+  p15["티스 마르로우<br/>대화 tis_last_night/mother<br/>(밖에서 서성이는 로웨나를 들여보낸다)"]:::src
   s_night["티스 아버지의 마지막 밤이다. 커튼 너머에서 '로웨나?' 하고…"]
-  p17["티스 마르로우<br/>대화 tis_last_night/greet"]:::src
+  p16["티스 마르로우<br/>대화 tis_last_night/greet"]:::src
   s_family["로웨나가 자기 목소리로 페르를 불렀다. 티스는 8년 동안 흉내…"]
   s_last_lie(["완료<br/>티스는 마지막 밤에도 엄마 목소리로 아버지를 재웠다."]):::done
-  p18["티스 마르로우<br/>대화 tis_last_night/lie<br/>(말없이 곁에 선다)"]:::src
+  p17["티스 마르로우<br/>대화 tis_last_night/lie<br/>(말없이 곁에 선다)"]:::src
   s_end_tis_left(["완료<br/>티스는 우리 곁을 떠났다."]):::done
   Q -.-> p10
   Q -.-> p11
   Q -.-> p12
   Q -.-> p13
   Q -.-> p14
-  Q -.-> p15
+  Q -.-> p16
   Q -.-> p17
-  Q -.-> p18
+  Q -.-> p4
   Q -.-> p5
   Q -.-> p6
   Q -.-> p7
-  Q -.-> p8
-  ms_tis_recruited --> Q
+  Q -.-> p9
   p1 --> Q
-  p10 --> s_tricked
-  p11 --> s_let_go
-  p12 --> s_exposed
-  p13 --> s_own
-  p14 --> s_end_tis_left
-  p14 --> s_tis_left
+  p10 --> s_let_go
+  p11 --> s_exposed
+  p12 --> s_own
+  p13 --> s_end_tis_left
+  p13 --> s_tis_left
+  p14 --> s_curtain
   p15 --> s_curtain
-  p16 --> s_curtain
-  p16 --> s_family
-  p17 --> s_night
-  p18 --> s_last_lie
+  p15 --> s_family
+  p16 --> s_night
+  p17 --> s_last_lie
   p2 --> Q
   p3 --> Q
-  p4 --> Q
-  p5 --> s_father
+  p4 --> s_father
+  p5 --> s_told
   p6 --> s_told
-  p7 --> s_told
-  p8 --> s_voiced
-  p9 --> s_scared
-  s_tricked -. "tis_mother_tricked" .-> p16
-  s_voiced -. "tis_widow_voiced" .-> p9
+  p7 --> s_voiced
+  p8 --> s_scared
+  p9 --> s_tricked
+  s_tricked -. "tis_mother_tricked" .-> p15
+  s_voiced -. "tis_widow_voiced" .-> p8
 ```
 
 ## 시작 조건
 
 **`tis_recruited`**
 
-- 대화 [recruit_tis/coerced](../04_Dialogue_Database/recruit_tis.md#node-coerced) 「우리랑 가. 싫으면 지금 여기서 크게 말할게.」 (조건 `tis_not_bandit`; 위협(매력) DC 12 성공) · `data/dialogues/recruit_tis.json:35`
-- 대화 [recruit_tis/covered](../04_Dialogue_Database/recruit_tis.md#node-covered) 「입 다물게. 여기서 언제까지 버틸 거야? 우리랑 가자.」 (조건 `tis_not_bandit`) · `data/dialogues/recruit_tis.json:36`
-- 대화 [recruit_tis/outconned](../04_Dialogue_Database/recruit_tis.md#node-outconned) 「사실 나도 저 자루 보고 왔어. 같이 털까?」 (조건 `tis_not_bandit`; 기만(매력) DC 14 성공) · `data/dialogues/recruit_tis.json:37`
-- 대화 [recruit_tis/mark](../04_Dialogue_Database/recruit_tis.md#node-mark) 「네 장갑 밑에도 있네. 이 표식.」 (조건 `tis_glove_mark`) · `data/dialogues/recruit_tis.json:41`
-- 대화 [recruit_tis_camp/join](../04_Dialogue_Database/recruit_tis_camp.md#node-join) 「무서워서 못 살겠네. 가자.」 · `data/dialogues/recruit_tis_camp.json:66`
+- 대화 [recruit_tis_camp/join](../04_Dialogue_Database/recruit_tis_camp.md#node-join) 「그 솥, 다 저으면 같이 가자.」 · `data/dialogues/recruit_tis_camp.json:66`
+- 대화 [tis_road/join](../04_Dialogue_Database/tis_road.md#node-join) 「그냥 '같이 가자' 하면 돼.」 (조건 [마음이 기욺(호감 +2 이상): tis]) · `data/dialogues/tis_road.json:35`
+- 대화 [tis_road/join_price](../04_Dialogue_Database/tis_road.md#node-join_price) 「값은 나중에 정하자. 가자.」 (조건 [마음이 기욺(호감 +2 이상): tis]) · `data/dialogues/tis_road.json:36`
 
 ## 단계와 풀이 길
 
@@ -136,7 +130,7 @@ flowchart TD
 - 대화 [tis_ida/told](../04_Dialogue_Database/tis_ida.md#node-told) 「티스, 이분한테는 사실대로 말해.」 (조건 [동행: tis]) → [`tis_widow_told`](../10_World_State_and_Flags/flags_stuv.md#tis_widow_told) · `data/dialogues/tis_ida.json:105`
 - 대화 [tis_ida/knew](../04_Dialogue_Database/tis_ida.md#node-knew) 「이다 씨. 그 목소리가 누구 건지, 이미 알고 계셨죠?」 (조건 [동행: tis] 그리고 `ida_knows`) → [`tis_widow_told`](../10_World_State_and_Flags/flags_stuv.md#tis_widow_told) · `data/dialogues/tis_ida.json:116`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +100(맵별 배율 적용); 금화 -50
-- 시뮬레이션에서 켜짐: alt, black, x_erase
+- 시뮬레이션에서 켜짐: talk
 
 ### voiced
 
@@ -168,7 +162,7 @@ flowchart TD
 조건: 깃발 `tis_mother_tricked`
 
 - 대화 [tis_rowena/tricked](../04_Dialogue_Database/tis_rowena.md#node-tricked) 「티스, 거짓말로라도 데리고 나가자. 아빠가 죽어 간다고 해.」 (조건 [동행: tis]; 기만(매력) DC 17 성공) → [`tis_mother_tricked`](../10_World_State_and_Flags/flags_stuv.md#tis_mother_tricked) · `data/dialogues/tis_rowena.json:163`
-- 시뮬레이션에서 켜짐: alt, black, x_erase
+- 시뮬레이션에서 켜짐: alt, black, talk, x_erase
 
 ### let_go
 
@@ -199,7 +193,7 @@ flowchart TD
 조건: 깃발 `tis_own_voice`
 
 - 대화 [camp_tis_act2/own](../04_Dialogue_Database/camp_tis_act2.md#node-own) 「엄마 목소리 말고. 네 목소리로 네 이름을 불러 봐.」 (조건 `met_rowena`; 설득(매력) DC 13 성공) → [`tis_own_voice`](../10_World_State_and_Flags/flags_stuv.md#tis_own_voice) · `data/dialogues/camp_tis_act2.json:109`
-- 시뮬레이션에서 켜짐: alt, black, x_erase
+- 시뮬레이션에서 켜짐: alt, black, talk, x_erase
 
 ### tis_left
 
@@ -222,7 +216,7 @@ flowchart TD
 
 - 대화 [tis_last_night/curtain](../04_Dialogue_Database/tis_last_night.md#node-curtain) 「엄마 말고 네가 대답해, 티스. 네 목소리로.」 (설득(매력) DC 16 성공) → [`tis_curtain_opened`](../10_World_State_and_Flags/flags_stuv.md#tis_curtain_opened) · `data/dialogues/tis_last_night.json:103`
 - 대화 [tis_last_night/mother](../04_Dialogue_Database/tis_last_night.md#node-mother) 「(밖에서 서성이는 로웨나를 들여보낸다)」 (조건 `tis_mother_tricked`) → [`tis_curtain_opened`](../10_World_State_and_Flags/flags_stuv.md#tis_curtain_opened) · `data/dialogues/tis_last_night.json:117`
-- 시뮬레이션에서 켜짐: alt, black, x_erase
+- 시뮬레이션에서 켜짐: alt, black, talk, x_erase
 
 ### night
 
@@ -233,7 +227,7 @@ flowchart TD
 조건: 깃발 `tis_last_night_seen`
 
 - 대화 [tis_last_night/greet](../04_Dialogue_Database/tis_last_night.md#node-greet) → [`tis_last_night_seen`](../10_World_State_and_Flags/flags_stuv.md#tis_last_night_seen) · `data/dialogues/tis_last_night.json:28`
-- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, seat, talk, x_erase, x_rite, x_walk
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, seat, side, side_fight, talk, x_erase, x_rite, x_walk
 
 ### family
 
@@ -244,7 +238,7 @@ flowchart TD
 조건: 깃발 `tis_family_together`
 
 - 대화 [tis_last_night/mother](../04_Dialogue_Database/tis_last_night.md#node-mother) 「(밖에서 서성이는 로웨나를 들여보낸다)」 (조건 `tis_mother_tricked`) → [`tis_family_together`](../10_World_State_and_Flags/flags_stuv.md#tis_family_together) · `data/dialogues/tis_last_night.json:121`
-- 시뮬레이션에서 켜짐: alt, black, x_erase
+- 시뮬레이션에서 켜짐: alt, black, talk, x_erase
 
 ### last_lie — 완료
 
@@ -255,7 +249,7 @@ flowchart TD
 조건: 깃발 `tis_last_lie`
 
 - 대화 [tis_last_night/lie](../04_Dialogue_Database/tis_last_night.md#node-lie) 「(말없이 곁에 선다)」 → [`tis_last_lie`](../10_World_State_and_Flags/flags_stuv.md#tis_last_lie) · `data/dialogues/tis_last_night.json:89`
-- 시뮬레이션에서 켜짐: dead, fight, king, seat, talk, x_rite, x_walk
+- 시뮬레이션에서 켜짐: dead, fight, king, seat, side, side_fight, x_rite, x_walk
 
 ### end_tis_left — 완료
 

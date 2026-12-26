@@ -12,7 +12,7 @@ flowchart TD
   classDef epi fill:#e8def5,stroke:#6a4a9a,color:#111;
   classDef fight fill:#f3d6d2,stroke:#a03a30,color:#111;
   classDef map fill:#dfeaf0,stroke:#33606f,color:#111;
-  n0(["무너진 초소<br/>fallen_watch"]):::map
+  n0(["초소 지하 감방<br/>tithe_cells"]):::map
   n1(["잿개울 골짜기<br/>ashbrook_vale"]):::map
   n2(["언덕길<br/>ember_road"]):::map
   n3(["바르탄 영지<br/>vartan_march"]):::map
@@ -148,17 +148,17 @@ flowchart TD
   n63 -->|"(해를 잡는다)"| n66
   n63 -->|"(이세른의 계산대로, 지는 해를 브루…"| n67
   n63 -->|"(해시계 바늘을 부순다. 해를 붙든 …"| n68
-  n14 -.->|"조건"| n25
-  n34 -.->|"조건"| n63
-  n60 -.->|"조건"| n63
   n27 -.->|"조건"| n52
+  n60 -.->|"조건"| n63
   n30 -.->|"막음"| n52
   n30 -.->|"조건"| n52
-  n45 -.->|"조건"| n21
+  n14 -.->|"조건"| n25
+  n18 -.->|"조건"| n25
+  n28 -.->|"조건"| n52
   n50 -.->|"조건"| n63
   n50 -.->|"막음"| n63
-  n28 -.->|"조건"| n52
-  n18 -.->|"조건"| n25
+  n45 -.->|"조건"| n21
+  n34 -.->|"조건"| n63
 ```
 
 ## 이 그림의 대화

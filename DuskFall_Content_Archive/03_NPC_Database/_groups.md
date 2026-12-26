@@ -412,9 +412,9 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 불탄 농가 | 22,112 | `farm_settler_a` | 중립 | `goblins_resettled` | — | `data/maps/ashbrook_vale.json:80` |
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 불탄 농가 | 24,114 | `farm_settler_b` | 중립 | `goblins_resettled` | — | `data/maps/ashbrook_vale.json:81` |
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 불탄 농가 | 36,110 | `farm_settler_c` | 중립 | `goblins_resettled` | — | `data/maps/ashbrook_vale.json:82` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 불탄 농가 | 22,112 | `farm_settler_a` | 중립 | `goblins_resettled` | — | `data/maps/ashbrook_vale.json:88` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 불탄 농가 | 24,114 | `farm_settler_b` | 중립 | `goblins_resettled` | — | `data/maps/ashbrook_vale.json:89` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 불탄 농가 | 36,110 | `farm_settler_c` | 중립 | `goblins_resettled` | — | `data/maps/ashbrook_vale.json:90` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/goblin_swordsman.webp`
 
@@ -423,6 +423,39 @@
 | id | 조건 | 원문 |
 |---|---|---|
 | `gossip_ashbrook_vale_1` | 항상 · 잿개울 골짜기 | 고블린 전사: 밀은 언제 익어?<br>고블린 전사: 해가 지면.<br>고블린 전사: …그럼 밀 말고. |
+
+## ashbrook_vale.shrine_dead_a
+
+**일어선 피난민** — 6명
+
+| 항목 | 내용 |
+|---|---|
+| 게임 화면 이름 | 일어선 피난민 |
+| 영어 이름 | Risen Refugee |
+| 상태 | **구현 완료** |
+| 한 사람으로 묶은 근거 | 맵·이름·대화·세력이 같음 |
+| 소속(세력) | `restless_dead` |
+| 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
+| 처음 태도 | 적 |
+| 전투 능력 | [좀비](../08_Combat_and_Character_Database/monsters.md#zombie), [해골](../08_Combat_and_Character_Database/monsters.md#skeleton) 수치 |
+| 대화 | 불가(말 걸기 대화가 없음) |
+| 거래 | 없음 |
+| 죽을 수 있는가 | 생물로 배치되어 공격할 수 있다(중립이면 범죄로 처리 — `scripts/rules/law.gd`). 죽음을 기억하는 깃발은 없다. |
+| 관련 퀘스트 | 없음 |
+| 실행 확인 | 맵 짓기 확인 |
+
+**놓인 자리와 등장 조건**
+
+| 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
+|---|---|---|---|---|---|---|---|
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 길가 사당 | 75,105 | `shrine_dead_a` | 적 | `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) | — | `data/maps/ashbrook_vale.json:103` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 길가 사당 | 78,104 | `shrine_dead_b` | 적 | `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) | — | `data/maps/ashbrook_vale.json:104` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 길가 사당 | 81,106 | `shrine_dead_c` | 적 | `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) | — | `data/maps/ashbrook_vale.json:105` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 골짜기 남쪽 길목 > 길가 사당 | 75,114 | `shrine_dead_d` | 적 | `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) | — | `data/maps/ashbrook_vale.json:106` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 골짜기 남쪽 길목 > 길가 사당 | 78,115 | `shrine_dead_e` | 적 | `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) | — | `data/maps/ashbrook_vale.json:107` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 길가 사당 | 81,113 | `shrine_dead_f` | 적 | `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) | — | `data/maps/ashbrook_vale.json:108` |
+
+겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/deadman.webp`, `res://assets/actors/monsters/skeleton_warrior.webp`
 
 ## calledan.fest_wraith_2
 
@@ -448,7 +481,7 @@
 
 - · 오르소 케인 · 바드 · 하프오크 33 · 범죄자 · **기회주의 루트** [1-S06] 장원 지하실 · 어머니와 싸운 아침, 굳은 이들의 물건 · 축제 거리의 어머니 — 반지냐 노래냐 · `docs/story/00_overview.md:227`
 - > 새 맵: `calledan` — 큰 160×140. 15년 전 '큰 해넘이제' 날 그대로 멈춘 수도. 서쪽 성문 → 축제 거리(꽃을 던지던 손, 웃던 입, 공중에 뜬 꽃잎과 색종이) → 중앙 **축제 광장**(세 무리) → 북쪽 **천문원 구역**(황혼 물든 마법사들의 본부, 왕립 서고) → 서쪽 끝 **서쪽 망루**(첫째 닻) → 남쪽 **하수로 입구**(회색귀 지도) → 동쪽 **해시계탑 정문 광장**(가장 큰 등, 점등인). 도시 한가운데에서 어디서나 해시계탑이 보이고, 그 그림자가 도시 전체를 동쪽으로 가로지른다(그림자 구역 = 해시계탑 그림자 — 호박 망령이 움직이는 곳). 전투 구역: `festival_street`, `square`, `observatory_quarter`, `west_tower`, `gate_square`, `sewer`. `docs/story/03_act3.md:75`
-- 끝나지 못한 것:** 큰 해넘이제 날 아침, 칼레단. 어머니는 그가 올루네 성가대에서 노래하길 바랐고 그는 술집을 원했다. 싸우고 집을 나왔고, 그날 저녁 해가 멈췄다. 어머니는 축제 거리에서 흰 꽃을 든 채 굳어 있다. `docs/story/companions.md:574`
+- 끝나지 못한 것:** 큰 해넘이제 날 아침, 칼레단. 어머니는 그가 올루네 성가대에서 노래하길 바랐고 그는 술집을 원했다. 싸우고 집을 나왔고, 그날 저녁 해가 멈췄다. 어머니는 축제 거리에서 흰 꽃을 든 채 굳어 있다. `docs/story/companions.md:577`
 - · 3 · `calledan` · 새 맵(큰) · 수도. 멈춘 축제 날(큰 해넘이제 날이었다) · `docs/story/00_overview.md:340`
 - 장소: `amber_fields` / royal_road 구역(왕도 중간 — 굳은 축제 행렬) `docs/story/02_act2.md:358`
 
@@ -1134,6 +1167,155 @@
 | [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | 일곱째 관문 광장 | 32,60 | `square_wraith_4` | 적 | 꺼짐(`seventh_anchor_cut`) | — | `data/maps/seventh_gate.json:795` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/ghoul.webp`
+
+## tithe_cells.gaoler
+
+**졸린 간수**
+
+| 항목 | 내용 |
+|---|---|
+| 게임 화면 이름 | 졸린 간수 |
+| 영어 이름 | Drowsy Gaoler |
+| 상태 | **구현 완료** |
+| 한 사람으로 묶은 근거 | 맵·이름·대화·세력이 같음 |
+| 소속(세력) | `tc_gaol` |
+| 맵 | [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) |
+| 처음 태도 | 적 |
+| 전투 능력 | [수금꾼](../08_Combat_and_Character_Database/monsters.md#tithe_collector) 수치 |
+| 대화 | 불가(말 걸기 대화가 없음) |
+| 거래 | 없음 |
+| 죽을 수 있는가 | 생물로 배치되어 공격할 수 있다(중립이면 범죄로 처리 — `scripts/rules/law.gd`). 죽음을 기억하는 깃발은 없다. |
+| 관련 퀘스트 | 없음 |
+| 실행 확인 | 맵 짓기 확인 |
+
+**놓인 자리와 등장 조건**
+
+| 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
+|---|---|---|---|---|---|---|---|
+| [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) | (이름 없는 구역 `cell_row`) > 초소 지하 | 20,8 | `gaoler` | 적 | 항상 | — | `data/maps/tithe_cells.json:23` |
+
+겉모습: 인형 설정 `{"accent": "#b8903a", "armor": "leather", "head": {"color": "#4a4238", "shape": "hood"}, "outfit_parts": ["scarf"], "tunic": "#6a5a3a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
+
+## tithe_cells.collector_a
+
+**수금꾼** — 2명
+
+| 항목 | 내용 |
+|---|---|
+| 게임 화면 이름 | 수금꾼 |
+| 영어 이름 | Collector |
+| 상태 | **구현 완료** |
+| 한 사람으로 묶은 근거 | 맵·이름·대화·세력이 같음 |
+| 소속(세력) | `tc_guard` |
+| 맵 | [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) |
+| 처음 태도 | 적 |
+| 전투 능력 | [수금꾼](../08_Combat_and_Character_Database/monsters.md#tithe_collector) 수치 |
+| 대화 | 불가(말 걸기 대화가 없음) |
+| 거래 | 없음 |
+| 죽을 수 있는가 | 생물로 배치되어 공격할 수 있다(중립이면 범죄로 처리 — `scripts/rules/law.gd`). 죽음을 기억하는 깃발은 없다. |
+| 관련 퀘스트 | 없음 |
+| 실행 확인 | 맵 짓기 확인 |
+
+**놓인 자리와 등장 조건**
+
+| 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
+|---|---|---|---|---|---|---|---|
+| [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) | 수금꾼의 방 > 초소 지하 | 32,7 | `collector_a` | 적 | 항상 | — | `data/maps/tithe_cells.json:32` |
+| [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) | 수금꾼의 방 > 초소 지하 | 35,10 | `collector_b` | 적 | 항상 | — | `data/maps/tithe_cells.json:41` |
+
+겉모습: 인형 설정 `{"accent": "#b8903a", "armor": "leather", "outfit_parts": ["scarf"], "tunic": "#6a5a3a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
+
+## tithe_cells.carter
+
+**짐꾼**
+
+| 항목 | 내용 |
+|---|---|
+| 게임 화면 이름 | 짐꾼 |
+| 영어 이름 | Carter |
+| 상태 | **구현 완료** |
+| 한 사람으로 묶은 근거 | 맵·이름·대화·세력이 같음 |
+| 소속(세력) | `tc_oil` |
+| 맵 | [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) |
+| 처음 태도 | 적 |
+| 전투 능력 | [수금꾼](../08_Combat_and_Character_Database/monsters.md#tithe_collector) 수치 |
+| 대화 | 불가(말 걸기 대화가 없음) |
+| 거래 | 없음 |
+| 죽을 수 있는가 | 생물로 배치되어 공격할 수 있다(중립이면 범죄로 처리 — `scripts/rules/law.gd`). 죽음을 기억하는 깃발은 없다. |
+| 관련 퀘스트 | 없음 |
+| 실행 확인 | 맵 짓기 확인 |
+
+**놓인 자리와 등장 조건**
+
+| 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
+|---|---|---|---|---|---|---|---|
+| [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) | 기름 창고 > 초소 지하 | 30,18 | `carter` | 적 | 항상 | — | `data/maps/tithe_cells.json:50` |
+
+겉모습: 인형 설정 `{"accent": "#b8903a", "armor": "leather", "hair": "#2a2420", "outfit_parts": ["scarf"], "tunic": "#6a5a3a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
+
+## tithe_cells.lookout
+
+**다락의 쇠뇌잡이**
+
+| 항목 | 내용 |
+|---|---|
+| 게임 화면 이름 | 다락의 쇠뇌잡이 |
+| 영어 이름 | Loft Crossbowman |
+| 상태 | **구현 완료** |
+| 한 사람으로 묶은 근거 | 맵·이름·대화·세력이 같음 |
+| 소속(세력) | `tc_oil` |
+| 맵 | [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) |
+| 처음 태도 | 적 |
+| 전투 능력 | [산적](../08_Combat_and_Character_Database/monsters.md#bandit) 수치 |
+| 대화 | 불가(말 걸기 대화가 없음) |
+| 거래 | 없음 |
+| 죽을 수 있는가 | 생물로 배치되어 공격할 수 있다(중립이면 범죄로 처리 — `scripts/rules/law.gd`). 죽음을 기억하는 깃발은 없다. |
+| 관련 퀘스트 | 없음 |
+| 실행 확인 | 맵 짓기 확인 |
+
+**놓인 자리와 등장 조건**
+
+| 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
+|---|---|---|---|---|---|---|---|
+| [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) | 기름 창고 > 초소 지하 | 42,18 | `lookout` | 적 | `tc_tis_joined` | — | `data/maps/tithe_cells.json:59` |
+
+겉모습: 인형 설정 `{"accent": "#b8903a", "armor": "leather", "outfit_parts": ["scarf"], "tunic": "#6a5a3a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
+
+## tithe_cells.foreman
+
+**수금꾼 조장**
+
+| 항목 | 내용 |
+|---|---|
+| 게임 화면 이름 | 수금꾼 조장 |
+| 영어 이름 | Head Collector |
+| 상태 | **구현 완료** |
+| 한 사람으로 묶은 근거 | 맵·이름·대화·세력이 같음 |
+| 소속(세력) | `tc_oil` |
+| 맵 | [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) |
+| 처음 태도 | 적 |
+| 전투 능력 | [수금꾼](../08_Combat_and_Character_Database/monsters.md#tithe_collector) 수치 |
+| 대화 | 불가(말 걸기 대화가 없음) |
+| 거래 | 없음 |
+| 죽을 수 있는가 | 생물로 배치되어 공격할 수 있다(중립이면 범죄로 처리 — `scripts/rules/law.gd`). 죽음을 기억하는 깃발은 없다. |
+| 관련 퀘스트 | 없음 |
+| 실행 확인 | 맵 짓기 확인 |
+
+**기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
+
+- 원하는 것:** 이 일을 끝내고 쉬기(양조장 '하루 끝'). **필요한 것:** 신이 없어도 자신이 사람들에게 해 온 일에 의미가 있었다고 믿기. `docs/story/companions.md:299`
+- 대사제 브루나**(`bruna_voice_embraced` + 떠남): 해시계탑 4층에서 적으로 선다. [설득 18 / `bruna_told_brewery`면 "양조장 이름이 뭐였지?" 선택지로 15] → 그가 종을 떨어뜨린다: "…하루 끝. 하루 끝이었어요." → 전투 없이 물러남(`bruna_silenced_bell` 아님 — 플래그 없이 퇴장, 결말 '저녁의 사제' 변형: 끝내 사제복을 벗는다) `docs/story/companions.md:355`
+- · **양조장** · E1·E1b·E2 + `bruna_rang_bell`(또는 `bruna_goddess_released`) · 사제복을 벗는다. 양조장 이름은 '하루 끝'. 장례 의뢰가 오면 투덜대며 간다. 쓴 술은 장례식 날만 판다. · `docs/story/companions.md:360`
+- · **새 아버지** · E5 + `bruna_mantle_taken` · 끝맺음의 새 신이 된다. 원하지 않았던 자리. 첫 기적은 헤다의 꿈에 나타나 양조장 열쇠를 넘겨주는 것. · `docs/story/companions.md:361`
+- E1·E1b: 토르방 "아버지로 늙어 감"(리네가 살아남으면) 또는 "관문지기의 죽음", 이렌 "별을 보는 죽음", 브루나 "양조장". `docs/story/00_overview.md:282`
+
+**놓인 자리와 등장 조건**
+
+| 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
+|---|---|---|---|---|---|---|---|
+| [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) | 기름 창고 > 초소 지하 | 36,18 | `foreman` | 적 | 항상 | — | `data/maps/tithe_cells.json:69` |
+
+겉모습: 인형 설정 `{"accent": "#b8903a", "armor": "leather", "head": {"color": "#7a3a2a", "shape": "hood"}, "outfit_parts": ["scarf"], "tunic": "#6a5a3a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 
 ## vartan_march.refugee_0
 

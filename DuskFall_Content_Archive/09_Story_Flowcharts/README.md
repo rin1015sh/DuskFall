@@ -13,10 +13,10 @@
 
 | 맵 | 칸 | 화살표 |
 |---|---|---|
-| [무너진 초소](map_fallen_watch.md) | 24 | 32 |
-| [잿개울 골짜기](map_ashbrook_vale.md) | 57 | 80 |
-| [언덕길](map_ember_road.md) | 23 | 29 |
-| [바르탄 영지](map_vartan_march.md) | 71 | 94 |
+| [초소 지하 감방](map_tithe_cells.md) | 7 | 8 |
+| [잿개울 골짜기](map_ashbrook_vale.md) | 114 | 171 |
+| [언덕길](map_ember_road.md) | 23 | 27 |
+| [바르탄 영지](map_vartan_march.md) | 94 | 135 |
 | [호박 평원](map_amber_fields.md) | 66 | 78 |
 | [저녁의 집 본원](map_house_of_evening.md) | 31 | 42 |
 | [옛 천문관](map_old_observatory.md) | 13 | 15 |
@@ -31,7 +31,7 @@
 | 맵 | 칸 | 화살표 |
 |---|---|---|
 | [종골](map_drowned_bells.md) | 58 | 92 |
-| [회색귀 옛 굴](map_greyear_warren.md) | 37 | 55 |
+| [회색귀 옛 굴](map_greyear_warren.md) | 38 | 56 |
 | [하루장터](map_lent_market.md) | 59 | 94 |
 | [빛 없는 옥](map_lightless_gaol.md) | 47 | 73 |
 | [한낮 수도원](map_noonhold.md) | 59 | 91 |
@@ -42,14 +42,14 @@
 
 | 동료 | 칸 | 화살표 |
 |---|---|---|
-| [이세른 몰라스](companion_isern.md) | 30 | 34 |
-| [토르방 하르크](companion_torvan.md) | 31 | 33 |
-| [브루나 오스케](companion_bruna.md) | 24 | 25 |
-| [티스 마르로우](companion_tis.md) | 28 | 33 |
-| [레오닉 바르탄](companion_leonic.md) | 25 | 25 |
-| [오르소 케인](companion_orso.md) | 29 | 23 |
+| [이세른 몰라스](companion_isern.md) | 31 | 34 |
+| [토르방 하르크](companion_torvan.md) | 33 | 36 |
+| [브루나 오스케](companion_bruna.md) | 25 | 26 |
+| [티스 마르로우](companion_tis.md) | 29 | 31 |
+| [레오닉 바르탄](companion_leonic.md) | 25 | 31 |
+| [오르소 케인](companion_orso.md) | 30 | 23 |
 | [사이라 벨](companion_sayra.md) | 71 | 76 |
-| [이렌 콜](companion_iren.md) | 34 | 38 |
+| [이렌 콜](companion_iren.md) | 35 | 37 |
 
 ## 월드 상태
 
@@ -59,6 +59,7 @@
 
 | 퀘스트 | 단계 | 완료 결말 |
 |---|---|---|
+| [밀가루 열일곱 자루](../05_Quest_Database/mq_cells.md) | 5 | 1 |
 | [반해 낙인](../05_Quest_Database/mq_halfsun.md) | 24 | 6 |
 | [잿개울의 치유사](../05_Quest_Database/mq_healer.md) | 3 | 2 |
 | [정원의 노인](../05_Quest_Database/mq_dream_garden.md) | 14 | 3 |
@@ -66,12 +67,15 @@
 | [저녁의 집](../05_Quest_Database/mq_house_of_evening.md) | 11 | 5 |
 | [바르탄의 헌납](../05_Quest_Database/mq_vartan_tithe.md) | 5 | 3 |
 | [경계를 넘어](../05_Quest_Database/mq_crossing.md) | 2 | 1 |
-| [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md) | 7 | 2 |
-| [감시탑의 비문](../05_Quest_Database/watch_inscription.md) | 4 | 1 |
+| [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) | 6 | 2 |
+| [떼어 간 석 줄](../05_Quest_Database/watch_inscription.md) | 8 | 2 |
+| [열셋](../05_Quest_Database/torvan_thirteen.md) | 5 | 1 |
 | [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md) | 10 | 1 |
 | [움푹 땅의 회색귀](../05_Quest_Database/ashbrook_hollow.md) | 7 | 4 |
 | [잿개울 골짜기의 짐승들](../05_Quest_Database/ashbrook_beasts.md) | 5 | 1 |
-| [사당의 무덤](../05_Quest_Database/shrine_graves.md) | 3 | 2 |
+| [사당의 무덤](../05_Quest_Database/shrine_graves.md) | 4 | 3 |
+| [여섯 사람의 이름](../05_Quest_Database/bruna_six.md) | 5 | 1 |
+| [점 찍힌 이름](../05_Quest_Database/leonic_roll.md) | 5 | 1 |
 | [일곱 닻](../05_Quest_Database/mq_seven_anchors.md) | 9 | 2 |
 | [일곱 번의 종](../05_Quest_Database/mq_seven_bells.md) | 5 | 1 |
 | [새벽 조각](../05_Quest_Database/sq_dawn_shard.md) | 4 | 2 |
@@ -119,7 +123,9 @@
 | [늙은 어부](../03_NPC_Database/drowned_bells__folk_1.md) | [db_folk](../04_Dialogue_Database/db_folk.md#분기-흐름도) |
 | [늦게 온 상인](../03_NPC_Database/calledan__inn_keeper_other.md) | [calledan_inn_merchant](../04_Dialogue_Database/calledan_inn_merchant.md#분기-흐름도) |
 | [다리야](../03_NPC_Database/dariya.md) | [lm_arrive](../04_Dialogue_Database/lm_arrive.md#분기-흐름도), [lm_dariya](../04_Dialogue_Database/lm_dariya.md#분기-흐름도), [lm_dariya_calledan](../04_Dialogue_Database/lm_dariya_calledan.md#분기-흐름도) |
+| [돌을 파내는 아이](../03_NPC_Database/tithe_cells__bessa.md) | [tc_trapped](../04_Dialogue_Database/tc_trapped.md#분기-흐름도) |
 | [두목 하르트 벤](../03_NPC_Database/tower_captain.md) | [tower_captain](../04_Dialogue_Database/tower_captain.md#분기-흐름도) |
+| [들보에 깔린 남자](../03_NPC_Database/tc_corin.md) | [tc_trapped](../04_Dialogue_Database/tc_trapped.md#분기-흐름도) |
 | [등불 간수](../03_NPC_Database/lightless_gaol__yard_a.md) | [lg_turnkey](../04_Dialogue_Database/lg_turnkey.md#분기-흐름도) |
 | [등불 간수](../03_NPC_Database/lightless_gaol__block_a.md) | [lg_turnkey](../04_Dialogue_Database/lg_turnkey.md#분기-흐름도) |
 | [등불 간수](../03_NPC_Database/lightless_gaol__upper_a.md) | [lg_turnkey](../04_Dialogue_Database/lg_turnkey.md#분기-흐름도) |
@@ -145,7 +151,7 @@
 | [보르스 데일](../03_NPC_Database/bors.md) | [torvan_bors](../04_Dialogue_Database/torvan_bors.md#분기-흐름도) |
 | [부엌 수사](../03_NPC_Database/house_of_evening__cook.md) | [house_cook](../04_Dialogue_Database/house_cook.md#분기-흐름도) |
 | [부원장 오스렐](../03_NPC_Database/osrel.md) | [osrel](../04_Dialogue_Database/osrel.md#분기-흐름도) |
-| [브루나 오스케](../03_NPC_Database/bruna.md) | [bruna_bell](../04_Dialogue_Database/bruna_bell.md#분기-흐름도), [bruna_high_priest](../04_Dialogue_Database/bruna_high_priest.md#분기-흐름도), [camp_bruna_act1](../04_Dialogue_Database/camp_bruna_act1.md#분기-흐름도), [camp_bruna_act2](../04_Dialogue_Database/camp_bruna_act2.md#분기-흐름도), [camp_bruna_act3](../04_Dialogue_Database/camp_bruna_act3.md#분기-흐름도), [cloister_song](../04_Dialogue_Database/cloister_song.md#분기-흐름도), [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md#분기-흐름도) |
+| [브루나 오스케](../03_NPC_Database/bruna.md) | [bruna_bell](../04_Dialogue_Database/bruna_bell.md#분기-흐름도), [bruna_high_priest](../04_Dialogue_Database/bruna_high_priest.md#분기-흐름도), [camp_bruna_act1](../04_Dialogue_Database/camp_bruna_act1.md#분기-흐름도), [camp_bruna_act2](../04_Dialogue_Database/camp_bruna_act2.md#분기-흐름도), [camp_bruna_act3](../04_Dialogue_Database/camp_bruna_act3.md#분기-흐름도), [cloister_song](../04_Dialogue_Database/cloister_song.md#분기-흐름도), [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md#분기-흐름도), [recruit_bruna_camp](../04_Dialogue_Database/recruit_bruna_camp.md#분기-흐름도) |
 | [빚꾼 장사꾼](../03_NPC_Database/lent_market__stall_folk.md) | [lm_stall_folk](../04_Dialogue_Database/lm_stall_folk.md#분기-흐름도) |
 | [빵장수 파벨](../03_NPC_Database/lg_pavel.md) | [lg_face_pavel](../04_Dialogue_Database/lg_face_pavel.md#분기-흐름도), [lg_pavel](../04_Dialogue_Database/lg_pavel.md#분기-흐름도), [lg_waiting](../04_Dialogue_Database/lg_waiting.md#분기-흐름도) |
 | [사냥꾼 게르트](../03_NPC_Database/nh_gert.md) | [nh_gert](../04_Dialogue_Database/nh_gert.md#분기-흐름도) |
@@ -168,15 +174,15 @@
 | [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md) | [nh_edwin](../04_Dialogue_Database/nh_edwin.md#분기-흐름도), [nh_edwin_after](../04_Dialogue_Database/nh_edwin_after.md#분기-흐름도), [nh_edwin_noon](../04_Dialogue_Database/nh_edwin_noon.md#분기-흐름도) |
 | [오드릭 바르탄](../03_NPC_Database/odric.md) | [calledan_odric](../04_Dialogue_Database/calledan_odric.md#분기-흐름도), [tithe_night](../04_Dialogue_Database/tithe_night.md#분기-흐름도) |
 | [오렐 수사](../03_NPC_Database/orel.md) | [calledan_inn_orel](../04_Dialogue_Database/calledan_inn_orel.md#분기-흐름도), [house_outpost](../04_Dialogue_Database/house_outpost.md#분기-흐름도), [orel_house_shop](../04_Dialogue_Database/orel_house_shop.md#분기-흐름도), [orel_letters](../04_Dialogue_Database/orel_letters.md#분기-흐름도) |
-| [오르소 케인](../03_NPC_Database/orso.md) | [camp_orso_act1](../04_Dialogue_Database/camp_orso_act1.md#분기-흐름도), [camp_orso_act2](../04_Dialogue_Database/camp_orso_act2.md#분기-흐름도), [camp_orso_act3](../04_Dialogue_Database/camp_orso_act3.md#분기-흐름도), [clash_orso_iren](../04_Dialogue_Database/clash_orso_iren.md#분기-흐름도), [orso_mother](../04_Dialogue_Database/orso_mother.md#분기-흐름도), [orso_relics](../04_Dialogue_Database/orso_relics.md#분기-흐름도), [recruit_orso](../04_Dialogue_Database/recruit_orso.md#분기-흐름도) |
+| [오르소 케인](../03_NPC_Database/orso.md) | [camp_orso_act1](../04_Dialogue_Database/camp_orso_act1.md#분기-흐름도), [camp_orso_act2](../04_Dialogue_Database/camp_orso_act2.md#분기-흐름도), [camp_orso_act3](../04_Dialogue_Database/camp_orso_act3.md#분기-흐름도), [clash_orso_iren](../04_Dialogue_Database/clash_orso_iren.md#분기-흐름도), [orso_mother](../04_Dialogue_Database/orso_mother.md#분기-흐름도), [orso_relics](../04_Dialogue_Database/orso_relics.md#분기-흐름도), [recruit_orso](../04_Dialogue_Database/recruit_orso.md#분기-흐름도), [recruit_orso_camp](../04_Dialogue_Database/recruit_orso_camp.md#분기-흐름도) |
 | [욜 하른](../03_NPC_Database/yol_harn.md) | [nh_yol](../04_Dialogue_Database/nh_yol.md#분기-흐름도) |
 | [원장 세레이 담](../03_NPC_Database/serei.md) | [abbess_serei](../04_Dialogue_Database/abbess_serei.md#분기-흐름도), [serei_olune](../04_Dialogue_Database/serei_olune.md#분기-흐름도), [shelter_threshold](../04_Dialogue_Database/shelter_threshold.md#분기-흐름도) |
 | [원장 하룬 벨](../03_NPC_Database/harun_vell.md) | [nh_harun](../04_Dialogue_Database/nh_harun.md#분기-흐름도) |
 | [유리 줍는 마디](../03_NPC_Database/madi.md) | [sw_madi](../04_Dialogue_Database/sw_madi.md#분기-흐름도) |
 | [유스](../03_NPC_Database/yus.md) | [lm_yus](../04_Dialogue_Database/lm_yus.md#분기-흐름도) |
 | [의심하는 수련자 유트](../03_NPC_Database/house_of_evening__novice_1.md) | [house_doubter](../04_Dialogue_Database/house_doubter.md#분기-흐름도) |
-| [이렌 콜](../03_NPC_Database/iren.md) | [camp_iren_act1](../04_Dialogue_Database/camp_iren_act1.md#분기-흐름도), [camp_iren_act2](../04_Dialogue_Database/camp_iren_act2.md#분기-흐름도), [camp_iren_act3](../04_Dialogue_Database/camp_iren_act3.md#분기-흐름도), [iren_convoy](../04_Dialogue_Database/iren_convoy.md#분기-흐름도), [iren_hospice](../04_Dialogue_Database/iren_hospice.md#분기-흐름도), [iren_last](../04_Dialogue_Database/iren_last.md#분기-흐름도), [iren_shelter_guard](../04_Dialogue_Database/iren_shelter_guard.md#분기-흐름도), [iren_tithe](../04_Dialogue_Database/iren_tithe.md#분기-흐름도) |
-| [이세른 몰라스](../03_NPC_Database/isern.md) | [camp_isern_act1](../04_Dialogue_Database/camp_isern_act1.md#분기-흐름도), [camp_isern_act2](../04_Dialogue_Database/camp_isern_act2.md#분기-흐름도), [camp_isern_act3](../04_Dialogue_Database/camp_isern_act3.md#분기-흐름도), [isern_letter](../04_Dialogue_Database/isern_letter.md#분기-흐름도), [isern_observatory_door](../04_Dialogue_Database/isern_observatory_door.md#분기-흐름도), [recruit_isern](../04_Dialogue_Database/recruit_isern.md#분기-흐름도) |
+| [이렌 콜](../03_NPC_Database/iren.md) | [camp_iren_act1](../04_Dialogue_Database/camp_iren_act1.md#분기-흐름도), [camp_iren_act2](../04_Dialogue_Database/camp_iren_act2.md#분기-흐름도), [camp_iren_act3](../04_Dialogue_Database/camp_iren_act3.md#분기-흐름도), [iren_convoy](../04_Dialogue_Database/iren_convoy.md#분기-흐름도), [iren_hospice](../04_Dialogue_Database/iren_hospice.md#분기-흐름도), [iren_last](../04_Dialogue_Database/iren_last.md#분기-흐름도), [iren_shelter_guard](../04_Dialogue_Database/iren_shelter_guard.md#분기-흐름도), [iren_tithe](../04_Dialogue_Database/iren_tithe.md#분기-흐름도), [recruit_iren_camp](../04_Dialogue_Database/recruit_iren_camp.md#분기-흐름도) |
+| [이세른 몰라스](../03_NPC_Database/isern.md) | [camp_isern_act1](../04_Dialogue_Database/camp_isern_act1.md#분기-흐름도), [camp_isern_act2](../04_Dialogue_Database/camp_isern_act2.md#분기-흐름도), [camp_isern_act3](../04_Dialogue_Database/camp_isern_act3.md#분기-흐름도), [isern_letter](../04_Dialogue_Database/isern_letter.md#분기-흐름도), [isern_observatory_door](../04_Dialogue_Database/isern_observatory_door.md#분기-흐름도), [recruit_isern](../04_Dialogue_Database/recruit_isern.md#분기-흐름도), [recruit_isern_wagon](../04_Dialogue_Database/recruit_isern_wagon.md#분기-흐름도) |
 | [이야기꾼 니브](../03_NPC_Database/hollow_boss.md) | [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md#분기-흐름도) |
 | [이웃 마타](../03_NPC_Database/per_neighbor.md) | [per_arrives](../04_Dialogue_Database/per_arrives.md#분기-흐름도) |
 | [인양꾼](../03_NPC_Database/drowned_bells__diver_0.md) | [db_diver](../04_Dialogue_Database/db_diver.md#분기-흐름도) |
@@ -208,11 +214,11 @@
 | [카스 엘스](../03_NPC_Database/kas.md) | [seventh_anchor](../04_Dialogue_Database/seventh_anchor.md#분기-흐름도) |
 | [캠프지기 우르사](../03_NPC_Database/camp__camp_keeper.md) | [camp_keeper](../04_Dialogue_Database/camp_keeper.md#분기-흐름도) |
 | [테반 루크](../03_NPC_Database/teven.md) | [first_anchor](../04_Dialogue_Database/first_anchor.md#분기-흐름도) |
-| [토르방 하르크](../03_NPC_Database/torvan.md) | [camp_torvan_act1](../04_Dialogue_Database/camp_torvan_act1.md#분기-흐름도), [camp_torvan_act2](../04_Dialogue_Database/camp_torvan_act2.md#분기-흐름도), [clash_torvan_tis](../04_Dialogue_Database/clash_torvan_tis.md#분기-흐름도), [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md#분기-흐름도), [torvan_faces](../04_Dialogue_Database/torvan_faces.md#분기-흐름도), [torvan_gate](../04_Dialogue_Database/torvan_gate.md#분기-흐름도), [torvan_rine](../04_Dialogue_Database/torvan_rine.md#분기-흐름도), [torvan_rine_alone](../04_Dialogue_Database/torvan_rine_alone.md#분기-흐름도) |
+| [토르방 하르크](../03_NPC_Database/torvan.md) | [camp_torvan_act1](../04_Dialogue_Database/camp_torvan_act1.md#분기-흐름도), [camp_torvan_act2](../04_Dialogue_Database/camp_torvan_act2.md#분기-흐름도), [clash_torvan_tis](../04_Dialogue_Database/clash_torvan_tis.md#분기-흐름도), [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md#분기-흐름도), [recruit_torvan_march](../04_Dialogue_Database/recruit_torvan_march.md#분기-흐름도), [torvan_faces](../04_Dialogue_Database/torvan_faces.md#분기-흐름도), [torvan_gate](../04_Dialogue_Database/torvan_gate.md#분기-흐름도), [torvan_graves](../04_Dialogue_Database/torvan_graves.md#분기-흐름도), [torvan_rine](../04_Dialogue_Database/torvan_rine.md#분기-흐름도), [torvan_rine_alone](../04_Dialogue_Database/torvan_rine_alone.md#분기-흐름도) |
 | [통행소 산적](../03_NPC_Database/ashbrook_vale__toll_boss.md) | [bandit_toll](../04_Dialogue_Database/bandit_toll.md#분기-흐름도) |
 | [투기장 주인 베르게](../03_NPC_Database/berge.md) | [lm_berge](../04_Dialogue_Database/lm_berge.md#분기-흐름도) |
 | [트릭의 칼잡이](../03_NPC_Database/lent_market__trick_knife_0.md) | [lm_knife](../04_Dialogue_Database/lm_knife.md#분기-흐름도) |
-| [티스 마르로우](../03_NPC_Database/tis.md) | [camp_tis_act1](../04_Dialogue_Database/camp_tis_act1.md#분기-흐름도), [camp_tis_act2](../04_Dialogue_Database/camp_tis_act2.md#분기-흐름도), [recruit_tis](../04_Dialogue_Database/recruit_tis.md#분기-흐름도), [recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md#분기-흐름도), [tis_last_night](../04_Dialogue_Database/tis_last_night.md#분기-흐름도) |
+| [티스 마르로우](../03_NPC_Database/tis.md) | [camp_tis_act1](../04_Dialogue_Database/camp_tis_act1.md#분기-흐름도), [camp_tis_act2](../04_Dialogue_Database/camp_tis_act2.md#분기-흐름도), [recruit_tis](../04_Dialogue_Database/recruit_tis.md#분기-흐름도), [recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md#분기-흐름도), [tc_tis](../04_Dialogue_Database/tc_tis.md#분기-흐름도), [tc_tis_exit](../04_Dialogue_Database/tc_tis_exit.md#분기-흐름도), [tis_last_night](../04_Dialogue_Database/tis_last_night.md#분기-흐름도), [tis_road](../04_Dialogue_Database/tis_road.md#분기-흐름도) |
 | [판사 로엔 하스트](../03_NPC_Database/lg_roen.md) | [lg_face_roen](../04_Dialogue_Database/lg_face_roen.md#분기-흐름도), [lg_roen](../04_Dialogue_Database/lg_roen.md#분기-흐름도), [lg_waiting](../04_Dialogue_Database/lg_waiting.md#분기-흐름도) |
 | [페란](../03_NPC_Database/feran.md) | [orso_toll](../04_Dialogue_Database/orso_toll.md#분기-흐름도) |
 | [하루를 사는 노인](../03_NPC_Database/lent_market__folk_1.md) | [lm_folk_1](../04_Dialogue_Database/lm_folk_1.md#분기-흐름도) |

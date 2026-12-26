@@ -5,7 +5,7 @@ import collections, glob, json, os, re
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 ARC = os.path.join(ROOT, 'DuskFall_Content_Archive')
 ENG = os.path.join(ARC, '13_Raw_Data', 'engine')
-START_MAP = 'fallen_watch'  # scenes/ui/main_menu.gd START_MAP
+START_MAP = 'tithe_cells'  # scenes/ui/main_menu.gd START_MAP
 
 
 def rd(p):
@@ -168,7 +168,7 @@ class DB:
 
 # ---------- 조건 ----------
 TOKEN_KO = {'class': '직업', 'subclass': '하위 직업', 'species': '종족', 'background': '배경', 'cap': '능력 태그', 'prof': '숙련', 'spell': '주문 보유', 'level': '레벨 이상',
-            'item': '소지품', 'regard': '동료가 세 번 이상 본 표식', 'most': '동료가 가장 많이 본 표식', 'fond': '동료 호감 +3 이상', 'sour': '동료 반감 −3 이하', 'kin': '공동체 이웃 이상',
+            'item': '소지품', 'regard': '동료가 세 번 이상 본 표식', 'most': '동료가 가장 많이 본 표식', 'fond': '동료 호감 +3 이상', 'sour': '동료 반감 −3 이하', 'warm': '마음이 기욺(호감 +2 이상)', 'cool': '마음이 상함(호감 0 미만)', 'kin': '공동체 이웃 이상',
             'shunned': '공동체 꺼림 이하', 'knows': '상대가 기억하는 일', 'wanted': '수배', 'names': '이름의 책', 'law': '추궁 상태'}
 
 
@@ -399,6 +399,8 @@ class Graph:
         for z, sp in enumerate(d.get('spawns', [])):
             r, a = 'spawn:%s/%s' % (m, sp['id']), at('spawns', sp['id'])
             self.C(sp.get('when'), '인물·적 등장 조건', r, a)
+            for po in sp.get('posts', []):
+                self.C(po.get('when'), '이야기에 따라 옮겨 서는 조건(posts)', r, a)
             if 'story_id' in sp:
                 self.P('dead_' + sp['story_id'], '`%s` 죽음' % sp['id'], r, a, sp.get('when'), death=True)
                 self.P('spared_' + sp['story_id'], '`%s` 비살상으로 쓰러뜨림' % sp['id'], r, a, sp.get('when'), death=True)
@@ -468,6 +470,11 @@ class Graph:
                 self.P(b['flag'], '싸움터가 무너지기 시작', 'arena:%s/%s' % (m, x['id']), find_line(S, x['id']))
         for z in sorted(set([z['zone'] for z in d.get('zone_rewards', [])])):
             self.prod['zone_cleared:' + z].append(dict(op='set', how='구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)', ref='zone:%s/%s' % (m, z), at=find_line(S, z), req=[]))
+        for j, z in enumerate(d.get('zone_rewards', [])):
+            zr, at = 'zone:%s/%s' % (m, z['zone']), S.ref('zone_rewards', j)
+            self.C(z.get('when'), '구역 정리로 세는 조건', zr, at)
+            for f in z.get('set', []):
+                self.P(f, '구역의 적을 모두 처리', zr, at, z.get('when'))
         self.prod['map:' + m].append(dict(op='set', how='맵 방문', ref='map:' + m, at=S.path + ':1', req=[]))
 
 

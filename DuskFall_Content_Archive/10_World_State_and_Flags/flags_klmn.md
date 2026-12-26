@@ -1,6 +1,6 @@
 # 깃발 — KLMN
 
-230개
+236개
 
 ## kiln_message
 
@@ -60,25 +60,15 @@
 - 바꿈: [해시계탑](../02_World_and_Maps/gnomon.md)의 왕의 시종 골렘(`king_golem`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [해시계탑](../02_World_and_Maps/gnomon.md) 장면 인물 `golem_rest` — 굳은 사람·장면 인물 등장 조건
 
-## knows_cave_chest
+## knows_brush_goblin
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, seat, side, solo, talk, x_erase, x_rite, x_walk
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [dead_caravan/a2](../04_Dialogue_Database/dead_caravan.md#node-a2) 「어디 숨겨 둔 게 있어요?」 (조건 꺼짐(`dead_caravan_q2`)) · `data/dialogues/dead_caravan.json:22`
-- 켬: 대화 [goblin_toll/hungry](../04_Dialogue_Database/goblin_toll.md#node-hungry) 「너희, 며칠 굶었지?」 (조건 `goblin_starving`) · `data/dialogues/goblin_toll.json:29`
-- 켬: 대화 [goblin_toll/secret](../04_Dialogue_Database/goblin_toll.md#node-secret) 「(속마음 읽기) 네가 정말 원하는 게 뭐지?」 (조건 `thoughts`) · `data/dialogues/goblin_toll.json:38`
-- 바꿈: [무너진 초소](../02_World_and_Maps/fallen_watch.md) 맵 변화 `knows_cave_chest` — 맵 변화: mark
-- 바꿈: 퀘스트 [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md) — 퀘스트 시작
-- 바꿈: 퀘스트 [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md) — 퀘스트 단계 chest
-
-## knows_cave_ledge
-
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
-
-- 켬: 대화 [goblin_toll/flee](../04_Dialogue_Database/goblin_toll.md#node-flee) 「덤불에 숨은 놈까지 다 해도 몇 안 되잖아. 비켜.」 (조건 `goblin_bluffing`; 위협(매력) DC 12 성공) · `data/dialogues/goblin_toll.json:37`
-- 바꿈: [무너진 초소](../02_World_and_Maps/fallen_watch.md) 맵 변화 `knows_cave_ledge` — 맵 변화: mark
-- 바꿈: 퀘스트 [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md) — 퀘스트 시작
-- 바꿈: 퀘스트 [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md) — 퀘스트 단계 ledge
+- 켬: 대화 [goblin_toll/flee](../04_Dialogue_Database/goblin_toll.md#node-flee) 「덤불에 숨은 놈까지 다 해도 몇 안 되잖아. 비켜.」 (조건 `goblin_bluffing`; 위협(매력) DC 12 성공) · `data/dialogues/goblin_toll.json:337`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 발자국 `road_tracks` (살펴보기 성공) · `data/maps/ashbrook_vale.json:989`
+- 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 맵 변화 `knows_brush_goblin` — 맵 변화: mark
+- 바꿈: 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 단계 ledge
 
 ## knows_cut_hastens
 
@@ -95,8 +85,12 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: 대화 [recruit_bruna/mark](../04_Dialogue_Database/recruit_bruna.md#node-mark) 「치유사를 찾고 있어요. 이 손등의 낙인 때문에.」 · `data/dialogues/recruit_bruna.json:121`
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 장례 기록장 `shrine_register` (살펴보기 성공) · `data/maps/ashbrook_vale.json:937`
+- 켬: 대화 [recruit_bruna/mark](../04_Dialogue_Database/recruit_bruna.md#node-mark) 「치유사를 찾고 있었어요. 이 손등의 낙인 때문에.」 (조건 꺼짐(`knows_dusk_handprint`)) · `data/dialogues/recruit_bruna.json:20`
+- 켬: 대화 [recruit_bruna_camp/mark](../04_Dialogue_Database/recruit_bruna_camp.md#node-mark) 「치유사를 찾고 있어요. 이 손등의 낙인 때문에.」 (조건 꺼짐(`knows_dusk_handprint`)) · `data/dialogues/recruit_bruna_camp.json:19`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 장례 기록장 `shrine_register` (살펴보기 성공) · `data/maps/ashbrook_vale.json:998`
+- 바꿈: 대화 [recruit_bruna/laid](../04_Dialogue_Database/recruit_bruna.md#node-laid) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [recruit_bruna/waiting](../04_Dialogue_Database/recruit_bruna.md#node-waiting) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [recruit_bruna_camp/greet](../04_Dialogue_Database/recruit_bruna_camp.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 퀘스트 [반해 낙인](../05_Quest_Database/mq_halfsun.md) — 퀘스트 단계 handprint
 - 바꿈: 퀘스트 [반해 낙인](../05_Quest_Database/mq_halfsun.md) — 퀘스트 단계 handprint_record
 - 바꿈: 퀘스트 [잿개울의 치유사](../05_Quest_Database/mq_healer.md) — 퀘스트 시작
@@ -118,14 +112,14 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [recruit_bruna/greet](../04_Dialogue_Database/recruit_bruna.md#node-greet) · `data/dialogues/recruit_bruna.json:20`
+- 켬: 대화 [recruit_bruna/greet](../04_Dialogue_Database/recruit_bruna.md#node-greet) · `data/dialogues/recruit_bruna.json:10`
 - 바꿈: 대화 [recruit_bruna/greet](../04_Dialogue_Database/recruit_bruna.md#node-greet) 선택지 3 — 선택지 조건
 
 ## knows_relic_trade
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [recruit_orso/relics](../04_Dialogue_Database/recruit_orso.md#node-relics) 「뭘 했길래 갇혔어?」 · `data/dialogues/recruit_orso.json:102`
+- 켬: 대화 [recruit_orso/relics](../04_Dialogue_Database/recruit_orso.md#node-relics) 「뭘 했길래 갇혔어?」 · `data/dialogues/recruit_orso.json:21`
 - 바꿈: 퀘스트 [입장료](../05_Quest_Database/cq_orso.md) — 퀘스트 단계 trade
 
 ## knows_seven_anchors
@@ -195,6 +189,18 @@
 - 바꿈: 퀘스트 [재 망토](../05_Quest_Database/mq_ashcloak.md) — 퀘스트 시작
 - 바꿈: 퀘스트 [재 망토](../05_Quest_Database/mq_ashcloak.md) — 퀘스트 단계 ambush
 
+## knows_wagon_chest
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, seat, side, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [dead_caravan/a2](../04_Dialogue_Database/dead_caravan.md#node-a2) 「어디 숨겨 둔 게 있어요?」 (조건 꺼짐(`dead_caravan_q2`)) · `data/dialogues/dead_caravan.json:22`
+- 켬: 대화 [dying_merchant/wound](../04_Dialogue_Database/dying_merchant.md#node-wound) 「정신 차려요. 손 치워 봐요, 상처 좀 볼게요.」 · `data/dialogues/dying_merchant.json:130`
+- 켬: 대화 [goblin_toll/hungry](../04_Dialogue_Database/goblin_toll.md#node-hungry) 「너희, 며칠 굶었지?」 (조건 `goblin_starving`) · `data/dialogues/goblin_toll.json:224`
+- 켬: 대화 [goblin_toll/secret](../04_Dialogue_Database/goblin_toll.md#node-secret) 「(속마음 읽기) 네가 정말 원하는 게 뭐지?」 (조건 `thoughts`) · `data/dialogues/goblin_toll.json:354`
+- 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 맵 변화 `knows_wagon_chest` — 맵 변화: mark
+- 바꿈: 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 단계 chest
+
 ## knows_wick
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
@@ -254,6 +260,16 @@
 - 바꿈: 퀘스트 [일곱 번의 종](../05_Quest_Database/mq_seven_bells.md) — 퀘스트 단계 sixth
 - 바꿈: 종 `bell_6` — 종이 울리는 조건
 
+## leonic_asked
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [recruit_leonic/ask](../04_Dialogue_Database/recruit_leonic.md#node-ask) 「같이 다닐래요? 손등 얘기할 사람도 필요하잖아요.」 (조건 꺼짐(`leonic_asked`)) · `data/dialogues/recruit_leonic.json:32`
+- 바꿈: 대화 [recruit_leonic/greet](../04_Dialogue_Database/recruit_leonic.md#node-greet) — 조건부 대사
+- 바꿈: 대화 [recruit_leonic/greet](../04_Dialogue_Database/recruit_leonic.md#node-greet) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tithe_night/greet](../04_Dialogue_Database/tithe_night.md#node-greet) 선택지 5 — 선택지 조건
+- 바꿈: 퀘스트 [점 찍힌 이름](../05_Quest_Database/leonic_roll.md) — 퀘스트 시작
+
 ## leonic_dark
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
@@ -276,8 +292,9 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [tithe_night/leonic_defy](../04_Dialogue_Database/tithe_night.md#node-leonic_defy) 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 (조건 [동행: leonic]; 설득(매력) DC 12 성공) · `data/dialogues/tithe_night.json:31`
+- 켬: 대화 [tithe_night/leonic_defy](../04_Dialogue_Database/tithe_night.md#node-leonic_defy) 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 (조건 [동행: leonic]; 설득(매력) DC 12 성공) · `data/dialogues/tithe_night.json:36`
 - 바꿈: 대화 [camp_leonic_act1/greet](../04_Dialogue_Database/camp_leonic_act1.md#node-greet) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) — 시작 노드 갈림(after_defied)
 - 바꿈: 퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 defied
 - 바꿈: 사건 장부 `d_leonic_defied_father` — 사건 장부
 - 바꿈: 동료끼리의 말 `banter_hat_off` — 동료끼리의 말
@@ -314,6 +331,15 @@
 - 바꿈: 퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 lamp_out (완료)
 - 바꿈: 에필로그 `leonic/leonic_1` — 에필로그 장면
 - 바꿈: 에필로그 `leonic/leonic_2` — 에필로그 장면
+
+## leonic_met
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [recruit_leonic/greet](../04_Dialogue_Database/recruit_leonic.md#node-greet) · `data/dialogues/recruit_leonic.json:10`
+- 켬: 대화 [recruit_leonic/after_saved](../04_Dialogue_Database/recruit_leonic.md#node-after_saved) · `data/dialogues/recruit_leonic.json:74`
+- 켬: 대화 [recruit_leonic/after_given](../04_Dialogue_Database/recruit_leonic.md#node-after_given) · `data/dialogues/recruit_leonic.json:85`
+- 바꿈: 대화 [recruit_leonic/after_saved](../04_Dialogue_Database/recruit_leonic.md#node-after_saved) — 조건부 대사(꺼져 있어야 함)
 
 ## leonic_opened_land
 
@@ -354,9 +380,10 @@
 
 ## leonic_pact_glimpsed
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
-- 켬: 대화 [recruit_leonic/shadow](../04_Dialogue_Database/recruit_leonic.md#node-shadow) 「그림자가 늦게 움직이네요. 당신 것만.」 (조건 `leonic_shadow_lag`) · `data/dialogues/recruit_leonic.json:95`
+- 켬: 대화 [recruit_leonic/shadow](../04_Dialogue_Database/recruit_leonic.md#node-shadow) 「그림자가 늦게 움직이네요. 당신 것만.」 (조건 `leonic_shadow_lag`) · `data/dialogues/recruit_leonic.json:22`
+- 바꿈: 대화 [tithe_night/decide](../04_Dialogue_Database/tithe_night.md#node-decide) 선택지 4 — 선택지 조건
 - 바꿈: 퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 shadow
 
 ## leonic_pact_mentioned
@@ -390,6 +417,22 @@
 - 바꿈: 대화 [lamplighter_bill](../04_Dialogue_Database/lamplighter_bill.md) — 긴 휴식 장면 조건(꺼져 있어야 함)
 - 바꿈: 퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 paid
 
+## leonic_pressed
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [recruit_leonic/not_yet](../04_Dialogue_Database/recruit_leonic.md#node-not_yet) 「서기 말고, 당신 눈으로 본 걸 믿어 봐요.」 (조건 `camp_roll_seen` 그리고 꺼짐(`leonic_secret_kept`) 그리고 꺼짐([마음이 상함(호감 0 미만): leonic]) 그리고 꺼짐(`leonic_pressed`); 설득(매력) DC 14 실패) · `data/dialogues/recruit_leonic.json:46`
+- 바꿈: 대화 [recruit_leonic/roll](../04_Dialogue_Database/recruit_leonic.md#node-roll) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+
+## leonic_read_ledger
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: black
+
+- 켬: 대화 [recruit_leonic/ledger](../04_Dialogue_Database/recruit_leonic.md#node-ledger) 「장부예요. 11년 치가 다 적혀 있어요.」 (조건 `tithe_ledger_found` 그리고 꺼짐(`leonic_read_ledger`)) · `data/dialogues/recruit_leonic.json:49`
+- 바꿈: 대화 [recruit_leonic/after_saved](../04_Dialogue_Database/recruit_leonic.md#node-after_saved) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [recruit_leonic/after_given](../04_Dialogue_Database/recruit_leonic.md#node-after_given) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [점 찍힌 이름](../05_Quest_Database/leonic_roll.md) — 퀘스트 단계 ledger
+
 ## leonic_read_letter
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
@@ -401,24 +444,51 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
-- 켬: 대화 [recruit_leonic/join](../04_Dialogue_Database/recruit_leonic.md#node-join) 「같이 다닐래요? 손등 얘기할 사람도 필요하잖아요.」 · `data/dialogues/recruit_leonic.json:126`
+- 켬: 대화 [recruit_leonic/join](../04_Dialogue_Database/recruit_leonic.md#node-join) 「직접 확인해 봐요. 아무한테도 말 안 할 테니까.」 (조건 `camp_roll_seen` 그리고 `leonic_secret_kept` 그리고 꺼짐([마음이 상함(호감 0 미만): leonic])) · `data/dialogues/recruit_leonic.json:55`
+- 켬: 대화 [recruit_leonic/join_ask](../04_Dialogue_Database/recruit_leonic.md#node-join_ask) 「아버지한테 직접 물어봐요. 우리가 옆에 있을게요.」 (조건 `tithe_ledger_found` 그리고 꺼짐(`leonic_read_ledger`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐([마음이 상함(호감 0 미만): leonic])) · `data/dialogues/recruit_leonic.json:56`
+- 켬: 대화 [recruit_leonic/join_after](../04_Dialogue_Database/recruit_leonic.md#node-join_after) 「그럼 우리랑 가요.」 · `data/dialogues/recruit_leonic.json:57`
+- 켬: 대화 [recruit_leonic/join_cold](../04_Dialogue_Database/recruit_leonic.md#node-join_cold) 「내가 또 그런 짓을 하려고 하면, 말해 줄 사람이 필요해서요.」 (조건 [마음이 상함(호감 0 미만): leonic]) · `data/dialogues/recruit_leonic.json:63`
+- 바꿈: 대화 [tithe_night/greet](../04_Dialogue_Database/tithe_night.md#node-greet) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tithe_night/decide](../04_Dialogue_Database/tithe_night.md#node-decide) 선택지 4 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [레오닉 바르탄](../03_NPC_Database/leonic.md)(`leonic`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [점 찍힌 이름](../05_Quest_Database/leonic_roll.md) — 퀘스트 단계 joined (완료)
 - 바꿈: 퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 시작
 - 바꿈: 에필로그 `leonic` — 에필로그 묶음 leonic
+
+## leonic_secret_kept
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [recruit_leonic/kept](../04_Dialogue_Database/recruit_leonic.md#node-kept) 「아무한테도 말 안 할게요. 아버지한테도요.」 (조건 `leonic_shadow_lag` 그리고 꺼짐(`leonic_secret_kept`)) · `data/dialogues/recruit_leonic.json:26`
+- 바꿈: 대화 [recruit_leonic/shadow](../04_Dialogue_Database/recruit_leonic.md#node-shadow) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [recruit_leonic/roll](../04_Dialogue_Database/recruit_leonic.md#node-roll) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [recruit_leonic/roll](../04_Dialogue_Database/recruit_leonic.md#node-roll) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [점 찍힌 이름](../05_Quest_Database/leonic_roll.md) — 퀘스트 단계 secret
+
+## leonic_secret_told
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [tithe_night/told_shadow](../04_Dialogue_Database/tithe_night.md#node-told_shadow) 「따님 그림자가 반 박자 늦더라고요. 이 사람들 앞에서 이유를 말해 볼까요?」 (조건 `leonic_pact_glimpsed` 그리고 꺼짐([동행: leonic]) 그리고 꺼짐(`leonic_recruited`)) · `data/dialogues/tithe_night.json:50`
+- 바꿈: 대화 [recruit_leonic/after_saved](../04_Dialogue_Database/recruit_leonic.md#node-after_saved) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [recruit_leonic/after_saved](../04_Dialogue_Database/recruit_leonic.md#node-after_saved) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [recruit_leonic/after_saved](../04_Dialogue_Database/recruit_leonic.md#node-after_saved) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [점 찍힌 이름](../05_Quest_Database/leonic_roll.md) — 퀘스트 단계 told
 
 ## leonic_shadow_lag
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [recruit_leonic/greet](../04_Dialogue_Database/recruit_leonic.md#node-greet) · `data/dialogues/recruit_leonic.json:20`
+- 켬: 대화 [recruit_leonic/greet](../04_Dialogue_Database/recruit_leonic.md#node-greet) · `data/dialogues/recruit_leonic.json:10`
 - 바꿈: 대화 [recruit_leonic/greet](../04_Dialogue_Database/recruit_leonic.md#node-greet) 선택지 2 — 선택지 조건
 
 ## leonic_stood_by_father
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [tithe_night/leonic_stays](../04_Dialogue_Database/tithe_night.md#node-leonic_stays) 「레오닉, 아버지 말씀대로 해요. 이천 명이 걸렸어요.」 (조건 [동행: leonic]) · `data/dialogues/tithe_night.json:32`
+- 켬: 대화 [tithe_night/leonic_stays](../04_Dialogue_Database/tithe_night.md#node-leonic_stays) 「레오닉, 아버지 말씀대로 해요. 이천 명이 걸렸어요.」 (조건 [동행: leonic]) · `data/dialogues/tithe_night.json:37`
 - 바꿈: 대화 [camp_leonic_act1/greet](../04_Dialogue_Database/camp_leonic_act1.md#node-greet) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) — 시작 노드 갈림(after_stood)
 - 바꿈: 퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 stood
 - 바꿈: 사건 장부 `d_leonic_stood_by_father` — 사건 장부
 - 바꿈: 동료끼리의 말 `banter_bad_customer` — 동료끼리의 말
@@ -2016,7 +2086,7 @@
 
 ## met_rowena
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, x_erase
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, talk, x_erase
 
 - 켬: 대화 [tis_rowena/tis](../04_Dialogue_Database/tis_rowena.md#node-tis) 「[티스] (티스가 앞으로 나선다)」 (조건 [동행: tis]) · `data/dialogues/tis_rowena.json:89`
 - 바꿈: 대화 [camp_tis_act2/greet](../04_Dialogue_Database/camp_tis_act2.md#node-greet) 선택지 1 — 선택지 조건
@@ -2025,7 +2095,7 @@
 
 ## mio_keeps_bell
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, x_rite, x_walk
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, fight, king, seat, x_rite, x_walk
 
 - 켬: 대화 [af_mio/keeper](../04_Dialogue_Database/af_mio.md#node-keeper) 「미오가 하면 되겠네요. 끝까지 손을 안 떼니까.」 (조건 `mio_met` 그리고 꺼짐(`mio_keeps_bell`)) · `data/dialogues/af_mio.json:105`
 - 바꿈: 대화 [af_mio/greet](../04_Dialogue_Database/af_mio.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)
@@ -2033,7 +2103,7 @@
 
 ## mio_met
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, x_rite, x_walk
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, fight, king, seat, x_rite, x_walk
 
 - 켬: 대화 [af_mio/bruna](../04_Dialogue_Database/af_mio.md#node-bruna) 「[브루나] (브루나가 이마에 손등을 댄다)」 (조건 [동행: bruna] 그리고 꺼짐(`mio_met`)) · `data/dialogues/af_mio.json:74`
 - 바꿈: 대화 [af_mio/greet](../04_Dialogue_Database/af_mio.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
@@ -2536,7 +2606,7 @@
 
 ## night_bruna
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, dead, x_rite
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, seat, x_rite
 
 - 켬: 대화 [camp_last_night/bruna_1](../04_Dialogue_Database/camp_last_night.md#node-bruna_1) 「내일은 우리 장례 치르지 말아요.」 (조건 [동행: bruna] 그리고 꺼짐(`night_bruna`)) · `data/dialogues/camp_last_night.json:53`
 - 켬: 대화 [camp_last_night/bruna_2](../04_Dialogue_Database/camp_last_night.md#node-bruna_2) 「술은 뭐가 제일 좋아요?」 (조건 [동행: bruna] 그리고 꺼짐(`night_bruna`)) · `data/dialogues/camp_last_night.json:54`
@@ -2545,7 +2615,7 @@
 
 ## night_iren
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: dead, leave
 
 - 켬: 대화 [camp_last_night/iren_1](../04_Dialogue_Database/camp_last_night.md#node-iren_1) 「끝이 와도 내가 손을 잡고 있을게요.」 (조건 [동행: iren] 그리고 꺼짐(`night_iren`)) · `data/dialogues/camp_last_night.json:59`
 - 켬: 대화 [camp_last_night/iren_2](../04_Dialogue_Database/camp_last_night.md#node-iren_2) 「숨은 쉬고 있어요?」 (조건 [동행: iren] 그리고 꺼짐(`night_iren`)) · `data/dialogues/camp_last_night.json:60`
@@ -2590,7 +2660,7 @@
 
 ## night_tis
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, x_erase
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, talk, x_erase
 
 - 켬: 대화 [camp_last_night/tis_1](../04_Dialogue_Database/camp_last_night.md#node-tis_1) 「그 왕, 우리 둘이 속이자.」 (조건 [동행: tis] 그리고 꺼짐(`night_tis`)) · `data/dialogues/camp_last_night.json:47`
 - 켬: 대화 [camp_last_night/tis_2](../04_Dialogue_Database/camp_last_night.md#node-tis_2) 「지금 누구 목소리가 제일 듣고 싶어?」 (조건 [동행: tis] 그리고 꺼짐(`night_tis`)) · `data/dialogues/camp_last_night.json:48`
@@ -2599,7 +2669,7 @@
 
 ## night_torvan
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: black, fight, king, seat, talk, x_erase, x_rite
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: fight, king, seat, talk, x_erase, x_rite
 
 - 켬: 대화 [camp_last_night/torvan_1](../04_Dialogue_Database/camp_last_night.md#node-torvan_1) 「내일 문이 닫히면, 이번엔 같이 잡아요.」 (조건 [동행: torvan] 그리고 꺼짐(`night_torvan`)) · `data/dialogues/camp_last_night.json:44`
 - 켬: 대화 [camp_last_night/torvan_2](../04_Dialogue_Database/camp_last_night.md#node-torvan_2) 「나무 말은 다 깎았어요?」 (조건 [동행: torvan] 그리고 꺼짐(`night_torvan`)) · `data/dialogues/camp_last_night.json:45`

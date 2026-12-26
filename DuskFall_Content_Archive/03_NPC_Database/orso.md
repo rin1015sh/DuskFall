@@ -7,7 +7,7 @@
 | 상태 | **구현 완료** |
 | 한 사람으로 묶은 근거 | 동료 이름 |
 | 소속(세력) | — |
-| 맵 | [왕도 칼레단](../02_World_and_Maps/calledan.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
+| 맵 | [왕도 칼레단](../02_World_and_Maps/calledan.md), [캠프](../02_World_and_Maps/camp.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 | 처음 태도 | 파티 합류 가능 |
 | 전투 능력 | 동료 클래스 바드, 배경·종족 {"species": "half_orc"} |
 | 대화 | 가능 |
@@ -19,17 +19,18 @@
 
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 
-- 한 줄:** 경계 안 굳은 사람들의 물건을 파는 가수 — 매년 조금씩 수도로, 어머니가 서 있는 거리로 가까워지며. `docs/story/companions.md:571`
-- 원하는 것:** 돈, 그리고 어머니를 보러 가는 '여비'. **필요한 것:** 멈춘 사람도 사람이라는 걸 인정하고, 15년 늦은 노래를 부르기. `docs/story/companions.md:572`
-- 버릇:** 농담이 빨라질수록 겁먹은 것. 류트 한 줄이 늘 반음 낮다(고치지 않는다). 모든 걸 '거래'라고 부른다. 굳은 사람을 '손님'이라고 부른다. `docs/story/companions.md:573`
-- 끝나지 못한 것:** 큰 해넘이제 날 아침, 칼레단. 어머니는 그가 올루네 성가대에서 노래하길 바랐고 그는 술집을 원했다. 싸우고 집을 나왔고, 그날 저녁 해가 멈췄다. 어머니는 축제 거리에서 흰 꽃을 든 채 굳어 있다. `docs/story/companions.md:574`
-- 표식:** 부스러기 낙인(게임 시작 밤, 경계 근처에서 '수집' 중). `docs/story/companions.md:575`
+- 한 줄:** 경계 안 굳은 사람들의 물건을 파는 가수 — 매년 조금씩 수도로, 어머니가 서 있는 거리로 가까워지며. `docs/story/companions.md:574`
+- 원하는 것:** 돈, 그리고 어머니를 보러 가는 '여비'. **필요한 것:** 멈춘 사람도 사람이라는 걸 인정하고, 15년 늦은 노래를 부르기. `docs/story/companions.md:575`
+- 버릇:** 농담이 빨라질수록 겁먹은 것. 류트 한 줄이 늘 반음 낮다(고치지 않는다). 모든 걸 '거래'라고 부른다. 굳은 사람을 '손님'이라고 부른다. `docs/story/companions.md:576`
+- 끝나지 못한 것:** 큰 해넘이제 날 아침, 칼레단. 어머니는 그가 올루네 성가대에서 노래하길 바랐고 그는 술집을 원했다. 싸우고 집을 나왔고, 그날 저녁 해가 멈췄다. 어머니는 축제 거리에서 흰 꽃을 든 채 굳어 있다. `docs/story/companions.md:577`
+- 표식:** 부스러기 낙인(게임 시작 밤, 경계 근처에서 '수집' 중). `docs/story/companions.md:578`
 
 **놓인 자리와 등장 조건**
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 바르탄 장원 본채 > 바르탄 장원 | 60,23 | `orso` | 동료 | `act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) | [recruit_orso](../04_Dialogue_Database/recruit_orso.md) | `data/maps/vartan_march.json:365` |
+| [캠프](../02_World_and_Maps/camp.md) | — | 6,4 | `orso` | 동료 | `orso_freed` | [recruit_orso_camp](../04_Dialogue_Database/recruit_orso_camp.md) | `data/maps/camp.json:173` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 바르탄 장원 본채 > 바르탄 장원 | 60,23 | `orso` | 동료 | `act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) 그리고 꺼짐(`orso_came`) | [recruit_orso](../04_Dialogue_Database/recruit_orso.md) | `data/maps/vartan_march.json:365` |
 
 겉모습: 몬스터·클래스 기본 인형
 
@@ -37,26 +38,52 @@
 
 | 일어나는 곳 | 변화 |
 |---|---|
-| [recruit_orso/join](../04_Dialogue_Database/recruit_orso.md#node-join) | 동료 영입: 오르소 케인 |
+| [recruit_orso_camp/honest](../04_Dialogue_Database/recruit_orso_camp.md#node-honest) | 동료 관계(본 일의 표식): 정직(`honesty`) |
+| [recruit_orso_camp/join](../04_Dialogue_Database/recruit_orso_camp.md#node-join) | 동료 영입: 오르소 케인 |
 | [clash_orso_iren/goes](../04_Dialogue_Database/clash_orso_iren.md#node-goes) | 파티 이탈: 오르소 케인 |
 
 ## 상황별 대사 전문
 
-### 대화 recruit_orso
+### 대화 recruit_orso_camp
 
-전체 분기: [recruit_orso](../04_Dialogue_Database/recruit_orso.md) · 기획 메모: [1-S06] 기회주의 루트 전용 영입 — 오드릭을 협박해 얻은 서고 열쇠(act1_odric_blackmailed)로 장원 지하실을 연다. 갇힌 도굴꾼 오르소.
+전체 분기: [recruit_orso_camp](../04_Dialogue_Database/recruit_orso_camp.md) · 기획 메모: [1-S06 뒤] 풀려난 오르소가 그날 밤 야영지로 찾아온다(유물을 어떻게 했는지에 따라 첫마디가 다르다). '얼마면 나를 팔 거야?' — 마음이 상했으면(cool) 하룻밤 신발을 신고 잔다(wait_orso).
 
-- 언제: 바르탄 영지의 오르소 케인에게 말 걸기(칸 60,23) — `act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`)
+- 언제: 캠프의 오르소 케인에게 말 걸기(칸 6,4) — `orso_freed`
 - 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
+- 말머리: `wait_orso`이면 → `sleeping`
+- 말머리: `orso_slept`이면 → `morning`
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/recruit_orso.md#node-greet) | `who` 1번; `relics` 1번; `mark` 1번; `scared` 1번 | 지하실 철창 안에서 짧은 엄니가 솟은 회녹색 하프오크가 콧노래를 부르고 있습니다. 손목에는 사슬이 감겼고, 손등에는 [gold]반쪽 해[/gold]가 있습니다. 「[grin][shout]오, 손님![/shout] 열쇠 소리 좋네. 영주님 서고 열쇠는 금고 열쇠보다 반음 높거든. 이런 귀를 여기다 가둬 두다니, 음악계의 손실이야.[/grin]」<br>— 자동 판정 `orso_scared`: 사내는 잠시도 쉬지 않고 떠드는데, 눈은 당신 허리에 달린 빵 주머니에서 떨어지지 않습니다. 배가 어지간히 고픈 모양입니다. | `join`, `leave`, `mark`, `relics`, `scared`, `who` |
+| [greet](../04_Dialogue_Database/recruit_orso_camp.md#node-greet) | 시작 | 모닥불 앞 제일 좋은 자리에 오르소가 앉아 있습니다. 당신 냄비에서 당신 숟가락으로 스튜를 먹는 중입니다. 「[grin][shout]오, 주인장![/shout] 문이 열려 있길래. 아, 문이 없구나, 여긴. 더 좋네.[/grin]」<br>— `orso_returned_relics`일 때: 모닥불 앞 제일 좋은 자리에 오르소가 앉아 있습니다. 당신 냄비를 안고 있는데 먹지는 않습니다. 「[grin]오, 주인장![/grin] 상자를 다 돌렸어. 한 집에 하나씩. …박수를 치는 사람이 없더라고. [slow]다들 손에 뭘 쥐고 있어서.[/slow] 그런 객석은 처음이라, 어디 말할 데가 있어야지.」<br>— `orso_took_loot`일 때: 모닥불 앞 제일 좋은 자리에 오르소가 앉아 있습니다. 당신 냄비에서 당신 숟가락으로 스튜를 먹는 중입니다. 「[grin]오, 동업자! 정산하러 왔지. 250을 혼자 다 들고 가는 건 어느 업계 관행이야?[/grin]」 농담인데, 눈은 당신 짐을 보고 있습니다. 「…편지 상자. 그거 설마 태웠어?」 | `how`, `leave`, `sold` |
+| [how](../04_Dialogue_Database/recruit_orso_camp.md#node-how) | `greet` 1번 | 「[grin]연기, 냄새, 그리고 코 고는 소리. 특히 코. B플랫이야.[/grin]」 오르소가 숟가락으로 박자를 맞추다가 멈춥니다. 「[tired]…영주네 개들이 길에 나와 있더라. 낙인자는 비싸다며. 혼자 걷는 낙인자는 더 싸게 잡히고.[/tired]」 | `leave`, `sold` |
+| [sold](../04_Dialogue_Database/recruit_orso_camp.md#node-sold) | `greet` 2번; `how` 1번 | 오르소가 냄비를 내려놓습니다. 처음으로 무대가 아닌 얼굴입니다. 「하나만 묻자. 농담 빼고. 저녁의 집에서 나를 얼마에 사겠다고 하면, [slow]너희는 얼마부터 생각해 볼 거야?[/slow]」 | `heard`, `honest`, `join`, `joke` |
+| [heard](../04_Dialogue_Database/recruit_orso_camp.md#node-heard) | `sold` 2번 | 「[wary]대사는 좋은데, 네 다른 공연 얘기를 좀 들었거든. 거기선 팔더라, 사람을.[/wary]」 오르소가 불을 한참 봅니다. 「…오늘 밤만 잘게. 신발 신고. 아침에 내가 여기 그대로 있으면, 그럼 믿어 볼게.」 | 끝 |
+| [joke](../04_Dialogue_Database/recruit_orso_camp.md#node-joke) | `sold` 4번 | 「[grin]와, 상처![/grin]」 오르소가 가슴을 움켜쥐고 쓰러지는 시늉을 합니다. 그러고는 정말로 웃습니다. 「[smile]그래, 그 대답이 제일 낫네. 값을 안 부르잖아.[/smile]」 | `join`, `leave` |
+| [honest](../04_Dialogue_Database/recruit_orso_camp.md#node-honest) | `sold` 3번 | 오르소가 눈을 껌뻑입니다. 「[surprise]…보통은 거기서 거짓말을 하는데.[/surprise] 이상하네. '안 팔아'보다 덜 무서워.」 그가 숟가락을 당신에게 돌려줍니다. 「그럼 약속 하나만. 들어 본 다음에, [b]나한테 먼저 말해.[/b]」 | `join`, `leave` |
+| [sleeping](../04_Dialogue_Database/recruit_orso_camp.md#node-sleeping) | 시작 | 오르소가 신발을 신은 채 누워 있습니다. 눈은 감았는데, 콧노래가 너무 정확합니다. 「[whisper]자는 중이야.[/whisper]」 | 끝 |
+| [morning](../04_Dialogue_Database/recruit_orso_camp.md#node-morning) | 시작 | 오르소가 앉아서 자기 두 손을 뒤집어 봅니다. 「[surprise]있네. 나 그대로 있네. 신발도 있고.[/surprise]」 그러고는 신발을 벗어 불가에 나란히 놓습니다. 「[grin]좋아. 이 극장, 마음에 들어.[/grin]」 | `join`, `leave` |
+| [join](../04_Dialogue_Database/recruit_orso_camp.md#node-join) | `sold` 1번; `joke` 1번; `honest` 1번; `morning` 1번 | 「[grin]거래! 아니, 거래 말고. 뭐라고 하지, 이런 건? 아무튼 그거![/grin] 나는 목청을 대고, 너희는 불을 대고. 앞자리는 늘 내 거야.」 오르소는 벌써 류트 줄을 고르고 있습니다. 한 줄이 반음 낮습니다. | 끝 |
+| [leave](../04_Dialogue_Database/recruit_orso_camp.md#node-leave) | `greet` 3번; `how` 2번; `joke` 2번; `honest` 2번; `morning` 2번 | 「[grin]그래, 그래. 난 안 움직여. 이 자리 따뜻하거든.[/grin]」 | 끝 |
+
+### 대화 recruit_orso
+
+전체 분기: [recruit_orso](../04_Dialogue_Database/recruit_orso.md) · 기획 메모: [1-S06] 기회주의 루트 전용 — 오드릭을 협박해 얻은 서고 열쇠(act1_odric_blackmailed)로 장원 지하실을 연다. 갇힌 도굴꾼 오르소. 문을 열어 줘도 합류하지 않는다(orso_freed) — 유물 창고까지만 동업(orso_relics), 그날 밤 캠프로 찾아온다(recruit_orso_camp).
+
+- 언제: 바르탄 영지의 오르소 케인에게 말 걸기(칸 60,23) — `act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) 그리고 꺼짐(`orso_came`)
+- 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
+- 말머리: `orso_freed`이면 → `freed`
+
+| 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
+|---|---|---|---|
+| [greet](../04_Dialogue_Database/recruit_orso.md#node-greet) | `who` 1번; `relics` 1번; `mark` 1번; `scared` 1번 | 지하실 철창 안에서 짧은 엄니가 솟은 회녹색 하프오크가 콧노래를 부르고 있습니다. 손목에는 사슬이 감겼고, 손등에는 [gold]반쪽 해[/gold]가 있습니다. 「[grin][shout]오, 손님![/shout] 열쇠 소리 좋네. 영주님 서고 열쇠는 금고 열쇠보다 반음 높거든. 이런 귀를 여기다 가둬 두다니, 음악계의 손실이야.[/grin]」<br>— 자동 판정 `orso_scared`: 사내는 잠시도 쉬지 않고 떠드는데, 눈은 당신 허리에 달린 빵 주머니에서 떨어지지 않습니다. 배가 어지간히 고픈 모양입니다. | `free`, `leave`, `mark`, `relics`, `scared`, `who` |
 | [who](../04_Dialogue_Database/recruit_orso.md#node-who) | `greet` 1번 | 「[grin]오르소 케인! 가수, 수집가, 법적으로는 도둑. 영주님 유물 창고에서 '수집'을 좀 하다가 앙코르 도중에 잡혔지. 관객 매너가 형편없더라고.[/grin]」 | `greet` |
 | [relics](../04_Dialogue_Database/recruit_orso.md#node-relics) | `greet` 2번 | 「유물 창고. 헌납된 사람들 물건이야. 반지, 편지, 아이 신발. 저녁의 집이 '쉬러 가는 분들은 물건이 필요 없다'면서 영주한테 팔아. 11년 치를. …나? 나도 같은 장사야. 경계 안에서 굳은 손님들 물건을 팔거든. 근데 그걸 남이 하니까, [shake]염병, 화가 나더라고.[/shake]」 | `greet` |
 | [mark](../04_Dialogue_Database/recruit_orso.md#node-mark) | `greet` 3번 | 「[grin]해가 흔들린 밤에 생겼어. 경계 근처에서 '수집' 중이었지. 영주가 이걸 보더니 눈이 반짝! 저녁의 집이 낙인자를 비싸게 쳐준대서, 날 진열대에 올릴 생각이었던 거야. 수집가가 수집품이 되다니, 이거 노래로 만들면 팔린다니까.[/grin]」 | `greet` |
 | [scared](../04_Dialogue_Database/recruit_orso.md#node-scared) | `greet` 4번 | 콧노래가 뚝 멎습니다. 「[tired][whisper]…들켰네. 사흘째 물만 먹었어.[/whisper] 배고플 때 노래가 더 잘 나온다고들 하지. 그 말 한 새끼는 배불렀을 거야.[/tired]」 | `greet` |
-| [join](../04_Dialogue_Database/recruit_orso.md#node-join) | `greet` 5번 | 「[grin]거래! 난 거래가 좋아. 손님은 문을 열고, 나는 목청을 대고, 내 몫은… 아, 창고 얘기는 나가서 하자. 여긴 음향이 나빠.[/grin]」 | 끝 |
+| [free](../04_Dialogue_Database/recruit_orso.md#node-free) | `greet` 5번 | 철창이 열리자 오르소는 손목을 문지르고, 당신을 위아래로 훑어보고, 두 걸음 물러섭니다. 「[grin]고마워, 손님! 근데 '대신'은 빼자. 나 방금 '대신'에 팔릴 뻔했거든.[/grin] 영주 목을 쥐고 열쇠를 딴 사람들이잖아, 너희. [wary]솜씨는 박수 칠 만한데, 나는 객석에서 치고 싶어.[/wary]」 | `vault` |
+| [vault](../04_Dialogue_Database/recruit_orso.md#node-vault) | `free` 1번; `free` 2번 | 「바로 저기 [b]유물 창고[/b]. 앙코르를 하다 말았거든.」 오르소가 벽 너머를 턱으로 가리킵니다. 「열쇠는 너희 거고, 상자 순서는 내가 알아. 거기까지만 동업이야. [smile]거기까지만.[/smile]」 | 끝 |
+| [freed](../04_Dialogue_Database/recruit_orso.md#node-freed) | 시작 | 「[grin]아직 안 갔어? 창고는 저쪽이야. 이름표 붙은 상자가 줄줄이 있는 방.[/grin]」 오르소는 벽에 걸려 있던 제 류트를 내려 먼지를 붑니다. 「난 한숨 돌리고. 사흘 만에 펴는 허리라 음이 안 맞아.」 | 끝 |
 | [leave](../04_Dialogue_Database/recruit_orso.md#node-leave) | `greet` 6번 | 「[tired]열쇠는 두고 가면 안 될까? 빵은? …그래, 뭐. 공연은 매일 저녁이야. 저녁밖에 없으니까.[/tired]」 | 끝 |
 
 ### 대화 camp_orso_act1
@@ -149,7 +176,7 @@
 
 전체 분기: [orso_relics](../04_Dialogue_Database/orso_relics.md) · 기획 메모: [C-오르소-1] 바르탄 장원 유물 창고. 헌납된 이들의 물건 11년 치. 챙기기(orso_took_loot) / 피난민 캠프에 돌려주기(orso_returned_relics) / 두기(orso_left_relics).
 
-- 언제: 구역 진입: 바르탄 영지 구역 「relic_vault」(`relic_vault`) · 필요한 인물 `orso` — [동행: orso]
+- 언제: 구역 진입: 바르탄 영지 구역 「relic_vault」(`relic_vault`) · 필요한 인물 `orso` — ([동행: orso] 또는 `orso_freed`)
 - 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |

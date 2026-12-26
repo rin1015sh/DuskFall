@@ -79,7 +79,7 @@
 | 퀘스트 | 여기서 진행되는 단계 |
 |---|---|
 | [움푹 땅의 회색귀](../05_Quest_Database/ashbrook_hollow.md) | 퀘스트 시작 |
-| [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md) | 퀘스트 단계 chest, 퀘스트 단계 fed, 퀘스트 단계 ledge, 퀘스트 단계 peace (완료), 퀘스트 단계 toll, 퀘스트 시작 |
+| [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) | 퀘스트 단계 chest, 퀘스트 단계 fed, 퀘스트 단계 ledge, 퀘스트 단계 peace (완료), 퀘스트 단계 toll, 퀘스트 시작 |
 
 ## 찾을 수 있는 아이템
 

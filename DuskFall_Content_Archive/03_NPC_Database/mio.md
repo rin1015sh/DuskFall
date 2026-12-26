@@ -14,15 +14,15 @@
 | 거래 | 없음 |
 | 죽을 수 있는가 | 생물로 배치되어 공격할 수 있다(중립이면 범죄로 처리 — `scripts/rules/law.gd`). 죽으면 [`dead_mio`](../10_World_State_and_Flags/flags_def.md#dead_mio)이(가) 켜진다. |
 | 관련 퀘스트 | 없음 |
-| 실행 확인 | 줄거리 시뮬레이션 alt, x_rite, x_walk |
+| 실행 확인 | 줄거리 시뮬레이션 alt, fight, king, seat, x_erase, x_rite, x_walk |
 
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 
-- 등장: 피난민들(중립 NPC 무리 — 바크만), 과부 이다(인간, friendly), 늙은 보르스 데일(인간 퇴역 경비대장, indifferent, 술에 취함), 앓는 아이 미오와 그 어머니(friendly), 레오닉(→[1-15]) `docs/story/01_act1.md:352`
-- [C-브루나-1] 상냥한 목소리 — 앓는 아이 미오. 브루나가 고칠 수 없는 열병. `bruna_in_party` 필요. `docs/story/01_act1.md:359`
-- 장소: `vartan_march` 캠프 / 미오의 천막 `docs/story/companions.md:304`
-- 계기: 미오의 어머니 클릭 `docs/story/companions.md:305`
-- 등장: 미오(인간 아이, 열병), 미오의 어머니(friendly) `docs/story/companions.md:307`
+- 등장: 피난민들(중립 NPC 무리 — 바크만), 과부 이다(인간, friendly), 늙은 보르스 데일(인간 퇴역 경비대장, indifferent, 술에 취함), 앓는 아이 미오와 그 어머니(friendly), 레오닉(→[1-15]) `docs/story/01_act1.md:354`
+- [C-브루나-1] 상냥한 목소리 — 앓는 아이 미오. 브루나가 고칠 수 없는 열병. `bruna_in_party` 필요. `docs/story/01_act1.md:361`
+- 장소: `vartan_march` 캠프 / 미오의 천막 `docs/story/companions.md:307`
+- 계기: 미오의 어머니 클릭 `docs/story/companions.md:308`
+- 등장: 미오(인간 아이, 열병), 미오의 어머니(friendly) `docs/story/companions.md:310`
 
 **놓인 자리와 등장 조건**
 

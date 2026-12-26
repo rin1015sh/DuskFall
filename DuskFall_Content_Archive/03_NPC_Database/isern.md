@@ -7,28 +7,28 @@
 | 상태 | **구현 완료** |
 | 한 사람으로 묶은 근거 | 동료 이름 |
 | 소속(세력) | — |
-| 맵 | [언덕길](../02_World_and_Maps/ember_road.md), [무너진 초소](../02_World_and_Maps/fallen_watch.md), [옛 천문관](../02_World_and_Maps/old_observatory.md) |
+| 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [언덕길](../02_World_and_Maps/ember_road.md), [옛 천문관](../02_World_and_Maps/old_observatory.md) |
 | 처음 태도 | 파티 합류 가능 |
 | 전투 능력 | 동료 클래스 위저드 |
 | 대화 | 가능 |
 | 거래 | 없음 |
 | 죽을 수 있는가 | 생물로 배치되어 공격할 수 있다(중립이면 범죄로 처리 — `scripts/rules/law.gd`). 죽으면 [`dead_isern`](../10_World_State_and_Flags/flags_def.md#dead_isern)이(가) 켜진다. |
-| 관련 퀘스트 | [부치지 못한 편지](../05_Quest_Database/cq_isern.md)(퀘스트 단계 burned, 퀘스트 단계 chose, 퀘스트 단계 end_isern_left (완료), 퀘스트 단계 isern_left, 퀘스트 단계 maren, 퀘스트 단계 pressed, 퀘스트 단계 restored, 퀘스트 단계 spared, 퀘스트 시작); [일곱 닻](../05_Quest_Database/mq_seven_anchors.md)(퀘스트 단계 maren, 퀘스트 시작); [감시탑의 비문](../05_Quest_Database/watch_inscription.md)(퀘스트 단계 joined, 퀘스트 단계 rune, 퀘스트 단계 scholar) |
+| 관련 퀘스트 | [부치지 못한 편지](../05_Quest_Database/cq_isern.md)(퀘스트 단계 burned, 퀘스트 단계 chose, 퀘스트 단계 end_isern_left (완료), 퀘스트 단계 isern_left, 퀘스트 단계 maren, 퀘스트 단계 pressed, 퀘스트 단계 restored, 퀘스트 단계 spared, 퀘스트 시작); [일곱 닻](../05_Quest_Database/mq_seven_anchors.md)(퀘스트 단계 maren, 퀘스트 시작); [떼어 간 석 줄](../05_Quest_Database/watch_inscription.md)(퀘스트 단계 asked, 퀘스트 단계 done (완료), 퀘스트 단계 rune, 퀘스트 단계 scholar, 퀘스트 단계 wagon (완료), 퀘스트 시작) |
 | 실행 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk |
 | 좋아하고 싫어하는 것 | 정직 +1, 질서 +1, 자유 +1, 기만 -1 (`data/rules/regard.json`) |
 
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 
-- 한 줄:** 미친 왕의 의식을 계산해 준 천문학자 — 그리고 그 기억을 스스로 지운 사람. `docs/story/companions.md:211`
-- 원하는 것:** 황혼의 원리를 밝혀 표식을 지우기(학자의 자존심). **필요한 것:** 잊음으로 도망친 자신을 마주하고 책임지기. `docs/story/companions.md:212`
-- 버릇:** 남의 틀린 말을 고친다. 감정이 오르면 더 건조해진다. 매일 밤 '마렌에게'로 시작하는 편지를 쓴다. 코 고는 소리를 센다. `docs/story/companions.md:213`
+- 한 줄:** 미친 왕의 의식을 계산해 준 천문학자 — 그리고 그 기억을 스스로 지운 사람. `docs/story/companions.md:214`
+- 원하는 것:** 황혼의 원리를 밝혀 표식을 지우기(학자의 자존심). **필요한 것:** 잊음으로 도망친 자신을 마주하고 책임지기. `docs/story/companions.md:215`
+- 버릇:** 남의 틀린 말을 고친다. 감정이 오르면 더 건조해진다. 매일 밤 '마렌에게'로 시작하는 편지를 쓴다. 코 고는 소리를 센다. `docs/story/companions.md:216`
 
 **놓인 자리와 등장 조건**
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [언덕길](../02_World_and_Maps/ember_road.md) | — | 58,28 | `isern` | 동료 | 꺼짐(`isern_recruited`) 그리고 꺼짐(`dead_isern`) | [recruit_isern](../04_Dialogue_Database/recruit_isern.md) | `data/maps/ember_road.json:89` |
-| [무너진 초소](../02_World_and_Maps/fallen_watch.md) | — | 8,10 | `isern` | 동료 | 항상 | [recruit_isern](../04_Dialogue_Database/recruit_isern.md) | `data/maps/fallen_watch.json:300` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | — | 75,90 | `isern` | 동료 | 꺼짐(`isern_recruited`) 그리고 꺼짐(`isern_at_wagon`) | [recruit_isern](../04_Dialogue_Database/recruit_isern.md) | `data/maps/ashbrook_vale.json:81` |
+| [언덕길](../02_World_and_Maps/ember_road.md) | — | 58,28 | `isern` | 동료 | 꺼짐(`isern_recruited`) 그리고 꺼짐(`dead_isern`) | [recruit_isern_wagon](../04_Dialogue_Database/recruit_isern_wagon.md) | `data/maps/ember_road.json:89` |
 
 겉모습: 몬스터·클래스 기본 인형
 
@@ -42,33 +42,62 @@
 
 | 일어나는 곳 | 변화 |
 |---|---|
-| [recruit_isern/impressed](../04_Dialogue_Database/recruit_isern.md#node-impressed) | 동료 영입: 이세른 몰라스 |
-| [recruit_isern/rune](../04_Dialogue_Database/recruit_isern.md#node-rune) | 동료 영입: 이세른 몰라스 |
-| [recruit_isern/join](../04_Dialogue_Database/recruit_isern.md#node-join) | 동료 영입: 이세른 몰라스 |
+| [recruit_isern/impressed](../04_Dialogue_Database/recruit_isern.md#node-impressed) | 동료 관계(본 일의 표식): 정직(`honesty`) |
+| [recruit_isern/lied](../04_Dialogue_Database/recruit_isern.md#node-lied) | 동료 관계(본 일의 표식): 기만(`deceit`) |
+| [recruit_isern/sorry](../04_Dialogue_Database/recruit_isern.md#node-sorry) | 동료 관계(본 일의 표식): 정직(`honesty`) |
+| [recruit_isern/whole](../04_Dialogue_Database/recruit_isern.md#node-whole) | 동료 영입: 이세른 몰라스 |
+| [recruit_isern_wagon/join](../04_Dialogue_Database/recruit_isern_wagon.md#node-join) | 동료 영입: 이세른 몰라스 |
+| [recruit_isern_wagon/join_cold](../04_Dialogue_Database/recruit_isern_wagon.md#node-join_cold) | 동료 관계(본 일의 표식): 정직(`honesty`) |
+| [recruit_isern_wagon/join_cold](../04_Dialogue_Database/recruit_isern_wagon.md#node-join_cold) | 동료 영입: 이세른 몰라스 |
 | [camp_isern_act2/accuse](../04_Dialogue_Database/camp_isern_act2.md#node-accuse) | 파티 이탈: 이세른 몰라스 |
 
 ## 상황별 대사 전문
 
 ### 대화 recruit_isern
 
-전체 분기: [recruit_isern](../04_Dialogue_Database/recruit_isern.md) · 기획 메모: [1-05] 감시탑 비문 앞의 이세른. '처음 보는 글자'라면서 막힘없이 읽음(숨은 과거의 첫 떡밥). 역사 판정·낙인 공유·설득으로 영입.
+전체 분기: [recruit_isern](../04_Dialogue_Database/recruit_isern.md) · 기획 메모: [1-05] 국경 표석 앞의 이세른. '처음 보는 글자'라면서 막힘없이 읽음(숨은 과거의 첫 떡밥). 첫 대화로는 합류하지 않는다 — 떼어 간 석 줄(isern_line_shrine·farm·bridge)을 찾아다 주면 '다음 비문까지'. 지어내면 알아챈다(isern_lied). 마음이 상했으면 먼저 언덕길로(recruit_isern_wagon).
 
-- 언제: 언덕길의 이세른 몰라스에게 말 걸기(칸 58,28) — 꺼짐(`isern_recruited`) 그리고 꺼짐(`dead_isern`)
-- 언제: 무너진 초소의 이세른 몰라스에게 말 걸기(칸 8,10) — 조건 없음(항상)
+- 언제: 잿개울 골짜기의 이세른 몰라스에게 말 걸기(칸 75,90) — 꺼짐(`isern_recruited`) 그리고 꺼짐(`isern_at_wagon`)
 - 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
+- 말머리: `isern_met`이면 → `talk`
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/recruit_isern.md#node-greet) | `reading` 1번; `doubt` 1번 | 「그림자 좀 치워 줄래요? 글자가 안 보여서요. …고마워요. 아니, 정확히는 아직 고맙지 않네요. 아직도 거기 서 있으니까요.」<br>— 자동 판정 `isern_knows_script`: 이세른은 처음 보는 글자라고 했습니다. 그런데 읽는 것을 보니, 손가락이 늘 다음 글자에 먼저 가서 기다립니다.<br>— 자동 판정 `inscription_dusk_rune`: 비문 끝에 누가 나중에 덧새긴 문양이 있습니다. 반원 아래로 줄이 몇 개 뻗은 모양인데, 당신 손등의 [gold]낙인[/gold]과 닮았습니다. | `corrected_back`, `doubt`, `impressed`, `leave`, `offer`, `reading`, `rune` |
-| [reading](../04_Dialogue_Database/recruit_isern.md#node-reading) | `greet` 1번 | 「옛 변경 초소의 비문인데, 지워진 왕국의 글자인 데다 저도 처음 보는 서체라 어디까지나 짐작이에요. 대략, '해 기우는 쪽을 지켜라. 저녁이 오면 문을 닫고, 종이 울리면 열어라.' 마지막 줄은 누가 일부러 긁어냈는데, 그 솜씨가 글씨보다 낫네요.」 | `greet`, `offer` |
-| [impressed](../04_Dialogue_Database/recruit_isern.md#node-impressed) | `greet` 2번 성공 | 이세른이 셋째 줄을 다시 들여다보더니, 제가 써 둔 것 위에 펜으로 줄을 하나 긋습니다. 「…셋째 줄. 순찰 기록이 맞아요. 제가 틀렸고요. 어떻게 알았는지는… 아니, 됐어요. 동행해도 될까요? 제 말을 고쳐 줄 사람이 곁에 있으면, 적어도 같은 데서 두 번 틀리지는 않을 것 같아서요.」 | 끝 |
-| [corrected_back](../04_Dialogue_Database/recruit_isern.md#node-corrected_back) | `greet` 2번 실패 | 「[proud]틀렸어요. 아, 기분 나빠하지는 마요. 틀리는 것은 배움의 첫 단계이고, 보통은 거기서 그만두지만 않으면 돼요. 두 번째 단계는 제 말을 듣는 것이고요.[/proud]」 | `leave`, `offer` |
-| [rune](../04_Dialogue_Database/recruit_isern.md#node-rune) | `greet` 3번 | 쉬지 않고 움직이던 이세른의 펜이 멈춥니다. 소매를 걷어 보이는데, 거기에도 잿빛 반원이 있습니다. 「…같은 문양이네요. 저도 있어요. 어젯밤에 생겼으니 우연이라고 부르기에는 확률이 너무 낮고요. 학자로서 제안하자면, 같이 다니는 편이 낫겠어요. 표본은 많을수록 좋으니까요.」 | 끝 |
-| [doubt](../04_Dialogue_Database/recruit_isern.md#node-doubt) | `greet` 4번 | 「[wary]…짐작이 좋은 편이에요.[/wary]」 대답은 태연한데 펜을 쥔 손에는 힘이 들어가 있습니다. 「[wary]변경을 오래 떠돌다 보면 낯선 글자도 낯이 익는 법이고, 그건 특별히 이상한 일이 아니에요. 전혀요.[/wary]」 | `greet` |
-| [offer](../04_Dialogue_Database/recruit_isern.md#node-offer) | `greet` 5번; `reading` 2번; `corrected_back` 1번 | 「위험하다는 게 고블린 이야기라면, 그 친구들은 글을 읽지 않으니 서로 관심을 둘 일이 없어요.」 | `join`, `later`, `leave` |
-| [join](../04_Dialogue_Database/recruit_isern.md#node-join) | `offer` 1번 성공 | 「[surprise]…동굴 벽. 그렇죠, 그게 있었죠.[/surprise]」 대답이 끝나기도 전에 이세른은 벌써 책을 챙기고 있습니다. 「좋아요, 잠깐만 동행할게요. 잠깐이라는 건, 정확히는, 그 벽을 다 읽을 때까지예요.」 | 끝 |
-| [later](../04_Dialogue_Database/recruit_isern.md#node-later) | `offer` 1번 실패 | 「생각해 볼게요. 거절은 아니고, 읽던 줄을 끝내지 않고 일어나 본 적이 없어서 그래요. 저는 여기 있을 거예요.」 | 끝 |
-| [leave](../04_Dialogue_Database/recruit_isern.md#node-leave) | `greet` 6번; `corrected_back` 2번; `offer` 2번 | 이세른은 대답하지 않습니다. 펜이 벌써 다음 줄로 넘어간 것을 보니, 당신이 있다는 것도 잊은 모양입니다. | 끝 |
+| [greet](../04_Dialogue_Database/recruit_isern.md#node-greet) | 시작 | 「그림자 좀 치워 줄래요? 글자가 안 보여서요. …고마워요. 아니, 정확히는 아직 고맙지 않네요. 아직도 거기 서 있으니까요.」<br>— 자동 판정 `isern_knows_script`: 이세른은 처음 보는 글자라고 했습니다. 그런데 읽는 것을 보니, 손가락이 늘 다음 글자에 먼저 가서 기다립니다.<br>— 자동 판정 `inscription_dusk_rune`: 비문 끝에 누가 나중에 덧새긴 문양이 있습니다. 반원 아래로 줄이 몇 개 뻗은 모양인데, 당신 손등의 [gold]낙인[/gold]과 닮았습니다. | `corrected_back`, `doubt`, `got_bridge`, `got_farm`, `got_shrine`, `impressed`, `leave`, `lied`, `offer`, `reading`, `rune`, `whole`, `whole_cold` |
+| [talk](../04_Dialogue_Database/recruit_isern.md#node-talk) | `reading` 2번; `impressed` 2번; `rune` 2번; `doubt` 1번; `terms` 1번; `got_shrine` 1번 | 이세른이 펜을 든 채 고개만 돌립니다. 「네. 듣고 있어요. 정확히는, 절반쯤요.」 | `corrected_back`, `doubt`, `got_bridge`, `got_farm`, `got_shrine`, `impressed`, `leave`, `lied`, `offer`, `reading`, `rune`, `whole`, `whole_cold` |
+| [reading](../04_Dialogue_Database/recruit_isern.md#node-reading) | `greet` 7번; `talk` 7번 | 「옛 변경 순찰대의 표석인데, 지워진 왕국의 글자인 데다 저도 처음 보는 서체라 어디까지나 짐작이에요. '해 기우는 쪽을 지켜라.' 거기까지는 남아 있어요. 그 아래 석 줄은 누가 [b]글자째 떼어 갔고요.[/b] 그 솜씨가 글씨보다 낫네요.」 | `offer`, `talk` |
+| [impressed](../04_Dialogue_Database/recruit_isern.md#node-impressed) | `greet` 8번 성공; `talk` 8번 성공 | 이세른이 셋째 줄을 다시 들여다보더니, 제가 써 둔 것 위에 펜으로 줄을 하나 긋습니다. 「…순찰 기록이 맞아요. 제가 틀렸고요.」 그리고 다시 한 번, 이번에는 당신에게 들으라는 듯이 말합니다. 「제가 틀렸어요. 이 말을 하게 만든 사람은 올해 들어 당신이 처음이에요.」 | `offer`, `talk` |
+| [corrected_back](../04_Dialogue_Database/recruit_isern.md#node-corrected_back) | `greet` 8번 실패; `talk` 8번 실패 | 「[proud]틀렸어요. 아, 기분 나빠하지는 마요. 틀리는 것은 배움의 첫 단계이고, 보통은 거기서 그만두지만 않으면 돼요. 두 번째 단계는 제 말을 듣는 것이고요.[/proud]」 | `leave`, `offer` |
+| [rune](../04_Dialogue_Database/recruit_isern.md#node-rune) | `greet` 9번; `talk` 9번 | 쉬지 않고 움직이던 이세른의 펜이 멈춥니다. 소매를 걷어 보이는데, 거기에도 잿빛 반원이 있습니다. 「…저도 있어요. 며칠 전에 생겼고요. 표본이 둘이면 비교는 할 수 있어요. 결론은 못 내지만요.」 소매를 도로 내리는 손이 조금 빠릅니다. | `offer`, `talk` |
+| [doubt](../04_Dialogue_Database/recruit_isern.md#node-doubt) | `greet` 10번; `talk` 10번 | 「[wary]…짐작이 좋은 편이에요.[/wary]」 대답은 태연한데 펜을 쥔 손에는 힘이 들어가 있습니다. 「[wary]변경을 오래 떠돌다 보면 낯선 글자도 낯이 익는 법이고, 그건 특별히 이상한 일이 아니에요. 전혀요.[/wary]」 | `talk` |
+| [offer](../04_Dialogue_Database/recruit_isern.md#node-offer) | `greet` 11번; `talk` 11번; `reading` 1번; `impressed` 1번; `corrected_back` 1번; `rune` 1번 | 「아니요.」 이세른이 뜻밖에도 바로 대답합니다. 「읽던 줄을 끝내지 않고 일어나 본 적이 없어요. 그런데 이 돌은 끝이 없네요, 떼어 갔으니까. 반듯한 돌은 귀해요. 이 골짜기 어느 집 [b]문턱이나 담 밑, 물가[/b]에 박혀 있을 거예요.」 펜이 당신을 가리킵니다. 「저는 여기서 베끼고, 당신은 돌아다니시고. 공평하지 않아요?」 | `leave`, `terms` |
+| [terms](../04_Dialogue_Database/recruit_isern.md#node-terms) | `offer` 1번 | 「읽을 게 더 있는 쪽으로 가겠어요. 그게 당신 쪽이라면, 정확히는, 우연히 같은 방향인 거고요.」 | `talk` |
+| [got_shrine](../04_Dialogue_Database/recruit_isern.md#node-got_shrine) | `greet` 1번; `talk` 1번 | 이세른이 받아 적다가 콧소리를 냅니다. 「사당 문턱에 '문을 닫고'를 깔았네요. 까는 사람은 못 읽었겠지만, 저라면 못 밟아요.」 | `talk` |
+| [got_farm](../04_Dialogue_Database/recruit_isern.md#node-got_farm) | `greet` 2번; `talk` 2번 | 「종이 울리면 열어라.」 이세른이 소리 내어 읽고, 다시 한 번 읽습니다. 「닫았으면 여는 말도 있어야 맞지요. 문이란 건 그런 거니까. …그런데 무슨 종일까요.」 | `talk` |
+| [got_bridge](../04_Dialogue_Database/recruit_isern.md#node-got_bridge) | `greet` 3번; `talk` 3번 | 이세른의 펜이 '안쪽'에서 멈춥니다. 「'닫는 손은 안쪽에 남는다.' …[slow]안쪽.[/slow]」 그 낱말을 적는데 글씨가 다른 줄보다 작습니다. 본인은 모르는 것 같습니다. | `talk` |
+| [lied](../04_Dialogue_Database/recruit_isern.md#node-lied) | `greet` 6번; `talk` 6번 | 이세른은 끝까지 듣고, 받아 적지 않습니다. 「세 번째 낱말이 이 글자로는 쓸 수 없는 소리예요. 백 년쯤 뒤에 생긴 말이거든요.」 화를 내지도 않습니다. 그냥 펜을 당신에게서 돌려놓습니다. 「모르겠다고 했으면 더 좋았을 텐데요.」 | `leave`, `sorry` |
+| [sorry](../04_Dialogue_Database/recruit_isern.md#node-sorry) | `lied` 1번 | 「그게 두 번째 단계예요.」 이세른이 펜을 도로 듭니다. | `talk` |
+| [whole](../04_Dialogue_Database/recruit_isern.md#node-whole) | `greet` 4번; `talk` 4번 | 이세른이 네 줄을 나란히 놓습니다. 「'해 기우는 쪽을 지켜라. 저녁이 오면 문을 닫고, 종이 울리면 열어라. 닫는 손은 안쪽에 남는다.'」 한참 동안 책을 덮지 않습니다. 「순찰 수칙인 줄 알았는데, 이건 [b]교대 순번[/b]이에요. 누군가는 남기로 하고 간 거예요.」 그러더니 짐을 챙깁니다. 생각보다 빠릅니다. 「좋아요, 잠깐만 동행할게요. 잠깐이라는 건, 정확히는, 다음 비문까지예요.」 | 끝 |
+| [whole_cold](../04_Dialogue_Database/recruit_isern.md#node-whole_cold) | `greet` 5번; `talk` 5번 | 이세른이 네 줄을 나란히 놓고 읽습니다. 「…고마워요. 이건 진심이에요.」 그러고는 책을 덮습니다. 「같이 가는 건 다른 이야기고요. 저는 틀린 말은 고칠 수 있는데, 거짓말은 어디서부터 고쳐야 하는지 모르겠어요. 언덕길에 불탄 마차가 있대요. 거기 기록이 있다고. [b]먼저 갈게요.[/b]」 | 끝 |
+| [leave](../04_Dialogue_Database/recruit_isern.md#node-leave) | `greet` 12번; `talk` 12번; `corrected_back` 2번; `offer` 2번; `lied` 2번 | 이세른은 대답하지 않습니다. 펜이 벌써 다음 줄로 넘어간 것을 보니, 당신이 있다는 것도 잊은 모양입니다. | 끝 |
+
+### 대화 recruit_isern_wagon
+
+전체 분기: [recruit_isern_wagon](../04_Dialogue_Database/recruit_isern_wagon.md) · 기획 메모: [1-13] 불탄 마차의 이세른 — 1막의 마지막 기회. 궤짝의 계산서(wreck_calc_found)를 보여 주면 합류. 거짓말로 마음이 상했으면 사과나 약속이 필요하다. 표석에서 못 만났으면 stranger.
+
+- 언제: 언덕길의 이세른 몰라스에게 말 걸기(칸 58,28) — 꺼짐(`isern_recruited`) 그리고 꺼짐(`dead_isern`)
+- 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
+- 말머리: 꺼짐(`isern_met`)이면 → `stranger`
+
+| 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
+|---|---|---|---|
+| [greet](../04_Dialogue_Database/recruit_isern_wagon.md#node-greet) | 시작 | 재 속에 쪼그려 앉은 이세른이 손가락에 침을 묻혀 탄 종이를 넘깁니다. 「세 줄은 다 못 봤지만, 돌은 어디 안 가니까요. 종이는 타고요. 순서를 정하는 건 제가 잘해요.」<br>— [마음이 상함(호감 0 미만): isern]일 때: 재 속에 쪼그려 앉은 이세른이 당신을 알아보고도 인사를 고르지 못합니다. 「…안녕하세요. 정확히는, 그 말로 충분한지 모르겠네요.」 | `ask`, `calc`, `leave` |
+| [stranger](../04_Dialogue_Database/recruit_isern_wagon.md#node-stranger) | 시작 | 불탄 마차의 재 속에 엘프 하나가 쪼그려 앉아 있습니다. 당신 그림자가 종이 위에 떨어지자 손만 휘휘 젓습니다. 「그림자 좀 치워 줄래요? 글자가 안 보여서요.」 그 손등에 [gold]잿빛 반원[/gold]이 있습니다. | `ask`, `calc`, `leave` |
+| [ask](../04_Dialogue_Database/recruit_isern_wagon.md#node-ask) | `greet` 2번; `stranger` 2번 | 「천문원 계산서요. 이 마차가 나르던 것 중에 한 장이 [b]궤짝[/b]에 있다는데, 궤짝은 잠겼고 저는 자물쇠를 글로만 배웠어요.」 | `leave` |
+| [calc](../04_Dialogue_Database/recruit_isern_wagon.md#node-calc) | `greet` 1번; `stranger` 1번 | 이세른이 종이를 받아 들고 읽습니다. 아니, 읽는 것보다 눈이 먼저 갑니다. 「…맞아요. 이거예요.」 서명 위에 엄지가 얹혀 있어서 글자가 보이지 않습니다. 「이 계산이 가리키는 데로 가야겠어요. 혼자 갈 거리는 아니네요. …물어보는 거예요, 지금.」 | `join`, `join_cold`, `leave` |
+| [join](../04_Dialogue_Database/recruit_isern_wagon.md#node-join) | `calc` 1번 | 「정확히는, 우연은 아니에요.」 이세른이 재를 털고 일어납니다. 소매가 까맣습니다. 「그래도 그렇게 말해 줘서 고마워요.」 | 끝 |
+| [join_cold](../04_Dialogue_Database/recruit_isern_wagon.md#node-join_cold) | `calc` 2번; `calc` 3번 | 이세른이 새 장을 폅니다. 맨 위에 당신 이름을 적고 그 아래를 비워 둡니다. 「빈칸으로 시작할게요. 오늘부터요.」 | 끝 |
+| [leave](../04_Dialogue_Database/recruit_isern_wagon.md#node-leave) | `greet` 3번; `stranger` 3번; `ask` 1번; `calc` 4번 | 「네.」 이세른은 벌써 다음 장을 넘기고 있습니다. | 끝 |
 
 ### 대화 camp_isern_act1
 

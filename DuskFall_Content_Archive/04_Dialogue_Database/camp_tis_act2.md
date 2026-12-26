@@ -68,12 +68,12 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 티스. 고요골에서 나온 뒤로 농담을 한 번도 안 했어. | `met_rowena` | → [night](#node-night) | 구현 완료 — 줄거리 시뮬레이션(alt, black, x_erase) · 엔진 실행 | `27` |
-| 2 | 아버지는 좀 어때? | `per_in_camp` | → [per](#node-per) | 구현 완료 — 줄거리 시뮬레이션(alt, black, x_erase) · 엔진 실행 | `37` |
-| 3 | 엄마가 계속 물어보지? 아빠 괜찮냐고. | `tis_mother_tricked` | → [tricked](#node-tricked) | 구현 완료 — 줄거리 시뮬레이션(alt, black, x_erase) · 엔진 실행 | `47` |
+| 1 | 티스. 고요골에서 나온 뒤로 농담을 한 번도 안 했어. | `met_rowena` | → [night](#node-night) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `27` |
+| 2 | 아버지는 좀 어때? | `per_in_camp` | → [per](#node-per) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `37` |
+| 3 | 엄마가 계속 물어보지? 아빠 괜찮냐고. | `tis_mother_tricked` | → [tricked](#node-tricked) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `47` |
 | 4 | 다들 모아 놓고 말할 거야. 네가 그동안 뭘 팔고 다녔는지. | — | → [expose](#node-expose) | 구현 완료 — 줄거리 시뮬레이션(leave) · 엔진 실행 | `57` |
 | 5 | 내 말투 흉내 내지 마. | — | → [daily](#node-daily) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `64` |
-| 6 | 잘 자. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `71` |
+| 6 | 잘 자. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, min, min_fight, seat, side, side_fight, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `71` |
 
 ### node night
 
@@ -83,7 +83,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 엄마 목소리 말고. 네 목소리로 네 이름을 불러 봐. | 🎲 설득(매력) DC 13 | 성공 → [own](#node-own)<br>실패 → [not_yet](#node-not_yet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, x_erase) · 엔진 실행 | `87` |
+| 1 | 엄마 목소리 말고. 네 목소리로 네 이름을 불러 봐. | 🎲 설득(매력) DC 13 | 성공 → [own](#node-own)<br>실패 → [not_yet](#node-not_yet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `87` |
 
 ### node own
 
@@ -95,7 +95,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (동전을 주워 건넨다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, x_erase) · 엔진 실행 | `115` |
+| 1 | (동전을 주워 건넨다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `115` |
 
 ### node not_yet
 
@@ -115,7 +115,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, x_erase) · 엔진 실행 | `147` |
+| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `147` |
 
 ### node tricked
 
@@ -125,7 +125,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (더 묻지 않는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, x_erase) · 엔진 실행 | `163` |
+| 1 | (더 묻지 않는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `163` |
 
 ### node expose
 

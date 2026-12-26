@@ -5,18 +5,18 @@
 | 화자 | 죽은 마부 / A Dead Drover |
 | 인물 | [죽은 마부](../03_NPC_Database/_voices.md#voicedead_caravan) |
 | 상태 | **구현 완료** |
-| 맵 | [무너진 초소](../02_World_and_Maps/fallen_watch.md) |
+| 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 | 태도 | indifferent |
 | 규모 | 노드 5 · 선택지 7(조건 3, 판정 0) · 끝 1 |
 | 실행 확인 | 엔진에서 선택지 7/7 실행, 줄거리 시뮬레이션이 노드 0/5 방문 |
 | 원본 | `data/dialogues/dead_caravan.json` |
-| 기획 메모(원본 note_ko) | 무너진 감시탑 행렬의 죽은 마부 |
+| 기획 메모(원본 note_ko) | 남쪽 길 행렬의 죽은 마부 |
 
 ## 여는 조건
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| 자리·물건에 말 걸기(살펴보기): [무너진 초소](../02_World_and_Maps/fallen_watch.md) 살펴보기 `caravan_wreck` | `corpse` 그리고 꺼짐(`dead_caravan_done`) | `data/dialogues/dead_caravan.json:7` |
+| 자리·물건에 말 걸기(살펴보기): [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 `caravan_wreck` | `corpse` 그리고 꺼짐(`dead_caravan_done`) | `data/dialogues/dead_caravan.json:7` |
 
 ## 시작 노드
 
@@ -32,7 +32,7 @@ flowchart TD
   n0["ask<br/>죽은 마부의 턱이 삐걱 열립니다. 눈은 …"]
   n1["a0<br/>「하늘이 접혔다. 천처럼. 손이 뜨거웠다…<br/>⚑dead_caravan_q0"]
   n2["a1<br/>「작은 손. 빵을 먼저 집었다. 그다음에…<br/>⚑dead_caravan_q1<br/>⚑goblin_starving"]
-  n3["a2<br/>「절벽 위 큰 것이 목에 건 열쇠. 우리…<br/>⚑dead_caravan_q2<br/>⚑knows_cave_chest"]
+  n3["a2<br/>「마차 궤짝. 바닥에 고리. 당기면 열린…<br/>⚑dead_caravan_q2<br/>⚑knows_wagon_chest<br/>⚑wagon_latch_known"]
   n4(["rest<br/>턱이 천천히 닫힙니다. 손을 대 보니 손…<br/>⚑dead_caravan_done"])
   class n4 fin
   n0 -->|"🔒1. 그날 밤 무슨 일이 있었어요?"| n1
@@ -90,9 +90,9 @@ flowchart TD
 
 `data/dialogues/dead_caravan.json:22` · 화자 죽은 마부
 
-> 「절벽 위 큰 것이 목에 건 열쇠. 우리 상자 열쇠. 동굴에 있다. 훈제한 것. 겨울 것.」
+> 「마차 궤짝. 바닥에 고리. 당기면 열린다. 훈제한 것. 빵. 겨울 것.」
 
-도착 효과: 깃발 켬: [`dead_caravan_q2`](../10_World_State_and_Flags/flags_def.md#dead_caravan_q2) / 깃발 켬: [`knows_cave_chest`](../10_World_State_and_Flags/flags_klmn.md#knows_cave_chest)
+도착 효과: 깃발 켬: [`dead_caravan_q2`](../10_World_State_and_Flags/flags_def.md#dead_caravan_q2) / 깃발 켬: [`knows_wagon_chest`](../10_World_State_and_Flags/flags_klmn.md#knows_wagon_chest) / 깃발 켬: [`wagon_latch_known`](../10_World_State_and_Flags/flags_wxyz.md#wagon_latch_known)
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
@@ -120,5 +120,6 @@ flowchart TD
 | [`dead_caravan_q1`](../10_World_State_and_Flags/flags_def.md#dead_caravan_q1) | 이 대화 안에서만 쓰임 |
 | [`goblin_starving`](../10_World_State_and_Flags/flags_ghij.md#goblin_starving) | 대화 [goblin_toll/greet](../04_Dialogue_Database/goblin_toll.md#node-greet) 선택지 3 — 선택지 조건 |
 | [`dead_caravan_q2`](../10_World_State_and_Flags/flags_def.md#dead_caravan_q2) | 이 대화 안에서만 쓰임 |
-| [`knows_cave_chest`](../10_World_State_and_Flags/flags_klmn.md#knows_cave_chest) | [무너진 초소](../02_World_and_Maps/fallen_watch.md) 맵 변화 `knows_cave_chest` — 맵 변화: mark<br>퀘스트 [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md) — 퀘스트 시작<br>퀘스트 [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md) — 퀘스트 단계 chest |
+| [`knows_wagon_chest`](../10_World_State_and_Flags/flags_klmn.md#knows_wagon_chest) | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 맵 변화 `knows_wagon_chest` — 맵 변화: mark<br>퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 시작<br>퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 단계 chest |
+| [`wagon_latch_known`](../10_World_State_and_Flags/flags_wxyz.md#wagon_latch_known) | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 맵 변화 `wagon_latch_known` — 맵 변화: unlock |
 | [`dead_caravan_done`](../10_World_State_and_Flags/flags_def.md#dead_caravan_done) | 이 대화 안에서만 쓰임 |

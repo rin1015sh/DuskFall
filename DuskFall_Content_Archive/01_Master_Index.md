@@ -1,34 +1,34 @@
 # 전체 색인
 
-게임 커밋 `4d36f15`의 데이터다.
+게임 커밋 `3e4cc16`의 데이터다.
 
 ## 콘텐츠 수와 상태
 
 | 종류 | 전체 | 구현 완료 | 부분 구현 | 미구현 | 사용되지 않음 | 확인 필요 |
 |---|---|---|---|---|---|---|
 | [맵](02_World_and_Maps/README.md) | 26 | 20 | — | — | 6 | — |
-| [인물](03_NPC_Database/README.md) | 183 | 181 | 1 | — | 1 | — |
-| [대화](04_Dialogue_Database/README.md) | 216 | 214 | 2 | — | — | — |
-| [퀘스트](05_Quest_Database/README.md) | 44 | 44 | — | — | — | — |
-| [이벤트](06_Event_Database/README.md) | 995 | 983 | — | — | 12 | — |
-| [아이템](07_Item_and_Equipment_Database/README.md) | 1016 | 631 | — | — | 385 | — |
-| [몬스터](08_Combat_and_Character_Database/monsters.md) | 122 | 94 | — | — | 28 | — |
+| [인물](03_NPC_Database/README.md) | 191 | 188 | 2 | — | 1 | — |
+| [대화](04_Dialogue_Database/README.md) | 226 | 223 | 3 | — | — | — |
+| [퀘스트](05_Quest_Database/README.md) | 48 | 48 | — | — | — | — |
+| [이벤트](06_Event_Database/README.md) | 1014 | 1002 | — | — | 12 | — |
+| [아이템](07_Item_and_Equipment_Database/README.md) | 1016 | 630 | — | — | 386 | — |
+| [몬스터](08_Combat_and_Character_Database/monsters.md) | 123 | 94 | — | — | 29 | — |
 | [주문](08_Combat_and_Character_Database/README.md) | 309 | 190 | — | — | 119 | — |
 | [클래스 기능](08_Combat_and_Character_Database/README.md) | 375 | 367 | — | 8 | — | — |
 
-대화는 노드 1,492개, 선택지 2,029개다. 고를 말이 둘 이상인 갈림길은 429곳, 조건이 붙은 선택지는 458개, 판정이 붙은 선택지는 186개다.
+대화는 노드 1,645개, 선택지 2,340개다. 고를 말이 둘 이상인 갈림길은 515곳, 조건이 붙은 선택지는 583개, 판정이 붙은 선택지는 201개다.
 
-퀘스트는 단계 409개이고, 그 가운데 끝나는 단계(완료·실패)가 147개다.
+퀘스트는 단계 433개이고, 그 가운데 끝나는 단계(완료·실패)가 153개다.
 
-깃발은 1,055개다. 켜는 곳과 읽는 곳이 모두 있는 것 898개, 켜지지만 읽는 곳이 없는 것 155개, 읽지만 켜는 곳이 없는 것 0개, 개발용 2개다.
+깃발은 1,137개다. 켜는 곳과 읽는 곳이 모두 있는 것 966개, 켜지지만 읽는 곳이 없는 것 169개, 읽지만 켜는 곳이 없는 것 0개, 개발용 2개다.
 
 ## 맵
 
 | 막 | 맵 | 인물 | 적 | 살펴보기 | 장치·물체 | 대화 | 상태 |
 |---|---|---|---|---|---|---|---|
-| 1막 | [잿개울 골짜기](02_World_and_Maps/ashbrook_vale.md) | 6 | 12 | 14 | 28 | 9 | 구현 완료 |
+| 1막 | [잿개울 골짜기](02_World_and_Maps/ashbrook_vale.md) | 9 | 21 | 22 | 33 | 16 | 구현 완료 |
 | 1막 | [언덕길](02_World_and_Maps/ember_road.md) | 3 | 13 | 13 | 18 | 5 | 구현 완료 |
-| 1막 | [무너진 초소](02_World_and_Maps/fallen_watch.md) | 3 | 14 | 9 | 14 | 5 | 구현 완료 |
+| 1막 | [초소 지하 감방](02_World_and_Maps/tithe_cells.md) | 3 | 6 | 3 | 19 | 3 | 구현 완료 |
 | 1막 | [바르탄 영지](02_World_and_Maps/vartan_march.md) | 46 | 3 | 19 | 31 | 14 | 구현 완료 |
 | 2막 | [호박 평원](02_World_and_Maps/amber_fields.md) | 41 | 35 | 29 | 37 | 13 | 구현 완료 |
 | 2막 | [호박 정원](02_World_and_Maps/amber_garden.md) | 0 | 6 | 16 | 2 | 1 | 구현 완료 |
@@ -38,7 +38,7 @@
 | 2막 | [일곱째 관문](02_World_and_Maps/seventh_gate.md) | 6 | 9 | 15 | 13 | 7 | 구현 완료 |
 | 3막 | [왕도 칼레단](02_World_and_Maps/calledan.md) | 49 | 33 | 25 | 37 | 27 | 구현 완료 |
 | 3막 | [해시계탑](02_World_and_Maps/gnomon.md) | 6 | 10 | 15 | 13 | 9 | 구현 완료 |
-| 공용 | [캠프](02_World_and_Maps/camp.md) | 3 | 0 | 0 | 0 | 3 | 구현 완료 |
+| 공용 | [캠프](02_World_and_Maps/camp.md) | 5 | 0 | 0 | 0 | 5 | 구현 완료 |
 | 곁가지 지역 | [종골](02_World_and_Maps/drowned_bells.md) | 12 | 12 | 9 | 20 | 11 | 구현 완료 |
 | 곁가지 지역 | [회색귀 옛 굴](02_World_and_Maps/greyear_warren.md) | 4 | 14 | 6 | 18 | 5 | 구현 완료 |
 | 곁가지 지역 | [하루장터](02_World_and_Maps/lent_market.md) | 27 | 28 | 8 | 31 | 23 | 구현 완료 |
@@ -57,6 +57,7 @@
 
 | 갈래 | 퀘스트 | 단계 | 끝나는 길 | 상태 |
 |---|---|---|---|---|
+| 메인 퀘스트 | [밀가루 열일곱 자루](05_Quest_Database/mq_cells.md) | 5 | 1 | 구현 완료 |
 | 메인 퀘스트 | [반해 낙인](05_Quest_Database/mq_halfsun.md) | 24 | 6 | 구현 완료 |
 | 메인 퀘스트 | [잿개울의 치유사](05_Quest_Database/mq_healer.md) | 3 | 2 | 구현 완료 |
 | 메인 퀘스트 | [정원의 노인](05_Quest_Database/mq_dream_garden.md) | 14 | 3 | 구현 완료 |
@@ -64,12 +65,15 @@
 | 메인 퀘스트 | [저녁의 집](05_Quest_Database/mq_house_of_evening.md) | 11 | 5 | 구현 완료 |
 | 메인 퀘스트 | [바르탄의 헌납](05_Quest_Database/mq_vartan_tithe.md) | 5 | 3 | 구현 완료 |
 | 메인 퀘스트 | [경계를 넘어](05_Quest_Database/mq_crossing.md) | 2 | 1 | 구현 완료 |
-| 1막 퀘스트 | [무너진 감시탑의 고블린](05_Quest_Database/fallen_watch_goblins.md) | 7 | 2 | 구현 완료 |
-| 1막 퀘스트 | [감시탑의 비문](05_Quest_Database/watch_inscription.md) | 4 | 1 | 구현 완료 |
+| 1막 퀘스트 | [남쪽 길의 고블린](05_Quest_Database/road_goblins.md) | 6 | 2 | 구현 완료 |
+| 1막 퀘스트 | [떼어 간 석 줄](05_Quest_Database/watch_inscription.md) | 8 | 2 | 구현 완료 |
+| 1막 퀘스트 | [열셋](05_Quest_Database/torvan_thirteen.md) | 5 | 1 | 구현 완료 |
 | 1막 퀘스트 | [다리 통행소의 산적](05_Quest_Database/ashbrook_toll.md) | 10 | 1 | 구현 완료 |
 | 1막 퀘스트 | [움푹 땅의 회색귀](05_Quest_Database/ashbrook_hollow.md) | 7 | 4 | 구현 완료 |
 | 1막 퀘스트 | [잿개울 골짜기의 짐승들](05_Quest_Database/ashbrook_beasts.md) | 5 | 1 | 구현 완료 |
-| 1막 퀘스트 | [사당의 무덤](05_Quest_Database/shrine_graves.md) | 3 | 2 | 구현 완료 |
+| 1막 퀘스트 | [사당의 무덤](05_Quest_Database/shrine_graves.md) | 4 | 3 | 구현 완료 |
+| 1막 퀘스트 | [여섯 사람의 이름](05_Quest_Database/bruna_six.md) | 5 | 1 | 구현 완료 |
+| 1막 퀘스트 | [점 찍힌 이름](05_Quest_Database/leonic_roll.md) | 5 | 1 | 구현 완료 |
 | 메인 퀘스트 | [일곱 닻](05_Quest_Database/mq_seven_anchors.md) | 9 | 2 | 구현 완료 |
 | 메인 퀘스트 | [일곱 번의 종](05_Quest_Database/mq_seven_bells.md) | 5 | 1 | 구현 완료 |
 | 지역·곁가지 퀘스트 | [새벽 조각](05_Quest_Database/sq_dawn_shard.md) | 4 | 2 | 구현 완료 |

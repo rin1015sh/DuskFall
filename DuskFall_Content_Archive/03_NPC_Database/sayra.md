@@ -19,11 +19,11 @@
 
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 
-- 한 줄:** 낙인자를 쏘는 무리의 부관인데, 자기 손등에도 반쪽 해가 있다. `docs/story/companions.md:524`
-- 원하는 것:** 단장 마로크에게 버림받지 않기, 그리고 쏘아야 할 때 쏠 수 있는 사람이기. **필요한 것:** 15년 전 놓은 손을 말하고, 이번엔 활 대신 손을 잡기. `docs/story/companions.md:525`
-- 버릇:** 왼손 장갑을 자꾸 고쳐 낀다. 말이 막히면 활을 닦는다. 보초를 자청한다("원래 잠이 없어"). 말이 짧고 반말. `docs/story/companions.md:526`
-- 끝나지 못한 것:** 일곱째 관문이 닫히던 저녁. 열네 살 사이라는 다섯 살 리네(토르방의 딸 — 옆집 아이)의 손을 잡고 뛰다가, 한 사람 겨우 빠질 틈 앞에서 손을 놓았다. 그녀는 밖으로, 리네는 안에 남았다. 문을 닫던 경비병이 토르방이다(그때 그는 수염이 없었다). 부랑아로 떠돌던 그녀를 마로크가 거둬 재망토로 키웠다. `docs/story/companions.md:527`
-- 표식:** 부스러기 낙인(게임 시작 밤, 언덕길 근처). [1-12]에서 재망토가 망설이던 이유(`ashcloak_reluctant`)의 한 갈래가 그녀다 — 주인공의 손등을 보고 자기 손이 화끈거렸다. `docs/story/companions.md:528`
+- 한 줄:** 낙인자를 쏘는 무리의 부관인데, 자기 손등에도 반쪽 해가 있다. `docs/story/companions.md:527`
+- 원하는 것:** 단장 마로크에게 버림받지 않기, 그리고 쏘아야 할 때 쏠 수 있는 사람이기. **필요한 것:** 15년 전 놓은 손을 말하고, 이번엔 활 대신 손을 잡기. `docs/story/companions.md:528`
+- 버릇:** 왼손 장갑을 자꾸 고쳐 낀다. 말이 막히면 활을 닦는다. 보초를 자청한다("원래 잠이 없어"). 말이 짧고 반말. `docs/story/companions.md:529`
+- 끝나지 못한 것:** 일곱째 관문이 닫히던 저녁. 열네 살 사이라는 다섯 살 리네(토르방의 딸 — 옆집 아이)의 손을 잡고 뛰다가, 한 사람 겨우 빠질 틈 앞에서 손을 놓았다. 그녀는 밖으로, 리네는 안에 남았다. 문을 닫던 경비병이 토르방이다(그때 그는 수염이 없었다). 부랑아로 떠돌던 그녀를 마로크가 거둬 재망토로 키웠다. `docs/story/companions.md:530`
+- 표식:** 부스러기 낙인(게임 시작 밤, 언덕길 근처). [1-12]에서 재망토가 망설이던 이유(`ashcloak_reluctant`)의 한 갈래가 그녀다 — 주인공의 손등을 보고 자기 손이 화끈거렸다. `docs/story/companions.md:531`
 
 **놓인 자리와 등장 조건**
 
@@ -51,20 +51,29 @@
 
 ### 대화 recruit_sayra
 
-전체 분기: [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) · 기획 메모: [1-19] 선 루트 전용 영입 — 헌납을 막은 밤(act1_refugees_saved) + 재망토와 휴전(ashcloak_truce)이면 사이라가 캠프에 찾아옴(엔진: 플래그 스폰).
+전체 분기: [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) · 기획 메모: [1-19] 선 루트 전용 영입 — 헌납을 막은 밤(act1_refugees_saved) + 재망토와 휴전(ashcloak_truce)이면 사이라가 캠프에 찾아옴(엔진: 플래그 스폰). 첫날은 거절하고 열 걸음 밖에서 하룻밤 지켜본다(wait_sayra — 긴 휴식에 지워짐). 이튿날 합류.
 
 - 언제: 캠프의 사이라 벨에게 말 걸기(칸 3,5) — `act1_refugees_saved` 그리고 `ashcloak_truce`
 - 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
+- 말머리: `wait_sayra`이면 → `watching`
+- 말머리: `sayra_asked`이면 → `morning`
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/recruit_sayra.md#node-greet) | `why` 2번 | 모닥불 가장자리에 재로 물들인 망토를 두른 궁수가 서 있습니다. 활은 등에 메고 있으니 싸우러 온 것은 아닌 모양입니다. 「[wary]헌납 막았다며. 바르탄 영주한테서 일흔 명을. …우린 그런 거 안 해. 막는 쪽이 아니라, 쏘는 쪽이라.[/wary]」<br>— 자동 판정 `sayra_glove`: 사이라가 왼손 장갑을 자꾸 고쳐 낍니다. 당신은 언덕길에서도 똑같은 모습을 봤습니다. | `hint`, `leave`, `mark`, `why` |
 | [why](../04_Dialogue_Database/recruit_sayra.md#node-why) | `greet` 1번 | 「[wary]단장님 편지. 전하러. [fade]그리고…[/fade][/wary]」 말은 거기서 끊기고, 사이라의 손이 장갑으로 갑니다. | `greet`, `mark` |
 | [hint](../04_Dialogue_Database/recruit_sayra.md#node-hint) | `greet` 3번 | 「너희가 말을 잘해서. …아니, 거짓말. [slow]손이 말을 안 들었어.[/slow] 이유는 있고.」 | `mark` |
-| [mark](../04_Dialogue_Database/recruit_sayra.md#node-mark) | `greet` 2번; `why` 1번; `hint` 1번 | 사이라가 장갑을 벗어 손등을 보여 줍니다. 당신의 것과 닮은 [gold]잿빛 반원[/gold]이 있습니다. 「[sad]너희랑 같은 밤에 생겼어. 언덕길에서 너희 손등 보는데 내 손이 화끈거리더라. 재망토는 낙인자를 쏴. 예외 없어. 단장님이 알면… 못 쏘실 거야. 나는. 그럼 단장님이 무너져. [tremble]시발, 차라리 쏘시면 좋겠는데.[/tremble][/sad]」 | `join`, `tell_first` |
-| [tell_first](../04_Dialogue_Database/recruit_sayra.md#node-tell_first) | `mark` 2번 | 「…언젠가는. 지금은 말고. 일단 데려가 줘. 너희는 막은 사람들이잖아. 낙인자 중에 안 쏴도 되는 사람이 있는지… 가까이서 볼래. 열 걸음 안에서.」 | `join` |
-| [join](../04_Dialogue_Database/recruit_sayra.md#node-join) | `mark` 1번; `tell_first` 1번 | 「좋아. 활은 내가 들게. 뭐가 됐든… 쏠 때 쏘는 사람 하나는 있어야 하니까.」 | 끝 |
-| [leave](../04_Dialogue_Database/recruit_sayra.md#node-leave) | `greet` 4번 | 「[sad]…그래. 맞는 말이네.[/sad]」 사이라가 장갑을 고쳐 끼고 어둠 속으로 물러납니다. | 끝 |
+| [mark](../04_Dialogue_Database/recruit_sayra.md#node-mark) | `greet` 2번; `why` 1번; `hint` 1번 | 사이라가 장갑을 벗어 손등을 보여 줍니다. 당신의 것과 닮은 [gold]잿빛 반원[/gold]이 있습니다. 「[sad]너희랑 같은 밤에 생겼어. 언덕길에서 너희 손등 보는데 내 손이 화끈거리더라. 재망토는 낙인자를 쏴. 예외 없어. 단장님이 알면… 못 쏘실 거야. 나는. 그럼 단장님이 무너져. [tremble]시발, 차라리 쏘시면 좋겠는데.[/tremble][/sad]」 | `refuse`, `tell_first` |
+| [tell_first](../04_Dialogue_Database/recruit_sayra.md#node-tell_first) | `mark` 2번 | 「…언젠가는. 지금은 말고. 일단 데려가 줘. 너희는 막은 사람들이잖아. 낙인자 중에 안 쏴도 되는 사람이 있는지… 가까이서 볼래. 열 걸음 안에서.」 | `refuse` |
+| [refuse](../04_Dialogue_Database/recruit_sayra.md#node-refuse) | `mark` 1번; `tell_first` 1번 | 「싫어.」 대답이 화살보다 빠릅니다. 사이라는 장갑을 도로 끼고, 손가락 사이를 하나씩 눌러 맞춥니다. 「편지 전하러 온 거야. 편지 전했고. [slow]…오늘 밤은 저기 있을게. 불에서 열 걸음.[/slow] 너희 자는 거 볼 거야. 번지는지, 안 번지는지. 번지면 쏘고.」 | `if_not`, `settle` |
+| [if_not](../04_Dialogue_Database/recruit_sayra.md#node-if_not) | `refuse` 1번 | 사이라가 입을 열었다가 그냥 닫습니다. 그런 경우는 생각해 본 적이 없는 얼굴입니다. 「[fade]…그건, 내일.[/fade]」 | 끝 |
+| [settle](../04_Dialogue_Database/recruit_sayra.md#node-settle) | `refuse` 2번 | 사이라는 정말로 불에서 열 걸음을 셉니다. 그리고 거기 앉아, 활을 무릎에 올려놓습니다. 시위는 걸지 않았습니다. | 끝 |
+| [watching](../04_Dialogue_Database/recruit_sayra.md#node-watching) | 시작 | 사이라는 열 걸음 밖에서 꼼짝도 않고 앉아 있습니다. 「[wary]자. 깨어 있으면 못 보잖아.[/wary]」 | 끝 |
+| [morning](../04_Dialogue_Database/recruit_sayra.md#node-morning) | 시작 | 사이라는 불에서 세 걸음 떨어진 데 앉아 있습니다. 밤사이 일곱 걸음을 옮겨 온 모양입니다. 눈 밑이 거뭇합니다. 「[tired]안 번졌어. 밤새 봤는데. 너도, [slow]…나도.[/slow] 한 명은 잠꼬대로 빵을 찾더라. 그런 걸 쏘라고 배웠어, 내가.[/tired]」 | `doubt`, `join`, `leave`, `tell_after` |
+| [doubt](../04_Dialogue_Database/recruit_sayra.md#node-doubt) | `morning` 2번; `tell_after` 2번 | 「손은 봤어. 안 번져.」 사이라가 당신을 봅니다. 활을 겨눌 때의 눈입니다. 「근데 너희가 한 일도 들었거든. 낙인 때문이 아니라 그냥 그런 놈들이면, 그건 내가 뭘 봐야 알아?」 | `join`, `leave` |
+| [tell_after](../04_Dialogue_Database/recruit_sayra.md#node-tell_after) | `morning` 3번 | 「[sad]…못 해. 아직은.[/sad]」 사이라가 장갑 낀 손을 겨드랑이에 끼웁니다. 「한 명으로는 안 믿으셔. 하룻밤으로도. 더 오래 보고, 그다음에. [slow]그때까지는 가까이 있어야 돼.[/slow]」 | `doubt`, `join`, `leave` |
+| [join](../04_Dialogue_Database/recruit_sayra.md#node-join) | `morning` 1번; `doubt` 1번; `tell_after` 1번 | 「좋아. 활은 내가 들게. 뭐가 됐든… 쏠 때 쏘는 사람 하나는 있어야 하니까.」 사이라가 일어나 불가로 옵니다. 세 걸음, 두 걸음. 그러고는 불을 쬐는 법을 잊은 사람처럼 손을 어정쩡하게 내밉니다. | 끝 |
+| [leave](../04_Dialogue_Database/recruit_sayra.md#node-leave) | `greet` 4번; `morning` 4번; `doubt` 2번; `tell_after` 3번 | 「[sad]…그래. 맞는 말이네.[/sad]」 사이라가 장갑을 고쳐 끼고 어둠 속으로 물러납니다. | 끝 |
 
 ### 대화 ashcloak_ambush
 

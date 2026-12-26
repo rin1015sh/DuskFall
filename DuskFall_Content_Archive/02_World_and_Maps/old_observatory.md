@@ -156,13 +156,13 @@
 
 ### 조우 덧붙임(증원·정예·전리품)
 
-**ob_stacks** 구역 「stacks」 `data/content/encounters.json:114`
+**ob_stacks** 구역 「stacks」 `data/content/encounters.json:111`
 
 - 어려운 난이도 정예 배율 {"hp": 1.15, "dmg": 1.3, "hit": 1}
 - 3라운드 증원(난이도 normal 이상, `stacks_mage_0`가 살아 있으면): 황혼 물든 마법사 ×1 — 예고 「마법사 하나가 서가를 두드립니다. 그자를 쓰러뜨리지 않으면 뒤에서 하나가 더 나옵니다」 → 「서가 뒤에서 마법사가 나타납니다」
 - 전리품: [예리한 학자의 모자](../07_Item_and_Equipment_Database/magic_accessories.md#keen_scholars_cap) — `stacks_mage_0`가 지님
 
-**ob_calc** 구역 「calc_room」 `data/content/encounters.json:120`
+**ob_calc** 구역 「calc_room」 `data/content/encounters.json:117`
 
 - 어려운 난이도 정예 배율 {"hp": 1.05, "dmg": 1.1, "hit": 0}
 - 3라운드 증원(난이도 hard 이상, `osrel`가 살아 있으면): 황혼 물든 마법사 ×1 — 예고 「오스렐이 탁자를 내리칩니다. 오스렐을 쓰러뜨리지 않으면 제자가 뛰어옵니다」 → 「계산실로 마법사가 뛰어듭니다」

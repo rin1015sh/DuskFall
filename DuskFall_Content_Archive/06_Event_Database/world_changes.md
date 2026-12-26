@@ -1,20 +1,35 @@
 # 맵 변화·종·낙인·결말
 
-172개. 원본 JSON: [events.json](events.json)
+187개. 원본 JSON: [events.json](events.json)
 
-## 무너진 초소
+## 초소 지하 감방
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 맵 변화 | 깃발 `knows_cave_chest`이(가) 켜지면 | `knows_cave_chest` | 지도 표시 「식량 상자(열쇠 없음)」 | — | — | `data/maps/fallen_watch.json:90` |
-| 맵 변화 | 깃발 `knows_cave_ledge`이(가) 켜지면 | `knows_cave_ledge` | 지도 표시 「바위 턱의 숨은 고블린」 | — | — | `data/maps/fallen_watch.json:91` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `watch_rope_down` | 배경 `cave_shaft`(shaft) — 이 나타남 | — | — | `data/maps/fallen_watch.json:571` |
+| 맵 변화 | 깃발 `tc_cell_open`이(가) 켜지면 | `tc_cell_open` | 자물쇠 열림 cell_a; 지도 표시 「열린 감방 문」 | — | — | `data/maps/tithe_cells.json:116` |
 
 ## 잿개울 골짜기
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 화면 변화(그림만) | 조건이 맞는 동안 | `goblins_resettled` | 이야기 장면 `settled_in` 칸 [19, 116] | — | — | `data/maps/ashbrook_vale.json:133` |
+| 맵 변화 | 깃발 `knows_wagon_chest`이(가) 켜지면 | `knows_wagon_chest` | 지도 표시 「식량 궤짝(잠김)」 | — | — | `data/maps/ashbrook_vale.json:120` |
+| 맵 변화 | 깃발 `wagon_latch_known`이(가) 켜지면 | `wagon_latch_known` | 자물쇠 열림 wagon_chest | — | — | `data/maps/ashbrook_vale.json:121` |
+| 맵 변화 | 깃발 `knows_brush_goblin`이(가) 켜지면 | `knows_brush_goblin` | 지도 표시 「덤불에 숨은 고블린」 | — | — | `data/maps/ashbrook_vale.json:122` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `torvan_met` | 이야기 장면 `refugee_grave` 칸 [83, 102] | — | — | `data/maps/ashbrook_vale.json:143` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `torvan_graves_done` | 이야기 장면 `refugee_grave` 칸 [86, 102] | — | — | `data/maps/ashbrook_vale.json:144` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [75, 105] | — | — | `data/maps/ashbrook_vale.json:145` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [75, 105] | — | — | `data/maps/ashbrook_vale.json:146` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [78, 104] | — | — | `data/maps/ashbrook_vale.json:147` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [78, 104] | — | — | `data/maps/ashbrook_vale.json:148` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [81, 106] | — | — | `data/maps/ashbrook_vale.json:149` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [81, 106] | — | — | `data/maps/ashbrook_vale.json:150` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [75, 114] | — | — | `data/maps/ashbrook_vale.json:151` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [75, 114] | — | — | `data/maps/ashbrook_vale.json:152` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [78, 115] | — | — | `data/maps/ashbrook_vale.json:153` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [78, 115] | — | — | `data/maps/ashbrook_vale.json:154` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [81, 113] | — | — | `data/maps/ashbrook_vale.json:155` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [81, 113] | — | — | `data/maps/ashbrook_vale.json:156` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `goblins_resettled` | 이야기 장면 `settled_in` 칸 [19, 116] | — | — | `data/maps/ashbrook_vale.json:164` |
 
 ## 언덕길
 

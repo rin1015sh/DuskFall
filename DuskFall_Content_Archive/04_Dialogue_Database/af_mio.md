@@ -63,10 +63,10 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | [브루나] (브루나가 이마에 손등을 댄다) | [동행: bruna] 그리고 꺼짐(`mio_met`) | → [bruna](#node-bruna) | 구현 완료 — 줄거리 시뮬레이션(alt, x_rite, x_walk) · 엔진 실행 | `20` |
-| 2 | 엄마랑 여기까지 걸어왔어? 왜? | — | → [why](#node-why) | 구현 완료 — 줄거리 시뮬레이션(alt, x_rite, x_walk) · 엔진 실행 | `31` |
-| 3 | 종 치는 법은 배웠어? | `mio_met` 그리고 꺼짐(`mio_keeps_bell`) | → [bell](#node-bell) | 구현 완료 — 줄거리 시뮬레이션(alt, x_rite, x_walk) · 엔진 실행 | `38` |
-| 4 | 이마 식었네. 다행이다. | — | → [bye](#node-bye) | 구현 완료 — 줄거리 시뮬레이션(alt, x_rite, x_walk) · 엔진 실행 | `49` |
+| 1 | [브루나] (브루나가 이마에 손등을 댄다) | [동행: bruna] 그리고 꺼짐(`mio_met`) | → [bruna](#node-bruna) | 구현 완료 — 줄거리 시뮬레이션(alt, fight, king, seat, x_rite, x_walk) · 엔진 실행 | `20` |
+| 2 | 엄마랑 여기까지 걸어왔어? 왜? | — | → [why](#node-why) | 구현 완료 — 줄거리 시뮬레이션(alt, fight, king, seat, x_erase, x_rite, x_walk) · 엔진 실행 | `31` |
+| 3 | 종 치는 법은 배웠어? | `mio_met` 그리고 꺼짐(`mio_keeps_bell`) | → [bell](#node-bell) | 구현 완료 — 줄거리 시뮬레이션(alt, fight, king, seat, x_rite, x_walk) · 엔진 실행 | `38` |
+| 4 | 이마 식었네. 다행이다. | — | → [bye](#node-bye) | 구현 완료 — 줄거리 시뮬레이션(alt, fight, king, seat, x_erase, x_rite, x_walk) · 엔진 실행 | `49` |
 
 ### node why
 
@@ -76,7 +76,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 글쎄. 그건 종 주인한테 물어봐야겠는데. | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, x_rite, x_walk) · 엔진 실행 | `65` |
+| 1 | 글쎄. 그건 종 주인한테 물어봐야겠는데. | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, fight, king, seat, x_erase, x_rite, x_walk) · 엔진 실행 | `65` |
 
 ### node bruna
 
@@ -88,7 +88,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 그 차례, 천천히 왔으면 좋겠네요. | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, x_rite, x_walk) · 엔진 실행 | `74` |
+| 1 | 그 차례, 천천히 왔으면 좋겠네요. | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, fight, king, seat, x_rite, x_walk) · 엔진 실행 | `74` |
 
 ### node bell
 
@@ -98,7 +98,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 미오가 하면 되겠네요. 끝까지 손을 안 떼니까. | — | → [keeper](#node-keeper) | 구현 완료 — 줄거리 시뮬레이션(alt, x_rite, x_walk) · 엔진 실행 | `82` |
+| 1 | 미오가 하면 되겠네요. 끝까지 손을 안 떼니까. | — | → [keeper](#node-keeper) | 구현 완료 — 줄거리 시뮬레이션(alt, fight, king, seat, x_rite, x_walk) · 엔진 실행 | `82` |
 | 2 | 아이한테는 너무 무거운 일이에요. 어른이 하세요. | — | → [grown](#node-grown) | 구현 완료 — 엔진 실행 | `89` |
 
 ### node keeper

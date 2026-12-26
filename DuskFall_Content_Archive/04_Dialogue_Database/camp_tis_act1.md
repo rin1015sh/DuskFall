@@ -8,7 +8,7 @@
 | 맵 | 맵과 무관 |
 | 태도 | friendly |
 | 규모 | 노드 9 · 선택지 15(조건 5, 판정 0) · 끝 1 |
-| 실행 확인 | 엔진에서 선택지 15/15 실행, 줄거리 시뮬레이션이 노드 6/9 방문 |
+| 실행 확인 | 엔진에서 선택지 15/15 실행, 줄거리 시뮬레이션이 노드 7/9 방문 |
 | 원본 | `data/dialogues/camp_tis_act1.json` |
 | 기획 메모(원본 note_ko) | 1막 캠프 대화(티스). |
 
@@ -71,12 +71,12 @@ flowchart TD
 |---|---|---|---|---|---|
 | 1 | 목소리 흉내, 언제부터 했어? | — | → [father](#node-father) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `27` |
 | 2 | 이다 씨 남편 목소리… 그거 뭐였어? | `tis_widow_voiced` | → [voiced](#node-voiced) | 구현 완료 — 엔진 실행 | `34` |
-| 3 | 이다 씨한테 사실대로 말했잖아. 후련해? | `tis_widow_told` | → [told](#node-told) | 구현 완료 — 줄거리 시뮬레이션(alt, black, x_erase) · 엔진 실행 | `44` |
-| 4 | 협박한 거, 미안해. | `tis_coerced` | → [coerced](#node-coerced) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `54` |
-| 5 | 산적 자루는 왜 털었어? 걸리면 죽었을 텐데. | `tis_covered` | → [covered](#node-covered) | 구현 완료 — 엔진 실행 | `64` |
+| 3 | 이다 씨한테 사실대로 말했잖아. 후련해? | `tis_widow_told` | → [told](#node-told) | 구현 완료 — 줄거리 시뮬레이션(talk) · 엔진 실행 | `44` |
+| 4 | 협박한 거, 미안해. | `tis_coerced` | → [coerced](#node-coerced) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, x_erase, x_rite, x_walk) · 엔진 실행 | `54` |
+| 5 | 산적 자루는 왜 털었어? 걸리면 죽었을 텐데. | `tis_covered` | → [covered](#node-covered) | 구현 완료 — 줄거리 시뮬레이션(talk) · 엔진 실행 | `64` |
 | 6 | 내 거짓말이 그렇게 형편없었어? | `tis_outconned` | → [outconned](#node-outconned) | 구현 완료 — 엔진 실행 | `74` |
 | 7 | 점쟁이님, 내일 날씨는요? | — | → [daily](#node-daily) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `84` |
-| 8 | 그만 자자. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `91` |
+| 8 | 그만 자자. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `91` |
 
 ### node father
 
@@ -110,7 +110,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, x_erase) · 엔진 실행 | `151` |
+| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(talk) · 엔진 실행 | `151` |
 
 ### node coerced
 
@@ -120,7 +120,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `167` |
+| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, x_erase, x_rite, x_walk) · 엔진 실행 | `167` |
 
 ### node covered
 
@@ -130,7 +130,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `183` |
+| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(talk) · 엔진 실행 | `183` |
 
 ### node outconned
 

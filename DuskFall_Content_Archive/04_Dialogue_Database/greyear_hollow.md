@@ -8,7 +8,7 @@
 | 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 | 태도 | hostile |
 | 규모 | 노드 15 · 선택지 22(조건 7, 판정 6) · 끝 5 |
-| 실행 확인 | 엔진에서 선택지 22/22 실행, 줄거리 시뮬레이션이 노드 8/15 방문 |
+| 실행 확인 | 엔진에서 선택지 22/22 실행, 줄거리 시뮬레이션이 노드 11/15 방문 |
 | 원본 | `data/dialogues/greyear_hollow.json` |
 | 기획 메모(원본 note_ko) | [1-11] 움푹 땅 회색귀 고블린 무리의 늙은 이야기꾼 니브. B1-2: 정착(goblins_resettled)·팔기(goblins_sold)·쫓기(goblins_scattered)·전투(goblins_slain). |
 
@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [이야기꾼 니브](../03_NPC_Database/hollow_boss.md)에게 말 걸기(칸 30,41) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:86` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [이야기꾼 니브](../03_NPC_Database/hollow_boss.md)에게 말 걸기(칸 30,41) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:93` |
 
 ## 시작 노드
 
@@ -106,9 +106,9 @@ flowchart TD
 | 2 | 왜 여기 숨어 있어요? | — | → [why](#node-why) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, x_erase) · 엔진 실행 | `12` |
 | 3 | 버섯굴의 회색귀 부족이군요. 동쪽 국경 너머의. | `greyear_origin_known` | → [known](#node-known) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, x_erase) · 엔진 실행 | `13` |
 | 4 | 싸울 수 있는 건 몇 안 되네요. 우리도 싸울 생각 없어요. | `hollow_hungry` | → [calm](#node-calm) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, x_erase) · 엔진 실행 | `14` |
-| 5 | 남쪽에 불탄 농가가 비어 있어요. 거기라면 살 수 있을 거예요. | 🎲 설득(매력) DC 15 | 성공 → [resettle](#node-resettle)<br>실패 → [refuse](#node-refuse) | 구현 완료 — 줄거리 시뮬레이션(x_rite)* · 엔진 실행 | `15` |
-| 6 | 농가에 지하실이 있어요. 해도 안 들고 축축하고, 버섯한텐 딱이에요. | `greyear_story_heard`<br>🎲 설득(매력) DC 11 | 성공 → [resettle](#node-resettle)<br>실패 → [refuse](#node-refuse) | 구현 완료 — 줄거리 시뮬레이션(x_rite)* · 엔진 실행 | `16` |
-| 7 | 바르탄 영주가 일꾼을 구한대요. 밥은 준다던데요. | `vartan_recruiter_met` | → [sold_offer](#node-sold_offer) | 구현 완료 — 엔진 실행 | `17` |
+| 5 | 남쪽에 불탄 농가가 비어 있어요. 거기라면 살 수 있을 거예요. | 🎲 설득(매력) DC 15 | 성공 → [resettle](#node-resettle)<br>실패 → [refuse](#node-refuse) | 구현 완료 — 엔진 실행 | `15` |
+| 6 | 농가에 지하실이 있어요. 해도 안 들고 축축하고, 버섯한텐 딱이에요. | `greyear_story_heard`<br>🎲 설득(매력) DC 11 | 성공 → [resettle](#node-resettle)<br>실패 → [refuse](#node-refuse) | 구현 완료 — 엔진 실행 | `16` |
+| 7 | 바르탄 영주가 일꾼을 구한대요. 밥은 준다던데요. | `vartan_recruiter_met` | → [sold_offer](#node-sold_offer) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, x_erase, x_rite) · 엔진 실행 | `17` |
 | 8 | 이 골짜기에서 나가. 지금 당장. | 🎲 위협(매력) DC 14 | 성공 → [scatter](#node-scatter)<br>실패 → [fight](#node-fight)<br>실패 대답: 니브는 당신의 고함에 눈도 깜빡하지 않습니다. 「나가라는 말은 저녁한테 먼저 들었다. 너는 저녁보다 안 무섭다. 아기들, 뒤로 가서 눈 감아라. [red]선 채로 굳어라, 키 큰 것.[/red]」 | 구현 완료 — 줄거리 시뮬레이션(dead, fight, x_erase, x_walk)* · 엔진 실행 | `18` |
 | 9 | 이야기는 됐어, 할멈. 칼 들어. | — | → [fight](#node-fight) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, x_erase)* · 엔진 실행 | `19` |
 | 10 | 그 항아리, 종균이죠? 흙을 말리면 안 돼요. 그늘에 두고 물을 하루 두 번. | ([직업: druid] 또는 [직업: ranger] 또는 [숙련: nature]) 그리고 꺼짐(`tl_spores_said`) | → [tl_spores](#node-tl_spores) | 구현 완료 — 엔진 실행 | `20` |
@@ -183,8 +183,8 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 사슬은 없어요. 일하면 밥이 나오고요. | 🎲 기만(매력) DC 12 | 성공 → [sold](#node-sold)<br>실패 → [fight](#node-fight)<br>실패 대답: 니브가 당신의 눈을 빤히 들여다봅니다. 「[stern][slow]대답하기 전에 숨을 한 번 골랐다.[/slow] 사슬이 있구나. 우리 아기들 발목에 맞는 걸로. 아기들, 뒤로 가서 눈 감아라. [red]선 채로 굳어라, 키 큰 것.[/red][/stern]」 | 구현 완료 — 엔진 실행 | `41` |
-| 2 | …사실은 몰라요. 사슬이 있을지도 몰라요. | — | → [refuse_truth](#node-refuse_truth) | 구현 완료 — 엔진 실행 | `42` |
+| 1 | 사슬은 없어요. 일하면 밥이 나오고요. | 🎲 기만(매력) DC 12 | 성공 → [sold](#node-sold)<br>실패 → [fight](#node-fight)<br>실패 대답: 니브가 당신의 눈을 빤히 들여다봅니다. 「[stern][slow]대답하기 전에 숨을 한 번 골랐다.[/slow] 사슬이 있구나. 우리 아기들 발목에 맞는 걸로. 아기들, 뒤로 가서 눈 감아라. [red]선 채로 굳어라, 키 큰 것.[/red][/stern]」 | 구현 완료 — 줄거리 시뮬레이션(x_rite) · 엔진 실행 | `41` |
+| 2 | …사실은 몰라요. 사슬이 있을지도 몰라요. | — | → [refuse_truth](#node-refuse_truth) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, x_erase) · 엔진 실행 | `42` |
 
 ### node sold
 
@@ -202,7 +202,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `46` |
+| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, x_erase) · 엔진 실행 | `46` |
 
 ### node scatter
 
@@ -267,7 +267,7 @@ flowchart TD
 | [`hollow_hungry`](../10_World_State_and_Flags/flags_ghij.md#hollow_hungry) | 이 대화 안에서만 쓰임 |
 | [`greyear_origin_known`](../10_World_State_and_Flags/flags_ghij.md#greyear_origin_known) | 이 대화 안에서만 쓰임 |
 | [`greyear_story_heard`](../10_World_State_and_Flags/flags_ghij.md#greyear_story_heard) | 퀘스트 [움푹 땅의 회색귀](../05_Quest_Database/ashbrook_hollow.md) — 퀘스트 단계 story |
-| [`goblins_resettled`](../10_World_State_and_Flags/flags_ghij.md#goblins_resettled) | 대화 [calledan_inn_halda/greet](../04_Dialogue_Database/calledan_inn_halda.md#node-greet) 선택지 4 — 선택지 조건<br>대화 [calledan_inn_merchant/greet](../04_Dialogue_Database/calledan_inn_merchant.md#node-greet) 선택지 4 — 선택지 조건<br>대화 [calledan_inn_orel/greet](../04_Dialogue_Database/calledan_inn_orel.md#node-greet) 선택지 5 — 선택지 조건<br>[잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [고블린 전사](../03_NPC_Database/_groups.md#ashbrook_valefarm_settler_a)(`farm_settler_a`) — 인물·적 등장 조건<br>[잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [고블린 전사](../03_NPC_Database/_groups.md#ashbrook_valefarm_settler_a)(`farm_settler_b`) — 인물·적 등장 조건<br>[잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [고블린 전사](../03_NPC_Database/_groups.md#ashbrook_valefarm_settler_a)(`farm_settler_c`) — 인물·적 등장 조건<br>[잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 화면 `story7` — 바닥 이야기 장면이 나타남<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak_well`) — 인물·적 등장 조건<br>퀘스트 [움푹 땅의 회색귀](../05_Quest_Database/ashbrook_hollow.md) — 퀘스트 단계 resettled (완료)<br>에필로그 `regions/greyears` — 에필로그 장면<br>종 `bell_2` — 종소식 조건<br>사건 장부 `d_goblins_resettled` — 사건 장부 |
+| [`goblins_resettled`](../10_World_State_and_Flags/flags_ghij.md#goblins_resettled) | 대화 [calledan_inn_halda/greet](../04_Dialogue_Database/calledan_inn_halda.md#node-greet) 선택지 4 — 선택지 조건<br>대화 [calledan_inn_merchant/greet](../04_Dialogue_Database/calledan_inn_merchant.md#node-greet) 선택지 4 — 선택지 조건<br>대화 [calledan_inn_orel/greet](../04_Dialogue_Database/calledan_inn_orel.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [recruit_bruna/terms](../04_Dialogue_Database/recruit_bruna.md#node-terms) 선택지 2 — 선택지 조건<br>대화 [recruit_bruna/waiting](../04_Dialogue_Database/recruit_bruna.md#node-waiting) 선택지 4 — 선택지 조건<br>[잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [고블린 전사](../03_NPC_Database/_groups.md#ashbrook_valefarm_settler_a)(`farm_settler_a`) — 인물·적 등장 조건<br>[잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [고블린 전사](../03_NPC_Database/_groups.md#ashbrook_valefarm_settler_a)(`farm_settler_b`) — 인물·적 등장 조건<br>[잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [고블린 전사](../03_NPC_Database/_groups.md#ashbrook_valefarm_settler_a)(`farm_settler_c`) — 인물·적 등장 조건<br>[잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 화면 `story23` — 바닥 이야기 장면이 나타남<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak_well`) — 인물·적 등장 조건<br>퀘스트 [움푹 땅의 회색귀](../05_Quest_Database/ashbrook_hollow.md) — 퀘스트 단계 resettled (완료)<br>에필로그 `regions/greyears` — 에필로그 장면<br>종 `bell_2` — 종소식 조건<br>사건 장부 `d_goblins_resettled` — 사건 장부 |
 | [`goblins_sold`](../10_World_State_and_Flags/flags_ghij.md#goblins_sold) | 대화 [abbess_serei/shelter](../04_Dialogue_Database/abbess_serei.md#node-shelter) 선택지 3 — 선택지 조건<br>[저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 살펴보기 줄 끝의 작은 형체들 `greyears_frozen` — 살펴보기 조건<br>[바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [사슬에 묶인 회색귀](../03_NPC_Database/_groups.md#vartan_marchchained_greyear_0)(`chained_greyear_0`) — 인물·적 등장 조건<br>[바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [사슬에 묶인 회색귀](../03_NPC_Database/_groups.md#vartan_marchchained_greyear_0)(`chained_greyear_1`) — 인물·적 등장 조건<br>[바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [사슬에 묶인 회색귀](../03_NPC_Database/_groups.md#vartan_marchchained_greyear_0)(`chained_greyear_2`) — 인물·적 등장 조건<br>[바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 사슬에 묶인 회색귀 `chained_greyears` — 살펴보기 조건<br>퀘스트 [움푹 땅의 회색귀](../05_Quest_Database/ashbrook_hollow.md) — 퀘스트 단계 sold (완료)<br>에필로그 `regions/greyears_wake` — 에필로그 장면<br>종 `bell_2` — 종소식 조건<br>사건 장부 `d_goblins_sold` — 사건 장부 |
 | [`goblins_scattered`](../10_World_State_and_Flags/flags_ghij.md#goblins_scattered) | [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_0`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_1`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_2`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_3`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 굶어 쓰러진 자리 `starved_camp` — 살펴보기 조건<br>퀘스트 [움푹 땅의 회색귀](../05_Quest_Database/ashbrook_hollow.md) — 퀘스트 단계 scattered (완료)<br>사건 장부 `d_goblins_scattered` — 사건 장부 |
 | [`goblins_slain`](../10_World_State_and_Flags/flags_ghij.md#goblins_slain) | [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_0`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_1`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_2`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_3`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 굶어 쓰러진 자리 `starved_camp` — 살펴보기 조건<br>퀘스트 [움푹 땅의 회색귀](../05_Quest_Database/ashbrook_hollow.md) — 퀘스트 단계 slain<br>종 `bell_2` — 종소식 조건 |

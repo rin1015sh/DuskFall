@@ -33,7 +33,7 @@
    "fight"
   ],
   "why": "",
-  "key": "{\"dialogue\": \"tithe_night\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"vartan_march\", \"npc\": \"odric\", \"recruit\": [], \"steps\": [{\"i\": 5, \"node\": \"greet\", \"roll\": 0}]}"
+  "key": "{\"dialogue\": \"tithe_night\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"vartan_march\", \"npc\": \"odric\", \"recruit\": [], \"steps\": [{\"i\": 6, \"node\": \"greet\", \"roll\": 0}]}"
  },
  {
   "fight": false,
@@ -45,7 +45,7 @@
    "given"
   ],
   "why": "",
-  "key": "{\"dialogue\": \"tithe_night\", \"etc\": false, \"expect\": [\"act1_refugees_given\"], \"flags\": [], \"map\": \"vartan_march\", \"npc\": \"odric\", \"recruit\": [], \"steps\": [{\"i\": 4, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"help\", \"roll\": 0}]}"
+  "key": "{\"dialogue\": \"tithe_night\", \"etc\": false, \"expect\": [\"act1_refugees_given\"], \"flags\": [], \"map\": \"vartan_march\", \"npc\": \"odric\", \"recruit\": [], \"steps\": [{\"i\": 5, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"help\", \"roll\": 0}]}"
  },
  {
   "fight": false,
@@ -1285,7 +1285,7 @@
    "angry"
   ],
   "why": "",
-  "key": "{\"dialogue\": \"goblin_toll\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"fallen_watch\", \"npc\": \"camp_boss\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 1}]}"
+  "key": "{\"dialogue\": \"goblin_toll\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"ashbrook_vale\", \"npc\": \"grushak\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 1}]}"
  },
  {
   "fight": true,
@@ -1296,7 +1296,7 @@
    "fight"
   ],
   "why": "",
-  "key": "{\"dialogue\": \"goblin_toll\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"fallen_watch\", \"npc\": \"camp_boss\", \"recruit\": [], \"steps\": [{\"i\": 6, \"node\": \"greet\", \"roll\": 0}]}"
+  "key": "{\"dialogue\": \"goblin_toll\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"ashbrook_vale\", \"npc\": \"grushak\", \"recruit\": [], \"steps\": [{\"i\": 6, \"node\": \"greet\", \"roll\": 0}]}"
  },
  {
   "fight": false,
@@ -1308,7 +1308,7 @@
    "deal"
   ],
   "why": "",
-  "key": "{\"dialogue\": \"goblin_toll\", \"etc\": false, \"expect\": [\"goblin_toll_passed\", \"goblins_fed_watch\"], \"flags\": [\"goblin_starving\"], \"map\": \"fallen_watch\", \"npc\": \"camp_boss\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"hungry\", \"roll\": 20}]}"
+  "key": "{\"dialogue\": \"goblin_toll\", \"etc\": false, \"expect\": [\"goblin_toll_passed\", \"goblins_fed_watch\"], \"flags\": [\"goblin_starving\"], \"map\": \"ashbrook_vale\", \"npc\": \"grushak\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"hungry\", \"roll\": 20}]}"
  },
  {
   "fight": false,
@@ -1320,7 +1320,7 @@
    "fed"
   ],
   "why": "",
-  "key": "{\"dialogue\": \"goblin_toll\", \"etc\": false, \"expect\": [\"goblin_toll_passed\", \"goblins_fed_watch\"], \"flags\": [\"goblin_starving\"], \"map\": \"fallen_watch\", \"npc\": \"camp_boss\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}, {\"i\": 1, \"node\": \"hungry\", \"roll\": 0}]}"
+  "key": "{\"dialogue\": \"goblin_toll\", \"etc\": false, \"expect\": [\"goblin_toll_passed\", \"goblins_fed_watch\"], \"flags\": [\"goblin_starving\"], \"map\": \"ashbrook_vale\", \"npc\": \"grushak\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}, {\"i\": 1, \"node\": \"hungry\", \"roll\": 0}]}"
  },
  {
   "fight": false,
@@ -1331,7 +1331,7 @@
    "let_pass"
   ],
   "why": "",
-  "key": "{\"dialogue\": \"goblin_toll\", \"etc\": false, \"expect\": [\"goblin_toll_passed\"], \"flags\": [], \"map\": \"fallen_watch\", \"npc\": \"camp_boss\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 20}]}"
+  "key": "{\"dialogue\": \"goblin_toll\", \"etc\": false, \"expect\": [\"goblin_toll_passed\"], \"flags\": [], \"map\": \"ashbrook_vale\", \"npc\": \"grushak\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 20}]}"
  },
  {
   "fight": false,
@@ -1342,7 +1342,7 @@
    "flee"
   ],
   "why": "",
-  "key": "{\"dialogue\": \"goblin_toll\", \"etc\": false, \"expect\": [\"goblin_toll_passed\", \"knows_cave_ledge\"], \"flags\": [\"goblin_bluffing\"], \"map\": \"fallen_watch\", \"npc\": \"camp_boss\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"greet\", \"roll\": 20}]}"
+  "key": "{\"dialogue\": \"goblin_toll\", \"etc\": false, \"expect\": [\"goblin_toll_passed\", \"knows_brush_goblin\"], \"flags\": [\"goblin_bluffing\"], \"map\": \"ashbrook_vale\", \"npc\": \"grushak\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"greet\", \"roll\": 20}]}"
  },
  {
   "fight": false,
@@ -1353,7 +1353,7 @@
    "paid"
   ],
   "why": "",
-  "key": "{\"dialogue\": \"goblin_toll\", \"etc\": false, \"expect\": [\"goblin_toll_passed\"], \"flags\": [], \"map\": \"fallen_watch\", \"npc\": \"camp_boss\", \"recruit\": [], \"steps\": [{\"i\": 5, \"node\": \"greet\", \"roll\": 0}]}"
+  "key": "{\"dialogue\": \"goblin_toll\", \"etc\": false, \"expect\": [\"goblin_toll_passed\"], \"flags\": [], \"map\": \"ashbrook_vale\", \"npc\": \"grushak\", \"recruit\": [], \"steps\": [{\"i\": 5, \"node\": \"greet\", \"roll\": 0}]}"
  },
  {
   "id": "HP-057",
@@ -1362,7 +1362,7 @@
    "greet"
   ],
   "why": "greet의 10번 말이 안 보임",
-  "key": "{\"dialogue\": \"goblin_toll\", \"etc\": true, \"expect\": [\"goblin_toll_passed\"], \"flags\": [], \"map\": \"fallen_watch\", \"npc\": \"camp_boss\", \"recruit\": [], \"steps\": [{\"i\": 9, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"tl_short\", \"roll\": 0}]}"
+  "key": "{\"dialogue\": \"goblin_toll\", \"etc\": true, \"expect\": [\"goblin_toll_passed\"], \"flags\": [], \"map\": \"ashbrook_vale\", \"npc\": \"grushak\", \"recruit\": [], \"steps\": [{\"i\": 9, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"tl_short\", \"roll\": 0}]}"
  },
  {
   "fight": true,
@@ -1717,6 +1717,82 @@
   "ok": true,
   "path": [
    "greet",
+   "help",
+   "fight_prep"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"recruit_bruna\", \"etc\": false, \"expect\": [\"bruna_fight_together\"], \"flags\": [], \"map\": \"ashbrook_vale\", \"npc\": \"bruna\", \"recruit\": [], \"steps\": [{\"i\": 4, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"help\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-089",
+  "ok": true,
+  "path": [
+   "greet",
+   "song_offer",
+   "song_fail"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"recruit_bruna\", \"etc\": false, \"expect\": [\"bruna_fight_together\"], \"flags\": [\"knows_olune\"], \"map\": \"ashbrook_vale\", \"npc\": \"bruna\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"song_offer\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-090",
+  "ok": true,
+  "path": [
+   "still_up"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"recruit_bruna\", \"etc\": false, \"expect\": [], \"flags\": [\"bruna_fight_together\"], \"map\": \"ashbrook_vale\", \"npc\": \"bruna\", \"recruit\": [], \"steps\": []}"
+ },
+ {
+  "id": "HP-091",
+  "ok": false,
+  "path": [
+   "waiting"
+  ],
+  "why": "waiting의 3번 말이 안 보임",
+  "key": "{\"dialogue\": \"recruit_bruna\", \"etc\": true, \"expect\": [\"bruna_names_given\"], \"flags\": [\"bruna_asked\", \"bruna_names_found\"], \"map\": \"ashbrook_vale\", \"npc\": \"bruna\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"waiting\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-092",
+  "ok": true,
+  "path": [
+   "standoff",
+   "fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"recruit_torvan\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"ashbrook_vale\", \"npc\": \"torvan\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"standoff\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-093",
+  "ok": true,
+  "path": [
+   "standoff",
+   "let_talk"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"recruit_torvan\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"ashbrook_vale\", \"npc\": \"torvan\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"standoff\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-094",
+  "ok": true,
+  "path": [
+   "standoff",
+   "leave0"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"recruit_torvan\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"ashbrook_vale\", \"npc\": \"torvan\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"standoff\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-095",
+  "ok": true,
+  "path": [
+   "greet",
    "fight"
   ],
   "why": "",
@@ -1724,7 +1800,7 @@
  },
  {
   "fight": false,
-  "id": "HP-089",
+  "id": "HP-096",
   "ok": true,
   "path": [
    "greet",
@@ -1735,7 +1811,7 @@
  },
  {
   "fight": true,
-  "id": "HP-090",
+  "id": "HP-097",
   "ok": true,
   "path": [
    "greet",
@@ -1747,7 +1823,7 @@
  },
  {
   "fight": true,
-  "id": "HP-091",
+  "id": "HP-098",
   "ok": true,
   "path": [
    "greet",
@@ -1758,7 +1834,7 @@
  },
  {
   "fight": false,
-  "id": "HP-092",
+  "id": "HP-099",
   "ok": true,
   "path": [
    "greet",
@@ -1770,7 +1846,7 @@
  },
  {
   "fight": false,
-  "id": "HP-093",
+  "id": "HP-100",
   "ok": true,
   "path": [
    "greet",
@@ -1782,7 +1858,7 @@
  },
  {
   "fight": false,
-  "id": "HP-094",
+  "id": "HP-101",
   "ok": true,
   "path": [
    "greet",
@@ -1794,7 +1870,7 @@
  },
  {
   "fight": true,
-  "id": "HP-095",
+  "id": "HP-102",
   "ok": true,
   "path": [
    "greet",
@@ -1805,7 +1881,7 @@
  },
  {
   "fight": false,
-  "id": "HP-096",
+  "id": "HP-103",
   "ok": true,
   "path": [
    "greet",
@@ -1817,18 +1893,18 @@
  },
  {
   "fight": true,
-  "id": "HP-097",
+  "id": "HP-104",
   "ok": true,
   "path": [
    "greet",
    "fight"
   ],
   "why": "",
-  "key": "{\"dialogue\": \"tithe_night\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"vartan_march\", \"npc\": \"odric\", \"recruit\": [], \"steps\": [{\"i\": 5, \"node\": \"greet\", \"roll\": 0}]}"
+  "key": "{\"dialogue\": \"tithe_night\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"vartan_march\", \"npc\": \"odric\", \"recruit\": [], \"steps\": [{\"i\": 6, \"node\": \"greet\", \"roll\": 0}]}"
  },
  {
   "fight": false,
-  "id": "HP-098",
+  "id": "HP-105",
   "ok": true,
   "path": [
    "greet",
@@ -1840,7 +1916,7 @@
  },
  {
   "fight": false,
-  "id": "HP-099",
+  "id": "HP-106",
   "ok": true,
   "path": [
    "greet",
@@ -1848,11 +1924,11 @@
    "given"
   ],
   "why": "",
-  "key": "{\"dialogue\": \"tithe_night\", \"etc\": false, \"expect\": [\"act1_refugees_given\"], \"flags\": [], \"map\": \"vartan_march\", \"npc\": \"odric\", \"recruit\": [], \"steps\": [{\"i\": 4, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"help\", \"roll\": 0}]}"
+  "key": "{\"dialogue\": \"tithe_night\", \"etc\": false, \"expect\": [\"act1_refugees_given\"], \"flags\": [], \"map\": \"vartan_march\", \"npc\": \"odric\", \"recruit\": [], \"steps\": [{\"i\": 5, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"help\", \"roll\": 0}]}"
  },
  {
   "fight": false,
-  "id": "HP-100",
+  "id": "HP-107",
   "ok": true,
   "path": [
    "greet",
@@ -1865,7 +1941,7 @@
  },
  {
   "fight": false,
-  "id": "HP-101",
+  "id": "HP-108",
   "ok": true,
   "path": [
    "greet",
@@ -1878,7 +1954,7 @@
  },
  {
   "fight": true,
-  "id": "HP-102",
+  "id": "HP-109",
   "ok": true,
   "path": [
    "greet",
@@ -1889,7 +1965,7 @@
  },
  {
   "fight": false,
-  "id": "HP-103",
+  "id": "HP-110",
   "ok": true,
   "path": [
    "greet",
@@ -1901,7 +1977,7 @@
  },
  {
   "fight": false,
-  "id": "HP-104",
+  "id": "HP-111",
   "ok": true,
   "path": [
    "greet",
@@ -1914,7 +1990,7 @@
  },
  {
   "fight": false,
-  "id": "HP-105",
+  "id": "HP-112",
   "ok": true,
   "path": [
    "greet",
@@ -1925,7 +2001,7 @@
  },
  {
   "fight": true,
-  "id": "HP-106",
+  "id": "HP-113",
   "ok": true,
   "path": [
    "greet",
@@ -1936,7 +2012,7 @@
  },
  {
   "fight": true,
-  "id": "HP-107",
+  "id": "HP-114",
   "ok": true,
   "path": [
    "greet",
@@ -1955,7 +2031,7 @@
  },
  {
   "fight": false,
-  "id": "HP-108",
+  "id": "HP-115",
   "ok": true,
   "path": [
    "greet",
@@ -1974,7 +2050,7 @@
  },
  {
   "fight": false,
-  "id": "HP-109",
+  "id": "HP-116",
   "ok": true,
   "path": [
    "greet",

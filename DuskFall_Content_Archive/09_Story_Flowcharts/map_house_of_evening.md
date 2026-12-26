@@ -39,7 +39,7 @@ flowchart LR
   n24["저녁의 집 본원 살펴보기 줄 끝의 작은 형체들  greyear…<br/>살펴보기 성공"]:::dlg
   n25(["회색귀의 옛 굴<br/>시작"]):::quest
   n26(["house_cure_offered<br/>바르탄 영지에서"]):::flag
-  n27(["iren_recruited<br/>바르탄 영지에서"]):::flag
+  n27(["iren_recruited<br/>캠프에서"]):::flag
   n28(["act1_refugees_given<br/>바르탄 영지에서"]):::flag
   n29(["goblins_sold<br/>잿개울 골짜기에서"]):::flag
   n30(["iren_let_one_go<br/>바르탄 영지에서"]):::flag

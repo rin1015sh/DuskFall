@@ -1,42 +1,45 @@
 {
  "bugs": [],
- "end": "에필로그: sunset, gate_village, sanctuary, torvan_fallen, tis_7, isern_fallen, bruna_4, leonic_7, iren_9, scar",
+ "end": "에필로그: sunset, gate_village, sanctuary, torvan_fallen, tis_7, isern_fallen, bruna_4, leonic_7, iren_8, scar",
  "fights": [
-  "fallen_watch/cave 레벨 1: goblin_warrior x4",
-  "fallen_watch/clearing 레벨 1: goblin_boss x1, goblin_warrior x3",
-  "fallen_watch/cliff 레벨 1: goblin_warrior x4, ogre x2",
+  "tithe_cells/cell_row 레벨 1: tithe_collector x1",
+  "tithe_cells/guardroom 레벨 1: tithe_collector x2",
+  "tithe_cells/oil_store 레벨 1: bandit x1, tithe_collector x2",
+  "ashbrook_vale/south_road 레벨 2: goblin_minion x2, goblin_boss x1",
+  "ashbrook_vale/shrine 레벨 2: skeleton x2, zombie x4",
   "ashbrook_vale/farm 레벨 2: wolf x2",
   "ashbrook_vale/hollow 레벨 2: goblin_warrior x2, goblin_boss x1",
-  "ashbrook_vale/tower 레벨 2: bandit_captain x1, bandit x1",
-  "ashbrook_vale/grove 레벨 2: giant_spider x2",
+  "ashbrook_vale/tower 레벨 3: bandit_captain x1, bandit x1",
+  "ashbrook_vale/grove 레벨 3: giant_spider x2",
   "ember_road/ambush 레벨 3: sayra_bell x1",
   "ember_road/wolf_den 레벨 3: wolf x3, dire_wolf x1",
   "ember_road/wreck 레벨 4: long_shadow x4",
   "vartan_march/border_watch 레벨 4: amber_wraith x2, ghoul x1",
   "amber_fields/lamps 레벨 5: long_shadow x3, bell_crier x1",
-  "amber_fields/crater 레벨 5: ashcloak_veteran x2, amber_wraith x4",
+  "amber_fields/crater 레벨 5: amber_wraith x4, ashcloak_veteran x2",
   "amber_fields/royal_road 레벨 5: dusk_hound x3",
   "amber_fields/field_wraiths_a 레벨 5: amber_wraith x2, bell_crier x1",
   "amber_fields/field_wraiths_b 레벨 5: amber_wraith x4, wyvern x1",
   "house_of_evening/shelter 레벨 6: priest_acolyte x4, serei_dahm x1",
-  "house_of_evening/cloister 레벨 7: priest_acolyte x2, priest x2",
+  "house_of_evening/cloister 레벨 7: priest x2, priest_acolyte x2",
   "amber_fields/ashcloak_hunt 레벨 7: ashcloak_veteran x3",
   "old_observatory/stacks 레벨 7: dusk_mage x3",
-  "old_observatory/calc_room 레벨 7: osrel x1, dusk_mage x3",
-  "seventh_gate/square 레벨 7: ghoul x1, amber_wraith x4",
+  "old_observatory/calc_room 레벨 7: dusk_mage x3, osrel x1",
+  "seventh_gate/square 레벨 8: amber_wraith x4, ghoul x1",
   "seventh_gate/tower_stair 레벨 8: long_shadow x4",
   "olune_sanctum/cloister 레벨 8: amber_wraith x5",
   "olune_sanctum/bell_tower 레벨 8: amber_wraith x3, bell_keeper x1",
-  "amber_garden/garden 레벨 8: garden_keeper x6",
+  "amber_garden/garden 레벨 9: garden_keeper x6",
   "calledan/festival_street 레벨 9: amber_wraith x5, bell_crier x1",
   "calledan/square 레벨 9: priest x2",
-  "calledan/observatory_quarter 레벨 9: dusk_mage x5",
-  "calledan/gate_square 레벨 10: long_shadow x4, lamplighter x1",
+  "calledan/observatory_quarter 레벨 10: dusk_mage x5",
+  "calledan/gate_square 레벨 10: lamplighter x1, long_shadow x4",
   "calledan/sewer 레벨 10: deep_shadow x3, giant_spider x4",
   "calledan/west_tower 레벨 10: deep_shadow x5",
   "gnomon/hall 레벨 10: amber_wraith x4",
   "gnomon/gallery 레벨 11: court_mage x3, king_golem x1",
-  "gnomon/gnomon_top 레벨 11: vesperon x1"
+  "gnomon/gnomon_top 레벨 11: vesperon x1",
+  "gnomon/gnomon_top 레벨 12: iren_foe x1"
  ],
  "flags": [
   "act1_refugees_given",
@@ -51,9 +54,13 @@
   "bell_4",
   "bell_5",
   "bell_6",
+  "bruna_asked",
+  "bruna_fight_together",
   "bruna_goddess_released",
+  "bruna_graves_laid",
+  "bruna_met",
+  "bruna_names_given",
   "bruna_recruited",
-  "bruna_song_sung",
   "bruna_told_brewery",
   "bruna_voice_refused",
   "ca_lit_a",
@@ -67,6 +74,7 @@
   "cut_amber_arrive",
   "cut_calledan_arrive",
   "cut_calledan_gate",
+  "cut_cells_wake",
   "cut_ember_arrive",
   "cut_ember_ashcloaks",
   "cut_evening_arrive",
@@ -84,14 +92,11 @@
   "cut_seventh_arrive",
   "cut_seventh_falls",
   "cut_seventh_rine",
-  "cut_vale_arrive",
+  "cut_vale_from_below",
   "cut_vale_hollow",
   "cut_vartan_arrive",
   "cut_vartan_border",
   "cut_vartan_tithe",
-  "cut_watch_arrive",
-  "cut_watch_torvan",
-  "dead_grushak",
   "dead_hollow_boss",
   "dead_keeper_first",
   "dead_keeper_grandson",
@@ -121,30 +126,43 @@
   "gate_open",
   "goblins_slain",
   "got_bruna_mio_refused_ok_mio_mother",
-  "got_house_waiting_home_pilgrim_3",
+  "got_house_waiting_home_pilgrim_2",
+  "got_iren_convoy_let_go_iren",
   "got_iren_hospice_turned_iren",
-  "got_iren_tithe_withdrew_iren",
   "got_kiln_couple_bowls_kiln_man",
   "got_kiln_couple_bowls_kiln_wife",
   "got_marok_camp_tl_wind_marok",
   "got_olune_last_released",
-  "got_recruit_bruna_song_success_bruna",
+  "got_recruit_bruna_names_bruna",
+  "got_recruit_isern_whole_isern",
+  "got_recruit_tis_tc_gold_tis",
   "got_seventh_anchor_cut_kas",
   "got_tithe_night_given_odric",
   "greyear_story_heard",
+  "grushak_ran",
   "heard_ashbrook_healer",
   "heard_house_rumor",
   "heard_lord_sends",
   "house_cure_offered",
   "house_kept_freed",
   "house_truth_seen",
+  "iren_asked",
+  "iren_let_one_go",
+  "iren_mentioned_stars",
+  "iren_met",
+  "iren_recruited",
   "iren_told_illness",
   "iren_turned",
-  "iren_withdrew",
+  "isern_asked",
+  "isern_got_bridge",
+  "isern_got_farm",
+  "isern_got_shrine",
+  "isern_lines_done",
+  "isern_met",
   "isern_recruited",
+  "isern_shared_mark",
   "isern_told_maren",
   "kiln_message",
-  "knows_cave_chest",
   "knows_cut_hastens",
   "knows_dusk_handprint",
   "knows_seven_anchors",
@@ -152,12 +170,17 @@
   "knows_sunset_cost",
   "knows_vesperon_goal",
   "knows_vesperon_name",
+  "knows_wagon_chest",
   "knows_wick",
   "lamplighter_remembers",
   "last_night_seen",
+  "leonic_asked",
+  "leonic_met",
   "leonic_pact_glimpsed",
   "leonic_pact_mentioned",
+  "leonic_pressed",
   "leonic_recruited",
+  "leonic_secret_kept",
   "lg_answered",
   "lg_knock",
   "mark_spread_1",
@@ -166,6 +189,7 @@
   "marok_asked_cut",
   "met_iren",
   "night_bruna",
+  "night_iren",
   "ob_dome_open",
   "ob_ring_a",
   "ob_ring_b",
@@ -177,35 +201,63 @@
   "os_bell_w",
   "os_tower_hatch",
   "rr_hounds_done",
+  "sayra_met",
   "seen_ashcloak_ambush",
   "seen_ashcloak_hunt",
   "seen_calledan_arrival",
   "seen_calledan_factions",
   "seen_cloister_song",
+  "seen_iren_convoy",
   "seen_iren_hospice",
   "seen_lamplighter_bells",
   "seen_lg_well",
   "seen_shelter_threshold",
   "seen_sky_sinks",
+  "seen_tc_tis_exit",
   "seen_tithe_night",
   "serei_went_down",
   "seventh_anchor_cut",
   "sg_chain_down",
   "square_blocked",
+  "tc_asked_quake",
+  "tc_asked_where",
+  "tc_braced",
+  "tc_cell_open",
+  "tc_freed_corin",
+  "tc_gold_back",
+  "tc_prisoner",
+  "tc_tis_again",
+  "tc_tis_asked",
+  "tc_tis_gold",
+  "tc_tis_joined",
+  "tc_tis_met",
+  "tc_torvan_unaware",
+  "tc_wagon_said",
   "tis_coerced",
+  "tis_fled_toll",
   "tis_last_lie",
   "tis_last_night_seen",
+  "tis_met",
   "tis_recruited",
   "tis_told_father",
   "tl_ash_said",
   "tl_muster_said",
   "tl_spear_said",
   "tl_wind_said",
+  "torvan_asked",
+  "torvan_graves_done",
+  "torvan_horse_returned",
+  "torvan_knows_cargo",
+  "torvan_met",
   "torvan_recruited",
+  "torvan_told_freed",
+  "torvan_told_rine",
   "vartan_recruiter_met",
   "vesperon_defied",
   "vesperon_met",
   "vow_bruna",
+  "vow_iren",
+  "wagon_latch_known",
   "waiting_known",
   "waiting_sent_home",
   "cut_gnomon_arrive",
@@ -219,9 +271,14 @@
   "cut_gnomon_king",
   "vesperon_fight",
   "vow_kept_bruna",
+  "vow_kept_iren",
   "dead_vesperon",
   "act3_vesperon_fell",
   "bell_7",
+  "seen_iren_last",
+  "failed_iren_last_greet_0",
+  "iren_fought_last",
+  "dead_iren",
   "seen_bruna_bell",
   "bruna_rang_bell",
   "seen_last_bell",
@@ -233,65 +290,54 @@
  "rows": [
   {
    "gear": [],
-   "gold": 40,
+   "gold": 0,
    "level": 1,
-   "map": "fallen_watch",
+   "map": "tithe_cells",
    "party": [
-    "fighter",
-    "rogue"
+    "fighter"
    ],
-   "potions": 2,
+   "potions": 0,
    "rests": 0,
    "roster": [],
-   "supplies": 40,
+   "supplies": 0,
    "when": "arrive",
    "xp": 0,
    "xp_why": {}
   },
   {
-   "gear": [
-    "lookouts_shield"
-   ],
-   "gold": 421,
+   "gear": [],
+   "gold": 77,
    "level": 2,
-   "map": "fallen_watch",
+   "map": "tithe_cells",
    "party": [
-    "fighter",
-    "rogue",
-    "isern",
-    "torvan"
+    "fighter"
    ],
-   "potions": 6,
-   "rests": 3,
+   "potions": 7,
+   "rests": 0,
    "roster": [],
-   "supplies": 10,
+   "supplies": 50,
    "when": "leave",
-   "xp": 318,
+   "xp": 420,
    "xp_why": {
-    "구역 정리": 12,
-    "장소 발견": 30,
-    "전투": 276
+    "구역 정리": 80,
+    "장소 발견": 100,
+    "전투": 240
    }
   },
   {
-   "gear": [
-    "lookouts_shield"
-   ],
-   "gold": 421,
+   "gear": [],
+   "gold": 77,
    "level": 2,
    "map": "ashbrook_vale",
    "party": [
-    "fighter",
-    "rogue",
-    "isern",
-    "torvan"
+    "fighter"
    ],
-   "potions": 6,
-   "rests": 3,
+   "potions": 7,
+   "rests": 0,
    "roster": [],
-   "supplies": 10,
+   "supplies": 50,
    "when": "arrive",
-   "xp": 318,
+   "xp": 420,
    "xp_why": {}
   },
   {
@@ -305,30 +351,28 @@
     "rallying_warboard",
     "shortsword_plus_1"
    ],
-   "gold": 592,
+   "gold": 321,
    "level": 3,
    "map": "ashbrook_vale",
    "party": [
     "fighter",
-    "bruna",
     "isern",
-    "torvan"
+    "torvan",
+    "bruna"
    ],
-   "potions": 14,
-   "rests": 6,
-   "roster": [
-    "rogue",
-    "tis"
-   ],
-   "supplies": 0,
+   "potions": 16,
+   "rests": 3,
+   "roster": [],
+   "supplies": 90,
    "when": "leave",
-   "xp": 962,
+   "xp": 1395,
    "xp_why": {
-    "구역 정리": 65,
+    "구역 정리": 91,
     "대화": 130,
-    "장소 발견": 117,
-    "전투": 273,
-    "평화 해결": 59
+    "물리침": 52,
+    "장소 발견": 260,
+    "전투": 403,
+    "평화 해결": 39
    }
   },
   {
@@ -342,24 +386,21 @@
     "rallying_warboard",
     "shortsword_plus_1"
    ],
-   "gold": 592,
+   "gold": 321,
    "level": 3,
    "map": "ember_road",
    "party": [
     "fighter",
-    "bruna",
     "isern",
-    "torvan"
+    "torvan",
+    "bruna"
    ],
-   "potions": 14,
-   "rests": 6,
-   "roster": [
-    "rogue",
-    "tis"
-   ],
-   "supplies": 0,
+   "potions": 16,
+   "rests": 3,
+   "roster": [],
+   "supplies": 90,
    "when": "arrive",
-   "xp": 962,
+   "xp": 1395,
    "xp_why": {}
   },
   {
@@ -376,24 +417,21 @@
     "rallying_warboard",
     "shortsword_plus_1"
    ],
-   "gold": 822,
+   "gold": 551,
    "level": 4,
    "map": "ember_road",
    "party": [
     "fighter",
-    "bruna",
     "isern",
-    "torvan"
+    "torvan",
+    "bruna"
    ],
-   "potions": 20,
-   "rests": 7,
-   "roster": [
-    "rogue",
-    "tis"
-   ],
-   "supplies": 10,
+   "potions": 22,
+   "rests": 6,
+   "roster": [],
+   "supplies": 20,
    "when": "leave",
-   "xp": 3293,
+   "xp": 3726,
    "xp_why": {
     "구역 정리": 84,
     "대화": 420,
@@ -416,24 +454,21 @@
     "rallying_warboard",
     "shortsword_plus_1"
    ],
-   "gold": 822,
+   "gold": 551,
    "level": 4,
    "map": "vartan_march",
    "party": [
     "fighter",
-    "bruna",
     "isern",
-    "torvan"
+    "torvan",
+    "bruna"
    ],
-   "potions": 20,
-   "rests": 7,
-   "roster": [
-    "rogue",
-    "tis"
-   ],
-   "supplies": 10,
+   "potions": 22,
+   "rests": 6,
+   "roster": [],
+   "supplies": 20,
    "when": "arrive",
-   "xp": 3389,
+   "xp": 3822,
    "xp_why": {
     "구역 정리": 96
    }
@@ -454,28 +489,28 @@
     "shortsword_plus_1",
     "warding_loop_ring"
    ],
-   "gold": 1447,
+   "gold": 1176,
    "level": 5,
    "map": "vartan_march",
    "party": [
     "fighter",
-    "bruna",
     "isern",
-    "torvan"
+    "torvan",
+    "bruna"
    ],
-   "potions": 28,
-   "rests": 7,
+   "potions": 30,
+   "rests": 6,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "iren"
    ],
-   "supplies": 13,
+   "supplies": 23,
    "when": "leave",
-   "xp": 7733,
+   "xp": 7926,
    "xp_why": {
     "구역 정리": 48,
-    "대화": 960,
+    "대화": 720,
     "장소 발견": 2424,
     "전투": 912
    }
@@ -496,25 +531,25 @@
     "shortsword_plus_1",
     "warding_loop_ring"
    ],
-   "gold": 1447,
+   "gold": 1176,
    "level": 5,
    "map": "amber_fields",
    "party": [
     "fighter",
-    "bruna",
     "isern",
-    "torvan"
+    "torvan",
+    "bruna"
    ],
-   "potions": 28,
-   "rests": 7,
+   "potions": 30,
+   "rests": 6,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "iren"
    ],
-   "supplies": 13,
+   "supplies": 23,
    "when": "arrive",
-   "xp": 7823,
+   "xp": 8016,
    "xp_why": {
     "구역 정리": 90
    }
@@ -539,25 +574,25 @@
     "shortsword_plus_1",
     "warding_loop_ring"
    ],
-   "gold": 1838,
+   "gold": 1567,
    "level": 6,
    "map": "amber_fields",
    "party": [
     "fighter",
-    "bruna",
-    "isern",
-    "torvan"
+    "iren",
+    "torvan",
+    "bruna"
    ],
-   "potions": 32,
-   "rests": 7,
+   "potions": 34,
+   "rests": 6,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "isern"
    ],
-   "supplies": 13,
+   "supplies": 23,
    "when": "leave",
-   "xp": 14231,
+   "xp": 14424,
    "xp_why": {
     "구역 정리": 225,
     "장소 발견": 1395,
@@ -584,25 +619,25 @@
     "shortsword_plus_1",
     "warding_loop_ring"
    ],
-   "gold": 1838,
+   "gold": 1567,
    "level": 6,
    "map": "house_of_evening",
    "party": [
     "fighter",
-    "bruna",
-    "isern",
-    "torvan"
+    "iren",
+    "torvan",
+    "bruna"
    ],
-   "potions": 32,
-   "rests": 7,
+   "potions": 34,
+   "rests": 6,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "isern"
    ],
-   "supplies": 13,
+   "supplies": 23,
    "when": "arrive",
-   "xp": 14457,
+   "xp": 14650,
    "xp_why": {
     "구역 정리": 226
    }
@@ -629,28 +664,28 @@
     "shortsword_plus_1",
     "warding_loop_ring"
    ],
-   "gold": 1935,
+   "gold": 1664,
    "level": 7,
    "map": "house_of_evening",
    "party": [
     "fighter",
-    "bruna",
-    "isern",
-    "torvan"
+    "iren",
+    "torvan",
+    "bruna"
    ],
-   "potions": 34,
-   "rests": 7,
+   "potions": 36,
+   "rests": 6,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "isern"
    ],
-   "supplies": 13,
+   "supplies": 23,
    "when": "leave",
-   "xp": 23367,
+   "xp": 24079,
    "xp_why": {
     "대화": 1575,
-    "장소 발견": 2835,
+    "장소 발견": 3354,
     "전투": 4500
    }
   },
@@ -676,25 +711,25 @@
     "shortsword_plus_1",
     "warding_loop_ring"
    ],
-   "gold": 1935,
+   "gold": 1664,
    "level": 7,
    "map": "amber_fields",
    "party": [
     "fighter",
-    "bruna",
-    "isern",
-    "torvan"
+    "iren",
+    "torvan",
+    "bruna"
    ],
-   "potions": 34,
-   "rests": 7,
+   "potions": 36,
+   "rests": 6,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "isern"
    ],
-   "supplies": 13,
+   "supplies": 23,
    "when": "arrive",
-   "xp": 23367,
+   "xp": 24079,
    "xp_why": {}
   },
   {
@@ -719,25 +754,25 @@
     "shortsword_plus_1",
     "warding_loop_ring"
    ],
-   "gold": 1973,
+   "gold": 1702,
    "level": 7,
    "map": "amber_fields",
    "party": [
     "fighter",
-    "bruna",
-    "isern",
-    "torvan"
+    "iren",
+    "torvan",
+    "bruna"
    ],
-   "potions": 36,
-   "rests": 7,
+   "potions": 38,
+   "rests": 6,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "isern"
    ],
-   "supplies": 13,
+   "supplies": 23,
    "when": "leave",
-   "xp": 23853,
+   "xp": 24565,
    "xp_why": {
     "전투": 486
    }
@@ -764,25 +799,25 @@
     "shortsword_plus_1",
     "warding_loop_ring"
    ],
-   "gold": 1973,
+   "gold": 1702,
    "level": 7,
    "map": "old_observatory",
    "party": [
     "fighter",
-    "bruna",
-    "isern",
-    "torvan"
+    "iren",
+    "torvan",
+    "bruna"
    ],
-   "potions": 36,
-   "rests": 7,
+   "potions": 38,
+   "rests": 6,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "isern"
    ],
-   "supplies": 13,
+   "supplies": 23,
    "when": "arrive",
-   "xp": 23853,
+   "xp": 24565,
    "xp_why": {}
   },
   {
@@ -813,28 +848,28 @@
     "spell_scroll_misty_step",
     "warding_loop_ring"
    ],
-   "gold": 2729,
-   "level": 7,
+   "gold": 2458,
+   "level": 8,
    "map": "old_observatory",
    "party": [
     "fighter",
-    "bruna",
-    "isern",
-    "torvan"
+    "iren",
+    "torvan",
+    "bruna"
    ],
-   "potions": 42,
-   "rests": 8,
+   "potions": 44,
+   "rests": 7,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "isern"
    ],
-   "supplies": 0,
+   "supplies": 10,
    "when": "leave",
-   "xp": 29208,
+   "xp": 30236,
    "xp_why": {
     "구역 정리": 210,
-    "장소 발견": 1610,
+    "장소 발견": 1926,
     "전투": 3535
    }
   },
@@ -866,25 +901,25 @@
     "spell_scroll_misty_step",
     "warding_loop_ring"
    ],
-   "gold": 2729,
-   "level": 7,
+   "gold": 2458,
+   "level": 8,
    "map": "amber_fields",
    "party": [
     "fighter",
-    "bruna",
-    "isern",
-    "torvan"
+    "iren",
+    "torvan",
+    "bruna"
    ],
-   "potions": 42,
-   "rests": 8,
+   "potions": 44,
+   "rests": 7,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "isern"
    ],
-   "supplies": 0,
+   "supplies": 10,
    "when": "arrive",
-   "xp": 29208,
+   "xp": 30236,
    "xp_why": {}
   },
   {
@@ -915,25 +950,25 @@
     "spell_scroll_misty_step",
     "warding_loop_ring"
    ],
-   "gold": 2729,
-   "level": 7,
+   "gold": 2458,
+   "level": 8,
    "map": "amber_fields",
    "party": [
     "fighter",
-    "bruna",
-    "isern",
-    "torvan"
+    "iren",
+    "torvan",
+    "bruna"
    ],
-   "potions": 42,
-   "rests": 8,
+   "potions": 44,
+   "rests": 7,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "isern"
    ],
-   "supplies": 0,
+   "supplies": 10,
    "when": "leave",
-   "xp": 29208,
+   "xp": 30236,
    "xp_why": {}
   },
   {
@@ -964,25 +999,25 @@
     "spell_scroll_misty_step",
     "warding_loop_ring"
    ],
-   "gold": 2729,
-   "level": 7,
+   "gold": 2458,
+   "level": 8,
    "map": "seventh_gate",
    "party": [
     "fighter",
-    "bruna",
-    "isern",
-    "torvan"
+    "iren",
+    "torvan",
+    "bruna"
    ],
-   "potions": 42,
-   "rests": 8,
+   "potions": 44,
+   "rests": 7,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "isern"
    ],
-   "supplies": 0,
+   "supplies": 10,
    "when": "arrive",
-   "xp": 29208,
+   "xp": 30236,
    "xp_why": {}
   },
   {
@@ -1016,29 +1051,29 @@
     "spell_scroll_misty_step",
     "warding_loop_ring"
    ],
-   "gold": 3090,
+   "gold": 2819,
    "level": 8,
    "map": "seventh_gate",
    "party": [
     "fighter",
-    "bruna",
-    "isern",
-    "torvan"
+    "iren",
+    "torvan",
+    "bruna"
    ],
-   "potions": 46,
-   "rests": 9,
+   "potions": 48,
+   "rests": 8,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "isern"
    ],
-   "supplies": 10,
+   "supplies": 20,
    "when": "leave",
-   "xp": 34822,
+   "xp": 36225,
    "xp_why": {
     "구역 정리": 150,
     "대화": 750,
-    "장소 발견": 1539,
+    "장소 발견": 1914,
     "전투": 3175
    }
   },
@@ -1073,25 +1108,25 @@
     "spell_scroll_misty_step",
     "warding_loop_ring"
    ],
-   "gold": 3090,
+   "gold": 2819,
    "level": 8,
    "map": "amber_fields",
    "party": [
     "fighter",
-    "bruna",
-    "isern",
-    "torvan"
+    "iren",
+    "torvan",
+    "bruna"
    ],
-   "potions": 46,
-   "rests": 9,
+   "potions": 48,
+   "rests": 8,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "isern"
    ],
-   "supplies": 10,
+   "supplies": 20,
    "when": "arrive",
-   "xp": 34822,
+   "xp": 36225,
    "xp_why": {}
   },
   {
@@ -1125,25 +1160,25 @@
     "spell_scroll_misty_step",
     "warding_loop_ring"
    ],
-   "gold": 3090,
+   "gold": 2819,
    "level": 8,
    "map": "amber_fields",
    "party": [
     "fighter",
-    "bruna",
-    "isern",
-    "torvan"
+    "iren",
+    "torvan",
+    "bruna"
    ],
-   "potions": 46,
-   "rests": 9,
+   "potions": 48,
+   "rests": 8,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "isern"
    ],
-   "supplies": 10,
+   "supplies": 20,
    "when": "leave",
-   "xp": 34822,
+   "xp": 36225,
    "xp_why": {}
   },
   {
@@ -1177,25 +1212,25 @@
     "spell_scroll_misty_step",
     "warding_loop_ring"
    ],
-   "gold": 3090,
+   "gold": 2819,
    "level": 8,
    "map": "olune_sanctum",
    "party": [
     "fighter",
-    "bruna",
-    "isern",
-    "torvan"
+    "iren",
+    "torvan",
+    "bruna"
    ],
-   "potions": 46,
-   "rests": 9,
+   "potions": 48,
+   "rests": 8,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "isern"
    ],
-   "supplies": 10,
+   "supplies": 20,
    "when": "arrive",
-   "xp": 34822,
+   "xp": 36225,
    "xp_why": {}
   },
   {
@@ -1234,30 +1269,30 @@
     "spell_scroll_misty_step",
     "warding_loop_ring"
    ],
-   "gold": 3537,
-   "level": 8,
+   "gold": 3266,
+   "level": 9,
    "map": "olune_sanctum",
    "party": [
     "fighter",
-    "bruna",
-    "isern",
-    "torvan"
+    "iren",
+    "torvan",
+    "bruna"
    ],
-   "potions": 50,
-   "rests": 11,
+   "potions": 52,
+   "rests": 10,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "isern"
    ],
    "supplies": 0,
    "when": "leave",
-   "xp": 41292,
+   "xp": 42915,
    "xp_why": {
     "구역 정리": 90,
     "대화": 600,
     "물리침": 440,
-    "장소 발견": 1120,
+    "장소 발견": 1340,
     "전투": 4220
    }
   },
@@ -1297,25 +1332,25 @@
     "spell_scroll_misty_step",
     "warding_loop_ring"
    ],
-   "gold": 3537,
-   "level": 8,
+   "gold": 3266,
+   "level": 9,
    "map": "amber_fields",
    "party": [
     "fighter",
-    "bruna",
-    "isern",
-    "torvan"
+    "iren",
+    "torvan",
+    "bruna"
    ],
-   "potions": 50,
-   "rests": 11,
+   "potions": 52,
+   "rests": 10,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "isern"
    ],
    "supplies": 0,
    "when": "arrive",
-   "xp": 41292,
+   "xp": 42915,
    "xp_why": {}
   },
   {
@@ -1354,25 +1389,25 @@
     "spell_scroll_misty_step",
     "warding_loop_ring"
    ],
-   "gold": 3537,
-   "level": 8,
+   "gold": 3266,
+   "level": 9,
    "map": "amber_fields",
    "party": [
     "fighter",
-    "bruna",
-    "isern",
-    "torvan"
+    "iren",
+    "torvan",
+    "bruna"
    ],
-   "potions": 50,
-   "rests": 11,
+   "potions": 52,
+   "rests": 10,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "isern"
    ],
    "supplies": 0,
    "when": "leave",
-   "xp": 41292,
+   "xp": 42915,
    "xp_why": {}
   },
   {
@@ -1411,25 +1446,25 @@
     "spell_scroll_misty_step",
     "warding_loop_ring"
    ],
-   "gold": 3537,
-   "level": 8,
+   "gold": 3266,
+   "level": 9,
    "map": "amber_garden",
    "party": [
     "fighter",
-    "bruna",
-    "isern",
-    "torvan"
+    "iren",
+    "torvan",
+    "bruna"
    ],
-   "potions": 50,
-   "rests": 11,
+   "potions": 52,
+   "rests": 10,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "isern"
    ],
    "supplies": 0,
    "when": "arrive",
-   "xp": 41292,
+   "xp": 42915,
    "xp_why": {}
   },
   {
@@ -1470,28 +1505,28 @@
     "warding_loop_ring",
     "wildgrowth_hat"
    ],
-   "gold": 3737,
+   "gold": 3466,
    "level": 9,
    "map": "amber_garden",
    "party": [
     "fighter",
-    "bruna",
-    "isern",
-    "torvan"
+    "iren",
+    "torvan",
+    "bruna"
    ],
-   "potions": 52,
-   "rests": 12,
+   "potions": 54,
+   "rests": 11,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "isern"
    ],
    "supplies": 0,
    "when": "leave",
-   "xp": 46592,
+   "xp": 49315,
    "xp_why": {
     "구역 정리": 40,
-    "장소 발견": 1900,
+    "장소 발견": 3000,
     "전투": 3360
    }
   },
@@ -1533,25 +1568,25 @@
     "warding_loop_ring",
     "wildgrowth_hat"
    ],
-   "gold": 3737,
+   "gold": 3466,
    "level": 9,
    "map": "amber_fields",
    "party": [
     "fighter",
-    "bruna",
-    "isern",
-    "torvan"
+    "iren",
+    "torvan",
+    "bruna"
    ],
-   "potions": 52,
-   "rests": 12,
+   "potions": 54,
+   "rests": 11,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "isern"
    ],
    "supplies": 0,
    "when": "arrive",
-   "xp": 46592,
+   "xp": 49315,
    "xp_why": {}
   },
   {
@@ -1592,25 +1627,25 @@
     "warding_loop_ring",
     "wildgrowth_hat"
    ],
-   "gold": 3737,
+   "gold": 3466,
    "level": 9,
    "map": "amber_fields",
    "party": [
     "fighter",
-    "bruna",
-    "isern",
-    "torvan"
+    "iren",
+    "torvan",
+    "bruna"
    ],
-   "potions": 52,
-   "rests": 12,
+   "potions": 54,
+   "rests": 11,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "isern"
    ],
    "supplies": 0,
    "when": "leave",
-   "xp": 46592,
+   "xp": 49315,
    "xp_why": {}
   },
   {
@@ -1651,25 +1686,25 @@
     "warding_loop_ring",
     "wildgrowth_hat"
    ],
-   "gold": 3737,
+   "gold": 3466,
    "level": 9,
    "map": "calledan",
    "party": [
     "fighter",
-    "bruna",
-    "isern",
-    "torvan"
+    "iren",
+    "torvan",
+    "bruna"
    ],
-   "potions": 52,
-   "rests": 12,
+   "potions": 54,
+   "rests": 11,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "isern"
    ],
    "supplies": 0,
    "when": "arrive",
-   "xp": 46682,
+   "xp": 49405,
    "xp_why": {
     "구역 정리": 90
    }
@@ -1729,28 +1764,28 @@
     "warding_loop_ring",
     "wildgrowth_hat"
    ],
-   "gold": 5415,
+   "gold": 5144,
    "level": 10,
    "map": "calledan",
    "party": [
     "fighter",
-    "bruna",
-    "isern",
-    "torvan"
+    "iren",
+    "torvan",
+    "bruna"
    ],
-   "potions": 63,
-   "rests": 15,
+   "potions": 65,
+   "rests": 14,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "isern"
    ],
    "supplies": 0,
    "when": "leave",
-   "xp": 69342,
+   "xp": 74595,
    "xp_why": {
     "구역 정리": 360,
-    "장소 발견": 3200,
+    "장소 발견": 5730,
     "전투": 19100
    }
   },
@@ -1809,25 +1844,25 @@
     "warding_loop_ring",
     "wildgrowth_hat"
    ],
-   "gold": 5415,
+   "gold": 5144,
    "level": 10,
    "map": "gnomon",
    "party": [
     "fighter",
-    "bruna",
-    "isern",
-    "torvan"
+    "iren",
+    "torvan",
+    "bruna"
    ],
-   "potions": 63,
-   "rests": 15,
+   "potions": 65,
+   "rests": 14,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "isern"
    ],
    "supplies": 0,
    "when": "arrive",
-   "xp": 69342,
+   "xp": 74595,
    "xp_why": {}
   },
   {
@@ -1884,96 +1919,86 @@
     "spirit_caller_staff",
     "warding_loop_ring",
     "wildgrowth_hat",
+    "adamantine_splint_mail",
     "flickering_ring",
     "walking_bastion",
     "hands_of_returning_breath",
-    "dawnblood_mace",
-    "adamantine_splint_mail"
+    "dawnblood_mace"
    ],
-   "gold": 5594,
-   "level": 11,
+   "gold": 5323,
+   "level": 12,
    "map": "gnomon",
    "party": [
     "fighter",
-    "bruna",
-    "isern",
-    "torvan"
+    "torvan",
+    "bruna"
    ],
-   "potions": 68,
-   "rests": 15,
+   "potions": 70,
+   "rests": 14,
    "roster": [
-    "rogue",
     "tis",
-    "leonic"
+    "leonic",
+    "isern"
    ],
    "supplies": 0,
    "when": "end",
-   "xp": 97167,
+   "xp": 100000,
    "xp_why": {
     "구역 정리": 500,
-    "장소 발견": 3725,
-    "전투": 23600
+    "장소 발견": 7050,
+    "전투": 29200
    }
   }
  ],
  "talks": [
-  "recruit_isern (fallen_watch, click): greet→reading→offer→join",
-  "goblin_toll (fallen_watch, detected): greet→hungry→greet→origin→origin2→greet→fight",
-  "recruit_torvan (fallen_watch, click): greet→caravan→greet→stubborn→accept_help",
-  "dying_merchant (fallen_watch, click): greet→mark→wound",
-  "dying_merchant (fallen_watch, click): greet→mark→wound",
+  "tc_tis (tithe_cells, click): greet→where→quake→join",
+  "tc_tis_exit (tithe_cells, zone): greet→stay",
+  "tc_trapped (tithe_cells, click): greet→braced",
+  "goblin_toll (ashbrook_vale, detected): greet→hungry→greet→origin→origin2→greet→fight",
+  "recruit_torvan (ashbrook_vale, click): greet→caravan→talk→cargo→cargo_kind→talk→freed→talk→mark→mark2→talk→horse→talk→refuse→refuse2→talk→scoff",
+  "dying_merchant (ashbrook_vale, click): greet→tc_wagon→tc_guard→wound",
+  "recruit_bruna (ashbrook_vale, click): greet→mark→hermark→who→help→fight_prep",
+  "vartan_recruiter (ashbrook_vale, click): greet→gob→greet→estate→greet→leave",
+  "bandit_toll (ashbrook_vale, detected): greet→tl_spear→let_pass",
+  "recruit_tis (ashbrook_vale, click): tc_again→tc_gold→caught→coerced",
+  "recruit_isern (ashbrook_vale, click): greet→reading→offer→terms→talk→got_shrine→talk→got_farm→talk→got_bridge→talk→rune→talk→doubt→talk→whole",
+  "torvan_graves (ashbrook_vale, click): greet→dig→greet→ask_warm→join",
+  "greyear_hollow (ashbrook_vale, detected): greet→why→greet→known→why→greet→calm→greet→sold_offer→refuse_truth→greet→fight",
+  "tower_captain (ashbrook_vale, detected): greet→song→greet→why→money→fight",
+  "vartan_recruiter (ashbrook_vale, click): greet→gob→greet→estate→greet→leave",
+  "recruit_bruna (ashbrook_vale, click): laid→ask→terms→names→join",
+  "dying_merchant (ashbrook_vale, click): greet→mark→wound",
+  "vartan_recruiter (ashbrook_vale, click): greet→gob→greet→estate→greet→leave",
   "camp_isern_act1 (camp, camp): greet→maren→greet→daily→greet→leave",
-  "camp_torvan_act1 (camp, camp): greet→daily→greet→leave",
+  "camp_torvan_act1 (camp, camp): greet→rine→greet→daily→greet→leave",
+  "camp_bruna_act1 (camp, camp): greet→names→greet→olune→greet→dream→greet→bell→greet→leave",
   "dream_garden_1 (camp, long_rest): greet→where→greet→who→greet→mark→cost→accept",
   "camp_isern_act1 (camp, camp): greet→maren→greet→daily→greet→leave",
-  "camp_torvan_act1 (camp, camp): greet→daily→greet→leave",
-  "camp_isern_act1 (camp, camp): greet→maren→greet→daily→greet→leave",
-  "camp_torvan_act1 (camp, camp): greet→daily→greet→leave",
-  "camp_isern_act1 (camp, camp): greet→maren→greet→daily→greet→leave",
-  "camp_torvan_act1 (camp, camp): greet→daily→greet→leave",
-  "recruit_bruna (ashbrook_vale, click): greet→mark→hermark→who→help→song_offer→song_success",
-  "greyear_hollow (ashbrook_vale, detected): greet→why→greet→known→why→greet→calm→greet→fight",
-  "tower_captain (ashbrook_vale, detected): greet→song→greet→why→money→fight",
-  "bandit_toll (ashbrook_vale, click): greet→tl_spear→let_pass",
-  "recruit_tis (ashbrook_vale, click): greet→fortune→voice→greet→caught→coerced",
-  "vartan_recruiter (ashbrook_vale, click): greet→gob→greet→estate→greet→leave",
-  "vartan_recruiter (ashbrook_vale, click): greet→gob→greet→estate→greet→leave",
-  "camp_bruna_act1 (camp, camp): greet→names→greet→olune→greet→dream→greet→bell→greet→leave",
-  "camp_isern_act1 (camp, camp): greet→maren→greet→daily→greet→leave",
-  "camp_torvan_act1 (camp, camp): greet→daily→greet→leave",
-  "camp_tis_act1 (camp, camp): greet→father→greet→coerced→greet→daily→greet→leave",
+  "camp_torvan_act1 (camp, camp): greet→rine→greet→daily→greet→leave",
   "camp_bruna_act1 (camp, camp): greet→olune→greet→dream→greet→bell→greet→leave",
   "camp_isern_act1 (camp, camp): greet→maren→greet→daily→greet→leave",
-  "camp_torvan_act1 (camp, camp): greet→daily→greet→leave",
-  "camp_tis_act1 (camp, camp): greet→father→greet→coerced→greet→daily→greet→leave",
+  "camp_torvan_act1 (camp, camp): greet→rine→greet→daily→greet→leave",
   "camp_bruna_act1 (camp, camp): greet→olune→greet→dream→greet→bell→greet→leave",
   "camp_isern_act1 (camp, camp): greet→maren→greet→daily→greet→leave",
-  "camp_torvan_act1 (camp, camp): greet→daily→greet→leave",
-  "camp_tis_act1 (camp, camp): greet→father→greet→coerced→greet→daily→greet→leave",
+  "camp_torvan_act1 (camp, camp): greet→rine→greet→daily→greet→leave",
   "camp_bruna_act1 (camp, camp): greet→olune→greet→dream→greet→bell→greet→leave",
-  "camp_isern_act1 (camp, camp): greet→maren→greet→daily→greet→leave",
-  "camp_torvan_act1 (camp, camp): greet→daily→greet→leave",
-  "camp_tis_act1 (camp, camp): greet→father→greet→coerced→greet→daily→greet→leave",
   "kiln_couple (ember_road, click): greet→hand→greet→ahead→bowls→why→rocks→leave",
   "kiln_couple (ember_road, click): greet→hand→greet→ahead→bowls→why→rocks→leave",
   "ashcloak_ambush (ember_road, zone): greet→mera→why→vesperon→decide→fight",
   "kiln_couple (ember_road, click): greet→hand→greet→ahead→bowls→why→rocks→leave",
   "kiln_couple (ember_road, click): greet→hand→greet→ahead→bowls→why→rocks→leave",
   "camp_bruna_act1 (camp, camp): greet→olune→greet→dream→greet→bell→greet→leave",
-  "camp_tis_act1 (camp, camp): greet→father→greet→coerced→greet→daily→greet→leave",
   "camp_bruna_act1 (camp, camp): greet→olune→greet→dream→greet→bell→greet→leave",
-  "camp_tis_act1 (camp, camp): greet→father→greet→coerced→greet→daily→greet→leave",
   "camp_bruna_act1 (camp, camp): greet→olune→greet→dream→greet→bell→greet→leave",
-  "camp_tis_act1 (camp, camp): greet→father→greet→coerced→greet→daily→greet→leave",
   "camp_bruna_act1 (camp, camp): greet→olune→greet→dream→greet→bell→greet→leave",
-  "camp_tis_act1 (camp, camp): greet→father→greet→coerced→greet→daily→greet→leave",
   "torvan_bors (vartan_march, click): greet→leave",
   "tis_ida (vartan_march, click): greet→leave",
-  "recruit_leonic (vartan_march, click): greet→mark→greet→shadow→greet→camp→greet→join",
+  "recruit_tis_camp (vartan_march, click): threat→asked→join",
+  "recruit_leonic (vartan_march, click): greet→mark→greet→shadow→kept→greet→camp→greet→ask→rumor→greet→roll→not_yet→greet→roll→join",
   "bruna_mio (vartan_march, click): greet→bruna→refused→refused_ok",
   "tithe_night (vartan_march, zone): greet→help→given",
-  "iren_tithe (vartan_march, click): greet→why→greet→withdrew",
-  "border_threshold (vartan_march, zone): greet→wait",
+  "iren_tithe (vartan_march, click): greet→why→greet→leave",
+  "iren_convoy (vartan_march, zone): greet→let_go→refuse",
   "house_outpost (vartan_march, click): greet→cure→free→greet→what→greet→convoy→greet→rehearsed→greet→iren→greet→leave",
   "house_outpost (vartan_march, click): greet→cure→free→greet→what→greet→convoy→greet→rehearsed→greet→iren→greet→leave",
   "torvan_bors (vartan_march, click): greet→leave",
@@ -1982,16 +2007,20 @@
   "camp_bruna_act1 (camp, camp): greet→refused→greet→olune→greet→dream→greet→bell→greet→leave",
   "camp_tis_act1 (camp, camp): greet→father→greet→coerced→greet→daily→greet→leave",
   "camp_leonic_act1 (camp, camp): greet→ledger→greet→daily→greet→leave",
+  "recruit_iren_camp (camp, click): greet→join",
   "eve_of_border (camp, long_rest): greet→hymn→dream",
   "camp_bruna_act1 (camp, camp): greet→refused→greet→olune→greet→dream→greet→bell→greet→leave",
   "camp_tis_act1 (camp, camp): greet→father→greet→coerced→greet→daily→greet→leave",
   "camp_leonic_act1 (camp, camp): greet→ledger→greet→daily→greet→leave",
+  "camp_iren_act1 (camp, camp): greet→breath→greet→stars→greet→oldman→greet→daily→greet→leave",
   "camp_bruna_act1 (camp, camp): greet→refused→greet→olune→greet→dream→greet→bell→greet→leave",
   "camp_tis_act1 (camp, camp): greet→father→greet→coerced→greet→daily→greet→leave",
   "camp_leonic_act1 (camp, camp): greet→ledger→greet→daily→greet→leave",
+  "camp_iren_act1 (camp, camp): greet→breath→greet→stars→greet→oldman→greet→daily→greet→leave",
   "camp_bruna_act1 (camp, camp): greet→refused→greet→olune→greet→dream→greet→bell→greet→leave",
   "camp_tis_act1 (camp, camp): greet→father→greet→coerced→greet→daily→greet→leave",
   "camp_leonic_act1 (camp, camp): greet→ledger→greet→daily→greet→leave",
+  "camp_iren_act1 (camp, camp): greet→breath→greet→stars→greet→oldman→greet→daily→greet→leave",
   "border_threshold (vartan_march, zone): greet→cross",
   "orel_house_shop (amber_fields, click): greet→bye",
   "ashcloak_hunt (amber_fields, zone): greet→pass",
@@ -2009,16 +2038,20 @@
   "ashcloak_hunt (amber_fields, click): greet→pass",
   "ashcloak_hunt (amber_fields, click): greet→pass",
   "marok_camp (amber_fields, click): greet→anchors→son→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
   "dream_garden_3 (camp, long_rest): greet→what→greet→flower→greet→gift→accept",
+  "camp_iren_act2 (camp, camp): greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
@@ -2026,24 +2059,25 @@
   "house_waiting (house_of_evening, click): greet→know→greet→pair→winter→greet→leave",
   "shelter_threshold (house_of_evening, zone): rows→steps",
   "iren_hospice (house_of_evening, zone): greet→fading→truth→turned",
-  "iren_hospice (house_of_evening, click): after_turned",
   "abbess_serei (house_of_evening, click): shelter→fading→shelter→given_line→shelter→freed_fight",
   "house_doubter (house_of_evening, click): freed",
   "house_cook (house_of_evening, click): freed",
-  "iren_hospice (house_of_evening, click): after_turned",
   "house_waiting (house_of_evening, click): greet→know→greet→pair→winter→greet→truth→home",
   "house_cook (house_of_evening, click): freed",
   "house_doubter (house_of_evening, click): freed",
-  "iren_hospice (house_of_evening, click): after_turned",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→names→greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
@@ -2052,39 +2086,51 @@
   "marok_camp (amber_fields, click): greet→anchors→son→greet→leave",
   "orso_toll (amber_fields, click): greet→leave",
   "tis_rowena (amber_fields, click): greet→place→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→names→greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
@@ -2094,78 +2140,102 @@
   "gate_villager (seventh_gate, click): greet→go",
   "gate_villager (seventh_gate, click): greet→go",
   "gate_villager (seventh_gate, click): greet→go",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
   "cloister_song (olune_sanctum, zone): greet→fight",
   "olune_last (olune_sanctum, zone): greet→bruna→why→voice→cost→voice→released",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→released→released2→greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→released→released2→greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→released→released2→greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→released→released2→greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→released→released2→greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→released→released2→greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→released→released2→greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→released→released2→greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
   "garden_vesperon (amber_garden, zone): greet→why1→why2→why3→defied",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→released→released2→greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→released→released2→greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→released→released2→greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→released→released2→greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→released→released2→greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→released→released2→greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→released→released2→greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
+  "camp_iren_act2 (camp, camp): greet→turned→stars→greet→daily→greet→leave",
   "camp_bruna_act2 (camp, camp): greet→released→released2→greet→daily→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act2 (camp, camp): greet→daily→greet→leave",
@@ -2188,17 +2258,21 @@
   "calledan_awakened (calledan, click): greet→stay",
   "calledan_awakened (calledan, click): greet→stay",
   "calledan_odric (calledan, click): greet→ten",
+  "camp_iren_act3 (camp, camp): greet→hand→greet→stars→greet→leave",
   "camp_bruna_act3 (camp, camp): greet→names→greet→after→greet→scared→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act3 (camp, camp): greet→father→greet→hat→greet→leave",
   "dream_garden_4 (camp, long_rest): greet→gift→accept",
+  "camp_iren_act3 (camp, camp): greet→hand→greet→stars→greet→leave",
   "camp_bruna_act3 (camp, camp): greet→after→greet→scared→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act3 (camp, camp): greet→father→greet→hat→greet→leave",
-  "camp_last_night (camp, long_rest): greet→bruna→bruna_1→greet→sleep",
+  "camp_last_night (camp, long_rest): greet→bruna→bruna_1→greet→iren→iren_1→greet→sleep",
+  "camp_iren_act3 (camp, camp): greet→hand→greet→stars→greet→leave",
   "camp_bruna_act3 (camp, camp): greet→after→greet→scared→greet→leave",
   "tis_last_night (camp, camp): greet→lie",
   "camp_leonic_act3 (camp, camp): greet→father→greet→hat→greet→leave",
+  "camp_iren_act3 (camp, camp): greet→hand→greet→stars→greet→leave",
   "camp_bruna_act3 (camp, camp): greet→after→greet→scared→greet→leave",
   "camp_tis_act2 (camp, camp): greet→daily→greet→leave",
   "camp_leonic_act3 (camp, camp): greet→father→greet→hat→greet→leave",
@@ -2207,6 +2281,7 @@
   "isern_maren (gnomon, click): greet→alone",
   "gnomon_threshold (gnomon, zone): greet→up",
   "vesperon_last (gnomon, zone): greet→fight",
+  "iren_last (gnomon, flags): greet→fight",
   "bruna_bell (gnomon, flags): greet→rang",
   "last_bell (gnomon, flags): greet→free_fell"
  ]

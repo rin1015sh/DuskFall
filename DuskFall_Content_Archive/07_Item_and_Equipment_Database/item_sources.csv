@@ -58,29 +58,32 @@ gold,금화,amber_fields,품·시체 — 고요골 사람 `stillvale_3`,6,True,,
 gold,금화,amber_fields,품·시체 — 고요골 사람 `stillvale_4`,6,True,,spawn:amber_fields/stillvale_4,data/maps/amber_fields.json:609
 gold,금화,amber_fields,품·시체 — 고요골 사람 `stillvale_5`,5,True,,spawn:amber_fields/stillvale_5,data/maps/amber_fields.json:610
 gold,금화,amber_fields,품·시체 — 치유사 유니 `yuni_mill`,10,True,`nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`),spawn:amber_fields/yuni_mill,data/maps/amber_fields.json:651
-gold,금화,amber_fields,증원 시체 — 재망토 고참 기사(조우 `af_ashcloak_hunt`),8,True,,encounter:af_ashcloak_hunt,data/content/encounters.json:88
-gold,금화,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),11,True,,encounter:af_debt,data/content/encounters.json:94
-gold,금화,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),12,True,,encounter:af_debt,data/content/encounters.json:94
-gold,금화,amber_fields,증원 시체 — 사제 시종(조우 `af_debt`),3,True,,encounter:af_debt,data/content/encounters.json:94
-gold,금화,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),8,True,,encounter:af_debt,data/content/encounters.json:94
-gold,금화,amber_fields,증원 시체 — 사제 시종(조우 `af_royal_road`),4,True,,encounter:af_royal_road,data/content/encounters.json:107
+gold,금화,amber_fields,증원 시체 — 재망토 고참 기사(조우 `af_ashcloak_hunt`),8,True,,encounter:af_ashcloak_hunt,data/content/encounters.json:85
+gold,금화,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),11,True,,encounter:af_debt,data/content/encounters.json:91
+gold,금화,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),12,True,,encounter:af_debt,data/content/encounters.json:91
+gold,금화,amber_fields,증원 시체 — 사제 시종(조우 `af_debt`),3,True,,encounter:af_debt,data/content/encounters.json:91
+gold,금화,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),8,True,,encounter:af_debt,data/content/encounters.json:91
+gold,금화,amber_fields,증원 시체 — 사제 시종(조우 `af_royal_road`),4,True,,encounter:af_royal_road,data/content/encounters.json:104
 gold,금화,amber_garden,물체·상자 `arbor_chest`,90,True,,object:amber_garden/arbor_chest,data/maps/amber_garden.json:546
 gold,금화,amber_garden,물체·상자 `last_room_box`,110,True,,object:amber_garden/last_room_box,data/maps/amber_garden.json:557
-gold,금화,ashbrook_vale,물체·상자 `toll_chest`(잠김 DC 10),40,True,,object:ashbrook_vale/toll_chest,data/maps/ashbrook_vale.json:697
-gold,금화,ashbrook_vale,물체·상자 `hollow_stash`,30,True,,object:ashbrook_vale/hollow_stash,data/maps/ashbrook_vale.json:710
-gold,금화,ashbrook_vale,물체·상자 `tower_chest`(잠김 DC 15),80,True,,object:ashbrook_vale/tower_chest,data/maps/ashbrook_vale.json:722
-gold,금화,ashbrook_vale,시체 — 산적 `brek`,5,True,,spawn:ashbrook_vale/brek,data/maps/ashbrook_vale.json:93
-gold,금화,ashbrook_vale,시체 — 고블린 전사 `hollow_goblin_a`,1,True,,spawn:ashbrook_vale/hollow_goblin_a,data/maps/ashbrook_vale.json:87
-gold,금화,ashbrook_vale,시체 — 고블린 전사 `hollow_lookout`,3,True,,spawn:ashbrook_vale/hollow_lookout,data/maps/ashbrook_vale.json:88
-gold,금화,ashbrook_vale,시체 — 산적 `toll_bandit_a`,4,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:84
-gold,금화,ashbrook_vale,시체 — 산적 `toll_bandit_b`,8,True,,spawn:ashbrook_vale/toll_bandit_b,data/maps/ashbrook_vale.json:85
-gold,금화,ashbrook_vale,시체 — 산적 `toll_boss`,4,True,,spawn:ashbrook_vale/toll_boss,data/maps/ashbrook_vale.json:83
-gold,금화,ashbrook_vale,시체 — 산적 `tower_bandit_a`,8,True,,spawn:ashbrook_vale/tower_bandit_a,data/maps/ashbrook_vale.json:90
-gold,금화,ashbrook_vale,시체 — 산적 두목 `tower_captain`,9,True,,spawn:ashbrook_vale/tower_captain,data/maps/ashbrook_vale.json:89
-gold,금화,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),4,True,,encounter:av_hollow,data/content/encounters.json:21
-gold,금화,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),9,True,,encounter:av_toll,data/content/encounters.json:14
-gold,금화,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),2,True,,encounter:av_toll,data/content/encounters.json:14
-gold,금화,ashbrook_vale,증원 시체 — 산적(조우 `av_tower`),4,True,,encounter:av_tower,data/content/encounters.json:28
+gold,금화,ashbrook_vale,물체·상자 `wagon_chest`(잠김 DC 15),50,True,,object:ashbrook_vale/wagon_chest,data/maps/ashbrook_vale.json:738
+gold,금화,ashbrook_vale,물체·상자 `toll_chest`(잠김 DC 10),40,True,,object:ashbrook_vale/toll_chest,data/maps/ashbrook_vale.json:747
+gold,금화,ashbrook_vale,물체·상자 `hollow_stash`,30,True,,object:ashbrook_vale/hollow_stash,data/maps/ashbrook_vale.json:760
+gold,금화,ashbrook_vale,물체·상자 `tower_chest`(잠김 DC 15),80,True,,object:ashbrook_vale/tower_chest,data/maps/ashbrook_vale.json:772
+gold,금화,ashbrook_vale,시체 — 산적 `brek`,5,True,,spawn:ashbrook_vale/brek,data/maps/ashbrook_vale.json:100
+gold,금화,ashbrook_vale,시체 — 산적 `hamon`,2,True,,spawn:ashbrook_vale/hamon,data/maps/ashbrook_vale.json:86
+gold,금화,ashbrook_vale,시체 — 고블린 전사 `hollow_goblin_a`,1,True,,spawn:ashbrook_vale/hollow_goblin_a,data/maps/ashbrook_vale.json:94
+gold,금화,ashbrook_vale,시체 — 고블린 전사 `hollow_lookout`,3,True,,spawn:ashbrook_vale/hollow_lookout,data/maps/ashbrook_vale.json:95
+gold,금화,ashbrook_vale,시체 — 고블린 졸개 `road_gob_c`,3,True,,spawn:ashbrook_vale/road_gob_c,data/maps/ashbrook_vale.json:85
+gold,금화,ashbrook_vale,시체 — 산적 `toll_bandit_a`,4,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:92
+gold,금화,ashbrook_vale,시체 — 산적 `toll_boss`,4,True,,spawn:ashbrook_vale/toll_boss,data/maps/ashbrook_vale.json:91
+gold,금화,ashbrook_vale,시체 — 산적 `tower_bandit_a`,8,True,,spawn:ashbrook_vale/tower_bandit_a,data/maps/ashbrook_vale.json:97
+gold,금화,ashbrook_vale,시체 — 산적 두목 `tower_captain`,9,True,,spawn:ashbrook_vale/tower_captain,data/maps/ashbrook_vale.json:96
+gold,금화,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),4,True,,encounter:av_hollow,data/content/encounters.json:18
+gold,금화,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),9,True,,encounter:av_toll,data/content/encounters.json:11
+gold,금화,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),2,True,,encounter:av_toll,data/content/encounters.json:11
+gold,금화,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),7,True,,encounter:av_toll,data/content/encounters.json:11
+gold,금화,ashbrook_vale,증원 시체 — 산적(조우 `av_tower`),4,True,,encounter:av_tower,data/content/encounters.json:25
 gold,금화,calledan,물체·상자 `gate_crate`,14,True,,object:calledan/gate_crate,data/maps/calledan.json:1673
 gold,금화,calledan,물체·상자 `alley_crate`,38,True,,object:calledan/alley_crate,data/maps/calledan.json:1674
 gold,금화,calledan,물체·상자 `alley_chest`(잠김 DC 15),165,True,,object:calledan/alley_chest,data/maps/calledan.json:1675
@@ -149,14 +152,14 @@ gold,금화,calledan,품·시체 — 재망토 기사 `square_knight_2`,16,True,
 gold,금화,calledan,시체 — 황혼 물든 마법사 `square_mage_0`,4,True,꺼짐(`square_blocked`),spawn:calledan/square_mage_0,data/maps/calledan.json:1446
 gold,금화,calledan,시체 — 황혼 물든 마법사 `square_mage_1`,14,True,꺼짐(`square_blocked`),spawn:calledan/square_mage_1,data/maps/calledan.json:1447
 gold,금화,calledan,품·시체 — 테반 루크 `teven`,14,True,꺼짐(`first_anchor_cut`) 그리고 꺼짐(`seventh_anchor_cut`),spawn:calledan/teven,data/maps/calledan.json:810
-gold,금화,calledan,증원 시체 — 황혼 물든 마법사(조우 `ca_observatory`),11,True,,encounter:ca_observatory,data/content/encounters.json:164
-gold,금화,calledan,증원 시체 — 황혼 물든 마법사(조우 `ca_observatory`),8,True,,encounter:ca_observatory,data/content/encounters.json:164
-gold,금화,calledan,증원 시체 — 황혼 물든 마법사(조우 `ca_observatory`),12,True,,encounter:ca_observatory,data/content/encounters.json:164
-gold,금화,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),11,True,,encounter:ca_square,data/content/encounters.json:156
-gold,금화,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),11,True,,encounter:ca_square,data/content/encounters.json:156
-gold,금화,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),11,True,,encounter:ca_square,data/content/encounters.json:156
-gold,금화,calledan,증원 시체 — 사제(조우 `ca_square`),8,True,,encounter:ca_square,data/content/encounters.json:156
-gold,금화,calledan,증원 시체 — 사제 시종(조우 `ca_square`),7,True,,encounter:ca_square,data/content/encounters.json:156
+gold,금화,calledan,증원 시체 — 황혼 물든 마법사(조우 `ca_observatory`),11,True,,encounter:ca_observatory,data/content/encounters.json:161
+gold,금화,calledan,증원 시체 — 황혼 물든 마법사(조우 `ca_observatory`),8,True,,encounter:ca_observatory,data/content/encounters.json:161
+gold,금화,calledan,증원 시체 — 황혼 물든 마법사(조우 `ca_observatory`),12,True,,encounter:ca_observatory,data/content/encounters.json:161
+gold,금화,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),11,True,,encounter:ca_square,data/content/encounters.json:153
+gold,금화,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),11,True,,encounter:ca_square,data/content/encounters.json:153
+gold,금화,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),11,True,,encounter:ca_square,data/content/encounters.json:153
+gold,금화,calledan,증원 시체 — 사제(조우 `ca_square`),8,True,,encounter:ca_square,data/content/encounters.json:153
+gold,금화,calledan,증원 시체 — 사제 시종(조우 `ca_square`),7,True,,encounter:ca_square,data/content/encounters.json:153
 gold,금화,camp,시체 — 산적 두목 `camp_keeper`,9,True,,spawn:camp/camp_keeper,data/maps/camp.json:132
 gold,금화,camp,품·시체 — 리네 `rine`,11,True,`torvan_daughter_woken` 그리고 꺼짐(`torvan_left`),spawn:camp/rine,data/maps/camp.json:121
 gold,금화,drowned_bells,물체·상자 `dam_crate`,12,True,,object:drowned_bells/dam_crate,data/maps/drowned_bells.json:199
@@ -191,21 +194,7 @@ gold,금화,ember_road,시체 — 재망토 기사 `ashcloak_se_b`,12,True,,spaw
 gold,금화,ember_road,품·시체 — 숯쟁이 도반 `kiln_man`,9,True,,spawn:ember_road/kiln_man,data/maps/ember_road.json:95
 gold,금화,ember_road,품·시체 — 숯쟁이 메라 `kiln_wife`,7,True,,spawn:ember_road/kiln_wife,data/maps/ember_road.json:96
 gold,금화,ember_road,시체 — 재망토 부관 사이라 `sayra`,8,True,,spawn:ember_road/sayra,data/maps/ember_road.json:80
-gold,금화,ember_road,증원 시체 — 재망토 기사(조우 `er_ambush`),9,True,,encounter:er_ambush,data/content/encounters.json:40
-gold,금화,fallen_watch,물체·상자 `cave_chest`(잠김 DC 15),50,True,,object:fallen_watch/cave_chest,data/maps/fallen_watch.json:103
-gold,금화,fallen_watch,물체·상자 `goblin_stash`,80,True,,object:fallen_watch/goblin_stash,data/maps/fallen_watch.json:117
-gold,금화,fallen_watch,물체·상자 `raider_chest`(잠김 DC 20),200,True,,object:fallen_watch/raider_chest,data/maps/fallen_watch.json:128
-gold,금화,fallen_watch,물체·상자 `tower_crate`,20,True,,object:fallen_watch/tower_crate,data/maps/fallen_watch.json:503
-gold,금화,fallen_watch,시체 — 고블린 두목 `camp_boss`,2,True,,spawn:fallen_watch/camp_boss,data/maps/fallen_watch.json:305
-gold,금화,fallen_watch,시체 — 고블린 전사 `camp_gob_a`,2,True,,spawn:fallen_watch/camp_gob_a,data/maps/fallen_watch.json:306
-gold,금화,fallen_watch,시체 — 고블린 전사 `camp_gob_b`,1,True,,spawn:fallen_watch/camp_gob_b,data/maps/fallen_watch.json:307
-gold,금화,fallen_watch,시체 — 고블린 전사 `cliff_gob_a`,4,True,,spawn:fallen_watch/cliff_gob_a,data/maps/fallen_watch.json:311
-gold,금화,fallen_watch,시체 — 고블린 전사 `cliff_gob_b`,4,True,,spawn:fallen_watch/cliff_gob_b,data/maps/fallen_watch.json:312
-gold,금화,fallen_watch,시체 — 고블린 전사 `cliff_gob_c`,4,True,,spawn:fallen_watch/cliff_gob_c,data/maps/fallen_watch.json:313
-gold,금화,fallen_watch,시체 — 고블린 전사 `cliff_gob_d`,3,True,,spawn:fallen_watch/cliff_gob_d,data/maps/fallen_watch.json:314
-gold,금화,fallen_watch,시체 — 오우거 `cliff_ogre_a`,6,True,,spawn:fallen_watch/cliff_ogre_a,data/maps/fallen_watch.json:309
-gold,금화,fallen_watch,시체 — 오우거 `cliff_ogre_b`,5,True,,spawn:fallen_watch/cliff_ogre_b,data/maps/fallen_watch.json:310
-gold,금화,fallen_watch,시체 — 산적 `hamon`,3,True,,spawn:fallen_watch/hamon,data/maps/fallen_watch.json:315
+gold,금화,ember_road,증원 시체 — 재망토 기사(조우 `er_ambush`),9,True,,encounter:er_ambush,data/content/encounters.json:37
 gold,금화,gnomon,물체·상자 `guard_crate`,70,True,,object:gnomon/guard_crate,data/maps/gnomon.json:206
 gold,금화,gnomon,물체·상자 `gal_crate`,90,True,,object:gnomon/gal_crate,data/maps/gnomon.json:339
 gold,금화,gnomon,물체·상자 `king_chest`(잠김 DC 20),260,True,,object:gnomon/king_chest,data/maps/gnomon.json:462
@@ -217,8 +206,8 @@ gold,금화,gnomon,시체 — 궁정 마법사 `court_mage_0`,6,True,,spawn:gnom
 gold,금화,gnomon,시체 — 궁정 마법사 `court_mage_1`,9,True,,spawn:gnomon/court_mage_1,data/maps/gnomon.json:380
 gold,금화,gnomon,시체 — 궁정 마법사 `court_mage_2`,4,True,,spawn:gnomon/court_mage_2,data/maps/gnomon.json:381
 gold,금화,gnomon,품·시체 — 마렌 `maren`,7,True,꺼짐(`maren_freed`),spawn:gnomon/maren,data/maps/gnomon.json:837
-gold,금화,gnomon,증원 시체 — 사제(조우 `gn_chapel`),8,True,,encounter:gn_chapel,data/content/encounters.json:200
-gold,금화,gnomon,증원 시체 — 궁정 마법사(조우 `gn_floor2`),7,True,,encounter:gn_floor2,data/content/encounters.json:194
+gold,금화,gnomon,증원 시체 — 사제(조우 `gn_chapel`),8,True,,encounter:gn_chapel,data/content/encounters.json:197
+gold,금화,gnomon,증원 시체 — 궁정 마법사(조우 `gn_floor2`),7,True,,encounter:gn_floor2,data/content/encounters.json:191
 gold,금화,greyear_warren,물체·상자 `terrace_chest`(잠김 DC 15),140,True,,object:greyear_warren/terrace_chest,data/maps/greyear_warren.json:436
 gold,금화,greyear_warren,물체·상자 `terrace_crate`,35,True,,object:greyear_warren/terrace_crate,data/maps/greyear_warren.json:446
 gold,금화,greyear_warren,물체·상자 `gallery_chest`(잠김 DC 10),120,True,,object:greyear_warren/gallery_chest,data/maps/greyear_warren.json:449
@@ -249,9 +238,9 @@ gold,금화,house_of_evening,품·시체 — 저녁의 집 수사 `shelter_broth
 gold,금화,house_of_evening,품·시체 — 저녁의 집 수사 `shelter_brother_1`,9,True,,spawn:house_of_evening/shelter_brother_1,data/maps/house_of_evening.json:438
 gold,금화,house_of_evening,품·시체 — 저녁의 집 수사 `shelter_brother_2`,16,True,,spawn:house_of_evening/shelter_brother_2,data/maps/house_of_evening.json:439
 gold,금화,house_of_evening,품·시체 — 저녁의 집 수사 `shelter_brother_3`,17,True,,spawn:house_of_evening/shelter_brother_3,data/maps/house_of_evening.json:440
-gold,금화,house_of_evening,증원 시체 — 사제 시종(조우 `he_cloister`),3,True,,encounter:he_cloister,data/content/encounters.json:206
-gold,금화,house_of_evening,증원 시체 — 사제 시종(조우 `he_cloister`),8,True,,encounter:he_cloister,data/content/encounters.json:206
-gold,금화,house_of_evening,증원 시체 — 사제 시종(조우 `he_shelter`),5,True,,encounter:he_shelter,data/content/encounters.json:213
+gold,금화,house_of_evening,증원 시체 — 사제 시종(조우 `he_cloister`),3,True,,encounter:he_cloister,data/content/encounters.json:203
+gold,금화,house_of_evening,증원 시체 — 사제 시종(조우 `he_cloister`),8,True,,encounter:he_cloister,data/content/encounters.json:203
+gold,금화,house_of_evening,증원 시체 — 사제 시종(조우 `he_shelter`),5,True,,encounter:he_shelter,data/content/encounters.json:210
 gold,금화,lent_market,물체·상자 `yard_goods`,25,True,,object:lent_market/yard_goods,data/maps/lent_market.json:678
 gold,금화,lent_market,물체·상자 `alley_crate`,18,True,,object:lent_market/alley_crate,data/maps/lent_market.json:679
 gold,금화,lent_market,물체·상자 `roof_chest`(잠김 DC 15),90,True,,object:lent_market/roof_chest,data/maps/lent_market.json:682
@@ -395,7 +384,7 @@ gold,금화,old_observatory,시체 — 부원장 오스렐 `osrel`,14,True,,spaw
 gold,금화,old_observatory,시체 — 황혼 물든 마법사 `stacks_mage_0`,5,True,,spawn:old_observatory/stacks_mage_0,data/maps/old_observatory.json:262
 gold,금화,old_observatory,시체 — 황혼 물든 마법사 `stacks_mage_1`,14,True,,spawn:old_observatory/stacks_mage_1,data/maps/old_observatory.json:263
 gold,금화,old_observatory,시체 — 황혼 물든 마법사 `stacks_mage_2`,4,True,,spawn:old_observatory/stacks_mage_2,data/maps/old_observatory.json:264
-gold,금화,old_observatory,증원 시체 — 황혼 물든 마법사(조우 `ob_calc`),6,True,,encounter:ob_calc,data/content/encounters.json:120
+gold,금화,old_observatory,증원 시체 — 황혼 물든 마법사(조우 `ob_calc`),6,True,,encounter:ob_calc,data/content/encounters.json:117
 gold,금화,olune_sanctum,물체·상자 `vestry_stores`,35,True,,object:olune_sanctum/vestry_stores,data/maps/olune_sanctum.json:300
 gold,금화,olune_sanctum,물체·상자 `crypt_chest`(잠김 DC 15),140,True,,object:olune_sanctum/crypt_chest,data/maps/olune_sanctum.json:427
 gold,금화,olune_sanctum,물체·상자 `ringer_stores`,22,True,,object:olune_sanctum/ringer_stores,data/maps/olune_sanctum.json:587
@@ -424,6 +413,16 @@ gold,금화,starwreck,품·시체 — 항해사 아인 `ain`,4,True,`sw_loop_bro
 gold,금화,starwreck,품·시체 — 항해사 아인 `ain_camp`,5,True,`sw_ain_ashore` 그리고 꺼짐(`dead_ain`),spawn:starwreck/ain_camp,data/maps/starwreck.json:95
 gold,금화,starwreck,품·시체 — 유리 줍는 마디 `madi`,27,True,꺼짐(`dead_madi`),spawn:starwreck/madi,data/maps/starwreck.json:48
 gold,금화,starwreck,품·시체 — 시계지기 유그 `yug`,13,True,꺼짐(`dead_yug`),spawn:starwreck/yug,data/maps/starwreck.json:24
+gold,금화,tithe_cells,물체·상자 `guard_crate`,12,True,,object:tithe_cells/guard_crate,data/maps/tithe_cells.json:394
+gold,금화,tithe_cells,물체·상자 `loft_steps`,9,True,,object:tithe_cells/loft_steps,data/maps/tithe_cells.json:401
+gold,금화,tithe_cells,품·시체 — 돌을 파내는 아이 `bessa`,8,True,꺼짐(`tc_freed_corin`),spawn:tithe_cells/bessa,data/maps/tithe_cells.json:91
+gold,금화,tithe_cells,시체 — 짐꾼 `carter`,7,True,,spawn:tithe_cells/carter,data/maps/tithe_cells.json:50
+gold,금화,tithe_cells,시체 — 수금꾼 `collector_a`,4,True,,spawn:tithe_cells/collector_a,data/maps/tithe_cells.json:32
+gold,금화,tithe_cells,시체 — 수금꾼 `collector_b`,4,True,,spawn:tithe_cells/collector_b,data/maps/tithe_cells.json:41
+gold,금화,tithe_cells,품·시체 — 들보에 깔린 남자 `corin`,4,True,꺼짐(`tc_freed_corin`) 그리고 꺼짐(`dead_tc_corin`),spawn:tithe_cells/corin,data/maps/tithe_cells.json:78
+gold,금화,tithe_cells,시체 — 수금꾼 조장 `foreman`,3,True,,spawn:tithe_cells/foreman,data/maps/tithe_cells.json:69
+gold,금화,tithe_cells,시체 — 졸린 간수 `gaoler`,8,True,,spawn:tithe_cells/gaoler,data/maps/tithe_cells.json:23
+gold,금화,tithe_cells,시체 — 다락의 쇠뇌잡이 `lookout`,5,True,`tc_tis_joined`,spawn:tithe_cells/lookout,data/maps/tithe_cells.json:59
 gold,금화,vartan_march,물체·상자 `relic_chest`(잠김 DC 20),80,True,,object:vartan_march/relic_chest,data/maps/vartan_march.json:1228
 gold,금화,vartan_march,물체·상자 `manor_strongbox`(잠김 DC 15),120,True,,object:vartan_march/manor_strongbox,data/maps/vartan_march.json:1240
 gold,금화,vartan_march,물체·상자 `watch_locker`,40,True,,object:vartan_march/watch_locker,data/maps/vartan_march.json:1250
@@ -470,15 +469,15 @@ gold,금화,vartan_march,품·시체 — 영지 경비 `tithe_guard_1`,21,True,�
 gold,금화,vartan_march,품·시체 — 영지 경비 `tithe_guard_2`,23,True,꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`),spawn:vartan_march/tithe_guard_2,data/maps/vartan_march.json:444
 gold,금화,vartan_march,품·시체 — 영지 경비 `tithe_guard_3`,23,True,꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`),spawn:vartan_march/tithe_guard_3,data/maps/vartan_march.json:453
 gold,금화,vartan_march,품·시체 — 저녁의 집 수사 `tithe_monk_0`,11,True,꺼짐(`iren_withdrew`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`),spawn:vartan_march/tithe_monk_0,data/maps/vartan_march.json:416
-gold,금화,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),4,True,,encounter:vm_manor,data/content/encounters.json:58
-gold,금화,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),3,True,,encounter:vm_manor,data/content/encounters.json:58
-gold,금화,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),6,True,,encounter:vm_manor,data/content/encounters.json:58
-gold,금화,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),8,True,,encounter:vm_manor,data/content/encounters.json:58
-gold,금화,vartan_march,증원 시체 — 사제 시종(조우 `vm_manor`),7,True,,encounter:vm_manor,data/content/encounters.json:58
+gold,금화,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),4,True,,encounter:vm_manor,data/content/encounters.json:55
+gold,금화,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),3,True,,encounter:vm_manor,data/content/encounters.json:55
+gold,금화,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),6,True,,encounter:vm_manor,data/content/encounters.json:55
+gold,금화,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),8,True,,encounter:vm_manor,data/content/encounters.json:55
+gold,금화,vartan_march,증원 시체 — 사제 시종(조우 `vm_manor`),7,True,,encounter:vm_manor,data/content/encounters.json:55
 gold,금화,vartan_swallowed,물체·상자 `vs_camp_box`,60,True,,object:vartan_swallowed/vs_camp_box,data/maps/vartan_swallowed.json:1
 gold,금화,vartan_swallowed,물체·상자 `vs_cradle_box`,40,True,,object:vartan_swallowed/vs_cradle_box,data/maps/vartan_swallowed.json:1
 gold,금화,vartan_swallowed,품·시체 — 집사 엠릭 `emric`,13,True,꺼짐(`vs_steward_rested`),spawn:vartan_swallowed/emric,data/maps/vartan_swallowed.json:1
-gold,금화,fallen_watch,새 게임 시작 소지품,40,True,,code:start,scripts/rules/world_builder.gd:150
+gold,금화,tithe_cells,새 게임 시작 소지품(감방에서는 빼앗긴 짐 상자에 있다),40,True,,code:start,scripts/rules/world_builder.gd:155
 potion_of_healing,치유 물약,amber_fields,물체·상자 `ashcloak_armory`,1,True,,object:amber_fields/ashcloak_armory,data/maps/amber_fields.json:1801
 potion_of_healing,치유 물약,amber_fields,품·시체 — 재망토 기사 `ashcloak_camp_2`,1,True,,spawn:amber_fields/ashcloak_camp_2,data/maps/amber_fields.json:586
 potion_of_healing,치유 물약,amber_fields,품·시체 — 재망토 기사 `ashcloak_camp_3`,1,True,,spawn:amber_fields/ashcloak_camp_3,data/maps/amber_fields.json:587
@@ -497,15 +496,16 @@ potion_of_healing,치유 물약,amber_fields,품·시체 — 재망토 정찰대
 potion_of_healing,치유 물약,amber_fields,시체 — 재망토 복수조 `rr_ashcloak_0`,1,True,꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_ashcloak_0,data/maps/amber_fields.json:634
 potion_of_healing,치유 물약,amber_fields,시체 — 재망토 복수조 `rr_ashcloak_3`,1,True,꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_ashcloak_3,data/maps/amber_fields.json:637
 potion_of_healing,치유 물약,amber_fields,시체 — 재망토 복수조 `rr_ashcloak_5`,1,True,꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_ashcloak_5,data/maps/amber_fields.json:639
-potion_of_healing,치유 물약,ashbrook_vale,물체·상자 `toll_chest`(잠김 DC 10),1,True,,object:ashbrook_vale/toll_chest,data/maps/ashbrook_vale.json:697
-potion_of_healing,치유 물약,ashbrook_vale,물체·상자 `overlook_cache`,1,True,,object:ashbrook_vale/overlook_cache,data/maps/ashbrook_vale.json:733
-potion_of_healing,치유 물약,ashbrook_vale,물체·상자 `undercroft_cache`,1,True,,object:ashbrook_vale/undercroft_cache,data/maps/ashbrook_vale.json:778
-potion_of_healing,치유 물약,ashbrook_vale,물체·상자 `den_egg_cache`,2,True,,object:ashbrook_vale/den_egg_cache,data/maps/ashbrook_vale.json:840
-potion_of_healing,치유 물약,ashbrook_vale,물체·상자 `cellar_shelf`,1,True,,object:ashbrook_vale/cellar_shelf,data/maps/ashbrook_vale.json:859
-potion_of_healing,치유 물약,ashbrook_vale,시체 — 산적 `toll_bandit_a`,1,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:84
-potion_of_healing,치유 물약,ashbrook_vale,시체 — 산적 `toll_boss`,1,True,,spawn:ashbrook_vale/toll_boss,data/maps/ashbrook_vale.json:83
-potion_of_healing,치유 물약,ashbrook_vale,시체 — 산적 `tower_bandit_a`,1,True,,spawn:ashbrook_vale/tower_bandit_a,data/maps/ashbrook_vale.json:90
-potion_of_healing,치유 물약,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:14
+potion_of_healing,치유 물약,ashbrook_vale,물체·상자 `wagon_chest`(잠김 DC 15),1,True,,object:ashbrook_vale/wagon_chest,data/maps/ashbrook_vale.json:738
+potion_of_healing,치유 물약,ashbrook_vale,물체·상자 `toll_chest`(잠김 DC 10),1,True,,object:ashbrook_vale/toll_chest,data/maps/ashbrook_vale.json:747
+potion_of_healing,치유 물약,ashbrook_vale,물체·상자 `overlook_cache`,1,True,,object:ashbrook_vale/overlook_cache,data/maps/ashbrook_vale.json:783
+potion_of_healing,치유 물약,ashbrook_vale,물체·상자 `undercroft_cache`,1,True,,object:ashbrook_vale/undercroft_cache,data/maps/ashbrook_vale.json:828
+potion_of_healing,치유 물약,ashbrook_vale,물체·상자 `den_egg_cache`,2,True,,object:ashbrook_vale/den_egg_cache,data/maps/ashbrook_vale.json:890
+potion_of_healing,치유 물약,ashbrook_vale,물체·상자 `cellar_shelf`,1,True,,object:ashbrook_vale/cellar_shelf,data/maps/ashbrook_vale.json:909
+potion_of_healing,치유 물약,ashbrook_vale,시체 — 산적 `toll_bandit_a`,1,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:92
+potion_of_healing,치유 물약,ashbrook_vale,시체 — 산적 `toll_boss`,1,True,,spawn:ashbrook_vale/toll_boss,data/maps/ashbrook_vale.json:91
+potion_of_healing,치유 물약,ashbrook_vale,시체 — 산적 `tower_bandit_a`,1,True,,spawn:ashbrook_vale/tower_bandit_a,data/maps/ashbrook_vale.json:97
+potion_of_healing,치유 물약,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
 potion_of_healing,치유 물약,calledan,시체 — 재망토 기사 `block_knight_0`,1,True,`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain`,spawn:calledan/block_knight_0,data/maps/calledan.json:1448
 potion_of_healing,치유 물약,calledan,시체 — 재망토 기사 `block_knight_1`,1,True,`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain`,spawn:calledan/block_knight_1,data/maps/calledan.json:1449
 potion_of_healing,치유 물약,calledan,시체 — 재망토 기사 `block_knight_2`,1,True,`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain`,spawn:calledan/block_knight_2,data/maps/calledan.json:1450
@@ -513,7 +513,7 @@ potion_of_healing,치유 물약,calledan,품·시체 — 재망토 기사 `gate_
 potion_of_healing,치유 물약,calledan,품·시체 — 재망토 기사 `gate_knight_3`,1,True,`act3_with_ashcloak`,spawn:calledan/gate_knight_3,data/maps/calledan.json:1477
 potion_of_healing,치유 물약,calledan,품·시체 — 오렐 수사 `inn_orel`,1,True,꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`dead_orel`),spawn:calledan/inn_orel,data/maps/calledan.json:481
 potion_of_healing,치유 물약,calledan,품·시체 — 저녁의 집 수사 `square_brother_1`,1,True,꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`) 그리고 꺼짐(`orel_letters_swapped`),spawn:calledan/square_brother_1,data/maps/calledan.json:1444
-potion_of_healing,치유 물약,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:156
+potion_of_healing,치유 물약,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:153
 potion_of_healing,치유 물약,drowned_bells,물체·상자 `quarry_chest`(잠김 DC 15),2,True,,object:drowned_bells/quarry_chest,data/maps/drowned_bells.json:202
 potion_of_healing,치유 물약,drowned_bells,물체·상자 `salvage_goods`,1,True,,object:drowned_bells/salvage_goods,data/maps/drowned_bells.json:213
 potion_of_healing,치유 물약,drowned_bells,품·시체 — 인양꾼 라스코 둔 `lasko`,2,True,꺼짐(`dead_lasko_dunn`),spawn:drowned_bells/lasko,data/maps/drowned_bells.json:106
@@ -523,9 +523,6 @@ potion_of_healing,치유 물약,ember_road,물체·상자 `burrow_pack`,1,True,,
 potion_of_healing,치유 물약,ember_road,물체·상자 `gorge_strongbox`(잠김 DC 15),1,True,,object:ember_road/gorge_strongbox,data/maps/ember_road.json:432
 potion_of_healing,치유 물약,ember_road,살펴보기 「돌무더기 밑」 성공,1,False,,examine:ember_road/hill_cache,data/maps/ember_road.json:501
 potion_of_healing,치유 물약,ember_road,살펴보기 「엎어진 전령」 성공,1,False,,examine:ember_road/dead_courier,data/maps/ember_road.json:502
-potion_of_healing,치유 물약,fallen_watch,물체·상자 `cave_chest`(잠김 DC 15),1,True,,object:fallen_watch/cave_chest,data/maps/fallen_watch.json:103
-potion_of_healing,치유 물약,fallen_watch,시체 — 고블린 두목 `camp_boss`,1,True,,spawn:fallen_watch/camp_boss,data/maps/fallen_watch.json:305
-potion_of_healing,치유 물약,fallen_watch,시체 — 산적 `hamon`,1,True,,spawn:fallen_watch/hamon,data/maps/fallen_watch.json:315
 potion_of_healing,치유 물약,gnomon,품·시체 — 저녁의 수사 `chapel_brother_1`,1,True,`bruna_voice_embraced`,spawn:gnomon/chapel_brother_1,data/maps/gnomon.json:642
 potion_of_healing,치유 물약,gnomon,품·시체 — 저녁의 수사 `chapel_brother_2`,1,True,`bruna_voice_embraced`,spawn:gnomon/chapel_brother_2,data/maps/gnomon.json:652
 potion_of_healing,치유 물약,greyear_warren,시체 — 회색귀 두목 그루샥 `grushak_well`,1,True,`goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`),spawn:greyear_warren/grushak_well,data/maps/greyear_warren.json:40
@@ -548,6 +545,12 @@ potion_of_healing,치유 물약,old_observatory,물체·상자 `student_pack`,2,
 potion_of_healing,치유 물약,olune_sanctum,물체·상자 `crypt_chest`(잠김 DC 15),2,True,,object:olune_sanctum/crypt_chest,data/maps/olune_sanctum.json:427
 potion_of_healing,치유 물약,seventh_gate,물체·상자 `hark_chest`,1,True,,object:seventh_gate/hark_chest,data/maps/seventh_gate.json:571
 potion_of_healing,치유 물약,seventh_gate,물체·상자 `nest_crate`,1,True,,object:seventh_gate/nest_crate,data/maps/seventh_gate.json:757
+potion_of_healing,치유 물약,tithe_cells,물체·상자 `belongings_chest`,1,True,,object:tithe_cells/belongings_chest,data/maps/tithe_cells.json:393
+potion_of_healing,치유 물약,tithe_cells,물체·상자 `guard_crate`,1,True,,object:tithe_cells/guard_crate,data/maps/tithe_cells.json:394
+potion_of_healing,치유 물약,tithe_cells,물체·상자 `oil_crate`,1,True,,object:tithe_cells/oil_crate,data/maps/tithe_cells.json:395
+potion_of_healing,치유 물약,tithe_cells,시체 — 수금꾼 조장 `foreman`,1,True,,spawn:tithe_cells/foreman,data/maps/tithe_cells.json:69
+potion_of_healing,치유 물약,tithe_cells,시체 — 졸린 간수 `gaoler`,1,True,,spawn:tithe_cells/gaoler,data/maps/tithe_cells.json:23
+potion_of_healing,치유 물약,tithe_cells,시체 — 다락의 쇠뇌잡이 `lookout`,1,True,`tc_tis_joined`,spawn:tithe_cells/lookout,data/maps/tithe_cells.json:59
 potion_of_healing,치유 물약,vartan_march,물체·상자 `relic_chest`(잠김 DC 20),2,True,,object:vartan_march/relic_chest,data/maps/vartan_march.json:1228
 potion_of_healing,치유 물약,vartan_march,물체·상자 `watch_locker`,2,True,,object:vartan_march/watch_locker,data/maps/vartan_march.json:1250
 potion_of_healing,치유 물약,vartan_march,물체·상자 `manor_linen`,1,True,,object:vartan_march/manor_linen,data/maps/vartan_march.json:1332
@@ -562,7 +565,7 @@ potion_of_healing,치유 물약,vartan_march,품·시체 — 영지 경비 `tith
 potion_of_healing,치유 물약,vartan_march,품·시체 — 영지 경비 `tithe_guard_3`,1,True,꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`),spawn:vartan_march/tithe_guard_3,data/maps/vartan_march.json:453
 potion_of_healing,치유 물약,vartan_march,품·시체 — 저녁의 집 수사 `tithe_monk_0`,1,True,꺼짐(`iren_withdrew`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`),spawn:vartan_march/tithe_monk_0,data/maps/vartan_march.json:416
 potion_of_healing,치유 물약,drowned_bells,대화 `db_renna` 노드 `plates` 선택지 1,2,True,,option:db_renna/plates/0,data/dialogues/db_renna.json:14
-potion_of_healing,치유 물약,fallen_watch,대화 `dying_merchant` 노드 `tl_stay`,1,True,,node:dying_merchant/tl_stay,data/dialogues/dying_merchant.json:22
+potion_of_healing,치유 물약,ashbrook_vale,대화 `dying_merchant` 노드 `tl_stay`,1,True,,node:dying_merchant/tl_stay,data/dialogues/dying_merchant.json:186
 potion_of_healing,치유 물약,noonhold,대화 `nh_gert` 노드 `left` 선택지 1,2,True,,option:nh_gert/left/0,data/dialogues/nh_gert.json:16
 potion_of_healing,치유 물약,,상점 「캠프 보급관」 재고,4,True,,shop:camp_quartermaster,data/content/shops.json:5
 potion_of_healing,치유 물약,,상점 「물방앗간 보급」 재고,3,True,,shop:shop_mill,data/content/shops.json:169
@@ -573,7 +576,7 @@ potion_of_healing,치유 물약,,상점 「조합 가게(지분 가진 이)」 �
 potion_of_healing,치유 물약,,상점 「빚꾼들의 장」 재고,4,True,,shop:shop_lent_folk,data/content/regions/lent_market_shops.json:7
 potion_of_healing,치유 물약,,상점 「처마 밑 보따리」 재고,3,True,,shop:shop_eaves,data/content/regions/noonhold_shops.json:5
 potion_of_healing,치유 물약,,"연금술: 굳은 꽃잎 ×1, 홀씨 갓 ×2",1,True,,recipe:potion_of_healing,data/content/recipes.json:5
-potion_of_healing,치유 물약,fallen_watch,새 게임 시작 소지품,1,True,,code:start,scripts/rules/world_builder.gd:150
+potion_of_healing,치유 물약,tithe_cells,새 게임 시작 소지품(감방에서는 빼앗긴 짐 상자에 있다),1,True,,code:start,scripts/rules/world_builder.gd:155
 potion_of_healing,치유 물약,,시작 장비(클레릭),1,True,,class:cleric,data/classes/cleric.json:1
 potion_of_healing,치유 물약,,시작 장비(파이터),1,True,,class:fighter,data/classes/fighter.json:1
 potion_of_healing,치유 물약,,시작 장비(로그),1,True,,class:rogue,data/classes/rogue.json:1
@@ -582,11 +585,10 @@ potion_of_greater_healing,상급 치유 물약,amber_fields,물체·상자 `ashc
 potion_of_greater_healing,상급 치유 물약,amber_fields,물체·상자 `stillvale_cellar_box`(잠김 DC 10),1,True,,object:amber_fields/stillvale_cellar_box,data/maps/amber_fields.json:1834
 potion_of_greater_healing,상급 치유 물약,amber_fields,물체·상자 `river_chest`(잠김 DC 15),1,True,,object:amber_fields/river_chest,data/maps/amber_fields.json:1996
 potion_of_greater_healing,상급 치유 물약,amber_garden,물체·상자 `arbor_chest`,1,True,,object:amber_garden/arbor_chest,data/maps/amber_garden.json:546
-potion_of_greater_healing,상급 치유 물약,ashbrook_vale,물체·상자 `tower_chest`(잠김 DC 15),1,True,,object:ashbrook_vale/tower_chest,data/maps/ashbrook_vale.json:722
+potion_of_greater_healing,상급 치유 물약,ashbrook_vale,물체·상자 `tower_chest`(잠김 DC 15),1,True,,object:ashbrook_vale/tower_chest,data/maps/ashbrook_vale.json:772
 potion_of_greater_healing,상급 치유 물약,calledan,물체·상자 `alley_crate`,1,True,,object:calledan/alley_crate,data/maps/calledan.json:1674
 potion_of_greater_healing,상급 치유 물약,calledan,물체·상자 `west_stores`,1,True,,object:calledan/west_stores,data/maps/calledan.json:621
 potion_of_greater_healing,상급 치유 물약,calledan,물체·상자 `float_chest`(잠김 DC 15),2,True,,object:calledan/float_chest,data/maps/calledan.json:1233
-potion_of_greater_healing,상급 치유 물약,fallen_watch,물체·상자 `goblin_stash`,1,True,,object:fallen_watch/goblin_stash,data/maps/fallen_watch.json:117
 potion_of_greater_healing,상급 치유 물약,gnomon,물체·상자 `cellar_crate`,2,True,,object:gnomon/cellar_crate,data/maps/gnomon.json:1297
 potion_of_greater_healing,상급 치유 물약,greyear_warren,물체·상자 `terrace_chest`(잠김 DC 15),2,True,,object:greyear_warren/terrace_chest,data/maps/greyear_warren.json:436
 potion_of_greater_healing,상급 치유 물약,house_of_evening,물체·상자 `abbess_chest`(잠김 DC 15),1,True,,object:house_of_evening/abbess_chest,data/maps/house_of_evening.json:1360
@@ -622,7 +624,6 @@ potion_of_superior_healing,최상급 치유 물약,calledan,물체·상자 `inn_
 potion_of_superior_healing,최상급 치유 물약,calledan,물체·상자 `teven_chest`(잠김 DC 15),1,True,,object:calledan/teven_chest,data/maps/calledan.json:750
 potion_of_superior_healing,최상급 치유 물약,calledan,물체·상자 `sewer_pack`,1,True,,object:calledan/sewer_pack,data/maps/calledan.json:1177
 potion_of_superior_healing,최상급 치유 물약,calledan,물체·상자 `roof_chest`(잠김 DC 20),1,True,,object:calledan/roof_chest,data/maps/calledan.json:1376
-potion_of_superior_healing,최상급 치유 물약,fallen_watch,물체·상자 `raider_chest`(잠김 DC 20),1,True,,object:fallen_watch/raider_chest,data/maps/fallen_watch.json:128
 potion_of_superior_healing,최상급 치유 물약,gnomon,물체·상자 `guard_crate`,2,True,,object:gnomon/guard_crate,data/maps/gnomon.json:206
 potion_of_superior_healing,최상급 치유 물약,gnomon,물체·상자 `gal_crate`,1,True,,object:gnomon/gal_crate,data/maps/gnomon.json:339
 potion_of_superior_healing,최상급 치유 물약,gnomon,물체·상자 `chapel_crate`,2,True,,object:gnomon/chapel_crate,data/maps/gnomon.json:601
@@ -639,6 +640,8 @@ potion_of_supreme_healing,궁극 치유 물약,gnomon,물체·상자 `king_chest
 thieves_tools,도둑 도구,lent_market,품·시체 — 거간꾼 트릭 `trick`,1,True,꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`),spawn:lent_market/trick,data/maps/lent_market.json:57
 thieves_tools,도둑 도구,lent_market,품·시체 — 트릭의 칼잡이 `trick_knife_0`,1,True,꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`),spawn:lent_market/trick_knife_0,data/maps/lent_market.json:59
 thieves_tools,도둑 도구,lent_market,품·시체 — 트릭의 칼잡이 `trick_knife_1`,1,True,꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`),spawn:lent_market/trick_knife_1,data/maps/lent_market.json:70
+thieves_tools,도둑 도구,tithe_cells,시체 — 수금꾼 `collector_b`,1,True,,spawn:tithe_cells/collector_b,data/maps/tithe_cells.json:41
+thieves_tools,도둑 도구,tithe_cells,대화 `tc_tis` 노드 `tools`,2,True,,node:tc_tis/tools,data/dialogues/tc_tis.json:16
 thieves_tools,도둑 도구,,상점 「캠프 보급관」 재고,2,True,,shop:camp_quartermaster,data/content/shops.json:5
 thieves_tools,도둑 도구,,상점 「느린 해 여관 물건」 재고,2,True,,shop:shop_calledan,data/content/shops.json:322
 thieves_tools,도둑 도구,,상점 「이름 없는 가게」 재고,4,True,,shop:shop_fence,data/content/shops.json:418
@@ -647,31 +650,31 @@ thieves_tools,도둑 도구,,상점 「조합 가게」 재고,2,True,,shop:shop
 thieves_tools,도둑 도구,,상점 「조합 가게(지분 가진 이)」 재고,2,True,,shop:shop_lent_partner,data/content/regions/lent_market_shops.json:6
 thieves_tools,도둑 도구,,상점 「빚꾼들의 장」 재고,2,True,,shop:shop_lent_folk,data/content/regions/lent_market_shops.json:7
 thieves_tools,도둑 도구,,상점 「마디의 유리 자루」 재고,1,True,,shop:madi_glass,data/content/regions/starwreck_shops.json:5
-thieves_tools,도둑 도구,fallen_watch,새 게임 시작 소지품,1,True,,code:start,scripts/rules/world_builder.gd:150
+thieves_tools,도둑 도구,tithe_cells,새 게임 시작 소지품(감방에서는 빼앗긴 짐 상자에 있다),1,True,,code:start,scripts/rules/world_builder.gd:155
 trap_disarm_kit,함정 해체 도구,,상점 「캠프 보급관」 재고,2,True,,shop:camp_quartermaster,data/content/shops.json:5
 trap_disarm_kit,함정 해체 도구,,상점 「이름 없는 가게」 재고,2,True,,shop:shop_fence,data/content/shops.json:418
-trap_disarm_kit,함정 해체 도구,fallen_watch,새 게임 시작 소지품,1,True,,code:start,scripts/rules/world_builder.gd:150
+trap_disarm_kit,함정 해체 도구,tithe_cells,새 게임 시작 소지품(감방에서는 빼앗긴 짐 상자에 있다),1,True,,code:start,scripts/rules/world_builder.gd:155
 spell_scroll_magic_missile,주문 두루마리: 마력탄,calledan,시체 — 황혼 물든 마법사 `square_mage_1`,1,True,꺼짐(`square_blocked`),spawn:calledan/square_mage_1,data/maps/calledan.json:1447
 spell_scroll_magic_missile,주문 두루마리: 마력탄,gnomon,시체 — 궁정 마법사 `court_mage_2`,1,True,,spawn:gnomon/court_mage_2,data/maps/gnomon.json:381
 spell_scroll_magic_missile,주문 두루마리: 마력탄,old_observatory,물체·상자 `stacks_chest`(잠김 DC 15),1,True,,object:old_observatory/stacks_chest,data/maps/old_observatory.json:207
 spell_scroll_magic_missile,주문 두루마리: 마력탄,old_observatory,시체 — 황혼 물든 마법사 `stacks_mage_0`,1,True,,spawn:old_observatory/stacks_mage_0,data/maps/old_observatory.json:262
-spell_scroll_magic_missile,주문 두루마리: 마력탄,old_observatory,증원 시체 — 황혼 물든 마법사(조우 `ob_calc`),1,True,,encounter:ob_calc,data/content/encounters.json:120
-spell_scroll_cure_wounds,주문 두루마리: 상처 치료,ashbrook_vale,물체·상자 `lost_pack`,1,True,,object:ashbrook_vale/lost_pack,data/maps/ashbrook_vale.json:732
-spell_scroll_cure_wounds,주문 두루마리: 상처 치료,ashbrook_vale,물체·상자 `den_egg_cache`,1,True,,object:ashbrook_vale/den_egg_cache,data/maps/ashbrook_vale.json:840
+spell_scroll_magic_missile,주문 두루마리: 마력탄,old_observatory,증원 시체 — 황혼 물든 마법사(조우 `ob_calc`),1,True,,encounter:ob_calc,data/content/encounters.json:117
+spell_scroll_cure_wounds,주문 두루마리: 상처 치료,ashbrook_vale,물체·상자 `lost_pack`,1,True,,object:ashbrook_vale/lost_pack,data/maps/ashbrook_vale.json:782
+spell_scroll_cure_wounds,주문 두루마리: 상처 치료,ashbrook_vale,물체·상자 `den_egg_cache`,1,True,,object:ashbrook_vale/den_egg_cache,data/maps/ashbrook_vale.json:890
 spell_scroll_cure_wounds,주문 두루마리: 상처 치료,ember_road,물체·상자 `wagon_strongbox`(잠김 DC 10),1,True,,object:ember_road/wagon_strongbox,data/maps/ember_road.json:370
 spell_scroll_cure_wounds,주문 두루마리: 상처 치료,house_of_evening,물체·상자 `abbess_chest`(잠김 DC 15),1,True,,object:house_of_evening/abbess_chest,data/maps/house_of_evening.json:1360
 spell_scroll_cure_wounds,주문 두루마리: 상처 치료,vartan_march,물체·상자 `manor_strongbox`(잠김 DC 15),1,True,,object:vartan_march/manor_strongbox,data/maps/vartan_march.json:1240
 goodberry,맛있는 열매,,주문 「맛있는 열매」이 만듦,1,True,,spell:goodberry,scripts/rules/effects/goodberry.gd:1
-longsword_plus_1,롱소드 +1,ashbrook_vale,이름 있는 전리품 — 산적 두목 `tower_captain`,1,True,,spawn:ashbrook_vale/tower_captain,data/maps/ashbrook_vale.json:89
+longsword_plus_1,롱소드 +1,ashbrook_vale,이름 있는 전리품 — 산적 두목 `tower_captain`,1,True,,spawn:ashbrook_vale/tower_captain,data/maps/ashbrook_vale.json:96
 longsword_plus_1,롱소드 +1,ashbrook_vale,대화 `tower_captain` 노드 `stand_down`,1,True,,node:tower_captain/stand_down,data/dialogues/tower_captain.json:38
-shortsword_plus_1,쇼트소드 +1,ashbrook_vale,물체·상자 `tower_chest`(잠김 DC 15),1,True,,object:ashbrook_vale/tower_chest,data/maps/ashbrook_vale.json:722
+shortsword_plus_1,쇼트소드 +1,ashbrook_vale,물체·상자 `tower_chest`(잠김 DC 15),1,True,,object:ashbrook_vale/tower_chest,data/maps/ashbrook_vale.json:772
 mace_plus_1,메이스 +1,house_of_evening,이름 있는 전리품 — 경비 수사 `cloister_warden_0`,1,True,꺼짐(`house_wardens_away`),spawn:house_of_evening/cloister_warden_0,data/maps/house_of_evening.json:433
 sentinel_shield,파수꾼의 방패,vartan_march,이름 있는 전리품 — 영지 경비 `manor_guard_5`,1,True,,spawn:vartan_march/manor_guard_5,data/maps/vartan_march.json:363
-cloak_of_protection,보호의 망토,ashbrook_vale,물체·상자 `lost_pack`,1,True,,object:ashbrook_vale/lost_pack,data/maps/ashbrook_vale.json:732
+cloak_of_protection,보호의 망토,ashbrook_vale,물체·상자 `lost_pack`,1,True,,object:ashbrook_vale/lost_pack,data/maps/ashbrook_vale.json:782
 cloak_of_protection,보호의 망토,ember_road,물체·상자 `den_hoard`,1,True,,object:ember_road/den_hoard,data/maps/ember_road.json:367
 acid_vial,산 약병,,상점 「캠프 보급관」 재고,2,True,,shop:camp_quartermaster,data/content/shops.json:5
 acid_vial,산 약병,,"연금술: 독샘 ×2, 마법사의 잉크 ×1",1,True,,recipe:acid_vial,data/content/recipes.json:149
-alchemists_fire,연금술사의 불,ashbrook_vale,물체·상자 `hollow_stash`,1,True,,object:ashbrook_vale/hollow_stash,data/maps/ashbrook_vale.json:710
+alchemists_fire,연금술사의 불,ashbrook_vale,물체·상자 `hollow_stash`,1,True,,object:ashbrook_vale/hollow_stash,data/maps/ashbrook_vale.json:760
 alchemists_fire,연금술사의 불,ember_road,살펴보기 「돌무더기 밑」 성공,1,False,,examine:ember_road/hill_cache,data/maps/ember_road.json:501
 alchemists_fire,연금술사의 불,ember_road,살펴보기 「돌무더기 밑」 성공,1,False,,examine:ember_road/hill_cache,data/maps/ember_road.json:501
 alchemists_fire,연금술사의 불,,상점 「캠프 보급관」 재고,2,True,,shop:camp_quartermaster,data/content/shops.json:5
@@ -706,20 +709,21 @@ holy_water,성수,,상점 「물방앗간 보급」 재고,2,True,,shop:shop_mil
 holy_water,성수,,상점 「레나의 베틀 가게」 재고,1,True,,shop:shop_stilts,data/content/regions/drowned_bells_shops.json:5
 holy_water,성수,,"연금술: 흐르는 물방울 ×2, 기도 패 ×1",1,True,,recipe:holy_water,data/content/recipes.json:141
 oil_flask,기름병,amber_fields,물체·상자 `river_crate`,1,True,,object:amber_fields/river_crate,data/maps/amber_fields.json:2006
-oil_flask,기름병,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:94
+oil_flask,기름병,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:91
 oil_flask,기름병,calledan,물체·상자 `alley_crate`,2,True,,object:calledan/alley_crate,data/maps/calledan.json:1674
 oil_flask,기름병,calledan,물체·상자 `west_stores`,3,True,,object:calledan/west_stores,data/maps/calledan.json:621
 oil_flask,기름병,calledan,물체·상자 `water_stores`,4,True,,object:calledan/water_stores,data/maps/calledan.json:1094
 oil_flask,기름병,calledan,시체 — 재망토 기사 `block_knight_2`,1,True,`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain`,spawn:calledan/block_knight_2,data/maps/calledan.json:1450
-oil_flask,기름병,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:156
+oil_flask,기름병,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:153
 oil_flask,기름병,lightless_gaol,물체·상자 `store_crate`,2,True,,object:lightless_gaol/store_crate,data/maps/lightless_gaol.json:1326
 oil_flask,기름병,noonhold,물체·상자 `gorge_crate`,1,True,,object:noonhold/gorge_crate,data/maps/noonhold.json:573
 oil_flask,기름병,old_observatory,물체·상자 `stacks_larder`,1,True,,object:old_observatory/stacks_larder,data/maps/old_observatory.json:217
 oil_flask,기름병,seventh_gate,물체·상자 `tower_stores`,2,True,,object:seventh_gate/tower_stores,data/maps/seventh_gate.json:182
 oil_flask,기름병,seventh_gate,물체·상자 `wall_chest`(잠김 DC 15),1,True,,object:seventh_gate/wall_chest,data/maps/seventh_gate.json:709
 oil_flask,기름병,starwreck,품·시체 — 유리 줍는 마디 `madi`,1,True,꺼짐(`dead_madi`),spawn:starwreck/madi,data/maps/starwreck.json:48
+oil_flask,기름병,tithe_cells,물체·상자 `oil_crate`,2,True,,object:tithe_cells/oil_crate,data/maps/tithe_cells.json:395
 oil_flask,기름병,vartan_march,물체·상자 `gallery_crate`,2,True,,object:vartan_march/gallery_crate,data/maps/vartan_march.json:1356
-oil_flask,기름병,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:58
+oil_flask,기름병,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:55
 oil_flask,기름병,,상점 「캠프 보급관」 재고,3,True,,shop:camp_quartermaster,data/content/shops.json:5
 oil_flask,기름병,,상점 「물방앗간 보급」 재고,3,True,,shop:shop_mill,data/content/shops.json:169
 oil_flask,기름병,,상점 「느린 해 여관 물건」 재고,4,True,,shop:shop_calledan,data/content/shops.json:322
@@ -759,18 +763,15 @@ supply_pack,보급 꾸러미,,상점 「마디의 유리 자루」 재고,2,True
 flatbread_pie,화덕 빵 파이,house_of_evening,물체·상자 `kitchen_stores`,2,True,,object:house_of_evening/kitchen_stores,data/maps/house_of_evening.json:1400
 flatbread_pie,화덕 빵 파이,house_of_evening,물체·상자 `pilgrim_supplies`,3,True,,object:house_of_evening/pilgrim_supplies,data/maps/house_of_evening.json:1417
 honeyed_ham,꿀 햄,amber_fields,물체·상자 `stillvale_larder`,2,True,,object:amber_fields/stillvale_larder,data/maps/amber_fields.json:1734
-honeyed_ham,꿀 햄,ashbrook_vale,물체·상자 `farm_crate`,2,True,,object:ashbrook_vale/farm_crate,data/maps/ashbrook_vale.json:693
-honeyed_ham,꿀 햄,ashbrook_vale,물체·상자 `hollow_stash`,2,True,,object:ashbrook_vale/hollow_stash,data/maps/ashbrook_vale.json:710
-honeyed_ham,꿀 햄,ashbrook_vale,물체·상자 `lost_pack`,2,True,,object:ashbrook_vale/lost_pack,data/maps/ashbrook_vale.json:732
-honeyed_ham,꿀 햄,ashbrook_vale,물체·상자 `overlook_cache`,2,True,,object:ashbrook_vale/overlook_cache,data/maps/ashbrook_vale.json:733
-honeyed_ham,꿀 햄,ashbrook_vale,물체·상자 `cellar_shelf`,3,True,,object:ashbrook_vale/cellar_shelf,data/maps/ashbrook_vale.json:859
+honeyed_ham,꿀 햄,ashbrook_vale,물체·상자 `wagon_chest`(잠김 DC 15),4,True,,object:ashbrook_vale/wagon_chest,data/maps/ashbrook_vale.json:738
+honeyed_ham,꿀 햄,ashbrook_vale,물체·상자 `farm_crate`,2,True,,object:ashbrook_vale/farm_crate,data/maps/ashbrook_vale.json:743
+honeyed_ham,꿀 햄,ashbrook_vale,물체·상자 `hollow_stash`,2,True,,object:ashbrook_vale/hollow_stash,data/maps/ashbrook_vale.json:760
+honeyed_ham,꿀 햄,ashbrook_vale,물체·상자 `lost_pack`,2,True,,object:ashbrook_vale/lost_pack,data/maps/ashbrook_vale.json:782
+honeyed_ham,꿀 햄,ashbrook_vale,물체·상자 `overlook_cache`,2,True,,object:ashbrook_vale/overlook_cache,data/maps/ashbrook_vale.json:783
+honeyed_ham,꿀 햄,ashbrook_vale,물체·상자 `cellar_shelf`,3,True,,object:ashbrook_vale/cellar_shelf,data/maps/ashbrook_vale.json:909
 honeyed_ham,꿀 햄,calledan,물체·상자 `inn_stores`,3,True,,object:calledan/inn_stores,data/maps/calledan.json:445
 honeyed_ham,꿀 햄,ember_road,물체·상자 `ridge_cache`,2,True,,object:ember_road/ridge_cache,data/maps/ember_road.json:380
 honeyed_ham,꿀 햄,ember_road,물체·상자 `wayside_supplies`,2,True,,object:ember_road/wayside_supplies,data/maps/ember_road.json:381
-honeyed_ham,꿀 햄,fallen_watch,물체·상자 `supply_crate`,2,True,,object:fallen_watch/supply_crate,data/maps/fallen_watch.json:100
-honeyed_ham,꿀 햄,fallen_watch,물체·상자 `cave_chest`(잠김 DC 15),3,True,,object:fallen_watch/cave_chest,data/maps/fallen_watch.json:103
-honeyed_ham,꿀 햄,fallen_watch,물체·상자 `goblin_stash`,2,True,,object:fallen_watch/goblin_stash,data/maps/fallen_watch.json:117
-honeyed_ham,꿀 햄,fallen_watch,물체·상자 `tower_crate`,2,True,,object:fallen_watch/tower_crate,data/maps/fallen_watch.json:503
 honeyed_ham,꿀 햄,house_of_evening,물체·상자 `kitchen_stores`,2,True,,object:house_of_evening/kitchen_stores,data/maps/house_of_evening.json:1400
 honeyed_ham,꿀 햄,old_observatory,물체·상자 `student_pack`,1,True,,object:old_observatory/student_pack,data/maps/old_observatory.json:790
 honeyed_ham,꿀 햄,olune_sanctum,물체·상자 `ringer_stores`,2,True,,object:olune_sanctum/ringer_stores,data/maps/olune_sanctum.json:587
@@ -780,16 +781,17 @@ honeyed_ham,꿀 햄,,상점 「캠프 보급관」 재고,4,True,,shop:camp_quar
 honeyed_ham,꿀 햄,,상점 「물방앗간 보급」 재고,2,True,,shop:shop_mill,data/content/shops.json:169
 honeyed_ham,꿀 햄,,상점 「저녁의 집 물품」 재고,4,True,,shop:shop_house,data/content/shops.json:237
 honeyed_ham,꿀 햄,,상점 「느린 해 여관 물건」 재고,4,True,,shop:shop_calledan,data/content/shops.json:322
-honeyed_ham,꿀 햄,fallen_watch,새 게임 시작 소지품,4,True,,code:start,scripts/rules/world_builder.gd:150
+honeyed_ham,꿀 햄,tithe_cells,새 게임 시작 소지품(감방에서는 빼앗긴 짐 상자에 있다),4,True,,code:start,scripts/rules/world_builder.gd:155
 hard_cheese_wheel,단단한 치즈 덩이,old_observatory,물체·상자 `stacks_larder`,2,True,,object:old_observatory/stacks_larder,data/maps/old_observatory.json:217
 white_bread,흰 빵,amber_fields,물체·상자 `stillvale_larder`,3,True,,object:amber_fields/stillvale_larder,data/maps/amber_fields.json:1734
 white_bread,흰 빵,amber_fields,품·시체 — 피난민 `mill_refugee_0`,1,True,`act1_refugees_saved`,spawn:amber_fields/mill_refugee_0,data/maps/amber_fields.json:577
 white_bread,흰 빵,amber_fields,품·시체 — 미오의 어머니 `mio_mother`,1,True,`bell_3` 그리고 `act1_refugees_saved` 그리고 (`bruna_voice_answered` 또는 `bruna_voice_refused`),spawn:amber_fields/mio_mother,data/maps/amber_fields.json:652
 white_bread,흰 빵,amber_fields,품·시체 — 치유사 오세 `ose`,1,True,`act1_refugees_saved`,spawn:amber_fields/ose,data/maps/amber_fields.json:574
 white_bread,흰 빵,amber_fields,품·시체 — 이웃 마타 `per_neighbor`,1,True,`met_rowena` 그리고 꺼짐(`per_in_camp`),spawn:amber_fields/per_neighbor,data/maps/amber_fields.json:579
-white_bread,흰 빵,ashbrook_vale,시체 — 고블린 전사 `farm_settler_b`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_b,data/maps/ashbrook_vale.json:81
-white_bread,흰 빵,ashbrook_vale,시체 — 고블린 두목 `hollow_boss`,1,True,,spawn:ashbrook_vale/hollow_boss,data/maps/ashbrook_vale.json:86
-white_bread,흰 빵,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:21
+white_bread,흰 빵,ashbrook_vale,시체 — 고블린 전사 `farm_settler_b`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_b,data/maps/ashbrook_vale.json:89
+white_bread,흰 빵,ashbrook_vale,시체 — 고블린 두목 `hollow_boss`,1,True,,spawn:ashbrook_vale/hollow_boss,data/maps/ashbrook_vale.json:93
+white_bread,흰 빵,ashbrook_vale,시체 — 고블린 졸개 `road_gob_c`,1,True,,spawn:ashbrook_vale/road_gob_c,data/maps/ashbrook_vale.json:85
+white_bread,흰 빵,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
 white_bread,흰 빵,calledan,물체·상자 `gate_crate`,4,True,,object:calledan/gate_crate,data/maps/calledan.json:1673
 white_bread,흰 빵,calledan,물체·상자 `inn_stores`,4,True,,object:calledan/inn_stores,data/maps/calledan.json:445
 white_bread,흰 빵,drowned_bells,물체·상자 `nave_crate`,3,True,,object:drowned_bells/nave_crate,data/maps/drowned_bells.json:1278
@@ -815,6 +817,7 @@ white_bread,흰 빵,olune_sanctum,물체·상자 `ringer_stores`,4,True,,object:
 white_bread,흰 빵,seventh_gate,물체·상자 `baker_crate`,4,True,,object:seventh_gate/baker_crate,data/maps/seventh_gate.json:964
 white_bread,흰 빵,seventh_gate,물체·상자 `tower_stores`,2,True,,object:seventh_gate/tower_stores,data/maps/seventh_gate.json:182
 white_bread,흰 빵,seventh_gate,물체·상자 `nest_crate`,2,True,,object:seventh_gate/nest_crate,data/maps/seventh_gate.json:757
+white_bread,흰 빵,tithe_cells,물체·상자 `guard_crate`,2,True,,object:tithe_cells/guard_crate,data/maps/tithe_cells.json:394
 white_bread,흰 빵,vartan_march,품·시체 — 미오의 어머니 `mio_mother`,1,True,,spawn:vartan_march/mio_mother,data/maps/vartan_march.json:319
 white_bread,흰 빵,vartan_march,품·시체 — 피난민 `refugee_1`,1,True,,spawn:vartan_march/refugee_1,data/maps/vartan_march.json:339
 white_bread,흰 빵,vartan_march,품·시체 — 피난민 `refugee_2`,1,True,,spawn:vartan_march/refugee_2,data/maps/vartan_march.json:340
@@ -853,6 +856,7 @@ red_apple,빨간 사과,noonhold,품·시체 — 견습 수사 유니 `yuni_cell
 red_apple,빨간 사과,seventh_gate,품·시체 — 카스 엘스 `kas`,1,True,꺼짐(`seventh_anchor_cut`),spawn:seventh_gate/kas,data/maps/seventh_gate.json:392
 red_apple,빨간 사과,starwreck,품·시체 — 항해사 아인 `ain`,1,True,`sw_loop_broken` 그리고 꺼짐(`sw_ain_ashore`) 그리고 꺼짐(`dead_ain`),spawn:starwreck/ain,data/maps/starwreck.json:71
 red_apple,빨간 사과,starwreck,품·시체 — 시계지기 유그 `yug`,1,True,꺼짐(`dead_yug`),spawn:starwreck/yug,data/maps/starwreck.json:24
+red_apple,빨간 사과,tithe_cells,품·시체 — 돌을 파내는 아이 `bessa`,1,True,꺼짐(`tc_freed_corin`),spawn:tithe_cells/bessa,data/maps/tithe_cells.json:91
 red_apple,빨간 사과,vartan_march,품·시체 — 묶인 피난민 `bound_refugee_2`,1,True,꺼짐(`act1_refugees_given`),spawn:vartan_march/bound_refugee_2,data/maps/vartan_march.json:482
 red_apple,빨간 사과,vartan_march,품·시체 — 묶인 피난민 `bound_refugee_3`,1,True,꺼짐(`act1_refugees_given`),spawn:vartan_march/bound_refugee_3,data/maps/vartan_march.json:492
 red_apple,빨간 사과,vartan_march,품·시체 — 묶인 피난민 `bound_refugee_6`,1,True,꺼짐(`act1_refugees_given`),spawn:vartan_march/bound_refugee_6,data/maps/vartan_march.json:522
@@ -915,8 +919,8 @@ smokepowder_bomb,연기 화약 폭탄,,"연금술: 꺼지지 않는 불씨 ×3, 
 web_grenade,거미줄 수류탄,,"연금술: 거미줄 타래 ×5, 태엽 부스러기 ×1",1,True,,recipe:web_grenade,data/content/recipes.json:157
 poisonous_slime_bomb,독 점액 폭탄,,"연금술: 홀씨 갓 ×2, 뼈 호루라기 ×2",1,True,,recipe:poisonous_slime_bomb,data/content/recipes.json:165
 arrow_of_fire,불의 화살,amber_fields,물체·상자 `ashcloak_armory`,4,True,,object:amber_fields/ashcloak_armory,data/maps/amber_fields.json:1801
-arrow_of_fire,불의 화살,ashbrook_vale,물체·상자 `undercroft_cache`,3,True,,object:ashbrook_vale/undercroft_cache,data/maps/ashbrook_vale.json:778
-arrow_of_fire,불의 화살,ashbrook_vale,물체·상자 `den_egg_cache`,4,True,,object:ashbrook_vale/den_egg_cache,data/maps/ashbrook_vale.json:840
+arrow_of_fire,불의 화살,ashbrook_vale,물체·상자 `undercroft_cache`,3,True,,object:ashbrook_vale/undercroft_cache,data/maps/ashbrook_vale.json:828
+arrow_of_fire,불의 화살,ashbrook_vale,물체·상자 `den_egg_cache`,4,True,,object:ashbrook_vale/den_egg_cache,data/maps/ashbrook_vale.json:890
 arrow_of_fire,불의 화살,ember_road,물체·상자 `ledge_lookout_kit`,3,True,,object:ember_road/ledge_lookout_kit,data/maps/ember_road.json:418
 arrow_of_fire,불의 화살,amber_fields,대화 `marok_camp` 노드 `tl_wind`,4,True,,node:marok_camp/tl_wind,data/dialogues/marok_camp.json:66
 arrow_of_fire,불의 화살,,상점 「캠프 보급관」 재고,5,True,,shop:camp_quartermaster,data/content/shops.json:5
@@ -969,7 +973,7 @@ robe_of_woven_arcana,엮인 비전의 로브,calledan,정해진 상자 `garden_c
 tidecallers_robe,물결 부르는 로브,,상점 「레나의 베틀 가게」 특별 물건,1,True,`db_bell_right`,shop:shop_stilts,data/content/regions/drowned_bells_shops.json:5
 gauntlets_of_creeping_shade,스며드는 그늘의 건틀릿,vartan_march,이름 있는 전리품 — 영지 경비 `tithe_guard_0`,1,True,꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`),spawn:vartan_march/tithe_guard_0,data/maps/vartan_march.json:426
 gloves_of_quiet_fingers,조용한 손끝 장갑,ashbrook_vale,정해진 상자 `den_egg_cache`,1,True,,object:ashbrook_vale/den_egg_cache,data/content/loot_tables.json:718
-gloves_of_the_bramble_archer,가시덤불 사수의 장갑,ashbrook_vale,이름 있는 전리품 — 고블린 두목 `hollow_boss`,1,True,,spawn:ashbrook_vale/hollow_boss,data/maps/ashbrook_vale.json:86
+gloves_of_the_bramble_archer,가시덤불 사수의 장갑,ashbrook_vale,이름 있는 전리품 — 고블린 두목 `hollow_boss`,1,True,,spawn:ashbrook_vale/hollow_boss,data/maps/ashbrook_vale.json:93
 gloves_of_the_wandering_minstrel,떠돌이 악사의 장갑,amber_fields,정해진 상자 `river_chest`,1,True,,object:amber_fields/river_chest,data/content/loot_tables.json:837
 gauntlet_of_the_iron_decree,강철 칙령의 건틀릿,lightless_gaol,이름 있는 전리품 — 등불 간수 `upper_a`,1,True,꺼짐(`lg_riot`) 그리고 꺼짐(`lg_gate_up`),spawn:lightless_gaol/upper_a,data/maps/lightless_gaol.json:323
 forgotten_masterwork_gauntlets,잊힌 명장의 건틀릿,amber_fields,이름 있는 전리품 — 재망토 복수조 `hunt_avenger_0`,1,True,`ashcloak_slain`,spawn:amber_fields/hunt_avenger_0,data/maps/amber_fields.json:591
@@ -1013,7 +1017,7 @@ gamblers_ring,노름꾼의 반지,lent_market,이름 있는 전리품 — 조합
 ring_of_the_wavering_form,일렁이는 몸의 반지,amber_fields,이름 있는 전리품 — 와이번 `field_wyvern`,1,True,,spawn:amber_fields/field_wyvern,data/maps/amber_fields.json:623
 vowkeeper_ring,맹세지기 반지,gnomon,이름 있는 전리품 — 저녁의 수사 `chapel_brother_0`,1,True,`bruna_voice_embraced`,spawn:gnomon/chapel_brother_0,data/maps/gnomon.json:632
 vowkeeper_ring,맹세지기 반지,vartan_swallowed,정해진 상자 `vs_cradle_box`,1,True,,object:vartan_swallowed/vs_cradle_box,data/content/loot_tables.json:1040
-wayfarers_ring,나그네의 반지,ashbrook_vale,이름 있는 전리품 — 산적 `toll_boss`,1,True,,spawn:ashbrook_vale/toll_boss,data/maps/ashbrook_vale.json:83
+wayfarers_ring,나그네의 반지,ashbrook_vale,이름 있는 전리품 — 산적 `toll_boss`,1,True,,spawn:ashbrook_vale/toll_boss,data/maps/ashbrook_vale.json:91
 hagglers_ring,흥정꾼의 반지,vartan_march,이름 있는 전리품 — 오드릭 바르탄 `odric`,1,True,꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`),spawn:vartan_march/odric,data/maps/vartan_march.json:403
 scholars_band,학자의 띠,calledan,물체·상자 `archive_strongbox`(잠김 DC 20),1,True,,object:calledan/archive_strongbox,data/maps/calledan.json:895
 ring_of_false_luster,거짓 광택의 반지,amber_fields,이름 있는 전리품 — 수금 수사 페넬 `fenel`,1,True,`act1_odric_blackmailed`,spawn:amber_fields/fenel,data/maps/amber_fields.json:611
@@ -1029,7 +1033,7 @@ amulet_of_silent_echoes,고요한 메아리 목걸이,house_of_evening,정해진
 mindreaders_pendant,마음읽기 펜던트,old_observatory,정해진 상자 `ring_chest`,1,True,,object:old_observatory/ring_chest,data/content/loot_tables.json:900
 pious_pendant,독실한 펜던트,olune_sanctum,정해진 상자 `crypt_chest`,1,True,,object:olune_sanctum/crypt_chest,data/content/loot_tables.json:949
 rallying_warboard,고무의 전투판,ashbrook_vale,정해진 상자 `undercroft_cache`,1,True,,object:ashbrook_vale/undercroft_cache,data/content/loot_tables.json:732
-lookouts_shield,망꾼의 방패,fallen_watch,정해진 상자 `raider_chest`,1,True,,object:fallen_watch/raider_chest,data/content/loot_tables.json:711
+lookouts_shield,망꾼의 방패,ashbrook_vale,정해진 상자 `tower_chest`,1,True,,object:ashbrook_vale/tower_chest,data/content/loot_tables.json:711
 thornbark_shield,가시껍질 방패,greyear_warren,정해진 상자 `gallery_chest`,1,True,,object:greyear_warren/gallery_chest,data/content/loot_tables.json:914
 frostveil_shield,서리 장막 방패,seventh_gate,정해진 상자 `kas_chest`,1,True,,object:seventh_gate/kas_chest,data/content/loot_tables.json:928
 spellbinders_shield,주문결속 방패,,상점 「느린 해 여관 물건」 특별 물건,1,True,,shop:shop_calledan,data/content/shops.json:322
@@ -1050,56 +1054,50 @@ prismatic_archstaff,무지개 대지팡이,gnomon,정해진 상자 `king_chest`,
 moonlit_night_spear,달빛 밤의 창,olune_sanctum,정해진 상자 `chapel_chest`,1,True,,object:olune_sanctum/chapel_chest,data/content/loot_tables.json:676
 eventide_shadow_spear,저녁 그림자 창,old_observatory,정해진 상자 `dome_chest`,1,True,,object:old_observatory/dome_chest,data/content/loot_tables.json:704
 dawnblood_mace,새벽 피 철퇴,gnomon,정해진 상자 `chapel_crate`,1,True,,object:gnomon/chapel_crate,data/content/loot_tables.json:669
-raider_key,약탈자 상자의 열쇠,fallen_watch,이름 있는 전리품 — 오우거 `cliff_ogre_a`,1,True,,spawn:fallen_watch/cliff_ogre_a,data/maps/fallen_watch.json:309
+tc_ring,간수의 열쇠 꾸러미,tithe_cells,물체·상자 `key_hook`,1,True,,object:tithe_cells/key_hook,data/maps/tithe_cells.json:392
 dawn_shard,새벽 조각,amber_fields,살펴보기 「유리 흙」 성공,1,False,,examine:amber_fields/fallen_sunshard,data/maps/amber_fields.json:2111
 dawn_shard,새벽 조각,amber_fields,대화 `marok_camp` 노드 `truce`,1,True,,node:marok_camp/truce,data/dialogues/marok_camp.json:52
 olunes_little_bell,올루네의 작은 종,olune_sanctum,물체·상자 `ringer_chest`,1,True,,object:olune_sanctum/ringer_chest,data/maps/olune_sanctum.json:639
-wolf_pelt,늑대 가죽,ashbrook_vale,시체 — 늑대 `farm_wolf_a`,1,True,,spawn:ashbrook_vale/farm_wolf_a,data/maps/ashbrook_vale.json:78
-wolf_pelt,늑대 가죽,ashbrook_vale,시체 — 늑대 `farm_wolf_c`,1,True,,spawn:ashbrook_vale/farm_wolf_c,data/maps/ashbrook_vale.json:79
-wolf_pelt,늑대 가죽,ashbrook_vale,증원 시체 — 늑대(조우 `av_farm`),1,True,,encounter:av_farm,data/content/encounters.json:8
+wolf_pelt,늑대 가죽,ashbrook_vale,시체 — 늑대 `farm_wolf_a`,1,True,,spawn:ashbrook_vale/farm_wolf_a,data/maps/ashbrook_vale.json:79
+wolf_pelt,늑대 가죽,ashbrook_vale,시체 — 늑대 `farm_wolf_c`,1,True,,spawn:ashbrook_vale/farm_wolf_c,data/maps/ashbrook_vale.json:87
+wolf_pelt,늑대 가죽,ashbrook_vale,증원 시체 — 늑대(조우 `av_farm`),1,True,,encounter:av_farm,data/content/encounters.json:5
 wolf_pelt,늑대 가죽,ember_road,시체 — 다이어 울프 `den_alpha`,1,True,,spawn:ember_road/den_alpha,data/maps/ember_road.json:90
 wolf_pelt,늑대 가죽,ember_road,시체 — 늑대 `den_wolf_a`,1,True,,spawn:ember_road/den_wolf_a,data/maps/ember_road.json:91
 wolf_pelt,늑대 가죽,ember_road,시체 — 늑대 `den_wolf_c`,1,True,,spawn:ember_road/den_wolf_c,data/maps/ember_road.json:93
-wolf_pelt,늑대 가죽,ember_road,증원 시체 — 늑대(조우 `er_den`),1,True,,encounter:er_den,data/content/encounters.json:52
+wolf_pelt,늑대 가죽,ember_road,증원 시체 — 늑대(조우 `er_den`),1,True,,encounter:er_den,data/content/encounters.json:49
 beast_fang,짐승 송곳니,amber_fields,시체 — 와이번 `field_wyvern`,3,True,,spawn:amber_fields/field_wyvern,data/maps/amber_fields.json:623
-beast_fang,짐승 송곳니,ashbrook_vale,시체 — 늑대 `farm_wolf_c`,1,True,,spawn:ashbrook_vale/farm_wolf_c,data/maps/ashbrook_vale.json:79
-beast_fang,짐승 송곳니,ashbrook_vale,증원 시체 — 늑대(조우 `av_farm`),1,True,,encounter:av_farm,data/content/encounters.json:8
-beast_fang,짐승 송곳니,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:21
-beast_fang,짐승 송곳니,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:21
+beast_fang,짐승 송곳니,ashbrook_vale,시체 — 늑대 `farm_wolf_c`,1,True,,spawn:ashbrook_vale/farm_wolf_c,data/maps/ashbrook_vale.json:87
+beast_fang,짐승 송곳니,ashbrook_vale,시체 — 고블린 두목 `grushak`,1,True,,spawn:ashbrook_vale/grushak,data/maps/ashbrook_vale.json:82
+beast_fang,짐승 송곳니,ashbrook_vale,증원 시체 — 늑대(조우 `av_farm`),1,True,,encounter:av_farm,data/content/encounters.json:5
+beast_fang,짐승 송곳니,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
+beast_fang,짐승 송곳니,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
 beast_fang,짐승 송곳니,ember_road,시체 — 다이어 울프 `den_alpha`,1,True,,spawn:ember_road/den_alpha,data/maps/ember_road.json:90
 beast_fang,짐승 송곳니,ember_road,시체 — 늑대 `den_wolf_a`,1,True,,spawn:ember_road/den_wolf_a,data/maps/ember_road.json:91
-beast_fang,짐승 송곳니,ember_road,증원 시체 — 늑대(조우 `er_den`),1,True,,encounter:er_den,data/content/encounters.json:52
-beast_fang,짐승 송곳니,fallen_watch,시체 — 고블린 두목 `camp_boss`,1,True,,spawn:fallen_watch/camp_boss,data/maps/fallen_watch.json:305
-beast_fang,짐승 송곳니,fallen_watch,시체 — 오우거 `cliff_ogre_b`,1,True,,spawn:fallen_watch/cliff_ogre_b,data/maps/fallen_watch.json:310
+beast_fang,짐승 송곳니,ember_road,증원 시체 — 늑대(조우 `er_den`),1,True,,encounter:er_den,data/content/encounters.json:49
 beast_fang,짐승 송곳니,greyear_warren,시체 — 회색귀 두목 그루샥 `grushak_well`,1,True,`goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`),spawn:greyear_warren/grushak_well,data/maps/greyear_warren.json:40
 beast_fang,짐승 송곳니,greyear_warren,시체 — 잠든 채 걷는 핍 `pib`,1,True,꺼짐(`gw_kids_moved`) 그리고 꺼짐(`dead_pib`),spawn:greyear_warren/pib,data/maps/greyear_warren.json:53
 beast_fang,짐승 송곳니,noonhold,시체 — 벼랑의 푸른 어미 `wyvern_baited`,3,True,`nh_bait_set` 그리고 꺼짐(`nh_wyvern_left`),spawn:noonhold/wyvern_baited,data/maps/noonhold.json:315
 beast_fang,짐승 송곳니,noonhold,시체 — 벼랑의 푸른 어미 `wyvern_mother`,2,True,꺼짐(`nh_bait_set`) 그리고 꺼짐(`nh_wyvern_left`),spawn:noonhold/wyvern_mother,data/maps/noonhold.json:306
-spider_silk,거미줄 타래,ashbrook_vale,시체 — 거대 거미 `grove_spider_a`,1,True,,spawn:ashbrook_vale/grove_spider_a,data/maps/ashbrook_vale.json:91
-spider_silk,거미줄 타래,ashbrook_vale,시체 — 거대 거미 `grove_spider_b`,1,True,,spawn:ashbrook_vale/grove_spider_b,data/maps/ashbrook_vale.json:92
-spider_silk,거미줄 타래,ashbrook_vale,증원 시체 — 거대 거미(조우 `av_grove`),1,True,,encounter:av_grove,data/content/encounters.json:34
-spider_silk,거미줄 타래,ashbrook_vale,증원 시체 — 거대 거미(조우 `av_grove`),1,True,,encounter:av_grove,data/content/encounters.json:34
+spider_silk,거미줄 타래,ashbrook_vale,시체 — 거대 거미 `grove_spider_a`,1,True,,spawn:ashbrook_vale/grove_spider_a,data/maps/ashbrook_vale.json:98
+spider_silk,거미줄 타래,ashbrook_vale,시체 — 거대 거미 `grove_spider_b`,1,True,,spawn:ashbrook_vale/grove_spider_b,data/maps/ashbrook_vale.json:99
+spider_silk,거미줄 타래,ashbrook_vale,증원 시체 — 거대 거미(조우 `av_grove`),1,True,,encounter:av_grove,data/content/encounters.json:31
+spider_silk,거미줄 타래,ashbrook_vale,증원 시체 — 거대 거미(조우 `av_grove`),1,True,,encounter:av_grove,data/content/encounters.json:31
 spider_silk,거미줄 타래,calledan,시체 — 거대 거미 `sewer_spider_2`,1,True,,spawn:calledan/sewer_spider_2,data/maps/calledan.json:1201
 spider_silk,거미줄 타래,calledan,시체 — 거대 거미 `sewer_spider_3`,1,True,,spawn:calledan/sewer_spider_3,data/maps/calledan.json:1202
-spider_silk,거미줄 타래,calledan,증원 시체 — 거대 거미(조우 `ca_sewer`),1,True,,encounter:ca_sewer,data/content/encounters.json:176
+spider_silk,거미줄 타래,calledan,증원 시체 — 거대 거미(조우 `ca_sewer`),1,True,,encounter:ca_sewer,data/content/encounters.json:173
 venom_gland,독샘,amber_fields,시체 — 와이번 `field_wyvern`,1,True,,spawn:amber_fields/field_wyvern,data/maps/amber_fields.json:623
-venom_gland,독샘,ashbrook_vale,증원 시체 — 거대 거미(조우 `av_grove`),1,True,,encounter:av_grove,data/content/encounters.json:34
-venom_gland,독샘,ashbrook_vale,증원 시체 — 거대 거미(조우 `av_grove`),1,True,,encounter:av_grove,data/content/encounters.json:34
+venom_gland,독샘,ashbrook_vale,증원 시체 — 거대 거미(조우 `av_grove`),1,True,,encounter:av_grove,data/content/encounters.json:31
+venom_gland,독샘,ashbrook_vale,증원 시체 — 거대 거미(조우 `av_grove`),1,True,,encounter:av_grove,data/content/encounters.json:31
 venom_gland,독샘,calledan,시체 — 거대 거미 `sewer_spider_3`,1,True,,spawn:calledan/sewer_spider_3,data/maps/calledan.json:1202
 venom_gland,독샘,noonhold,시체 — 벼랑의 푸른 어미 `wyvern_baited`,1,True,`nh_bait_set` 그리고 꺼짐(`nh_wyvern_left`),spawn:noonhold/wyvern_baited,data/maps/noonhold.json:315
 wyvern_plume,와이번의 목깃,amber_fields,시체 — 와이번 `field_wyvern`,1,True,,spawn:amber_fields/field_wyvern,data/maps/amber_fields.json:623
 wyvern_plume,와이번의 목깃,noonhold,시체 — 벼랑의 푸른 어미 `wyvern_baited`,1,True,`nh_bait_set` 그리고 꺼짐(`nh_wyvern_left`),spawn:noonhold/wyvern_baited,data/maps/noonhold.json:315
 wyvern_plume,와이번의 목깃,noonhold,시체 — 벼랑의 푸른 어미 `wyvern_mother`,1,True,꺼짐(`nh_bait_set`) 그리고 꺼짐(`nh_wyvern_left`),spawn:noonhold/wyvern_mother,data/maps/noonhold.json:306
 goblin_trinket,고블린 노리개,amber_fields,시체 — 미오 `mio`,1,True,`bell_3` 그리고 `act1_refugees_saved` 그리고 (`bruna_voice_answered` 또는 `bruna_voice_refused`),spawn:amber_fields/mio,data/maps/amber_fields.json:653
-goblin_trinket,고블린 노리개,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:21
-goblin_trinket,고블린 노리개,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:21
-goblin_trinket,고블린 노리개,fallen_watch,시체 — 고블린 전사 `camp_gob_b`,1,True,,spawn:fallen_watch/camp_gob_b,data/maps/fallen_watch.json:307
-goblin_trinket,고블린 노리개,fallen_watch,시체 — 고블린 전사 `cave_gob_b`,1,True,,spawn:fallen_watch/cave_gob_b,data/maps/fallen_watch.json:302
-goblin_trinket,고블린 노리개,fallen_watch,시체 — 고블린 전사 `cave_gob_c`,1,True,,spawn:fallen_watch/cave_gob_c,data/maps/fallen_watch.json:303
-goblin_trinket,고블린 노리개,fallen_watch,시체 — 고블린 전사 `cave_gob_d`,1,True,,spawn:fallen_watch/cave_gob_d,data/maps/fallen_watch.json:304
-goblin_trinket,고블린 노리개,fallen_watch,시체 — 고블린 전사 `cliff_gob_a`,1,True,,spawn:fallen_watch/cliff_gob_a,data/maps/fallen_watch.json:311
-goblin_trinket,고블린 노리개,fallen_watch,시체 — 고블린 전사 `cliff_gob_b`,1,True,,spawn:fallen_watch/cliff_gob_b,data/maps/fallen_watch.json:312
-goblin_trinket,고블린 노리개,fallen_watch,시체 — 고블린 전사 `cliff_gob_c`,1,True,,spawn:fallen_watch/cliff_gob_c,data/maps/fallen_watch.json:313
+goblin_trinket,고블린 노리개,ashbrook_vale,시체 — 고블린 졸개 `road_gob_a`,1,True,,spawn:ashbrook_vale/road_gob_a,data/maps/ashbrook_vale.json:83
+goblin_trinket,고블린 노리개,ashbrook_vale,시체 — 고블린 졸개 `road_gob_b`,1,True,,spawn:ashbrook_vale/road_gob_b,data/maps/ashbrook_vale.json:84
+goblin_trinket,고블린 노리개,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
+goblin_trinket,고블린 노리개,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
 goblin_trinket,고블린 노리개,greyear_warren,시체 — 회색귀 두목 그루샥 `grushak_well`,1,True,`goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`),spawn:greyear_warren/grushak_well,data/maps/greyear_warren.json:40
 goblin_trinket,고블린 노리개,greyear_warren,시체 — 핍 `pib_well`,1,True,`gw_kids_moved` 그리고 꺼짐(`dead_pib`),spawn:greyear_warren/pib_well,data/maps/greyear_warren.json:66
 goblin_trinket,고블린 노리개,vartan_march,시체 — 사슬에 묶인 회색귀 `chained_greyear_0`,1,True,`goblins_sold`,spawn:vartan_march/chained_greyear_0,data/maps/vartan_march.json:374
@@ -1108,32 +1106,34 @@ soldier_buckle,병사의 허리띠 고리,amber_fields,시체 — 마로크 엘�
 soldier_buckle,병사의 허리띠 고리,amber_fields,시체 — 재망토 복수조 `rr_ashcloak_1`,1,True,꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_ashcloak_1,data/maps/amber_fields.json:635
 soldier_buckle,병사의 허리띠 고리,amber_fields,시체 — 재망토 복수조 `rr_ashcloak_3`,1,True,꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_ashcloak_3,data/maps/amber_fields.json:637
 soldier_buckle,병사의 허리띠 고리,amber_fields,시체 — 재망토 복수조 `rr_ashcloak_5`,1,True,꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_ashcloak_5,data/maps/amber_fields.json:639
-soldier_buckle,병사의 허리띠 고리,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:94
-soldier_buckle,병사의 허리띠 고리,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:94
+soldier_buckle,병사의 허리띠 고리,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:91
+soldier_buckle,병사의 허리띠 고리,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:91
 soldier_buckle,병사의 허리띠 고리,calledan,시체 — 재망토 기사 `block_knight_0`,1,True,`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain`,spawn:calledan/block_knight_0,data/maps/calledan.json:1448
 soldier_buckle,병사의 허리띠 고리,calledan,시체 — 재망토 기사 `block_knight_1`,1,True,`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain`,spawn:calledan/block_knight_1,data/maps/calledan.json:1449
 soldier_buckle,병사의 허리띠 고리,calledan,시체 — 재망토 기사 `block_knight_2`,1,True,`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain`,spawn:calledan/block_knight_2,data/maps/calledan.json:1450
-soldier_buckle,병사의 허리띠 고리,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:156
-soldier_buckle,병사의 허리띠 고리,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:156
+soldier_buckle,병사의 허리띠 고리,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:153
+soldier_buckle,병사의 허리띠 고리,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:153
 soldier_buckle,병사의 허리띠 고리,ember_road,시체 — 재망토 기사 `ashcloak_nw_b`,1,True,,spawn:ember_road/ashcloak_nw_b,data/maps/ember_road.json:82
 soldier_buckle,병사의 허리띠 고리,ember_road,시체 — 재망토 기사 `ashcloak_se_a`,1,True,,spawn:ember_road/ashcloak_se_a,data/maps/ember_road.json:83
-soldier_buckle,병사의 허리띠 고리,ember_road,증원 시체 — 재망토 기사(조우 `er_ambush`),1,True,,encounter:er_ambush,data/content/encounters.json:40
+soldier_buckle,병사의 허리띠 고리,ember_road,증원 시체 — 재망토 기사(조우 `er_ambush`),1,True,,encounter:er_ambush,data/content/encounters.json:37
 soldier_buckle,병사의 허리띠 고리,vartan_march,시체 — 사슬에 묶인 회색귀 `chained_greyear_2`,1,True,`goblins_sold`,spawn:vartan_march/chained_greyear_2,data/maps/vartan_march.json:394
-soldier_buckle,병사의 허리띠 고리,vartan_march,증원 시체 — 호박 망령(조우 `vm_border_watch`),1,True,,encounter:vm_border_watch,data/content/encounters.json:68
-soldier_buckle,병사의 허리띠 고리,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:58
-soldier_buckle,병사의 허리띠 고리,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:58
+soldier_buckle,병사의 허리띠 고리,vartan_march,증원 시체 — 호박 망령(조우 `vm_border_watch`),1,True,,encounter:vm_border_watch,data/content/encounters.json:65
+soldier_buckle,병사의 허리띠 고리,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:55
+soldier_buckle,병사의 허리띠 고리,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:55
 knight_signet,기사의 인장 반지,amber_fields,시체 — 재망토 정찰병 `crater_scout_1`,1,True,꺼짐(`ashcloak_truce`) 그리고 꺼짐(`ashcloak_allied`),spawn:amber_fields/crater_scout_1,data/maps/amber_fields.json:602
 knight_signet,기사의 인장 반지,amber_fields,시체 — 재망토 복수조 `rr_ashcloak_0`,1,True,꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_ashcloak_0,data/maps/amber_fields.json:634
 knight_signet,기사의 인장 반지,amber_fields,시체 — 재망토 복수조 `rr_ashcloak_5`,1,True,꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_ashcloak_5,data/maps/amber_fields.json:639
-knight_signet,기사의 인장 반지,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:156
+knight_signet,기사의 인장 반지,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:153
 knight_signet,기사의 인장 반지,ember_road,시체 — 재망토 기사 `ashcloak_se_a`,1,True,,spawn:ember_road/ashcloak_se_a,data/maps/ember_road.json:83
-knight_signet,기사의 인장 반지,ember_road,증원 시체 — 재망토 기사(조우 `er_ambush`),1,True,,encounter:er_ambush,data/content/encounters.json:40
-knight_signet,기사의 인장 반지,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:58
-torn_bounty,찢어진 현상 전단,ashbrook_vale,시체 — 산적 `brek`,1,True,,spawn:ashbrook_vale/brek,data/maps/ashbrook_vale.json:93
-torn_bounty,찢어진 현상 전단,ashbrook_vale,시체 — 산적 `toll_bandit_a`,1,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:84
-torn_bounty,찢어진 현상 전단,ashbrook_vale,증원 시체 — 산적(조우 `av_tower`),1,True,,encounter:av_tower,data/content/encounters.json:28
-pawned_ring,저당 잡힌 반지,ashbrook_vale,시체 — 산적 `toll_bandit_a`,1,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:84
-pawned_ring,저당 잡힌 반지,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:14
+knight_signet,기사의 인장 반지,ember_road,증원 시체 — 재망토 기사(조우 `er_ambush`),1,True,,encounter:er_ambush,data/content/encounters.json:37
+knight_signet,기사의 인장 반지,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:55
+torn_bounty,찢어진 현상 전단,ashbrook_vale,시체 — 산적 `brek`,1,True,,spawn:ashbrook_vale/brek,data/maps/ashbrook_vale.json:100
+torn_bounty,찢어진 현상 전단,ashbrook_vale,시체 — 산적 `toll_bandit_a`,1,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:92
+torn_bounty,찢어진 현상 전단,ashbrook_vale,증원 시체 — 산적(조우 `av_tower`),1,True,,encounter:av_tower,data/content/encounters.json:25
+torn_bounty,찢어진 현상 전단,tithe_cells,시체 — 짐꾼 `carter`,1,True,,spawn:tithe_cells/carter,data/maps/tithe_cells.json:50
+pawned_ring,저당 잡힌 반지,ashbrook_vale,시체 — 산적 `toll_bandit_a`,1,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:92
+pawned_ring,저당 잡힌 반지,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
+pawned_ring,저당 잡힌 반지,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
 pawned_ring,저당 잡힌 반지,calledan,시체 — 장터에서 온 빚꾼 `lm_debtor_gate`,1,True,`lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 (`act3_with_ashcloak` 또는 `act3_with_house` 또는 `act3_alone` 또는 `square_passed`),spawn:calledan/lm_debtor_gate,data/maps/calledan.json:1484
 pawned_ring,저당 잡힌 반지,calledan,시체 — 장터에서 온 빚꾼 `lm_debtor_square`,1,True,`lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`),spawn:calledan/lm_debtor_square,data/maps/calledan.json:1482
 pawned_ring,저당 잡힌 반지,lent_market,시체 — 모래시계 조합 경비 `bout_second_0`,1,True,`lm_bout3` 그리고 꺼짐(`lm_bout3_won`),spawn:lent_market/bout_second_0,data/maps/lent_market.json:281
@@ -1144,31 +1144,33 @@ pawned_ring,저당 잡힌 반지,lent_market,시체 — 모래 재는 이 `sift_
 pawned_ring,저당 잡힌 반지,lent_market,증원 시체 — 모래시계 조합 경비(조우 `lm_hall`),1,True,,encounter:lm_hall,data/content/regions/lent_market_encounters.json:8
 pawned_ring,저당 잡힌 반지,lent_market,증원 시체 — 모래시계 조합 경비(조우 `lm_hall`),1,True,,encounter:lm_hall,data/content/regions/lent_market_encounters.json:8
 pawned_ring,저당 잡힌 반지,lent_market,증원 시체 — 모래시계 조합 경비(조우 `lm_plaza`),1,True,,encounter:lm_plaza,data/content/regions/lent_market_encounters.json:5
+pawned_ring,저당 잡힌 반지,tithe_cells,시체 — 수금꾼 `collector_b`,1,True,,spawn:tithe_cells/collector_b,data/maps/tithe_cells.json:41
+pawned_ring,저당 잡힌 반지,tithe_cells,시체 — 다락의 쇠뇌잡이 `lookout`,1,True,`tc_tis_joined`,spawn:tithe_cells/lookout,data/maps/tithe_cells.json:59
 evening_incense,저녁 향,amber_fields,시체 — 사제 시종 `rr_house_2`,1,True,`house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_house_2,data/maps/amber_fields.json:631
-evening_incense,저녁 향,amber_fields,증원 시체 — 사제 시종(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:94
-evening_incense,저녁 향,amber_fields,증원 시체 — 사제 시종(조우 `af_royal_road`),1,True,,encounter:af_royal_road,data/content/encounters.json:107
-evening_incense,저녁 향,calledan,증원 시체 — 사제 시종(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:156
-evening_incense,저녁 향,gnomon,증원 시체 — 사제(조우 `gn_chapel`),1,True,,encounter:gn_chapel,data/content/encounters.json:200
+evening_incense,저녁 향,amber_fields,증원 시체 — 사제 시종(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:91
+evening_incense,저녁 향,amber_fields,증원 시체 — 사제 시종(조우 `af_royal_road`),1,True,,encounter:af_royal_road,data/content/encounters.json:104
+evening_incense,저녁 향,calledan,증원 시체 — 사제 시종(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:153
+evening_incense,저녁 향,gnomon,증원 시체 — 사제(조우 `gn_chapel`),1,True,,encounter:gn_chapel,data/content/encounters.json:197
 evening_incense,저녁 향,house_of_evening,함정 `shelter_censer` 해체(DC 14),2,False,,trap:house_of_evening/shelter_censer,data/maps/house_of_evening.json:1443
-evening_incense,저녁 향,house_of_evening,증원 시체 — 사제 시종(조우 `he_cloister`),1,True,,encounter:he_cloister,data/content/encounters.json:206
-evening_incense,저녁 향,house_of_evening,증원 시체 — 사제 시종(조우 `he_cloister`),1,True,,encounter:he_cloister,data/content/encounters.json:206
-evening_incense,저녁 향,house_of_evening,증원 시체 — 사제 시종(조우 `he_shelter`),1,True,,encounter:he_shelter,data/content/encounters.json:213
+evening_incense,저녁 향,house_of_evening,증원 시체 — 사제 시종(조우 `he_cloister`),1,True,,encounter:he_cloister,data/content/encounters.json:203
+evening_incense,저녁 향,house_of_evening,증원 시체 — 사제 시종(조우 `he_cloister`),1,True,,encounter:he_cloister,data/content/encounters.json:203
+evening_incense,저녁 향,house_of_evening,증원 시체 — 사제 시종(조우 `he_shelter`),1,True,,encounter:he_shelter,data/content/encounters.json:210
 evening_incense,저녁 향,noonhold,시체 — 한낮의 파수 수사 `abbot_guard_0`,1,True,꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`),spawn:noonhold/abbot_guard_0,data/maps/noonhold.json:271
 evening_incense,저녁 향,noonhold,시체 — 원장 하룬 벨 `abbot_harun`,1,True,꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`),spawn:noonhold/abbot_harun,data/maps/noonhold.json:259
 evening_incense,저녁 향,olune_sanctum,시체 — 원장 세레이 담 `serei`,1,True,`serei_met_bruna` 그리고 꺼짐(`dead_serei`),spawn:olune_sanctum/serei,data/maps/olune_sanctum.json:876
 prayer_tag,기도 패,amber_fields,시체 — 저녁의 집 수사 `rr_house_3`,1,True,`house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_house_3,data/maps/amber_fields.json:632
 prayer_tag,기도 패,amber_fields,시체 — 저녁의 집 수사 `rr_house_4`,1,True,`house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_house_4,data/maps/amber_fields.json:633
-prayer_tag,기도 패,amber_fields,증원 시체 — 사제 시종(조우 `af_royal_road`),1,True,,encounter:af_royal_road,data/content/encounters.json:107
+prayer_tag,기도 패,amber_fields,증원 시체 — 사제 시종(조우 `af_royal_road`),1,True,,encounter:af_royal_road,data/content/encounters.json:104
 prayer_tag,기도 패,calledan,시체 — 원장 세레이 담 `block_serei`,1,True,`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` 그리고 꺼짐(`dead_serei`),spawn:calledan/block_serei,data/maps/calledan.json:1452
-prayer_tag,기도 패,calledan,증원 시체 — 사제(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:156
-prayer_tag,기도 패,gnomon,증원 시체 — 사제(조우 `gn_chapel`),1,True,,encounter:gn_chapel,data/content/encounters.json:200
+prayer_tag,기도 패,calledan,증원 시체 — 사제(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:153
+prayer_tag,기도 패,gnomon,증원 시체 — 사제(조우 `gn_chapel`),1,True,,encounter:gn_chapel,data/content/encounters.json:197
 prayer_tag,기도 패,house_of_evening,시체 — 원장 세레이 담 `serei`,1,True,꺼짐(`serei_went_down`) 그리고 꺼짐(`dead_serei`),spawn:house_of_evening/serei,data/maps/house_of_evening.json:412
-prayer_tag,기도 패,house_of_evening,증원 시체 — 사제 시종(조우 `he_cloister`),1,True,,encounter:he_cloister,data/content/encounters.json:206
-prayer_tag,기도 패,house_of_evening,증원 시체 — 사제(조우 `he_cloister`),1,True,,encounter:he_cloister,data/content/encounters.json:206
+prayer_tag,기도 패,house_of_evening,증원 시체 — 사제 시종(조우 `he_cloister`),1,True,,encounter:he_cloister,data/content/encounters.json:203
+prayer_tag,기도 패,house_of_evening,증원 시체 — 사제(조우 `he_cloister`),1,True,,encounter:he_cloister,data/content/encounters.json:203
 prayer_tag,기도 패,noonhold,시체 — 한낮의 파수 수사 `abbot_guard_0`,1,True,꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`),spawn:noonhold/abbot_guard_0,data/maps/noonhold.json:271
 prayer_tag,기도 패,noonhold,시체 — 한낮의 파수 수사 `abbot_guard_1`,1,True,꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`),spawn:noonhold/abbot_guard_1,data/maps/noonhold.json:272
 prayer_tag,기도 패,noonhold,시체 — 한낮의 수사 `abbot_guard_2`,1,True,꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`),spawn:noonhold/abbot_guard_2,data/maps/noonhold.json:273
-prayer_tag,기도 패,vartan_march,증원 시체 — 사제 시종(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:58
+prayer_tag,기도 패,vartan_march,증원 시체 — 사제 시종(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:55
 loose_pages,주문서 낱장,amber_fields,시체 — 황혼 물든 마법사 `rr_house_0`,1,True,`house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_house_0,data/maps/amber_fields.json:629
 loose_pages,주문서 낱장,amber_fields,시체 — 황혼 물든 마법사 `rr_house_1`,1,True,`house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_house_1,data/maps/amber_fields.json:630
 loose_pages,주문서 낱장,calledan,시체 — 황혼 물든 마법사 `block_mage_0`,1,True,`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 꺼짐(`house_kept_freed`),spawn:calledan/block_mage_0,data/maps/calledan.json:1455
@@ -1179,8 +1181,8 @@ loose_pages,주문서 낱장,calledan,시체 — 황혼 물든 마법사 `obs_ma
 loose_pages,주문서 낱장,calledan,시체 — 황혼 물든 마법사 `obs_mage_3`,1,True,꺼짐(`observatory_calmed`),spawn:calledan/obs_mage_3,data/maps/calledan.json:1461
 loose_pages,주문서 낱장,calledan,시체 — 황혼 물든 마법사 `square_mage_0`,1,True,꺼짐(`square_blocked`),spawn:calledan/square_mage_0,data/maps/calledan.json:1446
 loose_pages,주문서 낱장,calledan,시체 — 황혼 물든 마법사 `square_mage_1`,1,True,꺼짐(`square_blocked`),spawn:calledan/square_mage_1,data/maps/calledan.json:1447
-loose_pages,주문서 낱장,calledan,증원 시체 — 황혼 물든 마법사(조우 `ca_observatory`),1,True,,encounter:ca_observatory,data/content/encounters.json:164
-loose_pages,주문서 낱장,calledan,증원 시체 — 황혼 물든 마법사(조우 `ca_observatory`),1,True,,encounter:ca_observatory,data/content/encounters.json:164
+loose_pages,주문서 낱장,calledan,증원 시체 — 황혼 물든 마법사(조우 `ca_observatory`),1,True,,encounter:ca_observatory,data/content/encounters.json:161
+loose_pages,주문서 낱장,calledan,증원 시체 — 황혼 물든 마법사(조우 `ca_observatory`),1,True,,encounter:ca_observatory,data/content/encounters.json:161
 loose_pages,주문서 낱장,gnomon,시체 — 궁정 마법사 `court_mage_0`,1,True,,spawn:gnomon/court_mage_0,data/maps/gnomon.json:379
 loose_pages,주문서 낱장,old_observatory,시체 — 부원장 오스렐 `osrel`,1,True,,spawn:old_observatory/osrel,data/maps/old_observatory.json:431
 loose_pages,주문서 낱장,old_observatory,시체 — 황혼 물든 마법사 `stacks_mage_0`,1,True,,spawn:old_observatory/stacks_mage_0,data/maps/old_observatory.json:262
@@ -1195,8 +1197,8 @@ star_ink,마법사의 잉크,calledan,시체 — 황혼 물든 마법사 `obs_ma
 star_ink,마법사의 잉크,gnomon,시체 — 궁정 마법사 `court_mage_2`,1,True,,spawn:gnomon/court_mage_2,data/maps/gnomon.json:381
 star_ink,마법사의 잉크,old_observatory,시체 — 황혼 물든 마법사 `calc_mage_0`,1,True,,spawn:old_observatory/calc_mage_0,data/maps/old_observatory.json:432
 star_ink,마법사의 잉크,old_observatory,시체 — 황혼 물든 마법사 `calc_mage_2`,1,True,,spawn:old_observatory/calc_mage_2,data/maps/old_observatory.json:434
-star_ink,마법사의 잉크,old_observatory,증원 시체 — 황혼 물든 마법사(조우 `ob_calc`),1,True,,encounter:ob_calc,data/content/encounters.json:120
-star_ink,마법사의 잉크,old_observatory,증원 시체 — 황혼 물든 마법사(조우 `ob_stacks`),1,True,,encounter:ob_stacks,data/content/encounters.json:114
+star_ink,마법사의 잉크,old_observatory,증원 시체 — 황혼 물든 마법사(조우 `ob_calc`),1,True,,encounter:ob_calc,data/content/encounters.json:117
+star_ink,마법사의 잉크,old_observatory,증원 시체 — 황혼 물든 마법사(조우 `ob_stacks`),1,True,,encounter:ob_stacks,data/content/encounters.json:111
 grave_silver,부장 은화,amber_fields,시체 — 호박 망령 `crater_wraith_0`,2,True,,spawn:amber_fields/crater_wraith_0,data/maps/amber_fields.json:596
 grave_silver,부장 은화,amber_fields,시체 — 호박 망령 `crater_wraith_1`,1,True,,spawn:amber_fields/crater_wraith_1,data/maps/amber_fields.json:597
 grave_silver,부장 은화,amber_fields,시체 — 호박 망령 `field_wraith_a_1`,1,True,,spawn:amber_fields/field_wraith_a_1,data/maps/amber_fields.json:617
@@ -1205,8 +1207,12 @@ grave_silver,부장 은화,amber_fields,시체 — 호박 망령 `field_wraith_b
 grave_silver,부장 은화,amber_fields,시체 — 호박 망령 `field_wraith_b_2`,1,True,,spawn:amber_fields/field_wraith_b_2,data/maps/amber_fields.json:621
 grave_silver,부장 은화,amber_fields,시체 — 늘어진 그림자 `lamp_shade_0`,2,True,,spawn:amber_fields/lamp_shade_0,data/maps/amber_fields.json:624
 grave_silver,부장 은화,amber_fields,시체 — 늘어진 그림자 `lamp_shade_1`,1,True,,spawn:amber_fields/lamp_shade_1,data/maps/amber_fields.json:625
-grave_silver,부장 은화,amber_fields,증원 시체 — 늘어진 그림자(조우 `af_lamps`),1,True,,encounter:af_lamps,data/content/encounters.json:101
-grave_silver,부장 은화,amber_fields,증원 시체 — 호박 망령(조우 `af_wraiths_b`),1,True,,encounter:af_wraiths_b,data/content/encounters.json:80
+grave_silver,부장 은화,amber_fields,증원 시체 — 늘어진 그림자(조우 `af_lamps`),1,True,,encounter:af_lamps,data/content/encounters.json:98
+grave_silver,부장 은화,amber_fields,증원 시체 — 호박 망령(조우 `af_wraiths_b`),1,True,,encounter:af_wraiths_b,data/content/encounters.json:77
+grave_silver,부장 은화,ashbrook_vale,시체 — 일어선 피난민 `shrine_dead_a`,2,True,`bruna_fight_together` 그리고 꺼짐(`bruna_recruited`),spawn:ashbrook_vale/shrine_dead_a,data/maps/ashbrook_vale.json:103
+grave_silver,부장 은화,ashbrook_vale,시체 — 일어선 피난민 `shrine_dead_c`,1,True,`bruna_fight_together` 그리고 꺼짐(`bruna_recruited`),spawn:ashbrook_vale/shrine_dead_c,data/maps/ashbrook_vale.json:105
+grave_silver,부장 은화,ashbrook_vale,시체 — 일어선 피난민 `shrine_dead_d`,2,True,`bruna_fight_together` 그리고 꺼짐(`bruna_recruited`),spawn:ashbrook_vale/shrine_dead_d,data/maps/ashbrook_vale.json:106
+grave_silver,부장 은화,ashbrook_vale,시체 — 일어선 피난민 `shrine_dead_f`,2,True,`bruna_fight_together` 그리고 꺼짐(`bruna_recruited`),spawn:ashbrook_vale/shrine_dead_f,data/maps/ashbrook_vale.json:108
 grave_silver,부장 은화,calledan,시체 — 호박 망령 `fest_wraith_1`,2,True,,spawn:calledan/fest_wraith_1,data/maps/calledan.json:1433
 grave_silver,부장 은화,calledan,시체 — 축제 종지기 `fest_wraith_2`,1,True,,spawn:calledan/fest_wraith_2,data/maps/calledan.json:1434
 grave_silver,부장 은화,calledan,시체 — 호박 망령 `fest_wraith_4`,2,True,,spawn:calledan/fest_wraith_4,data/maps/calledan.json:1436
@@ -1220,13 +1226,13 @@ grave_silver,부장 은화,calledan,시체 — 깊은 그림자 `west_shade_0`,1
 grave_silver,부장 은화,calledan,시체 — 깊은 그림자 `west_shade_1`,1,True,,spawn:calledan/west_shade_1,data/maps/calledan.json:720
 grave_silver,부장 은화,calledan,시체 — 깊은 그림자 `west_shade_2`,1,True,,spawn:calledan/west_shade_2,data/maps/calledan.json:721
 grave_silver,부장 은화,calledan,시체 — 깊은 그림자 `west_shade_4`,2,True,,spawn:calledan/west_shade_4,data/maps/calledan.json:723
-grave_silver,부장 은화,calledan,증원 시체 — 호박 망령(조우 `ca_festival`),1,True,,encounter:ca_festival,data/content/encounters.json:150
-grave_silver,부장 은화,calledan,증원 시체 — 호박 망령(조우 `ca_festival`),1,True,,encounter:ca_festival,data/content/encounters.json:150
-grave_silver,부장 은화,calledan,증원 시체 — 호박 망령(조우 `ca_festival`),2,True,,encounter:ca_festival,data/content/encounters.json:150
-grave_silver,부장 은화,calledan,증원 시체 — 호박 망령(조우 `ca_festival`),1,True,,encounter:ca_festival,data/content/encounters.json:150
-grave_silver,부장 은화,calledan,증원 시체 — 깊은 그림자(조우 `ca_west_tower`),1,True,,encounter:ca_west_tower,data/content/encounters.json:171
-grave_silver,부장 은화,calledan,증원 시체 — 깊은 그림자(조우 `gt_lamplighter`),2,True,,encounter:gt_lamplighter,data/content/encounters.json:181
-grave_silver,부장 은화,calledan,증원 시체 — 깊은 그림자(조우 `gt_lamplighter`),2,True,,encounter:gt_lamplighter,data/content/encounters.json:181
+grave_silver,부장 은화,calledan,증원 시체 — 호박 망령(조우 `ca_festival`),1,True,,encounter:ca_festival,data/content/encounters.json:147
+grave_silver,부장 은화,calledan,증원 시체 — 호박 망령(조우 `ca_festival`),1,True,,encounter:ca_festival,data/content/encounters.json:147
+grave_silver,부장 은화,calledan,증원 시체 — 호박 망령(조우 `ca_festival`),2,True,,encounter:ca_festival,data/content/encounters.json:147
+grave_silver,부장 은화,calledan,증원 시체 — 호박 망령(조우 `ca_festival`),1,True,,encounter:ca_festival,data/content/encounters.json:147
+grave_silver,부장 은화,calledan,증원 시체 — 깊은 그림자(조우 `ca_west_tower`),1,True,,encounter:ca_west_tower,data/content/encounters.json:168
+grave_silver,부장 은화,calledan,증원 시체 — 깊은 그림자(조우 `gt_lamplighter`),2,True,,encounter:gt_lamplighter,data/content/encounters.json:178
+grave_silver,부장 은화,calledan,증원 시체 — 깊은 그림자(조우 `gt_lamplighter`),2,True,,encounter:gt_lamplighter,data/content/encounters.json:178
 grave_silver,부장 은화,drowned_bells,시체 — 물에 묻힌 사람 `drowned_0`,2,True,`db_lower_dry`,spawn:drowned_bells/drowned_0,data/maps/drowned_bells.json:123
 grave_silver,부장 은화,drowned_bells,시체 — 물에 묻힌 사람 `drowned_1`,2,True,`db_lower_dry`,spawn:drowned_bells/drowned_1,data/maps/drowned_bells.json:124
 grave_silver,부장 은화,drowned_bells,시체 — 물에 묻힌 사람 `drowned_3`,1,True,`db_lower_dry`,spawn:drowned_bells/drowned_3,data/maps/drowned_bells.json:126
@@ -1238,7 +1244,7 @@ grave_silver,부장 은화,drowned_bells,증원 시체 — 물에 묻힌 사람(
 grave_silver,부장 은화,ember_road,시체 — 늘어진 그림자 `shade_a`,2,True,,spawn:ember_road/shade_a,data/maps/ember_road.json:85
 grave_silver,부장 은화,ember_road,시체 — 늘어진 그림자 `shade_b`,1,True,,spawn:ember_road/shade_b,data/maps/ember_road.json:86
 grave_silver,부장 은화,ember_road,시체 — 늘어진 그림자 `shade_c`,1,True,,spawn:ember_road/shade_c,data/maps/ember_road.json:87
-grave_silver,부장 은화,ember_road,증원 시체 — 늘어진 그림자(조우 `er_wreck`),2,True,,encounter:er_wreck,data/content/encounters.json:46
+grave_silver,부장 은화,ember_road,증원 시체 — 늘어진 그림자(조우 `er_wreck`),2,True,,encounter:er_wreck,data/content/encounters.json:43
 grave_silver,부장 은화,gnomon,시체 — 호박 망령 `hall_wraith_1`,2,True,,spawn:gnomon/hall_wraith_1,data/maps/gnomon.json:248
 grave_silver,부장 은화,greyear_warren,시체 — 굴에 돌아온 망령 `shade_0`,1,True,(`goblins_slain` 또는 `goblins_scattered`),spawn:greyear_warren/shade_0,data/maps/greyear_warren.json:85
 grave_silver,부장 은화,greyear_warren,시체 — 굴에 돌아온 망령 `shade_3`,1,True,(`goblins_slain` 또는 `goblins_scattered`),spawn:greyear_warren/shade_3,data/maps/greyear_warren.json:88
@@ -1263,18 +1269,18 @@ grave_silver,부장 은화,lightless_gaol,증원 시체 — 등불 간수(조우
 grave_silver,부장 은화,noonhold,시체 — 재가 된 순례자 `cellar_ash_1`,2,True,,spawn:noonhold/cellar_ash_1,data/maps/noonhold.json:302
 grave_silver,부장 은화,noonhold,증원 시체 — 재가 된 순례자(조우 `nh_gorge`),1,True,,encounter:nh_gorge,data/content/regions/noonhold_encounters.json:5
 grave_silver,부장 은화,olune_sanctum,시체 — 일어선 사제 `court_priest_4`,1,True,꺼짐(`os_priests_rest`),spawn:olune_sanctum/court_priest_4,data/maps/olune_sanctum.json:856
-grave_silver,부장 은화,olune_sanctum,증원 시체 — 호박 망령(조우 `os_bell_tower`),2,True,,encounter:os_bell_tower,data/content/encounters.json:144
-grave_silver,부장 은화,olune_sanctum,증원 시체 — 호박 망령(조우 `os_bell_tower`),1,True,,encounter:os_bell_tower,data/content/encounters.json:144
-grave_silver,부장 은화,olune_sanctum,증원 시체 — 호박 망령(조우 `os_bell_tower`),1,True,,encounter:os_bell_tower,data/content/encounters.json:144
-grave_silver,부장 은화,olune_sanctum,증원 시체 — 호박 망령(조우 `os_cloister`),1,True,,encounter:os_cloister,data/content/encounters.json:138
-grave_silver,부장 은화,olune_sanctum,증원 시체 — 호박 망령(조우 `os_cloister`),2,True,,encounter:os_cloister,data/content/encounters.json:138
+grave_silver,부장 은화,olune_sanctum,증원 시체 — 호박 망령(조우 `os_bell_tower`),2,True,,encounter:os_bell_tower,data/content/encounters.json:141
+grave_silver,부장 은화,olune_sanctum,증원 시체 — 호박 망령(조우 `os_bell_tower`),1,True,,encounter:os_bell_tower,data/content/encounters.json:141
+grave_silver,부장 은화,olune_sanctum,증원 시체 — 호박 망령(조우 `os_bell_tower`),1,True,,encounter:os_bell_tower,data/content/encounters.json:141
+grave_silver,부장 은화,olune_sanctum,증원 시체 — 호박 망령(조우 `os_cloister`),1,True,,encounter:os_cloister,data/content/encounters.json:135
+grave_silver,부장 은화,olune_sanctum,증원 시체 — 호박 망령(조우 `os_cloister`),2,True,,encounter:os_cloister,data/content/encounters.json:135
 grave_silver,부장 은화,seventh_gate,시체 — 호박 망령 `square_wraith_3`,1,True,꺼짐(`seventh_anchor_cut`),spawn:seventh_gate/square_wraith_3,data/maps/seventh_gate.json:794
 grave_silver,부장 은화,seventh_gate,시체 — 성문 밑에서 굶던 이 `square_wraith_4`,2,True,꺼짐(`seventh_anchor_cut`),spawn:seventh_gate/square_wraith_4,data/maps/seventh_gate.json:795
-grave_silver,부장 은화,seventh_gate,증원 시체 — 호박 망령(조우 `sg_square`),2,True,,encounter:sg_square,data/content/encounters.json:126
-grave_silver,부장 은화,seventh_gate,증원 시체 — 호박 망령(조우 `sg_square`),1,True,,encounter:sg_square,data/content/encounters.json:126
-grave_silver,부장 은화,seventh_gate,증원 시체 — 호박 망령(조우 `sg_square`),2,True,,encounter:sg_square,data/content/encounters.json:126
-grave_silver,부장 은화,seventh_gate,증원 시체 — 늘어진 그림자(조우 `sg_tower_stair`),1,True,,encounter:sg_tower_stair,data/content/encounters.json:132
-grave_silver,부장 은화,seventh_gate,증원 시체 — 깊은 그림자(조우 `sg_tower_stair`),2,True,,encounter:sg_tower_stair,data/content/encounters.json:132
+grave_silver,부장 은화,seventh_gate,증원 시체 — 호박 망령(조우 `sg_square`),2,True,,encounter:sg_square,data/content/encounters.json:123
+grave_silver,부장 은화,seventh_gate,증원 시체 — 호박 망령(조우 `sg_square`),1,True,,encounter:sg_square,data/content/encounters.json:123
+grave_silver,부장 은화,seventh_gate,증원 시체 — 호박 망령(조우 `sg_square`),2,True,,encounter:sg_square,data/content/encounters.json:123
+grave_silver,부장 은화,seventh_gate,증원 시체 — 늘어진 그림자(조우 `sg_tower_stair`),1,True,,encounter:sg_tower_stair,data/content/encounters.json:129
+grave_silver,부장 은화,seventh_gate,증원 시체 — 깊은 그림자(조우 `sg_tower_stair`),2,True,,encounter:sg_tower_stair,data/content/encounters.json:129
 grave_silver,부장 은화,starwreck,시체 — 선장 오르마 `echo_0`,2,True,꺼짐(`sw_loop_broken`),spawn:starwreck/echo_0,data/maps/starwreck.json:125
 grave_silver,부장 은화,starwreck,시체 — 되풀이하는 선원 `echo_1`,1,True,꺼짐(`sw_loop_broken`),spawn:starwreck/echo_1,data/maps/starwreck.json:126
 grave_silver,부장 은화,starwreck,시체 — 되풀이하는 선원 `echo_2`,1,True,꺼짐(`sw_loop_broken`),spawn:starwreck/echo_2,data/maps/starwreck.json:127
@@ -1282,7 +1288,7 @@ grave_silver,부장 은화,starwreck,시체 — 되풀이하는 포수 `echo_4`,
 grave_silver,부장 은화,vartan_march,시체 — 호박 망령 `amber_wraith_0`,2,True,,spawn:vartan_march/amber_wraith_0,data/maps/vartan_march.json:581
 grave_silver,부장 은화,vartan_march,시체 — 호박 망령 `amber_wraith_1`,1,True,,spawn:vartan_march/amber_wraith_1,data/maps/vartan_march.json:582
 grave_silver,부장 은화,vartan_march,시체 — 돌아오지 못한 말몰이 `amber_wraith_2`,1,True,,spawn:vartan_march/amber_wraith_2,data/maps/vartan_march.json:583
-grave_silver,부장 은화,vartan_march,증원 시체 — 호박 망령(조우 `vm_border_watch`),1,True,,encounter:vm_border_watch,data/content/encounters.json:68
+grave_silver,부장 은화,vartan_march,증원 시체 — 호박 망령(조우 `vm_border_watch`),1,True,,encounter:vm_border_watch,data/content/encounters.json:65
 grave_silver,부장 은화,vartan_swallowed,시체 — 깊은 그림자 `vs_shadow`,2,True,,spawn:vartan_swallowed/vs_shadow,data/maps/vartan_swallowed.json:1
 grave_silver,부장 은화,vartan_swallowed,시체 — 호박 망령 `vs_wraith_1`,1,True,꺼짐(`vs_lamp_carried`),spawn:vartan_swallowed/vs_wraith_1,data/maps/vartan_swallowed.json:1
 grave_silver,부장 은화,vartan_swallowed,시체 — 호박 망령 `vs_wraith_3`,2,True,꺼짐(`vs_lamp_carried`),spawn:vartan_swallowed/vs_wraith_3,data/maps/vartan_swallowed.json:1
@@ -1294,12 +1300,14 @@ shroud_scrap,수의 조각,amber_fields,시체 — 호박 망령 `field_wraith_b
 shroud_scrap,수의 조각,amber_fields,시체 — 호박 망령 `field_wraith_b_3`,1,True,,spawn:amber_fields/field_wraith_b_3,data/maps/amber_fields.json:622
 shroud_scrap,수의 조각,amber_fields,시체 — 늘어진 그림자 `lamp_shade_0`,1,True,,spawn:amber_fields/lamp_shade_0,data/maps/amber_fields.json:624
 shroud_scrap,수의 조각,amber_fields,시체 — 늘어진 그림자 `lamp_shade_1`,1,True,,spawn:amber_fields/lamp_shade_1,data/maps/amber_fields.json:625
-shroud_scrap,수의 조각,amber_fields,증원 시체 — 호박 망령(조우 `af_crater`),1,True,,encounter:af_crater,data/content/encounters.json:74
-shroud_scrap,수의 조각,amber_fields,증원 시체 — 호박 망령(조우 `af_crater`),1,True,,encounter:af_crater,data/content/encounters.json:74
-shroud_scrap,수의 조각,amber_fields,증원 시체 — 늘어진 그림자(조우 `af_lamps`),1,True,,encounter:af_lamps,data/content/encounters.json:101
-shroud_scrap,수의 조각,amber_fields,증원 시체 — 늘어진 그림자(조우 `af_lamps`),1,True,,encounter:af_lamps,data/content/encounters.json:101
-shroud_scrap,수의 조각,amber_fields,증원 시체 — 깊은 그림자(조우 `af_lamps`),1,True,,encounter:af_lamps,data/content/encounters.json:101
-shroud_scrap,수의 조각,amber_fields,증원 시체 — 호박 망령(조우 `af_wraiths_b`),1,True,,encounter:af_wraiths_b,data/content/encounters.json:80
+shroud_scrap,수의 조각,amber_fields,증원 시체 — 호박 망령(조우 `af_crater`),1,True,,encounter:af_crater,data/content/encounters.json:71
+shroud_scrap,수의 조각,amber_fields,증원 시체 — 호박 망령(조우 `af_crater`),1,True,,encounter:af_crater,data/content/encounters.json:71
+shroud_scrap,수의 조각,amber_fields,증원 시체 — 늘어진 그림자(조우 `af_lamps`),1,True,,encounter:af_lamps,data/content/encounters.json:98
+shroud_scrap,수의 조각,amber_fields,증원 시체 — 늘어진 그림자(조우 `af_lamps`),1,True,,encounter:af_lamps,data/content/encounters.json:98
+shroud_scrap,수의 조각,amber_fields,증원 시체 — 깊은 그림자(조우 `af_lamps`),1,True,,encounter:af_lamps,data/content/encounters.json:98
+shroud_scrap,수의 조각,amber_fields,증원 시체 — 호박 망령(조우 `af_wraiths_b`),1,True,,encounter:af_wraiths_b,data/content/encounters.json:77
+shroud_scrap,수의 조각,ashbrook_vale,시체 — 일어선 피난민 `shrine_dead_d`,1,True,`bruna_fight_together` 그리고 꺼짐(`bruna_recruited`),spawn:ashbrook_vale/shrine_dead_d,data/maps/ashbrook_vale.json:106
+shroud_scrap,수의 조각,ashbrook_vale,시체 — 일어선 피난민 `shrine_dead_f`,1,True,`bruna_fight_together` 그리고 꺼짐(`bruna_recruited`),spawn:ashbrook_vale/shrine_dead_f,data/maps/ashbrook_vale.json:108
 shroud_scrap,수의 조각,calledan,시체 — 호박 망령 `fest_wraith_0`,1,True,,spawn:calledan/fest_wraith_0,data/maps/calledan.json:1432
 shroud_scrap,수의 조각,calledan,시체 — 호박 망령 `fest_wraith_1`,1,True,,spawn:calledan/fest_wraith_1,data/maps/calledan.json:1433
 shroud_scrap,수의 조각,calledan,시체 — 축제 종지기 `fest_wraith_2`,1,True,,spawn:calledan/fest_wraith_2,data/maps/calledan.json:1434
@@ -1308,12 +1316,12 @@ shroud_scrap,수의 조각,calledan,시체 — 늘어진 그림자 `gate_shade_2
 shroud_scrap,수의 조각,calledan,시체 — 늘어진 그림자 `gate_shade_3`,1,True,꺼짐(`gate_open`),spawn:calledan/gate_shade_3,data/maps/calledan.json:1470
 shroud_scrap,수의 조각,calledan,시체 — 점등인 카일렌 모르 `lamplighter`,1,True,,spawn:calledan/lamplighter,data/maps/calledan.json:1466
 shroud_scrap,수의 조각,calledan,시체 — 깊은 그림자 `west_shade_4`,1,True,,spawn:calledan/west_shade_4,data/maps/calledan.json:723
-shroud_scrap,수의 조각,calledan,증원 시체 — 호박 망령(조우 `ca_festival`),1,True,,encounter:ca_festival,data/content/encounters.json:150
-shroud_scrap,수의 조각,calledan,증원 시체 — 호박 망령(조우 `ca_festival`),1,True,,encounter:ca_festival,data/content/encounters.json:150
-shroud_scrap,수의 조각,calledan,증원 시체 — 호박 망령(조우 `ca_festival`),1,True,,encounter:ca_festival,data/content/encounters.json:150
-shroud_scrap,수의 조각,calledan,증원 시체 — 깊은 그림자(조우 `ca_west_tower`),1,True,,encounter:ca_west_tower,data/content/encounters.json:171
-shroud_scrap,수의 조각,calledan,증원 시체 — 깊은 그림자(조우 `ca_west_tower`),1,True,,encounter:ca_west_tower,data/content/encounters.json:171
-shroud_scrap,수의 조각,calledan,증원 시체 — 깊은 그림자(조우 `gt_lamplighter`),1,True,,encounter:gt_lamplighter,data/content/encounters.json:181
+shroud_scrap,수의 조각,calledan,증원 시체 — 호박 망령(조우 `ca_festival`),1,True,,encounter:ca_festival,data/content/encounters.json:147
+shroud_scrap,수의 조각,calledan,증원 시체 — 호박 망령(조우 `ca_festival`),1,True,,encounter:ca_festival,data/content/encounters.json:147
+shroud_scrap,수의 조각,calledan,증원 시체 — 호박 망령(조우 `ca_festival`),1,True,,encounter:ca_festival,data/content/encounters.json:147
+shroud_scrap,수의 조각,calledan,증원 시체 — 깊은 그림자(조우 `ca_west_tower`),1,True,,encounter:ca_west_tower,data/content/encounters.json:168
+shroud_scrap,수의 조각,calledan,증원 시체 — 깊은 그림자(조우 `ca_west_tower`),1,True,,encounter:ca_west_tower,data/content/encounters.json:168
+shroud_scrap,수의 조각,calledan,증원 시체 — 깊은 그림자(조우 `gt_lamplighter`),1,True,,encounter:gt_lamplighter,data/content/encounters.json:178
 shroud_scrap,수의 조각,drowned_bells,시체 — 물에 묻힌 사람 `drowned_1`,1,True,`db_lower_dry`,spawn:drowned_bells/drowned_1,data/maps/drowned_bells.json:124
 shroud_scrap,수의 조각,drowned_bells,시체 — 물에 묻힌 사람 `drowned_2`,1,True,`db_lower_dry`,spawn:drowned_bells/drowned_2,data/maps/drowned_bells.json:125
 shroud_scrap,수의 조각,drowned_bells,시체 — 물에 묻힌 종장이 하겐 `hagen_rote`,1,True,꺼짐(`db_hagen_done`),spawn:drowned_bells/hagen_rote,data/maps/drowned_bells.json:129
@@ -1328,7 +1336,7 @@ shroud_scrap,수의 조각,gnomon,시체 — 호박 망령 `hall_wraith_0`,1,Tru
 shroud_scrap,수의 조각,gnomon,시체 — 호박 망령 `hall_wraith_1`,1,True,,spawn:gnomon/hall_wraith_1,data/maps/gnomon.json:248
 shroud_scrap,수의 조각,gnomon,시체 — 호박 망령 `hall_wraith_2`,1,True,,spawn:gnomon/hall_wraith_2,data/maps/gnomon.json:249
 shroud_scrap,수의 조각,gnomon,시체 — 베스페론 `vesperon`,1,True,,spawn:gnomon/vesperon,data/maps/gnomon.json:1221
-shroud_scrap,수의 조각,gnomon,증원 시체 — 깊은 그림자(조우 `gn_floor1`),1,True,,encounter:gn_floor1,data/content/encounters.json:188
+shroud_scrap,수의 조각,gnomon,증원 시체 — 깊은 그림자(조우 `gn_floor1`),1,True,,encounter:gn_floor1,data/content/encounters.json:185
 shroud_scrap,수의 조각,greyear_warren,시체 — 굴에 돌아온 망령 `shade_2`,1,True,(`goblins_slain` 또는 `goblins_scattered`),spawn:greyear_warren/shade_2,data/maps/greyear_warren.json:87
 shroud_scrap,수의 조각,greyear_warren,시체 — 굴에 돌아온 망령 `shade_3`,1,True,(`goblins_slain` 또는 `goblins_scattered`),spawn:greyear_warren/shade_3,data/maps/greyear_warren.json:88
 shroud_scrap,수의 조각,house_of_evening,시체 — 늘어진 그림자 `long_shadow_0`,1,True,꺼짐(`evening_lamp_broken`),spawn:house_of_evening/long_shadow_0,data/maps/house_of_evening.json:441
@@ -1355,23 +1363,23 @@ shroud_scrap,수의 조각,noonhold,시체 — 재가 된 순례자 `gorge_ash_1
 shroud_scrap,수의 조각,olune_sanctum,시체 — 일어선 사제 `court_priest_1`,1,True,꺼짐(`os_priests_rest`),spawn:olune_sanctum/court_priest_1,data/maps/olune_sanctum.json:826
 shroud_scrap,수의 조각,olune_sanctum,시체 — 일어선 사제 `court_priest_3`,1,True,꺼짐(`os_priests_rest`),spawn:olune_sanctum/court_priest_3,data/maps/olune_sanctum.json:846
 shroud_scrap,수의 조각,olune_sanctum,시체 — 일어선 사제 `court_priest_5`,1,True,꺼짐(`os_priests_rest`),spawn:olune_sanctum/court_priest_5,data/maps/olune_sanctum.json:866
-shroud_scrap,수의 조각,olune_sanctum,증원 시체 — 호박 망령(조우 `os_bell_tower`),1,True,,encounter:os_bell_tower,data/content/encounters.json:144
-shroud_scrap,수의 조각,olune_sanctum,증원 시체 — 호박 망령(조우 `os_cloister`),1,True,,encounter:os_cloister,data/content/encounters.json:138
-shroud_scrap,수의 조각,olune_sanctum,증원 시체 — 호박 망령(조우 `os_cloister`),1,True,,encounter:os_cloister,data/content/encounters.json:138
+shroud_scrap,수의 조각,olune_sanctum,증원 시체 — 호박 망령(조우 `os_bell_tower`),1,True,,encounter:os_bell_tower,data/content/encounters.json:141
+shroud_scrap,수의 조각,olune_sanctum,증원 시체 — 호박 망령(조우 `os_cloister`),1,True,,encounter:os_cloister,data/content/encounters.json:135
+shroud_scrap,수의 조각,olune_sanctum,증원 시체 — 호박 망령(조우 `os_cloister`),1,True,,encounter:os_cloister,data/content/encounters.json:135
 shroud_scrap,수의 조각,seventh_gate,시체 — 호박 망령 `square_wraith_0`,1,True,꺼짐(`seventh_anchor_cut`),spawn:seventh_gate/square_wraith_0,data/maps/seventh_gate.json:791
 shroud_scrap,수의 조각,seventh_gate,시체 — 성문 밑에서 굶던 이 `square_wraith_4`,1,True,꺼짐(`seventh_anchor_cut`),spawn:seventh_gate/square_wraith_4,data/maps/seventh_gate.json:795
 shroud_scrap,수의 조각,seventh_gate,시체 — 늘어진 그림자 `stair_shade_1`,1,True,,spawn:seventh_gate/stair_shade_1,data/maps/seventh_gate.json:280
 shroud_scrap,수의 조각,seventh_gate,시체 — 늘어진 그림자 `stair_shade_3`,1,True,,spawn:seventh_gate/stair_shade_3,data/maps/seventh_gate.json:282
-shroud_scrap,수의 조각,seventh_gate,증원 시체 — 호박 망령(조우 `sg_square`),1,True,,encounter:sg_square,data/content/encounters.json:126
-shroud_scrap,수의 조각,seventh_gate,증원 시체 — 호박 망령(조우 `sg_square`),1,True,,encounter:sg_square,data/content/encounters.json:126
-shroud_scrap,수의 조각,seventh_gate,증원 시체 — 늘어진 그림자(조우 `sg_tower_stair`),1,True,,encounter:sg_tower_stair,data/content/encounters.json:132
-shroud_scrap,수의 조각,seventh_gate,증원 시체 — 늘어진 그림자(조우 `sg_tower_stair`),1,True,,encounter:sg_tower_stair,data/content/encounters.json:132
+shroud_scrap,수의 조각,seventh_gate,증원 시체 — 호박 망령(조우 `sg_square`),1,True,,encounter:sg_square,data/content/encounters.json:123
+shroud_scrap,수의 조각,seventh_gate,증원 시체 — 호박 망령(조우 `sg_square`),1,True,,encounter:sg_square,data/content/encounters.json:123
+shroud_scrap,수의 조각,seventh_gate,증원 시체 — 늘어진 그림자(조우 `sg_tower_stair`),1,True,,encounter:sg_tower_stair,data/content/encounters.json:129
+shroud_scrap,수의 조각,seventh_gate,증원 시체 — 늘어진 그림자(조우 `sg_tower_stair`),1,True,,encounter:sg_tower_stair,data/content/encounters.json:129
 shroud_scrap,수의 조각,starwreck,시체 — 되풀이하는 포수 `echo_3`,1,True,꺼짐(`sw_loop_broken`),spawn:starwreck/echo_3,data/maps/starwreck.json:128
 shroud_scrap,수의 조각,starwreck,증원 시체 — 되풀이하는 선원(조우 `sw_deck`),1,True,,encounter:sw_deck,data/content/regions/starwreck_encounters.json:6
 shroud_scrap,수의 조각,starwreck,증원 시체 — 되풀이하는 포수(조우 `sw_deck`),1,True,,encounter:sw_deck,data/content/regions/starwreck_encounters.json:6
 shroud_scrap,수의 조각,vartan_march,시체 — 호박 망령 `amber_wraith_1`,1,True,,spawn:vartan_march/amber_wraith_1,data/maps/vartan_march.json:582
-shroud_scrap,수의 조각,vartan_march,증원 시체 — 호박 망령(조우 `vm_border_watch`),1,True,,encounter:vm_border_watch,data/content/encounters.json:68
-shroud_scrap,수의 조각,vartan_march,증원 시체 — 호박 망령(조우 `vm_border_watch`),1,True,,encounter:vm_border_watch,data/content/encounters.json:68
+shroud_scrap,수의 조각,vartan_march,증원 시체 — 호박 망령(조우 `vm_border_watch`),1,True,,encounter:vm_border_watch,data/content/encounters.json:65
+shroud_scrap,수의 조각,vartan_march,증원 시체 — 호박 망령(조우 `vm_border_watch`),1,True,,encounter:vm_border_watch,data/content/encounters.json:65
 shroud_scrap,수의 조각,vartan_swallowed,시체 — 호박 망령 `vs_wraith_0`,1,True,꺼짐(`vs_lamp_carried`),spawn:vartan_swallowed/vs_wraith_0,data/maps/vartan_swallowed.json:1
 shroud_scrap,수의 조각,vartan_swallowed,시체 — 호박 망령 `vs_wraith_2`,1,True,꺼짐(`vs_lamp_carried`),spawn:vartan_swallowed/vs_wraith_2,data/maps/vartan_swallowed.json:1
 shroud_scrap,수의 조각,vartan_swallowed,시체 — 호박 망령 `vs_wraith_4`,1,True,꺼짐(`vs_lamp_carried`),spawn:vartan_swallowed/vs_wraith_4,data/maps/vartan_swallowed.json:1
@@ -1382,18 +1390,18 @@ amber_petal,굳은 꽃잎,amber_fields,시체 — 호박 망령 `field_wraith_b_
 amber_petal,굳은 꽃잎,amber_fields,시체 — 늘어진 그림자 `lamp_shade_3`,1,True,,spawn:amber_fields/lamp_shade_3,data/maps/amber_fields.json:627
 amber_petal,굳은 꽃잎,amber_fields,시체 — 재망토 복수조 `rr_ashcloak_3`,1,True,꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_ashcloak_3,data/maps/amber_fields.json:637
 amber_petal,굳은 꽃잎,amber_fields,시체 — 황혼 물든 마법사 `rr_house_0`,1,True,`house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_house_0,data/maps/amber_fields.json:629
-amber_petal,굳은 꽃잎,amber_fields,증원 시체 — 호박 망령(조우 `af_crater`),1,True,,encounter:af_crater,data/content/encounters.json:74
-amber_petal,굳은 꽃잎,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:94
-amber_petal,굳은 꽃잎,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:94
+amber_petal,굳은 꽃잎,amber_fields,증원 시체 — 호박 망령(조우 `af_crater`),1,True,,encounter:af_crater,data/content/encounters.json:71
+amber_petal,굳은 꽃잎,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:91
+amber_petal,굳은 꽃잎,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:91
 amber_petal,굳은 꽃잎,house_of_evening,시체 — 늘어진 그림자 `long_shadow_0`,1,True,꺼짐(`evening_lamp_broken`),spawn:house_of_evening/long_shadow_0,data/maps/house_of_evening.json:441
 amber_petal,굳은 꽃잎,house_of_evening,시체 — 원장 세레이 담 `serei_below`,1,True,`serei_went_down` 그리고 꺼짐(`dead_serei`),spawn:house_of_evening/serei_below,data/maps/house_of_evening.json:423
 amber_petal,굳은 꽃잎,olune_sanctum,시체 — 일어선 사제 `court_priest_3`,1,True,꺼짐(`os_priests_rest`),spawn:olune_sanctum/court_priest_3,data/maps/olune_sanctum.json:846
 amber_petal,굳은 꽃잎,olune_sanctum,시체 — 일어선 사제 `court_priest_4`,1,True,꺼짐(`os_priests_rest`),spawn:olune_sanctum/court_priest_4,data/maps/olune_sanctum.json:856
-amber_petal,굳은 꽃잎,olune_sanctum,증원 시체 — 호박 망령(조우 `os_bell_tower`),1,True,,encounter:os_bell_tower,data/content/encounters.json:144
-amber_petal,굳은 꽃잎,olune_sanctum,증원 시체 — 호박 망령(조우 `os_cloister`),1,True,,encounter:os_cloister,data/content/encounters.json:138
+amber_petal,굳은 꽃잎,olune_sanctum,증원 시체 — 호박 망령(조우 `os_bell_tower`),1,True,,encounter:os_bell_tower,data/content/encounters.json:141
+amber_petal,굳은 꽃잎,olune_sanctum,증원 시체 — 호박 망령(조우 `os_cloister`),1,True,,encounter:os_cloister,data/content/encounters.json:135
 amber_petal,굳은 꽃잎,seventh_gate,시체 — 호박 망령 `square_wraith_3`,1,True,꺼짐(`seventh_anchor_cut`),spawn:seventh_gate/square_wraith_3,data/maps/seventh_gate.json:794
 amber_petal,굳은 꽃잎,seventh_gate,시체 — 늘어진 그림자 `stair_shade_3`,1,True,,spawn:seventh_gate/stair_shade_3,data/maps/seventh_gate.json:282
-amber_petal,굳은 꽃잎,seventh_gate,증원 시체 — 호박 망령(조우 `sg_square`),1,True,,encounter:sg_square,data/content/encounters.json:126
+amber_petal,굳은 꽃잎,seventh_gate,증원 시체 — 호박 망령(조우 `sg_square`),1,True,,encounter:sg_square,data/content/encounters.json:123
 dusk_shard,어둠 조각,amber_fields,시체 — 호박 망령 `crater_wraith_0`,1,True,,spawn:amber_fields/crater_wraith_0,data/maps/amber_fields.json:596
 dusk_shard,어둠 조각,amber_fields,시체 — 호박 망령 `crater_wraith_1`,1,True,,spawn:amber_fields/crater_wraith_1,data/maps/amber_fields.json:597
 dusk_shard,어둠 조각,amber_fields,시체 — 호박 망령 `crater_wraith_2`,1,True,,spawn:amber_fields/crater_wraith_2,data/maps/amber_fields.json:598
@@ -1406,38 +1414,38 @@ dusk_shard,어둠 조각,amber_fields,시체 — 황혼 사냥개 `rr_hound_0`,1
 dusk_shard,어둠 조각,amber_fields,시체 — 황혼 사냥개 `rr_hound_1`,1,True,꺼짐(`house_kept_freed`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`ashcloak_slain`),spawn:amber_fields/rr_hound_1,data/maps/amber_fields.json:641
 dusk_shard,어둠 조각,amber_fields,시체 — 황혼 사냥개 `rr_hound_late_1`,1,True,꺼짐(`house_kept_freed`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_ashcloak_done`) 그리고 `ashcloak_slain` 그리고 (`seen_ashcloak_hunt` 또는 `marok_forgave`),spawn:amber_fields/rr_hound_late_1,data/maps/amber_fields.json:644
 dusk_shard,어둠 조각,amber_fields,시체 — 황혼 사냥개 `rr_hound_late_2`,1,True,꺼짐(`house_kept_freed`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_ashcloak_done`) 그리고 `ashcloak_slain` 그리고 (`seen_ashcloak_hunt` 또는 `marok_forgave`),spawn:amber_fields/rr_hound_late_2,data/maps/amber_fields.json:645
-dusk_shard,어둠 조각,amber_fields,증원 시체 — 호박 망령(조우 `af_crater`),1,True,,encounter:af_crater,data/content/encounters.json:74
-dusk_shard,어둠 조각,amber_fields,증원 시체 — 늘어진 그림자(조우 `af_lamps`),1,True,,encounter:af_lamps,data/content/encounters.json:101
-dusk_shard,어둠 조각,amber_fields,증원 시체 — 황혼 사냥개(조우 `af_royal_road`),1,True,,encounter:af_royal_road,data/content/encounters.json:107
-dusk_shard,어둠 조각,amber_fields,증원 시체 — 호박 망령(조우 `af_wraiths_b`),1,True,,encounter:af_wraiths_b,data/content/encounters.json:80
+dusk_shard,어둠 조각,amber_fields,증원 시체 — 호박 망령(조우 `af_crater`),1,True,,encounter:af_crater,data/content/encounters.json:71
+dusk_shard,어둠 조각,amber_fields,증원 시체 — 늘어진 그림자(조우 `af_lamps`),1,True,,encounter:af_lamps,data/content/encounters.json:98
+dusk_shard,어둠 조각,amber_fields,증원 시체 — 황혼 사냥개(조우 `af_royal_road`),1,True,,encounter:af_royal_road,data/content/encounters.json:104
+dusk_shard,어둠 조각,amber_fields,증원 시체 — 호박 망령(조우 `af_wraiths_b`),1,True,,encounter:af_wraiths_b,data/content/encounters.json:77
 dusk_shard,어둠 조각,calledan,시체 — 호박 망령 `fest_wraith_0`,1,True,,spawn:calledan/fest_wraith_0,data/maps/calledan.json:1432
 dusk_shard,어둠 조각,calledan,시체 — 늘어진 그림자 `gate_shade_3`,1,True,꺼짐(`gate_open`),spawn:calledan/gate_shade_3,data/maps/calledan.json:1470
 dusk_shard,어둠 조각,calledan,시체 — 깊은 그림자 `sewer_shade_0`,1,True,,spawn:calledan/sewer_shade_0,data/maps/calledan.json:1203
 dusk_shard,어둠 조각,calledan,시체 — 깊은 그림자 `sewer_shade_1`,1,True,,spawn:calledan/sewer_shade_1,data/maps/calledan.json:1204
 dusk_shard,어둠 조각,calledan,시체 — 깊은 그림자 `west_shade_0`,1,True,,spawn:calledan/west_shade_0,data/maps/calledan.json:719
-dusk_shard,어둠 조각,calledan,증원 시체 — 호박 망령(조우 `ca_festival`),1,True,,encounter:ca_festival,data/content/encounters.json:150
-dusk_shard,어둠 조각,calledan,증원 시체 — 호박 망령(조우 `ca_festival`),1,True,,encounter:ca_festival,data/content/encounters.json:150
-dusk_shard,어둠 조각,calledan,증원 시체 — 호박 망령(조우 `ca_festival`),1,True,,encounter:ca_festival,data/content/encounters.json:150
-dusk_shard,어둠 조각,calledan,증원 시체 — 깊은 그림자(조우 `ca_sewer`),1,True,,encounter:ca_sewer,data/content/encounters.json:176
-dusk_shard,어둠 조각,calledan,증원 시체 — 깊은 그림자(조우 `ca_west_tower`),1,True,,encounter:ca_west_tower,data/content/encounters.json:171
+dusk_shard,어둠 조각,calledan,증원 시체 — 호박 망령(조우 `ca_festival`),1,True,,encounter:ca_festival,data/content/encounters.json:147
+dusk_shard,어둠 조각,calledan,증원 시체 — 호박 망령(조우 `ca_festival`),1,True,,encounter:ca_festival,data/content/encounters.json:147
+dusk_shard,어둠 조각,calledan,증원 시체 — 호박 망령(조우 `ca_festival`),1,True,,encounter:ca_festival,data/content/encounters.json:147
+dusk_shard,어둠 조각,calledan,증원 시체 — 깊은 그림자(조우 `ca_sewer`),1,True,,encounter:ca_sewer,data/content/encounters.json:173
+dusk_shard,어둠 조각,calledan,증원 시체 — 깊은 그림자(조우 `ca_west_tower`),1,True,,encounter:ca_west_tower,data/content/encounters.json:168
 dusk_shard,어둠 조각,ember_road,시체 — 늘어진 그림자 `shade_c`,1,True,,spawn:ember_road/shade_c,data/maps/ember_road.json:87
-dusk_shard,어둠 조각,ember_road,증원 시체 — 늘어진 그림자(조우 `er_wreck`),1,True,,encounter:er_wreck,data/content/encounters.json:46
-dusk_shard,어둠 조각,ember_road,증원 시체 — 늘어진 그림자(조우 `er_wreck`),1,True,,encounter:er_wreck,data/content/encounters.json:46
+dusk_shard,어둠 조각,ember_road,증원 시체 — 늘어진 그림자(조우 `er_wreck`),1,True,,encounter:er_wreck,data/content/encounters.json:43
+dusk_shard,어둠 조각,ember_road,증원 시체 — 늘어진 그림자(조우 `er_wreck`),1,True,,encounter:er_wreck,data/content/encounters.json:43
 dusk_shard,어둠 조각,gnomon,시체 — 호박 망령 `hall_wraith_1`,1,True,,spawn:gnomon/hall_wraith_1,data/maps/gnomon.json:248
 dusk_shard,어둠 조각,gnomon,시체 — 호박 망령 `hall_wraith_2`,1,True,,spawn:gnomon/hall_wraith_2,data/maps/gnomon.json:249
 dusk_shard,어둠 조각,greyear_warren,시체 — 굴에 돌아온 망령 `shade_2`,1,True,(`goblins_slain` 또는 `goblins_scattered`),spawn:greyear_warren/shade_2,data/maps/greyear_warren.json:87
 dusk_shard,어둠 조각,olune_sanctum,시체 — 일어선 사제 `belfry_priest_2`,1,True,,spawn:olune_sanctum/belfry_priest_2,data/maps/olune_sanctum.json:662
 dusk_shard,어둠 조각,olune_sanctum,시체 — 일어선 사제 `court_priest_0`,1,True,꺼짐(`os_priests_rest`),spawn:olune_sanctum/court_priest_0,data/maps/olune_sanctum.json:816
 dusk_shard,어둠 조각,olune_sanctum,시체 — 일어선 사제 `court_priest_3`,1,True,꺼짐(`os_priests_rest`),spawn:olune_sanctum/court_priest_3,data/maps/olune_sanctum.json:846
-dusk_shard,어둠 조각,olune_sanctum,증원 시체 — 호박 망령(조우 `os_bell_tower`),1,True,,encounter:os_bell_tower,data/content/encounters.json:144
-dusk_shard,어둠 조각,olune_sanctum,증원 시체 — 호박 망령(조우 `os_cloister`),1,True,,encounter:os_cloister,data/content/encounters.json:138
-dusk_shard,어둠 조각,olune_sanctum,증원 시체 — 호박 망령(조우 `os_cloister`),1,True,,encounter:os_cloister,data/content/encounters.json:138
+dusk_shard,어둠 조각,olune_sanctum,증원 시체 — 호박 망령(조우 `os_bell_tower`),1,True,,encounter:os_bell_tower,data/content/encounters.json:141
+dusk_shard,어둠 조각,olune_sanctum,증원 시체 — 호박 망령(조우 `os_cloister`),1,True,,encounter:os_cloister,data/content/encounters.json:135
+dusk_shard,어둠 조각,olune_sanctum,증원 시체 — 호박 망령(조우 `os_cloister`),1,True,,encounter:os_cloister,data/content/encounters.json:135
 dusk_shard,어둠 조각,seventh_gate,시체 — 호박 망령 `square_wraith_1`,1,True,꺼짐(`seventh_anchor_cut`),spawn:seventh_gate/square_wraith_1,data/maps/seventh_gate.json:792
 dusk_shard,어둠 조각,seventh_gate,시체 — 늘어진 그림자 `stair_shade_1`,1,True,,spawn:seventh_gate/stair_shade_1,data/maps/seventh_gate.json:280
 dusk_shard,어둠 조각,seventh_gate,시체 — 늘어진 그림자 `stair_shade_2`,1,True,,spawn:seventh_gate/stair_shade_2,data/maps/seventh_gate.json:281
-dusk_shard,어둠 조각,seventh_gate,증원 시체 — 늘어진 그림자(조우 `sg_tower_stair`),1,True,,encounter:sg_tower_stair,data/content/encounters.json:132
+dusk_shard,어둠 조각,seventh_gate,증원 시체 — 늘어진 그림자(조우 `sg_tower_stair`),1,True,,encounter:sg_tower_stair,data/content/encounters.json:129
 dusk_shard,어둠 조각,vartan_march,시체 — 호박 망령 `amber_wraith_0`,1,True,,spawn:vartan_march/amber_wraith_0,data/maps/vartan_march.json:581
-dusk_shard,어둠 조각,vartan_march,증원 시체 — 호박 망령(조우 `vm_border_watch`),1,True,,encounter:vm_border_watch,data/content/encounters.json:68
+dusk_shard,어둠 조각,vartan_march,증원 시체 — 호박 망령(조우 `vm_border_watch`),1,True,,encounter:vm_border_watch,data/content/encounters.json:65
 dusk_shard,어둠 조각,vartan_swallowed,시체 — 황혼 사냥개 `vs_hound_1`,1,True,,spawn:vartan_swallowed/vs_hound_1,data/maps/vartan_swallowed.json:1
 dusk_shard,어둠 조각,vartan_swallowed,시체 — 황혼 사냥개 `vs_hound_2`,1,True,,spawn:vartan_swallowed/vs_hound_2,data/maps/vartan_swallowed.json:1
 dusk_shard,어둠 조각,vartan_swallowed,시체 — 호박 망령 `vs_wraith_1`,1,True,꺼짐(`vs_lamp_carried`),spawn:vartan_swallowed/vs_wraith_1,data/maps/vartan_swallowed.json:1
@@ -1485,13 +1493,13 @@ spore_cap,홀씨 갓,greyear_warren,시체 — 버섯 걸음이 `wood_0`,1,True,
 spore_cap,홀씨 갓,greyear_warren,시체 — 홀씨 피리꾼 `wood_2`,1,True,,spawn:greyear_warren/wood_2,data/maps/greyear_warren.json:80
 spore_cap,홀씨 갓,greyear_warren,증원 시체 — 버섯 걸음이(조우 `gw_mother`),1,True,,encounter:gw_mother,data/content/regions/greyear_warren_encounters.json:5
 spore_cap,홀씨 갓,greyear_warren,증원 시체 — 버섯 걸음이(조우 `gw_warren`),1,True,,encounter:gw_warren,data/content/regions/greyear_warren_encounters.json:6
-bone_whistle,뼈 호루라기,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:21
-bone_whistle,뼈 호루라기,ashbrook_vale,증원 시체 — 산적(조우 `av_tower`),1,True,,encounter:av_tower,data/content/encounters.json:28
+bone_whistle,뼈 호루라기,ashbrook_vale,시체 — 고블린 두목 `grushak`,1,True,,spawn:ashbrook_vale/grushak,data/maps/ashbrook_vale.json:82
+bone_whistle,뼈 호루라기,ashbrook_vale,시체 — 산적 `hamon`,1,True,,spawn:ashbrook_vale/hamon,data/maps/ashbrook_vale.json:86
+bone_whistle,뼈 호루라기,ashbrook_vale,시체 — 일어선 피난민 `shrine_dead_a`,1,True,`bruna_fight_together` 그리고 꺼짐(`bruna_recruited`),spawn:ashbrook_vale/shrine_dead_a,data/maps/ashbrook_vale.json:103
+bone_whistle,뼈 호루라기,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
+bone_whistle,뼈 호루라기,ashbrook_vale,증원 시체 — 산적(조우 `av_tower`),1,True,,encounter:av_tower,data/content/encounters.json:25
 bone_whistle,뼈 호루라기,ember_road,시체 — 재망토 기사 `ashcloak_nw_a`,1,True,,spawn:ember_road/ashcloak_nw_a,data/maps/ember_road.json:81
 bone_whistle,뼈 호루라기,ember_road,시체 — 재망토 기사 `ashcloak_se_a`,1,True,,spawn:ember_road/ashcloak_se_a,data/maps/ember_road.json:83
-bone_whistle,뼈 호루라기,fallen_watch,시체 — 고블린 전사 `cave_gob_a`,1,True,,spawn:fallen_watch/cave_gob_a,data/maps/fallen_watch.json:301
-bone_whistle,뼈 호루라기,fallen_watch,시체 — 고블린 전사 `cave_gob_b`,1,True,,spawn:fallen_watch/cave_gob_b,data/maps/fallen_watch.json:302
-bone_whistle,뼈 호루라기,fallen_watch,시체 — 오우거 `cliff_ogre_a`,1,True,,spawn:fallen_watch/cliff_ogre_a,data/maps/fallen_watch.json:309
 bell_chip,젖은 종 부스러기,olune_sanctum,함정 `cloister_chime` 해체(DC 15),3,False,,trap:olune_sanctum/cloister_chime,data/maps/olune_sanctum.json:2063
 noon_glass,한낮 유리,noonhold,함정 `cellar_noon_glass` 해체(DC 15),3,False,,trap:noonhold/cellar_noon_glass,data/maps/noonhold.json:1553
 noon_glass,한낮 유리,noonhold,시체 — 한낮의 파수 수사 `abbot_guard_1`,1,True,꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`),spawn:noonhold/abbot_guard_1,data/maps/noonhold.json:272
@@ -1540,19 +1548,19 @@ sundial_splinter,해시계 조각,calledan,시체 — 황혼 물든 마법사 `o
 sundial_splinter,해시계 조각,calledan,시체 — 원장 세레이 담 `serei_square`,1,True,(`house_protected` 또는 `house_seized`) 그리고 꺼짐(`dead_serei`) 그리고 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`),spawn:calledan/serei_square,data/maps/calledan.json:1442
 sundial_splinter,해시계 조각,calledan,시체 — 깊은 그림자 `sewer_shade_1`,1,True,,spawn:calledan/sewer_shade_1,data/maps/calledan.json:1204
 sundial_splinter,해시계 조각,calledan,시체 — 황혼 물든 마법사 `square_mage_1`,1,True,꺼짐(`square_blocked`),spawn:calledan/square_mage_1,data/maps/calledan.json:1447
-sundial_splinter,해시계 조각,calledan,증원 시체 — 황혼 물든 마법사(조우 `ca_observatory`),1,True,,encounter:ca_observatory,data/content/encounters.json:164
-sundial_splinter,해시계 조각,calledan,증원 시체 — 깊은 그림자(조우 `ca_west_tower`),1,True,,encounter:ca_west_tower,data/content/encounters.json:171
-sundial_splinter,해시계 조각,calledan,증원 시체 — 깊은 그림자(조우 `ca_west_tower`),1,True,,encounter:ca_west_tower,data/content/encounters.json:171
-sundial_splinter,해시계 조각,calledan,증원 시체 — 깊은 그림자(조우 `gt_lamplighter`),1,True,,encounter:gt_lamplighter,data/content/encounters.json:181
-sundial_splinter,해시계 조각,calledan,증원 시체 — 깊은 그림자(조우 `gt_lamplighter`),1,True,,encounter:gt_lamplighter,data/content/encounters.json:181
+sundial_splinter,해시계 조각,calledan,증원 시체 — 황혼 물든 마법사(조우 `ca_observatory`),1,True,,encounter:ca_observatory,data/content/encounters.json:161
+sundial_splinter,해시계 조각,calledan,증원 시체 — 깊은 그림자(조우 `ca_west_tower`),1,True,,encounter:ca_west_tower,data/content/encounters.json:168
+sundial_splinter,해시계 조각,calledan,증원 시체 — 깊은 그림자(조우 `ca_west_tower`),1,True,,encounter:ca_west_tower,data/content/encounters.json:168
+sundial_splinter,해시계 조각,calledan,증원 시체 — 깊은 그림자(조우 `gt_lamplighter`),1,True,,encounter:gt_lamplighter,data/content/encounters.json:178
+sundial_splinter,해시계 조각,calledan,증원 시체 — 깊은 그림자(조우 `gt_lamplighter`),1,True,,encounter:gt_lamplighter,data/content/encounters.json:178
 sundial_splinter,해시계 조각,gnomon,시체 — 호박 망령 `hall_wraith_3`,1,True,,spawn:gnomon/hall_wraith_3,data/maps/gnomon.json:250
 sundial_splinter,해시계 조각,gnomon,시체 — 베스페론 `vesperon`,1,True,,spawn:gnomon/vesperon,data/maps/gnomon.json:1221
-sundial_splinter,해시계 조각,gnomon,증원 시체 — 궁정 마법사(조우 `gn_floor2`),1,True,,encounter:gn_floor2,data/content/encounters.json:194
-vartan_scrip,바르탄 급료표,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:94
-vartan_scrip,바르탄 급료표,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:94
-vartan_scrip,바르탄 급료표,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:94
+sundial_splinter,해시계 조각,gnomon,증원 시체 — 궁정 마법사(조우 `gn_floor2`),1,True,,encounter:gn_floor2,data/content/encounters.json:191
+vartan_scrip,바르탄 급료표,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:91
+vartan_scrip,바르탄 급료표,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:91
+vartan_scrip,바르탄 급료표,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:91
 vartan_scrip,바르탄 급료표,vartan_march,시체 — 오드릭 바르탄 `odric`,1,True,꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`),spawn:vartan_march/odric,data/maps/vartan_march.json:403
-vartan_scrip,바르탄 급료표,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:58
+vartan_scrip,바르탄 급료표,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:55
 clapper_maul,종추 망치,drowned_bells,대화 `db_pim_bell` 노드 `broken` 선택지 1,1,True,,option:db_pim_bell/broken/0,data/dialogues/db_pim_bell.json:12
 evening_bell_pendant,저녁 종 목걸이,drowned_bells,대화 `db_pim_bell` 노드 `right` 선택지 1,1,True,,option:db_pim_bell/right/0,data/dialogues/db_pim_bell.json:11
 founders_apron,종장이의 앞치마,drowned_bells,물체·상자 `founder_chest`(잠김 DC 0),1,True,,object:drowned_bells/founder_chest,data/maps/drowned_bells.json:1220
@@ -1750,6 +1758,8 @@ club,곤봉,starwreck,품·시체 — 항해사 아인 `ain`,1,True,`sw_loop_bro
 club,곤봉,starwreck,품·시체 — 항해사 아인 `ain_camp`,1,True,`sw_ain_ashore` 그리고 꺼짐(`dead_ain`),spawn:starwreck/ain_camp,data/maps/starwreck.json:95
 club,곤봉,starwreck,품·시체 — 유리 줍는 마디 `madi`,1,True,꺼짐(`dead_madi`),spawn:starwreck/madi,data/maps/starwreck.json:48
 club,곤봉,starwreck,품·시체 — 시계지기 유그 `yug`,1,True,꺼짐(`dead_yug`),spawn:starwreck/yug,data/maps/starwreck.json:24
+club,곤봉,tithe_cells,품·시체 — 돌을 파내는 아이 `bessa`,1,True,꺼짐(`tc_freed_corin`),spawn:tithe_cells/bessa,data/maps/tithe_cells.json:91
+club,곤봉,tithe_cells,품·시체 — 들보에 깔린 남자 `corin`,1,True,꺼짐(`tc_freed_corin`) 그리고 꺼짐(`dead_tc_corin`),spawn:tithe_cells/corin,data/maps/tithe_cells.json:78
 club,곤봉,vartan_march,품·시체 — 보르스 데일 `bors`,1,True,꺼짐(`torvan_captain_killed`),spawn:vartan_march/bors,data/maps/vartan_march.json:318
 club,곤봉,vartan_march,품·시체 — 묶인 피난민 `bound_refugee_0`,1,True,꺼짐(`act1_refugees_given`),spawn:vartan_march/bound_refugee_0,data/maps/vartan_march.json:462
 club,곤봉,vartan_march,품·시체 — 묶인 피난민 `bound_refugee_1`,1,True,꺼짐(`act1_refugees_given`),spawn:vartan_march/bound_refugee_1,data/maps/vartan_march.json:472
@@ -1775,6 +1785,9 @@ club,곤봉,vartan_march,품·시체 — 피난민 `refugee_6`,1,True,,spawn:var
 club,곤봉,vartan_march,품·시체 — 피난민 `refugee_7`,1,True,,spawn:vartan_march/refugee_7,data/maps/vartan_march.json:345
 club,곤봉,vartan_swallowed,품·시체 — 집사 엠릭 `emric`,1,True,꺼짐(`vs_steward_rested`),spawn:vartan_swallowed/emric,data/maps/vartan_swallowed.json:1
 dagger,단검,amber_fields,시체 — 미오 `mio`,1,True,`bell_3` 그리고 `act1_refugees_saved` 그리고 (`bruna_voice_answered` 또는 `bruna_voice_refused`),spawn:amber_fields/mio,data/maps/amber_fields.json:653
+dagger,단검,ashbrook_vale,시체 — 고블린 졸개 `road_gob_a`,1,True,,spawn:ashbrook_vale/road_gob_a,data/maps/ashbrook_vale.json:83
+dagger,단검,ashbrook_vale,시체 — 고블린 졸개 `road_gob_b`,1,True,,spawn:ashbrook_vale/road_gob_b,data/maps/ashbrook_vale.json:84
+dagger,단검,ashbrook_vale,시체 — 고블린 졸개 `road_gob_c`,1,True,,spawn:ashbrook_vale/road_gob_c,data/maps/ashbrook_vale.json:85
 dagger,단검,greyear_warren,시체 — 잠든 채 걷는 핍 `pib`,1,True,꺼짐(`gw_kids_moved`) 그리고 꺼짐(`dead_pib`),spawn:greyear_warren/pib,data/maps/greyear_warren.json:53
 dagger,단검,greyear_warren,시체 — 핍 `pib_well`,1,True,`gw_kids_moved` 그리고 꺼짐(`dead_pib`),spawn:greyear_warren/pib_well,data/maps/greyear_warren.json:66
 dagger,단검,vartan_march,시체 — 사슬에 묶인 회색귀 `chained_greyear_0`,1,True,`goblins_sold`,spawn:vartan_march/chained_greyear_0,data/maps/vartan_march.json:374
@@ -1782,13 +1795,9 @@ dagger,단검,vartan_march,시체 — 사슬에 묶인 회색귀 `chained_greyea
 dagger,단검,vartan_march,시체 — 사슬에 묶인 회색귀 `chained_greyear_2`,1,True,`goblins_sold`,spawn:vartan_march/chained_greyear_2,data/maps/vartan_march.json:394
 dagger,단검,,상점 「캠프 보급관」 재고,1,True,,shop:camp_quartermaster,data/content/shops.json:5
 dagger,단검,,시작 장비(워락),1,True,,class:warlock,data/classes/warlock.json:1
-greatclub,대곤봉,fallen_watch,시체 — 오우거 `cliff_ogre_a`,1,True,,spawn:fallen_watch/cliff_ogre_a,data/maps/fallen_watch.json:309
-greatclub,대곤봉,fallen_watch,시체 — 오우거 `cliff_ogre_b`,1,True,,spawn:fallen_watch/cliff_ogre_b,data/maps/fallen_watch.json:310
 handaxe,손도끼,,상점 「캠프 보급관」 재고,2,True,,shop:camp_quartermaster,data/content/shops.json:5
 handaxe,손도끼,,시작 장비(바바리안),1,True,,class:barbarian,data/classes/barbarian.json:1
 handaxe,손도끼,,시작 장비(바바리안),1,True,,class:barbarian,data/classes/barbarian.json:1
-javelin,투창,fallen_watch,시체 — 오우거 `cliff_ogre_a`,1,True,,spawn:fallen_watch/cliff_ogre_a,data/maps/fallen_watch.json:309
-javelin,투창,fallen_watch,시체 — 오우거 `cliff_ogre_b`,1,True,,spawn:fallen_watch/cliff_ogre_b,data/maps/fallen_watch.json:310
 javelin,투창,,시작 장비(팔라딘),1,True,,class:paladin,data/classes/paladin.json:1
 javelin,투창,,시작 장비(팔라딘),1,True,,class:paladin,data/classes/paladin.json:1
 mace,메이스,amber_fields,품·시체 — 저녁의 집 수사 `debt_0`,1,True,`act1_odric_blackmailed`,spawn:amber_fields/debt_0,data/maps/amber_fields.json:612
@@ -1801,8 +1810,8 @@ mace,메이스,amber_fields,품·시체 — 치유사 오세 `ose`,1,True,`act1_
 mace,메이스,amber_fields,시체 — 사제 시종 `rr_house_2`,1,True,`house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_house_2,data/maps/amber_fields.json:631
 mace,메이스,amber_fields,시체 — 저녁의 집 수사 `rr_house_3`,1,True,`house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_house_3,data/maps/amber_fields.json:632
 mace,메이스,amber_fields,시체 — 저녁의 집 수사 `rr_house_4`,1,True,`house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_house_4,data/maps/amber_fields.json:633
-mace,메이스,amber_fields,증원 시체 — 사제 시종(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:94
-mace,메이스,amber_fields,증원 시체 — 사제 시종(조우 `af_royal_road`),1,True,,encounter:af_royal_road,data/content/encounters.json:107
+mace,메이스,amber_fields,증원 시체 — 사제 시종(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:91
+mace,메이스,amber_fields,증원 시체 — 사제 시종(조우 `af_royal_road`),1,True,,encounter:af_royal_road,data/content/encounters.json:104
 mace,메이스,calledan,시체 — 저녁의 집 수사 `block_priest_0`,1,True,`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed`,spawn:calledan/block_priest_0,data/maps/calledan.json:1453
 mace,메이스,calledan,시체 — 저녁의 집 수사 `block_priest_1`,1,True,`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed`,spawn:calledan/block_priest_1,data/maps/calledan.json:1454
 mace,메이스,calledan,시체 — 원장 세레이 담 `block_serei`,1,True,`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` 그리고 꺼짐(`dead_serei`),spawn:calledan/block_serei,data/maps/calledan.json:1452
@@ -1814,13 +1823,13 @@ mace,메이스,calledan,품·시체 — 오렐 수사 `inn_orel`,1,True,꺼짐(`
 mace,메이스,calledan,시체 — 원장 세레이 담 `serei_square`,1,True,(`house_protected` 또는 `house_seized`) 그리고 꺼짐(`dead_serei`) 그리고 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`),spawn:calledan/serei_square,data/maps/calledan.json:1442
 mace,메이스,calledan,품·시체 — 저녁의 집 수사 `square_brother_0`,1,True,꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`),spawn:calledan/square_brother_0,data/maps/calledan.json:1443
 mace,메이스,calledan,품·시체 — 저녁의 집 수사 `square_brother_1`,1,True,꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`) 그리고 꺼짐(`orel_letters_swapped`),spawn:calledan/square_brother_1,data/maps/calledan.json:1444
-mace,메이스,calledan,증원 시체 — 사제(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:156
-mace,메이스,calledan,증원 시체 — 사제 시종(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:156
-mace,메이스,calledan,증원 시체 — 사제 시종(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:156
+mace,메이스,calledan,증원 시체 — 사제(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:153
+mace,메이스,calledan,증원 시체 — 사제 시종(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:153
+mace,메이스,calledan,증원 시체 — 사제 시종(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:153
 mace,메이스,gnomon,품·시체 — 저녁의 수사 `chapel_brother_0`,1,True,`bruna_voice_embraced`,spawn:gnomon/chapel_brother_0,data/maps/gnomon.json:632
 mace,메이스,gnomon,품·시체 — 저녁의 수사 `chapel_brother_1`,1,True,`bruna_voice_embraced`,spawn:gnomon/chapel_brother_1,data/maps/gnomon.json:642
 mace,메이스,gnomon,품·시체 — 저녁의 수사 `chapel_brother_2`,1,True,`bruna_voice_embraced`,spawn:gnomon/chapel_brother_2,data/maps/gnomon.json:652
-mace,메이스,gnomon,증원 시체 — 사제(조우 `gn_chapel`),1,True,,encounter:gn_chapel,data/content/encounters.json:200
+mace,메이스,gnomon,증원 시체 — 사제(조우 `gn_chapel`),1,True,,encounter:gn_chapel,data/content/encounters.json:197
 mace,메이스,house_of_evening,품·시체 — 경비 수사 `cloister_brother_0`,1,True,,spawn:house_of_evening/cloister_brother_0,data/maps/house_of_evening.json:435
 mace,메이스,house_of_evening,품·시체 — 경비 수사 `cloister_brother_1`,1,True,,spawn:house_of_evening/cloister_brother_1,data/maps/house_of_evening.json:436
 mace,메이스,house_of_evening,품·시체 — 경비 수사 `cloister_warden_0`,1,True,꺼짐(`house_wardens_away`),spawn:house_of_evening/cloister_warden_0,data/maps/house_of_evening.json:433
@@ -1833,10 +1842,10 @@ mace,메이스,house_of_evening,품·시체 — 저녁의 집 수사 `shelter_br
 mace,메이스,house_of_evening,품·시체 — 저녁의 집 수사 `shelter_brother_1`,1,True,,spawn:house_of_evening/shelter_brother_1,data/maps/house_of_evening.json:438
 mace,메이스,house_of_evening,품·시체 — 저녁의 집 수사 `shelter_brother_2`,1,True,,spawn:house_of_evening/shelter_brother_2,data/maps/house_of_evening.json:439
 mace,메이스,house_of_evening,품·시체 — 저녁의 집 수사 `shelter_brother_3`,1,True,,spawn:house_of_evening/shelter_brother_3,data/maps/house_of_evening.json:440
-mace,메이스,house_of_evening,증원 시체 — 사제 시종(조우 `he_cloister`),1,True,,encounter:he_cloister,data/content/encounters.json:206
-mace,메이스,house_of_evening,증원 시체 — 사제 시종(조우 `he_cloister`),1,True,,encounter:he_cloister,data/content/encounters.json:206
-mace,메이스,house_of_evening,증원 시체 — 사제(조우 `he_cloister`),1,True,,encounter:he_cloister,data/content/encounters.json:206
-mace,메이스,house_of_evening,증원 시체 — 사제 시종(조우 `he_shelter`),1,True,,encounter:he_shelter,data/content/encounters.json:213
+mace,메이스,house_of_evening,증원 시체 — 사제 시종(조우 `he_cloister`),1,True,,encounter:he_cloister,data/content/encounters.json:203
+mace,메이스,house_of_evening,증원 시체 — 사제 시종(조우 `he_cloister`),1,True,,encounter:he_cloister,data/content/encounters.json:203
+mace,메이스,house_of_evening,증원 시체 — 사제(조우 `he_cloister`),1,True,,encounter:he_cloister,data/content/encounters.json:203
+mace,메이스,house_of_evening,증원 시체 — 사제 시종(조우 `he_shelter`),1,True,,encounter:he_shelter,data/content/encounters.json:210
 mace,메이스,lightless_gaol,품·시체 — 수금 수사 페넬 `fenel_vault`,1,True,꺼짐(`fenel_vault_done`) 그리고 꺼짐(`lg_gate_up`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)),spawn:lightless_gaol/fenel_vault,data/maps/lightless_gaol.json:406
 mace,메이스,noonhold,시체 — 한낮의 수사 `abbot_guard_2`,1,True,꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`),spawn:noonhold/abbot_guard_2,data/maps/noonhold.json:273
 mace,메이스,noonhold,품·시체 — 한낮의 수사 `gate_warden_3`,1,True,꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`),spawn:noonhold/gate_warden_3,data/maps/noonhold.json:213
@@ -1846,7 +1855,7 @@ mace,메이스,olune_sanctum,시체 — 원장 세레이 담 `serei`,1,True,`ser
 mace,메이스,vartan_march,품·시체 — 저녁의 집 수사 `house_monk`,1,True,,spawn:vartan_march/house_monk,data/maps/vartan_march.json:357
 mace,메이스,vartan_march,품·시체 — 오렐 수사 `orel`,1,True,,spawn:vartan_march/orel,data/maps/vartan_march.json:347
 mace,메이스,vartan_march,품·시체 — 저녁의 집 수사 `tithe_monk_0`,1,True,꺼짐(`iren_withdrew`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`),spawn:vartan_march/tithe_monk_0,data/maps/vartan_march.json:416
-mace,메이스,vartan_march,증원 시체 — 사제 시종(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:58
+mace,메이스,vartan_march,증원 시체 — 사제 시종(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:55
 mace,메이스,,상점 「캠프 보급관」 재고,1,True,,shop:camp_quartermaster,data/content/shops.json:5
 mace,메이스,,시작 장비(클레릭),1,True,,class:cleric,data/classes/cleric.json:1
 quarterstaff,육척봉,,시작 장비(드루이드),1,True,,class:druid,data/classes/druid.json:1
@@ -1855,9 +1864,9 @@ quarterstaff,육척봉,,시작 장비(소서러),1,True,,class:sorcerer,data/cla
 quarterstaff,육척봉,,시작 장비(위저드),1,True,,class:wizard,data/classes/wizard.json:1
 spear,창,amber_fields,품·시체 — 저녁의 집 경비 `debt_2`,1,True,`act1_odric_blackmailed`,spawn:amber_fields/debt_2,data/maps/amber_fields.json:614
 spear,창,amber_fields,품·시체 — 저녁의 집 경비 `debt_3`,1,True,`act1_odric_blackmailed`,spawn:amber_fields/debt_3,data/maps/amber_fields.json:615
-spear,창,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:94
-spear,창,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:94
-spear,창,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:94
+spear,창,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:91
+spear,창,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:91
+spear,창,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:91
 spear,창,vartan_march,품·시체 — 영지 경비 `manor_guard_0`,1,True,,spawn:vartan_march/manor_guard_0,data/maps/vartan_march.json:358
 spear,창,vartan_march,품·시체 — 영지 경비 `manor_guard_1`,1,True,,spawn:vartan_march/manor_guard_1,data/maps/vartan_march.json:359
 spear,창,vartan_march,품·시체 — 영지 경비 `manor_guard_2`,1,True,,spawn:vartan_march/manor_guard_2,data/maps/vartan_march.json:360
@@ -1868,24 +1877,25 @@ spear,창,vartan_march,품·시체 — 영지 경비 `tithe_guard_0`,1,True,꺼�
 spear,창,vartan_march,품·시체 — 영지 경비 `tithe_guard_1`,1,True,꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`),spawn:vartan_march/tithe_guard_1,data/maps/vartan_march.json:435
 spear,창,vartan_march,품·시체 — 영지 경비 `tithe_guard_2`,1,True,꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`),spawn:vartan_march/tithe_guard_2,data/maps/vartan_march.json:444
 spear,창,vartan_march,품·시체 — 영지 경비 `tithe_guard_3`,1,True,꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`),spawn:vartan_march/tithe_guard_3,data/maps/vartan_march.json:453
-spear,창,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:58
-spear,창,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:58
-spear,창,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:58
-spear,창,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:58
+spear,창,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:55
+spear,창,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:55
+spear,창,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:55
+spear,창,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:55
 light_crossbow,경쇠뇌,amber_fields,품·시체 — 저녁의 집 경비 `debt_2`,1,True,`act1_odric_blackmailed`,spawn:amber_fields/debt_2,data/maps/amber_fields.json:614
 light_crossbow,경쇠뇌,amber_fields,품·시체 — 저녁의 집 경비 `debt_3`,1,True,`act1_odric_blackmailed`,spawn:amber_fields/debt_3,data/maps/amber_fields.json:615
-light_crossbow,경쇠뇌,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:94
-light_crossbow,경쇠뇌,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:94
-light_crossbow,경쇠뇌,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:94
-light_crossbow,경쇠뇌,ashbrook_vale,시체 — 산적 `brek`,1,True,,spawn:ashbrook_vale/brek,data/maps/ashbrook_vale.json:93
-light_crossbow,경쇠뇌,ashbrook_vale,시체 — 산적 `toll_bandit_a`,1,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:84
-light_crossbow,경쇠뇌,ashbrook_vale,시체 — 산적 `toll_bandit_b`,1,True,,spawn:ashbrook_vale/toll_bandit_b,data/maps/ashbrook_vale.json:85
-light_crossbow,경쇠뇌,ashbrook_vale,시체 — 산적 `toll_boss`,1,True,,spawn:ashbrook_vale/toll_boss,data/maps/ashbrook_vale.json:83
-light_crossbow,경쇠뇌,ashbrook_vale,시체 — 산적 `tower_bandit_a`,1,True,,spawn:ashbrook_vale/tower_bandit_a,data/maps/ashbrook_vale.json:90
-light_crossbow,경쇠뇌,ashbrook_vale,시체 — 산적 두목 `tower_captain`,1,True,,spawn:ashbrook_vale/tower_captain,data/maps/ashbrook_vale.json:89
-light_crossbow,경쇠뇌,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:14
-light_crossbow,경쇠뇌,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:14
-light_crossbow,경쇠뇌,ashbrook_vale,증원 시체 — 산적(조우 `av_tower`),1,True,,encounter:av_tower,data/content/encounters.json:28
+light_crossbow,경쇠뇌,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:91
+light_crossbow,경쇠뇌,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:91
+light_crossbow,경쇠뇌,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:91
+light_crossbow,경쇠뇌,ashbrook_vale,시체 — 산적 `brek`,1,True,,spawn:ashbrook_vale/brek,data/maps/ashbrook_vale.json:100
+light_crossbow,경쇠뇌,ashbrook_vale,시체 — 산적 `hamon`,1,True,,spawn:ashbrook_vale/hamon,data/maps/ashbrook_vale.json:86
+light_crossbow,경쇠뇌,ashbrook_vale,시체 — 산적 `toll_bandit_a`,1,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:92
+light_crossbow,경쇠뇌,ashbrook_vale,시체 — 산적 `toll_boss`,1,True,,spawn:ashbrook_vale/toll_boss,data/maps/ashbrook_vale.json:91
+light_crossbow,경쇠뇌,ashbrook_vale,시체 — 산적 `tower_bandit_a`,1,True,,spawn:ashbrook_vale/tower_bandit_a,data/maps/ashbrook_vale.json:97
+light_crossbow,경쇠뇌,ashbrook_vale,시체 — 산적 두목 `tower_captain`,1,True,,spawn:ashbrook_vale/tower_captain,data/maps/ashbrook_vale.json:96
+light_crossbow,경쇠뇌,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
+light_crossbow,경쇠뇌,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
+light_crossbow,경쇠뇌,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
+light_crossbow,경쇠뇌,ashbrook_vale,증원 시체 — 산적(조우 `av_tower`),1,True,,encounter:av_tower,data/content/encounters.json:25
 light_crossbow,경쇠뇌,calledan,시체 — 오드릭 바르탄 `odric`,1,True,꺼짐(`dead_odric`),spawn:calledan/odric,data/maps/calledan.json:1471
 light_crossbow,경쇠뇌,camp,시체 — 산적 두목 `camp_keeper`,1,True,,spawn:camp/camp_keeper,data/maps/camp.json:132
 light_crossbow,경쇠뇌,drowned_bells,품·시체 — 인양꾼 잠수꾼 `diver_0`,1,True,,spawn:drowned_bells/diver_0,data/maps/drowned_bells.json:119
@@ -1893,7 +1903,6 @@ light_crossbow,경쇠뇌,drowned_bells,품·시체 — 인양꾼 잠수꾼 `dive
 light_crossbow,경쇠뇌,drowned_bells,품·시체 — 인양꾼 잠수꾼 `diver_2`,1,True,,spawn:drowned_bells/diver_2,data/maps/drowned_bells.json:121
 light_crossbow,경쇠뇌,drowned_bells,품·시체 — 인양꾼 잠수꾼 `diver_3`,1,True,,spawn:drowned_bells/diver_3,data/maps/drowned_bells.json:122
 light_crossbow,경쇠뇌,drowned_bells,품·시체 — 인양꾼 라스코 둔 `lasko`,1,True,꺼짐(`dead_lasko_dunn`),spawn:drowned_bells/lasko,data/maps/drowned_bells.json:106
-light_crossbow,경쇠뇌,fallen_watch,시체 — 산적 `hamon`,1,True,,spawn:fallen_watch/hamon,data/maps/fallen_watch.json:315
 light_crossbow,경쇠뇌,lent_market,시체 — 모래시계 조합 경비 `bout_second_0`,1,True,`lm_bout3` 그리고 꺼짐(`lm_bout3_won`),spawn:lent_market/bout_second_0,data/maps/lent_market.json:281
 light_crossbow,경쇠뇌,lent_market,시체 — 모래시계 조합 경비 `bout_second_1`,1,True,`lm_bout3` 그리고 꺼짐(`lm_bout3_won`),spawn:lent_market/bout_second_1,data/maps/lent_market.json:282
 light_crossbow,경쇠뇌,lent_market,품·시체 — 모래시계 조합 경비 `gate_guard_0`,1,True,꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_uprising`) 그리고 꺼짐(`lm_sand_burned`),spawn:lent_market/gate_guard_0,data/maps/lent_market.json:180
@@ -1914,6 +1923,7 @@ light_crossbow,경쇠뇌,lent_market,품·시체 — 트릭의 칼잡이 `trick_
 light_crossbow,경쇠뇌,lent_market,증원 시체 — 모래시계 조합 경비(조우 `lm_hall`),1,True,,encounter:lm_hall,data/content/regions/lent_market_encounters.json:8
 light_crossbow,경쇠뇌,lent_market,증원 시체 — 모래시계 조합 경비(조우 `lm_hall`),1,True,,encounter:lm_hall,data/content/regions/lent_market_encounters.json:8
 light_crossbow,경쇠뇌,lent_market,증원 시체 — 모래시계 조합 경비(조우 `lm_plaza`),1,True,,encounter:lm_plaza,data/content/regions/lent_market_encounters.json:5
+light_crossbow,경쇠뇌,tithe_cells,시체 — 다락의 쇠뇌잡이 `lookout`,1,True,`tc_tis_joined`,spawn:tithe_cells/lookout,data/maps/tithe_cells.json:59
 light_crossbow,경쇠뇌,vartan_march,품·시체 — 영지 경비 `manor_guard_0`,1,True,,spawn:vartan_march/manor_guard_0,data/maps/vartan_march.json:358
 light_crossbow,경쇠뇌,vartan_march,품·시체 — 영지 경비 `manor_guard_1`,1,True,,spawn:vartan_march/manor_guard_1,data/maps/vartan_march.json:359
 light_crossbow,경쇠뇌,vartan_march,품·시체 — 영지 경비 `manor_guard_2`,1,True,,spawn:vartan_march/manor_guard_2,data/maps/vartan_march.json:360
@@ -1925,31 +1935,22 @@ light_crossbow,경쇠뇌,vartan_march,품·시체 — 영지 경비 `tithe_guard
 light_crossbow,경쇠뇌,vartan_march,품·시체 — 영지 경비 `tithe_guard_1`,1,True,꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`),spawn:vartan_march/tithe_guard_1,data/maps/vartan_march.json:435
 light_crossbow,경쇠뇌,vartan_march,품·시체 — 영지 경비 `tithe_guard_2`,1,True,꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`),spawn:vartan_march/tithe_guard_2,data/maps/vartan_march.json:444
 light_crossbow,경쇠뇌,vartan_march,품·시체 — 영지 경비 `tithe_guard_3`,1,True,꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`),spawn:vartan_march/tithe_guard_3,data/maps/vartan_march.json:453
-light_crossbow,경쇠뇌,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:58
-light_crossbow,경쇠뇌,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:58
-light_crossbow,경쇠뇌,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:58
-light_crossbow,경쇠뇌,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:58
+light_crossbow,경쇠뇌,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:55
+light_crossbow,경쇠뇌,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:55
+light_crossbow,경쇠뇌,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:55
+light_crossbow,경쇠뇌,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:55
 light_crossbow,경쇠뇌,,상점 「캠프 보급관」 재고,1,True,,shop:camp_quartermaster,data/content/shops.json:5
-shortbow,단궁,ashbrook_vale,시체 — 고블린 전사 `farm_settler_a`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_a,data/maps/ashbrook_vale.json:80
-shortbow,단궁,ashbrook_vale,시체 — 고블린 전사 `farm_settler_b`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_b,data/maps/ashbrook_vale.json:81
-shortbow,단궁,ashbrook_vale,시체 — 고블린 전사 `farm_settler_c`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_c,data/maps/ashbrook_vale.json:82
-shortbow,단궁,ashbrook_vale,시체 — 고블린 두목 `hollow_boss`,1,True,,spawn:ashbrook_vale/hollow_boss,data/maps/ashbrook_vale.json:86
-shortbow,단궁,ashbrook_vale,시체 — 고블린 전사 `hollow_goblin_a`,1,True,,spawn:ashbrook_vale/hollow_goblin_a,data/maps/ashbrook_vale.json:87
-shortbow,단궁,ashbrook_vale,시체 — 고블린 전사 `hollow_lookout`,1,True,,spawn:ashbrook_vale/hollow_lookout,data/maps/ashbrook_vale.json:88
-shortbow,단궁,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:21
-shortbow,단궁,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:21
-shortbow,단궁,fallen_watch,시체 — 고블린 두목 `camp_boss`,1,True,,spawn:fallen_watch/camp_boss,data/maps/fallen_watch.json:305
-shortbow,단궁,fallen_watch,시체 — 고블린 전사 `camp_gob_a`,1,True,,spawn:fallen_watch/camp_gob_a,data/maps/fallen_watch.json:306
-shortbow,단궁,fallen_watch,시체 — 고블린 전사 `camp_gob_b`,1,True,,spawn:fallen_watch/camp_gob_b,data/maps/fallen_watch.json:307
-shortbow,단궁,fallen_watch,시체 — 고블린 전사 `camp_gob_c`,1,True,,spawn:fallen_watch/camp_gob_c,data/maps/fallen_watch.json:308
-shortbow,단궁,fallen_watch,시체 — 고블린 전사 `cave_gob_a`,1,True,,spawn:fallen_watch/cave_gob_a,data/maps/fallen_watch.json:301
-shortbow,단궁,fallen_watch,시체 — 고블린 전사 `cave_gob_b`,1,True,,spawn:fallen_watch/cave_gob_b,data/maps/fallen_watch.json:302
-shortbow,단궁,fallen_watch,시체 — 고블린 전사 `cave_gob_c`,1,True,,spawn:fallen_watch/cave_gob_c,data/maps/fallen_watch.json:303
-shortbow,단궁,fallen_watch,시체 — 고블린 전사 `cave_gob_d`,1,True,,spawn:fallen_watch/cave_gob_d,data/maps/fallen_watch.json:304
-shortbow,단궁,fallen_watch,시체 — 고블린 전사 `cliff_gob_a`,1,True,,spawn:fallen_watch/cliff_gob_a,data/maps/fallen_watch.json:311
-shortbow,단궁,fallen_watch,시체 — 고블린 전사 `cliff_gob_b`,1,True,,spawn:fallen_watch/cliff_gob_b,data/maps/fallen_watch.json:312
-shortbow,단궁,fallen_watch,시체 — 고블린 전사 `cliff_gob_c`,1,True,,spawn:fallen_watch/cliff_gob_c,data/maps/fallen_watch.json:313
-shortbow,단궁,fallen_watch,시체 — 고블린 전사 `cliff_gob_d`,1,True,,spawn:fallen_watch/cliff_gob_d,data/maps/fallen_watch.json:314
+shortbow,단궁,ashbrook_vale,시체 — 고블린 전사 `farm_settler_a`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_a,data/maps/ashbrook_vale.json:88
+shortbow,단궁,ashbrook_vale,시체 — 고블린 전사 `farm_settler_b`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_b,data/maps/ashbrook_vale.json:89
+shortbow,단궁,ashbrook_vale,시체 — 고블린 전사 `farm_settler_c`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_c,data/maps/ashbrook_vale.json:90
+shortbow,단궁,ashbrook_vale,시체 — 고블린 두목 `grushak`,1,True,,spawn:ashbrook_vale/grushak,data/maps/ashbrook_vale.json:82
+shortbow,단궁,ashbrook_vale,시체 — 고블린 두목 `hollow_boss`,1,True,,spawn:ashbrook_vale/hollow_boss,data/maps/ashbrook_vale.json:93
+shortbow,단궁,ashbrook_vale,시체 — 고블린 전사 `hollow_goblin_a`,1,True,,spawn:ashbrook_vale/hollow_goblin_a,data/maps/ashbrook_vale.json:94
+shortbow,단궁,ashbrook_vale,시체 — 고블린 전사 `hollow_lookout`,1,True,,spawn:ashbrook_vale/hollow_lookout,data/maps/ashbrook_vale.json:95
+shortbow,단궁,ashbrook_vale,시체 — 일어선 피난민 `shrine_dead_b`,1,True,`bruna_fight_together` 그리고 꺼짐(`bruna_recruited`),spawn:ashbrook_vale/shrine_dead_b,data/maps/ashbrook_vale.json:104
+shortbow,단궁,ashbrook_vale,시체 — 일어선 피난민 `shrine_dead_e`,1,True,`bruna_fight_together` 그리고 꺼짐(`bruna_recruited`),spawn:ashbrook_vale/shrine_dead_e,data/maps/ashbrook_vale.json:107
+shortbow,단궁,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
+shortbow,단궁,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
 shortbow,단궁,greyear_warren,시체 — 회색귀 두목 그루샥 `grushak`,1,True,`goblins_resettled` 그리고 꺼짐(`gw_grushak_guides`) 그리고 꺼짐(`dead_grushak`),spawn:greyear_warren/grushak,data/maps/greyear_warren.json:27
 shortbow,단궁,greyear_warren,시체 — 회색귀 두목 그루샥 `grushak_well`,1,True,`goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`),spawn:greyear_warren/grushak_well,data/maps/greyear_warren.json:40
 shortbow,단궁,,상점 「캠프 보급관」 재고,1,True,,shop:camp_quartermaster,data/content/shops.json:5
@@ -1985,7 +1986,7 @@ greatsword,대검,amber_fields,시체 — 재망토 복수조 `rr_ashcloak_2`,1,
 greatsword,대검,amber_fields,시체 — 재망토 복수조 `rr_ashcloak_3`,1,True,꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_ashcloak_3,data/maps/amber_fields.json:637
 greatsword,대검,amber_fields,시체 — 재망토 복수조 `rr_ashcloak_4`,1,True,꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_ashcloak_4,data/maps/amber_fields.json:638
 greatsword,대검,amber_fields,시체 — 재망토 복수조 `rr_ashcloak_5`,1,True,꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_ashcloak_5,data/maps/amber_fields.json:639
-greatsword,대검,amber_fields,증원 시체 — 재망토 고참 기사(조우 `af_ashcloak_hunt`),1,True,,encounter:af_ashcloak_hunt,data/content/encounters.json:88
+greatsword,대검,amber_fields,증원 시체 — 재망토 고참 기사(조우 `af_ashcloak_hunt`),1,True,,encounter:af_ashcloak_hunt,data/content/encounters.json:85
 greatsword,대검,calledan,시체 — 재망토 기사 `block_knight_0`,1,True,`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain`,spawn:calledan/block_knight_0,data/maps/calledan.json:1448
 greatsword,대검,calledan,시체 — 재망토 기사 `block_knight_1`,1,True,`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain`,spawn:calledan/block_knight_1,data/maps/calledan.json:1449
 greatsword,대검,calledan,시체 — 재망토 기사 `block_knight_2`,1,True,`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain`,spawn:calledan/block_knight_2,data/maps/calledan.json:1450
@@ -1998,9 +1999,9 @@ greatsword,대검,calledan,시체 — 마로크 엘스 `marok_square`,1,True,`as
 greatsword,대검,calledan,품·시체 — 재망토 기사 `square_knight_0`,1,True,꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`),spawn:calledan/square_knight_0,data/maps/calledan.json:1439
 greatsword,대검,calledan,품·시체 — 재망토 기사 `square_knight_1`,1,True,꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`),spawn:calledan/square_knight_1,data/maps/calledan.json:1440
 greatsword,대검,calledan,품·시체 — 재망토 기사 `square_knight_2`,1,True,꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`),spawn:calledan/square_knight_2,data/maps/calledan.json:1441
-greatsword,대검,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:156
-greatsword,대검,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:156
-greatsword,대검,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:156
+greatsword,대검,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:153
+greatsword,대검,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:153
+greatsword,대검,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:153
 greatsword,대검,gnomon,시체 — 이렌 콜 `iren_foe`,1,True,`iren_fought_last`,spawn:gnomon/iren_foe,data/maps/gnomon.json:1232
 greatsword,대검,lightless_gaol,품·시체 — 재망토 하벨 `havel_wait`,1,True,`lg_free_havel` 그리고 꺼짐(`lg_held`) 그리고 꺼짐(`lg_fled`) 그리고 꺼짐(`dead_lg_havel`),spawn:lightless_gaol/havel_wait,data/maps/lightless_gaol.json:169
 halberd,핼버드,lent_market,시체 — 모래시계 조합 경비 `bout_second_0`,1,True,`lm_bout3` 그리고 꺼짐(`lm_bout3_won`),spawn:lent_market/bout_second_0,data/maps/lent_market.json:281
@@ -2026,45 +2027,37 @@ longsword,장검,ember_road,시체 — 재망토 기사 `ashcloak_nw_a`,1,True,,
 longsword,장검,ember_road,시체 — 재망토 기사 `ashcloak_nw_b`,1,True,,spawn:ember_road/ashcloak_nw_b,data/maps/ember_road.json:82
 longsword,장검,ember_road,시체 — 재망토 기사 `ashcloak_se_a`,1,True,,spawn:ember_road/ashcloak_se_a,data/maps/ember_road.json:83
 longsword,장검,ember_road,시체 — 재망토 기사 `ashcloak_se_b`,1,True,,spawn:ember_road/ashcloak_se_b,data/maps/ember_road.json:84
-longsword,장검,ember_road,증원 시체 — 재망토 기사(조우 `er_ambush`),1,True,,encounter:er_ambush,data/content/encounters.json:40
+longsword,장검,ember_road,증원 시체 — 재망토 기사(조우 `er_ambush`),1,True,,encounter:er_ambush,data/content/encounters.json:37
 longsword,장검,vartan_march,시체 — 오드릭 바르탄 `odric`,1,True,꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`),spawn:vartan_march/odric,data/maps/vartan_march.json:403
 longsword,장검,,상점 「캠프 보급관」 재고,1,True,,shop:camp_quartermaster,data/content/shops.json:5
 longsword,장검,,시작 장비(파이터),1,True,,class:fighter,data/classes/fighter.json:1
-scimitar,시미터,ashbrook_vale,시체 — 산적 `brek`,1,True,,spawn:ashbrook_vale/brek,data/maps/ashbrook_vale.json:93
-scimitar,시미터,ashbrook_vale,시체 — 고블린 전사 `farm_settler_a`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_a,data/maps/ashbrook_vale.json:80
-scimitar,시미터,ashbrook_vale,시체 — 고블린 전사 `farm_settler_b`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_b,data/maps/ashbrook_vale.json:81
-scimitar,시미터,ashbrook_vale,시체 — 고블린 전사 `farm_settler_c`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_c,data/maps/ashbrook_vale.json:82
-scimitar,시미터,ashbrook_vale,시체 — 고블린 두목 `hollow_boss`,1,True,,spawn:ashbrook_vale/hollow_boss,data/maps/ashbrook_vale.json:86
-scimitar,시미터,ashbrook_vale,시체 — 고블린 전사 `hollow_goblin_a`,1,True,,spawn:ashbrook_vale/hollow_goblin_a,data/maps/ashbrook_vale.json:87
-scimitar,시미터,ashbrook_vale,시체 — 고블린 전사 `hollow_lookout`,1,True,,spawn:ashbrook_vale/hollow_lookout,data/maps/ashbrook_vale.json:88
-scimitar,시미터,ashbrook_vale,시체 — 산적 `toll_bandit_a`,1,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:84
-scimitar,시미터,ashbrook_vale,시체 — 산적 `toll_bandit_b`,1,True,,spawn:ashbrook_vale/toll_bandit_b,data/maps/ashbrook_vale.json:85
-scimitar,시미터,ashbrook_vale,시체 — 산적 `toll_boss`,1,True,,spawn:ashbrook_vale/toll_boss,data/maps/ashbrook_vale.json:83
-scimitar,시미터,ashbrook_vale,시체 — 산적 `tower_bandit_a`,1,True,,spawn:ashbrook_vale/tower_bandit_a,data/maps/ashbrook_vale.json:90
-scimitar,시미터,ashbrook_vale,시체 — 산적 두목 `tower_captain`,1,True,,spawn:ashbrook_vale/tower_captain,data/maps/ashbrook_vale.json:89
-scimitar,시미터,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:21
-scimitar,시미터,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:21
-scimitar,시미터,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:14
-scimitar,시미터,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:14
-scimitar,시미터,ashbrook_vale,증원 시체 — 산적(조우 `av_tower`),1,True,,encounter:av_tower,data/content/encounters.json:28
+scimitar,시미터,ashbrook_vale,시체 — 산적 `brek`,1,True,,spawn:ashbrook_vale/brek,data/maps/ashbrook_vale.json:100
+scimitar,시미터,ashbrook_vale,시체 — 고블린 전사 `farm_settler_a`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_a,data/maps/ashbrook_vale.json:88
+scimitar,시미터,ashbrook_vale,시체 — 고블린 전사 `farm_settler_b`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_b,data/maps/ashbrook_vale.json:89
+scimitar,시미터,ashbrook_vale,시체 — 고블린 전사 `farm_settler_c`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_c,data/maps/ashbrook_vale.json:90
+scimitar,시미터,ashbrook_vale,시체 — 고블린 두목 `grushak`,1,True,,spawn:ashbrook_vale/grushak,data/maps/ashbrook_vale.json:82
+scimitar,시미터,ashbrook_vale,시체 — 산적 `hamon`,1,True,,spawn:ashbrook_vale/hamon,data/maps/ashbrook_vale.json:86
+scimitar,시미터,ashbrook_vale,시체 — 고블린 두목 `hollow_boss`,1,True,,spawn:ashbrook_vale/hollow_boss,data/maps/ashbrook_vale.json:93
+scimitar,시미터,ashbrook_vale,시체 — 고블린 전사 `hollow_goblin_a`,1,True,,spawn:ashbrook_vale/hollow_goblin_a,data/maps/ashbrook_vale.json:94
+scimitar,시미터,ashbrook_vale,시체 — 고블린 전사 `hollow_lookout`,1,True,,spawn:ashbrook_vale/hollow_lookout,data/maps/ashbrook_vale.json:95
+scimitar,시미터,ashbrook_vale,시체 — 산적 `toll_bandit_a`,1,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:92
+scimitar,시미터,ashbrook_vale,시체 — 산적 `toll_boss`,1,True,,spawn:ashbrook_vale/toll_boss,data/maps/ashbrook_vale.json:91
+scimitar,시미터,ashbrook_vale,시체 — 산적 `tower_bandit_a`,1,True,,spawn:ashbrook_vale/tower_bandit_a,data/maps/ashbrook_vale.json:97
+scimitar,시미터,ashbrook_vale,시체 — 산적 두목 `tower_captain`,1,True,,spawn:ashbrook_vale/tower_captain,data/maps/ashbrook_vale.json:96
+scimitar,시미터,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
+scimitar,시미터,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
+scimitar,시미터,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
+scimitar,시미터,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
+scimitar,시미터,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
+scimitar,시미터,ashbrook_vale,증원 시체 — 산적(조우 `av_tower`),1,True,,encounter:av_tower,data/content/encounters.json:25
 scimitar,시미터,camp,시체 — 산적 두목 `camp_keeper`,1,True,,spawn:camp/camp_keeper,data/maps/camp.json:132
-scimitar,시미터,fallen_watch,시체 — 고블린 두목 `camp_boss`,1,True,,spawn:fallen_watch/camp_boss,data/maps/fallen_watch.json:305
-scimitar,시미터,fallen_watch,시체 — 고블린 전사 `camp_gob_a`,1,True,,spawn:fallen_watch/camp_gob_a,data/maps/fallen_watch.json:306
-scimitar,시미터,fallen_watch,시체 — 고블린 전사 `camp_gob_b`,1,True,,spawn:fallen_watch/camp_gob_b,data/maps/fallen_watch.json:307
-scimitar,시미터,fallen_watch,시체 — 고블린 전사 `camp_gob_c`,1,True,,spawn:fallen_watch/camp_gob_c,data/maps/fallen_watch.json:308
-scimitar,시미터,fallen_watch,시체 — 고블린 전사 `cave_gob_a`,1,True,,spawn:fallen_watch/cave_gob_a,data/maps/fallen_watch.json:301
-scimitar,시미터,fallen_watch,시체 — 고블린 전사 `cave_gob_b`,1,True,,spawn:fallen_watch/cave_gob_b,data/maps/fallen_watch.json:302
-scimitar,시미터,fallen_watch,시체 — 고블린 전사 `cave_gob_c`,1,True,,spawn:fallen_watch/cave_gob_c,data/maps/fallen_watch.json:303
-scimitar,시미터,fallen_watch,시체 — 고블린 전사 `cave_gob_d`,1,True,,spawn:fallen_watch/cave_gob_d,data/maps/fallen_watch.json:304
-scimitar,시미터,fallen_watch,시체 — 고블린 전사 `cliff_gob_a`,1,True,,spawn:fallen_watch/cliff_gob_a,data/maps/fallen_watch.json:311
-scimitar,시미터,fallen_watch,시체 — 고블린 전사 `cliff_gob_b`,1,True,,spawn:fallen_watch/cliff_gob_b,data/maps/fallen_watch.json:312
-scimitar,시미터,fallen_watch,시체 — 고블린 전사 `cliff_gob_c`,1,True,,spawn:fallen_watch/cliff_gob_c,data/maps/fallen_watch.json:313
-scimitar,시미터,fallen_watch,시체 — 고블린 전사 `cliff_gob_d`,1,True,,spawn:fallen_watch/cliff_gob_d,data/maps/fallen_watch.json:314
-scimitar,시미터,fallen_watch,시체 — 산적 `hamon`,1,True,,spawn:fallen_watch/hamon,data/maps/fallen_watch.json:315
 scimitar,시미터,greyear_warren,시체 — 회색귀 두목 그루샥 `grushak`,1,True,`goblins_resettled` 그리고 꺼짐(`gw_grushak_guides`) 그리고 꺼짐(`dead_grushak`),spawn:greyear_warren/grushak,data/maps/greyear_warren.json:27
 scimitar,시미터,greyear_warren,시체 — 회색귀 두목 그루샥 `grushak_well`,1,True,`goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`),spawn:greyear_warren/grushak_well,data/maps/greyear_warren.json:40
 scimitar,시미터,lent_market,품·시체 — 트릭의 칼잡이 `trick_knife_0`,1,True,꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`),spawn:lent_market/trick_knife_0,data/maps/lent_market.json:59
 scimitar,시미터,lent_market,품·시체 — 트릭의 칼잡이 `trick_knife_1`,1,True,꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`),spawn:lent_market/trick_knife_1,data/maps/lent_market.json:70
+scimitar,시미터,tithe_cells,시체 — 다락의 쇠뇌잡이 `lookout`,1,True,`tc_tis_joined`,spawn:tithe_cells/lookout,data/maps/tithe_cells.json:59
+shortsword,소검,ashbrook_vale,시체 — 일어선 피난민 `shrine_dead_b`,1,True,`bruna_fight_together` 그리고 꺼짐(`bruna_recruited`),spawn:ashbrook_vale/shrine_dead_b,data/maps/ashbrook_vale.json:104
+shortsword,소검,ashbrook_vale,시체 — 일어선 피난민 `shrine_dead_e`,1,True,`bruna_fight_together` 그리고 꺼짐(`bruna_recruited`),spawn:ashbrook_vale/shrine_dead_e,data/maps/ashbrook_vale.json:107
 shortsword,소검,ember_road,시체 — 재망토 부관 사이라 `sayra`,1,True,,spawn:ember_road/sayra,data/maps/ember_road.json:80
 shortsword,소검,gnomon,시체 — 사이라 벨 `sayra_foe`,1,True,`sayra_fought_last`,spawn:gnomon/sayra_foe,data/maps/gnomon.json:1233
 shortsword,소검,,상점 「캠프 보급관」 재고,1,True,,shop:camp_quartermaster,data/content/shops.json:5
@@ -2096,7 +2089,7 @@ longbow,장궁,amber_fields,시체 — 재망토 복수조 `rr_ashcloak_2`,1,Tru
 longbow,장궁,amber_fields,시체 — 재망토 복수조 `rr_ashcloak_3`,1,True,꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_ashcloak_3,data/maps/amber_fields.json:637
 longbow,장궁,amber_fields,시체 — 재망토 복수조 `rr_ashcloak_4`,1,True,꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_ashcloak_4,data/maps/amber_fields.json:638
 longbow,장궁,amber_fields,시체 — 재망토 복수조 `rr_ashcloak_5`,1,True,꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_ashcloak_5,data/maps/amber_fields.json:639
-longbow,장궁,amber_fields,증원 시체 — 재망토 고참 기사(조우 `af_ashcloak_hunt`),1,True,,encounter:af_ashcloak_hunt,data/content/encounters.json:88
+longbow,장궁,amber_fields,증원 시체 — 재망토 고참 기사(조우 `af_ashcloak_hunt`),1,True,,encounter:af_ashcloak_hunt,data/content/encounters.json:85
 longbow,장궁,calledan,시체 — 재망토 기사 `block_knight_0`,1,True,`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain`,spawn:calledan/block_knight_0,data/maps/calledan.json:1448
 longbow,장궁,calledan,시체 — 재망토 기사 `block_knight_1`,1,True,`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain`,spawn:calledan/block_knight_1,data/maps/calledan.json:1449
 longbow,장궁,calledan,시체 — 재망토 기사 `block_knight_2`,1,True,`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain`,spawn:calledan/block_knight_2,data/maps/calledan.json:1450
@@ -2108,15 +2101,15 @@ longbow,장궁,calledan,품·시체 — 재망토 기사 `gate_knight_3`,1,True,
 longbow,장궁,calledan,품·시체 — 재망토 기사 `square_knight_0`,1,True,꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`),spawn:calledan/square_knight_0,data/maps/calledan.json:1439
 longbow,장궁,calledan,품·시체 — 재망토 기사 `square_knight_1`,1,True,꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`),spawn:calledan/square_knight_1,data/maps/calledan.json:1440
 longbow,장궁,calledan,품·시체 — 재망토 기사 `square_knight_2`,1,True,꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`),spawn:calledan/square_knight_2,data/maps/calledan.json:1441
-longbow,장궁,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:156
-longbow,장궁,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:156
-longbow,장궁,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:156
+longbow,장궁,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:153
+longbow,장궁,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:153
+longbow,장궁,calledan,증원 시체 — 재망토 고참 기사(조우 `ca_square`),1,True,,encounter:ca_square,data/content/encounters.json:153
 longbow,장궁,ember_road,시체 — 재망토 기사 `ashcloak_nw_a`,1,True,,spawn:ember_road/ashcloak_nw_a,data/maps/ember_road.json:81
 longbow,장궁,ember_road,시체 — 재망토 기사 `ashcloak_nw_b`,1,True,,spawn:ember_road/ashcloak_nw_b,data/maps/ember_road.json:82
 longbow,장궁,ember_road,시체 — 재망토 기사 `ashcloak_se_a`,1,True,,spawn:ember_road/ashcloak_se_a,data/maps/ember_road.json:83
 longbow,장궁,ember_road,시체 — 재망토 기사 `ashcloak_se_b`,1,True,,spawn:ember_road/ashcloak_se_b,data/maps/ember_road.json:84
 longbow,장궁,ember_road,시체 — 재망토 부관 사이라 `sayra`,1,True,,spawn:ember_road/sayra,data/maps/ember_road.json:80
-longbow,장궁,ember_road,증원 시체 — 재망토 기사(조우 `er_ambush`),1,True,,encounter:er_ambush,data/content/encounters.json:40
+longbow,장궁,ember_road,증원 시체 — 재망토 기사(조우 `er_ambush`),1,True,,encounter:er_ambush,data/content/encounters.json:37
 longbow,장궁,gnomon,시체 — 사이라 벨 `sayra_foe`,1,True,`sayra_fought_last`,spawn:gnomon/sayra_foe,data/maps/gnomon.json:1233
 longbow,장궁,lightless_gaol,품·시체 — 재망토 하벨 `havel_wait`,1,True,`lg_free_havel` 그리고 꺼짐(`lg_held`) 그리고 꺼짐(`lg_fled`) 그리고 꺼짐(`dead_lg_havel`),spawn:lightless_gaol/havel_wait,data/maps/lightless_gaol.json:169
 conjured_flame_blade,화염 검,,주문이 만드는 무기,1,True,,code:conjure_weapon,scripts/rules/effects/conjure_weapon.gd:1

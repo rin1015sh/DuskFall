@@ -2,7 +2,7 @@
    '닿음'은 부정 조건·우연까지 따지지 않은 상한이다(실행 증거는 sim·exec로 따로 적는다)."""
 from core import *
 
-ANY_TOKEN_OK = ('class', 'subclass', 'species', 'background', 'cap', 'prof', 'spell', 'level', 'regard', 'most', 'fond', 'sour', 'kin', 'shunned', 'knows', 'wanted', 'names', 'law')
+ANY_TOKEN_OK = ('class', 'subclass', 'species', 'background', 'cap', 'prof', 'spell', 'level', 'regard', 'most', 'fond', 'sour', 'warm', 'cool', 'kin', 'shunned', 'knows', 'wanted', 'names', 'law')
 
 
 class Reach:
@@ -176,6 +176,9 @@ class Reach:
             self.put(self.spawns, k, '등장')
             if 'dialogue' in s:
                 self.put(self.dlg, s['dialogue'], '%s의 %s에게 말 걸기' % (m, s['id']))
+            for po in s.get('posts', []):
+                if 'dialogue' in po and self.ok(po.get('when')):
+                    self.put(self.dlg, po['dialogue'], '%s의 옮겨 선 %s에게 말 걸기' % (m, s['id']))
             if 'story_id' in s:
                 self.put(self.flags, 'dead_' + s['story_id'], k + ' 죽음')
                 self.put(self.flags, 'spared_' + s['story_id'], k + ' 살려 둠')
@@ -183,6 +186,10 @@ class Reach:
                 self.put(self.flags, f, k)
             for w, n in list(spawn_loot(db, m, s).items()):
                 self.put(self.items, w, k + ' 전리품·품')
+        for z in d.get('zone_rewards', []):
+            if self.ok(z.get('when')):
+                for f in z.get('set', []):
+                    self.put(self.flags, f, '구역 정리 %s/%s' % (m, z['zone']))
         for x in d.get('examines', []):
             if self.ok(x.get('requires')):
                 for q in ('success', 'fail'):
@@ -240,6 +247,9 @@ def companions_of(db, dlg):
             for s in d.get('spawns', []):
                 if 'companion' in s and 'dialogue' in s:
                     _cmap.setdefault(s['dialogue'], set()).add(s['id'].split('_')[0] if s['id'].split('_')[0] in COMPANIONS else s['id'])
+                    for po in s.get('posts', []):
+                        if 'dialogue' in po:
+                            _cmap.setdefault(po['dialogue'], set()).add(s['id'])
         for i, d in db.dlg.items():
             oe = d.get('on_enter')
             for e in (oe if isinstance(oe, list) else [oe] if oe else []) + ([d['on_flags']] if 'on_flags' in d else []):

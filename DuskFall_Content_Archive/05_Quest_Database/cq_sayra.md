@@ -16,7 +16,7 @@
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
 | 완료 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk에서 완료 깃발이 켜짐 |
-| 원본 | `data/content/quests.json:464` |
+| 원본 | `data/content/quests.json:511` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
 
@@ -32,7 +32,7 @@ flowchart TD
   classDef bad fill:#fff2b8,stroke:#b08a00,stroke-dasharray:4 3,color:#111;
   classDef next fill:#e8def5,stroke:#6a4a9a,color:#111;
   Q(["퀘스트 시작<br/>놓은 손"])
-  p1["사이라 벨<br/>대화 recruit_sayra/join<br/>같이 가자."]:::src
+  p1["사이라 벨<br/>대화 recruit_sayra/join<br/>이제 같이 갈래?"]:::src
   s_joined["사이라가 장갑을 벗었다. 재망토는 낙인자를 쏜다 — 예외 없이…"]
   s_will_tell["사이라는 단장에게 직접 말하겠다고 했다."]
   p2["사이라 벨<br/>대화 camp_sayra_act1/will_tell<br/>네 입으로 말해. 숨기다 들키면 더 아파.<br/>판정 설득(매력) DC 13 성공"]:::src
@@ -130,7 +130,7 @@ flowchart TD
 
 **`sayra_recruited`**
 
-- 대화 [recruit_sayra/join](../04_Dialogue_Database/recruit_sayra.md#node-join) 「같이 가자.」 (조건 `sayra_glove`) · `data/dialogues/recruit_sayra.json:150`
+- 대화 [recruit_sayra/join](../04_Dialogue_Database/recruit_sayra.md#node-join) 「이제 같이 갈래?」 (조건 꺼짐([마음이 상함(호감 0 미만): sayra])) · `data/dialogues/recruit_sayra.json:52`
 
 ## 단계와 풀이 길
 
@@ -142,7 +142,7 @@ flowchart TD
 
 조건: 깃발 `sayra_recruited`
 
-- 대화 [recruit_sayra/join](../04_Dialogue_Database/recruit_sayra.md#node-join) 「같이 가자.」 (조건 `sayra_glove`) → [`sayra_recruited`](../10_World_State_and_Flags/flags_stuv.md#sayra_recruited) · `data/dialogues/recruit_sayra.json:150`
+- 대화 [recruit_sayra/join](../04_Dialogue_Database/recruit_sayra.md#node-join) 「이제 같이 갈래?」 (조건 꺼짐([마음이 상함(호감 0 미만): sayra])) → [`sayra_recruited`](../10_World_State_and_Flags/flags_stuv.md#sayra_recruited) · `data/dialogues/recruit_sayra.json:52`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 동료 영입: 사이라 벨
 - 시뮬레이션에서 켜짐: alt, king, min, seat, side, talk, x_rite, x_walk
 
@@ -344,6 +344,7 @@ flowchart TD
 | 먼저 켜지면 | 더는 켤 수 없는 것 |
 |---|---|
 | [`act2_started`](../10_World_State_and_Flags/flags_abc.md#act2_started) | `sayra_recognized_torvan`, `sayra_secret_kept`, `sayra_told_origin`, `sayra_will_tell` |
+| `cool:sayra` | `sayra_recruited` |
 | [`dead_marok`](../10_World_State_and_Flags/flags_def.md#dead_marok) | `sayra_cast_cloak`, `sayra_took_oath` |
 | [`sayra_exiled`](../10_World_State_and_Flags/flags_stuv.md#sayra_exiled) | `sayra_marok_accepts` |
 | [`sayra_let_go_revealed`](../10_World_State_and_Flags/flags_stuv.md#sayra_let_go_revealed) | `sayra_confessed_player`, `sayra_confessed_torvan`, `sayra_forgiven`, `sayra_kept_rine_secret` |

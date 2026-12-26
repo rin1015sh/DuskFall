@@ -72,7 +72,7 @@ flowchart TD
 | 2 | 어디 출신이야? | — | → [origin](#node-origin) | 구현 완료 — 줄거리 시뮬레이션(alt, king, seat, talk, x_rite, x_walk) · 엔진 실행 | `34` |
 | 3 | 토르방이 일곱째 관문 경비병이었대. | [동행: torvan] 그리고 `sayra_told_origin` | → [torvan](#node-torvan) | 구현 완료 — 줄거리 시뮬레이션(king, seat, talk, x_rite, x_walk) · 엔진 실행 | `41` |
 | 4 | 활은 왜 그렇게 닦아? | — | → [daily](#node-daily) | 구현 완료 — 줄거리 시뮬레이션(alt, king, seat, talk, x_rite, x_walk) · 엔진 실행 | `52` |
-| 5 | 쉬어. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, king, min, seat, side, talk, x_rite, x_walk) · 엔진 실행 | `59` |
+| 5 | 쉬어. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, king, seat, talk, x_rite, x_walk) · 엔진 실행 | `59` |
 
 ### node secret
 

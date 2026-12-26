@@ -66,9 +66,9 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 물건 좀 볼게요. | — | → [shop](#node-shop) | 구현 완료 — 엔진 실행 | `20` |
-| 2 | (티스 쪽을 눈짓한다) 둘이 아는 사이예요? | [동행: tis] | → [tis](#node-tis) | 구현 완료 — 줄거리 시뮬레이션(alt, black, x_erase) · 엔진 실행 | `27` |
+| 2 | (티스 쪽을 눈짓한다) 둘이 아는 사이예요? | [동행: tis] | → [tis](#node-tis) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `27` |
 | 3 | 어디서 났는지 안 물어봐 줬으면 하는 물건이 있는데요. | — | → [hot](#node-hot) | 구현 완료 — 엔진 실행 | `37` |
-| 4 | 가게도 아닌데 여기 얼마나 서 있었어요? | — | → [long](#node-long) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, leave, seat, solo, talk, x_rite, x_walk) · 엔진 실행 | `44` |
+| 4 | 가게도 아닌데 여기 얼마나 서 있었어요? | — | → [long](#node-long) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, leave, seat, solo, x_rite, x_walk) · 엔진 실행 | `44` |
 | 5 | 나도 당신 못 봤어요. 갈게요. | — | → [bye](#node-bye) | 구현 완료 — 엔진 실행 | `51` |
 
 ### node shop
@@ -87,7 +87,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 티스는 뭐래요? | — | → [tis2](#node-tis2) | 구현 완료 — 줄거리 시뮬레이션(alt, black, x_erase) · 엔진 실행 | `81` |
+| 1 | 티스는 뭐래요? | — | → [tis2](#node-tis2) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `81` |
 
 ### node tis2
 
@@ -113,7 +113,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 해가 다시 움직이면요? | — | → [moves](#node-moves) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, leave, seat, solo, talk, x_rite, x_walk) · 엔진 실행 | `130` |
+| 1 | 해가 다시 움직이면요? | — | → [moves](#node-moves) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, leave, seat, solo, x_rite, x_walk) · 엔진 실행 | `130` |
 
 ### node moves
 
@@ -123,7 +123,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (사과를 받는다) 이사 가기 전에 물건 좀 볼게요. | — | → [shop](#node-shop) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, leave, seat, solo, talk, x_rite, x_walk) · 엔진 실행 | `146` |
+| 1 | (사과를 받는다) 이사 가기 전에 물건 좀 볼게요. | — | → [shop](#node-shop) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, leave, seat, solo, x_rite, x_walk) · 엔진 실행 | `146` |
 | 2 | 이사 가면 어디로 갔는지 써 붙여 놔요. 또 올게요. | — | → [bye](#node-bye) | 구현 완료 — 엔진 실행 | `153` |
 
 ### node bye

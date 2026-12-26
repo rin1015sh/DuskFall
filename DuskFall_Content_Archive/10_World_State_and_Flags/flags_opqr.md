@@ -1,6 +1,6 @@
 # 깃발 — OPQR
 
-64개
+67개
 
 ## ob_dome_open
 
@@ -64,8 +64,8 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [tithe_night/tl_signed](../04_Dialogue_Database/tithe_night.md#node-tl_signed) 「저도 서명한 적 있어요. 적힌 값이 다인 계약은 없더라고요. 뒷면은 읽어 봤어요?」 (조건 [직업: warlock] 그리고 꺼짐(`tl_signed_said`)) · `data/dialogues/tithe_night.json:55`
-- 바꿈: 대화 [tithe_night/decide](../04_Dialogue_Database/tithe_night.md#node-decide) 선택지 7 — 선택지 조건
+- 켬: 대화 [tithe_night/tl_signed](../04_Dialogue_Database/tithe_night.md#node-tl_signed) 「저도 서명한 적 있어요. 적힌 값이 다인 계약은 없더라고요. 뒷면은 읽어 봤어요?」 (조건 [직업: warlock] 그리고 꺼짐(`tl_signed_said`)) · `data/dialogues/tithe_night.json:65`
+- 바꿈: 대화 [tithe_night/decide](../04_Dialogue_Database/tithe_night.md#node-decide) 선택지 8 — 선택지 조건
 
 ## odric_freed_ten
 
@@ -158,7 +158,7 @@
 
 ## olune_released
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: black, fight, king, leave, seat, solo, talk
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: leave, solo, talk
 
 - 켬: 대화 [olune_last/o_released](../04_Dialogue_Database/olune_last.md#node-o_released) 「내가 손을 잡을게요. 이제 쉬세요.」 · `data/dialogues/olune_last.json:38`
 - 바꿈: 대화 [olune_last](../04_Dialogue_Database/olune_last.md) — 구역 진입 대화 조건(꺼져 있어야 함)
@@ -255,6 +255,13 @@
 - 켬: 대화 [calledan_inn_orel/tl_ash](../04_Dialogue_Database/calledan_inn_orel.md#node-tl_ash) 「문지방에 재를 뿌려 뒀네요. 누가 밤에 나가는지 보려고.」 (조건 ([직업: rogue] 또는 [배경: criminal] 또는 [숙련: perception]) 그리고 꺼짐(`tl_ash_said`)) · `data/dialogues/calledan_inn_orel.json:22`
 - 바꾸는 것 없음
 
+## orso_came
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: black
+
+- 켬: 대화 [recruit_orso_camp/greet](../04_Dialogue_Database/recruit_orso_camp.md#node-greet) · `data/dialogues/recruit_orso_camp.json:10`
+- 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오르소 케인](../03_NPC_Database/orso.md)(`orso`) — 인물·적 등장 조건(꺼져 있어야 함)
+
 ## orso_confessed
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: black
@@ -265,6 +272,15 @@
 - 바꿈: 퀘스트 [입장료](../05_Quest_Database/cq_orso.md) — 퀘스트 단계 confessed
 - 바꿈: 에필로그 `orso/orso_5` — 에필로그 장면
 - 바꿈: 동료끼리의 말 `banter_silver_bell` — 동료끼리의 말
+
+## orso_freed
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: black
+
+- 켬: 대화 [recruit_orso/free](../04_Dialogue_Database/recruit_orso.md#node-free) 「꺼내 줄게. 대신 같이 가자.」 · `data/dialogues/recruit_orso.json:30`
+- 바꿈: 대화 [orso_relics](../04_Dialogue_Database/orso_relics.md) — 구역 진입 대화 조건
+- 바꿈: 대화 [recruit_orso](../04_Dialogue_Database/recruit_orso.md) — 시작 노드 갈림(freed)
+- 바꿈: [캠프](../02_World_and_Maps/camp.md)의 [오르소 케인](../03_NPC_Database/orso.md)(`orso`) — 인물·적 등장 조건
 
 ## orso_given_to_house
 
@@ -282,7 +298,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [orso_relics/left](../04_Dialogue_Database/orso_relics.md#node-left) 「손대지 말자. 이름표가 붙어 있잖아.」 · `data/dialogues/orso_relics.json:120`
+- 켬: 대화 [orso_relics/left](../04_Dialogue_Database/orso_relics.md#node-left) 「손대지 말자. 이름표가 붙어 있잖아.」 · `data/dialogues/orso_relics.json:21`
 - 바꿈: 퀘스트 [입장료](../05_Quest_Database/cq_orso.md) — 퀘스트 단계 left
 
 ## orso_lied
@@ -293,6 +309,13 @@
 - 바꿈: 대화 [camp_orso_act2/greet](../04_Dialogue_Database/camp_orso_act2.md#node-greet) 선택지 2 — 선택지 조건
 - 바꿈: 대화 [orso_toll](../04_Dialogue_Database/orso_toll.md) — 시작 노드 갈림(settled)
 - 바꿈: 퀘스트 [입장료](../05_Quest_Database/cq_orso.md) — 퀘스트 단계 lied
+
+## orso_met
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: black
+
+- 켬: 대화 [recruit_orso/greet](../04_Dialogue_Database/recruit_orso.md#node-greet) · `data/dialogues/recruit_orso.json:10`
+- 바꾸는 것 없음
 
 ## orso_paid_off
 
@@ -307,7 +330,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: black
 
-- 켬: 대화 [recruit_orso/join](../04_Dialogue_Database/recruit_orso.md#node-join) 「꺼내 줄게. 대신 같이 가자.」 · `data/dialogues/recruit_orso.json:156`
+- 켬: 대화 [recruit_orso_camp/join](../04_Dialogue_Database/recruit_orso_camp.md#node-join) 「그럼 같이 가는 거지?」 · `data/dialogues/recruit_orso_camp.json:39`
 - 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오르소 케인](../03_NPC_Database/orso.md)(`orso`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: 퀘스트 [입장료](../05_Quest_Database/cq_orso.md) — 퀘스트 시작
 - 바꿈: 퀘스트 [입장료](../05_Quest_Database/cq_orso.md) — 퀘스트 단계 end_unvisited (완료)
@@ -315,10 +338,11 @@
 
 ## orso_returned_relics
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: black
 
-- 켬: 대화 [orso_relics/returned](../04_Dialogue_Database/orso_relics.md#node-returned) 「피난민 캠프에 돌려주자. 가족이 있을 거야.」 · `data/dialogues/orso_relics.json:102`
+- 켬: 대화 [orso_relics/returned](../04_Dialogue_Database/orso_relics.md#node-returned) 「피난민 캠프에 돌려주자. 가족이 있을 거야.」 · `data/dialogues/orso_relics.json:20`
 - 바꿈: 대화 [camp_orso_act1/greet](../04_Dialogue_Database/camp_orso_act1.md#node-greet) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [recruit_orso_camp/greet](../04_Dialogue_Database/recruit_orso_camp.md#node-greet) — 조건부 대사
 - 바꿈: 퀘스트 [입장료](../05_Quest_Database/cq_orso.md) — 퀘스트 단계 returned
 
 ## orso_sang_for_mother
@@ -334,8 +358,15 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [recruit_orso/greet](../04_Dialogue_Database/recruit_orso.md#node-greet) · `data/dialogues/recruit_orso.json:20`
+- 켬: 대화 [recruit_orso/greet](../04_Dialogue_Database/recruit_orso.md#node-greet) · `data/dialogues/recruit_orso.json:10`
 - 바꿈: 대화 [recruit_orso/greet](../04_Dialogue_Database/recruit_orso.md#node-greet) 선택지 4 — 선택지 조건
+
+## orso_slept
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [recruit_orso_camp/heard](../04_Dialogue_Database/recruit_orso_camp.md#node-heard) 「안 팔아.」 (조건 [마음이 상함(호감 0 미만): orso]) · `data/dialogues/recruit_orso_camp.json:25`
+- 바꿈: 대화 [recruit_orso_camp](../04_Dialogue_Database/recruit_orso_camp.md) — 시작 노드 갈림(morning)
 
 ## orso_told_mother
 
@@ -348,8 +379,9 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [orso_relics/took](../04_Dialogue_Database/orso_relics.md#node-took) 「다 가져가자. 주인들은 안 돌아와.」 · `data/dialogues/orso_relics.json:84`
+- 켬: 대화 [orso_relics/took](../04_Dialogue_Database/orso_relics.md#node-took) 「다 가져가자. 주인들은 안 돌아와.」 · `data/dialogues/orso_relics.json:19`
 - 바꿈: 대화 [camp_orso_act2/greet](../04_Dialogue_Database/camp_orso_act2.md#node-greet) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [recruit_orso_camp/greet](../04_Dialogue_Database/recruit_orso_camp.md#node-greet) — 조건부 대사
 - 바꿈: 퀘스트 [입장료](../05_Quest_Database/cq_orso.md) — 퀘스트 단계 took
 
 ## orso_took_ring
@@ -413,7 +445,7 @@
 
 ## os_priests_rest
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, x_rite, x_walk
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, king, seat, x_rite, x_walk
 
 - 켬: 대화 [cloister_song/song](../04_Dialogue_Database/cloister_song.md#node-song) 「둘이 부르면 장례라면서요. 불러요. 이번에도 따라갈게요.」 (조건 `bruna_song_sung`; 종교(지능) DC 12 성공) · `data/dialogues/cloister_song.json:82`
 - 바꿈: 대화 [cloister_song](../04_Dialogue_Database/cloister_song.md) — 구역 진입 대화 조건(꺼져 있어야 함)
@@ -446,7 +478,7 @@
 
 ## per_in_camp
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, x_erase
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, talk, x_erase
 
 - 켬: 대화 [per_arrives/tis](../04_Dialogue_Database/per_arrives.md#node-tis) 「[티스] (티스가 달려간다)」 (조건 [동행: tis]) · `data/dialogues/per_arrives.json:46`
 - 켬: 대화 [per_arrives/rest](../04_Dialogue_Database/per_arrives.md#node-rest) 「우선 내려놓으세요. 쉴 곳을 찾아 드릴게요.」 · `data/dialogues/per_arrives.json:60`
@@ -467,13 +499,6 @@
 
 - 켬: 대화 [last_bell/keep](../04_Dialogue_Database/last_bell.md#node-keep) 「(손가락을 편다. 끝을 남긴다)」 (조건 `act3_claimed_seat` 그리고 `mark_spread_3`) · `data/dialogues/last_bell.json:171`
 - 바꿈: 에필로그 `world/player_night` — 에필로그 장면
-
-## raider_key_hint
-
-대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
-
-- 켬: [무너진 초소](../02_World_and_Maps/fallen_watch.md) 살펴보기 벽의 낡은 문자 `cave_runes` (살펴보기 성공) · `data/maps/fallen_watch.json:212`
-- 바꾸는 것 없음
 
 ## read_book_of_names
 
@@ -507,7 +532,7 @@
 
 ## rine_knows_father
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: black, fight, king, seat, talk, x_erase, x_rite
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: fight, king, seat, talk, x_erase, x_rite
 
 - 켬: 대화 [torvan_rine/rine_knows](../04_Dialogue_Database/torvan_rine.md#node-rine_knows) 「리네, 이 아저씨가 네 아빠야.」 (설득(매력) DC 15 성공) · `data/dialogues/torvan_rine.json:179`
 - 바꿈: 대화 [rine_camp](../04_Dialogue_Database/rine_camp.md) — 시작 노드 갈림(greet_knows)

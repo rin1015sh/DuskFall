@@ -6,30 +6,30 @@
 | 영어 이름 | Bruna Oske |
 | 상태 | **구현 완료** |
 | 한 사람으로 묶은 근거 | 동료 이름 |
-| 소속(세력) | `gn_chapel` |
+| 소속(세력) | `olune_shrine`, `gn_chapel` |
 | 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [해시계탑](../02_World_and_Maps/gnomon.md), [올루네 사원](../02_World_and_Maps/olune_sanctum.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 | 처음 태도 | 중립, 파티 합류 가능 |
 | 전투 능력 | [저녁의 대사제 브루나](../08_Combat_and_Character_Database/monsters.md#high_priest_bruna) 수치 |
 | 대화 | 가능 |
 | 거래 | 없음 |
 | 죽을 수 있는가 | 생물로 배치되어 공격할 수 있다(중립이면 범죄로 처리 — `scripts/rules/law.gd`). 죽으면 [`dead_bruna`](../10_World_State_and_Flags/flags_def.md#dead_bruna), [`dead_bruna_foe`](../10_World_State_and_Flags/flags_def.md#dead_bruna_foe)이(가) 켜진다. |
-| 관련 퀘스트 | [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md)(퀘스트 단계 brewery, 퀘스트 단계 end_bruna_left (완료), 퀘스트 단계 end_bruna_put_down_bell (완료), 퀘스트 단계 end_hp_fought (완료), 퀘스트 단계 left, 퀘스트 단계 putdown, 퀘스트 단계 rang (완료), 퀘스트 단계 silent (완료), 퀘스트 시작); [반해 낙인](../05_Quest_Database/mq_halfsun.md)(퀘스트 단계 handprint, 퀘스트 단계 handprint_record, 퀘스트 단계 rumor); [잿개울의 치유사](../05_Quest_Database/mq_healer.md)(퀘스트 단계 met (완료), 퀘스트 단계 met_record (완료), 퀘스트 시작); [저녁의 집](../05_Quest_Database/mq_house_of_evening.md)(퀘스트 단계 rumor, 퀘스트 시작); [사당의 무덤](../05_Quest_Database/shrine_graves.md)(퀘스트 단계 fight, 퀘스트 단계 laid (완료), 퀘스트 단계 song (완료), 퀘스트 시작) |
-| 실행 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
+| 관련 퀘스트 | [여섯 사람의 이름](../05_Quest_Database/bruna_six.md)(퀘스트 단계 joined (완료), 퀘스트 단계 march, 퀘스트 단계 minded, 퀘스트 단계 named, 퀘스트 시작); [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md)(퀘스트 단계 brewery, 퀘스트 단계 end_bruna_left (완료), 퀘스트 단계 end_bruna_put_down_bell (완료), 퀘스트 단계 end_hp_fought (완료), 퀘스트 단계 left, 퀘스트 단계 putdown, 퀘스트 단계 rang (완료), 퀘스트 단계 silent (완료), 퀘스트 시작); [반해 낙인](../05_Quest_Database/mq_halfsun.md)(퀘스트 단계 handprint, 퀘스트 단계 handprint_record, 퀘스트 단계 rumor); [잿개울의 치유사](../05_Quest_Database/mq_healer.md)(퀘스트 단계 met (완료), 퀘스트 단계 met_record (완료), 퀘스트 시작); [저녁의 집](../05_Quest_Database/mq_house_of_evening.md)(퀘스트 단계 rumor, 퀘스트 시작); [사당의 무덤](../05_Quest_Database/shrine_graves.md)(퀘스트 단계 fight, 퀘스트 단계 laid (완료), 퀘스트 단계 moved (완료), 퀘스트 단계 song (완료), 퀘스트 시작) |
+| 실행 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk |
 | 좋아하고 싫어하는 것 | 자비 +1, 희생 +1, 잔혹 -1, 욕심 -1 (`data/rules/regard.json`) |
 
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 
-- 한 줄:** 장례를 너무 많이 치러 지친 해넘이 여신의 사제 — 기도에 대답하는 목소리가 여신의 것이 아니다. `docs/story/companions.md:295`
-- 원하는 것:** 이 일을 끝내고 쉬기(양조장 '하루 끝'). **필요한 것:** 신이 없어도 자신이 사람들에게 해 온 일에 의미가 있었다고 믿기. `docs/story/companions.md:296`
-- 버릇:** 허리의 종을 닦는다(15년째 칠 일이 없다). 욕을 참다가 반쯤 흘린다. 죽은 이에게 말을 건다("또 일어났어? 누워."). 술 종류를 손가락으로 센다. `docs/story/companions.md:297`
+- 한 줄:** 장례를 너무 많이 치러 지친 해넘이 여신의 사제 — 기도에 대답하는 목소리가 여신의 것이 아니다. `docs/story/companions.md:298`
+- 원하는 것:** 이 일을 끝내고 쉬기(양조장 '하루 끝'). **필요한 것:** 신이 없어도 자신이 사람들에게 해 온 일에 의미가 있었다고 믿기. `docs/story/companions.md:299`
+- 버릇:** 허리의 종을 닦는다(15년째 칠 일이 없다). 욕을 참다가 반쯤 흘린다. 죽은 이에게 말을 건다("또 일어났어? 누워."). 술 종류를 손가락으로 센다. `docs/story/companions.md:300`
 
 **놓인 자리와 등장 조건**
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | — | 64,112 | `bruna` | 동료 | 항상 | [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) | `data/maps/ashbrook_vale.json:95` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 길가 사당 | 64,112 | `bruna` | 동료 | 꺼짐(`bruna_at_march`) | [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) | `data/maps/ashbrook_vale.json:102` |
 | [해시계탑](../02_World_and_Maps/gnomon.md) | (이름 없는 구역 `chapel`) > 4층 — 종 없는 예배당 | 147,8 | `high_priest_bruna` | 중립 | `bruna_voice_embraced` | [bruna_high_priest](../04_Dialogue_Database/bruna_high_priest.md) | `data/maps/gnomon.json:621` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 52,95 | `bruna` | 동료 | 꺼짐(`bruna_recruited`) 그리고 꺼짐(`dead_bruna`) | [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) | `data/maps/vartan_march.json:330` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 52,95 | `bruna` | 동료 | 꺼짐(`bruna_recruited`) 그리고 꺼짐(`dead_bruna`) | [recruit_bruna_camp](../04_Dialogue_Database/recruit_bruna_camp.md) | `data/maps/vartan_march.json:330` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/dried_pilgrim.webp`
 
@@ -45,10 +45,13 @@
 
 | 일어나는 곳 | 변화 |
 |---|---|
-| [recruit_bruna/song_success](../04_Dialogue_Database/recruit_bruna.md#node-song_success) | 동료 영입: 브루나 오스케 |
-| [recruit_bruna/after_fight](../04_Dialogue_Database/recruit_bruna.md#node-after_fight) | 동료 영입: 브루나 오스케 |
+| [recruit_bruna/fight_prep](../04_Dialogue_Database/recruit_bruna.md#node-fight_prep) | **전투 시작/적대**: 세력 `restless_dead` |
+| [recruit_bruna/song_fail](../04_Dialogue_Database/recruit_bruna.md#node-song_fail) | **전투 시작/적대**: 세력 `restless_dead` |
+| [recruit_bruna/join](../04_Dialogue_Database/recruit_bruna.md#node-join) | 동료 영입: 브루나 오스케 |
 | [bruna_high_priest/brewery](../04_Dialogue_Database/bruna_high_priest.md#node-brewery) | 평화: 브루나 오스케이(가) 중립이 됨 |
 | [bruna_high_priest/fight](../04_Dialogue_Database/bruna_high_priest.md#node-fight) | **전투 시작/적대**: 브루나 오스케와 그 세력 |
+| [recruit_bruna_camp/cold](../04_Dialogue_Database/recruit_bruna_camp.md#node-cold) | 동료 영입: 브루나 오스케 |
+| [recruit_bruna_camp/join](../04_Dialogue_Database/recruit_bruna_camp.md#node-join) | 동료 영입: 브루나 오스케 |
 | [camp_bruna_act1/leaving](../04_Dialogue_Database/camp_bruna_act1.md#node-leaving) | 파티 이탈: 브루나 오스케 |
 | [cloister_song/song](../04_Dialogue_Database/cloister_song.md#node-song) | 평화: 세력 `os_cloister` 전체이(가) 중립이 됨 |
 
@@ -56,27 +59,38 @@
 
 ### 대화 recruit_bruna
 
-전체 분기: [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) · 기획 메모: [1-10] 잿개울 길가 사당(옛 브리엔 자리)의 장례 사제 브루나. 낙인 = '저녁 손자국'(진실 2), 저녁의 집 소문. 장례 노래 판정으로 전투 없이 무덤을 눕히거나 함께 싸운 뒤 영입.
+전체 분기: [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) · 기획 메모: [1-10] 잿개울 길가 사당(옛 브리엔 자리)의 장례 사제 브루나. 낙인 = '저녁 손자국'(진실 2), 저녁의 집 소문. 노래나 싸움으로 무덤을 재워도 바로 합류하지 않는다 — '무덤을 두고는 못 가요'(bruna_asked). 여섯 사람의 이름(bruna_names_found — 다리 통행세 판)이나 무덤을 봐 줄 사람(goblins_resettled)이 있어야 떠난다. 마음이 상했으면 바르탄 캠프로(recruit_bruna_camp).
 
-- 언제: 잿개울 골짜기의 브루나 오스케에게 말 걸기(칸 64,112) — 조건 없음(항상)
-- 언제: 바르탄 영지의 브루나 오스케에게 말 걸기(칸 52,95) — 꺼짐(`bruna_recruited`) 그리고 꺼짐(`dead_bruna`)
+- 언제: 잿개울 골짜기의 브루나 오스케에게 말 걸기(칸 64,112) — 꺼짐(`bruna_at_march`)
 - 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
+- 말머리: `bruna_asked`이면 → `waiting`
+- 말머리: (`bruna_graves_laid` 또는 `bruna_song_sung`)이면 → `laid`
+- 말머리: `bruna_fight_together`이면 → `still_up`
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/recruit_bruna.md#node-greet) | `who` 1번; `graves` 2번; `sleep` 1번 | 「[surprise]거기, 거기 멈춰요, 무덤 밟지 말고. …산 사람이네. 아이고, 다행이다. 오늘 밤엔 산 사람까지 묻을 힘은 없거든요.[/surprise]」<br>— 자동 판정 `knows_olune`: 당신은 사제복의 재 무늬를 알아봅니다. 해넘이의 여신 올루네를 섬기는 장례 사제입니다.<br>— 자동 판정 `bruna_exhausted`: 브루나의 눈 밑이 삽으로 파낸 것처럼 꺼져 있습니다. 말하는 사이에도 두 번이나 선 채로 고개가 떨어집니다. 분명 며칠은 제대로 못 잤을 겁니다. | `after_fight`, `graves`, `help`, `leave`, `mark`, `sleep`, `song_offer` |
-| [mark](../04_Dialogue_Database/recruit_bruna.md#node-mark) | `greet` 1번 | 브루나가 흙 묻은 손으로 당신의 손을 잡고 이리저리 뒤집어 봅니다. 「[sad]…[gold]저녁 손자국[/gold]이네. 경계 쪽에서 가끔 이런 게 묻어 와요, 죽은 사람 몸에. 산 사람한테 생긴 건 못 봤는데. 나도 못 고쳐요. 미안해요.[/sad]」 그렇게 말하면서 브루나는 자기 소매를 손목까지 끌어내립니다.<br>— 자동 판정 `bruna_hides_mark`: 산 사람한테 생긴 건 못 봤다고 말하면서, 브루나는 제 손목부터 가렸습니다. 거기에 보이고 싶지 않은 것이 있는 모양입니다. | `hermark`, `who` |
+| [greet](../04_Dialogue_Database/recruit_bruna.md#node-greet) | `who` 1번; `graves` 2번; `sleep` 1번; `early` 2번 | 「[surprise]거기, 거기 멈춰요, 무덤 밟지 말고. …산 사람이네. 아이고, 다행이다. 오늘 밤엔 산 사람까지 묻을 힘은 없거든요.[/surprise]」<br>— 자동 판정 `knows_olune`: 당신은 사제복의 재 무늬를 알아봅니다. 해넘이의 여신 올루네를 섬기는 장례 사제입니다.<br>— 자동 판정 `bruna_exhausted`: 브루나의 눈 밑이 삽으로 파낸 것처럼 꺼져 있습니다. 말하는 사이에도 두 번이나 선 채로 고개가 떨어집니다. 분명 며칠은 제대로 못 잤을 겁니다. | `ask`, `early`, `graves`, `help`, `leave`, `mark`, `sleep`, `song_offer` |
+| [mark](../04_Dialogue_Database/recruit_bruna.md#node-mark) | `greet` 1번; `laid` 2번; `waiting` 5번 | 브루나가 흙 묻은 손으로 당신의 손을 잡고 이리저리 뒤집어 봅니다. 「[sad]…[gold]저녁 손자국[/gold]이네. 경계 쪽에서 가끔 이런 게 묻어 와요, 죽은 사람 몸에. 산 사람한테 생긴 건 못 봤는데. 나도 못 고쳐요. 미안해요.[/sad]」 그렇게 말하면서 브루나는 자기 소매를 손목까지 끌어내립니다.<br>— 자동 판정 `bruna_hides_mark`: 산 사람한테 생긴 건 못 봤다고 말하면서, 브루나는 제 손목부터 가렸습니다. 거기에 보이고 싶지 않은 것이 있는 모양입니다. | `hermark`, `who` |
 | [who](../04_Dialogue_Database/recruit_bruna.md#node-who) | `mark` 2번; `hermark` 1번 | 「경계 앞 바르탄 영지에 저녁의 집 사람들이 와 있대요. 거긴 뭐든 고친다고들, 아주 그냥 용하다고들 하더라고요. 이런 염—」 브루나는 무덤 쪽을 흘끗 보더니 얼른 입을 닦습니다. 「[surprise]아니, 죄송해요. 올루네께서 들으시면 혼나요.[/surprise]」 | `greet`, `help` |
 | [hermark](../04_Dialogue_Database/recruit_bruna.md#node-hermark) | `mark` 1번 | 「[sad]…있어요. 어젯밤에요. 웃기죠, 남의 손자국 닦아 주던 사람한테 이게 묻었으니. 여신께 여쭤는 봤는데, 대답이 없으시네. 요즘 좀 바쁘신가 봐요.[/sad]」 브루나는 웃어 보이려 하지만, 웃음이 끝까지 가지 못합니다. | `who` |
 | [graves](../04_Dialogue_Database/recruit_bruna.md#node-graves) | `greet` 2번 | 「[sad]피난민들이에요. 경계 쪽에서 걸어오다 여기서 멈춘 사람들. 신발 보면 알아요, 밑창이 없어. 내가 묻었죠. 근데 요즘은 묻어도 잘 안 누워 있어요. 해가 안 지면 하루가 안 끝나고, 하루가 안 끝나니까… 다 끝난 줄을 모르나 봐요.[/sad]」 | `greet`, `help` |
-| [help](../04_Dialogue_Database/recruit_bruna.md#node-help) | `greet` 5번; `who` 2번; `graves` 1번 | 「[tired]오늘 밤에 또 일어날 거예요. 여섯, 일곱. 혼자 막을 수는 있는데요, 삽도 있고, 기름도 있고… [slow]사실 못 해요.[/slow] 거짓말했네. 사제가.[/tired]」 | `fight_prep`, `leave`, `song_fail`, `song_offer` |
-| [fight_prep](../04_Dialogue_Database/recruit_bruna.md#node-fight_prep) | `help` 1번 | 「고마워요, 진짜로. 무덤 사이에 서지 말고 길 쪽에서 받아요, 발목 잡히니까. 기름 등잔은 내 거니까 깨도 돼요. 저 사람들도 불은 싫어하거든요.」 | 끝 |
+| [help](../04_Dialogue_Database/recruit_bruna.md#node-help) | `greet` 5번; `who` 2번; `graves` 1번; `early` 1번 | 「[tired]오늘 밤에 또 일어날 거예요. 여섯, 일곱. 혼자 막을 수는 있는데요, 삽도 있고, 기름도 있고… [slow]사실 못 해요.[/slow] 거짓말했네. 사제가.[/tired]」 | `fight_prep`, `leave`, `song_fail`, `song_offer` |
+| [fight_prep](../04_Dialogue_Database/recruit_bruna.md#node-fight_prep) | `help` 1번 | 「고마워요, 진짜로. 무덤 사이에 서지 말고 길 쪽에서 받아요, 발목 잡히니까. 기름 등잔은 내 거니까 깨도 돼요. 저 사람들도 불은 싫어하거든요. …아이고, 양반은 못 되네. 저기, 벌써 흙이.」 | 끝 |
 | [song_offer](../04_Dialogue_Database/recruit_bruna.md#node-song_offer) | `greet` 3번; `help` 2번 성공 | 같이 부르자는 말에 브루나의 눈이 커집니다. 「[surprise]같이요? …올루네 노래는요, 혼자 부르면 기도고 둘이 부르면 장례예요. 근데 [whisper]여태 나 혼자였거든요.[/whisper] 해 볼래요?[/surprise]」 | `song_fail`, `song_success` |
-| [song_success](../04_Dialogue_Database/recruit_bruna.md#node-song_success) | `song_offer` 1번 성공; `song_offer` 2번 성공 | 두 사람의 [wave]노래[/wave]가 무덤 위로 낮게 깔립니다. 들썩이던 흙이 천천히 가라앉습니다. 브루나는 끝줄을 부르다 말고 소매로 얼굴을 문지릅니다. 「[sad]…미안해요, 흙이 들어가서. 저 봐요, 그냥 누워 있네. 형씨들, 잘 자. …[whisper]같이 가도 돼요?[/whisper] 어디든요. 노래가 두 사람 몫이라서.[/sad]」 | 끝 |
+| [song_success](../04_Dialogue_Database/recruit_bruna.md#node-song_success) | `song_offer` 1번 성공; `song_offer` 2번 성공 | 두 사람의 [wave]노래[/wave]가 무덤 위로 낮게 깔립니다. 들썩이던 흙이 천천히 가라앉습니다. 브루나는 끝줄을 부르다 말고 소매로 얼굴을 문지릅니다. 「[sad]…미안해요, 흙이 들어가서. 저 봐요, 그냥 누워 있네. 형씨들, 잘 자.[/sad]」 | `ask`, `leave` |
 | [song_fail](../04_Dialogue_Database/recruit_bruna.md#node-song_fail) | `help` 2번 실패; `song_offer` 1번 실패; `song_offer` 2번 실패 | 노래가 엇나가고, 흙 아래에서 손 하나가 불쑥 올라옵니다. 「[surprise]아이고, 형씨, 누워. 누우라니까! …안 눕네. 괜찮아요, 원래 다 이래요. [shout]칼 들어요![/shout][/surprise]」 | 끝 |
-| [after_fight](../04_Dialogue_Database/recruit_bruna.md#node-after_fight) | `greet` 4번 | 브루나가 흙투성이 얼굴로 웃습니다. 「[smile]고마워요, 진짜로. …저도 같이 가면 안 돼요? 혼자 무덤 지키는 것도 이제 좀 지쳐서요. 그 손도 계속 봐야겠고. 사제로서요, 사제로서.[/smile]」 | 끝 |
+| [still_up](../04_Dialogue_Database/recruit_bruna.md#node-still_up) | 시작 | 「[shout]아직이에요![/shout] 저기 아직 서 있잖아요. 얘기는 다 눕히고 해요, 다 눕히고.」 | 끝 |
+| [laid](../04_Dialogue_Database/recruit_bruna.md#node-laid) | 시작 | 브루나가 삽자루에 기대서 무덤을 하나씩 손가락으로 짚어 셉니다. 「[tired]…넷, 다섯, 여섯. 여섯 맞죠? 눈이 침침해서 자꾸 하나가 남아.[/tired]」 | `ask`, `leave`, `mark` |
 | [sleep](../04_Dialogue_Database/recruit_bruna.md#node-sleep) | `greet` 6번 | 브루나에게서 웃음이 새어 나옵니다. 「[smile]잠이요? 그건 산 사람들 일이죠. 난 요즘 이분들 시간에 맞춰 살아서, 낮도 밤도 없고 술만 네 종류 있어요. …고마워요. 그런 거 물어봐 준 사람, 오랜만이네.[/smile]」 | `greet` |
-| [leave](../04_Dialogue_Database/recruit_bruna.md#node-leave) | `greet` 7번; `help` 3번 | 「조심해요. 해 진 뒤엔… 아, 해가 안 지지. 하여튼 조심해요. 발밑도요.」 | 끝 |
+| [early](../04_Dialogue_Database/recruit_bruna.md#node-early) | `greet` 7번 | 「[smile]어디를요? 여기 여섯 분을 두고요?[/smile]」 브루나가 삽자루를 두 손으로 고쳐 쥡니다. 「무덤을 두고는 못 가요. 묻은 사람이 가 버리면요, 이분들은 누가 눕혀요.」 | `greet`, `help` |
+| [ask](../04_Dialogue_Database/recruit_bruna.md#node-ask) | `greet` 4번; `song_success` 1번; `laid` 1번 | 브루나가 삽을 내려놓으려다가 도로 집어 듭니다. 「가고 싶죠. 나도 신발 멀쩡할 때 좀 걷고 싶어요. 근데 무덤을 두고는 못 가요. 내일이면 또 일어나요, 이분들. [sad]이름을 못 불러 줬거든요.[/sad] 신발도 없이 온 사람들이라 뭘 알 수가 있어야지. [b]다리에서 통행세 대신 벗겨 갔대요, 그걸.[/b] 이런 염—」 | `leave`, `names`, `terms` |
+| [terms](../04_Dialogue_Database/recruit_bruna.md#node-terms) | `ask` 1번; `ask` 2번 | 「[surprise]…진짜로요?[/surprise]」 브루나가 무덤 여섯을 한 번 돌아봅니다. 「이름만 있으면 돼요. 이름을 부르고 닫아 주면, 그건 끝난 장례예요. 아니면 여기 눌러앉아 줄 사람. 땅 파는 거 안 싫어하고, 죽은 사람 안 무서워하는. [smile]그런 사람이 있으면 나도 좀 만나게 해 줘요.[/smile]」 | `keeper`, `leave`, `names` |
+| [waiting](../04_Dialogue_Database/recruit_bruna.md#node-waiting) | 시작 | 브루나가 무덤 하나하나의 흙을 삽등으로 두드려 다지고 있습니다. 「[tired]아직은 누워 있어요. 아직은. 혹시 뭐 좀 알아냈어요?[/tired]」<br>— `bruna_names_given`일 때: 브루나가 무덤 앞에 쪼그려 앉아 있습니다. 나무패 여섯 개에 이름이 하나씩 적혀 있습니다. 「조용하죠. 이름 하나에 이렇게 조용해지네, 사람이.」 | `join`, `keeper`, `leave`, `mark`, `names`, `names_cold` |
+| [names](../04_Dialogue_Database/recruit_bruna.md#node-names) | `ask` 3번; `terms` 1번; `waiting` 2번 | 당신이 여섯 이름을 불러 줍니다. 메르타, 콜, 하니, 늙은 도브, 윈, 그리고 윈의 동생. 브루나는 무덤 앞에 한 사람씩 서서 그 이름을 다시 부르고, 삽등으로 흙을 한 번 눌러 줍니다. 마지막 이름에서 목이 멥니다. 「[sad]…동생은 이름도 안 적었네. 걔 이름은 내가 지어 줄게요.[/sad]」 | `join`, `leave` |
+| [names_cold](../04_Dialogue_Database/recruit_bruna.md#node-names_cold) | `waiting` 3번 | 브루나는 이름 여섯을 다 받아 적고, 한 사람씩 불러 줍니다. 다 끝나고 나서야 당신을 봅니다. 「[sad]고마워요. 이건 진심이에요. 근데 같이는 못 가겠네. 길에서 들은 얘기가 있어요, 당신 얘기. …묻을 사람을 만들고 다니는 사람하고는, 내가 좀 그래요.[/sad] 난 바르탄 캠프로 갈까 봐요. 거기가 더 급하대서.」 | 끝 |
+| [keeper](../04_Dialogue_Database/recruit_bruna.md#node-keeper) | `terms` 2번; `waiting` 4번 | 「[surprise]고블린이요? 무덤을?[/surprise]」 브루나가 웃으려다가 맙니다. 「…이야기를 통째로 외우고 다닌다는 그 할매요? 아기들도 꼭 두 번씩 센다면서요. 그런 사람이 지키면, 그럼 되지. 나보다 낫네. 난 자꾸 하나가 남는데.」 | `join`, `leave` |
+| [join](../04_Dialogue_Database/recruit_bruna.md#node-join) | `waiting` 1번; `names` 1번; `keeper` 1번 | 브루나가 무덤을 한 번, 길을 한 번 봅니다. 그러고는 허리에 찬 종이 울리지 않게 손으로 꼭 쥐고 일어섭니다. 「[smile]…네. 끝났네요. 그럼 나, 가도 되는 거네. 삽은 두고 갈까 하다가, 가져가요. 길에도 사람은 있으니까.[/smile]」 | 끝 |
+| [leave](../04_Dialogue_Database/recruit_bruna.md#node-leave) | `greet` 8번; `help` 3번; `song_success` 2번; `laid` 3번; `ask` 4번; `terms` 3번 | 「조심해요. 해 진 뒤엔… 아, 해가 안 지지. 하여튼 조심해요. 발밑도요.」 | 끝 |
 
 ### 대화 bruna_high_priest
 
@@ -91,6 +105,25 @@
 | [greet](../04_Dialogue_Database/bruna_high_priest.md#node-greet) | 시작 | 브루나가 흰 사제복을 입고 계단을 막고 서 있습니다. 허리의 종은 울리지 못하게 천으로 칭칭 감아 두었고, 손등은 호박빛으로 타고 있습니다. 「[tired]왔네요. 올라가지 마요. 해가 지면 다들 죽어요. 장례가 너무 많아. 삽 들 사람도 모자라요. 나 이제 그거 못 해요.[/tired]」 | `brewery`, `fight` |
 | [brewery](../04_Dialogue_Database/bruna_high_priest.md#node-brewery) | `greet` 1번 성공; `greet` 2번 성공 | 브루나의 손에서 종이 미끄러집니다. 감아 둔 천이 풀리면서, 종은 바닥에 떨어져 [gold]맑게 웁니다.[/gold] 「[sad]…하루 끝. 하루가 안 끝나면 [tremble]미오는 언제 커서 한잔해.[/tremble][/sad]」 브루나는 다리가 풀린 듯 계단에 주저앉습니다. 「[tired]올라가요. 난 여기서… 장례 노래 연습이나 할게요.[/tired]」 | 끝 |
 | [fight](../04_Dialogue_Database/bruna_high_priest.md#node-fight) | `greet` 1번 실패; `greet` 2번 실패; `greet` 3번 | 브루나는 종을 감은 천을 한 번 더 단단히 조입니다. 비켜 줄 생각은 없는 모양입니다. 「[sad]이런 염병, 왜 하필 당신들이에요. [tremble]미안해요. 진짜로.[/tremble][/sad]」 | 끝 |
+
+### 대화 recruit_bruna_camp
+
+전체 분기: [recruit_bruna_camp](../04_Dialogue_Database/recruit_bruna_camp.md) · 기획 메모: [1-14] 피난민 캠프의 장례 천막 — 브루나의 1막 마지막 기회. 사당에서 함께 떠나지 않았으면 여기 있다(bruna_at_march — 사당에서는 사라짐). 여섯 이름을 가져왔거나 장례를 거들면 합류. 마음이 상했으면 변명하지 않아야 받아 준다.
+
+- 언제: 바르탄 영지의 브루나 오스케에게 말 걸기(칸 52,95) — 꺼짐(`bruna_recruited`) 그리고 꺼짐(`dead_bruna`)
+- 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
+
+| 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
+|---|---|---|---|
+| [greet](../04_Dialogue_Database/recruit_bruna_camp.md#node-greet) | 시작 | 브루나가 천막 앞에 누운 사람의 얼굴을 젖은 천으로 닦고 있습니다. 「[tired]잠깐만요. 이분 귀 뒤까지만 닦고. …사당은 비웠어요. 올 사람들이 다 여기서 멈추길래, 내가 이리로 왔죠.[/tired]」<br>— (`bruna_names_given` 또는 `bruna_graves_minded`)일 때: 브루나가 천막 앞에 누운 사람의 얼굴을 젖은 천으로 닦고 있습니다. 「[tired]잠깐만요. 이분 귀 뒤까지만 닦고. …사당 여섯 분은 잘 누워 있어요. 덕분에요. 그래서 이리로 왔죠, 여기가 더 급하대서.[/tired]」<br>— `bruna_asked`일 때: 브루나가 천막 앞에 누운 사람의 얼굴을 젖은 천으로 닦고 있습니다. 「[tired]잠깐만요. 이분 귀 뒤까지만 닦고. …무덤 두고는 못 간다고 해 놓고, 왔죠. 사흘 밤을 지켜봤는데 안 일어나더라고요. 그리고 올 사람들이 다 여기서 멈춘대서.[/tired]」 | `carry`, `leave`, `mark`, `names` |
+| [names](../04_Dialogue_Database/recruit_bruna_camp.md#node-names) | `greet` 2번 | 브루나가 젖은 천을 든 채로 이름 여섯을 듣습니다. 메르타, 콜, 하니, 늙은 도브, 윈, 윈의 동생. 다 듣고 나서 사당 쪽을 보고 하나씩 도로 불러 줍니다. 「[sad]들렸을 거예요. 해가 안 지면 소리가 멀리 가요. …찾아 줬네, 진짜로.[/sad]」 | `join`, `leave` |
+| [mark](../04_Dialogue_Database/recruit_bruna_camp.md#node-mark) | `greet` 1번 | 브루나가 천을 내려놓고 당신 손을 뒤집어 봅니다. 「[sad]…[gold]저녁 손자국[/gold]이네. 죽은 사람 몸에는 가끔 묻어 와요. 산 사람 건 처음 보고. 난 못 고쳐요. 미안해요.[/sad] 저기 흰 천막, 저녁의 집 사람들은 뭐든 고친다던데. 난 거기서 걸어 나온 사람을 못 봤지만.」 | `carry`, `leave` |
+| [carry](../04_Dialogue_Database/recruit_bruna_camp.md#node-carry) | `greet` 3번; `mark` 1번 | 둘이서 사람을 옮기고, 흙을 덮고, 다음 사람을 옮깁니다. 넷째쯤에서 브루나가 노래를 부르기 시작합니다. 목이 쉬어서 자꾸 끊깁니다. 「[whisper]올루네의 노래는요, 원래 둘이 불러야 장례가 되거든요.[/whisper]」 | `sung` |
+| [sung](../04_Dialogue_Database/recruit_bruna_camp.md#node-sung) | `carry` 1번; `carry` 2번 | 마지막 흙을 덮고 나서야 브루나가 허리를 폅니다. 「[sad]…고마워요. 이름을 다 못 물어봤네, 오늘은.[/sad] 저기, 어디로 가는지는 모르겠는데요. 가는 길에도 묻을 사람은 있을 거잖아요. [whisper]같이 가도 돼요?[/whisper]」<br>— [마음이 상함(호감 0 미만): bruna]일 때: 마지막 흙을 덮고 나서야 브루나가 허리를 폅니다. 「[sad]…고마워요. 이름을 다 못 물어봤네, 오늘은.[/sad] 원래 여기서 같이 가도 되냐고 물으려고 했거든요. 근데 들은 얘기가 있어서, 그 말이 잘 안 나오네. 당신이 한 일이요.」 | `cold`, `excuse`, `join`, `leave` |
+| [cold](../04_Dialogue_Database/recruit_bruna_camp.md#node-cold) | `sung` 2번 | 브루나는 한참 동안 손톱 밑의 흙만 파냅니다. 「…그럼 됐어요. 아니, 된 건 아니고요. 그런 일 뒤에도 묻을 사람은 남잖아요. 그건 내가 할게요. [stern]근데 또 그러면, 나 종만 들고 갈 거예요. 말도 안 하고.[/stern]」 | 끝 |
+| [excuse](../04_Dialogue_Database/recruit_bruna_camp.md#node-excuse) | `sung` 3번 | 「[sad]그렇겠죠. 다들 있더라고요, 사정이.[/sad]」 브루나가 다음 사람의 얼굴에 젖은 천을 얹습니다. 「여기 분들도 있었어요. 못 물어봤지만.」 | 끝 |
+| [join](../04_Dialogue_Database/recruit_bruna_camp.md#node-join) | `names` 1번; `sung` 1번 | 「[smile]삽은 내 거예요. 대신 다른 거 드세요. 무거운 거 많아요.[/smile]」 브루나는 천막 안에 대고 누군가에게 인사를 하고, 한참 만에 짐을 메고 나옵니다. | 끝 |
+| [leave](../04_Dialogue_Database/recruit_bruna_camp.md#node-leave) | `greet` 4번; `names` 2번; `mark` 2번; `sung` 4번 | 「조심히 가요. 발밑도 보고.」 | 끝 |
 
 ### 대화 bruna_bell
 

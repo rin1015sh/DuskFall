@@ -32,7 +32,7 @@
 flowchart TD
   S(["시작"]) --> n0
   S -->|"( ashcloak_truce  또는  ashcloak_fled )"| n10
-  n0["greet<br/>「거기 서. 소매 걷어. 손등.」 바위 …"]
+  n0["greet<br/>「거기 서. 소매 걷어. 손등.」 바위 …<br/>⚑sayra_met"]
   n1["heraldry<br/>「응. 상복이야. 15년째 장례 중이거든…"]
   n2["torvan<br/>토르방이 당신 앞으로 나섭니다. 토르방:…<br/>⚑torvan_knew_ashcloak"]
   n3["why<br/>「몰라? 그게 제일 위험해. 15년 전에…<br/>⚑knows_vesperon_name"]
@@ -95,6 +95,8 @@ flowchart TD
 
 > 당신은 재로 물들인 저 망토를 알아봅니다. 사라진 왕국 에셀모어의 기사들이 입는 상복입니다.
 
+도착 효과: 깃발 켬: [`sayra_met`](../10_World_State_and_Flags/flags_stuv.md#sayra_met)
+
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 메라가 안부 전하래요. 죽 남았다고. | `kiln_message` | → [mera](#node-mera) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_rite, x_walk) · 엔진 실행 | `26` |
@@ -147,8 +149,8 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 이세른, 괜찮아요? 펜 떨어뜨렸어요. | [동행: isern] | → [isern](#node-isern) | 구현 완료 — 줄거리 시뮬레이션(black, fight, king, leave, seat, talk, x_rite, x_walk) · 엔진 실행 | `101` |
-| 2 | 왕이 골랐다고 칼… 아니, 화살을 우리가 맞아요? | — | → [decide](#node-decide) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, solo) · 엔진 실행 | `111` |
+| 1 | 이세른, 괜찮아요? 펜 떨어뜨렸어요. | [동행: isern] | → [isern](#node-isern) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, leave, seat, talk, x_rite, x_walk) · 엔진 실행 | `101` |
+| 2 | 왕이 골랐다고 칼… 아니, 화살을 우리가 맞아요? | — | → [decide](#node-decide) | 구현 완료 — 줄거리 시뮬레이션(dead, solo) · 엔진 실행 | `111` |
 
 ### node isern
 
@@ -160,7 +162,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 들었죠, 계속하래요. 그래서 우린 어떻게 되는데요? | — | → [decide](#node-decide) | 구현 완료 — 줄거리 시뮬레이션(black, fight, king, leave, seat, talk, x_rite, x_walk) · 엔진 실행 | `133` |
+| 1 | 들었죠, 계속하래요. 그래서 우린 어떻게 되는데요? | — | → [decide](#node-decide) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, leave, seat, talk, x_rite, x_walk) · 엔진 실행 | `133` |
 
 ### node decide
 
@@ -230,6 +232,7 @@ flowchart TD
 
 | 켜지는 깃발·태그 | 그 뒤 영향받는 콘텐츠 |
 |---|---|
+| [`sayra_met`](../10_World_State_and_Flags/flags_stuv.md#sayra_met) | ⚠ 쓰는 곳 없음 |
 | [`ashcloak_reluctant`](../10_World_State_and_Flags/flags_abc.md#ashcloak_reluctant) | 이 대화 안에서만 쓰임 |
 | [`ashcloak_heraldry`](../10_World_State_and_Flags/flags_abc.md#ashcloak_heraldry) | 이 대화 안에서만 쓰임 |
 | [`torvan_knew_ashcloak`](../10_World_State_and_Flags/flags_stuv.md#torvan_knew_ashcloak) | 대화 [torvan_bors/order](../04_Dialogue_Database/torvan_bors.md#node-order) 선택지 1 — 선택지 조건 |

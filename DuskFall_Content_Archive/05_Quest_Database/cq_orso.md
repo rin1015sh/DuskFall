@@ -10,13 +10,13 @@
 | 상태 | **구현 완료** |
 | 시작하게 하는 인물 | [오르소 케인](../03_NPC_Database/orso.md) |
 | 관련 인물 | [오르소 케인](../03_NPC_Database/orso.md), [수금 수사 페넬](../03_NPC_Database/fenel.md), [페란](../03_NPC_Database/feran.md) |
-| 맵 | [바르탄 영지](../02_World_and_Maps/vartan_march.md), [호박 평원](../02_World_and_Maps/amber_fields.md), [왕도 칼레단](../02_World_and_Maps/calledan.md), [해시계탑](../02_World_and_Maps/gnomon.md) |
+| 맵 | [캠프](../02_World_and_Maps/camp.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md), [호박 평원](../02_World_and_Maps/amber_fields.md), [왕도 칼레단](../02_World_and_Maps/calledan.md), [해시계탑](../02_World_and_Maps/gnomon.md) |
 | 끝나는 단계 | `given`, `ring`, `sang`, `end_unvisited` |
 | 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
 | 완료 확인 | 줄거리 시뮬레이션 black, x_walk에서 완료 깃발이 켜짐 |
-| 원본 | `data/content/quests.json:491` |
+| 원본 | `data/content/quests.json:538` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
 
@@ -32,7 +32,7 @@ flowchart TD
   classDef bad fill:#fff2b8,stroke:#b08a00,stroke-dasharray:4 3,color:#111;
   classDef next fill:#e8def5,stroke:#6a4a9a,color:#111;
   Q(["퀘스트 시작<br/>입장료"])
-  p1["오르소 케인<br/>대화 recruit_orso/join<br/>꺼내 줄게. 대신 같이 가자."]:::src
+  p1["오르소 케인<br/>대화 recruit_orso_camp/join<br/>그럼 같이 가는 거지?"]:::src
   s_trade["바르탄 영주의 창고에는 헌납된 이들의 물건이 있다. 저녁의 집…"]
   p2["오르소 케인<br/>대화 recruit_orso/relics<br/>뭘 했길래 갇혔어?"]:::src
   s_took["창고의 유물을 우리가 챙겼다. 오르소는 털실 모자 하나만 선반…"]
@@ -97,7 +97,7 @@ flowchart TD
 
 **`orso_recruited`**
 
-- 대화 [recruit_orso/join](../04_Dialogue_Database/recruit_orso.md#node-join) 「꺼내 줄게. 대신 같이 가자.」 · `data/dialogues/recruit_orso.json:156`
+- 대화 [recruit_orso_camp/join](../04_Dialogue_Database/recruit_orso_camp.md#node-join) 「그럼 같이 가는 거지?」 · `data/dialogues/recruit_orso_camp.json:39`
 
 ## 단계와 풀이 길
 
@@ -109,7 +109,7 @@ flowchart TD
 
 조건: 깃발 `knows_relic_trade`
 
-- 대화 [recruit_orso/relics](../04_Dialogue_Database/recruit_orso.md#node-relics) 「뭘 했길래 갇혔어?」 → [`knows_relic_trade`](../10_World_State_and_Flags/flags_klmn.md#knows_relic_trade) · `data/dialogues/recruit_orso.json:102`
+- 대화 [recruit_orso/relics](../04_Dialogue_Database/recruit_orso.md#node-relics) 「뭘 했길래 갇혔어?」 → [`knows_relic_trade`](../10_World_State_and_Flags/flags_klmn.md#knows_relic_trade) · `data/dialogues/recruit_orso.json:21`
 
 ### took
 
@@ -119,7 +119,7 @@ flowchart TD
 
 조건: 깃발 `orso_took_loot`
 
-- 대화 [orso_relics/took](../04_Dialogue_Database/orso_relics.md#node-took) 「다 가져가자. 주인들은 안 돌아와.」 → [`orso_took_loot`](../10_World_State_and_Flags/flags_opqr.md#orso_took_loot) · `data/dialogues/orso_relics.json:84`
+- 대화 [orso_relics/took](../04_Dialogue_Database/orso_relics.md#node-took) 「다 가져가자. 주인들은 안 돌아와.」 → [`orso_took_loot`](../10_World_State_and_Flags/flags_opqr.md#orso_took_loot) · `data/dialogues/orso_relics.json:19`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 금화 +250
 
 ### returned
@@ -130,8 +130,9 @@ flowchart TD
 
 조건: 깃발 `orso_returned_relics`
 
-- 대화 [orso_relics/returned](../04_Dialogue_Database/orso_relics.md#node-returned) 「피난민 캠프에 돌려주자. 가족이 있을 거야.」 → [`orso_returned_relics`](../10_World_State_and_Flags/flags_opqr.md#orso_returned_relics) · `data/dialogues/orso_relics.json:102`
+- 대화 [orso_relics/returned](../04_Dialogue_Database/orso_relics.md#node-returned) 「피난민 캠프에 돌려주자. 가족이 있을 거야.」 → [`orso_returned_relics`](../10_World_State_and_Flags/flags_opqr.md#orso_returned_relics) · `data/dialogues/orso_relics.json:20`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +150(맵별 배율 적용)
+- 시뮬레이션에서 켜짐: black
 
 ### left
 
@@ -141,7 +142,7 @@ flowchart TD
 
 조건: 깃발 `orso_left_relics`
 
-- 대화 [orso_relics/left](../04_Dialogue_Database/orso_relics.md#node-left) 「손대지 말자. 이름표가 붙어 있잖아.」 → [`orso_left_relics`](../10_World_State_and_Flags/flags_opqr.md#orso_left_relics) · `data/dialogues/orso_relics.json:120`
+- 대화 [orso_relics/left](../04_Dialogue_Database/orso_relics.md#node-left) 「손대지 말자. 이름표가 붙어 있잖아.」 → [`orso_left_relics`](../10_World_State_and_Flags/flags_opqr.md#orso_left_relics) · `data/dialogues/orso_relics.json:21`
 
 ### mother
 
@@ -227,7 +228,7 @@ flowchart TD
 
 조건: (깃발 `orso_recruited` 그리고 깃발 `act3_walked_away`)
 
-- 대화 [recruit_orso/join](../04_Dialogue_Database/recruit_orso.md#node-join) 「꺼내 줄게. 대신 같이 가자.」 → [`orso_recruited`](../10_World_State_and_Flags/flags_opqr.md#orso_recruited) · `data/dialogues/recruit_orso.json:156`
+- 대화 [recruit_orso_camp/join](../04_Dialogue_Database/recruit_orso_camp.md#node-join) 「그럼 같이 가는 거지?」 → [`orso_recruited`](../10_World_State_and_Flags/flags_opqr.md#orso_recruited) · `data/dialogues/recruit_orso_camp.json:39`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 동료 영입: 오르소 케인
 - 시뮬레이션에서 켜짐: black
 - 대화 [gnomon_threshold/away](../04_Dialogue_Database/gnomon_threshold.md#node-away) 「(돌아선다. 해는 남의 손에 맡기고, 여기서 영영 떠난다)」 → [`act3_walked_away`](../10_World_State_and_Flags/flags_abc.md#act3_walked_away) · `data/dialogues/gnomon_threshold.json:65`
@@ -241,6 +242,7 @@ flowchart TD
 |---|---|
 | [`act2_started`](../10_World_State_and_Flags/flags_abc.md#act2_started) | `orso_told_mother` |
 | [`gnomon_climbed`](../10_World_State_and_Flags/flags_ghij.md#gnomon_climbed) | `act3_walked_away` |
+| [`orso_came`](../10_World_State_and_Flags/flags_opqr.md#orso_came) | `knows_relic_trade` |
 | [`orso_recruited`](../10_World_State_and_Flags/flags_opqr.md#orso_recruited) | `knows_relic_trade` |
 
 ## 결과가 바꾸는 것
@@ -248,10 +250,12 @@ flowchart TD
 **`orso_took_loot`** (단계 took)
 
 - 대화 [camp_orso_act2/greet](../04_Dialogue_Database/camp_orso_act2.md#node-greet) 선택지 4 — 선택지 조건
+- 대화 [recruit_orso_camp/greet](../04_Dialogue_Database/recruit_orso_camp.md#node-greet) — 조건부 대사
 
 **`orso_returned_relics`** (단계 returned)
 
 - 대화 [camp_orso_act1/greet](../04_Dialogue_Database/camp_orso_act1.md#node-greet) 선택지 4 — 선택지 조건
+- 대화 [recruit_orso_camp/greet](../04_Dialogue_Database/recruit_orso_camp.md#node-greet) — 조건부 대사
 
 **`orso_given_to_house`** (단계 given)
 

@@ -5,9 +5,9 @@
 | 게임 화면 이름 | 이렌 콜 |
 | 영어 이름 | Sir Iren Kol |
 | 상태 | **구현 완료** |
-| 한 사람으로 묶은 근거 | story_id |
+| 한 사람으로 묶은 근거 | 동료 이름 |
 | 소속(세력) | `top_iren`, `house`, `iren`, `vartan` — 공동체 저녁의 집 |
-| 맵 | [해시계탑](../02_World_and_Maps/gnomon.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
+| 맵 | [캠프](../02_World_and_Maps/camp.md), [해시계탑](../02_World_and_Maps/gnomon.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 | 처음 태도 | 적, 파티 합류 가능 |
 | 전투 능력 | [이렌 콜](../08_Combat_and_Character_Database/monsters.md#iren_foe) 수치 |
 | 대화 | 가능 |
@@ -19,18 +19,19 @@
 
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 
-- 한 줄:** 해가 지지 않아서 살아 있는 사람 — 그래서 죽어 가는 이들을 저녁 속으로 데려가는 요양원의 기사. `docs/story/companions.md:447`
-- 원하는 것:** 살아남기(베스페론이 신이 되면 병이 낫는다고 믿음). **필요한 것:** 죽음이 두려워서 남의 죽음까지 멈춰 온 자신을 인정하고, 자기 끝을 스스로 고르기. `docs/story/companions.md:448`
-- 버릇:** 숨이 멎었다가 다시 쉰다("쉬는 거예요"). 죽어 가는 사람의 손을 잡는다. 경계 밖 음식의 맛을 좋아한다. 위협할 때도 목소리가 안 커진다. `docs/story/companions.md:449`
+- 한 줄:** 해가 지지 않아서 살아 있는 사람 — 그래서 죽어 가는 이들을 저녁 속으로 데려가는 요양원의 기사. `docs/story/companions.md:450`
+- 원하는 것:** 살아남기(베스페론이 신이 되면 병이 낫는다고 믿음). **필요한 것:** 죽음이 두려워서 남의 죽음까지 멈춰 온 자신을 인정하고, 자기 끝을 스스로 고르기. `docs/story/companions.md:451`
+- 버릇:** 숨이 멎었다가 다시 쉰다("쉬는 거예요"). 죽어 가는 사람의 손을 잡는다. 경계 밖 음식의 맛을 좋아한다. 위협할 때도 목소리가 안 커진다. `docs/story/companions.md:452`
 
 **놓인 자리와 등장 조건**
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
+| [캠프](../02_World_and_Maps/camp.md) | — | 9,4 | `iren` | 동료 | (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`) | [recruit_iren_camp](../04_Dialogue_Database/recruit_iren_camp.md) | `data/maps/camp.json:170` |
 | [해시계탑](../02_World_and_Maps/gnomon.md) | (이름 없는 구역 `gnomon_top`) > 꼭대기 — 해시계 바늘 끝 | 186,44 | `iren_foe` | 적 | `iren_fought_last` | — | `data/maps/gnomon.json:1232` |
 | [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 지하 쉼터 | 100,49 | `iren_guard` | 동료 | 꺼짐(`iren_recruited`) 그리고 꺼짐(`iren_withdrew`) | [iren_shelter_guard](../04_Dialogue_Database/iren_shelter_guard.md) | `data/maps/house_of_evening.json:445` |
 | [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | (이름 없는 구역 `shelter_old`) > 지하 쉼터 | 62,15 | `iren` | 동료 | `iren_withdrew` 그리고 꺼짐(`iren_recruited`) | [iren_hospice](../04_Dialogue_Database/iren_hospice.md) | `data/maps/house_of_evening.json:456` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | (이름 없는 구역 `tithe_gate`) | 110,97 | `iren` | 동료 | 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) | [iren_tithe](../04_Dialogue_Database/iren_tithe.md) | `data/maps/vartan_march.json:405` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | (이름 없는 구역 `tithe_gate`) | 110,97 | `iren` | 동료 | 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`) | [iren_tithe](../04_Dialogue_Database/iren_tithe.md) | `data/maps/vartan_march.json:405` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_archer.webp`
 
@@ -38,13 +39,33 @@
 
 | 일어나는 곳 | 변화 |
 |---|---|
+| [recruit_iren_camp/join](../04_Dialogue_Database/recruit_iren_camp.md#node-join) | 동료 영입: 이렌 콜 |
 | [iren_shelter_guard/blocked](../04_Dialogue_Database/iren_shelter_guard.md#node-blocked) | **전투 시작/적대**: 이렌 콜와 그 세력 |
-| [iren_convoy/let_go](../04_Dialogue_Database/iren_convoy.md#node-let_go) | 동료 영입: 이렌 콜 |
-| [iren_convoy/complete](../04_Dialogue_Database/iren_convoy.md#node-complete) | 동료 영입: 이렌 콜 |
 | [iren_last/fight](../04_Dialogue_Database/iren_last.md#node-fight) | 파티 이탈: 이렌 콜 |
 | [iren_last/fight](../04_Dialogue_Database/iren_last.md#node-fight) | **전투 시작/적대**: 세력 `top_iren` |
 
 ## 상황별 대사 전문
+
+### 대화 recruit_iren_camp
+
+전체 분기: [recruit_iren_camp](../04_Dialogue_Database/recruit_iren_camp.md) · 기획 메모: [C-이렌-1 뒤] 호송을 마친 밤, 이렌이 야영지로 찾아온다. 마음이 상했으면(cool) 이백 냥의 무게를 묻고, 답이 가벼우면 하룻밤 더 생각한다(wait_iren). 돌려보내면(iren_went_home) 저녁의 집 쉼터 계단에 선다.
+
+- 언제: 캠프의 이렌 콜에게 말 걸기(칸 9,4) — (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`)
+- 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
+- 말머리: `wait_iren`이면 → `waiting`
+- 말머리: `iren_weighed`이면 → `morning`
+
+| 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
+|---|---|---|---|
+| [greet](../04_Dialogue_Database/recruit_iren_camp.md#node-greet) | 시작 | 이렌이 모닥불에서 가장 먼 자리에 앉아 있습니다. 언제 왔는지 아무도 못 봤습니다. 「[whisper]깨울 생각은 아니었어요. 예순아홉 분은 넘으셨어요. 다들 안 아프대요.[/whisper] 그런데 하스킨 씨 손을 놓은 뒤로, 제 손이 따뜻해요. 이게 왜 이러는지 여쭤볼 분이 없어서요.」<br>— `iren_convoy_complete`일 때: 이렌이 모닥불에서 가장 먼 자리에 앉아 있습니다. 언제 왔는지 아무도 못 봤습니다. 「[whisper]깨울 생각은 아니었어요. 일흔 분 다 넘으셨어요.[/whisper] 넘으면 안 아프다고 제가 그랬잖아요. 하스킨 씨는 안 아파졌는데, 얼굴은 울던 그대로예요. [sad]그것까지는 제가 말씀을 안 드렸어요.[/sad]」 | `home`, `join`, `leave`, `price`, `why` |
+| [why](../04_Dialogue_Database/recruit_iren_camp.md#node-why) | `greet` 1번 | 「여쭤본 분이 당신뿐이라서요.」 이렌은 자기 손바닥을 들여다봅니다. 「원장님은 늘 정해 주셨고, 저는 그게 편했어요. 그런데 오늘은 손을 잡으면서 자꾸 생각이 났어요. 이분은 어떻게 하고 싶으실까. [tremble]십 년 동안 한 번도 안 여쭤봤더라고요.[/tremble]」 | `home`, `join`, `leave`, `price` |
+| [price](../04_Dialogue_Database/recruit_iren_camp.md#node-price) | `greet` 2번; `why` 1번 | 이렌은 고개를 젓지도, 끄덕이지도 않습니다. 「이백 냥이요. 받으셨잖아요. 나쁘다는 말이 아니에요. 저는 이백 냥이 어떤 건지 잘 몰라서요. [slow]그건, 무거워요?[/slow]」 | `join`, `light` |
+| [light](../04_Dialogue_Database/recruit_iren_camp.md#node-light) | `price` 2번; `price` 3번 | 「그렇구나.」 이렌은 정말로 몰랐던 것을 배운 얼굴입니다. 「그럼 오늘은 같이 못 가겠어요. 저는 이제 막 무거워졌거든요. [sad]한 밤만 더 여기 있어도 될까요. 돌아가는 길이 어두워서요.[/sad]」 | 끝 |
+| [waiting](../04_Dialogue_Database/recruit_iren_camp.md#node-waiting) | 시작 | 이렌은 눈을 뜬 채 불을 보고 있습니다. 「[whisper]아직 밤이에요. 조금만 더 생각할게요.[/whisper]」 | 끝 |
+| [morning](../04_Dialogue_Database/recruit_iren_camp.md#node-morning) | 시작 | 이렌이 담요를 네모나게 개어 놓고 당신을 기다리고 있습니다. 「하룻밤 생각했어요. 안 무거운 분 옆에도, 무거운 사람이 하나는 있어야 할 것 같아서요. 제가 할게요, 그거.」 | `home`, `join`, `leave` |
+| [join](../04_Dialogue_Database/recruit_iren_camp.md#node-join) | `greet` 3번; `why` 2번; `price` 1번; `morning` 1번 | 이렌이 숨을 들이쉽니다. 이번에는 끝까지 들이쉬고, 내쉽니다. 「[smile]경계 안까지 같이 갈게요. 원장님께 소개해 드릴게요. 낙인을 거둬 주실 거예요.[/smile] …그리고 저도, 여쭤볼 게 생겼어요. 원장님께요.」 | 끝 |
+| [home](../04_Dialogue_Database/recruit_iren_camp.md#node-home) | `greet` 4번; `why` 3번; `morning` 2번 | 「…네. 그게 맞을 거예요.」 이렌이 일어나 옷자락의 재를 텁니다. 「불, 고마웠어요. 여기 불은 줄어드네요. [sad]보고 있으니까 좀 무섭고, 좋았어요.[/sad]」 | 끝 |
+| [leave](../04_Dialogue_Database/recruit_iren_camp.md#node-leave) | `greet` 5번; `why` 4번; `morning` 3번 | 「네. 여기 있을게요. 조용히요.」 | 끝 |
 
 ### 대화 iren_shelter_guard
 
@@ -87,7 +108,7 @@
 
 전체 분기: [iren_tithe](../04_Dialogue_Database/iren_tithe.md) · 기획 메모: [1-18] 헌납 집결지의 이렌(선 루트·전투 전). 설득 16으로 저녁의 집 쪽을 물러나게 함(iren_withdrew).
 
-- 언제: 바르탄 영지의 이렌 콜에게 말 걸기(칸 110,97) — 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`)
+- 언제: 바르탄 영지의 이렌 콜에게 말 걸기(칸 110,97) — 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`)
 - 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
@@ -147,17 +168,19 @@
 
 ### 대화 iren_convoy
 
-전체 분기: [iren_convoy](../04_Dialogue_Database/iren_convoy.md) · 기획 메모: [C-이렌-1] 악 루트: 헌납 호송 길. 가고 싶지 않다는 노인 하스킨. 놓아주기(iren_let_one_go)/끝까지(iren_convoy_complete). 이렌 영입.
+전체 분기: [iren_convoy](../04_Dialogue_Database/iren_convoy.md) · 기획 메모: [C-이렌-1] 악 루트: 헌납 호송 길. 가고 싶지 않다는 노인 하스킨. 놓아주기(iren_let_one_go)/끝까지(iren_convoy_complete). 이렌은 여기서 합류하지 않는다 — 그날 밤 캠프로 찾아온다(recruit_iren_camp).
 
-- 언제: 구역 진입: 바르탄 영지 구역 「황혼 경계」(`border`) · 필요한 인물 `iren` · 우선순위 10 — `act1_refugees_given` 그리고 꺼짐(`iren_convoy_complete`)
+- 언제: 구역 진입: 바르탄 영지 구역 「황혼 경계」(`border`) · 필요한 인물 `iren` · 우선순위 10 — `act1_refugees_given` 그리고 꺼짐(`iren_convoy_complete`) 그리고 꺼짐(`iren_let_one_go`)
 - 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/iren_convoy.md#node-greet) | 시작 | 경계를 앞둔 마지막 언덕에서, 줄 가운데 있던 노인 하나가 주저앉습니다. 하스킨: 「난 안 가오. 아파도 좋소. 손녀가 바르탄에 있소. [tremble]아파도 그 애 얼굴 보다 죽겠소.[/tremble]」 이렌이 무릎을 꿇고 노인의 손을 잡습니다. 그러고는 어떻게 할지 묻는 듯 당신을 올려다봅니다. | `ask`, `complete`, `let_go` |
 | [ask](../04_Dialogue_Database/iren_convoy.md#node-ask) | `greet` 3번 | 이렌이 눈을 깜빡입니다. 아무래도 그런 질문은 받아 본 적이 없는 모양입니다. 「[surprise]저요? …저는 모셔 가고 싶어요. 그게 자비니까요. 그런데 이분 손이, 차갑고 자꾸 떨려요. 제 손도 이랬거든요. 그래서… 모르겠어요. 당신이 정해 주세요.[/surprise]」 | `complete`, `let_go` |
-| [let_go](../04_Dialogue_Database/iren_convoy.md#node-let_go) | `greet` 1번; `ask` 1번 | 이렌의 숨이 멎었다가 다시 이어집니다. 「…[slow]한 분쯤은요.[/slow] 저녁은 한 분쯤은 기다릴 수 있으니까요.」 이렌이 줄을 풀어 주자 노인은 비틀거리며 언덕을 내려갑니다. 이렌은 그 등이 보이지 않을 때까지 서 있습니다. 「경계 안까지 같이 가요. 원장님께 당신들을 소개해 드릴게요. 낙인을 거둬 주실 거예요.」 | 끝 |
-| [complete](../04_Dialogue_Database/iren_convoy.md#node-complete) | `greet` 2번; `ask` 2번 | 이렌이 노인을 부축해 일으킵니다. 「[smile]그래요. 그게 자비예요. 아프지 않을 거예요. 정말이에요. 저도 넘기 전엔 울었는데, 넘어가니까 안 아팠어요.[/smile]」 노인은 그 말을 들으면서 웁니다. 이렌은 끝까지 노인의 손을 놓지 않습니다. 「…경계 안까지 같이 가요. 원장님께 소개해 드릴게요.」 | 끝 |
+| [let_go](../04_Dialogue_Database/iren_convoy.md#node-let_go) | `greet` 1번; `ask` 1번 | 이렌의 숨이 멎었다가 다시 이어집니다. 「…[slow]한 분쯤은요.[/slow] 저녁은 한 분쯤은 기다릴 수 있으니까요.」 이렌이 줄을 풀어 주자 노인은 비틀거리며 언덕을 내려갑니다. 이렌은 그 등이 보이지 않을 때까지 서 있습니다. | `go_on`, `refuse` |
+| [complete](../04_Dialogue_Database/iren_convoy.md#node-complete) | `greet` 2번; `ask` 2번 | 이렌이 노인을 부축해 일으킵니다. 「[smile]그래요. 그게 자비예요. 아프지 않을 거예요. 정말이에요. 저도 넘기 전엔 울었는데, 넘어가니까 안 아팠어요.[/smile]」 노인은 그 말을 들으면서 웁니다. 이렌은 끝까지 노인의 손을 놓지 않습니다. | `go_on`, `refuse` |
+| [refuse](../04_Dialogue_Database/iren_convoy.md#node-refuse) | `let_go` 1번; `complete` 1번 | 「아니에요.」 이렌이 줄 쪽을 봅니다. 다들 그의 손을 보고 있습니다. 「이분들은 아직 걷고 계세요. 넘으실 때까지는 제가 옆에 있어야 해요. 말씀은 고마워요. [smile]발 조심하세요. 여기서부터는 돌이 안 굴러요, 멈춰 있어서. 걸리면 그냥 넘어져요.[/smile]」 | 끝 |
+| [go_on](../04_Dialogue_Database/iren_convoy.md#node-go_on) | `let_go` 2번; `complete` 2번 | 이렌이 줄 맨 앞으로 돌아갑니다. 걸음을 떼기 전에 당신 쪽을 한 번 봅니다. 무슨 말을 하려다가, 숨을 쉬는 것을 잊은 사람처럼 잠깐 멈췄다가, 그냥 고개를 숙입니다. | 끝 |
 
 ### 대화 iren_last
 

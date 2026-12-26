@@ -1,6 +1,14 @@
 # 깃발 — WXYZ
 
-13개
+15개
+
+## wagon_latch_known
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [dead_caravan/a2](../04_Dialogue_Database/dead_caravan.md#node-a2) 「어디 숨겨 둔 게 있어요?」 (조건 꺼짐(`dead_caravan_q2`)) · `data/dialogues/dead_caravan.json:22`
+- 켬: 대화 [dying_merchant/wound](../04_Dialogue_Database/dying_merchant.md#node-wound) 「정신 차려요. 손 치워 봐요, 상처 좀 볼게요.」 · `data/dialogues/dying_merchant.json:126`
+- 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 맵 변화 `wagon_latch_known` — 맵 변화: unlock
 
 ## wait_clash_leonic_isern
 
@@ -38,6 +46,27 @@
 - 켬: 대화 [clash_torvan_tis/warned](../04_Dialogue_Database/clash_torvan_tis.md#node-warned) 「필요하면 또 할 거예요. 미안하지만.」 · `data/dialogues/clash_torvan_tis.json:208`
 - 바꿈: 대화 [clash_torvan_tis](../04_Dialogue_Database/clash_torvan_tis.md) — 캠프 대화 조건(꺼져 있어야 함)
 
+## wait_iren
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [recruit_iren_camp/light](../04_Dialogue_Database/recruit_iren_camp.md#node-light) 「가벼워요. 벌써 반은 썼어요.」 (조건 [마음이 상함(호감 0 미만): iren]) · `data/dialogues/recruit_iren_camp.json:28`
+- 바꿈: 대화 [recruit_iren_camp](../04_Dialogue_Database/recruit_iren_camp.md) — 시작 노드 갈림(waiting)
+
+## wait_orso
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [recruit_orso_camp/heard](../04_Dialogue_Database/recruit_orso_camp.md#node-heard) 「안 팔아.」 (조건 [마음이 상함(호감 0 미만): orso]) · `data/dialogues/recruit_orso_camp.json:25`
+- 바꿈: 대화 [recruit_orso_camp](../04_Dialogue_Database/recruit_orso_camp.md) — 시작 노드 갈림(sleeping)
+
+## wait_sayra
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [recruit_sayra/refuse](../04_Dialogue_Database/recruit_sayra.md#node-refuse) 「같이 가자.」 (조건 `sayra_glove`) · `data/dialogues/recruit_sayra.json:30`
+- 바꿈: 대화 [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) — 시작 노드 갈림(watching)
+
 ## waiting_known
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
@@ -66,21 +95,6 @@
 
 - 켬: 대화 [house_waiting/swapped](../04_Dialogue_Database/house_waiting.md#node-swapped) 「(이야기하는 사이 번호표 둘을 맨 뒷번호와 바꿔 놓는다)」 (조건 (`house_saw_rows` 또는 `shelter_fading` 또는 `house_truth_seen`); 손재주(민첩) DC 13 성공) · `data/dialogues/house_waiting.json:208`
 - 바꿈: 대화 [house_waiting](../04_Dialogue_Database/house_waiting.md) — 시작 노드 갈림(still)
-
-## watch_inscription_read
-
-대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
-
-- 켬: [무너진 초소](../02_World_and_Maps/fallen_watch.md) 살펴보기 감시탑 비문 `watch_inscription_stone` (살펴보기 성공) · `data/maps/fallen_watch.json:270`
-- 바꾸는 것 없음
-
-## watch_rope_down
-
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
-
-- 켬: [무너진 초소](../02_World_and_Maps/fallen_watch.md) 지름길 `103.0,4.0-20.0,11.0` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/fallen_watch.json:563`
-- 바꿈: [무너진 초소](../02_World_and_Maps/fallen_watch.md) 지름길 `103.0,4.0-20.0,11.0` — 지름길 열림
-- 바꿈: [무너진 초소](../02_World_and_Maps/fallen_watch.md) 화면 `mover0_cave_shaft` — 움직이는 배경이 나타남
 
 ## world_endless
 
@@ -156,3 +170,5 @@
 - 켬: [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 불탄 문서함 `wreck_chest` (살펴보기 성공) · `data/maps/ember_road.json:495`
 - 켬: [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 불탄 문서함 `wreck_chest` (살펴보기 실패) · `data/maps/ember_road.json:495`
 - 바꿈: 대화 [camp_isern_act1/greet](../04_Dialogue_Database/camp_isern_act1.md#node-greet) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [recruit_isern_wagon/greet](../04_Dialogue_Database/recruit_isern_wagon.md#node-greet) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [recruit_isern_wagon/stranger](../04_Dialogue_Database/recruit_isern_wagon.md#node-stranger) 선택지 1 — 선택지 조건

@@ -16,7 +16,7 @@
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
 | 완료 확인 | 줄거리 시뮬레이션 alt에서 완료 깃발이 켜짐 |
-| 원본 | `data/content/quests.json:420` |
+| 원본 | `data/content/quests.json:467` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
 
@@ -32,63 +32,72 @@ flowchart TD
   classDef bad fill:#fff2b8,stroke:#b08a00,stroke-dasharray:4 3,color:#111;
   classDef next fill:#e8def5,stroke:#6a4a9a,color:#111;
   Q(["퀘스트 시작<br/>등불 값"])
-  p1["레오닉 바르탄<br/>대화 recruit_leonic/join<br/>같이 다닐래요? 손등 얘기할 사람도 필요하잖…"]:::src
+  p1["레오닉 바르탄<br/>대화 recruit_leonic/join<br/>직접 확인해 봐요. 아무한테도 말 안 할 테…"]:::src
+  p2["레오닉 바르탄<br/>대화 recruit_leonic/join_ask<br/>아버지한테 직접 물어봐요. 우리가 옆에 있을…"]:::src
+  p3["레오닉 바르탄<br/>대화 recruit_leonic/join_after<br/>그럼 우리랑 가요."]:::src
+  p4["레오닉 바르탄<br/>대화 recruit_leonic/join_cold<br/>내가 또 그런 짓을 하려고 하면, 말해 줄 …"]:::src
   s_shadow["레오닉의 그림자는 반 박자 늦게 움직인다."]
-  p2["레오닉 바르탄<br/>대화 recruit_leonic/shadow<br/>그림자가 늦게 움직이네요. 당신 것만."]:::src
+  p5["레오닉 바르탄<br/>대화 recruit_leonic/shadow<br/>그림자가 늦게 움직이네요. 당신 것만."]:::src
   s_defied["헌납의 밤, 레오닉이 모자를 벗고 아버지에게 맞섰다."]
-  p3["오드릭 바르탄<br/>대화 tithe_night/leonic_defy<br/>레오닉, 당신이 막아요. 당신 땅이기도 하잖…<br/>판정 설득(매력) DC 12 성공"]:::src
+  p6["오드릭 바르탄<br/>대화 tithe_night/leonic_defy<br/>레오닉, 당신이 막아요. 당신 땅이기도 하잖…<br/>판정 설득(매력) DC 12 성공"]:::src
   s_stood["헌납의 밤, 레오닉은 아버지 곁에 남았다."]
-  p4["오드릭 바르탄<br/>대화 tithe_night/leonic_stays<br/>레오닉, 아버지 말씀대로 해요. 이천 명이 …"]:::src
+  p7["오드릭 바르탄<br/>대화 tithe_night/leonic_stays<br/>레오닉, 아버지 말씀대로 해요. 이천 명이 …"]:::src
   s_doubts["레오닉은 아버지에게 맞서지 못했다. 다음에는 모자를 벗고 서 …"]
-  p5["레오닉 바르탄<br/>대화 camp_leonic_act1/doubts<br/>도리 말고요. 당신은 뭘 원했어요?<br/>판정 설득(매력) DC 13 성공"]:::src
+  p8["레오닉 바르탄<br/>대화 camp_leonic_act1/doubts<br/>도리 말고요. 당신은 뭘 원했어요?<br/>판정 설득(매력) DC 13 성공"]:::src
   s_dark["레오닉이 아버지가 옳았다고 했다. 저도 셈을 배워야겠다고. 이…"]
-  p6["레오닉 바르탄<br/>대화 camp_leonic_act1/dark<br/>잘한 거예요. 셈할 줄 아는 게 죄는 아니에…"]:::src
+  p9["레오닉 바르탄<br/>대화 camp_leonic_act1/dark<br/>잘한 거예요. 셈할 줄 아는 게 죄는 아니에…"]:::src
   s_pact["레오닉은 열두 살 때 그림자와 계약했다. 경계가 멈춘 것이 그…"]
-  p7["레오닉 바르탄<br/>대화 camp_leonic_act1/ledger<br/>장부에 이런 줄이 있었어요. '레오닉에게는 …"]:::src
+  p10["레오닉 바르탄<br/>대화 camp_leonic_act1/ledger<br/>장부에 이런 줄이 있었어요. '레오닉에게는 …"]:::src
   s_broken["레오닉이 계약을 깼다. 점등인이 준 힘이 사라졌고, 바르탄 영…"]
-  p8["점등인 카일렌 모르<br/>대화 lamplighter_bill/broken<br/>계약을 깨요, 레오닉. 뒷일은 같이 감당해요…"]:::src
+  p11["점등인 카일렌 모르<br/>대화 lamplighter_bill/broken<br/>계약을 깨요, 레오닉. 뒷일은 같이 감당해요…"]:::src
   s_renegotiated["레오닉이 점등인을 속여 다른 값을 치렀다."]
-  p9["점등인 카일렌 모르<br/>대화 lamplighter_bill/reneg<br/>눈이라고만 했지, 누구 눈인지는 안 정했죠.…<br/>판정 기만(매력) DC 17 성공"]:::src
+  p12["점등인 카일렌 모르<br/>대화 lamplighter_bill/reneg<br/>눈이라고만 했지, 누구 눈인지는 안 정했죠.…<br/>판정 기만(매력) DC 17 성공"]:::src
   s_paid["레오닉이 점등인에게 우리 중 한 사람의 눈을 값으로 주었다."]
-  p10["점등인 카일렌 모르<br/>대화 lamplighter_bill/paid<br/>값을 치러요, 레오닉. 누구 눈을 줄지는 당…"]:::src
+  p13["점등인 카일렌 모르<br/>대화 lamplighter_bill/paid<br/>값을 치러요, 레오닉. 누구 눈을 줄지는 당…"]:::src
   s_lord(["완료<br/>레오닉이 영지를 맡아 피난민에게 땅을 열었다."]):::done
-  p11["점등인 카일렌 모르<br/>대화 gnomon_gate/opened<br/>(오드릭에게) 영지는 레오닉한테 맡기세요. …<br/>판정 설득(매력) DC 16 성공"]:::src
+  p14["점등인 카일렌 모르<br/>대화 gnomon_gate/opened<br/>(오드릭에게) 영지는 레오닉한테 맡기세요. …<br/>판정 설득(매력) DC 16 성공"]:::src
   s_son(["완료<br/>레오닉이 헌납을 이어 간다. 아버지보다 능숙하게."]):::done
-  p12["점등인 카일렌 모르<br/>대화 gnomon_gate/kept<br/>레오닉, 아버지가 하던 대로 해요. 이번엔 …"]:::src
+  p15["점등인 카일렌 모르<br/>대화 gnomon_gate/kept<br/>레오닉, 아버지가 하던 대로 해요. 이번엔 …"]:::src
   s_lamp_out(["완료<br/>등불이 꺼졌다."]):::done
-  p13["점등인 카일렌 모르<br/>대화 gnomon_gate/lamp_out<br/>레오닉, 저 등이 당신을 묶은 불이죠. 꺼요…"]:::src
+  p16["점등인 카일렌 모르<br/>대화 gnomon_gate/lamp_out<br/>레오닉, 저 등이 당신을 묶은 불이죠. 꺼요…"]:::src
+  Q -.-> p10
   Q -.-> p11
-  Q -.-> p13
-  Q -.-> p2
-  Q -.-> p3
-  Q -.-> p4
+  Q -.-> p12
+  Q -.-> p14
+  Q -.-> p16
+  Q -.-> p5
+  Q -.-> p6
   Q -.-> p7
-  Q -.-> p8
-  Q -.-> p9
   p1 --> Q
-  p10 --> s_paid
-  p11 --> s_lord
-  p12 --> s_son
-  p13 --> s_lamp_out
-  p2 --> s_shadow
-  p3 --> s_defied
-  p4 --> s_stood
-  p5 --> s_doubts
-  p6 --> s_dark
-  p7 --> s_pact
-  p8 --> s_broken
-  p9 --> s_renegotiated
-  s_dark -. "leonic_dark" .-> p10
-  s_dark -. "leonic_dark" .-> p12
-  s_stood -. "leonic_stood_by_father" .-> p5
-  s_stood -. "leonic_stood_by_father" .-> p6
+  p10 --> s_pact
+  p11 --> s_broken
+  p12 --> s_renegotiated
+  p13 --> s_paid
+  p14 --> s_lord
+  p15 --> s_son
+  p16 --> s_lamp_out
+  p2 --> Q
+  p3 --> Q
+  p4 --> Q
+  p5 --> s_shadow
+  p6 --> s_defied
+  p7 --> s_stood
+  p8 --> s_doubts
+  p9 --> s_dark
+  s_dark -. "leonic_dark" .-> p13
+  s_dark -. "leonic_dark" .-> p15
+  s_stood -. "leonic_stood_by_father" .-> p8
+  s_stood -. "leonic_stood_by_father" .-> p9
 ```
 
 ## 시작 조건
 
 **`leonic_recruited`**
 
-- 대화 [recruit_leonic/join](../04_Dialogue_Database/recruit_leonic.md#node-join) 「같이 다닐래요? 손등 얘기할 사람도 필요하잖아요.」 · `data/dialogues/recruit_leonic.json:126`
+- 대화 [recruit_leonic/join](../04_Dialogue_Database/recruit_leonic.md#node-join) 「직접 확인해 봐요. 아무한테도 말 안 할 테니까.」 (조건 `camp_roll_seen` 그리고 `leonic_secret_kept` 그리고 꺼짐([마음이 상함(호감 0 미만): leonic])) · `data/dialogues/recruit_leonic.json:55`
+- 대화 [recruit_leonic/join_ask](../04_Dialogue_Database/recruit_leonic.md#node-join_ask) 「아버지한테 직접 물어봐요. 우리가 옆에 있을게요.」 (조건 `tithe_ledger_found` 그리고 꺼짐(`leonic_read_ledger`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐([마음이 상함(호감 0 미만): leonic])) · `data/dialogues/recruit_leonic.json:56`
+- 대화 [recruit_leonic/join_after](../04_Dialogue_Database/recruit_leonic.md#node-join_after) 「그럼 우리랑 가요.」 · `data/dialogues/recruit_leonic.json:57`
+- 대화 [recruit_leonic/join_cold](../04_Dialogue_Database/recruit_leonic.md#node-join_cold) 「내가 또 그런 짓을 하려고 하면, 말해 줄 사람이 필요해서요.」 (조건 [마음이 상함(호감 0 미만): leonic]) · `data/dialogues/recruit_leonic.json:63`
 
 ## 단계와 풀이 길
 
@@ -100,8 +109,8 @@ flowchart TD
 
 조건: 깃발 `leonic_pact_glimpsed`
 
-- 대화 [recruit_leonic/shadow](../04_Dialogue_Database/recruit_leonic.md#node-shadow) 「그림자가 늦게 움직이네요. 당신 것만.」 (조건 `leonic_shadow_lag`) → [`leonic_pact_glimpsed`](../10_World_State_and_Flags/flags_klmn.md#leonic_pact_glimpsed) · `data/dialogues/recruit_leonic.json:95`
-- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+- 대화 [recruit_leonic/shadow](../04_Dialogue_Database/recruit_leonic.md#node-shadow) 「그림자가 늦게 움직이네요. 당신 것만.」 (조건 `leonic_shadow_lag`) → [`leonic_pact_glimpsed`](../10_World_State_and_Flags/flags_klmn.md#leonic_pact_glimpsed) · `data/dialogues/recruit_leonic.json:22`
+- 시뮬레이션에서 켜짐: alt, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
 ### defied
 
@@ -111,7 +120,7 @@ flowchart TD
 
 조건: 깃발 `leonic_defied_father`
 
-- 대화 [tithe_night/leonic_defy](../04_Dialogue_Database/tithe_night.md#node-leonic_defy) 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 (조건 [동행: leonic]; 설득(매력) DC 12 성공) → [`leonic_defied_father`](../10_World_State_and_Flags/flags_klmn.md#leonic_defied_father) · `data/dialogues/tithe_night.json:31`
+- 대화 [tithe_night/leonic_defy](../04_Dialogue_Database/tithe_night.md#node-leonic_defy) 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 (조건 [동행: leonic]; 설득(매력) DC 12 성공) → [`leonic_defied_father`](../10_World_State_and_Flags/flags_klmn.md#leonic_defied_father) · `data/dialogues/tithe_night.json:36`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +250(맵별 배율 적용)
 
 ### stood
@@ -122,7 +131,7 @@ flowchart TD
 
 조건: 깃발 `leonic_stood_by_father`
 
-- 대화 [tithe_night/leonic_stays](../04_Dialogue_Database/tithe_night.md#node-leonic_stays) 「레오닉, 아버지 말씀대로 해요. 이천 명이 걸렸어요.」 (조건 [동행: leonic]) → [`leonic_stood_by_father`](../10_World_State_and_Flags/flags_klmn.md#leonic_stood_by_father) · `data/dialogues/tithe_night.json:32`
+- 대화 [tithe_night/leonic_stays](../04_Dialogue_Database/tithe_night.md#node-leonic_stays) 「레오닉, 아버지 말씀대로 해요. 이천 명이 걸렸어요.」 (조건 [동행: leonic]) → [`leonic_stood_by_father`](../10_World_State_and_Flags/flags_klmn.md#leonic_stood_by_father) · `data/dialogues/tithe_night.json:37`
 
 ### doubts
 
@@ -235,15 +244,21 @@ flowchart TD
 
 ## 결과가 바꾸는 것
 
+**`leonic_pact_glimpsed`** (단계 shadow)
+
+- 대화 [tithe_night/decide](../04_Dialogue_Database/tithe_night.md#node-decide) 선택지 4 — 선택지 조건
+
 **`leonic_defied_father`** (단계 defied)
 
 - 대화 [camp_leonic_act1/greet](../04_Dialogue_Database/camp_leonic_act1.md#node-greet) 선택지 1 — 선택지 조건
+- 대화 [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) — 시작 노드 갈림(after_defied)
 - 사건 장부 `d_leonic_defied_father` — 사건 장부
 - 동료끼리의 말 `banter_hat_off` — 동료끼리의 말
 
 **`leonic_stood_by_father`** (단계 stood)
 
 - 대화 [camp_leonic_act1/greet](../04_Dialogue_Database/camp_leonic_act1.md#node-greet) 선택지 2 — 선택지 조건
+- 대화 [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) — 시작 노드 갈림(after_stood)
 - 사건 장부 `d_leonic_stood_by_father` — 사건 장부
 - 동료끼리의 말 `banter_bad_customer` — 동료끼리의 말
 

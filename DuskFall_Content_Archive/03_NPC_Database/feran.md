@@ -19,7 +19,7 @@
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 
 - · 기회주의 루트 전용 동료 **오르소 케인** · 장원 지하실 [1-S06] 영입 → 유물 창고 → [2-S02] 빚쟁이에게 넘기기 가능 · [2-S07] 페란 → [3-01] 어머니. 대화 7개(+ `debt_collector`), `cq_orso`·`sq_deferred_tithe`, 에필로그 7줄 · `docs/story/00_overview.md:455`
-- 호박 평원 [2-S07]:** 3년 전 오르소가 노래를 부르며 반지를 빼 간 굳은 여인, 그 곁의 남편 페란(늘어짐 — 아내를 쫓아 들어왔다). `orso_toll` — 고백 `orso_confessed`(어머니의 은방울 목걸이를 건넴) / [기만 15] 거짓말 `orso_lied` / 금화 100 `orso_paid_off`. `docs/story/companions.md:589`
+- 호박 평원 [2-S07]:** 3년 전 오르소가 노래를 부르며 반지를 빼 간 굳은 여인, 그 곁의 남편 페란(늘어짐 — 아내를 쫓아 들어왔다). `orso_toll` — 고백 `orso_confessed`(어머니의 은방울 목걸이를 건넴) / [기만 15] 거짓말 `orso_lied` / 금화 100 `orso_paid_off`. `docs/story/companions.md:592`
 - · 남성 인물 · 하오체 그대로(오드릭·브렉·페란·하스킨 등) · `docs/story/00_overview.md:466`
 - 장소: `amber_fields` 동쪽 — 굳은 여인과 아주 느리게 움직이는 남편 페란(늘어짐, 3년 전 아내를 쫓아 들어옴) `docs/story/02_act2.md:414`
 - 계기: 오르소 동행 시 구역 진입(H6) / 없으면 페란 클릭 — 짧은 대화(greet → leave) `docs/story/02_act2.md:415`

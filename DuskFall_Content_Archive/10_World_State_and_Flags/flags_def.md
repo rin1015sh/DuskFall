@@ -1,6 +1,6 @@
 # 깃발 — DEF
 
-169개
+170개
 
 ## db_bell_broken
 
@@ -123,7 +123,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 기울어진 이정표 `bellhollow_sign` (살펴보기 성공) · `data/maps/ashbrook_vale.json:946`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 기울어진 이정표 `bellhollow_sign` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1007`
 - 바꾸는 것 없음
 
 ## db_lasko_cleared
@@ -443,7 +443,7 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)(`bruna`) (`bruna` 죽음) · `data/maps/ashbrook_vale.json:95`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)(`bruna`) (조건 꺼짐(`bruna_at_march`); `bruna` 죽음) · `data/maps/ashbrook_vale.json:102`
 - 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)(`bruna`) — 인물·적 등장 조건(꺼져 있어야 함)
 
 ## dead_bruna_foe
@@ -603,14 +603,16 @@
 
 ## dead_grushak
 
-인물의 생사 · **구현 완료** · 시뮬레이션에서 켜짐: dead, fight, min_fight, side_fight, x_erase
+인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [무너진 초소](../02_World_and_Maps/fallen_watch.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`camp_boss`) (`camp_boss` 죽음) · `data/maps/fallen_watch.json:305`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) (`grushak` 죽음) · `data/maps/ashbrook_vale.json:82`
 - 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) (조건 `goblins_resettled` 그리고 꺼짐(`gw_grushak_guides`) 그리고 꺼짐(`dead_grushak`); `grushak` 죽음) · `data/maps/greyear_warren.json:27`
 - 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak_well`) (조건 `goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`); `grushak_well` 죽음) · `data/maps/greyear_warren.json:40`
+- 바꿈: 대화 [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) — 시작 노드 갈림(standoff)(꺼져 있어야 함)
 - 바꿈: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak_well`) — 인물·적 등장 조건(꺼져 있어야 함)
-- 바꿈: 퀘스트 [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md) — 퀘스트 단계 peace (완료)(꺼져 있어야 함)
+- 바꿈: 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 단계 peace (완료)(꺼져 있어야 함)
 - 바꿈: 이름의 책 `grushak` — 이름의 책에 적힘
 
 ## dead_hagen_rote
@@ -636,7 +638,7 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [무너진 초소](../02_World_and_Maps/fallen_watch.md)의 [쓰러진 상인 하몬](../03_NPC_Database/hamon.md)(`hamon`) (`hamon` 죽음) · `data/maps/fallen_watch.json:315`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [쓰러진 상인 하몬](../03_NPC_Database/hamon.md)(`hamon`) (`hamon` 죽음) · `data/maps/ashbrook_vale.json:86`
 - 바꿈: 이름의 책 `hamon` — 이름의 책에 적힘
 
 ## dead_harun_vell
@@ -667,7 +669,7 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜짐: dead, fight, x_erase
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [이야기꾼 니브](../03_NPC_Database/hollow_boss.md)(`hollow_boss`) (`hollow_boss` 죽음) · `data/maps/ashbrook_vale.json:86`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [이야기꾼 니브](../03_NPC_Database/hollow_boss.md)(`hollow_boss`) (`hollow_boss` 죽음) · `data/maps/ashbrook_vale.json:93`
 - 바꿈: 이름의 책 `hollow_boss` — 이름의 책에 적힘
 
 ## dead_ida
@@ -680,7 +682,7 @@
 
 ## dead_iren
 
-인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: dead
 
 - 켬: [해시계탑](../02_World_and_Maps/gnomon.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren_foe`) (조건 `iren_fought_last`; `iren_foe` 죽음) · `data/maps/gnomon.json:1232`
 - 바꾸는 것 없음
@@ -689,7 +691,7 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [무너진 초소](../02_World_and_Maps/fallen_watch.md)의 [이세른 몰라스](../03_NPC_Database/isern.md)(`isern`) (`isern` 죽음) · `data/maps/fallen_watch.json:300`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [이세른 몰라스](../03_NPC_Database/isern.md)(`isern`) (조건 꺼짐(`isern_recruited`) 그리고 꺼짐(`isern_at_wagon`); `isern` 죽음) · `data/maps/ashbrook_vale.json:81`
 - 바꿈: [언덕길](../02_World_and_Maps/ember_road.md)의 [이세른 몰라스](../03_NPC_Database/isern.md)(`isern`) — 인물·적 등장 조건(꺼져 있어야 함)
 
 ## dead_kas
@@ -1107,7 +1109,7 @@
 
 ## dead_serei
 
-인물의 생사 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase
+인물의 생사 · **구현 완료** · 시뮬레이션에서 켜짐: black, dead, fight, leave, talk, x_erase
 
 - 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이 담](../03_NPC_Database/serei.md)(`serei_square`) (조건 (`house_protected` 또는 `house_seized`) 그리고 꺼짐(`dead_serei`) 그리고 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`); `serei_square` 죽음) · `data/maps/calledan.json:1442`
 - 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이 담](../03_NPC_Database/serei.md)(`block_serei`) (조건 `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` 그리고 꺼짐(`dead_serei`); `block_serei` 죽음) · `data/maps/calledan.json:1452`
@@ -1126,6 +1128,13 @@
 - 바꿈: 퀘스트 [저녁의 집](../05_Quest_Database/mq_house_of_evening.md) — 퀘스트 단계 end_serei_dead (완료)
 - 바꿈: 이름의 책 `serei` — 이름의 책에 적힘
 
+## dead_tc_corin
+
+인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [초소 지하 감방](../02_World_and_Maps/tithe_cells.md)의 [들보에 깔린 남자](../03_NPC_Database/tc_corin.md)(`corin`) (조건 꺼짐(`tc_freed_corin`) 그리고 꺼짐(`dead_tc_corin`); `corin` 죽음) · `data/maps/tithe_cells.json:78`
+- 바꿈: [초소 지하 감방](../02_World_and_Maps/tithe_cells.md)의 [들보에 깔린 남자](../03_NPC_Database/tc_corin.md)(`corin`) — 인물·적 등장 조건(꺼져 있어야 함)
+
 ## dead_teven
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
@@ -1139,21 +1148,22 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`) (조건 꺼짐(`tis_fled_toll`); `tis` 죽음) · `data/maps/ashbrook_vale.json:94`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`) (조건 꺼짐(`tis_fled_toll`) 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`tis_at_march`); `tis` 죽음) · `data/maps/ashbrook_vale.json:101`
+- 켬: [초소 지하 감방](../02_World_and_Maps/tithe_cells.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`) (`tis` 죽음) · `data/maps/tithe_cells.json:14`
 - 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`) — 인물·적 등장 조건(꺼져 있어야 함)
 
 ## dead_torvan
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [무너진 초소](../02_World_and_Maps/fallen_watch.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)(`torvan`) (`torvan` 죽음) · `data/maps/fallen_watch.json:299`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)(`torvan`) (조건 꺼짐(`torvan_recruited`) 그리고 꺼짐(`torvan_at_march`); `torvan` 죽음) · `data/maps/ashbrook_vale.json:80`
 - 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)(`torvan`) — 인물·적 등장 조건(꺼져 있어야 함)
 
 ## dead_tower_captain
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜짐: dead, fight, x_erase
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [두목 하르트 벤](../03_NPC_Database/tower_captain.md)(`tower_captain`) (`tower_captain` 죽음) · `data/maps/ashbrook_vale.json:89`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [두목 하르트 벤](../03_NPC_Database/tower_captain.md)(`tower_captain`) (`tower_captain` 죽음) · `data/maps/ashbrook_vale.json:96`
 - 바꿈: 이름의 책 `tower_captain` — 이름의 책에 적힘
 
 ## dead_trapper_done
@@ -1399,7 +1409,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 농가 지하실 입구 `farm_cellar` (살펴보기 성공) · `data/maps/ashbrook_vale.json:935`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 농가 지하실 입구 `farm_cellar` (살펴보기 성공) · `data/maps/ashbrook_vale.json:996`
 - 바꾸는 것 없음
 
 ## fears_captain
@@ -1529,5 +1539,6 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [무너진 초소](../02_World_and_Maps/fallen_watch.md) 살펴보기 행렬 짐 더미 `caravan_packs` (살펴보기 성공) · `data/maps/fallen_watch.json:254`
-- 바꿈: 대화 [recruit_torvan/greet](../04_Dialogue_Database/recruit_torvan.md#node-greet) 선택지 5 — 선택지 조건
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 행렬 짐 더미 `caravan_packs` (살펴보기 성공) · `data/maps/ashbrook_vale.json:988`
+- 바꿈: 대화 [recruit_torvan/talk](../04_Dialogue_Database/recruit_torvan.md#node-talk) 선택지 6 — 선택지 조건
+- 바꿈: 대화 [torvan_graves/greet](../04_Dialogue_Database/torvan_graves.md#node-greet) 선택지 7 — 선택지 조건

@@ -58,9 +58,9 @@ def sources(c):
             S[r['item']].append(dict(how='상점 「%s」 특별 물건' % ko(sh['name']) + ('(신뢰 %d↑)' % r['trust'] if 'trust' in r else ''), ref='shop:' + i, map=None, sure=True, cond=cond_ko(r['when']) if r.get('when') else '', n=1, src=at))
     for i, r in db.kind['recipe'].items():
         add(i, '연금술: ' + ', '.join('%s ×%d' % (db.item_name(k), n) for k, n in r['needs'].items()), 'recipe:' + i, at=db.where[('recipe', i)])
-    WB = 'scripts/rules/world_builder.gd:150'
+    WB = 'scripts/rules/world_builder.gd:155'
     for i, n in (('gold', 40), ('thieves_tools', 1), ('trap_disarm_kit', 1), ('honeyed_ham', 4), ('potion_of_healing', 1)):
-        add(i, '새 게임 시작 소지품', 'code:start', 'fallen_watch', n=n, at=WB)
+        add(i, '새 게임 시작 소지품(감방에서는 빼앗긴 짐 상자에 있다)', 'code:start', 'tithe_cells', n=n, at=WB)
     for i, k in db.kind['class'].items():
         q = k['starting_equipment']
         for x in [q.get('armor')] + list(q.get('melee', {}).values()) + list(q.get('ranged', {}).values()) + q.get('items', []) + q.get('pack', []) + (['shield'] if q.get('shield') else []):

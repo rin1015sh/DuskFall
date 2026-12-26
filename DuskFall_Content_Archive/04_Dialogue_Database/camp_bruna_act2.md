@@ -68,11 +68,11 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | (이름의 책을 내민다) 읽어 줄 이름이 있어요. | [이름의 책: unread] | → [names](#node-names) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, x_erase) · 엔진 실행 | `21` |
-| 2 | 그 종소리, 아직 귀에 있어요. | `bruna_goddess_released` | → [released](#node-released) | 구현 완료 — 줄거리 시뮬레이션(dead) · 엔진 실행 | `21` |
+| 2 | 그 종소리, 아직 귀에 있어요. | `bruna_goddess_released` | → [released](#node-released) | 구현 완료 — 줄거리 시뮬레이션(black, dead, fight, king, seat) · 엔진 실행 | `21` |
 | 3 | 브루나, 손이 빛나요. | `bruna_mantle_taken` | → [mantle](#node-mantle) | 구현 완료 — 줄거리 시뮬레이션(alt, x_rite) · 엔진 실행 | `21` |
 | 4 | 세레이 원장, 어땠어요? | `serei_met_bruna` | → [serei](#node-serei) | 구현 완료 — 엔진 실행 | `21` |
 | 5 | 헤다한테 편지는 썼어요? | — | → [daily](#node-daily) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `21` |
-| 6 | 잘 자요. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `21` |
+| 6 | 잘 자요. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, min, min_fight, seat, side, side_fight, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `21` |
 
 ### node released
 
@@ -82,7 +82,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 이제는 뭘 섬겨요? | — | → [released2](#node-released2) | 구현 완료 — 줄거리 시뮬레이션(dead) · 엔진 실행 | `29` |
+| 1 | 이제는 뭘 섬겨요? | — | → [released2](#node-released2) | 구현 완료 — 줄거리 시뮬레이션(black, dead, fight, king, seat) · 엔진 실행 | `29` |
 
 ### node released2
 
@@ -92,7 +92,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 첫 손님은 나예요. | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(dead) · 엔진 실행 | `45` |
+| 1 | 첫 손님은 나예요. | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(black, dead, fight, king, seat) · 엔진 실행 | `45` |
 
 ### node mantle
 

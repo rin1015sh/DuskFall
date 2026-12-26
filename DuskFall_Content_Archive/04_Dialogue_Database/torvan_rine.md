@@ -71,7 +71,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | (등 뒤에서 마을 사람들이 숨을 몰아쉰다. 리네의 손끝이 움직인다) | `seventh_anchor_cut` | → [woken](#node-woken) | 사용되지 않음 — 엔진 실행 | `47` |
-| 2 | 새벽 조각이 있어요. 지금 깨울 수 있어요. | `has_dawn_shard` | → [shard](#node-shard) | 구현 완료 — 줄거리 시뮬레이션(black, fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `57` |
+| 2 | 새벽 조각이 있어요. 지금 깨울 수 있어요. | `has_dawn_shard` | → [shard](#node-shard) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `57` |
 | 3 | 지금은 두고, 해가 질 때까지 기다려요. | — | → [left](#node-left) | 구현 완료 — 엔진 실행 | `67` |
 | 4 | 토르방, 당신 딸이에요. 당신이 정해요. | — | → [torvan_decides](#node-torvan_decides) | 구현 완료 — 엔진 실행 | `74` |
 
@@ -95,7 +95,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (숨을 죽인다) | — | → [woken](#node-woken) | 구현 완료 — 줄거리 시뮬레이션(black, fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `112` |
+| 1 | (숨을 죽인다) | — | → [woken](#node-woken) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `112` |
 
 ### node torvan_decides
 
@@ -117,7 +117,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 리네, 이 아저씨가 네 아빠야. | 🎲 설득(매력) DC 15 | 성공 → [rine_knows](#node-rine_knows)<br>실패 → [rine_hides](#node-rine_hides) | 구현 완료 — 줄거리 시뮬레이션(black, fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `150` |
+| 1 | 리네, 이 아저씨가 네 아빠야. | 🎲 설득(매력) DC 15 | 성공 → [rine_knows](#node-rine_knows)<br>실패 → [rine_hides](#node-rine_hides) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `150` |
 | 2 | (끼어들지 않는다. 토르방이 대답하게 둔다) | — | → [friend](#node-friend) | 구현 완료 — 엔진 실행 | `163` |
 
 ### node rine_knows

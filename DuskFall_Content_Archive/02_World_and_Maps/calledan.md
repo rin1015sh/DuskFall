@@ -435,13 +435,13 @@
 
 ### 조우 덧붙임(증원·정예·전리품)
 
-**ca_festival** 구역 「축제 거리」 `data/content/encounters.json:150`
+**ca_festival** 구역 「축제 거리」 `data/content/encounters.json:147`
 
 - 어려운 난이도 정예 배율 {"hp": 1.6, "dmg": 2.2, "hit": 2}
 - 2라운드 증원(난이도 normal 이상): 호박 망령 ×3 — 예고 「멈춘 행렬 속에서 탬버린이 한 번 울립니다」 → 「축제 행렬에서 망령들이 빠져나옵니다」
 - 3라운드 증원(난이도 hard 이상): 호박 망령 ×2 — 예고 「멈춘 행렬 속에서 탬버린이 한 번 울립니다」 → 「행렬이 다시 움직이기 시작합니다」
 
-**ca_square** 구역 「축제 광장」 `data/content/encounters.json:156`
+**ca_square** 구역 「축제 광장」 `data/content/encounters.json:153`
 
 - 어려운 난이도 정예 배율 {"hp": 1.25, "dmg": 1.5, "hit": 1}
 - 2라운드 증원(난이도 normal 이상, `block_knight_0`가 살아 있으면): 재망토 고참 기사 ×2 — 예고 「재망토 기사 하나가 바리케이드 너머로 이름을 부릅니다. 그자를 쓰러뜨리지 않으면 불린 이들이 옵니다」 → 「바리케이드 너머에서 기사 둘이 옵니다」
@@ -450,24 +450,24 @@
 - 전리품: [방패 +2](../07_Item_and_Equipment_Database/magic_armor.md#shield_plus_2) — `block_knight_0`가 지님
 - 전리품: [영혼 부름 지팡이](../07_Item_and_Equipment_Database/magic_weapons.md#spirit_caller_staff) — `block_priest_0`가 지님
 
-**ca_observatory** 구역 「천문원 구역」 `data/content/encounters.json:164`
+**ca_observatory** 구역 「천문원 구역」 `data/content/encounters.json:161`
 
 - 어려운 난이도 정예 배율 {"hp": 1.1, "dmg": 1.25, "hit": 0}
 - 3라운드 증원(난이도 normal 이상, `obs_mage_0`가 살아 있으면): 황혼 물든 마법사 ×2 — 예고 「마법사 하나가 손거울로 천문원 창에 빛을 비춥니다. 그자를 쓰러뜨리지 않으면 안에서 더 나옵니다」 → 「천문원 안에서 마법사들이 나옵니다」
 - 4라운드 증원(난이도 hard 이상, `obs_mage_0`가 살아 있으면): 황혼 물든 마법사 ×1 — 예고 「마법사 하나가 손거울로 천문원 창에 빛을 비춥니다. 그자를 쓰러뜨리지 않으면 안에서 더 나옵니다」 → 「문이 닫히기 전에 마법사가 하나 더 빠져나옵니다」
 - 전리품: [주문 엮기 두건](../07_Item_and_Equipment_Database/magic_accessories.md#hood_of_spellweaving) — `obs_mage_0`가 지님
 
-**ca_west_tower** 구역 「west_tower」 `data/content/encounters.json:171`
+**ca_west_tower** 구역 「west_tower」 `data/content/encounters.json:168`
 
 - 어려운 난이도 정예 배율 {"hp": 1.05, "dmg": 1.1, "hit": 0}
 - 2라운드 증원(난이도 normal 이상): 깊은 그림자 ×2 — 예고 「망루 벽을 긁는 소리가 위에서부터 내려옵니다」 → 「망루 벽을 타고 그림자들이 내려옵니다」
 
-**ca_sewer** 구역 「칼레단 하수로」 `data/content/encounters.json:176`
+**ca_sewer** 구역 「칼레단 하수로」 `data/content/encounters.json:173`
 
 - 어려운 난이도 정예 배율 {"hp": 1.2, "dmg": 1.4, "hit": 1}
 - 2라운드 증원(난이도 normal 이상): 깊은 그림자 ×1, 거대 거미 ×1 — 예고 「물길 안쪽에서 나던 물소리가 뚝 끊깁니다」 → 「물길 안쪽에서 무언가가 더 옵니다」
 
-**gt_lamplighter** 구역 「해시계탑 정문 광장」 `data/content/encounters.json:181`
+**gt_lamplighter** 구역 「해시계탑 정문 광장」 `data/content/encounters.json:178`
 
 - 2라운드 증원(난이도 normal 이상, `lamplighter`가 살아 있으면): 깊은 그림자 ×2 — 예고 「점등인이 등을 하나씩 끕니다. 점등인을 쓰러뜨리지 않으면 꺼진 등 밑에서 그림자가 옵니다」 → 「꺼진 등 밑에서 깊은 그림자들이 일어섭니다」
 - 3라운드 증원(난이도 hard 이상, `lamplighter`가 살아 있으면): 깊은 그림자 ×1 — 예고 「점등인이 등을 하나씩 끕니다. 점등인을 쓰러뜨리지 않으면 꺼진 등 밑에서 그림자가 옵니다」 → 「마지막 등이 꺼집니다」

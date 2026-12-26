@@ -69,7 +69,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 아빠가 너 많이 기다렸어. | — | → [waited](#node-waited) | 구현 완료 — 줄거리 시뮬레이션(black, fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `51` |
+| 1 | 아빠가 너 많이 기다렸어. | — | → [waited](#node-waited) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `51` |
 | 2 | 밥은 먹었어? | — | → [food](#node-food) | 구현 완료 — 엔진 실행 | `58` |
 
 ### node soon

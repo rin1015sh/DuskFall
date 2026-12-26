@@ -73,9 +73,9 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (이세른이 마렌 앞에 선다) | [동행: isern] | → [isern](#node-isern) | 구현 완료 — 줄거리 시뮬레이션(fight, king, leave, min, min_fight, seat, side, side_fight, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `44` |
-| 2 | (먼저 와 있던 이세른에게 다가간다) | `isern_left` | → [isern](#node-isern) | 구현 완료 — 줄거리 시뮬레이션(fight, king, leave, min, min_fight, seat, side, side_fight, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `54` |
-| 3 | 이세른은 여기 없어요. | 모두 꺼짐([동행: isern] 또는 `isern_left`) | → [alone](#node-alone) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, solo) · 엔진 실행 | `64` |
+| 1 | (이세른이 마렌 앞에 선다) | [동행: isern] | → [isern](#node-isern) | 구현 완료 — 줄거리 시뮬레이션(fight, king, leave, seat, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `44` |
+| 2 | (먼저 와 있던 이세른에게 다가간다) | `isern_left` | → [isern](#node-isern) | 구현 완료 — 줄거리 시뮬레이션(fight, king, leave, seat, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `54` |
+| 3 | 이세른은 여기 없어요. | 모두 꺼짐([동행: isern] 또는 `isern_left`) | → [alone](#node-alone) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, min, min_fight, side, side_fight, solo) · 엔진 실행 | `64` |
 
 ### node isern
 
@@ -87,8 +87,8 @@ flowchart TD
 |---|---|---|---|---|---|
 | 1 | 계산을 뒤집어요, 이세른. | `isern_memory_restored` | → [reversed](#node-reversed) | 구현 완료 — 줄거리 시뮬레이션(x_rite)* · 엔진 실행 | `83` |
 | 2 | 기억이 없어도 식은 눈앞에 있잖아요. 뒤집어 봐요. | `isern_letter_burned`<br>🎲 비전학(지능) DC 22 | 성공 → [reversed](#node-reversed)<br>실패 → [fail_calc](#node-fail_calc) | 구현 완료 — 줄거리 시뮬레이션(x_rite)* · 엔진 실행 | `93` |
-| 3 | 왕의 제안을 받아들여요. | — | → [heir](#node-heir) | 구현 완료 — 줄거리 시뮬레이션(fight, king, min, min_fight, seat, side, side_fight, talk, x_erase, x_walk)* · 엔진 실행 | `109` |
-| 4 | 왕과는 얘기가 끝났어요. 당신 자리는 그쪽이에요. | `bargain_for_isern` | → [heir](#node-heir) | 구현 완료 — 줄거리 시뮬레이션(fight, king, min, min_fight, seat, side, side_fight, talk, x_erase, x_walk)* · 엔진 실행 | `116` |
+| 3 | 왕의 제안을 받아들여요. | — | → [heir](#node-heir) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_walk)* · 엔진 실행 | `109` |
+| 4 | 왕과는 얘기가 끝났어요. 당신 자리는 그쪽이에요. | `bargain_for_isern` | → [heir](#node-heir) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_walk)* · 엔진 실행 | `116` |
 | 5 | 계산은 두고, 마렌을 데리고 가요. | — | → [fled](#node-fled) | 구현 완료 — 줄거리 시뮬레이션(leave) · 엔진 실행 | `126` |
 
 ### node fail_calc

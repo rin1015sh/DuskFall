@@ -173,9 +173,12 @@ def body(c, r, F, full=True):
     o.append(table(['항목', '내용'], rows))
     if r['docs']:
         o += ['**기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)', '']
-        o += ['- %s `%s:%d`' % (x['text'].strip().lstrip('-* ').strip() if not x['text'].strip().startswith('|') else x['text'].strip().replace('|', '·'), x['file'], x['line']) for x in r['docs']] + ['']
+        o += ['- %s `%s:%d`' % (x['text'].strip().lstrip('-* ').strip() if not x['text'].strip().startswith('|') else x['text'].strip().replace('|', '·'), x['file'], x['line']) for x in [dict(y, text=re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', y['text'])) for y in r['docs']]] + ['']
     if r['spawns']:
         o += ['**놓인 자리와 등장 조건**', '', table(['맵', '장소', '칸', '배치 id', '태도', '등장 조건', '대화', '원본'], [[L('map', s['map']), ' > '.join(s['place'][:2]), '%d,%d' % tuple(s['cell']), '`%s`' % s['spawn'], '적' if s['hostile'] else '동료' if s['companion'] else '중립', s['cond'] or '항상', L('dlg', s['dialogue']) if s['dialogue'] else '', '`%s`' % s['src']] for s in r['spawns']])]
+    po = [(s['map'], s['spawn'], q) for s in r['spawns'] for x in c.db.map[s['map']]['spawns'] if x['id'] == s['spawn'] for q in x.get('posts', [])]
+    if po:
+        o += ['**이야기에 따라 옮겨 서는 자리**(파티가 보지 않을 때 옮긴다)', '', table(['맵', '칸', '배치 id', '옮기는 조건', '대화'], [[L('map', m), '%d,%d' % tuple(q['cell']), '`%s`' % s, cond_ko(q.get('when')) or '항상', L('dlg', q['dialogue']) if q.get('dialogue') else ''] for m, s, q in po])]
     if r['figures']:
         o += ['**장면 인물로 놓인 자리(대화 불가, 그림만)**', '', table(['맵', '칸', '조건', '원본'], [[L('map', s['map']), '%d,%d' % tuple(s['cell']), s['cond'] or '항상', '`%s`' % s['src']] for s in r['figures']])]
     lk = next((s['look'] for s in r['spawns'] if s['look']), None)

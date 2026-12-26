@@ -56,7 +56,7 @@ flowchart TD
 |---|---|---|---|---|---|
 | 1 | 마렌을 만나면 뭐라고 할 거예요? | — | → [maren](#node-maren) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `27` |
 | 2 | 분필은 왜 들고 있어요? | — | → [chalk](#node-chalk) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `34` |
-| 3 | 쉬어요. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, min, min_fight, seat, side, side_fight, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `41` |
+| 3 | 쉬어요. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `41` |
 
 ### node maren
 

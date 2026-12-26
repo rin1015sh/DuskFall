@@ -1,6 +1,6 @@
 # 몬스터와 적
 
-122종. 배치 수는 엔진이 지은 맵 기준이다. 수치는 보통 난이도 값이고, 난이도가 적 HP와 명중을 바꾼다([규칙과 성장](systems.md)).
+123종. 배치 수는 엔진이 지은 맵 기준이다. 수치는 보통 난이도 값이고, 난이도가 적 HP와 명중을 바꾼다([규칙과 성장](systems.md)).
 
 | 몬스터 | 레벨 | 분류 | HP | AC | 배치 | 상태 |
 |---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@
 | [재망토 기사](#ashcloak_knight) | 2 | combatant | 18 | 13 | 5 | 구현 완료 |
 | [재망토 고참 기사](#ashcloak_veteran) | 4 | combatant | 45 | 16 | 38 | 구현 완료 |
 | [발로르](#balor) | 12 | boss | 287 | 19 | 0 | 사용되지 않음 |
-| [산적](#bandit) | 1 | combatant | 11 | 12 | 9 | 구현 완료 |
+| [산적](#bandit) | 1 | combatant | 11 | 12 | 10 | 구현 완료 |
 | [산적 두목](#bandit_captain) | 4 | elite | 52 | 15 | 4 | 구현 완료 |
 | [종 울리는 망자](#bell_crier) | 3 | elite | 27 | 12 | 6 | 구현 완료 |
 | [종 지기](#bell_keeper) | 8 | miniboss | 112 | 15 | 1 | 구현 완료 |
@@ -26,7 +26,7 @@
 | [고양이](#cat) | 1 | zero | 2 | 12 | 0 | 구현 완료 |
 | [동굴 들소](#cave_aurochs) | 3 | zero | 23 | 11 | 0 | 구현 완료 |
 | [키메라](#chimera) | 8 | combatant | 114 | 14 | 0 | 사용되지 않음 |
-| [평민](#commoner) | 1 | civilian | 4 | 10 | 128 | 구현 완료 |
+| [평민](#commoner) | 1 | civilian | 4 | 10 | 130 | 구현 완료 |
 | [곰 동료](#companion_bear) | 2 | zero | 19 | 11 | 0 | 구현 완료 |
 | [멧돼지 동료](#companion_boar) | 2 | zero | 11 | 11 | 0 | 구현 완료 |
 | [큰까마귀 동료](#companion_dire_raven) | 2 | zero | 13 | 16 | 0 | 구현 완료 |
@@ -57,8 +57,8 @@
 | [유리 사냥개](#glass_hound) | 3 | combatant | 22 | 13 | 10 | 구현 완료 |
 | [놀 전사](#gnoll_warrior) | 2 | combatant | 27 | 15 | 0 | 사용되지 않음 |
 | [고블린 두목](#goblin_boss) | 3 | elite | 21 | 17 | 4 | 구현 완료 |
-| [고블린 졸개](#goblin_minion) | 1 | pack | 7 | 12 | 6 | 구현 완료 |
-| [고블린 전사](#goblin_warrior) | 1 | combatant | 10 | 15 | 18 | 구현 완료 |
+| [고블린 졸개](#goblin_minion) | 1 | pack | 7 | 12 | 9 | 구현 완료 |
+| [고블린 전사](#goblin_warrior) | 1 | combatant | 10 | 15 | 7 | 구현 완료 |
 | [느린 칼 하단](#hadan_slowblade) | 7 | miniboss | 120 | 17 | 1 | 구현 완료 |
 | [물에 묻힌 종장이 하겐](#hagen_rote) | 5 | miniboss | 58 | 14 | 1 | 구현 완료 |
 | [별심장 파수](#heart_warden) | 10 | miniboss | 190 | 17 | 1 | 구현 완료 |
@@ -86,7 +86,7 @@
 | [한낮의 파수 수사](#noon_warden) | 3 | combatant | 24 | 14 | 7 | 구현 완료 |
 | [벼랑의 푸른 어미](#noonhold_wyvern) | 6 | miniboss | 126 | 14 | 2 | 구현 완료 |
 | [오드릭 바르탄](#odric_vartan) | 4 | elite | 58 | 16 | 2 | 구현 완료 |
-| [오우거](#ogre) | 4 | combatant | 68 | 11 | 2 | 구현 완료 |
+| [오우거](#ogre) | 4 | combatant | 68 | 11 | 0 | 사용되지 않음 |
 | [부원장 오스렐](#osrel) | 8 | miniboss | 72 | 15 | 2 | 구현 완료 |
 | [이계의 탈것](#otherworldly_steed) | 1 | zero | 25 | 12 | 0 | 구현 완료 |
 | [올빼미](#owl) | 1 | pack | 1 | 11 | 0 | 구현 완료 |
@@ -105,13 +105,14 @@
 | [재망토 부관 사이라](#sayra_bell) | 4 | elite | 45 | 15 | 1 | 구현 완료 |
 | [사이라 벨](#sayra_foe) | 11 | boss | 95 | 17 | 1 | 구현 완료 |
 | [원장 세레이 담](#serei_dahm) | 7 | miniboss | 82 | 15 | 5 | 구현 완료 |
-| [해골](#skeleton) | 1 | combatant | 13 | 14 | 0 | 구현 완료 |
+| [해골](#skeleton) | 1 | combatant | 13 | 14 | 2 | 구현 완료 |
 | [홀씨 피리꾼](#spore_piper) | 5 | combatant | 48 | 13 | 2 | 구현 완료 |
 | [별벌레](#star_mite) | 3 | combatant | 22 | 14 | 7 | 구현 완료 |
 | [별쇠 파수병](#star_sentry) | 6 | combatant | 70 | 17 | 2 | 구현 완료 |
 | [바위 거인](#stone_giant) | 9 | combatant | 126 | 17 | 0 | 사용되지 않음 |
 | [돌 골렘](#stone_golem) | 10 | combatant | 220 | 18 | 0 | 사용되지 않음 |
 | [폭풍 거인](#storm_giant) | 12 | combatant | 230 | 16 | 0 | 사용되지 않음 |
+| [수금꾼](#tithe_collector) | 1 | combatant | 8 | 11 | 5 | 구현 완료 |
 | [허수아비](#training_dummy) | 1 | zero | 999 | 10 | 0 | 사용되지 않음 |
 | [트롤](#troll) | 7 | combatant | 94 | 15 | 0 | 사용되지 않음 |
 | [영지 경비](#vartan_guard) | 1 | combatant | 16 | 14 | 19 | 구현 완료 |
@@ -125,7 +126,7 @@
 | [젊은 녹룡](#young_green_dragon) | 9 | miniboss | 136 | 18 | 0 | 사용되지 않음 |
 | [젊은 적룡](#young_red_dragon) | 10 | miniboss | 178 | 18 | 0 | 사용되지 않음 |
 | [젊은 백룡](#young_white_dragon) | 8 | miniboss | 123 | 17 | 0 | 사용되지 않음 |
-| [좀비](#zombie) | 1 | combatant | 15 | 8 | 0 | 구현 완료 |
+| [좀비](#zombie) | 1 | combatant | 15 | 8 | 4 | 구현 완료 |
 
 ## abbot_harun
 
@@ -314,7 +315,7 @@
 - 행동: **시미터** — 근접 공격 명중 +3, 사거리 1칸, 1d6+1 참격
 - 행동: **경쇠뇌** — 원거리 공격 명중 +3, 사거리 12칸, 1d8+1 관통
 - 행동 방식: `{"style": "skirmisher"}`
-- 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×1(중립), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×7, [무너진 초소](../02_World_and_Maps/fallen_watch.md) ×1(중립)
+- 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×2(중립), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×7, [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) ×1
 
 ## bandit_captain
 
@@ -474,7 +475,7 @@
 - 행동: **곤봉** — 근접 공격 명중 +2, 사거리 1칸, 1d4 타격
 - 행동 방식: `{"style": "melee"}`
 - 원본 메모: SRD 평민(Commoner). 피란민·마을 사람 — 대개 중립 배경 인물로 둔다.
-- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×16(중립), [왕도 칼레단](../02_World_and_Maps/calledan.md) ×17(중립), [캠프](../02_World_and_Maps/camp.md) ×1(중립), [종골](../02_World_and_Maps/drowned_bells.md) ×7(중립), [언덕길](../02_World_and_Maps/ember_road.md) ×2(중립), [해시계탑](../02_World_and_Maps/gnomon.md) ×1(중립), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) ×10(중립), [하루장터](../02_World_and_Maps/lent_market.md) ×14(중립), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) ×13(중립), [한낮 수도원](../02_World_and_Maps/noonhold.md) ×14(중립), [일곱째 관문](../02_World_and_Maps/seventh_gate.md) ×5(중립), [별배 무덤](../02_World_and_Maps/starwreck.md) ×4(중립), [바르탄 영지](../02_World_and_Maps/vartan_march.md) ×23(중립), [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) ×1(중립)
+- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×16(중립), [왕도 칼레단](../02_World_and_Maps/calledan.md) ×17(중립), [캠프](../02_World_and_Maps/camp.md) ×1(중립), [종골](../02_World_and_Maps/drowned_bells.md) ×7(중립), [언덕길](../02_World_and_Maps/ember_road.md) ×2(중립), [해시계탑](../02_World_and_Maps/gnomon.md) ×1(중립), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) ×10(중립), [하루장터](../02_World_and_Maps/lent_market.md) ×14(중립), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) ×13(중립), [한낮 수도원](../02_World_and_Maps/noonhold.md) ×14(중립), [일곱째 관문](../02_World_and_Maps/seventh_gate.md) ×5(중립), [별배 무덤](../02_World_and_Maps/starwreck.md) ×4(중립), [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) ×2(중립), [바르탄 영지](../02_World_and_Maps/vartan_march.md) ×23(중립), [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) ×1(중립)
 
 ## companion_bear
 
@@ -884,7 +885,7 @@
 - 연속 공격 `{"count": 2, "actions": ["scimitar", "shortbow"]}`
 - 보너스 행동: **날렵한 탈출** — `{"kind": "bonus_action", "options": ["disengage", "hide"]}`
 - 행동 방식: `{"style": "skirmisher"}`
-- 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×1, [무너진 초소](../02_World_and_Maps/fallen_watch.md) ×1, [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) ×2(중립), [바위 언덕길](../02_World_and_Maps/hill_path.md) ×1
+- 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×2, [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) ×2(중립), [바위 언덕길](../02_World_and_Maps/hill_path.md) ×1
 
 ## goblin_minion
 
@@ -896,7 +897,7 @@
 - 행동: **단검** — both 공격 명중 +4, 사거리 4칸, 1d4+2 관통
 - 보너스 행동: **날렵한 탈출** — `{"kind": "bonus_action", "options": ["disengage", "hide"]}`
 - 행동 방식: `{"style": "skirmisher"}`
-- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×1(중립), [숲 여울](../02_World_and_Maps/forest_ford.md) ×2, [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) ×2(중립), [바르탄 영지](../02_World_and_Maps/vartan_march.md) ×3(중립)
+- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×1(중립), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×3, [숲 여울](../02_World_and_Maps/forest_ford.md) ×2, [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) ×2(중립), [바르탄 영지](../02_World_and_Maps/vartan_march.md) ×3(중립)
 
 ## goblin_warrior
 
@@ -909,7 +910,7 @@
 - 행동: **단궁** — 원거리 공격 명중 +4, 사거리 12칸, 1d6+2 관통 `{"extra_if_advantage": [{"dice": "1d4", "damage_type": "piercing"}]}`
 - 보너스 행동: **날렵한 탈출** — `{"kind": "bonus_action", "options": ["disengage", "hide"]}`
 - 행동 방식: `{"style": "skirmisher"}`
-- 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×3(중립), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×4, [무너진 초소](../02_World_and_Maps/fallen_watch.md) ×11, [숲 여울](../02_World_and_Maps/forest_ford.md) ×2, [바위 언덕길](../02_World_and_Maps/hill_path.md) ×4, [가라앉은 성소 협곡](../02_World_and_Maps/sunken_ruin.md) ×3
+- 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×3(중립), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×4, [숲 여울](../02_World_and_Maps/forest_ford.md) ×2, [바위 언덕길](../02_World_and_Maps/hill_path.md) ×4, [가라앉은 성소 협곡](../02_World_and_Maps/sunken_ruin.md) ×3
 
 ## hadan_slowblade
 
@@ -1383,14 +1384,14 @@
 
 ## ogre
 
-**오우거** (Ogre) · 큼 거인 · 레벨 4 · 도전 지수 2 · 경험치 분류 combatant · `data/monsters/ogre.json:1` · 구현 완료
+**오우거** (Ogre) · 큼 거인 · 레벨 4 · 도전 지수 2 · 경험치 분류 combatant · `data/monsters/ogre.json:1` · 사용되지 않음
 
 - HP 68 · AC 11 · 이동 8칸 · 무게 300kg · 시야 8칸 · {"darkvision_tiles": 12}
 - 능력치 근력 19 민첩 8 건강 16 지능 5 지혜 7 매력 7 · 내성 근력 +4 민첩 -1 건강 +3 지능 -3 지혜 -2 매력 -2
 - 행동: **대형 곤봉** — 근접 공격 명중 +6, 사거리 1칸, 2d8+4 타격
 - 행동: **투창** — both 공격 명중 +6, 사거리 6칸, 2d6+4 관통
 - 행동 방식: `{"style": "melee", "role": "brute"}`
-- 나오는 곳: [무너진 초소](../02_World_and_Maps/fallen_watch.md) ×2
+- 나오는 곳: 배치 없음
 
 ## osrel
 
@@ -1676,7 +1677,7 @@
 - 행동: **소검** — 근접 공격 명중 +5, 사거리 1칸, 1d6+3 관통
 - 행동: **단궁** — 원거리 공격 명중 +5, 사거리 12칸, 1d6+3 관통
 - 행동 방식: `{"style": "melee", "role": "defender"}`
-- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `scripts/rules/effects/summon.gd`
+- 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×2 · 주문·기능·코드가 만듦: `scripts/rules/effects/summon.gd`
 
 ## spore_piper
 
@@ -1769,6 +1770,16 @@
 - 행동 방식: `{"style": "melee"}`
 - 원본 메모: 번개 폭풍: 100칸 안 반지름 2칸 원기둥. 비행·수영·주문 시전은 1차 생략. 벼락 귀먹음은 없는 상태. 그림은 임시.
 - 나오는 곳: 배치 없음
+
+## tithe_collector
+
+**수금꾼** (Collector) · 보통 인간형 · 레벨 1 · 도전 지수 0 · 경험치 분류 combatant · `data/monsters/tithe_collector.json:1` · 구현 완료
+
+- HP 8 · AC 11 · 이동 6칸 · 무게 70kg · 시야 8칸
+- 능력치 근력 11 민첩 11 건강 12 지능 10 지혜 10 매력 10 · 내성 근력 +0 민첩 +0 건강 +1 지능 +0 지혜 +0 매력 +0
+- 행동: **몽둥이** — 근접 공격 명중 +2, 사거리 1칸, 1d4+1 타격
+- 행동 방식: `{"style": "skirmisher"}`
+- 나오는 곳: [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) ×5
 
 ## training_dummy
 
@@ -1970,4 +1981,4 @@
 - 행동: **후려치기** — 근접 공격 명중 +3, 사거리 1칸, 1d8+1 타격
 - 특성: 언데드의 끈기 — `{"hook": "on_hp_zero", "script": "undead_fortitude"}`
 - 행동 방식: `{"style": "melee", "role": "brute"}`
-- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `scripts/rules/effects/summon.gd`
+- 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×4 · 주문·기능·코드가 만듦: `scripts/rules/effects/summon.gd`

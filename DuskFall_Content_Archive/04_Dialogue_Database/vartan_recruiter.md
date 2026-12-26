@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [감독관 브렉](../03_NPC_Database/ashbrook_vale__brek.md)에게 말 걸기(칸 44,88) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:93` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [감독관 브렉](../03_NPC_Database/ashbrook_vale__brek.md)에게 말 걸기(칸 44,88) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:100` |
 
 ## 시작 노드
 

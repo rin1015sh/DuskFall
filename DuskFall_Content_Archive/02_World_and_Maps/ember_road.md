@@ -95,7 +95,7 @@
 
 | 인물 | 자리 | 칸 | 세력 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|
-| [이세른 몰라스](../03_NPC_Database/isern.md) | 구역 밖 | 58,28 | — | 꺼짐(`isern_recruited`) 그리고 꺼짐(`dead_isern`) | [recruit_isern](../04_Dialogue_Database/recruit_isern.md) | `89` |
+| [이세른 몰라스](../03_NPC_Database/isern.md) | 구역 밖 | 58,28 | — | 꺼짐(`isern_recruited`) 그리고 꺼짐(`dead_isern`) | [recruit_isern_wagon](../04_Dialogue_Database/recruit_isern_wagon.md) | `89` |
 | [숯쟁이 도반](../03_NPC_Database/ember_road__kiln_man.md) | 구역 밖 | 24,64 | kiln | 항상 | [kiln_couple](../04_Dialogue_Database/kiln_couple.md) | `95` |
 | [숯쟁이 메라](../03_NPC_Database/ember_road__kiln_wife.md) | 구역 밖 | 22,65 | kiln | 항상 | [kiln_couple](../04_Dialogue_Database/kiln_couple.md) | `96` |
 
@@ -111,18 +111,18 @@
 
 ### 조우 덧붙임(증원·정예·전리품)
 
-**er_ambush** 구역 「바위 협로」 `data/content/encounters.json:40`
+**er_ambush** 구역 「바위 협로」 `data/content/encounters.json:37`
 
 - 3라운드 증원(난이도 hard 이상, `sayra`가 살아 있으면): 재망토 기사 ×1 — 예고 「재망토 부관이 손가락을 물고 휘파람을 붑니다. 부관을 쓰러뜨리지 않으면 바위 뒤에서 기사가 옵니다」 → 「바위 뒤에서 재망토 기사가 나와 합류합니다」
 - 전리품: [성큼걸음 반지](../07_Item_and_Equipment_Database/magic_accessories.md#striders_band) — `ashcloak_nw_a`가 지님
 
-**er_wreck** 구역 「불탄 마차 행렬」 `data/content/encounters.json:46`
+**er_wreck** 구역 「불탄 마차 행렬」 `data/content/encounters.json:43`
 
 - 어려운 난이도 정예 배율 {"hp": 1.4, "dmg": 1.85, "hit": 2}
 - 2라운드 증원(난이도 normal 이상): 늘어진 그림자 ×2 — 예고 「불탄 마차의 그림자가 마차보다 깁니다. 게다가 아직도 길어지고 있습니다」 → 「불탄 마차 밑에서 그림자들이 더 늘어져 나옵니다」
 - 3라운드 증원(난이도 hard 이상): 늘어진 그림자 ×1 — 예고 「불탄 마차의 그림자가 마차보다 깁니다. 게다가 아직도 길어지고 있습니다」 → 「재 속에서 그림자가 일어섭니다」
 
-**er_den** 구역 「늑대 굴」 `data/content/encounters.json:52`
+**er_den** 구역 「늑대 굴」 `data/content/encounters.json:49`
 
 - 어려운 난이도 정예 배율 {"hp": 1.25, "dmg": 1.5, "hit": 1}
 - 2라운드 증원(난이도 normal 이상): 늑대 ×2 — 예고 「굴 밖에서 다른 울음소리가 답합니다. 사냥 나간 늑대들이 돌아오고 있습니다」 → 「사냥 나갔던 늑대들이 굴로 돌아옵니다」
@@ -268,7 +268,7 @@
 | 대화 | [beast_den_alpha](../04_Dialogue_Database/beast_den_alpha.md) | 자리·물건에 말 걸기(살펴보기):  세력 `den_wolves` — (`animals` 또는 [숙련: animal_handling] 또는 [직업: druid] 또는 [직업: ranger]) |
 | 대화 | [dead_courier_talk](../04_Dialogue_Database/dead_courier_talk.md) | 자리·물건에 말 걸기(살펴보기):  살펴보기 `dead_courier` — `corpse` 그리고 꺼짐(`dead_courier_talk_done`) |
 | 대화 | [kiln_couple](../04_Dialogue_Database/kiln_couple.md) | 의 숯쟁이 도반에게 말 걸기(칸 24,64); 의 숯쟁이 메라에게 말 걸기(칸 22,65) |
-| 대화 | [recruit_isern](../04_Dialogue_Database/recruit_isern.md) | 의 이세른 몰라스에게 말 걸기(칸 58,28) — 꺼짐(`isern_recruited`) 그리고 꺼짐(`dead_isern`) |
+| 대화 | [recruit_isern_wagon](../04_Dialogue_Database/recruit_isern_wagon.md) | 의 이세른 몰라스에게 말 걸기(칸 58,28) — 꺼짐(`isern_recruited`) 그리고 꺼짐(`dead_isern`) |
 | 컷신 | [ember_arrive](../06_Event_Database/cutscenes.md#ember_arrive) | {"arrive": true} |
 | 컷신 | [ember_ashcloaks](../06_Event_Database/cutscenes.md#ember_ashcloaks) | {"zone": "ambush"} |
 
@@ -280,7 +280,7 @@
 | [재 망토](../05_Quest_Database/mq_ashcloak.md) | 퀘스트 단계 ambush, 퀘스트 단계 fled, 퀘스트 단계 slain, 퀘스트 단계 truce, 퀘스트 시작 |
 | [반해 낙인](../05_Quest_Database/mq_halfsun.md) | 퀘스트 단계 name |
 | [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) | 퀘스트 시작 |
-| [감시탑의 비문](../05_Quest_Database/watch_inscription.md) | 퀘스트 단계 joined, 퀘스트 단계 rune, 퀘스트 단계 scholar |
+| [떼어 간 석 줄](../05_Quest_Database/watch_inscription.md) | 퀘스트 단계 wagon (완료), 퀘스트 시작 |
 
 ## 찾을 수 있는 아이템
 

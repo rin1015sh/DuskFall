@@ -15,8 +15,8 @@
 | 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
-| 완료 확인 | 줄거리 시뮬레이션 alt, dead, leave, x_rite, x_walk에서 완료 깃발이 켜짐 |
-| 원본 | `data/content/quests.json:398` |
+| 완료 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, x_rite, x_walk에서 완료 깃발이 켜짐 |
+| 원본 | `data/content/quests.json:445` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
 
@@ -32,36 +32,37 @@ flowchart TD
   classDef bad fill:#fff2b8,stroke:#b08a00,stroke-dasharray:4 3,color:#111;
   classDef next fill:#e8def5,stroke:#6a4a9a,color:#111;
   Q(["퀘스트 시작<br/>하루를 닫는 노래"])
-  p1["브루나 오스케<br/>대화 recruit_bruna/song_success<br/>(노래를 따라 부른다)<br/>판정 종교(지능) DC 13 성공"]:::src
-  p2["브루나 오스케<br/>대화 recruit_bruna/after_fight<br/>다 눕혔어요. 이제 삽 내려놔도 돼요."]:::src
+  p1["브루나 오스케<br/>대화 recruit_bruna/join<br/>이제 갈 수 있겠어요?"]:::src
+  p2["브루나 오스케<br/>대화 recruit_bruna_camp/cold<br/>맞아요. 내가 했어요. 변명은 안 할게요."]:::src
+  p3["브루나 오스케<br/>대화 recruit_bruna_camp/join<br/>이제 같이 가요."]:::src
   s_brewery["브루나의 꿈: 동생 헤다와 양조장 '하루 끝'."]
-  p3["브루나 오스케<br/>대화 camp_bruna_act1/dream<br/>사제 말고, 하고 싶은 거 있어요?"]:::src
+  p4["브루나 오스케<br/>대화 camp_bruna_act1/dream<br/>사제 말고, 하고 싶은 거 있어요?"]:::src
   s_answered["브루나가 기도하자 올루네가 아닌 목소리가 대답했다. 미오의 열…"]
-  p4["미오의 어머니<br/>대화 bruna_mio/answered<br/>불러요, 브루나. 누구든 간에 애부터 살려야…"]:::src
+  p5["미오의 어머니<br/>대화 bruna_mio/answered<br/>불러요, 브루나. 누구든 간에 애부터 살려야…"]:::src
   s_refused["올루네가 아닌 목소리가 돕겠다고 했다. 브루나는 부르지 않았다…"]
-  p5["미오의 어머니<br/>대화 bruna_mio/refused_ok<br/>천은 제가 짤게요. 한숨이라도 자 둬요.<br/>판정 의학(지혜) DC 14 성공"]:::src
-  p6["미오의 어머니<br/>대화 bruna_mio/refused_long<br/>천은 제가 짤게요. 한숨이라도 자 둬요.<br/>판정 의학(지혜) DC 14 실패"]:::src
+  p6["미오의 어머니<br/>대화 bruna_mio/refused_ok<br/>천은 제가 짤게요. 한숨이라도 자 둬요.<br/>판정 의학(지혜) DC 14 성공"]:::src
+  p7["미오의 어머니<br/>대화 bruna_mio/refused_long<br/>천은 제가 짤게요. 한숨이라도 자 둬요.<br/>판정 의학(지혜) DC 14 실패"]:::src
   s_left["브루나가 떠났다. '난 사람을 묻는 사람이에요.' 그 말을 남…"]
-  p7["브루나 오스케<br/>대화 camp_bruna_act1/leaving<br/>브루나, 짐은 왜 싸요?"]:::src
+  p8["브루나 오스케<br/>대화 camp_bruna_act1/leaving<br/>브루나, 짐은 왜 싸요?"]:::src
   s_released["브루나가 올루네를 편히 보냈다. 이제 신 없는 사제다."]
-  p8["올루네<br/>대화 olune_last/released<br/>편히 보내 드려요, 브루나. 당신 일이잖아요…"]:::src
+  p9["올루네<br/>대화 olune_last/released<br/>편히 보내 드려요, 브루나. 당신 일이잖아요…"]:::src
   s_mantle["올루네의 마지막 빛이 브루나 안에 깃들었다."]
-  p9["올루네<br/>대화 olune_last/mantle<br/>마지막 빛을 받아요, 브루나. 누군가는 이어…"]:::src
+  p10["올루네<br/>대화 olune_last/mantle<br/>마지막 빛을 받아요, 브루나. 누군가는 이어…"]:::src
   s_voice["브루나가 목소리를 받아들였다."]
-  p10["올루네<br/>대화 olune_last/embraced<br/>그 목소리는 대답이라도 해 줬잖아요. 받아들…"]:::src
+  p11["올루네<br/>대화 olune_last/embraced<br/>그 목소리는 대답이라도 해 줬잖아요. 받아들…"]:::src
   s_rang(["완료<br/>마지막 해넘이에 브루나가 종을 쳤다. 15년 만에."]):::done
-  p11["브루나 오스케<br/>대화 bruna_bell/rang<br/>쳐요, 브루나."]:::src
+  p12["브루나 오스케<br/>대화 bruna_bell/rang<br/>쳐요, 브루나."]:::src
   s_putdown["대사제 브루나가 종을 떨어뜨렸다. '하루 끝이었어요.'"]
-  p12["브루나 오스케<br/>대화 bruna_high_priest/brewery<br/>양조장 이름이 뭐였죠?<br/>판정 설득(매력) DC 15 성공"]:::src
+  p13["브루나 오스케<br/>대화 bruna_high_priest/brewery<br/>양조장 이름이 뭐였죠?<br/>판정 설득(매력) DC 15 성공"]:::src
   s_silent(["완료<br/>브루나는 종을 치지 않았다."]):::done
-  p13["브루나 오스케<br/>대화 bruna_bell/silent<br/>치지 말아요."]:::src
+  p14["브루나 오스케<br/>대화 bruna_bell/silent<br/>치지 말아요."]:::src
   s_end_bruna_put_down_bell(["완료<br/>대사제 브루나가 종을 내려놓았다."]):::done
   s_end_bruna_left(["완료<br/>브루나는 피난민을 넘긴 밤에 떠났다."]):::done
   s_end_hp_fought(["완료<br/>4층 예배당에서 대사제 브루나와 싸웠다."]):::done
-  p14["해시계탑의 브루나 오스케( high_priest_bruna )<br/> high_priest_bruna  죽음"]:::src
-  Q -.-> p11
-  Q -.-> p13
-  Q -.-> p3
+  p15["해시계탑의 브루나 오스케( high_priest_bruna )<br/> high_priest_bruna  죽음"]:::src
+  Q -.-> p10
+  Q -.-> p12
+  Q -.-> p14
   Q -.-> p4
   Q -.-> p5
   Q -.-> p6
@@ -69,33 +70,35 @@ flowchart TD
   Q -.-> p8
   Q -.-> p9
   p1 --> Q
-  p10 --> s_voice
-  p11 --> s_rang
-  p12 --> s_end_bruna_put_down_bell
-  p12 --> s_putdown
-  p13 --> s_silent
-  p14 --> s_end_hp_fought
+  p10 --> s_mantle
+  p11 --> s_voice
+  p12 --> s_rang
+  p13 --> s_end_bruna_put_down_bell
+  p13 --> s_putdown
+  p14 --> s_silent
+  p15 --> s_end_hp_fought
   p2 --> Q
-  p3 --> s_brewery
-  p4 --> s_answered
-  p5 --> s_refused
+  p3 --> Q
+  p4 --> s_brewery
+  p5 --> s_answered
   p6 --> s_refused
-  p7 --> s_end_bruna_left
-  p7 --> s_left
-  p8 --> s_released
-  p9 --> s_mantle
-  s_answered -. "bruna_voice_answered" .-> p10
-  s_brewery -. "bruna_told_brewery" .-> p12
-  s_voice -. "bruna_voice_embraced" .-> p12
-  s_voice -. "bruna_voice_embraced" .-> p14
+  p7 --> s_refused
+  p8 --> s_end_bruna_left
+  p8 --> s_left
+  p9 --> s_released
+  s_answered -. "bruna_voice_answered" .-> p11
+  s_brewery -. "bruna_told_brewery" .-> p13
+  s_voice -. "bruna_voice_embraced" .-> p13
+  s_voice -. "bruna_voice_embraced" .-> p15
 ```
 
 ## 시작 조건
 
 **`bruna_recruited`**
 
-- 대화 [recruit_bruna/song_success](../04_Dialogue_Database/recruit_bruna.md#node-song_success) 「(노래를 따라 부른다)」 (조건 `knows_olune`; 종교(지능) DC 13 성공) · `data/dialogues/recruit_bruna.json:310`
-- 대화 [recruit_bruna/after_fight](../04_Dialogue_Database/recruit_bruna.md#node-after_fight) 「다 눕혔어요. 이제 삽 내려놔도 돼요.」 (조건 `bruna_fight_together`) · `data/dialogues/recruit_bruna.json:345`
+- 대화 [recruit_bruna/join](../04_Dialogue_Database/recruit_bruna.md#node-join) 「이제 갈 수 있겠어요?」 (조건 (`bruna_names_given` 또는 `bruna_graves_minded`) 그리고 꺼짐([마음이 상함(호감 0 미만): bruna])) · `data/dialogues/recruit_bruna.json:91`
+- 대화 [recruit_bruna_camp/cold](../04_Dialogue_Database/recruit_bruna_camp.md#node-cold) 「맞아요. 내가 했어요. 변명은 안 할게요.」 (조건 [마음이 상함(호감 0 미만): bruna]) · `data/dialogues/recruit_bruna_camp.json:33`
+- 대화 [recruit_bruna_camp/join](../04_Dialogue_Database/recruit_bruna_camp.md#node-join) 「이제 같이 가요.」 (조건 `bruna_names_found` 그리고 `bruna_asked` 그리고 꺼짐(`bruna_names_given`) 그리고 꺼짐([마음이 상함(호감 0 미만): bruna])) · `data/dialogues/recruit_bruna_camp.json:35`
 
 ## 단계와 풀이 길
 
@@ -120,7 +123,7 @@ flowchart TD
 
 - 대화 [bruna_mio/answered](../04_Dialogue_Database/bruna_mio.md#node-answered) 「불러요, 브루나. 누구든 간에 애부터 살려야죠.」 (조건 [동행: bruna]) → [`bruna_voice_answered`](../10_World_State_and_Flags/flags_abc.md#bruna_voice_answered) · `data/dialogues/bruna_mio.json:90`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +50(맵별 배율 적용)
-- 시뮬레이션에서 켜짐: x_walk
+- 시뮬레이션에서 켜짐: leave, x_walk
 
 ### refused
 
@@ -133,7 +136,7 @@ flowchart TD
 - 대화 [bruna_mio/refused_ok](../04_Dialogue_Database/bruna_mio.md#node-refused_ok) 「천은 제가 짤게요. 한숨이라도 자 둬요.」 (조건 [동행: bruna]; 의학(지혜) DC 14 성공) → [`bruna_voice_refused`](../10_World_State_and_Flags/flags_abc.md#bruna_voice_refused) · `data/dialogues/bruna_mio.json:109`
 - 대화 [bruna_mio/refused_long](../04_Dialogue_Database/bruna_mio.md#node-refused_long) 「천은 제가 짤게요. 한숨이라도 자 둬요.」 (조건 [동행: bruna]; 의학(지혜) DC 14 실패) → [`bruna_voice_refused`](../10_World_State_and_Flags/flags_abc.md#bruna_voice_refused) · `data/dialogues/bruna_mio.json:127`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +50(맵별 배율 적용)
-- 시뮬레이션에서 켜짐: alt, dead, x_rite
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, seat, x_erase, x_rite
 
 ### left
 
@@ -156,7 +159,7 @@ flowchart TD
 
 - 대화 [olune_last/released](../04_Dialogue_Database/olune_last.md#node-released) 「편히 보내 드려요, 브루나. 당신 일이잖아요.」 (조건 [동행: bruna]) → [`bruna_goddess_released`](../10_World_State_and_Flags/flags_abc.md#bruna_goddess_released) · `data/dialogues/olune_last.json:35`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +300(맵별 배율 적용)
-- 시뮬레이션에서 켜짐: dead
+- 시뮬레이션에서 켜짐: black, dead, fight, king, seat
 
 ### mantle
 
@@ -190,7 +193,7 @@ flowchart TD
 조건: 깃발 `bruna_rang_bell`
 
 - 대화 [bruna_bell/rang](../04_Dialogue_Database/bruna_bell.md#node-rang) 「쳐요, 브루나.」 → [`bruna_rang_bell`](../10_World_State_and_Flags/flags_abc.md#bruna_rang_bell) · `data/dialogues/bruna_bell.json:52`
-- 시뮬레이션에서 켜짐: alt, dead, x_rite
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, min, min_fight, seat, side, side_fight, x_rite
 
 ### putdown
 

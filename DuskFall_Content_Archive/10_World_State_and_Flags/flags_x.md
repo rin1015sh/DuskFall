@@ -1,13 +1,12 @@
 # 깃발 — 구역 정리·배경 목표
 
-63개
+65개
 
 ## goal:decipher_text
 
 배경 목표 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 머리 없는 석상 `tower_statue` (살펴보기) · `data/maps/ashbrook_vale.json:933`
-- 켬: [무너진 초소](../02_World_and_Maps/fallen_watch.md) 살펴보기 벽의 낡은 문자 `cave_runes` (살펴보기) · `data/maps/fallen_watch.json:212`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 머리 없는 석상 `tower_statue` (살펴보기) · `data/maps/ashbrook_vale.json:994`
 - 바꾸는 것 없음
 
 ## zone_cleared:ambush
@@ -94,21 +93,6 @@
 - 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 구역 버섯 숲 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/greyear_warren.json:16`
 - 바꾸는 것 없음
 
-## zone_cleared:cave
-
-구역 정리 · **구현 완료** · 시뮬레이션에서 켜지지 않음
-
-- 켬: [무너진 초소](../02_World_and_Maps/fallen_watch.md) 구역 고블린 동굴 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/fallen_watch.json:87`
-- 바꿈: 퀘스트 [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md) — 퀘스트 단계 cave (완료)
-- 바꿈: 퀘스트 [감시탑의 비문](../05_Quest_Database/watch_inscription.md) — 퀘스트 단계 cave (완료)
-
-## zone_cleared:clearing
-
-구역 정리 · **구현 완료** · 시뮬레이션에서 켜지지 않음
-
-- 켬: [무너진 초소](../02_World_and_Maps/fallen_watch.md) 구역 clearing (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/fallen_watch.json:87`
-- 바꿈: 퀘스트 [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md) — 퀘스트 단계 clearing
-
 ## zone_cleared:cloister
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
@@ -142,7 +126,7 @@
 
 구역 정리 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 불탄 농가 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:681`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 불탄 농가 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:724`
 - 바꿈: 퀘스트 [잿개울 골짜기의 짐승들](../05_Quest_Database/ashbrook_beasts.md) — 퀘스트 단계 farm
 
 ## zone_cleared:festival_street
@@ -205,8 +189,15 @@
 
 구역 정리 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 거미 숲 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:680`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 거미 숲 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:723`
 - 바꿈: 퀘스트 [잿개울 골짜기의 짐승들](../05_Quest_Database/ashbrook_beasts.md) — 퀘스트 단계 grove (완료)
+
+## zone_cleared:guardroom
+
+구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) 구역 수금꾼의 방 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/tithe_cells.json:110`
+- 바꾸는 것 없음
 
 ## zone_cleared:hall
 
@@ -233,7 +224,7 @@
 
 구역 정리 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 고블린 움푹 땅 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:679`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 고블린 움푹 땅 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:722`
 - 바꿈: 퀘스트 [움푹 땅의 회색귀](../05_Quest_Database/ashbrook_hollow.md) — 퀘스트 단계 cleared (완료)
 
 ## zone_cleared:lamps
@@ -286,6 +277,13 @@
 - 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 구역 천문원 구역 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/calledan.json:1417`
 - 바꾸는 것 없음
 
+## zone_cleared:oil_store
+
+구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) 구역 기름 창고 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/tithe_cells.json:112`
+- 바꾸는 것 없음
+
 ## zone_cleared:plaza
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
@@ -328,12 +326,26 @@
 - 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 구역 기운 갑판 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/starwreck.json:310`
 - 바꾸는 것 없음
 
+## zone_cleared:shrine
+
+구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 길가 사당 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:735`
+- 바꾸는 것 없음
+
 ## zone_cleared:sift_hall
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
 - 켬: [하루장터](../02_World_and_Maps/lent_market.md) 구역 체질장 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/lent_market.json:11`
 - 바꾸는 것 없음
+
+## zone_cleared:south_road
+
+구역 정리 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 south_road (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:729`
+- 바꿈: 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 단계 clear (완료)
 
 ## zone_cleared:square
 
@@ -368,14 +380,14 @@
 
 구역 정리 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 다리 통행소 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:687`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 다리 통행소 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:731`
 - 바꿈: 퀘스트 [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md) — 퀘스트 단계 toll_cleared
 
 ## zone_cleared:tower
 
 구역 정리 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 무너진 감시탑 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:682`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 무너진 감시탑 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:725`
 - 바꿈: 퀘스트 [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md) — 퀘스트 단계 tower (완료)
 
 ## zone_cleared:tower_stair

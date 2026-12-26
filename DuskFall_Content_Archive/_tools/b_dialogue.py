@@ -11,6 +11,9 @@ def triggers(c, i):
         for sp in md_['spawns']:
             if sp.get('dialogue') == i:
                 out.append(dict(type='npc', map=m, npc=sp['id'], person=c.by_spawn.get((m, sp['id'])), cell=sp['cell'], requires=sp.get('when', []), src=find_line(c.db.msrc[m], sp['id'])))
+            for po in sp.get('posts', []):  # 이야기에 따라 옮겨 선 자리의 대화(posts)
+                if po.get('dialogue') == i:
+                    out.append(dict(type='npc', map=m, npc=sp['id'], person=c.by_spawn.get((m, sp['id'])), cell=po['cell'], requires=sp.get('when', []) + po.get('when', []), src=find_line(c.db.msrc[m], po['dialogue'])))
     for k in TR:
         if k in d:
             for j, e in enumerate(d[k] if isinstance(d[k], list) else [d[k]]):

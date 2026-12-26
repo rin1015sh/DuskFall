@@ -14,12 +14,12 @@
 | 거래 | 없음 |
 | 죽을 수 있는가 | 생물로 배치되어 공격할 수 있다(중립이면 범죄로 처리 — `scripts/rules/law.gd`). 죽으면 [`dead_per_neighbor`](../10_World_State_and_Flags/flags_def.md#dead_per_neighbor)이(가) 켜진다. |
 | 관련 퀘스트 | 없음 |
-| 실행 확인 | 줄거리 시뮬레이션 alt, black, x_erase |
+| 실행 확인 | 줄거리 시뮬레이션 alt, black, talk, x_erase |
 
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 
 - 금지**: 소문 전달 같은 이웃 아주머니 말투(지금 `calledan_inn_orel`). `docs/story/VOICE_GUIDE.md:302`
-- 등장: 로웨나 마르로우(하플링 평민, friendly, 세력 `house`), 그녀의 '새 가족'(멈춘 평화 속 이웃들), 저녁의 집 수사 1 `docs/story/companions.md:157`
+- 등장: 로웨나 마르로우(하플링 평민, friendly, 세력 `house`), 그녀의 '새 가족'(멈춘 평화 속 이웃들), 저녁의 집 수사 1 `docs/story/companions.md:160`
 - · 전투 · 증원·전리품·정예 보정, 전설적 행동, 함께 싸우는 이웃, 물러나는 적, 빠져나가기, 도는 그림자·무너지는 바닥 · **버티기**(정해진 라운드를 견디면 끝) → `holds` · `docs/content_expansion/DESIGN.md:11`
 - · 3 · 건져 올린 몫 `sq_salvage` · 종골 · 세력 갈등·협상 · 빼앗긴 수문 손잡이 · 몫을 나눔 / 훔침 / 싸움 · 인양꾼이 이웃이 되거나 사라짐 · 인양꾼의 갈고리 · `docs/content_expansion/DESIGN.md:68`
 

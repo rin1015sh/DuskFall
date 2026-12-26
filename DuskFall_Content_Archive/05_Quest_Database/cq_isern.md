@@ -10,13 +10,13 @@
 | 상태 | **구현 완료** |
 | 시작하게 하는 인물 | [이세른 몰라스](../03_NPC_Database/isern.md) |
 | 관련 인물 | [이세른 몰라스](../03_NPC_Database/isern.md), [마렌](../03_NPC_Database/maren.md), [베스페론](../03_NPC_Database/vesperon.md) |
-| 맵 | [언덕길](../02_World_and_Maps/ember_road.md), [무너진 초소](../02_World_and_Maps/fallen_watch.md), [옛 천문관](../02_World_and_Maps/old_observatory.md), [해시계탑](../02_World_and_Maps/gnomon.md) |
+| 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [언덕길](../02_World_and_Maps/ember_road.md), [옛 천문관](../02_World_and_Maps/old_observatory.md), [해시계탑](../02_World_and_Maps/gnomon.md) |
 | 끝나는 단계 | `reversed`, `heir`, `fled`, `end_isern_made_anchor`, `end_isern_left` |
 | 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
-| 완료 확인 | 줄거리 시뮬레이션 fight, king, leave, min, min_fight, seat, side, side_fight, talk, x_erase, x_rite, x_walk에서 완료 깃발이 켜짐 |
-| 원본 | `data/content/quests.json:373` |
+| 완료 확인 | 줄거리 시뮬레이션 fight, king, leave, seat, talk, x_erase, x_rite, x_walk에서 완료 깃발이 켜짐 |
+| 원본 | `data/content/quests.json:420` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
 
@@ -32,9 +32,9 @@ flowchart TD
   classDef bad fill:#fff2b8,stroke:#b08a00,stroke-dasharray:4 3,color:#111;
   classDef next fill:#e8def5,stroke:#6a4a9a,color:#111;
   Q(["퀘스트 시작<br/>부치지 못한 편지"])
-  p1["이세른 몰라스<br/>대화 recruit_isern/impressed<br/>그 셋째 줄, 경고문이 아니라 순찰 기록이에…<br/>판정 역사(지능) DC 14 성공"]:::src
-  p2["이세른 몰라스<br/>대화 recruit_isern/rune<br/>비문 끝의 문양, 제 손에 있는 거랑 같아요…"]:::src
-  p3["이세른 몰라스<br/>대화 recruit_isern/join<br/>동굴 벽에 더 오래된 글이 있다던데요. 거긴…<br/>판정 설득(매력) DC 12 성공"]:::src
+  p1["이세른 몰라스<br/>대화 recruit_isern/whole<br/>세 줄이 다 모였어요. 이제 뭐라고 읽혀요?"]:::src
+  p2["이세른 몰라스<br/>대화 recruit_isern_wagon/join<br/>같은 방향이네요. 우연히."]:::src
+  p3["이세른 몰라스<br/>대화 recruit_isern_wagon/join_cold<br/>표석에서 지어낸 말, 미안했어요. 같이 가요…"]:::src
   s_maren["편지는 마렌에게 쓰는 것이다. 수도에 두고 온 류트 연주자. …"]
   p4["이세른 몰라스<br/>대화 camp_isern_act1/maren<br/>누구한테 쓰는 편지예요?"]:::src
   s_pressed["불탄 마차의 계산서는 이세른의 필체였다. 쓴 기억은 없다고 한…"]
@@ -104,9 +104,9 @@ flowchart TD
 
 **`isern_recruited`**
 
-- 대화 [recruit_isern/impressed](../04_Dialogue_Database/recruit_isern.md#node-impressed) 「그 셋째 줄, 경고문이 아니라 순찰 기록이에요.」 (역사(지능) DC 14 성공) · `data/dialogues/recruit_isern.json:132`
-- 대화 [recruit_isern/rune](../04_Dialogue_Database/recruit_isern.md#node-rune) 「비문 끝의 문양, 제 손에 있는 거랑 같아요.」 (조건 `inscription_dusk_rune`) · `data/dialogues/recruit_isern.json:172`
-- 대화 [recruit_isern/join](../04_Dialogue_Database/recruit_isern.md#node-join) 「동굴 벽에 더 오래된 글이 있다던데요. 거긴 혼자 못 들어가잖아요.」 (설득(매력) DC 12 성공) · `data/dialogues/recruit_isern.json:234`
+- 대화 [recruit_isern/whole](../04_Dialogue_Database/recruit_isern.md#node-whole) 「세 줄이 다 모였어요. 이제 뭐라고 읽혀요?」 (조건 `isern_got_shrine` 그리고 `isern_got_farm` 그리고 `isern_got_bridge` 그리고 꺼짐([마음이 상함(호감 0 미만): isern])) · `data/dialogues/recruit_isern.json:80`
+- 대화 [recruit_isern_wagon/join](../04_Dialogue_Database/recruit_isern_wagon.md#node-join) 「같은 방향이네요. 우연히.」 (조건 `wreck_calc_found` 그리고 꺼짐([마음이 상함(호감 0 미만): isern])) · `data/dialogues/recruit_isern_wagon.json:29`
+- 대화 [recruit_isern_wagon/join_cold](../04_Dialogue_Database/recruit_isern_wagon.md#node-join_cold) 「표석에서 지어낸 말, 미안했어요. 같이 가요.」 (조건 `wreck_calc_found` 그리고 [마음이 상함(호감 0 미만): isern] 그리고 `isern_lied`) · `data/dialogues/recruit_isern_wagon.json:30`
 
 ## 단계와 풀이 길
 
@@ -244,7 +244,7 @@ flowchart TD
 조건: 깃발 `isern_took_heir`
 
 - 대화 [isern_maren/heir](../04_Dialogue_Database/isern_maren.md#node-heir) 「왕의 제안을 받아들여요.」 (조건 [동행: isern]) → [`isern_took_heir`](../10_World_State_and_Flags/flags_ghij.md#isern_took_heir) · `data/dialogues/isern_maren.json:197`
-- 시뮬레이션에서 켜짐: fight, king, min, min_fight, seat, side, side_fight, talk, x_erase, x_walk
+- 시뮬레이션에서 켜짐: fight, king, seat, talk, x_erase, x_walk
 
 ### anchor
 

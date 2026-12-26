@@ -71,12 +71,12 @@ flowchart TD
 |---|---|---|---|---|---|
 | 1 | (이름의 책을 내민다) 읽어 줄 이름이 있어요. | [이름의 책: unread] | → [names](#node-names) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, x_erase) · 엔진 실행 | `20` |
 | 2 | 브루나, 짐은 왜 싸요? | `act1_refugees_given` | → [leaving](#node-leaving) | 구현 완료 — 줄거리 시뮬레이션(leave) · 엔진 실행 | `20` |
-| 3 | 그 목소리, 누구예요? | `bruna_voice_answered` | → [voice](#node-voice) | 구현 완료 — 줄거리 시뮬레이션(x_walk) · 엔진 실행 | `20` |
-| 4 | 부르지 말라고 해서 미안해요. 힘들었죠? | `bruna_voice_refused` | → [refused](#node-refused) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, x_rite) · 엔진 실행 | `20` |
+| 3 | 그 목소리, 누구예요? | `bruna_voice_answered` | → [voice](#node-voice) | 구현 완료 — 줄거리 시뮬레이션(leave, x_walk) · 엔진 실행 | `20` |
+| 4 | 부르지 말라고 해서 미안해요. 힘들었죠? | `bruna_voice_refused` | → [refused](#node-refused) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, seat, x_erase, x_rite) · 엔진 실행 | `20` |
 | 5 | 올루네는 어떤 신이에요? | — | → [olune](#node-olune) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `20` |
 | 6 | 사제 말고, 하고 싶은 거 있어요? | — | → [dream](#node-dream) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `20` |
 | 7 | 종은 왜 안 울려요? | — | → [bell](#node-bell) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `20` |
-| 8 | 잘 자요. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `20` |
+| 8 | 잘 자요. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `20` |
 
 ### node voice
 
@@ -86,7 +86,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 애는 나았어요. | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(x_walk) · 엔진 실행 | `28` |
+| 1 | 애는 나았어요. | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(leave, x_walk) · 엔진 실행 | `28` |
 
 ### node refused
 
@@ -96,7 +96,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 욕은 하셔도 돼요. | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, x_rite) · 엔진 실행 | `44` |
+| 1 | 욕은 하셔도 돼요. | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, seat, x_erase, x_rite) · 엔진 실행 | `44` |
 
 ### node olune
 

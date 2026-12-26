@@ -268,6 +268,7 @@
 
 | 퀘스트 | 여기서 진행되는 단계 |
 |---|---|
+| [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) | 퀘스트 시작 |
 | [회색귀의 옛 굴](../05_Quest_Database/sq_greyear_warren.md) | 퀘스트 단계 brother, 퀘스트 단계 cleared (완료), 퀘스트 단계 end_resettled (완료), 퀘스트 단계 end_sold (완료), 퀘스트 단계 grushak_waits, 퀘스트 단계 map, 퀘스트 단계 resettled, 퀘스트 단계 starved, 퀘스트 시작 |
 | [어미버섯](../05_Quest_Database/sq_mother_cap.md) | 퀘스트 단계 asleep (완료), 퀘스트 단계 burned_lost (완료), 퀘스트 단계 burned_safe (완료), 퀘스트 단계 kids, 퀘스트 단계 moved, 퀘스트 단계 roots, 퀘스트 단계 spared (완료), 퀘스트 단계 three, 퀘스트 시작 |
 

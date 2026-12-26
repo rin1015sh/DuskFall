@@ -4,7 +4,7 @@ import rel, again
 from b_dialogue import lab
 
 HEAD = ['  classDef dlg fill:#eef1f6,stroke:#66728a,color:#111;', '  classDef flag fill:#fdf0d0,stroke:#a07a20,color:#111;', '  classDef quest fill:#d8efd8,stroke:#3a7a3a,color:#111;', '  classDef epi fill:#e8def5,stroke:#6a4a9a,color:#111;', '  classDef fight fill:#f3d6d2,stroke:#a03a30,color:#111;', '  classDef map fill:#dfeaf0,stroke:#33606f,color:#111;']
-SPINE = ['fallen_watch', 'ashbrook_vale', 'ember_road', 'vartan_march', 'amber_fields', 'house_of_evening', 'old_observatory', 'seventh_gate', 'olune_sanctum', 'amber_garden', 'calledan', 'gnomon']
+SPINE = ['tithe_cells', 'ashbrook_vale', 'ember_road', 'vartan_march', 'amber_fields', 'house_of_evening', 'old_observatory', 'seventh_gate', 'olune_sanctum', 'amber_garden', 'calledan', 'gnomon']
 SIDE = ['drowned_bells', 'greyear_warren', 'lent_market', 'lightless_gaol', 'noonhold', 'starwreck', 'vartan_swallowed']
 GNAME = ['십일조의 밤: 피난민', '회색귀 골짜기: 고블린', '잿빛 망토의 매복', '저녁의 집', '일곱째 닻', '올루네의 끝', '정원의 베스페론', '첫 꿈의 표식', '셋째 꿈의 표식', '넷째 꿈의 표식', '칼레단 광장의 편', '여벌 닻', '이세른과 마렌', '마지막 종', '세상의 끝모습']
 

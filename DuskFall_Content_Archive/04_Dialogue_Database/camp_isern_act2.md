@@ -70,7 +70,7 @@ flowchart TD
 | 3 | 그 노인이 당신을 가장 좋은 학생이라고 불렀죠. | `vesperon_met` | → [student](#node-student) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `48` |
 | 4 | 당신도 공범이에요. 아침이 되면 모두에게 말하겠어요. | `isern_memory_restored` | → [accuse](#node-accuse) | 구현 완료 — 줄거리 시뮬레이션(leave) · 엔진 실행 | `58` |
 | 5 | 명상할 때는 뭘 봐요? | — | → [daily](#node-daily) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `68` |
-| 6 | 쉬어요. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, leave, min, min_fight, seat, side, side_fight, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `75` |
+| 6 | 쉬어요. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `75` |
 
 ### node restored
 

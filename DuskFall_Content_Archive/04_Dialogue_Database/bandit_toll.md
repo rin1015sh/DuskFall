@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [통행소 산적](../03_NPC_Database/ashbrook_vale__toll_boss.md)에게 말 걸기(칸 73,72) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:83` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [통행소 산적](../03_NPC_Database/ashbrook_vale__toll_boss.md)에게 말 걸기(칸 73,72) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:91` |
 
 ## 시작 노드
 
@@ -72,7 +72,7 @@ flowchart TD
 
 `data/dialogues/bandit_toll.json:10` · 화자 통행소 산적
 
-> 「[grin][shout]어이, 거기 서.[/shout] 이 다리가 공짜로 보이냐? 한 놈에 금화 열 닢, 넷이면 마흔. 깎아 달란 놈은 물에 던진다.[/grin]」
+> 「[grin][shout]어이, 거기 서.[/shout] 이 다리가 공짜로 보이냐? 혼자든 떼거리든 금화 마흔 닢. 깎아 달란 놈은 물에 던진다.[/grin]」
 
 자동 판정(숨은 굴림) 통찰 DC 12 성공 → 태그 [`fears_captain`](../10_World_State_and_Flags/flags_def.md#fears_captain), 덧붙는 글:
 
@@ -81,10 +81,10 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 물이 이렇게 얕은데 다리값을 내라고? 하류로 돌아가면 한 푼도 못 받을 텐데. | 🎲 설득(매력) DC 15 | 성공 → [let_pass](#node-let_pass)<br>실패 → [angry](#node-angry)<br>실패 대답: 「하류? 그래, 가 봐. 물에 허리까지 잠겨서 창 피하는 재주 있으면. …아니다, 뭘 기다려. [shout]지금 털어 버려![/shout]」 | 구현 완료 — 엔진 실행 | `11` |
-| 2 | 탑의 두목이 우리를 불렀어. 늦으면 네 탓이라고 전할게. | `fears_captain`<br>🎲 기만(매력) DC 12 | 성공 → [scared_pass](#node-scared_pass)<br>실패 → [angry](#node-angry)<br>실패 대답: 「두목이 불렀다고? 그랬으면 우리한테 먼저 말이 내려왔지. 안 내려왔거든. 감히 두목 이름을 팔아? [shout]개자식들, 주머니째 털어 버려![/shout]」 | 구현 완료 — 줄거리 시뮬레이션(side)* · 엔진 실행 | `12` |
+| 2 | 탑의 두목이 우리를 불렀어. 늦으면 네 탓이라고 전할게. | `fears_captain`<br>🎲 기만(매력) DC 12 | 성공 → [scared_pass](#node-scared_pass)<br>실패 → [angry](#node-angry)<br>실패 대답: 「두목이 불렀다고? 그랬으면 우리한테 먼저 말이 내려왔지. 안 내려왔거든. 감히 두목 이름을 팔아? [shout]개자식들, 주머니째 털어 버려![/shout]」 | 구현 완료 — 줄거리 시뮬레이션(min, side)* · 엔진 실행 | `12` |
 | 3 | 탑 위 두목한테 맞는 게 무섭지? 두목은 저 위에 있고, 우리는 여기 있어. | `fears_captain`<br>🎲 위협(매력) DC 12 | 성공 → [flee](#node-flee)<br>실패 → [angry](#node-angry)<br>성공하면 배경 목표 달성(영감): `intimidate_foe`<br>실패 대답: 산적의 눈이 또 탑으로 올라갔다가 내려옵니다. 「[fear]그래, 무섭다. 그러니까 너희를 그냥 못 보내지. 빈손으로 올라가면 맞는 건 나거든. [shout]뭐 해, 털어![/shout][/fear]」 | 구현 완료 — 엔진 실행 | `13` |
 | 4 | 자, 받아. (금화 40닢) | 금화 40 필요 | → [paid](#node-paid) | 구현 완료 — 엔진 실행 | `14` |
-| 5 | 통행세는 칼끝으로 낼게. 누가 먼저 받을래? | — | → [fight](#node-fight) | 구현 완료 — 줄거리 시뮬레이션(side_fight) · 엔진 실행 | `15` |
+| 5 | 통행세는 칼끝으로 낼게. 누가 먼저 받을래? | — | → [fight](#node-fight) | 구현 완료 — 줄거리 시뮬레이션(min_fight, side_fight) · 엔진 실행 | `15` |
 | 6 | 창을 거꾸로 쥐었네. 수비대에서 며칠 있었어? | ([직업: fighter] 또는 [배경: soldier]) 그리고 꺼짐(`tl_spear_said`) | → [tl_spear](#node-tl_spear) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `16` |
 | 7 | 자루 셋 중에 하나가 가볍네. 두목이 세 보면 누가 맞을까? | ([직업: rogue] 또는 [배경: criminal] 또는 [배경: urchin]) 그리고 꺼짐(`tl_sack_said`)<br>🎲 조사(지능) DC 12 | 성공 → [tl_sack](#node-tl_sack)<br>실패 → [angry](#node-angry)<br>실패 대답: 「가볍다고? 어느 게? …봐, 말 못 하지. 남의 자루나 훔쳐보고 이간질까지 하네. [shout]개자식들, 주머니째 털어 버려![/shout]」 | 구현 완료 — 엔진 실행 | `17` |
 

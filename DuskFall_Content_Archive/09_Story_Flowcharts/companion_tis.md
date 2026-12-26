@@ -2,7 +2,7 @@
 
 [티스 마르로우](../03_NPC_Database/tis.md)의 합류, 개인 퀘스트, 에필로그 장면이다. 퀘스트 문서: [마지막 인사](../05_Quest_Database/cq_tis.md)
 
-화살표 글은 그 결과로 가는 가장 짧은 길에서 마지막으로 고르는 말과 그 길의 마지막 판정이다. 다른 길은 대화 문서에 있다. 화살표 33개의 근거 줄은 [story_edges.json](story_edges.json)에 있다.
+화살표 글은 그 결과로 가는 가장 짧은 길에서 마지막으로 고르는 말과 그 길의 마지막 판정이다. 다른 길은 대화 문서에 있다. 화살표 31개의 근거 줄은 [story_edges.json](story_edges.json)에 있다.
 
 ```mermaid
 flowchart LR
@@ -12,9 +12,9 @@ flowchart LR
   classDef epi fill:#e8def5,stroke:#6a4a9a,color:#111;
   classDef fight fill:#f3d6d2,stroke:#a03a30,color:#111;
   classDef map fill:#dfeaf0,stroke:#33606f,color:#111;
-  n0{"티스 마르로우<br/>recruit_tis"}:::dlg
+  n0{"티스 마르로우<br/>recruit_tis_camp"}:::dlg
   n1(["tis_recruited"]):::flag
-  n2{"티스 마르로우<br/>recruit_tis_camp"}:::dlg
+  n2{"티스 마르로우<br/>tis_road"}:::dlg
   n3{"티스 마르로우<br/>camp_tis_act1"}:::dlg
   n4(["tis_told_father"]):::flag
   n5{"과부 이다<br/>tis_ida"}:::dlg
@@ -33,18 +33,17 @@ flowchart LR
   n18(["tis_last_night_seen"]):::flag
   n19(["tis_family_together"]):::flag
   n20(["tis_last_lie"]):::flag
-  n21(["에필로그<br/>tis"]):::epi
-  n22(["에필로그<br/>tis/tis_3"]):::epi
-  n23(["에필로그<br/>tis/tis_1"]):::epi
-  n24(["에필로그<br/>tis/tis_4"]):::epi
-  n25(["에필로그<br/>tis/tis_5"]):::epi
-  n26(["에필로그<br/>tis/tis_6"]):::epi
-  n27(["에필로그<br/>tis/tis_2"]):::epi
-  n0 -->|"우리랑 가. 싫으면 지금 여기서 크게… 판정 위협(매력) DC 12"| n1
-  n0 -->|"입 다물게. 여기서 언제까지 버틸 거…"| n1
-  n0 -->|"사실 나도 저 자루 보고 왔어. 같이… 판정 기만(매력) DC 14"| n1
-  n0 -->|"네 장갑 밑에도 있네. 이 표식."| n1
-  n2 -->|"무서워서 못 살겠네. 가자."| n1
+  n21{"합류<br/>recruit_tis"}:::dlg
+  n22(["에필로그<br/>tis"]):::epi
+  n23(["에필로그<br/>tis/tis_3"]):::epi
+  n24(["에필로그<br/>tis/tis_1"]):::epi
+  n25(["에필로그<br/>tis/tis_4"]):::epi
+  n26(["에필로그<br/>tis/tis_5"]):::epi
+  n27(["에필로그<br/>tis/tis_6"]):::epi
+  n28(["에필로그<br/>tis/tis_2"]):::epi
+  n0 -->|"그 솥, 다 저으면 같이 가자."| n1
+  n2 -->|"그냥 '같이 가자' 하면 돼."| n1
+  n2 -->|"값은 나중에 정하자. 가자."| n1
   n3 -->|"목소리 흉내, 언제부터 했어?"| n4
   n5 -->|"티스, 이분한테는 사실대로 말해."| n6
   n5 -->|"이다 씨. 그 목소리가 누구 건지, …"| n6
@@ -60,21 +59,21 @@ flowchart LR
   n16 --> n18
   n16 -->|"(밖에서 서성이는 로웨나를 들여보낸다…"| n19
   n16 -->|"(말없이 곁에 선다)"| n20
-  n1 --> n21
+  n1 --> n22
   n6 -.->|"조건"| n3
   n7 -.->|"조건"| n3
   n10 -.->|"조건"| n13
   n10 -.->|"조건"| n16
-  n11 --> n22
+  n11 --> n23
   n14 -.->|"조건"| n16
-  n15 --> n23
-  n17 --> n24
+  n15 --> n24
   n17 --> n25
   n17 --> n26
-  n19 --> n24
-  n20 --> n27
+  n17 --> n27
+  n19 --> n25
+  n20 --> n28
 ```
 
 ## 이 그림의 대화
 
-[recruit_tis](../04_Dialogue_Database/recruit_tis.md), [recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md), [camp_tis_act1](../04_Dialogue_Database/camp_tis_act1.md), [tis_ida](../04_Dialogue_Database/tis_ida.md), [tis_rowena](../04_Dialogue_Database/tis_rowena.md), [camp_tis_act2](../04_Dialogue_Database/camp_tis_act2.md), [tis_last_night](../04_Dialogue_Database/tis_last_night.md)
+[recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md), [tis_road](../04_Dialogue_Database/tis_road.md), [camp_tis_act1](../04_Dialogue_Database/camp_tis_act1.md), [tis_ida](../04_Dialogue_Database/tis_ida.md), [tis_rowena](../04_Dialogue_Database/tis_rowena.md), [camp_tis_act2](../04_Dialogue_Database/camp_tis_act2.md), [tis_last_night](../04_Dialogue_Database/tis_last_night.md), [recruit_tis](../04_Dialogue_Database/recruit_tis.md)

@@ -42,6 +42,18 @@
 - 소리: `amb_dread`
 - 제목: **해시계 광장** — 꺼진 등 일곱
 
+## cells_wake
+
+[초소 지하 감방](../02_World_and_Maps/tithe_cells.md) · 초소 지하 감방에 도착하면 · `data/cutscenes/cells_wake.json:1`
+
+- 글: 당신은 길에서 붙잡혔습니다. 자루를 쓰고, 마차에 실리고, 계단을 내려왔습니다. 까닭은 아무도 말해 주지 않았습니다.
+- 글: 사흘째 밤, 땅 밑까지 [wave]꿀렁했습니다.[/wave] 땅이 흔들린 것이 아니었습니다. 흔들린 것은 [b]하늘[/b]이었습니다.
+- 소리: `thunder`
+- 글: 그리고 당신의 손등에 [gold]잿빛 반쪽 해[/gold]가 떠올랐습니다. 아프지는 않습니다.
+- 제목: **초소 지하 감방** — 해가 흔들린 밤
+
+뒤따르는 것: [`tc_prisoner`](../10_World_State_and_Flags/flags_stuv.md#tc_prisoner) → 대화 [dying_merchant/greet](../04_Dialogue_Database/dying_merchant.md#node-greet) 선택지 2; 대화 [recruit_torvan/talk](../04_Dialogue_Database/recruit_torvan.md#node-talk) 선택지 2; 대화 [recruit_torvan_march/stranger](../04_Dialogue_Database/recruit_torvan_march.md#node-stranger) 선택지 1; 대화 [torvan_graves/greet](../04_Dialogue_Database/torvan_graves.md#node-greet) 선택지 5 등 6곳
+
 ## drowned_bells_arrive
 
 [종골](../02_World_and_Maps/drowned_bells.md) · 종골에 도착하면 · `data/cutscenes/drowned_bells_arrive.json:1`
@@ -343,8 +355,24 @@
 
 [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) · 잿개울 골짜기에 도착하면 · `data/cutscenes/vale_arrive.json:1`
 
-- 글: 숲이 끝나고 골짜기가 눈앞에 열립니다.
+조건: 꺼짐(`tc_prisoner`)
+
+- 글: 그날 밤, 하늘이 한 번 [wave]꿀렁했습니다.[/wave] 아침에 보니 손등에 잿빛 반원이 있었습니다.
+- 소리: `far_bell`
+- 글: 숲길을 막고 마차 여러 대가 부서져 있습니다. 남자 하나가 고블린 넷과 마주 서 있습니다.
 - 글: 십오 년 전, 저녁이 가장 먼저 내려온 곳이 바로 여기입니다.
+- 제목: **잿개울 골짜기** — 저녁이 먼저 닿은 골짜기
+
+## vale_from_below
+
+[잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) · 잿개울 골짜기에 도착하면 · `data/cutscenes/vale_from_below.json:1`
+
+조건: `tc_prisoner`
+
+- 글: 계단 끝의 뚜껑문을 밀자 [slow]바깥 공기[/slow]가 들어옵니다. 사흘 만입니다.
+- 소리: `far_bell`
+- 글: 숲길에 마차 여러 대가 부서져 있습니다. 창살 달린 마차도 한 대 있습니다. 당신이 실려 온 마차입니다.
+- 글: 그 앞에서 남자 하나가 칼을 짚고 고블린 넷과 마주 서 있습니다.
 - 제목: **잿개울 골짜기** — 저녁이 먼저 닿은 골짜기
 
 ## vale_hollow
@@ -379,21 +407,3 @@
 - 글: 밧줄 하나에 열두 사람이 묶여 있습니다. 앞사람이 걸으면 뒷사람도 따라 걸을 수밖에 없습니다.
 - 글: 우는 사람은 하나도 없습니다. 저 너머에서는 아프지 않다고 들었기 때문입니다.
 - 제목: **헌납의 밤**
-
-## watch_arrive
-
-[무너진 초소](../02_World_and_Maps/fallen_watch.md) · 무너진 초소에 도착하면 · `data/cutscenes/watch_arrive.json:1`
-
-- 글: 그날 밤, 하늘이 한 번 [wave]꿀렁했습니다.[/wave]
-- 소리: `far_bell`
-- 소리: `thunder`
-- 제목: **무너진 초소** — 탑은 그날 밤 골짜기 위로 쓰러졌다
-
-## watch_torvan
-
-[무너진 초소](../02_World_and_Maps/fallen_watch.md) · 구역 「절벽 위」에 들어서면 · `data/cutscenes/watch_torvan.json:1`
-
-조건: 꺼짐([동행: torvan]) 그리고 꺼짐(`torvan_recruited`)
-
-- 글: 부러진 망루 위에 누군가 매달려 버티고 있습니다. 그 아래를 오우거 둘이 빙빙 돌고 있습니다.
-- 소리: `amb_dread`

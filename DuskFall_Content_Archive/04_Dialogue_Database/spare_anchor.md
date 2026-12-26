@@ -8,7 +8,7 @@
 | 맵 | [해시계탑](../02_World_and_Maps/gnomon.md) |
 | 태도 | friendly |
 | 규모 | 노드 4 · 선택지 3(조건 2, 판정 0) · 끝 3 |
-| 실행 확인 | 엔진에서 선택지 3/3 실행, 줄거리 시뮬레이션이 노드 3/4 방문 |
+| 실행 확인 | 엔진에서 선택지 3/3 실행, 줄거리 시뮬레이션이 노드 4/4 방문 |
 | 원본 | `data/dialogues/spare_anchor.json` |
 | 기획 메모(원본 note_ko) | [3-08] 해시계탑 5층 '닻의 방' — 넷째~일곱째 닻이 무너지는 중. 베스페론의 목소리: 예비 닻 하나면 시간을 번다(B3-2). |
 
@@ -54,9 +54,9 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | [이렌] 이렌. 저 빛 속에 서 줘요. | [동행: iren] | → [iren](#node-iren) | 구현 완료 — 엔진 실행 | `28` |
+| 1 | [이렌] 이렌. 저 빛 속에 서 줘요. | [동행: iren] | → [iren](#node-iren) | 구현 완료 — 줄거리 시뮬레이션(leave) · 엔진 실행 | `28` |
 | 2 | [이세른] 이세른. 저 자리를 맡아 줘요. | [동행: isern] | → [isern](#node-isern) | 구현 완료 — 줄거리 시뮬레이션(x_rite, x_walk) · 엔진 실행 | `38` |
-| 3 | 하나도 안 줘. 다들 뛰어! | — | → [none](#node-none) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase) · 엔진 실행 | `48` |
+| 3 | 하나도 안 줘. 다들 뛰어! | — | → [none](#node-none) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, min, min_fight, seat, side, side_fight, solo, talk, x_erase) · 엔진 실행 | `48` |
 
 ### node iren
 

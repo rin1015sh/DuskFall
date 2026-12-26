@@ -18,14 +18,14 @@
 
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 
-- 장소: `ashbrook_vale` / 남쪽 진입로 → farm 구역 북쪽 길가에 감독관 브렉(새 NPC 스폰) `docs/story/01_act1.md:198`
-- 등장: 감독관 브렉(인간 평민, indifferent, 세력 `vartan`) `docs/story/01_act1.md:201`
+- 장소: `ashbrook_vale` / 남쪽 진입로 → farm 구역 북쪽 길가에 감독관 브렉(새 NPC 스폰) `docs/story/01_act1.md:200`
+- 등장: 감독관 브렉(인간 평민, indifferent, 세력 `vartan`) `docs/story/01_act1.md:203`
 
 **놓인 자리와 등장 조건**
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | — | 44,88 | `brek` | 중립 | 항상 | [vartan_recruiter](../04_Dialogue_Database/vartan_recruiter.md) | `data/maps/ashbrook_vale.json:93` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | — | 44,88 | `brek` | 중립 | 항상 | [vartan_recruiter](../04_Dialogue_Database/vartan_recruiter.md) | `data/maps/ashbrook_vale.json:100` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

@@ -10,13 +10,13 @@
 | 상태 | **구현 완료** |
 | 시작하게 하는 인물 | 인물이 아닌 사건·살펴보기로 시작 |
 | 관련 인물 | [쓰러진 상인 하몬](../03_NPC_Database/hamon.md), [베스페론](../03_NPC_Database/vesperon.md), [브루나 오스케](../03_NPC_Database/bruna.md), [사이라 벨](../03_NPC_Database/sayra.md), [오렐 수사](../03_NPC_Database/orel.md), [원장 세레이 담](../03_NPC_Database/serei.md), [재망토 단장 마로크](../03_NPC_Database/marok.md), [올루네](../03_NPC_Database/olune.md), [카스 엘스](../03_NPC_Database/kas.md), [점등인 카일렌 모르](../03_NPC_Database/lamplighter.md) |
-| 맵 | [무너진 초소](../02_World_and_Maps/fallen_watch.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md), [언덕길](../02_World_and_Maps/ember_road.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md), [호박 평원](../02_World_and_Maps/amber_fields.md), [옛 천문관](../02_World_and_Maps/old_observatory.md), [호박 정원](../02_World_and_Maps/amber_garden.md), [올루네 사원](../02_World_and_Maps/olune_sanctum.md), [일곱째 관문](../02_World_and_Maps/seventh_gate.md), [해시계탑](../02_World_and_Maps/gnomon.md) |
+| 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md), [언덕길](../02_World_and_Maps/ember_road.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md), [호박 평원](../02_World_and_Maps/amber_fields.md), [옛 천문관](../02_World_and_Maps/old_observatory.md), [호박 정원](../02_World_and_Maps/amber_garden.md), [올루네 사원](../02_World_and_Maps/olune_sanctum.md), [일곱째 관문](../02_World_and_Maps/seventh_gate.md), [해시계탑](../02_World_and_Maps/gnomon.md) |
 | 끝나는 단계 | `free`, `shattered`, `caught`, `king`, `rewritten`, `away` |
 | 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
 | 완료 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk에서 완료 깃발이 켜짐 |
-| 원본 | `data/content/quests.json:5` |
+| 원본 | `data/content/quests.json:6` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
 
@@ -32,85 +32,86 @@ flowchart TD
   classDef bad fill:#fff2b8,stroke:#b08a00,stroke-dasharray:4 3,color:#111;
   classDef next fill:#e8def5,stroke:#6a4a9a,color:#111;
   Q(["퀘스트 시작<br/>반해 낙인"])
-  p1["맵 무너진 초소<br/>맵 방문"]:::src
+  p1["맵 잿개울 골짜기<br/>맵 방문"]:::src
   s_marked["습격당한 행렬의 생존자들 손등에도 같은 낙인이 있다."]
   s_healer_hint["죽어 가던 상인: 잿개울 길가 사당에 사제가 있다."]
   p2["쓰러진 상인 하몬<br/>대화 dying_merchant/wound<br/>정신 차려요. 손 치워 봐요, 상처 좀 볼게…"]:::src
   p3["쓰러진 상인 하몬<br/>대화 dying_merchant/mark<br/>이거 뭐예요? 우리 손등에 있는 거."]:::src
-  p4["무너진 초소 살펴보기 마차 위 쪽지  hamon_note "]:::src
+  p4["잿개울 골짜기 살펴보기 마차에 꽂힌 쪽지  hamon_note…"]:::src
   s_dream["꿈속 정원의 노인: '너는 아픈 게 아니라 남겨진 거다.'"]
   p5["베스페론<br/>대화 dream_garden_1/accept<br/>(손을 잡는다) 어떻게 쓰는 건지 알려 주세…"]:::src
   p6["베스페론<br/>대화 dream_garden_1/refuse<br/>(손을 뺀다) 내 것도 아닌 힘은 됐어요."]:::src
   s_handprint["장례 사제 브루나: '저녁 손자국' — 경계 쪽에서 묻어 오는…"]
-  p7["브루나 오스케<br/>대화 recruit_bruna/mark<br/>치유사를 찾고 있어요. 이 손등의 낙인 때문…"]:::src
-  p8["잿개울 골짜기 살펴보기 장례 기록장  shrine_regist…"]:::src
+  p7["브루나 오스케<br/>대화 recruit_bruna/mark<br/>치유사를 찾고 있었어요. 이 손등의 낙인 때…"]:::src
+  p8["브루나 오스케<br/>대화 recruit_bruna_camp/mark<br/>치유사를 찾고 있어요. 이 손등의 낙인 때문…"]:::src
+  p9["잿개울 골짜기 살펴보기 장례 기록장  shrine_regist…"]:::src
   s_handprint_record["사당의 장례 기록장: 이런 자국은 '저녁 손자국'이라 불린다.…"]
   s_rumor["경계 앞 바르탄 영지의 저녁의 집은 뭐든 고친다고 한다."]
-  p9["브루나 오스케<br/>대화 recruit_bruna/who<br/>그럼 누가 고칠 수 있어요?"]:::src
+  p10["브루나 오스케<br/>대화 recruit_bruna/who<br/>그럼 누가 고칠 수 있어요?"]:::src
   s_name["재 망토의 기사: 15년 전에도 이 표식이 있었다. 미친 왕 …"]
-  p10["사이라 벨<br/>대화 ashcloak_ambush/why<br/>왜 우릴 죽이려는 거예요? 우린 이게 뭔지도…"]:::src
-  p11["사이라 벨<br/>대화 ashcloak_ambush/withdraw<br/>활 내려. 다섯으로는 우리 못 막아.<br/>판정 위협(매력) DC 16 성공"]:::src
-  p12["사이라 벨<br/>대화 ashcloak_ambush/fight<br/>활 내려. 다섯으로는 우리 못 막아.<br/>판정 위협(매력) DC 16 실패"]:::src
-  p13["언덕길 살펴보기 재망토 가방  ashcloak_orders "]:::src
+  p11["사이라 벨<br/>대화 ashcloak_ambush/why<br/>왜 우릴 죽이려는 거예요? 우린 이게 뭔지도…"]:::src
+  p12["사이라 벨<br/>대화 ashcloak_ambush/withdraw<br/>활 내려. 다섯으로는 우리 못 막아.<br/>판정 위협(매력) DC 16 성공"]:::src
+  p13["사이라 벨<br/>대화 ashcloak_ambush/fight<br/>활 내려. 다섯으로는 우리 못 막아.<br/>판정 위협(매력) DC 16 실패"]:::src
+  p14["언덕길 살펴보기 재망토 가방  ashcloak_orders "]:::src
   s_cure["저녁의 집: 경계 안 본원에 가면 낙인을 거둬 준다고 한다."]
-  p14["오렐 수사<br/>대화 house_outpost/cure<br/>이 낙인을 고칠 수 있다던데요."]:::src
+  p15["오렐 수사<br/>대화 house_outpost/cure<br/>이 낙인을 고칠 수 있다던데요."]:::src
   s_seven["에셀모어가 멈춘 날, 같은 표식을 지닌 일곱이 있었다."]
-  p15["대화 eve_of_border/letter<br/>(사이라의 전령이 두고 간 편지를 편다)"]:::src
-  p16["대화 eve_of_border/hymn<br/>(이렌이 건넨 낡은 찬송집을 편다)"]:::src
-  p17["대화 eve_of_border/decree<br/>(오드릭의 서고에서 가져온 공문 꾸러미를 푼…"]:::src
-  p18["대화 eve_of_border/dream<br/>(그냥 눈을 감는다)"]:::src
+  p16["대화 eve_of_border/letter<br/>(사이라의 전령이 두고 간 편지를 편다)"]:::src
+  p17["대화 eve_of_border/hymn<br/>(이렌이 건넨 낡은 찬송집을 편다)"]:::src
+  p18["대화 eve_of_border/decree<br/>(오드릭의 서고에서 가져온 공문 꾸러미를 푼…"]:::src
+  p19["대화 eve_of_border/dream<br/>(그냥 눈을 감는다)"]:::src
   s_crossed["경계를 넘었다. 답은 저녁 안에 있다."]
-  p19["대화 border_threshold/cross<br/>넘는다. 남은 일은 여기 두고 간다."]:::src
+  p20["대화 border_threshold/cross<br/>넘는다. 남은 일은 여기 두고 간다."]:::src
   s_harvest["저녁의 집이 말한 '치료'는 낙인자를 모아 왕의 손으로 쓰는 …"]
-  p20["원장 세레이 담<br/>대화 abbess_serei/called<br/>왕께서 부르신다고요?"]:::src
-  p21["원장 세레이 담<br/>대화 abbess_serei/shelter"]:::src
+  p21["원장 세레이 담<br/>대화 abbess_serei/called<br/>왕께서 부르신다고요?"]:::src
+  p22["원장 세레이 담<br/>대화 abbess_serei/shelter"]:::src
   s_anchors["일곱 닻 — 해를 지평선에 묶은 일곱 사람. 하나가 끊어진 밤…"]
-  p22["재망토 단장 마로크<br/>대화 marok_camp/anchors<br/>닻이 뭐예요?"]:::src
-  p23["재망토 단장 마로크<br/>대화 marok_camp/son<br/>일곱째 관문에도 닻이 있어요?"]:::src
-  p24["옛 천문관 살펴보기 일곱 닻 명부  anchor_roster "]:::src
-  p25["옛 천문관 살펴보기 일곱 닻 명부  anchor_roster_…"]:::src
+  p23["재망토 단장 마로크<br/>대화 marok_camp/anchors<br/>닻이 뭐예요?"]:::src
+  p24["재망토 단장 마로크<br/>대화 marok_camp/son<br/>일곱째 관문에도 닻이 있어요?"]:::src
+  p25["옛 천문관 살펴보기 일곱 닻 명부  anchor_roster "]:::src
+  p26["옛 천문관 살펴보기 일곱 닻 명부  anchor_roster_…"]:::src
   m_knows_seven_anchors["그 밖의 1곳"]:::src
   s_goal["베스페론은 끝맺음의 여신 올루네의 자리에 앉아, 다시는 하루를…"]
-  p26["베스페론<br/>대화 garden_vesperon/why2<br/>(말없이 다음 말을 기다린다)"]:::src
-  p27["베스페론<br/>대화 garden_vesperon/defied<br/>더 들을 것 없어요. 여기서 당신을 막을 거…"]:::src
-  p28["올루네<br/>대화 olune_last/voice<br/>사제들한테 대답한 목소리, 당신은 아니죠. …"]:::src
+  p27["베스페론<br/>대화 garden_vesperon/why2<br/>(말없이 다음 말을 기다린다)"]:::src
+  p28["베스페론<br/>대화 garden_vesperon/defied<br/>더 들을 것 없어요. 여기서 당신을 막을 거…"]:::src
+  p29["올루네<br/>대화 olune_last/voice<br/>사제들한테 대답한 목소리, 당신은 아니죠. …"]:::src
   s_hastens["닻을 끊으면 해넘이가 빨라진다. 왕이 기다리는 날이 빨리 온다…"]
-  p29["카스 엘스<br/>대화 seventh_anchor/father<br/>마로크가 보냈어요. 당신을 끊어 달라고."]:::src
-  p30["카스 엘스<br/>대화 seventh_anchor/cut<br/>끊을게요. 전할 말 있어요?"]:::src
-  p31["카스 엘스<br/>대화 seventh_anchor/kept<br/>아직은 못 끊어요. 더 버텨 줘요."]:::src
-  p32["일곱째 관문의 카스 엘스( kas )<br/> kas  죽음(death_flags)"]:::src
+  p30["카스 엘스<br/>대화 seventh_anchor/father<br/>마로크가 보냈어요. 당신을 끊어 달라고."]:::src
+  p31["카스 엘스<br/>대화 seventh_anchor/cut<br/>끊을게요. 전할 말 있어요?"]:::src
+  p32["카스 엘스<br/>대화 seventh_anchor/kept<br/>아직은 못 끊어요. 더 버텨 줘요."]:::src
+  p33["일곱째 관문의 카스 엘스( kas )<br/> kas  죽음(death_flags)"]:::src
   s_bells["해시계탑의 종이 일곱 번 울리면 마지막 해넘이."]
-  p33["점등인 카일렌 모르<br/>대화 lamplighter_bells/greet"]:::src
+  p34["점등인 카일렌 모르<br/>대화 lamplighter_bells/greet"]:::src
   s_wick["이 손등의 점은 해의 심지다. 해를 잡을 손이 하나 필요하다면…"]
-  p34["점등인 카일렌 모르<br/>대화 lamplighter_bells/wick<br/>내 손의 이 점, 뭔지 알아요?"]:::src
-  p35["점등인 카일렌 모르<br/>대화 lamplighter_bells/leave<br/>할 말 다 했으면 비켜 줘요. 칼레단으로 갈…"]:::src
+  p35["점등인 카일렌 모르<br/>대화 lamplighter_bells/wick<br/>내 손의 이 점, 뭔지 알아요?"]:::src
+  p36["점등인 카일렌 모르<br/>대화 lamplighter_bells/leave<br/>할 말 다 했으면 비켜 줘요. 칼레단으로 갈…"]:::src
   s_act3["칼레단에 들어섰다. 도시 한가운데의 해시계탑까지 가야 한다."]
-  p36["대화 calledan_threshold/cross<br/>넘는다. 저녁 들판에는 다시 못 온다."]:::src
+  p37["대화 calledan_threshold/cross<br/>넘는다. 저녁 들판에는 다시 못 온다."]:::src
   s_cost["해가 그냥 지면 15년 치 끝이 한꺼번에 온다. 깨어나는 이 …"]
-  p37["올루네<br/>대화 olune_last/cost<br/>이대로 해가 지면 어떻게 돼요?"]:::src
-  p38["베스페론<br/>대화 vesperon_last/talk<br/>정원에서 당신 말을 끝까지 들었어요. 이번엔…"]:::src
-  p39["옛 천문관 살펴보기 오스렐의 계산  osrel_calc "]:::src
-  p40["옛 천문관 살펴보기 오스렐의 계산  osrel_calc_ise…"]:::src
+  p38["올루네<br/>대화 olune_last/cost<br/>이대로 해가 지면 어떻게 돼요?"]:::src
+  p39["베스페론<br/>대화 vesperon_last/talk<br/>정원에서 당신 말을 끝까지 들었어요. 이번엔…"]:::src
+  p40["옛 천문관 살펴보기 오스렐의 계산  osrel_calc "]:::src
+  p41["옛 천문관 살펴보기 오스렐의 계산  osrel_calc_ise…"]:::src
   m_knows_sunset_cost["그 밖의 1곳"]:::src
   s_free(["완료<br/>해가 졌다. 15년 만에. 별이 떴다."]):::done
-  p41["대화 last_bell/free_fell<br/>(해가 지게 둔다)"]:::src
-  p42["대화 last_bell/free_yielded<br/>(해가 지게 둔다. 늙은 왕이 이름을 읽는다…"]:::src
+  p42["대화 last_bell/free_fell<br/>(해가 지게 둔다)"]:::src
+  p43["대화 last_bell/free_yielded<br/>(해가 지게 둔다. 늙은 왕이 이름을 읽는다…"]:::src
   s_shattered(["완료<br/>해시계 바늘을 부쉈다. 칼레단이 재가 되었다."]):::done
-  p43["대화 last_bell/shatter<br/>(해시계 바늘을 부순다. 해를 붙든 것이 한…"]:::src
+  p44["대화 last_bell/shatter<br/>(해시계 바늘을 부순다. 해를 붙든 것이 한…"]:::src
   s_caught(["완료<br/>해를 잡았다. 낙인이 있는 그 손으로."]):::done
-  p44["대화 last_bell/player<br/>(해를 잡는다)"]:::src
+  p45["대화 last_bell/player<br/>(해를 잡는다)"]:::src
   s_king(["완료<br/>왕과 함께 해를 붙잡았다. 해는 다시 움직이지 않는다."]):::done
-  p45["대화 last_bell/vesperon<br/>(왕과 함께 당긴다)"]:::src
+  p46["대화 last_bell/vesperon<br/>(왕과 함께 당긴다)"]:::src
   s_rewritten(["완료<br/>지는 해를 브루나에게 보냈다. 모두에게 저녁 하나가 주어졌다."]):::done
-  p46["대화 last_bell/rewritten<br/>(이세른의 계산대로, 지는 해를 브루나에게 …"]:::src
+  p47["대화 last_bell/rewritten<br/>(이세른의 계산대로, 지는 해를 브루나에게 …"]:::src
   s_away(["완료<br/>우리는 등을 돌렸다. 등 뒤에서 일곱 번째 종이 울렸다."]):::done
-  p47["대화 gnomon_threshold/away<br/>(돌아선다. 해는 남의 손에 맡기고, 여기서…"]:::src
-  z1["이어지는 퀘스트<br/>무너진 감시탑의 고블린"]:::next
-  z2["이어지는 퀘스트<br/>감시탑의 비문"]:::next
-  z3["이어지는 퀘스트<br/>잿개울의 치유사"]:::next
-  z4["이어지는 퀘스트<br/>정원의 노인"]:::next
-  z5["이어지는 퀘스트<br/>사당의 무덤"]:::next
-  z6["이어지는 퀘스트<br/>저녁의 집"]:::next
+  p48["대화 gnomon_threshold/away<br/>(돌아선다. 해는 남의 손에 맡기고, 여기서…"]:::src
+  z1["이어지는 퀘스트<br/>밀가루 열일곱 자루"]:::next
+  z2["이어지는 퀘스트<br/>잿개울의 치유사"]:::next
+  z3["이어지는 퀘스트<br/>다리 통행소의 산적"]:::next
+  z4["이어지는 퀘스트<br/>움푹 땅의 회색귀"]:::next
+  z5["이어지는 퀘스트<br/>잿개울 골짜기의 짐승들"]:::next
+  z6["이어지는 퀘스트<br/>정원의 노인"]:::next
   Q -.-> p10
   Q -.-> p11
   Q -.-> p12
@@ -122,7 +123,7 @@ flowchart TD
   Q -.-> p18
   Q -.-> p19
   Q -.-> p2
-  Q -.-> p21
+  Q -.-> p20
   Q -.-> p22
   Q -.-> p23
   Q -.-> p24
@@ -138,7 +139,7 @@ flowchart TD
   Q -.-> p33
   Q -.-> p34
   Q -.-> p35
-  Q -.-> p37
+  Q -.-> p36
   Q -.-> p38
   Q -.-> p39
   Q -.-> p4
@@ -150,6 +151,7 @@ flowchart TD
   Q -.-> p45
   Q -.-> p46
   Q -.-> p47
+  Q -.-> p48
   Q -.-> p5
   Q -.-> p6
   Q -.-> p7
@@ -157,75 +159,77 @@ flowchart TD
   Q -.-> p9
   Q ==> z1
   Q ==> z2
+  Q ==> z3
+  Q ==> z4
+  Q ==> z5
   m_knows_seven_anchors --> s_anchors
   m_knows_sunset_cost --> s_cost
   p1 --> Q
   p1 --> s_marked
-  p10 --> s_name
+  p10 --> s_rumor
   p11 --> s_name
   p12 --> s_name
   p13 --> s_name
-  p14 --> s_cure
-  p15 --> s_seven
+  p14 --> s_name
+  p15 --> s_cure
   p16 --> s_seven
   p17 --> s_seven
   p18 --> s_seven
-  p19 --> s_crossed
+  p19 --> s_seven
   p2 --> s_healer_hint
-  p20 --> s_harvest
+  p20 --> s_crossed
   p21 --> s_harvest
-  p22 --> s_anchors
+  p22 --> s_harvest
   p23 --> s_anchors
   p24 --> s_anchors
   p25 --> s_anchors
-  p26 --> s_goal
+  p26 --> s_anchors
   p27 --> s_goal
   p28 --> s_goal
-  p29 --> s_hastens
+  p29 --> s_goal
   p3 --> s_healer_hint
   p30 --> s_hastens
   p31 --> s_hastens
   p32 --> s_hastens
-  p33 --> s_bells
-  p34 --> s_wick
+  p33 --> s_hastens
+  p34 --> s_bells
   p35 --> s_wick
-  p36 --> s_act3
-  p37 --> s_cost
+  p36 --> s_wick
+  p37 --> s_act3
   p38 --> s_cost
   p39 --> s_cost
   p4 --> s_healer_hint
   p40 --> s_cost
-  p41 --> s_free
+  p41 --> s_cost
   p42 --> s_free
-  p43 --> s_shattered
-  p44 --> s_caught
-  p45 --> s_king
-  p46 --> s_rewritten
-  p47 --> s_away
+  p43 --> s_free
+  p44 --> s_shattered
+  p45 --> s_caught
+  p46 --> s_king
+  p47 --> s_rewritten
+  p48 --> s_away
   p5 --> s_dream
   p6 --> s_dream
   p7 --> s_handprint
   p7 --> s_handprint_record
   p8 --> s_handprint
   p8 --> s_handprint_record
-  p9 --> s_rumor
-  s_away ==> z4
-  s_cure -. "house_cure_offered" .-> p20
-  s_cure ==> z6
-  s_dream ==> z4
-  s_handprint ==> z3
-  s_handprint ==> z5
-  s_harvest ==> z6
-  s_healer_hint ==> z3
-  s_rumor ==> z6
-  s_wick -. "knows_wick" .-> p36
+  p8 --> s_rumor
+  p9 --> s_handprint
+  p9 --> s_handprint_record
+  s_away ==> z6
+  s_cure -. "house_cure_offered" .-> p21
+  s_dream ==> z6
+  s_handprint ==> z2
+  s_healer_hint ==> z2
+  s_wick -. "knows_wick" .-> p37
 ```
 
 ## 시작 조건
 
-**맵 방문 `fallen_watch`**
+**맵 방문 `ashbrook_vale`**
 
-- 맵 [무너진 초소](../02_World_and_Maps/fallen_watch.md) (맵 방문) · `data/maps/fallen_watch.json:1`
+- 맵 [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) (맵 방문) · `data/maps/ashbrook_vale.json:1`
 
 ## 단계와 풀이 길
 
@@ -235,9 +239,9 @@ flowchart TD
 
 영어: The caravan's survivors bear the same mark.
 
-조건: 맵 방문 `fallen_watch`
+조건: 맵 방문 `ashbrook_vale`
 
-- 맵 [무너진 초소](../02_World_and_Maps/fallen_watch.md) (맵 방문) → `map:fallen_watch` · `data/maps/fallen_watch.json:1`
+- 맵 [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) (맵 방문) → `map:ashbrook_vale` · `data/maps/ashbrook_vale.json:1`
 
 ### healer_hint
 
@@ -247,9 +251,9 @@ flowchart TD
 
 조건: 깃발 `heard_ashbrook_healer`
 
-- 대화 [dying_merchant/wound](../04_Dialogue_Database/dying_merchant.md#node-wound) 「정신 차려요. 손 치워 봐요, 상처 좀 볼게요.」 → [`heard_ashbrook_healer`](../10_World_State_and_Flags/flags_ghij.md#heard_ashbrook_healer) · `data/dialogues/dying_merchant.json:15`
-- 대화 [dying_merchant/mark](../04_Dialogue_Database/dying_merchant.md#node-mark) 「이거 뭐예요? 우리 손등에 있는 거.」 → [`heard_ashbrook_healer`](../10_World_State_and_Flags/flags_ghij.md#heard_ashbrook_healer) · `data/dialogues/dying_merchant.json:16`
-- [무너진 초소](../02_World_and_Maps/fallen_watch.md) 살펴보기 마차 위 쪽지 `hamon_note` (살펴보기 성공) → [`heard_ashbrook_healer`](../10_World_State_and_Flags/flags_ghij.md#heard_ashbrook_healer) · `data/maps/fallen_watch.json:232`
+- 대화 [dying_merchant/wound](../04_Dialogue_Database/dying_merchant.md#node-wound) 「정신 차려요. 손 치워 봐요, 상처 좀 볼게요.」 → [`heard_ashbrook_healer`](../10_World_State_and_Flags/flags_ghij.md#heard_ashbrook_healer) · `data/dialogues/dying_merchant.json:122`
+- 대화 [dying_merchant/mark](../04_Dialogue_Database/dying_merchant.md#node-mark) 「이거 뭐예요? 우리 손등에 있는 거.」 → [`heard_ashbrook_healer`](../10_World_State_and_Flags/flags_ghij.md#heard_ashbrook_healer) · `data/dialogues/dying_merchant.json:144`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 마차에 꽂힌 쪽지 `hamon_note` (살펴보기 성공) → [`heard_ashbrook_healer`](../10_World_State_and_Flags/flags_ghij.md#heard_ashbrook_healer) · `data/maps/ashbrook_vale.json:986`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### dream
@@ -272,8 +276,9 @@ flowchart TD
 
 조건: 깃발 `knows_dusk_handprint`
 
-- 대화 [recruit_bruna/mark](../04_Dialogue_Database/recruit_bruna.md#node-mark) 「치유사를 찾고 있어요. 이 손등의 낙인 때문에.」 → [`knows_dusk_handprint`](../10_World_State_and_Flags/flags_klmn.md#knows_dusk_handprint) · `data/dialogues/recruit_bruna.json:121`
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 장례 기록장 `shrine_register` (살펴보기 성공) → [`knows_dusk_handprint`](../10_World_State_and_Flags/flags_klmn.md#knows_dusk_handprint) · `data/maps/ashbrook_vale.json:937`
+- 대화 [recruit_bruna/mark](../04_Dialogue_Database/recruit_bruna.md#node-mark) 「치유사를 찾고 있었어요. 이 손등의 낙인 때문에.」 (조건 꺼짐(`knows_dusk_handprint`)) → [`knows_dusk_handprint`](../10_World_State_and_Flags/flags_klmn.md#knows_dusk_handprint) · `data/dialogues/recruit_bruna.json:20`
+- 대화 [recruit_bruna_camp/mark](../04_Dialogue_Database/recruit_bruna_camp.md#node-mark) 「치유사를 찾고 있어요. 이 손등의 낙인 때문에.」 (조건 꺼짐(`knows_dusk_handprint`)) → [`knows_dusk_handprint`](../10_World_State_and_Flags/flags_klmn.md#knows_dusk_handprint) · `data/dialogues/recruit_bruna_camp.json:19`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 장례 기록장 `shrine_register` (살펴보기 성공) → [`knows_dusk_handprint`](../10_World_State_and_Flags/flags_klmn.md#knows_dusk_handprint) · `data/maps/ashbrook_vale.json:998`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### handprint_record
@@ -284,8 +289,9 @@ flowchart TD
 
 조건: 대화 태그 `knows_dusk_handprint`
 
-- 대화 [recruit_bruna/mark](../04_Dialogue_Database/recruit_bruna.md#node-mark) 「치유사를 찾고 있어요. 이 손등의 낙인 때문에.」 → [`knows_dusk_handprint`](../10_World_State_and_Flags/flags_klmn.md#knows_dusk_handprint) · `data/dialogues/recruit_bruna.json:121`
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 장례 기록장 `shrine_register` (살펴보기 성공) → [`knows_dusk_handprint`](../10_World_State_and_Flags/flags_klmn.md#knows_dusk_handprint) · `data/maps/ashbrook_vale.json:937`
+- 대화 [recruit_bruna/mark](../04_Dialogue_Database/recruit_bruna.md#node-mark) 「치유사를 찾고 있었어요. 이 손등의 낙인 때문에.」 (조건 꺼짐(`knows_dusk_handprint`)) → [`knows_dusk_handprint`](../10_World_State_and_Flags/flags_klmn.md#knows_dusk_handprint) · `data/dialogues/recruit_bruna.json:20`
+- 대화 [recruit_bruna_camp/mark](../04_Dialogue_Database/recruit_bruna_camp.md#node-mark) 「치유사를 찾고 있어요. 이 손등의 낙인 때문에.」 (조건 꺼짐(`knows_dusk_handprint`)) → [`knows_dusk_handprint`](../10_World_State_and_Flags/flags_klmn.md#knows_dusk_handprint) · `data/dialogues/recruit_bruna_camp.json:19`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 장례 기록장 `shrine_register` (살펴보기 성공) → [`knows_dusk_handprint`](../10_World_State_and_Flags/flags_klmn.md#knows_dusk_handprint) · `data/maps/ashbrook_vale.json:998`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### rumor
@@ -296,7 +302,8 @@ flowchart TD
 
 조건: 깃발 `heard_house_rumor`
 
-- 대화 [recruit_bruna/who](../04_Dialogue_Database/recruit_bruna.md#node-who) 「그럼 누가 고칠 수 있어요?」 → [`heard_house_rumor`](../10_World_State_and_Flags/flags_ghij.md#heard_house_rumor) · `data/dialogues/recruit_bruna.json:153`
+- 대화 [recruit_bruna/who](../04_Dialogue_Database/recruit_bruna.md#node-who) 「그럼 누가 고칠 수 있어요?」 (조건 꺼짐(`knows_dusk_handprint`)) → [`heard_house_rumor`](../10_World_State_and_Flags/flags_ghij.md#heard_house_rumor) · `data/dialogues/recruit_bruna.json:24`
+- 대화 [recruit_bruna_camp/mark](../04_Dialogue_Database/recruit_bruna_camp.md#node-mark) 「치유사를 찾고 있어요. 이 손등의 낙인 때문에.」 (조건 꺼짐(`knows_dusk_handprint`)) → [`heard_house_rumor`](../10_World_State_and_Flags/flags_ghij.md#heard_house_rumor) · `data/dialogues/recruit_bruna_camp.json:19`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### name
@@ -528,14 +535,18 @@ flowchart TD
 |---|---|
 | [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) | `house_truth_seen` |
 | [`gnomon_climbed`](../10_World_State_and_Flags/flags_ghij.md#gnomon_climbed) | `act3_walked_away` |
+| [`knows_dusk_handprint`](../10_World_State_and_Flags/flags_klmn.md#knows_dusk_handprint) | `heard_house_rumor` |
 | [`seventh_anchor_cut`](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_cut) | `knows_cut_hastens` |
 
 ## 결과가 바꾸는 것
 
-**`map:fallen_watch`** (단계 marked)
+**`map:ashbrook_vale`** (단계 marked)
 
-- 퀘스트 [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md) — 퀘스트 시작
-- 퀘스트 [감시탑의 비문](../05_Quest_Database/watch_inscription.md) — 퀘스트 시작
+- 퀘스트 [밀가루 열일곱 자루](../05_Quest_Database/mq_cells.md) — 퀘스트 단계 out (완료)
+- 퀘스트 [잿개울의 치유사](../05_Quest_Database/mq_healer.md) — 퀘스트 시작
+- 퀘스트 [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md) — 퀘스트 시작
+- 퀘스트 [움푹 땅의 회색귀](../05_Quest_Database/ashbrook_hollow.md) — 퀘스트 시작
+- 퀘스트 [잿개울 골짜기의 짐승들](../05_Quest_Database/ashbrook_beasts.md) — 퀘스트 시작
 
 **`heard_ashbrook_healer`** (단계 healer_hint)
 
@@ -549,6 +560,9 @@ flowchart TD
 
 **`knows_dusk_handprint`** (단계 handprint)
 
+- 대화 [recruit_bruna/laid](../04_Dialogue_Database/recruit_bruna.md#node-laid) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 대화 [recruit_bruna/waiting](../04_Dialogue_Database/recruit_bruna.md#node-waiting) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 대화 [recruit_bruna_camp/greet](../04_Dialogue_Database/recruit_bruna_camp.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
 - 퀘스트 [잿개울의 치유사](../05_Quest_Database/mq_healer.md) — 퀘스트 시작
 - 퀘스트 [잿개울의 치유사](../05_Quest_Database/mq_healer.md) — 퀘스트 단계 met (완료)
 - 퀘스트 [잿개울의 치유사](../05_Quest_Database/mq_healer.md) — 퀘스트 단계 met_record (완료)
@@ -556,6 +570,9 @@ flowchart TD
 
 **`knows_dusk_handprint`** (단계 handprint_record)
 
+- 대화 [recruit_bruna/laid](../04_Dialogue_Database/recruit_bruna.md#node-laid) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 대화 [recruit_bruna/waiting](../04_Dialogue_Database/recruit_bruna.md#node-waiting) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 대화 [recruit_bruna_camp/greet](../04_Dialogue_Database/recruit_bruna_camp.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
 - 퀘스트 [잿개울의 치유사](../05_Quest_Database/mq_healer.md) — 퀘스트 시작
 - 퀘스트 [잿개울의 치유사](../05_Quest_Database/mq_healer.md) — 퀘스트 단계 met (완료)
 - 퀘스트 [잿개울의 치유사](../05_Quest_Database/mq_healer.md) — 퀘스트 단계 met_record (완료)
@@ -744,9 +761,11 @@ flowchart TD
 
 | 퀘스트 | 함께 쓰는 깃발 |
 |---|---|
-| [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md) | `map:fallen_watch` — 퀘스트 시작 |
-| [감시탑의 비문](../05_Quest_Database/watch_inscription.md) | `map:fallen_watch` — 퀘스트 시작 |
-| [잿개울의 치유사](../05_Quest_Database/mq_healer.md) | `heard_ashbrook_healer` — 퀘스트 단계 go<br>`heard_ashbrook_healer` — 퀘스트 시작<br>`knows_dusk_handprint` — 퀘스트 단계 met (완료)<br>`knows_dusk_handprint` — 퀘스트 단계 met_record (완료)<br>`knows_dusk_handprint` — 퀘스트 시작 |
+| [밀가루 열일곱 자루](../05_Quest_Database/mq_cells.md) | `map:ashbrook_vale` — 퀘스트 단계 out (완료) |
+| [잿개울의 치유사](../05_Quest_Database/mq_healer.md) | `heard_ashbrook_healer` — 퀘스트 단계 go<br>`heard_ashbrook_healer` — 퀘스트 시작<br>`knows_dusk_handprint` — 퀘스트 단계 met (완료)<br>`knows_dusk_handprint` — 퀘스트 단계 met_record (완료)<br>`knows_dusk_handprint` — 퀘스트 시작<br>`map:ashbrook_vale` — 퀘스트 시작 |
+| [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md) | `map:ashbrook_vale` — 퀘스트 시작 |
+| [움푹 땅의 회색귀](../05_Quest_Database/ashbrook_hollow.md) | `map:ashbrook_vale` — 퀘스트 시작 |
+| [잿개울 골짜기의 짐승들](../05_Quest_Database/ashbrook_beasts.md) | `map:ashbrook_vale` — 퀘스트 시작 |
 | [정원의 노인](../05_Quest_Database/mq_dream_garden.md) | `act3_walked_away` — 퀘스트 단계 end_away (완료)<br>`dream1_seen` — 퀘스트 시작 |
 | [사당의 무덤](../05_Quest_Database/shrine_graves.md) | `knows_dusk_handprint` — 퀘스트 시작 |
 | [저녁의 집](../05_Quest_Database/mq_house_of_evening.md) | `heard_house_rumor` — 퀘스트 단계 rumor<br>`heard_house_rumor` — 퀘스트 시작<br>`house_cure_offered` — 퀘스트 단계 offer<br>`house_cure_offered` — 퀘스트 시작<br>`house_truth_seen` — 퀘스트 단계 truth<br>`house_truth_seen` — 퀘스트 시작 |

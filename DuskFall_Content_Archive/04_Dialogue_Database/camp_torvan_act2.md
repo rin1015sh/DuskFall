@@ -71,12 +71,12 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 리네가 당신을 뭐라고 불러요? | `torvan_daughter_woken` | → [woken](#node-woken) | 구현 완료 — 줄거리 시뮬레이션(black, fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `27` |
+| 1 | 리네가 당신을 뭐라고 불러요? | `torvan_daughter_woken` | → [woken](#node-woken) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `27` |
 | 2 | 리네는 아직도 손을 뻗고 있겠죠. | `torvan_daughter_left` 그리고 꺼짐(`torvan_daughter_woken`) | → [left](#node-left) | 구현 완료 — 엔진 실행 | `37` |
 | 3 | 마로크를 만나니 어땠어요? | `torvan_met_marok` | → [marok](#node-marok) | 구현 완료 — 줄거리 시뮬레이션(black, fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `48` |
 | 4 | 짐을 쌌네요. 저녁의 집 때문이에요? | `house_seized` 그리고 `torvan_daughter_woken` | → [leave_seized](#node-leave_seized) | 구현 완료 — 엔진 실행 | `58` |
 | 5 | 아직도 나랑은 말하기 싫어요? | `torvan_stays_bitter` | → [bitter](#node-bitter) | 구현 완료 — 엔진 실행 | `69` |
-| 6 | 리네가 스튜를 두 그릇이나 먹던데요. | `torvan_daughter_woken` | → [daily](#node-daily) | 구현 완료 — 줄거리 시뮬레이션(black, fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `79` |
+| 6 | 리네가 스튜를 두 그릇이나 먹던데요. | `torvan_daughter_woken` | → [daily](#node-daily) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `79` |
 | 7 | 쉬어요. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, min, min_fight, seat, side, side_fight, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `89` |
 
 ### node woken
@@ -87,7 +87,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 괜찮은 사람은 칼을 멈추지 않아요. | 🎲 통찰(지혜) DC 12 | 성공 → [woken2](#node-woken2)<br>실패 → [woken3](#node-woken3) | 구현 완료 — 줄거리 시뮬레이션(black, fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `105` |
+| 1 | 괜찮은 사람은 칼을 멈추지 않아요. | 🎲 통찰(지혜) DC 12 | 성공 → [woken2](#node-woken2)<br>실패 → [woken3](#node-woken3) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `105` |
 
 ### node woken2
 
@@ -99,7 +99,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (더 묻지 않는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(black, fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `133` |
+| 1 | (더 묻지 않는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `133` |
 
 ### node woken3
 
@@ -157,7 +157,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(black, fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `231` |
+| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `231` |
 
 ### node leave
 

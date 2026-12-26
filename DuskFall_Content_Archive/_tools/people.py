@@ -68,6 +68,9 @@ def build(db):
             p['spawns'].append((m, s))
             if s.get('dialogue') and s['dialogue'] not in p['dialogues']:
                 p['dialogues'].append(s['dialogue'])
+            for po in s.get('posts', []):
+                if po.get('dialogue') and po['dialogue'] not in p['dialogues']:
+                    p['dialogues'].append(po['dialogue'])
     for m, d in db.map.items():
         for f in d.get('figures', []):
             b = re.sub(r'_(\d+|[a-z])$', '', f['id'])

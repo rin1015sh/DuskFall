@@ -21,7 +21,7 @@
 - · **회색귀 고블린** (밀려난 자들) · 먹고 살 땅. 언젠가 옛 굴로 돌아가기 · 두목 그루샥(기존 goblin_boss 재해석), 늙은 이야기꾼 니브 · 1막 감시탑에서 통행세·식량으로 화해 → 잿개울 움푹 땅 무리 설득(`goblins_resettled`) · 감시탑·움푹 땅에서 몰살(`goblins_slain`), 바르탄에 노역으로 팔면(`goblins_sold`) · `docs/story/00_overview.md:205`
 - · 3 · 1막 초 · 고블린들은 굶주린 피난민이다 — 그들 땅이 저녁에 삼켜졌다 · 고블린 두목·포로 고블린·흔적(옛 굴의 지도) · [1-05], [1-S02] · `docs/story/00_overview.md:144`
 - 잿개울 산적 = 순수 지역 이야기(황혼과 무관 — 북쪽 탑 두목은 그냥 무서운 사람). 티스가 숨어 있다. 짐승들(ashbrook_beasts) = 경계에서 밀려난 짐승 — 숲(grove)에 황혼에 물든 늑대 한 마리가 섞여 있다(작은 떡밥). `docs/story/00_overview.md:210`
-- 등장: 산적 두목 칼린 녹스(bandit_captain, hostile, 세력 `bandits`) — 기존 배치에 이름만 `docs/story/01_act1.md:287`
+- 등장: 산적 두목 칼린 녹스(bandit_captain, hostile, 세력 `bandits`) — 기존 배치에 이름만 `docs/story/01_act1.md:289`
 
 **놓인 자리와 등장 조건**
 

@@ -6,11 +6,11 @@
 | [종족·배경](species_backgrounds.md) | 11·12 | 혈통 28개 |
 | [재주와 선택지](feats_options.md) | 56 | 클래스 선택지 81개 |
 | 주문 [소마법](spells_0.md) [1](spells_1.md) [2](spells_2.md) [3](spells_3.md) [4](spells_4.md) [5](spells_5.md) [6](spells_6.md) | 309 | 구현 완료 190, 사용되지 않음 119 |
-| [몬스터](monsters.md) | 122 | 구현 완료 94, 사용되지 않음 28 |
+| [몬스터](monsters.md) | 123 | 구현 완료 94, 사용되지 않음 29 |
 | [행동](actions.md) | 143 | 공통 33, 무기 110 |
 | [상태](conditions.md) | 245 | 쓰는 곳 없음 0 |
 | [표면](surfaces.md) | 25 | 원소 반응 25 |
-| [조우](encounters.md) | 62 | 증원·정예·전리품 |
+| [조우](encounters.md) | 61 | 증원·정예·전리품 |
 | [규칙과 성장](systems.md) | — | 경험치·휴식·난이도·범죄·평판·낙인·종 |
 
 ## 클래스

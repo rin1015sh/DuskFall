@@ -174,71 +174,96 @@ amber_garden,examine,last_bed,그가 보여 주지 않은 방,,60,43,그가 보�
 amber_garden,examine,cracked_step,금 간 디딤돌,,50,15,멈춘 저녁상,,생존 DC 10,data/maps/amber_garden.json:820
 amber_garden,object:상자·담긴 물건,arbor_chest,chest.closed,,28,6,(이름 없는 구역 `arbor`) > 호박 정원,,"안에 든 것: 금화 ×90, 상급 치유 물약 ×1, 보급 꾸러미 ×1 / 정해진 전리품: 야생 덩굴 모자 / 내구 12 · AC 15",data/maps/amber_garden.json:546
 amber_garden,object:상자·담긴 물건,last_room_box,chest.closed,,63,42,그가 보여 주지 않은 방,,"안에 든 것: 금화 ×110, 최상급 치유 물약 ×1 / 정해진 전리품: 위엄의 관 / 내구 12 · AC 15",data/maps/amber_garden.json:557
-ashbrook_vale,npc,farm_settler_a,고블린 전사,goblin_warrior,22,112,불탄 농가,`goblins_resettled`,,data/maps/ashbrook_vale.json:80
-ashbrook_vale,npc,farm_settler_b,고블린 전사,goblin_warrior,24,114,불탄 농가,`goblins_resettled`,,data/maps/ashbrook_vale.json:81
-ashbrook_vale,npc,farm_settler_c,고블린 전사,goblin_warrior,36,110,불탄 농가,`goblins_resettled`,,data/maps/ashbrook_vale.json:82
-ashbrook_vale,npc,brek,산적,bandit,44,88,,,vartan_recruiter,data/maps/ashbrook_vale.json:93
-ashbrook_vale,npc,tis,티스 마르로우,,76,75,다리 통행소,꺼짐(`tis_fled_toll`),recruit_tis,data/maps/ashbrook_vale.json:94
-ashbrook_vale,npc,bruna,브루나 오스케,,64,112,,,recruit_bruna,data/maps/ashbrook_vale.json:95
-ashbrook_vale,enemy,farm_wolf_a,늑대,wolf,30,104,불탄 농가,,,data/maps/ashbrook_vale.json:78
-ashbrook_vale,enemy,farm_wolf_c,늑대,wolf,25,107,불탄 농가,,,data/maps/ashbrook_vale.json:79
-ashbrook_vale,enemy,toll_boss,산적,bandit,73,72,다리 통행소,,bandit_toll,data/maps/ashbrook_vale.json:83
-ashbrook_vale,enemy,toll_bandit_a,산적,bandit,68,71,다리 통행소,,,data/maps/ashbrook_vale.json:84
-ashbrook_vale,enemy,toll_bandit_b,산적,bandit,78,69,다리 통행소,,,data/maps/ashbrook_vale.json:85
-ashbrook_vale,enemy,hollow_boss,고블린 두목,goblin_boss,30,41,고블린 움푹 땅,,greyear_hollow,data/maps/ashbrook_vale.json:86
-ashbrook_vale,enemy,hollow_goblin_a,고블린 전사,goblin_warrior,27,45,고블린 움푹 땅,,,data/maps/ashbrook_vale.json:87
-ashbrook_vale,enemy,hollow_lookout,고블린 전사,goblin_warrior,26,31,고블린 움푹 땅,,,data/maps/ashbrook_vale.json:88
-ashbrook_vale,enemy,tower_captain,산적 두목,bandit_captain,82,21,무너진 감시탑,,tower_captain,data/maps/ashbrook_vale.json:89
-ashbrook_vale,enemy,tower_bandit_a,산적,bandit,76,23,무너진 감시탑,,,data/maps/ashbrook_vale.json:90
-ashbrook_vale,enemy,grove_spider_a,거대 거미,giant_spider,138,53,거미 숲,,,data/maps/ashbrook_vale.json:91
-ashbrook_vale,enemy,grove_spider_b,거대 거미,giant_spider,146,59,거미 숲,,,data/maps/ashbrook_vale.json:92
-ashbrook_vale,examine,tower_statue,머리 없는 석상,,77,27,무너진 감시탑,,역사 DC 12,data/maps/ashbrook_vale.json:933
-ashbrook_vale,examine,farm_ashes,식은 잿더미,,30,112,불탄 농가,,생존 DC 11,data/maps/ashbrook_vale.json:934
-ashbrook_vale,examine,farm_cellar,농가 지하실 입구,,22,100,불탄 농가,,생존 DC 10,data/maps/ashbrook_vale.json:935
-ashbrook_vale,examine,dusk_wolf_corpse,늑대 시체,,128,52,거미 숲,,자연 DC 12,data/maps/ashbrook_vale.json:936
-ashbrook_vale,examine,shrine_register,장례 기록장,,66,112,,,판정 없음,data/maps/ashbrook_vale.json:937
-ashbrook_vale,examine,hollow_boulder_look,능선 끝 바위,,27,28,고블린 움푹 땅,,감지 DC 11,data/maps/ashbrook_vale.json:938
-ashbrook_vale,examine,tower_undercroft_look,꺼진 마루,,85,26,무너진 감시탑,,감지 DC 12,data/maps/ashbrook_vale.json:939
-ashbrook_vale,examine,toll_board,통행세 판,,70,77,다리 통행소,,감지 DC 0,data/maps/ashbrook_vale.json:940
-ashbrook_vale,examine,trapper_mark,덫꾼 표시,,124,59,거미 숲,,생존 DC 12,data/maps/ashbrook_vale.json:941
-ashbrook_vale,examine,den_victim,거미줄에 싸인 사람,,226,34,거미 굴,,조사 DC 12,data/maps/ashbrook_vale.json:942
-ashbrook_vale,examine,cellar_mushrooms,지하실 버섯,,214,61,농가 지하실,,자연 DC 11,data/maps/ashbrook_vale.json:943
-ashbrook_vale,examine,toll_loot,다리 위의 집,,72,83,다리 통행소,,조사 DC 10,data/maps/ashbrook_vale.json:944
-ashbrook_vale,examine,rib_hall_look,갈비뼈 집,,33,41,고블린 움푹 땅,,자연 DC 12,data/maps/ashbrook_vale.json:945
-ashbrook_vale,examine,bellhollow_sign,기울어진 이정표,,16,84,,,역사 DC 8,data/maps/ashbrook_vale.json:946
-ashbrook_vale,object:상자·담긴 물건,farm_crate,crate.intact,,20,104,불탄 농가,,안에 든 것: 꿀 햄 ×2 / 내구 8 · AC 15,data/maps/ashbrook_vale.json:693
-ashbrook_vale,object:쏟아지는 통,oil_barrel,barrel.intact,,34,112,불탄 농가,,쏟아지는 표면: 기름 반경 1칸 / 내구 4 · AC 15,data/maps/ashbrook_vale.json:694
-ashbrook_vale,object:상자·담긴 물건(잠김),toll_chest,chest.locked,,86,66,다리 통행소,,"잠김 DC 10 / 안에 든 것: 금화 ×40, 치유 물약 ×1 / 내구 12 · AC 15",data/maps/ashbrook_vale.json:697
-ashbrook_vale,object:쏟아지는 통,oil_barrel,barrel.intact,,63,71,다리 통행소,,쏟아지는 표면: 기름 반경 1칸 / 내구 4 · AC 15,data/maps/ashbrook_vale.json:694
-ashbrook_vale,object:상자·담긴 물건,hollow_stash,chest.closed,,40,42,고블린 움푹 땅,,"안에 든 것: 연금술사의 불 ×1, 금화 ×30, 꿀 햄 ×2 / 내구 12 · AC 15",data/maps/ashbrook_vale.json:710
-ashbrook_vale,object:쏟아지는 통,oil_barrel,barrel.intact,,32,44,고블린 움푹 땅,,쏟아지는 표면: 기름 반경 1칸 / 내구 4 · AC 15,data/maps/ashbrook_vale.json:694
-ashbrook_vale,object:상자·담긴 물건(잠김),tower_chest,chest.locked,,88,20,무너진 감시탑,,"잠김 DC 15 / 안에 든 것: 금화 ×80, 상급 치유 물약 ×1, 쇼트소드 +1 ×1 / 내구 12 · AC 15",data/maps/ashbrook_vale.json:722
-ashbrook_vale,object:상자·담긴 물건,lost_pack,sack.pile,,141,56,거미 숲,,"안에 든 것: 보호의 망토 ×1, 꿀 햄 ×2, 주문 두루마리: 상처 치료 ×1 / 내구 4 · AC 10",data/maps/ashbrook_vale.json:732
-ashbrook_vale,object:상자·담긴 물건,overlook_cache,crate.intact,,129,100,,,"안에 든 것: 꿀 햄 ×2, 치유 물약 ×1 / 정해진 전리품: 맑은 눈 반지 / 내구 8 · AC 15",data/maps/ashbrook_vale.json:733
-ashbrook_vale,object:굴릴 수 있는 바위,hollow_boulder,boulder_mossy.a,,28,27,고블린 움푹 땅,,"굴리면 3d6 bludgeoning(내성 민첩 DC 13, 최대 16칸) / 내구 60 · AC 17",data/maps/ashbrook_vale.json:735
-ashbrook_vale,object:부수면 일이 생기는 물체,hollow_wedge,wood_post.braced,,28,26,고블린 움푹 땅,,부수면 → 굴러가는 바위 hollow_boulder / 내구 6 · AC 12,data/maps/ashbrook_vale.json:744
-ashbrook_vale,object:터지는 물체,hollow_keg,powder_keg.intact,,36,41,고블린 움푹 땅,,부서지면 반경 2칸 3d6 fire(DC 13) — 화약통이 터졌다 / 쏟아지는 표면: 화염 반경 1칸 / 내구 3 · AC 13,data/maps/ashbrook_vale.json:746
-ashbrook_vale,object:떨어뜨릴 수 있는 물체,hollow_rocknet,hanging_bags.few,,33,48,고블린 움푹 땅,,부서지면 반경 1칸 2d6 bludgeoning(DC 13) — 매단 짐이 떨어졌다 / 내구 2 · AC 12,data/maps/ashbrook_vale.json:757
-ashbrook_vale,object:굴릴 수 있는 바위,tower_boulder,boulder_mossy.a,,81,28,무너진 감시탑,,"굴리면 3d6 bludgeoning(내성 민첩 DC 13, 최대 14칸) / 내구 60 · AC 17",data/maps/ashbrook_vale.json:768
-ashbrook_vale,object:부수면 일이 생기는 물체,tower_wedge,wood_post.braced,,81,27,무너진 감시탑,,부수면 → 굴러가는 바위 tower_boulder / 내구 6 · AC 12,data/maps/ashbrook_vale.json:777
-ashbrook_vale,object:상자·담긴 물건,undercroft_cache,sack.full,,87,25,무너진 감시탑,,"안에 든 것: 불의 화살 ×3, 치유 물약 ×1 / 정해진 전리품: 고무의 전투판 / 내구 4 · AC 10",data/maps/ashbrook_vale.json:778
-ashbrook_vale,object:떨어뜨릴 수 있는 물체,toll_gate_load,hanging_bags.full,,73,75,다리 통행소,,부서지면 반경 1칸 2d8 bludgeoning(DC 13) — 매단 짐이 떨어졌다 / 내구 2 · AC 12,data/maps/ashbrook_vale.json:780
-ashbrook_vale,object:터지는 물체,toll_keg,powder_keg.intact,,80,67,다리 통행소,,부서지면 반경 2칸 3d6 fire(DC 13) — 화약통이 터졌다 / 쏟아지는 표면: 화염 반경 1칸 / 내구 3 · AC 13,data/maps/ashbrook_vale.json:791
-ashbrook_vale,object:쏟아지는 통,toll_water,barrel.water,,67,73,다리 통행소,,쏟아지는 표면: 물 반경 1칸 / 내구 4 · AC 15,data/maps/ashbrook_vale.json:801
-ashbrook_vale,object:쏟아지는 통,farm_water_a,rain_barrel.full,,31,105,불탄 농가,,쏟아지는 표면: 물 반경 1칸 / 내구 4 · AC 15,data/maps/ashbrook_vale.json:802
-ashbrook_vale,object:쏟아지는 통,farm_water_b,barrel.water,,25,104,불탄 농가,,쏟아지는 표면: 물 반경 1칸 / 내구 4 · AC 15,data/maps/ashbrook_vale.json:803
-ashbrook_vale,object:떨어뜨릴 수 있는 물체,farm_hayhoist,hanging_bags.full,,39,104,불탄 농가,,부서지면 반경 1칸 2d6 bludgeoning(DC 13) — 매단 짐이 떨어졌다 / 내구 2 · AC 12,data/maps/ashbrook_vale.json:805
-ashbrook_vale,object:떨어뜨릴 수 있는 물체,grove_cocoon_a,web_cocoon.hanging,,139,51,거미 숲,,부서지면 반경 1칸 2d6 bludgeoning(DC 13) — 매단 짐이 떨어졌다 / 내구 2 · AC 12,data/maps/ashbrook_vale.json:816
-ashbrook_vale,object:떨어뜨릴 수 있는 물체,grove_cocoon_b,web_cocoon.hanging,,144,57,거미 숲,,부서지면 반경 1칸 2d6 bludgeoning(DC 13) — 매단 짐이 떨어졌다 / 내구 2 · AC 12,data/maps/ashbrook_vale.json:827
-ashbrook_vale,object:쏟아지는 통,trapper_oil,storage_jar.amphora,,125,57,거미 숲,,쏟아지는 표면: 기름 반경 1칸 / 내구 1 · AC 10,data/maps/ashbrook_vale.json:837
-ashbrook_vale,object:상자·담긴 물건,den_egg_cache,sack.full,,211,38,거미 굴,,"안에 든 것: 불의 화살 ×4, 치유 물약 ×2, 주문 두루마리: 상처 치료 ×1 / 정해진 전리품: 조용한 손끝 장갑 / 내구 4 · AC 10",data/maps/ashbrook_vale.json:840
-ashbrook_vale,object:떨어뜨릴 수 있는 물체,den_cocoon,web_cocoon.hanging,,230,30,거미 굴,,부서지면 반경 1칸 2d6 bludgeoning(DC 13) — 매단 고치가 떨어졌다 / 내구 2 · AC 12,data/maps/ashbrook_vale.json:850
-ashbrook_vale,object:상자·담긴 물건,cellar_shelf,crate.intact,,223,56,농가 지하실,,"안에 든 것: 꿀 햄 ×3, 치유 물약 ×1 / 내구 8 · AC 15",data/maps/ashbrook_vale.json:859
-ashbrook_vale,trap,switchback_rockfall,,,74,42,,,find 14 disarm 14,data/maps/ashbrook_vale.json:874
-ashbrook_vale,trap,grove_snare,,,128,58,거미 숲,,find 13 disarm 12,data/maps/ashbrook_vale.json:886
-ashbrook_vale,trap,trapper_trap_a,,,131,64,거미 숲,,find 14 disarm 13,data/maps/ashbrook_vale.json:898
-ashbrook_vale,trap,trapper_trap_b,,,146,66,거미 숲,,find 14 disarm 13,data/maps/ashbrook_vale.json:909
-ashbrook_vale,trap,den_web_snare,,,221,19,거미 굴,,find 13 disarm 12,data/maps/ashbrook_vale.json:920
+ashbrook_vale,npc,torvan,토르방 하르크,,79,125,골짜기 남쪽 길목,꺼짐(`torvan_recruited`) 그리고 꺼짐(`torvan_at_march`),recruit_torvan,data/maps/ashbrook_vale.json:80
+ashbrook_vale,npc,isern,이세른 몰라스,,75,90,,꺼짐(`isern_recruited`) 그리고 꺼짐(`isern_at_wagon`),recruit_isern,data/maps/ashbrook_vale.json:81
+ashbrook_vale,npc,hamon,산적,bandit,82,128,골짜기 남쪽 길목,,dying_merchant,data/maps/ashbrook_vale.json:86
+ashbrook_vale,npc,farm_settler_a,고블린 전사,goblin_warrior,22,112,불탄 농가,`goblins_resettled`,,data/maps/ashbrook_vale.json:88
+ashbrook_vale,npc,farm_settler_b,고블린 전사,goblin_warrior,24,114,불탄 농가,`goblins_resettled`,,data/maps/ashbrook_vale.json:89
+ashbrook_vale,npc,farm_settler_c,고블린 전사,goblin_warrior,36,110,불탄 농가,`goblins_resettled`,,data/maps/ashbrook_vale.json:90
+ashbrook_vale,npc,brek,산적,bandit,44,88,,,vartan_recruiter,data/maps/ashbrook_vale.json:100
+ashbrook_vale,npc,tis,티스 마르로우,,76,75,다리 통행소,꺼짐(`tis_fled_toll`) 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`tis_at_march`),recruit_tis,data/maps/ashbrook_vale.json:101
+ashbrook_vale,npc,bruna,브루나 오스케,,64,112,길가 사당,꺼짐(`bruna_at_march`),recruit_bruna,data/maps/ashbrook_vale.json:102
+ashbrook_vale,enemy,farm_wolf_a,늑대,wolf,30,104,불탄 농가,,,data/maps/ashbrook_vale.json:79
+ashbrook_vale,enemy,grushak,고블린 두목,goblin_boss,78,120,골짜기 남쪽 길목,,goblin_toll,data/maps/ashbrook_vale.json:82
+ashbrook_vale,enemy,road_gob_a,고블린 졸개,goblin_minion,75,121,골짜기 남쪽 길목,,,data/maps/ashbrook_vale.json:83
+ashbrook_vale,enemy,road_gob_b,고블린 졸개,goblin_minion,82,121,골짜기 남쪽 길목,,,data/maps/ashbrook_vale.json:84
+ashbrook_vale,enemy,road_gob_c,고블린 졸개,goblin_minion,85,122,골짜기 남쪽 길목,,,data/maps/ashbrook_vale.json:85
+ashbrook_vale,enemy,farm_wolf_c,늑대,wolf,25,107,불탄 농가,,,data/maps/ashbrook_vale.json:87
+ashbrook_vale,enemy,toll_boss,산적,bandit,73,72,다리 통행소,,bandit_toll,data/maps/ashbrook_vale.json:91
+ashbrook_vale,enemy,toll_bandit_a,산적,bandit,68,71,다리 통행소,,,data/maps/ashbrook_vale.json:92
+ashbrook_vale,enemy,hollow_boss,고블린 두목,goblin_boss,30,41,고블린 움푹 땅,,greyear_hollow,data/maps/ashbrook_vale.json:93
+ashbrook_vale,enemy,hollow_goblin_a,고블린 전사,goblin_warrior,27,45,고블린 움푹 땅,,,data/maps/ashbrook_vale.json:94
+ashbrook_vale,enemy,hollow_lookout,고블린 전사,goblin_warrior,26,31,고블린 움푹 땅,,,data/maps/ashbrook_vale.json:95
+ashbrook_vale,enemy,tower_captain,산적 두목,bandit_captain,82,21,무너진 감시탑,,tower_captain,data/maps/ashbrook_vale.json:96
+ashbrook_vale,enemy,tower_bandit_a,산적,bandit,76,23,무너진 감시탑,,,data/maps/ashbrook_vale.json:97
+ashbrook_vale,enemy,grove_spider_a,거대 거미,giant_spider,138,53,거미 숲,,,data/maps/ashbrook_vale.json:98
+ashbrook_vale,enemy,grove_spider_b,거대 거미,giant_spider,146,59,거미 숲,,,data/maps/ashbrook_vale.json:99
+ashbrook_vale,enemy,shrine_dead_a,일어선 피난민,zombie,75,105,길가 사당,`bruna_fight_together` 그리고 꺼짐(`bruna_recruited`),,data/maps/ashbrook_vale.json:103
+ashbrook_vale,enemy,shrine_dead_b,일어선 피난민,skeleton,78,104,길가 사당,`bruna_fight_together` 그리고 꺼짐(`bruna_recruited`),,data/maps/ashbrook_vale.json:104
+ashbrook_vale,enemy,shrine_dead_c,일어선 피난민,zombie,81,106,길가 사당,`bruna_fight_together` 그리고 꺼짐(`bruna_recruited`),,data/maps/ashbrook_vale.json:105
+ashbrook_vale,enemy,shrine_dead_d,일어선 피난민,zombie,75,114,골짜기 남쪽 길목 > 길가 사당,`bruna_fight_together` 그리고 꺼짐(`bruna_recruited`),,data/maps/ashbrook_vale.json:106
+ashbrook_vale,enemy,shrine_dead_e,일어선 피난민,skeleton,78,115,골짜기 남쪽 길목 > 길가 사당,`bruna_fight_together` 그리고 꺼짐(`bruna_recruited`),,data/maps/ashbrook_vale.json:107
+ashbrook_vale,enemy,shrine_dead_f,일어선 피난민,zombie,81,113,길가 사당,`bruna_fight_together` 그리고 꺼짐(`bruna_recruited`),,data/maps/ashbrook_vale.json:108
+ashbrook_vale,examine,hamon_note,마차에 꽂힌 쪽지,,83,129,골짜기 남쪽 길목,,판정 없음,data/maps/ashbrook_vale.json:986
+ashbrook_vale,examine,caravan_wreck,쓰러진 행렬,,76,130,골짜기 남쪽 길목,,의학 DC 10,data/maps/ashbrook_vale.json:987
+ashbrook_vale,examine,caravan_packs,행렬 짐 더미,,74,128,골짜기 남쪽 길목,,조사 DC 5,data/maps/ashbrook_vale.json:988
+ashbrook_vale,examine,road_tracks,발자국,,73,124,골짜기 남쪽 길목,,생존 DC 12,data/maps/ashbrook_vale.json:989
+ashbrook_vale,examine,border_stone,국경 표석,,76,91,,,역사 DC 12,data/maps/ashbrook_vale.json:990
+ashbrook_vale,examine,isern_line_a,글자가 있는 디딤돌,,63,109,길가 사당,,판정 없음,data/maps/ashbrook_vale.json:991
+ashbrook_vale,examine,isern_line_b,농가 울타리의 고임돌,,56,101,,,판정 없음,data/maps/ashbrook_vale.json:992
+ashbrook_vale,examine,isern_line_c,다리 옆 빨랫돌,,73,86,,,판정 없음,data/maps/ashbrook_vale.json:993
+ashbrook_vale,examine,tower_statue,머리 없는 석상,,77,27,무너진 감시탑,,역사 DC 12,data/maps/ashbrook_vale.json:994
+ashbrook_vale,examine,farm_ashes,식은 잿더미,,30,112,불탄 농가,,생존 DC 11,data/maps/ashbrook_vale.json:995
+ashbrook_vale,examine,farm_cellar,농가 지하실 입구,,22,100,불탄 농가,,생존 DC 10,data/maps/ashbrook_vale.json:996
+ashbrook_vale,examine,dusk_wolf_corpse,늑대 시체,,128,52,거미 숲,,자연 DC 12,data/maps/ashbrook_vale.json:997
+ashbrook_vale,examine,shrine_register,장례 기록장,,66,112,길가 사당,,판정 없음,data/maps/ashbrook_vale.json:998
+ashbrook_vale,examine,hollow_boulder_look,능선 끝 바위,,27,28,고블린 움푹 땅,,감지 DC 11,data/maps/ashbrook_vale.json:999
+ashbrook_vale,examine,tower_undercroft_look,꺼진 마루,,85,26,무너진 감시탑,,감지 DC 12,data/maps/ashbrook_vale.json:1000
+ashbrook_vale,examine,toll_board,통행세 판,,70,77,다리 통행소,,감지 DC 0,data/maps/ashbrook_vale.json:1001
+ashbrook_vale,examine,trapper_mark,덫꾼 표시,,124,59,거미 숲,,생존 DC 12,data/maps/ashbrook_vale.json:1002
+ashbrook_vale,examine,den_victim,거미줄에 싸인 사람,,226,34,거미 굴,,조사 DC 12,data/maps/ashbrook_vale.json:1003
+ashbrook_vale,examine,cellar_mushrooms,지하실 버섯,,214,61,농가 지하실,,자연 DC 11,data/maps/ashbrook_vale.json:1004
+ashbrook_vale,examine,toll_loot,다리 위의 집,,72,83,다리 통행소,,조사 DC 10,data/maps/ashbrook_vale.json:1005
+ashbrook_vale,examine,rib_hall_look,갈비뼈 집,,33,41,고블린 움푹 땅,,자연 DC 12,data/maps/ashbrook_vale.json:1006
+ashbrook_vale,examine,bellhollow_sign,기울어진 이정표,,16,84,,,역사 DC 8,data/maps/ashbrook_vale.json:1007
+ashbrook_vale,object:상자·담긴 물건(잠김),wagon_chest,chest.locked,,84,125,골짜기 남쪽 길목,,"잠김 DC 15 / 안에 든 것: 금화 ×50, 꿀 햄 ×4, 치유 물약 ×1 / 내구 12 · AC 15",data/maps/ashbrook_vale.json:738
+ashbrook_vale,object:쏟아지는 통,oil_barrel,barrel.intact,,74,126,골짜기 남쪽 길목,,쏟아지는 표면: 기름 반경 1칸 / 내구 4 · AC 15,data/maps/ashbrook_vale.json:739
+ashbrook_vale,object:쏟아지는 통,shrine_lamp_a,lantern.lit,,77,107,길가 사당,,쏟아지는 표면: 화염 반경 1칸 / 내구 2 · AC 13,data/maps/ashbrook_vale.json:740
+ashbrook_vale,object:쏟아지는 통,shrine_lamp_b,lantern.lit,,77,112,길가 사당,,쏟아지는 표면: 화염 반경 1칸 / 내구 2 · AC 13,data/maps/ashbrook_vale.json:741
+ashbrook_vale,object:쏟아지는 통,shrine_lamp_c,lantern.lit,,73,109,길가 사당,,쏟아지는 표면: 화염 반경 1칸 / 내구 2 · AC 13,data/maps/ashbrook_vale.json:742
+ashbrook_vale,object:상자·담긴 물건,farm_crate,crate.intact,,20,104,불탄 농가,,안에 든 것: 꿀 햄 ×2 / 내구 8 · AC 15,data/maps/ashbrook_vale.json:743
+ashbrook_vale,object:쏟아지는 통,oil_barrel,barrel.intact,,34,112,불탄 농가,,쏟아지는 표면: 기름 반경 1칸 / 내구 4 · AC 15,data/maps/ashbrook_vale.json:739
+ashbrook_vale,object:상자·담긴 물건(잠김),toll_chest,chest.locked,,86,66,다리 통행소,,"잠김 DC 10 / 안에 든 것: 금화 ×40, 치유 물약 ×1 / 내구 12 · AC 15",data/maps/ashbrook_vale.json:747
+ashbrook_vale,object:쏟아지는 통,oil_barrel,barrel.intact,,63,71,다리 통행소,,쏟아지는 표면: 기름 반경 1칸 / 내구 4 · AC 15,data/maps/ashbrook_vale.json:739
+ashbrook_vale,object:상자·담긴 물건,hollow_stash,chest.closed,,40,42,고블린 움푹 땅,,"안에 든 것: 연금술사의 불 ×1, 금화 ×30, 꿀 햄 ×2 / 내구 12 · AC 15",data/maps/ashbrook_vale.json:760
+ashbrook_vale,object:쏟아지는 통,oil_barrel,barrel.intact,,32,44,고블린 움푹 땅,,쏟아지는 표면: 기름 반경 1칸 / 내구 4 · AC 15,data/maps/ashbrook_vale.json:739
+ashbrook_vale,object:상자·담긴 물건(잠김),tower_chest,chest.locked,,88,20,무너진 감시탑,,"잠김 DC 15 / 안에 든 것: 금화 ×80, 상급 치유 물약 ×1, 쇼트소드 +1 ×1 / 정해진 전리품: 망꾼의 방패 / 내구 12 · AC 15",data/maps/ashbrook_vale.json:772
+ashbrook_vale,object:상자·담긴 물건,lost_pack,sack.pile,,141,56,거미 숲,,"안에 든 것: 보호의 망토 ×1, 꿀 햄 ×2, 주문 두루마리: 상처 치료 ×1 / 내구 4 · AC 10",data/maps/ashbrook_vale.json:782
+ashbrook_vale,object:상자·담긴 물건,overlook_cache,crate.intact,,129,100,,,"안에 든 것: 꿀 햄 ×2, 치유 물약 ×1 / 정해진 전리품: 맑은 눈 반지 / 내구 8 · AC 15",data/maps/ashbrook_vale.json:783
+ashbrook_vale,object:굴릴 수 있는 바위,hollow_boulder,boulder_mossy.a,,28,27,고블린 움푹 땅,,"굴리면 3d6 bludgeoning(내성 민첩 DC 13, 최대 16칸) / 내구 60 · AC 17",data/maps/ashbrook_vale.json:785
+ashbrook_vale,object:부수면 일이 생기는 물체,hollow_wedge,wood_post.braced,,28,26,고블린 움푹 땅,,부수면 → 굴러가는 바위 hollow_boulder / 내구 6 · AC 12,data/maps/ashbrook_vale.json:794
+ashbrook_vale,object:터지는 물체,hollow_keg,powder_keg.intact,,36,41,고블린 움푹 땅,,부서지면 반경 2칸 3d6 fire(DC 13) — 화약통이 터졌다 / 쏟아지는 표면: 화염 반경 1칸 / 내구 3 · AC 13,data/maps/ashbrook_vale.json:796
+ashbrook_vale,object:떨어뜨릴 수 있는 물체,hollow_rocknet,hanging_bags.few,,33,48,고블린 움푹 땅,,부서지면 반경 1칸 2d6 bludgeoning(DC 13) — 매단 짐이 떨어졌다 / 내구 2 · AC 12,data/maps/ashbrook_vale.json:807
+ashbrook_vale,object:굴릴 수 있는 바위,tower_boulder,boulder_mossy.a,,81,28,무너진 감시탑,,"굴리면 3d6 bludgeoning(내성 민첩 DC 13, 최대 14칸) / 내구 60 · AC 17",data/maps/ashbrook_vale.json:818
+ashbrook_vale,object:부수면 일이 생기는 물체,tower_wedge,wood_post.braced,,81,27,무너진 감시탑,,부수면 → 굴러가는 바위 tower_boulder / 내구 6 · AC 12,data/maps/ashbrook_vale.json:827
+ashbrook_vale,object:상자·담긴 물건,undercroft_cache,sack.full,,87,25,무너진 감시탑,,"안에 든 것: 불의 화살 ×3, 치유 물약 ×1 / 정해진 전리품: 고무의 전투판 / 내구 4 · AC 10",data/maps/ashbrook_vale.json:828
+ashbrook_vale,object:떨어뜨릴 수 있는 물체,toll_gate_load,hanging_bags.full,,73,75,다리 통행소,,부서지면 반경 1칸 2d8 bludgeoning(DC 13) — 매단 짐이 떨어졌다 / 내구 2 · AC 12,data/maps/ashbrook_vale.json:830
+ashbrook_vale,object:터지는 물체,toll_keg,powder_keg.intact,,80,67,다리 통행소,,부서지면 반경 2칸 3d6 fire(DC 13) — 화약통이 터졌다 / 쏟아지는 표면: 화염 반경 1칸 / 내구 3 · AC 13,data/maps/ashbrook_vale.json:841
+ashbrook_vale,object:쏟아지는 통,toll_water,barrel.water,,67,73,다리 통행소,,쏟아지는 표면: 물 반경 1칸 / 내구 4 · AC 15,data/maps/ashbrook_vale.json:851
+ashbrook_vale,object:쏟아지는 통,farm_water_a,rain_barrel.full,,31,105,불탄 농가,,쏟아지는 표면: 물 반경 1칸 / 내구 4 · AC 15,data/maps/ashbrook_vale.json:852
+ashbrook_vale,object:쏟아지는 통,farm_water_b,barrel.water,,25,104,불탄 농가,,쏟아지는 표면: 물 반경 1칸 / 내구 4 · AC 15,data/maps/ashbrook_vale.json:853
+ashbrook_vale,object:떨어뜨릴 수 있는 물체,farm_hayhoist,hanging_bags.full,,39,104,불탄 농가,,부서지면 반경 1칸 2d6 bludgeoning(DC 13) — 매단 짐이 떨어졌다 / 내구 2 · AC 12,data/maps/ashbrook_vale.json:855
+ashbrook_vale,object:떨어뜨릴 수 있는 물체,grove_cocoon_a,web_cocoon.hanging,,139,51,거미 숲,,부서지면 반경 1칸 2d6 bludgeoning(DC 13) — 매단 짐이 떨어졌다 / 내구 2 · AC 12,data/maps/ashbrook_vale.json:866
+ashbrook_vale,object:떨어뜨릴 수 있는 물체,grove_cocoon_b,web_cocoon.hanging,,144,57,거미 숲,,부서지면 반경 1칸 2d6 bludgeoning(DC 13) — 매단 짐이 떨어졌다 / 내구 2 · AC 12,data/maps/ashbrook_vale.json:877
+ashbrook_vale,object:쏟아지는 통,trapper_oil,storage_jar.amphora,,125,57,거미 숲,,쏟아지는 표면: 기름 반경 1칸 / 내구 1 · AC 10,data/maps/ashbrook_vale.json:887
+ashbrook_vale,object:상자·담긴 물건,den_egg_cache,sack.full,,211,38,거미 굴,,"안에 든 것: 불의 화살 ×4, 치유 물약 ×2, 주문 두루마리: 상처 치료 ×1 / 정해진 전리품: 조용한 손끝 장갑 / 내구 4 · AC 10",data/maps/ashbrook_vale.json:890
+ashbrook_vale,object:떨어뜨릴 수 있는 물체,den_cocoon,web_cocoon.hanging,,230,30,거미 굴,,부서지면 반경 1칸 2d6 bludgeoning(DC 13) — 매단 고치가 떨어졌다 / 내구 2 · AC 12,data/maps/ashbrook_vale.json:900
+ashbrook_vale,object:상자·담긴 물건,cellar_shelf,crate.intact,,223,56,농가 지하실,,"안에 든 것: 꿀 햄 ×3, 치유 물약 ×1 / 내구 8 · AC 15",data/maps/ashbrook_vale.json:909
+ashbrook_vale,trap,switchback_rockfall,,,74,42,,,find 14 disarm 14,data/maps/ashbrook_vale.json:927
+ashbrook_vale,trap,grove_snare,,,128,58,거미 숲,,find 13 disarm 12,data/maps/ashbrook_vale.json:939
+ashbrook_vale,trap,trapper_trap_a,,,131,64,거미 숲,,find 14 disarm 13,data/maps/ashbrook_vale.json:951
+ashbrook_vale,trap,trapper_trap_b,,,146,66,거미 숲,,find 14 disarm 13,data/maps/ashbrook_vale.json:962
+ashbrook_vale,trap,den_web_snare,,,221,19,거미 굴,,find 13 disarm 12,data/maps/ashbrook_vale.json:973
 calledan,npc,marok_square,마로크 엘스,marok_els,63,70,축제 광장,`ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`),,data/maps/calledan.json:1438
 calledan,npc,square_knight_0,재망토 기사,ashcloak_veteran,62,68,축제 광장,꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`),,data/maps/calledan.json:1439
 calledan,npc,square_knight_1,재망토 기사,ashcloak_veteran,62,72,축제 광장,꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`),,data/maps/calledan.json:1440
@@ -458,6 +483,8 @@ calledan,trap,quarter_ward,,,111,30,천문원 구역,,find 16 disarm 16,data/map
 camp,npc,rine,리네,commoner,7,6,,`torvan_daughter_woken` 그리고 꺼짐(`torvan_left`),rine_camp,data/maps/camp.json:121
 camp,npc,camp_keeper,산적 두목,bandit_captain,8,5,,,camp_keeper,data/maps/camp.json:132
 camp,npc,sayra,사이라 벨,,3,5,,`act1_refugees_saved` 그리고 `ashcloak_truce`,recruit_sayra,data/maps/camp.json:146
+camp,npc,iren,이렌 콜,,9,4,,(`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`),recruit_iren_camp,data/maps/camp.json:170
+camp,npc,orso,오르소 케인,,6,4,,`orso_freed`,recruit_orso_camp,data/maps/camp.json:173
 drowned_bells,npc,oda,촌장 오다 벨름,commoner,31,19,말뚝마을,꺼짐(`db_oda_left`) 그리고 꺼짐(`dead_oda_belm`),db_oda,data/maps/drowned_bells.json:29
 drowned_bells,npc,renna,베 짜는 레나,commoner,48,18,말뚝마을,꺼짐(`db_bell_sold`),db_renna,data/maps/drowned_bells.json:41
 drowned_bells,npc,pim,뱃사공 핌,commoner,24,25,말뚝마을,꺼짐(`db_hagen_done`) 그리고 꺼짐(`dead_pim`),db_pim,data/maps/drowned_bells.json:43
@@ -516,7 +543,7 @@ drowned_bells,object:장치,pit_valve,valve_wheel.idle,,179,31,(이름 없는 �
 drowned_bells,object:상자·담긴 물건,nave_crate,crate.intact,,15,42,(이름 없는 구역 `tower_nave`) > 종탑 > 물에 묻은 마을,,"안에 든 것: 금화 ×9, 성수 ×1, 흰 빵 ×3 / 내구 8 · AC 15",data/maps/drowned_bells.json:1278
 drowned_bells,object:장치,belfry_rope,temple_bell.rope,,211,3,물 위의 종루 > 종루,,"작동 → 깃발 `db_tower_rung` 켬 · note {""en"": ""Wet footsteps climb the stairs"", ""ko"": ""젖은 발소리가 계단을 올라옵니다""} / 내구 30 · AC 19",data/maps/drowned_bells.json:1320
 drowned_bells,object:상자·담긴 물건(잠김),ringer_locker,chest.locked,,216,9,물 위의 종루 > 종루,,"잠김 DC 25 / 안에 든 것: 물막이 방패 ×1, 금화 ×40 / 내구 12 · AC 15",data/maps/drowned_bells.json:1337
-ember_road,npc,isern,이세른 몰라스,,58,28,,꺼짐(`isern_recruited`) 그리고 꺼짐(`dead_isern`),recruit_isern,data/maps/ember_road.json:89
+ember_road,npc,isern,이세른 몰라스,,58,28,,꺼짐(`isern_recruited`) 그리고 꺼짐(`dead_isern`),recruit_isern_wagon,data/maps/ember_road.json:89
 ember_road,npc,kiln_man,숯쟁이 도반,commoner,24,64,,,kiln_couple,data/maps/ember_road.json:95
 ember_road,npc,kiln_wife,숯쟁이 메라,commoner,22,65,,,kiln_couple,data/maps/ember_road.json:96
 ember_road,enemy,sayra,재망토 부관 사이라,sayra_bell,40,29,바위 협로,,ashcloak_ambush,data/maps/ember_road.json:80
@@ -567,48 +594,6 @@ ember_road,trap,road_trip_a,,,29,52,,,find 13 disarm 12,data/maps/ember_road.jso
 ember_road,trap,road_trip_b,,,31,50,바위 협로,,find 14 disarm 12,data/maps/ember_road.json:462
 ember_road,trap,den_trap_a,,,13,44,,,find 14 disarm 13,data/maps/ember_road.json:472
 ember_road,trap,den_trap_b,,,14,40,늑대 굴,,find 15 disarm 13,data/maps/ember_road.json:483
-fallen_watch,npc,torvan,토르방 하르크,,43,7,절벽 위,,recruit_torvan,data/maps/fallen_watch.json:299
-fallen_watch,npc,isern,이세른 몰라스,,8,10,,,recruit_isern,data/maps/fallen_watch.json:300
-fallen_watch,npc,hamon,산적,bandit,4,25,남쪽 오솔길,,dying_merchant,data/maps/fallen_watch.json:315
-fallen_watch,enemy,cave_gob_a,고블린 전사,goblin_warrior,25,2,고블린 동굴,,,data/maps/fallen_watch.json:301
-fallen_watch,enemy,cave_gob_b,고블린 전사,goblin_warrior,16,8,고블린 동굴,,,data/maps/fallen_watch.json:302
-fallen_watch,enemy,cave_gob_c,고블린 전사,goblin_warrior,17,7,고블린 동굴,,,data/maps/fallen_watch.json:303
-fallen_watch,enemy,cave_gob_d,고블린 전사,goblin_warrior,21,9,고블린 동굴,,,data/maps/fallen_watch.json:304
-fallen_watch,enemy,camp_boss,고블린 두목,goblin_boss,14,22,남쪽 오솔길,,goblin_toll,data/maps/fallen_watch.json:305
-fallen_watch,enemy,camp_gob_a,고블린 전사,goblin_warrior,12,20,남쪽 오솔길,,,data/maps/fallen_watch.json:306
-fallen_watch,enemy,camp_gob_b,고블린 전사,goblin_warrior,16,24,남쪽 오솔길,,,data/maps/fallen_watch.json:307
-fallen_watch,enemy,camp_gob_c,고블린 전사,goblin_warrior,10,24,남쪽 오솔길,,,data/maps/fallen_watch.json:308
-fallen_watch,enemy,cliff_ogre_a,오우거,ogre,40,4,절벽 위,,,data/maps/fallen_watch.json:309
-fallen_watch,enemy,cliff_ogre_b,오우거,ogre,35,13,절벽 위,,,data/maps/fallen_watch.json:310
-fallen_watch,enemy,cliff_gob_a,고블린 전사,goblin_warrior,34,10,절벽 위,,,data/maps/fallen_watch.json:311
-fallen_watch,enemy,cliff_gob_b,고블린 전사,goblin_warrior,38,11,절벽 위,,,data/maps/fallen_watch.json:312
-fallen_watch,enemy,cliff_gob_c,고블린 전사,goblin_warrior,33,17,절벽 위,,,data/maps/fallen_watch.json:313
-fallen_watch,enemy,cliff_gob_d,고블린 전사,goblin_warrior,37,18,절벽 위,,,data/maps/fallen_watch.json:314
-fallen_watch,examine,cave_runes,벽의 낡은 문자,,15,2,고블린 동굴,,비전학 DC 13,data/maps/fallen_watch.json:212
-fallen_watch,examine,clearing_tracks,발자국,,6,20,남쪽 오솔길,,생존 DC 12,data/maps/fallen_watch.json:222
-fallen_watch,examine,hamon_note,마차 위 쪽지,,3,26,남쪽 오솔길,,판정 없음,data/maps/fallen_watch.json:232
-fallen_watch,examine,caravan_wreck,쓰러진 행렬,,5,26,남쪽 오솔길,,의학 DC 10,data/maps/fallen_watch.json:239
-fallen_watch,examine,caravan_packs,행렬 짐 더미,,27,10,고블린 동굴,,조사 DC 5,data/maps/fallen_watch.json:254
-fallen_watch,examine,watch_inscription_stone,감시탑 비문,,9,10,,,역사 DC 12,data/maps/fallen_watch.json:270
-fallen_watch,examine,cliff_boulder_look,절벽 위 바위,,40,9,절벽 위,,감지 DC 11,data/maps/fallen_watch.json:286
-fallen_watch,examine,tower_crack,금 간 바닥,,98,4,쓰러진 감시탑 속 > 쓰러진 감시탑 속,,생존 DC 10,data/maps/fallen_watch.json:506
-fallen_watch,examine,tower_log,탑지기의 수첩,,107,6,쓰러진 감시탑 속 > 쓰러진 감시탑 속,,역사 DC 10,data/maps/fallen_watch.json:518
-fallen_watch,object:상자·담긴 물건,supply_crate,crate.intact,,2,2,,,안에 든 것: 꿀 햄 ×2 / 내구 8 · AC 15,data/maps/fallen_watch.json:100
-fallen_watch,object:상자·담긴 물건(잠김),cave_chest,chest.locked,,28,10,고블린 동굴,,"잠김 DC 15 / 안에 든 것: 금화 ×50, 꿀 햄 ×3, 치유 물약 ×1 / 내구 12 · AC 15",data/maps/fallen_watch.json:103
-fallen_watch,object:쏟아지는 통,oil_barrel,barrel.intact,,15,21,남쪽 오솔길,,쏟아지는 표면: 기름 반경 1칸 / 내구 4 · AC 15,data/maps/fallen_watch.json:113
-fallen_watch,object:쏟아지는 통,oil_barrel,barrel.intact,,12,23,남쪽 오솔길,,쏟아지는 표면: 기름 반경 1칸 / 내구 4 · AC 15,data/maps/fallen_watch.json:113
-fallen_watch,object:상자·담긴 물건,goblin_stash,chest.closed,,18,19,남쪽 오솔길,,"안에 든 것: 금화 ×80, 꿀 햄 ×2, 상급 치유 물약 ×1 / 내구 12 · AC 15",data/maps/fallen_watch.json:117
-fallen_watch,object:상자·담긴 물건(잠김),raider_chest,chest.locked,,43,2,절벽 위,,"잠김 DC 20, 열쇠 `raider_key` / 안에 든 것: 금화 ×200, 최상급 치유 물약 ×1 / 정해진 전리품: 망꾼의 방패 / 내구 12 · AC 15",data/maps/fallen_watch.json:128
-fallen_watch,object:굴릴 수 있는 바위,cave_boulder,boulder_mossy.a,,27,4,고블린 동굴,,"굴리면 3d6 bludgeoning(내성 민첩 DC 13, 최대 10칸) / 내구 60 · AC 17",data/maps/fallen_watch.json:139
-fallen_watch,object:부수면 일이 생기는 물체,cave_wedge,wood_post.braced,,27,3,고블린 동굴,,부수면 → 굴러가는 바위 cave_boulder / 내구 6 · AC 12,data/maps/fallen_watch.json:148
-fallen_watch,object:굴릴 수 있는 바위,cliff_boulder,boulder_mossy.a,,41,7,절벽 위,,"굴리면 3d6 bludgeoning(내성 민첩 DC 13, 최대 14칸) / 내구 60 · AC 17",data/maps/fallen_watch.json:150
-fallen_watch,object:부수면 일이 생기는 물체,cliff_wedge,wood_post.braced,,41,6,절벽 위,,부수면 → 굴러가는 바위 cliff_boulder / 내구 6 · AC 12,data/maps/fallen_watch.json:159
-fallen_watch,object:떨어뜨릴 수 있는 물체,clearing_meat_rack,kitchen_hangings.sausages,,17,23,남쪽 오솔길,,부서지면 반경 1칸 1d6 bludgeoning(DC 13) — 매단 짐이 떨어졌다 / 내구 2 · AC 12,data/maps/fallen_watch.json:161
-fallen_watch,object:터지는 물체,clearing_keg,powder_keg.intact,,9,19,남쪽 오솔길,,부서지면 반경 2칸 3d6 fire(DC 13) — 화약통이 터졌다 / 쏟아지는 표면: 화염 반경 1칸 / 내구 3 · AC 13,data/maps/fallen_watch.json:172
-fallen_watch,object:쏟아지는 통,camp_water,rain_barrel.full,,4,5,,,쏟아지는 표면: 물 반경 1칸 / 내구 4 · AC 15,data/maps/fallen_watch.json:182
-fallen_watch,object:상자·담긴 물건,tower_crate,crate.intact,,110,3,쓰러진 감시탑 속 > 쓰러진 감시탑 속,,"안에 든 것: 금화 ×20, 꿀 햄 ×2 / 내구 8 · AC 15",data/maps/fallen_watch.json:503
-fallen_watch,trap,cave_dart_plate,,,14,6,고블린 동굴,,find 13 disarm 13,data/maps/fallen_watch.json:186
-fallen_watch,trap,cliff_rockfall,,,33,6,절벽 위,,find 15 disarm 15,data/maps/fallen_watch.json:198
 forest_ford,enemy,plateau_goblin_a,고블린 전사,goblin_warrior,49,10,여울 언덕,,,data/maps/forest_ford.json:39
 forest_ford,enemy,plateau_goblin_b,고블린 졸개,goblin_minion,51,12,여울 언덕,,,data/maps/forest_ford.json:40
 forest_ford,enemy,slope_goblin,고블린 전사,goblin_warrior,40,18,여울 언덕,,,data/maps/forest_ford.json:41
@@ -1299,13 +1284,44 @@ test_arena,examine,old_skeleton,오래된 해골,,5,8,(이름 없는 구역 `are
 test_arena,object:쏟아지는 통,oil_barrel,barrel.intact,,8,3,(이름 없는 구역 `arena`),,쏟아지는 표면: 기름 반경 1칸 / 내구 4 · AC 15,data/maps/test_arena.json:138
 test_arena,object:상자·담긴 물건(잠김),chest,chest.locked,,13,10,(이름 없는 구역 `arena`),,"잠김 DC 15 / 안에 든 것: 금화 ×30, 치유 물약 ×2 / 주인: `goblin_warrior`(훔치면 범죄) / 내구 12 · AC 15",data/maps/test_arena.json:154
 test_arena,trap,dart_plate,,,6,7,(이름 없는 구역 `arena`),,find 13 disarm 13,data/maps/test_arena.json:451
+tithe_cells,npc,tis,티스 마르로우,,9,4,(이름 없는 구역 `cell_row`) > 초소 지하,,tc_tis,data/maps/tithe_cells.json:14
+tithe_cells,npc,corin,들보에 깔린 남자,commoner,9,21,무너진 통로 > 초소 지하,꺼짐(`tc_freed_corin`) 그리고 꺼짐(`dead_tc_corin`),tc_trapped,data/maps/tithe_cells.json:78
+tithe_cells,npc,bessa,돌을 파내는 아이,commoner,10,21,무너진 통로 > 초소 지하,꺼짐(`tc_freed_corin`),tc_trapped,data/maps/tithe_cells.json:91
+tithe_cells,enemy,gaoler,졸린 간수,tithe_collector,20,8,(이름 없는 구역 `cell_row`) > 초소 지하,,,data/maps/tithe_cells.json:23
+tithe_cells,enemy,collector_a,수금꾼,tithe_collector,32,7,수금꾼의 방 > 초소 지하,,,data/maps/tithe_cells.json:32
+tithe_cells,enemy,collector_b,수금꾼,tithe_collector,35,10,수금꾼의 방 > 초소 지하,,,data/maps/tithe_cells.json:41
+tithe_cells,enemy,carter,짐꾼,tithe_collector,30,18,기름 창고 > 초소 지하,,,data/maps/tithe_cells.json:50
+tithe_cells,enemy,lookout,다락의 쇠뇌잡이,bandit,42,18,기름 창고 > 초소 지하,`tc_tis_joined`,,data/maps/tithe_cells.json:59
+tithe_cells,enemy,foreman,수금꾼 조장,tithe_collector,36,18,기름 창고 > 초소 지하,,,data/maps/tithe_cells.json:69
+tithe_cells,examine,cell_tally,옆 감방의 벽,,15,3,(이름 없는 구역 `cell_row`) > 초소 지하,,조사 DC 10,data/maps/tithe_cells.json:405
+tithe_cells,examine,sack_ledger,펼쳐진 장부,,42,4,장부방 > 초소 지하,,조사 DC 12,data/maps/tithe_cells.json:424
+tithe_cells,examine,oil_look,기름 냄새,,34,15,기름 창고 > 초소 지하,,감지 DC 10,data/maps/tithe_cells.json:446
+tithe_cells,object:문(잠김),cell_a,locked_door.iron_barred,,4,6,(이름 없는 구역 `cell_row`) > 초소 지하,,"잠김 DC 10, 열쇠 `tc_ring` / 내구 18 · AC 15",data/maps/tithe_cells.json:293
+tithe_cells,object:문,cell_b,locked_door.iron_unbarred,,10,6,(이름 없는 구역 `cell_row`) > 초소 지하,,내구 18 · AC 15,data/maps/tithe_cells.json:304
+tithe_cells,object:문,cell_c,locked_door.iron_unbarred,,16,6,(이름 없는 구역 `cell_row`) > 초소 지하,,내구 18 · AC 15,data/maps/tithe_cells.json:314
+tithe_cells,object:문(잠김),belongings_door,locked_door.wood_chained,,6,10,초소 지하,,"잠김 DC 10, 열쇠 `tc_ring` / 내구 18 · AC 15",data/maps/tithe_cells.json:324
+tithe_cells,object:문,guard_door,locked_door.wood_unlocked,,26,8,초소 지하,,내구 18 · AC 15,data/maps/tithe_cells.json:335
+tithe_cells,object:문,ledger_door,locked_door.wood_unlocked,,39,7,초소 지하,,내구 18 · AC 15,data/maps/tithe_cells.json:345
+tithe_cells,object:문,oil_door,locked_door.wood_unlocked,,33,14,초소 지하,,내구 18 · AC 15,data/maps/tithe_cells.json:355
+tithe_cells,object:문,way_door,locked_door.wood_unlocked,,20,20,초소 지하,,내구 18 · AC 15,data/maps/tithe_cells.json:365
+tithe_cells,object:장치,loose_bar,bars.rusty,,3,6,(이름 없는 구역 `cell_row`) > 초소 지하,,"판정 운동 DC 10 / 작동 → 깃발 `tc_cell_open` 켬 · note {""en"": ""The bars bend, and the latch comes out with them"", ""ko"": ""창살이 휘면서 문의 걸쇠까지 빠집니다""} / 내구 30 · AC 19",data/maps/tithe_cells.json:375
+tithe_cells,object:상자·담긴 물건,key_hook,key_rack.few,,18,7,(이름 없는 구역 `cell_row`) > 초소 지하,,안에 든 것: 간수의 열쇠 꾸러미 ×1 / 내구 6 · AC 12,data/maps/tithe_cells.json:392
+tithe_cells,object:상자·담긴 물건,belongings_chest,chest.closed,,8,11,압수품 창고 > 초소 지하,,안에 든 것: 치유 물약 ×1 / 내구 12 · AC 15,data/maps/tithe_cells.json:393
+tithe_cells,object:상자·담긴 물건,guard_crate,crate.intact,,37,12,수금꾼의 방 > 초소 지하,,"안에 든 것: 금화 ×12, 치유 물약 ×1, 흰 빵 ×2 / 내구 8 · AC 15",data/maps/tithe_cells.json:394
+tithe_cells,object:상자·담긴 물건,oil_crate,crate.intact,,44,15,기름 창고 > 초소 지하,,"안에 든 것: 기름병 ×2, 치유 물약 ×1 / 내구 8 · AC 15",data/maps/tithe_cells.json:395
+tithe_cells,object:쏟아지는 통,oil_a,barrel.intact,,34,18,기름 창고 > 초소 지하,,쏟아지는 표면: 기름 반경 1칸 / 내구 4 · AC 12,data/maps/tithe_cells.json:396
+tithe_cells,object:쏟아지는 통,oil_b,barrel.intact,,37,20,기름 창고 > 초소 지하,,쏟아지는 표면: 기름 반경 1칸 / 내구 4 · AC 12,data/maps/tithe_cells.json:397
+tithe_cells,object:쏟아지는 통,oil_c,barrel.intact,,28,21,기름 창고 > 초소 지하,,쏟아지는 표면: 기름 반경 1칸 / 내구 4 · AC 12,data/maps/tithe_cells.json:398
+tithe_cells,object:쏟아지는 통,lamp_oil_a,lantern.lit,,35,17,기름 창고 > 초소 지하,,쏟아지는 표면: 화염 반경 1칸 / 내구 3 · AC 12,data/maps/tithe_cells.json:399
+tithe_cells,object:쏟아지는 통,lamp_oil_b,lantern.lit,,29,20,기름 창고 > 초소 지하,,쏟아지는 표면: 화염 반경 1칸 / 내구 3 · AC 12,data/maps/tithe_cells.json:400
+tithe_cells,object:상자·담긴 물건,loft_steps,crate.intact,,38,22,기름 창고 > 초소 지하,,안에 든 것: 금화 ×9 / 내구 8 · AC 15,data/maps/tithe_cells.json:401
 vartan_march,npc,leonic,레오닉 바르탄,,71,92,피난민 캠프,꺼짐(`leonic_recruited`),recruit_leonic,data/maps/vartan_march.json:300
 vartan_march,npc,ida,과부 이다,commoner,58,104,피난민 캠프,,tis_ida,data/maps/vartan_march.json:308
-vartan_march,npc,tis,티스 마르로우,,59,105,피난민 캠프,`tis_fled_toll` 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`),recruit_tis_camp,data/maps/vartan_march.json:310
+vartan_march,npc,tis,티스 마르로우,,59,105,피난민 캠프,꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`),recruit_tis_camp,data/maps/vartan_march.json:310
 vartan_march,npc,bors,보르스 데일,commoner,49,101,피난민 캠프,꺼짐(`torvan_captain_killed`),torvan_bors,data/maps/vartan_march.json:318
 vartan_march,npc,mio_mother,미오의 어머니,commoner,62,87,피난민 캠프,,bruna_mio,data/maps/vartan_march.json:319
-vartan_march,npc,torvan,토르방 하르크,,86,105,피난민 캠프,꺼짐(`torvan_recruited`) 그리고 꺼짐(`dead_torvan`),recruit_torvan,data/maps/vartan_march.json:321
-vartan_march,npc,bruna,브루나 오스케,,52,95,피난민 캠프,꺼짐(`bruna_recruited`) 그리고 꺼짐(`dead_bruna`),recruit_bruna,data/maps/vartan_march.json:330
+vartan_march,npc,torvan,토르방 하르크,,86,105,피난민 캠프,꺼짐(`torvan_recruited`) 그리고 꺼짐(`dead_torvan`),recruit_torvan_march,data/maps/vartan_march.json:321
+vartan_march,npc,bruna,브루나 오스케,,52,95,피난민 캠프,꺼짐(`bruna_recruited`) 그리고 꺼짐(`dead_bruna`),recruit_bruna_camp,data/maps/vartan_march.json:330
 vartan_march,npc,refugee_0,피난민,commoner,66,92,피난민 캠프,,,data/maps/vartan_march.json:338
 vartan_march,npc,refugee_1,피난민,commoner,74,93,피난민 캠프,,,data/maps/vartan_march.json:339
 vartan_march,npc,refugee_2,피난민,commoner,57,90,피난민 캠프,,,data/maps/vartan_march.json:340
@@ -1322,12 +1338,12 @@ vartan_march,npc,manor_guard_2,영지 경비,vartan_guard,53,42,바르탄 장원
 vartan_march,npc,manor_guard_3,영지 경비,vartan_guard,84,30,바르탄 장원,,,data/maps/vartan_march.json:361
 vartan_march,npc,manor_guard_4,영지 경비,vartan_guard,76,18,바르탄 장원,,,data/maps/vartan_march.json:362
 vartan_march,npc,manor_guard_5,영지 경비,vartan_guard,64,34,바르탄 장원 본채 > 바르탄 장원,,,data/maps/vartan_march.json:363
-vartan_march,npc,orso,오르소 케인,,60,23,바르탄 장원 본채 > 바르탄 장원,`act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`),recruit_orso,data/maps/vartan_march.json:365
+vartan_march,npc,orso,오르소 케인,,60,23,바르탄 장원 본채 > 바르탄 장원,`act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) 그리고 꺼짐(`orso_came`),recruit_orso,data/maps/vartan_march.json:365
 vartan_march,npc,chained_greyear_0,사슬에 묶인 회색귀,goblin_minion,102,22,바르탄 광산,`goblins_sold`,,data/maps/vartan_march.json:374
 vartan_march,npc,chained_greyear_1,사슬에 묶인 회색귀,goblin_minion,100,21,바르탄 광산,`goblins_sold`,,data/maps/vartan_march.json:384
 vartan_march,npc,chained_greyear_2,사슬에 묶인 회색귀,goblin_minion,101,20,바르탄 광산,`goblins_sold`,,data/maps/vartan_march.json:394
 vartan_march,npc,odric,오드릭 바르탄,odric_vartan,108,94,(이름 없는 구역 `tithe_gate`),꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`),tithe_night,data/maps/vartan_march.json:403
-vartan_march,npc,iren,이렌 콜,,110,97,(이름 없는 구역 `tithe_gate`),꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`),iren_tithe,data/maps/vartan_march.json:405
+vartan_march,npc,iren,이렌 콜,,110,97,(이름 없는 구역 `tithe_gate`),꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`),iren_tithe,data/maps/vartan_march.json:405
 vartan_march,npc,tithe_monk_0,저녁의 집 수사,priest_acolyte,113,92,(이름 없는 구역 `tithe_gate`),꺼짐(`iren_withdrew`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`),,data/maps/vartan_march.json:416
 vartan_march,npc,tithe_guard_0,영지 경비,vartan_guard,105,90,(이름 없는 구역 `tithe_gate`),꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`),,data/maps/vartan_march.json:426
 vartan_march,npc,tithe_guard_1,영지 경비,vartan_guard,105,98,(이름 없는 구역 `tithe_gate`),꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`),,data/maps/vartan_march.json:435

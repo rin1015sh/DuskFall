@@ -9,7 +9,7 @@ extends SceneTree
 
 const Walker := "res://tools/sim_walk_saves.gd"
 const ROUTES := {
-	"talk": {"style": "talk", "recruit": true},
+	"talk": {"style": "talk", "recruit": true, "want": {"recruit_tis": "covered"}},
 	"side": {"style": "talk", "recruit": true, "min": true, "side": true},
 	"x_rite": {"style": "talk", "recruit": true, "with": ["bruna", "isern", "torvan"], "want": {"greyear_hollow": "sold", "abbess_serei": "protected", "seventh_anchor": "kept", "olune_last": "mantle", "garden_vesperon": "b_torvan",
 		"dream_garden_1": "refuse", "dream_garden_3": "refuse", "dream_garden_4": "refuse", "calledan_factions": "house", "spare_anchor": "isern", "isern_maren": "reversed", "vesperon_last": "yield", "last_bell": "rewritten"}},
@@ -18,13 +18,13 @@ const ROUTES := {
 	"x_erase": {"style": "fight", "recruit": true, "with": ["isern", "torvan", "tis"], "want": {"ashcloak_ambush": "fight", "abbess_serei": "seize_fight", "olune_last": "o_given", "calledan_factions": "house_seized", "vesperon_last": "claim", "last_bell": "erase"}},
 }
 ## 이야기 차례. 허브(호박 평원)는 곁 맵을 하나씩 다녀온다
-const ORDER := ["fallen_watch", "ashbrook_vale", "ember_road", "vartan_march", "amber_fields", "house_of_evening", "amber_fields", "old_observatory",
+const ORDER := ["tithe_cells", "ashbrook_vale", "ember_road", "vartan_march", "amber_fields", "house_of_evening", "amber_fields", "old_observatory",
 	"amber_fields", "seventh_gate", "amber_fields", "olune_sanctum", "amber_fields", "amber_garden", "amber_fields", "calledan", "gnomon"]
 ## 월드 확장 여섯 지역을 모두 들르는 길(본편은 꼭 지나야 하는 곳만)
 const REGIONS := ["drowned_bells", "noonhold", "lent_market", "greyear_warren", "starwreck", "lightless_gaol"]
-const ORDER_SIDE := ["fallen_watch", "ashbrook_vale", "drowned_bells", "ashbrook_vale", "ember_road", "noonhold", "ember_road", "vartan_march", "amber_fields",
+const ORDER_SIDE := ["tithe_cells", "ashbrook_vale", "drowned_bells", "ashbrook_vale", "ember_road", "noonhold", "ember_road", "vartan_march", "amber_fields",
 	"lent_market", "amber_fields", "greyear_warren", "amber_fields", "starwreck", "amber_fields", "calledan", "lightless_gaol", "calledan", "gnomon"]
-const ORDER_MIN := ["fallen_watch", "ashbrook_vale", "ember_road", "vartan_march", "amber_fields", "calledan", "gnomon"]
+const ORDER_MIN := ["tithe_cells", "ashbrook_vale", "ember_road", "vartan_march", "amber_fields", "calledan", "gnomon"]
 
 var _done := false
 var args := {}

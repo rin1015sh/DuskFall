@@ -346,7 +346,7 @@
 - 값 55 gp · 무게 1.8 kg · 수치 bonus=1
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건, 빚꾼들의 장)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#962(x=96,y=1440,48px)` · 원본 `data/content/items.json:17991`
+- 아이콘 `assets/icons/items.png#963(x=144,y=1440,48px)` · 원본 `data/content/items.json:17991`
 
 ### trident_plus_2
 
@@ -356,7 +356,7 @@
 - 값 125 gp · 무게 1.8 kg · 수치 bonus=2
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건, 빚꾼들의 장)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#963(x=144,y=1440,48px)` · 원본 `data/content/items.json:18009`
+- 아이콘 `assets/icons/items.png#964(x=192,y=1440,48px)` · 원본 `data/content/items.json:18009`
 
 ### war_pick_plus_1
 
@@ -366,7 +366,7 @@
 - 값 40 gp · 무게 0.9 kg · 수치 bonus=1
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건, 빚꾼들의 장)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#990(x=1440,y=1440,48px)` · 원본 `data/content/items.json:18027`
+- 아이콘 `assets/icons/items.png#991(x=1488,y=1440,48px)` · 원본 `data/content/items.json:18027`
 
 ### warhammer_plus_1
 
@@ -376,7 +376,7 @@
 - 값 65 gp · 무게 2.7 kg · 수치 bonus=1
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건, 빚꾼들의 장)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#994(x=96,y=1488,48px)` · 원본 `data/content/items.json:18045`
+- 아이콘 `assets/icons/items.png#995(x=144,y=1488,48px)` · 원본 `data/content/items.json:18045`
 
 ### warhammer_plus_2
 
@@ -386,7 +386,7 @@
 - 값 155 gp · 무게 2.7 kg · 수치 bonus=2
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건, 빚꾼들의 장)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#995(x=144,y=1488,48px)` · 원본 `data/content/items.json:18063`
+- 아이콘 `assets/icons/items.png#996(x=192,y=1488,48px)` · 원본 `data/content/items.json:18063`
 
 ### deepforged_longsword
 
@@ -419,7 +419,7 @@
 - 값 190 gp · 무게 0.9 kg · 수치 bonus=1
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건, 빚꾼들의 장)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#1001(x=432,y=1488,48px)` · 원본 `data/content/items.json:18133`
+- 아이콘 `assets/icons/items.png#1002(x=480,y=1488,48px)` · 원본 `data/content/items.json:18133`
 
 ### silentstep_shortsword
 
@@ -441,7 +441,7 @@
 - 값 1300 gp · 무게 2.7 kg · 수치 bonus=3
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#955(x=1296,y=1392,48px)` · 원본 `data/content/items.json:18216`
+- 아이콘 `assets/icons/items.png#956(x=1344,y=1392,48px)` · 원본 `data/content/items.json:18216`
 
 ### whirlwind_scimitar
 
@@ -452,7 +452,7 @@
 - 값 480 gp · 무게 1.35 kg · 수치 bonus=2
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#1005(x=624,y=1488,48px)` · 원본 `data/content/items.json:18258`
+- 아이콘 `assets/icons/items.png#1006(x=672,y=1488,48px)` · 원본 `data/content/items.json:18258`
 
 ### gravewarden_longsword
 
@@ -474,7 +474,7 @@
 - 값 250 gp · 무게 1.35 kg · 수치 bonus=1
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건, 빚꾼들의 장)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#984(x=1152,y=1440,48px)` · 원본 `data/content/items.json:18338`
+- 아이콘 `assets/icons/items.png#985(x=1200,y=1440,48px)` · 원본 `data/content/items.json:18338`
 
 ### lastblood_greataxe
 
@@ -507,7 +507,7 @@
 - 값 190 gp · 무게 8.1 kg · 수치 bonus=2
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건, 빚꾼들의 장)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#988(x=1344,y=1440,48px)` · 원본 `data/content/items.json:18426`
+- 아이콘 `assets/icons/items.png#989(x=1392,y=1440,48px)` · 원본 `data/content/items.json:18426`
 
 ### stormbound_warhammer
 
@@ -684,7 +684,7 @@
 - 값 300 gp · 무게 2.7 kg · 수치 bonus=1
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건, 빚꾼들의 장)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#1021(x=1392,y=1488,48px)` · 원본 `data/content/items.json:19088`
+- 아이콘 `assets/icons/items.png#1022(x=1440,y=1488,48px)` · 원본 `data/content/items.json:19088`
 
 ### epochal_flail
 
@@ -740,7 +740,7 @@
 - 값 960 gp · 무게 2.7 kg · 수치 bonus=2
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#997(x=240,y=1488,48px)` · 원본 `data/content/items.json:19280`
+- 아이콘 `assets/icons/items.png#998(x=288,y=1488,48px)` · 원본 `data/content/items.json:19280`
 
 ### verdict_warhammer
 
@@ -751,7 +751,7 @@
 - 값 310 gp · 무게 2.7 kg · 수치 bonus=2
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건, 빚꾼들의 장)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#979(x=912,y=1440,48px)` · 원본 `data/content/items.json:19335`
+- 아이콘 `assets/icons/items.png#980(x=960,y=1440,48px)` · 원본 `data/content/items.json:19335`
 
 ### lilting_rapier
 
@@ -1068,7 +1068,7 @@
 - 값 380 gp · 무게 2.7 kg · 수치 bonus=1
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건, 빚꾼들의 장)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#981(x=1008,y=1440,48px)` · 원본 `data/content/items.json:20395`
+- 아이콘 `assets/icons/items.png#982(x=1056,y=1440,48px)` · 원본 `data/content/items.json:20395`
 
 ### hushblade_greatsword
 
@@ -1090,7 +1090,7 @@
 - 값 130 gp · 무게 2.7 kg · 수치 bonus=1
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건, 빚꾼들의 장)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#1015(x=1104,y=1488,48px)` · 원본 `data/content/items.json:20470`
+- 아이콘 `assets/icons/items.png#1016(x=1152,y=1488,48px)` · 원본 `data/content/items.json:20470`
 
 ### ruinous_greatsword
 
@@ -1122,7 +1122,7 @@
 - 값 130 gp · 무게 2.7 kg · 수치 bonus=1
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건, 빚꾼들의 장)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#991(x=1488,y=1440,48px)` · 원본 `data/content/items.json:20555`
+- 아이콘 `assets/icons/items.png#992(x=0,y=1488,48px)` · 원본 `data/content/items.json:20555`
 
 ### lifedrinker_shortsword
 
@@ -1188,7 +1188,7 @@
 - 값 960 gp · 무게 2.7 kg · 수치 bonus=2
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#1022(x=1440,y=1488,48px)` · 원본 `data/content/items.json:20791`
+- 아이콘 `assets/icons/items.png#1023(x=1488,y=1488,48px)` · 원본 `data/content/items.json:20791`
 
 ### dawnstar_morningstar
 
@@ -1264,7 +1264,7 @@
 - 값 630 gp · 무게 1.8 kg · 수치 bonus=1
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#953(x=1200,y=1392,48px)` · 원본 `data/content/items.json:21070`
+- 아이콘 `assets/icons/items.png#954(x=1248,y=1392,48px)` · 원본 `data/content/items.json:21070`
 
 ### gamblers_morningstar
 
@@ -1340,7 +1340,7 @@
 - 값 480 gp · 무게 0.9 kg · 수치 bonus=1
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#1013(x=1008,y=1488,48px)` · 원본 `data/content/items.json:21349`
+- 아이콘 `assets/icons/items.png#1014(x=1056,y=1488,48px)` · 원본 `data/content/items.json:21349`
 
 ### bow_of_alertness
 
@@ -1362,7 +1362,7 @@
 - 값 190 gp · 무게 0.9 kg · 수치 bonus=1
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건, 빚꾼들의 장)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#985(x=1200,y=1440,48px)` · 원본 `data/content/items.json:21443`
+- 아이콘 `assets/icons/items.png#986(x=1248,y=1440,48px)` · 원본 `data/content/items.json:21443`
 
 ### force_bolt_heavy_crossbow
 
@@ -1524,7 +1524,7 @@
 - 값 65 gp · 무게 0.9 kg · 수치 bonus=1
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건, 빚꾼들의 장)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#959(x=1488,y=1392,48px)` · 원본 `data/content/items.json:21986`
+- 아이콘 `assets/icons/items.png#960(x=0,y=1440,48px)` · 원본 `data/content/items.json:21986`
 
 ### shadowveil_shortbow
 
@@ -1546,7 +1546,7 @@
 - 값 310 gp · 무게 0.9 kg · 수치 bonus=1
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건, 빚꾼들의 장)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#967(x=336,y=1440,48px)` · 원본 `data/content/items.json:22068`
+- 아이콘 `assets/icons/items.png#968(x=384,y=1440,48px)` · 원본 `data/content/items.json:22068`
 
 ### duskshade_crossbow
 
@@ -1589,7 +1589,7 @@
 - 값 310 gp · 무게 1.1 kg · 수치 bonus=1
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건, 빚꾼들의 장)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#956(x=1344,y=1392,48px)` · 원본 `data/content/items.json:22206`
+- 아이콘 `assets/icons/items.png#957(x=1392,y=1392,48px)` · 원본 `data/content/items.json:22206`
 
 ### revenant_bane_crossbow
 
@@ -1611,7 +1611,7 @@
 - 값 190 gp · 무게 0.9 kg · 수치 bonus=2
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건, 빚꾼들의 장)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#980(x=960,y=1440,48px)` · 원본 `data/content/items.json:22280`
+- 아이콘 `assets/icons/items.png#981(x=1008,y=1440,48px)` · 원본 `data/content/items.json:22280`
 
 ### club_plus_1
 
@@ -1727,7 +1727,7 @@
 - 값 310 gp · 무게 1.8 kg · 수치 bonus=1
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건, 빚꾼들의 장)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#951(x=1104,y=1392,48px)` · 원본 `data/content/items.json:22631`
+- 아이콘 `assets/icons/items.png#952(x=1152,y=1392,48px)` · 원본 `data/content/items.json:22631`
 
 ### oathbroken_staff
 
@@ -1837,7 +1837,7 @@
 - 값 480 gp · 무게 1.8 kg · 수치 bonus=2
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#977(x=816,y=1440,48px)` · 원본 `data/content/items.json:23012`
+- 아이콘 `assets/icons/items.png#978(x=864,y=1440,48px)` · 원본 `data/content/items.json:23012`
 
 ### spirit_caller_staff
 
@@ -2159,7 +2159,7 @@
 - 값 430 gp · 무게 1.8 kg
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건, 빚꾼들의 장)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#1012(x=960,y=1488,48px)` · 원본 `data/content/items.json:24367`
+- 아이콘 `assets/icons/items.png#1013(x=1008,y=1488,48px)` · 원본 `data/content/items.json:24367`
 
 ### spellbreaker_staff
 
@@ -2192,7 +2192,7 @@
 - 값 190 gp · 무게 1.8 kg · 수치 bonus=2
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건, 빚꾼들의 장)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#966(x=288,y=1440,48px)` · 원본 `data/content/items.json:24456`
+- 아이콘 `assets/icons/items.png#967(x=336,y=1440,48px)` · 원본 `data/content/items.json:24456`
 
 ### battering_staff
 
@@ -2270,7 +2270,7 @@
 - 값 190 gp · 무게 0.9 kg · 수치 bonus=2
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건, 빚꾼들의 장)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#952(x=1152,y=1392,48px)` · 원본 `data/content/items.json:24816`
+- 아이콘 `assets/icons/items.png#953(x=1200,y=1392,48px)` · 원본 `data/content/items.json:24816`
 
 ### sorrow_drinker_staff
 
@@ -2292,7 +2292,7 @@
 - 값 65 gp · 무게 0.9 kg · 수치 bonus=1
 - 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 느린 해 여관 물건, 빚꾼들의 장)
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#1016(x=1152,y=1488,48px)` · 원본 `data/content/items.json:24916`
+- 아이콘 `assets/icons/items.png#1017(x=1200,y=1488,48px)` · 원본 `data/content/items.json:24916`
 
 ### faefire_mace
 
@@ -2358,7 +2358,7 @@
 - 값 340 gp · 무게 1.8 kg · 상점 무작위 진열에서 빠짐(unique) · 수치 bonus=1
 - 얻는 곳: 대화 [lm_after/fought](../04_Dialogue_Database/lm_after.md#node-fought) 선택지 1; 대화 [lm_after/burned](../04_Dialogue_Database/lm_after.md#node-burned) 선택지 1
 - 쓰는 곳: 장비하면 효과
-- 아이콘 `assets/icons/items.png#972(x=576,y=1440,48px)` · 원본 `data/content/regions/lent_market_items.json:10`
+- 아이콘 `assets/icons/items.png#973(x=624,y=1440,48px)` · 원본 `data/content/regions/lent_market_items.json:10`
 
 ### pit_glass_scimitar
 

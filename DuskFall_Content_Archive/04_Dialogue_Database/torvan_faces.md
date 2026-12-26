@@ -51,7 +51,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 아는 사람들이군요. 그럼 어떻게 해요? | — | → [lamps](#node-lamps) | 구현 완료 — 줄거리 시뮬레이션(black, fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `29` |
+| 1 | 아는 사람들이군요. 그럼 어떻게 해요? | — | → [lamps](#node-lamps) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `29` |
 | 2 | 아는 얼굴이라도, 덤비면 어쩔 수 없어요. | — | → [must](#node-must) | 구현 완료 — 엔진 실행 | `36` |
 
 ### node lamps

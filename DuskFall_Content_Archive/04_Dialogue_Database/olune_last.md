@@ -75,8 +75,8 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | [브루나] (한 걸음 나가 무릎을 꿇는다) | [동행: bruna] | → [bruna](#node-bruna) | 구현 완료 — 줄거리 시뮬레이션(dead) · 엔진 실행 | `12` |
-| 2 | 왜 아직 못 떠나셨어요? | — | → [why](#node-why) | 구현 완료 — 줄거리 시뮬레이션(black, fight, king, seat, solo, talk) · 엔진 실행 | `13` |
+| 1 | [브루나] (한 걸음 나가 무릎을 꿇는다) | [동행: bruna] | → [bruna](#node-bruna) | 구현 완료 — 줄거리 시뮬레이션(black, dead, fight, king, seat) · 엔진 실행 | `12` |
+| 2 | 왜 아직 못 떠나셨어요? | — | → [why](#node-why) | 구현 완료 — 줄거리 시뮬레이션(solo, talk) · 엔진 실행 | `13` |
 | 3 | 사제들한테 대답한 목소리, 당신은 아니죠. 누구예요? | — | → [voice](#node-voice) | 구현 완료 — 줄거리 시뮬레이션(alt, leave, x_erase, x_rite, x_walk) · 엔진 실행 | `14` |
 
 ### node bruna
@@ -87,7 +87,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 손은 왜 그래요? 그래서 못 떠나신 거예요? | — | → [why](#node-why) | 구현 완료 — 줄거리 시뮬레이션(dead) · 엔진 실행 | `17` |
+| 1 | 손은 왜 그래요? 그래서 못 떠나신 거예요? | — | → [why](#node-why) | 구현 완료 — 줄거리 시뮬레이션(black, dead, fight, king, seat) · 엔진 실행 | `17` |
 | 2 | 그럼 브루나한테 대답한 목소리는 누구예요? | — | → [voice](#node-voice) | 구현 완료 — 엔진 실행 | `18` |
 
 ### node why
@@ -115,11 +115,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 편히 보내 드려요, 브루나. 당신 일이잖아요. | [동행: bruna] | → [released](#node-released) | 구현 완료 — 줄거리 시뮬레이션(dead) · 엔진 실행 | `25` |
+| 1 | 편히 보내 드려요, 브루나. 당신 일이잖아요. | [동행: bruna] | → [released](#node-released) | 구현 완료 — 줄거리 시뮬레이션(black, dead, fight, king, seat) · 엔진 실행 | `25` |
 | 2 | 마지막 빛을 받아요, 브루나. 누군가는 이어야 해요. | [동행: bruna] | → [mantle](#node-mantle) | 구현 완료 — 줄거리 시뮬레이션(alt, x_rite) · 엔진 실행 | `26` |
 | 3 | 그 목소리는 대답이라도 해 줬잖아요. 받아들여요, 브루나. | [동행: bruna] 그리고 `bruna_voice_answered` | → [embraced](#node-embraced) | 구현 완료 — 줄거리 시뮬레이션(x_walk) · 엔진 실행 | `27` |
 | 4 | 이대로 해가 지면 어떻게 돼요? | — | → [cost](#node-cost) | 구현 완료 — 줄거리 시뮬레이션(black, dead, fight, king, seat, solo, talk) · 엔진 실행 | `28` |
-| 5 | 내가 손을 잡을게요. 이제 쉬세요. | — | → [o_released](#node-o_released) | 구현 완료 — 줄거리 시뮬레이션(black, fight, king, leave, seat, solo, talk) · 엔진 실행 | `29` |
+| 5 | 내가 손을 잡을게요. 이제 쉬세요. | — | → [o_released](#node-o_released) | 구현 완료 — 줄거리 시뮬레이션(leave, solo, talk) · 엔진 실행 | `29` |
 | 6 | 그 자리, 왕에게 넘겨요. 당신은 이제 못 닫잖아요. | — | → [o_given](#node-o_given) | 구현 완료 — 줄거리 시뮬레이션(x_erase) · 엔진 실행 | `30` |
 
 ### node cost

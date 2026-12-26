@@ -319,9 +319,10 @@ dialogue:dead_caravan#0,dead_caravan_q0,option:dead_caravan/ask/0,선택지 조�
 dialogue:dead_caravan#0,dead_caravan_q1,option:dead_caravan/ask/1,선택지 조건,True
 dialogue:dead_caravan#0,dead_caravan_q2,option:dead_caravan/ask/2,선택지 조건,True
 dialogue:dead_caravan#0,goblin_starving,option:goblin_toll/greet/2,선택지 조건,False
-dialogue:dead_caravan#0,knows_cave_chest,flag_effect:fallen_watch/knows_cave_chest,맵 변화: mark,False
-dialogue:dead_caravan#0,knows_cave_chest,quest:fallen_watch_goblins,퀘스트 시작,False
-dialogue:dead_caravan#0,knows_cave_chest,quest:fallen_watch_goblins,퀘스트 단계 chest,False
+dialogue:dead_caravan#0,knows_wagon_chest,flag_effect:ashbrook_vale/knows_wagon_chest,맵 변화: mark,False
+dialogue:dead_caravan#0,knows_wagon_chest,quest:road_goblins,퀘스트 시작,False
+dialogue:dead_caravan#0,knows_wagon_chest,quest:road_goblins,퀘스트 단계 chest,False
+dialogue:dead_caravan#0,wagon_latch_known,flag_effect:ashbrook_vale/wagon_latch_known,맵 변화: unlock,False
 dialogue:dead_courier_talk#0,dead_courier_talk_q0,option:dead_courier_talk/ask/0,선택지 조건,True
 dialogue:dead_courier_talk#0,dead_courier_talk_q1,option:dead_courier_talk/ask/1,선택지 조건,True
 dialogue:dead_courier_talk#0,dead_courier_talk_q2,option:dead_courier_talk/ask/2,선택지 조건,True
@@ -495,20 +496,21 @@ dialogue:gnomon_threshold#0,world_endless,epilogue:last/endless,에필로그 장
 dialogue:gnomon_threshold#0,world_endless,code:epilogue,에필로그 시작(엔진),False
 dialogue:goblin_toll#2,goblin_bluffing,option:goblin_toll/greet/1,선택지 조건,False
 dialogue:goblin_toll#2,goblin_starving,option:goblin_toll/greet/2,선택지 조건,False
-dialogue:goblin_toll#2,goblin_toll_passed,quest:fallen_watch_goblins,퀘스트 시작,False
-dialogue:goblin_toll#2,goblin_toll_passed,quest:fallen_watch_goblins,퀘스트 단계 toll,False
+dialogue:goblin_toll#2,goblin_toll_passed,dialogue:recruit_torvan,시작 노드 갈림(standoff),True
+dialogue:goblin_toll#2,goblin_toll_passed,quest:road_goblins,퀘스트 시작,False
+dialogue:goblin_toll#2,goblin_toll_passed,quest:road_goblins,퀘스트 단계 toll,False
 dialogue:goblin_toll#2,goblins_fed_watch,option:greyear_hollow/greet/0,선택지 조건,False
-dialogue:goblin_toll#2,goblins_fed_watch,quest:fallen_watch_goblins,퀘스트 단계 fed,False
-dialogue:goblin_toll#2,goblins_fed_watch,quest:fallen_watch_goblins,퀘스트 단계 peace (완료),False
-dialogue:goblin_toll#2,goblins_fed_watch,quest:fallen_watch_goblins,퀘스트 단계 cave (완료),True
+dialogue:goblin_toll#2,goblins_fed_watch,quest:road_goblins,퀘스트 단계 fed,False
+dialogue:goblin_toll#2,goblins_fed_watch,quest:road_goblins,퀘스트 단계 peace (완료),False
+dialogue:goblin_toll#2,goblins_fed_watch,quest:road_goblins,퀘스트 단계 clear (완료),True
 dialogue:goblin_toll#2,goblins_fed_watch,quest:ashbrook_hollow,퀘스트 시작,False
 dialogue:goblin_toll#2,goblins_fed_watch,deed:d_goblins_fed_watch,사건 장부,False
-dialogue:goblin_toll#2,knows_cave_chest,flag_effect:fallen_watch/knows_cave_chest,맵 변화: mark,False
-dialogue:goblin_toll#2,knows_cave_chest,quest:fallen_watch_goblins,퀘스트 시작,False
-dialogue:goblin_toll#2,knows_cave_chest,quest:fallen_watch_goblins,퀘스트 단계 chest,False
-dialogue:goblin_toll#2,knows_cave_ledge,flag_effect:fallen_watch/knows_cave_ledge,맵 변화: mark,False
-dialogue:goblin_toll#2,knows_cave_ledge,quest:fallen_watch_goblins,퀘스트 시작,False
-dialogue:goblin_toll#2,knows_cave_ledge,quest:fallen_watch_goblins,퀘스트 단계 ledge,False
+dialogue:goblin_toll#2,knows_brush_goblin,flag_effect:ashbrook_vale/knows_brush_goblin,맵 변화: mark,False
+dialogue:goblin_toll#2,knows_brush_goblin,quest:road_goblins,퀘스트 시작,False
+dialogue:goblin_toll#2,knows_brush_goblin,quest:road_goblins,퀘스트 단계 ledge,False
+dialogue:goblin_toll#2,knows_wagon_chest,flag_effect:ashbrook_vale/knows_wagon_chest,맵 변화: mark,False
+dialogue:goblin_toll#2,knows_wagon_chest,quest:road_goblins,퀘스트 시작,False
+dialogue:goblin_toll#2,knows_wagon_chest,quest:road_goblins,퀘스트 단계 chest,False
 dialogue:goblin_toll#2,tl_grave_said,option:goblin_toll/greet/8,선택지 조건,True
 dialogue:goblin_toll#2,tl_lift_said,option:goblin_toll/greet/7,선택지 조건,True
 dialogue:goblin_toll#2,tl_short_said,option:goblin_toll/greet/9,선택지 조건,True
@@ -528,26 +530,18 @@ dialogue:gw_mother#1,gw_mother_spared,quest:sq_mother_cap,퀘스트 단계 spare
 dialogue:gw_mother#1,gw_mother_spared,deed:d_gw_mother_spared,사건 장부,False
 dialogue:gw_mother#1,tl_taste_said,option:gw_mother/why/4,선택지 조건,True
 dialogue:iren_convoy#0,iren_convoy_complete,node:abbess_serei/given_line,조건부 대사,False
+dialogue:iren_convoy#0,iren_convoy_complete,node:recruit_iren_camp/greet,조건부 대사,False
+dialogue:iren_convoy#0,iren_convoy_complete,spawn:camp/iren,인물·적 등장 조건,False
+dialogue:iren_convoy#0,iren_convoy_complete,spawn:vartan_march/iren,인물·적 등장 조건,True
 dialogue:iren_convoy#0,iren_convoy_complete,quest:cq_iren,퀘스트 단계 complete,False
 dialogue:iren_convoy#0,iren_let_one_go,node:abbess_serei/given_line,조건부 대사,False
 dialogue:iren_convoy#0,iren_let_one_go,option:camp_iren_act1/greet/2,선택지 조건,False
 dialogue:iren_convoy#0,iren_let_one_go,option:iren_hospice/truth/2,선택지 조건,False
 dialogue:iren_convoy#0,iren_let_one_go,option:iren_last/greet/2,선택지 조건,False
+dialogue:iren_convoy#0,iren_let_one_go,spawn:camp/iren,인물·적 등장 조건,False
+dialogue:iren_convoy#0,iren_let_one_go,spawn:vartan_march/iren,인물·적 등장 조건,True
 dialogue:iren_convoy#0,iren_let_one_go,quest:cq_iren,퀘스트 단계 let_one,False
 dialogue:iren_convoy#0,iren_let_one_go,epilogue:iren/iren_6_haskin,에필로그 장면,False
-dialogue:iren_convoy#0,iren_recruited,option:abbess_serei/greet/1,선택지 조건,False
-dialogue:iren_convoy#0,iren_recruited,dialogue:iren_hospice,구역 진입 대화 조건,False
-dialogue:iren_convoy#0,iren_recruited,spawn:house_of_evening/iren_guard,인물·적 등장 조건,True
-dialogue:iren_convoy#0,iren_recruited,spawn:house_of_evening/iren,인물·적 등장 조건,True
-dialogue:iren_convoy#0,iren_recruited,flag_effect:house_of_evening/iren_recruited,맵 변화: unlock,False
-dialogue:iren_convoy#0,iren_recruited,private:house_of_evening/cloister,출입 허락 조건,False
-dialogue:iren_convoy#0,iren_recruited,private:house_of_evening/chapel,출입 허락 조건,False
-dialogue:iren_convoy#0,iren_recruited,private:house_of_evening/abbess_hall,출입 허락 조건,False
-dialogue:iren_convoy#0,iren_recruited,private:house_of_evening/dormitory,출입 허락 조건,False
-dialogue:iren_convoy#0,iren_recruited,spawn:vartan_march/iren,인물·적 등장 조건,True
-dialogue:iren_convoy#0,iren_recruited,quest:cq_iren,퀘스트 시작,False
-dialogue:iren_convoy#0,iren_recruited,epilogue:iren,에필로그 묶음 iren,False
-dialogue:iren_convoy#0,iren_recruited,epilogue:iren/iren_11,에필로그 장면,False
 dialogue:iren_hospice#1,iren_faith_kept,option:camp_iren_act2/greet/2,선택지 조건,False
 dialogue:iren_hospice#1,iren_faith_kept,quest:cq_iren,퀘스트 단계 faith,False
 dialogue:iren_hospice#1,iren_freed_kept,option:camp_iren_act2/greet/1,선택지 조건,False
@@ -571,6 +565,7 @@ dialogue:iren_last#0,iren_fought_last,quest:cq_iren,퀘스트 단계 fought,Fals
 dialogue:iren_last#0,iren_fought_last,epilogue:iren/iren_8,에필로그 장면,False
 dialogue:iren_last#0,iren_kept_by_king,quest:cq_iren,퀘스트 단계 king (완료),False
 dialogue:iren_last#0,iren_kept_by_king,epilogue:iren/iren_3,에필로그 장면,False
+dialogue:iren_shelter_guard#1,iren_went_home,spawn:camp/iren,인물·적 등장 조건,True
 dialogue:iren_shelter_guard#1,iren_withdrew,dialogue:iren_hospice,구역 진입 대화 조건,False
 dialogue:iren_shelter_guard#1,iren_withdrew,option:vesperon_last/q2/3,선택지 조건,False
 dialogue:iren_shelter_guard#1,iren_withdrew,spawn:house_of_evening/iren_guard,인물·적 등장 조건,True
@@ -1007,8 +1002,10 @@ dialogue:orso_mother#0,orso_took_ring,quest:cq_orso,퀘스트 단계 ring (완�
 dialogue:orso_mother#0,orso_took_ring,epilogue:orso/orso_4,에필로그 장면,False
 dialogue:orso_relics#0,orso_left_relics,quest:cq_orso,퀘스트 단계 left,False
 dialogue:orso_relics#0,orso_returned_relics,option:camp_orso_act1/greet/3,선택지 조건,False
+dialogue:orso_relics#0,orso_returned_relics,node:recruit_orso_camp/greet,조건부 대사,False
 dialogue:orso_relics#0,orso_returned_relics,quest:cq_orso,퀘스트 단계 returned,False
 dialogue:orso_relics#0,orso_took_loot,option:camp_orso_act2/greet/3,선택지 조건,False
+dialogue:orso_relics#0,orso_took_loot,node:recruit_orso_camp/greet,조건부 대사,False
 dialogue:orso_relics#0,orso_took_loot,quest:cq_orso,퀘스트 단계 took,False
 dialogue:orso_toll#1,orso_confessed,option:camp_orso_act2/greet/0,선택지 조건,False
 dialogue:orso_toll#1,orso_confessed,quest:cq_orso,퀘스트 단계 confessed,False
@@ -1056,6 +1053,8 @@ dialogue:spare_anchor#0,isern_made_anchor,epilogue:isern/isern_1,에필로그 �
 dialogue:spare_anchor#0,isern_made_anchor,epilogue:isern/isern_2,에필로그 장면,False
 dialogue:sw_captain#1,sw_aboard,quest:sq_long_fall,퀘스트 단계 aboard,False
 dialogue:sw_warden#1,sw_warden_stood,option:sw_ain/choice/3,선택지 조건,True
+dialogue:tc_tis_exit#0,tc_tis_gold,option:recruit_tis/tc_again/0,선택지 조건,False
+dialogue:tc_tis_exit#0,tc_tis_gold,option:tis_road/greet/1,선택지 조건,False
 dialogue:tis_last_night#0,tis_curtain_opened,quest:cq_tis,퀘스트 단계 curtain (완료),False
 dialogue:tis_last_night#0,tis_curtain_opened,epilogue:tis/tis_4,에필로그 장면,False
 dialogue:tis_last_night#0,tis_curtain_opened,epilogue:tis/tis_5,에필로그 장면,False
@@ -1071,6 +1070,9 @@ dialogue:tithe_night#1,act1_odric_blackmailed,dialogue:debt_collector,구역 진
 dialogue:tithe_night#1,act1_odric_blackmailed,dialogue:eve_of_border,긴 휴식 장면 조건,False
 dialogue:tithe_night#1,act1_odric_blackmailed,option:eve_of_border/greet/2,선택지 조건,False
 dialogue:tithe_night#1,act1_odric_blackmailed,dialogue:isern_observatory_door,구역 진입 대화 조건,True
+dialogue:tithe_night#1,act1_odric_blackmailed,dialogue:recruit_leonic,시작 노드 갈림(after_saved),False
+dialogue:tithe_night#1,act1_odric_blackmailed,option:recruit_leonic/ledger/0,선택지 조건,True
+dialogue:tithe_night#1,act1_odric_blackmailed,option:recruit_leonic/ledger/1,선택지 조건,False
 dialogue:tithe_night#1,act1_odric_blackmailed,option:vartan_steward/greet/4,선택지 조건,False
 dialogue:tithe_night#1,act1_odric_blackmailed,spawn:amber_fields/fenel,인물·적 등장 조건,False
 dialogue:tithe_night#1,act1_odric_blackmailed,spawn:amber_fields/debt_0,인물·적 등장 조건,False
@@ -1114,6 +1116,10 @@ dialogue:tithe_night#1,act1_refugees_given,option:camp_torvan_act1/greet/0,선�
 dialogue:tithe_night#1,act1_refugees_given,dialogue:eve_of_border,긴 휴식 장면 조건,False
 dialogue:tithe_night#1,act1_refugees_given,option:eve_of_border/greet/1,선택지 조건,False
 dialogue:tithe_night#1,act1_refugees_given,dialogue:iren_convoy,구역 진입 대화 조건,False
+dialogue:tithe_night#1,act1_refugees_given,option:iren_tithe/greet/0,선택지 조건,True
+dialogue:tithe_night#1,act1_refugees_given,dialogue:recruit_leonic,시작 노드 갈림(after_given),False
+dialogue:tithe_night#1,act1_refugees_given,option:recruit_leonic/ledger/0,선택지 조건,True
+dialogue:tithe_night#1,act1_refugees_given,option:recruit_leonic/ledger/1,선택지 조건,False
 dialogue:tithe_night#1,act1_refugees_given,option:vartan_steward/greet/4,선택지 조건,True
 dialogue:tithe_night#1,act1_refugees_given,option:vartan_steward/greet/5,선택지 조건,False
 dialogue:tithe_night#1,act1_refugees_given,option:vartan_steward/greet/6,선택지 조건,False
@@ -1158,6 +1164,9 @@ dialogue:tithe_night#1,act1_refugees_saved,dialogue:calledan_odric,시작 노드
 dialogue:tithe_night#1,act1_refugees_saved,option:calledan_odric/lost/0,선택지 조건,False
 dialogue:tithe_night#1,act1_refugees_saved,option:camp_torvan_act1/greet/4,선택지 조건,False
 dialogue:tithe_night#1,act1_refugees_saved,dialogue:eve_of_border,긴 휴식 장면 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,dialogue:recruit_leonic,시작 노드 갈림(after_saved),False
+dialogue:tithe_night#1,act1_refugees_saved,option:recruit_leonic/ledger/0,선택지 조건,True
+dialogue:tithe_night#1,act1_refugees_saved,option:recruit_leonic/ledger/1,선택지 조건,False
 dialogue:tithe_night#1,act1_refugees_saved,option:vartan_steward/greet/3,선택지 조건,False
 dialogue:tithe_night#1,act1_refugees_saved,spawn:amber_fields/halda,인물·적 등장 조건,False
 dialogue:tithe_night#1,act1_refugees_saved,spawn:amber_fields/ose,인물·적 등장 조건,False
@@ -1189,18 +1198,24 @@ dialogue:tithe_night#1,act1_refugees_saved,bell:bell_2,종소식 조건,False
 dialogue:tithe_night#1,act1_refugees_saved,deed:d_act1_refugees_saved,사건 장부,False
 dialogue:tithe_night#1,act1_refugees_saved,gossip:gossip_vartan_march_2,마을 사람 말,True
 dialogue:tithe_night#1,leonic_defied_father,option:camp_leonic_act1/greet/0,선택지 조건,False
+dialogue:tithe_night#1,leonic_defied_father,dialogue:recruit_leonic,시작 노드 갈림(after_defied),False
 dialogue:tithe_night#1,leonic_defied_father,quest:cq_leonic,퀘스트 단계 defied,False
 dialogue:tithe_night#1,leonic_defied_father,deed:d_leonic_defied_father,사건 장부,False
 dialogue:tithe_night#1,leonic_defied_father,banter:banter_hat_off,동료끼리의 말,False
+dialogue:tithe_night#1,leonic_secret_told,option:recruit_leonic/after_saved/0,선택지 조건,False
+dialogue:tithe_night#1,leonic_secret_told,option:recruit_leonic/after_saved/2,선택지 조건,True
+dialogue:tithe_night#1,leonic_secret_told,option:recruit_leonic/after_saved/3,선택지 조건,True
+dialogue:tithe_night#1,leonic_secret_told,quest:leonic_roll,퀘스트 단계 told,False
 dialogue:tithe_night#1,leonic_stood_by_father,option:camp_leonic_act1/greet/1,선택지 조건,False
+dialogue:tithe_night#1,leonic_stood_by_father,dialogue:recruit_leonic,시작 노드 갈림(after_stood),False
 dialogue:tithe_night#1,leonic_stood_by_father,quest:cq_leonic,퀘스트 단계 stood,False
 dialogue:tithe_night#1,leonic_stood_by_father,deed:d_leonic_stood_by_father,사건 장부,False
 dialogue:tithe_night#1,leonic_stood_by_father,banter:banter_bad_customer,동료끼리의 말,False
-dialogue:tithe_night#1,odric_doubts,option:tithe_night/decide/6,선택지 조건,False
+dialogue:tithe_night#1,odric_doubts,option:tithe_night/decide/7,선택지 조건,False
 dialogue:tithe_night#1,odric_lying,option:tithe_night/greet/1,선택지 조건,False
-dialogue:tithe_night#1,tl_names_said,option:tithe_night/decide/4,선택지 조건,True
-dialogue:tithe_night#1,tl_signed_said,option:tithe_night/decide/5,선택지 조건,True
-dialogue:tithe_night#1,tl_sum_said,option:tithe_night/decide/6,선택지 조건,True
+dialogue:tithe_night#1,tl_names_said,option:tithe_night/decide/5,선택지 조건,True
+dialogue:tithe_night#1,tl_signed_said,option:tithe_night/decide/6,선택지 조건,True
+dialogue:tithe_night#1,tl_sum_said,option:tithe_night/decide/7,선택지 조건,True
 dialogue:torvan_gate#0,torvan_held_gate,quest:cq_torvan,퀘스트 단계 horse,False
 dialogue:torvan_gate#0,torvan_held_gate,quest:cq_torvan,퀘스트 단계 held (완료),False
 dialogue:torvan_gate#0,torvan_held_gate,epilogue:torvan/torvan_3,에필로그 장면,False
@@ -1333,6 +1348,12 @@ dialogue:vesperon_last#1,vesperon_fight,object:gnomon/mirror_b,장치 사용 조
 dialogue:vesperon_last#1,vesperon_fight,object:gnomon/mirror_c,장치 사용 조건,False
 dialogue:vesperon_last#1,vesperon_fight,object:gnomon/mirror_d,장치 사용 조건,False
 dialogue:vesperon_last#1,vesperon_fight,cutscene:gnomon_king,컷신 조건,True
+cutscene:cells_wake,tc_prisoner,option:dying_merchant/greet/1,선택지 조건,False
+cutscene:cells_wake,tc_prisoner,option:recruit_torvan/talk/1,선택지 조건,False
+cutscene:cells_wake,tc_prisoner,option:recruit_torvan_march/stranger/0,선택지 조건,False
+cutscene:cells_wake,tc_prisoner,option:torvan_graves/greet/4,선택지 조건,False
+cutscene:cells_wake,tc_prisoner,cutscene:vale_arrive,컷신 조건,True
+cutscene:cells_wake,tc_prisoner,cutscene:vale_from_below,컷신 조건,False
 cutscene:ember_ashcloaks,cut_ember_ashcloaks,scenery:ember_road/mover46_ash_heap_0,움직이는 배경이 나타남,True
 cutscene:ember_ashcloaks,cut_ember_ashcloaks,scenery:ember_road/mover47_ash_heap_1,움직이는 배경이 나타남,True
 cutscene:ember_ashcloaks,cut_ember_ashcloaks,scenery:ember_road/mover48_ash_heap_2,움직이는 배경이 나타남,True
@@ -1497,14 +1518,51 @@ death:amber_garden/keeper_second,dead_keeper_second,figure:amber_garden/statue_s
 death:amber_garden/keeper_third,dead_keeper_third,figure:amber_garden/statue_third,굳은 사람·장면 인물 등장 조건,True
 death:amber_garden/keeper_grandson,dead_keeper_grandson,figure:amber_garden/statue_grandson,굳은 사람·장면 인물 등장 조건,True
 death:amber_garden/keeper_teacher,dead_keeper_teacher,figure:amber_garden/statue_teacher,굳은 사람·장면 인물 등장 조건,True
+examine:ashbrook_vale/hamon_note,heard_ashbrook_healer,quest:mq_halfsun,퀘스트 단계 healer_hint,False
+examine:ashbrook_vale/hamon_note,heard_ashbrook_healer,quest:mq_healer,퀘스트 시작,False
+examine:ashbrook_vale/hamon_note,heard_ashbrook_healer,quest:mq_healer,퀘스트 단계 go,False
+examine:ashbrook_vale/caravan_packs,found_wooden_horse,option:recruit_torvan/talk/5,선택지 조건,False
+examine:ashbrook_vale/caravan_packs,found_wooden_horse,option:torvan_graves/greet/6,선택지 조건,False
+examine:ashbrook_vale/road_tracks,knows_brush_goblin,flag_effect:ashbrook_vale/knows_brush_goblin,맵 변화: mark,False
+examine:ashbrook_vale/road_tracks,knows_brush_goblin,quest:road_goblins,퀘스트 시작,False
+examine:ashbrook_vale/road_tracks,knows_brush_goblin,quest:road_goblins,퀘스트 단계 ledge,False
+examine:ashbrook_vale/border_stone,border_stone_read,quest:watch_inscription,퀘스트 시작,False
+examine:ashbrook_vale/isern_line_a,isern_line_shrine,option:recruit_isern/greet/0,선택지 조건,False
+examine:ashbrook_vale/isern_line_a,isern_line_shrine,option:recruit_isern/talk/0,선택지 조건,False
+examine:ashbrook_vale/isern_line_a,isern_line_shrine,quest:watch_inscription,퀘스트 단계 line_shrine,False
+examine:ashbrook_vale/isern_line_b,isern_line_farm,option:recruit_isern/greet/1,선택지 조건,False
+examine:ashbrook_vale/isern_line_b,isern_line_farm,option:recruit_isern/talk/1,선택지 조건,False
+examine:ashbrook_vale/isern_line_b,isern_line_farm,quest:watch_inscription,퀘스트 단계 line_farm,False
+examine:ashbrook_vale/isern_line_c,isern_line_bridge,option:recruit_isern/greet/2,선택지 조건,False
+examine:ashbrook_vale/isern_line_c,isern_line_bridge,option:recruit_isern/talk/2,선택지 조건,False
+examine:ashbrook_vale/isern_line_c,isern_line_bridge,quest:watch_inscription,퀘스트 단계 line_bridge,False
 examine:ashbrook_vale/dusk_wolf_corpse,saw_dusk_wolf,quest:ashbrook_beasts,퀘스트 단계 dusk_wolf,False
+examine:ashbrook_vale/shrine_register,knows_dusk_handprint,option:recruit_bruna/laid/1,선택지 조건,True
+examine:ashbrook_vale/shrine_register,knows_dusk_handprint,option:recruit_bruna/waiting/4,선택지 조건,True
+examine:ashbrook_vale/shrine_register,knows_dusk_handprint,option:recruit_bruna_camp/greet/0,선택지 조건,True
 examine:ashbrook_vale/shrine_register,knows_dusk_handprint,quest:mq_halfsun,퀘스트 단계 handprint,False
 examine:ashbrook_vale/shrine_register,knows_dusk_handprint,quest:mq_halfsun,퀘스트 단계 handprint_record,False
 examine:ashbrook_vale/shrine_register,knows_dusk_handprint,quest:mq_healer,퀘스트 시작,False
 examine:ashbrook_vale/shrine_register,knows_dusk_handprint,quest:mq_healer,퀘스트 단계 met (완료),False
 examine:ashbrook_vale/shrine_register,knows_dusk_handprint,quest:mq_healer,퀘스트 단계 met_record (완료),False
 examine:ashbrook_vale/shrine_register,knows_dusk_handprint,quest:shrine_graves,퀘스트 시작,False
+examine:ashbrook_vale/toll_board,bruna_names_found,option:recruit_bruna/ask/2,선택지 조건,False
+examine:ashbrook_vale/toll_board,bruna_names_found,option:recruit_bruna/terms/0,선택지 조건,False
+examine:ashbrook_vale/toll_board,bruna_names_found,option:recruit_bruna/waiting/1,선택지 조건,False
+examine:ashbrook_vale/toll_board,bruna_names_found,option:recruit_bruna/waiting/2,선택지 조건,False
+examine:ashbrook_vale/toll_board,bruna_names_found,option:recruit_bruna_camp/greet/1,선택지 조건,False
+examine:ashbrook_vale/toll_board,bruna_names_found,quest:bruna_six,퀘스트 단계 found,False
 combat:ashbrook_vale/farm,zone_cleared:farm,quest:ashbrook_beasts,퀘스트 단계 farm,False
+combat:ashbrook_vale/south_road,dead_grushak,dialogue:recruit_torvan,시작 노드 갈림(standoff),True
+combat:ashbrook_vale/south_road,dead_grushak,spawn:greyear_warren/grushak,인물·적 등장 조건,True
+combat:ashbrook_vale/south_road,dead_grushak,spawn:greyear_warren/grushak_well,인물·적 등장 조건,True
+combat:ashbrook_vale/south_road,dead_grushak,quest:road_goblins,퀘스트 시작,False
+combat:ashbrook_vale/south_road,dead_grushak,quest:road_goblins,퀘스트 단계 peace (완료),True
+combat:ashbrook_vale/south_road,dead_grushak,name_line:grushak,이름의 책에 적힘,False
+combat:ashbrook_vale/south_road,grushak_ran,dialogue:recruit_torvan,시작 노드 갈림(standoff),True
+combat:ashbrook_vale/south_road,grushak_ran,quest:road_goblins,퀘스트 시작,False
+combat:ashbrook_vale/south_road,spared_grushak,name_line:grushak,이름의 책에 적힘,True
+combat:ashbrook_vale/south_road,zone_cleared:south_road,quest:road_goblins,퀘스트 단계 clear (완료),False
 combat:ashbrook_vale/toll,zone_cleared:toll,quest:ashbrook_toll,퀘스트 단계 toll_cleared,False
 combat:ashbrook_vale/hollow,dead_hollow_boss,name_line:hollow_boss,이름의 책에 적힘,False
 combat:ashbrook_vale/hollow,spared_hollow_boss,name_line:hollow_boss,이름의 책에 적힘,True
@@ -1513,8 +1571,21 @@ combat:ashbrook_vale/tower,dead_tower_captain,name_line:tower_captain,이름의 
 combat:ashbrook_vale/tower,spared_tower_captain,name_line:tower_captain,이름의 책에 적힘,True
 combat:ashbrook_vale/tower,zone_cleared:tower,quest:ashbrook_toll,퀘스트 단계 tower (완료),False
 combat:ashbrook_vale/grove,zone_cleared:grove,quest:ashbrook_beasts,퀘스트 단계 grove (완료),False
+death:ashbrook_vale/torvan,dead_torvan,spawn:vartan_march/torvan,인물·적 등장 조건,True
+death:ashbrook_vale/isern,dead_isern,spawn:ember_road/isern,인물·적 등장 조건,True
+death:ashbrook_vale/hamon,dead_hamon,name_line:hamon,이름의 책에 적힘,False
+death:ashbrook_vale/hamon,spared_hamon,name_line:hamon,이름의 책에 적힘,True
 death:ashbrook_vale/tis,dead_tis,spawn:vartan_march/tis,인물·적 등장 조건,True
 death:ashbrook_vale/bruna,dead_bruna,spawn:vartan_march/bruna,인물·적 등장 조건,True
+retreat:ashbrook_vale/grushak,grushak_ran,dialogue:recruit_torvan,시작 노드 갈림(standoff),True
+retreat:ashbrook_vale/grushak,grushak_ran,quest:road_goblins,퀘스트 시작,False
+death:ashbrook_vale/grushak,dead_grushak,dialogue:recruit_torvan,시작 노드 갈림(standoff),True
+death:ashbrook_vale/grushak,dead_grushak,spawn:greyear_warren/grushak,인물·적 등장 조건,True
+death:ashbrook_vale/grushak,dead_grushak,spawn:greyear_warren/grushak_well,인물·적 등장 조건,True
+death:ashbrook_vale/grushak,dead_grushak,quest:road_goblins,퀘스트 시작,False
+death:ashbrook_vale/grushak,dead_grushak,quest:road_goblins,퀘스트 단계 peace (완료),True
+death:ashbrook_vale/grushak,dead_grushak,name_line:grushak,이름의 책에 적힘,False
+death:ashbrook_vale/grushak,spared_grushak,name_line:grushak,이름의 책에 적힘,True
 death:ashbrook_vale/hollow_boss,dead_hollow_boss,name_line:hollow_boss,이름의 책에 적힘,False
 death:ashbrook_vale/hollow_boss,spared_hollow_boss,name_line:hollow_boss,이름의 책에 적힘,True
 death:ashbrook_vale/tower_captain,dead_tower_captain,name_line:tower_captain,이름의 책에 적힘,False
@@ -1981,6 +2052,8 @@ death:drowned_bells/hagen_rote,db_hagen_done,gossip:gossip_drowned_bells_11,마�
 death:drowned_bells/hagen_rote,dead_hagen_rote,name_line:hagen_rote,이름의 책에 적힘,False
 death:drowned_bells/hagen_rote,spared_hagen_rote,name_line:hagen_rote,이름의 책에 적힘,True
 examine:ember_road/wreck_chest,wreck_calc_found,option:camp_isern_act1/greet/0,선택지 조건,False
+examine:ember_road/wreck_chest,wreck_calc_found,option:recruit_isern_wagon/greet/0,선택지 조건,False
+examine:ember_road/wreck_chest,wreck_calc_found,option:recruit_isern_wagon/stranger/0,선택지 조건,False
 examine:ember_road/ashcloak_orders,knows_vesperon_name,option:camp_torvan_act1/greet/3,선택지 조건,False
 examine:ember_road/ashcloak_orders,knows_vesperon_name,quest:mq_halfsun,퀘스트 단계 name,False
 examine:ember_road/ashcloak_orders,knows_vesperon_name,quest:mq_ashcloak,퀘스트 시작,False
@@ -2004,28 +2077,6 @@ retreat:ember_road/sayra,ashcloak_fled,spawn:amber_fields/hunt_scout_0,인물·�
 retreat:ember_road/sayra,ashcloak_fled,spawn:amber_fields/hunt_scout_1,인물·적 등장 조건,False
 retreat:ember_road/sayra,ashcloak_fled,spawn:amber_fields/hunt_scout_2,인물·적 등장 조건,False
 retreat:ember_road/sayra,ashcloak_fled,quest:mq_ashcloak,퀘스트 단계 fled,False
-examine:fallen_watch/hamon_note,heard_ashbrook_healer,quest:mq_halfsun,퀘스트 단계 healer_hint,False
-examine:fallen_watch/hamon_note,heard_ashbrook_healer,quest:mq_healer,퀘스트 시작,False
-examine:fallen_watch/hamon_note,heard_ashbrook_healer,quest:mq_healer,퀘스트 단계 go,False
-examine:fallen_watch/caravan_packs,found_wooden_horse,option:recruit_torvan/greet/4,선택지 조건,False
-"link:fallen_watch/103.0,4.0-20.0,11.0",watch_rope_down,scenery:fallen_watch/mover0_cave_shaft,움직이는 배경이 나타남,False
-combat:fallen_watch/cave,zone_cleared:cave,quest:fallen_watch_goblins,퀘스트 단계 cave (완료),False
-combat:fallen_watch/cave,zone_cleared:cave,quest:watch_inscription,퀘스트 단계 cave (완료),False
-combat:fallen_watch/clearing,dead_grushak,spawn:greyear_warren/grushak,인물·적 등장 조건,True
-combat:fallen_watch/clearing,dead_grushak,spawn:greyear_warren/grushak_well,인물·적 등장 조건,True
-combat:fallen_watch/clearing,dead_grushak,quest:fallen_watch_goblins,퀘스트 단계 peace (완료),True
-combat:fallen_watch/clearing,dead_grushak,name_line:grushak,이름의 책에 적힘,False
-combat:fallen_watch/clearing,spared_grushak,name_line:grushak,이름의 책에 적힘,True
-combat:fallen_watch/clearing,zone_cleared:clearing,quest:fallen_watch_goblins,퀘스트 단계 clearing,False
-death:fallen_watch/torvan,dead_torvan,spawn:vartan_march/torvan,인물·적 등장 조건,True
-death:fallen_watch/isern,dead_isern,spawn:ember_road/isern,인물·적 등장 조건,True
-death:fallen_watch/hamon,dead_hamon,name_line:hamon,이름의 책에 적힘,False
-death:fallen_watch/hamon,spared_hamon,name_line:hamon,이름의 책에 적힘,True
-death:fallen_watch/camp_boss,dead_grushak,spawn:greyear_warren/grushak,인물·적 등장 조건,True
-death:fallen_watch/camp_boss,dead_grushak,spawn:greyear_warren/grushak_well,인물·적 등장 조건,True
-death:fallen_watch/camp_boss,dead_grushak,quest:fallen_watch_goblins,퀘스트 단계 peace (완료),True
-death:fallen_watch/camp_boss,dead_grushak,name_line:grushak,이름의 책에 적힘,False
-death:fallen_watch/camp_boss,spared_grushak,name_line:grushak,이름의 책에 적힘,True
 examine:gnomon/chamberlain_ex,kings_order,spawn:gnomon/king_golem,인물·적 등장 조건,True
 examine:gnomon/chamberlain_ex,kings_order,figure:gnomon/golem_rest,굳은 사람·장면 인물 등장 조건,False
 object:gnomon/mirror_a,act3_vesperon_fell,dialogue:bruna_bell,이어지는 장면 조건,False
@@ -2125,12 +2176,16 @@ combat:greyear_warren/mother_cap,gw_mother_burned,quest:sq_mother_cap,퀘스트 
 combat:greyear_warren/mother_cap,gw_mother_burned,epilogue:byroads/gw_kids_worn,에필로그 장면,False
 combat:greyear_warren/mother_cap,gw_mother_burned,deed:d_gw_mother_burned,사건 장부,False
 combat:greyear_warren/mother_cap,spared_mother_cap,name_line:mother_cap,이름의 책에 적힘,True
+death:greyear_warren/grushak,dead_grushak,dialogue:recruit_torvan,시작 노드 갈림(standoff),True
 death:greyear_warren/grushak,dead_grushak,spawn:greyear_warren/grushak_well,인물·적 등장 조건,True
-death:greyear_warren/grushak,dead_grushak,quest:fallen_watch_goblins,퀘스트 단계 peace (완료),True
+death:greyear_warren/grushak,dead_grushak,quest:road_goblins,퀘스트 시작,False
+death:greyear_warren/grushak,dead_grushak,quest:road_goblins,퀘스트 단계 peace (완료),True
 death:greyear_warren/grushak,dead_grushak,name_line:grushak,이름의 책에 적힘,False
 death:greyear_warren/grushak,spared_grushak,name_line:grushak,이름의 책에 적힘,True
+death:greyear_warren/grushak_well,dead_grushak,dialogue:recruit_torvan,시작 노드 갈림(standoff),True
 death:greyear_warren/grushak_well,dead_grushak,spawn:greyear_warren/grushak,인물·적 등장 조건,True
-death:greyear_warren/grushak_well,dead_grushak,quest:fallen_watch_goblins,퀘스트 단계 peace (완료),True
+death:greyear_warren/grushak_well,dead_grushak,quest:road_goblins,퀘스트 시작,False
+death:greyear_warren/grushak_well,dead_grushak,quest:road_goblins,퀘스트 단계 peace (완료),True
 death:greyear_warren/grushak_well,dead_grushak,name_line:grushak,이름의 책에 적힘,False
 death:greyear_warren/grushak_well,spared_grushak,name_line:grushak,이름의 책에 적힘,True
 death:greyear_warren/pib,dead_pib,spawn:greyear_warren/pib_well,인물·적 등장 조건,True
@@ -3490,15 +3545,33 @@ death:starwreck/ain_camp,dead_ain,name_line:ain,이름의 책에 적힘,False
 death:starwreck/ain_camp,spared_ain,name_line:ain,이름의 책에 적힘,True
 death:starwreck/heart_warden,sw_warden_down,option:sw_ain/choice/3,선택지 조건,True
 death:starwreck/heart_warden,sw_warden_down,dialogue:sw_warden,구역 진입 대화 조건,True
+examine:tithe_cells/sack_ledger,tc_ledger,quest:mq_cells,퀘스트 단계 ledger,False
+object:tithe_cells/loose_bar,tc_cell_open,option:tc_tis/greet/3,선택지 조건,True
+object:tithe_cells/loose_bar,tc_cell_open,option:tc_tis/again/3,선택지 조건,True
+object:tithe_cells/loose_bar,tc_cell_open,option:tc_tis/where/3,선택지 조건,True
+object:tithe_cells/loose_bar,tc_cell_open,option:tc_tis/quake/3,선택지 조건,True
+object:tithe_cells/loose_bar,tc_cell_open,option:tc_tis/bait/3,선택지 조건,True
+object:tithe_cells/loose_bar,tc_cell_open,option:tc_tis/no_bait/3,선택지 조건,True
+object:tithe_cells/loose_bar,tc_cell_open,option:tc_tis/tools/3,선택지 조건,True
+object:tithe_cells/loose_bar,tc_cell_open,flag_effect:tithe_cells/tc_cell_open,"맵 변화: mark, unlock",False
+death:tithe_cells/tis,dead_tis,spawn:vartan_march/tis,인물·적 등장 조건,True
 examine:vartan_march/tithe_ledger,tithe_ledger_found,option:camp_leonic_act1/greet/2,선택지 조건,False
+examine:vartan_march/tithe_ledger,tithe_ledger_found,option:recruit_leonic/greet/5,선택지 조건,False
+examine:vartan_march/tithe_ledger,tithe_ledger_found,option:recruit_leonic/after_saved/1,선택지 조건,False
+examine:vartan_march/tithe_ledger,tithe_ledger_found,option:recruit_leonic/after_given/0,선택지 조건,False
 examine:vartan_march/tithe_ledger,tithe_ledger_found,option:tithe_night/greet/2,선택지 조건,False
 examine:vartan_march/tithe_ledger,tithe_ledger_found,option:tithe_night/decide/1,선택지 조건,False
 examine:vartan_march/tithe_ledger,tithe_ledger_found,examine:vartan_march/tithe_ledger_leonic,살펴보기 조건,True
 examine:vartan_march/tithe_ledger,tithe_ledger_found,quest:mq_vartan_tithe,퀘스트 단계 ledger,False
 examine:vartan_march/tithe_ledger_leonic,tithe_ledger_found,option:camp_leonic_act1/greet/2,선택지 조건,False
+examine:vartan_march/tithe_ledger_leonic,tithe_ledger_found,option:recruit_leonic/greet/5,선택지 조건,False
+examine:vartan_march/tithe_ledger_leonic,tithe_ledger_found,option:recruit_leonic/after_saved/1,선택지 조건,False
+examine:vartan_march/tithe_ledger_leonic,tithe_ledger_found,option:recruit_leonic/after_given/0,선택지 조건,False
 examine:vartan_march/tithe_ledger_leonic,tithe_ledger_found,option:tithe_night/greet/2,선택지 조건,False
 examine:vartan_march/tithe_ledger_leonic,tithe_ledger_found,option:tithe_night/decide/1,선택지 조건,False
 examine:vartan_march/tithe_ledger_leonic,tithe_ledger_found,quest:mq_vartan_tithe,퀘스트 단계 ledger,False
+examine:vartan_march/camp_roll,camp_roll_seen,option:recruit_leonic/greet/4,선택지 조건,False
+examine:vartan_march/camp_roll,camp_roll_seen,quest:leonic_roll,퀘스트 단계 roll,False
 "link:vartan_march/266,37-58,22",vm_vault_hatch,"link:vartan_swallowed/266,37-58,22",지름길 열림,False
 death:vartan_march/ida,dead_ida,name_line:ida,이름의 책에 적힘,False
 death:vartan_march/ida,spared_ida,name_line:ida,이름의 책에 적힘,True
@@ -3518,6 +3591,9 @@ retreat:vartan_march/odric,act1_refugees_saved,dialogue:calledan_odric,시작 �
 retreat:vartan_march/odric,act1_refugees_saved,option:calledan_odric/lost/0,선택지 조건,False
 retreat:vartan_march/odric,act1_refugees_saved,option:camp_torvan_act1/greet/4,선택지 조건,False
 retreat:vartan_march/odric,act1_refugees_saved,dialogue:eve_of_border,긴 휴식 장면 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,dialogue:recruit_leonic,시작 노드 갈림(after_saved),False
+retreat:vartan_march/odric,act1_refugees_saved,option:recruit_leonic/ledger/0,선택지 조건,True
+retreat:vartan_march/odric,act1_refugees_saved,option:recruit_leonic/ledger/1,선택지 조건,False
 retreat:vartan_march/odric,act1_refugees_saved,dialogue:tithe_night,구역 진입 대화 조건,True
 retreat:vartan_march/odric,act1_refugees_saved,option:vartan_steward/greet/3,선택지 조건,False
 retreat:vartan_march/odric,act1_refugees_saved,spawn:amber_fields/halda,인물·적 등장 조건,False

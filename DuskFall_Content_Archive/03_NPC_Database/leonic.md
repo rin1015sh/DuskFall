@@ -13,15 +13,15 @@
 | 대화 | 가능 |
 | 거래 | 없음 |
 | 죽을 수 있는가 | 생물로 배치되어 공격할 수 있다(중립이면 범죄로 처리 — `scripts/rules/law.gd`). 죽음을 기억하는 깃발은 없다. |
-| 관련 퀘스트 | [등불 값](../05_Quest_Database/cq_leonic.md)(퀘스트 단계 dark, 퀘스트 단계 doubts, 퀘스트 단계 pact, 퀘스트 단계 shadow, 퀘스트 시작) |
-| 실행 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
+| 관련 퀘스트 | [등불 값](../05_Quest_Database/cq_leonic.md)(퀘스트 단계 dark, 퀘스트 단계 doubts, 퀘스트 단계 pact, 퀘스트 단계 shadow, 퀘스트 시작); [점 찍힌 이름](../05_Quest_Database/leonic_roll.md)(퀘스트 단계 joined (완료), 퀘스트 단계 ledger, 퀘스트 단계 secret, 퀘스트 시작) |
+| 실행 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk |
 | 좋아하고 싫어하는 것 | 질서 +1, 정직 +1, 희생 +1, 욕심 -1, 기만 -1 (`data/rules/regard.json`) |
 
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 
-- 한 줄:** 아버지에게 인정받고 싶어 그림자와 계약한 영주의 둘째 딸 — 아버지가 땅을 지킨 방법이 사람을 바치는 것이었다는 걸 몰랐다. `docs/story/companions.md:373`
-- 원하는 것:** 아버지의 인정, 가문의 자리. **필요한 것:** 아버지 없이도 자기가 누구인지 정하기. `docs/story/companions.md:374`
-- 버릇:** "예의상"을 입에 달고 산다(긴장할수록 더). 실내에서도 모자를 안 벗는다. 칭찬을 받으면 어쩔 줄 모른다. 그림자가 반 박자 늦다(어두워지면 — 그녀의 마음이 아버지 쪽으로 기울면 — 그림자가 늦지 않게 된다: `leonic_dark`). `docs/story/companions.md:375`
+- 한 줄:** 아버지에게 인정받고 싶어 그림자와 계약한 영주의 둘째 딸 — 아버지가 땅을 지킨 방법이 사람을 바치는 것이었다는 걸 몰랐다. `docs/story/companions.md:376`
+- 원하는 것:** 아버지의 인정, 가문의 자리. **필요한 것:** 아버지 없이도 자기가 누구인지 정하기. `docs/story/companions.md:377`
+- 버릇:** "예의상"을 입에 달고 산다(긴장할수록 더). 실내에서도 모자를 안 벗는다. 칭찬을 받으면 어쩔 줄 모른다. 그림자가 반 박자 늦다(어두워지면 — 그녀의 마음이 아버지 쪽으로 기울면 — 그림자가 늦지 않게 된다: `leonic_dark`). `docs/story/companions.md:378`
 
 **놓인 자리와 등장 조건**
 
@@ -35,26 +35,52 @@
 
 | 일어나는 곳 | 변화 |
 |---|---|
+| [recruit_leonic/kept](../04_Dialogue_Database/recruit_leonic.md#node-kept) | 동료 관계(본 일의 표식): 정직(`honesty`) |
+| [recruit_leonic/ledger](../04_Dialogue_Database/recruit_leonic.md#node-ledger) | 동료 관계(본 일의 표식): 정직(`honesty`) |
 | [recruit_leonic/join](../04_Dialogue_Database/recruit_leonic.md#node-join) | 동료 영입: 레오닉 바르탄 |
+| [recruit_leonic/join_ask](../04_Dialogue_Database/recruit_leonic.md#node-join_ask) | 동료 영입: 레오닉 바르탄 |
+| [recruit_leonic/join_after](../04_Dialogue_Database/recruit_leonic.md#node-join_after) | 동료 영입: 레오닉 바르탄 |
+| [recruit_leonic/join_cold](../04_Dialogue_Database/recruit_leonic.md#node-join_cold) | 동료 영입: 레오닉 바르탄 |
 | [clash_leonic_isern/goes](../04_Dialogue_Database/clash_leonic_isern.md#node-goes) | 파티 이탈: 레오닉 바르탄 |
 
 ## 상황별 대사 전문
 
 ### 대화 recruit_leonic
 
-전체 분기: [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) · 기획 메모: [1-15] 바르탄 피난민 캠프의 레오닉. 낙인 공유로 먼저 다가옴. 그림자 떡밥(점등인 계약).
+전체 분기: [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) · 기획 메모: [1-15] 바르탄 피난민 캠프의 레오닉. 낙인 공유로 먼저 다가오지만 같이 가자는 말은 사양한다(leonic_asked — 아버지를 의심하지 못한다). 여는 길: 비밀(leonic_secret_kept) + 피난민 명단(camp_roll_seen) / 장부(tithe_ledger_found) / 헌납의 밤 뒤(맞섬·남음·비밀을 말함 leonic_secret_told·호송). 마음이 상했으면 cold. 그림자 떡밥(점등인 계약).
 
 - 언제: 바르탄 영지의 레오닉 바르탄에게 말 걸기(칸 71,92) — 꺼짐(`leonic_recruited`)
 - 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
+- 말머리: `leonic_defied_father`이면 → `after_defied`
+- 말머리: `leonic_stood_by_father`이면 → `after_stood`
+- 말머리: `act1_refugees_given`이면 → `after_given`
+- 말머리: (`act1_refugees_saved` 또는 `act1_odric_blackmailed`)이면 → `after_saved`
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/recruit_leonic.md#node-greet) | `mark` 1번; `shadow` 1번; `camp` 1번 | 한 아가씨가 당신의 손등을 보고 다가옵니다. 모자를 들어 인사하려다가, 뿔이 보일까 봐 얼른 도로 눌러씁니다. 「같은 걸 지니셨군요. 레오닉 바르탄이라고 합니다. 이 영지를 맡고 계신 분의… [whisper]둘째 딸이고요.[/whisper] 예의상 먼저 말씀드리자면, 후계자는 아닙니다.」<br>— 자동 판정 `leonic_shadow_lag`: 레오닉이 고개를 숙일 때 당신은 이상한 것을 봅니다. 발밑의 그림자가 반 박자 늦게 고개를 숙입니다. | `camp`, `join`, `leave`, `mark`, `shadow` |
+| [greet](../04_Dialogue_Database/recruit_leonic.md#node-greet) | `mark` 1번; `shadow` 2번; `kept` 1번; `camp` 1번; `ask` 2번; `rumor` 2번 | 한 아가씨가 당신의 손등을 보고 다가옵니다. 모자를 들어 인사하려다가, 뿔이 보일까 봐 얼른 도로 눌러씁니다. 「같은 걸 지니셨군요. 레오닉 바르탄이라고 합니다. 이 영지를 맡고 계신 분의… [whisper]둘째 딸이고요.[/whisper] 예의상 먼저 말씀드리자면, 후계자는 아닙니다.」<br>— `leonic_asked`일 때: 레오닉이 모자챙을 잡고 고개를 숙입니다. 「다시 뵙는군요. 캠프의 잠자리는 세 번 살폈습니다. 불편하신 분이 안 계시다고들 하시는데, [whisper]다들 저를 보시면 그렇게 대답하십니다.[/whisper]」<br>— 자동 판정 `leonic_shadow_lag`: 레오닉이 고개를 숙일 때 당신은 이상한 것을 봅니다. 발밑의 그림자가 반 박자 늦게 고개를 숙입니다. | `ask`, `camp`, `leave`, `ledger`, `mark`, `roll`, `shadow` |
 | [mark](../04_Dialogue_Database/recruit_leonic.md#node-mark) | `greet` 1번 | 레오닉이 장갑을 벗자 손등에 [gold]반원[/gold]이 드러납니다. 「어젯밤에 생겼습니다. 아버지께는 아직 말씀드리지 못했습니다. 말씀드리면 아마 걱정하실 테고, 걱정하시면 또 여러 가지를 살피셔야 할 테니까요. [whisper]…예. 걱정하시겠지요.[/whisper]」 | `greet` |
-| [shadow](../04_Dialogue_Database/recruit_leonic.md#node-shadow) | `greet` 2번 | 레오닉의 웃음이 그대로 굳습니다. 「[wary]빛 때문입니다. 이 지방의 빛은 어디서나 조금씩 이상하니까요.[/wary]」 모자를 고쳐 쓰는데, 시간을 벌려는 듯 손이 느립니다. 「[sad][tremble]…그렇다고 해 주시겠습니까.[/tremble] 부탁드립니다.[/sad]」 | `greet` |
+| [shadow](../04_Dialogue_Database/recruit_leonic.md#node-shadow) | `greet` 2번 | 레오닉의 웃음이 그대로 굳습니다. 「[wary]빛 때문입니다. 이 지방의 빛은 어디서나 조금씩 이상하니까요.[/wary]」 모자를 고쳐 쓰는데, 시간을 벌려는 듯 손이 느립니다. 「[sad][tremble]…그렇다고 해 주시겠습니까.[/tremble] 부탁드립니다.[/sad]」 | `greet`, `kept` |
+| [kept](../04_Dialogue_Database/recruit_leonic.md#node-kept) | `shadow` 1번 | 레오닉은 대답하지 않고 모자를 벗어 들었다가, 뿔이 드러난 것을 뒤늦게 알고 도로 씁니다. 「…감사합니다. 저를 보신 분들은 대개 모자부터 말씀하십니다. 그림자를 먼저 보신 분은 처음입니다. [whisper]그리고 말씀하지 않겠다고 하신 분도요.[/whisper]」 | `greet` |
 | [camp](../04_Dialogue_Database/recruit_leonic.md#node-camp) | `greet` 3번 | 「[sad]잿개울 쪽에서 오신 분들입니다. 아버지께서 먹을 것과 잠자리를 내주고 계시지요. 엄격하다는 말씀은 많이 듣는 분입니다만, 그래도 이 영지를 지켜 내신 분입니다. 그건… 사실입니다.[/sad]」 | `greet` |
-| [join](../04_Dialogue_Database/recruit_leonic.md#node-join) | `greet` 4번 | 레오닉이 자기 말고 누가 또 있나 싶었는지 뒤를 돌아봅니다. 뒤에는 다른 사람이 없습니다. 「[surprise]저와 말씀입니까? 캠프 일을 맡은 몸이라 사양하는 것이 도리입니다만… 이 손 이야기를 나눌 분은 여러분뿐이군요. 따라가겠습니다. 우선은, 영지 안에서만요.[/surprise]」 | 끝 |
-| [leave](../04_Dialogue_Database/recruit_leonic.md#node-leave) | `greet` 5번 | 「살펴 가십시오. 밤길이 어두울 테니… 아, 밤이 없지요. 그래도 살펴 가십시오.」 | 끝 |
+| [ask](../04_Dialogue_Database/recruit_leonic.md#node-ask) | `greet` 4번 | 레오닉이 자기 말고 누가 또 있나 싶었는지 뒤를 돌아봅니다. 뒤에는 다른 사람이 없습니다. 「[surprise]저와 말씀입니까?[/surprise] …과분한 말씀입니다만, 사양하겠습니다. 캠프를 맡은 몸이고, 아버지께 여쭙지 않고 영지를 나선 적이 없습니다. 이 명단에 계신 분들이 모두 편히 쉬시는 것을 볼 때까지는요.」 그러면서 옆 탁자의 [b]명단[/b]을 반듯하게 맞춰 놓습니다. | `greet`, `rumor` |
+| [rumor](../04_Dialogue_Database/recruit_leonic.md#node-rumor) | `ask` 1번 | 「들었습니다. 듣지 않기로 하였고요.」 레오닉의 목소리는 여전히 공손한데, 장갑 낀 손이 탁자 모서리를 꽉 쥐고 있습니다. 「아버지는 엄격하신 분입니다. 엄격한 분에게는 그런 말이 붙기 마련이지요. 근거를 보기 전에는 믿지 않는 것이 자식의 도리입니다.」 | `greet`, `leave` |
+| [roll](../04_Dialogue_Database/recruit_leonic.md#node-roll) | `greet` 5번 | 레오닉이 명단을 들고 점을 하나씩 짚어 갑니다. 스물쯤에서 손가락이 느려집니다. 「[wary]…의원이 다녀가며 표시한 것이라고 서기가 그랬습니다. 편찮으신 분들일 겁니다. 그런데 이분은 어제 저와 장작을 패셨는데요.[/wary]」 | `greet`, `join`, `not_yet` |
+| [not_yet](../04_Dialogue_Database/recruit_leonic.md#node-not_yet) | `roll` 2번 실패; `roll` 3번 | 「아버지께요.」 레오닉이 명단을 도로 내려놓습니다. 모서리가 탁자와 나란해질 때까지 두 번 고쳐 놓습니다. 「…여쭙겠습니다. 오늘은 바쁘시고, 내일은 더 바쁘시겠지만요. [sad]무엇이라고 적힌 것이라도 있다면, 제가 여쭙기가 조금은 쉽겠습니다.[/sad]」 | `greet` |
+| [ledger](../04_Dialogue_Database/recruit_leonic.md#node-ledger) | `greet` 6번; `after_saved` 2번; `after_given` 1번 | 레오닉은 선 채로 장부를 읽습니다. 넷째 해, 다섯째 해, 한 장씩 넘기다가 마지막 줄에서 멈춥니다. 「[tremble]…‘레오닉에게는 말하지 말 것.’[/tremble]」 장부를 덮고, 모자를 바로 쓰고, 다시 폅니다. 줄은 그대로 있습니다. 「[sad]잠자리를 세 번 살폈습니다. 한 분도 불편하시지 않게. [slow]…보내실 분들이라서, 깨끗한 데서 재우신 거군요.[/slow][/sad]」 | `cold`, `join_after`, `join_ask`, `leave` |
+| [join](../04_Dialogue_Database/recruit_leonic.md#node-join) | `roll` 1번; `roll` 2번 성공 | 레오닉이 명단을 접어 품에 넣습니다. 「…아버지의 서재에 장부가 있습니다. 중요한 것은 늘 거기 두십니다. 제가 함께 가면 경비도 막지 않을 겁니다. [slow]영지 안에서만입니다.[/slow] 아무것도 없으면, 그때는 여러분께서 제 아버지께 사과해 주셔야 합니다.」 | 끝 |
+| [join_ask](../04_Dialogue_Database/recruit_leonic.md#node-join_ask) | `ledger` 1번 | 「[stern]예. 여쭙겠습니다.[/stern]」 레오닉이 장부를 두 손으로 돌려줍니다. 「이것은 여러분이 갖고 계십시오. 제가 들고 있으면, 여쭙기 전에 태울지도 모르겠습니다. [whisper]저는 그런 자식이었습니다. 지금까지는요.[/whisper]」 | 끝 |
+| [join_after](../04_Dialogue_Database/recruit_leonic.md#node-join_after) | `ledger` 2번; `after_defied` 1번; `after_stood` 1번; `after_saved` 3번 | 「이 집에서 제가 아는 일은, 제가 알아도 되는 일뿐이었군요.」 레오닉은 캠프를 한 번 둘러보고 장갑을 고쳐 낍니다. 「경계 안에는 다른 답이 있을지도 모르겠습니다. 따라가겠습니다. 이번에는 아무께도 여쭙지 않고요. …[whisper]죄송합니다, 방금 여러분께 여쭌 것이 되었습니다.[/whisper]」 | 끝 |
+| [cold](../04_Dialogue_Database/recruit_leonic.md#node-cold) | `ledger` 3번; `after_stood` 2번; `after_saved` 4번; `after_given` 2번 | 레오닉이 당신을 똑바로 봅니다. 예의 바른 얼굴인데 웃음은 없습니다. 「여러분이 하신 일은 들었습니다. 저는 지금 사람을 잘못 보는 데 자신이 있는 처지라, 두 번 여쭙겠습니다. [stern]왜 저를 데려가려 하십니까.[/stern]」 | `join_cold`, `leave`, `turned` |
+| [join_cold](../04_Dialogue_Database/recruit_leonic.md#node-join_cold) | `cold` 1번; `told` 1번 | 「…그 일이라면, 해 본 적은 없지만 배우겠습니다.」 레오닉이 따라나섭니다. 나란히 걷지는 않습니다. 그림자도 한 걸음 떨어져서 따라옵니다. | 끝 |
+| [turned](../04_Dialogue_Database/recruit_leonic.md#node-turned) | `cold` 2번 | 「솔직하게 말씀해 주셔서 감사합니다. 아버지께서도 저를 그렇게 보셨을 것 같군요.」 레오닉은 모자를 들어 인사하고 돌아섭니다. 뿔이 보이는데도 신경 쓰지 않습니다. | 끝 |
+| [after_defied](../04_Dialogue_Database/recruit_leonic.md#node-after_defied) | 시작 | 레오닉이 캠프 한가운데 모자를 들고 서 있습니다. 지나가는 사람들이 그 뿔을 보고, 고개를 숙이고, 그냥 지나갑니다. 「[surprise]…아무도 웃지 않으시네요.[/surprise] 집에는 못 돌아가겠습니다. 돌아가도, 제가 앉던 자리가 어디인지 모르겠고요.」 | `join_after`, `leave` |
+| [after_stood](../04_Dialogue_Database/recruit_leonic.md#node-after_stood) | 시작 | 레오닉이 명단에서 점 찍힌 이름을 하나씩 소리 내지 않고 읽고 있습니다. 당신을 보고도 끝까지 읽습니다. 「[sad]…아버지 편에 섰습니다. 말씀대로 들어가 있었고요. 그런데 잠이 오지 않습니다. 예순아홉째 이름을 자꾸 잊어버립니다.[/sad]」 | `cold`, `join_after`, `leave` |
+| [after_saved](../04_Dialogue_Database/recruit_leonic.md#node-after_saved) | 시작 | 레오닉이 피난민들 사이에 서 있습니다. 누가 밤새 있었던 일을 이야기해 준 모양입니다. 그런데 아무도 그 앞에서는 영주의 이름을 말하지 않습니다. 「[sad]다들 저를 보시면 말씀을 멈추십니다. 그러니 여러분께 여쭙겠습니다. [tremble]아버지께서, 보내신 것이었습니까. 해마다.[/tremble][/sad]」<br>— 꺼짐(`leonic_met`)일 때: 큰 모자를 눌러쓴 젊은 귀족이 다가옵니다. 손등에 당신과 같은 반원이 있습니다. 「레오닉 바르탄입니다. 이 영지를 맡고 계신 분의 둘째 딸이고요. 처음 뵙는 분께 여쭐 일은 아닙니다만, 다른 분들은 저를 보면 말씀을 멈추십니다. [tremble]아버지께서, 보내신 것이었습니까. 해마다.[/tremble]」 | `cold`, `join_after`, `leave`, `ledger`, `told` |
+| [told](../04_Dialogue_Database/recruit_leonic.md#node-told) | `after_saved` 1번 | 「…아버지께서 그렇게 놀라신 것은 처음 보았다고, 경비병이 전해 주었습니다.」 레오닉이 모자챙을 만지다가 손을 내립니다. 「[sad]일흔 분이 무사하십니다. 그러니 원망하는 것은 옳지 않겠지요. 그래도 여러분은 제게 여쭙지 않으셨습니다. [slow]제 것이었는데요.[/slow][/sad]」 | `join_cold`, `leave` |
+| [after_given](../04_Dialogue_Database/recruit_leonic.md#node-after_given) | 시작 | 레오닉은 빈 천막들 앞에 서 있습니다. 이불이 하나같이 반듯하게 개켜져 있습니다. 「[sad]호송대 앞에 계신 것을 보았습니다. 다들 편히 쉬러 가신다고 들었습니다만… 아무도 이불을 가져가지 않으셨더군요.[/sad]」 | `blame`, `cold`, `ledger` |
+| [blame](../04_Dialogue_Database/recruit_leonic.md#node-blame) | `after_given` 3번 | 「예. 그러니 그것은 아버지께 여쭙겠습니다.」 레오닉이 이불 한 장을 들어 다시 갭니다. 이미 반듯한 이불입니다. 「여러분께는 여러분이 하신 일을 여쭈었습니다.」 | 끝 |
+| [leave](../04_Dialogue_Database/recruit_leonic.md#node-leave) | `greet` 7번; `rumor` 1번; `ledger` 4번; `cold` 3번; `after_defied` 2번; `after_stood` 3번 | 「살펴 가십시오. 밤길이 어두울 테니… 아, 밤이 없지요. 그래도 살펴 가십시오.」 | 끝 |
 
 ### 대화 camp_leonic_act1
 
@@ -171,6 +197,8 @@
 | 대화 [lamplighter_bill/paid](../04_Dialogue_Database/lamplighter_bill.md#node-paid) | — | 「[sad][slow]…하나와 이천.[/slow][/sad]」 |
 | 대화 [tithe_night/leonic](../04_Dialogue_Database/tithe_night.md#node-leonic) | — | 「[sad]아버지. 해마다 이분들을, [tremble]아버지께서 보내신 것이었습니까.[/tremble][/sad]」 |
 | 대화 [tithe_night/leonic](../04_Dialogue_Database/tithe_night.md#node-leonic) | — | 「[stern]저는 스물셋입니다, 아버지.[/stern]」 |
+| 대화 [tithe_night/leonic_comes](../04_Dialogue_Database/tithe_night.md#node-leonic_comes) | — | 「[sad]점이 찍힌 분들이, 모두 여기 계시는군요. 아버지. 해마다 이분들을, [tremble]아버지께서 보내신 것이었습니까.[/tremble][/sad]」 |
+| 대화 [tithe_night/leonic_comes](../04_Dialogue_Database/tithe_night.md#node-leonic_comes) | — | 「[stern]저는 스물셋입니다, 아버지.[/stern]」 |
 | 대화 [tithe_night/leonic_defy](../04_Dialogue_Database/tithe_night.md#node-leonic_defy) | — | 「[stern]경비대. [drop]줄을 푸십시오.[/drop][/stern]」 |
 | 대화 [tithe_night/leonic_stays](../04_Dialogue_Database/tithe_night.md#node-leonic_stays) | — | 「…예. 그렇겠지요. [fade]아버지는 영지를 지켜 내신 분이니까요.[/fade]」 |
 | 대화 [vartan_steward/leonic](../04_Dialogue_Database/vartan_steward.md#node-leonic) | — | 「[sad]…엠릭. 이제 나오셔도 됩니다. [slow]제가 마지막입니다.[/slow][/sad]」 |

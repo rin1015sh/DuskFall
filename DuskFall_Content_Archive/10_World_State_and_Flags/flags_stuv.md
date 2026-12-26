@@ -1,6 +1,6 @@
 # 깃발 — STUV
 
-297개
+339개
 
 ## sandbox_plate
 
@@ -13,7 +13,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 늑대 시체 `dusk_wolf_corpse` (살펴보기 성공) · `data/maps/ashbrook_vale.json:936`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 늑대 시체 `dusk_wolf_corpse` (살펴보기 성공) · `data/maps/ashbrook_vale.json:997`
 - 바꿈: 퀘스트 [잿개울 골짜기의 짐승들](../05_Quest_Database/ashbrook_beasts.md) — 퀘스트 단계 dusk_wolf
 
 ## saw_iren_pause
@@ -21,8 +21,15 @@
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
 - 켬: 대화 [house_outpost/greet](../04_Dialogue_Database/house_outpost.md#node-greet) · `data/dialogues/house_outpost.json:30`
-- 켬: 대화 [iren_tithe/greet](../04_Dialogue_Database/iren_tithe.md#node-greet) · `data/dialogues/iren_tithe.json:20`
+- 켬: 대화 [iren_tithe/greet](../04_Dialogue_Database/iren_tithe.md#node-greet) · `data/dialogues/iren_tithe.json:9`
 - 바꿈: 대화 [house_outpost/greet](../04_Dialogue_Database/house_outpost.md#node-greet) 선택지 5 — 선택지 조건
+
+## sayra_asked
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, king, min, seat, side, talk, x_rite, x_walk
+
+- 켬: 대화 [recruit_sayra/refuse](../04_Dialogue_Database/recruit_sayra.md#node-refuse) 「같이 가자.」 (조건 `sayra_glove`) · `data/dialogues/recruit_sayra.json:30`
+- 바꿈: 대화 [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) — 시작 노드 갈림(morning)
 
 ## sayra_cast_cloak
 
@@ -82,7 +89,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [recruit_sayra/greet](../04_Dialogue_Database/recruit_sayra.md#node-greet) · `data/dialogues/recruit_sayra.json:20`
+- 켬: 대화 [recruit_sayra/greet](../04_Dialogue_Database/recruit_sayra.md#node-greet) · `data/dialogues/recruit_sayra.json:10`
 - 바꿈: 대화 [recruit_sayra/greet](../04_Dialogue_Database/recruit_sayra.md#node-greet) 선택지 2 — 선택지 조건
 
 ## sayra_kept_rine_secret
@@ -119,6 +126,14 @@
 - 바꿈: 퀘스트 [놓은 손](../05_Quest_Database/cq_sayra.md) — 퀘스트 단계 accepted
 - 바꿈: 에필로그 `sayra/sayra_4` — 에필로그 장면
 
+## sayra_met
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [ashcloak_ambush/greet](../04_Dialogue_Database/ashcloak_ambush.md#node-greet) · `data/dialogues/ashcloak_ambush.json:26`
+- 켬: 대화 [recruit_sayra/greet](../04_Dialogue_Database/recruit_sayra.md#node-greet) · `data/dialogues/recruit_sayra.json:10`
+- 바꾸는 것 없음
+
 ## sayra_recognized_torvan
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: king, seat, talk, x_rite, x_walk
@@ -130,7 +145,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, king, min, seat, side, talk, x_rite, x_walk
 
-- 켬: 대화 [recruit_sayra/join](../04_Dialogue_Database/recruit_sayra.md#node-join) 「같이 가자.」 (조건 `sayra_glove`) · `data/dialogues/recruit_sayra.json:150`
+- 켬: 대화 [recruit_sayra/join](../04_Dialogue_Database/recruit_sayra.md#node-join) 「이제 같이 갈래?」 (조건 꺼짐([마음이 상함(호감 0 미만): sayra])) · `data/dialogues/recruit_sayra.json:52`
 - 바꿈: 퀘스트 [놓은 손](../05_Quest_Database/cq_sayra.md) — 퀘스트 시작
 - 바꿈: 퀘스트 [놓은 손](../05_Quest_Database/cq_sayra.md) — 퀘스트 단계 joined
 - 바꿈: 에필로그 `sayra` — 에필로그 묶음 sayra
@@ -200,7 +215,7 @@
 
 ## seen_bruna_bell
 
-한 번 열린 대화 · **구현 완료** · 시뮬레이션에서 켜짐: alt, dead, x_rite
+한 번 열린 대화 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, min, min_fight, seat, side, side_fight, x_rite
 
 - 켬: 대화 [bruna_bell](../04_Dialogue_Database/bruna_bell.md) (대화가 한 번 열림) · `data/dialogues/bruna_bell.json:1`
 - 바꾸는 것 없음(한 번만 열리게 하는 엔진 표시)
@@ -228,7 +243,7 @@
 
 ## seen_cloister_song
 
-한 번 열린 대화 · **구현 완료** · 시뮬레이션에서 켜짐: alt, dead, x_rite, x_walk
+한 번 열린 대화 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, seat, x_rite, x_walk
 
 - 켬: 대화 [cloister_song](../04_Dialogue_Database/cloister_song.md) (대화가 한 번 열림) · `data/dialogues/cloister_song.json:1`
 - 바꾸는 것 없음(한 번만 열리게 하는 엔진 표시)
@@ -263,7 +278,7 @@
 
 ## seen_iren_convoy
 
-한 번 열린 대화 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+한 번 열린 대화 · **구현 완료** · 시뮬레이션에서 켜짐: dead, leave
 
 - 켬: 대화 [iren_convoy](../04_Dialogue_Database/iren_convoy.md) (대화가 한 번 열림) · `data/dialogues/iren_convoy.json:1`
 - 바꾸는 것 없음(한 번만 열리게 하는 엔진 표시)
@@ -277,7 +292,7 @@
 
 ## seen_iren_last
 
-한 번 열린 대화 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+한 번 열린 대화 · **구현 완료** · 시뮬레이션에서 켜짐: dead, leave
 
 - 켬: 대화 [iren_last](../04_Dialogue_Database/iren_last.md) (대화가 한 번 열림) · `data/dialogues/iren_last.json:1`
 - 바꾸는 것 없음(한 번만 열리게 하는 엔진 표시)
@@ -403,7 +418,7 @@
 
 ## seen_orso_relics
 
-한 번 열린 대화 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+한 번 열린 대화 · **구현 완료** · 시뮬레이션에서 켜짐: black
 
 - 켬: 대화 [orso_relics](../04_Dialogue_Database/orso_relics.md) (대화가 한 번 열림) · `data/dialogues/orso_relics.json:1`
 - 바꾸는 것 없음(한 번만 열리게 하는 엔진 표시)
@@ -471,6 +486,13 @@
 - 켬: 대화 [sw_warden](../04_Dialogue_Database/sw_warden.md) (대화가 한 번 열림) · `data/dialogues/sw_warden.json:1`
 - 바꾸는 것 없음(한 번만 열리게 하는 엔진 표시)
 
+## seen_tc_tis_exit
+
+한 번 열린 대화 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [tc_tis_exit](../04_Dialogue_Database/tc_tis_exit.md) (대화가 한 번 열림) · `data/dialogues/tc_tis_exit.json:1`
+- 바꾸는 것 없음(한 번만 열리게 하는 엔진 표시)
+
 ## seen_tithe_night
 
 한 번 열린 대화 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
@@ -480,7 +502,7 @@
 
 ## seen_torvan_faces
 
-한 번 열린 대화 · **구현 완료** · 시뮬레이션에서 켜짐: black, fight, king, seat, talk, x_erase, x_rite
+한 번 열린 대화 · **구현 완료** · 시뮬레이션에서 켜짐: fight, king, seat, talk, x_erase, x_rite
 
 - 켬: 대화 [torvan_faces](../04_Dialogue_Database/torvan_faces.md) (대화가 한 번 열림) · `data/dialogues/torvan_faces.json:1`
 - 바꾸는 것 없음(한 번만 열리게 하는 엔진 표시)
@@ -686,7 +708,7 @@
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)(`bruna`) (`bruna` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:95`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)(`bruna`) (조건 꺼짐(`bruna_at_march`); `bruna` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:102`
 - 바꾸는 것 없음
 
 ## spared_bruna_foe
@@ -752,7 +774,7 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [무너진 초소](../02_World_and_Maps/fallen_watch.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`camp_boss`) (`camp_boss` 비살상으로 쓰러뜨림) · `data/maps/fallen_watch.json:305`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) (`grushak` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:82`
 - 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) (조건 `goblins_resettled` 그리고 꺼짐(`gw_grushak_guides`) 그리고 꺼짐(`dead_grushak`); `grushak` 비살상으로 쓰러뜨림) · `data/maps/greyear_warren.json:27`
 - 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak_well`) (조건 `goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`); `grushak_well` 비살상으로 쓰러뜨림) · `data/maps/greyear_warren.json:40`
 - 바꿈: 이름의 책 `grushak` — 이름의 책에 적힘(꺼져 있어야 함)
@@ -777,7 +799,7 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [무너진 초소](../02_World_and_Maps/fallen_watch.md)의 [쓰러진 상인 하몬](../03_NPC_Database/hamon.md)(`hamon`) (`hamon` 비살상으로 쓰러뜨림) · `data/maps/fallen_watch.json:315`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [쓰러진 상인 하몬](../03_NPC_Database/hamon.md)(`hamon`) (`hamon` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:86`
 - 바꿈: 이름의 책 `hamon` — 이름의 책에 적힘(꺼져 있어야 함)
 
 ## spared_harun_vell
@@ -805,7 +827,7 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [이야기꾼 니브](../03_NPC_Database/hollow_boss.md)(`hollow_boss`) (`hollow_boss` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:86`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [이야기꾼 니브](../03_NPC_Database/hollow_boss.md)(`hollow_boss`) (`hollow_boss` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:93`
 - 바꿈: 이름의 책 `hollow_boss` — 이름의 책에 적힘(꺼져 있어야 함)
 
 ## spared_ida
@@ -827,7 +849,7 @@
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [무너진 초소](../02_World_and_Maps/fallen_watch.md)의 [이세른 몰라스](../03_NPC_Database/isern.md)(`isern`) (`isern` 비살상으로 쓰러뜨림) · `data/maps/fallen_watch.json:300`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [이세른 몰라스](../03_NPC_Database/isern.md)(`isern`) (조건 꺼짐(`isern_recruited`) 그리고 꺼짐(`isern_at_wagon`); `isern` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:81`
 - 바꾸는 것 없음
 
 ## spared_kas
@@ -1181,6 +1203,13 @@
 - 켬: [올루네 사원](../02_World_and_Maps/olune_sanctum.md)의 [원장 세레이 담](../03_NPC_Database/serei.md)(`serei`) (조건 `serei_met_bruna` 그리고 꺼짐(`dead_serei`); `serei` 비살상으로 쓰러뜨림) · `data/maps/olune_sanctum.json:876`
 - 바꿈: 이름의 책 `serei` — 이름의 책에 적힘(꺼져 있어야 함)
 
+## spared_tc_corin
+
+인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [초소 지하 감방](../02_World_and_Maps/tithe_cells.md)의 [들보에 깔린 남자](../03_NPC_Database/tc_corin.md)(`corin`) (조건 꺼짐(`tc_freed_corin`) 그리고 꺼짐(`dead_tc_corin`); `corin` 비살상으로 쓰러뜨림) · `data/maps/tithe_cells.json:78`
+- 바꾸는 것 없음
+
 ## spared_teven
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
@@ -1192,21 +1221,22 @@
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`) (조건 꺼짐(`tis_fled_toll`); `tis` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:94`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`) (조건 꺼짐(`tis_fled_toll`) 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`tis_at_march`); `tis` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:101`
+- 켬: [초소 지하 감방](../02_World_and_Maps/tithe_cells.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`) (`tis` 비살상으로 쓰러뜨림) · `data/maps/tithe_cells.json:14`
 - 바꾸는 것 없음
 
 ## spared_torvan
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [무너진 초소](../02_World_and_Maps/fallen_watch.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)(`torvan`) (`torvan` 비살상으로 쓰러뜨림) · `data/maps/fallen_watch.json:299`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)(`torvan`) (조건 꺼짐(`torvan_recruited`) 그리고 꺼짐(`torvan_at_march`); `torvan` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:80`
 - 바꾸는 것 없음
 
 ## spared_tower_captain
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [두목 하르트 벤](../03_NPC_Database/tower_captain.md)(`tower_captain`) (`tower_captain` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:89`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [두목 하르트 벤](../03_NPC_Database/tower_captain.md)(`tower_captain`) (`tower_captain` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:96`
 - 바꿈: 이름의 책 `tower_captain` — 이름의 책에 적힘(꺼져 있어야 함)
 
 ## spared_trick
@@ -1254,7 +1284,7 @@
 
 ## square_blocked
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, talk
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: black, dead, leave, talk
 
 - 켬: 대화 [calledan_factions/blocked](../04_Dialogue_Database/calledan_factions.md#node-blocked) 「(세 무리가 서로 노려보는 틈으로 빠져나간다)」 (은신(민첩) DC 15 실패) · `data/dialogues/calledan_factions.json:259`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 단장 마로크](../03_NPC_Database/marok.md)(`marok_square`) — 인물·적 등장 조건(꺼져 있어야 함)
@@ -1283,7 +1313,7 @@
 
 ## square_passed
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight, solo
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, fight, king, min, min_fight, seat, side, side_fight, solo
 
 - 켬: 대화 [calledan_factions/slipped](../04_Dialogue_Database/calledan_factions.md#node-slipped) 「(세 무리가 서로 노려보는 틈으로 빠져나간다)」 (은신(민첩) DC 15 성공) · `data/dialogues/calledan_factions.json:231`
 - 켬: 대화 [calledan_factions/climbed](../04_Dialogue_Database/calledan_factions.md#node-climbed) 「(이름의 발코니로 기어올라 지붕 쪽으로 넘어간다)」 (운동(근력) DC 14 성공) · `data/dialogues/calledan_factions.json:245`
@@ -1547,6 +1577,228 @@
 - 켬: 대화 [sw_yug/quiet](../04_Dialogue_Database/sw_yug.md#node-quiet) 선택지 2 「(같이 듣는다)」 · `data/dialogues/sw_yug.json:16`
 - 바꿈: 대화 [sw_yug](../04_Dialogue_Database/sw_yug.md) — 시작 노드 갈림(later)
 
+## tc_asked_quake
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [tc_tis/quake](../04_Dialogue_Database/tc_tis.md#node-quake) 「방금 하늘이 꿀렁한 거, 너도 느꼈어?」 (조건 꺼짐(`tc_asked_quake`)) · `data/dialogues/tc_tis.json:13`
+- 바꿈: 대화 [tc_tis/greet](../04_Dialogue_Database/tc_tis.md#node-greet) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/greet](../04_Dialogue_Database/tc_tis.md#node-greet) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [tc_tis/again](../04_Dialogue_Database/tc_tis.md#node-again) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/again](../04_Dialogue_Database/tc_tis.md#node-again) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [tc_tis/where](../04_Dialogue_Database/tc_tis.md#node-where) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/where](../04_Dialogue_Database/tc_tis.md#node-where) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [tc_tis/quake](../04_Dialogue_Database/tc_tis.md#node-quake) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/quake](../04_Dialogue_Database/tc_tis.md#node-quake) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [tc_tis/bait](../04_Dialogue_Database/tc_tis.md#node-bait) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/bait](../04_Dialogue_Database/tc_tis.md#node-bait) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [tc_tis/no_bait](../04_Dialogue_Database/tc_tis.md#node-no_bait) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/no_bait](../04_Dialogue_Database/tc_tis.md#node-no_bait) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [tc_tis/tools](../04_Dialogue_Database/tc_tis.md#node-tools) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/tools](../04_Dialogue_Database/tc_tis.md#node-tools) 선택지 5 — 선택지 조건
+
+## tc_asked_where
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [tc_tis/where](../04_Dialogue_Database/tc_tis.md#node-where) 「여기가 어디야? 저 사람들은 누구고?」 (조건 꺼짐(`tc_asked_where`)) · `data/dialogues/tc_tis.json:12`
+- 바꿈: 대화 [tc_tis/greet](../04_Dialogue_Database/tc_tis.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/again](../04_Dialogue_Database/tc_tis.md#node-again) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/where](../04_Dialogue_Database/tc_tis.md#node-where) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/quake](../04_Dialogue_Database/tc_tis.md#node-quake) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/bait](../04_Dialogue_Database/tc_tis.md#node-bait) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/no_bait](../04_Dialogue_Database/tc_tis.md#node-no_bait) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/tools](../04_Dialogue_Database/tc_tis.md#node-tools) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+
+## tc_bait_said
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [tc_tis/bait](../04_Dialogue_Database/tc_tis.md#node-bait) 「간수가 하나라며. 나를 미끼로 쓸 생각이지?」 (조건 `tc_asked_quake` 그리고 꺼짐(`tc_bait_said`); 통찰(지혜) DC 12 성공) · `data/dialogues/tc_tis.json:14`
+- 켬: 대화 [tc_tis/no_bait](../04_Dialogue_Database/tc_tis.md#node-no_bait) 「간수가 하나라며. 나를 미끼로 쓸 생각이지?」 (조건 `tc_asked_quake` 그리고 꺼짐(`tc_bait_said`); 통찰(지혜) DC 12 실패) · `data/dialogues/tc_tis.json:15`
+- 바꿈: 대화 [tc_tis/greet](../04_Dialogue_Database/tc_tis.md#node-greet) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/again](../04_Dialogue_Database/tc_tis.md#node-again) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/where](../04_Dialogue_Database/tc_tis.md#node-where) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/quake](../04_Dialogue_Database/tc_tis.md#node-quake) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/bait](../04_Dialogue_Database/tc_tis.md#node-bait) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/no_bait](../04_Dialogue_Database/tc_tis.md#node-no_bait) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/tools](../04_Dialogue_Database/tc_tis.md#node-tools) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+
+## tc_braced
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [tc_trapped/braced](../04_Dialogue_Database/tc_trapped.md#node-braced) 「(등으로 들보를 받친다. 다치겠지만 틀림없이 된다)」 · `data/dialogues/tc_trapped.json:13`
+- 바꿈: 사건 장부 `d_tc_braced` — 사건 장부
+
+## tc_cell_open
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [tc_tis/join](../04_Dialogue_Database/tc_tis.md#node-join) 「같이 나가자. 내 문 좀 열어 줘.」 · `data/dialogues/tc_tis.json:17`
+- 켬: [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) 물체·장치 `loose_bar` (장치 작동) · `data/maps/tithe_cells.json:375`
+- 바꿈: 대화 [tc_tis/greet](../04_Dialogue_Database/tc_tis.md#node-greet) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/again](../04_Dialogue_Database/tc_tis.md#node-again) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/where](../04_Dialogue_Database/tc_tis.md#node-where) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/quake](../04_Dialogue_Database/tc_tis.md#node-quake) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/bait](../04_Dialogue_Database/tc_tis.md#node-bait) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/no_bait](../04_Dialogue_Database/tc_tis.md#node-no_bait) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/tools](../04_Dialogue_Database/tc_tis.md#node-tools) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) 맵 변화 `tc_cell_open` — 맵 변화: mark, unlock
+
+## tc_freed_corin
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [tc_trapped/lifted](../04_Dialogue_Database/tc_trapped.md#node-lifted) 「(들보를 어깨로 밀어 올린다)」 (운동(근력) DC 12 성공) · `data/dialogues/tc_trapped.json:11`
+- 켬: 대화 [tc_trapped/together](../04_Dialogue_Database/tc_trapped.md#node-together) 「티스, 반대쪽 좀 잡아.」 (조건 [동행: tis]) · `data/dialogues/tc_trapped.json:12`
+- 켬: 대화 [tc_trapped/braced](../04_Dialogue_Database/tc_trapped.md#node-braced) 「(등으로 들보를 받친다. 다치겠지만 틀림없이 된다)」 · `data/dialogues/tc_trapped.json:13`
+- 바꿈: 대화 [recruit_torvan/talk](../04_Dialogue_Database/recruit_torvan.md#node-talk) 선택지 3 — 선택지 조건
+- 바꿈: 대화 [tc_tis_exit](../04_Dialogue_Database/tc_tis_exit.md) — 시작 노드 갈림(saved)
+- 바꿈: 대화 [torvan_graves/greet](../04_Dialogue_Database/torvan_graves.md#node-greet) 선택지 6 — 선택지 조건
+- 바꿈: [초소 지하 감방](../02_World_and_Maps/tithe_cells.md)의 [들보에 깔린 남자](../03_NPC_Database/tc_corin.md)(`corin`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [초소 지하 감방](../02_World_and_Maps/tithe_cells.md)의 [돌을 파내는 아이](../03_NPC_Database/tithe_cells__bessa.md)(`bessa`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [밀가루 열일곱 자루](../05_Quest_Database/mq_cells.md) — 퀘스트 단계 corin
+- 바꿈: 사건 장부 `d_tc_freed` — 사건 장부
+
+## tc_gold_back
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [recruit_tis/tc_gold](../04_Dialogue_Database/recruit_tis.md#node-tc_gold) 「내 금화부터 내놔.」 (조건 `tc_tis_gold` 그리고 꺼짐(`tc_gold_back`)) · `data/dialogues/recruit_tis.json:78`
+- 켬: 대화 [tis_road/gold](../04_Dialogue_Database/tis_road.md#node-gold) 「내 금화는 아직 안 돌려줬는데.」 (조건 `tc_tis_gold` 그리고 꺼짐(`tc_gold_back`)) · `data/dialogues/tis_road.json:19`
+- 바꿈: 대화 [recruit_tis/tc_again](../04_Dialogue_Database/recruit_tis.md#node-tc_again) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tis_road/greet](../04_Dialogue_Database/tis_road.md#node-greet) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+
+## tc_ledger
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) 살펴보기 펼쳐진 장부 `sack_ledger` (살펴보기 성공) · `data/maps/tithe_cells.json:424`
+- 켬: [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) 살펴보기 펼쳐진 장부 `sack_ledger` (살펴보기 실패) · `data/maps/tithe_cells.json:424`
+- 바꿈: 퀘스트 [밀가루 열일곱 자루](../05_Quest_Database/mq_cells.md) — 퀘스트 단계 ledger
+
+## tc_left_corin
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [tc_trapped/left](../04_Dialogue_Database/tc_trapped.md#node-left) 「미안해요. 여기 있다간 다 죽어요.」 · `data/dialogues/tc_trapped.json:14`
+- 바꿈: 대화 [tc_tis_exit](../04_Dialogue_Database/tc_tis_exit.md) — 시작 노드 갈림(left)
+
+## tc_names
+
+대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) 살펴보기 옆 감방의 벽 `cell_tally` (살펴보기 성공) · `data/maps/tithe_cells.json:405`
+- 켬: [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) 살펴보기 옆 감방의 벽 `cell_tally` (살펴보기 실패) · `data/maps/tithe_cells.json:405`
+- 바꾸는 것 없음
+
+## tc_oil
+
+대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) 살펴보기 기름 냄새 `oil_look` (살펴보기 성공) · `data/maps/tithe_cells.json:446`
+- 바꾸는 것 없음
+
+## tc_prisoner
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 컷신 `cells_wake`([초소 지하 감방](../02_World_and_Maps/tithe_cells.md)) (컷신이 끝남) · `data/cutscenes/cells_wake.json:1`
+- 바꿈: 대화 [dying_merchant/greet](../04_Dialogue_Database/dying_merchant.md#node-greet) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [recruit_torvan/talk](../04_Dialogue_Database/recruit_torvan.md#node-talk) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [recruit_torvan_march/stranger](../04_Dialogue_Database/recruit_torvan_march.md#node-stranger) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [torvan_graves/greet](../04_Dialogue_Database/torvan_graves.md#node-greet) 선택지 5 — 선택지 조건
+- 바꿈: 컷신 `vale_arrive`([잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)) — 컷신 조건(꺼져 있어야 함)
+- 바꿈: 컷신 `vale_from_below`([잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)) — 컷신 조건
+
+## tc_tis_again
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [recruit_tis/tc_again](../04_Dialogue_Database/recruit_tis.md#node-tc_again) · `data/dialogues/recruit_tis.json:34`
+- 바꿈: 대화 [recruit_tis](../04_Dialogue_Database/recruit_tis.md) — 시작 노드 갈림(tc_again)(꺼져 있어야 함)
+
+## tc_tis_asked
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [tc_tis_exit/stay](../04_Dialogue_Database/tc_tis_exit.md#node-stay) 「갈 데 없으면 같이 가지 그래?」 · `data/dialogues/tc_tis_exit.json:14`
+- 바꾸는 것 없음
+
+## tc_tis_caught
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [tc_tis_exit/caught](../04_Dialogue_Database/tc_tis_exit.md#node-caught) 「(허리춤으로 다가오는 손을 본다)」 (감지(지혜) DC 13 성공) · `data/dialogues/tc_tis_exit.json:16`
+- 바꾸는 것 없음
+
+## tc_tis_caught_bait
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [tc_tis/bait](../04_Dialogue_Database/tc_tis.md#node-bait) 「간수가 하나라며. 나를 미끼로 쓸 생각이지?」 (조건 `tc_asked_quake` 그리고 꺼짐(`tc_bait_said`); 통찰(지혜) DC 12 성공) · `data/dialogues/tc_tis.json:14`
+- 바꾸는 것 없음
+
+## tc_tis_gold
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [tc_tis_exit/stay](../04_Dialogue_Database/tc_tis_exit.md#node-stay) 「갈 데 없으면 같이 가지 그래?」 · `data/dialogues/tc_tis_exit.json:14`
+- 켬: 대화 [tc_tis_exit/thanks](../04_Dialogue_Database/tc_tis_exit.md#node-thanks) 「고마웠어. 덕분에 나왔다.」 · `data/dialogues/tc_tis_exit.json:15`
+- 바꿈: 대화 [recruit_tis/tc_again](../04_Dialogue_Database/recruit_tis.md#node-tc_again) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [tis_road/greet](../04_Dialogue_Database/tis_road.md#node-greet) 선택지 2 — 선택지 조건
+
+## tc_tis_helped
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [tc_trapped/together](../04_Dialogue_Database/tc_trapped.md#node-together) 「티스, 반대쪽 좀 잡아.」 (조건 [동행: tis]) · `data/dialogues/tc_trapped.json:12`
+- 바꾸는 것 없음
+
+## tc_tis_joined
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [tc_tis/join](../04_Dialogue_Database/tc_tis.md#node-join) 「같이 나가자. 내 문 좀 열어 줘.」 · `data/dialogues/tc_tis.json:17`
+- 바꿈: [초소 지하 감방](../02_World_and_Maps/tithe_cells.md)의 [다락의 쇠뇌잡이](../03_NPC_Database/_groups.md#tithe_cellslookout)(`lookout`) — 인물·적 등장 조건
+- 바꿈: 퀘스트 [밀가루 열일곱 자루](../05_Quest_Database/mq_cells.md) — 퀘스트 단계 tis
+
+## tc_tis_met
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [tc_tis/greet](../04_Dialogue_Database/tc_tis.md#node-greet) · `data/dialogues/tc_tis.json:10`
+- 바꿈: 대화 [recruit_tis](../04_Dialogue_Database/recruit_tis.md) — 시작 노드 갈림(tc_again)
+- 바꿈: 대화 [tc_tis](../04_Dialogue_Database/tc_tis.md) — 시작 노드 갈림(again)
+
+## tc_tools
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [tc_tis/tools](../04_Dialogue_Database/tc_tis.md#node-tools) 「공구만 빌려줘. 문은 내가 열게.」 (조건 꺼짐(`tc_tools`) 그리고 꺼짐(`tc_cell_open`)) · `data/dialogues/tc_tis.json:16`
+- 바꿈: 대화 [tc_tis/greet](../04_Dialogue_Database/tc_tis.md#node-greet) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/again](../04_Dialogue_Database/tc_tis.md#node-again) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/where](../04_Dialogue_Database/tc_tis.md#node-where) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/quake](../04_Dialogue_Database/tc_tis.md#node-quake) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/bait](../04_Dialogue_Database/tc_tis.md#node-bait) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/no_bait](../04_Dialogue_Database/tc_tis.md#node-no_bait) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tc_tis/tools](../04_Dialogue_Database/tc_tis.md#node-tools) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+
+## tc_torvan_unaware
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [dying_merchant/tc_guard](../04_Dialogue_Database/dying_merchant.md#node-tc_guard) 「저기 서 있는 용병은요? 저 사람도 알았어요?」 (조건 `tc_prisoner` 그리고 꺼짐(`tc_wagon_said`)) · `data/dialogues/dying_merchant.json:100`
+- 바꾸는 것 없음
+
+## tc_wagon_said
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [dying_merchant/tc_wagon](../04_Dialogue_Database/dying_merchant.md#node-tc_wagon) 「당신 마차에 창살이 달려 있네요. 나도 저기 실려 왔어요.」 (조건 `tc_prisoner` 그리고 꺼짐(`tc_wagon_said`)) · `data/dialogues/dying_merchant.json:71`
+- 바꿈: 대화 [dying_merchant/greet](../04_Dialogue_Database/dying_merchant.md#node-greet) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+
 ## thoughts
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
@@ -1554,23 +1806,32 @@
 - 켬: 주문 `detect_thoughts` (주문 `detect_thoughts`(생각 탐지)) · `data/content/spells.json:2128`
 - 바꿈: 대화 [goblin_toll/greet](../04_Dialogue_Database/goblin_toll.md#node-greet) 선택지 4 — 선택지 조건
 
-## tis_coerced
-
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
-
-- 켬: 대화 [recruit_tis/coerced](../04_Dialogue_Database/recruit_tis.md#node-coerced) 「우리랑 가. 싫으면 지금 여기서 크게 말할게.」 (조건 `tis_not_bandit`; 위협(매력) DC 12 성공) · `data/dialogues/recruit_tis.json:35`
-- 바꿈: 대화 [camp_tis_act1/greet](../04_Dialogue_Database/camp_tis_act1.md#node-greet) 선택지 4 — 선택지 조건
-
-## tis_covered
+## tis_at_march
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [recruit_tis/covered](../04_Dialogue_Database/recruit_tis.md#node-covered) 「입 다물게. 여기서 언제까지 버틸 거야? 우리랑 가자.」 (조건 `tis_not_bandit`) · `data/dialogues/recruit_tis.json:36`
+- 켬: 대화 [tis_road/ahead](../04_Dialogue_Database/tis_road.md#node-ahead) 「안전하진 않아. 그래도 등 뒤는 봐 줄게.」 (조건 꺼짐([마음이 기욺(호감 +2 이상): tis]); 설득(매력) DC 12 실패) · `data/dialogues/tis_road.json:37`
+- 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`) — 인물·적 등장 조건(꺼져 있어야 함)
+
+## tis_coerced
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, x_erase, x_rite, x_walk
+
+- 켬: 대화 [recruit_tis/coerced](../04_Dialogue_Database/recruit_tis.md#node-coerced) 「우리랑 가. 싫으면 지금 여기서 크게 말할게.」 (위협(매력) DC 12 성공) · `data/dialogues/recruit_tis.json:341`
+- 바꿈: 대화 [camp_tis_act1/greet](../04_Dialogue_Database/camp_tis_act1.md#node-greet) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md) — 시작 노드 갈림(threat)
+
+## tis_covered
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: talk
+
+- 켬: 대화 [recruit_tis/covered](../04_Dialogue_Database/recruit_tis.md#node-covered) 「입 다물게. 여기서 언제까지 버틸 거야? 우리랑 가자.」 · `data/dialogues/recruit_tis.json:366`
 - 바꿈: 대화 [camp_tis_act1/greet](../04_Dialogue_Database/camp_tis_act1.md#node-greet) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [tis_road/debt_cool](../04_Dialogue_Database/tis_road.md#node-debt_cool) 선택지 1 — 선택지 조건
 
 ## tis_curtain_opened
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, x_erase
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, talk, x_erase
 
 - 켬: 대화 [tis_last_night/curtain](../04_Dialogue_Database/tis_last_night.md#node-curtain) 「엄마 말고 네가 대답해, 티스. 네 목소리로.」 (설득(매력) DC 16 성공) · `data/dialogues/tis_last_night.json:103`
 - 켬: 대화 [tis_last_night/mother](../04_Dialogue_Database/tis_last_night.md#node-mother) 「(밖에서 서성이는 로웨나를 들여보낸다)」 (조건 `tis_mother_tricked`) · `data/dialogues/tis_last_night.json:117`
@@ -1581,7 +1842,7 @@
 
 ## tis_family_together
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, x_erase
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, talk, x_erase
 
 - 켬: 대화 [tis_last_night/mother](../04_Dialogue_Database/tis_last_night.md#node-mother) 「(밖에서 서성이는 로웨나를 들여보낸다)」 (조건 `tis_mother_tricked`) · `data/dialogues/tis_last_night.json:121`
 - 바꿈: 퀘스트 [마지막 인사](../05_Quest_Database/cq_tis.md) — 퀘스트 단계 family
@@ -1589,23 +1850,25 @@
 
 ## tis_fled_toll
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: solo
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, x_erase, x_rite, x_walk
 
-- 켬: 대화 [recruit_tis/exposed](../04_Dialogue_Database/recruit_tis.md#node-exposed) 「(산적들에게) 어이, 너희 점쟁이가 자루에 손을 대는데.」 (조건 `tis_not_bandit`) · `data/dialogues/recruit_tis.json:40`
+- 켬: 대화 [recruit_tis/coerced](../04_Dialogue_Database/recruit_tis.md#node-coerced) 「우리랑 가. 싫으면 지금 여기서 크게 말할게.」 (위협(매력) DC 12 성공) · `data/dialogues/recruit_tis.json:345`
+- 켬: 대화 [recruit_tis/exposed](../04_Dialogue_Database/recruit_tis.md#node-exposed) 「(산적들에게) 어이, 너희 점쟁이가 자루에 손을 대는데.」 · `data/dialogues/recruit_tis.json:433`
+- 바꿈: 대화 [recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md) — 시작 노드 갈림(ahead)(꺼져 있어야 함)
+- 바꿈: 대화 [recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md) — 시작 노드 갈림(stranger)(꺼져 있어야 함)
 - 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`) — 인물·적 등장 조건(꺼져 있어야 함)
-- 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`) — 인물·적 등장 조건
 - 바꿈: 퀘스트 [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md) — 퀘스트 단계 tis_fled
 
 ## tis_glove_mark
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [recruit_tis/greet](../04_Dialogue_Database/recruit_tis.md#node-greet) · `data/dialogues/recruit_tis.json:9`
+- 켬: 대화 [recruit_tis/greet](../04_Dialogue_Database/recruit_tis.md#node-greet) · `data/dialogues/recruit_tis.json:121`
 - 바꿈: 대화 [recruit_tis/greet](../04_Dialogue_Database/recruit_tis.md#node-greet) 선택지 3 — 선택지 조건
 
 ## tis_last_lie
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: dead, fight, king, seat, talk, x_rite, x_walk
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: dead, fight, king, seat, side, side_fight, x_rite, x_walk
 
 - 켬: 대화 [tis_last_night/lie](../04_Dialogue_Database/tis_last_night.md#node-lie) 「(말없이 곁에 선다)」 · `data/dialogues/tis_last_night.json:89`
 - 바꿈: 퀘스트 [마지막 인사](../05_Quest_Database/cq_tis.md) — 퀘스트 단계 last_lie (완료)
@@ -1613,7 +1876,7 @@
 
 ## tis_last_night_seen
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, seat, talk, x_erase, x_rite, x_walk
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, seat, side, side_fight, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [tis_last_night/greet](../04_Dialogue_Database/tis_last_night.md#node-greet) · `data/dialogues/tis_last_night.json:28`
 - 바꿈: 대화 [tis_last_night](../04_Dialogue_Database/tis_last_night.md) — 캠프 대화 조건(꺼져 있어야 함)
@@ -1627,6 +1890,23 @@
 - 바꿈: 퀘스트 [마지막 인사](../05_Quest_Database/cq_tis.md) — 퀘스트 단계 tis_left
 - 바꿈: 퀘스트 [마지막 인사](../05_Quest_Database/cq_tis.md) — 퀘스트 단계 end_tis_left (완료)
 - 바꿈: 에필로그 `tis/tis_1` — 에필로그 장면
+
+## tis_lip_done
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: talk
+
+- 켬: 대화 [tis_road/lip](../04_Dialogue_Database/tis_road.md#node-lip) 「입술부터 봐요. 가만있어요.」 (조건 꺼짐(`tis_lip_done`)) · `data/dialogues/tis_road.json:16`
+- 바꿈: 대화 [tis_road/greet](../04_Dialogue_Database/tis_road.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+
+## tis_met
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [recruit_tis/tc_again](../04_Dialogue_Database/recruit_tis.md#node-tc_again) · `data/dialogues/recruit_tis.json:38`
+- 켬: 대화 [recruit_tis/greet](../04_Dialogue_Database/recruit_tis.md#node-greet) · `data/dialogues/recruit_tis.json:193`
+- 켬: 대화 [recruit_tis/caught](../04_Dialogue_Database/recruit_tis.md#node-caught) 「그 자루에 들어간 손, 여전하네.」 · `data/dialogues/recruit_tis.json:328`
+- 켬: 대화 [recruit_tis_camp/stranger](../04_Dialogue_Database/recruit_tis_camp.md#node-stranger) · `data/dialogues/recruit_tis_camp.json:183`
+- 바꿈: 대화 [recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md) — 시작 노드 갈림(ahead)
 
 ## tis_mother_exposed
 
@@ -1655,7 +1935,7 @@
 
 ## tis_mother_tricked
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, x_erase
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, talk, x_erase
 
 - 켬: 대화 [tis_rowena/tricked](../04_Dialogue_Database/tis_rowena.md#node-tricked) 「티스, 거짓말로라도 데리고 나가자. 아빠가 죽어 간다고 해.」 (조건 [동행: tis]; 기만(매력) DC 17 성공) · `data/dialogues/tis_rowena.json:163`
 - 바꿈: 대화 [camp_tis_act2/greet](../04_Dialogue_Database/camp_tis_act2.md#node-greet) 선택지 3 — 선택지 조건
@@ -1669,7 +1949,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [recruit_tis/greet](../04_Dialogue_Database/recruit_tis.md#node-greet) · `data/dialogues/recruit_tis.json:9`
+- 켬: 대화 [recruit_tis/greet](../04_Dialogue_Database/recruit_tis.md#node-greet) · `data/dialogues/recruit_tis.json:111`
 - 바꿈: 대화 [recruit_tis/greet](../04_Dialogue_Database/recruit_tis.md#node-greet) 선택지 2 — 선택지 조건
 - 바꿈: 퀘스트 [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md) — 퀘스트 단계 seer
 
@@ -1677,12 +1957,26 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [recruit_tis/outconned](../04_Dialogue_Database/recruit_tis.md#node-outconned) 「사실 나도 저 자루 보고 왔어. 같이 털까?」 (조건 `tis_not_bandit`; 기만(매력) DC 14 성공) · `data/dialogues/recruit_tis.json:37`
+- 켬: 대화 [recruit_tis/outconned](../04_Dialogue_Database/recruit_tis.md#node-outconned) 「사실 나도 저 자루 보고 왔어. 같이 털까?」 (기만(매력) DC 14 성공) · `data/dialogues/recruit_tis.json:391`
 - 바꿈: 대화 [camp_tis_act1/greet](../04_Dialogue_Database/camp_tis_act1.md#node-greet) 선택지 6 — 선택지 조건
+
+## tis_owes
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: min, min_fight, side, side_fight, talk
+
+- 켬: 대화 [recruit_tis/covered](../04_Dialogue_Database/recruit_tis.md#node-covered) 「입 다물게. 여기서 언제까지 버틸 거야? 우리랑 가자.」 · `data/dialogues/recruit_tis.json:370`
+- 켬: 대화 [recruit_tis/outconned](../04_Dialogue_Database/recruit_tis.md#node-outconned) 「사실 나도 저 자루 보고 왔어. 같이 털까?」 (기만(매력) DC 14 성공) · `data/dialogues/recruit_tis.json:395`
+- 켬: 대화 [recruit_tis/mark](../04_Dialogue_Database/recruit_tis.md#node-mark) 「네 장갑 밑에도 있네. 이 표식.」 (조건 `tis_glove_mark` 그리고 꺼짐(`tis_owes`)) · `data/dialogues/recruit_tis.json:451`
+- 바꿈: 대화 [recruit_tis](../04_Dialogue_Database/recruit_tis.md) — 시작 노드 갈림(owes)
+- 바꿈: 대화 [recruit_tis/greet](../04_Dialogue_Database/recruit_tis.md#node-greet) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [recruit_tis/greet](../04_Dialogue_Database/recruit_tis.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [recruit_tis/tl_trade](../04_Dialogue_Database/recruit_tis.md#node-tl_trade) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [recruit_tis/tl_stash](../04_Dialogue_Database/recruit_tis.md#node-tl_stash) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`) — 이야기에 따라 옮겨 서는 조건(posts)
 
 ## tis_own_voice
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, x_erase
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, talk, x_erase
 
 - 켬: 대화 [camp_tis_act2/own](../04_Dialogue_Database/camp_tis_act2.md#node-own) 「엄마 목소리 말고. 네 목소리로 네 이름을 불러 봐.」 (조건 `met_rowena`; 설득(매력) DC 13 성공) · `data/dialogues/camp_tis_act2.json:109`
 - 바꿈: 대화 [tis_last_night/greet](../04_Dialogue_Database/tis_last_night.md#node-greet) 선택지 3 — 선택지 조건
@@ -1690,17 +1984,30 @@
 
 ## tis_recruited
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, talk, x_erase, x_rite, x_walk
 
-- 켬: 대화 [recruit_tis/coerced](../04_Dialogue_Database/recruit_tis.md#node-coerced) 「우리랑 가. 싫으면 지금 여기서 크게 말할게.」 (조건 `tis_not_bandit`; 위협(매력) DC 12 성공) · `data/dialogues/recruit_tis.json:35`
-- 켬: 대화 [recruit_tis/covered](../04_Dialogue_Database/recruit_tis.md#node-covered) 「입 다물게. 여기서 언제까지 버틸 거야? 우리랑 가자.」 (조건 `tis_not_bandit`) · `data/dialogues/recruit_tis.json:36`
-- 켬: 대화 [recruit_tis/outconned](../04_Dialogue_Database/recruit_tis.md#node-outconned) 「사실 나도 저 자루 보고 왔어. 같이 털까?」 (조건 `tis_not_bandit`; 기만(매력) DC 14 성공) · `data/dialogues/recruit_tis.json:37`
-- 켬: 대화 [recruit_tis/mark](../04_Dialogue_Database/recruit_tis.md#node-mark) 「네 장갑 밑에도 있네. 이 표식.」 (조건 `tis_glove_mark`) · `data/dialogues/recruit_tis.json:41`
-- 켬: 대화 [recruit_tis_camp/join](../04_Dialogue_Database/recruit_tis_camp.md#node-join) 「무서워서 못 살겠네. 가자.」 · `data/dialogues/recruit_tis_camp.json:66`
+- 켬: 대화 [recruit_tis_camp/join](../04_Dialogue_Database/recruit_tis_camp.md#node-join) 「그 솥, 다 저으면 같이 가자.」 · `data/dialogues/recruit_tis_camp.json:66`
+- 켬: 대화 [tis_road/join](../04_Dialogue_Database/tis_road.md#node-join) 「그냥 '같이 가자' 하면 돼.」 (조건 [마음이 기욺(호감 +2 이상): tis]) · `data/dialogues/tis_road.json:35`
+- 켬: 대화 [tis_road/join_price](../04_Dialogue_Database/tis_road.md#node-join_price) 「값은 나중에 정하자. 가자.」 (조건 [마음이 기욺(호감 +2 이상): tis]) · `data/dialogues/tis_road.json:36`
+- 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: 퀘스트 [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md) — 퀘스트 단계 tis
 - 바꿈: 퀘스트 [마지막 인사](../05_Quest_Database/cq_tis.md) — 퀘스트 시작
 - 바꿈: 에필로그 `tis` — 에필로그 묶음 tis
+
+## tis_road_met
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: min, min_fight, side, side_fight, talk
+
+- 켬: 대화 [tis_road/greet](../04_Dialogue_Database/tis_road.md#node-greet) · `data/dialogues/tis_road.json:9`
+- 바꿈: 대화 [tis_road/greet](../04_Dialogue_Database/tis_road.md#node-greet) — 조건부 대사
+
+## tis_shared_mark
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: min, min_fight, side, side_fight
+
+- 켬: 대화 [recruit_tis/mark](../04_Dialogue_Database/recruit_tis.md#node-mark) 「네 장갑 밑에도 있네. 이 표식.」 (조건 `tis_glove_mark` 그리고 꺼짐(`tis_owes`)) · `data/dialogues/recruit_tis.json:447`
+- 바꾸는 것 없음
 
 ## tis_told_father
 
@@ -1718,7 +2025,7 @@
 
 ## tis_widow_told
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, x_erase
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: talk
 
 - 켬: 대화 [tis_ida/told](../04_Dialogue_Database/tis_ida.md#node-told) 「티스, 이분한테는 사실대로 말해.」 (조건 [동행: tis]) · `data/dialogues/tis_ida.json:105`
 - 켬: 대화 [tis_ida/knew](../04_Dialogue_Database/tis_ida.md#node-knew) 「이다 씨. 그 목소리가 누구 건지, 이미 알고 계셨죠?」 (조건 [동행: tis] 그리고 `ida_knows`) · `data/dialogues/tis_ida.json:116`
@@ -1743,6 +2050,9 @@
 - 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 맨 아래 서랍 `tithe_ledger_leonic` (조건 [동행: leonic] 그리고 꺼짐(`tithe_ledger_found`); 살펴보기 성공) · `data/maps/vartan_march.json:1420`
 - 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 맨 아래 서랍 `tithe_ledger_leonic` (조건 [동행: leonic] 그리고 꺼짐(`tithe_ledger_found`); 살펴보기 실패) · `data/maps/vartan_march.json:1420`
 - 바꿈: 대화 [camp_leonic_act1/greet](../04_Dialogue_Database/camp_leonic_act1.md#node-greet) 선택지 3 — 선택지 조건
+- 바꿈: 대화 [recruit_leonic/greet](../04_Dialogue_Database/recruit_leonic.md#node-greet) 선택지 6 — 선택지 조건
+- 바꿈: 대화 [recruit_leonic/after_saved](../04_Dialogue_Database/recruit_leonic.md#node-after_saved) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [recruit_leonic/after_given](../04_Dialogue_Database/recruit_leonic.md#node-after_given) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [tithe_night/greet](../04_Dialogue_Database/tithe_night.md#node-greet) 선택지 3 — 선택지 조건
 - 바꿈: 대화 [tithe_night/decide](../04_Dialogue_Database/tithe_night.md#node-decide) 선택지 2 — 선택지 조건
 - 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 맨 아래 서랍 `tithe_ledger_leonic` — 살펴보기 조건(꺼져 있어야 함)
@@ -1794,7 +2104,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [goblin_toll/tl_grave](../04_Dialogue_Database/goblin_toll.md#node-tl_grave) 「저 돌무더기, 새로 쌓은 거네. 이름을 알려 주면 내가 불러 줄게.」 (조건 ([직업: cleric] 또는 [직업: paladin] 또는 [배경: acolyte]) 그리고 꺼짐(`tl_grave_said`)) · `data/dialogues/goblin_toll.json:48`
+- 켬: 대화 [goblin_toll/tl_grave](../04_Dialogue_Database/goblin_toll.md#node-tl_grave) 「저 돌무더기, 새로 쌓은 거네. 이름을 알려 주면 내가 불러 줄게.」 (조건 ([직업: cleric] 또는 [직업: paladin] 또는 [배경: acolyte]) 그리고 꺼짐(`tl_grave_said`)) · `data/dialogues/goblin_toll.json:453`
 - 바꿈: 대화 [goblin_toll/greet](../04_Dialogue_Database/goblin_toll.md#node-greet) 선택지 9 — 선택지 조건(꺼져 있어야 함)
 
 ## tl_hero_said
@@ -1829,7 +2139,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [goblin_toll/tl_lift](../04_Dialogue_Database/goblin_toll.md#node-tl_lift) 「(통행세 상자를 한 팔로 들어 올린다) 이거 몇이서 날랐어?」 (조건 ([직업: barbarian] 또는 [종족: half_orc] 또는 [종족: dragonborn]) 그리고 꺼짐(`tl_lift_said`); 운동(근력) DC 12 성공) · `data/dialogues/goblin_toll.json:45`
+- 켬: 대화 [goblin_toll/tl_lift](../04_Dialogue_Database/goblin_toll.md#node-tl_lift) 「(통행세 상자를 한 팔로 들어 올린다) 이거 몇이서 날랐어?」 (조건 ([직업: barbarian] 또는 [종족: half_orc] 또는 [종족: dragonborn]) 그리고 꺼짐(`tl_lift_said`); 운동(근력) DC 12 성공) · `data/dialogues/goblin_toll.json:431`
 - 바꿈: 대화 [goblin_toll/greet](../04_Dialogue_Database/goblin_toll.md#node-greet) 선택지 8 — 선택지 조건(꺼져 있어야 함)
 
 ## tl_monk_said
@@ -1850,8 +2160,8 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [tithe_night/tl_names](../04_Dialogue_Database/tithe_night.md#node-tl_names) 「셈을 하셨다니 하나만 물을게요. 저 줄에 선 사람, 이름 하나만 대 보세요.」 (조건 ([직업: paladin] 또는 [직업: cleric] 또는 [배경: noble]) 그리고 꺼짐(`tl_names_said`); 종교(지능) DC 14 성공) · `data/dialogues/tithe_night.json:52`
-- 바꿈: 대화 [tithe_night/decide](../04_Dialogue_Database/tithe_night.md#node-decide) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 켬: 대화 [tithe_night/tl_names](../04_Dialogue_Database/tithe_night.md#node-tl_names) 「셈을 하셨다니 하나만 물을게요. 저 줄에 선 사람, 이름 하나만 대 보세요.」 (조건 ([직업: paladin] 또는 [직업: cleric] 또는 [배경: noble]) 그리고 꺼짐(`tl_names_said`); 종교(지능) DC 14 성공) · `data/dialogues/tithe_night.json:62`
+- 바꿈: 대화 [tithe_night/decide](../04_Dialogue_Database/tithe_night.md#node-decide) 선택지 6 — 선택지 조건(꺼져 있어야 함)
 
 ## tl_own_light_said
 
@@ -1920,15 +2230,15 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [goblin_toll/tl_short](../04_Dialogue_Database/goblin_toll.md#node-tl_short) 「나도 키 큰 것들 사이에서 살아. 하루 종일 무릎만 보면서.」 (조건 ([종족: gnome] 또는 [종족: halfling] 또는 [종족: dwarf]) 그리고 꺼짐(`tl_short_said`)) · `data/dialogues/goblin_toll.json:51`
+- 켬: 대화 [goblin_toll/tl_short](../04_Dialogue_Database/goblin_toll.md#node-tl_short) 「나도 키 큰 것들 사이에서 살아. 하루 종일 무릎만 보면서.」 (조건 ([종족: gnome] 또는 [종족: halfling] 또는 [종족: dwarf]) 그리고 꺼짐(`tl_short_said`)) · `data/dialogues/goblin_toll.json:475`
 - 바꿈: 대화 [goblin_toll/greet](../04_Dialogue_Database/goblin_toll.md#node-greet) 선택지 10 — 선택지 조건(꺼져 있어야 함)
 
 ## tl_signed_said
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [tithe_night/tl_signed](../04_Dialogue_Database/tithe_night.md#node-tl_signed) 「저도 서명한 적 있어요. 적힌 값이 다인 계약은 없더라고요. 뒷면은 읽어 봤어요?」 (조건 [직업: warlock] 그리고 꺼짐(`tl_signed_said`)) · `data/dialogues/tithe_night.json:55`
-- 바꿈: 대화 [tithe_night/decide](../04_Dialogue_Database/tithe_night.md#node-decide) 선택지 6 — 선택지 조건(꺼져 있어야 함)
+- 켬: 대화 [tithe_night/tl_signed](../04_Dialogue_Database/tithe_night.md#node-tl_signed) 「저도 서명한 적 있어요. 적힌 값이 다인 계약은 없더라고요. 뒷면은 읽어 봤어요?」 (조건 [직업: warlock] 그리고 꺼짐(`tl_signed_said`)) · `data/dialogues/tithe_night.json:65`
+- 바꿈: 대화 [tithe_night/decide](../04_Dialogue_Database/tithe_night.md#node-decide) 선택지 7 — 선택지 조건(꺼져 있어야 함)
 
 ## tl_spear_said
 
@@ -1948,15 +2258,15 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [recruit_tis/tl_stash](../04_Dialogue_Database/recruit_tis.md#node-tl_stash) 「점괘 판 밑에 동전 숨겼지? 나도 거기 숨겼어.」 (조건 ([배경: urchin] 또는 [직업: rogue]) 그리고 꺼짐(`tl_stash_said`)) · `data/dialogues/recruit_tis.json:46`
+- 켬: 대화 [recruit_tis/tl_stash](../04_Dialogue_Database/recruit_tis.md#node-tl_stash) 「점괘 판 밑에 동전 숨겼지? 나도 거기 숨겼어.」 (조건 ([배경: urchin] 또는 [직업: rogue]) 그리고 꺼짐(`tl_stash_said`)) · `data/dialogues/recruit_tis.json:505`
 - 바꿈: 대화 [recruit_tis/greet](../04_Dialogue_Database/recruit_tis.md#node-greet) 선택지 6 — 선택지 조건(꺼져 있어야 함)
 
 ## tl_stay_said
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [dying_merchant/tl_stay](../04_Dialogue_Database/dying_merchant.md#node-tl_stay) 「끝까지 여기 있을게요. 이름이 뭐예요?」 (조건 ([직업: cleric] 또는 [직업: paladin] 또는 [숙련: medicine]) 그리고 꺼짐(`tl_stay_said`)) · `data/dialogues/dying_merchant.json:22`
-- 바꿈: 대화 [dying_merchant/greet](../04_Dialogue_Database/dying_merchant.md#node-greet) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 켬: 대화 [dying_merchant/tl_stay](../04_Dialogue_Database/dying_merchant.md#node-tl_stay) 「끝까지 여기 있을게요. 이름이 뭐예요?」 (조건 ([직업: cleric] 또는 [직업: paladin] 또는 [숙련: medicine]) 그리고 꺼짐(`tl_stay_said`)) · `data/dialogues/dying_merchant.json:182`
+- 바꿈: 대화 [dying_merchant/greet](../04_Dialogue_Database/dying_merchant.md#node-greet) 선택지 5 — 선택지 조건(꺼져 있어야 함)
 
 ## tl_strap_said
 
@@ -1969,8 +2279,8 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [tithe_night/tl_sum](../04_Dialogue_Database/tithe_night.md#node-tl_sum) 「그럼 셈이 틀렸어요. 마흔 해 뒤엔 이 땅에 보낼 사람이 없어요.」 (조건 `odric_doubts` 그리고 꺼짐(`tl_sum_said`); 역사(지능) DC 12 성공) · `data/dialogues/tithe_night.json:58`
-- 바꿈: 대화 [tithe_night/decide](../04_Dialogue_Database/tithe_night.md#node-decide) 선택지 7 — 선택지 조건(꺼져 있어야 함)
+- 켬: 대화 [tithe_night/tl_sum](../04_Dialogue_Database/tithe_night.md#node-tl_sum) 「그럼 셈이 틀렸어요. 마흔 해 뒤엔 이 땅에 보낼 사람이 없어요.」 (조건 `odric_doubts` 그리고 꺼짐(`tl_sum_said`); 역사(지능) DC 12 성공) · `data/dialogues/tithe_night.json:68`
+- 바꿈: 대화 [tithe_night/decide](../04_Dialogue_Database/tithe_night.md#node-decide) 선택지 8 — 선택지 조건(꺼져 있어야 함)
 
 ## tl_taste_said
 
@@ -1983,7 +2293,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [recruit_tis/tl_trade](../04_Dialogue_Database/recruit_tis.md#node-tl_trade) 「마지막 음을 반 박자 끌었네. 좋은 손님은 거기서 지갑을 열지.」 (조건 ([직업: bard] 또는 [배경: entertainer] 또는 [배경: charlatan]) 그리고 꺼짐(`tl_trade_said`)) · `data/dialogues/recruit_tis.json:43`
+- 켬: 대화 [recruit_tis/tl_trade](../04_Dialogue_Database/recruit_tis.md#node-tl_trade) 「마지막 음을 반 박자 끌었네. 좋은 손님은 거기서 지갑을 열지.」 (조건 ([직업: bard] 또는 [배경: entertainer] 또는 [배경: charlatan]) 그리고 꺼짐(`tl_trade_said`)) · `data/dialogues/recruit_tis.json:473`
 - 바꿈: 대화 [recruit_tis/greet](../04_Dialogue_Database/recruit_tis.md#node-greet) 선택지 5 — 선택지 조건(꺼져 있어야 함)
 
 ## tl_wind_said
@@ -2002,10 +2312,25 @@
 
 ## torvan_accepts_rine
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: black, fight, king, seat, talk, x_erase, x_rite
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: fight, king, seat, talk, x_erase, x_rite
 
 - 켬: 대화 [camp_torvan_act2/woken2](../04_Dialogue_Database/camp_torvan_act2.md#node-woken2) 「괜찮은 사람은 칼을 멈추지 않아요.」 (조건 `torvan_daughter_woken`; 통찰(지혜) DC 12 성공) · `data/dialogues/camp_torvan_act2.json:127`
 - 바꿈: 퀘스트 [일곱째 관문](../05_Quest_Database/cq_torvan.md) — 퀘스트 단계 accepts
+
+## torvan_asked
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [recruit_torvan/refuse](../04_Dialogue_Database/recruit_torvan.md#node-refuse) 「같이 가요. 혼자서는 무리예요.」 · `data/dialogues/recruit_torvan.json:65`
+- 바꿈: 퀘스트 [열셋](../05_Quest_Database/torvan_thirteen.md) — 퀘스트 단계 asked
+
+## torvan_at_march
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: solo
+
+- 켬: 대화 [recruit_torvan_march/greet](../04_Dialogue_Database/recruit_torvan_march.md#node-greet) · `data/dialogues/recruit_torvan_march.json:10`
+- 켬: 대화 [recruit_torvan_march/stranger](../04_Dialogue_Database/recruit_torvan_march.md#node-stranger) · `data/dialogues/recruit_torvan_march.json:16`
+- 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)(`torvan`) — 인물·적 등장 조건(꺼져 있어야 함)
 
 ## torvan_captain_given
 
@@ -2041,7 +2366,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: min, min_fight, side, side_fight
 
-- 켬: 대화 [recruit_torvan/forced](../04_Dialogue_Database/recruit_torvan.md#node-forced) 「여기서 죽을 거면 칼은 두고 죽어. 내가 쓰게.」 (위협(매력) DC 12 성공) · `data/dialogues/recruit_torvan.json:256`
+- 켬: 대화 [torvan_graves/forced](../04_Dialogue_Database/torvan_graves.md#node-forced) 「일어나. 죽은 놈들은 어디 안 가. 네 칼이 필요해.」 (조건 꺼짐(`torvan_pushed`); 위협(매력) DC 14 성공) · `data/dialogues/torvan_graves.json:48`
 - 바꿈: 대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 3 — 선택지 조건
 
 ## torvan_daughter_left
@@ -2060,7 +2385,7 @@
 
 ## torvan_daughter_woken
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: black, fight, king, leave, seat, talk, x_erase, x_rite
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: fight, king, leave, seat, talk, x_erase, x_rite
 
 - 켬: 대화 [torvan_rine/woken](../04_Dialogue_Database/torvan_rine.md#node-woken) 「(뒤따라 뛴다)」 · `data/dialogues/torvan_rine.json:144`
 - 켬: 대화 [torvan_rine_alone/woken](../04_Dialogue_Database/torvan_rine_alone.md#node-woken) 「(숨을 죽인다)」 (조건 `has_dawn_shard`) · `data/dialogues/torvan_rine_alone.json:91`
@@ -2089,6 +2414,19 @@
 - 바꿈: 사건 장부 `d_torvan_daughter_woken` — 사건 장부
 - 바꿈: 동료끼리의 말 `banter_mister` — 동료끼리의 말
 
+## torvan_graves_done
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [torvan_graves/dig](../04_Dialogue_Database/torvan_graves.md#node-dig) 「(말없이 삽을 하나 더 집는다)」 (조건 꺼짐(`torvan_graves_done`)) · `data/dialogues/torvan_graves.json:21`
+- 바꿈: 대화 [torvan_graves/greet](../04_Dialogue_Database/torvan_graves.md#node-greet) — 조건부 대사
+- 바꿈: 대화 [torvan_graves/greet](../04_Dialogue_Database/torvan_graves.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [torvan_graves/greet](../04_Dialogue_Database/torvan_graves.md#node-greet) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [torvan_graves/greet](../04_Dialogue_Database/torvan_graves.md#node-greet) 선택지 3 — 선택지 조건
+- 바꿈: 대화 [torvan_graves/greet](../04_Dialogue_Database/torvan_graves.md#node-greet) 선택지 4 — 선택지 조건
+- 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 화면 `story3` — 바닥 이야기 장면이 나타남
+- 바꿈: 퀘스트 [열셋](../05_Quest_Database/torvan_thirteen.md) — 퀘스트 단계 graves
+
 ## torvan_held_gate
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
@@ -2104,10 +2442,13 @@
 
 ## torvan_horse_returned
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: 대화 [recruit_torvan/horse](../04_Dialogue_Database/recruit_torvan.md#node-horse) 「이거, 행렬 짐에서 나왔어요. (나무 말 인형)」 (조건 `found_wooden_horse`) · `data/dialogues/recruit_torvan.json:176`
+- 켬: 대화 [recruit_torvan/horse](../04_Dialogue_Database/recruit_torvan.md#node-horse) 「이거, 행렬 짐에서 나왔어요. (나무 말 인형)」 (조건 `found_wooden_horse` 그리고 꺼짐(`torvan_horse_returned`)) · `data/dialogues/recruit_torvan.json:62`
+- 켬: 대화 [torvan_graves/horse](../04_Dialogue_Database/torvan_graves.md#node-horse) 「이거, 행렬 짐에서 나왔어요. (나무 말 인형)」 (조건 `found_wooden_horse` 그리고 꺼짐(`torvan_horse_returned`)) · `data/dialogues/torvan_graves.json:42`
 - 바꿈: 대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [recruit_torvan/talk](../04_Dialogue_Database/recruit_torvan.md#node-talk) 선택지 6 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [torvan_graves/greet](../04_Dialogue_Database/torvan_graves.md#node-greet) 선택지 7 — 선택지 조건(꺼져 있어야 함)
 
 ## torvan_knew_ashcloak
 
@@ -2115,6 +2456,20 @@
 
 - 켬: 대화 [ashcloak_ambush/torvan](../04_Dialogue_Database/ashcloak_ambush.md#node-torvan) 「[토르방] 그 망토. 일곱째 관문에서 봤다.」 (조건 [동행: torvan]) · `data/dialogues/ashcloak_ambush.json:50`
 - 바꿈: 대화 [torvan_bors/order](../04_Dialogue_Database/torvan_bors.md#node-order) 선택지 1 — 선택지 조건
+
+## torvan_knows_cargo
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [recruit_torvan/cargo](../04_Dialogue_Database/recruit_torvan.md#node-cargo) 「창살 달린 마차요. 저, 거기 실려 왔어요.」 (조건 `tc_prisoner` 그리고 꺼짐(`torvan_knows_cargo`)) · `data/dialogues/recruit_torvan.json:36`
+- 켬: 대화 [recruit_torvan_march/one_of](../04_Dialogue_Database/recruit_torvan_march.md#node-one_of) 「그중 하나가 나예요.」 (조건 `tc_prisoner`) · `data/dialogues/recruit_torvan_march.json:21`
+- 켬: 대화 [torvan_graves/cargo](../04_Dialogue_Database/torvan_graves.md#node-cargo) 「창살 달린 마차요. 저, 거기 실려 왔어요.」 (조건 `tc_prisoner` 그리고 꺼짐(`torvan_knows_cargo`)) · `data/dialogues/torvan_graves.json:36`
+- 바꿈: 대화 [recruit_torvan/talk](../04_Dialogue_Database/recruit_torvan.md#node-talk) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [recruit_torvan/talk](../04_Dialogue_Database/recruit_torvan.md#node-talk) 선택지 3 — 선택지 조건
+- 바꿈: 대화 [recruit_torvan/refuse](../04_Dialogue_Database/recruit_torvan.md#node-refuse) — 조건부 대사
+- 바꿈: 대화 [torvan_graves/greet](../04_Dialogue_Database/torvan_graves.md#node-greet) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [torvan_graves/greet](../04_Dialogue_Database/torvan_graves.md#node-greet) 선택지 6 — 선택지 조건
+- 바꿈: 퀘스트 [열셋](../05_Quest_Database/torvan_thirteen.md) — 퀘스트 단계 cargo
 
 ## torvan_left
 
@@ -2133,8 +2488,29 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [recruit_torvan/greet](../04_Dialogue_Database/recruit_torvan.md#node-greet) · `data/dialogues/recruit_torvan.json:20`
-- 바꿈: 대화 [recruit_torvan/greet](../04_Dialogue_Database/recruit_torvan.md#node-greet) 선택지 2 — 선택지 조건
+- 켬: 대화 [recruit_torvan/greet](../04_Dialogue_Database/recruit_torvan.md#node-greet) · `data/dialogues/recruit_torvan.json:18`
+- 바꿈: 대화 [recruit_torvan/talk](../04_Dialogue_Database/recruit_torvan.md#node-talk) 선택지 4 — 선택지 조건
+
+## torvan_leg_tended
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [recruit_torvan/leg](../04_Dialogue_Database/recruit_torvan.md#node-leg) 「그 다리로는 얼마 못 가요. 천부터 다시 감죠.」 (조건 `torvan_leg_hurt` 그리고 꺼짐(`torvan_leg_tended`); 의학(지혜) DC 10 성공) · `data/dialogues/recruit_torvan.json:49`
+- 켬: 대화 [torvan_graves/leg](../04_Dialogue_Database/torvan_graves.md#node-leg) 「다리 좀 봐요. 삽질하느라 또 벌어졌잖아요.」 (조건 꺼짐(`torvan_leg_tended`)) · `data/dialogues/torvan_graves.json:45`
+- 바꿈: 대화 [recruit_torvan/talk](../04_Dialogue_Database/recruit_torvan.md#node-talk) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [torvan_graves/greet](../04_Dialogue_Database/torvan_graves.md#node-greet) 선택지 8 — 선택지 조건(꺼져 있어야 함)
+
+## torvan_met
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [recruit_torvan/greet](../04_Dialogue_Database/recruit_torvan.md#node-greet) · `data/dialogues/recruit_torvan.json:18`
+- 켬: 대화 [recruit_torvan_march/stranger](../04_Dialogue_Database/recruit_torvan_march.md#node-stranger) · `data/dialogues/recruit_torvan_march.json:16`
+- 바꿈: 대화 [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) — 시작 노드 갈림(talk)
+- 바꿈: 대화 [recruit_torvan_march](../04_Dialogue_Database/recruit_torvan_march.md) — 시작 노드 갈림(stranger)(꺼져 있어야 함)
+- 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)(`torvan`) — 이야기에 따라 옮겨 서는 조건(posts)
+- 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 화면 `story2` — 바닥 이야기 장면이 나타남
+- 바꿈: 퀘스트 [열셋](../05_Quest_Database/torvan_thirteen.md) — 퀘스트 시작
 
 ## torvan_met_marok
 
@@ -2143,14 +2519,25 @@
 - 켬: 대화 [marok_camp/torvan](../04_Dialogue_Database/marok_camp.md#node-torvan) 「(토르방이 앞으로 나선다)」 (조건 [동행: torvan] 그리고 `knows_marok_order`) · `data/dialogues/marok_camp.json:49`
 - 바꿈: 대화 [camp_torvan_act2/greet](../04_Dialogue_Database/camp_torvan_act2.md#node-greet) 선택지 3 — 선택지 조건
 
+## torvan_pushed
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [torvan_graves/forced_no](../04_Dialogue_Database/torvan_graves.md#node-forced_no) 「일어나. 죽은 놈들은 어디 안 가. 네 칼이 필요해.」 (조건 꺼짐(`torvan_pushed`); 위협(매력) DC 14 실패) · `data/dialogues/torvan_graves.json:49`
+- 바꿈: 대화 [torvan_graves/greet](../04_Dialogue_Database/torvan_graves.md#node-greet) 선택지 9 — 선택지 조건(꺼져 있어야 함)
+
 ## torvan_recruited
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, talk, x_erase, x_rite, x_walk
 
-- 켬: 대화 [recruit_torvan/accept_help](../04_Dialogue_Database/recruit_torvan.md#node-accept_help) 「그 다리로는 못 내려가요. 천부터 다시 감죠.」 (조건 `torvan_leg_hurt`; 의학(지혜) DC 10 성공) · `data/dialogues/recruit_torvan.json:198`
-- 켬: 대화 [recruit_torvan/forced](../04_Dialogue_Database/recruit_torvan.md#node-forced) 「여기서 죽을 거면 칼은 두고 죽어. 내가 쓰게.」 (위협(매력) DC 12 성공) · `data/dialogues/recruit_torvan.json:252`
+- 켬: 대화 [recruit_torvan_march/join](../04_Dialogue_Database/recruit_torvan_march.md#node-join) 「밀가루가 아니라는 거, 우리 둘은 알죠. 같이 알아봐요.」 (조건 꺼짐([마음이 상함(호감 0 미만): torvan])) · `data/dialogues/recruit_torvan_march.json:37`
+- 켬: 대화 [recruit_torvan_march/join_cold](../04_Dialogue_Database/recruit_torvan_march.md#node-join_cold) 「그거면 돼요.」 (조건 [마음이 상함(호감 0 미만): torvan]) · `data/dialogues/recruit_torvan_march.json:38`
+- 켬: 대화 [torvan_graves/join](../04_Dialogue_Database/torvan_graves.md#node-join) 「그럴게요. 몇 번을 물어도요.」 (조건 `torvan_graves_done` 그리고 [마음이 기욺(호감 +2 이상): torvan]) · `data/dialogues/torvan_graves.json:34`
+- 켬: 대화 [torvan_graves/join_honest](../04_Dialogue_Database/torvan_graves.md#node-join_honest) 「대답 못 할 때도 있을 거예요. 그때는 그렇다고 말할게요.」 (조건 `torvan_graves_done` 그리고 [마음이 기욺(호감 +2 이상): torvan]) · `data/dialogues/torvan_graves.json:35`
+- 켬: 대화 [torvan_graves/forced](../04_Dialogue_Database/torvan_graves.md#node-forced) 「일어나. 죽은 놈들은 어디 안 가. 네 칼이 필요해.」 (조건 꺼짐(`torvan_pushed`); 위협(매력) DC 14 성공) · `data/dialogues/torvan_graves.json:48`
+- 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)(`torvan`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)(`torvan`) — 인물·적 등장 조건(꺼져 있어야 함)
-- 바꿈: 컷신 `watch_torvan`([무너진 초소](../02_World_and_Maps/fallen_watch.md)) — 컷신 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [열셋](../05_Quest_Database/torvan_thirteen.md) — 퀘스트 단계 joined (완료)
 - 바꿈: 퀘스트 [일곱째 관문](../05_Quest_Database/cq_torvan.md) — 퀘스트 시작
 - 바꿈: 에필로그 `torvan` — 에필로그 묶음 torvan
 
@@ -2158,8 +2545,9 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [recruit_torvan/greet](../04_Dialogue_Database/recruit_torvan.md#node-greet) · `data/dialogues/recruit_torvan.json:30`
-- 바꿈: 대화 [recruit_torvan/greet](../04_Dialogue_Database/recruit_torvan.md#node-greet) 선택지 4 — 선택지 조건
+- 켬: 대화 [recruit_torvan/greet](../04_Dialogue_Database/recruit_torvan.md#node-greet) · `data/dialogues/recruit_torvan.json:18`
+- 켬: 대화 [recruit_torvan_march/greet](../04_Dialogue_Database/recruit_torvan_march.md#node-greet) · `data/dialogues/recruit_torvan_march.json:10`
+- 바꿈: 대화 [recruit_torvan/talk](../04_Dialogue_Database/recruit_torvan.md#node-talk) 선택지 5 — 선택지 조건
 
 ## torvan_stayed_with_rine
 
@@ -2179,9 +2567,18 @@
 - 켬: 대화 [camp_torvan_act1/stays_bitter](../04_Dialogue_Database/camp_torvan_act1.md#node-stays_bitter) 「경계 안에 당신 딸이 있어요. 혼자 가서 어떻게 찾을 건데요?」 (조건 `act1_refugees_given`; 설득(매력) DC 20 성공) · `data/dialogues/camp_torvan_act1.json:244`
 - 바꿈: 대화 [camp_torvan_act2/greet](../04_Dialogue_Database/camp_torvan_act2.md#node-greet) 선택지 5 — 선택지 조건
 
+## torvan_told_freed
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [recruit_torvan/freed](../04_Dialogue_Database/recruit_torvan.md#node-freed) 「지하에 있던 사람을 둘 꺼냈어요. 살아 있어요.」 (조건 `tc_freed_corin` 그리고 `torvan_knows_cargo` 그리고 꺼짐(`torvan_told_freed`)) · `data/dialogues/recruit_torvan.json:46`
+- 켬: 대화 [torvan_graves/freed](../04_Dialogue_Database/torvan_graves.md#node-freed) 「지하에 있던 사람을 둘 꺼냈어요. 살아 있어요.」 (조건 `tc_freed_corin` 그리고 `torvan_knows_cargo` 그리고 꺼짐(`torvan_told_freed`)) · `data/dialogues/torvan_graves.json:39`
+- 바꿈: 대화 [recruit_torvan/talk](../04_Dialogue_Database/recruit_torvan.md#node-talk) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [torvan_graves/greet](../04_Dialogue_Database/torvan_graves.md#node-greet) 선택지 6 — 선택지 조건(꺼져 있어야 함)
+
 ## torvan_told_rine
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [camp_torvan_act1/rine](../04_Dialogue_Database/camp_torvan_act1.md#node-rine) 「그 나무 말, 누구 거예요?」 (조건 `torvan_horse_returned`) · `data/dialogues/camp_torvan_act1.json:100`
 - 바꿈: 퀘스트 [일곱째 관문](../05_Quest_Database/cq_torvan.md) — 퀘스트 단계 rine
@@ -2194,6 +2591,13 @@
 - 바꿈: 대화 [torvan_gate/greet](../04_Dialogue_Database/torvan_gate.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [torvan_gate/greet](../04_Dialogue_Database/torvan_gate.md#node-greet) 선택지 4 — 선택지 조건
 
+## torvan_unsure
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: solo
+
+- 켬: 대화 [torvan_graves/ask_cold](../04_Dialogue_Database/torvan_graves.md#node-ask_cold) 「같이 가자는 말, 아직 유효해요.」 (조건 `torvan_graves_done` 그리고 꺼짐([마음이 기욺(호감 +2 이상): torvan])) · `data/dialogues/torvan_graves.json:28`
+- 바꿈: 퀘스트 [열셋](../05_Quest_Database/torvan_thirteen.md) — 퀘스트 단계 unsure
+
 ## torvan_walked_out
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
@@ -2203,7 +2607,7 @@
 
 ## tower_bluff
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: min, side
 
 - 켬: 대화 [bandit_toll/scared_pass](../04_Dialogue_Database/bandit_toll.md#node-scared_pass) 「탑의 두목이 우리를 불렀어. 늦으면 네 탓이라고 전할게.」 (조건 `fears_captain`; 기만(매력) DC 12 성공) · `data/dialogues/bandit_toll.json:20`
 - 바꿈: 대화 [tower_captain/greet](../04_Dialogue_Database/tower_captain.md#node-greet) 선택지 1 — 선택지 조건
@@ -2356,14 +2760,14 @@
 
 ## vow_bruna
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, dead, x_rite
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, seat, x_rite
 
 - 켬: 대화 [camp_last_night/bruna_1](../04_Dialogue_Database/camp_last_night.md#node-bruna_1) 「내일은 우리 장례 치르지 말아요.」 (조건 [동행: bruna] 그리고 꺼짐(`night_bruna`)) · `data/dialogues/camp_last_night.json:53`
 - 바꿈: 약속 `bruna` — 약속이 전투에서 돌아옴
 
 ## vow_iren
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: dead, leave
 
 - 켬: 대화 [camp_last_night/iren_1](../04_Dialogue_Database/camp_last_night.md#node-iren_1) 「끝이 와도 내가 손을 잡고 있을게요.」 (조건 [동행: iren] 그리고 꺼짐(`night_iren`)) · `data/dialogues/camp_last_night.json:59`
 - 바꿈: 약속 `iren` — 약속이 전투에서 돌아옴
@@ -2377,14 +2781,14 @@
 
 ## vow_kept_bruna
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: dead
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: dead, fight
 
 - 켬: 약속 `bruna` (조건 `vow_bruna`; 약속 발동) · `data/content/vows.json:47`
 - 바꾸는 것 없음
 
 ## vow_kept_iren
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: dead, leave
 
 - 켬: 약속 `iren` (조건 `vow_iren`; 약속 발동) · `data/content/vows.json:75`
 - 바꾸는 것 없음
@@ -2454,14 +2858,14 @@
 
 ## vow_tis
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, x_erase
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, talk, x_erase
 
 - 켬: 대화 [camp_last_night/tis_1](../04_Dialogue_Database/camp_last_night.md#node-tis_1) 「그 왕, 우리 둘이 속이자.」 (조건 [동행: tis] 그리고 꺼짐(`night_tis`)) · `data/dialogues/camp_last_night.json:47`
 - 바꿈: 약속 `tis` — 약속이 전투에서 돌아옴
 
 ## vow_torvan
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: black, fight, king, seat, talk, x_erase, x_rite
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: fight, king, seat, talk, x_erase, x_rite
 
 - 켬: 대화 [camp_last_night/torvan_1](../04_Dialogue_Database/camp_last_night.md#node-torvan_1) 「내일 문이 닫히면, 이번엔 같이 잡아요.」 (조건 [동행: torvan] 그리고 꺼짐(`night_torvan`)) · `data/dialogues/camp_last_night.json:44`
 - 바꿈: 약속 `torvan` — 약속이 전투에서 돌아옴

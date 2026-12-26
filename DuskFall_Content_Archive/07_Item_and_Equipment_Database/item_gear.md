@@ -42,7 +42,7 @@
 - 설명: 던지기: 반경 2칸, 기름 표면
 - 데이터 메모: BG3: 공격 하나 대신 던진다(던지기 거리). 반경 2칸(3m) 기름 표면(불이 붙는다).
 - 값 7 gp · 무게 0.45 kg
-- 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 물체·상자 `river_crate`; [호박 평원](../02_World_and_Maps/amber_fields.md): 증원 시체 — 영지 경비(조우 `af_debt`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `alley_crate` ×2; [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `west_stores` ×3; [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `water_stores` ×4; [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 재망토 기사 `block_knight_2` — 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain`; [왕도 칼레단](../02_World_and_Maps/calledan.md): 증원 시체 — 재망토 고참 기사(조우 `ca_square`); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md): 물체·상자 `store_crate` ×2; [한낮 수도원](../02_World_and_Maps/noonhold.md): 물체·상자 `gorge_crate`; [옛 천문관](../02_World_and_Maps/old_observatory.md): 물체·상자 `stacks_larder`; [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 물체·상자 `tower_stores` ×2; [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 물체·상자 `wall_chest`(잠김 DC 15); [별배 무덤](../02_World_and_Maps/starwreck.md): 품·시체 — 유리 줍는 마디 `madi` — 조건: 꺼짐(`dead_madi`); [바르탄 영지](../02_World_and_Maps/vartan_march.md): 물체·상자 `gallery_crate` ×2; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 증원 시체 — 영지 경비(조우 `vm_manor`); 상점 「캠프 보급관」 재고 ×3; 상점 「물방앗간 보급」 재고 ×3; 상점 「느린 해 여관 물건」 재고 ×4; 상점 「레나의 베틀 가게」 재고 ×2; 상점 「처마 밑 보따리」 재고 ×2; 상점 「마디의 유리 자루」 재고 ×3
+- 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 물체·상자 `river_crate`; [호박 평원](../02_World_and_Maps/amber_fields.md): 증원 시체 — 영지 경비(조우 `af_debt`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `alley_crate` ×2; [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `west_stores` ×3; [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `water_stores` ×4; [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 재망토 기사 `block_knight_2` — 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain`; [왕도 칼레단](../02_World_and_Maps/calledan.md): 증원 시체 — 재망토 고참 기사(조우 `ca_square`); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md): 물체·상자 `store_crate` ×2; [한낮 수도원](../02_World_and_Maps/noonhold.md): 물체·상자 `gorge_crate`; [옛 천문관](../02_World_and_Maps/old_observatory.md): 물체·상자 `stacks_larder`; [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 물체·상자 `tower_stores` ×2; [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 물체·상자 `wall_chest`(잠김 DC 15); [별배 무덤](../02_World_and_Maps/starwreck.md): 품·시체 — 유리 줍는 마디 `madi` — 조건: 꺼짐(`dead_madi`); [초소 지하 감방](../02_World_and_Maps/tithe_cells.md): 물체·상자 `oil_crate` ×2; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 물체·상자 `gallery_crate` ×2; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 증원 시체 — 영지 경비(조우 `vm_manor`); 상점 「캠프 보급관」 재고 ×3; 상점 「물방앗간 보급」 재고 ×3; 상점 「느린 해 여관 물건」 재고 ×4; 상점 「레나의 베틀 가게」 재고 ×2; 상점 「처마 밑 보따리」 재고 ×2; 상점 「마디의 유리 자루」 재고 ×3
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#543(x=1488,y=768,48px)` · 원본 `data/content/items.json:589`
 
@@ -110,7 +110,7 @@
 - 값 20 gp · 무게 0.5 kg
 - 얻는 곳: 연금술: 거미줄 타래 ×5, 태엽 부스러기 ×1
 - 쓰는 곳: 마시기·던지기·쓰기
-- 아이콘 `assets/icons/items.png#1002(x=480,y=1488,48px)` · 원본 `data/content/items.json:4984`
+- 아이콘 `assets/icons/items.png#1003(x=528,y=1488,48px)` · 원본 `data/content/items.json:4984`
 
 ### concussion_grenade
 
@@ -451,7 +451,7 @@
 - 값 65 gp · 무게 0.2 kg
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 마시기·던지기·쓰기
-- 아이콘 `assets/icons/items.png#1019(x=1296,y=1488,48px)` · 원본 `data/content/items.json:5774`
+- 아이콘 `assets/icons/items.png#1020(x=1344,y=1488,48px)` · 원본 `data/content/items.json:5774`
 
 ### oil_of_bane
 

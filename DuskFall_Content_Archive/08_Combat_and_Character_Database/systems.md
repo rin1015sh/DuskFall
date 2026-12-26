@@ -42,7 +42,6 @@ BG3 적 처치 경험치: 보상 레벨(적 레벨과 구역 레벨 중 큰 값,
 
 | 맵 | 레벨 | 바닥 레벨 | 경험치 배율 |
 |---|---|---|---|
-| [무너진 초소](../02_World_and_Maps/fallen_watch.md) | 1 | 1 | 1.2 |
 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 2 | 2 | 1.3 |
 | [언덕길](../02_World_and_Maps/ember_road.md) | 3 | 3 | 4.2 |
 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 4 | 4 | 4.8 |
@@ -61,6 +60,7 @@ BG3 적 처치 경험치: 보상 레벨(적 레벨과 구역 레벨 중 큰 값,
 | [하루장터](../02_World_and_Maps/lent_market.md) | 6 | 6 | 0.6 |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 9 | 8 | 0.8 |
 | [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) | 8 | 7 | 0.7 |
+| [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) | 1 | 1 | 4.0 |
 
 ## 휴식과 자원
 
@@ -110,6 +110,8 @@ BG3 적 처치 경험치: 보상 레벨(적 레벨과 구역 레벨 중 큰 값,
 
 | 깃발 | 글 | 표식 | 평판 |
 |---|---|---|---|
+| [`tc_freed_corin`](../10_World_State_and_Flags/flags_stuv.md#tc_freed_corin) | 무너지는 감옥에서 코린과 베사를 꺼냈다. | 자비, 자유 | — |
+| [`tc_braced`](../10_World_State_and_Flags/flags_stuv.md#tc_braced) | 모르는 사람을 위해 들보를 등으로 받쳤다. | 희생 | — |
 | [`goblins_resettled`](../10_World_State_and_Flags/flags_ghij.md#goblins_resettled) | 회색귀에게 농장을 내주었다. | 자비 | 회색귀 +2, 물방앗간 사람들 +1 |
 | [`goblins_scattered`](../10_World_State_and_Flags/flags_ghij.md#goblins_scattered) | 회색귀를 흩어져 떠나게 했다. | 자비 | 회색귀 +1 |
 | [`goblins_sold`](../10_World_State_and_Flags/flags_ghij.md#goblins_sold) | 회색귀를 바르탄에게 팔았다. | 잔혹, 욕심 | 회색귀 -3, 바르탄 저택 +1 |

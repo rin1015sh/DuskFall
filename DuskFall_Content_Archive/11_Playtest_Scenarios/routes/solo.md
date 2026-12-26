@@ -4,116 +4,122 @@
 
 | 맵 | 도착 레벨 | 파티 |
 |---|---|---|
-| [무너진 초소](../../02_World_and_Maps/fallen_watch.md) | 1 | fighter, rogue |
-| [잿개울 골짜기](../../02_World_and_Maps/ashbrook_vale.md) | 2 | fighter, rogue |
-| [언덕길](../../02_World_and_Maps/ember_road.md) | 3 | fighter, rogue |
-| [바르탄 영지](../../02_World_and_Maps/vartan_march.md) | 4 | fighter, rogue |
-| [호박 평원](../../02_World_and_Maps/amber_fields.md) | 5 | fighter, rogue |
-| [저녁의 집 본원](../../02_World_and_Maps/house_of_evening.md) | 6 | fighter, rogue |
-| [호박 평원](../../02_World_and_Maps/amber_fields.md) | 7 | fighter, rogue |
-| [옛 천문관](../../02_World_and_Maps/old_observatory.md) | 7 | fighter, rogue |
-| [호박 평원](../../02_World_and_Maps/amber_fields.md) | 8 | fighter, rogue |
-| [일곱째 관문](../../02_World_and_Maps/seventh_gate.md) | 8 | fighter, rogue |
-| [호박 평원](../../02_World_and_Maps/amber_fields.md) | 8 | fighter, rogue |
-| [올루네 사원](../../02_World_and_Maps/olune_sanctum.md) | 8 | fighter, rogue |
-| [호박 평원](../../02_World_and_Maps/amber_fields.md) | 9 | fighter, rogue |
-| [호박 정원](../../02_World_and_Maps/amber_garden.md) | 9 | fighter, rogue |
-| [호박 평원](../../02_World_and_Maps/amber_fields.md) | 9 | fighter, rogue |
-| [왕도 칼레단](../../02_World_and_Maps/calledan.md) | 9 | fighter, rogue |
-| [해시계탑](../../02_World_and_Maps/gnomon.md) | 10 | fighter, rogue |
+| [초소 지하 감방](../../02_World_and_Maps/tithe_cells.md) | 1 | fighter |
+| [잿개울 골짜기](../../02_World_and_Maps/ashbrook_vale.md) | 2 | fighter |
+| [언덕길](../../02_World_and_Maps/ember_road.md) | 3 | fighter |
+| [바르탄 영지](../../02_World_and_Maps/vartan_march.md) | 4 | fighter |
+| [호박 평원](../../02_World_and_Maps/amber_fields.md) | 5 | fighter |
+| [저녁의 집 본원](../../02_World_and_Maps/house_of_evening.md) | 6 | fighter |
+| [호박 평원](../../02_World_and_Maps/amber_fields.md) | 7 | fighter |
+| [옛 천문관](../../02_World_and_Maps/old_observatory.md) | 7 | fighter |
+| [호박 평원](../../02_World_and_Maps/amber_fields.md) | 8 | fighter |
+| [일곱째 관문](../../02_World_and_Maps/seventh_gate.md) | 8 | fighter |
+| [호박 평원](../../02_World_and_Maps/amber_fields.md) | 8 | fighter |
+| [올루네 사원](../../02_World_and_Maps/olune_sanctum.md) | 8 | fighter |
+| [호박 평원](../../02_World_and_Maps/amber_fields.md) | 9 | fighter |
+| [호박 정원](../../02_World_and_Maps/amber_garden.md) | 9 | fighter |
+| [호박 평원](../../02_World_and_Maps/amber_fields.md) | 9 | fighter |
+| [왕도 칼레단](../../02_World_and_Maps/calledan.md) | 9 | fighter |
+| [해시계탑](../../02_World_and_Maps/gnomon.md) | 10 | fighter |
 
 ## 전투
 
-1. 무너진 초소·고블린 동굴(고블린 전사 4)
-2. 무너진 초소·절벽 위(고블린 전사 4, 오우거 2)
-3. 잿개울 골짜기·불탄 농가(늑대 2)
+1. 초소 지하 감방·cell_row(수금꾼 1)
+2. 초소 지하 감방·수금꾼의 방(수금꾼 2)
+3. 초소 지하 감방·기름 창고(수금꾼 2)
 4. 잿개울 골짜기·거미 숲(거대 거미 2)
-5. 언덕길·늑대 굴(늑대 3, 다이어 울프 1)
-6. 언덕길·불탄 마차 행렬(늘어진 그림자 4)
-7. 바르탄 영지·버려진 초소(구울 1, 호박 망령 2)
-8. 호박 평원·떨어진 해 구덩이(호박 망령 4)
-9. 호박 평원·꺼진 등불 길(종 울리는 망자 1)
-10. 호박 평원·멈춘 축제 행렬(황혼 사냥개 3)
-11. 호박 평원·field_wraiths_a(호박 망령 2, 종 울리는 망자 1)
-12. 호박 평원·field_wraiths_b(호박 망령 4, 와이번 1)
-13. 옛 천문관·stacks(황혼 물든 마법사 3)
-14. 옛 천문관·calc_room(황혼 물든 마법사 3, 부원장 오스렐 1)
-15. 일곱째 관문·일곱째 관문 광장(구울 1, 호박 망령 4)
-16. 일곱째 관문·tower_stair(늘어진 그림자 4)
-17. 올루네 사원·cloister(호박 망령 4)
-18. 올루네 사원·종루(호박 망령 3, 종 지기 1)
-19. 왕도 칼레단·축제 거리(호박 망령 5, 종 울리는 망자 1)
-20. 왕도 칼레단·천문원 구역(황혼 물든 마법사 5)
-21. 왕도 칼레단·west_tower(깊은 그림자 5)
-22. 왕도 칼레단·칼레단 하수로(깊은 그림자 3, 거대 거미 4)
-23. 해시계탑·hall(호박 망령 4)
-24. 해시계탑·gallery(궁정 마법사 3, 왕의 시종 골렘 1)
+5. 잿개울 골짜기·불탄 농가(늑대 2)
+6. 언덕길·늑대 굴(늑대 3, 다이어 울프 1)
+7. 언덕길·불탄 마차 행렬(늘어진 그림자 4)
+8. 바르탄 영지·버려진 초소(호박 망령 2, 구울 1)
+9. 호박 평원·떨어진 해 구덩이(호박 망령 4)
+10. 호박 평원·꺼진 등불 길(종 울리는 망자 1)
+11. 호박 평원·멈춘 축제 행렬(황혼 사냥개 3)
+12. 호박 평원·field_wraiths_a(호박 망령 2, 종 울리는 망자 1)
+13. 호박 평원·field_wraiths_b(호박 망령 4, 와이번 1)
+14. 옛 천문관·stacks(황혼 물든 마법사 3)
+15. 옛 천문관·calc_room(황혼 물든 마법사 3, 부원장 오스렐 1)
+16. 일곱째 관문·일곱째 관문 광장(호박 망령 4, 구울 1)
+17. 일곱째 관문·tower_stair(늘어진 그림자 4)
+18. 올루네 사원·cloister(호박 망령 4)
+19. 올루네 사원·종루(종 지기 1, 호박 망령 3)
+20. 왕도 칼레단·축제 거리(호박 망령 5, 종 울리는 망자 1)
+21. 왕도 칼레단·천문원 구역(황혼 물든 마법사 5)
+22. 왕도 칼레단·west_tower(깊은 그림자 5)
+23. 왕도 칼레단·칼레단 하수로(깊은 그림자 3, 거대 거미 4)
+24. 해시계탑·hall(호박 망령 4)
+25. 해시계탑·gallery(궁정 마법사 3, 왕의 시종 골렘 1)
 
 ## 대화와 고를 말
 
 
-### 무너진 초소
+### 초소 지하 감방
 
-- [recruit_isern](../../04_Dialogue_Database/recruit_isern.md): 1번 「뭘 그렇게 읽고 있어요?」 → 2번 「그 짐작, 우리랑 같이 다니면서 해 볼래요?」 → 2번 「고블린이 글을 배우면 다시 올게요.」
-- [goblin_toll](../../04_Dialogue_Database/goblin_toll.md): 3번 「너희, 며칠 굶었지?」 → 2번 「내 식량 나눠 줄게. 지금, 여기서.」 ⇒ `knows_cave_chest`, `goblin_toll_passed`, `goblins_fed_watch`
-- [recruit_torvan](../../04_Dialogue_Database/recruit_torvan.md): 1번 「행렬은 어떻게 됐어요?」 → 1번 「(다른 걸 묻는다)」 → 3번 「같이 내려가요. 혼자서는 무리예요.」 → 2번 「그럼 아래 고블린부터 치우고 올게요.」
-- [dying_merchant](../../04_Dialogue_Database/dying_merchant.md): 2번 「이거 뭐예요? 우리 손등에 있는 거.」 → 1번 「당신은요? 배에서 피가 나잖아요.」 ⇒ `heard_ashbrook_healer`
-- [recruit_torvan](../../04_Dialogue_Database/recruit_torvan.md): 1번 「행렬은 어떻게 됐어요?」 → 1번 「(다른 걸 묻는다)」 → 3번 「같이 내려가요. 혼자서는 무리예요.」 → 2번 「그럼 아래 고블린부터 치우고 올게요.」
-- [recruit_isern](../../04_Dialogue_Database/recruit_isern.md): 1번 「뭘 그렇게 읽고 있어요?」 → 2번 「그 짐작, 우리랑 같이 다니면서 해 볼래요?」 → 2번 「고블린이 글을 배우면 다시 올게요.」
-- [dying_merchant](../../04_Dialogue_Database/dying_merchant.md): 2번 「이거 뭐예요? 우리 손등에 있는 거.」 → 1번 「당신은요? 배에서 피가 나잖아요.」 ⇒ `heard_ashbrook_healer`
+- [tc_tis](../../04_Dialogue_Database/tc_tis.md): 1번 「여기가 어디야? 저 사람들은 누구고?」 → 2번 「방금 하늘이 꿀렁한 거, 너도 느꼈어?」 → 6번 「나는 혼자 갈게.」 ⇒ `tc_tis_met`, `tc_asked_where`, `tc_asked_quake`
+- [tc_trapped](../../04_Dialogue_Database/tc_trapped.md): 4번 「(등으로 들보를 받친다. 다치겠지만 틀림없이 된다)」 ⇒ `tc_freed_corin`, `tc_braced`
+- [tc_tis](../../04_Dialogue_Database/tc_tis.md): 6번 「나는 혼자 갈게.」
+
+### 잿개울 골짜기
+
+- [goblin_toll](../../04_Dialogue_Database/goblin_toll.md): 3번 「너희, 며칠 굶었지?」 → 2번 「내 식량 나눠 줄게. 지금, 여기서.」 ⇒ `knows_wagon_chest`, `goblin_toll_passed`, `goblins_fed_watch`
+- [recruit_torvan](../../04_Dialogue_Database/recruit_torvan.md): 1번 「행렬은 어떻게 됐어요?」 → 1번 「(다른 걸 묻는다)」 → 2번 「창살 달린 마차요. 저, 거기 실려 왔어요.」 → 1번 「당신이 알고 한 일은 아니잖아요.」 → 1번 「(다른 걸 묻는다)」 → 3번 「지하에 있던 사람을 둘 꺼냈어요. 살아 있어요.」 → 1번 「(다른 걸 묻는다)」 → 5번 「왜 제 손을 봐요? 당신도 있는 거죠, 이 표식.」 → 1번 「없애고 싶지 않아요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「이거, 행렬 짐에서 나왔어요. (나무 말 인형)」 → 1번 「(다른 걸 묻는다)」 → 7번 「같이 가요. 혼자서는 무리예요.」 → 1번 「그럼 도와줄게요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「그 칼, 두고 가. 어차피 못 쓸 텐데.」 [위협(매력) DC 14 성공] ⇒ `torvan_met`, `torvan_knows_cargo`, `torvan_told_freed`, `torvan_horse_returned`, `torvan_asked`
+- [dying_merchant](../../04_Dialogue_Database/dying_merchant.md): 2번 「당신 마차에 창살이 달려 있네요. 나도 저기 실려 왔어요.」 → 1번 「저기 서 있는 용병은요? 저 사람도 알았어요?」 → 1번 「…손 치워 봐요. 상처 좀 볼게요.」 ⇒ `tc_wagon_said`, `tc_torvan_unaware`, `heard_ashbrook_healer`, `wagon_latch_known`, `knows_wagon_chest`
+- [recruit_bruna](../../04_Dialogue_Database/recruit_bruna.md): 1번 「치유사를 찾고 있어요. 이 손등의 낙인 때문에.」 → 1번 「방금 소매 내렸죠. 거기도 있는 거예요?」 → 1번 「사제도 못 고치면, 누구한테 가야 해요?」 → 2번 「거긴 나중에요. 당신은 오늘 밤이 급해 보여요.」 → 3번 「무덤 일은 무덤지기가 알아서 해요.」 ⇒ `bruna_met`, `knows_dusk_handprint`, `heard_house_rumor`
+- [vartan_recruiter](../../04_Dialogue_Database/vartan_recruiter.md): 1번 「사람이 아니어도 된다고요?」 → 1번 「(다른 걸 묻는다)」 → 2번 「바르탄 영지는 어떤 곳이에요?」 → 1번 「(다른 걸 묻는다)」 → 3번 「관심 없어요. 광산은 어두워서요.」 ⇒ `vartan_recruiter_met`
+- [bandit_toll](../../04_Dialogue_Database/bandit_toll.md): 6번 「창을 거꾸로 쥐었네. 수비대에서 며칠 있었어?」 → 1번 「고마워. 창은 이제 맞게 쥐었네.」 ⇒ `bandit_toll_passed`, `tl_spear_said`, `captain_was_guard`
+- [recruit_tis](../../04_Dialogue_Database/recruit_tis.md): 2번 「그 자루에 들어간 손, 여전하네.」 → 1번 「우리랑 가. 싫으면 지금 여기서 크게 말할게.」 [위협(매력) DC 12 성공] ⇒ `tc_tis_again`, `tis_met`, `tis_coerced`, `tis_fled_toll`
+- [recruit_isern](../../04_Dialogue_Database/recruit_isern.md): 7번 「뭘 그렇게 읽고 있어요?」 → 1번 「그 석 줄, 어디로 갔을까요?」 → 1번 「찾으면 같이 가 주는 거예요?」 → 1번 「(다른 걸 묻는다)」 → 1번 「사당 문턱에 뒤집혀 깔려 있었어요. '저녁이 오면 문을 닫고…」 → 1번 「(다른 걸 묻는다)」 → 2번 「농가 울타리를 괴고 있었어요. '종이 울리면 열어라.'」 → 1번 「(다른 걸 묻는다)」 → 3번 「다리 옆에서 빨랫돌로 쓰고 있던데요. '닫는 손은 안쪽에 남…」 → 1번 「(다른 걸 묻는다)」 → 9번 「비문 끝의 문양, 제 손에 있는 거랑 같아요.」 → 1번 「결론은 같이 찾으면 되죠.」 → 2번 「돌은 직접 찾으세요.」 ⇒ `isern_met`, `isern_shared_mark`, `isern_asked`, `isern_got_shrine`, `isern_got_farm`, `isern_got_bridge`
+- [torvan_graves](../../04_Dialogue_Database/torvan_graves.md): 1번 「(말없이 삽을 하나 더 집는다)」 → 1번 「(다른 이야기를 꺼낸다)」 → 3번 「같이 가자는 말, 아직 유효해요.」 → 3번 「조건은 안 받아요.」 ⇒ `torvan_graves_done`, `torvan_unsure`
+- [tower_captain](../../04_Dialogue_Database/tower_captain.md): 2번 「(옛 순찰 노래의 첫 줄을 흥얼거린다) 일곱째 순찰, 해 기…」 → 1번 「종이 울리면 문을 열어라.」 ⇒ `tower_stood_down`
+- [greyear_hollow](../../04_Dialogue_Database/greyear_hollow.md): 1번 「그루샥이 보냈어요. 먹을 걸 나누기로 했거든요.」 → 1번 「남쪽 농가로 가요. 우리가 길을 봐 줄게요.」 [설득(매력) DC 10 성공] ⇒ `goblins_resettled`
+- [recruit_isern](../../04_Dialogue_Database/recruit_isern.md): 7번 「뭘 그렇게 읽고 있어요?」 → 1번 「그 석 줄, 어디로 갔을까요?」 → 1번 「찾으면 같이 가 주는 거예요?」 → 1번 「(다른 걸 묻는다)」 → 10번 「처음 보는 글자를 참 잘 읽으시네요.」 → 1번 「(다른 걸 묻는다)」 → 12번 「그림자째로 비켜 드릴게요.」 ⇒ `isern_asked`
+- [torvan_graves](../../04_Dialogue_Database/torvan_graves.md): 3번 「같이 가자는 말, 아직 유효해요.」 → 3번 「조건은 안 받아요.」 ⇒ `torvan_unsure`
+- [recruit_bruna](../../04_Dialogue_Database/recruit_bruna.md): 1번 「치유사를 찾고 있어요. 이 손등의 낙인 때문에.」 → 1번 「방금 소매 내렸죠. 거기도 있는 거예요?」 → 1번 「사제도 못 고치면, 누구한테 가야 해요?」 → 2번 「거긴 나중에요. 당신은 오늘 밤이 급해 보여요.」 → 3번 「무덤 일은 무덤지기가 알아서 해요.」 ⇒ `bruna_met`, `knows_dusk_handprint`, `heard_house_rumor`
+- [dying_merchant](../../04_Dialogue_Database/dying_merchant.md): 3번 「이거 뭐예요? 우리 손등에 있는 거.」 → 1번 「당신은요? 배에서 피가 나잖아요.」 ⇒ `heard_ashbrook_healer`, `wagon_latch_known`, `knows_wagon_chest`
+- [vartan_recruiter](../../04_Dialogue_Database/vartan_recruiter.md): 1번 「사람이 아니어도 된다고요?」 → 1번 「(다른 걸 묻는다)」 → 2번 「바르탄 영지는 어떤 곳이에요?」 → 1번 「(다른 걸 묻는다)」 → 3번 「관심 없어요. 광산은 어두워서요.」 ⇒ `vartan_recruiter_met`
 
 ### 캠프
 
 - [dream_garden_1](../../04_Dialogue_Database/dream_garden_1.md): 1번 「여기가 어디예요?」 → 1번 「(다른 걸 묻는다)」 → 2번 「날 기다린 것처럼 말하네요. 누구세요?」 → 1번 「(다른 걸 묻는다)」 → 3번 「내 손에 이거, 당신이 한 거예요?」 → 3번 「공짜로 주는 것치고는 너무 다정한데요. 대가는요?」 → 1번 「(그래도 손을 잡는다)」 ⇒ `mark_spread_1`, `dream1_seen`
 
-### 잿개울 골짜기
-
-- [recruit_bruna](../../04_Dialogue_Database/recruit_bruna.md): 1번 「치유사를 찾고 있어요. 이 손등의 낙인 때문에.」 → 1번 「방금 소매 내렸죠. 거기도 있는 거예요?」 → 1번 「사제도 못 고치면, 누구한테 가야 해요?」 → 2번 「거긴 나중에요. 당신은 오늘 밤이 급해 보여요.」 → 1번 「같이 막을게요.」 ⇒ `knows_dusk_handprint`, `heard_house_rumor`, `bruna_fight_together`
-- [greyear_hollow](../../04_Dialogue_Database/greyear_hollow.md): 1번 「그루샥이 보냈어요. 먹을 걸 나누기로 했거든요.」 → 1번 「남쪽 농가로 가요. 우리가 길을 봐 줄게요.」 [설득(매력) DC 10 성공] ⇒ `goblins_resettled`
-- [tower_captain](../../04_Dialogue_Database/tower_captain.md): 2번 「(옛 순찰 노래의 첫 줄을 흥얼거린다) 일곱째 순찰, 해 기…」 → 1번 「종이 울리면 문을 열어라.」 ⇒ `tower_stood_down`
-- [bandit_toll](../../04_Dialogue_Database/bandit_toll.md): 6번 「창을 거꾸로 쥐었네. 수비대에서 며칠 있었어?」 → 1번 「고마워. 창은 이제 맞게 쥐었네.」 ⇒ `bandit_toll_passed`, `tl_spear_said`, `captain_was_guard`
-- [recruit_tis](../../04_Dialogue_Database/recruit_tis.md): 1번 「점이나 봐 줘. 비싸면 안 믿을 거야.」 → 2번 「방금 그 목소리, 누구 거야?」 → 1번 「(다른 걸 묻는다)」 → 2번 「손금 보는 손 말고, 자루에 들어가 있는 손 얘기 좀 하자.」 → 4번 「(산적들에게) 어이, 너희 점쟁이가 자루에 손을 대는데.」 ⇒ `tis_fled_toll`
-- [vartan_recruiter](../../04_Dialogue_Database/vartan_recruiter.md): 1번 「사람이 아니어도 된다고요?」 → 1번 「(다른 걸 묻는다)」 → 2번 「바르탄 영지는 어떤 곳이에요?」 → 1번 「(다른 걸 묻는다)」 → 3번 「관심 없어요. 광산은 어두워서요.」 ⇒ `vartan_recruiter_met`
-- [vartan_recruiter](../../04_Dialogue_Database/vartan_recruiter.md): 1번 「사람이 아니어도 된다고요?」 → 1번 「(다른 걸 묻는다)」 → 2번 「바르탄 영지는 어떤 곳이에요?」 → 1번 「(다른 걸 묻는다)」 → 3번 「관심 없어요. 광산은 어두워서요.」 ⇒ `vartan_recruiter_met`
-- [recruit_bruna](../../04_Dialogue_Database/recruit_bruna.md): 1번 「치유사를 찾고 있어요. 이 손등의 낙인 때문에.」 → 1번 「방금 소매 내렸죠. 거기도 있는 거예요?」 → 1번 「사제도 못 고치면, 누구한테 가야 해요?」 → 2번 「거긴 나중에요. 당신은 오늘 밤이 급해 보여요.」 → 1번 「같이 막을게요.」 ⇒ `knows_dusk_handprint`, `heard_house_rumor`, `bruna_fight_together`
-
 ### 언덕길
 
 - [kiln_couple](../../04_Dialogue_Database/kiln_couple.md): 1번 「손등을 보고도 주네요.」 → 1번 「…그럼 염치없이 한 잔만 더요.」 → 2번 「이 앞길은 어때요? 조심할 거라도 있어요?」 → 1번 「바위 위에 누가 있군요.」 → 1번 「우리한테 왜 알려 줘요? 그 애들도 손님인데.」 → 1번 「그 바위, 얼마나 단단해요?」 → 2번 「못 들은 걸로 할게요.」 ⇒ `ember_warned`, `kiln_message`
 - [kiln_couple](../../04_Dialogue_Database/kiln_couple.md): 1번 「손등을 보고도 주네요.」 → 1번 「…그럼 염치없이 한 잔만 더요.」 → 2번 「이 앞길은 어때요? 조심할 거라도 있어요?」 → 1번 「바위 위에 누가 있군요.」 → 1번 「우리한테 왜 알려 줘요? 그 애들도 손님인데.」 → 1번 「그 바위, 얼마나 단단해요?」 → 2번 「못 들은 걸로 할게요.」 ⇒ `ember_warned`, `kiln_message`
-- [ashcloak_ambush](../../04_Dialogue_Database/ashcloak_ambush.md): 1번 「메라가 안부 전하래요. 죽 남았다고.」 → 2번 「죽 나눠 먹을 사이인데, 왜 쏘려는 거예요?」 → 1번 「베스페론이 누군데요?」 → 2번 「왕이 골랐다고 칼… 아니, 화살을 우리가 맞아요?」 → 1번 「우릴 쏘면 이게 끝난다고, 정말 그렇게 믿어요?」 [설득(매력) DC 15 성공] ⇒ `knows_vesperon_name`, `ashcloak_truce`
-- [recruit_isern](../../04_Dialogue_Database/recruit_isern.md): 1번 「뭘 그렇게 읽고 있어요?」 → 2번 「그 짐작, 우리랑 같이 다니면서 해 볼래요?」 → 2번 「고블린이 글을 배우면 다시 올게요.」
+- [ashcloak_ambush](../../04_Dialogue_Database/ashcloak_ambush.md): 1번 「메라가 안부 전하래요. 죽 남았다고.」 → 2번 「죽 나눠 먹을 사이인데, 왜 쏘려는 거예요?」 → 1번 「베스페론이 누군데요?」 → 2번 「왕이 골랐다고 칼… 아니, 화살을 우리가 맞아요?」 → 1번 「우릴 쏘면 이게 끝난다고, 정말 그렇게 믿어요?」 [설득(매력) DC 15 성공] ⇒ `sayra_met`, `knows_vesperon_name`, `ashcloak_truce`
+- [recruit_isern_wagon](../../04_Dialogue_Database/recruit_isern_wagon.md): 2번 「내가 하나 보태 줄까요? 뭘 찾는데요?」 → 1번 「찾아볼게요.」 ⇒ `isern_at_wagon`
+- [recruit_isern_wagon](../../04_Dialogue_Database/recruit_isern_wagon.md): 1번 「이 계산서도 거기서 나온 거예요?」 → 4번 「혼자 가세요.」 ⇒ `isern_at_wagon`
 - [kiln_couple](../../04_Dialogue_Database/kiln_couple.md): 1번 「(먹는다)」 ⇒ `kiln_porridge`
 - [kiln_couple](../../04_Dialogue_Database/kiln_couple.md): 1번 「손등을 보고도 주네요.」 → 1번 「…그럼 염치없이 한 잔만 더요.」 → 2번 「이 앞길은 어때요? 조심할 거라도 있어요?」 → 1번 「바위 위에 누가 있군요.」 → 1번 「우리한테 왜 알려 줘요? 그 애들도 손님인데.」 → 1번 「그 바위, 얼마나 단단해요?」 → 2번 「못 들은 걸로 할게요.」 ⇒ `ember_warned`, `kiln_message`
-- [recruit_isern](../../04_Dialogue_Database/recruit_isern.md): 1번 「뭘 그렇게 읽고 있어요?」 → 2번 「그 짐작, 우리랑 같이 다니면서 해 볼래요?」 → 2번 「고블린이 글을 배우면 다시 올게요.」
 - [kiln_couple](../../04_Dialogue_Database/kiln_couple.md): 1번 「손등을 보고도 주네요.」 → 1번 「…그럼 염치없이 한 잔만 더요.」 → 2번 「이 앞길은 어때요? 조심할 거라도 있어요?」 → 1번 「바위 위에 누가 있군요.」 → 1번 「우리한테 왜 알려 줘요? 그 애들도 손님인데.」 → 1번 「그 바위, 얼마나 단단해요?」 → 2번 「못 들은 걸로 할게요.」 ⇒ `ember_warned`, `kiln_message`
+- [recruit_isern_wagon](../../04_Dialogue_Database/recruit_isern_wagon.md): 1번 「이 계산서도 거기서 나온 거예요?」 → 4번 「혼자 가세요.」 ⇒ `isern_at_wagon`
 
 ### 바르탄 영지
 
 - [torvan_bors](../../04_Dialogue_Database/torvan_bors.md): 2번 「사람을 잘못 봤어요.」
-- [recruit_bruna](../../04_Dialogue_Database/recruit_bruna.md): 1번 「치유사를 찾고 있어요. 이 손등의 낙인 때문에.」 → 1번 「방금 소매 내렸죠. 거기도 있는 거예요?」 → 1번 「사제도 못 고치면, 누구한테 가야 해요?」 → 2번 「거긴 나중에요. 당신은 오늘 밤이 급해 보여요.」 → 1번 「같이 막을게요.」 ⇒ `knows_dusk_handprint`, `heard_house_rumor`, `bruna_fight_together`
+- [recruit_bruna_camp](../../04_Dialogue_Database/recruit_bruna_camp.md): 3번 「발 쪽을 들게요. 어디로 모셔요?」 → 1번 「(끊기는 자리를 이어 부른다)」 → 4번 「여기 사람들이 더 급해 보여요.」 ⇒ `bruna_met`, `bruna_at_march`, `bruna_camp_funeral`
 - [tis_ida](../../04_Dialogue_Database/tis_ida.md): 2번 「사람을 잘못 보셨어요.」
-- [recruit_tis_camp](../../04_Dialogue_Database/recruit_tis_camp.md): 3번 「떠들어. 난 너 안 데려가.」
-- [recruit_torvan](../../04_Dialogue_Database/recruit_torvan.md): 1번 「행렬은 어떻게 됐어요?」 → 1번 「(다른 걸 묻는다)」 → 3번 「같이 내려가요. 혼자서는 무리예요.」 → 2번 「그럼 아래 고블린부터 치우고 올게요.」
+- [recruit_tis_camp](../../04_Dialogue_Database/recruit_tis_camp.md): 3번 「(물러난다)」
+- [recruit_torvan_march](../../04_Dialogue_Database/recruit_torvan_march.md): 4번 「(지나간다)」 ⇒ `torvan_at_march`
 - [tithe_night](../../04_Dialogue_Database/tithe_night.md): 1번 「한 명만 골라서 물어봐도 돼요? 가고 싶으냐고.」 → 1번 「그 셈에 당신 이름은 안 들어 있네요.」 → 3번 「손을 보탤게요. 값부터 듣고요.」 → 2번 「…아니요. 그 값엔 못 하겠어요. 어떤 값에도요.」 → 1번 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」 [설득(매력) DC 18 성공] ⇒ `act1_refugees_saved`
 - [border_threshold](../../04_Dialogue_Database/border_threshold.md): 3번 「아직이다.」
 - [house_outpost](../../04_Dialogue_Database/house_outpost.md): 1번 「이 낙인을 고칠 수 있다던데요.」 → 1번 「공짜는 아닐 거 아니에요.」 → 1번 「(다른 걸 묻는다)」 → 2번 「저녁의 집은 뭐 하는 곳이에요?」 → 1번 「(다른 걸 묻는다)」 → 3번 「경계 안으로 사람을 데려간다면서요.」 → 1번 「(다른 걸 묻는다)」 → 4번 「그 말, 몇 번이나 해 봤어요?」 → 1번 「(다른 걸 묻는다)」 → 5번 「입구의 기사는 누구예요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「다음에요.」 ⇒ `house_cure_offered`, `heard_lord_sends`, `met_iren`
 - [bruna_mio](../../04_Dialogue_Database/bruna_mio.md): 2번 「이마 좀 짚어 볼게요. 이불부터 걷고요.」 [의학(지혜) DC 14 성공]
-- [recruit_leonic](../../04_Dialogue_Database/recruit_leonic.md): 1번 「같은 거라니요? 이 손등 말이에요?」 → 1번 「(다른 걸 묻는다)」 → 2번 「그림자가 늦게 움직이네요. 당신 것만.」 → 1번 「(다른 걸 묻는다)」 → 3번 「이 캠프는 뭐예요? 영주님이 만든 거예요?」 → 1번 「(다른 걸 묻는다)」 → 5번 「인사는 다음에 제대로 할게요.」 ⇒ `leonic_pact_glimpsed`
+- [recruit_leonic](../../04_Dialogue_Database/recruit_leonic.md): 5번 「(인사하고 물러난다)」 ⇒ `leonic_met`
 - [house_outpost](../../04_Dialogue_Database/house_outpost.md): 1번 「이 낙인을 고칠 수 있다던데요.」 → 1번 「공짜는 아닐 거 아니에요.」 → 1번 「(다른 걸 묻는다)」 → 2번 「저녁의 집은 뭐 하는 곳이에요?」 → 1번 「(다른 걸 묻는다)」 → 3번 「경계 안으로 사람을 데려간다면서요.」 → 1번 「(다른 걸 묻는다)」 → 4번 「그 말, 몇 번이나 해 봤어요?」 → 1번 「(다른 걸 묻는다)」 → 5번 「입구의 기사는 누구예요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「다음에요.」 ⇒ `house_cure_offered`, `heard_lord_sends`, `met_iren`
-- [recruit_bruna](../../04_Dialogue_Database/recruit_bruna.md): 1번 「치유사를 찾고 있어요. 이 손등의 낙인 때문에.」 → 1번 「방금 소매 내렸죠. 거기도 있는 거예요?」 → 1번 「사제도 못 고치면, 누구한테 가야 해요?」 → 2번 「거긴 나중에요. 당신은 오늘 밤이 급해 보여요.」 → 1번 「같이 막을게요.」 ⇒ `knows_dusk_handprint`, `heard_house_rumor`, `bruna_fight_together`
+- [recruit_bruna_camp](../../04_Dialogue_Database/recruit_bruna_camp.md): 3번 「발 쪽을 들게요. 어디로 모셔요?」 → 1번 「(끊기는 자리를 이어 부른다)」 → 4번 「여기 사람들이 더 급해 보여요.」 ⇒ `bruna_met`, `bruna_at_march`, `bruna_camp_funeral`
 - [torvan_bors](../../04_Dialogue_Database/torvan_bors.md): 2번 「사람을 잘못 봤어요.」
 - [tis_ida](../../04_Dialogue_Database/tis_ida.md): 2번 「사람을 잘못 보셨어요.」
-- [recruit_tis_camp](../../04_Dialogue_Database/recruit_tis_camp.md): 3번 「떠들어. 난 너 안 데려가.」
-- [recruit_leonic](../../04_Dialogue_Database/recruit_leonic.md): 1번 「같은 거라니요? 이 손등 말이에요?」 → 1번 「(다른 걸 묻는다)」 → 2번 「그림자가 늦게 움직이네요. 당신 것만.」 → 1번 「(다른 걸 묻는다)」 → 3번 「이 캠프는 뭐예요? 영주님이 만든 거예요?」 → 1번 「(다른 걸 묻는다)」 → 5번 「인사는 다음에 제대로 할게요.」 ⇒ `leonic_pact_glimpsed`
+- [recruit_tis_camp](../../04_Dialogue_Database/recruit_tis_camp.md): 3번 「(물러난다)」
+- [recruit_leonic](../../04_Dialogue_Database/recruit_leonic.md): 5번 「(인사하고 물러난다)」 ⇒ `leonic_met`
 - [bruna_mio](../../04_Dialogue_Database/bruna_mio.md): 2번 「이마 좀 짚어 볼게요. 이불부터 걷고요.」 [의학(지혜) DC 14 성공]
-- [recruit_torvan](../../04_Dialogue_Database/recruit_torvan.md): 1번 「행렬은 어떻게 됐어요?」 → 1번 「(다른 걸 묻는다)」 → 3번 「같이 내려가요. 혼자서는 무리예요.」 → 2번 「그럼 아래 고블린부터 치우고 올게요.」
+- [recruit_torvan_march](../../04_Dialogue_Database/recruit_torvan_march.md): 4번 「(지나간다)」 ⇒ `torvan_at_march`
 
 ### 캠프
 
-- [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」
+- [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」 ⇒ `sayra_met`
 - [eve_of_border](../../04_Dialogue_Database/eve_of_border.md): 1번 「(사이라의 전령이 두고 간 편지를 편다)」 → 1번 「(눈을 감는다)」 ⇒ `act1_seven_truth`, `dream2_seen`
-- [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」
+- [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」 ⇒ `sayra_met`
 
 ### 바르탄 영지
 
@@ -135,15 +141,15 @@
 
 ### 캠프
 
-- [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」
+- [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」 ⇒ `sayra_met`
 - [dream_garden_3](../../04_Dialogue_Database/dream_garden_3.md): 1번 「거기까지 걸어가면 뭐가 있는데요?」 → 1번 「다 말해 준다고는 안 하네요.」 → 2번 「들고 있던 꽃은 어쨌어요?」 → 1번 「(노인의 빈손에서 눈을 뗀다)」 → 4번 「(손등이 따끔거린다) 또 뭘 주려는 거예요?」 → 1번 「(손을 잡는다)」 ⇒ `dream3_seen`, `mark_spread_2`
-- [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」
+- [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」 ⇒ `sayra_met`
 
 ### 저녁의 집 본원
 
 - [house_waiting](../../04_Dialogue_Database/house_waiting.md): 1번 「안에서 뭘 하는지 알아요?」 → 1번 「그것만 듣고요?」 → 2번 「둘은 어떤 사이예요?」 → 1번 「그럼 겨울은 아직 안 온 거네요. 둘 다.」 → 1번 「가을엔 할 일이 많죠.」 → 4번 「(지나간다)」 ⇒ `waiting_known`
 - [house_waiting](../../04_Dialogue_Database/house_waiting.md): 1번 「안에서 뭘 하는지 알아요?」 → 1번 「그것만 듣고요?」 → 2번 「둘은 어떤 사이예요?」 → 1번 「그럼 겨울은 아직 안 온 거네요. 둘 다.」 → 1번 「가을엔 할 일이 많죠.」 → 4번 「(지나간다)」 ⇒ `waiting_known`
-- [iren_shelter_guard](../../04_Dialogue_Database/iren_shelter_guard.md): 2번 「당신 손끝, 비쳐 보여요.」 → 1번 「등불은 저 뒤예요.」 → 1번 「당신이 데려온 사람들, 지금 닳고 있어요. 같이 보러 가요.」 [설득(매력) DC 18 성공] ⇒ `iren_withdrew`
+- [iren_shelter_guard](../../04_Dialogue_Database/iren_shelter_guard.md): 2번 「당신 손끝, 비쳐 보여요.」 → 1번 「등불은 저 뒤예요.」 → 1번 「당신이 데려온 사람들, 지금 닳고 있어요. 같이 보러 가요.」 [설득(매력) DC 18 성공] ⇒ `iren_met`, `iren_went_home`, `iren_withdrew`
 - [shelter_threshold](../../04_Dialogue_Database/shelter_threshold.md): 1번 「(가까운 얼굴 앞에 손을 대 본다)」 ⇒ `serei_went_down`
 - [iren_hospice](../../04_Dialogue_Database/iren_hospice.md): 1번 「저녁의 집은 아이를 받지 않았어요. 당신 기억이 흐려지는 거…」 → 1번 「숨 쉬어요.」 → 2번 「이건 자비가 아니라 저장고예요.」 [설득(매력) DC 16 성공] ⇒ `iren_turned`
 - [iren_hospice](../../04_Dialogue_Database/iren_hospice.md): 듣기만 한다
@@ -160,7 +166,7 @@
 
 ### 캠프
 
-- [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」
+- [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」 ⇒ `sayra_met`
 
 ### 호박 평원
 
@@ -172,7 +178,7 @@
 
 ### 캠프
 
-- [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」
+- [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」 ⇒ `sayra_met`
 
 ### 일곱째 관문
 
@@ -185,7 +191,7 @@
 
 ### 캠프
 
-- [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」
+- [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」 ⇒ `sayra_met`
 
 ### 올루네 사원
 
@@ -193,7 +199,7 @@
 
 ### 캠프
 
-- [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」
+- [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」 ⇒ `sayra_met`
 
 ### 호박 정원
 
@@ -201,7 +207,7 @@
 
 ### 캠프
 
-- [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」
+- [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」 ⇒ `sayra_met`
 
 ### 호박 평원
 
@@ -234,10 +240,10 @@
 
 ### 캠프
 
-- [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」
+- [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」 ⇒ `sayra_met`
 - [dream_garden_4](../../04_Dialogue_Database/dream_garden_4.md): 1번 「이번엔 무슨 선물인데요?」 → 1번 「(손을 잡는다)」 ⇒ `dream4_seen`, `mark_spread_3`
-- [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」
-- [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」
+- [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」 ⇒ `sayra_met`
+- [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」 ⇒ `sayra_met`
 
 ### 해시계탑
 

@@ -4,7 +4,7 @@ import b_item
 
 ROLE_KO = {  # 원본 note_ko 첫 문장과 이어진 자리에서 읽은 역할(기획 메모가 근거)
 }
-ACT = [('1막', ['fallen_watch', 'ashbrook_vale', 'ember_road', 'vartan_march']), ('2막', ['amber_fields', 'house_of_evening', 'old_observatory', 'seventh_gate', 'olune_sanctum', 'amber_garden']), ('3막', ['calledan', 'gnomon']),
+ACT = [('1막', ['tithe_cells', 'ashbrook_vale', 'ember_road', 'vartan_march']), ('2막', ['amber_fields', 'house_of_evening', 'old_observatory', 'seventh_gate', 'olune_sanctum', 'amber_garden']), ('3막', ['calledan', 'gnomon']),
        ('곁가지 지역', ['drowned_bells', 'noonhold', 'lent_market', 'greyear_warren', 'starwreck', 'lightless_gaol', 'vartan_swallowed']), ('공용', ['camp']), ('개발·시범(본편과 이어지지 않음)', ['sandbox', 'test_arena', 'terrain_presets_demo', 'forest_ford', 'hill_path', 'sunken_ruin'])]
 KIND_KO = {'cave': '굴 입구', 'stairs': '계단', 'ladder': '사다리', 'rope': '밧줄', 'door': '문', 'hole': '구멍', 'upper': '위층', 'cellar': '지하'}
 
@@ -463,7 +463,7 @@ def page(c, r):
             if e.get('elite'):
                 b.append('어려운 난이도 정예 배율 %s' % json.dumps(e['elite']))
             for w in e.get('waves', []):
-                cd = [x for x in ('난이도 %s 이상' % w['min'] if w.get('min') else '', '`%s`가 살아 있으면' % w['caller'] if w.get('caller') else '', '`%s`가 있으면' % w['present'] if w.get('present') else '', cond_ko(w['when']) if w.get('when') else '') if x]
+                cd = [x for x in ('난이도 %s 이상' % w['min'] if w.get('min') else '', '`%s`가 살아 있으면' % w['caller'] if w.get('caller') else '', '`%s`가 있으면' % w['present'] if w.get('present') else '', cond_ko(w['when']) if w.get('when') else '', '파티가 %d명 이상' % w['party'] if w.get('party') else '') if x]
                 b.append('%d라운드 증원%s: %s — 예고 「%s」 → 「%s」' % (w['round'], '(' + ', '.join(cd) + ')' if cd else '', ', '.join('%s ×%d' % (ko(db.kind['monster'][k]['name']), n) for k, n in collections.Counter(f['monster'] for f in w.get('foes', [])).items()) or ' · '.join(q for l in w.get('links', []) for q in links_ko(c, m, l)), ko(w.get('sign')), ko(w.get('text'))))
             for s in e.get('spoils', []):
                 b.append('전리품: %s — `%s`가 지님' % (L('item', s['item']), s['on']))
@@ -534,7 +534,7 @@ def page(c, r):
     for x in r['escapes']:
         o += ['- 빠져나갈 수 있는 전투(구역 「%s」, 세력 `%s`): 켜짐 %s 꺼짐 %s' % (c.zname(m, x['zone']), x['faction'], ', '.join(x.get('set', [])) or '없음', ', '.join(x.get('clear', [])) or '없음')]
     for x in r['allies']:
-        o += ['- 함께 싸우는 아군: 세력 `%s`, 구역 「%s」, 조건 %s' % (x['faction'], c.zname(m, x['zone']), cond_ko(x['when']))]
+        o += ['- 함께 싸우는 아군: 세력 `%s`, 구역 「%s」, 조건 %s' % (x['faction'], c.zname(m, x['zone']), cond_ko(x.get('when', [])))]
     for x in r['arenas']:
         o += ['- 싸움터 장치 `%s`: %s' % (x['id'], json.dumps({k: v for k, v in x.items() if k not in ('id',)}, ensure_ascii=False))]
     if r['collapses']:

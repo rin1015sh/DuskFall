@@ -1,69 +1,75 @@
 # 전투·죽음·물러남
 
-212개. 원본 JSON: [events.json](events.json)
+217개. 원본 JSON: [events.json](events.json)
 
-## 무너진 초소
+## 초소 지하 감방
 
-### 무너진 초소 — 고블린 동굴
+### 초소 지하 감방 — (이름 없는 구역 `cell_row`)
 
-`combat:fallen_watch/cave` · `data/maps/fallen_watch.json:87`
-
-- 시작: 적이 파티를 보거나 파티가 먼저 친다
-- 내용: 적: 고블린 전사 ×4
-- 결과 깃발: `zone_cleared:cave`
-- 시뮬레이션에서 실제로 싸움: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
-- 뒤따르는 것: `zone_cleared:cave` → 퀘스트 [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md); 퀘스트 [감시탑의 비문](../05_Quest_Database/watch_inscription.md)
-
-### 무너진 초소 — 남쪽 오솔길
-
-`combat:fallen_watch/clearing` · `data/maps/fallen_watch.json:87`
+`combat:tithe_cells/cell_row` · `data/maps/tithe_cells.json:272`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
-- 내용: 적: 고블린 두목 ×1, 고블린 전사 ×3
-- 결과 깃발: [`dead_grushak`](../10_World_State_and_Flags/flags_def.md#dead_grushak), [`spared_grushak`](../10_World_State_and_Flags/flags_stuv.md#spared_grushak), `zone_cleared:clearing`
-- 시뮬레이션에서 실제로 싸움: dead, fight, min_fight, side_fight, x_erase
-- 뒤따르는 것: [`dead_grushak`](../10_World_State_and_Flags/flags_def.md#dead_grushak) → [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`)(막힘); [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak_well`)(막힘); 퀘스트 [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md)(막힘); 이름의 책 `grushak`; [`spared_grushak`](../10_World_State_and_Flags/flags_stuv.md#spared_grushak) → 이름의 책 `grushak`(막힘); `zone_cleared:clearing` → 퀘스트 [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md)
+- 내용: 적: 졸린 간수 ×1
+- 시뮬레이션에서 실제로 싸움: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
-### 무너진 초소 — 절벽 위
+### 초소 지하 감방 — 수금꾼의 방
 
-`combat:fallen_watch/cliff` · `data/maps/fallen_watch.json:87`
+`combat:tithe_cells/guardroom` · `data/maps/tithe_cells.json:110`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
-- 내용: 적: 오우거 ×2, 고블린 전사 ×4
+- 내용: 적: 수금꾼 ×2
+- 결과 깃발: `zone_cleared:guardroom`
+- 시뮬레이션에서 실제로 싸움: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
+
+### 초소 지하 감방 — 기름 창고
+
+`combat:tithe_cells/oil_store` · `data/maps/tithe_cells.json:112`
+
+- 시작: 적이 파티를 보거나 파티가 먼저 친다 · 등장 조건 `tc_tis_joined`
+- 내용: 적: 짐꾼 ×1, 다락의 쇠뇌잡이 ×1, 수금꾼 조장 ×1
+- 결과 깃발: `zone_cleared:oil_store`
 - 시뮬레이션에서 실제로 싸움: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 이름 있는 인물의 죽음 | 토르방 하르크을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_torvan`, 켜짐 `spared_torvan` | [`dead_torvan`](../10_World_State_and_Flags/flags_def.md#dead_torvan) → [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)(`torvan`)(막힘) | `data/maps/fallen_watch.json:299` |
-| 이름 있는 인물의 죽음 | 이세른 몰라스을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_isern`, 켜짐 `spared_isern` | [`dead_isern`](../10_World_State_and_Flags/flags_def.md#dead_isern) → [언덕길](../02_World_and_Maps/ember_road.md)의 [이세른 몰라스](../03_NPC_Database/isern.md)(`isern`)(막힘) | `data/maps/fallen_watch.json:300` |
-| 이름 있는 인물의 죽음 | 산적을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_hamon`, 켜짐 `spared_hamon` | [`dead_hamon`](../10_World_State_and_Flags/flags_def.md#dead_hamon) → 이름의 책 `hamon`<br>[`spared_hamon`](../10_World_State_and_Flags/flags_stuv.md#spared_hamon) → 이름의 책 `hamon`(막힘) | `data/maps/fallen_watch.json:315` |
-| 이름 있는 인물의 죽음 | 고블린 두목을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_grushak`, 켜짐 `spared_grushak` | [`dead_grushak`](../10_World_State_and_Flags/flags_def.md#dead_grushak) → [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`)(막힘); [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak_well`)(막힘); 퀘스트 [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md)(막힘); 이름의 책 `grushak`<br>[`spared_grushak`](../10_World_State_and_Flags/flags_stuv.md#spared_grushak) → 이름의 책 `grushak`(막힘) | `data/maps/fallen_watch.json:305` |
+| 이름 있는 인물의 죽음 | 티스 마르로우을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_tis`, 켜짐 `spared_tis` | [`dead_tis`](../10_World_State_and_Flags/flags_def.md#dead_tis) → [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`)(막힘) | `data/maps/tithe_cells.json:14` |
+| 이름 있는 인물의 죽음 | 들보에 깔린 남자을(를) 쓰러뜨린다 | 꺼짐(`tc_freed_corin`) 그리고 꺼짐(`dead_tc_corin`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_tc_corin`, 켜짐 `spared_tc_corin` | — | `data/maps/tithe_cells.json:78` |
 
 ## 잿개울 골짜기
 
 ### 잿개울 골짜기 — 불탄 농가
 
-`combat:ashbrook_vale/farm` · `data/maps/ashbrook_vale.json:681`
+`combat:ashbrook_vale/farm` · `data/maps/ashbrook_vale.json:724`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 늑대 ×2 · 증원 2번
 - 결과 깃발: `zone_cleared:farm`
-- 시뮬레이션에서 실제로 싸움: alt, black, dead, fight, king, leave, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
+- 시뮬레이션에서 실제로 싸움: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 - 뒤따르는 것: `zone_cleared:farm` → 퀘스트 [잿개울 골짜기의 짐승들](../05_Quest_Database/ashbrook_beasts.md)
+
+### 잿개울 골짜기 — 골짜기 남쪽 길목
+
+`combat:ashbrook_vale/south_road` · `data/maps/ashbrook_vale.json:729`
+
+- 시작: 적이 파티를 보거나 파티가 먼저 친다 · 등장 조건 `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`)
+- 내용: 적: 고블린 두목 ×1, 고블린 졸개 ×3, 일어선 피난민 ×2 · 조건이 맞으면 아군 참전
+- 결과 깃발: [`dead_grushak`](../10_World_State_and_Flags/flags_def.md#dead_grushak), [`grushak_ran`](../10_World_State_and_Flags/flags_ghij.md#grushak_ran), [`spared_grushak`](../10_World_State_and_Flags/flags_stuv.md#spared_grushak), `zone_cleared:south_road`
+- 시뮬레이션에서 실제로 싸움: dead, fight, min_fight, side_fight, x_erase
+- 뒤따르는 것: [`dead_grushak`](../10_World_State_and_Flags/flags_def.md#dead_grushak) → 대화 [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md)(막힘); [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`)(막힘); [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak_well`)(막힘); 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) 등 6곳; [`grushak_ran`](../10_World_State_and_Flags/flags_ghij.md#grushak_ran) → 대화 [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md)(막힘); 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md); [`spared_grushak`](../10_World_State_and_Flags/flags_stuv.md#spared_grushak) → 이름의 책 `grushak`(막힘); `zone_cleared:south_road` → 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md)
 
 ### 잿개울 골짜기 — 다리 통행소
 
-`combat:ashbrook_vale/toll` · `data/maps/ashbrook_vale.json:687`
+`combat:ashbrook_vale/toll` · `data/maps/ashbrook_vale.json:731`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
-- 내용: 적: 산적 ×3 · 증원 2번
+- 내용: 적: 산적 ×2 · 증원 3번
 - 결과 깃발: `zone_cleared:toll`
-- 시뮬레이션에서 실제로 싸움: side_fight
+- 시뮬레이션에서 실제로 싸움: min_fight, side_fight
 - 뒤따르는 것: `zone_cleared:toll` → 퀘스트 [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md)
 
 ### 잿개울 골짜기 — 고블린 움푹 땅
 
-`combat:ashbrook_vale/hollow` · `data/maps/ashbrook_vale.json:679`
+`combat:ashbrook_vale/hollow` · `data/maps/ashbrook_vale.json:722`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 고블린 두목 ×1, 고블린 전사 ×2 · 증원 2번
@@ -73,7 +79,7 @@
 
 ### 잿개울 골짜기 — 무너진 감시탑
 
-`combat:ashbrook_vale/tower` · `data/maps/ashbrook_vale.json:682`
+`combat:ashbrook_vale/tower` · `data/maps/ashbrook_vale.json:725`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 산적 두목 ×1, 산적 ×1 · 증원 1번
@@ -83,7 +89,7 @@
 
 ### 잿개울 골짜기 — 거미 숲
 
-`combat:ashbrook_vale/grove` · `data/maps/ashbrook_vale.json:680`
+`combat:ashbrook_vale/grove` · `data/maps/ashbrook_vale.json:723`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 거대 거미 ×2 · 증원 2번
@@ -91,12 +97,26 @@
 - 시뮬레이션에서 실제로 싸움: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 - 뒤따르는 것: `zone_cleared:grove` → 퀘스트 [잿개울 골짜기의 짐승들](../05_Quest_Database/ashbrook_beasts.md)
 
+### 잿개울 골짜기 — 길가 사당
+
+`combat:ashbrook_vale/shrine` · `data/maps/ashbrook_vale.json:735`
+
+- 시작: 적이 파티를 보거나 파티가 먼저 친다 · 등장 조건 `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`)
+- 내용: 적: 일어선 피난민 ×6 · 조건이 맞으면 아군 참전
+- 결과 깃발: `zone_cleared:shrine`
+- 시뮬레이션에서 실제로 싸움: dead, fight, min_fight, side_fight, x_erase
+
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 이름 있는 인물의 죽음 | 티스 마르로우을(를) 쓰러뜨린다 | 꺼짐(`tis_fled_toll`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_tis`, 켜짐 `spared_tis` | [`dead_tis`](../10_World_State_and_Flags/flags_def.md#dead_tis) → [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`)(막힘) | `data/maps/ashbrook_vale.json:94` |
-| 이름 있는 인물의 죽음 | 브루나 오스케을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_bruna`, 켜짐 `spared_bruna` | [`dead_bruna`](../10_World_State_and_Flags/flags_def.md#dead_bruna) → [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)(`bruna`)(막힘) | `data/maps/ashbrook_vale.json:95` |
-| 이름 있는 인물의 죽음 | 고블린 두목을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_hollow_boss`, 켜짐 `spared_hollow_boss` | [`dead_hollow_boss`](../10_World_State_and_Flags/flags_def.md#dead_hollow_boss) → 이름의 책 `hollow_boss`<br>[`spared_hollow_boss`](../10_World_State_and_Flags/flags_stuv.md#spared_hollow_boss) → 이름의 책 `hollow_boss`(막힘) | `data/maps/ashbrook_vale.json:86` |
-| 이름 있는 인물의 죽음 | 산적 두목을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_tower_captain`, 켜짐 `spared_tower_captain` | [`dead_tower_captain`](../10_World_State_and_Flags/flags_def.md#dead_tower_captain) → 이름의 책 `tower_captain`<br>[`spared_tower_captain`](../10_World_State_and_Flags/flags_stuv.md#spared_tower_captain) → 이름의 책 `tower_captain`(막힘) | `data/maps/ashbrook_vale.json:89` |
+| 이름 있는 인물의 죽음 | 토르방 하르크을(를) 쓰러뜨린다 | 꺼짐(`torvan_recruited`) 그리고 꺼짐(`torvan_at_march`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_torvan`, 켜짐 `spared_torvan` | [`dead_torvan`](../10_World_State_and_Flags/flags_def.md#dead_torvan) → [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)(`torvan`)(막힘) | `data/maps/ashbrook_vale.json:80` |
+| 이름 있는 인물의 죽음 | 이세른 몰라스을(를) 쓰러뜨린다 | 꺼짐(`isern_recruited`) 그리고 꺼짐(`isern_at_wagon`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_isern`, 켜짐 `spared_isern` | [`dead_isern`](../10_World_State_and_Flags/flags_def.md#dead_isern) → [언덕길](../02_World_and_Maps/ember_road.md)의 [이세른 몰라스](../03_NPC_Database/isern.md)(`isern`)(막힘) | `data/maps/ashbrook_vale.json:81` |
+| 이름 있는 인물의 죽음 | 산적을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_hamon`, 켜짐 `spared_hamon` | [`dead_hamon`](../10_World_State_and_Flags/flags_def.md#dead_hamon) → 이름의 책 `hamon`<br>[`spared_hamon`](../10_World_State_and_Flags/flags_stuv.md#spared_hamon) → 이름의 책 `hamon`(막힘) | `data/maps/ashbrook_vale.json:86` |
+| 이름 있는 인물의 죽음 | 티스 마르로우을(를) 쓰러뜨린다 | 꺼짐(`tis_fled_toll`) 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`tis_at_march`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_tis`, 켜짐 `spared_tis` | [`dead_tis`](../10_World_State_and_Flags/flags_def.md#dead_tis) → [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`)(막힘) | `data/maps/ashbrook_vale.json:101` |
+| 이름 있는 인물의 죽음 | 브루나 오스케을(를) 쓰러뜨린다 | 꺼짐(`bruna_at_march`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_bruna`, 켜짐 `spared_bruna` | [`dead_bruna`](../10_World_State_and_Flags/flags_def.md#dead_bruna) → [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)(`bruna`)(막힘) | `data/maps/ashbrook_vale.json:102` |
+| 적이 물러남 | 고블린 두목의 HP가 50% 이하가 되면 | — | 그만! 그만. 너희 안 맛있다. 간다. 애들아, 간다! | 켜짐 `grushak_ran` | [`grushak_ran`](../10_World_State_and_Flags/flags_ghij.md#grushak_ran) → 대화 [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md)(막힘); 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) | `data/maps/ashbrook_vale.json:82` |
+| 이름 있는 인물의 죽음 | 고블린 두목을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_grushak`, 켜짐 `spared_grushak` | [`dead_grushak`](../10_World_State_and_Flags/flags_def.md#dead_grushak) → 대화 [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md)(막힘); [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`)(막힘); [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak_well`)(막힘); 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) 등 6곳<br>[`spared_grushak`](../10_World_State_and_Flags/flags_stuv.md#spared_grushak) → 이름의 책 `grushak`(막힘) | `data/maps/ashbrook_vale.json:82` |
+| 이름 있는 인물의 죽음 | 고블린 두목을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_hollow_boss`, 켜짐 `spared_hollow_boss` | [`dead_hollow_boss`](../10_World_State_and_Flags/flags_def.md#dead_hollow_boss) → 이름의 책 `hollow_boss`<br>[`spared_hollow_boss`](../10_World_State_and_Flags/flags_stuv.md#spared_hollow_boss) → 이름의 책 `hollow_boss`(막힘) | `data/maps/ashbrook_vale.json:93` |
+| 이름 있는 인물의 죽음 | 산적 두목을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_tower_captain`, 켜짐 `spared_tower_captain` | [`dead_tower_captain`](../10_World_State_and_Flags/flags_def.md#dead_tower_captain) → 이름의 책 `tower_captain`<br>[`spared_tower_captain`](../10_World_State_and_Flags/flags_stuv.md#spared_tower_captain) → 이름의 책 `tower_captain`(막힘) | `data/maps/ashbrook_vale.json:96` |
 
 ## 언덕길
 
@@ -117,7 +137,7 @@
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 늘어진 그림자 ×4 · 매복 있음 · 증원 2번
 - 결과 깃발: `zone_cleared:wreck`
-- 시뮬레이션에서 실제로 싸움: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+- 시뮬레이션에서 실제로 싸움: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
 ### 언덕길 — 늑대 굴
 
@@ -149,9 +169,9 @@
 | 이름 있는 인물의 죽음 | 보르스 데일을(를) 쓰러뜨린다 | 꺼짐(`torvan_captain_killed`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_bors`, 켜짐 `spared_bors` | [`dead_bors`](../10_World_State_and_Flags/flags_def.md#dead_bors) → 퀘스트 [일곱째 관문](../05_Quest_Database/cq_torvan.md); 이름의 책 `bors`<br>[`spared_bors`](../10_World_State_and_Flags/flags_stuv.md#spared_bors) → 이름의 책 `bors`(막힘) | `data/maps/vartan_march.json:318` |
 | 이름 있는 인물의 죽음 | 미오의 어머니을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_mio_mother`, 켜짐 `spared_mio_mother` | [`dead_mio_mother`](../10_World_State_and_Flags/flags_def.md#dead_mio_mother) → 이름의 책 `mio_mother`<br>[`spared_mio_mother`](../10_World_State_and_Flags/flags_stuv.md#spared_mio_mother) → 이름의 책 `mio_mother`(막힘) | `data/maps/vartan_march.json:319` |
 | 이름 있는 인물의 죽음 | 오렐 수사을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_orel`, 켜짐 `spared_orel` | [`dead_orel`](../10_World_State_and_Flags/flags_def.md#dead_orel) → 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 5(막힘); [호박 평원](../02_World_and_Maps/amber_fields.md)의 [오렐 수사](../03_NPC_Database/orel.md)(`orel`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오렐 수사](../03_NPC_Database/orel.md)(`inn_orel`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [늦게 온 상인](../03_NPC_Database/calledan__inn_keeper_other.md)(`inn_keeper_other`) 등 5곳<br>[`spared_orel`](../10_World_State_and_Flags/flags_stuv.md#spared_orel) → 이름의 책 `orel`(막힘) | `data/maps/vartan_march.json:347` |
-| 적이 물러남 | 오드릭 바르탄의 HP가 25% 이하가 되면 | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | …그만. 데려가라. 일 년이다. 일 년 뒤엔 너희 몫이다. | 켜짐 `act1_refugees_saved`, 켜짐 `odric_yielded` | [`act1_refugees_saved`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) → 대화 [border_threshold](../04_Dialogue_Database/border_threshold.md); 대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md); 대화 [calledan_odric/lost](../04_Dialogue_Database/calledan_odric.md#node-lost) 선택지 1; 대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 5 등 35곳 | `data/maps/vartan_march.json:403` |
+| 적이 물러남 | 오드릭 바르탄의 HP가 25% 이하가 되면 | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | …그만. 데려가라. 일 년이다. 일 년 뒤엔 너희 몫이다. | 켜짐 `act1_refugees_saved`, 켜짐 `odric_yielded` | [`act1_refugees_saved`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) → 대화 [border_threshold](../04_Dialogue_Database/border_threshold.md); 대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md); 대화 [calledan_odric/lost](../04_Dialogue_Database/calledan_odric.md#node-lost) 선택지 1; 대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 5 등 38곳 | `data/maps/vartan_march.json:403` |
 | 이름 있는 인물의 죽음 | 오드릭 바르탄을(를) 쓰러뜨린다 | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_odric`, 켜짐 `spared_odric` | [`dead_odric`](../10_World_State_and_Flags/flags_def.md#dead_odric) → [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`)(막힘); 이름의 책 `odric`<br>[`spared_odric`](../10_World_State_and_Flags/flags_stuv.md#spared_odric) → 이름의 책 `odric`(막힘) | `data/maps/vartan_march.json:403` |
-| 적이 물러남 | 이렌 콜의 HP가 15% 이하가 되면 | 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) | …여기까지입니다. 경계 안에서 다시 뵙지요. | 켜짐 `iren_fled_tithe` | — | `data/maps/vartan_march.json:405` |
+| 적이 물러남 | 이렌 콜의 HP가 15% 이하가 되면 | 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`) | …여기까지입니다. 경계 안에서 다시 뵙지요. | 켜짐 `iren_fled_tithe` | — | `data/maps/vartan_march.json:405` |
 
 ## 호박 평원
 
@@ -288,7 +308,7 @@
 - 시작: 적이 파티를 보거나 파티가 먼저 친다 · 등장 조건 꺼짐(`os_priests_rest`)
 - 내용: 적: 일어선 사제 ×6 · 증원 2번
 - 결과 깃발: `zone_cleared:cloister`
-- 시뮬레이션에서 실제로 싸움: black, dead, fight, king, leave, seat, solo, talk, x_erase
+- 시뮬레이션에서 실제로 싸움: dead, fight, leave, solo, talk, x_erase
 
 ### 올루네 사원 — 종탑
 
@@ -345,7 +365,7 @@
 - 내용: 적: 재망토 기사 ×4, 원장 세레이 담 ×1, 저녁의 집 수사 ×2, 황혼 물든 마법사 ×3 · 증원 3번 · 구역을 빠져나가면 끝남 · 조건이 맞으면 아군 참전
 - 단계가 바뀌는 적: 원장 세레이 담
 - 결과 깃발: [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei), [`spared_serei`](../10_World_State_and_Flags/flags_stuv.md#spared_serei), [`square_passed`](../10_World_State_and_Flags/flags_stuv.md#square_passed)
-- 시뮬레이션에서 실제로 싸움: alt, black, dead, fight, king, leave, min, min_fight, seat, talk
+- 시뮬레이션에서 실제로 싸움: black, dead, leave, talk
 - 뒤따르는 것: [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) → 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 4(막힘); 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 5; 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1; 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2(막힘) 등 11곳; [`spared_serei`](../10_World_State_and_Flags/flags_stuv.md#spared_serei) → 이름의 책 `serei`(막힘); [`square_passed`](../10_World_State_and_Flags/flags_stuv.md#square_passed) → [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/_groups.md#calledanblock_knight_0)(`block_knight_0`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/_groups.md#calledanblock_knight_0)(`block_knight_1`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/_groups.md#calledanblock_knight_0)(`block_knight_2`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/_groups.md#calledanblock_knight_0)(`block_knight_3`)(막힘) 등 14곳
 
 ### 왕도 칼레단 — 천문원 구역
@@ -643,8 +663,8 @@
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 이름 있는 인물의 죽음 | 회색귀 두목 그루샥을(를) 쓰러뜨린다 | `goblins_resettled` 그리고 꺼짐(`gw_grushak_guides`) 그리고 꺼짐(`dead_grushak`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_grushak`, 켜짐 `spared_grushak` | [`dead_grushak`](../10_World_State_and_Flags/flags_def.md#dead_grushak) → [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak_well`)(막힘); 퀘스트 [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md)(막힘); 이름의 책 `grushak`<br>[`spared_grushak`](../10_World_State_and_Flags/flags_stuv.md#spared_grushak) → 이름의 책 `grushak`(막힘) | `data/maps/greyear_warren.json:27` |
-| 이름 있는 인물의 죽음 | 회색귀 두목 그루샥을(를) 쓰러뜨린다 | `goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_grushak`, 켜짐 `spared_grushak` | [`dead_grushak`](../10_World_State_and_Flags/flags_def.md#dead_grushak) → [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`)(막힘); 퀘스트 [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md)(막힘); 이름의 책 `grushak`<br>[`spared_grushak`](../10_World_State_and_Flags/flags_stuv.md#spared_grushak) → 이름의 책 `grushak`(막힘) | `data/maps/greyear_warren.json:40` |
+| 이름 있는 인물의 죽음 | 회색귀 두목 그루샥을(를) 쓰러뜨린다 | `goblins_resettled` 그리고 꺼짐(`gw_grushak_guides`) 그리고 꺼짐(`dead_grushak`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_grushak`, 켜짐 `spared_grushak` | [`dead_grushak`](../10_World_State_and_Flags/flags_def.md#dead_grushak) → 대화 [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md)(막힘); [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak_well`)(막힘); 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md); 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md)(막힘) 등 5곳<br>[`spared_grushak`](../10_World_State_and_Flags/flags_stuv.md#spared_grushak) → 이름의 책 `grushak`(막힘) | `data/maps/greyear_warren.json:27` |
+| 이름 있는 인물의 죽음 | 회색귀 두목 그루샥을(를) 쓰러뜨린다 | `goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_grushak`, 켜짐 `spared_grushak` | [`dead_grushak`](../10_World_State_and_Flags/flags_def.md#dead_grushak) → 대화 [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md)(막힘); [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`)(막힘); 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md); 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md)(막힘) 등 5곳<br>[`spared_grushak`](../10_World_State_and_Flags/flags_stuv.md#spared_grushak) → 이름의 책 `grushak`(막힘) | `data/maps/greyear_warren.json:40` |
 | 이름 있는 인물의 죽음 | 잠든 채 걷는 핍을(를) 쓰러뜨린다 | 꺼짐(`gw_kids_moved`) 그리고 꺼짐(`dead_pib`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_pib`, 켜짐 `spared_pib` | [`dead_pib`](../10_World_State_and_Flags/flags_def.md#dead_pib) → [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [잠든 채 걷는 핍](../03_NPC_Database/pib.md)(`pib_well`)(막힘); 이름의 책 `pib`<br>[`spared_pib`](../10_World_State_and_Flags/flags_stuv.md#spared_pib) → 이름의 책 `pib`(막힘) | `data/maps/greyear_warren.json:53` |
 | 이름 있는 인물의 죽음 | 핍을(를) 쓰러뜨린다 | `gw_kids_moved` 그리고 꺼짐(`dead_pib`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_pib`, 켜짐 `spared_pib` | [`dead_pib`](../10_World_State_and_Flags/flags_def.md#dead_pib) → [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [잠든 채 걷는 핍](../03_NPC_Database/pib.md)(`pib`)(막힘); 이름의 책 `pib`<br>[`spared_pib`](../10_World_State_and_Flags/flags_stuv.md#spared_pib) → 이름의 책 `pib`(막힘) | `data/maps/greyear_warren.json:66` |
 | 이름 있는 인물의 죽음 | 어미버섯을(를) 쓰러뜨린다 | 꺼짐(`gw_mother_asleep`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_mother_cap`, 켜짐 `gw_mother_burned`, 켜짐 `spared_mother_cap` | [`dead_mother_cap`](../10_World_State_and_Flags/flags_def.md#dead_mother_cap) → 이름의 책 `mother_cap`<br>[`gw_mother_burned`](../10_World_State_and_Flags/flags_ghij.md#gw_mother_burned) → 대화 [gw_grushak_well](../04_Dialogue_Database/gw_grushak_well.md); 대화 [gw_mother](../04_Dialogue_Database/gw_mother.md)(막힘); 퀘스트 [어미버섯](../05_Quest_Database/sq_mother_cap.md); 퀘스트 [어미버섯](../05_Quest_Database/sq_mother_cap.md) 등 7곳<br>[`spared_mother_cap`](../10_World_State_and_Flags/flags_stuv.md#spared_mother_cap) → 이름의 책 `mother_cap`(막힘) | `data/maps/greyear_warren.json:15` |

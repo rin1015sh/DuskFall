@@ -16,7 +16,7 @@
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
 | 완료 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk에서 완료 깃발이 켜짐 |
-| 원본 | `data/content/quests.json:113` |
+| 원본 | `data/content/quests.json:114` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
 
@@ -122,9 +122,9 @@ flowchart TD
 
 조건: 깃발 `act1_refugees_saved`
 
-- 대화 [tithe_night/leonic_defy](../04_Dialogue_Database/tithe_night.md#node-leonic_defy) 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 (조건 [동행: leonic]; 설득(매력) DC 12 성공) → [`act1_refugees_saved`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) · `data/dialogues/tithe_night.json:31`
-- 대화 [tithe_night/stand_down](../04_Dialogue_Database/tithe_night.md#node-stand_down) 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지키는 걸로요.」 (설득(매력) DC 18 성공) → [`act1_refugees_saved`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) · `data/dialogues/tithe_night.json:49`
-- 대화 [tithe_night/fight](../04_Dialogue_Database/tithe_night.md#node-fight) 「그 줄 풀어. 두 번 말 안 해.」 (그 인물(대화 상대)이 쓰러지거나 물러나면) → [`act1_refugees_saved`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) · `data/dialogues/tithe_night.json:51`
+- 대화 [tithe_night/leonic_defy](../04_Dialogue_Database/tithe_night.md#node-leonic_defy) 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 (조건 [동행: leonic]; 설득(매력) DC 12 성공) → [`act1_refugees_saved`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) · `data/dialogues/tithe_night.json:36`
+- 대화 [tithe_night/stand_down](../04_Dialogue_Database/tithe_night.md#node-stand_down) 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지키는 걸로요.」 (설득(매력) DC 18 성공) → [`act1_refugees_saved`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) · `data/dialogues/tithe_night.json:59`
+- 대화 [tithe_night/fight](../04_Dialogue_Database/tithe_night.md#node-fight) 「그 줄 풀어. 두 번 말 안 해.」 (그 인물(대화 상대)이 쓰러지거나 물러나면) → [`act1_refugees_saved`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) · `data/dialogues/tithe_night.json:61`
 - [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) (조건 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`); `odric` 물러남(HP 25%)) → [`act1_refugees_saved`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) · `data/maps/vartan_march.json:403`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +250(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: alt, fight, king, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
@@ -137,7 +137,7 @@ flowchart TD
 
 조건: 깃발 `act1_refugees_given`
 
-- 대화 [tithe_night/given](../04_Dialogue_Database/tithe_night.md#node-given) 「좋아요. 이백에 하죠.」 → [`act1_refugees_given`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_given) · `data/dialogues/tithe_night.json:48`
+- 대화 [tithe_night/given](../04_Dialogue_Database/tithe_night.md#node-given) 「좋아요. 이백에 하죠.」 → [`act1_refugees_given`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_given) · `data/dialogues/tithe_night.json:58`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 금화 +200
 - 시뮬레이션에서 켜짐: dead, leave
 
@@ -149,7 +149,7 @@ flowchart TD
 
 조건: 깃발 `act1_odric_blackmailed`
 
-- 대화 [tithe_night/blackmail](../04_Dialogue_Database/tithe_night.md#node-blackmail) 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」 (조건 `tithe_ledger_found`; 위협(매력) DC 14 성공) → [`act1_odric_blackmailed`](../10_World_State_and_Flags/flags_abc.md#act1_odric_blackmailed) · `data/dialogues/tithe_night.json:50`
+- 대화 [tithe_night/blackmail](../04_Dialogue_Database/tithe_night.md#node-blackmail) 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」 (조건 `tithe_ledger_found`; 위협(매력) DC 14 성공) → [`act1_odric_blackmailed`](../10_World_State_and_Flags/flags_abc.md#act1_odric_blackmailed) · `data/dialogues/tithe_night.json:60`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 금화 +300
 - 시뮬레이션에서 켜짐: black
 
@@ -172,6 +172,9 @@ flowchart TD
 **`tithe_ledger_found`** (단계 ledger)
 
 - 대화 [camp_leonic_act1/greet](../04_Dialogue_Database/camp_leonic_act1.md#node-greet) 선택지 3 — 선택지 조건
+- 대화 [recruit_leonic/greet](../04_Dialogue_Database/recruit_leonic.md#node-greet) 선택지 6 — 선택지 조건
+- 대화 [recruit_leonic/after_saved](../04_Dialogue_Database/recruit_leonic.md#node-after_saved) 선택지 2 — 선택지 조건
+- 대화 [recruit_leonic/after_given](../04_Dialogue_Database/recruit_leonic.md#node-after_given) 선택지 1 — 선택지 조건
 - 대화 [tithe_night/greet](../04_Dialogue_Database/tithe_night.md#node-greet) 선택지 3 — 선택지 조건
 - 대화 [tithe_night/decide](../04_Dialogue_Database/tithe_night.md#node-decide) 선택지 2 — 선택지 조건
 - [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 맨 아래 서랍 `tithe_ledger_leonic` — 살펴보기 조건(꺼져 있어야 함)
@@ -183,6 +186,9 @@ flowchart TD
 - 대화 [calledan_odric/lost](../04_Dialogue_Database/calledan_odric.md#node-lost) 선택지 1 — 선택지 조건
 - 대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 5 — 선택지 조건
 - 대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건
+- 대화 [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) — 시작 노드 갈림(after_saved)
+- 대화 [recruit_leonic/ledger](../04_Dialogue_Database/recruit_leonic.md#node-ledger) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 대화 [recruit_leonic/ledger](../04_Dialogue_Database/recruit_leonic.md#node-ledger) 선택지 2 — 선택지 조건
 - 대화 [tithe_night](../04_Dialogue_Database/tithe_night.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 대화 [vartan_steward/greet](../04_Dialogue_Database/vartan_steward.md#node-greet) 선택지 4 — 선택지 조건
 - [호박 평원](../02_World_and_Maps/amber_fields.md)의 [할다](../03_NPC_Database/halda.md)(`halda`) — 인물·적 등장 조건
@@ -224,6 +230,10 @@ flowchart TD
 - 대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건
 - 대화 [eve_of_border/greet](../04_Dialogue_Database/eve_of_border.md#node-greet) 선택지 2 — 선택지 조건
 - 대화 [iren_convoy](../04_Dialogue_Database/iren_convoy.md) — 구역 진입 대화 조건
+- 대화 [iren_tithe/greet](../04_Dialogue_Database/iren_tithe.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 대화 [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) — 시작 노드 갈림(after_given)
+- 대화 [recruit_leonic/ledger](../04_Dialogue_Database/recruit_leonic.md#node-ledger) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 대화 [recruit_leonic/ledger](../04_Dialogue_Database/recruit_leonic.md#node-ledger) 선택지 2 — 선택지 조건
 - 대화 [tithe_night](../04_Dialogue_Database/tithe_night.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 대화 [vartan_steward/greet](../04_Dialogue_Database/vartan_steward.md#node-greet) 선택지 5 — 선택지 조건(꺼져 있어야 함)
 - 대화 [vartan_steward/greet](../04_Dialogue_Database/vartan_steward.md#node-greet) 선택지 6 — 선택지 조건
@@ -252,11 +262,7 @@ flowchart TD
 - [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [묶인 피난민](../03_NPC_Database/_groups.md#vartan_marchbound_refugee_0)(`bound_refugee_11`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 묶인 줄(북쪽) `rope_north` — 살펴보기 조건(꺼져 있어야 함)
 - [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 묶인 줄(가운데) `rope_middle` — 살펴보기 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 묶인 줄(남쪽) `rope_south` — 살펴보기 조건(꺼져 있어야 함)
-- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 살펴보기 마지막 장 `vs_page_given` — 살펴보기 조건
-- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 살펴보기 마지막 장 `vs_page_home` — 살펴보기 조건(꺼져 있어야 함)
-- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 살펴보기 마지막 장 `vs_page_saved` — 살펴보기 조건(꺼져 있어야 함)
-- 그 밖에 7곳 — [`act1_refugees_given`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_given)
+- 그 밖에 11곳 — [`act1_refugees_given`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_given)
 
 **`act1_odric_blackmailed`** (단계 blackmail)
 
@@ -266,6 +272,9 @@ flowchart TD
 - 대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건
 - 대화 [eve_of_border/greet](../04_Dialogue_Database/eve_of_border.md#node-greet) 선택지 3 — 선택지 조건
 - 대화 [isern_observatory_door](../04_Dialogue_Database/isern_observatory_door.md) — 구역 진입 대화 조건(꺼져 있어야 함)
+- 대화 [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) — 시작 노드 갈림(after_saved)
+- 대화 [recruit_leonic/ledger](../04_Dialogue_Database/recruit_leonic.md#node-ledger) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 대화 [recruit_leonic/ledger](../04_Dialogue_Database/recruit_leonic.md#node-ledger) 선택지 2 — 선택지 조건
 - 대화 [tithe_night](../04_Dialogue_Database/tithe_night.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 대화 [vartan_steward/greet](../04_Dialogue_Database/vartan_steward.md#node-greet) 선택지 5 — 선택지 조건
 - [호박 평원](../02_World_and_Maps/amber_fields.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel`) — 인물·적 등장 조건
@@ -297,10 +306,7 @@ flowchart TD
 - [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 살펴보기 빈 캠프 `vs_camp_saved` — 살펴보기 조건(꺼져 있어야 함)
 - [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 살펴보기 멈춘 저녁 `vs_camp_home` — 살펴보기 조건
 - 컷신 `vartan_tithe`([바르탄 영지](../02_World_and_Maps/vartan_march.md)) — 컷신 조건(꺼져 있어야 함)
-- 퀘스트 [경계를 넘어](../05_Quest_Database/mq_crossing.md) — 퀘스트 시작
-- 퀘스트 [미뤄진 헌납](../05_Quest_Database/sq_deferred_tithe.md) — 퀘스트 시작
-- 종 `bell_2` — 종소식 조건
-- 그 밖에 1곳 — [`act1_odric_blackmailed`](../10_World_State_and_Flags/flags_abc.md#act1_odric_blackmailed)
+- 그 밖에 4곳 — [`act1_odric_blackmailed`](../10_World_State_and_Flags/flags_abc.md#act1_odric_blackmailed)
 
 ## 다른 퀘스트와의 관계
 

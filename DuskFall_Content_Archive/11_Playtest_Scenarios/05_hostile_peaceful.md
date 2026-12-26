@@ -1,6 +1,6 @@
 # 적대와 평화
 
-시험 109개.
+시험 116개.
 
 ## HP-001 원장 세레이 담(abbess_serei): 싸우게 되는 길
 
@@ -245,7 +245,7 @@
 | 확인할 월드 상태 | 새 깃발 없음 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | bandit_toll 조건과 angry 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:83`<br>`data/dialogues/bandit_toll.json:23` |
+| 원본 | `data/maps/ashbrook_vale.json:91`<br>`data/dialogues/bandit_toll.json:23` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→angry (전투는 시작까지) |
 | 관련 문서 | [bandit_toll](../04_Dialogue_Database/bandit_toll.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -264,7 +264,7 @@
 | 확인할 월드 상태 | 새 깃발 없음 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | bandit_toll 조건과 fight 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:83`<br>`data/dialogues/bandit_toll.json:24` |
+| 원본 | `data/maps/ashbrook_vale.json:91`<br>`data/dialogues/bandit_toll.json:24` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→fight (전투는 시작까지) |
 | 관련 문서 | [bandit_toll](../04_Dialogue_Database/bandit_toll.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -283,7 +283,7 @@
 | 확인할 월드 상태 | `bandit_toll_passed` 켜짐 |
 | 후속 콘텐츠 | 대화 [bandit_toll](../04_Dialogue_Database/bandit_toll.md) — 시작 노드 갈림(settled) |
 | 실패 시 확인할 사항 | bandit_toll 조건과 let_pass 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:83`<br>`data/dialogues/bandit_toll.json:19` |
+| 원본 | `data/maps/ashbrook_vale.json:91`<br>`data/dialogues/bandit_toll.json:19` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→let_pass |
 | 관련 문서 | [bandit_toll](../04_Dialogue_Database/bandit_toll.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -302,7 +302,7 @@
 | 확인할 월드 상태 | `bandit_toll_passed` 켜짐<br>`tower_bluff` 켜짐 |
 | 후속 콘텐츠 | 대화 [bandit_toll](../04_Dialogue_Database/bandit_toll.md) — 시작 노드 갈림(settled)<br>대화 [tower_captain/greet](../04_Dialogue_Database/tower_captain.md#node-greet) 선택지 1 — 선택지 조건 |
 | 실패 시 확인할 사항 | bandit_toll 조건과 scared_pass 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:83`<br>`data/dialogues/bandit_toll.json:20` |
+| 원본 | `data/maps/ashbrook_vale.json:91`<br>`data/dialogues/bandit_toll.json:20` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→scared_pass |
 | 관련 문서 | [bandit_toll](../04_Dialogue_Database/bandit_toll.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -321,7 +321,7 @@
 | 확인할 월드 상태 | `bandit_toll_passed` 켜짐 |
 | 후속 콘텐츠 | 대화 [bandit_toll](../04_Dialogue_Database/bandit_toll.md) — 시작 노드 갈림(settled) |
 | 실패 시 확인할 사항 | bandit_toll 조건과 flee 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:83`<br>`data/dialogues/bandit_toll.json:21` |
+| 원본 | `data/maps/ashbrook_vale.json:91`<br>`data/dialogues/bandit_toll.json:21` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→flee |
 | 관련 문서 | [bandit_toll](../04_Dialogue_Database/bandit_toll.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -340,7 +340,7 @@
 | 확인할 월드 상태 | `bandit_toll_passed` 켜짐 |
 | 후속 콘텐츠 | 대화 [bandit_toll](../04_Dialogue_Database/bandit_toll.md) — 시작 노드 갈림(settled) |
 | 실패 시 확인할 사항 | bandit_toll 조건과 paid 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:83`<br>`data/dialogues/bandit_toll.json:22` |
+| 원본 | `data/maps/ashbrook_vale.json:91`<br>`data/dialogues/bandit_toll.json:22` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→paid |
 | 관련 문서 | [bandit_toll](../04_Dialogue_Database/bandit_toll.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -579,7 +579,7 @@
 | 테스트 ID | HP-031 |
 | 목적 | 브루나 오스케(bruna_high_priest): 싸우게 되는 길 |
 | 시작 조건 | 해시계탑 · 켜져 있어야 할 깃발: `bruna_voice_embraced`, `bruna_told_brewery` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=bruna_voice_embraced,bruna_told_brewery --goto=147,8 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=bruna_voice_embraced,bruna_told_brewery --goto=147,8 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 브루나 오스케에게 말을 건다.<br>이어지는 전투에서 이긴다. |
 | 대화 선택지 | greet → 1번 「양조장 이름이 뭐였죠?」 (판정 설득(매력) DC 15 — 실패) |
@@ -598,7 +598,7 @@
 | 테스트 ID | HP-032 |
 | 목적 | 브루나 오스케(bruna_high_priest): 싸우지 않는 길 |
 | 시작 조건 | 해시계탑 · 켜져 있어야 할 깃발: `bruna_voice_embraced`, `bruna_told_brewery` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=bruna_voice_embraced,bruna_told_brewery --goto=147,8 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=bruna_voice_embraced,bruna_told_brewery --goto=147,8 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 브루나 오스케에게 말을 건다. |
 | 대화 선택지 | greet → 1번 「양조장 이름이 뭐였죠?」 (판정 설득(매력) DC 15 — 성공) |
@@ -939,18 +939,18 @@
 | --- | --- |
 | 테스트 ID | HP-050 |
 | 목적 | 회색귀 두목 그루샥(goblin_toll): 싸우게 되는 길 |
-| 시작 조건 | 무너진 초소 · 켜져 있어야 할 깃발: 없음 |
-| 빠른 시작 | `godot --path . -- --map=fallen_watch --level=1 --create=0 --goto=14,22 --debug=1` |
+| 시작 조건 | 잿개울 골짜기 · 켜져 있어야 할 깃발: 없음 |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --goto=78,120 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
-| 행동 | 회색귀 두목 그루샥에게 말을 건다.<br>이어지는 전투에서 이긴다. |
+| 행동 | 회색귀 두목 그루샥에게 말을 건다.<br>이어지는 전투에서 이긴다.<br>상대는 HP 50%에서 물러난다(`grushak_ran`). 죽어야 켜지는 깃발은 그 HP에 닿기 전에 한 번에 쓰러뜨려야 확인된다. |
 | 대화 선택지 | greet → 1번 「우리끼리 싸워 봐야 둘 다 손해야. 그냥 보내 줘.」 (판정 설득(매력) DC 20(기본 15, 태도 hostile 보정) — 실패) |
 | 예상 결과 | angry 노드에 닿는다: 「「말 많다! 말은 못 먹는다! [shout]쳐라![/shout]」」<br>전투가 시작된다 |
 | 확인할 월드 상태 | 새 깃발 없음 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | goblin_toll 조건과 angry 노드의 효과를 본다 |
-| 원본 | `data/maps/fallen_watch.json:305`<br>`data/dialogues/goblin_toll.json:42` |
+| 원본 | `data/maps/ashbrook_vale.json:82`<br>`data/dialogues/goblin_toll.json:390` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→angry (전투는 시작까지) |
-| 관련 문서 | [goblin_toll](../04_Dialogue_Database/goblin_toll.md), [무너진 초소](../02_World_and_Maps/fallen_watch.md) |
+| 관련 문서 | [goblin_toll](../04_Dialogue_Database/goblin_toll.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
 ## HP-051 회색귀 두목 그루샥(goblin_toll): 싸우게 되는 길
 
@@ -958,18 +958,18 @@
 | --- | --- |
 | 테스트 ID | HP-051 |
 | 목적 | 회색귀 두목 그루샥(goblin_toll): 싸우게 되는 길 |
-| 시작 조건 | 무너진 초소 · 켜져 있어야 할 깃발: 없음 |
-| 빠른 시작 | `godot --path . -- --map=fallen_watch --level=1 --create=0 --goto=14,22 --debug=1` |
+| 시작 조건 | 잿개울 골짜기 · 켜져 있어야 할 깃발: 없음 |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --goto=78,120 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
-| 행동 | 회색귀 두목 그루샥에게 말을 건다.<br>이어지는 전투에서 이긴다. |
+| 행동 | 회색귀 두목 그루샥에게 말을 건다.<br>이어지는 전투에서 이긴다.<br>상대는 HP 50%에서 물러난다(`grushak_ran`). 죽어야 켜지는 깃발은 그 HP에 닿기 전에 한 번에 쓰러뜨려야 확인된다. |
 | 대화 선택지 | greet → 7번 「금화 대신 칼을 주지.」 |
 | 예상 결과 | fight 노드에 닿는다: 「「[grin]좋다! 이긴 쪽이 진 쪽 짐 다 먹는다![/grin]」」<br>전투가 시작된다 |
 | 확인할 월드 상태 | 새 깃발 없음 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | goblin_toll 조건과 fight 노드의 효과를 본다 |
-| 원본 | `data/maps/fallen_watch.json:305`<br>`data/dialogues/goblin_toll.json:43` |
+| 원본 | `data/maps/ashbrook_vale.json:82`<br>`data/dialogues/goblin_toll.json:403` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→fight (전투는 시작까지) |
-| 관련 문서 | [goblin_toll](../04_Dialogue_Database/goblin_toll.md), [무너진 초소](../02_World_and_Maps/fallen_watch.md) |
+| 관련 문서 | [goblin_toll](../04_Dialogue_Database/goblin_toll.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
 ## HP-052 회색귀 두목 그루샥(goblin_toll): 싸우지 않는 길
 
@@ -977,18 +977,18 @@
 | --- | --- |
 | 테스트 ID | HP-052 |
 | 목적 | 회색귀 두목 그루샥(goblin_toll): 싸우지 않는 길 |
-| 시작 조건 | 무너진 초소 · 켜져 있어야 할 깃발: `goblin_starving` |
-| 빠른 시작 | `godot --path . -- --map=fallen_watch --level=1 --create=0 --flags=goblin_starving --goto=14,22 --debug=1` |
+| 시작 조건 | 잿개울 골짜기 · 켜져 있어야 할 깃발: `goblin_starving` |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --flags=goblin_starving --goto=78,120 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 회색귀 두목 그루샥에게 말을 건다. |
 | 대화 선택지 | greet → 3번 「너희, 며칠 굶었지?」<br>hungry → 1번 「상자를 열면 반은 너희 거야. 대신 길을 비켜.」 (판정 설득(매력) DC 10 — 성공) |
 | 예상 결과 | deal 노드에 닿는다: 「「[surprise]반? 진짜 반? …약속이다, 키 큰 것. 약속 깨면 우리가 네 신발을 먹는다.[/surprise]」」 |
 | 확인할 월드 상태 | `goblin_toll_passed` 켜짐<br>`goblins_fed_watch` 켜짐 |
-| 후속 콘텐츠 | 대화 [goblin_toll](../04_Dialogue_Database/goblin_toll.md) — 시작 노드 갈림(settled)<br>대화 [greyear_hollow/greet](../04_Dialogue_Database/greyear_hollow.md#node-greet) 선택지 1 — 선택지 조건<br>사건 장부 `d_goblins_fed_watch` — 사건 장부 |
+| 후속 콘텐츠 | 대화 [goblin_toll](../04_Dialogue_Database/goblin_toll.md) — 시작 노드 갈림(settled)<br>꺼짐: 대화 [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) — 시작 노드 갈림(standoff)<br>대화 [greyear_hollow/greet](../04_Dialogue_Database/greyear_hollow.md#node-greet) 선택지 1 — 선택지 조건<br>사건 장부 `d_goblins_fed_watch` — 사건 장부 |
 | 실패 시 확인할 사항 | goblin_toll 조건과 deal 노드의 효과를 본다 |
-| 원본 | `data/maps/fallen_watch.json:305`<br>`data/dialogues/goblin_toll.json:34` |
+| 원본 | `data/maps/ashbrook_vale.json:82`<br>`data/dialogues/goblin_toll.json:263` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→hungry→deal |
-| 관련 문서 | [goblin_toll](../04_Dialogue_Database/goblin_toll.md), [무너진 초소](../02_World_and_Maps/fallen_watch.md) |
+| 관련 문서 | [goblin_toll](../04_Dialogue_Database/goblin_toll.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
 ## HP-053 회색귀 두목 그루샥(goblin_toll): 싸우지 않는 길
 
@@ -996,18 +996,18 @@
 | --- | --- |
 | 테스트 ID | HP-053 |
 | 목적 | 회색귀 두목 그루샥(goblin_toll): 싸우지 않는 길 |
-| 시작 조건 | 무너진 초소 · 켜져 있어야 할 깃발: `goblin_starving` |
-| 빠른 시작 | `godot --path . -- --map=fallen_watch --level=1 --create=0 --flags=goblin_starving --goto=14,22 --debug=1` |
+| 시작 조건 | 잿개울 골짜기 · 켜져 있어야 할 깃발: `goblin_starving` |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --flags=goblin_starving --goto=78,120 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 회색귀 두목 그루샥에게 말을 건다. |
 | 대화 선택지 | greet → 3번 「너희, 며칠 굶었지?」<br>hungry → 2번 「내 식량 나눠 줄게. 지금, 여기서.」 |
 | 예상 결과 | fed 노드에 닿는다: 「고블린들이 두 손으로 빵을 받아 듭니다. 그중 한 마리가 울음을 터뜨리자 그루샥이 녀석의 뒤통수를 때립니다. 「울지 마, 멍청아. …지나가라. 」 |
 | 확인할 월드 상태 | `goblin_toll_passed` 켜짐<br>`goblins_fed_watch` 켜짐 |
-| 후속 콘텐츠 | 대화 [goblin_toll](../04_Dialogue_Database/goblin_toll.md) — 시작 노드 갈림(settled)<br>대화 [greyear_hollow/greet](../04_Dialogue_Database/greyear_hollow.md#node-greet) 선택지 1 — 선택지 조건<br>사건 장부 `d_goblins_fed_watch` — 사건 장부 |
+| 후속 콘텐츠 | 대화 [goblin_toll](../04_Dialogue_Database/goblin_toll.md) — 시작 노드 갈림(settled)<br>꺼짐: 대화 [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) — 시작 노드 갈림(standoff)<br>대화 [greyear_hollow/greet](../04_Dialogue_Database/greyear_hollow.md#node-greet) 선택지 1 — 선택지 조건<br>사건 장부 `d_goblins_fed_watch` — 사건 장부 |
 | 실패 시 확인할 사항 | goblin_toll 조건과 fed 노드의 효과를 본다 |
-| 원본 | `data/maps/fallen_watch.json:305`<br>`data/dialogues/goblin_toll.json:35` |
+| 원본 | `data/maps/ashbrook_vale.json:82`<br>`data/dialogues/goblin_toll.json:284` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→hungry→fed |
-| 관련 문서 | [goblin_toll](../04_Dialogue_Database/goblin_toll.md), [무너진 초소](../02_World_and_Maps/fallen_watch.md) |
+| 관련 문서 | [goblin_toll](../04_Dialogue_Database/goblin_toll.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
 ## HP-054 회색귀 두목 그루샥(goblin_toll): 싸우지 않는 길
 
@@ -1015,18 +1015,18 @@
 | --- | --- |
 | 테스트 ID | HP-054 |
 | 목적 | 회색귀 두목 그루샥(goblin_toll): 싸우지 않는 길 |
-| 시작 조건 | 무너진 초소 · 켜져 있어야 할 깃발: 없음 |
-| 빠른 시작 | `godot --path . -- --map=fallen_watch --level=1 --create=0 --goto=14,22 --debug=1` |
+| 시작 조건 | 잿개울 골짜기 · 켜져 있어야 할 깃발: 없음 |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --goto=78,120 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 회색귀 두목 그루샥에게 말을 건다. |
 | 대화 선택지 | greet → 1번 「우리끼리 싸워 봐야 둘 다 손해야. 그냥 보내 줘.」 (판정 설득(매력) DC 20(기본 15, 태도 hostile 보정) — 성공) |
 | 예상 결과 | let_pass 노드에 닿는다: 「「…좋다. 오늘만이다. 내일 오면 또 받는다.」」 |
 | 확인할 월드 상태 | `goblin_toll_passed` 켜짐 |
-| 후속 콘텐츠 | 대화 [goblin_toll](../04_Dialogue_Database/goblin_toll.md) — 시작 노드 갈림(settled) |
+| 후속 콘텐츠 | 대화 [goblin_toll](../04_Dialogue_Database/goblin_toll.md) — 시작 노드 갈림(settled)<br>꺼짐: 대화 [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) — 시작 노드 갈림(standoff) |
 | 실패 시 확인할 사항 | goblin_toll 조건과 let_pass 노드의 효과를 본다 |
-| 원본 | `data/maps/fallen_watch.json:305`<br>`data/dialogues/goblin_toll.json:36` |
+| 원본 | `data/maps/ashbrook_vale.json:82`<br>`data/dialogues/goblin_toll.json:309` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→let_pass |
-| 관련 문서 | [goblin_toll](../04_Dialogue_Database/goblin_toll.md), [무너진 초소](../02_World_and_Maps/fallen_watch.md) |
+| 관련 문서 | [goblin_toll](../04_Dialogue_Database/goblin_toll.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
 ## HP-055 회색귀 두목 그루샥(goblin_toll): 싸우지 않는 길
 
@@ -1034,18 +1034,18 @@
 | --- | --- |
 | 테스트 ID | HP-055 |
 | 목적 | 회색귀 두목 그루샥(goblin_toll): 싸우지 않는 길 |
-| 시작 조건 | 무너진 초소 · 켜져 있어야 할 깃발: `goblin_bluffing` |
-| 빠른 시작 | `godot --path . -- --map=fallen_watch --level=1 --create=0 --flags=goblin_bluffing --goto=14,22 --debug=1` |
+| 시작 조건 | 잿개울 골짜기 · 켜져 있어야 할 깃발: `goblin_bluffing` |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --flags=goblin_bluffing --goto=78,120 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 회색귀 두목 그루샥에게 말을 건다. |
 | 대화 선택지 | greet → 2번 「덤불에 숨은 놈까지 다 해도 몇 안 되잖아. 비켜.」 (판정 위협(매력) DC 12 — 성공) |
-| 예상 결과 | flee 노드에 닿는다: 「고블린들이 슬금슬금 물러납니다. 그런데 한 놈이 동굴 쪽 바위 턱을 힐끔 올려다보다가 그루샥에게 발등을 밟힙니다. 거기 뭔가 있는 모양입니다. 」 |
-| 확인할 월드 상태 | `goblin_toll_passed` 켜짐<br>`knows_cave_ledge` 켜짐 |
-| 후속 콘텐츠 | 대화 [goblin_toll](../04_Dialogue_Database/goblin_toll.md) — 시작 노드 갈림(settled)<br>[무너진 초소](../02_World_and_Maps/fallen_watch.md) 맵 변화 `knows_cave_ledge` — 맵 변화: mark |
+| 예상 결과 | flee 노드에 닿는다: 「고블린들이 슬금슬금 물러납니다. 그런데 한 놈이 동쪽 덤불을 힐끔 돌아보다가 그루샥에게 발등을 밟힙니다. 거기 뭔가 있는 모양입니다. 「[war」 |
+| 확인할 월드 상태 | `goblin_toll_passed` 켜짐<br>`knows_brush_goblin` 켜짐 |
+| 후속 콘텐츠 | 대화 [goblin_toll](../04_Dialogue_Database/goblin_toll.md) — 시작 노드 갈림(settled)<br>꺼짐: 대화 [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) — 시작 노드 갈림(standoff)<br>[잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 맵 변화 `knows_brush_goblin` — 맵 변화: mark |
 | 실패 시 확인할 사항 | goblin_toll 조건과 flee 노드의 효과를 본다 |
-| 원본 | `data/maps/fallen_watch.json:305`<br>`data/dialogues/goblin_toll.json:37` |
+| 원본 | `data/maps/ashbrook_vale.json:82`<br>`data/dialogues/goblin_toll.json:326` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→flee |
-| 관련 문서 | [goblin_toll](../04_Dialogue_Database/goblin_toll.md), [무너진 초소](../02_World_and_Maps/fallen_watch.md) |
+| 관련 문서 | [goblin_toll](../04_Dialogue_Database/goblin_toll.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
 ## HP-056 회색귀 두목 그루샥(goblin_toll): 싸우지 않는 길
 
@@ -1053,18 +1053,18 @@
 | --- | --- |
 | 테스트 ID | HP-056 |
 | 목적 | 회색귀 두목 그루샥(goblin_toll): 싸우지 않는 길 |
-| 시작 조건 | 무너진 초소 · 켜져 있어야 할 깃발: 없음 |
-| 빠른 시작 | `godot --path . -- --map=fallen_watch --level=1 --create=0 --goto=14,22 --debug=1` |
+| 시작 조건 | 잿개울 골짜기 · 켜져 있어야 할 깃발: 없음 |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --goto=78,120 --debug=1` |
 | 필요한 캐릭터·아이템 | 금화 20 |
 | 행동 | 회색귀 두목 그루샥에게 말을 건다. |
 | 대화 선택지 | greet → 6번 「자, 20닢. 세어 봐. (금화 20닢)」 |
 | 예상 결과 | paid 노드에 닿는다: 「「[grin]히히. 진짜 금이다. 지나가라. 신발은 봐준다.[/grin]」」 |
 | 확인할 월드 상태 | `goblin_toll_passed` 켜짐 |
-| 후속 콘텐츠 | 대화 [goblin_toll](../04_Dialogue_Database/goblin_toll.md) — 시작 노드 갈림(settled) |
+| 후속 콘텐츠 | 대화 [goblin_toll](../04_Dialogue_Database/goblin_toll.md) — 시작 노드 갈림(settled)<br>꺼짐: 대화 [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) — 시작 노드 갈림(standoff) |
 | 실패 시 확인할 사항 | goblin_toll 조건과 paid 노드의 효과를 본다 |
-| 원본 | `data/maps/fallen_watch.json:305`<br>`data/dialogues/goblin_toll.json:41` |
+| 원본 | `data/maps/ashbrook_vale.json:82`<br>`data/dialogues/goblin_toll.json:369` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→paid |
-| 관련 문서 | [goblin_toll](../04_Dialogue_Database/goblin_toll.md), [무너진 초소](../02_World_and_Maps/fallen_watch.md) |
+| 관련 문서 | [goblin_toll](../04_Dialogue_Database/goblin_toll.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
 ## HP-057 회색귀 두목 그루샥(goblin_toll): 싸우지 않는 길
 
@@ -1072,18 +1072,18 @@
 | --- | --- |
 | 테스트 ID | HP-057 |
 | 목적 | 회색귀 두목 그루샥(goblin_toll): 싸우지 않는 길 |
-| 시작 조건 | 무너진 초소 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `tl_short_said` |
-| 빠른 시작 | `godot --path . -- --map=fallen_watch --level=1 --create=0 --goto=14,22 --debug=1` |
+| 시작 조건 | 잿개울 골짜기 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `tl_short_said` |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --goto=78,120 --debug=1` |
 | 필요한 캐릭터·아이템 | ([종족: gnome] 또는 [종족: halfling] 또는 [종족: dwarf])<br>금화 10 |
 | 행동 | 회색귀 두목 그루샥에게 말을 건다. |
 | 대화 선택지 | greet → 10번 「나도 키 큰 것들 사이에서 살아. 하루 종일 무릎만 보면서.」<br>tl_short → 1번 「(금화를 꺼낸다)」 |
 | 예상 결과 | tl_short_paid 노드에 닿는다: 「「[grin]히히. 키 작은 것끼리는 속이는 거 아니다. 한 닢은 도로 가져가라.[/grin]」」 |
 | 확인할 월드 상태 | `goblin_toll_passed` 켜짐 |
-| 후속 콘텐츠 | 대화 [goblin_toll](../04_Dialogue_Database/goblin_toll.md) — 시작 노드 갈림(settled) |
+| 후속 콘텐츠 | 대화 [goblin_toll](../04_Dialogue_Database/goblin_toll.md) — 시작 노드 갈림(settled)<br>꺼짐: 대화 [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) — 시작 노드 갈림(standoff) |
 | 실패 시 확인할 사항 | goblin_toll 조건과 tl_short_paid 노드의 효과를 본다 |
-| 원본 | `data/maps/fallen_watch.json:305`<br>`data/dialogues/goblin_toll.json:55` |
+| 원본 | `data/maps/ashbrook_vale.json:82`<br>`data/dialogues/goblin_toll.json:498` |
 | 미리 돌려 본 결과 | 직업·종족·소지품 조건이 있어 시험 파티로는 끝까지 확인하지 못했다 |
-| 관련 문서 | [goblin_toll](../04_Dialogue_Database/goblin_toll.md), [무너진 초소](../02_World_and_Maps/fallen_watch.md) |
+| 관련 문서 | [goblin_toll](../04_Dialogue_Database/goblin_toll.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
 ## HP-058 이야기꾼 니브(greyear_hollow): 싸우게 되는 길
 
@@ -1100,7 +1100,7 @@
 | 확인할 월드 상태 | `goblins_slain` 켜짐(이긴 뒤) |
 | 후속 콘텐츠 | [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_0`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_1`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_2`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_3`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 굶어 쓰러진 자리 `starved_camp` — 살펴보기 조건<br>종 `bell_2` — 종소식 조건 |
 | 실패 시 확인할 사항 | greyear_hollow 조건과 fight 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:86`<br>`data/dialogues/greyear_hollow.json:49` |
+| 원본 | `data/maps/ashbrook_vale.json:93`<br>`data/dialogues/greyear_hollow.json:49` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→fight (전투는 시작까지) |
 | 관련 문서 | [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -1117,9 +1117,9 @@
 | 대화 선택지 | greet → 5번 「남쪽에 불탄 농가가 비어 있어요. 거기라면 살 수 있을 거예요.」 (판정 설득(매력) DC 15 — 성공) |
 | 예상 결과 | resettle 노드에 닿는다: 「「[wary]…지붕이 있나? 땅 밑에 그늘이 있나?[/wary]」 니브가 아기들 머릿수를 셉니다. 빠뜨린 아이가 있을까 봐 처음부터 한 번 더 」 |
 | 확인할 월드 상태 | `goblins_resettled` 켜짐 |
-| 후속 콘텐츠 | 대화 [calledan_inn_halda/greet](../04_Dialogue_Database/calledan_inn_halda.md#node-greet) 선택지 4 — 선택지 조건<br>대화 [calledan_inn_merchant/greet](../04_Dialogue_Database/calledan_inn_merchant.md#node-greet) 선택지 4 — 선택지 조건<br>대화 [calledan_inn_orel/greet](../04_Dialogue_Database/calledan_inn_orel.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md) — 시작 노드 갈림(settled)<br>[잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [고블린 전사](../03_NPC_Database/_groups.md#ashbrook_valefarm_settler_a)(`farm_settler_a`) — 인물·적 등장 조건<br>[잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [고블린 전사](../03_NPC_Database/_groups.md#ashbrook_valefarm_settler_a)(`farm_settler_b`) — 인물·적 등장 조건<br>그 밖의 7곳은 깃발 문서에 있다 |
+| 후속 콘텐츠 | 대화 [calledan_inn_halda/greet](../04_Dialogue_Database/calledan_inn_halda.md#node-greet) 선택지 4 — 선택지 조건<br>대화 [calledan_inn_merchant/greet](../04_Dialogue_Database/calledan_inn_merchant.md#node-greet) 선택지 4 — 선택지 조건<br>대화 [calledan_inn_orel/greet](../04_Dialogue_Database/calledan_inn_orel.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md) — 시작 노드 갈림(settled)<br>대화 [recruit_bruna/terms](../04_Dialogue_Database/recruit_bruna.md#node-terms) 선택지 2 — 선택지 조건<br>대화 [recruit_bruna/waiting](../04_Dialogue_Database/recruit_bruna.md#node-waiting) 선택지 4 — 선택지 조건<br>그 밖의 9곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | greyear_hollow 조건과 resettle 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:86`<br>`data/dialogues/greyear_hollow.json:35` |
+| 원본 | `data/maps/ashbrook_vale.json:93`<br>`data/dialogues/greyear_hollow.json:35` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→resettle |
 | 관련 문서 | [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -1138,7 +1138,7 @@
 | 확인할 월드 상태 | `goblins_sold` 켜짐 |
 | 후속 콘텐츠 | 대화 [abbess_serei/shelter](../04_Dialogue_Database/abbess_serei.md#node-shelter) 선택지 3 — 선택지 조건<br>대화 [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md) — 시작 노드 갈림(settled)<br>[저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 살펴보기 줄 끝의 작은 형체들 `greyears_frozen` — 살펴보기 조건<br>[바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [사슬에 묶인 회색귀](../03_NPC_Database/_groups.md#vartan_marchchained_greyear_0)(`chained_greyear_0`) — 인물·적 등장 조건<br>[바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [사슬에 묶인 회색귀](../03_NPC_Database/_groups.md#vartan_marchchained_greyear_0)(`chained_greyear_1`) — 인물·적 등장 조건<br>[바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [사슬에 묶인 회색귀](../03_NPC_Database/_groups.md#vartan_marchchained_greyear_0)(`chained_greyear_2`) — 인물·적 등장 조건<br>그 밖의 4곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | greyear_hollow 조건과 sold 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:86`<br>`data/dialogues/greyear_hollow.json:44` |
+| 원본 | `data/maps/ashbrook_vale.json:93`<br>`data/dialogues/greyear_hollow.json:44` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→sold_offer→sold |
 | 관련 문서 | [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -1157,7 +1157,7 @@
 | 확인할 월드 상태 | `goblins_scattered` 켜짐 |
 | 후속 콘텐츠 | 대화 [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md) — 시작 노드 갈림(settled)<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_0`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_1`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_2`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_3`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 굶어 쓰러진 자리 `starved_camp` — 살펴보기 조건<br>그 밖의 1곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | greyear_hollow 조건과 scatter 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:86`<br>`data/dialogues/greyear_hollow.json:48` |
+| 원본 | `data/maps/ashbrook_vale.json:93`<br>`data/dialogues/greyear_hollow.json:48` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→scatter |
 | 관련 문서 | [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -1290,7 +1290,7 @@
 | 확인할 월드 상태 | 새 깃발 없음 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | iren_shelter_guard 조건과 blocked 노드의 효과를 본다 |
-| 원본 | `data/dialogues/iren_shelter_guard.json:5`<br>`data/dialogues/iren_shelter_guard.json:96` |
+| 원본 | `data/dialogues/iren_shelter_guard.json:7`<br>`data/dialogues/iren_shelter_guard.json:20` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→blocked (전투는 시작까지) |
 | 관련 문서 | [iren_shelter_guard](../04_Dialogue_Database/iren_shelter_guard.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 
@@ -1309,7 +1309,7 @@
 | 확인할 월드 상태 | `iren_withdrew` 켜짐 |
 | 후속 콘텐츠 | 대화 [iren_hospice](../04_Dialogue_Database/iren_hospice.md) — 구역 진입 대화 조건<br>대화 [vesperon_last/q2](../04_Dialogue_Database/vesperon_last.md#node-q2) 선택지 4 — 선택지 조건<br>꺼짐: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren_guard`) — 인물·적 등장 조건<br>[저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건<br>꺼짐: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건<br>꺼짐: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [저녁의 집 수사](../03_NPC_Database/_groups.md#vartan_marchtithe_monk_0)(`tithe_monk_0`) — 인물·적 등장 조건 |
 | 실패 시 확인할 사항 | iren_shelter_guard 조건과 stood_aside 노드의 효과를 본다 |
-| 원본 | `data/dialogues/iren_shelter_guard.json:5`<br>`data/dialogues/iren_shelter_guard.json:78` |
+| 원본 | `data/dialogues/iren_shelter_guard.json:7`<br>`data/dialogues/iren_shelter_guard.json:19` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→stood_aside |
 | 관련 문서 | [iren_shelter_guard](../04_Dialogue_Database/iren_shelter_guard.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 
@@ -1328,7 +1328,7 @@
 | 확인할 월드 상태 | 새 깃발 없음. 상대가 적으로 바뀌지 않는다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | iren_shelter_guard 조건과 leave 노드의 효과를 본다 |
-| 원본 | `data/dialogues/iren_shelter_guard.json:5`<br>`data/dialogues/iren_shelter_guard.json:109` |
+| 원본 | `data/dialogues/iren_shelter_guard.json:7`<br>`data/dialogues/iren_shelter_guard.json:21` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→leave |
 | 관련 문서 | [iren_shelter_guard](../04_Dialogue_Database/iren_shelter_guard.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 
@@ -1655,11 +1655,144 @@
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→yield |
 | 관련 문서 | [osrel](../04_Dialogue_Database/osrel.md), [옛 천문관](../02_World_and_Maps/old_observatory.md) |
 
-## HP-088 사이라 벨(sayra_last): 싸우게 되는 길
+## HP-088 브루나 오스케(recruit_bruna): 싸우게 되는 길
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | HP-088 |
+| 목적 | 브루나 오스케(recruit_bruna): 싸우게 되는 길 |
+| 시작 조건 | 잿개울 골짜기 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `bruna_at_march`, `bruna_fight_together` |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --goto=64,112 --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 브루나 오스케에게 말을 건다.<br>이어지는 전투에서 이긴다. |
+| 대화 선택지 | greet → 5번 「손이 모자라 보이는데, 도울 일 있어요?」<br>help → 1번 「같이 막을게요.」 |
+| 예상 결과 | fight_prep 노드에 닿는다: 「「고마워요, 진짜로. 무덤 사이에 서지 말고 길 쪽에서 받아요, 발목 잡히니까. 기름 등잔은 내 거니까 깨도 돼요. 저 사람들도 불은 싫어하거든」<br>전투가 시작된다 |
+| 확인할 월드 상태 | `bruna_fight_together` 켜짐(대화 때) |
+| 후속 콘텐츠 | 대화 [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) — 시작 노드 갈림(still_up)<br>꺼짐: 대화 [recruit_bruna/greet](../04_Dialogue_Database/recruit_bruna.md#node-greet) 선택지 3 — 선택지 조건<br>꺼짐: 대화 [recruit_bruna/greet](../04_Dialogue_Database/recruit_bruna.md#node-greet) 선택지 5 — 선택지 조건<br>꺼짐: 대화 [recruit_bruna/who](../04_Dialogue_Database/recruit_bruna.md#node-who) 선택지 2 — 선택지 조건<br>꺼짐: 대화 [recruit_bruna/graves](../04_Dialogue_Database/recruit_bruna.md#node-graves) 선택지 1 — 선택지 조건<br>[잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [일어선 피난민](../03_NPC_Database/_groups.md#ashbrook_valeshrine_dead_a)(`shrine_dead_a`) — 인물·적 등장 조건<br>그 밖의 19곳은 깃발 문서에 있다 |
+| 실패 시 확인할 사항 | recruit_bruna 조건과 fight_prep 노드의 효과를 본다 |
+| 원본 | `data/maps/ashbrook_vale.json:102`<br>`data/dialogues/recruit_bruna.json:40` |
+| 미리 돌려 본 결과 | 엔진에서 확인: greet→help→fight_prep (전투는 시작까지) |
+| 관련 문서 | [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
+
+## HP-089 브루나 오스케(recruit_bruna): 싸우게 되는 길
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | HP-089 |
+| 목적 | 브루나 오스케(recruit_bruna): 싸우게 되는 길 |
+| 시작 조건 | 잿개울 골짜기 · 켜져 있어야 할 깃발: `knows_olune` · 꺼져 있어야 할 깃발: `bruna_at_march`, `bruna_fight_together` |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --flags=knows_olune --goto=64,112 --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 브루나 오스케에게 말을 건다.<br>이어지는 전투에서 이긴다. |
+| 대화 선택지 | greet → 3번 「올루네의 사제시죠? 그 노래, 저도 같이 부를게요.」<br>song_offer → 1번 「(노래를 따라 부른다)」 (판정 종교(지능) DC 13 — 실패) |
+| 예상 결과 | song_fail 노드에 닿는다: 「노래가 엇나가고, 흙 아래에서 손 하나가 불쑥 올라옵니다. 「[surprise]아이고, 형씨, 누워. 누우라니까! …안 눕네. 괜찮아요, 원래 」<br>전투가 시작된다 |
+| 확인할 월드 상태 | `bruna_fight_together` 켜짐(대화 때) |
+| 후속 콘텐츠 | 대화 [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) — 시작 노드 갈림(still_up)<br>꺼짐: 대화 [recruit_bruna/greet](../04_Dialogue_Database/recruit_bruna.md#node-greet) 선택지 3 — 선택지 조건<br>꺼짐: 대화 [recruit_bruna/greet](../04_Dialogue_Database/recruit_bruna.md#node-greet) 선택지 5 — 선택지 조건<br>꺼짐: 대화 [recruit_bruna/who](../04_Dialogue_Database/recruit_bruna.md#node-who) 선택지 2 — 선택지 조건<br>꺼짐: 대화 [recruit_bruna/graves](../04_Dialogue_Database/recruit_bruna.md#node-graves) 선택지 1 — 선택지 조건<br>[잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [일어선 피난민](../03_NPC_Database/_groups.md#ashbrook_valeshrine_dead_a)(`shrine_dead_a`) — 인물·적 등장 조건<br>그 밖의 19곳은 깃발 문서에 있다 |
+| 실패 시 확인할 사항 | recruit_bruna 조건과 song_fail 노드의 효과를 본다 |
+| 원본 | `data/maps/ashbrook_vale.json:102`<br>`data/dialogues/recruit_bruna.json:49` |
+| 미리 돌려 본 결과 | 엔진에서 확인: greet→song_offer→song_fail (전투는 시작까지) |
+| 관련 문서 | [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
+
+## HP-090 브루나 오스케(recruit_bruna): 싸우지 않는 길
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | HP-090 |
+| 목적 | 브루나 오스케(recruit_bruna): 싸우지 않는 길 |
+| 시작 조건 | 잿개울 골짜기 · 켜져 있어야 할 깃발: `bruna_fight_together` · 꺼져 있어야 할 깃발: `bruna_at_march` |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --flags=bruna_fight_together --goto=64,112 --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 브루나 오스케에게 말을 건다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | still_up 노드에 닿는다: 「「[shout]아직이에요![/shout] 저기 아직 서 있잖아요. 얘기는 다 눕히고 해요, 다 눕히고.」」 |
+| 확인할 월드 상태 | 새 깃발 없음. 상대가 적으로 바뀌지 않는다 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | recruit_bruna 조건과 still_up 노드의 효과를 본다 |
+| 원본 | `data/maps/ashbrook_vale.json:102`<br>`data/dialogues/recruit_bruna.json:50` |
+| 미리 돌려 본 결과 | 엔진에서 확인: still_up |
+| 관련 문서 | [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
+
+## HP-091 브루나 오스케(recruit_bruna): 싸우지 않는 길
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | HP-091 |
+| 목적 | 브루나 오스케(recruit_bruna): 싸우지 않는 길 |
+| 시작 조건 | 잿개울 골짜기 · 켜져 있어야 할 깃발: `bruna_asked`, `bruna_names_found` · 꺼져 있어야 할 깃발: `bruna_at_march`, `bruna_names_given` |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --flags=bruna_asked,bruna_names_found --goto=64,112 --debug=1` |
+| 필요한 캐릭터·아이템 | [마음이 상함(호감 0 미만): bruna] |
+| 행동 | 브루나 오스케에게 말을 건다. |
+| 대화 선택지 | waiting → 3번 「이름을 찾았어요. 다리 통행세 판에 적혀 있었어요. 여섯 다.」 |
+| 예상 결과 | names_cold 노드에 닿는다: 「브루나는 이름 여섯을 다 받아 적고, 한 사람씩 불러 줍니다. 다 끝나고 나서야 당신을 봅니다. 「[sad]고마워요. 이건 진심이에요. 근데 같」 |
+| 확인할 월드 상태 | `bruna_names_given` 켜짐 |
+| 후속 콘텐츠 | 꺼짐: 대화 [recruit_bruna/ask](../04_Dialogue_Database/recruit_bruna.md#node-ask) 선택지 3 — 선택지 조건<br>꺼짐: 대화 [recruit_bruna/terms](../04_Dialogue_Database/recruit_bruna.md#node-terms) 선택지 1 — 선택지 조건<br>꺼짐: 대화 [recruit_bruna/terms](../04_Dialogue_Database/recruit_bruna.md#node-terms) 선택지 2 — 선택지 조건<br>대화 [recruit_bruna/waiting](../04_Dialogue_Database/recruit_bruna.md#node-waiting) — 조건부 대사<br>대화 [recruit_bruna/waiting](../04_Dialogue_Database/recruit_bruna.md#node-waiting) 선택지 1 — 선택지 조건<br>꺼짐: 대화 [recruit_bruna/waiting](../04_Dialogue_Database/recruit_bruna.md#node-waiting) 선택지 2 — 선택지 조건<br>그 밖의 4곳은 깃발 문서에 있다 |
+| 실패 시 확인할 사항 | recruit_bruna 조건과 names_cold 노드의 효과를 본다 |
+| 원본 | `data/maps/ashbrook_vale.json:102`<br>`data/dialogues/recruit_bruna.json:86` |
+| 미리 돌려 본 결과 | 직업·종족·소지품 조건이 있어 시험 파티로는 끝까지 확인하지 못했다 |
+| 관련 문서 | [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
+
+## HP-092 토르방 하르크(recruit_torvan): 싸우게 되는 길
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | HP-092 |
+| 목적 | 토르방 하르크(recruit_torvan): 싸우게 되는 길 |
+| 시작 조건 | 잿개울 골짜기 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `torvan_recruited`, `torvan_at_march`, `goblin_toll_passed`, `dead_grushak`, `grushak_ran` |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --goto=79,125 --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 토르방 하르크에게 말을 건다.<br>이어지는 전투에서 이긴다. |
+| 대화 선택지 | standoff → 1번 「혼자서 넷을요? 같이 칠게요.」 |
+| 예상 결과 | fight 노드에 닿는다: 「남자가 처음으로 당신을 곁눈질합니다. 「왼쪽을 맡아라. [stern]내 앞으로는 나오지 말고.[/stern]」」<br>전투가 시작된다 |
+| 확인할 월드 상태 | 새 깃발 없음 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | recruit_torvan 조건과 fight 노드의 효과를 본다 |
+| 원본 | `data/maps/ashbrook_vale.json:80`<br>`data/dialogues/recruit_torvan.json:15` |
+| 미리 돌려 본 결과 | 엔진에서 확인: standoff→fight (전투는 시작까지) |
+| 관련 문서 | [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
+
+## HP-093 토르방 하르크(recruit_torvan): 싸우지 않는 길
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | HP-093 |
+| 목적 | 토르방 하르크(recruit_torvan): 싸우지 않는 길 |
+| 시작 조건 | 잿개울 골짜기 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `torvan_recruited`, `torvan_at_march`, `goblin_toll_passed`, `dead_grushak`, `grushak_ran` |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --goto=79,125 --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 토르방 하르크에게 말을 건다. |
+| 대화 선택지 | standoff → 2번 「싸우지 않고 끝낼 수도 있어요. 제가 말해 볼게요.」 |
+| 예상 결과 | let_talk 노드에 닿는다: 「「말.」 남자는 그 낱말을 처음 들어 본 사람처럼 되풀이합니다. 「해 봐라. 안 되면 옆으로 비켜. 칼 길이만큼.」」 |
+| 확인할 월드 상태 | 새 깃발 없음. 상대가 적으로 바뀌지 않는다 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | recruit_torvan 조건과 let_talk 노드의 효과를 본다 |
+| 원본 | `data/maps/ashbrook_vale.json:80`<br>`data/dialogues/recruit_torvan.json:16` |
+| 미리 돌려 본 결과 | 엔진에서 확인: standoff→let_talk |
+| 관련 문서 | [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
+
+## HP-094 토르방 하르크(recruit_torvan): 싸우지 않는 길
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | HP-094 |
+| 목적 | 토르방 하르크(recruit_torvan): 싸우지 않는 길 |
+| 시작 조건 | 잿개울 골짜기 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `torvan_recruited`, `torvan_at_march`, `goblin_toll_passed`, `dead_grushak`, `grushak_ran` |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --goto=79,125 --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 토르방 하르크에게 말을 건다. |
+| 대화 선택지 | standoff → 3번 「그럼 수고하세요.」 |
+| 예상 결과 | leave0 노드에 닿는다: 「「그래. 가.」 남자는 끝까지 돌아보지 않습니다.」 |
+| 확인할 월드 상태 | 새 깃발 없음. 상대가 적으로 바뀌지 않는다 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | recruit_torvan 조건과 leave0 노드의 효과를 본다 |
+| 원본 | `data/maps/ashbrook_vale.json:80`<br>`data/dialogues/recruit_torvan.json:17` |
+| 미리 돌려 본 결과 | 엔진에서 확인: standoff→leave0 |
+| 관련 문서 | [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
+
+## HP-095 사이라 벨(sayra_last): 싸우게 되는 길
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | HP-095 |
 | 목적 | 사이라 벨(sayra_last): 싸우게 되는 길 |
 | 시작 조건 | 해시계탑 · 켜져 있어야 할 깃발: `act3_claimed_seat`, `sayra_took_oath` |
 | 빠른 시작 | `godot --path . -- --load=talk_17_gnomon --flags=act3_claimed_seat,sayra_took_oath --debug=1` |
@@ -1674,11 +1807,11 @@
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→fight (전투는 시작까지) |
 | 관련 문서 | [sayra_last](../04_Dialogue_Database/sayra_last.md), [해시계탑](../02_World_and_Maps/gnomon.md) |
 
-## HP-089 사이라 벨(sayra_last): 싸우지 않는 길
+## HP-096 사이라 벨(sayra_last): 싸우지 않는 길
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | HP-089 |
+| 테스트 ID | HP-096 |
 | 목적 | 사이라 벨(sayra_last): 싸우지 않는 길 |
 | 시작 조건 | 해시계탑 · 켜져 있어야 할 깃발: `act3_claimed_seat`, `sayra_took_oath` |
 | 빠른 시작 | `godot --path . -- --load=talk_17_gnomon --flags=act3_claimed_seat,sayra_took_oath --debug=1` |
@@ -1693,11 +1826,11 @@
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→lower |
 | 관련 문서 | [sayra_last](../04_Dialogue_Database/sayra_last.md), [해시계탑](../02_World_and_Maps/gnomon.md) |
 
-## HP-090 선장 오르마(sw_captain): 싸우게 되는 길
+## HP-097 선장 오르마(sw_captain): 싸우게 되는 길
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | HP-090 |
+| 테스트 ID | HP-097 |
 | 목적 | 선장 오르마(sw_captain): 싸우게 되는 길 |
 | 시작 조건 | 별배 무덤 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `sw_loop_broken` |
 | 빠른 시작 | `godot --path . -- --map=starwreck --level=7 --create=0 --goto=158,33 --debug=1` |
@@ -1712,11 +1845,11 @@
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→dead→dead (전투는 시작까지) |
 | 관련 문서 | [sw_captain](../04_Dialogue_Database/sw_captain.md), [별배 무덤](../02_World_and_Maps/starwreck.md) |
 
-## HP-091 선장 오르마(sw_captain): 싸우게 되는 길
+## HP-098 선장 오르마(sw_captain): 싸우게 되는 길
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | HP-091 |
+| 테스트 ID | HP-098 |
 | 목적 | 선장 오르마(sw_captain): 싸우게 되는 길 |
 | 시작 조건 | 별배 무덤 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `sw_loop_broken` |
 | 빠른 시작 | `godot --path . -- --map=starwreck --level=7 --create=0 --goto=158,33 --debug=1` |
@@ -1731,11 +1864,11 @@
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→fight (전투는 시작까지) |
 | 관련 문서 | [sw_captain](../04_Dialogue_Database/sw_captain.md), [별배 무덤](../02_World_and_Maps/starwreck.md) |
 
-## HP-092 선장 오르마(sw_captain): 싸우지 않는 길
+## HP-099 선장 오르마(sw_captain): 싸우지 않는 길
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | HP-092 |
+| 테스트 ID | HP-099 |
 | 목적 | 선장 오르마(sw_captain): 싸우지 않는 길 |
 | 시작 조건 | 별배 무덤 · 켜져 있어야 할 깃발: `sw_order_known` · 꺼져 있어야 할 깃발: `sw_loop_broken` |
 | 빠른 시작 | `godot --path . -- --map=starwreck --level=7 --create=0 --flags=sw_order_known --goto=158,33 --debug=1` |
@@ -1750,11 +1883,11 @@
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→watch→watch |
 | 관련 문서 | [sw_captain](../04_Dialogue_Database/sw_captain.md), [별배 무덤](../02_World_and_Maps/starwreck.md) |
 
-## HP-093 선장 오르마(sw_captain): 싸우지 않는 길
+## HP-100 선장 오르마(sw_captain): 싸우지 않는 길
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | HP-093 |
+| 테스트 ID | HP-100 |
 | 목적 | 선장 오르마(sw_captain): 싸우지 않는 길 |
 | 시작 조건 | 별배 무덤 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `sw_loop_broken` |
 | 빠른 시작 | `godot --path . -- --map=starwreck --level=7 --create=0 --goto=158,33 --debug=1` |
@@ -1769,11 +1902,11 @@
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→orders→orders |
 | 관련 문서 | [sw_captain](../04_Dialogue_Database/sw_captain.md), [별배 무덤](../02_World_and_Maps/starwreck.md) |
 
-## HP-094 선장 오르마(sw_captain): 싸우지 않는 길
+## HP-101 선장 오르마(sw_captain): 싸우지 않는 길
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | HP-094 |
+| 테스트 ID | HP-101 |
 | 목적 | 선장 오르마(sw_captain): 싸우지 않는 길 |
 | 시작 조건 | 별배 무덤 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `sw_loop_broken` |
 | 빠른 시작 | `godot --path . -- --map=starwreck --level=7 --create=0 --goto=158,33 --debug=1` |
@@ -1788,11 +1921,11 @@
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→again→again |
 | 관련 문서 | [sw_captain](../04_Dialogue_Database/sw_captain.md), [별배 무덤](../02_World_and_Maps/starwreck.md) |
 
-## HP-095 별심장 파수(sw_warden): 싸우게 되는 길
+## HP-102 별심장 파수(sw_warden): 싸우게 되는 길
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | HP-095 |
+| 테스트 ID | HP-102 |
 | 목적 | 별심장 파수(sw_warden): 싸우게 되는 길 |
 | 시작 조건 | 별배 무덤 · 켜져 있어야 할 깃발: 없음 |
 | 빠른 시작 | `godot --path . -- --map=starwreck --level=7 --create=0 --goto=41,18 --debug=1` |
@@ -1807,11 +1940,11 @@
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→fight (전투는 시작까지) |
 | 관련 문서 | [sw_warden](../04_Dialogue_Database/sw_warden.md), [별배 무덤](../02_World_and_Maps/starwreck.md) |
 
-## HP-096 별심장 파수(sw_warden): 싸우지 않는 길
+## HP-103 별심장 파수(sw_warden): 싸우지 않는 길
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | HP-096 |
+| 테스트 ID | HP-103 |
 | 목적 | 별심장 파수(sw_warden): 싸우지 않는 길 |
 | 시작 조건 | 별배 무덤 · 켜져 있어야 할 깃발: `sw_watchword` |
 | 빠른 시작 | `godot --path . -- --map=starwreck --level=7 --create=0 --flags=sw_watchword --goto=41,18 --debug=1` |
@@ -1826,30 +1959,30 @@
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→stand→stand |
 | 관련 문서 | [sw_warden](../04_Dialogue_Database/sw_warden.md), [별배 무덤](../02_World_and_Maps/starwreck.md) |
 
-## HP-097 오드릭 바르탄(tithe_night): 싸우게 되는 길
+## HP-104 오드릭 바르탄(tithe_night): 싸우게 되는 길
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | HP-097 |
+| 테스트 ID | HP-104 |
 | 목적 | 오드릭 바르탄(tithe_night): 싸우게 되는 길 |
 | 시작 조건 | 바르탄 영지 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `act1_refugees_saved`, `act1_refugees_given`, `act1_odric_blackmailed` |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --goto=108,94 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 오드릭 바르탄에게 말을 건다.<br>이어지는 전투에서 이긴다.<br>상대는 HP 25%에서 물러난다(`odric_yielded, act1_refugees_saved`). 죽어야 켜지는 깃발은 그 HP에 닿기 전에 한 번에 쓰러뜨려야 확인된다. |
-| 대화 선택지 | greet → 6번 「그 줄 풀어. 두 번 말 안 해.」 |
+| 대화 선택지 | greet → 7번 「그 줄 풀어. 두 번 말 안 해.」 |
 | 예상 결과 | fight 노드에 닿는다: 「「[stern]일 년 치를 여기서 잃을 수는 없소. [b]경비대![/b][/stern]」 오드릭이 뒤로 물러서며 덧붙입니다. 이 와중에도 줄 선」<br>전투가 시작된다 |
 | 확인할 월드 상태 | `act1_refugees_saved` 켜짐(이긴 뒤) |
-| 후속 콘텐츠 | 대화 [border_threshold](../04_Dialogue_Database/border_threshold.md) — 구역 진입 대화 조건<br>대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md) — 시작 노드 갈림(seventy)<br>대화 [calledan_odric/lost](../04_Dialogue_Database/calledan_odric.md#node-lost) 선택지 1 — 선택지 조건<br>대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건<br>꺼짐: 대화 [tithe_night](../04_Dialogue_Database/tithe_night.md) — 구역 진입 대화 조건<br>그 밖의 28곳은 깃발 문서에 있다 |
+| 후속 콘텐츠 | 대화 [border_threshold](../04_Dialogue_Database/border_threshold.md) — 구역 진입 대화 조건<br>대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md) — 시작 노드 갈림(seventy)<br>대화 [calledan_odric/lost](../04_Dialogue_Database/calledan_odric.md#node-lost) 선택지 1 — 선택지 조건<br>대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건<br>대화 [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) — 시작 노드 갈림(after_saved)<br>그 밖의 31곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | tithe_night 조건과 fight 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:403`<br>`data/dialogues/tithe_night.json:51` |
+| 원본 | `data/maps/vartan_march.json:403`<br>`data/dialogues/tithe_night.json:61` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→fight (전투는 시작까지) |
 | 관련 문서 | [tithe_night](../04_Dialogue_Database/tithe_night.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
-## HP-098 오드릭 바르탄(tithe_night): 싸우지 않는 길
+## HP-105 오드릭 바르탄(tithe_night): 싸우지 않는 길
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | HP-098 |
+| 테스트 ID | HP-105 |
 | 목적 | 오드릭 바르탄(tithe_night): 싸우지 않는 길 |
 | 시작 조건 | 바르탄 영지 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `act1_refugees_saved`, `act1_refugees_given`, `act1_odric_blackmailed` |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --recruit=leonic --goto=108,94 --debug=1` |
@@ -1858,36 +1991,36 @@
 | 대화 선택지 | greet → 4번 「[레오닉] (레오닉이 앞으로 나선다)」<br>leonic → 1번 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 (판정 설득(매력) DC 12 — 성공) |
 | 예상 결과 | leonic_defy 노드에 닿는다: 「레오닉이 모자를 벗습니다. 숨겨 온 뿔이 드러나자 경비병 몇이 눈을 피합니다. 레오닉: 「[stern]경비대. [drop]줄을 푸십시오.[/dr」 |
 | 확인할 월드 상태 | `act1_refugees_saved` 켜짐<br>`leonic_defied_father` 켜짐 |
-| 후속 콘텐츠 | 대화 [border_threshold](../04_Dialogue_Database/border_threshold.md) — 구역 진입 대화 조건<br>대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md) — 시작 노드 갈림(seventy)<br>대화 [calledan_odric/lost](../04_Dialogue_Database/calledan_odric.md#node-lost) 선택지 1 — 선택지 조건<br>대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건<br>꺼짐: 대화 [tithe_night](../04_Dialogue_Database/tithe_night.md) — 구역 진입 대화 조건<br>그 밖의 31곳은 깃발 문서에 있다 |
+| 후속 콘텐츠 | 대화 [border_threshold](../04_Dialogue_Database/border_threshold.md) — 구역 진입 대화 조건<br>대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md) — 시작 노드 갈림(seventy)<br>대화 [calledan_odric/lost](../04_Dialogue_Database/calledan_odric.md#node-lost) 선택지 1 — 선택지 조건<br>대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건<br>대화 [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) — 시작 노드 갈림(after_saved)<br>그 밖의 35곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | tithe_night 조건과 leonic_defy 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:403`<br>`data/dialogues/tithe_night.json:31` |
+| 원본 | `data/maps/vartan_march.json:403`<br>`data/dialogues/tithe_night.json:36` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→leonic→leonic_defy |
 | 관련 문서 | [tithe_night](../04_Dialogue_Database/tithe_night.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
-## HP-099 오드릭 바르탄(tithe_night): 싸우지 않는 길
+## HP-106 오드릭 바르탄(tithe_night): 싸우지 않는 길
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | HP-099 |
+| 테스트 ID | HP-106 |
 | 목적 | 오드릭 바르탄(tithe_night): 싸우지 않는 길 |
 | 시작 조건 | 바르탄 영지 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `act1_refugees_saved`, `act1_refugees_given`, `act1_odric_blackmailed` |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --goto=108,94 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 오드릭 바르탄에게 말을 건다. |
-| 대화 선택지 | greet → 5번 「마침 손이 비네요. 호송 일, 값은 얼마예요?」<br>help → 1번 「좋아요. 이백에 하죠.」 |
+| 대화 선택지 | greet → 6번 「마침 손이 비네요. 호송 일, 값은 얼마예요?」<br>help → 1번 「좋아요. 이백에 하죠.」 |
 | 예상 결과 | given 노드에 닿는다: 「줄이 움직이기 시작합니다. 한 여자가 지나가면서 당신의 얼굴을 빤히 봅니다. 외워 두려는 것 같습니다. [slow]그러고는 앞을 봅니다.[/sl」 |
 | 확인할 월드 상태 | `act1_refugees_given` 켜짐 |
-| 후속 콘텐츠 | 대화 [abbess_serei/shelter](../04_Dialogue_Database/abbess_serei.md#node-shelter) 선택지 2 — 선택지 조건<br>대화 [border_threshold](../04_Dialogue_Database/border_threshold.md) — 구역 진입 대화 조건<br>대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md) — 시작 노드 갈림(thanks)<br>대화 [camp_bruna_act1/greet](../04_Dialogue_Database/camp_bruna_act1.md#node-greet) 선택지 2 — 선택지 조건<br>대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 1 — 선택지 조건<br>대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건<br>그 밖의 40곳은 깃발 문서에 있다 |
+| 후속 콘텐츠 | 대화 [abbess_serei/shelter](../04_Dialogue_Database/abbess_serei.md#node-shelter) 선택지 2 — 선택지 조건<br>대화 [border_threshold](../04_Dialogue_Database/border_threshold.md) — 구역 진입 대화 조건<br>대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md) — 시작 노드 갈림(thanks)<br>대화 [camp_bruna_act1/greet](../04_Dialogue_Database/camp_bruna_act1.md#node-greet) 선택지 2 — 선택지 조건<br>대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 1 — 선택지 조건<br>대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건<br>그 밖의 44곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | tithe_night 조건과 given 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:403`<br>`data/dialogues/tithe_night.json:48` |
+| 원본 | `data/maps/vartan_march.json:403`<br>`data/dialogues/tithe_night.json:58` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→help→given |
 | 관련 문서 | [tithe_night](../04_Dialogue_Database/tithe_night.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
-## HP-100 오드릭 바르탄(tithe_night): 싸우지 않는 길
+## HP-107 오드릭 바르탄(tithe_night): 싸우지 않는 길
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | HP-100 |
+| 테스트 ID | HP-107 |
 | 목적 | 오드릭 바르탄(tithe_night): 싸우지 않는 길 |
 | 시작 조건 | 바르탄 영지 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `act1_refugees_saved`, `act1_refugees_given`, `act1_odric_blackmailed` |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --goto=108,94 --debug=1` |
@@ -1896,17 +2029,17 @@
 | 대화 선택지 | greet → 1번 「한 명만 골라서 물어봐도 돼요? 가고 싶으냐고.」<br>want → 1번 「그 셈에 당신 이름은 안 들어 있네요.」<br>decide → 1번 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지키는 걸로요.」 (판정 설득(매력) DC 18 — 성공) |
 | 예상 결과 | stand_down 노드에 닿는다: 「오드릭은 줄 선 사람들을 입속으로 세어 나가다가 그만둡니다. 「[stern]…일 년이오. 일 년 안에 다른 길을 가져오시오. 못 가져오면, 그때」 |
 | 확인할 월드 상태 | `act1_refugees_saved` 켜짐 |
-| 후속 콘텐츠 | 대화 [border_threshold](../04_Dialogue_Database/border_threshold.md) — 구역 진입 대화 조건<br>대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md) — 시작 노드 갈림(seventy)<br>대화 [calledan_odric/lost](../04_Dialogue_Database/calledan_odric.md#node-lost) 선택지 1 — 선택지 조건<br>대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건<br>꺼짐: 대화 [tithe_night](../04_Dialogue_Database/tithe_night.md) — 구역 진입 대화 조건<br>그 밖의 28곳은 깃발 문서에 있다 |
+| 후속 콘텐츠 | 대화 [border_threshold](../04_Dialogue_Database/border_threshold.md) — 구역 진입 대화 조건<br>대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md) — 시작 노드 갈림(seventy)<br>대화 [calledan_odric/lost](../04_Dialogue_Database/calledan_odric.md#node-lost) 선택지 1 — 선택지 조건<br>대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건<br>대화 [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) — 시작 노드 갈림(after_saved)<br>그 밖의 31곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | tithe_night 조건과 stand_down 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:403`<br>`data/dialogues/tithe_night.json:49` |
+| 원본 | `data/maps/vartan_march.json:403`<br>`data/dialogues/tithe_night.json:59` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→want→decide→stand_down |
 | 관련 문서 | [tithe_night](../04_Dialogue_Database/tithe_night.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
-## HP-101 오드릭 바르탄(tithe_night): 싸우지 않는 길
+## HP-108 오드릭 바르탄(tithe_night): 싸우지 않는 길
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | HP-101 |
+| 테스트 ID | HP-108 |
 | 목적 | 오드릭 바르탄(tithe_night): 싸우지 않는 길 |
 | 시작 조건 | 바르탄 영지 · 켜져 있어야 할 깃발: `tithe_ledger_found` · 꺼져 있어야 할 깃발: `act1_refugees_saved`, `act1_refugees_given`, `act1_odric_blackmailed` |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --flags=tithe_ledger_found --goto=108,94 --debug=1` |
@@ -1915,17 +2048,17 @@
 | 대화 선택지 | greet → 1번 「한 명만 골라서 물어봐도 돼요? 가고 싶으냐고.」<br>want → 1번 「그 셈에 당신 이름은 안 들어 있네요.」<br>decide → 2번 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」 (판정 위협(매력) DC 14 — 성공) |
 | 예상 결과 | blackmail 노드에 닿는다: 「오드릭의 얼굴이 하얗게 질립니다. 「…[tremble]무엇을 원하시오.[/tremble]」 당신의 요구를 다 듣고 나서야 그는 다시 셈을 하기 」 |
 | 확인할 월드 상태 | `act1_odric_blackmailed` 켜짐 |
-| 후속 콘텐츠 | 대화 [border_threshold](../04_Dialogue_Database/border_threshold.md) — 구역 진입 대화 조건<br>대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md) — 시작 노드 갈림(ledger)<br>대화 [debt_collector](../04_Dialogue_Database/debt_collector.md) — 구역 진입 대화 조건<br>대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건<br>대화 [eve_of_border/greet](../04_Dialogue_Database/eve_of_border.md#node-greet) 선택지 3 — 선택지 조건<br>꺼짐: 대화 [isern_observatory_door](../04_Dialogue_Database/isern_observatory_door.md) — 구역 진입 대화 조건<br>그 밖의 33곳은 깃발 문서에 있다 |
+| 후속 콘텐츠 | 대화 [border_threshold](../04_Dialogue_Database/border_threshold.md) — 구역 진입 대화 조건<br>대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md) — 시작 노드 갈림(ledger)<br>대화 [debt_collector](../04_Dialogue_Database/debt_collector.md) — 구역 진입 대화 조건<br>대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건<br>대화 [eve_of_border/greet](../04_Dialogue_Database/eve_of_border.md#node-greet) 선택지 3 — 선택지 조건<br>꺼짐: 대화 [isern_observatory_door](../04_Dialogue_Database/isern_observatory_door.md) — 구역 진입 대화 조건<br>그 밖의 36곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | tithe_night 조건과 blackmail 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:403`<br>`data/dialogues/tithe_night.json:50` |
+| 원본 | `data/maps/vartan_march.json:403`<br>`data/dialogues/tithe_night.json:60` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→want→decide→blackmail |
 | 관련 문서 | [tithe_night](../04_Dialogue_Database/tithe_night.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
-## HP-102 두목 하르트 벤(tower_captain): 싸우게 되는 길
+## HP-109 두목 하르트 벤(tower_captain): 싸우게 되는 길
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | HP-102 |
+| 테스트 ID | HP-109 |
 | 목적 | 두목 하르트 벤(tower_captain): 싸우게 되는 길 |
 | 시작 조건 | 잿개울 골짜기 · 켜져 있어야 할 깃발: 없음 |
 | 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --goto=82,21 --debug=1` |
@@ -1936,15 +2069,15 @@
 | 확인할 월드 상태 | 새 깃발 없음 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | tower_captain 조건과 fight 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:89`<br>`data/dialogues/tower_captain.json:41` |
+| 원본 | `data/maps/ashbrook_vale.json:96`<br>`data/dialogues/tower_captain.json:41` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→fight (전투는 시작까지) |
 | 관련 문서 | [tower_captain](../04_Dialogue_Database/tower_captain.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
-## HP-103 두목 하르트 벤(tower_captain): 싸우지 않는 길
+## HP-110 두목 하르트 벤(tower_captain): 싸우지 않는 길
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | HP-103 |
+| 테스트 ID | HP-110 |
 | 목적 | 두목 하르트 벤(tower_captain): 싸우지 않는 길 |
 | 시작 조건 | 잿개울 골짜기 · 켜져 있어야 할 깃발: `captain_was_guard` |
 | 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --flags=captain_was_guard --goto=82,21 --debug=1` |
@@ -1955,15 +2088,15 @@
 | 확인할 월드 상태 | `tower_stood_down` 켜짐 |
 | 후속 콘텐츠 | 에필로그 `regions/seventh_post` — 에필로그 장면<br>사건 장부 `d_tower_stood_down` — 사건 장부 |
 | 실패 시 확인할 사항 | tower_captain 조건과 stand_down 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:89`<br>`data/dialogues/tower_captain.json:38` |
+| 원본 | `data/maps/ashbrook_vale.json:96`<br>`data/dialogues/tower_captain.json:38` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→song→stand_down |
 | 관련 문서 | [tower_captain](../04_Dialogue_Database/tower_captain.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
-## HP-104 두목 하르트 벤(tower_captain): 싸우지 않는 길
+## HP-111 두목 하르트 벤(tower_captain): 싸우지 않는 길
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | HP-104 |
+| 테스트 ID | HP-111 |
 | 목적 | 두목 하르트 벤(tower_captain): 싸우지 않는 길 |
 | 시작 조건 | 잿개울 골짜기 · 켜져 있어야 할 깃발: 없음 |
 | 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --goto=82,21 --debug=1` |
@@ -1974,15 +2107,15 @@
 | 확인할 월드 상태 | `tower_paid_off` 켜짐 |
 | 후속 콘텐츠 | 사건 장부 `d_tower_paid_off` — 사건 장부 |
 | 실패 시 확인할 사항 | tower_captain 조건과 paid 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:89`<br>`data/dialogues/tower_captain.json:39` |
+| 원본 | `data/maps/ashbrook_vale.json:96`<br>`data/dialogues/tower_captain.json:39` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→why→money→paid |
 | 관련 문서 | [tower_captain](../04_Dialogue_Database/tower_captain.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
-## HP-105 두목 하르트 벤(tower_captain): 싸우지 않는 길
+## HP-112 두목 하르트 벤(tower_captain): 싸우지 않는 길
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | HP-105 |
+| 테스트 ID | HP-112 |
 | 목적 | 두목 하르트 벤(tower_captain): 싸우지 않는 길 |
 | 시작 조건 | 잿개울 골짜기 · 켜져 있어야 할 깃발: 없음 |
 | 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --goto=82,21 --debug=1` |
@@ -1993,18 +2126,18 @@
 | 확인할 월드 상태 | `tower_driven_off` 켜짐 |
 | 후속 콘텐츠 | 사건 장부 `d_tower_driven_off` — 사건 장부 |
 | 실패 시 확인할 사항 | tower_captain 조건과 leave_cold 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:89`<br>`data/dialogues/tower_captain.json:40` |
+| 원본 | `data/maps/ashbrook_vale.json:96`<br>`data/dialogues/tower_captain.json:40` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→leave_cold |
 | 관련 문서 | [tower_captain](../04_Dialogue_Database/tower_captain.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
-## HP-106 베스페론(vesperon_last): 싸우게 되는 길
+## HP-113 베스페론(vesperon_last): 싸우게 되는 길
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | HP-106 |
+| 테스트 ID | HP-113 |
 | 목적 | 베스페론(vesperon_last): 싸우게 되는 길 |
 | 시작 조건 | 해시계탑 · 켜져 있어야 할 깃발: 없음 |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --goto=183,43 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --goto=183,43 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 베스페론에게 말을 건다.<br>이어지는 전투에서 이긴다. |
 | 대화 선택지 | greet → 6번 「더 들을 말 없어. (칼을 뽑는다)」 |
@@ -2016,14 +2149,14 @@
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→fight (전투는 시작까지) |
 | 관련 문서 | [vesperon_last](../04_Dialogue_Database/vesperon_last.md), [해시계탑](../02_World_and_Maps/gnomon.md) |
 
-## HP-107 베스페론(vesperon_last): 싸우게 되는 길
+## HP-114 베스페론(vesperon_last): 싸우게 되는 길
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | HP-107 |
+| 테스트 ID | HP-114 |
 | 목적 | 베스페론(vesperon_last): 싸우게 되는 길 |
 | 시작 조건 | 해시계탑 · 켜져 있어야 할 깃발: `vesperon_heard_out`, `torvan_daughter_woken`, `king_q1` · 꺼져 있어야 할 깃발: `king_q2`, `king_q3` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=vesperon_heard_out,torvan_daughter_woken,king_q1 --goto=183,43 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=vesperon_heard_out,torvan_daughter_woken,king_q1 --goto=183,43 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 베스페론에게 말을 건다.<br>이어지는 전투에서 이긴다. |
 | 대화 선택지 | greet → 1번 「정원에서 당신 말을 끝까지 들었어요. 이번엔 당신 차례예요.」<br>talk → 1번 「그럼 물어보세요. 당신이 묻고 내가 답할게요.」<br>q1 → 1번 「리네가 자라고 싶대요. 다섯 살은 이제 그만하고 싶다고요. 끝이 없는 데서는 아이가 안 자라요.」<br>q1_yes → 1번 「(다음 물음을 기다린다)」<br>q2 → 8번 「당신도 나도 대신 정할 수 없어요. 치를 사람들한테 물어봐야죠. 물어봤어요, 한 번이라도?」 (판정 설득(매력) DC 20 — 실패)<br>q2_no → 1번 「(마지막 물음을 기다린다)」<br>q3 → 6번 「별로 안 다를지도 몰라요. 그래도 나는 누가 틀렸다고 하면 이 손을 멈출 거예요. 당신은 그 말을 들어 본 지 얼마나 됐어요?」 (판정 설득(매력) DC 20 — 실패)<br>q3_no → 1번 「(그의 손을 지켜본다)」<br>weigh → 2번 「(왜 끝나야 하는지, 그 답만 닿았다. 칼을 뽑는다)」 |
@@ -2035,14 +2168,14 @@
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→talk→q1→q1_yes→q2→q2_no→q3→q3_no→weigh→shaken (전투는 시작까지) |
 | 관련 문서 | [vesperon_last](../04_Dialogue_Database/vesperon_last.md), [해시계탑](../02_World_and_Maps/gnomon.md) |
 
-## HP-108 베스페론(vesperon_last): 싸우지 않는 길
+## HP-115 베스페론(vesperon_last): 싸우지 않는 길
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | HP-108 |
+| 테스트 ID | HP-115 |
 | 목적 | 베스페론(vesperon_last): 싸우지 않는 길 |
 | 시작 조건 | 해시계탑 · 켜져 있어야 할 깃발: `vesperon_heard_out`, `torvan_daughter_woken`, `lg_verdict`, `lg_verdict_sealed`, `mark_refused_1`, `mark_refused_2`, `mark_refused_3`, `king_q1`, `king_q2` · 꺼져 있어야 할 깃발: `lg_sold` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=vesperon_heard_out,torvan_daughter_woken,lg_verdict,lg_verdict_sealed,mark_refused_1,mark_refused_2,mark_refused_3,king_q1,king_q2 --goto=183,43 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=vesperon_heard_out,torvan_daughter_woken,lg_verdict,lg_verdict_sealed,mark_refused_1,mark_refused_2,mark_refused_3,king_q1,king_q2 --goto=183,43 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 베스페론에게 말을 건다. |
 | 대화 선택지 | greet → 1번 「정원에서 당신 말을 끝까지 들었어요. 이번엔 당신 차례예요.」<br>talk → 1번 「그럼 물어보세요. 당신이 묻고 내가 답할게요.」<br>q1 → 1번 「리네가 자라고 싶대요. 다섯 살은 이제 그만하고 싶다고요. 끝이 없는 데서는 아이가 안 자라요.」<br>q1_yes → 1번 「(다음 물음을 기다린다)」<br>q2 → 1번 「(하스트의 인장이 찍힌 판결문을 편다) 왕은 백성의 끝을 세금이라 부를 수 없다. 여기 그렇게 적혀 있어요. 태우라고 할 수도 있었는데 못 했죠. 옳은 줄 아니까.」<br>q2_yes → 1번 「(마지막 물음을 기다린다)」<br>q3 → 1번 「(손을 펴 보인다) 당신이 내민 손, 세 번 다 뿌리쳤어요. 이 손은 한 번도 당신 것이었던 적이 없어요.」<br>q3_ash → 1번 「(재가 떨어진 손등을 문질러 본다. 맨살이다)」<br>weigh → 1번 「(그의 손이 내려오기를 기다린다)」 |
@@ -2054,14 +2187,14 @@
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→talk→q1→q1_yes→q2→q2_yes→q3→q3_ash→weigh→yield |
 | 관련 문서 | [vesperon_last](../04_Dialogue_Database/vesperon_last.md), [해시계탑](../02_World_and_Maps/gnomon.md) |
 
-## HP-109 베스페론(vesperon_last): 싸우지 않는 길
+## HP-116 베스페론(vesperon_last): 싸우지 않는 길
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | HP-109 |
+| 테스트 ID | HP-116 |
 | 목적 | 베스페론(vesperon_last): 싸우지 않는 길 |
 | 시작 조건 | 해시계탑 · 켜져 있어야 할 깃발: 없음 |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --goto=183,43 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --goto=183,43 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 베스페론에게 말을 건다. |
 | 대화 선택지 | greet → 4번 「당신을 도울게요. 같이 멈춰요, 영영.」 |

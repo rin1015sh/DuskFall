@@ -128,7 +128,7 @@
 | 행동 | 칼레단부터 결말까지 간다. 최소 경로 [min](routes/min.md)이 같은 조건이다. |
 | 대화 선택지 | 없음 |
 | 예상 결과 | 본편이 막히지 않는다<br>끝나지 않은 채 남는 퀘스트: [반해 낙인](../05_Quest_Database/mq_halfsun.md), [저녁의 집](../05_Quest_Database/mq_house_of_evening.md), [멈춘 숨](../05_Quest_Database/cq_iren.md), [회색귀의 옛 굴](../05_Quest_Database/sq_greyear_warren.md) |
-| 확인할 월드 상태 | 다른 맵이 읽는 깃발 가운데 꺼진 채 남는 것: `serei_believes`, `house_truth_seen`, `serei_met_bruna`, `shelter_fading`, `house_kept_freed`, `evening_lamp_broken`, `house_protected`, `house_seized`, `serei_went_down`, `tl_prayer_said`, `serei_forgot_prayer`, `tl_breath_said`, `tl_monk_said`, `house_bread_count` 외 13개 |
+| 확인할 월드 상태 | 다른 맵이 읽는 깃발 가운데 꺼진 채 남는 것: `serei_believes`, `house_truth_seen`, `serei_met_bruna`, `shelter_fading`, `house_kept_freed`, `evening_lamp_broken`, `house_protected`, `house_seized`, `serei_went_down`, `tl_prayer_said`, `serei_forgot_prayer`, `tl_breath_said`, `tl_monk_said`, `house_bread_count` 외 14개 |
 | 후속 콘텐츠 | 에필로그에 이 지역 장면이 나오지 않는다 |
 | 실패 시 확인할 사항 | 칼레단과 해시계탑의 조건을 본다 |
 | 원본 | `data/maps/house_of_evening.json` |
@@ -241,8 +241,8 @@
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 칼레단부터 결말까지 간다. 최소 경로 [min](routes/min.md)이 같은 조건이다. |
 | 대화 선택지 | 없음 |
-| 예상 결과 | 본편이 막히지 않는다<br>끝나지 않은 채 남는 퀘스트: [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md), [회색귀의 옛 굴](../05_Quest_Database/sq_greyear_warren.md), [어미버섯](../05_Quest_Database/sq_mother_cap.md) |
-| 확인할 월드 상태 | 다른 맵이 읽는 깃발 가운데 꺼진 채 남는 것: `gw_know_kids`, `gw_brother_told`, `greyear_tunnel_map`, `gw_kids_moved`, `gw_mother_asleep`, `gw_mother_spared`, `tl_taste_said`, `gw_dreams_running_out`, `gw_pups_named`, `gw_mother_burned`, `gw_roots_cut` |
+| 예상 결과 | 본편이 막히지 않는다<br>끝나지 않은 채 남는 퀘스트: [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md), [회색귀의 옛 굴](../05_Quest_Database/sq_greyear_warren.md), [어미버섯](../05_Quest_Database/sq_mother_cap.md) |
+| 확인할 월드 상태 | 다른 맵이 읽는 깃발 가운데 꺼진 채 남는 것: `gw_know_kids`, `gw_brother_told`, `greyear_tunnel_map`, `gw_kids_moved`, `gw_mother_asleep`, `gw_mother_spared`, `tl_taste_said`, `gw_dreams_running_out`, `gw_pups_named`, `dead_grushak`, `gw_mother_burned`, `gw_roots_cut` |
 | 후속 콘텐츠 | 에필로그에 이 지역 장면이 나오지 않는다 |
 | 실패 시 확인할 사항 | 칼레단과 해시계탑의 조건을 본다 |
 | 원본 | `data/maps/greyear_warren.json` |

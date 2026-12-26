@@ -59,10 +59,10 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (말없이 곁에 선다) | — | → [lie](#node-lie) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, seat, talk, x_rite, x_walk)* · 엔진 실행 | `34` |
-| 2 | 엄마 말고 네가 대답해, 티스. 네 목소리로. | 🎲 설득(매력) DC 16 | 성공 → [curtain](#node-curtain)<br>실패 → [lie](#node-lie)<br>실패 대답: 「[sad][whisper]내 목소리로 하면… 아빠가 엄마는 어디 갔냐고 물을 거야. 오늘은 그거 대답 못 해.[/whisper][/sad]」 티스가 커튼 뒤에 섭니다. 그리고 거기서 나온 것은 엄마 목소리입니다. 「'[wave]나 여기 있어, 페르. 자.[/wave]'」 페르가 그 목소리를 듣고 웃습니다. 페르: 「[smile]…응. 거기 있구나. 다행이다.[/smile]」 페르는 곧 잠이 듭니다. 아침이 오지 않는 밤 내내, 티스는 커튼 뒤에서 같은 말을 되풀이합니다. | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, seat, talk, x_rite, x_walk)* · 엔진 실행 | `41` |
-| 3 | 그날 밤 '티스' 하고 불렀던 그 목소리 있잖아. 아빠한테도 들려줘. | `tis_own_voice`<br>🎲 설득(매력) DC 13 | 성공 → [curtain](#node-curtain)<br>실패 → [lie](#node-lie)<br>실패 대답: 티스가 '아빠' 하고 입 모양만 만들어 봅니다. 소리는 나오지 않습니다. 「[sad][whisper]…안 나와. 그날은 나왔는데. 엄마 목소리는 나와. 8년을 했으니까.[/whisper][/sad]」 커튼 뒤로 들어간 티스가 엄마 목소리를 냅니다. 「'[wave]나 여기 있어, 페르. 자.[/wave]'」 페르: 「[smile]…응. 거기 있구나. 다행이다.[/smile]」 페르는 웃으면서 잠이 듭니다. 아침이 오지 않는 밤 내내, 티스는 커튼 뒤에서 같은 말을 되풀이합니다. | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, seat, talk, x_rite, x_walk)* · 엔진 실행 | `54` |
-| 4 | (밖에서 서성이는 로웨나를 들여보낸다) | `tis_mother_tricked` | → [mother](#node-mother) | 구현 완료 — 줄거리 시뮬레이션(alt, black, x_erase) · 엔진 실행 | `70` |
+| 1 | (말없이 곁에 선다) | — | → [lie](#node-lie) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, seat, side, side_fight, x_rite, x_walk)* · 엔진 실행 | `34` |
+| 2 | 엄마 말고 네가 대답해, 티스. 네 목소리로. | 🎲 설득(매력) DC 16 | 성공 → [curtain](#node-curtain)<br>실패 → [lie](#node-lie)<br>실패 대답: 「[sad][whisper]내 목소리로 하면… 아빠가 엄마는 어디 갔냐고 물을 거야. 오늘은 그거 대답 못 해.[/whisper][/sad]」 티스가 커튼 뒤에 섭니다. 그리고 거기서 나온 것은 엄마 목소리입니다. 「'[wave]나 여기 있어, 페르. 자.[/wave]'」 페르가 그 목소리를 듣고 웃습니다. 페르: 「[smile]…응. 거기 있구나. 다행이다.[/smile]」 페르는 곧 잠이 듭니다. 아침이 오지 않는 밤 내내, 티스는 커튼 뒤에서 같은 말을 되풀이합니다. | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, seat, side, side_fight, x_rite, x_walk)* · 엔진 실행 | `41` |
+| 3 | 그날 밤 '티스' 하고 불렀던 그 목소리 있잖아. 아빠한테도 들려줘. | `tis_own_voice`<br>🎲 설득(매력) DC 13 | 성공 → [curtain](#node-curtain)<br>실패 → [lie](#node-lie)<br>실패 대답: 티스가 '아빠' 하고 입 모양만 만들어 봅니다. 소리는 나오지 않습니다. 「[sad][whisper]…안 나와. 그날은 나왔는데. 엄마 목소리는 나와. 8년을 했으니까.[/whisper][/sad]」 커튼 뒤로 들어간 티스가 엄마 목소리를 냅니다. 「'[wave]나 여기 있어, 페르. 자.[/wave]'」 페르: 「[smile]…응. 거기 있구나. 다행이다.[/smile]」 페르는 웃으면서 잠이 듭니다. 아침이 오지 않는 밤 내내, 티스는 커튼 뒤에서 같은 말을 되풀이합니다. | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, seat, side, side_fight, x_rite, x_walk)* · 엔진 실행 | `54` |
+| 4 | (밖에서 서성이는 로웨나를 들여보낸다) | `tis_mother_tricked` | → [mother](#node-mother) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `70` |
 
 ### node lie
 

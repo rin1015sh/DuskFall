@@ -22,21 +22,29 @@
 
 | 나가는 곳 | 도착 | 도착 자리 | 조건 | 원본 |
 |---|---|---|---|---|
-| 언덕길로 [158, 71] | [언덕길](../02_World_and_Maps/ember_road.md) | `ashbrook_entry` | 조건 없음(항상) | `data/maps/ashbrook_vale.json:99` |
-| 무너진 감시탑으로 [78, 138] | [무너진 초소](../02_World_and_Maps/fallen_watch.md) | `ashbrook_entry` | 조건 없음(항상) | `data/maps/ashbrook_vale.json:102` |
-| 종골로 [1, 85] | [종골](../02_World_and_Maps/drowned_bells.md) | `vale_entry` | 조건 없음(항상) | `data/maps/ashbrook_vale.json:105` |
+| 언덕길로 [158, 71] | [언덕길](../02_World_and_Maps/ember_road.md) | `ashbrook_entry` | 조건 없음(항상) | `data/maps/ashbrook_vale.json:112` |
+| 종골로 [1, 85] | [종골](../02_World_and_Maps/drowned_bells.md) | `vale_entry` | 조건 없음(항상) | `data/maps/ashbrook_vale.json:115` |
 
 | 들어오는 곳 | 이름 | 조건 |
 |---|---|---|
 | [종골](../02_World_and_Maps/drowned_bells.md) | 잿개울 골짜기로 | 조건 없음(항상) |
 | [언덕길](../02_World_and_Maps/ember_road.md) | 잿개울 골짜기로 | 조건 없음(항상) |
-| [무너진 초소](../02_World_and_Maps/fallen_watch.md) | 잿개울 골짜기로 | 조건 없음(항상) |
+| [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) | 계단을 올라 밖으로 | 조건 없음(항상) |
 
 ## 안의 장소
 
+### 골짜기 남쪽 길목
+
+`south_road` · 구역 · 이동 지점 골짜기 남쪽 길목 · `data/maps/ashbrook_vale.json:729`
+
+- 사람: [토르방 하르크](../03_NPC_Database/torvan.md) (꺼짐(`torvan_recruited`) 그리고 꺼짐(`torvan_at_march`)); [회색귀 두목 그루샥](../03_NPC_Database/grushak.md); [쓰러진 상인 하몬](../03_NPC_Database/hamon.md); [일어선 피난민](../03_NPC_Database/_groups.md#ashbrook_valeshrine_dead_a) 2명 (`bruna_fight_together` 그리고 꺼짐(`bruna_recruited`))
+- 적: 고블린 졸개 ×3
+- 살펴볼 것: 마차에 꽂힌 쪽지(판정 없음), 쓰러진 행렬(의학 DC 10), 행렬 짐 더미(조사 DC 5), 발자국(생존 DC 12)
+- 물체·장치: 상자·담긴 물건(잠김) 1개(`wagon_chest`); 쏟아지는 통 1개(`oil_barrel`)
+
 ### 불탄 농가
 
-`farm` · 구역 · `data/maps/ashbrook_vale.json:681`
+`farm` · 구역 · `data/maps/ashbrook_vale.json:724`
 
 - 사람: [고블린 전사](../03_NPC_Database/_groups.md#ashbrook_valefarm_settler_a) 3명 (`goblins_resettled`)
 - 적: 늑대 ×2
@@ -47,17 +55,17 @@
 
 ### 다리 통행소
 
-`toll` · 구역 · `data/maps/ashbrook_vale.json:687`
+`toll` · 구역 · `data/maps/ashbrook_vale.json:731`
 
-- 사람: [통행소 산적](../03_NPC_Database/ashbrook_vale__toll_boss.md); [티스 마르로우](../03_NPC_Database/tis.md) (꺼짐(`tis_fled_toll`))
-- 적: 산적 ×2
+- 사람: [통행소 산적](../03_NPC_Database/ashbrook_vale__toll_boss.md); [티스 마르로우](../03_NPC_Database/tis.md) (꺼짐(`tis_fled_toll`) 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`tis_at_march`))
+- 적: 산적 ×1
 - 살펴볼 것: 통행세 판(감지 DC 0), 다리 위의 집(조사 DC 10)
 - 물체·장치: 상자·담긴 물건(잠김) 1개(`toll_chest`); 쏟아지는 통 2개(`oil_barrel`, `toll_water`); 떨어뜨릴 수 있는 물체 1개(`toll_gate_load`); 터지는 물체 1개(`toll_keg`)
 - 사건: 조우 `av_toll`
 
 ### 고블린 움푹 땅
 
-`hollow` · 구역 · `data/maps/ashbrook_vale.json:679`
+`hollow` · 구역 · `data/maps/ashbrook_vale.json:722`
 
 - 사람: [이야기꾼 니브](../03_NPC_Database/hollow_boss.md)
 - 적: 고블린 전사 ×2
@@ -67,7 +75,7 @@
 
 ### 무너진 감시탑
 
-`tower` · 구역 · `data/maps/ashbrook_vale.json:682`
+`tower` · 구역 · `data/maps/ashbrook_vale.json:725`
 
 - 사람: [두목 하르트 벤](../03_NPC_Database/tower_captain.md)
 - 적: 산적 ×1
@@ -78,7 +86,7 @@
 
 ### 거미 숲
 
-`grove` · 구역 · `data/maps/ashbrook_vale.json:680`
+`grove` · 구역 · `data/maps/ashbrook_vale.json:723`
 
 - 적: 거대 거미 ×2
 - 살펴볼 것: 늑대 시체(자연 DC 12), 덫꾼 표시(생존 DC 12)
@@ -86,9 +94,17 @@
 - 함정: `grove_snare`, `trapper_trap_a`, `trapper_trap_b`
 - 사건: 조우 `av_grove`
 
+### 길가 사당
+
+`shrine` · 구역 · `data/maps/ashbrook_vale.json:735`
+
+- 사람: [브루나 오스케](../03_NPC_Database/bruna.md) (꺼짐(`bruna_at_march`)); [일어선 피난민](../03_NPC_Database/_groups.md#ashbrook_valeshrine_dead_a) 6명 (`bruna_fight_together` 그리고 꺼짐(`bruna_recruited`))
+- 살펴볼 것: 글자가 있는 디딤돌(판정 없음), 장례 기록장(판정 없음)
+- 물체·장치: 쏟아지는 통 3개(`shrine_lamp_a`, `shrine_lamp_b`, `shrine_lamp_c`)
+
 ### 거미 굴
 
-`spider_den` · 층·지하·굴 · 어두움 · `data/maps/ashbrook_vale.json:1115`
+`spider_den` · 층·지하·굴 · 어두움 · `data/maps/ashbrook_vale.json:1180`
 
 - 살펴볼 것: 거미줄에 싸인 사람(조사 DC 12)
 - 물체·장치: 상자·담긴 물건 1개(`den_egg_cache`); 떨어뜨릴 수 있는 물체 1개(`den_cocoon`)
@@ -97,7 +113,7 @@
 
 ### 농가 지하실
 
-`farm_cellar` · 층·지하·굴 · 어두움 · `data/maps/ashbrook_vale.json:935`
+`farm_cellar` · 층·지하·굴 · 어두움 · `data/maps/ashbrook_vale.json:996`
 
 - 살펴볼 것: 지하실 버섯(자연 DC 11)
 - 물체·장치: 상자·담긴 물건 1개(`cellar_shelf`)
@@ -107,8 +123,8 @@
 
 `_outside` · 나머지
 
-- 사람: [감독관 브렉](../03_NPC_Database/ashbrook_vale__brek.md); [브루나 오스케](../03_NPC_Database/bruna.md)
-- 살펴볼 것: 장례 기록장(판정 없음), 기울어진 이정표(역사 DC 8)
+- 사람: [이세른 몰라스](../03_NPC_Database/isern.md) (꺼짐(`isern_recruited`) 그리고 꺼짐(`isern_at_wagon`)); [감독관 브렉](../03_NPC_Database/ashbrook_vale__brek.md)
+- 살펴볼 것: 국경 표석(역사 DC 12), 농가 울타리의 고임돌(판정 없음), 다리 옆 빨랫돌(판정 없음), 기울어진 이정표(역사 DC 8)
 - 물체·장치: 상자·담긴 물건 1개(`overlook_cache`)
 - 함정: `switchback_rockfall`
 - 드나드는 길: 거미 굴로 들어가기
@@ -117,125 +133,175 @@
 
 | 인물 | 자리 | 칸 | 세력 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|
-| [고블린 전사](../03_NPC_Database/_groups.md#ashbrook_valefarm_settler_a) | 불탄 농가 | 22,112 | settled_goblins | `goblins_resettled` | — | `80` |
-| [고블린 전사](../03_NPC_Database/_groups.md#ashbrook_valefarm_settler_a) | 불탄 농가 | 24,114 | settled_goblins | `goblins_resettled` | — | `81` |
-| [고블린 전사](../03_NPC_Database/_groups.md#ashbrook_valefarm_settler_a) | 불탄 농가 | 36,110 | settled_goblins | `goblins_resettled` | — | `82` |
-| [감독관 브렉](../03_NPC_Database/ashbrook_vale__brek.md) | 구역 밖 | 44,88 | vartan | 항상 | [vartan_recruiter](../04_Dialogue_Database/vartan_recruiter.md) | `93` |
-| [티스 마르로우](../03_NPC_Database/tis.md) | 다리 통행소 | 76,75 | — | 꺼짐(`tis_fled_toll`) | [recruit_tis](../04_Dialogue_Database/recruit_tis.md) | `94` |
-| [브루나 오스케](../03_NPC_Database/bruna.md) | 구역 밖 | 64,112 | — | 항상 | [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) | `95` |
+| [토르방 하르크](../03_NPC_Database/torvan.md) | 골짜기 남쪽 길목 | 79,125 | hark | 꺼짐(`torvan_recruited`) 그리고 꺼짐(`torvan_at_march`) | [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) | `80` |
+| [이세른 몰라스](../03_NPC_Database/isern.md) | 구역 밖 | 75,90 | — | 꺼짐(`isern_recruited`) 그리고 꺼짐(`isern_at_wagon`) | [recruit_isern](../04_Dialogue_Database/recruit_isern.md) | `81` |
+| [쓰러진 상인 하몬](../03_NPC_Database/hamon.md) | 골짜기 남쪽 길목 | 82,128 | — | 항상 | [dying_merchant](../04_Dialogue_Database/dying_merchant.md) | `86` |
+| [고블린 전사](../03_NPC_Database/_groups.md#ashbrook_valefarm_settler_a) | 불탄 농가 | 22,112 | settled_goblins | `goblins_resettled` | — | `88` |
+| [고블린 전사](../03_NPC_Database/_groups.md#ashbrook_valefarm_settler_a) | 불탄 농가 | 24,114 | settled_goblins | `goblins_resettled` | — | `89` |
+| [고블린 전사](../03_NPC_Database/_groups.md#ashbrook_valefarm_settler_a) | 불탄 농가 | 36,110 | settled_goblins | `goblins_resettled` | — | `90` |
+| [감독관 브렉](../03_NPC_Database/ashbrook_vale__brek.md) | 구역 밖 | 44,88 | vartan | 항상 | [vartan_recruiter](../04_Dialogue_Database/vartan_recruiter.md) | `100` |
+| [티스 마르로우](../03_NPC_Database/tis.md) | 다리 통행소 | 76,75 | — | 꺼짐(`tis_fled_toll`) 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`tis_at_march`) | [recruit_tis](../04_Dialogue_Database/recruit_tis.md) | `101` |
+| [브루나 오스케](../03_NPC_Database/bruna.md) | 길가 사당 | 64,112 | olune_shrine | 꺼짐(`bruna_at_march`) | [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) | `102` |
 
 ## 적
 
 | 자리 | 적 | 수 | 등장 조건 | 특징 | 원본 |
 |---|---|---|---|---|---|
-| 불탄 농가 | 늑대 (`wolf`) | 2 | 항상 | 순찰 | `78` |
-| 다리 통행소 | [통행소 산적](../03_NPC_Database/ashbrook_vale__toll_boss.md) (`bandit`) | 1 | 항상 | — | `83` |
-| 다리 통행소 | 산적 (`bandit`) | 2 | 항상 | 순찰 | `84` |
-| 고블린 움푹 땅 | [이야기꾼 니브](../03_NPC_Database/hollow_boss.md) (`goblin_boss`) | 1 | 항상 | — | `86` |
-| 고블린 움푹 땅 | 고블린 전사 (`goblin_warrior`) | 2 | 항상 | — | `87` |
-| 무너진 감시탑 | [두목 하르트 벤](../03_NPC_Database/tower_captain.md) (`bandit_captain`) | 1 | 항상 | — | `89` |
-| 무너진 감시탑 | 산적 (`bandit`) | 1 | 항상 | 순찰 | `90` |
-| 거미 숲 | 거대 거미 (`giant_spider`) | 2 | 항상 | — | `91` |
+| 불탄 농가 | 늑대 (`wolf`) | 2 | 항상 | 순찰 | `79` |
+| 골짜기 남쪽 길목 | [회색귀 두목 그루샥](../03_NPC_Database/grushak.md) (`goblin_boss`) | 1 | 항상 | HP 50%에 물러남 | `82` |
+| 골짜기 남쪽 길목 | 고블린 졸개 (`goblin_minion`) | 3 | 항상 | — | `83` |
+| 다리 통행소 | [통행소 산적](../03_NPC_Database/ashbrook_vale__toll_boss.md) (`bandit`) | 1 | 항상 | — | `91` |
+| 다리 통행소 | 산적 (`bandit`) | 1 | 항상 | — | `92` |
+| 고블린 움푹 땅 | [이야기꾼 니브](../03_NPC_Database/hollow_boss.md) (`goblin_boss`) | 1 | 항상 | — | `93` |
+| 고블린 움푹 땅 | 고블린 전사 (`goblin_warrior`) | 2 | 항상 | — | `94` |
+| 무너진 감시탑 | [두목 하르트 벤](../03_NPC_Database/tower_captain.md) (`bandit_captain`) | 1 | 항상 | — | `96` |
+| 무너진 감시탑 | 산적 (`bandit`) | 1 | 항상 | 순찰 | `97` |
+| 거미 숲 | 거대 거미 (`giant_spider`) | 2 | 항상 | — | `98` |
+| 길가 사당 | [일어선 피난민](../03_NPC_Database/_groups.md#ashbrook_valeshrine_dead_a) (`zombie`) | 3 | `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) | — | `103` |
+| 길가 사당 | [일어선 피난민](../03_NPC_Database/_groups.md#ashbrook_valeshrine_dead_a) (`skeleton`) | 1 | `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) | — | `104` |
+| 골짜기 남쪽 길목 | [일어선 피난민](../03_NPC_Database/_groups.md#ashbrook_valeshrine_dead_a) (`zombie`) | 1 | `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) | — | `106` |
+| 골짜기 남쪽 길목 | [일어선 피난민](../03_NPC_Database/_groups.md#ashbrook_valeshrine_dead_a) (`skeleton`) | 1 | `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) | — | `107` |
 
 ### 조우 덧붙임(증원·정예·전리품)
 
-**av_farm** 구역 「불탄 농가」 `data/content/encounters.json:8`
+**av_farm** 구역 「불탄 농가」 `data/content/encounters.json:5`
 
-- 3라운드 증원(난이도 normal 이상): 늑대 ×1 — 예고 「담 너머에서 늑대가 길게 웁니다. 무리가 더 있는 모양입니다」 → 「늑대 한 마리가 더 밭을 가로질러 옵니다」
-- 4라운드 증원(난이도 hard 이상): 늑대 ×1 — 예고 「담 너머에서 늑대가 길게 웁니다. 무리가 더 있는 모양입니다」 → 「무리의 마지막 늑대가 담을 넘어옵니다」
+- 3라운드 증원(난이도 normal 이상, 파티가 3명 이상): 늑대 ×1 — 예고 「담 너머에서 늑대가 길게 웁니다. 무리가 더 있는 모양입니다」 → 「늑대 한 마리가 더 밭을 가로질러 옵니다」
+- 4라운드 증원(난이도 hard 이상, 파티가 3명 이상): 늑대 ×1 — 예고 「담 너머에서 늑대가 길게 웁니다. 무리가 더 있는 모양입니다」 → 「무리의 마지막 늑대가 담을 넘어옵니다」
 
-**av_toll** 구역 「다리 통행소」 `data/content/encounters.json:14`
+**av_toll** 구역 「다리 통행소」 `data/content/encounters.json:11`
 
-- 3라운드 증원(난이도 normal 이상, `toll_boss`가 살아 있으면): 산적 ×1 — 예고 「산적 하나가 뿔피리를 붑니다. 그자를 쓰러뜨리지 않으면 다리 건너에서 더 옵니다」 → 「다리 건너에서 산적이 달려옵니다」
-- 3라운드 증원(난이도 hard 이상, `toll_boss`가 살아 있으면): 산적 ×1 — 예고 「산적 하나가 뿔피리를 붑니다. 그자를 쓰러뜨리지 않으면 다리 건너에서 더 옵니다」 → 「망을 보던 산적도 뒤따라옵니다」
+- 2라운드 증원(난이도 normal 이상, `toll_boss`가 살아 있으면, 파티가 2명 이상): 산적 ×1 — 예고 「산적 하나가 뿔피리를 붑니다. 그자를 쓰러뜨리지 않으면 다리 건너에서 더 옵니다」 → 「순찰 돌던 산적이 뛰어 돌아옵니다」
+- 3라운드 증원(난이도 normal 이상, `toll_boss`가 살아 있으면, 파티가 3명 이상): 산적 ×1 — 예고 「산적 하나가 뿔피리를 붑니다. 그자를 쓰러뜨리지 않으면 다리 건너에서 더 옵니다」 → 「다리 건너에서 산적이 달려옵니다」
+- 3라운드 증원(난이도 hard 이상, `toll_boss`가 살아 있으면, 파티가 3명 이상): 산적 ×1 — 예고 「산적 하나가 뿔피리를 붑니다. 그자를 쓰러뜨리지 않으면 다리 건너에서 더 옵니다」 → 「망을 보던 산적도 뒤따라옵니다」
 - 전리품: [나그네의 반지](../07_Item_and_Equipment_Database/magic_accessories.md#wayfarers_ring) — `toll_boss`가 지님
 
-**av_hollow** 구역 「고블린 움푹 땅」 `data/content/encounters.json:21`
+**av_hollow** 구역 「고블린 움푹 땅」 `data/content/encounters.json:18`
 
-- 3라운드 증원(난이도 normal 이상, `hollow_boss`가 살아 있으면): 고블린 전사 ×1 — 예고 「고블린 두목이 냄비 뚜껑을 두드립니다. 두목을 쓰러뜨리지 않으면 숨은 고블린이 더 나옵니다」 → 「움푹 꺼진 땅 뒤에서 고블린이 기어 나옵니다」
-- 3라운드 증원(난이도 hard 이상, `hollow_boss`가 살아 있으면): 고블린 전사 ×1 — 예고 「고블린 두목이 냄비 뚜껑을 두드립니다. 두목을 쓰러뜨리지 않으면 숨은 고블린이 더 나옵니다」 → 「숨어 있던 고블린이 하나 더 뛰어듭니다」
+- 3라운드 증원(난이도 normal 이상, `hollow_boss`가 살아 있으면, 파티가 4명 이상): 고블린 전사 ×1 — 예고 「고블린 두목이 냄비 뚜껑을 두드립니다. 두목을 쓰러뜨리지 않으면 숨은 고블린이 더 나옵니다」 → 「움푹 꺼진 땅 뒤에서 고블린이 기어 나옵니다」
+- 3라운드 증원(난이도 hard 이상, `hollow_boss`가 살아 있으면, 파티가 4명 이상): 고블린 전사 ×1 — 예고 「고블린 두목이 냄비 뚜껑을 두드립니다. 두목을 쓰러뜨리지 않으면 숨은 고블린이 더 나옵니다」 → 「숨어 있던 고블린이 하나 더 뛰어듭니다」
 - 전리품: [가시덤불 사수의 장갑](../07_Item_and_Equipment_Database/magic_accessories.md#gloves_of_the_bramble_archer) — `hollow_boss`가 지님
 
-**av_tower** 구역 「무너진 감시탑」 `data/content/encounters.json:28`
+**av_tower** 구역 「무너진 감시탑」 `data/content/encounters.json:25`
 
-- 2라운드 증원(난이도 normal 이상, `tower_captain`가 살아 있으면): 산적 ×1 — 예고 「산적 두목이 탑에 대고 다 나오라고 고함칩니다. 두목이 서 있는 한 안에서 더 나옵니다」 → 「탑 안에서 산적 하나가 뛰어나옵니다」
+- 2라운드 증원(난이도 normal 이상, `tower_captain`가 살아 있으면, 파티가 4명 이상): 산적 ×1 — 예고 「산적 두목이 탑에 대고 다 나오라고 고함칩니다. 두목이 서 있는 한 안에서 더 나옵니다」 → 「탑 안에서 산적 하나가 뛰어나옵니다」
 - 전리품: [롱소드 +1](../07_Item_and_Equipment_Database/magic_weapons.md#longsword_plus_1) — `tower_captain`가 지님
 
-**av_grove** 구역 「거미 숲」 `data/content/encounters.json:34`
+**av_grove** 구역 「거미 숲」 `data/content/encounters.json:31`
 
-- 3라운드 증원(난이도 normal 이상): 거대 거미 ×1 — 예고 「멀리서부터 거미줄이 떨려 옵니다」 → 「나무 위에서 거미가 내려옵니다」
-- 3라운드 증원(난이도 hard 이상): 거대 거미 ×1 — 예고 「멀리서부터 거미줄이 떨려 옵니다」 → 「거미가 한 마리 더 내려옵니다」
+- 3라운드 증원(난이도 normal 이상, 파티가 3명 이상): 거대 거미 ×1 — 예고 「멀리서부터 거미줄이 떨려 옵니다」 → 「나무 위에서 거미가 내려옵니다」
+- 3라운드 증원(난이도 hard 이상, 파티가 3명 이상): 거대 거미 ×1 — 예고 「멀리서부터 거미줄이 떨려 옵니다」 → 「거미가 한 마리 더 내려옵니다」
 
-전투 구역을 정리하면 경험치와 「구역 정리」 기록이 남는 곳: 불탄 농가(`farm`), 다리 통행소(`toll`), 고블린 움푹 땅(`hollow`), 무너진 감시탑(`tower`), 거미 숲(`grove`)
+전투 구역을 정리하면 경험치와 「구역 정리」 기록이 남는 곳: 골짜기 남쪽 길목(`south_road`), 불탄 농가(`farm`), 다리 통행소(`toll`), 고블린 움푹 땅(`hollow`), 무너진 감시탑(`tower`), 거미 숲(`grove`), 길가 사당(`shrine`)
 
 ## 살펴보기
 
-**머리 없는 석상** `tower_statue` — 역사 DC 12 · 칸 77,27 · 무너진 감시탑 · `data/maps/ashbrook_vale.json:933`
+**마차에 꽂힌 쪽지** `hamon_note` — 판정 없음 · 칸 83,129 · 골짜기 남쪽 길목 · `data/maps/ashbrook_vale.json:986`
+
+- 성공: 마차 옆구리에 쪽지가 한 장 꽂혀 있습니다. 「잿개울 사당 사제에게 약값 외상 남음 — 하몬」 — 켜지는 태그 [`heard_ashbrook_healer`](../10_World_State_and_Flags/flags_ghij.md#heard_ashbrook_healer)
+- 실패: 마차에 꽂힌 쪽지가 빗물에 번져 「잿개울」과 「외상」만 읽힙니다.
+
+**쓰러진 행렬** `caravan_wreck` — 의학 DC 10 · 칸 76,130 · 골짜기 남쪽 길목 · `data/maps/ashbrook_vale.json:987`
+
+- 성공: 죽은 이들의 손등에도 당신과 같은 반원이 있습니다. 낙인이 있는 사람만 쓰러진 뒤에도 숨이 붙어 있었습니다. 고블린의 칼에 [red]숨이 끊기기 전까지는[/red] 말입니다.
+- 실패: 시신들이 하나같이 손등을 움켜쥐고 있습니다. 당신이 손가락을 떼어 보려 해도 이미 뻣뻣하게 굳었습니다.
+
+**행렬 짐 더미** `caravan_packs` — 조사 DC 5 · 칸 74,128 · 골짜기 남쪽 길목 · `data/maps/ashbrook_vale.json:988`
+
+- 성공: 식량은 다 털렸는데, 고블린도 안 가져간 작은 나무 말이 하나 남아 있습니다. 다리 하나는 아직 깎다 만 나무토막입니다. 바닥에는 서툰 글씨로 '리네'라고 새겨져 있네요. — 켜지는 태그 [`found_wooden_horse`](../10_World_State_and_Flags/flags_def.md#found_wooden_horse)
+- 실패: 찢어진 짐 자루들인데 식량은 부스러기까지 털렸습니다. 자루 하나에서 딱딱한 것이 만져집니다. 아무래도 장작 토막 같습니다.
+
+**발자국** `road_tracks` — 생존 DC 12 · 칸 73,124 · 골짜기 남쪽 길목 · `data/maps/ashbrook_vale.json:989`
+
+- 성공: 고블린 넷이 숲에서 나와 북쪽 길을 막고 섰습니다. 한 놈은 동쪽 덤불로 들어가서 나오지 않았습니다. 서쪽 나무 그늘로 돌면 눈에 덜 띄겠습니다. — 켜지는 태그 [`knows_brush_goblin`](../10_World_State_and_Flags/flags_klmn.md#knows_brush_goblin)
+- 실패: 고블린 발자국이 잔뜩 엉켜 있어서, 몇인지 세다가 번번이 놓칩니다.
+
+**국경 표석** `border_stone` — 역사 DC 12 · 칸 76,91 · 구역 밖 · `data/maps/ashbrook_vale.json:990`
+
+- 성공: 옛 순찰대가 세운 표석입니다. 「일곱째 순찰. 해 기우는 쪽을 지켜라. ─── ─── ───」 그 아래 석 줄은 누가 글자째 떼어 갔습니다. 떼어 낸 자리의 정 자국이 아직 하얗습니다. 끝에는 반원 하나와 그 아래 줄 다섯이 덧새겨져 있습니다. — 켜지는 태그 [`border_stone_read`](../10_World_State_and_Flags/flags_abc.md#border_stone_read)
+- 실패: 오래된 순찰 기록인데 닳아서 읽기가 어렵습니다. 아래쪽 석 줄은 아예 떼어 낸 것처럼 우묵합니다.
+
+**글자가 있는 디딤돌** `isern_line_a` — 판정 없음 · 칸 63,109 · 길가 사당 · `data/maps/ashbrook_vale.json:991`
+
+- 성공: 사당 문턱에 깐 돌 하나가 뒤집혀 놓였습니다. 모서리를 들어 보니 안쪽에 글자가 있습니다. 「저녁이 오면 문을 닫고」 — 켜지는 태그 [`isern_line_shrine`](../10_World_State_and_Flags/flags_ghij.md#isern_line_shrine)
+- 실패: 사당 문턱에 깐 돌입니다.
+
+**농가 울타리의 고임돌** `isern_line_b` — 판정 없음 · 칸 56,101 · 구역 밖 · `data/maps/ashbrook_vale.json:992`
+
+- 성공: 울타리 기둥을 괴어 둔 돌에 이끼가 끼어 있습니다. 문질러 보니 글자가 나옵니다. 「종이 울리면 열어라」 — 켜지는 태그 [`isern_line_farm`](../10_World_State_and_Flags/flags_ghij.md#isern_line_farm)
+- 실패: 울타리 기둥을 괸 돌입니다.
+
+**다리 옆 빨랫돌** `isern_line_c` — 판정 없음 · 칸 73,86 · 구역 밖 · `data/maps/ashbrook_vale.json:993`
+
+- 성공: 물가의 빨랫돌이 유난히 반듯합니다. 물을 끼얹자 닳은 글자가 도드라집니다. 「닫는 손은 안쪽에 남는다」 — 켜지는 태그 [`isern_line_bridge`](../10_World_State_and_Flags/flags_ghij.md#isern_line_bridge)
+- 실패: 물가에 놓인 빨랫돌입니다.
+
+**머리 없는 석상** `tower_statue` — 역사 DC 12 · 칸 77,27 · 무너진 감시탑 · `data/maps/ashbrook_vale.json:994`
 
 - 성공: 머리는 없어졌지만, 옛 골짜기 수비대를 기리는 석상입니다. 받침에 「뒤쪽 바위에 사다리를 걸었다」고 새겨져 있습니다. — 배경 목표 `decipher_text`
 - 실패: 받침의 글은 이끼가 다 파먹고 「뒤쪽」이라는 한마디만 남았습니다. 그래도 뒤로 돌아가 볼 까닭은 되겠군요.
 
-**식은 잿더미** `farm_ashes` — 생존 DC 11 · 칸 30,112 · 불탄 농가 · `data/maps/ashbrook_vale.json:934`
+**식은 잿더미** `farm_ashes` — 생존 DC 11 · 칸 30,112 · 불탄 농가 · `data/maps/ashbrook_vale.json:995`
 
 - 성공: 잿더미 위로 늑대 발자국이 지나갔습니다. 북쪽 강가에서 내려왔고, 두 마리입니다.
 - 실패: 재가 한쪽으로 쓸려 있습니다. 바람이 그랬는지 발이 그랬는지, 비가 한 번 지나간 뒤라 가려낼 수가 없습니다.
 
-**농가 지하실 입구** `farm_cellar` — 생존 DC 10 · 칸 22,100 · 불탄 농가 · `data/maps/ashbrook_vale.json:935`
+**농가 지하실 입구** `farm_cellar` — 생존 DC 10 · 칸 22,100 · 불탄 농가 · `data/maps/ashbrook_vale.json:996`
 
 - 성공: 지하실에서 서늘하고 축축한 공기가 올라옵니다. 안을 들여다보니 버섯이 저절로 자라고 있군요. — 켜지는 태그 [`farm_cellar_known`](../10_World_State_and_Flags/flags_def.md#farm_cellar_known)
 - 실패: 지하실 안은 어둡고 눅눅합니다. 흙냄새 사이로 먹을 만한 냄새가 섞여 있는데, 무엇인지는 내려가 봐야 알겠습니다.
 
-**늑대 시체** `dusk_wolf_corpse` — 자연 DC 12 · 칸 128,52 · 거미 숲 · `data/maps/ashbrook_vale.json:936`
+**늑대 시체** `dusk_wolf_corpse` — 자연 DC 12 · 칸 128,52 · 거미 숲 · `data/maps/ashbrook_vale.json:997`
 
 - 성공: 늑대의 털끝이 호박빛으로 굳어 있습니다. 쓰러진 지 오래인데도 썩은 데가 없습니다. 해는 움직이지 않는데, [slow]그림자가 몸보다 한 뼘 더 깁니다.[/slow] — 켜지는 태그 [`saw_dusk_wolf`](../10_World_State_and_Flags/flags_stuv.md#saw_dusk_wolf)
 - 실패: 죽은 늑대인데 파리 한 마리 붙지 않았고 냄새도 없습니다. 옆에 서 있으면 자꾸 발밑으로 눈이 갑니다.
 
-**장례 기록장** `shrine_register` — 판정 없음 · 칸 66,112 · 구역 밖 · `data/maps/ashbrook_vale.json:937`
+**장례 기록장** `shrine_register` — 판정 없음 · 칸 66,112 · 길가 사당 · `data/maps/ashbrook_vale.json:998`
 
 - 성공: 사당에서 묻은 사람들을 적은 기록장입니다. 「[letter]…올해 묻은 이: 열하나. 그중 넷은 손등에 잿빛 반원. 경계 쪽 사람들은 이걸 '저녁 손자국'이라 부른다. 고칠 줄 아는 이는 없다. 서쪽 흰 천막의 수사들이 고친다고들 하는데, 거긴 돌아온 사람이 없다. — B. O.[/letter]」 — 켜지는 태그 [`knows_dusk_handprint`](../10_World_State_and_Flags/flags_klmn.md#knows_dusk_handprint)
 - 실패: 이 사당의 사제가 묻은 이의 이름과 날짜를 적어 둔 것입니다. 뒤로 갈수록 같은 말이 되풀이되는데, 하필 그 자리마다 촛농이 덮여 있습니다.
 
-**능선 끝 바위** `hollow_boulder_look` — 감지 DC 11 · 칸 27,28 · 고블린 움푹 땅 · `data/maps/ashbrook_vale.json:938`
+**능선 끝 바위** `hollow_boulder_look` — 감지 DC 11 · 칸 27,28 · 고블린 움푹 땅 · `data/maps/ashbrook_vale.json:999`
 
 - 성공: 고블린들이 '손님맞이'로 쌓아 둔 바위인데, 쐐기가 제 야영지 쪽을 보고 박혀 있습니다. 이게 내려가면 모닥불까지 굴러가겠네요.
 - 실패: 고블린들이 능선 위에 큰 바위를 올려 두었습니다. 길을 막으려던 것 같은데, 놓은 자리가 영 엉뚱합니다.
 
-**꺼진 마루** `tower_undercroft_look` — 감지 DC 12 · 칸 85,26 · 무너진 감시탑 · `data/maps/ashbrook_vale.json:939`
+**꺼진 마루** `tower_undercroft_look` — 감지 DC 12 · 칸 85,26 · 무너진 감시탑 · `data/maps/ashbrook_vale.json:1000`
 
 - 성공: 돌바닥 사이로 마루가 내려앉아 있습니다. 밑은 비어 있는데, 옛 수비대가 쓰던 지하인 모양입니다. 한 사람이면 몰라도 둘이 올라서면 버티지 못할 겁니다.
 - 실패: 당신이 디디자 마루가 발밑에서 조금 가라앉습니다. 한 발 물러서니 천천히 도로 올라오는군요.
 
-**통행세 판** `toll_board` — 감지 DC 0 · 칸 70,77 · 다리 통행소 · `data/maps/ashbrook_vale.json:940`
+**통행세 판** `toll_board` — 감지 DC 0 · 칸 70,77 · 다리 통행소 · `data/maps/ashbrook_vale.json:1001`
 
-- 성공: 판에 「다리 하나 — 은화 다섯. 짐수레 — 열. 군말 — 스물.」이라고 적혀 있습니다. 그 아래에는 누가 「강 하류에 여울 있음.」이라고 긁어 놓았네요.
+- 성공: 판에 「다리 하나 — 은화 다섯. 짐수레 — 열. 군말 — 스물.」이라고 적혀 있습니다. 그 아래에는 누가 「강 하류에 여울 있음.」이라고 긁어 놓았네요. 판 뒤쪽에는 외상 장부가 있습니다. 「[letter]돈 없음, 신발로 받음: 메르타. 콜. 하니. 늙은 도브. 윈. 윈 동생.[/letter]」 여섯 사람 모두 사당 쪽으로 간 것으로 되어 있습니다. — 켜지는 태그 [`bruna_names_found`](../10_World_State_and_Flags/flags_abc.md#bruna_names_found)
 - 실패: 통행세를 적어 둔 판입니다. 맨 밑에 누가 칼끝으로 뭔가 긁어 놓았는데, 또 누가 그걸 문질러 지우려 했군요.
 
-**덫꾼 표시** `trapper_mark` — 생존 DC 12 · 칸 124,59 · 거미 숲 · `data/maps/ashbrook_vale.json:941`
+**덫꾼 표시** `trapper_mark` — 생존 DC 12 · 칸 124,59 · 거미 숲 · `data/maps/ashbrook_vale.json:1002`
 
 - 성공: 나무껍질에 칼집이 셋 나 있습니다. 근처에 곰덫을 묻어 두었다는 덫꾼들의 표시입니다. 숲으로 들어가는 길 양옆을 조심하는 게 좋겠습니다.
 - 실패: 나무껍질에 칼집이 나 있는데, 껍질을 벗기려던 자국은 아닙니다. 아무래도 아는 사람만 읽으라고 낸 표시 같습니다.
 
-**거미줄에 싸인 사람** `den_victim` — 조사 DC 12 · 칸 226,34 · 거미 굴 · `data/maps/ashbrook_vale.json:942`
+**거미줄에 싸인 사람** `den_victim` — 조사 DC 12 · 칸 226,34 · 거미 굴 · `data/maps/ashbrook_vale.json:1003`
 
 - 성공: 허리춤 칼집에 금이 셋 새겨진 것을 보니, 숲 어귀에 표시를 남긴 그 덫꾼입니다. 품에서 쪽지가 나옵니다. 안쪽 굴에 짐을 숨겨 두었다는군요.
 - 실패: 누군가 거미줄에 단단히 싸여 있습니다. 허리춤에 종이 귀퉁이가 나와 있는데, 거미줄이 자꾸 들러붙어 당신의 손이 닿지 않습니다.
 
-**지하실 버섯** `cellar_mushrooms` — 자연 DC 11 · 칸 214,61 · 농가 지하실 · `data/maps/ashbrook_vale.json:943`
+**지하실 버섯** `cellar_mushrooms` — 자연 DC 11 · 칸 214,61 · 농가 지하실 · `data/maps/ashbrook_vale.json:1004`
 
 - 성공: 먹을 수 있는 갓버섯입니다. 그런데 불이 난 뒤에도 누군가 여기서 버섯을 따 갔습니다. 작은 발자국을 보니 고블린입니다.
 - 실패: 축축한 흙에 버섯이 돋아 있는데, 몇 군데는 밑동만 남았습니다. 벌레라면 이렇게 깨끗이 먹지 않습니다.
 
-**다리 위의 집** `toll_loot` — 조사 DC 10 · 칸 72,83 · 다리 통행소 · `data/maps/ashbrook_vale.json:944`
+**다리 위의 집** `toll_loot` — 조사 DC 10 · 칸 72,83 · 다리 통행소 · `data/maps/ashbrook_vale.json:1005`
 
 - 성공: 다리를 지나려면 저 집 밑으로 가야 합니다. 처마에 매달린 것은 간판이 아니라 국자와 말편자, 그리고 아이 신발입니다. 돈이 없는 사람한테서 통행세 대신 받은 것이겠지요.
 - 실패: 다리를 건너려면 저 집 밑을 지나야 합니다. 처마에 잡동사니가 주렁주렁 매달렸는데, 장사하는 집 같지는 않습니다.
 
-**갈비뼈 집** `rib_hall_look` — 자연 DC 12 · 칸 33,41 · 고블린 움푹 땅 · `data/maps/ashbrook_vale.json:945`
+**갈비뼈 집** `rib_hall_look` — 자연 DC 12 · 칸 33,41 · 고블린 움푹 땅 · `data/maps/ashbrook_vale.json:1006`
 
 - 성공: 이 집의 기둥은 산만 한 짐승의 갈비뼈입니다. 고블린이 잡은 게 아니라, 저녁이 처음 내려온 날 골짜기를 건너다 그대로 누운 짐승입니다. 그 안에 고블린들이 살고, 걸어 놓은 천은 모두 잿개울 사람들의 이불입니다.
 - 실패: 기둥인 줄 알았더니 뼈입니다. 바닥부터 지붕까지 전부 한 마리네요. 이만한 짐승이 왜 여기 누웠는지는 짐작이 가지 않습니다.
 
-**기울어진 이정표** `bellhollow_sign` — 역사 DC 8 · 칸 16,84 · 구역 밖 · `data/maps/ashbrook_vale.json:946`
+**기울어진 이정표** `bellhollow_sign` — 역사 DC 8 · 칸 16,84 · 구역 밖 · `data/maps/ashbrook_vale.json:1007`
 
 - 성공: 이정표에 「종골 — 저녁 종 짓는 곳.」이라고 적혀 있고, 그 밑에 누가 칼로 「세지 마라.」라고 덧새겼습니다. 상류에서 물을 타고 [wave]낮은 소리[/wave]가 한 번 들려옵니다. 한참 뒤에 또 한 번 들립니다. — 켜지는 태그 [`db_heard_road`](../10_World_State_and_Flags/flags_def.md#db_heard_road)
 - 실패: 「종골」 두 글자는 남았는데, 그 밑에 새긴 칼자국은 이끼에 먹혔습니다. 개울물은 이정표가 가리키는 쪽에서 내려옵니다.
@@ -244,34 +310,39 @@
 
 | id | 종류 | 자리 | 칸 | 내용 | 원본 |
 |---|---|---|---|---|---|
-| `farm_crate` | 상자·담긴 물건 | 불탄 농가 | 20,104 | 안에 든 것: [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) ×2<br>내구 8 · AC 15 | `693` |
-| `oil_barrel` | 쏟아지는 통 | 불탄 농가 | 34,112 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 15 | `694` |
-| `toll_chest` | 상자·담긴 물건(잠김) | 다리 통행소 | 86,66 | 잠김 DC 10<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×40, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>내구 12 · AC 15 | `697` |
-| `oil_barrel` | 쏟아지는 통 | 다리 통행소 | 63,71 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 15 | `694` |
-| `hollow_stash` | 상자·담긴 물건 | 고블린 움푹 땅 | 40,42 | 안에 든 것: [연금술사의 불](../07_Item_and_Equipment_Database/item_gear.md#alchemists_fire) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×30, [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) ×2<br>내구 12 · AC 15 | `710` |
-| `oil_barrel` | 쏟아지는 통 | 고블린 움푹 땅 | 32,44 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 15 | `694` |
-| `tower_chest` | 상자·담긴 물건(잠김) | 무너진 감시탑 | 88,20 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×80, [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×1, [쇼트소드 +1](../07_Item_and_Equipment_Database/magic_weapons.md#shortsword_plus_1) ×1<br>내구 12 · AC 15 | `722` |
-| `lost_pack` | 상자·담긴 물건 | 거미 숲 | 141,56 | 안에 든 것: [보호의 망토](../07_Item_and_Equipment_Database/magic_accessories.md#cloak_of_protection) ×1, [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) ×2, [주문 두루마리: 상처 치료](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_cure_wounds) ×1<br>내구 4 · AC 10 | `732` |
-| `overlook_cache` | 상자·담긴 물건 | 구역 밖 | 129,100 | 안에 든 것: [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) ×2, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>정해진 전리품: [맑은 눈 반지](../07_Item_and_Equipment_Database/magic_accessories.md#clear_eye_ring)<br>내구 8 · AC 15 | `733` |
-| `hollow_boulder` | 굴릴 수 있는 바위 | 고블린 움푹 땅 | 28,27 | 굴리면 3d6 bludgeoning(내성 민첩 DC 13, 최대 16칸)<br>내구 60 · AC 17 | `735` |
-| `hollow_wedge` | 부수면 일이 생기는 물체 | 고블린 움푹 땅 | 28,26 | 부수면 → 굴러가는 바위 hollow_boulder<br>내구 6 · AC 12 | `744` |
-| `hollow_keg` | 터지는 물체 | 고블린 움푹 땅 | 36,41 | 부서지면 반경 2칸 3d6 fire(DC 13) — 화약통이 터졌다<br>쏟아지는 표면: 화염 반경 1칸<br>내구 3 · AC 13 | `746` |
-| `hollow_rocknet` | 떨어뜨릴 수 있는 물체 | 고블린 움푹 땅 | 33,48 | 부서지면 반경 1칸 2d6 bludgeoning(DC 13) — 매단 짐이 떨어졌다<br>내구 2 · AC 12 | `757` |
-| `tower_boulder` | 굴릴 수 있는 바위 | 무너진 감시탑 | 81,28 | 굴리면 3d6 bludgeoning(내성 민첩 DC 13, 최대 14칸)<br>내구 60 · AC 17 | `768` |
-| `tower_wedge` | 부수면 일이 생기는 물체 | 무너진 감시탑 | 81,27 | 부수면 → 굴러가는 바위 tower_boulder<br>내구 6 · AC 12 | `777` |
-| `undercroft_cache` | 상자·담긴 물건 | 무너진 감시탑 | 87,25 | 안에 든 것: [불의 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_fire) ×3, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>정해진 전리품: [고무의 전투판](../07_Item_and_Equipment_Database/magic_armor.md#rallying_warboard)<br>내구 4 · AC 10 | `778` |
-| `toll_gate_load` | 떨어뜨릴 수 있는 물체 | 다리 통행소 | 73,75 | 부서지면 반경 1칸 2d8 bludgeoning(DC 13) — 매단 짐이 떨어졌다<br>내구 2 · AC 12 | `780` |
-| `toll_keg` | 터지는 물체 | 다리 통행소 | 80,67 | 부서지면 반경 2칸 3d6 fire(DC 13) — 화약통이 터졌다<br>쏟아지는 표면: 화염 반경 1칸<br>내구 3 · AC 13 | `791` |
-| `toll_water` | 쏟아지는 통 | 다리 통행소 | 67,73 | 쏟아지는 표면: 물 반경 1칸<br>내구 4 · AC 15 | `801` |
-| `farm_water_a` | 쏟아지는 통 | 불탄 농가 | 31,105 | 쏟아지는 표면: 물 반경 1칸<br>내구 4 · AC 15 | `802` |
-| `farm_water_b` | 쏟아지는 통 | 불탄 농가 | 25,104 | 쏟아지는 표면: 물 반경 1칸<br>내구 4 · AC 15 | `803` |
-| `farm_hayhoist` | 떨어뜨릴 수 있는 물체 | 불탄 농가 | 39,104 | 부서지면 반경 1칸 2d6 bludgeoning(DC 13) — 매단 짐이 떨어졌다<br>내구 2 · AC 12 | `805` |
-| `grove_cocoon_a` | 떨어뜨릴 수 있는 물체 | 거미 숲 | 139,51 | 부서지면 반경 1칸 2d6 bludgeoning(DC 13) — 매단 짐이 떨어졌다<br>내구 2 · AC 12 | `816` |
-| `grove_cocoon_b` | 떨어뜨릴 수 있는 물체 | 거미 숲 | 144,57 | 부서지면 반경 1칸 2d6 bludgeoning(DC 13) — 매단 짐이 떨어졌다<br>내구 2 · AC 12 | `827` |
-| `trapper_oil` | 쏟아지는 통 | 거미 숲 | 125,57 | 쏟아지는 표면: 기름 반경 1칸<br>내구 1 · AC 10 | `837` |
-| `den_egg_cache` | 상자·담긴 물건 | 거미 굴 | 211,38 | 안에 든 것: [불의 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_fire) ×4, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×2, [주문 두루마리: 상처 치료](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_cure_wounds) ×1<br>정해진 전리품: [조용한 손끝 장갑](../07_Item_and_Equipment_Database/magic_accessories.md#gloves_of_quiet_fingers)<br>내구 4 · AC 10 | `840` |
-| `den_cocoon` | 떨어뜨릴 수 있는 물체 | 거미 굴 | 230,30 | 부서지면 반경 1칸 2d6 bludgeoning(DC 13) — 매단 고치가 떨어졌다<br>내구 2 · AC 12 | `850` |
-| `cellar_shelf` | 상자·담긴 물건 | 농가 지하실 | 223,56 | 안에 든 것: [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) ×3, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>내구 8 · AC 15 | `859` |
+| `wagon_chest` | 상자·담긴 물건(잠김) | 골짜기 남쪽 길목 | 84,125 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×50, [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) ×4, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>내구 12 · AC 15 | `738` |
+| `oil_barrel` | 쏟아지는 통 | 골짜기 남쪽 길목 | 74,126 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 15 | `739` |
+| `shrine_lamp_a` | 쏟아지는 통 | 길가 사당 | 77,107 | 쏟아지는 표면: 화염 반경 1칸<br>내구 2 · AC 13 | `740` |
+| `shrine_lamp_b` | 쏟아지는 통 | 길가 사당 | 77,112 | 쏟아지는 표면: 화염 반경 1칸<br>내구 2 · AC 13 | `741` |
+| `shrine_lamp_c` | 쏟아지는 통 | 길가 사당 | 73,109 | 쏟아지는 표면: 화염 반경 1칸<br>내구 2 · AC 13 | `742` |
+| `farm_crate` | 상자·담긴 물건 | 불탄 농가 | 20,104 | 안에 든 것: [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) ×2<br>내구 8 · AC 15 | `743` |
+| `oil_barrel` | 쏟아지는 통 | 불탄 농가 | 34,112 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 15 | `739` |
+| `toll_chest` | 상자·담긴 물건(잠김) | 다리 통행소 | 86,66 | 잠김 DC 10<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×40, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>내구 12 · AC 15 | `747` |
+| `oil_barrel` | 쏟아지는 통 | 다리 통행소 | 63,71 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 15 | `739` |
+| `hollow_stash` | 상자·담긴 물건 | 고블린 움푹 땅 | 40,42 | 안에 든 것: [연금술사의 불](../07_Item_and_Equipment_Database/item_gear.md#alchemists_fire) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×30, [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) ×2<br>내구 12 · AC 15 | `760` |
+| `oil_barrel` | 쏟아지는 통 | 고블린 움푹 땅 | 32,44 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 15 | `739` |
+| `tower_chest` | 상자·담긴 물건(잠김) | 무너진 감시탑 | 88,20 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×80, [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×1, [쇼트소드 +1](../07_Item_and_Equipment_Database/magic_weapons.md#shortsword_plus_1) ×1<br>정해진 전리품: [망꾼의 방패](../07_Item_and_Equipment_Database/magic_armor.md#lookouts_shield)<br>내구 12 · AC 15 | `772` |
+| `lost_pack` | 상자·담긴 물건 | 거미 숲 | 141,56 | 안에 든 것: [보호의 망토](../07_Item_and_Equipment_Database/magic_accessories.md#cloak_of_protection) ×1, [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) ×2, [주문 두루마리: 상처 치료](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_cure_wounds) ×1<br>내구 4 · AC 10 | `782` |
+| `overlook_cache` | 상자·담긴 물건 | 구역 밖 | 129,100 | 안에 든 것: [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) ×2, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>정해진 전리품: [맑은 눈 반지](../07_Item_and_Equipment_Database/magic_accessories.md#clear_eye_ring)<br>내구 8 · AC 15 | `783` |
+| `hollow_boulder` | 굴릴 수 있는 바위 | 고블린 움푹 땅 | 28,27 | 굴리면 3d6 bludgeoning(내성 민첩 DC 13, 최대 16칸)<br>내구 60 · AC 17 | `785` |
+| `hollow_wedge` | 부수면 일이 생기는 물체 | 고블린 움푹 땅 | 28,26 | 부수면 → 굴러가는 바위 hollow_boulder<br>내구 6 · AC 12 | `794` |
+| `hollow_keg` | 터지는 물체 | 고블린 움푹 땅 | 36,41 | 부서지면 반경 2칸 3d6 fire(DC 13) — 화약통이 터졌다<br>쏟아지는 표면: 화염 반경 1칸<br>내구 3 · AC 13 | `796` |
+| `hollow_rocknet` | 떨어뜨릴 수 있는 물체 | 고블린 움푹 땅 | 33,48 | 부서지면 반경 1칸 2d6 bludgeoning(DC 13) — 매단 짐이 떨어졌다<br>내구 2 · AC 12 | `807` |
+| `tower_boulder` | 굴릴 수 있는 바위 | 무너진 감시탑 | 81,28 | 굴리면 3d6 bludgeoning(내성 민첩 DC 13, 최대 14칸)<br>내구 60 · AC 17 | `818` |
+| `tower_wedge` | 부수면 일이 생기는 물체 | 무너진 감시탑 | 81,27 | 부수면 → 굴러가는 바위 tower_boulder<br>내구 6 · AC 12 | `827` |
+| `undercroft_cache` | 상자·담긴 물건 | 무너진 감시탑 | 87,25 | 안에 든 것: [불의 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_fire) ×3, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>정해진 전리품: [고무의 전투판](../07_Item_and_Equipment_Database/magic_armor.md#rallying_warboard)<br>내구 4 · AC 10 | `828` |
+| `toll_gate_load` | 떨어뜨릴 수 있는 물체 | 다리 통행소 | 73,75 | 부서지면 반경 1칸 2d8 bludgeoning(DC 13) — 매단 짐이 떨어졌다<br>내구 2 · AC 12 | `830` |
+| `toll_keg` | 터지는 물체 | 다리 통행소 | 80,67 | 부서지면 반경 2칸 3d6 fire(DC 13) — 화약통이 터졌다<br>쏟아지는 표면: 화염 반경 1칸<br>내구 3 · AC 13 | `841` |
+| `toll_water` | 쏟아지는 통 | 다리 통행소 | 67,73 | 쏟아지는 표면: 물 반경 1칸<br>내구 4 · AC 15 | `851` |
+| `farm_water_a` | 쏟아지는 통 | 불탄 농가 | 31,105 | 쏟아지는 표면: 물 반경 1칸<br>내구 4 · AC 15 | `852` |
+| `farm_water_b` | 쏟아지는 통 | 불탄 농가 | 25,104 | 쏟아지는 표면: 물 반경 1칸<br>내구 4 · AC 15 | `853` |
+| `farm_hayhoist` | 떨어뜨릴 수 있는 물체 | 불탄 농가 | 39,104 | 부서지면 반경 1칸 2d6 bludgeoning(DC 13) — 매단 짐이 떨어졌다<br>내구 2 · AC 12 | `855` |
+| `grove_cocoon_a` | 떨어뜨릴 수 있는 물체 | 거미 숲 | 139,51 | 부서지면 반경 1칸 2d6 bludgeoning(DC 13) — 매단 짐이 떨어졌다<br>내구 2 · AC 12 | `866` |
+| `grove_cocoon_b` | 떨어뜨릴 수 있는 물체 | 거미 숲 | 144,57 | 부서지면 반경 1칸 2d6 bludgeoning(DC 13) — 매단 짐이 떨어졌다<br>내구 2 · AC 12 | `877` |
+| `trapper_oil` | 쏟아지는 통 | 거미 숲 | 125,57 | 쏟아지는 표면: 기름 반경 1칸<br>내구 1 · AC 10 | `887` |
+| `den_egg_cache` | 상자·담긴 물건 | 거미 굴 | 211,38 | 안에 든 것: [불의 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_fire) ×4, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×2, [주문 두루마리: 상처 치료](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_cure_wounds) ×1<br>정해진 전리품: [조용한 손끝 장갑](../07_Item_and_Equipment_Database/magic_accessories.md#gloves_of_quiet_fingers)<br>내구 4 · AC 10 | `890` |
+| `den_cocoon` | 떨어뜨릴 수 있는 물체 | 거미 굴 | 230,30 | 부서지면 반경 1칸 2d6 bludgeoning(DC 13) — 매단 고치가 떨어졌다<br>내구 2 · AC 12 | `900` |
+| `cellar_shelf` | 상자·담긴 물건 | 농가 지하실 | 223,56 | 안에 든 것: [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) ×3, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>내구 8 · AC 15 | `909` |
 
 ## 층·굴·지름길
 
@@ -289,26 +360,66 @@
 - 함정 `trapper_trap_b` 칸 146,66 — 발견 DC 14, 해체 DC 13, 내성 민첩 DC 13, 2d6 piercing
 - 함정 `den_web_snare` 칸 221,19 — 발견 DC 13, 해체 DC 12, 내성 민첩 DC 12, 1d6 piercing
 - 한쪽에서만 열리는 지름길: 탑 밑 굴로 내려가기
+- 판정으로만 드러나는 단서: 마차에 꽂힌 쪽지(판정 없음) → `heard_ashbrook_healer`
+- 판정으로만 드러나는 단서: 행렬 짐 더미(조사 DC 5) → `found_wooden_horse`
+- 판정으로만 드러나는 단서: 발자국(생존 DC 12) → `knows_brush_goblin`
+- 판정으로만 드러나는 단서: 국경 표석(역사 DC 12) → `border_stone_read`
+- 판정으로만 드러나는 단서: 글자가 있는 디딤돌(판정 없음) → `isern_line_shrine`
+- 판정으로만 드러나는 단서: 농가 울타리의 고임돌(판정 없음) → `isern_line_farm`
+- 판정으로만 드러나는 단서: 다리 옆 빨랫돌(판정 없음) → `isern_line_bridge`
 - 판정으로만 드러나는 단서: 농가 지하실 입구(생존 DC 10) → `farm_cellar_known`
 - 판정으로만 드러나는 단서: 늑대 시체(자연 DC 12) → `saw_dusk_wolf`
 - 판정으로만 드러나는 단서: 장례 기록장(판정 없음) → `knows_dusk_handprint`
+- 판정으로만 드러나는 단서: 통행세 판(감지 DC 0) → `bruna_names_found`
 - 판정으로만 드러나는 단서: 기울어진 이정표(역사 DC 8) → `db_heard_road`
 
 ## 상태 변화
+
+| 언제 | 무엇 | 내용 | 원본 |
+|---|---|---|---|
+| 깃발이 켜지면 [`knows_wagon_chest`](../10_World_State_and_Flags/flags_klmn.md#knows_wagon_chest) | 지도 표시 | 식량 궤짝(잠김) {"object": "wagon_chest"} | `data/maps/ashbrook_vale.json:120` |
+| 깃발이 켜지면 [`wagon_latch_known`](../10_World_State_and_Flags/flags_wxyz.md#wagon_latch_known) | 자물쇠 열림 | {"object": "wagon_chest"} | `data/maps/ashbrook_vale.json:121` |
+| 깃발이 켜지면 [`knows_brush_goblin`](../10_World_State_and_Flags/flags_klmn.md#knows_brush_goblin) | 지도 표시 | 덤불에 숨은 고블린 {"spawn": "road_gob_c"} | `data/maps/ashbrook_vale.json:122` |
 
 화면이 바뀌는 것(규칙에는 영향 없음):
 
 | 조건 | 바뀌는 것 |
 |---|---|
+| `torvan_met` | 이야기 장면 `refugee_grave` 칸 [83, 102] |
+| `torvan_graves_done` | 이야기 장면 `refugee_grave` 칸 [86, 102] |
+| 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [75, 105] |
+| `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [75, 105] |
+| 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [78, 104] |
+| `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [78, 104] |
+| 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [81, 106] |
+| `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [81, 106] |
+| 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [75, 114] |
+| `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [75, 114] |
+| 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [78, 115] |
+| `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [78, 115] |
+| 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [81, 113] |
+| `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [81, 113] |
 | `goblins_resettled` | 이야기 장면 `settled_in` 칸 [19, 116] |
 
 깃발에 따라 나타나거나 사라지는 인물:
 
 | 깃발 | 바뀌는 인물 |
 |---|---|
+| [`bruna_at_march`](../10_World_State_and_Flags/flags_abc.md#bruna_at_march) | 사라짐: 브루나 오스케 |
+| [`bruna_fight_together`](../10_World_State_and_Flags/flags_abc.md#bruna_fight_together) | 나타남: 일어선 피난민 ×6 |
+| [`bruna_recruited`](../10_World_State_and_Flags/flags_abc.md#bruna_recruited) | 사라짐: 일어선 피난민 ×6 |
 | [`goblins_resettled`](../10_World_State_and_Flags/flags_ghij.md#goblins_resettled) | 나타남: 고블린 전사 ×3 |
+| [`isern_at_wagon`](../10_World_State_and_Flags/flags_ghij.md#isern_at_wagon) | 사라짐: 이세른 몰라스 |
+| [`isern_recruited`](../10_World_State_and_Flags/flags_ghij.md#isern_recruited) | 사라짐: 이세른 몰라스 |
+| [`tis_at_march`](../10_World_State_and_Flags/flags_stuv.md#tis_at_march) | 사라짐: 티스 마르로우 |
 | [`tis_fled_toll`](../10_World_State_and_Flags/flags_stuv.md#tis_fled_toll) | 사라짐: 티스 마르로우 |
+| [`tis_recruited`](../10_World_State_and_Flags/flags_stuv.md#tis_recruited) | 사라짐: 티스 마르로우 |
+| [`torvan_at_march`](../10_World_State_and_Flags/flags_stuv.md#torvan_at_march) | 사라짐: 토르방 하르크 |
+| [`torvan_recruited`](../10_World_State_and_Flags/flags_stuv.md#torvan_recruited) | 사라짐: 토르방 하르크 |
 
+- 함께 싸우는 아군: 세력 `hark`, 구역 「south_road」, 조건 조건 없음(항상)
+- 함께 싸우는 아군: 세력 `hark`, 구역 「길가 사당」, 조건 `bruna_fight_together`
+- 함께 싸우는 아군: 세력 `olune_shrine`, 구역 「길가 사당」, 조건 `bruna_fight_together`
 - 무너지는 바닥 1곳: `tower_undercroft`
 
 처음 들어올 때와 다시 올 때: 맵을 떠나면 상태를 저장하고(`scripts/rules/travel.gd:18`), 돌아오면 쓰러뜨린 적·연 상자·해체한 함정·부서진 물체가 그대로다. 깃발 조건이 있는 인물은 돌아올 때 그때의 깃발로 다시 정해진다. story_id가 있는 인물은 죽으면 다른 맵에서도 나오지 않는다.
@@ -320,13 +431,21 @@
 | 대화 | [bandit_toll](../04_Dialogue_Database/bandit_toll.md) | 의 산적에게 말 걸기(칸 73,72) |
 | 대화 | [beast_farm_wolves](../04_Dialogue_Database/beast_farm_wolves.md) | 자리·물건에 말 걸기(살펴보기):  세력 `vale_wolves` — (`animals` 또는 [숙련: animal_handling] 또는 [직업: druid] 또는 [직업: ranger]) |
 | 대화 | [beast_grove_spiders](../04_Dialogue_Database/beast_grove_spiders.md) | 자리·물건에 말 걸기(살펴보기):  세력 `grove_spiders` — `animals` |
+| 대화 | [dead_caravan](../04_Dialogue_Database/dead_caravan.md) | 자리·물건에 말 걸기(살펴보기):  살펴보기 `caravan_wreck` — `corpse` 그리고 꺼짐(`dead_caravan_done`) |
 | 대화 | [dead_trapper](../04_Dialogue_Database/dead_trapper.md) | 자리·물건에 말 걸기(살펴보기):  살펴보기 `den_victim` — `corpse` 그리고 꺼짐(`dead_trapper_done`) |
+| 대화 | [dying_merchant](../04_Dialogue_Database/dying_merchant.md) | 의 산적에게 말 걸기(칸 82,128) |
+| 대화 | [goblin_toll](../04_Dialogue_Database/goblin_toll.md) | 의 고블린 두목에게 말 걸기(칸 78,120) |
 | 대화 | [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md) | 의 고블린 두목에게 말 걸기(칸 30,41) |
-| 대화 | [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) | 의 브루나 오스케에게 말 걸기(칸 64,112) |
-| 대화 | [recruit_tis](../04_Dialogue_Database/recruit_tis.md) | 의 티스 마르로우에게 말 걸기(칸 76,75) — 꺼짐(`tis_fled_toll`) |
+| 대화 | [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) | 의 브루나 오스케에게 말 걸기(칸 64,112) — 꺼짐(`bruna_at_march`) |
+| 대화 | [recruit_isern](../04_Dialogue_Database/recruit_isern.md) | 의 이세른 몰라스에게 말 걸기(칸 75,90) — 꺼짐(`isern_recruited`) 그리고 꺼짐(`isern_at_wagon`) |
+| 대화 | [recruit_tis](../04_Dialogue_Database/recruit_tis.md) | 의 티스 마르로우에게 말 걸기(칸 76,75) — 꺼짐(`tis_fled_toll`) 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`tis_at_march`) |
+| 대화 | [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) | 의 토르방 하르크에게 말 걸기(칸 79,125) — 꺼짐(`torvan_recruited`) 그리고 꺼짐(`torvan_at_march`) |
+| 대화 | [tis_road](../04_Dialogue_Database/tis_road.md) | 의 티스 마르로우에게 말 걸기(칸 147,74) — 꺼짐(`tis_fled_toll`) 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`tis_at_march`) 그리고 `tis_owes` |
+| 대화 | [torvan_graves](../04_Dialogue_Database/torvan_graves.md) | 의 토르방 하르크에게 말 걸기(칸 85,104) — 꺼짐(`torvan_recruited`) 그리고 꺼짐(`torvan_at_march`) 그리고 `torvan_met` |
 | 대화 | [tower_captain](../04_Dialogue_Database/tower_captain.md) | 의 산적 두목에게 말 걸기(칸 82,21) |
 | 대화 | [vartan_recruiter](../04_Dialogue_Database/vartan_recruiter.md) | 의 산적에게 말 걸기(칸 44,88) |
-| 컷신 | [vale_arrive](../06_Event_Database/cutscenes.md#vale_arrive) | {"arrive": true} |
+| 컷신 | [vale_arrive](../06_Event_Database/cutscenes.md#vale_arrive) | {"arrive": true} — 꺼짐(`tc_prisoner`) |
+| 컷신 | [vale_from_below](../06_Event_Database/cutscenes.md#vale_from_below) | {"arrive": true} — `tc_prisoner` |
 | 컷신 | [vale_hollow](../06_Event_Database/cutscenes.md#vale_hollow) | {"zone": "hollow"} |
 
 ## 관련 퀘스트
@@ -336,12 +455,19 @@
 | [잿개울 골짜기의 짐승들](../05_Quest_Database/ashbrook_beasts.md) | 퀘스트 단계 dusk_wolf, 퀘스트 단계 farm, 퀘스트 단계 farm_spared, 퀘스트 단계 grove (완료), 퀘스트 단계 grove_spared, 퀘스트 시작 |
 | [움푹 땅의 회색귀](../05_Quest_Database/ashbrook_hollow.md) | 퀘스트 단계 buyer, 퀘스트 단계 cleared (완료), 퀘스트 단계 resettled (완료), 퀘스트 단계 scattered (완료), 퀘스트 단계 slain, 퀘스트 단계 sold (완료), 퀘스트 단계 story, 퀘스트 시작 |
 | [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md) | 퀘스트 단계 bluff, 퀘스트 단계 passed, 퀘스트 단계 seer, 퀘스트 단계 tis, 퀘스트 단계 tis_fled, 퀘스트 단계 toll_cleared, 퀘스트 단계 tower (완료), 퀘스트 단계 tower_dismissed, 퀘스트 단계 tower_paid, 퀘스트 단계 tower_ran, 퀘스트 시작 |
+| [여섯 사람의 이름](../05_Quest_Database/bruna_six.md) | 퀘스트 단계 found, 퀘스트 단계 joined (완료), 퀘스트 단계 minded, 퀘스트 단계 named, 퀘스트 시작 |
 | [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md) | 퀘스트 시작 |
+| [부치지 못한 편지](../05_Quest_Database/cq_isern.md) | 퀘스트 시작 |
 | [마지막 인사](../05_Quest_Database/cq_tis.md) | 퀘스트 시작 |
-| [반해 낙인](../05_Quest_Database/mq_halfsun.md) | 퀘스트 단계 handprint, 퀘스트 단계 handprint_record, 퀘스트 단계 rumor |
-| [잿개울의 치유사](../05_Quest_Database/mq_healer.md) | 퀘스트 단계 met (완료), 퀘스트 단계 met_record (완료), 퀘스트 시작 |
+| [일곱째 관문](../05_Quest_Database/cq_torvan.md) | 퀘스트 시작 |
+| [밀가루 열일곱 자루](../05_Quest_Database/mq_cells.md) | 퀘스트 단계 out (완료) |
+| [반해 낙인](../05_Quest_Database/mq_halfsun.md) | 퀘스트 단계 handprint, 퀘스트 단계 handprint_record, 퀘스트 단계 healer_hint, 퀘스트 단계 marked, 퀘스트 단계 rumor, 퀘스트 시작 |
+| [잿개울의 치유사](../05_Quest_Database/mq_healer.md) | 퀘스트 단계 go, 퀘스트 단계 met (완료), 퀘스트 단계 met_record (완료), 퀘스트 시작 |
 | [저녁의 집](../05_Quest_Database/mq_house_of_evening.md) | 퀘스트 단계 rumor, 퀘스트 시작 |
+| [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) | 퀘스트 단계 chest, 퀘스트 단계 clear (완료), 퀘스트 단계 fed, 퀘스트 단계 ledge, 퀘스트 단계 peace (완료), 퀘스트 단계 toll, 퀘스트 시작 |
 | [사당의 무덤](../05_Quest_Database/shrine_graves.md) | 퀘스트 단계 fight, 퀘스트 단계 laid (완료), 퀘스트 단계 song (완료), 퀘스트 시작 |
+| [열셋](../05_Quest_Database/torvan_thirteen.md) | 퀘스트 단계 asked, 퀘스트 단계 cargo, 퀘스트 단계 graves, 퀘스트 단계 joined (완료), 퀘스트 단계 unsure, 퀘스트 시작 |
+| [떼어 간 석 줄](../05_Quest_Database/watch_inscription.md) | 퀘스트 단계 asked, 퀘스트 단계 done (완료), 퀘스트 단계 line_bridge, 퀘스트 단계 line_farm, 퀘스트 단계 line_shrine, 퀘스트 단계 rune, 퀘스트 단계 scholar, 퀘스트 단계 wagon (완료), 퀘스트 시작 |
 
 ## 찾을 수 있는 아이템
 
@@ -349,31 +475,36 @@
 |---|---|
 | [가시덤불 사수의 장갑](../07_Item_and_Equipment_Database/magic_accessories.md#gloves_of_the_bramble_archer) | 이름 있는 전리품 — 고블린 두목 `hollow_boss` |
 | [거미줄 타래](../07_Item_and_Equipment_Database/item_material.md#spider_silk) | 시체 — 거대 거미 2명(총 ×2)<br>증원 시체 — 거대 거미(조우 `av_grove`) 2명(총 ×2) |
-| [경쇠뇌](../07_Item_and_Equipment_Database/basic_weapons_armor.md#light_crossbow) | 시체 — 산적 5명(총 ×5)<br>시체 — 산적 두목 `tower_captain`<br>증원 시체 — 산적(조우 `av_toll`) 2명(총 ×2)<br>증원 시체 — 산적(조우 `av_tower`) |
+| [경쇠뇌](../07_Item_and_Equipment_Database/basic_weapons_armor.md#light_crossbow) | 시체 — 산적 5명(총 ×5)<br>시체 — 산적 두목 `tower_captain`<br>증원 시체 — 산적(조우 `av_toll`) 3명(총 ×3)<br>증원 시체 — 산적(조우 `av_tower`) |
 | [고무의 전투판](../07_Item_and_Equipment_Database/magic_armor.md#rallying_warboard) | 정해진 상자 `undercroft_cache` |
-| [고블린 노리개](../07_Item_and_Equipment_Database/item_material.md#goblin_trinket) | 증원 시체 — 고블린 전사(조우 `av_hollow`) 2명(총 ×2) |
-| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `toll_chest`(잠김 DC 10) ×40<br>물체·상자 `hollow_stash` ×30<br>물체·상자 `tower_chest`(잠김 DC 15) ×80<br>시체 — 산적 5명(총 ×29)<br>시체 — 고블린 전사 2명(총 ×4)<br>시체 — 산적 두목 `tower_captain` ×9<br>증원 시체 — 고블린 전사(조우 `av_hollow`) ×4<br>증원 시체 — 산적(조우 `av_toll`) 2명(총 ×11)<br>증원 시체 — 산적(조우 `av_tower`) ×4 |
-| [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) | 물체·상자 `farm_crate` ×2<br>물체·상자 `hollow_stash` ×2<br>물체·상자 `lost_pack` ×2<br>물체·상자 `overlook_cache` ×2<br>물체·상자 `cellar_shelf` ×3 |
+| [고블린 노리개](../07_Item_and_Equipment_Database/item_material.md#goblin_trinket) | 시체 — 고블린 졸개 2명(총 ×2)<br>증원 시체 — 고블린 전사(조우 `av_hollow`) 2명(총 ×2) |
+| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `wagon_chest`(잠김 DC 15) ×50<br>물체·상자 `toll_chest`(잠김 DC 10) ×40<br>물체·상자 `hollow_stash` ×30<br>물체·상자 `tower_chest`(잠김 DC 15) ×80<br>시체 — 산적 5명(총 ×23)<br>시체 — 고블린 전사 2명(총 ×4)<br>시체 — 고블린 졸개 `road_gob_c` ×3<br>시체 — 산적 두목 `tower_captain` ×9<br>증원 시체 — 고블린 전사(조우 `av_hollow`) ×4<br>증원 시체 — 산적(조우 `av_toll`) 3명(총 ×18)<br>증원 시체 — 산적(조우 `av_tower`) ×4 |
+| [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) | 물체·상자 `wagon_chest`(잠김 DC 15) ×4<br>물체·상자 `farm_crate` ×2<br>물체·상자 `hollow_stash` ×2<br>물체·상자 `lost_pack` ×2<br>물체·상자 `overlook_cache` ×2<br>물체·상자 `cellar_shelf` ×3 |
 | [나그네의 반지](../07_Item_and_Equipment_Database/magic_accessories.md#wayfarers_ring) | 이름 있는 전리품 — 산적 `toll_boss` |
 | [늑대 가죽](../07_Item_and_Equipment_Database/item_material.md#wolf_pelt) | 시체 — 늑대 2명(총 ×2)<br>증원 시체 — 늑대(조우 `av_farm`) |
-| [단궁](../07_Item_and_Equipment_Database/basic_weapons_armor.md#shortbow) | 시체 — 고블린 전사 5명(총 ×5)<br>시체 — 고블린 두목 `hollow_boss`<br>증원 시체 — 고블린 전사(조우 `av_hollow`) 2명(총 ×2) |
+| [단검](../07_Item_and_Equipment_Database/basic_weapons_armor.md#dagger) | 시체 — 고블린 졸개 3명(총 ×3) |
+| [단궁](../07_Item_and_Equipment_Database/basic_weapons_armor.md#shortbow) | 시체 — 고블린 전사 5명(총 ×5)<br>시체 — 고블린 두목 2명(총 ×2)<br>시체 — 일어선 피난민 2명(총 ×2)<br>증원 시체 — 고블린 전사(조우 `av_hollow`) 2명(총 ×2) |
 | [독샘](../07_Item_and_Equipment_Database/item_material.md#venom_gland) | 증원 시체 — 거대 거미(조우 `av_grove`) 2명(총 ×2) |
 | [롱소드 +1](../07_Item_and_Equipment_Database/magic_weapons.md#longsword_plus_1) | 이름 있는 전리품 — 산적 두목 `tower_captain`<br>대화 [tower_captain/stand_down](../04_Dialogue_Database/tower_captain.md#node-stand_down) |
 | [맑은 눈 반지](../07_Item_and_Equipment_Database/magic_accessories.md#clear_eye_ring) | 정해진 상자 `overlook_cache` |
+| [망꾼의 방패](../07_Item_and_Equipment_Database/magic_armor.md#lookouts_shield) | 정해진 상자 `tower_chest` |
 | [보호의 망토](../07_Item_and_Equipment_Database/magic_accessories.md#cloak_of_protection) | 물체·상자 `lost_pack` |
+| [부장 은화](../07_Item_and_Equipment_Database/item_material.md#grave_silver) | 시체 — 일어선 피난민 4명(총 ×7) |
 | [불의 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_fire) | 물체·상자 `undercroft_cache` ×3<br>물체·상자 `den_egg_cache` ×4 |
-| [뼈 호루라기](../07_Item_and_Equipment_Database/item_material.md#bone_whistle) | 증원 시체 — 고블린 전사(조우 `av_hollow`)<br>증원 시체 — 산적(조우 `av_tower`) |
+| [뼈 호루라기](../07_Item_and_Equipment_Database/item_material.md#bone_whistle) | 시체 — 고블린 두목 `grushak`<br>시체 — 산적 `hamon`<br>시체 — 일어선 피난민 `shrine_dead_a` — 조건: `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`)<br>증원 시체 — 고블린 전사(조우 `av_hollow`)<br>증원 시체 — 산적(조우 `av_tower`) |
 | [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) | 물체·상자 `tower_chest`(잠김 DC 15) |
+| [소검](../07_Item_and_Equipment_Database/basic_weapons_armor.md#shortsword) | 시체 — 일어선 피난민 2명(총 ×2) |
 | [쇼트소드 +1](../07_Item_and_Equipment_Database/magic_weapons.md#shortsword_plus_1) | 물체·상자 `tower_chest`(잠김 DC 15) |
-| [시미터](../07_Item_and_Equipment_Database/basic_weapons_armor.md#scimitar) | 시체 — 산적 5명(총 ×5)<br>시체 — 고블린 전사 5명(총 ×5)<br>시체 — 고블린 두목 `hollow_boss`<br>시체 — 산적 두목 `tower_captain`<br>증원 시체 — 고블린 전사(조우 `av_hollow`) 2명(총 ×2)<br>증원 시체 — 산적(조우 `av_toll`) 2명(총 ×2)<br>증원 시체 — 산적(조우 `av_tower`) |
+| [수의 조각](../07_Item_and_Equipment_Database/item_material.md#shroud_scrap) | 시체 — 일어선 피난민 2명(총 ×2) |
+| [시미터](../07_Item_and_Equipment_Database/basic_weapons_armor.md#scimitar) | 시체 — 산적 5명(총 ×5)<br>시체 — 고블린 전사 5명(총 ×5)<br>시체 — 고블린 두목 2명(총 ×2)<br>시체 — 산적 두목 `tower_captain`<br>증원 시체 — 고블린 전사(조우 `av_hollow`) 2명(총 ×2)<br>증원 시체 — 산적(조우 `av_toll`) 3명(총 ×3)<br>증원 시체 — 산적(조우 `av_tower`) |
 | [연금술사의 불](../07_Item_and_Equipment_Database/item_gear.md#alchemists_fire) | 물체·상자 `hollow_stash` |
-| [저당 잡힌 반지](../07_Item_and_Equipment_Database/item_material.md#pawned_ring) | 시체 — 산적 `toll_bandit_a`<br>증원 시체 — 산적(조우 `av_toll`) |
+| [저당 잡힌 반지](../07_Item_and_Equipment_Database/item_material.md#pawned_ring) | 시체 — 산적 `toll_bandit_a`<br>증원 시체 — 산적(조우 `av_toll`) 2명(총 ×2) |
 | [조용한 손끝 장갑](../07_Item_and_Equipment_Database/magic_accessories.md#gloves_of_quiet_fingers) | 정해진 상자 `den_egg_cache` |
 | [주문 두루마리: 상처 치료](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_cure_wounds) | 물체·상자 `lost_pack`<br>물체·상자 `den_egg_cache` |
-| [짐승 송곳니](../07_Item_and_Equipment_Database/item_material.md#beast_fang) | 시체 — 늑대 `farm_wolf_c`<br>증원 시체 — 늑대(조우 `av_farm`)<br>증원 시체 — 고블린 전사(조우 `av_hollow`) 2명(총 ×2) |
+| [짐승 송곳니](../07_Item_and_Equipment_Database/item_material.md#beast_fang) | 시체 — 늑대 `farm_wolf_c`<br>시체 — 고블린 두목 `grushak`<br>증원 시체 — 늑대(조우 `av_farm`)<br>증원 시체 — 고블린 전사(조우 `av_hollow`) 2명(총 ×2) |
 | [찢어진 현상 전단](../07_Item_and_Equipment_Database/item_material.md#torn_bounty) | 시체 — 산적 2명(총 ×2)<br>증원 시체 — 산적(조우 `av_tower`) |
-| [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) | 물체·상자 `toll_chest`(잠김 DC 10)<br>물체·상자 `overlook_cache`<br>물체·상자 `undercroft_cache`<br>물체·상자 `den_egg_cache` ×2<br>물체·상자 `cellar_shelf`<br>시체 — 산적 3명(총 ×3)<br>증원 시체 — 산적(조우 `av_toll`) |
-| [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) | 시체 — 고블린 전사 `farm_settler_b` — 조건: `goblins_resettled`<br>시체 — 고블린 두목 `hollow_boss`<br>증원 시체 — 고블린 전사(조우 `av_hollow`) |
+| [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) | 물체·상자 `wagon_chest`(잠김 DC 15)<br>물체·상자 `toll_chest`(잠김 DC 10)<br>물체·상자 `overlook_cache`<br>물체·상자 `undercroft_cache`<br>물체·상자 `den_egg_cache` ×2<br>물체·상자 `cellar_shelf`<br>시체 — 산적 3명(총 ×3)<br>증원 시체 — 산적(조우 `av_toll`)<br>대화 [dying_merchant/tl_stay](../04_Dialogue_Database/dying_merchant.md#node-tl_stay) |
+| [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) | 시체 — 고블린 전사 `farm_settler_b` — 조건: `goblins_resettled`<br>시체 — 고블린 두목 `hollow_boss`<br>시체 — 고블린 졸개 `road_gob_c`<br>증원 시체 — 고블린 전사(조우 `av_hollow`) |
 
 ## 지나가며 들리는 말
 

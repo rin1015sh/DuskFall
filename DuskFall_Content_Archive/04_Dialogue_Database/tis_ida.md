@@ -71,8 +71,8 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | [티스] (티스의 손이 굳는다) | [동행: tis] | → [tis](#node-tis) | 구현 완료 — 줄거리 시뮬레이션(alt, black, x_erase) · 엔진 실행 | `46` |
-| 2 | 사람을 잘못 보셨어요. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, leave, seat, solo, talk, x_rite, x_walk) · 엔진 실행 | `56` |
+| 1 | [티스] (티스의 손이 굳는다) | [동행: tis] | → [tis](#node-tis) | 구현 완료 — 줄거리 시뮬레이션(talk) · 엔진 실행 | `46` |
+| 2 | 사람을 잘못 보셨어요. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, x_erase, x_rite, x_walk) · 엔진 실행 | `56` |
 
 ### node tis
 
@@ -83,7 +83,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 티스, 이분한테는 사실대로 말해. | — | → [told](#node-told) | 구현 완료 — 엔진 실행 | `72` |
-| 2 | 이다 씨. 그 목소리가 누구 건지, 이미 알고 계셨죠? | `ida_knows` | → [knew](#node-knew) | 구현 완료 — 줄거리 시뮬레이션(alt, black, x_erase) · 엔진 실행 | `79` |
+| 2 | 이다 씨. 그 목소리가 누구 건지, 이미 알고 계셨죠? | `ida_knows` | → [knew](#node-knew) | 구현 완료 — 줄거리 시뮬레이션(talk) · 엔진 실행 | `79` |
 | 3 | 티스, 해 드려. 한 번만 더. | — | → [voiced](#node-voiced) | 구현 완료 — 엔진 실행 | `89` |
 
 ### node told

@@ -16,7 +16,7 @@
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
 | 완료 확인 | 시뮬레이션 길에서는 완료되지 않음(정적 분석만) |
-| 원본 | `data/content/quests.json:202` |
+| 원본 | `data/content/quests.json:220` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
 
@@ -93,7 +93,7 @@ flowchart TD
 
 조건: 구역 정리 `farm`
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 불탄 농가 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:farm` · `data/maps/ashbrook_vale.json:681`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 불탄 농가 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:farm` · `data/maps/ashbrook_vale.json:724`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 구역 정리 경험치
 
 ### dusk_wolf
@@ -104,7 +104,7 @@ flowchart TD
 
 조건: 대화 태그 `saw_dusk_wolf`
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 늑대 시체 `dusk_wolf_corpse` (살펴보기 성공) → [`saw_dusk_wolf`](../10_World_State_and_Flags/flags_stuv.md#saw_dusk_wolf) · `data/maps/ashbrook_vale.json:936`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 늑대 시체 `dusk_wolf_corpse` (살펴보기 성공) → [`saw_dusk_wolf`](../10_World_State_and_Flags/flags_stuv.md#saw_dusk_wolf) · `data/maps/ashbrook_vale.json:997`
 
 ### grove_spared
 
@@ -125,7 +125,7 @@ flowchart TD
 
 조건: 구역 정리 `grove`
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 거미 숲 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:grove` · `data/maps/ashbrook_vale.json:680`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 거미 숲 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:grove` · `data/maps/ashbrook_vale.json:723`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 구역 정리 경험치
 
 ## 결과가 바꾸는 것

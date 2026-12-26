@@ -81,9 +81,9 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | [티스] (티스가 앞으로 나선다) | [동행: tis] | → [tis](#node-tis) | 구현 완료 — 줄거리 시뮬레이션(alt, black, x_erase) · 엔진 실행 | `40` |
-| 2 | 여기는 어떤 곳이에요? | — | → [place](#node-place) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, leave, seat, solo, talk, x_rite, x_walk) · 엔진 실행 | `50` |
-| 3 | 실례했어요. 물은 괜찮아요. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, leave, seat, solo, talk, x_rite, x_walk) · 엔진 실행 | `57` |
+| 1 | [티스] (티스가 앞으로 나선다) | [동행: tis] | → [tis](#node-tis) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `40` |
+| 2 | 여기는 어떤 곳이에요? | — | → [place](#node-place) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, leave, seat, solo, x_rite, x_walk) · 엔진 실행 | `50` |
+| 3 | 실례했어요. 물은 괜찮아요. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, leave, seat, solo, x_rite, x_walk) · 엔진 실행 | `57` |
 
 ### node place
 
@@ -93,7 +93,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, leave, seat, solo, talk, x_rite, x_walk) · 엔진 실행 | `73` |
+| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, leave, seat, solo, x_rite, x_walk) · 엔진 실행 | `73` |
 
 ### node tis
 
@@ -105,7 +105,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 왜 떠나셨어요? 티스가 찾았어요. | — | → [why](#node-why) | 구현 완료 — 줄거리 시뮬레이션(alt, black, x_erase) · 엔진 실행 | `95` |
+| 1 | 왜 떠나셨어요? 티스가 찾았어요. | — | → [why](#node-why) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `95` |
 
 ### node why
 
@@ -115,7 +115,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (티스를 본다) | — | → [slip](#node-slip) | 구현 완료 — 줄거리 시뮬레이션(alt, black, x_erase) · 엔진 실행 | `111` |
+| 1 | (티스를 본다) | — | → [slip](#node-slip) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `111` |
 
 ### node slip
 
@@ -125,7 +125,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 티스, 거짓말로라도 데리고 나가자. 아빠가 죽어 간다고 해. | 🎲 기만(매력) DC 17 | 성공 → [tricked](#node-tricked)<br>실패 → [caught](#node-caught) | 구현 완료 — 줄거리 시뮬레이션(alt, black, x_erase) · 엔진 실행 | `127` |
+| 1 | 티스, 거짓말로라도 데리고 나가자. 아빠가 죽어 간다고 해. | 🎲 기만(매력) DC 17 | 성공 → [tricked](#node-tricked)<br>실패 → [caught](#node-caught) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `127` |
 | 2 | 티스, 네 엄마야. 네가 정해. | — | → [let_go](#node-let_go) | 구현 완료 — 엔진 실행 | `140` |
 | 3 | 그럼 재망토에 이 마을을 알릴게요. 그 사람들이 다 끝내 주겠죠. | — | → [exposed](#node-exposed) | 구현 완료 — 엔진 실행 | `147` |
 

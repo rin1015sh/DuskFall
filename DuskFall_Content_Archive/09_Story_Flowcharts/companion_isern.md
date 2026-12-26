@@ -14,70 +14,71 @@ flowchart LR
   classDef map fill:#dfeaf0,stroke:#33606f,color:#111;
   n0{"이세른 몰라스<br/>recruit_isern"}:::dlg
   n1(["isern_recruited"]):::flag
-  n2{"이세른 몰라스<br/>camp_isern_act1"}:::dlg
-  n3(["isern_told_maren"]):::flag
-  n4(["isern_pressed"]):::flag
-  n5(["isern_spared_doubt"]):::flag
-  n6{"이세른 몰라스<br/>isern_letter"}:::dlg
-  n7(["isern_memory_restored"]):::flag
-  n8(["isern_letter_burned"]):::flag
-  n9(["isern_chose_himself"]):::flag
-  n10{"이세른 몰라스<br/>camp_isern_act2"}:::dlg
-  n11(["isern_left"]):::flag
-  n12{"마렌<br/>isern_maren"}:::dlg
-  n13(["maren_met"]):::flag
-  n14(["isern_holds_angle"]):::flag
-  n15(["maren_freed"]):::flag
-  n16(["isern_reversed_calc"]):::flag
-  n17(["isern_took_heir"]):::flag
-  n18{"베스페론<br/>spare_anchor"}:::dlg
-  n19(["isern_made_anchor"]):::flag
-  n20(["isern_fled_with_maren"]):::flag
-  n21(["에필로그<br/>isern"]):::epi
-  n22(["에필로그<br/>isern/isern_3"]):::epi
-  n23(["에필로그<br/>isern/isern_4"]):::epi
-  n24(["에필로그<br/>isern/isern_5"]):::epi
-  n25(["에필로그<br/>isern/isern_6"]):::epi
-  n26(["에필로그<br/>isern/isern_7"]):::epi
-  n27(["에필로그<br/>isern/isern_1"]):::epi
-  n28(["에필로그<br/>isern/isern_2"]):::epi
-  n29(["에필로그<br/>isern/isern_8"]):::epi
-  n0 -->|"그 셋째 줄, 경고문이 아니라 순찰 … 판정 역사(지능) DC 14"| n1
-  n0 -->|"비문 끝의 문양, 제 손에 있는 거랑…"| n1
-  n0 -->|"동굴 벽에 더 오래된 글이 있다던데요… 판정 설득(매력) DC 12"| n1
-  n2 -->|"누구한테 쓰는 편지예요?"| n3
-  n2 -->|"베스페론 이름이 나왔을 때 펜을 떨어…"| n4
-  n2 -->|"그럼 다른 I. M.이겠네요. 넘어가…"| n5
-  n6 -->|"당신이 당신한테 쓴 편지예요. 당신이… 판정 통찰(지혜) DC 15"| n7
-  n6 -->|"봉인을 깨요. 알아야 고칠 수 있어요…"| n7
-  n6 -->|"태워요. 지금의 당신으로 충분해요."| n8
-  n6 -->|"당신이 당신한테 쓴 편지예요. 당신이… 판정 통찰(지혜) DC 15"| n9
-  n10 -->|"당신도 공범이에요. 아침이 되면 모두…"| n11
-  n12 --> n13
-  n12 -->|"계산을 뒤집어요, 이세른."| n14
-  n12 -->|"계산을 뒤집어요, 이세른."| n15
-  n12 -->|"계산은 두고, 마렌을 데리고 가요."| n15
-  n12 -->|"계산을 뒤집어요, 이세른."| n16
-  n12 -->|"왕의 제안을 받아들여요."| n17
-  n18 -->|" 이세른  이세른. 저 자리를 맡아 …"| n19
-  n12 -->|"계산은 두고, 마렌을 데리고 가요."| n20
-  n1 --> n21
-  n4 -.->|"조건"| n6
-  n7 -.->|"조건"| n10
-  n7 -.->|"조건"| n12
-  n8 -.->|"조건"| n10
-  n8 -.->|"조건"| n12
-  n11 -.->|"조건"| n12
-  n14 --> n22
-  n14 --> n23
-  n14 --> n24
-  n17 --> n25
-  n17 --> n26
-  n19 --> n27
-  n19 --> n28
+  n2{"이세른 몰라스<br/>recruit_isern_wagon"}:::dlg
+  n3{"이세른 몰라스<br/>camp_isern_act1"}:::dlg
+  n4(["isern_told_maren"]):::flag
+  n5(["isern_pressed"]):::flag
+  n6(["isern_spared_doubt"]):::flag
+  n7{"이세른 몰라스<br/>isern_letter"}:::dlg
+  n8(["isern_memory_restored"]):::flag
+  n9(["isern_letter_burned"]):::flag
+  n10(["isern_chose_himself"]):::flag
+  n11{"이세른 몰라스<br/>camp_isern_act2"}:::dlg
+  n12(["isern_left"]):::flag
+  n13{"마렌<br/>isern_maren"}:::dlg
+  n14(["maren_met"]):::flag
+  n15(["isern_holds_angle"]):::flag
+  n16(["maren_freed"]):::flag
+  n17(["isern_reversed_calc"]):::flag
+  n18(["isern_took_heir"]):::flag
+  n19{"베스페론<br/>spare_anchor"}:::dlg
+  n20(["isern_made_anchor"]):::flag
+  n21(["isern_fled_with_maren"]):::flag
+  n22(["에필로그<br/>isern"]):::epi
+  n23(["에필로그<br/>isern/isern_3"]):::epi
+  n24(["에필로그<br/>isern/isern_4"]):::epi
+  n25(["에필로그<br/>isern/isern_5"]):::epi
+  n26(["에필로그<br/>isern/isern_6"]):::epi
+  n27(["에필로그<br/>isern/isern_7"]):::epi
+  n28(["에필로그<br/>isern/isern_1"]):::epi
+  n29(["에필로그<br/>isern/isern_2"]):::epi
+  n30(["에필로그<br/>isern/isern_8"]):::epi
+  n0 -->|"세 줄이 다 모였어요. 이제 뭐라고 …"| n1
+  n2 -->|"같은 방향이네요. 우연히."| n1
+  n2 -->|"표석에서 지어낸 말, 미안했어요. 같…"| n1
+  n3 -->|"누구한테 쓰는 편지예요?"| n4
+  n3 -->|"베스페론 이름이 나왔을 때 펜을 떨어…"| n5
+  n3 -->|"그럼 다른 I. M.이겠네요. 넘어가…"| n6
+  n7 -->|"당신이 당신한테 쓴 편지예요. 당신이… 판정 통찰(지혜) DC 15"| n8
+  n7 -->|"봉인을 깨요. 알아야 고칠 수 있어요…"| n8
+  n7 -->|"태워요. 지금의 당신으로 충분해요."| n9
+  n7 -->|"당신이 당신한테 쓴 편지예요. 당신이… 판정 통찰(지혜) DC 15"| n10
+  n11 -->|"당신도 공범이에요. 아침이 되면 모두…"| n12
+  n13 --> n14
+  n13 -->|"계산을 뒤집어요, 이세른."| n15
+  n13 -->|"계산을 뒤집어요, 이세른."| n16
+  n13 -->|"계산은 두고, 마렌을 데리고 가요."| n16
+  n13 -->|"계산을 뒤집어요, 이세른."| n17
+  n13 -->|"왕의 제안을 받아들여요."| n18
+  n19 -->|" 이세른  이세른. 저 자리를 맡아 …"| n20
+  n13 -->|"계산은 두고, 마렌을 데리고 가요."| n21
+  n1 --> n22
+  n5 -.->|"조건"| n7
+  n8 -.->|"조건"| n11
+  n8 -.->|"조건"| n13
+  n9 -.->|"조건"| n11
+  n9 -.->|"조건"| n13
+  n12 -.->|"조건"| n13
+  n15 --> n23
+  n15 --> n24
+  n15 --> n25
+  n18 --> n26
+  n18 --> n27
+  n20 --> n28
   n20 --> n29
+  n21 --> n30
 ```
 
 ## 이 그림의 대화
 
-[recruit_isern](../04_Dialogue_Database/recruit_isern.md), [camp_isern_act1](../04_Dialogue_Database/camp_isern_act1.md), [isern_letter](../04_Dialogue_Database/isern_letter.md), [camp_isern_act2](../04_Dialogue_Database/camp_isern_act2.md), [isern_maren](../04_Dialogue_Database/isern_maren.md), [spare_anchor](../04_Dialogue_Database/spare_anchor.md)
+[recruit_isern](../04_Dialogue_Database/recruit_isern.md), [recruit_isern_wagon](../04_Dialogue_Database/recruit_isern_wagon.md), [camp_isern_act1](../04_Dialogue_Database/camp_isern_act1.md), [isern_letter](../04_Dialogue_Database/isern_letter.md), [camp_isern_act2](../04_Dialogue_Database/camp_isern_act2.md), [isern_maren](../04_Dialogue_Database/isern_maren.md), [spare_anchor](../04_Dialogue_Database/spare_anchor.md)

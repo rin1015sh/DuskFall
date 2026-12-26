@@ -194,13 +194,13 @@
 
 ### 조우 덧붙임(증원·정예·전리품)
 
-**os_cloister** 구역 「cloister」 `data/content/encounters.json:138`
+**os_cloister** 구역 「cloister」 `data/content/encounters.json:135`
 
 - 어려운 난이도 정예 배율 {"hp": 1.5, "dmg": 1.95, "hit": 2}
 - 3라운드 증원(난이도 normal 이상): 호박 망령 ×2 — 예고 「회랑 바닥에 놓인 사제복들이 들썩입니다」 → 「회랑 끝에서 사제 둘이 더 일어섭니다」
 - 4라운드 증원(난이도 hard 이상): 호박 망령 ×1 — 예고 「회랑 바닥에 놓인 사제복들이 들썩입니다」 → 「마지막 사제가 일어섭니다」
 
-**os_bell_tower** 구역 「종루」 `data/content/encounters.json:144`
+**os_bell_tower** 구역 「종루」 `data/content/encounters.json:141`
 
 - 어려운 난이도 정예 배율 {"hp": 1.05, "dmg": 1.1, "hit": 0}
 - 3라운드 증원(난이도 normal 이상, `bell_keeper`가 살아 있으면): 호박 망령 ×2 — 예고 「종지기가 종줄을 잡습니다. 종지기를 쓰러뜨리지 않으면 종이 사제들을 부릅니다」 → 「종소리를 듣고 사제들이 일어섭니다」

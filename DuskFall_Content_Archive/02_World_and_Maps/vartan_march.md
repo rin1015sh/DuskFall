@@ -35,7 +35,7 @@
 
 `camp` · 구역 · 이동 지점 피난민 캠프, 캠프 동문 · `data/maps/vartan_march.json:1176`
 
-- 사람: [레오닉 바르탄](../03_NPC_Database/leonic.md) (꺼짐(`leonic_recruited`)); [과부 이다](../03_NPC_Database/ida.md); [티스 마르로우](../03_NPC_Database/tis.md) (`tis_fled_toll` 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`)); [보르스 데일](../03_NPC_Database/bors.md) (꺼짐(`torvan_captain_killed`)); [미오의 어머니](../03_NPC_Database/mio_mother.md); [토르방 하르크](../03_NPC_Database/torvan.md) (꺼짐(`torvan_recruited`) 그리고 꺼짐(`dead_torvan`)); [브루나 오스케](../03_NPC_Database/bruna.md) (꺼짐(`bruna_recruited`) 그리고 꺼짐(`dead_bruna`)); [피난민](../03_NPC_Database/_groups.md#vartan_marchrefugee_0) 8명
+- 사람: [레오닉 바르탄](../03_NPC_Database/leonic.md) (꺼짐(`leonic_recruited`)); [과부 이다](../03_NPC_Database/ida.md); [티스 마르로우](../03_NPC_Database/tis.md) (꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`)); [보르스 데일](../03_NPC_Database/bors.md) (꺼짐(`torvan_captain_killed`)); [미오의 어머니](../03_NPC_Database/mio_mother.md); [토르방 하르크](../03_NPC_Database/torvan.md) (꺼짐(`torvan_recruited`) 그리고 꺼짐(`dead_torvan`)); [브루나 오스케](../03_NPC_Database/bruna.md) (꺼짐(`bruna_recruited`) 그리고 꺼짐(`dead_bruna`)); [피난민](../03_NPC_Database/_groups.md#vartan_marchrefugee_0) 8명
 - 살펴볼 것: 아이들 그림(통찰 DC 8), 피난민 명단(조사 DC 10)
 - 물체·장치: 상자·담긴 물건 2개(`ration_sacks`, `camp_medicine`); 장치 1개(`cistern_tap`); 쏟아지는 통 2개(`camp_water_a`, `camp_water_b`)
 
@@ -49,7 +49,7 @@
 
 `manor` · 구역 · `data/maps/vartan_march.json:1178`
 
-- 사람: [영지 경비](../03_NPC_Database/_groups.md#vartan_marchmanor_guard_0) 4명; [오르소 케인](../03_NPC_Database/orso.md) (`act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`))
+- 사람: [영지 경비](../03_NPC_Database/_groups.md#vartan_marchmanor_guard_0) 4명; [오르소 케인](../03_NPC_Database/orso.md) (`act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) 그리고 꺼짐(`orso_came`))
 - 살펴볼 것: 영주의 장부(조사 DC 14), 맨 아래 서랍(조사 DC 5), 마구간 건초(감지 DC 15), 영주 일가 초상(역사 DC 12), 빈 방(조사 DC 10), 값이 매겨진 살림(역사 DC 10)
 - 물체·장치: 문 1개(`manor_door`); 문(잠김) 1개(`cellar_door`); 상자·담긴 물건(잠김) 3개(`relic_chest`, `manor_strongbox`, `east_wing_chest`); 떨어뜨릴 수 있는 물체 1개(`hall_chandelier`); 쏟아지는 통 2개(`kitchen_oil_a`, `kitchen_oil_b`); 상자·담긴 물건 1개(`manor_linen`)
 - 드나드는 길: 위층으로 올라가기; 위층으로 올라가기; 천장 뚜껑문으로 올라가기 🔒; 위층으로 올라가기; 위층으로 올라가기
@@ -74,7 +74,7 @@
 
 `tithe_gate` · 구역 · `data/maps/vartan_march.json:1181`
 
-- 사람: [오드릭 바르탄](../03_NPC_Database/odric.md) (꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`)); [이렌 콜](../03_NPC_Database/iren.md) (꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`)); [저녁의 집 수사](../03_NPC_Database/_groups.md#vartan_marchtithe_monk_0) (꺼짐(`iren_withdrew`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`)); [영지 경비](../03_NPC_Database/_groups.md#vartan_marchtithe_guard_0) 4명 (꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`)); [묶인 피난민](../03_NPC_Database/_groups.md#vartan_marchbound_refugee_0) 12명 (꺼짐(`act1_refugees_given`))
+- 사람: [오드릭 바르탄](../03_NPC_Database/odric.md) (꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`)); [이렌 콜](../03_NPC_Database/iren.md) (꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`)); [저녁의 집 수사](../03_NPC_Database/_groups.md#vartan_marchtithe_monk_0) (꺼짐(`iren_withdrew`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`)); [영지 경비](../03_NPC_Database/_groups.md#vartan_marchtithe_guard_0) 4명 (꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`)); [묶인 피난민](../03_NPC_Database/_groups.md#vartan_marchbound_refugee_0) 12명 (꺼짐(`act1_refugees_given`))
 - 살펴볼 것: 묶인 줄(북쪽)(손재주 DC 12), 묶인 줄(가운데)(손재주 DC 12), 묶인 줄(남쪽)(손재주 DC 12), 능선 위 괸 바위(감지 DC 12)
 - 물체·장치: 쏟아지는 통 3개(`tithe_oil_a`, `tithe_oil_b`, `tithe_oil_c`); 굴릴 수 있는 바위 1개(`gate_boulder_s`); 부수면 일이 생기는 물체 1개(`gate_wedge_s`)
 - 함정: `gate_trip_a`, `gate_trip_b`
@@ -145,7 +145,7 @@
 
 도면 메모: 바르탄 장원 본채 — 지하(포도주·식료·무기·빨래·땔감), 1층(유물 보관실·계단 방·서재·홀·주방·집사 방·식당), 2층(숨은 방·영주 침실·도서실·복도·레오닉 방·응접실·하녀 방)
 
-- 사람: [영지 경비](../03_NPC_Database/_groups.md#vartan_marchmanor_guard_0); [오르소 케인](../03_NPC_Database/orso.md) (`act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`))
+- 사람: [영지 경비](../03_NPC_Database/_groups.md#vartan_marchmanor_guard_0); [오르소 케인](../03_NPC_Database/orso.md) (`act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) 그리고 꺼짐(`orso_came`))
 - 살펴볼 것: 영주의 장부(조사 DC 14), 맨 아래 서랍(조사 DC 5), 영주 일가 초상(역사 DC 12)
 - 물체·장치: 문 1개(`manor_door`); 문(잠김) 1개(`cellar_door`); 상자·담긴 물건(잠김) 2개(`relic_chest`, `manor_strongbox`); 떨어뜨릴 수 있는 물체 1개(`hall_chandelier`); 쏟아지는 통 2개(`kitchen_oil_a`, `kitchen_oil_b`); 상자·담긴 물건 1개(`manor_linen`)
 - 드나드는 길: 위층으로 올라가기; 위층으로 올라가기; 천장 뚜껑문으로 올라가기 🔒
@@ -180,11 +180,11 @@
 |---|---|---|---|---|---|---|
 | [레오닉 바르탄](../03_NPC_Database/leonic.md) | 피난민 캠프 | 71,92 | — | 꺼짐(`leonic_recruited`) | [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) | `300` |
 | [과부 이다](../03_NPC_Database/ida.md) | 피난민 캠프 | 58,104 | refugees | 항상 | [tis_ida](../04_Dialogue_Database/tis_ida.md) | `308` |
-| [티스 마르로우](../03_NPC_Database/tis.md) | 피난민 캠프 | 59,105 | — | `tis_fled_toll` 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`) | [recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md) | `310` |
+| [티스 마르로우](../03_NPC_Database/tis.md) | 피난민 캠프 | 59,105 | — | 꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`) | [recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md) | `310` |
 | [보르스 데일](../03_NPC_Database/bors.md) | 피난민 캠프 | 49,101 | refugees | 꺼짐(`torvan_captain_killed`) | [torvan_bors](../04_Dialogue_Database/torvan_bors.md) | `318` |
 | [미오의 어머니](../03_NPC_Database/mio_mother.md) | 피난민 캠프 | 62,87 | refugees | 항상 | [bruna_mio](../04_Dialogue_Database/bruna_mio.md) | `319` |
-| [토르방 하르크](../03_NPC_Database/torvan.md) | 피난민 캠프 | 86,105 | — | 꺼짐(`torvan_recruited`) 그리고 꺼짐(`dead_torvan`) | [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) | `321` |
-| [브루나 오스케](../03_NPC_Database/bruna.md) | 피난민 캠프 | 52,95 | — | 꺼짐(`bruna_recruited`) 그리고 꺼짐(`dead_bruna`) | [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) | `330` |
+| [토르방 하르크](../03_NPC_Database/torvan.md) | 피난민 캠프 | 86,105 | — | 꺼짐(`torvan_recruited`) 그리고 꺼짐(`dead_torvan`) | [recruit_torvan_march](../04_Dialogue_Database/recruit_torvan_march.md) | `321` |
+| [브루나 오스케](../03_NPC_Database/bruna.md) | 피난민 캠프 | 52,95 | — | 꺼짐(`bruna_recruited`) 그리고 꺼짐(`dead_bruna`) | [recruit_bruna_camp](../04_Dialogue_Database/recruit_bruna_camp.md) | `330` |
 | [피난민](../03_NPC_Database/_groups.md#vartan_marchrefugee_0) | 피난민 캠프 | 66,92 | refugees | 항상 | — | `338` |
 | [피난민](../03_NPC_Database/_groups.md#vartan_marchrefugee_0) | 피난민 캠프 | 74,93 | refugees | 항상 | — | `339` |
 | [피난민](../03_NPC_Database/_groups.md#vartan_marchrefugee_0) | 피난민 캠프 | 57,90 | refugees | 항상 | — | `340` |
@@ -201,12 +201,12 @@
 | [영지 경비](../03_NPC_Database/_groups.md#vartan_marchmanor_guard_0) | 바르탄 장원 | 84,30 | vartan_manor | 항상 | — | `361` |
 | [영지 경비](../03_NPC_Database/_groups.md#vartan_marchmanor_guard_0) | 바르탄 장원 | 76,18 | vartan_manor | 항상 | — | `362` |
 | [영지 경비](../03_NPC_Database/_groups.md#vartan_marchmanor_guard_0) | 바르탄 장원 본채 | 64,34 | vartan_manor | 항상 | — | `363` |
-| [오르소 케인](../03_NPC_Database/orso.md) | 바르탄 장원 본채 | 60,23 | — | `act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) | [recruit_orso](../04_Dialogue_Database/recruit_orso.md) | `365` |
+| [오르소 케인](../03_NPC_Database/orso.md) | 바르탄 장원 본채 | 60,23 | — | `act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) 그리고 꺼짐(`orso_came`) | [recruit_orso](../04_Dialogue_Database/recruit_orso.md) | `365` |
 | [사슬에 묶인 회색귀](../03_NPC_Database/_groups.md#vartan_marchchained_greyear_0) | 바르탄 광산 | 102,22 | greyears | `goblins_sold` | — | `374` |
 | [사슬에 묶인 회색귀](../03_NPC_Database/_groups.md#vartan_marchchained_greyear_0) | 바르탄 광산 | 100,21 | greyears | `goblins_sold` | — | `384` |
 | [사슬에 묶인 회색귀](../03_NPC_Database/_groups.md#vartan_marchchained_greyear_0) | 바르탄 광산 | 101,20 | greyears | `goblins_sold` | — | `394` |
 | [오드릭 바르탄](../03_NPC_Database/odric.md) | (이름 없는 구역 `tithe_gate`) | 108,94 | vartan | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | [tithe_night](../04_Dialogue_Database/tithe_night.md) | `403` |
-| [이렌 콜](../03_NPC_Database/iren.md) | (이름 없는 구역 `tithe_gate`) | 110,97 | vartan | 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) | [iren_tithe](../04_Dialogue_Database/iren_tithe.md) | `405` |
+| [이렌 콜](../03_NPC_Database/iren.md) | (이름 없는 구역 `tithe_gate`) | 110,97 | vartan | 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`) | [iren_tithe](../04_Dialogue_Database/iren_tithe.md) | `405` |
 | [저녁의 집 수사](../03_NPC_Database/_groups.md#vartan_marchtithe_monk_0) | (이름 없는 구역 `tithe_gate`) | 113,92 | vartan | 꺼짐(`iren_withdrew`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | — | `416` |
 | [영지 경비](../03_NPC_Database/_groups.md#vartan_marchtithe_guard_0) | (이름 없는 구역 `tithe_gate`) | 105,90 | vartan | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | — | `426` |
 | [영지 경비](../03_NPC_Database/_groups.md#vartan_marchtithe_guard_0) | (이름 없는 구역 `tithe_gate`) | 105,98 | vartan | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | — | `435` |
@@ -234,18 +234,18 @@
 
 ### 조우 덧붙임(증원·정예·전리품)
 
-**vm_manor** 구역 「바르탄 장원」 `data/content/encounters.json:58`
+**vm_manor** 구역 「바르탄 장원」 `data/content/encounters.json:55`
 
 - 어려운 난이도 정예 배율 {"hp": 1.3, "dmg": 1.6, "hit": 1}
 - 2라운드 증원(난이도 normal 이상, `manor_guard_5`가 살아 있으면): 영지 경비 ×3 — 예고 「경비 하나가 마당 종을 칩니다. 그자를 쓰러뜨리지 않으면 숙소에서 더 뛰어옵니다」 → 「숙소에서 경비 셋이 뛰어옵니다」
 - 4라운드 증원(난이도 hard 이상, `manor_guard_5`가 살아 있으면): 영지 경비 ×1, 사제 시종 ×1 — 예고 「경비 하나가 마당 종을 칩니다. 그자를 쓰러뜨리지 않으면 숙소에서 더 뛰어옵니다」 → 「안채에서 경비와 수사가 나옵니다」
 - 전리품: [파수꾼의 방패](../07_Item_and_Equipment_Database/magic_armor.md#sentinel_shield) — `manor_guard_5`가 지님
 
-**vm_tithe** 구역 「tithe_gate」 `data/content/encounters.json:65`
+**vm_tithe** 구역 「tithe_gate」 `data/content/encounters.json:62`
 
 - 전리품: [스며드는 그늘의 건틀릿](../07_Item_and_Equipment_Database/magic_accessories.md#gauntlets_of_creeping_shade) — `tithe_guard_0`가 지님
 
-**vm_border_watch** 구역 「버려진 초소」 `data/content/encounters.json:68`
+**vm_border_watch** 구역 「버려진 초소」 `data/content/encounters.json:65`
 
 - 어려운 난이도 정예 배율 {"hp": 1.2, "dmg": 1.4, "hit": 1}
 - 2라운드 증원(난이도 normal 이상): 호박 망령 ×2 — 예고 「초소 밖에서 빈 고삐 끄는 소리가 다가옵니다」 → 「초소 밖에서 망령들이 걸어 들어옵니다」
@@ -443,11 +443,13 @@
 | [`dead_tis`](../10_World_State_and_Flags/flags_def.md#dead_tis) | 사라짐: 티스 마르로우 |
 | [`dead_torvan`](../10_World_State_and_Flags/flags_def.md#dead_torvan) | 사라짐: 토르방 하르크 |
 | [`goblins_sold`](../10_World_State_and_Flags/flags_ghij.md#goblins_sold) | 나타남: 사슬에 묶인 회색귀 ×3 |
+| [`iren_convoy_complete`](../10_World_State_and_Flags/flags_ghij.md#iren_convoy_complete) | 사라짐: 이렌 콜 |
+| [`iren_let_one_go`](../10_World_State_and_Flags/flags_ghij.md#iren_let_one_go) | 사라짐: 이렌 콜 |
 | [`iren_recruited`](../10_World_State_and_Flags/flags_ghij.md#iren_recruited) | 사라짐: 이렌 콜 |
 | [`iren_withdrew`](../10_World_State_and_Flags/flags_ghij.md#iren_withdrew) | 사라짐: 이렌 콜; 사라짐: 저녁의 집 수사 |
 | [`leonic_recruited`](../10_World_State_and_Flags/flags_klmn.md#leonic_recruited) | 사라짐: 레오닉 바르탄 |
+| [`orso_came`](../10_World_State_and_Flags/flags_opqr.md#orso_came) | 사라짐: 오르소 케인 |
 | [`orso_recruited`](../10_World_State_and_Flags/flags_opqr.md#orso_recruited) | 사라짐: 오르소 케인 |
-| [`tis_fled_toll`](../10_World_State_and_Flags/flags_stuv.md#tis_fled_toll) | 나타남: 티스 마르로우 |
 | [`tis_recruited`](../10_World_State_and_Flags/flags_stuv.md#tis_recruited) | 사라짐: 티스 마르로우 |
 | [`torvan_captain_killed`](../10_World_State_and_Flags/flags_stuv.md#torvan_captain_killed) | 사라짐: 보르스 데일 |
 | [`torvan_recruited`](../10_World_State_and_Flags/flags_stuv.md#torvan_recruited) | 사라짐: 토르방 하르크 |
@@ -462,14 +464,14 @@
 | 대화 | [border_threshold](../04_Dialogue_Database/border_threshold.md) | 구역 진입:  구역 「황혼 경계」(`border`) · 조건이 맞는 동안 되풀이 — 꺼짐(`act2_started`) 그리고 (`act1_refugees_saved` 또는 `act1_refugees_given` 또는 `act1_odric_blackmailed`) |
 | 대화 | [bruna_mio](../04_Dialogue_Database/bruna_mio.md) | 의 미오의 어머니에게 말 걸기(칸 62,87) |
 | 대화 | [house_outpost](../04_Dialogue_Database/house_outpost.md) | 의 오렐 수사에게 말 걸기(칸 24,70) |
-| 대화 | [iren_convoy](../04_Dialogue_Database/iren_convoy.md) | 구역 진입:  구역 「황혼 경계」(`border`) · 필요한 인물 `iren` · 우선순위 10 — `act1_refugees_given` 그리고 꺼짐(`iren_convoy_complete`) |
-| 대화 | [iren_tithe](../04_Dialogue_Database/iren_tithe.md) | 의 이렌 콜에게 말 걸기(칸 110,97) — 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) |
-| 대화 | [orso_relics](../04_Dialogue_Database/orso_relics.md) | 구역 진입:  구역 「relic_vault」(`relic_vault`) · 필요한 인물 `orso` — [동행: orso] |
-| 대화 | [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) | 의 브루나 오스케에게 말 걸기(칸 52,95) — 꺼짐(`bruna_recruited`) 그리고 꺼짐(`dead_bruna`) |
+| 대화 | [iren_convoy](../04_Dialogue_Database/iren_convoy.md) | 구역 진입:  구역 「황혼 경계」(`border`) · 필요한 인물 `iren` · 우선순위 10 — `act1_refugees_given` 그리고 꺼짐(`iren_convoy_complete`) 그리고 꺼짐(`iren_let_one_go`) |
+| 대화 | [iren_tithe](../04_Dialogue_Database/iren_tithe.md) | 의 이렌 콜에게 말 걸기(칸 110,97) — 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`) |
+| 대화 | [orso_relics](../04_Dialogue_Database/orso_relics.md) | 구역 진입:  구역 「relic_vault」(`relic_vault`) · 필요한 인물 `orso` — ([동행: orso] 또는 `orso_freed`) |
+| 대화 | [recruit_bruna_camp](../04_Dialogue_Database/recruit_bruna_camp.md) | 의 브루나 오스케에게 말 걸기(칸 52,95) — 꺼짐(`bruna_recruited`) 그리고 꺼짐(`dead_bruna`) |
 | 대화 | [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) | 의 레오닉 바르탄에게 말 걸기(칸 71,92) — 꺼짐(`leonic_recruited`) |
-| 대화 | [recruit_orso](../04_Dialogue_Database/recruit_orso.md) | 의 오르소 케인에게 말 걸기(칸 60,23) — `act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) |
-| 대화 | [recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md) | 의 티스 마르로우에게 말 걸기(칸 59,105) — `tis_fled_toll` 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`) |
-| 대화 | [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) | 의 토르방 하르크에게 말 걸기(칸 86,105) — 꺼짐(`torvan_recruited`) 그리고 꺼짐(`dead_torvan`) |
+| 대화 | [recruit_orso](../04_Dialogue_Database/recruit_orso.md) | 의 오르소 케인에게 말 걸기(칸 60,23) — `act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) 그리고 꺼짐(`orso_came`) |
+| 대화 | [recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md) | 의 티스 마르로우에게 말 걸기(칸 59,105) — 꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`) |
+| 대화 | [recruit_torvan_march](../04_Dialogue_Database/recruit_torvan_march.md) | 의 토르방 하르크에게 말 걸기(칸 86,105) — 꺼짐(`torvan_recruited`) 그리고 꺼짐(`dead_torvan`) |
 | 대화 | [tis_ida](../04_Dialogue_Database/tis_ida.md) | 의 과부 이다에게 말 걸기(칸 58,104) |
 | 대화 | [tithe_night](../04_Dialogue_Database/tithe_night.md) | 의 오드릭 바르탄에게 말 걸기(칸 108,94) — 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`); 구역 진입:  구역 「tithe_gate」(`tithe_gate`) · 필요한 인물 `odric` · 우선순위 5 — 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) |
 | 대화 | [torvan_bors](../04_Dialogue_Database/torvan_bors.md) | 의 보르스 데일에게 말 걸기(칸 49,101) — 꺼짐(`torvan_captain_killed`) |
@@ -482,20 +484,23 @@
 | 퀘스트 | 여기서 진행되는 단계 |
 |---|---|
 | [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md) | 퀘스트 단계 tis |
+| [여섯 사람의 이름](../05_Quest_Database/bruna_six.md) | 퀘스트 단계 joined (완료), 퀘스트 단계 march, 퀘스트 단계 named |
 | [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md) | 퀘스트 단계 answered, 퀘스트 단계 refused, 퀘스트 시작 |
 | [멈춘 숨](../05_Quest_Database/cq_iren.md) | 퀘스트 단계 complete, 퀘스트 단계 illness, 퀘스트 단계 let_one, 퀘스트 단계 withdrew, 퀘스트 시작 |
 | [등불 값](../05_Quest_Database/cq_leonic.md) | 퀘스트 단계 defied, 퀘스트 단계 shadow, 퀘스트 단계 stood, 퀘스트 시작 |
-| [입장료](../05_Quest_Database/cq_orso.md) | 퀘스트 단계 end_unvisited (완료), 퀘스트 단계 left, 퀘스트 단계 returned, 퀘스트 단계 took, 퀘스트 단계 trade, 퀘스트 시작 |
+| [입장료](../05_Quest_Database/cq_orso.md) | 퀘스트 단계 left, 퀘스트 단계 returned, 퀘스트 단계 took, 퀘스트 단계 trade |
 | [마지막 인사](../05_Quest_Database/cq_tis.md) | 퀘스트 단계 told, 퀘스트 단계 voiced, 퀘스트 시작 |
 | [일곱째 관문](../05_Quest_Database/cq_torvan.md) | 퀘스트 단계 bors_dead, 퀘스트 단계 given, 퀘스트 단계 killed, 퀘스트 단계 order, 퀘스트 단계 spared, 퀘스트 시작 |
+| [점 찍힌 이름](../05_Quest_Database/leonic_roll.md) | 퀘스트 단계 joined (완료), 퀘스트 단계 ledger, 퀘스트 단계 roll, 퀘스트 단계 secret, 퀘스트 단계 told, 퀘스트 시작 |
 | [경계를 넘어](../05_Quest_Database/mq_crossing.md) | 퀘스트 단계 crossed (완료), 퀘스트 시작 |
 | [반해 낙인](../05_Quest_Database/mq_halfsun.md) | 퀘스트 단계 crossed, 퀘스트 단계 cure, 퀘스트 단계 handprint, 퀘스트 단계 handprint_record, 퀘스트 단계 rumor |
 | [잿개울의 치유사](../05_Quest_Database/mq_healer.md) | 퀘스트 단계 met (완료), 퀘스트 단계 met_record (완료), 퀘스트 시작 |
 | [저녁의 집](../05_Quest_Database/mq_house_of_evening.md) | 퀘스트 단계 iren, 퀘스트 단계 lord, 퀘스트 단계 offer, 퀘스트 단계 rumor, 퀘스트 시작 |
 | [바르탄의 헌납](../05_Quest_Database/mq_vartan_tithe.md) | 퀘스트 단계 blackmail (완료), 퀘스트 단계 given (완료), 퀘스트 단계 ledger, 퀘스트 단계 saved (완료), 퀘스트 단계 sends, 퀘스트 시작 |
-| [사당의 무덤](../05_Quest_Database/shrine_graves.md) | 퀘스트 단계 fight, 퀘스트 단계 laid (완료), 퀘스트 단계 song (완료), 퀘스트 시작 |
+| [사당의 무덤](../05_Quest_Database/shrine_graves.md) | 퀘스트 단계 laid (완료), 퀘스트 단계 moved (완료), 퀘스트 시작 |
 | [미뤄진 헌납](../05_Quest_Database/sq_deferred_tithe.md) | 퀘스트 시작 |
 | [등을 켜 둔 집](../05_Quest_Database/sq_swallowed_vartan.md) | 퀘스트 단계 hall |
+| [열셋](../05_Quest_Database/torvan_thirteen.md) | 퀘스트 단계 cargo, 퀘스트 단계 joined (완료), 퀘스트 시작 |
 
 ## 찾을 수 있는 아이템
 

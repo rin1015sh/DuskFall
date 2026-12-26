@@ -16,7 +16,7 @@
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
 | 완료 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk에서 완료 깃발이 켜짐 |
-| 원본 | `data/content/quests.json:127` |
+| 원본 | `data/content/quests.json:128` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
 
@@ -86,9 +86,9 @@ flowchart TD
 
 **(맵 방문 `vartan_march` 그리고 `act1_refugees_saved`)**
 
-- 대화 [tithe_night/leonic_defy](../04_Dialogue_Database/tithe_night.md#node-leonic_defy) 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 (조건 [동행: leonic]; 설득(매력) DC 12 성공) · `data/dialogues/tithe_night.json:31`
-- 대화 [tithe_night/stand_down](../04_Dialogue_Database/tithe_night.md#node-stand_down) 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지키는 걸로요.」 (설득(매력) DC 18 성공) · `data/dialogues/tithe_night.json:49`
-- 대화 [tithe_night/fight](../04_Dialogue_Database/tithe_night.md#node-fight) 「그 줄 풀어. 두 번 말 안 해.」 (그 인물(대화 상대)이 쓰러지거나 물러나면) · `data/dialogues/tithe_night.json:51`
+- 대화 [tithe_night/leonic_defy](../04_Dialogue_Database/tithe_night.md#node-leonic_defy) 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 (조건 [동행: leonic]; 설득(매력) DC 12 성공) · `data/dialogues/tithe_night.json:36`
+- 대화 [tithe_night/stand_down](../04_Dialogue_Database/tithe_night.md#node-stand_down) 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지키는 걸로요.」 (설득(매력) DC 18 성공) · `data/dialogues/tithe_night.json:59`
+- 대화 [tithe_night/fight](../04_Dialogue_Database/tithe_night.md#node-fight) 「그 줄 풀어. 두 번 말 안 해.」 (그 인물(대화 상대)이 쓰러지거나 물러나면) · `data/dialogues/tithe_night.json:61`
 - [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) (조건 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`); `odric` 물러남(HP 25%)) · `data/maps/vartan_march.json:403`
 
 **(맵 방문 `vartan_march` 그리고 `act1_refugees_given`)**
@@ -97,7 +97,7 @@ flowchart TD
 
 **(맵 방문 `vartan_march` 그리고 `act1_refugees_given`)**
 
-- 대화 [tithe_night/given](../04_Dialogue_Database/tithe_night.md#node-given) 「좋아요. 이백에 하죠.」 · `data/dialogues/tithe_night.json:48`
+- 대화 [tithe_night/given](../04_Dialogue_Database/tithe_night.md#node-given) 「좋아요. 이백에 하죠.」 · `data/dialogues/tithe_night.json:58`
 
 **(맵 방문 `vartan_march` 그리고 `act1_odric_blackmailed`)**
 
@@ -105,7 +105,7 @@ flowchart TD
 
 **(맵 방문 `vartan_march` 그리고 `act1_odric_blackmailed`)**
 
-- 대화 [tithe_night/blackmail](../04_Dialogue_Database/tithe_night.md#node-blackmail) 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」 (조건 `tithe_ledger_found`; 위협(매력) DC 14 성공) · `data/dialogues/tithe_night.json:50`
+- 대화 [tithe_night/blackmail](../04_Dialogue_Database/tithe_night.md#node-blackmail) 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」 (조건 `tithe_ledger_found`; 위협(매력) DC 14 성공) · `data/dialogues/tithe_night.json:60`
 
 ## 단계와 풀이 길
 

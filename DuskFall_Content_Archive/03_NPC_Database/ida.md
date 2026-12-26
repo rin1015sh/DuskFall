@@ -20,9 +20,9 @@
 
 - 선: 할다(상점 `shop_mill` — 기본 보급), 피난민 치유사 **오세**(부활·치료 — 캠프지기 기능 일부), 과부 이다(살아 있음), 보르스(`torvan_captain_spared`면 — "술 끊었다." 통찰 12: 거짓말이다) `docs/story/02_act2.md:97`
 - · 티스 · [1-09] 다리 통행소 · 고자질하면 `tis_fled_toll` → [1-14] 캠프에서 과부 이다 곁에 있음 · `docs/story/01_act1.md:49`
-- 등장: 피난민들(중립 NPC 무리 — 바크만), 과부 이다(인간, friendly), 늙은 보르스 데일(인간 퇴역 경비대장, indifferent, 술에 취함), 앓는 아이 미오와 그 어머니(friendly), 레오닉(→[1-15]) `docs/story/01_act1.md:352`
-- [C-티스-1] 속은 과부 — 이다가 티스를 알아본다("그때 남편 목소리 들려준 분!"). `tis_in_party` 필요. `docs/story/01_act1.md:358`
-- 등장: 과부 이다(인간, friendly) `docs/story/companions.md:141`
+- 등장: 피난민들(중립 NPC 무리 — 바크만), 과부 이다(인간, friendly), 늙은 보르스 데일(인간 퇴역 경비대장, indifferent, 술에 취함), 앓는 아이 미오와 그 어머니(friendly), 레오닉(→[1-15]) `docs/story/01_act1.md:354`
+- [C-티스-1] 속은 과부 — 이다가 티스를 알아본다("그때 남편 목소리 들려준 분!"). `tis_in_party` 필요. `docs/story/01_act1.md:360`
+- 등장: 과부 이다(인간, friendly) `docs/story/companions.md:144`
 
 **놓인 자리와 등장 조건**
 

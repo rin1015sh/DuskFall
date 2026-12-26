@@ -248,7 +248,7 @@
 
 - 설명: 야영 보급품 10
 - 값 10 gp · 무게 1.0 kg · 수치 camp_supplies=10
-- 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 물체·상자 `stillvale_larder` ×2; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `farm_crate` ×2; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `hollow_stash` ×2; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `lost_pack` ×2; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `overlook_cache` ×2; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `cellar_shelf` ×3; [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `inn_stores` ×3; [언덕길](../02_World_and_Maps/ember_road.md): 물체·상자 `ridge_cache` ×2; [언덕길](../02_World_and_Maps/ember_road.md): 물체·상자 `wayside_supplies` ×2; [무너진 초소](../02_World_and_Maps/fallen_watch.md): 물체·상자 `supply_crate` ×2; [무너진 초소](../02_World_and_Maps/fallen_watch.md): 물체·상자 `cave_chest`(잠김 DC 15) ×3; [무너진 초소](../02_World_and_Maps/fallen_watch.md): 물체·상자 `goblin_stash` ×2; [무너진 초소](../02_World_and_Maps/fallen_watch.md): 물체·상자 `tower_crate` ×2; [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 물체·상자 `kitchen_stores` ×2; [옛 천문관](../02_World_and_Maps/old_observatory.md): 물체·상자 `student_pack`; [올루네 사원](../02_World_and_Maps/olune_sanctum.md): 물체·상자 `ringer_stores` ×2; [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 물체·상자 `hark_chest`; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 물체·상자 `ration_sacks` ×2; 상점 「캠프 보급관」 재고 ×4; 상점 「물방앗간 보급」 재고 ×2; 상점 「저녁의 집 물품」 재고 ×4; 상점 「느린 해 여관 물건」 재고 ×4; [무너진 초소](../02_World_and_Maps/fallen_watch.md): 새 게임 시작 소지품 ×4
+- 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 물체·상자 `stillvale_larder` ×2; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `wagon_chest`(잠김 DC 15) ×4; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `farm_crate` ×2; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `hollow_stash` ×2; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `lost_pack` ×2; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `overlook_cache` ×2; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `cellar_shelf` ×3; [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `inn_stores` ×3; [언덕길](../02_World_and_Maps/ember_road.md): 물체·상자 `ridge_cache` ×2; [언덕길](../02_World_and_Maps/ember_road.md): 물체·상자 `wayside_supplies` ×2; [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 물체·상자 `kitchen_stores` ×2; [옛 천문관](../02_World_and_Maps/old_observatory.md): 물체·상자 `student_pack`; [올루네 사원](../02_World_and_Maps/olune_sanctum.md): 물체·상자 `ringer_stores` ×2; [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 물체·상자 `hark_chest`; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 물체·상자 `ration_sacks` ×2; 상점 「캠프 보급관」 재고 ×4; 상점 「물방앗간 보급」 재고 ×2; 상점 「저녁의 집 물품」 재고 ×4; 상점 「느린 해 여관 물건」 재고 ×4; [초소 지하 감방](../02_World_and_Maps/tithe_cells.md): 새 게임 시작 소지품(감방에서는 빼앗긴 짐 상자에 있다) ×4
 - 쓰는 곳: 야영 보급 10; 선택지 조건(지니고 있어야 보임) — 대화 [beast_farm_wolves/greet](../04_Dialogue_Database/beast_farm_wolves.md#node-greet) 선택지 3; 선택하면 건넴 — 대화 [beast_farm_wolves/greet](../04_Dialogue_Database/beast_farm_wolves.md#node-greet) 선택지 3; 선택지 조건(지니고 있어야 보임) — 대화 [beast_farm_wolves/speech](../04_Dialogue_Database/beast_farm_wolves.md#node-speech) 선택지 2; 선택하면 건넴 — 대화 [beast_farm_wolves/speech](../04_Dialogue_Database/beast_farm_wolves.md#node-speech) 선택지 2; 선택지 조건(지니고 있어야 보임) — 대화 [beast_grove_spiders/greet](../04_Dialogue_Database/beast_grove_spiders.md#node-greet) 선택지 3; 선택하면 건넴 — 대화 [beast_grove_spiders/greet](../04_Dialogue_Database/beast_grove_spiders.md#node-greet) 선택지 3
 - 아이콘 `assets/icons/items.png#436(x=960,y=624,48px)` · 원본 `data/content/items.json:1361`
 
@@ -460,7 +460,7 @@
 - 값 7 gp · 무게 0.3 kg · 수치 camp_supplies=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 야영 보급 7
-- 아이콘 `assets/icons/items.png#961(x=48,y=1440,48px)` · 원본 `data/content/items.json:1676`
+- 아이콘 `assets/icons/items.png#962(x=96,y=1440,48px)` · 원본 `data/content/items.json:1676`
 
 ### vegetable_broth
 
@@ -470,7 +470,7 @@
 - 값 7 gp · 무게 0.5 kg · 수치 camp_supplies=7
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 야영 보급 7
-- 아이콘 `assets/icons/items.png#973(x=624,y=1440,48px)` · 원본 `data/content/items.json:1691`
+- 아이콘 `assets/icons/items.png#974(x=672,y=1440,48px)` · 원본 `data/content/items.json:1691`
 
 ### bluejay
 
@@ -500,7 +500,7 @@
 - 값 6 gp · 무게 1.0 kg · 수치 camp_supplies=6
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 야영 보급 6
-- 아이콘 `assets/icons/items.png#1008(x=768,y=1488,48px)` · 원본 `data/content/items.json:1736`
+- 아이콘 `assets/icons/items.png#1009(x=816,y=1488,48px)` · 원본 `data/content/items.json:1736`
 
 ### salami
 
@@ -760,7 +760,7 @@
 - 값 5 gp · 무게 0.5 kg · 수치 camp_supplies=5
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 야영 보급 5
-- 아이콘 `assets/icons/items.png#974(x=672,y=1440,48px)` · 원본 `data/content/items.json:2126`
+- 아이콘 `assets/icons/items.png#975(x=720,y=1440,48px)` · 원본 `data/content/items.json:2126`
 
 ### hard_cheese_wheel
 
@@ -778,10 +778,10 @@
 
 - 설명: 야영 보급품 5
 - 값 5 gp · 무게 0.3 kg · 수치 camp_supplies=5
-- 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 물체·상자 `stillvale_larder` ×3; [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 피난민 `mill_refugee_0` — 조건: `act1_refugees_saved`; [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 미오의 어머니 `mio_mother` — 조건: `bell_3` 그리고 `act1_refugees_saved` 그리고 (`bruna_voice_answered` 또는 `bruna_voice_refused`); [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 치유사 오세 `ose` — 조건: `act1_refugees_saved`; [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 이웃 마타 `per_neighbor` — 조건: `met_rowena` 그리고 꺼짐(`per_in_camp`); [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 고블린 전사 `farm_settler_b` — 조건: `goblins_resettled`; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 고블린 두목 `hollow_boss`; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 증원 시체 — 고블린 전사(조우 `av_hollow`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `gate_crate` ×4; [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `inn_stores` ×4; [종골](../02_World_and_Maps/drowned_bells.md): 물체·상자 `nave_crate` ×3; [종골](../02_World_and_Maps/drowned_bells.md): 품·시체 — 그물 깁는 사람 `folk_0` — 조건: 꺼짐(`db_bell_sold`); [종골](../02_World_and_Maps/drowned_bells.md): 품·시체 — 촌장 오다 벨름 `oda` — 조건: 꺼짐(`db_oda_left`) 그리고 꺼짐(`dead_oda_belm`); [종골](../02_World_and_Maps/drowned_bells.md): 품·시체 — 뱃사공 핌 `pim_after` — 조건: (`db_bell_right` 또는 `db_bell_broken`) 그리고 꺼짐(`dead_pim`); [언덕길](../02_World_and_Maps/ember_road.md): 물체·상자 `wreck_spill` ×2; [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md): 물체·상자 `terrace_crate` ×2; [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 병든 순례자 2명(총 ×2); [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 차례를 기다리는 소프 `pilgrim_2` — 조건: 꺼짐(`waiting_sent_home`); [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 차례를 기다리는 가렛 `pilgrim_3` — 조건: 꺼짐(`waiting_sent_home`); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md): 물체·상자 `mess_crate` ×3; [한낮 수도원](../02_World_and_Maps/noonhold.md): 물체·상자 `eaves_crate` ×2; [한낮 수도원](../02_World_and_Maps/noonhold.md): 물체·상자 `nave_pantry` ×3; [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 사냥꾼 게르트 `gert` — 조건: 꺼짐(`nh_mirrors_bright`) 그리고 꺼짐(`dead_nh_gert`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 헤스타 하른 `hesta` — 조건: 꺼짐(`nh_hesta_lie`) 그리고 꺼짐(`dead_hesta_harn`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 처마지기 노나 `nona` — 조건: 꺼짐(`nh_mirrors_bright`) 그리고 꺼짐(`dead_nh_nona`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 욜 하른 `yol_eaves` — 조건: `nh_yol_free` 그리고 꺼짐(`dead_yol_harn`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 견습 수사 유니 `yuni_eaves` — 조건: `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`); [옛 천문관](../02_World_and_Maps/old_observatory.md): 물체·상자 `stacks_larder` ×3; [올루네 사원](../02_World_and_Maps/olune_sanctum.md): 물체·상자 `ringer_stores` ×4; [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 물체·상자 `baker_crate` ×4; [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 물체·상자 `tower_stores` ×2; [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 물체·상자 `nest_crate` ×2; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 품·시체 — 미오의 어머니 `mio_mother`; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 품·시체 — 피난민 3명(총 ×3); 대화 [house_cook/bread](../04_Dialogue_Database/house_cook.md#node-bread); 상점 「캠프 보급관」 재고 ×4; 상점 「물방앗간 보급」 재고 ×6; 상점 「느린 해 여관 물건」 재고 ×6; 상점 「레나의 베틀 가게」 재고 ×4; 상점 「조합 가게」 재고 ×4; 상점 「조합 가게(지분 가진 이)」 재고 ×4; 상점 「빚꾼들의 장」 재고 ×4; 상점 「처마 밑 보따리」 재고 ×4
+- 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 물체·상자 `stillvale_larder` ×3; [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 피난민 `mill_refugee_0` — 조건: `act1_refugees_saved`; [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 미오의 어머니 `mio_mother` — 조건: `bell_3` 그리고 `act1_refugees_saved` 그리고 (`bruna_voice_answered` 또는 `bruna_voice_refused`); [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 치유사 오세 `ose` — 조건: `act1_refugees_saved`; [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 이웃 마타 `per_neighbor` — 조건: `met_rowena` 그리고 꺼짐(`per_in_camp`); [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 고블린 전사 `farm_settler_b` — 조건: `goblins_resettled`; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 고블린 두목 `hollow_boss`; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 고블린 졸개 `road_gob_c`; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 증원 시체 — 고블린 전사(조우 `av_hollow`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `gate_crate` ×4; [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `inn_stores` ×4; [종골](../02_World_and_Maps/drowned_bells.md): 물체·상자 `nave_crate` ×3; [종골](../02_World_and_Maps/drowned_bells.md): 품·시체 — 그물 깁는 사람 `folk_0` — 조건: 꺼짐(`db_bell_sold`); [종골](../02_World_and_Maps/drowned_bells.md): 품·시체 — 촌장 오다 벨름 `oda` — 조건: 꺼짐(`db_oda_left`) 그리고 꺼짐(`dead_oda_belm`); [종골](../02_World_and_Maps/drowned_bells.md): 품·시체 — 뱃사공 핌 `pim_after` — 조건: (`db_bell_right` 또는 `db_bell_broken`) 그리고 꺼짐(`dead_pim`); [언덕길](../02_World_and_Maps/ember_road.md): 물체·상자 `wreck_spill` ×2; [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md): 물체·상자 `terrace_crate` ×2; [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 병든 순례자 2명(총 ×2); [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 차례를 기다리는 소프 `pilgrim_2` — 조건: 꺼짐(`waiting_sent_home`); [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 차례를 기다리는 가렛 `pilgrim_3` — 조건: 꺼짐(`waiting_sent_home`); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md): 물체·상자 `mess_crate` ×3; [한낮 수도원](../02_World_and_Maps/noonhold.md): 물체·상자 `eaves_crate` ×2; [한낮 수도원](../02_World_and_Maps/noonhold.md): 물체·상자 `nave_pantry` ×3; [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 사냥꾼 게르트 `gert` — 조건: 꺼짐(`nh_mirrors_bright`) 그리고 꺼짐(`dead_nh_gert`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 헤스타 하른 `hesta` — 조건: 꺼짐(`nh_hesta_lie`) 그리고 꺼짐(`dead_hesta_harn`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 처마지기 노나 `nona` — 조건: 꺼짐(`nh_mirrors_bright`) 그리고 꺼짐(`dead_nh_nona`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 욜 하른 `yol_eaves` — 조건: `nh_yol_free` 그리고 꺼짐(`dead_yol_harn`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 견습 수사 유니 `yuni_eaves` — 조건: `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`); [옛 천문관](../02_World_and_Maps/old_observatory.md): 물체·상자 `stacks_larder` ×3; [올루네 사원](../02_World_and_Maps/olune_sanctum.md): 물체·상자 `ringer_stores` ×4; [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 물체·상자 `baker_crate` ×4; [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 물체·상자 `tower_stores` ×2; [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 물체·상자 `nest_crate` ×2; [초소 지하 감방](../02_World_and_Maps/tithe_cells.md): 물체·상자 `guard_crate` ×2; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 품·시체 — 미오의 어머니 `mio_mother`; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 품·시체 — 피난민 3명(총 ×3); 대화 [house_cook/bread](../04_Dialogue_Database/house_cook.md#node-bread); 상점 「캠프 보급관」 재고 ×4; 상점 「물방앗간 보급」 재고 ×6; 상점 「느린 해 여관 물건」 재고 ×6; 상점 「레나의 베틀 가게」 재고 ×4; 상점 「조합 가게」 재고 ×4; 상점 「조합 가게(지분 가진 이)」 재고 ×4; 상점 「빚꾼들의 장」 재고 ×4; 상점 「처마 밑 보따리」 재고 ×4
 - 개발용 맵에만 있는 자리: forest_ford, sunken_ruin
 - 쓰는 곳: 야영 보급 5
-- 아이콘 `assets/icons/items.png#1006(x=672,y=1488,48px)` · 원본 `data/content/items.json:2156`
+- 아이콘 `assets/icons/items.png#1007(x=720,y=1488,48px)` · 원본 `data/content/items.json:2156`
 
 ### boiled_potato
 
@@ -1059,7 +1059,7 @@
 
 - 설명: 야영 보급품 3
 - 값 3 gp · 무게 0.1 kg · 수치 camp_supplies=3
-- 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 할다 `halda` ×2 — 조건: `act1_refugees_saved` 그리고 꺼짐(`bell_5`); [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 고요골 사람 2명(총 ×2); [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 치유사 유니 `yuni_mill` — 조건: `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `gate_crate` ×5; [왕도 칼레단](../02_World_and_Maps/calledan.md): 품·시체 — 할다 `halda` ×2 — 조건: `bell_5` 그리고 `act1_refugees_saved` 그리고 꺼짐(`dead_halda`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 품·시체 — 늦게 온 상인 `inn_keeper_other` — 조건: 꺼짐(`act1_refugees_saved`) 그리고 `dead_orel`; [왕도 칼레단](../02_World_and_Maps/calledan.md): 품·시체 — 판사 로엔 하스트 `lg_face_roen` — 조건: `lg_home` 그리고 `lg_judge_free`; [왕도 칼레단](../02_World_and_Maps/calledan.md): 품·시체 — 노래꾼 시에나 `lg_face_siena` — 조건: `lg_home` 그리고 `lg_free_siena`; [왕도 칼레단](../02_World_and_Maps/calledan.md): 품·시체 — 등지기 베라 `lg_face_vera` — 조건: `lg_home` 그리고 `lg_free_vera` 그리고 꺼짐(`lg_fled`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 품·시체 — 쉼터에서 깨어난 이 2명(총 ×2); [언덕길](../02_World_and_Maps/ember_road.md): 품·시체 — 숯쟁이 도반 `kiln_man`; [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 부엌 수사 `cook`; [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 의심하는 수련자 유트 `novice_1`; [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 원장 에드빈 `edwin_court` — 조건: `nh_mirrors_dark` 그리고 꺼짐(`dead_edwin_sorel`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 옛 원장 에드빈 `edwin_noon` — 조건: `nh_edwin_free` 그리고 `nh_harun_down` 그리고 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`dead_edwin_sorel`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 욜 하른 `yol_cell` — 조건: 꺼짐(`nh_yol_free`) 그리고 꺼짐(`nh_yol_burned`) 그리고 꺼짐(`dead_yol_harn`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 견습 수사 유니 `yuni_cell` — 조건: 꺼짐(`nh_yuni_free`) 그리고 꺼짐(`dead_nh_yuni`); [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 품·시체 — 카스 엘스 `kas` — 조건: 꺼짐(`seventh_anchor_cut`); [별배 무덤](../02_World_and_Maps/starwreck.md): 품·시체 — 항해사 아인 `ain` — 조건: `sw_loop_broken` 그리고 꺼짐(`sw_ain_ashore`) 그리고 꺼짐(`dead_ain`); [별배 무덤](../02_World_and_Maps/starwreck.md): 품·시체 — 시계지기 유그 `yug` — 조건: 꺼짐(`dead_yug`); [바르탄 영지](../02_World_and_Maps/vartan_march.md): 품·시체 — 묶인 피난민 5명(총 ×5); 상점 「캠프 보급관」 재고 ×6; 상점 「물방앗간 보급」 재고 ×6
+- 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 할다 `halda` ×2 — 조건: `act1_refugees_saved` 그리고 꺼짐(`bell_5`); [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 고요골 사람 2명(총 ×2); [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 치유사 유니 `yuni_mill` — 조건: `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `gate_crate` ×5; [왕도 칼레단](../02_World_and_Maps/calledan.md): 품·시체 — 할다 `halda` ×2 — 조건: `bell_5` 그리고 `act1_refugees_saved` 그리고 꺼짐(`dead_halda`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 품·시체 — 늦게 온 상인 `inn_keeper_other` — 조건: 꺼짐(`act1_refugees_saved`) 그리고 `dead_orel`; [왕도 칼레단](../02_World_and_Maps/calledan.md): 품·시체 — 판사 로엔 하스트 `lg_face_roen` — 조건: `lg_home` 그리고 `lg_judge_free`; [왕도 칼레단](../02_World_and_Maps/calledan.md): 품·시체 — 노래꾼 시에나 `lg_face_siena` — 조건: `lg_home` 그리고 `lg_free_siena`; [왕도 칼레단](../02_World_and_Maps/calledan.md): 품·시체 — 등지기 베라 `lg_face_vera` — 조건: `lg_home` 그리고 `lg_free_vera` 그리고 꺼짐(`lg_fled`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 품·시체 — 쉼터에서 깨어난 이 2명(총 ×2); [언덕길](../02_World_and_Maps/ember_road.md): 품·시체 — 숯쟁이 도반 `kiln_man`; [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 부엌 수사 `cook`; [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 의심하는 수련자 유트 `novice_1`; [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 원장 에드빈 `edwin_court` — 조건: `nh_mirrors_dark` 그리고 꺼짐(`dead_edwin_sorel`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 옛 원장 에드빈 `edwin_noon` — 조건: `nh_edwin_free` 그리고 `nh_harun_down` 그리고 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`dead_edwin_sorel`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 욜 하른 `yol_cell` — 조건: 꺼짐(`nh_yol_free`) 그리고 꺼짐(`nh_yol_burned`) 그리고 꺼짐(`dead_yol_harn`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 견습 수사 유니 `yuni_cell` — 조건: 꺼짐(`nh_yuni_free`) 그리고 꺼짐(`dead_nh_yuni`); [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 품·시체 — 카스 엘스 `kas` — 조건: 꺼짐(`seventh_anchor_cut`); [별배 무덤](../02_World_and_Maps/starwreck.md): 품·시체 — 항해사 아인 `ain` — 조건: `sw_loop_broken` 그리고 꺼짐(`sw_ain_ashore`) 그리고 꺼짐(`dead_ain`); [별배 무덤](../02_World_and_Maps/starwreck.md): 품·시체 — 시계지기 유그 `yug` — 조건: 꺼짐(`dead_yug`); [초소 지하 감방](../02_World_and_Maps/tithe_cells.md): 품·시체 — 돌을 파내는 아이 `bessa` — 조건: 꺼짐(`tc_freed_corin`); [바르탄 영지](../02_World_and_Maps/vartan_march.md): 품·시체 — 묶인 피난민 5명(총 ×5); 상점 「캠프 보급관」 재고 ×6; 상점 「물방앗간 보급」 재고 ×6
 - 쓰는 곳: 야영 보급 3; 품에서 훔치면 쪽지 글이 나옴 — pocket `halda`
 - 아이콘 `assets/icons/items.png#619(x=528,y=912,48px)` · 원본 `data/content/items.json:2576`
 
@@ -1131,7 +1131,7 @@
 - 값 3 gp · 무게 0.3 kg · 수치 camp_supplies=3
 - 얻는 곳: 상점 「물방앗간 보급」 재고 ×3
 - 쓰는 곳: 야영 보급 3
-- 아이콘 `assets/icons/items.png#945(x=816,y=1392,48px)` · 원본 `data/content/items.json:2681`
+- 아이콘 `assets/icons/items.png#946(x=864,y=1392,48px)` · 원본 `data/content/items.json:2681`
 
 ### tomato
 
@@ -1141,7 +1141,7 @@
 - 값 3 gp · 무게 0.1 kg · 수치 camp_supplies=3
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 야영 보급 3
-- 아이콘 `assets/icons/items.png#957(x=1392,y=1392,48px)` · 원본 `data/content/items.json:2696`
+- 아이콘 `assets/icons/items.png#958(x=1440,y=1392,48px)` · 원본 `data/content/items.json:2696`
 
 ### turnip
 
@@ -1151,7 +1151,7 @@
 - 값 3 gp · 무게 0.2 kg · 수치 camp_supplies=3
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 야영 보급 3
-- 아이콘 `assets/icons/items.png#965(x=240,y=1440,48px)` · 원본 `data/content/items.json:2711`
+- 아이콘 `assets/icons/items.png#966(x=288,y=1440,48px)` · 원본 `data/content/items.json:2711`
 
 ### blue_cheese_wedge
 
@@ -1311,7 +1311,7 @@
 - 값 2 gp · 무게 0.05 kg · 수치 camp_supplies=2
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 야영 보급 2
-- 아이콘 `assets/icons/items.png#989(x=1392,y=1440,48px)` · 원본 `data/content/items.json:2951`
+- 아이콘 `assets/icons/items.png#990(x=1440,y=1440,48px)` · 원본 `data/content/items.json:2951`
 
 ### hard_cheese_wedge
 
@@ -1331,7 +1331,7 @@
 - 값 2 gp · 무게 0.05 kg · 수치 camp_supplies=2
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 야영 보급 2
-- 아이콘 `assets/icons/items.png#1007(x=720,y=1488,48px)` · 원본 `data/content/items.json:2981`
+- 아이콘 `assets/icons/items.png#1008(x=768,y=1488,48px)` · 원본 `data/content/items.json:2981`
 
 ### fish_head
 
@@ -1490,7 +1490,7 @@
 - 값 6 gp · 무게 0.75 kg · 수치 camp_supplies=6, drink_cost=bonus_action
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 마시기·던지기·쓰기; 야영 보급 6
-- 아이콘 `assets/icons/items.png#982(x=1056,y=1440,48px)` · 원본 `data/content/items.json:3270`
+- 아이콘 `assets/icons/items.png#983(x=1104,y=1440,48px)` · 원본 `data/content/items.json:3270`
 
 ### dragon_blush_wine
 
@@ -1589,7 +1589,7 @@
 - 값 4 gp · 무게 0.75 kg · 수치 camp_supplies=4, drink_cost=bonus_action
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 마시기·던지기·쓰기; 야영 보급 4
-- 아이콘 `assets/icons/items.png#1020(x=1344,y=1488,48px)` · 원본 `data/content/items.json:3477`
+- 아이콘 `assets/icons/items.png#1021(x=1392,y=1488,48px)` · 원본 `data/content/items.json:3477`
 
 ### cellar_zinfandel
 
@@ -1666,7 +1666,7 @@
 - 값 4 gp · 무게 0.75 kg · 수치 camp_supplies=4, drink_cost=bonus_action
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 마시기·던지기·쓰기; 야영 보급 4
-- 아이콘 `assets/icons/items.png#1010(x=864,y=1488,48px)` · 원본 `data/content/items.json:3638`
+- 아이콘 `assets/icons/items.png#1011(x=912,y=1488,48px)` · 원본 `data/content/items.json:3638`
 
 ### elven_red
 
@@ -1864,4 +1864,4 @@
 - 값 1 gp · 무게 0.5 kg · 수치 camp_supplies=1, drink_cost=bonus_action
 - 얻는 곳: 정해진 곳 없음 ⚠
 - 쓰는 곳: 마시기·던지기·쓰기; 야영 보급 1
-- 아이콘 `assets/icons/items.png#1004(x=576,y=1488,48px)` · 원본 `data/content/items.json:4052`
+- 아이콘 `assets/icons/items.png#1005(x=624,y=1488,48px)` · 원본 `data/content/items.json:4052`

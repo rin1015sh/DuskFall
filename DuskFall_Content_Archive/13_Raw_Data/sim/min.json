@@ -1,10 +1,12 @@
 {
  "bugs": [],
- "end": "에필로그: shattered, mill, torvan_9, isern_7, sayra_5, scar",
+ "end": "에필로그: shattered, mill, torvan_9, tis_7, bruna_4, sayra_5, scar",
  "fights": [
-  "fallen_watch/cliff 레벨 1: goblin_warrior x4, ogre x2",
+  "tithe_cells/cell_row 레벨 1: tithe_collector x1",
+  "tithe_cells/guardroom 레벨 1: tithe_collector x2",
+  "tithe_cells/oil_store 레벨 1: tithe_collector x2",
+  "ember_road/wreck 레벨 3: long_shadow x4",
   "amber_fields/royal_road 레벨 5: dusk_hound x3",
-  "calledan/square 레벨 8: dusk_mage x3",
   "gnomon/hall 레벨 9: amber_wraith x4",
   "gnomon/gallery 레벨 9: court_mage x3, king_golem x1"
  ],
@@ -15,50 +17,64 @@
   "act3_alone",
   "act3_started",
   "ashcloak_truce",
+  "bandit_toll_passed",
   "bell_2",
   "bell_3",
   "bell_4",
   "bell_5",
+  "bruna_at_march",
+  "bruna_camp_funeral",
+  "bruna_met",
+  "bruna_recruited",
   "cut_calledan_arrive",
   "cut_calledan_gate",
+  "cut_cells_wake",
   "cut_ember_arrive",
   "cut_ember_ashcloaks",
   "cut_fields_arrive",
-  "cut_vale_arrive",
+  "cut_vale_from_below",
   "cut_vartan_arrive",
   "cut_vartan_border",
   "cut_vartan_tithe",
-  "cut_watch_arrive",
-  "cut_watch_torvan",
   "dead_rr_hound_0",
   "dream1_seen",
   "dream2_seen",
-  "failed_calledan_factions_alone_0",
   "gate_open",
   "goblin_toll_passed",
   "goblins_fed_watch",
   "got_ashcloak_ambush_truce_sayra",
   "got_gnomon_gate_lamp_down_lamplighter",
-  "got_goblin_toll_fed_camp_boss",
+  "got_goblin_toll_fed_grushak",
   "got_tithe_night_stand_down_odric",
-  "isern_corrected",
-  "isern_recruited",
-  "knows_cave_chest",
+  "isern_at_wagon",
+  "isern_met",
   "knows_seven_bells",
   "knows_vesperon_name",
+  "knows_wagon_chest",
   "knows_wick",
   "lamplighter_yielded",
+  "leonic_met",
   "mark_spread_1",
   "rr_hounds_done",
+  "sayra_asked",
+  "sayra_met",
   "sayra_recruited",
   "seen_ashcloak_ambush",
   "seen_calledan_arrival",
   "seen_calledan_factions",
   "seen_lamplighter_bells",
   "seen_tithe_night",
-  "square_blocked",
+  "square_passed",
+  "tc_prisoner",
+  "tis_met",
+  "tis_owes",
+  "tis_recruited",
+  "tis_road_met",
+  "tis_shared_mark",
   "torvan_coerced",
+  "torvan_met",
   "torvan_recruited",
+  "tower_bluff",
   "sayra_took_oath",
   "dream4_seen",
   "mark_spread_3",
@@ -69,12 +85,13 @@
   "anchors_left",
   "seen_isern_maren",
   "maren_met",
-  "isern_took_heir",
   "gnomon_climbed",
   "cut_gnomon_king",
   "act3_sided_with_vesperon",
   "bell_6",
   "bell_7",
+  "seen_bruna_bell",
+  "bruna_rang_bell",
   "seen_last_bell",
   "act3_gnomon_shattered",
   "world_sun_set",
@@ -84,165 +101,161 @@
  "rows": [
   {
    "gear": [],
-   "gold": 40,
+   "gold": 0,
    "level": 1,
-   "map": "fallen_watch",
+   "map": "tithe_cells",
    "party": [
-    "fighter",
-    "rogue"
+    "fighter"
    ],
-   "potions": 2,
+   "potions": 0,
    "rests": 0,
    "roster": [],
-   "supplies": 40,
+   "supplies": 0,
    "when": "arrive",
    "xp": 0,
    "xp_why": {}
   },
   {
    "gear": [],
-   "gold": 40,
-   "level": 2,
-   "map": "fallen_watch",
+   "gold": 0,
+   "level": 1,
+   "map": "tithe_cells",
    "party": [
-    "fighter",
-    "rogue",
-    "torvan",
-    "isern"
+    "fighter"
    ],
-   "potions": 2,
-   "rests": 1,
+   "potions": 0,
+   "rests": 0,
    "roster": [],
    "supplies": 0,
    "when": "leave",
-   "xp": 354,
+   "xp": 0,
+   "xp_why": {}
+  },
+  {
+   "gear": [],
+   "gold": 0,
+   "level": 2,
+   "map": "ashbrook_vale",
+   "party": [
+    "fighter"
+   ],
+   "potions": 0,
+   "rests": 0,
+   "roster": [],
+   "supplies": 0,
+   "when": "arrive",
+   "xp": 340,
    "xp_why": {
-    "구역 정리": 12,
-    "대화": 60,
-    "장소 발견": 6,
-    "전투": 144,
-    "평화 해결": 132
+    "구역 정리": 80,
+    "장소 발견": 60,
+    "전투": 200
    }
   },
   {
    "gear": [],
-   "gold": 40,
+   "gold": 0,
    "level": 2,
    "map": "ashbrook_vale",
    "party": [
     "fighter",
-    "rogue",
     "torvan",
-    "isern"
+    "tis"
    ],
-   "potions": 2,
-   "rests": 1,
-   "roster": [],
-   "supplies": 0,
-   "when": "arrive",
-   "xp": 354,
-   "xp_why": {}
-  },
-  {
-   "gear": [],
-   "gold": 40,
-   "level": 2,
-   "map": "ashbrook_vale",
-   "party": [
-    "fighter",
-    "rogue",
-    "torvan",
-    "isern"
-   ],
-   "potions": 2,
-   "rests": 1,
+   "potions": 0,
+   "rests": 0,
    "roster": [],
    "supplies": 0,
    "when": "leave",
-   "xp": 354,
-   "xp_why": {}
-  },
-  {
-   "gear": [],
-   "gold": 40,
-   "level": 3,
-   "map": "ember_road",
-   "party": [
-    "fighter",
-    "rogue",
-    "torvan",
-    "isern"
-   ],
-   "potions": 2,
-   "rests": 1,
-   "roster": [],
-   "supplies": 0,
-   "when": "arrive",
-   "xp": 900,
-   "xp_why": {}
-  },
-  {
-   "gear": [],
-   "gold": 40,
-   "level": 3,
-   "map": "ember_road",
-   "party": [
-    "fighter",
-    "rogue",
-    "torvan",
-    "isern"
-   ],
-   "potions": 2,
-   "rests": 1,
-   "roster": [],
-   "supplies": 0,
-   "when": "leave",
-   "xp": 900,
-   "xp_why": {}
-  },
-  {
-   "gear": [],
-   "gold": 40,
-   "level": 4,
-   "map": "vartan_march",
-   "party": [
-    "fighter",
-    "rogue",
-    "torvan",
-    "isern"
-   ],
-   "potions": 2,
-   "rests": 1,
-   "roster": [],
-   "supplies": 0,
-   "when": "arrive",
-   "xp": 2823,
+   "xp": 556,
    "xp_why": {
-    "구역 정리": 138,
+    "구역 정리": 26,
+    "대화": 65,
+    "장소 발견": 14,
+    "평화 해결": 111
+   }
+  },
+  {
+   "gear": [],
+   "gold": 0,
+   "level": 3,
+   "map": "ember_road",
+   "party": [
+    "fighter",
+    "torvan",
+    "tis"
+   ],
+   "potions": 0,
+   "rests": 0,
+   "roster": [],
+   "supplies": 0,
+   "when": "arrive",
+   "xp": 900,
+   "xp_why": {}
+  },
+  {
+   "gear": [],
+   "gold": 0,
+   "level": 3,
+   "map": "ember_road",
+   "party": [
+    "fighter",
+    "torvan",
+    "tis"
+   ],
+   "potions": 0,
+   "rests": 0,
+   "roster": [],
+   "supplies": 0,
+   "when": "leave",
+   "xp": 2685,
+   "xp_why": {
+    "구역 정리": 84,
     "대화": 630,
-    "장소 발견": 504,
+    "장소 발견": 84,
+    "전투": 336,
     "평화 해결": 651
    }
   },
   {
    "gear": [],
-   "gold": 40,
+   "gold": 0,
    "level": 4,
    "map": "vartan_march",
    "party": [
     "fighter",
-    "rogue",
     "torvan",
-    "isern"
+    "tis"
    ],
-   "potions": 2,
-   "rests": 1,
+   "potions": 0,
+   "rests": 0,
+   "roster": [],
+   "supplies": 0,
+   "when": "arrive",
+   "xp": 3033,
+   "xp_why": {
+    "구역 정리": 96,
+    "장소 발견": 252
+   }
+  },
+  {
+   "gear": [],
+   "gold": 0,
+   "level": 4,
+   "map": "vartan_march",
+   "party": [
+    "fighter",
+    "torvan",
+    "tis",
+    "bruna"
+   ],
+   "potions": 0,
+   "rests": 0,
    "roster": [
     "sayra"
    ],
    "supplies": 0,
    "when": "leave",
-   "xp": 4311,
+   "xp": 4521,
    "xp_why": {
     "대화": 1200,
     "장소 발견": 288
@@ -250,17 +263,17 @@
   },
   {
    "gear": [],
-   "gold": 40,
+   "gold": 0,
    "level": 5,
    "map": "amber_fields",
    "party": [
     "fighter",
-    "rogue",
     "torvan",
-    "isern"
+    "tis",
+    "bruna"
    ],
-   "potions": 2,
-   "rests": 1,
+   "potions": 0,
+   "rests": 0,
    "roster": [
     "sayra"
    ],
@@ -274,17 +287,17 @@
   },
   {
    "gear": [],
-   "gold": 40,
+   "gold": 0,
    "level": 5,
    "map": "amber_fields",
    "party": [
     "fighter",
-    "rogue",
     "torvan",
-    "isern"
+    "tis",
+    "bruna"
    ],
-   "potions": 2,
-   "rests": 1,
+   "potions": 0,
+   "rests": 0,
    "roster": [
     "sayra"
    ],
@@ -299,17 +312,17 @@
   },
   {
    "gear": [],
-   "gold": 40,
+   "gold": 0,
    "level": 8,
    "map": "calledan",
    "party": [
     "fighter",
-    "rogue",
     "torvan",
-    "isern"
+    "tis",
+    "bruna"
    ],
-   "potions": 2,
-   "rests": 1,
+   "potions": 0,
+   "rests": 0,
    "roster": [
     "sayra"
    ],
@@ -322,42 +335,41 @@
   },
   {
    "gear": [],
-   "gold": 40,
+   "gold": 0,
    "level": 8,
    "map": "calledan",
    "party": [
     "fighter",
-    "rogue",
     "torvan",
-    "isern"
+    "tis",
+    "bruna"
    ],
-   "potions": 2,
-   "rests": 1,
+   "potions": 0,
+   "rests": 0,
    "roster": [
     "sayra"
    ],
    "supplies": 0,
    "when": "leave",
-   "xp": 34340,
+   "xp": 32590,
    "xp_why": {
     "대화": 1600,
-    "장소 발견": 1150,
-    "전투": 1500
+    "장소 발견": 900
    }
   },
   {
    "gear": [],
-   "gold": 40,
+   "gold": 0,
    "level": 9,
    "map": "gnomon",
    "party": [
     "fighter",
-    "rogue",
     "torvan",
-    "isern"
+    "tis",
+    "bruna"
    ],
-   "potions": 2,
-   "rests": 1,
+   "potions": 0,
+   "rests": 0,
    "roster": [
     "sayra"
    ],
@@ -368,17 +380,17 @@
   },
   {
    "gear": [],
-   "gold": 40,
+   "gold": 0,
    "level": 10,
    "map": "gnomon",
    "party": [
     "fighter",
-    "rogue",
     "torvan",
-    "isern"
+    "tis",
+    "bruna"
    ],
-   "potions": 2,
-   "rests": 1,
+   "potions": 0,
+   "rests": 0,
    "roster": [
     "sayra"
    ],
@@ -393,54 +405,67 @@
   }
  ],
  "talks": [
-  "goblin_toll (fallen_watch, detected): greet→hungry→fed",
-  "recruit_torvan (fallen_watch, click): greet→forced",
-  "recruit_isern (fallen_watch, click): greet→impressed",
+  "goblin_toll (ashbrook_vale, detected): greet→hungry→fed",
+  "recruit_torvan (ashbrook_vale, click): greet→talk→scoff",
+  "recruit_isern (ashbrook_vale, click): greet→leave",
+  "bandit_toll (ashbrook_vale, detected): greet→scared_pass",
+  "recruit_tis (ashbrook_vale, click): greet→mark",
+  "recruit_bruna (ashbrook_vale, click): greet→leave",
+  "recruit_isern (ashbrook_vale, click): talk→leave",
+  "recruit_bruna (ashbrook_vale, click): greet→leave",
+  "torvan_graves (ashbrook_vale, click): greet→forced",
+  "tis_road (ashbrook_vale, click): greet→debt_cool→proof→join",
   "camp_torvan_act1 (camp, camp): greet→leave",
-  "camp_isern_act1 (camp, camp): greet→leave",
+  "camp_tis_act1 (camp, camp): greet→leave",
   "dream_garden_1 (camp, long_rest): greet→mark→accept",
   "camp_torvan_act1 (camp, camp): greet→leave",
-  "camp_isern_act1 (camp, camp): greet→leave",
-  "camp_torvan_act1 (camp, camp): greet→leave",
-  "camp_isern_act1 (camp, camp): greet→leave",
-  "camp_torvan_act1 (camp, camp): greet→leave",
-  "camp_isern_act1 (camp, camp): greet→leave",
-  "camp_torvan_act1 (camp, camp): greet→leave",
-  "camp_isern_act1 (camp, camp): greet→leave",
-  "camp_torvan_act1 (camp, camp): greet→leave",
-  "camp_isern_act1 (camp, camp): greet→leave",
+  "camp_tis_act1 (camp, camp): greet→leave",
   "ashcloak_ambush (ember_road, zone): greet→why→decide→truce",
+  "recruit_isern_wagon (ember_road, click): greet→leave",
+  "camp_torvan_act1 (camp, camp): greet→leave",
+  "camp_tis_act1 (camp, camp): greet→leave",
+  "camp_torvan_act1 (camp, camp): greet→leave",
+  "camp_tis_act1 (camp, camp): greet→leave",
+  "recruit_leonic (vartan_march, click): greet→leave",
+  "recruit_bruna_camp (vartan_march, click): greet→carry→sung→join",
   "tithe_night (vartan_march, zone): greet→want→decide→stand_down",
   "camp_torvan_act1 (camp, camp): greet→leave",
-  "camp_isern_act1 (camp, camp): greet→leave",
-  "recruit_sayra (camp, click): greet→mark→join",
+  "camp_tis_act1 (camp, camp): greet→leave",
+  "camp_bruna_act1 (camp, camp): greet→leave",
+  "recruit_sayra (camp, click): greet→mark→refuse→if_not",
   "eve_of_border (camp, long_rest): greet→dream",
   "camp_torvan_act1 (camp, camp): greet→leave",
-  "camp_isern_act1 (camp, camp): greet→leave",
-  "camp_sayra_act1 (camp, camp): greet→leave",
+  "camp_tis_act1 (camp, camp): greet→leave",
+  "camp_bruna_act1 (camp, camp): greet→leave",
+  "recruit_sayra (camp, click): morning→join",
   "border_threshold (vartan_march, zone): greet→cross",
   "lamplighter_bells (amber_fields, zone): greet→leave",
   "camp_torvan_act2 (camp, camp): greet→leave",
-  "camp_isern_act2 (camp, camp): greet→leave",
+  "camp_tis_act2 (camp, camp): greet→leave",
+  "camp_bruna_act2 (camp, camp): greet→leave",
   "camp_sayra_act2 (camp, camp): greet→leave",
   "camp_torvan_act2 (camp, camp): greet→leave",
-  "camp_isern_act2 (camp, camp): greet→leave",
+  "camp_tis_act2 (camp, camp): greet→leave",
+  "camp_bruna_act2 (camp, camp): greet→leave",
   "camp_sayra_act2 (camp, camp): greet→leave",
   "calledan_threshold (amber_fields, zone): greet→cross",
   "calledan_arrival (calledan, zone): greet→shade",
-  "calledan_factions (calledan, zone): greet→alone→blocked",
+  "calledan_factions (calledan, zone): greet→alone→slipped",
   "gnomon_gate (calledan, zone): greet→lamp_down",
   "camp_torvan_act2 (camp, camp): greet→leave",
-  "camp_isern_act3 (camp, camp): greet→leave",
+  "camp_tis_act2 (camp, camp): greet→leave",
+  "camp_bruna_act3 (camp, camp): greet→leave",
   "camp_sayra_act3 (camp, camp): greet→letter→oath",
   "dream_garden_4 (camp, long_rest): greet→gift→accept",
   "camp_torvan_act2 (camp, camp): greet→leave",
-  "camp_isern_act3 (camp, camp): greet→leave",
+  "camp_tis_act2 (camp, camp): greet→leave",
+  "camp_bruna_act3 (camp, camp): greet→leave",
   "camp_sayra_act3 (camp, camp): after_oath→bye",
   "spare_anchor (gnomon, zone): greet→none",
-  "isern_maren (gnomon, zone): greet→isern→heir",
+  "isern_maren (gnomon, zone): greet→alone",
   "gnomon_threshold (gnomon, zone): greet→up",
   "vesperon_last (gnomon, zone): greet→sided",
+  "bruna_bell (gnomon, flags): greet→rang",
   "last_bell (gnomon, flags): greet→shatter"
  ]
 }

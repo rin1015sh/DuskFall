@@ -15,9 +15,9 @@
 | 대화 선택지 | greet → 4번 「[레오닉] (레오닉이 앞으로 나선다)」<br>leonic → 1번 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 (판정 설득(매력) DC 12 — 성공) |
 | 예상 결과 | leonic_defy 노드에 닿는다: 「레오닉이 모자를 벗습니다. 숨겨 온 뿔이 드러나자 경비병 몇이 눈을 피합니다. 레오닉: 「[stern]경비대. [drop]줄을 푸십시오.[/dr」 |
 | 확인할 월드 상태 | `act1_refugees_saved` 켜짐 |
-| 후속 콘텐츠 | 대화 [border_threshold](../04_Dialogue_Database/border_threshold.md) — 구역 진입 대화 조건<br>대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md) — 시작 노드 갈림(seventy)<br>대화 [calledan_odric/lost](../04_Dialogue_Database/calledan_odric.md#node-lost) 선택지 1 — 선택지 조건<br>대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건<br>꺼짐: 대화 [tithe_night](../04_Dialogue_Database/tithe_night.md) — 구역 진입 대화 조건<br>그 밖의 28곳은 깃발 문서에 있다 |
+| 후속 콘텐츠 | 대화 [border_threshold](../04_Dialogue_Database/border_threshold.md) — 구역 진입 대화 조건<br>대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md) — 시작 노드 갈림(seventy)<br>대화 [calledan_odric/lost](../04_Dialogue_Database/calledan_odric.md#node-lost) 선택지 1 — 선택지 조건<br>대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건<br>대화 [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) — 시작 노드 갈림(after_saved)<br>그 밖의 31곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | tithe_night 조건과 leonic_defy 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:403`<br>`data/dialogues/tithe_night.json:31` |
+| 원본 | `data/maps/vartan_march.json:403`<br>`data/dialogues/tithe_night.json:36` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→leonic→leonic_defy |
 | 관련 문서 | [tithe_night](../04_Dialogue_Database/tithe_night.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -34,9 +34,9 @@
 | 대화 선택지 | greet → 1번 「한 명만 골라서 물어봐도 돼요? 가고 싶으냐고.」<br>want → 1번 「그 셈에 당신 이름은 안 들어 있네요.」<br>decide → 1번 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지키는 걸로요.」 (판정 설득(매력) DC 18 — 성공) |
 | 예상 결과 | stand_down 노드에 닿는다: 「오드릭은 줄 선 사람들을 입속으로 세어 나가다가 그만둡니다. 「[stern]…일 년이오. 일 년 안에 다른 길을 가져오시오. 못 가져오면, 그때」 |
 | 확인할 월드 상태 | `act1_refugees_saved` 켜짐 |
-| 후속 콘텐츠 | 대화 [border_threshold](../04_Dialogue_Database/border_threshold.md) — 구역 진입 대화 조건<br>대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md) — 시작 노드 갈림(seventy)<br>대화 [calledan_odric/lost](../04_Dialogue_Database/calledan_odric.md#node-lost) 선택지 1 — 선택지 조건<br>대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건<br>꺼짐: 대화 [tithe_night](../04_Dialogue_Database/tithe_night.md) — 구역 진입 대화 조건<br>그 밖의 28곳은 깃발 문서에 있다 |
+| 후속 콘텐츠 | 대화 [border_threshold](../04_Dialogue_Database/border_threshold.md) — 구역 진입 대화 조건<br>대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md) — 시작 노드 갈림(seventy)<br>대화 [calledan_odric/lost](../04_Dialogue_Database/calledan_odric.md#node-lost) 선택지 1 — 선택지 조건<br>대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건<br>대화 [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) — 시작 노드 갈림(after_saved)<br>그 밖의 31곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | tithe_night 조건과 stand_down 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:403`<br>`data/dialogues/tithe_night.json:49` |
+| 원본 | `data/maps/vartan_march.json:403`<br>`data/dialogues/tithe_night.json:59` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→want→decide→stand_down |
 | 관련 문서 | [tithe_night](../04_Dialogue_Database/tithe_night.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -50,12 +50,12 @@
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --goto=108,94 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 오드릭 바르탄에게 말을 건다.<br>이어지는 전투에서 이긴다.<br>상대는 HP 25%에서 물러난다(`odric_yielded, act1_refugees_saved`). 죽어야 켜지는 깃발은 그 HP에 닿기 전에 한 번에 쓰러뜨려야 확인된다. |
-| 대화 선택지 | greet → 6번 「그 줄 풀어. 두 번 말 안 해.」 |
+| 대화 선택지 | greet → 7번 「그 줄 풀어. 두 번 말 안 해.」 |
 | 예상 결과 | fight 노드에 닿는다: 「「[stern]일 년 치를 여기서 잃을 수는 없소. [b]경비대![/b][/stern]」 오드릭이 뒤로 물러서며 덧붙입니다. 이 와중에도 줄 선」<br>전투가 시작된다 |
 | 확인할 월드 상태 | `act1_refugees_saved` 켜짐 |
-| 후속 콘텐츠 | 대화 [border_threshold](../04_Dialogue_Database/border_threshold.md) — 구역 진입 대화 조건<br>대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md) — 시작 노드 갈림(seventy)<br>대화 [calledan_odric/lost](../04_Dialogue_Database/calledan_odric.md#node-lost) 선택지 1 — 선택지 조건<br>대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건<br>꺼짐: 대화 [tithe_night](../04_Dialogue_Database/tithe_night.md) — 구역 진입 대화 조건<br>그 밖의 28곳은 깃발 문서에 있다 |
+| 후속 콘텐츠 | 대화 [border_threshold](../04_Dialogue_Database/border_threshold.md) — 구역 진입 대화 조건<br>대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md) — 시작 노드 갈림(seventy)<br>대화 [calledan_odric/lost](../04_Dialogue_Database/calledan_odric.md#node-lost) 선택지 1 — 선택지 조건<br>대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건<br>대화 [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) — 시작 노드 갈림(after_saved)<br>그 밖의 31곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | tithe_night 조건과 fight 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:403`<br>`data/dialogues/tithe_night.json:51` |
+| 원본 | `data/maps/vartan_march.json:403`<br>`data/dialogues/tithe_night.json:61` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→fight (전투는 시작까지) |
 | 관련 문서 | [tithe_night](../04_Dialogue_Database/tithe_night.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -69,12 +69,12 @@
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --goto=108,94 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 오드릭 바르탄에게 말을 건다. |
-| 대화 선택지 | greet → 5번 「마침 손이 비네요. 호송 일, 값은 얼마예요?」<br>help → 1번 「좋아요. 이백에 하죠.」 |
+| 대화 선택지 | greet → 6번 「마침 손이 비네요. 호송 일, 값은 얼마예요?」<br>help → 1번 「좋아요. 이백에 하죠.」 |
 | 예상 결과 | given 노드에 닿는다: 「줄이 움직이기 시작합니다. 한 여자가 지나가면서 당신의 얼굴을 빤히 봅니다. 외워 두려는 것 같습니다. [slow]그러고는 앞을 봅니다.[/sl」 |
 | 확인할 월드 상태 | `act1_refugees_given` 켜짐 |
-| 후속 콘텐츠 | 대화 [abbess_serei/shelter](../04_Dialogue_Database/abbess_serei.md#node-shelter) 선택지 2 — 선택지 조건<br>대화 [border_threshold](../04_Dialogue_Database/border_threshold.md) — 구역 진입 대화 조건<br>대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md) — 시작 노드 갈림(thanks)<br>대화 [camp_bruna_act1/greet](../04_Dialogue_Database/camp_bruna_act1.md#node-greet) 선택지 2 — 선택지 조건<br>대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 1 — 선택지 조건<br>대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건<br>그 밖의 40곳은 깃발 문서에 있다 |
+| 후속 콘텐츠 | 대화 [abbess_serei/shelter](../04_Dialogue_Database/abbess_serei.md#node-shelter) 선택지 2 — 선택지 조건<br>대화 [border_threshold](../04_Dialogue_Database/border_threshold.md) — 구역 진입 대화 조건<br>대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md) — 시작 노드 갈림(thanks)<br>대화 [camp_bruna_act1/greet](../04_Dialogue_Database/camp_bruna_act1.md#node-greet) 선택지 2 — 선택지 조건<br>대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 1 — 선택지 조건<br>대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건<br>그 밖의 44곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | tithe_night 조건과 given 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:403`<br>`data/dialogues/tithe_night.json:48` |
+| 원본 | `data/maps/vartan_march.json:403`<br>`data/dialogues/tithe_night.json:58` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→help→given |
 | 관련 문서 | [tithe_night](../04_Dialogue_Database/tithe_night.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -91,9 +91,9 @@
 | 대화 선택지 | greet → 1번 「한 명만 골라서 물어봐도 돼요? 가고 싶으냐고.」<br>want → 1번 「그 셈에 당신 이름은 안 들어 있네요.」<br>decide → 2번 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」 (판정 위협(매력) DC 14 — 성공) |
 | 예상 결과 | blackmail 노드에 닿는다: 「오드릭의 얼굴이 하얗게 질립니다. 「…[tremble]무엇을 원하시오.[/tremble]」 당신의 요구를 다 듣고 나서야 그는 다시 셈을 하기 」 |
 | 확인할 월드 상태 | `act1_odric_blackmailed` 켜짐 |
-| 후속 콘텐츠 | 대화 [border_threshold](../04_Dialogue_Database/border_threshold.md) — 구역 진입 대화 조건<br>대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md) — 시작 노드 갈림(ledger)<br>대화 [debt_collector](../04_Dialogue_Database/debt_collector.md) — 구역 진입 대화 조건<br>대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건<br>대화 [eve_of_border/greet](../04_Dialogue_Database/eve_of_border.md#node-greet) 선택지 3 — 선택지 조건<br>꺼짐: 대화 [isern_observatory_door](../04_Dialogue_Database/isern_observatory_door.md) — 구역 진입 대화 조건<br>그 밖의 33곳은 깃발 문서에 있다 |
+| 후속 콘텐츠 | 대화 [border_threshold](../04_Dialogue_Database/border_threshold.md) — 구역 진입 대화 조건<br>대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md) — 시작 노드 갈림(ledger)<br>대화 [debt_collector](../04_Dialogue_Database/debt_collector.md) — 구역 진입 대화 조건<br>대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건<br>대화 [eve_of_border/greet](../04_Dialogue_Database/eve_of_border.md#node-greet) 선택지 3 — 선택지 조건<br>꺼짐: 대화 [isern_observatory_door](../04_Dialogue_Database/isern_observatory_door.md) — 구역 진입 대화 조건<br>그 밖의 36곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | tithe_night 조건과 blackmail 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:403`<br>`data/dialogues/tithe_night.json:50` |
+| 원본 | `data/maps/vartan_march.json:403`<br>`data/dialogues/tithe_night.json:60` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→want→decide→blackmail |
 | 관련 문서 | [tithe_night](../04_Dialogue_Database/tithe_night.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -110,9 +110,9 @@
 | 대화 선택지 | greet → 5번 「남쪽에 불탄 농가가 비어 있어요. 거기라면 살 수 있을 거예요.」 (판정 설득(매력) DC 15 — 성공) |
 | 예상 결과 | resettle 노드에 닿는다: 「「[wary]…지붕이 있나? 땅 밑에 그늘이 있나?[/wary]」 니브가 아기들 머릿수를 셉니다. 빠뜨린 아이가 있을까 봐 처음부터 한 번 더 」 |
 | 확인할 월드 상태 | `goblins_resettled` 켜짐 |
-| 후속 콘텐츠 | 대화 [calledan_inn_halda/greet](../04_Dialogue_Database/calledan_inn_halda.md#node-greet) 선택지 4 — 선택지 조건<br>대화 [calledan_inn_merchant/greet](../04_Dialogue_Database/calledan_inn_merchant.md#node-greet) 선택지 4 — 선택지 조건<br>대화 [calledan_inn_orel/greet](../04_Dialogue_Database/calledan_inn_orel.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md) — 시작 노드 갈림(settled)<br>[잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [고블린 전사](../03_NPC_Database/_groups.md#ashbrook_valefarm_settler_a)(`farm_settler_a`) — 인물·적 등장 조건<br>[잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [고블린 전사](../03_NPC_Database/_groups.md#ashbrook_valefarm_settler_a)(`farm_settler_b`) — 인물·적 등장 조건<br>그 밖의 7곳은 깃발 문서에 있다 |
+| 후속 콘텐츠 | 대화 [calledan_inn_halda/greet](../04_Dialogue_Database/calledan_inn_halda.md#node-greet) 선택지 4 — 선택지 조건<br>대화 [calledan_inn_merchant/greet](../04_Dialogue_Database/calledan_inn_merchant.md#node-greet) 선택지 4 — 선택지 조건<br>대화 [calledan_inn_orel/greet](../04_Dialogue_Database/calledan_inn_orel.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md) — 시작 노드 갈림(settled)<br>대화 [recruit_bruna/terms](../04_Dialogue_Database/recruit_bruna.md#node-terms) 선택지 2 — 선택지 조건<br>대화 [recruit_bruna/waiting](../04_Dialogue_Database/recruit_bruna.md#node-waiting) 선택지 4 — 선택지 조건<br>그 밖의 9곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | greyear_hollow 조건과 resettle 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:86`<br>`data/dialogues/greyear_hollow.json:35` |
+| 원본 | `data/maps/ashbrook_vale.json:93`<br>`data/dialogues/greyear_hollow.json:35` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→resettle |
 | 관련 문서 | [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -131,7 +131,7 @@
 | 확인할 월드 상태 | `goblins_sold` 켜짐 |
 | 후속 콘텐츠 | 대화 [abbess_serei/shelter](../04_Dialogue_Database/abbess_serei.md#node-shelter) 선택지 3 — 선택지 조건<br>대화 [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md) — 시작 노드 갈림(settled)<br>[저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 살펴보기 줄 끝의 작은 형체들 `greyears_frozen` — 살펴보기 조건<br>[바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [사슬에 묶인 회색귀](../03_NPC_Database/_groups.md#vartan_marchchained_greyear_0)(`chained_greyear_0`) — 인물·적 등장 조건<br>[바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [사슬에 묶인 회색귀](../03_NPC_Database/_groups.md#vartan_marchchained_greyear_0)(`chained_greyear_1`) — 인물·적 등장 조건<br>[바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [사슬에 묶인 회색귀](../03_NPC_Database/_groups.md#vartan_marchchained_greyear_0)(`chained_greyear_2`) — 인물·적 등장 조건<br>그 밖의 4곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | greyear_hollow 조건과 sold 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:86`<br>`data/dialogues/greyear_hollow.json:44` |
+| 원본 | `data/maps/ashbrook_vale.json:93`<br>`data/dialogues/greyear_hollow.json:44` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→sold_offer→sold |
 | 관련 문서 | [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -150,7 +150,7 @@
 | 확인할 월드 상태 | `goblins_scattered` 켜짐 |
 | 후속 콘텐츠 | 대화 [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md) — 시작 노드 갈림(settled)<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_0`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_1`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_2`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_3`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 굶어 쓰러진 자리 `starved_camp` — 살펴보기 조건<br>그 밖의 1곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | greyear_hollow 조건과 scatter 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:86`<br>`data/dialogues/greyear_hollow.json:48` |
+| 원본 | `data/maps/ashbrook_vale.json:93`<br>`data/dialogues/greyear_hollow.json:48` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→scatter |
 | 관련 문서 | [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -169,7 +169,7 @@
 | 확인할 월드 상태 | `goblins_slain` 켜짐 |
 | 후속 콘텐츠 | [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_0`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_1`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_2`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_3`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 굶어 쓰러진 자리 `starved_camp` — 살펴보기 조건<br>종 `bell_2` — 종소식 조건 |
 | 실패 시 확인할 사항 | greyear_hollow 조건과 fight 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:86`<br>`data/dialogues/greyear_hollow.json:49` |
+| 원본 | `data/maps/ashbrook_vale.json:93`<br>`data/dialogues/greyear_hollow.json:49` |
 | 미리 돌려 본 결과 | 엔진에서 확인: greet→fight (전투는 시작까지) |
 | 관련 문서 | [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -883,7 +883,7 @@
 | 테스트 ID | DB-047 |
 | 목적 | 여벌 닻: anchors_left |
 | 시작 조건 | 해시계탑 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `anchors_given`, `anchors_left` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 구역 진입: 해시계탑 구역 「닻의 방」(`anchor_chamber`). |
 | 대화 선택지 | greet → 3번 「하나도 안 줘. 다들 뛰어!」 |
@@ -959,7 +959,7 @@
 | 테스트 ID | DB-051 |
 | 목적 | 마지막 종: act3_sun_set_free |
 | 시작 조건 | 해시계탑 · 켜져 있어야 할 깃발: `act3_vesperon_fell` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=act3_vesperon_fell --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=act3_vesperon_fell --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 이어지는 장면(깃발이 켜지면 자동): 해시계탑 · 우선순위 10. |
 | 대화 선택지 | greet → 1번 「(해가 지게 둔다)」 |
@@ -978,7 +978,7 @@
 | 테스트 ID | DB-052 |
 | 목적 | 마지막 종: act3_sun_set_free |
 | 시작 조건 | 해시계탑 · 켜져 있어야 할 깃발: `act3_vesperon_fell`, `act3_vesperon_yielded` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=act3_vesperon_fell,act3_vesperon_yielded --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=act3_vesperon_fell,act3_vesperon_yielded --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 이어지는 장면(깃발이 켜지면 자동): 해시계탑 · 우선순위 10. |
 | 대화 선택지 | greet → 2번 「(해가 지게 둔다. 늙은 왕이 이름을 읽는다)」 |
@@ -997,7 +997,7 @@
 | 테스트 ID | DB-053 |
 | 목적 | 마지막 종: act3_vesperon_caught_sun |
 | 시작 조건 | 해시계탑 · 켜져 있어야 할 깃발: `act3_vesperon_fell`, `act3_sided_with_vesperon` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=act3_vesperon_fell,act3_sided_with_vesperon --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=act3_vesperon_fell,act3_sided_with_vesperon --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 이어지는 장면(깃발이 켜지면 자동): 해시계탑 · 우선순위 10. |
 | 대화 선택지 | greet → 5번 「(왕과 함께 당긴다)」 |
@@ -1016,7 +1016,7 @@
 | 테스트 ID | DB-054 |
 | 목적 | 마지막 종: act3_player_caught_sun |
 | 시작 조건 | 해시계탑 · 켜져 있어야 할 깃발: `act3_vesperon_fell`, `act3_claimed_seat`, `mark_spread_3` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=act3_vesperon_fell,act3_claimed_seat,mark_spread_3 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=act3_vesperon_fell,act3_claimed_seat,mark_spread_3 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 이어지는 장면(깃발이 켜지면 자동): 해시계탑 · 우선순위 10. |
 | 대화 선택지 | greet → 3번 「(해를 잡는다)」 |
@@ -1035,7 +1035,7 @@
 | 테스트 ID | DB-055 |
 | 목적 | 마지막 종: act3_rite_rewritten |
 | 시작 조건 | 해시계탑 · 켜져 있어야 할 깃발: `act3_vesperon_fell`, `bruna_mantle_taken`, `isern_reversed_calc` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=act3_vesperon_fell,bruna_mantle_taken,isern_reversed_calc --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=act3_vesperon_fell,bruna_mantle_taken,isern_reversed_calc --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 이어지는 장면(깃발이 켜지면 자동): 해시계탑 · 우선순위 10. |
 | 대화 선택지 | greet → 6번 「(이세른의 계산대로, 지는 해를 브루나에게 보낸다)」 |
@@ -1054,7 +1054,7 @@
 | 테스트 ID | DB-056 |
 | 목적 | 마지막 종: act3_gnomon_shattered |
 | 시작 조건 | 해시계탑 · 켜져 있어야 할 깃발: `act3_vesperon_fell` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=act3_vesperon_fell --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=act3_vesperon_fell --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 이어지는 장면(깃발이 켜지면 자동): 해시계탑 · 우선순위 10. |
 | 대화 선택지 | greet → 7번 「(해시계 바늘을 부순다. 해를 붙든 것이 한꺼번에 풀리도록)」 |
@@ -1073,7 +1073,7 @@
 | 테스트 ID | DB-057 |
 | 목적 | 세상의 끝모습: world_sun_set |
 | 시작 조건 | 해시계탑 · 켜져 있어야 할 깃발: `act3_vesperon_fell` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=act3_vesperon_fell --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=act3_vesperon_fell --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 이어지는 장면(깃발이 켜지면 자동): 해시계탑 · 우선순위 10. |
 | 대화 선택지 | greet → 1번 「(해가 지게 둔다)」 |
@@ -1092,7 +1092,7 @@
 | 테스트 ID | DB-058 |
 | 목적 | 세상의 끝모습: world_sun_set |
 | 시작 조건 | 해시계탑 · 켜져 있어야 할 깃발: `act3_vesperon_fell`, `act3_vesperon_yielded` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=act3_vesperon_fell,act3_vesperon_yielded --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=act3_vesperon_fell,act3_vesperon_yielded --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 이어지는 장면(깃발이 켜지면 자동): 해시계탑 · 우선순위 10. |
 | 대화 선택지 | greet → 2번 「(해가 지게 둔다. 늙은 왕이 이름을 읽는다)」 |
@@ -1111,7 +1111,7 @@
 | 테스트 ID | DB-059 |
 | 목적 | 세상의 끝모습: world_sun_set |
 | 시작 조건 | 해시계탑 · 켜져 있어야 할 깃발: `act3_vesperon_fell`, `act3_claimed_seat`, `mark_spread_3` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=act3_vesperon_fell,act3_claimed_seat,mark_spread_3 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=act3_vesperon_fell,act3_claimed_seat,mark_spread_3 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 이어지는 장면(깃발이 켜지면 자동): 해시계탑 · 우선순위 10. |
 | 대화 선택지 | greet → 3번 「(해를 잡는다)」<br>player → 1번 「(손가락을 편다. 끝을 남긴다)」 |
@@ -1130,7 +1130,7 @@
 | 테스트 ID | DB-060 |
 | 목적 | 세상의 끝모습: world_sun_set |
 | 시작 조건 | 해시계탑 · 켜져 있어야 할 깃발: `act3_vesperon_fell`, `bruna_mantle_taken`, `isern_reversed_calc` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=act3_vesperon_fell,bruna_mantle_taken,isern_reversed_calc --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=act3_vesperon_fell,bruna_mantle_taken,isern_reversed_calc --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 이어지는 장면(깃발이 켜지면 자동): 해시계탑 · 우선순위 10. |
 | 대화 선택지 | greet → 6번 「(이세른의 계산대로, 지는 해를 브루나에게 보낸다)」 |
@@ -1149,7 +1149,7 @@
 | 테스트 ID | DB-061 |
 | 목적 | 세상의 끝모습: world_sun_set |
 | 시작 조건 | 해시계탑 · 켜져 있어야 할 깃발: `act3_vesperon_fell` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=act3_vesperon_fell --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=act3_vesperon_fell --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 이어지는 장면(깃발이 켜지면 자동): 해시계탑 · 우선순위 10. |
 | 대화 선택지 | greet → 7번 「(해시계 바늘을 부순다. 해를 붙든 것이 한꺼번에 풀리도록)」 |
@@ -1168,7 +1168,7 @@
 | 테스트 ID | DB-062 |
 | 목적 | 세상의 끝모습: world_endless |
 | 시작 조건 | 해시계탑 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `gnomon_climbed` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 구역 진입: 해시계탑 구역 「last_stair」(`last_stair`) · 조건이 맞는 동안 되풀이. |
 | 대화 선택지 | greet → 2번 「(돌아선다. 해는 남의 손에 맡기고, 여기서 영영 떠난다)」 |
@@ -1187,7 +1187,7 @@
 | 테스트 ID | DB-063 |
 | 목적 | 세상의 끝모습: world_endless |
 | 시작 조건 | 해시계탑 · 켜져 있어야 할 깃발: `act3_vesperon_fell`, `act3_claimed_seat`, `mark_spread_3` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=act3_vesperon_fell,act3_claimed_seat,mark_spread_3 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=act3_vesperon_fell,act3_claimed_seat,mark_spread_3 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 이어지는 장면(깃발이 켜지면 자동): 해시계탑 · 우선순위 10. |
 | 대화 선택지 | greet → 3번 「(해를 잡는다)」<br>player → 2번 「(손을 쥔다. 끝을 없앤다)」 |
@@ -1206,7 +1206,7 @@
 | 테스트 ID | DB-064 |
 | 목적 | 세상의 끝모습: world_endless |
 | 시작 조건 | 해시계탑 · 켜져 있어야 할 깃발: `act3_vesperon_fell`, `act3_sided_with_vesperon` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=act3_vesperon_fell,act3_sided_with_vesperon --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=act3_vesperon_fell,act3_sided_with_vesperon --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 이어지는 장면(깃발이 켜지면 자동): 해시계탑 · 우선순위 10. |
 | 대화 선택지 | greet → 5번 「(왕과 함께 당긴다)」 |

@@ -1,29 +1,25 @@
 # 장치·압력판·지름길·함정
 
-203개. 원본 JSON: [events.json](events.json)
+199개. 원본 JSON: [events.json](events.json)
 
-## 무너진 초소
+## 초소 지하 감방
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 장치·부수면 생기는 일 | `cave_wedge`을(를) 부순다 | — | 부수면 → 굴러가는 바위 cave_boulder | — | — | `data/maps/fallen_watch.json:148` |
-| 장치·부수면 생기는 일 | `cliff_wedge`을(를) 부순다 | — | 부수면 → 굴러가는 바위 cliff_boulder | — | — | `data/maps/fallen_watch.json:159` |
-| 함정 | 칸 14,6을 밟는다(발견 DC 13, 해체 DC 13) | — | [{"damage_type": "piercing", "dice": "2d4", "type": "damage"}] | — | — | `data/maps/fallen_watch.json:186` |
-| 함정 | 칸 33,6을 밟는다(발견 DC 15, 해체 DC 15) | — | [{"damage_type": "bludgeoning", "dice": "2d10", "type": "damage"}] | — | — | `data/maps/fallen_watch.json:198` |
-| 지름길 열기 | 「바닥 창으로 밧줄 타고 내려가기」을(를) 이쪽 끝에서 연다 | — | 당신은 밧줄을 내렸습니다. 이제 동굴과 탑 속을 오갈 수 있습니다 | 켜짐 `watch_rope_down` | [`watch_rope_down`](../10_World_State_and_Flags/flags_wxyz.md#watch_rope_down) → [무너진 초소](../02_World_and_Maps/fallen_watch.md) 화면 `mover0_cave_shaft` | `data/maps/fallen_watch.json:563` |
+| 장치·부수면 생기는 일 | `loose_bar`을(를) 쓴다 | — | 작동 → 깃발 `tc_cell_open` 켬 · note {"en": "The bars bend, and the latch comes out with them", "ko": "창살이 휘면서 문의 걸쇠까지 빠집니다"} | 켜짐 `tc_cell_open` | [`tc_cell_open`](../10_World_State_and_Flags/flags_stuv.md#tc_cell_open) → 대화 [tc_tis/greet](../04_Dialogue_Database/tc_tis.md#node-greet) 선택지 4(막힘); 대화 [tc_tis/again](../04_Dialogue_Database/tc_tis.md#node-again) 선택지 4(막힘); 대화 [tc_tis/where](../04_Dialogue_Database/tc_tis.md#node-where) 선택지 4(막힘); 대화 [tc_tis/quake](../04_Dialogue_Database/tc_tis.md#node-quake) 선택지 4(막힘) 등 8곳 | `data/maps/tithe_cells.json:375` |
 
 ## 잿개울 골짜기
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 장치·부수면 생기는 일 | `hollow_wedge`을(를) 부순다 | — | 부수면 → 굴러가는 바위 hollow_boulder | — | — | `data/maps/ashbrook_vale.json:744` |
-| 장치·부수면 생기는 일 | `tower_wedge`을(를) 부순다 | — | 부수면 → 굴러가는 바위 tower_boulder | — | — | `data/maps/ashbrook_vale.json:777` |
-| 함정 | 칸 74,42을 밟는다(발견 DC 14, 해체 DC 14) | — | [{"damage_type": "bludgeoning", "dice": "2d8", "type": "damage"}] | — | — | `data/maps/ashbrook_vale.json:874` |
-| 함정 | 칸 128,58을 밟는다(발견 DC 13, 해체 DC 12) | — | [{"damage_type": "piercing", "dice": "1d6", "type": "damage"}] | — | — | `data/maps/ashbrook_vale.json:886` |
-| 함정 | 칸 131,64을 밟는다(발견 DC 14, 해체 DC 13) | — | [{"damage_type": "piercing", "dice": "2d6", "type": "damage"}] | — | — | `data/maps/ashbrook_vale.json:898` |
-| 함정 | 칸 146,66을 밟는다(발견 DC 14, 해체 DC 13) | — | [{"damage_type": "piercing", "dice": "2d6", "type": "damage"}] | — | — | `data/maps/ashbrook_vale.json:909` |
-| 함정 | 칸 221,19을 밟는다(발견 DC 13, 해체 DC 12) | — | [{"damage_type": "piercing", "dice": "1d6", "type": "damage"}] | — | — | `data/maps/ashbrook_vale.json:920` |
-| 지름길 열기 | 「탑 밑 굴로 내려가기」을(를) 이쪽 끝에서 연다 | — | — | 켜짐 `av_den_hatch` | — | `data/maps/ashbrook_vale.json:1127` |
+| 장치·부수면 생기는 일 | `hollow_wedge`을(를) 부순다 | — | 부수면 → 굴러가는 바위 hollow_boulder | — | — | `data/maps/ashbrook_vale.json:794` |
+| 장치·부수면 생기는 일 | `tower_wedge`을(를) 부순다 | — | 부수면 → 굴러가는 바위 tower_boulder | — | — | `data/maps/ashbrook_vale.json:827` |
+| 함정 | 칸 74,42을 밟는다(발견 DC 14, 해체 DC 14) | — | [{"damage_type": "bludgeoning", "dice": "2d8", "type": "damage"}] | — | — | `data/maps/ashbrook_vale.json:927` |
+| 함정 | 칸 128,58을 밟는다(발견 DC 13, 해체 DC 12) | — | [{"damage_type": "piercing", "dice": "1d6", "type": "damage"}] | — | — | `data/maps/ashbrook_vale.json:939` |
+| 함정 | 칸 131,64을 밟는다(발견 DC 14, 해체 DC 13) | — | [{"damage_type": "piercing", "dice": "2d6", "type": "damage"}] | — | — | `data/maps/ashbrook_vale.json:951` |
+| 함정 | 칸 146,66을 밟는다(발견 DC 14, 해체 DC 13) | — | [{"damage_type": "piercing", "dice": "2d6", "type": "damage"}] | — | — | `data/maps/ashbrook_vale.json:962` |
+| 함정 | 칸 221,19을 밟는다(발견 DC 13, 해체 DC 12) | — | [{"damage_type": "piercing", "dice": "1d6", "type": "damage"}] | — | — | `data/maps/ashbrook_vale.json:973` |
+| 지름길 열기 | 「탑 밑 굴로 내려가기」을(를) 이쪽 끝에서 연다 | — | — | 켜짐 `av_den_hatch` | — | `data/maps/ashbrook_vale.json:1192` |
 
 ## 언덕길
 

@@ -22,18 +22,20 @@
 
 | 구역 | 적 | 정한 조우 | 시뮬레이션 |
 |---|---|---|---|
-| 불탄 농가 | 적: 늑대 ×2 · 증원 2번 | `av_farm` | alt, black, dead, fight, king, leave, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk |
-| 다리 통행소 | 적: 산적 ×3 · 증원 2번 | `av_toll` | side_fight |
+| 불탄 농가 | 적: 늑대 ×2 · 증원 2번 | `av_farm` | alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
+| 골짜기 남쪽 길목 | 적: 고블린 두목 ×1, 고블린 졸개 ×3, 일어선 피난민 ×2 · 조건이 맞으면 아군 참전 | — | dead, fight, min_fight, side_fight, x_erase |
+| 다리 통행소 | 적: 산적 ×2 · 증원 3번 | `av_toll` | min_fight, side_fight |
 | 고블린 움푹 땅 | 적: 고블린 두목 ×1, 고블린 전사 ×2 · 증원 2번 | `av_hollow` | dead, fight, x_erase |
 | 무너진 감시탑 | 적: 산적 두목 ×1, 산적 ×1 · 증원 1번 | `av_tower` | dead, fight, x_erase |
 | 거미 숲 | 적: 거대 거미 ×2 · 증원 2번 | `av_grove` | alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
+| 길가 사당 | 적: 일어선 피난민 ×6 · 조건이 맞으면 아군 참전 | — | dead, fight, min_fight, side_fight, x_erase |
 
 ## 왕도 칼레단
 
 | 구역 | 적 | 정한 조우 | 시뮬레이션 |
 |---|---|---|---|
 | 축제 거리 | 적: 호박 망령 ×5, 축제 종지기 ×1 · 증원 2번 | `ca_festival` | alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
-| 축제 광장 | 적: 재망토 기사 ×4, 원장 세레이 담 ×1, 저녁의 집 수사 ×2, 황혼 물든 마법사 ×3 · 증원 3번 · 구역을 빠져나가면 끝남 · 조건이 맞으면 아군 참전 | `ca_square` | alt, black, dead, fight, king, leave, min, min_fight, seat, talk |
+| 축제 광장 | 적: 재망토 기사 ×4, 원장 세레이 담 ×1, 저녁의 집 수사 ×2, 황혼 물든 마법사 ×3 · 증원 3번 · 구역을 빠져나가면 끝남 · 조건이 맞으면 아군 참전 | `ca_square` | black, dead, leave, talk |
 | 천문원 구역 | 적: 황혼 물든 마법사 ×5 · 증원 2번 | `ca_observatory` | alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
 | 서쪽 망루 | 적: 깊은 그림자 ×5 · 증원 1번 | `ca_west_tower` | alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
 | 칼레단 하수로 | 적: 거대 거미 ×4, 깊은 그림자 ×3 · 증원 1번 | `ca_sewer` | alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
@@ -51,16 +53,8 @@
 | 구역 | 적 | 정한 조우 | 시뮬레이션 |
 |---|---|---|---|
 | 바위 협로 | 적: 재망토 부관 사이라 ×1, 재망토 기사 ×4 · 증원 1번 | `er_ambush` | dead, fight, min_fight, side_fight, x_erase |
-| 불탄 마차 행렬 | 적: 늘어진 그림자 ×4 · 매복 있음 · 증원 2번 | `er_wreck` | alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
+| 불탄 마차 행렬 | 적: 늘어진 그림자 ×4 · 매복 있음 · 증원 2번 | `er_wreck` | alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk |
 | 늑대 굴 | 적: 다이어 울프 ×1, 늑대 ×3 · 증원 2번 | `er_den` | alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
-
-## 무너진 초소
-
-| 구역 | 적 | 정한 조우 | 시뮬레이션 |
-|---|---|---|---|
-| 고블린 동굴 | 적: 고블린 전사 ×4 | — | alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
-| 남쪽 오솔길 | 적: 고블린 두목 ×1, 고블린 전사 ×3 | — | dead, fight, min_fight, side_fight, x_erase |
-| 절벽 위 | 적: 오우거 ×2, 고블린 전사 ×4 | `fw_cliff` | alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk |
 
 ## 해시계탑
 
@@ -115,7 +109,7 @@
 
 | 구역 | 적 | 정한 조우 | 시뮬레이션 |
 |---|---|---|---|
-| (이름 없는 구역 `cloister`) | 적: 일어선 사제 ×6 · 증원 2번 | `os_cloister` | black, dead, fight, king, leave, seat, solo, talk, x_erase |
+| (이름 없는 구역 `cloister`) | 적: 일어선 사제 ×6 · 증원 2번 | `os_cloister` | dead, fight, leave, solo, talk, x_erase |
 | 종탑 | 적: 종 지기 ×1, 일어선 사제 ×3 · 증원 2번 | `os_bell_tower` | alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
 
 ## 일곱째 관문
@@ -134,6 +128,14 @@
 | 갈라진 선체 | 적: 별벌레 ×2, 별쇠 파수병 ×1 | — | side, side_fight |
 | 기운 갑판 | 적: 선장 오르마 ×1, 되풀이하는 선원 ×2, 되풀이하는 포수 ×2 · 증원 1번 | `sw_deck` | — |
 | 별심장 방 | 적: 별심장 파수 ×1 · 증원 1번 | `sw_heart` | side_fight |
+
+## 초소 지하 감방
+
+| 구역 | 적 | 정한 조우 | 시뮬레이션 |
+|---|---|---|---|
+| (이름 없는 구역 `cell_row`) | 적: 졸린 간수 ×1 | — | alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk |
+| 수금꾼의 방 | 적: 수금꾼 ×2 | — | alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk |
+| 기름 창고 | 적: 짐꾼 ×1, 다락의 쇠뇌잡이 ×1, 수금꾼 조장 ×1 | — | alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk |
 
 ## 바르탄 영지
 

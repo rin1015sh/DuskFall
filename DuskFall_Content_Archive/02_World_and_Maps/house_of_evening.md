@@ -210,14 +210,14 @@
 
 ### 조우 덧붙임(증원·정예·전리품)
 
-**he_cloister** 구역 「저녁의 집 회랑」 `data/content/encounters.json:206`
+**he_cloister** 구역 「저녁의 집 회랑」 `data/content/encounters.json:203`
 
 - 어려운 난이도 정예 배율 {"hp": 1.5, "dmg": 1.95, "hit": 2}
 - 3라운드 증원(난이도 normal 이상, `cloister_warden_0`가 살아 있으면): 사제 시종 ×2 — 예고 「경비 수사 하나가 기도 종을 마구 칩니다. 그자를 쓰러뜨리지 않으면 기도하던 이들이 뛰어옵니다」 → 「기도하던 수사들이 뛰어옵니다」
 - 4라운드 증원(난이도 hard 이상, `cloister_warden_0`가 살아 있으면): 사제 ×1 — 예고 「경비 수사 하나가 기도 종을 마구 칩니다. 그자를 쓰러뜨리지 않으면 기도하던 이들이 뛰어옵니다」 → 「경비 수사가 한 명 더 옵니다」
 - 전리품: [메이스 +1](../07_Item_and_Equipment_Database/magic_weapons.md#mace_plus_1) — `cloister_warden_0`가 지님
 
-**he_shelter** 구역 「지하 쉼터」 `data/content/encounters.json:213`
+**he_shelter** 구역 「지하 쉼터」 `data/content/encounters.json:210`
 
 - 어려운 난이도 정예 배율 {"hp": 1.2, "dmg": 1.4, "hit": 1}
 - 3라운드 증원(난이도 hard 이상, `serei_below`가 살아 있으면): 사제 시종 ×1 — 예고 「원장 세레이가 손뼉을 가볍게 두 번 칩니다. 원장을 쓰러뜨리지 않으면 위층에서 사람이 내려옵니다」 → 「시종 하나가 계단을 내려옵니다」

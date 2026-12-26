@@ -10,13 +10,13 @@
 | 상태 | **구현 완료** |
 | 시작하게 하는 인물 | [회색귀 두목 그루샥](../03_NPC_Database/grushak.md), [goblin_a](../03_NPC_Database/test_arena__goblin_a.md) |
 | 관련 인물 | [회색귀 두목 그루샥](../03_NPC_Database/grushak.md), [goblin_a](../03_NPC_Database/test_arena__goblin_a.md), [이야기꾼 니브](../03_NPC_Database/hollow_boss.md), [감독관 브렉](../03_NPC_Database/ashbrook_vale__brek.md) |
-| 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [무너진 초소](../02_World_and_Maps/fallen_watch.md), [시험 동굴](../02_World_and_Maps/test_arena.md) |
+| 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [시험 동굴](../02_World_and_Maps/test_arena.md) |
 | 끝나는 단계 | `resettled`, `sold`, `scattered`, `cleared` |
 | 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
 | 완료 확인 | 줄거리 시뮬레이션 alt, black, king, leave, seat, solo, talk, x_rite, x_walk에서 완료 깃발이 켜짐 |
-| 원본 | `data/content/quests.json:186` |
+| 원본 | `data/content/quests.json:204` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
 
@@ -82,8 +82,8 @@ flowchart TD
 
 **`goblins_fed_watch`**
 
-- 대화 [goblin_toll/deal](../04_Dialogue_Database/goblin_toll.md#node-deal) 「상자를 열면 반은 너희 거야. 대신 길을 비켜.」 (조건 `goblin_starving`; 설득(매력) DC 10 성공) · `data/dialogues/goblin_toll.json:34`
-- 대화 [goblin_toll/fed](../04_Dialogue_Database/goblin_toll.md#node-fed) 「내 식량 나눠 줄게. 지금, 여기서.」 (조건 `goblin_starving`) · `data/dialogues/goblin_toll.json:35`
+- 대화 [goblin_toll/deal](../04_Dialogue_Database/goblin_toll.md#node-deal) 「상자를 열면 반은 너희 거야. 대신 길을 비켜.」 (조건 `goblin_starving`; 설득(매력) DC 10 성공) · `data/dialogues/goblin_toll.json:274`
+- 대화 [goblin_toll/fed](../04_Dialogue_Database/goblin_toll.md#node-fed) 「내 식량 나눠 줄게. 지금, 여기서.」 (조건 `goblin_starving`) · `data/dialogues/goblin_toll.json:295`
 
 ## 단계와 풀이 길
 
@@ -121,7 +121,7 @@ flowchart TD
 
 - 대화 [greyear_hollow/resettle](../04_Dialogue_Database/greyear_hollow.md#node-resettle) 「남쪽에 불탄 농가가 비어 있어요. 거기라면 살 수 있을 거예요.」 (설득(매력) DC 15 성공) → [`goblins_resettled`](../10_World_State_and_Flags/flags_ghij.md#goblins_resettled) · `data/dialogues/greyear_hollow.json:35`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +75(맵별 배율 적용)
-- 시뮬레이션에서 켜짐: alt, black, king, leave, seat, solo, talk, x_rite
+- 시뮬레이션에서 켜짐: alt, black, king, leave, seat, solo, talk
 
 ### sold — 완료
 
@@ -133,6 +133,7 @@ flowchart TD
 
 - 대화 [greyear_hollow/sold](../04_Dialogue_Database/greyear_hollow.md#node-sold) 「사슬은 없어요. 일하면 밥이 나오고요.」 (조건 `vartan_recruiter_met`; 기만(매력) DC 12 성공) → [`goblins_sold`](../10_World_State_and_Flags/flags_ghij.md#goblins_sold) · `data/dialogues/greyear_hollow.json:44`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 금화 +60
+- 시뮬레이션에서 켜짐: x_rite
 
 ### scattered — 완료
 
@@ -164,7 +165,7 @@ flowchart TD
 
 조건: 구역 정리 `hollow`
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 고블린 움푹 땅 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:hollow` · `data/maps/ashbrook_vale.json:679`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 고블린 움푹 땅 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:hollow` · `data/maps/ashbrook_vale.json:722`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 구역 정리 경험치
 
 ## 결과가 바꾸는 것
@@ -183,10 +184,12 @@ flowchart TD
 - 대화 [calledan_inn_merchant/greet](../04_Dialogue_Database/calledan_inn_merchant.md#node-greet) 선택지 4 — 선택지 조건
 - 대화 [calledan_inn_orel/greet](../04_Dialogue_Database/calledan_inn_orel.md#node-greet) 선택지 5 — 선택지 조건
 - 대화 [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md) — 시작 노드 갈림(settled)
+- 대화 [recruit_bruna/terms](../04_Dialogue_Database/recruit_bruna.md#node-terms) 선택지 2 — 선택지 조건
+- 대화 [recruit_bruna/waiting](../04_Dialogue_Database/recruit_bruna.md#node-waiting) 선택지 4 — 선택지 조건
 - [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [고블린 전사](../03_NPC_Database/_groups.md#ashbrook_valefarm_settler_a)(`farm_settler_a`) — 인물·적 등장 조건
 - [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [고블린 전사](../03_NPC_Database/_groups.md#ashbrook_valefarm_settler_a)(`farm_settler_b`) — 인물·적 등장 조건
 - [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [고블린 전사](../03_NPC_Database/_groups.md#ashbrook_valefarm_settler_a)(`farm_settler_c`) — 인물·적 등장 조건
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 화면 `story7` — 바닥 이야기 장면이 나타남
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 화면 `story23` — 바닥 이야기 장면이 나타남
 - [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) — 인물·적 등장 조건
 - [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak_well`) — 인물·적 등장 조건
 - 에필로그 `regions/greyears` — 에필로그 장면

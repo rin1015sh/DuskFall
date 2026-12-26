@@ -16,7 +16,7 @@
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
 | 완료 확인 | 시뮬레이션 길에서는 완료되지 않음(정적 분석만) |
-| 원본 | `data/content/quests.json:167` |
+| 원본 | `data/content/quests.json:185` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
 
@@ -41,12 +41,11 @@ flowchart TD
   s_seer["점쟁이가 통행세 자루에 손을 댄다. 산적들은 모른다. 한패가 …"]
   p6["티스 마르로우<br/>대화 recruit_tis/greet"]:::src
   s_tis["점쟁이 티스가 동행한다."]
-  p7["티스 마르로우<br/>대화 recruit_tis/coerced<br/>우리랑 가. 싫으면 지금 여기서 크게 말할게…<br/>판정 위협(매력) DC 12 성공"]:::src
-  p8["티스 마르로우<br/>대화 recruit_tis/covered<br/>입 다물게. 여기서 언제까지 버틸 거야? 우…"]:::src
-  p9["티스 마르로우<br/>대화 recruit_tis/outconned<br/>사실 나도 저 자루 보고 왔어. 같이 털까?<br/>판정 기만(매력) DC 14 성공"]:::src
-  p10["티스 마르로우<br/>대화 recruit_tis/mark<br/>네 장갑 밑에도 있네. 이 표식."]:::src
-  m_tis_recruited["그 밖의 1곳"]:::src
+  p7["티스 마르로우<br/>대화 recruit_tis_camp/join<br/>그 솥, 다 저으면 같이 가자."]:::src
+  p8["티스 마르로우<br/>대화 tis_road/join<br/>그냥 '같이 가자' 하면 돼."]:::src
+  p9["티스 마르로우<br/>대화 tis_road/join_price<br/>값은 나중에 정하자. 가자."]:::src
   s_tis_fled["티스는 다리 밑으로 사라졌다."]
+  p10["티스 마르로우<br/>대화 recruit_tis/coerced<br/>우리랑 가. 싫으면 지금 여기서 크게 말할게…<br/>판정 위협(매력) DC 12 성공"]:::src
   p11["티스 마르로우<br/>대화 recruit_tis/exposed<br/>(산적들에게) 어이, 너희 점쟁이가 자루에 …"]:::src
   s_bluff["두목이 보냈다고 둘러댔다. 감시탑에 있는 진짜 두목에게는 통하…"]
   s_toll_cleared["통행소의 산적을 쓰러뜨렸다."]
@@ -61,15 +60,18 @@ flowchart TD
   p16["잿개울 골짜기 구역 무너진 감시탑<br/>구역의 적을 모두 처리(쓰러뜨리거나 평화 해…"]:::src
   z1["이어지는 퀘스트<br/>마지막 인사"]:::next
   Q -.-> p10
+  Q -.-> p11
   Q -.-> p12
   Q -.-> p13
   Q -.-> p14
   Q -.-> p15
   Q -.-> p16
   Q -.-> p6
-  m_tis_recruited --> s_tis
+  Q -.-> p7
+  Q -.-> p8
+  Q -.-> p9
   p1 --> Q
-  p10 --> s_tis
+  p10 --> s_tis_fled
   p11 --> s_tis_fled
   p12 --> s_toll_cleared
   p13 --> s_tower_dismissed
@@ -89,10 +91,6 @@ flowchart TD
   p7 --> s_tis
   p8 --> s_tis
   p9 --> s_tis
-  s_seer -. "tis_not_bandit" .-> p11
-  s_seer -. "tis_not_bandit" .-> p7
-  s_seer -. "tis_not_bandit" .-> p8
-  s_seer -. "tis_not_bandit" .-> p9
   s_tis ==> z1
 ```
 
@@ -124,7 +122,7 @@ flowchart TD
 - 대화 [bandit_toll/flee](../04_Dialogue_Database/bandit_toll.md#node-flee) 「탑 위 두목한테 맞는 게 무섭지? 두목은 저 위에 있고, 우리는 여기 있어.」 (조건 `fears_captain`; 위협(매력) DC 12 성공) → [`bandit_toll_passed`](../10_World_State_and_Flags/flags_abc.md#bandit_toll_passed) · `data/dialogues/bandit_toll.json:21`
 - 대화 [bandit_toll/paid](../04_Dialogue_Database/bandit_toll.md#node-paid) 「자, 받아. (금화 40닢)」 (금화 40 지불) → [`bandit_toll_passed`](../10_World_State_and_Flags/flags_abc.md#bandit_toll_passed) · `data/dialogues/bandit_toll.json:22`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 금화 -40
-- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, side, solo, talk, x_erase, x_rite, x_walk
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, seat, side, solo, talk, x_erase, x_rite, x_walk
 
 ### seer
 
@@ -134,7 +132,7 @@ flowchart TD
 
 조건: 대화 태그 `tis_not_bandit`
 
-- 대화 [recruit_tis/greet](../04_Dialogue_Database/recruit_tis.md#node-greet) → [`tis_not_bandit`](../10_World_State_and_Flags/flags_stuv.md#tis_not_bandit) · `data/dialogues/recruit_tis.json:9`
+- 대화 [recruit_tis/greet](../04_Dialogue_Database/recruit_tis.md#node-greet) → [`tis_not_bandit`](../10_World_State_and_Flags/flags_stuv.md#tis_not_bandit) · `data/dialogues/recruit_tis.json:111`
 
 ### tis
 
@@ -144,13 +142,11 @@ flowchart TD
 
 조건: 깃발 `tis_recruited`
 
-- 대화 [recruit_tis/coerced](../04_Dialogue_Database/recruit_tis.md#node-coerced) 「우리랑 가. 싫으면 지금 여기서 크게 말할게.」 (조건 `tis_not_bandit`; 위협(매력) DC 12 성공) → [`tis_recruited`](../10_World_State_and_Flags/flags_stuv.md#tis_recruited) · `data/dialogues/recruit_tis.json:35`
-- 대화 [recruit_tis/covered](../04_Dialogue_Database/recruit_tis.md#node-covered) 「입 다물게. 여기서 언제까지 버틸 거야? 우리랑 가자.」 (조건 `tis_not_bandit`) → [`tis_recruited`](../10_World_State_and_Flags/flags_stuv.md#tis_recruited) · `data/dialogues/recruit_tis.json:36`
-- 대화 [recruit_tis/outconned](../04_Dialogue_Database/recruit_tis.md#node-outconned) 「사실 나도 저 자루 보고 왔어. 같이 털까?」 (조건 `tis_not_bandit`; 기만(매력) DC 14 성공) → [`tis_recruited`](../10_World_State_and_Flags/flags_stuv.md#tis_recruited) · `data/dialogues/recruit_tis.json:37`
-- 대화 [recruit_tis/mark](../04_Dialogue_Database/recruit_tis.md#node-mark) 「네 장갑 밑에도 있네. 이 표식.」 (조건 `tis_glove_mark`) → [`tis_recruited`](../10_World_State_and_Flags/flags_stuv.md#tis_recruited) · `data/dialogues/recruit_tis.json:41`
-- 대화 [recruit_tis_camp/join](../04_Dialogue_Database/recruit_tis_camp.md#node-join) 「무서워서 못 살겠네. 가자.」 → [`tis_recruited`](../10_World_State_and_Flags/flags_stuv.md#tis_recruited) · `data/dialogues/recruit_tis_camp.json:66`
+- 대화 [recruit_tis_camp/join](../04_Dialogue_Database/recruit_tis_camp.md#node-join) 「그 솥, 다 저으면 같이 가자.」 → [`tis_recruited`](../10_World_State_and_Flags/flags_stuv.md#tis_recruited) · `data/dialogues/recruit_tis_camp.json:66`
+- 대화 [tis_road/join](../04_Dialogue_Database/tis_road.md#node-join) 「그냥 '같이 가자' 하면 돼.」 (조건 [마음이 기욺(호감 +2 이상): tis]) → [`tis_recruited`](../10_World_State_and_Flags/flags_stuv.md#tis_recruited) · `data/dialogues/tis_road.json:35`
+- 대화 [tis_road/join_price](../04_Dialogue_Database/tis_road.md#node-join_price) 「값은 나중에 정하자. 가자.」 (조건 [마음이 기욺(호감 +2 이상): tis]) → [`tis_recruited`](../10_World_State_and_Flags/flags_stuv.md#tis_recruited) · `data/dialogues/tis_road.json:36`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 동료 영입: 티스 마르로우
-- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, talk, x_erase, x_rite, x_walk
 
 ### tis_fled
 
@@ -160,8 +156,10 @@ flowchart TD
 
 조건: 깃발 `tis_fled_toll`
 
-- 대화 [recruit_tis/exposed](../04_Dialogue_Database/recruit_tis.md#node-exposed) 「(산적들에게) 어이, 너희 점쟁이가 자루에 손을 대는데.」 (조건 `tis_not_bandit`) → [`tis_fled_toll`](../10_World_State_and_Flags/flags_stuv.md#tis_fled_toll) · `data/dialogues/recruit_tis.json:40`
-- 시뮬레이션에서 켜짐: solo
+- 대화 [recruit_tis/coerced](../04_Dialogue_Database/recruit_tis.md#node-coerced) 「우리랑 가. 싫으면 지금 여기서 크게 말할게.」 (위협(매력) DC 12 성공) → [`tis_fled_toll`](../10_World_State_and_Flags/flags_stuv.md#tis_fled_toll) · `data/dialogues/recruit_tis.json:345`
+- 대화 [recruit_tis/exposed](../04_Dialogue_Database/recruit_tis.md#node-exposed) 「(산적들에게) 어이, 너희 점쟁이가 자루에 손을 대는데.」 → [`tis_fled_toll`](../10_World_State_and_Flags/flags_stuv.md#tis_fled_toll) · `data/dialogues/recruit_tis.json:433`
+- 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 동료 관계(본 일의 표식): 잔혹(`cruelty`)
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, x_erase, x_rite, x_walk
 
 ### bluff
 
@@ -172,7 +170,7 @@ flowchart TD
 조건: 깃발 `tower_bluff`
 
 - 대화 [bandit_toll/scared_pass](../04_Dialogue_Database/bandit_toll.md#node-scared_pass) 「탑의 두목이 우리를 불렀어. 늦으면 네 탓이라고 전할게.」 (조건 `fears_captain`; 기만(매력) DC 12 성공) → [`tower_bluff`](../10_World_State_and_Flags/flags_stuv.md#tower_bluff) · `data/dialogues/bandit_toll.json:20`
-- 시뮬레이션에서 켜짐: side
+- 시뮬레이션에서 켜짐: min, side
 
 ### toll_cleared
 
@@ -182,7 +180,7 @@ flowchart TD
 
 조건: 구역 정리 `toll`
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 다리 통행소 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:toll` · `data/maps/ashbrook_vale.json:687`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 다리 통행소 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:toll` · `data/maps/ashbrook_vale.json:731`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 구역 정리 경험치
 
 ### tower_dismissed
@@ -226,7 +224,7 @@ flowchart TD
 
 조건: 구역 정리 `tower`
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 무너진 감시탑 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:tower` · `data/maps/ashbrook_vale.json:682`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 무너진 감시탑 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:tower` · `data/maps/ashbrook_vale.json:725`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 구역 정리 경험치
 
 ## 닫히는 조건
@@ -235,7 +233,9 @@ flowchart TD
 
 | 먼저 켜지면 | 더는 켤 수 없는 것 |
 |---|---|
+| [`tis_at_march`](../10_World_State_and_Flags/flags_stuv.md#tis_at_march) | `tis_fled_toll`, `tis_not_bandit` |
 | [`tis_fled_toll`](../10_World_State_and_Flags/flags_stuv.md#tis_fled_toll) | `tis_not_bandit` |
+| [`tis_recruited`](../10_World_State_and_Flags/flags_stuv.md#tis_recruited) | `tis_fled_toll`, `tis_not_bandit` |
 
 ## 결과가 바꾸는 것
 
@@ -249,14 +249,16 @@ flowchart TD
 
 **`tis_recruited`** (단계 tis)
 
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 퀘스트 [마지막 인사](../05_Quest_Database/cq_tis.md) — 퀘스트 시작
 - 에필로그 `tis` — 에필로그 묶음 tis
 
 **`tis_fled_toll`** (단계 tis_fled)
 
+- 대화 [recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md) — 시작 노드 갈림(ahead)(꺼져 있어야 함)
+- 대화 [recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md) — 시작 노드 갈림(stranger)(꺼져 있어야 함)
 - [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`) — 인물·적 등장 조건
 
 **`tower_bluff`** (단계 bluff)
 

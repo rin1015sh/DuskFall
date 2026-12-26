@@ -3,7 +3,7 @@ extends SceneTree
 ##   godot --headless --path <게임 폴더> -s <이 파일> -- --out=<파일> --part=i/n
 ## 갈래마다: ①조건을 채우지 않았을 때 보이는가 ②깃발 조건을 채웠을 때 보이는가 ③골랐을 때 도착 노드·바뀐 것.
 ## 판정은 주사위를 20/1로 정해 성공·실패를 둘 다 돌린다.
-const COMP := {"isern": ["fallen_watch", "isern"], "torvan": ["fallen_watch", "torvan"], "bruna": ["ashbrook_vale", "bruna"], "tis": ["ashbrook_vale", "tis"],
+const COMP := {"isern": ["ashbrook_vale", "isern"], "torvan": ["ashbrook_vale", "torvan"], "bruna": ["ashbrook_vale", "bruna"], "tis": ["ashbrook_vale", "tis"],
 	"leonic": ["vartan_march", "leonic"], "orso": ["vartan_march", "orso"], "sayra": ["camp", "sayra"], "iren": ["house_of_evening", "iren"]}
 const HARD := ["recruit", "leave_party", "travel", "hostile", "names_rite", "camp_revive", "law", "pocket", "pacify", "brand", "result_flags", "weaken"]
 var _done := false
@@ -37,6 +37,9 @@ func _process(_d: float) -> bool:
 		for s: Dictionary in db.get_entry("map", m).get("spawns", []):
 			if s.has("dialogue") and not where.has(s["dialogue"]):
 				where[s["dialogue"]] = [m, s["id"]]
+			for po: Dictionary in s.get("posts", []):
+				if po.has("dialogue") and not where.has(po["dialogue"]):
+					where[po["dialogue"]] = [m, s["id"]]
 	var res := []
 	var ids: Array = db.ids("dialogue")
 	# 같은 맵끼리 모아 세계를 다시 짓는 수를 줄인다

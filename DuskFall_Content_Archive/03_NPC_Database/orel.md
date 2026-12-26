@@ -19,8 +19,8 @@
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 
 - 대화: `calledan_factions` — greet → ashcloak(`act3_with_ashcloak`, `!dead_marok`) / **ashcloak_heir**(마로크가 죽었으면 — 늙은 기사가 단장의 약속을 지킨다, 같은 플래그) / house(`act3_with_house`, `!dead_serei`) / **house_heir**(세레이가 죽었으면 오렐이 원장의 열쇠로 — 같은 플래그) / house_seized / osrel(`observatory_calmed` + alone, `!dead_osrel`) / alone. (2026-12-15: 죽은 지도자가 다시 나오지 않게 함) `docs/story/03_act3.md:106`
-- 계기: 오렐 수사 클릭 `docs/story/01_act1.md:381`
-- 등장: 오렐 수사(인간 priest_acolyte, friendly, 세력 `house`), 이렌 콜(아스트란 팔라딘 — 입구 경비, indifferent, 세력 `house` — 이 장면에선 말 걸면 "수사님께 말씀하세요." 한 줄) `docs/story/01_act1.md:383`
+- 계기: 오렐 수사 클릭 `docs/story/01_act1.md:383`
+- 등장: 오렐 수사(인간 priest_acolyte, friendly, 세력 `house`), 이렌 콜(아스트란 팔라딘 — 입구 경비, indifferent, 세력 `house` — 이 장면에선 말 걸면 "수사님께 말씀하세요." 한 줄) `docs/story/01_act1.md:385`
 - 악: 오렐 수사(상점 `shop_house` — 저녁의 집 물품: 마비·수면 계열 소모품), 수사들 `docs/story/02_act2.md:98`
 - 오렐: "다시 뵙네요. 저녁은 기다린다고 했지요." / "We meet again. I said the evening waits." `docs/story/02_act2.md:103`
 

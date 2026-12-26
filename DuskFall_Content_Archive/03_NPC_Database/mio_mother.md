@@ -18,9 +18,9 @@
 
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 
-- 장소: `vartan_march` 캠프 / 미오의 천막 `docs/story/companions.md:304`
-- 계기: 미오의 어머니 클릭 `docs/story/companions.md:305`
-- 등장: 미오(인간 아이, 열병), 미오의 어머니(friendly) `docs/story/companions.md:307`
+- 장소: `vartan_march` 캠프 / 미오의 천막 `docs/story/companions.md:307`
+- 계기: 미오의 어머니 클릭 `docs/story/companions.md:308`
+- 등장: 미오(인간 아이, 열병), 미오의 어머니(friendly) `docs/story/companions.md:310`
 
 **놓인 자리와 등장 조건**
 

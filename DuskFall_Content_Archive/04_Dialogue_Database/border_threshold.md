@@ -55,9 +55,9 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | [토르방] (벽 앞에 멈춰 선 토르방 곁으로 간다) | [동행: torvan] | → [torvan](#node-torvan) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `29` |
+| 1 | [토르방] (벽 앞에 멈춰 선 토르방 곁으로 간다) | [동행: torvan] | → [torvan](#node-torvan) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `29` |
 | 2 | 넘는다. 남은 일은 여기 두고 간다. | — | → [cross](#node-cross) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, leave, min, min_fight, side, side_fight, solo) · 엔진 실행 | `39` |
-| 3 | 아직이다. | — | → [wait](#node-wait) | 구현 완료 — 줄거리 시뮬레이션(dead, solo) · 엔진 실행 | `46` |
+| 3 | 아직이다. | — | → [wait](#node-wait) | 구현 완료 — 줄거리 시뮬레이션(solo) · 엔진 실행 | `46` |
 
 ### node torvan
 
@@ -68,7 +68,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 같이 넘어가요. 돌아올 길이 없어도. | — | → [cross](#node-cross) | 구현 완료 — 줄거리 시뮬레이션(black, fight, king, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `62` |
-| 2 | 조금만 더 있다 가요. | — | → [wait](#node-wait) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `69` |
+| 2 | 조금만 더 있다 가요. | — | → [wait](#node-wait) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `69` |
 
 ### node cross
 

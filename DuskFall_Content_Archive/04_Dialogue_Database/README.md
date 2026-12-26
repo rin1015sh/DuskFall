@@ -1,6 +1,6 @@
 # 대화 데이터베이스
 
-대화 216개, 노드 1492개, 선택지 2029개(조건 458, 판정 186), 끝 노드 481개. 대사는 원본 그대로이며 `[shout]` 같은 표시도 원본의 연출 표시다. 영어 원문은 `dialogues.json`·CSV·탐색기에 있다.
+대화 226개, 노드 1645개, 선택지 2340개(조건 583, 판정 201), 끝 노드 528개. 대사는 원본 그대로이며 `[shout]` 같은 표시도 원본의 연출 표시다. 영어 원문은 `dialogues.json`·CSV·탐색기에 있다.
 
 파일: [dialogues.json](dialogues.json) · [dialogue_nodes.csv](dialogue_nodes.csv) · [dialogue_options.csv](dialogue_options.csv)
 
@@ -43,10 +43,17 @@
 | [bandit_toll](../04_Dialogue_Database/bandit_toll.md) | 통행소 산적 | [통행소 산적](../03_NPC_Database/ashbrook_vale__toll_boss.md) | 10 | 9 | 4 | 7 | 구현 완료 |
 | [beast_farm_wolves](../04_Dialogue_Database/beast_farm_wolves.md) | 귀가 찢긴 늑대 | [귀가 찢긴 늑대](../03_NPC_Database/_voices.md#voicebeast_farm_wolves) | 6 | 7 | 1 | 4 | 구현 완료 |
 | [beast_grove_spiders](../04_Dialogue_Database/beast_grove_spiders.md) | 알을 품은 거미 | [알을 품은 거미](../03_NPC_Database/_voices.md#voicebeast_grove_spiders) | 5 | 6 | 1 | 3 | 구현 완료 |
+| [dead_caravan](../04_Dialogue_Database/dead_caravan.md) | 죽은 마부 | [죽은 마부](../03_NPC_Database/_voices.md#voicedead_caravan) | 5 | 7 | 0 | 1 | 구현 완료 |
 | [dead_trapper](../04_Dialogue_Database/dead_trapper.md) | 거미줄에 싸인 덫꾼 | [거미줄에 싸인 덫꾼](../03_NPC_Database/_voices.md#voicedead_trapper) | 5 | 7 | 0 | 1 | 구현 완료 |
+| [dying_merchant](../04_Dialogue_Database/dying_merchant.md) | 쓰러진 상인 하몬 | [쓰러진 상인 하몬](../03_NPC_Database/hamon.md) | 7 | 11 | 0 | 1 | 구현 완료 |
+| [goblin_toll](../04_Dialogue_Database/goblin_toll.md) | 고블린 두목 그루샥 | [회색귀 두목 그루샥](../03_NPC_Database/grushak.md), [goblin_a](../03_NPC_Database/test_arena__goblin_a.md) | 17 | 21 | 4 | 9 | 구현 완료 |
 | [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md) | 이야기꾼 니브 | [이야기꾼 니브](../03_NPC_Database/hollow_boss.md) | 15 | 22 | 6 | 5 | 구현 완료 |
-| [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) | 브루나 오스케 | [브루나 오스케](../03_NPC_Database/bruna.md) | 13 | 20 | 3 | 5 | 구현 완료 |
-| [recruit_tis](../04_Dialogue_Database/recruit_tis.md) | 점쟁이 티스 | [티스 마르로우](../03_NPC_Database/tis.md) | 15 | 18 | 2 | 8 | 구현 완료 |
+| [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) | 브루나 오스케 | [브루나 오스케](../03_NPC_Database/bruna.md) | 22 | 45 | 3 | 6 | 구현 완료 |
+| [recruit_isern](../04_Dialogue_Database/recruit_isern.md) | 이세른 몰라스 | [이세른 몰라스](../03_NPC_Database/isern.md) | 17 | 42 | 2 | 3 | 구현 완료 |
+| [recruit_tis](../04_Dialogue_Database/recruit_tis.md) | 점쟁이 티스 | [티스 마르로우](../03_NPC_Database/tis.md) | 18 | 25 | 2 | 9 | 구현 완료 |
+| [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) | 토르방 하르크 | [토르방 하르크](../03_NPC_Database/torvan.md) | 20 | 29 | 2 | 5 | 구현 완료 |
+| [tis_road](../04_Dialogue_Database/tis_road.md) | 티스 마르로우 | [티스 마르로우](../03_NPC_Database/tis.md) | 10 | 14 | 1 | 4 | 구현 완료 |
+| [torvan_graves](../04_Dialogue_Database/torvan_graves.md) | 토르방 하르크 | [토르방 하르크](../03_NPC_Database/torvan.md) | 14 | 20 | 1 | 6 | 구현 완료 |
 | [tower_captain](../04_Dialogue_Database/tower_captain.md) | 두목 하르트 벤 | [두목 하르트 벤](../03_NPC_Database/tower_captain.md) | 10 | 17 | 3 | 4 | 구현 완료 |
 | [vartan_recruiter](../04_Dialogue_Database/vartan_recruiter.md) | 감독관 브렉 | [감독관 브렉](../03_NPC_Database/ashbrook_vale__brek.md) | 5 | 7 | 0 | 1 | 구현 완료 |
 
@@ -87,7 +94,9 @@
 | 대화 | 화자 | 인물 | 노드 | 선택지 | 판정 | 끝 | 상태 |
 |---|---|---|---|---|---|---|---|
 | [camp_keeper](../04_Dialogue_Database/camp_keeper.md) | 캠프지기 우르사 | [캠프지기 우르사](../03_NPC_Database/camp__camp_keeper.md) | 5 | 5 | 0 | 3 | 구현 완료 |
-| [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) | 사이라 벨 | [사이라 벨](../03_NPC_Database/sayra.md) | 7 | 10 | 0 | 2 | 구현 완료 |
+| [recruit_iren_camp](../04_Dialogue_Database/recruit_iren_camp.md) | 이렌 콜 | [이렌 콜](../03_NPC_Database/iren.md) | 9 | 15 | 0 | 5 | 구현 완료 |
+| [recruit_orso_camp](../04_Dialogue_Database/recruit_orso_camp.md) | 오르소 케인 | [오르소 케인](../03_NPC_Database/orso.md) | 10 | 15 | 0 | 4 | 구현 완료 |
+| [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) | 사이라 벨 | [사이라 벨](../03_NPC_Database/sayra.md) | 14 | 21 | 0 | 5 | 구현 완료 |
 | [rine_camp](../04_Dialogue_Database/rine_camp.md) | 리네 | [리네](../03_NPC_Database/rine.md) | 5 | 4 | 0 | 3 | 구현 완료 |
 
 ## 종골
@@ -114,16 +123,7 @@
 | [beast_den_alpha](../04_Dialogue_Database/beast_den_alpha.md) | 굴의 어미 | [굴의 어미](../03_NPC_Database/_voices.md#voicebeast_den_alpha) | 7 | 7 | 2 | 5 | 구현 완료 |
 | [dead_courier_talk](../04_Dialogue_Database/dead_courier_talk.md) | 엎어진 전령 | [엎어진 전령](../03_NPC_Database/_voices.md#voicedead_courier_talk) | 5 | 7 | 0 | 1 | 구현 완료 |
 | [kiln_couple](../04_Dialogue_Database/kiln_couple.md) | 숯쟁이 부부 | [숯쟁이 도반](../03_NPC_Database/ember_road__kiln_man.md), [숯쟁이 메라](../03_NPC_Database/ember_road__kiln_wife.md) | 10 | 14 | 1 | 3 | 구현 완료 |
-| [recruit_isern](../04_Dialogue_Database/recruit_isern.md) | 이세른 몰라스 | [이세른 몰라스](../03_NPC_Database/isern.md) | 10 | 13 | 2 | 5 | 구현 완료 |
-
-## 무너진 초소
-
-| 대화 | 화자 | 인물 | 노드 | 선택지 | 판정 | 끝 | 상태 |
-|---|---|---|---|---|---|---|---|
-| [dead_caravan](../04_Dialogue_Database/dead_caravan.md) | 죽은 마부 | [죽은 마부](../03_NPC_Database/_voices.md#voicedead_caravan) | 5 | 7 | 0 | 1 | 구현 완료 |
-| [dying_merchant](../04_Dialogue_Database/dying_merchant.md) | 쓰러진 상인 하몬 | [쓰러진 상인 하몬](../03_NPC_Database/hamon.md) | 5 | 7 | 0 | 1 | 구현 완료 |
-| [goblin_toll](../04_Dialogue_Database/goblin_toll.md) | 고블린 두목 그루샥 | [회색귀 두목 그루샥](../03_NPC_Database/grushak.md), [goblin_a](../03_NPC_Database/test_arena__goblin_a.md) | 17 | 21 | 4 | 9 | 구현 완료 |
-| [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) | 토르방 하르크 | [토르방 하르크](../03_NPC_Database/torvan.md) | 11 | 14 | 3 | 5 | 구현 완료 |
+| [recruit_isern_wagon](../04_Dialogue_Database/recruit_isern_wagon.md) | 이세른 몰라스 | [이세른 몰라스](../03_NPC_Database/isern.md) | 7 | 11 | 0 | 3 | 구현 완료 |
 
 ## 해시계탑
 
@@ -266,6 +266,14 @@
 | [sw_warden](../04_Dialogue_Database/sw_warden.md) | 별심장 파수 | [별심장 파수](../03_NPC_Database/heart_warden.md) | 4 | 6 | 1 | 1 | 구현 완료 |
 | [sw_yug](../04_Dialogue_Database/sw_yug.md) | 시계지기 유그 | [시계지기 유그](../03_NPC_Database/yug.md) | 9 | 17 | 0 | 0 | 구현 완료 |
 
+## 초소 지하 감방
+
+| 대화 | 화자 | 인물 | 노드 | 선택지 | 판정 | 끝 | 상태 |
+|---|---|---|---|---|---|---|---|
+| [tc_tis](../04_Dialogue_Database/tc_tis.md) | 옆방의 하플링 | [티스 마르로우](../03_NPC_Database/tis.md) | 9 | 42 | 7 | 2 | 부분 구현 |
+| [tc_tis_exit](../04_Dialogue_Database/tc_tis_exit.md) | 티스 | [티스 마르로우](../03_NPC_Database/tis.md) | 6 | 9 | 3 | 3 | 구현 완료 |
+| [tc_trapped](../04_Dialogue_Database/tc_trapped.md) | 코린과 베사 | [들보에 깔린 남자](../03_NPC_Database/tc_corin.md), [돌을 파내는 아이](../03_NPC_Database/tithe_cells__bessa.md) | 6 | 8 | 2 | 4 | 구현 완료 |
+
 ## 바르탄 영지
 
 | 대화 | 화자 | 인물 | 노드 | 선택지 | 판정 | 끝 | 상태 |
@@ -273,14 +281,16 @@
 | [border_threshold](../04_Dialogue_Database/border_threshold.md) | 황혼 경계 | — | 4 | 5 | 0 | 2 | 구현 완료 |
 | [bruna_mio](../04_Dialogue_Database/bruna_mio.md) | 미오의 어머니 | [미오의 어머니](../03_NPC_Database/mio_mother.md) | 10 | 6 | 2 | 7 | 구현 완료 |
 | [house_outpost](../04_Dialogue_Database/house_outpost.md) | 오렐 수사 | [오렐 수사](../03_NPC_Database/orel.md) | 8 | 13 | 0 | 1 | 구현 완료 |
-| [iren_convoy](../04_Dialogue_Database/iren_convoy.md) | 이렌 콜 | [이렌 콜](../03_NPC_Database/iren.md) | 4 | 5 | 0 | 2 | 구현 완료 |
+| [iren_convoy](../04_Dialogue_Database/iren_convoy.md) | 이렌 콜 | [이렌 콜](../03_NPC_Database/iren.md) | 6 | 9 | 0 | 2 | 구현 완료 |
 | [iren_tithe](../04_Dialogue_Database/iren_tithe.md) | 이렌 콜 | [이렌 콜](../03_NPC_Database/iren.md) | 5 | 4 | 1 | 3 | 구현 완료 |
 | [orso_relics](../04_Dialogue_Database/orso_relics.md) | 오르소 케인 | [오르소 케인](../03_NPC_Database/orso.md) | 5 | 5 | 0 | 3 | 구현 완료 |
-| [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) | 레오닉 바르탄 | [레오닉 바르탄](../03_NPC_Database/leonic.md) | 6 | 8 | 0 | 2 | 구현 완료 |
-| [recruit_orso](../04_Dialogue_Database/recruit_orso.md) | 오르소 케인 | [오르소 케인](../03_NPC_Database/orso.md) | 7 | 10 | 0 | 2 | 구현 완료 |
-| [recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md) | 티스 마르로우 | [티스 마르로우](../03_NPC_Database/tis.md) | 4 | 4 | 0 | 2 | 구현 완료 |
+| [recruit_bruna_camp](../04_Dialogue_Database/recruit_bruna_camp.md) | 브루나 오스케 | [브루나 오스케](../03_NPC_Database/bruna.md) | 9 | 14 | 0 | 4 | 구현 완료 |
+| [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) | 레오닉 바르탄 | [레오닉 바르탄](../03_NPC_Database/leonic.md) | 23 | 43 | 1 | 7 | 구현 완료 |
+| [recruit_orso](../04_Dialogue_Database/recruit_orso.md) | 오르소 케인 | [오르소 케인](../03_NPC_Database/orso.md) | 9 | 12 | 0 | 3 | 구현 완료 |
+| [recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md) | 티스 마르로우 | [티스 마르로우](../03_NPC_Database/tis.md) | 8 | 14 | 0 | 2 | 구현 완료 |
+| [recruit_torvan_march](../04_Dialogue_Database/recruit_torvan_march.md) | 토르방 하르크 | [토르방 하르크](../03_NPC_Database/torvan.md) | 9 | 15 | 0 | 3 | 구현 완료 |
 | [tis_ida](../04_Dialogue_Database/tis_ida.md) | 과부 이다 | [과부 이다](../03_NPC_Database/ida.md) | 8 | 5 | 0 | 6 | 구현 완료 |
-| [tithe_night](../04_Dialogue_Database/tithe_night.md) | 오드릭 바르탄 | [오드릭 바르탄](../03_NPC_Database/odric.md) | 16 | 24 | 5 | 5 | 구현 완료 |
+| [tithe_night](../04_Dialogue_Database/tithe_night.md) | 오드릭 바르탄 | [오드릭 바르탄](../03_NPC_Database/odric.md) | 18 | 30 | 6 | 5 | 구현 완료 |
 | [torvan_bors](../04_Dialogue_Database/torvan_bors.md) | 보르스 데일 | [보르스 데일](../03_NPC_Database/bors.md) | 12 | 12 | 1 | 6 | 구현 완료 |
 
 ## 바르탄, 먹힌 뒤

@@ -14,7 +14,7 @@
 | 거래 | 없음 |
 | 죽을 수 있는가 | 생물로 배치되어 공격할 수 있다(중립이면 범죄로 처리 — `scripts/rules/law.gd`). 죽음을 기억하는 깃발은 없다. |
 | 관련 퀘스트 | 없음 |
-| 실행 확인 | 줄거리 시뮬레이션 black, fight, king, seat, talk, x_erase, x_rite |
+| 실행 확인 | 줄거리 시뮬레이션 fight, king, seat, talk, x_erase, x_rite |
 
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 

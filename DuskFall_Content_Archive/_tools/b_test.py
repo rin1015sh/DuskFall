@@ -6,7 +6,7 @@ TYPES = [('MP', '01_main_path', '본편 전체 진행'), ('DB', '02_dialogue_bra
          ('UC', '07_unmet_conditions', '조건을 채우지 못했을 때'), ('SK', '08_skipped_content', '퀘스트를 미루거나 건너뛸 때'), ('MX', '09_combined_branches', '여러 분기가 겹칠 때'), ('EN', '10_endings', '결말')]
 SIMD = os.path.join(ARC, '13_Raw_Data', 'sim')
 LEVEL = {}
-STAND = {'isern': ['fallen_watch', 'ember_road'], 'torvan': ['fallen_watch', 'vartan_march'], 'bruna': ['ashbrook_vale', 'vartan_march'], 'tis': ['ashbrook_vale', 'vartan_march'], 'leonic': ['vartan_march'], 'orso': ['vartan_march'], 'iren': ['house_of_evening', 'vartan_march'], 'sayra': ['camp']}
+STAND = {'isern': ['ashbrook_vale', 'ember_road'], 'torvan': ['ashbrook_vale', 'vartan_march'], 'bruna': ['ashbrook_vale', 'vartan_march'], 'tis': ['ashbrook_vale', 'vartan_march'], 'leonic': ['vartan_march'], 'orso': ['vartan_march'], 'iren': ['vartan_march', 'house_of_evening', 'camp'], 'sayra': ['camp']}
 ROUTE_KO = {'talk': '말로 푼다', 'fight': '모두 싸운다', 'min': '꼭 지나야 하는 곳만, 말로', 'min_fight': '꼭 지나야 하는 곳만, 싸워서', 'side': '여섯 지역을 말로', 'side_fight': '여섯 지역을 싸워서', 'solo': '동료 없이', 'leave': '동료가 떠난다', 'king': '왕의 편에 선다', 'seat': '왕의 자리에 앉는다', 'alt': '브루나·티스·레오닉과', 'black': '오드릭을 협박한다', 'dead': '토르방과 이세른이 죽은 채로', 'x_rite': '의식을 고쳐 쓴다', 'x_walk': '탑을 떠난다', 'x_erase': '해를 쥐고 끝을 지운다'}
 
 
@@ -179,7 +179,7 @@ def main_path(c, S, F):
         s = S[b]
         maps, seq = route_rows(c, s)
         L = ['%s(레벨 %d)' % (c.db.map_name(m), r['level']) for m, r in [(r['map'], r) for r in s['rows'] if r['when'] == 'arrive']]
-        test(c, 'MP', purpose='%s (경로 %s)' % (ROUTE_KO[b], b), start='새 게임. 무너진 초소, 1레벨', command='godot --path . -- --map=fallen_watch --create=0 --debug=1', need=['동료: ' + ('받지 않는다' if b == 'solo' else '아래 표에서 합류하는 동료')], actions=['맵 차례: ' + ' → '.join(L), '이기는 전투 %d번: %s' % (len(s['fights']), '; '.join(fight_ko(c, x) for x in s['fights']))],
+        test(c, 'MP', purpose='%s (경로 %s)' % (ROUTE_KO[b], b), start='새 게임. 초소 지하 감방, 1레벨, 혼자', command='godot --path . -- --map=tithe_cells --create=0 --debug=1', need=['동료: ' + ('받지 않는다' if b == 'solo' else '아래 표에서 합류하는 동료')], actions=['맵 차례: ' + ' → '.join(L), '이기는 전투 %d번: %s' % (len(s['fights']), '; '.join(fight_ko(c, x) for x in s['fights']))],
              choices=['[%s](routes/%s.md)에 대화마다 고를 말을 차례대로 적었다' % (b, b)], expect=['끝까지 막힘 없이 간다', '에필로그 장면: ' + s['end'].replace('에필로그: ', '')], state=(['이 경로에서 처음 확인하는 큰 결과: ' + ', '.join('`%s`' % f for f in g)] if g else []) + ['켜진 깃발 %d개. 전체는 `13_Raw_Data/sim/%s.json`' % (len(s['flags']), b)],
              follow=['결말 시험 EN'], on_fail=['경로 문서에서 처음 어긋난 대화를 찾고 그 대화 문서의 조건을 본다'], source=['13_Raw_Data/sim/%s.json' % b], engine='엔진 통주행에서 막힘과 이상 %d건' % len(s['bugs']))
 
@@ -224,7 +224,7 @@ def quests(c, F):
                     how.append('켜는 곳이 없음(문제 감사 참고): `%s`' % x['flag'])
             rows.append('%s `%s` 「%s」: %s' % ('완료' if s['completes'] else '실패', s['id'], md(ko(s['text'])[:60]), ' / '.join(how)))
             st += ['`%s`' % x['flag'] for x in s['flags'] if not x['neg']]
-        m = collections.Counter(maps).most_common(1)[0][0] if maps else 'fallen_watch'
+        m = collections.Counter(maps).most_common(1)[0][0] if maps else 'tithe_cells'
         starts = [plain_prod(c, p) for x in q['start'] for p in x['producers'][:2]][:4]
         test(c, 'QA', purpose='%s: 끝나는 길 %d가지' % (ko(q['name']), len(ends)), start='퀘스트가 시작된 상태. 시작하는 곳: ' + ' / '.join(starts), command=start_cmd(c, m, [], []), need=['첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다'], actions=rows, choices=['정확한 말은 %s의 단계 표와 흐름도에 있다' % c.link('quest', q['id'], F)],
              expect=['일지에 그 단계의 글이 나오고 퀘스트가 끝난 것으로 옮겨간다', '보상: ' + ('; '.join(q['rewards_ko']) if q.get('rewards_ko') else '퀘스트 문서의 보상 표')], state=['다음 가운데 고른 길의 것만 켜진다: ' + ', '.join(dict.fromkeys(st))], follow=['이어지는 퀘스트: ' + ', '.join(c.link('quest', x, F) for x in list(q['related_quests'])[:6])] if q['related_quests'] else ['없음'],
@@ -358,7 +358,7 @@ def skipped(c, F):
         m = 'amber_fields' if f != 'act3_started' else 'calledan'
         test(c, 'SK', purpose='%s 닫히는 것과 새로 열리는 것' % t, start='앞의 곁가지 퀘스트를 하나도 하지 않은 상태', command=start_cmd(c, m, [f], []), need=['비교를 위해 넘어가기 전에 저장'], actions=['넘어가게 하는 일: ' + ' / '.join(plain_prod(c, p) for p in ps[:3]), '넘어간 뒤 아래 자리를 확인한다.'], choices=['없음'],
              expect=['사라지거나 닫힌다: ' + c.ref_ko(u['ref'], F) for u in L[:25]] + (['그 밖의 %d곳' % (len(L) - 25)] if len(L) > 25 else []) + ['열린다: ' + c.ref_ko(u['ref'], F) for u in P[:12]] + (['그 밖의 %d곳' % (len(P) - 12)] if len(P) > 12 else []), state=['`%s` 켜짐' % f], follow=[c.link('flag', f, F)], on_fail=['각 자리의 `when`을 본다'], source=[p['at'] for p in ps[:3]], refs=['flag:' + f])
-    main = ['fallen_watch', 'ashbrook_vale', 'ember_road', 'vartan_march', 'amber_fields', 'calledan', 'gnomon']
+    main = ['tithe_cells', 'ashbrook_vale', 'ember_road', 'vartan_march', 'amber_fields', 'calledan', 'gnomon']
     skip = [m for m in b_flow.SPINE + b_flow.SIDE if m not in main]
     S = c.sims.get('min')
     for m in skip:

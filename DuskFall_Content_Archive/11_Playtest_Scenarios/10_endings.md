@@ -9,7 +9,7 @@
 | 테스트 ID | EN-001 |
 | 목적 | 에필로그 world/walked_freed |
 | 시작 조건 | 조건: (깃발 `act3_walked_away` 그리고 깃발 `house_kept_freed`) |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=flag,world_sun_set --epilogue=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=flag,world_sun_set --epilogue=1` |
 | 필요한 캐릭터·아이템 | 마지막 종 앞의 저장 하나로 여러 결말을 본다 |
 | 행동 | 위 명령으로 글만 먼저 본다.<br>다른 조건이 없을 때 나오는 장면이다. |
 | 대화 선택지 | [결말 흐름도](../09_Story_Flowcharts/endings.md)의 화살표를 따른다 |
@@ -27,7 +27,7 @@
 | 테스트 ID | EN-002 |
 | 목적 | 에필로그 world/walked |
 | 시작 조건 | 조건: 깃발 `act3_walked_away` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=flag,world_sun_set --epilogue=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=flag,world_sun_set --epilogue=1` |
 | 필요한 캐릭터·아이템 | 마지막 종 앞의 저장 하나로 여러 결말을 본다 |
 | 행동 | 위 명령으로 글만 먼저 본다.<br>다른 조건이 없을 때 나오는 장면이다. |
 | 대화 선택지 | [결말 흐름도](../09_Story_Flowcharts/endings.md)의 화살표를 따른다 |
@@ -45,7 +45,7 @@
 | 테스트 ID | EN-003 |
 | 목적 | 에필로그 world/player_night |
 | 시작 조건 | 조건: 깃발 `player_kept_endings` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=flag,world_sun_set --epilogue=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=flag,world_sun_set --epilogue=1` |
 | 필요한 캐릭터·아이템 | 마지막 종 앞의 저장 하나로 여러 결말을 본다 |
 | 행동 | 위 명령으로 글만 먼저 본다.<br>다른 조건이 없을 때 나오는 장면이다. |
 | 대화 선택지 | [결말 흐름도](../09_Story_Flowcharts/endings.md)의 화살표를 따른다 |
@@ -63,7 +63,7 @@
 | 테스트 ID | EN-004 |
 | 목적 | 에필로그 world/player_endless |
 | 시작 조건 | 조건: 깃발 `player_erased_endings` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=flag,world_sun_set --epilogue=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=flag,world_sun_set --epilogue=1` |
 | 필요한 캐릭터·아이템 | 마지막 종 앞의 저장 하나로 여러 결말을 본다 |
 | 행동 | 위 명령으로 글만 먼저 본다.<br>다른 조건이 없을 때 나오는 장면이다. |
 | 대화 선택지 | [결말 흐름도](../09_Story_Flowcharts/endings.md)의 화살표를 따른다 |
@@ -81,7 +81,7 @@
 | 테스트 ID | EN-005 |
 | 목적 | 에필로그 world/king_god |
 | 시작 조건 | 조건: 깃발 `act3_vesperon_caught_sun` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=flag,world_sun_set --epilogue=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=flag,world_sun_set --epilogue=1` |
 | 필요한 캐릭터·아이템 | 마지막 종 앞의 저장 하나로 여러 결말을 본다 |
 | 행동 | 위 명령으로 글만 먼저 본다.<br>다른 조건이 없을 때 나오는 장면이다. |
 | 대화 선택지 | [결말 흐름도](../09_Story_Flowcharts/endings.md)의 화살표를 따른다 |
@@ -99,7 +99,7 @@
 | 테스트 ID | EN-006 |
 | 목적 | 에필로그 world/gentle |
 | 시작 조건 | 조건: 깃발 `act3_rite_rewritten` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=flag,world_sun_set --epilogue=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=flag,world_sun_set --epilogue=1` |
 | 필요한 캐릭터·아이템 | 마지막 종 앞의 저장 하나로 여러 결말을 본다 |
 | 행동 | 위 명령으로 글만 먼저 본다.<br>다른 조건이 없을 때 나오는 장면이다. |
 | 대화 선택지 | [결말 흐름도](../09_Story_Flowcharts/endings.md)의 화살표를 따른다 |
@@ -117,7 +117,7 @@
 | 테스트 ID | EN-007 |
 | 목적 | 에필로그 world/shattered |
 | 시작 조건 | 조건: 깃발 `act3_gnomon_shattered` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=flag,world_sun_set --epilogue=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=flag,world_sun_set --epilogue=1` |
 | 필요한 캐릭터·아이템 | 마지막 종 앞의 저장 하나로 여러 결말을 본다 |
 | 행동 | 위 명령으로 글만 먼저 본다.<br>다른 조건이 없을 때 나오는 장면이다. |
 | 대화 선택지 | [결말 흐름도](../09_Story_Flowcharts/endings.md)의 화살표를 따른다 |
@@ -135,7 +135,7 @@
 | 테스트 ID | EN-008 |
 | 목적 | 에필로그 world/names_read |
 | 시작 조건 | 조건: (깃발 `act3_sun_set_free` 그리고 깃발 `act3_vesperon_yielded`) |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=flag,world_sun_set --epilogue=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=flag,world_sun_set --epilogue=1` |
 | 필요한 캐릭터·아이템 | 마지막 종 앞의 저장 하나로 여러 결말을 본다 |
 | 행동 | 위 명령으로 글만 먼저 본다.<br>다른 조건이 없을 때 나오는 장면이다. |
 | 대화 선택지 | [결말 흐름도](../09_Story_Flowcharts/endings.md)의 화살표를 따른다 |
@@ -153,7 +153,7 @@
 | 테스트 ID | EN-009 |
 | 목적 | 에필로그 world/sunset |
 | 시작 조건 | 조건: 깃발 `act3_sun_set_free` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=flag,world_sun_set --epilogue=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=flag,world_sun_set --epilogue=1` |
 | 필요한 캐릭터·아이템 | 마지막 종 앞의 저장 하나로 여러 결말을 본다 |
 | 행동 | 위 명령으로 글만 먼저 본다.<br>다른 조건이 없을 때 나오는 장면이다. |
 | 대화 선택지 | [결말 흐름도](../09_Story_Flowcharts/endings.md)의 화살표를 따른다 |
@@ -171,7 +171,7 @@
 | 테스트 ID | EN-010 |
 | 목적 | 에필로그 묶음 regions(장면 10개) |
 | 시작 조건 | 결말 직전. 묶음 조건: 없음 |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=world_sun_set --epilogue=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=world_sun_set --epilogue=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 장면마다 `--flags=`에 그 조건의 깃발을 더해 연다. |
 | 대화 선택지 | 없음 |
@@ -189,7 +189,7 @@
 | 테스트 ID | EN-011 |
 | 목적 | 에필로그 묶음 byroads(장면 12개) |
 | 시작 조건 | 결말 직전. 묶음 조건: 없음 |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=world_sun_set --epilogue=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=world_sun_set --epilogue=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 장면마다 `--flags=`에 그 조건의 깃발을 더해 연다. |
 | 대화 선택지 | 없음 |
@@ -207,7 +207,7 @@
 | 테스트 ID | EN-012 |
 | 목적 | 에필로그 묶음 torvan(장면 10개) |
 | 시작 조건 | 결말 직전. 묶음 조건: 깃발 `torvan_recruited` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=world_sun_set --epilogue=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=world_sun_set --epilogue=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 장면마다 `--flags=`에 그 조건의 깃발을 더해 연다. |
 | 대화 선택지 | 없음 |
@@ -225,7 +225,7 @@
 | 테스트 ID | EN-013 |
 | 목적 | 에필로그 묶음 tis(장면 7개) |
 | 시작 조건 | 결말 직전. 묶음 조건: 깃발 `tis_recruited` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=world_sun_set --epilogue=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=world_sun_set --epilogue=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 장면마다 `--flags=`에 그 조건의 깃발을 더해 연다. |
 | 대화 선택지 | 없음 |
@@ -243,7 +243,7 @@
 | 테스트 ID | EN-014 |
 | 목적 | 에필로그 묶음 isern(장면 9개) |
 | 시작 조건 | 결말 직전. 묶음 조건: 깃발 `isern_recruited` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=world_sun_set --epilogue=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=world_sun_set --epilogue=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 장면마다 `--flags=`에 그 조건의 깃발을 더해 연다. |
 | 대화 선택지 | 없음 |
@@ -261,7 +261,7 @@
 | 테스트 ID | EN-015 |
 | 목적 | 에필로그 묶음 bruna(장면 7개) |
 | 시작 조건 | 결말 직전. 묶음 조건: 깃발 `bruna_recruited` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=world_sun_set --epilogue=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=world_sun_set --epilogue=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 장면마다 `--flags=`에 그 조건의 깃발을 더해 연다. |
 | 대화 선택지 | 없음 |
@@ -279,7 +279,7 @@
 | 테스트 ID | EN-016 |
 | 목적 | 에필로그 묶음 leonic(장면 8개) |
 | 시작 조건 | 결말 직전. 묶음 조건: 깃발 `leonic_recruited` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=world_sun_set --epilogue=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=world_sun_set --epilogue=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 장면마다 `--flags=`에 그 조건의 깃발을 더해 연다. |
 | 대화 선택지 | 없음 |
@@ -297,7 +297,7 @@
 | 테스트 ID | EN-017 |
 | 목적 | 에필로그 묶음 sayra(장면 8개) |
 | 시작 조건 | 결말 직전. 묶음 조건: 깃발 `sayra_recruited` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=world_sun_set --epilogue=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=world_sun_set --epilogue=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 장면마다 `--flags=`에 그 조건의 깃발을 더해 연다. |
 | 대화 선택지 | 없음 |
@@ -315,7 +315,7 @@
 | 테스트 ID | EN-018 |
 | 목적 | 에필로그 묶음 orso(장면 8개) |
 | 시작 조건 | 결말 직전. 묶음 조건: 깃발 `orso_recruited` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=world_sun_set --epilogue=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=world_sun_set --epilogue=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 장면마다 `--flags=`에 그 조건의 깃발을 더해 연다. |
 | 대화 선택지 | 없음 |
@@ -333,7 +333,7 @@
 | 테스트 ID | EN-019 |
 | 목적 | 에필로그 묶음 iren(장면 12개) |
 | 시작 조건 | 결말 직전. 묶음 조건: (깃발 `iren_recruited` 또는 깃발 `iren_turned` 또는 깃발 `iren_freed_kept`) |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=world_sun_set --epilogue=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=world_sun_set --epilogue=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 장면마다 `--flags=`에 그 조건의 깃발을 더해 연다. |
 | 대화 선택지 | 없음 |
@@ -342,7 +342,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/epilogue.gd`의 고르는 차례를 본다 |
 | 원본 | `data/content/epilogue.json:128` |
-| 미리 돌려 본 결과 | 시뮬레이션 16개에서 나온 장면: iren_9 |
+| 미리 돌려 본 결과 | 시뮬레이션 16개에서 나온 장면: iren_1, iren_8, iren_9 |
 
 ## EN-020 에필로그 last/full
 
@@ -351,7 +351,7 @@
 | 테스트 ID | EN-020 |
 | 목적 | 에필로그 last/full |
 | 시작 조건 | 조건: 깃발 `act3_player_caught_sun` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=flag,world_sun_set --epilogue=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=flag,world_sun_set --epilogue=1` |
 | 필요한 캐릭터·아이템 | 마지막 종 앞의 저장 하나로 여러 결말을 본다 |
 | 행동 | 위 명령으로 글만 먼저 본다.<br>다른 조건이 없을 때 나오는 장면이다. |
 | 대화 선택지 | [결말 흐름도](../09_Story_Flowcharts/endings.md)의 화살표를 따른다 |
@@ -369,7 +369,7 @@
 | 테스트 ID | EN-021 |
 | 목적 | 에필로그 last/ash |
 | 시작 조건 | 조건: 깃발 `mark_ash_fallen` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=flag,world_sun_set --epilogue=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=flag,world_sun_set --epilogue=1` |
 | 필요한 캐릭터·아이템 | 마지막 종 앞의 저장 하나로 여러 결말을 본다 |
 | 행동 | 위 명령으로 글만 먼저 본다.<br>다른 조건이 없을 때 나오는 장면이다. |
 | 대화 선택지 | [결말 흐름도](../09_Story_Flowcharts/endings.md)의 화살표를 따른다 |
@@ -387,7 +387,7 @@
 | 테스트 ID | EN-022 |
 | 목적 | 에필로그 last/walked |
 | 시작 조건 | 조건: 깃발 `act3_walked_away` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=flag,world_sun_set --epilogue=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=flag,world_sun_set --epilogue=1` |
 | 필요한 캐릭터·아이템 | 마지막 종 앞의 저장 하나로 여러 결말을 본다 |
 | 행동 | 위 명령으로 글만 먼저 본다.<br>다른 조건이 없을 때 나오는 장면이다. |
 | 대화 선택지 | [결말 흐름도](../09_Story_Flowcharts/endings.md)의 화살표를 따른다 |
@@ -405,7 +405,7 @@
 | 테스트 ID | EN-023 |
 | 목적 | 에필로그 last/endless |
 | 시작 조건 | 조건: 깃발 `world_endless` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=flag,world_sun_set --epilogue=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=flag,world_sun_set --epilogue=1` |
 | 필요한 캐릭터·아이템 | 마지막 종 앞의 저장 하나로 여러 결말을 본다 |
 | 행동 | 위 명령으로 글만 먼저 본다.<br>다른 조건이 없을 때 나오는 장면이다. |
 | 대화 선택지 | [결말 흐름도](../09_Story_Flowcharts/endings.md)의 화살표를 따른다 |
@@ -423,7 +423,7 @@
 | 테스트 ID | EN-024 |
 | 목적 | 에필로그 last/scar |
 | 시작 조건 | 조건: 앞의 것이 모두 맞지 않을 때 |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=world_sun_set --epilogue=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=world_sun_set --epilogue=1` |
 | 필요한 캐릭터·아이템 | 마지막 종 앞의 저장 하나로 여러 결말을 본다 |
 | 행동 | 위 명령으로 글만 먼저 본다.<br>다른 조건이 없을 때 나오는 장면이다. |
 | 대화 선택지 | [결말 흐름도](../09_Story_Flowcharts/endings.md)의 화살표를 따른다 |

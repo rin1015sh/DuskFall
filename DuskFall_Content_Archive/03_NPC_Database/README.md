@@ -1,6 +1,6 @@
 # 인물 데이터베이스
 
-인물 128명(동료 8명 포함), 무리·이름 없는 인물 묶음 43개(129명), 사물·짐승·공용 화자 12개.
+인물 130명(동료 8명 포함), 무리·이름 없는 인물 묶음 49개(141명), 사물·짐승·공용 화자 12개.
 
 파일: [npcs.json](npcs.json) · [npcs.csv](npcs.csv) · [npc_lines.csv](npc_lines.csv) · [무리](_groups.md) · [사물·짐승·공용 화자](_voices.md)
 
@@ -10,14 +10,14 @@
 
 | 인물 | 세력 | 맵 | 대화 | 대사 노드 | 관련 퀘스트 | 적으로 나오나 | 상점 | 상태 |
 |---|---|---|---|---|---|---|---|---|
-| [티스 마르로우](../03_NPC_Database/tis.md) | — | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 5 | 41 | [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md), [마지막 인사](../05_Quest_Database/cq_tis.md) | 중립 | — | 구현 완료 |
-| [브루나 오스케](../03_NPC_Database/bruna.md) | `gn_chapel` | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [해시계탑](../02_World_and_Maps/gnomon.md), [올루네 사원](../02_World_and_Maps/olune_sanctum.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 7 | 46 | [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md), [반해 낙인](../05_Quest_Database/mq_halfsun.md), [잿개울의 치유사](../05_Quest_Database/mq_healer.md), [저녁의 집](../05_Quest_Database/mq_house_of_evening.md), [사당의 무덤](../05_Quest_Database/shrine_graves.md) | 중립 | — | 구현 완료 |
-| [사이라 벨](../03_NPC_Database/sayra.md) | `ashcloak`, `top_sayra` | [캠프](../02_World_and_Maps/camp.md), [언덕길](../02_World_and_Maps/ember_road.md), [해시계탑](../02_World_and_Maps/gnomon.md), [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | 8 | 67 | [놓은 손](../05_Quest_Database/cq_sayra.md), [재 망토](../05_Quest_Database/mq_ashcloak.md), [반해 낙인](../05_Quest_Database/mq_halfsun.md) | 적 | — | 구현 완료 |
-| [이세른 몰라스](../03_NPC_Database/isern.md) | — | [언덕길](../02_World_and_Maps/ember_road.md), [무너진 초소](../02_World_and_Maps/fallen_watch.md), [옛 천문관](../02_World_and_Maps/old_observatory.md) | 6 | 36 | [부치지 못한 편지](../05_Quest_Database/cq_isern.md), [일곱 닻](../05_Quest_Database/mq_seven_anchors.md), [감시탑의 비문](../05_Quest_Database/watch_inscription.md) | 중립 | — | 구현 완료 |
-| [토르방 하르크](../03_NPC_Database/torvan.md) | — | [무너진 초소](../02_World_and_Maps/fallen_watch.md), [일곱째 관문](../02_World_and_Maps/seventh_gate.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 8 | 66 | [일곱째 관문](../05_Quest_Database/cq_torvan.md), [새벽 조각](../05_Quest_Database/sq_dawn_shard.md) | 중립 | — | 부분 구현 |
-| [이렌 콜](../03_NPC_Database/iren.md) | `top_iren`, `house`, `iren`, `vartan` | [해시계탑](../02_World_and_Maps/gnomon.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 8 | 44 | [멈춘 숨](../05_Quest_Database/cq_iren.md) | 적 | — | 구현 완료 |
-| [레오닉 바르탄](../03_NPC_Database/leonic.md) | — | [바르탄 영지](../02_World_and_Maps/vartan_march.md), [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) | 6 | 42 | [등불 값](../05_Quest_Database/cq_leonic.md) | 중립 | — | 구현 완료 |
-| [오르소 케인](../03_NPC_Database/orso.md) | — | [왕도 칼레단](../02_World_and_Maps/calledan.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 7 | 46 | [입장료](../05_Quest_Database/cq_orso.md) | 중립 | — | 구현 완료 |
+| [토르방 하르크](../03_NPC_Database/torvan.md) | `hark` | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [일곱째 관문](../02_World_and_Maps/seventh_gate.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 10 | 98 | [일곱째 관문](../05_Quest_Database/cq_torvan.md), [새벽 조각](../05_Quest_Database/sq_dawn_shard.md), [열셋](../05_Quest_Database/torvan_thirteen.md) | 중립 | — | 부분 구현 |
+| [이세른 몰라스](../03_NPC_Database/isern.md) | — | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [언덕길](../02_World_and_Maps/ember_road.md), [옛 천문관](../02_World_and_Maps/old_observatory.md) | 7 | 50 | [부치지 못한 편지](../05_Quest_Database/cq_isern.md), [일곱 닻](../05_Quest_Database/mq_seven_anchors.md), [떼어 간 석 줄](../05_Quest_Database/watch_inscription.md) | 중립 | — | 구현 완료 |
+| [티스 마르로우](../03_NPC_Database/tis.md) | — | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [초소 지하 감방](../02_World_and_Maps/tithe_cells.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 8 | 73 | [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md), [마지막 인사](../05_Quest_Database/cq_tis.md), [밀가루 열일곱 자루](../05_Quest_Database/mq_cells.md) | 중립 | — | 부분 구현 |
+| [브루나 오스케](../03_NPC_Database/bruna.md) | `olune_shrine`, `gn_chapel` | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [해시계탑](../02_World_and_Maps/gnomon.md), [올루네 사원](../02_World_and_Maps/olune_sanctum.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 8 | 64 | [여섯 사람의 이름](../05_Quest_Database/bruna_six.md), [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md), [반해 낙인](../05_Quest_Database/mq_halfsun.md), [잿개울의 치유사](../05_Quest_Database/mq_healer.md), [저녁의 집](../05_Quest_Database/mq_house_of_evening.md), [사당의 무덤](../05_Quest_Database/shrine_graves.md) | 중립 | — | 구현 완료 |
+| [사이라 벨](../03_NPC_Database/sayra.md) | `ashcloak`, `top_sayra` | [캠프](../02_World_and_Maps/camp.md), [언덕길](../02_World_and_Maps/ember_road.md), [해시계탑](../02_World_and_Maps/gnomon.md), [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | 8 | 74 | [놓은 손](../05_Quest_Database/cq_sayra.md), [재 망토](../05_Quest_Database/mq_ashcloak.md), [반해 낙인](../05_Quest_Database/mq_halfsun.md) | 적 | — | 구현 완료 |
+| [이렌 콜](../03_NPC_Database/iren.md) | `top_iren`, `house`, `iren`, `vartan` | [캠프](../02_World_and_Maps/camp.md), [해시계탑](../02_World_and_Maps/gnomon.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 9 | 55 | [멈춘 숨](../05_Quest_Database/cq_iren.md) | 적 | — | 구현 완료 |
+| [오르소 케인](../03_NPC_Database/orso.md) | — | [왕도 칼레단](../02_World_and_Maps/calledan.md), [캠프](../02_World_and_Maps/camp.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 8 | 58 | [입장료](../05_Quest_Database/cq_orso.md) | 중립 | — | 구현 완료 |
+| [레오닉 바르탄](../03_NPC_Database/leonic.md) | — | [바르탄 영지](../02_World_and_Maps/vartan_march.md), [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) | 6 | 59 | [등불 값](../05_Quest_Database/cq_leonic.md), [점 찍힌 이름](../05_Quest_Database/leonic_roll.md) | 중립 | — | 구현 완료 |
 
 ## 인물
 
@@ -48,6 +48,8 @@
 | [셋째의 석상](../03_NPC_Database/keeper_third.md) | `garden_keepers` | [호박 정원](../02_World_and_Maps/amber_garden.md) | 0 | 0 | — | 적 | — | 구현 완료 |
 | [손자의 석상](../03_NPC_Database/keeper_grandson.md) | `garden_keepers` | [호박 정원](../02_World_and_Maps/amber_garden.md) | 0 | 0 | — | 적 | — | 구현 완료 |
 | [스승의 석상](../03_NPC_Database/keeper_teacher.md) | `garden_keepers` | [호박 정원](../02_World_and_Maps/amber_garden.md) | 0 | 0 | — | 적 | — | 구현 완료 |
+| [회색귀 두목 그루샥](../03_NPC_Database/grushak.md) | `road_goblins`, `greyears` | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) | 3 | 28 | [움푹 땅의 회색귀](../05_Quest_Database/ashbrook_hollow.md), [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md), [회색귀의 옛 굴](../05_Quest_Database/sq_greyear_warren.md), [어미버섯](../05_Quest_Database/sq_mother_cap.md) | 적 | — | 구현 완료 |
+| [쓰러진 상인 하몬](../03_NPC_Database/hamon.md) | — | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 1 | 7 | [반해 낙인](../05_Quest_Database/mq_halfsun.md), [잿개울의 치유사](../05_Quest_Database/mq_healer.md), [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) | 중립 | — | 구현 완료 |
 | [통행소 산적](../03_NPC_Database/ashbrook_vale__toll_boss.md) | `toll_bandits` | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 1 | 10 | [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md) | 적 | — | 구현 완료 |
 | [이야기꾼 니브](../03_NPC_Database/hollow_boss.md) | `hollow_goblins` | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 1 | 15 | [움푹 땅의 회색귀](../05_Quest_Database/ashbrook_hollow.md) | 적 | — | 구현 완료 |
 | [두목 하르트 벤](../03_NPC_Database/tower_captain.md) | `tower_bandits` | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 1 | 10 | [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md) | 적 | — | 구현 완료 |
@@ -56,7 +58,7 @@
 | [부원장 오스렐](../03_NPC_Database/osrel.md) | `mage_square`, `ob_calc` | [왕도 칼레단](../02_World_and_Maps/calledan.md), [옛 천문관](../02_World_and_Maps/old_observatory.md) | 1 | 3 | — | 적 | — | 구현 완료 |
 | [황혼 물든 마법사](../03_NPC_Database/calledan__calm_mage_0.md) | `mage_calm` | [왕도 칼레단](../02_World_and_Maps/calledan.md) | 1 | 1 | — | 중립 | — | 구현 완료 |
 | [점등인 카일렌 모르](../03_NPC_Database/lamplighter.md) | `gate_lamp` | [호박 평원](../02_World_and_Maps/amber_fields.md), [왕도 칼레단](../02_World_and_Maps/calledan.md) | 3 | 40 | [등불 값](../05_Quest_Database/cq_leonic.md), [해시계탑](../05_Quest_Database/mq_gnomon.md), [반해 낙인](../05_Quest_Database/mq_halfsun.md), [일곱 번의 종](../05_Quest_Database/mq_seven_bells.md) | 중립 | — | 구현 완료 |
-| [오드릭 바르탄](../03_NPC_Database/odric.md) | `vartan_gate`, `vartan` | [왕도 칼레단](../02_World_and_Maps/calledan.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 2 | 33 | [등불 값](../05_Quest_Database/cq_leonic.md), [경계를 넘어](../05_Quest_Database/mq_crossing.md), [바르탄의 헌납](../05_Quest_Database/mq_vartan_tithe.md), [미뤄진 헌납](../05_Quest_Database/sq_deferred_tithe.md), [등을 켜 둔 집](../05_Quest_Database/sq_swallowed_vartan.md) | 중립 | — | 구현 완료 |
+| [오드릭 바르탄](../03_NPC_Database/odric.md) | `vartan_gate`, `vartan` | [왕도 칼레단](../02_World_and_Maps/calledan.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 2 | 35 | [등불 값](../05_Quest_Database/cq_leonic.md), [점 찍힌 이름](../05_Quest_Database/leonic_roll.md), [경계를 넘어](../05_Quest_Database/mq_crossing.md), [바르탄의 헌납](../05_Quest_Database/mq_vartan_tithe.md), [미뤄진 헌납](../05_Quest_Database/sq_deferred_tithe.md), [등을 켜 둔 집](../05_Quest_Database/sq_swallowed_vartan.md) | 중립 | — | 구현 완료 |
 | [재망토 기사](../03_NPC_Database/calledan__gate_knight_0.md) | `ashcloak_ally` | [왕도 칼레단](../02_World_and_Maps/calledan.md) | 1 | 1 | — | 중립 | — | 구현 완료 |
 | [쉼터에서 깨어난 이](../03_NPC_Database/calledan__procession_0.md) | `calledan_folk` | [왕도 칼레단](../02_World_and_Maps/calledan.md) | 1 | 3 | — | 중립 | — | 구현 완료 |
 | [다리야](../03_NPC_Database/dariya.md) | `lm_debtors`, `lm_folk` | [왕도 칼레단](../02_World_and_Maps/calledan.md), [하루장터](../02_World_and_Maps/lent_market.md) | 3 | 20 | [빌린 하루](../05_Quest_Database/sq_borrowed_day.md) | 중립 | — | 구현 완료 |
@@ -85,8 +87,6 @@
 | [물에 묻힌 종장이 하겐](../03_NPC_Database/hagen_rote.md) | `db_pit` | [종골](../02_World_and_Maps/drowned_bells.md) | 1 | 6 | [물 밑의 종](../05_Quest_Database/sq_bell_below.md) | 적 | — | 구현 완료 |
 | [숯쟁이 도반](../03_NPC_Database/ember_road__kiln_man.md) | `kiln` | [언덕길](../02_World_and_Maps/ember_road.md) | 1 | 10 | — | 중립 | — | 구현 완료 |
 | [숯쟁이 메라](../03_NPC_Database/ember_road__kiln_wife.md) | `kiln` | [언덕길](../02_World_and_Maps/ember_road.md) | 1 | 10 | — | 중립 | — | 구현 완료 |
-| [회색귀 두목 그루샥](../03_NPC_Database/grushak.md) | `clearing_goblins`, `greyears` | [무너진 초소](../02_World_and_Maps/fallen_watch.md), [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) | 3 | 28 | [움푹 땅의 회색귀](../05_Quest_Database/ashbrook_hollow.md), [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md), [회색귀의 옛 굴](../05_Quest_Database/sq_greyear_warren.md), [어미버섯](../05_Quest_Database/sq_mother_cap.md) | 적 | — | 구현 완료 |
-| [쓰러진 상인 하몬](../03_NPC_Database/hamon.md) | — | [무너진 초소](../02_World_and_Maps/fallen_watch.md) | 1 | 5 | [반해 낙인](../05_Quest_Database/mq_halfsun.md), [잿개울의 치유사](../05_Quest_Database/mq_healer.md) | 중립 | — | 구현 완료 |
 | [마렌](../03_NPC_Database/maren.md) | — | [해시계탑](../02_World_and_Maps/gnomon.md) | 1 | 8 | [부치지 못한 편지](../05_Quest_Database/cq_isern.md) | 중립 | — | 구현 완료 |
 | [베스페론](../03_NPC_Database/vesperon.md) | `gn_top` | [호박 정원](../02_World_and_Maps/amber_garden.md), [해시계탑](../02_World_and_Maps/gnomon.md) | 6 | 59 | [멈춘 숨](../05_Quest_Database/cq_iren.md), [부치지 못한 편지](../05_Quest_Database/cq_isern.md), [정원의 노인](../05_Quest_Database/mq_dream_garden.md), [해시계탑](../05_Quest_Database/mq_gnomon.md), [반해 낙인](../05_Quest_Database/mq_halfsun.md) | 중립 | — | 구현 완료 |
 | [잠든 채 걷는 핍](../03_NPC_Database/pib.md) | `greyears` | [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) | 2 | 10 | [어미버섯](../05_Quest_Database/sq_mother_cap.md) | 중립 | — | 구현 완료 |
@@ -140,7 +140,9 @@
 | [항해사 아인](../03_NPC_Database/ain.md) | `folk` | [별배 무덤](../02_World_and_Maps/starwreck.md) | 2 | 15 | [마지막 항해사](../05_Quest_Database/sq_navigator.md) | 중립 | — | 구현 완료 |
 | [선장 오르마](../03_NPC_Database/starwreck__echo_0.md) | `sw_crew` | [별배 무덤](../02_World_and_Maps/starwreck.md) | 1 | 7 | [스무 해째 추락](../05_Quest_Database/sq_long_fall.md) | 적 | — | 구현 완료 |
 | [별심장 파수](../03_NPC_Database/heart_warden.md) | `sw_heart` | [별배 무덤](../02_World_and_Maps/starwreck.md) | 1 | 4 | — | 적 | — | 구현 완료 |
-| [goblin_a](../03_NPC_Database/test_arena__goblin_a.md) | — | [무너진 초소](../02_World_and_Maps/fallen_watch.md) | 1 | 17 | [움푹 땅의 회색귀](../05_Quest_Database/ashbrook_hollow.md), [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md) | 중립 | — | 사용되지 않음 |
+| [goblin_a](../03_NPC_Database/test_arena__goblin_a.md) | — | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 1 | 17 | [움푹 땅의 회색귀](../05_Quest_Database/ashbrook_hollow.md), [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) | 중립 | — | 사용되지 않음 |
+| [들보에 깔린 남자](../03_NPC_Database/tc_corin.md) | `tc_prisoners` | [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) | 1 | 6 | [밀가루 열일곱 자루](../05_Quest_Database/mq_cells.md) | 중립 | — | 구현 완료 |
+| [돌을 파내는 아이](../03_NPC_Database/tithe_cells__bessa.md) | `tc_prisoners` | [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) | 1 | 6 | [밀가루 열일곱 자루](../05_Quest_Database/mq_cells.md) | 중립 | — | 구현 완료 |
 | [집사 엠릭](../03_NPC_Database/vartan_swallowed__emric.md) | `vartan_after` | [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) | 1 | 14 | [등을 켜 둔 집](../05_Quest_Database/sq_swallowed_vartan.md) | 중립 | — | 구현 완료 |
 | [올루네](../03_NPC_Database/olune.md) | — | [올루네 사원](../02_World_and_Maps/olune_sanctum.md) | 1 | 11 | [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md), [반해 낙인](../05_Quest_Database/mq_halfsun.md) | — | — | 구현 완료 |
 
@@ -161,6 +163,7 @@
 | [저녁의 집 수사](../03_NPC_Database/_groups.md#amber_fieldsrr_house_3) | 호박 평원 | 2 | — | 구현 완료 |
 | [재망토 복수조](../03_NPC_Database/_groups.md#amber_fieldsrr_ashcloak_1) | 호박 평원 | 5 | — | 구현 완료 |
 | [고블린 전사](../03_NPC_Database/_groups.md#ashbrook_valefarm_settler_a) | 잿개울 골짜기 | 3 | — | 구현 완료 |
+| [일어선 피난민](../03_NPC_Database/_groups.md#ashbrook_valeshrine_dead_a) | 잿개울 골짜기 | 6 | — | 구현 완료 |
 | [축제 종지기](../03_NPC_Database/_groups.md#calledanfest_wraith_2) | 왕도 칼레단 | 1 | — | 구현 완료 |
 | [재망토 기사](../03_NPC_Database/_groups.md#calledansquare_knight_0) | 왕도 칼레단 | 3 | — | 구현 완료 |
 | [저녁의 집 수사](../03_NPC_Database/_groups.md#calledansquare_brother_0) | 왕도 칼레단 | 2 | — | 구현 완료 |
@@ -183,6 +186,11 @@
 | [일어선 사제](../03_NPC_Database/_groups.md#olune_sanctumcourt_priest_0) | 올루네 사원 | 6 | — | 구현 완료 |
 | [일어선 사제](../03_NPC_Database/_groups.md#olune_sanctumbelfry_priest_0) | 올루네 사원 | 3 | — | 구현 완료 |
 | [성문 밑에서 굶던 이](../03_NPC_Database/_groups.md#seventh_gatesquare_wraith_4) | 일곱째 관문 | 1 | — | 구현 완료 |
+| [졸린 간수](../03_NPC_Database/_groups.md#tithe_cellsgaoler) | 초소 지하 감방 | 1 | — | 구현 완료 |
+| [수금꾼](../03_NPC_Database/_groups.md#tithe_cellscollector_a) | 초소 지하 감방 | 2 | — | 구현 완료 |
+| [짐꾼](../03_NPC_Database/_groups.md#tithe_cellscarter) | 초소 지하 감방 | 1 | — | 구현 완료 |
+| [다락의 쇠뇌잡이](../03_NPC_Database/_groups.md#tithe_cellslookout) | 초소 지하 감방 | 1 | — | 구현 완료 |
+| [수금꾼 조장](../03_NPC_Database/_groups.md#tithe_cellsforeman) | 초소 지하 감방 | 1 | — | 구현 완료 |
 | [피난민](../03_NPC_Database/_groups.md#vartan_marchrefugee_0) | 바르탄 영지 | 8 | — | 구현 완료 |
 | [저녁의 집 수사](../03_NPC_Database/_groups.md#vartan_marchhouse_monk) | 바르탄 영지 | 1 | — | 구현 완료 |
 | [영지 경비](../03_NPC_Database/_groups.md#vartan_marchmanor_guard_0) | 바르탄 영지 | 6 | — | 구현 완료 |
@@ -199,7 +207,7 @@
 | [굴의 어미](../03_NPC_Database/_voices.md#voicebeast_den_alpha) | [beast_den_alpha](../04_Dialogue_Database/beast_den_alpha.md) | 언덕길 |
 | [귀가 찢긴 늑대](../03_NPC_Database/_voices.md#voicebeast_farm_wolves) | [beast_farm_wolves](../04_Dialogue_Database/beast_farm_wolves.md) | 잿개울 골짜기 |
 | [알을 품은 거미](../03_NPC_Database/_voices.md#voicebeast_grove_spiders) | [beast_grove_spiders](../04_Dialogue_Database/beast_grove_spiders.md) | 잿개울 골짜기 |
-| [죽은 마부](../03_NPC_Database/_voices.md#voicedead_caravan) | [dead_caravan](../04_Dialogue_Database/dead_caravan.md) | 무너진 초소 |
+| [죽은 마부](../03_NPC_Database/_voices.md#voicedead_caravan) | [dead_caravan](../04_Dialogue_Database/dead_caravan.md) | 잿개울 골짜기 |
 | [엎어진 전령](../03_NPC_Database/_voices.md#voicedead_courier_talk) | [dead_courier_talk](../04_Dialogue_Database/dead_courier_talk.md) | 언덕길 |
 | [여덟 사람의 뼈](../03_NPC_Database/_voices.md#voicedead_gaol_eight) | [dead_gaol_eight](../04_Dialogue_Database/dead_gaol_eight.md) | 빛 없는 옥 |
 | [거미줄에 싸인 덫꾼](../03_NPC_Database/_voices.md#voicedead_trapper) | [dead_trapper](../04_Dialogue_Database/dead_trapper.md) | 잿개울 골짜기 |

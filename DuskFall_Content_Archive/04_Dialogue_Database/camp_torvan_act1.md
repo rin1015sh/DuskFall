@@ -8,7 +8,7 @@
 | 맵 | 맵과 무관 |
 | 태도 | friendly |
 | 규모 | 노드 11 · 선택지 16(조건 5, 판정 1) · 끝 3 |
-| 실행 확인 | 엔진에서 선택지 16/16 실행, 줄거리 시뮬레이션이 노드 7/11 방문 |
+| 실행 확인 | 엔진에서 선택지 16/16 실행, 줄거리 시뮬레이션이 노드 8/11 방문 |
 | 원본 | `data/dialogues/camp_torvan_act1.json` |
 | 기획 메모(원본 note_ko) | 1막 캠프 대화(토르방). 긴 휴식 때 토르방 클릭. 상황 플래그로 선택지가 열림. 악 루트 이탈 포함. |
 
@@ -45,7 +45,7 @@ flowchart TD
   class n10 fin
   n0 -->|"🔒1. 짐은 왜 싸요, 토르방?"| n7
   n0 -->|"🔒2. 그 나무 말, 누구 거예요?"| n1
-  n0 -->|"🔒3. 탑 위에서 협박한 거, 아직도 화…"| n2
+  n0 -->|"🔒3. 무덤 앞에서 협박한 거, 아직도 …"| n2
   n0 -->|"🔒4. 베스페론이라는 이름, 알아요?"| n4
   n0 -->|"🔒5. 오늘 그 줄에 묶인 사람들. 괜찮…"| n5
   n0 -->|"6. 무슨 생각을 그렇게 해요? 칼 다…"| n6
@@ -76,8 +76,8 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 짐은 왜 싸요, 토르방? | `act1_refugees_given` | → [leaving](#node-leaving) | 구현 완료 — 줄거리 시뮬레이션(leave) · 엔진 실행 | `27` |
-| 2 | 그 나무 말, 누구 거예요? | `torvan_horse_returned` | → [rine](#node-rine) | 구현 완료 — 엔진 실행 | `37` |
-| 3 | 탑 위에서 협박한 거, 아직도 화났어요? | `torvan_coerced` | → [coerced](#node-coerced) | 구현 완료 — 엔진 실행 | `47` |
+| 2 | 그 나무 말, 누구 거예요? | `torvan_horse_returned` | → [rine](#node-rine) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `37` |
+| 3 | 무덤 앞에서 협박한 거, 아직도 화났어요? | `torvan_coerced` | → [coerced](#node-coerced) | 구현 완료 — 엔진 실행 | `47` |
 | 4 | 베스페론이라는 이름, 알아요? | `knows_vesperon_name` | → [vesperon](#node-vesperon) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `57` |
 | 5 | 오늘 그 줄에 묶인 사람들. 괜찮아요, 당신은? | `act1_refugees_saved` | → [saved](#node-saved) | 구현 완료 — 줄거리 시뮬레이션(alt, fight, king, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `67` |
 | 6 | 무슨 생각을 그렇게 해요? 칼 다 닳겠네. | — | → [daily](#node-daily) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `77` |
@@ -93,7 +93,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (나무 말을 돌려준다) | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `106` |
+| 1 | (나무 말을 돌려준다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `106` |
 
 ### node coerced
 

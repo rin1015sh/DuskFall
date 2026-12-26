@@ -70,7 +70,7 @@ flowchart TD
 | 2 | 누구한테 쓰는 편지예요? | — | → [maren](#node-maren) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `37` |
 | 3 | 요즘은 하루에 몇 번이나 틀려요? | `isern_corrected` | → [corrected](#node-corrected) | 구현 완료 — 엔진 실행 | `44` |
 | 4 | 엘프는 잠을 안 잔다던데, 밤새 뭐 해요? | — | → [daily](#node-daily) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `54` |
-| 5 | 방해했네요. 마저 써요. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `61` |
+| 5 | 방해했네요. 마저 써요. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `61` |
 
 ### node calc
 

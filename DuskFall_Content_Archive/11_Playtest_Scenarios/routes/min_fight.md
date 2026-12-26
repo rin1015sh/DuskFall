@@ -4,35 +4,46 @@
 
 | 맵 | 도착 레벨 | 파티 |
 |---|---|---|
-| [무너진 초소](../../02_World_and_Maps/fallen_watch.md) | 1 | fighter, rogue |
-| [잿개울 골짜기](../../02_World_and_Maps/ashbrook_vale.md) | 2 | fighter, rogue, torvan, isern |
-| [언덕길](../../02_World_and_Maps/ember_road.md) | 3 | fighter, rogue, torvan, isern |
-| [바르탄 영지](../../02_World_and_Maps/vartan_march.md) | 4 | fighter, rogue, torvan, isern |
-| [호박 평원](../../02_World_and_Maps/amber_fields.md) | 5 | fighter, rogue, torvan, isern |
-| [왕도 칼레단](../../02_World_and_Maps/calledan.md) | 8 | fighter, rogue, torvan, isern |
-| [해시계탑](../../02_World_and_Maps/gnomon.md) | 9 | fighter, rogue, torvan, isern |
+| [초소 지하 감방](../../02_World_and_Maps/tithe_cells.md) | 1 | fighter |
+| [잿개울 골짜기](../../02_World_and_Maps/ashbrook_vale.md) | 2 | fighter |
+| [언덕길](../../02_World_and_Maps/ember_road.md) | 3 | fighter, torvan, tis |
+| [바르탄 영지](../../02_World_and_Maps/vartan_march.md) | 4 | fighter, torvan, tis |
+| [호박 평원](../../02_World_and_Maps/amber_fields.md) | 5 | fighter, torvan, tis, bruna |
+| [왕도 칼레단](../../02_World_and_Maps/calledan.md) | 8 | fighter, torvan, tis, bruna |
+| [해시계탑](../../02_World_and_Maps/gnomon.md) | 9 | fighter, torvan, tis, bruna |
 
 ## 전투
 
-1. 무너진 초소·clearing(고블린 두목 1, 고블린 전사 3)
-2. 무너진 초소·절벽 위(고블린 전사 4, 오우거 2)
-3. 언덕길·바위 협로(재망토 부관 사이라 1)
-4. 바르탄 영지·tithe_gate(영지 경비 1, 오드릭 바르탄 1)
-5. 호박 평원·멈춘 축제 행렬(황혼 사냥개 3)
-6. 왕도 칼레단·축제 광장(황혼 물든 마법사 3)
-7. 왕도 칼레단·해시계탑 정문 광장(늘어진 그림자 4, 점등인 카일렌 모르 1)
-8. 해시계탑·hall(호박 망령 4)
-9. 해시계탑·gallery(궁정 마법사 3, 왕의 시종 골렘 1)
-10. 해시계탑·gnomon_top(베스페론 1)
+1. 초소 지하 감방·cell_row(수금꾼 1)
+2. 초소 지하 감방·수금꾼의 방(수금꾼 2)
+3. 초소 지하 감방·기름 창고(수금꾼 2)
+4. 잿개울 골짜기·south_road(고블린 졸개 2, 고블린 두목 1)
+5. 잿개울 골짜기·다리 통행소(산적 2)
+6. 잿개울 골짜기·길가 사당(해골 2, 좀비 4)
+7. 언덕길·바위 협로(재망토 기사 1, 재망토 부관 사이라 1)
+8. 언덕길·불탄 마차 행렬(늘어진 그림자 4)
+9. 바르탄 영지·tithe_gate(영지 경비 1, 오드릭 바르탄 1)
+10. 호박 평원·멈춘 축제 행렬(황혼 사냥개 3)
+11. 왕도 칼레단·해시계탑 정문 광장(늘어진 그림자 4, 점등인 카일렌 모르 1)
+12. 해시계탑·hall(호박 망령 4)
+13. 해시계탑·gallery(궁정 마법사 3, 왕의 시종 골렘 1)
+14. 해시계탑·gnomon_top(베스페론 1)
 
 ## 대화와 고를 말
 
 
-### 무너진 초소
+### 잿개울 골짜기
 
 - [goblin_toll](../../04_Dialogue_Database/goblin_toll.md): 7번 「금화 대신 칼을 주지.」
-- [recruit_torvan](../../04_Dialogue_Database/recruit_torvan.md): 6번 「여기서 죽을 거면 칼은 두고 죽어. 내가 쓰게.」 [위협(매력) DC 12 성공] ⇒ `torvan_recruited`, `torvan_coerced`
-- [recruit_isern](../../04_Dialogue_Database/recruit_isern.md): 2번 「그 셋째 줄, 경고문이 아니라 순찰 기록이에요.」 [역사(지능) DC 14 성공] ⇒ `isern_corrected`, `isern_recruited`
+- [recruit_torvan](../../04_Dialogue_Database/recruit_torvan.md): 2번 「(그의 이야기를 더 듣는다)」 → 8번 「그 칼, 두고 가. 어차피 못 쓸 텐데.」 [위협(매력) DC 14 성공] ⇒ `torvan_met`
+- [recruit_isern](../../04_Dialogue_Database/recruit_isern.md): 12번 「그림자째로 비켜 드릴게요.」 ⇒ `isern_met`
+- [bandit_toll](../../04_Dialogue_Database/bandit_toll.md): 5번 「통행세는 칼끝으로 낼게. 누가 먼저 받을래?」
+- [recruit_tis](../../04_Dialogue_Database/recruit_tis.md): 3번 「네 장갑 밑에도 있네. 이 표식.」 ⇒ `tis_met`, `tis_owes`, `tis_shared_mark`
+- [recruit_bruna](../../04_Dialogue_Database/recruit_bruna.md): 5번 「손이 모자라 보이는데, 도울 일 있어요?」 → 1번 「같이 막을게요.」 ⇒ `bruna_met`, `bruna_fight_together`
+- [recruit_isern](../../04_Dialogue_Database/recruit_isern.md): 12번 「그림자째로 비켜 드릴게요.」
+- [recruit_bruna](../../04_Dialogue_Database/recruit_bruna.md): 3번 「다시 세 보세요. 우린 갈게요.」
+- [torvan_graves](../../04_Dialogue_Database/torvan_graves.md): 9번 「일어나. 죽은 놈들은 어디 안 가. 네 칼이 필요해.」 [위협(매력) DC 14 성공] ⇒ `torvan_recruited`, `torvan_coerced`
+- [tis_road](../../04_Dialogue_Database/tis_road.md): 4번 「빚 갚으러 온 거야?」 → 1번 「통행소에서 네 이름, 한 번도 안 불었어.」 → 1번 「가자.」 ⇒ `tis_road_met`, `tis_recruited`
 
 ### 캠프
 
@@ -40,11 +51,14 @@
 
 ### 언덕길
 
-- [ashcloak_ambush](../../04_Dialogue_Database/ashcloak_ambush.md): 6번 「내려와. 아니면 내가 올라가서 벤다.」 ⇒ `knows_vesperon_name`
+- [ashcloak_ambush](../../04_Dialogue_Database/ashcloak_ambush.md): 6번 「내려와. 아니면 내가 올라가서 벤다.」 ⇒ `sayra_met`, `knows_vesperon_name`
+- [recruit_isern_wagon](../../04_Dialogue_Database/recruit_isern_wagon.md): 3번 「(자리를 뜬다)」 ⇒ `isern_at_wagon`
 
 ### 바르탄 영지
 
-- [tithe_night](../../04_Dialogue_Database/tithe_night.md): 6번 「그 줄 풀어. 두 번 말 안 해.」
+- [recruit_leonic](../../04_Dialogue_Database/recruit_leonic.md): 7번 「인사는 다음에 제대로 할게요.」 ⇒ `leonic_met`
+- [recruit_bruna_camp](../../04_Dialogue_Database/recruit_bruna_camp.md): 3번 「발 쪽을 들게요. 어디로 모셔요?」 → 1번 「(끊기는 자리를 이어 부른다)」 → 1번 「같이 가요. 삽은 제가 들게요.」 ⇒ `bruna_met`, `bruna_at_march`, `bruna_camp_funeral`, `bruna_recruited`
+- [tithe_night](../../04_Dialogue_Database/tithe_night.md): 7번 「그 줄 풀어. 두 번 말 안 해.」
 
 ### 캠프
 
@@ -62,7 +76,7 @@
 ### 왕도 칼레단
 
 - [calledan_arrival](../../04_Dialogue_Database/calledan_arrival.md): 1번 「(거리 서쪽 그늘에서 움직인 것을 눈으로 좇는다)」
-- [calledan_factions](../../04_Dialogue_Database/calledan_factions.md): 8번 「어느 쪽 편도 안 들어요. 다들 비켜요.」 → 3번 「(칼자루에 손을 얹고, 막아서는 이들에게 똑바로 걸어간다)」 ⇒ `act3_alone`, `square_blocked`
+- [calledan_factions](../../04_Dialogue_Database/calledan_factions.md): 8번 「어느 쪽 편도 안 들어요. 다들 비켜요.」 → 1번 「(세 무리가 서로 노려보는 틈으로 빠져나간다)」 [은신(민첩) DC 15 성공] ⇒ `act3_alone`, `square_passed`
 - [gnomon_gate](../../04_Dialogue_Database/gnomon_gate.md): 10번 「비켜. 안 비키면 베고 지나간다.」
 
 ### 캠프
@@ -72,11 +86,12 @@
 ### 해시계탑
 
 - [spare_anchor](../../04_Dialogue_Database/spare_anchor.md): 3번 「하나도 안 줘. 다들 뛰어!」 ⇒ `anchors_left`
-- [isern_maren](../../04_Dialogue_Database/isern_maren.md): 1번 「(이세른이 마렌 앞에 선다)」 → 3번 「왕의 제안을 받아들여요.」 ⇒ `maren_met`, `isern_took_heir`
+- [isern_maren](../../04_Dialogue_Database/isern_maren.md): 3번 「이세른은 여기 없어요.」 ⇒ `maren_met`
 - [gnomon_threshold](../../04_Dialogue_Database/gnomon_threshold.md): 1번 「올라간다. 여기서부터는 끝까지다.」 ⇒ `gnomon_climbed`
 - [vesperon_last](../../04_Dialogue_Database/vesperon_last.md): 6번 「더 들을 말 없어. (칼을 뽑는다)」 ⇒ `vesperon_fight`
+- [bruna_bell](../../04_Dialogue_Database/bruna_bell.md): 1번 「쳐요, 브루나.」 ⇒ `bruna_rang_bell`
 - [last_bell](../../04_Dialogue_Database/last_bell.md): 1번 「(해가 지게 둔다)」 ⇒ `act3_sun_set_free`, `world_sun_set`
 
 ## 결말
 
-에필로그: sunset, mill, torvan_9, isern_7, scar
+에필로그: sunset, mill, torvan_9, tis_7, bruna_4, scar

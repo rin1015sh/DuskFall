@@ -1,6 +1,6 @@
 # 월드와 맵
 
-맵 26개(본편 20, 이어지지 않는 개발·시범 맵 6), 안의 장소 309곳.
+맵 26개(본편 20, 이어지지 않는 개발·시범 맵 6), 안의 장소 314곳.
 
 파일: [maps.json](maps.json) · [maps.csv](maps.csv) · [places.csv](places.csv) · [map_contents.csv](map_contents.csv)
 
@@ -13,7 +13,7 @@
 ```mermaid
 flowchart LR
   subgraph g0["1막"]
-    fallen_watch["무너진 초소"]
+    tithe_cells["초소 지하 감방"]
     ashbrook_vale["잿개울 골짜기"]
     ember_road["언덕길"]
     vartan_march["바르탄 영지"]
@@ -54,7 +54,6 @@ flowchart LR
   amber_fields -. "대화 calledan_threshold/cross" .-> calledan
   amber_garden --> amber_fields
   ashbrook_vale <--> ember_road
-  ashbrook_vale <--> fallen_watch
   ashbrook_vale <--> drowned_bells
   calledan -. "greyear_tunnel_map 또는 sewer_way_found; gate_open" .-> gnomon
   calledan --> lightless_gaol
@@ -62,6 +61,7 @@ flowchart LR
   ember_road <--> noonhold
   gnomon --> calledan
   lightless_gaol <--> calledan
+  tithe_cells --> ashbrook_vale
   vartan_march -. "대화 border_threshold/cross" .-> amber_fields
   vartan_swallowed --> amber_fields
   camp <-. "긴 휴식: 캠프로 갔다가 떠난 맵으로 돌아옴" .-> anywhere(["떠나온 맵"])
@@ -71,8 +71,8 @@ flowchart LR
 
 | 맵 | 레벨 | 장소 | 인물 | 적 | 살펴보기 | 장치·상자 | 함정 | 대화 | 컷신 | 상태 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [무너진 초소](../02_World_and_Maps/fallen_watch.md) | 1.0 | 5 | 3 | 14 | 9 | 14 | 2 | 5 | 2 | 구현 완료 |
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 2.0 | 8 | 6 | 12 | 14 | 28 | 5 | 9 | 2 | 구현 완료 |
+| [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) | 1.0 | 8 | 3 | 6 | 3 | 19 | 0 | 3 | 1 | 구현 완료 |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 2.0 | 10 | 9 | 21 | 22 | 33 | 5 | 16 | 3 | 구현 완료 |
 | [언덕길](../02_World_and_Maps/ember_road.md) | 3.0 | 6 | 3 | 13 | 13 | 18 | 4 | 5 | 2 | 구현 완료 |
 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 4.0 | 18 | 46 | 3 | 19 | 31 | 2 | 14 | 3 | 구현 완료 |
 
@@ -110,7 +110,7 @@ flowchart LR
 
 | 맵 | 레벨 | 장소 | 인물 | 적 | 살펴보기 | 장치·상자 | 함정 | 대화 | 컷신 | 상태 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [캠프](../02_World_and_Maps/camp.md) | — | 1 | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 구현 완료 |
+| [캠프](../02_World_and_Maps/camp.md) | — | 1 | 5 | 0 | 0 | 0 | 0 | 5 | 0 | 구현 완료 |
 
 ## 개발·시범(본편과 이어지지 않음)
 

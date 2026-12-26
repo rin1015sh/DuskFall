@@ -1,6 +1,6 @@
 # 여러 분기가 겹칠 때
 
-시험 110개.
+시험 124개.
 
 ## MX-001 대화 ashcloak_hunt/greet 선택지 1: ashcloak_fled + 꺼짐 mark_spread_2
 
@@ -486,7 +486,7 @@
 | 시작 조건 | 저녁의 집 본원. 켤 깃발: `iren_recruited` |
 | 빠른 시작 | `godot --path . -- --map=house_of_evening --level=6 --create=0 --flags=iren_recruited --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
-| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`iren_recruited`을(를) 켜는 곳: 이렌 콜 대화 `iren_convoy/let_go` 「풀어 줘요. 손녀 보고 싶다잖아요.」 / 이렌 콜 대화 `iren_convoy/complete` 「일으켜요. 일흔 명이라고 했으면 일흔 명이에요.」<br>`iren_withdrew`을(를) 켜는 곳: 이렌 콜 대화 `iren_shelter_guard/stood_aside` 「당신이 데려온 사람들, 지금 닳고 있어요. 같이 보러 가요.」 / 이렌 콜 대화 `iren_tithe/withdrew` 「이 줄에서 몇 분이나 가고 싶어 했어요? 당신은 물어봤죠?」 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`iren_recruited`을(를) 켜는 곳: 이렌 콜 대화 `recruit_iren_camp/join` 「그래요. 같이 가요.」<br>`iren_withdrew`을(를) 켜는 곳: 이렌 콜 대화 `iren_shelter_guard/stood_aside` 「당신이 데려온 사람들, 지금 닳고 있어요. 같이 보러 가요.」 / 이렌 콜 대화 `iren_tithe/withdrew` 「이 줄에서 몇 분이나 가고 싶어 했어요? 당신은 물어봤죠?」 |
 | 대화 선택지 | 대화 [iren_hospice](../04_Dialogue_Database/iren_hospice.md) |
 | 예상 결과 | 조건이 다 맞으면 대화 `iren_hospice`이(가) 저절로 열린다<br>하나라도 어긋나면 그렇지 않다 |
 | 확인할 월드 상태 | 조건: (`iren_recruited` 또는 `iren_withdrew`) |
@@ -522,7 +522,7 @@
 | 테스트 ID | MX-028 |
 | 목적 | 대화 last_bell/greet 선택지 3: act3_claimed_seat + mark_spread_3 |
 | 시작 조건 | 해시계탑. 켤 깃발: `act3_claimed_seat`, `mark_spread_3` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=act3_vesperon_fell,act3_claimed_seat,mark_spread_3 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=act3_vesperon_fell,act3_claimed_seat,mark_spread_3 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act3_claimed_seat`을(를) 켜는 곳: 베스페론 대화 `vesperon_last/claim` 「그 손 내려요. 심지는 내 손에 있어요. 해는 내가 잡을게요.」<br>`mark_spread_3`을(를) 켜는 곳: 베스페론 대화 `dream_garden_4/accept` 「(손을 잡는다)」 |
 | 대화 선택지 | 대화 [last_bell/greet](../04_Dialogue_Database/last_bell.md#node-greet) 선택지 3 |
@@ -541,7 +541,7 @@
 | 테스트 ID | MX-029 |
 | 목적 | 대화 last_bell/greet 선택지 4: act3_claimed_seat + 꺼짐 mark_spread_3 |
 | 시작 조건 | 해시계탑. 켤 깃발: `act3_claimed_seat` · 끌 깃발: `mark_spread_3` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=act3_vesperon_fell,act3_claimed_seat --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=act3_vesperon_fell,act3_claimed_seat --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act3_claimed_seat`을(를) 켜는 곳: 베스페론 대화 `vesperon_last/claim` 「그 손 내려요. 심지는 내 손에 있어요. 해는 내가 잡을게요.」<br>`mark_spread_3`을(를) 켜는 곳: 베스페론 대화 `dream_garden_4/accept` 「(손을 잡는다)」 |
 | 대화 선택지 | 대화 [last_bell/greet](../04_Dialogue_Database/last_bell.md#node-greet) 선택지 4 |
@@ -560,7 +560,7 @@
 | 테스트 ID | MX-030 |
 | 목적 | 대화 last_bell/greet 선택지 6: bruna_mantle_taken + isern_reversed_calc |
 | 시작 조건 | 해시계탑. 켤 깃발: `bruna_mantle_taken`, `isern_reversed_calc` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=act3_vesperon_fell,bruna_mantle_taken,isern_reversed_calc --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=act3_vesperon_fell,bruna_mantle_taken,isern_reversed_calc --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`bruna_mantle_taken`을(를) 켜는 곳: 올루네 대화 `olune_last/mantle` 「마지막 빛을 받아요, 브루나. 누군가는 이어야 해요.」<br>`isern_reversed_calc`을(를) 켜는 곳: 마렌 대화 `isern_maren/reversed` 「계산을 뒤집어요, 이세른.」 |
 | 대화 선택지 | 대화 [last_bell/greet](../04_Dialogue_Database/last_bell.md#node-greet) 선택지 6 |
@@ -579,7 +579,7 @@
 | 테스트 ID | MX-031 |
 | 목적 | 대화 last_bell: act3_vesperon_fell + act3_vesperon_yielded + act3_sided_with_vesperon + act3_claimed_seat |
 | 시작 조건 | 해시계탑. 켤 깃발: `act3_vesperon_fell` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=act3_vesperon_fell --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=act3_vesperon_fell --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act3_vesperon_fell`을(를) 켜는 곳: 베스페론 대화 `vesperon_last/fight` 「더 들을 말 없어. (칼을 뽑는다)」 전투 뒤 / 베스페론 대화 `vesperon_last/shaken` 「(왜 끝나야 하는지, 그 답만 닿았다. 칼을 뽑는다)」 전투 뒤<br>`act3_vesperon_yielded`을(를) 켜는 곳: 베스페론 대화 `vesperon_last/yield` 「(그의 손이 내려오기를 기다린다)」<br>`act3_sided_with_vesperon`을(를) 켜는 곳: 베스페론 대화 `vesperon_last/sided` 「당신을 도울게요. 같이 멈춰요, 영영.」<br>`act3_claimed_seat`을(를) 켜는 곳: 베스페론 대화 `vesperon_last/claim` 「그 손 내려요. 심지는 내 손에 있어요. 해는 내가 잡을게요.」 |
 | 대화 선택지 | 대화 [last_bell](../04_Dialogue_Database/last_bell.md) |
@@ -895,11 +895,220 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [osrel](../04_Dialogue_Database/osrel.md) |
 
-## MX-048 대화 sayra_gate: torvan_daughter_woken + seventh_anchor_cut
+## MX-048 대화 recruit_bruna/ask 선택지 3: bruna_names_found + 꺼짐 bruna_names_given
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | MX-048 |
+| 목적 | 대화 recruit_bruna/ask 선택지 3: bruna_names_found + 꺼짐 bruna_names_given |
+| 시작 조건 | 잿개울 골짜기. 켤 깃발: `bruna_names_found` · 끌 깃발: `cool:bruna`, `bruna_names_given` |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --flags=bruna_names_found --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`bruna_names_found`을(를) 켜는 곳: 잿개울 골짜기 살펴보기 통행세 판 `toll_board`(살펴보기 성공)<br>`bruna_names_given`을(를) 켜는 곳: 브루나 오스케 대화 `recruit_bruna/names` 「이름을 찾았어요. 다리 통행세 판에 적혀 있었어요. 여섯 다.」 / 브루나 오스케 대화 `recruit_bruna/names_cold` 「이름을 찾았어요. 다리 통행세 판에 적혀 있었어요. 여섯 다.」 |
+| 대화 선택지 | 대화 [recruit_bruna/ask](../04_Dialogue_Database/recruit_bruna.md#node-ask) 선택지 3 |
+| 예상 결과 | 조건이 다 맞으면 말 「이름은 벌써 봤어요. 여섯 다.」이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: `bruna_names_found` 그리고 꺼짐([마음이 상함(호감 0 미만): bruna]) 그리고 꺼짐(`bruna_names_given`) |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/dialogues/recruit_bruna.json:66` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) |
+
+## MX-049 대화 recruit_bruna/terms 선택지 2: goblins_resettled + 꺼짐 bruna_names_given
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-049 |
+| 목적 | 대화 recruit_bruna/terms 선택지 2: goblins_resettled + 꺼짐 bruna_names_given |
+| 시작 조건 | 잿개울 골짜기. 켤 깃발: `goblins_resettled` · 끌 깃발: `cool:bruna`, `bruna_names_given` |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --flags=goblins_resettled --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`goblins_resettled`을(를) 켜는 곳: 이야기꾼 니브 대화 `greyear_hollow/resettle` 「남쪽에 불탄 농가가 비어 있어요. 거기라면 살 수 있을 거예…」<br>`bruna_names_given`을(를) 켜는 곳: 브루나 오스케 대화 `recruit_bruna/names` 「이름을 찾았어요. 다리 통행세 판에 적혀 있었어요. 여섯 다.」 / 브루나 오스케 대화 `recruit_bruna/names_cold` 「이름을 찾았어요. 다리 통행세 판에 적혀 있었어요. 여섯 다.」 |
+| 대화 선택지 | 대화 [recruit_bruna/terms](../04_Dialogue_Database/recruit_bruna.md#node-terms) 선택지 2 |
+| 예상 결과 | 조건이 다 맞으면 말 「아랫마을 농가에 그런 할머니가 있어요.」이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: `goblins_resettled` 그리고 꺼짐([마음이 상함(호감 0 미만): bruna]) 그리고 꺼짐(`bruna_names_given`) |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/dialogues/recruit_bruna.json:71` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) |
+
+## MX-050 대화 recruit_bruna/waiting 선택지 2: bruna_names_found + 꺼짐 bruna_names_given + 꺼짐 bruna_graves_minded
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-050 |
+| 목적 | 대화 recruit_bruna/waiting 선택지 2: bruna_names_found + 꺼짐 bruna_names_given + 꺼짐 bruna_graves_minded |
+| 시작 조건 | 잿개울 골짜기. 켤 깃발: `bruna_names_found` · 끌 깃발: `cool:bruna`, `bruna_names_given`, `bruna_graves_minded` |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --flags=bruna_names_found --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`bruna_names_found`을(를) 켜는 곳: 잿개울 골짜기 살펴보기 통행세 판 `toll_board`(살펴보기 성공)<br>`bruna_names_given`을(를) 켜는 곳: 브루나 오스케 대화 `recruit_bruna/names` 「이름을 찾았어요. 다리 통행세 판에 적혀 있었어요. 여섯 다.」 / 브루나 오스케 대화 `recruit_bruna/names_cold` 「이름을 찾았어요. 다리 통행세 판에 적혀 있었어요. 여섯 다.」<br>`bruna_graves_minded`을(를) 켜는 곳: 브루나 오스케 대화 `recruit_bruna/keeper` 「농가에 고블린 할머니가 들어왔어요. 무덤을 봐 줄 수 있대요.」 |
+| 대화 선택지 | 대화 [recruit_bruna/waiting](../04_Dialogue_Database/recruit_bruna.md#node-waiting) 선택지 2 |
+| 예상 결과 | 조건이 다 맞으면 말 「이름을 찾았어요. 다리 통행세 판에 적혀 있었어요. 여섯 다.」이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: `bruna_names_found` 그리고 꺼짐([마음이 상함(호감 0 미만): bruna]) 그리고 꺼짐(`bruna_names_given`) 그리고 꺼짐(`bruna_graves_minded`) |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/dialogues/recruit_bruna.json:76` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) |
+
+## MX-051 대화 recruit_bruna/waiting 선택지 3: bruna_names_found + 꺼짐 bruna_names_given
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-051 |
+| 목적 | 대화 recruit_bruna/waiting 선택지 3: bruna_names_found + 꺼짐 bruna_names_given |
+| 시작 조건 | 잿개울 골짜기. 켤 깃발: `bruna_names_found` · 끌 깃발: `bruna_names_given` |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --flags=bruna_names_found --debug=1` |
+| 필요한 캐릭터·아이템 | [마음이 상함(호감 0 미만): bruna] |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`bruna_names_found`을(를) 켜는 곳: 잿개울 골짜기 살펴보기 통행세 판 `toll_board`(살펴보기 성공)<br>`bruna_names_given`을(를) 켜는 곳: 브루나 오스케 대화 `recruit_bruna/names` 「이름을 찾았어요. 다리 통행세 판에 적혀 있었어요. 여섯 다.」 / 브루나 오스케 대화 `recruit_bruna/names_cold` 「이름을 찾았어요. 다리 통행세 판에 적혀 있었어요. 여섯 다.」 |
+| 대화 선택지 | 대화 [recruit_bruna/waiting](../04_Dialogue_Database/recruit_bruna.md#node-waiting) 선택지 3 |
+| 예상 결과 | 조건이 다 맞으면 말 「이름을 찾았어요. 다리 통행세 판에 적혀 있었어요. 여섯 다.」이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: `bruna_names_found` 그리고 [마음이 상함(호감 0 미만): bruna] 그리고 꺼짐(`bruna_names_given`) |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/dialogues/recruit_bruna.json:77` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) |
+
+## MX-052 대화 recruit_bruna/waiting 선택지 4: goblins_resettled + 꺼짐 bruna_names_given + 꺼짐 bruna_graves_minded
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-052 |
+| 목적 | 대화 recruit_bruna/waiting 선택지 4: goblins_resettled + 꺼짐 bruna_names_given + 꺼짐 bruna_graves_minded |
+| 시작 조건 | 잿개울 골짜기. 켤 깃발: `goblins_resettled` · 끌 깃발: `cool:bruna`, `bruna_names_given`, `bruna_graves_minded` |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --flags=goblins_resettled --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`goblins_resettled`을(를) 켜는 곳: 이야기꾼 니브 대화 `greyear_hollow/resettle` 「남쪽에 불탄 농가가 비어 있어요. 거기라면 살 수 있을 거예…」<br>`bruna_names_given`을(를) 켜는 곳: 브루나 오스케 대화 `recruit_bruna/names` 「이름을 찾았어요. 다리 통행세 판에 적혀 있었어요. 여섯 다.」 / 브루나 오스케 대화 `recruit_bruna/names_cold` 「이름을 찾았어요. 다리 통행세 판에 적혀 있었어요. 여섯 다.」<br>`bruna_graves_minded`을(를) 켜는 곳: 브루나 오스케 대화 `recruit_bruna/keeper` 「농가에 고블린 할머니가 들어왔어요. 무덤을 봐 줄 수 있대요.」 |
+| 대화 선택지 | 대화 [recruit_bruna/waiting](../04_Dialogue_Database/recruit_bruna.md#node-waiting) 선택지 4 |
+| 예상 결과 | 조건이 다 맞으면 말 「농가에 고블린 할머니가 들어왔어요. 무덤을 봐 줄 수 있대요.」이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: `goblins_resettled` 그리고 꺼짐([마음이 상함(호감 0 미만): bruna]) 그리고 꺼짐(`bruna_names_given`) 그리고 꺼짐(`bruna_graves_minded`) |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/dialogues/recruit_bruna.json:78` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) |
+
+## MX-053 대화 recruit_bruna_camp/greet 선택지 2: bruna_names_found + bruna_asked + 꺼짐 bruna_names_given
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-053 |
+| 목적 | 대화 recruit_bruna_camp/greet 선택지 2: bruna_names_found + bruna_asked + 꺼짐 bruna_names_given |
+| 시작 조건 | 바르탄 영지. 켤 깃발: `bruna_names_found`, `bruna_asked` · 끌 깃발: `bruna_names_given`, `cool:bruna` |
+| 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --flags=bruna_names_found,bruna_asked --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`bruna_names_found`을(를) 켜는 곳: 잿개울 골짜기 살펴보기 통행세 판 `toll_board`(살펴보기 성공)<br>`bruna_asked`을(를) 켜는 곳: 브루나 오스케 대화 `recruit_bruna/ask` 「여섯 맞아요. 이제 삽 내려놔도 돼요. 같이 가요.」<br>`bruna_names_given`을(를) 켜는 곳: 브루나 오스케 대화 `recruit_bruna/names` 「이름을 찾았어요. 다리 통행세 판에 적혀 있었어요. 여섯 다.」 / 브루나 오스케 대화 `recruit_bruna/names_cold` 「이름을 찾았어요. 다리 통행세 판에 적혀 있었어요. 여섯 다.」 |
+| 대화 선택지 | 대화 [recruit_bruna_camp/greet](../04_Dialogue_Database/recruit_bruna_camp.md#node-greet) 선택지 2 |
+| 예상 결과 | 조건이 다 맞으면 말 「사당의 여섯 사람, 이름을 찾았어요.」이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: `bruna_names_found` 그리고 `bruna_asked` 그리고 꺼짐(`bruna_names_given`) 그리고 꺼짐([마음이 상함(호감 0 미만): bruna]) |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/dialogues/recruit_bruna_camp.json:11` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [recruit_bruna_camp](../04_Dialogue_Database/recruit_bruna_camp.md) |
+
+## MX-054 대화 recruit_leonic/ledger 선택지 1: 꺼짐 act1_refugees_saved + 꺼짐 act1_refugees_given + 꺼짐 act1_odric_blackmailed
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-054 |
+| 목적 | 대화 recruit_leonic/ledger 선택지 1: 꺼짐 act1_refugees_saved + 꺼짐 act1_refugees_given + 꺼짐 act1_odric_blackmailed |
+| 시작 조건 | 바르탄 영지. 켤 깃발: 없음 · 끌 깃발: `act1_refugees_saved`, `act1_refugees_given`, `act1_odric_blackmailed`, `cool:leonic` |
+| 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`act1_refugees_given`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/given` 「좋아요. 이백에 하죠.」<br>`act1_odric_blackmailed`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/blackmail` 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」 |
+| 대화 선택지 | 대화 [recruit_leonic/ledger](../04_Dialogue_Database/recruit_leonic.md#node-ledger) 선택지 1 |
+| 예상 결과 | 조건이 다 맞으면 말 「아버지한테 직접 물어봐요. 우리가 옆에 있을게요.」이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐([마음이 상함(호감 0 미만): leonic]) |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/dialogues/recruit_leonic.json:50` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) |
+
+## MX-055 대화 recruit_leonic/ledger 선택지 2: act1_refugees_saved + act1_refugees_given + act1_odric_blackmailed
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-055 |
+| 목적 | 대화 recruit_leonic/ledger 선택지 2: act1_refugees_saved + act1_refugees_given + act1_odric_blackmailed |
+| 시작 조건 | 바르탄 영지. 켤 깃발: `act1_refugees_saved` · 끌 깃발: `cool:leonic` |
+| 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --flags=act1_refugees_saved --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`act1_refugees_given`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/given` 「좋아요. 이백에 하죠.」<br>`act1_odric_blackmailed`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/blackmail` 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」 |
+| 대화 선택지 | 대화 [recruit_leonic/ledger](../04_Dialogue_Database/recruit_leonic.md#node-ledger) 선택지 2 |
+| 예상 결과 | 조건이 다 맞으면 말 「이제 어떻게 할래요?」이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: (`act1_refugees_saved` 또는 `act1_refugees_given` 또는 `act1_odric_blackmailed`) 그리고 꺼짐([마음이 상함(호감 0 미만): leonic]) |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/dialogues/recruit_leonic.json:51` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) |
+
+## MX-056 대화 recruit_leonic: act1_refugees_saved + act1_odric_blackmailed
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-056 |
+| 목적 | 대화 recruit_leonic: act1_refugees_saved + act1_odric_blackmailed |
+| 시작 조건 | 바르탄 영지. 켤 깃발: `act1_refugees_saved` |
+| 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --flags=act1_refugees_saved --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`act1_odric_blackmailed`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/blackmail` 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」 |
+| 대화 선택지 | 대화 [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) |
+| 예상 결과 | 조건이 다 맞으면 대화가 `after_saved` 노드에서 시작한다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: (`act1_refugees_saved` 또는 `act1_odric_blackmailed`) |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/dialogues/recruit_leonic.json` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) |
+
+## MX-057 대화 recruit_torvan/talk 선택지 3: tc_freed_corin + torvan_knows_cargo
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-057 |
+| 목적 | 대화 recruit_torvan/talk 선택지 3: tc_freed_corin + torvan_knows_cargo |
+| 시작 조건 | 잿개울 골짜기. 켤 깃발: `tc_freed_corin`, `torvan_knows_cargo` · 끌 깃발: `torvan_told_freed` |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --flags=tc_freed_corin,torvan_knows_cargo --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`tc_freed_corin`을(를) 켜는 곳: 들보에 깔린 남자 대화 `tc_trapped/lifted` 「(들보를 어깨로 밀어 올린다)」 / 들보에 깔린 남자 대화 `tc_trapped/together` 「티스, 반대쪽 좀 잡아.」<br>`torvan_knows_cargo`을(를) 켜는 곳: 토르방 하르크 대화 `recruit_torvan/cargo` 「창살 달린 마차요. 저, 거기 실려 왔어요.」 / 토르방 하르크 대화 `recruit_torvan_march/one_of` 「그중 하나가 나예요.」 |
+| 대화 선택지 | 대화 [recruit_torvan/talk](../04_Dialogue_Database/recruit_torvan.md#node-talk) 선택지 3 |
+| 예상 결과 | 조건이 다 맞으면 말 「지하에 있던 사람을 둘 꺼냈어요. 살아 있어요.」이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: `tc_freed_corin` 그리고 `torvan_knows_cargo` 그리고 꺼짐(`torvan_told_freed`) |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/dialogues/recruit_torvan.json:25` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) |
+
+## MX-058 대화 recruit_torvan: 꺼짐 goblin_toll_passed + 꺼짐 dead_grushak + 꺼짐 grushak_ran
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-058 |
+| 목적 | 대화 recruit_torvan: 꺼짐 goblin_toll_passed + 꺼짐 dead_grushak + 꺼짐 grushak_ran |
+| 시작 조건 | 잿개울 골짜기. 켤 깃발: 없음 · 끌 깃발: `goblin_toll_passed`, `dead_grushak`, `grushak_ran` |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`goblin_toll_passed`을(를) 켜는 곳: 회색귀 두목 그루샥 대화 `goblin_toll/deal` 「상자를 열면 반은 너희 거야. 대신 길을 비켜.」 / 회색귀 두목 그루샥 대화 `goblin_toll/fed` 「내 식량 나눠 줄게. 지금, 여기서.」<br>`dead_grushak`을(를) 켜는 곳: 잿개울 골짜기의 회색귀 두목 그루샥(`grushak`)(`grushak` 죽음) / 회색귀 옛 굴의 회색귀 두목 그루샥(`grushak`)(`grushak` 죽음)<br>`grushak_ran`을(를) 켜는 곳: 잿개울 골짜기의 회색귀 두목 그루샥(`grushak`)(`grushak` 물러남(HP 50%)) |
+| 대화 선택지 | 대화 [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) |
+| 예상 결과 | 조건이 다 맞으면 대화가 `standoff` 노드에서 시작한다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: 꺼짐(`goblin_toll_passed`) 그리고 꺼짐(`dead_grushak`) 그리고 꺼짐(`grushak_ran`) |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/dialogues/recruit_torvan.json` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) |
+
+## MX-059 대화 sayra_gate: torvan_daughter_woken + seventh_anchor_cut
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-059 |
 | 목적 | 대화 sayra_gate: torvan_daughter_woken + seventh_anchor_cut |
 | 시작 조건 | 일곱째 관문. 켤 깃발: `torvan_daughter_woken` |
 | 빠른 시작 | `godot --path . -- --map=seventh_gate --level=8 --create=0 --flags=torvan_daughter_woken --debug=1` |
@@ -914,11 +1123,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sayra_gate](../04_Dialogue_Database/sayra_gate.md) |
 
-## MX-049 대화 sayra_last: act3_claimed_seat + sayra_took_oath
+## MX-060 대화 sayra_last: act3_claimed_seat + sayra_took_oath
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-049 |
+| 테스트 ID | MX-060 |
 | 목적 | 대화 sayra_last: act3_claimed_seat + sayra_took_oath |
 | 시작 조건 | 해시계탑. 켤 깃발: `act3_claimed_seat`, `sayra_took_oath` |
 | 빠른 시작 | `godot --path . -- --load=talk_17_gnomon --flags=act3_claimed_seat,sayra_took_oath --debug=1` |
@@ -933,11 +1142,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sayra_last](../04_Dialogue_Database/sayra_last.md) |
 
-## MX-050 대화 seventh_anchor/greet 선택지 1: marok_asked_cut + knows_marok_order
+## MX-061 대화 seventh_anchor/greet 선택지 1: marok_asked_cut + knows_marok_order
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-050 |
+| 테스트 ID | MX-061 |
 | 목적 | 대화 seventh_anchor/greet 선택지 1: marok_asked_cut + knows_marok_order |
 | 시작 조건 | 일곱째 관문. 켤 깃발: `marok_asked_cut` |
 | 빠른 시작 | `godot --path . -- --map=seventh_gate --level=8 --create=0 --flags=marok_asked_cut --debug=1` |
@@ -952,11 +1161,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [seventh_anchor](../04_Dialogue_Database/seventh_anchor.md) |
 
-## MX-051 대화 seventh_anchor/greet 선택지 5: 꺼짐 marok_asked_cut + 꺼짐 knows_marok_order
+## MX-062 대화 seventh_anchor/greet 선택지 5: 꺼짐 marok_asked_cut + 꺼짐 knows_marok_order
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-051 |
+| 테스트 ID | MX-062 |
 | 목적 | 대화 seventh_anchor/greet 선택지 5: 꺼짐 marok_asked_cut + 꺼짐 knows_marok_order |
 | 시작 조건 | 일곱째 관문. 켤 깃발: 없음 · 끌 깃발: `marok_asked_cut`, `knows_marok_order` |
 | 빠른 시작 | `godot --path . -- --map=seventh_gate --level=8 --create=0 --debug=1` |
@@ -971,11 +1180,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [seventh_anchor](../04_Dialogue_Database/seventh_anchor.md) |
 
-## MX-052 대화 torvan_gate/greet 선택지 5: torvan_daughter_left + 꺼짐 torvan_daughter_woken
+## MX-063 대화 torvan_gate/greet 선택지 5: torvan_daughter_left + 꺼짐 torvan_daughter_woken
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-052 |
+| 테스트 ID | MX-063 |
 | 목적 | 대화 torvan_gate/greet 선택지 5: torvan_daughter_left + 꺼짐 torvan_daughter_woken |
 | 시작 조건 | 캠프. 켤 깃발: `torvan_daughter_left` · 끌 깃발: `torvan_daughter_woken` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=last_night_seen,torvan_daughter_left --debug=1` |
@@ -990,11 +1199,30 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [torvan_gate](../04_Dialogue_Database/torvan_gate.md) |
 
-## MX-053 대화 torvan_rine: act2_started + 꺼짐 torvan_daughter_woken + 꺼짐 torvan_daughter_left
+## MX-064 대화 torvan_graves/greet 선택지 6: tc_freed_corin + torvan_knows_cargo
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-053 |
+| 테스트 ID | MX-064 |
+| 목적 | 대화 torvan_graves/greet 선택지 6: tc_freed_corin + torvan_knows_cargo |
+| 시작 조건 | 잿개울 골짜기. 켤 깃발: `tc_freed_corin`, `torvan_knows_cargo` · 끌 깃발: `torvan_told_freed` |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --flags=torvan_met,tc_freed_corin,torvan_knows_cargo --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`tc_freed_corin`을(를) 켜는 곳: 들보에 깔린 남자 대화 `tc_trapped/lifted` 「(들보를 어깨로 밀어 올린다)」 / 들보에 깔린 남자 대화 `tc_trapped/together` 「티스, 반대쪽 좀 잡아.」<br>`torvan_knows_cargo`을(를) 켜는 곳: 토르방 하르크 대화 `recruit_torvan/cargo` 「창살 달린 마차요. 저, 거기 실려 왔어요.」 / 토르방 하르크 대화 `recruit_torvan_march/one_of` 「그중 하나가 나예요.」 |
+| 대화 선택지 | 대화 [torvan_graves/greet](../04_Dialogue_Database/torvan_graves.md#node-greet) 선택지 6 |
+| 예상 결과 | 조건이 다 맞으면 말 「지하에 있던 사람을 둘 꺼냈어요. 살아 있어요.」이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: `tc_freed_corin` 그리고 `torvan_knows_cargo` 그리고 꺼짐(`torvan_told_freed`) |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/dialogues/torvan_graves.json:15` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [torvan_graves](../04_Dialogue_Database/torvan_graves.md) |
+
+## MX-065 대화 torvan_rine: act2_started + 꺼짐 torvan_daughter_woken + 꺼짐 torvan_daughter_left
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-065 |
 | 목적 | 대화 torvan_rine: act2_started + 꺼짐 torvan_daughter_woken + 꺼짐 torvan_daughter_left |
 | 시작 조건 | 일곱째 관문. 켤 깃발: `act2_started` · 끌 깃발: `torvan_daughter_woken`, `torvan_daughter_left` |
 | 빠른 시작 | `godot --path . -- --load=talk_10_seventh_gate --flags=seventh_anchor_cut,act2_started --debug=1` |
@@ -1009,11 +1237,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [torvan_rine](../04_Dialogue_Database/torvan_rine.md) |
 
-## MX-054 대화 torvan_rine: seventh_anchor_cut + 꺼짐 torvan_daughter_woken
+## MX-066 대화 torvan_rine: seventh_anchor_cut + 꺼짐 torvan_daughter_woken
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-054 |
+| 테스트 ID | MX-066 |
 | 목적 | 대화 torvan_rine: seventh_anchor_cut + 꺼짐 torvan_daughter_woken |
 | 시작 조건 | 일곱째 관문. 켤 깃발: `seventh_anchor_cut` · 끌 깃발: `torvan_daughter_woken` |
 | 빠른 시작 | `godot --path . -- --load=talk_10_seventh_gate --flags=seventh_anchor_cut --debug=1` |
@@ -1028,14 +1256,14 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [torvan_rine](../04_Dialogue_Database/torvan_rine.md) |
 
-## MX-055 대화 vesperon_last/greet 선택지 5: knows_wick + mark_spread_3
+## MX-067 대화 vesperon_last/greet 선택지 5: knows_wick + mark_spread_3
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-055 |
+| 테스트 ID | MX-067 |
 | 목적 | 대화 vesperon_last/greet 선택지 5: knows_wick + mark_spread_3 |
 | 시작 조건 | 해시계탑. 켤 깃발: `knows_wick`, `mark_spread_3` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=knows_wick,mark_spread_3 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=knows_wick,mark_spread_3 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`knows_wick`을(를) 켜는 곳: 점등인 카일렌 모르 대화 `lamplighter_bells/wick` 「내 손의 이 점, 뭔지 알아요?」 / 점등인 카일렌 모르 대화 `lamplighter_bells/leave` 「할 말 다 했으면 비켜 줘요. 칼레단으로 갈 거니까.」<br>`mark_spread_3`을(를) 켜는 곳: 베스페론 대화 `dream_garden_4/accept` 「(손을 잡는다)」 |
 | 대화 선택지 | 대화 [vesperon_last/greet](../04_Dialogue_Database/vesperon_last.md#node-greet) 선택지 5 |
@@ -1047,14 +1275,14 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [vesperon_last](../04_Dialogue_Database/vesperon_last.md) |
 
-## MX-056 대화 vesperon_last/q2 선택지 1: lg_verdict + 꺼짐 lg_sold
+## MX-068 대화 vesperon_last/q2 선택지 1: lg_verdict + 꺼짐 lg_sold
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-056 |
+| 테스트 ID | MX-068 |
 | 목적 | 대화 vesperon_last/q2 선택지 1: lg_verdict + 꺼짐 lg_sold |
 | 시작 조건 | 해시계탑. 켤 깃발: `lg_verdict`, `lg_verdict_sealed` · 끌 깃발: `lg_sold` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=lg_verdict,lg_verdict_sealed --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=lg_verdict,lg_verdict_sealed --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`lg_verdict`을(를) 켜는 곳: 판사 로엔 하스트 대화 `lg_roen/stays/0` 「(고개를 숙인다)」<br>`lg_sold`을(를) 켜는 곳: 간수장 바스크 대화 `lg_bask/sell/0` 「(돈을 챙긴다)」 / 간수장 바스크 대화 `lg_bask/sell_full/0` 「(돈을 챙긴다)」 |
 | 대화 선택지 | 대화 [vesperon_last/q2](../04_Dialogue_Database/vesperon_last.md#node-q2) 선택지 1 |
@@ -1066,14 +1294,14 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [vesperon_last](../04_Dialogue_Database/vesperon_last.md) |
 
-## MX-057 대화 vesperon_last/q2 선택지 2: lg_verdict + 꺼짐 lg_sold
+## MX-069 대화 vesperon_last/q2 선택지 2: lg_verdict + 꺼짐 lg_sold
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-057 |
+| 테스트 ID | MX-069 |
 | 목적 | 대화 vesperon_last/q2 선택지 2: lg_verdict + 꺼짐 lg_sold |
 | 시작 조건 | 해시계탑. 켤 깃발: `lg_verdict` · 끌 깃발: `lg_verdict_sealed`, `lg_sold` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=lg_verdict --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=lg_verdict --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`lg_verdict`을(를) 켜는 곳: 판사 로엔 하스트 대화 `lg_roen/stays/0` 「(고개를 숙인다)」<br>`lg_sold`을(를) 켜는 곳: 간수장 바스크 대화 `lg_bask/sell/0` 「(돈을 챙긴다)」 / 간수장 바스크 대화 `lg_bask/sell_full/0` 「(돈을 챙긴다)」 |
 | 대화 선택지 | 대화 [vesperon_last/q2](../04_Dialogue_Database/vesperon_last.md#node-q2) 선택지 2 |
@@ -1085,14 +1313,14 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [vesperon_last](../04_Dialogue_Database/vesperon_last.md) |
 
-## MX-058 대화 vesperon_last/q3 선택지 1: mark_refused_1 + mark_refused_2 + mark_refused_3
+## MX-070 대화 vesperon_last/q3 선택지 1: mark_refused_1 + mark_refused_2 + mark_refused_3
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-058 |
+| 테스트 ID | MX-070 |
 | 목적 | 대화 vesperon_last/q3 선택지 1: mark_refused_1 + mark_refused_2 + mark_refused_3 |
 | 시작 조건 | 해시계탑. 켤 깃발: `mark_refused_1`, `mark_refused_2`, `mark_refused_3` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=mark_refused_1,mark_refused_2,mark_refused_3 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=mark_refused_1,mark_refused_2,mark_refused_3 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`mark_refused_1`을(를) 켜는 곳: 베스페론 대화 `dream_garden_1/refuse` 「(손을 뺀다) 내 것도 아닌 힘은 됐어요.」<br>`mark_refused_2`을(를) 켜는 곳: 베스페론 대화 `dream_garden_3/refuse` 「(손을 잡지 않는다) 내 발로 걸을게요.」<br>`mark_refused_3`을(를) 켜는 곳: 베스페론 대화 `dream_garden_4/refuse` 「(손을 잡지 않는다) 그런 건 쥐고 싶지 않아요.」 |
 | 대화 선택지 | 대화 [vesperon_last/q3](../04_Dialogue_Database/vesperon_last.md#node-q3) 선택지 1 |
@@ -1104,14 +1332,14 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [vesperon_last](../04_Dialogue_Database/vesperon_last.md) |
 
-## MX-059 대화 vesperon_last/q3 선택지 2: lg_judge_free + lg_home
+## MX-071 대화 vesperon_last/q3 선택지 2: lg_judge_free + lg_home
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-059 |
+| 테스트 ID | MX-071 |
 | 목적 | 대화 vesperon_last/q3 선택지 2: lg_judge_free + lg_home |
 | 시작 조건 | 해시계탑. 켤 깃발: `lg_judge_free`, `lg_home` |
-| 빠른 시작 | `godot --path . -- --map=gnomon --level=10 --create=0 --flags=lg_judge_free,lg_home --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=lg_judge_free,lg_home --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`lg_judge_free`을(를) 켜는 곳: 판사 로엔 하스트 대화 `lg_roen/come/0` 「배수로에서 봬요.」<br>`lg_home`을(를) 켜는 곳: 대화 `lg_after/six2/0` 「(받는다) 광장에서 봐요.」 / 대화 `lg_after/vera/0` 「(반지를 쥔다)」 |
 | 대화 선택지 | 대화 [vesperon_last/q3](../04_Dialogue_Database/vesperon_last.md#node-q3) 선택지 2 |
@@ -1123,11 +1351,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [vesperon_last](../04_Dialogue_Database/vesperon_last.md) |
 
-## MX-060 호박 평원의 할다(`halda`): act1_refugees_saved + 꺼짐 bell_5
+## MX-072 호박 평원의 할다(`halda`): act1_refugees_saved + 꺼짐 bell_5
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-060 |
+| 테스트 ID | MX-072 |
 | 목적 | 호박 평원의 할다(`halda`): act1_refugees_saved + 꺼짐 bell_5 |
 | 시작 조건 | 호박 평원. 켤 깃발: `act1_refugees_saved` · 끌 깃발: `bell_5` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=act1_refugees_saved --debug=1` |
@@ -1142,11 +1370,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## MX-061 호박 평원의 보르스 데일(`bors`): act1_refugees_saved + torvan_captain_spared
+## MX-073 호박 평원의 보르스 데일(`bors`): act1_refugees_saved + torvan_captain_spared
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-061 |
+| 테스트 ID | MX-073 |
 | 목적 | 호박 평원의 보르스 데일(`bors`): act1_refugees_saved + torvan_captain_spared |
 | 시작 조건 | 호박 평원. 켤 깃발: `act1_refugees_saved`, `torvan_captain_spared` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=act1_refugees_saved,torvan_captain_spared --debug=1` |
@@ -1161,11 +1389,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## MX-062 호박 평원의 오렐 수사(`orel`): act1_refugees_given + 꺼짐 dead_orel
+## MX-074 호박 평원의 오렐 수사(`orel`): act1_refugees_given + 꺼짐 dead_orel
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-062 |
+| 테스트 ID | MX-074 |
 | 목적 | 호박 평원의 오렐 수사(`orel`): act1_refugees_given + 꺼짐 dead_orel |
 | 시작 조건 | 호박 평원. 켤 깃발: `act1_refugees_given` · 끌 깃발: `dead_orel` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=act1_refugees_given --debug=1` |
@@ -1180,11 +1408,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## MX-063 호박 평원의 재망토 정찰병(`crater_scout_0`): 꺼짐 ashcloak_truce + 꺼짐 ashcloak_allied
+## MX-075 호박 평원의 재망토 정찰병(`crater_scout_0`): 꺼짐 ashcloak_truce + 꺼짐 ashcloak_allied
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-063 |
+| 테스트 ID | MX-075 |
 | 목적 | 호박 평원의 재망토 정찰병(`crater_scout_0`): 꺼짐 ashcloak_truce + 꺼짐 ashcloak_allied |
 | 시작 조건 | 호박 평원. 켤 깃발: 없음 · 끌 깃발: `ashcloak_truce`, `ashcloak_allied` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --debug=1` |
@@ -1199,11 +1427,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## MX-064 호박 평원의 재망토 정찰병(`crater_ally_0`): ashcloak_truce + ashcloak_allied
+## MX-076 호박 평원의 재망토 정찰병(`crater_ally_0`): ashcloak_truce + ashcloak_allied
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-064 |
+| 테스트 ID | MX-076 |
 | 목적 | 호박 평원의 재망토 정찰병(`crater_ally_0`): ashcloak_truce + ashcloak_allied |
 | 시작 조건 | 호박 평원. 켤 깃발: `ashcloak_truce` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=ashcloak_truce --debug=1` |
@@ -1218,11 +1446,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## MX-065 호박 평원의 재망토 복수조(`rr_ashcloak_0`): 꺼짐 house_kept_freed + ashcloak_slain + 꺼짐 marok_forgave
+## MX-077 호박 평원의 재망토 복수조(`rr_ashcloak_0`): 꺼짐 house_kept_freed + ashcloak_slain + 꺼짐 marok_forgave
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-065 |
+| 테스트 ID | MX-077 |
 | 목적 | 호박 평원의 재망토 복수조(`rr_ashcloak_0`): 꺼짐 house_kept_freed + ashcloak_slain + 꺼짐 marok_forgave |
 | 시작 조건 | 호박 평원. 켤 깃발: `ashcloak_slain` · 끌 깃발: `house_kept_freed`, `seen_ashcloak_hunt`, `marok_forgave`, `rr_house_done`, `rr_hounds_done` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=ashcloak_slain --debug=1` |
@@ -1237,11 +1465,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## MX-066 호박 평원의 황혼 사냥개(`rr_hound_0`): 꺼짐 house_kept_freed + 꺼짐 ashcloak_slain
+## MX-078 호박 평원의 황혼 사냥개(`rr_hound_0`): 꺼짐 house_kept_freed + 꺼짐 ashcloak_slain
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-066 |
+| 테스트 ID | MX-078 |
 | 목적 | 호박 평원의 황혼 사냥개(`rr_hound_0`): 꺼짐 house_kept_freed + 꺼짐 ashcloak_slain |
 | 시작 조건 | 호박 평원. 켤 깃발: 없음 · 끌 깃발: `house_kept_freed`, `rr_house_done`, `rr_ashcloak_done`, `ashcloak_slain` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --debug=1` |
@@ -1256,11 +1484,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## MX-067 호박 평원의 황혼 사냥개(`rr_hound_late_0`): 꺼짐 house_kept_freed + ashcloak_slain + marok_forgave
+## MX-079 호박 평원의 황혼 사냥개(`rr_hound_late_0`): 꺼짐 house_kept_freed + ashcloak_slain + marok_forgave
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-067 |
+| 테스트 ID | MX-079 |
 | 목적 | 호박 평원의 황혼 사냥개(`rr_hound_late_0`): 꺼짐 house_kept_freed + ashcloak_slain + marok_forgave |
 | 시작 조건 | 호박 평원. 켤 깃발: `ashcloak_slain`, `seen_ashcloak_hunt` · 끌 깃발: `house_kept_freed`, `rr_house_done`, `rr_ashcloak_done` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=ashcloak_slain,seen_ashcloak_hunt --debug=1` |
@@ -1275,11 +1503,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## MX-068 호박 평원의 치유사 유니(`yuni_mill`): nh_yuni_free + 꺼짐 dead_nh_yuni
+## MX-080 호박 평원의 치유사 유니(`yuni_mill`): nh_yuni_free + 꺼짐 dead_nh_yuni
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-068 |
+| 테스트 ID | MX-080 |
 | 목적 | 호박 평원의 치유사 유니(`yuni_mill`): nh_yuni_free + 꺼짐 dead_nh_yuni |
 | 시작 조건 | 호박 평원. 켤 깃발: `nh_yuni_free` · 끌 깃발: `dead_nh_yuni` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=nh_yuni_free --debug=1` |
@@ -1294,11 +1522,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## MX-069 호박 평원의 미오의 어머니(`mio_mother`): act1_refugees_saved + bruna_voice_answered + bruna_voice_refused
+## MX-081 호박 평원의 미오의 어머니(`mio_mother`): act1_refugees_saved + bruna_voice_answered + bruna_voice_refused
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-069 |
+| 테스트 ID | MX-081 |
 | 목적 | 호박 평원의 미오의 어머니(`mio_mother`): act1_refugees_saved + bruna_voice_answered + bruna_voice_refused |
 | 시작 조건 | 호박 평원. 켤 깃발: `bell_3`, `act1_refugees_saved`, `bruna_voice_answered` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=bell_3,act1_refugees_saved,bruna_voice_answered --debug=1` |
@@ -1313,11 +1541,49 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## MX-070 왕도 칼레단의 재망토 단장 마로크(`marok_square`): ashcloak_allied + 꺼짐 dead_marok + 꺼짐 act3_with_ashcloak
+## MX-082 잿개울 골짜기의 티스 마르로우(`tis`): 꺼짐 tis_fled_toll + 꺼짐 tis_recruited
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-070 |
+| 테스트 ID | MX-082 |
+| 목적 | 잿개울 골짜기의 티스 마르로우(`tis`): 꺼짐 tis_fled_toll + 꺼짐 tis_recruited |
+| 시작 조건 | 잿개울 골짜기. 켤 깃발: 없음 · 끌 깃발: `tis_fled_toll`, `tis_recruited`, `tis_at_march` |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`tis_fled_toll`을(를) 켜는 곳: 티스 마르로우 대화 `recruit_tis/coerced` 「우리랑 가. 싫으면 지금 여기서 크게 말할게.」 / 티스 마르로우 대화 `recruit_tis/exposed` 「(산적들에게) 어이, 너희 점쟁이가 자루에 손을 대는데.」<br>`tis_recruited`을(를) 켜는 곳: 티스 마르로우 대화 `recruit_tis_camp/join` 「그 솥, 다 저으면 같이 가자.」 / 티스 마르로우 대화 `tis_road/join` 「그냥 '같이 가자' 하면 돼.」 |
+| 대화 선택지 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`) |
+| 예상 결과 | 조건이 다 맞으면 티스 마르로우이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: 꺼짐(`tis_fled_toll`) 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`tis_at_march`) |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/maps/ashbrook_vale.json:101` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
+
+## MX-083 잿개울 골짜기의 일어선 피난민(`shrine_dead_a`): bruna_fight_together + 꺼짐 bruna_recruited
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-083 |
+| 목적 | 잿개울 골짜기의 일어선 피난민(`shrine_dead_a`): bruna_fight_together + 꺼짐 bruna_recruited |
+| 시작 조건 | 잿개울 골짜기. 켤 깃발: `bruna_fight_together` · 끌 깃발: `bruna_recruited` |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --flags=bruna_fight_together --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`bruna_fight_together`을(를) 켜는 곳: 브루나 오스케 대화 `recruit_bruna/fight_prep` 「같이 막을게요.」 / 브루나 오스케 대화 `recruit_bruna/song_fail` 「(노래를 따라 부른다)」<br>`bruna_recruited`을(를) 켜는 곳: 브루나 오스케 대화 `recruit_bruna/join` 「이제 갈 수 있겠어요?」 / 브루나 오스케 대화 `recruit_bruna_camp/cold` 「맞아요. 내가 했어요. 변명은 안 할게요.」 |
+| 대화 선택지 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [일어선 피난민](../03_NPC_Database/_groups.md#ashbrook_valeshrine_dead_a)(`shrine_dead_a`) |
+| 예상 결과 | 조건이 다 맞으면 일어선 피난민이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/maps/ashbrook_vale.json:103` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
+
+## MX-084 왕도 칼레단의 재망토 단장 마로크(`marok_square`): ashcloak_allied + 꺼짐 dead_marok + 꺼짐 act3_with_ashcloak
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-084 |
 | 목적 | 왕도 칼레단의 재망토 단장 마로크(`marok_square`): ashcloak_allied + 꺼짐 dead_marok + 꺼짐 act3_with_ashcloak |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `ashcloak_allied` · 끌 깃발: `dead_marok`, `act3_with_ashcloak`, `square_blocked` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=ashcloak_allied --debug=1` |
@@ -1332,11 +1598,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-071 왕도 칼레단의 원장 세레이 담(`serei_square`): house_protected + house_seized + 꺼짐 dead_serei + 꺼짐 act3_with_house
+## MX-085 왕도 칼레단의 원장 세레이 담(`serei_square`): house_protected + house_seized + 꺼짐 dead_serei + 꺼짐 act3_with_house
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-071 |
+| 테스트 ID | MX-085 |
 | 목적 | 왕도 칼레단의 원장 세레이 담(`serei_square`): house_protected + house_seized + 꺼짐 dead_serei + 꺼짐 act3_with_house |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `house_protected` · 끌 깃발: `dead_serei`, `act3_with_house`, `square_blocked` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=house_protected --debug=1` |
@@ -1351,11 +1617,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-072 왕도 칼레단의 원장 세레이 담(`block_serei`): 꺼짐 ashcloak_slain + house_kept_freed + 꺼짐 dead_serei
+## MX-086 왕도 칼레단의 원장 세레이 담(`block_serei`): 꺼짐 ashcloak_slain + house_kept_freed + 꺼짐 dead_serei
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-072 |
+| 테스트 ID | MX-086 |
 | 목적 | 왕도 칼레단의 원장 세레이 담(`block_serei`): 꺼짐 ashcloak_slain + house_kept_freed + 꺼짐 dead_serei |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `square_blocked`, `house_kept_freed` · 끌 깃발: `square_passed`, `ashcloak_slain`, `dead_serei` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=square_blocked,house_kept_freed --debug=1` |
@@ -1370,11 +1636,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-073 왕도 칼레단의 저녁의 집 수사(`block_priest_0`): 꺼짐 ashcloak_slain + house_kept_freed
+## MX-087 왕도 칼레단의 저녁의 집 수사(`block_priest_0`): 꺼짐 ashcloak_slain + house_kept_freed
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-073 |
+| 테스트 ID | MX-087 |
 | 목적 | 왕도 칼레단의 저녁의 집 수사(`block_priest_0`): 꺼짐 ashcloak_slain + house_kept_freed |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `square_blocked`, `house_kept_freed` · 끌 깃발: `square_passed`, `ashcloak_slain` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=square_blocked,house_kept_freed --debug=1` |
@@ -1389,11 +1655,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-074 왕도 칼레단의 황혼 물든 마법사(`block_mage_0`): 꺼짐 ashcloak_slain + 꺼짐 house_kept_freed
+## MX-088 왕도 칼레단의 황혼 물든 마법사(`block_mage_0`): 꺼짐 ashcloak_slain + 꺼짐 house_kept_freed
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-074 |
+| 테스트 ID | MX-088 |
 | 목적 | 왕도 칼레단의 황혼 물든 마법사(`block_mage_0`): 꺼짐 ashcloak_slain + 꺼짐 house_kept_freed |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `square_blocked` · 끌 깃발: `square_passed`, `ashcloak_slain`, `house_kept_freed` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=square_blocked --debug=1` |
@@ -1408,11 +1674,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-075 왕도 칼레단의 다리야(`dariya_square`): 꺼짐 lm_dariya_lost + 꺼짐 dead_dariya
+## MX-089 왕도 칼레단의 다리야(`dariya_square`): 꺼짐 lm_dariya_lost + 꺼짐 dead_dariya
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-075 |
+| 테스트 ID | MX-089 |
 | 목적 | 왕도 칼레단의 다리야(`dariya_square`): 꺼짐 lm_dariya_lost + 꺼짐 dead_dariya |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `lm_dariya_free`, `square_blocked` · 끌 깃발: `lm_dariya_lost`, `dead_dariya`, `square_passed` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=lm_dariya_free,square_blocked --debug=1` |
@@ -1427,11 +1693,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-076 왕도 칼레단의 다리야(`dariya_gate`): 꺼짐 lm_dariya_lost + 꺼짐 dead_dariya + act3_with_ashcloak + act3_with_house + act3_alone
+## MX-090 왕도 칼레단의 다리야(`dariya_gate`): 꺼짐 lm_dariya_lost + 꺼짐 dead_dariya + act3_with_ashcloak + act3_with_house + act3_alone
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-076 |
+| 테스트 ID | MX-090 |
 | 목적 | 왕도 칼레단의 다리야(`dariya_gate`): 꺼짐 lm_dariya_lost + 꺼짐 dead_dariya + act3_with_ashcloak + act3_with_house + act3_alone |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `lm_dariya_free`, `act3_with_ashcloak` · 끌 깃발: `lm_dariya_lost`, `dead_dariya` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=lm_dariya_free,act3_with_ashcloak --debug=1` |
@@ -1446,11 +1712,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-077 왕도 칼레단의 재망토 하벨(`lg_face_havel`): lg_home + 꺼짐 dead_lg_havel
+## MX-091 왕도 칼레단의 재망토 하벨(`lg_face_havel`): lg_home + 꺼짐 dead_lg_havel
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-077 |
+| 테스트 ID | MX-091 |
 | 목적 | 왕도 칼레단의 재망토 하벨(`lg_face_havel`): lg_home + 꺼짐 dead_lg_havel |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `lg_home`, `lg_free_havel` · 끌 깃발: `dead_lg_havel` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=lg_home,lg_free_havel --debug=1` |
@@ -1465,11 +1731,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-078 왕도 칼레단의 판사 로엔 하스트(`lg_face_roen`): lg_home + lg_judge_free
+## MX-092 왕도 칼레단의 판사 로엔 하스트(`lg_face_roen`): lg_home + lg_judge_free
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-078 |
+| 테스트 ID | MX-092 |
 | 목적 | 왕도 칼레단의 판사 로엔 하스트(`lg_face_roen`): lg_home + lg_judge_free |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `lg_home`, `lg_judge_free` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=lg_home,lg_judge_free --debug=1` |
@@ -1484,11 +1750,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-079 왕도 칼레단의 할다(`halda`): bell_5 + act1_refugees_saved + 꺼짐 dead_halda
+## MX-093 왕도 칼레단의 할다(`halda`): bell_5 + act1_refugees_saved + 꺼짐 dead_halda
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-079 |
+| 테스트 ID | MX-093 |
 | 목적 | 왕도 칼레단의 할다(`halda`): bell_5 + act1_refugees_saved + 꺼짐 dead_halda |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `bell_5`, `act1_refugees_saved` · 끌 깃발: `dead_halda` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=bell_5,act1_refugees_saved --debug=1` |
@@ -1503,11 +1769,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-080 왕도 칼레단의 수금 수사 페넬(`fenel_last`): debt_shifted_to_odric + debt_forged + orso_given_to_house + spared_fenel
+## MX-094 왕도 칼레단의 수금 수사 페넬(`fenel_last`): debt_shifted_to_odric + debt_forged + orso_given_to_house + spared_fenel
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-080 |
+| 테스트 ID | MX-094 |
 | 목적 | 왕도 칼레단의 수금 수사 페넬(`fenel_last`): debt_shifted_to_odric + debt_forged + orso_given_to_house + spared_fenel |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `fenel_trail_1` · 끌 깃발: `fenel_closed` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=fenel_trail_1 --debug=1` |
@@ -1522,11 +1788,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-081 왕도 칼레단의 베 짜는 레나(`renna_asks`): db_oda_covered + 꺼짐 dead_renna
+## MX-095 왕도 칼레단의 베 짜는 레나(`renna_asks`): db_oda_covered + 꺼짐 dead_renna
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-081 |
+| 테스트 ID | MX-095 |
 | 목적 | 왕도 칼레단의 베 짜는 레나(`renna_asks`): db_oda_covered + 꺼짐 dead_renna |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `db_oda_covered` · 끌 깃발: `renna_answered`, `dead_renna` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=db_oda_covered --debug=1` |
@@ -1541,11 +1807,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-082 왕도 칼레단의 오렐 수사(`inn_orel`): 꺼짐 act1_refugees_saved + 꺼짐 dead_orel
+## MX-096 왕도 칼레단의 오렐 수사(`inn_orel`): 꺼짐 act1_refugees_saved + 꺼짐 dead_orel
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-082 |
+| 테스트 ID | MX-096 |
 | 목적 | 왕도 칼레단의 오렐 수사(`inn_orel`): 꺼짐 act1_refugees_saved + 꺼짐 dead_orel |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: 없음 · 끌 깃발: `act1_refugees_saved`, `dead_orel` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --debug=1` |
@@ -1560,11 +1826,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-083 왕도 칼레단의 늦게 온 상인(`inn_keeper_other`): 꺼짐 act1_refugees_saved + dead_orel
+## MX-097 왕도 칼레단의 늦게 온 상인(`inn_keeper_other`): 꺼짐 act1_refugees_saved + dead_orel
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-083 |
+| 테스트 ID | MX-097 |
 | 목적 | 왕도 칼레단의 늦게 온 상인(`inn_keeper_other`): 꺼짐 act1_refugees_saved + dead_orel |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `dead_orel` · 끌 깃발: `act1_refugees_saved` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=dead_orel --debug=1` |
@@ -1579,11 +1845,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-084 왕도 칼레단의 테반 루크(`teven`): 꺼짐 first_anchor_cut + 꺼짐 seventh_anchor_cut
+## MX-098 왕도 칼레단의 테반 루크(`teven`): 꺼짐 first_anchor_cut + 꺼짐 seventh_anchor_cut
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-084 |
+| 테스트 ID | MX-098 |
 | 목적 | 왕도 칼레단의 테반 루크(`teven`): 꺼짐 first_anchor_cut + 꺼짐 seventh_anchor_cut |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: 없음 · 끌 깃발: `first_anchor_cut`, `seventh_anchor_cut` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --debug=1` |
@@ -1598,11 +1864,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-085 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
+## MX-099 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-085 |
+| 테스트 ID | MX-099 |
 | 목적 | 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left |
 | 시작 조건 | 캠프. 켤 깃발: `torvan_daughter_woken` · 끌 깃발: `torvan_left` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=torvan_daughter_woken --debug=1` |
@@ -1617,11 +1883,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [캠프](../02_World_and_Maps/camp.md) |
 
-## MX-086 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
+## MX-100 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-086 |
+| 테스트 ID | MX-100 |
 | 목적 | 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce |
 | 시작 조건 | 캠프. 켤 깃발: `act1_refugees_saved`, `ashcloak_truce` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=act1_refugees_saved,ashcloak_truce --debug=1` |
@@ -1636,11 +1902,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [캠프](../02_World_and_Maps/camp.md) |
 
-## MX-087 종골의 뱃사공 핌(`pim`): 꺼짐 db_hagen_done + 꺼짐 dead_pim
+## MX-101 종골의 뱃사공 핌(`pim`): 꺼짐 db_hagen_done + 꺼짐 dead_pim
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-087 |
+| 테스트 ID | MX-101 |
 | 목적 | 종골의 뱃사공 핌(`pim`): 꺼짐 db_hagen_done + 꺼짐 dead_pim |
 | 시작 조건 | 종골. 켤 깃발: 없음 · 끌 깃발: `db_hagen_done`, `dead_pim` |
 | 빠른 시작 | `godot --path . -- --map=drowned_bells --level=3 --create=0 --debug=1` |
@@ -1655,11 +1921,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [종골](../02_World_and_Maps/drowned_bells.md) |
 
-## MX-088 종골의 뱃사공 핌(`pim_pit`): db_hagen_done + 꺼짐 db_bell_right + 꺼짐 db_bell_broken + 꺼짐 db_bell_sold + 꺼짐 dead_pim
+## MX-102 종골의 뱃사공 핌(`pim_pit`): db_hagen_done + 꺼짐 db_bell_right + 꺼짐 db_bell_broken + 꺼짐 db_bell_sold + 꺼짐 dead_pim
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-088 |
+| 테스트 ID | MX-102 |
 | 목적 | 종골의 뱃사공 핌(`pim_pit`): db_hagen_done + 꺼짐 db_bell_right + 꺼짐 db_bell_broken + 꺼짐 db_bell_sold + 꺼짐 dead_pim |
 | 시작 조건 | 종골. 켤 깃발: `db_hagen_done` · 끌 깃발: `db_bell_right`, `db_bell_broken`, `db_bell_sold`, `dead_pim` |
 | 빠른 시작 | `godot --path . -- --map=drowned_bells --level=3 --create=0 --flags=db_hagen_done --debug=1` |
@@ -1674,11 +1940,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [종골](../02_World_and_Maps/drowned_bells.md) |
 
-## MX-089 종골의 뱃사공 핌(`pim_after`): db_bell_right + db_bell_broken + 꺼짐 dead_pim
+## MX-103 종골의 뱃사공 핌(`pim_after`): db_bell_right + db_bell_broken + 꺼짐 dead_pim
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-089 |
+| 테스트 ID | MX-103 |
 | 목적 | 종골의 뱃사공 핌(`pim_after`): db_bell_right + db_bell_broken + 꺼짐 dead_pim |
 | 시작 조건 | 종골. 켤 깃발: `db_bell_right` · 끌 깃발: `dead_pim` |
 | 빠른 시작 | `godot --path . -- --map=drowned_bells --level=3 --create=0 --flags=db_bell_right --debug=1` |
@@ -1693,16 +1959,16 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [종골](../02_World_and_Maps/drowned_bells.md) |
 
-## MX-090 언덕길의 이세른 몰라스(`isern`): 꺼짐 isern_recruited + 꺼짐 dead_isern
+## MX-104 언덕길의 이세른 몰라스(`isern`): 꺼짐 isern_recruited + 꺼짐 dead_isern
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-090 |
+| 테스트 ID | MX-104 |
 | 목적 | 언덕길의 이세른 몰라스(`isern`): 꺼짐 isern_recruited + 꺼짐 dead_isern |
 | 시작 조건 | 언덕길. 켤 깃발: 없음 · 끌 깃발: `isern_recruited`, `dead_isern` |
 | 빠른 시작 | `godot --path . -- --map=ember_road --level=3 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
-| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`isern_recruited`을(를) 켜는 곳: 이세른 몰라스 대화 `recruit_isern/impressed` 「그 셋째 줄, 경고문이 아니라 순찰 기록이에요.」 / 이세른 몰라스 대화 `recruit_isern/rune` 「비문 끝의 문양, 제 손에 있는 거랑 같아요.」<br>`dead_isern`을(를) 켜는 곳: 무너진 초소의 이세른 몰라스(`isern`)(`isern` 죽음) |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`isern_recruited`을(를) 켜는 곳: 이세른 몰라스 대화 `recruit_isern/whole` 「세 줄이 다 모였어요. 이제 뭐라고 읽혀요?」 / 이세른 몰라스 대화 `recruit_isern_wagon/join` 「같은 방향이네요. 우연히.」<br>`dead_isern`을(를) 켜는 곳: 잿개울 골짜기의 이세른 몰라스(`isern`)(`isern` 죽음) |
 | 대화 선택지 | [언덕길](../02_World_and_Maps/ember_road.md)의 [이세른 몰라스](../03_NPC_Database/isern.md)(`isern`) |
 | 예상 결과 | 조건이 다 맞으면 이세른 몰라스이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
 | 확인할 월드 상태 | 조건: 꺼짐(`isern_recruited`) 그리고 꺼짐(`dead_isern`) |
@@ -1712,16 +1978,16 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [언덕길](../02_World_and_Maps/ember_road.md) |
 
-## MX-091 회색귀 옛 굴의 회색귀 두목 그루샥(`grushak`): goblins_resettled + 꺼짐 gw_grushak_guides + 꺼짐 dead_grushak
+## MX-105 회색귀 옛 굴의 회색귀 두목 그루샥(`grushak`): goblins_resettled + 꺼짐 gw_grushak_guides + 꺼짐 dead_grushak
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-091 |
+| 테스트 ID | MX-105 |
 | 목적 | 회색귀 옛 굴의 회색귀 두목 그루샥(`grushak`): goblins_resettled + 꺼짐 gw_grushak_guides + 꺼짐 dead_grushak |
 | 시작 조건 | 회색귀 옛 굴. 켤 깃발: `goblins_resettled` · 끌 깃발: `gw_grushak_guides`, `dead_grushak` |
 | 빠른 시작 | `godot --path . -- --map=greyear_warren --level=7 --create=0 --flags=goblins_resettled --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
-| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`goblins_resettled`을(를) 켜는 곳: 이야기꾼 니브 대화 `greyear_hollow/resettle` 「남쪽에 불탄 농가가 비어 있어요. 거기라면 살 수 있을 거예…」<br>`gw_grushak_guides`을(를) 켜는 곳: 회색귀 두목 그루샥 대화 `gw_grushak/way/0` 「앞장서 줘.」 / 회색귀 두목 그루샥 대화 `gw_grushak/way/1` 「우리는 정면으로 갈게. 너는 우물방에서 기다려.」<br>`dead_grushak`을(를) 켜는 곳: 무너진 초소의 회색귀 두목 그루샥(`camp_boss`)(`camp_boss` 죽음) / 회색귀 옛 굴의 회색귀 두목 그루샥(`grushak`)(`grushak` 죽음) |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`goblins_resettled`을(를) 켜는 곳: 이야기꾼 니브 대화 `greyear_hollow/resettle` 「남쪽에 불탄 농가가 비어 있어요. 거기라면 살 수 있을 거예…」<br>`gw_grushak_guides`을(를) 켜는 곳: 회색귀 두목 그루샥 대화 `gw_grushak/way/0` 「앞장서 줘.」 / 회색귀 두목 그루샥 대화 `gw_grushak/way/1` 「우리는 정면으로 갈게. 너는 우물방에서 기다려.」<br>`dead_grushak`을(를) 켜는 곳: 잿개울 골짜기의 회색귀 두목 그루샥(`grushak`)(`grushak` 죽음) / 회색귀 옛 굴의 회색귀 두목 그루샥(`grushak`)(`grushak` 죽음) |
 | 대화 선택지 | [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) |
 | 예상 결과 | 조건이 다 맞으면 회색귀 두목 그루샥이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
 | 확인할 월드 상태 | 조건: `goblins_resettled` 그리고 꺼짐(`gw_grushak_guides`) 그리고 꺼짐(`dead_grushak`) |
@@ -1731,16 +1997,16 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) |
 
-## MX-092 회색귀 옛 굴의 회색귀 두목 그루샥(`grushak_well`): goblins_resettled + gw_grushak_guides + 꺼짐 dead_grushak
+## MX-106 회색귀 옛 굴의 회색귀 두목 그루샥(`grushak_well`): goblins_resettled + gw_grushak_guides + 꺼짐 dead_grushak
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-092 |
+| 테스트 ID | MX-106 |
 | 목적 | 회색귀 옛 굴의 회색귀 두목 그루샥(`grushak_well`): goblins_resettled + gw_grushak_guides + 꺼짐 dead_grushak |
 | 시작 조건 | 회색귀 옛 굴. 켤 깃발: `goblins_resettled`, `gw_grushak_guides` · 끌 깃발: `dead_grushak` |
 | 빠른 시작 | `godot --path . -- --map=greyear_warren --level=7 --create=0 --flags=goblins_resettled,gw_grushak_guides --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
-| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`goblins_resettled`을(를) 켜는 곳: 이야기꾼 니브 대화 `greyear_hollow/resettle` 「남쪽에 불탄 농가가 비어 있어요. 거기라면 살 수 있을 거예…」<br>`gw_grushak_guides`을(를) 켜는 곳: 회색귀 두목 그루샥 대화 `gw_grushak/way/0` 「앞장서 줘.」 / 회색귀 두목 그루샥 대화 `gw_grushak/way/1` 「우리는 정면으로 갈게. 너는 우물방에서 기다려.」<br>`dead_grushak`을(를) 켜는 곳: 무너진 초소의 회색귀 두목 그루샥(`camp_boss`)(`camp_boss` 죽음) / 회색귀 옛 굴의 회색귀 두목 그루샥(`grushak`)(`grushak` 죽음) |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`goblins_resettled`을(를) 켜는 곳: 이야기꾼 니브 대화 `greyear_hollow/resettle` 「남쪽에 불탄 농가가 비어 있어요. 거기라면 살 수 있을 거예…」<br>`gw_grushak_guides`을(를) 켜는 곳: 회색귀 두목 그루샥 대화 `gw_grushak/way/0` 「앞장서 줘.」 / 회색귀 두목 그루샥 대화 `gw_grushak/way/1` 「우리는 정면으로 갈게. 너는 우물방에서 기다려.」<br>`dead_grushak`을(를) 켜는 곳: 잿개울 골짜기의 회색귀 두목 그루샥(`grushak`)(`grushak` 죽음) / 회색귀 옛 굴의 회색귀 두목 그루샥(`grushak`)(`grushak` 죽음) |
 | 대화 선택지 | [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak_well`) |
 | 예상 결과 | 조건이 다 맞으면 회색귀 두목 그루샥이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
 | 확인할 월드 상태 | 조건: `goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`) |
@@ -1750,16 +2016,16 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) |
 
-## MX-093 저녁의 집 본원의 이렌 콜(`iren_guard`): 꺼짐 iren_recruited + 꺼짐 iren_withdrew
+## MX-107 저녁의 집 본원의 이렌 콜(`iren_guard`): 꺼짐 iren_recruited + 꺼짐 iren_withdrew
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-093 |
+| 테스트 ID | MX-107 |
 | 목적 | 저녁의 집 본원의 이렌 콜(`iren_guard`): 꺼짐 iren_recruited + 꺼짐 iren_withdrew |
 | 시작 조건 | 저녁의 집 본원. 켤 깃발: 없음 · 끌 깃발: `iren_recruited`, `iren_withdrew` |
 | 빠른 시작 | `godot --path . -- --map=house_of_evening --level=6 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
-| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`iren_recruited`을(를) 켜는 곳: 이렌 콜 대화 `iren_convoy/let_go` 「풀어 줘요. 손녀 보고 싶다잖아요.」 / 이렌 콜 대화 `iren_convoy/complete` 「일으켜요. 일흔 명이라고 했으면 일흔 명이에요.」<br>`iren_withdrew`을(를) 켜는 곳: 이렌 콜 대화 `iren_shelter_guard/stood_aside` 「당신이 데려온 사람들, 지금 닳고 있어요. 같이 보러 가요.」 / 이렌 콜 대화 `iren_tithe/withdrew` 「이 줄에서 몇 분이나 가고 싶어 했어요? 당신은 물어봤죠?」 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`iren_recruited`을(를) 켜는 곳: 이렌 콜 대화 `recruit_iren_camp/join` 「그래요. 같이 가요.」<br>`iren_withdrew`을(를) 켜는 곳: 이렌 콜 대화 `iren_shelter_guard/stood_aside` 「당신이 데려온 사람들, 지금 닳고 있어요. 같이 보러 가요.」 / 이렌 콜 대화 `iren_tithe/withdrew` 「이 줄에서 몇 분이나 가고 싶어 했어요? 당신은 물어봤죠?」 |
 | 대화 선택지 | [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren_guard`) |
 | 예상 결과 | 조건이 다 맞으면 이렌 콜이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
 | 확인할 월드 상태 | 조건: 꺼짐(`iren_recruited`) 그리고 꺼짐(`iren_withdrew`) |
@@ -1769,16 +2035,16 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 
-## MX-094 저녁의 집 본원의 이렌 콜(`iren`): iren_withdrew + 꺼짐 iren_recruited
+## MX-108 저녁의 집 본원의 이렌 콜(`iren`): iren_withdrew + 꺼짐 iren_recruited
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-094 |
+| 테스트 ID | MX-108 |
 | 목적 | 저녁의 집 본원의 이렌 콜(`iren`): iren_withdrew + 꺼짐 iren_recruited |
 | 시작 조건 | 저녁의 집 본원. 켤 깃발: `iren_withdrew` · 끌 깃발: `iren_recruited` |
 | 빠른 시작 | `godot --path . -- --map=house_of_evening --level=6 --create=0 --flags=iren_withdrew --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
-| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`iren_withdrew`을(를) 켜는 곳: 이렌 콜 대화 `iren_shelter_guard/stood_aside` 「당신이 데려온 사람들, 지금 닳고 있어요. 같이 보러 가요.」 / 이렌 콜 대화 `iren_tithe/withdrew` 「이 줄에서 몇 분이나 가고 싶어 했어요? 당신은 물어봤죠?」<br>`iren_recruited`을(를) 켜는 곳: 이렌 콜 대화 `iren_convoy/let_go` 「풀어 줘요. 손녀 보고 싶다잖아요.」 / 이렌 콜 대화 `iren_convoy/complete` 「일으켜요. 일흔 명이라고 했으면 일흔 명이에요.」 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`iren_withdrew`을(를) 켜는 곳: 이렌 콜 대화 `iren_shelter_guard/stood_aside` 「당신이 데려온 사람들, 지금 닳고 있어요. 같이 보러 가요.」 / 이렌 콜 대화 `iren_tithe/withdrew` 「이 줄에서 몇 분이나 가고 싶어 했어요? 당신은 물어봤죠?」<br>`iren_recruited`을(를) 켜는 곳: 이렌 콜 대화 `recruit_iren_camp/join` 「그래요. 같이 가요.」 |
 | 대화 선택지 | [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) |
 | 예상 결과 | 조건이 다 맞으면 이렌 콜이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
 | 확인할 월드 상태 | 조건: `iren_withdrew` 그리고 꺼짐(`iren_recruited`) |
@@ -1788,11 +2054,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 
-## MX-095 하루장터의 다리야(`dariya`): 꺼짐 lm_dariya_lost + 꺼짐 dead_dariya
+## MX-109 하루장터의 다리야(`dariya`): 꺼짐 lm_dariya_lost + 꺼짐 dead_dariya
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-095 |
+| 테스트 ID | MX-109 |
 | 목적 | 하루장터의 다리야(`dariya`): 꺼짐 lm_dariya_lost + 꺼짐 dead_dariya |
 | 시작 조건 | 하루장터. 켤 깃발: 없음 · 끌 깃발: `lm_dariya_lost`, `dead_dariya` |
 | 빠른 시작 | `godot --path . -- --map=lent_market --level=6 --create=0 --debug=1` |
@@ -1807,11 +2073,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [하루장터](../02_World_and_Maps/lent_market.md) |
 
-## MX-096 하루장터의 거간꾼 트릭(`trick`): 꺼짐 lm_heist_returned + 꺼짐 lm_trick_gone
+## MX-110 하루장터의 거간꾼 트릭(`trick`): 꺼짐 lm_heist_returned + 꺼짐 lm_trick_gone
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-096 |
+| 테스트 ID | MX-110 |
 | 목적 | 하루장터의 거간꾼 트릭(`trick`): 꺼짐 lm_heist_returned + 꺼짐 lm_trick_gone |
 | 시작 조건 | 하루장터. 켤 깃발: 없음 · 끌 깃발: `lm_heist_returned`, `lm_trick_gone` |
 | 빠른 시작 | `godot --path . -- --map=lent_market --level=6 --create=0 --debug=1` |
@@ -1826,11 +2092,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [하루장터](../02_World_and_Maps/lent_market.md) |
 
-## MX-097 빛 없는 옥의 판사 로엔 하스트(`roen`): 꺼짐 lg_judge_free + 꺼짐 dead_lg_roen
+## MX-111 빛 없는 옥의 판사 로엔 하스트(`roen`): 꺼짐 lg_judge_free + 꺼짐 dead_lg_roen
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-097 |
+| 테스트 ID | MX-111 |
 | 목적 | 빛 없는 옥의 판사 로엔 하스트(`roen`): 꺼짐 lg_judge_free + 꺼짐 dead_lg_roen |
 | 시작 조건 | 빛 없는 옥. 켤 깃발: 없음 · 끌 깃발: `lg_judge_free`, `dead_lg_roen` |
 | 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --debug=1` |
@@ -1845,11 +2111,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 
-## MX-098 빛 없는 옥의 판사 로엔 하스트(`roen_wait`): lg_judge_free + 꺼짐 lg_gate_up + 꺼짐 dead_lg_roen
+## MX-112 빛 없는 옥의 판사 로엔 하스트(`roen_wait`): lg_judge_free + 꺼짐 lg_gate_up + 꺼짐 dead_lg_roen
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-098 |
+| 테스트 ID | MX-112 |
 | 목적 | 빛 없는 옥의 판사 로엔 하스트(`roen_wait`): lg_judge_free + 꺼짐 lg_gate_up + 꺼짐 dead_lg_roen |
 | 시작 조건 | 빛 없는 옥. 켤 깃발: `lg_judge_free` · 끌 깃발: `lg_gate_up`, `dead_lg_roen` |
 | 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --flags=lg_judge_free --debug=1` |
@@ -1864,11 +2130,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 
-## MX-099 한낮 수도원의 치유사 유니(`yuni_eaves`): nh_yuni_free + 꺼짐 dead_nh_yuni
+## MX-113 한낮 수도원의 치유사 유니(`yuni_eaves`): nh_yuni_free + 꺼짐 dead_nh_yuni
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-099 |
+| 테스트 ID | MX-113 |
 | 목적 | 한낮 수도원의 치유사 유니(`yuni_eaves`): nh_yuni_free + 꺼짐 dead_nh_yuni |
 | 시작 조건 | 한낮 수도원. 켤 깃발: `nh_yuni_free` · 끌 깃발: `dead_nh_yuni` |
 | 빠른 시작 | `godot --path . -- --map=noonhold --level=4 --create=0 --flags=nh_yuni_free --debug=1` |
@@ -1883,11 +2149,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
-## MX-100 한낮 수도원의 치유사 유니(`yuni_cell`): 꺼짐 nh_yuni_free + 꺼짐 dead_nh_yuni
+## MX-114 한낮 수도원의 치유사 유니(`yuni_cell`): 꺼짐 nh_yuni_free + 꺼짐 dead_nh_yuni
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-100 |
+| 테스트 ID | MX-114 |
 | 목적 | 한낮 수도원의 치유사 유니(`yuni_cell`): 꺼짐 nh_yuni_free + 꺼짐 dead_nh_yuni |
 | 시작 조건 | 한낮 수도원. 켤 깃발: 없음 · 끌 깃발: `nh_yuni_free`, `dead_nh_yuni` |
 | 빠른 시작 | `godot --path . -- --map=noonhold --level=4 --create=0 --debug=1` |
@@ -1902,11 +2168,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
-## MX-101 한낮 수도원의 옛 원장 에드빈(`edwin_noon`): nh_edwin_free + nh_harun_down + 꺼짐 nh_mirrors_dark + 꺼짐 nh_mirror_broken + 꺼짐 dead_edwin_sorel
+## MX-115 한낮 수도원의 옛 원장 에드빈(`edwin_noon`): nh_edwin_free + nh_harun_down + 꺼짐 nh_mirrors_dark + 꺼짐 nh_mirror_broken + 꺼짐 dead_edwin_sorel
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-101 |
+| 테스트 ID | MX-115 |
 | 목적 | 한낮 수도원의 옛 원장 에드빈(`edwin_noon`): nh_edwin_free + nh_harun_down + 꺼짐 nh_mirrors_dark + 꺼짐 nh_mirror_broken + 꺼짐 dead_edwin_sorel |
 | 시작 조건 | 한낮 수도원. 켤 깃발: `nh_edwin_free`, `nh_harun_down` · 끌 깃발: `nh_mirrors_dark`, `nh_mirror_broken`, `dead_edwin_sorel` |
 | 빠른 시작 | `godot --path . -- --map=noonhold --level=4 --create=0 --flags=nh_edwin_free,nh_harun_down --debug=1` |
@@ -1921,11 +2187,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
-## MX-102 한낮 수도원의 숙사 지기 수사(`dorm_monk`): 꺼짐 nh_mirror_broken + 꺼짐 nh_monks_told
+## MX-116 한낮 수도원의 숙사 지기 수사(`dorm_monk`): 꺼짐 nh_mirror_broken + 꺼짐 nh_monks_told
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-102 |
+| 테스트 ID | MX-116 |
 | 목적 | 한낮 수도원의 숙사 지기 수사(`dorm_monk`): 꺼짐 nh_mirror_broken + 꺼짐 nh_monks_told |
 | 시작 조건 | 한낮 수도원. 켤 깃발: 없음 · 끌 깃발: `nh_mirror_broken`, `nh_monks_told` |
 | 빠른 시작 | `godot --path . -- --map=noonhold --level=4 --create=0 --debug=1` |
@@ -1940,11 +2206,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
-## MX-103 한낮 수도원의 한낮의 파수 수사(`abbot_guard_0`): 꺼짐 nh_harun_down + 꺼짐 nh_monks_told
+## MX-117 한낮 수도원의 한낮의 파수 수사(`abbot_guard_0`): 꺼짐 nh_harun_down + 꺼짐 nh_monks_told
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-103 |
+| 테스트 ID | MX-117 |
 | 목적 | 한낮 수도원의 한낮의 파수 수사(`abbot_guard_0`): 꺼짐 nh_harun_down + 꺼짐 nh_monks_told |
 | 시작 조건 | 한낮 수도원. 켤 깃발: 없음 · 끌 깃발: `nh_harun_down`, `nh_monks_told` |
 | 빠른 시작 | `godot --path . -- --map=noonhold --level=4 --create=0 --debug=1` |
@@ -1959,11 +2225,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
-## MX-104 일곱째 관문의 토르방 하르크(`torvan_waiting`): torvan_left + 꺼짐 torvan_daughter_woken + 꺼짐 seventh_anchor_cut
+## MX-118 일곱째 관문의 토르방 하르크(`torvan_waiting`): torvan_left + 꺼짐 torvan_daughter_woken + 꺼짐 seventh_anchor_cut
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-104 |
+| 테스트 ID | MX-118 |
 | 목적 | 일곱째 관문의 토르방 하르크(`torvan_waiting`): torvan_left + 꺼짐 torvan_daughter_woken + 꺼짐 seventh_anchor_cut |
 | 시작 조건 | 일곱째 관문. 켤 깃발: `torvan_left` · 끌 깃발: `torvan_daughter_woken`, `seventh_anchor_cut` |
 | 빠른 시작 | `godot --path . -- --map=seventh_gate --level=8 --create=0 --flags=torvan_left --debug=1` |
@@ -1978,35 +2244,35 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [일곱째 관문](../02_World_and_Maps/seventh_gate.md) |
 
-## MX-105 바르탄 영지의 티스 마르로우(`tis`): tis_fled_toll + 꺼짐 tis_recruited + 꺼짐 dead_tis
+## MX-119 바르탄 영지의 티스 마르로우(`tis`): 꺼짐 tis_recruited + 꺼짐 dead_tis
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-105 |
-| 목적 | 바르탄 영지의 티스 마르로우(`tis`): tis_fled_toll + 꺼짐 tis_recruited + 꺼짐 dead_tis |
-| 시작 조건 | 바르탄 영지. 켤 깃발: `tis_fled_toll` · 끌 깃발: `tis_recruited`, `dead_tis` |
-| 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --flags=tis_fled_toll --debug=1` |
+| 테스트 ID | MX-119 |
+| 목적 | 바르탄 영지의 티스 마르로우(`tis`): 꺼짐 tis_recruited + 꺼짐 dead_tis |
+| 시작 조건 | 바르탄 영지. 켤 깃발: 없음 · 끌 깃발: `tis_recruited`, `dead_tis` |
+| 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
-| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`tis_fled_toll`을(를) 켜는 곳: 티스 마르로우 대화 `recruit_tis/exposed` 「(산적들에게) 어이, 너희 점쟁이가 자루에 손을 대는데.」<br>`tis_recruited`을(를) 켜는 곳: 티스 마르로우 대화 `recruit_tis/coerced` 「우리랑 가. 싫으면 지금 여기서 크게 말할게.」 / 티스 마르로우 대화 `recruit_tis/covered` 「입 다물게. 여기서 언제까지 버틸 거야? 우리랑 가자.」<br>`dead_tis`을(를) 켜는 곳: 잿개울 골짜기의 티스 마르로우(`tis`)(`tis` 죽음) |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`tis_recruited`을(를) 켜는 곳: 티스 마르로우 대화 `recruit_tis_camp/join` 「그 솥, 다 저으면 같이 가자.」 / 티스 마르로우 대화 `tis_road/join` 「그냥 '같이 가자' 하면 돼.」<br>`dead_tis`을(를) 켜는 곳: 잿개울 골짜기의 티스 마르로우(`tis`)(`tis` 죽음) / 초소 지하 감방의 티스 마르로우(`tis`)(`tis` 죽음) |
 | 대화 선택지 | [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`) |
 | 예상 결과 | 조건이 다 맞으면 티스 마르로우이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
-| 확인할 월드 상태 | 조건: `tis_fled_toll` 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`) |
+| 확인할 월드 상태 | 조건: 꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
 | 원본 | `data/maps/vartan_march.json:310` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
-## MX-106 바르탄 영지의 토르방 하르크(`torvan`): 꺼짐 torvan_recruited + 꺼짐 dead_torvan
+## MX-120 바르탄 영지의 토르방 하르크(`torvan`): 꺼짐 torvan_recruited + 꺼짐 dead_torvan
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-106 |
+| 테스트 ID | MX-120 |
 | 목적 | 바르탄 영지의 토르방 하르크(`torvan`): 꺼짐 torvan_recruited + 꺼짐 dead_torvan |
 | 시작 조건 | 바르탄 영지. 켤 깃발: 없음 · 끌 깃발: `torvan_recruited`, `dead_torvan` |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
-| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`torvan_recruited`을(를) 켜는 곳: 토르방 하르크 대화 `recruit_torvan/accept_help` 「그 다리로는 못 내려가요. 천부터 다시 감죠.」 / 토르방 하르크 대화 `recruit_torvan/forced` 「여기서 죽을 거면 칼은 두고 죽어. 내가 쓰게.」<br>`dead_torvan`을(를) 켜는 곳: 무너진 초소의 토르방 하르크(`torvan`)(`torvan` 죽음) |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`torvan_recruited`을(를) 켜는 곳: 토르방 하르크 대화 `recruit_torvan_march/join` 「밀가루가 아니라는 거, 우리 둘은 알죠. 같이 알아봐요.」 / 토르방 하르크 대화 `recruit_torvan_march/join_cold` 「그거면 돼요.」<br>`dead_torvan`을(를) 켜는 곳: 잿개울 골짜기의 토르방 하르크(`torvan`)(`torvan` 죽음) |
 | 대화 선택지 | [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)(`torvan`) |
 | 예상 결과 | 조건이 다 맞으면 토르방 하르크이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
 | 확인할 월드 상태 | 조건: 꺼짐(`torvan_recruited`) 그리고 꺼짐(`dead_torvan`) |
@@ -2016,16 +2282,16 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
-## MX-107 바르탄 영지의 브루나 오스케(`bruna`): 꺼짐 bruna_recruited + 꺼짐 dead_bruna
+## MX-121 바르탄 영지의 브루나 오스케(`bruna`): 꺼짐 bruna_recruited + 꺼짐 dead_bruna
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-107 |
+| 테스트 ID | MX-121 |
 | 목적 | 바르탄 영지의 브루나 오스케(`bruna`): 꺼짐 bruna_recruited + 꺼짐 dead_bruna |
 | 시작 조건 | 바르탄 영지. 켤 깃발: 없음 · 끌 깃발: `bruna_recruited`, `dead_bruna` |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
-| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`bruna_recruited`을(를) 켜는 곳: 브루나 오스케 대화 `recruit_bruna/song_success` 「(노래를 따라 부른다)」 / 브루나 오스케 대화 `recruit_bruna/after_fight` 「다 눕혔어요. 이제 삽 내려놔도 돼요.」<br>`dead_bruna`을(를) 켜는 곳: 잿개울 골짜기의 브루나 오스케(`bruna`)(`bruna` 죽음) |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`bruna_recruited`을(를) 켜는 곳: 브루나 오스케 대화 `recruit_bruna/join` 「이제 갈 수 있겠어요?」 / 브루나 오스케 대화 `recruit_bruna_camp/cold` 「맞아요. 내가 했어요. 변명은 안 할게요.」<br>`dead_bruna`을(를) 켜는 곳: 잿개울 골짜기의 브루나 오스케(`bruna`)(`bruna` 죽음) |
 | 대화 선택지 | [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)(`bruna`) |
 | 예상 결과 | 조건이 다 맞으면 브루나 오스케이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
 | 확인할 월드 상태 | 조건: 꺼짐(`bruna_recruited`) 그리고 꺼짐(`dead_bruna`) |
@@ -2035,49 +2301,49 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
-## MX-108 바르탄 영지의 오르소 케인(`orso`): act1_odric_blackmailed + 꺼짐 orso_recruited
+## MX-122 바르탄 영지의 오르소 케인(`orso`): act1_odric_blackmailed + 꺼짐 orso_recruited
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-108 |
+| 테스트 ID | MX-122 |
 | 목적 | 바르탄 영지의 오르소 케인(`orso`): act1_odric_blackmailed + 꺼짐 orso_recruited |
-| 시작 조건 | 바르탄 영지. 켤 깃발: `act1_odric_blackmailed` · 끌 깃발: `orso_recruited` |
+| 시작 조건 | 바르탄 영지. 켤 깃발: `act1_odric_blackmailed` · 끌 깃발: `orso_recruited`, `orso_came` |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --flags=act1_odric_blackmailed --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
-| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_odric_blackmailed`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/blackmail` 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」<br>`orso_recruited`을(를) 켜는 곳: 오르소 케인 대화 `recruit_orso/join` 「꺼내 줄게. 대신 같이 가자.」 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_odric_blackmailed`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/blackmail` 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」<br>`orso_recruited`을(를) 켜는 곳: 오르소 케인 대화 `recruit_orso_camp/join` 「그럼 같이 가는 거지?」 |
 | 대화 선택지 | [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오르소 케인](../03_NPC_Database/orso.md)(`orso`) |
 | 예상 결과 | 조건이 다 맞으면 오르소 케인이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
-| 확인할 월드 상태 | 조건: `act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) |
+| 확인할 월드 상태 | 조건: `act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) 그리고 꺼짐(`orso_came`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
 | 원본 | `data/maps/vartan_march.json:365` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
-## MX-109 바르탄 영지의 이렌 콜(`iren`): 꺼짐 iren_withdrew + 꺼짐 iren_recruited + 꺼짐 act1_refugees_saved + 꺼짐 act1_odric_blackmailed
+## MX-123 바르탄 영지의 이렌 콜(`iren`): 꺼짐 iren_withdrew + 꺼짐 iren_recruited + 꺼짐 act1_refugees_saved + 꺼짐 act1_odric_blackmailed + 꺼짐 iren_let_one_go + 꺼짐 iren_convoy_complete
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-109 |
-| 목적 | 바르탄 영지의 이렌 콜(`iren`): 꺼짐 iren_withdrew + 꺼짐 iren_recruited + 꺼짐 act1_refugees_saved + 꺼짐 act1_odric_blackmailed |
-| 시작 조건 | 바르탄 영지. 켤 깃발: 없음 · 끌 깃발: `iren_withdrew`, `iren_recruited`, `act1_refugees_saved`, `act1_odric_blackmailed` |
+| 테스트 ID | MX-123 |
+| 목적 | 바르탄 영지의 이렌 콜(`iren`): 꺼짐 iren_withdrew + 꺼짐 iren_recruited + 꺼짐 act1_refugees_saved + 꺼짐 act1_odric_blackmailed + 꺼짐 iren_let_one_go + 꺼짐 iren_convoy_complete |
+| 시작 조건 | 바르탄 영지. 켤 깃발: 없음 · 끌 깃발: `iren_withdrew`, `iren_recruited`, `act1_refugees_saved`, `act1_odric_blackmailed`, `iren_let_one_go`, `iren_convoy_complete` |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
-| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`iren_withdrew`을(를) 켜는 곳: 이렌 콜 대화 `iren_shelter_guard/stood_aside` 「당신이 데려온 사람들, 지금 닳고 있어요. 같이 보러 가요.」 / 이렌 콜 대화 `iren_tithe/withdrew` 「이 줄에서 몇 분이나 가고 싶어 했어요? 당신은 물어봤죠?」<br>`iren_recruited`을(를) 켜는 곳: 이렌 콜 대화 `iren_convoy/let_go` 「풀어 줘요. 손녀 보고 싶다잖아요.」 / 이렌 콜 대화 `iren_convoy/complete` 「일으켜요. 일흔 명이라고 했으면 일흔 명이에요.」<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`act1_odric_blackmailed`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/blackmail` 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`iren_withdrew`을(를) 켜는 곳: 이렌 콜 대화 `iren_shelter_guard/stood_aside` 「당신이 데려온 사람들, 지금 닳고 있어요. 같이 보러 가요.」 / 이렌 콜 대화 `iren_tithe/withdrew` 「이 줄에서 몇 분이나 가고 싶어 했어요? 당신은 물어봤죠?」<br>`iren_recruited`을(를) 켜는 곳: 이렌 콜 대화 `recruit_iren_camp/join` 「그래요. 같이 가요.」<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`act1_odric_blackmailed`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/blackmail` 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」<br>`iren_let_one_go`을(를) 켜는 곳: 이렌 콜 대화 `iren_convoy/let_go` 「풀어 줘요. 손녀 보고 싶다잖아요.」<br>`iren_convoy_complete`을(를) 켜는 곳: 이렌 콜 대화 `iren_convoy/complete` 「일으켜요. 일흔 명이라고 했으면 일흔 명이에요.」 |
 | 대화 선택지 | [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) |
 | 예상 결과 | 조건이 다 맞으면 이렌 콜이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
-| 확인할 월드 상태 | 조건: 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) |
+| 확인할 월드 상태 | 조건: 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
 | 원본 | `data/maps/vartan_march.json:405` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
-## MX-110 바르탄 영지의 저녁의 집 수사(`tithe_monk_0`): 꺼짐 iren_withdrew + 꺼짐 act1_refugees_saved + 꺼짐 act1_refugees_given + 꺼짐 act1_odric_blackmailed
+## MX-124 바르탄 영지의 저녁의 집 수사(`tithe_monk_0`): 꺼짐 iren_withdrew + 꺼짐 act1_refugees_saved + 꺼짐 act1_refugees_given + 꺼짐 act1_odric_blackmailed
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-110 |
+| 테스트 ID | MX-124 |
 | 목적 | 바르탄 영지의 저녁의 집 수사(`tithe_monk_0`): 꺼짐 iren_withdrew + 꺼짐 act1_refugees_saved + 꺼짐 act1_refugees_given + 꺼짐 act1_odric_blackmailed |
 | 시작 조건 | 바르탄 영지. 켤 깃발: 없음 · 끌 깃발: `iren_withdrew`, `act1_refugees_saved`, `act1_refugees_given`, `act1_odric_blackmailed` |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --debug=1` |

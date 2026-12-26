@@ -154,22 +154,22 @@
 | 상태 | **구현 완료** |
 | 한 사람으로 묶은 근거 | 대화 화자 |
 | 소속(세력) | — |
-| 맵 | [무너진 초소](../02_World_and_Maps/fallen_watch.md) |
+| 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 | 처음 태도 | — |
 | 전투 능력 | — |
 | 대화 | 가능 |
 | 거래 | 없음 |
 | 죽을 수 있는가 | 배치된 생물이 아니라 죽지 않는다. |
-| 관련 퀘스트 | [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md)(퀘스트 단계 chest, 퀘스트 시작) |
+| 관련 퀘스트 | [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md)(퀘스트 단계 chest, 퀘스트 시작) |
 | 실행 확인 | 엔진 단위 실행 |
 
 #### 상황별 대사 전문
 
 ##### 대화 dead_caravan
 
-전체 분기: [dead_caravan](../04_Dialogue_Database/dead_caravan.md) · 기획 메모: 무너진 감시탑 행렬의 죽은 마부
+전체 분기: [dead_caravan](../04_Dialogue_Database/dead_caravan.md) · 기획 메모: 남쪽 길 행렬의 죽은 마부
 
-- 언제: 자리·물건에 말 걸기(살펴보기): 무너진 초소 살펴보기 `caravan_wreck` — `corpse` 그리고 꺼짐(`dead_caravan_done`)
+- 언제: 자리·물건에 말 걸기(살펴보기): 잿개울 골짜기 살펴보기 `caravan_wreck` — `corpse` 그리고 꺼짐(`dead_caravan_done`)
 - 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `ask`
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
@@ -177,7 +177,7 @@
 | [ask](../04_Dialogue_Database/dead_caravan.md#node-ask) | `a0` 1번; `a1` 1번; `a2` 1번 | 죽은 마부의 턱이 삐걱 열립니다. 눈은 감긴 그대로이고, 목소리는 아주 먼 데서 오는 것처럼 들립니다. 「[wave]…묻는 말에만. 답한다.[/wave]」 | `a0`, `a1`, `a2`, `rest` |
 | [a0](../04_Dialogue_Database/dead_caravan.md#node-a0) | `ask` 1번 | 「하늘이 접혔다. 천처럼. 손이 뜨거웠다. 넘어졌다. 말이 울었다. 말은 안 넘어졌다.」 | `ask` |
 | [a1](../04_Dialogue_Database/dead_caravan.md#node-a1) | `ask` 2번 | 「작은 손. 빵을 먼저 집었다. 그다음에 나를 봤다. [slow]울면서 찔렀다.[/slow]」 | `ask` |
-| [a2](../04_Dialogue_Database/dead_caravan.md#node-a2) | `ask` 3번 | 「절벽 위 큰 것이 목에 건 열쇠. 우리 상자 열쇠. 동굴에 있다. 훈제한 것. 겨울 것.」 | `ask` |
+| [a2](../04_Dialogue_Database/dead_caravan.md#node-a2) | `ask` 3번 | 「마차 궤짝. 바닥에 고리. 당기면 열린다. 훈제한 것. 빵. 겨울 것.」 | `ask` |
 | [rest](../04_Dialogue_Database/dead_caravan.md#node-rest) | `ask` 4번 | 턱이 천천히 닫힙니다. 손을 대 보니 손등에 난 반원 자국부터 식어 가고 있습니다. | 끝 |
 
 ## voice.dead_courier_talk

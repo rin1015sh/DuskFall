@@ -68,7 +68,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | (오르소가 숨을 멈춘다) | [동행: orso] | → [orso](#node-orso) | 구현 완료 — 줄거리 시뮬레이션(black) · 엔진 실행 | `36` |
-| 2 | 아내분 일은 유감이에요. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `46` |
+| 2 | 아내분 일은 유감이에요. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `46` |
 
 ### node orso
 

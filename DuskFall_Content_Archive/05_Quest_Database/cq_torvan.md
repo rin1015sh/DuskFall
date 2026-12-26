@@ -10,13 +10,13 @@
 | 상태 | **구현 완료** |
 | 시작하게 하는 인물 | [토르방 하르크](../03_NPC_Database/torvan.md) |
 | 관련 인물 | [토르방 하르크](../03_NPC_Database/torvan.md), [보르스 데일](../03_NPC_Database/bors.md) |
-| 맵 | [무너진 초소](../02_World_and_Maps/fallen_watch.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md), [호박 평원](../02_World_and_Maps/amber_fields.md), [일곱째 관문](../02_World_and_Maps/seventh_gate.md) |
+| 맵 | [바르탄 영지](../02_World_and_Maps/vartan_march.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [호박 평원](../02_World_and_Maps/amber_fields.md), [일곱째 관문](../02_World_and_Maps/seventh_gate.md) |
 | 끝나는 단계 | `held`, `stayed`, `end_torvan_left` |
 | 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
 | 완료 확인 | 줄거리 시뮬레이션 alt, black, fight, king, leave, seat, side, side_fight, talk, x_erase, x_rite, x_walk에서 완료 깃발이 켜짐 |
-| 원본 | `data/content/quests.json:326` |
+| 원본 | `data/content/quests.json:373` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
 
@@ -32,89 +32,95 @@ flowchart TD
   classDef bad fill:#fff2b8,stroke:#b08a00,stroke-dasharray:4 3,color:#111;
   classDef next fill:#e8def5,stroke:#6a4a9a,color:#111;
   Q(["퀘스트 시작<br/>일곱째 관문"])
-  p1["토르방 하르크<br/>대화 recruit_torvan/accept_help<br/>그 다리로는 못 내려가요. 천부터 다시 감죠…<br/>판정 의학(지혜) DC 10 성공"]:::src
-  p2["토르방 하르크<br/>대화 recruit_torvan/forced<br/>여기서 죽을 거면 칼은 두고 죽어. 내가 쓰…<br/>판정 위협(매력) DC 12 성공"]:::src
+  p1["토르방 하르크<br/>대화 recruit_torvan_march/join<br/>밀가루가 아니라는 거, 우리 둘은 알죠. 같…"]:::src
+  p2["토르방 하르크<br/>대화 recruit_torvan_march/join_cold<br/>그거면 돼요."]:::src
+  p3["토르방 하르크<br/>대화 torvan_graves/join<br/>그럴게요. 몇 번을 물어도요."]:::src
+  p4["토르방 하르크<br/>대화 torvan_graves/join_honest<br/>대답 못 할 때도 있을 거예요. 그때는 그렇…"]:::src
+  ms_torvan_recruited["그 밖의 시작 1곳"]:::src
   s_rine["토르방에게 딸이 있었다. 리네, 다섯 살. 15년 전 일곱째 …"]
-  p3["토르방 하르크<br/>대화 camp_torvan_act1/rine<br/>그 나무 말, 누구 거예요?"]:::src
+  p5["토르방 하르크<br/>대화 camp_torvan_act1/rine<br/>그 나무 말, 누구 거예요?"]:::src
   s_order["15년 전 토르방은 명령대로 관문을 닫았다. 딸이 그 안에 있…"]
-  p4["보르스 데일<br/>대화 torvan_bors/order<br/>그날 명령, 누가 내렸어요?"]:::src
+  p6["보르스 데일<br/>대화 torvan_bors/order<br/>그날 명령, 누가 내렸어요?"]:::src
   s_killed["토르방이 보르스를 베었다. 오래 칼을 닦았다."]
-  p5["보르스 데일<br/>대화 torvan_bors/killed<br/>저 입으로 문을 닫으라고 했어요. 갚아 줘요…"]:::src
+  p7["보르스 데일<br/>대화 torvan_bors/killed<br/>저 입으로 문을 닫으라고 했어요. 갚아 줘요…"]:::src
   s_bors_dead["보르스가 죽었다. 토르방의 손이 아니라 우리 손에. 토르방은 …"]
-  p6["호박 평원의 보르스 데일( bors )<br/> bors  죽음"]:::src
-  p7["바르탄 영지의 보르스 데일( bors )<br/> bors  죽음"]:::src
+  p8["호박 평원의 보르스 데일( bors )<br/> bors  죽음"]:::src
+  p9["바르탄 영지의 보르스 데일( bors )<br/> bors  죽음"]:::src
   n_torvan_captain_killed{{"torvan_captain_killed 꺼져 있음"}}
   s_spared["토르방이 보르스를 살려 두었다."]
-  p8["보르스 데일<br/>대화 torvan_bors/spared<br/>명령은 위에서 왔어요. 이 사람도 도구였을 …<br/>판정 설득(매력) DC 12 성공"]:::src
-  p9["보르스 데일<br/>대화 torvan_bors/spared_cold<br/>명령은 위에서 왔어요. 이 사람도 도구였을 …<br/>판정 설득(매력) DC 12 실패"]:::src
+  p10["보르스 데일<br/>대화 torvan_bors/spared<br/>명령은 위에서 왔어요. 이 사람도 도구였을 …<br/>판정 설득(매력) DC 12 성공"]:::src
+  p11["보르스 데일<br/>대화 torvan_bors/spared_cold<br/>명령은 위에서 왔어요. 이 사람도 도구였을 …<br/>판정 설득(매력) DC 12 실패"]:::src
   s_given["보르스는 저녁의 집으로 간다. 관문 마을이 있는 그 안으로."]
-  p10["보르스 데일<br/>대화 torvan_bors/given<br/>저녁의 집에 가겠다는 사람이에요. 그냥 보내…"]:::src
+  p12["보르스 데일<br/>대화 torvan_bors/given<br/>저녁의 집에 가겠다는 사람이에요. 그냥 보내…"]:::src
   s_left["토르방이 떠났다. '두 번은 안 한다.' 그 말만 남겼다."]
-  p11["토르방 하르크<br/>대화 camp_torvan_act1/gone<br/>경계 안에 당신 딸이 있어요. 혼자 가서 어…<br/>판정 설득(매력) DC 20 실패"]:::src
-  p12["토르방 하르크<br/>대화 camp_torvan_act2/leave_seized<br/>짐을 쌌네요. 저녁의 집 때문이에요?"]:::src
+  p13["토르방 하르크<br/>대화 camp_torvan_act1/gone<br/>경계 안에 당신 딸이 있어요. 혼자 가서 어…<br/>판정 설득(매력) DC 20 실패"]:::src
+  p14["토르방 하르크<br/>대화 camp_torvan_act2/leave_seized<br/>짐을 쌌네요. 저녁의 집 때문이에요?"]:::src
   s_woken["리네가 깨어났다. 처음 보는 서른일곱 살 남자를 무서워한다."]
-  p13["토르방 하르크<br/>대화 torvan_rine/woken<br/>(뒤따라 뛴다)"]:::src
-  p14["토르방 하르크<br/>대화 torvan_rine_alone/woken<br/>(숨을 죽인다)"]:::src
+  p15["토르방 하르크<br/>대화 torvan_rine/woken<br/>(뒤따라 뛴다)"]:::src
+  p16["토르방 하르크<br/>대화 torvan_rine_alone/woken<br/>(숨을 죽인다)"]:::src
   s_knows["리네가 나무 말을 알아봤다. 토르방의 소매를 놓지 않는다."]
-  p15["토르방 하르크<br/>대화 torvan_rine/rine_knows<br/>리네, 이 아저씨가 네 아빠야.<br/>판정 설득(매력) DC 15 성공"]:::src
+  p17["토르방 하르크<br/>대화 torvan_rine/rine_knows<br/>리네, 이 아저씨가 네 아빠야.<br/>판정 설득(매력) DC 15 성공"]:::src
   s_accepts["리네는 토르방을 아저씨라고 부른다. 토르방은 그거면 됐다고 한…"]
-  p16["토르방 하르크<br/>대화 camp_torvan_act2/woken2<br/>괜찮은 사람은 칼을 멈추지 않아요.<br/>판정 통찰(지혜) DC 12 성공"]:::src
+  p18["토르방 하르크<br/>대화 camp_torvan_act2/woken2<br/>괜찮은 사람은 칼을 멈추지 않아요.<br/>판정 통찰(지혜) DC 12 성공"]:::src
   s_waiting["토르방은 리네를 깨우지 않았다. 끝까지 기다리겠다고 했다."]
-  p17["토르방 하르크<br/>대화 torvan_rine/left<br/>지금은 두고, 해가 질 때까지 기다려요."]:::src
+  p19["토르방 하르크<br/>대화 torvan_rine/left<br/>지금은 두고, 해가 질 때까지 기다려요."]:::src
   s_horse["다리 네 개. 나무 말을 다 깎았다."]
-  p18["토르방 하르크<br/>대화 torvan_gate/held<br/>문은 맡길게요. 가요, 토르방."]:::src
-  p19["토르방 하르크<br/>대화 torvan_gate/held_sorry<br/>문 앞에는 다른 사람도 설 수 있어요. 아이…<br/>판정 설득(매력) DC 18 실패"]:::src
+  p20["토르방 하르크<br/>대화 torvan_gate/held<br/>문은 맡길게요. 가요, 토르방."]:::src
+  p21["토르방 하르크<br/>대화 torvan_gate/held_sorry<br/>문 앞에는 다른 사람도 설 수 있어요. 아이…<br/>판정 설득(매력) DC 18 실패"]:::src
   s_held(["완료<br/>토르방은 열린 관문 앞에 섰다. 이번엔 문을 닫지 않았다."]):::done
   s_stayed(["완료<br/>토르방은 문이 아니라 아이 곁에 있기로 했다."]):::done
-  p20["토르방 하르크<br/>대화 torvan_gate/stayed<br/>문 앞에는 다른 사람도 설 수 있어요. 아이…<br/>판정 설득(매력) DC 18 성공"]:::src
-  p21["토르방 하르크<br/>대화 torvan_gate/stayed_party<br/>리네 곁에 있으려면 해를 잡는 손부터 막아야…<br/>판정 설득(매력) DC 16 성공"]:::src
+  p22["토르방 하르크<br/>대화 torvan_gate/stayed<br/>문 앞에는 다른 사람도 설 수 있어요. 아이…<br/>판정 설득(매력) DC 18 성공"]:::src
+  p23["토르방 하르크<br/>대화 torvan_gate/stayed_party<br/>리네 곁에 있으려면 해를 잡는 손부터 막아야…<br/>판정 설득(매력) DC 16 성공"]:::src
   s_end_torvan_left(["완료<br/>토르방은 피난민을 넘긴 밤에 떠났다."]):::done
   z1["이어지는 퀘스트<br/>새벽 조각"]:::next
   Q -.-> p10
   Q -.-> p11
+  Q -.-> p12
   Q -.-> p13
   Q -.-> p15
   Q -.-> p17
-  Q -.-> p18
   Q -.-> p19
   Q -.-> p20
-  Q -.-> p3
-  Q -.-> p4
+  Q -.-> p21
+  Q -.-> p22
   Q -.-> p5
+  Q -.-> p6
   Q -.-> p7
-  Q -.-> p8
   Q -.-> p9
+  ms_torvan_recruited --> Q
   n_torvan_captain_killed --> s_bors_dead
   p1 --> Q
-  p10 --> s_given
-  p11 --> s_end_torvan_left
-  p11 --> s_left
-  p12 --> s_end_torvan_left
-  p12 --> s_left
-  p13 --> s_woken
-  p14 --> s_woken
-  p15 --> s_knows
-  p16 --> s_accepts
-  p17 --> s_waiting
-  p18 --> s_held
-  p18 --> s_horse
-  p19 --> s_held
-  p19 --> s_horse
+  p10 --> s_spared
+  p11 --> s_spared
+  p12 --> s_given
+  p13 --> s_end_torvan_left
+  p13 --> s_left
+  p14 --> s_end_torvan_left
+  p14 --> s_left
+  p15 --> s_woken
+  p16 --> s_woken
+  p17 --> s_knows
+  p18 --> s_accepts
+  p19 --> s_waiting
   p2 --> Q
-  p20 --> s_stayed
-  p21 --> s_stayed
-  p3 --> s_rine
-  p4 --> s_order
-  p5 --> s_killed
-  p6 --> s_bors_dead
-  p7 --> s_bors_dead
-  p8 --> s_spared
-  p9 --> s_spared
-  s_left -. "torvan_left" .-> p14
-  s_spared -. "torvan_captain_spared" .-> p6
-  s_waiting -. "torvan_daughter_left" .-> p21
-  s_woken -. "torvan_daughter_woken" .-> p12
-  s_woken -. "torvan_daughter_woken" .-> p16
+  p20 --> s_held
+  p20 --> s_horse
+  p21 --> s_held
+  p21 --> s_horse
+  p22 --> s_stayed
+  p23 --> s_stayed
+  p3 --> Q
+  p4 --> Q
+  p5 --> s_rine
+  p6 --> s_order
+  p7 --> s_killed
+  p8 --> s_bors_dead
+  p9 --> s_bors_dead
+  s_left -. "torvan_left" .-> p16
+  s_spared -. "torvan_captain_spared" .-> p8
+  s_waiting -. "torvan_daughter_left" .-> p23
+  s_woken -. "torvan_daughter_woken" .-> p14
+  s_woken -. "torvan_daughter_woken" .-> p18
   s_woken ==> z1
 ```
 
@@ -122,8 +128,11 @@ flowchart TD
 
 **`torvan_recruited`**
 
-- 대화 [recruit_torvan/accept_help](../04_Dialogue_Database/recruit_torvan.md#node-accept_help) 「그 다리로는 못 내려가요. 천부터 다시 감죠.」 (조건 `torvan_leg_hurt`; 의학(지혜) DC 10 성공) · `data/dialogues/recruit_torvan.json:198`
-- 대화 [recruit_torvan/forced](../04_Dialogue_Database/recruit_torvan.md#node-forced) 「여기서 죽을 거면 칼은 두고 죽어. 내가 쓰게.」 (위협(매력) DC 12 성공) · `data/dialogues/recruit_torvan.json:252`
+- 대화 [recruit_torvan_march/join](../04_Dialogue_Database/recruit_torvan_march.md#node-join) 「밀가루가 아니라는 거, 우리 둘은 알죠. 같이 알아봐요.」 (조건 꺼짐([마음이 상함(호감 0 미만): torvan])) · `data/dialogues/recruit_torvan_march.json:37`
+- 대화 [recruit_torvan_march/join_cold](../04_Dialogue_Database/recruit_torvan_march.md#node-join_cold) 「그거면 돼요.」 (조건 [마음이 상함(호감 0 미만): torvan]) · `data/dialogues/recruit_torvan_march.json:38`
+- 대화 [torvan_graves/join](../04_Dialogue_Database/torvan_graves.md#node-join) 「그럴게요. 몇 번을 물어도요.」 (조건 `torvan_graves_done` 그리고 [마음이 기욺(호감 +2 이상): torvan]) · `data/dialogues/torvan_graves.json:34`
+- 대화 [torvan_graves/join_honest](../04_Dialogue_Database/torvan_graves.md#node-join_honest) 「대답 못 할 때도 있을 거예요. 그때는 그렇다고 말할게요.」 (조건 `torvan_graves_done` 그리고 [마음이 기욺(호감 +2 이상): torvan]) · `data/dialogues/torvan_graves.json:35`
+- 대화 [torvan_graves/forced](../04_Dialogue_Database/torvan_graves.md#node-forced) 「일어나. 죽은 놈들은 어디 안 가. 네 칼이 필요해.」 (조건 꺼짐(`torvan_pushed`); 위협(매력) DC 14 성공) · `data/dialogues/torvan_graves.json:48`
 
 ## 단계와 풀이 길
 
@@ -136,6 +145,7 @@ flowchart TD
 조건: 깃발 `torvan_told_rine`
 
 - 대화 [camp_torvan_act1/rine](../04_Dialogue_Database/camp_torvan_act1.md#node-rine) 「그 나무 말, 누구 거예요?」 (조건 `torvan_horse_returned`) → [`torvan_told_rine`](../10_World_State_and_Flags/flags_stuv.md#torvan_told_rine) · `data/dialogues/camp_torvan_act1.json:100`
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
 ### order
 
@@ -215,7 +225,7 @@ flowchart TD
 
 - 대화 [torvan_rine/woken](../04_Dialogue_Database/torvan_rine.md#node-woken) 「(뒤따라 뛴다)」 → [`torvan_daughter_woken`](../10_World_State_and_Flags/flags_stuv.md#torvan_daughter_woken) · `data/dialogues/torvan_rine.json:144`
 - 대화 [torvan_rine_alone/woken](../04_Dialogue_Database/torvan_rine_alone.md#node-woken) 「(숨을 죽인다)」 (조건 `has_dawn_shard`) → [`torvan_daughter_woken`](../10_World_State_and_Flags/flags_stuv.md#torvan_daughter_woken) · `data/dialogues/torvan_rine_alone.json:91`
-- 시뮬레이션에서 켜짐: black, fight, king, leave, seat, talk, x_erase, x_rite
+- 시뮬레이션에서 켜짐: fight, king, leave, seat, talk, x_erase, x_rite
 
 ### knows
 
@@ -226,7 +236,7 @@ flowchart TD
 조건: 깃발 `rine_knows_father`
 
 - 대화 [torvan_rine/rine_knows](../04_Dialogue_Database/torvan_rine.md#node-rine_knows) 「리네, 이 아저씨가 네 아빠야.」 (설득(매력) DC 15 성공) → [`rine_knows_father`](../10_World_State_and_Flags/flags_opqr.md#rine_knows_father) · `data/dialogues/torvan_rine.json:179`
-- 시뮬레이션에서 켜짐: black, fight, king, seat, talk, x_erase, x_rite
+- 시뮬레이션에서 켜짐: fight, king, seat, talk, x_erase, x_rite
 
 ### accepts
 
@@ -237,7 +247,7 @@ flowchart TD
 조건: 깃발 `torvan_accepts_rine`
 
 - 대화 [camp_torvan_act2/woken2](../04_Dialogue_Database/camp_torvan_act2.md#node-woken2) 「괜찮은 사람은 칼을 멈추지 않아요.」 (조건 `torvan_daughter_woken`; 통찰(지혜) DC 12 성공) → [`torvan_accepts_rine`](../10_World_State_and_Flags/flags_stuv.md#torvan_accepts_rine) · `data/dialogues/camp_torvan_act2.json:127`
-- 시뮬레이션에서 켜짐: black, fight, king, seat, talk, x_erase, x_rite
+- 시뮬레이션에서 켜짐: fight, king, seat, talk, x_erase, x_rite
 
 ### waiting
 

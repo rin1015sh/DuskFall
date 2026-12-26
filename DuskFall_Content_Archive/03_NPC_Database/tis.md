@@ -4,31 +4,38 @@
 |---|---|
 | 게임 화면 이름 | 티스 마르로우 |
 | 영어 이름 | Tis Marlowe |
-| 상태 | **구현 완료** |
+| 상태 | **부분 구현** |
 | 한 사람으로 묶은 근거 | 동료 이름 |
 | 소속(세력) | — |
-| 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
+| 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [초소 지하 감방](../02_World_and_Maps/tithe_cells.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 | 처음 태도 | 파티 합류 가능 |
 | 전투 능력 | 동료 클래스 로그, 배경·종족 {"background": "charlatan", "skills": ["acrobatics", "perception", "investigation", "stealth"]} |
 | 대화 | 가능 |
 | 거래 | 없음 |
 | 죽을 수 있는가 | 생물로 배치되어 공격할 수 있다(중립이면 범죄로 처리 — `scripts/rules/law.gd`). 죽으면 [`dead_tis`](../10_World_State_and_Flags/flags_def.md#dead_tis)이(가) 켜진다. |
-| 관련 퀘스트 | [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md)(퀘스트 단계 seer, 퀘스트 단계 tis, 퀘스트 단계 tis_fled); [마지막 인사](../05_Quest_Database/cq_tis.md)(퀘스트 단계 curtain (완료), 퀘스트 단계 end_tis_left (완료), 퀘스트 단계 family, 퀘스트 단계 father, 퀘스트 단계 last_lie (완료), 퀘스트 단계 night, 퀘스트 단계 own, 퀘스트 단계 scared, 퀘스트 단계 tis_left, 퀘스트 시작) |
-| 실행 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
+| 관련 퀘스트 | [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md)(퀘스트 단계 seer, 퀘스트 단계 tis, 퀘스트 단계 tis_fled); [마지막 인사](../05_Quest_Database/cq_tis.md)(퀘스트 단계 curtain (완료), 퀘스트 단계 end_tis_left (완료), 퀘스트 단계 family, 퀘스트 단계 father, 퀘스트 단계 last_lie (완료), 퀘스트 단계 night, 퀘스트 단계 own, 퀘스트 단계 scared, 퀘스트 단계 tis_left, 퀘스트 시작); [밀가루 열일곱 자루](../05_Quest_Database/mq_cells.md)(퀘스트 단계 tis) |
+| 실행 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk |
 | 좋아하고 싫어하는 것 | 기만 +1, 자유 +1, 자비 +1, 질서 -1, 잔혹 -1 (`data/rules/regard.json`) |
 
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 
-- 한 줄:** 사라진 사람의 목소리를 흉내 내 유족에게 파는 사기꾼 — 집에서는 매일 밤 사라진 엄마 목소리로 아버지를 재운다. `docs/story/companions.md:129`
-- 원하는 것:** 엄마를 찾아 아버지에게 데려가 거짓말을 끝내기. **필요한 것:** 거짓말 없이도 사랑받을 수 있다고 믿기. `docs/story/companions.md:130`
-- 버릇:** 동전을 손가락 사이로 굴린다(한 번도 안 떨어뜨림). 곁에 있는 사람 말투를 따라 한다 — 2막부터 대사에 주인공 말버릇(주인공이 자주 고른 선택지 꼬리표: 설득이면 "자, 그러니까", 위협이면 "됐고")이 섞인다(엔진 없음 → 2막 대사에 '주인공 흉내' 대사 하나만 고정으로). `docs/story/companions.md:131`
+- 한 줄:** 사라진 사람의 목소리를 흉내 내 유족에게 파는 사기꾼 — 집에서는 매일 밤 사라진 엄마 목소리로 아버지를 재운다. `docs/story/companions.md:132`
+- 원하는 것:** 엄마를 찾아 아버지에게 데려가 거짓말을 끝내기. **필요한 것:** 거짓말 없이도 사랑받을 수 있다고 믿기. `docs/story/companions.md:133`
+- 버릇:** 동전을 손가락 사이로 굴린다(한 번도 안 떨어뜨림). 곁에 있는 사람 말투를 따라 한다 — 2막부터 대사에 주인공 말버릇(주인공이 자주 고른 선택지 꼬리표: 설득이면 "자, 그러니까", 위협이면 "됐고")이 섞인다(엔진 없음 → 2막 대사에 '주인공 흉내' 대사 하나만 고정으로). `docs/story/companions.md:134`
 
 **놓인 자리와 등장 조건**
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 다리 통행소 | 76,75 | `tis` | 동료 | 꺼짐(`tis_fled_toll`) | [recruit_tis](../04_Dialogue_Database/recruit_tis.md) | `data/maps/ashbrook_vale.json:94` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 59,105 | `tis` | 동료 | `tis_fled_toll` 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`) | [recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md) | `data/maps/vartan_march.json:310` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 다리 통행소 | 76,75 | `tis` | 동료 | 꺼짐(`tis_fled_toll`) 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`tis_at_march`) | [recruit_tis](../04_Dialogue_Database/recruit_tis.md) | `data/maps/ashbrook_vale.json:101` |
+| [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) | (이름 없는 구역 `cell_row`) > 초소 지하 | 9,4 | `tis` | 동료 | 항상 | [tc_tis](../04_Dialogue_Database/tc_tis.md) | `data/maps/tithe_cells.json:14` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 59,105 | `tis` | 동료 | 꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`) | [recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md) | `data/maps/vartan_march.json:310` |
+
+**이야기에 따라 옮겨 서는 자리**(파티가 보지 않을 때 옮긴다)
+
+| 맵 | 칸 | 배치 id | 옮기는 조건 | 대화 |
+|---|---|---|---|---|
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 147,74 | `tis` | `tis_owes` | [tis_road](../04_Dialogue_Database/tis_road.md) |
 
 겉모습: 몬스터·클래스 기본 인형
 
@@ -42,53 +49,112 @@
 
 | 일어나는 곳 | 변화 |
 |---|---|
-| [recruit_tis/coerced](../04_Dialogue_Database/recruit_tis.md#node-coerced) | 동료 영입: 티스 마르로우 |
-| [recruit_tis/covered](../04_Dialogue_Database/recruit_tis.md#node-covered) | 동료 영입: 티스 마르로우 |
-| [recruit_tis/outconned](../04_Dialogue_Database/recruit_tis.md#node-outconned) | 동료 영입: 티스 마르로우 |
-| [recruit_tis/mark](../04_Dialogue_Database/recruit_tis.md#node-mark) | 동료 영입: 티스 마르로우 |
+| [recruit_tis/coerced](../04_Dialogue_Database/recruit_tis.md#node-coerced) | 동료 관계(본 일의 표식): 잔혹(`cruelty`) |
+| [recruit_tis/covered](../04_Dialogue_Database/recruit_tis.md#node-covered) | 동료 관계(본 일의 표식): 자비(`mercy`) |
+| [recruit_tis/outconned](../04_Dialogue_Database/recruit_tis.md#node-outconned) | 동료 관계(본 일의 표식): 기만(`deceit`) |
+| [tis_road/lip](../04_Dialogue_Database/tis_road.md#node-lip) | 동료 관계(본 일의 표식): 자비(`mercy`) |
+| [tis_road/join](../04_Dialogue_Database/tis_road.md#node-join) | 동료 영입: 티스 마르로우 |
+| [tis_road/join_price](../04_Dialogue_Database/tis_road.md#node-join_price) | 동료 영입: 티스 마르로우 |
+| [tc_tis/join](../04_Dialogue_Database/tc_tis.md#node-join) | 동료 영입: 티스 마르로우 |
 | [recruit_tis_camp/join](../04_Dialogue_Database/recruit_tis_camp.md#node-join) | 동료 영입: 티스 마르로우 |
+| [recruit_tis_camp/asked](../04_Dialogue_Database/recruit_tis_camp.md#node-asked) | 동료 관계(본 일의 표식): 자유(`freedom`) |
 | [camp_tis_act2/expose](../04_Dialogue_Database/camp_tis_act2.md#node-expose) | 파티 이탈: 티스 마르로우 |
+| [tc_tis_exit/stay](../04_Dialogue_Database/tc_tis_exit.md#node-stay) | 파티 이탈: 티스 마르로우 |
+| [tc_tis_exit/thanks](../04_Dialogue_Database/tc_tis_exit.md#node-thanks) | 파티 이탈: 티스 마르로우 |
+| [tc_tis_exit/caught](../04_Dialogue_Database/tc_tis_exit.md#node-caught) | 파티 이탈: 티스 마르로우 |
 
 ## 상황별 대사 전문
 
 ### 대화 recruit_tis
 
-전체 분기: [recruit_tis](../04_Dialogue_Database/recruit_tis.md) · 기획 메모: [1-09] 다리 통행소 산적들 틈의 '점쟁이' 티스. 통찰로 정체를 알아채면 협박·덮어 주기·되속이기로 영입. 산적에게 고자질하면 달아남(tis_fled_toll — 바르탄 캠프에서 재등장).
+전체 분기: [recruit_tis](../04_Dialogue_Database/recruit_tis.md) · 기획 메모: [1-09] 다리 통행소 산적들 틈의 '점쟁이' 티스. 여기서는 합류하지 않는다(2026-12-26). 덮어 주기·되속이기·낙인 이야기는 tis_owes를 켜고 티스는 동쪽 고갯길(tis_road)에서 제 발로 기다린다. 협박하면 알겠다고 하고 달아난다(tis_fled_toll — 바르탄 캠프). 고자질해도 달아난다.
 
-- 언제: 잿개울 골짜기의 티스 마르로우에게 말 걸기(칸 76,75) — 꺼짐(`tis_fled_toll`)
+- 언제: 잿개울 골짜기의 티스 마르로우에게 말 걸기(칸 76,75) — 꺼짐(`tis_fled_toll`) 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`tis_at_march`)
+- 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
+- 말머리: `tis_owes`이면 → `owes`
+- 말머리: `tc_tis_met` 그리고 꺼짐(`tc_tis_again`)이면 → `tc_again`
+
+| 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
+|---|---|---|---|
+| [tc_again](../04_Dialogue_Database/recruit_tis.md#node-tc_again) | 시작 | 점괘 판 뒤에 낯익은 장갑이 보입니다. 「[grin]오, 손님! 운명 봐 드릴…[/grin]」 웃음이 반 박자 멈춥니다. 「[wary][whisper]…모르는 척해. 나 여기서는 점쟁이야.[/whisper][/wary]」 | `caught`, `greet`, `tc_gold` |
+| [tc_gold](../04_Dialogue_Database/recruit_tis.md#node-tc_gold) | `tc_again` 1번 | 「[whisper]아, 그거. 빌린 거야. 봐, 여기 있잖아.[/whisper]」 티스가 점괘 판 밑에서 금화를 꺼내 줍니다. 세어 보니 다섯 닢이 더 많습니다. 「[whisper]…이자. 묻지 마. 물으면 도로 가져간다.[/whisper]」 | `caught`, `greet` |
+| [greet](../04_Dialogue_Database/recruit_tis.md#node-greet) | `tc_again` 3번; `tc_gold` 2번; `fortune` 3번; `fortune_paid` 1번; `voice` 1번; `tl_trade` 2번 | 「[grin]오, 손님! 운명 봐 드릴까? 산적 나리들 단골집이라 할인은 없는데 정확도는 보장해. 어머, 손등에 해가 반쯤 걸렸네. 이런 손금은 특별 요금… 아, 이거 손금이 아니구나.[/grin]」<br>— 자동 판정 `tis_not_bandit`: 이 점쟁이는 산적들이 웃을 때마다 반 박자 늦게 따라 웃습니다. 그러면서도 손은 통행세 자루 곁을 떠나지 않습니다.<br>— 자동 판정 `tis_glove_mark`: 장갑 끝이 살짝 들린 틈으로 [gold]잿빛 반원[/gold]이 비쳐 보입니다. | `caught`, `fortune`, `leave`, `mark`, `tl_stash`, `tl_trade` |
+| [fortune](../04_Dialogue_Database/recruit_tis.md#node-fortune) | `greet` 1번 | 티스가 눈을 감습니다. 그러더니 갑자기 늙은 남자처럼 갈라진 목소리가 나옵니다. 「'[wave]길 위에서 잃은 걸 길 끝에서 찾으리라.[/wave]'」 잠시 뒤 티스가 한쪽 눈만 뜨고 당신을 살핍니다. 「…뭐, 웬만하면 다 맞는 말이야. 동전 한 닢.」 | `fortune_paid`, `greet`, `voice` |
+| [fortune_paid](../04_Dialogue_Database/recruit_tis.md#node-fortune_paid) | `fortune` 1번 | 「고마워. 어머, 이거 오늘 번 것 중에 유일하게 정직한 돈이네. 따로 넣어 둬야지.」 | `greet` |
+| [voice](../04_Dialogue_Database/recruit_tis.md#node-voice) | `fortune` 2번 | 티스가 웃기는 하는데, 그 웃음이 반 박자 늦습니다. 「[smile]재주야, 재주. 돌아가신 분 목소리로 한 말씀 해 드리면 다들 울면서 지갑을 열거든. 할아버지는 두 닢, 남편은 다섯 닢. …방금 그건 누구 건지 몰라. [whisper]안 배운 건데.[/whisper][/smile]」 | `greet` |
+| [caught](../04_Dialogue_Database/recruit_tis.md#node-caught) | `tc_again` 2번; `tc_gold` 1번; `greet` 2번; `tl_trade` 1번; `tl_stash` 1번 | 티스의 입은 여전히 웃고 있는데, 목소리만 뚝 떨어집니다. 「[wary][whisper]…목소리 낮춰. 저 나리들, 숫자 세는 건 느려도 칼은 빨라.[/whisper] 얼마야? 반? 삼 분의 일?[/wary]」 | `calls_bluff`, `coerced`, `covered`, `exposed`, `laughs`, `leave`, `outconned` |
+| [coerced](../04_Dialogue_Database/recruit_tis.md#node-coerced) | `caught` 1번 성공 | 「[grin]어머, 협박이네. 다정하기도 하지. 좋아, 갈게. 짐만 챙기고. 다리 밑에서 봐.[/grin]」 티스가 점괘 판을 접어 옆구리에 끼고 다리 밑으로 내려갑니다. 한참을 기다려도 올라오는 사람은 없습니다. 다리 밑에는 점괘 판만 놓여 있습니다. '[wave]잃은 건 길 끝에서 찾으리라.[/wave]' | 끝 |
+| [covered](../04_Dialogue_Database/recruit_tis.md#node-covered) | `caught` 2번 | 티스의 웃음이 잠깐 사라졌다가 돌아옵니다. 이런 대답은 예상하지 못한 모양입니다. 「[surprise]…공짜는 싫은데. 그럼 빚으로 달아 둬.[/surprise]」 그러고는 고개를 젓습니다. 「같이는 안 가. [whisper]빚진 사람 옆에서 자면 잠이 안 와.[/whisper] 나 빚은 꼭 갚아. 돈으로는 안 갚고.」 | 끝 |
+| [outconned](../04_Dialogue_Database/recruit_tis.md#node-outconned) | `caught` 3번 성공 | 티스가 눈을 동그랗게 뜨고 당신을 봅니다. 「[surprise]당신… 거짓말 [b]진짜[/b] 못한다.[/surprise]」 그러고는 참지 못하고 킥킥 웃습니다. 「[grin]근데 얼굴 하나 안 빨개지네? 그건 돈 주고도 못 배워. 털지는 말자. 이 자루는 내가 석 달을 들여다본 거야.[/grin]」 웃음 끝에 덧붙입니다. 「…가는 길에 고개 있지. 거기 물가 의자가 앉기 좋아. 그냥 그렇다고.」 | 끝 |
+| [calls_bluff](../04_Dialogue_Database/recruit_tis.md#node-calls_bluff) | `caught` 1번 실패 | 티스가 팔짱을 끼고 당신을 빤히 봅니다. 하나도 겁먹지 않은 얼굴입니다. 「[proud]해 봐. 크게. 누구 말을 믿겠어? 단골 점쟁이야, 떠돌이야? …그래도 표정은 좋았어. 동전 한 닢어치. 마음 바뀌면 와.[/proud]」 | 끝 |
+| [laughs](../04_Dialogue_Database/recruit_tis.md#node-laughs) | `caught` 3번 실패 | 「[grin]푸흡. 미안, 미안. '[wave]나도 저 자루 보고 왔어.[/wave]'[/grin]」 티스의 입에서 당신 목소리가 나왔습니다. 토씨 하나, 숨 쉬는 데까지 똑같습니다. 「[grin]계속해 봐. 응원할게.[/grin]」 | 끝 |
+| [exposed](../04_Dialogue_Database/recruit_tis.md#node-exposed) | `caught` 4번 | 티스가 당신보다 더 크게 외칩니다. 「[surprise][shout]아이고 나리들![/shout] 이 사람들이 자루를 노린대요![/surprise]」 산적 하나가 자루를 들어 무게를 가늠해 보더니 침을 뱉습니다. 산적: 「[grin]야, 점쟁이. 느그 어미가 손버릇을 그렇게 가르치디?[/grin]」 그 말에 티스의 웃음이 뚝 끊깁니다. 산적들이 당신을 노려보는 사이, 티스는 다리 밑으로 사라지고 없습니다. | 끝 |
+| [mark](../04_Dialogue_Database/recruit_tis.md#node-mark) | `greet` 3번 | 티스가 얼른 장갑을 고쳐 낍니다. 「[surprise]이건 패션이야. 이번 철 유행. 다들 하나씩…[/surprise]」 점점 빨라지던 말이 툭 끊깁니다. 「[fear]…[b]너도?[/b][/fear]」 농담이 더 나오지 않는 걸 보니 정말 무서웠던 모양입니다. 「그거 고치는 데 알면… 아니야. 됐어. 손님, 뒤에 줄 섰어.」 뒤에는 아무도 없습니다. | 끝 |
+| [leave](../04_Dialogue_Database/recruit_tis.md#node-leave) | `greet` 4번; `caught` 5번 | 「또 와. 다음엔 진짜로 봐 줄게. 아마. 요금은 진짜로 받고.」 | 끝 |
+| [tl_trade](../04_Dialogue_Database/recruit_tis.md#node-tl_trade) | `greet` 5번 | 티스의 웃음이 멎더니, 조금 있다가 다른 웃음이 나옵니다. 아까보다 조금 못생긴 웃음인데, 아마 이쪽이 진짜일 겁니다. 「…동업자네. 어디서 배웠어? 아니, 말하지 마. 나도 안 할 거니까.」 | `caught`, `greet` |
+| [tl_stash](../04_Dialogue_Database/recruit_tis.md#node-tl_stash) | `greet` 6번 | 티스가 점괘 판 위에 슬그머니 팔꿈치를 올립니다. 너무 자연스러워서 오히려 수상합니다. 「[wary]무슨 소리야, 손님. …몇 살 때?[/wary]」 | `caught`, `greet` |
+| [owes](../04_Dialogue_Database/recruit_tis.md#node-owes) | 시작 | 「[whisper]아는 척하지 말라니까.[/whisper]」 티스가 입술을 거의 움직이지 않고 말합니다. 「[grin]오늘 운세! 볼일 끝난 손님은 갈 길을 간다![/grin]」 | 끝 |
+
+### 대화 tis_road
+
+전체 분기: [tis_road](../04_Dialogue_Database/tis_road.md) · 기획 메모: [1-09b] 동쪽 고갯길에서 제 발로 기다리는 티스(tis_owes). 마음이 기울었으면(warm:tis) 부탁하고 합류, 아니면 빚만 갚는다 — 덮어 준 일을 떠올리게 하거나 설득하면 합류, 못 하면 먼저 떠나 바르탄 캠프에서 한 번 더(tis_at_march).
+
+- 언제: 잿개울 골짜기의 티스 마르로우에게 말 걸기(칸 147,74) — 꺼짐(`tis_fled_toll`) 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`tis_at_march`) 그리고 `tis_owes`
 - 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/recruit_tis.md#node-greet) | `fortune` 3번; `fortune_paid` 1번; `voice` 1번 | 「[grin]오, 손님! 운명 봐 드릴까? 산적 나리들 단골집이라 할인은 없는데 정확도는 보장해. 어머, 손등에 해가 반쯤 걸렸네. 이런 손금은 특별 요금… 아, 이거 손금이 아니구나.[/grin]」<br>— 자동 판정 `tis_not_bandit`: 이 점쟁이는 산적들이 웃을 때마다 반 박자 늦게 따라 웃습니다. 그러면서도 손은 통행세 자루 곁을 떠나지 않습니다.<br>— 자동 판정 `tis_glove_mark`: 장갑 끝이 살짝 들린 틈으로 [gold]잿빛 반원[/gold]이 비쳐 보입니다. | `caught`, `fortune`, `leave`, `mark`, `tl_stash`, `tl_trade` |
-| [fortune](../04_Dialogue_Database/recruit_tis.md#node-fortune) | `greet` 1번 | 티스가 눈을 감습니다. 그러더니 갑자기 늙은 남자처럼 갈라진 목소리가 나옵니다. 「'[wave]길 위에서 잃은 걸 길 끝에서 찾으리라.[/wave]'」 잠시 뒤 티스가 한쪽 눈만 뜨고 당신을 살핍니다. 「…뭐, 웬만하면 다 맞는 말이야. 동전 한 닢.」 | `fortune_paid`, `greet`, `voice` |
-| [fortune_paid](../04_Dialogue_Database/recruit_tis.md#node-fortune_paid) | `fortune` 1번 | 「고마워. 어머, 이거 오늘 번 것 중에 유일하게 정직한 돈이네. 따로 넣어 둬야지.」 | `greet` |
-| [voice](../04_Dialogue_Database/recruit_tis.md#node-voice) | `fortune` 2번 | 티스가 웃기는 하는데, 그 웃음이 반 박자 늦습니다. 「[smile]재주야, 재주. 돌아가신 분 목소리로 한 말씀 해 드리면 다들 울면서 지갑을 열거든. 할아버지는 두 닢, 남편은 다섯 닢. …방금 그건 누구 건지 몰라. [whisper]안 배운 건데.[/whisper][/smile]」 | `greet` |
-| [caught](../04_Dialogue_Database/recruit_tis.md#node-caught) | `greet` 2번; `tl_trade` 1번; `tl_stash` 1번 | 티스의 입은 여전히 웃고 있는데, 목소리만 뚝 떨어집니다. 「[wary][whisper]…목소리 낮춰. 저 나리들, 숫자 세는 건 느려도 칼은 빨라.[/whisper] 얼마야? 반? 삼 분의 일?[/wary]」 | `calls_bluff`, `coerced`, `covered`, `exposed`, `laughs`, `leave`, `outconned` |
-| [coerced](../04_Dialogue_Database/recruit_tis.md#node-coerced) | `caught` 1번 성공 | 「[grin]어머, 협박이네. 다정하기도 하지. 좋아, 따라갈게. 대신 앞으로 지갑은 자주 세어 봐. 나는 매일 셀 거니까.[/grin]」 | 끝 |
-| [covered](../04_Dialogue_Database/recruit_tis.md#node-covered) | `caught` 2번 | 티스의 웃음이 잠깐 사라졌다가 돌아옵니다. 이런 대답은 예상하지 못한 모양입니다. 「[surprise]…공짜는 싫은데. 그럼 빚으로 달아 둬. 나 빚은 꼭 갚아. 돈으로는 안 갚고.[/surprise]」 | 끝 |
-| [outconned](../04_Dialogue_Database/recruit_tis.md#node-outconned) | `caught` 3번 성공 | 티스가 눈을 동그랗게 뜨고 당신을 봅니다. 「[surprise]당신… 거짓말 [b]진짜[/b] 못한다.[/surprise]」 그러고는 참지 못하고 킥킥 웃습니다. 「[grin]근데 얼굴 하나 안 빨개지네? 그건 돈 주고도 못 배워. 털지는 말고 그냥 같이 가자. 다들 당신만 쳐다볼 테니까, 난 그 옆이 제일 안전하겠어.[/grin]」 | 끝 |
-| [calls_bluff](../04_Dialogue_Database/recruit_tis.md#node-calls_bluff) | `caught` 1번 실패 | 티스가 팔짱을 끼고 당신을 빤히 봅니다. 하나도 겁먹지 않은 얼굴입니다. 「[proud]해 봐. 크게. 누구 말을 믿겠어? 단골 점쟁이야, 떠돌이야? …그래도 표정은 좋았어. 동전 한 닢어치. 마음 바뀌면 와.[/proud]」 | 끝 |
-| [laughs](../04_Dialogue_Database/recruit_tis.md#node-laughs) | `caught` 3번 실패 | 「[grin]푸흡. 미안, 미안. '[wave]나도 저 자루 보고 왔어.[/wave]'[/grin]」 티스의 입에서 당신 목소리가 나왔습니다. 토씨 하나, 숨 쉬는 데까지 똑같습니다. 「[grin]계속해 봐. 응원할게.[/grin]」 | 끝 |
-| [exposed](../04_Dialogue_Database/recruit_tis.md#node-exposed) | `caught` 4번 | 티스가 당신보다 더 크게 외칩니다. 「[surprise][shout]아이고 나리들![/shout] 이 사람들이 자루를 노린대요![/surprise]」 산적 하나가 자루를 들어 무게를 가늠해 보더니 침을 뱉습니다. 산적: 「[grin]야, 점쟁이. 느그 어미가 손버릇을 그렇게 가르치디?[/grin]」 그 말에 티스의 웃음이 뚝 끊깁니다. 산적들이 당신을 노려보는 사이, 티스는 다리 밑으로 사라지고 없습니다. | 끝 |
-| [mark](../04_Dialogue_Database/recruit_tis.md#node-mark) | `greet` 3번 | 티스가 얼른 장갑을 고쳐 낍니다. 「[surprise]이건 패션이야. 이번 철 유행. 다들 하나씩…[/surprise]」 점점 빨라지던 말이 툭 끊깁니다. 「[fear]…어젯밤에 생겼어. [b]너도?[/b][/fear]」 농담이 더 나오지 않는 걸 보니 정말 무서웠던 모양입니다. 「[grin]그럼 같은 병이네. 같이 의사 찾으러 갈래? 산적 점쟁이, 슬슬 질렸거든.[/grin]」 | 끝 |
-| [leave](../04_Dialogue_Database/recruit_tis.md#node-leave) | `greet` 4번; `caught` 5번 | 「또 와. 다음엔 진짜로 봐 줄게. 아마. 요금은 진짜로 받고.」 | 끝 |
-| [tl_trade](../04_Dialogue_Database/recruit_tis.md#node-tl_trade) | `greet` 5번 | 티스의 웃음이 멎더니, 조금 있다가 다른 웃음이 나옵니다. 아까보다 조금 못생긴 웃음인데, 아마 이쪽이 진짜일 겁니다. 「…동업자네. 어디서 배웠어? 아니, 말하지 마. 나도 안 할 거니까.」 | `caught` |
-| [tl_stash](../04_Dialogue_Database/recruit_tis.md#node-tl_stash) | `greet` 6번 | 티스가 점괘 판 위에 슬그머니 팔꿈치를 올립니다. 너무 자연스러워서 오히려 수상합니다. 「[wary]무슨 소리야, 손님. …몇 살 때?[/wary]」 | `caught` |
+| [greet](../04_Dialogue_Database/tis_road.md#node-greet) | `lip` 1번; `gold` 1번 | 고갯길 긴 의자에 티스가 앉아 있습니다. 점괘 판은 없고, 입술이 터졌습니다. 「[grin]어머, 우연이네.[/grin]」 우연이 아니라는 것은 둘 다 압니다. 「나 잘렸어. 산적한테도 잘리더라. 자루가 문제가 아니래. [b]웃는 게 반 박자 늦대.[/b]」<br>— `tis_road_met`일 때: 티스가 의자에 다리를 뻗고 동전을 굴립니다. 「응. 아직 우연이야.」 | `debt`, `debt_cool`, `gold`, `leave`, `lip` |
+| [lip](../04_Dialogue_Database/tis_road.md#node-lip) | `greet` 1번 | 티스는 얼굴을 맡긴 채로 눈을 이리저리 굴립니다. 어디를 봐야 할지 모르는 것 같습니다. 「…아야. 이것도 달아 둬. 아, 진짜. 늘기만 하네.」 | `greet` |
+| [gold](../04_Dialogue_Database/tis_road.md#node-gold) | `greet` 2번 | 「아.」 티스가 주머니를 뒤집습니다. 당신 금화가 고스란히 나옵니다. 한 닢도 안 썼습니다. 「[whisper]…쓰려고 했어. 진짜로. 근데 이게 안 써지더라.[/whisper]」 | `greet` |
+| [debt](../04_Dialogue_Database/tis_road.md#node-debt) | `greet` 3번 | 「아니.」 티스가 장갑 한 짝을 벗습니다. 손등에 반원이 있습니다. 「빚 갚으러 온 거면 쉬운데. [slow]이건 부탁이야.[/slow] 나 그거 할 줄 몰라. 어떻게 하는 거야? '주세요' 하면 되나?」 | `join`, `join_price`, `leave` |
+| [debt_cool](../04_Dialogue_Database/tis_road.md#node-debt_cool) | `greet` 4번 | 「응. 갚으러 왔어.」 티스가 무릎을 털고 일어나지만 가까이 오지는 않습니다. 「통행소 놈들이 그러더라. 언덕길에 [b]재 망토[/b]들이 깔렸다고. 낙인 있는 사람만 골라 잡는대. 자, 빚 끝.」 그러고는 당신을 재 보듯 봅니다. 「…같이 가잔 말은 안 할게. [whisper]당신 옆이 안전한지 아직 모르겠어.[/whisper]」 | `ahead`, `proof` |
+| [proof](../04_Dialogue_Database/tis_road.md#node-proof) | `debt_cool` 1번; `debt_cool` 2번 성공 | 티스가 웃는데, 이번에는 늦지 않습니다. 「[smile]그러네. 그건 그렇네.[/smile]」 그러고는 당신 옆에 섭니다. 딱 한 걸음 떨어져서. | `join` |
+| [join](../04_Dialogue_Database/tis_road.md#node-join) | `debt` 1번; `proof` 1번 | 「[grin]같이 가자.[/grin]」 티스가 그 말을 입에 넣고 굴려 봅니다. 「어머, 이거 공짜네? 왜 아무도 말 안 해 줬어. …지갑은 각자 보고.」 | 끝 |
+| [join_price](../04_Dialogue_Database/tis_road.md#node-join_price) | `debt` 2번 | 「[smile]그건 할 줄 알아.[/smile]」 티스의 어깨가 눈에 띄게 내려갑니다. 「외상으로 하자. 아주 길게.」 | 끝 |
+| [ahead](../04_Dialogue_Database/tis_road.md#node-ahead) | `debt_cool` 2번 실패; `debt_cool` 3번 | 「응. 당신도.」 티스가 언덕길 쪽으로 먼저 걸어갑니다. 몇 걸음 가다가 돌아보지 않고 손만 흔듭니다. | 끝 |
+| [leave](../04_Dialogue_Database/tis_road.md#node-leave) | `greet` 5번; `debt` 3번 | 「[grin]안녕, 우연.[/grin]」 | 끝 |
+
+### 대화 tc_tis
+
+전체 분기: [tc_tis](../04_Dialogue_Database/tc_tis.md) · 기획 메모: 초소 지하 감방 — 옆방의 티스. 잠깐 함께 나가기로 한다(영입이 아니다 — 계단에서 떠난다, tc_tis_exit). 여기서 이미 플레이어를 잰다.
+
+- 언제: 초소 지하 감방의 티스 마르로우에게 말 걸기(칸 9,4) — 조건 없음(항상)
+- 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
+- 말머리: `tc_tis_met`이면 → `again`
+
+| 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
+|---|---|---|---|
+| [greet](../04_Dialogue_Database/tc_tis.md#node-greet) | 시작 | 옆방 창살 사이로 손 하나가 나와 까딱거립니다. 끝이 잘린 장갑을 꼈습니다. 「[whisper]어이, 새 이웃. 일어났네. 사흘을 내리 자길래 죽은 줄 알았어. 나는 티스. 댁은 열일곱 번째.[/whisper]」 | `bait`, `join`, `no_bait`, `quake`, `refuse`, `tools`, `where` |
+| [again](../04_Dialogue_Database/tc_tis.md#node-again) | 시작 | 「[whisper]마음 바뀌었어? 내 문은 아직 열려 있는데.[/whisper]」 | `bait`, `join`, `no_bait`, `quake`, `refuse`, `tools`, `where` |
+| [where](../04_Dialogue_Database/tc_tis.md#node-where) | `greet` 1번; `again` 1번; `where` 1번; `quake` 1번; `bait` 1번; `no_bait` 1번 | 「낸들 알아? 자루 쓰고 마차에 실려 왔는데. 저 사람들, 우리를 이름으로 안 부르고 번호로 세. [slow]사람을 번호로 세는 장사는 둘 중 하나야.[/slow] 팔 거거나, 넘길 거거나.」 | `bait`, `join`, `no_bait`, `quake`, `refuse`, `tools`, `where` |
+| [quake](../04_Dialogue_Database/tc_tis.md#node-quake) | `greet` 2번; `again` 2번; `where` 2번; `quake` 2번; `bait` 2번; `no_bait` 2번 | 「느꼈지. 덕분에 내 문 걸쇠가 주저앉았어. 봐, 열리잖아.」 티스가 문을 살짝 밀었다가 얼른 도로 당깁니다. 「근데 복도 끝에 간수가 하나 있거든. 그래서 [grin]이웃이 깨기만 기다렸지.[/grin]」 장갑 낀 손은 등 뒤로 감춥니다. | `bait`, `join`, `no_bait`, `quake`, `refuse`, `tools`, `where` |
+| [bait](../04_Dialogue_Database/tc_tis.md#node-bait) | `greet` 5번 성공; `again` 5번 성공; `where` 5번 성공; `quake` 5번 성공; `bait` 5번 성공; `no_bait` 5번 성공 | 티스가 입을 벌렸다가 다뭅니다. 「[surprise]…들켰네. 보통은 달릴 때쯤 알던데.[/surprise] 좋아, 그럼 공평하게. 가다가 느린 쪽이 미끼. 나 다리 짧은 거 보이지? 이거 꽤 양보한 거야.」 | `bait`, `join`, `no_bait`, `quake`, `refuse`, `tools`, `where` |
+| [no_bait](../04_Dialogue_Database/tc_tis.md#node-no_bait) | `greet` 5번 실패; `again` 5번 실패; `where` 5번 실패; `quake` 5번 실패; `bait` 5번 실패; `no_bait` 5번 실패 | 「[smile]어머, 무슨 그런 섭섭한 소리를.[/smile]」 웃는 얼굴에서는 아무것도 읽히지 않습니다. | `bait`, `join`, `no_bait`, `quake`, `refuse`, `tools`, `where` |
+| [tools](../04_Dialogue_Database/tc_tis.md#node-tools) | `greet` 4번; `again` 4번; `where` 4번; `quake` 4번; `bait` 4번; `no_bait` 4번 | 「[wary]빌려주는 거야. 주는 거 아니고.[/wary]」 티스가 머리핀 같은 쇠꼬챙이 둘을 창살 너머로 밀어 줍니다. 「하나 부러뜨려도 하나 남아. 둘 다 부러뜨리면 그냥 소리를 질러. 그럼 누가 열어 주긴 할 거야.」 | `bait`, `join`, `no_bait`, `quake`, `refuse`, `tools`, `where` |
+| [join](../04_Dialogue_Database/tc_tis.md#node-join) | `greet` 3번; `again` 3번; `where` 3번; `quake` 3번; `bait` 3번; `no_bait` 3번 | 티스가 문을 밀고 나와 당신 방 자물쇠에 꼬챙이를 넣습니다. 숨 두 번 쉴 동안 딸깍 소리가 납니다. 「[wary]밖에 나갈 때까지만이야. 나가면 남남이고, 서로 본 적 없는 거고.[/wary] 저기 남쪽 문이 우리한테서 뺏은 거 쌓아 두는 방. 열쇠는 저 아저씨 등 뒤에 걸려 있고.」 | 끝 |
+| [refuse](../04_Dialogue_Database/tc_tis.md#node-refuse) | `greet` 6번; `again` 6번; `where` 6번; `quake` 6번; `bait` 6번; `no_bait` 6번 | 「[proud]그래? 멋지네. 비석에 뭐라고 새겨 줄까?[/proud]」 말은 그렇게 하면서도 티스는 창살 앞을 떠나지 않습니다. | 끝 |
 
 ### 대화 recruit_tis_camp
 
-전체 분기: [recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md) · 기획 메모: [1-14] 통행소에서 달아난 티스(tis_fled_toll)가 바르탄 캠프 과부 이다 곁에 있음. 재영입.
+전체 분기: [recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md) · 기획 메모: [1-14] 바르탄 캠프 과부 이다 곁의 티스 — 1막의 마지막 기회. 협박당해 달아났거나(tis_coerced)·고자질당했거나(tis_fled_toll)·먼저 떠났거나(tis_at_march)·그냥 흘러왔거나.
 
-- 언제: 바르탄 영지의 티스 마르로우에게 말 걸기(칸 59,105) — `tis_fled_toll` 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`)
+- 언제: 바르탄 영지의 티스 마르로우에게 말 걸기(칸 59,105) — 꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`)
 - 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
+- 말머리: `tis_coerced`이면 → `threat`
+- 말머리: 꺼짐(`tis_fled_toll`) 그리고 `tis_met`이면 → `ahead`
+- 말머리: 꺼짐(`tis_fled_toll`)이면 → `stranger`
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/recruit_tis_camp.md#node-greet) | 시작 | 「[grin]어머, 고자질쟁이네. 덕분에 자루는 반밖에 못 챙겼잖아.[/grin]」 티스가 장부라도 펴는 것처럼 당신 앞에 손바닥을 펴 보입니다. 「[grin]그러니까 이번엔 내가 협박할게. '안 데려가면 다리 밑 일 다 떠들고 다닌다.' 어때, 무섭지? 데려갈 거지?[/grin]」 | `join`, `leave`, `mark` |
-| [mark](../04_Dialogue_Database/recruit_tis_camp.md#node-mark) | `greet` 2번 | 티스가 장갑을 벗어 손등을 보여 줍니다. 「[sad]…응. 혼자 있으니까 [tremble]무섭더라.[/tremble][/sad]」 장갑을 도로 끼는데 한 번에 들어가지 않아 두 번 만에야 낍니다. 「무섭다고 한 거 어디 가서 말하지 마. 장사 망해.」 | `join` |
-| [join](../04_Dialogue_Database/recruit_tis_camp.md#node-join) | `greet` 1번; `mark` 1번 | 「[smile]좋아. 서로 등은 봐 주자. 지갑은 각자 보고.[/smile]」 | 끝 |
-| [leave](../04_Dialogue_Database/recruit_tis_camp.md#node-leave) | `greet` 3번 | 「매정하네. 다리 얘기, 한 번에 한 닢씩 받고 팔아야지. 마음 바뀌면 이다 아줌마 천막으로 와.」 | 끝 |
+| [mark](../04_Dialogue_Database/recruit_tis_camp.md#node-mark) | `greet` 2번; `threat` 2번; `ahead` 2번; `stranger` 1번 | 티스가 장갑을 벗어 손등을 보여 줍니다. 「[sad]…응. 혼자 있으니까 [tremble]무섭더라.[/tremble][/sad]」 장갑을 도로 끼는데 한 번에 들어가지 않아 두 번 만에야 낍니다. 「무섭다고 한 거 어디 가서 말하지 마. 장사 망해.」 | `join` |
+| [join](../04_Dialogue_Database/recruit_tis_camp.md#node-join) | `greet` 1번; `mark` 1번; `asked` 1번; `ahead` 1번 | 「[smile]좋아. 서로 등은 봐 주자. 지갑은 각자 보고.[/smile]」 | 끝 |
+| [leave](../04_Dialogue_Database/recruit_tis_camp.md#node-leave) | `greet` 3번; `threat` 3번; `asked` 2번; `ahead` 3번; `stranger` 2번 | 「매정하네. 다리 얘기, 한 번에 한 닢씩 받고 팔아야지. 마음 바뀌면 이다 아줌마 천막으로 와.」 | 끝 |
+| [threat](../04_Dialogue_Database/recruit_tis_camp.md#node-threat) | 시작 | 「[wary]어머, 협박범이네.[/wary]」 티스가 천막 기둥을 사이에 두고 섭니다. 농담처럼 굴지만 출구 쪽 발이 벌써 틀어져 있습니다. 「이번엔 뭐로 협박할 거야? 여기 산적은 없는데.」 | `asked`, `leave`, `mark` |
+| [asked](../04_Dialogue_Database/recruit_tis_camp.md#node-asked) | `threat` 1번 | 티스가 기둥 뒤에서 한쪽 눈만 내밉니다. 「…'싫어' 하면?」 당신이 아무것도 하지 않자, 나머지 한쪽 눈도 나옵니다. 「[surprise]어머. 진짜 물어본 거네.[/surprise]」 | `join`, `leave` |
+| [ahead](../04_Dialogue_Database/recruit_tis_camp.md#node-ahead) | 시작 | 「[grin]어머, 또 우연이네.[/grin]」 티스가 이다의 솥을 저으면서 말합니다. 솥 안에는 물이 더 많습니다. 「나 여기서 사흘째 죽 저어. 돈은 안 받아. [whisper]…소문내지 마.[/whisper]」 | `join`, `leave`, `mark` |
+| [stranger](../04_Dialogue_Database/recruit_tis_camp.md#node-stranger) | 시작 | 피난민 솥을 젓던 하플링이 당신 손등을 보고 국자를 멈춥니다. 「[grin]어머, 손등에 해가 반쯤 걸렸네. 이런 손금은 특별 요금…[/grin]」 말이 끊깁니다. 장갑 낀 손이 국자를 꽉 쥡니다. 「[fear]…아프진 않지? 나도 안 아파. 그게 더 이상하지?[/fear]」 | `leave`, `mark` |
 
 ### 대화 camp_tis_act1
 
@@ -127,6 +193,24 @@
 | [expose](../04_Dialogue_Database/camp_tis_act2.md#node-expose) | `greet` 4번 | 티스가 웃습니다. 그런데 끝나야 할 데서 웃음이 끝나지 않습니다. 「[smile]아. 그래. 다들 알게 되는 거네. …그럼 난 갈게. 손님들이 다 알면 그 장사는 끝이야.[/smile]」 티스는 정말로 짐을 싸더니, 가기 전에 당신 손에 동전 하나를 쥐여 줍니다. 「거스름돈.」 | 끝 |
 | [daily](../04_Dialogue_Database/camp_tis_act2.md#node-daily) | `greet` 5번 | 「[grin]'[wave]내 말투 흉내 내지 마.[/wave]' …어때, 똑같지? 끝에서 턱 드는 것까지. 안 할게. 아마.[/grin]」 | `greet` |
 | [leave](../04_Dialogue_Database/camp_tis_act2.md#node-leave) | `greet` 6번 | 「잘 자.」 | 끝 |
+
+### 대화 tc_tis_exit
+
+전체 분기: [tc_tis_exit](../04_Dialogue_Database/tc_tis_exit.md) · 기획 메모: 계단 앞 — 티스가 떠난다. 금화를 들고(들키지 않으면). 갇힌 부녀를 도왔는지에 따라 첫마디가 다르다.
+
+- 언제: 구역 진입: 초소 지하 감방 구역 「way_out」(`way_out`) · 필요한 인물 `tis` — [동행: tis]
+- 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
+- 말머리: `tc_freed_corin`이면 → `saved`
+- 말머리: `tc_left_corin`이면 → `left`
+
+| 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
+|---|---|---|---|
+| [greet](../04_Dialogue_Database/tc_tis_exit.md#node-greet) | 시작 | 계단 위에서 찬 바람이 내려옵니다. 티스가 먼저 올라가 밖을 살피더니 돌아봅니다. 「[grin]아무도 없어. 자, 약속대로 여기서부터 남남.[/grin]」 | `caught`, `stay`, `thanks` |
+| [saved](../04_Dialogue_Database/tc_tis_exit.md#node-saved) | 시작 | 계단 위에서 찬 바람이 내려옵니다. 티스가 먼저 올라가 밖을 살피더니, 돌아보지 않고 말합니다. 「아까 그 들보. 안 들어도 됐잖아. 나였으면… [slow]아니, 됐어.[/slow] 약속대로 여기서부터 남남.」 | `caught`, `stay`, `thanks` |
+| [left](../04_Dialogue_Database/tc_tis_exit.md#node-left) | 시작 | 계단 위에서 찬 바람이 내려옵니다. 티스가 먼저 올라가 밖을 살핍니다. 「그 사람들, 두고 왔네. 뭐라 하는 거 아니야. 나도 그랬을 거니까.」 농담이 뒤따라 나오지 않습니다. 「[wary]약속대로 여기서부터 남남.[/wary]」 | `caught`, `stay`, `thanks` |
+| [stay](../04_Dialogue_Database/tc_tis_exit.md#node-stay) | `greet` 2번; `saved` 2번; `left` 2번 | 티스의 웃음이 반 박자 늦습니다. 「싫어. 나랑 다니면 다들 뭘 잃어버려. 그리고 난 빚지는 거 질색이야. [whisper]지우는 것도.[/whisper]」 그러고는 당신 어깨를 툭 치고 계단을 뛰어 올라갑니다. 발소리가 멎고 한참 뒤에야, 당신은 허리춤이 가벼워진 것을 알아차립니다. | 끝 |
+| [thanks](../04_Dialogue_Database/tc_tis_exit.md#node-thanks) | `greet` 1번; `greet` 3번 실패; `saved` 1번; `saved` 3번 실패; `left` 1번; `left` 3번 실패 | 「[grin]고맙긴. 나도 덕 좀 봤는데.[/grin]」 티스가 당신 어깨를 툭 치고 계단을 뛰어 올라갑니다. 발소리가 멎고 한참 뒤에야, 당신은 그 '덕'이 무슨 뜻인지 알아차립니다. 허리춤이 가볍습니다. | 끝 |
+| [caught](../04_Dialogue_Database/tc_tis_exit.md#node-caught) | `greet` 3번 성공; `saved` 3번 성공; `left` 3번 성공 | 당신이 손목을 잡자 티스가 얼어붙습니다. 손가락 사이에 당신 금화가 끼워져 있습니다. 「[surprise]…눈도 좋네.[/surprise]」 티스가 금화를 하나씩 도로 내려놓습니다. 「[whisper]보통은 여기서 때리던데.[/whisper] …안 때려? 이상한 사람이네.」 그러고는 계단 위로 사라집니다. | 끝 |
 
 ### 대화 tis_last_night
 

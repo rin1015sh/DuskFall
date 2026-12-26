@@ -20,9 +20,9 @@
 
 - · 8년 전 · 경계가 티스의 고향을 스침. 로웨나 마르로우가 스스로 걸어 들어감 · `docs/story/00_overview.md:61`
 - · 티스 마르로우 · 로그 · 하플링 24 · 사기꾼 · 1막 잿개울 다리 · 거짓말, 떠난 엄마 · 해가 지면 아버지가 죽는다 — 마지막 거짓말 · `docs/story/00_overview.md:221`
-- 등장: 티스 마르로우(하플링 로그 Lv2, indifferent), 통행소 산적(기존) `docs/story/01_act1.md:213`
+- 등장: 티스 마르로우(하플링 로그 Lv2, indifferent), 통행소 산적(기존) `docs/story/01_act1.md:215`
 - 등장: 로웨나 마르로우(friendly, 세력 `house`), 느린 마을 사람들 `docs/story/02_act2.md:194`
-- 등장: 로웨나 마르로우(하플링 평민, friendly, 세력 `house`), 그녀의 '새 가족'(멈춘 평화 속 이웃들), 저녁의 집 수사 1 `docs/story/companions.md:157`
+- 등장: 로웨나 마르로우(하플링 평민, friendly, 세력 `house`), 그녀의 '새 가족'(멈춘 평화 속 이웃들), 저녁의 집 수사 1 `docs/story/companions.md:160`
 
 **놓인 자리와 등장 조건**
 

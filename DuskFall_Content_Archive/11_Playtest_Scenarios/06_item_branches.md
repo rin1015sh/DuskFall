@@ -1,6 +1,6 @@
 # 아이템에 따른 분기
 
-시험 22개.
+시험 23개.
 
 ## IT-001 보급 꾸러미을(를) 지니고 있을 때
 
@@ -34,7 +34,7 @@
 | 대화 선택지 | greet → 3번 「(햄을 꺼내 던져 준다)」 |
 | 예상 결과 | greet 노드에 닿는다<br>같은 자리에서 물건 없이 말을 걸면 이 선택지가 없거나 물건이 줄지 않는다 |
 | 확인할 월드 상태 | 소지품에서 꿀 햄 하나가 줄어드는지 본다 |
-| 후속 콘텐츠 | 얻는 곳: 물체·상자 `stillvale_larder` 호박 평원 물체·장치 `stillvale_larder`; 물체·상자 `farm_crate` 잿개울 골짜기 물체·장치 `farm_crate`; 물체·상자 `hollow_stash` 잿개울 골짜기 물체·장치 `hollow_stash` |
+| 후속 콘텐츠 | 얻는 곳: 물체·상자 `stillvale_larder` 호박 평원 물체·장치 `stillvale_larder`; 물체·상자 `wagon_chest`(잠김 DC 15) 잿개울 골짜기 물체·장치 `wagon_chest`; 물체·상자 `farm_crate` 잿개울 골짜기 물체·장치 `farm_crate` |
 | 실패 시 확인할 사항 | beast_farm_wolves 조건과 greet 노드의 효과를 본다 |
 | 원본 | `data/dialogues/beast_farm_wolves.json:7`<br>`data/dialogues/beast_farm_wolves.json:10` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
@@ -53,7 +53,7 @@
 | 대화 선택지 | greet → 1번 「왜 여기 있어? 여긴 불 냄새가 나는데.」<br>speech → 2번 「(가진 햄을 내려놓는다)」 |
 | 예상 결과 | speech 노드에 닿는다<br>같은 자리에서 물건 없이 말을 걸면 이 선택지가 없거나 물건이 줄지 않는다 |
 | 확인할 월드 상태 | 소지품에서 꿀 햄 하나가 줄어드는지 본다 |
-| 후속 콘텐츠 | 얻는 곳: 물체·상자 `stillvale_larder` 호박 평원 물체·장치 `stillvale_larder`; 물체·상자 `farm_crate` 잿개울 골짜기 물체·장치 `farm_crate`; 물체·상자 `hollow_stash` 잿개울 골짜기 물체·장치 `hollow_stash` |
+| 후속 콘텐츠 | 얻는 곳: 물체·상자 `stillvale_larder` 호박 평원 물체·장치 `stillvale_larder`; 물체·상자 `wagon_chest`(잠김 DC 15) 잿개울 골짜기 물체·장치 `wagon_chest`; 물체·상자 `farm_crate` 잿개울 골짜기 물체·장치 `farm_crate` |
 | 실패 시 확인할 사항 | beast_farm_wolves 조건과 speech 노드의 효과를 본다 |
 | 원본 | `data/dialogues/beast_farm_wolves.json:7`<br>`data/dialogues/beast_farm_wolves.json:16` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
@@ -72,36 +72,55 @@
 | 대화 선택지 | greet → 3번 「(가진 햄을 실 위에 올려놓는다)」 |
 | 예상 결과 | greet 노드에 닿는다<br>같은 자리에서 물건 없이 말을 걸면 이 선택지가 없거나 물건이 줄지 않는다 |
 | 확인할 월드 상태 | 소지품에서 꿀 햄 하나가 줄어드는지 본다 |
-| 후속 콘텐츠 | 얻는 곳: 물체·상자 `stillvale_larder` 호박 평원 물체·장치 `stillvale_larder`; 물체·상자 `farm_crate` 잿개울 골짜기 물체·장치 `farm_crate`; 물체·상자 `hollow_stash` 잿개울 골짜기 물체·장치 `hollow_stash` |
+| 후속 콘텐츠 | 얻는 곳: 물체·상자 `stillvale_larder` 호박 평원 물체·장치 `stillvale_larder`; 물체·상자 `wagon_chest`(잠김 DC 15) 잿개울 골짜기 물체·장치 `wagon_chest`; 물체·상자 `farm_crate` 잿개울 골짜기 물체·장치 `farm_crate` |
 | 실패 시 확인할 사항 | beast_grove_spiders 조건과 greet 노드의 효과를 본다 |
 | 원본 | `data/dialogues/beast_grove_spiders.json:7`<br>`data/dialogues/beast_grove_spiders.json:10` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [beast_grove_spiders](../04_Dialogue_Database/beast_grove_spiders.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
-## IT-005 약탈자 상자의 열쇠(으)로 raider_chest 열기
+## IT-005 간수의 열쇠 꾸러미(으)로 cell_a 열기
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | IT-005 |
-| 목적 | 약탈자 상자의 열쇠(으)로 raider_chest 열기 |
-| 시작 조건 | 무너진 초소 |
-| 빠른 시작 | `godot --path . -- --map=fallen_watch --level=1 --create=0 --goto=43,2 --debug=1 --give=raider_key` |
-| 필요한 캐릭터·아이템 | 약탈자 상자의 열쇠 |
-| 행동 | `raider_chest`을(를) 누른다. 물건을 지닌 때와 아닌 때를 모두 본다. |
+| 목적 | 간수의 열쇠 꾸러미(으)로 cell_a 열기 |
+| 시작 조건 | 초소 지하 감방 |
+| 빠른 시작 | `godot --path . -- --map=tithe_cells --level=1 --create=0 --goto=4,6 --debug=1 --give=tc_ring` |
+| 필요한 캐릭터·아이템 | 간수의 열쇠 꾸러미 |
+| 행동 | `cell_a`을(를) 누른다. 물건을 지닌 때와 아닌 때를 모두 본다. |
 | 대화 선택지 | 없음 |
 | 예상 결과 | 지니면 판정 없이 열린다<br>없으면 자물쇠 판정이나 부수기를 해야 한다 |
 | 확인할 월드 상태 | 칸이 열린다 |
-| 후속 콘텐츠 | 얻는 곳: 이름 있는 전리품 — 오우거 `cliff_ogre_a` 무너진 초소의 오우거(`cliff_ogre_a`) |
+| 후속 콘텐츠 | 얻는 곳: 물체·상자 `key_hook` 초소 지하 감방 물체·장치 `key_hook` |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock.key`를 본다 |
-| 원본 | `data/maps/fallen_watch.json:128` |
+| 원본 | `data/maps/tithe_cells.json:293` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
-| 관련 문서 | [약탈자 상자의 열쇠](../07_Item_and_Equipment_Database/item_misc.md#raider_key), [무너진 초소](../02_World_and_Maps/fallen_watch.md) |
+| 관련 문서 | [간수의 열쇠 꾸러미](../07_Item_and_Equipment_Database/item_misc.md#tc_ring), [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) |
 
-## IT-006 새벽 조각을(를) 지니고 있을 때
+## IT-006 간수의 열쇠 꾸러미(으)로 belongings_door 열기
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | IT-006 |
+| 목적 | 간수의 열쇠 꾸러미(으)로 belongings_door 열기 |
+| 시작 조건 | 초소 지하 감방 |
+| 빠른 시작 | `godot --path . -- --map=tithe_cells --level=1 --create=0 --goto=6,10 --debug=1 --give=tc_ring` |
+| 필요한 캐릭터·아이템 | 간수의 열쇠 꾸러미 |
+| 행동 | `belongings_door`을(를) 누른다. 물건을 지닌 때와 아닌 때를 모두 본다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 지니면 판정 없이 열린다<br>없으면 자물쇠 판정이나 부수기를 해야 한다 |
+| 확인할 월드 상태 | 칸이 열린다 |
+| 후속 콘텐츠 | 얻는 곳: 물체·상자 `key_hook` 초소 지하 감방 물체·장치 `key_hook` |
+| 실패 시 확인할 사항 | 맵 데이터의 `lock.key`를 본다 |
+| 원본 | `data/maps/tithe_cells.json:324` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [간수의 열쇠 꾸러미](../07_Item_and_Equipment_Database/item_misc.md#tc_ring), [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) |
+
+## IT-007 새벽 조각을(를) 지니고 있을 때
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | IT-007 |
 | 목적 | 새벽 조각을(를) 지니고 있을 때 |
 | 시작 조건 | 일곱째 관문 · 켜져 있어야 할 깃발: `seventh_anchor_cut`, `has_dawn_shard` · 꺼져 있어야 할 깃발: `torvan_daughter_woken` |
 | 빠른 시작 | `godot --path . -- --load=talk_10_seventh_gate --flags=seventh_anchor_cut,has_dawn_shard --debug=1 --give=dawn_shard` |
@@ -116,11 +135,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [torvan_rine](../04_Dialogue_Database/torvan_rine.md), [일곱째 관문](../02_World_and_Maps/seventh_gate.md) |
 
-## IT-007 새벽 조각을(를) 지니고 있을 때
+## IT-008 새벽 조각을(를) 지니고 있을 때
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | IT-007 |
+| 테스트 ID | IT-008 |
 | 목적 | 새벽 조각을(를) 지니고 있을 때 |
 | 시작 조건 | 일곱째 관문 · 켜져 있어야 할 깃발: `torvan_left`, `has_dawn_shard` · 꺼져 있어야 할 깃발: `torvan_daughter_woken`, `seventh_anchor_cut` |
 | 빠른 시작 | `godot --path . -- --map=seventh_gate --level=8 --create=0 --flags=torvan_left,has_dawn_shard --goto=41,58 --debug=1 --give=dawn_shard` |
@@ -135,11 +154,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [torvan_rine_alone](../04_Dialogue_Database/torvan_rine_alone.md), [일곱째 관문](../02_World_and_Maps/seventh_gate.md) |
 
-## IT-008 첫 시간을(를) 지니고 있을 때
+## IT-009 첫 시간을(를) 지니고 있을 때
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | IT-008 |
+| 테스트 ID | IT-009 |
 | 목적 | 첫 시간을(를) 지니고 있을 때 |
 | 시작 조건 | 하루장터 · 켜져 있어야 할 깃발: `lm_share`, `lm_first_hour` · 꺼져 있어야 할 깃발: `lm_market_freed`, `lm_sand_burned`, `lm_uprising`, `lm_heist_returned`, `lm_heist_sold` |
 | 빠른 시작 | `godot --path . -- --map=lent_market --level=6 --create=0 --flags=lm_share,lm_first_hour --goto=67,30 --debug=1 --give=first_hour` |
@@ -154,11 +173,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [lm_salome](../04_Dialogue_Database/lm_salome.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
-## IT-009 첫 시간을(를) 지니고 있을 때
+## IT-010 첫 시간을(를) 지니고 있을 때
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | IT-009 |
+| 테스트 ID | IT-010 |
 | 목적 | 첫 시간을(를) 지니고 있을 때 |
 | 시작 조건 | 하루장터 · 켜져 있어야 할 깃발: `lm_first_hour` · 꺼져 있어야 할 깃발: `lm_heist_returned`, `lm_trick_gone`, `lm_heist_sold` |
 | 빠른 시작 | `godot --path . -- --map=lent_market --level=6 --create=0 --flags=lm_first_hour --goto=49,61 --debug=1 --give=first_hour` |
@@ -173,11 +192,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [lm_trick](../04_Dialogue_Database/lm_trick.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
-## IT-010 첫 시간을(를) 지니고 있을 때
+## IT-011 첫 시간을(를) 지니고 있을 때
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | IT-010 |
+| 테스트 ID | IT-011 |
 | 목적 | 첫 시간을(를) 지니고 있을 때 |
 | 시작 조건 | 하루장터 · 켜져 있어야 할 깃발: `lm_first_hour` · 꺼져 있어야 할 깃발: `lm_heist_returned`, `lm_trick_gone`, `lm_heist_sold` |
 | 빠른 시작 | `godot --path . -- --map=lent_market --level=6 --create=0 --flags=lm_first_hour --goto=49,61 --debug=1 --give=first_hour` |
@@ -192,11 +211,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [lm_trick](../04_Dialogue_Database/lm_trick.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
-## IT-011 로엔의 판결문을(를) 지니고 있을 때
+## IT-012 로엔의 판결문을(를) 지니고 있을 때
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | IT-011 |
+| 테스트 ID | IT-012 |
 | 목적 | 로엔의 판결문을(를) 지니고 있을 때 |
 | 시작 조건 | 빛 없는 옥 · 켜져 있어야 할 깃발: `lg_verdict` · 꺼져 있어야 할 깃발: `lg_gate_up`, `dead_lg_bask`, `lg_judge_free` |
 | 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --flags=lg_verdict --goto=170,6 --debug=1 --give=roens_verdict` |
@@ -211,11 +230,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [lg_bask](../04_Dialogue_Database/lg_bask.md), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 
-## IT-012 감방 열쇠 뭉치(으)로 drain_wicket 열기
+## IT-013 감방 열쇠 뭉치(으)로 drain_wicket 열기
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | IT-012 |
+| 테스트 ID | IT-013 |
 | 목적 | 감방 열쇠 뭉치(으)로 drain_wicket 열기 |
 | 시작 조건 | 빛 없는 옥 |
 | 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --goto=49,34 --debug=1 --give=lg_cell_keys` |
@@ -230,11 +249,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [감방 열쇠 뭉치](../07_Item_and_Equipment_Database/item_misc.md#lg_cell_keys), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 
-## IT-013 감방 열쇠 뭉치(으)로 cell_havel 열기
+## IT-014 감방 열쇠 뭉치(으)로 cell_havel 열기
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | IT-013 |
+| 테스트 ID | IT-014 |
 | 목적 | 감방 열쇠 뭉치(으)로 cell_havel 열기 |
 | 시작 조건 | 빛 없는 옥 |
 | 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --goto=20,9 --debug=1 --give=lg_cell_keys` |
@@ -249,11 +268,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [감방 열쇠 뭉치](../07_Item_and_Equipment_Database/item_misc.md#lg_cell_keys), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 
-## IT-014 감방 열쇠 뭉치(으)로 cell_siena 열기
+## IT-015 감방 열쇠 뭉치(으)로 cell_siena 열기
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | IT-014 |
+| 테스트 ID | IT-015 |
 | 목적 | 감방 열쇠 뭉치(으)로 cell_siena 열기 |
 | 시작 조건 | 빛 없는 옥 |
 | 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --goto=25,9 --debug=1 --give=lg_cell_keys` |
@@ -268,11 +287,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [감방 열쇠 뭉치](../07_Item_and_Equipment_Database/item_misc.md#lg_cell_keys), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 
-## IT-015 감방 열쇠 뭉치(으)로 cell_empty 열기
+## IT-016 감방 열쇠 뭉치(으)로 cell_empty 열기
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | IT-015 |
+| 테스트 ID | IT-016 |
 | 목적 | 감방 열쇠 뭉치(으)로 cell_empty 열기 |
 | 시작 조건 | 빛 없는 옥 |
 | 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --goto=30,9 --debug=1 --give=lg_cell_keys` |
@@ -287,11 +306,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [감방 열쇠 뭉치](../07_Item_and_Equipment_Database/item_misc.md#lg_cell_keys), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 
-## IT-016 감방 열쇠 뭉치(으)로 cell_pavel 열기
+## IT-017 감방 열쇠 뭉치(으)로 cell_pavel 열기
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | IT-016 |
+| 테스트 ID | IT-017 |
 | 목적 | 감방 열쇠 뭉치(으)로 cell_pavel 열기 |
 | 시작 조건 | 빛 없는 옥 |
 | 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --goto=35,9 --debug=1 --give=lg_cell_keys` |
@@ -306,11 +325,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [감방 열쇠 뭉치](../07_Item_and_Equipment_Database/item_misc.md#lg_cell_keys), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 
-## IT-017 감방 열쇠 뭉치(으)로 cell_miro 열기
+## IT-018 감방 열쇠 뭉치(으)로 cell_miro 열기
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | IT-017 |
+| 테스트 ID | IT-018 |
 | 목적 | 감방 열쇠 뭉치(으)로 cell_miro 열기 |
 | 시작 조건 | 빛 없는 옥 |
 | 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --goto=40,9 --debug=1 --give=lg_cell_keys` |
@@ -325,11 +344,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [감방 열쇠 뭉치](../07_Item_and_Equipment_Database/item_misc.md#lg_cell_keys), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 
-## IT-018 감방 열쇠 뭉치(으)로 store_door 열기
+## IT-019 감방 열쇠 뭉치(으)로 store_door 열기
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | IT-018 |
+| 테스트 ID | IT-019 |
 | 목적 | 감방 열쇠 뭉치(으)로 store_door 열기 |
 | 시작 조건 | 빛 없는 옥 |
 | 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --goto=38,18 --debug=1 --give=lg_cell_keys` |
@@ -344,11 +363,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [감방 열쇠 뭉치](../07_Item_and_Equipment_Database/item_misc.md#lg_cell_keys), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 
-## IT-019 감방 열쇠 뭉치(으)로 question_door 열기
+## IT-020 감방 열쇠 뭉치(으)로 question_door 열기
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | IT-019 |
+| 테스트 ID | IT-020 |
 | 목적 | 감방 열쇠 뭉치(으)로 question_door 열기 |
 | 시작 조건 | 빛 없는 옥 |
 | 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --goto=156,10 --debug=1 --give=lg_cell_keys` |
@@ -363,11 +382,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [감방 열쇠 뭉치](../07_Item_and_Equipment_Database/item_misc.md#lg_cell_keys), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 
-## IT-020 감방 열쇠 뭉치(으)로 deep_door 열기
+## IT-021 감방 열쇠 뭉치(으)로 deep_door 열기
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | IT-020 |
+| 테스트 ID | IT-021 |
 | 목적 | 감방 열쇠 뭉치(으)로 deep_door 열기 |
 | 시작 조건 | 빛 없는 옥 |
 | 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --goto=218,19 --debug=1 --give=lg_cell_keys` |
@@ -382,11 +401,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [감방 열쇠 뭉치](../07_Item_and_Equipment_Database/item_misc.md#lg_cell_keys), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 
-## IT-021 별심장 조각을(를) 지니고 있을 때
+## IT-022 별심장 조각을(를) 지니고 있을 때
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | IT-021 |
+| 테스트 ID | IT-022 |
 | 목적 | 별심장 조각을(를) 지니고 있을 때 |
 | 시작 조건 | 별배 무덤 · 켜져 있어야 할 깃발: `sw_heart_broken` · 꺼져 있어야 할 깃발: `dead_madi`, `sw_shard_sold` |
 | 빠른 시작 | `godot --path . -- --map=starwreck --level=7 --create=0 --flags=sw_heart_broken --goto=29,38 --debug=1 --give=starheart_shard` |
@@ -401,11 +420,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sw_madi](../04_Dialogue_Database/sw_madi.md), [별배 무덤](../02_World_and_Maps/starwreck.md) |
 
-## IT-022 이렌 콜의 쪽지을(를) 지니고 있을 때
+## IT-023 이렌 콜의 쪽지을(를) 지니고 있을 때
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | IT-022 |
+| 테스트 ID | IT-023 |
 | 목적 | 이렌 콜의 쪽지을(를) 지니고 있을 때 |
 | 시작 조건 | 별배 무덤 · 켜져 있어야 할 깃발: `sw_ain_ashore`, `sw_survivors` · 꺼져 있어야 할 깃발: `dead_ain`, `sw_note_given` |
 | 빠른 시작 | `godot --path . -- --map=starwreck --level=7 --create=0 --flags=sw_ain_ashore,sw_survivors --goto=37,41 --debug=1 --give=kols_letter` |

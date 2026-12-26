@@ -71,8 +71,8 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | [브루나] (브루나가 아이 이마에 손을 얹는다) | [동행: bruna] | → [bruna](#node-bruna) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, x_rite, x_walk) · 엔진 실행 | `28` |
-| 2 | 이마 좀 짚어 볼게요. 이불부터 걷고요. | 🎲 의학(지혜) DC 14 | 성공 → [med_ok](#node-med_ok)<br>실패 → [med_fail](#node-med_fail) | 구현 완료 — 줄거리 시뮬레이션(black, fight, king, leave, seat, solo, talk, x_erase) · 엔진 실행 | `38` |
+| 1 | [브루나] (브루나가 아이 이마에 손을 얹는다) | [동행: bruna] | → [bruna](#node-bruna) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, x_erase, x_rite, x_walk) · 엔진 실행 | `28` |
+| 2 | 이마 좀 짚어 볼게요. 이불부터 걷고요. | 🎲 의학(지혜) DC 14 | 성공 → [med_ok](#node-med_ok)<br>실패 → [med_fail](#node-med_fail) | 구현 완료 — 줄거리 시뮬레이션(solo, talk) · 엔진 실행 | `38` |
 | 3 | 미안해요. 우리가 할 수 있는 게 없어요. | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `51` |
 
 ### node bruna
@@ -83,8 +83,8 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 불러요, 브루나. 누구든 간에 애부터 살려야죠. | — | → [answered](#node-answered) | 구현 완료 — 줄거리 시뮬레이션(x_walk) · 엔진 실행 | `67` |
-| 2 | 부르지 마요. 이름도 안 대는 목소리잖아요. 다른 방법을 찾아요. | — | → [refused](#node-refused) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, x_rite) · 엔진 실행 | `74` |
+| 1 | 불러요, 브루나. 누구든 간에 애부터 살려야죠. | — | → [answered](#node-answered) | 구현 완료 — 줄거리 시뮬레이션(leave, x_walk) · 엔진 실행 | `67` |
+| 2 | 부르지 마요. 이름도 안 대는 목소리잖아요. 다른 방법을 찾아요. | — | → [refused](#node-refused) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, seat, x_erase, x_rite) · 엔진 실행 | `74` |
 
 ### node answered
 
@@ -102,7 +102,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 천은 제가 짤게요. 한숨이라도 자 둬요. | 🎲 의학(지혜) DC 14 | 성공 → [refused_ok](#node-refused_ok)<br>실패 → [refused_long](#node-refused_long) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, x_rite) · 엔진 실행 | `101` |
+| 1 | 천은 제가 짤게요. 한숨이라도 자 둬요. | 🎲 의학(지혜) DC 14 | 성공 → [refused_ok](#node-refused_ok)<br>실패 → [refused_long](#node-refused_long) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, seat, x_erase, x_rite) · 엔진 실행 | `101` |
 
 ### node refused_ok
 

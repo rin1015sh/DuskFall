@@ -66,7 +66,7 @@ flowchart TD
 | 1 | 물건 좀 볼게요. | — | → [shop](#node-shop) | 구현 완료 — 줄거리 시뮬레이션(alt, fight, king, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `20` |
 | 2 | 고요골 소식은 없어요? | `tis_mother_exposed` | → [still](#node-still) | 구현 완료 — 엔진 실행 | `27` |
 | 3 | 바르탄 영지는 어떻게 됐대요? | `leonic_pact_broken` | → [vartan](#node-vartan) | 구현 완료 — 줄거리 시뮬레이션(alt) · 엔진 실행 | `37` |
-| 4 | 농가 고블린들은 잘 있어요? | `goblins_resettled` | → [gob](#node-gob) | 구현 완료 — 줄거리 시뮬레이션(alt, king, seat, solo, talk, x_rite) · 엔진 실행 | `47` |
+| 4 | 농가 고블린들은 잘 있어요? | `goblins_resettled` | → [gob](#node-gob) | 구현 완료 — 줄거리 시뮬레이션(alt, king, seat, solo, talk) · 엔진 실행 | `47` |
 | 5 | 이 먼 데까지 왜 왔어요? | — | → [why](#node-why) | 구현 완료 — 줄거리 시뮬레이션(alt, fight, king, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `57` |
 | 6 | 또 올게요. | — | → [bye](#node-bye) | 구현 완료 — 엔진 실행 | `64` |
 
@@ -116,7 +116,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 한 그릇 주세요. | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, king, seat, solo, talk, x_rite) · 엔진 실행 | `142` |
+| 1 | 한 그릇 주세요. | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, king, seat, solo, talk) · 엔진 실행 | `142` |
 
 ### node bye
 

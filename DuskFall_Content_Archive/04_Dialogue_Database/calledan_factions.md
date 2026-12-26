@@ -155,8 +155,8 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | (세 무리가 서로 노려보는 틈으로 빠져나간다) | 🎲 은신(민첩) DC 15 | 성공 → [slipped](#node-slipped)<br>실패 → [blocked](#node-blocked)<br>실패 대답: 틈은 분명히 있었습니다. 그런데 당신이 반쯤 빠져나갔을 때, 서로를 노려보던 눈들이 한꺼번에 당신을 찾아냅니다. 누군가: 「[shout]저기![/shout] 몰래 탑으로 가려고? 돌아가든가, [red]여기서 뒈지든가.[/red]」 칼끝이 모두 당신 쪽으로 모입니다. | 확인 필요 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk)* · 엔진 실행 | `189` |
-| 2 | (이름의 발코니로 기어올라 지붕 쪽으로 넘어간다) | 🎲 운동(근력) DC 14 | 성공 → [climbed](#node-climbed)<br>실패 → [blocked](#node-blocked)<br>실패 대답: 발코니 난간까지 손이 닿았는데, 디딘 돌이 빠지면서 당신은 광장으로 도로 미끄러져 떨어집니다. 일어서 보니 칼끝이 벌써 당신을 에워싸고 있습니다. 누군가: 「[stern]거긴 왕이 서던 자리다. 탑에는 손 못 댄다. 돌아가든가, [red]여기서 뒈지든가.[/red][/stern]」 | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, min, min_fight, seat, talk)* · 엔진 실행 | `202` |
-| 3 | (칼자루에 손을 얹고, 막아서는 이들에게 똑바로 걸어간다) | — | → [blocked](#node-blocked) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, min, min_fight, seat, talk)* · 엔진 실행 | `215` |
+| 2 | (이름의 발코니로 기어올라 지붕 쪽으로 넘어간다) | 🎲 운동(근력) DC 14 | 성공 → [climbed](#node-climbed)<br>실패 → [blocked](#node-blocked)<br>실패 대답: 발코니 난간까지 손이 닿았는데, 디딘 돌이 빠지면서 당신은 광장으로 도로 미끄러져 떨어집니다. 일어서 보니 칼끝이 벌써 당신을 에워싸고 있습니다. 누군가: 「[stern]거긴 왕이 서던 자리다. 탑에는 손 못 댄다. 돌아가든가, [red]여기서 뒈지든가.[/red][/stern]」 | 구현 완료 — 줄거리 시뮬레이션(black, dead, leave, talk)* · 엔진 실행 | `202` |
+| 3 | (칼자루에 손을 얹고, 막아서는 이들에게 똑바로 걸어간다) | — | → [blocked](#node-blocked) | 구현 완료 — 줄거리 시뮬레이션(black, dead, leave, talk)* · 엔진 실행 | `215` |
 
 ### node slipped
 

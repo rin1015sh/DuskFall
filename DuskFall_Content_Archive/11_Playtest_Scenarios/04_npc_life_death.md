@@ -1,6 +1,6 @@
 # 인물의 생존과 사망
 
-시험 45개.
+시험 46개.
 
 ## LD-001 항해사 아인을(를) 죽인다
 
@@ -141,18 +141,18 @@
 | --- | --- |
 | 테스트 ID | LD-008 |
 | 목적 | 회색귀 두목 그루샥을(를) 죽인다 |
-| 시작 조건 | 무너진 초소 |
-| 빠른 시작 | `godot --path . -- --map=fallen_watch --level=1 --create=0 --goto=14,22 --debug=1` |
+| 시작 조건 | 잿개울 골짜기 |
+| 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --goto=78,120 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 회색귀 두목 그루샥을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
-| 예상 결과 | 퀘스트 [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md): 달라지거나 나오지 않는다 |
+| 예상 결과 | 대화 [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md): 달라지거나 나오지 않는다<br>퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md): 나온다<br>퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md): 달라지거나 나오지 않는다 |
 | 확인할 월드 상태 | `dead_grushak` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`), [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak_well`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/fallen_watch.json:305` |
+| 원본 | `data/maps/ashbrook_vale.json:82` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
-| 관련 문서 | [회색귀 두목 그루샥](../03_NPC_Database/grushak.md), [`dead_grushak`](../10_World_State_and_Flags/flags_def.md#dead_grushak), [무너진 초소](../02_World_and_Maps/fallen_watch.md) |
+| 관련 문서 | [회색귀 두목 그루샥](../03_NPC_Database/grushak.md), [`dead_grushak`](../10_World_State_and_Flags/flags_def.md#dead_grushak), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
 ## LD-009 할다을(를) 죽인다
 
@@ -781,11 +781,30 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [원장 세레이 담](../03_NPC_Database/serei.md), [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## LD-042 테반 루크을(를) 죽인다
+## LD-042 들보에 깔린 남자을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | LD-042 |
+| 목적 | 들보에 깔린 남자을(를) 죽인다 |
+| 시작 조건 | 초소 지하 감방 |
+| 빠른 시작 | `godot --path . -- --map=tithe_cells --level=1 --create=0 --goto=9,21 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 들보에 깔린 남자을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 다른 콘텐츠의 변화는 없다 |
+| 확인할 월드 상태 | `dead_tc_corin` 켜짐 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/tithe_cells.json:78` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [들보에 깔린 남자](../03_NPC_Database/tc_corin.md), [`dead_tc_corin`](../10_World_State_and_Flags/flags_def.md#dead_tc_corin), [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) |
+
+## LD-043 테반 루크을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-043 |
 | 목적 | 테반 루크을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --goto=209,78 --debug=1` |
@@ -800,11 +819,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [테반 루크](../03_NPC_Database/teven.md), [`dead_teven`](../10_World_State_and_Flags/flags_def.md#dead_teven), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## LD-043 욜 하른을(를) 죽인다
+## LD-044 욜 하른을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-043 |
+| 테스트 ID | LD-044 |
 | 목적 | 욜 하른을(를) 죽인다 |
 | 시작 조건 | 한낮 수도원 · 켤 깃발: `nh_yol_free` |
 | 빠른 시작 | `godot --path . -- --map=noonhold --level=4 --create=0 --flags=nh_yol_free --goto=46,67 --debug=1` |
@@ -819,11 +838,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [욜 하른](../03_NPC_Database/yol_harn.md), [`dead_yol_harn`](../10_World_State_and_Flags/flags_def.md#dead_yol_harn), [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
-## LD-044 시계지기 유그을(를) 죽인다
+## LD-045 시계지기 유그을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-044 |
+| 테스트 ID | LD-045 |
 | 목적 | 시계지기 유그을(를) 죽인다 |
 | 시작 조건 | 별배 무덤 |
 | 빠른 시작 | `godot --path . -- --map=starwreck --level=7 --create=0 --goto=35,39 --debug=1` |
@@ -838,11 +857,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [시계지기 유그](../03_NPC_Database/yug.md), [`dead_yug`](../10_World_State_and_Flags/flags_def.md#dead_yug), [별배 무덤](../02_World_and_Maps/starwreck.md) |
 
-## LD-045 유스을(를) 죽인다
+## LD-046 유스을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-045 |
+| 테스트 ID | LD-046 |
 | 목적 | 유스을(를) 죽인다 |
 | 시작 조건 | 하루장터 · 켤 깃발: `lm_dariya_free` |
 | 빠른 시작 | `godot --path . -- --map=lent_market --level=6 --create=0 --flags=lm_dariya_free --goto=25,30 --debug=1` |

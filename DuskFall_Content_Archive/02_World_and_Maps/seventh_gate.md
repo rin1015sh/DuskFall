@@ -276,13 +276,13 @@
 
 ### 조우 덧붙임(증원·정예·전리품)
 
-**sg_square** 구역 「일곱째 관문 광장」 `data/content/encounters.json:126`
+**sg_square** 구역 「일곱째 관문 광장」 `data/content/encounters.json:123`
 
 - 어려운 난이도 정예 배율 {"hp": 1.7, "dmg": 2.45, "hit": 3}
 - 2라운드 증원(난이도 normal 이상): 호박 망령 ×2 — 예고 「광장으로 난 골목마다 발 끄는 소리가 들립니다」 → 「골목에서 망령들이 나옵니다」
 - 3라운드 증원(난이도 hard 이상): 호박 망령 ×2 — 예고 「광장으로 난 골목마다 발 끄는 소리가 들립니다」 → 「망령 둘이 더 광장으로 들어섭니다」
 
-**sg_tower_stair** 구역 「tower_stair」 `data/content/encounters.json:132`
+**sg_tower_stair** 구역 「tower_stair」 `data/content/encounters.json:129`
 
 - 어려운 난이도 정예 배율 {"hp": 1.7, "dmg": 2.45, "hit": 3}
 - 2라운드 증원(난이도 normal 이상): 늘어진 그림자 ×2 — 예고 「계단이 위에서부터 한 단씩 어두워집니다」 → 「계단 아래로 그림자들이 흘러내립니다」

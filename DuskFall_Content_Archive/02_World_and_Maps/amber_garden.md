@@ -109,7 +109,7 @@
 
 ### 조우 덧붙임(증원·정예·전리품)
 
-**ag_keepers** 구역 「호박 정원」 `data/content/encounters.json:219`
+**ag_keepers** 구역 「호박 정원」 `data/content/encounters.json:216`
 
 - 어려운 난이도 정예 배율 {"hp": 1.2, "dmg": 1.4, "hit": 1}
 

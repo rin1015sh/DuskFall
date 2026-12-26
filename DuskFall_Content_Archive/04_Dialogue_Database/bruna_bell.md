@@ -51,7 +51,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 쳐요, 브루나. | — | → [rang](#node-rang) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, x_rite) · 엔진 실행 | `29` |
+| 1 | 쳐요, 브루나. | — | → [rang](#node-rang) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, min, min_fight, seat, side, side_fight, x_rite) · 엔진 실행 | `29` |
 | 2 | 치지 말아요. | — | → [silent](#node-silent) | 구현 완료 — 엔진 실행 | `36` |
 
 ### node rang
