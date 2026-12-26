@@ -6,12 +6,15 @@ const MAX := 32
 
 
 ## views: 생물 → actor_view. 화면에 보이는 것만, 카메라 가운데에서 가까운 순으로 MAX개까지. 결과 [세운 판, 눕힌 판](actor_plane.gd)
-static func boxes(views: Dictionary, center: Vector3) -> Array[PackedVector4Array]:
+## cam을 주면 화면에 걸리지 않는 캐릭터는 뺀다(렉 줄이기 6차 — 셰이더가 화소마다 이 목록을 훑는다. 그림은 같다)
+static func boxes(views: Dictionary, center: Vector3, cam: Camera3D = null) -> Array[PackedVector4Array]:
 	var near: Array = []
 	for v: Node3D in views.values():
 		if not is_instance_valid(v) or not v.is_visible_in_tree() or v.sprite == null or v.sprite.texture == null:
 			continue
 		var p: Vector3 = v.sprite.global_position
+		if cam != null and not _on_screen(cam, v.sprite):
+			continue
 		var d := Vector2(p.x - center.x, p.z - center.z).length_squared()
 		var half: float = v.sprite.pixel_size * v.sprite.get_item_rect().size.x * 0.5
 		var pl: Vector3 = v.Plane3.plane_of(v)
@@ -26,10 +29,28 @@ static func boxes(views: Dictionary, center: Vector3) -> Array[PackedVector4Arra
 	return [up, low]
 
 
+## 캐릭터 둘레 가라앉히기가 닿는 데(몸 가운데에서 1.3칸)까지 넉넉히
+const REACH := 2.5
+
+
+static func _on_screen(cam: Camera3D, sp: SpriteBase3D) -> bool:
+	var at := cam.transform.affine_inverse() * sp.global_position
+	var box: Vector2 = sp.get_item_rect().size * sp.pixel_size
+	var half := cam.size * 0.5
+	var px: Vector2 = cam.get_viewport().get_visible_rect().size
+	return absf(at.x) < half * px.x / maxf(px.y, 1.0) + box.x + REACH and absf(at.y) < half + box.y + REACH
+
+
 ## 외곽선·빛 판 재질(mats)과, 가려진 파티원 실루엣(_xray — 다른 캐릭터가 가린 자리는 비추지 않는다)에 넣는다
-static func apply(mats: Array, views: Dictionary, center: Vector3) -> void:
-	var b := boxes(views, center)
+static func apply(mats: Array, views: Dictionary, center: Vector3, cam: Camera3D = null) -> void:
+	var b := boxes(views, center, cam)
 	var n := b[0].size()
+	var mid := PackedVector3Array()
+	if cam != null:
+		var inv := cam.transform.affine_inverse()
+		for e: Vector4 in b[0]:
+			mid.append(inv * Vector3(e.x, e.w + 0.8, e.y))
+	mid.resize(MAX)
 	b[0].resize(MAX)
 	b[1].resize(MAX)
 	var all := mats.duplicate()
@@ -40,4 +61,5 @@ static func apply(mats: Array, views: Dictionary, center: Vector3) -> void:
 		if m != null:
 			m.set_shader_parameter("actor_box", b[0])
 			m.set_shader_parameter("actor_low", b[1])
+			m.set_shader_parameter("actor_mid", mid)  # 외곽선 셰이더만 쓴다
 			m.set_shader_parameter("actor_n", n)

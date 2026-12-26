@@ -199,6 +199,7 @@ func _setup_cutout(c: Node) -> void:
 	if Rig.pixel and Doll.enabled:
 		# 간이 3D 인형: 자기 세계의 3D를 도트 해상도 창에 찍는다(위에서 본 입체·4방향)
 		_rig = (preload("res://scenes/battle/beast_rig.gd") if Cutout.is_beast(lk) else Doll).new()  # 짐승·괴물 몸(2026-12-05)
+		_rig.merged = true  # 부품 백여 개를 그리기 한 번으로(doll_batch)
 		_cut_vp.disable_3d = false
 		_cut_vp.own_world_3d = true
 		_cut_vp.render_target_update_mode = SubViewport.UPDATE_ONCE  # 자세가 바뀔 때만 다시 그린다(doll_rig.pose)

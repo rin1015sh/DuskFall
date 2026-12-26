@@ -45,10 +45,12 @@ uniform bool canopy_on = false;
 uniform sampler2D canopy : filter_linear, repeat_disable;
 uniform vec2 canopy_origin = vec2(0.0);
 uniform vec2 canopy_size = vec2(1.0);
+uniform sampler2D canopy_near : filter_nearest, repeat_disable;  // 칸마다: 둘레 1칸 안에 수관 그늘이 있다(없는 칸은 잡음을 세지 않는다)
 uniform float canopy_dark = 0.28;
 uniform bool dark_on = false;
 uniform sampler2D dark_tex : filter_linear, repeat_disable;
 uniform vec2 dark_size = vec2(1.0);
+uniform sampler2D dark_flat : filter_nearest, repeat_disable;  // 칸마다: 둘레 2칸의 어둠이 모두 같다(가장자리 흩뜨리기를 건너뛴다)
 
 // 화면 세로(아래 +) 방향의 세계 벡터: 높이 1 = 위로 cos(PITCH) 0.625, 남쪽 1 = 아래로 sin(PITCH) 0.780625(view3d.PITCH = acos 0.625)
 const vec3 SCR_V = vec3(0.0, -0.625, 0.780625);
@@ -168,10 +170,16 @@ void fragment() {
 	if (edge_blend) {
 		// 경계 모양(2026-12-20): 화면 도트 3개 네모 덩이(h2)는 계단처럼 각져 보였다 → 1도트 격자 위 값 잡음 두 겹(5·2도트) + 아주 조금 1도트 거칠기
 		vec2 q = floor(vec2(wpos.x, dot(wpos, SCR_V)) * 32.0);
-		float nse = vnoise(q / 5.0) * 0.62 + vnoise(q / 2.0 + 31.0) * 0.26 + h2(q) * 0.12;
 		float dist = COLOR.a * 1.3333 - 0.3333;  // 경계에서 안쪽으로(칸)
-		float lo = vnoise(wpos.xz * 1.4 + 11.0);
-		float blade = h2(vec2(q.x, floor(q.y / 5.0 + h2(vec2(q.x, 3.0)))));
+		// 잡음은 0~1이라 문턱에 닿을 수 없는 안쪽(돌 틈 0.87 · 풀잎 0.66 · 그 밖 0.55칸↑)은 세지 않는다(렉 줄이기 6차 — 결과 같음)
+		float nse = 0.0;
+		float lo = 0.0;
+		float blade = 0.0;
+		if (dist < (stone_cut ? 0.88 : (tuft_edge ? 0.67 : 0.56))) {
+			nse = vnoise(q / 5.0) * 0.62 + vnoise(q / 2.0 + 31.0) * 0.26 + h2(q) * 0.12;
+			lo = vnoise(wpos.xz * 1.4 + 11.0);
+			blade = h2(vec2(q.x, floor(q.y / 5.0 + h2(vec2(q.x, 3.0)))));
+		}
 		if (stone_cut) {
 			vec4 st = texture(stone_tex, uv);
 			vec2 off = (floor(st.gb * 255.0 + 0.5) - 128.0) / 32.0;
@@ -207,10 +215,10 @@ void fragment() {
 	s = max(s, shade_min) * mix(1.0, top_gain, smoothstep(0.7, 0.95, n.y));
 	c.rgb = mix(c.rgb, limewash.rgb * (0.62 + 0.9 * dot(c.rgb, vec3(0.3, 0.59, 0.11))), limewash.a);
 	vec3 col = c.rgb * COLOR.rgb * s * gain * relief_ao * rim_shade;
-	if (uv_mode == 0) {
+	if (uv_mode == 0 && macro_k > 0.0) {
 		col *= macro_tint(wpos);
 	}
-	if (canopy_on && an.y > 0.6) {
+	if (canopy_on && an.y > 0.6 && texture(canopy_near, (wpos.xz - canopy_origin) / canopy_size).r > 0.5) {
 		vec2 dp = floor(vec2(wpos.x, sv) * 32.0);
 		vec2 cp = wpos.xz + (vec2(vnoise(dp / 11.0), vnoise(dp / 11.0 + 47.0)) - 0.5) * 0.7;  // 둘레를 잎 덩이처럼 흔든다
 		vec2 sh = texture(canopy, (cp - canopy_origin) / canopy_size).rg;
@@ -222,7 +230,7 @@ void fragment() {
 	}
 	if (dark_on) {
 		vec2 q = wpos.xz + (an.y < 0.6 ? n.xz * 0.5 : vec2(0.0));
-		if (an.y >= 0.6) {
+		if (an.y >= 0.6 && texture(dark_flat, q / dark_size).r < 0.5) {
 			// 그늘 구역의 네모 가장자리를 흩뜨린다(pixel_light ragged와 같은 자리값)
 			q += (vec2(vnoise(q * 0.8 + 3.7), vnoise(q * 0.8 + 51.3)) - 0.5) * 0.9 + (vec2(vnoise(q * 2.9 + 9.1), vnoise(q * 2.9 + 77.7)) - 0.5) * 0.35;
 		}

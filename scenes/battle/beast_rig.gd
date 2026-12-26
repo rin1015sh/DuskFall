@@ -187,6 +187,8 @@ func pose(name: String, t: float) -> void:
 	if nm == "idle" and body_kind != "vortex":  # 소용돌이 정령은 몸 자체가 도는 기둥이라 그대로 돈다
 		_Dots.beast_idle(self, u0)
 	Face.place(self, nm)
+	if batch != null:
+		batch.sync()
 
 
 func _base_y() -> float:

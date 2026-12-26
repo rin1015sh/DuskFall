@@ -71,14 +71,14 @@ bool about(float v, float want) {
 }
 
 // 이 화면 자리가 캐릭터 둘레 타원 안에 얼마나 깊이 드는가(0~1). 타원 = 몸 가운데에서 가로 0.8칸·세로 1.05칸
-float calm_at(vec3 at, mat4 view) {
+uniform vec3 actor_mid[32];  // 캐릭터 몸 가운데(카메라 좌표 — actor_mask.gd가 매 프레임)
+float calm_at(vec3 at) {
 	float k_max = 0.0;
 	for (int k = 0; k < 32; k++) {
 		if (k >= actor_n) {
 			break;
 		}
-		vec4 b = actor_box[k];
-		vec3 m = (view * vec4(b.x, b.w + 0.8, b.y, 1.0)).xyz;
+		vec3 m = actor_mid[k];
 		if (at.z > m.z + 0.45) {
 			continue;  // 캐릭터를 가린 벽·턱(가려진 이의 비침 그림 위)은 건드리지 않는다
 		}
@@ -138,8 +138,8 @@ void fragment() {
 	}
 	if (actor_focus > 0.0 && actor_n > 0 && !edge) {
 		vec2 cuv = (vec2(c) + 0.5) / vec2(VIEWPORT_SIZE);
-		vec4 cv = INV_PROJECTION_MATRIX * vec4(vec3(cuv, texelFetch(depth_tex, clamp(c, ivec2(0), lim), 0).r) * 2.0 - 1.0, 1.0);
-		float calm = calm_at(cv.xyz / cv.w, VIEW_MATRIX);
+		vec4 cv = INV_PROJECTION_MATRIX * vec4(vec3(cuv, n0 / depth_range) * 2.0 - 1.0, 1.0);
+		float calm = calm_at(cv.xyz / cv.w);
 		if (calm > 0.0 && !on_actor((INV_VIEW_MATRIX * (cv / cv.w)).xyz)) {
 			float sum = 0.0;
 			float cnt = 0.0;

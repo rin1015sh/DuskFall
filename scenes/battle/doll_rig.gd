@@ -44,6 +44,8 @@ var cam: Camera3D
 var _mats := {}
 var cloth: Array = []  # 다리를 따르는 자락 재질(doll_cloth.gd)
 var face: Array = []  # 얼굴 도트(doll_face.gd)
+var merged := false  # 부품을 그물 하나로 묶어 그림(맵 위 캐릭터 — doll_batch.gd). apply_look 전에 켠다
+var batch: RefCounted
 var _rest := {}  # 관절 이름 → 쉬는 각(라디안 Vector3 — 짐승 인형 동작·날개)
 
 
@@ -84,6 +86,7 @@ const _Bow := preload("res://scenes/battle/doll_bow.gd")
 const _Trail := preload("res://scenes/battle/doll_trail.gd")
 var trail_pts: Array = []  # 날 끝이 지나간 자리(doll_trail.gd)
 var trail_quads: Array = []
+const _Batch := preload("res://scenes/battle/doll_batch.gd")
 const _Dots := preload("res://scenes/battle/doll_dots.gd")
 
 
@@ -257,6 +260,7 @@ func _build() -> void:
 	root.scale = Vector3.ONE * k
 	add_child(root)
 	_build_body()
+	batch = _Batch.make(self) if merged and not classic_tone else null
 	set_facing(facing)
 	pose(anim, anim_t)
 
@@ -622,6 +626,8 @@ func pose(name: String, t: float) -> void:
 	_Trail.apply(self, name, t)
 	Cloth.apply(self, name, tt, length)
 	Face.place(self, name)
+	if batch != null:
+		batch.sync()
 
 
 ## 몬스터 자세(2026-12-05 — 사람과 다르게 보이게): hunch = 상체를 숙이고 고개는 들어 앞을 봄(트롤·구울·좀비), arms_forward = 서 있기·걷기에서 두 팔을 앞으로(좀비)

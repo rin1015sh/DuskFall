@@ -533,7 +533,8 @@ func _build_lighting(lit: Dictionary = {}, los_changed := true) -> void:
 	if hkey != _shadow_key or _shadow_tex == null:
 		_shadow_key = hkey
 		_shadow_tex = ImageTexture.create_from_image(light_b._build_shadows(org, iw, ih))
-	lighting = {"glow": _l_glow_tex, "info": _l_info_tex, "shadow": _shadow_tex, "origin": org, "size": Vector2(cells)}
+	light_b.update_skip_maps(cells, base, lit, fresh, not dirty.is_empty())
+	lighting = {"flat": light_b.flat_tex, "dim": light_b.dim_tex, "glow": _l_glow_tex, "info": _l_info_tex, "shadow": _shadow_tex, "origin": org, "size": Vector2(cells)}
 	lighting["patch"] = _patch_strength()
 	lighting.merge(MapAir.light_params(map))
 	lighting["roof_lv"] = base

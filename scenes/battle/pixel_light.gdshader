@@ -9,6 +9,8 @@ shader_type spatial;
 // 면 방향 빛(2026-12-12): 화면 깊이로 면 방향(노멀)을 되짚고, 광원 위치(lamp_pos — LightField.lamps)와 견줘
 //   광원을 보는 면(벽·인형 앞)은 더 밝게(더하기 판), 등진 면은 어둡게(곱하기 판). 바닥은 기준(1) — 바닥만 보면 전과 같은 세기.
 // 세계 위치는 그림 도트(1/32유닛)에 맞춰 찾아 빛 경계가 도트 계단으로 끊긴다. 규칙(빛 단계·시야)은 바꾸지 않는다 — 그림만.
+// 렉 줄이기 6차(2026-12-26): 같은 그림을 싸게 — 직교 카메라라 깊이 → 세계 자리는 한 번 곱해 둔 평면식(w_o·w_x·w_y·w_z), 두 판은 mode를 상수로 갈라 컴파일,
+//   빛 단계가 고른 칸(flat_tex)은 가장자리 흩뜨리기를, 광원 빛이 없는 칸(dim_tex)은 광원 고리·면 방향을 건너뛴다. 값은 건너뛰지 않은 것과 같다.
 render_mode unshaded, depth_test_disabled, depth_draw_never, cull_disabled, blend_mul, fog_disabled, shadows_disabled;
 
 #include "res://scenes/battle/actor_mask.gdshaderinc"
@@ -19,7 +21,9 @@ uniform sampler2D info_tex : filter_linear;
 uniform sampler2D shadow_tex : filter_linear;
 uniform vec2 l_origin = vec2(0.0);
 uniform vec2 l_size = vec2(1.0);
-uniform int mode = 0;
+const int mode = 0;  // 더하기 판은 pixel_view._add_lighting이 1로 바꿔 만든다
+uniform sampler2D flat_tex : filter_nearest;  // 칸마다: 둘레 3×3칸의 빛 단계·기본 빛이 맵 바탕과 같고 지붕이 없다
+uniform sampler2D dim_tex : filter_nearest;   // 칸마다: 둘레 2칸 안에 광원 빛이 없다
 uniform bool on = false;
 uniform float dot_px = 32.0;
 uniform vec3 warm = vec3(1.0, 0.96, 0.88);
@@ -66,8 +70,19 @@ uniform vec3 shade_ao = vec3(0.55, 0.53, 0.72);  // 맞닿은 그림자 색(푸�
 uniform float actor_glow = 0.38;  // 캐릭터가 받는 더하는 빛(등불·주문 번쩍) — 1이면 바닥과 같아 제 색이 날아간다(2026-12-23)
 uniform vec3 bounce_tint = vec3(0.86, 0.72, 0.52);  // 반사광 색 = 빛 × 흙·풀 바닥 색(dusk_palette earth 쪽)
 
+// 세계 자리 = w_o + w_x · 화면 u + w_y · 화면 v + w_z · 깊이
+varying flat vec3 w_o;
+varying flat vec3 w_x;
+varying flat vec3 w_y;
+varying flat vec3 w_z;
+
 void vertex() {
 	POSITION = vec4(VERTEX.xy, 0.0, 1.0);
+	mat4 m = INV_VIEW_MATRIX * INV_PROJECTION_MATRIX;
+	w_x = m[0].xyz * 2.0;
+	w_y = m[1].xyz * 2.0;
+	w_z = m[2].xyz * 2.0;
+	w_o = m[3].xyz - m[0].xyz - m[1].xyz - m[2].xyz;
 }
 
 float hash2(vec2 q) {
@@ -95,28 +110,22 @@ float patch_of(vec2 p) {
 	return 1.0 - smoothstep(0.34, 0.5, n);  // 매끄럽게(전: 두 단계 — 지형 경계처럼 보여 2026-12-12)
 }
 
-vec3 world_at(vec2 uv, float d, mat4 ip, mat4 iv) {
-	vec4 v = ip * vec4(vec3(uv, d) * 2.0 - 1.0, 1.0);
-	v /= v.w;
-	return (iv * v).xyz;
-}
-
 // 면 방향: 이웃 깊이 둘 중 덜 차이 나는 쪽으로(물체 가장자리에서 뒤쪽 면을 섞지 않게), 카메라 쪽을 보게
-vec3 normal_at(vec2 uv, float d, vec3 w, mat4 ip, mat4 iv) {
+vec3 normal_at(vec2 uv, float d, vec3 wx, vec3 wy, vec3 wz, vec3 toward) {
 	vec2 px = 1.0 / vec2(textureSize(depth_tex, 0));
 	float dr = texture(depth_tex, uv + vec2(px.x, 0.0)).r;
 	float dl = texture(depth_tex, uv - vec2(px.x, 0.0)).r;
 	float du = texture(depth_tex, uv + vec2(0.0, px.y)).r;
 	float dd = texture(depth_tex, uv - vec2(0.0, px.y)).r;
-	vec3 ex = abs(dr - d) < abs(d - dl) ? world_at(uv + vec2(px.x, 0.0), dr, ip, iv) - w : w - world_at(uv - vec2(px.x, 0.0), dl, ip, iv);
-	vec3 ey = abs(du - d) < abs(d - dd) ? world_at(uv + vec2(0.0, px.y), du, ip, iv) - w : w - world_at(uv - vec2(0.0, px.y), dd, ip, iv);
-	vec3 n = normalize(cross(ex, ey));
 	// 모서리 화소(양쪽 이웃 다 멀다): 면 방향을 믿지 못한다 — 위(바닥과 같음)로
 	float jump = min(abs(dr - d), abs(d - dl)) + min(abs(du - d), abs(d - dd));
 	if (jump > 0.002) {
 		return vec3(0.0, 1.0, 0.0);
 	}
-	return dot(n, iv[2].xyz) < 0.0 ? -n : n;
+	vec3 ex = wx * px.x + wz * (abs(dr - d) < abs(d - dl) ? dr - d : d - dl);
+	vec3 ey = wy * px.y + wz * (abs(du - d) < abs(d - dd) ? du - d : d - dd);
+	vec3 n = normalize(cross(ex, ey));
+	return dot(n, toward) < 0.0 ? -n : n;
 }
 
 // 광원 하나가 면을 비추는 정도(바닥 대비): x = 곱하기용(등진 면 ≤ 1), y = 더하기용(보는 면 > 1), z = 무게
@@ -138,26 +147,29 @@ vec3 lamp_term(vec3 n, vec3 w, vec4 lp) {
 }
 
 // 맞닿은 그림자(화면 깊이로 — 반구 가림): 이 점의 면 앞쪽에 솟은 것(벽·인형·소품)이 가까이 있으면 어둡다. 0~1
-float contact_ao(vec2 uv, vec3 w, vec3 n, mat4 ip, mat4 iv) {
+const vec2 RING0[8] = vec2[8](vec2(1.0, 0.0), vec2(0.70710678, 0.70710678), vec2(0.0, 1.0), vec2(-0.70710678, 0.70710678),
+	vec2(-1.0, 0.0), vec2(-0.70710678, -0.70710678), vec2(0.0, -1.0), vec2(0.70710678, -0.70710678));
+const vec2 RING1[8] = vec2[8](vec2(0.92387953, 0.38268343), vec2(0.38268343, 0.92387953), vec2(-0.38268343, 0.92387953), vec2(-0.92387953, 0.38268343),
+	vec2(-0.92387953, -0.38268343), vec2(-0.38268343, -0.92387953), vec2(0.38268343, -0.92387953), vec2(0.92387953, -0.38268343));
+
+float contact_ao(vec2 uv, float d, vec3 n, vec3 wx, vec3 wy, vec3 wz) {
 	float occ = 0.0;
 	vec2 tex = 1.0 / vec2(textureSize(depth_tex, 0));
+	float nx = dot(n, wx);
+	float ny = dot(n, wy);
+	float nz = dot(n, wz);
 	for (int ring = 0; ring < 2; ring++) {
 		float rw = ring == 0 ? 0.22 : 0.55;  // 세계 유닛
 		for (int k = 0; k < 8; k++) {
-			float a = 6.2831853 * (float(k) + 0.5 * float(ring)) / 8.0;
-			vec2 uv2 = uv + vec2(cos(a), sin(a)) * rw * px_unit * tex;
-			float d2 = texture(depth_tex, uv2).r;
-			if (d2 >= 0.99999) {
-				continue;
-			}
-			vec3 v = world_at(uv2, d2, ip, iv) - w;
-			float dist = length(v);
-			if (dist < 0.001) {
-				continue;
-			}
+			vec2 o = (ring == 0 ? RING0[k] : RING1[k]) * rw * px_unit * tex;
+			float d2 = texture(depth_tex, uv + o).r;
 			// 가파르게 솟은 것만(완만한 지형 굴곡은 빼서 칸 모양 얼룩이 생기지 않게): 면에서 30°↑, 0.1유닛↑ 높이
-			float rise = smoothstep(0.08, 0.2, dot(n, v));
-			occ += smoothstep(0.45, 0.85, dot(n, v / dist)) * rise * (1.0 - smoothstep(rw * 0.9, rw * 2.4, dist));
+			float up = nx * o.x + ny * o.y + nz * (d2 - d);
+			if (d2 >= 0.99999 || up <= 0.08) {
+				continue;
+			}
+			float dist = length(wx * o.x + wy * o.y + wz * (d2 - d));
+			occ += smoothstep(0.45, 0.85, up / dist) * smoothstep(0.08, 0.2, up) * (1.0 - smoothstep(rw * 0.9, rw * 2.4, dist));
 		}
 	}
 	return clamp(occ / 4.0, 0.0, 1.0);
@@ -189,29 +201,34 @@ void fragment() {
 	float d = texture(depth_tex, suv).r;
 	vec3 outc = mode == 0 ? vec3(1.0) : vec3(0.0);
 	if (on && d < 0.99999) {
-		vec3 ndc = vec3(suv, d) * 2.0 - 1.0;
-		vec4 v = INV_PROJECTION_MATRIX * vec4(ndc, 1.0);
-		v /= v.w;
-		vec3 w = (INV_VIEW_MATRIX * v).xyz;
+		vec3 w = w_o + w_x * suv.x + w_y * suv.y + w_z * d;
 		vec2 p = (floor(w.xz * dot_px) + 0.5) / dot_px;
 		vec2 uv = (p - l_origin) / l_size;
-		vec3 inf = texture(info_tex, (ragged(p) - l_origin) / l_size).rgb;
-		// 빛 단계 색 틀기도 칸 경계가 안 보이게 반 칸 둘레 평균
-		float lv_s = (inf.r * 2.0 + texture(info_tex, (p + vec2(0.5, 0.0) - l_origin) / l_size).r + texture(info_tex, (p - vec2(0.5, 0.0) - l_origin) / l_size).r
-			+ texture(info_tex, (p + vec2(0.0, 0.5) - l_origin) / l_size).r + texture(info_tex, (p - vec2(0.0, 0.5) - l_origin) / l_size).r) / 6.0;
-		// 지붕(건물 층): 방 안의 빛 단계·등불이 아니라 바깥 빛을 받는다 — info.g = 지붕 덮인 칸의 벽 높이/32
-		float roof_y = texture(info_tex, uv).g * 32.0;
-		bool on_roof = roof_y > 0.05 && w.y > roof_y + 0.08;
-		if (on_roof) {
-			lv_s = roof_lv;
-			inf.b = roof_lv;
+		vec3 inf = texture(info_tex, uv).rgb;
+		float lv_s = inf.r;
+		bool on_roof = false;
+		if (texture(flat_tex, uv).r < 0.5) {
+			float roof_y = inf.g * 32.0;
+			inf = texture(info_tex, (ragged(p) - l_origin) / l_size).rgb;
+			// 빛 단계 색 틀기도 칸 경계가 안 보이게 반 칸 둘레 평균
+			lv_s = (inf.r * 2.0 + texture(info_tex, (p + vec2(0.5, 0.0) - l_origin) / l_size).r + texture(info_tex, (p - vec2(0.5, 0.0) - l_origin) / l_size).r
+				+ texture(info_tex, (p + vec2(0.0, 0.5) - l_origin) / l_size).r + texture(info_tex, (p - vec2(0.0, 0.5) - l_origin) / l_size).r) / 6.0;
+			// 지붕(건물 층): 방 안의 빛 단계·등불이 아니라 바깥 빛을 받는다 — info.g = 지붕 덮인 칸의 벽 높이/32
+			on_roof = roof_y > 0.05 && w.y > roof_y + 0.08;
+			if (on_roof) {
+				lv_s = roof_lv;
+				inf.b = roof_lv;
+			}
+		}
+		bool dim = texture(dim_tex, uv).r > 0.5;  // 이 둘레에는 광원 빛이 없다
+		vec3 g = on_roof || dim ? vec3(0.0) : glow_soft(p);
+		float i = max(max(g.r, g.g), g.b);
+		vec3 nrm = vec3(0.0, 1.0, 0.0);
+		if (mode == 0 ? (ao_k > 0.0 || i > 0.02) : !dim) {
+			nrm = normal_at(suv, d, w_x, w_y, w_z, INV_VIEW_MATRIX[2].xyz);
 		}
 		vec3 dirs = vec3(0.0);  // x·y = 무게 곱한 합, z = 무게 합
-		vec3 nrm = vec3(0.0, 1.0, 0.0);
-		if ((lamp_n > 0 && normal_k > 0.0) || ao_k > 0.0 || bounce_k > 0.0) {
-			nrm = normal_at(suv, d, w, INV_PROJECTION_MATRIX, INV_VIEW_MATRIX);
-		}
-		if (lamp_n > 0 && normal_k > 0.0) {
+		if (normal_k > 0.0 && (mode == 0 ? i > 0.02 : !dim)) {
 			for (int k = 0; k < 16; k++) {
 				if (k >= lamp_n) {
 					break;
@@ -229,21 +246,22 @@ void fragment() {
 			// 상자 벽의 그늘은 북·동 변이 자로 그은 듯 곧아 타일 경계로 읽혔다(2026-12-24) — 그 변만 물결로 흔든다.
 			// 가로는 동쪽으로만 비켜 읽는다(서쪽은 그늘을 드리운 벽 칸 — 밝은 틈이 샌다)
 			// 서 있는 그림(나무)은 z가 한 줄이라 그늘 변이 세로 직선이 됐다 — 물결에 높이도 넣는다
-			vec2 pw = p + vec2(0.0, floor(w.y * dot_px) / dot_px);
-			vec2 sw = vec2(vnoise(pw * vec2(0.9, 1.1) + 21.0) * 0.55 + vnoise(pw * 4.3 + 5.0) * 0.3,
-				(vnoise(pw * vec2(1.1, 0.8) + 63.0) - 0.5) * 0.9 + (vnoise(pw * 4.7 + 31.0) - 0.5) * 0.24);
-			float sg = on_roof ? 1.0 : max(texture(shadow_tex, uv).r, texture(shadow_tex, (p + sw - l_origin) / l_size).r);  // 줄어들기만(벽 윗면에 번지지 않게)
+			float sg = on_roof ? 1.0 : texture(shadow_tex, uv).r;
+			if (sg < 0.64) {  // 그늘 안에서만 — 0.64부터는 아래 smoothstep이 어차피 1
+				vec2 pw = p + vec2(0.0, floor(w.y * dot_px) / dot_px);
+				vec2 sw = vec2(vnoise(pw * vec2(0.9, 1.1) + 21.0) * 0.55 + vnoise(pw * 4.3 + 5.0) * 0.3,
+					(vnoise(pw * vec2(1.1, 0.8) + 63.0) - 0.5) * 0.9 + (vnoise(pw * 4.7 + 31.0) - 0.5) * 0.24);
+				sg = max(sg, texture(shadow_tex, (p + sw - l_origin) / l_size).r);  // 줄어들기만(벽 윗면에 번지지 않게)
+			}
 			float sh = smoothstep(0.36, 0.64, sg);  // 그림자 가장자리(2026-12-22: 0.15~0.85는 반 칸 넘게 번져 흐려 보였다)
 			outc = tint * mix(shade, vec3(1.0), sh);
 			// 광원을 등진 면은 어둡게 — 광원 빛이 닿는 곳만(기본 빛이 밝은 맵에선 약하게)
-			vec3 gs0 = on_roof ? vec3(0.0) : glow_soft(p);
-			float gi0 = max(max(gs0.r, gs0.g), gs0.b);
-			outc *= mix(1.0, dmul, dk * smoothstep(0.02, 0.25, gi0) * (1.0 - 0.7 * inf.b));
+			outc *= mix(1.0, dmul, dk * smoothstep(0.02, 0.25, i) * (1.0 - 0.7 * inf.b));
 			if (ao_k > 0.0) {
 				// 바닥(위를 보는 면)에만 — 세운 그림(천막·인형 판)이 제 몸을 가리지 않게
 				// (세운 그림은 카메라를 보고 서 있어 노멀 y ≈ 0.78 — 바닥은 0.9 넘는 면만)
 				float flo = smoothstep(0.88, 0.96, nrm.y);
-				float ao = flo > 0.0 ? contact_ao(suv, w, nrm, INV_PROJECTION_MATRIX, INV_VIEW_MATRIX) * flo : 0.0;
+				float ao = flo > 0.0 ? contact_ao(suv, d, nrm, w_x, w_y, w_z) * flo : 0.0;
 				outc *= mix(vec3(1.0), shade_ao, ao * ao_k);
 			}
 			if (elev.z > 0.0) {
@@ -270,8 +288,6 @@ void fragment() {
 					outc += dyn_col[k].rgb * band * 0.4 * (1.0 - 0.8 * inf.b);  // 밝은 맵에선 은은하게(빛 웅덩이와 같다)
 				}
 			}
-			vec3 g = on_roof ? vec3(0.0) : glow_soft(p);
-			float i = max(max(g.r, g.g), g.b);
 			if (i > 0.005) {
 				float fl = 1.0 + 0.08 * sin(TIME * 7.3 + p.x * 2.1) * sin(TIME * 4.1 + p.y * 1.7);  // 일렁임
 				float e = smoothstep(0.0, 0.8, i * fl);  // 매끄럽게 사라짐(전: 3단계 띠)
@@ -289,7 +305,7 @@ void fragment() {
 			outc += mist_col * haze * smoothstep(0.38, 0.0, suv.y) * (0.25 + 0.75 * lv_s);
 			// 반사광: 세운 면(벽·인형·소품)은 앞쪽 0.7칸 바닥이 받은 광원 빛을 바닥 색으로 조금 되받는다
 			float side = 1.0 - smoothstep(0.88, 0.96, nrm.y);  // 바닥이 아닌 면(벽·세운 그림)
-			if (bounce_k > 0.0 && side > 0.25) {
+			if (!dim && bounce_k > 0.0 && side > 0.25) {
 				vec3 gb = glow_soft(p + normalize(nrm.xz + vec2(0.0001)) * 0.7);
 				float away = clamp(1.4 - dadd, 0.15, 1.0);  // 광원을 바로 보는 면은 이미 밝다 — 등진 면 위주로
 				outc += gb * bounce_tint * bounce_k * side * away * (1.0 - 0.75 * inf.b);

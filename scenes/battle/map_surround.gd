@@ -276,6 +276,7 @@ func _build_canopy() -> void:
 	var org := Vector2(-w, -w)
 	var cells := Vector2i(mv.grid.size.x + 2 * w, mv.grid.size.y + 2 * w)
 	var img := Image.create(cells.x * CANOPY_RES, cells.y * CANOPY_RES, false, Image.FORMAT_RG8)  # R = 그늘, G = 나무가 선 땅 높이 × 8(높은 벽·지붕에는 안 지게)
+	var near := Image.create(cells.x, cells.y, false, Image.FORMAT_L8)  # 둘레 1칸 안에 그늘이 있는 칸(ruin_terrain 셰이더가 나머지는 건너뛴다)
 	var acc := PackedFloat32Array()
 	acc.resize(img.get_width() * img.get_height())
 	var hs := PackedByteArray()
@@ -289,6 +290,8 @@ func _build_canopy() -> void:
 		var cen := Vector2(n.position.x, n.position.z) + CANOPY_SHIFT
 		var lo := ((cen - Vector2(r, r) - org) * CANOPY_RES).floor()
 		var hi := ((cen + Vector2(r, r) - org) * CANOPY_RES).ceil()
+		var n0 := Vector2i((lo / CANOPY_RES).floor()) - Vector2i.ONE
+		near.fill_rect(Rect2i(n0, Vector2i((hi / CANOPY_RES).ceil()) + Vector2i.ONE - n0), Color.WHITE)
 		for py in range(maxi(0, int(lo.y)), mini(img.get_height(), int(hi.y))):
 			for px in range(maxi(0, int(lo.x)), mini(img.get_width(), int(hi.x))):
 				var pt := org + (Vector2(px, py) + Vector2(0.5, 0.5)) / CANOPY_RES
@@ -303,6 +306,7 @@ func _build_canopy() -> void:
 			if v > 0.0:
 				img.set_pixel(px, py, Color(v, hs[py * img.get_width() + px] / 255.0, 0))
 	var tex := ImageTexture.create_from_image(img)
+	var near_tex := ImageTexture.create_from_image(near)
 	var mats: Array = [mv._mats.get("floors"), mv._surround_mat, mv._mats.get("floors_overlay")]
 	for k: String in mv._mats:
 		if k.begins_with("rt_"):
@@ -311,6 +315,7 @@ func _build_canopy() -> void:
 		if m is ShaderMaterial:
 			(m as ShaderMaterial).set_shader_parameter("canopy_on", true)
 			(m as ShaderMaterial).set_shader_parameter("canopy", tex)
+			(m as ShaderMaterial).set_shader_parameter("canopy_near", near_tex)
 			(m as ShaderMaterial).set_shader_parameter("canopy_origin", org)
 			(m as ShaderMaterial).set_shader_parameter("canopy_size", Vector2(cells))
 

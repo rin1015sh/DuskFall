@@ -70,6 +70,9 @@ var source: Camera3D
 var vp: SubViewport
 var cam: Camera3D
 var rect: TextureRect
+## 후처리 창(렉 줄이기 6차 2026-12-26): 도트 화면 크기 그대로 한 번 — 전에는 본 화면 그림(rect)에 붙어 기기 원해상도(아이패드 약 4~5배 화소)로 같은 계산을 되풀이했다
+var pvp: SubViewport
+var post_rect: TextureRect
 var layer: CanvasLayer
 var _post: ShaderMaterial
 ## 해질녘 보정 세기 강제(--grade, 음수 = 맵 art.time을 따름)
@@ -83,7 +86,7 @@ var _lo := Vector2i.ZERO
 ## 다른 화면(에필로그)이 다 덮은 동안 세계를 그리지 않는다. 되돌리는 길은 없다 — 그 화면이 끝나면 장면을 새로 연다.
 func pause() -> void:
 	_refl_on = false
-	for v: SubViewport in [vp, bvp, rvp]:
+	for v: SubViewport in [vp, bvp, rvp, pvp]:
 		if v != null:
 			v.render_target_update_mode = SubViewport.UPDATE_DISABLED
 
@@ -99,7 +102,12 @@ func setup(main_camera: Camera3D) -> void:
 	vp.msaa_3d = Viewport.MSAA_DISABLED
 	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
 	vp.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
-	add_child(vp)
+	pvp = SubViewport.new()
+	pvp.disable_3d = true
+	pvp.gui_disable_input = true
+	pvp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(pvp)
+	pvp.add_child(vp)  # 자식 화면이 먼저 그려져 같은 프레임 그림을 후처리한다
 	cam = Camera3D.new()
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
 	cam.near = source.near
@@ -118,14 +126,20 @@ func setup(main_camera: Camera3D) -> void:
 	layer.layer = -1  # 세계 그림은 맨 뒤(HP 막대 0층, UI 위층)
 	add_child(layer)
 	rect = TextureRect.new()
-	rect.texture = vp.get_texture()
+	rect.texture = pvp.get_texture()
 	rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	rect.stretch_mode = TextureRect.STRETCH_SCALE
 	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_post = ShaderMaterial.new()
 	_post.shader = preload("res://scenes/battle/pixel_post.gdshader")
-	rect.material = _post
+	post_rect = TextureRect.new()
+	post_rect.texture = vp.get_texture()
+	post_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	post_rect.stretch_mode = TextureRect.STRETCH_SCALE
+	post_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	post_rect.material = _post
+	pvp.add_child(post_rect)
 	_post.set_shader_parameter("dither", dither)
 	if palette:
 		_load_palette()
@@ -237,7 +251,7 @@ func _add_reflection() -> void:
 	rvp.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	rvp.msaa_3d = Viewport.MSAA_DISABLED
 	rvp.size = Vector2i(4, 4)
-	add_child(rvp)
+	vp.add_child(rvp)  # 도트 화면보다 먼저 그린다
 	rcam = Camera3D.new()
 	rcam.projection = Camera3D.PROJECTION_ORTHOGONAL
 	rcam.cull_mask = REFL_MASK
@@ -375,7 +389,7 @@ static func mirror_xform(xf: Transform3D, h: float) -> Transform3D:
 func _add_lighting() -> void:
 	var sh: Shader = preload("res://scenes/battle/pixel_light.gdshader")
 	var add_sh := Shader.new()
-	add_sh.code = sh.code.replace("blend_mul", "blend_add")
+	add_sh.code = sh.code.replace("blend_mul", "blend_add").replace("const int mode = 0;", "const int mode = 1;")
 	for i in 2:
 		var mi := MeshInstance3D.new()
 		var q := QuadMesh.new()
@@ -383,7 +397,6 @@ func _add_lighting() -> void:
 		mi.mesh = q
 		var m := ShaderMaterial.new()
 		m.shader = sh if i == 0 else add_sh
-		m.set_shader_parameter("mode", i)
 		m.render_priority = 124 + i
 		mi.material_override = m
 		mi.layers = OUTLINE_LAYER
@@ -440,6 +453,8 @@ func set_lighting(d: Dictionary, mv: Node = null) -> void:
 			m.set_shader_parameter("glow_tex", d["glow"])
 			m.set_shader_parameter("info_tex", d["info"])
 			m.set_shader_parameter("shadow_tex", d["shadow"])
+			m.set_shader_parameter("flat_tex", d.get("flat"))
+			m.set_shader_parameter("dim_tex", d.get("dim"))
 			m.set_shader_parameter("l_origin", d["origin"])
 			m.set_shader_parameter("l_size", d["size"])
 			m.set_shader_parameter("patch_k", float(d.get("patch", 0.0)) * float(ScreenLook.get_look(look).get("patch_mul", 1.0)))
@@ -551,7 +566,7 @@ func set_actors(views: Dictionary, center: Vector3) -> void:
 
 func _mask_actors() -> void:
 	if vp != null and source != null and is_inside_tree():
-		preload("res://scenes/battle/actor_mask.gd").apply(_light_mats.slice(1) + [_line], _actors, _actors_at)
+		preload("res://scenes/battle/actor_mask.gd").apply(_light_mats.slice(1) + [_line], _actors, _actors_at, cam)
 
 
 ## 원래 카메라를 따라 도트 카메라를 맞춘다(매 프레임).
@@ -573,6 +588,8 @@ func sync() -> void:
 	if lo != _lo:
 		_lo = lo
 		vp.size = lo * ss
+		pvp.size = lo
+		post_rect.size = Vector2(lo)
 	var step := ART_DOT  # 카메라는 그림 도트(세계 1/32유닛) 격자에 맞춘다 — 확대와 상관없이 지형 도트가 늘 같은 자리
 	var sn := snap(source.transform, step)
 	var da: float = sn["da"]

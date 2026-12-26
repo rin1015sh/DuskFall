@@ -10,6 +10,8 @@
   부위마다 3단 음영(왼쪽 위 밝은 테·본색·오른쪽 아래 그늘, 시선과 직각인 가장자리 짙게 하기는 2026-12-14 뺌(외곽선 규칙 — 바깥 선과 겹쳐 두 줄), 밝은 쪽 따뜻하게·그늘 차갑게, 부위 테두리 없음 — 몸 윤곽은 화면 외곽선), 갑옷 무늬·눈은 도트 점. 장비 구조(부위 갈아 끼우기·재질 색·모양·등급 빛)는 그대로.
   간이 3D 인형(2026-11-28, 도트 캐릭터 기본 — `--doll=0`이면 옛 컷아웃): scenes/battle/doll_rig.gd — 단순 도형(머리 공·납작 원기둥 몸통·캡슐 팔다리·손발) + 관절(hips·chest·neck·head·shoulder/elbow/hand·hip/knee/foot _r·_l)을
   캐릭터 전용 창(SubViewport, 자기 세계)에서 위에서 내려다보는 직교 카메라(PITCH 40°)로 창 1화소 = 그림 1도트로 찍어 세운 판에 입힘 — 정수리·어깨 윗면이 보이는 입체, 8방향은 인형을 45°씩 돌려(반전 없음, 그림 추가 없음 — scenes/battle/facing8.gd: facing 0 아래·1 왼·2 오른·3 위·4 왼아래·5 오른아래·6 왼위·7 오른위, YAW·FALL_YAW·from_dir·from_vec(자유 걷기 30° 머묾)·to4(옛 걷기 시트·컷아웃은 4방향)·ORDER(생성 창 돌려 보기), 2026-12-13).
+  맵 위 인형은 다 지은 뒤 부품을 그물 하나로 묶어 그린다(scenes/battle/doll_batch.gd — perf.md 6차). 셰이더는 doll.gdshader 글을 고쳐 쓰므로 음영은 그쪽만 고치면 되고,
+  uniform(col·pattern·kind·finish·col2·cloth_*)을 더하거나 이름을 바꾸면 doll_batch._shader와 재질 표도 고친다. 새로 움직이는 노드는 `j`에 넣는다.
   음영 doll.gdshader(왼쪽 위·살짝 앞 빛 — 맵 키트 그림처럼 단 경계를 부위 자기 좌표의 뭉친 얼룩으로 흔든 붓 자국 덩어리, 채도·밝기를 눌러 맵 색에 맞춤, 재질 kind별 색 계단:
   피부 부드럽게·천 대비 낮게·가죽 결·쇠 대비 크게(어두운 반사 띠·작은 빛점·흠집)·머리카락/나무 결 줄 — 아이템 material로 고름), 겹친 부위 안쪽 선 doll_line.gdshader(깊이 차 sel-out, 바깥 윤곽은 화면 외곽선), 팔·몸 사이 1도트 틈 메우기 doll_fill.gdshader, 인형 창 128×130·발 40(전설 크기 무기가 동작 중 잘리지 않게 — 점검 tools/doll_check.py). 치수는 체형 틀 doll(body_templates.json, 단위 = 보통 크기 화면 도트, 약 4.5등신, 팔은 샅 높이까지 — arm 보통 17·작음 13·드워프 15, 2026-12-13 줄임). 몸은 피부·종족 부위, 그 위에 착용 아이템만 관절에 붙인다(_build_gear — 안 입은 곳은 맨몸):
   갑옷이 없으면 기본 옷(클래스 색 윗옷 — 몸통·반소매·짧은 자락 + 바지, 장화가 없으면 가죽 신). 갑옷 = cutout_looks 아이템 cover 부위(torso·upper_arm·forearm·thigh·shin·pauldron·skirt) 껍데기 + pattern 무늬(chain·scale·studs·quilt·bands, 부위 자기 좌표라 움직여도 붙어 있음) + 허리띠, 갑옷을 입으면 다리는 바지;

@@ -77,6 +77,45 @@ func _glow_rect(r: Rect2i) -> void:
 			i += 1
 
 
+## 빛 판이 계산을 건너뛸 칸(렉 줄이기 6차 — pixel_light.gdshader). 칸마다 1화소, 희면 건너뛴다.
+##   flat: 둘레 3×3칸의 빛 단계·기본 빛이 맵 바탕과 같고 지붕이 없다. 한 번 어긋난 칸은 다시 희게 하지 않는다(그림은 같고 조금 더 셀 뿐)
+##   dim: 둘레 2칸 안에 광원 빛이 닿지 않는다
+const DIM_PAD := 2
+var flat_tex: ImageTexture
+var dim_tex: ImageTexture
+var _flat: Image
+var _dim: Image
+
+
+func update_skip_maps(cells: Vector2i, base: float, lit: Dictionary, fresh: bool, glow_changed: bool) -> void:
+	var off: Vector2i = (cells - mv.grid.size) / 2
+	var flat_changed := fresh or _flat == null
+	if flat_changed:
+		_flat = Image.create(cells.x, cells.y, false, Image.FORMAT_L8)
+		_flat.fill(Color.WHITE)
+	var lv := int(base * 2.0)
+	for c: Vector2i in (mv.grid.all_cells() if flat_changed else lit.keys()):
+		if mv._light_lv[mv._ci(c)] == lv and mv.grid.base_light(c) == lv and (mv.bld_b == null or mv.bld_b.roof_y(c) <= 0.0):
+			continue
+		_flat.fill_rect(Rect2i(c + off - Vector2i.ONE, Vector2i(3, 3)), Color.BLACK)
+		flat_changed = true
+	if fresh or dim_tex == null or glow_changed:
+		_dim = Image.create(cells.x, cells.y, false, Image.FORMAT_L8)
+		_dim.fill(Color.WHITE)
+		for e: Dictionary in mv._l_srcs.values():
+			var lo := Vector2i((Vector2(e["lo"]) / LIGHT_RES).floor()) - Vector2i.ONE * DIM_PAD
+			var hi := Vector2i((Vector2(e["lo"] + e["size"]) / LIGHT_RES).ceil()) + Vector2i.ONE * DIM_PAD
+			_dim.fill_rect(Rect2i(lo, hi - lo), Color.BLACK)
+		if fresh or dim_tex == null:
+			dim_tex = ImageTexture.create_from_image(_dim)
+		else:
+			dim_tex.update(_dim)
+	if fresh or flat_tex == null:
+		flat_tex = ImageTexture.create_from_image(_flat)
+	elif flat_changed:
+		flat_tex.update(_flat)
+
+
 ## 드리운 그림자 그림(L8, 1 없음 → 0 짙음): 맵 안 바닥 화소마다 해 쪽(TerrainNatural.SUN)으로 거슬러 가며 해를 가리는 더 높은 칸(벽 윗면·높은 땅)
 func _build_shadows(org: Vector2, iw: int, ih: int) -> Image:
 	var img := Image.create(iw, ih, false, Image.FORMAT_L8)
@@ -145,19 +184,45 @@ func _init_dark_tex() -> void:
 		var k := 1.0 - mv._dark[mv._ci(c)]
 		mv._dark_img.set_pixel(c.x, c.y, Color(k, k, k))
 	mv._dark_tex = ImageTexture.create_from_image(mv._dark_img)
+	# 둘레 2칸의 어둠이 맵 바탕(가장 흔한 값)과 같은 칸 — 지형 셰이더가 가장자리 흩뜨리기를 건너뛴다
+	var data: PackedByteArray = mv._dark_img.get_data()
+	var most := 0
+	for v in 256:
+		if data.count(v) > data.count(most):
+			most = v
+	_dark_base = most
+	_dark_flat = Image.create(mv.grid.size.x, mv.grid.size.y, false, Image.FORMAT_L8)
+	_dark_flat.fill(Color.WHITE)
+	for i in data.size():
+		if data[i] != most:
+			_dark_flat.fill_rect(Rect2i(i % mv.grid.size.x - 2, i / mv.grid.size.x - 2, 5, 5), Color.BLACK)
+	_dark_flat_tex = ImageTexture.create_from_image(_dark_flat)
 	for m: Variant in _dark_mats():
 		if m is ShaderMaterial:
 			(m as ShaderMaterial).set_shader_parameter("dark_on", true)
 			(m as ShaderMaterial).set_shader_parameter("dark_tex", mv._dark_tex)
 			(m as ShaderMaterial).set_shader_parameter("dark_size", Vector2(mv.grid.size))
+			(m as ShaderMaterial).set_shader_parameter("dark_flat", _dark_flat_tex)
 
 
+var _dark_flat: Image
+var _dark_flat_tex: ImageTexture
+var _dark_base := 0
+
+
+## 바탕에서 벗어난 칸만 고른 칸 표에서 지운다(되돌아온 칸은 그대로 둔다 — 그림은 같고 조금 더 셀 뿐)
 func _update_dark_tex(cells: Dictionary) -> void:
 	if cells.is_empty() or mv._dark_img == null:
 		return
+	var off := false
 	for c: Vector2i in cells:
 		var k := 1.0 - mv._dark[mv._ci(c)]
 		mv._dark_img.set_pixel(c.x, c.y, Color(k, k, k))
+		if mv._dark_img.get_pixel(c.x, c.y).r8 != _dark_base:
+			_dark_flat.fill_rect(Rect2i(c - Vector2i(2, 2), Vector2i(5, 5)), Color.BLACK)
+			off = true
+	if off:
+		_dark_flat_tex.update(_dark_flat)
 	mv._dark_tex.update(mv._dark_img)
 
 
