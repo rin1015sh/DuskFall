@@ -2,221 +2,23 @@
   "schema": "dialogue_v1",
   "id": "camp_tis_act2",
   "note_ko": "2막 캠프 대화(티스). '그 밤' = [C-티스-2] 직후 — 동전을 처음 떨어뜨림. 자기 목소리(tis_own_voice). 폭로하면 떠남.",
-  "companion_talk": {
-    "who": "tis",
-    "requires": [
-      "act2_started"
-    ],
-    "priority": 20
-  },
-  "speaker": {
-    "ko": "티스 마르로우",
-    "en": "Tis Marrow"
-  },
+  "companion_talk": {"who": "tis", "requires": ["act2_started"], "priority": 20},
+  "speaker": {"ko": "티스 마르로우", "en": "Tis Marrow"},
   "attitude": "friendly",
   "start": "greet",
-  "source": "original",
   "nodes": [
-    {
-      "id": "greet",
-      "text": {
-        "ko": "티스가 손가락 사이로 동전을 굴리고 있습니다.",
-        "en": "Tis is rolling a coin across her knuckles."
-      },
-      "options": [
-        {
-          "favor": {"tis": 1},
-          "text": {
-            "ko": "티스. 고요골에서 나온 뒤로 농담을 한 번도 안 했어.",
-            "en": "Tis. You haven't made one joke since Stillvale."
-          },
-          "requires": [
-            "met_rowena"
-          ],
-          "goto": "night"
-        },
-        {
-          "text": {
-            "ko": "아버지는 좀 어때?",
-            "en": "How's your father?"
-          },
-          "requires": [
-            "per_in_camp"
-          ],
-          "goto": "per"
-        },
-        {
-          "text": {
-            "ko": "엄마가 계속 물어보지? 아빠 괜찮냐고.",
-            "en": "Your mother keeps asking, doesn't she? If your dad's all right."
-          },
-          "requires": [
-            "tis_mother_tricked"
-          ],
-          "goto": "tricked"
-        },
-        {
-          "marks": ["cruelty"],
-          "favor": {"tis": -5},
-          "text": {
-            "ko": "다들 모아 놓고 말할 거야. 네가 그동안 뭘 팔고 다녔는지.",
-            "en": "I'm calling everyone together. They should hear what you've been selling."
-          },
-          "goto": "expose"
-        },
-        {
-          "favor": {"tis": -2},
-          "text": {
-            "ko": "내 말투 흉내 내지 마.",
-            "en": "Stop copying how I talk."
-          },
-          "goto": "daily"
-        },
-        {
-          "text": {
-            "ko": "잘 자.",
-            "en": "Night."
-          },
-          "goto": "leave"
-        }
-      ]
-    },
-    {
-      "id": "night",
-      "text": {
-        "ko": "동전이 티스의 손에서 떨어져 바닥에 구릅니다. 한 번도 놓친 적이 없던 동전인데, 티스는 주울 생각도 하지 않습니다. 「…떨어뜨렸네. 처음이야. 웃긴 게 뭔지 알아? 8년 동안 내가 흉내 낸 그 목소리, 그거 아빠한테 쓰던 목소리야. 나한테 쓰던 게 아니라. 엄마가 날 어떻게 불렀는지는… [fade]기억도 안 나.[/fade]」",
-        "en": "The coin slips out of Tis's hand and rolls away across the ground. She has never once dropped it, and now she doesn't even move to pick it up. \"...Dropped it. First time ever. You know what's funny? That voice I did for eight years, it's the one she used for Dad. Not the one for me. How she used to call me, I... [fade]can't even remember.[/fade]\""
-      },
-      "options": [
-        {
-          "favor": {"tis": 3},
-          "text": {
-            "ko": "엄마 목소리 말고. 네 목소리로 네 이름을 불러 봐.",
-            "en": "Not hers. Say your name in your own voice."
-          },
-          "check": {
-            "ability": "cha",
-            "skill": "persuasion",
-            "dc": 13
-          },
-          "success": "own",
-          "fail": "not_yet"
-        }
-      ]
-    },
-    {
-      "id": "own",
-      "text": {
-        "ko": "티스가 입을 열었다가 그냥 다물고, 다시 엽니다. 이번에 나온 것은 누구의 흉내도 아닙니다. 「…[drop]티스.[/drop]」 티스는 코를 훌쩍이면서 웃습니다. 「[smile]이상하다. 내 목소리가 제일 어색해.[/smile]」",
-        "en": "Tis opens her mouth, shuts it again, and then opens it once more. What comes out this time isn't an impression of anyone. \"...[drop]Tis.[/drop]\" She sniffles, and laughs. \"[smile]Weird. My own voice sounds the strangest.[/smile]\""
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "tis_own_voice"
-        }
-      ],
-      "options": [
-        {
-          "favor": {"tis": 2},
-          "text": {
-            "ko": "(동전을 주워 건넨다)",
-            "en": "(Pick up the coin and hand it to her)"
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "not_yet",
-      "text": {
-        "ko": "「[tired]다음에. 오늘은 남의 목소리도 안 나와.[/tired]」 티스는 떨어진 동전을 줍는 대신 발로 슬슬 끌어옵니다.",
-        "en": "\"[tired]Another time. Tonight I can't even do other people's.[/tired]\" Instead of picking up the coin, Tis drags it closer with her foot."
-      },
-      "options": [
-        {
-          "favor": {"tis": 1},
-          "text": {
-            "ko": "(더 묻지 않는다)",
-            "en": "(Don't press it)"
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "per",
-      "text": {
-        "ko": "티스는 동전을 굴리지 않고 손안에 꼭 쥐고 있습니다. 「[smile]오늘은 나를 '로웨나'라고 불렀어. 커튼도 없는데. …그냥 '응' 했어. 내 목소리로. 근데 그것도 통하더라.[/smile]」",
-        "en": "Tis isn't rolling the coin. She has it gripped tight in her hand. \"[smile]Today he called me 'Rowena'. There wasn't even a curtain. ...I just said 'yeah'. In my own voice. And that worked too.[/smile]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "(다른 걸 묻는다)",
-            "en": "(Ask something else)"
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "tricked",
-      "text": {
-        "ko": "「[tired]'[wave]아빠 아직 버티니?[/wave]' '그럼, 버티지.' 이걸 하루에 여섯 번. 여섯 번이면 단골인데, 단골 할인도 없이.[/tired]」 티스는 동전을 튕기려다가 그만둡니다. 「[tired]나 원래 이 일 잘했는데. 요즘은 [fade]숨이 차.[/fade][/tired]」",
-        "en": "\"[tired]'[wave]Is your father still hanging on?[/wave]' 'Course he is.' Six times a day. Six times makes her a regular, and she doesn't even get the discount.[/tired]\" Tis goes to flip her coin, then thinks better of it. \"[tired]I used to be good at this. These days I [fade]run out of breath.[/fade][/tired]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "(더 묻지 않는다)",
-            "en": "(Don't press it)"
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "expose",
-      "text": {
-        "ko": "티스가 웃습니다. 그런데 끝나야 할 데서 웃음이 끝나지 않습니다. 「[smile]아. 그래. 다들 알게 되는 거네. …그럼 난 갈게. 손님들이 다 알면 그 장사는 끝이야.[/smile]」 티스는 정말로 짐을 싸더니, 가기 전에 당신 손에 동전 하나를 쥐여 줍니다. 「거스름돈.」",
-        "en": "Tis laughs, and the laugh keeps going past the place where it should have ended. \"[smile]Ah. Right. So everyone finds out. ...Then I'm going. Once the customers know, the trade's dead.[/smile]\" She really does pack her things. Before she goes, she presses a coin into your hand. \"Your change.\""
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "tis_left"
-        },
-        {
-          "type": "leave_party",
-          "who": "tis"
-        }
-      ],
-      "end": true
-    },
-    {
-      "id": "daily",
-      "text": {
-        "ko": "「[grin]'[wave]내 말투 흉내 내지 마.[/wave]' …어때, 똑같지? 끝에서 턱 드는 것까지. 안 할게. 아마.[/grin]」",
-        "en": "\"[grin]'[wave]Stop copying how I talk.[/wave]' ...Spot on, isn't it? Even the chin going up at the end. I'll stop. Probably.[/grin]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "(다른 걸 묻는다)",
-            "en": "(Ask something else)"
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "leave",
-      "text": {
-        "ko": "「잘 자.」",
-        "en": "\"Night.\""
-      },
-      "end": true
-    }
-  ]
+    {"id": "greet", "text": {"ko": "티스가 손가락 사이로 동전을 굴리고 있습니다.", "en": "Tis is rolling a coin across her knuckles."}, "options": [{"text": {"ko": "(가까이 다가간다)", "en": "(Move close to her)"}, "requires": ["love:tis"], "goto": "close"}, {"favor": {"tis": 1}, "text": {"ko": "티스. 고요골에서 나온 뒤로 농담을 한 번도 안 했어.", "en": "Tis. You haven't made one joke since Stillvale."}, "requires": ["met_rowena"], "goto": "night"}, {"text": {"ko": "아버지는 좀 어때?", "en": "How's your father?"}, "requires": ["per_in_camp"], "goto": "per"}, {"text": {"ko": "엄마가 계속 물어보지? 아빠 괜찮냐고.", "en": "Your mother keeps asking, doesn't she? If your dad's all right."}, "requires": ["tis_mother_tricked"], "goto": "tricked"}, {"marks": ["cruelty"], "favor": {"tis": -5}, "text": {"ko": "다들 모아 놓고 말할 거야. 네가 그동안 뭘 팔고 다녔는지.", "en": "I'm calling everyone together. They should hear what you've been selling."}, "goto": "expose"}, {"favor": {"tis": -2}, "text": {"ko": "내 말투 흉내 내지 마.", "en": "Stop copying how I talk."}, "goto": "daily"}, {"text": {"ko": "잘 자.", "en": "Night."}, "goto": "leave"}]},
+    {"id": "night", "text": {"ko": "동전이 티스의 손에서 떨어져 바닥에 구릅니다. 한 번도 놓친 적이 없던 동전인데, 티스는 주울 생각도 하지 않습니다. 「…떨어뜨렸네. 처음이야. 웃긴 게 뭔지 알아? 8년 동안 내가 흉내 낸 그 목소리, 그거 아빠한테 쓰던 목소리야. 나한테 쓰던 게 아니라. 엄마가 날 어떻게 불렀는지는… [fade]기억도 안 나.[/fade]」", "en": "The coin slips out of Tis's hand and rolls away across the ground. She has never once dropped it, and now she doesn't even move to pick it up. \"...Dropped it. First time ever. You know what's funny? That voice I did for eight years, it's the one she used for Dad. Not the one for me. How she used to call me, I... [fade]can't even remember.[/fade]\""}, "options": [{"favor": {"tis": 3}, "text": {"ko": "엄마 목소리 말고. 네 목소리로 네 이름을 불러 봐.", "en": "Not hers. Say your name in your own voice."}, "check": {"ability": "cha", "skill": "persuasion", "dc": 13}, "success": "own", "fail": "not_yet"}]},
+    {"id": "own", "text": {"ko": "티스가 입을 열었다가 그냥 다물고, 다시 엽니다. 이번에 나온 것은 누구의 흉내도 아닙니다. 「…[drop]티스.[/drop]」 티스는 코를 훌쩍이면서 웃습니다. 「[smile]이상하다. 내 목소리가 제일 어색해.[/smile]」", "en": "Tis opens her mouth, shuts it again, and then opens it once more. What comes out this time isn't an impression of anyone. \"...[drop]Tis.[/drop]\" She sniffles, and laughs. \"[smile]Weird. My own voice sounds the strangest.[/smile]\""}, "effects": [{"type": "set_flag", "flag": "tis_own_voice"}], "options": [{"favor": {"tis": 2}, "text": {"ko": "(동전을 주워 건넨다)", "en": "(Pick up the coin and hand it to her)"}, "goto": "greet"}]},
+    {"id": "not_yet", "text": {"ko": "「[tired]다음에. 오늘은 남의 목소리도 안 나와.[/tired]」 티스는 떨어진 동전을 줍는 대신 발로 슬슬 끌어옵니다.", "en": "\"[tired]Another time. Tonight I can't even do other people's.[/tired]\" Instead of picking up the coin, Tis drags it closer with her foot."}, "options": [{"favor": {"tis": 1}, "text": {"ko": "(더 묻지 않는다)", "en": "(Don't press it)"}, "goto": "greet"}]},
+    {"id": "per", "text": {"ko": "티스는 동전을 굴리지 않고 손안에 꼭 쥐고 있습니다. 「[smile]오늘은 나를 '로웨나'라고 불렀어. 커튼도 없는데. …그냥 '응' 했어. 내 목소리로. 근데 그것도 통하더라.[/smile]」", "en": "Tis isn't rolling the coin. She has it gripped tight in her hand. \"[smile]Today he called me 'Rowena'. There wasn't even a curtain. ...I just said 'yeah'. In my own voice. And that worked too.[/smile]\""}, "options": [{"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}]},
+    {"id": "tricked", "text": {"ko": "「[tired]'[wave]아빠 아직 버티니?[/wave]' '그럼, 버티지.' 이걸 하루에 여섯 번. 여섯 번이면 단골인데, 단골 할인도 없이.[/tired]」 티스는 동전을 튕기려다가 그만둡니다. 「[tired]나 원래 이 일 잘했는데. 요즘은 [fade]숨이 차.[/fade][/tired]」", "en": "\"[tired]'[wave]Is your father still hanging on?[/wave]' 'Course he is.' Six times a day. Six times makes her a regular, and she doesn't even get the discount.[/tired]\" Tis goes to flip her coin, then thinks better of it. \"[tired]I used to be good at this. These days I [fade]run out of breath.[/fade][/tired]\""}, "options": [{"text": {"ko": "(더 묻지 않는다)", "en": "(Don't press it)"}, "goto": "greet"}]},
+    {"id": "expose", "text": {"ko": "티스가 웃습니다. 그런데 끝나야 할 데서 웃음이 끝나지 않습니다. 「[smile]아. 그래. 다들 알게 되는 거네. …그럼 난 갈게. 손님들이 다 알면 그 장사는 끝이야.[/smile]」 티스는 정말로 짐을 싸더니, 가기 전에 당신 손에 동전 하나를 쥐여 줍니다. 「거스름돈.」", "en": "Tis laughs, and the laugh keeps going past the place where it should have ended. \"[smile]Ah. Right. So everyone finds out. ...Then I'm going. Once the customers know, the trade's dead.[/smile]\" She really does pack her things. Before she goes, she presses a coin into your hand. \"Your change.\""}, "effects": [{"type": "set_flag", "flag": "tis_left"}, {"type": "leave_party", "who": "tis"}], "end": true},
+    {"id": "daily", "text": {"ko": "「[grin]'[wave]내 말투 흉내 내지 마.[/wave]' …어때, 똑같지? 끝에서 턱 드는 것까지. 안 할게. 아마.[/grin]」", "en": "\"[grin]'[wave]Stop copying how I talk.[/wave]' ...Spot on, isn't it? Even the chin going up at the end. I'll stop. Probably.[/grin]\""}, "options": [{"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}]},
+    {"id": "leave", "text": {"ko": "「잘 자.」", "en": "\"Night.\""}, "end": true},
+    {"id": "close", "text": {"ko": "티스가 당신의 손바닥에 동전을 놓고, 그 위에 제 손을 덮습니다. 「[smile]앞이면 네가 안고, 뒤면 내가 안고.[/smile]」 동전은 확인하지 않습니다.", "en": "Tis puts a coin in your palm and covers it with her hand. \"[smile]Heads, you hold me. Tails, I hold you.[/smile]\" Neither of you ever checks the coin."}, "options": [{"text": {"ko": "(그대로 조금 더 있는다)", "en": "(Stay like this a little longer)"}, "goto": "close_stay"}, {"text": {"ko": "…할 말이 있어요. 우리, 그만해요.", "en": "...I have to tell you something. I think we should end this."}, "goto": "close_end"}]},
+    {"id": "close_stay", "text": {"ko": "모닥불이 한 번 무너졌다가 다시 자리를 잡습니다. 아무도 두 사람을 부르지 않습니다.", "en": "The fire collapses once and settles again. No one calls for either of you."}, "end": true},
+    {"id": "close_end", "text": {"ko": "티스는 까닭을 묻지 않습니다. 물어도 되는지 한참 생각하는 얼굴입니다. 그러고는 고개를 끄덕입니다. 모닥불 곁의 자리가 [sad]한 뼘 넓어집니다.[/sad]", "en": "Tis doesn't ask you why. You can see her wondering whether it's all right to ask. Then comes a nod. The space between you by the fire [sad]grows a little wider.[/sad]"}, "effects": [{"type": "set_flag", "flag": "ended_tis"}, {"type": "favor", "who": "tis", "add": -10}], "end": true}
+  ],
+  "source": "original"
 }

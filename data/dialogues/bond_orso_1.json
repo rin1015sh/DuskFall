@@ -1,0 +1,18 @@
+{
+  "schema": "dialogue_v1",
+  "id": "bond_orso_1",
+  "note_ko": "동료와의 밤 1 — 눈치채기. 마음을 비치면 spark_. tools 없이 data에서 고친다.",
+  "on_long_rest": {"requires": ["favor:orso_15", "!bond_orso_1"], "who": "orso", "priority": 8},
+  "companion_talk": {"who": "orso", "requires": ["favor:orso_15", "!bond_orso_1"], "priority": 60},
+  "speaker": {"ko": "오르소", "en": "Orso"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "오르소가 류트를 안고 빈 솥을 관객 삼아 앉아 있습니다. 「[grin]어서 와! 오늘 공연은 손님 한 분 한정, 입장료는… 뭐, 네 얼굴로 받을게. 앉아, 앉아.[/grin]」", "en": "Orso is sitting with his lute, playing to an empty pot. \"[grin]Come in, come in! Tonight's show is for one guest only. As for the price of admission... well, I'll take your face. Sit, sit.[/grin]\""}, "options": [{"text": {"ko": "신청곡 받아요?", "en": "Do you take requests?"}, "goto": "ask"}, {"text": {"ko": "끊긴 데서부터 들려줘요. 나머지는 같이 써요.", "en": "Play me the part where it stops. We'll write the rest together."}, "goto": "spark"}, {"text": {"ko": "관객 말고 박수 부대 할게요.", "en": "Forget the audience. I'll be the one who starts the applause."}, "goto": "pal"}, {"text": {"ko": "조용히 좀 쉬고 싶어요.", "en": "I'd like some peace and quiet."}, "goto": "off"}]},
+    {"id": "ask", "text": {"ko": "「받지! 한 곡에 금화 둘, 슬픈 건 셋. 슬픈 게 품이 더 들거든.」 그가 줄을 고르다 멈춥니다. 「…요즘 곡 하나를 못 끝내고 있어. [whisper]너한테서 자꾸 끊겨.[/whisper] 아니, 네 얘기에서. 가사가.」", "en": "\"Do I! Two gold a song, three for a sad one. The sad ones are more work.\" He stops in the middle of tuning. \"...There's one I can't finish. [whisper]It keeps breaking off at you.[/whisper] I mean, at the part about you. The words.\""}, "options": [{"text": {"ko": "끊긴 데서부터 들려줘요. 나머지는 같이 써요.", "en": "Play me the part where it stops. We'll write the rest together."}, "goto": "spark"}, {"text": {"ko": "관객 말고 박수 부대 할게요.", "en": "Forget the audience. I'll be the one who starts the applause."}, "goto": "pal"}, {"text": {"ko": "조용히 좀 쉬고 싶어요.", "en": "I'd like some peace and quiet."}, "goto": "off"}]},
+    {"id": "spark", "text": {"ko": "농담이 나올 차례인데 나오지 않습니다. 오르소가 류트를 고쳐 안고 아주 작게, 네 마디를 칩니다. 다섯째 마디는 없습니다. 「[surprise]…여기까지. 다음은, 음, 다음 공연에. 와야 돼. [whisper]외상이니까.[/whisper][/surprise]」", "en": "This is where the joke should be, and it doesn't come. Orso settles the lute in his arms and plays four bars, very softly. There's no fifth bar. \"[surprise]...That's as far as it goes. The rest is, um, next show. You have to come. [whisper]You're on credit.[/whisper][/surprise]\""}, "effects": [{"type": "set_flag", "flag": "bond_orso_1"}, {"type": "set_flag", "flag": "spark_orso"}, {"type": "favor", "who": "orso", "add": 4}], "end": true},
+    {"id": "pal", "text": {"ko": "당신의 박수는 엉뚱한 데서 터집니다. 오르소는 그때마다 노래를 멈추고 일어나 절을 합니다. 한 곡이 끝나는 데 한 시간이 걸립니다.", "en": "You clap in all the wrong places. Every time, Orso stops singing, stands up, and takes a bow. It takes him an hour to get through one song."}, "effects": [{"type": "set_flag", "flag": "bond_orso_1"}, {"type": "favor", "who": "orso", "add": 3}], "end": true},
+    {"id": "off", "text": {"ko": "「[grin]그것도 신청곡이지. 제목, '정적'.[/grin]」 오르소가 줄 위에 손바닥을 얹습니다. 그리고 놀랍게도 정말로 조용히 있어 줍니다.", "en": "\"[grin]That's a request, too. This one's called 'Silence.'[/grin]\" Orso lays his palm across the strings. And then, astonishingly, he really does keep quiet."}, "effects": [{"type": "set_flag", "flag": "bond_orso_1"}], "end": true}
+  ],
+  "source": "original"
+}

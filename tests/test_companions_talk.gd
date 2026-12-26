@@ -79,7 +79,7 @@ func test_every_companion_has_a_vow_and_a_night() -> void:
 		nodes[n["id"]] = n
 	for p: String in PALS:
 		assert_true(nodes[p]["says"].size() >= 3, p)
-		assert_eq(nodes[p]["options"].size(), 3, p)
+		assert_eq(nodes[p]["options"].size(), 4, p + " 셋과 연인의 말")
 		var v := RulesDB.get_entry("vow", p)
 		assert_true(RulesDB.has_entry("condition", str(v.get("condition", ""))), p)
 		var given := 0

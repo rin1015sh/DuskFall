@@ -1,0 +1,18 @@
+{
+  "schema": "dialogue_v1",
+  "id": "bond_iren_1",
+  "note_ko": "동료와의 밤 1 — 눈치채기. 마음을 비치면 spark_. tools 없이 data에서 고친다.",
+  "on_long_rest": {"requires": ["favor:iren_10", "!bond_iren_1"], "who": "iren", "priority": 8},
+  "companion_talk": {"who": "iren", "requires": ["favor:iren_10", "!bond_iren_1"], "priority": 60},
+  "speaker": {"ko": "이렌", "en": "Iren"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "이렌이 구운 양파를 반으로 갈라 당신에게 내밉니다. 탄 쪽입니다. 「[smile]여기가 제일 맛있어요. 드리는 거예요, 아까워하면서.[/smile]」", "en": "Iren cuts a roasted onion in half and offers you the burnt side. \"[smile]This is the best part. I'm giving it to you, and I'm sorry to see it go.[/smile]\""}, "options": [{"text": {"ko": "숨 멎는 건, 아파요?", "en": "When your breathing stops, does it hurt?"}, "goto": "ask"}, {"text": {"ko": "일부러 있는 거예요. 첫 숨을 놓치기 싫어서.", "en": "I'm there on purpose. I don't want to miss your first breath."}, "goto": "spark"}, {"text": {"ko": "그럼 다음에도 옆에 있을게요.", "en": "I'll be there next time, too."}, "goto": "pal"}, {"text": {"ko": "탄 건 안 먹어요.", "en": "I don't eat burnt food."}, "goto": "off"}]},
+    {"id": "ask", "text": {"ko": "「아프진 않아요. 조용해요. 물속에서 위를 보는 것 같고.」 이렌이 양파를 한 겹 벗깁니다. 「요즘은 올라올 때 [slow]누가 있나 먼저 봐요.[/slow] 당신이 자주 있더라고요.」", "en": "\"It doesn't hurt. It's quiet. Like looking up from underwater.\" Iren peels off a layer of onion. \"Lately, when I come back up, [slow]I look to see who's there.[/slow] It's often you.\""}, "options": [{"text": {"ko": "일부러 있는 거예요. 첫 숨을 놓치기 싫어서.", "en": "I'm there on purpose. I don't want to miss your first breath."}, "goto": "spark"}, {"text": {"ko": "그럼 다음에도 옆에 있을게요.", "en": "I'll be there next time, too."}, "goto": "pal"}, {"text": {"ko": "탄 건 안 먹어요.", "en": "I don't eat burnt food."}, "goto": "off"}]},
+    {"id": "spark", "text": {"ko": "이렌의 숨이 멎습니다. 하나, 둘, 셋. 돌아온 숨은 웃음이 섞여 있습니다. 「[surprise]이건 병 때문이 아니에요. …정말이에요.[/surprise]」 그가 남은 반쪽도 당신에게 줍니다. 이번에는 아까워하지 않습니다.", "en": "Iren stops breathing. One, two, three. When the breath comes back, there's laughter in it. \"[surprise]That wasn't the illness. ...I promise.[/surprise]\" He gives you the other half as well. This time he isn't sorry to see it go."}, "effects": [{"type": "set_flag", "flag": "bond_iren_1"}, {"type": "set_flag", "flag": "spark_iren"}, {"type": "favor", "who": "iren", "add": 4}], "end": true},
+    {"id": "pal", "text": {"ko": "「고마워요. 부탁은 안 하려고 했는데.」 이렌이 당신의 손등을 두 번 두드립니다. 쉬는 거니 놀라지 말라는, 둘만의 신호가 생겼습니다.", "en": "\"Thank you. I wasn't going to ask.\" Iren pats the back of your hand twice. The two of you now have a signal. It means he's only resting, and there's no need to be frightened."}, "effects": [{"type": "set_flag", "flag": "bond_iren_1"}, {"type": "favor", "who": "iren", "add": 3}], "end": true},
+    {"id": "off", "text": {"ko": "「그럼 제가 이득이네요.」 이렌은 정말로 기뻐하며 탄 쪽을 먹습니다.", "en": "\"Then I come out ahead.\" Iren eats the burnt side, and he truly is delighted."}, "effects": [{"type": "set_flag", "flag": "bond_iren_1"}], "end": true}
+  ],
+  "source": "original"
+}

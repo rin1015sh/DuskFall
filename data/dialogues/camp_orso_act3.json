@@ -2,119 +2,19 @@
   "schema": "dialogue_v1",
   "id": "camp_orso_act3",
   "note_ko": "3막 캠프 대화(오르소).",
-  "companion_talk": {
-    "who": "orso",
-    "requires": [
-      "act3_started"
-    ],
-    "priority": 30
-  },
-  "speaker": {
-    "ko": "오르소 케인",
-    "en": "Orso Kane"
-  },
+  "companion_talk": {"who": "orso", "requires": ["act3_started"], "priority": 30},
+  "speaker": {"ko": "오르소 케인", "en": "Orso Kane"},
   "attitude": "friendly",
   "start": "greet",
-  "source": "original",
   "nodes": [
-    {
-      "id": "greet",
-      "text": {
-        "ko": "오르소가 류트를 퉁기고 있습니다. 그런데 곡이 아니라, 반음 낮은 그 줄 하나만 자꾸 되풀이합니다.",
-        "en": "Orso is plucking at his lute. It isn't a tune, though. He keeps going back to that one flat string, over and over."
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "엄마 앞에서 부른 거, 무슨 노래였어?",
-            "en": "What was it you sang for your mother?"
-          },
-          "requires": [
-            "orso_sang_for_mother"
-          ],
-          "goto": "sang"
-        },
-        {
-          "text": {
-            "ko": "그 반지, 갖고 있어?",
-            "en": "That ring. Do you have it on you?"
-          },
-          "requires": [
-            "orso_took_ring"
-          ],
-          "goto": "ring"
-        },
-        {
-          "text": {
-            "ko": "끝나면 뭐 할 거야?",
-            "en": "What'll you do when it's over?"
-          },
-          "goto": "daily"
-        },
-        {
-          "text": {
-            "ko": "쉬어.",
-            "en": "Get some rest."
-          },
-          "goto": "leave"
-        }
-      ]
-    },
-    {
-      "id": "sang",
-      "text": {
-        "ko": "「[smile]성가대 저녁 노래. 엄마가 부르라고, 부르라고 하던 거. 신청곡을 15년 늦게 받았네. 해 지고 엄마가 깨면 그다음은 술집 노래야. 한 곡씩 주고받아야 공평하지.[/smile]」",
-        "en": "\"[smile]The choir's evening hymn. The one she was forever at me to sing. Took her request fifteen years late. When the sun's down and she wakes, the next one's a tavern song. A song each, that's only fair.[/smile]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "ring",
-      "text": {
-        "ko": "「주머니에.」 오르소는 주머니에 손을 얹기만 하고 꺼내 보이지는 않습니다. 「[sad][slow]무거워.[/slow] 수백 개를 팔았는데, 이렇게 무거운 건 없었어.[/sad]」",
-        "en": "\"In my pocket.\" Orso only rests a hand on the pocket. He doesn't take the ring out to show you. \"[sad][slow]It's heavy.[/slow] I've sold hundreds. None of them weighed this much.[/sad]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "daily",
-      "text": {
-        "ko": "「[grin]술집 차릴 거야! 간판은 크게, 외상은 없이, 이 줄은 반음 낮은 그대로. 손님이 고치라고 하면 원래 그런 노래라고 우기고.[/grin]」",
-        "en": "\"[grin]I'm opening a tavern! Big sign, no credit, and this string stays half a step flat. If a customer tells me to fix it, I'll swear that's how the song goes.[/grin]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "leave",
-      "text": {
-        "ko": "「잘 자.」",
-        "en": "\"Night.\""
-      },
-      "end": true
-    }
-  ]
+    {"id": "greet", "text": {"ko": "오르소가 류트를 퉁기고 있습니다. 그런데 곡이 아니라, 반음 낮은 그 줄 하나만 자꾸 되풀이합니다.", "en": "Orso is plucking at his lute. It isn't a tune, though. He keeps going back to that one flat string, over and over."}, "options": [{"text": {"ko": "(가까이 다가간다)", "en": "(Move close to him)"}, "requires": ["love:orso"], "goto": "close"}, {"text": {"ko": "엄마 앞에서 부른 거, 무슨 노래였어?", "en": "What was it you sang for your mother?"}, "requires": ["orso_sang_for_mother"], "goto": "sang"}, {"text": {"ko": "그 반지, 갖고 있어?", "en": "That ring. Do you have it on you?"}, "requires": ["orso_took_ring"], "goto": "ring"}, {"text": {"ko": "끝나면 뭐 할 거야?", "en": "What'll you do when it's over?"}, "goto": "daily"}, {"text": {"ko": "쉬어.", "en": "Get some rest."}, "goto": "leave"}]},
+    {"id": "sang", "text": {"ko": "「[smile]성가대 저녁 노래. 엄마가 부르라고, 부르라고 하던 거. 신청곡을 15년 늦게 받았네. 해 지고 엄마가 깨면 그다음은 술집 노래야. 한 곡씩 주고받아야 공평하지.[/smile]」", "en": "\"[smile]The choir's evening hymn. The one she was forever at me to sing. Took her request fifteen years late. When the sun's down and she wakes, the next one's a tavern song. A song each, that's only fair.[/smile]\""}, "options": [{"text": {"ko": "…", "en": "..."}, "goto": "greet"}]},
+    {"id": "ring", "text": {"ko": "「주머니에.」 오르소는 주머니에 손을 얹기만 하고 꺼내 보이지는 않습니다. 「[sad][slow]무거워.[/slow] 수백 개를 팔았는데, 이렇게 무거운 건 없었어.[/sad]」", "en": "\"In my pocket.\" Orso only rests a hand on the pocket. He doesn't take the ring out to show you. \"[sad][slow]It's heavy.[/slow] I've sold hundreds. None of them weighed this much.[/sad]\""}, "options": [{"text": {"ko": "…", "en": "..."}, "goto": "greet"}]},
+    {"id": "daily", "text": {"ko": "「[grin]술집 차릴 거야! 간판은 크게, 외상은 없이, 이 줄은 반음 낮은 그대로. 손님이 고치라고 하면 원래 그런 노래라고 우기고.[/grin]」", "en": "\"[grin]I'm opening a tavern! Big sign, no credit, and this string stays half a step flat. If a customer tells me to fix it, I'll swear that's how the song goes.[/grin]\""}, "options": [{"text": {"ko": "…", "en": "..."}, "goto": "greet"}]},
+    {"id": "leave", "text": {"ko": "「잘 자.」", "en": "\"Night.\""}, "end": true},
+    {"id": "close", "text": {"ko": "오르소가 류트로 당신의 발소리를 흉내 냅니다. 「[grin]네 등장 음악이야. 저작권은 우리 둘 거.[/grin]」 그가 마지막 음을 치는 대신 당신을 끌어당깁니다.", "en": "Orso imitates your footsteps on the lute. \"[grin]That's your entrance music. We own the rights together.[/grin]\" Instead of playing the last note, he pulls you close."}, "options": [{"text": {"ko": "(그대로 조금 더 있는다)", "en": "(Stay like this a little longer)"}, "goto": "close_stay"}, {"text": {"ko": "…할 말이 있어요. 우리, 그만해요.", "en": "...I have to tell you something. I think we should end this."}, "goto": "close_end"}]},
+    {"id": "close_stay", "text": {"ko": "모닥불이 한 번 무너졌다가 다시 자리를 잡습니다. 아무도 두 사람을 부르지 않습니다.", "en": "The fire collapses once and settles again. No one calls for either of you."}, "end": true},
+    {"id": "close_end", "text": {"ko": "오르소는 까닭을 묻지 않습니다. 물어도 되는지 한참 생각하는 얼굴입니다. 그러고는 고개를 끄덕입니다. 모닥불 곁의 자리가 [sad]한 뼘 넓어집니다.[/sad]", "en": "Orso doesn't ask you why. You can see him wondering whether it's all right to ask. Then comes a nod. The space between you by the fire [sad]grows a little wider.[/sad]"}, "effects": [{"type": "set_flag", "flag": "ended_orso"}, {"type": "favor", "who": "orso", "add": -10}], "end": true}
+  ],
+  "source": "original"
 }

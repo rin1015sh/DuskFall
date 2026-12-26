@@ -3,6 +3,7 @@ extends Control
 ## 내용은 규칙 쪽이 세계 상태에서 만든다(Quests.journal · quest_track.gd · bells.gd · names_book.gd · deeds.gd). 2026-12-25 두 단으로(C14).
 
 const FavorFeed := preload("res://scenes/ui/favor_feed.gd")
+const Bonds := preload("res://scripts/rules/bonds.gd")
 const S := preload("res://scenes/ui/ui_style.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const Quests := preload("res://scripts/rules/quests.gd")
@@ -252,7 +253,7 @@ func _people(world: Dictionary) -> void:
 		if is_instance_valid(c) and RulesDB.has_entry("regard", str(c.name)):
 			any = true
 			_line(c.label(), S.GOLD_SOFT, 16)
-			body.add_child(FavorFeed.bar(FavorFeed.Favor.value(world, str(c.name)), 220.0))
+			body.add_child(FavorFeed.bar(FavorFeed.Favor.value(world, str(c.name)), 220.0, Bonds.in_love(world, str(c.name))))
 			if Deeds.strongest(world, str(c.name)) != "":
 				_line(UiText.name_of(Deeds.regard_line(world, str(c.name))), S.TEXT)
 	if not any:

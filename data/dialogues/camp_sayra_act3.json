@@ -2,220 +2,24 @@
   "schema": "dialogue_v1",
   "id": "camp_sayra_act3",
   "note_ko": "[C-사이라-3] 마지막 야영. 마로크의 마지막 명령 — 해에 손을 뻗는 자를 쏘아라. 지키기(sayra_took_oath) / 망토를 태우기(sayra_cast_cloak).",
-  "companion_talk": {
-    "who": "sayra",
-    "requires": [
-      "act3_started"
-    ],
-    "priority": 30
-  },
-  "speaker": {
-    "ko": "사이라 벨",
-    "en": "Sayra Bell"
-  },
+  "companion_talk": {"who": "sayra", "requires": ["act3_started"], "priority": 30},
+  "speaker": {"ko": "사이라 벨", "en": "Sayra Bell"},
   "attitude": "friendly",
   "start": "greet",
-  "starts": [
-    {
-      "requires": [
-        "sayra_took_oath"
-      ],
-      "node": "after_oath"
-    },
-    {
-      "requires": [
-        "sayra_cast_cloak"
-      ],
-      "node": "after_cast"
-    }
-  ],
-  "source": "original",
+  "starts": [{"requires": ["sayra_took_oath"], "node": "after_oath"}, {"requires": ["sayra_cast_cloak"], "node": "after_cast"}],
   "nodes": [
-    {
-      "id": "greet",
-      "text": {
-        "ko": "사이라가 편지 한 통을 쥐고 있습니다. 재망토 인장이 찍혀 있고, 얼마나 꽉 쥐었는지 귀퉁이가 벌써 구겨졌습니다. 「[stern]전령이 왔었어. 마지막 명령이래.[/stern]」",
-        "en": "Sayra is holding a letter with the Ashcloak seal on it. She's been gripping it so hard that one corner is already crushed. \"[stern]A runner came. Last order, he says.[/stern]\""
-      },
-      "options": [
-        {
-          "favor": {"sayra": 1},
-          "text": {
-            "ko": "읽어 봐.",
-            "en": "Read it."
-          },
-          "requires": [
-            "!dead_marok"
-          ],
-          "goto": "letter"
-        },
-        {
-          "text": {
-            "ko": "읽어 봐.",
-            "en": "Read it."
-          },
-          "requires": [
-            "dead_marok"
-          ],
-          "goto": "letter_left"
-        },
-        {
-          "marks": ["honesty"],
-          "favor": {"sayra": 1},
-          "text": {
-            "ko": "(꽉 찬 원이 된 손등을 보여 준다)",
-            "en": "(Show her the mark on your hand, a full circle now)"
-          },
-          "requires": [
-            "mark_spread_3"
-          ],
-          "goto": "spread"
-        }
-      ]
-    },
-    {
-      "id": "spread",
-      "text": {
-        "ko": "사이라가 당신의 손등을 보고, 자기 활을 보고, 다시 손등을 봅니다. 「[sad]…그래서 보내셨구나.[/sad]」",
-        "en": "Sayra looks at your hand, then at her own bow, then at your hand again. \"[sad]...So that's why he sent it.[/sad]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "그래도 읽어 봐.",
-            "en": "Read it anyway."
-          },
-          "requires": [
-            "!dead_marok"
-          ],
-          "goto": "letter"
-        },
-        {
-          "text": {
-            "ko": "그래도 읽어 봐.",
-            "en": "Read it anyway."
-          },
-          "requires": [
-            "dead_marok"
-          ],
-          "goto": "letter_left"
-        }
-      ]
-    },
-    {
-      "id": "letter",
-      "text": {
-        "ko": "당신은 편지를 받아 읽습니다. 마로크의 편지: 「[letter]사이라. / 꼭대기에서 누군가 해에 손을 뻗으면 — 그게 누구든, 심지를 지닌 그 아이라도 — [red]쏘아라.[/red] 해를 잡는 손이 없어야 해가 진다. 너만 할 수 있다. 미안하다. — 마로크[/letter]」",
-        "en": "You take the letter and read it. Marok's letter: \"[letter]Sayra. / At the top, if anyone reaches for the sun — whoever it is, even the one with the wick — [red]shoot.[/red] The sun sets only if no hand catches it. Only you can do it. I'm sorry. — Marok[/letter]\""
-      },
-      "options": [
-        {
-          "marks": ["honesty"],
-          "favor": {"sayra": 2},
-          "text": {
-            "ko": "명령이잖아. 지켜도 돼.",
-            "en": "It's an order. You can keep it."
-          },
-          "goto": "oath"
-        },
-        {
-          "marks": ["freedom"],
-          "favor": {"sayra": 2},
-          "text": {
-            "ko": "태워 버려.",
-            "en": "Burn it."
-          },
-          "goto": "cast"
-        }
-      ]
-    },
-    {
-      "id": "letter_left",
-      "text": {
-        "ko": "「쓰러지기 전에 써 두신 거래. '사이라. 꼭대기에서 누군가 해에 손을 뻗으면 — 그게 누구든 — [red]쏘아라.[/red] 해를 잡는 손이 없어야 해가 진다. 너만 할 수 있다. 미안하다. — 마로크'」 여기까지 읽고 사이라의 목소리가 갈라집니다. 「[sad][tremble]시발.[/tremble] …단장님 죽인 사람 옆에서 이걸 읽고 있네, 내가.[/sad]」",
-        "en": "\"He wrote it before he fell. 'Sayra. At the top, if anyone reaches for the sun — whoever it is — [red]shoot.[/red] The sun sets only if no hand catches it. Only you can do it. I'm sorry. — Marok'\" She gets that far, and her voice cracks. \"[sad][tremble]Fuck.[/tremble] ...And I'm reading it next to the one who killed him.[/sad]\""
-      },
-      "options": [
-        {
-          "marks": ["honesty"],
-          "favor": {"sayra": 2},
-          "text": {
-            "ko": "명령이잖아. 지켜도 돼.",
-            "en": "It's an order. You can keep it."
-          },
-          "goto": "oath"
-        },
-        {
-          "marks": ["freedom"],
-          "favor": {"sayra": 2},
-          "text": {
-            "ko": "태워 버려.",
-            "en": "Burn it."
-          },
-          "goto": "cast"
-        }
-      ]
-    },
-    {
-      "id": "oath",
-      "text": {
-        "ko": "「…그래. 누군가는 그 활을 들어야 하니까. 나라서 다행이야. 네가 안 뻗으면 쏠 일도 없어.」 사이라가 당신의 손을 봅니다. 「[sad]그러니까… [slow]뻗지 마.[/slow][/sad]」",
-        "en": "\"...All right. Someone has to hold that bow. Glad it's me. If you don't reach, I don't shoot.\" Sayra looks at your hand. \"[sad]So... [slow]don't reach.[/slow][/sad]\""
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "sayra_took_oath"
-        }
-      ],
-      "end": true
-    },
-    {
-      "id": "cast",
-      "text": {
-        "ko": "편지가 불 속에서 타들어 갑니다. 사이라가 재로 물들인 망토까지 벗어 그 위에 던집니다. 「열다섯 해 동안 쏘는 사람이었어. 내일은 그냥… 옆에 서 있는 사람 할래.」",
-        "en": "The letter curls up and burns. Then Sayra takes off her ash-dyed cloak and throws that on the fire, too. \"Fifteen years I've been the one who shoots. Tomorrow I'll just... be the one standing next to you.\""
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "sayra_cast_cloak"
-        }
-      ],
-      "end": true
-    },
-    {
-      "id": "after_oath",
-      "text": {
-        "ko": "「활은 챙겼어. 쏠 일 없으면… 제일 좋고.」",
-        "en": "\"Bow's packed. If I don't need it... best of all.\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "쉬어.",
-            "en": "Get some rest."
-          },
-          "goto": "bye"
-        }
-      ]
-    },
-    {
-      "id": "after_cast",
-      "text": {
-        "ko": "「어깨가 가벼워. 이상하게.」",
-        "en": "\"My shoulders are light. It's odd.\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "쉬어.",
-            "en": "Get some rest."
-          },
-          "goto": "bye"
-        }
-      ]
-    },
-    {"id": "bye", "text": {"ko": "「…응. 너도.」", "en": "\"...Yeah. You too.\""}, "end": true, "pose": "nod"}
-  ]
+    {"id": "greet", "text": {"ko": "사이라가 편지 한 통을 쥐고 있습니다. 재망토 인장이 찍혀 있고, 얼마나 꽉 쥐었는지 귀퉁이가 벌써 구겨졌습니다. 「[stern]전령이 왔었어. 마지막 명령이래.[/stern]」", "en": "Sayra is holding a letter with the Ashcloak seal on it. She's been gripping it so hard that one corner is already crushed. \"[stern]A runner came. Last order, he says.[/stern]\""}, "options": [{"text": {"ko": "(가까이 다가간다)", "en": "(Move close to her)"}, "requires": ["love:sayra"], "goto": "close"}, {"favor": {"sayra": 1}, "text": {"ko": "읽어 봐.", "en": "Read it."}, "requires": ["!dead_marok"], "goto": "letter"}, {"text": {"ko": "읽어 봐.", "en": "Read it."}, "requires": ["dead_marok"], "goto": "letter_left"}, {"marks": ["honesty"], "favor": {"sayra": 1}, "text": {"ko": "(꽉 찬 원이 된 손등을 보여 준다)", "en": "(Show her the mark on your hand, a full circle now)"}, "requires": ["mark_spread_3"], "goto": "spread"}]},
+    {"id": "spread", "text": {"ko": "사이라가 당신의 손등을 보고, 자기 활을 보고, 다시 손등을 봅니다. 「[sad]…그래서 보내셨구나.[/sad]」", "en": "Sayra looks at your hand, then at her own bow, then at your hand again. \"[sad]...So that's why he sent it.[/sad]\""}, "options": [{"text": {"ko": "그래도 읽어 봐.", "en": "Read it anyway."}, "requires": ["!dead_marok"], "goto": "letter"}, {"text": {"ko": "그래도 읽어 봐.", "en": "Read it anyway."}, "requires": ["dead_marok"], "goto": "letter_left"}]},
+    {"id": "letter", "text": {"ko": "당신은 편지를 받아 읽습니다. 마로크의 편지: 「[letter]사이라. / 꼭대기에서 누군가 해에 손을 뻗으면 — 그게 누구든, 심지를 지닌 그 아이라도 — [red]쏘아라.[/red] 해를 잡는 손이 없어야 해가 진다. 너만 할 수 있다. 미안하다. — 마로크[/letter]」", "en": "You take the letter and read it. Marok's letter: \"[letter]Sayra. / At the top, if anyone reaches for the sun — whoever it is, even the one with the wick — [red]shoot.[/red] The sun sets only if no hand catches it. Only you can do it. I'm sorry. — Marok[/letter]\""}, "options": [{"marks": ["honesty"], "favor": {"sayra": 2}, "text": {"ko": "명령이잖아. 지켜도 돼.", "en": "It's an order. You can keep it."}, "goto": "oath"}, {"marks": ["freedom"], "favor": {"sayra": 2}, "text": {"ko": "태워 버려.", "en": "Burn it."}, "goto": "cast"}]},
+    {"id": "letter_left", "text": {"ko": "「쓰러지기 전에 써 두신 거래. '사이라. 꼭대기에서 누군가 해에 손을 뻗으면 — 그게 누구든 — [red]쏘아라.[/red] 해를 잡는 손이 없어야 해가 진다. 너만 할 수 있다. 미안하다. — 마로크'」 여기까지 읽고 사이라의 목소리가 갈라집니다. 「[sad][tremble]시발.[/tremble] …단장님 죽인 사람 옆에서 이걸 읽고 있네, 내가.[/sad]」", "en": "\"He wrote it before he fell. 'Sayra. At the top, if anyone reaches for the sun — whoever it is — [red]shoot.[/red] The sun sets only if no hand catches it. Only you can do it. I'm sorry. — Marok'\" She gets that far, and her voice cracks. \"[sad][tremble]Fuck.[/tremble] ...And I'm reading it next to the one who killed him.[/sad]\""}, "options": [{"marks": ["honesty"], "favor": {"sayra": 2}, "text": {"ko": "명령이잖아. 지켜도 돼.", "en": "It's an order. You can keep it."}, "goto": "oath"}, {"marks": ["freedom"], "favor": {"sayra": 2}, "text": {"ko": "태워 버려.", "en": "Burn it."}, "goto": "cast"}]},
+    {"id": "oath", "text": {"ko": "「…그래. 누군가는 그 활을 들어야 하니까. 나라서 다행이야. 네가 안 뻗으면 쏠 일도 없어.」 사이라가 당신의 손을 봅니다. 「[sad]그러니까… [slow]뻗지 마.[/slow][/sad]」", "en": "\"...All right. Someone has to hold that bow. Glad it's me. If you don't reach, I don't shoot.\" Sayra looks at your hand. \"[sad]So... [slow]don't reach.[/slow][/sad]\""}, "effects": [{"type": "set_flag", "flag": "sayra_took_oath"}], "end": true},
+    {"id": "cast", "text": {"ko": "편지가 불 속에서 타들어 갑니다. 사이라가 재로 물들인 망토까지 벗어 그 위에 던집니다. 「열다섯 해 동안 쏘는 사람이었어. 내일은 그냥… 옆에 서 있는 사람 할래.」", "en": "The letter curls up and burns. Then Sayra takes off her ash-dyed cloak and throws that on the fire, too. \"Fifteen years I've been the one who shoots. Tomorrow I'll just... be the one standing next to you.\""}, "effects": [{"type": "set_flag", "flag": "sayra_cast_cloak"}], "end": true},
+    {"id": "after_oath", "text": {"ko": "「활은 챙겼어. 쏠 일 없으면… 제일 좋고.」", "en": "\"Bow's packed. If I don't need it... best of all.\""}, "options": [{"text": {"ko": "쉬어.", "en": "Get some rest."}, "goto": "bye"}]},
+    {"id": "after_cast", "text": {"ko": "「어깨가 가벼워. 이상하게.」", "en": "\"My shoulders are light. It's odd.\""}, "options": [{"text": {"ko": "쉬어.", "en": "Get some rest."}, "goto": "bye"}]},
+    {"id": "bye", "text": {"ko": "「…응. 너도.」", "en": "\"...Yeah. You too.\""}, "end": true, "pose": "nod"},
+    {"id": "close", "text": {"ko": "사이라가 말없이 옆으로 조금 비킵니다. 자리가 아주 좁은데, 일부러 좁게 비켜 준 것입니다. 「…앉아. [whisper]넓으면 떨어지잖아.[/whisper]」", "en": "Sayra shifts over a little without a word. She hasn't left you much room, and she's done that on purpose. \"...Sit. [whisper]If there's room, you'll be too far away.[/whisper]\""}, "options": [{"text": {"ko": "(그대로 조금 더 있는다)", "en": "(Stay like this a little longer)"}, "goto": "close_stay"}, {"text": {"ko": "…할 말이 있어요. 우리, 그만해요.", "en": "...I have to tell you something. I think we should end this."}, "goto": "close_end"}]},
+    {"id": "close_stay", "text": {"ko": "모닥불이 한 번 무너졌다가 다시 자리를 잡습니다. 아무도 두 사람을 부르지 않습니다.", "en": "The fire collapses once and settles again. No one calls for either of you."}, "end": true},
+    {"id": "close_end", "text": {"ko": "사이라는 까닭을 묻지 않습니다. 물어도 되는지 한참 생각하는 얼굴입니다. 그러고는 고개를 끄덕입니다. 모닥불 곁의 자리가 [sad]한 뼘 넓어집니다.[/sad]", "en": "Sayra doesn't ask you why. You can see her wondering whether it's all right to ask. Then comes a nod. The space between you by the fire [sad]grows a little wider.[/sad]"}, "effects": [{"type": "set_flag", "flag": "ended_sayra"}, {"type": "favor", "who": "sayra", "add": -10}], "end": true}
+  ],
+  "source": "original"
 }

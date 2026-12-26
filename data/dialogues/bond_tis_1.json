@@ -1,0 +1,18 @@
+{
+  "schema": "dialogue_v1",
+  "id": "bond_tis_1",
+  "note_ko": "동료와의 밤 1 — 눈치채기. 마음을 비치면 spark_. tools 없이 data에서 고친다.",
+  "on_long_rest": {"requires": ["favor:tis_20", "!bond_tis_1"], "who": "tis", "priority": 8},
+  "companion_talk": {"who": "tis", "requires": ["favor:tis_20", "!bond_tis_1"], "priority": 60},
+  "speaker": {"ko": "티스", "en": "Tis"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "티스가 당신 앞에 컵 세 개를 엎어 놓습니다. 「[grin]동전 어디 있게? 맞히면 비밀 하나 줄게. 틀리면 네가 하나 주고.[/grin]」", "en": "Tis turns three cups upside down in front of you. \"[grin]Where's the coin? Guess right and I'll give you a secret. Guess wrong and you give me one.[/grin]\""}, "options": [{"text": {"ko": "셋 다 비었죠? 동전은 당신 소매에 있고.", "en": "All three are empty, aren't they? It's up your sleeve."}, "goto": "ask"}, {"text": {"ko": "내 비밀은 이거예요. 컵 말고 당신만 보고 있었어요.", "en": "Here's my secret. I wasn't watching the cups. I was watching you."}, "goto": "spark"}, {"text": {"ko": "한 판 더 해요. 이번엔 안 속아요.", "en": "One more round. You won't fool me this time."}, "goto": "pal"}, {"text": {"ko": "속임수에는 관심 없어요.", "en": "I'm not interested in tricks."}, "goto": "off"}]},
+    {"id": "ask", "text": {"ko": "티스가 소매를 텁니다. 동전이 떨어지지 않습니다. 「땡. [smile]네 주머니에 있어.[/smile]」 정말로 거기 있습니다. 「그래도 반은 맞혔으니까 반만 줄게. …나 요즘 네 말투 연습 안 해. [whisper]잘 안 돼서.[/whisper]」", "en": "Tis shakes out her sleeve. No coin falls out. \"Wrong. [smile]It's in your pocket.[/smile]\" And so it is. \"You were half right, though, so here's half a secret. ...I've stopped practicing your voice. [whisper]I can't get it right.[/whisper]\""}, "options": [{"text": {"ko": "내 비밀은 이거예요. 컵 말고 당신만 보고 있었어요.", "en": "Here's my secret. I wasn't watching the cups. I was watching you."}, "goto": "spark"}, {"text": {"ko": "한 판 더 해요. 이번엔 안 속아요.", "en": "One more round. You won't fool me this time."}, "goto": "pal"}, {"text": {"ko": "속임수에는 관심 없어요.", "en": "I'm not interested in tricks."}, "goto": "off"}]},
+    {"id": "spark", "text": {"ko": "돌아가던 컵이 멈춥니다. 티스가 웃으려다가 실패합니다. 「[surprise]…야. 그건 반칙이지.[/surprise]」 티스는 당신 주머니의 동전을 도로 가져가지 않습니다. 「갖고 있어. [whisper]나중에 찾으러 갈 핑계야.[/whisper]」", "en": "The cups stop moving. Tis tries to laugh and doesn't quite manage it. \"[surprise]...Hey. That's cheating.[/surprise]\" She doesn't take the coin back from your pocket. \"Hang on to it. [whisper]Then I've got an excuse to come and get it.[/whisper]\""}, "effects": [{"type": "set_flag", "flag": "bond_tis_1"}, {"type": "set_flag", "flag": "spark_tis"}, {"type": "favor", "who": "tis", "add": 4}], "end": true},
+    {"id": "pal", "text": {"ko": "「[grin]그 말 하는 사람이 제일 잘 속아.[/grin]」 당신은 그 뒤로 일곱 판을 내리 집니다. 티스는 비밀을 하나도 묻지 않습니다. 장부에 달아 두겠다고 하는군요.", "en": "\"[grin]People who say that are the easiest to fool.[/grin]\" You lose the next seven rounds in a row. Tis doesn't ask you for a single secret. She says she's keeping a tab."}, "effects": [{"type": "set_flag", "flag": "bond_tis_1"}, {"type": "favor", "who": "tis", "add": 3}], "end": true},
+    {"id": "off", "text": {"ko": "「그래? 아쉽네.」 티스가 컵을 하나씩 포갭니다. 마지막 컵 밑에서 동전이 하나 더 나옵니다.", "en": "\"No? Pity.\" Tis stacks the cups one by one. There's a second coin under the last one."}, "effects": [{"type": "set_flag", "flag": "bond_tis_1"}], "end": true}
+  ],
+  "source": "original"
+}

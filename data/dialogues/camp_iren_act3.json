@@ -2,94 +2,18 @@
   "schema": "dialogue_v1",
   "id": "camp_iren_act3",
   "note_ko": "3막 캠프(이렌).",
-  "companion_talk": {
-    "who": "iren",
-    "requires": [
-      "act3_started"
-    ],
-    "priority": 30
-  },
-  "speaker": {
-    "ko": "이렌 콜",
-    "en": "Sir Iren Kol"
-  },
+  "companion_talk": {"who": "iren", "requires": ["act3_started"], "priority": 30},
+  "speaker": {"ko": "이렌 콜", "en": "Sir Iren Kol"},
   "attitude": "friendly",
   "start": "greet",
-  "source": "original",
   "nodes": [
-    {
-      "id": "greet",
-      "text": {
-        "ko": "이렌이 불빛에 손을 비춰 보고 있습니다. 빛은 손끝에 가려지지 않고 그대로 지나가 이렌의 뺨에 닿습니다. 「[smile]아. 앉으세요. 오늘은 따뜻하네요.[/smile]」",
-        "en": "Iren is holding his hand up to the firelight. His fingertips don't block it any more. It passes straight through them and falls on his cheek. \"[smile]Oh. Please, sit. It's warm tonight.[/smile]\""
-      },
-      "options": [
-        {
-          "favor": {"iren": 1},
-          "text": {
-            "ko": "손이 다 비쳐요.",
-            "en": "I can see right through your hand."
-          },
-          "goto": "hand"
-        },
-        {
-          "favor": {"iren": 2},
-          "text": {
-            "ko": "별 얘기 해 주세요. 내일 밤에, 진짜 별을 보면서요.",
-            "en": "Tell me about the stars. Tomorrow night, with real ones overhead."
-          },
-          "goto": "stars"
-        },
-        {
-          "text": {
-            "ko": "잘 자요.",
-            "en": "Good night."
-          },
-          "goto": "leave"
-        }
-      ]
-    },
-    {
-      "id": "hand",
-      "text": {
-        "ko": "이렌은 당신이 보지 못하게 손을 소매 속에 넣습니다. 「[sad]내일이면 반대쪽 손도 이럴 거예요. 해가 지든, 안 지든. 멈춰 있어도 닳는대요. 원장님은 그 말씀을 안 해 주셨어요. …바쁘셨나 봐요.[/sad]」",
-        "en": "Iren draws the hand into his sleeve, where you can't see it. \"[sad]By tomorrow the other hand will be like this too. Whether the sun sets, or doesn't. You wear away even when you're stopped. The Abbess never mentioned it. ...She must have been busy.[/sad]\""
-      },
-      "options": [
-        {
-          "favor": {"iren": 3},
-          "text": {
-            "ko": "(그 손을 잡는다)",
-            "en": "(Take the hand)"
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "stars",
-      "text": {
-        "ko": "이렌은 고개를 끄덕이면서도 비치는 손끝을 소매 속에 숨깁니다. 「[sad]그럴게요. 약속해요. 지킬 수 있을지는, 내일 정해져요. 제가 정하든, 다른 분이 정하든. 못 지키면… [slow]미리 미안해요.[/slow][/sad]」",
-        "en": "Iren nods, but he hides his see-through fingertips in his sleeve as he does. \"[sad]I will. I promise. Whether I can keep it gets decided tomorrow. By me, or by someone else. If I can't... [slow]I'm sorry, in advance.[/slow][/sad]\""
-      },
-      "options": [
-        {
-          "favor": {"iren": 2},
-          "text": {
-            "ko": "그 사과는 안 받아요.",
-            "en": "I'm not taking that apology."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "leave",
-      "text": {
-        "ko": "「잘 주무세요. …내일 봬요.」",
-        "en": "\"Sleep well. ...I will see you tomorrow.\""
-      },
-      "end": true
-    }
-  ]
+    {"id": "greet", "text": {"ko": "이렌이 불빛에 손을 비춰 보고 있습니다. 빛은 손끝에 가려지지 않고 그대로 지나가 이렌의 뺨에 닿습니다. 「[smile]아. 앉으세요. 오늘은 따뜻하네요.[/smile]」", "en": "Iren is holding his hand up to the firelight. His fingertips don't block it any more. It passes straight through them and falls on his cheek. \"[smile]Oh. Please, sit. It's warm tonight.[/smile]\""}, "options": [{"text": {"ko": "(가까이 다가간다)", "en": "(Move close to him)"}, "requires": ["love:iren"], "goto": "close"}, {"favor": {"iren": 1}, "text": {"ko": "손이 다 비쳐요.", "en": "I can see right through your hand."}, "goto": "hand"}, {"favor": {"iren": 2}, "text": {"ko": "별 얘기 해 주세요. 내일 밤에, 진짜 별을 보면서요.", "en": "Tell me about the stars. Tomorrow night, with real ones overhead."}, "goto": "stars"}, {"text": {"ko": "잘 자요.", "en": "Good night."}, "goto": "leave"}]},
+    {"id": "hand", "text": {"ko": "이렌은 당신이 보지 못하게 손을 소매 속에 넣습니다. 「[sad]내일이면 반대쪽 손도 이럴 거예요. 해가 지든, 안 지든. 멈춰 있어도 닳는대요. 원장님은 그 말씀을 안 해 주셨어요. …바쁘셨나 봐요.[/sad]」", "en": "Iren draws the hand into his sleeve, where you can't see it. \"[sad]By tomorrow the other hand will be like this too. Whether the sun sets, or doesn't. You wear away even when you're stopped. The Abbess never mentioned it. ...She must have been busy.[/sad]\""}, "options": [{"favor": {"iren": 3}, "text": {"ko": "(그 손을 잡는다)", "en": "(Take the hand)"}, "goto": "greet"}]},
+    {"id": "stars", "text": {"ko": "이렌은 고개를 끄덕이면서도 비치는 손끝을 소매 속에 숨깁니다. 「[sad]그럴게요. 약속해요. 지킬 수 있을지는, 내일 정해져요. 제가 정하든, 다른 분이 정하든. 못 지키면… [slow]미리 미안해요.[/slow][/sad]」", "en": "Iren nods, but he hides his see-through fingertips in his sleeve as he does. \"[sad]I will. I promise. Whether I can keep it gets decided tomorrow. By me, or by someone else. If I can't... [slow]I'm sorry, in advance.[/slow][/sad]\""}, "options": [{"favor": {"iren": 2}, "text": {"ko": "그 사과는 안 받아요.", "en": "I'm not taking that apology."}, "goto": "greet"}]},
+    {"id": "leave", "text": {"ko": "「잘 주무세요. …내일 봬요.」", "en": "\"Sleep well. ...I will see you tomorrow.\""}, "end": true},
+    {"id": "close", "text": {"ko": "이렌이 당신의 어깨에 기대어 눈을 감습니다. 「[whisper]잠깐만요. 숨 쉬는 거예요. …진짜로, 그냥 쉬는 거예요.[/whisper]」", "en": "Iren leans on your shoulder and closes his eyes. \"[whisper]Just a moment. I'm resting. ...Truly. This time I'm only resting.[/whisper]\""}, "options": [{"text": {"ko": "(그대로 조금 더 있는다)", "en": "(Stay like this a little longer)"}, "goto": "close_stay"}, {"text": {"ko": "…할 말이 있어요. 우리, 그만해요.", "en": "...I have to tell you something. I think we should end this."}, "goto": "close_end"}]},
+    {"id": "close_stay", "text": {"ko": "모닥불이 한 번 무너졌다가 다시 자리를 잡습니다. 아무도 두 사람을 부르지 않습니다.", "en": "The fire collapses once and settles again. No one calls for either of you."}, "end": true},
+    {"id": "close_end", "text": {"ko": "이렌은 까닭을 묻지 않습니다. 물어도 되는지 한참 생각하는 얼굴입니다. 그러고는 고개를 끄덕입니다. 모닥불 곁의 자리가 [sad]한 뼘 넓어집니다.[/sad]", "en": "Iren doesn't ask you why. You can see him wondering whether it's all right to ask. Then comes a nod. The space between you by the fire [sad]grows a little wider.[/sad]"}, "effects": [{"type": "set_flag", "flag": "ended_iren"}, {"type": "favor", "who": "iren", "add": -10}], "end": true}
+  ],
+  "source": "original"
 }

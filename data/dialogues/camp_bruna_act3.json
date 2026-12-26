@@ -2,64 +2,19 @@
   "schema": "dialogue_v1",
   "id": "camp_bruna_act3",
   "note_ko": "3막 캠프(브루나).",
-  "companion_talk": {
-    "who": "bruna",
-    "requires": [
-      "act3_started"
-    ],
-    "priority": 30
-  },
-  "speaker": {
-    "ko": "브루나 오스케",
-    "en": "Bruna Oske"
-  },
+  "companion_talk": {"who": "bruna", "requires": ["act3_started"], "priority": 30},
+  "speaker": {"ko": "브루나 오스케", "en": "Bruna Oske"},
   "attitude": "friendly",
   "start": "greet",
-  "source": "original",
   "nodes": [
-    {"id": "greet", "text": {"ko": "브루나가 맨발로 앉아 종을 닦고 있습니다. 오늘은 보이지 않는 안쪽까지 닦습니다. 「왔어요? 내일 입을 옷이 없어서 이거라도 닦네요.」", "en": "Bruna sits barefoot, polishing the bell. Tonight he's even doing the inside, where nobody looks. \"There you are. I've nothing decent to wear tomorrow, so I'm polishing this instead.\""}, "options": [{"text": {"ko": "(이름의 책을 내민다) 읽어 줄 이름이 있어요.", "en": "(Hold out the Book of Names) There are names I'd like read."}, "goto": "names", "requires": ["names:unread"]}, {"text": {"ko": "내일 끝나면 뭐 할 거예요?", "en": "What will you do when tomorrow's over?"}, "goto": "after"}, {"text": {"ko": "무서워요?", "en": "Are you scared?"}, "goto": "scared"}, {"text": {"ko": "잘 자요.", "en": "Good night."}, "goto": "leave"}]},
-    {
-      "id": "after",
-      "text": {
-        "ko": "「[smile]장례요. 아주 큰 거, 15년 치. 그다음에 술. 흑맥주, 꿀술, 쓴 거, 순서대로 다. 그다음에… 잘 거예요. 맨발로.[/smile]」",
-        "en": "\"[smile]A funeral. A huge one, fifteen years' worth. Then beer. Stout, mead, the bitter one, all of them, in order. Then... I'll sleep. Barefoot.[/smile]\""
-      },
-      "options": [
-        {
-          "favor": {"bruna": 2},
-          "text": {
-            "ko": "삽은 같이 들어요.",
-            "en": "I'll bring a shovel."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "scared",
-      "text": {
-        "ko": "「[smile]에이, 장례 사제는 남들 무서운 날이 일하는 날인데.[/smile]」 브루나는 그렇게 말하며 웃다가 종을 놓칩니다. 「…아, 시발. [tremble]무서워. 무서워 죽겠어.[/tremble]」 말해 놓고는 숨을 길게 내쉽니다. 「[smile]와. 이십 년 참은 건데. 시원하네요, 이거.[/smile]」",
-        "en": "\"[smile]Oh, come on, other people's scary days are a funeral priest's working days.[/smile]\" Bruna laughs as he says it, and drops the bell. \"...Ah, fuck. [tremble]I'm scared. I'm scared to death.[/tremble]\" Then he lets out a long breath. \"[smile]Wow. Twenty years I've held that in. That felt good.[/smile]\""
-      },
-      "options": [
-        {
-          "favor": {"bruna": 2},
-          "text": {
-            "ko": "(종을 주워 준다)",
-            "en": "(Pick up the bell for him)"
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "leave",
-      "text": {
-        "ko": "「[smile]잘 자요. 내일 해 지면, 그땐 진짜 밤이에요. 이불 덮는 밤.[/smile]」",
-        "en": "\"[smile]Good night. When the sun sets tomorrow, it'll be real night. The kind with blankets.[/smile]\""
-      },
-      "end": true
-    },
-  {"id": "names", "text": {"ko": "당신이 말을 꺼내기도 전에 브루나가 손부터 내밉니다. 책을 받아 종을 울리고, 하나씩 읽어 나갑니다. 목이 쉬어 가는데도 한 이름도 건너뛰지 않고, 마지막 이름까지 줄을 긋습니다. 「…됐다. 다들 누웠어요. 내일은 새로 쓸 이름 없게 해요, 우리. 난 빈칸 좋아해요.」", "en": "Bruna holds out his hand for the book before you can say another word. He takes it, rings the bell, and reads them one at a time. His voice goes hoarse, but he doesn't skip a single name, and he crosses out the last of them. \"...There. They're all lying down. Let's not have any new ones tomorrow, you and me. I like a blank.\""}, "effects": [{"type": "names_rite"}], "options": [{"favor": {"bruna": 2}, "text": {"ko": "빈칸으로 둬요.", "en": "Let's leave it blank."}, "goto": "greet"}]}
-  ]
+    {"id": "greet", "text": {"ko": "브루나가 맨발로 앉아 종을 닦고 있습니다. 오늘은 보이지 않는 안쪽까지 닦습니다. 「왔어요? 내일 입을 옷이 없어서 이거라도 닦네요.」", "en": "Bruna sits barefoot, polishing the bell. Tonight he's even doing the inside, where nobody looks. \"There you are. I've nothing decent to wear tomorrow, so I'm polishing this instead.\""}, "options": [{"text": {"ko": "(가까이 다가간다)", "en": "(Move close to him)"}, "requires": ["love:bruna"], "goto": "close"}, {"text": {"ko": "(이름의 책을 내민다) 읽어 줄 이름이 있어요.", "en": "(Hold out the Book of Names) There are names I'd like read."}, "goto": "names", "requires": ["names:unread"]}, {"text": {"ko": "내일 끝나면 뭐 할 거예요?", "en": "What will you do when tomorrow's over?"}, "goto": "after"}, {"text": {"ko": "무서워요?", "en": "Are you scared?"}, "goto": "scared"}, {"text": {"ko": "잘 자요.", "en": "Good night."}, "goto": "leave"}]},
+    {"id": "after", "text": {"ko": "「[smile]장례요. 아주 큰 거, 15년 치. 그다음에 술. 흑맥주, 꿀술, 쓴 거, 순서대로 다. 그다음에… 잘 거예요. 맨발로.[/smile]」", "en": "\"[smile]A funeral. A huge one, fifteen years' worth. Then beer. Stout, mead, the bitter one, all of them, in order. Then... I'll sleep. Barefoot.[/smile]\""}, "options": [{"favor": {"bruna": 2}, "text": {"ko": "삽은 같이 들어요.", "en": "I'll bring a shovel."}, "goto": "greet"}]},
+    {"id": "scared", "text": {"ko": "「[smile]에이, 장례 사제는 남들 무서운 날이 일하는 날인데.[/smile]」 브루나는 그렇게 말하며 웃다가 종을 놓칩니다. 「…아, 시발. [tremble]무서워. 무서워 죽겠어.[/tremble]」 말해 놓고는 숨을 길게 내쉽니다. 「[smile]와. 이십 년 참은 건데. 시원하네요, 이거.[/smile]」", "en": "\"[smile]Oh, come on, other people's scary days are a funeral priest's working days.[/smile]\" Bruna laughs as he says it, and drops the bell. \"...Ah, fuck. [tremble]I'm scared. I'm scared to death.[/tremble]\" Then he lets out a long breath. \"[smile]Wow. Twenty years I've held that in. That felt good.[/smile]\""}, "options": [{"favor": {"bruna": 2}, "text": {"ko": "(종을 주워 준다)", "en": "(Pick up the bell for him)"}, "goto": "greet"}]},
+    {"id": "leave", "text": {"ko": "「[smile]잘 자요. 내일 해 지면, 그땐 진짜 밤이에요. 이불 덮는 밤.[/smile]」", "en": "\"[smile]Good night. When the sun sets tomorrow, it'll be real night. The kind with blankets.[/smile]\""}, "end": true},
+    {"id": "names", "text": {"ko": "당신이 말을 꺼내기도 전에 브루나가 손부터 내밉니다. 책을 받아 종을 울리고, 하나씩 읽어 나갑니다. 목이 쉬어 가는데도 한 이름도 건너뛰지 않고, 마지막 이름까지 줄을 긋습니다. 「…됐다. 다들 누웠어요. 내일은 새로 쓸 이름 없게 해요, 우리. 난 빈칸 좋아해요.」", "en": "Bruna holds out his hand for the book before you can say another word. He takes it, rings the bell, and reads them one at a time. His voice goes hoarse, but he doesn't skip a single name, and he crosses out the last of them. \"...There. They're all lying down. Let's not have any new ones tomorrow, you and me. I like a blank.\""}, "effects": [{"type": "names_rite"}], "options": [{"favor": {"bruna": 2}, "text": {"ko": "빈칸으로 둬요.", "en": "Let's leave it blank."}, "goto": "greet"}]},
+    {"id": "close", "text": {"ko": "브루나가 두 팔을 활짝 벌립니다. 「[smile]어서 와요, 어서 와. 아이고, 살아 있네. 따뜻한 거 봐.[/smile]」 매번 하는 말인데 매번 정말로 기뻐합니다.", "en": "Bruna throws his arms wide open. \"[smile]Come here, come here. Look at that, you're alive. Feel how warm you are.[/smile]\" He says it every time, and every time he's truly delighted."}, "options": [{"text": {"ko": "(그대로 조금 더 있는다)", "en": "(Stay like this a little longer)"}, "goto": "close_stay"}, {"text": {"ko": "…할 말이 있어요. 우리, 그만해요.", "en": "...I have to tell you something. I think we should end this."}, "goto": "close_end"}]},
+    {"id": "close_stay", "text": {"ko": "모닥불이 한 번 무너졌다가 다시 자리를 잡습니다. 아무도 두 사람을 부르지 않습니다.", "en": "The fire collapses once and settles again. No one calls for either of you."}, "end": true},
+    {"id": "close_end", "text": {"ko": "브루나는 까닭을 묻지 않습니다. 물어도 되는지 한참 생각하는 얼굴입니다. 그러고는 고개를 끄덕입니다. 모닥불 곁의 자리가 [sad]한 뼘 넓어집니다.[/sad]", "en": "Bruna doesn't ask you why. You can see him wondering whether it's all right to ask. Then comes a nod. The space between you by the fire [sad]grows a little wider.[/sad]"}, "effects": [{"type": "set_flag", "flag": "ended_bruna"}, {"type": "favor", "who": "bruna", "add": -10}], "end": true}
+  ],
+  "source": "original"
 }

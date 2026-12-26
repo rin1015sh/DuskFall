@@ -1,0 +1,18 @@
+{
+  "schema": "dialogue_v1",
+  "id": "bond_torvan_1",
+  "note_ko": "동료와의 밤 1 — 눈치채기. 마음을 비치면 spark_. tools 없이 data에서 고친다.",
+  "on_long_rest": {"requires": ["favor:torvan_20", "!bond_torvan_1"], "who": "torvan", "priority": 8},
+  "companion_talk": {"who": "torvan", "requires": ["favor:torvan_20", "!bond_torvan_1"], "priority": 60},
+  "speaker": {"ko": "토르방", "en": "Torvan"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "모두 그릇을 비웠는데 솥 옆에 그릇 하나가 남아 있습니다. 당신 것에만 뚜껑이 덮여 있군요. 토르방은 그쪽을 보지 않고 말합니다. 「먹어라. 식는다.」", "en": "Everyone else has finished eating, but one bowl is still sitting by the pot. It's yours, and it's the only one with a lid on it. Torvan doesn't look at it. \"Eat. It's getting cold.\""}, "options": [{"text": {"ko": "왜 내 것만 덮어 놨어요?", "en": "Why is mine the only one covered?"}, "goto": "ask"}, {"text": {"ko": "나도 봤어요. 당신은 늘 나보다도 늦게 먹죠.", "en": "I've noticed something too. You always eat even later than I do."}, "goto": "spark"}, {"text": {"ko": "내일은 내가 당신 것을 덮어 둘게요.", "en": "Tomorrow I'll put a lid on yours."}, "goto": "pal"}, {"text": {"ko": "(그릇만 들고 간다)", "en": "(Take the bowl and go)"}, "goto": "off"}]},
+    {"id": "ask", "text": {"ko": "「넌 늘 늦게 온다. 남들 먹는 거 다 보고 나서.」 토르방이 갑옷 끈을 확인합니다. 한 번, 그리고 또 한 번. 「[whisper]…본 지 좀 됐다.[/whisper]」", "en": "\"You always come late. You wait till you've seen everyone else eat.\" Torvan checks the straps of his armor. Once, and then again. \"[whisper]...I've been noticing a while.[/whisper]\""}, "options": [{"text": {"ko": "나도 봤어요. 당신은 늘 나보다도 늦게 먹죠.", "en": "I've noticed something too. You always eat even later than I do."}, "goto": "spark"}, {"text": {"ko": "내일은 내가 당신 것을 덮어 둘게요.", "en": "Tomorrow I'll put a lid on yours."}, "goto": "pal"}, {"text": {"ko": "(그릇만 들고 간다)", "en": "(Take the bowl and go)"}, "goto": "off"}]},
+    {"id": "spark", "text": {"ko": "토르방은 국자를 든 채로 굳습니다. 「…그런 걸 왜 보나.」 귀 끝이 불빛보다 붉습니다. 그는 당신 그릇에 한 국자를 더 붓고, 비어 있던 제 그릇도 가져옵니다. 「[smile]먹자. 같이.[/smile]」", "en": "Torvan freezes with the ladle in his hand. \"...What are you looking at that for?\" The tips of his ears are redder than the fire. He pours another ladleful into your bowl, then fetches his own, which was still empty. \"[smile]Let's eat. Together.[/smile]\""}, "effects": [{"type": "set_flag", "flag": "bond_torvan_1"}, {"type": "set_flag", "flag": "spark_torvan"}, {"type": "favor", "who": "torvan", "add": 4}], "end": true},
+    {"id": "pal", "text": {"ko": "「…그래라.」 그 한마디뿐입니다. 그런데 토르방은 당신이 다 먹을 때까지 자리를 뜨지 않고, 빈 그릇을 받아 제 것 밑에 포갭니다.", "en": "\"...Suit yourself.\" That's all he says. But he doesn't leave until you've finished, and then he takes your empty bowl and stacks it under his own."}, "effects": [{"type": "set_flag", "flag": "bond_torvan_1"}, {"type": "favor", "who": "torvan", "add": 3}], "end": true},
+    {"id": "off", "text": {"ko": "「뚜껑은 돌려놔라.」 등 뒤에서 숫돌 소리가 다시 시작됩니다.", "en": "\"Bring back the lid.\" Behind you, the sound of the whetstone starts up again."}, "effects": [{"type": "set_flag", "flag": "bond_torvan_1"}], "end": true}
+  ],
+  "source": "original"
+}

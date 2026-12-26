@@ -1,0 +1,20 @@
+{
+  "schema": "dialogue_v1",
+  "id": "bond_torvan_3",
+  "note_ko": "동료와의 밤 3 — 고비. 그 사람의 이야기가 갈린 뒤. 연인이면 true_/ended_, 아니면 벗으로.",
+  "on_long_rest": {"requires": ["bond_torvan_2", "torvan_daughter_woken|torvan_daughter_left", "!bond_torvan_3"], "who": "torvan", "priority": 8},
+  "companion_talk": {"who": "torvan", "requires": ["bond_torvan_2", "torvan_daughter_woken|torvan_daughter_left", "!bond_torvan_3"], "priority": 60},
+  "starts": [{"requires": ["love:torvan"], "node": "love"}],
+  "speaker": {"ko": "토르방", "en": "Torvan"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "토르방이 나무 말을 불빛에 비춰 보고 있습니다. 「애를 찾으면 끝날 줄 알았다. 다 끝나고 드러누울 줄 알았지.」 그가 말의 등을 엄지로 문지릅니다. 「거기서부터더군.」", "en": "Torvan is holding the wooden horse up to the firelight. \"I thought it'd be over once I found her. I'd be done, I'd lie down.\" He rubs the horse's back with his thumb. \"Turns out that's where it starts.\""}, "options": [{"text": {"ko": "혼자 시작하지는 않아도 돼요.", "en": "You don't have to start it alone."}, "goto": "pal"}, {"text": {"ko": "(고개만 끄덕인다)", "en": "(Just nod)"}, "goto": "off"}]},
+    {"id": "pal", "text": {"ko": "「…안다. 그래서 너한테 말하는 거다.」 토르방이 옆에 놓인 그릇의 뚜껑을 엽니다. 당신 것과 그의 것, 두 개입니다. 「[smile]늦게 오는 놈이 하나 더 있으니 낫다.[/smile]」", "en": "\"...I know. That's why I'm telling you.\" Torvan lifts the lids off the bowls beside him. There are two, yours and his. \"[smile]It's better with somebody else who comes late.[/smile]\""}, "effects": [{"type": "set_flag", "flag": "bond_torvan_3"}, {"type": "favor", "who": "torvan", "add": 4}], "end": true},
+    {"id": "off", "text": {"ko": "토르방도 고개를 끄덕입니다. 말이 많지 않아서 좋다는 뜻인 것 같습니다.", "en": "Torvan nods back. He seems to appreciate that you didn't say much."}, "effects": [{"type": "set_flag", "flag": "bond_torvan_3"}], "end": true},
+    {"id": "love", "text": {"ko": "토르방이 나무 말을 무릎에 놓고 있습니다. 「나한텐 애가 있다. 멈춰 있든 뛰어다니든, 그 애가 먼저다. 네가 어디로 가든 못 따라갈 수도 있다.」 그가 당신을 똑바로 봅니다. 「[drop]그래도 되나.[/drop] 대답은 천천히 해라. 난 기다리는 건 잘한다.」", "en": "Torvan has the wooden horse on his knee. \"I've got a kid. Whether she's standing still or running around, she comes first. Wherever you go, I might not be able to follow.\" He looks straight at you. \"[drop]Can you live with that?[/drop] Take your time answering. I'm good at waiting.\""}, "options": [{"text": {"ko": "그럼 내가 당신 있는 데로 갈게요. 문은 열어 두세요.", "en": "Then I'll come to where you are. Just leave the door open."}, "goto": "good"}, {"text": {"ko": "나는 누구의 두 번째로는 못 살아요. 미안해요.", "en": "I can't live as someone's second. I'm sorry."}, "goto": "over"}]},
+    {"id": "good", "text": {"ko": "토르방이 주머니에서 깎다 만 나무 하나를 더 꺼냅니다. 말이 아니라 사람입니다. 「말만 있으면 심심할 것 같아서. 애한테 줄 거다.」 그가 헛기침을 합니다. 「[smile][whisper]…닮게는 못 깎는다. 너인 건 알아라.[/whisper][/smile]」", "en": "Torvan takes another half-carved piece of wood out of his pocket. It isn't a horse. It's a person. \"Thought the horse might get bored on its own. It's for her.\" He clears his throat. \"[smile][whisper]...I can't do likenesses. Just know it's you.[/whisper][/smile]\""}, "effects": [{"type": "set_flag", "flag": "bond_torvan_3"}, {"type": "set_flag", "flag": "true_torvan"}, {"type": "favor", "who": "torvan", "add": 8}], "end": true},
+    {"id": "over", "text": {"ko": "「맞는 말이다. 미안할 거 없다.」 토르방이 자리에서 일어나다가 멈춥니다. 「[sad]돌아눕는 버릇은… 고치는 데 좀 걸릴 거다.[/sad]」 그는 문 쪽으로 가서 앉습니다.", "en": "\"Fair enough. Nothing to be sorry for.\" Torvan starts to get up, then stops. \"[sad]The rolling over... that'll take me a while to break.[/sad]\" He goes and sits down facing the road."}, "effects": [{"type": "set_flag", "flag": "bond_torvan_3"}, {"type": "set_flag", "flag": "ended_torvan"}, {"type": "favor", "who": "torvan", "add": -10}], "end": true}
+  ],
+  "source": "original"
+}

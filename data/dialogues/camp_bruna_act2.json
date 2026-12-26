@@ -2,131 +2,23 @@
   "schema": "dialogue_v1",
   "id": "camp_bruna_act2",
   "note_ko": "2막 캠프 대화(브루나). '그 밤' = [C-브루나-2] 직후.",
-  "companion_talk": {
-    "who": "bruna",
-    "requires": [
-      "act2_started",
-      "!act3_started"
-    ],
-    "priority": 20
-  },
-  "speaker": {
-    "ko": "브루나 오스케",
-    "en": "Bruna Oske"
-  },
+  "companion_talk": {"who": "bruna", "requires": ["act2_started", "!act3_started"], "priority": 20},
+  "speaker": {"ko": "브루나 오스케", "en": "Bruna Oske"},
   "attitude": "friendly",
   "start": "greet",
-  "source": "original",
   "nodes": [
-    {"id": "greet", "text": {"ko": "브루나가 종을 닦지도 않고 그냥 쥐고 있습니다. 옆에 둔 헝겊은 접힌 그대로입니다. 「앉아요. 신발 말리는 중이에요.」 그런데 당신이 보기에 신발은 벌써 말라 있습니다.", "en": "Bruna isn't polishing the bell, he's just holding it. The rag beside him is still folded. \"Sit down. I'm drying my boots.\" As far as you can see, his boots are already dry."}, "options": [{"text": {"ko": "(이름의 책을 내민다) 읽어 줄 이름이 있어요.", "en": "(Hold out the Book of Names) There are names I'd like read."}, "goto": "names", "requires": ["names:unread"]}, {"favor": {"bruna": 1}, "text": {"ko": "그 종소리, 아직 귀에 있어요.", "en": "I can still hear that bell."}, "requires": ["bruna_goddess_released"], "goto": "released"}, {"text": {"ko": "브루나, 손이 빛나요.", "en": "Bruna, your hand's glowing."}, "requires": ["bruna_mantle_taken"], "goto": "mantle"}, {"text": {"ko": "세레이 원장, 어땠어요?", "en": "What did you make of Abbess Serei?"}, "requires": ["serei_met_bruna"], "goto": "serei"}, {"text": {"ko": "헤다한테 편지는 썼어요?", "en": "Did you write to Heda?"}, "goto": "daily"}, {"text": {"ko": "잘 자요.", "en": "Good night."}, "goto": "leave"}]},
-    {
-      "id": "released",
-      "text": {
-        "ko": "브루나가 웃으면서 이야기를 시작합니다. 「[smile]칠 일이 생기긴 하더라고요. 딱 한 번. 내가 내 신 장례를 치렀어요. 사제 이십 년에 이런 장례는 또 처음이네. 노래도 끝까지 안 틀리고, [fade]나 진짜 잘했—[/fade][/smile]」 웃던 얼굴 그대로, 뒷말이 나오지 않습니다.",
-        "en": "Bruna is laughing as he starts. \"[smile]Turns out there was a reason to ring it. Just the once. I held my own god's funeral. Twenty years a priest, and that's a new one. Didn't miss a note either, [fade]I was really pretty g—[/fade][/smile]\" The laugh is still on his face, but the rest of the sentence won't come."
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "이제는 뭘 섬겨요?",
-            "en": "What will you serve now?"
-          },
-          "goto": "released2"
-        }
-      ]
-    },
-    {
-      "id": "released2",
-      "text": {
-        "ko": "「섬기긴 뭘 섬겨요. 사람 묻고, 사람 고치고, 술 팔 거예요. 원래 하던 거. 신이 계실 때도 삽은 내가 들었어요.」",
-        "en": "\"Serve what? I'll bury people, patch people up, and sell beer. Same as ever. Even when there was a god, I was the one holding the shovel.\""
-      },
-      "options": [
-        {
-          "favor": {"bruna": 2},
-          "text": {
-            "ko": "첫 손님은 나예요.",
-            "en": "I'm your first customer."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "mantle",
-      "text": {
-        "ko": "브루나가 빛나는 손을 이리저리 뒤집어 봅니다. 「[tired]뜨겁죠. 이게 신 되는 느낌이면 별로예요, 새 신발보다 별로야. 다들 나한테 기도 안 했으면 좋겠어요. 들리거든요. 다. 지금도 누가 신발 한 짝을 찾아 달래.[/tired]」",
-        "en": "Bruna turns his glowing hand this way and that. \"[tired]It burns, yes. If this is what becoming a god feels like, it's worse than new boots. I wish people wouldn't pray to me. I can hear them. All of them. Right now someone wants help finding a shoe.[/tired]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "싫으면 내려놓을 수 있어요?",
-            "en": "Can you put it down, if you don't want it?"
-          },
-          "goto": "mantle2"
-        }
-      ]
-    },
-    {
-      "id": "mantle2",
-      "text": {
-        "ko": "「모르겠어요. 올루네도 좋아서 맡은 건 아니었을걸요. 관 앞쪽은 꼭 남더라고. 다들 눈치만 보다가, 그냥, 누가 드는 거죠.」",
-        "en": "\"I don't know. I doubt Olune took it on because she wanted to. The front end of the coffin's always left over. Everyone looks at everyone, and then, well, someone picks it up.\""
-      },
-      "options": [
-        {
-          "favor": {"bruna": 2},
-          "text": {
-            "ko": "뒤쪽은 내가 들게요.",
-            "en": "I'll take the back end."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "serei",
-      "text": {
-        "ko": "브루나는 대답하면서 종을 꼭 쥡니다. 「[sad]그 사람이 나예요. 그 목소리를 계속 불렀으면 딱 그렇게 됐을 나. 근데 [whisper]손이 따뜻하더라고요.[/whisper] 이런 젠— …나빠 보였으면 얼마나 좋아요.[/sad]」",
-        "en": "Bruna grips the bell tight as he answers. \"[sad]She's me. Exactly the me I'd be if I'd kept calling that voice. And [whisper]her hand was warm.[/whisper] God d— ...I'd have liked it so much better if she'd seemed bad.[/sad]\""
-      },
-      "options": [
-        {
-          "favor": {"bruna": 3},
-          "text": {
-            "ko": "당신은 멈췄잖아요.",
-            "en": "You stopped."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "daily",
-      "text": {
-        "ko": "「썼어요. '양조장 터 알아봐 놔, 물 좋은 데로.' 답장 올 리는 없죠, 우린 경계 안이잖아. 부칠 데도 없는데 봉투까지 붙였네.」",
-        "en": "\"I did. 'Find us a spot for the brewery, somewhere with good water.' She won't answer, we're inside the border. Nowhere to post it, and I went and sealed the envelope.\""
-      },
-      "options": [
-        {
-          "favor": {"bruna": 1},
-          "text": {
-            "ko": "나가서 직접 줘요.",
-            "en": "Hand it to her yourself."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "leave",
-      "text": {
-        "ko": "「잘 자요. 신발은 벗고요.」",
-        "en": "\"Good night. Take your boots off.\""
-      },
-      "end": true
-    },
-  {"id": "names", "text": {"ko": "브루나는 책을 받아 불빛 쪽으로 기울이고 [gold]종을 한 번 울립니다.[/gold] 이름과 무엇을 하던 사람인지만 읽는데, 가끔 아는 사람에게 하듯 말을 건넵니다. 「[sad]…고생했다. 누워. 너는, 아이고, [whisper]너는 왜 벌써 여기 있냐.[/whisper][/sad]」 다 읽은 이름에는 줄을 긋습니다. 「됐어요. 이제 당신 혼자 아는 이름 아니에요.」", "en": "Bruna takes the book, tilts it to the fire and [gold]rings the bell once.[/gold] He reads only the names and what they did, but now and then he speaks to one as if they'd met. \"[sad]...You worked hard. Lie down now. And you, oh, [whisper]what are you doing in here already?[/whisper][/sad]\" He draws a line through each one he has read. \"There. You're not the only one who knows them now.\""}, "effects": [{"type": "names_rite"}], "options": [{"text": {"ko": "(그은 줄을 본다)", "en": "(Look at the lines he's drawn)"}, "goto": "greet"}]}
-  ]
+    {"id": "greet", "text": {"ko": "브루나가 종을 닦지도 않고 그냥 쥐고 있습니다. 옆에 둔 헝겊은 접힌 그대로입니다. 「앉아요. 신발 말리는 중이에요.」 그런데 당신이 보기에 신발은 벌써 말라 있습니다.", "en": "Bruna isn't polishing the bell, he's just holding it. The rag beside him is still folded. \"Sit down. I'm drying my boots.\" As far as you can see, his boots are already dry."}, "options": [{"text": {"ko": "(가까이 다가간다)", "en": "(Move close to him)"}, "requires": ["love:bruna"], "goto": "close"}, {"text": {"ko": "(이름의 책을 내민다) 읽어 줄 이름이 있어요.", "en": "(Hold out the Book of Names) There are names I'd like read."}, "goto": "names", "requires": ["names:unread"]}, {"favor": {"bruna": 1}, "text": {"ko": "그 종소리, 아직 귀에 있어요.", "en": "I can still hear that bell."}, "requires": ["bruna_goddess_released"], "goto": "released"}, {"text": {"ko": "브루나, 손이 빛나요.", "en": "Bruna, your hand's glowing."}, "requires": ["bruna_mantle_taken"], "goto": "mantle"}, {"text": {"ko": "세레이 원장, 어땠어요?", "en": "What did you make of Abbess Serei?"}, "requires": ["serei_met_bruna"], "goto": "serei"}, {"text": {"ko": "헤다한테 편지는 썼어요?", "en": "Did you write to Heda?"}, "goto": "daily"}, {"text": {"ko": "잘 자요.", "en": "Good night."}, "goto": "leave"}]},
+    {"id": "released", "text": {"ko": "브루나가 웃으면서 이야기를 시작합니다. 「[smile]칠 일이 생기긴 하더라고요. 딱 한 번. 내가 내 신 장례를 치렀어요. 사제 이십 년에 이런 장례는 또 처음이네. 노래도 끝까지 안 틀리고, [fade]나 진짜 잘했—[/fade][/smile]」 웃던 얼굴 그대로, 뒷말이 나오지 않습니다.", "en": "Bruna is laughing as he starts. \"[smile]Turns out there was a reason to ring it. Just the once. I held my own god's funeral. Twenty years a priest, and that's a new one. Didn't miss a note either, [fade]I was really pretty g—[/fade][/smile]\" The laugh is still on his face, but the rest of the sentence won't come."}, "options": [{"text": {"ko": "이제는 뭘 섬겨요?", "en": "What will you serve now?"}, "goto": "released2"}]},
+    {"id": "released2", "text": {"ko": "「섬기긴 뭘 섬겨요. 사람 묻고, 사람 고치고, 술 팔 거예요. 원래 하던 거. 신이 계실 때도 삽은 내가 들었어요.」", "en": "\"Serve what? I'll bury people, patch people up, and sell beer. Same as ever. Even when there was a god, I was the one holding the shovel.\""}, "options": [{"favor": {"bruna": 2}, "text": {"ko": "첫 손님은 나예요.", "en": "I'm your first customer."}, "goto": "greet"}]},
+    {"id": "mantle", "text": {"ko": "브루나가 빛나는 손을 이리저리 뒤집어 봅니다. 「[tired]뜨겁죠. 이게 신 되는 느낌이면 별로예요, 새 신발보다 별로야. 다들 나한테 기도 안 했으면 좋겠어요. 들리거든요. 다. 지금도 누가 신발 한 짝을 찾아 달래.[/tired]」", "en": "Bruna turns his glowing hand this way and that. \"[tired]It burns, yes. If this is what becoming a god feels like, it's worse than new boots. I wish people wouldn't pray to me. I can hear them. All of them. Right now someone wants help finding a shoe.[/tired]\""}, "options": [{"text": {"ko": "싫으면 내려놓을 수 있어요?", "en": "Can you put it down, if you don't want it?"}, "goto": "mantle2"}]},
+    {"id": "mantle2", "text": {"ko": "「모르겠어요. 올루네도 좋아서 맡은 건 아니었을걸요. 관 앞쪽은 꼭 남더라고. 다들 눈치만 보다가, 그냥, 누가 드는 거죠.」", "en": "\"I don't know. I doubt Olune took it on because she wanted to. The front end of the coffin's always left over. Everyone looks at everyone, and then, well, someone picks it up.\""}, "options": [{"favor": {"bruna": 2}, "text": {"ko": "뒤쪽은 내가 들게요.", "en": "I'll take the back end."}, "goto": "greet"}]},
+    {"id": "serei", "text": {"ko": "브루나는 대답하면서 종을 꼭 쥡니다. 「[sad]그 사람이 나예요. 그 목소리를 계속 불렀으면 딱 그렇게 됐을 나. 근데 [whisper]손이 따뜻하더라고요.[/whisper] 이런 젠— …나빠 보였으면 얼마나 좋아요.[/sad]」", "en": "Bruna grips the bell tight as he answers. \"[sad]She's me. Exactly the me I'd be if I'd kept calling that voice. And [whisper]her hand was warm.[/whisper] God d— ...I'd have liked it so much better if she'd seemed bad.[/sad]\""}, "options": [{"favor": {"bruna": 3}, "text": {"ko": "당신은 멈췄잖아요.", "en": "You stopped."}, "goto": "greet"}]},
+    {"id": "daily", "text": {"ko": "「썼어요. '양조장 터 알아봐 놔, 물 좋은 데로.' 답장 올 리는 없죠, 우린 경계 안이잖아. 부칠 데도 없는데 봉투까지 붙였네.」", "en": "\"I did. 'Find us a spot for the brewery, somewhere with good water.' She won't answer, we're inside the border. Nowhere to post it, and I went and sealed the envelope.\""}, "options": [{"favor": {"bruna": 1}, "text": {"ko": "나가서 직접 줘요.", "en": "Hand it to her yourself."}, "goto": "greet"}]},
+    {"id": "leave", "text": {"ko": "「잘 자요. 신발은 벗고요.」", "en": "\"Good night. Take your boots off.\""}, "end": true},
+    {"id": "names", "text": {"ko": "브루나는 책을 받아 불빛 쪽으로 기울이고 [gold]종을 한 번 울립니다.[/gold] 이름과 무엇을 하던 사람인지만 읽는데, 가끔 아는 사람에게 하듯 말을 건넵니다. 「[sad]…고생했다. 누워. 너는, 아이고, [whisper]너는 왜 벌써 여기 있냐.[/whisper][/sad]」 다 읽은 이름에는 줄을 긋습니다. 「됐어요. 이제 당신 혼자 아는 이름 아니에요.」", "en": "Bruna takes the book, tilts it to the fire and [gold]rings the bell once.[/gold] He reads only the names and what they did, but now and then he speaks to one as if they'd met. \"[sad]...You worked hard. Lie down now. And you, oh, [whisper]what are you doing in here already?[/whisper][/sad]\" He draws a line through each one he has read. \"There. You're not the only one who knows them now.\""}, "effects": [{"type": "names_rite"}], "options": [{"text": {"ko": "(그은 줄을 본다)", "en": "(Look at the lines he's drawn)"}, "goto": "greet"}]},
+    {"id": "close", "text": {"ko": "브루나가 두 팔을 활짝 벌립니다. 「[smile]어서 와요, 어서 와. 아이고, 살아 있네. 따뜻한 거 봐.[/smile]」 매번 하는 말인데 매번 정말로 기뻐합니다.", "en": "Bruna throws his arms wide open. \"[smile]Come here, come here. Look at that, you're alive. Feel how warm you are.[/smile]\" He says it every time, and every time he's truly delighted."}, "options": [{"text": {"ko": "(그대로 조금 더 있는다)", "en": "(Stay like this a little longer)"}, "goto": "close_stay"}, {"text": {"ko": "…할 말이 있어요. 우리, 그만해요.", "en": "...I have to tell you something. I think we should end this."}, "goto": "close_end"}]},
+    {"id": "close_stay", "text": {"ko": "모닥불이 한 번 무너졌다가 다시 자리를 잡습니다. 아무도 두 사람을 부르지 않습니다.", "en": "The fire collapses once and settles again. No one calls for either of you."}, "end": true},
+    {"id": "close_end", "text": {"ko": "브루나는 까닭을 묻지 않습니다. 물어도 되는지 한참 생각하는 얼굴입니다. 그러고는 고개를 끄덕입니다. 모닥불 곁의 자리가 [sad]한 뼘 넓어집니다.[/sad]", "en": "Bruna doesn't ask you why. You can see him wondering whether it's all right to ask. Then comes a nod. The space between you by the fire [sad]grows a little wider.[/sad]"}, "effects": [{"type": "set_flag", "flag": "ended_bruna"}, {"type": "favor", "who": "bruna", "add": -10}], "end": true}
+  ],
+  "source": "original"
 }

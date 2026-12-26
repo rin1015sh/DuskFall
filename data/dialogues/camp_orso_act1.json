@@ -2,173 +2,21 @@
   "schema": "dialogue_v1",
   "id": "camp_orso_act1",
   "note_ko": "1막 캠프 대화(오르소).",
-  "companion_talk": {
-    "who": "orso",
-    "requires": [
-      "!act2_started"
-    ],
-    "priority": 10
-  },
-  "speaker": {
-    "ko": "오르소 케인",
-    "en": "Orso Kane"
-  },
+  "companion_talk": {"who": "orso", "requires": ["!act2_started"], "priority": 10},
+  "speaker": {"ko": "오르소 케인", "en": "Orso Kane"},
   "attitude": "friendly",
   "start": "greet",
-  "source": "original",
   "nodes": [
-    {
-      "id": "greet",
-      "text": {
-        "ko": "오르소가 류트 줄을 고르고 있는데, 한 줄은 아무리 고쳐도 늘 반음이 낮습니다. 당신을 보자 얼굴부터 무대에 올라갑니다. 「[grin][shout]자, 손님![/shout] 앉는 건 공짜, 듣는 건 외상, 박수는 선불.[/grin]」",
-        "en": "Orso is tuning his lute, though one string always comes out a half-step flat. The moment he sees you, his face is on stage. \"[grin][shout]Step up, customer![/shout] Sitting's free, listening's on credit, applause is payable in advance.[/grin]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "어디 출신이야?",
-            "en": "Where are you from?"
-          },
-          "goto": "origin"
-        },
-        {
-          "text": {
-            "ko": "굳은 사람 물건 파는 거, 아무렇지도 않아?",
-            "en": "Selling off the frozen's belongings. Doesn't that bother you?"
-          },
-          "goto": "trade"
-        },
-        {
-          "text": {
-            "ko": "(브루나가 오르소를 노려본다)",
-            "en": "(Bruna is glaring at Orso)"
-          },
-          "requires": [
-            "bruna_in_party"
-          ],
-          "goto": "bruna"
-        },
-        {
-          "favor": {"orso": 1},
-          "text": {
-            "ko": "이다 아주머니가 반지를 받았다며.",
-            "en": "I hear Ida got the ring back."
-          },
-          "requires": [
-            "orso_returned_relics"
-          ],
-          "goto": "returned"
-        },
-        {
-          "favor": {"orso": 2},
-          "text": {
-            "ko": "노래 하나 해 줘.",
-            "en": "Sing something."
-          },
-          "goto": "daily"
-        },
-        {
-          "text": {
-            "ko": "쉬어.",
-            "en": "Get some rest."
-          },
-          "goto": "leave"
-        }
-      ]
-    },
-    {
-      "id": "origin",
-      "text": {
-        "ko": "「[grin]칼레단! 큰 해넘이제 날 아침에 엄마랑 대판 싸우고 나왔지. 엄마는 나를 올루네 성가대에 세우고 싶었고, 나는 술집 탁자에 서고 싶었거든. [gold]그날 저녁에 해가 멈췄어.[/gold][/grin]」 신나게 떠들며 줄을 고르던 손이 거기서 멎습니다. 「그 거리 어디에 서 있을 거야, 꽃 들고. 매년 '수집'하면서 조금씩 그쪽으로 가는데, [fade]15년째 도착을 못 했네.[/fade]」",
-        "en": "\"[grin]Calledan! Walked out on the morning of the Great Sunset after a blazing row with my mother. She wanted me standing in Olune's choir, I wanted to be standing on a tavern table. [gold]That evening the sun stopped.[/gold][/grin]\" He has been tuning away merrily as he talked, and that's where his hand goes still. \"She'll be somewhere on that street, holding a flower. Every year I 'collect' my way a bit closer. [fade]Fifteen years, and I still haven't arrived.[/fade]\""
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "orso_told_mother"
-        }
-      ],
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "trade",
-      "text": {
-        "ko": "「[grin]죽은 게 아니라 멈춘 거고, 멈춘 손님은 반지를 안 껴. 양쪽 다 손해 없는 거래지![/grin]」 오르소가 두 팔을 활짝 벌리고 박수를 기다립니다. 물론 박수는 나오지 않습니다. 「[tired]…백 번쯤 한 대사인데 객석이 늘 이래. 하긴, 내 귀에도 별로야.[/tired]」",
-        "en": "\"[grin]They're not dead, they're stopped, and a stopped customer has no use for rings. A deal where nobody loses![/grin]\" Orso throws his arms wide and waits for the applause. There isn't any, of course. \"[tired]...I've done that line a hundred times and the house is always like this. Can't blame them. I don't buy it either.[/tired]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "bruna",
-      "text": {
-        "ko": "브루나가 아까부터 오르소의 손을 노려보다가 기어이 한마디 합니다. 브루나: 「[angry]그 손으로 무덤 파 본 적은 있어요?[/angry]」 오르소: 「[grin]무덤엔 손님이 없어. 다들 서 있잖아.[/grin]」 브루나: 「그게 더 나쁜 거잖아요, [shake]이런 염—[/shake] 아니, 됐어요.」",
-        "en": "Bruna has been glaring at Orso's hands for a while, and finally he comes out with it. Bruna: \"[angry]Ever dug a grave with those hands?[/angry]\" Orso: \"[grin]No customers in graves. They're all standing up.[/grin]\" Bruna: \"That's worse, [shake]you piece of sh—[/shake] no. Never mind.\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "returned",
-      "text": {
-        "ko": "「[smile]받더니 울더라. 돈 받을 때보다 기분이 이상한데, 좋은 쪽으로 이상해. 이거 어디 적어 둬. 오르소 케인, 물건을 공짜로 돌려줌. 초연이야.[/smile]」",
-        "en": "\"[smile]She took it and cried. Felt stranger than getting paid, but the good kind of strange. Write it down somewhere: Orso Kane, gave goods back free of charge. World premiere.[/smile]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "daily",
-      "text": {
-        "ko": "「[grin]유료야! 첫 곡은 외상, 둘째 곡부터는 이자. 장례식 노래만 빼고 다 돼. 그건 내 손님들이 싫어하셔.[/grin]」",
-        "en": "\"[grin]That's extra! First song on credit, interest from the second. Anything you like but funeral songs. My customers don't care for those.[/grin]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "leave",
-      "text": {
-        "ko": "「[grin]잘 자, 동업자. 내 짐은 뒤지지 말고. 아무것도 없어. 정말 없다니까?[/grin]」",
-        "en": "\"[grin]Night, partner. Don't go through my pack. There's nothing in it. No, really, there isn't.[/grin]\""
-      },
-      "end": true
-    }
-  ]
+    {"id": "greet", "text": {"ko": "오르소가 류트 줄을 고르고 있는데, 한 줄은 아무리 고쳐도 늘 반음이 낮습니다. 당신을 보자 얼굴부터 무대에 올라갑니다. 「[grin][shout]자, 손님![/shout] 앉는 건 공짜, 듣는 건 외상, 박수는 선불.[/grin]」", "en": "Orso is tuning his lute, though one string always comes out a half-step flat. The moment he sees you, his face is on stage. \"[grin][shout]Step up, customer![/shout] Sitting's free, listening's on credit, applause is payable in advance.[/grin]\""}, "options": [{"text": {"ko": "(가까이 다가간다)", "en": "(Move close to him)"}, "requires": ["love:orso"], "goto": "close"}, {"text": {"ko": "어디 출신이야?", "en": "Where are you from?"}, "goto": "origin"}, {"text": {"ko": "굳은 사람 물건 파는 거, 아무렇지도 않아?", "en": "Selling off the frozen's belongings. Doesn't that bother you?"}, "goto": "trade"}, {"text": {"ko": "(브루나가 오르소를 노려본다)", "en": "(Bruna is glaring at Orso)"}, "requires": ["bruna_in_party"], "goto": "bruna"}, {"favor": {"orso": 1}, "text": {"ko": "이다 아주머니가 반지를 받았다며.", "en": "I hear Ida got the ring back."}, "requires": ["orso_returned_relics"], "goto": "returned"}, {"favor": {"orso": 2}, "text": {"ko": "노래 하나 해 줘.", "en": "Sing something."}, "goto": "daily"}, {"text": {"ko": "쉬어.", "en": "Get some rest."}, "goto": "leave"}]},
+    {"id": "origin", "text": {"ko": "「[grin]칼레단! 큰 해넘이제 날 아침에 엄마랑 대판 싸우고 나왔지. 엄마는 나를 올루네 성가대에 세우고 싶었고, 나는 술집 탁자에 서고 싶었거든. [gold]그날 저녁에 해가 멈췄어.[/gold][/grin]」 신나게 떠들며 줄을 고르던 손이 거기서 멎습니다. 「그 거리 어디에 서 있을 거야, 꽃 들고. 매년 '수집'하면서 조금씩 그쪽으로 가는데, [fade]15년째 도착을 못 했네.[/fade]」", "en": "\"[grin]Calledan! Walked out on the morning of the Great Sunset after a blazing row with my mother. She wanted me standing in Olune's choir, I wanted to be standing on a tavern table. [gold]That evening the sun stopped.[/gold][/grin]\" He has been tuning away merrily as he talked, and that's where his hand goes still. \"She'll be somewhere on that street, holding a flower. Every year I 'collect' my way a bit closer. [fade]Fifteen years, and I still haven't arrived.[/fade]\""}, "effects": [{"type": "set_flag", "flag": "orso_told_mother"}], "options": [{"text": {"ko": "…", "en": "..."}, "goto": "greet"}]},
+    {"id": "trade", "text": {"ko": "「[grin]죽은 게 아니라 멈춘 거고, 멈춘 손님은 반지를 안 껴. 양쪽 다 손해 없는 거래지![/grin]」 오르소가 두 팔을 활짝 벌리고 박수를 기다립니다. 물론 박수는 나오지 않습니다. 「[tired]…백 번쯤 한 대사인데 객석이 늘 이래. 하긴, 내 귀에도 별로야.[/tired]」", "en": "\"[grin]They're not dead, they're stopped, and a stopped customer has no use for rings. A deal where nobody loses![/grin]\" Orso throws his arms wide and waits for the applause. There isn't any, of course. \"[tired]...I've done that line a hundred times and the house is always like this. Can't blame them. I don't buy it either.[/tired]\""}, "options": [{"text": {"ko": "…", "en": "..."}, "goto": "greet"}]},
+    {"id": "bruna", "text": {"ko": "브루나가 아까부터 오르소의 손을 노려보다가 기어이 한마디 합니다. 브루나: 「[angry]그 손으로 무덤 파 본 적은 있어요?[/angry]」 오르소: 「[grin]무덤엔 손님이 없어. 다들 서 있잖아.[/grin]」 브루나: 「그게 더 나쁜 거잖아요, [shake]이런 염—[/shake] 아니, 됐어요.」", "en": "Bruna has been glaring at Orso's hands for a while, and finally he comes out with it. Bruna: \"[angry]Ever dug a grave with those hands?[/angry]\" Orso: \"[grin]No customers in graves. They're all standing up.[/grin]\" Bruna: \"That's worse, [shake]you piece of sh—[/shake] no. Never mind.\""}, "options": [{"text": {"ko": "…", "en": "..."}, "goto": "greet"}]},
+    {"id": "returned", "text": {"ko": "「[smile]받더니 울더라. 돈 받을 때보다 기분이 이상한데, 좋은 쪽으로 이상해. 이거 어디 적어 둬. 오르소 케인, 물건을 공짜로 돌려줌. 초연이야.[/smile]」", "en": "\"[smile]She took it and cried. Felt stranger than getting paid, but the good kind of strange. Write it down somewhere: Orso Kane, gave goods back free of charge. World premiere.[/smile]\""}, "options": [{"text": {"ko": "…", "en": "..."}, "goto": "greet"}]},
+    {"id": "daily", "text": {"ko": "「[grin]유료야! 첫 곡은 외상, 둘째 곡부터는 이자. 장례식 노래만 빼고 다 돼. 그건 내 손님들이 싫어하셔.[/grin]」", "en": "\"[grin]That's extra! First song on credit, interest from the second. Anything you like but funeral songs. My customers don't care for those.[/grin]\""}, "options": [{"text": {"ko": "…", "en": "..."}, "goto": "greet"}]},
+    {"id": "leave", "text": {"ko": "「[grin]잘 자, 동업자. 내 짐은 뒤지지 말고. 아무것도 없어. 정말 없다니까?[/grin]」", "en": "\"[grin]Night, partner. Don't go through my pack. There's nothing in it. No, really, there isn't.[/grin]\""}, "end": true},
+    {"id": "close", "text": {"ko": "오르소가 류트로 당신의 발소리를 흉내 냅니다. 「[grin]네 등장 음악이야. 저작권은 우리 둘 거.[/grin]」 그가 마지막 음을 치는 대신 당신을 끌어당깁니다.", "en": "Orso imitates your footsteps on the lute. \"[grin]That's your entrance music. We own the rights together.[/grin]\" Instead of playing the last note, he pulls you close."}, "options": [{"text": {"ko": "(그대로 조금 더 있는다)", "en": "(Stay like this a little longer)"}, "goto": "close_stay"}, {"text": {"ko": "…할 말이 있어요. 우리, 그만해요.", "en": "...I have to tell you something. I think we should end this."}, "goto": "close_end"}]},
+    {"id": "close_stay", "text": {"ko": "모닥불이 한 번 무너졌다가 다시 자리를 잡습니다. 아무도 두 사람을 부르지 않습니다.", "en": "The fire collapses once and settles again. No one calls for either of you."}, "end": true},
+    {"id": "close_end", "text": {"ko": "오르소는 까닭을 묻지 않습니다. 물어도 되는지 한참 생각하는 얼굴입니다. 그러고는 고개를 끄덕입니다. 모닥불 곁의 자리가 [sad]한 뼘 넓어집니다.[/sad]", "en": "Orso doesn't ask you why. You can see him wondering whether it's all right to ask. Then comes a nod. The space between you by the fire [sad]grows a little wider.[/sad]"}, "effects": [{"type": "set_flag", "flag": "ended_orso"}, {"type": "favor", "who": "orso", "add": -10}], "end": true}
+  ],
+  "source": "original"
 }

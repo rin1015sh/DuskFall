@@ -253,3 +253,8 @@
 - 여는 길: 대화 데이터 `table: <id>`면 '한 판 둘래?'가 저절로 붙고(Dialogue.TABLE_INDEX), 노드 효과 `play_table`로도 연다 → `world["pending_ui"]`. 캠프 동료는 `camp_<이름>`.
 - 판돈 `stakes[{gold, prize, flag, requires}]`. 물건을 따면 `flag`가 켜져 퀘스트로 이어진다.
 - **작은 퀘스트** 대화는 `data/dialogues/sq_*`, 자리는 `tools/maps/small_quests.py`(네 맵, 다시 돌려도 같다). 깃발 머리말: wn(빨간 문)·bt(장화)·bx·rw(상자)·dn(품삯)·lc(마지막 잔). 시험 tests/test_small_quests.gd.
+
+## 동료와의 밤 (2026-12-26 — 결정 rules/changes/5)
+- `bonds.gd`: 곁에 있는 동료(`present`), 연인(`in_love`), 긴 휴식 장면의 상대(`seats`). 깃발 `spark_`·`love_`·`true_`·`ended_`<동료>. 대화 조건 `here:`·`love:<동료>|any|two`, 효과 `love_only`.
+- 긴 휴식 장면 `on_long_rest`에 `who`를 적으면 그 동료가 상대가 되고, 같은 priority면 호감도가 높은 사람부터(rest.gd).
+- 글: `bond_<동료>_1~3`, `bond_two`, `night_tithe`·`night_border`·`night_anchor`, `camp_last_night`의 `<동료>_love`, 캠프 대화의 `close`, 에필로그 단 `love_<동료>`. 시험 tests/test_bonds.gd.

@@ -2,92 +2,18 @@
   "schema": "dialogue_v1",
   "id": "camp_isern_act3",
   "note_ko": "3막 캠프(이세른) — 계산의 방 전.",
-  "companion_talk": {
-    "who": "isern",
-    "requires": [
-      "act3_started"
-    ],
-    "priority": 30
-  },
-  "speaker": {
-    "ko": "이세른 몰라스",
-    "en": "Isern Molas"
-  },
+  "companion_talk": {"who": "isern", "requires": ["act3_started"], "priority": 30},
+  "speaker": {"ko": "이세른 몰라스", "en": "Isern Molas"},
   "attitude": "friendly",
   "start": "greet",
-  "source": "original",
   "nodes": [
-    {
-      "id": "greet",
-      "text": {
-        "ko": "이세른이 분필 하나를 손안에서 굴리고 있습니다. 무언가 쓰려는 것은 아니고, 손이 가만있지를 못하는 모양입니다.",
-        "en": "Isern is rolling a stick of chalk around in her palm. She doesn't seem about to write anything. Her hand just won't keep still."
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "마렌을 만나면 뭐라고 할 거예요?",
-            "en": "What will you say to Maren when you see him?"
-          },
-          "goto": "maren"
-        },
-        {
-          "text": {
-            "ko": "분필은 왜 들고 있어요?",
-            "en": "Why the chalk?"
-          },
-          "goto": "chalk"
-        },
-        {
-          "text": {
-            "ko": "쉬어요.",
-            "en": "Rest."
-          },
-          "goto": "leave"
-        }
-      ]
-    },
-    {
-      "id": "maren",
-      "text": {
-        "ko": "「'고맙다'부터 하려고 연습하고 있어요. 그래도 그 사람은 분명히 순서가 틀렸다고, 미안하다가 먼저라고 할 거예요. 내 순서를 고치는 사람은 늘 그 사람이었으니까요.」",
-        "en": "\"I'm practising 'thank you', and I mean to begin with it. He'll certainly tell me the order is wrong and that sorry comes first. It was always Maren who corrected my order.\""
-      }, "says": [{"requires": ["isern_memory_restored"], "text": {"ko": "「'고맙다'부터. 연습했어. 그 애는 순서가 틀렸다고 하겠지. 미안하다가 먼저라고.」 이세른의 손안에서 분필이 한 바퀴 돕니다. 「맞는 말이라서 더 싫어.」", "en": "\"'Thank you' first. I've practised. He'll say the order's wrong. Sorry comes first.\" The chalk makes one full turn in Isern's palm. \"He'll be right, which is worse.\""}}],
-      "options": [
-        {
-          "favor": {"isern": 2},
-          "text": {
-            "ko": "틀리면 고쳐 달라고 해요.",
-            "en": "Then let him correct you."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "chalk",
-      "text": {
-        "ko": "「15년 전의 식을 고치려면 지워지는 것으로 써야 해요. 잉크로 쓴 건 지울 수 없으니까요.」 이세른이 손끝에 묻은 하얀 가루를 가만히 들여다봅니다. 「…사람도 그런지는 아직 증명하지 못했어요.」",
-        "en": "\"To correct an equation fifteen years old, one has to write in something that rubs out. Ink can't be erased.\" Isern studies the white dust on her fingertips. \"...Whether that holds for people, I haven't yet been able to prove.\""
-      }, "says": [{"requires": ["isern_memory_restored"], "text": {"ko": "「[stern]내 식을 고치러 가니까. 지워지는 걸로 써야지. 잉크로 썼다가 15년이 갔어.[/stern]」 이세른이 손끝에 묻은 가루를 탁탁 털어 냅니다. 「…사람도 고쳐지는지는 몰라. [b]증명 안 됐어.[/b]」", "en": "\"[stern]I'm going to correct my own equation. You use something that rubs out. I used ink, and it cost fifteen years.[/stern]\" Isern slaps the dust off her fingertips. \"...Whether people can be corrected, I don't know. [b]Not proven.[/b]\""}}],
-      "options": [
-        {
-          "favor": {"isern": 2},
-          "text": {
-            "ko": "못 지우면 옆에 이어 써요.",
-            "en": "If it won't rub out, write on beside it."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "leave",
-      "text": {
-        "ko": "내내 구르던 분필이 이세른의 손안에서 멈춥니다. 쉬라는 말은 들은 모양입니다.",
-        "en": "The chalk finally stops rolling in Isern's hand. It seems she heard you, at least."
-      },
-      "end": true
-    }
-  ]
+    {"id": "greet", "text": {"ko": "이세른이 분필 하나를 손안에서 굴리고 있습니다. 무언가 쓰려는 것은 아니고, 손이 가만있지를 못하는 모양입니다.", "en": "Isern is rolling a stick of chalk around in her palm. She doesn't seem about to write anything. Her hand just won't keep still."}, "options": [{"text": {"ko": "(가까이 다가간다)", "en": "(Move close to her)"}, "requires": ["love:isern"], "goto": "close"}, {"text": {"ko": "마렌을 만나면 뭐라고 할 거예요?", "en": "What will you say to Maren when you see him?"}, "goto": "maren"}, {"text": {"ko": "분필은 왜 들고 있어요?", "en": "Why the chalk?"}, "goto": "chalk"}, {"text": {"ko": "쉬어요.", "en": "Rest."}, "goto": "leave"}]},
+    {"id": "maren", "text": {"ko": "「'고맙다'부터 하려고 연습하고 있어요. 그래도 그 사람은 분명히 순서가 틀렸다고, 미안하다가 먼저라고 할 거예요. 내 순서를 고치는 사람은 늘 그 사람이었으니까요.」", "en": "\"I'm practising 'thank you', and I mean to begin with it. He'll certainly tell me the order is wrong and that sorry comes first. It was always Maren who corrected my order.\""}, "says": [{"requires": ["isern_memory_restored"], "text": {"ko": "「'고맙다'부터. 연습했어. 그 애는 순서가 틀렸다고 하겠지. 미안하다가 먼저라고.」 이세른의 손안에서 분필이 한 바퀴 돕니다. 「맞는 말이라서 더 싫어.」", "en": "\"'Thank you' first. I've practised. He'll say the order's wrong. Sorry comes first.\" The chalk makes one full turn in Isern's palm. \"He'll be right, which is worse.\""}}], "options": [{"favor": {"isern": 2}, "text": {"ko": "틀리면 고쳐 달라고 해요.", "en": "Then let him correct you."}, "goto": "greet"}]},
+    {"id": "chalk", "text": {"ko": "「15년 전의 식을 고치려면 지워지는 것으로 써야 해요. 잉크로 쓴 건 지울 수 없으니까요.」 이세른이 손끝에 묻은 하얀 가루를 가만히 들여다봅니다. 「…사람도 그런지는 아직 증명하지 못했어요.」", "en": "\"To correct an equation fifteen years old, one has to write in something that rubs out. Ink can't be erased.\" Isern studies the white dust on her fingertips. \"...Whether that holds for people, I haven't yet been able to prove.\""}, "says": [{"requires": ["isern_memory_restored"], "text": {"ko": "「[stern]내 식을 고치러 가니까. 지워지는 걸로 써야지. 잉크로 썼다가 15년이 갔어.[/stern]」 이세른이 손끝에 묻은 가루를 탁탁 털어 냅니다. 「…사람도 고쳐지는지는 몰라. [b]증명 안 됐어.[/b]」", "en": "\"[stern]I'm going to correct my own equation. You use something that rubs out. I used ink, and it cost fifteen years.[/stern]\" Isern slaps the dust off her fingertips. \"...Whether people can be corrected, I don't know. [b]Not proven.[/b]\""}}], "options": [{"favor": {"isern": 2}, "text": {"ko": "못 지우면 옆에 이어 써요.", "en": "If it won't rub out, write on beside it."}, "goto": "greet"}]},
+    {"id": "leave", "text": {"ko": "내내 구르던 분필이 이세른의 손안에서 멈춥니다. 쉬라는 말은 들은 모양입니다.", "en": "The chalk finally stops rolling in Isern's hand. It seems she heard you, at least."}, "end": true},
+    {"id": "close", "text": {"ko": "이세른이 당신의 맥을 짚습니다. 하나, 둘. 요즘은 늘 셋에서 그만둡니다. 이유를 물으니 [whisper]충분한 표본이라서[/whisper]라고 합니다.", "en": "Isern takes your pulse. One, two. These days she always stops at three. When you ask why, she says it's [whisper]a sufficient sample.[/whisper]"}, "options": [{"text": {"ko": "(그대로 조금 더 있는다)", "en": "(Stay like this a little longer)"}, "goto": "close_stay"}, {"text": {"ko": "…할 말이 있어요. 우리, 그만해요.", "en": "...I have to tell you something. I think we should end this."}, "goto": "close_end"}]},
+    {"id": "close_stay", "text": {"ko": "모닥불이 한 번 무너졌다가 다시 자리를 잡습니다. 아무도 두 사람을 부르지 않습니다.", "en": "The fire collapses once and settles again. No one calls for either of you."}, "end": true},
+    {"id": "close_end", "text": {"ko": "이세른은 까닭을 묻지 않습니다. 물어도 되는지 한참 생각하는 얼굴입니다. 그러고는 고개를 끄덕입니다. 모닥불 곁의 자리가 [sad]한 뼘 넓어집니다.[/sad]", "en": "Isern doesn't ask you why. You can see her wondering whether it's all right to ask. Then comes a nod. The space between you by the fire [sad]grows a little wider.[/sad]"}, "effects": [{"type": "set_flag", "flag": "ended_isern"}, {"type": "favor", "who": "isern", "add": -10}], "end": true}
+  ],
+  "source": "original"
 }

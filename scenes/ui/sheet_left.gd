@@ -3,6 +3,7 @@ extends RefCounted
 ## 능력치(내성 숙련 = 육각 판, 주문 능력 = 별), 덩굴 제목 아래 상태·저항·주목할 만한 특성(아이콘 + 이름, 누르면 살펴보기).
 
 const FavorFeed := preload("res://scenes/ui/favor_feed.gd")
+const Bonds := preload("res://scripts/rules/bonds.gd")
 const S := preload("res://scenes/ui/ui_style.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const Parts := preload("res://scenes/ui/ornate_parts.gd")
@@ -48,7 +49,7 @@ static func build(c: Node, world: Dictionary = {}) -> Control:
 	var lv := _center(_label(" / ".join(parts), 17, S.TEXT, true))
 	v.add_child(lv)
 	if not world.is_empty() and RulesDB.has_entry("regard", str(c.name)):
-		var fb := FavorFeed.bar(FavorFeed.Favor.value(world, str(c.name)))
+		var fb := FavorFeed.bar(FavorFeed.Favor.value(world, str(c.name)), 150.0, Bonds.in_love(world, str(c.name)))
 		fb.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		v.add_child(fb)
 	var note := _story_line(c, world)

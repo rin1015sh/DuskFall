@@ -1,0 +1,20 @@
+{
+  "schema": "dialogue_v1",
+  "id": "bond_bruna_3",
+  "note_ko": "동료와의 밤 3 — 고비. 그 사람의 이야기가 갈린 뒤. 연인이면 true_/ended_, 아니면 벗으로.",
+  "on_long_rest": {"requires": ["bond_bruna_2", "bruna_goddess_released|bruna_mantle_taken|bruna_voice_embraced", "!bond_bruna_3"], "who": "bruna", "priority": 8},
+  "companion_talk": {"who": "bruna", "requires": ["bond_bruna_2", "bruna_goddess_released|bruna_mantle_taken|bruna_voice_embraced", "!bond_bruna_3"], "priority": 60},
+  "starts": [{"requires": ["love:bruna"], "node": "love"}],
+  "speaker": {"ko": "브루나", "en": "Bruna"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "브루나가 빈 하늘을 보고 있습니다. 「이십 년을 누가 듣고 있다고 생각하고 살았어요. 근데 이제 아니까요. 그 자리에 아무도 없거나, [sad]아니면 내가 있거나.[/sad] 그럼 난 누구한테 투덜대죠?」", "en": "Bruna is looking up at the empty sky. \"For twenty years, I lived as though someone was listening. Now I know better. There's nobody in that seat, or else [sad]I'm the one in it.[/sad] So who am I supposed to grumble to?\""}, "options": [{"text": {"ko": "나한테요. 대답도 해 줄게요.", "en": "To me. I'll even answer."}, "goto": "pal"}, {"text": {"ko": "(곁에서 같이 하늘을 본다)", "en": "(Look at the sky with him)"}, "goto": "off"}]},
+    {"id": "pal", "text": {"ko": "「[smile]와, 대답하는 신은 처음이네.[/smile]」 브루나는 그 자리에서 신발이 아프다, 죽이 묽다, 비가 온다고 투덜댑니다. 비는 오지 않습니다. 당신은 하나하나 대답해 줍니다.", "en": "\"[smile]Well! I've never had one that answers.[/smile]\" Bruna complains to you on the spot that his shoes pinch, the porridge is thin, and it's raining. It isn't raining. You answer every one."}, "effects": [{"type": "set_flag", "flag": "bond_bruna_3"}, {"type": "favor", "who": "bruna", "add": 4}], "end": true},
+    {"id": "off", "text": {"ko": "별은 없습니다. 브루나가 작게 콧노래를 부릅니다. 장례 때 부르는 노래인데 어쩐지 자장가 같습니다.", "en": "There aren't any stars. Bruna hums quietly. It's a song for funerals, but somehow it sounds like a lullaby."}, "effects": [{"type": "set_flag", "flag": "bond_bruna_3"}], "end": true},
+    {"id": "love", "text": {"ko": "브루나가 손을 불빛에 뒤집어 봅니다. 「나는 끝을 맡은 사람이에요. 그건 신이 있든 없든 안 바뀌더라고. 언젠가 당신 이름도 내가 읽을지 몰라요.」 그가 당신을 봅니다. 「[tremble]그 생각만 하면 도망가고 싶어. 근데 도망가면 아침을 못 먹잖아.[/tremble] 나랑 있어 줄 거예요? 끝까지?」", "en": "Bruna turns his hands over in the firelight. \"Endings are my job. That hasn't changed, god or no god. Someday I might be the one who reads your name.\" He looks at you. \"[tremble]Every time I think of it, I want to run. But if I run, I'd miss breakfast.[/tremble] Will you stay with me? To the end?\""}, "options": [{"text": {"ko": "끝은 당신이 잘하니까 맡길게요. 그 전까지는 나한테 맡겨요.", "en": "You're good at endings, so I'll leave that to you. Leave everything before it to me."}, "goto": "good"}, {"text": {"ko": "그 약속은 못 하겠어요. 우리 여기까지 해요.", "en": "I can't make that promise. Let's stop here."}, "goto": "over"}]},
+    {"id": "good", "text": {"ko": "브루나가 이름의 책을 꺼내 맨 뒷장을 펼칩니다. 빈 줄 둘을 자로 대고 긋습니다. 「[smile]당신 거, 내 거. 붙여 놨어요. 아주 [b]한참[/b] 뒤에 쓸 거예요.[/smile]」 그러고는 책을 깔고 앉습니다.", "en": "Bruna gets out the book of names and opens it to the very last page. He rules two empty lines. \"[smile]Yours, and mine. I put them next to each other. We won't be needing them for a [b]very[/b] long time.[/smile]\" Then he sits on the book."}, "effects": [{"type": "set_flag", "flag": "bond_bruna_3"}, {"type": "set_flag", "flag": "true_bruna"}, {"type": "favor", "who": "bruna", "add": 8}], "end": true},
+    {"id": "over", "text": {"ko": "「…네.」 브루나가 종의 추를 엄지로 누릅니다. 「[sad]제가요, 작별 인사는 잘하거든요. 직업이니까. 근데 산 사람한테 하는 건… 이게 처음이네.[/sad] 고마웠어요.」", "en": "\"...All right.\" Bruna presses his thumb against the clapper of his bell. \"[sad]I'm good at goodbyes, you know. It's my job. But I've never had to say one to somebody who's alive... until now.[/sad] Thank you for everything.\""}, "effects": [{"type": "set_flag", "flag": "bond_bruna_3"}, {"type": "set_flag", "flag": "ended_bruna"}, {"type": "favor", "who": "bruna", "add": -10}], "end": true}
+  ],
+  "source": "original"
+}

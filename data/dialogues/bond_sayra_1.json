@@ -1,0 +1,18 @@
+{
+  "schema": "dialogue_v1",
+  "id": "bond_sayra_1",
+  "note_ko": "동료와의 밤 1 — 눈치채기. 마음을 비치면 spark_. tools 없이 data에서 고친다.",
+  "on_long_rest": {"requires": ["favor:sayra_15", "!bond_sayra_1"], "who": "sayra", "priority": 8},
+  "companion_talk": {"who": "sayra", "requires": ["favor:sayra_15", "!bond_sayra_1"], "priority": 60},
+  "speaker": {"ko": "사이라", "en": "Sayra"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "보초를 서던 사이라가 바위 옆자리를 턱으로 가리킵니다. 「앉든가. …여기서 보면, 네 모포가 제일 잘 보여.」 잠깐 말이 끊깁니다. 「지키기 좋다고. 그 얘기야.」", "en": "Sayra is on watch. She jerks her chin at the spot beside her on the rock. \"Sit, if you want. ...You get the best view of your blanket from here.\" She pauses. \"For keeping watch. That's all I mean.\""}, "options": [{"text": {"ko": "밤마다 나를 보고 있었어요?", "en": "You've been watching me every night?"}, "goto": "ask"}, {"text": {"ko": "오늘은 여기서 같이 지켜요. 가까운 데서 봐도 돼요.", "en": "Let me keep watch with you. You can look from close up."}, "goto": "spark"}, {"text": {"ko": "그럼 내일은 내가 당신 모포를 볼게요.", "en": "Then tomorrow, I'll watch yours."}, "goto": "pal"}, {"text": {"ko": "그건 좀 불편해요.", "en": "That makes me uncomfortable."}, "goto": "off"}]},
+    {"id": "ask", "text": {"ko": "「아니. 가끔.」 사이라가 장갑을 고쳐 낍니다. 「너 잘 때 손을 펴고 자더라. 난 주먹 쥐고 자는데. …부러워서 본 거야. [whisper]처음엔.[/whisper]」", "en": "\"No. Sometimes.\" Sayra tugs at her glove. \"You sleep with your hands open. I sleep with mine in fists. ...I was jealous, that's why I looked. [whisper]At first.[/whisper]\""}, "options": [{"text": {"ko": "오늘은 여기서 같이 지켜요. 가까운 데서 봐도 돼요.", "en": "Let me keep watch with you. You can look from close up."}, "goto": "spark"}, {"text": {"ko": "그럼 내일은 내가 당신 모포를 볼게요.", "en": "Then tomorrow, I'll watch yours."}, "goto": "pal"}, {"text": {"ko": "그건 좀 불편해요.", "en": "That makes me uncomfortable."}, "goto": "off"}]},
+    {"id": "spark", "text": {"ko": "사이라가 화살을 한 대 떨어뜨립니다. 줍지 않습니다. 「…가까우면, 조준이 안 돼.」 그러면서도 비켜나지는 않습니다. 어깨가 닿은 채로, 두 사람은 아무것도 없는 언덕을 아주 열심히 봅니다.", "en": "Sayra drops an arrow. She doesn't pick it up. \"...Can't aim when it's this close.\" But she doesn't move away. With your shoulders touching, the two of you watch a completely empty hill with great dedication."}, "effects": [{"type": "set_flag", "flag": "bond_sayra_1"}, {"type": "set_flag", "flag": "spark_sayra"}, {"type": "favor", "who": "sayra", "add": 4}], "end": true},
+    {"id": "pal", "text": {"ko": "「…내가 자는 걸?」 사이라가 그 생각을 이리저리 굴려 봅니다. 「[smile]이상하네. 근데 싫진… 않아.[/smile]」", "en": "\"...While I sleep?\" Sayra turns the idea over a few times. \"[smile]Weird. But I don't... hate it.[/smile]\""}, "effects": [{"type": "set_flag", "flag": "bond_sayra_1"}, {"type": "favor", "who": "sayra", "add": 3}], "end": true},
+    {"id": "off", "text": {"ko": "「알았어.」 사이라가 바로 돌아앉습니다. 그날부터 그의 바위는 다른 쪽을 향합니다. 변명은 하지 않습니다.", "en": "\"Got it.\" Sayra turns around right away. From that night on, she sits facing the other way. She doesn't make excuses."}, "effects": [{"type": "set_flag", "flag": "bond_sayra_1"}], "end": true}
+  ],
+  "source": "original"
+}

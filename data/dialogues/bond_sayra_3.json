@@ -1,0 +1,20 @@
+{
+  "schema": "dialogue_v1",
+  "id": "bond_sayra_3",
+  "note_ko": "동료와의 밤 3 — 고비. 그 사람의 이야기가 갈린 뒤. 연인이면 true_/ended_, 아니면 벗으로.",
+  "on_long_rest": {"requires": ["bond_sayra_2", "sayra_let_go_revealed|sayra_forgiven|sayra_exiled|sayra_marok_accepts|sayra_confessed_player|sayra_confessed_torvan", "!bond_sayra_3"], "who": "sayra", "priority": 8},
+  "companion_talk": {"who": "sayra", "requires": ["bond_sayra_2", "sayra_let_go_revealed|sayra_forgiven|sayra_exiled|sayra_marok_accepts|sayra_confessed_player|sayra_confessed_torvan", "!bond_sayra_3"], "priority": 60},
+  "starts": [{"requires": ["love:sayra"], "node": "love"}],
+  "speaker": {"ko": "사이라", "en": "Sayra"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "사이라가 장갑을 벗어 불가에 널어 두었습니다. 「말하고 나면, 손이 가벼울 줄 알았는데. [sad]똑같이 무거워. 근데… 이제 왜 무거운지는 알아.[/sad]」", "en": "Sayra has taken off her glove and laid it by the fire to dry. \"I thought my hand would feel lighter once I said it. [sad]It weighs the same. But... at least now I know why it's heavy.[/sad]\""}, "options": [{"text": {"ko": "무거우면 한쪽은 내가 들게요.", "en": "If it's heavy, I'll carry one side."}, "goto": "pal"}, {"text": {"ko": "(장갑이 마를 때까지 같이 기다린다)", "en": "(Wait with her until the glove dries)"}, "goto": "off"}]},
+    {"id": "pal", "text": {"ko": "「[smile]…손을 어떻게 나눠 들어.[/smile]」 사이라가 핀잔을 주면서 손을 내밉니다. 당신은 받칩니다. 정말로 조금 무겁습니다.", "en": "\"[smile]...How do you split a hand?[/smile]\" She scoffs, but she holds it out. You put yours underneath. It really is a little heavy."}, "effects": [{"type": "set_flag", "flag": "bond_sayra_3"}, {"type": "favor", "who": "sayra", "add": 4}], "end": true},
+    {"id": "off", "text": {"ko": "장갑은 진작에 말랐습니다. 둘 다 그 이야기를 하지 않습니다.", "en": "The glove has been dry for some time. Neither of you mentions it."}, "effects": [{"type": "set_flag", "flag": "bond_sayra_3"}], "end": true},
+    {"id": "love", "text": {"ko": "사이라가 짐을 꾸려 놓았습니다. 떠나지는 않고, 짐 옆에 앉아 있습니다. 「나 같은 거 옆에 있으면… 너도 놓칠지 몰라. 내가. 문이 닫히는데, 틈이 한 사람 치밖에 없으면.」 그가 당신을 못 봅니다. 「[tremble]그때 내가 또 놓으면, 어떡해?[/tremble]」", "en": "Sayra has packed her things. She hasn't left. She's just sitting beside the pack. \"If you stick with someone like me... I might lose you, too. If a door's closing, and there's only room for one.\" She can't look at you. \"[tremble]What if I let go again?[/tremble]\""}, "options": [{"text": {"ko": "그럼 내가 안 놓을게요. 둘 중 하나만 안 놓으면 돼요.", "en": "Then I won't let go. It only takes one of us."}, "goto": "good"}, {"text": {"ko": "당신은 먼저 자기 손부터 잡아야 할 것 같아요.", "en": "I think you need to hold your own hand first."}, "goto": "over"}]},
+    {"id": "good", "text": {"ko": "사이라가 그 말을 입속으로 되풀이합니다. 둘 중 하나만. 그러더니 짐을 풉니다. 하나씩, 제자리에. 「…그 생각을, 왜 못 했지. [slow]열다섯 해 동안.[/slow]」 마지막으로 꺼낸 것은 장갑입니다. 그는 왼쪽 것을 [smile]당신에게 줍니다.[/smile]", "en": "Sayra repeats it under her breath. It only takes one of us. Then she unpacks her things, one at a time, and puts them back where they were. \"...Why did I never think of that? [slow]In fifteen years.[/slow]\" The last things out are her gloves. She [smile]gives you[/smile] the left one."}, "effects": [{"type": "set_flag", "flag": "bond_sayra_3"}, {"type": "set_flag", "flag": "true_sayra"}, {"type": "favor", "who": "sayra", "add": 8}], "end": true},
+    {"id": "over", "text": {"ko": "「…응. 맞아. 맞는 말이야.」 사이라가 짐을 어깨에 멥니다. 멀리 가지는 않습니다. 보초 서는 바위까지입니다. 「[sad]그래도 밤엔 볼 거야. 지키기 좋으니까. …그 얘기야.[/sad]」", "en": "\"...Yeah. You're right. That's right.\" Sayra shoulders her pack. She doesn't go far. Only to the rock where she keeps watch. \"[sad]I'll still look, at night. It's a good spot for keeping watch. ...That's all I mean.[/sad]\""}, "effects": [{"type": "set_flag", "flag": "bond_sayra_3"}, {"type": "set_flag", "flag": "ended_sayra"}, {"type": "favor", "who": "sayra", "add": -10}], "end": true}
+  ],
+  "source": "original"
+}

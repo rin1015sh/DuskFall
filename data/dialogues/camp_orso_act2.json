@@ -2,175 +2,21 @@
   "schema": "dialogue_v1",
   "id": "camp_orso_act2",
   "note_ko": "2막 캠프 대화(오르소). '그 밤' = [C-오르소-2] 직후.",
-  "companion_talk": {
-    "who": "orso",
-    "requires": [
-      "act2_started",
-      "!act3_started"
-    ],
-    "priority": 20
-  },
-  "speaker": {
-    "ko": "오르소 케인",
-    "en": "Orso Kane"
-  },
+  "companion_talk": {"who": "orso", "requires": ["act2_started", "!act3_started"], "priority": 20},
+  "speaker": {"ko": "오르소 케인", "en": "Orso Kane"},
   "attitude": "friendly",
   "start": "greet",
-  "source": "original",
   "nodes": [
-    {
-      "id": "greet",
-      "text": {
-        "ko": "오르소가 류트를 무릎에 올려놓고도 치지 않습니다. 이 사람이 이렇게 조용한 것은 드문 일입니다.",
-        "en": "Orso has his lute on his knee, but he isn't playing it. You don't often find him this quiet."
-      },
-      "options": [
-        {
-          "favor": {"orso": 1},
-          "text": {
-            "ko": "엄마가 준 방울을 내줬네.",
-            "en": "You gave away your mother's bell."
-          },
-          "requires": [
-            "orso_confessed"
-          ],
-          "goto": "confessed"
-        },
-        {
-          "favor": {"orso": -1},
-          "text": {
-            "ko": "거짓말, 잘하던데.",
-            "en": "You lied well back there."
-          },
-          "requires": [
-            "orso_lied"
-          ],
-          "goto": "lied"
-        },
-        {
-          "favor": {"orso": -1},
-          "text": {
-            "ko": "금화로 끝냈네.",
-            "en": "So gold settled it."
-          },
-          "requires": [
-            "orso_paid_off"
-          ],
-          "goto": "paid"
-        },
-        {
-          "text": {
-            "ko": "창고에서 챙긴 거, 후회 안 해?",
-            "en": "No regrets about what you took from the storeroom?"
-          },
-          "requires": [
-            "orso_took_loot"
-          ],
-          "goto": "took"
-        },
-        {
-          "text": {
-            "ko": "수도가 가까워지네.",
-            "en": "The capital's getting close."
-          },
-          "goto": "daily"
-        },
-        {
-          "text": {
-            "ko": "쉬어.",
-            "en": "Get some rest."
-          },
-          "goto": "leave"
-        }
-      ]
-    },
-    {
-      "id": "confessed",
-      "text": {
-        "ko": "「[smile]열여섯 살 생일에 엄마가 달아 준 거야. 노래하는 놈은 목에 방울 하나쯤 있어야 한다고, 성가대 종 대신이라고. 15년 동안 별걸 다 팔았는데 그거 하나는 안 팔았거든.[/smile]」 오르소의 손이 목으로 올라가지만, 만져 볼 방울이 이제 거기 없습니다. 「[sad][slow]…가볍네.[/slow] 이상하게.[/sad]」",
-        "en": "\"[smile]Mother hung it on me when I turned sixteen. Said a singer ought to have a bell at his throat, since he wouldn't have the choir's. Fifteen years I've sold every damn thing, and I never sold that.[/smile]\" Orso's hand goes up to his neck, but the bell isn't there to touch anymore. \"[sad][slow]...It's light.[/slow] Funny.[/sad]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "lied",
-      "text": {
-        "ko": "「[grin]그럼, 본업인데! 표정 좋고, 박자 좋고.[/grin]」 오르소가 웃으며 류트 줄 하나를 눌렀다 놓는데, 소리가 가라앉도록 다음 농담이 나오지 않습니다. 「…그 사람이 '노래는 좋았다'고 전해 달라잖아. 내 거짓말은 벌써 잊었는데 [fade]그 말이 안 잊혀.[/fade]」",
-        "en": "\"[grin]Of course I did, it's my trade! Good face, good timing.[/grin]\" Orso grins, presses a string and lets it go, and the note dies away without another joke to follow it. \"...He said to tell the singer the song was good. I've already forgotten my lie. [fade]I can't forget that.[/fade]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "paid",
-      "text": {
-        "ko": "「[proud]끝내긴. 돈은 외상을 미루는 거야. 장사꾼이 그걸 모를까 봐? 그 여자는 금화를 쥐고 몇 년을 더 서 있을 거고, 이자는 나한테 붙겠지.[/proud]」",
-        "en": "\"[proud]Settled, nothing. Money only puts off the debt, and you think a merchant doesn't know that? She'll stand there holding that gold for years yet, and the interest comes to me.[/proud]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "took",
-      "text": {
-        "ko": "「[wary]반은 팔았고 반은 가방에 있어. 값이 안 맞아서 그래, 값이.[/wary]」 오르소가 가방을 발로 슬쩍 밀어 놓습니다. 곁에 두기 싫은 눈치입니다. 「털실 모자는 내 손으로 도로 놓고 왔잖아. 장사꾼이 왜 그랬을까.」",
-        "en": "\"[wary]Sold half, and the other half's in my pack. The price wasn't right, that's all, the price.[/wary]\" Orso nudges the pack away with his foot, as if he'd rather not have it near him. \"That knitted cap, though, I put back with my own hand. Now why would a merchant do that?\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "daily",
-      "text": {
-        "ko": "「[grin]그러게! 매년 찔끔찔끔 가던 길을 이번엔 한 번에 가네. 뭐라고 하지? '나 왔어'? 15년 늦었으니까 꽃이라도… 아니다, [fade]꽃은 엄마가 들고 있지.[/fade][/grin]」",
-        "en": "\"[grin]I know! Every year I crept a little closer, and now it's all in one go. What do I say? 'I'm home'? Fifteen years late, I should bring flowers at least... no. [fade]She's the one holding the flower.[/fade][/grin]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "leave",
-      "text": {
-        "ko": "「잘 자, 동업자.」",
-        "en": "\"Night, partner.\""
-      },
-      "end": true
-    }
-  ]
+    {"id": "greet", "text": {"ko": "오르소가 류트를 무릎에 올려놓고도 치지 않습니다. 이 사람이 이렇게 조용한 것은 드문 일입니다.", "en": "Orso has his lute on his knee, but he isn't playing it. You don't often find him this quiet."}, "options": [{"text": {"ko": "(가까이 다가간다)", "en": "(Move close to him)"}, "requires": ["love:orso"], "goto": "close"}, {"favor": {"orso": 1}, "text": {"ko": "엄마가 준 방울을 내줬네.", "en": "You gave away your mother's bell."}, "requires": ["orso_confessed"], "goto": "confessed"}, {"favor": {"orso": -1}, "text": {"ko": "거짓말, 잘하던데.", "en": "You lied well back there."}, "requires": ["orso_lied"], "goto": "lied"}, {"favor": {"orso": -1}, "text": {"ko": "금화로 끝냈네.", "en": "So gold settled it."}, "requires": ["orso_paid_off"], "goto": "paid"}, {"text": {"ko": "창고에서 챙긴 거, 후회 안 해?", "en": "No regrets about what you took from the storeroom?"}, "requires": ["orso_took_loot"], "goto": "took"}, {"text": {"ko": "수도가 가까워지네.", "en": "The capital's getting close."}, "goto": "daily"}, {"text": {"ko": "쉬어.", "en": "Get some rest."}, "goto": "leave"}]},
+    {"id": "confessed", "text": {"ko": "「[smile]열여섯 살 생일에 엄마가 달아 준 거야. 노래하는 놈은 목에 방울 하나쯤 있어야 한다고, 성가대 종 대신이라고. 15년 동안 별걸 다 팔았는데 그거 하나는 안 팔았거든.[/smile]」 오르소의 손이 목으로 올라가지만, 만져 볼 방울이 이제 거기 없습니다. 「[sad][slow]…가볍네.[/slow] 이상하게.[/sad]」", "en": "\"[smile]Mother hung it on me when I turned sixteen. Said a singer ought to have a bell at his throat, since he wouldn't have the choir's. Fifteen years I've sold every damn thing, and I never sold that.[/smile]\" Orso's hand goes up to his neck, but the bell isn't there to touch anymore. \"[sad][slow]...It's light.[/slow] Funny.[/sad]\""}, "options": [{"text": {"ko": "…", "en": "..."}, "goto": "greet"}]},
+    {"id": "lied", "text": {"ko": "「[grin]그럼, 본업인데! 표정 좋고, 박자 좋고.[/grin]」 오르소가 웃으며 류트 줄 하나를 눌렀다 놓는데, 소리가 가라앉도록 다음 농담이 나오지 않습니다. 「…그 사람이 '노래는 좋았다'고 전해 달라잖아. 내 거짓말은 벌써 잊었는데 [fade]그 말이 안 잊혀.[/fade]」", "en": "\"[grin]Of course I did, it's my trade! Good face, good timing.[/grin]\" Orso grins, presses a string and lets it go, and the note dies away without another joke to follow it. \"...He said to tell the singer the song was good. I've already forgotten my lie. [fade]I can't forget that.[/fade]\""}, "options": [{"text": {"ko": "…", "en": "..."}, "goto": "greet"}]},
+    {"id": "paid", "text": {"ko": "「[proud]끝내긴. 돈은 외상을 미루는 거야. 장사꾼이 그걸 모를까 봐? 그 여자는 금화를 쥐고 몇 년을 더 서 있을 거고, 이자는 나한테 붙겠지.[/proud]」", "en": "\"[proud]Settled, nothing. Money only puts off the debt, and you think a merchant doesn't know that? She'll stand there holding that gold for years yet, and the interest comes to me.[/proud]\""}, "options": [{"text": {"ko": "…", "en": "..."}, "goto": "greet"}]},
+    {"id": "took", "text": {"ko": "「[wary]반은 팔았고 반은 가방에 있어. 값이 안 맞아서 그래, 값이.[/wary]」 오르소가 가방을 발로 슬쩍 밀어 놓습니다. 곁에 두기 싫은 눈치입니다. 「털실 모자는 내 손으로 도로 놓고 왔잖아. 장사꾼이 왜 그랬을까.」", "en": "\"[wary]Sold half, and the other half's in my pack. The price wasn't right, that's all, the price.[/wary]\" Orso nudges the pack away with his foot, as if he'd rather not have it near him. \"That knitted cap, though, I put back with my own hand. Now why would a merchant do that?\""}, "options": [{"text": {"ko": "…", "en": "..."}, "goto": "greet"}]},
+    {"id": "daily", "text": {"ko": "「[grin]그러게! 매년 찔끔찔끔 가던 길을 이번엔 한 번에 가네. 뭐라고 하지? '나 왔어'? 15년 늦었으니까 꽃이라도… 아니다, [fade]꽃은 엄마가 들고 있지.[/fade][/grin]」", "en": "\"[grin]I know! Every year I crept a little closer, and now it's all in one go. What do I say? 'I'm home'? Fifteen years late, I should bring flowers at least... no. [fade]She's the one holding the flower.[/fade][/grin]\""}, "options": [{"text": {"ko": "…", "en": "..."}, "goto": "greet"}]},
+    {"id": "leave", "text": {"ko": "「잘 자, 동업자.」", "en": "\"Night, partner.\""}, "end": true},
+    {"id": "close", "text": {"ko": "오르소가 류트로 당신의 발소리를 흉내 냅니다. 「[grin]네 등장 음악이야. 저작권은 우리 둘 거.[/grin]」 그가 마지막 음을 치는 대신 당신을 끌어당깁니다.", "en": "Orso imitates your footsteps on the lute. \"[grin]That's your entrance music. We own the rights together.[/grin]\" Instead of playing the last note, he pulls you close."}, "options": [{"text": {"ko": "(그대로 조금 더 있는다)", "en": "(Stay like this a little longer)"}, "goto": "close_stay"}, {"text": {"ko": "…할 말이 있어요. 우리, 그만해요.", "en": "...I have to tell you something. I think we should end this."}, "goto": "close_end"}]},
+    {"id": "close_stay", "text": {"ko": "모닥불이 한 번 무너졌다가 다시 자리를 잡습니다. 아무도 두 사람을 부르지 않습니다.", "en": "The fire collapses once and settles again. No one calls for either of you."}, "end": true},
+    {"id": "close_end", "text": {"ko": "오르소는 까닭을 묻지 않습니다. 물어도 되는지 한참 생각하는 얼굴입니다. 그러고는 고개를 끄덕입니다. 모닥불 곁의 자리가 [sad]한 뼘 넓어집니다.[/sad]", "en": "Orso doesn't ask you why. You can see him wondering whether it's all right to ask. Then comes a nod. The space between you by the fire [sad]grows a little wider.[/sad]"}, "effects": [{"type": "set_flag", "flag": "ended_orso"}, {"type": "favor", "who": "orso", "add": -10}], "end": true}
+  ],
+  "source": "original"
 }

@@ -1,0 +1,18 @@
+{
+  "schema": "dialogue_v1",
+  "id": "bond_bruna_1",
+  "note_ko": "동료와의 밤 1 — 눈치채기. 마음을 비치면 spark_. tools 없이 data에서 고친다.",
+  "on_long_rest": {"requires": ["favor:bruna_15", "!bond_bruna_1"], "who": "bruna", "priority": 8},
+  "companion_talk": {"who": "bruna", "requires": ["favor:bruna_15", "!bond_bruna_1"], "priority": 60},
+  "speaker": {"ko": "브루나", "en": "Bruna"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "브루나가 당신의 신발을 불가에 뒤집어 놓고 있습니다. 「[smile]젖었길래요. 산 사람 신발 말리는 거, 내가 제일 좋아하는 일이에요. 죽은 사람 신발은 안 마르거든.[/smile]」", "en": "Bruna is setting your shoes upside down by the fire. \"[smile]They were wet. Drying a living person's shoes is my favorite job there is. The dead ones never dry.[/smile]\""}, "options": [{"text": {"ko": "내 신발은 어때요? 오래 살 신발이에요?", "en": "What do my shoes tell you? Will I live long?"}, "goto": "ask"}, {"text": {"ko": "돌아볼 때마다 당신이 있어서 그래요.", "en": "That's because you're always there when I turn around."}, "goto": "spark"}, {"text": {"ko": "당신 신발은 누가 말려 줘요? 이리 줘요.", "en": "Who dries yours? Hand them over."}, "goto": "pal"}, {"text": {"ko": "신발은 내가 알아서 할게요.", "en": "I'll see to my own shoes."}, "goto": "off"}]},
+    {"id": "ask", "text": {"ko": "브루나가 밑창을 두드려 봅니다. 「뒤축 안쪽이 닳았네. 뒤에 오는 사람 자꾸 돌아보는 걸음이에요, 이거. 오래 살겠다. [whisper]아니, 오래 살아요. 부탁이니까.[/whisper]」", "en": "Bruna raps on the sole. \"Worn on the inside of the heel. That's from always turning to look at whoever's behind you. You'll live a long time. [whisper]No, I mean, live a long time. I'm asking you to.[/whisper]\""}, "options": [{"text": {"ko": "돌아볼 때마다 당신이 있어서 그래요.", "en": "That's because you're always there when I turn around."}, "goto": "spark"}, {"text": {"ko": "당신 신발은 누가 말려 줘요? 이리 줘요.", "en": "Who dries yours? Hand them over."}, "goto": "pal"}, {"text": {"ko": "신발은 내가 알아서 할게요.", "en": "I'll see to my own shoes."}, "goto": "off"}]},
+    {"id": "spark", "text": {"ko": "브루나가 신발을 떨어뜨립니다. 재가 풀썩 일어납니다. 「아, 이런 젠— 아니, 저, 그. [surprise]연기가 매워서요.[/surprise]」 바람은 반대쪽으로 불고 있습니다. 「…신발 한 짝은 내가 갖고 있을게요. 내일도 와서 찾아가요.」", "en": "Bruna drops the shoe. A puff of ash goes up. \"Oh, bloody— I mean, um. Er. [surprise]It's the smoke. It stings.[/surprise]\" The wind is blowing the other way. \"...I'm going to hang on to one of these. You'll have to come back for it tomorrow.\""}, "effects": [{"type": "set_flag", "flag": "bond_bruna_1"}, {"type": "set_flag", "flag": "spark_bruna"}, {"type": "favor", "who": "bruna", "add": 4}], "end": true},
+    {"id": "pal", "text": {"ko": "「어머, 냄새나는데.」 그러면서 브루나는 벌써 한쪽을 벗었습니다. 둘은 맨발로 앉아 불을 쬡니다. 발가락을 쫙 펴니 하루가 끝난 것 같군요.", "en": "\"Oh, no, they smell.\" But she already has one of them off. The two of you sit barefoot by the fire. When you stretch out your toes, it almost feels as if the day is over."}, "effects": [{"type": "set_flag", "flag": "bond_bruna_1"}, {"type": "favor", "who": "bruna", "add": 3}], "end": true},
+    {"id": "off", "text": {"ko": "「그래요, 그럼.」 브루나가 신발을 가지런히 돌려놓습니다. 발끝이 불 쪽을 향하게 놓는 것은 잊지 않습니다.", "en": "\"All right, then.\" Bruna sets your shoes neatly side by side. She makes sure the toes are pointing toward the fire."}, "effects": [{"type": "set_flag", "flag": "bond_bruna_1"}], "end": true}
+  ],
+  "source": "original"
+}

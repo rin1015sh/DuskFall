@@ -2,195 +2,22 @@
   "schema": "dialogue_v1",
   "id": "camp_isern_act2",
   "note_ko": "2막 캠프 대화(이세른). '그 밤' = [C-이세른-2] 직후. '너도 공범'이면 떠남.",
-  "companion_talk": {
-    "who": "isern",
-    "requires": [
-      "act2_started",
-      "!act3_started"
-    ],
-    "priority": 20
-  },
-  "speaker": {
-    "ko": "이세른 몰라스",
-    "en": "Isern Molas"
-  },
+  "companion_talk": {"who": "isern", "requires": ["act2_started", "!act3_started"], "priority": 20},
+  "speaker": {"ko": "이세른 몰라스", "en": "Isern Molas"},
   "attitude": "friendly",
   "start": "greet",
-  "source": "original",
   "nodes": [
-    {
-      "id": "greet",
-      "text": {
-        "ko": "이세른이 하늘을 올려다보고 있습니다. 별은 하나도 떠 있지 않은데, 눈은 어느 한 곳을 정해 두고 보는 것 같습니다.",
-        "en": "Isern is looking up at the sky. There isn't a single star in it, yet her eyes seem to be resting on one particular spot."
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "오늘은 편지지를 안 꺼냈네요.",
-            "en": "You haven't taken out your letter paper tonight."
-          },
-          "requires": [
-            "isern_memory_restored"
-          ],
-          "goto": "restored"
-        },
-        {
-          "favor": {"isern": 1},
-          "text": {
-            "ko": "그걸 태우고도 편지를 쓰네요.",
-            "en": "You burned that one, and you're still writing."
-          },
-          "requires": [
-            "isern_letter_burned"
-          ],
-          "goto": "burned"
-        },
-        {
-          "text": {
-            "ko": "그 노인이 당신을 가장 좋은 학생이라고 불렀죠.",
-            "en": "That old man called you his best student."
-          },
-          "requires": [
-            "vesperon_met"
-          ],
-          "goto": "student"
-        },
-        {
-          "marks": ["honesty"],
-          "favor": {"isern": -3},
-          "text": {
-            "ko": "당신도 공범이에요. 아침이 되면 모두에게 말하겠어요.",
-            "en": "You're an accomplice. In the morning I'm telling everyone."
-          },
-          "requires": [
-            "isern_memory_restored"
-          ],
-          "goto": "accuse"
-        },
-        {
-          "text": {
-            "ko": "명상할 때는 뭘 봐요?",
-            "en": "What do you see when you meditate?"
-          },
-          "goto": "daily"
-        },
-        {
-          "text": {
-            "ko": "쉬어요.",
-            "en": "Rest."
-          },
-          "goto": "leave"
-        }
-      ]
-    },
-    {
-      "id": "restored",
-      "text": {
-        "ko": "이세른이 손끝에 밴 묵은 잉크를 문지르며 말합니다. 「[sad]이제 안 써. 쓸 필요가 없지. 얼굴이 선명하니까. 마렌 얼굴이 선명해지니까 내가 한 짓도 선명해졌어. [drop]둘이 한 묶음이더라.[/drop][/sad]」",
-        "en": "Isern rubs at the old ink on her fingertips while she talks. \"[sad]I've stopped. No need. His face is clear. Maren's face came clear, and so did what I did. [drop]Turns out they're one set.[/drop][/sad]\""
-      },
-      "options": [
-        {
-          "favor": {"isern": -2},
-          "text": {
-            "ko": "예전 당신이 더 좋았어요.",
-            "en": "I liked the old you better."
-          },
-          "goto": "restored2"
-        }
-      ]
-    },
-    {
-      "id": "restored2",
-      "text": {
-        "ko": "「나도. 그 사람은 고맙다고 할 줄 알았으니까.」 이세른이 등을 돌리려다 말고 당신을 봅니다. 「[slow]…고마워.[/slow] 방금 건 연습이야.」",
-        "en": "\"So did I. She knew how to say thank you.\" Isern starts to turn her back on you, then stops and looks at you instead. \"[slow]...Thank you.[/slow] That was practice.\""
-      },
-      "options": [
-        {
-          "favor": {"isern": 2},
-          "text": {
-            "ko": "연습치고는 괜찮았어요.",
-            "en": "Not bad, for practice."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "burned",
-      "text": {
-        "ko": "이세른이 편지지를 돌려 당신에게 보여 줍니다. '마렌에게. 미안하다.'라고 적혀 있습니다. 「[sad]계속 쓰고는 있는데, 첫 줄이 바뀌었어요. 무엇이 미안한지 모르고 쓰는 사과라서, 이것도 사과로 쳐도 되는지는 아직 검산하지 못했어요.[/sad]」",
-        "en": "Isern turns the page around so you can read it. It says, 'To Maren. I'm sorry.' \"[sad]I am still writing, but the first line has changed. It's an apology written without knowing what it's for, and I haven't yet checked whether that still counts as one.[/sad]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "student",
-      "text": {
-        "ko": "「[sad]그 노인이 나를 그렇게 불렀을 때 나는 기뻤어요. 정확히는 숨 한 번 쉴 동안이었는데, 그 한 번 때문에 나머지를 전부 의심하게 돼요.[/sad]」",
-        "en": "\"[sad]When he called me that, I was glad. For the length of one breath, to be exact, and that one breath makes me doubt all the others.[/sad]\""
-      }, "says": [{"requires": ["isern_memory_restored"], "text": {"ko": "이세른은 별 없는 하늘에서 눈을 떼지 않고 대답합니다. 「[sad]기뻤어. 숨 한 번 쉴 동안. 15년 전에는 더 오래 기뻤지. [slow]그게 일곱 명 값이었고.[/slow][/sad]」", "en": "Isern answers without taking her eyes off the starless sky. \"[sad]I was glad. For one breath. Fifteen years ago I was glad for longer. [slow]That cost seven people.[/slow][/sad]\""}}],
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "accuse",
-      "text": {
-        "ko": "이세른이 변명 한마디 없이 당신을 똑바로 보다가 자리에서 일어섭니다. 「[stern][drop]맞아. 공범이야.[/drop] 그럼 공범답게 주인에게 돌아가지. 칼레단에서 봐. 어느 쪽에 서 있을지는 그때 계산할게.[/stern]」",
-        "en": "Isern looks straight at you, offers no excuse, and gets to her feet. \"[stern][drop]Right. I am.[/drop] Then I'll do what accomplices do and go back to my master. See you in Calledan. Which side I'm on, I'll work out then.[/stern]\""
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "isern_left"
-        },
-        {
-          "type": "leave_party",
-          "who": "isern"
-        }
-      ],
-      "end": true
-    },
-    {
-      "id": "daily",
-      "text": {
-        "ko": "「별이요. 여기서는 뜨지 않지만 위치는 외우고 있어서, 지금 당신 머리 위에 류트자리가 있다는 것도 알아요. 정식 이름은 아니고 마렌이 붙인 거예요.」",
-        "en": "\"Stars. They don't rise here, but I have their places by heart, so I know that the Lute is directly above your head just now. That isn't its proper name; Maren gave it that one.\""
-      }, "says": [{"requires": ["isern_memory_restored"], "text": {"ko": "이세른이 손가락으로 허공에 줄을 몇 개 그어 보입니다. 「[smile]별. 안 떠도 자리는 외우니까. 지금 당신 머리 위에 류트자리가 있어. 정식 이름 아니야. 마렌이 붙였어. 이제 기억나.[/smile]」", "en": "Isern draws a few lines in the air with her finger. \"[smile]Stars. They don't rise, but I know their places. The Lute's right over your head. Not its proper name. Maren gave it that. I remember him doing it now.[/smile]\""}}],
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "leave",
-      "text": {
-        "ko": "이세른은 고개를 끄덕이고 다시 별 없는 하늘을 올려다봅니다.",
-        "en": "Isern nods and goes back to looking at the starless sky."
-      },
-      "end": true
-    }
-  ]
+    {"id": "greet", "text": {"ko": "이세른이 하늘을 올려다보고 있습니다. 별은 하나도 떠 있지 않은데, 눈은 어느 한 곳을 정해 두고 보는 것 같습니다.", "en": "Isern is looking up at the sky. There isn't a single star in it, yet her eyes seem to be resting on one particular spot."}, "options": [{"text": {"ko": "(가까이 다가간다)", "en": "(Move close to her)"}, "requires": ["love:isern"], "goto": "close"}, {"text": {"ko": "오늘은 편지지를 안 꺼냈네요.", "en": "You haven't taken out your letter paper tonight."}, "requires": ["isern_memory_restored"], "goto": "restored"}, {"favor": {"isern": 1}, "text": {"ko": "그걸 태우고도 편지를 쓰네요.", "en": "You burned that one, and you're still writing."}, "requires": ["isern_letter_burned"], "goto": "burned"}, {"text": {"ko": "그 노인이 당신을 가장 좋은 학생이라고 불렀죠.", "en": "That old man called you his best student."}, "requires": ["vesperon_met"], "goto": "student"}, {"marks": ["honesty"], "favor": {"isern": -3}, "text": {"ko": "당신도 공범이에요. 아침이 되면 모두에게 말하겠어요.", "en": "You're an accomplice. In the morning I'm telling everyone."}, "requires": ["isern_memory_restored"], "goto": "accuse"}, {"text": {"ko": "명상할 때는 뭘 봐요?", "en": "What do you see when you meditate?"}, "goto": "daily"}, {"text": {"ko": "쉬어요.", "en": "Rest."}, "goto": "leave"}]},
+    {"id": "restored", "text": {"ko": "이세른이 손끝에 밴 묵은 잉크를 문지르며 말합니다. 「[sad]이제 안 써. 쓸 필요가 없지. 얼굴이 선명하니까. 마렌 얼굴이 선명해지니까 내가 한 짓도 선명해졌어. [drop]둘이 한 묶음이더라.[/drop][/sad]」", "en": "Isern rubs at the old ink on her fingertips while she talks. \"[sad]I've stopped. No need. His face is clear. Maren's face came clear, and so did what I did. [drop]Turns out they're one set.[/drop][/sad]\""}, "options": [{"favor": {"isern": -2}, "text": {"ko": "예전 당신이 더 좋았어요.", "en": "I liked the old you better."}, "goto": "restored2"}]},
+    {"id": "restored2", "text": {"ko": "「나도. 그 사람은 고맙다고 할 줄 알았으니까.」 이세른이 등을 돌리려다 말고 당신을 봅니다. 「[slow]…고마워.[/slow] 방금 건 연습이야.」", "en": "\"So did I. She knew how to say thank you.\" Isern starts to turn her back on you, then stops and looks at you instead. \"[slow]...Thank you.[/slow] That was practice.\""}, "options": [{"favor": {"isern": 2}, "text": {"ko": "연습치고는 괜찮았어요.", "en": "Not bad, for practice."}, "goto": "greet"}]},
+    {"id": "burned", "text": {"ko": "이세른이 편지지를 돌려 당신에게 보여 줍니다. '마렌에게. 미안하다.'라고 적혀 있습니다. 「[sad]계속 쓰고는 있는데, 첫 줄이 바뀌었어요. 무엇이 미안한지 모르고 쓰는 사과라서, 이것도 사과로 쳐도 되는지는 아직 검산하지 못했어요.[/sad]」", "en": "Isern turns the page around so you can read it. It says, 'To Maren. I'm sorry.' \"[sad]I am still writing, but the first line has changed. It's an apology written without knowing what it's for, and I haven't yet checked whether that still counts as one.[/sad]\""}, "options": [{"text": {"ko": "…", "en": "..."}, "goto": "greet"}]},
+    {"id": "student", "text": {"ko": "「[sad]그 노인이 나를 그렇게 불렀을 때 나는 기뻤어요. 정확히는 숨 한 번 쉴 동안이었는데, 그 한 번 때문에 나머지를 전부 의심하게 돼요.[/sad]」", "en": "\"[sad]When he called me that, I was glad. For the length of one breath, to be exact, and that one breath makes me doubt all the others.[/sad]\""}, "says": [{"requires": ["isern_memory_restored"], "text": {"ko": "이세른은 별 없는 하늘에서 눈을 떼지 않고 대답합니다. 「[sad]기뻤어. 숨 한 번 쉴 동안. 15년 전에는 더 오래 기뻤지. [slow]그게 일곱 명 값이었고.[/slow][/sad]」", "en": "Isern answers without taking her eyes off the starless sky. \"[sad]I was glad. For one breath. Fifteen years ago I was glad for longer. [slow]That cost seven people.[/slow][/sad]\""}}], "options": [{"text": {"ko": "…", "en": "..."}, "goto": "greet"}]},
+    {"id": "accuse", "text": {"ko": "이세른이 변명 한마디 없이 당신을 똑바로 보다가 자리에서 일어섭니다. 「[stern][drop]맞아. 공범이야.[/drop] 그럼 공범답게 주인에게 돌아가지. 칼레단에서 봐. 어느 쪽에 서 있을지는 그때 계산할게.[/stern]」", "en": "Isern looks straight at you, offers no excuse, and gets to her feet. \"[stern][drop]Right. I am.[/drop] Then I'll do what accomplices do and go back to my master. See you in Calledan. Which side I'm on, I'll work out then.[/stern]\""}, "effects": [{"type": "set_flag", "flag": "isern_left"}, {"type": "leave_party", "who": "isern"}], "end": true},
+    {"id": "daily", "text": {"ko": "「별이요. 여기서는 뜨지 않지만 위치는 외우고 있어서, 지금 당신 머리 위에 류트자리가 있다는 것도 알아요. 정식 이름은 아니고 마렌이 붙인 거예요.」", "en": "\"Stars. They don't rise here, but I have their places by heart, so I know that the Lute is directly above your head just now. That isn't its proper name; Maren gave it that one.\""}, "says": [{"requires": ["isern_memory_restored"], "text": {"ko": "이세른이 손가락으로 허공에 줄을 몇 개 그어 보입니다. 「[smile]별. 안 떠도 자리는 외우니까. 지금 당신 머리 위에 류트자리가 있어. 정식 이름 아니야. 마렌이 붙였어. 이제 기억나.[/smile]」", "en": "Isern draws a few lines in the air with her finger. \"[smile]Stars. They don't rise, but I know their places. The Lute's right over your head. Not its proper name. Maren gave it that. I remember him doing it now.[/smile]\""}}], "options": [{"text": {"ko": "…", "en": "..."}, "goto": "greet"}]},
+    {"id": "leave", "text": {"ko": "이세른은 고개를 끄덕이고 다시 별 없는 하늘을 올려다봅니다.", "en": "Isern nods and goes back to looking at the starless sky."}, "end": true},
+    {"id": "close", "text": {"ko": "이세른이 당신의 맥을 짚습니다. 하나, 둘. 요즘은 늘 셋에서 그만둡니다. 이유를 물으니 [whisper]충분한 표본이라서[/whisper]라고 합니다.", "en": "Isern takes your pulse. One, two. These days she always stops at three. When you ask why, she says it's [whisper]a sufficient sample.[/whisper]"}, "options": [{"text": {"ko": "(그대로 조금 더 있는다)", "en": "(Stay like this a little longer)"}, "goto": "close_stay"}, {"text": {"ko": "…할 말이 있어요. 우리, 그만해요.", "en": "...I have to tell you something. I think we should end this."}, "goto": "close_end"}]},
+    {"id": "close_stay", "text": {"ko": "모닥불이 한 번 무너졌다가 다시 자리를 잡습니다. 아무도 두 사람을 부르지 않습니다.", "en": "The fire collapses once and settles again. No one calls for either of you."}, "end": true},
+    {"id": "close_end", "text": {"ko": "이세른은 까닭을 묻지 않습니다. 물어도 되는지 한참 생각하는 얼굴입니다. 그러고는 고개를 끄덕입니다. 모닥불 곁의 자리가 [sad]한 뼘 넓어집니다.[/sad]", "en": "Isern doesn't ask you why. You can see her wondering whether it's all right to ask. Then comes a nod. The space between you by the fire [sad]grows a little wider.[/sad]"}, "effects": [{"type": "set_flag", "flag": "ended_isern"}, {"type": "favor", "who": "isern", "add": -10}], "end": true}
+  ],
+  "source": "original"
 }

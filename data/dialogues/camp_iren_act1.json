@@ -2,149 +2,20 @@
   "schema": "dialogue_v1",
   "id": "camp_iren_act1",
   "note_ko": "1막 캠프 대화(이렌, 악 루트).",
-  "companion_talk": {
-    "who": "iren",
-    "requires": [
-      "!act2_started"
-    ],
-    "priority": 10
-  },
-  "speaker": {
-    "ko": "이렌 콜",
-    "en": "Sir Iren Kol"
-  },
+  "companion_talk": {"who": "iren", "requires": ["!act2_started"], "priority": 10},
+  "speaker": {"ko": "이렌 콜", "en": "Sir Iren Kol"},
   "attitude": "friendly",
   "start": "greet",
-  "source": "original",
   "nodes": [
-    {
-      "id": "greet",
-      "text": {
-        "ko": "이렌이 불 곁에 등을 곧게 펴고 앉아 있습니다. 가만 보니 숨 쉬던 가슴이 뚝 멎었다가, 조금 뒤에야 다시 움직입니다. 「아, 앉으세요. 불은 좋네요. 저녁 안에서는 불도 멈춰 있거든요. 타는데, 줄지를 않아요.」",
-        "en": "Iren sits by the fire with his back very straight. As you watch, his chest goes quite still, and only a little later does it move again. \"Ah, please, sit. Fire is nice. Inside the evening, fire stands still too. It burns, but it never shrinks.\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "왜 숨을 멈춰요?",
-            "en": "Why does your breath stop?"
-          },
-          "goto": "breath"
-        },
-        {
-          "text": {
-            "ko": "고향 별은 어떤 곳이에요?",
-            "en": "What's your home star like?"
-          },
-          "goto": "stars"
-        },
-        {
-          "text": {
-            "ko": "하스킨 씨는 왜 보내 줬어요?",
-            "en": "Why did you let Haskin go?"
-          },
-          "requires": [
-            "iren_let_one_go"
-          ],
-          "goto": "oldman"
-        },
-        {
-          "text": {
-            "ko": "그릇이 그대로네요. 먹기는 해요?",
-            "en": "Your bowl's untouched. Do you eat at all?"
-          },
-          "goto": "daily"
-        },
-        {
-          "text": {
-            "ko": "잘 자요.",
-            "en": "Good night."
-          },
-          "goto": "leave"
-        }
-      ]
-    },
-    {
-      "id": "breath",
-      "text": {
-        "ko": "「[smile]멈추는 게 아니라 쉬는 거예요. 아팠을 때는 한 번 들이쉬는 데 손을 꼭 쥐어야 했거든요. 그래서 가끔, 보는 분이 없을 때 쉬어요. …들켰네요.[/smile]」",
-        "en": "\"[smile]It isn't stopping, it's resting. When I was ill, I had to clench my fists for every breath in. So sometimes, when nobody's looking, I rest. ...You caught me.[/smile]\""
-      },
-      "options": [
-        {
-          "favor": {"iren": 2},
-          "text": {
-            "ko": "안 숨겨도 돼요.",
-            "en": "You don't have to hide it."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "stars",
-      "text": {
-        "ko": "「여기서는 안 보여요. 별이 뜨려면 밤이 와야 하는데, [fade]밤이 오면 저는…[/fade]」 이렌은 말을 맺지 않고, 대신 담요를 당신 쪽으로 밀어 줍니다. 「춥지 않으세요? 별 얘기는 다음에 해요. 다음이 있으면.」",
-        "en": "\"You can't see it from here. For stars to rise, night has to come, and [fade]when night comes, I...[/fade]\" Iren doesn't finish. He nudges a blanket toward you instead. \"Aren't you cold? Let's talk about stars another time. If there's another time.\""
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "iren_mentioned_stars"
-        }
-      ],
-      "options": [
-        {
-          "favor": {"iren": 2},
-          "text": {
-            "ko": "다음은 있어요.",
-            "en": "There'll be another time."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "oldman",
-      "text": {
-        "ko": "「[sad]당신이 그러자고 하셔서요. …아니, 거짓말이네요. 그분 손이 저 아팠을 때처럼 떨렸어요. 데려가지 않은 분은, 그분이 처음이에요. [whisper]원장님께는 말하지 말아 주세요.[/whisper][/sad]」",
-        "en": "\"[sad]Because you said so. ...No, that's a lie. His hands shook the way mine did when I was ill. He's the first one I ever didn't take. [whisper]Please don't tell the Abbess.[/whisper][/sad]\""
-      },
-      "options": [
-        {
-          "favor": {"iren": 1},
-          "text": {
-            "ko": "말 안 할게요.",
-            "en": "I won't."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "daily",
-      "text": {
-        "ko": "이렌은 그제야 숟가락을 들어 스튜를 한 입 떠먹습니다. 「[smile]먹어요. 경계 밖에서는 맛이 나거든요. 저녁 안에서는 뭘 먹어도 처음 한 입 맛만 계속 나요. 아. 우르사 님 스튜는… 소금이 많네요. 좋아요.[/smile]」",
-        "en": "Only now does Iren pick up his spoon and try a mouthful of the stew. \"[smile]I do. Outside the border, food has a taste. Inside the evening, everything tastes like the first bite, over and over. Ah. Ursa's stew is... very salty. I like it.[/smile]\""
-      },
-      "options": [
-        {
-          "favor": {"iren": 1},
-          "text": {
-            "ko": "식기 전에 먹어요.",
-            "en": "Eat it before it gets cold."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "leave",
-      "text": {
-        "ko": "「잘 주무세요. 일어나셔도 저녁일 거예요. 놀라지 마세요.」",
-        "en": "\"Sleep well. It'll still be evening when you wake. Don't be alarmed.\""
-      },
-      "end": true
-    }
-  ]
+    {"id": "greet", "text": {"ko": "이렌이 불 곁에 등을 곧게 펴고 앉아 있습니다. 가만 보니 숨 쉬던 가슴이 뚝 멎었다가, 조금 뒤에야 다시 움직입니다. 「아, 앉으세요. 불은 좋네요. 저녁 안에서는 불도 멈춰 있거든요. 타는데, 줄지를 않아요.」", "en": "Iren sits by the fire with his back very straight. As you watch, his chest goes quite still, and only a little later does it move again. \"Ah, please, sit. Fire is nice. Inside the evening, fire stands still too. It burns, but it never shrinks.\""}, "options": [{"text": {"ko": "(가까이 다가간다)", "en": "(Move close to him)"}, "requires": ["love:iren"], "goto": "close"}, {"text": {"ko": "왜 숨을 멈춰요?", "en": "Why does your breath stop?"}, "goto": "breath"}, {"text": {"ko": "고향 별은 어떤 곳이에요?", "en": "What's your home star like?"}, "goto": "stars"}, {"text": {"ko": "하스킨 씨는 왜 보내 줬어요?", "en": "Why did you let Haskin go?"}, "requires": ["iren_let_one_go"], "goto": "oldman"}, {"text": {"ko": "그릇이 그대로네요. 먹기는 해요?", "en": "Your bowl's untouched. Do you eat at all?"}, "goto": "daily"}, {"text": {"ko": "잘 자요.", "en": "Good night."}, "goto": "leave"}]},
+    {"id": "breath", "text": {"ko": "「[smile]멈추는 게 아니라 쉬는 거예요. 아팠을 때는 한 번 들이쉬는 데 손을 꼭 쥐어야 했거든요. 그래서 가끔, 보는 분이 없을 때 쉬어요. …들켰네요.[/smile]」", "en": "\"[smile]It isn't stopping, it's resting. When I was ill, I had to clench my fists for every breath in. So sometimes, when nobody's looking, I rest. ...You caught me.[/smile]\""}, "options": [{"favor": {"iren": 2}, "text": {"ko": "안 숨겨도 돼요.", "en": "You don't have to hide it."}, "goto": "greet"}]},
+    {"id": "stars", "text": {"ko": "「여기서는 안 보여요. 별이 뜨려면 밤이 와야 하는데, [fade]밤이 오면 저는…[/fade]」 이렌은 말을 맺지 않고, 대신 담요를 당신 쪽으로 밀어 줍니다. 「춥지 않으세요? 별 얘기는 다음에 해요. 다음이 있으면.」", "en": "\"You can't see it from here. For stars to rise, night has to come, and [fade]when night comes, I...[/fade]\" Iren doesn't finish. He nudges a blanket toward you instead. \"Aren't you cold? Let's talk about stars another time. If there's another time.\""}, "effects": [{"type": "set_flag", "flag": "iren_mentioned_stars"}], "options": [{"favor": {"iren": 2}, "text": {"ko": "다음은 있어요.", "en": "There'll be another time."}, "goto": "greet"}]},
+    {"id": "oldman", "text": {"ko": "「[sad]당신이 그러자고 하셔서요. …아니, 거짓말이네요. 그분 손이 저 아팠을 때처럼 떨렸어요. 데려가지 않은 분은, 그분이 처음이에요. [whisper]원장님께는 말하지 말아 주세요.[/whisper][/sad]」", "en": "\"[sad]Because you said so. ...No, that's a lie. His hands shook the way mine did when I was ill. He's the first one I ever didn't take. [whisper]Please don't tell the Abbess.[/whisper][/sad]\""}, "options": [{"favor": {"iren": 1}, "text": {"ko": "말 안 할게요.", "en": "I won't."}, "goto": "greet"}]},
+    {"id": "daily", "text": {"ko": "이렌은 그제야 숟가락을 들어 스튜를 한 입 떠먹습니다. 「[smile]먹어요. 경계 밖에서는 맛이 나거든요. 저녁 안에서는 뭘 먹어도 처음 한 입 맛만 계속 나요. 아. 우르사 님 스튜는… 소금이 많네요. 좋아요.[/smile]」", "en": "Only now does Iren pick up his spoon and try a mouthful of the stew. \"[smile]I do. Outside the border, food has a taste. Inside the evening, everything tastes like the first bite, over and over. Ah. Ursa's stew is... very salty. I like it.[/smile]\""}, "options": [{"favor": {"iren": 1}, "text": {"ko": "식기 전에 먹어요.", "en": "Eat it before it gets cold."}, "goto": "greet"}]},
+    {"id": "leave", "text": {"ko": "「잘 주무세요. 일어나셔도 저녁일 거예요. 놀라지 마세요.」", "en": "\"Sleep well. It'll still be evening when you wake. Don't be alarmed.\""}, "end": true},
+    {"id": "close", "text": {"ko": "이렌이 당신의 어깨에 기대어 눈을 감습니다. 「[whisper]잠깐만요. 숨 쉬는 거예요. …진짜로, 그냥 쉬는 거예요.[/whisper]」", "en": "Iren leans on your shoulder and closes his eyes. \"[whisper]Just a moment. I'm resting. ...Truly. This time I'm only resting.[/whisper]\""}, "options": [{"text": {"ko": "(그대로 조금 더 있는다)", "en": "(Stay like this a little longer)"}, "goto": "close_stay"}, {"text": {"ko": "…할 말이 있어요. 우리, 그만해요.", "en": "...I have to tell you something. I think we should end this."}, "goto": "close_end"}]},
+    {"id": "close_stay", "text": {"ko": "모닥불이 한 번 무너졌다가 다시 자리를 잡습니다. 아무도 두 사람을 부르지 않습니다.", "en": "The fire collapses once and settles again. No one calls for either of you."}, "end": true},
+    {"id": "close_end", "text": {"ko": "이렌은 까닭을 묻지 않습니다. 물어도 되는지 한참 생각하는 얼굴입니다. 그러고는 고개를 끄덕입니다. 모닥불 곁의 자리가 [sad]한 뼘 넓어집니다.[/sad]", "en": "Iren doesn't ask you why. You can see him wondering whether it's all right to ask. Then comes a nod. The space between you by the fire [sad]grows a little wider.[/sad]"}, "effects": [{"type": "set_flag", "flag": "ended_iren"}, {"type": "favor", "who": "iren", "add": -10}], "end": true}
+  ],
+  "source": "original"
 }

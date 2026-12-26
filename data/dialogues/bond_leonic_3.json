@@ -1,0 +1,20 @@
+{
+  "schema": "dialogue_v1",
+  "id": "bond_leonic_3",
+  "note_ko": "동료와의 밤 3 — 고비. 그 사람의 이야기가 갈린 뒤. 연인이면 true_/ended_, 아니면 벗으로.",
+  "on_long_rest": {"requires": ["bond_leonic_2", "leonic_pact_broken|leonic_pact_renegotiated|leonic_paid_with_ally", "!bond_leonic_3"], "who": "leonic", "priority": 8},
+  "companion_talk": {"who": "leonic", "requires": ["bond_leonic_2", "leonic_pact_broken|leonic_pact_renegotiated|leonic_paid_with_ally", "!bond_leonic_3"], "priority": 60},
+  "starts": [{"requires": ["love:leonic"], "node": "love"}],
+  "speaker": {"ko": "레오닉", "en": "Leonic"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "레오닉이 등불 하나를 켰다 껐다 하고 있습니다. 「계약에 대해 생각하고 있었습니다. 열두 살에 서명했습니다. 읽지도 않고요. [sad]인정해 준다기에.[/sad]」", "en": "Leonic is lighting a lamp and putting it out, over and over. \"I was thinking about the pact. I signed it when I was twelve. I didn't even read it. [sad]It said it would acknowledge me.[/sad]\""}, "options": [{"text": {"ko": "나는 서명 안 받아도 인정해요.", "en": "You have my acknowledgment. No signature needed."}, "goto": "pal"}, {"text": {"ko": "(등불을 하나 더 켜 준다)", "en": "(Light a second lamp)"}, "goto": "off"}]},
+    {"id": "pal", "text": {"ko": "등불이 켜진 채로 멈춥니다. 「…조건은 없습니까?」 없다고 하자 레오닉이 한참 등불을 봅니다. 「[smile]그런 계약은 처음 봅니다. 허술하군요. 마음에 듭니다.[/smile]」", "en": "The lamp stays lit. \"...What are the terms?\" When you tell her there aren't any, Leonic gazes at the lamp for a long while. \"[smile]I have never seen such a contract. It's full of holes. I like it.[/smile]\""}, "effects": [{"type": "set_flag", "flag": "bond_leonic_3"}, {"type": "favor", "who": "leonic", "add": 4}], "end": true},
+    {"id": "off", "text": {"ko": "두 개의 등불이 나란히 켜집니다. 레오닉의 그림자가 둘로 갈라졌다가, 가운데에서 다시 만납니다.", "en": "The two lamps burn side by side. Leonic's shadow splits in two and then meets again in the middle."}, "effects": [{"type": "set_flag", "flag": "bond_leonic_3"}], "end": true},
+    {"id": "love", "text": {"ko": "레오닉이 종이 한 장을 들고 서 있습니다. 손이 떨립니다. 「열두 살 이후로 저는 누구와 무엇을 맺을 때마다 값을 먼저 물었습니다. 당신께도 물어야겠습니다.」 종이는 백지입니다. 「[tremble]저와 함께하시면 잃는 것이 있을 겁니다. 이름이든, 땅이든, 잠이든. 무엇까지 괜찮으십니까?[/tremble]」", "en": "Leonic is standing there with a sheet of paper. Her hands are trembling. \"Ever since I was twelve, I've asked the price before I entered into anything with anyone. I must ask you as well.\" The page is blank. \"[tremble]Being with me will cost you something. A name, or land, or sleep. How much are you willing to lose?[/tremble]\""}, "options": [{"text": {"ko": "(백지를 접어 종이배로 만들어 돌려준다)", "en": "(Fold the blank page into a paper boat and give it back)"}, "goto": "good"}, {"text": {"ko": "잃을 것을 세는 순간, 이미 답이 나온 것 같아요.", "en": "The moment we start counting what we'd lose, I think we have our answer."}, "goto": "over"}]},
+    {"id": "good", "text": {"ko": "레오닉이 종이배를 두 손으로 받습니다. 아주 오래 봅니다. 「[smile]…서명할 자리가 없군요.[/smile]」 그가 배를 모자 속에 넣습니다. 「그럼 매일 여쭙겠습니다. [whisper]오늘도 함께 계시겠습니까, 하고요.[/whisper]」 오늘 대답은 이미 했습니다.", "en": "Leonic takes the paper boat in both hands and looks at it for a very long time. \"[smile]...There's nowhere to sign.[/smile]\" She tucks the boat inside her hat. \"Then I shall ask you every day. [whisper]Will you be with me today, as well?[/whisper]\" You've already given her today's answer."}, "effects": [{"type": "set_flag", "flag": "bond_leonic_3"}, {"type": "set_flag", "flag": "true_leonic"}, {"type": "favor", "who": "leonic", "add": 8}], "end": true},
+    {"id": "over", "text": {"ko": "「…명쾌하십니다.」 레오닉이 백지를 반듯하게 접습니다. 한 번, 두 번, 더 접을 수 없을 때까지. 「[sad]값은 제가 치르겠습니다. 예의상이 아니라, 제 몫이라서요.[/sad]」", "en": "\"...Admirably clear.\" Leonic folds the blank page neatly in half, and then in half again, until it won't fold anymore. \"[sad]I will bear the cost. Not as a courtesy. It's simply mine to bear.[/sad]\""}, "effects": [{"type": "set_flag", "flag": "bond_leonic_3"}, {"type": "set_flag", "flag": "ended_leonic"}, {"type": "favor", "who": "leonic", "add": -10}], "end": true}
+  ],
+  "source": "original"
+}

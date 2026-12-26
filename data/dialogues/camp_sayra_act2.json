@@ -2,199 +2,22 @@
   "schema": "dialogue_v1",
   "id": "camp_sayra_act2",
   "note_ko": "2막 캠프 대화(사이라). '그 밤' = [C-사이라-2] 직후.",
-  "companion_talk": {
-    "who": "sayra",
-    "requires": [
-      "act2_started",
-      "!act3_started"
-    ],
-    "priority": 20
-  },
-  "speaker": {
-    "ko": "사이라 벨",
-    "en": "Sayra Bell"
-  },
+  "companion_talk": {"who": "sayra", "requires": ["act2_started", "!act3_started"], "priority": 20},
+  "speaker": {"ko": "사이라 벨", "en": "Sayra Bell"},
   "attitude": "friendly",
   "start": "greet",
-  "source": "original",
   "nodes": [
-    {
-      "id": "greet",
-      "text": {
-        "ko": "사이라가 화살 깃을 고르고 있습니다. 그런데 당신이 보기에는 성한 깃도 몇 개 버리고 있습니다. 손만 움직이고 생각은 딴 데 가 있는 모양입니다.",
-        "en": "Sayra is sorting feathers for her arrows. You notice she's throwing out some perfectly good ones, too. Her hands are busy, but her mind seems to be somewhere else."
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "토르방이랑은 어때?",
-            "en": "How's it going with Torvan?"
-          },
-          "requires": [
-            "sayra_forgiven"
-          ],
-          "goto": "forgiven"
-        },
-        {
-          "text": {
-            "ko": "토르방이 아직 말 안 걸지?",
-            "en": "Torvan still not talking to you?"
-          },
-          "requires": [
-            "sayra_confessed_torvan"
-          ],
-          "goto": "cold"
-        },
-        {
-          "text": {
-            "ko": "리네 일, 아직 아무한테도 말 안 했지?",
-            "en": "You still haven't told anyone about Rine, have you?"
-          },
-          "requires": [
-            "sayra_kept_rine_secret"
-          ],
-          "goto": "kept"
-        },
-        {
-          "text": {
-            "ko": "야영지에서 쫓겨난 거, 괜찮아?",
-            "en": "Getting thrown out of the camp. You all right?"
-          },
-          "requires": [
-            "sayra_exiled"
-          ],
-          "goto": "exiled"
-        },
-        {
-          "favor": {"sayra": 1},
-          "text": {
-            "ko": "단장이 받아 줬네.",
-            "en": "The Commander took you back."
-          },
-          "requires": [
-            "sayra_marok_accepts"
-          ],
-          "goto": "accepted"
-        },
-        {
-          "text": {
-            "ko": "쏘는 거 말고 할 줄 아는 거 있어?",
-            "en": "Can you do anything besides shoot?"
-          },
-          "goto": "daily"
-        },
-        {
-          "text": {
-            "ko": "쉬어.",
-            "en": "Get some rest."
-          },
-          "goto": "leave"
-        }
-      ]
-    },
-    {
-      "id": "forgiven",
-      "text": {
-        "ko": "「[smile]아침에 깃을 같이 손질했어. 말은 한마디도 안 하고. 근데 그게… 좋더라.[/smile]」 사이라가 깃 하나를 들어 빛에 비춰 봅니다. 이번 것은 버리지 않습니다.",
-        "en": "\"[smile]We did fletchings together this morning. Not one word. And it was... nice.[/smile]\" Sayra holds a feather up to the light. She doesn't throw this one away."
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "cold",
-      "text": {
-        "ko": "「[sad]응. 괜찮아. 나라도 그래. 15년 동안 미워할 사람이 필요했던 건… 나도니까.[/sad]」",
-        "en": "\"[sad]Yeah. It's fine. I'd be the same. Needing someone to hate, fifteen years... that was me too.[/sad]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "kept",
-      "text": {
-        "ko": "「[tired]언젠가는. …열다섯 해째 그 소리네. 젠장.[/tired]」",
-        "en": "\"[tired]Someday. ...Fifteen years I've been saying that. Damn it.[/tired]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "exiled",
-      "text": {
-        "ko": "「재망토가 집이었는데. 집에서 쫓겨난 거, 두 번째야. 첫 번째는 문이었고. [fade]이번엔…[/fade]」 사이라는 말을 맺지 못하고 다시 깃을 고르기 시작합니다.",
-        "en": "\"The Ashcloaks were home. So that's twice now I've been shut out. First time it was a gate. [fade]This time...[/fade]\" She can't finish it. She goes back to sorting feathers."
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "accepted",
-      "text": {
-        "ko": "「[smile]'번지지 않는 한.' 단장님은 꼭 조건을 달아. 근데 조건이 있으면… 지킬 수 있잖아. 고맙더라, 그게.[/smile]」",
-        "en": "\"[smile]'As long as it doesn't spread.' He always puts a condition on it. But a condition, you can... you can keep that. I was glad of it.[/smile]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "daily",
-      "text": {
-        "ko": "「요리. 못해. 바느질도. 노래는… 안 해. 토르방이 웃을걸.」",
-        "en": "\"Cooking. No. Sewing, no. Singing, I... no. Torvan would laugh.\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "leave",
-      "text": {
-        "ko": "「잘 자.」",
-        "en": "\"Night.\""
-      },
-      "end": true
-    }
-  ]
+    {"id": "greet", "text": {"ko": "사이라가 화살 깃을 고르고 있습니다. 그런데 당신이 보기에는 성한 깃도 몇 개 버리고 있습니다. 손만 움직이고 생각은 딴 데 가 있는 모양입니다.", "en": "Sayra is sorting feathers for her arrows. You notice she's throwing out some perfectly good ones, too. Her hands are busy, but her mind seems to be somewhere else."}, "options": [{"text": {"ko": "(가까이 다가간다)", "en": "(Move close to her)"}, "requires": ["love:sayra"], "goto": "close"}, {"text": {"ko": "토르방이랑은 어때?", "en": "How's it going with Torvan?"}, "requires": ["sayra_forgiven"], "goto": "forgiven"}, {"text": {"ko": "토르방이 아직 말 안 걸지?", "en": "Torvan still not talking to you?"}, "requires": ["sayra_confessed_torvan"], "goto": "cold"}, {"text": {"ko": "리네 일, 아직 아무한테도 말 안 했지?", "en": "You still haven't told anyone about Rine, have you?"}, "requires": ["sayra_kept_rine_secret"], "goto": "kept"}, {"text": {"ko": "야영지에서 쫓겨난 거, 괜찮아?", "en": "Getting thrown out of the camp. You all right?"}, "requires": ["sayra_exiled"], "goto": "exiled"}, {"favor": {"sayra": 1}, "text": {"ko": "단장이 받아 줬네.", "en": "The Commander took you back."}, "requires": ["sayra_marok_accepts"], "goto": "accepted"}, {"text": {"ko": "쏘는 거 말고 할 줄 아는 거 있어?", "en": "Can you do anything besides shoot?"}, "goto": "daily"}, {"text": {"ko": "쉬어.", "en": "Get some rest."}, "goto": "leave"}]},
+    {"id": "forgiven", "text": {"ko": "「[smile]아침에 깃을 같이 손질했어. 말은 한마디도 안 하고. 근데 그게… 좋더라.[/smile]」 사이라가 깃 하나를 들어 빛에 비춰 봅니다. 이번 것은 버리지 않습니다.", "en": "\"[smile]We did fletchings together this morning. Not one word. And it was... nice.[/smile]\" Sayra holds a feather up to the light. She doesn't throw this one away."}, "options": [{"text": {"ko": "…", "en": "..."}, "goto": "greet"}]},
+    {"id": "cold", "text": {"ko": "「[sad]응. 괜찮아. 나라도 그래. 15년 동안 미워할 사람이 필요했던 건… 나도니까.[/sad]」", "en": "\"[sad]Yeah. It's fine. I'd be the same. Needing someone to hate, fifteen years... that was me too.[/sad]\""}, "options": [{"text": {"ko": "…", "en": "..."}, "goto": "greet"}]},
+    {"id": "kept", "text": {"ko": "「[tired]언젠가는. …열다섯 해째 그 소리네. 젠장.[/tired]」", "en": "\"[tired]Someday. ...Fifteen years I've been saying that. Damn it.[/tired]\""}, "options": [{"text": {"ko": "…", "en": "..."}, "goto": "greet"}]},
+    {"id": "exiled", "text": {"ko": "「재망토가 집이었는데. 집에서 쫓겨난 거, 두 번째야. 첫 번째는 문이었고. [fade]이번엔…[/fade]」 사이라는 말을 맺지 못하고 다시 깃을 고르기 시작합니다.", "en": "\"The Ashcloaks were home. So that's twice now I've been shut out. First time it was a gate. [fade]This time...[/fade]\" She can't finish it. She goes back to sorting feathers."}, "options": [{"text": {"ko": "…", "en": "..."}, "goto": "greet"}]},
+    {"id": "accepted", "text": {"ko": "「[smile]'번지지 않는 한.' 단장님은 꼭 조건을 달아. 근데 조건이 있으면… 지킬 수 있잖아. 고맙더라, 그게.[/smile]」", "en": "\"[smile]'As long as it doesn't spread.' He always puts a condition on it. But a condition, you can... you can keep that. I was glad of it.[/smile]\""}, "options": [{"text": {"ko": "…", "en": "..."}, "goto": "greet"}]},
+    {"id": "daily", "text": {"ko": "「요리. 못해. 바느질도. 노래는… 안 해. 토르방이 웃을걸.」", "en": "\"Cooking. No. Sewing, no. Singing, I... no. Torvan would laugh.\""}, "options": [{"text": {"ko": "…", "en": "..."}, "goto": "greet"}]},
+    {"id": "leave", "text": {"ko": "「잘 자.」", "en": "\"Night.\""}, "end": true},
+    {"id": "close", "text": {"ko": "사이라가 말없이 옆으로 조금 비킵니다. 자리가 아주 좁은데, 일부러 좁게 비켜 준 것입니다. 「…앉아. [whisper]넓으면 떨어지잖아.[/whisper]」", "en": "Sayra shifts over a little without a word. She hasn't left you much room, and she's done that on purpose. \"...Sit. [whisper]If there's room, you'll be too far away.[/whisper]\""}, "options": [{"text": {"ko": "(그대로 조금 더 있는다)", "en": "(Stay like this a little longer)"}, "goto": "close_stay"}, {"text": {"ko": "…할 말이 있어요. 우리, 그만해요.", "en": "...I have to tell you something. I think we should end this."}, "goto": "close_end"}]},
+    {"id": "close_stay", "text": {"ko": "모닥불이 한 번 무너졌다가 다시 자리를 잡습니다. 아무도 두 사람을 부르지 않습니다.", "en": "The fire collapses once and settles again. No one calls for either of you."}, "end": true},
+    {"id": "close_end", "text": {"ko": "사이라는 까닭을 묻지 않습니다. 물어도 되는지 한참 생각하는 얼굴입니다. 그러고는 고개를 끄덕입니다. 모닥불 곁의 자리가 [sad]한 뼘 넓어집니다.[/sad]", "en": "Sayra doesn't ask you why. You can see her wondering whether it's all right to ask. Then comes a nod. The space between you by the fire [sad]grows a little wider.[/sad]"}, "effects": [{"type": "set_flag", "flag": "ended_sayra"}, {"type": "favor", "who": "sayra", "add": -10}], "end": true}
+  ],
+  "source": "original"
 }

@@ -1,0 +1,20 @@
+{
+  "schema": "dialogue_v1",
+  "id": "bond_orso_3",
+  "note_ko": "동료와의 밤 3 — 고비. 그 사람의 이야기가 갈린 뒤. 연인이면 true_/ended_, 아니면 벗으로.",
+  "on_long_rest": {"requires": ["bond_orso_2", "orso_told_mother|orso_confessed|orso_lied|orso_paid_off|orso_took_loot|orso_returned_relics", "!bond_orso_3"], "who": "orso", "priority": 8},
+  "companion_talk": {"who": "orso", "requires": ["bond_orso_2", "orso_told_mother|orso_confessed|orso_lied|orso_paid_off|orso_took_loot|orso_returned_relics", "!bond_orso_3"], "priority": 60},
+  "starts": [{"requires": ["love:orso"], "node": "love"}],
+  "speaker": {"ko": "오르소", "en": "Orso"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "오르소가 노래를 부르지 않고 가사만 읽고 있습니다. 「엄마한테 부를 거야. 열다섯 해 늦었으니까, 첫 줄은 사과로 해야겠지? 근데 [sad]사과는 운이 안 맞아.[/sad]」", "en": "Orso isn't singing. He's just reading the words. \"It's for my mother. I'm fifteen years late, so the first line ought to be an apology, right? Only [sad]nothing rhymes with sorry.[/sad]\""}, "options": [{"text": {"ko": "운이 안 맞아도 불러요. 나는 맨 앞줄에 있을게요.", "en": "Sing it even if it doesn't rhyme. I'll be in the front row."}, "goto": "pal"}, {"text": {"ko": "(그의 류트를 대신 닦아 준다)", "en": "(Polish his lute for him)"}, "goto": "off"}]},
+    {"id": "pal", "text": {"ko": "「[smile]맨 앞줄은 박수 부대 자리가 아닌데. …특별히 허락한다.[/smile]」 오르소가 종이 귀퉁이에 의자를 하나 그립니다. 거기에 당신의 이름을 적습니다.", "en": "\"[smile]The front row isn't for hired applause. ...I'll make an exception.[/smile]\" Orso draws a little chair in the corner of the page and writes your name on it."}, "effects": [{"type": "set_flag", "flag": "bond_orso_3"}, {"type": "favor", "who": "orso", "add": 4}], "end": true},
+    {"id": "off", "text": {"ko": "반음 낮은 줄만은 손대지 말라고, 오르소가 고개도 들지 않고 말합니다. 당신은 이미 알고 있었습니다.", "en": "Without looking up, Orso tells you not to touch the string that's half a step flat. You already knew that."}, "effects": [{"type": "set_flag", "flag": "bond_orso_3"}], "end": true},
+    {"id": "love", "text": {"ko": "오르소가 가방을 열어 보입니다. 굳은 사람들에게서 가져온 것들입니다. 이름표가 붙은 것도, 없는 것도 있습니다. 「내가 이런 놈이야. 농담으로 덮어도 여기 다 들어 있어.」 말이 느립니다. 겁먹으면 빨라지는 사람인데. 「[slow]…보고도 있을 거야?[/slow]」", "en": "Orso opens his bag to show you. It's full of things he took from people who'd stopped. Some have name tags, and some don't. \"This is who I am. I can cover it up with jokes, but it's all in here.\" He talks fast when he's frightened. Right now he's talking slowly. \"[slow]...You've seen it. Are you still staying?[/slow]\""}, "options": [{"text": {"ko": "(가방에서 하나를 꺼내) 이건 누구 거예요? 같이 돌려주러 가요.", "en": "(Take something out of the bag) Whose is this? Let's go give it back together."}, "goto": "good"}, {"text": {"ko": "아니요. 이건 나는 못 덮어요.", "en": "No. I can't look past this."}, "goto": "over"}]},
+    {"id": "good", "text": {"ko": "오르소가 물건을 하나씩 짚으며 이야기합니다. 장터의 아주머니. 피리 부는 꼬마. 이름은 몰라도 자리는 다 기억하고 있습니다. 「[tremble]…평생 걸리겠는데.[/tremble]」 그렇게 하자고 하자, 그가 류트보다 먼저 당신을 [smile]안습니다.[/smile]", "en": "Orso goes through them one by one and tells you about them. A woman at a market. A kid with a flute. He doesn't know the names, but he remembers exactly where each of them stood. \"[tremble]...This is going to take the rest of my life.[/tremble]\" You tell him that's fine by you. He [smile]puts his arms around you[/smile] before he even puts down the lute."}, "effects": [{"type": "set_flag", "flag": "bond_orso_3"}, {"type": "set_flag", "flag": "true_orso"}, {"type": "favor", "who": "orso", "add": 8}], "end": true},
+    {"id": "over", "text": {"ko": "「[grin]그렇지? 나라도 그래.[/grin]」 농담이 이어질 줄 알았는데 이어지지 않습니다. 오르소가 가방을 닫습니다. 「[sad]솔직해서 좋다. 넌 늘 그게 좋았어.[/sad]」", "en": "\"[grin]Right? I'd say the same.[/grin]\" You expect another joke to follow, but it doesn't. Orso closes the bag. \"[sad]I like that you're honest. That's what I always liked.[/sad]\""}, "effects": [{"type": "set_flag", "flag": "bond_orso_3"}, {"type": "set_flag", "flag": "ended_orso"}, {"type": "favor", "who": "orso", "add": -10}], "end": true}
+  ],
+  "source": "original"
+}

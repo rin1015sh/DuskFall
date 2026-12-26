@@ -2,90 +2,18 @@
   "schema": "dialogue_v1",
   "id": "camp_leonic_act3",
   "note_ko": "3막 캠프(레오닉).",
-  "companion_talk": {
-    "who": "leonic",
-    "requires": [
-      "act3_started"
-    ],
-    "priority": 30
-  },
-  "speaker": {
-    "ko": "레오닉 바르탄",
-    "en": "Leonic Vartan"
-  },
+  "companion_talk": {"who": "leonic", "requires": ["act3_started"], "priority": 30},
+  "speaker": {"ko": "레오닉 바르탄", "en": "Leonic Vartan"},
   "attitude": "friendly",
   "start": "greet",
-  "source": "original",
   "nodes": [
-    {
-      "id": "greet",
-      "text": {
-        "ko": "레오닉이 모자를 손에 들고 있습니다. 쓰지도 않고 내려놓지도 않는 것을 보니, 아직 마음을 정하지 못한 모양입니다.",
-        "en": "Leonic is holding her hat in her hands. She doesn't put it on and she doesn't set it down, so it looks as though she hasn't made up her mind."
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "아버지가 저 안에 있다던데요.",
-            "en": "They say your father's in there."
-          },
-          "goto": "father"
-        },
-        {
-          "text": {
-            "ko": "그 모자, 어떻게 할 거예요?",
-            "en": "What are you going to do with the hat?"
-          },
-          "goto": "hat"
-        },
-        {
-          "text": {
-            "ko": "쉬어요.",
-            "en": "Rest."
-          },
-          "goto": "leave"
-        }
-      ]
-    },
-    {
-      "id": "father",
-      "text": {
-        "ko": "모자를 쥔 레오닉의 손에 힘이 들어갑니다. 「[sad]예. 마지막 헌납을 하러 오셨다고 들었습니다. 열 명이라고 합니다. 계약하던 열두 살의 저는 아버지가 저를 자랑스러워하시기를 바랐습니다. 지금은… 부끄러워하셔도 괜찮을 것 같습니다. 제가 옳다면요.[/sad]」",
-        "en": "Leonic's grip tightens on the hat. \"[sad]Yes. I'm told he has come to make one last tithe. Ten people, they say. When I made the pact at twelve, what I wanted was for Father to be proud of me. Now... I believe I could bear it if he were ashamed of me. If I'm right.[/sad]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "hat",
-      "says": [{"requires": ["leonic_pact_broken"], "text": {"ko": "레오닉이 들고 있던 모자를 무릎에 내려놓습니다. 「계약을 깨던 날 한 번 벗었습니다. 햇볕이 정수리에 닿더군요. 낯설었습니다. 그러고도 도로 썼습니다. 벗을 까닭은 있는데, 벗고 설 자리가 아직 없어서요. 내일 정하겠습니다.」", "en": "Leonic sets the hat down on her knee. \"I took it off once, the day I broke the pact. I felt the sun on the crown of my head. It was a strange feeling. And then I put it back on. I have a reason to take it off, but no place yet to stand without it. I'll decide tomorrow.\""}}, {"requires": ["leonic_pact_renegotiated"], "text": {"ko": "레오닉이 모자챙을 잡고 천천히 돌립니다. 그런데 바닥에 비친 그림자는 따라 움직이지 않습니다. 「[tired]그림자를 팔아서 지킨 모자입니다. 아직 그쪽에 매인 몸이라, 벗어도 벗은 것이 아닐 겁니다. 그 등이 꺼지기 전에는요. 내일 정하겠습니다.[/tired]」", "en": "Leonic takes the hat by the brim and slowly turns it. The shadow on the ground doesn't move with it. \"[tired]I sold my shadow to keep this hat. I'm still bound to that side, so taking it off wouldn't truly be taking it off. Not before that lamp goes out. I'll decide tomorrow.[/tired]\""}}, {"requires": ["leonic_paid_with_ally"], "text": {"ko": "레오닉이 대답 대신 모자부터 깊이 눌러씁니다. 「…쓰고 있어야 합니다. 벗으면 제가 누구를 골랐는지, [tremble]얼굴에 다 적혀 있을 것 같아서요.[/tremble] 내일 정하겠습니다. 내일은 피할 수 없을 테니까요.」", "en": "Before she answers, Leonic pulls the hat down low on her head. \"...I have to keep it on. If I take it off, I'm afraid whom I chose [tremble]will be written all over my face.[/tremble] I'll decide tomorrow. There will be no avoiding it tomorrow.\""}}], "text": {
-        "ko": "「내일 정하겠습니다. 미루는 것으로 보이시겠지만, 정말로 내일이 아니면 정할 수 없는 일이라서요.」",
-        "en": "\"I'll decide tomorrow. It must look as though I'm putting it off, but it truly is something I can only decide tomorrow.\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "leave",
-      "text": {
-        "ko": "「편히 쉬십시오.」",
-        "en": "\"Rest well.\""
-      },
-      "end": true
-    }
-  ]
+    {"id": "greet", "text": {"ko": "레오닉이 모자를 손에 들고 있습니다. 쓰지도 않고 내려놓지도 않는 것을 보니, 아직 마음을 정하지 못한 모양입니다.", "en": "Leonic is holding her hat in her hands. She doesn't put it on and she doesn't set it down, so it looks as though she hasn't made up her mind."}, "options": [{"text": {"ko": "(가까이 다가간다)", "en": "(Move close to her)"}, "requires": ["love:leonic"], "goto": "close"}, {"text": {"ko": "아버지가 저 안에 있다던데요.", "en": "They say your father's in there."}, "goto": "father"}, {"text": {"ko": "그 모자, 어떻게 할 거예요?", "en": "What are you going to do with the hat?"}, "goto": "hat"}, {"text": {"ko": "쉬어요.", "en": "Rest."}, "goto": "leave"}]},
+    {"id": "father", "text": {"ko": "모자를 쥔 레오닉의 손에 힘이 들어갑니다. 「[sad]예. 마지막 헌납을 하러 오셨다고 들었습니다. 열 명이라고 합니다. 계약하던 열두 살의 저는 아버지가 저를 자랑스러워하시기를 바랐습니다. 지금은… 부끄러워하셔도 괜찮을 것 같습니다. 제가 옳다면요.[/sad]」", "en": "Leonic's grip tightens on the hat. \"[sad]Yes. I'm told he has come to make one last tithe. Ten people, they say. When I made the pact at twelve, what I wanted was for Father to be proud of me. Now... I believe I could bear it if he were ashamed of me. If I'm right.[/sad]\""}, "options": [{"text": {"ko": "…", "en": "..."}, "goto": "greet"}]},
+    {"id": "hat", "says": [{"requires": ["leonic_pact_broken"], "text": {"ko": "레오닉이 들고 있던 모자를 무릎에 내려놓습니다. 「계약을 깨던 날 한 번 벗었습니다. 햇볕이 정수리에 닿더군요. 낯설었습니다. 그러고도 도로 썼습니다. 벗을 까닭은 있는데, 벗고 설 자리가 아직 없어서요. 내일 정하겠습니다.」", "en": "Leonic sets the hat down on her knee. \"I took it off once, the day I broke the pact. I felt the sun on the crown of my head. It was a strange feeling. And then I put it back on. I have a reason to take it off, but no place yet to stand without it. I'll decide tomorrow.\""}}, {"requires": ["leonic_pact_renegotiated"], "text": {"ko": "레오닉이 모자챙을 잡고 천천히 돌립니다. 그런데 바닥에 비친 그림자는 따라 움직이지 않습니다. 「[tired]그림자를 팔아서 지킨 모자입니다. 아직 그쪽에 매인 몸이라, 벗어도 벗은 것이 아닐 겁니다. 그 등이 꺼지기 전에는요. 내일 정하겠습니다.[/tired]」", "en": "Leonic takes the hat by the brim and slowly turns it. The shadow on the ground doesn't move with it. \"[tired]I sold my shadow to keep this hat. I'm still bound to that side, so taking it off wouldn't truly be taking it off. Not before that lamp goes out. I'll decide tomorrow.[/tired]\""}}, {"requires": ["leonic_paid_with_ally"], "text": {"ko": "레오닉이 대답 대신 모자부터 깊이 눌러씁니다. 「…쓰고 있어야 합니다. 벗으면 제가 누구를 골랐는지, [tremble]얼굴에 다 적혀 있을 것 같아서요.[/tremble] 내일 정하겠습니다. 내일은 피할 수 없을 테니까요.」", "en": "Before she answers, Leonic pulls the hat down low on her head. \"...I have to keep it on. If I take it off, I'm afraid whom I chose [tremble]will be written all over my face.[/tremble] I'll decide tomorrow. There will be no avoiding it tomorrow.\""}}], "text": {"ko": "「내일 정하겠습니다. 미루는 것으로 보이시겠지만, 정말로 내일이 아니면 정할 수 없는 일이라서요.」", "en": "\"I'll decide tomorrow. It must look as though I'm putting it off, but it truly is something I can only decide tomorrow.\""}, "options": [{"text": {"ko": "…", "en": "..."}, "goto": "greet"}]},
+    {"id": "leave", "text": {"ko": "「편히 쉬십시오.」", "en": "\"Rest well.\""}, "end": true},
+    {"id": "close", "text": {"ko": "레오닉이 모자를 벗어 옆에 놓고 기다립니다. 언제부터인가 그것이 신호가 되었습니다. 「[smile]오늘도 함께 계시겠습니까?[/smile]」 당신은 오늘 몫의 대답을 합니다.", "en": "Leonic takes off her hat, sets it beside her, and waits. At some point that became the signal. \"[smile]Will you be with me today, as well?[/smile]\" You give her today's answer."}, "options": [{"text": {"ko": "(그대로 조금 더 있는다)", "en": "(Stay like this a little longer)"}, "goto": "close_stay"}, {"text": {"ko": "…할 말이 있어요. 우리, 그만해요.", "en": "...I have to tell you something. I think we should end this."}, "goto": "close_end"}]},
+    {"id": "close_stay", "text": {"ko": "모닥불이 한 번 무너졌다가 다시 자리를 잡습니다. 아무도 두 사람을 부르지 않습니다.", "en": "The fire collapses once and settles again. No one calls for either of you."}, "end": true},
+    {"id": "close_end", "text": {"ko": "레오닉은 까닭을 묻지 않습니다. 물어도 되는지 한참 생각하는 얼굴입니다. 그러고는 고개를 끄덕입니다. 모닥불 곁의 자리가 [sad]한 뼘 넓어집니다.[/sad]", "en": "Leonic doesn't ask you why. You can see her wondering whether it's all right to ask. Then comes a nod. The space between you by the fire [sad]grows a little wider.[/sad]"}, "effects": [{"type": "set_flag", "flag": "ended_leonic"}, {"type": "favor", "who": "leonic", "add": -10}], "end": true}
+  ],
+  "source": "original"
 }

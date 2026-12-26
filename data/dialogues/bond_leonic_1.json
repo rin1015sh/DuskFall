@@ -1,0 +1,18 @@
+{
+  "schema": "dialogue_v1",
+  "id": "bond_leonic_1",
+  "note_ko": "동료와의 밤 1 — 눈치채기. 마음을 비치면 spark_. tools 없이 data에서 고친다.",
+  "on_long_rest": {"requires": ["favor:leonic_10", "!bond_leonic_1"], "who": "leonic", "priority": 8},
+  "companion_talk": {"who": "leonic", "requires": ["favor:leonic_10", "!bond_leonic_1"], "priority": 60},
+  "speaker": {"ko": "레오닉", "en": "Leonic"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "레오닉이 통나무에 손수건을 깔아 놓고 서 있습니다. 앉지는 않습니다. 「예의상 말씀드리자면, 이 자리는 비어 있습니다. [whisper]아까부터 비워 두었습니다.[/whisper]」", "en": "Leonic has spread a handkerchief on the log and is standing beside it. She hasn't sat down. \"Purely as a courtesy, I should mention that this seat is free. [whisper]I have been keeping it free for some time.[/whisper]\""}, "options": [{"text": {"ko": "누구 자리인데요?", "en": "Whose seat is it?"}, "goto": "ask"}, {"text": {"ko": "(앉아서 왼쪽 신발 끈을 묶어 달라는 듯 발을 내민다)", "en": "(Sit down and hold out your left foot to be tied)"}, "goto": "spark"}, {"text": {"ko": "그럼 나란히 앉아요. 손수건은 접어 두고요.", "en": "Let's both sit, then. And put the handkerchief away."}, "goto": "pal"}, {"text": {"ko": "서 있을게요.", "en": "I'll stand."}, "goto": "off"}]},
+    {"id": "ask", "text": {"ko": "「그, 특정한 분을 염두에 둔 것은 아닙니다.」 모자챙이 점점 내려옵니다. 「늦게 주무시고, 남의 짐을 먼저 들어 주시고, 왼쪽 신발 끈이 자주 풀리시는… [whisper]일반적인 분입니다.[/whisper]」", "en": "\"I, er, had no particular person in mind.\" The brim of her hat dips lower and lower. \"Someone who goes to bed late, who carries other people's packs before their own, whose left shoelace is forever coming undone... [whisper]a person in general.[/whisper]\""}, "options": [{"text": {"ko": "(앉아서 왼쪽 신발 끈을 묶어 달라는 듯 발을 내민다)", "en": "(Sit down and hold out your left foot to be tied)"}, "goto": "spark"}, {"text": {"ko": "그럼 나란히 앉아요. 손수건은 접어 두고요.", "en": "Let's both sit, then. And put the handkerchief away."}, "goto": "pal"}, {"text": {"ko": "서 있을게요.", "en": "I'll stand."}, "goto": "off"}]},
+    {"id": "spark", "text": {"ko": "레오닉이 숨을 멈춥니다. 그러고는 귀족이 해서는 안 되는 일을 합니다. 무릎을 꿇고 끈을 묶는 것입니다. 매듭이 지나치게 예쁩니다. 「[surprise]풀리지 않게 묶었습니다. 풀리시면… 다시 오십시오.[/surprise]」 반 박자 늦은 그림자가 그보다 먼저 고개를 끄덕입니다.", "en": "Leonic stops breathing. Then she does something no noble is ever supposed to do. She kneels and ties your shoe. The knot is much too pretty. \"[surprise]That should hold. If it doesn't... do come back.[/surprise]\" Her shadow is always half a beat behind her. This time it nods before she does."}, "effects": [{"type": "set_flag", "flag": "bond_leonic_1"}, {"type": "set_flag", "flag": "spark_leonic"}, {"type": "favor", "who": "leonic", "add": 4}], "end": true},
+    {"id": "pal", "text": {"ko": "레오닉이 맨 통나무에 앉습니다. 평생 처음인 것 같은 자세입니다. 「…딱딱하군요.」 잠깐 뒤에 그가 다시 말합니다. 「[smile]좋습니다. 딱딱해서요.[/smile]」", "en": "Leonic sits down on the bare log. From the way she does it, it may be the first time in her life. \"...It's hard.\" A moment later she speaks again. \"[smile]I like it. It's hard.[/smile]\""}, "effects": [{"type": "set_flag", "flag": "bond_leonic_1"}, {"type": "favor", "who": "leonic", "add": 3}], "end": true},
+    {"id": "off", "text": {"ko": "「물론입니다. 서 계시는 것도 훌륭합니다.」 레오닉이 손수건을 네 번 접어 넣습니다. 그리고 옆에 같이 섭니다.", "en": "\"Of course. Standing is excellent.\" Leonic folds the handkerchief four times and puts it away. Then she stands there with you."}, "effects": [{"type": "set_flag", "flag": "bond_leonic_1"}], "end": true}
+  ],
+  "source": "original"
+}

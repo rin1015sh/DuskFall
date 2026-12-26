@@ -87,7 +87,7 @@ func _make(c: Object) -> Dictionary:
 
 
 ## 호감도 막대 한 줄: 막대 + 단계 이름
-static func bar(v: int, width: float = 150.0) -> Control:
+static func bar(v: int, width: float = 150.0, love: bool = false) -> Control:
 	var h := HBoxContainer.new()
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	h.add_theme_constant_override("separation", 10)
@@ -106,7 +106,7 @@ static func bar(v: int, width: float = 150.0) -> Control:
 		b.draw_rect(Rect2(0, 0, w, 8), Color(S.BRONZE, 0.8), false, 1.0))
 	h.add_child(b)
 	var l := Label.new()
-	l.text = UiText.name_of(Favor.tier(v))
+	l.text = UiText.name_of(Favor.tier(v)) + (" · " + UiText.t("in_love") if love else "")
 	l.add_theme_font_size_override("font_size", 13)
 	l.add_theme_color_override("font_color", S.GOLD_SOFT if v > 20 else DOWN if v <= -20 else S.TEXT_DIM)
 	h.add_child(l)
