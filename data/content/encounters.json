@@ -4,34 +4,34 @@
   "encounters": [
     {"id": "av_farm", "map": "ashbrook_vale", "zone": "farm", "source": "original",
       "waves": [
-        {"foes": [{"cell": [39, 112], "monster": "wolf"}], "min": "normal", "round": 3, "sign": {"en": "Past the wall a wolf howls, long and low. There are more of them", "ko": "담 너머에서 늑대가 길게 웁니다. 무리가 더 있는 모양입니다"}, "text": {"en": "Another wolf cuts across the field", "ko": "늑대 한 마리가 더 밭을 가로질러 옵니다"}},
-        {"foes": [{"cell": [39, 100], "monster": "wolf"}], "min": "hard", "round": 4, "sign": {"en": "Past the wall a wolf howls, long and low. There are more of them", "ko": "담 너머에서 늑대가 길게 웁니다. 무리가 더 있는 모양입니다"}, "text": {"en": "The last of the pack leaps the wall", "ko": "무리의 마지막 늑대가 담을 넘어옵니다"}}
+        {"foes": [{"cell": [39, 112], "monster": "wolf"}], "min": "normal", "party": 3, "round": 3, "sign": {"en": "Past the wall a wolf howls, long and low. There are more of them", "ko": "담 너머에서 늑대가 길게 웁니다. 무리가 더 있는 모양입니다"}, "text": {"en": "Another wolf cuts across the field", "ko": "늑대 한 마리가 더 밭을 가로질러 옵니다"}},
+        {"foes": [{"cell": [39, 100], "monster": "wolf"}], "min": "hard", "party": 3, "round": 4, "sign": {"en": "Past the wall a wolf howls, long and low. There are more of them", "ko": "담 너머에서 늑대가 길게 웁니다. 무리가 더 있는 모양입니다"}, "text": {"en": "The last of the pack leaps the wall", "ko": "무리의 마지막 늑대가 담을 넘어옵니다"}}
       ]
     },
     {"id": "av_toll", "map": "ashbrook_vale", "zone": "toll", "source": "original",
-      "waves": [
-        {"caller": "toll_boss", "foes": [{"cell": [69, 77], "monster": "bandit"}], "min": "normal", "round": 3, "sign": {"en": "One of the bandits blows a horn. Unless that one falls, more will come from across the bridge", "ko": "산적 하나가 뿔피리를 붑니다. 그자를 쓰러뜨리지 않으면 다리 건너에서 더 옵니다"}, "text": {"en": "A bandit runs in from across the bridge", "ko": "다리 건너에서 산적이 달려옵니다"}},
-        {"caller": "toll_boss", "foes": [{"cell": [71, 77], "monster": "bandit"}], "min": "hard", "round": 3, "sign": {"en": "One of the bandits blows a horn. Unless that one falls, more will come from across the bridge", "ko": "산적 하나가 뿔피리를 붑니다. 그자를 쓰러뜨리지 않으면 다리 건너에서 더 옵니다"}, "text": {"en": "The lookout follows", "ko": "망을 보던 산적도 뒤따라옵니다"}}
+      "waves": [{"round": 2, "min": "normal", "party": 2, "foes": [{"cell": [78, 69], "monster": "bandit"}], "caller": "toll_boss", "sign": {"en": "One of the bandits blows a horn. Unless that one falls, more will come from across the bridge", "ko": "산적 하나가 뿔피리를 붑니다. 그자를 쓰러뜨리지 않으면 다리 건너에서 더 옵니다"}, "text": {"ko": "순찰 돌던 산적이 뛰어 돌아옵니다", "en": "The bandit on patrol comes running back"}}, 
+        {"caller": "toll_boss", "foes": [{"cell": [69, 77], "monster": "bandit"}], "min": "normal", "party": 3, "round": 3, "sign": {"en": "One of the bandits blows a horn. Unless that one falls, more will come from across the bridge", "ko": "산적 하나가 뿔피리를 붑니다. 그자를 쓰러뜨리지 않으면 다리 건너에서 더 옵니다"}, "text": {"en": "A bandit runs in from across the bridge", "ko": "다리 건너에서 산적이 달려옵니다"}},
+        {"caller": "toll_boss", "foes": [{"cell": [71, 77], "monster": "bandit"}], "min": "hard", "party": 3, "round": 3, "sign": {"en": "One of the bandits blows a horn. Unless that one falls, more will come from across the bridge", "ko": "산적 하나가 뿔피리를 붑니다. 그자를 쓰러뜨리지 않으면 다리 건너에서 더 옵니다"}, "text": {"en": "The lookout follows", "ko": "망을 보던 산적도 뒤따라옵니다"}}
       ],
       "spoils": [{"item": "wayfarers_ring", "on": "toll_boss"}]
     },
     {"id": "av_hollow", "map": "ashbrook_vale", "zone": "hollow", "source": "original",
       "waves": [
-        {"caller": "hollow_boss", "foes": [{"cell": [32, 51], "monster": "goblin_warrior"}], "min": "normal", "round": 3, "sign": {"en": "The goblin boss bangs on a pot lid. Unless the boss falls, more goblins will come out of hiding", "ko": "고블린 두목이 냄비 뚜껑을 두드립니다. 두목을 쓰러뜨리지 않으면 숨은 고블린이 더 나옵니다"}, "text": {"en": "A goblin scrambles out from behind the hollow", "ko": "움푹 꺼진 땅 뒤에서 고블린이 기어 나옵니다"}},
-        {"caller": "hollow_boss", "foes": [{"cell": [28, 51], "monster": "goblin_warrior"}], "min": "hard", "round": 3, "sign": {"en": "The goblin boss bangs on a pot lid. Unless the boss falls, more goblins will come out of hiding", "ko": "고블린 두목이 냄비 뚜껑을 두드립니다. 두목을 쓰러뜨리지 않으면 숨은 고블린이 더 나옵니다"}, "text": {"en": "One more goblin bursts out of hiding", "ko": "숨어 있던 고블린이 하나 더 뛰어듭니다"}}
+        {"caller": "hollow_boss", "foes": [{"cell": [32, 51], "monster": "goblin_warrior"}], "min": "normal", "party": 4, "round": 3, "sign": {"en": "The goblin boss bangs on a pot lid. Unless the boss falls, more goblins will come out of hiding", "ko": "고블린 두목이 냄비 뚜껑을 두드립니다. 두목을 쓰러뜨리지 않으면 숨은 고블린이 더 나옵니다"}, "text": {"en": "A goblin scrambles out from behind the hollow", "ko": "움푹 꺼진 땅 뒤에서 고블린이 기어 나옵니다"}},
+        {"caller": "hollow_boss", "foes": [{"cell": [28, 51], "monster": "goblin_warrior"}], "min": "hard", "party": 4, "round": 3, "sign": {"en": "The goblin boss bangs on a pot lid. Unless the boss falls, more goblins will come out of hiding", "ko": "고블린 두목이 냄비 뚜껑을 두드립니다. 두목을 쓰러뜨리지 않으면 숨은 고블린이 더 나옵니다"}, "text": {"en": "One more goblin bursts out of hiding", "ko": "숨어 있던 고블린이 하나 더 뛰어듭니다"}}
       ],
       "spoils": [{"item": "gloves_of_the_bramble_archer", "on": "hollow_boss"}]
     },
     {"id": "av_tower", "map": "ashbrook_vale", "zone": "tower", "source": "original",
       "waves": [
-        {"caller": "tower_captain", "foes": [{"cell": [72, 38], "monster": "bandit"}], "min": "normal", "round": 2, "sign": {"en": "The bandit captain bellows at the tower for everyone to get out here. While the captain stands, more will come", "ko": "산적 두목이 탑에 대고 다 나오라고 고함칩니다. 두목이 서 있는 한 안에서 더 나옵니다"}, "text": {"en": "A bandit bursts out of the tower", "ko": "탑 안에서 산적 하나가 뛰어나옵니다"}}
+        {"caller": "tower_captain", "foes": [{"cell": [72, 38], "monster": "bandit"}], "min": "normal", "party": 4, "round": 2, "sign": {"en": "The bandit captain bellows at the tower for everyone to get out here. While the captain stands, more will come", "ko": "산적 두목이 탑에 대고 다 나오라고 고함칩니다. 두목이 서 있는 한 안에서 더 나옵니다"}, "text": {"en": "A bandit bursts out of the tower", "ko": "탑 안에서 산적 하나가 뛰어나옵니다"}}
       ],
       "spoils": [{"item": "longsword_plus_1", "on": "tower_captain"}]
     },
     {"id": "av_grove", "map": "ashbrook_vale", "zone": "grove", "source": "original",
       "waves": [
-        {"foes": [{"cell": [132, 50], "monster": "giant_spider"}], "min": "normal", "round": 3, "sign": {"en": "The webs tremble from far off", "ko": "멀리서부터 거미줄이 떨려 옵니다"}, "text": {"en": "A spider drops from the canopy", "ko": "나무 위에서 거미가 내려옵니다"}},
-        {"foes": [{"cell": [132, 56], "monster": "giant_spider"}], "min": "hard", "round": 3, "sign": {"en": "The webs tremble from far off", "ko": "멀리서부터 거미줄이 떨려 옵니다"}, "text": {"en": "Another spider descends", "ko": "거미가 한 마리 더 내려옵니다"}}
+        {"foes": [{"cell": [132, 50], "monster": "giant_spider"}], "min": "normal", "party": 3, "round": 3, "sign": {"en": "The webs tremble from far off", "ko": "멀리서부터 거미줄이 떨려 옵니다"}, "text": {"en": "A spider drops from the canopy", "ko": "나무 위에서 거미가 내려옵니다"}},
+        {"foes": [{"cell": [132, 56], "monster": "giant_spider"}], "min": "hard", "party": 3, "round": 3, "sign": {"en": "The webs tremble from far off", "ko": "멀리서부터 거미줄이 떨려 옵니다"}, "text": {"en": "Another spider descends", "ko": "거미가 한 마리 더 내려옵니다"}}
       ]
     },
     {"id": "er_ambush", "map": "ember_road", "zone": "ambush", "source": "original",

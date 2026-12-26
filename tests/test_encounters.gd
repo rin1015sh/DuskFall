@@ -270,3 +270,18 @@ func test_archer_moves_to_a_shooting_spot_when_no_path() -> void:
 		assert_true(g.distance(c, Vector2i(18, 3)) < 16, str(c))
 	assert_eq(ShootSpot.reach_of(melee), 0)
 	_free()
+
+
+## 동료가 먼저 거절해 혼자·둘인 골짜기(2026-12-26): 증원의 party 인원보다 적게 서 있으면 오지 않는다
+func test_wave_waits_for_party_size() -> void:
+	for n: int in [1, 2, 4]:
+		var b := _world("ashbrook_vale", "normal", 2)
+		while b["party"].size() > n:  # 월드의 파티와 같은 배열일 수도, 아닐 수도 있다
+			var c: Node = b["party"].pop_back()
+			b["world"]["party"].erase(c)
+			b["world"]["grid"].remove(c)
+		var tm := _fight(b, "toll")
+		var keys: Array = Encounters.pending(b["world"]).map(func(p: Dictionary) -> String: return p["key"])
+		assert_eq(keys, {1: [], 2: ["av_toll:0"], 4: ["av_toll:0", "av_toll:1"]}[n], "%d명" % n)
+		tm.end_combat()
+		_free()

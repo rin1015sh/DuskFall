@@ -180,6 +180,7 @@
 
 ## 월드 확장 장치·도구 (2026-12-24 — docs/content_expansion/DESIGN.md)
 - 버티기 `scripts/rules/hold_out.gd`: 맵 `holds` [{zone, rounds, faction?, when?, set, sign, text}]. TurnManager가 전투 시작·라운드 시작·끝에 부른다.
+- 증원의 `party`(2~4): 파티에서 살아 있는 사람이 이 수보다 적으면 예고도 증원도 없다. 동료가 먼저 거절하는 골짜기 조우에 쓴다(2026-12-26).
 - 증원으로 오는 도움: 조우 `waves`에 `links`(장치 연결)를 쓰면 적 대신 그 연결이 켜진다. 난이도와 무관하고 `when`으로 앞서 한 일을 읽는다(예: act3_echoes_encounters.json — 종골의 종·별빛 닻줄이 꼭대기에서 해의 칼을 무디게 함). 시험 tests/test_starwreck.gd.
 - 차례 맞추기 `scripts/rules/sequences.gd`: 장치 연결 `{"sequence", "step", "of", "flag", "wrong"}`. 어디까지 눌렀는지는 world["counters"]에 저장.
 - `devices.gd`의 깃발 연결은 깃발이 바뀔 때만 `Quests.apply_flags`를 부른다(물 → 인물 → 자물쇠 차례. 잠긴 칸에는 인물이 설 수 없어 물이 먼저).

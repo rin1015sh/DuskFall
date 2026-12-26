@@ -99,6 +99,15 @@ func test_catching_her_hand_keeps_your_gold() -> void:
 	assert_false(flag(w, "tc_tis_gold"))
 
 
+## 기름 창고(2026-12-26): 혼자면 몽둥이 든 둘뿐, 티스와 함께면 쇠뇌잡이까지 셋
+func test_oil_store_is_lighter_alone() -> void:
+	for with_tis: bool in [false, true]:
+		var b := _new_game("wizard", "tithe_cells", {"tc_tis_joined": true} if with_tis else {})
+		var foes: Array = b["grid"].creatures().filter(func(c: Node) -> bool: return c.faction == "tc_oil").map(func(c: Node) -> String: return str(c.name))
+		foes.sort()
+		assert_eq(foes, ["carter", "foreman", "lookout"] if with_tis else ["carter", "foreman"])
+
+
 func test_prisoners_can_always_be_saved() -> void:
 	for path: Array in [["lifted"], ["slips", "braced"]]:
 		var w := _new_game()

@@ -90,7 +90,6 @@
   {"id": "farm_settler_c", "cell": [36, 110], "monster": "goblin_warrior", "team": "neutral", "facing": [0, 1], "faction": "settled_goblins", "when": ["goblins_resettled"]},
   {"id": "toll_boss", "cell": [73, 72], "monster": "bandit", "facing": [0, 1], "faction": "toll_bandits", "dialogue": "bandit_toll"},
   {"id": "toll_bandit_a", "cell": [68, 71], "monster": "bandit", "facing": [1, 1], "faction": "toll_bandits"},
-  {"id": "toll_bandit_b", "cell": [78, 69], "monster": "bandit", "facing": [-1, 1], "faction": "toll_bandits", "patrol": [[78, 69], [82, 66], [78, 64]]},
   {"id": "hollow_boss", "cell": [30, 41], "monster": "goblin_boss", "facing": [1, 1], "faction": "hollow_goblins", "dialogue": "greyear_hollow", "story_id": "hollow_boss"},
   {"id": "hollow_goblin_a", "cell": [27, 45], "monster": "goblin_warrior", "facing": [1, 1], "faction": "hollow_goblins"},
   {"id": "hollow_lookout", "cell": [26, 31], "monster": "goblin_warrior", "facing": [0, 1], "faction": "hollow_goblins"},

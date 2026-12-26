@@ -62,6 +62,7 @@
    "faction": "tc_oil",
    "facing": [-1, 0],
    "name": {"ko": "다락의 쇠뇌잡이", "en": "Loft Crossbowman"},
+   "when": ["tc_tis_joined"],
    "look": {"tunic": "#6a5a3a", "armor": "leather", "outfit_parts": ["scarf"], "accent": "#b8903a"}
   },
   {
@@ -71,8 +72,7 @@
    "faction": "tc_oil",
    "facing": [0, -1],
    "name": {"ko": "수금꾼 조장", "en": "Head Collector"},
-   "look": {"tunic": "#6a5a3a", "armor": "leather", "outfit_parts": ["scarf"], "accent": "#b8903a", "head": {"shape": "hood", "color": "#7a3a2a"}},
-   "when": ["tc_tis_joined"]
+   "look": {"tunic": "#6a5a3a", "armor": "leather", "outfit_parts": ["scarf"], "accent": "#b8903a", "head": {"shape": "hood", "color": "#7a3a2a"}}
   },
   {
    "id": "corin",

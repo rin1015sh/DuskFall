@@ -2,6 +2,7 @@ extends RefCounted
 ## 조우 보탬(2026-12-24 — data/content/encounters.json): 맵 전투 구역마다 증원(waves)과 전리품(spoils).
 ##   증원: 싸움이 시작되면 예고(sign)하고, round가 시작될 때 cell 둘레에 나타나 그 라운드부터 싸운다. min 난이도부터.
 ##     caller(부르는 이)를 그 전에 쓰러뜨리거나, 그 전에 싸움을 끝내면 오지 않는다 — 빨리 끝내거나 누구를 먼저 칠지 고르는 재미.
+##     party = 파티가 이 인원 이상일 때만(2026-12-26 — 동료가 먼저 거절해 혼자·둘인 골짜기).
 ##   전리품: 그 스폰의 소지품에 넣어 둔다(시체에서 가져간다). 난이도와 상관없이 같다.
 ##   도움(links가 있는 차례, 2026-12-24 월드 확장): 앞에서 한 일이 돌아온다(종소리·별빛 닻줄). 적 대신 장치 연결을 켠다 — 난이도와 상관없이 온다. when 깃발이 있어야 예고도 한다.
 ## 상태는 world["waves_done"] {"<조우 id>:<차례>": true} — 저장한다(물러났다 다시 싸워도 또 오지 않는다).
@@ -42,7 +43,7 @@ static func pending(world: Dictionary) -> Array:
 				continue
 			if not w.has("links") and (not bool(d["waves"]) or int(RulesDB.get_entry("difficulty", str(w["min"]))["rank"]) > int(d["rank"])):
 				continue
-			if not Dialogue.requires_met(world, w.get("when", [])):
+			if not Dialogue.requires_met(world, w.get("when", [])) or _standing(world) < int(w.get("party", 1)):
 				continue
 			if w.has("present") and not _alive_foe(world, str(w["present"])):
 				continue
@@ -50,6 +51,11 @@ static func pending(world: Dictionary) -> Array:
 				continue
 			out.append({"key": key, "wave": w})
 	return out
+
+
+## 서 있는 우리 편 인원(파티 — 함께 싸우는 이는 세지 않는다). 동료가 아직 거절한 초반에는 증원(party)이 오지 않는다
+static func _standing(world: Dictionary) -> int:
+	return world.get("party", []).filter(func(c: Variant) -> bool: return is_instance_valid(c) and not c.dead).size()
 
 
 static func _alive_foe(world: Dictionary, id: String) -> bool:
