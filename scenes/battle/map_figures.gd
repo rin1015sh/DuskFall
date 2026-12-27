@@ -91,6 +91,8 @@ func _build(f: Dictionary) -> Node3D:
 	rig.play(str(ps[0]))
 	rig.anim_t = float(ps[1])
 	rig.pose(str(ps[0]), float(ps[1]))
+	if f.has("tool"):
+		preload("res://scenes/battle/doll_tools.gd").show(rig, str(f["tool"]))
 	rig.set_process(false)  # 멈춘 사람
 	var body := Node3D.new()
 	body.scale = Vector3(1, V.UPRIGHT, 1)

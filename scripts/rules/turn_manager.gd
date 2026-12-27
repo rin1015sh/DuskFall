@@ -13,6 +13,7 @@ const Encounters := preload("res://scripts/rules/encounters.gd")
 const Retreat := preload("res://scripts/rules/retreat.gd")
 const ZoneEscape := preload("res://scripts/rules/zone_escape.gd")
 const TimeLoop := preload("res://scripts/rules/time_loop.gd")
+const March := preload("res://scripts/rules/march.gd")
 const HoldOut := preload("res://scripts/rules/hold_out.gd")
 const SpellPrep := preload("res://scripts/rules/spell_prep.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
@@ -91,6 +92,8 @@ func _on_hp_zero(info: Dictionary) -> void:
 func _join_if_hit(attacker: Variant, target: Variant) -> void:
 	if mode != "combat" or not (attacker is Node) or not (target is Node):
 		return
+	if target.has_meta("marching"):
+		return  # 등을 들고 걷는 이는 순서에 들지 않는다(march.gd)
 	if attacker in order and not target in order and not target in _pending and not target.dead:
 		_pending.append(target)
 
@@ -174,6 +177,7 @@ func start_combat(zone_id: String, surprised: Array = [], extra: Array = []) -> 
 		c.set_meta("not_acted_yet", true)  # 암살자형: 아직 턴을 갖지 않은 생물
 		if c in surprised and not c.has_cap("surprise_immune"):  # 경계(재주): 기습당하지 않는다
 			c.apply_condition("surprised", -1, "combat_start")
+	March.combat_start(world)  # 등을 든 이들은 순서에서 빠져 길을 걷는다
 	_sort_order()
 	Encounters.combat_start(world)  # 난이도 수치·증원 예고
 	HoldOut.combat_start(world)  # 버티기 알림
@@ -237,6 +241,7 @@ func end_combat(outcome: String = "victory") -> void:
 		c.remove_condition("surprised")
 	if world.has("grid"):
 		HoldOut.finish(world, outcome)
+		March.finish(world, outcome)
 		CaveIn.finish(world, outcome)
 		load("res://scripts/rules/allies.gd").leave(world)
 		load("res://scripts/rules/battle_results.gd").record_deaths(world)  # 이야기 인물 사망·전투 결과 플래그(H9)
@@ -302,7 +307,7 @@ func _on_enter_tile(c: Object, _cell: Vector2i) -> void:
 		# 이탈은 도주하는 적만(메타 fleeing). 쫓아 나가는 적은 구역 밖에서도 참가자다(9단계 악용 5).
 		if c.team == "enemy" and c.get_meta("fleeing", false) and not _in_zone(c):
 			leave(c)
-	elif _in_zone(c) and c.team == "party" and not c in _pending:
+	elif _in_zone(c) and c.team == "party" and not c in _pending and not c.has_meta("marching"):
 		_pending.append(c)
 
 
@@ -443,6 +448,10 @@ func end_turn(c: Node) -> void:
 		return
 	if mode == "combat" and (check_end() or ZoneEscape.check(world)):
 		return
+	if mode == "combat":
+		March.after_turn(world)
+		if mode != "combat":
+			return
 	if mode == "combat" and not Legendary.after_turn(world, c).is_empty() and check_end():
 		return  # 우두머리의 전설적 행동(legendary.gd)
 	if current_group().is_empty():
@@ -465,6 +474,10 @@ func _end_round() -> void:
 		if mode != "combat":  # 마지막 적이 물러나며 이미 끝났을 수 있다(retreat → leave)
 			return  # 다 버텼다(hold_out.gd)
 	if mode == "combat":
+		var risen := March.round_start(world)
+		if mode != "combat":
+			return  # 마지막 등이 라운드 끝에 닿았다
+		_pending.append_array(risen)
 		_pending.append_array(Encounters.round_start(world))  # 때가 된 증원은 이 라운드부터
 	for c: Node in _pending:
 		if not c.dead:

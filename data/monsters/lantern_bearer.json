@@ -1,0 +1,53 @@
+{
+  "schema": "monster_v1",
+  "id": "lantern_bearer",
+  "name": {
+    "ko": "등을 든 사람",
+    "en": "Lantern-Bearer"
+  },
+  "size": "medium",
+  "creature_type": "humanoid",
+  "cr": 0,
+  "xp": 10,
+  "level": 1,
+  "xp_category": "civilian",
+  "proficiency_bonus": 2,
+  "ac": 12,
+  "hp": 60,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+  },
+  "saves": {
+    "str": 0,
+    "dex": 2,
+    "con": 2,
+    "int": 0,
+    "wis": 0,
+    "cha": 0
+  },
+  "actions": [],
+  "weight_kg": 70,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "image": "res://assets/actors/monsters/raider_cutthroat.webp",
+    "doll": {
+      "skin": "#c8a080",
+      "hair": "#5a4030",
+      "tunic": "#2e2a34",
+      "weapon": "",
+      "tool": "lantern"
+    }
+  },
+  "source": "original",
+  "ai": {
+    "style": "melee"
+  },
+  "notes_ko": "칼레단 축제 거리의 마지막 행렬(marches — march.gd). 싸우지 않고 걷기만 한다."
+}

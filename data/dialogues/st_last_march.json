@@ -1,0 +1,95 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_last_march",
+ "speaker": {
+  "ko": "등을 든 사람",
+  "en": "Lantern-Bearer"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "굳은 인파 속에 등 여섯 개가 켜져 있습니다. 맨 앞 노인은 발을 반쯤 든 채로 북쪽을 봅니다. 불꽃만 흔들립니다. 「…광장까지. 이름 읽는 데까지만 가면 되는데.」",
+    "en": "Six lanterns are lit in the frozen crowd. The old one in front faces north with one foot half off the ground. Only the flames move. \"...To the square. Only as far as where they read the names.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "왜 멈췄어요?",
+      "en": "Why did you stop?"
+     },
+     "goto": "why"
+    },
+    {
+     "text": {
+      "ko": "우리가 앞을 트겠습니다.",
+      "en": "We'll clear the way."
+     },
+     "goto": "go"
+    },
+    {
+     "text": {
+      "ko": "(물러난다)",
+      "en": "(Step back)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "text": {
+    "ko": "「앞에 서 있잖소, 저것들이.」 노인의 눈이 거리 저편을 가리킵니다. 인파 사이에서 호박빛 어깨 하나가 이쪽으로 돌아섭니다.",
+    "en": "\"Those are standing in front.\" The old eyes point up the street. Between the stopped bodies, an amber shoulder turns this way."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "우리가 앞을 트겠습니다.",
+      "en": "We'll clear the way."
+     },
+     "goto": "go"
+    },
+    {
+     "text": {
+      "ko": "(물러난다)",
+      "en": "(Step back)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "go",
+   "text": {
+    "ko": "뒤에 선 여자가 등을 고쳐 듭니다. 「그럼 걸을게요. 저것들 하나씩 다 잡으려 들지 마요. 우리 앞만 비면 돼요.」",
+    "en": "The woman behind lifts her lantern a little higher. \"Then we'll walk. Don't try to put down every one of them. We only need the road in front of us.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(물러난다)",
+      "en": "(Step back)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

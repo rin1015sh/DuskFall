@@ -144,12 +144,8 @@
         {"caller": "bell_keeper", "foes": [{"cell": [159, 4], "monster": "amber_wraith"}, {"cell": [159, 8], "monster": "amber_wraith"}], "min": "hard", "round": 4, "sign": {"en": "The keeper takes hold of the rope. Unless the keeper falls, the bell will call the priests", "ko": "종지기가 종줄을 잡습니다. 종지기를 쓰러뜨리지 않으면 종이 사제들을 부릅니다"}, "text": {"en": "The bell tolls again. Two more priests come", "ko": "종이 다시 울립니다. 사제가 둘 더 옵니다"}}
       ]
     },
-    {"id": "ca_festival", "map": "calledan", "zone": "festival_street", "elite": {"hp": 1.6, "dmg": 2.2, "hit": 2}, "source": "original",
-      "waves": [
-        {"foes": [{"cell": [34, 87], "monster": "amber_wraith"}, {"cell": [29, 87], "monster": "amber_wraith"}, {"cell": [31, 87], "monster": "amber_wraith"}], "min": "normal", "round": 2, "sign": {"en": "In the frozen procession, a tambourine jingles once", "ko": "멈춘 행렬 속에서 탬버린이 한 번 울립니다"}, "text": {"en": "Wraiths break from the frozen procession", "ko": "축제 행렬에서 망령들이 빠져나옵니다"}},
-        {"foes": [{"cell": [22, 87], "monster": "amber_wraith"}, {"cell": [37, 87], "monster": "amber_wraith"}], "min": "hard", "round": 3, "sign": {"en": "In the frozen procession, a tambourine jingles once", "ko": "멈춘 행렬 속에서 탬버린이 한 번 울립니다"}, "text": {"en": "The procession moves again", "ko": "행렬이 다시 움직이기 시작합니다"}}
-      ]
-    },
+    {"id": "ca_festival", "map": "calledan", "zone": "festival_street", "elite": {"hp": 1.4, "dmg": 1.8, "hit": 2}, "source": "original",
+      "note_ko": "증원은 맵 marches의 rise(march.gd)"},
     {"id": "ca_square", "map": "calledan", "zone": "square", "elite": {"hp": 1.25, "dmg": 1.5, "hit": 1}, "source": "original",
       "waves": [
         {"caller": "block_knight_0", "foes": [{"cell": [87, 60], "monster": "ashcloak_veteran"}, {"cell": [63, 60], "monster": "ashcloak_veteran"}], "min": "normal", "round": 2, "sign": {"en": "An Ashcloak knight shouts names over the barricade. Unless that knight falls, they will come", "ko": "재망토 기사 하나가 바리케이드 너머로 이름을 부릅니다. 그자를 쓰러뜨리지 않으면 불린 이들이 옵니다"}, "text": {"en": "Two knights come over the barricade", "ko": "바리케이드 너머에서 기사 둘이 옵니다"}},

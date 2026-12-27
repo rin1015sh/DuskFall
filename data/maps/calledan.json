@@ -491,6 +491,7 @@
    ],
    "legend": {"c": {"material": "stone", "floor": "ground_mud", "height": 0, "surface": "deep_water", "flags": ["impassable"]}}
   },
+  {"type": "flags", "note_ko": "해시계탑 그림자 — 축제 광장(행렬의 등이 닿은 만큼 걷힌다)", "points": [[60, 52], [93, 52], [93, 80], [60, 80]], "flags": ["shadow"]},
   {"type": "flags", "note_ko": "해시계탑 그림자 — 축제 거리 서쪽(망령이 움직이는 곳)", "points": [[22, 61], [31, 61], [31, 102], [22, 102]], "flags": ["shadow"]},
   {"type": "flags", "note_ko": "집 그늘 — 동쪽 뒷골목 입구", "points": [[40, 74], [52, 74], [52, 78], [40, 78]], "flags": ["shadow"]},
   {"type": "flags", "note_ko": "정문 광장 가장자리 그늘", "points": [[113, 58], [122, 58], [122, 93], [113, 93]], "flags": ["shadow"]},
@@ -565,6 +566,12 @@
       ["coat_pegs", "hats", 6, 1, "walk"]
      ],
      "light_sources": [
+  {"id": "march_lamp_1", "cell": [68, 63], "bright": 4, "dim": 5, "off": true},
+  {"id": "march_lamp_2", "cell": [71, 62], "bright": 4, "dim": 5, "off": true},
+  {"id": "march_lamp_3", "cell": [80, 62], "bright": 4, "dim": 5, "off": true},
+  {"id": "march_lamp_4", "cell": [83, 63], "bright": 4, "dim": 5, "off": true},
+  {"id": "march_lamp_5", "cell": [70, 65], "bright": 4, "dim": 5, "off": true},
+  {"id": "march_lamp_6", "cell": [81, 65], "bright": 4, "dim": 5, "off": true},
       {"id": "lc_bar_candle", "cell": [8, 4], "bright": 2, "dim": 3},
       {"id": "lc_table_a", "cell": [2, 5], "bright": 1, "dim": 3},
       {"id": "lc_table_b", "cell": [6, 6], "bright": 1, "dim": 3},
@@ -3267,6 +3274,12 @@
   {"id": "calledan_entry", "cell": [30, 125]},
   {"id": "gnomon_back_entry", "cell": [133, 59]},
   {"id": "sewer_back_entry", "cell": [228, 134]},
+  {"id": "march_0", "cell": [31, 98], "monster": "lantern_bearer", "team": "neutral", "faction": "last_march", "facing": [0, -1], "dialogue": "st_last_march", "light": {"bright": 1, "dim": 3}, "when": ["!fest_march_done"], "look": {"skin": "#d8b090", "hair": "#d8d4c8", "tunic": "#2e2a34", "outfit_parts": ["shawl"], "weapon": ""}},
+  {"id": "march_1", "cell": [31, 100], "monster": "lantern_bearer", "team": "neutral", "faction": "last_march", "facing": [0, -1], "dialogue": "st_last_march", "light": {"bright": 1, "dim": 3}, "when": ["!fest_march_done"], "look": {"skin": "#a87850", "hair": "#3a2a1e", "tunic": "#34303c", "outfit_parts": ["shawl"], "weapon": ""}},
+  {"id": "march_2", "cell": [31, 102], "monster": "lantern_bearer", "team": "neutral", "faction": "last_march", "facing": [0, -1], "dialogue": "st_last_march", "light": {"bright": 1, "dim": 3}, "when": ["!fest_march_done"], "look": {"skin": "#c8a080", "hair": "#8a8074", "tunic": "#2a2e38", "outfit_parts": ["shawl"], "weapon": ""}},
+  {"id": "march_3", "cell": [30, 104], "monster": "lantern_bearer", "team": "neutral", "faction": "last_march", "facing": [0, -1], "dialogue": "st_last_march", "light": {"bright": 1, "dim": 3}, "when": ["!fest_march_done"], "look": {"skin": "#8a6040", "hair": "#2e241c", "tunic": "#3a3238", "outfit_parts": ["shawl"], "weapon": ""}},
+  {"id": "march_4", "cell": [30, 106], "monster": "lantern_bearer", "team": "neutral", "faction": "last_march", "facing": [0, -1], "dialogue": "st_last_march", "light": {"bright": 1, "dim": 3}, "when": ["!fest_march_done"], "look": {"skin": "#d0a888", "hair": "#6a3a1e", "tunic": "#2e2a34", "outfit_parts": ["shawl"], "weapon": ""}},
+  {"id": "march_5", "cell": [30, 108], "monster": "lantern_bearer", "team": "neutral", "faction": "last_march", "facing": [0, -1], "dialogue": "st_last_march", "light": {"bright": 1, "dim": 3}, "when": ["!fest_march_done"], "look": {"skin": "#b88860", "hair": "#c8c0b0", "tunic": "#302c36", "outfit_parts": ["shawl"], "weapon": ""}},
   {"id": "fest_wraith_0", "cell": [25, 65], "monster": "amber_wraith", "faction": "ca_festival", "facing": [1, 0]},
   {"id": "fest_wraith_1", "cell": [28, 70], "monster": "amber_wraith", "faction": "ca_festival", "facing": [1, 0]},
   {"id": "fest_wraith_2", "cell": [24, 76], "monster": "bell_crier", "faction": "ca_festival", "facing": [1, 0], "name": {"ko": "축제 종지기", "en": "Festival Ringer"}},
@@ -3844,6 +3857,12 @@
   {"id": "library_entry", "cell": [106, 15]}
  ],
  "figures": [
+  {"id": "march_fig_1", "cell": [68, 63], "look": {"skin": "#d8b090", "hair": "#d8d4c8", "tunic": "#2e2a34", "outfit_parts": ["shawl"]}, "facing": [0, -1], "pose": ["idle", 0.0], "amber": false, "tool": "lantern", "dialogue": "st_last_march_square", "when": ["march_lamp_1"]},
+  {"id": "march_fig_2", "cell": [71, 62], "look": {"skin": "#a87850", "hair": "#3a2a1e", "tunic": "#34303c", "outfit_parts": ["shawl"]}, "facing": [0, -1], "pose": ["idle", 0.0], "amber": false, "tool": "lantern", "dialogue": "st_last_march_square", "when": ["march_lamp_2"]},
+  {"id": "march_fig_3", "cell": [80, 62], "look": {"skin": "#c8a080", "hair": "#8a8074", "tunic": "#2a2e38", "outfit_parts": ["shawl"]}, "facing": [0, -1], "pose": ["idle", 0.0], "amber": false, "tool": "lantern", "dialogue": "st_last_march_square", "when": ["march_lamp_3"]},
+  {"id": "march_fig_4", "cell": [83, 63], "look": {"skin": "#8a6040", "hair": "#2e241c", "tunic": "#3a3238", "outfit_parts": ["shawl"]}, "facing": [0, -1], "pose": ["idle", 0.0], "amber": false, "tool": "lantern", "dialogue": "st_last_march_square", "when": ["march_lamp_4"]},
+  {"id": "march_fig_5", "cell": [70, 65], "look": {"skin": "#d0a888", "hair": "#6a3a1e", "tunic": "#2e2a34", "outfit_parts": ["shawl"]}, "facing": [0, -1], "pose": ["idle", 0.0], "amber": false, "tool": "lantern", "dialogue": "st_last_march_square", "when": ["march_lamp_5"]},
+  {"id": "march_fig_6", "cell": [81, 65], "look": {"skin": "#b88860", "hair": "#c8c0b0", "tunic": "#302c36", "outfit_parts": ["shawl"]}, "facing": [0, -1], "pose": ["idle", 0.0], "amber": false, "tool": "lantern", "dialogue": "st_last_march_square", "when": ["march_lamp_6"]},
   {"id": "feast_0", "cell": [33, 64], "look": {"skin": "#a87850", "hair": "#8a8074", "tunic": "#8a5a3a"}, "facing": [0, -1], "pose": ["cast_point", 0.3]},
   {"id": "feast_1", "cell": [35, 67], "look": {"skin": "#c8a080", "hair": "#5a3a24", "tunic": "#6a5a9a"}, "facing": [0, -1], "pose": ["walk", 0.12]},
   {"id": "feast_2", "cell": [32, 70], "look": {"skin": "#d0a888", "hair": "#4a3020", "tunic": "#c88a3a"}, "facing": [1, 0], "pose": ["walk", 0.5]},
@@ -3985,6 +4004,9 @@
    "when": ["!leonic_opened_land", "!lamplighter_remembers"]
   }
  ],
+ "marches": [
+  {"zone": "festival_street", "faction": "last_march", "path": [[30, 108], [30, 103], [31, 102], [31, 64]], "per_round": 8, "set": ["fest_march_done"], "lamp_flag": "march_lamp", "rise": {"monster": "amber_wraith", "count": {"normal": 1, "hard": 1}, "times": {"normal": 4, "hard": 6}, "most": 7, "cells": [[26, 66], [27, 70], [25, 74], [27, 78], [25, 82], [28, 86], [26, 90], [28, 64]], "text": {"ko": "굳은 인파 속에서 망령이 또 일어섭니다", "en": "Another wraith gets up out of the frozen crowd"}}, "sign": {"ko": "등을 든 여섯 사람이 걷기 시작합니다. 앞길을 열어 주세요", "en": "Six people carrying lanterns begin to walk. Clear the road ahead of them"}, "blocked": {"ko": "길이 막혀 행렬이 멈췄습니다", "en": "Something is in the road. The procession has stopped"}, "arrive": {"ko": "등 하나가 거리를 빠져나갔습니다", "en": "A lantern has left the street"}, "text": {"ko": "마지막 등이 모퉁이를 돌자, 망령들이 제자리에서 굳습니다", "en": "The last lantern turns the corner, and the wraiths go still where they stand"}, "lost": {"ko": "거리에 켜진 등이 없습니다", "en": "There isn't a lantern left alight in the street"}}
+ ],
  "allies": [
   {"zone": "gate_square", "faction": "ashcloak_ally", "when": ["act3_with_ashcloak"]},
   {"zone": "gate_square", "faction": "lm_debtors", "when": ["lm_dariya_free", "!lm_dariya_lost", "!dead_dariya"]},
@@ -3992,6 +4014,12 @@
  ],
  "escapes": [{"zone": "square", "faction": "square_foes", "set": ["square_passed"]}],
  "flag_effects": [
+  {"flag": "march_lamp_1", "effects": [{"type": "link", "link": {"light": "march_lamp_1", "do": "on"}}]},
+  {"flag": "march_lamp_2", "effects": [{"type": "link", "link": {"light": "march_lamp_2", "do": "on"}}]},
+  {"flag": "march_lamp_3", "effects": [{"type": "link", "link": {"light": "march_lamp_3", "do": "on"}}]},
+  {"flag": "march_lamp_4", "effects": [{"type": "link", "link": {"light": "march_lamp_4", "do": "on"}}]},
+  {"flag": "march_lamp_5", "effects": [{"type": "link", "link": {"light": "march_lamp_5", "do": "on"}}]},
+  {"flag": "march_lamp_6", "effects": [{"type": "link", "link": {"light": "march_lamp_6", "do": "on"}}]},
   {"flag": "seventh_anchor_kept", "effects": [{"type": "break", "object": "tower_rubble"}]},
   {"flag": "sewer_way_found", "effects": [{"type": "mark", "cell": [229, 134], "text": {"ko": "해시계탑 지하", "en": "Beneath the Gnomon"}}]}
  ],
@@ -4867,7 +4895,7 @@
   "moods": [
    {"when": ["bell_6"], "exposure": 0.93, "tint": [1.12, 0.92, 0.76], "shadow": [0.86, 0.8, 0.99]},
    {"when": ["act3_alone|act3_with_ashcloak|act3_with_house"], "exposure": 0.95, "sfx": "far_bell"},
-   {"rect": [19, 58, 22, 73], "exposure": 1.02, "tint": [1.12, 1.0, 0.84], "shadow": [0.94, 0.86, 0.94]},
+   {"rect": [58, 49, 37, 33], "exposure": 0.9, "tint": [0.98, 0.96, 1.04], "shadow": [0.84, 0.82, 1.08]}, {"rect": [58, 49, 37, 33], "when": ["march_lamp_1"], "exposure": 0.947, "tint": [1.03, 0.98, 0.987], "shadow": [0.88, 0.843, 1.037]}, {"rect": [58, 49, 37, 33], "when": ["march_lamp_2"], "exposure": 0.973, "tint": [1.06, 0.99, 0.953], "shadow": [0.9, 0.857, 1.013]}, {"rect": [58, 49, 37, 33], "when": ["march_lamp_3"], "exposure": 1.0, "tint": [1.09, 1.0, 0.92], "shadow": [0.92, 0.87, 0.99]}, {"rect": [58, 49, 37, 33], "when": ["march_lamp_4"], "exposure": 1.027, "tint": [1.12, 1.01, 0.887], "shadow": [0.94, 0.883, 0.967]}, {"rect": [58, 49, 37, 33], "when": ["march_lamp_5"], "exposure": 1.053, "tint": [1.15, 1.02, 0.853], "shadow": [0.96, 0.897, 0.943]}, {"rect": [58, 49, 37, 33], "when": ["march_lamp_6"], "exposure": 1.08, "tint": [1.18, 1.03, 0.82], "shadow": [0.98, 0.91, 0.92]}, {"rect": [19, 58, 22, 73], "exposure": 1.02, "tint": [1.12, 1.0, 0.84], "shadow": [0.94, 0.86, 0.94]},
    {"rect": [92, 8, 62, 35], "exposure": 0.95, "tint": [1.0, 0.94, 1.12], "shadow": [0.86, 0.8, 1.12]},
    {"rect": [56, 106, 98, 25], "exposure": 0.94, "tint": [0.92, 1.0, 1.06], "shadow": [0.8, 0.94, 1.1]},
    {"rect": [113, 57, 41, 37], "exposure": 0.8, "tint": [0.82, 0.92, 1.14], "shadow": [0.66, 0.78, 1.16]},

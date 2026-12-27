@@ -292,3 +292,6 @@
 
 - **부르는 싸움(2026-12-26, 기억의 투기장)**: 대화가 `ma_call_<장>`을 켜면 그 스폰(`when`)이 나타나고, `story_id`의 `dead_<id>`가 서면 끝난다. 기록관의 `when`에 `dead_x|!ma_call_x`를 장마다 달아 싸우는 동안 사라지고 한 번에 한 장만 부른다. 이긴 장 수는 `flag_effects`의 `count` 연결로 센다.
 - **밟을 수 있는 바닥 바꾸기**: `floods`의 `walk: true` = 표면(얼음·화염)만 깔고 길은 막지 않는다.
+
+- **걷는 행렬(2026-12-27, scripts/rules/march.gd)**: 맵 `marches [{zone, faction, path, per_round, set, lamp_flag, rise?, sign, blocked, arrive, text, lost}]`. 전투가 시작되면 faction이 `marching` 메타를 달고 순서에서 빠진다. TurnManager가 전투 시작·차례 끝·라운드 시작·전투 끝에 부른다. 상태는 `world["march"]`(전투 중 저장이 없어 저장하지 않는다). 닿은 수는 깃발 `<lamp_flag>_1..n`. 사람 손의 등은 몬스터 `art.doll.tool`(scenes/battle/held_tools.gd), 서 있는 인물은 `figures[].tool`.
+- **멈춘 줄(2026-12-27, scripts/rules/volleys.gd)**: 맵 `volleys [{id, rect, dir, kind, dice, damage_type, save, dc, surface?, text}]` + 장치 연결 `{"volley": id}`. 쓴 줄은 `world["counters"]["volley_<id>"]`. 그림은 scenes/battle/volley_view.gd, 등 옆에 섰을 때의 줄 표시는 highlights.gd. 등은 줄 밖에 둔다(시험이 본다). 시뮬 `--lamps`.

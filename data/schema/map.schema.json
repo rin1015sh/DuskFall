@@ -677,7 +677,7 @@
                     },
                     "count": {
                       "type": "string"
-                    }, "sequence": {"$comment": "차례 맞추기(sequences.gd, 2026-12-24)", "type": "string"}, "step": {"type": "integer", "minimum": 1}, "of": {"type": "integer", "minimum": 2}, "wrong": {"type": "array", "items": {"type": "object"}},
+                    }, "volley": {"$comment": "멈춘 화살·불길 줄(volleys.gd, 2026-12-27)", "type": "string"}, "sequence": {"$comment": "차례 맞추기(sequences.gd, 2026-12-24)", "type": "string"}, "step": {"type": "integer", "minimum": 1}, "of": {"type": "integer", "minimum": 2}, "wrong": {"type": "array", "items": {"type": "object"}},
                     "need": {
                       "type": "integer",
                       "minimum": 1
@@ -766,7 +766,7 @@
                 },
                 "count": {
                   "type": "string"
-                }, "sequence": {"$comment": "차례 맞추기(sequences.gd, 2026-12-24)", "type": "string"}, "step": {"type": "integer", "minimum": 1}, "of": {"type": "integer", "minimum": 2}, "wrong": {"type": "array", "items": {"type": "object"}},
+                }, "volley": {"$comment": "멈춘 화살·불길 줄(volleys.gd, 2026-12-27)", "type": "string"}, "sequence": {"$comment": "차례 맞추기(sequences.gd, 2026-12-24)", "type": "string"}, "step": {"type": "integer", "minimum": 1}, "of": {"type": "integer", "minimum": 2}, "wrong": {"type": "array", "items": {"type": "object"}},
                 "need": {
                   "type": "integer",
                   "minimum": 1
@@ -1180,7 +1180,7 @@
                 },
                 "count": {
                   "type": "string"
-                }, "sequence": {"$comment": "차례 맞추기(sequences.gd, 2026-12-24)", "type": "string"}, "step": {"type": "integer", "minimum": 1}, "of": {"type": "integer", "minimum": 2}, "wrong": {"type": "array", "items": {"type": "object"}},
+                }, "volley": {"$comment": "멈춘 화살·불길 줄(volleys.gd, 2026-12-27)", "type": "string"}, "sequence": {"$comment": "차례 맞추기(sequences.gd, 2026-12-24)", "type": "string"}, "step": {"type": "integer", "minimum": 1}, "of": {"type": "integer", "minimum": 2}, "wrong": {"type": "array", "items": {"type": "object"}},
                 "need": {
                   "type": "integer",
                   "minimum": 1
@@ -1676,6 +1676,36 @@
           "zone": {"type": "string"},
           "faction": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
           "when": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?(\\|!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?)*$"}}
+        }
+      }
+    },
+    "volleys": {
+      "$comment": "멈춘 전장(scripts/rules/volleys.gd, 2026-12-27): 장치 연결 {volley: id}가 켜지면 rect 줄의 화살·불길이 dir 쪽으로 마저 날아간다. 한 번뿐",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "rect", "dir", "kind", "dice", "damage_type", "save", "dc", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}, "rect": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "integer", "minimum": 0}},
+          "dir": {"enum": [1, -1]}, "kind": {"enum": ["arrow", "fire"]}, "dice": {"type": "string"}, "damage_type": {"type": "string"}, "surface": {"type": "string"},
+          "save": {"enum": ["str", "dex", "con", "int", "wis", "cha"]}, "dc": {"type": "integer"}, "text": {"type": "object", "required": ["ko", "en"], "additionalProperties": false, "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}}
+        }
+      }
+    },
+    "marches": {
+      "$comment": "등을 든 행렬(scripts/rules/march.gd, 2026-12-27): zone의 전투에서 faction이 path를 따라 걷는다. 닿은 수만큼 <lamp_flag>_n",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["zone", "faction", "path", "per_round", "set", "lamp_flag", "sign", "blocked", "arrive", "text", "lost"],
+        "additionalProperties": false,
+        "properties": {
+          "zone": {"type": "string"}, "faction": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}, "path": {"type": "array", "minItems": 1, "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}}}, "per_round": {"type": "integer", "minimum": 1, "maximum": 12},
+          "when": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?(\\|!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?)*$"}}, "set": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}}, "lamp_flag": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+          "rise": {"$comment": "라운드마다 앞길에 일어나는 적: count = 난이도 → 한 라운드에 일어나는 수, times = 모두 몇 번, most = 한꺼번에 서 있는 적 상한", "type": "object", "additionalProperties": false, "required": ["monster", "count", "times", "most", "cells", "text"],
+            "properties": {"monster": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}, "count": {"type": "object"}, "times": {"type": "object"}, "most": {"type": "integer", "minimum": 1}, "cells": {"type": "array", "minItems": 1, "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}}}, "text": {"type": "object", "required": ["ko", "en"], "additionalProperties": false, "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}}}},
+          "sign": {"type": "object", "required": ["ko", "en"], "additionalProperties": false, "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}}, "blocked": {"type": "object", "required": ["ko", "en"], "additionalProperties": false, "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}}, "arrive": {"type": "object", "required": ["ko", "en"], "additionalProperties": false, "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}}, "text": {"type": "object", "required": ["ko", "en"], "additionalProperties": false, "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}}, "lost": {"type": "object", "required": ["ko", "en"], "additionalProperties": false, "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}}
         }
       }
     },
@@ -2263,6 +2293,7 @@
           "pose": {"$comment": "[동작 이름, 초] — 그 순간에서 멈춘다", "type": "array", "minItems": 2, "maxItems": 2},
           "amber": {"$comment": "호박빛으로 굳음(기본 true)", "type": "boolean"},
           "ice": {"$comment": "얼음 속에 언 모습(푸른빛)", "type": "boolean"},
+          "tool": {"$comment": "손에 드는 것(doll_tools.gd 동작 이름 — 2026-12-27)", "type": "string"},
           "beam": {"$comment": "하늘의 해까지 이어진 빛줄기(닻)", "type": "boolean"},
           "solid": {"$comment": "칸을 막는다(기본 true)", "type": "boolean"},
           "when": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(\\|!?[a-z][a-z0-9_]*)*$"}}

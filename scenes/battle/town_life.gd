@@ -31,6 +31,8 @@ func _init(scene: BattleScene) -> void:
 
 func _ready() -> void:
 	s.add_child(IdleLife.new(s))  # 일감표가 없는 사람들의 제자리 동작
+	s.add_child(preload("res://scenes/battle/volley_view.gd").new(s))  # 멈춘 전장
+	s.add_child(preload("res://scenes/battle/held_tools.gd").new(s))  # 등을 든 행렬
 	s.add_child(preload("res://scenes/battle/late_shadow.gd").new(s))  # 낙인이 번진 주인공의 늦는 그림자
 	EventBus.on_chore.connect(_on_chore)
 	EventBus.on_gossip.connect(_on_gossip)

@@ -11,7 +11,7 @@ const BY_ACT := {
 	"lute": [["lute", "chest"]], "haul": [["crate", "chest"]], "lift": [["sack", "chest"]], "chop": [["axe", "r"]], "hammer": [["hammer", "r"], ["tongs", "l"]],
 	"stir": [["ladle", "r"]], "taste": [["ladle", "r"]], "write": [["quill", "r"], ["board", "l"]], "book": [["book", "l"]], "hone": [["stone", "r"], ["blade", "l"]],
 	"scrub": [["rag", "r"]], "count": [["purse", "l"]], "fish": [["rod", "r"]], "spar": [["stick", "r"]], "thrust": [["pole", "r"]], "archery": [["bow", "l"]],
-	"pipe": [["pipe", "r"]], "sweep": [["broom", "r"]], "draw": [], "mend": [["cloth", "l"]], "knead": [], "carry": [["crate", "chest"]],
+	"pipe": [["pipe", "r"]], "sweep": [["broom", "r"]], "draw": [], "mend": [["cloth", "l"]], "knead": [], "carry": [["crate", "chest"]], "lantern": [["lantern", "r"]],
 }
 const HAND_K := 1.3  # 손에 드는 것은 실제보다 조금 크게(도트로 읽히게)
 const OWN_WEAPON := ["spar"]  # 무기를 찬 사람은 제 것으로 연습한다
@@ -112,6 +112,14 @@ static func _make(r: Node, p: Node3D, id: String) -> void:
 		"blade":
 			r._box(p, Vector3(1.4, 1.2, 3.6), dark, Vector3(0, 0, 0))
 			r._box(p, Vector3(0.7, 2.0, 12.0), r._mat(Color("#c4ccd4"), 0, Rig.K.BLADE), Vector3(0, 0, 7.6))
+		"lantern":  # 팔을 내려 든 등(손 -y = 아래)
+			var glow := StandardMaterial3D.new()  # 스스로 밝은 종이
+			glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			glow.albedo_color = Color("#ffd27a")
+			r._box(p, Vector3(0.8, 2.2, 0.8), iron, Vector3(0, -0.6, 1.4))
+			r._box(p, Vector3(5.0, 1.0, 5.0), dark, Vector3(0, -2.2, 1.4))
+			r._box(p, Vector3(5.6, 6.4, 5.6), glow, Vector3(0, -5.8, 1.4))
+			r._box(p, Vector3(5.0, 1.0, 5.0), dark, Vector3(0, -9.4, 1.4))
 		"rag", "cloth":
 			r._ball(p, 2.4, r._mat(Color("#c9bda4") if id == "rag" else Color("#8c4a46"), 0, Rig.K.CLOTH), Vector3(0, -1.0, 0.8), Vector3(1.3, 0.55, 1.1))
 		"purse":

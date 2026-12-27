@@ -2307,7 +2307,22 @@
   {"id": "calledan_gate", "points": [[147, 62], [155, 62], [155, 66], [147, 66]]},
   {"id": "river_under", "points": [[206, 2], [256, 2], [256, 36], [206, 36]]}
  ],
+ "volleys": [
+  {"id": "field_volley_a", "rect": [126, 105, 24, 2], "dir": 1, "kind": "arrow", "dice": "5d6", "damage_type": "piercing", "save": "dex", "dc": 14, "text": {"ko": "멈춰 있던 화살들이 마저 날아갑니다", "en": "The hanging arrows finish their flight"}},
+  {"id": "field_volley_b", "rect": [127, 112, 25, 2], "dir": -1, "kind": "arrow", "dice": "5d6", "damage_type": "piercing", "save": "dex", "dc": 14, "text": {"ko": "멈춰 있던 화살들이 마저 날아갑니다", "en": "The hanging arrows finish their flight"}},
+  {"id": "field_flame", "rect": [122, 117, 13, 2], "dir": 1, "kind": "fire", "dice": "5d6", "damage_type": "fire", "save": "dex", "dc": 14, "surface": "fire", "text": {"ko": "허공에 굳어 있던 불길이 마저 쏟아집니다", "en": "The fire frozen in the air comes pouring down"}}
+ ],
+ "figures": [
+  {"id": "archer_a0", "cell": [124, 105], "look": {"skin": "#c8a080", "hair": "#3a2a1e", "tunic": "#5a5450", "weapon": "longbow"}, "facing": [1, 0], "pose": ["attack_ranged", 0.35]},
+  {"id": "archer_a1", "cell": [124, 106], "look": {"skin": "#c8a080", "hair": "#3a2a1e", "tunic": "#6a4a3a", "weapon": "longbow"}, "facing": [1, 0], "pose": ["attack_ranged", 0.35]},
+  {"id": "archer_b0", "cell": [154, 112], "look": {"skin": "#c8a080", "hair": "#8a8074", "tunic": "#4a4a6a", "weapon": "longbow"}, "facing": [-1, 0], "pose": ["attack_ranged", 0.35]},
+  {"id": "archer_b1", "cell": [154, 113], "look": {"skin": "#c8a080", "hair": "#3a2a1e", "tunic": "#4a4a6a", "weapon": "longbow"}, "facing": [-1, 0], "pose": ["attack_ranged", 0.35]},
+  {"id": "fire_mage", "cell": [120, 117], "look": {"skin": "#d0a888", "hair": "#c8c0b0", "tunic": "#6a3a3a"}, "facing": [1, 0], "pose": ["cast_point", 0.3]}
+ ],
  "objects": [
+  {"id": "field_lamp_a", "cell": [129, 103], "material": "metal", "hp": 20, "ac": 19, "blocks_movement": true, "art": "street_lamp.unlit", "lever": {"on": false, "once": true, "verb": {"ko": "등 켜기", "en": "Light the lamp"}, "art_off": "street_lamp.unlit", "art_on": "street_lamp.lit", "links": [{"light": "field_lamp_a"}, {"volley": "field_volley_a"}]}},
+  {"id": "field_lamp_b", "cell": [131, 115], "material": "metal", "hp": 20, "ac": 19, "blocks_movement": true, "art": "street_lamp.unlit", "lever": {"on": false, "once": true, "verb": {"ko": "등 켜기", "en": "Light the lamp"}, "art_off": "street_lamp.unlit", "art_on": "street_lamp.lit", "links": [{"light": "field_lamp_b"}, {"volley": "field_volley_b"}]}},
+  {"id": "field_lamp_c", "cell": [125, 115], "material": "metal", "hp": 20, "ac": 19, "blocks_movement": true, "art": "street_lamp.unlit", "lever": {"on": false, "once": true, "verb": {"ko": "등 켜기", "en": "Light the lamp"}, "art_off": "street_lamp.unlit", "art_on": "street_lamp.lit", "links": [{"light": "field_lamp_c"}, {"volley": "field_flame"}]}},
   {
    "material": "glass",
    "hp": 6,
@@ -2647,6 +2662,9 @@
   {"cell": [218, 10], "id": "river_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 14, "oil_flask": 1}}
  ],
  "light_sources": [
+  {"id": "field_lamp_a", "cell": [129, 103], "bright": 2, "dim": 2, "off": true},
+  {"id": "field_lamp_b", "cell": [131, 115], "bright": 2, "dim": 2, "off": true},
+  {"id": "field_lamp_c", "cell": [125, 115], "bright": 2, "dim": 2, "off": true},
   {"id": "mill_fire", "cell": [34, 120], "bright": 1, "dim": 2},
   {"id": "chapter_lantern", "cell": [23, 47], "bright": 2, "dim": 2},
   {"id": "ashcloak_fire", "cell": [82, 16], "bright": 2, "dim": 2},
@@ -2695,6 +2713,7 @@
   }
  ],
  "examines": [
+  {"id": "hung_arrows", "cell": [125, 104], "ability": "wis", "skill": "perception", "dc": 8, "name": {"ko": "허공에 걸린 화살", "en": "Arrows Hung in the Air"}, "success": {"text": {"ko": "화살 수십 대가 가슴 높이에 떠 있습니다. 깃은 아직 떨리는 모양 그대로입니다. 꺼진 등 밑에 나방 한 마리가 떨어져 있습니다. 부싯돌을 켜자, 불빛이 닿은 쪽 날개만 한 번 퍼덕입니다.", "en": "Dozens of arrows hang at chest height, the fletching bent as if still shivering. A moth lies under the dead lamp. You strike a flint, and where the light touches it, one wing beats, once."}}, "fail": {"text": {"ko": "화살 수십 대가 가슴 높이에 떠 있습니다. 촉은 모두 동쪽을 봅니다. 줄 끝에 꺼진 등이 하나 서 있습니다.", "en": "Dozens of arrows hang at chest height, every point turned east. At the end of the line stands a dead lamp."}}},
   {
    "id": "garden_petals",
    "cell": [155, 95],

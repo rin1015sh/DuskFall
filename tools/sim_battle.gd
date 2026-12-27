@@ -121,7 +121,8 @@ const ENCOUNTERS := {
 		"party_at": [[20, 22], [21, 22], [20, 23], [21, 23]],
 		"foes": [["garden_keeper", "keeper_lisea"], ["garden_keeper", "keeper_first"], ["garden_keeper", "keeper_second"], ["garden_keeper", "keeper_third"], ["garden_keeper", "keeper_grandson"], ["garden_keeper", "keeper_teacher"]]},
 	"ca_festival": {"note": "칼레단 ① 축제 거리(9레벨, 호박 망령 6 — 횃불 켜지 않고)", "level": 9, "map": "calledan", "zone": "festival_street",
-		"party_at": [[31, 98], [32, 98], [31, 99], [32, 99]],
+		"party_at": [[31, 94], [32, 95], [30, 95], [32, 92]],
+		"allies": [["lantern_bearer", "march_0", "last_march"], ["lantern_bearer", "march_1", "last_march"], ["lantern_bearer", "march_2", "last_march"], ["lantern_bearer", "march_3", "last_march"], ["lantern_bearer", "march_4", "last_march"], ["lantern_bearer", "march_5", "last_march"]],
 		"foes": [["amber_wraith", "fest_wraith_0"], ["amber_wraith", "fest_wraith_1"], ["bell_crier", "fest_wraith_2"], ["amber_wraith", "fest_wraith_3"], ["amber_wraith", "fest_wraith_4"], ["amber_wraith", "fest_wraith_5"]]},
 	"ca_square": {"note": "칼레단 ② 광장 막힘(9레벨, 재망토 기사 4 — 혼자 가기로 하고 정면)", "level": 9, "map": "calledan", "zone": "square",
 		"party_at": [[74, 69], [75, 69], [76, 69], [75, 71]],
@@ -217,6 +218,7 @@ static func gear_up(c: Node, lv: int) -> void:
 
 
 var _difficulty := "normal"
+var _lamps := false  # --lamps: 적만 둘 넘게 선 멈춘 줄(volleys.gd)을 곧바로 푼다 — 등까지 가는 걸음은 세지 않은 후한 셈
 var _brand := ""  # --brand=<힘,…>
 
 
@@ -236,6 +238,7 @@ func _process(_d: float) -> bool:
 		for eid: String in root.get_node("RulesDB").ids("encounter"):
 			root.get_node("RulesDB").get_entry("encounter", eid)["elite"] = elite_for(p)
 	_line = args.has("line")
+	_lamps = args.has("lamps")
 	_under = int(args.get("under", "0"))  # --under=<n>: 곁길을 건너뛴 파티(조우 레벨보다 n 낮게)
 	_brand = str(args.get("brand", ""))
 	_log = args.has("log")  # --difficulty=hard(적 역할 AI — 2026-12-05)
@@ -291,7 +294,7 @@ func report(id: String, runs: int, swap: String = "") -> void:
 	var enc: Dictionary = _encs[id].duplicate()
 	enc["level"] = maxi(1, int(enc["level"]) - _under)
 	var Dice: Node = root.get_node("Dice")
-	var stats := {"wins": 0, "rounds": 0, "downs": 0, "deaths": 0, "slots": 0, "potions": 0, "hz": 0, "hz_party": 0, "hz_foes": 0, "back": []}
+	var stats := {"wins": 0, "rounds": 0, "downs": 0, "deaths": 0, "slots": 0, "potions": 0, "hz": 0, "hz_party": 0, "hz_foes": 0, "back": [], "lamps": []}
 	var xp := 0
 	for f: Array in enc["foes"]:
 		xp += int(root.get_node("RulesDB").get_entry("monster", f[0])["xp"])
@@ -306,6 +309,7 @@ func report(id: String, runs: int, swap: String = "") -> void:
 		stats["wins"] += 1 if r["win"] else 0
 		stats["rounds"] += r["rounds"]
 		stats["back"].append(r["back"])
+		stats["lamps"].append(r["lamps"])
 		stats["downs"] += r["downs"]
 		stats["deaths"] += r["deaths"]
 		stats["slots"] += r["slots"]
@@ -331,6 +335,8 @@ func report(id: String, runs: int, swap: String = "") -> void:
 		float(stats["deaths"]) / runs, float(stats["slots"]) / runs])
 	if stats["back"].max() > 0:
 		print("   되감김(판마다 횟수): ", stats["back"])
+	if stats["lamps"].max() > 0:
+		print("   닿은 등(판마다): ", stats["lamps"])
 	if stats["hz"] > 0:
 		print("   장치(2026-12-19): %.2f개 터짐/전투, 바위·무너짐에 맞은 파티 %.2f명·적 %.2f명/전투" % [
 			float(stats["hz"]) / runs, float(stats["hz_party"]) / runs, float(stats["hz_foes"]) / runs])
@@ -374,6 +380,7 @@ func run_once(enc: Dictionary, swap: String = "") -> Dictionary:
 		spawns[str(f.name)] = grid.cell_of(f)
 		grid.remove(f)
 		f.free()
+	w["held_spawns"] = {}  # 위에서 치운 이들을 깃발이 다시 부르지 않게
 	if enc.has("party"):  # 정해진 사람만(감방 — 주인공 혼자 또는 티스와 둘). 장비는 되찾은 뒤
 		var CB: Variant = load("res://scripts/rules/character_builder.gd")
 		for old2: Node in b["party"]:
@@ -450,6 +457,9 @@ func run_once(enc: Dictionary, swap: String = "") -> Dictionary:
 		al.team = "neutral"
 		al.faction = str(af[2])
 		grid.place(al, _map_spawn_cell(enc["map"], str(af[1])), int(al.get_meta("cells", 1)))
+		for sp: Dictionary in root.get_node("RulesDB").get_entry("map", enc["map"]).get("spawns", []):
+			if str(sp["id"]) == str(af[1]) and sp.has("light"):  # 등을 든 행렬(march.gd)
+				grid.light_sources.append({"id": "carried_" + str(af[1]), "cell": grid.cell_of(al), "creature": al, "bright": int(sp["light"]["bright"]), "dim": int(sp["light"].get("dim", 0))})
 		foes.append(al)
 	var slots_before := 0
 	for c: Node in b["party"]:
@@ -489,6 +499,8 @@ func run_once(enc: Dictionary, swap: String = "") -> Dictionary:
 			load("res://tools/player_model.gd").take_turn(w, g[0])  # 오토로드가 뜬 뒤에 읽는다
 		else:
 			AI.take_turn(w, g[0])
+		if tm.in_combat and _lamps:
+			_loose_volleys(w)
 		if tm.in_combat:
 			tm.end_turn(g[0])
 	if tm.in_combat:  # 교착: 끝나지 않은 판은 누가 어디 서 있는지 남긴다
@@ -512,7 +524,8 @@ func run_once(enc: Dictionary, swap: String = "") -> Dictionary:
 	var out := {"hp_left": left, "win": tm.result == "victory", "rounds": tm.round_number, "downs": downs["n"],
 		"deaths": b["party"].filter(func(c: Node) -> bool: return c.dead).size(), "slots": slots_before - slots_after,
 		"swap_damage": dealt["n"], "swap_downs": dealt["downs"], "swap_slot": slot_class,
-		"hz": hz_before - hz_after, "hz_party": hz["party"], "hz_foes": hz["foes"], "back": hz["back"]}
+		"hz": hz_before - hz_after, "hz_party": hz["party"], "hz_foes": hz["foes"], "back": hz["back"],
+		"lamps": w.get("flags", {}).keys().filter(func(f: Variant) -> bool: return str(f).begins_with("march_lamp_")).size()}
 	var Sp: Variant = load("res://scripts/rules/spellcasting.gd")
 	for id: Variant in Sp.instances.keys():
 		Sp.end_instance(id)
@@ -521,3 +534,11 @@ func run_once(enc: Dictionary, swap: String = "") -> Dictionary:
 		if is_instance_valid(n):
 			n.free()
 	return out
+
+
+func _loose_volleys(w: Dictionary) -> void:
+	var Volleys: GDScript = load("res://scripts/rules/volleys.gd")
+	for e: Dictionary in Volleys.list(w):
+		var on: Array = Volleys.cells(e).map(func(c: Vector2i) -> Node: return w["grid"].creature_at(c)).filter(func(c: Node) -> bool: return c != null and not c.dead)
+		if on.filter(func(c: Node) -> bool: return c.team == "enemy").size() >= 2 and not on.any(func(c: Node) -> bool: return c.team != "enemy"):
+			Volleys.loose(w, str(e["id"]))

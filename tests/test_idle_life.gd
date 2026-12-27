@@ -12,7 +12,7 @@ func test_every_act_has_a_motion() -> void:
 	for g: Dictionary in RulesDB.entries_ro("idle_set"):
 		for a: String in g["acts"]:
 			assert_true(anims.has("chore_" + a), "%s의 동작 %s" % [g["id"], a])
-	for a: String in Tools.BY_ACT.keys().filter(func(k: String) -> bool: return k != "carry"):  # carry = 안고 걷기
+	for a: String in Tools.BY_ACT.keys().filter(func(k: String) -> bool: return k not in ["carry", "lantern"]):  # carry = 안고 걷기, lantern = 손에 들기만(행렬)
 		assert_true(anims.has("chore_" + a), "도구만 있고 동작이 없다: " + a)
 	assert_true(anims.has("walk_carry"), "짐을 안고 걷기")
 

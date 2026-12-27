@@ -1,0 +1,117 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_last_march_square",
+ "speaker": {
+  "ko": "등을 든 사람",
+  "en": "Lantern-Bearer"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "발코니 아래에 등이 놓여 있습니다. 등을 들고 온 사람은 두 손을 모으고 빈 난간을 올려다봅니다.",
+    "en": "The lantern stands below the balcony. The one who carried it has folded both hands and is looking up at the empty rail."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "몇이나 왔습니까?",
+      "en": "How many of you made it?"
+     },
+     "requires": [
+      "march_lamp_6"
+     ],
+     "goto": "all"
+    },
+    {
+     "text": {
+      "ko": "몇이나 왔습니까?",
+      "en": "How many of you made it?"
+     },
+     "requires": [
+      "!march_lamp_6"
+     ],
+     "goto": "some"
+    },
+    {
+     "text": {
+      "ko": "(물러난다)",
+      "en": "(Step back)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "all",
+   "text": {
+    "ko": "「여섯이오.」 그 사람은 다시 셉니다. 「…여섯. 다 왔소.」 품에서 납작한 병을 꺼내 당신 손에 쥐여 줍니다. 「끝나고 마시려던 거요. 이제 우린 기다리기만 하면 되니까.」",
+    "en": "\"Six.\" The count goes round again. \"...Six. All of us.\" A flat bottle comes out of a coat and is pressed into your hand. \"It was for after. We've only got the waiting left.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(병을 받는다)",
+      "en": "(Take the bottle)"
+     },
+     "requires": [
+      "!march_gift"
+     ],
+     "effects": [
+      {
+       "type": "give_item",
+       "item": "potion_of_superior_healing",
+       "count": 2
+      },
+      {
+       "type": "set_flag",
+       "flag": "march_gift"
+      },
+      {
+       "type": "end"
+      }
+     ]
+    },
+    {
+     "text": {
+      "ko": "가지고 계세요.",
+      "en": "Keep it for after."
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "some",
+   "text": {
+    "ko": "그 사람은 꺼진 등이 있을 자리를 비워 두고 섰습니다. 「보면 알잖소. 빈 데가 다 우리 자리요.」",
+    "en": "The bearer has left gaps along the line where the other lanterns should be. \"Look for yourself. Every gap is one of us.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(물러난다)",
+      "en": "(Step back)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

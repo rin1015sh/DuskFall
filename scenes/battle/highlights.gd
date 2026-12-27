@@ -4,6 +4,7 @@ extends Node3D
 
 const V := preload("res://scenes/battle/view3d.gd")
 const Stealth := preload("res://scripts/rules/stealth.gd")
+const Volleys := preload("res://scripts/rules/volleys.gd")
 const TimeLoop := preload("res://scripts/rules/time_loop.gd")
 const Boss := preload("res://scripts/rules/boss.gd")
 const CaveIn := preload("res://scripts/rules/cave_in.gd")
@@ -116,6 +117,9 @@ func _draw() -> void:
 		var pulse := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 260.0)
 		for c: Vector2i in Boss.omen_cells(scene.world).merged(CaveIn.omen_cells(scene.world)).merged(TimeLoop.memory_cells(scene.world)):  # 우두머리의 예고 공격: 다음 턴이 시작될 때 맞을 칸
 			_cell(g, c, Color(0.95, 0.16, 0.1, 0.2 + 0.16 * pulse), Color(1.0, 0.42, 0.22, 0.0))
+	if scene.selected != null and is_instance_valid(scene.selected) and g.has_creature(scene.selected):
+		for c: Vector2i in Volleys.warned_cells(scene.world, g.cell_of(scene.selected)):  # 등 옆에 서면 그 등이 풀어놓을 줄이 보인다
+			_cell(g, c, Color(1.0, 0.66, 0.2, 0.16), Color(1.0, 0.7, 0.3, 0.0))
 	_range_ring(g)
 	var partial: Array = d.get("partial", [])
 	for c: Vector2i in d.get("area", []):

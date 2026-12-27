@@ -35,6 +35,8 @@ static func apply_links(world: Dictionary, links: Array, on: bool, src: String =
 
 static func apply_link(world: Dictionary, link: Dictionary, on: bool, src: String = "", at: Vector2i = Vector2i(-1, -1)) -> String:
 	var mode := str(link.get("do", "toggle"))
+	if link.has("volley"):
+		return load("res://scripts/rules/volleys.gd").loose(world, str(link["volley"])) if on else ""  # 멈춘 화살이 마저 난다(2026-12-27)
 	if link.has("sequence"):
 		return load("res://scripts/rules/sequences.gd").press(world, link, src, at)  # 차례 맞추기(2026-12-24)
 	if link.has("count"):
