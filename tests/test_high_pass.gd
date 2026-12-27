@@ -70,6 +70,8 @@ func test_late_mail() -> void:
 	w["dialogue_tags"]["hp_bag"] = true
 	talk(w, "hp_dorrin", "dorrin", ["send"])
 	assert_true(flag(w, "hp_bag_back") and flag(w, "hp_sent"), "자루를 돌려주었다")
+	var again: RefCounted = Dialogue.start(w, "hp_dorrin", w["party"][0], who(w, "dorrin"))
+	assert_eq(again.node_id, "sent", "다시 만나면 또 부탁하지 않는다")
 
 
 ## 갈 수 없는 벼랑 위를 눌러도 멈추지 않는다: 뛰어 볼 자리마다 온 맵을 뒤지지 않고, 답은 칸마다 뒤진 것과 같다

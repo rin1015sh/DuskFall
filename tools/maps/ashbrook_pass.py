@@ -64,5 +64,8 @@ d['examines'].append({'id':'hawk_cairn','cell':[117,20],'ability':'wis','skill':
 a['props']+=[{'id':'rock','v':'medium_a','at':[117,19]},{'id':'rock','v':'mossy','at':[122,14]},{'id':'rock','v':'medium_a','at':[130,20]}]
 d['flags']=[f for f in d['flags'] if not gone(f['cell'])]
 d['flags']+=[{'cell':c,'flags':['impassable']} for c in([106,7],[107,7],[108,8])]   # 골 끝 9단 벼랑 가장자리 — 떨어질 수 있는 낙차는 8단까지
+d['layers'].append({'type':'flags','note_ko':'가장자리 자투리 — 뛰어내리면 갇힌다','points':[[0,0],[22,0],[22,3],[0,3]],'flags':['impassable']})
+d['layers'].append({'type':'flags','note_ko':'가장자리 자투리 서쪽','points':[[0,7],[4,7],[4,11],[0,11]],'flags':['impassable']})
+d['layers'].append({'type':'flags','note_ko':'벼랑 틈 자투리','points':[[143,71],[146,71],[146,72],[143,72]],'flags':['impassable']})
 open(F,'w').write(dump(d)+'\n')
 report(old,d,(79,134))

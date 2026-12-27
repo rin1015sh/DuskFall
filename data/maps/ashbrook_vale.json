@@ -536,7 +536,10 @@
     "G": {"height": 2, "floor": "ground_hardpan", "material": "earth", "clear": true, "bare": true},
     "H": {"height": 1, "floor": "ground_hardpan", "material": "earth", "clear": true, "bare": true}
    }
-  }
+  },
+  {"type": "flags", "note_ko": "가장자리 자투리 — 뛰어내리면 갇힌다", "points": [[0, 0], [22, 0], [22, 3], [0, 3]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "가장자리 자투리 서쪽", "points": [[0, 7], [4, 7], [4, 11], [0, 11]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "벼랑 틈 자투리", "points": [[143, 71], [146, 71], [146, 72], [143, 72]], "flags": ["impassable"]}
  ],
  "spawns": [
   {

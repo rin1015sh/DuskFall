@@ -269,6 +269,9 @@
    "climb": [[67, 48], [83, 48]]
   },
   {"type": "region", "note_ko": "정문 광장(한 단 높다)", "points": [[113, 48], [154, 48], [154, 94], [113, 94]], "height": 4, "wobble": 0, "material": "stone", "floor": "floor_brick", "edge": "none"},
+  {"type": "region", "note_ko": "왕궁 앞채 문턱(안 2 → 3 → 발코니 단 4 — 들어갔다 나올 수 있게)", "points": [[74, 46], [77, 46], [77, 47], [74, 47]], "height": 3, "wobble": 0, "edge": "none"},
+  {"type": "region", "note_ko": "광장 담 뒤 웅덩이 메움(뛰어내리면 갇혔다)", "points": [[148, 43], [153, 43], [153, 48], [148, 48]], "height": 4, "wobble": 0, "edge": "none"},
+  {"type": "region", "note_ko": "광장 동쪽 끝 낮은 띠 메움(뛰어내리면 갇혔다)", "points": [[154, 62], [156, 62], [156, 94], [154, 94]], "height": 4, "wobble": 0, "edge": "none"},
   {"type": "path", "note_ko": "정문 광장 오르는 계단", "points": [[105, 68], [111, 68], [116, 68]], "width": 7, "material": "stone", "floor": "floor_flag"},
   {"type": "path", "note_ko": "정문 광장 가운데 길", "points": [[115, 68], [126, 67], [133.5, 65], [133.5, 58]], "width": 4, "material": "stone", "floor": "floor_flag"},
   {"type": "region", "note_ko": "성문 옆 옷감집 터", "points": [[38, 100], [50, 100], [50, 110], [38, 110]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},

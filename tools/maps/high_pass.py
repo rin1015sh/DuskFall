@@ -87,6 +87,8 @@ talk('hp_dorrin',('우편지기 도린','Dorrin the Mail Keeper'),'friendly',[
  N('bag','「올해 자루를 와이번이 채 갔어요. 돌다리 건너 저 바위에 둥지가 있어요. [worry]다리 위에서 날개 치면 피할 데가 없어요.[/worry] 굳이 거기로 갈 일 없으면 아래 염소길로 돌아가요.」','"A wyvern took this year\'s bag. It nests on that rock across the stone bridge. [worry]If it beats its wings while you\'re on the bridge, there\'s nowhere to go.[/worry] If you\'ve no business up there, take the goat track below."',
   [O('자루를 찾아올게요.','I\'ll get the bag back.','promise'),O('염소길로 갈게요.','I\'ll take the goat track.','bye')]),
  N('promise','「정말요? …둥지에 가죽 자루가 있을 거예요. 갈색이고, 끈이 빨개요. [smile]내가 묶었어요.[/smile]」','"Really? ...Look for a leather sack in the nest. Brown, with a red cord. [smile]I tied it myself.[/smile]"',fx='flag:hp_asked'),
+ N('kept','도린이 널빤지에 줄을 긋고 있습니다. 「열일곱째 칸이에요. [grin]미리 짜 두려고.[/grin]」','Dorrin is marking a line across a plank. "Shelf seventeen. [grin]Thought I\'d get ahead of it.[/grin]"',[O('튼튼하게 짜요.','Build it strong.','bye')]),
+ N('sent','「돌려보낸 편지 중에 한 통이 벌써 또 왔어요. 봉투에 「[slow]나도[/slow]」라고만 적혀 있네요.」','"One of the letters I sent back has already come round again. All it says on the envelope is \'[slow]So am I.[/slow]\'"',[O('(고개를 끄덕인다)','(Nod)','bye')]),
  N('wait','「자루는 아직이죠? 괜찮아요. 편지는 원래 늦는 거니까.」','"No bag yet? That\'s all right. Letters are always late."',[O('찾는 중이에요.','I\'m still looking.','bye')]),
  N('found','도린이 자루를 받아 안고 끈부터 살핍니다. 「…내 매듭 그대로네.」 편지를 한 통씩 털던 손이 멈춥니다. 「열여섯째 칸이네요. [slow]칸이 모자라면 어쩌나, 그 생각은 안 해 봤어요.[/slow]」','Dorrin takes the bag in both arms and checks the cord first. "...That\'s still my knot." He starts shaking out the letters one by one, and then he stops. "The sixteenth shelf. [slow]I never thought about what I\'d do if I ran out of shelves.[/slow]"',
   [O('계속 쌓아 둬요. 찾으러 올 거예요.','Keep them. Someone will come.','shelve'),O('돌려보내요. 부친 사람들도 알아야죠.','Send them back. The people writing them ought to know.','send')]),
@@ -99,7 +101,7 @@ talk('hp_dorrin',('우편지기 도린','Dorrin the Mail Keeper'),'friendly',[
  N('awake2','「아무 말도요. 첫 장부터 앉아서 읽었어요. 저기 불가에서. 해가 안 지니까 [slow]등불도 필요 없었죠.[/slow]」','"Nothing. She sat down by the fire and started from the first one. The sun doesn\'t set, so [slow]she didn\'t even need a lamp.[/slow]"',[O('(고개를 끄덕인다)','(Nod)','bye')]),
  N('bye','「바람 불면 벽에 붙어요. 고리 잡고.」','"If the wind gets up, keep to the wall. Hold on to the rings."',end=True)],
  note='고갯길 — 우편지기. 관문 마을이 깨어나면(seventh_anchor_cut) 편지 주인이 온다.',
- starts=[('hp_bag !hp_bag_back','found'),('seventh_anchor_cut','awake'),('hp_asked !hp_bag','wait')])
+ starts=[('hp_bag !hp_bag_back','found'),('seventh_anchor_cut','awake'),('hp_kept','kept'),('hp_sent','sent'),('hp_asked !hp_bag','wait')])
 book(ID,'quests',[quest('sq_late_mail',('늦은 편지','Late Mail'),('고갯길 쉼터의 우편지기가 관문 마을 앞으로 온 편지를 열다섯 해째 지킨다. 올해 자루는 와이번이 채 갔다.','The mail keeper at the High Pass has guarded letters for the gate village for fifteen years. A wyvern took this year\'s bag.'),['flag hp_asked'],[
   ('bag','flag hp_asked','돌다리 건너 둥지 바위에서 우편 자루를 찾는다. 갈색 가죽에 빨간 끈이다.','Find the mailbag on Nest Rock, across the stone bridge. It\'s brown leather with a red cord.'),
   ('got','tag hp_bag','자루를 찾았다. 쉼터의 도린에게 가져간다.','Found the bag. Take it back to Dorrin at the pass house.'),
