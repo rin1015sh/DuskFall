@@ -11,6 +11,8 @@ func is_implemented() -> bool:
 
 
 func apply(ctx: Dictionary) -> Dictionary:
+	if ctx.get("opts", {}).get("restore", false):
+		return {"ok": true}  # 불러오기: 열매는 소지품에 저장돼 있다(부를 때마다 10개씩 늘던 것)
 	var w: Dictionary = ctx.get("world", {})
 	Interact.gain(w, "goodberry", COUNT, ctx["self"])
 	Dice.log_text("%s: 맛있는 열매 %d개" % [ctx["self"].label(), COUNT])

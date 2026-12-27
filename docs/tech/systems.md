@@ -50,6 +50,10 @@
   화면: 저장 창 scenes/ui/save_window.gd(탐험 메뉴 '저장'·'불러오기' — 칸마다 저장·불러오기·파일로 내보내기·지우기, 파일에서 가져오기), 메인 메뉴 scenes/ui/main_menu.gd(이어하기·새 게임·불러오기 — docs/tech/ui.md).
   F5 빠른 저장·F8 빠른 불러오기, 맵 이동·승리 뒤 auto. 불러오기는 scene_flow._load_snap → _teardown_world(맵 이동과 같은 정리 — 빛 지도 판 번호도 되돌림) → rebuild → _setup_world.
   전투 중 저장 불가(save_no_combat), 패배 화면 '마지막 저장으로' = SaveGame.latest(). 캡처·시험 인자: `--load=<칸>`(시작하자마자), `--load_now=<칸> --load_wait=<초>`(맵을 연 뒤). tests/test_save_web.gd.
+  이름이 저장의 열쇠다: 세계를 치울 때 _teardown_world가 옛 노드 이름을 비운다(queue_free는 다음 프레임이라 같은 이름이 겹치면 Godot가 "@Node@…"로 바꾼다). 깨진 옛 저장은 save_names.gd.
+  놀던 중 생긴 것(2026-12-27): save_extras.gd — 생물 항목의 `made`(world.summons의 소환수·불려 온 적: 몬스터 사본·부른 이), temp_gifts(긴 휴식까지의 감각·기능), unlink(옛 주문 번호 떼기).
+  장면 중(대화·컷신·pending_*)에는 scene_flow._in_scene이 저장을 막고 자동 저장은 끝날 때까지 기다린다. 새 주문 스크립트가 물건·생물을 만들면 opts.restore일 때 되풀이하지 않게 한다(goodberry.gd).
+  새 생물 메타·세계 값을 더하면 save_game.gd의 CREATURE_METAS·WORLD_KEYS에 넣을지 본다. 콜백을 담는 정적 변수는 event_bus._exit_tree에서 비운다(끌 때 죽는다).
 - 상점(2026-12-11): scenes/ui/shop_window.gd(battle_scene에서 떼어 냄). 값은 Shop.entry(무기·갑옷·아이템 표 모두) — 무기·갑옷이 1gp로 팔리던 것 고침. 상인 금화(shop data gold — Shop.merchant_gold, 긴 휴식 Shop.restock). 되사기(판 물건 목록에 남음). 거래 배율은 BG3 공식(2026-12-13 — Shop.price_mod: 설득·난이도·태도 world.shop_attitude, 창 머리에 '가격 ×P'). 마법 물품 진열(2026-12-13 — Shop._refresh_magic: shops.json magic, 파티 레벨 → 열린 등급, world.shop_magic·shop_roll, 긴 휴식 restock이 shop_roll을 올려 다시 고름).
 
 ## 큰 지도 기록·길잡이 지점(2026-12-11)

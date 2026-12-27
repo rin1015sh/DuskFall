@@ -27,7 +27,7 @@ const FRIENDLY := ["haste", "enlarge_reduce", "sanctuary"]
 static func recastable(inst: Dictionary) -> bool:
 	var id := str(inst["spell"])
 	var sp := RulesDB.get_entry("spell", id)
-	if sp.is_empty() or id in ["find_familiar", "animate_dead", "glyph_of_warding"]:
+	if sp.is_empty() or id in ["find_familiar", "find_steed", "animate_dead", "glyph_of_warding"]:  # 소환수는 save_extras.gd가 생물째 적는다
 		return false
 	if not sp.get("effects", {}).has("check"):
 		return true

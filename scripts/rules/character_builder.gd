@@ -720,14 +720,7 @@ static func reapply(c: Node, spec: Dictionary) -> void:
 			used[id] = int(spent[id][0])
 	c.set_meta("spent_innate", spent)
 	c.hp_max = maxi(c.hp_max - int(c.get_meta("hp_max_lost", 0)), 1)  # 생명 흡수: 긴 휴식까지
-	for sn: String in c.get_meta("temp_senses", []):
-		if not c.senses.has(sn):
-			c.senses.append(sn)
-	if c.has_meta("base_darkvision"):
-		c.set_meta("base_darkvision", c.darkvision_tiles)
-		c.darkvision_tiles = maxi(c.darkvision_tiles, 24)
-		if not c.senses.has("darkvision"):
-			c.senses.append("darkvision")
+	load("res://scripts/rules/save_extras.gd").temp_gifts(c)  # 셋째 눈·시대에 대한 지식: 긴 휴식까지
 	preload("res://scripts/rules/stacking.gd").reapply(c)  # 원조·암시야·확대 등 걸려 있는 주문
 	c.hp = 0 if was_down else maxi(1, c.hp_max - lost)
 	for id: String in c.resources:

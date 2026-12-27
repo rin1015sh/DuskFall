@@ -40,7 +40,7 @@ func _setup_world(b: Dictionary, map_id: String) -> void:
 	s.foes = b["foes"]
 	for n: Node in [s.world["grid"], s.world["surfaces"], s.world["reactions"], s.world["turns"]]:
 		s.add_child(n)
-	for c: Node in s.party + s.foes:
+	for c: Node in s.party + s.foes + s.world.get("summons", []):
 		if c.get_parent() == null:
 			s.add_child(c)
 		Roster.add_art(c)
@@ -75,7 +75,7 @@ func _setup_world(b: Dictionary, map_id: String) -> void:
 	s.map_view.add_child(decks)
 	decks.setup(s.map_view, s.world)
 	movers.focus = func() -> Vector3: return s.cam_target
-	for c: Node in s.party + s.foes + s.world.get("roster", []):
+	for c: Node in s.party + s.foes + s.world.get("roster", []) + s.world.get("summons", []):
 		if s.world["grid"].has_creature(c) and not s.views.has(c):
 			var v: Node3D = ActorView.new()
 			v.ground = s.map_view.ground_at
@@ -118,6 +118,7 @@ func _teardown_world(keep: Array) -> void:
 	var gone: Array = [s.world["grid"], s.world["surfaces"], s.world["reactions"], s.world["turns"], s.explore, s.map_view, s.sorted]
 	for n: Node in gone + s.foes + s.world.get("summons", []) + s.party + s.world.get("roster", []) + StorySpawns.nodes(s.world) + s.world.get("departed", []):
 		if is_instance_valid(n) and not n in keep:
+			n.name = "old_%d" % n.get_instance_id()  # 지워지기 전에 새 세계가 올라온다 — 같은 이름이 남으면 새 생물이 "@Node@…"가 되어 저장이 깨진다
 			n.queue_free()
 	for id: Variant in Spellcasting.instances.keys():
 		Spellcasting.end_instance(id)
@@ -218,7 +219,16 @@ func _rest(kind: String) -> void:
 		_autosave()  # 긴 휴식 뒤 자동 저장(적어 두고 부르지 않고 있었다 — 2026-12-24)
 
 
+## 대화·이야기 장면·장면이 막 열리려는 참: 본 장면은 여는 순간 '봤다'고 적히므로(story_next.gd·zone_talk.gd·cutscenes.gd)
+## 이때 저장하면 불러왔을 때 그 장면이 통째로 사라진다.
+func _in_scene() -> bool:
+	return s.dlg != null or (s.cut != null and s.cut.playing) or ["pending_dialogue", "pending_ui", "pending_travel"].any(func(k: String) -> bool: return s.world.has(k))
+
+
 func _save(slot: String = "quick") -> void:
+	if _in_scene() and SaveGame.can_save(s.world):
+		s.notify.error(UiText.t("save_in_scene"))
+		return
 	if not SaveGame.can_save(s.world):
 		s.notify.error(UiText.t("save_no_combat"))
 		return
@@ -236,6 +246,11 @@ func _save(slot: String = "quick") -> void:
 func _autosave() -> void:
 	if s.args.has("shot") or s.args.has("autoplay") or DisplayServer.get_name() == "headless" or not SaveGame.can_save(s.world):
 		return
+	var w: Dictionary = s.world
+	while _in_scene():  # 이야기가 끝난 뒤에(그 사이 싸움이 나거나 맵을 옮기면 그쪽 자동 저장에 맡긴다)
+		await s.get_tree().create_timer(0.5).timeout
+		if not is_same(w, s.world) or not SaveGame.can_save(s.world):
+			return
 	if SaveGame.write("auto", s.world) == OK:
 		s.notify.push("save", UiText.t("autosaved"))
 
@@ -249,15 +264,22 @@ func _defeat_load() -> void:
 		_load(SaveGame.latest())
 
 
+var _loading := false
+
+
 func _load(slot: String = "quick") -> void:
 	_load_snap(SaveGame.read(slot))
 
 
 ## 저장으로 세계를 새로 짓는다(어느 맵 저장이든 — 다른 맵이면 그 맵으로 간다).
 func _load_snap(snap: Dictionary) -> void:
+	if _loading:
+		return  # 이미 불러오는 중(화면이 덮이는 사이 두 번 누름)
 	if snap.is_empty() or s.busy:
 		s.notify.error(UiText.t("save_bad_file") if snap.is_empty() else UiText.t("blocked") % "-")
 		return  # 적 턴 연출 중에는 불러오지 않는다(진행 중인 턴이 지운 세계를 만진다)
+	_loading = true
+	s.args.erase("difficulty")  # 난이도는 저장된 것을 따른다(이번에 새로 시작한 게임의 난이도가 덮지 않게)
 	if s.save_win != null:
 		s.save_win.close()
 	s.aim_ui._clear_preview()  # 전투 중 불러오기: 이전 세계의 미리보기·범위·고른 대상이 남지 않게
@@ -278,6 +300,7 @@ func _load_snap(snap: Dictionary) -> void:
 	s.selected = alive[0] if not alive.is_empty() else s.party[0]
 	s.explore.leader = s.selected
 	s._refresh()
+	_loading = false
 	s.notify.push("save", UiText.t("loaded"))
 	if _use_fade():
 		s.fade.reveal(_area_name(map_id))

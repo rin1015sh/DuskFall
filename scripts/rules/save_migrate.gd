@@ -13,6 +13,7 @@ static func apply(snap: Dictionary) -> Dictionary:
 		if e is Dictionary and e.get("inventory") is Dictionary:
 			for item: String in GONE_ITEMS:
 				e["inventory"].erase(item)
+	snap = load("res://scripts/rules/save_names.gd").apply(snap)  # "@Node@…"로 깨진 이름
 	for old: String in GONE:
 		var g: Dictionary = GONE[old]
 		var w: Dictionary = snap["world"]

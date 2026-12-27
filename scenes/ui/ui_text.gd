@@ -199,6 +199,8 @@ const TEXT := {
 	"save_exported": {"ko": "내보냄: %s", "en": "Exported: %s"},
 	"save_failed": {"ko": "저장하지 못했다", "en": "Could not save"},
 	"save_bad_file": {"ko": "저장 파일이 아니다", "en": "Not a save file"},
+	"save_in_scene": {"ko": "이야기가 끝난 뒤에 저장할 수 있다", "en": "You can save once this scene ends"},
+	"save_overwrite_sure": {"ko": "덮어쓰기", "en": "Overwrite"},
 	"save_no_combat": {"ko": "전투 중에는 저장할 수 없다", "en": "Cannot save during combat"},
 	"save_web_hint": {"ko": "저장은 이 브라우저에 남습니다. 사파리는 오래 열지 않은 사이트 저장소를 지울 수 있으니 가끔 '내보내기'로 파일을 받아 두세요(다른 기기에서는 '가져오기').",
 		"en": "Saves live in this browser. Safari may clear storage for sites not opened in a while — use Export now and then to keep a file (Import on another device)."},

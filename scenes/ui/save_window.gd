@@ -19,6 +19,7 @@ var can_save := true
 var _rows: VBoxContainer
 var _msg: Label
 var _confirm_delete := ""
+var _confirm_save := ""
 
 
 func _ready() -> void:
@@ -86,6 +87,7 @@ func _ready() -> void:
 func open(saving_allowed: bool) -> void:
 	can_save = saving_allowed
 	_confirm_delete = ""
+	_confirm_save = ""
 	_msg.text = ""
 	_fill()
 	visible = true
@@ -139,7 +141,7 @@ func _fill() -> void:
 		sub.add_theme_color_override("font_color", S.TEXT_DIM)
 		info.add_child(sub)
 		var has := all.has(slot)
-		_btn(row, UiText.t("save"), not can_save or slot == "auto", func() -> void: save_to.emit(slot))
+		_btn(row, UiText.t("save" if _confirm_save != slot else "save_overwrite_sure"), not can_save or slot == "auto", func() -> void: _save(slot, has))
 		_btn(row, UiText.t("load"), not has, func() -> void: load_from.emit(slot))
 		_btn(row, UiText.t("save_export"), not has, func() -> void: _export(slot))
 		_btn(row, UiText.t("save_delete") if _confirm_delete != slot else UiText.t("save_delete_sure"), not has, func() -> void: _delete(slot))
@@ -162,8 +164,20 @@ func _export(slot: String) -> void:
 	message(UiText.t("save_exported") % out if out != "" else UiText.t("save_failed"))
 
 
+## 직접 저장 칸에 이미 저장이 있으면 한 번 더 눌러야 덮는다(빠른 저장은 늘 바로)
+func _save(slot: String, has: bool) -> void:
+	if has and slot != "quick" and _confirm_save != slot:
+		_confirm_save = slot
+		_confirm_delete = ""
+		_fill()
+		return
+	_confirm_save = ""
+	save_to.emit(slot)
+
+
 func _delete(slot: String) -> void:
 	if _confirm_delete != slot:
+		_confirm_save = ""
 		_confirm_delete = slot  # 한 번 더 눌러야 지운다
 		_fill()
 		return

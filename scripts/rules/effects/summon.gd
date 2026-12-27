@@ -46,7 +46,8 @@ static func _creature(ctx: Dictionary, monster: String, flying: bool, at: Vector
 		return {"ok": false, "reason": "놓을 자리가 없다"}
 	var m: Node = load("res://scripts/rules/monster_factory.gd").spawn(monster, caster.team)
 	m.name = "%s_%s_%d" % [monster, caster.name, ctx["instance"]["id"]]
-	m.set_meta("summoner", caster)
+	while g.creatures().any(func(o: Node) -> bool: return o.name == m.name):
+		m.name = str(m.name) + "b"  # 불러온 소환수와 이름이 겹치지 않게(주문 번호는 켤 때마다 1부터)
 	m.set_meta("summon_until", "long_rest")
 	m.faction = caster.faction
 	g.place(m, cell, int(m.get_meta("cells", 1)))
@@ -58,17 +59,20 @@ static func _creature(ctx: Dictionary, monster: String, flying: bool, at: Vector
 	var w: Dictionary = ctx["world"]
 	if w.get("turns") != null:
 		w["turns"].add_participant(m)
-	if not w.has("summons"):
-		w["summons"] = []
-	w["summons"].append(m)
-	if not w.has("on_long_rest"):
-		w["on_long_rest"] = []
-	w["on_long_rest"].append(func() -> void:
-		if is_instance_valid(m) and g.has_creature(m):
-			g.remove(m)
-			m.dead = true)  # 소환은 긴 휴식까지
+	bind(w, m, caster)
 	Dice.log_text("%s가 %s를 불러냈다" % [caster.label(), m.label()])
 	return {"ok": true, "summon": m}
+
+
+## 소환수를 세계에 올린다: 부른 이·치울 목록·긴 휴식에 사라짐(시전과 불러오기 save_extras.gd가 같이 쓴다)
+static func bind(w: Dictionary, m: Node, caster: Node) -> void:
+	var g: Node = w["grid"]
+	m.set_meta("summoner", caster)
+	w.get_or_add("summons", []).append(m)
+	w.get_or_add("on_long_rest", []).append(func() -> void:
+		if is_instance_valid(m) and g.has_creature(m):
+			g.remove(m)
+			m.dead = true)
 
 
 ## 탈것 찾기: 이계의 탈것(슬롯 레벨로 AC·HP·강타 피해, 명중 = 시전자 주문 공격). 이미 있으면 바꾼다.

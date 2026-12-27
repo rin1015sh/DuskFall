@@ -137,3 +137,9 @@ func hook_names() -> PackedStringArray:
 		"on_hit_by_source",  # 이 상태를 건 생물이 지닌 생물을 공격으로 맞힐 때(사냥꾼의 표식)
 		"on_weapon_hit",  # 이 상태를 지닌 생물이 무기로 맞힐 때(속박의 일격)
 	])
+
+
+## 끌 때(2026-12-27): 걸린 채 남은 지속 주문을 비운다. 정적 변수(Spellcasting.instances)가 세계·콜백을 문 채로 끝나면
+## 엔진이 스크립트를 먼저 치운 뒤 그 콜백을 지우다가 메모리 오류로 죽는다("corrupted size vs. prev_size in fastbins").
+func _exit_tree() -> void:
+	load("res://scripts/rules/spellcasting.gd").instances = {}

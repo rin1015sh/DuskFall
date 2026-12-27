@@ -2,11 +2,12 @@ extends RefCounted
 ## 저장·불러오기(룰북 9단계 악용 방지 '불러오기로 다시 굴리기'). 탐험 중에만 저장한다(전투 중 저장 없음).
 ##   snapshot(world) → 사전(JSON으로 쓸 수 있음), restore(world, snap) → 같은 맵·같은 생물(이름)로 만든 세계에 덮어쓴다.
 ##   world["options"]["seed_lock"] = true면 난수 상태도 저장해 불러와도 같은 굴림이 나온다(기본 끔, 고난도에서 켬).
-##   지속 주문 인스턴스는 저장하지 않는다. 그 주문이 건 상태·수정치는 남기되 '긴 휴식까지'로 바꾼다 [확인 필요: changes.md].
+##   지속 주문은 spell_restore.gd가 다시 건다. 다시 걸 수 없는 것(내성 주문)의 상태·수정치는 '긴 휴식까지'로 남긴다. 소환수는 save_extras.gd.
 
 ## 2(2026-12-11): 세계 전체 저장 — 다른 맵 상태·상점 재고·캠프 돌아갈 자리·표면·구름·캠프에서 쉬는 동료.
 ##   불러오기는 rebuild(snap)로 저장된 맵을 새로 짓는다(어느 맵에서든, 시작 화면 '이어하기'에서도). 1도 읽는다.
 const SpellRestore := preload("res://scripts/rules/spell_restore.gd")
+const Extras := preload("res://scripts/rules/save_extras.gd")
 const Stacking := preload("res://scripts/rules/stacking.gd")
 const VERSION := 2
 const SAVE_DIR := "user://saves"
@@ -16,10 +17,11 @@ const WORLD_KEYS := ["stash", "inspiration", "short_rests_left", "party_resource
 	"map_states", "shop_stock", "shop_gold", "shop_attitude", "shop_magic", "shop_roll", "return_to", "at_camp", "explored", "waypoints_found", "gone", "counters", "collapses", "arena", "boss", "waves_done",
 	"deeds", "deeds_seen", "regard", "favor", "favor_said", "standing", "wanted", "stolen", "memory", "bell", "shop_buyback", "news", "heard", "brand_uses", "rest_owed", "names_read", "tracked", "brewed", "tutor"]
 const CREATURE_KEYS := ["hp", "hp_max", "temp_hp", "dead", "stable", "death_saves", "team", "sneaking", "level", "faction",
-	"spells", "spellbook", "prepared", "prep_swaps", "prep_base", "known_reactions", "inventory", "equipment", "reaction_settings", "options"]
+	"spells", "spellbook", "prepared", "prep_swaps", "prep_base", "known_reactions", "inventory", "equipment", "reaction_settings", "options", "active_set"]
 ## 생물 메타 중 저장하는 것(대화를 이미 했는지, 경험치를 이미 줬는지, 레벨 업 명세)
 const CREATURE_METAS := ["dialogue_done", "xp_given", "spec", "beast_form", "wild_shape_hp", "spell_favorites", "leader", "dialogue", "result_flags",
-	"stayed", "hp_max_lost", "spent_innate", "portent_values", "omen", "pockets_filled", "pick_caught", "pick_notice", "pocket_note", "loot_rolled", "wares_dropped", "spared", "brand_pending", "slain", "body_found", "inquest"]
+	"stayed", "hp_max_lost", "spent_innate", "portent_values", "omen", "pockets_filled", "pick_caught", "pick_notice", "pocket_note", "loot_rolled", "wares_dropped", "spared", "brand_pending", "slain", "body_found", "inquest",
+	"temp_skills", "temp_senses", "base_darkvision", "intimidation_resisted", "controlled_from_team", "hexed_weapon"]
 ## 저장 칸: 빠른 저장(quick)·자동 저장(auto)·직접 저장 1~3
 const SLOTS := ["quick", "auto", "slot1", "slot2", "slot3"]
 
@@ -67,6 +69,9 @@ static func snapshot(world: Dictionary, full: bool = true) -> Dictionary:
 			if k is Node and is_instance_valid(k):
 				aw[str(k.name)] = {"state": c.awareness[k].get("state", ""), "last": _plain(c.awareness[k].get("last", Vector2i.ZERO))}
 		e["awareness"] = aw
+		var made := Extras.pack(world, c, full)
+		if not made.is_empty():
+			e["made"] = _plain(made)  # 소환수·불려 온 적: 맵에서 다시 지을 수 없다
 		out["creatures"][str(c.name)] = e
 	out["party"] = world.get("party", []).map(func(c: Node) -> String: return str(c.name))
 	out["roster"] = world.get("roster", []).map(func(c: Node) -> String: return str(c.name))
@@ -120,6 +125,7 @@ static func restore(world: Dictionary, snap: Dictionary, opts: Dictionary = {}) 
 		if c is Node and is_instance_valid(c) and not by_name.has(str(c.name)):
 			by_name[str(c.name)] = c  # 맵에 없는 파티 사람(캠프에서 쉬는 동료)
 	load("res://scripts/rules/story_spawns.gd").restore_missing(world, snap["creatures"], by_name)
+	Extras.unpack(world, snap["creatures"], by_name)
 	for n: String in snap["creatures"]:
 		var c: Node = by_name.get(n)
 		if c == null or n in opts.get("skip", []):
@@ -145,6 +151,7 @@ static func restore(world: Dictionary, snap: Dictionary, opts: Dictionary = {}) 
 				continue
 			x["turns_left"] = int(x["turns_left"])
 			x["source"] = null  # 근원 생물 참조는 저장하지 않는다
+			Extras.unlink(x)
 			c.conditions.append(x)
 		c.extra_modifiers.clear()
 		for x: Dictionary in e.get("modifiers", []):
@@ -152,12 +159,14 @@ static func restore(world: Dictionary, snap: Dictionary, opts: Dictionary = {}) 
 				continue
 			if x.has("turns_left"):
 				x["turns_left"] = int(x["turns_left"])
+			Extras.unlink(x)
 			c.extra_modifiers.append(x)
 		c.concentration = {}
 		for m: String in e.get("metas", {}):
 			if on_errand and m == "dialogue":
 				continue
 			c.set_meta(m, e["metas"][m])
+		Extras.temp_gifts(c)
 		if c.has_meta("beast_form"):
 			load("res://scripts/rules/effects/wild_shape.gd").shape_stats(c, str(c.get_meta("beast_form")), true)  # 야생 형상 중 저장(HP는 저장값)
 		elif c.has_condition("wild_shaped"):
@@ -273,7 +282,16 @@ static func parse(text: String) -> Dictionary:
 	var d: Variant = j.data
 	if typeof(d) != TYPE_DICTIONARY or not d.has("world") or not d.has("creatures") or not int(d.get("version", 0)) in [1, VERSION]:
 		return {}
-	return load("res://scripts/rules/save_migrate.gd").apply(d)  # 없어진 맵에서 저장한 파일
+	d = load("res://scripts/rules/save_migrate.gd").apply(d)  # 없어진 맵에서 저장한 파일
+	return d if usable(d) else {}
+
+
+## 세계를 다시 지을 수 있는 저장인가: 아는 맵 + 명세가 있는 파티원 하나 이상. 못 지을 저장을 열면 지금 세계를 치운 뒤에 멈춘다.
+static func usable(d: Dictionary) -> bool:
+	if not RulesDB.has_entry("map", str(d["world"].get("map_id", ""))) or not d.get("party") is Array:
+		return false
+	return d["party"].any(func(n: Variant) -> bool:
+		return d["creatures"].get(str(n), {}).get("metas", {}).get("spec") is Dictionary)
 
 
 static func delete(slot: String) -> void:
@@ -345,7 +363,7 @@ static func rebuild(snap: Dictionary) -> Dictionary:
 	w["roster"] = []
 	restore(w, snap, {"members": made})
 	b["party"] = w["party"]
-	b["nodes"] = b["nodes"] + made.values()
+	b["nodes"] = b["nodes"] + made.values() + w.get("summons", [])
 	return b
 
 
@@ -370,10 +388,7 @@ static func _plain_effect(x: Dictionary) -> Dictionary:
 	var inst_id: Variant = params.get("instance", y.get("instance"))
 	var Sp: Variant = load("res://scripts/rules/spellcasting.gd")
 	if inst_id != null and Sp.instances.has(inst_id) and SpellRestore.recastable(Sp.instances[inst_id]):
-		y["recast"] = true  # 불러올 때 주문을 다시 거므로 이 항목은 버린다
-		params.erase("instance")
-		y.erase("instance")
-		y["until_long_rest"] = true
+		y["recast"] = true  # 불러올 때 주문을 다시 거므로 이 항목은 버린다(나머지는 restore가 '긴 휴식까지'로 — save_extras.unlink)
 	return y
 
 
