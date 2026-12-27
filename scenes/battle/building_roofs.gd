@@ -301,16 +301,7 @@ func _ns(x0: float, x1: float, z0: float, z1: float, y: float, front: bool) -> v
 	_ridge(false, o, ze - zb)
 	if not front:
 		return
-	gable(x0, x1, z1, y, 0.8)
-
-
-## 박공 벽(삼각)과 꾸밈, 옆선 널. z1 = 벽 면, over = 처마가 나온 정도(처마 길이의 배). 비스듬한 집은 옆 박공도 이걸로(building_shape)
-func gable(x0: float, x1: float, z1: float, y: float, over: float) -> void:
-	var xr := (x0 + x1) * 0.5
-	var half := (x1 - x0) * 0.5
-	var run := half + eave
-	var yr := y + half * pitch + 0.06
-	var ze := z1 + eave * over
+	# 박공 벽(삼각)과 꾸밈
 	var gk: String = st["gable"]
 	var c := Color(0.97, 0.97, 0.97)
 	m._tri(gk, Vector3(x0, y, z1), Vector3(x1, y, z1), Vector3(xr, yr - 0.1, z1), Vector3(0, 0, 1), c * 0.86, c * 0.86, c)
@@ -341,18 +332,6 @@ func gable(x0: float, x1: float, z1: float, y: float, over: float) -> void:
 		var g := Vector3(xr, yr - th, z1 + 0.09)
 		var f := Vector3(xr + s * half, y - th * 0.4, z1 + 0.09)
 		m._quad("shade", g, f, f - Vector3(0, 0.45, 0), g - Vector3(0, 0.45, 0), Vector3(0, 0, 1), [Color(0, 0, 0, 0.45), Color(0, 0, 0, 0.45), Color(0, 0, 0, 0), Color(0, 0, 0, 0)])
-
-
-## 비스듬한 남북 지붕의 보이는 옆 처마: 널 두께 + 벽에 드리운 그늘(ln = 옆벽 길이, half = 앞 반너비)
-func side_eave(ln: float, y: float, _half: float) -> void:
-	var ye := y + 0.06 - eave * pitch
-	var bk := key if key == "thatch" else "timber"
-	var x0 := -eave * 0.8
-	var x1 := ln + eave * 0.8
-	var th := 0.3 if key == "thatch" else 0.18
-	var c := Color(0.82, 0.82, 0.82)
-	m.quad_uv(bk, [Vector3(x0, ye, eave), Vector3(x1, ye, eave), Vector3(x1, ye - th, eave), Vector3(x0, ye - th, eave)], [Vector2(0, 8), Vector2((x1 - x0) * 32.0, 8), Vector2((x1 - x0) * 32.0, 14), Vector2(0, 14)], Vector3(0, 0, 1), [c, c, c * 0.8, c * 0.8]) if bk == "thatch" else m._quad1(bk, Vector3(x0, ye, eave), Vector3(x1, ye, eave), Vector3(x1, ye - th, eave), Vector3(x0, ye - th, eave), Vector3(0, 0, 1), c)
-	_eave_shade(0.0, ln, y, 0.0)
 
 
 ## 둥근 창(돌집 박공)

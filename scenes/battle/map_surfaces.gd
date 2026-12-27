@@ -7,6 +7,7 @@ const PropOrder := preload("res://scenes/battle/prop_order.gd")
 const Kit3D := preload("res://scenes/kit/kit3d.gd")
 const WebFloor := preload("res://scenes/battle/web_floor.gd")
 const StillPetals := preload("res://scenes/battle/still_petals.gd")
+const WaterField := preload("res://scenes/battle/water_field.gd")
 const TerrainRuin := preload("res://scenes/battle/terrain_ruin.gd")
 const SURFACE_ART := {
 	"water": ["tile", "ground_water"], "deep_water": ["tile", "ground_water"], "ice": ["tile", "ground_ice"],
@@ -173,7 +174,6 @@ func _refresh_surfaces(ch: Dictionary, lit: Dictionary, full: bool) -> void:
 	var om: ShaderMaterial = mv._mats["floors_overlay"]
 	om.set_shader_parameter("surf", mv._surf_tex)
 	om.set_shader_parameter("tints", tints)
-	om.set_shader_parameter("ink_bank", TerrainRuin.tex_dir != "")
 	var wa: Dictionary = mv.art().get("water", {})
 	if not wa.is_empty():  # 맵 물 색(유적 화풍 — overlay water_col·water_deep·water_k)
 		om.set_shader_parameter("water_col", Color(String(wa.get("col", "#47a89e"))))
@@ -215,11 +215,33 @@ func _refresh_surfaces(ch: Dictionary, lit: Dictionary, full: bool) -> void:
 		mv.reflect_on = best_n > 0
 		mv.reflect_h = best_h
 		mv.reflect_version += 1
+	if refl_changed or full:
+		_water_field(om, wa)
 	mv._prof("surf_misc")
 	if refl_changed or full:
 		_build_refl_doubles(mv._refl_cells)
 		_build_refl_blocks()
 	mv._prof("surf_refl")
+
+
+## 수심·흐름·바위 자료(water_field.gd → water_surface.gdshaderinc). 물 칸이 바뀔 때만
+func _water_field(om: ShaderMaterial, wa: Dictionary) -> void:
+	var cells := {}
+	for c: Vector2i in mv._refl_cells:
+		var sid: String = mv.grid.surface_id(c)
+		if sid == "":
+			sid = String(mv._bridge_vis.get(c, ""))
+		if sid != "ice":
+			cells[c] = sid == "deep_water"
+	om.set_shader_parameter("w_ready", not cells.is_empty())
+	if cells.is_empty():
+		return
+	var f := WaterField.build(mv.grid.size, cells, mv.vis_height, WaterField.find_rocks(mv.art(), cells))
+	om.set_shader_parameter("w_field", ImageTexture.create_from_image(f["field"]))
+	om.set_shader_parameter("w_rocks", ImageTexture.create_from_image(f["rocks"]))
+	om.set_shader_parameter("w_noise", WaterField.noise_tex())
+	om.set_shader_parameter("w_bed", load("res://assets/ink_tex/gravel_road.png"))
+	om.set_shader_parameter("w_wind", float(wa.get("wind", 1.0)))
 
 
 func _build_refl_blocks() -> void:

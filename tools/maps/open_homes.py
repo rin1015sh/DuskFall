@@ -52,18 +52,18 @@ def elke(h):
     look(h, "elke_mittens", 0.0, 0.0, ("벙어리장갑 한 짝", "One Mitten"), "wis", "insight", 10, ("열다섯 해 동안 해마다 한 짝씩 떴습니다. 모두 왼손입니다. 오른손 것은 그 사람이 끼고 나갔습니다.", "One mitten a year for fifteen years, every one a left. He was wearing the right ones when he went out."), ("털실로 뜬 벙어리장갑이 상자에 가득합니다.", "The box is full of knitted mittens."))
 
 JOBS = {
-    "drowned_bells": [("촌장 댁", "db_h_oda", "Elder Belm's House", 0, "scribe", oda), ("베 짜는 집", "db_h_renna", "Renna's Weaving House", 0, "weaver", renna), ("그물 집", "db_h_nets", "The Net House", 0, "fisher", nets)] + [("물에 잠겼던 집 %d" % i, "db_h_sunk_%d" % i, "Drowned House", 0, k, sunk(i)) for i, k in enumerate(["family", "store", "poor", "family", "poor", "fisher"])],
-    "lent_market": [("저울추 가게", "lm_h_weights", "Weight-Cutter's Shop", 0, "smith", weights), ("등잔 가게", "lm_h_lamps", "Lamp Shop", 0, "store", lamps), ("늙은 시계공 집", "lm_h_clock", "Clockmaker's House", 0, "music", clock), ("밥집", "lm_h_eatery", "Eating House", 0, "tavern", eatery),
-                    ("빈 쪽방", "lm_h_empty", "Empty Room", 0, "poor", empty), ("겹친 쪽방", "lm_h_double", "The Shared Room", 0, "poor", double), ("무너져 가는 쪽방", "lm_h_ruin", "Crumbling Room", 0, "poor", ruin)],
-    "frozen_ford": [("엘케의 집", "ff_h_elke", "Elke's House", 0, "fisher", elke)],
+    "drowned_bells": [("촌장 댁", "db_h_oda", "Elder Belm's House", "scribe", oda), ("베 짜는 집", "db_h_renna", "Renna's Weaving House", "weaver", renna), ("그물 집", "db_h_nets", "The Net House", "fisher", nets)] + [("물에 잠겼던 집 %d" % i, "db_h_sunk_%d" % i, "Drowned House", 0, k, sunk(i)) for i, k in enumerate(["family", "store", "poor", "family", "poor", "fisher"])],
+    "lent_market": [("저울추 가게", "lm_h_weights", "Weight-Cutter's Shop", "smith", weights), ("등잔 가게", "lm_h_lamps", "Lamp Shop", "store", lamps), ("늙은 시계공 집", "lm_h_clock", "Clockmaker's House", "music", clock), ("밥집", "lm_h_eatery", "Eating House", "tavern", eatery),
+                    ("빈 쪽방", "lm_h_empty", "Empty Room", "poor", empty), ("겹친 쪽방", "lm_h_double", "The Shared Room", "poor", double), ("무너져 가는 쪽방", "lm_h_ruin", "Crumbling Room", "poor", ruin)],
+    "frozen_ford": [("엘케의 집", "ff_h_elke", "Elke's House", "fisher", elke)],
 }
 SIDE = {"stopped_0": [15, 37], "stopped_1": [27, 39], "stopped_2": [46, 52], "stopped_3": [45, 62], "stopped_4": [32, 59]}
 if __name__ == "__main__":
     for m, jobs in JOBS.items():
         d = json.load(open(os.path.join(ROOT, m + ".json")))
-        for note, id, en, turn, kind, fill in jobs:
+        for note, id, en, kind, fill in jobs:
             if not any(b.get("closed") and b["note_ko"] == note for b in d["art"]["buildings"]): continue
-            b = drop_closed(d, note); h = Home(id, note, b["rect"], turn, b["style"], b["base"], kind, outer=b["outer"], roof=b["roof"], en=en, seed=len(id))
+            b = drop_closed(d, note); h = Home(id, note, b["rect"], b["style"], b["base"], kind, outer=b["outer"], roof=b["roof"], en=en, seed=len(id))
             if "sunk" in id: h.cold()
             fill(h); d.setdefault("houses", []).append(h.data())
         for f in d.get("figures", []):  # 문간에 굳은 사람은 문 옆으로 반 걸음(들어갈 수 있게)

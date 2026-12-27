@@ -100,19 +100,19 @@ def yard3(h):
     look(h, "porter_list", -1.2, 0.2, ("집집마다 적은 종이", "A List of Houses"), "int", "investigation", 10, ("집집마다 사람 수와 '창문 닫음', '촛불 끔', '아이 이불 덮어 줌' 같은 말이 적혀 있습니다. 서른여섯 집입니다. 굳은 사람은 추위를 모르는데도요.", "It lists houses, how many live in each, and notes: 'window shut,' 'candle out,' 'blanket on the child.' Thirty-six houses. People set in amber don't feel the cold, but there it is."), ("깨알 같은 글씨로 집 이름을 적은 종이입니다.", "A sheet of house names in a tiny hand."))
     h.loot("ch_porter_crate", 2.2, -0.6, {"vegetable_soup": 2, "supply_pack": 1}, "crate")
 
-LIST = [("성문 남서 집", "gate_sw", "Weaver's House by the Gate", 12, "weaver", gate_sw), ("성문 남동 집", "gate_se", "Family House by the Gate", -11, "family", gate_se),
-        ("축제 거리 서 1", "west1", "Town House on Festival Street", 0, "music", west1), ("축제 거리 서 2", "west2", "Bakery on Festival Street", 0, "baker", west2), ("축제 거리 서 3", "west3", "Carpenter's Shop", 0, "carpenter", west3),
-        ("축제 거리 동 1", "east1", "Barber's Shop", 0, "store", east1), ("축제 거리 동 2", "east2", "Singer's Rooms", 0, "music", east2), ("축제 거리 동 3", "east3", "Quiet House", 0, "poor", east3),
-        ("왕의 길 북 1", "king1", "Copyists' Office", 7, "scribe", king1), ("왕의 길 북 2", "king2", "House of the Wedding", -7, "family", king2), ("옛 왕궁 앞채(이름의 발코니)", "palace", "Old Palace, the Naming Balcony", 0, "chapel", palace),
-        ("북쪽 관청 1", "north1", "Tax Office", -8, "office", north1), ("북쪽 관청 2", "north2", "Courthouse", 9, "office", north2), ("천문원 탑", "observatory", "Observatory Tower", 0, "scribe", observatory), ("북동 관청", "northeast", "Chapel of the Offices", -12, "chapel", northeast),
-        ("왕의 길 모퉁이", "corner", "Corner Apothecary", -10, "apothecary", corner), ("광장 동남 집", "southeast", "Broadsheet Printer", 14, "scribe", southeast),
-        ("남쪽 거리 집 1", "south1", "Hein's House", 9, "family", south1), ("남쪽 거리 집 2", "south2", "The Last Round", -8, "tavern", south2),
-        ("뜰 옆 집 1", "yard1", "Washhouse", 0, "poor", yard1), ("뜰 옆 집 2", "yard2", "Armorer's Shop", 6, "smith", yard2), ("뜰 옆 집 3", "yard3", "Ann's House", -8, "poor", yard3)]
+LIST = [("성문 남서 집", "gate_sw", "Weaver's House by the Gate", "weaver", gate_sw), ("성문 남동 집", "gate_se", "Family House by the Gate", "family", gate_se),
+        ("축제 거리 서 1", "west1", "Town House on Festival Street", "music", west1), ("축제 거리 서 2", "west2", "Bakery on Festival Street", "baker", west2), ("축제 거리 서 3", "west3", "Carpenter's Shop", "carpenter", west3),
+        ("축제 거리 동 1", "east1", "Barber's Shop", "store", east1), ("축제 거리 동 2", "east2", "Singer's Rooms", "music", east2), ("축제 거리 동 3", "east3", "Quiet House", "poor", east3),
+        ("왕의 길 북 1", "king1", "Copyists' Office", "scribe", king1), ("왕의 길 북 2", "king2", "House of the Wedding", "family", king2), ("옛 왕궁 앞채(이름의 발코니)", "palace", "Old Palace, the Naming Balcony", "chapel", palace),
+        ("북쪽 관청 1", "north1", "Tax Office", "office", north1), ("북쪽 관청 2", "north2", "Courthouse", "office", north2), ("천문원 탑", "observatory", "Observatory Tower", "scribe", observatory), ("북동 관청", "northeast", "Chapel of the Offices", "chapel", northeast),
+        ("왕의 길 모퉁이", "corner", "Corner Apothecary", "apothecary", corner), ("광장 동남 집", "southeast", "Broadsheet Printer", "scribe", southeast),
+        ("남쪽 거리 집 1", "south1", "Hein's House", "family", south1), ("남쪽 거리 집 2", "south2", "The Last Round", "tavern", south2),
+        ("뜰 옆 집 1", "yard1", "Washhouse", "poor", yard1), ("뜰 옆 집 2", "yard2", "Armorer's Shop", "smith", yard2), ("뜰 옆 집 3", "yard3", "Ann's House", "poor", yard3)]
 def homes(d):
-    for note, id, en, turn, kind, fill in LIST:
+    for note, id, en, kind, fill in LIST:
         if any(h["id"] == "ch_" + id for h in d["houses"]): d["houses"] = [h for h in d["houses"] if h["id"] != "ch_" + id]; b = OLD[note]
         else: b = drop_closed(d, note); OLD[note] = b
-        h = Home("ch_" + id, note, b["rect"], turn, b["style"], b["base"], kind, outer=b["outer"], roof=b["roof"], en=en, seed=len(note)); fill(h); d["houses"].append(h.data())
+        h = Home("ch_" + id, note, b["rect"], b["style"], b["base"], kind, outer=b["outer"], roof=b["roof"], en=en, seed=len(note)); fill(h); d["houses"].append(h.data())
     for h in d["houses"]:  # 지붕 길은 밑의 집에 들어가면 비켜 준다(deck_view)
         if h["id"] == "roof_walk":
             for st in h["storeys"]:

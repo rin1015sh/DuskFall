@@ -1493,10 +1493,7 @@
       "dc": 12,
       "name": {"ko": "벽의 발톱 자국", "en": "Claw Marks on the Wall"},
       "success": {
-       "text": {
-        "ko": "벽 낮은 데에 발톱으로 그은 고블린의 길 표시가 있습니다. 화살 하나, 버섯 하나. 「이쪽. 먹지 마.」",
-        "en": "Low on the wall there's a goblin way-sign, scratched with a claw. One arrow, one mushroom. \"This way. Don't eat.\""
-       }
+       "text": {"ko": "벽 낮은 데에 발톱으로 그은 고블린의 길 표시가 있습니다. 화살 하나, 버섯 하나. 「이쪽. 먹지 마.」", "en": "Low on the wall there's a goblin way-sign, scratched with a claw. One arrow, one mushroom. \"This way. Don't eat.\""}
       },
       "fail": {
        "text": {
@@ -1741,25 +1738,27 @@
    "outer": [[2, 4], [6, 2.4]],
    "storeys": [
     {
-     "rows": [" ####      ", " #..###### ", " #.......##", "##........#", "#.........#", "#........##", "##.......# ", " ###.##..# ", "      #### "],
+     "rows": ["###########", "#.........#", "#.........#", "#.........#", "#.........#", "#.........#", "#.........#", "#.........#", "#####.#####"],
      "level": 3,
      "wall_h": 4,
      "name": {"ko": "성문 남서 집", "en": "Weaver's House by the Gate"},
      "props": [
-      ["carpet", "blue", 5, 4, "walk", {"dx": -6.7, "dy": 31.3, "rot": 12}],
-      ["rope_coil", "spool", 6, 5, {"dx": 2.2, "dy": -30.3}],
-      ["goods_shelf", "sparse", 2, 1, {"dx": -0.3, "dy": 3.7}],
-      ["fireplace", "lit", 5, 2, {"dx": 30.0, "dy": -13.0}],
-      ["parcels", "cloth", 7, 2, {"dx": 13.1, "dy": 10.6}],
-      ["dresser", "open", 9, 3, {"dx": -3.7, "dy": -29.8}],
-      ["basket", "empty", 2, 3, {"dx": -22.9, "dy": -17.8}],
-      ["parcels", "cloth", 1, 4, {"dx": 19.8, "dy": 18.3}],
-      ["workbench", "tools", 9, 4, {"dx": -26.4, "dy": 12.7}],
-      ["chest", "closed", 8, 6, {"dx": 16.4, "dy": -15.2}]
+      ["carpet", "blue", 5, 5, "walk", {"dx": 0.0, "dy": -32.0}],
+      ["shop_counter", "tidy", 4, 5, {"dx": 23.5, "dy": -32.0}],
+      ["rope_coil", "spool", 6, 4, {"dx": 16.9, "dy": 19.2}],
+      ["goods_shelf", "sparse", 1, 1, {"dx": -9.6, "dy": -9.6}],
+      ["parcels", "stack", 3, 1, {"dx": -4.8, "dy": -9.6}],
+      ["fireplace", "lit", 5, 1, {"dx": 0.0, "dy": -9.6}],
+      ["parcels", "cloth", 7, 1, {"dx": 4.8, "dy": -9.6}],
+      ["dresser", "open", 9, 1, {"dx": 9.6, "dy": -9.6}],
+      ["basket", "empty", 1, 3, {"dx": -9.6, "dy": -28.8}],
+      ["parcels", "cloth", 1, 4, {"dx": -9.6, "dy": 9.6}],
+      ["workbench", "tools", 9, 3, {"dx": 9.6, "dy": -28.8}],
+      ["chest", "closed", 9, 4, {"dx": 9.6, "dy": 9.6}]
      ],
      "objects": [
       {
-       "cell": [3, 4],
+       "cell": [3, 5],
        "id": "ch_weaver_chest",
        "material": "wood",
        "hp": 12,
@@ -1774,7 +1773,7 @@
      "examines": [
       {
        "id": "ch_loom",
-       "cell": [6, 4],
+       "cell": [5, 4],
        "ability": "wis",
        "skill": "insight",
        "dc": 10,
@@ -1789,13 +1788,12 @@
       }
      ],
      "figures": [
-      {"id": "ch_weaver", "cell": [5, 3], "look": {"skin": "#d8b088", "hair": "#7a3a1e", "tunic": "#6a4a6a"}, "facing": [0, 1], "pose": ["cast_point", 0.3]},
+      {"id": "ch_weaver", "cell": [4, 3], "look": {"skin": "#d8b088", "hair": "#7a3a1e", "tunic": "#6a4a6a"}, "facing": [0, 1], "pose": ["cast_point", 0.3]},
       {"id": "ch_weaver_boy", "cell": [7, 5], "look": {"skin": "#d8b088", "hair": "#7a3a1e", "tunic": "#8a7a4a"}, "facing": [-1, 0], "pose": ["walk", 0.5], "size": 0.72}
      ],
-     "light_sources": [{"id": "ch_gate_sw_hearth", "cell": [5, 3], "bright": 4, "dim": 3}]
+     "light_sources": [{"id": "ch_gate_sw_hearth", "cell": [5, 2], "bright": 4, "dim": 3}]
     }
-   ],
-   "shape": {"type": "rect", "at": [5.5, 4.5], "w": 9.342, "d": 6.745, "turn": 12, "door": 4.671}
+   ]
   },
   {
    "id": "ch_gate_se",
@@ -1809,24 +1807,25 @@
    "outer": [[2, 4], [6, 3], [9, 2.2]],
    "storeys": [
     {
-     "rows": ["       ##### ", "  ######...# ", "###........# ", "#..........# ", "#..........##", "##..........#", " #..........#", " #........###", " #...##.###  ", " #####       "],
+     "rows": ["#############", "#...........#", "#...........#", "#...........#", "#...........#", "#...........#", "#...........#", "#...........#", "#...........#", "######.######"],
      "level": 3,
      "wall_h": 4,
      "name": {"ko": "성문 남동 집", "en": "Family House by the Gate"},
      "props": [
-      ["carpet", "round", 6, 5, "walk", {"dx": 4.9, "dy": -6.9, "rot": -11}],
-      ["table", "set", 6, 5, {"dx": 3.7, "dy": -13.2}],
-      ["chair", "e", 5, 5, "walk", {"dx": -10.5, "dy": 2.0}],
-      ["chair", "w", 7, 5, "walk", {"dx": 17.8, "dy": -28.3}],
-      ["bed", "made", 1, 3, {"dx": 2.8, "dy": -14.4}],
-      ["nightstand", "candle", 3, 2, {"dx": 17.3, "dy": 21.9}],
-      ["fireplace", "lit", 5, 2, {"dx": 31.8, "dy": -5.8}],
-      ["dresser", "closed", 8, 1, {"dx": -17.7, "dy": 30.5}],
-      ["bookshelf", "half", 10, 1, {"dx": -3.2, "dy": 2.8}],
-      ["chest", "closed", 1, 4, {"dx": 23.5, "dy": 28.4}],
-      ["bed", "messy", 2, 6, {"dx": -20.9, "dy": 0.9}],
-      ["kitchen_table", "messy", 10, 3, {"dx": 17.5, "dy": -18.4}],
-      ["sack", "slumped", 11, 6, {"dx": -7.4, "dy": -9.4}]
+      ["carpet", "round", 6, 5, "walk", {"dx": 0.0, "dy": -6.4}],
+      ["table", "set", 6, 5, {"dx": 0.0, "dy": -12.8}],
+      ["chair", "e", 5, 5, "walk", {"dx": -24.0, "dy": -12.8}],
+      ["chair", "w", 7, 5, "walk", {"dx": 24.0, "dy": -12.8}],
+      ["bed", "made", 1, 1, {"dx": -9.6, "dy": -9.6}],
+      ["nightstand", "candle", 3, 1, {"dx": 27.2, "dy": -9.6}],
+      ["fireplace", "lit", 6, 1, {"dx": 0.0, "dy": -9.6}],
+      ["dresser", "closed", 9, 1, {"dx": -27.2, "dy": -9.6}],
+      ["bookshelf", "half", 11, 1, {"dx": 9.6, "dy": -9.6}],
+      ["chest", "closed", 1, 3, {"dx": -9.6, "dy": -28.8}],
+      ["bed", "messy", 1, 4, {"dx": -9.6, "dy": 9.6}],
+      ["kitchen_table", "messy", 11, 3, {"dx": 9.6, "dy": -28.8}],
+      ["barrel", "water", 11, 4, {"dx": 9.6, "dy": 9.6}],
+      ["sack", "slumped", 11, 6, {"dx": 9.6, "dy": -16.0}]
      ],
      "objects": [{"cell": [9, 3], "id": "ch_supper_shelf", "material": "wood", "hp": 12, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"honeyed_ham": 1, "sourdough_bread": 2}}],
      "examines": [
@@ -1851,10 +1850,9 @@
       {"id": "ch_supper_pa", "cell": [8, 5], "look": {"skin": "#8a5a3c", "hair": "#2a2220", "tunic": "#4a5a6a"}, "facing": [-1, 0], "pose": ["idle", 0.0]},
       {"id": "ch_supper_kid", "cell": [6, 6], "look": {"skin": "#c8a080", "hair": "#5a3a24", "tunic": "#a06a4a"}, "facing": [0, -1], "pose": ["idle", 0.0], "size": 0.7}
      ],
-     "light_sources": [{"id": "ch_gate_se_light0", "cell": [3, 2], "bright": 2, "dim": 3}, {"id": "ch_gate_se_hearth", "cell": [6, 3], "bright": 4, "dim": 3}]
+     "light_sources": [{"id": "ch_gate_se_light0", "cell": [3, 1], "bright": 2, "dim": 3}, {"id": "ch_gate_se_hearth", "cell": [6, 2], "bright": 4, "dim": 3}]
     }
-   ],
-   "shape": {"type": "rect", "at": [6.5, 5.0], "w": 11.313, "d": 7.52, "turn": -11, "door": 5.657}
+   ]
   },
   {
    "id": "ch_west1",
@@ -2227,23 +2225,24 @@
    "outer": [[2, 4], [6, 4], [10, 2.2]],
    "storeys": [
     {
-     "rows": [" ######      ", " #....#######", " #..........#", " #..........#", "##..........#", "#...........#", "#..........##", "#..........# ", "#..........# ", "#####......# ", "      ###### "],
+     "rows": ["#############", "#...........#", "#...........#", "#...........#", "#...........#", "#...........#", "#...........#", "#...........#", "#...........#", "#...........#", "######.######"],
      "level": 3,
      "wall_h": 4,
      "name": {"ko": "왕의 길 북 1", "en": "Copyists' Office"},
      "props": [
-      ["carpet", "red", 6, 5, "walk", {"dx": -3.9, "dy": 31.8, "rot": 7}],
-      ["long_table", "set", 6, 5, {"dx": -3.1, "dy": 25.4}],
-      ["chair", "n", 5, 6, "walk", {"dx": 3.5, "dy": 5.9}],
-      ["chair", "n", 7, 6, "walk", {"dx": -14.9, "dy": 19.4}],
-      ["bookshelf_tall", "full", 2, 1, {"dx": -11.1, "dy": -1.4}],
-      ["bookshelf_tall", "full_b", 4, 1, {"dx": 8.1, "dy": 16.7}],
-      ["desk", "cluttered", 6, 2, {"dx": 27.2, "dy": -29.3}],
-      ["bookshelf_tall", "half", 9, 2, {"dx": -17.7, "dy": -11.2}],
-      ["bank_documents", "pigeonholes", 11, 2, {"dx": 1.4, "dy": 6.9}],
-      ["desk", "intact", 2, 3, {"dx": -24.3, "dy": -21.4}],
-      ["bank_documents", "bundles", 11, 4, {"dx": -11.9, "dy": -13.2}],
-      ["bookshelf", "full", 11, 5, {"dx": -24.3, "dy": 24.5}]
+      ["carpet", "red", 6, 6, "walk", {"dx": 0.0, "dy": -32.0}],
+      ["long_table", "set", 6, 5, {"dx": 0.0, "dy": 25.6}],
+      ["chair", "n", 5, 6, "walk", {"dx": 8.0, "dy": 12.8}],
+      ["chair", "n", 7, 6, "walk", {"dx": 0.0, "dy": 12.8}],
+      ["bookshelf_tall", "full", 1, 1, {"dx": -9.6, "dy": -9.6}],
+      ["bookshelf_tall", "full_b", 3, 1, {"dx": 27.2, "dy": -9.6}],
+      ["desk", "cluttered", 6, 1, {"dx": 0.0, "dy": -9.6}],
+      ["bookshelf_tall", "half", 9, 1, {"dx": -27.2, "dy": -9.6}],
+      ["bank_documents", "pigeonholes", 11, 1, {"dx": 9.6, "dy": -9.6}],
+      ["desk", "intact", 1, 3, {"dx": -9.6, "dy": -28.8}],
+      ["scrolls", "pile", 1, 4, {"dx": -9.6, "dy": 9.6}],
+      ["bank_documents", "bundles", 11, 3, {"dx": 9.6, "dy": -28.8}],
+      ["bookshelf", "full", 11, 4, {"dx": 9.6, "dy": 9.6}]
      ],
      "objects": [
       {
@@ -2281,8 +2280,7 @@
       {"id": "ch_clerk_b", "cell": [8, 5], "look": {"skin": "#e0bc98", "hair": "#8a8078", "tunic": "#3a4a5a"}, "facing": [0, 1], "pose": ["walk", 0.5]}
      ]
     }
-   ],
-   "shape": {"type": "rect", "at": [6.5, 5.5], "w": 11.504, "d": 9.207, "turn": 7, "door": 5.752}
+   ]
   },
   {
    "id": "ch_king2",
@@ -2296,28 +2294,29 @@
    "outer": [[2, 4], [6, 3], [9, 2.2]],
    "storeys": [
     {
-     "rows": ["      ###### ", "#######....# ", "#..........# ", "#..........# ", "#..........##", "#...........#", "##..........#", " #..........#", " #..........#", " #......#####", " ######      "],
+     "rows": ["#############", "#...........#", "#...........#", "#...........#", "#...........#", "#...........#", "#...........#", "#...........#", "#...........#", "#...........#", "######.######"],
      "level": 3,
      "wall_h": 4,
      "name": {"ko": "왕의 길 북 2", "en": "House of the Wedding"},
      "props": [
-      ["carpet", "round", 6, 5, "walk", {"dx": 3.1, "dy": 25.4, "rot": -7}],
-      ["table", "set", 6, 5, {"dx": 2.3, "dy": 19.1}],
-      ["chair", "e", 5, 5, "walk", {"dx": -14.0, "dy": 28.9}],
-      ["chair", "w", 7, 5, "walk", {"dx": 18.7, "dy": 9.2}],
-      ["bed", "made", 1, 2, {"dx": -1.4, "dy": 6.9}],
-      ["nightstand", "candle", 3, 2, {"dx": 17.7, "dy": -11.2}],
-      ["fireplace", "lit", 6, 2, {"dx": -27.2, "dy": -29.3}],
-      ["dresser", "closed", 8, 1, {"dx": -8.1, "dy": 16.7}],
-      ["bookshelf", "half", 10, 1, {"dx": 11.1, "dy": -1.4}],
-      ["chest", "closed", 1, 4, {"dx": 11.9, "dy": -13.2}],
-      ["bed", "messy", 1, 5, {"dx": 24.3, "dy": 24.5}],
-      ["kitchen_table", "messy", 10, 3, {"dx": 24.3, "dy": -21.4}],
-      ["sack", "slumped", 11, 6, {"dx": -14.7, "dy": -10.1}]
+      ["carpet", "round", 6, 5, "walk", {"dx": 0.0, "dy": 25.6}],
+      ["table", "set", 6, 5, {"dx": 0.0, "dy": 19.2}],
+      ["chair", "e", 5, 5, "walk", {"dx": -24.0, "dy": 19.2}],
+      ["chair", "w", 7, 5, "walk", {"dx": 24.0, "dy": 19.2}],
+      ["bed", "made", 1, 1, {"dx": -9.6, "dy": -9.6}],
+      ["nightstand", "candle", 3, 1, {"dx": 27.2, "dy": -9.6}],
+      ["fireplace", "lit", 6, 1, {"dx": 0.0, "dy": -9.6}],
+      ["dresser", "closed", 9, 1, {"dx": -27.2, "dy": -9.6}],
+      ["bookshelf", "half", 11, 1, {"dx": 9.6, "dy": -9.6}],
+      ["chest", "closed", 1, 3, {"dx": -9.6, "dy": -28.8}],
+      ["bed", "messy", 1, 4, {"dx": -9.6, "dy": 9.6}],
+      ["kitchen_table", "messy", 11, 3, {"dx": 9.6, "dy": -28.8}],
+      ["barrel", "water", 11, 4, {"dx": 9.6, "dy": 9.6}],
+      ["sack", "slumped", 11, 6, {"dx": 9.6, "dy": -16.0}]
      ],
      "objects": [
       {
-       "cell": [2, 4],
+       "cell": [3, 4],
        "id": "ch_dowry",
        "material": "wood",
        "hp": 12,
@@ -2343,13 +2342,12 @@
      ],
      "figures": [
       {"id": "ch_bride", "cell": [7, 5], "look": {"skin": "#e0bc98", "hair": "#8a8078", "tunic": "#e8e0d0"}, "facing": [0, 1], "pose": ["idle", 0.0]},
-      {"id": "ch_dresser", "cell": [5, 6], "look": {"skin": "#c8a080", "hair": "#5a3a24", "tunic": "#6a5a4a"}, "facing": [1, 0], "pose": ["cast_point", 0.3]},
+      {"id": "ch_dresser", "cell": [5, 5], "look": {"skin": "#c8a080", "hair": "#5a3a24", "tunic": "#6a5a4a"}, "facing": [1, 0], "pose": ["cast_point", 0.3]},
       {"id": "ch_brother", "cell": [8, 6], "look": {"skin": "#e0bc98", "hair": "#8a8078", "tunic": "#4a5a4a"}, "facing": [-1, 0], "pose": ["walk", 0.12]}
      ],
-     "light_sources": [{"id": "ch_king2_light0", "cell": [3, 2], "bright": 2, "dim": 3}, {"id": "ch_king2_hearth", "cell": [6, 3], "bright": 4, "dim": 3}]
+     "light_sources": [{"id": "ch_king2_light0", "cell": [3, 1], "bright": 2, "dim": 3}, {"id": "ch_king2_hearth", "cell": [6, 2], "bright": 4, "dim": 3}]
     }
-   ],
-   "shape": {"type": "rect", "at": [6.5, 5.5], "w": 11.504, "d": 9.207, "turn": -7, "door": 5.752}
+   ]
   },
   {
    "id": "ch_palace",
@@ -2480,40 +2478,40 @@
    "storeys": [
     {
      "rows": [
-      "      ###### ",
-      "#######....# ",
-      "#..........# ",
-      "#..........# ",
-      "#..........# ",
-      "#..........# ",
-      "##.........##",
-      " #..........#",
-      " #..........#",
-      " #..........#",
-      " #..........#",
-      " #....#.#####",
-      " ######      "
+      "#############",
+      "#...........#",
+      "#...........#",
+      "#...........#",
+      "#...........#",
+      "#...........#",
+      "#...........#",
+      "#...........#",
+      "#...........#",
+      "#...........#",
+      "#...........#",
+      "#...........#",
+      "######.######"
      ],
      "level": 3,
      "wall_h": 4,
      "name": {"ko": "북쪽 관청 1", "en": "Tax Office"},
      "props": [
-      ["carpet", "red", 6, 7, "walk", {"dx": 5.3, "dy": -26.0, "rot": -8}],
-      ["queue_posts", "rope", 4, 7, {"dx": 23.4, "dy": 8.9}],
-      ["queue_posts", "rope", 8, 7, {"dx": -7.4, "dy": -22.8}],
-      ["bank_documents", "stacks", 1, 2, {"dx": -0.3, "dy": 14.6}],
-      ["bookshelf_tall", "full", 3, 2, {"dx": 12.1, "dy": -5.1}],
-      ["desk", "intact", 5, 2, {"dx": 24.5, "dy": -24.9}],
-      ["candelabra", "lit", 8, 1, {"dx": -27.0, "dy": 19.4}],
-      ["bank_documents", "pigeonholes", 10, 1, {"dx": -14.6, "dy": -0.3}],
-      ["bench", "base", 1, 4, {"dx": 14.8, "dy": -5.6}],
-      ["bench", "base", 1, 5, {"dx": 29.1, "dy": 31.8}],
-      ["strongbox", "closed", 10, 3, {"dx": 0.5, "dy": -20.6}],
-      ["bookshelf", "half", 10, 4, {"dx": 14.8, "dy": 16.8}]
+      ["carpet", "red", 6, 7, "walk", {"dx": 0.0, "dy": -25.6}],
+      ["queue_posts", "rope", 4, 7, {"dx": 0.0, "dy": -6.4}],
+      ["queue_posts", "rope", 8, 7, {"dx": 0.0, "dy": -6.4}],
+      ["bank_documents", "stacks", 1, 1, {"dx": -9.6, "dy": -9.6}],
+      ["bookshelf_tall", "full", 3, 1, {"dx": 27.2, "dy": -9.6}],
+      ["desk", "intact", 6, 1, {"dx": 0.0, "dy": -9.6}],
+      ["candelabra", "lit", 9, 1, {"dx": -27.2, "dy": -9.6}],
+      ["bank_documents", "pigeonholes", 11, 1, {"dx": 9.6, "dy": -9.6}],
+      ["bench", "base", 1, 3, {"dx": -9.6, "dy": -28.8}],
+      ["bench", "base", 1, 4, {"dx": -9.6, "dy": 9.6}],
+      ["strongbox", "closed", 11, 3, {"dx": 9.6, "dy": -28.8}],
+      ["bookshelf", "half", 11, 4, {"dx": 9.6, "dy": 9.6}]
      ],
      "objects": [
       {
-       "cell": [9, 3],
+       "cell": [10, 4],
        "id": "ch_tax_box",
        "material": "wood",
        "hp": 12,
@@ -2546,10 +2544,9 @@
       {"id": "ch_tax_a", "cell": [5, 6], "look": {"skin": "#8a5a3c", "hair": "#2a2220", "tunic": "#4a4a4a"}, "facing": [1, 0], "pose": ["cast_point", 0.3]},
       {"id": "ch_tax_b", "cell": [7, 7], "look": {"skin": "#c8a080", "hair": "#5a3a24", "tunic": "#7a6a4a"}, "facing": [0, -1], "pose": ["idle", 0.0]}
      ],
-     "light_sources": [{"id": "ch_north1_light0", "cell": [8, 1], "bright": 2, "dim": 3}]
+     "light_sources": [{"id": "ch_north1_light0", "cell": [9, 1], "bright": 2, "dim": 3}]
     }
-   ],
-   "shape": {"type": "rect", "at": [6.5, 6.5], "w": 11.103, "d": 11.103, "turn": -8, "door": 5.551}
+   ]
   },
   {
    "id": "ch_north2",
@@ -2564,41 +2561,41 @@
    "storeys": [
     {
      "rows": [
-      "  #####       ",
-      " ##...####### ",
-      " #..........##",
-      " #...........#",
-      " #...........#",
-      " #...........#",
-      " #..........##",
-      "##..........# ",
-      "#...........# ",
-      "#...........# ",
-      "#...........# ",
-      "##..........# ",
-      " #####.#...## ",
-      "       #####  "
+      "##############",
+      "#............#",
+      "#............#",
+      "#............#",
+      "#............#",
+      "#............#",
+      "#............#",
+      "#............#",
+      "#............#",
+      "#............#",
+      "#............#",
+      "#............#",
+      "#............#",
+      "#######.######"
      ],
      "level": 3,
      "wall_h": 4,
      "name": {"ko": "북쪽 관청 2", "en": "Courthouse"},
      "props": [
-      ["carpet", "red", 6, 7, "walk", {"dx": 26.0, "dy": 5.9, "rot": 9}],
-      ["queue_posts", "rope", 4, 7, {"dx": 31.3, "dy": 5.9}],
-      ["queue_posts", "rope", 8, 8, {"dx": 14.7, "dy": -20.2}],
-      ["bank_documents", "stacks", 3, 1, {"dx": -31.2, "dy": 0.7}],
-      ["bookshelf_tall", "full", 5, 1, {"dx": -7.6, "dy": 24.7}],
-      ["desk", "intact", 7, 2, {"dx": 16.0, "dy": -15.2}],
-      ["candelabra", "lit", 10, 2, {"dx": -24.4, "dy": 8.8}],
-      ["bank_documents", "pigeonholes", 12, 3, {"dx": -0.7, "dy": -31.2}],
-      ["bench", "base", 2, 3, {"dx": 15.8, "dy": -19.8}],
-      ["bench", "base", 2, 4, {"dx": -0.3, "dy": 17.3}],
-      ["strongbox", "closed", 12, 4, {"dx": -17.8, "dy": 12.2}],
-      ["bookshelf", "half", 11, 6, {"dx": 30.2, "dy": -14.6}]
+      ["carpet", "red", 7, 7, "walk", {"dx": -32.0, "dy": 6.4}],
+      ["queue_posts", "rope", 5, 7, {"dx": -32.0, "dy": 25.6}],
+      ["queue_posts", "rope", 9, 7, {"dx": -32.0, "dy": 25.6}],
+      ["bank_documents", "stacks", 1, 1, {"dx": -9.6, "dy": -9.6}],
+      ["bookshelf_tall", "full", 4, 1, {"dx": -20.8, "dy": -9.6}],
+      ["desk", "intact", 7, 1, {"dx": -32.0, "dy": -9.6}],
+      ["candelabra", "lit", 9, 1, {"dx": 20.8, "dy": -9.6}],
+      ["bank_documents", "pigeonholes", 12, 1, {"dx": 9.6, "dy": -9.6}],
+      ["bench", "base", 1, 3, {"dx": -9.6, "dy": -28.8}],
+      ["bench", "base", 1, 4, {"dx": -9.6, "dy": 9.6}],
+      ["strongbox", "closed", 12, 3, {"dx": 9.6, "dy": -28.8}],
+      ["bookshelf", "half", 12, 4, {"dx": 9.6, "dy": 9.6}]
      ],
      "objects": [
       {
-       "cell": [3, 3],
+       "cell": [3, 4],
        "id": "ch_court_shelf",
        "material": "wood",
        "hp": 12,
@@ -2629,13 +2626,12 @@
      ],
      "figures": [
       {"id": "ch_judge", "cell": [7, 5], "look": {"skin": "#e0bc98", "hair": "#8a8078", "tunic": "#2a2a3a"}, "facing": [0, 1], "pose": ["idle", 0.0]},
-      {"id": "ch_accused", "cell": [6, 7], "look": {"skin": "#b08060", "hair": "#c0a060", "tunic": "#6a5a4a"}, "facing": [0, -1], "pose": ["idle", 0.0]},
-      {"id": "ch_bailiff", "cell": [7, 8], "look": {"skin": "#d8b088", "hair": "#7a3a1e", "tunic": "#4a3a3a"}, "facing": [-1, 0], "pose": ["walk", 0.12]}
+      {"id": "ch_accused", "cell": [6, 8], "look": {"skin": "#b08060", "hair": "#c0a060", "tunic": "#6a5a4a"}, "facing": [0, -1], "pose": ["idle", 0.0]},
+      {"id": "ch_bailiff", "cell": [8, 8], "look": {"skin": "#d8b088", "hair": "#7a3a1e", "tunic": "#4a3a3a"}, "facing": [-1, 0], "pose": ["walk", 0.12]}
      ],
-     "light_sources": [{"id": "ch_north2_light0", "cell": [10, 2], "bright": 2, "dim": 3}]
+     "light_sources": [{"id": "ch_north2_light0", "cell": [9, 1], "bright": 2, "dim": 3}]
     }
-   ],
-   "shape": {"type": "rect", "at": [7.0, 7.0], "w": 11.834, "d": 11.834, "turn": 9, "door": 5.917}
+   ]
   },
   {
    "id": "ch_observatory",
@@ -2715,26 +2711,27 @@
    "outer": [[6, 5], [11, 3]],
    "storeys": [
     {
-     "rows": ["    ####  ", "#####..#  ", "#......## ", "#.......# ", "#.......# ", "##......# ", " #......##", " #.......#", " #.......#", " ##......#", "  #....###", "  ####    "],
+     "rows": ["##########", "#........#", "#........#", "#........#", "#........#", "#........#", "#........#", "#........#", "#........#", "#........#", "#........#", "#####.####"],
      "level": 3,
      "wall_h": 5,
      "name": {"ko": "북동 관청", "en": "Chapel of the Offices"},
      "props": [
-      ["carpet", "red", 4, 5, "walk", {"dx": 26.7, "dy": 7.0, "rot": -12}],
-      ["pew", "facing_n", 4, 7, {"dx": -27.3, "dy": -24.5}],
-      ["pew", "facing_n", 6, 6, {"dx": -12.8, "dy": 9.2}],
-      ["votive_rack", "half", 1, 2, {"dx": 3.7, "dy": 10.9}],
-      ["candelabra", "lit", 3, 2, {"dx": -12.7, "dy": -12.8}],
-      ["votive_rack", "lit", 5, 1, {"dx": -29.1, "dy": 27.5}],
-      ["shrine_altar", "lit", 6, 1, {"dx": 18.5, "dy": 3.7}],
-      ["prayer_kneeler", "cushion", 1, 4, {"dx": 26.4, "dy": -10.7}],
-      ["offering_box", "post", 2, 5, {"dx": -16.4, "dy": 25.5}],
-      ["prayer_kneeler", "book", 7, 3, {"dx": -22.8, "dy": -17.8}],
-      ["prayer_books", "stack", 7, 4, {"dx": -1.5, "dy": 18.3}]
+      ["carpet", "red", 5, 5, "walk", {"dx": -32.0, "dy": 6.4}],
+      ["pew", "facing_n", 3, 6, {"dx": 4.4, "dy": 25.6}],
+      ["pew", "facing_n", 6, 6, {"dx": -4.4, "dy": 25.6}],
+      ["candelabra", "lit", 1, 1, {"dx": -9.6, "dy": -9.6}],
+      ["votive_rack", "lit", 3, 1, {"dx": -20.8, "dy": -9.6}],
+      ["shrine_altar", "lit", 5, 1, {"dx": -32.0, "dy": -9.6}],
+      ["votive_rack", "half", 6, 1, {"dx": 20.8, "dy": -9.6}],
+      ["candelabra", "lit", 8, 1, {"dx": 9.6, "dy": -9.6}],
+      ["prayer_kneeler", "cushion", 1, 3, {"dx": -9.6, "dy": -28.8}],
+      ["offering_box", "post", 1, 4, {"dx": -9.6, "dy": 9.6}],
+      ["prayer_kneeler", "book", 8, 3, {"dx": 9.6, "dy": -28.8}],
+      ["prayer_books", "stack", 8, 4, {"dx": 9.6, "dy": 9.6}]
      ],
      "objects": [
       {
-       "cell": [6, 2],
+       "cell": [7, 3],
        "id": "ch_vestry",
        "material": "wood",
        "hp": 12,
@@ -2749,7 +2746,7 @@
      "examines": [
       {
        "id": "ch_offertory",
-       "cell": [3, 6],
+       "cell": [4, 6],
        "ability": "wis",
        "skill": "religion",
        "dc": 10,
@@ -2764,13 +2761,16 @@
       }
      ],
      "figures": [
-      {"id": "ch_chaplain", "cell": [4, 5], "look": {"skin": "#8a5a3c", "hair": "#2a2220", "tunic": "#d8d0b8"}, "facing": [0, 1], "pose": ["cast_point", 0.3]},
-      {"id": "ch_kneeler", "cell": [6, 7], "look": {"skin": "#b08060", "hair": "#c0a060", "tunic": "#5a4a3a"}, "facing": [0, -1], "pose": ["idle", 0.0]}
+      {"id": "ch_chaplain", "cell": [5, 5], "look": {"skin": "#8a5a3c", "hair": "#2a2220", "tunic": "#d8d0b8"}, "facing": [0, 1], "pose": ["cast_point", 0.3]},
+      {"id": "ch_kneeler", "cell": [5, 7], "look": {"skin": "#b08060", "hair": "#c0a060", "tunic": "#5a4a3a"}, "facing": [0, -1], "pose": ["idle", 0.0]}
      ],
-     "light_sources": [{"id": "ch_northeast_light0", "cell": [3, 2], "bright": 2, "dim": 3}, {"id": "ch_northeast_light1", "cell": [5, 1], "bright": 2, "dim": 3}]
+     "light_sources": [
+      {"id": "ch_northeast_light0", "cell": [1, 1], "bright": 2, "dim": 3},
+      {"id": "ch_northeast_light1", "cell": [3, 1], "bright": 2, "dim": 3},
+      {"id": "ch_northeast_light2", "cell": [8, 1], "bright": 2, "dim": 3}
+     ]
     }
-   ],
-   "shape": {"type": "rect", "at": [5.0, 6.0], "w": 7.588, "d": 10.185, "turn": -12, "door": 3.794}
+   ]
   },
   {
    "id": "ch_corner",
@@ -2784,26 +2784,26 @@
    "outer": [[2, 4], [6, 4], [10, 2.2]],
    "storeys": [
     {
-     "rows": ["     ##### ", "######...# ", "#........# ", "#........# ", "#........# ", "##.......# ", " #.......##", " #........#", " #........#", " #........#", " #...#.####", " #####     "],
+     "rows": ["###########", "#.........#", "#.........#", "#.........#", "#.........#", "#.........#", "#.........#", "#.........#", "#.........#", "#.........#", "#.........#", "#####.#####"],
      "level": 3,
      "wall_h": 4,
      "name": {"ko": "왕의 길 모퉁이", "en": "Corner Apothecary"},
      "props": [
-      ["carpet", "green", 5, 6, "walk", {"dx": 4.4, "dy": -6.8, "rot": -10}],
-      ["shop_counter", "tidy", 5, 6, {"dx": 6.7, "dy": 5.8}],
-      ["apothecary_drawers", "closed", 1, 2, {"dx": 1.8, "dy": 11.9}],
-      ["potion_rack", "half_sold", 3, 2, {"dx": -21.1, "dy": -6.6}],
-      ["fireplace", "dying", 4, 2, {"dx": 20.1, "dy": -25.2}],
-      ["apothecary_drawers", "open", 6, 1, {"dx": -2.8, "dy": 20.3}],
-      ["herb_bundles", "mixed", 8, 1, {"dx": -25.6, "dy": 1.8}],
-      ["herb_tray", "dried", 1, 4, {"dx": 20.7, "dy": -8.9}],
-      ["storage_jar", "group", 2, 5, {"dx": -25.6, "dy": 27.9}],
-      ["bookshelf", "full", 8, 3, {"dx": -6.7, "dy": -19.1}],
-      ["desk", "cluttered", 8, 4, {"dx": 11.0, "dy": 17.7}]
+      ["carpet", "green", 5, 6, "walk", {"dx": 0.0, "dy": -6.4}],
+      ["shop_counter", "tidy", 5, 6, {"dx": 0.0, "dy": 6.4}],
+      ["apothecary_drawers", "closed", 1, 1, {"dx": -9.6, "dy": -9.6}],
+      ["potion_rack", "half_sold", 3, 1, {"dx": -4.8, "dy": -9.6}],
+      ["fireplace", "dying", 5, 1, {"dx": 0.0, "dy": -9.6}],
+      ["apothecary_drawers", "open", 7, 1, {"dx": 4.8, "dy": -9.6}],
+      ["herb_bundles", "mixed", 9, 1, {"dx": 9.6, "dy": -9.6}],
+      ["herb_tray", "dried", 1, 3, {"dx": -9.6, "dy": -28.8}],
+      ["storage_jar", "group", 1, 4, {"dx": -9.6, "dy": 9.6}],
+      ["bookshelf", "full", 9, 3, {"dx": 9.6, "dy": -28.8}],
+      ["desk", "cluttered", 9, 4, {"dx": 9.6, "dy": 9.6}]
      ],
      "objects": [
       {
-       "cell": [2, 4],
+       "cell": [2, 3],
        "id": "ch_apoth_drawer",
        "material": "wood",
        "hp": 12,
@@ -2818,7 +2818,7 @@
      "examines": [
       {
        "id": "ch_scales",
-       "cell": [6, 5],
+       "cell": [6, 6],
        "ability": "wis",
        "skill": "medicine",
        "dc": 10,
@@ -2834,12 +2834,11 @@
      ],
      "figures": [
       {"id": "ch_apoth", "cell": [5, 5], "look": {"skin": "#e0bc98", "hair": "#8a8078", "tunic": "#4a6a4a"}, "facing": [0, 1], "pose": ["cast_point", 0.3]},
-      {"id": "ch_patient", "cell": [6, 7], "look": {"skin": "#d8b088", "hair": "#7a3a1e", "tunic": "#6a6a5a"}, "facing": [0, -1], "pose": ["idle", 0.0]}
+      {"id": "ch_patient", "cell": [5, 7], "look": {"skin": "#d8b088", "hair": "#7a3a1e", "tunic": "#6a6a5a"}, "facing": [0, -1], "pose": ["idle", 0.0]}
      ],
-     "light_sources": [{"id": "ch_corner_hearth", "cell": [4, 3], "bright": 4, "dim": 3}]
+     "light_sources": [{"id": "ch_corner_hearth", "cell": [5, 2], "bright": 4, "dim": 3}]
     }
-   ],
-   "shape": {"type": "rect", "at": [5.5, 6.0], "w": 8.914, "d": 10.146, "turn": -10, "door": 4.457}
+   ]
   },
   {
    "id": "ch_southeast",
@@ -2853,25 +2852,28 @@
    "outer": [[2, 4], [6, 4], [10, 2.2]],
    "storeys": [
     {
-     "rows": ["  ####     ", "  #..##### ", "  #......##", "  #.......#", " ##......##", " #.......# ", " #.......# ", " #.......# ", "##......## ", "#.......#  ", "##......#  ", " ###.#..#  ", "     ####  "],
+     "rows": ["###########", "#.........#", "#.........#", "#.........#", "#.........#", "#.........#", "#.........#", "#.........#", "#.........#", "#.........#", "#.........#", "#.........#", "#####.#####"],
      "level": 3,
      "wall_h": 4,
      "name": {"ko": "광장 동남 집", "en": "Broadsheet Printer"},
      "props": [
-      ["carpet", "red", 5, 6, "walk", {"dx": -7.7, "dy": 31.0, "rot": 14}],
-      ["long_table", "set", 5, 6, {"dx": -6.2, "dy": 24.8}],
-      ["chair", "n", 4, 7, "walk", {"dx": 10.0, "dy": 1.7}],
-      ["chair", "n", 5, 7, "walk", {"dx": 21.9, "dy": 20.6}],
-      ["bookshelf_tall", "half", 3, 1, {"dx": 11.6, "dy": 5.6}],
-      ["bookshelf_tall", "full", 5, 2, {"dx": 5.9, "dy": -27.9}],
-      ["desk", "cluttered", 7, 2, {"dx": 0.1, "dy": 2.6}],
-      ["bookshelf_tall", "full_b", 9, 3, {"dx": -5.6, "dy": -30.9}],
-      ["desk", "intact", 3, 3, {"dx": -14.7, "dy": -16.8}],
-      ["bookshelf", "full", 8, 6, {"dx": 7.3, "dy": -18.0}]
+      ["carpet", "red", 5, 7, "walk", {"dx": 0.0, "dy": -32.0}],
+      ["long_table", "set", 5, 6, {"dx": 0.0, "dy": 25.6}],
+      ["chair", "n", 4, 7, "walk", {"dx": 16.8, "dy": 12.8}],
+      ["chair", "n", 6, 7, "walk", {"dx": -10.0, "dy": 12.8}],
+      ["bookshelf_tall", "full", 1, 1, {"dx": -9.6, "dy": -9.6}],
+      ["bookshelf_tall", "full_b", 3, 1, {"dx": -4.8, "dy": -9.6}],
+      ["desk", "cluttered", 5, 1, {"dx": 0.0, "dy": -9.6}],
+      ["bookshelf_tall", "half", 7, 1, {"dx": 4.8, "dy": -9.6}],
+      ["bank_documents", "pigeonholes", 9, 1, {"dx": 9.6, "dy": -9.6}],
+      ["desk", "intact", 1, 3, {"dx": -9.6, "dy": -28.8}],
+      ["scrolls", "pile", 1, 4, {"dx": -9.6, "dy": 9.6}],
+      ["bank_documents", "bundles", 9, 3, {"dx": 9.6, "dy": -28.8}],
+      ["bookshelf", "full", 9, 4, {"dx": 9.6, "dy": 9.6}]
      ],
      "objects": [
       {
-       "cell": [8, 5],
+       "cell": [8, 4],
        "id": "ch_printer_till",
        "material": "wood",
        "hp": 12,
@@ -2902,8 +2904,7 @@
      ],
      "figures": [{"id": "ch_printer", "cell": [4, 6], "look": {"skin": "#c8a080", "hair": "#5a3a24", "tunic": "#4a3a2a"}, "facing": [1, 0], "pose": ["cast_point", 0.3]}]
     }
-   ],
-   "shape": {"type": "rect", "at": [5.5, 6.5], "w": 8.147, "d": 10.893, "turn": 14, "door": 4.073}
+   ]
   },
   {
    "id": "ch_south1",
@@ -2918,43 +2919,43 @@
    "storeys": [
     {
      "rows": [
-      " #####       ",
-      " #...########",
-      " #..........#",
-      " #..........#",
-      " #..........#",
-      "##..........#",
-      "#..........##",
-      "#..........# ",
-      "#..........# ",
-      "#..........# ",
-      "#####.##...# ",
-      "       ##### "
+      "#############",
+      "#...........#",
+      "#...........#",
+      "#...........#",
+      "#...........#",
+      "#...........#",
+      "#...........#",
+      "#...........#",
+      "#...........#",
+      "#...........#",
+      "#...........#",
+      "######.######"
      ],
      "level": 3,
      "wall_h": 4,
      "name": {"ko": "남쪽 거리 집 1", "en": "Hein's House"},
      "props": [
-      ["carpet", "round", 6, 6, "walk", {"dx": -4.0, "dy": -6.7, "rot": 9}],
-      ["table", "set", 6, 6, {"dx": -3.0, "dy": -13.0}],
-      ["chair", "e", 5, 6, "walk", {"dx": -16.4, "dy": -25.3}],
-      ["chair", "w", 7, 6, "walk", {"dx": 10.4, "dy": -0.8}],
-      ["bed", "made", 2, 1, {"dx": 13.6, "dy": 0.7}],
-      ["nightstand", "candle", 4, 1, {"dx": 26.0, "dy": 23.0}],
-      ["fireplace", "lit", 7, 2, {"dx": -25.5, "dy": -18.8}],
-      ["dresser", "closed", 9, 2, {"dx": -13.1, "dy": 3.4}],
-      ["bookshelf", "half", 11, 2, {"dx": -0.7, "dy": 25.7}],
-      ["chest", "closed", 2, 3, {"dx": -3.4, "dy": -19.8}],
-      ["bed", "messy", 2, 4, {"dx": -19.4, "dy": 17.3}],
-      ["kitchen_table", "messy", 11, 4, {"dx": -17.8, "dy": 5.1}],
-      ["barrel", "water", 10, 6, {"dx": 30.2, "dy": -21.7}],
-      ["sack", "slumped", 10, 7, {"dx": 14.2, "dy": 15.4}]
+      ["carpet", "round", 6, 6, "walk", {"dx": 0.0, "dy": -6.4}],
+      ["table", "set", 6, 6, {"dx": 0.0, "dy": -12.8}],
+      ["chair", "e", 5, 6, "walk", {"dx": -24.0, "dy": -12.8}],
+      ["chair", "w", 7, 6, "walk", {"dx": 24.0, "dy": -12.8}],
+      ["bed", "made", 1, 1, {"dx": -9.6, "dy": -9.6}],
+      ["nightstand", "candle", 3, 1, {"dx": 27.2, "dy": -9.6}],
+      ["fireplace", "lit", 6, 1, {"dx": 0.0, "dy": -9.6}],
+      ["dresser", "closed", 9, 1, {"dx": -27.2, "dy": -9.6}],
+      ["bookshelf", "half", 11, 1, {"dx": 9.6, "dy": -9.6}],
+      ["chest", "closed", 1, 3, {"dx": -9.6, "dy": -28.8}],
+      ["bed", "messy", 1, 4, {"dx": -9.6, "dy": 9.6}],
+      ["kitchen_table", "messy", 11, 3, {"dx": 9.6, "dy": -28.8}],
+      ["barrel", "water", 11, 4, {"dx": 9.6, "dy": 9.6}],
+      ["sack", "slumped", 11, 6, {"dx": 9.6, "dy": -16.0}]
      ],
-     "objects": [{"cell": [3, 3], "id": "ch_hein_pantry", "material": "wood", "hp": 12, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"salmon_pie": 1, "hard_cheese_wheel": 1}}],
+     "objects": [{"cell": [2, 4], "id": "ch_hein_pantry", "material": "wood", "hp": 12, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"salmon_pie": 1, "hard_cheese_wheel": 1}}],
      "examines": [
       {
        "id": "ch_height_marks",
-       "cell": [9, 7],
+       "cell": [9, 6],
        "ability": "int",
        "skill": "investigation",
        "dc": 10,
@@ -2977,10 +2978,9 @@
       }
      ],
      "figures": [{"id": "ch_hein_ma", "cell": [5, 6], "look": {"skin": "#b08060", "hair": "#c0a060", "tunic": "#8a5a4a"}, "facing": [1, 0], "pose": ["cast_point", 0.3]}],
-     "light_sources": [{"id": "ch_south1_light0", "cell": [4, 1], "bright": 2, "dim": 3}, {"id": "ch_south1_hearth", "cell": [6, 3], "bright": 4, "dim": 3}]
+     "light_sources": [{"id": "ch_south1_light0", "cell": [3, 1], "bright": 2, "dim": 3}, {"id": "ch_south1_hearth", "cell": [6, 2], "bright": 4, "dim": 3}]
     }
-   ],
-   "shape": {"type": "rect", "at": [6.5, 6.0], "w": 11.125, "d": 9.922, "turn": 9, "door": 5.562}
+   ]
   },
   {
    "id": "ch_south2",
@@ -2995,39 +2995,40 @@
    "storeys": [
     {
      "rows": [
-      "        ###### ",
-      " ########....# ",
-      "##...........# ",
-      "#............# ",
-      "#............# ",
-      "#............##",
-      "##............#",
-      " #............#",
-      " #............#",
-      " #...........##",
-      " #....##.##### ",
-      " ######        "
+      "###############",
+      "#.............#",
+      "#.............#",
+      "#.............#",
+      "#.............#",
+      "#.............#",
+      "#.............#",
+      "#.............#",
+      "#.............#",
+      "#.............#",
+      "#.............#",
+      "#######.#######"
      ],
      "level": 3,
      "wall_h": 4,
      "name": {"ko": "남쪽 거리 집 2", "en": "The Last Round"},
      "props": [
-      ["tavern_table", "meal", 5, 6, {"dx": -2.2, "dy": 18.6}],
-      ["chair", "e", 4, 6, "walk", {"dx": -17.4, "dy": 29.7}],
-      ["tavern_table", "candle", 9, 6, {"dx": 12.9, "dy": -6.6}],
-      ["chair", "w", 10, 6, "walk", {"dx": 28.1, "dy": -17.7}],
-      ["inn_keg", "tapped", 1, 3, {"dx": -0.3, "dy": -29.7}],
-      ["inn_bar", "taps", 4, 2, {"dx": -17.0, "dy": 9.6}],
-      ["inn_bar", "mugs", 6, 2, {"dx": 30.4, "dy": -15.0}],
-      ["fireplace", "lit", 9, 1, {"dx": 13.8, "dy": 24.3}],
-      ["keg_rack", "full", 12, 1, {"dx": -2.9, "dy": -0.3}],
-      ["bench", "base", 1, 4, {"dx": 14.8, "dy": 14.0}],
-      ["wine_rack", "half", 12, 3, {"dx": 12.3, "dy": -20.6}],
-      ["bench", "base", 12, 4, {"dx": 26.5, "dy": 16.8}]
+      ["tavern_table", "meal", 5, 6, {"dx": -8.0, "dy": 0.0}],
+      ["chair", "e", 4, 6, "walk", {"dx": -24.0, "dy": 0.0}],
+      ["tavern_table", "candle", 9, 6, {"dx": 8.0, "dy": 12.8}],
+      ["chair", "w", 10, 6, "walk", {"dx": 24.0, "dy": 12.8}],
+      ["inn_keg", "tapped", 1, 1, {"dx": -9.6, "dy": -9.6}],
+      ["inn_bar", "taps", 4, 1, {"dx": -4.8, "dy": -9.6}],
+      ["inn_bar", "mugs", 7, 1, {"dx": 0.0, "dy": -9.6}],
+      ["fireplace", "lit", 10, 1, {"dx": 4.8, "dy": -9.6}],
+      ["keg_rack", "full", 13, 1, {"dx": 9.6, "dy": -9.6}],
+      ["bench", "base", 1, 3, {"dx": -9.6, "dy": -28.8}],
+      ["barrel", "stack", 1, 4, {"dx": -9.6, "dy": 9.6}],
+      ["wine_rack", "half", 13, 3, {"dx": 9.6, "dy": -28.8}],
+      ["bench", "base", 13, 4, {"dx": 9.6, "dy": 9.6}]
      ],
      "objects": [
       {
-       "cell": [11, 3],
+       "cell": [12, 4],
        "id": "ch_tavern_till",
        "material": "wood",
        "hp": 12,
@@ -3042,7 +3043,7 @@
      "examines": [
       {
        "id": "ch_tab",
-       "cell": [8, 4],
+       "cell": [8, 5],
        "ability": "int",
        "skill": "investigation",
        "dc": 10,
@@ -3059,13 +3060,12 @@
      "figures": [
       {"id": "ch_tavern_0", "cell": [4, 6], "look": {"skin": "#d8b088", "hair": "#7a3a1e", "tunic": "#6a4a3a"}, "facing": [1, 0], "pose": ["idle", 0.0]},
       {"id": "ch_tavern_1", "cell": [6, 7], "look": {"skin": "#8a5a3c", "hair": "#2a2220", "tunic": "#4a6a5a"}, "facing": [1, 0], "pose": ["cast_point", 0.3]},
-      {"id": "ch_tavern_2", "cell": [10, 5], "look": {"skin": "#b08060", "hair": "#c0a060", "tunic": "#7a5a2a"}, "facing": [-1, 0], "pose": ["cast_point", 0.3]},
+      {"id": "ch_tavern_2", "cell": [10, 6], "look": {"skin": "#b08060", "hair": "#c0a060", "tunic": "#7a5a2a"}, "facing": [-1, 0], "pose": ["cast_point", 0.3]},
       {"id": "ch_tavern_3", "cell": [7, 4], "look": {"skin": "#e0bc98", "hair": "#8a8078", "tunic": "#5a4a6a"}, "facing": [0, 1], "pose": ["idle", 0.0]}
      ],
-     "light_sources": [{"id": "ch_south2_hearth", "cell": [9, 2], "bright": 4, "dim": 3}]
+     "light_sources": [{"id": "ch_south2_hearth", "cell": [10, 2], "bright": 4, "dim": 3}]
     }
-   ],
-   "shape": {"type": "rect", "at": [7.5, 6.0], "w": 13.308, "d": 9.783, "turn": -8, "door": 6.654}
+   ]
   },
   {
    "id": "ch_yard1",
@@ -3130,19 +3130,22 @@
    "outer": [[2, 4], [6, 3]],
    "storeys": [
     {
-     "rows": ["#######      ", "#.....#######", "#...........#", "#...........#", "#...........#", "#...........#", "######......#", "       ######"],
+     "rows": ["#############", "#...........#", "#...........#", "#...........#", "#...........#", "#...........#", "#...........#", "######.######"],
      "level": 3,
      "wall_h": 4,
      "name": {"ko": "뜰 옆 집 2", "en": "Armorer's Shop"},
      "props": [
-      ["anvil", "hammer", 6, 4, {"dx": -31.7, "dy": -22.5}],
-      ["post_vise", "work", 8, 4, {"dx": -16.6, "dy": 5.4}],
-      ["tool_rack_wall", "full", 1, 1, {"dx": 24.8, "dy": -2.5}],
-      ["forge", "lit", 4, 1, {"dx": -12.7, "dy": 13.7}],
-      ["quench_tub", "still", 1, 3, {"dx": 13.5, "dy": -22.3}],
-      ["ironware_heap", "horseshoes", 1, 4, {"dx": 2.8, "dy": 15.5}],
-      ["sword_display", "sparse", 11, 4, {"dx": -8.9, "dy": -21.4}],
-      ["shield_rack", "half", 11, 5, {"dx": -19.6, "dy": 16.5}]
+      ["anvil", "hammer", 6, 4, {"dx": -32.0, "dy": -19.2}],
+      ["post_vise", "work", 8, 4, {"dx": -8.0, "dy": -6.4}],
+      ["tool_rack_wall", "full", 1, 1, {"dx": -9.6, "dy": -9.6}],
+      ["forge", "lit", 3, 1, {"dx": 27.2, "dy": -9.6}],
+      ["bellows", "idle", 6, 1, {"dx": 0.0, "dy": -9.6}],
+      ["ingots", "iron_stack", 9, 1, {"dx": -27.2, "dy": -9.6}],
+      ["coal_pile", "bin", 11, 1, {"dx": 9.6, "dy": -9.6}],
+      ["quench_tub", "still", 1, 3, {"dx": -9.6, "dy": -28.8}],
+      ["ironware_heap", "horseshoes", 1, 4, {"dx": -9.6, "dy": 9.6}],
+      ["sword_display", "sparse", 11, 3, {"dx": 9.6, "dy": -28.8}],
+      ["shield_rack", "half", 11, 4, {"dx": 9.6, "dy": 9.6}]
      ],
      "objects": [
       {
@@ -3176,10 +3179,9 @@
       }
      ],
      "figures": [{"id": "ch_armorer", "cell": [7, 4], "look": {"skin": "#8a5a3c", "hair": "#2a2220", "tunic": "#4a3a2a"}, "facing": [-1, 0], "pose": ["cast_point", 0.3]}],
-     "light_sources": [{"id": "ch_yard2_hearth", "cell": [4, 2], "bright": 4, "dim": 3}]
+     "light_sources": [{"id": "ch_yard2_hearth", "cell": [3, 2], "bright": 4, "dim": 3}]
     }
-   ],
-   "shape": {"type": "rect", "at": [6.5, 4.0], "w": 11.944, "d": 6.326, "turn": 6, "door": 5.972}
+   ]
   },
   {
    "id": "ch_yard3",
@@ -3193,21 +3195,21 @@
    "outer": [[2, 4], [6, 2.4]],
    "storeys": [
     {
-     "rows": ["   ##### ", "####...# ", "#......##", "#.......#", "#.......#", "##......#", " #...####", " ###     "],
+     "rows": ["#########", "#.......#", "#.......#", "#.......#", "#.......#", "#.......#", "#.......#", "####.####"],
      "level": 3,
      "wall_h": 4,
      "name": {"ko": "뜰 옆 집 3", "en": "Ann's House"},
      "props": [
-      ["table", "intact", 4, 4, {"dx": 12.4, "dy": -14.4}],
-      ["stool", "base", 3, 4, "walk", {"dx": 29.4, "dy": 5.2}],
-      ["stool", "base", 5, 4, "walk", {"dx": -0.9, "dy": -8.5}],
-      ["straw_pile", "a", 1, 2, {"dx": -0.3, "dy": -15.6}],
-      ["bed", "messy", 3, 2, {"dx": -12.8, "dy": -31.9}],
-      ["fireplace", "dying", 5, 1, {"dx": -25.4, "dy": 15.9}],
-      ["crate", "intact", 6, 1, {"dx": 26.1, "dy": -0.3}],
-      ["bedroll", "used", 1, 3, {"dx": 14.8, "dy": 28.1}],
-      ["cooking_pot", "cold", 7, 3, {"dx": -22.8, "dy": -20.6}],
-      ["washtub", "board", 7, 4, {"dx": -8.5, "dy": 16.8}]
+      ["table", "intact", 4, 4, {"dx": 10.9, "dy": -12.8}],
+      ["stool", "base", 3, 4, "walk", {"dx": 20.3, "dy": 0.0}],
+      ["stool", "base", 5, 4, "walk", {"dx": 1.6, "dy": 0.0}],
+      ["straw_pile", "a", 1, 1, {"dx": -9.6, "dy": -9.6}],
+      ["bed", "messy", 3, 1, {"dx": -3.2, "dy": -9.6}],
+      ["fireplace", "dying", 5, 1, {"dx": 3.2, "dy": -9.6}],
+      ["crate", "intact", 7, 1, {"dx": 9.6, "dy": -9.6}],
+      ["bedroll", "used", 1, 3, {"dx": -9.6, "dy": -28.8}],
+      ["cooking_pot", "cold", 7, 3, {"dx": 9.6, "dy": -28.8}],
+      ["washtub", "board", 7, 4, {"dx": 9.6, "dy": 9.6}]
      ],
      "objects": [{"cell": [6, 3], "id": "ch_porter_crate", "material": "wood", "hp": 12, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"vegetable_soup": 2, "supply_pack": 1}}],
      "examines": [
@@ -3242,8 +3244,7 @@
      ],
      "light_sources": [{"id": "ch_yard3_hearth", "cell": [5, 2], "bright": 4, "dim": 3}]
     }
-   ],
-   "shape": {"type": "rect", "at": [4.5, 4.0], "w": 7.706, "d": 6.531, "turn": -8, "door": 3.853}
+   ]
   }
  ],
  "zones": [
@@ -3273,7 +3274,8 @@
   {"id": "fest_wraith_4", "cell": [25, 89], "monster": "amber_wraith", "faction": "ca_festival", "facing": [1, 0]},
   {"id": "fest_wraith_5", "cell": [28, 95], "monster": "amber_wraith", "faction": "ca_festival", "facing": [1, 0]},
   {
-   "id": "marok_square", "dialogue": "st_marok_square",
+   "id": "marok_square",
+   "dialogue": "st_marok_square",
    "cell": [63, 70],
    "monster": "marok_els",
    "team": "neutral",
@@ -3283,7 +3285,8 @@
    "story_id": "marok"
   },
   {
-   "id": "square_knight_0", "dialogue": "st_square_knight_a",
+   "id": "square_knight_0",
+   "dialogue": "st_square_knight_a",
    "cell": [62, 68],
    "monster": "ashcloak_veteran",
    "team": "neutral",
@@ -3293,7 +3296,8 @@
    "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}
   },
   {
-   "id": "square_knight_1", "dialogue": "st_square_knight_b",
+   "id": "square_knight_1",
+   "dialogue": "st_square_knight_b",
    "cell": [62, 72],
    "monster": "ashcloak_veteran",
    "team": "neutral",
@@ -3303,7 +3307,8 @@
    "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}
   },
   {
-   "id": "square_knight_2", "dialogue": "st_square_knight_c",
+   "id": "square_knight_2",
+   "dialogue": "st_square_knight_c",
    "cell": [64, 73],
    "monster": "ashcloak_veteran",
    "team": "neutral",
@@ -3313,7 +3318,8 @@
    "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}
   },
   {
-   "id": "serei_square", "dialogue": "st_serei_square",
+   "id": "serei_square",
+   "dialogue": "st_serei_square",
    "cell": [88, 68],
    "monster": "serei_dahm",
    "team": "neutral",
@@ -3323,7 +3329,8 @@
    "story_id": "serei"
   },
   {
-   "id": "square_brother_0", "dialogue": "st_square_brother_a",
+   "id": "square_brother_0",
+   "dialogue": "st_square_brother_a",
    "cell": [89, 66],
    "monster": "priest",
    "team": "neutral",
@@ -3333,7 +3340,8 @@
    "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}
   },
   {
-   "id": "square_brother_1", "dialogue": "st_square_brother_b",
+   "id": "square_brother_1",
+   "dialogue": "st_square_brother_b",
    "cell": [89, 70],
    "monster": "priest",
    "team": "neutral",
@@ -3342,9 +3350,20 @@
    "when": ["!act3_with_house", "!square_blocked", "!orel_letters_swapped"],
    "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}
   },
-  {"id": "osrel_square", "dialogue": "st_osrel_square", "cell": [76, 75], "monster": "osrel", "team": "neutral", "faction": "mage_square", "facing": [0, -1], "when": ["!dead_osrel", "!square_blocked"], "story_id": "osrel"},
   {
-   "id": "square_mage_0", "dialogue": "st_square_mage_a",
+   "id": "osrel_square",
+   "dialogue": "st_osrel_square",
+   "cell": [76, 75],
+   "monster": "osrel",
+   "team": "neutral",
+   "faction": "mage_square",
+   "facing": [0, -1],
+   "when": ["!dead_osrel", "!square_blocked"],
+   "story_id": "osrel"
+  },
+  {
+   "id": "square_mage_0",
+   "dialogue": "st_square_mage_a",
    "cell": [72, 77],
    "monster": "dusk_mage",
    "team": "neutral",
@@ -3354,7 +3373,8 @@
    "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"}
   },
   {
-   "id": "square_mage_1", "dialogue": "st_square_mage_b",
+   "id": "square_mage_1",
+   "dialogue": "st_square_mage_b",
    "cell": [80, 76],
    "monster": "dusk_mage",
    "team": "neutral",
@@ -3519,7 +3539,8 @@
    "story_id": "odric"
   },
   {
-   "id": "gate_brother_0", "dialogue": "st_gate_brother_a",
+   "id": "gate_brother_0",
+   "dialogue": "st_gate_brother_a",
    "cell": [138, 60],
    "monster": "priest",
    "team": "neutral",
@@ -3529,7 +3550,8 @@
    "when": ["!act3_with_house"]
   },
   {
-   "id": "gate_brother_1", "dialogue": "st_gate_brother_b",
+   "id": "gate_brother_1",
+   "dialogue": "st_gate_brother_b",
    "cell": [140, 60],
    "monster": "priest",
    "team": "neutral",
@@ -3883,7 +3905,8 @@
   {"id": "mourner_2", "cell": [121, 121], "look": {"skin": "#c8a080", "hair": "#5a3a24", "tunic": "#7a4a6a"}, "facing": [1, 0], "pose": ["idle", 0.0]},
   {"id": "mourner_3", "cell": [129, 121], "look": {"skin": "#8a6040", "hair": "#8a8074", "tunic": "#b8564a"}, "facing": [-1, 0], "pose": ["idle", 0.0]},
   {
-   "id": "vartan_bound_0", "dialogue": "st_bound_land_a",
+   "id": "vartan_bound_0",
+   "dialogue": "st_bound_land_a",
    "cell": [142, 62],
    "look": {"skin": "#d8b090", "hair": "#6a3a1e", "tunic": "#4a4a44"},
    "facing": [-1, 0],
@@ -3892,7 +3915,8 @@
    "when": ["!leonic_opened_land", "!lamplighter_remembers"]
   },
   {
-   "id": "vartan_bound_1", "dialogue": "st_bound_land_b",
+   "id": "vartan_bound_1",
+   "dialogue": "st_bound_land_b",
    "cell": [143, 63],
    "look": {"skin": "#a87850", "hair": "#8a8074", "tunic": "#4a4a44"},
    "facing": [-1, 0],
@@ -3901,7 +3925,8 @@
    "when": ["!leonic_opened_land", "!lamplighter_remembers"]
   },
   {
-   "id": "vartan_bound_2", "dialogue": "st_bound_land_c",
+   "id": "vartan_bound_2",
+   "dialogue": "st_bound_land_c",
    "cell": [144, 62],
    "look": {"skin": "#d8b090", "hair": "#c8c0b0", "tunic": "#4a4a44"},
    "facing": [-1, 0],
@@ -3910,7 +3935,8 @@
    "when": ["!leonic_opened_land", "!lamplighter_remembers"]
   },
   {
-   "id": "vartan_bound_3", "dialogue": "st_bound_land_d",
+   "id": "vartan_bound_3",
+   "dialogue": "st_bound_land_d",
    "cell": [145, 63],
    "look": {"skin": "#c8a080", "hair": "#c8c0b0", "tunic": "#4a4a44"},
    "facing": [-1, 0],
@@ -3919,7 +3945,8 @@
    "when": ["!leonic_opened_land", "!lamplighter_remembers"]
   },
   {
-   "id": "vartan_bound_4", "dialogue": "st_bound_land_d",
+   "id": "vartan_bound_4",
+   "dialogue": "st_bound_land_d",
    "cell": [142, 64],
    "look": {"skin": "#a87850", "hair": "#8a8074", "tunic": "#6a5a48"},
    "facing": [-1, 0],
@@ -3928,7 +3955,8 @@
    "when": ["!leonic_opened_land", "!lamplighter_remembers"]
   },
   {
-   "id": "vartan_bound_5", "dialogue": "st_bound_land_a",
+   "id": "vartan_bound_5",
+   "dialogue": "st_bound_land_a",
    "cell": [144, 64],
    "look": {"skin": "#d0a888", "hair": "#5a3a24", "tunic": "#4a4a44"},
    "facing": [-1, 0],
@@ -3937,7 +3965,8 @@
    "when": ["!leonic_opened_land", "!lamplighter_remembers"]
   },
   {
-   "id": "vartan_bound_6", "dialogue": "st_bound_land_b",
+   "id": "vartan_bound_6",
+   "dialogue": "st_bound_land_b",
    "cell": [143, 65],
    "look": {"skin": "#d0a888", "hair": "#6a3a1e", "tunic": "#5a4a3a"},
    "facing": [-1, 0],
@@ -3946,7 +3975,8 @@
    "when": ["!leonic_opened_land", "!lamplighter_remembers"]
   },
   {
-   "id": "vartan_bound_7", "dialogue": "st_bound_land_c",
+   "id": "vartan_bound_7",
+   "dialogue": "st_bound_land_c",
    "cell": [145, 65],
    "look": {"skin": "#e0b898", "hair": "#6a3a1e", "tunic": "#5a4a3a"},
    "facing": [-1, 0],
@@ -4883,7 +4913,7 @@
    {"kind": "balustrade", "x0": 95.4, "x1": 99.6, "z": 103.12},
    {"kind": "balustrade", "x0": 95.4, "x1": 99.6, "z": 105.88},
    {"kind": "arches", "x0": 96, "x1": 99, "z": 43, "top": 5.0, "bot": 0.0},
-   {"kind": "falls", "x0": 96.5, "x1": 98.5, "top": 3.7, "bot": 0.7, "z": 43.1},
+   {"kind": "falls", "x0": 96.5, "x1": 98.5, "top": 3.7, "bot": 0.05, "z": 43.1},
    {"kind": "arches", "x0": 56, "x1": 59, "z": 36, "top": 3.0, "bot": 0.0},
    {"kind": "garland", "x0": 21.6, "z0": 66, "x1": 40.2, "z1": 67.5, "y": 6.4, "sag": 1.3},
    {"kind": "garland", "x0": 21.6, "z0": 74, "x1": 40.2, "z1": 75.5, "y": 7.0, "sag": 1.3},

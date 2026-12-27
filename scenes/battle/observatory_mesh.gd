@@ -33,7 +33,7 @@ func dome_half(d: Dictionary) -> void:
 			for j in nt:
 				var t0 := PI * 0.5 * j / nt
 				var t1 := PI * 0.5 * (j + 1) / nt
-				_quad1("m", at.call(a0 - 0.012, t0, r + 0.05), at.call(a0 + 0.012, t0, r + 0.05), at.call(a0 + 0.012, t1, r + 0.05), at.call(a0 - 0.012, t1, r + 0.05), at.call(a0, t0, 1.0), SEAM)
+				_quad1("m", at.call(a0 - 0.02, t0, r + 0.05), at.call(a0 + 0.02, t0, r + 0.05), at.call(a0 + 0.02, t1, r + 0.05), at.call(a0 - 0.02, t1, r + 0.05), at.call(a0, t0, 1.0), COPPER * 1.7)  # 도드라진 밝은 골(검은 줄은 금 간 것처럼 보였다)
 	for j in nt * 2:  # 갈라지는 자리의 놋쇠 테(앞 → 꼭대기 → 뒤)
 		var t0 := PI * j / (nt * 2)
 		var t1 := PI * (j + 1) / (nt * 2)

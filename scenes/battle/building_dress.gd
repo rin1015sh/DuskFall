@@ -48,10 +48,9 @@ static func logs(m, x0: float, x1: float, y0: float, z: float, seed_v: int) -> v
 static func ivy(m, b: Dictionary, eave_y: float, eave: float) -> void:
 	if not on():
 		return
-	var ri: Rect2i = b["rect"]
-	var rc := Rect2(ri).grow(-0.5 + float(m.HT)) if not b.has("box") else b["box"] as Rect2  # 벽 바깥 면
-	var z: float = rc.end.y + eave + 0.06
-	var s := ri.position.x * 7 + ri.position.y
+	var rc: Rect2i = b["rect"]
+	var z: float = float(rc.end.y) - 0.5 + m.HT + eave + 0.06
+	var s := rc.position.x * 7 + rc.position.y
 	m._grp = "roof"
 	var names := ["ivy_a", "ivy_b", "ivy_c"]
 	for side in 2:
@@ -60,5 +59,5 @@ static func ivy(m, b: Dictionary, eave_y: float, eave: float) -> void:
 			continue
 		var r: Rect2 = ATLAS[names[int(t * 100.0) % 3]]
 		var w := r.size.x / 32.0
-		var x := rc.position.x - 0.33 + t if side == 0 else rc.end.x - w + 0.33 - t
+		var x := float(rc.position.x) - 0.1 + t if side == 0 else float(rc.end.x) - w + 0.1 - t
 		_card(m, r, x, eave_y + 1.1 + t, z, side == 1)

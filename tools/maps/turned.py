@@ -1,7 +1,7 @@
-"""들어가는 집 한 채(2026-12-27) — 곧게 서거나 비스듬히 선다. 앞벽·지붕·마루·가구가 모두 같은 각도로 돈다(그림: building_shape.gd "rect").
- h = Home("weaver", "베 짜는 집", (40,118,52,127), turn=-11, style="cottage", base=2, kind="weaver", ...); h.data() → 맵 houses 한 줄
- 자리(u, v) = 집 가운데에서 잰 돌리기 전 칸. u + = 앞에서 보아 오른쪽, v + = 앞(문 쪽). 가구는 벽을 따라 늘어서고 dx·dy로 제 각도를 지킨다.
- rect = 이 집이 써도 되는 네모(옛 집 터). 돌린 집은 이 안에 들어가게 줄인다."""
+"""들어가는 집 한 채(2026-12-27). 비스듬한 집은 사용자 결정으로 되돌렸다(같은 날) — 모두 곧게 선다.
+ h = Home("weaver", "베 짜는 집", (40,118,52,127), style="cottage", base=2, kind="weaver", ...); h.data() → 맵 houses 한 줄
+ 자리(u, v) = 집 가운데에서 잰 칸. u + = 앞에서 보아 오른쪽, v + = 앞(문 쪽). 가구는 벽을 따라 늘어서고 dx·dy로 칸 안 자리를 맞춘다.
+ rect = 이 집이 써도 되는 네모(옛 집 터)."""
 import math, random
 from plan_shape import Plan, WALL
 T = lambda ko, en: {"ko": ko, "en": en}
@@ -30,32 +30,30 @@ KINDS = {
 
 
 class Home:
-    def __init__(s, id, note, rect, turn=0, style="cottage", base=2, kind="family", door=None, outer=None, roof=None, lit=True, floor=None, seed=1, wh=None, en="House"):
-        s.id, s.note, s.turn, s.style, s.base, s.kind, s.lit, s.floor = id, note, turn, style, base, dict(KINDS[kind]), lit, floor
+    def __init__(s, id, note, rect, style="cottage", base=2, kind="family", door=None, outer=None, roof=None, lit=True, floor=None, seed=1, wh=None, en="House"):
+        s.id, s.note, s.style, s.base, s.kind, s.lit, s.floor = id, note, style, base, dict(KINDS[kind]), lit, floor
         s.k, s.en, s.figs = kind, en, []
         s.rnd = random.Random(seed * 131 + len(id))
         x0, y0, x1, y1 = rect
         s.at = [x0, y0]; W, H = x1 - x0 + 1, y1 - y0 + 1
         s.W, s.H = W, H
         fit_w, fit_h = W - 0.46, H - 0.46
-        a = math.radians(abs(turn)); c, n = math.cos(a), math.sin(a)
-        s.w, s.d = wh or ((fit_w * c - fit_h * n) / (c * c - n * n), (fit_h * c - fit_w * n) / (c * c - n * n)) if turn else (fit_w, fit_h)
+        s.w, s.d = wh or (fit_w, fit_h)
         assert s.w > 5 and s.d > 4.4, ("너무 작다", id, s.w, s.d)
-        s.mid = (W / 2, H / 2); s.th = math.radians(turn)
+        s.mid = (W / 2, H / 2)
         s.outer = outer or [[base, 3.4]]
         s.roof = roof or {"type": "ew", "key": "shingle", "rise": 0.6}
         pts = [s.world(u, v) for u, v in ((-s.w / 2, -s.d / 2), (s.w / 2, -s.d / 2), (s.w / 2, s.d / 2), (-s.w / 2, s.d / 2))]
-        s.plan = Plan(W, H, pts, None, 0.14 if turn else 0.1)
+        s.plan = Plan(W, H, pts, None, 0.1)
         s.g = s.plan.g
         s.props, s.objects, s.examines, s.spawns, s.lights = [], [], [], [], []
         s.busy = set()
-        s.door_u = 0.0 if door is None else (door - x0 + 0.5 - W / 2) * (1 if not turn else 0.8)
+        s.door_u = 0.0 if door is None else (door - x0 + 0.5 - W / 2)
         s._door()
         s._furnish()
 
     def world(s, u, v):
-        c, n = math.cos(s.th), math.sin(s.th)
-        return (s.mid[0] + u * c - v * n, s.mid[1] + u * n + v * c)
+        return (s.mid[0] + u, s.mid[1] + v)
 
     def cell(s, u, v):
         x, y = s.world(u, v); return (math.floor(x), math.floor(y))
@@ -75,8 +73,8 @@ class Home:
             last = c
 
     def _in(s, c):
-        x, y = c[0] + .5 - s.mid[0], c[1] + .5 - s.mid[1]; co, n = math.cos(-s.th), math.sin(-s.th)
-        return abs(x * co - y * n) < s.w / 2 and abs(x * n + y * co) < s.d / 2
+        x, y = c[0] + .5 - s.mid[0], c[1] + .5 - s.mid[1]
+        return abs(x) < s.w / 2 and abs(y) < s.d / 2
 
     def free(s, c, walk=False):
         return 0 <= c[0] < s.W and 0 <= c[1] < s.H and s.g[c[1]][c[0]] == '.' and (walk or c not in s.busy and c not in s.lane)
@@ -84,13 +82,11 @@ class Home:
     def put(s, ref, u, v, *fl):
         id, var = ref.split(".") if isinstance(ref, str) else ref
         walk = id in WALK or "walk" in fl
-        if id in HUNG and s.turn: return False
         x, y = s.world(u, v); c = (math.floor(x), math.floor(y))
         if not s.free(c, walk): return False
         e = {"dx": round((x - c[0] - .5) * 64, 1), "dy": round((y - c[1] - .5) * 64, 1)}
-        if id in ("carpet", "pelt_rug") and s.turn: e["rot"] = s.turn
         row = [id, var, c[0], c[1]] + (["walk"] if walk else []) + [f for f in fl if f != "walk"]
-        if s.turn or abs(e["dx"]) > 1 or abs(e["dy"]) > 1: row.append(e)
+        if abs(e["dx"]) > 1 or abs(e["dy"]) > 1: row.append(e)
         s.props.append(row)
         if not walk: s.busy.add(c)
         if id in ("fireplace", "forge"): s.lights.append({"id": s.id + "_hearth", "cell": s._near(u, v + 1), "bright": 4, "dim": 3})
@@ -184,10 +180,9 @@ class Home:
         if s.lights: st["light_sources"] = s.lights
         h = {"id": s.id, "note_ko": s.note, "at": s.at, "base": s.base, "style": s.style, "material": "stone" if s.style in ("manor", "abbey", "keep", "chapel", "spire") else "wood", "lit": s.lit, "roof": s.roof, "outer": s.outer, "storeys": [st]}
         if s.floor: h["floor"] = s.floor
-        if s.turn: h["shape"] = {"type": "rect", "at": list(s.mid), "w": round(s.w, 3), "d": round(s.d, 3), "turn": s.turn, "door": round(s.door_u + s.w / 2, 3)}
         return h
 
-    def show(s): print(s.id, s.turn, round(s.w, 2), round(s.d, 2)); print('\n'.join(''.join(r) for r in s.g))
+    def show(s): print(s.id, round(s.w, 2), round(s.d, 2)); print('\n'.join(''.join(r) for r in s.g))
 
 
 def drop_closed(d, note):

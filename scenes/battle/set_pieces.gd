@@ -102,6 +102,9 @@ func _p_stump(p: Dictionary) -> void:
 func _p_upfall(p: Dictionary) -> void:
 	var n := _fall_sheet(float(p["x0"]), float(p["x1"]), float(p["top"]), float(p["bot"]), float(p["z"]), float(p.get("out", 0.1)))
 	var m: ShaderMaterial = n.material_override
+	m.shader = MIST_SHADER  # 결만 남아 하늘로 오르는 물(ruin_falls.gdshader grey)
+	m.set_shader_parameter("tex", load("res://assets/ruin_tex/falls.png"))
+	m.set_shader_parameter("time_off", float(p["x0"]) * 0.37)
 	m.set_shader_parameter("speed", -float(p.get("speed", 0.55)))
 	m.render_priority = 127  # 발밑 하늘(void_sky 126) 뒤에
 	m.set_shader_parameter("grey", 1.0)

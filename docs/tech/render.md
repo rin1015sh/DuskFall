@@ -23,7 +23,7 @@
   땅이 드리우는 칸 그늘은 끔(map_light — 칸 높이로 재면 칸 모양 계단, 자연 지형처럼 벽만). 물 색 맵 `art.water` {col, deep, k, lift}(overlay water_col·water_deep·water_k — 반사 뒤 물 색으로 덮고, 빛 판 깊이 어둠을 낮은 물만큼 lift로 되돌림). 시범 맵 sunken_ruin(tools/style_lab/ruin/gen_game_map.py가 만든다). tests/test_terrain_ruin.gd.
   유적 소품(3단계, 2026-12-19 — scenes/battle/ruin_props.gd, 그물 조각 공용 scenes/battle/ruin_mesh.gd): 맵 `art.ruin_build` [{kind, …}] 목록을 map_view가 다리 짓기 뒤 쌓는다 — 재질 키별 그물 "ruin_<키>"(재질은 지형과 같은 rt_<키>). 성벽 조각(2026-12-22): turret·merlons·gatehouse(z = 성벽 앞면, 막는 칸은 앞 한 줄) — 세운 그림 판(키트 city_gate)은 3D 담과 각도가 달라 붙이지 않는다. `art.clean_walls` [[x0, y0, x1, y1]] 칸의 벽에는 자동 잔해·덩굴 없음.
   종류 column·arch·recess·statue·rubble·frieze·bridge·altar·stepping·stele·tower·fallen·wall_low·tree·bush·fern·flora·falls(_p_<kind>, y가 없으면 그림 땅 높이 top_h). 나무·덤불(tree·bush)은 그물이 아니라 키트 그림으로(kit_trees → map_decor, 붉은 잎 = tree_russet, 2026-12-22), 고사리는 카메라 보는 판(CAM_UP), 재질 셰이더 uniform gain 1.25(어두운 잎 밝힘), 판 재질(CARD_KEYS — uv_mode 1).
-  다리는 갑판 높이를 칸에 남김(땅이 갑판 이상인 칸 → mv._bridge_h, `water` 목록 칸 → _bridge_vis "water" — 캐릭터는 판 위, 밑은 물). 폭포는 MeshInstance 판(ruin_falls.gdshader — 6프레임 흐름, assets/ruin_tex/falls.png).
+  다리는 갑판 높이를 칸에 남김(땅이 갑판 이상인 칸 → mv._bridge_h, `water` 목록 칸 → _bridge_vis "water" — 캐릭터는 판 위, 밑은 물). 폭포는 불투명 판(water_fall.gdshader — 굵기·빠르기가 다른 물줄기)과 밑의 물보라(ruin_falls.gdshader mist). 하늘로 오르는 물(upfall)은 ruin_falls의 grey.
   그림 높이와 규칙 높이가 다른 칸은 `art.ruin_under` {"x,y": [높이, 재질 키]}(다리 밑 물 등 — top_h·top_key), 물 판 높이·정보 텍스처 높이는 map_view.vis_height(c). 규칙 쪽 막힘(기둥·석상·나무 impassable)과 빛(light_sources)은 맵 데이터가 따로 가진다.
   기존 맵 옮기기(4단계, 2026-12-19): tools/style_lab/ruin/dress_maps.py가 맵 JSON에 art.terrain ruin·art.water·art.ruin_build·막는 칸(art.ruin_block + flags impassable)을 쓴다 — 자리 점검은 tools/map_cells.gd 칸 글자(벽·막힘·물·오르기·물체·소품·생물 자리·맵 데이터가 쓰는 칸이면 멈춤). 잿개울 밖 맵은 대충 준 자리에서 가장 가까운 빈 평지 칸으로 붙인다(Snap — 둘레 1칸이 같은 높이, 길(=) 위는 안 됨, 다시 돌려도 같은 자리).
   옮긴 맵(2026-12-19): ashbrook_vale·ember_road·vartan_march·amber_fields·house_of_evening·camp·hill_path. 자연 지형으로 남은 것은 시험 맵 forest_ford·terrain_presets_demo(자연 지형 테스트·굽기 테스트가 씀).
@@ -70,7 +70,7 @@
   다른 표면(2026-11-28, map_view.SURFACE_LOOK → overlay look): 기름·피·산·독·윤활유 = 같은 덩어리 웅덩이에 본색·짙은 가운데·밝은 젖은 테·고정 윤기 줄(산·독 거품, 기름·윤활유 옅은 무지갯빛),
   진흙 = 고인 물·마른 껍질 얼룩, 얼음 = 밝고 불투명한 청백 몸통(키트 그림 40%)·흰 서리 얼룩·흰 금·두꺼운 흰 서리 테 — 물처럼 깊이 어둡게·물결·젖은 테 없음, 반사는 35%만(옅은 윤기, 2026-12-19). 옛 칸마다 소품 도장 대신(도트 화면에서만).
   물 층 나누기(반사 표면 SURFACE_REFLECT — 물·깊은 물·전기 물·얼음, 진흙 없음): ① 물속(깊을수록 어둡고 진하게) ② 반사 — 거울 카메라(pixel_view, 물 높이 거울 아래에서
-  올려다봄, 그림 도트 해상도, 곱하기 빛 판까지 입힘, 바닥·윗면은 아래서 안 보여 버림)를 거울 위치로 찾아 줄마다 1~2도트 가로로 흔들림(물결 줄무늬, 반짝임 점은 없음 — 2026-11-28 결정), 빈 곳은 하늘 색(기본 빛 따라 낮 ↔ 밤 — 숲 맵은 둘레 숲이 비친 짙은 청록 잎 얼룩 sky_leafy),
+  올려다봄, 그림 도트 해상도, 곱하기 빛 판까지 입힘, 바닥·윗면은 아래서 안 보여 버림)를 거울 위치로 찾아 줄마다 1~2도트 가로로 흔들림(얼음·전기 물 — 보통 물은 물결 기울기로 비켜 읽는다, 아래 "물"), 빈 곳은 하늘 색(기본 빛 따라 낮 ↔ 밤 — 숲 맵은 둘레 숲이 비친 짙은 청록 잎 얼룩 sky_leafy),
   물가는 둑 그늘로 옅게, 밝게 비친 것(불)은 또렷하게 ③ 그림자 — 드리운 그림자·수관 그늘 아래는 하늘 반사가 줄어 어둡게 ④ 빛 웅덩이 안 물은 퍼지는 빛을 덜 받게 미리 어둡게 ⑤ 물가 젖은 테. 거울 높이 = 가장 많은 반사 칸 바닥 높이(map_view.reflect_h).
   서 있는 키트 판은 바닥 자국만큼 들려 있어(footprint_shift) 물가 소품(REFL_REACH 7칸)은 발을 내린 반사 짝을 거울 전용 층에(원본은 도트 카메라 전용 층).
   층: OUTLINE 19·REFL 18(거울 전용)·WATER 17·MAIN_ONLY 16. 반사 표면이 없는 맵은 거울을 그리지 않는다. `--pixel_reflect=0`이면 끔.
@@ -201,7 +201,7 @@
 - 남북 용마루 지붕은 먹선일 때 조각이 세로로 서고 단이 박공 선을 따른다(building_roofs._slope).
 - 건물 덧붙이 building_dress.gd: 처마 무늬·장작·담쟁이, 반쯤 연 두 짝 문. 재질 폴더가 바뀐 맵만(on()). 규칙 칸은 그대로.
 - 들풀: map_meadow가 `kit_dir`의 meadow_kit.json(ink_meadow.png)을 쓴다. 풀 칸이 풀 아닌 바닥과 맞닿은 변에 낮은 풀 술(_fringe), 땅 경계는 ruin_terrain `tuft_edge`(세로 풀잎 모양 자르기 + 안쪽 그늘).
-- 물가: overlay `ink_bank` — 진흙 둑·끊긴 거품·비치는 얕은 바닥·짧은 물결 획. 얼음은 그대로.
+- 물: 아래 "물 (2026-12-27)". 얼음은 그대로.
 - 인형(doll_rig·doll.gdshader)은 마감이 건드리지 않는다(사용자 결정).
 - 캐릭터 가리기(2026-12-23, actor_mask.gd·actor_mask.gdshaderinc): 보이는 캐릭터 판 자리(x·z·반너비·발 높이, 최대 32)를 매 프레임 화면 셰이더에 넘긴다. 깊이로 되짚은 자리가 그 판 위면 캐릭터 도트 —
   외곽선은 건너뛰고, 더하는 빛 판은 `actor_glow` 0.38배(바닥·벽·소품은 그대로). 빛 세기를 바꾸려면 pixel_light.gdshader의 `actor_glow`만.
@@ -233,8 +233,21 @@
 
 - **눈·얼음 땅(2026-12-26)**: 바닥 `ground_snow`·`ground_ice`는 먹선 재질 snow·ice(tools/art/make_ink_textures.py)로 칠한다. 어우러짐 순서는 얼음 5.5 < 눈 6.5(눈이 얼음 위로 번진다). `art.wall_cover: "snow"` = 바위 벽 윗면을 그 재질로 덮는다(눈 덮인 숲 둘레). 그림 사람(figures) `ice: true` = 얼음 속 푸른 사람. **`amber`는 기본이 참이라 멈추지 않은 사람 그림에는 `amber: false`를 적는다.**
 
-## 성벽·비스듬한 집 (2026-12-27)
+## 성벽 (2026-12-27)
 
 - **성벽**: 맵 층 `"type": "rampart"`(points·h·towers·stairs·plain). 칸은 `scripts/rules/rampart_cells.gd`, 그림은 `scenes/battle/ramparts.gd` — 성가퀴·걷는 길·총안·둥근 탑/네모 탑(지붕 선택)·계단. 어느 각도로든 돈다.
-- **비스듬한 집**: 집 `shape {"type": "rect", "at", "w", "d", "turn": 도, "door"}`(`building_shape.gd`). turn > 0이면 동쪽 끝이 남쪽으로 내려온다. 지붕(`building_roofs.gd`)·꾸밈(`building_dress.gd`)·마루 무늬(`ruin_terrain.gdshader` uv_turn)가 함께 돈다. 가구는 소품 끝의 `{"dx", "dy", "rot"}`로 칸에서 벗어나 벽을 따른다. ±14도까지 확인했다.
 - 집 위를 지나는 발판(decks)은 `roof_of`에 밑의 집 id를 모두 적는다 — 그 집에 들어가면 비켜 준다.
+
+## 물 (2026-12-27)
+
+물·깊은 물만(전기 물·얼음·진흙·기름은 옛 방식). 세 파일이 차례로 일한다.
+
+- `water_field.gd`(물 칸이 바뀔 때만 셈 — 골짜기 1,038칸 43ms): 칸마다 수심·흐름·트임, 그리고 가장 가까운 바위·폭포. 수심 = 물가까지 거리 + 깊은 물 칸 + 옆 땅 높이(벼랑 밑은 깊고 모래톱은 얕다) + 굽이. 흐름은 길쭉한 물에만 있고 높은 쪽 → 낮은 쪽, 못은 0.
+  거리는 여덟 쪽으로 잰다 — 네 쪽이면 가로 강이 비스듬히 흐른다(시험 test_water_field).
+- `water_surface.gdshaderinc`: 크기·방향·빠르기가 다른 물결 높이 → 기울기 → 면 다섯 단. 바닥 자갈·수초·빛 그물은 얕은 곳에만, 기울기만큼 비켜 보인다.
+- `overlay.gdshader`의 `sea` 갈래: 수심 색 다섯 단, 반사, 해를 보는 마루의 하이라이트, 물가 거품, 바위 앞 거품과 뒤쪽 결.
+- 자리는 모두 도트로 끊고 시간은 초당 8박자. 새 무늬도 이 둘을 지킨다.
+- 바위: `art.props`의 rock·boulder·stump 등이 물 칸에 있으면 물이 저절로 갈라진다(ROCKS 목록). 반지름은 변형 이름으로(_rock_r).
+- 맵 값: `art.water` {col, deep, k, lift, wind(바람 세기), still}. 폭포 색도 여기서 받는다.
+- 폭포 판의 `bot`은 물 높이에 맞춘다 — 떠 있으면 물과 끊겨 보인다. 폭포는 반투명으로 그리지 않는다(뒤 벽 외곽선이 물 위로 지나간다).
+- 돔(building_dome.gd·observatory_mesh.gd): 틈과 골을 검게 칠하지 않는다. 도트 화면에서 금 간 것처럼 보인다.

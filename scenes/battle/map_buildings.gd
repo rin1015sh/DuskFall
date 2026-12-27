@@ -347,9 +347,7 @@ func _build_one(i: int, parent: Node3D) -> void:
 			mi.material_override = mv._mats["shade_veil"]
 			(b["nodes"][g] as Node3D).add_child(mi)
 			continue
-		var mat: ShaderMaterial = mv._mats["rt_" + key.trim_suffix("@")]
-		if key.ends_with("@"):
-			mat = Shape.turn_mat(mv, mat, b, "rt_b%d_%s" % [i, key])
+		var mat: ShaderMaterial = mv._mats["rt_" + key]
 		if g == "front" or g == "roof" or g.begins_with("up"):
 			mat = mat.duplicate()
 			if g != "front":

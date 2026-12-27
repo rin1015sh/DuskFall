@@ -11,7 +11,8 @@ extends "res://scenes/battle/ruin_mesh.gd"
 const V := preload("res://scenes/battle/view3d.gd")
 const CAM_FACE := Vector3(0, 0.78, 0.62)  # 게임 카메라(남쪽 위 51.3°)를 보는 방향
 const CAM_UP := Vector3(0, 0.62, -0.78)
-const FALLS_SHADER := preload("res://scenes/battle/ruin_falls.gdshader")
+const FALLS_SHADER := preload("res://scenes/battle/water_fall.gdshader")
+const MIST_SHADER := preload("res://scenes/battle/ruin_falls.gdshader")
 
 var mv
 var rnd := RandomNumberGenerator.new()
@@ -65,7 +66,9 @@ func build(parent: Node3D) -> void:
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		parent.add_child(mi)
 	for f: Array in _falls:
-		parent.add_child(_fall_sheet(f[0], f[1], f[2], f[3], f[4], f[5]))
+		var sheet := _fall_sheet(f[0], f[1], f[2], f[3], f[4], f[5])
+		parent.add_child(sheet)
+		parent.add_child(_fall_mist(f[0], f[1], f[3], f[4] + f[5]))
 
 
 # ── 기본 조각 ──────────────────────────────────────
@@ -531,7 +534,7 @@ func _p_falls(p: Dictionary) -> void:
 	_falls.append([float(p["x0"]), float(p["x1"]), float(p["top"]), float(p["bot"]), float(p["z"]), float(p.get("out", 0.4))])
 
 
-## 폭포 판: 세로 결이 흘러내리고 아래로 갈수록 흰 거품(ruin_falls.gdshader)
+## 폭포 판: 세로 결이 흘러내리고 아래로 갈수록 흰 거품(water_fall.gdshader)
 func _fall_sheet(x0: float, x1: float, top: float, bot: float, z: float, out: float) -> MeshInstance3D:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -551,8 +554,29 @@ func _fall_sheet(x0: float, x1: float, top: float, bot: float, z: float, out: fl
 	mi.mesh = st.commit()
 	var m := ShaderMaterial.new()
 	m.shader = FALLS_SHADER
-	m.set_shader_parameter("tex", load("res://assets/ruin_tex/falls.png"))
 	m.set_shader_parameter("time_off", x0 * 0.37)
+	var wa: Dictionary = mv.art().get("water", {})
+	if not wa.is_empty():  # 떨어지는 물도 그 맵의 물빛
+		var wc := Color(String(wa.get("col", "#5f8069")))
+		m.set_shader_parameter("body_col", wc.lightened(0.08))
+		m.set_shader_parameter("deep_col", Color(String(wa.get("deep", "#2a4540"))).lerp(wc, 0.35))
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mi
+
+
+## 폭포 밑 물보라 판(ruin_falls.gdshader mist)
+func _fall_mist(x0: float, x1: float, bot: float, z: float) -> MeshInstance3D:
+	var qm := QuadMesh.new()
+	qm.size = Vector2(x1 - x0 + 0.9, 1.3)
+	var mi := MeshInstance3D.new()
+	mi.name = "ruin_mist"
+	mi.mesh = qm
+	mi.position = Vector3((x0 + x1) * 0.5, bot + 0.62, z + 0.22)
+	var m := ShaderMaterial.new()
+	m.shader = MIST_SHADER
+	m.set_shader_parameter("mist", true)
+	m.render_priority = 2
 	mi.material_override = m
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return mi

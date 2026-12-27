@@ -3,14 +3,8 @@
 // '표면 없음' 합 + 잡음 중 큰 쪽을 그린다 — 네모가 아니라 둥근 웅덩이. 높이가 다른 칸으로는 번지지 않는다.
 // 물가 띠는 밝게(젖은 테), 그 안쪽 띠는 어둡게(깊이). dot_px > 0이면 1도트 격자에 맞춰 딱 끊는다.
 // 정점 색 = 어둠, 색조·불투명도는 표면별 팔레트(tints).
-// 물은 층을 나눠 그린다(반사 세기 reflect > 0인 표면 — 물·깊은 물·전기 물·얼음):
-//   1) 물속: 표면 그림 × 색조, 물가에서 멀수록(깊을수록) 어둡고 진하게.
-//   2) 반사: 도트 화면 거울 카메라(pixel_view — 물 높이 거울 아래에서 올려다본 세계, 빛과 그림자 층까지 입힌 그림)를
-//      거울 위치(refl_mat)로 찾는다. 줄마다 1~2도트씩 가로로 흔들려(물결) 끊긴 띠로 비치고, 아무것도 없으면 하늘 색(기본 빛 따라 낮 ↔ 밤).
-//      물가 쪽은 둑 그늘로 반사가 옅다.
-//   3) 그림자: 드리운 그림자(shadow_tex)·수관 그늘(canopy) 아래에선 하늘 반사가 줄어 물이 어둡고 맑게(속이 비친다).
-//   4) 빛 웅덩이 안 물은 퍼지는 빛을 덜 받게 미리 어둡게(반짝임 점·대시는 넣지 않는다 — 2026-11-28 사용자 결정).
-//   5) 물가: 밝은 젖은 테 + 안쪽 깊이 띠.
+// 물(물·깊은 물·전기 물)은 water_surface.gdshaderinc — 물결 기울기·수심·비치는 바닥·거품. 얼음은 여기서 옅은 윤기만.
+// 비친 세계: 도트 화면 거울 카메라(pixel_view — 물 높이 거울 아래에서 올려다본 세계)를 거울 위치(refl_mat)로 찾는다. 빈 곳은 하늘 색(낮 ↔ 밤).
 // 그 위에 화면 빛과 그림자 층(pixel_light)이 한 번 더 씌워진다.
 shader_type spatial;
 render_mode unshaded, cull_disabled, blend_mix, depth_draw_never;
@@ -50,7 +44,6 @@ uniform vec3 water_deep = vec3(0.03, 0.22, 0.26);
 uniform float water_k = 0.0;
 uniform vec2 still_at = vec2(0.0);  // 굳은 물결의 가운데(칸)
 uniform float water_still = 1.0;  // 0 = 물결째 굳은 물(맵 art.water still — 호박 정원): 흐름이 멎고 둥근 물결이 새겨진 채 선다
-uniform bool ink_bank = false;  // 먹선 화풍 물가(2026-12-23): 매끈한 밝은 테 대신 젖은 진흙 둑 + 끊긴 거품 줄 + 비치는 얕은 바닥 + 짧은 물결 획
 uniform vec3 water_elev = vec3(0.0, 1.0, 0.0);  // 깊이 어둠 되돌림: 낮은 높이·높은 높이·세기
 uniform vec3 leafy_dark = vec3(0.07, 0.15, 0.13);
 uniform vec3 leafy_light = vec3(0.27, 0.42, 0.28);
@@ -70,6 +63,7 @@ uniform bool dark_on = false;  // 칸 어둠 그림(map_view._dark_tex — 정�
 uniform sampler2D dark_tex : filter_linear, repeat_disable;
 uniform vec2 dark_size = vec2(1.0);
 varying vec3 wpos;
+#include "res://scenes/battle/water_surface.gdshaderinc"
 
 float hash(vec2 p) {
 	p = fract(p * vec2(0.1031, 0.1030));
@@ -210,7 +204,7 @@ void fragment() {
 	float margin = bw - sw;
 	float R = reflect[s.b - 1];
 	// 물 색 맵: 물·깊은 물이 맞닿은 곳은 물가가 아니다(강 가운데 밝은 테 줄이 생겼다 — 2026-12-19 유적 화풍 4단계)
-	if (water_k > 0.0 && R > 0.0 && second >= 0 && sv[second].b != 0 && reflect[sv[second].b - 1] > 0.0) margin = max(margin, rim * 6.0);
+	if (R > 0.0 && second >= 0 && sv[second].b != 0 && reflect[sv[second].b - 1] > 0.0) margin = max(margin, rim * 12.0);
 	bool ice = lk > 2.5 && lk < 3.5;
 	// 빛 지도: 빛 단계·기본 빛·드리운 그림자·광원 빛
 	vec3 linf = vec3(1.0, 0.0, 1.0);
@@ -227,82 +221,103 @@ void fragment() {
 		float cs = texture(canopy, (ps - canopy_origin) / canopy_size).r;
 		shade = min(shade, cs > 0.5 ? 0.4 : (cs > 0.15 ? 0.7 : 1.0));
 	}
-	if (R > 0.0 && margin >= rim * 0.5) {
-		// 1) 물속: 깊을수록(물가에서 멀수록) 어둡고 진하게
-		float deep = ice ? 0.0 : smoothstep(rim * 1.4, rim * 6.0, margin);  // 얼음은 깊이 어둡게 없음
-		col.rgb *= mix(0.9, 0.62, deep);
-		col.a = mix(col.a, 0.97, deep * 0.6);
-		vec3 wc = vec3(0.0);
-		if (water_k > 0.0 && !ice) {
-			float lum = dot(col.rgb, vec3(0.3, 0.5, 0.2));
-			wc = mix(water_col * 1.15, water_deep, deep) * (0.75 + 0.5 * lum);
-			// 빛 판의 깊이 어둠(낮은 곳일수록 어둡게)을 물은 덜 받는다 — 맑은 물이 협곡 바닥에서 밝게 보이게
-			float low = 1.0 - clamp((wpos.y - water_elev.x) / max(0.01, water_elev.y - water_elev.x), 0.0, 1.0);
-			wc *= 1.0 + water_elev.z * low;
-		}
-		// 2) 반사: 화면 줄(도트) 단위로 가로 흔들림(물결 줄무늬). 반짝임 점은 넣지 않는다(2026-11-28 사용자 결정)
-		float row = floor(ps.y * SIN_P * max(dot_px, 32.0));
-		float tq = floor(TIME * water_still * 6.0) / 6.0;
-		float wob = sin(row * 0.83 + tq * 2.6) * sin(row * 0.29 - tq * 1.3);
-		float off = ice ? 0.0 : round(wob * 1.6) / max(dot_px, 32.0);  // 얼음은 물결 없음
+	bool sea = R > 0.0 && !ice && w_ready;
+	float tw = floor(TIME * 8.0) / 8.0 * water_still;
+	float m = margin / (rim * 2.4);  // 물가 띠 자(1쯤 = 3~4도트)
+	Water w;
+	if (sea) {
+		m += (vnoise(ps * vec2(10.0, 8.0)) - 0.5) * 0.7;
+		w = water_wave(ps, m, tw);
+	}
+	if (R > 0.0) {
 		vec3 sky = mix(sky_night, sky_day, clamp(linf.b, 0.0, 1.0));
 		if (sky_leafy > 0.0) {
-			// 멀리 비친 숲: 잎 덩어리 얼룩(물결 흔들림을 같이 받아 줄무늬로 끊긴다), 기본 빛 따라 어둡게
-			vec2 fp = vec2(ps.x + off, ps.y * 1.6);
+			// 멀리 비친 숲: 잎 덩어리 얼룩, 기본 빛 따라 어둡게
+			vec2 fp = vec2(ps.x + (sea ? w.slope * 0.5 : 0.0), ps.y * 1.6);
 			float fn = vnoise(fp * 1.3) * 0.65 + vnoise(fp * 3.7 + 4.1) * 0.35;
 			vec3 fol = fn > 0.62 ? leafy_light : (fn > 0.45 ? mix(leafy_dark, leafy_light, 0.5) : leafy_dark);
-			sky = mix(sky, fol * mix(0.35, 1.0, clamp(linf.b, 0.0, 1.0)), sky_leafy * 0.85);
+			sky = mix(sky, fol * mix(0.35, 1.0, clamp(linf.b, 0.0, 1.0)), sky_leafy * 0.6);
 		}
-		sky *= mix(0.35, 1.0, shade);  // 3) 그늘 아래는 하늘이 덜 비친다
+		sky *= mix(0.35, 1.0, shade);  // 그늘 아래는 하늘이 덜 비친다
 		vec3 refl = sky;
 		float bright = 0.0;  // 밝게 비친 것(불·빛나는 것)은 물에 또렷하게
+		float seen = 0.0;  // 하늘 아닌 것이 비친 만큼
 		if (refl_on) {
-			vec4 cp = refl_mat * vec4(ps.x + off, 2.0 * refl_h - wpos.y, ps.y, 1.0);
+			vec2 off = sea ? round(vec2(w.slope * 3.2, w.slope * 4.5)) / 32.0 : vec2(0.0);
+			vec4 cp = refl_mat * vec4(ps.x + off.x, 2.0 * refl_h - wpos.y, ps.y + off.y, 1.0);
 			vec2 ruv = vec2(cp.x / cp.w * 0.5 + 0.5, 0.5 - cp.y / cp.w * 0.5);  // 그림 줄은 위에서부터
 			if (all(greaterThan(ruv, vec2(0.0))) && all(lessThan(ruv, vec2(1.0)))) {
 				vec4 rc = texture(refl_tex, ruv);
 				refl = rc.rgb + sky * (1.0 - rc.a);  // 거울 그림은 검은 투명 바탕 위에 섞여 있다(미리 곱한 색)
 				bright = smoothstep(0.55, 0.85, max(max(rc.r, rc.g), rc.b));
+				seen = rc.a;
 			}
 		}
-		refl = mix(refl, sky, 0.22 * (1.0 - bright));  // 물 위 옅은 하늘 빛(비친 그림이 검게 뚫리지 않게)
-		float bank = smoothstep(rim * 0.5, rim * 3.0, margin);  // 물가 둑 그늘
-		float rk = mix(R * mix(0.45, 1.0, bank), 0.85, bright) * (ice ? 0.35 : 1.0);  // 얼음은 옅은 윤기만
-		col.rgb = mix(col.rgb, refl * mix(vec3(0.8, 0.9, 0.95), vec3(1.0), bright), rk);
-		if (water_k > 0.0 && !ice) {
-			col.rgb = mix(col.rgb, wc + refl * 0.2, water_k);
-			col.a = mix(col.a, 0.97, water_k);
-		}
-		// 빛 웅덩이 안: 화면 빛 층이 위에 퍼진 빛을 더하므로 물은 미리 어둡게(물은 퍼지는 빛을 덜 받는다 — 불빛 반사는 그대로)
-		col.rgb *= 1.0 - 0.5 * clamp(max(max(glow.r, glow.g), glow.b), 0.0, 1.0) * (1.0 - bright);
-	}
-	if (ice) {
-		// 얼음 테는 위 서리 테로 끝
-	} else if (ink_bank && R > 0.0) {
-		vec2 q = floor(vec2(ps.x, ps.y * SIN_P) * 32.0);
-		float m = margin / rim + (vnoise(q / 3.0) - 0.5) * 1.3;
-		if (m < 0.9) {
-			col = vec4(vec3(0.23, 0.18, 0.115) * (0.75 + 0.5 * vnoise(q / 1.7 + 9.0)), 1.0);
-		} else if (m < 1.5) {
-			col.rgb = mix(col.rgb * 0.62, vec3(0.6, 0.64, 0.5), step(0.52, vnoise(q * vec2(0.22, 0.8) + 3.0)) * 0.75);
-		} else if (m < 3.6) {
-			col.rgb = mix(col.rgb, vec3(0.36, 0.35, 0.22) * (0.8 + 0.4 * vnoise(q / 2.3)), 0.4 * (3.6 - m) / 2.1);
-		}
-		if (m > 2.0) {  // 짧은 가로 획: 줄마다 자리가 다르고 천천히 흐른다
-			float r0 = fract(sin(q.y * 12.9898) * 43758.5453);
-			float sx = q.x + r0 * 97.0 + floor(TIME * water_still * (1.0 + r0 * 2.0));
-			float hk = fract(sin(dot(vec2(floor(sx / 11.0), q.y), vec2(12.9898, 78.233))) * 43758.5453);
-			if (hk > 0.93 && fract(sx / 11.0) < 0.3 + hk * 0.5) col.rgb *= hk > 0.965 ? 1.32 : 0.76;
+		float gl = clamp(max(max(glow.r, glow.g), glow.b), 0.0, 1.0);
+		if (ice) {
+			refl = mix(refl, sky, 0.22 * (1.0 - bright));
+			col.rgb = mix(col.rgb, refl * mix(vec3(0.8, 0.9, 0.95), vec3(1.0), bright), mix(R, 0.85, bright) * 0.35);
+			col.rgb *= 1.0 - 0.5 * gl * (1.0 - bright);
+		} else if (sea) {
+			// 빛 판의 깊이 어둠(낮은 곳일수록 어둡게)을 물은 덜 받는다 — 맑은 물이 협곡 바닥에서 밝게 보이게
+			float lift = 1.0 + water_elev.z * (1.0 - clamp((wpos.y - water_elev.x) / max(0.01, water_elev.y - water_elev.x), 0.0, 1.0));
+			vec3 wc = water_k > 0.0 ? water_col : vec3(0.28, 0.45, 0.46);
+			vec3 wd = water_k > 0.0 ? water_deep : vec3(0.09, 0.19, 0.24);
+			vec3 elec = tints[s.b - 1].rgb;
+			wc *= mix(vec3(1.0), elec, 0.6);
+			vec3 bed = w.depth < 0.62 ? water_bed(ps, w, tw, shade) : wd;
+			vec3 body = water_body(ps, w, bed, wc, wd);
+			float df = smoothstep(0.12, 0.6, w.depth);
+			// 물결 면: 그늘 면은 짙은 물이 들여다보이고, 해 쪽 면은 하늘을 받는다
+			vec3 sk = mix(wc, sky, 0.4);
+			if (w.face == -1) body = mix(body, wd, 0.34) * 0.90;
+			else if (w.face == -2) body = mix(body, wd, 0.55) * 0.80;
+			else if (w.face == 1) body = mix(body, sk, 0.2 + 0.14 * df);
+			else if (w.face == 2) body = mix(body, sk * 1.18, 0.36 + 0.16 * df);
+			// 비친 세계: 깊고 어두운 물일수록 또렷하고, 그늘 면에는 덜
+			float rk = mix(0.07, 0.25, df) * (w.face < 0 ? 0.6 : 1.0) * mix(0.7, 1.15, seen);
+			body = mix(body, refl, mix(rk, 0.7, bright));
+			// 해 비친 마루: 햇빛이 닿고 바람이 이는 자리의 가장 높은 마루만. 등불 가까이는 등불 색
+			float warm = clamp(linf.b, 0.0, 1.0) * step(0.66, shade) * step(0.5, water_still);
+			if (w.face == 2 && w.height > 0.6 + 0.05 * (1.0 - w.open)) {
+				body = mix(body, vec3(0.98, 0.86, 0.62), 0.42 * warm * mix(0.4, 1.0, df));
+				body += glow * 0.35;
+			}
+			// 부서지는 물: 바위 둘레·뒤, 폭포 밑
+			float fn2 = wn(ps * vec2(3.4, 4.6) - w.flow * tw * 0.8 + vec2(0.0, tw * 0.3)).x * 0.62 + wn(ps * vec2(8.0, 11.0) - w.flow * tw * 1.6).y * 0.38;
+			vec3 foam = mix(vec3(0.80, 0.84, 0.78), sky, 0.18) * mix(0.55, 1.0, shade) * mix(0.55, 1.0, clamp(linf.b, 0.0, 1.0));
+			if (fn2 < w.churn * 0.74) body = fn2 < w.churn * 0.44 ? foam : mix(body, foam, fn2 < w.churn * 0.6 ? 0.6 : 0.3);
+			// 물가
+			float hs = texture(w_field, ps / vec2(map_size)).r;  // 물가 수심(벼랑 밑은 처음부터 깊다)
+			float steep = smoothstep(0.2, 0.34, hs);
+			float lap = sin(tw * 0.9 + wn(ps * 0.7).x * 9.0) * 0.45;  // 밀려왔다 물러난다
+			float br = wn(ps * vec2(1.9, 2.6) + vec2(tw * 0.05, 0.0)).z;  // 거품 줄이 끊기는 자리
+			float a = 1.0;
+			if (m < 1.0 + lap * 0.5) {
+				// 젖은 땅(완만한 데) · 벼랑 밑 그늘 줄
+				vec3 mud = texture(w_bed, (floor(vec2(ps.x, ps.y * W_SIN) * 32.0) + 0.5) / 256.0).rgb * vec3(0.62, 0.56, 0.46);
+				body = mix(mud, wd * 0.7, steep * 0.8);
+				a = mix(m > 0.3 ? 0.9 : 0.5, 0.96, steep);
+			} else if (m < 1.75 + lap * 0.5) {
+				body = br > mix(0.36, 0.5, steep) ? foam : mix(body, foam, 0.3);
+			} else if (m < 2.5 + lap) {
+				body *= 0.86;
+			} else if (m < 3.0 + lap && br > 0.55) {
+				body = mix(body, foam, 0.42);  // 뒤따르는 둘째 줄
+			}
 			if (water_still < 0.5) {  // 굳은 둥근 물결: 돌이 떨어진 자리에서 퍼진 밝은 마루 + 바로 안쪽 그늘
-				float rg = fract(distance(ps, still_at) * 1.5 + (vnoise(q / 9.0) - 0.5) * 0.35);
-				if (rg < 0.10) col.rgb = mix(col.rgb, vec3(0.80, 0.66, 0.42), 0.55);
-				else if (rg < 0.22) col.rgb *= 0.72;
+				float rg = fract(distance(ps, still_at) * 1.5 + (vnoise(ps * 3.5) - 0.5) * 0.35);
+				if (rg < 0.10) body = mix(body, vec3(0.80, 0.66, 0.42), 0.55);
+				else if (rg < 0.22) body *= 0.72;
 			}
+			// 빛 웅덩이 안: 화면 빛 층이 퍼진 빛을 더하므로 물은 미리 어둡게
+			body *= 1.0 - 0.4 * gl * (1.0 - bright);
+			col = vec4(body * mix(1.0, lift, 0.72), a);
 		}
-	} else if (margin < rim * 0.5) {
-		col.rgb = mix(col.rgb, vec3(0.78, 0.88, 0.86), 0.5);  // 5) 물가 젖은 테
+	} else if (!ice && margin < rim * 0.5) {
+		col.rgb = mix(col.rgb, vec3(0.78, 0.88, 0.86), 0.5);  // 젖은 테(진흙·기름 …)
 		col.a = max(col.a, 0.95);
-	} else if (margin < rim * 1.4) {
+	} else if (!ice && margin < rim * 1.4) {
 		col.rgb *= 0.8;  // 안쪽 깊이 띠
 	}
 	ALBEDO = col.rgb * COLOR.rgb * (dark_on ? texture(dark_tex, wpos.xz / dark_size).r : 1.0);

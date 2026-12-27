@@ -682,6 +682,9 @@
   ],
   "caves": [[128, 2, 36, 30]],
   "props": [
+   {"id": "rock", "v": "mossy", "at": [74, 52]},
+   {"id": "rock", "v": "small_a", "at": [80, 53]},
+   {"id": "rock", "v": "small_b", "at": [64, 50]},
    {"id": "boat", "v": "beached", "at": [15, 25]},
    {"id": "barrel", "v": "stack", "at": [40, 17]},
    {"id": "barrel", "v": "water", "at": [45, 17]},
