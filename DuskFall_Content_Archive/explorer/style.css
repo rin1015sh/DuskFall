@@ -78,7 +78,7 @@ input[type=search],select{font-size:16px;min-height:44px}nav a{padding:12px 12px
 .alay i,.pin i{display:block;width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid #160e19;box-shadow:0 0 0 1px var(--c)}
 .pin-link i,.pin-exit i{border-radius:3px}.pin-box i{border-radius:3px}.pin-trap i,.pin-foe i{border-radius:3px;rotate:45deg}
 .aview{position:relative;height:min(74vh,900px);overflow:hidden;background:#120c15;border-radius:6px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.aview:active{cursor:grabbing}
-.aworld{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}.aworld img{position:absolute;max-width:none;pointer-events:none}.aover{left:0;top:0}.aworld.dots .atiles img{image-rendering:pixelated}
+.aworld{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}.aworld img{position:absolute;max-width:none;pointer-events:none}.aover{left:0;top:0}.aworld.dots img{image-rendering:pixelated}
 .apins{position:absolute;inset:0;pointer-events:none}.pin{position:absolute;left:0;top:0;pointer-events:auto;border:0;background:none;padding:0;width:0;height:0;display:grid;place-items:center;overflow:visible}
 .pin i{flex:none}.pin::before{content:"";position:absolute;left:-16px;top:-16px;width:32px;height:32px}.pin span{white-space:nowrap;font-size:13px;line-height:1.3;color:var(--c);background:#160e19d9;padding:3px 8px;border-radius:4px;width:max-content}.pin-place{pointer-events:none}.pin-place::before{display:none}.pin.pin-exit span{border:1px solid var(--c)}
 .azoom{position:absolute;right:10px;bottom:10px;display:grid;gap:6px}.azoom button{width:44px;height:44px;font-size:22px;padding:0}

@@ -2,7 +2,7 @@
 // 맵 전체 보기(웹판 전용 — 실제 게임 그림을 조각으로 불러온다). MANIFEST.atlas가 없으면 쓰지 않는다.
 const ATLAS = MANIFEST.atlas || null;
 const LAYERS = [['place', '장소 이름', true], ['npc', '인물', true], ['exit', '다른 맵으로', true], ['link', '계단·샛길', true], ['foe', '적', false], ['box', '상자', false], ['look', '살펴보기', false], ['dev', '장치', false], ['trap', '함정', false]];
-const TILE = 1024;
+const TILE = 2048, OVER = 1600; // build_web.py와 같은 값
 const atlasState = { on: new Set(LAYERS.filter(l => l[2]).map(l => l[0])), roof: true, light: 100 };
 
 function atlasGallery() {
@@ -39,8 +39,8 @@ function atlasView(id, box) {
     if (!live || !view.isConnected) return;
     clampView();
     world.style.transform = `translate(${ox}px,${oy}px) scale(${k})`;
-    world.classList.toggle('dots', k >= 1);
-    const need = new Set(), big = k * (devicePixelRatio || 1) > Math.max(1600 / Math.max(A().w, A().h), .12) * .9;
+    world.classList.toggle('dots', k * (devicePixelRatio || 1) >= 1);
+    const need = new Set(), big = Math.max(A().w, A().h) > OVER && k * (devicePixelRatio || 1) > OVER / Math.max(A().w, A().h) * .9;
     if (big) {
       const x0 = Math.max(0, Math.floor(-ox / k / TILE)), y0 = Math.max(0, Math.floor(-oy / k / TILE));
       const x1 = Math.min(Math.ceil(A().w / TILE) - 1, Math.floor((view.clientWidth - ox) / k / TILE)), y1 = Math.min(Math.ceil(A().h / TILE) - 1, Math.floor((view.clientHeight - oy) / k / TILE));
@@ -51,7 +51,7 @@ function atlasView(id, box) {
       i.alt = ''; i.draggable = false; i.src = `atlas/${n}.webp`; i.style.left = x * TILE + 'px'; i.style.top = y * TILE + 'px';
       tl.append(i); have.set(n, i);
     }
-    if (have.size > 30) for (const [n, i] of have) if (!need.has(n) && have.size > 24) { i.remove(); have.delete(n); }
+    if (have.size > 9) for (const [n, i] of have) if (!need.has(n) && have.size > 6) { i.remove(); have.delete(n); }
     for (const p of P) if (p.el) { const e = p.l === 'exit' && p.x * k + ox > -2 && p.x * k + ox < view.clientWidth + 2 ? (p.el.firstChild.offsetWidth || 0) / 2 + 4 : 0, x = e ? Math.max(e, Math.min(view.clientWidth - e, p.x * k + ox)) : p.x * k + ox, y = p.y * k + oy, on = x > -40 && y > -20 && x < view.clientWidth + 40 && y < view.clientHeight + 20; p.el.hidden = !on; if (on) p.el.style.transform = `translate(${x}px,${y}px)`; }
     if (sel) { const x = sel.x * k + ox, y = sel.y * k + oy; card.style.left = Math.max(8, Math.min(view.clientWidth - card.offsetWidth - 8, x - card.offsetWidth / 2)) + 'px'; card.style.top = (y + 18 + card.offsetHeight > view.clientHeight ? Math.max(8, y - card.offsetHeight - 16) : y + 16) + 'px'; }
   }
@@ -104,5 +104,5 @@ function atlasView(id, box) {
   const size = new ResizeObserver(() => { if (!view.isConnected) { live = false; size.disconnect(); } else draw(); });
   size.observe(view);
   open(); lum(); first();
-  fetch(`atlas/${id}.json`).then(r => r.json()).then(d => { P = d; pins(); }).catch(() => { box.querySelector('.alay').textContent = '표시를 불러오지 못했습니다. 지도는 그대로 볼 수 있습니다.'; });
+  (atlasView.pins = atlasView.pins || fetch('data/pins.json').then(r => r.json())).then(d => { P = d[id]; pins(); }).catch(() => { box.querySelector('.alay').textContent = '표시를 불러오지 못했습니다. 지도는 그대로 볼 수 있습니다.'; });
 }

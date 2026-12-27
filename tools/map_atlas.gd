@@ -36,6 +36,10 @@ func _run() -> void:
 			break
 		await process_frame
 	await _wait(25)
+	if args.has("camp"):  # 캠프는 시작 자리가 없어 캠프로 갈 수 있는 맵에서 들어간다: --map=ember_road --camp
+		await _wait(60)
+		args["map"] = str(s.world["map_id"])
+	DirAccess.make_dir_recursive_absolute(args["atlas"])
 	for m: ShaderMaterial in s.pixel._light_mats:
 		m.set_shader_parameter("vignette", 0.0)  # 화면 가장자리 어둠이 조각마다 찍히지 않게
 	Engine.time_scale = 0.00001  # 물결·구름 그늘이 조각마다 어긋나지 않게 멈춘다

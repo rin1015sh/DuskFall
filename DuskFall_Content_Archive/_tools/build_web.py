@@ -8,7 +8,7 @@ from PIL import Image, ImageChops
 import b_explorer
 
 ARC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SIN, COS, DOT, TILE, OVER = 0.7806247498, 0.625, 32, 1024, 1600
+SIN, COS, DOT, TILE, OVER = 0.7806247498, 0.625, 32, 2048, 1600
 Image.MAX_IMAGE_PIXELS = None
 
 HEAD = '''<meta name="claude:search" content="DuskFall 게임의 콘텐츠 탐색기. 맵 전체를 실제 게임 그림으로 확대해 보고, 인물·대화·퀘스트·아이템·주문·몬스터를 검색해 서로 오갈 수 있다. 게임 위키, 도감, 월드맵 뷰어.">
@@ -22,10 +22,13 @@ def J(p):
 def tiles(png, out, name):
     im = Image.open(png).convert('RGB')
     w, h = im.size
+    if max(w, h) <= OVER:  # 작은 층은 한 장으로 충분하다
+        im.save('%s/%s.webp' % (out, name), quality=78, method=4)
+        return
     for y in range(0, h, TILE):
         for x in range(0, w, TILE):
             im.crop((x, y, min(x + TILE, w), min(y + TILE, h))).save('%s/%s_%d_%d.webp' % (out, name, x // TILE, y // TILE), quality=74, method=4)
-    k = min(1, OVER / max(w, h))
+    k = OVER / max(w, h)
     im.resize((max(1, round(w * k)), max(1, round(h * k))), Image.LANCZOS).save('%s/%s.webp' % (out, name), quality=78, method=4)
 
 
@@ -86,7 +89,7 @@ def pins(m, eng, areas):
 def atlas(shots, out):
     maps = {m['id']: m for m in J(ARC + '/02_World_and_Maps/maps.json')}
     os.makedirs(out + '/atlas', exist_ok=True)
-    A, jobs, checks = {}, [], []
+    A, jobs, pin, no = {}, [], {}, 0
     for i in maps:
         L = []
         main = '%s/closed/%s__main' % (shots, i)
@@ -97,13 +100,13 @@ def atlas(shots, out):
         order = {f['id']: n for n, f in enumerate(J('%s/13_Raw_Data/engine/map_%s.json' % (ARC, i))['map'].get('floors', []))}
         fs[1:] = sorted(fs[1:], key=lambda f: order.get(f[1], 99))
         for base, aid, d in fs:
-            n = '%s_%s' % (i, re.sub(r'\W', '_', aid))
+            n, no = 'a%d' % no, no + 1  # 올리기 쉽게 짧은 번호
             a = dict(id=aid, name='바깥' if aid == 'main' else d['name'].get('ko', aid), key=n, w=d['size'][0], h=d['size'][1], origin=d['origin'], rect=d['rect'])
             if aid == 'main' and os.path.exists(op + '.png') and covered(base + '.png', op + '.png'):
                 base = op  # 걷은 모습만 보인다
             jobs.append((base + '.png', out + '/atlas', n))
             if aid == 'main' and os.path.exists(op + '.png') and not same(base + '.png', op + '.png'):
-                a['open'] = n + '_open'
+                a['open'] = 'o' + n[1:]
                 jobs.append((op + '.png', out + '/atlas', a['open']))
             L.append(a)
         if len(L) == 1:
@@ -111,8 +114,9 @@ def atlas(shots, out):
         P = pins(maps[i], J('%s/13_Raw_Data/engine/map_%s.json' % (ARC, i)), L)
         for a in L:
             a.pop('origin'), a.pop('rect')
-        json.dump(P, open('%s/atlas/%s.json' % (out, i), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        pin[i] = P
         A[i] = dict(name=maps[i]['name']['ko'], act=maps[i]['act'], level=maps[i]['area_level'], size=maps[i]['world_rect'][2:] if maps[i].get('world_rect') else maps[i]['size'], areas=L)
+    json.dump(pin, open(out + '/data/pins.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     with ThreadPoolExecutor(3) as ex:
         list(ex.map(lambda a: tiles(*a), jobs))
     return A
