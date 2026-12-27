@@ -24,6 +24,26 @@
             "additionalProperties": false,
             "properties": {"hp": {"type": "number", "minimum": 1}, "dmg": {"type": "number", "minimum": 1}, "hit": {"type": "integer", "minimum": 0}}
           },
+          "loop": {
+            "$comment": "되풀이하는 싸움(scripts/rules/time_loop.gd): keeper가 선 채로 rounds 라운드가 끝나면 싸움을 연 순간으로 되감는다",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["keeper", "rounds", "strikes", "back", "free", "last"],
+            "properties": {
+              "keeper": {"type": "string"},
+              "rounds": {"type": "integer", "minimum": 2, "maximum": 6},
+              "wear": {"$comment": "셋째 판부터 판마다 닳는 HP 비율", "type": "number", "minimum": 0.05, "maximum": 0.5},
+              "floor": {"type": "number", "minimum": 0.05, "maximum": 1},
+              "strikes": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["round", "name", "text", "rect", "save", "dc", "damage"], "properties": {
+                "round": {"type": "integer", "minimum": 1}, "name": {"type": "object", "required": ["ko", "en"], "additionalProperties": false, "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}}, "text": {"type": "object", "required": ["ko", "en"], "additionalProperties": false, "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}},
+                "rect": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "integer", "minimum": 0}},
+                "save": {"enum": ["str", "dex", "con", "int", "wis", "cha"]}, "dc": {"type": "integer"},
+                "damage": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["dice", "damage_type"], "properties": {"dice": {"type": "string"}, "damage_type": {"type": "string"}}}}}}},
+              "back": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["ko", "en"], "additionalProperties": false, "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}}},
+              "last": {"type": "object", "required": ["ko", "en"], "additionalProperties": false, "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}},
+              "free": {"type": "object", "required": ["ko", "en"], "additionalProperties": false, "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}}
+            }
+          },
           "waves": {
             "type": "array",
             "items": {

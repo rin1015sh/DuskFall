@@ -4,6 +4,7 @@ extends Node3D
 
 const V := preload("res://scenes/battle/view3d.gd")
 const Stealth := preload("res://scripts/rules/stealth.gd")
+const TimeLoop := preload("res://scripts/rules/time_loop.gd")
 const Boss := preload("res://scripts/rules/boss.gd")
 const CaveIn := preload("res://scripts/rules/cave_in.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
@@ -42,7 +43,7 @@ func queue_redraw() -> void:
 	_dirty = true
 
 func _process(_delta: float) -> void:
-	_dirty = _dirty or not (scene.world.get("boss", {}) as Dictionary).is_empty() and scene.world["turns"].in_combat  # 예고 칸이 숨쉰다
+	_dirty = _dirty or (scene.world.has("loop") or not (scene.world.get("boss", {}) as Dictionary).is_empty()) and scene.world["turns"].in_combat  # 예고 칸이 숨쉰다
 	_dirty = _dirty or preload("res://scenes/battle/cone_view.gd").changed(scene)  # 원뿔 그릴 적이 바뀜(카메라·걸음)
 	if not _dirty:
 		return
@@ -113,7 +114,7 @@ func _draw() -> void:
 				_cell(g, Vector2i(int(e["cell"][0]), int(e["cell"][1])), Color(1, 0.85, 0.3, 0.18), Color(1, 0.85, 0.3, 1.0))
 	if scene.world.get("turns") != null and scene.world["turns"].in_combat:
 		var pulse := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 260.0)
-		for c: Vector2i in Boss.omen_cells(scene.world).merged(CaveIn.omen_cells(scene.world)):  # 우두머리의 예고 공격: 다음 턴이 시작될 때 맞을 칸
+		for c: Vector2i in Boss.omen_cells(scene.world).merged(CaveIn.omen_cells(scene.world)).merged(TimeLoop.memory_cells(scene.world)):  # 우두머리의 예고 공격: 다음 턴이 시작될 때 맞을 칸
 			_cell(g, c, Color(0.95, 0.16, 0.1, 0.2 + 0.16 * pulse), Color(1.0, 0.42, 0.22, 0.0))
 	_range_ring(g)
 	var partial: Array = d.get("partial", [])

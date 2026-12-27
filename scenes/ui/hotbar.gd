@@ -208,7 +208,8 @@ func _quick_key(world: Dictionary, c: Node, explore: bool) -> int:
 		c.hp, c.temp_hp, c.resources, c.conditions, c.concentration, c.turn, c.inventory, c.equipment, c.active_set, c.weapon_sets,
 		c.prepared, c.spells, c.cooldowns, c.options, c.features, c.sneaking, c.altitude, c.level,
 		g.cell_of(c) if g != null else Vector2i.ZERO, g.get("_place_rev") if g != null else 0, g.get("_terrain_rev") if g != null else 0,
-		tm.get("in_combat") if tm != null else false, tm.get("round_number") if tm != null else 0])
+		tm.get("in_combat") if tm != null else false, tm.get("round_number") if tm != null else 0,
+		world.get("stolen_names", {})])  # 다른 사람이 이름을 잃으면 「이름 불러 주기」가 뜬다(name_theft.gd)
 
 
 func _full_refresh(world: Dictionary, c: Node, explore: bool) -> void:

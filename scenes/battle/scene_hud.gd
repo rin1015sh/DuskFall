@@ -453,6 +453,8 @@ func _party_card(c: Node) -> Control:
 		tr.modulate = Color(0.35, 0.35, 0.35)
 	elif c.is_down():
 		tr.modulate = Color(0.75, 0.5, 0.5)
+	elif c.has_condition("name_taken"):  # 이름을 빼앗겼다: 초상이 바랜다
+		tr.modulate = Color(0.5, 0.54, 0.64, 0.55)
 	b.add_child(tr)
 	var bar := TurnOrderBar.hp_bar(c, S.HP, Vector2(64, 5))
 	bar.position = Vector2(3, 66)

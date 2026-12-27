@@ -541,6 +541,15 @@ func sync() -> void:
 	hud.queue_redraw()
 
 
+## 걷거나 미끄러지지 않고 지금 칸에 바로 선다(시간이 되감겼을 때)
+func stand_now() -> void:
+	_path.clear()
+	_hop_t = -1.0
+	_cell = grid.cell_of(creature)
+	position = _foot(_cell)
+	_last_hp = creature.hp
+
+
 ## 장비가 바뀌었다: 무기를 바꿔 들면 손을 허리로 가져갔다가 뽑는 동작 중간에 그림이 바뀐다(싸우는 중 공격이 바로 이어지면 _flush_look이 먼저 바꾼다)
 var _look_wait := false
 

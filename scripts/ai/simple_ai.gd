@@ -17,6 +17,8 @@ const ZoneEscape := preload("res://scripts/rules/zone_escape.gd")
 const FloorLinks := preload("res://scripts/rules/floor_links.gd")
 
 static func take_turn(world: Dictionary, c: Node) -> void:
+	if c.team == "party":
+		load("res://scripts/rules/name_theft.gd").ai_call(world, c)
 	_take_turn(world, c)
 	if not c.dead and not c.is_down() and not c.has_flag("cannot_act"):
 		Boss.step_out(world, c)  # 예고된 칸에서 비킨다
@@ -303,7 +305,7 @@ static func monster_turn(world: Dictionary, m: Node) -> void:
 		var did := false
 		# 재충전 능력(내성 행동) 먼저
 		for a: Dictionary in MF.actions(m):
-			if a["type"] == "save" and int(m.cooldowns.get(a["id"], 0)) == 0 and not a.get("replaces_attack", false):
+			if a["type"] == "save" and int(m.cooldowns.get(a["id"], 0)) == 0 and not a.get("replaces_attack", false) and not a.get("steals_name", false):
 				var rng: Variant = a.get("range_tiles", 1)
 				var base_rng: int = mini(int(rng) if typeof(rng) != TYPE_ARRAY else int(rng[0]), 12)  # 사거리 상한 12칸(BG3 18m)
 				if CombatMonster.from_self(a):

@@ -61,7 +61,7 @@ const ELEMENT_GLOW := {"fire": "st_glow_fire", "cold": "st_glow_cold", "lightnin
 const READY_WORDS := {"searing": "st_glow_fire", "thunderclap": "st_glow_lightning", "wrath": "st_glow_lightning", "mind": "st_glow_arcane",
 	"exile": "st_glow_arcane", "ensnaring": "st_glow_nature"}
 ## 일부러 고리 효과가 없는 상태(장부·자세·무기 코팅·다른 그림이 맡음 — 투명은 반투명 몸, 엎드림은 눕는 자세, 날기는 높이)
-const QUIET := ["vow_strike", "vow_shield", "vow_rise", "invisible", "prone", "petrified", "coated_weapon", "flying", "levitating", "ethereal", "spider_climbing", "water_walking",
+const QUIET := ["name_held", "vow_strike", "vow_shield", "vow_rise", "invisible", "prone", "petrified", "coated_weapon", "flying", "levitating", "ethereal", "spider_climbing", "water_walking",
 	"water_breathing", "divine_sensed", "banished", "feasted", "surge_teleport", "vow_of_enmity_self", "feigning_death",
 	"surprised", "winded", "weak_grip", "disarmed", "armor_unproficient", "encumbered", "heavily_encumbered", "wild_shaped", "heroic_inspiration",
 	"reactionless", "evasive_footwork", "spurred", "defensive_flourish", "frenzied_strain", "dirty_advantage", "shadow_stepped",
@@ -69,7 +69,7 @@ const QUIET := ["vow_strike", "vow_shield", "vow_rise", "invisible", "prone", "p
 	"momentum", "gale_step", "mind_edge", "clockwork_linked", "giant_form", "arcane_battery", "life_essence", "force_rounds", "weapon_revealed",
 	"scarlet_1", "scarlet_2", "scarlet_3"]
 ## 몸 색(곱하기): 얼음·돌·껍질·흐릿함
-const TINT := {"frozen": Color(0.7, 0.88, 1.15), "petrified": Color(0.62, 0.62, 0.64), "barkskin": Color(0.92, 0.82, 0.68),
+const TINT := {"name_taken": Color(0.62, 0.66, 0.78, 0.5), "frozen": Color(0.7, 0.88, 1.15), "petrified": Color(0.62, 0.62, 0.64), "barkskin": Color(0.92, 0.82, 0.68),
 	"chilled": Color(0.88, 0.96, 1.08), "ethereal": Color(0.85, 0.9, 1.1, 0.5), "surge_blur": Color(1, 1, 1, 0.7)}
 
 

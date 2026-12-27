@@ -64,6 +64,8 @@ static func portrait(c: Node, current: bool) -> Control:
 	tr.custom_minimum_size = Vector2(42, 46) * k
 	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	if c.has_condition("name_taken"):
+		tr.modulate = Color(0.5, 0.54, 0.64, 0.55)
 	v.add_child(tr)
 	var bar := hp_bar(c, S.HP_ALLY if c.team == "party" else S.HP_ENEMY, Vector2(42 * k, 5))
 	bar.visible = c.team == "party" or ActorView.reveal_hp  # BG3: 적 HP는 마우스를 올렸을 때만(대상 막대)

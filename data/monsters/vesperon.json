@@ -101,19 +101,15 @@
       "fail": [
         {
           "type": "damage",
-          "dice": "4d8",
+          "dice": "2d8",
           "damage_type": "psychic"
-        },
-        {
-          "type": "apply_condition",
-          "id": "stunned",
-          "turns": 1
         }
       ],
+      "steals_name": true,
       "success": [
         {
           "type": "damage",
-          "dice": "4d8",
+          "dice": "2d8",
           "damage_type": "psychic",
           "scale": 0.5
         }
@@ -180,7 +176,7 @@
   "ai": {
     "style": "melee"
   },
-  "notes_ko": "자체 인물(황혼낙하 — 영원한 황혼을 붙든 왕). 3막 마지막 싸움 top_vesperon. 해의 칼(거울을 돌릴 때마다 불 주사위 하나씩 준다)·이름 부르기(한 사람을 한 턴 굳힘)·저녁을 붙들기(감속).",
+  "notes_ko": "자체 인물(황혼낙하 — 영원한 황혼을 붙든 왕). 3막 마지막 싸움 top_vesperon. 해의 칼(거울을 돌릴 때마다 불 주사위 하나씩 준다)·이름 부르기(실패하면 이름을 빼앗아 행동 불능 — name_theft.gd)·저녁을 붙들기(감속).",
   "spellcasting": {
     "ability": "int",
     "dc": 17,

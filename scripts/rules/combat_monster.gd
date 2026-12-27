@@ -71,6 +71,8 @@ static func _monster_save_action(world: Dictionary, m: Node, a: Dictionary, targ
 	if not s["success"]:
 		for e: Dictionary in a.get("fail", []):
 			_monster_effect(world, m, target, e)
+		if a.get("steals_name", false):
+			load("res://scripts/rules/name_theft.gd").steal(world, m, target)
 	return {"ok": true, "save": s}
 
 

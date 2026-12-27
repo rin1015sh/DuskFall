@@ -354,6 +354,8 @@ static func blink_spell(world: Dictionary, m: Node, foe: Node) -> bool:
 static func step_out(world: Dictionary, c: Node) -> bool:
 	var g: Node = world["grid"]
 	var bad := omen_cells(world)
+	if c.team == "party":
+		bad.merge(load("res://scripts/rules/time_loop.gd").memory_cells(world))  # 기억은 파티만 한다
 	if bad.is_empty() or has_script(c) or not g.occupied_cells(c).any(func(q: Vector2i) -> bool: return bad.has(q)):
 		return false
 	var costs: Dictionary = g.path_costs(c, [], {}, int(c.turn.get("movement", 0)))["g"]

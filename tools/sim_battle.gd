@@ -291,7 +291,7 @@ func report(id: String, runs: int, swap: String = "") -> void:
 	var enc: Dictionary = _encs[id].duplicate()
 	enc["level"] = maxi(1, int(enc["level"]) - _under)
 	var Dice: Node = root.get_node("Dice")
-	var stats := {"wins": 0, "rounds": 0, "downs": 0, "deaths": 0, "slots": 0, "potions": 0, "hz": 0, "hz_party": 0, "hz_foes": 0}
+	var stats := {"wins": 0, "rounds": 0, "downs": 0, "deaths": 0, "slots": 0, "potions": 0, "hz": 0, "hz_party": 0, "hz_foes": 0, "back": []}
 	var xp := 0
 	for f: Array in enc["foes"]:
 		xp += int(root.get_node("RulesDB").get_entry("monster", f[0])["xp"])
@@ -305,6 +305,7 @@ func report(id: String, runs: int, swap: String = "") -> void:
 		stats["hp_left"] = float(stats.get("hp_left", 0.0)) + float(r["hp_left"])
 		stats["wins"] += 1 if r["win"] else 0
 		stats["rounds"] += r["rounds"]
+		stats["back"].append(r["back"])
 		stats["downs"] += r["downs"]
 		stats["deaths"] += r["deaths"]
 		stats["slots"] += r["slots"]
@@ -328,6 +329,8 @@ func report(id: String, runs: int, swap: String = "") -> void:
 	print("   %d회: 승률 %.0f%%, 평균 %.1f라운드, 쓰러짐 %.2f회/전투, 사망 %.2f명/전투, 주문 슬롯 %.1f개/전투" % [
 		runs, 100.0 * stats["wins"] / runs, float(stats["rounds"]) / runs, float(stats["downs"]) / runs,
 		float(stats["deaths"]) / runs, float(stats["slots"]) / runs])
+	if stats["back"].max() > 0:
+		print("   되감김(판마다 횟수): ", stats["back"])
 	if stats["hz"] > 0:
 		print("   장치(2026-12-19): %.2f개 터짐/전투, 바위·무너짐에 맞은 파티 %.2f명·적 %.2f명/전투" % [
 			float(stats["hz"]) / runs, float(stats["hz_party"]) / runs, float(stats["hz_foes"]) / runs])
@@ -465,8 +468,9 @@ func run_once(enc: Dictionary, swap: String = "") -> Dictionary:
 	for o: Dictionary in grid.objects.values():
 		if o.has("contents") or o.has("burst") or o.has("on_break"):
 			hz_before += 1
-	var hz := {"party": 0, "foes": 0}
+	var hz := {"party": 0, "foes": 0, "back": 0}
 	var on_hz := func(ctx: Dictionary) -> void:
+		hz["back"] += int(str(ctx.get("kind", "")) == "rewind")  # 되풀이하는 싸움(time_loop.gd): 되감긴 횟수
 		var cells: Array = ctx.get("hit_cells", ctx.get("cells", []))
 		for cc: Vector2i in cells:
 			var who: Node = grid.creature_at(cc)
@@ -508,7 +512,7 @@ func run_once(enc: Dictionary, swap: String = "") -> Dictionary:
 	var out := {"hp_left": left, "win": tm.result == "victory", "rounds": tm.round_number, "downs": downs["n"],
 		"deaths": b["party"].filter(func(c: Node) -> bool: return c.dead).size(), "slots": slots_before - slots_after,
 		"swap_damage": dealt["n"], "swap_downs": dealt["downs"], "swap_slot": slot_class,
-		"hz": hz_before - hz_after, "hz_party": hz["party"], "hz_foes": hz["foes"]}
+		"hz": hz_before - hz_after, "hz_party": hz["party"], "hz_foes": hz["foes"], "back": hz["back"]}
 	var Sp: Variant = load("res://scripts/rules/spellcasting.gd")
 	for id: Variant in Sp.instances.keys():
 		Sp.end_instance(id)

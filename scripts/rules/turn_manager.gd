@@ -12,6 +12,7 @@ const Legendary := preload("res://scripts/rules/legendary.gd")
 const Encounters := preload("res://scripts/rules/encounters.gd")
 const Retreat := preload("res://scripts/rules/retreat.gd")
 const ZoneEscape := preload("res://scripts/rules/zone_escape.gd")
+const TimeLoop := preload("res://scripts/rules/time_loop.gd")
 const HoldOut := preload("res://scripts/rules/hold_out.gd")
 const SpellPrep := preload("res://scripts/rules/spell_prep.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
@@ -56,6 +57,8 @@ func setup(w: Dictionary) -> Node:
 
 
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE and world.has("loop"):  # 싸우는 중에 판이 닫히면 되풀이 기록을 놓는다(안의 신호 연결이 세계를 다시 물어 저절로 안 지워진다)
+		world["loop"]["tape"].snap = {}
 	if what == NOTIFICATION_PREDELETE:
 		if EventBus.on_enter_tile.is_connected(_on_enter_tile):
 			EventBus.on_enter_tile.disconnect(_on_enter_tile)
@@ -181,6 +184,7 @@ func start_combat(zone_id: String, surprised: Array = [], extra: Array = []) -> 
 	CaveIn.round_start(world)
 	Trials.round_start(world)  # 거울 속의 나
 	Arena.round_start(world)
+	TimeLoop.begin(world)  # 되풀이하는 싸움이면 이 순간을 찍어 둔다
 	EventBus.on_round_start.emit()
 	group_index = 0
 	_begin_group()
@@ -237,6 +241,8 @@ func end_combat(outcome: String = "victory") -> void:
 		load("res://scripts/rules/allies.gd").leave(world)
 		load("res://scripts/rules/battle_results.gd").record_deaths(world)  # 이야기 인물 사망·전투 결과 플래그(H9)
 		Arena.refresh(world)  # 예고 칸 지우기
+	TimeLoop.finish(world)
+	load("res://scripts/rules/name_theft.gd").finish(world)
 	if outcome == "victory" and world.has("xp"):
 		load("res://scripts/rules/progression.gd").award_defeated(world, order)
 	order.clear()
@@ -266,6 +272,10 @@ func check_end() -> bool:
 		if not c.dead and not c.is_down():
 			party_alive = true
 	if not party_alive:
+		TimeLoop.update(world)
+		if TimeLoop.is_open(world):
+			TimeLoop.rewind(world)  # 되풀이 속에서는 쓰러진 것도 없던 일이 된다
+			return true
 		end_combat("defeat")
 		return true
 	if not foes_alive:
@@ -332,6 +342,7 @@ func is_current(c: Node) -> bool:
 func _begin_group() -> void:
 	_done.clear()
 	Arena.update(world)
+	TimeLoop.update(world)
 	Boss.update(world)  # 우두머리 단계 전환·수호막(boss.gd)
 	while group_index < groups.size():
 		var alive: Array = groups[group_index].filter(func(c: Node) -> bool: return not c.dead)
@@ -390,6 +401,7 @@ func begin_turn(c: Node) -> void:
 				c.turn["surge_actions"] = int(c.turn.get("surge_actions", 0)) + 1
 	load("res://scripts/rules/item_traits.gd").on_turn_start(c)
 	if mode == "combat":
+		load("res://scripts/rules/name_theft.gd").turn_start(world, c)  # 이름을 부르는 왕
 		Boss.turn_start(world, c)  # 예고 공격이 떨어지고 새로 예고한다
 
 
@@ -445,6 +457,8 @@ func _end_round() -> void:
 			c.remove_condition("surprised")  # BG3: 기습당함은 첫 라운드 끝까지(그 라운드 반응도 없다)
 	if world.get("surfaces") != null:
 		world["surfaces"].end_round()
+	if mode == "combat" and TimeLoop.round_end(world):
+		return
 	round_number += 1
 	if mode == "combat" and HoldOut.round_start(world):
 		check_end()

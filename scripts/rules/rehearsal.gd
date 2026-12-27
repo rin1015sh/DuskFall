@@ -14,7 +14,7 @@ static func take(world: Dictionary) -> Dictionary:
 	var objs: Array = _objects(world)
 	var vars := {}
 	for o: Object in objs:
-		vars[o] = _vars(o)
+		vars[o] = _vars(o, world)
 	var conns := {}
 	for s: Dictionary in EventBus.get_signal_list():
 		conns[s["name"]] = EventBus.get_signal_connection_list(s["name"])
@@ -25,7 +25,8 @@ static func take(world: Dictionary) -> Dictionary:
 
 
 ## 찍어 둔 상태로 되돌린다. 같은 찍기로 여러 번 되돌릴 수 있다(값은 매번 새로 복사).
-static func restore(world: Dictionary, snap: Dictionary) -> void:
+## live = 실제 게임에서 시간을 되감을 때(time_loop.gd): 굴림 기록은 남기고, 화면 노드의 신호 연결은 건드리지 않고, 그 뒤에 생긴 생물은 지우지 않고 돌려준다.
+static func restore(world: Dictionary, snap: Dictionary, live: bool = false) -> Array:
 	var before: Array = snap["objects"]
 	var now: Array = _objects(world)
 	var w: Dictionary = snap["world"].duplicate(true)
@@ -35,23 +36,29 @@ static func restore(world: Dictionary, snap: Dictionary) -> void:
 		if is_instance_valid(o):
 			_set_vars(o, snap["vars"][o])
 	# 리허설 중 새로 생긴 생물(소환수 등)은 지운다 — 격자는 이미 찍은 때로 돌아가 그 생물을 모른다
+	var born: Array = []
 	for o: Object in now:
 		if not before.has(o) and is_instance_valid(o) and o is Node:
 			var n: Node = o
+			born.append(n)
+			if live:
+				continue
 			if n.get_parent() != null:
 				n.get_parent().remove_child(n)
 			n.free()
 	Dice.set_state(int(snap["dice_state"]))
-	Dice.roll_log.resize(mini(int(snap["dice_log_n"]), Dice.roll_log.size()))  # 리허설이 더한 굴림 기록만 걷어 낸다(기록은 더하기만 — 통째 복사는 게임이 길수록 느려짐)
+	if not live:
+		Dice.roll_log.resize(mini(int(snap["dice_log_n"]), Dice.roll_log.size()))  # 리허설이 더한 굴림 기록만 걷어 낸다(기록은 더하기만 — 통째 복사는 게임이 길수록 느려짐)
 	Dice._forced.assign(snap["dice_forced"])
 	EventBus.realtime = snap["realtime"]
 	EventBus.reaction_queue = snap["rq"]
-	_restore_conns(snap["conns"])
+	_restore_conns(snap["conns"], _objects(world) if live else [])
 	Spellcasting._next_id = int(snap["sp_next"])
 	Spellcasting.instances = snap["sp_instances"].duplicate(true)
 	for inst: Dictionary in Spellcasting.instances.values():
 		if Spellcasting.in_world(inst, world):
 			inst["world"] = world  # 복사본이 아니라 진짜 세계를 가리키게(안 그러면 휴식·저장이 그 주문을 못 알아본다)
+	return [] if not live else born
 
 
 ## 미리 돌리기: 상태를 찍고, 연출을 끈 채 run을 돌린 뒤 되돌린다. answers = 지금까지 받은 답(순서대로).
@@ -162,7 +169,7 @@ static func _objects(world: Dictionary) -> Array:
 	return out
 
 
-static func _vars(o: Object) -> Dictionary:
+static func _vars(o: Object, world: Dictionary) -> Dictionary:
 	var d := {}
 	# 같이 쓰는 큰 배열(격자 칸 재질·플래그 — 고칠 때 복사, GridWorld._own)과 기억(찍지 않음)
 	var shared: PackedStringArray = o.rehearsal_shared() if o.has_method("rehearsal_shared") else PackedStringArray()
@@ -170,8 +177,8 @@ static func _vars(o: Object) -> Dictionary:
 	for p: Dictionary in o.get_property_list():
 		if int(p["usage"]) & PROPERTY_USAGE_SCRIPT_VARIABLE:
 			var nm: String = p["name"]
-			if volatile.has(nm):
-				continue
+			if volatile.has(nm) or is_same(o.get(nm), world):
+				continue  # 세계를 가리키는 변수(턴·표면·반응·탐험)는 그대로 둔다 — 복사하면 되돌린 뒤 딴 세계를 본다(2026-12-27)
 			d[nm] = o.get(nm) if shared.has(nm) else _copy(o.get(nm))
 	if not shared.is_empty():
 		o.rehearsal_hold()
@@ -217,16 +224,20 @@ static func _copy(v: Variant) -> Variant:
 	return v
 
 
-static func _restore_conns(snap: Dictionary) -> void:
+## rules가 비어 있지 않으면 화면 노드(규칙 노드가 아닌 것)의 연결은 그대로 둔다
+static func _restore_conns(snap: Dictionary, rules: Array = []) -> void:
+	var screen := func(cb: Callable) -> bool:
+		var obj: Object = cb.get_object()
+		return not rules.is_empty() and obj is Node and not rules.has(obj)
 	for sig: String in snap:
 		var want: Array = snap[sig]
 		var keep := {}
 		for con: Dictionary in want:
 			keep[con["callable"]] = con
 		for con: Dictionary in EventBus.get_signal_connection_list(sig):
-			if not keep.has(con["callable"]):
+			if not keep.has(con["callable"]) and not screen.call(con["callable"]):
 				EventBus.disconnect(sig, con["callable"])  # 리허설 중 생긴 연결
 		for con: Dictionary in want:
 			var cb: Callable = con["callable"]
-			if cb.is_valid() and not EventBus.is_connected(sig, cb):
+			if cb.is_valid() and not EventBus.is_connected(sig, cb) and not screen.call(cb):
 				EventBus.connect(sig, cb, int(con["flags"]))  # 리허설 중 끊긴 연결

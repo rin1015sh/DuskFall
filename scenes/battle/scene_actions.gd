@@ -6,6 +6,7 @@ const UiText := preload("res://scenes/ui/ui_text.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
 const Actions := preload("res://scripts/rules/actions.gd")
+const NameTheft := preload("res://scripts/rules/name_theft.gd")
 const SpellVariants := preload("res://scripts/rules/spell_variants.gd")
 
 var s: BattleScene
@@ -109,6 +110,9 @@ func _on_action(key: String) -> void:
 		s.notify.error(why)
 		s.hotbar.shake(key)
 		return
+	if key == "speak_name":
+		_speak_name()
+		return
 	var d := Actions.def_of(key)
 	if d.get("target", "self") == "self":
 		if (s.touch_ui or not SpellVariants.of(key.trim_prefix("spell:")).is_empty()) and s.armed_self != key:
@@ -125,6 +129,29 @@ func _on_action(key: String) -> void:
 	s.mode = "act:" + key
 	s.hotbar.selected_key = key
 	s.aim_ui._clear_preview()
+	s._refresh()
+
+
+## 이름 불러 주기(name_theft.gd): 창에서 고른 말로 부른다. 고르기 전에는 아무것도 쓰지 않는다.
+var name_win: Control
+
+
+func _speak_name() -> void:
+	if name_win != null and is_instance_valid(name_win) and name_win.visible:
+		return
+	var c := s.selected
+	name_win = preload("res://scenes/ui/name_window.gd").open(s.ui.get_child(0), NameTheft.ask(s.world, c))
+	var i: int = await name_win.chosen
+	name_win = null
+	if i < 0 or not is_instance_valid(c) or not s.world["turns"].is_current(c):
+		return
+	var t := NameTheft.victim(s.world)
+	var r := NameTheft.call_out(s.world, c, i)
+	s._notify(r)
+	if r.get("ok", false):
+		if s.views.has(c) and t != null:
+			s.views[c].face_toward(s.world["grid"].cell_of(t))
+		Sfx.play("far_bell" if r["right"] else "ui_denied")
 	s._refresh()
 
 

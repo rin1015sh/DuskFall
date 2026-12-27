@@ -1094,7 +1094,8 @@ func _refresh() -> void:
 		v.current = v.creature in tm.current_group()
 		v.selected = v.creature == selected
 		v.sync()
-	round_label.text = "" if exploring else UiText.t("round") % tm.round_number
+	var again: Dictionary = {} if exploring else preload("res://scripts/rules/time_loop.gd").label(world)  # 되풀이하는 싸움
+	round_label.text = "" if exploring else UiText.t("round") % tm.round_number if again.is_empty() else UiText.name_of(again)
 	# 초상 줄·파티 카드는 보이는 내용이 바뀔 때만 다시 만든다(_refresh는 걸음·턴마다 — 렉 줄이기 2026-12-07)
 	var osig := TurnOrderBar.sig(tm, _tex_sig)
 	if osig != _order_sig_v:
@@ -1168,7 +1169,7 @@ static func _tex_sig(t: Texture2D) -> Variant:
 
 ## Esc = 맨 위 창부터 하나 닫기(검토 2026-12-06 P1-7). 닫은 창이 있으면 true. 반응 묻기 팝업은 답해야 해서 닫지 않는다.
 func close_top_window() -> bool:
-	for w: Variant in [examine_win, loot_win, dialog_ui.pick_win, dialog_ui.table_win, save_win, shop_panel, map_win, journal, spellbook, sheet]:
+	for w: Variant in [act_ui.name_win, examine_win, loot_win, dialog_ui.pick_win, dialog_ui.table_win, save_win, shop_panel, map_win, journal, spellbook, sheet]:
 		if w != null and w.visible:
 			if w.has_method("close"):
 				w.close()

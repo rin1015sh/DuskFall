@@ -31,6 +31,7 @@ const ENTITY_ACTIONS := {
 }
 
 const Throwing := preload("res://scripts/rules/throwing.gd")
+const NameTheft := preload("res://scripts/rules/name_theft.gd")
 const Nonlethal := preload("res://scripts/rules/nonlethal.gd")
 const ActionsWeapon := preload("res://scripts/rules/actions_weapon.gd")
 const COST_NAME := {"action_": "action", "bonus_action": "bonus", "action": "action", "free": "free", "reaction": "reaction"}
@@ -137,6 +138,10 @@ static func list_for(world: Dictionary, c: Node, explore: bool = false) -> Dicti
 			continue
 		if explore and not d["explore"]:
 			continue
+		if id == "speak_name":  # 이름을 잃은 사람이 있을 때만 맨 앞에(name_theft.gd)
+			if NameTheft.victim(world) != null and NameTheft.victim(world) != c:
+				out[d["tab"]].push_front(id)
+			continue
 		if id == "throw":  # 던질 것마다 한 칸(throwing.gd). 없으면 흐린 던지기 하나
 			var near: Array = Throwing.things(world, c).map(func(t: Dictionary) -> String: return t["key"])
 			if not near.is_empty():
@@ -232,6 +237,8 @@ static func unavailable(world: Dictionary, c: Node, key: String, explore: bool =
 	if key.get_slice(":", 0) == "throw" and Throwing.pick(world, c, key).is_empty():
 		return "옆에 던질 물체가 없다"
 	match key:
+		"speak_name":
+			return NameTheft.why_not(world, c)
 		"stand_up":
 			if not c.has_condition("prone"):
 				return "넘어지지 않았다"

@@ -1,0 +1,123 @@
+{
+ "$comment": "빼앗긴 이름의 물음(scripts/rules/name_theft.gd)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "true_names"
+ ],
+ "properties": {
+  "schema": {
+   "const": "true_name_v1"
+  },
+  "note_ko": {
+   "type": "string"
+  },
+  "true_names": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "ask",
+     "back",
+     "source"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "ask": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "text",
+        "right",
+        "wrong"
+       ],
+       "properties": {
+        "text": {
+         "type": "object",
+         "required": [
+          "ko",
+          "en"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "ko": {
+           "type": "string"
+          },
+          "en": {
+           "type": "string"
+          }
+         }
+        },
+        "right": {
+         "type": "object",
+         "required": [
+          "ko",
+          "en"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "ko": {
+           "type": "string"
+          },
+          "en": {
+           "type": "string"
+          }
+         }
+        },
+        "wrong": {
+         "type": "array",
+         "minItems": 3,
+         "maxItems": 3,
+         "items": {
+          "type": "object",
+          "required": [
+           "ko",
+           "en"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "ko": {
+            "type": "string"
+           },
+           "en": {
+            "type": "string"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "back": {
+      "type": "object",
+      "required": [
+       "ko",
+       "en"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "ko": {
+        "type": "string"
+       },
+       "en": {
+        "type": "string"
+       }
+      }
+     },
+     "source": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

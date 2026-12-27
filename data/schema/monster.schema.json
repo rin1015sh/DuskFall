@@ -297,6 +297,10 @@
           "success": {
             "type": "array"
           },
+          "steals_name": {
+            "$comment": "실패한 파티원의 이름을 빼앗는다(scripts/rules/name_theft.gd)",
+            "type": "boolean"
+          },
           "recharge": {
             "enum": [
               "5-6",

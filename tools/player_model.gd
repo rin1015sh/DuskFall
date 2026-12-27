@@ -70,6 +70,7 @@ static func take_turn(world: Dictionary, c: Node) -> void:
 		Combat.escape(world, c)
 	if c.has_condition("prone"):
 		Combat.stand_up(c)
+	load("res://scripts/rules/name_theft.gd").ai_call(world, c)
 	_save_allies(world, c)
 	_features(world, c)
 	_potion(world, c)

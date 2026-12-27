@@ -196,6 +196,16 @@
 - 카드 글: 자동(scenes/ui/gear_text.gd) + 아이템 `equip.text` 줄.
 - 빛나는 장비의 광원(`gear_<이름>`)은 갈아입기·맵 들어가기·불러오기에서 `sync_lights`가 다시 센다.
 
+## 되풀이하는 싸움·빼앗긴 이름 (2026-12-27 — 결정 rules/changes/3_combat.md)
+
+- 되풀이 `scripts/rules/time_loop.gd`: 조우 데이터 `loop`(붙든 이·라운드·포격·글). `rehearsal.gd`의 `take`로 전투를 연 순간을 찍고 `restore(…, live = true)`로 되감는다(굴림 기록·화면 연결은 남긴다).
+  기록은 `world["loop"]["tape"]`(객체)에 둔다. **정적 변수에 두지 않는다** — 신호 연결이 들어 있어 끌 때 엔진이 죽는다.
+  화면: `on_contraption` kind `rewind`(vfx_boss.gd — 번쩍임, `actor_view.stand_now`), 기억 칸은 highlights.gd, 라운드 글은 `TimeLoop.label`.
+- 이름 `scripts/rules/name_theft.gd`: 몬스터 내성 행동에 `"steals_name": true`. 물음은 `data/content/true_names.json`(id = 동료 id, 새 동료를 넣으면 한 줄 더한다 — 시험이 확인).
+  행동 `speak_name`은 빼앗긴 사람이 있을 때만 막대 맨 앞에 뜬다. 막대의 빠른 열쇠(hotbar.gd `_quick_key`)에 `stolen_names`가 들어 있다.
+  이름을 화면에 쓸 때는 `Creature.label()`을 쓴다(상태 `name_taken`이면 "———").
+- 리허설은 세계를 가리키는 변수(`world`·`world_ref`)를 찍지 않는다 — 찍으면 되돌린 뒤 규칙 노드가 복사본을 본다.
+
 ## 우두머리 장치 (2026-12-25 — scripts/rules/boss.gd, 결정 rules/changes/3_combat.md)
 - 몬스터 데이터 `phases`(HP 비율마다 한 번 바뀜)·`omens`(예고 공격)·`legendary.move`. 쓸 수 있는 키는 boss.gd 머리말과 monster.schema.json.
 - TurnManager가 부른다: `_begin_group` → `Boss.update`(단계·수호막·끊김), `begin_turn` → `Boss.turn_start`(떨어짐 → 새 예고). 상태는 `world["boss"]`(저장됨).

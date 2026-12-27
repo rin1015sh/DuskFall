@@ -155,6 +155,7 @@
       "explore": true,
       "source": "original"
     },
+    {"id": "speak_name", "name": {"ko": "이름 불러 주기", "en": "Speak Their Name"}, "desc": {"ko": "이름을 빼앗긴 아군을 12칸 안에서 부른다. 함께 들은 이야기를 맞게 고르면 바로 돌아온다. 호감도가 높으면 틀린 답이 줄어든다.", "en": "Call to an ally within 12 tiles whose name was taken. Choose the right memory and they return at once. The closer you are, the fewer wrong answers."}, "cost": "bonus", "target": "self", "tab": "common", "icon": "res://assets/statuses/rally.webp", "explore": false, "source": "original"},
     {
       "id": "help",
       "name": {

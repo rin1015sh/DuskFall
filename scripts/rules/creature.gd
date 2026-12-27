@@ -141,6 +141,8 @@ func setup(values: Dictionary) -> Node:
 
 
 func label() -> String:
+	if not conditions.is_empty() and has_condition("name_taken"):
+		return "———"  # 이름을 빼앗겼다(name_theft.gd)
 	if dead and has_meta("spared"):
 		return "%s (기절)" % (display_name["ko"] if display_name.get("ko", "") != "" else str(name))
 	if display_name.get("ko", "") != "":

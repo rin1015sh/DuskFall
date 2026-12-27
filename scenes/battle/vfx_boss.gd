@@ -20,6 +20,8 @@ static func on_event(fx: Node, scene: Node, ctx: Dictionary) -> void:
 				fx.hitstop(0.12)
 			fx.shake(0.35)
 			Sfx.play("door_open")
+		"rewind":
+			_rewind(fx, scene)
 		"unward":
 			if m is Node and scene.views.has(m):
 				fx.area_burst(fam, fx._foot(m), 1.6)
@@ -39,6 +41,28 @@ static func on_event(fx: Node, scene: Node, ctx: Dictionary) -> void:
 				i += 1
 			for c: Vector2i in thin(ctx["cells"], 16):
 				fx._play("hit_fire" if type == "fire" else "hit_thunder", Contraptions._ground(scene.map_view, c), {"scale": 0.75, "delay": 0.03 * ((c.x + c.y * 3) % 6), "depth": true})
+
+
+## 되풀이하는 싸움이 처음으로 되감긴다(time_loop.gd): 하얗게 번쩍하는 사이에 모두 처음 자리에 선다. 이 신호는 되감기 바로 앞에 온다
+static func _rewind(fx: Node, scene: Node) -> void:
+	Sfx.play("far_bell")
+	fx.shake(0.45)
+	var layer := CanvasLayer.new()
+	layer.layer = 50
+	var veil := ColorRect.new()
+	veil.color = Color(0.82, 0.9, 1.0, 0.92)
+	veil.set_anchors_preset(Control.PRESET_FULL_RECT)
+	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(veil)
+	scene.add_child(layer)
+	var tw := layer.create_tween()
+	tw.tween_interval(0.15)
+	tw.tween_property(veil, "color:a", 0.0, 1.1).set_trans(Tween.TRANS_SINE)
+	tw.tween_callback(layer.queue_free)
+	(func() -> void:
+		scene._refresh()
+		for v: Node in scene.views.values():
+			v.stand_now()).call_deferred()
 
 
 ## 칸이 많으면 n칸 안팎으로 솎는다

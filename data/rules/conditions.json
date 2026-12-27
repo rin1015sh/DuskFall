@@ -5577,6 +5577,33 @@
       "source": "original"
     },
     {
+      "id": "name_taken",
+      "icon": "confusion",
+      "name": {
+        "ko": "이름을 빼앗김",
+        "en": "Name Taken"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "includes": [
+        "incapacitated"
+      ],
+      "notes_ko": "이름을 빼앗겼다(name_theft.gd). 행동할 수 없다. 아군이 보너스 행동 「이름 불러 주기」로 맞는 이야기를 부르면 바로 돌아온다. 아무도 부르지 못해도 3턴이면 풀린다.",
+      "source": "original"
+    },
+    {
+      "id": "name_held",
+      "icon": "roused",
+      "name": {
+        "ko": "되찾은 이름",
+        "en": "Name Reclaimed"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "notes_ko": "이 싸움에서는 이름을 다시 빼앗기지 않는다(name_theft.gd).",
+      "source": "original"
+    },
+    {
       "id": "boss_ward",
       "icon": "covered",
       "name": {
