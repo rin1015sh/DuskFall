@@ -2087,6 +2087,11 @@
               "add"
             ]
           },
+          "salt": {"type": "integer"},
+          "ease": {
+            "type": "integer",
+            "minimum": 0
+          },
           "wobble": {
             "type": "number",
             "minimum": 0

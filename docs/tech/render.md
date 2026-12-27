@@ -223,6 +223,8 @@
   goddess_mesh(올루네 여신) · observatory_mesh(천문관 돔) · gate_mesh(관문 쇠사슬·매달린 집) · march_mesh(온실·빛의 벽) · field_mesh(밀 파도·뒤집힌 배·떨어진 해·새 떼) · ember_mesh(숯나무·벼랑 마차·재 더미) · vale_mesh(다리 위 통행소·갈비뼈 집·뼈 줄).
 - **큰 조각** set_pieces.gd·city_pieces.gd(ruin_build 종류 — 도시·벼랑의 `hanger` 매달린 집 등), deck_view·deck_pieces(발판: tone·legs, `roof_of` 집 지붕 위 발판은 그 집이 열리면 비킨다), 우물 뚫린 바닥 `well` span·gaps.
 - **하늘·물안개** void_sky(절벽 끝 아래 하늘), 폭포·안개.
+- **낭떠러지(2026-12-27)**: `art.void` `cliff`(벼랑 깊이 — 하늘 판 12보다 깊으면 끝이 하늘에 묻힌다)·`deep`(밑동 색)·`mist`(높이 목록). 맵 가장자리가 허공이면 둘레 땅·바위 봉우리도 비우고 만나는 남쪽 변에 암벽을 세운다(surround_void.gd).
+  천연 돌다리 rock_arch.gd: `x0 x1 z0 z1 deck` + `legs`(받침 x)·`foot`·`ends`(두 끝 두께). 동서로만 놓는다. 두 끝은 땅과 1칸쯤 겹쳐 놓는다(땅이 위).
 - **땅 빛깔**(맵 art): `limewash` {재질: [r, g, b, 덮는 정도]} 재질 물들이기, `meadow_look` "wheat"(금빛 이삭)·"ash"(탄 땅 — 풀이 드물다), `surface_tint` {표면: [r, g, b]} 표면 빛깔(얼음 규칙을 쓰는 녹은 유리 흙), `surround` {biome, wall·low·far·floor}로 둘레 나무까지 바꾼다.
 - **구역 빛 대본** `art.moods` [{zone | rect | when, exposure, tint, shadow}] — 서 있는 자리의 빛으로 천천히 옮겨 간다. 티끌 종류 `ember`(떠오르는 불씨).
 

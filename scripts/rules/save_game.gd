@@ -140,7 +140,8 @@ static func restore(world: Dictionary, snap: Dictionary, opts: Dictionary = {}) 
 				c.set(k, _typed(c.get(k), e[k]))
 		var on_errand: bool = not c.dead and c.team == "neutral" and world.get("held_spawns", {}).get(n, {}).has("posts")  # 영입 전 동료는 깃발이 정한 자리에
 		if e.get("cell") is Array and grid.has_creature(c) and not on_errand:
-			grid.move_creature(c, Vector2i(int(e["cell"][0]), int(e["cell"][1])))
+			var at := Vector2i(int(e["cell"][0]), int(e["cell"][1]))
+			grid.move_creature(c, Extras.standable(grid, at) if c.team == "party" else at)  # 일부러 막힌 칸에 앉힌 사람은 그대로
 		c.facing = Vector2i(int(e["facing"][0]), int(e["facing"][1]))
 		for id: String in e.get("resources", {}):
 			if c.resources.has(id):

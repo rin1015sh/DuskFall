@@ -48,9 +48,11 @@ const CAP_SHADE := [0.9, 0.82, 0.3]  # 윗면·앞 턱·그림자 띠 밝기
 const CANOPY_RES := 4
 const CANOPY_SHIFT := Vector2(0.25, 0.2)
 const MeshBuilder := preload("res://scenes/battle/mesh_builder.gd")
+const SurroundVoid := preload("res://scenes/battle/surround_void.gd")
 const WallStyles := preload("res://scenes/battle/wall_styles.gd")
 
 var mv: MapView3D
+var _gap: RefCounted = null  # 가장자리가 허공이면 둘레도 허공(surround_void.gd)
 var _outer := {}  # 솟는 바깥 벽 칸(모양 mix — 북쪽 끝까지 벽만 있고 남쪽이 바닥인 칸): 처음 쓸 때 채움
 var _outer_ready := false
 
@@ -74,6 +76,7 @@ func _build_surround() -> void:
 	var patch_id := String(biome.get("patch", ""))
 	var w := int(opt.get("width", SURROUND_W))
 	mv._play = Rect2(Vector2.ZERO, Vector2(mv.grid.size))
+	_gap = SurroundVoid.new(mv)
 	if mv.natural != null:
 		for c: Vector2i in mv.grid.all_cells():
 			if mv.grid.has_flag(c, "wall") and (c.x == 0 or c.y == 0 or c.x == mv.grid.size.x - 1 or c.y == mv.grid.size.y - 1):
@@ -137,6 +140,8 @@ func _build_surround() -> void:
 		for x in range(-w, mv.grid.size.x + w):
 			if mv.grid.in_bounds(Vector2i(x, y)) and not mv._veil.has(Vector2i(x, y)):
 				continue
+			if _gap.has(Vector2i(x, y)):
+				continue
 			if wr.size() == 4 and not Rect2i(int(wr[0]), int(wr[1]), int(wr[2]), int(wr[3])).grow(w).has_point(Vector2i(x, y)):
 				continue  # 떼어 둔 층 구역 사이의 빈 곳(본 지역 둘레 너머 — 카메라가 닿지 않는다)
 			var ps := []
@@ -152,13 +157,14 @@ func _build_surround() -> void:
 	mi.material_override = mat
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mv.add_child(mi)
+	_gap.cliffs(w, _edge_height)
 	# 막는 띠(경계에서 SURROUND_BAND칸) → 그 너머 드문 나무·바위
 	var dens := float(biome.get("density", 1.0))
 	var dk: RefCounted = DungeonKit.open(DECOR_KIT)
 	for y in range(-w, mv.grid.size.y + w):
 		for x in range(-w, mv.grid.size.x + w):
 			var c := Vector2i(x, y)
-			if mv.grid.in_bounds(c) and not mv._veil.has(c):
+			if mv.grid.in_bounds(c) and not mv._veil.has(c) or _gap.has(c):
 				continue
 			if wr.size() == 4 and not Rect2i(int(wr[0]), int(wr[1]), int(wr[2]), int(wr[3])).grow(w).has_point(c):
 				continue  # 떼어 둔 층 구역 옆에는 심지 않는다(나무가 위층 방을 덮는다)
@@ -489,6 +495,8 @@ func _edge_height(pt: Vector2) -> float:
 	if mv.natural != null:
 		return mv.ground_at(q)
 	var c := Vector2i(floori(q.x), floori(q.y))
+	if _gap != null:
+		c = _gap.solid(c)
 	return V.wall_base(mv.grid, c) if mv.grid.has_flag(c, "wall") else float(mv.grid.height(c))
 
 

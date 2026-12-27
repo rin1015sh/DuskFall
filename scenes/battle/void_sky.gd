@@ -1,6 +1,6 @@
 extends RefCounted
 ## 허공에 뜬 맵(2026-12-24 스테이지 개별화): 바닥 그림이 "void"인 칸은 땅을 그리지 않고 발밑에 하늘을 깐다.
-## 맵 `art.void`: {"hi", "mid", "lo": 색, "drift": 구름 빠르기, "sun": [x, y, 반지름], "cliff": 낭떠러지 깊이(떠 있는 땅 대신), "mist": [안개 겹 높이…], "mist_col"}. 규칙(못 지나감)은 칸 플래그 impassable이 정한다.
+## 맵 `art.void`: {"hi", "mid", "lo": 색, "drift": 구름 빠르기, "sun": [x, y, 반지름], "cliff": 낭떠러지 깊이(떠 있는 땅 대신), "mist": [안개 겹 높이…], "mist_col", "deep": 벼랑 밑동 색(곱)}. 규칙(못 지나감)은 칸 플래그 impassable이 정한다.
 
 const SHADER := preload("res://scenes/battle/void_sky.gdshader")
 const MIST := preload("res://scenes/battle/void_mist.gdshader")
@@ -17,6 +17,12 @@ static func cells(table: Dictionary) -> Dictionary:
 		if fl[i] == FLOOR:
 			out[Vector2i(i % w, i / w)] = true
 	return out
+
+
+## 바깥 본 지역(world_rect — 없으면 맵 전체)
+static func rect(mv: Node3D) -> Rect2i:
+	var wr: Array = mv.map.get("world_rect", [])
+	return Rect2i(int(wr[0]), int(wr[1]), int(wr[2]), int(wr[3])) if wr.size() == 4 else Rect2i(Vector2i.ZERO, mv.grid.size)
 
 
 static func build(mv: Node3D) -> void:
@@ -50,7 +56,17 @@ static func build(mv: Node3D) -> void:
 
 ## 낭떠러지 허리에 걸린 안개(허공 칸 위에만): "mist": [높이…] 층마다 한 겹
 static func _mist(mv: Node3D, cfg: Dictionary) -> void:
-	var cs := cells(mv._table)
+	# 허공 둘레 두 칸 안쪽까지(땅 밑이라 가려진다) — 허공 칸에만 깔면 벼랑에 네모난 안개 끝이 보였다. 맵 밖 허공도 덮는다
+	var cs := {}
+	var wr: Rect2i = rect(mv)
+	for c: Vector2i in cells(mv._table):
+		for dy in range(-2, 3):
+			for dx in range(-2, 3):
+				cs[c + Vector2i(dx, dy)] = true
+		for d: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			if not wr.has_point(c + d):
+				for q in 24:
+					cs[c + d * q] = true
 	for k in (cfg["mist"] as Array).size():
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)

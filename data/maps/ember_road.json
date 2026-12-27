@@ -2,85 +2,571 @@
  "schema": "map_v2",
  "id": "ember_road",
  "name": {"ko": "언덕길", "en": "The Hill Road"},
- "note_ko": "황혼낙하 1막 4절(80×80): 잿개울 동쪽에서 바르탄 영지로 오르는 언덕길. 높이 3(길)·4(마차 터)·5(바위 턱·언덕·능선)·6(사이라 바위)·0(협곡 바닥). 전투 3곳 — ambush(재망토 매복: 정면 길·남동 능선 몰래 길·서쪽 언덕 높은 길, 오르기 2곳, 마른 덤불·기름통, 턱 절벽 낙하), wreck(불탄 마차·어둠·늘어진 그림자 — 빛이 해법), wolf_den(절벽 골짜기 — 위에서 내려다봄).",
+ "note_ko": "황혼낙하 1막 4절(112×80): 잿개울 동쪽에서 바르탄 영지로 오르는 언덕길. 높이 3(들머리)·7(길)·8(마차 터·돌다리·섬)·9(바위 턱·언덕·능선)·10(사이라 바위)·12~14(산줄기)·0(협곡 바닥)·허공(남쪽 낭떠러지). 전투 3곳 — ambush(재망토 매복: 정면 길·남동 능선 몰래 길·서쪽 언덕 높은 길, 오르기 2곳, 마른 덤불·기름통, 턱 절벽 낙하), wreck(불탄 마차·어둠·늘어진 그림자 — 빛이 해법), wolf_den(절벽 골짜기 — 위에서 내려다봄).",
  "size": [162, 80],
  "seed": 4212,
  "light": "bright",
  "layers": [
-  {"type": "fill", "material": "grass", "floor": "ground_grass", "height": 3},
-  {"type": "region", "note_ko": "서쪽 숲 언덕(높이 3) — 매복 바위 뒤로 이어지는 높은 길", "points": [[0, 0], [40, 0], [44, 20], [36, 28], [30, 38], [24, 50], [0, 54]], "height": 5, "wobble": 2.0, "material": "grass", "floor": "ground_grass", "edge": "slope", "run": 2},
-  {"type": "region", "note_ko": "북동 출구 고원(높이 2)", "points": [[54, 0], [80, 0], [80, 16], [68, 12], [58, 8]], "height": 4, "wobble": 1.5, "material": "grass", "floor": "ground_grass", "edge": "slope", "run": 2},
-  {"type": "region", "note_ko": "남동 능선(높이 3) — 몰래 가는 뒷길", "points": [[28, 66], [38, 56], [48, 50], [54, 46], [62, 54], [52, 66], [38, 72], [28, 72]], "height": 5, "wobble": 2.0, "material": "grass", "floor": "ground_rock", "edge": "slope", "run": 2},
-  {"type": "region", "note_ko": "늑대 굴 골짜기(높이 1 — 언덕 안 움푹, 둘레는 절벽)", "points": [[4, 20], [18, 16], [26, 24], [24, 36], [14, 42], [4, 38]], "height": 3, "wobble": 1.2, "material": "earth", "floor": "ground_hardpan", "edge": "cliff"},
-  {"type": "region", "note_ko": "북서 바위 턱(높이 3, 길 쪽 절벽 — 기사 둘)", "points": [[30, 40], [36, 34], [42, 35], [38, 41], [32, 45]], "height": 5, "wobble": 0.6, "material": "stone", "floor": "ground_rock", "edge": "cliff", "climb": [[31, 43]]},
-  {"type": "region", "note_ko": "남동 바위 턱(높이 3, 길 쪽 절벽 — 기사 둘, 남쪽 능선과 이어짐)", "points": [[43, 45], [48, 39], [54, 41], [54, 47], [46, 50]], "height": 5, "wobble": 0.6, "material": "stone", "floor": "ground_rock", "edge": "cliff", "climb": [[44, 47]]},
-  {"type": "region", "note_ko": "북쪽 큰 바위(높이 4 — 사이라, 뒤 언덕과 한 단 차이로 이어짐)", "points": [[33, 29], [40, 25], [47, 28], [44, 33], [37, 34]], "height": 6, "wobble": 0.5, "material": "stone", "floor": "ground_rock", "edge": "cliff"},
-  {"type": "region", "note_ko": "불탄 마차 행렬 터(높이 2, 재)", "points": [[58, 20], [68, 15], [78, 18], [78, 32], [62, 32]], "height": 4, "wobble": 1.5, "material": "burnt_ground", "floor": "ground_ash", "edge": "slope", "run": 2},
-  {"type": "wall", "note_ko": "맵 테두리", "points": [[0, 0], [79, 0], [79, 79], [0, 79], [0, 0]]},
-  {"type": "path", "note_ko": "언덕길: 잿개울(남서) → 매복 협로 → 바르탄 영지(북동)", "points": [[3, 78], [10, 71], [18, 64], [26, 56], [33, 48], [39, 41], [45, 34], [52, 27], [60, 20], [68, 13], [76, 8], [78, 7]], "width": 3, "material": "earth", "floor": "floor_dirt"},
-  {"type": "path", "note_ko": "늑대 굴로 내려가는 갈래길", "points": [[16, 66], [15, 58], [14, 50], [13, 43], [12, 37]], "width": 2, "material": "earth", "floor": "ground_hardpan"},
-  {"type": "path", "note_ko": "남동 능선 몰래 길(뒤에서 남동 바위 턱으로)", "points": [[14, 72], [24, 70], [34, 66], [42, 60], [48, 54], [50, 49]], "width": 1.5, "material": "earth", "floor": "ground_hardpan"},
-  {"type": "path", "note_ko": "서쪽 언덕 높은 길(사이라 바위 뒤로)", "points": [[20, 58], [22, 48], [26, 38], [30, 30], [35, 29]], "width": 1.5, "material": "earth", "floor": "ground_hardpan"},
-  {"type": "path", "note_ko": "불탄 마차 터로 가는 수레 자국", "points": [[58, 22], [64, 24], [70, 25]], "width": 2, "material": "burnt_ground", "floor": "ground_ash"},
-  {"type": "region", "note_ko": "협로 마른 덤불(불이 붙는다)", "points": [[35, 42], [40, 37], [46, 38], [43, 44], [38, 47]], "material": "brush", "floor": "ground_grass", "edge": "none"},
-  {"type": "region", "note_ko": "[불씨] 협곡 바닥(높이 0 절벽)", "points": [[24, 75], [40, 78], [62, 78], [72, 72], [77, 58], [78, 34], [58, 34], [63, 42], [62, 56], [54, 68], [42, 73.5], [24, 74]], "height": 0, "wobble": 1.0, "material": "earth", "floor": "ground_ash", "edge": "cliff"},
-  {"type": "path", "note_ko": "[불씨] 협곡으로 내려가는 길", "points": [[8, 73], [14, 75], [20, 76], [27, 76], [34, 76.4]], "width": 2.4, "material": "earth", "floor": "ground_hardpan"},
-  {"type": "light", "note_ko": "마차 밑 그늘(그림자가 숨는 곳 — 빛을 들고 가면 드러난다)", "points": [[63, 20], [67, 19], [68, 23], [64, 24]], "light": "dim"},
-  {"type": "light", "note_ko": "마차 밑 그늘 2", "points": [[69, 21], [73, 21], [73, 25], [69, 25]], "light": "dim"},
-  {"type": "light", "note_ko": "마차 밑 그늘 3", "points": [[71, 24], [76, 24], [76, 28], [72, 28]], "light": "dim"},
-  {"type": "light", "note_ko": "마차 밑 그늘 4", "points": [[65, 27], [70, 27], [70, 31], [65, 31]], "light": "dim"},
-  {"type": "light", "note_ko": "남동 능선 뒷길 — 바위 그늘", "points": [[14, 70], [34, 64], [44, 56], [52, 48], [56, 52], [44, 62], [30, 70], [14, 75]], "light": "dim"},
-  {"type": "light", "note_ko": "늑대 굴 골짜기 그늘", "points": [[4, 20], [18, 16], [26, 24], [24, 36], [14, 42], [4, 38]], "light": "dim"},
-  {"type": "light", "note_ko": "[불씨] 협곡 그늘", "points": [[24, 75], [40, 78], [62, 78], [72, 72], [77, 58], [78, 34], [58, 34], [63, 42], [62, 56], [54, 68], [42, 73.5], [24, 74]], "light": "dim"},
-  {"type": "flags", "note_ko": "[불씨] 층 구역 띠(본 지역 밖)", "points": [[80, 0], [162, 0], [162, 80], [80, 80]], "flags": ["wall"]},
-  {"type": "flags", "note_ko": "[불씨] 굴 자리", "points": [[126, 2], [160, 2], [160, 24], [126, 24]], "flags": ["wall"], "remove": true},
-  {"type": "region", "note_ko": "[불씨] 굴 바위 덩이", "points": [[126, 2], [160, 2], [160, 24], [126, 24]], "height": 5, "wobble": 0, "edge": "none", "material": "stone", "floor": "ground_rock"},
-  {"type": "flags", "note_ko": "[불씨] 굴 바위", "points": [[126, 2], [160, 2], [160, 24], [126, 24]], "flags": ["impassable", "blocks_sight"]},
-  {"type": "region", "note_ko": "[불씨] 굴 방", "points": [[128, 14], [135, 12], [138, 17], [134, 21], [128, 20]], "height": 2, "wobble": 0, "edge": "none", "material": "stone", "floor": "street_gravel"},
-  {"type": "flags", "note_ko": "[불씨] 굴 방", "points": [[128, 14], [135, 12], [138, 17], [134, 21], [128, 20]], "flags": ["impassable", "blocks_sight"], "remove": true},
-  {"type": "region", "note_ko": "[불씨] 굴 방", "points": [[135, 14], [141, 10], [144, 13], [138, 18]], "height": 2, "wobble": 0, "edge": "none", "material": "stone", "floor": "street_gravel"},
-  {"type": "flags", "note_ko": "[불씨] 굴 방", "points": [[135, 14], [141, 10], [144, 13], [138, 18]], "flags": ["impassable", "blocks_sight"], "remove": true},
-  {"type": "region", "note_ko": "[불씨] 굴 방", "points": [[140, 5], [149, 4], [151, 11], [146, 15], [140, 13]], "height": 2, "wobble": 0, "edge": "none", "material": "stone", "floor": "street_gravel"},
-  {"type": "flags", "note_ko": "[불씨] 굴 방", "points": [[140, 5], [149, 4], [151, 11], [146, 15], [140, 13]], "flags": ["impassable", "blocks_sight"], "remove": true},
-  {"type": "region", "note_ko": "[불씨] 굴 방", "points": [[148, 9], [155, 11], [158, 16], [154, 20], [148, 17]], "height": 2, "wobble": 0, "edge": "none", "material": "stone", "floor": "street_gravel"},
-  {"type": "flags", "note_ko": "[불씨] 굴 방", "points": [[148, 9], [155, 11], [158, 16], [154, 20], [148, 17]], "flags": ["impassable", "blocks_sight"], "remove": true},
-  {"type": "light", "note_ko": "[불씨] 굴 어둠", "points": [[126, 2], [160, 2], [160, 24], [126, 24]], "light": "dark"},
-  {"type": "scatter", "note_ko": "서쪽 언덕 소나무 숲(굴 북쪽)", "points": [[0, 0], [40, 0], [42, 13], [0, 13]], "props": [["tree_pine", 3, "dead"], ["tree_burning", 4, "charred"], ["tree_broadleaf", 1, "bare"]], "density": 0.5, "min_gap": 2, "block": true, "avoid_floors": ["street_gravel"]},
-  {"type": "scatter", "note_ko": "서쪽 언덕 소나무 숲(굴 동쪽)", "points": [[28, 13], [42, 13], [40, 22], [34, 27], [29, 24]], "props": [["tree_pine", 3, "dead"], ["tree_burning", 4, "charred"], ["tree_broadleaf", 1, "bare"]], "density": 0.5, "min_gap": 2, "block": true, "avoid_floors": ["street_gravel"]},
-  {"type": "scatter", "note_ko": "서쪽 언덕 소나무 숲(굴 남쪽)", "points": [[0, 45], [12, 46], [22, 47], [21, 52], [0, 53]], "props": [["tree_pine", 3, "dead"], ["tree_burning", 4, "charred"], ["tree_broadleaf", 1, "bare"]], "density": 0.5, "min_gap": 2, "block": true, "avoid_floors": ["street_gravel"]},
-  {"type": "scatter", "note_ko": "남동 능선 듬성한 소나무(뒷길 가림)", "points": [[30, 66], [40, 58], [50, 52], [60, 54], [52, 64], [40, 70]], "props": [["tree_pine", 3, "dead"], ["tree_burning", 4, "charred"], ["rock_basalt", 2, "scorched"]], "density": 0.18, "min_gap": 3, "block": true, "avoid_floors": ["street_gravel"]},
-  {"type": "scatter", "note_ko": "남쪽 들 숲", "points": [[0, 58], [24, 56], [26, 78], [0, 78]], "props": [["tree_burning", 3, "charred"], ["tree_broadleaf", 1, "bare"], ["tree_pine", 3, "dead"]], "density": 0.35, "min_gap": 2, "block": true, "avoid_floors": ["street_gravel"]},
-  {"type": "scatter", "note_ko": "동쪽 들 숲", "points": [[60, 36], [79, 34], [79, 79], [56, 79], [64, 60]], "props": [["tree_burning", 3, "charred"], ["tree_broadleaf", 1, "bare"], ["tree_pine", 3, "dead"]], "density": 0.32, "min_gap": 2, "block": true, "avoid_floors": ["ground_ash", "street_gravel"]},
-  {"type": "scatter", "note_ko": "들판 덤불·바위", "props": [["stump", 2, "burnt"], ["grass_tall", 3, "dry"], ["rock", 1, "medium_a"], ["stump", 1, "a"]], "density": 0.03, "min_gap": 1, "avoid_floors": ["street_gravel"]},
-  {"type": "scatter", "note_ko": "마차 터 재·그을음", "props": [["scorch", 3, "a"], ["scorch_mark", 3, "b"], ["drift", 3, "ash"], ["ash_pile", 2, "ash"], ["debris_wood", 2, "splinters"], ["burnt_furniture", 1, "table"], ["bones", 1, "scatter_a"], ["broken_weapon", 1, "pile"]], "density": 0.12, "min_gap": 1, "block": false, "points": [[58, 20], [68, 15], [78, 18], [78, 32], [62, 32]], "avoid_floors": ["floor_cobble", "floor_dirt", "ground_hardpan", "street_gravel"]},
-  {"type": "scatter", "note_ko": "마차 터 탄 나무", "props": [["tree_burning", 2, "charred"], ["stump", 2, "burnt"], ["log", 2, "burnt"]], "density": 0.03, "min_gap": 3, "block": true, "points": [[58, 14], [70, 10], [79, 12], [79, 34], [60, 34]], "avoid_floors": ["floor_cobble", "floor_dirt", "ground_hardpan", "street_gravel"]},
-  {"type": "scatter", "note_ko": "늑대 굴 뼈·털", "props": [["bones", 3, "scatter_a"], ["bones", 2, "scatter_b"], ["bones", 2, "crossed"], ["drag_marks", 2, "a"], ["straw_scatter", 2, "a"], ["skull", 1, "single"], ["pelt_rug", 1, "wolf"]], "density": 0.08, "min_gap": 1, "block": false, "points": [[4, 20], [18, 16], [26, 24], [24, 36], [14, 42], [4, 38]], "avoid_floors": ["street_gravel"]},
-  {"type": "scatter", "note_ko": "서쪽 언덕 숲 바닥", "props": [["fallen_leaves", 4, "autumn"], ["roots", 1, "a"]], "density": 0.07, "min_gap": 1, "block": false, "points": [[0, 0], [40, 0], [44, 20], [36, 28], [30, 38], [24, 50], [0, 54]], "avoid_floors": ["floor_cobble", "floor_dirt", "ground_hardpan", "street_gravel"]},
-  {"type": "scatter", "note_ko": "서쪽 언덕 쓰러진 나무·바위", "props": [["log", 2, "burnt"], ["rock_basalt", 2, "scorched"], ["stump", 1, "mossy"]], "density": 0.012, "min_gap": 4, "block": true, "points": [[0, 0], [40, 0], [44, 20], [36, 28], [30, 38], [24, 50], [0, 54]], "avoid_floors": ["floor_cobble", "floor_dirt", "ground_hardpan", "street_gravel"]},
-  {"type": "scatter", "note_ko": "들 마른 풀·들꽃", "props": [["grass_tall", 4, "dry"], ["weeds", 3, "tuft_dry"], ["gravel", 2, "sparse"], ["fallen_leaves", 2, "scatter"], ["rock", 1, "small_a"]], "density": 0.06, "min_gap": 1, "block": false, "avoid_floors": ["floor_cobble", "floor_dirt", "ground_hardpan", "street_gravel"]},
-  {"type": "scatter", "note_ko": "능선 바위", "props": [["rock", 2, "medium_a"], ["rock_basalt", 2, "scorched"], ["stump", 2, "burnt"]], "density": 0.03, "min_gap": 3, "block": true, "points": [[28, 66], [38, 56], [48, 50], [54, 46], [62, 54], [52, 66], [38, 72], [28, 72]], "avoid_floors": ["floor_cobble", "floor_dirt", "ground_hardpan", "street_gravel"]},
-  {"type": "scatter", "note_ko": "[불씨] 협곡 잔해", "props": [["debris_wood", 3, "splinters"], ["debris_wood", 2, "planks"], ["bones", 2, "scatter_a"], ["ash_pile", 3, "ash"], ["rubble", 2, "scatter"], ["glow_crack", 2, "red"], ["drift", 3, "ash"]], "density": 0.06, "min_gap": 1, "block": false, "points": [[24, 75], [40, 78], [62, 78], [72, 72], [77, 58], [78, 34], [58, 34], [63, 42], [62, 56], [54, 68], [42, 73.5], [24, 74]]},
-  {"type": "scatter", "note_ko": "[불씨] 협곡 바위", "props": [["rock_basalt", 2, "scorched"], ["boulder_mossy", 1, "b"], ["stump", 2, "burnt"], ["tree_burning", 2, "charred"]], "density": 0.02, "min_gap": 4, "block": true, "points": [[24, 75], [40, 78], [62, 78], [72, 72], [77, 58], [78, 34], [58, 34], [63, 42], [62, 56], [54, 68], [42, 73.5], [24, 74]]},
-  {"type": "flags", "note_ko": "[불씨] 굴 입구 치움", "points": [[63, 35], [66, 35], [66, 37], [63, 37]], "flags": ["impassable"], "remove": true},
-  {"type": "flags", "note_ko": "[불씨] 굴 입구 치움", "points": [[74, 12], [77, 12], [77, 14], [74, 14]], "flags": ["impassable"], "remove": true},
-  {"type": "flags", "note_ko": "[불씨] 굴 입구 치움", "points": [[73, 37], [76, 37], [76, 39], [73, 39]], "flags": ["impassable"], "remove": true},
-  {"type": "flags", "note_ko": "[불씨] 굴 입구 치움", "points": [[17, 19], [20, 19], [20, 21], [17, 21]], "flags": ["impassable"], "remove": true},
-  {"type": "flags", "note_ko": "[불씨] 굴 입구 치움", "points": [[130, 17], [131, 17], [131, 19], [130, 19]], "flags": ["impassable"], "remove": true},
-  {"type": "flags", "note_ko": "[불씨] 굴 입구 치움", "points": [[46, 12], [49, 12], [49, 14], [46, 14]], "flags": ["impassable"], "remove": true},
-  {"type": "flags", "note_ko": "[불씨] 굴 입구 치움", "points": [[156, 14], [157, 14], [157, 16], [156, 16]], "flags": ["impassable"], "remove": true},
-  {"type": "path", "note_ko": "[천 계단] 수도원 가는 옛 돌길", "points": [[61, 19], [58.5, 15], [57, 9], [57, 0.5]], "width": 2.2, "material": "stone", "floor": "floor_cobble"},
-  {"type": "flags", "note_ko": "[숯굽는 숲] 길 치움", "points": [[24, 1], [29, 1], [31, 14], [31, 36], [27, 36], [27, 14]], "flags": ["impassable"], "remove": true},
-  {"type": "path", "note_ko": "[숯굽는 숲] 북쪽으로 가는 숯쟁이 길", "points": [[26, 1], [28, 12], [29, 24], [29, 34]], "width": 2.2, "material": "earth", "floor": "floor_dirt"}
+  {"type": "fill", "material": "grass", "floor": "ground_grass", "height": 7, "salt": 0},
+  {
+   "type": "region",
+   "note_ko": "[벼랑] 들머리 골짜기(낮은 땅 — 길이 여기서부터 오른다)",
+   "points": [[0, 64], [12, 63], [19, 65], [27, 69], [29, 80], [0, 80]],
+   "height": 3,
+   "wobble": 1.0,
+   "material": "grass",
+   "floor": "ground_grass",
+   "edge": "slope",
+   "run": 2,
+   "salt": 301
+  },
+  {
+   "type": "region",
+   "note_ko": "[벼랑] 서쪽 언덕 남쪽 자락",
+   "points": [[0, 46], [17, 46], [18, 52], [14, 57], [9, 63], [0, 66]],
+   "height": 9,
+   "wobble": 1.0,
+   "material": "grass",
+   "floor": "ground_grass",
+   "edge": "cliff",
+   "salt": 302
+  },
+  {
+   "type": "region",
+   "note_ko": "[벼랑] 남동 능선 남쪽 자락",
+   "points": [[28, 68], [32, 64], [44, 58], [54, 53], [59, 53], [60, 62], [52, 69], [40, 74], [29, 74]],
+   "height": 9,
+   "wobble": 1.4,
+   "material": "stone",
+   "floor": "ground_rock",
+   "edge": "cliff",
+   "salt": 303
+  },
+  {
+   "type": "region",
+   "note_ko": "서쪽 숲 언덕(높이 3) — 매복 바위 뒤로 이어지는 높은 길",
+   "points": [[0, 0], [40, 0], [44, 20], [36, 28], [30, 38], [24, 50], [0, 54]],
+   "height": 9,
+   "wobble": 2.0,
+   "material": "grass",
+   "floor": "ground_grass",
+   "edge": "slope",
+   "run": 2,
+   "salt": 1
+  },
+  {
+   "type": "region",
+   "note_ko": "북동 출구 고원(높이 2)",
+   "points": [[54, 0], [80, 0], [80, 16], [68, 12], [58, 8]],
+   "height": 8,
+   "wobble": 1.5,
+   "material": "grass",
+   "floor": "ground_grass",
+   "edge": "slope",
+   "run": 2,
+   "salt": 2
+  },
+  {
+   "type": "region",
+   "note_ko": "[벼랑] 숯쟁이 야영 턱",
+   "points": [[22, 61.5], [28, 60], [30, 64], [27, 68], [20, 67]],
+   "height": 5,
+   "wobble": 0.4,
+   "material": "grass",
+   "floor": "ground_grass",
+   "edge": "none",
+   "salt": 306
+  },
+  {
+   "type": "region",
+   "note_ko": "남동 능선(높이 3) — 몰래 가는 뒷길",
+   "points": [[28, 66], [38, 56], [48, 50], [54, 46], [62, 54], [52, 66], [38, 72], [28, 72]],
+   "height": 9,
+   "wobble": 2.0,
+   "material": "grass",
+   "floor": "ground_rock",
+   "edge": "slope",
+   "run": 2,
+   "salt": 3
+  },
+  {
+   "type": "region",
+   "note_ko": "늑대 굴 골짜기(높이 1 — 언덕 안 움푹, 둘레는 절벽)",
+   "points": [[4, 20], [18, 16], [26, 24], [24, 36], [14, 42], [4, 38]],
+   "height": 7,
+   "wobble": 1.2,
+   "material": "earth",
+   "floor": "ground_hardpan",
+   "edge": "cliff",
+   "salt": 4
+  },
+  {
+   "type": "region",
+   "note_ko": "북서 바위 턱(높이 3, 길 쪽 절벽 — 기사 둘)",
+   "points": [[30, 40], [36, 34], [42, 35], [38, 41], [32, 45]],
+   "height": 9,
+   "wobble": 0.6,
+   "material": "stone",
+   "floor": "ground_rock",
+   "edge": "cliff",
+   "climb": [[31, 43]],
+   "salt": 5
+  },
+  {
+   "type": "region",
+   "note_ko": "남동 바위 턱(높이 3, 길 쪽 절벽 — 기사 둘, 남쪽 능선과 이어짐)",
+   "points": [[43, 45], [48, 39], [54, 41], [54, 47], [46, 50]],
+   "height": 9,
+   "wobble": 0.6,
+   "material": "stone",
+   "floor": "ground_rock",
+   "edge": "cliff",
+   "climb": [[44, 47]],
+   "salt": 6
+  },
+  {
+   "type": "region",
+   "note_ko": "북쪽 큰 바위(높이 4 — 사이라, 뒤 언덕과 한 단 차이로 이어짐)",
+   "points": [[33, 29], [40, 25], [47, 28], [44, 33], [37, 34]],
+   "height": 10,
+   "wobble": 0.5,
+   "material": "stone",
+   "floor": "ground_rock",
+   "edge": "cliff",
+   "salt": 7
+  },
+  {
+   "type": "region",
+   "note_ko": "불탄 마차 행렬 터(높이 2, 재)",
+   "points": [[58, 20], [68, 15], [78, 18], [78, 32], [62, 32]],
+   "height": 8,
+   "wobble": 1.5,
+   "material": "burnt_ground",
+   "floor": "ground_ash",
+   "edge": "slope",
+   "run": 2,
+   "salt": 8
+  },
+  {
+   "type": "region",
+   "note_ko": "[벼랑] 서쪽 산줄기 윗단",
+   "points": [[0, 0], [24, 0], [23, 8], [16, 12], [8, 12], [4, 17], [0, 20]],
+   "height": 12,
+   "wobble": 1.5,
+   "material": "earth",
+   "floor": "ground_rock",
+   "edge": "cliff",
+   "salt": 313
+  },
+  {
+   "type": "region",
+   "note_ko": "[벼랑] 협로 북쪽 산줄기",
+   "points": [[32, 0], [53, 0], [54, 8], [49, 11.4], [45, 11.4], [41, 14], [34, 12]],
+   "height": 11,
+   "wobble": 1.5,
+   "material": "earth",
+   "floor": "ground_rock",
+   "edge": "cliff",
+   "salt": 314
+  },
+  {"type": "flags", "note_ko": "[벼랑] 산줄기 봉우리(못 오름)", "points": [[0, 0], [22, 0], [21, 6], [15, 10], [7, 10], [3, 14], [0, 16]], "flags": ["wall"], "salt": 315},
+  {"type": "flags", "note_ko": "[벼랑] 산줄기 봉우리(못 오름)", "points": [[35, 0], [51, 0], [51, 5], [47, 8], [41, 9], [37, 8]], "flags": ["wall"], "salt": 316},
+  {"type": "wall", "note_ko": "맵 테두리", "points": [[0, 0], [111, 0], [111, 79], [0, 79], [0, 0]], "salt": 9},
+  {
+   "type": "path",
+   "note_ko": "언덕길: 잿개울(남서) → 매복 협로 → 바르탄 영지(북동)",
+   "points": [[3, 78], [10, 71], [18, 64], [26, 56], [33, 48], [39, 41], [45, 34], [52, 27], [60, 20], [68, 13], [75, 9.4], [79, 9.4]],
+   "width": 3,
+   "material": "earth",
+   "floor": "floor_dirt",
+   "salt": 10
+  },
+  {"type": "path", "note_ko": "늑대 굴로 내려가는 갈래길", "points": [[13, 69], [15, 58], [14, 50], [13, 43], [12, 37]], "width": 2, "material": "earth", "floor": "ground_hardpan", "salt": 11, "ease": 4},
+  {
+   "type": "path",
+   "note_ko": "남동 능선 몰래 길(뒤에서 남동 바위 턱으로)",
+   "points": [[14, 72], [23, 70.5], [30, 68], [38, 63], [46, 59], [50, 54], [50, 49]],
+   "width": 1.5,
+   "material": "earth",
+   "floor": "ground_hardpan",
+   "salt": 12,
+   "ease": 4
+  },
+  {"type": "path", "note_ko": "서쪽 언덕 높은 길(사이라 바위 뒤로)", "points": [[20, 58], [22, 48], [26, 38], [30, 30], [35, 29]], "width": 1.5, "material": "earth", "floor": "ground_hardpan", "salt": 13},
+  {"type": "path", "note_ko": "불탄 마차 터로 가는 수레 자국", "points": [[58, 22], [64, 24], [70, 25]], "width": 2, "material": "burnt_ground", "floor": "ground_ash", "salt": 14},
+  {"type": "region", "note_ko": "협로 마른 덤불(불이 붙는다)", "points": [[35, 42], [40, 37], [46, 38], [43, 44], [38, 47]], "material": "brush", "floor": "ground_grass", "edge": "none", "salt": 15},
+  {"type": "path", "note_ko": "[벼랑] 능선 → 높은 돌다리", "points": [[46, 59], [51, 60.5], [58, 61]], "width": 2, "material": "earth", "floor": "ground_hardpan", "salt": 324},
+  {
+   "type": "mask",
+   "note_ko": "[벼랑] 낭떠러지·벼랑길·돌다리·칼날 능선·바위 비탈(tools/maps/ember_pass.py가 만든다)",
+   "rows": [
+    "                                                                 AAAAAAAAAAAABBBBBBBBBBBBBBvvvvvvvvvvvvAAAABBBBB",
+    "                                                                 AAAAAAAAAAAABBBBBBBBBBBBBBAvvvvvvvvvvvAAAABBBBB",
+    "                                                                 AAAAAAAAAAAAAAAABBBBBBBBBBAvvvvvvvvvvvAAAABBBBB",
+    "                                                                  AAAAAAAAAAAAAAAAAAABAAAAAvvvvvvvvvvvvAAAABBBBB",
+    "                                                                     AAAA    AAAAAAAAAAAAAvvvvvvvvvvvvvAAAABBBBB",
+    "                                                                             AAAAAAAAAAAAAvvvvvvvvvvvvvAAAABBBBB",
+    "                                                                              AAAAAAAAAAAAvvvvvvvvvvvvvCAAAABBBB",
+    "                                                                         D DDDDDAAAAAAAAAvvvvvvvvvvvvvvCCAAAAAAA",
+    "                                                                        DDDDDDDDDDDAAAAAAvvvvvvvvvvvvvvCCAAAAAAA",
+    "                                                                        DDDDDDDDDDDDDDAAvvvvvvvvvvvvvvvCCCAAAAAA",
+    "                                                                         DDDDDDDDDDDDDDDvvvvvvvvvvvvvvvCCCCAAAAA",
+    "                                                                              vv vDDDDDDDvvvvvvvvvvvvvvCCCCCCCCC",
+    "                                                                                 vvvDDDDDDvvvvvvvvvvvvvvCCCCCCCC",
+    "                                                                                 vvvvvvDDDDvvvvvvvvvvvvvCCCCCCCC",
+    "                                                                                vvvvvvvvDDDDvvvvvvvvvvvvCCCCCCCC",
+    "                                                                                vvvvvvvvvDDDDUUUUUUUUUUCCCCCCCCC",
+    "                                                                                vvvvvvvvvvDDDUUUUUUUUUCCCCCCCCCC",
+    "                                                                                vvvvvvvvvvvDDUUUUUUUUCCCCCCCCCCC",
+    "                                                                                 vvvvvvvvvvvvvvvvvvvvCCCCCCCCCCC",
+    "                                                                                 vvvvvvvvvvvvvvvvvvvvCCCECCCCCCC",
+    "                                                                                 vvvvvvvvvvvvvvvvvvvvvCEEECCCCCC",
+    "                                                                                 vvvvvvvvvvvvvvvvvvvvvEEECCCCCCC",
+    "                                                                                   vvvvvvvvvvvvvvvvvvFFECCCCCCCC",
+    "                                                                                  vvvvvvvvvvvvvvvvvvvFFFvvCCCCCC",
+    "                                                                                  vvvvvvvvvvvvvvvvvvFFFvvvCCCCvv",
+    "                                                                                  vvvvvvvvvvvvvvvvvFFFvvvvvvvvvv",
+    "                                                                                 vvvvvvvvvvvvvvvvFFFFvvvvvvvvvvv",
+    "                                                                                 vvvvvvvvvvvvvvvFFFFFvvvvvvvvvvv",
+    "                                                                                 vvvvvvvvvvvvvvFFFFFvvvvvvvvvvvv",
+    "                                                                                vvvvvvvvvvvvvvFFFFvvvvvvvvvvvvvv",
+    "                                                                                vvvvvvvvvvvvvFFFFvvvvvvvvvvvvvvv",
+    "                                                                                vvvvvvvvvvvvFFFFvvvvvvvvvvvvvvvv",
+    "                                                                              vvvvvvvvvvvvvFFFFvvvvvvvvvvvvvvvvv",
+    "                                                          G        GGG    GG   vvvvvvvvvvvEEFFvvvvvvvvvvvvvvvvvv",
+    "                                                          GGGGGGGGGGGGGGGGGGGGG vvvvvvvvvEEEEvvvvvvvvvvvvvvvvvvv",
+    "                                                          GGGGGGGGGGGGGGGGGGGG vvvvvvvvvvEEEvvvvvvvvvvvvvvvvvvvv",
+    "                                                          GGGGGGGGGGGGGGGGGGGGvvvvvvvvEEEEEEvvvvvvvvvvvvvvvvvvvv",
+    "                                                        GGGGGGGGGGGGGGGGGGGGGGvvvvvvvHHEEEEEvvvvvvvvvvvvvvvvvvvv",
+    "                                                       GGGGGGGGGGGGGGGGGGGGGGGvvvvvIIHHEEvEEEvvvvvvvvvvvvvvvvvvv",
+    "                                                       GGGGGGGGGGGGGGGGGGGGGGGvvvvvJIIHvvvEEEvvvvvvvvvvvvvvvvvvv",
+    "                                                       GGGGGGGGGGGGGGGGGGGGGGGvvvvJJJIvvvvvEEEvvvvvvvvvvvvvvvvvv",
+    "                                                       GGGGGGGGGGGGGGGGGGGGGGGvvvKKJJvvvvvvEEEvvvvvvvvvvvvvvvvvv",
+    "                                                       GGGGGGGGGGGGGGGGGGGGGGGvvLLKKvvvvvvvEEEvvvvvvvvvvvvvvvvvv",
+    "                                                       EGGGGGGGGGGGGGGGGGGGGGGvvLLLvvvvvvvvEEEvvvvvvvvvvvvvvvvvv",
+    "                                                       EEGGGGEGGGGGGGGGGGGGGGGGMMMvvvvvvvvFEEvvvvvvvvvvvvvvvvvvv",
+    "                                                       EEGEEEEGGGGGGGGGGGGGGGGNOMvvvvvvvvvFFFvvvvvvvvvvvvvvvvvvv",
+    "                                                       EEEE EEGGGGGGGGGGGNNNNNNOOvvvvvvvvFFFvvvvvvvvvvvvvvvvvvvv",
+    "                                                            EEGGGGGGGGGGGNNNNNNvvvvvvvvvFFFvvvvvvvvvvvvvvvvvvvvv",
+    "                                                            EEGGGGGGGGGGGGGGGGvvvvvvvvvvFFvvvvvvvvvvvvvvvvvvvvvv",
+    "                                                            EEGGGGGGGGGGGGGGGGvvvvvvvvvFFFvvvvvvvvvvvvvvvvvvvvvv",
+    "                                                            EEGGGGGGGGGGGGGGGGvvvvvvvvEFFvvvvvvvvvvvvvvvvvvvvvvv",
+    "                                                            EEGGGGGGGGGGGGGGGvvvvvvvvEEEvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                                                            EEGGGGGGGGGGGGGGvvvvvvvEEEEvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                                                            EEGGGGGGGGGGGGGGvvvvvvEEEEvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                                                           EEEGGGGGGGGGGGGGvvvvvvvEEEEvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                                                           EEPGGGGGGGGGGGGvvvvCCCEEEEvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                                                          EEEPGGGGGGGGGGGGvvvCCCEEEECCvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                                                          EEPGGGGGGvvvvvvvvvCCCCEEECCCvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                                                         EEEPGGGGGvvvvvvvvvCCCCCCCCCCCCvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                                                         EEPPPvvvvvvvvvvvvvCCCCCCCCCCCCvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                                                        EEEEEEUUUUUUUUUUUUCCCCCCCCCCCCCvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                                                        EEEEEUUUUUUUUUUUUUCCCCCCCCCCCCCCvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                                                       EEEPPPvvvvvvvvvvvvvvCCCCCCQQQCCCCvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                                                       EERRPvvvvvvvvvvvvvvvCCCCCQQQQQCCvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                                                     EEEERRRvvvvvvvvvvvvvvvCCCCCQQQQQCCvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                                                    EEEERRRvvvvvvvvvvvvvvvvvCCCCCQQCCCCvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                                                 EEEEEERRRvvvvvvvvvvvvvvvvvvvvCCCCvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                                               EEEEEEERRRvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                                             EEEEEEEERRRRvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                                        EEEEEEEEEEERRRRRvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                                       EEEEEEEEEEERRRRRvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                                   EEEEEEEEEEEEEERRRRRvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                                  EEEEEEEEEEEEESSRRRvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                               EEEEEEEEEEEESSSSSSSvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                 TT       TTTTTEEEEEEEEESSSSSSSSvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                 TTTTTTTTTTTTTTTTTSSSSSSSSSSSvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                 TTTTTTTTTTTTTTTTSSSSSSSSSSvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                      T  vvvvvvvvvSSSSSSvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                        vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "                        vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
+   ],
+   "legend": {
+    "v": {"material": "stone", "floor": "void", "height": 0, "clear": true, "flags": ["impassable"]},
+    "A": {"material": "stone", "floor": "ground_rock", "height": 12, "clear": true},
+    "B": {"material": "earth", "floor": "ground_rock", "height": 14, "clear": true, "flags": ["wall"]},
+    "C": {"material": "grass", "floor": "ground_grass", "height": 8, "clear": true},
+    "D": {"material": "earth", "floor": "floor_dirt", "height": 8, "clear": true},
+    "E": {"material": "stone", "floor": "ground_rock", "height": 8, "clear": true},
+    "F": {"material": "stone", "floor": "ground_rock", "height": 9, "clear": true},
+    "G": {"material": "earth", "floor": "ground_ash", "height": 0, "clear": true},
+    "H": {"material": "stone", "floor": "ground_rock", "height": 7, "clear": true},
+    "I": {"material": "stone", "floor": "ground_rock", "height": 6, "clear": true},
+    "J": {"material": "stone", "floor": "ground_rock", "height": 5, "clear": true},
+    "K": {"material": "stone", "floor": "ground_rock", "height": 4, "clear": true},
+    "L": {"material": "stone", "floor": "ground_rock", "height": 3, "clear": true},
+    "M": {"material": "stone", "floor": "ground_rock", "height": 2, "clear": true},
+    "N": {"material": "stone", "floor": "ground_rock", "height": 0, "clear": true},
+    "O": {"material": "stone", "floor": "ground_rock", "height": 1, "clear": true},
+    "P": {"material": "earth", "floor": "ground_hardpan", "height": 0, "clear": true},
+    "Q": {"material": "stone", "floor": "ground_rock", "height": 10, "clear": true},
+    "R": {"material": "earth", "floor": "ground_hardpan", "height": 1, "clear": true},
+    "S": {"material": "earth", "floor": "ground_hardpan", "height": 2, "clear": true},
+    "T": {"material": "earth", "floor": "ground_hardpan", "height": 3, "clear": true},
+    "U": {"material": "stone", "floor": "void", "height": 8, "clear": true}
+   },
+   "salt": 325
+  },
+  {"type": "path", "note_ko": "[벼랑] 다리 건너 바르탄 쪽 길", "points": [[101, 16.5], [105, 16], [111.5, 15]], "width": 3, "material": "earth", "floor": "floor_dirt"},
+  {"type": "light", "note_ko": "마차 밑 그늘(그림자가 숨는 곳 — 빛을 들고 가면 드러난다)", "points": [[63, 20], [67, 19], [68, 23], [64, 24]], "light": "dim", "salt": 18},
+  {"type": "light", "note_ko": "마차 밑 그늘 2", "points": [[69, 21], [73, 21], [73, 25], [69, 25]], "light": "dim", "salt": 19},
+  {"type": "light", "note_ko": "마차 밑 그늘 3", "points": [[71, 24], [76, 24], [76, 28], [72, 28]], "light": "dim", "salt": 20},
+  {"type": "light", "note_ko": "마차 밑 그늘 4", "points": [[65, 27], [70, 27], [70, 31], [65, 31]], "light": "dim", "salt": 21},
+  {"type": "light", "note_ko": "남동 능선 뒷길 — 바위 그늘", "points": [[14, 70], [34, 64], [44, 56], [52, 48], [56, 52], [44, 62], [30, 70], [14, 75]], "light": "dim", "salt": 22},
+  {"type": "light", "note_ko": "늑대 굴 골짜기 그늘", "points": [[4, 20], [18, 16], [26, 24], [24, 36], [14, 42], [4, 38]], "light": "dim", "salt": 23},
+  {"type": "light", "note_ko": "[불씨] 협곡 그늘", "points": [[58, 33.6], [79, 33.6], [79, 51], [74, 58], [60, 59], [62, 50], [62, 45], [55, 45], [55, 38], [58, 38]], "light": "dim", "salt": 24},
+  {"type": "flags", "note_ko": "[불씨] 층 구역 띠(본 지역 밖)", "points": [[112, 0], [162, 0], [162, 80], [112, 80]], "flags": ["wall"], "salt": 25},
+  {"type": "flags", "note_ko": "[불씨] 굴 자리", "points": [[126, 2], [160, 2], [160, 24], [126, 24]], "flags": ["wall"], "remove": true, "salt": 26},
+  {"type": "region", "note_ko": "[불씨] 굴 바위 덩이", "points": [[126, 2], [160, 2], [160, 24], [126, 24]], "height": 5, "wobble": 0, "edge": "none", "material": "stone", "floor": "ground_rock", "salt": 27},
+  {"type": "flags", "note_ko": "[불씨] 굴 바위", "points": [[126, 2], [160, 2], [160, 24], [126, 24]], "flags": ["impassable", "blocks_sight"], "salt": 28},
+  {
+   "type": "region",
+   "note_ko": "[불씨] 굴 방",
+   "points": [[128, 14], [135, 12], [138, 17], [134, 21], [128, 20]],
+   "height": 2,
+   "wobble": 0,
+   "edge": "none",
+   "material": "stone",
+   "floor": "street_gravel",
+   "salt": 29
+  },
+  {"type": "flags", "note_ko": "[불씨] 굴 방", "points": [[128, 14], [135, 12], [138, 17], [134, 21], [128, 20]], "flags": ["impassable", "blocks_sight"], "remove": true, "salt": 30},
+  {"type": "region", "note_ko": "[불씨] 굴 방", "points": [[135, 14], [141, 10], [144, 13], [138, 18]], "height": 2, "wobble": 0, "edge": "none", "material": "stone", "floor": "street_gravel", "salt": 31},
+  {"type": "flags", "note_ko": "[불씨] 굴 방", "points": [[135, 14], [141, 10], [144, 13], [138, 18]], "flags": ["impassable", "blocks_sight"], "remove": true, "salt": 32},
+  {
+   "type": "region",
+   "note_ko": "[불씨] 굴 방",
+   "points": [[140, 5], [149, 4], [151, 11], [146, 15], [140, 13]],
+   "height": 2,
+   "wobble": 0,
+   "edge": "none",
+   "material": "stone",
+   "floor": "street_gravel",
+   "salt": 33
+  },
+  {"type": "flags", "note_ko": "[불씨] 굴 방", "points": [[140, 5], [149, 4], [151, 11], [146, 15], [140, 13]], "flags": ["impassable", "blocks_sight"], "remove": true, "salt": 34},
+  {
+   "type": "region",
+   "note_ko": "[불씨] 굴 방",
+   "points": [[148, 9], [155, 11], [158, 16], [154, 20], [148, 17]],
+   "height": 2,
+   "wobble": 0,
+   "edge": "none",
+   "material": "stone",
+   "floor": "street_gravel",
+   "salt": 35
+  },
+  {"type": "flags", "note_ko": "[불씨] 굴 방", "points": [[148, 9], [155, 11], [158, 16], [154, 20], [148, 17]], "flags": ["impassable", "blocks_sight"], "remove": true, "salt": 36},
+  {"type": "light", "note_ko": "[불씨] 굴 어둠", "points": [[126, 2], [160, 2], [160, 24], [126, 24]], "light": "dark", "salt": 37},
+  {
+   "type": "scatter",
+   "note_ko": "서쪽 언덕 소나무 숲(굴 북쪽)",
+   "points": [[0, 0], [40, 0], [42, 13], [0, 13]],
+   "props": [["tree_pine", 3, "dead"], ["tree_burning", 4, "charred"], ["tree_broadleaf", 1, "bare"]],
+   "density": 0.5,
+   "min_gap": 2,
+   "block": true,
+   "avoid_floors": ["street_gravel", "void", "ground_hardpan"],
+   "salt": 38
+  },
+  {
+   "type": "scatter",
+   "note_ko": "서쪽 언덕 소나무 숲(굴 동쪽)",
+   "points": [[28, 13], [42, 13], [40, 22], [34, 27], [29, 24]],
+   "props": [["tree_pine", 3, "dead"], ["tree_burning", 4, "charred"], ["tree_broadleaf", 1, "bare"]],
+   "density": 0.5,
+   "min_gap": 2,
+   "block": true,
+   "avoid_floors": ["street_gravel", "void", "ground_hardpan"],
+   "salt": 39
+  },
+  {
+   "type": "scatter",
+   "note_ko": "서쪽 언덕 소나무 숲(굴 남쪽)",
+   "points": [[0, 45], [12, 46], [22, 47], [21, 52], [0, 53]],
+   "props": [["tree_pine", 3, "dead"], ["tree_burning", 4, "charred"], ["tree_broadleaf", 1, "bare"]],
+   "density": 0.5,
+   "min_gap": 2,
+   "block": true,
+   "avoid_floors": ["street_gravel", "void", "ground_hardpan"],
+   "salt": 40
+  },
+  {
+   "type": "scatter",
+   "note_ko": "남쪽 들 숲",
+   "points": [[0, 58], [24, 56], [26, 78], [0, 78]],
+   "props": [["tree_burning", 3, "charred"], ["tree_broadleaf", 1, "bare"], ["tree_pine", 3, "dead"]],
+   "density": 0.2,
+   "min_gap": 2,
+   "block": true,
+   "avoid_floors": ["street_gravel", "void", "ground_hardpan"],
+   "salt": 42
+  },
+  {
+   "type": "scatter",
+   "note_ko": "들판 덤불·바위",
+   "props": [["stump", 2, "burnt"], ["grass_tall", 3, "dry"], ["rock", 1, "medium_a"], ["stump", 1, "a"]],
+   "density": 0.03,
+   "min_gap": 1,
+   "avoid_floors": ["street_gravel", "void", "ground_hardpan"],
+   "salt": 44
+  },
+  {
+   "type": "scatter",
+   "note_ko": "마차 터 재·그을음",
+   "props": [
+    ["scorch", 3, "a"],
+    ["scorch_mark", 3, "b"],
+    ["drift", 3, "ash"],
+    ["ash_pile", 2, "ash"],
+    ["debris_wood", 2, "splinters"],
+    ["burnt_furniture", 1, "table"],
+    ["bones", 1, "scatter_a"],
+    ["broken_weapon", 1, "pile"]
+   ],
+   "density": 0.12,
+   "min_gap": 1,
+   "block": false,
+   "points": [[58, 20], [68, 15], [78, 18], [78, 32], [62, 32]],
+   "avoid_floors": ["floor_cobble", "floor_dirt", "ground_hardpan", "street_gravel", "void"],
+   "salt": 45
+  },
+  {
+   "type": "scatter",
+   "note_ko": "마차 터 탄 나무",
+   "props": [["tree_burning", 2, "charred"], ["stump", 2, "burnt"], ["log", 2, "burnt"]],
+   "density": 0.03,
+   "min_gap": 3,
+   "block": true,
+   "points": [[58, 14], [70, 10], [79, 12], [79, 34], [60, 34]],
+   "avoid_floors": ["floor_cobble", "floor_dirt", "ground_hardpan", "street_gravel", "void"],
+   "salt": 46
+  },
+  {
+   "type": "scatter",
+   "note_ko": "늑대 굴 뼈·털",
+   "props": [["bones", 3, "scatter_a"], ["bones", 2, "scatter_b"], ["bones", 2, "crossed"], ["drag_marks", 2, "a"], ["straw_scatter", 2, "a"], ["skull", 1, "single"], ["pelt_rug", 1, "wolf"]],
+   "density": 0.08,
+   "min_gap": 1,
+   "block": false,
+   "points": [[4, 20], [18, 16], [26, 24], [24, 36], [14, 42], [4, 38]],
+   "avoid_floors": ["street_gravel", "void", "ground_hardpan"],
+   "salt": 47
+  },
+  {
+   "type": "scatter",
+   "note_ko": "서쪽 언덕 숲 바닥",
+   "props": [["fallen_leaves", 4, "autumn"], ["roots", 1, "a"]],
+   "density": 0.07,
+   "min_gap": 1,
+   "block": false,
+   "points": [[0, 0], [40, 0], [44, 20], [36, 28], [30, 38], [24, 50], [0, 54]],
+   "avoid_floors": ["floor_cobble", "floor_dirt", "ground_hardpan", "street_gravel", "void"],
+   "salt": 48
+  },
+  {
+   "type": "scatter",
+   "note_ko": "서쪽 언덕 쓰러진 나무·바위",
+   "props": [["log", 2, "burnt"], ["rock_basalt", 2, "scorched"], ["stump", 1, "mossy"]],
+   "density": 0.012,
+   "min_gap": 4,
+   "block": true,
+   "points": [[0, 0], [40, 0], [44, 20], [36, 28], [30, 38], [24, 50], [0, 54]],
+   "avoid_floors": ["floor_cobble", "floor_dirt", "ground_hardpan", "street_gravel", "void"],
+   "salt": 49
+  },
+  {
+   "type": "scatter",
+   "note_ko": "들 마른 풀·들꽃",
+   "props": [["grass_tall", 4, "dry"], ["weeds", 3, "tuft_dry"], ["gravel", 2, "sparse"], ["fallen_leaves", 2, "scatter"], ["rock", 1, "small_a"]],
+   "density": 0.06,
+   "min_gap": 1,
+   "block": false,
+   "avoid_floors": ["floor_cobble", "floor_dirt", "ground_hardpan", "street_gravel", "void"],
+   "salt": 50
+  },
+  {
+   "type": "scatter",
+   "note_ko": "능선 바위",
+   "props": [["rock", 2, "medium_a"], ["rock_basalt", 2, "scorched"], ["stump", 2, "burnt"]],
+   "density": 0.03,
+   "min_gap": 3,
+   "block": true,
+   "points": [[28, 66], [38, 56], [48, 50], [54, 46], [62, 54], [52, 66], [38, 72], [28, 72]],
+   "avoid_floors": ["floor_cobble", "floor_dirt", "ground_hardpan", "street_gravel", "void"],
+   "salt": 51
+  },
+  {
+   "type": "scatter",
+   "note_ko": "[불씨] 협곡 잔해",
+   "props": [["debris_wood", 3, "splinters"], ["debris_wood", 2, "planks"], ["bones", 2, "scatter_a"], ["ash_pile", 3, "ash"], ["rubble", 2, "scatter"], ["glow_crack", 2, "red"], ["drift", 3, "ash"]],
+   "density": 0.06,
+   "min_gap": 1,
+   "block": false,
+   "points": [[58, 33.6], [79, 33.6], [79, 51], [74, 58], [60, 59], [62, 50], [62, 45], [55, 45], [55, 38], [58, 38]],
+   "salt": 52,
+   "avoid_floors": ["void", "ground_hardpan"]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "[불씨] 협곡 바위",
+   "props": [["rock_basalt", 2, "scorched"], ["boulder_mossy", 1, "b"], ["stump", 2, "burnt"], ["tree_burning", 2, "charred"]],
+   "density": 0.02,
+   "min_gap": 4,
+   "block": true,
+   "points": [[58, 33.6], [79, 33.6], [79, 51], [74, 58], [60, 59], [62, 50], [62, 45], [55, 45], [55, 38], [58, 38]],
+   "salt": 53,
+   "avoid_floors": ["void", "ground_hardpan"]
+  },
+  {"type": "flags", "note_ko": "[불씨] 굴 입구 치움", "points": [[63, 35], [66, 35], [66, 37], [63, 37]], "flags": ["impassable"], "remove": true, "salt": 54},
+  {"type": "flags", "note_ko": "[불씨] 굴 입구 치움", "points": [[74, 12], [77, 12], [77, 14], [74, 14]], "flags": ["impassable"], "remove": true, "salt": 55},
+  {"type": "flags", "note_ko": "[불씨] 굴 입구 치움", "points": [[73, 37], [76, 37], [76, 39], [73, 39]], "flags": ["impassable"], "remove": true, "salt": 56},
+  {"type": "flags", "note_ko": "[불씨] 굴 입구 치움", "points": [[17, 19], [20, 19], [20, 21], [17, 21]], "flags": ["impassable"], "remove": true, "salt": 57},
+  {"type": "flags", "note_ko": "[불씨] 굴 입구 치움", "points": [[130, 17], [131, 17], [131, 19], [130, 19]], "flags": ["impassable"], "remove": true, "salt": 58},
+  {"type": "flags", "note_ko": "[불씨] 굴 입구 치움", "points": [[46, 12], [49, 12], [49, 14], [46, 14]], "flags": ["impassable"], "remove": true, "salt": 59},
+  {"type": "flags", "note_ko": "[불씨] 굴 입구 치움", "points": [[156, 14], [157, 14], [157, 16], [156, 16]], "flags": ["impassable"], "remove": true, "salt": 60},
+  {"type": "path", "note_ko": "[천 계단] 수도원 가는 옛 돌길", "points": [[60.5, 17], [58.5, 14], [57, 9], [57, 0.5]], "width": 2.2, "material": "stone", "floor": "floor_cobble", "salt": 61, "ease": 4},
+  {"type": "flags", "note_ko": "[숯굽는 숲] 길 치움", "points": [[24, 1], [29, 1], [31, 14], [31, 36], [27, 36], [27, 14]], "flags": ["impassable"], "remove": true, "salt": 62},
+  {"type": "path", "note_ko": "[숯굽는 숲] 북쪽으로 가는 숯쟁이 길", "points": [[26, 1], [28, 12], [29, 24], [29, 34]], "width": 2.2, "material": "earth", "floor": "floor_dirt", "salt": 63},
+  {
+   "type": "scatter",
+   "note_ko": "[벼랑] 바위 섬·건너편 고원 나무",
+   "props": [["tree_burning", 3, "charred"], ["tree_pine", 2, "dead"], ["rock_basalt", 2, "scorched"]],
+   "density": 0.07,
+   "min_gap": 3,
+   "block": true,
+   "points": [[102, 8], [111, 8], [111, 24], [103, 24]],
+   "avoid_floors": ["void", "floor_dirt", "ground_hardpan"],
+   "salt": 370
+  }
  ],
  "spawns": [
-  {"id": "rund", "cell": [18, 68], "monster": "commoner", "team": "neutral", "faction": "courier", "facing": [0, 1], "name": {"ko": "다친 전령", "en": "An Injured Courier"}, "dialogue": "sq_rund", "look": {"skin": "#d8b090", "hair": "#5a3a24", "tunic": "#3e5a7a", "weapon": ""}},
+  {
+   "id": "rund",
+   "cell": [18, 68],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "courier",
+   "facing": [0, 1],
+   "name": {"ko": "다친 전령", "en": "An Injured Courier"},
+   "dialogue": "sq_rund",
+   "look": {"skin": "#d8b090", "hair": "#5a3a24", "tunic": "#3e5a7a", "weapon": ""}
+  },
   {"id": "fighter", "cell": [5, 75]},
   {"id": "rogue", "cell": [6, 75]},
   {"id": "cleric", "cell": [5, 76]},
   {"id": "wizard", "cell": [6, 76]},
   {"id": "ashbrook_entry", "cell": [5, 75]},
-  {"id": "vartan_entry", "cell": [75, 9]},
-  {"id": "sayra", "cell": [40, 29], "monster": "sayra_bell", "facing": [0, 1], "faction": "ashcloak", "dialogue": "ashcloak_ambush", "retreat": {"at_hp": 0.5, "mercy": true, "with_faction": true, "set": ["ashcloak_fled"], "clear": ["ashcloak_slain"], "line": {"ko": "…그만. 그만해!", "en": "...Enough. Enough!"}}},
+  {"id": "vartan_entry", "cell": [106, 16]},
+  {
+   "id": "sayra",
+   "cell": [40, 29],
+   "monster": "sayra_bell",
+   "facing": [0, 1],
+   "faction": "ashcloak",
+   "dialogue": "ashcloak_ambush",
+   "retreat": {"at_hp": 0.5, "mercy": true, "with_faction": true, "set": ["ashcloak_fled"], "clear": ["ashcloak_slain"], "line": {"ko": "…그만. 그만해!", "en": "...Enough. Enough!"}}
+  },
   {"id": "ashcloak_nw_a", "cell": [34, 39], "monster": "ashcloak_knight", "facing": [1, 1], "faction": "ashcloak"},
   {"id": "ashcloak_nw_b", "cell": [37, 37], "monster": "ashcloak_knight", "facing": [1, 1], "faction": "ashcloak"},
   {"id": "ashcloak_se_a", "cell": [48, 44], "monster": "ashcloak_knight", "facing": [-1, -1], "faction": "ashcloak"},
@@ -89,14 +575,42 @@
   {"id": "shade_b", "cell": [70, 23], "monster": "long_shadow", "faction": "dusk_shades", "ambush": true},
   {"id": "shade_c", "cell": [73, 25], "monster": "long_shadow", "faction": "dusk_shades", "ambush": true},
   {"id": "shade_d", "cell": [68, 29], "monster": "long_shadow", "faction": "dusk_shades", "ambush": true},
-  {"id": "isern", "cell": [58, 28], "team": "neutral", "facing": [1, 0], "dialogue": "recruit_isern_wagon", "companion": {"class": "wizard", "name": {"ko": "이세른 몰라스", "en": "Isern Mollas"}}, "when": ["!isern_recruited", "!dead_isern"]},
+  {
+   "id": "isern",
+   "cell": [58, 28],
+   "team": "neutral",
+   "facing": [1, 0],
+   "dialogue": "recruit_isern_wagon",
+   "companion": {"class": "wizard", "name": {"ko": "이세른 몰라스", "en": "Isern Mollas"}},
+   "when": ["!isern_recruited", "!dead_isern"]
+  },
   {"id": "den_alpha", "cell": [12, 24], "monster": "dire_wolf", "facing": [0, 1], "faction": "den_wolves"},
   {"id": "den_wolf_a", "cell": [8, 29], "monster": "wolf", "faction": "den_wolves"},
   {"id": "den_wolf_b", "cell": [17, 27], "monster": "wolf", "faction": "den_wolves"},
   {"id": "den_wolf_c", "cell": [11, 33], "monster": "wolf", "faction": "den_wolves"},
   {"id": "noonhold_entry", "cell": [57, 4]},
-  {"id": "kiln_man", "cell": [24, 64], "monster": "commoner", "team": "neutral", "faction": "kiln", "facing": [-1, 0], "name": {"ko": "숯쟁이 도반", "en": "Dovan the Charcoal Burner"}, "dialogue": "kiln_couple", "look": {"skin": "#c89068", "hair": "#4a4038", "tunic": "#3a3430", "weapon": ""}},
-  {"id": "kiln_wife", "cell": [22, 65], "monster": "commoner", "team": "neutral", "faction": "kiln", "facing": [1, 0], "name": {"ko": "숯쟁이 메라", "en": "Mera the Charcoal Burner"}, "dialogue": "kiln_couple", "look": {"skin": "#d8a078", "hair": "#6a4a30", "tunic": "#5a4638", "weapon": ""}},
+  {
+   "id": "kiln_man",
+   "cell": [24, 64],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "kiln",
+   "facing": [-1, 0],
+   "name": {"ko": "숯쟁이 도반", "en": "Dovan the Charcoal Burner"},
+   "dialogue": "kiln_couple",
+   "look": {"skin": "#c89068", "hair": "#4a4038", "tunic": "#3a3430", "weapon": ""}
+  },
+  {
+   "id": "kiln_wife",
+   "cell": [22, 65],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "kiln",
+   "facing": [1, 0],
+   "name": {"ko": "숯쟁이 메라", "en": "Mera the Charcoal Burner"},
+   "dialogue": "kiln_couple",
+   "look": {"skin": "#d8a078", "hair": "#6a4a30", "tunic": "#5a4638", "weapon": ""}
+  },
   {"id": "charcoal_entry", "cell": [26, 4]}
  ],
  "waypoints": [
@@ -105,14 +619,15 @@
   {"id": "wreck_lane", "cell": [56, 24], "name": {"ko": "불탄 마차 앞", "en": "By the Burned Wagons"}},
   {"id": "march_gate", "cell": [72, 11], "name": {"ko": "바르탄 쪽 고갯마루", "en": "Crest toward Vartan"}},
   {"id": "thousand_steps", "cell": [57, 7], "name": {"ko": "천 계단 어귀", "en": "The Thousand Steps"}},
-  {"id": "charcoal_track", "cell": [28, 10], "name": {"ko": "숯쟁이 길 어귀", "en": "The Burners' Track"}}
+  {"id": "charcoal_track", "cell": [28, 10], "name": {"ko": "숯쟁이 길 어귀", "en": "The Burners' Track"}},
+  {"id": "stone_arch", "cell": [104, 17], "name": {"ko": "바위 다리 건너", "en": "Past the Stone Arch"}}
  ],
  "transitions": [
   {"cell": [2, 76], "to": "ashbrook_vale", "spawn": "ember_road_entry", "name": {"ko": "잿개울 골짜기로", "en": "To Ashbrook Vale"}},
   {"cell": [3, 78], "to": "ashbrook_vale", "spawn": "ember_road_entry", "name": {"ko": "잿개울 골짜기로", "en": "To Ashbrook Vale"}},
-  {"cell": [78, 6], "to": "vartan_march", "spawn": "ember_road_entry", "name": {"ko": "바르탄 영지로", "en": "To the Vartan March"}},
-  {"cell": [78, 7], "to": "vartan_march", "spawn": "ember_road_entry", "name": {"ko": "바르탄 영지로", "en": "To the Vartan March"}},
-  {"cell": [78, 8], "to": "vartan_march", "spawn": "ember_road_entry", "name": {"ko": "바르탄 영지로", "en": "To the Vartan March"}},
+  {"cell": [110, 14], "to": "vartan_march", "spawn": "ember_road_entry", "name": {"ko": "바르탄 영지로", "en": "To the Vartan March"}},
+  {"cell": [110, 15], "to": "vartan_march", "spawn": "ember_road_entry", "name": {"ko": "바르탄 영지로", "en": "To the Vartan March"}},
+  {"cell": [110, 16], "to": "vartan_march", "spawn": "ember_road_entry", "name": {"ko": "바르탄 영지로", "en": "To the Vartan March"}},
   {"cell": [56, 1], "to": "noonhold", "spawn": "ember_entry", "name": {"ko": "천 계단으로", "en": "To the Thousand Steps"}},
   {"cell": [57, 1], "to": "noonhold", "spawn": "ember_entry", "name": {"ko": "천 계단으로", "en": "To the Thousand Steps"}},
   {"cell": [58, 1], "to": "noonhold", "spawn": "ember_entry", "name": {"ko": "천 계단으로", "en": "To the Thousand Steps"}},
@@ -218,7 +733,6 @@
    {"id": "weeds", "at": [65, 13], "v": "tuft_dry"},
    {"id": "handcart", "at": [19, 73], "v": "tipped"},
    {"id": "sack", "at": [20, 74], "v": "slumped"},
-   {"id": "basket", "at": [18, 74], "v": "toppled"},
    {"id": "abandoned_things", "at": [21, 72], "v": "bucket"},
    {"id": "cart", "at": [51, 31], "v": "broken"},
    {"id": "debris_wood", "at": [52, 31], "v": "planks"},
@@ -266,20 +780,19 @@
    {"id": "cart", "v": "broken", "at": [73, 46]},
    {"id": "debris_wood", "v": "planks", "at": [68, 37]},
    {"id": "skeleton", "v": "lying", "at": [65, 41]},
-   {"id": "cart", "v": "broken", "at": [60, 70]},
    {"id": "burnt_furniture", "v": "bed", "at": [67, 45]},
-   {"id": "abandoned_things", "v": "bundle", "at": [63, 38]},
-   {"id": "tree_burning", "v": "charred", "at": [72, 60]}
+   {"id": "abandoned_things", "v": "bundle", "at": [63, 38]}
   ],
   "water": {"col": "#5f8069", "deep": "#2a4540", "k": 0.8, "lift": 0.7},
   "ruin_build": [
    {"kind": "stele", "x": 21.5, "z": 58.5, "s": 0.8, "tilt": 0.05},
    {"kind": "stele", "x": 46.5, "z": 52.5, "s": 0.9, "tilt": 0.05},
-   {"kind": "stele", "x": 60.5, "z": 38.5, "s": 0.8, "tilt": 0.05},
    {"kind": "column", "x": 33.5, "z": 54.5, "h": 1.3, "r": 0.22, "broken": true},
-   {"kind": "tower", "x": 59.5, "z": 66.5, "h": 2.8}
+   {"kind": "tower", "x": 82.5, "z": 63.5, "h": 2.8},
+   {"kind": "rock_arch", "x0": 92.2, "x1": 102.4, "z0": 15, "z1": 18, "deck": 8, "ends": [6, 6], "foot": -15},
+   {"kind": "rock_arch", "x0": 56.8, "x1": 75.6, "z0": 60, "z1": 62, "deck": 8, "ends": [4, 7], "legs": [67.6], "foot": -15}
   ],
-  "ruin_block": [[6, 7], [12, 56], [21, 58], [30, 70], [33, 54], [46, 52], [58, 65], [58, 66], [58, 67], [59, 65], [59, 66], [59, 67], [60, 38], [60, 63], [60, 65], [60, 66], [60, 67], [74, 39]],
+  "ruin_block": [[6, 7], [12, 56], [21, 58], [30, 70], [33, 54], [46, 52], [74, 39], [81, 62], [82, 62], [83, 62], [81, 63], [82, 63], [83, 63], [81, 64], [82, 64], [83, 64]],
   "ruin_prop_gain": 0.72,
   "caves": [[126, 2, 34, 22]],
   "ember_block": [
@@ -310,24 +823,19 @@
    [41, 21],
    [41, 67],
    [42, 56],
-   [42, 71],
    [45, 7],
    [45, 16],
    [47, 2],
    [50, 59],
    [51, 55],
    [52, 61],
-   [53, 64],
    [54, 8],
    [54, 14],
    [55, 5],
    [55, 52],
    [58, 11],
-   [58, 59],
    [59, 38],
    [60, 33],
-   [60, 61],
-   [60, 70],
    [61, 33],
    [62, 33],
    [65, 41],
@@ -336,7 +844,6 @@
    [67, 45],
    [68, 33],
    [69, 33],
-   [72, 60],
    [73, 33],
    [73, 46],
    [74, 33],
@@ -357,16 +864,19 @@
   },
   "moods": [
    {"exposure": 0.96, "tint": [1.1, 0.94, 0.84], "shadow": [0.9, 0.66, 0.62]},
-   {"rect": [56, 34, 23, 45], "exposure": 0.9, "tint": [1.12, 0.84, 0.7], "shadow": [0.74, 0.5, 0.56]},
+   {"rect": [56, 34, 23, 24], "exposure": 0.9, "tint": [1.12, 0.84, 0.7], "shadow": [0.74, 0.5, 0.56]},
    {"rect": [3, 13, 25, 30], "exposure": 0.9, "tint": [1.0, 0.92, 0.9], "shadow": [0.66, 0.62, 0.78]}
-  ]
+  ],
+  "ruin_under": {"59,60": [0, "dirt"], "60,60": [0, "dirt"], "61,60": [0, "dirt"], "58,61": [0, "dirt"], "59,61": [0, "dirt"], "60,61": [0, "dirt"]},
+  "void": {"hi": "#6e2c1e", "mid": "#3a1817", "lo": "#140b0f", "drift": 0.12, "cliff": 14, "mist": [-2.4, -5.2, -7.8, -9.8, -11.4], "mist_col": "#56261f", "deep": "#3a1512"}
  },
  "zones": [
   {"id": "ambush", "points": [[28, 26], [50, 24], [58, 40], [56, 50], [44, 54], [28, 50], [26, 36]]},
   {"id": "wreck", "points": [[59, 17], [69, 13], [79, 17], [79, 33], [61, 33]]},
   {"id": "wolf_den", "points": [[3, 15], [20, 13], [28, 24], [26, 38], [14, 44], [3, 40]]},
-  {"id": "gorge", "points": [[24, 75], [40, 78], [62, 78], [72, 72], [77, 58], [78, 34], [58, 34], [63, 42], [62, 56], [54, 68], [42, 73.5], [24, 74]]},
-  {"id": "wolf_tunnel", "points": [[126, 2], [160, 2], [160, 24], [126, 24]]}
+  {"id": "gorge", "points": [[58, 33.6], [79, 33.6], [79, 51], [74, 58], [60, 59], [62, 50], [62, 45], [55, 45], [55, 38], [58, 38]]},
+  {"id": "wolf_tunnel", "points": [[126, 2], [160, 2], [160, 24], [126, 24]]},
+  {"id": "stone_span", "points": [[76, 53], [89, 53], [89, 69], [74, 69], [74, 58]]}
  ],
  "objects": [
   {"cell": [43, 31], "id": "ashcloak_satchel", "material": "cloth", "hp": 4, "ac": 10, "art": "sack.full", "loot": {"potion_of_healing": 1, "gold": 25}},
@@ -446,7 +956,8 @@
    "art_open": "chest.open",
    "lock": {"dc": 15, "key": "", "locked": true},
    "loot": {"gold": 70, "potion_of_healing": 1}
-  }
+  },
+  {"cell": [78, 62], "id": "stack_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 28, "potion_of_healing": 1}}
  ],
  "light_sources": [
   {"id": "isern_lantern", "cell": [59, 29], "bright": 1, "dim": 3},
@@ -500,27 +1011,289 @@
   }
  ],
  "examines": [
-  {"id": "wreck_chest", "cell": [71, 24], "ability": "int", "skill": "investigation", "dc": 12, "name": {"ko": "불탄 문서함", "en": "Burned Document Case"}, "success": {"text": {"ko": "불탄 문서함에서 글씨가 남은 종이 한 장이 나옵니다. 「[letter]…해의 길 계산, 제7항. 기울기 0.0037. 일곱 점에서 묶을 것. 서명: I. M.[/letter]」", "en": "In the burned chest you find one sheet that can still be read. \"[letter]...Calculation of the sun's path, item 7. Inclination 0.0037. Bind at seven points. Signed: I. M.[/letter]\""}, "unlock": ["wreck_calc_found"]}, "fail": {"text": {"ko": "문서함의 종이는 대부분 재가 됐습니다. 숫자 몇 개와 'I.'로 시작하는 서명만 겨우 알아볼 수 있습니다.", "en": "Most of the paper in the chest has gone to ash. All you can make out are a few numbers and a signature that begins with 'I.'"}, "unlock": ["wreck_calc_found"]}},
-  {"id": "ashcloak_orders", "cell": [44, 30], "ability": "int", "skill": "investigation", "dc": 8, "name": {"ko": "재망토 가방", "en": "Ashcloak Satchel"}, "success": {"text": {"ko": "가방에서 명령서가 나옵니다. 「[letter]낙인자는 [red]보는 즉시.[/red] 말을 섞지 말 것. 그들은 자기가 무엇인지 모른다 — 그래서 위험하다. 왕은 다시 고르고 있다. — 마로크 엘스[/letter]」 함께 든 일지에는 이렇게 적혀 있습니다. 「베스페론. 오늘도 그 이름을 쓰지 않으려고 '왕'이라고 썼다.」", "en": "There's an order in the bag. \"[letter]The marked, [red]on sight.[/red] Do not speak with them. They don't know what they are — that is why they are dangerous. The king is choosing again. — Marok Els[/letter]\" There's a journal with it, and one entry reads like this. \"Vesperon. Today again I wrote 'the king' so I wouldn't write the name.\""}, "unlock": ["knows_vesperon_name"]}, "fail": {"text": {"ko": "마로크 엘스가 서명한 명령서에 「낙인자는 보는 즉시.」라고 적혀 있습니다. 함께 든 일지는 반쯤 탔는데, 이름 하나를 자꾸 피해서 쓴 것 같습니다.", "en": "There's an order signed by Marok Els, and it says \"The marked, on sight.\" The journal beside it is half burned, but it seems to keep stepping around a certain name."}}},
-  {"id": "amber_pup", "cell": [9, 23], "ability": "wis", "skill": "animal_handling", "dc": 10, "name": {"ko": "새끼 늑대", "en": "Wolf Pup"}, "success": {"text": {"ko": "새끼 늑대의 눈이 호박빛입니다. 울지도 않는데 숨은 쉬고 있습니다. 해가 지는 것처럼 아주 느리게 쉽니다.", "en": "The wolf pup's eyes are amber. It doesn't whimper, but it is breathing, very slowly, the way the sun goes down."}}, "fail": {"text": {"ko": "새끼 늑대입니다. 당신이 손을 내밀어도 피하지 않는데, 눈을 한 번 깜빡이는 데 이상할 만큼 시간이 걸립니다.", "en": "It's a wolf pup. It doesn't shy away when you hold out your hand, but a single blink takes it a strangely long time."}}},
-  {"id": "ambush_tracks", "cell": [30, 52], "ability": "wis", "skill": "survival", "dc": 12, "name": {"ko": "길 위의 발자국", "en": "Tracks on the Road"}, "success": {"text": {"ko": "장화 다섯 켤레가 길을 벗어나 양쪽 바위로 올라갔습니다. 그중 하나는 가벼운 사람인데 큰 바위 쪽으로 갔군요. 활시위에 먹이는 밀랍 냄새가 납니다.", "en": "Five pairs of boots left the road here and climbed the rocks on both sides. One set belongs to someone light, and it heads for the big rock. You can smell bowstring wax."}}, "fail": {"text": {"ko": "수레 자국 위로 발자국이 어지럽게 찍혀 있습니다. 그중 몇은 길 한가운데서 뚝 끊깁니다.", "en": "Footprints crowd over the old cart ruts. A few of them simply stop in the middle of the road."}}},
-  {"id": "nw_boulder_look", "cell": [26, 38], "ability": "int", "skill": "investigation", "dc": 10, "name": {"ko": "괴어 둔 바위", "en": "A Propped Boulder"}, "fail": {"text": {"ko": "바위가 금방이라도 구를 것 같은데 구르지 않습니다. 밑이 그늘져서 무엇이 받치고 있는지는 보이지 않습니다.", "en": "The boulder looks as if it'll roll at any moment, and it doesn't. It's too dark underneath for you to see what's holding it."}}, "success": {"text": {"ko": "이 바위는 쐐기 하나로 버티고 있습니다. 쐐기를 부수면 동쪽 바위 턱을 지나 그 아래 길까지 굴러갈 겁니다.", "en": "A single wedge is all that's holding this boulder. Break it, and the boulder will roll east across the ledge and on down to the road."}}},
-  {"id": "se_boulder_look", "cell": [54, 46], "ability": "int", "skill": "investigation", "dc": 10, "name": {"ko": "괴어 둔 바위", "en": "A Propped Boulder"}, "fail": {"text": {"ko": "둥근 바위 하나가 길 위쪽에 얹혀 있고, 둘레의 흙이 파헤쳐져 있습니다.", "en": "A round boulder sits above the road, and the earth around it has been dug up."}}, "success": {"text": {"ko": "누군가 일부러 괴어 둔 바위입니다. 쐐기를 치우면 서쪽 바위 턱 위를 쓸고 지나갈 겁니다.", "en": "Somebody propped this boulder up on purpose. Take the wedge away, and it'll sweep west right across the ledge."}}},
-  {"id": "hill_cache", "cell": [24, 33], "ability": "wis", "skill": "perception", "dc": 15, "name": {"ko": "돌무더기 밑", "en": "Under the Cairn"}, "success": {"text": {"ko": "돌 밑에서 기름 먹인 천 꾸러미가 나옵니다. 누군가 피난길에 숨겨 두고, 찾으러 오지 않았습니다.", "en": "Under the stones you find a bundle wrapped in oiled cloth. Someone hid it on the way out, and never came back for it."}, "items": ["alchemists_fire", "alchemists_fire", "potion_of_healing"]}, "fail": {"text": {"ko": "돌무더기가 하나 있습니다. 길 표시로 쌓은 것치고는 낮고, 무덤이라고 하기에는 작습니다.", "en": "There's a heap of stones here. It's too low for a waymark, and too small for a grave."}}},
-  {"id": "dead_courier", "cell": [56, 36], "ability": "int", "skill": "investigation", "dc": 12, "name": {"ko": "엎어진 전령", "en": "A Fallen Courier"}, "success": {"text": {"ko": "전령 한 사람이 재에 반쯤 묻혀 있습니다. 가방 속 편지는 다 타 버렸지만, 허리띠에 찬 주머니는 멀쩡합니다.", "en": "A courier lies half buried in the ash. The letters in the bag have all burned, but the pouch on the belt came through whole."}, "items": ["potion_of_healing", "spell_scroll_bless"]}, "fail": {"text": {"ko": "누군가 재에 반쯤 묻혀 있고, 타 버린 가방에서는 종이 재가 날립니다. 냄새가 지독해서 더 뒤질 수가 없습니다.", "en": "Someone lies half buried in the ash, and flakes of burned paper are blowing out of the bag. The smell is so bad that you can't go on searching."}}},
-  {"id": "roadside_shrine", "cell": [19, 66], "ability": "wis", "skill": "religion", "dc": 10, "name": {"ko": "길가 사당", "en": "Wayside Shrine"}, "fail": {"text": {"ko": "해 질 녘에게 바친 작은 사당입니다. 버려진 길가에 있는 것치고는 어쩐지 깨끗하군요.", "en": "It's a small shrine to dusk. For something beside an abandoned road, it's surprisingly clean."}}, "success": {"text": {"ko": "해 질 녘에게 바친 작은 사당인데, 누군가 오늘도 초를 새로 갈아 놓았습니다. 이 길에 아직 사람이 다닌다는 뜻이지요.", "en": "It's a small shrine to dusk, and someone put in a fresh candle today. That means there are still people on this road."}}},
-  {"id": "den_bones", "cell": [19, 30], "ability": "wis", "skill": "survival", "dc": 12, "name": {"ko": "갉힌 뼈", "en": "Gnawed Bones"}, "fail": {"text": {"ko": "뼈가 수북이 쌓였고 이빨 자국이 깊은데, 무엇의 뼈인지는 가려내지 못하겠습니다. 굴 안쪽에서 가느다란 숨소리가 들립니다.", "en": "The bones are piled high and deeply gnawed, but you can't make out what they belonged to. From further inside you hear small, thin breathing."}}, "success": {"text": {"ko": "사람 뼈인가 했는데 소와 사슴의 뼈입니다. 이 늑대들은 사람을 피해 온 겁니다. 굴 안쪽에는 새끼들이 있습니다.", "en": "You feared these were human, but they're cattle and deer. The wolves have been keeping away from people. There are pups further in."}}},
-  {"id": "burrow_marks", "cell": [147, 11], "ability": "wis", "skill": "survival", "dc": 12, "name": {"ko": "한 방향으로 난 발자국", "en": "Tracks Running One Way"}, "success": {"text": {"ko": "늑대 발자국이 모두 서쪽으로만 나 있습니다. 불이 산을 타던 밤에 난 자국입니다. 앞발 자국 사이로 새끼를 물고 간 침 자국이 점점이 떨어져 있습니다.", "en": "Every one of these wolf tracks points west. They date from the night the fire climbed the mountain. Between the front paws there are spots of drool, where the wolves had pups in their mouths."}}, "fail": {"text": {"ko": "발자국이 서로 밟고 밟혀 있는 것을 보니 여러 마리가 한꺼번에 지나갔습니다. 무엇이 그렇게 급했는지는 흙만 봐서는 모르겠군요.", "en": "The tracks trample over one another, so a good many animals came through all at once. You can't tell from the dirt what they were in such a hurry about."}}},
-  {"id": "hanging_wagon", "cell": [68, 32], "ability": "int", "skill": "investigation", "dc": 10, "name": {"ko": "벼랑에 걸린 마차", "en": "The Wagon on the Edge"}, "success": {"text": {"ko": "밧줄 두 가닥이 십오 년째 마차를 붙들고 있습니다. 짐칸에는 이름표가 달린 신발이 가지런히 놓여 있네요. 아이 것이 넷이고, 어른 것이 하나입니다.", "en": "Two ropes have been holding this wagon for fifteen years. In the bed, shoes with name tags are set out in a neat row. Four of them are a child's size, and one is a grown-up's."}}, "fail": {"text": {"ko": "마차가 벼랑 밖으로 반쯤 나가 있습니다. 당신이 다가설 때마다 밧줄이 삐걱거려서, 짐칸은 들여다보지 못했습니다.", "en": "The wagon hangs halfway out over the edge. The ropes groan every time you step closer, so you never get near enough to look into the bed."}}},
-  {"id": "noon_milestone", "cell": [59, 12], "ability": "int", "skill": "religion", "dc": 9, "name": {"ko": "해를 새긴 이정표", "en": "A Milestone Carved with a Sun"}, "success": {"text": {"ko": "이정표에 「한낮 수도원 — 천 계단. 브란의 집에는 저녁이 없다.」라고 적혀 있고, 밑에 새로 판 글이 있습니다. 「손등에 표식 든 이는 올라오라. 정오가 태워 준다.」 그 밑에는 누가 숯으로 서툴게 써 놓았습니다. 「내려온 사람 못 봄.」", "en": "The milestone reads \"Noonhold. A thousand steps. In Bran's house there is no evening.\" Fresh letters have been cut below that. \"You who bear the mark on your hand, come up. Noon will burn it away.\" And under those, someone has scrawled in charcoal. \"Never seen one come down.\""}, "unlock": ["nh_heard_road"]}, "fail": {"text": {"ko": "해를 새긴 이정표에 「한낮 수도원 — 천 계단」이라고 적혀 있습니다. 그 밑은 끌 자국과 숯 글씨가 겹쳐서 둘 다 알아볼 수가 없습니다.", "en": "The milestone is carved with a sun, and it reads \"Noonhold. A thousand steps.\" Below that, chisel marks and charcoal run over each other, and you can't read either one."}}},
-  {"id": "charcoal_track_sign", "cell": [29, 30], "ability": "wis", "skill": "survival", "dc": 9, "name": {"ko": "숯 부스러기가 떨어진 길", "en": "A Trail of Charcoal Crumbs"}, "success": {"text": {"ko": "북쪽으로 난 길에 숯 부스러기가 떨어져 있습니다. 숯을 실은 썰매가 여러 번 [b]북쪽으로[/b] 갔습니다. 돌아온 자국에는 숯이 없는데도 더 깊습니다. 그 옆에 맨발 자국이 몇 번 내렸다 탔습니다.", "en": "Crumbs of charcoal lie along the track that runs north. A loaded sled has gone [b]north[/b] many times. There's no charcoal on the return trail, yet the ruts are deeper. Here and there, bare feet got down beside them and climbed back on."}, "unlock": ["cw_sled_seen"]}, "fail": {"text": {"ko": "북쪽으로 난 길에 숯 부스러기가 떨어져 있습니다. 저 너머 나무들 위로 연기 네 줄기가 보입니다. 하나는 아주 가늡니다.", "en": "Crumbs of charcoal lie along the track that runs north. Beyond the trees you can see smoke rising in several columns. One is very thin."}}}
+  {
+   "id": "wreck_chest",
+   "cell": [71, 24],
+   "ability": "int",
+   "skill": "investigation",
+   "dc": 12,
+   "name": {"ko": "불탄 문서함", "en": "Burned Document Case"},
+   "success": {
+    "text": {
+     "ko": "불탄 문서함에서 글씨가 남은 종이 한 장이 나옵니다. 「[letter]…해의 길 계산, 제7항. 기울기 0.0037. 일곱 점에서 묶을 것. 서명: I. M.[/letter]」",
+     "en": "In the burned chest you find one sheet that can still be read. \"[letter]...Calculation of the sun's path, item 7. Inclination 0.0037. Bind at seven points. Signed: I. M.[/letter]\""
+    },
+    "unlock": ["wreck_calc_found"]
+   },
+   "fail": {
+    "text": {
+     "ko": "문서함의 종이는 대부분 재가 됐습니다. 숫자 몇 개와 'I.'로 시작하는 서명만 겨우 알아볼 수 있습니다.",
+     "en": "Most of the paper in the chest has gone to ash. All you can make out are a few numbers and a signature that begins with 'I.'"
+    },
+    "unlock": ["wreck_calc_found"]
+   }
+  },
+  {
+   "id": "ashcloak_orders",
+   "cell": [44, 30],
+   "ability": "int",
+   "skill": "investigation",
+   "dc": 8,
+   "name": {"ko": "재망토 가방", "en": "Ashcloak Satchel"},
+   "success": {
+    "text": {
+     "ko": "가방에서 명령서가 나옵니다. 「[letter]낙인자는 [red]보는 즉시.[/red] 말을 섞지 말 것. 그들은 자기가 무엇인지 모른다 — 그래서 위험하다. 왕은 다시 고르고 있다. — 마로크 엘스[/letter]」 함께 든 일지에는 이렇게 적혀 있습니다. 「베스페론. 오늘도 그 이름을 쓰지 않으려고 '왕'이라고 썼다.」",
+     "en": "There's an order in the bag. \"[letter]The marked, [red]on sight.[/red] Do not speak with them. They don't know what they are — that is why they are dangerous. The king is choosing again. — Marok Els[/letter]\" There's a journal with it, and one entry reads like this. \"Vesperon. Today again I wrote 'the king' so I wouldn't write the name.\""
+    },
+    "unlock": ["knows_vesperon_name"]
+   },
+   "fail": {
+    "text": {
+     "ko": "마로크 엘스가 서명한 명령서에 「낙인자는 보는 즉시.」라고 적혀 있습니다. 함께 든 일지는 반쯤 탔는데, 이름 하나를 자꾸 피해서 쓴 것 같습니다.",
+     "en": "There's an order signed by Marok Els, and it says \"The marked, on sight.\" The journal beside it is half burned, but it seems to keep stepping around a certain name."
+    }
+   }
+  },
+  {
+   "id": "amber_pup",
+   "cell": [9, 23],
+   "ability": "wis",
+   "skill": "animal_handling",
+   "dc": 10,
+   "name": {"ko": "새끼 늑대", "en": "Wolf Pup"},
+   "success": {
+    "text": {"ko": "새끼 늑대의 눈이 호박빛입니다. 울지도 않는데 숨은 쉬고 있습니다. 해가 지는 것처럼 아주 느리게 쉽니다.", "en": "The wolf pup's eyes are amber. It doesn't whimper, but it is breathing, very slowly, the way the sun goes down."}
+   },
+   "fail": {
+    "text": {"ko": "새끼 늑대입니다. 당신이 손을 내밀어도 피하지 않는데, 눈을 한 번 깜빡이는 데 이상할 만큼 시간이 걸립니다.", "en": "It's a wolf pup. It doesn't shy away when you hold out your hand, but a single blink takes it a strangely long time."}
+   }
+  },
+  {
+   "id": "ambush_tracks",
+   "cell": [30, 52],
+   "ability": "wis",
+   "skill": "survival",
+   "dc": 12,
+   "name": {"ko": "길 위의 발자국", "en": "Tracks on the Road"},
+   "success": {
+    "text": {
+     "ko": "장화 다섯 켤레가 길을 벗어나 양쪽 바위로 올라갔습니다. 그중 하나는 가벼운 사람인데 큰 바위 쪽으로 갔군요. 활시위에 먹이는 밀랍 냄새가 납니다.",
+     "en": "Five pairs of boots left the road here and climbed the rocks on both sides. One set belongs to someone light, and it heads for the big rock. You can smell bowstring wax."
+    }
+   },
+   "fail": {"text": {"ko": "수레 자국 위로 발자국이 어지럽게 찍혀 있습니다. 그중 몇은 길 한가운데서 뚝 끊깁니다.", "en": "Footprints crowd over the old cart ruts. A few of them simply stop in the middle of the road."}}
+  },
+  {
+   "id": "nw_boulder_look",
+   "cell": [26, 38],
+   "ability": "int",
+   "skill": "investigation",
+   "dc": 10,
+   "name": {"ko": "괴어 둔 바위", "en": "A Propped Boulder"},
+   "fail": {
+    "text": {
+     "ko": "바위가 금방이라도 구를 것 같은데 구르지 않습니다. 밑이 그늘져서 무엇이 받치고 있는지는 보이지 않습니다.",
+     "en": "The boulder looks as if it'll roll at any moment, and it doesn't. It's too dark underneath for you to see what's holding it."
+    }
+   },
+   "success": {
+    "text": {
+     "ko": "이 바위는 쐐기 하나로 버티고 있습니다. 쐐기를 부수면 동쪽 바위 턱을 지나 그 아래 길까지 굴러갈 겁니다.",
+     "en": "A single wedge is all that's holding this boulder. Break it, and the boulder will roll east across the ledge and on down to the road."
+    }
+   }
+  },
+  {
+   "id": "se_boulder_look",
+   "cell": [54, 46],
+   "ability": "int",
+   "skill": "investigation",
+   "dc": 10,
+   "name": {"ko": "괴어 둔 바위", "en": "A Propped Boulder"},
+   "fail": {"text": {"ko": "둥근 바위 하나가 길 위쪽에 얹혀 있고, 둘레의 흙이 파헤쳐져 있습니다.", "en": "A round boulder sits above the road, and the earth around it has been dug up."}},
+   "success": {"text": {"ko": "누군가 일부러 괴어 둔 바위입니다. 쐐기를 치우면 서쪽 바위 턱 위를 쓸고 지나갈 겁니다.", "en": "Somebody propped this boulder up on purpose. Take the wedge away, and it'll sweep west right across the ledge."}}
+  },
+  {
+   "id": "hill_cache",
+   "cell": [24, 33],
+   "ability": "wis",
+   "skill": "perception",
+   "dc": 15,
+   "name": {"ko": "돌무더기 밑", "en": "Under the Cairn"},
+   "success": {
+    "text": {"ko": "돌 밑에서 기름 먹인 천 꾸러미가 나옵니다. 누군가 피난길에 숨겨 두고, 찾으러 오지 않았습니다.", "en": "Under the stones you find a bundle wrapped in oiled cloth. Someone hid it on the way out, and never came back for it."},
+    "items": ["alchemists_fire", "alchemists_fire", "potion_of_healing"]
+   },
+   "fail": {"text": {"ko": "돌무더기가 하나 있습니다. 길 표시로 쌓은 것치고는 낮고, 무덤이라고 하기에는 작습니다.", "en": "There's a heap of stones here. It's too low for a waymark, and too small for a grave."}}
+  },
+  {
+   "id": "dead_courier",
+   "cell": [56, 36],
+   "ability": "int",
+   "skill": "investigation",
+   "dc": 12,
+   "name": {"ko": "엎어진 전령", "en": "A Fallen Courier"},
+   "success": {
+    "text": {
+     "ko": "전령 한 사람이 재에 반쯤 묻혀 있습니다. 가방 속 편지는 다 타 버렸지만, 허리띠에 찬 주머니는 멀쩡합니다.",
+     "en": "A courier lies half buried in the ash. The letters in the bag have all burned, but the pouch on the belt came through whole."
+    },
+    "items": ["potion_of_healing", "spell_scroll_bless"]
+   },
+   "fail": {
+    "text": {
+     "ko": "누군가 재에 반쯤 묻혀 있고, 타 버린 가방에서는 종이 재가 날립니다. 냄새가 지독해서 더 뒤질 수가 없습니다.",
+     "en": "Someone lies half buried in the ash, and flakes of burned paper are blowing out of the bag. The smell is so bad that you can't go on searching."
+    }
+   }
+  },
+  {
+   "id": "roadside_shrine",
+   "cell": [19, 66],
+   "ability": "wis",
+   "skill": "religion",
+   "dc": 10,
+   "name": {"ko": "길가 사당", "en": "Wayside Shrine"},
+   "fail": {"text": {"ko": "해 질 녘에게 바친 작은 사당입니다. 버려진 길가에 있는 것치고는 어쩐지 깨끗하군요.", "en": "It's a small shrine to dusk. For something beside an abandoned road, it's surprisingly clean."}},
+   "success": {
+    "text": {
+     "ko": "해 질 녘에게 바친 작은 사당인데, 누군가 오늘도 초를 새로 갈아 놓았습니다. 이 길에 아직 사람이 다닌다는 뜻이지요.",
+     "en": "It's a small shrine to dusk, and someone put in a fresh candle today. That means there are still people on this road."
+    }
+   }
+  },
+  {
+   "id": "den_bones",
+   "cell": [19, 30],
+   "ability": "wis",
+   "skill": "survival",
+   "dc": 12,
+   "name": {"ko": "갉힌 뼈", "en": "Gnawed Bones"},
+   "fail": {
+    "text": {
+     "ko": "뼈가 수북이 쌓였고 이빨 자국이 깊은데, 무엇의 뼈인지는 가려내지 못하겠습니다. 굴 안쪽에서 가느다란 숨소리가 들립니다.",
+     "en": "The bones are piled high and deeply gnawed, but you can't make out what they belonged to. From further inside you hear small, thin breathing."
+    }
+   },
+   "success": {
+    "text": {
+     "ko": "사람 뼈인가 했는데 소와 사슴의 뼈입니다. 이 늑대들은 사람을 피해 온 겁니다. 굴 안쪽에는 새끼들이 있습니다.",
+     "en": "You feared these were human, but they're cattle and deer. The wolves have been keeping away from people. There are pups further in."
+    }
+   }
+  },
+  {
+   "id": "burrow_marks",
+   "cell": [147, 11],
+   "ability": "wis",
+   "skill": "survival",
+   "dc": 12,
+   "name": {"ko": "한 방향으로 난 발자국", "en": "Tracks Running One Way"},
+   "success": {
+    "text": {
+     "ko": "늑대 발자국이 모두 서쪽으로만 나 있습니다. 불이 산을 타던 밤에 난 자국입니다. 앞발 자국 사이로 새끼를 물고 간 침 자국이 점점이 떨어져 있습니다.",
+     "en": "Every one of these wolf tracks points west. They date from the night the fire climbed the mountain. Between the front paws there are spots of drool, where the wolves had pups in their mouths."
+    }
+   },
+   "fail": {
+    "text": {
+     "ko": "발자국이 서로 밟고 밟혀 있는 것을 보니 여러 마리가 한꺼번에 지나갔습니다. 무엇이 그렇게 급했는지는 흙만 봐서는 모르겠군요.",
+     "en": "The tracks trample over one another, so a good many animals came through all at once. You can't tell from the dirt what they were in such a hurry about."
+    }
+   }
+  },
+  {
+   "id": "hanging_wagon",
+   "cell": [68, 32],
+   "ability": "int",
+   "skill": "investigation",
+   "dc": 10,
+   "name": {"ko": "벼랑에 걸린 마차", "en": "The Wagon on the Edge"},
+   "success": {
+    "text": {
+     "ko": "밧줄 두 가닥이 십오 년째 마차를 붙들고 있습니다. 짐칸에는 이름표가 달린 신발이 가지런히 놓여 있네요. 아이 것이 넷이고, 어른 것이 하나입니다.",
+     "en": "Two ropes have been holding this wagon for fifteen years. In the bed, shoes with name tags are set out in a neat row. Four of them are a child's size, and one is a grown-up's."
+    }
+   },
+   "fail": {
+    "text": {
+     "ko": "마차가 벼랑 밖으로 반쯤 나가 있습니다. 당신이 다가설 때마다 밧줄이 삐걱거려서, 짐칸은 들여다보지 못했습니다.",
+     "en": "The wagon hangs halfway out over the edge. The ropes groan every time you step closer, so you never get near enough to look into the bed."
+    }
+   }
+  },
+  {
+   "id": "noon_milestone",
+   "cell": [59, 12],
+   "ability": "int",
+   "skill": "religion",
+   "dc": 9,
+   "name": {"ko": "해를 새긴 이정표", "en": "A Milestone Carved with a Sun"},
+   "success": {
+    "text": {
+     "ko": "이정표에 「한낮 수도원 — 천 계단. 브란의 집에는 저녁이 없다.」라고 적혀 있고, 밑에 새로 판 글이 있습니다. 「손등에 표식 든 이는 올라오라. 정오가 태워 준다.」 그 밑에는 누가 숯으로 서툴게 써 놓았습니다. 「내려온 사람 못 봄.」",
+     "en": "The milestone reads \"Noonhold. A thousand steps. In Bran's house there is no evening.\" Fresh letters have been cut below that. \"You who bear the mark on your hand, come up. Noon will burn it away.\" And under those, someone has scrawled in charcoal. \"Never seen one come down.\""
+    },
+    "unlock": ["nh_heard_road"]
+   },
+   "fail": {
+    "text": {
+     "ko": "해를 새긴 이정표에 「한낮 수도원 — 천 계단」이라고 적혀 있습니다. 그 밑은 끌 자국과 숯 글씨가 겹쳐서 둘 다 알아볼 수가 없습니다.",
+     "en": "The milestone is carved with a sun, and it reads \"Noonhold. A thousand steps.\" Below that, chisel marks and charcoal run over each other, and you can't read either one."
+    }
+   }
+  },
+  {
+   "id": "charcoal_track_sign",
+   "cell": [29, 30],
+   "ability": "wis",
+   "skill": "survival",
+   "dc": 9,
+   "name": {"ko": "숯 부스러기가 떨어진 길", "en": "A Trail of Charcoal Crumbs"},
+   "success": {
+    "text": {
+     "ko": "북쪽으로 난 길에 숯 부스러기가 떨어져 있습니다. 숯을 실은 썰매가 여러 번 [b]북쪽으로[/b] 갔습니다. 돌아온 자국에는 숯이 없는데도 더 깊습니다. 그 옆에 맨발 자국이 몇 번 내렸다 탔습니다.",
+     "en": "Crumbs of charcoal lie along the track that runs north. A loaded sled has gone [b]north[/b] many times. There's no charcoal on the return trail, yet the ruts are deeper. Here and there, bare feet got down beside them and climbed back on."
+    },
+    "unlock": ["cw_sled_seen"]
+   },
+   "fail": {
+    "text": {
+     "ko": "북쪽으로 난 길에 숯 부스러기가 떨어져 있습니다. 저 너머 나무들 위로 연기 네 줄기가 보입니다. 하나는 아주 가늡니다.",
+     "en": "Crumbs of charcoal lie along the track that runs north. Beyond the trees you can see smoke rising in several columns. One is very thin."
+    }
+   }
+  },
+  {
+   "id": "stack_tower_marks",
+   "cell": [82, 61],
+   "ability": "int",
+   "skill": "investigation",
+   "dc": 10,
+   "name": {"ko": "허물어진 망루", "en": "The Broken Watchtower"},
+   "success": {
+    "text": {"ko": "안벽에 날짜를 센 금이 칠십 줄 넘게 그어져 있습니다. 마지막 줄 옆에 「아직 아무도 안 옴」이라고 적혀 있습니다.", "en": "More than seventy tally marks are scratched on the inner wall. Beside the last one someone wrote, \"Still no one.\""}
+   },
+   "fail": {"text": {"ko": "안벽에 금이 빽빽하게 그어져 있습니다.", "en": "The inner wall is crowded with scratches."}}
+  },
+  {
+   "id": "span_ruts",
+   "cell": [89, 13],
+   "ability": "wis",
+   "skill": "survival",
+   "dc": 11,
+   "name": {"ko": "다리 앞 바퀴 자국", "en": "Wheel Ruts Before the Bridge"},
+   "success": {"text": {"ko": "깊은 바퀴 자국이 돌다리 앞에서 모두 되돌아섰습니다. 건너간 마차는 한 대도 없습니다.", "en": "Deep ruts all turn back at the foot of the stone bridge. Not one wagon crossed."}},
+   "fail": {"text": {"ko": "바퀴 자국이 어지럽게 얽혀 있습니다.", "en": "The wheel ruts are a tangle."}}
+  }
  ],
  "discoveries": [
   {"zone": "ambush", "size": "medium", "name": {"ko": "바위 협로", "en": "The Rock Pass"}},
   {"zone": "wreck", "size": "medium", "name": {"ko": "불탄 마차 행렬", "en": "The Burned Caravan"}},
   {"zone": "wolf_den", "size": "small", "name": {"ko": "늑대 굴", "en": "The Wolf Den"}},
   {"zone": "gorge", "size": "medium", "name": {"ko": "마차 떨어진 골", "en": "Wagonfall Gorge"}},
-  {"zone": "wolf_tunnel", "size": "small", "name": {"ko": "재가 스민 굴", "en": "The Ash-Choked Burrow"}}
+  {"zone": "wolf_tunnel", "size": "small", "name": {"ko": "재가 스민 굴", "en": "The Ash-Choked Burrow"}},
+  {"zone": "stone_span", "size": "small", "name": {"ko": "외딴 바위 섬", "en": "The Lone Stack"}}
  ],
  "zone_rewards": [{"zone": "ambush", "step": "combat_close_major"}, {"zone": "wreck", "step": "combat_close_major"}, {"zone": "wolf_den", "step": "combat_close_major"}],
  "area_level": 3,
@@ -552,17 +1325,6 @@
   {"cell": [30, 70], "flags": ["impassable"]},
   {"cell": [33, 54], "flags": ["impassable"]},
   {"cell": [46, 52], "flags": ["impassable"]},
-  {"cell": [58, 65], "flags": ["impassable"]},
-  {"cell": [58, 66], "flags": ["impassable"]},
-  {"cell": [58, 67], "flags": ["impassable"]},
-  {"cell": [59, 65], "flags": ["impassable"]},
-  {"cell": [59, 66], "flags": ["impassable"]},
-  {"cell": [59, 67], "flags": ["impassable"]},
-  {"cell": [60, 38], "flags": ["impassable"]},
-  {"cell": [60, 63], "flags": ["impassable"]},
-  {"cell": [60, 65], "flags": ["impassable"]},
-  {"cell": [60, 66], "flags": ["impassable"]},
-  {"cell": [60, 67], "flags": ["impassable"]},
   {"cell": [74, 39], "flags": ["impassable"]},
   {"cell": [2, 52], "flags": ["impassable"]},
   {"cell": [3, 48], "flags": ["impassable"]},
@@ -591,24 +1353,19 @@
   {"cell": [41, 21], "flags": ["impassable"]},
   {"cell": [41, 67], "flags": ["impassable"]},
   {"cell": [42, 56], "flags": ["impassable"]},
-  {"cell": [42, 71], "flags": ["impassable"]},
   {"cell": [45, 7], "flags": ["impassable"]},
   {"cell": [45, 16], "flags": ["impassable"]},
   {"cell": [47, 2], "flags": ["impassable"]},
   {"cell": [50, 59], "flags": ["impassable"]},
   {"cell": [51, 55], "flags": ["impassable"]},
   {"cell": [52, 61], "flags": ["impassable"]},
-  {"cell": [53, 64], "flags": ["impassable"]},
   {"cell": [54, 8], "flags": ["impassable"]},
   {"cell": [54, 14], "flags": ["impassable"]},
   {"cell": [55, 5], "flags": ["impassable"]},
   {"cell": [55, 52], "flags": ["impassable"]},
   {"cell": [58, 11], "flags": ["impassable"]},
-  {"cell": [58, 59], "flags": ["impassable"]},
   {"cell": [59, 38], "flags": ["impassable"]},
   {"cell": [60, 33], "flags": ["impassable"]},
-  {"cell": [60, 61], "flags": ["impassable"]},
-  {"cell": [60, 70], "flags": ["impassable"]},
   {"cell": [61, 33], "flags": ["impassable"]},
   {"cell": [62, 33], "flags": ["impassable"]},
   {"cell": [65, 41], "flags": ["impassable"]},
@@ -617,17 +1374,25 @@
   {"cell": [67, 45], "flags": ["impassable"]},
   {"cell": [68, 33], "flags": ["impassable"]},
   {"cell": [69, 33], "flags": ["impassable"]},
-  {"cell": [72, 60], "flags": ["impassable"]},
   {"cell": [73, 33], "flags": ["impassable"]},
   {"cell": [73, 46], "flags": ["impassable"]},
   {"cell": [74, 33], "flags": ["impassable"]},
   {"cell": [75, 33], "flags": ["impassable"]},
   {"cell": [149, 9], "flags": ["impassable"]},
   {"cell": [150, 16], "flags": ["impassable"]},
-  {"cell": [155, 18], "flags": ["impassable"]}
+  {"cell": [155, 18], "flags": ["impassable"]},
+  {"cell": [81, 62], "flags": ["impassable"]},
+  {"cell": [82, 62], "flags": ["impassable"]},
+  {"cell": [83, 62], "flags": ["impassable"]},
+  {"cell": [81, 63], "flags": ["impassable"]},
+  {"cell": [82, 63], "flags": ["impassable"]},
+  {"cell": [83, 63], "flags": ["impassable"]},
+  {"cell": [81, 64], "flags": ["impassable"]},
+  {"cell": [82, 64], "flags": ["impassable"]},
+  {"cell": [83, 64], "flags": ["impassable"]}
  ],
  "collapses": [],
- "world_rect": [0, 0, 80, 80],
+ "world_rect": [0, 0, 112, 80],
  "floors": [{"id": "wolf_tunnel", "rect": [126, 2, 34, 22], "kind": "cave", "name": {"ko": "재가 스민 굴", "en": "The Ash-Choked Burrow"}, "dark": true}],
  "links": [
   {"a": [64, 32], "b": [64, 35], "kind": "rope", "name": {"ko": "마차 밧줄을 타고 협곡으로", "en": "Down the wagon rope into the gorge"}, "name_b": {"ko": "마차 밧줄을 타고 오르기", "en": "Up the wagon rope"}},
@@ -657,6 +1422,16 @@
    "name_b": {"ko": "협로 북쪽으로 나가기", "en": "Out north of the pass"},
    "art_a": "pit_trap.empty",
    "art_b": "stairs_up.worn"
+  },
+  {
+   "a": [59, 63],
+   "b": [62, 57],
+   "kind": "cave",
+   "name": {"ko": "바위 다리 밑으로 지나가기", "en": "Pass under the stone arch"},
+   "name_b": {"ko": "바위 다리 밑으로 지나가기", "en": "Pass under the stone arch"},
+   "levels": 0,
+   "art_a": "gravel.sparse",
+   "art_b": "gravel.sparse"
   }
  ],
  "movers": [
@@ -686,15 +1461,11 @@
   {"id": "grove_3_2", "kind": "custom", "file": "ember_mesh", "fn": "grove", "cell": [30, 61], "y": 0.0, "trees": [[0, 0, 3.77]], "seed": 29},
   {"id": "grove_3_3", "kind": "custom", "file": "ember_mesh", "fn": "grove", "cell": [32, 59], "y": 0.0, "trees": [[0, 0, 4.89]], "seed": 30},
   {"id": "grove_3_4", "kind": "custom", "file": "ember_mesh", "fn": "grove", "cell": [42, 56], "y": 0.0, "trees": [[0, 0, 4.47]], "seed": 31},
-  {"id": "grove_3_5", "kind": "custom", "file": "ember_mesh", "fn": "grove", "cell": [42, 71], "y": 0.0, "trees": [[0, 0, 4.72]], "seed": 32},
   {"id": "grove_3_6", "kind": "custom", "file": "ember_mesh", "fn": "grove", "cell": [31, 70], "y": 0.0, "trees": [[0, 0, 4.67]], "seed": 33},
-  {"id": "grove_4_0", "kind": "custom", "file": "ember_mesh", "fn": "grove", "cell": [53, 64], "y": 0.0, "trees": [[0, 0, 3.83]], "seed": 36},
-  {"id": "grove_4_1", "kind": "custom", "file": "ember_mesh", "fn": "grove", "cell": [58, 59], "y": 0.0, "trees": [[0, 0, 4.09]], "seed": 37},
   {"id": "grove_4_2", "kind": "custom", "file": "ember_mesh", "fn": "grove", "cell": [51, 55], "y": 0.0, "trees": [[0, 0, 4.09]], "seed": 38},
   {"id": "grove_4_3", "kind": "custom", "file": "ember_mesh", "fn": "grove", "cell": [52, 61], "y": 0.0, "trees": [[0, 0, 4.67]], "seed": 39},
   {"id": "grove_4_4", "kind": "custom", "file": "ember_mesh", "fn": "grove", "cell": [50, 59], "y": 0.0, "trees": [[0, 0, 4.62]], "seed": 40},
   {"id": "grove_4_5", "kind": "custom", "file": "ember_mesh", "fn": "grove", "cell": [55, 52], "y": 0.0, "trees": [[0, 0, 5.18]], "seed": 41},
-  {"id": "grove_4_6", "kind": "custom", "file": "ember_mesh", "fn": "grove", "cell": [60, 61], "y": 0.0, "trees": [[0, 0, 4.37]], "seed": 42},
   {"id": "grove_5_0", "kind": "custom", "file": "ember_mesh", "fn": "grove", "cell": [10, 65], "y": 0.0, "trees": [[0, 0, 4.03]], "seed": 45},
   {"id": "grove_5_1", "kind": "custom", "file": "ember_mesh", "fn": "grove", "cell": [8, 61], "y": 0.0, "trees": [[0, 0, 3.62]], "seed": 46},
   {"id": "grove_5_2", "kind": "custom", "file": "ember_mesh", "fn": "grove", "cell": [7, 69], "y": 0.0, "trees": [[0, 0, 4.2]], "seed": 47},

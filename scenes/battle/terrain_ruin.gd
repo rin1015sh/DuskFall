@@ -51,6 +51,7 @@ var _built := {}  # art.ruin_walls_built — 이 재질의 벽은 바위가 아�
 var _rock_d := {}  # 벽 칸 → 열린 칸까지 거리(1 = 맞닿음)
 var _rock_memo := {}
 var _void := {}  # 허공 칸(void_sky.gd)
+var _deep := Color(0, 0, 0, 0)  # 허공 벼랑 밑동 색(art.void "deep")
 var _void_d := {}  # 땅 칸 → 가장 가까운 허공까지 가로 거리
 
 
@@ -67,6 +68,8 @@ func _init(host) -> void:
 	rock_walls = String(art.get("ruin_walls", "")) == "rock"
 	if rock_walls:
 		_cliff = float(art.get("void", {}).get("cliff", 0.0))
+		if art.get("void", {}).has("deep"):
+			_deep = Color.html(str(art["void"]["deep"]))
 		for m in art.get("ruin_walls_built", []):
 			_built[String(m)] = true
 		_rock_dist()
@@ -607,7 +610,7 @@ func _rock(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: flo
 	# (2026-12-22: 평면 번호 = 단 높이 — 비스듬한 절벽은 칸마다 평면이 달라 바위 덩이가 칸 폭으로 끊겼다)
 	var pid := Vector2(float(posmod(roundi(y1 * 4.0) * 7 + 3, 997)), 0.0)
 	var en := _edge_normals(c0, c1, n)
-	var cb := _shade(y0, y0, y1)
+	var cb := _shade(y0, y0, y1) if y0 >= 0.0 or _deep.a == 0.0 else _deep  # 허공 벼랑: 깊은 곳 색으로 가라앉는다
 	var ct := _shade(y1, y0, y1)
 	for i in S:
 		var a: Vector3 = ep[i]

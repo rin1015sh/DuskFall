@@ -84,8 +84,9 @@ static func _bake(map: Dictionary, presets: Dictionary) -> Dictionary:
 	t["floor"].resize(n)
 	_apply_rows(t, map)
 	var layers: Array = map.get("layers", [])
-	for li in layers.size():
-		var layer: Dictionary = layers[li]
+	for i in layers.size():
+		var layer: Dictionary = layers[i]
+		var li := int(layer.get("salt", i))  # 흔들림·흩기 씨 — 층을 끼워도 옛 층 모양이 안 바뀌게 제 번호를 적을 수 있다(2026-12-27)
 		match String(layer.get("type", "")):
 			"fill":
 				_layer_fill(t, layer)
@@ -303,6 +304,19 @@ static func _slope_band(t: Dictionary, cells: Dictionary, run: int, layer: Dicti
 
 
 ## 곡선 띠(길·강)
+## 길 높이를 앞뒤 n칸 평균으로 고른다(path "ease") — 들쭉날쭉한 경계 위에서 한 칸씩 오르내려 바둑판처럼 보이던 것. 한 칸에 1단 안은 그대로 지켜진다
+static func _ease_prof(cut: PackedInt32Array, fill: PackedInt32Array, n: int) -> PackedInt32Array:
+	var out := PackedInt32Array()
+	out.resize(cut.size())
+	for k in cut.size():
+		var sum := 0.0
+		for j in range(k - n, k + n + 1):
+			var q := clampi(j, 0, cut.size() - 1)
+			sum += (cut[q] + fill[q]) * 0.5
+		out[k] = floori(sum / (2 * n + 1) + 0.25)
+	return out
+
+
 static func _layer_path(t: Dictionary, layer: Dictionary, li: int, river: bool) -> void:
 	var samples := spline(_points(layer.get("points", [])), 4)
 	if samples.size() < 2:
@@ -342,6 +356,8 @@ static func _layer_path(t: Dictionary, layer: Dictionary, li: int, river: bool) 
 		prof.resize(hs.size())
 		for k in hs.size():
 			prof[k] = cut[k] if river else floori((cut[k] + fill[k]) / 2.0)
+		if not river and int(layer.get("ease", 0)) > 0:
+			prof = _ease_prof(cut, fill, int(layer["ease"]))
 		if river and layer.has("height"):
 			prof.fill(int(layer["height"]))  # 강 물높이 하나(2026-12-19 — 깎기 높이가 오르내리면 물이 계단처럼 보였다)
 	# 띠 칸: 가장 가까운 표본까지 거리 ≤ 너비 반(흔들기)

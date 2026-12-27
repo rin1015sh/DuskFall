@@ -194,3 +194,17 @@ func test_quit_clears_spell_instances() -> void:
 	bus.free()
 	assert_true(Spellcasting.instances.is_empty())
 	kept.clear()
+
+
+## 맵이 고쳐져 저장된 자리가 허공·벽이 됐으면 가까운 땅에 선다(언덕길 자연 지형 길)
+func test_party_saved_on_lost_ground_lands_nearby() -> void:
+	var w: Dictionary = _own_all(WorldBuilder.build("ember_road"))["world"]
+	var snap: Dictionary = SaveGame.parse(JSON.stringify(SaveGame.snapshot(w)))
+	var who := str(w["party"][0].name)
+	snap["creatures"][who]["cell"] = [48, 77]  # 옛 협곡 바닥 — 지금은 허공
+	var w2: Dictionary = _own_all(SaveGame.rebuild(snap))["world"]
+	var g: Node = w2["grid"]
+	var c: Vector2i = g.cell_of(_find(w2, who))
+	assert_true(w["grid"].has_flag(Vector2i(48, 77), "impassable"), "허공 칸")
+	assert_false(g.has_flag(c, "impassable") or g.has_flag(c, "wall"), "설 수 있는 칸 %s" % c)
+	assert_true(Vector2(c - Vector2i(48, 77)).length() < 6.0, "가까운 칸 %s" % c)

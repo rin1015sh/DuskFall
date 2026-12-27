@@ -9,6 +9,7 @@ extends "res://scenes/battle/ruin_mesh.gd"
 ## turret(성한 네모 탑) merlons(성가퀴 줄) gatehouse(성문 문루 — 닫힌 문, 성벽 앞면 z에 맞춘다).
 
 const V := preload("res://scenes/battle/view3d.gd")
+const RockArch := preload("res://scenes/battle/rock_arch.gd")
 const CAM_FACE := Vector3(0, 0.78, 0.62)  # 게임 카메라(남쪽 위 51.3°)를 보는 방향
 const CAM_UP := Vector3(0, 0.62, -0.78)
 const FALLS_SHADER := preload("res://scenes/battle/water_fall.gdshader")
@@ -155,6 +156,11 @@ func _p_frieze(p: Dictionary) -> void:
 		_box("carved", Vector3(x + 0.5, y, z - 0.05), Vector3(0.49, 0.26, 0.3), Basis(), Color.WHITE, "block_top")
 		x += 1.0
 	_box("masonry", Vector3((x0 + x1) * 0.5, y + 0.36, z - 0.08), Vector3((x1 - x0) * 0.5 + 0.1, 0.1, 0.42), Basis(), Color.WHITE, "block_top")
+
+
+## 천연 돌다리(rock_arch.gd)
+func _p_rock_arch(p: Dictionary) -> void:
+	RockArch.build(self, p)
 
 
 ## 높은 아치 돌다리(동서): 교각·아치 몸통·판돌·난간, 다리 칸 판 높이·밑 물

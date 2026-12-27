@@ -7,6 +7,9 @@ extends "res://scenes/battle/ruin_props.gd"
 
 const CHUNK := 32
 const DENSITY := 0.16
+const SurroundVoid := preload("res://scenes/battle/surround_void.gd")
+
+var _gap: RefCounted = null
 
 
 ## parent 아래 봉우리·추가 소품
@@ -38,6 +41,10 @@ func build(parent: Node3D) -> void:
 ## 봉우리를 세울 칸: 바위 덩이 안쪽(둘레가 모두 바위)이고 맨 아래 두 줄(화면 앞)이 아닌 곳
 func spot(c: Vector2i, dens: float) -> bool:
 	var t: RefCounted = mv.ruin_t
+	if _gap == null:
+		_gap = SurroundVoid.new(mv)
+	if _gap.has(c):
+		return false  # 맵 밖으로 이어진 허공 위
 	if not t.is_rock(c) or c.y >= mv.grid.size.y - 3 or mv._props_at.has(c):
 		return false
 	# 얇은 바위 담(1~2칸)에도 작은 덩이로 — 좌우로 이어진 곳만(끝에서 비어져 나오지 않게)

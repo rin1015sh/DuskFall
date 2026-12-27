@@ -51,7 +51,7 @@
 | --- | --- |
 | 위에서 본 미리보기(몇 초) | `godot --headless --path . -s res://tools/map_preview.gd -- --map=<id> --out=<png> --px=6` (초안 `--file=<json>`) |
 | 걸어서 닿는지·2×2 길 | 데이터 검증 `godot --headless --path . -s res://tools/validate_data.gd` (경고) — scripts/rules/map_check.gd |
-| 맵별 개편 도구(2026-12-24 — 다시 돌려도 같다) | `python3 tools/maps/<파일>.py` — small_quests(작은 퀘스트의 사람·집)·isles(호박 정원)·olune_flood·calledan_city·evening_cliff·observatory_dome·seventh_wall·vartan_palace·amber_waves·ember_ridge·vale_first_dusk. 공용 base.py, 좌표 옮기기 mapshift.py |
+| 맵별 개편 도구(2026-12-24 — 다시 돌려도 같다) | `python3 tools/maps/<파일>.py` — ember_pass(언덕길 낭떠러지·좁은 길)·small_quests(작은 퀘스트의 사람·집)·isles(호박 정원)·olune_flood·calledan_city·evening_cliff·observatory_dome·seventh_wall·vartan_palace·amber_waves·ember_ridge·vale_first_dusk. 공용 base.py, 좌표 옮기기 mapshift.py |
 | 컷신·무너짐 캡처 | `--cutscene=<id> --cut_step=<n>`, 무너진 뒤 모습 `--collapse=<id>` |
 | 길이 몇 개인지(외길 찾기 — 2026-12-24) | `godot --headless --path . -s res://tools/map_routes.gd -- --map=<id>` 시작 → 구역마다 서로 떨어진 길 수와 길이. 숨은 문·레버로 여는 길은 세지 않는다 |
 | 칸 값 찍어 보기 | map_shapes.bake 결과를 작은 스크립트로(다리·여울 칸 확인 등). 높이·벽·막힘·물체·소품 글자표: `godot --headless --path . -s res://tools/map_cells.gd -- --map=<id> --rect=x0,y0,x1,y1`(`--out=<txt>` 맵 전체) |
@@ -120,6 +120,9 @@
 | 2026-12-27 | 층을 중간에 끼우거나 지우지 않는다(맨 끝에 붙이거나 같은 수로 바꾼다) | 뒤 층의 소품 흩기 씨가 밀려 나무·바위가 길을 막았다 |
 | 2026-12-27 | **칼레단 광장은 해시계탑 그늘(`shadow` 칸 + `art.moods`)**, 행렬의 등이 닿은 만큼(`march_lamp_1~6`) 등이 켜지고 빛이 한 단계씩 오른다 | 축제 거리 싸움의 결과가 광장에 남게 |
 | 2026-12-27 | 호박 평원 남동 들: 굳은 화살 줄 둘·불길 줄 하나와 꺼진 등 셋, 활시위를 놓은 채 굳은 사람 다섯 | 멈춘 전장 — 자리 싸움을 퍼즐로 |
+| 2026-12-27 | **자연 지형 길(언덕길 시범)**: 깊은 곳을 먼저 파고 남은 땅이 길이 되게. 벼랑길·칼날 능선·바위 협곡·천연 돌다리·바위 비탈. 벼랑은 주로 남쪽으로 떨어뜨린다 | 평지에 고지대를 박은 느낌이라는 사용자 지적. 카메라가 남쪽 위에 있어 북쪽으로 꺼지는 면은 안 보임 |
+| 2026-12-27 | 지형을 다시 짤 때 **싸움터 안쪽 높이는 옛 맵과 칸 단위로 견준다**(층마다 `salt`로 옛 모양 고정) | 높이 한 단·비탈 하나가 달라져 언덕길 매복 승률이 77 → 55%까지 내려갔다. 되돌리니 옛 값 그대로 |
+| 2026-12-27 | 싸움이 나는 곳의 낙차는 8단까지, 더 깊은 곳은 못 지나가는 허공 | 떨어지면 8단 = 최대 체력의 약 절반, 14단부터 즉사(사용자 확인) |
 
 ## 6. 맵 목록
 
@@ -132,7 +135,7 @@
 | terrain_presets_demo | 40×26 | 글자 지도 + 도장 | 지형 프리셋 모음 |
 | forest_ford | 64×52 | 도형 층 | 도형 층 시범 |
 | ashbrook_vale | 244×140 | 도형 층 + 자연 지형 | 1막 잿개울 골짜기(남쪽 길 = 감방에서 나오는 곳, 동쪽 고갯길 → ember_road) · 개편 시범 — 높이 0~16, 거미 굴·농가 지하실 층 |
-| ember_road | 80×80 | 도형 층 | 1막 언덕길 — 매복 협로·불탄 마차·늑대 굴(황혼낙하 1막 4절), 북동 → vartan_march |
+| ember_road | 162×80 (본 지역 112×80) | 도형 층 + 낭떠러지 | 생성기 tools/maps/ember_pass.py · 1막 언덕길 — 매복 협로·불탄 마차·늑대 굴(황혼낙하 1막 4절), 북동 → vartan_march |
 | amber_fields | 160×140 | 도형 층 | 2막 허브 — 경계 안쪽 진입·물방앗간/출장 수도원 거점·재망토 야영지·협곡·떨어진 해 구덩이·고요골·빚 매복·동쪽 그림자 들·동쪽 왕도(등불 길·축제 행렬·점등인 언덕·칼레단 성문 — 12-22 지형) |
 | vartan_march | 160×140 | 도형 층 | 1막 경계 앞 바르탄 영지 — 피난민 캠프·출장소·장원(무단 침입)·광산·동문 헌납 집결지·버려진 초소·황혼 경계(1막 5절) |
 | house_of_evening | 160×140 | 도형 층 | 2막 저녁의 집 본원 — 순례자 들·정문 비탈·회랑(무단 침입)·예배당·원장실·숙소·굳은 꽃 정원(몰래 길)·지하 쉼터(긴 홀 여섯·저녁 등불·반투명 줄)·하수로(동쪽 끝 → amber_fields)

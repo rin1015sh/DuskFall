@@ -81,3 +81,24 @@ static func unlink(x: Dictionary) -> void:
 	x.erase("holders")
 	if int(x.get("turns_left", -1)) < 0:
 		x["until_long_rest"] = true
+
+
+## 저장된 칸이 지금 맵에서 못 서는 땅이면(맵이 고쳐져 벽·허공이 됨) 가장 가까운 설 수 있는 칸 — 불러온 일행이 갇히지 않게(2026-12-27).
+## 못 찾으면(열두 칸 안) 그 칸 그대로.
+static func standable(grid: Node, c: Vector2i) -> Vector2i:
+	if not grid.in_bounds(c) or not _shut(grid, c):
+		return c
+	var best := c
+	var bd := 1e9
+	for dy in range(-12, 13):
+		for dx in range(-12, 13):
+			var n := c + Vector2i(dx, dy)
+			var d := Vector2(dx, dy).length()
+			if d < bd and grid.in_bounds(n) and not _shut(grid, n) and grid.creature_at(n) == null:
+				bd = d
+				best = n
+	return best
+
+
+static func _shut(grid: Node, c: Vector2i) -> bool:
+	return grid.has_flag(c, "wall") or grid.has_flag(c, "impassable")
