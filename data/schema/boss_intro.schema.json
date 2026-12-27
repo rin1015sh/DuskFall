@@ -1,0 +1,61 @@
+{
+ "$comment": "우두머리 등장 연출(scenes/battle/scene_boss.gd)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "boss_intros"
+ ],
+ "properties": {
+  "schema": {
+   "const": "boss_intro_v1"
+  },
+  "note_ko": {
+   "type": "string"
+  },
+  "boss_intros": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "motion",
+     "line",
+     "source"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "motion": {
+      "type": "string"
+     },
+     "plate": {
+      "type": "string"
+     },
+     "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "ko",
+       "en"
+      ],
+      "properties": {
+       "ko": {
+        "type": "string"
+       },
+       "en": {
+        "type": "string"
+       }
+      }
+     },
+     "source": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

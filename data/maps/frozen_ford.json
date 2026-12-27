@@ -522,8 +522,8 @@
    "name": {"ko": "얼음 속의 나룻배", "en": "The Ferry in the Ice"},
    "success": {
     "text": {
-     "ko": "뱃사공이 노를 짚은 채 뒤를 돌아보고 있습니다. 남쪽 나루터에 선 누군가에게 손을 흔들던 참입니다. 등불의 불꽃이 [slow]흔들리다 만 모양 그대로[/slow] 서 있습니다. 얼음이 아니라 시간이 언 것입니다.",
-     "en": "The ferryman is leaning on his oar and looking back over his shoulder. He was waving to someone on the south landing. The flame in his lantern [slow]has stopped halfway through a flicker.[/slow] It isn't the water that froze here. It's the hour."
+     "ko": "뱃사공이 노를 짚은 채 뒤를 돌아보고 있습니다. 남쪽 나루터에 선 누군가에게 손을 흔들던 참입니다. 등불의 불꽃이 흔들리다 만 모양 그대로 서 있습니다.",
+     "en": "The ferryman is leaning on his oar and looking back over his shoulder. He was waving to someone on the south landing. The flame in his lantern has stopped halfway through a flicker."
     }
    },
    "fail": {"text": {"ko": "뱃사공 하나가 얼음 속에서 웃고 있습니다. 스물을 갓 넘긴 얼굴입니다.", "en": "A ferryman is smiling inside the ice. He can't be much past twenty."}}
@@ -558,8 +558,8 @@
    "name": {"ko": "얼음에 파인 손자국", "en": "A Handprint Worn into the Ice"},
    "success": {
     "text": {
-     "ko": "얼음에 문짝만 한 손자국이 깊이 파여 있습니다. 같은 자리를 [slow]아주 오래[/slow] 짚고 있었던 자국입니다. 바로 아래 얼음 속에 작은 손 하나가 마주 대고 있습니다. 작다고 해도 당신의 머리만 합니다.",
-     "en": "A handprint as big as a door is sunk deep into the ice. Someone has been leaning on this same spot for [slow]a very long time.[/slow] Right beneath it, inside the ice, a smaller hand is pressed up against the other side. It's still as big as your head."
+     "ko": "얼음에 문짝만 한 손자국이 깊이 파여 있습니다. 같은 자리를 아주 오래 짚고 있었던 자국입니다. 바로 아래 얼음 속에 작은 손 하나가 마주 대고 있습니다. 작다고 해도 당신의 머리만 합니다.",
+     "en": "A handprint as big as a door is sunk deep into the ice. Someone has been leaning on this same spot for a very long time. Right beneath it, inside the ice, a smaller hand is pressed up against the other side. It's still as big as your head."
     }
    },
    "fail": {"text": {"ko": "얼음에 문짝만 한 손자국이 파여 있습니다. 눈이 쌓일 틈이 없었는지 거기만 맑습니다.", "en": "A handprint as big as a door is worn into the ice. It must never have had time to snow over. The ice is clear only there."}}
@@ -573,8 +573,8 @@
    "name": {"ko": "발톱으로 그은 줄", "en": "Lines Scored by a Claw"},
    "success": {
     "text": {
-     "ko": "바위에 발톱으로 그은 줄이 열다섯. 줄의 높이가 모두 같습니다. 해마다 여기 서서 [slow]키를 잰 것입니다.[/slow] 한 번도 자라지 않았습니다.",
-     "en": "Fifteen lines are scored into the rock, all at the same height. Someone stood here once a year [slow]to see how tall they'd grown.[/slow] They hadn't."
+     "ko": "바위에 발톱으로 그은 줄이 열다섯. 줄의 높이가 모두 같습니다. 줄 옆마다 작은 발자국이 있습니다. 발자국 크기도 모두 같습니다.",
+     "en": "Fifteen lines are scored into the rock, all at the same height. Beside each line is a small footprint. Those are all the same size, too."
     },
     "unlock": ["ff_tally"]
    },
@@ -589,8 +589,8 @@
    "name": {"ko": "눈 위의 작은 발자국", "en": "Small Footprints in the Snow"},
    "success": {
     "text": {
-     "ko": "맨발 자국 하나가 용 바위 쪽으로 올라갔습니다. 발가락이 넷입니다. 끌려간 자국은 없습니다. 중간중간 [slow]깡충 뛴 자리[/slow]까지 있습니다.",
-     "en": "One set of bare footprints goes up toward the dragon's rock. There are four toes on each foot. Nobody was dragged. Here and there, whoever it was [slow]was skipping.[/slow]"
+     "ko": "맨발 자국 하나가 용 바위 쪽으로 올라갔습니다. 발가락이 넷입니다. 끌려간 자국은 없습니다. 중간중간 깡충 뛴 자리까지 있습니다.",
+     "en": "One set of bare footprints goes up toward the dragon's rock. There are four toes on each foot. Nobody was dragged. Here and there, whoever it was was skipping."
     },
     "unlock": ["ff_mog_trail"]
    },

@@ -495,8 +495,8 @@
    "name": {"ko": "숨 쉬는 구멍", "en": "The Breathing Hole"},
    "success": {
     "text": {
-     "ko": "구멍이 숨을 들이쉬고, 멈추었다가, 누런 홀씨를 내쉽니다. 땅 밑에 이만큼 큰 허파가 있다는 뜻입니다. 마른 땅만 밟으면 지나갈 수 있겠지만, 불은 켜지 않는 편이 낫겠습니다.",
-     "en": "The hole breathes in, waits, and breathes out a plume of yellow spores. That means there's something under the ground with lungs this big. You could walk across if you keep to the dry patches, but you'd better not light a fire."
+     "ko": "구멍이 숨을 들이쉬고, 멈추었다가, 누런 홀씨를 내쉽니다. 마른 땅만 밟으면 지나갈 수 있겠지만, 불은 켜지 않는 편이 낫겠습니다.",
+     "en": "The hole breathes in, waits, and breathes out a plume of yellow spores. You could walk across if you keep to the dry patches, but you'd better not light a fire."
     },
     "unlock": ["gw_vent_rhythm"]
    },
@@ -566,7 +566,7 @@
    "name": {"ko": "닳지 않은 새끼들", "en": "The Children Who Haven't Worn"},
    "success": {
     "text": {
-     "ko": "술래잡기를 하다 멈춘 새끼 여덟이, 열다섯 해가 지났는데 솜털까지 그대로입니다. 발목마다 버섯 뿌리가 감겨 있고, [wave]그 뿌리가 숨을 쉽니다.[/wave] 무엇인가 이 애들의 꿈을 먹으면서, 먹는 동안은 닳지 않게 붙들어 두는 겁니다.",
+     "ko": "술래잡기를 하다 멈춘 새끼 여덟이, 열다섯 해가 지났는데 솜털까지 그대로입니다. 발목마다 버섯 뿌리가 감겨 있고, [wave]그 뿌리가 숨을 쉽니다.[/wave] 무엇인가 이 애들의 꿈을 먹고 있습니다. 먹는 동안은 닳지 않습니다.",
      "en": "Eight little ones stopped in the middle of a game of tag, and after fifteen years even the down on them is whole. Mushroom roots are wound around every ankle, and [wave]the roots are breathing.[/wave] Something is eating these children's dreams, and for as long as it eats, it keeps them from wearing away."
     },
     "unlock": ["gw_know_kids"]

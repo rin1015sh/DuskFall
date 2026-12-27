@@ -184,7 +184,7 @@
    "name": {"ko": "단에 새긴 끌 자국", "en": "Chisel Marks on the Step"},
    "success": {
     "text": {
-     "ko": "단마다 거인의 손으로 같은 글을 새겼습니다. 「[b]아래부터. 빈자리부터.[/b] 급하면 무너진다.」 글씨 옆에는 해를 그린 동그라미가 있고, 동그라미 옆에 작은 사람 모양이 하나 앉아 있습니다. 거인치고 작은 것입니다.",
+     "ko": "단마다 거인의 손으로 같은 글을 새겼습니다. 「[b]아래부터. 빈자리부터.[/b] 급하면 무너진다.」 글씨 옆에는 해를 그린 동그라미가 있고, 동그라미 옆에 작은 사람 모양이 하나 앉아 있습니다. 거인치고는 작습니다.",
      "en": "The same words are carved into every step in a giant's hand: \"[b]From the bottom. Fill the gaps first.[/b] Hurry, and it falls.\" Beside them is a circle for the sun, and beside the circle, a small seated figure. Small for a giant, that is."
     },
     "unlock": ["gs_order"]
@@ -200,8 +200,8 @@
    "name": {"ko": "이름이 있는 단", "en": "A Step with Names in It"},
    "success": {
     "text": {
-     "ko": "이 단의 돌에는 글씨가 있습니다. [slow]이름과 두 개의 날짜.[/slow] 스무 개쯤 되는 묘비가 반듯하게 맞물려 있습니다. 골렘은 '돌을 가져와라'는 말을 들었고, 이것도 돌입니다.",
-     "en": "The stones in this step have writing on them. [slow]A name and two dates.[/slow] There must be twenty headstones here, fitted together as neatly as tiles. The golem was told to fetch stone. These are stone."
+     "ko": "이 단의 돌에는 글씨가 있습니다. 이름과 두 개의 날짜. 스무 개쯤 되는 묘비가 반듯하게 맞물려 있습니다. 골렘은 '돌을 가져와라'는 말을 들었고, 이것도 돌입니다.",
+     "en": "The stones in this step have writing on them. A name and two dates. There must be twenty headstones here, fitted together as neatly as tiles. The golem was told to fetch stone. These are stone."
     },
     "unlock": ["gs_graves"]
    },
@@ -216,8 +216,8 @@
    "name": {"ko": "떨어진 세 단", "en": "The Three Fallen Steps"},
    "success": {
     "text": {
-     "ko": "바람에 무너진 돌은 옆으로 흩어집니다. 이 돌들은 모두 [b]앞으로[/b] 떨어졌습니다. 가장 큰 조각에 손자국이 둘 남아 있습니다. 젖은 손이 짚었고, 그 물기가 [slow]아직 따끔거립니다.[/slow]",
-     "en": "Stones brought down by wind scatter to the side. These all fell [b]forward.[/b] There are two handprints on the biggest piece. The hands were wet, and the water [slow]still stings a little[/slow] when you touch it."
+     "ko": "바람에 무너진 돌은 옆으로 흩어집니다. 이 돌들은 모두 [b]앞으로[/b] 떨어졌습니다. 가장 큰 조각에 손자국이 둘 남아 있습니다. 젖은 손이 짚었고, 그 물기가 아직 따끔거립니다.",
+     "en": "Stones brought down by wind scatter to the side. These all fell [b]forward.[/b] There are two handprints on the biggest piece. The hands were wet, and the water still stings a little when you touch it."
     },
     "unlock": ["gs_pushed"]
    },
@@ -234,8 +234,8 @@
    "name": {"ko": "해의 발치", "en": "The Foot of the Sun"},
    "success": {
     "text": {
-     "ko": "여기서도 해는 똑같이 멉니다. 그 대신 다른 것이 보입니다. 해에서 가늘고 검은 금 하나가 [slow]곧게[/slow] 내려와 칼레단의 가장 높은 지붕에 닿아 있습니다. 바늘 같습니다. 해를 붙든 것은 [b]하늘에 있지 않습니다.[/b]",
-     "en": "The sun is just as far away from here. But you can see something else. A thin black line comes down from it, [slow]perfectly straight,[/slow] and touches the highest roof in Calledan. It looks like a needle. Whatever is holding the sun, [b]it isn't in the sky.[/b]"
+     "ko": "여기서도 해는 똑같이 멉니다. 그 대신 다른 것이 보입니다. 해에서 가늘고 검은 금 하나가 곧게 내려와 칼레단의 가장 높은 지붕에 닿아 있습니다. 바늘 같습니다. 해를 붙든 것은 [b]하늘에 있지 않습니다.[/b]",
+     "en": "The sun is just as far away from here. But you can see something else. A thin black line comes down from it, perfectly straight, and touches the highest roof in Calledan. It looks like a needle. Whatever is holding the sun, [b]it isn't in the sky.[/b]"
     },
     "unlock": ["gs_needle"]
    },

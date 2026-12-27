@@ -25,8 +25,8 @@
    "zoom": 1.0,
    "sec": 3.2,
    "text": {
-    "ko": "계단이다. 한 단이 집채만 하다. 그 옆구리에 누가 사람이 디딜 만한 계단을 따로 파 놓았다.",
-    "en": "It's a stair, and every step is as tall as a house. Someone has cut smaller steps into the side, just the right size for people."
+    "ko": "계단 한 단이 집채만 합니다. 그 옆구리에 누가 사람 발에 맞는 계단을 따로 파 놓았습니다.",
+    "en": "Every step of this stair is as tall as a house. Someone has cut smaller ones into the side, sized for human feet."
    },
    "fade": 0,
    "fade_sec": 1.2
@@ -39,8 +39,8 @@
    "zoom": 0.5,
    "sec": 3.4,
    "text": {
-    "ko": "위로 갈수록 돌빛이 새것이다. 망치 소리가 난다. 한 번, 그리고 먼지를 부는 숨 한 번.",
-    "en": "The stone gets newer the higher you look. You can hear a hammer. One tap, then one breath to blow away the dust."
+    "ko": "위로 갈수록 돌빛이 새것입니다. 망치 소리가 한 번 나고, 먼지를 부는 소리가 납니다.",
+    "en": "The stone gets newer the higher you look. A hammer taps once, and then someone blows away the dust."
    }
   },
   {
@@ -51,8 +51,8 @@
    "zoom": 0.5,
    "sec": 3.8,
    "text": {
-    "ko": "계단은 멈춘 해를 향해 똑바로 올라가다가, 세 단이 모자란 자리에서 끊겨 있다.",
-    "en": "It climbs straight toward the stopped sun. Then it breaks off, three steps short of the top."
+    "ko": "계단은 멈춘 해를 향해 똑바로 올라가다가, 세 단이 모자란 자리에서 끊겨 있습니다.",
+    "en": "It climbs straight toward the stopped sun and breaks off three steps short."
    }
   },
   {

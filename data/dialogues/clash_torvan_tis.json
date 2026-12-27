@@ -204,8 +204,8 @@
   {
    "id": "warned",
    "text": {
-    "ko": "토르방은 짐의 끈을 확인하고, 같은 끈을 한 번 더 확인합니다. 언제든 떠날 수 있게 해 두려는 모양입니다. 토르방: 「[b]두 번[/b]이다.」",
-    "en": "Torvan checks the straps on his pack, and then checks the same straps again. He seems to be making sure he can leave whenever he likes. Torvan: \"That's [b]two.[/b]\""
+    "ko": "토르방은 짐의 끈을 확인하고, 같은 끈을 한 번 더 확인합니다. 토르방: 「[b]두 번[/b]이다.」",
+    "en": "Torvan checks the straps on his pack, and then checks the same straps again. Torvan: \"That's [b]two.[/b]\""
    },
    "effects": [
     {

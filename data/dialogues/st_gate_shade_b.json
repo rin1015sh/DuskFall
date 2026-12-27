@@ -12,8 +12,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "그림자가 벽에 붙은 제 몸을 손끝으로 더듬고 있습니다. 무언가를 찾는 모양입니다. 「[wave]…내 발… 여기 있었는데…[/wave]」",
-    "en": "The shadow is feeling along the wall where its own body lies, looking for something. \"[wave]...My feet... they were here...[/wave]\""
+    "ko": "그림자가 벽에 붙은 제 몸을 손끝으로 더듬고 있습니다. 「[wave]…내 발… 여기 있었는데…[/wave]」",
+    "en": "The shadow is feeling along the wall where its own body lies, looking for something. [wave]they were here...[/wave]\""
    },
    "options": [
     {

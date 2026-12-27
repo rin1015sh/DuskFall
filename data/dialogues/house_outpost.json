@@ -153,8 +153,8 @@
     {
       "id": "convoy",
       "text": {
-        "ko": "「[wary]원하는 분들만 모십니다.[/wary]」 오렐은 공연히 찻잔을 반 바퀴 돌립니다. 그 말만으로는 마음에 걸리는 모양입니다. 「…대부분은요. 영주님께서 보내 주시는 분들도 있어요. 영주님은 정말 좋은 분이세요.」",
-        "en": "\"[wary]Only those who wish it.[/wary]\" Orel gives his cup half a turn for no reason. It seems that answer doesn't sit well with him. \"...Mostly. Some are sent to us by his lordship. His lordship is a very good man, really.\""
+        "ko": "「[wary]원하는 분들만 모십니다.[/wary]」 오렐은 공연히 찻잔을 반 바퀴 돌립니다. 「…대부분은요. 영주님께서 보내 주시는 분들도 있어요. 영주님은 정말 좋은 분이세요.」",
+        "en": "\"[wary]Only those who wish it.[/wary]\" Orel gives his cup half a turn for no reason. \"...Mostly. Some are sent to us by his lordship. His lordship is a very good man, really.\""
       },
       "effects": [
         {

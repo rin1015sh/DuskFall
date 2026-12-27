@@ -480,8 +480,8 @@
        "name": {"ko": "왕의 침대", "en": "The King's Bed"},
        "success": {
         "text": {
-         "ko": "이불에 접힌 자국이 그대로인 것을 보니 15년 동안 아무도 눕지 않았습니다. 그런데 베개 옆에 개켜 둔 여자 옷 한 벌은 다릅니다. [slow]매일 새로 개킨 자국[/slow]이 있거든요.",
-         "en": "The blanket still holds its fold, so nobody has slept here in fifteen years. The woman's dress lying beside the pillow is another matter, though. It has been [slow]folded again every single day.[/slow]"
+         "ko": "이불에 접힌 자국이 그대로인 것을 보니 15년 동안 아무도 눕지 않았습니다. 그런데 베개 옆에 개켜 둔 여자 옷 한 벌은 다릅니다. 매일 새로 개킨 자국이 있거든요.",
+         "en": "The blanket still holds its fold, so nobody has slept here in fifteen years. The woman's dress lying beside the pillow is another matter, though. It has been folded again every single day."
         }
        },
        "fail": {"text": {"ko": "왕의 침대는 이불 주름이 자로 잰 듯 반듯합니다. 온 방에 먼지가 앉았는데 딱 한 군데만 먼지가 없군요.", "en": "The King's bed is made with creases as straight as a ruler. There's dust all over the room, except in one place."}}
@@ -505,7 +505,7 @@
        "skill": "insight",
        "dc": 8,
        "name": {"ko": "아이들의 방", "en": "The Children's Room"},
-       "success": {"text": {"ko": "작은 침대가 두 개 있고, 벽에는 아이들 키를 잰 금이 있습니다. 셋의 금이 모두 [slow]같은 높이에서 멈췄습니다.[/slow]", "en": "There are two small beds, and the children's heights are marked on the wall. All three sets of marks [slow]stop at the same line.[/slow]"}},
+       "success": {"text": {"ko": "작은 침대가 두 개 있고, 벽에는 아이들 키를 잰 금이 있습니다. 셋의 금이 모두 같은 높이에서 멈췄습니다.", "en": "There are two small beds, and the children's heights are marked on the wall. All three sets of marks stop at the same line."}},
        "fail": {"text": {"ko": "작은 침대와 낮은 문고리가 있는 방입니다. 벽에 누가 금을 그어 두었는데, 벽지 무늬와 섞여 잘 알아볼 수 없습니다.", "en": "The beds in this room are small, and the door handle is set low. Someone has drawn lines on the wall, but they get lost in the pattern of the paper."}}
       },
       {
@@ -1184,8 +1184,8 @@
        "name": {"ko": "해", "en": "The Sun"},
        "success": {
         "text": {
-         "ko": "해가 손을 뻗으면 닿을 듯 가까운데 뜨겁지는 않습니다. 가까이서 보니 [gold][tremble]가장자리가 떨리고 있습니다.[/tremble][/gold] 15년 동안 붙잡혀 있던 것이 떨고 있는 겁니다.",
-         "en": "The sun looks close enough to touch, and yet it isn't hot. From this near, you can see that [gold][tremble]its edge is trembling.[/tremble][/gold] It has been held here for fifteen years, and it's shaking."
+         "ko": "해가 손을 뻗으면 닿을 듯 가까운데 뜨겁지는 않습니다. 가까이서 보니 [gold][tremble]가장자리가 떨리고 있습니다.[/tremble][/gold]",
+         "en": "The sun looks close enough to touch, and yet it isn't hot. From this near, you can see that [gold][tremble]its edge is trembling.[/tremble][/gold]"
         }
        },
        "fail": {
@@ -1312,8 +1312,8 @@
       },
       "fail": {
        "text": {
-        "ko": "누가 자던 자리입니다. 벽에 금과 동그라미가 가득한 걸 보니, 뭔가를 세다가 도중에 다른 것을 세기 시작한 모양입니다.",
-        "en": "Someone used to sleep here. The wall is covered in strokes and circles, as if they'd been counting one thing and then started counting another."
+        "ko": "누가 자던 자리입니다. 벽에 금을 긋다가, 도중부터 동그라미로 바뀝니다.",
+        "en": "Someone used to sleep here. The wall is covered in strokes, and partway along they turn into circles."
        }
       }
      }

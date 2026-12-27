@@ -25,8 +25,8 @@
    "zoom": 1.0,
    "sec": 3.0,
    "text": {
-    "ko": "평원은 오는 내내 조용했는데 여기는 시끄럽습니다. 사람 사는 소리가 납니다.",
-    "en": "The plain was silent the whole way here, but this place is loud. It's the sound of people living."
+    "ko": "흥정하는 소리, 우는 아기, 누가 놓친 접시. 며칠 만에 듣는 소리들입니다.",
+    "en": "Haggling, a crying baby, a dropped plate. You haven't heard sounds like these in days."
    },
    "fade": 0,
    "fade_sec": 1.2
@@ -39,8 +39,8 @@
    "zoom": 0.5,
    "sec": 3.8,
    "text": {
-    "ko": "기둥마다 모래등이 걸려 있습니다. 모래가 떨어지는 동안만 불이 들어오는 등입니다.",
-    "en": "There is a sand-lamp hanging on every post. Each one stays lit only while its sand is falling."
+    "ko": "기둥마다 모래등이 걸려 있습니다. 모래가 다 떨어지면 불도 꺼집니다.",
+    "en": "There's a sand-lamp on every post. When the sand runs out, so does the light."
    }
   },
   {

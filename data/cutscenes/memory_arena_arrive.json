@@ -25,7 +25,7 @@
    "zoom": 1.0,
    "sec": 3.0,
    "text": {
-    "ko": "발밑에서 글자가 바스락거린다. 문장 하나를 지나자 모래가 된다.",
+    "ko": "발밑에서 글자가 바스락거립니다. 문장 하나를 지나자 모래가 됩니다.",
     "en": "Letters crackle under your feet. One sentence further on, they turn into sand."
    },
    "fade": 0,
@@ -39,24 +39,22 @@
    "zoom": 0.5,
    "sec": 3.4,
    "text": {
-    "ko": "투기장이다. 관중석이 꽉 찼는데 아무도 소리를 내지 않는다. 소리는 아직 안 적혔다.",
-    "en": "It's an arena. Every seat is taken, and no one makes a sound. The sound hasn't been written yet."
+    "ko": "투기장 관중석이 꽉 찼습니다. 다들 입을 벌리고 있는데, 소리는 아직 안 적혔습니다.",
+    "en": "Every seat in the arena is taken. All the mouths are open. The sound hasn't been written yet."
    }
   },
-  {
-   "cam": [
+  {"plate": "arena_page", "cam": [
     26,
     12
    ],
    "zoom": 0.5,
    "sec": 3.6,
    "text": {
-    "ko": "높은 자리에서 젊은 왕이 손을 든다. 이 책에서 그는 한 번도 지지 않는다.",
+    "ko": "높은 자리에서 젊은 왕이 손을 듭니다. 이 책에서 그는 한 번도 지지 않습니다.",
     "en": "High above, a young king raises his hand. In this book, he never loses."
    }
   },
-  {
-   "cam": [
+  {"plate": "", "cam": [
     26,
     12
    ],

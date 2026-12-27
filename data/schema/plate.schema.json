@@ -39,24 +39,104 @@
      "brief_ko": {
       "type": "string"
      },
-     "text": {
+     "source": {
+      "type": "string"
+     },
+     "off": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "pan": {
       "type": "object",
-      "required": [
-       "ko",
-       "en"
-      ],
       "additionalProperties": false,
+      "required": [
+       "to"
+      ],
       "properties": {
-       "ko": {
-        "type": "string"
+       "from": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+         "type": "number",
+         "minimum": -1,
+         "maximum": 1
+        }
        },
-       "en": {
-        "type": "string"
+       "to": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+         "type": "number",
+         "minimum": -1,
+         "maximum": 1
+        }
+       },
+       "sec": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 60
        }
       }
      },
-     "source": {
-      "type": "string"
+     "air": {
+      "enum": [
+       "motes",
+       "petals",
+       "ash",
+       "ember",
+       "snow",
+       "rain",
+       "bubbles",
+       "stars"
+      ]
+     },
+     "front": {
+      "type": "boolean"
+     },
+     "cast": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "who",
+        "at"
+       ],
+       "properties": {
+        "who": {
+         "type": "string"
+        },
+        "at": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 2,
+         "items": {
+          "type": "number"
+         }
+        },
+        "scale": {
+         "type": "number",
+         "minimum": 0.5,
+         "maximum": 4
+        },
+        "face": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 7
+        },
+        "anim": {
+         "type": "string"
+        },
+        "tint": {
+         "type": "string",
+         "pattern": "^#[0-9a-f]{6}$"
+        }
+       }
+      }
      }
     }
    }

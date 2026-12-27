@@ -377,8 +377,8 @@
     {
       "id": "covered",
       "text": {
-        "ko": "티스의 웃음이 잠깐 사라졌다가 돌아옵니다. 이런 대답은 예상하지 못한 모양입니다. 「[surprise]…공짜는 싫은데. 그럼 빚으로 달아 둬.[/surprise]」 그러고는 고개를 젓습니다. 「같이는 안 가. [whisper]빚진 사람 옆에서 자면 잠이 안 와.[/whisper] 나 빚은 꼭 갚아. 돈으로는 안 갚고.」",
-        "en": "Tis's smile goes missing for a second, then comes back. That can't have been the answer she was expecting. \"[surprise]...I don't like free. Put it down as a debt, then.[/surprise]\" Then she shakes her head. \"I'm not coming with you. [whisper]Can't sleep next to someone I owe.[/whisper] I always pay my debts, though. Just not with money.\""
+        "ko": "티스의 웃음이 잠깐 사라졌다가 돌아옵니다. 「[surprise]…공짜는 싫은데. 그럼 빚으로 달아 둬.[/surprise]」 그러고는 고개를 젓습니다. 「같이는 안 가. [whisper]빚진 사람 옆에서 자면 잠이 안 와.[/whisper] 나 빚은 꼭 갚아. 돈으로는 안 갚고.」",
+        "en": "Tis's smile goes missing for a second, then comes back. \"[surprise]...I don't like free. Put it down as a debt, then.[/surprise]\" Then she shakes her head. \"I'm not coming with you. [whisper]Can't sleep next to someone I owe.[/whisper] I always pay my debts, though. Just not with money.\""
       },
       "effects": [
         {
@@ -458,8 +458,8 @@
     {
       "id": "mark",
       "text": {
-        "ko": "티스가 얼른 장갑을 고쳐 낍니다. 「[surprise]이건 패션이야. 이번 철 유행. 다들 하나씩…[/surprise]」 점점 빨라지던 말이 툭 끊깁니다. 「[fear]…[b]너도?[/b][/fear]」 농담이 더 나오지 않는 걸 보니 정말 무서웠던 모양입니다. 「그거 고치는 데 알면… 아니야. 됐어. 손님, 뒤에 줄 섰어.」 뒤에는 아무도 없습니다.",
-        "en": "Tis quickly tugs her glove straight. \"[surprise]It's fashion. All the rage this season, everyone's got one...[/surprise]\" The words come faster and faster, then just stop. \"[fear]...[b]You too?[/b][/fear]\" No more jokes arrive. It must have really scared her. \"If you know somewhere that fixes... No. Never mind. You're holding up the line, dear customer.\" There's nobody behind you."
+        "ko": "티스가 얼른 장갑을 고쳐 낍니다. 「[surprise]이건 패션이야. 이번 철 유행. 다들 하나씩…[/surprise]」 점점 빨라지던 말이 툭 끊깁니다. 「[fear]…[b]너도?[/b][/fear]」 농담이 더 나오지 않습니다. 「그거 고치는 데 알면… 아니야. 됐어. 손님, 뒤에 줄 섰어.」 뒤에는 아무도 없습니다.",
+        "en": "Tis quickly tugs her glove straight. \"[surprise]It's fashion. All the rage this season, everyone's got one...[/surprise]\" The words come faster and faster, then just stop. \"[fear]...[b]You too?[/b][/fear]\" No more jokes arrive. \"If you know somewhere that fixes... No. Never mind. You're holding up the line, dear customer.\" There's nobody behind you."
       },
       "effects": [
         {

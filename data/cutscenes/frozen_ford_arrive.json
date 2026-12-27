@@ -25,8 +25,8 @@
    "zoom": 1.0,
    "sec": 3.0,
    "text": {
-    "ko": "눈송이가 떨어지다 말고 떠 있다. 손으로 밀면 밀린다.",
-    "en": "The snowflakes have stopped halfway down. Push one with your finger and it moves."
+    "ko": "눈송이가 떨어지다 말고 떠 있습니다. 손가락으로 밀자 밀려납니다.",
+    "en": "The snowflakes have stopped halfway down. You push one with your finger, and it moves."
    },
    "fade": 0,
    "fade_sec": 1.2
@@ -39,8 +39,8 @@
    "zoom": 0.5,
    "sec": 3.8,
    "text": {
-    "ko": "강이 통째로 얼었다. 그 가운데에 나룻배가 한 척. 뱃사공이 손을 흔든다. 계속, 흔든다.",
-    "en": "The whole river is frozen. There's a ferry in the middle of it, and a ferryman, waving. He never stops. He never moves."
+    "ko": "강이 통째로 얼었습니다. 그 가운데 나룻배에서 뱃사공이 이쪽으로 팔을 들고 있습니다. 팔은 내려오지 않습니다.",
+    "en": "The whole river is frozen. From a ferry in the middle of it, a ferryman has an arm raised to you. The arm doesn't come down."
    }
   },
   {
@@ -51,8 +51,8 @@
    "zoom": 0.5,
    "sec": 3.4,
    "text": {
-    "ko": "건너편 둑에 언덕이 하나 앉아 있다. 언덕이 숨을 쉰다.",
-    "en": "On the far bank there sits a hill. The hill is breathing."
+    "ko": "건너편 둑에 언덕이 하나 앉아 있습니다. 언덕이 어깨를 들썩입니다.",
+    "en": "On the far bank there sits a hill. The hill's shoulders heave."
    }
   },
   {

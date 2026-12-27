@@ -603,8 +603,8 @@
        "name": {"ko": "옆 감방의 벽", "en": "The Next Cell's Wall"},
        "success": {
         "text": {
-         "ko": "벽에 숫자가 새겨져 있습니다. 열넷까지 있고, 옆마다 다른 사람의 글씨로 이름이 붙어 있습니다. 끌려가기 전에 저마다 제 이름을 남긴 모양입니다. 열다섯째부터는 아직 비어 있습니다.",
-         "en": "Numbers are cut into the wall, one to fourteen, and beside each is a name in a different hand. They must have each left their own before they were taken. From fifteen on, the wall is still blank."
+         "ko": "벽에 숫자가 새겨져 있습니다. 열넷까지 있고, 옆마다 다른 사람의 글씨로 이름이 붙어 있습니다. 열다섯째부터는 아직 비어 있습니다.",
+         "en": "Numbers are cut into the wall, one to fourteen, and beside each is a name in a different hand. From fifteen on, the wall is still blank."
         },
         "unlock": ["tc_names"]
        },
@@ -644,8 +644,8 @@
        "name": {"ko": "침대 옆의 석판", "en": "The Slate by the Beds"},
        "success": {
         "text": {
-         "ko": "환자마다 이름 대신 번호가 있고, 옆에 「걸을 수 있음」이라고만 적혀 있습니다. 다 나았는지는 적지 않습니다. 여기서는 걸을 수만 있으면 되는 모양입니다.",
-         "en": "Each patient has a number instead of a name, and beside it only the words \"can walk.\" Nobody has written down whether they're well. Walking is all that anyone here seems to need."
+         "ko": "환자마다 이름 대신 번호가 있고, 옆에 「걸을 수 있음」이라고만 적혀 있습니다. 다 나았는지는 적지 않습니다.",
+         "en": "Each patient has a number instead of a name, and beside it only the words \"can walk.\" Nobody has written down whether they're well."
         }
        },
        "fail": {"text": {"ko": "환자마다 번호가 있고 같은 말이 적혀 있습니다. 「걸을 수 있음.」", "en": "Every patient has a number, and the same words beside it. \"Can walk.\""}}

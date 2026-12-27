@@ -488,8 +488,8 @@
       },
       "success": {
         "text": {
-          "ko": "뼈 사이를 헤치자 녹슨 도둑 도구가 나옵니다. 아무래도 자물쇠를 따던 사람이었던 모양입니다.",
-          "en": "You feel around among the bones and find a set of rusty thieves' tools. This must have been someone who picked locks."
+          "ko": "뼈 사이를 헤치자 녹슨 도둑 도구가 나옵니다.",
+          "en": "You feel around among the bones and find a set of rusty thieves' tools."
         },
         "items": [
           "thieves_tools"

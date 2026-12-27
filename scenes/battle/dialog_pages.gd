@@ -381,13 +381,19 @@ func _process(delta: float) -> void:
 	if _next_face != null and not Portrait.pending(_next_face):
 		s.dlg_portrait.texture = _next_face
 		_next_face = null
+	caption.offset_top = 12 if s.dialog_ui.plate_win.showing != "" else 64  # 그림이 화면을 덮으면 위쪽 단추 자리가 빈다
 	caption.visible = s.dlg != null and s.dlg_panel.visible and tale.get_total_character_count() > 0 and not letter.visible
 	if reading() and not _cur.typing:
 		next_label.modulate.a = 0.55 + 0.45 * sin(_since * 5.0)
 
 
 func _input(e: InputEvent) -> void:
-	if letter.visible or s.dlg == null or not s.dlg_panel.visible or s.cut.playing or not s._roll_ctx.is_empty() or (s.dialog_ui.plate_win != null and s.dialog_ui.plate_win.showing != ""):
+	if letter.visible or s.dlg == null or not s.dlg_panel.visible or s.cut.playing or not s._roll_ctx.is_empty():
+		return
+	if s.dialog_ui.plate_win.settling():  # 그림만 보이는 동안 누르면 대화창부터
+		if e.is_pressed() and (e is InputEventKey or e is InputEventMouseButton or e is InputEventScreenTouch):
+			s.dialog_ui.plate_win.hurry()
+			get_viewport().set_input_as_handled()
 		return
 	if e is InputEventKey and e.pressed and not e.echo:
 		var key: Key = e.physical_keycode if e.physical_keycode != KEY_NONE else e.keycode

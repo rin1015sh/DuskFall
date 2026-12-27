@@ -1,0 +1,303 @@
+{
+ "schema": "boss_intro_v1",
+ "note_ko": "우두머리 등장 연출(scene_boss.gd): id = 몬스터, motion = 이름이 뜰 때 하는 동작(짐승 몸이면 물기), line = 이름 아래 한 줄",
+ "boss_intros": [
+  {
+   "id": "abbot_harun",
+   "motion": "cast_raise",
+   "line": {
+    "ko": "거울을 끄지 않는 사람",
+    "en": "He Never Covers the Mirrors"
+   },
+   "source": "original"
+  },
+  {
+   "id": "adult_black_dragon",
+   "motion": "attack_bite",
+   "line": {
+    "ko": "늪을 마신 용",
+    "en": "Drinker of the Fen"
+   },
+   "source": "original"
+  },
+  {
+   "id": "adult_blue_dragon",
+   "motion": "attack_bite",
+   "line": {
+    "ko": "구름 위의 창",
+    "en": "The Lance Above the Clouds"
+   },
+   "source": "original"
+  },
+  {
+   "id": "adult_green_dragon",
+   "motion": "attack_bite",
+   "line": {
+    "ko": "거짓말하는 숲",
+    "en": "The Forest That Lies"
+   },
+   "source": "original"
+  },
+  {
+   "id": "adult_red_dragon",
+   "motion": "attack_bite",
+   "line": {
+    "ko": "왕관을 녹인 불",
+    "en": "The Fire That Melted a Crown"
+   },
+   "source": "original"
+  },
+  {
+   "id": "adult_white_dragon",
+   "motion": "attack_bite",
+   "line": {
+    "ko": "첫 장의 겨울",
+    "en": "The Winter on Page One"
+   },
+   "source": "original"
+  },
+  {
+   "id": "balor",
+   "motion": "wa_g_death_howl",
+   "line": {
+    "ko": "책이 덮지 못한 불길",
+    "en": "The Flame No Book Could Close On"
+   },
+   "source": "original"
+  },
+  {
+   "id": "belic",
+   "motion": "chore_count",
+   "line": {
+    "ko": "이자는 이름으로 받습니다",
+    "en": "Interest Payable in Names"
+   },
+   "source": "original"
+  },
+  {
+   "id": "bell_keeper",
+   "motion": "wa_g_menace",
+   "line": {
+    "ko": "종을 놓지 않는 손",
+    "en": "The Hand That Won't Let Go of the Rope"
+   },
+   "source": "original"
+  },
+  {
+   "id": "contract_writer",
+   "motion": "wa_g_menace",
+   "line": {
+    "ko": "작은 글씨의 주인",
+    "en": "Author of the Small Print"
+   },
+   "source": "original"
+  },
+  {
+   "id": "hadan_slowblade",
+   "motion": "wa_m_menacing_attack",
+   "line": {
+    "ko": "모래 한 알에 한 번 벤다",
+    "en": "One Cut to a Grain of Sand"
+   },
+   "source": "original"
+  },
+  {
+   "id": "hagen_rote",
+   "motion": "wa_gather_strength",
+   "line": {
+    "ko": "아직 추를 붙들고 있다",
+    "en": "Still Holding the Clapper"
+   },
+   "source": "original"
+  },
+  {
+   "id": "heart_warden",
+   "motion": "wa_g_menace",
+   "line": {
+    "ko": "암호를 기다린다",
+    "en": "Waiting for the Password"
+   },
+   "source": "original"
+  },
+  {
+   "id": "high_priest_bruna",
+   "motion": "cast_raise",
+   "line": {
+    "ko": "여신의 목소리를 빌린 종지기",
+    "en": "A Bellringer with a Goddess's Voice"
+   },
+   "source": "original"
+  },
+  {
+   "id": "iren_foe",
+   "motion": "wa_m_rally",
+   "line": {
+    "ko": "죽는 게 무서운 기사",
+    "en": "The Knight Who Is Afraid to Die"
+   },
+   "source": "original"
+  },
+  {
+   "id": "iskil",
+   "motion": "attack_bite",
+   "line": {
+    "ko": "이야기 도중에 방해받았다",
+    "en": "Interrupted Mid-Story"
+   },
+   "source": "original"
+  },
+  {
+   "id": "karak_blackhand",
+   "motion": "wa_g_menace",
+   "line": {
+    "ko": "불을 지키는 검은손",
+    "en": "The Black Hand at the Kiln"
+   },
+   "source": "original"
+  },
+  {
+   "id": "lamplighter",
+   "motion": "cast_raise",
+   "line": {
+    "ko": "마지막 등을 드는 자",
+    "en": "Bearer of the Last Lamp"
+   },
+   "source": "original"
+  },
+  {
+   "id": "lg_bask",
+   "motion": "wa_g_menace",
+   "line": {
+    "ko": "십오 년째 근무 중",
+    "en": "Fifteen Years on Shift"
+   },
+   "source": "original"
+  },
+  {
+   "id": "lg_taul",
+   "motion": "wa_gather_strength",
+   "line": {
+    "ko": "형을 집행하는 도끼",
+    "en": "The Axe That Carries Out Sentence"
+   },
+   "source": "original"
+  },
+  {
+   "id": "marok_els",
+   "motion": "wa_m_rally",
+   "line": {
+    "ko": "관문을 닫으라고 한 사람",
+    "en": "He Gave the Order to Shut the Gate"
+   },
+   "source": "original"
+  },
+  {
+   "id": "mother_cap",
+   "motion": "cast_sweep",
+   "line": {
+    "ko": "굴이 꾸는 꿈",
+    "en": "What the Burrow Dreams"
+   },
+   "source": "original"
+  },
+  {
+   "id": "noonhold_wyvern",
+   "motion": "attack_bite",
+   "line": {
+    "ko": "빈 둥지를 지키는 어미",
+    "en": "Guarding an Empty Nest"
+   },
+   "source": "original"
+  },
+  {
+   "id": "osrel",
+   "motion": "cast_raise",
+   "line": {
+    "ko": "명부를 고치는 부원장",
+    "en": "The Prior Who Amends the Rolls"
+   },
+   "source": "original"
+  },
+  {
+   "id": "pit_fiend",
+   "motion": "wa_g_menace",
+   "line": {
+    "ko": "구덩이의 장군",
+    "en": "General of the Pit"
+   },
+   "source": "original"
+  },
+  {
+   "id": "salome_vayne",
+   "motion": "cast_point",
+   "line": {
+    "ko": "남의 저녁을 파는 사람",
+    "en": "She Sells Other People's Evenings"
+   },
+   "source": "original"
+  },
+  {
+   "id": "sayra_foe",
+   "motion": "wa_m_menacing_attack",
+   "line": {
+    "ko": "마지막 명령을 받은 부관",
+    "en": "The Lieutenant with One Last Order"
+   },
+   "source": "original"
+  },
+  {
+   "id": "serei_dahm",
+   "motion": "cast_ward",
+   "line": {
+    "ko": "모두 평온하다고 말하는 원장",
+    "en": "The Abbess Who Says They're All at Peace"
+   },
+   "source": "original"
+  },
+  {
+   "id": "three_mouths",
+   "motion": "attack_bite",
+   "line": {
+    "ko": "찬성 셋, 반대 없음",
+    "en": "Three in Favor, None Against"
+   },
+   "source": "original"
+  },
+  {
+   "id": "vesperon",
+   "motion": "cast_raise",
+   "line": {
+    "ko": "해를 붙든 왕",
+    "en": "The King Who Holds the Sun"
+   },
+   "source": "original"
+  },
+  {
+   "id": "young_green_dragon",
+   "motion": "attack_bite",
+   "line": {
+    "ko": "숲의 새 주인",
+    "en": "The Forest's New Landlord"
+   },
+   "source": "original"
+  },
+  {
+   "id": "young_red_dragon",
+   "motion": "attack_bite",
+   "line": {
+    "ko": "첫 불을 토한 용",
+    "en": "Fresh from Its First Fire"
+   },
+   "source": "original"
+  },
+  {
+   "id": "young_white_dragon",
+   "motion": "attack_bite",
+   "line": {
+    "ko": "눈보라의 막내",
+    "en": "Youngest of the Blizzard"
+   },
+   "source": "original"
+  }
+ ]
+}

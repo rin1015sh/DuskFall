@@ -400,8 +400,8 @@
        "requires": ["!seventh_anchor_cut"],
        "success": {
         "text": {
-         "ko": "기사의 가슴에서 나온 빛줄기가 서쪽 하늘의 해까지 이어져 있습니다. 줄이 팽팽합니다. 해가 잡아당기는 것을 그가 15년째 버티고 있는 겁니다.",
-         "en": "A cord of light runs from the knight's chest all the way to the sun in the western sky. It's pulled taut. The sun has been dragging at him for fifteen years, and he has been holding on."
+         "ko": "기사의 가슴에서 나온 빛줄기가 서쪽 하늘의 해까지 이어져 있습니다. 줄이 팽팽합니다.",
+         "en": "A cord of light runs from the knight's chest all the way to the sun in the western sky. It's pulled taut."
         }
        },
        "fail": {
@@ -616,8 +616,8 @@
        "name": {"ko": "문설주의 눈금", "en": "Marks on the Doorpost"},
        "success": {
         "text": {
-         "ko": "문설주에 칼로 새긴 키 눈금이 다섯 줄 있습니다. 맨 위 줄 옆에 '리네, 다섯 살'이라고 적혀 있습니다. 그 위로 [slow]여섯 살 자리[/slow]도 미리 그어 두었는데, 거기는 비어 있습니다.",
-         "en": "Someone cut a child's height into the doorpost, five lines in all. Beside the topmost it says 'Rine, five.' Above that, [slow]a line for six[/slow] has been scratched in ahead of time. There's nothing beside it."
+         "ko": "문설주에 칼로 새긴 키 눈금이 다섯 줄 있습니다. 맨 위 줄 옆에 '리네, 다섯 살'이라고 적혀 있습니다. 그 위로 여섯 살 자리도 미리 그어 두었는데, 거기는 비어 있습니다.",
+         "en": "Someone cut a child's height into the doorpost, five lines in all. Beside the topmost it says 'Rine, five.' Above that, a line for six has been scratched in ahead of time. There's nothing beside it."
         }
        },
        "fail": {"text": {"ko": "문설주에 칼자국이 몇 줄 나 있습니다. 문틀을 고치려던 것이라면 자리가 너무 낮습니다.", "en": "There are a few knife marks on the doorpost. If someone was mending the frame, they were working very low down."}}
@@ -680,8 +680,8 @@
        "name": {"ko": "아이용 활", "en": "A Child's Bow"},
        "success": {
         "text": {
-         "ko": "벽에 아이용 활이 걸려 있고, 손잡이에는 서툰 글씨로 '사이라'라고 새겨져 있습니다. 화살통이 걸렸을 자리는 비어 있습니다. 누군가 급히 챙겨 뛰어나간 모양입니다.",
-         "en": "A child's bow hangs on the wall, with 'Sayra' scratched clumsily into the grip. The hook for the quiver is empty. Someone must have snatched it up and run."
+         "ko": "벽에 아이용 활이 걸려 있고, 손잡이에는 서툰 글씨로 '사이라'라고 새겨져 있습니다. 화살통이 걸렸을 자리는 비어 있습니다.",
+         "en": "A child's bow hangs on the wall, with 'Sayra' scratched clumsily into the grip. The hook for the quiver is empty."
         }
        },
        "fail": {
@@ -779,8 +779,8 @@
       "name": {"ko": "벽 속의 키 눈금", "en": "Marks Inside the Wall"},
       "success": {
        "text": {
-        "ko": "통로 벽에 숯으로 그은 금이 줄지어 있고, 옆에는 아이들 이름이 여럿 적혀 있습니다. 매달린 집에는 문설주가 없으니, 아이들 키를 여기에 재어 둔 모양입니다.",
-        "en": "Charcoal lines run along the passage wall, with the names of a good many children beside them. The hanging houses have no doorposts, so they must have measured the children here."
+        "ko": "통로 벽에 숯으로 그은 금이 줄지어 있고, 옆에는 아이들 이름이 여럿 적혀 있습니다. 매달린 집에는 문설주가 없습니다.",
+        "en": "Charcoal lines run along the passage wall, with the names of a good many children beside them. The hanging houses have no doorposts."
        }
       },
       "fail": {
@@ -1044,8 +1044,8 @@
    "requires": ["!seventh_anchor_cut", "!torvan_daughter_woken"],
    "success": {
     "text": {
-     "ko": "다섯 살쯤 된 아이가 문을 향해 손을 뻗은 채 호박빛으로 굳어 있습니다. 손바닥은 비었는데 손가락이 조금 굽어 있습니다. [slow]방금까지 누군가의 손을 잡고 있던 모양입니다.[/slow]",
-     "en": "A child of about five has frozen amber, reaching for the gate. Her palm is empty, but her fingers are slightly curled. [slow]She must have been holding someone's hand a moment before.[/slow]"
+     "ko": "다섯 살쯤 된 아이가 문을 향해 손을 뻗은 채 호박빛으로 굳어 있습니다. 손바닥은 비었는데 손가락이 조금 굽어 있습니다.",
+     "en": "A child of about five has frozen amber, reaching for the gate. Her palm is empty, but her fingers are slightly curled."
     }
    },
    "fail": {
@@ -1100,8 +1100,8 @@
    "requires": ["torvan_captain_given"],
    "success": {
     "text": {
-     "ko": "보르스가 굳어 있습니다. 저녁의 집 사람들이 약속한 '쉼'이 이것이었습니다. 얼굴은 관문을 향해 있습니다. 끝내 여기까지는 온 모양입니다.",
-     "en": "It's Bors, and he's frozen. This was the 'rest' the House promised him. His face is turned toward the gate. He made it this far, at least."
+     "ko": "보르스가 굳어 있습니다. 저녁의 집 사람들이 약속한 '쉼'이 이것이었습니다. 얼굴은 관문을 향해 있습니다.",
+     "en": "It's Bors, and he's frozen. This was the 'rest' the House promised him. His face is turned toward the gate."
     }
    },
    "fail": {"text": {"ko": "보르스입니다. 부르면 욕부터 튀어나올 것 같은 얼굴입니다. 그런데 불러도 대답이 없습니다.", "en": "It's Bors. He has the face of a man who'd curse you just for saying his name. You say it, and he doesn't."}}
@@ -1116,8 +1116,8 @@
    "requires": ["!torvan_captain_given"],
    "success": {
     "text": {
-     "ko": "관문이 보이는 자리에 빈 술병이 여섯 개 있습니다. 누가 여기 오래 앉아 있었던 모양입니다. 발자국은 관문 쪽으로 몇 걸음 갔다가 되돌아 나갑니다.",
-     "en": "There are six empty bottles here, in a spot with a view of the gate. Someone must have sat for a long while. The footprints go a few steps toward the gate, then turn back."
+     "ko": "관문이 보이는 자리에 빈 술병이 여섯 개 있습니다. 발자국은 관문 쪽으로 몇 걸음 갔다가 되돌아 나갑니다.",
+     "en": "There are six empty bottles here, in a spot with a view of the gate. The footprints go a few steps toward the gate, then turn back."
     }
    },
    "fail": {

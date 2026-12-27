@@ -106,7 +106,7 @@
       ],
       "end": true
     },
-    {"id": "refused", "text": {"ko": "브루나는 빈 구석에서 겨우 눈을 뗍니다. 소매를 걷는 손이 떨리는 걸 보면, 쉬운 일이 아니었던 모양입니다. 브루나: 「그래요. 그래야죠. 자, 물 더 가져와요. 우물 제일 밑에 있는 걸로, 차가운 거. 밤새 갈아 줄 거니까.」", "en": "Bruna drags his eyes away from the empty corner. His hands shake as he rolls up his sleeves, so it can't have been easy. Bruna: \"Right. Yes. Of course. Well, more water, then. From the bottom of the well, the cold stuff. We'll be changing cloths all night.\""}, "options": [{"marks": ["mercy"], "favor": {"bruna": 3}, "text": {"ko": "천은 제가 짤게요. 한숨이라도 자 둬요.", "en": "I'll wring the cloths. Get some sleep if you can."}, "check": {"ability": "wis", "skill": "medicine", "dc": 14}, "success": "refused_ok", "fail": "refused_long"}], "pose": "nod"},
+    {"id": "refused", "text": {"ko": "브루나는 빈 구석에서 겨우 눈을 뗍니다. 소매를 걷는 손이 떨립니다. 브루나: 「그래요. 그래야죠. 자, 물 더 가져와요. 우물 제일 밑에 있는 걸로, 차가운 거. 밤새 갈아 줄 거니까.」", "en": "Bruna drags his eyes away from the empty corner. His hands shake as he rolls up his sleeves. Bruna: \"Right. Yes. Of course. Well, more water, then. From the bottom of the well, the cold stuff. We'll be changing cloths all night.\""}, "options": [{"marks": ["mercy"], "favor": {"bruna": 3}, "text": {"ko": "천은 제가 짤게요. 한숨이라도 자 둬요.", "en": "I'll wring the cloths. Get some sleep if you can."}, "check": {"ability": "wis", "skill": "medicine", "dc": 14}, "success": "refused_ok", "fail": "refused_long"}], "pose": "nod"},
     {
       "id": "refused_ok",
       "text": {

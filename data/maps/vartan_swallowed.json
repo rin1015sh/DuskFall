@@ -1841,14 +1841,14 @@
    "name": {"ko": "굳은 경비병", "en": "A Frozen Guard"},
    "success": {
     "text": {
-     "ko": "경비병은 정문 쪽으로 뛰다가 굳었습니다. 왼손에는 투구를, 오른손에는 남의 아이 신발 한 짝을 들고 있습니다. 신발 주인이 여기 없는 것을 보니, 그 아이는 나간 모양입니다.",
-     "en": "The guard froze while running for the gate, with a helmet in the left hand and someone else's child's shoe in the right. The shoe's owner isn't here. The child must have got out."
+     "ko": "경비병은 정문 쪽으로 뛰다가 굳었습니다. 왼손에는 투구를, 오른손에는 남의 아이 신발 한 짝을 들고 있습니다. 신발 주인은 여기 없습니다.",
+     "en": "The guard froze while running for the gate, with a helmet in the left hand and someone else's child's shoe in the right. The shoe's owner isn't here. The child isn't here."
     }
    },
    "fail": {
     "text": {
-     "ko": "경비병이 뛰다가 굳었습니다. 투구를 쓸 새도 없었던 모양입니다. 다른 손에도 뭔가 쥐고 있는데 몸에 가려 보이지 않습니다.",
-     "en": "A guard has frozen at a run. There can't even have been time to put the helmet on. There's something in the other hand as well, but the body hides it."
+     "ko": "경비병이 뛰다가 굳었습니다. 투구를 쓸 새도 없었습니다. 다른 손에도 뭔가 쥐고 있는데 몸에 가려 보이지 않습니다.",
+     "en": "A guard has frozen at a run. There was no time to put the helmet on. There's something in the other hand as well, but the body hides it."
     }
    }
   },
@@ -1861,8 +1861,8 @@
    "name": {"ko": "빈 캠프", "en": "The Empty Camp"},
    "success": {
     "text": {
-     "ko": "천막은 다 걷었거나 그냥 두었거나 둘 중 하나이고, 걷다 만 것은 없습니다. 우물가에는 분필로 쓴 글이 있습니다. 「물 맛있었음. 우리 감.」 옆에 다른 사람이 '고맙'까지 썼는데, 거기서 분필이 떨어진 모양입니다.",
-     "en": "Each tent has been either packed up or left standing, and none was abandoned halfway. There's chalk writing by the well. \"Water was good. We're off.\" Someone else got as far as 'Than' beside it, and then the chalk must have run out."
+     "ko": "천막은 다 걷었거나 그냥 두었거나 둘 중 하나이고, 걷다 만 것은 없습니다. 우물가에는 분필로 쓴 글이 있습니다. 「물 맛있었음. 우리 감.」 옆에 다른 사람이 '고맙'까지 써 놓았습니다.",
+     "en": "Each tent has been either packed up or left standing, and none was abandoned halfway. There's chalk writing by the well. \"Water was good. We're off.\" Someone else got as far as 'Than' beside it."
     }
    },
    "fail": {
@@ -1879,8 +1879,8 @@
    "name": {"ko": "빈 캠프", "en": "The Empty Camp"},
    "success": {
     "text": {
-     "ko": "빈자리가 일흔 개인데, 이불이 모두 개켜져 있습니다. 데려가는 사람들이 그동안 기다려 준 모양입니다. 베개 하나 위에는 동전이 놓여 있습니다. 방세입니다.",
-     "en": "There are seventy empty places, and every blanket is folded. Whoever took them must have waited while they did it. There's a coin on one of the pillows. It's rent."
+     "ko": "빈자리가 일흔 개인데, 이불이 모두 개켜져 있습니다. 베개 하나 위에는 동전이 놓여 있습니다. 방세입니다.",
+     "en": "There are seventy empty places, and every blanket is folded. There's a coin on one of the pillows. It's rent."
     }
    },
    "fail": {"text": {"ko": "빈자리가 줄지어 있습니다. 급히 떠난 것 같지는 않습니다. 물건 하나 흘린 것이 없습니다.", "en": "There's row after row of empty places. They don't seem to have left in a hurry. Nobody dropped a single thing."}},
@@ -1916,8 +1916,8 @@
    "name": {"ko": "집결지의 밧줄", "en": "The Rope at the Gate"},
    "success": {
     "text": {
-     "ko": "줄에 사슬 고리 일흔 개가 꿰여 있고, 고리에는 짐승의 이빨 자국이 있습니다. 거기 남은 사람 냄새를 물고 놓지 않은 모양입니다.",
-     "en": "There are seventy shackles threaded on this line, and an animal has left tooth marks in them. It must have bitten down on the smell of the people who wore them, and refused to let go."
+     "ko": "줄에 사슬 고리 일흔 개가 꿰여 있고, 고리에는 짐승의 이빨 자국이 있습니다.",
+     "en": "There are seventy shackles threaded on this line, and an animal has left tooth marks in them."
     }
    },
    "fail": {

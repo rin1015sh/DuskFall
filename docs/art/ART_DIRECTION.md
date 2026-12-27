@@ -167,7 +167,7 @@
 | 유적 폭포 그림 | tools/style_lab/tex/falls.png → assets/ruin_tex/falls.png(복사, 가져오기 mode 0) | `cp` 뒤 `godot --headless --path . --import` | 폭포 그림 바꿀 때 |
 | 인장 문장 시트 | scenes/ui/crest_icon.gd 문장 전부 → png(클래스 인장·하위 클래스 인장) | `xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1280x720 res://tools/crest_sheet.tscn -- <png>` | 문장 추가·손볼 때 |
 | 메인 메뉴 일러스트(사용자 일러스트 → 도트) | tools/art/src/title_key_art.png(2:3 원본) → tools/art/make_title_pixel.py → assets/title(key_art 640×960·anim_mask 움직임 마스크·logo·bird·layout.json) | `python3 tools/art/make_title_pixel.py [--sheet <마스크 미리보기 png>]` 뒤 `godot --headless --path . --import`(안 하면 옛 그림이 보인다), 확인 `-- --title [--title_menu \| --title_pan=0.5] --shot=<png>` | 원본 일러스트를 바꿀 때(마스크 다각형 WATERFALL·TREE·MEADOW·BANNERS·SEA·POOL과 layout 자리는 원본 1024×1536 좌표 — 그림이 바뀌면 다시 맞춤) |
-| 장면 일러스트(원화 → 640×480 도트, 색 64 이하) | `python3 tools/art/make_illust.py <원화> --id=<plates.json id> [--focus=x,y] [--shot=<같은 맵 캡처>] [--sheet=<견줘 보기>]` → assets/illust/<id>.png, 보기 `--plate=<id>` |
+| 장면 일러스트(원화 3:2 → 720×480 도트, 색 64 이하 — 프롬프트·구도 ILLUST_PLAN.md) | `python3 tools/art/make_illust.py <원화> --id=<plates.json id> [--focus=x,y] [--shot=<같은 맵 캡처>] [--sheet=<견줘 보기>]` → assets/illust/<id>.png, 보기 `--plate=<id>` |
 
 키트에 새 에셋 더하기·다시 굽기: [docs/from_dungeon_and_stone/DUNGEON_KIT.md](../from_dungeon_and_stone/DUNGEON_KIT.md) 4절.
 화면 확인: `xvfb-run -a godot --path . --rendering-driver opengl3 -- --map=<id> --wind=0 --cam=x,y --zoom=0.75 --shot=<png> --frames=30`
@@ -287,6 +287,7 @@
 | 2026-12-25 | 주문 아이콘 오른쪽 위에 범위 모양(원·나를 둘러싼 원·원뿔·선·네모)을 덧그린다. 하나를 겨누는 주문에는 없다 | 같은 문양을 쓰는 주문이 최대 9개라 막대에서 구별되지 않았다. 문양을 309개 새로 그리는 것보다 고를 때 필요한 정보를 준다 |
 | 2026-12-25 | 대화할 때 말하는 이가 필드에서 몸짓을 한다(여덟 가지, 노드의 pose). 장치·자물쇠·상자·시체·살펴보기는 저마다 다른 손짓 | 대화 노드 1,360개에 초상만 있고 몸은 가만히 서 있었다 |
 | 2026-12-25 | 장면 일러스트는 640×480 도트 한 장, 이야기의 큰 순간 16자리에만(data/content/plates.json — 자리·무엇을 그릴지). 원화는 사용자가 만들고 `tools/art/make_illust.py`가 게임 색으로 바꾼다. 그림이 없으면 아무 일도 없다 | 기획서 8-5·8-6. 외톨이 점 기준은 처음 0.3%로 적었으나 풍경 원화에서 닿을 수 없어(지금 타이틀 그림이 8%, 새 도구는 1.9%) 2%로 고쳤다 |
+| 2026-12-27 | 일러스트는 탐험 화면을 덮고 대화창은 그 위에 남는다(사용자 결정). 크기 720×480(3:2 원화를 자르지 않고, 남는 자리로 천천히 흐른다). 자리 16 → 37(우두머리전 포함). 장비가 바뀌는 파티원은 그림에 그리지 않고 지금 모습의 인형을 겹친다 — [ILLUST_PLAN.md](ILLUST_PLAN.md) |
 | 2026-12-26 | 여성 초상의 인중은 3도트(코끝을 2도트 내리고 입을 1도트 올림 — tools/art/portrait_ink/face.py nose·mouth). 전에는 6도트 | 사용자 지적: 인중이 길어 얼굴이 늘어져 보임 |
 | 2026-12-26 | 여성 초상의 턱 끝을 조금 오른쪽으로(face.py contour — 턱 끝 여섯 점만 0.4~3.4). 턱을 둥글리거나 턱 밑 그늘을 바꾸지 않는다. 갈래머리·땋은 머리는 머리카락에서 이어져 나오게(hair.py s_twin_tails·s_twin_braids) | 사용자 지적: 턱이 왼쪽으로 깎임. 그늘까지 바꾼 시안은 "더 혐오스럽다"고 물림. 땋은 머리가 볼 높이 허공에서 시작했다 |
 | 2026-12-26 | 여성 턱선에서 가장 어두운 그늘 띠를 없애고 그만큼 윤곽을 안으로 깎는다. 양갈래 땋기(꽈배기)는 게임에서 뺐다(여성 드워프 기본 = 쪽머리, 옛 저장은 appearance.gd GONE). 단발·앞머리 긴 머리의 왼쪽 옆머리는 먼 눈에서 떨어뜨린다. 모자의 몸통은 챙 밑까지 내려오고 귀는 챙 밑에 둔다 | 사용자 지적 |

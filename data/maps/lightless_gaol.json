@@ -543,7 +543,7 @@
     },
     "unlock": ["lg_crack"]
    },
-   "fail": {"text": {"ko": "바위 틈에서 짚 냄새가 새어 나옵니다. 벼랑에 짚이 있을 리 없으니, 안쪽이 비어 있는 모양입니다.", "en": "A smell of straw is coming out of the crack. There's no reason for straw on a cliff, so there must be a hollow behind it."}}
+   "fail": {"text": {"ko": "바위 틈에서 짚 냄새가 새어 나옵니다. 벼랑에 짚이 있을 리 없습니다. 두드려 보니 안쪽이 비었습니다.", "en": "A smell of straw is coming out of the crack. There's no reason for straw on a cliff. You knock, and it's hollow behind."}}
   },
   {
    "id": "gate_dead",
@@ -1354,7 +1354,7 @@
        "name": {"ko": "빈 감방의 벽", "en": "The Empty Cell's Wall"},
        "success": {
         "text": {
-         "ko": "바깥은 십오 년이 지났는데 벽에 그은 날짜는 스무 개에서 끝납니다. 햇빛이 든 적 없는 곳이라 저녁도 반만 들어와서, 여기 갇힌 사람들은 멈추지 않고 느려진 겁니다. 그리고 벽 밑의 돌 하나는 새로 끼운 것입니다.",
+         "ko": "바깥은 십오 년이 지났는데 벽에 그은 날짜는 스무 개에서 끝납니다. 햇빛이 든 적 없는 곳이라 저녁도 반만 들어왔습니다. 여기 갇힌 사람들은 느려졌을 뿐입니다. 벽 밑의 돌 하나는 새로 끼웠습니다.",
          "en": "Fifteen years have gone by outside, but the marks for the days on this wall stop at twenty. The sun never reached this place, so the evening only half came in, and the people here didn't stop. They slowed. And one stone at the foot of the wall was set back not long ago."
         },
         "unlock": ["lg_slow_time"]
@@ -1527,8 +1527,8 @@
        "name": {"ko": "심문실 화로", "en": "The Question Room Brazier"},
        "success": {
         "text": {
-         "ko": "재 속에 종이가 반쪽 남아 있습니다. 태우려던 사람이 도로 꺼낸 모양입니다. 「…왕은 백성의 끝을 세금이라 부를 수 없다. 이에 본 법정은」 거기서 찢겼고, 뒷면에는 간수장의 장갑 자국이 엄지 모양으로 찍혀 있습니다.",
-         "en": "Half a page survives in the ash. Whoever put it in the fire seems to have pulled it out again. \"...a king may not call his people's endings a tax. This court therefore\" It's torn off there, and on the back is a thumbprint left by the gaoler's glove."
+         "ko": "재 속에 종이가 반쪽 남아 있습니다. 「…왕은 백성의 끝을 세금이라 부를 수 없다. 이에 본 법정은」 거기서 찢겼고, 뒷면에는 간수장의 장갑 자국이 엄지 모양으로 찍혀 있습니다.",
+         "en": "Half a page survives in the ash. \"...a king may not call his people's endings a tax. This court therefore\" It's torn off there, and on the back is a thumbprint left by the gaoler's glove."
         },
         "unlock": ["lg_half"]
        },
@@ -1920,8 +1920,8 @@
       "name": {"ko": "문에 새긴 글", "en": "Words Cut into a Door"},
       "success": {
        "text": {
-        "ko": "문에 글이 새겨져 있는데, 안쪽에서 판 글자가 문을 뚫고 나온 것입니다. 「[slow]열지 마시오.[/slow]」 문에는 자물쇠가 없습니다. 십오 년 동안 잠긴 적이 없으니, 안에 있는 사람이 스스로 나오지 않은 겁니다.",
-        "en": "There are words in the door, carved from the inside, so deep that they came through. \"[slow]Do not open.[/slow]\" There's no lock on it. In fifteen years it was never locked, so whoever is inside simply chose not to come out."
+        "ko": "안쪽에서 판 글자가 문을 뚫고 나와 있습니다. 「[slow]열지 마시오.[/slow]」 문에는 자물쇠가 없습니다. 십오 년 동안 잠긴 적이 없습니다.",
+        "en": "There are words in the door, carved from the inside, so deep that they came through. \"[slow]Do not open.[/slow]\" There's no lock on it. In fifteen years it was never locked."
        },
        "unlock": ["lg_last_words"]
       },

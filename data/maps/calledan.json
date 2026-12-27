@@ -580,8 +580,8 @@
        "name": {"ko": "닫힌 덧문", "en": "Closed Shutters"},
        "success": {
         "text": {
-         "ko": "덧문 틈마다 천 조각이 끼워져 있습니다. 열다섯 해 동안 누군가 틈을 하나씩 막은 모양입니다. 맨 아래 틈에는 [b]빨간 페인트[/b]가 묻은 헝겊이 들어 있습니다.",
-         "en": "A scrap of cloth has been wedged into every gap in the shutters. Over fifteen years, somebody has been stopping them up one by one. The rag in the lowest gap has [b]red paint[/b] on it."
+         "ko": "덧문 틈마다 천 조각이 끼워져 있습니다. 맨 아래 틈에는 [b]빨간 페인트[/b]가 묻은 헝겊이 들어 있습니다.",
+         "en": "A scrap of cloth has been wedged into every gap in the shutters. The rag in the lowest gap has [b]red paint[/b] on it."
         }
        },
        "fail": {"text": {"ko": "덧문 틈마다 천 조각이 끼워져 있습니다. 빛이 한 줄기도 들어오지 않습니다.", "en": "A scrap of cloth has been wedged into every gap in the shutters. Not one ray of light gets in."}}
@@ -839,7 +839,7 @@
        "name": {"ko": "창밖의 해시계탑", "en": "The Gnomon from the Window"},
        "success": {
         "text": {
-         "ko": "창으로 도시 한가운데 선 해시계탑이 보입니다. 바늘 끝은 해를 가리키고, 그림자는 집들을 넘어 동쪽 끝까지 뻗어 있습니다. 저 그림자는 15년째 똑같은 지붕들을 덮고 있는 겁니다.",
+         "ko": "창으로 도시 한가운데 선 해시계탑이 보입니다. 바늘 끝은 해를 가리키고, 그림자는 집들을 넘어 동쪽 끝까지 뻗어 있습니다. 15년째 똑같은 지붕들을 덮고 있습니다.",
          "en": "Through the window you can see the Gnomon, standing at the heart of the city with its needle pointing at the sun. Its shadow runs over the houses all the way to the eastern edge. For fifteen years it has lain across the very same rooftops."
         }
        },
@@ -1053,8 +1053,8 @@
        "name": {"ko": "보내지 않은 편지", "en": "An Unsent Letter"},
        "success": {
         "text": {
-         "ko": "테반이 왕에게 쓰고 보내지 않은 편지입니다. 「[letter]폐하. 기일에 술을 가져다드린다는 핑계로 찾아뵙겠습니다. 우실 거면 제 앞에서 우십시오. 다른 데서 우시면 신하들이 겁을 먹습니다.[/letter]」 접힌 자국이 닳은 것을 보니 여러 번 폈다 접은 모양입니다.",
-         "en": "It's a letter from Teven to the King, and he never sent it. \"[letter]Majesty. On her day I'll come by with wine, for an excuse. If you mean to weep, do it in front of me. Do it elsewhere and you'll frighten the courtiers.[/letter]\" The creases are worn, so he must have opened it and folded it again many times."
+         "ko": "테반이 왕에게 쓰고 보내지 않은 편지입니다. 「[letter]폐하. 기일에 술을 가져다드린다는 핑계로 찾아뵙겠습니다. 우실 거면 제 앞에서 우십시오. 다른 데서 우시면 신하들이 겁을 먹습니다.[/letter]」 접힌 자국이 닳아 있습니다.",
+         "en": "It's a letter from Teven to the King, and he never sent it. \"[letter]Majesty. On her day I'll come by with wine, for an excuse. If you mean to weep, do it in front of me. Do it elsewhere and you'll frighten the courtiers.[/letter]\" The creases are worn."
         }
        },
        "fail": {
@@ -1317,8 +1317,8 @@
        },
        "fail": {
         "text": {
-         "ko": "사서가 꾹꾹 눌러쓴 쪽지인데, 「책은 왕께서 직접」까지만 읽힙니다. 그 뒤는 글자가 서로 겹쳐 있습니다. 쓰다가 손이 떨린 모양입니다.",
-         "en": "The librarian pressed hard on this note, but you can only read as far as \"The King himself.\" After that the letters run over each other. It looks as if the hand was shaking."
+         "ko": "사서가 꾹꾹 눌러쓴 쪽지인데, 「책은 왕께서 직접」까지만 읽힙니다. 그 뒤는 글자가 서로 겹쳐 있습니다.",
+         "en": "The librarian pressed hard on this note, but you can only read as far as \"The King himself.\" After that the letters run over each other."
         }
        }
       }
@@ -1494,8 +1494,8 @@
       "name": {"ko": "벽의 발톱 자국", "en": "Claw Marks on the Wall"},
       "success": {
        "text": {
-        "ko": "벽 낮은 데에 발톱으로 그은 고블린의 길 표시가 있습니다. 화살 하나와 버섯 하나가 그려져 있군요. 「이쪽, 먹지 마.」라는 뜻입니다.",
-        "en": "Low on the wall there's a goblin way-sign, scratched with a claw. It shows one arrow and one mushroom. That means \"This way. Don't eat.\""
+        "ko": "벽 낮은 데에 발톱으로 그은 고블린의 길 표시가 있습니다. 화살 하나, 버섯 하나. 「이쪽. 먹지 마.」",
+        "en": "Low on the wall there's a goblin way-sign, scratched with a claw. One arrow, one mushroom. \"This way. Don't eat.\""
        }
       },
       "fail": {
@@ -4382,7 +4382,7 @@
    "name": {"ko": "잔을 든 남자", "en": "The Man with the Cup"},
    "success": {
     "text": {
-     "ko": "남자가 잔을 들어 올렸고, 술은 넘치다 멈췄습니다. 입은 누군가의 이름을 외치는 모양입니다. 웃는 얼굴인데 눈가가 젖어 있습니다.",
+     "ko": "남자가 잔을 들어 올렸고, 술은 넘치다 멈췄습니다. 입은 누군가의 이름을 외치고 있습니다. 웃는 얼굴인데 눈가가 젖어 있습니다.",
      "en": "The man has his cup raised, and the wine has stopped in the middle of spilling. His mouth is shaped around somebody's name. He's laughing, and his eyes are wet."
     }
    },
@@ -4482,8 +4482,8 @@
    "name": {"ko": "멈춘 분수", "en": "The Stopped Fountain"},
    "success": {
     "text": {
-     "ko": "분수의 물줄기가 공중에 멈춰 있고, 물방울 하나하나에 해가 들어 있습니다. 바닥에 가득한 것은 동전이 아니라 접은 종이입니다. 펴 보면 모두 이름입니다.",
-     "en": "The jets of the fountain hang in the air, and there's a small sun in every drop. The basin is full, but not of coins. They're folded papers, and every one of them has a name on it."
+     "ko": "분수의 물줄기가 공중에 멈춰 있고, 물방울 하나하나에 해가 들어 있습니다. 바닥에는 접은 종이가 가득합니다. 하나를 펴 봅니다. 이름이 적혀 있습니다.",
+     "en": "The jets of the fountain hang in the air, and there's a small sun in every drop. The basin is full of folded papers. You open one. There's a name on it."
     }
    },
    "fail": {
@@ -4539,8 +4539,8 @@
    "name": {"ko": "왕비의 뜰", "en": "The Queen's Garden"},
    "success": {
     "text": {
-     "ko": "흰 꽃밭 한가운데 「리세아」라고 새긴 낮은 비석이 있습니다. 이름 아래로 해마다 하나씩 그은 금이 백서른아홉 개입니다. 그 옆에 [slow]하나를 더 긋다 만 자국[/slow]이 있네요.",
-     "en": "In the middle of the white flowers is a low stone that says \"Lisea.\" Beneath the name there's one notch for each year, a hundred and thirty-nine of them. Beside the last, [slow]someone began one more and never finished it.[/slow]"
+     "ko": "흰 꽃밭 한가운데 「리세아」라고 새긴 낮은 비석이 있습니다. 이름 아래로 해마다 하나씩 그은 금이 백서른아홉 개입니다. 그 옆에 하나를 더 긋다 만 자국이 있네요.",
+     "en": "In the middle of the white flowers is a low stone that says \"Lisea.\" Beneath the name there's one notch for each year, a hundred and thirty-nine of them. Beside the last, someone began one more and never finished it."
     }
    },
    "fail": {
@@ -4621,8 +4621,8 @@
    "name": {"ko": "열린 지하 계단", "en": "The Open Cellar Stair"},
    "success": {
     "text": {
-     "ko": "계단에 발자국이 많습니다. 내려간 것은 [b]수백 쌍[/b], 올라온 것도 수백 쌍입니다. 그런데 올라온 발자국은 하나같이 계단 맨 위에서 [slow]한참 서성였습니다.[/slow] 어디로 가야 하는지 잊은 사람들처럼.",
-     "en": "The steps are covered in footprints. [b]Hundreds of people[/b] went down, and hundreds came back up. But at the top of the stairs, every one of them [slow]stood and paced for a long time,[/slow] as if they'd forgotten where they were going."
+     "ko": "계단에 발자국이 많습니다. 내려간 것은 [b]수백 쌍[/b], 올라온 것도 수백 쌍입니다. 그런데 올라온 발자국은 하나같이 계단 맨 위에서 한참 서성였습니다. 어디로 가야 하는지 잊은 사람들처럼.",
+     "en": "The steps are covered in footprints. [b]Hundreds of people[/b] went down, and hundreds came back up. But at the top of the stairs, every one of them stood and paced for a long time, as if they'd forgotten where they were going."
     },
     "unlock": ["nl_track_seen"]
    },

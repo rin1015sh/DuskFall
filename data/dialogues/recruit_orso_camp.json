@@ -16,7 +16,7 @@
    {"favor": {"orso": 2}, "text": {"ko": "같이 가자. 이번엔 '대신' 없어.", "en": "Come with us. No 'in return' this time."}, "goto": "sold"},
    {"text": {"ko": "노래나 한 곡 하고 가.", "en": "Give us a song before you go."}, "goto": "leave"}
   ]},
-  {"id": "sold", "text": {"ko": "오르소가 냄비를 내려놓습니다. 처음으로 무대가 아닌 얼굴입니다. 「하나만 묻자. 농담 빼고. 저녁의 집에서 나를 얼마에 사겠다고 하면, [slow]너희는 얼마부터 생각해 볼 거야?[/slow]」", "en": "Orso puts the pot down. For the first time, he isn't on stage. \"One question. No jokes. Say the House offers to buy me. [slow]How much would it take before you'd think about it?[/slow]\""}, "options": [
+  {"id": "sold", "text": {"ko": "오르소가 냄비를 내려놓습니다. 웃고 있지 않습니다. 「하나만 묻자. 농담 빼고. 저녁의 집에서 나를 얼마에 사겠다고 하면, [slow]너희는 얼마부터 생각해 볼 거야?[/slow]」", "en": "Orso puts the pot down. He isn't smiling. \"One question. No jokes. Say the House offers to buy me. [slow]How much would it take before you'd think about it?[/slow]\""}, "options": [
    {"favor": {"orso": 2}, "text": {"ko": "안 팔아.", "en": "You're not for sale."}, "requires": ["!cool:orso"], "goto": "join"},
    {"favor": {"orso": 2}, "text": {"ko": "안 팔아.", "en": "You're not for sale."}, "requires": ["cool:orso"], "goto": "heard"},
    {"marks": ["honesty"], "favor": {"orso": -1}, "text": {"ko": "솔직히, 들어는 볼 것 같아.", "en": "Honestly? I'd hear them out."}, "goto": "honest"},

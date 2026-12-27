@@ -20,8 +20,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "협곡 위에 재 묻은 망토들이 늘어서서 당신을 내려다보고 있습니다. 시위는 벌써 당겨져 있습니다. 당신이 이리로 올 줄 알고 기다린 모양입니다.",
-        "en": "A row of ash-stained cloaks looks down at you from the canyon rim. Their bowstrings are already drawn. It seems they knew you would come this way."
+        "ko": "협곡 위에 재 묻은 망토들이 늘어서서 당신을 내려다보고 있습니다. 시위는 벌써 당겨져 있습니다.",
+        "en": "A row of ash-stained cloaks looks down at you from the canyon rim. Their bowstrings are already drawn."
       },
       "options": [
         {

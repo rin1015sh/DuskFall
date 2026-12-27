@@ -1,17 +1,25 @@
 {
  "schema": "plate_v1",
- "note_ko": "장면 일러스트 자리(plate_view.gd, 기획서 8-5). 그림은 assets/illust/<id>.png(640×480, tools/art/make_illust.py가 만든다). 파일이 없으면 건너뛴다",
+ "note_ko": "장면 일러스트 자리(plate_view.gd). 그림은 assets/illust/<id>.png(720×480, tools/art/make_illust.py). 파일이 없으면 건너뛴다. 구도·프롬프트는 docs/art/ILLUST_PLAN.md. cast = 지금 장비를 입은 파티원을 그림 위에 세우는 자리(발 자리·그림 도트)",
  "plates": [
   {
    "id": "brand_hand",
    "at": [
+    "cutscene:cells_wake",
     "cutscene:vale_arrive"
    ],
-   "brief_ko": "첫 그림. 마차 행렬이 뒤집힌 밤, 진흙 속 왼손 손등의 반쪽 해. 1인칭에 가까운 손 확대, 손등만 호박색, 나머지 푸른 밤",
-   "text": {
-    "ko": "손은 당신 것이다. 표식은 기억에 없다.",
-    "en": "The hand is yours. You don't remember the mark."
+   "brief_ko": "어둠 속 왼손 손등의 반쪽 해. 손은 검푸른 실루엣, 빛나는 것은 낙인뿐",
+   "pan": {
+    "from": [
+     0,
+     0.6
+    ],
+    "to": [
+     0,
+     -0.2
+    ]
    },
+   "air": "motes",
    "source": "original"
   },
   {
@@ -19,7 +27,18 @@
    "at": [
     "dream_garden_1:greet"
    ],
-   "brief_ko": "꽃을 받친 두 손, 얼굴은 그늘. 두 손이 가운데, 꿀빛 역광",
+   "brief_ko": "시든 꽃을 받친 노인의 두 손, 얼굴은 그늘. 꿀빛 역광",
+   "pan": {
+    "from": [
+     -0.6,
+     0
+    ],
+    "to": [
+     0.6,
+     0
+    ]
+   },
+   "air": "petals",
    "source": "original"
   },
   {
@@ -27,7 +46,98 @@
    "at": [
     "tithe_night:greet"
    ],
-   "brief_ko": "영주, 밧줄에 묶인 줄, 빛의 벽. 밧줄이 화면을 비스듬히 가른다. 앞은 횃불, 뒤는 찬 금빛",
+   "brief_ko": "횃불을 든 영주 오드릭, 비스듬한 밧줄에 묶인 열두 사람, 뒤에 빛의 벽",
+   "pan": {
+    "from": [
+     -1,
+     0.2
+    ],
+    "to": [
+     0.6,
+     0
+    ]
+   },
+   "air": "motes",
+   "source": "original"
+  },
+  {
+   "id": "ashcloak_map",
+   "at": [
+    "marok_camp:greet"
+   ],
+   "brief_ko": "재 묻은 천막 안, 늙은 기사 마로크가 지도 위에 돌을 놓는다. 그림자가 천막 벽에 크다",
+   "pan": {
+    "from": [
+     0.4,
+     0.4
+    ],
+    "to": [
+     -0.3,
+     0
+    ]
+   },
+   "air": "ash",
+   "source": "original"
+  },
+  {
+   "id": "mother_cap",
+   "at": [
+    "gw_mother:greet"
+   ],
+   "brief_ko": "굴 가득 부푼 붉은 갓과 졸린 눈 여럿. 아래에 작은 일행 뒷모습",
+   "pan": {
+    "from": [
+     0,
+     -1
+    ],
+    "to": [
+     0,
+     0.3
+    ]
+   },
+   "air": "motes",
+   "cast": [
+    {
+     "who": "leader",
+     "at": [
+      128,
+      330
+     ],
+     "scale": 1.5,
+     "face": 3,
+     "tint": "#4a3a4c"
+    },
+    {
+     "who": "party1",
+     "at": [
+      92,
+      336
+     ],
+     "scale": 1.5,
+     "face": 3,
+     "tint": "#4a3a4c"
+    },
+    {
+     "who": "party2",
+     "at": [
+      160,
+      338
+     ],
+     "scale": 1.5,
+     "face": 3,
+     "tint": "#4a3a4c"
+    },
+    {
+     "who": "party3",
+     "at": [
+      62,
+      342
+     ],
+     "scale": 1.5,
+     "face": 3,
+     "tint": "#4a3a4c"
+    }
+   ],
    "source": "original"
   },
   {
@@ -35,7 +145,60 @@
    "at": [
     "border_threshold:cross"
    ],
-   "brief_ko": "손톱만 한 파티 뒷모습, 아주 낮은 지평선. 앞은 밤, 벽 너머는 저녁",
+   "brief_ko": "아주 낮은 지평선과 끝없는 빛의 벽. 앞은 밤, 벽 너머는 저녁. 일행은 손톱만 하다",
+   "pan": {
+    "from": [
+     0,
+     0.8
+    ],
+    "to": [
+     0,
+     -0.6
+    ]
+   },
+   "air": "motes",
+   "cast": [
+    {
+     "who": "leader",
+     "at": [
+      350,
+      252
+     ],
+     "scale": 1,
+     "face": 3,
+     "tint": "#2c2a3e"
+    },
+    {
+     "who": "party1",
+     "at": [
+      372,
+      255
+     ],
+     "scale": 1,
+     "face": 3,
+     "tint": "#2c2a3e"
+    },
+    {
+     "who": "party2",
+     "at": [
+      328,
+      255
+     ],
+     "scale": 1,
+     "face": 3,
+     "tint": "#2c2a3e"
+    },
+    {
+     "who": "party3",
+     "at": [
+      396,
+      257
+     ],
+     "scale": 1,
+     "face": 3,
+     "tint": "#2c2a3e"
+    }
+   ],
    "source": "original"
   },
   {
@@ -43,7 +206,18 @@
    "at": [
     "abbess_serei:shelter"
    ],
-   "brief_ko": "원장과 굳은 사람들의 줄. 소실점으로 이어지는 줄, 등불 하나, 우윳빛",
+   "brief_ko": "소실점까지 늘어선 굳은 사람들, 등불을 든 원장 세레이. 우윳빛",
+   "pan": {
+    "from": [
+     0,
+     0.4
+    ],
+    "to": [
+     0,
+     -0.5
+    ]
+   },
+   "air": "motes",
    "source": "original"
   },
   {
@@ -51,7 +225,18 @@
    "at": [
     "isern_letter:greet"
    ],
-   "brief_ko": "이세른, 편지, 벽에는 관복 그림자. 그림자가 사람보다 크다. 촛불과 푸른 돔",
+   "brief_ko": "책상 위 편지와 촛불. 벽에 관복 입은 엘프 그림자가 크게 드리운다. 창밖은 푸른 돔",
+   "pan": {
+    "from": [
+     0.7,
+     0.3
+    ],
+    "to": [
+     -0.5,
+     0
+    ]
+   },
+   "air": "motes",
    "source": "original"
   },
   {
@@ -59,16 +244,55 @@
    "at": [
     "torvan_rine:greet"
    ],
-   "brief_ko": "무릎 꿇은 아버지와 다섯 살 아이, 두 손 사이가 중심. 해가 둘 사이에",
+   "brief_ko": "호박빛으로 굳은 다섯 살 아이의 뻗은 손과 아버지의 투박한 손. 둘 사이에 해",
+   "pan": {
+    "from": [
+     -0.5,
+     0
+    ],
+    "to": [
+     0.3,
+     0
+    ]
+   },
+   "air": "motes",
    "source": "original"
   },
   {
-   "id": "rine_after",
+   "id": "rine_touch",
    "at": [
-    "torvan_rine:woken",
+    "torvan_rine:woken"
+   ],
+   "brief_ko": "같은 자리. 두 손이 닿았고 호박빛이 부서져 날린다",
+   "pan": {
+    "from": [
+     0.3,
+     0
+    ],
+    "to": [
+     0,
+     0
+    ]
+   },
+   "air": "ember",
+   "source": "original"
+  },
+  {
+   "id": "rine_horse",
+   "at": [
     "torvan_rine:left"
    ],
-   "brief_ko": "같은 자리 둘째 판. 손이 닿았거나, 닿지 않았거나",
+   "brief_ko": "같은 자리. 굳은 작은 손에 다리 셋뿐인 나무 말",
+   "pan": {
+    "from": [
+     0.3,
+     0
+    ],
+    "to": [
+     0,
+     0.3
+    ]
+   },
    "source": "original"
   },
   {
@@ -76,15 +300,248 @@
    "at": [
     "seventh_anchor:cut"
    ],
-   "brief_ko": "끊긴 빛줄기가 세로로. 카스, 아래로 깨어나는 마을. 금빛이 빠지며 보라",
+   "brief_ko": "탑 꼭대기에서 끊어지는 빛기둥, 눈을 감는 젊은 병사 카스. 아래로 깨어나는 마을",
+   "pan": {
+    "from": [
+     0,
+     -1
+    ],
+    "to": [
+     0,
+     0.8
+    ],
+    "sec": 10
+   },
+   "air": "ember",
    "source": "original"
   },
   {
-   "id": "king_named",
+   "id": "kings_garden",
    "at": [
     "garden_vesperon:greet"
    ],
-   "brief_ko": "돌 의자, 뒤돌아보는 옆얼굴. 첫 꿈과 같은 자리, 더 바랜 색",
+   "brief_ko": "떠 있는 정원의 돌 의자, 금관을 쓴 노인이 돌아본다. 첫 꿈과 같은 자리",
+   "pan": {
+    "from": [
+     0.8,
+     0
+    ],
+    "to": [
+     -0.3,
+     0
+    ]
+   },
+   "air": "petals",
+   "cast": [
+    {
+     "who": "leader",
+     "at": [
+      118,
+      332
+     ],
+     "scale": 2,
+     "face": 3,
+     "tint": "#6a4a48"
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "drowned_bell",
+   "at": [
+    "db_hagen:greet"
+   ],
+   "brief_ko": "물 고인 구덩이에 기운 큰 종, 물에 불은 노인이 추를 붙들고 버틴다",
+   "pan": {
+    "from": [
+     -0.6,
+     -0.4
+    ],
+    "to": [
+     0.4,
+     0.2
+    ]
+   },
+   "air": "bubbles",
+   "source": "original"
+  },
+  {
+   "id": "mirror_gate",
+   "at": [
+    "nh_harun:greet"
+   ],
+   "brief_ko": "수십 개 거울이 모은 빛기둥, 돌판 앞에서 웃는 원장 하룬. 눈 밑이 검다",
+   "pan": {
+    "from": [
+     0,
+     -0.8
+    ],
+    "to": [
+     0,
+     0.3
+    ]
+   },
+   "air": "motes",
+   "source": "original"
+  },
+  {
+   "id": "wyvern_nest",
+   "at": [
+    "nh_wyvern:greet"
+   ],
+   "brief_ko": "벼랑 둥지에서 날개를 편 푸른 와이번, 배에 부러진 화살, 빈 알자리",
+   "pan": {
+    "from": [
+     0.6,
+     -0.6
+    ],
+    "to": [
+     -0.2,
+     0.2
+    ]
+   },
+   "air": "stars",
+   "cast": [
+    {
+     "who": "leader",
+     "at": [
+      592,
+      330
+     ],
+     "scale": 1.5,
+     "face": 3,
+     "tint": "#3e4456"
+    },
+    {
+     "who": "party1",
+     "at": [
+      628,
+      336
+     ],
+     "scale": 1.5,
+     "face": 3,
+     "tint": "#3e4456"
+    },
+    {
+     "who": "party2",
+     "at": [
+      560,
+      338
+     ],
+     "scale": 1.5,
+     "face": 3,
+     "tint": "#3e4456"
+    },
+    {
+     "who": "party3",
+     "at": [
+      658,
+      342
+     ],
+     "scale": 1.5,
+     "face": 3,
+     "tint": "#3e4456"
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "last_watch",
+   "at": [
+    "sw_captain:greet"
+   ],
+   "brief_ko": "떨어지는 순간에 갇힌 배의 갑판. 기운 난간을 붙든 선장, 뒤로 별이 쏟아진다",
+   "pan": {
+    "from": [
+     -1,
+     -0.4
+    ],
+    "to": [
+     1,
+     0.2
+    ],
+    "sec": 12
+   },
+   "air": "stars",
+   "source": "original"
+  },
+  {
+   "id": "star_heart",
+   "at": [
+    "sw_warden:greet"
+   ],
+   "brief_ko": "푸른 구슬을 등진 쇠 거인의 검은 윤곽, 바닥에 부서진 별쇠",
+   "pan": {
+    "from": [
+     0,
+     -0.7
+    ],
+    "to": [
+     0,
+     0.4
+    ]
+   },
+   "air": "stars",
+   "cast": [
+    {
+     "who": "leader",
+     "at": [
+      128,
+      330
+     ],
+     "scale": 1.5,
+     "face": 3,
+     "tint": "#2a3450"
+    },
+    {
+     "who": "party1",
+     "at": [
+      92,
+      336
+     ],
+     "scale": 1.5,
+     "face": 3,
+     "tint": "#2a3450"
+    },
+    {
+     "who": "party2",
+     "at": [
+      160,
+      338
+     ],
+     "scale": 1.5,
+     "face": 3,
+     "tint": "#2a3450"
+    },
+    {
+     "who": "party3",
+     "at": [
+      62,
+      342
+     ],
+     "scale": 1.5,
+     "face": 3,
+     "tint": "#2a3450"
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "warden_lamp",
+   "at": [
+    "lg_bask:greet"
+   ],
+   "brief_ko": "책상 위 등불 하나, 맞은편에 앉은 간수장 바스크. 빈 의자가 이쪽을 향한다",
+   "pan": {
+    "from": [
+     0,
+     0.5
+    ],
+    "to": [
+     0,
+     -0.1
+    ]
+   },
    "source": "original"
   },
   {
@@ -92,31 +549,154 @@
    "at": [
     "olune_last:greet"
    ],
-   "brief_ko": "거대한 돌 얼굴, 작은 사제. 아래에서 위로, 물에 비친 잿빛, 종만 따뜻하다",
+   "brief_ko": "거대한 돌 얼굴 아래 침상, 문고리를 쥔 모양으로 든 늙은 손. 종만 따뜻하다",
+   "pan": {
+    "from": [
+     0,
+     -1
+    ],
+    "to": [
+     0,
+     0.7
+    ]
+   },
+   "air": "motes",
    "source": "original"
   },
   {
-   "id": "spare_anchor",
+   "id": "black_hand",
    "at": [
-    "spare_anchor:greet"
+    "cw_captain:greet"
    ],
-   "brief_ko": "빛기둥 앞에서 돌아보는 얼굴, 가슴 위. 뒤가 하얗게 날아간다",
+   "brief_ko": "숯가마 불빛 앞, 험상궂은 홉고블린 대장이 엄지 둘 달린 장갑을 뜨개질하다 들킨다",
+   "pan": {
+    "from": [
+     0.3,
+     0.2
+    ],
+    "to": [
+     -0.2,
+     0
+    ]
+   },
+   "air": "ember",
    "source": "original"
   },
   {
-   "id": "ending",
+   "id": "giant_on_ice",
    "at": [
-    "last_bell:greet"
+    "ff_hruna:greet"
    ],
-   "brief_ko": "손과 해. 첫 그림을 뒤집은 구도",
+   "brief_ko": "언덕만 한 서리 거인이 한 손을 얼음에 댄 채 고개를 돌린다. 얼음 밑에 작은 아이 그림자",
+   "pan": {
+    "from": [
+     -0.8,
+     -0.5
+    ],
+    "to": [
+     0.4,
+     0.3
+    ]
+   },
+   "air": "snow",
+   "cast": [
+    {
+     "who": "leader",
+     "at": [
+      350,
+      252
+     ],
+     "scale": 1,
+     "face": 3,
+     "tint": "#4a566c"
+    },
+    {
+     "who": "party1",
+     "at": [
+      372,
+      255
+     ],
+     "scale": 1,
+     "face": 3,
+     "tint": "#4a566c"
+    },
+    {
+     "who": "party2",
+     "at": [
+      328,
+      255
+     ],
+     "scale": 1,
+     "face": 3,
+     "tint": "#4a566c"
+    },
+    {
+     "who": "party3",
+     "at": [
+      396,
+      257
+     ],
+     "scale": 1,
+     "face": 3,
+     "tint": "#4a566c"
+    }
+   ],
    "source": "original"
   },
   {
-   "id": "curtain",
+   "id": "dragon_story",
    "at": [
-    "tis_last_night:curtain"
+    "ff_iskil:greet"
    ],
-   "brief_ko": "커튼 사이의 세 실루엣, 좌우 분할, 좁은 방의 등",
+   "brief_ko": "얼어붙은 보물 위 흰 용, 앞발에 기댄 고블린 아이가 두 팔을 벌리고 떠든다",
+   "pan": {
+    "from": [
+     0.7,
+     0
+    ],
+    "to": [
+     -0.4,
+     0
+    ]
+   },
+   "air": "snow",
+   "source": "original"
+  },
+  {
+   "id": "stair_mason",
+   "at": [
+    "gs_borun:greet"
+   ],
+   "brief_ko": "구름 위 돌계단에 무릎 꿇은 바위 거인이 끌로 새 단을 다듬는다. 멈춘 해",
+   "pan": {
+    "from": [
+     0,
+     0.9
+    ],
+    "to": [
+     0,
+     -0.7
+    ]
+   },
+   "air": "motes",
+   "source": "original"
+  },
+  {
+   "id": "three_votes",
+   "at": [
+    "gs_chimera:greet"
+   ],
+   "brief_ko": "사자·염소·용 머리가 서로 노려보며 표결한다. 염소는 줄을 씹는다",
+   "pan": {
+    "from": [
+     -0.5,
+     0
+    ],
+    "to": [
+     0.5,
+     0
+    ]
+   },
    "source": "original"
   },
   {
@@ -124,7 +704,274 @@
    "at": [
     "lamplighter_bells:greet"
    ],
-   "brief_ko": "꺼진 등 줄 끝의 등 하나. 넓은 어둠, 거의 검정에 점 하나",
+   "brief_ko": "꺼진 가로등 줄 끝, 켜진 등 하나와 길쭉한 남자. 나머지는 거의 검정",
+   "pan": {
+    "from": [
+     -1,
+     0
+    ],
+    "to": [
+     0.8,
+     0
+    ],
+    "sec": 16
+   },
+   "cast": [
+    {
+     "who": "leader",
+     "at": [
+      128,
+      330
+     ],
+     "scale": 1.5,
+     "face": 3,
+     "tint": "#1c1a26"
+    },
+    {
+     "who": "party1",
+     "at": [
+      92,
+      336
+     ],
+     "scale": 1.5,
+     "face": 3,
+     "tint": "#1c1a26"
+    },
+    {
+     "who": "party2",
+     "at": [
+      160,
+      338
+     ],
+     "scale": 1.5,
+     "face": 3,
+     "tint": "#1c1a26"
+    },
+    {
+     "who": "party3",
+     "at": [
+      62,
+      342
+     ],
+     "scale": 1.5,
+     "face": 3,
+     "tint": "#1c1a26"
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "last_door",
+   "at": [
+    "gnomon_gate:greet"
+   ],
+   "brief_ko": "해시계탑 정문의 큰 등 아래 점등인, 곁에 오드릭과 사슬에 묶인 사람들",
+   "pan": {
+    "from": [
+     0,
+     -1
+    ],
+    "to": [
+     0,
+     0.4
+    ]
+   },
+   "source": "original"
+  },
+  {
+   "id": "curtain",
+   "at": [
+    "tis_last_night:curtain"
+   ],
+   "brief_ko": "걷힌 커튼 한 장을 사이에 둔 침대와 작은 뒷그림자. 좁은 방의 등",
+   "pan": {
+    "from": [
+     0.4,
+     0
+    ],
+    "to": [
+     -0.2,
+     0
+    ]
+   },
+   "source": "original"
+  },
+  {
+   "id": "name_loan",
+   "at": [
+    "nl_belic:greet"
+   ],
+   "brief_ko": "작은 안경을 쓴 뿔 악마 채권관이 은행 창구에서 정중히 인사한다. 뒤에 이름표 서랍 수천",
+   "pan": {
+    "from": [
+     0,
+     -0.7
+    ],
+    "to": [
+     0,
+     0.2
+    ]
+   },
+   "air": "motes",
+   "source": "original"
+  },
+  {
+   "id": "arena_page",
+   "at": [
+    "cutscene:memory_arena_arrive"
+   ],
+   "brief_ko": "펼친 책장 위에 선 투기장, 가장자리는 글자로 흩어진다. 똑같은 얼굴의 관중",
+   "pan": {
+    "from": [
+     0,
+     0.8
+    ],
+    "to": [
+     0,
+     -0.6
+    ]
+   },
+   "air": "ash",
+   "source": "original"
+  },
+  {
+   "id": "mirror_self",
+   "at": [
+    "trial_mirror:greet"
+   ],
+   "brief_ko": "빈 거울 하나와 어두운 방. 거울 속에 지금 차림 그대로의 내가 선다",
+   "pan": {
+    "from": [
+     0,
+     0.2
+    ],
+    "to": [
+     0,
+     0
+    ]
+   },
+   "cast": [
+    {
+     "who": "leader",
+     "at": [
+      116,
+      336
+     ],
+     "scale": 2.5,
+     "face": 3,
+     "tint": "#6a7090"
+    },
+    {
+     "who": "leader",
+     "at": [
+      360,
+      258
+     ],
+     "scale": 2,
+     "face": 0,
+     "tint": "#9ab0e0"
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "spare_anchor",
+   "at": [
+    "spare_anchor:greet"
+   ],
+   "brief_ko": "빛기둥 넷, 둘은 반쯤 비친다. 가운데 다섯째 자리는 비어 있다",
+   "pan": {
+    "from": [
+     0,
+     -0.6
+    ],
+    "to": [
+     0,
+     0.2
+    ]
+   },
+   "air": "ember",
+   "source": "original"
+  },
+  {
+   "id": "iren_blade",
+   "at": [
+    "iren_last:greet"
+   ],
+   "brief_ko": "자기 검을 든 창백한 기사 이렌, 손끝 너머로 칼자루가 비친다. 뒤는 하얗게 날아간 빛",
+   "pan": {
+    "from": [
+     0.3,
+     0.3
+    ],
+    "to": [
+     -0.2,
+     -0.1
+    ]
+   },
+   "air": "motes",
+   "source": "original"
+  },
+  {
+   "id": "kings_back",
+   "at": [
+    "cutscene:gnomon_king"
+   ],
+   "brief_ko": "해시계 바늘 끝에서 해를 향해 두 손을 뻗은 왕의 뒷모습. 해가 화면을 채운다",
+   "pan": {
+    "from": [
+     0,
+     1
+    ],
+    "to": [
+     0,
+     -0.6
+    ],
+    "sec": 8
+   },
+   "air": "ember",
+   "cast": [
+    {
+     "who": "leader",
+     "at": [
+      128,
+      330
+     ],
+     "scale": 1.5,
+     "face": 3,
+     "tint": "#3a2430"
+    },
+    {
+     "who": "party1",
+     "at": [
+      92,
+      336
+     ],
+     "scale": 1.5,
+     "face": 3,
+     "tint": "#3a2430"
+    },
+    {
+     "who": "party2",
+     "at": [
+      160,
+      338
+     ],
+     "scale": 1.5,
+     "face": 3,
+     "tint": "#3a2430"
+    },
+    {
+     "who": "party3",
+     "at": [
+      62,
+      342
+     ],
+     "scale": 1.5,
+     "face": 3,
+     "tint": "#3a2430"
+    }
+   ],
    "source": "original"
   },
   {
@@ -132,7 +979,99 @@
    "at": [
     "vesperon_last:greet"
    ],
-   "brief_ko": "왕의 손과 해. 첫 그림의 좌우 반전, 가득한 해",
+   "brief_ko": "해를 움켜쥔 왕의 늙은 두 손을 아주 가까이. 손가락 사이로 빛이 샌다",
+   "pan": {
+    "from": [
+     -0.4,
+     0
+    ],
+    "to": [
+     0.4,
+     0
+    ]
+   },
+   "air": "ember",
+   "source": "original"
+  },
+  {
+   "id": "ending",
+   "at": [
+    "last_bell:greet"
+   ],
+   "brief_ko": "첫 그림을 뒤집은 구도: 지는 해를 향해 뻗은 왼손 실루엣, 손등의 반쪽 해가 해와 맞물린다",
+   "pan": {
+    "from": [
+     0,
+     -0.6
+    ],
+    "to": [
+     0,
+     0.6
+    ]
+   },
+   "air": "motes",
+   "source": "original"
+  },
+  {
+   "id": "first_night",
+   "at": [
+    "cutscene:gnomon_last_light"
+   ],
+   "brief_ko": "열다섯 해 만의 별하늘. 성벽 위에서 올려다보는 일행의 뒷모습, 도시에 등이 하나둘 켜진다",
+   "pan": {
+    "from": [
+     0,
+     0.9
+    ],
+    "to": [
+     0,
+     -0.9
+    ],
+    "sec": 10
+   },
+   "air": "stars",
+   "cast": [
+    {
+     "who": "leader",
+     "at": [
+      350,
+      256
+     ],
+     "scale": 1,
+     "face": 3,
+     "tint": "#1e2238"
+    },
+    {
+     "who": "party1",
+     "at": [
+      372,
+      259
+     ],
+     "scale": 1,
+     "face": 3,
+     "tint": "#1e2238"
+    },
+    {
+     "who": "party2",
+     "at": [
+      328,
+      259
+     ],
+     "scale": 1,
+     "face": 3,
+     "tint": "#1e2238"
+    },
+    {
+     "who": "party3",
+     "at": [
+      396,
+      261
+     ],
+     "scale": 1,
+     "face": 3,
+     "tint": "#1e2238"
+    }
+   ],
    "source": "original"
   }
  ]

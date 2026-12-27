@@ -12,7 +12,7 @@
    {"marks": ["cruelty", "order"], "text": {"ko": "일으켜요. 일흔 명이라고 했으면 일흔 명이에요.", "en": "Get him up. We said seventy, so it's seventy."}, "goto": "complete"},
    {"text": {"ko": "당신은 어떻게 하고 싶어요?", "en": "What do you want to do?"}, "goto": "ask"}
   ]},
-  {"id": "ask", "text": {"ko": "이렌이 눈을 깜빡입니다. 아무래도 그런 질문은 받아 본 적이 없는 모양입니다. 「[surprise]저요? …저는 모셔 가고 싶어요. 그게 자비니까요. 그런데 이분 손이, 차갑고 자꾸 떨려요. 제 손도 이랬거든요. 그래서… 모르겠어요. 당신이 정해 주세요.[/surprise]」", "en": "Iren blinks. It seems no one has ever asked him that before. \"[surprise]Me? ...I'd like to take him. That's the mercy. But his hand's cold, and it keeps shaking. Mine used to. So... I don't know. You decide, please.[/surprise]\""}, "pose": "startle", "options": [
+  {"id": "ask", "text": {"ko": "이렌이 눈을 깜빡입니다. 「[surprise]저요? …저는 모셔 가고 싶어요. 그게 자비니까요. 그런데 이분 손이, 차갑고 자꾸 떨려요. 제 손도 이랬거든요. 그래서… 모르겠어요. 당신이 정해 주세요.[/surprise]」", "en": "Iren blinks. \"[surprise]Me? ...I'd like to take him. That's the mercy. But his hand's cold, and it keeps shaking. Mine used to. So... I don't know. You decide, please.[/surprise]\""}, "pose": "startle", "options": [
    {"marks": ["mercy"], "text": {"ko": "그 손 놓고 줄을 풀어요. 보내 줘요.", "en": "Let go of his hand and untie the rope. Send him home."}, "goto": "let_go"},
    {"marks": ["cruelty"], "text": {"ko": "그럼 하던 대로 해요. 데려가요.", "en": "Then do what you came to do. Take him."}, "goto": "complete"}
   ]},

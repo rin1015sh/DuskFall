@@ -58,8 +58,8 @@
     {
       "id": "away",
       "text": {
-        "ko": "당신들은 계단을 내려가 성문을 지나고, 들판을 지나, 말없이 걷습니다. 등 뒤에서 [gold]일곱 번째 종[/gold]이 웁니다. 걸음이 빨라집니다. [slow]돌아보는 사람은 없습니다.[/slow]",
-        "en": "You go down the stairs, out through the gate and across the fields, and none of you says a word. Behind you, the [gold]seventh bell[/gold] tolls. You all begin to walk faster. [slow]Not one of you looks back.[/slow]"
+        "ko": "당신들은 계단을 내려가 성문을 지나고, 들판을 지나, 말없이 걷습니다. 등 뒤에서 [gold]일곱 번째 종[/gold]이 웁니다. 걸음이 빨라집니다. 돌아보는 사람은 없습니다.",
+        "en": "You go down the stairs, out through the gate and across the fields, and none of you says a word. Behind you, the [gold]seventh bell[/gold] tolls. You all begin to walk faster. Not one of you looks back."
       },
       "effects": [
         {

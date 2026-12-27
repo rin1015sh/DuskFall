@@ -487,8 +487,8 @@
     {
       "id": "defied",
       "text": {
-        "ko": "「[smile]막겠다고. 그래, 그래도 된단다. [wave]문은 늘 열려 있으니까.[/wave][/smile]」 노인의 모습이 웃는 얼굴 그대로 흐려집니다. 떠 있던 꽃잎이 한꺼번에 떨어지기 시작합니다. 그 사이로 정원지기 석상들이 고개를 돌립니다. [slow]하나도 빠짐없이 당신들 쪽입니다.[/slow]",
-        "en": "\"[smile]You'll stop me. Well, that's quite all right, child. [wave]The door is always open.[/wave][/smile]\" The old man blurs and fades, still smiling. All the petals that were hanging in the air begin to fall at once. And through them, the garden's stone keepers are turning their heads. [slow]Every single one of them is turning toward you.[/slow]"
+        "ko": "「[smile]막겠다고. 그래, 그래도 된단다. [wave]문은 늘 열려 있으니까.[/wave][/smile]」 노인의 모습이 웃는 얼굴 그대로 흐려집니다. 떠 있던 꽃잎이 한꺼번에 떨어지기 시작합니다. 그 사이로 정원지기 석상들이 고개를 돌립니다. 하나도 빠짐없이 당신들 쪽입니다.",
+        "en": "\"[smile]You'll stop me. Well, that's quite all right, child. [wave]The door is always open.[/wave][/smile]\" The old man blurs and fades, still smiling. All the petals that were hanging in the air begin to fall at once. And through them, the garden's stone keepers are turning their heads. Every single one of them is turning toward you."
       },
       "effects": [
         {

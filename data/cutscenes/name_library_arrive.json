@@ -25,7 +25,7 @@
    "zoom": 1.0,
    "sec": 3.0,
    "text": {
-    "ko": "왕립 서고 아래에 서고가 하나 더 있다. 책장 넘기는 소리와 동전 세는 소리가 난다.",
+    "ko": "왕립 서고 아래에 서고가 하나 더 있습니다. 책장 넘기는 소리와 동전 세는 소리가 납니다.",
     "en": "Beneath the Royal Archive there's another library. You can hear pages turning, and someone counting coins."
    },
    "fade": 0,
@@ -39,8 +39,8 @@
    "zoom": 0.5,
    "sec": 3.4,
    "text": {
-    "ko": "쇠로 된 사서가 발소리도 없이 책을 꽂는다. 벽에 글이 붙어 있다. 정숙.",
-    "en": "An iron librarian is shelving books without a sound. There's a sign on the wall. Silence."
+    "ko": "쇠로 된 사서가 발소리도 없이 책을 꽂습니다. 벽에 '정숙'이라고 붙어 있습니다.",
+    "en": "An iron librarian is shelving books without a sound. The sign on the wall says QUIET, PLEASE."
    }
   },
   {
@@ -51,8 +51,8 @@
    "zoom": 0.5,
    "sec": 3.8,
    "text": {
-    "ko": "긴 의자마다 사람들이 앉아 있다. 이름을 부르면 일어날 텐데, 아무도 부르지 않는다. 부를 이름이 없다.",
-    "en": "People are sitting on every bench. They'd get up if someone called their names. But no one can. They don't have any."
+    "ko": "긴 의자마다 사람들이 번호표를 쥐고 앉아 있습니다. 당신이 들어서자 모두 고개를 듭니다. 자기를 부르러 온 줄 알고.",
+    "en": "People sit on every bench holding numbered slips. When you come in, they all look up, thinking you've come to call them."
    }
   },
   {

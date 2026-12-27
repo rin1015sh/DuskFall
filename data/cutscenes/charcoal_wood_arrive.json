@@ -25,8 +25,8 @@
    "zoom": 1.0,
    "sec": 3.0,
    "text": {
-    "ko": "나무 타는 냄새가 난다. 숲은 타고 있지 않다.",
-    "en": "You smell burning wood. The forest isn't on fire."
+    "ko": "나무 타는 냄새가 납니다. 숲은 멀쩡합니다.",
+    "en": "You smell burning wood. The forest is fine."
    },
    "fade": 0,
    "fade_sec": 1.2
@@ -39,8 +39,8 @@
    "zoom": 0.5,
    "sec": 3.8,
    "text": {
-    "ko": "흙무더기 넷이 숨을 쉰다. 하나는 희게, 하나는 누렇게, 하나는 푸르게. 하나는 숨을 쉬지 않는다.",
-    "en": "Four mounds of earth are breathing. One breathes white, one yellow, one blue. One isn't breathing at all."
+    "ko": "흙무더기 넷이 연기를 뿜습니다. 하나는 희게, 하나는 누렇게, 하나는 푸르게. 넷째는 식어 있습니다.",
+    "en": "Four mounds of earth are giving off smoke. One white, one yellow, one blue. The fourth has gone cold."
    }
   },
   {
@@ -51,8 +51,8 @@
    "zoom": 0.5,
    "sec": 3.2,
    "text": {
-    "ko": "울타리 너머에서 투구 쓴 자가 숯 자루를 센다. 조심스럽게, 달걀을 세듯이.",
-    "en": "Beyond the stakes, someone in a helmet is counting sacks of charcoal, as carefully as if they were eggs."
+    "ko": "울타리 너머에서 투구 쓴 자가 숯 자루를 셉니다. 하나 셀 때마다 자루를 톡 두드려 줍니다.",
+    "en": "Beyond the stakes, someone in a helmet is counting sacks of charcoal, giving each one a pat."
    }
   },
   {

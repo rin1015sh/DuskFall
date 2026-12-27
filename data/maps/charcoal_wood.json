@@ -462,8 +462,8 @@
    "name": {"ko": "숯을 실은 썰매", "en": "The Sled of Charcoal"},
    "success": {
     "text": {
-     "ko": "숯 자루 사이마다 털실 벙어리장갑이 끼어 있습니다. 손가락 네 개짜리, 어른 손바닥 반만 한 장갑입니다. [slow]마흔 켤레쯤 됩니다.[/slow] 전쟁에 쓸 물건은 아닙니다.",
-     "en": "Wool mittens are tucked between the sacks. They're made for four-fingered hands, and each is half the size of your palm. [slow]There must be forty pairs.[/slow] These aren't supplies for a war."
+     "ko": "숯 자루 사이마다 털실 벙어리장갑이 끼어 있습니다. 손가락 네 개짜리, 어른 손바닥 반만 한 장갑입니다. 마흔 켤레쯤 됩니다. 전쟁에 쓸 물건은 아닙니다.",
+     "en": "Wool mittens are tucked between the sacks. They're made for four-fingered hands, and each is half the size of your palm. There must be forty pairs. These aren't supplies for a war."
     },
     "unlock": ["cw_mittens"]
    },

@@ -100,8 +100,8 @@
   {
    "id": "believed",
    "text": {
-    "ko": "상대가 어깨 너머로 어두운 쪽을 살핍니다. 「…저쪽으로 사람을 보낼게요. 당신도 혼자 다니지 마요.」 아무래도 당신 말을 믿기로 한 모양입니다.",
-    "en": "They look past you into the dark. \"...I'll send someone that way. Don't walk alone tonight.\" It seems they've decided to believe you."
+    "ko": "상대가 어깨 너머로 어두운 쪽을 살핍니다. 「…저쪽으로 사람을 보낼게요. 당신도 혼자 다니지 마요.」",
+    "en": "They look past you into the dark. \"...I'll send someone that way. Don't walk alone tonight.\""
    },
    "options": [
     {
@@ -190,8 +190,8 @@
   {
    "id": "jail",
    "text": {
-    "ko": "당신은 좁은 방에 갇힙니다. 밤새 문밖에서 사람들이 낮은 목소리로 다툽니다. 아침이 되자 문이 열립니다. 당신을 봤다는 사람은 있어도 하는 걸 봤다는 사람은 없었던 모양입니다.",
-    "en": "They lock you in a narrow room. All night, people argue in low voices outside the door. In the morning it opens. Plenty of people saw you there, it seems, but nobody saw you do it."
+    "ko": "당신은 좁은 방에 갇힙니다. 밤새 문밖에서 사람들이 낮은 목소리로 다툽니다. 아침이 되자 문이 열립니다. 당신을 봤다는 사람은 많은데, 하는 걸 봤다는 사람은 없습니다.",
+    "en": "They lock you in a narrow room. All night, people argue in low voices outside the door. In the morning it opens. Plenty of people saw you there, but nobody saw you do it."
    },
    "options": [
     {

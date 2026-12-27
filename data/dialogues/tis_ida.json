@@ -119,7 +119,7 @@
       ],
       "end": true
     },
-    {"id": "knew", "text": {"ko": "이다가 순순히 웃습니다. 「[smile]네. 알아요. 거짓말이면 어때요, 듣는 동안은 부엌이 안 조용했는데.[/smile]」 티스가 뭐라고 말하려다 못 합니다. 농담도 나오지 않는 모양입니다. 「돈은 됐어요. 대신 진짜 이름 알려 줘요.」 티스: 「…티스예요. [slow]티스 마르로우.[/slow]」", "en": "Ida smiles and doesn't deny it. \"[smile]Yes. I know. So what if it was a lie? While I was listening, the kitchen wasn't quiet.[/smile]\" Tis starts to say something and can't. Even the jokes seem to have run out. \"Keep the money. Just tell me your real name.\" Tis: \"...Tis. [slow]Tis Marrow.[/slow]\""}, "effects": [{"type": "set_flag", "flag": "tis_widow_told"}, {"type": "xp", "add": 100}], "end": true, "pose": "bow"},
+    {"id": "knew", "text": {"ko": "이다가 순순히 웃습니다. 「[smile]네. 알아요. 거짓말이면 어때요, 듣는 동안은 부엌이 안 조용했는데.[/smile]」 티스가 뭐라고 말하려다 못 합니다. 「돈은 됐어요. 대신 진짜 이름 알려 줘요.」 티스: 「…티스예요. [slow]티스 마르로우.[/slow]」", "en": "Ida smiles and doesn't deny it. \"[smile]Yes. I know. So what if it was a lie? While I was listening, the kitchen wasn't quiet.[/smile]\" Tis starts to say something and can't. \"Keep the money. Just tell me your real name.\" Tis: \"...Tis. [slow]Tis Marrow.[/slow]\""}, "effects": [{"type": "set_flag", "flag": "tis_widow_told"}, {"type": "xp", "add": 100}], "end": true, "pose": "bow"},
     {
       "id": "voiced",
       "text": {
@@ -157,8 +157,8 @@
     {
       "id": "after_voiced",
       "text": {
-        "ko": "이다가 젖은 눈으로 허공을 보며 웃고 있습니다. 당신이 불러도 돌아보지 않습니다. 아직 그 목소리를 듣고 있는 모양입니다.",
-        "en": "Ida is smiling at the empty air, her eyes wet. You call to her, and she doesn't turn. She seems to be listening to that voice still."
+        "ko": "이다가 젖은 눈으로 허공을 보며 웃고 있습니다. 당신이 불러도 돌아보지 않습니다.",
+        "en": "Ida is smiling at the empty air, her eyes wet. You call to her, and she doesn't turn."
       },
       "end": true
     }

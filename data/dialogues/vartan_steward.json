@@ -144,8 +144,8 @@
   {
    "id": "leonic",
    "text": {
-    "ko": "노인이 든 등이 흔들립니다. 「[smile]아가씨. …모자가… 크십니다. 아버님 것을… 또.[/smile]」 레오닉은 벗은 모자를 가슴에 댑니다. 레오닉: 「[sad]…엠릭. 이제 나오셔도 됩니다. [slow]제가 마지막입니다.[/slow][/sad]」 엠릭이 고개를 기울여 레오닉의 뒤를 살핍니다. 정말 남은 사람이 없는지 확인하려는 모양입니다.",
-    "en": "The lamp wavers in the old man's hand. \"[smile]Miss. ...That hat's... too big. Your father's... again.[/smile]\" Leonic holds the hat to her chest. Leonic: \"[sad]...Emric. You may come out now. [slow]I'm the last.[/slow][/sad]\" Emric tilts his head to look past her. He wants to be sure, it seems, that there is really no one left behind."
+    "ko": "노인이 든 등이 흔들립니다. 「[smile]아가씨. …모자가… 크십니다. 아버님 것을… 또.[/smile]」 레오닉은 벗은 모자를 가슴에 댑니다. 레오닉: 「[sad]…엠릭. 이제 나오셔도 됩니다. [slow]제가 마지막입니다.[/slow][/sad]」 엠릭이 고개를 기울여 레오닉의 뒤를 살핍니다.",
+    "en": "The lamp wavers in the old man's hand. \"[smile]Miss. ...That hat's... too big. Your father's... again.[/smile]\" Leonic holds the hat to her chest. Leonic: \"[sad]...Emric. You may come out now. [slow]I'm the last.[/slow][/sad]\" Emric tilts his head to look past her."
    },
    "options": [
     {
@@ -230,8 +230,8 @@
   {
    "id": "given",
    "text": {
-    "ko": "노인이 안주머니에서 접은 종이를 꺼냅니다. 접힌 자리가 닳은 걸 보니 여러 번 펴 본 모양입니다. 「[sad]압니다. [slow]제가… 깨끗이… 옮겨 적었으니까요.[/slow] 글씨가… 좋다고… 하셔서. …그분들 몫으로… 켜 둔 겁니다. 이건… 못… 드립니다.[/sad]」",
-    "en": "The old man takes a folded sheet from inside his coat. It's worn through at the folds, so he must have opened it many times. \"[sad]I know. [slow]I made... the fair copy.[/slow] He always said... I had a good hand. ...It's them... I keep this lit for. This one... I can't... give you.[/sad]\""
+    "ko": "노인이 안주머니에서 접은 종이를 꺼냅니다. 접힌 자리가 닳아 있습니다. 「[sad]압니다. [slow]제가… 깨끗이… 옮겨 적었으니까요.[/slow] 글씨가… 좋다고… 하셔서. …그분들 몫으로… 켜 둔 겁니다. 이건… 못… 드립니다.[/sad]」",
+    "en": "The old man takes a folded sheet from inside his coat. It's worn through at the folds. \"[sad]I know. [slow]I made... the fair copy.[/slow] He always said... I had a good hand. ...It's them... I keep this lit for. This one... I can't... give you.[/sad]\""
    },
    "effects": [
     {
@@ -334,8 +334,8 @@
   {
    "id": "lamp",
    "text": {
-    "ko": "당신의 손으로 넘어온 등은 [gold]따뜻합니다.[/gold] 엠릭이 현관 계단에 앉습니다. 무릎 굽히는 법을 잊었던 사람처럼 조심스럽습니다. 노인은 눈을 감고, [slow]다시 뜨지 않습니다.[/slow] 홀 안에서 무언가 끌리던 소리가 멎고, 등불 빛이 문턱을 넘어 안으로 들어갑니다.",
-    "en": "The lamp passes into your hand, and it's [gold]warm.[/gold] Emric sits down on the front steps, as carefully as a man who had forgotten how to bend his knees. He closes his eyes, and [slow]doesn't open them again.[/slow] In the hall the dragging stops, and the lamplight goes in over the threshold."
+    "ko": "당신의 손으로 넘어온 등은 [gold]따뜻합니다.[/gold] 엠릭이 현관 계단에 앉습니다. 무릎 굽히는 법을 잊었던 사람처럼 조심스럽습니다. 노인은 눈을 감고, 다시 뜨지 않습니다. 홀 안에서 무언가 끌리던 소리가 멎고, 등불 빛이 문턱을 넘어 안으로 들어갑니다.",
+    "en": "The lamp passes into your hand, and it's [gold]warm.[/gold] Emric sits down on the front steps, as carefully as a man who had forgotten how to bend his knees. He closes his eyes, and doesn't open them again. In the hall the dragging stops, and the lamplight goes in over the threshold."
    },
    "effects": [
     {

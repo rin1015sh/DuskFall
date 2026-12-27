@@ -1713,11 +1713,11 @@
    "name": {"ko": "여섯째 줄", "en": "The Sixth Row"},
    "success": {
     "text": {
-     "ko": "헌납의 밤에 당신을 보던 그 얼굴들이 그때 그대로 굳어 있습니다. 줄 한가운데에는 아이를 안은 여자가 있습니다. 아이의 손은 [slow]아직도 엄마 옷깃을 쥐고 있습니다.[/slow]",
-     "en": "These are the faces that watched you on the night of the tithe, and they've frozen just as they were. In the middle of the row stands a woman holding a child. The child's hand is [slow]still clutching her collar.[/slow]"
+     "ko": "헌납의 밤에 당신을 보던 그 얼굴들이 그때 그대로 굳어 있습니다. 줄 한가운데에는 아이를 안은 여자가 있습니다. 아이의 손은 아직도 엄마 옷깃을 쥐고 있습니다.",
+     "en": "These are the faces that watched you on the night of the tithe, and they've frozen just as they were. In the middle of the row stands a woman holding a child. The child's hand is still clutching her collar."
     }
    },
-   "fail": {"text": {"ko": "이 줄은 새로 들어온 줄인 모양입니다. 앞줄과 달리 아직 한 사람도 비쳐 보이지 않습니다.", "en": "This must be the newest row. Unlike the ones in front, nobody here has begun to fade."}}
+   "fail": {"text": {"ko": "이 줄은 새로 들어온 줄입니다. 앞줄과 달리 아직 한 사람도 비쳐 보이지 않습니다.", "en": "This is the newest row. Unlike the ones in front, nobody here has begun to fade."}}
   },
   {
    "id": "greyears_frozen",
@@ -1765,8 +1765,8 @@
    "name": {"ko": "종 없는 종틀", "en": "A Bell Frame Without a Bell"},
    "success": {
     "text": {
-     "ko": "원래 올루네의 종이 있던 자리인데, 종을 떼고 등불을 매달아 놓았습니다. 들보에는 종지기의 철퇴 자국이 아직 남아 있습니다. 순순히 내주지는 않은 모양입니다.",
-     "en": "Olune's bell used to hang here. Someone took it down and put up a lamp instead. The beam still has dents from the bell-keeper's mace, so it wasn't given up quietly."
+     "ko": "원래 올루네의 종이 있던 자리인데, 종을 떼고 등불을 매달아 놓았습니다. 들보에는 종지기의 철퇴 자국이 아직 남아 있습니다.",
+     "en": "Olune's bell used to hang here. Someone took it down and put up a lamp instead."
     }
    },
    "fail": {
@@ -1863,8 +1863,8 @@
    },
    "success": {
     "text": {
-     "ko": "꽃잎이 바람에 휜 모양 그대로 멈춰 있습니다. 꽃에서 손가락 한 마디쯤 위에는 벌 한 마리가 떠 있습니다. 바람도 벌도 그 순간에 붙들린 모양입니다.",
-     "en": "The petals are bent by a wind that isn't blowing. A finger's width above one bloom, a bee hangs in the air. The breeze and the bee must have been caught in the same moment."
+     "ko": "꽃잎이 바람에 휜 모양 그대로 멈춰 있습니다. 꽃에서 손가락 한 마디쯤 위에는 벌 한 마리가 떠 있습니다.",
+     "en": "The petals are bent by a wind that isn't blowing. A finger's width above one bloom, a bee hangs in the air."
     }
    }
   },
@@ -1895,8 +1895,8 @@
    "success": {"text": {"ko": "원장의 책상에 있던 편지 묶음은 이제 없습니다. 묶었던 끈만 덩그러니 남았습니다.", "en": "The bundle of letters is gone from the Abbess's desk. Only the string that tied it is left."}},
    "fail": {
     "text": {
-     "ko": "원장의 책상에 끈 한 오라기가 남아 있습니다. 꼬불꼬불하게 자국이 든 것을 보니, 뭔가를 한참 묶어 두었던 모양입니다.",
-     "en": "A bit of string has been left on the Abbess's desk. It's still full of kinks, so it must have been tied around something for quite a while."
+     "ko": "원장의 책상에 끈 한 오라기가 남아 있습니다. 꼬불꼬불하게 감겼던 자국이 그대로입니다.",
+     "en": "A bit of string has been left on the Abbess's desk. It's still full of kinks."
     }
    }
   }
@@ -3039,7 +3039,7 @@
    "bar": {
     "flag": "he_back_stair",
     "end": "a",
-    "text": {"ko": "책장이 안에서 걸려 있습니다. 바닥이 둥글게 닳은 것을 보니, 아래쪽에서 누가 자주 드나드는 모양입니다.", "en": "The bookcase is latched from the other side. The floor is worn in an arc, so someone must come up from below quite often."}
+    "text": {"ko": "책장이 안에서 걸려 있습니다. 바닥이 문 여는 자리만 둥글게 닳았습니다.", "en": "The bookcase is latched from the other side. The floor is worn in an arc where it swings."}
    }
   },
   {

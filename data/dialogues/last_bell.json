@@ -99,8 +99,8 @@
     {
       "id": "free_fell",
       "text": {
-        "ko": "[slow]해가 집니다.[/slow] 15년 만입니다. 하늘이 보라에서 남색으로, 남색에서 검정으로 넘어갑니다. 그리고 그 검은 하늘에, 별이 뜹니다.",
-        "en": "[slow]The sun sets.[/slow] It's been fifteen years. The sky goes from violet to indigo, and from indigo to black. And then, in all that black, the stars come out."
+        "ko": "해가 집니다. 15년 만입니다. 하늘이 보라에서 남색으로, 남색에서 검정으로 넘어갑니다. 그리고 그 검은 하늘에, 별이 뜹니다.",
+        "en": "The sun sets. It's been fifteen years. The sky goes from violet to indigo, and from indigo to black. And then, in all that black, the stars come out."
       },
       "effects": [
         {
@@ -218,8 +218,8 @@
     {
       "id": "rewritten",
       "text": {
-        "ko": "해가 이세른이 계산한 대로 각도를 바꿉니다. 아래층 계산의 방에서 이세른이 그 각도를 붙들고 있습니다. 해는 꼭대기가 아니라 브루나의 손등을 향해 기웁니다. 브루나가 [gold]종[/gold]을 칩니다. [slow]해가 천천히, 아주 천천히 집니다.[/slow] 멈춰 있던 모든 사람에게 저녁 하나만큼의 시간을 남겨 주면서요.",
-        "en": "The sun changes its angle, just as Isern calculated. In the calculation room below, Isern is holding that angle in place. The sun leans away from the summit and toward the back of Bruna's hand, and Bruna rings his [gold]bell[/gold]. [slow]Slowly, very slowly, the sun goes down.[/slow] And as it goes, it leaves everyone who had stopped one evening's worth of time."
+        "ko": "해가 이세른이 계산한 대로 각도를 바꿉니다. 아래층 계산의 방에서 이세른이 그 각도를 붙들고 있습니다. 해는 꼭대기가 아니라 브루나의 손등을 향해 기웁니다. 브루나가 [gold]종[/gold]을 칩니다. 해가 천천히, 아주 천천히 집니다. 멈춰 있던 모든 사람에게 저녁 하나만큼의 시간을 남겨 주면서요.",
+        "en": "The sun changes its angle, just as Isern calculated. In the calculation room below, Isern is holding that angle in place. The sun leans away from the summit and toward the back of Bruna's hand, and Bruna rings his [gold]bell[/gold]. Slowly, very slowly, the sun goes down. And as it goes, it leaves everyone who had stopped one evening's worth of time."
       },
       "effects": [
         {

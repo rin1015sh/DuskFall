@@ -199,21 +199,15 @@ func _combat_boss() -> Node:
 	return null
 
 
-## 보스 등장(검토 P2-10): 카메라가 보스로 1.6초 갔다가 돌아오고, 이름 배너(전투 시작 배너 뒤), 화면 위 큰 HP 막대.
+## 보스 등장: 위 큰 HP 막대 + 짧은 컷신(scene_boss.gd — 띠·다가가는 카메라·동작·이름과 한 줄)
+var boss_ui: RefCounted
+
 func _boss_intro(b: Node) -> void:
 	s.boss_bar.show_boss(b)
-	if not s.views.has(b) or s.args.has("fast"):
+	if s.args.has("fast") or DisplayServer.get_name() == "headless":
 		return
-	var back_follow := s.follow
-	s.follow = false
-	var bc: Vector2i = s.world["grid"].cell_of(b)
-	var tw := s.create_tween()
-	tw.tween_interval(1.0)  # 전투 시작 배너를 먼저 보이고
-	tw.tween_property(s, "cam_target", V.pos(bc, s.world["grid"].height(bc)) + FOLLOW_UP, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tw.tween_callback(func() -> void:
-		s._flash_banner(b.label(), 1.6, S.WARN))  # 소리는 전투 시작 때 boss_start(Sfx.combat_start_key)
-	tw.tween_interval(1.6)
-	tw.tween_callback(func() -> void: s.follow = back_follow)
+	boss_ui = preload("res://scenes/battle/scene_boss.gd").new(s)
+	boss_ui.play(b)
 
 
 func _rest(kind: String) -> void:

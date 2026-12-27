@@ -109,8 +109,8 @@
     {
       "id": "end",
       "text": {
-        "ko": "당신을 향하던 검끝이 천천히 내려갑니다. 「[smile]…그러네요. 보고 싶어요. 우리 별. 깜빡이는 거.[/smile]」 이렌은 검을 바닥에 내려놓습니다. 그러고는 숨이 멎어서, 바람 소리만 들립니다. 그러다 이렌이 숨을 들이쉽니다. [slow]다 들리게, 크게 들이쉽니다.[/slow]",
-        "en": "The blade that was pointed at you slowly lowers. \"[smile]...You're right. I want to see it. Our star. The one that blinks.[/smile]\" Iren lays the sword on the floor. Then his breath stops, and you can hear only the wind. And then he breathes in, [slow]deep, and loud enough for everyone to hear.[/slow]"
+        "ko": "당신을 향하던 검끝이 천천히 내려갑니다. 「[smile]…그러네요. 보고 싶어요. 우리 별. 깜빡이는 거.[/smile]」 이렌은 검을 바닥에 내려놓습니다. 그러고는 숨이 멎어서, 바람 소리만 들립니다. 그러다 이렌이 숨을 들이쉽니다. 다 들리게, 크게 들이쉽니다.",
+        "en": "The blade that was pointed at you slowly lowers. \"[smile]...You're right. I want to see it. Our star. The one that blinks.[/smile]\" Iren lays the sword on the floor. Then his breath stops, and you can hear only the wind. And then he breathes in, deep, and loud enough for everyone to hear."
       },
       "effects": [
         {

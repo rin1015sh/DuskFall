@@ -253,8 +253,8 @@
    "name": {"ko": "왕의 자리", "en": "The King's Seat"},
    "success": {
     "text": {
-     "ko": "관중석 높은 자리에 젊은 왕이 손을 들고 서 있습니다. 머리가 아직 검습니다. 이긴 사람의 손짓인데, 얼굴은 [slow]모래판 위의 누군가를 세고 있습니다.[/slow] 한 명이 모자란 얼굴입니다.",
-     "en": "High in the stands, a young king is standing with one hand raised. There isn't a gray hair on his head. It's the gesture of a man who has won, but his eyes are [slow]counting the people on the sand.[/slow] From the look on his face, there is one too few."
+     "ko": "관중석 높은 자리에 젊은 왕이 손을 들고 서 있습니다. 머리가 아직 검습니다. 이긴 사람의 손짓인데, 얼굴은 모래판 위의 누군가를 세고 있습니다. 한 명이 모자란 얼굴입니다.",
+     "en": "High in the stands, a young king is standing with one hand raised. There isn't a gray hair on his head. It's the gesture of a man who has won, but his eyes are counting the people on the sand. From the look on his face, there is one too few."
     }
    },
    "fail": {
@@ -273,12 +273,12 @@
    "name": {"ko": "관중석", "en": "The Stands"},
    "success": {
     "text": {
-     "ko": "관중의 얼굴이 자세히 보면 [slow]몇 가지뿐입니다.[/slow] 글쓴이가 아는 얼굴이 많지 않았나 봅니다. 맨 앞줄 끝의 한 사람만은 주름까지 그려져 있습니다. 책을 무릎에 올려놓은 젊은이입니다.",
-     "en": "If you look closely, there are [slow]only a few different faces[/slow] in the whole crowd. The author can't have known very many people. Just one of them has been drawn down to the last wrinkle. It's a young man at the end of the front row, with a book on his knees."
+     "ko": "관중의 얼굴이 자세히 보면 몇 가지뿐입니다. 글쓴이가 아는 얼굴이 많지 않았나 봅니다. 맨 앞줄 끝의 한 사람만은 주름까지 그려져 있습니다. 책을 무릎에 올려놓은 젊은이입니다.",
+     "en": "If you look closely, there are only a few different faces in the whole crowd. The author can't have known very many people. Just one of them has been drawn down to the last wrinkle. It's a young man at the end of the front row, with a book on his knees."
     }
    },
    "fail": {
-    "text": {"ko": "관중의 얼굴이 자세히 보면 몇 가지뿐입니다. 글쓴이가 아는 얼굴이 많지 않았나 봅니다.", "en": "If you look closely, there are only a few different faces in the whole crowd. The author can't have known very many people."}
+    "text": {"ko": "똑같은 얼굴 셋이 나란히 앉아 있습니다. 그 뒤에도 같은 셋입니다.", "en": "Three people in a row have the same face. So do the three behind them."}
    }
   }
  ],

@@ -54,7 +54,7 @@
   {
    "id": "what",
    "text": {
-    "ko": "「안 맞는 줄이요. 수도로 가신 분이 [b]삼백열둘[/b], 받았다는 분이 [b]삼백열셋[/b]. 한 분이 남아요. 저는 남는 분을 없애는 사람이고요. …장부에서요.」 마지막 말은 장을 한 장 넘기고 나서야 덧붙인 것입니다.",
+    "ko": "「안 맞는 줄이요. 수도로 가신 분이 [b]삼백열둘[/b], 받았다는 분이 [b]삼백열셋[/b]. 한 분이 남아요. 저는 남는 분을 없애는 사람이고요. …장부에서요.」 마지막 말은 장을 한 장 넘기고 나서 나왔습니다.",
     "en": "\"A line that doesn't add up. [b]Three hundred and twelve[/b] sent to the capital, [b]three hundred and thirteen[/b] received. One too many. I'm the person who makes the extra one go away. …From the ledger.\" That last part only came after a page had been turned."
    },
    "options": [
@@ -181,8 +181,8 @@
   {
    "id": "race",
    "text": {
-    "ko": "페넬이 장부를 품에 꼭 안고 일어섭니다. 「[wary]싫은데요.[/wary]」 그러면서 문까지 깔린 바닥 돌을 눈으로 하나씩 짚어 갑니다. 아무래도 달아날 길을 재는 모양입니다.",
-    "en": "Fenel stands up, hugging the ledger tight. \"[wary]No, thank you.[/wary]\" As the words come out, those eyes are going over the floor stones one by one, all the way to the door. It looks very much like someone measuring an escape."
+    "ko": "페넬이 장부를 품에 꼭 안고 일어섭니다. 「[wary]싫은데요.[/wary]」 그러면서 문까지 깔린 바닥 돌을 눈으로 하나씩 짚어 갑니다.",
+    "en": "Fenel stands up, hugging the ledger tight. \"[wary]No, thank you.[/wary]\" As the words come out, those eyes are going over the floor stones one by one, all the way to the door."
    },
    "options": [
     {
@@ -266,8 +266,8 @@
   {
    "id": "leave",
    "text": {
-    "ko": "등 뒤에서 장부 넘기는 소리가 고르게 이어집니다. 한 줄도 건너뛰지 않고 읽는 모양입니다.",
-    "en": "Behind you the pages go on turning at an even pace. It sounds as if not a single line is being skipped."
+    "ko": "등 뒤에서 장부 넘기는 소리가 고르게 이어집니다.",
+    "en": "Behind you the pages go on turning at an even pace."
    },
    "end": true
   }

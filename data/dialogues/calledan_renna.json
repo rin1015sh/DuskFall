@@ -13,8 +13,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "레나는 베 짜는 북을 손에 쥔 채로 왔습니다. 집에 두고 오는 걸 잊은 모양입니다. 「[tired]여기까지 걸었어요. 하나만 물으려고요. 당신들이 다녀간 뒤로 오다가 밤마다 쉰셋까지 세요. 쉰둘이었잖아요. [slow]늘 쉰둘이었는데.[/slow][/tired]」",
-    "en": "Renna has come with her weaving shuttle still in her hand. She must have forgotten to leave it at home. \"[tired]I walked all this way to ask one thing. Since you left, Oda counts to fifty-three every night. It was fifty-two. [slow]It was always fifty-two.[/slow][/tired]\""
+    "ko": "레나는 베 짜는 북을 손에 쥔 채로 왔습니다. 「[tired]여기까지 걸었어요. 하나만 물으려고요. 당신들이 다녀간 뒤로 오다가 밤마다 쉰셋까지 세요. 쉰둘이었잖아요. [slow]늘 쉰둘이었는데.[/slow][/tired]」",
+    "en": "Renna has come with her weaving shuttle still in her hand. \"[tired]I walked all this way to ask one thing. Since you left, Oda counts to fifty-three every night. It was fifty-two. [slow]It was always fifty-two.[/slow][/tired]\""
    },
    "options": [
     {

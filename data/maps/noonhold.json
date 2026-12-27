@@ -696,7 +696,7 @@
    "name": {"ko": "처마의 우물", "en": "The Well at the Eaves"},
    "success": {
     "text": {
-     "ko": "돌벽의 물때가 지금 물보다 두 뼘은 위에 있습니다. 위쪽 거울이 바위를 데우는 바람에 샘이 마르고 있는 겁니다. 거울이 더 밝아지면 이 우물은 끝입니다.",
+     "ko": "돌벽의 물때가 지금 물보다 두 뼘은 위에 있습니다. 위쪽 거울이 바위를 데우면서 샘이 마르고 있습니다. 거울이 더 밝아지면 이 우물은 끝입니다.",
      "en": "The water stain on the stones is a good two hands above the water. The mirrors up there are heating the rock, and the spring is drying out. If they burn any brighter, this well is finished."
     }
    },
@@ -1300,8 +1300,8 @@
        "name": {"ko": "신발 선반", "en": "The Shoe Shelf"},
        "success": {
         "text": {
-         "ko": "순례자들은 신을 벗고 본당에 듭니다. 선반에는 신 스물두 켤레가 나갈 때 신기 좋게 놓여 있습니다. 가장 오래된 것에도 거미줄이 없으니, 누가 날마다 털어 주는 모양입니다.",
-         "en": "Pilgrims take off their shoes before they enter the nave. Twenty-two pairs stand on the shelf, set out neatly for the way back. There's not a cobweb even on the oldest, so someone must dust them every day."
+         "ko": "순례자들은 신을 벗고 본당에 듭니다. 선반에는 신 스물두 켤레가 나갈 때 신기 좋게 놓여 있습니다. 가장 오래된 것에도 거미줄이 없습니다.",
+         "en": "Pilgrims take off their shoes before they enter the nave. Twenty-two pairs stand on the shelf, set out neatly for the way back. There's not a cobweb even on the oldest."
         },
         "unlock": ["nh_shoes"]
        },
@@ -1536,8 +1536,8 @@
       "name": {"ko": "재 더미", "en": "The Heap of Ash"},
       "success": {
        "text": {
-        "ko": "이것은 장작을 태운 재가 아닙니다. 단추와 죔쇠가 있고, 녹아서 유리에 엉긴 반지와 아이 신발의 징도 있습니다. 누군가 쇠붙이를 체로 골라내고는, 차마 버리지 못해 항아리에 담아 둔 모양입니다.",
-        "en": "This isn't ash from firewood. There are buttons in it, and buckles, and a ring melted into glass, and hobnails from a child's shoe. Someone sifted out the metal, couldn't bear to throw it away, and put it in a jar."
+        "ko": "이것은 장작을 태운 재가 아닙니다. 단추와 죔쇠가 있고, 녹아서 유리에 엉긴 반지와 아이 신발의 징도 있습니다. 누군가 쇠붙이를 체로 골라내고, 버리지 않고 항아리에 담아 두었습니다.",
+        "en": "This isn't ash from firewood. There are buttons in it, and buckles, and a ring melted into glass, and hobnails from a child's shoe. Someone sifted out the metal, didn't throw it away, and put it in a jar."
        },
        "unlock": ["nh_ash_seen"]
       },

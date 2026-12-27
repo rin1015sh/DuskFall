@@ -25,8 +25,8 @@
    "zoom": 1.0,
    "sec": 3.0,
    "text": {
-    "ko": "벼랑이 쩍 갈라져 있습니다. 번개 자국은 아닙니다. 무언가 위에서 떨어진 것이 분명합니다.",
-    "en": "The cliff has been split wide open. Lightning didn't do this. Something must have fallen on it from above."
+    "ko": "벼랑이 쩍 갈라져 있습니다. 갈라진 돌이 아직 따뜻합니다.",
+    "en": "The cliff has been split wide open. The broken stone is still warm."
    },
    "fade": 0,
    "fade_sec": 1.2
@@ -39,8 +39,8 @@
    "zoom": 0.5,
    "sec": 4.0,
    "text": {
-    "ko": "그건 배입니다. 물 한 방울 없는 벼랑 위에 배가 얹혀 있습니다.",
-    "en": "It's a ship. There is a ship lying on top of a cliff without a drop of water anywhere."
+    "ko": "갈라진 자리에 배가 한 척 박혀 있습니다. 바다까지는 걸어서 열흘 길입니다.",
+    "en": "There's a ship wedged in the gap. The sea is ten days' walk from here."
    }
   },
   {

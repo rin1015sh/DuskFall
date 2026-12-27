@@ -14,8 +14,8 @@
     {"id": "terms", "text": {"ko": "「낮잠을 돌려주면 돌아간다. 못 돌려주면 와서 말해라. 여기까지, 제 발로. 거짓말은 필요 없다. [slow]고양이는 냄새를 맡는다.[/slow]」", "en": "\"Give back the naps, and we go home. If they can't be given back, come and say so. Up here, on your own feet. No lies. [slow]Cats can smell it.\"[/slow]"}, "options": [{"text": {"ko": "밀라한테 전할게.", "en": "I'll tell Mila."}, "goto": "go"}]},
     {"id": "proud", "text": {"ko": "후추가 물고기를 봅니다. 당신을 봅니다. 앞발로 물고기를 지붕 밖으로 [drop]툭[/drop] 밀어 버립니다. 아래에서 버터의 환호성이 들립니다.", "en": "Pepper looks at the fish. Pepper looks at you. Then, with one paw, Pepper pushes the fish [drop]off the roof.[/drop] Somewhere below, you hear Butter rejoice."}, "effects": [{"type": "take_item", "item": "fish", "count": 1}], "end": true},
     {"id": "go", "text": {"ko": "후추가 눈을 천천히 감았다가 뜹니다. 고양이들 사이에서는 악수 같은 것입니다.", "en": "Pepper closes both eyes slowly, then opens them again. Among cats, it's something like a handshake."}, "end": true},
-    {"id": "sleep", "text": {"ko": "후추가 여섯 마리의 한가운데에서 자고 있습니다. 회의는 끝난 모양입니다. 한쪽 눈이 떠지더니 당신을 확인하고 다시 감깁니다.", "en": "Pepper is asleep in the middle of the other six. The meeting seems to be over. One eye opens, checks who you are, and closes again."}, "end": true},
-    {"id": "scorn", "text": {"ko": "후추가 당신에게서 등을 돌리고 앉습니다. 회의에서 당신의 이름이 나왔던 모양입니다.", "en": "Pepper sits with its back to you. It seems your name came up in the meeting."}, "end": true},
+    {"id": "sleep", "text": {"ko": "후추가 여섯 마리의 한가운데에서 자고 있습니다. 회의는 끝났습니다. 한쪽 눈이 떠지더니 당신을 확인하고 다시 감깁니다.", "en": "Pepper is asleep in the middle of the other six. The meeting is over. One eye opens, checks who you are, and closes again."}, "end": true},
+    {"id": "scorn", "text": {"ko": "후추가 당신에게서 등을 돌리고 앉습니다. 회의에서 당신의 이름이 나왔습니다.", "en": "Pepper sits with its back to you. Your name came up in the meeting."}, "end": true},
     {"id": "leave", "text": {"ko": "발자국 하나가 비어 있습니다. 당신 자리인지도 모릅니다.", "en": "One place in the circle is empty. It might be yours."}, "end": true}
   ],
   "source": "original"

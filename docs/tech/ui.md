@@ -38,7 +38,7 @@
   손맛(2026-12-06 검토 P1·P2): 못 쓰는 칸 흔들기 hotbar.shake·상자 S.slot_off/slot_pressed/pill_pressed, 패배 화면 scenes/ui/defeat_screen.gd(캡처 `--defeat_win`), 전환 페이드·지역 이름 scenes/ui/screen_fade.gd(캡처 `--fade=1`),
   Esc = close_top_window, 따라오는 HP 막대 scenes/ui/hp_bar.gd(대상 판 피해 미리보기·☠ 처치 가능 — preview damage, 주문도 Spellcasting.preview targets[].damage — 내성 주문은 실패 피해·저항 반영, 2026-12-12), 피해 숫자 vfx._text_fx(튀어 오름·비켜 쌓기), 마지막 적 vfx.finale(멈칫·느린 화면 → 승리 배너 페이드).
   흰 번쩍(actor_view FLASH_WHITE), 상태 이상 이름 글 vfx._cond_text, 고른 행동이 쓸 자원 깜박임(hotbar set_blink), 올려 쓰기 = 레벨 주문을 고른 뒤 단축 막대 위 슬롯 레벨을 누름(SpellSlotPips — 로마 숫자 + 회색 칸 안에 파란 네모 두 줄(2026-12-13 사용자, BG3식), level_pressed → hotbar._pick_slot → 시전자 meta slot_pick {spell, level} → Spellcasting.with_pick이 opts.slot으로, 한 번 쓰면 풀림 — 반응·두루마리엔 안 씀), 주사위 누르면 건너뜀(dice_roll.skip), 파티가 못 보는 적 턴은 쉼 0(_party_sees),
-  보스 = 데이터 xp_category boss·miniboss(Vfx.is_boss — 등장 카메라·이름 배너 scene_flow._boss_intro, 위 큰 막대 scenes/ui/boss_bar.gd, 처치 finale(boss), 캡처 `--boss=<생물>`),
+  보스 = 데이터 xp_category boss·miniboss(Vfx.is_boss — 등장 연출 scene_boss.gd, 위 큰 막대 scenes/ui/boss_bar.gd, 처치 finale(boss), 캡처 `--boss=<생물>`),
   죽은 적 그늘색 가라앉힘(actor_view DEAD_SHADE)·쓰러진 아군 사망 내성 점(Hud._death_dots), 마우스 올림 정보 = 칸 옆 상자 하나(칩 + 글, 대상 판은 이름·HP·상태).
   색 표 단일 출처 = ui_style(DAMAGE_COL·SCHOOL_COL·RARITY_COL·school_deep·rarity_deep·SCREEN_*·ACCENT), 이름 = UiText(damage_name·ability_name).
   전투 시작 = 배너(전투 시작!·기습!·기습당했다!) + 우선권 줄(scenes/ui/initiative_intro.gd — 턴 순서 초상·이니셔티브 숫자·기습 딱지, scene_flow._combat_intro). 캡처 `--give= --xp= --notify_err=`.
@@ -94,7 +94,12 @@
 - 일지 두 단(journal_window — 왼쪽 목록, 오른쪽 내용): 퀘스트 · 사람들 · 소식 · 이름의 책. 퀘스트 하나를 따라가면(`quest_track.gd`) 작은 지도와 화면 가장자리에 표시. 캡처 `--journal=people|news|names|<퀘스트>`.
 - 소매치기 창은 훔칠 것과 난이도를 먼저 보인다(캡처 `--steal`). 상점은 선물·되사기·마법 진열이 갈린다. 소지품 창 [재료 섞기]는 craft_window(캡처 `--sheet=1 --craft=1`).
 - 대화 선택지가 넘치면 목록만 스크롤한다. 종이 울릴 선택에는 해시계 표시(`weighs`). 귀한 물건을 얻으면 item_reveal이 한 번 크게 보여 준다.
-- 장면 일러스트(plate_view.gd, 자리 data/content/plates.json — `at`은 `<대화>:<노드>` 또는 `cutscene:<id>`): `assets/illust/<id>.png`가 있을 때만, 이야기마다 한 번. 캡처 `--plate=<id>`(그림이 없으면 무엇을 그릴 자리인지 적힌 틀).
+- 장면 일러스트(plate_view.gd — 2026-12-27 화면을 덮고 대화창은 그 위에 남게 바꿈, 자리 data/content/plates.json, 기획·프롬프트 `docs/art/ILLUST_PLAN.md`):
+  그림 `assets/illust/<id>.png`(720×480도트)가 있을 때만, 이야기마다 한 번. 판은 scene_hud가 대화창 뒤에 하나 만든다. `at` = `<대화>:<노드>` 또는 `cutscene:<id>`(그 컷신 줄에 `"plate"`가 있어야 한다).
+  1.1초 그림만 보이고(`cover`가 대화창·서술 띠를 감춤, 누르면 바로) 대화가 닫히거나 `off` 노드·다음 그림에서 걷힌다. `pan` = 남는 가장자리로 흐름(−1~1), `air` = plate_air.gd, `<id>_front.png` = 앞 그림.
+  `cast` = 파티원의 지금 모습(doll_rig, 그림과 같은 도트)을 그림 위에 — who `leader`·`party1~3`·story_id, `at` 발 자리, `tint` 빛 색. 대화창이 덮는 자리(`TALK`) 밖에만(시험 test_music_plate.gd).
+  캡처 `--plate=<id>`, 그림 없는 자리까지 구도 틀로 보기 `--plate_guide`.
+- 우두머리 등장(scene_boss.gd, data/content/boss_intros.json — 한 줄·동작·plate): 띠·다가가는 카메라·동작·이름. 전투는 그대로 흐르고 누르면 끝난다. 새 우두머리는 한 줄을 더한다(시험이 잡는다).
 - 설정: 소리·음악·화면 흔들림 막대(game_settings.gd에 저장).
 
 ## 대화 글·나레이터 상자 (2026-12-25 — 지침 docs/story/VOICE_GUIDE.md)

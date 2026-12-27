@@ -617,8 +617,8 @@
    "name": {"ko": "둘째의 석상", "en": "The Second Child's Statue"},
    "success": {
     "text": {
-     "ko": "받침에 「둘째. 지는 것을 싫어했다.」라고 새겨져 있습니다. 끝 글자들이 다른 줄보다 깊이 파였습니다. 새긴 사람이 여기서 끌을 누른 채 손을 떼지 못한 모양입니다.",
-     "en": "The base reads \"My second. Hated to lose.\" The last few letters are cut deeper than the rest. Whoever carved this must have leaned on the chisel and found it hard to let go."
+     "ko": "받침에 「둘째. 지는 것을 싫어했다.」라고 새겨져 있습니다. 끝 글자들이 다른 줄보다 깊이 파였습니다.",
+     "en": "The base reads \"My second. Hated to lose.\" The last few letters are cut deeper than the rest."
     }
    },
    "fail": {
@@ -649,8 +649,8 @@
    "name": {"ko": "손자의 석상", "en": "The Grandson's Statue"},
    "success": {
     "text": {
-     "ko": "받침에 「손자. 열아홉.」이라고 새겨져 있습니다. 석상은 어깨만 반들반들합니다. 누군가 백 년이 넘도록 지나갈 때마다 거기에 손을 얹은 겁니다.",
-     "en": "The base reads \"My grandson. Nineteen.\" Only the shoulder of the statue is polished smooth. Someone must have laid a hand there every time he passed, for more than a hundred years."
+     "ko": "받침에 「손자. 열아홉.」이라고 새겨져 있습니다. 석상은 어깨만 반들반들합니다. 지나가던 손들이 백 년 넘게 그 자리를 짚었습니다.",
+     "en": "The base reads \"My grandson. Nineteen.\" Only the shoulder of the statue is polished smooth. Passing hands have rested there for more than a hundred years."
     }
    },
    "fail": {
@@ -750,8 +750,8 @@
    "name": {"ko": "덩굴 시렁", "en": "The Arbor"},
    "success": {
     "text": {
-     "ko": "덩굴잎은 푸른데 새순이 하나도 없습니다. 여기서는 아무것도 자라지 않고, 시들지도 않는 모양입니다. 이 단 위에 서면 정원이 한눈에 내려다보입니다.",
-     "en": "The leaves on the vine are green, but there isn't one new shoot. It seems nothing here grows, and nothing wilts either. From this terrace you can look down over the whole garden."
+     "ko": "덩굴잎은 푸른데 새순이 하나도 없습니다. 여기서는 아무것도 자라지 않고, 시들지도 않습니다. 이 단 위에 서면 정원이 한눈에 내려다보입니다.",
+     "en": "The leaves on the vine are green, but there isn't one new shoot. Nothing here grows, and nothing wilts either. From this terrace you can look down over the whole garden."
     }
    },
    "fail": {"text": {"ko": "덩굴이 시렁을 푸르게 덮고 있는데, 어쩐지 여름 덩굴 같지가 않습니다. 단 아래로는 정원이 한눈에 들어옵니다.", "en": "Vines cover the arbor. They're green, but somehow not the way summer vines are green. Below the terrace you can take in the whole garden."}}
@@ -765,8 +765,8 @@
    "name": {"ko": "식지 않은 저녁상", "en": "The Supper That Never Cooled"},
    "success": {
     "text": {
-     "ko": "수프에서 오르던 김이 그대로 멈춰 있습니다. 의자 일곱 개 가운데 여섯은 바르게 놓였고 하나만 넘어져 있네요. 늘 늦던 셋째가 막 뛰어 들어온 저녁인 모양입니다.",
-     "en": "The steam has stopped where it was rising from the soup. There are seven chairs, and six stand straight while one lies on its side. This must be the evening the third child, always late, came running in."
+     "ko": "수프에서 오르던 김이 그대로 멈춰 있습니다. 의자 일곱 개 가운데 여섯은 바르게 놓였고 하나만 넘어져 있네요.",
+     "en": "The steam has stopped where it was rising from the soup. There are seven chairs, and six stand straight while one lies on its side."
     }
    },
    "fail": {"text": {"ko": "저녁이 차려져 있고 김은 멎어 있습니다. 식구가 많은 집이었던 것 같습니다. 그런데 의자 하나에 자꾸 눈이 갑니다.", "en": "Supper is on the table, with the steam standing still above it. It looks like it was a large family. Your eye keeps going back to one of the chairs, though."}}
@@ -795,8 +795,8 @@
    "name": {"ko": "이름이 적힌 두루마리", "en": "The Rolls of Names"},
    "success": {
     "text": {
-     "ko": "해마다 한 두루마리씩, 그해 죽은 이들의 이름을 적어 둔 것입니다. 해가 갈수록 글씨가 작아집니다. 그런데 두루마리마다 끝에 빈 데가 넉넉하니, 종이가 모자랐던 것은 아닙니다.",
-     "en": "There's one roll for every year, and each one lists the people who died in it. The writing gets smaller as the years go by. It wasn't for lack of paper, though. Every roll has plenty of room left at the foot."
+     "ko": "해마다 한 두루마리씩, 그해 죽은 이들의 이름을 적어 둔 것입니다. 해가 갈수록 글씨가 작아집니다. 두루마리마다 끝에는 빈 데가 넉넉합니다.",
+     "en": "There's one roll for every year, and each one lists the people who died in it. The writing gets smaller as the years go by. Every roll has plenty of room left at the foot."
     }
    },
    "fail": {"text": {"ko": "펼치는 두루마리마다 이름만 가득한데, 모두 한 사람 글씨입니다. 첫 장과 끝 장을 나란히 놓으니 어딘가 다르긴 합니다.", "en": "Every roll you open is full of names and nothing else, all in the same hand. When you lay the first beside the last, something about them is different."}}
@@ -810,8 +810,8 @@
    "name": {"ko": "그가 보여 주지 않은 방", "en": "The Room He Did Not Show"},
    "success": {
     "text": {
-     "ko": "왕비 리세아의 방에는 베개에 눌린 자국이 하나, 침대 옆에 의자가 하나 있습니다. 다른 방에는 다 멈춘 순간이 있었는데 여기에는 없군요. 그는 [slow]이 저녁만은[/slow] 붙잡아 두지 않은 겁니다.",
-     "en": "There's a hollow in the pillow and one chair beside the bed. This was Queen Lisea's room. Every other room held a moment that had been stopped, and this one holds none. [slow]Of all his evenings,[/slow] this is the one he didn't keep."
+     "ko": "왕비 리세아의 방에는 베개에 눌린 자국이 하나, 침대 옆에 의자가 하나 있습니다. 다른 방에는 다 멈춘 순간이 있었는데 여기에는 없군요. 그는 이 저녁만은 붙잡아 두지 않았습니다.",
+     "en": "There's a hollow in the pillow and one chair beside the bed. This was Queen Lisea's room. Every other room held a moment that had been stopped, and this one holds none. Of all his evenings, this is the one he didn't keep."
     }
    },
    "fail": {"text": {"ko": "침대와 의자뿐인 방입니다. 앞서 본 방들과 뭔가 다른데, 당신은 문을 나설 때까지도 그게 무엇인지 짚어 내지 못합니다.", "en": "There's a bed and a chair in here, and nothing more. Something sets it apart from the other rooms, but you're back at the door and you still can't say what."}}

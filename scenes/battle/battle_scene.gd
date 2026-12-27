@@ -671,6 +671,9 @@ func _on_zoom(factor: float, _at: Vector2) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if flow.boss_ui != null and flow.boss_ui.input(event):
+		get_viewport().set_input_as_handled()
+		return
 	if cut.input(event):
 		if not event is InputEventMouse and not event is InputEventScreenTouch:  # 누르기는 건너뛰기 단추도 받아야 한다
 			get_viewport().set_input_as_handled()

@@ -4,6 +4,7 @@ extends RefCounted
 ##   "cam": [x, y] | "party" | 생물·굳은 사람 이름, "zoom", "sec", "lift": 위로 더 올려다볼 칸 · "cut": true(바로 자르기)
 ##   "text": {ko, en}, "who": {ko, en}(말하는 이) · "title": {ko, en}, "sub": {ko, en}
 ##   "light": {exposure, tint, shadow, sat}, "light_sec" · "sfx" · "hush": 온 소리 죽임(끝나면 되살림) · "shake": 세기 · "fx": 효과 이름, "at": [x, y]
+##   "plate": 일러스트 id("" = 걷기, plate_view.gd — 자막 뒤에 깔린다)
 ##   "anim": {이름: 동작 키} · "face": {이름: [x, y]} · "place": {이름: [x, y]} · "mover": {id: {값}} · "fade": 0(보임)~1(검정)
 ## 글은 한 문장씩 타자 치듯 나오고 넘겨야 다음 문장(talk_text.gd). 누르면(클릭·터치·Space) 다음으로, 건너뛰기 단추·Esc는 끝까지. 끝나면 카메라·빛을 돌려놓고 finish로 결과를 남긴다.
 ## 캡처: --cutscene=<id> [--cut_step=<n>] 그 장면을 n번째 줄부터 튼다.
@@ -14,6 +15,7 @@ const UiText := preload("res://scenes/ui/ui_text.gd")
 const S := preload("res://scenes/ui/ui_style.gd")
 const TalkText := preload("res://scenes/ui/talk_text.gd")
 const TypeLabel := preload("res://scenes/ui/type_label.gd")
+const PlateView := preload("res://scenes/ui/plate_view.gd")
 const FAR := 30.0
 const BAR := 0.11       # 띠 높이(화면 비율)
 const LINE_SEC := 1.2   # 자막 기본 + 글자마다
@@ -29,6 +31,7 @@ var _more: Label
 var _title: Label
 var _sub: Label
 var _black: ColorRect
+var _pic: PlateView
 var _next := false
 var _skip := false
 var _tw: Tween
@@ -57,13 +60,12 @@ func wanted() -> bool:
 
 
 func play(d: Dictionary) -> void:
+	if s.flow.boss_ui != null:
+		s.flow.boss_ui.done()  # 우두머리 등장이 아직이면 접고(화면 단추를 되돌려) 시작한다
 	playing = true
 	_skip = false
 	if s.explore != null:
 		s.explore.stop_all()
-	s.dialog_ui.plate("cutscene:" + str(d["id"]))  # 앞에 걸린 그림이 있으면 먼저
-	if s.dialog_ui.plate_win != null and s.dialog_ui.plate_win.showing != "":
-		await s.dialog_ui.plate_win.closed
 	_build()
 	var back := {"pos": s.cam_target, "zoom": s.cam_zoom, "follow": s.follow, "ui": s.ui.visible}
 	s.follow = false
@@ -142,6 +144,8 @@ func _step(st: Dictionary) -> void:
 		if c != null and s.views[c].has_rig():
 			s.views[c].play_motion(str(st["anim"][id]))
 	_movers(st)
+	if st.has("plate"):
+		_plate(str(st["plate"]))
 	if st.has("hush"):
 		Sfx.hush(bool(st["hush"]))
 	if st.has("sfx"):
@@ -191,6 +195,15 @@ func _step(st: Dictionary) -> void:
 		t += s.get_process_delta_time()
 	if _next and st.has("cam") and _tw != null and _tw.is_running():
 		_tw.custom_step(99.0)
+
+
+## 일러스트를 자막 뒤에 깐다("" = 걷기). 그림 파일이 없으면 맵이 그대로 보인다
+func _plate(id: String) -> void:
+	if id == "":
+		_pic.close()
+	elif PlateView.ready_to_show(id):
+		_pic.world = s.world
+		_pic.open(RulesDB.get_entry("plate", id))
 
 
 ## 자막: 한 문장씩 타자 치듯, 넘겨야 다음 문장(카메라는 그동안 제 갈 길을 간다). 캡처 때는 시간만큼만 기다린다.
@@ -276,6 +289,8 @@ func _build() -> void:
 	_black.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_black.modulate.a = 0.0
 	root.add_child(_black)
+	_pic = PlateView.new()
+	root.add_child(_pic)
 	_bars = []
 	for top: bool in [true, false]:
 		var b := ColorRect.new()

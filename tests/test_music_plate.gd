@@ -42,7 +42,8 @@ func test_plate_seats_exist() -> void:
 			var a := at.get_slice(":", 0)
 			var b := at.get_slice(":", 1)
 			if a == "cutscene":
-				assert_true(RulesDB.has_entry("cutscene", b), at)
+				var steps: Array = RulesDB.get_entry("cutscene", b).get("steps", [])
+				assert_true(steps.any(func(st: Dictionary) -> bool: return st.get("plate", "") == p["id"]), at)
 			else:
 				assert_true(RulesDB.get_entry("dialogue", a).get("nodes", []).any(func(n: Dictionary) -> bool: return n["id"] == b), at)
 	var w := {"heard": {"plate_ending": true}}
@@ -52,7 +53,51 @@ func test_plate_seats_exist() -> void:
 func test_plate_files_are_right_size() -> void:
 	for p: Dictionary in RulesDB.entries_ro("plate"):
 		if ResourceLoader.exists(Plate.file_of(p["id"])):
-			assert_eq((load(Plate.file_of(p["id"])) as Texture2D).get_size(), Vector2(640, 480), p["id"])
+			assert_eq((load(Plate.file_of(p["id"])) as Texture2D).get_size(), Plate.SIZE, p["id"])
+
+
+## 인형 자리: 대화창에 가리지 않고, 있는 동작만. 떠다니는 것·걷는 자리도 있는 이름만
+func test_plate_cast_and_air() -> void:
+	var anims: Dictionary = preload("res://scripts/rules/cutout.gd").template("medium")["doll_anims"]
+	for p: Dictionary in RulesDB.entries_ro("plate"):
+		if p.has("air"):
+			assert_true(preload("res://scenes/ui/plate_air.gd").has_kind(p["air"]), p["id"])
+		for at: String in p.get("off", []):
+			assert_true(RulesDB.has_entry("dialogue", at.get_slice(":", 0)), at)
+		for c: Dictionary in p.get("cast", []):
+			assert_false(Plate.TALK.has_point(Vector2(c["at"][0], c["at"][1])), "%s: 대화창이 %s를 가린다" % [p["id"], c["who"]])
+			assert_true(Rect2(Vector2.ZERO, Plate.SIZE).has_point(Vector2(c["at"][0], c["at"][1])), p["id"])
+			assert_true(anims.has(c.get("anim", "idle")), p["id"])
+	for d: Dictionary in RulesDB.entries_ro("cutscene"):
+		for st: Dictionary in d["steps"]:
+			if st.get("plate", "") != "":
+				assert_true("cutscene:" + str(d["id"]) in RulesDB.get_entry("plate", st["plate"]).get("at", []), "%s → %s" % [d["id"], st["plate"]])
+
+
+## 그림 위에 서는 사람: 주인공·차례·이름. 죽었거나 없으면 빈자리
+func test_plate_actor() -> void:
+	var a := make_creature({"team": "party"})
+	var b := make_creature({"team": "party"})
+	b.set_meta("story_id", "torvan")
+	var w := {"party": [a, b]}
+	assert_eq(Plate.actor(w, "leader"), a)
+	assert_eq(Plate.actor(w, "party1"), b)
+	assert_eq(Plate.actor(w, "torvan"), b)
+	assert_eq(Plate.actor(w, "party2"), null)
+	assert_eq(Plate.actor(w, "isern"), null)
+	b.dead = true
+	assert_eq(Plate.actor(w, "party1"), null)
+
+
+## 우두머리마다 등장 한 줄과 있는 동작(scene_boss.gd)
+func test_every_boss_has_an_intro() -> void:
+	var anims: Dictionary = preload("res://scripts/rules/cutout.gd").template("medium")["doll_anims"]
+	for m: Dictionary in RulesDB.entries_ro("monster"):
+		if str(m.get("xp_category", "")) in ["boss", "miniboss"]:
+			assert_true(RulesDB.has_entry("boss_intro", m["id"]), m["id"])
+	for d: Dictionary in RulesDB.entries_ro("boss_intro"):
+		assert_true(RulesDB.has_entry("monster", d["id"]), d["id"])
+		assert_true(anims.has(d["motion"]) or d["motion"] == "attack_bite", "%s: %s" % [d["id"], d["motion"]])
 
 
 func test_shake_setting() -> void:

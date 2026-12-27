@@ -251,8 +251,8 @@
        },
        "fail": {
         "text": {
-         "ko": "이세른이 별 이름을 걷어 내며 읽어 줍니다. 해의 길 일곱 점에 사람이 하나씩인데, 첫째가 테반 루크, 둘째가 카스 엘스, 셋째가 [slow]마렌[/slow]입니다. 거기서 손가락이 멎습니다. 나머지 이름은 지워졌습니다.",
-         "en": "Isern sets the star names aside and reads it to you. There are seven points on the sun's path, with one person at each: first Teven Luk, second Kas Els, third [slow]Maren[/slow]. There her finger stops. The rest have been erased."
+         "ko": "이세른이 별 이름을 걷어 내며 읽어 줍니다. 해의 길 일곱 점에 사람이 하나씩인데, 첫째가 테반 루크, 둘째가 카스 엘스, 셋째가 마렌입니다. 거기서 손가락이 멎습니다. 나머지 이름은 지워졌습니다.",
+         "en": "Isern sets the star names aside and reads it to you. There are seven points on the sun's path, with one person at each: first Teven Luk, second Kas Els, third Maren. There her finger stops. The rest have been erased."
         },
         "unlock": ["knows_seven_anchors"]
        }
@@ -599,8 +599,8 @@
        "name": {"ko": "고리 길의 별자리", "en": "Stars on the Ring Walk"},
        "success": {
         "text": {
-         "ko": "고리 바닥에 박힌 놋쇠 별을 따라가 보니 한 바퀴가 하룻밤입니다. 학생들은 밤마다 이 고리를 밀며 계절을 걸었던 겁니다. 마지막 바퀴는 가을에 멈춰 있습니다.",
-         "en": "You follow the brass stars set in the floor of the ring, and one full turn makes one night. The students must have pushed it round every evening and walked through the seasons. The last turn stopped in autumn."
+         "ko": "고리 바닥에 박힌 놋쇠 별을 따라가 보니 한 바퀴가 하룻밤입니다. 학생들은 밤마다 이 고리를 밀며 계절을 걸었습니다. 마지막 바퀴는 가을에 멈춰 있습니다.",
+         "en": "You follow the brass stars set in the floor of the ring, and one full turn makes one night. The students pushed it round every evening and walked through the seasons. The last turn stopped in autumn."
         }
        },
        "fail": {"text": {"ko": "고리 바닥에 놋쇠가 점점이 박혀 있습니다. 무늬를 따라 걷다 보니 어디서 시작했는지 잊어버렸습니다.", "en": "The floor of the ring is dotted with brass. You walk along the pattern, and before long you've forgotten where you started."}}

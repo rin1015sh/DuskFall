@@ -129,8 +129,8 @@
     {
       "id": "house",
       "text": {
-        "ko": "「[tired]어, 간다. 간이 썩었대. 저 수사 놈 말이, 거기 가면 안 아프대. 시간이 안 가서.[/tired]」 보르스가 술을 한 모금 넘기고 얼굴을 찡그립니다. 그 한 모금도 아픈 모양입니다. 「[tired]멈춘 채로 사는 게 사는 거냐고? 밤새 피 토해 보고 말해.[/tired]」",
-        "en": "\"[tired]Yeah, I'm going. Liver's rotten. That friar says it won't hurt there. No time, see.[/tired]\" Bors takes a swallow and winces. Even that much seems to hurt him. \"[tired]Is it living, being stopped? Spend a night coughing blood, then ask me.[/tired]\""
+        "ko": "「[tired]어, 간다. 간이 썩었대. 저 수사 놈 말이, 거기 가면 안 아프대. 시간이 안 가서.[/tired]」 보르스가 술을 한 모금 넘기고 얼굴을 찡그립니다. 「[tired]멈춘 채로 사는 게 사는 거냐고? 밤새 피 토해 보고 말해.[/tired]」",
+        "en": "\"[tired]Yeah, I'm going. Liver's rotten. That friar says it won't hurt there. No time, see.[/tired]\" Bors takes a swallow and winces. \"[tired]Is it living, being stopped? Spend a night coughing blood, then ask me.[/tired]\""
       },
       "options": [
         {
@@ -254,8 +254,8 @@
     {
       "id": "settled",
       "text": {
-        "ko": "보르스가 병마개를 도로 막습니다. 웬일로 더 마실 생각이 없는 모양입니다. 「할 말은 다 했다. 하르크 저 새끼 밥이나 챙겨 먹여. 안 챙기면 굶는 놈이야.」",
-        "en": "Bors pushes the cork back into his bottle. For once, he doesn't seem to want any more. \"It's all been said. See that bastard Hark eats. He won't, if nobody makes him.\""
+        "ko": "보르스가 병마개를 도로 막습니다. 「할 말은 다 했다. 하르크 저 새끼 밥이나 챙겨 먹여. 안 챙기면 굶는 놈이야.」",
+        "en": "Bors pushes the cork back into his bottle. \"It's all been said. See that bastard Hark eats. He won't, if nobody makes him.\""
       },
       "end": true
     }

@@ -6,8 +6,8 @@
  "requires": ["!act1_refugees_saved", "!act1_refugees_given", "!act1_odric_blackmailed"],
  "steps": [
   {"cam": [104, 94], "zoom": 1.0, "cut": true, "fade": 1, "fade_sec": 0.3, "wait": 0.2},
-  {"fade": 0, "fade_sec": 0.8, "cam": [120, 88], "sec": 3.0, "text": {"ko": "밧줄 하나에 열두 사람이 묶여 있습니다. 앞사람이 걸으면 뒷사람도 따라 걸을 수밖에 없습니다.", "en": "Twelve people are tied to a single rope. When the one in front walks, the ones behind have to walk too."}},
-  {"cam": [120, 99], "sec": 3.4, "text": {"ko": "우는 사람은 하나도 없습니다. 저 너머에서는 아프지 않다고 들었기 때문입니다.", "en": "Not one of them is crying. They've been told that nothing hurts on the other side."}},
+  {"fade": 0, "fade_sec": 0.8, "cam": [120, 88], "sec": 3.0, "text": {"ko": "밧줄 하나에 열두 사람이 묶여 있습니다. 앞사람이 걸으면 뒷사람이 끌려갑니다.", "en": "Twelve people are tied to a single rope. When the one in front walks, the ones behind are pulled along."}},
+  {"cam": [120, 99], "sec": 3.4, "text": {"ko": "우는 사람은 하나도 없습니다. 맨 뒤의 남자가 옆 사람에게 웃어 보입니다. 저 너머에서는 안 아프대요.", "en": "Not one of them is crying. The man at the end smiles at his neighbor. They say it doesn't hurt over there."}},
   {"cam": [109, 95], "zoom": 1.0, "sec": 2.0, "title": {"ko": "헌납의 밤", "en": "The Night of the Tithe"}},
   {"cam": "party", "zoom": 1.0, "sec": 1.2}
  ],

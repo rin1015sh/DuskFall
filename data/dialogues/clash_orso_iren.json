@@ -53,8 +53,8 @@
   {
    "id": "with_other",
    "text": {
-    "ko": "오르소가 활짝 웃습니다. 동료가 아니라 손님에게 보여 주는 웃음입니다. 오르소: 「[grin]그럼, 그럼! 다들 몰랐대. 나도 상자에 뭐가 들었는지 몰랐고. 몰랐다는 놈들끼리 합창이나 할까?[/grin]」",
-    "en": "Orso gives a broad smile. It's not the one for friends, it's the one he keeps for customers. Orso: \"[grin]Sure, sure! Nobody knew. I didn't know what was in the crates, either. Shall all us poor ignorant bastards form a choir?[/grin]\""
+    "ko": "오르소가 활짝 웃습니다. 손님한테 물건 팔 때 짓는 웃음입니다. 오르소: 「[grin]그럼, 그럼! 다들 몰랐대. 나도 상자에 뭐가 들었는지 몰랐고. 몰랐다는 놈들끼리 합창이나 할까?[/grin]」",
+    "en": "Orso gives a broad smile. It's the one he keeps for customers. Orso: \"[grin]Sure, sure! Nobody knew. I didn't know what was in the crates, either. Shall all us poor ignorant bastards form a choir?[/grin]\""
    },
    "effects": [
     {
@@ -71,8 +71,8 @@
   {
    "id": "ignored",
    "text": {
-    "ko": "오르소는 말없이 류트를 자루에 넣습니다. 끈 묶는 소리가 유난히 큰 걸 보면 들으라고 하는 모양입니다. 이렌은 숨을 멈춘 채 그 끈만 보고 있습니다.",
-    "en": "Orso puts the lute in its sack without a word. He makes a lot of noise tying the string, and you suspect you're meant to hear it. Iren watches the knot and doesn't breathe."
+    "ko": "오르소는 말없이 류트를 자루에 넣습니다. 끈 묶는 소리가 유난히 큽니다. 이렌은 숨을 멈춘 채 그 끈만 보고 있습니다.",
+    "en": "Orso puts the lute in its sack without a word. He makes a lot of noise tying the string. Iren watches the knot and doesn't breathe."
    },
    "effects": [
     {

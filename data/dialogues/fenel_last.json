@@ -59,7 +59,7 @@
    "options": [
     {
      "marks": ["mercy"],
-     "reply": {"ko": "「네. 비워 둘게요.」 페넬은 바람에 들썩이는 장을 손바닥으로 꾹 누릅니다. 비워 둔 칸이 있는 장인 모양입니다. 「더 보실 게 있으세요? 발밑만 조심하시고요.」", "en": "\"All right. It stays blank.\" Fenel presses a palm down on a page the wind is trying to lift. That must be the one with the empty column. \"Was there anything else? Just mind where you put your feet.\""}, "text": {
+     "reply": {"ko": "「네. 비워 둘게요.」 페넬은 바람에 들썩이는 장을 손바닥으로 꾹 누릅니다. 「더 보실 게 있으세요? 발밑만 조심하시고요.」", "en": "\"All right. It stays blank.\" Fenel presses a palm down on a page the wind is trying to lift. \"Was there anything else? Just mind where you put your feet.\""}, "text": {
       "ko": "그 칸은 비워 둬요.",
       "en": "Leave that one blank."
      },
@@ -234,8 +234,8 @@
   {
    "id": "leave",
    "text": {
-    "ko": "몇 걸음 멀어지자 등 뒤에서 종이 누르는 소리가 들려옵니다. 탁, 탁. 바람이 또 장을 들추는 모양입니다.",
-    "en": "A few steps on, you hear a hand patting paper behind you. Pat, pat. The wind must be at the pages again."
+    "ko": "몇 걸음 멀어지자 등 뒤에서 종이 누르는 소리가 들려옵니다. 탁, 탁.",
+    "en": "A few steps on, you hear a hand patting paper behind you. Pat, pat."
    },
    "end": true
   }

@@ -2468,8 +2468,8 @@
        "name": {"ko": "빈 방", "en": "The Empty Room"},
        "success": {
         "text": {
-         "ko": "창가에 휘장만 걸렸을 뿐 방은 텅 비었습니다. 벽지도 밖에서 창으로 보이는 높이까지만 발랐습니다. 바닥에는 가구를 끌고 나간 자국이 겹겹입니다. 하나씩 내다 판 모양입니다.",
-         "en": "There are curtains at the window, and nothing else in the room. Even the wallpaper stops just where it can't be seen from outside. The floor is scored where furniture was dragged out, time after time. They must have sold it off piece by piece."
+         "ko": "창가에 휘장만 걸렸을 뿐 방은 텅 비었습니다. 벽지도 밖에서 창으로 보이는 높이까지만 발랐습니다. 바닥에는 가구를 끌고 나간 자국이 겹겹입니다.",
+         "en": "There are curtains at the window, and nothing else in the room. Even the wallpaper stops just where it can't be seen from outside. The floor is scored where furniture was dragged out, time after time."
         }
        },
        "fail": {
@@ -2515,8 +2515,8 @@
        },
        "fail": {
         "text": {
-         "ko": "물건마다 작은 종이가 달려 있는데, 선물에 다는 것은 아닌 듯합니다. 작은 글씨 사이에 숫자가 섞여 있습니다.",
-         "en": "There's a little slip of paper on everything, and it doesn't look like the kind you tie to a gift. The writing is small, with figures mixed in."
+         "ko": "물건마다 작은 종이가 달려 있습니다. 작은 글씨 사이에 숫자가 섞여 있습니다.",
+         "en": "There's a little slip of paper on everything. The writing is small, with figures mixed in."
         }
        }
       }

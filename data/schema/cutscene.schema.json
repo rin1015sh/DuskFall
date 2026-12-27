@@ -46,6 +46,7 @@
           "face": {"type": "object"},
           "place": {"type": "object"},
           "mover": {"type": "object"},
+          "plate": {"type": "string", "pattern": "^([a-z][a-z0-9_]*)?$"},
           "fade": {"type": "number", "minimum": 0, "maximum": 1},
           "fade_sec": {"type": "number"}
         }

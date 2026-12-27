@@ -30,8 +30,8 @@
           "dc": 12,
           "tag": "goblin_bluffing",
           "line": {
-            "ko": "큰소리를 치는데 말끝이 떨립니다. 자꾸 덤불 쪽을 돌아보지만 거기서 대답하는 놈은 없습니다. 아무래도 보이는 것만큼 수가 많지는 않은 모양입니다.",
-            "en": "He talks big, but his voice wobbles at the end. He keeps glancing back at the bushes, and nobody there answers him. There may not be as many of them as he'd like you to think."
+            "ko": "큰소리를 치는데 말끝이 떨립니다. 자꾸 덤불 쪽을 돌아보지만 거기서 대답하는 놈은 없습니다.",
+            "en": "He talks big, but his voice wobbles at the end. He keeps glancing back at the bushes, and nobody there answers him."
           }
         },
         {
@@ -334,8 +334,8 @@
     {
       "id": "flee",
       "text": {
-        "ko": "고블린들이 슬금슬금 물러납니다. 그런데 한 놈이 동쪽 덤불을 힐끔 돌아보다가 그루샥에게 발등을 밟힙니다. 거기 뭔가 있는 모양입니다. 「[wary]안 봤다. 아무것도 안 봤다. 가라.[/wary]」",
-        "en": "The goblins edge away. Then one of them glances back at the brush to the east, and Grushak stamps on its foot. There must be something there. \"[wary]Didn't look. Didn't look at anything. Go.[/wary]\""
+        "ko": "고블린들이 슬금슬금 물러납니다. 그런데 한 놈이 동쪽 덤불을 힐끔 돌아보다가 그루샥에게 발등을 밟힙니다. 「[wary]안 봤다. 아무것도 안 봤다. 가라.[/wary]」",
+        "en": "The goblins edge away. Then one of them glances back at the brush to the east, and Grushak stamps on its foot. \"[wary]Didn't look. Didn't look at anything. Go.[/wary]\""
       },
       "effects": [
         {

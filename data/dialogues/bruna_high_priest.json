@@ -88,8 +88,8 @@
     {
       "id": "fight",
       "text": {
-        "ko": "브루나는 종을 감은 천을 한 번 더 단단히 조입니다. 비켜 줄 생각은 없는 모양입니다. 「[sad]이런 염병, 왜 하필 당신들이에요. [tremble]미안해요. 진짜로.[/tremble][/sad]」",
-        "en": "Bruna pulls the cloth round the bell one turn tighter. He isn't going to let you by, it seems. \"[sad]Oh, for — shit. Why did it have to be you. [tremble]I'm sorry. Really.[/tremble][/sad]\""
+        "ko": "브루나는 종을 감은 천을 한 번 더 단단히 조입니다. 「[sad]이런 염병, 왜 하필 당신들이에요. [tremble]미안해요. 진짜로.[/tremble][/sad]」",
+        "en": "Bruna pulls the cloth round the bell one turn tighter. \"[sad]Oh, for — shit. Why did it have to be you. [tremble]I'm sorry. Really.[/tremble][/sad]\""
       },
       "effects": [
         {

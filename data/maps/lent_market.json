@@ -1034,15 +1034,15 @@
    "name": {"ko": "깨진 모래등", "en": "The Broken Sand Lamp"},
    "success": {
     "text": {
-     "ko": "쏟아진 모래를 손끝으로 헤치자 호박빛 알갱이 사이에서 얇고 둥근 조각이 나옵니다. [red]아이의 손톱입니다.[/red] 이 모래는 어디서 캔 것이 아니라, 누군가에게서 긁어낸 것입니다.",
-     "en": "You sift the spilled sand with a fingertip, and among the amber grains you find a thin, curved sliver. [red]It's a child's fingernail.[/red] Nobody mined this sand. It was scraped off someone."
+     "ko": "쏟아진 모래를 손끝으로 헤치자 호박빛 알갱이 사이에서 얇고 둥근 조각이 나옵니다. [red]아이의 손톱입니다.[/red]",
+     "en": "You sift the spilled sand with a fingertip, and among the amber grains you find a thin, curved sliver. [red]It's a child's fingernail.[/red]"
     },
     "unlock": ["lm_nail"]
    },
    "fail": {
     "text": {
-     "ko": "호박빛 모래가 쏟아져 있습니다. 발을 들이자 다리가 무릎까지 무거워집니다. 등이 꺼진 자리에서는 누구나 이렇게 느려지는 모양입니다.",
-     "en": "Amber sand has spilled across the ground. You step into it and your legs grow heavy to the knee. It seems everyone slows down where a lamp has gone out."
+     "ko": "호박빛 모래가 쏟아져 있습니다. 발을 들이자 다리가 무릎까지 무거워집니다.",
+     "en": "Amber sand has spilled across the ground. You step into it and your legs grow heavy to the knee."
     }
    }
   },
@@ -1692,8 +1692,8 @@
        "name": {"ko": "빌린 하루의 계약서", "en": "The Contract of the Lent Day"},
        "success": {
         "text": {
-         "ko": "계약서에는 갚는 날이 이렇게 정해져 있습니다. 「[letter]빌린 하루는 [gold]그 하루가 저물 때[/gold] 갚는다. 갚지 못하면 하루에 하루를 더한다.[/letter]」 그런데 이 땅에서는 열다섯 해 동안 하루도 저문 적이 없습니다. 그러니 갚을 날이 온 적도, 이자가 붙은 적도 없는 겁니다.",
-         "en": "The contract sets the day of repayment like this. \"[letter]A lent day is repaid [gold]when that day ends[/gold]. If it is not repaid, one day is added for each day.[/letter]\" But in this land, no day has ended for fifteen years. So the debt has never come due, and not one day of interest was ever owed."
+         "ko": "계약서에는 갚는 날이 이렇게 정해져 있습니다. 「[letter]빌린 하루는 [gold]그 하루가 저물 때[/gold] 갚는다. 갚지 못하면 하루에 하루를 더한다.[/letter]」 그런데 이 땅에서는 열다섯 해 동안 하루도 저문 적이 없습니다. 갚을 날이 온 적도, 이자가 붙은 적도 없습니다.",
+         "en": "The contract sets the day of repayment like this. \"[letter]A lent day is repaid [gold]when that day ends[/gold]. If it is not repaid, one day is added for each day.[/letter]\" But in this land, no day has ended for fifteen years. The debt has never come due, and not one day of interest was ever owed."
         },
         "unlock": ["lm_loophole"]
        },

@@ -127,18 +127,11 @@ func _draw_options() -> void:
 	_fit_options.call_deferred()
 
 
-## 장면 일러스트(plate_view.gd): 그 자리에 걸린 그림이 있으면 대화 위에 띄운다. force = 캡처(--plate)
+## 장면 일러스트(plate_view.gd): 화면을 덮고 대화창은 그 위에 남는다. 판은 scene_hud가 대화창 뒤에 만든다. force = 캡처(--plate)
 var plate_win: PlateView
 
 func plate(at: String, force: Dictionary = {}) -> void:
-	if force.is_empty() and PlateView.due(s.world, at).is_empty():
-		return
-	if plate_win == null:
-		plate_win = PlateView.new()
-		var layer := CanvasLayer.new()
-		layer.layer = 40
-		s.add_child(layer)
-		layer.add_child(plate_win)
+	plate_win.world = s.world
 	if force.is_empty():
 		plate_win.check(s.world, at)
 	else:
@@ -488,6 +481,7 @@ func _close_dialogue() -> void:
 		tw.tween_property(s, "cam_zoom", s._cam_before["zoom"], 0.35)
 		s.follow = s._cam_before["follow"]
 		s._cam_before = {}
+	plate_win.close()
 	if s.dlg_panel != null:
 		s.dlg_panel.visible = false
 		s._refresh()

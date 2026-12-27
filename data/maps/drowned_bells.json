@@ -437,8 +437,8 @@
    "name": {"ko": "길 위의 시체", "en": "The Body on the Road"},
    "success": {
     "text": {
-     "ko": "물속에 오래 있던 몸인데 발바닥에 흙이 묻어 있습니다. 그러니까 [slow]죽은 뒤에 걸어온 겁니다.[/slow] 손이 아직 줄을 당기는 모양인 것을 보니 종지기였겠네요.",
-     "en": "This body was in the water a long time, and yet there's dirt on the soles of its feet. In other words, [slow]it walked here after it died.[/slow] The hands are still curled as if around a rope, so this must have been a bell-ringer."
+     "ko": "물속에 오래 있던 몸인데 발바닥에 흙이 묻어 있습니다. 그러니까 죽은 뒤에 걸어온 겁니다. 손이 아직 줄을 당기는 모양인 것을 보니 종지기였겠네요.",
+     "en": "This body was in the water a long time, and yet there's dirt on the soles of its feet. In other words, it walked here after it died. The hands are still curled as if around a rope, so this must have been a bell-ringer."
     },
     "unlock": ["db_heard_bell"]
    },
@@ -498,8 +498,8 @@
    "name": {"ko": "닳은 밧줄 고리", "en": "The Worn Rope Ring"},
    "success": {
     "text": {
-     "ko": "닳은 돌 고리에 새 밧줄이 매여 종루까지 이어집니다. 둘레에 아이 신발 자국이 여럿 찍혀 있군요. 누군가 이리로 자주 오가는 모양입니다.",
-     "en": "A new rope is tied to the worn old ring, and it runs all the way to the belfry. There are a child's footprints around it, quite a lot of them. Someone must come this way often."
+     "ko": "닳은 돌 고리에 새 밧줄이 매여 종루까지 이어집니다. 둘레에 아이 신발 자국이 여럿 찍혀 있군요.",
+     "en": "A new rope is tied to the worn old ring, and it runs all the way to the belfry. There are a child's footprints around it, quite a lot of them."
     },
     "unlock": ["db_pim_rope"]
    },
@@ -516,8 +516,8 @@
    "name": {"ko": "문간의 사람들", "en": "The People in the Doorways"},
    "success": {
     "text": {
-     "ko": "집집마다 문간에 사람이 서 있던 자국이 있는데, 모두 물이 들어오기 전에 이미 멈춰 있었습니다. 이들을 앗아간 것은 물이 아닙니다. [slow]종이 먼저였습니다.[/slow]",
-     "en": "In every doorway there are marks where a person stood. They had already stopped moving before the water came in. It wasn't the water that took these people. [slow]The bell came first.[/slow]"
+     "ko": "집집마다 문간에 사람이 서 있던 자국이 있는데, 모두 물이 들어오기 전에 이미 멈춰 있었습니다. 이들을 앗아간 것은 물이 아닙니다. 종이 먼저였습니다.",
+     "en": "In every doorway there are marks where a person stood. They had already stopped moving before the water came in. It wasn't the water that took these people. The bell came first."
     },
     "unlock": ["db_doorways"]
    },

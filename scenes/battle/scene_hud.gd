@@ -295,6 +295,8 @@ func _build_ui() -> void:
 	s.info_panel.add_child(s.info_label)
 	s.info_panel.visible = false
 	root.add_child(s.info_panel)
+	s.dialog_ui.plate_win = preload("res://scenes/ui/plate_view.gd").new()  # 일러스트: 다른 화면은 덮고 대화창보다는 뒤
+	root.add_child(s.dialog_ui.plate_win)
 	s.dlg_panel = PanelContainer.new()
 	s.dlg_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	s.dlg_panel.position = Vector2(-380, -330)  # 글이 정해지면 scene_dialog._fit_options가 아래에 붙인다
@@ -307,6 +309,7 @@ func _build_ui() -> void:
 	s.dialog_ui.pages = DialogPages.new(s)
 	s.dialog_ui.pages.setup(dv, root)  # 글 자리·튀어나온 초상·이름판·위쪽 서술·편지(dialog_pages.gd)
 	s.dlg_panel.add_child(s.dialog_ui.pages)
+	s.dialog_ui.plate_win.cover = [s.dlg_panel, s.dialog_ui.pages.caption]
 	s.dialog_ui.pages.opened.connect(s.dialog_ui._draw_options)
 	var sp_row := HBoxContainer.new()
 	sp_row.add_theme_constant_override("separation", 6)
