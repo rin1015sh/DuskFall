@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_camp_knight_0",
+ "speaker": {
+  "ko": "재망토 기사",
+  "en": "Ashcloak Knight"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「장갑 벗어 보라는 소리는 안 한다. 단장님이 오늘은 안 묻는다고 하셨으니까. 내일은 모르고.」",
+    "en": "\"I'm not going to ask you to take your gloves off. The commander says we don't ask today. Couldn't tell you about tomorrow.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "쏴 본 적 있어?",
+      "en": "Have you ever shot one?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「…둘. 둘째 사람은 물을 달라고 했다. 줬다. 순서가 그랬다. 물 먼저, 활 나중에.」",
+    "en": "\"...Two. The second one asked for water. I gave it. That was the order of it. Water, then the bow.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

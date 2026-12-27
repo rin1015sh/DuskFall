@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_settler_a",
+ "speaker": {
+  "ko": "밭에 사는 회색귀",
+  "en": "Greyear Settler"
+ },
+ "attitude": "friendly",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「이거 순무. 이거 풀. 이거 순무. 이거… 농부, 이거 뭐야?」 고블린이 뿌리째 뽑은 것을 당신 코앞에 내밉니다.",
+    "en": "\"This turnip. This weed. This turnip. This... farmer, what's this?\" The goblin holds something up under your nose, roots and all."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "순무야.",
+      "en": "That's a turnip."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "고블린이 얼른 도로 심고 흙을 다독입니다. 「미안. 더 자.」",
+    "en": "The goblin quickly plants it back and pats the dirt. \"Sorry. Go back to sleep.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

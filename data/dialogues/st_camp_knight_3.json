@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_camp_knight_3",
+ "speaker": {
+  "ko": "재망토 기사",
+  "en": "Ashcloak Knight"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「[tired]팔굽혀펴기 백 개. 졸다가 걸려서. 지금 몇 개째냐고 묻지 마라. 까먹으면 처음부터다.[/tired]」",
+    "en": "\"[tired]A hundred push-ups. I nodded off on watch. Don't ask me what I'm on. If I lose count I start over.[/tired]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "일흔셋이었나?",
+      "en": "Seventy-three, was it?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「…마흔이었는데. 일흔셋이라. 그래, 일흔셋이었던 것 같다. 너 좋은 사람이구나.」",
+    "en": "\"...It was forty. Seventy-three, you say. Yes. Seventy-three rings a bell. You're a good sort.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

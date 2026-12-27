@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_osrel_square",
+ "speaker": {
+  "ko": "천문원장 오스렐",
+  "en": "Osrel the Astronomer"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "오스렐이 분필로 광장 돌바닥에 원을 그리다가, 굳은 아이의 발끝에서 선을 멈춥니다. 「…이 아이를 옮기지 않고는 원이 닫히지 않는군. 열다섯 해 전에는 옮기라고 했을 거요.」",
+    "en": "Osrel is chalking a circle on the paving stones. At the toes of a child set in amber, the line stops. \"...The circle won't close unless we move her. Fifteen years ago I'd have said move her.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "지금은요?",
+      "en": "And now?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「원을 비뚤게 그리면 되오. 계산은 내가 고생하면 되고.」 그가 아이를 비켜 선을 구부립니다.",
+    "en": "\"I draw it crooked. The arithmetic will suffer, and so will I.\" He bends the line around the child."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

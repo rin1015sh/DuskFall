@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_debt_guard",
+ "speaker": {
+  "ko": "저녁의 집 경비",
+  "en": "House of Evening Guard"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「난 삯 받고 서 있는 거요. 길을 막으라면 막고, 비키라면 비키고. 지금은 '막지는 말고 서 있으라'고 하는군.」",
+    "en": "\"I'm paid to stand. They say block the road, I block it. They say move, I move. Right now it's 'stand there but don't block.'\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "그게 뭔데요?",
+      "en": "Which means what?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「무섭게 생겼으니까 무섭게 있으라는 거지.」 경비가 한숨을 쉽니다. 「우리 딸은 안 무서워하던데.」",
+    "en": "\"Means I look frightening, so go and be frightening.\" The guard sighs. \"My daughter never thought so.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

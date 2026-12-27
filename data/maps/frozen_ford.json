@@ -250,7 +250,7 @@
    "when": ["!ff_thaw"]
   },
   {
-   "id": "giant_child",
+   "id": "giant_child", "dialogue": "st_giant_child",
    "cell": [39, 17],
    "look": {
     "skin": "#a8b8c8",
@@ -267,7 +267,7 @@
    "when": ["ff_thaw"]
   },
   {
-   "id": "gob_kid_0",
+   "id": "gob_kid_0", "dialogue": "st_gob_kid_a",
    "cell": [11, 44],
    "look": {
     "template": "small",
@@ -287,7 +287,7 @@
    "amber": false
   },
   {
-   "id": "gob_kid_1",
+   "id": "gob_kid_1", "dialogue": "st_gob_kid_b",
    "cell": [13, 43],
    "look": {
     "template": "small",
@@ -307,7 +307,7 @@
    "amber": false
   },
   {
-   "id": "gob_kid_2",
+   "id": "gob_kid_2", "dialogue": "st_gob_kid_c",
    "cell": [12, 47],
    "look": {
     "template": "small",
@@ -327,7 +327,7 @@
    "amber": false
   },
   {
-   "id": "gob_kid_3",
+   "id": "gob_kid_3", "dialogue": "st_gob_kid_a",
    "cell": [14, 48],
    "look": {
     "template": "small",
@@ -347,7 +347,7 @@
    "amber": false
   },
   {
-   "id": "gob_kid_4",
+   "id": "gob_kid_4", "dialogue": "st_gob_kid_b",
    "cell": [19, 48],
    "look": {
     "template": "small",
@@ -367,7 +367,7 @@
    "amber": false
   },
   {
-   "id": "gob_kid_5",
+   "id": "gob_kid_5", "dialogue": "st_gob_kid_c",
    "cell": [10, 46],
    "look": {
     "template": "small",
@@ -622,7 +622,6 @@
   {"id": "ff_ice_b", "cell": [115, 13], "bright": 2, "dim": 5}
  ],
  "flags": [
-  {"cell": [39, 47], "flags": ["impassable"]},
   {"cell": [5, 11], "flags": ["impassable"]},
   {"cell": [5, 33], "flags": ["impassable"]},
   {"cell": [6, 11], "flags": ["impassable"]},
@@ -759,20 +758,7 @@
   "cliff": "cave",
   "cliff_rock": "cave",
   "climb_art": "ladder",
-  "buildings": [
-   {
-    "note_ko": "엘케의 집",
-    "rect": [36, 42, 43, 47],
-    "style": "timber",
-    "house": "closed_1",
-    "storey": 0,
-    "base": 3,
-    "outer": [[3, 2.4]],
-    "closed": true,
-    "lit": true,
-    "roof": {"type": "ns", "key": "shingle", "rise": 0.7}
-   }
-  ],
+  "buildings": [],
   "water": {"col": "#5f8069", "deep": "#2a4540", "k": 0.8, "lift": 0.7},
   "ruin_prop_gain": 0.85,
   "wall_cover": "snow",
@@ -872,9 +858,9 @@
    "edge": "slope",
    "run": 1
   },
-  {"type": "region", "note_ko": "엘케의 집 터", "points": [[36, 42], [44, 42], [44, 48], [36, 48]], "height": 3, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
-  {"type": "wall", "note_ko": "엘케의 집", "points": [[40, 47], [43, 47], [43, 42], [36, 42], [36, 47], [38, 47]], "material": "stone"},
-  {"type": "flags", "note_ko": "엘케의 집 안(닫힘)", "points": [[37, 43], [43, 43], [43, 47], [37, 47]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "엘케의 집 터", "points": [[36, 42], [44, 42], [44, 48], [36, 48]], "height": 3, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "flags", "note_ko": "엘케의 집 — 이제 들어간다", "points": [[36, 42], [44, 42], [44, 48], [36, 48]], "flags": ["impassable"], "remove": true},
+  {"type": "flags", "note_ko": "엘케의 집 — 이제 들어간다", "points": [[36, 42], [44, 42], [44, 48], [36, 48]], "flags": ["impassable"], "remove": true},
   {"type": "region", "note_ko": "용 바위 오름길 아래 5", "points": [[20, 13], [22, 13], [22, 17], [20, 17]], "height": 5, "wobble": 0, "material": "earth", "floor": "ground_snow", "edge": "none"},
   {"type": "region", "note_ko": "용 바위 오름길 위 7", "points": [[10, 13], [15, 13], [15, 14], [10, 14]], "height": 7, "wobble": 0, "material": "earth", "floor": "ground_snow", "edge": "none"},
   {"type": "wall", "note_ko": "맵 테두리", "points": [[0, 0], [65, 0], [65, 22], [65, 23]], "material": "earth"},
@@ -1059,5 +1045,49 @@
   {"type": "flags", "note_ko": "[under_ice] 굴 방", "points": [[133, 9], [138, 7], [145, 8], [146, 16], [141, 21], [135, 19], [132, 13]], "flags": ["impassable", "blocks_sight"], "remove": true},
   {"type": "light", "note_ko": "[under_ice] 굴 어둠", "points": [[110, 2], [148, 2], [148, 31], [110, 31]], "light": "dark"}
  ],
- "source": "original"
+ "source": "original",
+ "houses": [
+  {
+   "id": "ff_h_elke",
+   "note_ko": "엘케의 집",
+   "at": [36, 42],
+   "base": 3,
+   "style": "timber",
+   "material": "wood",
+   "lit": true,
+   "roof": {"type": "ns", "key": "shingle", "rise": 0.7},
+   "outer": [[3, 2.4]],
+   "storeys": [
+    {
+     "rows": ["########", "#......#", "#......#", "#......#", "#......#", "####.###"],
+     "level": 3,
+     "wall_h": 2.4,
+     "name": {"ko": "엘케의 집", "en": "Elke's House"},
+     "props": [
+      ["stool", "base", 3, 3, "walk", {"dx": -16.3, "dy": 6.4}],
+      ["bench", "base", 5, 3, {"dx": -28.4, "dy": 25.6}],
+      ["bed", "made", 1, 1, {"dx": -9.6, "dy": -9.6}],
+      ["rope_coil", "stack", 3, 1, {"dx": -24.5, "dy": -9.6}],
+      ["storage_jar", "group", 4, 1, {"dx": 24.5, "dy": -9.6}],
+      ["fireplace", "dying", 6, 1, {"dx": 9.6, "dy": -9.6}],
+      ["rope_coil", "single", 1, 3, {"dx": -9.6, "dy": -28.8}],
+      ["basket", "food", 6, 3, {"dx": 9.6, "dy": -28.8}]
+     ],
+     "examines": [
+      {
+       "id": "ch_elke_mittens",
+       "cell": [4, 3],
+       "ability": "wis",
+       "skill": "insight",
+       "dc": 10,
+       "name": {"ko": "벙어리장갑 한 짝", "en": "One Mitten"},
+       "success": {"text": {"ko": "열다섯 해 동안 해마다 한 짝씩 떴습니다. 모두 왼손입니다. 오른손 것은 그 사람이 끼고 나갔습니다.", "en": "One mitten a year for fifteen years, every one a left. He was wearing the right ones when he went out."}},
+       "fail": {"text": {"ko": "털실로 뜬 벙어리장갑이 상자에 가득합니다.", "en": "The box is full of knitted mittens."}}
+      }
+     ],
+     "light_sources": [{"id": "ff_h_elke_hearth", "cell": [6, 2], "bright": 4, "dim": 3}]
+    }
+   ]
+  }
+ ]
 }

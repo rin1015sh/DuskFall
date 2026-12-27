@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_abbot_guard_a",
+ "speaker": {
+  "ko": "원장의 호위 수사",
+  "en": "Abbot's Guard"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「[stern]원장님은 바쁘십니다.[/stern] 햇빛을 재고 계십니다. 매일 같은 값이 나오는데도 매일 재십니다.」",
+    "en": "\"[stern]The abbot is occupied.[/stern] He is measuring the sunlight. It comes out the same every day, and every day he measures it.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "다르게 나온 적은 없어요?",
+      "en": "Has it ever come out different?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「…저는 문밖에 서 있어서 모릅니다.」 수사의 눈이 문 쪽으로 갔다가 재빨리 돌아옵니다.",
+    "en": "\"...I stand outside the door. I wouldn't know.\" The guard's eyes go to the door and come back a little too fast."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

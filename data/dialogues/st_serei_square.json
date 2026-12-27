@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_serei_square",
+ "speaker": {
+  "ko": "원장 세레이",
+  "en": "Abbot Serei"
+ },
+ "attitude": "friendly",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「쉼터 사람들을 데리고 나오는 데 이틀이 걸렸어요. 다들 해가 어느 쪽이냐고 물으시더군요. 저도 모른다고 했습니다. 처음으로 모른다고 했어요.」",
+    "en": "\"It took two days to bring everyone out of the shelter. They all asked me which way the sun was. I told them I didn't know. I had never told them that before.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "그 사람들은 어떻게 돼요?",
+      "en": "What happens to them?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「시간이 흐르면 다시 아프겠지요. 아픈 데 대는 손이 저희한테 마흔여섯 개 있습니다. 세어 봤어요.」",
+    "en": "\"If time moves, they'll hurt again. Between us we have forty-six hands to lay on a sore place. I counted.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

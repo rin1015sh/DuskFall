@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_novice",
+ "speaker": {
+  "ko": "어린 수련자",
+  "en": "Young Novice"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「저 키 컸어요? 봐 주세요. 유트 형은 안 컸다는데 형은 맨날 그래요. 여기선 원래 안 크는 거라면서.」",
+    "en": "\"Have I grown? Look at me. Yut says I haven't, but he always says that. He says no one grows in here.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(머리 위에 손을 대 본다) 컸네.",
+      "en": "(Hold a hand over their head) You have."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「[grin]그렇죠! 저 매일 담 바깥에 한 시간씩 나가 있거든요. 비밀이에요.[/grin]」",
+    "en": "\"[grin]Told you! I go outside the wall for an hour every day. It's a secret.[/grin]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

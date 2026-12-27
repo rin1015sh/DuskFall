@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_abbot_guard_c",
+ "speaker": {
+  "ko": "원장의 호위 수사",
+  "en": "Abbot's Guard"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「잠은 주무셨습니까? 저는 나흘째입니다. 밤이 없으니까 언제 자야 할지 아무도 말을 안 해 줍니다.」",
+    "en": "\"Did you sleep? It's four days for me. With no night, no one ever says when.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "지금 자요. 지금이 밤이에요.",
+      "en": "Sleep now. It's night now."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "수사가 창으로 몸을 버틴 채 눈을 깜빡입니다. 「…그렇게 말해 준 사람은 처음입니다.」",
+    "en": "The guard leans on the spear and blinks. \"...You're the first to tell me so.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

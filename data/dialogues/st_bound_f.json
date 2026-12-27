@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_bound_f",
+ "speaker": {
+  "ko": "묶인 피난민",
+  "en": "Bound Refugee"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「코가 가려워 죽겠어요. 손이 이래서. 저기, 부탁인데—」 남자가 얼굴을 내밉니다.",
+    "en": "\"My nose itches something awful, and with my hands like this... Listen, would you mind—\" The man sticks his face out."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(코를 긁어 준다)",
+      "en": "(Scratch it for him)"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지금은 지나간다)",
+      "en": "(Move on, for now)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「거기, 아니 조금 위. …아이고, 살겠다. 오늘 들은 중에 제일 좋은 일이에요. 진짜로.」",
+    "en": "\"There. No, up a bit. ...Oh, that's the stuff. Best thing that's happened all day. I mean it.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지금은 지나간다)",
+      "en": "(Move on, for now)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

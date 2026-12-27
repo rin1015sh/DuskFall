@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_waiting_c",
+ "speaker": {
+  "ko": "번호표를 쥔 사람",
+  "en": "One Holding a Number"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「사서님은 친절하세요. 돌로 된 분인데, 졸고 있으면 책으로 바람을 막아 주세요. 여긴 바람이 없는데도요.」",
+    "en": "\"The librarian's kind. Made of stone, you know. If you nod off, it holds up a book to keep the draft away. There isn't any draft in here.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "집에 안 가고 싶어요?",
+      "en": "Don't you want to go home?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「가고 싶죠. 가면 누구라고 하고 들어가요?」",
+    "en": "\"Of course I do. But who would I say it was, at the door?\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

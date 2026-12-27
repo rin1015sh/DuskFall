@@ -1,0 +1,102 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_bors_mill",
+ "speaker": {
+  "ko": "보르스 데일",
+  "en": "Bors Dale"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「[grin]뭘 봐. 물이야, 물. 냄새 맡아 봐. 염병, 나도 못 믿겠어.[/grin]」 보르스가 술병을 흔듭니다. 정말로 물입니다.",
+    "en": "\"[grin]What are you looking at. It's water. Go on, smell it. Damned if I believe it either.[/grin]\" Bors shakes the bottle. It really is water."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "끊은 거예요?",
+      "en": "You quit?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "저녁의 집엔 안 가요?",
+      "en": "Not going to the House?"
+     },
+     "goto": "q1"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「하르크 그놈이 안 죽이고 갔잖아. 그럼 살아야지, 어떡해. 간이 썩어도 물은 들어가더라.」",
+    "en": "\"Hark walked off without killing me. So I've got to live, haven't I. Rotten liver or no, water goes down.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "저녁의 집엔 안 가요?",
+      "en": "Not going to the House?"
+     },
+     "goto": "q1"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "text": {
+    "ko": "「거기 가면 안 아프다며. [tired]…안 아프면 그날을 까먹을 것 같아서.[/tired] 됐고, 저리 가. 물맛 떨어져.」",
+    "en": "\"They say it doesn't hurt there. [tired]...I think if it stopped hurting I'd forget that day.[/tired] Enough. Shove off. You're spoiling my water.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "끊은 거예요?",
+      "en": "You quit?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

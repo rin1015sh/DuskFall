@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_square_knight_a",
+ "speaker": {
+  "ko": "재망토 기사",
+  "en": "Ashcloak Knight"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「굳은 사람들 사이로 걸을 때는 옷자락을 조심해라. 아까 내가 어떤 부인 치마를 밟았는데, 사과를 하고 나니 내가 우스워서.」",
+    "en": "\"Mind your cloak among the ones who've set. I trod on a lady's hem before. I apologized, and then I felt a fool.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "뭐라던가요?",
+      "en": "What did she say?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「…웃고 있더군. 원래 웃던 얼굴이지만.」",
+    "en": "\"...She was smiling. She'd been smiling all along, of course.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

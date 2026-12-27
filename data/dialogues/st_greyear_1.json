@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_greyear_1",
+ "speaker": {
+  "ko": "사슬에 묶인 회색귀",
+  "en": "Chained Greyear"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「할매 어디 있어? 병사가 '다른 수레'래. 다른 수레 안 왔어. 세 밤 셌어.」",
+    "en": "\"Where's Granny? The guard says 'other cart.' No other cart came. Counted three nights.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(대답하지 못한다)",
+      "en": "(You have no answer)"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(자리를 뜬다)",
+      "en": "(Walk away)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「…그래. 네 번째 밤도 세 볼게.」 고블린은 손가락 하나를 더 접습니다.",
+    "en": "\"...Okay. I'll count a fourth.\" The goblin folds down one more finger."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(자리를 뜬다)",
+      "en": "(Walk away)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

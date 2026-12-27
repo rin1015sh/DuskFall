@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_cloister_warden_b",
+ "speaker": {
+  "ko": "경비 수사",
+  "en": "Warden Brother"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「쉼터 쪽은 원장님 허락이 있어야 합니다. 안에 제 동생이 있어서 저도 못 들어갑니다. 특히 저는 안 된답니다.」",
+    "en": "\"No one goes to the shelter without the abbot's leave. My brother's in there, so I can't go in either. Me least of all, they say.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "왜 특히 안 돼요?",
+      "en": "Why you least of all?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「데리고 나올 것 같은 얼굴이래요.」",
+    "en": "\"They say I've the face of someone who'd carry him out.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

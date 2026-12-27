@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_gob_kid_c",
+ "speaker": {
+  "ko": "고블린 아이",
+  "en": "Goblin Child"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「쉿. 나 자는 거야. 할매가 보면 눈 감아야 돼. 지금 봐?」",
+    "en": "\"Shh. I'm asleep. If Granny looks I have to shut my eyes. Is she looking?\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "안 봐.",
+      "en": "She isn't."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「그럼 안 잘래.」 아이가 벙어리장갑 낀 손을 내밀어 당신의 손가락을 쥐어 봅니다. 장갑에는 엄지가 두 개 있습니다.",
+    "en": "\"Then I'm not asleep.\" The child puts out a mittened hand and squeezes your finger. The mitten has two thumbs."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

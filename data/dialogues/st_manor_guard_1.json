@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_manor_guard_1",
+ "speaker": {
+  "ko": "바르탄 병사",
+  "en": "Vartan Guard"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「옆에 저 친구 말은 듣지 마시오. 줄이 왼쪽인 건 맞는데 저 친구는 자기 왼쪽을 말하는 거라서.」",
+    "en": "\"Don't listen to him. The queue is on the left, only he means his left.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "영주는 어떤 사람이에요?",
+      "en": "What's the lord like?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「밥은 굶기지 않소. 때리지도 않고. 다만 새벽마다 서고에 불이 켜져 있소. 잠 못 자는 주인 밑에서는 개도 짖지를 않지.」",
+    "en": "\"He feeds us. He doesn't beat anyone. But there's a light in the records room every night till dawn. Even the dogs won't bark for a master who can't sleep.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

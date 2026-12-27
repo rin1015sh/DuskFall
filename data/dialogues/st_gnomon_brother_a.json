@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_gnomon_brother_a",
+ "speaker": {
+  "ko": "저녁의 수사",
+  "en": "Brother of Evening"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「대사제님은 하루에 한 번만 말씀하십니다. 오늘 치는 아까 하셨어요. 저한테 '밥은 먹었어요?' 하셨습니다.」",
+    "en": "\"The High Priest speaks once a day. He's had today's already. He asked me, 'Have you eaten?'\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "뭐라고 했어요?",
+      "en": "What did you say?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「먹었다고 거짓말했습니다. 걱정하시는 얼굴이 [sad]예전 그대로여서요.[/sad]」",
+    "en": "\"I lied and said I had. When he worries, his face is [sad]just the way it used to be.[/sad]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

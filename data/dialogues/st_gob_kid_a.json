@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_gob_kid_a",
+ "speaker": {
+  "ko": "고블린 아이",
+  "en": "Goblin Child"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「나 이 흔들려!」 아이가 앞니를 손가락으로 밀어 보입니다. 이는 꿈쩍도 하지 않습니다. 「열다섯 해째 흔들려.」",
+    "en": "\"My tooth's loose!\" The child pushes at a front tooth. It doesn't budge. \"Been loose for fifteen years.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "빠지면 지붕에 던져.",
+      "en": "When it falls out, throw it on the roof."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「우리 지붕 없는데.」 아이가 심각하게 생각합니다. 「할매 머리에 던질래.」",
+    "en": "\"We don't have a roof.\" The child gives this serious thought. \"I'll throw it on Granny.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

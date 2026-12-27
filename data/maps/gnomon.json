@@ -629,7 +629,7 @@
        "when": ["bruna_voice_embraced"]
       },
       {
-       "id": "chapel_brother_0",
+       "id": "chapel_brother_0", "dialogue": "st_gnomon_brother_a",
        "cell": [8, 8],
        "monster": "priest",
        "faction": "gn_chapel",
@@ -639,7 +639,7 @@
        "when": ["bruna_voice_embraced"]
       },
       {
-       "id": "chapel_brother_1",
+       "id": "chapel_brother_1", "dialogue": "st_gnomon_brother_b",
        "cell": [14, 8],
        "monster": "priest",
        "faction": "gn_chapel",
@@ -649,7 +649,7 @@
        "when": ["bruna_voice_embraced"]
       },
       {
-       "id": "chapel_brother_2",
+       "id": "chapel_brother_2", "dialogue": "st_gnomon_brother_c",
        "cell": [16, 9],
        "monster": "priest",
        "faction": "gn_chapel",

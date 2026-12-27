@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_weigher",
+ "speaker": {
+  "ko": "저울추 깎는 놀",
+  "en": "Noll, Who Cuts Weights"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「만지지 마쇼. 손기름 묻으면 반 시간은 무거워지니까. 농담 아니오.」",
+    "en": "\"Hands off. The grease on your fingers adds half an hour. I'm not joking.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "회관 추는 왜 가벼워요?",
+      "en": "Why's the Hall's weight light?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「[whisper]…주문서에 그렇게 적혀 있었소.[/whisper] 나는 적힌 대로 깎아요. 우리 집사람도 그 저울에 올랐었고. 그때는 몰랐지.」",
+    "en": "\"[whisper]...That's how the order was written.[/whisper] I cut what's written. My wife went on that scale, too. I didn't know then.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_market_cook",
+ "speaker": {
+  "ko": "밥집 도나",
+  "en": "Donna of the Eating House"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「앉아요. 오늘은 콩죽, 내일은 어제 남은 콩죽. 돈으로 내요. 시간으로는 안 받아요, 우리 집은.」",
+    "en": "\"Sit down. Today it's bean porridge. Tomorrow it's yesterday's bean porridge. Pay in coin. We don't take time here.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "시간으로 내겠다는 사람도 있어요?",
+      "en": "Do people offer time?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「매일요. 죽 한 그릇에 십 분이래요. 십 분이면 [sad]애가 넘어졌다 일어나서 자랑하러 올 시간인데.[/sad]」",
+    "en": "\"Every day. Ten minutes for a bowl, they say. Ten minutes is [sad]a child falling over, getting up, and running in to show you the scrape.[/sad]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

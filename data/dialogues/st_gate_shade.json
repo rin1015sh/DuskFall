@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_gate_shade",
+ "speaker": {
+  "ko": "긴 그림자",
+  "en": "Long Shadow"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "그림자는 등불 빛이 닿는 데까지만 서 있습니다. 당신이 다가서자 고개로 짐작되는 부분이 기울어집니다. 「[wave]…줄은… 이쪽…[/wave]」",
+    "en": "The shadow stands only as far as the lamplight reaches. As you step closer, the part that must be its head tilts. \"[wave]...The line... is this way...[/wave]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "무슨 줄이에요?",
+      "en": "What line?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(천천히 물러난다)",
+      "en": "(Back away slowly)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「[wave]…축제… 표…[/wave]」 그림자가 손을 내밉니다. 손바닥 자리에 표 한 장만 한 빛이 비어 있습니다.",
+    "en": "\"[wave]...Festival... ticket...[/wave]\" It holds out a hand. In the palm there's a gap of light the size of a ticket."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(천천히 물러난다)",
+      "en": "(Back away slowly)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

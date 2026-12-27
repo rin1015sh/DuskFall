@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_square_knight_b",
+ "speaker": {
+  "ko": "재망토 기사",
+  "en": "Ashcloak Knight"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「[whisper]저기 국수 가게 앞, 앞치마 두른 사람. 우리 아버지다. 다들 모르는 척해 주고 있으니까 너도 그래라.[/whisper]」",
+    "en": "\"[whisper]By the noodle stall, the one in the apron. That's my father. Everyone's pretending not to know, so you do the same.[/whisper]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "가까이 안 가 봐요?",
+      "en": "Won't you go closer?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「나보다 젊더라. 문 열리면 가 볼 거다. 뭐라고 불러야 할지 연습은 해 놨다.」",
+    "en": "\"He's younger than me now. I'll go when the gate opens. I've been practicing what to call him.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

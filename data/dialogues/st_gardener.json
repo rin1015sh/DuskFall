@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_gardener",
+ "speaker": {
+  "ko": "정원지기 수사",
+  "en": "Brother Gardener"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「밟지 마시오, 거기 무요. 무! 이 집에서 유일하게 자라는 거란 말이오. 밭이 담 쪽으로 붙어 있어서 해가 하루에 요만큼 움직입니다.」",
+    "en": "\"Mind your feet, that's radish. Radish! The only thing in this house that grows. The bed's hard up against the wall, so the sun moves about this much a day.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "그걸 다들 알아요?",
+      "en": "Do the others know?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「부엌만 압니다. 원장님이 아시면 여길 '돌보실' 거요. 그럼 무도 끝이지.」 그가 흙 묻은 손가락을 입에 댑니다.",
+    "en": "\"Just the kitchen. If the abbot knew, she'd see that it was 'cared for.' And that would be the end of my radishes.\" He puts a muddy finger to his lips."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

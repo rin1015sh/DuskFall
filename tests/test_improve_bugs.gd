@@ -190,7 +190,7 @@ func test_named_people_in_many_places_have_a_story_id() -> void:
 	var seen := {}
 	for m: Dictionary in RulesDB.entries("map"):
 		for s: Dictionary in m.get("spawns", []):
-			if s.has("name") and s.has("dialogue") and s.has("monster") and s.has("when"):
+			if s.has("name") and s.has("dialogue") and s.has("monster") and s.has("when") and not RulesDB.get_entry("dialogue", str(s["dialogue"])).get("small", false):  # 잡담만 하는 이는 같은 이름표를 단 무리다
 				var k := str(s["name"]["ko"])
 				seen[k] = seen.get(k, []) + [[m["id"], s["id"], str(s.get("story_id", ""))]]
 	for k: String in seen:

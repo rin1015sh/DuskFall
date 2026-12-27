@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_settler_c",
+ "speaker": {
+  "ko": "밭에 사는 회색귀",
+  "en": "Greyear Settler"
+ },
+ "attitude": "friendly",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「나 울타리 고친다. 돈 받는다. 동전 두 개. 돈으로 뭐 하는지는 모르는데, 주머니에서 소리 난다. 들어 봐.」",
+    "en": "\"I fix fence. I get paid. Two coins. Don't know what coins are for, but they make a noise in the pocket. Listen.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(귀를 기울인다) 좋은 소리네.",
+      "en": "(Lean in and listen) That's a good sound."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「세 개면 더 좋을 거다. 내일 세 개 된다.」 고블린이 망치를 듭니다. 거꾸로 들었습니다.",
+    "en": "\"Three will be better. Tomorrow, three.\" The goblin picks up the hammer. It's upside down."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

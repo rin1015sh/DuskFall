@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_bound_c",
+ "speaker": {
+  "ko": "묶인 피난민",
+  "en": "Bound Refugee"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「저는 자원했어요. 묶을 필요 없다는데도 묶네요. 규정이래요.」",
+    "en": "\"I volunteered. I told them they needn't tie me. They said it's regulations.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "왜 자원했어요?",
+      "en": "Why volunteer?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지금은 지나간다)",
+      "en": "(Move on, for now)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「한 사람 가면 남은 식구한테 밀가루 세 포대요. 저희는 다섯이고요. 세어 보면 답 나오잖아요.」 여자는 웃으려다가 맙니다.",
+    "en": "\"Three sacks of flour for the family of each one that goes. There are five of us. You do the sum.\" She starts to smile and doesn't finish."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지금은 지나간다)",
+      "en": "(Move on, for now)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

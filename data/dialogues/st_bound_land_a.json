@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_bound_land_a",
+ "speaker": {
+  "ko": "바르탄 사람",
+  "en": "Vartan Villager"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「사슬요? 아, 이거요. 영주님이 채우셨어요. 저희가 해 달라고 했고요. 땅이 끌려가면 같이 끌려가겠다고.」",
+    "en": "\"The chain? Oh, this. His lordship put it on. We asked him to. If the land's dragged off, we go with it.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "무섭지 않아요?",
+      "en": "Aren't you afraid?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「무섭죠. 근데 옆집도 여기 있고 앞집도 여기 있어서, 안 오면 그게 더 무서웠을 거예요.」",
+    "en": "\"Course I am. But next door's here, and the house across the way. Staying home would've been worse.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

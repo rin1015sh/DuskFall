@@ -1,0 +1,59 @@
+{
+ "$comment": "일상 동작 묶음(scenes/battle/idle_life.gd)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "idle_sets"
+ ],
+ "properties": {
+  "schema": {
+   "const": "idle_set_v1"
+  },
+  "note_ko": {
+   "type": "string"
+  },
+  "idle_sets": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "acts",
+     "source"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "note_ko": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "who": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "monsters": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "acts": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ }
+}

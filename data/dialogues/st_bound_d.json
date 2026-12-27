@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_bound_d",
+ "speaker": {
+  "ko": "묶인 피난민",
+  "en": "Bound Refugee"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「[whisper]매듭 봐요. 이거 세 번 꼬고 만 거예요. 이 나이까지 배를 탔는데 이걸 못 풀까 봐.[/whisper]」",
+    "en": "\"[whisper]Look at this knot. Three twists and done. I've been on boats all my life. You think I can't undo this?[/whisper]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "그럼 왜 안 풀어요?",
+      "en": "Then why don't you?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지금은 지나간다)",
+      "en": "(Move on, for now)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「[whisper]뒤에 애가 있잖소. 내가 뛰면 저 애 것을 더 조일 테지.[/whisper]」",
+    "en": "\"[whisper]There's a child behind me. If I run, they'll tighten hers.[/whisper]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지금은 지나간다)",
+      "en": "(Move on, for now)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

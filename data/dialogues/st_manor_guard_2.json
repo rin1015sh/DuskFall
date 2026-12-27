@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_manor_guard_2",
+ "speaker": {
+  "ko": "바르탄 병사",
+  "en": "Vartan Guard"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "병사가 급히 뭔가를 등 뒤로 감춥니다. 사과 심지입니다. 「순찰 중이오. 보시다시피.」",
+    "en": "The guard whips something behind his back. It's an apple core. \"On patrol. As you see.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "사과는 맛있었어요?",
+      "en": "Good apple?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「시었소. 온실 뒤 나무 건데, 재작년부터 익다가 말아요. 해가 모자라서 그렇다더군. 그래도 배급 빵보다는 낫지.」",
+    "en": "\"Sour. It's from the tree behind the glasshouse. The last two years they stop halfway to ripe. Not enough sun, they say. Still beats ration bread.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

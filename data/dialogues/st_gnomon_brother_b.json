@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_gnomon_brother_b",
+ "speaker": {
+  "ko": "저녁의 수사",
+  "en": "Brother of Evening"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「[wary]제단에서 세 걸음은 떨어져 주십시오.[/wary] 어제 제가 두 걸음까지 갔다가, 한 문장을 말하는 데 반나절이 걸렸습니다.」",
+    "en": "\"[wary]Keep three paces from the altar.[/wary] Yesterday I went as near as two, and it took me half the day to finish a sentence.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "무슨 문장이었는데요?",
+      "en": "What was the sentence?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「'괜찮으십니까.' 대답은 아직 듣는 중입니다.」",
+    "en": "\"'Are you all right?' I'm still hearing the answer.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

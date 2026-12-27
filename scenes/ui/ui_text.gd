@@ -267,6 +267,7 @@ const TEXT := {
 	"camp_rested": {"ko": "캠프에서 쉬었다%s", "en": "Rested at camp%s"},
 	"partial": {"ko": "(부분 휴식)", "en": " (partial)"},
 	"swap": {"ko": "교체: %s ↔ %s", "en": "Swap: %s ↔ %s"},
+	"gaze": {"ko": "들여다보기", "en": "Look closer"},
 	"gold": {"ko": "골드", "en": "Gold"},
 	"shop_merchant_gold": {"ko": "상인 골드", "en": "Trader gold"},
 	"shop_price_mod": {"ko": "가격 ×%.2f (설득)", "en": "Prices ×%.2f (Persuasion)"},

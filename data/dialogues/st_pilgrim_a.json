@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_pilgrim_a",
+ "speaker": {
+  "ko": "병든 순례자",
+  "en": "Sick Pilgrim"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「먼저 가세요. 저는 좀 앉아 있으려고요. 앉은 김에 줄도 서고, 줄 선 김에 앉아 있고.」",
+    "en": "\"Go ahead of me. I'm having a sit. I'm queuing while I sit, and sitting while I queue.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "어디가 아파요?",
+      "en": "Where does it hurt?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「폐요. 염색 일을 스무 해 했거든요. 기침하면 파란 게 나와요. 예쁜 파랑인데, 그 색은 이제 아무도 못 내요.」",
+    "en": "\"The lungs. Twenty years a dyer. When I cough it comes up blue. A lovely blue. There's no one left who can mix it.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

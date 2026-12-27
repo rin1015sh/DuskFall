@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_waiting_b",
+ "speaker": {
+  "ko": "번호표를 쥔 사람",
+  "en": "One Holding a Number"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「저를 뭐라고 부르셔도 돼요. 아까 어떤 분은 '저기요'라고 하셨는데 마음에 들더라고요.」",
+    "en": "\"Call me whatever you like. Someone called me 'Excuse me' earlier. I rather took to it.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "저기요.",
+      "en": "Excuse me."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「[smile]네.[/smile]」 대답하는 목소리가 아주 밝습니다. 그러고는 다음 말을 기다립니다.",
+    "en": "\"[smile]Yes?[/smile]\" The answer comes bright as anything, and then waits for whatever's next."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

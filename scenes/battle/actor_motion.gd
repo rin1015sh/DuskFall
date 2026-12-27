@@ -4,7 +4,7 @@ extends RefCounted
 ##   공격: 무기 종류마다(도끼·단검·맨손·할퀴기·석궁·투석), 두 번째 공격은 되베기 · 시전: 갈래마다 · 피격: 세기·종류·방향마다 · 쓰러짐: 맞은 모양대로
 ##   상태: 넘어짐·기절·공포·중독이면 서 있는 자세가 바뀐다. 동작 데이터 = tools/base_motions.py
 
-const GAITS := ["walk", "run", "sneak"]
+const GAITS := ["walk", "run", "sneak", "walk_carry"]
 const RUN_FROM := 3.0  # 이 빠르기(칸/초, 보통 체형)부터 달린다
 const WALK_BELOW := 2.4
 ## 맞을 때 끊어도 되는 동작(공격·시전 중에는 피격 동작으로 끊지 않는다)
@@ -35,7 +35,7 @@ static func lying(rig: Node) -> bool:
 # ---------- 이동 ----------
 
 ## 한 걸음 고리(length)에 나아가는 거리(칸, 보통 체형) — 디딘 발이 지나가는 거리에서 셈. 다리 길이·생물 크기에 비례
-const STRIDE := {"walk": 1.27, "run": 2.57, "sneak": 1.35}
+const STRIDE := {"walk": 1.27, "run": 2.57, "sneak": 1.35, "walk_carry": 1.27}
 
 
 static func leg_scale(rig: Node) -> float:
@@ -58,6 +58,8 @@ static func gait_name(v: Node3D) -> String:
 		return "walk"
 	if bool(v.creature.get("sneaking")):
 		return "sneak"
+	if rig.has_meta("hauling"):
+		return "walk_carry"
 	var k := maxf(leg_scale(rig), 0.4)
 	var lim := (WALK_BELOW if rig.anim == "run" else RUN_FROM) * k
 	return "run" if v._move_speed > lim else "walk"

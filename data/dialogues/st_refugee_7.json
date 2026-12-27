@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_refugee_7",
+ "speaker": {
+  "ko": "피난민",
+  "en": "Refugee"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「수사님들 말로는 저녁의 집에 가면 배가 안 고프대요. 배가 안 고픈 게 어떤 건지 생각이 안 나서, 좋은 건지도 모르겠어요.」",
+    "en": "\"The brothers say you don't get hungry at the House of Evening. I can't remember what not being hungry is like, so I can't tell if it's good.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "갈 거예요?",
+      "en": "Will you go?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「우리 엄마는 가재요. 저는 엄마가 먼저 물어봐 주면 좋겠어요. 나한테도.」",
+    "en": "\"Mum says we're going. I wish she'd ask first. Ask me, I mean.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_ida_mill",
+ "speaker": {
+  "ko": "과부 이다",
+  "en": "Ida the Widow"
+ },
+ "attitude": "friendly",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "이다가 방앗간 문틀에 못을 박고 있습니다. 못 하나가 벌써 세 번째 휘었습니다. 「바렌이 있었으면 한 번에 박았겠죠. 아니에요, 그 사람도 못 박았어요. 손톱이 늘 까맸거든요.」",
+    "en": "Ida is putting a nail into the mill's door frame. It has already bent three times. \"Varen would've done it in one. No, that's a lie. He was hopeless. His thumbnail was always black.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "여기서 살 거예요?",
+      "en": "Are you staying here?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(못을 하나 건넨다)",
+      "en": "(Hand her a nail)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「문이 닫히면요. 그래서 박고 있잖아요. 닫히는 문 하나만 있으면 거기가 집이에요.」",
+    "en": "\"If the door shuts. That's what I'm nailing it for. Give me one door that shuts and I'll call it home.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(못을 하나 건넨다)",
+      "en": "(Hand her a nail)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

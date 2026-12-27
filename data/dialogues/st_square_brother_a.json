@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_square_brother_a",
+ "speaker": {
+  "ko": "저녁의 집 수사",
+  "en": "Brother of Evening"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「등불을 끄지 말라고 하셨는데 바람이 없습니다. 바람 없는 곳에서 등불 지키기는 쉽지요. 그래서 자꾸 무섭습니다.」",
+    "en": "\"We were told to keep the lamps lit. There's no wind here. Keeping a lamp where there's no wind is easy. That's what frightens me.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "뭐가 무서운데요?",
+      "en": "What frightens you?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「쉬운 일만 해 왔다는 게요.」",
+    "en": "\"That I've only ever done the easy part.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_giant_child",
+ "speaker": {
+  "ko": "거인 아이",
+  "en": "Giant Child"
+ },
+ "attitude": "friendly",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "거인 아이가 두 손으로 자기 귀를 감싸고 있습니다. 귀에서 물이 뚝뚝 떨어집니다. 「귀 안에서 소리 나. 똑, 똑. 이거 뭐야?」",
+    "en": "The giant child has both hands cupped over its ears. Water drips from them. \"There's a noise in my ears. Drip, drip. What is it?\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "얼음 녹는 소리야.",
+      "en": "That's the ice melting."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「[smile]나 녹았어?[/smile]」 아이가 발가락을 하나씩 움직여 봅니다. 열까지 가는 데 꽤 걸립니다. 「다 있어!」",
+    "en": "\"[smile]I melted?[/smile]\" The child tries its toes one at a time. It takes a while to get to ten. \"They're all there!\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

@@ -12,6 +12,7 @@ extends RefCounted
 ##      "open"·"deck": 벽 없는 층(비계·옥상), "collapses"·"arena": 무너지는 바닥·보스 싸움터 장치(도면 안 칸)}
 ##      "flags": [{"rect": [x, y, 너비, 높이], "flags": ["shadow"]}] — 칸 플래그(그늘진 계단 — 관문 탑)
 ##      장치 연결 {"surface", "cell", "storey": k} — cell이 이 집 k층(0 = 1층, −1 = 지하) 도면 안 칸(천문관 렌즈 → 아래층 계산실)}
+## 집의 "outer": [[바닥 높이, 그림 벽 높이]…] — 겉모습 층수를 도면 층수와 다르게(위층은 잠긴 살림집, 2026-12-27)
 ## 글자: B 책장(막고 시야도 끊는다 — 그림은 props) · # 벽 · . 바닥 · d 방문 자리 · 0~9 바닥보다 그만큼 높은 칸(복층 — 1은 오르는 계단) · U 위층 계단 · N 아래층 계단(위층의 U와 짝, 차례대로)
 ##       · 빈칸 " " 네모가 아닌 집의 바깥(1층은 밑의 마당 그대로) · O 뚫린 가운데(막지만 보인다 — "well")
 ## "shape"(집 또는 층)·"well"(층): 둘레 꼴과 뚫린 가운데 — scenes/battle/building_shape.gd 머리말. 칸과 꼴은 tools/plan_shape.py가 같이 만든다.
@@ -116,6 +117,7 @@ static func _open_house(m: Dictionary, art: Dictionary, h: Dictionary) -> void:
 	for k in top_n:
 		var s: Dictionary = h["storeys"][k]
 		outer.append([int(lvs[k]["base"]), float(s.get("wall_h", float(s.get("level", LEVEL)) if k < top_n - 1 else 2.2))])
+	outer = h.get("outer", outer)
 	for i in lvs.size():
 		var lv: Dictionary = lvs[i]
 		var k: int = lv["k"]
@@ -189,6 +191,9 @@ static func _open_house(m: Dictionary, art: Dictionary, h: Dictionary) -> void:
 			(m["arenas"] as Array).append(ar)
 		for p: Array in s.get("props", []):
 			var q := {"id": p[0], "v": p[1], "at": [at.x + int(p[2]), at.y + int(p[3])], "flip": "flip" in p.slice(4)}
+			for extra: Variant in p.slice(4):  # {"dx", "dy", "scale", "rot"} — 비스듬한 집의 가구는 칸 가운데가 아니라 벽을 따라 선다
+				if extra is Dictionary:
+					q.merge(extra)
 			if p[0] in WALL_HUNG and int(p[3]) > 0 and String(s["rows"][int(p[3]) - 1])[int(p[2])] == "#":  # 북쪽 벽면에 건다
 				q["up"] = HANG_UP if p[0] != "kitchen_hangings" else 0.0
 				q["dy"] = HANG_DY

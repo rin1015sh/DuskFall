@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_bound_e",
+ "speaker": {
+  "ko": "묶인 피난민",
+  "en": "Bound Refugee"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「거기 가면 안 늙는다면서요. 우리 딸이 내년에 시집가는데. 가서 보면 내가 더 젊겠네.」",
+    "en": "\"They say you don't age there. My daughter's to be married next year. I'll end up looking younger than her.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "딸은 어디 있어요?",
+      "en": "Where's your daughter?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지금은 지나간다)",
+      "en": "(Move on, for now)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「몰라요. 모른다고 했어요. 물어본 사람마다.」 여자가 당신 눈을 똑바로 봅니다.",
+    "en": "\"I don't know. That's what I told everyone who asked.\" The woman looks you straight in the eye."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지금은 지나간다)",
+      "en": "(Move on, for now)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

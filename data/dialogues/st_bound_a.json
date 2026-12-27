@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_bound_a",
+ "speaker": {
+  "ko": "묶인 피난민",
+  "en": "Bound Refugee"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「염소 밥을 안 주고 왔어요. 끌려오느라. 누가 좀… 회색 염소예요. 왼쪽 뿔이 짧아요.」",
+    "en": "\"I never fed the goat. They took me before I could. If someone could... She's gray. The left horn's shorter.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "사람 걱정부터 해요.",
+      "en": "Worry about yourself first."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지금은 지나간다)",
+      "en": "(Move on, for now)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「나는 묶여 있으니까 어디 안 가잖아요. 걔는 문을 열 줄 안다고요.」",
+    "en": "\"I'm tied up, I'm not going anywhere. That goat can open gates.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지금은 지나간다)",
+      "en": "(Move on, for now)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

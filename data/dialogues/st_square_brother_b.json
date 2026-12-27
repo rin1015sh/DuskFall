@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_square_brother_b",
+ "speaker": {
+  "ko": "저녁의 집 수사",
+  "en": "Brother of Evening"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「저 재망토 기사님이 아까 저한테 인사를 하셨어요. 그러고는 화를 내시던데, 제가 뭘 잘못했을까요?」",
+    "en": "\"That ashcloak greeted me a moment ago. Then he looked furious. Did I do something wrong?\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "잘한 것 같은데요.",
+      "en": "I think you did right."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「그런가요. 그럼 이따 또 해 보겠습니다.」 수사는 진심인 모양입니다.",
+    "en": "\"Did I? Then I'll try it again later.\" He seems to mean it."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

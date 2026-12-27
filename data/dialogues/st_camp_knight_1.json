@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_camp_knight_1",
+ "speaker": {
+  "ko": "재망토 기사",
+  "en": "Ashcloak Knight"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「[grin]칼 좀 봐 줄래? 안 봐도 돼, 그냥 누가 봐 줬으면 해서. 여섯 해째 가는데 아무도 칭찬을 안 해.[/grin]」",
+    "en": "\"[grin]Take a look at this edge? You don't have to do anything, I just want someone to look. Six years I've been sharpening it and no one's said a word.[/grin]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(칼날을 들여다본다) 잘 갈렸네.",
+      "en": "(Look along the blade) That's a fine edge."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「[smile]그렇지? 들었냐, 카렐! 잘 갈렸대![/smile]」 건너편 기사가 손만 휘휘 젓습니다.",
+    "en": "\"[smile]Isn't it? Hear that, Karel? A fine edge![/smile]\" The knight across the way just flaps a hand."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

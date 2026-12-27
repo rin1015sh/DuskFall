@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_gate_brother_a",
+ "speaker": {
+  "ko": "저녁의 집 수사",
+  "en": "Brother of Evening"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「저희는 막으러 온 게 아닙니다. 혹시 문 안에서 누가 나오시면, 담요를 드리려고요. 열다섯 해 전 옷이면 추우실 테니까요.」",
+    "en": "\"We're not here to stop anyone. If someone comes out through that gate, we've blankets for them. Fifteen-year-old clothes won't be warm enough.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "나올 사람이 있을까요?",
+      "en": "Will anyone come out?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「담요가 서른 장입니다. 서른한 번째 분이 나오시면 제 옷을 드리지요.」",
+    "en": "\"I've thirty blankets. If there's a thirty-first, they can have my robe.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_returned_c",
+ "speaker": {
+  "ko": "돌아온 사람",
+  "en": "One Who Came Back"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「저울지기 양반이 아까 와서 절을 하더라고요. 나는 그 사람 얼굴도 모르는데. 그냥 같이 절했어요.」",
+    "en": "\"The scale-keeper came and bowed to me a while ago. I've never seen his face. I just bowed back.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "화 안 나요?",
+      "en": "Aren't you angry?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「내일쯤 날 것 같아요. 오늘은 배가 고파서.」",
+    "en": "\"Tomorrow, I expect. Today I'm hungry.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_debt_monk",
+ "speaker": {
+  "ko": "저녁의 집 수사",
+  "en": "Brother of Evening"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「바르탄 영주께서 약속을 물리셨다지요. 저희는 원망하지 않습니다. 다만 열 자리를 비워 두고 왔으니, 빈자리를 보러 나온 것뿐입니다.」",
+    "en": "\"Lord Vartan has gone back on his word, we hear. We bear no grudge. Only, we'd set out ten places, so we've come to look at why they're empty.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "다른 사람으로 채우려고?",
+      "en": "To fill them with others?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「빈 그릇을 오래 두면 금이 갑니다.」 수사는 그 말을 외운 것처럼 합니다. 손은 소매 속에 있습니다.",
+    "en": "\"Bowls crack if they're left empty too long.\" The brother says it as if by rote. His hands stay in his sleeves."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

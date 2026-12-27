@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_rine_awake",
+ "speaker": {
+  "ko": "리네",
+  "en": "Rine"
+ },
+ "attitude": "friendly",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "아이가 관문 쪽을 보며 서 있습니다. 손에는 다 식은 빵이 들려 있습니다. 「우리 아빠가 문 앞에서 기다리랬어요. 금방 온댔어요.」",
+    "en": "A child stands looking toward the gate, holding a loaf gone cold. \"My dad said wait by the gate. He said he won't be long.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "아빠 이름이 뭐야?",
+      "en": "What's your dad's name?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "조금만 더 기다려 줘.",
+      "en": "Wait just a little longer."
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「토르방요. 키 이만하고, 목소리 크고, 저 보면 이렇게 웃어요.」 아이가 어깨를 잔뜩 으쓱하고 이를 다 드러내 보입니다.",
+    "en": "\"Torvan. He's this tall and he's loud, and when he sees me he goes like this.\" The child hunches up both shoulders and shows every tooth."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "조금만 더 기다려 줘.",
+      "en": "Wait just a little longer."
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

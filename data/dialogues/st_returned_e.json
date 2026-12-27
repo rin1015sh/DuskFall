@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_returned_e",
+ "speaker": {
+  "ko": "돌아온 사람",
+  "en": "One Who Came Back"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「냄새요. 빵 냄새, 생선 냄새, 저 사람 발냄새. 다 너무 좋아서 아까부터 코만 킁킁거리고 있어요. 미친 사람 같죠?」",
+    "en": "\"Smells. Bread, fish, that man's feet. I love all of it. I've been standing here sniffing. I must look mad.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "조금요.",
+      "en": "A little."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「[smile]좋네요, 미친 사람. 어제까진 모래였는데.[/smile]」",
+    "en": "\"[smile]Mad will do nicely. Yesterday I was sand.[/smile]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

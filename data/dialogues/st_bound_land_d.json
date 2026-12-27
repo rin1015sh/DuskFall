@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_bound_land_d",
+ "speaker": {
+  "ko": "바르탄 사람",
+  "en": "Vartan Villager"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「내 이름은 '하나'예요. 딸 둘은 이모네 두고 왔고요. 영주님이 물어보셨어요, 딸이 있느냐고. 열다섯 해 만에 처음으로요.」",
+    "en": "\"My name's Hana. I left my two girls with my sister. His lordship asked me if I had daughters. First time in fifteen years he's asked.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "뭐라고 했어요?",
+      "en": "What did you tell him?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「이름까지 말해 드렸죠. 받아 적으시더라고요. 손이 떨려서 글씨가 엉망이었어요.」",
+    "en": "\"I gave him their names too. He wrote them down. His hand was shaking so badly it came out a scrawl.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

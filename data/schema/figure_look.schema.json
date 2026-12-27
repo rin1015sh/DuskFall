@@ -1,0 +1,74 @@
+{
+ "$comment": "굳은 사람을 눌렀을 때 보이는 한 줄(scripts/rules/figures.gd)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "figure_looks"
+ ],
+ "properties": {
+  "schema": {
+   "const": "figure_look_v1"
+  },
+  "note_ko": {
+   "type": "string"
+  },
+  "figure_looks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "maps",
+     "lines",
+     "source"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "note_ko": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "maps": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "who": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "lines": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "ko",
+        "en"
+       ],
+       "properties": {
+        "ko": {
+         "type": "string"
+        },
+        "en": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

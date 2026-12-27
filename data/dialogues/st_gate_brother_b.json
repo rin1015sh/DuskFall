@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_gate_brother_b",
+ "speaker": {
+  "ko": "저녁의 집 수사",
+  "en": "Brother of Evening"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「저 시계탑 말입니다. 볼 때마다 바늘이 저를 보고 있는 것 같습니다. 어제는 고개를 숙여 인사했어요. 바늘한테요.」",
+    "en": "\"That clock tower. Every time I look, the hand seems to be looking at me. Yesterday I bowed to it. To a clock hand.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "인사는 받던가요?",
+      "en": "Did it bow back?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「[whisper]…한 칸 움직였습니다.[/whisper]」 수사는 웃지 않습니다.",
+    "en": "\"[whisper]...It moved one notch.[/whisper]\" The brother isn't smiling."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

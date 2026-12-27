@@ -1,0 +1,138 @@
+{
+ "schema": "figure_look_v1",
+ "note_ko": "굳은 사람을 눌렀을 때 보이는 한 줄(figures.gd look_of): 위에서부터 맵이 맞는 묶음, maps가 비면 어디서나. 사람마다 id로 하나씩 정해진다. figures에 dialogue가 있으면 대화가 먼저",
+ "figure_looks": [
+  {
+   "id": "statues",
+   "note_ko": "왕의 정원 석상",
+   "maps": [
+    "amber_garden"
+   ],
+   "who": [
+    "statue_*"
+   ],
+   "lines": [
+    {"ko": "받침돌에 이름이 새겨져 있는데, 누가 매일 손으로 쓸었는지 글자가 닳아 있습니다.", "en": "There's a name on the plinth. Someone has run a hand over it every day, and the letters have worn down."},
+    {"ko": "돌로 깎은 얼굴인데 눈가에 물 자국이 있습니다. 여기에는 비가 오지 않습니다.", "en": "The face is carved stone, but there are water stains beneath the eyes. It doesn't rain here."},
+    {"ko": "석상의 발치에 마른 꽃이 한 송이 놓여 있습니다. 어제 놓은 것처럼 보입니다.", "en": "A dried flower lies at the statue's feet. It looks as if it was put there yesterday."}
+   ],
+   "source": "original"
+  },
+  {
+   "id": "ice",
+   "note_ko": "얼음 속",
+   "maps": [
+    "frozen_ford"
+   ],
+   "lines": [
+    {"ko": "얼음 안에서 숨 한 모금이 하얗게 멈춰 있습니다. 입술에서 한 뼘 거리입니다.", "en": "A single breath hangs white inside the ice, a hand's width from the lips."},
+    {"ko": "손을 대자 손바닥이 달라붙을 만큼 차갑습니다. 안쪽 사람의 손도 이쪽을 향해 있습니다.", "en": "It's cold enough to stick to your palm. The hand inside is reaching this way too."}
+   ],
+   "source": "original"
+  },
+  {
+   "id": "sand",
+   "note_ko": "모래로 굳어 가는 사람",
+   "maps": [
+    "lent_market"
+   ],
+   "lines": [
+    {"ko": "옷자락 끝이 모래로 부서져 발밑에 작은 언덕을 만들었습니다.", "en": "The hem of the clothing has crumbled to sand and made a little hill at the feet."},
+    {"ko": "가까이 귀를 대자 모래 흐르는 소리가 납니다. 몸 안쪽에서 나는 소리입니다.", "en": "Put your ear close and you can hear sand running. It's coming from inside."},
+    {"ko": "한쪽 눈이 당신을 따라옵니다. 한 뼘을 움직이는 데 한나절은 걸릴 것 같습니다.", "en": "One eye is following you. At that rate it will take half a day to move an inch."},
+    {"ko": "손목에 빚 문서가 묶여 있습니다. 갚을 날짜 칸에 '다 갚을 때까지'라고 적혀 있습니다.", "en": "A debt slip is tied to the wrist. Under 'due,' someone has written 'until it's paid.'"}
+   ],
+   "source": "original"
+  },
+  {
+   "id": "goblins",
+   "note_ko": "굳은 고블린 굴",
+   "maps": [
+    "greyear_warren"
+   ],
+   "lines": [
+    {"ko": "버섯 바구니를 든 고블린입니다. 바구니의 버섯만 계속 자라서 손을 다 덮었습니다.", "en": "A goblin with a basket of mushrooms. Only the mushrooms kept growing. They've covered both hands."},
+    {"ko": "고블린은 입을 크게 벌리고 있습니다. 웃는 중이었는지 소리치는 중이었는지, 이제는 구별이 되지 않습니다.", "en": "The goblin's mouth is wide open. Laughing or shouting, there's no telling now."},
+    {"ko": "작은 고블린이 큰 고블린의 귀를 잡고 있습니다. 둘 다 당신 쪽은 보지 않습니다.", "en": "A small goblin has hold of a big one's ear. Neither of them is looking your way."},
+    {"ko": "호박빛 속에서 한쪽 귀가 쫑긋 서 있습니다.", "en": "One ear stands up inside the amber."},
+    {"ko": "이 고블린은 당신이 온 쪽을 등지고 섰습니다. 뒤에 숨긴 손에는 반쯤 먹은 떡이 있습니다.", "en": "This one stands with its back to the way out. In the hand behind it is a half-eaten cake."}
+   ],
+   "source": "original"
+  },
+  {
+   "id": "gate",
+   "note_ko": "일곱째 관문에서 굳은 사람",
+   "maps": [
+    "seventh_gate"
+   ],
+   "lines": [
+    {"ko": "달리던 사람입니다. 땅에 닿은 것은 왼발 끝뿐입니다. 열다섯 해째 그렇게 서 있습니다.", "en": "A runner. Only the toes of the left foot touch the ground. It's been that way fifteen years."},
+    {"ko": "한 손이 관문 쪽으로 뻗어 있습니다. 손가락 사이에 먼지가 한 겹 앉았습니다.", "en": "One hand reaches toward the gate. A layer of dust has settled between the fingers."},
+    {"ko": "짐을 싼 보자기가 풀려 숟가락 하나가 떨어지는 중입니다. 아직도 떨어지는 중입니다.", "en": "The bundle has come undone and a spoon is falling out. It's still falling."},
+    {"ko": "눈을 감고 있습니다. 관문이 닫히는 소리를 들은 얼굴입니다.", "en": "The eyes are shut. It's the face of someone who has just heard a gate close."}
+   ],
+   "source": "original"
+  },
+  {
+   "id": "swallowed",
+   "note_ko": "삼켜진 바르탄",
+   "maps": [
+    "vartan_swallowed"
+   ],
+   "lines": [
+    {"ko": "엊그제까지 길에서 마주쳤을 사람입니다. 옷에 아직 밥 짓던 냄새가 납니다.", "en": "You might have passed this one on the road the other day. The clothes still smell of cooking."},
+    {"ko": "입 모양이 '어' 하고 멈춰 있습니다. 눈은 제 발등을 보고 있습니다.", "en": "The mouth has stopped on an 'oh.' The eyes are on the feet."},
+    {"ko": "뒤에 선 사람의 옷자락을 꼭 쥐고 있습니다. 손마디가 아직 하얗습니다.", "en": "One hand is clenched on the coat of the person behind. The knuckles are still white."},
+    {"ko": "등에 업힌 짐이 이불입니다. 이불만 들고 뛰었습니다.", "en": "The bundle on the back is a quilt. They ran, and all they took was a quilt."}
+   ],
+   "source": "original"
+  },
+  {
+   "id": "drowned",
+   "note_ko": "물에 잠겼던 사람",
+   "maps": [
+    "drowned_bells"
+   ],
+   "lines": [
+    {"ko": "머리카락이 물속에서처럼 위로 떠 있습니다. 물은 오래전에 빠졌습니다.", "en": "The hair floats upward, as it would underwater. The water drained away long ago."},
+    {"ko": "손에 종 줄을 감아쥐고 있습니다. 줄 끝에는 아무것도 달려 있지 않습니다.", "en": "A bell rope is wound around the hand. There's nothing on the end of it."},
+    {"ko": "신발 한 짝이 없습니다. 맨발에 말라붙은 물풀이 감겨 있습니다.", "en": "One shoe is missing. Dried waterweed is wrapped around the bare foot."}
+   ],
+   "source": "original"
+  },
+  {
+   "id": "arena",
+   "note_ko": "기억의 투기장 구경꾼",
+   "maps": [
+    "memory_arena"
+   ],
+   "lines": [
+    {"ko": "주먹을 쥐고 응원하던 사람입니다. 목에 핏줄까지 섰습니다. 누구를 응원했는지는 표에 적혀 있을 겁니다.", "en": "Fist up, cheering. Even the veins in the neck stand out. The betting slip would tell you for whom."},
+    {"ko": "이 구경꾼은 모래판이 아니라 옆자리 사람을 보고 있습니다.", "en": "This one isn't watching the sand. This one is watching the person in the next seat."},
+    {"ko": "땅콩 껍질을 까던 손이 멎어 있습니다. 껍질은 반쯤 벌어졌습니다.", "en": "The hands stopped partway through shelling a peanut. The shell is half open."},
+    {"ko": "다들 일어선 가운데 혼자 앉아 있습니다. 앞사람 등에 가려서 아무것도 보이지 않았을 겁니다.", "en": "Everyone else is on their feet, and this one is sitting. With that back in the way, there can't have been much to see."}
+   ],
+   "source": "original"
+  },
+  {
+   "id": "frozen_folk",
+   "note_ko": "큰 해넘이제 날 굳은 사람(칼레단·그 밖)",
+   "maps": [],
+   "lines": [
+    {"ko": "호박빛 속에서 눈동자만은 맑습니다. 눈에 축제 깃발이 비쳐 있습니다. 지금은 없는 깃발입니다.", "en": "The eyes are still clear inside the amber. There's a festival banner reflected in them. That banner isn't there anymore."},
+    {"ko": "손에 든 잔에서 술이 넘치는 중입니다. 방울 하나가 공중에 떠 있습니다. 만지면 딱딱합니다.", "en": "Wine is spilling from the cup. One drop hangs in the air. It's hard to the touch."},
+    {"ko": "웃는 얼굴입니다. 가까이에서 오래 보면 웃음이 아니라 놀람의 시작 같기도 합니다.", "en": "It's a smiling face. Look long enough and it could be the start of a fright instead."},
+    {"ko": "소매 끝에 아이 손자국이 묻어 있습니다. 아직 끈적입니다. 아이는 옆에 없습니다.", "en": "There's a child's handprint on the sleeve. It's still sticky. There's no child nearby."},
+    {"ko": "발밑에 동전이 하나 떨어져 있습니다. 주우려고 막 허리를 숙이던 참입니다.", "en": "There's a coin on the ground. They were just starting to bend for it."},
+    {"ko": "하늘 한쪽을 가리키고 있습니다. 손가락 끝을 따라가면 멈춘 해가 있습니다.", "en": "One finger points at the sky. Follow it and you come to the sun, stopped."},
+    {"ko": "귀를 가까이 대 보았습니다. 숨소리는 없고, 아주 낮게 웅 하는 소리만 납니다.", "en": "You put your ear close. There's no breath, only a very low hum."},
+    {"ko": "모자가 바람에 막 벗겨졌습니다. 모자와 머리 사이에 손바닥만 한 틈이 있습니다.", "en": "The wind has just taken the hat. There's a gap about a palm wide between hat and head."},
+    {"ko": "입가에 설탕 가루가 묻어 있습니다. 닦아 주고 싶은데 손이 미끄러집니다.", "en": "There's powdered sugar at the corner of the mouth. You'd like to wipe it off, but your hand slides away."},
+    {"ko": "누군가를 부르던 입입니다. 두 글자짜리 이름이었을 것 같습니다.", "en": "The mouth is calling someone. A short name, you'd guess."},
+    {"ko": "품에 꽃다발을 숨기고 있습니다. 줄 사람은 등을 돌리고 서 있습니다. 아직 모릅니다.", "en": "There's a bouquet hidden in the coat. The one it's meant for is standing with their back turned and still doesn't know."},
+    {"ko": "한쪽 신발 끈이 풀려 있습니다. 열다섯 해째 넘어지기 직전입니다.", "en": "One bootlace is undone. They've been about to trip for fifteen years."}
+   ],
+   "source": "original"
+  }
+ ]
+}

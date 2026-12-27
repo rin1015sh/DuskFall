@@ -268,9 +268,9 @@
    "when": ["!nh_harun_down", "!dead_harun_vell"],
    "death_flags": ["nh_harun_down", "nh_harun_slain"]
   },
-  {"id": "abbot_guard_0", "cell": [171, 32], "monster": "noon_warden", "team": "neutral", "faction": "noon_abbot", "facing": [0, 1], "when": ["!nh_harun_down", "!nh_monks_told"]},
-  {"id": "abbot_guard_1", "cell": [177, 32], "monster": "noon_warden", "team": "neutral", "faction": "noon_abbot", "facing": [0, 1], "when": ["!nh_harun_down", "!nh_monks_told"]},
-  {"id": "abbot_guard_2", "cell": [168, 37], "monster": "noon_acolyte", "team": "neutral", "faction": "noon_abbot", "facing": [0, 1], "when": ["!nh_harun_down", "!nh_monks_told"]},
+  {"id": "abbot_guard_0", "dialogue": "st_abbot_guard_a", "cell": [171, 32], "monster": "noon_warden", "team": "neutral", "faction": "noon_abbot", "facing": [0, 1], "when": ["!nh_harun_down", "!nh_monks_told"]},
+  {"id": "abbot_guard_1", "dialogue": "st_abbot_guard_b", "cell": [177, 32], "monster": "noon_warden", "team": "neutral", "faction": "noon_abbot", "facing": [0, 1], "when": ["!nh_harun_down", "!nh_monks_told"]},
+  {"id": "abbot_guard_2", "dialogue": "st_abbot_guard_c", "cell": [168, 37], "monster": "noon_acolyte", "team": "neutral", "faction": "noon_abbot", "facing": [0, 1], "when": ["!nh_harun_down", "!nh_monks_told"]},
   {
    "id": "dusk_monk_0",
    "cell": [41, 43],

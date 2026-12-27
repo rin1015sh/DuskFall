@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_refugee_2",
+ "speaker": {
+  "ko": "피난민",
+  "en": "Refugee"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「바늘 있어요? 실은 있는데. 다들 실만 챙겨 왔더라고요, 멍청하게.」",
+    "en": "\"Got a needle? I've got thread. Everyone brought thread and no needle, the fools.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "뭘 꿰매려고요?",
+      "en": "What needs sewing?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「신발이요. 제 거 아니고 우리 형님 거. 먼저 간다고 벗어 놓고 갔는데, 돌아오면 신을 게 없잖아요.」",
+    "en": "\"Shoes. Not mine, my brother-in-law's. He took them off and went on ahead. He'll want something on his feet when he comes back.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

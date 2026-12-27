@@ -1,0 +1,102 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_returned_son",
+ "speaker": {
+  "ko": "돌아온 아들 하인",
+  "en": "Hein, the Son Come Home"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "남자가 굳은 여자 앞에 의자를 놓고 마주 앉아 있습니다. 여자가 가리키는 손끝이 남자의 이마에 닿을 듯합니다. 「[smile]밥 먹기 전에 손 씻으래요. 지금 저 손가락이 그 말이에요.[/smile]」",
+    "en": "A man has set a chair facing a woman caught in amber. Her pointing finger all but touches his forehead. \"[smile]She's telling me to wash my hands before supper. That's what that finger means.[/smile]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "어떻게 살아 있어요?",
+      "en": "How is it you're not like her?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "손은 씻었어요?",
+      "en": "Did you wash them?"
+     },
+     "goto": "q1"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「물 뜨러 우물에 갔었어요. 열두 살 때. 성문 밖 우물이 더 시원해서요. 그게 다예요. 정말 그게 다예요.」",
+    "en": "\"I'd gone for water. I was twelve. The well outside the gate was colder, that's all. That really is all.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "손은 씻었어요?",
+      "en": "Did you wash them?"
+     },
+     "goto": "q1"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "text": {
+    "ko": "「세 번이요.」 그가 두 손을 펴 여자 앞에 보여 줍니다.",
+    "en": "\"Three times.\" He opens both hands and holds them up for her to see."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "어떻게 살아 있어요?",
+      "en": "How is it you're not like her?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

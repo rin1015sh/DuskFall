@@ -1,0 +1,102 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_marok_square",
+ "speaker": {
+  "ko": "재망토 단장 마로크",
+  "en": "Commander Marok Els"
+ },
+ "attitude": "friendly",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「여기가 근위대 사열 자리였네. 나는 저 끝, 셋째 돌에 섰지. 지금 서 보니 돌이 좀 내려앉았군.」",
+    "en": "\"This is where the royal guard stood inspection. My place was down there, the third stone. I tried it just now. It's sunk a little.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "후회해요?",
+      "en": "Do you regret it?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "우리가 위에서 실패하면요?",
+      "en": "And if we fail up there?"
+     },
+     "goto": "q1"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「열다섯 해 동안 쏜 화살 수를 아네. 자네들이 문을 열면, 그 수를 왕께 고하고 나서 후회할 참일세.」",
+    "en": "\"I know how many arrows I've loosed in fifteen years. Open that gate, and I'll tell the king the number. After that I'll see to regret.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "우리가 위에서 실패하면요?",
+      "en": "And if we fail up there?"
+     },
+     "goto": "q1"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "text": {
+    "ko": "「그때는 [drop]내가 쏘겠네.[/drop] 자네들 먼저. 그게 부탁이라면 부탁이고.」 그가 당신 어깨를 툭 칩니다. 손이 무겁습니다.",
+    "en": "\"Then [drop]I'll shoot.[/drop] You first. Take it as a favor, if you like.\" He claps you on the shoulder. His hand is heavy."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "후회해요?",
+      "en": "Do you regret it?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

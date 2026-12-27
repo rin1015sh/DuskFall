@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_tithe_guard_b",
+ "speaker": {
+  "ko": "바르탄 병사",
+  "en": "Vartan Guard"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「밧줄은 느슨하게 묶었소. 물도 줬고. 할 수 있는 건 다 했단 말이오.」 묻지도 않았는데 병사가 말합니다.",
+    "en": "\"I tied them loose. Gave them water. I've done what I can, all right?\" the guard says, though you hadn't asked."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "풀어 줄 수도 있었잖아요.",
+      "en": "You could have untied them."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「그럼 내일은 내가 저 줄에 서겠지. 열은 채워야 하니까.」",
+    "en": "\"And tomorrow I'd be standing in that line. They need their ten.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

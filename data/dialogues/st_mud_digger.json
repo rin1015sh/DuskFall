@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_mud_digger",
+ "speaker": {
+  "ko": "진흙 파는 토비",
+  "en": "Tobb, Up to the Elbows"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「가만, 거기 밟지 마요! 거기가 우리 집 부엌이에요. 여기가 문이고, 저기가 우리 형 자리. 형이 저 구석에서 맨날 방귀 뀌었는데.」",
+    "en": "\"Hold it, don't step there! That's our kitchen. This was the door, and that was my brother's spot. He used to sit in that corner and fart.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "뭘 찾아요?",
+      "en": "What are you looking for?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「문패요. 우리 집 이름이 뭐였는지 까먹었어요. 살던 데는 다 기억나는데, 이름만요.」",
+    "en": "\"The nameplate. I've forgotten what our house was called. I remember every inch of the place, just not that.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

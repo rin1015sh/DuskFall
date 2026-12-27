@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_refugee_4",
+ "speaker": {
+  "ko": "피난민",
+  "en": "Refugee"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「줄 서시는 거면 뒤로 가세요. 무슨 줄인지는 저도 몰라요. 앞사람이 서 있길래 섰어요.」",
+    "en": "\"If you're queuing, the back's that way. Don't ask me what for. There was someone standing here, so I stood behind them.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "얼마나 섰어요?",
+      "en": "How long have you been standing?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「점심부터요. 근데 이제 와서 비키면 뒤에 선 사람들이 뭐가 되겠어요.」",
+    "en": "\"Since midday. But if I step out now, how will that make the people behind me look?\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_bound_b",
+ "speaker": {
+  "ko": "묶인 피난민",
+  "en": "Bound Refugee"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「우리 집사람 못 보셨소? 줄 앞쪽에 있을 텐데. 못 돌아보게 해서.」",
+    "en": "\"Have you seen my wife? She should be near the front. They won't let us turn around.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(줄 앞쪽을 살핀다) 괜찮아 보여요.",
+      "en": "(Look up the line) She seems all right."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지금은 지나간다)",
+      "en": "(Move on, for now)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "남자가 눈을 감고 숨을 내쉽니다. 「고맙소. 그럼 됐소. 앞을 보고 걸을 수 있겠소.」",
+    "en": "The man shuts his eyes and lets out a breath. \"Thank you. That'll do. I can walk facing forward, then.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지금은 지나간다)",
+      "en": "(Move on, for now)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

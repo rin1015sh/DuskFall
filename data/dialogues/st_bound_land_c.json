@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_bound_land_c",
+ "speaker": {
+  "ko": "바르탄 사람",
+  "en": "Vartan Villager"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「영주님 욕하지 마세요. 욕은 우리가 해요. 우리끼리만.」",
+    "en": "\"Don't you badmouth his lordship. We do that. Just us.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "뭐라고 욕하는데요?",
+      "en": "What do you say about him?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「[whisper]밥 먹을 때 쩝쩝거린다고요.[/whisper]」 옆 사람이 킥킥 웃자 사슬이 짤랑거립니다.",
+    "en": "\"[whisper]That he smacks his lips when he eats.[/whisper]\" The next one along snickers, and the chain jingles."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

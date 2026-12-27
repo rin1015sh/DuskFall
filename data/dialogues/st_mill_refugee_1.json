@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_mill_refugee_1",
+ "speaker": {
+  "ko": "피난민",
+  "en": "Refugee"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「여기 담에 금 그어도 되죠? 애 키 재려고요. 저번 건 문짝째 두고 와서.」",
+    "en": "\"You don't mind if I mark this wall, do you? For the boy's height. We left the last one behind, door and all.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "얼마나 컸어요?",
+      "en": "Has he grown?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「모르죠, 전에 게 없으니까. 여기서부터 다시 크는 걸로 치려고요.」",
+    "en": "\"No telling, without the old marks. We'll say he starts growing from here.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

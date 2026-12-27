@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_square_mage_b",
+ "speaker": {
+  "ko": "황혼 물든 마법사",
+  "en": "Dusk-Stained Mage"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「그날 축제 주문이 내 담당이었소. 불꽃이오. 하늘에 해바라기를 터뜨리는. 아직 손에 반이 남아 있소. 놓으면 터질 텐데, 놓을 하늘이 없었지.」",
+    "en": "\"I had charge of the festival spell that day. Fireworks. Sunflowers across the sky. Half of it's still in my hand. If I let go it'll burst, only there hasn't been a sky to let it go in.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "밤이 오면 쏴 줘요.",
+      "en": "Set it off when night comes."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "마법사가 주먹 쥔 손을 내려다봅니다. 손가락 사이로 노란빛이 샙니다. 「[smile]…그러리다. 귀 막고 계시오.[/smile]」",
+    "en": "The mage looks down at the closed fist. Yellow light leaks between the fingers. \"[smile]...I will. Cover your ears.[/smile]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

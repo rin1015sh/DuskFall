@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_abbot_guard_b",
+ "speaker": {
+  "ko": "원장의 호위 수사",
+  "en": "Abbot's Guard"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「눈이 부시면 바닥을 보십시오. 저는 바닥 돌 이름을 다 지어 줬습니다. 지금 밟고 계신 게 '둘째'입니다.」",
+    "en": "\"If the glare gets to you, look at the floor. I've named all the stones. You're standing on Second.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(한 발 옆으로 비킨다)",
+      "en": "(Step aside)"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「감사합니다. 거기는 '사돈'입니다. 더 밟으셔도 됩니다.」",
+    "en": "\"Thank you. That one's Father-in-Law. Stand on him as long as you like.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

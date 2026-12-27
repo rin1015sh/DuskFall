@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_net_widow",
+ "speaker": {
+  "ko": "그물 집 사브",
+  "en": "Sabe of the Net House"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「들어와요, 문 활짝 열고. 닫아 두면 물소리가 나거든요. 물은 벌써 다 빠졌는데.」",
+    "en": "\"Come in, and leave that door wide. When it's shut I hear water. It's all drained off, I know that.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "누구 그물이에요?",
+      "en": "Whose net is that?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「반은 남편, 반은 나. 왼손잡이라 매듭이 거꾸로예요. 그게 싫어서 평생 잔소리했는데, 지금은 그 반쪽만 못 자르겠어요.」",
+    "en": "\"Half my husband's, half mine. He was left-handed, so his knots go backward. I nagged him about it all his life, and now that's the half I can't cut up.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

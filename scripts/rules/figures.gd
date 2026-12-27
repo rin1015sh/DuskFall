@@ -27,3 +27,27 @@ static func sync(world: Dictionary) -> void:
 			want[c] = bool(want.get(c, false)) or present(world, f)
 	for c: Vector2i in want:
 		grid.set_flag(c, "impassable", want[c])
+
+
+## 그 칸에 선 사람(지금 있는 것). 없으면 {}
+static func at_cell(world: Dictionary, cell: Vector2i) -> Dictionary:
+	for f: Dictionary in list(world):
+		if Vector2i(int(f["cell"][0]), int(f["cell"][1])) == cell and present(world, f):
+			return f
+	return {}
+
+
+## 굳은 사람을 들여다본 한 줄 {"ko", "en"}. 살아 있는 사람(amber false)은 석상처럼 who로 짚은 것만
+static func look_of(map_id: String, f: Dictionary) -> Dictionary:
+	for g: Dictionary in RulesDB.entries_ro("figure_look"):
+		if not (g["maps"] as Array).is_empty() and not map_id in g["maps"]:
+			continue
+		var named: bool = (g.get("who", []) as Array).any(func(p: String) -> bool: return str(f["id"]).match(p))
+		if named or (not g.has("who") and bool(f.get("amber", true))):
+			var n := 0  # 같은 묶음의 앞사람과 겹치지 않게 차례로
+			for o: Dictionary in RulesDB.get_entry("map", map_id).get("figures", []):
+				if o["id"] == f["id"]:
+					break
+				n += 1
+			return g["lines"][n % (g["lines"] as Array).size()]
+	return {}

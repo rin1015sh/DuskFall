@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_mill_refugee_0",
+ "speaker": {
+  "ko": "피난민",
+  "en": "Refugee"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「맷돌이 안 돌아가요. 물레가 도는데 맷돌이 안 돌아. 그럼 가운데가 문제라는 건데, 나는 양 치던 사람이거든요.」",
+    "en": "\"The millstone won't turn. The wheel turns and the stone doesn't. So the trouble's in between. Thing is, I'm a shepherd.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(축에 낀 것을 가리킨다)",
+      "en": "(Point at what's jammed in the axle)"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「…새 둥지네. 빈 거죠? 빈 거네. 아이고. 사흘을 맷돌한테 사정했는데.」",
+    "en": "\"...A bird's nest. Is it empty? It's empty. Oh, for— I've been pleading with that stone for three days.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

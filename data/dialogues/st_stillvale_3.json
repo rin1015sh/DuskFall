@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_stillvale_3",
+ "speaker": {
+  "ko": "고요골 사람",
+  "en": "Stillvale Villager"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「파이프에 불이 안 꺼져요. 석 달째 같은 담배예요. 맛은 두 달 전에 없어졌고.」",
+    "en": "\"My pipe won't go out. Same bowl of leaf for three months. It stopped tasting of anything two months back.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "그럼 왜 물고 있어요?",
+      "en": "Then why smoke it?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「손이 심심해서요. 사람이 안 아프고 안 배고프면, 남는 건 손이에요.」",
+    "en": "\"Gives my hands something to do. When nothing hurts and you're never hungry, hands are what you've got left.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

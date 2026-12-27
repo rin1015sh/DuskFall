@@ -1,0 +1,102 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_porter",
+ "speaker": {
+  "ko": "문 닫아 주는 앤",
+  "en": "Ann, Who Shuts Doors"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「발 닦고 들어와요. 아니, 우리 집 말고, 앞으로 남의 집 들어갈 때요. 나올 때 문도 닫고. 바람 들어가면 먼지가 앉아서 내가 또 닦아야 돼요.」",
+    "en": "\"Wipe your feet. Not here, I mean when you go in other people's houses. And shut the door after you. The dust gets in, and then I'm the one who has to clean them again.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "굳은 사람들을 닦아 줘요?",
+      "en": "You clean them?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "혼자서 그 많은 집을요?",
+      "en": "All those houses, alone?"
+     },
+     "goto": "q1"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「얼굴만요. 눈을 뜨고 있잖아요. 먼지 앉으면 따갑지.」",
+    "en": "\"Just the faces. Their eyes are open, aren't they. Dust stings.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "혼자서 그 많은 집을요?",
+      "en": "All those houses, alone?"
+     },
+     "goto": "q1"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "text": {
+    "ko": "「하루에 네 집. 아흐레면 한 바퀴예요. 한 바퀴 돌면 첫 집에 또 먼지가 있고. 사는 게 원래 그런 거지, 뭐.」",
+    "en": "\"Four a day. Nine days to get around them all. Then the first one's dusty again. That's just what living is, isn't it.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "굳은 사람들을 닦아 줘요?",
+      "en": "You clean them?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

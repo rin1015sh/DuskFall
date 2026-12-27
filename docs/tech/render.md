@@ -232,3 +232,9 @@
 - 큰 볼거리 march_mesh의 `curtain`은 `flip`이면 너머가 서쪽이다(먹힌 바르탄).
 
 - **눈·얼음 땅(2026-12-26)**: 바닥 `ground_snow`·`ground_ice`는 먹선 재질 snow·ice(tools/art/make_ink_textures.py)로 칠한다. 어우러짐 순서는 얼음 5.5 < 눈 6.5(눈이 얼음 위로 번진다). `art.wall_cover: "snow"` = 바위 벽 윗면을 그 재질로 덮는다(눈 덮인 숲 둘레). 그림 사람(figures) `ice: true` = 얼음 속 푸른 사람. **`amber`는 기본이 참이라 멈추지 않은 사람 그림에는 `amber: false`를 적는다.**
+
+## 성벽·비스듬한 집 (2026-12-27)
+
+- **성벽**: 맵 층 `"type": "rampart"`(points·h·towers·stairs·plain). 칸은 `scripts/rules/rampart_cells.gd`, 그림은 `scenes/battle/ramparts.gd` — 성가퀴·걷는 길·총안·둥근 탑/네모 탑(지붕 선택)·계단. 어느 각도로든 돈다.
+- **비스듬한 집**: 집 `shape {"type": "rect", "at", "w", "d", "turn": 도, "door"}`(`building_shape.gd`). turn > 0이면 동쪽 끝이 남쪽으로 내려온다. 지붕(`building_roofs.gd`)·꾸밈(`building_dress.gd`)·마루 무늬(`ruin_terrain.gdshader` uv_turn)가 함께 돈다. 가구는 소품 끝의 `{"dx", "dy", "rot"}`로 칸에서 벗어나 벽을 따른다. ±14도까지 확인했다.
+- 집 위를 지나는 발판(decks)은 `roof_of`에 밑의 집 id를 모두 적는다 — 그 집에 들어가면 비켜 준다.

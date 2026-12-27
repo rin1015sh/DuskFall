@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_returned_b",
+ "speaker": {
+  "ko": "돌아온 사람",
+  "en": "One Who Came Back"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「내 손 좀 봐요. 주름이 이만큼 늘었어요. 나는 이거 안 살았는데 손은 살았나 봐.」",
+    "en": "\"Look at my hands. All these lines. I didn't live them, but it seems my hands did.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "억울하겠어요.",
+      "en": "That must sting."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「억울하죠. 억울한데, 오늘 해 지는 건 내가 볼 거예요. 처음부터 끝까지 다.」",
+    "en": "\"It does. It does, but tonight's sunset is mine. I'm watching the whole thing, start to finish.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

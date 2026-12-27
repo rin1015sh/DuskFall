@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_pilgrim_d",
+ "speaker": {
+  "ko": "병든 순례자",
+  "en": "Sick Pilgrim"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「다리에 감각이 없어진 지 두 달이에요. 좋은 점도 있어요. 모기가 물어도 몰라요. 아, 웃으셔도 돼요. 저 웃기려고 한 거예요.」",
+    "en": "\"Can't feel my legs, two months now. There's a good side. The mosquitoes can help themselves. Oh, you can laugh. I was trying to be funny.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(웃는다)",
+      "en": "(Laugh)"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「[smile]됐다. 오늘 한 명. 어제는 셋이었는데 수사님이 두 번 웃은 거라서 둘로 쳐요.[/smile]」",
+    "en": "\"[smile]There. One today. Yesterday was three, but one brother laughed twice, so I call it two.[/smile]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

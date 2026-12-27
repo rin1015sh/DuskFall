@@ -3,6 +3,7 @@ extends RefCounted
 ## battle_scene.gd에서 떼어 냄(2026-12-12) — 씬 상태는 s(BattleScene)에 있다.
 
 const Pickpocket := preload("res://scripts/rules/pickpocket.gd")
+const Figures := preload("res://scripts/rules/figures.gd")
 const TalkSpots := preload("res://scripts/rules/talk_spots.gd")
 const Doors := preload("res://scripts/rules/doors.gd")
 const Levers := preload("res://scripts/rules/levers.gd")
@@ -133,6 +134,11 @@ func _explore_action(cell: Vector2i) -> Dictionary:
 	var e := _examine_at(cell)
 	if not e.is_empty():
 		return {"kind": "examine", "examine": e}
+	var fig := Figures.at_cell(s.world, cell)  # 그림으로 선 사람: 살아 있으면 말을 걸고, 굳었으면 들여다본다
+	if fig.has("dialogue"):
+		return {"kind": "speak", "dialogue": str(fig["dialogue"])}
+	if not fig.is_empty() and not Figures.look_of(str(s.world["map_id"]), fig).is_empty():
+		return {"kind": "gaze", "figure": fig}
 	return {"kind": "move"}
 
 
@@ -190,6 +196,8 @@ func _explore_preview(cell: Vector2i) -> Dictionary:
 			lines.append(UiText.t("pick_hint"))
 		"speak":
 			lines.append(UiText.t("talk") % UiText.name_of(RulesDB.get_entry("dialogue", a["dialogue"])["speaker"]))
+		"gaze":
+			lines.append(UiText.t("gaze"))
 		"swap":
 			lines.append(UiText.t("swap") % [s.selected.label(), a["creature"].label()])
 		"lock":
@@ -328,6 +336,9 @@ func _explore_execute(cell: Vector2i) -> void:
 		"speak":
 			if _approach(cell):
 				s.dialog_ui._open_dialogue(a["dialogue"], null)
+		"gaze":
+			if _approach(cell):
+				s.hud.narration.tell(UiText.name_of(Figures.look_of(str(s.world["map_id"]), a["figure"])), "")
 		"swap":
 			var other: Node = a["creature"]
 			if Progression.swap(s.world, s.selected, other):

@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_manor_guard_5",
+ "speaker": {
+  "ko": "바르탄 병사",
+  "en": "Vartan Guard"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「안에 들어가실 거면 신발 터시오. 집사 어른이 바닥을 하루 두 번 닦습니다. 내가 아니라 그 어른 허리가 불쌍해서 하는 말이오.」",
+    "en": "\"Wipe your boots if you're going in. The steward scrubs that floor twice a day. I say it for his back's sake, not mine.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "집사가 직접 닦아요?",
+      "en": "The steward scrubs it himself?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「하녀들을 다 내보냈거든. '이 집에 오래 두면 안 된다'면서. 무슨 뜻이냐고 물었더니 걸레를 하나 주시더군.」",
+    "en": "\"He sent the maids away. 'No one ought to stay long in this house,' he says. I asked what he meant and he handed me a rag.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

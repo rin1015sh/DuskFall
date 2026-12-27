@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_crater_ally",
+ "speaker": {
+  "ko": "재망토 정찰병",
+  "en": "Ashcloak Scout"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「반쪽 해랑 나란히 서 있다니, 스승이 보면 무덤에서 나올 거다. 아, 무덤이 저 안에 있으니까 못 나오겠군. 멈춰 있어서.」",
+    "en": "\"Standing side by side with a half-sun. My old teacher would climb out of the grave. Ah, but it's in there. Stopped. So maybe not.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "앞쪽은 어때?",
+      "en": "What's it like up ahead?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「조용하다. 구덩이 가장자리에서 돌을 던져 봤는데 떨어지는 소리가 아직 안 났다. 점심때 던졌다.」",
+    "en": "\"Quiet. I tossed a stone in from the rim. Haven't heard it land yet. That was at midday.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

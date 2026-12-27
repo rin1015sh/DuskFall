@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_bound_land_b",
+ "speaker": {
+  "ko": "바르탄 사람",
+  "en": "Vartan Villager"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「발밑이 따뜻해요. 만져 봐요. 우리 밭 흙이에요. 자루에 담아 와서 밑에 깔았거든요.」",
+    "en": "\"It's warm underfoot. Feel it. That's soil from our field. We brought it in sacks and spread it.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "왜요?",
+      "en": "What for?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「죽더라도 우리 땅에서 죽으려고요. 우리 어머니 생각이에요. 어머니는 무릎이 아파서 못 오셨지만.」",
+    "en": "\"So if we die, we die on our own ground. My mother's idea. Her knees wouldn't let her come.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

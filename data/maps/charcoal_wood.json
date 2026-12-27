@@ -220,7 +220,7 @@
  ],
  "figures": [
   {
-   "id": "held_0",
+   "id": "held_0", "dialogue": "st_held_a",
    "cell": [109, 12],
    "look": {"skin": "#d8b090", "hair": "#6a3a1e", "tunic": "#a84038", "hair_style": "hair_bob", "body_mul": {"head_r": 1.1}, "weapon": ""},
    "facing": [1, 0],
@@ -230,7 +230,7 @@
    "when": ["!cw_free", "!cw_deal", "!cw_drove", "!dead_cw_captain"]
   },
   {
-   "id": "held_1",
+   "id": "held_1", "dialogue": "st_held_a",
    "cell": [113, 12],
    "look": {"skin": "#c8a080", "hair": "#c8c0b0", "tunic": "#5a7a4a", "hair_style": "hair_short_curly", "body_mul": {"head_r": 1.1}, "weapon": ""},
    "facing": [1, 0],
@@ -240,7 +240,7 @@
    "when": ["!cw_free", "!cw_deal", "!cw_drove", "!dead_cw_captain"]
   },
   {
-   "id": "held_2",
+   "id": "held_2", "dialogue": "st_held_b",
    "cell": [115, 8],
    "look": {"skin": "#a87850", "hair": "#8a8074", "tunic": "#8a5a3a"},
    "facing": [1, 0],
@@ -249,7 +249,7 @@
    "when": ["!cw_free", "!cw_deal", "!cw_drove", "!dead_cw_captain"]
   },
   {
-   "id": "held_3",
+   "id": "held_3", "dialogue": "st_held_b",
    "cell": [112, 6],
    "look": {"skin": "#d8b090", "hair": "#2e241c", "tunic": "#b8564a"},
    "facing": [1, 0],
@@ -258,7 +258,7 @@
    "when": ["!cw_free", "!cw_deal", "!cw_drove", "!dead_cw_captain"]
   },
   {
-   "id": "back_0",
+   "id": "back_0", "dialogue": "st_back_a",
    "cell": [33, 33],
    "look": {"skin": "#d8b090", "hair": "#6a3a1e", "tunic": "#a84038", "hair_style": "hair_bob", "body_mul": {"head_r": 1.1}, "weapon": ""},
    "facing": [-1, 0],
@@ -268,7 +268,7 @@
    "when": ["cw_free|cw_deal|cw_drove|dead_cw_captain"]
   },
   {
-   "id": "back_1",
+   "id": "back_1", "dialogue": "st_back_a",
    "cell": [34, 32],
    "look": {"skin": "#c8a080", "hair": "#c8c0b0", "tunic": "#5a7a4a", "hair_style": "hair_short_curly", "body_mul": {"head_r": 1.1}, "weapon": ""},
    "facing": [-1, 0],
@@ -278,7 +278,7 @@
    "when": ["cw_free|cw_deal|cw_drove|dead_cw_captain"]
   },
   {
-   "id": "back_2",
+   "id": "back_2", "dialogue": "st_back_b",
    "cell": [26, 34],
    "look": {"skin": "#c8a080", "hair": "#5a3a24", "tunic": "#6a5a9a"},
    "facing": [-1, 0],

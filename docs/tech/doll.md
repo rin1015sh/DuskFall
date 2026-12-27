@@ -104,6 +104,9 @@
 
 ## 대화 몸짓·만지는 동작·생활 동작 (2026-12-25)
 
+- **일상 동작(2026-12-27)**: `tools/life_motions.py`가 39개 동작을 body_templates.json `chore_*`와 `walk_carry`에 굽는다(손으로 고치지 않는다). 손에 드는 것은 `scenes/battle/doll_tools.gd`(`BY_ACT` — 동작 → 도구).
+  누가 무엇을 하나는 `data/content/idle_sets.json`(위에서부터 처음 맞는 묶음 — who 글롭/monsters). `scenes/battle/idle_life.gd`가 화면 근처 중립 인물에게 한 사람당 4가지를 골라 돌린다(한꺼번에 최대 7명). 캡처는 `--life=1`, 동작 시트는 `tools/doll_sheet.gd --tool=1`.
+
 - 대화 몸짓 여덟: 대화 노드 `pose`가 말하는 사람의 인형에 잠깐 얹힌다. 장치·자물쇠·상자·시체를 만질 때도 저마다 동작이 있다.
 - 마을 사람의 일감 동작 `chore_*`는 `tools/base_motions.py`가 만든다(때 맞춰 부르는 쪽은 scenes/battle/town_life.gd, 데이터 chores.json).
 

@@ -277,6 +277,7 @@ func build(g: Node, sorted_layer: Node3D, map_data: Dictionary = {}) -> void:
 	if ruin_t != null:
 		if bld_b != null:
 			bld_b.build(self)
+		TerrainRuin.Ramparts.new(self).build(self)
 		RuinCrags.new(self).build(self)  # 바위 봉우리·물레
 		VoidSky.build(self)
 		SetPieces.new(self).build(self)  # 유적 건축(art.ruin_build — 다리 칸 판 높이도 여기서)

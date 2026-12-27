@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_praying_warden_a",
+ "speaker": {
+  "ko": "경비 수사",
+  "en": "Warden Brother"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「…지금은 교대 시간입니다. 기도하는 척하면서 쉬고 있습니다. 여신님도 아십니다.」",
+    "en": "\"...I'm off duty. I'm resting and pretending to pray. The goddess knows.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "척만 해요?",
+      "en": "Only pretending?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「하다 보면 진짜로 하게 됩니다. 그게 문제지요. 쉬지를 못해요.」",
+    "en": "\"You start out pretending and end up doing it. That's the trouble. I never get any rest.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

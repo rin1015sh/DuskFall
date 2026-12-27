@@ -1,0 +1,102 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_namer",
+ "speaker": {
+  "ko": "이름을 적는 도렌",
+  "en": "Doren, Who Writes Names"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "노인이 무릎에 판자를 얹고 굳은 신하들의 이름을 적고 있습니다. 「저 양반은 콧대로 알았고, 저 부인은 반지로 알았소. 저기 저 젊은이가 문제요. 아무 특징이 없어.」",
+    "en": "An old man with a board on his knees is writing down the courtiers' names. \"That gentleman I knew by the nose, and the lady by her ring. It's the young one there that has me stuck. Nothing to go by.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "왜 적고 있어요?",
+      "en": "Why write them down?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "본인 이름도 적었어요?",
+      "en": "Did you write your own?"
+     },
+     "goto": "q1"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「해가 지면 다들 한꺼번에 깨거나, 한꺼번에 죽거나 할 거 아니오. 어느 쪽이든 부를 이름은 있어야지.」",
+    "en": "\"When the sun goes down, they'll all wake at once or they'll all die at once. Either way, someone will need to know what to call them.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "본인 이름도 적었어요?",
+      "en": "Did you write your own?"
+     },
+     "goto": "q1"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "text": {
+    "ko": "노인이 첫 장을 넘겨 보여 줍니다. 맨 윗줄에 이미 적혀 있습니다. 「급한 순서대로 적었소.」",
+    "en": "The old man turns back to the first page. It's already there, at the top. \"I took them in order of urgency.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "왜 적고 있어요?",
+      "en": "Why write them down?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

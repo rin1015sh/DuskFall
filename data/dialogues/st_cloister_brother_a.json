@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_cloister_brother_a",
+ "speaker": {
+  "ko": "경비 수사",
+  "en": "Warden Brother"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「창은 장식입니다. 끝이 뭉툭하지요. 보시겠습니까? …보여 드리면 안 된다고 했는데, 방금 보여 드렸군요.」",
+    "en": "\"The spear's for show. The point's blunt. Care to see? ...I was told not to show people. And now I have.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "비밀 지킬게요.",
+      "en": "I won't tell."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「감사합니다. 옆의 분 창은 진짜입니다. 이것도 말하면 안 되는 거였습니다.」",
+    "en": "\"Thank you. His is a real one, over there. I wasn't supposed to say that either.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

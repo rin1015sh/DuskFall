@@ -372,8 +372,8 @@ func _talker_of(o: Node) -> Node:
 	for c: Node in world["grid"].creatures():
 		if c.dead or not c.has_meta("dialogue") or c.get_meta("dialogue_done", false):
 			continue
-		if c == o or (o.faction != "" and c.faction == o.faction):
-			return c
+		if (c == o or (o.faction != "" and c.faction == o.faction)) and not RulesDB.get_entry("dialogue", str(c.get_meta("dialogue"))).get("small", false):
+			return c  # 잡담(small)은 싸움을 말리지 못한다
 	return null
 
 

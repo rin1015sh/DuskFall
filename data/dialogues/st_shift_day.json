@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_shift_day",
+ "speaker": {
+  "ko": "낮에 자는 로브",
+  "en": "Rob, Who Sleeps Days"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "침대 반쪽에 걸터앉은 남자가 하품을 합니다. 「조용히요. 아니, 나 말고. 이 방에 밤 사람이 또 살아요. 얼굴은 못 봤어요. 내가 나가면 들어오니까.」",
+    "en": "A man sitting on half a bed yawns. \"Quiet, please. Not on my account. There's a night person living here too. We've never met. I go out and they come in.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "어떤 사람 같아요?",
+      "en": "What are they like?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「코를 풀면 종이를 접어서 버리고, 사탕을 놔두면 꼭 껍질을 돌려줘요. 접은 껍질이 새 모양이에요. [smile]벌써 스물일곱 마리.[/smile]」",
+    "en": "\"They fold the paper after they blow their nose. If I leave a sweet, they give me back the wrapper, folded into a bird. [smile]I've got twenty-seven of them.[/smile]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

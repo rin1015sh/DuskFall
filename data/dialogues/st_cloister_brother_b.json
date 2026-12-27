@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_cloister_brother_b",
+ "speaker": {
+  "ko": "경비 수사",
+  "en": "Warden Brother"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「순례자분들은 줄이 길어도 화를 안 내십니다. 화낼 기운이 없으신 거지요. 저는 그게 매번 고맙고, 매번 싫습니다.」",
+    "en": "\"The pilgrims never get angry, however long the line. They haven't the strength for it. Every time I'm grateful, and every time I hate it.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "더 들여보내면 안 돼요?",
+      "en": "Can't you let more in?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「침상이 다 찼습니다. 비려면 누가 일어나야 하는데… 여기서는 아무도 안 일어나십니다.」",
+    "en": "\"The beds are full. For one to free up, someone has to get out of it. No one here gets up.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

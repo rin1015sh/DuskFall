@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_square_mage_a",
+ "speaker": {
+  "ko": "황혼 물든 마법사",
+  "en": "Dusk-Stained Mage"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「말 걸지 마시오. 세는 중이오. …아. 됐소. 어차피 틀렸소. 굳은 사람 수를 세는데 자꾸 나를 넣게 되는군.」",
+    "en": "\"Don't speak to me, I'm counting. ...Ah, never mind. I had it wrong anyway. I'm counting the ones who've set, and I keep putting myself in.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "몇 명이에요?",
+      "en": "How many?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「이 광장에만 쉰아홉. 나를 넣으면 예순.」",
+    "en": "\"Fifty-nine in this square alone. Sixty with me.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

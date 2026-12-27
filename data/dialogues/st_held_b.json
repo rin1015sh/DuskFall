@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_held_b",
+ "speaker": {
+  "ko": "붙들린 숯쟁이",
+  "en": "Held Charcoal Burner"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「가마에 불을 넣으라면 넣고, 빼라면 빼요. 때리지는 않더군요. 밤이면 대장이 나와서 우리 잠자리 불씨를 봐 주고 가요. 이상한 놈들이에요.」",
+    "en": "\"They say light the kiln, I light it. They say draw it, I draw it. They don't beat us. At night the captain comes by and sees to the embers by our beds. Strange lot.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "숯을 어디다 쓴대요?",
+      "en": "What's the charcoal for?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「안 알려 줘요. 물으면 다들 북쪽을 봐요. 한꺼번에요.」",
+    "en": "\"They won't say. Ask, and they all look north. All at once.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

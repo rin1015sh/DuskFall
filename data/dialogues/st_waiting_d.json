@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_waiting_d",
+ "speaker": {
+  "ko": "번호표를 쥔 사람",
+  "en": "One Holding a Number"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "옆 사람에게 기대 졸던 노인이 눈을 뜹니다. 「해가 떴나?」 당신이 고개를 젓자 도로 기댑니다. 「그럼 깨우지 말게.」",
+    "en": "An old man dozing against his neighbor opens one eye. \"Sun up yet?\" You shake your head, and he leans back again. \"Then let me be.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "언제부터 기다렸어요?",
+      "en": "How long have you waited?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「이 친구 어깨가 배길 만큼.」 옆 사람이 「사 년요」 하고 대신 대답합니다. 어깨는 빼지 않습니다.",
+    "en": "\"Long enough to wear a dent in this fellow's shoulder.\" \"Four years,\" the neighbor answers for him, and leaves the shoulder where it is."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

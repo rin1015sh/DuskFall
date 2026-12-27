@@ -38,6 +38,7 @@ extends RefCounted
 const MapStamps := preload("res://scripts/rules/map_stamps.gd")
 const MapTerrain := preload("res://scripts/rules/map_terrain.gd")
 const HousePlans := preload("res://scripts/rules/house_plans.gd")
+const RampartCells := preload("res://scripts/rules/rampart_cells.gd")
 const LIGHT := {"bright": 2, "dim": 1, "dark": 0}
 const DEFAULT_MATERIAL := "stone"
 
@@ -98,6 +99,8 @@ static func _bake(map: Dictionary, presets: Dictionary) -> Dictionary:
 				_layer_path(t, layer, li, true)
 			"wall":
 				_layer_wall(t, layer, li)
+			"rampart":
+				RampartCells.apply(t, layer)
 			"stamp":
 				_apply_stamps(t, {"stamps": [layer]}, presets, true)
 			"flags":

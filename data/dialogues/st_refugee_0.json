@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_refugee_0",
+ "speaker": {
+  "ko": "피난민",
+  "en": "Refugee"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「솥 안 보지 마요. 물이에요. 끓는 소리라도 나면 애들이 잠을 자서.」",
+    "en": "\"Don't look in the pot. It's water. The little ones sleep if they can hear something boiling.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "뭘 넣을 예정이었어요?",
+      "en": "What was going in it?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「순무요. 어제까진 있었는데 옆 천막 애가 울길래. …저도 웃겨요. 우리 애는 안 울었거든요. 참더라고요.」",
+    "en": "\"Turnips. I had some yesterday, then the child in the next tent started crying. ...It's funny. Mine didn't cry. Mine held it in.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

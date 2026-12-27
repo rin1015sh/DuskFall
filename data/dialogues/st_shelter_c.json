@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_shelter_c",
+ "speaker": {
+  "ko": "저녁의 집 수사",
+  "en": "Brother of Evening"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「[whisper]시트를 갈아야 하는데, 더러워지질 않습니다. 이 일을 배울 때 어머니가 그러셨어요. 때 묻는 게 사는 거라고.[/whisper]」",
+    "en": "\"[whisper]I ought to change the sheets, but they never get dirty. When I was learning the work, my mother used to say dirt means someone's living.[/whisper]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "그래도 가는 거예요?",
+      "en": "And you change them anyway?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「[whisper]매일이요. 한 번은 제가 일부러 차를 쏟았습니다. 빨래를 하고 싶어서요.[/whisper]」",
+    "en": "\"[whisper]Every day. Once I spilled tea on purpose. I wanted something to wash.[/whisper]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

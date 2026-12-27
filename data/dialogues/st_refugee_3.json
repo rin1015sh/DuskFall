@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_refugee_3",
+ "speaker": {
+  "ko": "피난민",
+  "en": "Refugee"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「저 언덕 너머 노란 거, 저거 밀밭 아니에요. 사람들이 자꾸 밀밭이라고 해서 하는 말인데, 아니에요.」",
+    "en": "\"That yellow past the hill isn't wheat. People keep calling it wheat, so I keep telling them. It isn't.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "그럼 뭐예요?",
+      "en": "What is it, then?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「우리 밭이었어요. 지금은 해 지는 색이고요. 아침마다 울타리 말뚝을 세요. 그제 스물, 어제 열여덟.」",
+    "en": "\"It was our field. Now it's the color of the sun going down. I count the fence posts every morning. Twenty, the day before yesterday. Eighteen yesterday.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

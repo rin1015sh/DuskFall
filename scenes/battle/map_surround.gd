@@ -452,7 +452,8 @@ func _build_ruin_decor(mul: float = 1.0, wild: bool = true) -> void:
 	for r: Array in mv.art().get("clean_walls", []):
 		clean.append(Rect2i(int(r[0]), int(r[1]), int(r[2]) - int(r[0]) + 1, int(r[3]) - int(r[1]) + 1))
 	for c: Vector2i in mv.grid.all_cells():
-		if not mv.grid.has_flag(c, "wall") or mv._veil.has(c) or (mv.bld_b != null and mv.bld_b.owns(c)) or clean.any(func(r: Rect2i) -> bool: return r.has_point(c)) or Cave.at(mv, c + Vector2i.DOWN):
+		if not mv.grid.has_flag(c, "wall") or mv._veil.has(c) or (mv.bld_b != null and mv.bld_b.owns(c)) or clean.any(func(r: Rect2i) -> bool: return r.has_point(c)) or Cave.at(mv, c + Vector2i.DOWN) \
+				or mv.ruin_t != null and mv.ruin_t._under.has(c):  # 성벽(ramparts.gd)은 제 꾸밈이 있다
 			continue
 		var south := c + Vector2i.DOWN
 		var open_south: bool = mv.grid.in_bounds(south) and not mv.grid.has_flag(south, "wall")

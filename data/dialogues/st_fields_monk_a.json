@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_fields_monk_a",
+ "speaker": {
+  "ko": "저녁의 집 수사",
+  "en": "Brother of Evening"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「바르탄에서 오신 분들은 어제 들어가셨습니다. 다들 신발을 가지런히 벗어 두셨어요. 벗을 필요 없다고 말씀드렸는데도요.」",
+    "en": "\"The people from Vartan went in yesterday. They took their shoes off and lined them up. I told them there was no need.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "신발은 어디 있어요?",
+      "en": "Where are the shoes?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「제가 닦고 있습니다. 나오실 때 신으셔야 하니까요. …나오신 분은 아직 없지만요.」",
+    "en": "\"I'm polishing them. They'll want them when they come out. ...No one has yet.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_shelter_a",
+ "speaker": {
+  "ko": "저녁의 집 수사",
+  "en": "Brother of Evening"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「[whisper]목소리를 낮춰 주세요. 깨지는 않으시지만, 저희가 그렇게 하기로 했습니다.[/whisper]」",
+    "en": "\"[whisper]Please keep your voice down. They won't wake. It's just something we've agreed on.[/whisper]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "하루에 뭘 해요?",
+      "en": "What do you do all day?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「[whisper]손톱을 깎아 드립니다. 안 자라니까 깎을 게 없는데, 손을 잡고 있으면 덜 미안해서요.[/whisper]」",
+    "en": "\"[whisper]I trim their nails. They don't grow, so there's nothing to trim. But holding their hands, I feel less sorry.[/whisper]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

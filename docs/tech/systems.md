@@ -205,6 +205,9 @@
 - 보기: `--map=test_arena --monster=<id> --combat --do=omen:<id>@0,0`(id 뒤 `!` = 떨어지는 것까지). 시험 tests/test_boss.gd. 난이도는 `tools/sim_battle.gd`의 그 조우로 잰다(사람 모형도 붉은 칸을 비킨다).
 
 ## 살아 있는 세계 (2026-12-25 — 결정 rules/changes/2·3·5)
+
+- **말 걸기는 모두에게(2026-12-27)**: 잡담은 `tools/story/smalltalk/*.py`에 쓰고 `python3 tools/story/small_talk.py`로 `data/dialogues/st_*.json`과 맵의 `dialogue`에 넣는다. 잡담 대화는 `small: true` — 들켰을 때 싸움 대신 열리지 않는다(`exploration._talker_of`).
+  맵 `figures`도 `dialogue`를 가질 수 있다(산 사람). 굳은 사람은 `data/content/figure_looks.json`의 한 줄이 나온다(`figures.gd look_of`). tests/test_small_talk.gd가 새 맵까지 점검한다.
 - **대화 조건** `talk_tokens.gd`: `class: species: item: regard: fond: kin: wanted:` 같은 말머리. 자리에 붙은 말(시체·짐승)은 `talk_spots.gd` — 대화 데이터 `on_spot`.
 - **호감도** `favor.gd`: `world["favor"]`(−100~100). 들어오는 길 셋 — 대화 선택지 `marks`·`favor`(Favor.hear, 같은 말은 `favor_said`로 한 번), 사건(Deeds.mark → deeds.json `size`·`favor`), 대화 효과 `favor {who, add}`. 바뀌면 `EventBus.on_regard(동료, 바뀐 점수)`. 조건 토큰 `favor:tis_40`.
   따지기·떠나기는 대화 `favor_<동료>` 하나에 세 노드(`starts`로 고름), `StoryNext.check`가 이야기 장면이 없을 때 연다. 깃발 `favor_<동료>_1~3`, 떠나면 `<동료>_walked_out`. 옛 저장은 장부에서 옮긴다(from_ledger).

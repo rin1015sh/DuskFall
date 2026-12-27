@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_back_a",
+ "speaker": {
+  "ko": "숯골 사람",
+  "en": "Charcoal Folk"
+ },
+ "attitude": "friendly",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「[smile]우리 집 침대가 줄었어요! 엄마는 제가 큰 거래요. 근데 거기 며칠밖에 안 있었거든요?[/smile]」",
+    "en": "\"[smile]My bed's got smaller! Mum says I've grown. But I was only gone a few days![/smile]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "며칠이면 클 수도 있지.",
+      "en": "You can grow in a few days."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「그쵸? 밥을 많이 먹어서 그래요. [whisper]오우거 등에도 타 봤어요.[/whisper]」",
+    "en": "\"Right? It's all the food. [whisper]I rode on the ogre, too.[/whisper]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

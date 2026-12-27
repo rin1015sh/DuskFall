@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_stillvale_2",
+ "speaker": {
+  "ko": "고요골 사람",
+  "en": "Stillvale Villager"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「우리 애가 여섯 살이에요. 작년에도 여섯 살이었고요. 신발값이 안 들어서 좋아요. 좋죠. 좋은 거죠?」",
+    "en": "\"My boy's six. He was six last year too. It saves on shoes. That's good. It is good, isn't it?\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "애한테 물어봤어요?",
+      "en": "Have you asked him?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「…일곱 살 되면 말을 태워 준다고 했거든요. 요즘은 말 얘기를 안 해요. 저도 안 꺼내고요.」",
+    "en": "\"...I promised him a ride on a horse when he turned seven. He doesn't bring it up anymore. Neither do I.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

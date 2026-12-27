@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_returned_a",
+ "speaker": {
+  "ko": "돌아온 사람",
+  "en": "One Who Came Back"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「여기 분수 옆에 국수 가게 있지 않았어요? 내가 거기 외상이 있는데. …십 년 됐다고요? 그럼 이자가 얼마야.」",
+    "en": "\"Wasn't there a noodle shop by the fountain? I've a tab there. ...Ten years ago? Then what's the interest come to?\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "안 갚아도 될 것 같은데요.",
+      "en": "I don't think you owe it anymore."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「갚아야죠. 그래야 내가 거기서 먹었다는 게 남잖아요.」",
+    "en": "\"I'll pay it. Otherwise, how will anyone know I ate there?\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

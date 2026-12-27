@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_held_a",
+ "speaker": {
+  "ko": "붙들린 숯쟁이",
+  "en": "Held Charcoal Burner"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "아이가 숯검정 묻은 손으로 제 코를 문질러 콧수염을 하나 더 그립니다. 「여기 밥은 많이 줘요. 엄마 밥보다 많아요. 엄마한텐 말하지 마요.」",
+    "en": "A child with sooty hands rubs its nose and adds another mustache. \"They give you lots to eat here. More than Mum does. Don't tell her.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "집에 가고 싶어?",
+      "en": "Do you want to go home?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「네.」 대답이 밥 얘기보다 훨씬 빠릅니다.",
+    "en": "\"Yes.\" That came a good deal quicker than the part about the food."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

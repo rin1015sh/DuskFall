@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_gob_kid_b",
+ "speaker": {
+  "ko": "고블린 아이",
+  "en": "Goblin Child"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「너 손 까매? 안 까매? 까만 손은 아빠야. 근데 얼굴은 나도 까먹었어.」",
+    "en": "\"Are your hands black? No? Black hands is Dad. I forgot the face part, though.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "아빠가 곧 올 거야.",
+      "en": "He'll come soon."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「할매도 그래. 할매는 '곧'이 몇 밤인지는 안 알려 줘.」",
+    "en": "\"That's what Granny says. She never says how many sleeps 'soon' is.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

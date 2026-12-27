@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_praying_warden_b",
+ "speaker": {
+  "ko": "경비 수사",
+  "en": "Warden Brother"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「어젯밤 담을 넘은 사람이 있다고 해서 다들 여기 모여 빌고 있습니다. 누군지 잡히면 큰일이라고. …그분이요. 저희 말고요.」",
+    "en": "\"They say someone came over the wall last night, so we've all gathered to pray. It'll go badly if they're caught. ...For them, I mean. Not us.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "그 사람 편을 드네요?",
+      "en": "You're on their side?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「담 안에서 밖으로 넘은 줄 알았거든요. 안으로 넘었다더군요. 그건 좀 이상한 분입니다.」",
+    "en": "\"I'd assumed they went out. It turns out they came in. Now that's an odd one.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

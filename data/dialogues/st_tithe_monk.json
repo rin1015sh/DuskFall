@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_tithe_monk",
+ "speaker": {
+  "ko": "저녁의 집 수사",
+  "en": "Brother of Evening"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「열두 분입니다. 명부에는 열 분으로 적혀 있고요. 둘이 남는데, 아무도 돌아가겠다고 하질 않습니다. 줄 끝에 계신 분들이 부부라서요.」",
+    "en": "\"Twelve. The roll says ten. That leaves two over, and no one will say they'll go back. The last two in line are married, you see.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "다 돌려보내면 되잖아요.",
+      "en": "You could send them all back."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "수사가 명부를 덮었다가 다시 펼칩니다. 「[sad]…저도 처음 해에는 그 말을 했습니다.[/sad]」",
+    "en": "The brother shuts the roll, then opens it again. \"[sad]...My first year, I said the same thing.[/sad]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

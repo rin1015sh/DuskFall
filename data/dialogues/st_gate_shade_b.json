@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_gate_shade_b",
+ "speaker": {
+  "ko": "긴 그림자",
+  "en": "Long Shadow"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "그림자가 벽에 붙은 제 몸을 손끝으로 더듬고 있습니다. 무언가를 찾는 모양입니다. 「[wave]…내 발… 여기 있었는데…[/wave]」",
+    "en": "The shadow is feeling along the wall where its own body lies, looking for something. \"[wave]...My feet... they were here...[/wave]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(등불을 조금 옆으로 비춘다)",
+      "en": "(Tilt your light a little)"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(천천히 물러난다)",
+      "en": "(Back away slowly)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "빛이 옮겨 가자 벽 아래로 두 발의 그림자가 길게 생깁니다. 「[wave]…아. 있다.[/wave]」 그림자가 발을 한 번 굴러 봅니다. 소리는 나지 않습니다.",
+    "en": "As the light shifts, two feet stretch out along the foot of the wall. \"[wave]...Ah. There.[/wave]\" The shadow stamps once. It makes no sound."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(천천히 물러난다)",
+      "en": "(Back away slowly)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

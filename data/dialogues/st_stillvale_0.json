@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_stillvale_0",
+ "speaker": {
+  "ko": "고요골 사람",
+  "en": "Stillvale Villager"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「[smile]날이 참 좋죠. 어제도 좋았고요. 어제가 언제였더라. 아무튼 좋았어요.[/smile]」",
+    "en": "\"[smile]Lovely day. Yesterday was lovely too. When was yesterday, now? Well, it was lovely.[/smile]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "여기서 얼마나 살았어요?",
+      "en": "How long have you lived here?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「빵이 세 번 구워질 동안요. 큰 빵으로요.」 여자는 농담을 한 얼굴이 아닙니다.",
+    "en": "\"Three bakings of bread. The big loaves.\" She doesn't look like she's joking."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

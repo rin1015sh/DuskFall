@@ -83,6 +83,8 @@ func _build_props() -> void:
 		node.position.y += mv_by.z
 		if mv_by.z != 0.0 and node.has_node("CastShadow"):
 			node.get_node("CastShadow").free()  # 상 위 물건 그림자가 허공에 뜨지 않게
+		if p.has("rot"):  # 비스듬한 집의 깔개
+			node.transform.basis = Basis(Vector3.UP, -deg_to_rad(float(p["rot"]))) * node.transform.basis
 		mv.sorted.add_child(node)
 		_lay_on_ground(node)
 		if float(p.get("dy", 0.0)) >= -30.0 and mv_by.z == 0.0:

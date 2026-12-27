@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_manor_guard_3",
+ "speaker": {
+  "ko": "바르탄 병사",
+  "en": "Vartan Guard"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「담 너머를 보고 있으라고 해서 보고 있소. 담 너머는 풀밭이오. 어제도 풀밭이었고.」",
+    "en": "\"They told me to watch over the wall, so I'm watching. It's a field. It was a field yesterday.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "뭐가 올까 봐요?",
+      "en": "What are they afraid of?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「저녁이지, 뭐겠소. 형님 말로는 밭이 노래지면 뛰라는데, 뛰면 어디로 뛰라는 말은 안 해 줬소.」",
+    "en": "\"The evening, what else. My brother says when the grass goes yellow, run. He didn't say where to.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_back_b",
+ "speaker": {
+  "ko": "숯골 사람",
+  "en": "Charcoal Folk"
+ },
+ "attitude": "friendly",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「돌아와서 제일 먼저 한 일이 뭔지 알아요? 가마에 불 넣었어요. 습관이 무섭죠. 앉아서 한참 웃었네.」",
+    "en": "\"Know the first thing I did when I got back? Lit the kiln. Habit's a terrible thing. I sat down and laughed myself silly.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "푹 쉬어요.",
+      "en": "Get some rest."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「쉬는 게 이거예요. 우리 불은, 내가 끄고 싶을 때 끄거든요.」",
+    "en": "\"This is me resting. It's our fire. I put it out when I feel like it.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

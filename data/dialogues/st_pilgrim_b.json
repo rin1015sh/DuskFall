@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_pilgrim_b",
+ "speaker": {
+  "ko": "병든 순례자",
+  "en": "Sick Pilgrim"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「[tired]우리 아들이 업고 왔어요. 저기, 말한테 물 주는 애. 쟤는 내가 자는 줄 알고 자꾸 울어.[/tired]」",
+    "en": "\"[tired]My son carried me here on his back. That one, watering the horse. He thinks I'm asleep, so he keeps crying.[/tired]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "안 잔다고 말해 줘요.",
+      "en": "Tell him you're awake."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「그럼 참잖아요. 울게 둬야지. 애 때도 실컷 울고 나면 밥을 먹었어요.」",
+    "en": "\"Then he'd hold it in. Let him cry. When he was small he'd always eat after a good cry.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

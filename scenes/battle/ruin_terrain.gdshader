@@ -11,6 +11,7 @@ render_mode unshaded, cull_disabled;
 uniform sampler2D tex : source_color, filter_nearest, repeat_enable;
 uniform float tex_units = 2.0;
 uniform int uv_mode = 0;          // 0 = 세계 좌표 삼면 투영, 1 = 그물 UV(담쟁이 판)
+uniform vec2 uv_turn = vec2(0.0);  // 비스듬한 집 바닥: (cos, sin) — 널·판석을 집 각도로 돌린다(0 = 안 돌림)
 uniform bool edge_blend = false;
 uniform bool tuft_edge = false;  // 먹선 화풍: 경계를 세로 풀잎 모양으로 자르고 바로 안쪽에 풀 그늘 1~3도트
 uniform bool stone_cut = false;
@@ -145,6 +146,7 @@ void fragment() {
 	// 바닥 32도트가 25줄, 벽 32도트가 20줄로 줄며 줄이 빠지고 겹쳐(같은 1도트가 1~3화소) 무늬가 들쭉날쭉했다.
 	float sv = dot(wpos, SCR_V);
 	if (uv_mode == 1) uv = UV;
+	else if (uv_turn.x > 0.0) uv = vec2(dot(wpos.xz, uv_turn), dot(wpos.xz, vec2(-uv_turn.y, uv_turn.x)) * 0.780625) / tex_units;
 	else if (an.x > an.z * 2.2 && an.y < 0.55) uv = vec2(wpos.z, sv) / tex_units;  // 동서를 보는 면(거의 옆으로 보임)
 	else uv = vec2(wpos.x, sv) / tex_units;
 	vec4 c = texture(tex, uv);

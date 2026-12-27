@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_settler_b",
+ "speaker": {
+  "ko": "밭에 사는 회색귀",
+  "en": "Greyear Settler"
+ },
+ "attitude": "friendly",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「어제 펠릭이 문 안 잠그고 잤다. 우리 있는데. 할매가 그거 듣고 밤새 문 지켰다. 도둑 올까 봐.」",
+    "en": "\"Felik slept with the door unlocked last night. With us here. Granny heard, and she guarded it all night. In case of thieves.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "도둑이 왔어?",
+      "en": "Did any come?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「너구리. 할매가 이겼다.」",
+    "en": "\"Raccoon. Granny won.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

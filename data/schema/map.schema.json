@@ -73,6 +73,11 @@
             "$comment": "네모가 아닌 꼴(둥근·여덟모·꺾인 집 — scenes/battle/building_shape.gd 머리말, 2026-12-24)",
             "type": "object"
           },
+          "outer": {
+            "$comment": "겉벽 층 [[바닥 높이, 그림 벽 높이]…] — 도면 층수와 다르게(위층은 잠긴 살림집)",
+            "type": "array",
+            "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}
+          },
           "open": {
             "$comment": "벽 없는 집(비계·발판 — 위층 발판만 선다)",
             "type": "boolean"
@@ -1964,9 +1969,17 @@
               "light",
               "mask",
               "scatter",
-              "terrain"
+              "terrain",
+              "rampart"
             ]
           },
+          "h": {"$comment": "rampart(성벽 — scenes/battle/ramparts.gd 머리말): 벽 높이", "type": "number"},
+          "plain": {"type": "boolean"},
+          "towers": {"type": "array", "items": {"type": "object", "required": ["at"], "additionalProperties": false, "properties": {
+            "at": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}, "kind": {"enum": ["round", "square"]}, "r": {"type": "number"},
+            "h": {"type": "number"}, "roof": {"type": "string"}, "rise": {"type": "number"}, "turn": {"type": "number"}}}},
+          "stairs": {"type": "array", "items": {"type": "object", "required": ["at"], "additionalProperties": false, "properties": {
+            "at": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}, "len": {"type": "number"}, "up": {"type": "number"}}}},
           "rows": {"$comment": "mask 글자 그림", "type": "array", "items": {"type": "string"}},
           "legend": {"type": "object"},
           "note_ko": {
@@ -2243,6 +2256,7 @@
         "properties": {
           "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
           "cell": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}},
+          "dialogue": {"$comment": "누르면 여는 대화(살아 있는 사람 — 2026-12-27)", "type": "string"},
           "look": {"$comment": "인형 겉모습(monster art.doll과 같은 키)", "type": "object"},
           "facing": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer"}},
           "size": {"$comment": "키 배율(아이 0.72)", "type": "number", "minimum": 0.3, "maximum": 2},

@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_manor_guard_4",
+ "speaker": {
+  "ko": "바르탄 병사",
+  "en": "Vartan Guard"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「[whisper]쉿. 박새가 투구 걸이에 집을 지었소. 대장이 오면 치우라고 할 텐데, 알이 네 개요.[/whisper]」",
+    "en": "\"[whisper]Shh. There's a titmouse nesting on the helmet rack. The captain will want it gone. But there are four eggs.[/whisper]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "그럼 투구는요?",
+      "en": "And your helmet?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「잃어버렸다고 했소. 벌점 두 개요. 알 네 개에 벌점 두 개면 싸지.」",
+    "en": "\"I said I lost it. Two demerits. Two demerits for four eggs, that's cheap.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

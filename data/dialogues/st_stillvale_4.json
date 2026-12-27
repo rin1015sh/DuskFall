@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_stillvale_4",
+ "speaker": {
+  "ko": "고요골 사람",
+  "en": "Stillvale Villager"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「장작은 많이 패 둘수록 좋죠. 겨울이 올 거니까.」 남자의 등 뒤로 장작이 지붕보다 높이 쌓여 있습니다.",
+    "en": "\"Can't have too much firewood. Winter's coming.\" Behind him the split logs are stacked higher than the roof."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "겨울이 안 오면요?",
+      "en": "What if it doesn't?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "도끼가 한 번 멎습니다. 「…그 말은 우리 집사람한테 하지 말아 주시오. 저건 다 집사람이 세고 있어서.」",
+    "en": "The axe stops, just once. \"...Don't say that to my wife, please. She's the one counting them.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

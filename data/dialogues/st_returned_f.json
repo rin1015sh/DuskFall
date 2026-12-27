@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_returned_f",
+ "speaker": {
+  "ko": "돌아온 사람",
+  "en": "One Who Came Back"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「집에 가는 길을 물었더니 다들 말을 돌려요. 그래서 알았죠, 집이 없구나. 괜찮아요. 길은 있을 거 아니에요.」",
+    "en": "\"I asked the way home and they all changed the subject. So I understood. There's no home. That's all right. The road'll still be there.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "같이 가 줄까요?",
+      "en": "Want company?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「아뇨. 천천히 갈 거라서요. 빨리 가면 빨리 알게 되잖아요.」",
+    "en": "\"No. I'm going to go slowly. Go fast, and I'll find out fast.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

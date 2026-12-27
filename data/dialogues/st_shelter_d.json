@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_shelter_d",
+ "speaker": {
+  "ko": "저녁의 집 수사",
+  "en": "Brother of Evening"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「[whisper]창 쪽 침상은 비워 뒀어요. 제 자리입니다. 언젠가 아프면요. 다들 하나씩 봐 둔 데가 있습니다.[/whisper]」",
+    "en": "\"[whisper]I keep the bed by the window empty. It's mine, for when I fall ill. We've each got one picked out.[/whisper]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "눕고 싶어요?",
+      "en": "Do you want to lie down in it?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「[whisper]어떤 날은요. 그런 날은 부엌에 가서 양파를 깝니다.[/whisper]」",
+    "en": "\"[whisper]Some days. On those days I go to the kitchen and peel onions.[/whisper]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

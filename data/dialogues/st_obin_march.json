@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_obin_march",
+ "speaker": {
+  "ko": "오빈",
+  "en": "Obin"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "오빈이 두 손목을 번갈아 주무르고 있습니다. 쇠고랑 자국이 아직 파랗습니다. 「밖은 바람이 부네요. 당연한 건데. 안에서는 그게 그렇게 생각이 안 나더라고요.」",
+    "en": "Obin is rubbing one wrist, then the other. The marks from the irons are still blue. \"There's wind out here. Of course there is. Down there I couldn't for the life of me remember it.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "몸은 좀 어때요?",
+      "en": "How are you holding up?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「먹고, 자고, 자다 깨요. 깨면 젠트가 옆에 있나 발로 차 봐요. 걔도 저를 차고요. 둘 다 멍투성이예요.」",
+    "en": "\"I eat, I sleep, I wake up. When I wake I kick out to see if Jent's there. Jent does the same. We're both covered in bruises.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

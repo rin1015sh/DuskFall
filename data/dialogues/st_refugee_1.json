@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_refugee_1",
+ "speaker": {
+  "ko": "피난민",
+  "en": "Refugee"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「문짝 떼어 온 사람 봤어요? 저기 저 천막. 집은 두고 문짝만 지고 왔대요.」",
+    "en": "\"Did you see the one who brought a door? That tent there. Left the house behind and carried the door.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "문짝은 왜요?",
+      "en": "Why the door?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「애들 키 잰 금이 거기 있대요. 나는 웃었어요. 그러고 밤에 생각하니까, 난 뭘 들고 왔나 싶더라고요. 국자예요. 국자 두 개.」",
+    "en": "\"It's got the marks where they measured the children. I laughed. Then at night I got to thinking what I'd brought. Ladles. Two ladles.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

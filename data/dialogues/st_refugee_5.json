@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_refugee_5",
+ "speaker": {
+  "ko": "피난민",
+  "en": "Refugee"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「[whisper]올루네님, 두 개만요. 비 안 오게 해 주시고, 저 병사 배탈 나게 해 주세요.[/whisper]」 노인이 한쪽 눈을 뜨고 당신을 봅니다. 「…들으셨수?」",
+    "en": "\"[whisper]Olune, only two things. Keep the rain off, and give that guard the runs.[/whisper]\" The old man opens one eye and sees you. \"...You heard that?\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "어느 병사요?",
+      "en": "Which guard?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "저도 하나 빌게요. (고개를 끄덕인다)",
+      "en": "I'll put in a word too. (Nod)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「콧수염. 내 염소를 '맡아' 갔소. 맡긴 적이 없는데 말이오.」",
+    "en": "\"The mustache. He took my goat 'into keeping.' I don't recall asking him to keep it.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "저도 하나 빌게요. (고개를 끄덕인다)",
+      "en": "I'll put in a word too. (Nod)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

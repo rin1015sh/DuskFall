@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_gnomon_brother_c",
+ "speaker": {
+  "ko": "저녁의 수사",
+  "en": "Brother of Evening"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「노래를 안 하십니다. 그분이요. 쉼터에서는 설거지할 때도 하셨는데. 저희 셋이 돌아가면서 흥얼거려 보는데, 따라 부르지를 않으세요.」",
+    "en": "\"He doesn't sing. He used to sing over the dishes, back at the shelter. The three of us take turns humming, but he won't join in.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(한 소절 흥얼거린다)",
+      "en": "(Hum a line of it)"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "제단 앞의 등이 아주 조금 움직입니다. 수사가 숨을 멈춥니다. 「[whisper]…보셨지요. 방금 보셨지요.[/whisper]」",
+    "en": "Before the altar, a shoulder moves, barely. The brother stops breathing. \"[whisper]...You saw that. You saw it too.[/whisper]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

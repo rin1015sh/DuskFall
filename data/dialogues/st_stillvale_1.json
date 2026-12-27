@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_stillvale_1",
+ "speaker": {
+  "ko": "고요골 사람",
+  "en": "Stillvale Villager"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「빗자루질하는 중이에요. 낙엽이 안 떨어지는데 왜 쓰냐고요? 안 쓸면 뭘 해요, 하루 종일 저녁인데.」",
+    "en": "\"I'm sweeping. No, no leaves fall. So why sweep? What else would I do? It's evening all day long.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "하나 떨어지면 어쩌려고요.",
+      "en": "What if one falls?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「[surprise]어머.[/surprise]」 여자가 나무를 올려다봅니다. 겁난 건지 기다리는 건지 모를 눈입니다. 「…그건 안 쓸고 둘래요.」",
+    "en": "\"[surprise]Oh.[/surprise]\" She looks up at the tree. You can't tell if she's frightened or hoping. \"...I think I'd leave that one where it fell.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

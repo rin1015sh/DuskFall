@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_clockmaker",
+ "speaker": {
+  "ko": "늙은 시계공 하르",
+  "en": "Old Harr the Clockmaker"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「지금 몇 시냐고 묻지 마. 열셋이 다 다른 소리를 하는데, 나는 열셋 다 좋아하거든.」",
+    "en": "\"Don't ask me the time. I've thirteen of them telling me different, and I'm fond of all thirteen.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "하나가 느린데요.",
+      "en": "One of them is slow."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「저건 우리 딸 거야. 한 해를 꿔 주고 나서부터 느려졌지. 고칠 수는 있는데, 고치면 딸보다 빨리 가잖아.」",
+    "en": "\"That one's my daughter's. It's run slow since she lent out her year. I could fix it, but then it'd get ahead of her.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

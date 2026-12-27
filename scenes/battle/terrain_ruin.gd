@@ -16,6 +16,7 @@ const Meadow := preload("res://scenes/battle/map_meadow.gd")
 const Blend := preload("res://scenes/battle/terrain_blend.gd")  # 재질이 바뀌는 자리
 const WallRelief := preload("res://scenes/battle/wall_relief.gd")  # 돌담 버팀 기둥·갓
 const Cave := preload("res://scenes/battle/map_cave.gd")  # 동굴 구역(맵 art.caves)
+const Ramparts := preload("res://scenes/battle/ramparts.gd")
 const TEX_DIR := "res://assets/ruin_tex/"
 static var tex_dir := ""  # 화면 마감이 정한 재질 폴더(screen_look tex_dir — 없는 그림은 TEX_DIR)
 const S := 3
@@ -74,6 +75,7 @@ func _init(host) -> void:
 		var xy := k.split(",")
 		var u: Array = art["ruin_under"][k]
 		_under[Vector2i(int(xy[0]), int(xy[1]))] = [float(u[0]), String(u[1])]
+	Ramparts.fill_under(self, mv.map)
 	if art.has("void"):
 		_void = VoidSky.cells(mv._table)
 		_edge_dist()

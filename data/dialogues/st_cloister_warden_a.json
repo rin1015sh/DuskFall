@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_cloister_warden_a",
+ "speaker": {
+  "ko": "경비 수사",
+  "en": "Warden Brother"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「[stern]무기는 끈으로 묶어 주십시오.[/stern] …끈이 없으시면 제 것을 드리지요. 허리띠였는데, 이제 바지가 흘러내립니다.」",
+    "en": "\"[stern]Weapons must be tied down.[/stern] ...If you've no cord, take mine. It was my belt. My breeches are coming down.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "그냥 허리띠로 써요.",
+      "en": "Keep the belt."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「[surprise]그래도 됩니까?[/surprise]」 수사가 재빨리 허리를 동여맵니다. 「못 본 걸로 하겠습니다. 칼 말입니다.」",
+    "en": "\"[surprise]May I?[/surprise]\" He ties it back on in a hurry. \"I didn't see it. The sword, I mean.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

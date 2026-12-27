@@ -1,0 +1,180 @@
+{
+ "schema": "idle_set_v1",
+ "note_ko": "일상 동작 묶음(idle_life.gd): 위에서부터 처음 맞는 것 하나. who = 스폰 id(* 가능), monsters = 몬스터 id, 둘 다 없으면 누구나. 사람마다 acts 중 네 가지를 제 몫으로 가진다. 동작 이름 = tools/life_motions.py·base_motions.py의 chore_<이름>, 손 도구 = scenes/battle/doll_tools.gd",
+ "idle_sets": [
+  {
+   "id": "cats_and_beasts",
+   "note_ko": "짐승·거인·골렘은 제 몸짓 그대로",
+   "monsters": ["cat", "mastiff", "owl", "ogre", "stone_golem", "iron_golem", "frost_giant", "stone_giant", "storm_giant", "three_mouths", "ice_devil", "mirror_self"],
+   "acts": [],
+   "source": "original"
+  },
+  {
+   "id": "bound",
+   "note_ko": "묶이거나 갇힌 사람",
+   "who": ["bound_*", "chained_*", "sleeper_*", "corin", "mariel_cellar"],
+   "acts": ["weep", "shiver", "cough", "doze"],
+   "source": "original"
+  },
+  {
+   "id": "sick",
+   "note_ko": "아픈 이·병든 순례자",
+   "who": ["pilgrim_*", "rund", "orel", "procession_*"],
+   "acts": ["cough", "shiver", "doze", "sit", "warm", "weep"],
+   "source": "original"
+  },
+  {
+   "id": "children",
+   "note_ko": "아이",
+   "who": ["winny*", "midge", "mio", "tobi*", "rowan_boy", "bessa", "mog_*", "miro*", "pim_runner"],
+   "acts": ["jacks", "dance", "clap", "scratch", "yawn", "hips"],
+   "source": "original"
+  },
+  {
+   "id": "tavern",
+   "note_ko": "술집·여인숙",
+   "who": ["orven", "berge", "trick"],
+   "acts": ["drink", "toast", "eat", "count", "scrub", "stir"],
+   "source": "original"
+  },
+  {
+   "id": "bakers",
+   "note_ko": "빵·부엌",
+   "who": ["pavel*", "lg_face_pavel", "cook", "denna*", "kiln_wife", "mup"],
+   "acts": ["knead", "stir", "taste", "eat", "count"],
+   "source": "original"
+  },
+  {
+   "id": "scribes",
+   "note_ko": "글 쓰는 사람",
+   "who": ["dorna*", "lg_face_dorna", "vello", "salome", "nl_belic", "ma_eben", "roen*", "lg_face_roen", "emric", "fenel*", "duncan", "wida", "stall_guild"],
+   "acts": ["write", "book", "count", "yawn", "scratch"],
+   "source": "original"
+  },
+  {
+   "id": "singers",
+   "note_ko": "노래꾼",
+   "who": ["siena*", "lg_face_siena"],
+   "acts": ["lute", "dance", "clap", "drink"],
+   "source": "original"
+  },
+  {
+   "id": "weavers",
+   "note_ko": "실과 바늘",
+   "who": ["renna*", "cw_goblin_sew", "folk_0", "hesta", "odette"],
+   "acts": ["mend", "stretch", "count", "yawn"],
+   "source": "original"
+  },
+  {
+   "id": "water_folk",
+   "note_ko": "물가 사람",
+   "who": ["pim*", "jost", "elke", "diver_*", "folk_1", "lasko", "ff_*"],
+   "acts": ["fish", "mend", "pipe", "drink", "haul"],
+   "source": "original"
+  },
+  {
+   "id": "woodcutters",
+   "note_ko": "숯쟁이·나무꾼",
+   "who": ["mago", "benno", "rud*", "kiln_man", "gert*", "borun*"],
+   "acts": ["chop", "haul", "lift", "hammer", "drink", "pipe"],
+   "source": "original"
+  },
+  {
+   "id": "market",
+   "note_ko": "장사꾼",
+   "who": ["mila", "peco", "bern", "stall_*", "fence_ruka", "madi", "osk", "folk_2"],
+   "acts": ["count", "lift", "haul", "eat", "hips", "talk"],
+   "source": "original"
+  },
+  {
+   "id": "scholars",
+   "note_ko": "책을 읽는 사람",
+   "who": ["edwin*", "yug", "ain*", "square_mage_*", "calm_mage_*", "osrel*", "serei*", "isern"],
+   "acts": ["book", "write", "look", "scratch", "pipe"],
+   "source": "original"
+  },
+  {
+   "id": "idle_guards",
+   "note_ko": "조는 간수·쉬는 병사",
+   "who": ["gaoler", "cw_jailer", "post_*", "block_*", "upper_*"],
+   "acts": ["cards", "sit_drink", "hone", "doze", "yawn"],
+   "source": "original"
+  },
+  {
+   "id": "camp_knights",
+   "note_ko": "야영하는 기사",
+   "who": ["ashcloak_camp_*", "hunt_*", "crater_*", "yard_*", "cw_guard_*", "cw_yard_guard", "riser_*"],
+   "acts": ["spar", "hone", "pushup", "drink", "cards", "thrust", "warm"],
+   "source": "original"
+  },
+  {
+   "id": "gate_guards",
+   "note_ko": "문·담을 지키는 병사",
+   "monsters": ["vartan_guard", "hourglass_guard", "noon_warden", "lg_turnkey", "lg_chainman", "hobgoblin_warrior", "bugbear_warrior"],
+   "acts": ["salute", "look", "thrust", "hone", "cross", "yawn"],
+   "source": "original"
+  },
+  {
+   "id": "warden_monks",
+   "note_ko": "경비 수사",
+   "who": ["cloister_*", "praying_*", "abbot_guard_*"],
+   "acts": ["pray", "sweep", "salute", "thrust", "book"],
+   "source": "original"
+  },
+  {
+   "id": "monks",
+   "note_ko": "수사",
+   "monsters": ["priest", "priest_acolyte", "noon_acolyte"],
+   "acts": ["pray", "sweep", "book", "write", "scrub", "cough"],
+   "source": "original"
+  },
+  {
+   "id": "shades",
+   "note_ko": "긴 그림자 — 멈춰 선 쪽에 가깝다",
+   "monsters": ["long_shadow"],
+   "acts": ["pray", "look", "cross"],
+   "source": "original"
+  },
+  {
+   "id": "captains",
+   "note_ko": "두목·우두머리",
+   "monsters": ["karak_blackhand", "goblin_boss", "broker_trick", "sand_weigher", "lg_taul", "lg_bask", "odric_vartan", "marok_els"],
+   "acts": ["cross", "drink", "look", "hips", "count"],
+   "source": "original"
+  },
+  {
+   "id": "knights",
+   "note_ko": "기사·무사",
+   "monsters": ["ashcloak_veteran", "dariya_blade", "debtor_blade", "noble", "bandit_captain"],
+   "acts": ["spar", "thrust", "pushup", "squat", "hone", "cross", "drink", "salute"],
+   "source": "original"
+  },
+  {
+   "id": "rough_folk",
+   "note_ko": "거친 사람·고블린",
+   "monsters": ["bandit", "goblin_minion", "goblin_warrior", "goblin_boss", "tithe_collector"],
+   "acts": ["drink", "cards", "eat", "scratch", "hone", "jacks"],
+   "source": "original"
+  },
+  {
+   "id": "refugees",
+   "note_ko": "피난민",
+   "who": ["refugee_*", "mill_refugee_*", "mio_mother", "per_neighbor", "ida", "*jent", "obin", "hada"],
+   "acts": ["warm", "mend", "weep", "eat", "haul", "doze", "stir"],
+   "source": "original"
+  },
+  {
+   "id": "villagers",
+   "note_ko": "고요골·관문 마을 사람",
+   "who": ["stillvale_*", "awake_*", "farm_settler_*", "felik*", "brek", "hamon", "bors"],
+   "acts": ["sweep", "chop", "haul", "eat", "pipe", "stretch", "scratch", "stir", "hips"],
+   "source": "original"
+  },
+  {
+   "id": "townsfolk",
+   "note_ko": "그 밖의 사람",
+   "acts": ["drink", "eat", "haul", "talk", "pipe", "book", "scratch", "cross", "yawn", "warm"],
+   "source": "original"
+  }
+ ]
+}

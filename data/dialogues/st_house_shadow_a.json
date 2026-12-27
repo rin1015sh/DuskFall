@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_house_shadow_a",
+ "speaker": {
+  "ko": "긴 그림자",
+  "en": "Long Shadow"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "그림자가 침상 곁에 웅크리고 앉아 누군가의 머리맡을 지킵니다. 손이 이불을 여미려다 천을 그대로 지나갑니다. 「[wave]…추울 텐데…[/wave]」",
+    "en": "The shadow crouches by a bed, watching over whoever lies there. Its hand goes to tuck the blanket and passes through the cloth. \"[wave]...She'll be cold...[/wave]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(이불을 대신 여며 준다)",
+      "en": "(Tuck the blanket in for it)"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(천천히 물러난다)",
+      "en": "(Back away slowly)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "그림자가 당신 손을 오랫동안 보고 있습니다. 「[wave]…됐다…[/wave]」 벽에 드리운 어깨가 조금 내려앉습니다.",
+    "en": "The shadow watches your hands the whole time. \"[wave]...There...[/wave]\" On the wall, its shoulders come down a little."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(천천히 물러난다)",
+      "en": "(Back away slowly)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

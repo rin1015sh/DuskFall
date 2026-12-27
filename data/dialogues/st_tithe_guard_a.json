@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_tithe_guard_a",
+ "speaker": {
+  "ko": "바르탄 병사",
+  "en": "Vartan Guard"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「[stern]구경거리 아니오. 가던 길 가시오.[/stern]」 병사는 묶인 사람들을 등지고 서 있습니다. 한 번도 돌아보지 않습니다.",
+    "en": "\"[stern]Nothing to see. Move along.[/stern]\" The guard stands with his back to the bound people. He hasn't turned around once."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "왜 등지고 서 있어요?",
+      "en": "Why are you facing away?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「…저기 셋째 줄 여자가 우리 동네 빵집 딸이오. 됐소?」",
+    "en": "\"...The woman third in line is the baker's girl from my street. All right?\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

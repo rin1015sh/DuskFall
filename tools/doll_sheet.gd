@@ -123,6 +123,8 @@ func _run() -> void:
 					var P := preload("res://scenes/battle/doll_prop.gd")
 					var pk: String = _arg("prop", "")
 					P.show(d, {"flask": P.FLASK, "vial": P.VIAL, "pouch": P.POUCH}.get(pk, P.FLASK), Color("#d8403a"), pk == "vial")
+				if _arg("tool", "") != "":  # --tool=1: 일상 동작(chore_*)의 손 도구를 쥐여 준다
+					preload("res://scenes/battle/doll_tools.gd").show(d, anims[ai].trim_prefix("chore_"))
 				var length := float(d.anims().get(anims[ai], {}).get("length", 0.8))
 				d.anim = anims[ai]
 				d.pose(anims[ai], float(times[i]) if not times.is_empty() else length * float(i) / float(nf))

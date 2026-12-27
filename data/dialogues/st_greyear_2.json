@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_greyear_2",
+ "speaker": {
+  "ko": "사슬에 묶인 회색귀",
+  "en": "Chained Greyear"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "고블린은 묶인 채로 돌멩이 셋을 줄 세워 놓고 있습니다. 당신이 다가가자 손바닥으로 덮어 가립니다. 「내 거야. 이건 안 팔렸어.」",
+    "en": "Still chained, the goblin has lined up three pebbles. As you come near, it covers them with its palm. \"Mine. These didn't get sold.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "돌멩이에 이름이 있어?",
+      "en": "Do they have names?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(자리를 뜬다)",
+      "en": "(Walk away)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「형. 누나. 나.」 고블린이 셋째 돌을 손가락으로 톡 밀어 둘 사이에 끼웁니다.",
+    "en": "\"Brother. Sister. Me.\" With one finger the goblin nudges the third pebble in between the other two."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(자리를 뜬다)",
+      "en": "(Walk away)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

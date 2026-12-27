@@ -5,6 +5,8 @@ extends Node
 const S := preload("res://scenes/ui/ui_style.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const Daily := preload("res://scripts/rules/daily.gd")
+const IdleLife := preload("res://scenes/battle/idle_life.gd")
+const Tools := preload("res://scenes/battle/doll_tools.gd")
 const LINE_SEC := 2.6      # 짧은 말이 머무는 시간
 const SEC_PER_CHAR := 0.07
 const NEWS_GAP := 2.4
@@ -26,6 +28,7 @@ func _init(scene: BattleScene) -> void:
 
 
 func _ready() -> void:
+	s.add_child(IdleLife.new(s))  # 일감표가 없는 사람들의 제자리 동작
 	EventBus.on_chore.connect(_on_chore)
 	EventBus.on_gossip.connect(_on_gossip)
 	EventBus.on_wave.connect(_on_wave)
@@ -53,11 +56,17 @@ func _show_all() -> void:
 
 func _on_chore(ctx: Dictionary) -> void:
 	var c: Object = ctx["creature"]
-	if not s.views.has(c) or str(ctx["act"]) == "carry":
-		if s.views.has(c):
-			s.views[c].play_motion("pickup")
+	if not s.views.has(c) or s.views[c]._rig == null:
 		return
+	var rig: Node = s.views[c]._rig
+	if str(ctx["act"]) == "carry":  # 짐을 안아 들고 다음 자리까지 그대로 걸어간다(actor_motion.gait_name — hauling)
+		s.views[c].play_motion("pickup")
+		rig.set_meta("hauling", true)
+		Tools.show(rig, "carry")
+		return
+	rig.remove_meta("hauling")
 	s.views[c].play_motion("chore_" + str(ctx["act"]))
+	Tools.show(rig, str(ctx["act"]))
 	_busy[c] = float(ctx["sec"])
 
 
@@ -100,6 +109,8 @@ func _process(delta: float) -> void:
 			_busy.erase(c)
 			if s.views.has(c) and s.views[c]._rig != null and str(s.views[c]._rig.anim).begins_with("chore_"):
 				s.views[c].play_motion("idle")
+			if s.views.has(c) and s.views[c]._rig != null and not s.views[c]._rig.has_meta("hauling"):
+				Tools.clear(s.views[c]._rig)
 	_talk(delta)
 
 

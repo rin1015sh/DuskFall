@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_waiting_a",
+ "speaker": {
+  "ko": "번호표를 쥔 사람",
+  "en": "One Holding a Number"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「방금 부른 게 몇 번이었죠? 아무도 안 불렀다고요? 이상하네, 분명히 불렀는데. 매번 저만 들어요.」",
+    "en": "\"What number did they call just now? No one called? That's odd, I heard it. It's always just me.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "몇 번인데요?",
+      "en": "What's yours?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「삼백구십. 제 앞에 삼백팔십구 번이 있었는데, 일어나서 나가더니 안 와요. 그래서 못 넘어가는 거래요.」",
+    "en": "\"Three hundred and ninety. There was a three eighty-nine ahead of me who got up and walked out. They say that's why it won't move on.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

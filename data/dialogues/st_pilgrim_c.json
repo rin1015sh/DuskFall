@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_pilgrim_c",
+ "speaker": {
+  "ko": "병든 순례자",
+  "en": "Sick Pilgrim"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「나올 때는 어느 문으로 나와요? 아까부터 보고 있는데, 다들 저리로 들어가기만 해서.」",
+    "en": "\"Which door do they come out by? I've been watching a while now, and I've only seen them go in.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "…저도 몰라요.",
+      "en": "...I don't know either."
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「그렇구나.」 노인이 지팡이를 고쳐 쥡니다. 「그럼 집에 편지 한 장만 쓰고 들어갈게요. 급한 건 아니니까.」",
+    "en": "\"I see.\" The old man shifts his grip on his stick. \"Then I'll write one letter home before I go in. There's no hurry.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

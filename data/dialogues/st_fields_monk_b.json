@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_fields_monk_b",
+ "speaker": {
+  "ko": "저녁의 집 수사",
+  "en": "Brother of Evening"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「혹시 노래 아십니까? 자장가요. 쉼터에서 매일 부르는데 제가 아는 게 둘뿐이라, 이제 제가 먼저 잠이 옵니다.」",
+    "en": "\"Do you know any songs? Lullabies. I sing in the shelter every day, and I only know two. By now I'm the first one asleep.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "하나 알려 줄게요. (흥얼거린다)",
+      "en": "Here's one. (Hum it)"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "수사가 눈을 감고 따라 부릅니다. 한 음을 틀렸는데 그쪽이 더 낫습니다. 「셋이네요. 이제 셋입니다.」",
+    "en": "The brother closes his eyes and hums along. He gets one note wrong, and it's better that way. \"Three, then. Now I have three.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

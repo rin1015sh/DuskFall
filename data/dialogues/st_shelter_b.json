@@ -1,0 +1,61 @@
+{
+ "schema": "dialogue_v1",
+ "id": "st_shelter_b",
+ "speaker": {
+  "ko": "저녁의 집 수사",
+  "en": "Brother of Evening"
+ },
+ "attitude": "indifferent",
+ "small": true,
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「[whisper]저기 셋째 침상 분은 웃고 계시지요. 들어오실 때 제가 농담을 했거든요. 4년째 같은 농담에 웃고 계세요.[/whisper]」",
+    "en": "\"[whisper]The one in the third bed is smiling, see? I told a joke as she lay down. She's been laughing at it for four years.[/whisper]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "무슨 농담이었는데요?",
+      "en": "What was the joke?"
+     },
+     "goto": "q0"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "text": {
+    "ko": "「[whisper]…잊어버렸습니다. 그게 제일 괴로워요.[/whisper]」",
+    "en": "\"[whisper]...I've forgotten. That's the worst of it.[/whisper]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

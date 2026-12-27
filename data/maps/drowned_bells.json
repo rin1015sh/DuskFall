@@ -17,7 +17,17 @@
   {"id": "lower_town", "points": [[11, 28.5], [57, 28.5], [57, 64], [26, 66], [12, 60]]}
  ],
  "spawns": [
-  {"id": "gren", "cell": [36, 19], "monster": "commoner", "team": "neutral", "faction": "stilts", "facing": [0, -1], "name": {"ko": "종지기 그렌", "en": "Gren the Bell Ringer"}, "dialogue": "sq_gren", "look": {"skin": "#b88860", "hair": "#c8c4bc", "tunic": "#3e5a6a", "weapon": ""}},
+  {
+   "id": "gren",
+   "cell": [36, 19],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "stilts",
+   "facing": [0, -1],
+   "name": {"ko": "종지기 그렌", "en": "Gren the Bell Ringer"},
+   "dialogue": "sq_gren",
+   "look": {"skin": "#b88860", "hair": "#c8c4bc", "tunic": "#3e5a6a", "weapon": ""}
+  },
   {"id": "tower_drowned_0", "cell": [208, 9], "monster": "drowned_villager", "faction": "db_tower", "facing": [0, -1], "when": ["db_tower_rung", "!db_tower_held"]},
   {"id": "tower_drowned_1", "cell": [211, 10], "monster": "drowned_villager", "faction": "db_tower", "facing": [0, -1], "when": ["db_tower_rung", "!db_tower_held"]},
   {"id": "tower_drowned_2", "cell": [214, 9], "monster": "drowned_villager", "faction": "db_tower", "facing": [0, -1], "when": ["db_tower_rung", "!db_tower_held"]},
@@ -39,7 +49,20 @@
    "story_id": "oda_belm",
    "when": ["!db_oda_left", "!dead_oda_belm"]
   },
-  {"id": "renna", "cell": [48, 18], "monster": "commoner", "team": "neutral", "faction": "stilts", "facing": [0, 1], "dialogue": "db_renna", "name": {"ko": "베 짜는 레나", "en": "Renna the Weaver"}, "look": {"skin": "#b88860", "hair": "#8a8074", "tunic": "#7a4a4a", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "accent": "#b8864a"}, "when": ["!db_bell_sold"], "death_flags": ["dead_renna"], "story_id": "renna"},
+  {
+   "id": "renna",
+   "cell": [48, 18],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "stilts",
+   "facing": [0, 1],
+   "dialogue": "db_renna",
+   "name": {"ko": "베 짜는 레나", "en": "Renna the Weaver"},
+   "look": {"skin": "#b88860", "hair": "#8a8074", "tunic": "#7a4a4a", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "accent": "#b8864a"},
+   "when": ["!db_bell_sold"],
+   "death_flags": ["dead_renna"],
+   "story_id": "renna"
+  },
   {
    "id": "pim",
    "cell": [24, 25],
@@ -142,11 +165,11 @@
   {"id": "pit_crier", "cell": [154, 12], "monster": "bell_crier", "faction": "db_pit", "facing": [-1, 0], "when": ["!db_hagen_done"]}
  ],
  "figures": [
-  {"id": "stopped_0", "cell": [16, 37], "look": {"skin": "#a87850", "hair": "#8a8074", "tunic": "#8a5a3a"}, "facing": [0, 1], "pose": ["idle", 0.3], "size": 1.0},
-  {"id": "stopped_1", "cell": [28, 39], "look": {"skin": "#d8b090", "hair": "#2e241c", "tunic": "#b8564a"}, "facing": [1, 0], "pose": ["cast_point", 0.3], "size": 0.72},
-  {"id": "stopped_2", "cell": [47, 52], "look": {"skin": "#c8a080", "hair": "#5a3a24", "tunic": "#6a5a9a"}, "facing": [0, 1], "pose": ["walk", 0.3], "size": 1.0},
-  {"id": "stopped_3", "cell": [43, 62], "look": {"skin": "#d8b090", "hair": "#6a3a1e", "tunic": "#a84038"}, "facing": [0, -1], "pose": ["idle", 0.3], "size": 0.72},
-  {"id": "stopped_4", "cell": [31, 59], "look": {"skin": "#c8a080", "hair": "#a07040", "tunic": "#8a5a3a"}, "facing": [1, 0], "pose": ["walk", 0.3], "size": 1.0}
+  {"id": "stopped_0", "cell": [15, 37], "look": {"skin": "#a87850", "hair": "#8a8074", "tunic": "#8a5a3a"}, "facing": [0, 1], "pose": ["idle", 0.3], "size": 1.0},
+  {"id": "stopped_1", "cell": [27, 39], "look": {"skin": "#d8b090", "hair": "#2e241c", "tunic": "#b8564a"}, "facing": [1, 0], "pose": ["cast_point", 0.3], "size": 0.72},
+  {"id": "stopped_2", "cell": [46, 52], "look": {"skin": "#c8a080", "hair": "#5a3a24", "tunic": "#6a5a9a"}, "facing": [0, 1], "pose": ["walk", 0.3], "size": 1.0},
+  {"id": "stopped_3", "cell": [45, 62], "look": {"skin": "#d8b090", "hair": "#6a3a1e", "tunic": "#a84038"}, "facing": [0, -1], "pose": ["idle", 0.3], "size": 0.72},
+  {"id": "stopped_4", "cell": [32, 59], "look": {"skin": "#c8a080", "hair": "#a07040", "tunic": "#8a5a3a"}, "facing": [1, 0], "pose": ["walk", 0.3], "size": 1.0}
  ],
  "waypoints": [
   {"id": "bellhollow_road", "cell": [76, 60], "name": {"ko": "종골 들머리", "en": "Bellhollow Road"}},
@@ -160,10 +183,70 @@
   {"cell": [82, 62], "to": "ashbrook_vale", "spawn": "drowned_bells_entry", "name": {"ko": "잿개울 골짜기로", "en": "To Ashbrook Vale"}}
  ],
  "objects": [
-  {"id": "supper_bell_d", "cell": [39, 17], "material": "metal", "hp": 30, "ac": 19, "blocks_movement": true, "art": "temple_bell.frame", "lever": {"on": false, "verb": {"ko": "종을 치기", "en": "Ring the bell"}, "art_off": "temple_bell.frame", "art_on": "temple_bell.frame", "links": [{"sequence": "supper", "step": 2, "of": 4, "flag": "qb_right", "note": {"ko": "네 번째 물결이 잦아든다", "en": "The fourth set of ripples fades"}}]}},
-  {"id": "supper_bell_c", "cell": [37, 17], "material": "metal", "hp": 30, "ac": 19, "blocks_movement": true, "art": "temple_bell.frame", "lever": {"on": false, "verb": {"ko": "종을 치기", "en": "Ring the bell"}, "art_off": "temple_bell.frame", "art_on": "temple_bell.frame", "links": [{"sequence": "supper", "step": 4, "of": 4, "flag": "qb_right", "note": {"ko": "네 번째 물결이 잦아든다", "en": "The fourth set of ripples fades"}}]}},
-  {"id": "supper_bell_b", "cell": [35, 17], "material": "metal", "hp": 30, "ac": 19, "blocks_movement": true, "art": "temple_bell.frame", "lever": {"on": false, "verb": {"ko": "종을 치기", "en": "Ring the bell"}, "art_off": "temple_bell.frame", "art_on": "temple_bell.frame", "links": [{"sequence": "supper", "step": 1, "of": 4, "flag": "qb_right", "note": {"ko": "네 번째 물결이 잦아든다", "en": "The fourth set of ripples fades"}}]}},
-  {"id": "supper_bell_a", "cell": [33, 17], "material": "metal", "hp": 30, "ac": 19, "blocks_movement": true, "art": "temple_bell.frame", "lever": {"on": false, "verb": {"ko": "종을 치기", "en": "Ring the bell"}, "art_off": "temple_bell.frame", "art_on": "temple_bell.frame", "links": [{"sequence": "supper", "step": 3, "of": 4, "flag": "qb_right", "note": {"ko": "네 번째 물결이 잦아든다", "en": "The fourth set of ripples fades"}}]}},
+  {
+   "id": "supper_bell_d",
+   "cell": [39, 17],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "temple_bell.frame",
+   "lever": {
+    "on": false,
+    "verb": {"ko": "종을 치기", "en": "Ring the bell"},
+    "art_off": "temple_bell.frame",
+    "art_on": "temple_bell.frame",
+    "links": [{"sequence": "supper", "step": 2, "of": 4, "flag": "qb_right", "note": {"ko": "네 번째 물결이 잦아든다", "en": "The fourth set of ripples fades"}}]
+   }
+  },
+  {
+   "id": "supper_bell_c",
+   "cell": [37, 17],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "temple_bell.frame",
+   "lever": {
+    "on": false,
+    "verb": {"ko": "종을 치기", "en": "Ring the bell"},
+    "art_off": "temple_bell.frame",
+    "art_on": "temple_bell.frame",
+    "links": [{"sequence": "supper", "step": 4, "of": 4, "flag": "qb_right", "note": {"ko": "네 번째 물결이 잦아든다", "en": "The fourth set of ripples fades"}}]
+   }
+  },
+  {
+   "id": "supper_bell_b",
+   "cell": [35, 17],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "temple_bell.frame",
+   "lever": {
+    "on": false,
+    "verb": {"ko": "종을 치기", "en": "Ring the bell"},
+    "art_off": "temple_bell.frame",
+    "art_on": "temple_bell.frame",
+    "links": [{"sequence": "supper", "step": 1, "of": 4, "flag": "qb_right", "note": {"ko": "네 번째 물결이 잦아든다", "en": "The fourth set of ripples fades"}}]
+   }
+  },
+  {
+   "id": "supper_bell_a",
+   "cell": [33, 17],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "temple_bell.frame",
+   "lever": {
+    "on": false,
+    "verb": {"ko": "종을 치기", "en": "Ring the bell"},
+    "art_off": "temple_bell.frame",
+    "art_on": "temple_bell.frame",
+    "links": [{"sequence": "supper", "step": 3, "of": 4, "flag": "qb_right", "note": {"ko": "네 번째 물결이 잦아든다", "en": "The fourth set of ripples fades"}}]
+   }
+  },
   {
    "id": "sluice_winch",
    "cell": [59, 47],
@@ -284,10 +367,46 @@
   }
  ],
  "examines": [
-  {"id": "supper_bowl_d", "cell": [39, 17], "ability": "wis", "skill": "perception", "dc": 5, "name": {"ko": "종 앞의 물그릇", "en": "The Bowl by the Bell"}, "success": {"text": {"ko": "손끝으로 종을 톡 건드려 봅니다. 그릇의 물에 동그란 물결이 [b]세 겹[/b] 번졌다가 사라집니다.", "en": "You tap the bell with a fingertip. In the bowl of water, [b]three rings[/b] spread out and fade away."}}, "fail": {"text": {"ko": "종을 건드리자 물이 흔들립니다. 눈을 가늘게 뜨고 세어 봅니다. 동그라미가 세 개입니다.", "en": "You touch the bell, and the water trembles. You squint and count. There are three circles."}}},
-  {"id": "supper_bowl_c", "cell": [37, 17], "ability": "wis", "skill": "perception", "dc": 5, "name": {"ko": "종 앞의 물그릇", "en": "The Bowl by the Bell"}, "success": {"text": {"ko": "손끝으로 종을 톡 건드려 봅니다. 그릇의 물에 동그란 물결이 [b]일곱 겹[/b] 번졌다가 사라집니다.", "en": "You tap the bell with a fingertip. In the bowl of water, [b]seven rings[/b] spread out and fade away."}}, "fail": {"text": {"ko": "종을 건드리자 물이 흔들립니다. 눈을 가늘게 뜨고 세어 봅니다. 동그라미가 일곱 개입니다.", "en": "You touch the bell, and the water trembles. You squint and count. There are seven circles."}}},
-  {"id": "supper_bowl_b", "cell": [35, 17], "ability": "wis", "skill": "perception", "dc": 5, "name": {"ko": "종 앞의 물그릇", "en": "The Bowl by the Bell"}, "success": {"text": {"ko": "손끝으로 종을 톡 건드려 봅니다. 그릇의 물에 동그란 물결이 [b]두 겹[/b] 번졌다가 사라집니다.", "en": "You tap the bell with a fingertip. In the bowl of water, [b]two rings[/b] spread out and fade away."}}, "fail": {"text": {"ko": "종을 건드리자 물이 흔들립니다. 눈을 가늘게 뜨고 세어 봅니다. 동그라미가 두 개입니다.", "en": "You touch the bell, and the water trembles. You squint and count. There are two circles."}}},
-  {"id": "supper_bowl_a", "cell": [33, 17], "ability": "wis", "skill": "perception", "dc": 5, "name": {"ko": "종 앞의 물그릇", "en": "The Bowl by the Bell"}, "success": {"text": {"ko": "손끝으로 종을 톡 건드려 봅니다. 그릇의 물에 동그란 물결이 [b]다섯 겹[/b] 번졌다가 사라집니다.", "en": "You tap the bell with a fingertip. In the bowl of water, [b]five rings[/b] spread out and fade away."}}, "fail": {"text": {"ko": "종을 건드리자 물이 흔들립니다. 눈을 가늘게 뜨고 세어 봅니다. 동그라미가 다섯 개입니다.", "en": "You touch the bell, and the water trembles. You squint and count. There are five circles."}}},
+  {
+   "id": "supper_bowl_d",
+   "cell": [39, 17],
+   "ability": "wis",
+   "skill": "perception",
+   "dc": 5,
+   "name": {"ko": "종 앞의 물그릇", "en": "The Bowl by the Bell"},
+   "success": {"text": {"ko": "손끝으로 종을 톡 건드려 봅니다. 그릇의 물에 동그란 물결이 [b]세 겹[/b] 번졌다가 사라집니다.", "en": "You tap the bell with a fingertip. In the bowl of water, [b]three rings[/b] spread out and fade away."}},
+   "fail": {"text": {"ko": "종을 건드리자 물이 흔들립니다. 눈을 가늘게 뜨고 세어 봅니다. 동그라미가 세 개입니다.", "en": "You touch the bell, and the water trembles. You squint and count. There are three circles."}}
+  },
+  {
+   "id": "supper_bowl_c",
+   "cell": [37, 17],
+   "ability": "wis",
+   "skill": "perception",
+   "dc": 5,
+   "name": {"ko": "종 앞의 물그릇", "en": "The Bowl by the Bell"},
+   "success": {"text": {"ko": "손끝으로 종을 톡 건드려 봅니다. 그릇의 물에 동그란 물결이 [b]일곱 겹[/b] 번졌다가 사라집니다.", "en": "You tap the bell with a fingertip. In the bowl of water, [b]seven rings[/b] spread out and fade away."}},
+   "fail": {"text": {"ko": "종을 건드리자 물이 흔들립니다. 눈을 가늘게 뜨고 세어 봅니다. 동그라미가 일곱 개입니다.", "en": "You touch the bell, and the water trembles. You squint and count. There are seven circles."}}
+  },
+  {
+   "id": "supper_bowl_b",
+   "cell": [35, 17],
+   "ability": "wis",
+   "skill": "perception",
+   "dc": 5,
+   "name": {"ko": "종 앞의 물그릇", "en": "The Bowl by the Bell"},
+   "success": {"text": {"ko": "손끝으로 종을 톡 건드려 봅니다. 그릇의 물에 동그란 물결이 [b]두 겹[/b] 번졌다가 사라집니다.", "en": "You tap the bell with a fingertip. In the bowl of water, [b]two rings[/b] spread out and fade away."}},
+   "fail": {"text": {"ko": "종을 건드리자 물이 흔들립니다. 눈을 가늘게 뜨고 세어 봅니다. 동그라미가 두 개입니다.", "en": "You touch the bell, and the water trembles. You squint and count. There are two circles."}}
+  },
+  {
+   "id": "supper_bowl_a",
+   "cell": [33, 17],
+   "ability": "wis",
+   "skill": "perception",
+   "dc": 5,
+   "name": {"ko": "종 앞의 물그릇", "en": "The Bowl by the Bell"},
+   "success": {"text": {"ko": "손끝으로 종을 톡 건드려 봅니다. 그릇의 물에 동그란 물결이 [b]다섯 겹[/b] 번졌다가 사라집니다.", "en": "You tap the bell with a fingertip. In the bowl of water, [b]five rings[/b] spread out and fade away."}},
+   "fail": {"text": {"ko": "종을 건드리자 물이 흔들립니다. 눈을 가늘게 뜨고 세어 봅니다. 동그라미가 다섯 개입니다.", "en": "You touch the bell, and the water trembles. You squint and count. There are five circles."}}
+  },
   {
    "id": "sluice_ledger",
    "cell": [60, 44],
@@ -302,7 +421,12 @@
     },
     "unlock": ["db_ledger"]
    },
-   "fail": {"text": {"ko": "수문을 여닫은 때가 날마다 적혀 있는데, 젖은 장이 엉겨 마지막 날은 떼어지지 않습니다. 그런데 이 글씨를 마을 어딘가에서 본 것 같군요.", "en": "Every opening and closing is here, day by day, but the wet pages have stuck together and the last day won't come free. You feel sure you've seen this handwriting somewhere in the village."}}
+   "fail": {
+    "text": {
+     "ko": "수문을 여닫은 때가 날마다 적혀 있는데, 젖은 장이 엉겨 마지막 날은 떼어지지 않습니다. 그런데 이 글씨를 마을 어딘가에서 본 것 같군요.",
+     "en": "Every opening and closing is here, day by day, but the wet pages have stuck together and the last day won't come free. You feel sure you've seen this handwriting somewhere in the village."
+    }
+   }
   },
   {
    "id": "wet_walker",
@@ -318,7 +442,12 @@
     },
     "unlock": ["db_heard_bell"]
    },
-   "fail": {"text": {"ko": "물에 불은 몸이 길 위에 누워 있습니다. 물가는 저 아래인데, 누가 여기까지 끌고 온 자국은 없습니다.", "en": "The body lying in the road is swollen with water. The shore is a long way down from here, and there are no marks to show that anyone dragged it up."}}
+   "fail": {
+    "text": {
+     "ko": "물에 불은 몸이 길 위에 누워 있습니다. 물가는 저 아래인데, 누가 여기까지 끌고 온 자국은 없습니다.",
+     "en": "The body lying in the road is swollen with water. The shore is a long way down from here, and there are no marks to show that anyone dragged it up."
+    }
+   }
   },
   {
    "id": "village_notice",
@@ -334,7 +463,12 @@
     },
     "unlock": ["db_notice"]
    },
-   "fail": {"text": {"ko": "공고문이 물에 불어 번지는 바람에 「…둔을 마을에서 내쫓았다」까지만 읽힙니다. 무슨 죄였는지는 마을 사람에게 물어봐야겠습니다.", "en": "The notice has swollen with water and the ink has run, so all you can read is \"...Dunn was driven from this village.\" You'd have to ask someone here what the crime was."}}
+   "fail": {
+    "text": {
+     "ko": "공고문이 물에 불어 번지는 바람에 「…둔을 마을에서 내쫓았다」까지만 읽힙니다. 무슨 죄였는지는 마을 사람에게 물어봐야겠습니다.",
+     "en": "The notice has swollen with water and the ink has run, so all you can read is \"...Dunn was driven from this village.\" You'd have to ask someone here what the crime was."
+    }
+   }
   },
   {
    "id": "lasko_locker",
@@ -345,10 +479,15 @@
    "name": {"ko": "인양꾼 두목의 궤짝", "en": "The Salvage Boss's Locker"},
    "requires": ["!db_handle"],
    "success": {
-    "text": {"ko": "그물 밑에 손을 넣자 쇠 손잡이가 잡힙니다. 톱니를 보니 감개에 꼭 맞겠습니다. 당신이 손잡이를 꺼내는 동안 아무도 돌아보지 않았습니다.", "en": "You slip a hand beneath the nets, and it closes around an iron crank. By the look of the teeth, it'll fit the winch. Nobody turned to look while you were taking it."},
+    "text": {
+     "ko": "그물 밑에 손을 넣자 쇠 손잡이가 잡힙니다. 톱니를 보니 감개에 꼭 맞겠습니다. 당신이 손잡이를 꺼내는 동안 아무도 돌아보지 않았습니다.",
+     "en": "You slip a hand beneath the nets, and it closes around an iron crank. By the look of the teeth, it'll fit the winch. Nobody turned to look while you were taking it."
+    },
     "unlock": ["db_handle"]
    },
-   "fail": {"text": {"ko": "안에서 쇠붙이가 부딪치는 소리가 납니다. 갑판 쪽에서 누가 고개를 돌리는 바람에, 당신은 얼른 손을 뺍니다.", "en": "Metal clinks against metal inside. Over by the rafts somebody's head turns, and you quickly pull your hand back."}}
+   "fail": {
+    "text": {"ko": "안에서 쇠붙이가 부딪치는 소리가 납니다. 갑판 쪽에서 누가 고개를 돌리는 바람에, 당신은 얼른 손을 뺍니다.", "en": "Metal clinks against metal inside. Over by the rafts somebody's head turns, and you quickly pull your hand back."}
+   }
   },
   {
    "id": "quarry_marks",
@@ -364,7 +503,9 @@
     },
     "unlock": ["db_pim_rope"]
    },
-   "fail": {"text": {"ko": "돌 고리는 닳았는데 거기 맨 밧줄은 빳빳합니다. 반대쪽 끝이 어디에 매였는지는 여기서 보이지 않습니다.", "en": "The stone ring is worn, but the rope tied to it is still stiff. You can't see from here what the other end is fastened to."}}
+   "fail": {
+    "text": {"ko": "돌 고리는 닳았는데 거기 맨 밧줄은 빳빳합니다. 반대쪽 끝이 어디에 매였는지는 여기서 보이지 않습니다.", "en": "The stone ring is worn, but the rope tied to it is still stiff. You can't see from here what the other end is fastened to."}
+   }
   },
   {
    "id": "doorways",
@@ -380,7 +521,12 @@
     },
     "unlock": ["db_doorways"]
    },
-   "fail": {"text": {"ko": "집마다 문이 열려 있습니다. 달아난 것이라면 세간을 챙겼을 텐데 전부 그대로입니다. 문간 바닥의 얼룩은 모양이 이상하네요.", "en": "Every door is standing open. If these people had fled, they'd have taken their things, but it's all still here. The stains on the thresholds are an odd shape, too."}}
+   "fail": {
+    "text": {
+     "ko": "집마다 문이 열려 있습니다. 달아난 것이라면 세간을 챙겼을 텐데 전부 그대로입니다. 문간 바닥의 얼룩은 모양이 이상하네요.",
+     "en": "Every door is standing open. If these people had fled, they'd have taken their things, but it's all still here. The stains on the thresholds are an odd shape, too."
+    }
+   }
   }
  ],
  "light_sources": [
@@ -393,15 +539,6 @@
   {"id": "pit_mouth", "cell": [132, 17], "bright": 1, "dim": 3}
  ],
  "flags": [
-  {"cell": [37, 15], "flags": ["impassable"]},
-  {"cell": [50, 15], "flags": ["impassable"]},
-  {"cell": [20, 21], "flags": ["impassable"]},
-  {"cell": [16, 36], "flags": ["impassable"]},
-  {"cell": [27, 38], "flags": ["impassable"]},
-  {"cell": [33, 50], "flags": ["impassable"]},
-  {"cell": [46, 51], "flags": ["impassable"]},
-  {"cell": [43, 61], "flags": ["impassable"]},
-  {"cell": [31, 58], "flags": ["impassable"]},
   {"cell": [13, 8], "flags": ["impassable"]},
   {"cell": [14, 55], "flags": ["impassable"]},
   {"cell": [15, 25], "flags": ["impassable"]},
@@ -530,120 +667,19 @@
   "cliff": "cave",
   "cliff_rock": "cave",
   "climb_art": "ladder",
-  "buildings": [
-   {
-    "note_ko": "촌장 댁",
-    "rect": [33, 9, 42, 15],
-    "style": "cottage",
-    "house": "closed_1",
-    "storey": 0,
-    "base": 5,
-    "outer": [[5, 4], [9, 2.2]],
-    "closed": true,
-    "lit": true,
-    "roof": {"type": "ew", "key": "shingle", "rise": 0.62, "chimneys": [[35.4, 11.0]]}
-   },
-   {
-    "note_ko": "베 짜는 집",
-    "rect": [46, 9, 54, 15],
-    "style": "cottage",
-    "house": "closed_2",
-    "storey": 0,
-    "base": 5,
-    "outer": [[5, 4], [9, 2.0]],
-    "closed": true,
-    "lit": true,
-    "roof": {"type": "ew", "key": "shingle", "rise": 0.6}
-   },
-   {
-    "note_ko": "그물 집",
-    "rect": [17, 16, 23, 21],
-    "style": "cottage",
-    "house": "closed_3",
-    "storey": 0,
-    "base": 5,
-    "outer": [[5, 4], [9, 1.6]],
-    "closed": true,
-    "lit": true,
-    "roof": {"type": "ew", "key": "shingle", "rise": 0.6}
-   },
-   {
-    "note_ko": "물에 잠겼던 집 0",
-    "rect": [13, 31, 19, 36],
-    "style": "cottage",
-    "house": "closed_4",
-    "storey": 0,
-    "base": 1,
-    "outer": [[1, 3], [4, 1.6]],
-    "closed": true,
-    "lit": false,
-    "roof": {"type": "ew", "key": "shingle", "rise": 0.5}
-   },
-   {
-    "note_ko": "물에 잠겼던 집 1",
-    "rect": [24, 33, 31, 38],
-    "style": "cottage",
-    "house": "closed_5",
-    "storey": 0,
-    "base": 1,
-    "outer": [[1, 3], [4, 1.6]],
-    "closed": true,
-    "lit": false,
-    "roof": {"type": "ew", "key": "shingle", "rise": 0.5}
-   },
-   {
-    "note_ko": "물에 잠겼던 집 2",
-    "rect": [30, 45, 36, 50],
-    "style": "cottage",
-    "house": "closed_6",
-    "storey": 0,
-    "base": 1,
-    "outer": [[1, 3], [4, 1.6]],
-    "closed": true,
-    "lit": false,
-    "roof": {"type": "ew", "key": "shingle", "rise": 0.5}
-   },
-   {
-    "note_ko": "물에 잠겼던 집 3",
-    "rect": [43, 46, 50, 51],
-    "style": "cottage",
-    "house": "closed_7",
-    "storey": 0,
-    "base": 1,
-    "outer": [[1, 3], [4, 1.6]],
-    "closed": true,
-    "lit": false,
-    "roof": {"type": "ew", "key": "shingle", "rise": 0.5}
-   },
-   {
-    "note_ko": "물에 잠겼던 집 4",
-    "rect": [40, 56, 47, 61],
-    "style": "cottage",
-    "house": "closed_8",
-    "storey": 0,
-    "base": 1,
-    "outer": [[1, 3], [4, 1.6]],
-    "closed": true,
-    "lit": false,
-    "roof": {"type": "ew", "key": "shingle", "rise": 0.5}
-   },
-   {
-    "note_ko": "물에 잠겼던 집 5",
-    "rect": [28, 54, 34, 58],
-    "style": "cottage",
-    "house": "closed_9",
-    "storey": 0,
-    "base": 1,
-    "outer": [[1, 3], [4, 1.6]],
-    "closed": true,
-    "lit": false,
-    "roof": {"type": "ew", "key": "shingle", "rise": 0.5}
-   }
-  ],
+  "buildings": [],
   "water": {"col": "#5f8069", "deep": "#2a4540", "k": 0.8, "lift": 0.7},
   "ruin_prop_gain": 0.85,
   "air": {"motes": [["dust", 1], ["leaf", 1]], "density": 0.8, "haze": 0.12, "mist_col": [0.62, 0.74, 0.72], "mist": [1.0, 1.6, 0.26, 0.04]},
-  "moods": [{"when": ["bell_3"], "exposure": 0.98, "tint": [1.05, 0.98, 0.9], "shadow": [0.97, 0.93, 0.98]}, {"when": ["bell_4"], "exposure": 0.94, "tint": [1.09, 0.95, 0.82], "shadow": [0.92, 0.86, 0.98]}, {"when": ["bell_5"], "exposure": 0.9, "tint": [1.12, 0.92, 0.76], "shadow": [0.86, 0.8, 0.99]}, {"exposure": 0.95, "tint": [0.95, 1.02, 1.02], "shadow": [0.72, 0.84, 0.94]}, {"zone": "stilts", "exposure": 1.02, "tint": [1.1, 1.0, 0.86], "shadow": [0.86, 0.84, 0.92]}, {"zone": "bell_pit", "exposure": 0.92, "tint": [0.86, 1.0, 1.04], "shadow": [0.6, 0.76, 0.9]}, {"zone": "lower_town", "when": ["db_lower_dry"], "exposure": 0.92, "tint": [0.94, 1.0, 0.94], "shadow": [0.66, 0.78, 0.8], "sfx": "far_bell"}],
+  "moods": [
+   {"when": ["bell_3"], "exposure": 0.98, "tint": [1.05, 0.98, 0.9], "shadow": [0.97, 0.93, 0.98]},
+   {"when": ["bell_4"], "exposure": 0.94, "tint": [1.09, 0.95, 0.82], "shadow": [0.92, 0.86, 0.98]},
+   {"when": ["bell_5"], "exposure": 0.9, "tint": [1.12, 0.92, 0.76], "shadow": [0.86, 0.8, 0.99]},
+   {"exposure": 0.95, "tint": [0.95, 1.02, 1.02], "shadow": [0.72, 0.84, 0.94]},
+   {"zone": "stilts", "exposure": 1.02, "tint": [1.1, 1.0, 0.86], "shadow": [0.86, 0.84, 0.92]},
+   {"zone": "bell_pit", "exposure": 0.92, "tint": [0.86, 1.0, 1.04], "shadow": [0.6, 0.76, 0.9]},
+   {"zone": "lower_town", "when": ["db_lower_dry"], "exposure": 0.92, "tint": [0.94, 1.0, 0.94], "shadow": [0.66, 0.78, 0.8], "sfx": "far_bell"}
+  ],
   "caves": [[128, 2, 36, 30]],
   "props": [
    {"id": "boat", "v": "beached", "at": [15, 25]},
@@ -762,33 +798,33 @@
    "floor": "ground_mud",
    "edge": "cliff"
   },
-  {"type": "region", "note_ko": "촌장 댁 터", "points": [[33, 9], [43, 9], [43, 16], [33, 16]], "height": 5, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
-  {"type": "wall", "note_ko": "촌장 댁", "points": [[38, 15], [42, 15], [42, 9], [33, 9], [33, 15], [36, 15]], "material": "stone"},
-  {"type": "flags", "note_ko": "촌장 댁 안(닫힘)", "points": [[34, 10], [42, 10], [42, 15], [34, 15]], "flags": ["impassable"]},
-  {"type": "region", "note_ko": "베 짜는 집 터", "points": [[46, 9], [55, 9], [55, 16], [46, 16]], "height": 5, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
-  {"type": "wall", "note_ko": "베 짜는 집", "points": [[51, 15], [54, 15], [54, 9], [46, 9], [46, 15], [49, 15]], "material": "stone"},
-  {"type": "flags", "note_ko": "베 짜는 집 안(닫힘)", "points": [[47, 10], [54, 10], [54, 15], [47, 15]], "flags": ["impassable"]},
-  {"type": "region", "note_ko": "그물 집 터", "points": [[17, 16], [24, 16], [24, 22], [17, 22]], "height": 5, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
-  {"type": "wall", "note_ko": "그물 집", "points": [[21, 21], [23, 21], [23, 16], [17, 16], [17, 21], [19, 21]], "material": "stone"},
-  {"type": "flags", "note_ko": "그물 집 안(닫힘)", "points": [[18, 17], [23, 17], [23, 21], [18, 21]], "flags": ["impassable"]},
-  {"type": "region", "note_ko": "물에 잠겼던 집 0 터", "points": [[13, 31], [20, 31], [20, 37], [13, 37]], "height": 1, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
-  {"type": "wall", "note_ko": "물에 잠겼던 집 0", "points": [[17, 36], [19, 36], [19, 31], [13, 31], [13, 36], [15, 36]], "material": "stone"},
-  {"type": "flags", "note_ko": "물에 잠겼던 집 0 안(닫힘)", "points": [[14, 32], [19, 32], [19, 36], [14, 36]], "flags": ["impassable"]},
-  {"type": "region", "note_ko": "물에 잠겼던 집 1 터", "points": [[24, 33], [32, 33], [32, 39], [24, 39]], "height": 1, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
-  {"type": "wall", "note_ko": "물에 잠겼던 집 1", "points": [[28, 38], [31, 38], [31, 33], [24, 33], [24, 38], [26, 38]], "material": "stone"},
-  {"type": "flags", "note_ko": "물에 잠겼던 집 1 안(닫힘)", "points": [[25, 34], [31, 34], [31, 38], [25, 38]], "flags": ["impassable"]},
-  {"type": "region", "note_ko": "물에 잠겼던 집 2 터", "points": [[30, 45], [37, 45], [37, 51], [30, 51]], "height": 1, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
-  {"type": "wall", "note_ko": "물에 잠겼던 집 2", "points": [[34, 50], [36, 50], [36, 45], [30, 45], [30, 50], [32, 50]], "material": "stone"},
-  {"type": "flags", "note_ko": "물에 잠겼던 집 2 안(닫힘)", "points": [[31, 46], [36, 46], [36, 50], [31, 50]], "flags": ["impassable"]},
-  {"type": "region", "note_ko": "물에 잠겼던 집 3 터", "points": [[43, 46], [51, 46], [51, 52], [43, 52]], "height": 1, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
-  {"type": "wall", "note_ko": "물에 잠겼던 집 3", "points": [[47, 51], [50, 51], [50, 46], [43, 46], [43, 51], [45, 51]], "material": "stone"},
-  {"type": "flags", "note_ko": "물에 잠겼던 집 3 안(닫힘)", "points": [[44, 47], [50, 47], [50, 51], [44, 51]], "flags": ["impassable"]},
-  {"type": "region", "note_ko": "물에 잠겼던 집 4 터", "points": [[40, 56], [48, 56], [48, 62], [40, 62]], "height": 1, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
-  {"type": "wall", "note_ko": "물에 잠겼던 집 4", "points": [[44, 61], [47, 61], [47, 56], [40, 56], [40, 61], [42, 61]], "material": "stone"},
-  {"type": "flags", "note_ko": "물에 잠겼던 집 4 안(닫힘)", "points": [[41, 57], [47, 57], [47, 61], [41, 61]], "flags": ["impassable"]},
-  {"type": "region", "note_ko": "물에 잠겼던 집 5 터", "points": [[28, 54], [35, 54], [35, 59], [28, 59]], "height": 1, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
-  {"type": "wall", "note_ko": "물에 잠겼던 집 5", "points": [[32, 58], [34, 58], [34, 54], [28, 54], [28, 58], [30, 58]], "material": "stone"},
-  {"type": "flags", "note_ko": "물에 잠겼던 집 5 안(닫힘)", "points": [[29, 55], [34, 55], [34, 58], [29, 58]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "촌장 댁 터", "points": [[33, 9], [43, 9], [43, 16], [33, 16]], "height": 5, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "flags", "note_ko": "촌장 댁 — 이제 들어간다", "points": [[33, 9], [43, 9], [43, 16], [33, 16]], "flags": ["impassable"], "remove": true},
+  {"type": "flags", "note_ko": "촌장 댁 — 이제 들어간다", "points": [[33, 9], [43, 9], [43, 16], [33, 16]], "flags": ["impassable"], "remove": true},
+  {"type": "region", "note_ko": "베 짜는 집 터", "points": [[46, 9], [55, 9], [55, 16], [46, 16]], "height": 5, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "flags", "note_ko": "베 짜는 집 — 이제 들어간다", "points": [[46, 9], [55, 9], [55, 16], [46, 16]], "flags": ["impassable"], "remove": true},
+  {"type": "flags", "note_ko": "베 짜는 집 — 이제 들어간다", "points": [[46, 9], [55, 9], [55, 16], [46, 16]], "flags": ["impassable"], "remove": true},
+  {"type": "region", "note_ko": "그물 집 터", "points": [[17, 16], [24, 16], [24, 22], [17, 22]], "height": 5, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "flags", "note_ko": "그물 집 — 이제 들어간다", "points": [[17, 16], [24, 16], [24, 22], [17, 22]], "flags": ["impassable"], "remove": true},
+  {"type": "flags", "note_ko": "그물 집 — 이제 들어간다", "points": [[17, 16], [24, 16], [24, 22], [17, 22]], "flags": ["impassable"], "remove": true},
+  {"type": "region", "note_ko": "물에 잠겼던 집 0 터", "points": [[13, 31], [20, 31], [20, 37], [13, 37]], "height": 1, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "flags", "note_ko": "물에 잠겼던 집 0 — 이제 들어간다", "points": [[13, 31], [20, 31], [20, 37], [13, 37]], "flags": ["impassable"], "remove": true},
+  {"type": "flags", "note_ko": "물에 잠겼던 집 0 — 이제 들어간다", "points": [[13, 31], [20, 31], [20, 37], [13, 37]], "flags": ["impassable"], "remove": true},
+  {"type": "region", "note_ko": "물에 잠겼던 집 1 터", "points": [[24, 33], [32, 33], [32, 39], [24, 39]], "height": 1, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "flags", "note_ko": "물에 잠겼던 집 1 — 이제 들어간다", "points": [[24, 33], [32, 33], [32, 39], [24, 39]], "flags": ["impassable"], "remove": true},
+  {"type": "flags", "note_ko": "물에 잠겼던 집 1 — 이제 들어간다", "points": [[24, 33], [32, 33], [32, 39], [24, 39]], "flags": ["impassable"], "remove": true},
+  {"type": "region", "note_ko": "물에 잠겼던 집 2 터", "points": [[30, 45], [37, 45], [37, 51], [30, 51]], "height": 1, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "flags", "note_ko": "물에 잠겼던 집 2 — 이제 들어간다", "points": [[30, 45], [37, 45], [37, 51], [30, 51]], "flags": ["impassable"], "remove": true},
+  {"type": "flags", "note_ko": "물에 잠겼던 집 2 — 이제 들어간다", "points": [[30, 45], [37, 45], [37, 51], [30, 51]], "flags": ["impassable"], "remove": true},
+  {"type": "region", "note_ko": "물에 잠겼던 집 3 터", "points": [[43, 46], [51, 46], [51, 52], [43, 52]], "height": 1, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "flags", "note_ko": "물에 잠겼던 집 3 — 이제 들어간다", "points": [[43, 46], [51, 46], [51, 52], [43, 52]], "flags": ["impassable"], "remove": true},
+  {"type": "flags", "note_ko": "물에 잠겼던 집 3 — 이제 들어간다", "points": [[43, 46], [51, 46], [51, 52], [43, 52]], "flags": ["impassable"], "remove": true},
+  {"type": "region", "note_ko": "물에 잠겼던 집 4 터", "points": [[40, 56], [48, 56], [48, 62], [40, 62]], "height": 1, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "flags", "note_ko": "물에 잠겼던 집 4 — 이제 들어간다", "points": [[40, 56], [48, 56], [48, 62], [40, 62]], "flags": ["impassable"], "remove": true},
+  {"type": "flags", "note_ko": "물에 잠겼던 집 4 — 이제 들어간다", "points": [[40, 56], [48, 56], [48, 62], [40, 62]], "flags": ["impassable"], "remove": true},
+  {"type": "region", "note_ko": "물에 잠겼던 집 5 터", "points": [[28, 54], [35, 54], [35, 59], [28, 59]], "height": 1, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "flags", "note_ko": "물에 잠겼던 집 5 — 이제 들어간다", "points": [[28, 54], [35, 54], [35, 59], [28, 59]], "flags": ["impassable"], "remove": true},
+  {"type": "flags", "note_ko": "물에 잠겼던 집 5 — 이제 들어간다", "points": [[28, 54], [35, 54], [35, 59], [28, 59]], "flags": ["impassable"], "remove": true},
   {"type": "region", "note_ko": "둑", "points": [[57, 18], [62, 18], [62, 73], [57, 73]], "height": 7, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "cliff"},
   {"type": "wall", "note_ko": "맵 테두리", "points": [[0, 0], [83, 0], [83, 83], [0, 83], [0, 0]], "material": "stone"},
   {
@@ -1310,7 +1346,13 @@
         },
         "unlock": ["db_nameplates"]
        },
-       "fail": {"text": {"ko": "집집에서 떼어 온 문패가 쉰두 장 쌓여 있습니다. 버린 것치고는 가지런한데, 누가 왜 옮겼는지는 어디에도 적혀 있지 않습니다.", "en": "Fifty-two nameplates are piled here, taken down from people's doors. They're stacked too neatly to have been thrown away, but nothing says who brought them, or why."}, "unlock": ["db_nameplates"]}
+       "fail": {
+        "text": {
+         "ko": "집집에서 떼어 온 문패가 쉰두 장 쌓여 있습니다. 버린 것치고는 가지런한데, 누가 왜 옮겼는지는 어디에도 적혀 있지 않습니다.",
+         "en": "Fifty-two nameplates are piled here, taken down from people's doors. They're stacked too neatly to have been thrown away, but nothing says who brought them, or why."
+        },
+        "unlock": ["db_nameplates"]
+       }
       }
      ]
     },
@@ -1358,6 +1400,495 @@
     }
    ],
    "links": []
+  },
+  {
+   "id": "db_h_oda",
+   "note_ko": "촌장 댁",
+   "at": [33, 9],
+   "base": 5,
+   "style": "cottage",
+   "material": "wood",
+   "lit": true,
+   "roof": {"type": "ew", "key": "shingle", "rise": 0.62, "chimneys": [[35.4, 11.0]]},
+   "outer": [[5, 4], [9, 2.2]],
+   "storeys": [
+    {
+     "rows": ["##########", "#........#", "#........#", "#........#", "#........#", "#........#", "#####.####"],
+     "level": 3,
+     "wall_h": 4,
+     "name": {"ko": "촌장 댁", "en": "Elder Belm's House"},
+     "props": [
+      ["carpet", "red", 5, 4, "walk", {"dx": -32.0, "dy": -32.0}],
+      ["long_table", "set", 5, 3, {"dx": -32.0, "dy": 25.6}],
+      ["chair", "n", 4, 4, "walk", {"dx": -10.7, "dy": 12.8}],
+      ["chair", "n", 5, 4, "walk", {"dx": 16.8, "dy": 12.8}],
+      ["bookshelf_tall", "full", 1, 1, {"dx": -9.6, "dy": -9.6}],
+      ["bookshelf_tall", "full_b", 3, 1, {"dx": -20.8, "dy": -9.6}],
+      ["desk", "cluttered", 5, 1, {"dx": -32.0, "dy": -9.6}],
+      ["desk", "intact", 1, 3, {"dx": -9.6, "dy": -28.8}],
+      ["scrolls", "pile", 1, 4, {"dx": -9.6, "dy": 9.6}],
+      ["bank_documents", "bundles", 8, 3, {"dx": 9.6, "dy": -28.8}],
+      ["bookshelf", "full", 8, 4, {"dx": 9.6, "dy": 9.6}]
+     ],
+     "objects": [
+      {
+       "cell": [7, 2],
+       "id": "db_oda_chest",
+       "material": "wood",
+       "hp": 12,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "chest.locked",
+       "loot": {"gold": 40},
+       "art_open": "chest.open",
+       "lock": {"dc": 15, "key": "", "locked": true}
+      }
+     ],
+     "examines": [
+      {
+       "id": "ch_oda_draft",
+       "cell": [6, 3],
+       "ability": "wis",
+       "skill": "insight",
+       "dc": 10,
+       "name": {"ko": "공고문 초안", "en": "Drafts of a Notice"},
+       "success": {
+        "text": {
+         "ko": "같은 공고문을 열한 번 고쳐 썼습니다. 처음 장에는 '바엘 둔이 닫았다'라고 되어 있고, 셋째 장부터 '망가뜨렸다'로 바뀝니다. 다섯째 장의 그 낱말만 종이가 찢어지도록 눌러 썼습니다.",
+         "en": "The same notice, written eleven times. The first sheet says Bael Dun 'closed' it. From the third on, the word is 'broke.' On the fifth, the pen has torn through the paper at that word."
+        }
+       },
+       "fail": {"text": {"ko": "마을 공고문을 여러 번 고쳐 쓴 종이입니다. 귀퉁이가 그을렸습니다.", "en": "Drafts of the village notice. The corners are scorched."}}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "db_h_renna",
+   "note_ko": "베 짜는 집",
+   "at": [46, 9],
+   "base": 5,
+   "style": "cottage",
+   "material": "wood",
+   "lit": true,
+   "roof": {"type": "ew", "key": "shingle", "rise": 0.6},
+   "outer": [[5, 4], [9, 2.0]],
+   "storeys": [
+    {
+     "rows": ["#########", "#.......#", "#.......#", "#.......#", "#.......#", "#.......#", "####.####"],
+     "level": 3,
+     "wall_h": 4,
+     "name": {"ko": "베 짜는 집", "en": "Renna's Weaving House"},
+     "props": [
+      ["carpet", "blue", 4, 4, "walk", {"dx": 0.0, "dy": -32.0}],
+      ["shop_counter", "tidy", 3, 4, {"dx": 31.2, "dy": -32.0}],
+      ["rope_coil", "spool", 5, 3, {"dx": 1.6, "dy": 19.2}],
+      ["goods_shelf", "sparse", 1, 1, {"dx": -9.6, "dy": -9.6}],
+      ["parcels", "stack", 2, 1, {"dx": 27.2, "dy": -9.6}],
+      ["fireplace", "lit", 4, 1, {"dx": 0.0, "dy": -9.6}],
+      ["parcels", "cloth", 6, 1, {"dx": -27.2, "dy": -9.6}],
+      ["dresser", "open", 7, 1, {"dx": 9.6, "dy": -9.6}],
+      ["basket", "empty", 1, 3, {"dx": -9.6, "dy": -28.8}],
+      ["parcels", "cloth", 1, 4, {"dx": -9.6, "dy": 9.6}],
+      ["workbench", "tools", 7, 3, {"dx": 9.6, "dy": -28.8}],
+      ["chest", "closed", 7, 4, {"dx": 9.6, "dy": 9.6}]
+     ],
+     "objects": [{"cell": [6, 3], "id": "db_renna_basket", "material": "wood", "hp": 12, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 12, "bagel": 1}}],
+     "examines": [
+      {
+       "id": "ch_renna_loom",
+       "cell": [3, 3],
+       "ability": "wis",
+       "skill": "perception",
+       "dc": 10,
+       "name": {"ko": "짜다 만 천", "en": "Cloth on the Loom"},
+       "success": {
+        "text": {
+         "ko": "물빛 천에 지붕들이 짜여 있습니다. 못 밑의 마을입니다. 집집마다 창문에 노란 실을 한 올씩 넣었는데, 한 집만 빠져 있습니다.",
+         "en": "Rooftops are woven into the water-colored cloth. It's the village under the lake. Every house has one yellow thread in its window, except one."
+        }
+       },
+       "fail": {"text": {"ko": "푸른 천이 베틀에 반쯤 걸려 있습니다.", "en": "Blue cloth, half finished on the loom."}}
+      }
+     ],
+     "light_sources": [{"id": "db_h_renna_hearth", "cell": [4, 2], "bright": 4, "dim": 3}]
+    }
+   ]
+  },
+  {
+   "id": "db_h_nets",
+   "note_ko": "그물 집",
+   "at": [17, 16],
+   "base": 5,
+   "style": "cottage",
+   "material": "wood",
+   "lit": true,
+   "roof": {"type": "ew", "key": "shingle", "rise": 0.6},
+   "outer": [[5, 4], [9, 1.6]],
+   "storeys": [
+    {
+     "rows": ["#######", "#.....#", "#.....#", "#.....#", "#.....#", "###.###"],
+     "level": 3,
+     "wall_h": 4,
+     "name": {"ko": "그물 집", "en": "The Net House"},
+     "props": [
+      ["stool", "base", 2, 3, "walk", {"dx": 22.1, "dy": 6.4}],
+      ["bench", "base", 4, 3, {"dx": -5.4, "dy": 25.6}],
+      ["storage_jar", "group", 1, 1, {"dx": -9.6, "dy": -9.6}],
+      ["fireplace", "dying", 3, 1, {"dx": 0.0, "dy": -9.6}],
+      ["rope_coil", "stack", 5, 1, {"dx": 9.6, "dy": -9.6}],
+      ["rope_coil", "single", 1, 3, {"dx": -9.6, "dy": -28.8}],
+      ["basket", "food", 5, 3, {"dx": 9.6, "dy": -28.8}]
+     ],
+     "examines": [
+      {
+       "id": "ch_net_knots",
+       "cell": [4, 2],
+       "ability": "dex",
+       "skill": "sleight_of_hand",
+       "dc": 10,
+       "name": {"ko": "벽의 그물", "en": "Net on the Wall"},
+       "success": {
+        "text": {
+         "ko": "매듭 묶은 손이 둘입니다. 하나는 왼손잡이였습니다. 왼손잡이의 매듭은 그물 가운데서 끊기고, 나머지는 다른 손이 끝까지 이어 묶었습니다.",
+         "en": "Two people tied these knots, and one was left-handed. The left-handed knots stop in the middle. The other hand carried on alone to the end."
+        }
+       },
+       "fail": {"text": {"ko": "촘촘하게 묶은 그물입니다. 한 군데도 터지지 않았습니다.", "en": "A tight-knotted net without a single tear."}}
+      }
+     ],
+     "spawns": [
+      {
+       "id": "db_net_widow",
+       "cell": [3, 3],
+       "monster": "commoner",
+       "team": "neutral",
+       "faction": "folk",
+       "facing": [0, 1],
+       "dialogue": "st_net_widow",
+       "name": {"ko": "그물 집 사브", "en": "Sabe of the Net House"},
+       "look": {"skin": "#c8a080", "hair": "#8a8078", "tunic": "#4a5a6a"}
+      }
+     ],
+     "light_sources": [{"id": "db_h_nets_hearth", "cell": [3, 2], "bright": 4, "dim": 3}]
+    }
+   ]
+  },
+  {
+   "id": "db_h_sunk_0",
+   "note_ko": "물에 잠겼던 집 0",
+   "at": [13, 31],
+   "base": 1,
+   "style": "cottage",
+   "material": "wood",
+   "lit": false,
+   "roof": {"type": "ew", "key": "shingle", "rise": 0.5},
+   "outer": [[1, 3], [4, 1.6]],
+   "storeys": [
+    {
+     "rows": ["#######", "#.....#", "#.....#", "#.....#", "#.....#", "###.###"],
+     "level": 3,
+     "wall_h": 3,
+     "name": {"ko": "물에 잠겼던 집 0", "en": "Drowned House"},
+     "props": [
+      ["carpet", "round", 3, 3, "walk", {"dx": 0.0, "dy": -6.4}],
+      ["chair", "e", 2, 3, "walk", {"dx": 18.0, "dy": -12.8}],
+      ["chair", "w", 4, 3, "walk", {"dx": -18.0, "dy": -12.8}],
+      ["nightstand", "plain", 1, 1, {"dx": -9.6, "dy": -9.6}],
+      ["fireplace", "cold", 3, 1, {"dx": 0.0, "dy": -9.6}],
+      ["bed", "made", 5, 1, {"dx": 9.6, "dy": -9.6}],
+      ["chest", "closed", 1, 3, {"dx": -9.6, "dy": -28.8}],
+      ["kitchen_table", "messy", 5, 3, {"dx": 9.6, "dy": -28.8}]
+     ],
+     "objects": [{"cell": [4, 3], "id": "db_sunk_box_0", "material": "wood", "hp": 12, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 18}}],
+     "examines": [
+      {
+       "id": "ch_sunk_pot",
+       "cell": [4, 2],
+       "ability": "int",
+       "skill": "investigation",
+       "dc": 10,
+       "name": {"ko": "진흙이 찬 솥", "en": "Pot Full of Silt"},
+       "success": {"text": {"ko": "솥 안 진흙을 걷어 내자 숟가락이 다섯 나옵니다. 넷은 크고 하나는 작습니다.", "en": "You clear the silt from the pot and find five spoons. Four are large and one is small."}},
+       "fail": {"text": {"ko": "솥 안에 못 바닥 진흙이 굳어 있습니다.", "en": "The mud of the lakebed has set hard in the pot."}}
+      }
+     ],
+     "figures": [{"id": "db_sunk_cook", "cell": [3, 3], "look": {"skin": "#d8b088", "hair": "#7a3a1e", "tunic": "#5a6a6a"}, "facing": [0, 1], "pose": ["cast_point", 0.3]}]
+    }
+   ]
+  },
+  {
+   "id": "db_h_sunk_1",
+   "note_ko": "물에 잠겼던 집 1",
+   "at": [24, 33],
+   "base": 1,
+   "style": "cottage",
+   "material": "wood",
+   "lit": false,
+   "roof": {"type": "ew", "key": "shingle", "rise": 0.5},
+   "outer": [[1, 3], [4, 1.6]],
+   "storeys": [
+    {
+     "rows": ["########", "#......#", "#......#", "#......#", "#......#", "####.###"],
+     "level": 3,
+     "wall_h": 3,
+     "name": {"ko": "물에 잠겼던 집 1", "en": "Drowned House"},
+     "props": [
+      ["handcart", "loaded", 5, 3, {"dx": -18.8, "dy": 6.4}],
+      ["ledger", "stack", 2, 3, {"dx": 28.4, "dy": -6.4}],
+      ["barrel", "stack", 1, 1, {"dx": -9.6, "dy": -9.6}],
+      ["sack", "pile", 3, 1, {"dx": -24.5, "dy": -9.6}],
+      ["crate", "stack", 4, 1, {"dx": 24.5, "dy": -9.6}],
+      ["goods_crate", "produce", 6, 1, {"dx": 9.6, "dy": -9.6}],
+      ["barrel", "intact", 1, 3, {"dx": -9.6, "dy": -28.8}],
+      ["supply_pile", "a", 6, 3, {"dx": 9.6, "dy": -28.8}]
+     ],
+     "objects": [
+      {
+       "cell": [6, 2],
+       "id": "db_sunk_box_1",
+       "material": "wood",
+       "hp": 12,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "chest.locked",
+       "loot": {"gold": 26, "potion_of_healing": 1},
+       "art_open": "chest.open",
+       "lock": {"dc": 15, "key": "", "locked": true}
+      }
+     ],
+     "examines": [
+      {
+       "id": "ch_sunk_wall",
+       "cell": [2, 2],
+       "ability": "int",
+       "skill": "nature",
+       "dc": 10,
+       "name": {"ko": "벽에 난 줄", "en": "Lines on the Wall"},
+       "success": {
+        "text": {
+         "ko": "벽의 물자국이 세 줄입니다. 가장 낮은 줄에만 손톱 긁힌 자리가 있습니다. 물이 거기까지 찼을 때, 이 집에는 아직 움직이는 사람이 있었습니다.",
+         "en": "There are three waterlines on the wall. Only the lowest has fingernail marks beside it. When the water was that high, someone in this house could still move."
+        }
+       },
+       "fail": {"text": {"ko": "물이 빠지며 남긴 줄이 벽에 여럿 나 있습니다.", "en": "The falling water left several lines on the wall."}}
+      }
+     ],
+     "figures": [{"id": "db_sunk_smith", "cell": [4, 3], "look": {"skin": "#8a5a3c", "hair": "#2a2220", "tunic": "#4a4a4a"}, "facing": [-1, 0], "pose": ["idle", 0.0]}]
+    }
+   ]
+  },
+  {
+   "id": "db_h_sunk_2",
+   "note_ko": "물에 잠겼던 집 2",
+   "at": [30, 45],
+   "base": 1,
+   "style": "cottage",
+   "material": "wood",
+   "lit": false,
+   "roof": {"type": "ew", "key": "shingle", "rise": 0.5},
+   "outer": [[1, 3], [4, 1.6]],
+   "storeys": [
+    {
+     "rows": ["#######", "#.....#", "#.....#", "#.....#", "#.....#", "###.###"],
+     "level": 3,
+     "wall_h": 3,
+     "name": {"ko": "물에 잠겼던 집 2", "en": "Drowned House"},
+     "props": [
+      ["stool", "base", 2, 3, "walk", {"dx": 30.5, "dy": 0.0}],
+      ["stool", "base", 4, 3, "walk", {"dx": -13.8, "dy": 0.0}],
+      ["bed", "messy", 1, 1, {"dx": -9.6, "dy": -9.6}],
+      ["fireplace", "cold", 3, 1, {"dx": 0.0, "dy": -9.6}],
+      ["straw_pile", "a", 5, 1, {"dx": 9.6, "dy": -9.6}],
+      ["bedroll", "used", 1, 3, {"dx": -9.6, "dy": -28.8}],
+      ["cooking_pot", "cold", 5, 3, {"dx": 9.6, "dy": -28.8}]
+     ],
+     "objects": [{"cell": [5, 2], "id": "db_sunk_box_2", "material": "wood", "hp": 12, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 7}}],
+     "examines": [
+      {
+       "id": "ch_sunk_boat",
+       "cell": [2, 3],
+       "ability": "wis",
+       "skill": "insight",
+       "dc": 10,
+       "name": {"ko": "종이배", "en": "Paper Boat"},
+       "success": {
+        "text": {
+         "ko": "아이의 손바닥에 종이배가 놓여 있습니다. 열다섯 해를 물속에 있었는데 젖지 않았습니다. 호박빛이 배까지 함께 감쌌습니다.",
+         "en": "A paper boat rests on the child's palm. It spent fifteen years underwater and never got wet. The amber closed over it, too."
+        }
+       },
+       "fail": {"text": {"ko": "아이가 무언가를 두 손에 받쳐 들고 있습니다.", "en": "The child is holding something up in both hands."}}
+      }
+     ],
+     "figures": [{"id": "db_sunk_kid", "cell": [3, 3], "look": {"skin": "#c8a080", "hair": "#5a3a24", "tunic": "#7a6a4a"}, "facing": [0, 1], "pose": ["idle", 0.0], "size": 0.7}]
+    }
+   ]
+  },
+  {
+   "id": "db_h_sunk_3",
+   "note_ko": "물에 잠겼던 집 3",
+   "at": [43, 46],
+   "base": 1,
+   "style": "cottage",
+   "material": "wood",
+   "lit": false,
+   "roof": {"type": "ew", "key": "shingle", "rise": 0.5},
+   "outer": [[1, 3], [4, 1.6]],
+   "storeys": [
+    {
+     "rows": ["########", "#......#", "#......#", "#......#", "#......#", "####.###"],
+     "level": 3,
+     "wall_h": 3,
+     "name": {"ko": "물에 잠겼던 집 3", "en": "Drowned House"},
+     "props": [
+      ["carpet", "round", 4, 3, "walk", {"dx": -32.0, "dy": -6.4}],
+      ["chair", "e", 3, 3, "walk", {"dx": -21.1, "dy": -12.8}],
+      ["chair", "w", 4, 3, "walk", {"dx": 21.1, "dy": -12.8}],
+      ["bed", "made", 1, 1, {"dx": -9.6, "dy": -9.6}],
+      ["dresser", "closed", 3, 1, {"dx": -24.5, "dy": -9.6}],
+      ["fireplace", "cold", 4, 1, {"dx": 24.5, "dy": -9.6}],
+      ["nightstand", "plain", 6, 1, {"dx": 9.6, "dy": -9.6}],
+      ["chest", "closed", 1, 3, {"dx": -9.6, "dy": -28.8}],
+      ["kitchen_table", "messy", 6, 3, {"dx": 9.6, "dy": -28.8}]
+     ],
+     "objects": [
+      {
+       "cell": [6, 2],
+       "id": "db_sunk_box_3",
+       "material": "wood",
+       "hp": 12,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "chest.locked",
+       "loot": {"gold": 33},
+       "art_open": "chest.open",
+       "lock": {"dc": 10, "key": "", "locked": true}
+      }
+     ],
+     "examines": [
+      {
+       "id": "ch_sunk_ring",
+       "cell": [4, 4],
+       "ability": "wis",
+       "skill": "insight",
+       "dc": 10,
+       "name": {"ko": "바닥의 가락지", "en": "Ring on the Floor"},
+       "success": {
+        "text": {
+         "ko": "마주 선 두 사람 사이에 가락지가 떨어져 있습니다. 던진 것인지, 끼워 주려다 놓친 것인지는 알 수 없습니다. 둘의 표정은 양쪽 다 어울립니다.",
+         "en": "A ring lies between the two of them. Thrown, or dropped on its way to a finger? You can't say. Their faces would fit either."
+        }
+       },
+       "fail": {"text": {"ko": "진흙 속에서 무언가 반짝입니다.", "en": "Something glints in the mud."}}
+      }
+     ],
+     "figures": [
+      {"id": "db_sunk_pair_a", "cell": [3, 3], "look": {"skin": "#b08060", "hair": "#c0a060", "tunic": "#6a4a4a"}, "facing": [1, 0], "pose": ["cast_point", 0.3]},
+      {"id": "db_sunk_pair_b", "cell": [4, 3], "look": {"skin": "#e0bc98", "hair": "#8a8078", "tunic": "#4a5a4a"}, "facing": [-1, 0], "pose": ["cast_point", 0.3]}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "db_h_sunk_4",
+   "note_ko": "물에 잠겼던 집 4",
+   "at": [40, 56],
+   "base": 1,
+   "style": "cottage",
+   "material": "wood",
+   "lit": false,
+   "roof": {"type": "ew", "key": "shingle", "rise": 0.5},
+   "outer": [[1, 3], [4, 1.6]],
+   "storeys": [
+    {
+     "rows": ["########", "#......#", "#......#", "#......#", "#......#", "####.###"],
+     "level": 3,
+     "wall_h": 3,
+     "name": {"ko": "물에 잠겼던 집 4", "en": "Drowned House"},
+     "props": [
+      ["stool", "base", 3, 3, "walk", {"dx": -6.6, "dy": 0.0}],
+      ["stool", "base", 4, 3, "walk", {"dx": 25.9, "dy": 0.0}],
+      ["straw_pile", "a", 1, 1, {"dx": -9.6, "dy": -9.6}],
+      ["bed", "messy", 3, 1, {"dx": -24.5, "dy": -9.6}],
+      ["fireplace", "cold", 4, 1, {"dx": 24.5, "dy": -9.6}],
+      ["crate", "intact", 6, 1, {"dx": 9.6, "dy": -9.6}],
+      ["bedroll", "used", 1, 3, {"dx": -9.6, "dy": -28.8}],
+      ["cooking_pot", "cold", 6, 3, {"dx": 9.6, "dy": -28.8}]
+     ],
+     "examines": [
+      {
+       "id": "ch_sunk_bed",
+       "cell": [2, 2],
+       "ability": "str",
+       "skill": "athletics",
+       "dc": 10,
+       "name": {"ko": "뒤집힌 침대", "en": "Upturned Bed"},
+       "success": {"text": {"ko": "침대를 들추자 나무 병정 하나와 짝 없는 양말 다섯이 나옵니다. 침대 밑은 어느 집이나 같습니다.", "en": "You heave the bed up and find one wooden soldier and five odd socks. It's the same under every bed."}},
+       "fail": {"text": {"ko": "침대가 진흙에 단단히 박혀 있습니다.", "en": "The bed is stuck fast in the mud."}}
+      }
+     ],
+     "spawns": [
+      {
+       "id": "db_mud_digger",
+       "cell": [4, 3],
+       "monster": "commoner",
+       "team": "neutral",
+       "faction": "folk",
+       "facing": [0, 1],
+       "dialogue": "st_mud_digger",
+       "name": {"ko": "진흙 파는 토비", "en": "Tobb, Up to the Elbows"},
+       "look": {"skin": "#b08060", "hair": "#2a2220", "tunic": "#5a4a3a"}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "db_h_sunk_5",
+   "note_ko": "물에 잠겼던 집 5",
+   "at": [28, 54],
+   "base": 1,
+   "style": "cottage",
+   "material": "wood",
+   "lit": false,
+   "roof": {"type": "ew", "key": "shingle", "rise": 0.5},
+   "outer": [[1, 3], [4, 1.6]],
+   "storeys": [
+    {
+     "rows": ["#######", "#.....#", "#.....#", "#.....#", "###.###"],
+     "level": 3,
+     "wall_h": 3,
+     "name": {"ko": "물에 잠겼던 집 5", "en": "Drowned House"},
+     "props": [
+      ["stool", "base", 2, 3, "walk", {"dx": 22.1, "dy": -25.6}],
+      ["bench", "base", 4, 3, {"dx": -5.4, "dy": -6.4}],
+      ["rope_coil", "stack", 1, 1, {"dx": -9.6, "dy": -9.6}],
+      ["rope_coil", "single", 1, 3, {"dx": -9.6, "dy": -28.8}],
+      ["basket", "food", 5, 3, {"dx": 9.6, "dy": -28.8}]
+     ],
+     "objects": [{"cell": [4, 2], "id": "db_sunk_box_5", "material": "wood", "hp": 12, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 15}}],
+     "examines": [
+      {
+       "id": "ch_sunk_letter",
+       "cell": [4, 2],
+       "ability": "int",
+       "skill": "history",
+       "dc": 10,
+       "name": {"ko": "병 속의 편지", "en": "Letter in a Bottle"},
+       "success": {
+        "text": {
+         "ko": "「[letter]물이 들면 북쪽 언덕으로 갈 것. 나는 무릎이 아프니 기다리지 말 것. / 기다리면 혼난다.[/letter]」 병마개는 단단히 막혀 있습니다.",
+         "en": "\"[letter]If the water comes, make for the north hill. My knees are bad, so don't wait for me. / Wait and you'll catch it.[/letter]\" The bottle is stoppered tight."
+        }
+       },
+       "fail": {"text": {"ko": "진흙에 반쯤 묻힌 병 속에 종이가 있습니다.", "en": "There's paper in a bottle half buried in the mud."}}
+      }
+     ],
+     "figures": [{"id": "db_sunk_old", "cell": [3, 2], "look": {"skin": "#8a5a3c", "hair": "#2a2220", "tunic": "#5a5a6a"}, "facing": [0, 1], "pose": ["idle", 0.0]}]
+    }
+   ]
   }
  ],
  "source": "original"

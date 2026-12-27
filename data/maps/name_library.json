@@ -26,7 +26,7 @@
  ],
  "figures": [
   {
-   "id": "nl_waiting_0",
+   "id": "nl_waiting_0", "dialogue": "st_waiting_a",
    "cell": [3, 22],
    "look": {"skin": "#8a8480", "hair": "#6a6460", "tunic": "#48444a", "hair_style": "hair_messy", "weapon": ""},
    "facing": [0, 1],
@@ -35,7 +35,7 @@
    "when": ["!nl_names_free"]
   },
   {
-   "id": "nl_waiting_1",
+   "id": "nl_waiting_1", "dialogue": "st_waiting_b",
    "cell": [4, 26],
    "look": {"skin": "#8a8480", "hair": "#6a6460", "tunic": "#54483e", "hair_style": "hair_bun", "weapon": ""},
    "facing": [0, 1],
@@ -44,7 +44,7 @@
    "when": ["!nl_names_free"]
   },
   {
-   "id": "nl_waiting_2",
+   "id": "nl_waiting_2", "dialogue": "st_waiting_c",
    "cell": [7, 22],
    "look": {"skin": "#8a8480", "hair": "#6a6460", "tunic": "#3e4a48", "hair_style": "hair_short", "weapon": ""},
    "facing": [0, 1],
@@ -53,7 +53,7 @@
    "when": ["!nl_names_free"]
   },
   {
-   "id": "nl_waiting_3",
+   "id": "nl_waiting_3", "dialogue": "st_waiting_d",
    "cell": [3, 30],
    "look": {"skin": "#8a8480", "hair": "#6a6460", "tunic": "#4a3e48", "hair_style": "hair_long", "weapon": ""},
    "facing": [0, 1],
