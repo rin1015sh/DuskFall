@@ -198,7 +198,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/epilogue.gd`의 고르는 차례를 본다 |
 | 원본 | `data/content/epilogue.json:29` |
-| 미리 돌려 본 결과 | 시뮬레이션 16개에서 나온 장면: db_bell, fenel_mother, fenel_name, lg_home, lm_free, nh_dark, sw_line |
+| 미리 돌려 본 결과 | 시뮬레이션 16개에서 나온 장면: cw_cold, db_bell, fenel_mother, fenel_name, ff_wings, gs_sunrise, lg_home, lm_free, nh_dark, nl_patron, nl_verdict, sw_line |
 
 ## EN-012 에필로그 묶음 torvan(장면 10개)
 
@@ -342,7 +342,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/epilogue.gd`의 고르는 차례를 본다 |
 | 원본 | `data/content/epilogue.json:147` |
-| 미리 돌려 본 결과 | 시뮬레이션 16개에서 나온 장면: iren_1, iren_8, iren_9 |
+| 미리 돌려 본 결과 | 시뮬레이션 16개에서 나온 장면: iren_11, iren_8, iren_9 |
 
 ## EN-020 에필로그 묶음 love_torvan(장면 2개)
 

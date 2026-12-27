@@ -85,7 +85,7 @@
 | 테스트 ID | QA-005 |
 | 목적 | 재 망토: 끝나는 길 4가지 |
 | 시작 조건 | 퀘스트가 시작된 상태. 시작하는 곳: 사이라 벨 대화 `ashcloak_ambush/why` 「왜 우릴 죽이려는 거예요? 우린 이게 뭔지도 몰라요.」 / 사이라 벨 대화 `ashcloak_ambush/withdraw` 「활 내려. 다섯으로는 우리 못 막아.」 / 맵 언덕길(맵 방문) |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다 |
 | 행동 | 완료 `together` 「칼레단 광장 — 재망토가 점등인을 붙잡고 우리를 올려 보냈다.」: 대화 `calledan_factions/ashcloak` 「(마로크에게) 약속대로 왔어요. 우리가 설 자리는 어디예요?」 / 대화 `calledan_factions/ashcloak_cut` 「(마로크에게) 약속대로 왔어요. 카스가 지키던 데를 지나서요.」 / 대화 `calledan_factions/ashcloak_heir` 「(재망토 부관들에게) 단장이 한 약속은 아직 살아 있어요?」<br>완료 `end_alone` 「칼레단 광장에서 재망토와 손잡지 않고 우리끼리 갔다.」: 대화 `calledan_factions/osrel` 「이세른, 저 마법사들 중에 오스렐이 있어요? 주문부터 멈추게…」 / 대화 `calledan_factions/alone` 「어느 쪽 편도 안 들어요. 다들 비켜요.」<br>완료 `end_house` 「칼레단 광장에서 재망토 대신 저녁의 집 편에 섰다.」: 대화 `calledan_factions/house` 「(세레이에게) 원장님, 저 문 좀 열어 주시겠어요?」 / 대화 `calledan_factions/house_seized` 「(수사들에게) 이 집이 누구 말을 듣는지 잊었어? 문으로 가.」 / 대화 `calledan_factions/house_heir` 「(오렐 수사에게) 원장님 열쇠, 당신이 갖고 있죠. 문을 열…」<br>완료 `end_marok_dead` 「마로크 엘스가 쓰러졌다. 재망토는 단장 없이 남았다.」: 호박 평원의 재망토 단장 마로크(`marok`)(`marok` 죽음) / 왕도 칼레단의 재망토 단장 마로크(`marok_square`)(`marok_square` 죽음) |
 | 대화 선택지 | 정확한 말은 [재 망토](../05_Quest_Database/mq_ashcloak.md)의 단계 표와 흐름도에 있다 |
@@ -104,7 +104,7 @@
 | 테스트 ID | QA-006 |
 | 목적 | 저녁의 집: 끝나는 길 5가지 |
 | 시작 조건 | 퀘스트가 시작된 상태. 시작하는 곳: 브루나 오스케 대화 `recruit_bruna/who` 「그럼 누가 고칠 수 있어요?」 / 브루나 오스케 대화 `recruit_bruna_camp/mark` 「치유사를 찾고 있어요. 이 손등의 낙인 때문에.」 / 오렐 수사 대화 `house_outpost/cure` 「이 낙인을 고칠 수 있다던데요.」 / 원장 세레이 대화 `abbess_serei/called` 「왕께서 부르신다고요?」 |
-| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=6 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=7 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다 |
 | 행동 | 완료 `freed` 「저녁 등불이 꺼지고 쉼터의 사람들이 깨어났다.」: 원장 세레이 대화 `abbess_serei/freed_peace` 「이 사람들을 놓아주세요.」 / 원장 세레이 대화 `abbess_serei/freed_fight` 「(저녁 등불을 깬다)」 전투 뒤 / 원장 세레이 대화 `abbess_serei/lamp_broken` 전투 뒤<br>완료 `protected` 「쉼터를 그대로 두었다. 마지막 저녁에 해시계탑 문이 열린다.」: 원장 세레이 대화 `abbess_serei/protected` 「그대로 두세요. 대신 왕께 가는 길을 열어 주세요.」<br>완료 `seized` 「저녁의 집이 우리 말을 듣는다.」: 원장 세레이 대화 `abbess_serei/seized` 「이제 이 집은 우리 거야. 수사들부터 물려.」 / 원장 세레이 대화 `abbess_serei/seize_fight` 「이제 이 집은 우리 거야. 수사들부터 물려.」 전투 뒤<br>완료 `door` 「저녁의 집 사제들이 해시계탑 문을 열었다.」: 대화 `calledan_factions/house` 「(세레이에게) 원장님, 저 문 좀 열어 주시겠어요?」 / 대화 `calledan_factions/house_seized` 「(수사들에게) 이 집이 누구 말을 듣는지 잊었어? 문으로 가.」 / 대화 `calledan_factions/house_heir` 「(오렐 수사에게) 원장님 열쇠, 당신이 갖고 있죠. 문을 열…」<br>완료 `end_serei_dead` 「세레이 원장이 죽었다. 저녁의 집은 대답을 잃었다.」: 왕도 칼레단의 원장 세레이(`serei_square`)(`serei_square` 죽음) / 왕도 칼레단의 원장 세레이(`block_serei`)(`block_serei` 죽음) / 저녁의 집 본원의 원장 세레이(`serei`)(`serei` 죽음) / 그 밖의 2가지 |
 | 대화 선택지 | 정확한 말은 [저녁의 집](../05_Quest_Database/mq_house_of_evening.md)의 단계 표와 흐름도에 있다 |
@@ -351,7 +351,7 @@
 | 테스트 ID | QA-019 |
 | 목적 | 일곱 번의 종: 끝나는 길 1가지 |
 | 시작 조건 | 퀘스트가 시작된 상태. 시작하는 곳: 점등인 카일렌 모르 대화 `lamplighter_bells/greet` / 대화 `calledan_threshold/cross` 「넘는다. 저녁 들판에는 다시 못 온다.」 |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다 |
 | 행동 | 완료 `end_gate` 「칼레단 성문을 넘었다. 종은 이제 해시계탑에서 운다.」: 대화 `calledan_threshold/cross` 「넘는다. 저녁 들판에는 다시 못 온다.」 |
 | 대화 선택지 | 정확한 말은 [일곱 번의 종](../05_Quest_Database/mq_seven_bells.md)의 단계 표와 흐름도에 있다 |
@@ -389,7 +389,7 @@
 | 테스트 ID | QA-021 |
 | 목적 | 미뤄진 헌납: 끝나는 길 4가지 |
 | 시작 조건 | 퀘스트가 시작된 상태. 시작하는 곳: 오드릭 바르탄 대화 `tithe_night/blackmail` 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」 |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다 |
 | 행동 | 완료 `odric` 「빚을 영주의 장부로 돌렸다. 영주는 다음 헌납을 서둘러야 한다.」: 수금 수사 페넬 대화 `debt_collector/odric` 「빚은 영주가 졌잖아요. 서명한 사람한테 가서 받아요.」<br>완료 `forged` 「위조 영수증이 통했다. 저녁의 집은 받은 셈 치고 돌아갔다.」: 수금 수사 페넬 대화 `debt_collector/forged` 「여기 영수증이에요. 영주가 벌써 치렀어요.」<br>완료 `orso` 「빚 대신 오르소를 내주었다.」: 수금 수사 페넬 대화 `debt_collector/give_orso` 「[오르소] 이 사람으로 하죠. 오르소요. 반쪽 해도 있어요.」<br>완료 `fought` 「수금 수사 일행을 쓰러뜨렸다.」: 호박 평원 구역 debt_ambush(구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) |
 | 대화 선택지 | 정확한 말은 [미뤄진 헌납](../05_Quest_Database/sq_deferred_tithe.md)의 단계 표와 흐름도에 있다 |
@@ -427,7 +427,7 @@
 | 테스트 ID | QA-023 |
 | 목적 | 서쪽 망루의 닻: 끝나는 길 3가지 |
 | 시작 조건 | 퀘스트가 시작된 상태. 시작하는 곳: 맵 왕도 칼레단(맵 방문) / 카스 엘스 대화 `seventh_anchor/kept` 「아직은 못 끊어요. 더 버텨 줘요.」 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다 |
 | 행동 | 완료 `cut` 「테반을 끊었다. '왕한테 전하게. 울어도 된다고.'」: 테반 루크 대화 `first_anchor/cut` 「비슷해요. 당신을 끊으러 왔어요.」<br>완료 `end_kept` 「테반을 그대로 두었다. 그는 다시 별 없는 하늘을 본다.」: 테반 루크 대화 `first_anchor/keep` 「줄자는 다음에요. 조금만 더 붙들고 계세요.」<br>완료 `end_teven_dead` 「테반 루크가 죽었다. 첫째 닻이 무너졌다.」: 왕도 칼레단의 테반 루크(`teven`)(`teven` 죽음) |
 | 대화 선택지 | 정확한 말은 [서쪽 망루의 닻](../05_Quest_Database/sq_first_anchor.md)의 단계 표와 흐름도에 있다 |
@@ -522,7 +522,7 @@
 | 테스트 ID | QA-028 |
 | 목적 | 등불 값: 끝나는 길 3가지 |
 | 시작 조건 | 퀘스트가 시작된 상태. 시작하는 곳: 레오닉 바르탄 대화 `recruit_leonic/join` 「직접 확인해 봐요. 아무한테도 말 안 할 테니까.」 / 레오닉 바르탄 대화 `recruit_leonic/join_ask` 「아버지한테 직접 물어봐요. 우리가 옆에 있을게요.」 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다 |
 | 행동 | 완료 `lord` 「레오닉이 영지를 맡아 피난민에게 땅을 열었다.」: 점등인 카일렌 모르 대화 `gnomon_gate/opened` 「(오드릭에게) 영지는 레오닉한테 맡기세요. 이천 명을 살릴 …」<br>완료 `son` 「레오닉이 헌납을 이어 간다. 아버지보다 능숙하게.」: 점등인 카일렌 모르 대화 `gnomon_gate/kept` 「레오닉, 아버지가 하던 대로 해요. 이번엔 당신이 고르고요.」<br>완료 `lamp_out` 「등불이 꺼졌다.」: 점등인 카일렌 모르 대화 `gnomon_gate/lamp_out` 「레오닉, 저 등이 당신을 묶은 불이죠. 꺼요. 당신 손으로.」 |
 | 대화 선택지 | 정확한 말은 [등불 값](../05_Quest_Database/cq_leonic.md)의 단계 표와 흐름도에 있다 |
@@ -550,7 +550,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 단계 조건은 data/content/quests.json:488에서 본다 |
 | 원본 | `data/content/quests.json:488` |
-| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: leave |
+| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: 없음 |
 | 관련 문서 | [멈춘 숨](../05_Quest_Database/cq_iren.md), [해시계탑](../02_World_and_Maps/gnomon.md) |
 
 ## QA-030 놓은 손: 끝나는 길 5가지
@@ -579,7 +579,7 @@
 | 테스트 ID | QA-031 |
 | 목적 | 입장료: 끝나는 길 4가지 |
 | 시작 조건 | 퀘스트가 시작된 상태. 시작하는 곳: 오르소 케인 대화 `recruit_orso_camp/join` 「그럼 같이 가는 거지?」 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다 |
 | 행동 | 완료 `given` 「오르소를 저녁의 집에 넘겼다. 그는 류트를 남겼다.」: 수금 수사 페넬 대화 `debt_collector/give_orso` 「[오르소] 이 사람으로 하죠. 오르소요. 반쪽 해도 있어요.」<br>완료 `ring` 「오르소가 어머니의 반지를 가져갔다. 기념품이라고 했다.」: 오르소 케인 대화 `orso_mother/ring` 「반지, 네가 챙겨.」<br>완료 `sang` 「오르소가 어머니 앞에서 성가대 노래를 불렀다. 15년 늦게.」: 오르소 케인 대화 `orso_mother/sing` 「노래를 불러 드려.」<br>완료 `end_unvisited` 「오르소는 끝내 어머니의 거리에 닿지 못했다.」: 오르소 케인 대화 `recruit_orso_camp/join` 「그럼 같이 가는 거지?」 / 대화 `gnomon_threshold/away` 「(돌아선다. 해는 남의 손에 맡기고, 여기서 영영 떠난다)」 |
 | 대화 선택지 | 정확한 말은 [입장료](../05_Quest_Database/cq_orso.md)의 단계 표와 흐름도에 있다 |
@@ -598,7 +598,7 @@
 | 테스트 ID | QA-032 |
 | 목적 | 등을 켜 둔 집: 끝나는 길 1가지 |
 | 시작 조건 | 퀘스트가 시작된 상태. 시작하는 곳: 맵 바르탄, 먹힌 뒤(맵 방문) / 종 `bell_5`(종 5번째) / 맵 호박 평원(맵 방문) |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다 |
 | 행동 | 완료 `returned` 「마지막 장을 오드릭에게 돌려주었다. 그는 뒷면에 사슬에 묶인 열 사람의 이름을 적었다.」: 오드릭 바르탄 대화 `calledan_odric/page` 「(장부의 마지막 장을 내민다)」 |
 | 대화 선택지 | 정확한 말은 [등을 켜 둔 집](../05_Quest_Database/sq_swallowed_vartan.md)의 단계 표와 흐름도에 있다 |
@@ -626,7 +626,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 단계 조건은 data/content/quests.json:560에서 본다 |
 | 원본 | `data/content/quests.json:560` |
-| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: 없음 |
+| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
 | 관련 문서 | [집이 어느 쪽이야](../05_Quest_Database/sq_red_door.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
 ## QA-034 왼짝 장화: 끝나는 길 2가지
@@ -645,7 +645,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 단계 조건은 data/content/quests.json:561에서 본다 |
 | 원본 | `data/content/quests.json:561` |
-| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: 없음 |
+| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
 | 관련 문서 | [왼짝 장화](../05_Quest_Database/sq_left_boot.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
 ## QA-035 열어 보지 마시오: 끝나는 길 2가지
@@ -655,7 +655,7 @@
 | 테스트 ID | QA-035 |
 | 목적 | 열어 보지 마시오: 끝나는 길 2가지 |
 | 시작 조건 | 퀘스트가 시작된 상태. 시작하는 곳: 다친 전령 대화 `sq_rund/ask` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다 |
 | 행동 | 완료 `done` 「페렌은 이제 문을 보지 않는다.」: 페렌 대화 `sq_feren/same` 「늦은 건 너래요.」 / 페렌 대화 `sq_feren/cost` 「오데트는 당신을 기다리면서 자기 하루를 다 팔았어요.」 / 페렌 대화 `sq_feren/watch` 「(문 쪽 의자에 앉는다) 내가 대신 볼게요. 좀 쉬어요.」 / 그 밖의 4가지<br>실패 `shut` 「오데트는 더 이야기하려 하지 않는다.」: 오데트 대화 `sq_odette/nothing` 「별거 없었어요.」 / 오데트 대화 `sq_odette/lost` 「상자는 길에서 잃어버렸어요.」 |
 | 대화 선택지 | 정확한 말은 [열어 보지 마시오](../05_Quest_Database/sq_do_not_open.md)의 단계 표와 흐름도에 있다 |
@@ -664,7 +664,7 @@
 | 후속 콘텐츠 | 이어지는 퀘스트: [마지막 손님](../05_Quest_Database/sq_last_cup.md) |
 | 실패 시 확인할 사항 | 단계 조건은 data/content/quests.json:562에서 본다 |
 | 원본 | `data/content/quests.json:562` |
-| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: 없음 |
+| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
 | 관련 문서 | [열어 보지 마시오](../05_Quest_Database/sq_do_not_open.md), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
 ## QA-036 받지 못한 품삯: 끝나는 길 1가지
@@ -683,7 +683,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 단계 조건은 data/content/quests.json:563에서 본다 |
 | 원본 | `data/content/quests.json:563` |
-| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: 없음 |
+| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: side, side_fight |
 | 관련 문서 | [받지 못한 품삯](../05_Quest_Database/sq_wages.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
 ## QA-037 마지막 손님: 끝나는 길 1가지
@@ -693,7 +693,7 @@
 | 테스트 ID | QA-037 |
 | 목적 | 마지막 손님: 끝나는 길 1가지 |
 | 시작 조건 | 퀘스트가 시작된 상태. 시작하는 곳: 눈먼 셀마 대화 `sq_selma/greet` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다 |
 | 행동 | 완료 `done` 「셀마가 열다섯 해 만에 마감 종을 울렸다.」: 눈먼 셀마 대화 `sq_selma/toast` 「(잔을 든다) 마지막 손님들을 위해.」 |
 | 대화 선택지 | 정확한 말은 [마지막 손님](../05_Quest_Database/sq_last_cup.md)의 단계 표와 흐름도에 있다 |
@@ -731,7 +731,7 @@
 | 테스트 ID | QA-039 |
 | 목적 | 할머니의 간장독: 끝나는 길 1가지 |
 | 시작 조건 | 퀘스트가 시작된 상태. 시작하는 곳: 간장독 할머니 대화 `sq_denna/ask` 「제가 가져올게요.」 |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다 |
 | 행동 | 완료 `done` 「간장독의 자리가 찼다.」: 간장독 할머니 대화 `sq_denna/whole` 「(독을 자리에 내려놓는다)」 / 간장독 할머니 대화 `sq_denna/seed` 「이 독이면 될까요?」 / 간장독 할머니 대화 `sq_denna/mended` 「(깨진 독을 이어 붙여 내놓는다) 한 번 깨졌었어요.」 / 그 밖의 2가지 |
 | 대화 선택지 | 정확한 말은 [할머니의 간장독](../05_Quest_Database/sq_soy_crock.md)의 단계 표와 흐름도에 있다 |
@@ -740,7 +740,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 단계 조건은 data/content/quests.json:566에서 본다 |
 | 원본 | `data/content/quests.json:566` |
-| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: 없음 |
+| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
 | 관련 문서 | [할머니의 간장독](../05_Quest_Database/sq_soy_crock.md), [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
 ## QA-040 우는 우물: 끝나는 길 1가지
@@ -759,7 +759,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 단계 조건은 data/content/quests.json:567에서 본다 |
 | 원본 | `data/content/quests.json:567` |
-| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: 없음 |
+| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
 | 관련 문서 | [우는 우물](../05_Quest_Database/sq_weeping_well.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
 ## QA-041 고양이 회의: 끝나는 길 1가지
@@ -778,7 +778,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 단계 조건은 data/content/quests.json:568에서 본다 |
 | 원본 | `data/content/quests.json:568` |
-| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: 없음 |
+| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: side, side_fight |
 | 관련 문서 | [고양이 회의](../05_Quest_Database/sq_cat_council.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
 ## QA-042 별 줍는 사람: 끝나는 길 1가지
@@ -797,7 +797,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 단계 조건은 data/content/quests.json:569에서 본다 |
 | 원본 | `data/content/quests.json:569` |
-| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: 없음 |
+| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: side, side_fight |
 | 관련 문서 | [별 줍는 사람](../05_Quest_Database/sq_star_picker.md), [별배 무덤](../02_World_and_Maps/starwreck.md) |
 
 ## QA-043 조용한 종: 끝나는 길 1가지
@@ -826,7 +826,7 @@
 | 테스트 ID | QA-044 |
 | 목적 | 검은손의 겨울: 끝나는 길 4가지 |
 | 시작 조건 | 퀘스트가 시작된 상태. 시작하는 곳: 언덕길 살펴보기 숯 부스러기가 떨어진 길 `charcoal_track_sign`(살펴보기 성공) / 숯막 주인 마고 대화 `cw_mago/greet` / 마고의 남편 루드 대화 `cw_rud/greet` / 가마 속의 아이 토비 대화 `cw_tobi/greet` |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다 |
 | 행동 | 완료 `done_deal` 「고블린은 값을 치르고, 마고는 값을 받는다. 북쪽으로 숯이 간다.」: 숯막 주인 마고 대화 `cw_mago/end_slain` 「다시는 못 오게 해 뒀어요.」 / 숯막 주인 마고 대화 `cw_mago/end_deal` 「값은 제대로 쳐 받으세요.」 / 카락 검은손 대화 `cw_captain/deal` 「팔 거야. 내가 가서 말할게.」<br>완료 `done_drove` 「부대는 숯을 반만 싣고 떠났다. 숯막은 다시 마고의 것이다.」: 숯막 주인 마고 대화 `cw_mago/end_slain` 「다시는 못 오게 해 뒀어요.」 / 숯막 주인 마고 대화 `cw_mago/end_deal` 「값은 제대로 쳐 받으세요.」 / 카락 검은손 대화 `cw_captain/drove` 「짐 싸. 숯은 반만 가져가고.」<br>완료 `done_slain` 「카락은 죽었고, 숯막은 다시 마고의 것이다.」: 숯막 주인 마고 대화 `cw_mago/end_slain` 「다시는 못 오게 해 뒀어요.」 / 숯막 주인 마고 대화 `cw_mago/end_deal` 「값은 제대로 쳐 받으세요.」 / 숯굽는 숲의 카락 검은손(`cw_captain`)(`cw_captain` 죽음) / 얼어붙은 여울의 카락 검은손(`karak_ford`)(`karak_ford` 죽음) / `cw_deal`이(가) 꺼져 있을 때 / `cw_drove`이(가) 꺼져 있을 때<br>실패 `lost` 「마고가 죽었다. 가마의 불이 꺼졌다.」: 숯굽는 숲의 숯막 주인 마고(`mago`)(`mago` 죽음) |
 | 대화 선택지 | 정확한 말은 [검은손의 겨울](../05_Quest_Database/sq_charcoal.md)의 단계 표와 흐름도에 있다 |
@@ -835,7 +835,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 단계 조건은 data/content/regions/charcoal_wood_quests.json:5에서 본다 |
 | 원본 | `data/content/regions/charcoal_wood_quests.json:5` |
-| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: 없음 |
+| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: side, side_fight |
 | 관련 문서 | [검은손의 겨울](../05_Quest_Database/sq_charcoal.md), [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) |
 
 ## QA-045 물 밑의 종: 끝나는 길 3가지
@@ -902,7 +902,7 @@
 | 테스트 ID | QA-048 |
 | 목적 | 겨울의 한 시각: 끝나는 길 3가지 |
 | 시작 조건 | 퀘스트가 시작된 상태. 시작하는 곳: 나루터의 엘케 대화 `ff_elke/greet` / 서리 거인 흐루나 대화 `ff_hruna/greet` |
-| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=6 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=8 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다 |
 | 행동 | 완료 `thaw` 「강이 풀렸다. 겨울의 한 시각이 지나갔다.」: 나루터의 엘케 대화 `ff_elke/go2` 「(식은 빵을 손에 들려 준다)」<br>완료 `left` 「엘케는 얼음을 그대로 두기로 했다.」: 나루터의 엘케 대화 `ff_elke/stay` 「무서우면 이대로 두어도 돼요.」 / `ff_thaw`이(가) 꺼져 있을 때<br>실패 `lost` 「엘케가 죽었다. 배를 기다리는 사람이 없다.」: 얼어붙은 여울의 나루터의 엘케(`elke`)(`elke` 죽음) / `ff_thaw`이(가) 꺼져 있을 때 |
 | 대화 선택지 | 정확한 말은 [겨울의 한 시각](../05_Quest_Database/sq_frozen_hour.md)의 단계 표와 흐름도에 있다 |
@@ -921,7 +921,7 @@
 | 테스트 ID | QA-049 |
 | 목적 | 마흔한 번째 아이: 끝나는 길 2가지 |
 | 시작 조건 | 퀘스트가 시작된 상태. 시작하는 곳: 보모 할멈 뭅 대화 `ff_mup/missing` 「한 명이 없어요?」 / 얼어붙은 여울 살펴보기 눈 위의 작은 발자국 `small_boots`(살펴보기 성공) / 고블린 아이 모그 대화 `ff_mog/greet` |
-| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=6 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=8 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다 |
 | 행동 | 완료 `home` 「모그가 천막으로 돌아갔다. 마흔한 명이다.」: 흰 이빨 이스킬 대화 `ff_iskil/thaw` 「얼음이 풀리면 너도 자랄 거야.」 / 흰 이빨 이스킬 대화 `ff_iskil/letgo` 「아이는 할머니한테 돌려보내자. 기다리고 있어.」 / 고블린 아이 모그 대화 `ff_mog/home` 「(함께 눈을 감겨 준다)」 / `dead_iskil`이(가) 꺼져 있을 때<br>완료 `home_quiet` 「모그가 천막으로 돌아갔다. 이야기는 이제 하지 않는다.」: 흰 이빨 이스킬 대화 `ff_iskil/thaw` 「얼음이 풀리면 너도 자랄 거야.」 / 흰 이빨 이스킬 대화 `ff_iskil/letgo` 「아이는 할머니한테 돌려보내자. 기다리고 있어.」 / 고블린 아이 모그 대화 `ff_mog/home` 「(함께 눈을 감겨 준다)」 / 얼어붙은 여울의 흰 이빨 이스킬(`iskil`)(`iskil` 죽음) |
 | 대화 선택지 | 정확한 말은 [마흔한 번째 아이](../05_Quest_Database/sq_forty_one.md)의 단계 표와 흐름도에 있다 |
@@ -930,7 +930,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 단계 조건은 data/content/regions/frozen_ford_quests.json:6에서 본다 |
 | 원본 | `data/content/regions/frozen_ford_quests.json:6` |
-| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: 없음 |
+| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: side, side_fight |
 | 관련 문서 | [마흔한 번째 아이](../05_Quest_Database/sq_forty_one.md), [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) |
 
 ## QA-050 마지막 단: 끝나는 길 4가지
@@ -940,7 +940,7 @@
 | 테스트 ID | QA-050 |
 | 목적 | 마지막 단: 끝나는 길 4가지 |
 | 시작 조건 | 퀘스트가 시작된 상태. 시작하는 곳: 보룬 대화 `gs_borun/greet` / 측량사 위다 대화 `gs_wida/greet` / 베스나 대화 `gs_vesna/greet` |
-| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=9 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다 |
 | 행동 | 완료 `met` 「보룬과 베스나가 마지막 단에 나란히 앉았다.」: 보룬 대화 `gs_borun/up` 「아무 말 말고, 옆에 앉아요.」 / 보룬 대화 `gs_borun/up_alone` / `dead_gs_vesna`이(가) 꺼져 있을 때<br>완료 `alone` 「보룬이 꼭대기에 올랐다. 거기에는 아무도 없었다.」: 보룬 대화 `gs_borun/up` 「아무 말 말고, 옆에 앉아요.」 / 보룬 대화 `gs_borun/up_alone` / 거인의 돌계단의 베스나(`vesna`)(`vesna` 죽음)<br>완료 `stopped` 「보룬이 끌을 내려놓았다. 계단은 여기까지다.」: 보룬 대화 `gs_borun/stop2` 「(함께 해를 본다)」<br>실패 `lost` 「보룬이 죽었다. 골렘은 아직 돌을 나른다.」: 거인의 돌계단의 보룬(`borun`)(`borun` 죽음) / 거인의 돌계단의 보룬(`borun_top`)(`borun_top` 죽음) |
 | 대화 선택지 | 정확한 말은 [마지막 단](../05_Quest_Database/sq_last_step.md)의 단계 표와 흐름도에 있다 |
@@ -949,7 +949,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 단계 조건은 data/content/regions/giant_stair_quests.json:5에서 본다 |
 | 원본 | `data/content/regions/giant_stair_quests.json:5` |
-| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: 없음 |
+| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: side, side_fight |
 | 관련 문서 | [마지막 단](../05_Quest_Database/sq_last_step.md), [거인의 돌계단](../02_World_and_Maps/giant_stair.md) |
 
 ## QA-051 다수결: 끝나는 길 2가지
@@ -959,7 +959,7 @@
 | 테스트 ID | QA-051 |
 | 목적 | 다수결: 끝나는 길 2가지 |
 | 시작 조건 | 퀘스트가 시작된 상태. 시작하는 곳: 측량사 위다 대화 `gs_wida/rope` 「꼭대기로 가는 다른 길은 없어요?」 / 세 입 대화 `gs_chimera/greet` |
-| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=9 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다 |
 | 행동 | 완료 `voted` 「표결이 끝났다. 둥지를 지나도 된다.」: 세 입 대화 `gs_chimera/pass` 「그럼 표결합시다.」 / `dead_gs_three`이(가) 꺼져 있을 때<br>완료 `dead` 「세 입이 죽었다. 둥지가 조용하다.」: 거인의 돌계단의 세 입(`three_mouths`)(`three_mouths` 죽음) |
 | 대화 선택지 | 정확한 말은 [다수결](../05_Quest_Database/sq_three_mouths.md)의 단계 표와 흐름도에 있다 |
@@ -968,7 +968,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 단계 조건은 data/content/regions/giant_stair_quests.json:6에서 본다 |
 | 원본 | `data/content/regions/giant_stair_quests.json:6` |
-| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: 없음 |
+| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: side, side_fight |
 | 관련 문서 | [다수결](../05_Quest_Database/sq_three_mouths.md), [거인의 돌계단](../02_World_and_Maps/giant_stair.md) |
 
 ## QA-052 회색귀의 옛 굴: 끝나는 길 3가지
@@ -1016,7 +1016,7 @@
 | 테스트 ID | QA-054 |
 | 목적 | 늦은 편지: 끝나는 길 3가지 |
 | 시작 조건 | 퀘스트가 시작된 상태. 시작하는 곳: 우편지기 도린 대화 `hp_dorrin/promise` 「자루를 찾아올게요.」 |
-| 빠른 시작 | `godot --path . -- --map=high_pass --level=6 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=high_pass --level=8 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다 |
 | 행동 | 완료 `done` 「도린이 편지를 열여섯째 칸에 꽂았다.」: 우편지기 도린 대화 `hp_dorrin/shelve` 「계속 쌓아 둬요. 찾으러 올 거예요.」<br>완료 `sent` 「도린이 편지를 부친 사람들에게 돌려보냈다. 봉투마다 「아직 기다리는 중」이라고 적어서.」: 우편지기 도린 대화 `hp_dorrin/send` 「돌려보내요. 부친 사람들도 알아야죠.」<br>실패 `lost` 「도린이 죽었다. 편지를 지킬 사람이 없다.」: 고갯길의 우편지기 도린(`dorrin`)(`dorrin` 죽음) / `hp_bag_back`이(가) 꺼져 있을 때 |
 | 대화 선택지 | 정확한 말은 [늦은 편지](../05_Quest_Database/sq_late_mail.md)의 단계 표와 흐름도에 있다 |
@@ -1025,7 +1025,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 단계 조건은 data/content/regions/high_pass_quests.json:5에서 본다 |
 | 원본 | `data/content/regions/high_pass_quests.json:5` |
-| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: 없음 |
+| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
 | 관련 문서 | [늦은 편지](../05_Quest_Database/sq_late_mail.md), [고갯길](../02_World_and_Maps/high_pass.md) |
 
 ## QA-055 빌린 하루: 끝나는 길 7가지
@@ -1111,7 +1111,7 @@
 | 테스트 ID | QA-059 |
 | 목적 | 등불 없는 탈출: 끝나는 길 5가지 |
 | 시작 조건 | 퀘스트가 시작된 상태. 시작하는 곳: 대화 `lg_well/answer/0` 「(밧줄을 살핀다)」 / 대화 `lg_well/listen/0` 「(밧줄을 살핀다)」 / 대화 `lg_descend/watch/0` 「(불을 낮춘다)」 / 맵 빛 없는 옥(맵 방문) |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다 |
 | 행동 | 완료 `home_six` 「여섯을 모두 데리고 나왔다. 칼레단 광장에 가면 만날 수 있다.」: 대화 `lg_after/six2/0` 「(받는다) 광장에서 봐요.」 / 대화 `lg_after/vera/0` 「(반지를 쥔다)」 / 대화 `lg_after/three/0` 「(받는다) 광장에서 봐요.」 / 그 밖의 2가지 / 빛 없는 옥 물체·장치 `shackle_havel`(장치 작동(lg_saved 6개 모두)) / 빛 없는 옥 물체·장치 `shackle_siena`(장치 작동(lg_saved 6개 모두)) / 빛 없는 옥 물체·장치 `shackle_pavel`(장치 작동(lg_saved 6개 모두)) / 그 밖의 3가지 / `lg_vera_stayed`이(가) 꺼져 있을 때<br>완료 `home_vera` 「우리는 달려서 나왔다. 베라가 수문 줄을 잡고 남았다.」: 대화 `lg_after/six2/0` 「(받는다) 광장에서 봐요.」 / 대화 `lg_after/vera/0` 「(반지를 쥔다)」 / 대화 `lg_after/three/0` 「(받는다) 광장에서 봐요.」 / 그 밖의 2가지 / 대화 `lg_after/vera/0` 「(반지를 쥔다)」<br>완료 `home_three` 「여럿을 데리고 나왔다. 모두는 아니다.」: 대화 `lg_after/six2/0` 「(받는다) 광장에서 봐요.」 / 대화 `lg_after/vera/0` 「(반지를 쥔다)」 / 대화 `lg_after/three/0` 「(받는다) 광장에서 봐요.」 / 그 밖의 2가지 / 빛 없는 옥 물체·장치 `shackle_havel`(장치 작동(lg_saved 3개 모두)) / 빛 없는 옥 물체·장치 `shackle_siena`(장치 작동(lg_saved 3개 모두)) / 빛 없는 옥 물체·장치 `shackle_pavel`(장치 작동(lg_saved 3개 모두)) / 그 밖의 3가지 / `lg_saved_6`이(가) 꺼져 있을 때 / `lg_vera_stayed`이(가) 꺼져 있을 때<br>완료 `home_one` 「한둘만 데리고 나왔다. 남은 이름은 나온 사람이 외우고 있다.」: 대화 `lg_after/six2/0` 「(받는다) 광장에서 봐요.」 / 대화 `lg_after/vera/0` 「(반지를 쥔다)」 / 대화 `lg_after/three/0` 「(받는다) 광장에서 봐요.」 / 그 밖의 2가지 / 빛 없는 옥 물체·장치 `shackle_havel`(장치 작동(lg_saved 1개 모두)) / 빛 없는 옥 물체·장치 `shackle_siena`(장치 작동(lg_saved 1개 모두)) / 빛 없는 옥 물체·장치 `shackle_pavel`(장치 작동(lg_saved 1개 모두)) / 그 밖의 3가지 / `lg_saved_3`이(가) 꺼져 있을 때<br>완료 `home_none` 「아무도 데려오지 못했다. 우물은 조용해졌다.」: 대화 `lg_after/six2/0` 「(받는다) 광장에서 봐요.」 / 대화 `lg_after/vera/0` 「(반지를 쥔다)」 / 대화 `lg_after/three/0` 「(받는다) 광장에서 봐요.」 / 그 밖의 2가지 / `lg_saved_1`이(가) 꺼져 있을 때 |
 | 대화 선택지 | 정확한 말은 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md)의 단계 표와 흐름도에 있다 |
@@ -1130,7 +1130,7 @@
 | 테스트 ID | QA-060 |
 | 목적 | 왕을 재판한 사람: 끝나는 길 3가지 |
 | 시작 조건 | 퀘스트가 시작된 상태. 시작하는 곳: 빛 없는 옥 살펴보기 심문실 화로 `ash_brazier`(살펴보기 성공) / 빛 없는 옥 살펴보기 심문실 화로 `ash_brazier`(살펴보기 실패) / 서기 도르나 대화 `lg_dorna/greet/1` 「여덟 부요? 판결문 말이에요?」 / 서기 도르나 대화 `lg_dorna/free/0` 「그 판결문이 뭔데요?」 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다 |
 | 행동 | 완료 `end_sold` 「판결문을 간수장에게 팔았다. 쫓아오는 사람은 없었다. 이제 그 글은 누구에게도 읽히지 않는다.」: 간수장 바스크 대화 `lg_bask/sell/0` 「(돈을 챙긴다)」 / 간수장 바스크 대화 `lg_bask/sell_full/0` 「(돈을 챙긴다)」<br>완료 `end_written` 「로엔의 판결문을 가지고 나왔다. 해시계탑 꼭대기에서 왕에게 읽을 수 있다.」: 대화 `lg_after/six2/0` 「(받는다) 광장에서 봐요.」 / 대화 `lg_after/vera/0` 「(반지를 쥔다)」 / 대화 `lg_after/three/0` 「(받는다) 광장에서 봐요.」 / 그 밖의 2가지 / 판사 로엔 하스트 대화 `lg_roen/stays/0` 「(고개를 숙인다)」 / `lg_sold`이(가) 꺼져 있을 때<br>완료 `end_walks` 「판사가 칼레단 광장에서 판결을 읽고 있다. 소리는 탑까지 간다.」: 대화 `lg_after/six2/0` 「(받는다) 광장에서 봐요.」 / 대화 `lg_after/vera/0` 「(반지를 쥔다)」 / 대화 `lg_after/three/0` 「(받는다) 광장에서 봐요.」 / 그 밖의 2가지 / 판사 로엔 하스트 대화 `lg_roen/come/0` 「배수로에서 봬요.」 |
 | 대화 선택지 | 정확한 말은 [왕을 재판한 사람](../05_Quest_Database/sq_judge.md)의 단계 표와 흐름도에 있다 |
@@ -1149,7 +1149,7 @@
 | 테스트 ID | QA-061 |
 | 목적 | 마지막 형: 끝나는 길 5가지 |
 | 시작 조건 | 퀘스트가 시작된 상태. 시작하는 곳: 빛 없는 옥 살펴보기 문에 새긴 글 `last_door_words`(살펴보기 성공) / 빛 없는 옥 살펴보기 문에 새긴 글 `last_door_words`(살펴보기 실패) / 형리 타울 대화 `lg_taul/oath/0` 「거기서 봐요.」 / 형리 타울 대화 `lg_taul/wild/0` 「(빈 방을 본다)」 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다 |
 | 행동 | 완료 `end_done` 「우리 손으로 타울의 형을 집행했다. 서른두 번째 이름은 제 이름이었다.」: 형리 타울 대화 `lg_taul/ended/0` 「(두건을 챙긴다)」<br>완료 `end_wild` 「배수로에서 타울을 쓰러뜨렸다. 하던 일은 거기서 멈췄다.」: 형리 타울 대화 `lg_taul/wild/0` 「(빈 방을 본다)」 / 빛 없는 옥의 형리 타울(`taul_wild`)(`taul_wild` 죽음(death_flags))<br>완료 `end_loose` 「타울은 옥의 어둠 속에 아직 있다. 도끼도 함께.」: 형리 타울 대화 `lg_taul/wild/0` 「(빈 방을 본다)」 / 대화 `lg_after/six2/0` 「(받는다) 광장에서 봐요.」 / 대화 `lg_after/vera/0` 「(반지를 쥔다)」 / 대화 `lg_after/three/0` 「(받는다) 광장에서 봐요.」 / 그 밖의 2가지 / `lg_taul_down`이(가) 꺼져 있을 때<br>완료 `end_oath` 「타울이 배수로에서 우리와 함께 싸웠다.」: 형리 타울 대화 `lg_taul/oath/0` 「거기서 봐요.」 / 대화 `lg_after/six2/0` 「(받는다) 광장에서 봐요.」 / 대화 `lg_after/vera/0` 「(반지를 쥔다)」 / 대화 `lg_after/three/0` 「(받는다) 광장에서 봐요.」 / 그 밖의 2가지<br>완료 `end_left` 「타울을 남겨 두고 나왔다. 문은 닫혀 있고, 잠겨 있지 않다.」: 형리 타울 대화 `lg_taul/left/0` 「(문을 닫는다)」 / 대화 `lg_after/six2/0` 「(받는다) 광장에서 봐요.」 / 대화 `lg_after/vera/0` 「(반지를 쥔다)」 / 대화 `lg_after/three/0` 「(받는다) 광장에서 봐요.」 / 그 밖의 2가지 |
 | 대화 선택지 | 정확한 말은 [마지막 형](../05_Quest_Database/sq_last_sentence.md)의 단계 표와 흐름도에 있다 |
@@ -1168,7 +1168,7 @@
 | 테스트 ID | QA-062 |
 | 목적 | 왕이 이긴 싸움들: 끝나는 길 2가지 |
 | 시작 조건 | 퀘스트가 시작된 상태. 시작하는 곳: 기록관 에벤 대화 `ma_eben/greet` |
-| 빠른 시작 | `godot --path . -- --map=memory_arena --level=6 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=memory_arena --level=12 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다 |
 | 행동 | 완료 `wrote` 「마지막 장에 진 싸움을 적었다. 책이 끝났다.」: 기록관 에벤 대화 `ma_eben/wrote` 「(적는다 — '그리고 날이 저물었다.')」<br>완료 `left` 「마지막 장을 비워 두기로 했다. 책은 펼쳐진 채로 남는다.」: 기록관 에벤 대화 `ma_eben/blank` 「비워 둬요. 아직 안 끝났으니까.」 |
 | 대화 선택지 | 정확한 말은 [왕이 이긴 싸움들](../05_Quest_Database/sq_kings_victories.md)의 단계 표와 흐름도에 있다 |
@@ -1187,7 +1187,7 @@
 | 테스트 ID | QA-063 |
 | 목적 | 이름 대부계: 끝나는 길 5가지 |
 | 시작 조건 | 퀘스트가 시작된 상태. 시작하는 곳: 이름 없는 여자 대화 `nl_marthe/greet` / 이름 없는 여자 대화 `nl_marthe/named` / 채권관 벨리크 대화 `nl_belic/greet` / 채권관 벨리크 대화 `nl_belic/robbed` |
-| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=10 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다 |
 | 행동 | 완료 `free_void` 「약정이 모두 무효가 되고, 이름들이 돌아갔다.」: 이름의 서고 물체·장치 `nl_jars`(장치 작동) / 감사관 시세라 대화 `nl_sissera/void2` 「벨리크는요?」<br>완료 `free_evicted` 「벨리크는 책을 훼손한 죄로 쫓겨났고, 이름들이 돌아갔다.」: 이름의 서고 물체·장치 `nl_jars`(장치 작동) / 채권관 벨리크 대화 `nl_belic/flee` 「감사관한테 뭐라고 할 거예요?」 / 사서 대화 `nl_golem/evict` 「규칙 셋째 줄이요.」<br>완료 `free_dead` 「벨리크가 죽고, 이름들이 돌아갔다.」: 이름의 서고 물체·장치 `nl_jars`(장치 작동) / 이름의 서고의 채권관 벨리크(`nl_belic`)(`nl_belic` 죽음)<br>완료 `free_stolen` 「벨리크 몰래 이름병을 모두 열었다.」: 이름의 서고 물체·장치 `nl_jars`(장치 작동) / `nl_void`이(가) 꺼져 있을 때 / `nl_evicted`이(가) 꺼져 있을 때 / `dead_nl_belic`이(가) 꺼져 있을 때<br>완료 `bribed` 「벨리크의 돈을 받고 입을 다물기로 했다.」: 채권관 벨리크 대화 `nl_belic/bribe` 「(돈을 받는다)」 / `nl_names_free`이(가) 꺼져 있을 때 |
 | 대화 선택지 | 정확한 말은 [이름 대부계](../05_Quest_Database/sq_name_loans.md)의 단계 표와 흐름도에 있다 |
@@ -1196,7 +1196,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 단계 조건은 data/content/regions/name_library_quests.json:5에서 본다 |
 | 원본 | `data/content/regions/name_library_quests.json:5` |
-| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: 없음 |
+| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: side, side_fight |
 | 관련 문서 | [이름 대부계](../05_Quest_Database/sq_name_loans.md), [이름의 서고](../02_World_and_Maps/name_library.md) |
 
 ## QA-064 빈 이름표: 끝나는 길 2가지
@@ -1206,7 +1206,7 @@
 | 테스트 ID | QA-064 |
 | 목적 | 빈 이름표: 끝나는 길 2가지 |
 | 시작 조건 | 퀘스트가 시작된 상태. 시작하는 곳: 이름 없는 남자 대화 `nl_cornel/greet` / 이름 없는 남자 대화 `nl_cornel/choose` |
-| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=10 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 첫 갈림길 앞에서 F5로 저장하고, 결말마다 F8로 되돌린다 |
 | 행동 | 완료 `named` 「남자가 이름을 받아 들었다. 코넬이다.」: 이름 없는 남자 대화 `nl_cornel/take` 「그 이름으로 할 일이 남았어요.」<br>완료 `unnamed` 「남자는 이름 없이 떠나기로 했다.」: 이름 없는 남자 대화 `nl_cornel/free` 「두고 가도 돼요.」 |
 | 대화 선택지 | 정확한 말은 [빈 이름표](../05_Quest_Database/sq_two_blanks.md)의 단계 표와 흐름도에 있다 |
@@ -1215,7 +1215,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 단계 조건은 data/content/regions/name_library_quests.json:6에서 본다 |
 | 원본 | `data/content/regions/name_library_quests.json:6` |
-| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: 없음 |
+| 미리 돌려 본 결과 | 시뮬레이션에서 끝난 경로: side, side_fight |
 | 관련 문서 | [빈 이름표](../05_Quest_Database/sq_two_blanks.md), [이름의 서고](../02_World_and_Maps/name_library.md) |
 
 ## QA-065 사라진 순례자: 끝나는 길 4가지

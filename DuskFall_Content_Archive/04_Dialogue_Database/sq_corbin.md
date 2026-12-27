@@ -8,7 +8,7 @@
 | 맵 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 | 태도 | friendly |
 | 규모 | 노드 11 · 선택지 11(조건 4, 판정 2) · 끝 7 |
-| 실행 확인 | 엔진에서 선택지 11/11 실행, 줄거리 시뮬레이션이 노드 0/11 방문 |
+| 실행 확인 | 엔진에서 선택지 11/11 실행, 줄거리 시뮬레이션이 노드 4/11 방문 |
 | 원본 | `data/dialogues/sq_corbin.json` |
 | 기획 메모(원본 note_ko) | 마지막 손님 ③ 노래하던 이 — 둔칸의 형. 하루만 벌고 돌아가겠다고 했다. |
 
@@ -78,7 +78,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 둔칸이 전해 달래요. | `dn_bro` | → [duncan](#node-duncan) | 구현 완료 — 엔진 실행 | `10` |
-| 2 | 무슨 노래였는데요? | — | → [song](#node-song) | 구현 완료 — 엔진 실행 | `10` |
+| 2 | 무슨 노래였는데요? | — | → [song](#node-song) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
 | 3 | (자리를 뜬다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `10` |
 
 ### node song
@@ -89,7 +89,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (류트를 바로 놓고 첫 소절을 뜯는다) | 🎲 공연(매력) DC 13 | 성공 → [sing](#node-sing)<br>실패 → [sing_no](#node-sing_no) | 구현 완료 — 엔진 실행 | `11` |
+| 1 | (류트를 바로 놓고 첫 소절을 뜯는다) | 🎲 공연(매력) DC 13 | 성공 → [sing](#node-sing)<br>실패 → [sing_no](#node-sing_no) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `11` |
 | 2 | 끝은 이렇게 하면 어때요. '일어나면 내가 있을게.' | 🎲 설득(매력) DC 14 | 성공 → [line](#node-line)<br>실패 → [sing_no](#node-sing_no) | 구현 완료 — 엔진 실행 | `11` |
 | 3 | (자리를 뜬다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `11` |
 

@@ -512,7 +512,7 @@
 
 ## dead_cw_captain
 
-인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+인물의 생사 · **구현 완료** · 시뮬레이션에서 켜짐: side_fight
 
 - 켬: [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)(`cw_captain`) (조건 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_cw_captain`); `cw_captain` 죽음) · `data/maps/charcoal_wood.json:118`
 - 켬: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)(`karak_ford`) (조건 (`cw_deal` 또는 `cw_drove`) 그리고 꺼짐(`dead_cw_captain`); `karak_ford` 죽음) · `data/maps/frozen_ford.json:179`
@@ -637,7 +637,7 @@
 
 ## dead_ff_worm
 
-인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [레모라즈](../03_NPC_Database/ff_worm.md)(`ff_worm`) (조건 꺼짐(`ff_thaw`); `ff_worm` 죽음) · `data/maps/frozen_ford.json:193`
 - 바꾸는 것 없음
@@ -717,7 +717,7 @@
 
 ## dead_gs_three
 
-인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+인물의 생사 · **구현 완료** · 시뮬레이션에서 켜짐: side_fight
 
 - 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [세 입](../03_NPC_Database/gs_three.md)(`three_mouths`) (조건 꺼짐(`dead_gs_three`); `three_mouths` 죽음) · `data/maps/giant_stair.json:120`
 - 바꿈: 대화 [gs_wida/again](../04_Dialogue_Database/gs_wida.md#node-again) 선택지 1 — 선택지 조건
@@ -1034,7 +1034,7 @@
 
 ## dead_ma_black
 
-인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+인물의 생사 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [늪의 어머니](../03_NPC_Database/ma_black.md)(`ma_black`) (조건 `ma_call_black` 그리고 꺼짐(`dead_ma_black`); `ma_black` 죽음) · `data/maps/memory_arena.json:95`
 - 바꿈: 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 4 — 선택지 조건
@@ -1070,7 +1070,7 @@
 
 ## dead_ma_fire_a
 
-인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+인물의 생사 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [형 카드룬](../03_NPC_Database/ma_fire_a.md)(`ma_fire_a`) (조건 `ma_call_fire` 그리고 꺼짐(`dead_ma_fire_a`); `ma_fire_a` 죽음) · `data/maps/memory_arena.json:65`
 - 바꿈: [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [형 카드룬](../03_NPC_Database/ma_fire_a.md)(`ma_fire_a`) — 인물·적 등장 조건(꺼져 있어야 함)
@@ -1079,7 +1079,7 @@
 
 ## dead_ma_fire_b
 
-인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+인물의 생사 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [아우 카드렉](../03_NPC_Database/ma_fire_b.md)(`ma_fire_b`) (조건 `ma_call_fire` 그리고 꺼짐(`dead_ma_fire_b`); `ma_fire_b` 죽음) · `data/maps/memory_arena.json:75`
 - 바꿈: [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [아우 카드렉](../03_NPC_Database/ma_fire_b.md)(`ma_fire_b`) — 인물·적 등장 조건(꺼져 있어야 함)
@@ -1130,7 +1130,7 @@
 
 ## dead_ma_white
 
-인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+인물의 생사 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [긴 겨울](../03_NPC_Database/ma_white.md)(`ma_white`) (조건 `ma_call_white` 그리고 꺼짐(`dead_ma_white`); `ma_white` 죽음) · `data/maps/memory_arena.json:85`
 - 바꿈: 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 3 — 선택지 조건
@@ -1234,7 +1234,7 @@
 
 ## dead_nl_belic
 
-인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+인물의 생사 · **구현 완료** · 시뮬레이션에서 켜짐: side_fight
 
 - 켬: [이름의 서고](../02_World_and_Maps/name_library.md)의 [채권관 벨리크](../03_NPC_Database/nl_belic.md)(`nl_belic`) (조건 꺼짐(`nl_void`) 그리고 꺼짐(`nl_evicted`) 그리고 꺼짐(`dead_nl_belic`); `nl_belic` 죽음) · `data/maps/name_library.json:17`
 - 바꿈: 대화 [nl_golem/names](../04_Dialogue_Database/nl_golem.md#node-names) 선택지 2 — 선택지 조건(꺼져 있어야 함)
@@ -1447,7 +1447,7 @@
 
 ## dead_serei
 
-인물의 생사 · **구현 완료** · 시뮬레이션에서 켜짐: black, dead, fight, leave, talk, x_erase
+인물의 생사 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, leave, solo, talk, x_erase
 
 - 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_square`) (조건 (`house_protected` 또는 `house_seized`) 그리고 꺼짐(`dead_serei`) 그리고 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`); `serei_square` 죽음) · `data/maps/calledan.json:3337`
 - 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`block_serei`) (조건 `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` 그리고 꺼짐(`dead_serei`); `block_serei` 죽음) · `data/maps/calledan.json:3439`
@@ -1684,7 +1684,7 @@
 
 ## dn_bro
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [sq_duncan/bro](../04_Dialogue_Database/sq_duncan.md#node-bro) 「형 이름이 뭐라고 했죠?」 (조건 꺼짐(`dn_bro`)) · `data/dialogues/sq_duncan.json:13`
 - 켬: 대화 [sq_duncan/paid](../04_Dialogue_Database/sq_duncan.md#node-paid) 「(모래병을 건넨다) 당신 하루예요.」 (조건 [소지품: wage_day]) · `data/dialogues/sq_duncan.json:16`
@@ -1695,7 +1695,7 @@
 
 ## dn_done
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [sq_duncan/paid](../04_Dialogue_Database/sq_duncan.md#node-paid) 「(모래병을 건넨다) 당신 하루예요.」 (조건 [소지품: wage_day]) · `data/dialogues/sq_duncan.json:16`
 - 켬: 대화 [sq_duncan/morning](../04_Dialogue_Database/sq_duncan.md#node-morning) 「(봉한 상자를 건넨다) 당신 하루가 이 안에 섞여 있어요.」 (조건 [소지품: sealed_box] 그리고 `rw_choice`) · `data/dialogues/sq_duncan.json:17`
@@ -1716,7 +1716,7 @@
 
 ## dn_paid
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [sq_duncan/paid](../04_Dialogue_Database/sq_duncan.md#node-paid) 「(모래병을 건넨다) 당신 하루예요.」 (조건 [소지품: wage_day]) · `data/dialogues/sq_duncan.json:16`
 - 켬: 대화 [sq_duncan/freed](../04_Dialogue_Database/sq_duncan.md#node-freed) · `data/dialogues/sq_duncan.json:19`
@@ -1796,7 +1796,7 @@
 
 ## ended_bruna
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, side, side_fight, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [bond_bruna_3/over](../04_Dialogue_Database/bond_bruna_3.md#node-over) 「그 약속은 못 하겠어요. 우리 여기까지 해요.」 · `data/dialogues/bond_bruna_3.json:17`
 - 켬: 대화 [camp_bruna_act1/close_end](../04_Dialogue_Database/camp_bruna_act1.md#node-close_end) 「…할 말이 있어요. 우리, 그만해요.」 (조건 [love: bruna]) · `data/dialogues/camp_bruna_act1.json:21`
@@ -1806,7 +1806,7 @@
 
 ## ended_iren
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: dead, leave
 
 - 켬: 대화 [bond_iren_3/over](../04_Dialogue_Database/bond_iren_3.md#node-over) 「나는 끝을 아는 사랑을 할 자신이 없어요.」 · `data/dialogues/bond_iren_3.json:17`
 - 켬: 대화 [camp_iren_act1/close_end](../04_Dialogue_Database/camp_iren_act1.md#node-close_end) 「…할 말이 있어요. 우리, 그만해요.」 (조건 [love: iren]) · `data/dialogues/camp_iren_act1.json:18`
@@ -1816,7 +1816,7 @@
 
 ## ended_isern
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [bond_isern_3/over](../04_Dialogue_Database/bond_isern_3.md#node-over) 「그 사람 이야기를 먼저 끝내요. 나는 여기까지 할게요.」 · `data/dialogues/bond_isern_3.json:17`
 - 켬: 대화 [camp_isern_act1/close_end](../04_Dialogue_Database/camp_isern_act1.md#node-close_end) 「…할 말이 있어요. 우리, 그만해요.」 (조건 [love: isern]) · `data/dialogues/camp_isern_act1.json:20`
@@ -1826,7 +1826,7 @@
 
 ## ended_leonic
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, x_rite
 
 - 켬: 대화 [bond_leonic_3/over](../04_Dialogue_Database/bond_leonic_3.md#node-over) 「잃을 것을 세는 순간, 이미 답이 나온 것 같아요.」 · `data/dialogues/bond_leonic_3.json:17`
 - 켬: 대화 [camp_leonic_act1/close_end](../04_Dialogue_Database/camp_leonic_act1.md#node-close_end) 「…할 말이 있어요. 우리, 그만해요.」 (조건 [love: leonic]) · `data/dialogues/camp_leonic_act1.json:21`
@@ -1836,7 +1836,7 @@
 
 ## ended_orso
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: black
 
 - 켬: 대화 [bond_orso_3/over](../04_Dialogue_Database/bond_orso_3.md#node-over) 「아니요. 이건 나는 못 덮어요.」 · `data/dialogues/bond_orso_3.json:17`
 - 켬: 대화 [camp_orso_act1/close_end](../04_Dialogue_Database/camp_orso_act1.md#node-close_end) 「…할 말이 있어요. 우리, 그만해요.」 (조건 [love: orso]) · `data/dialogues/camp_orso_act1.json:19`
@@ -1846,7 +1846,7 @@
 
 ## ended_sayra
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, king, seat, side, talk, x_rite, x_walk
 
 - 켬: 대화 [bond_sayra_3/over](../04_Dialogue_Database/bond_sayra_3.md#node-over) 「당신은 먼저 자기 손부터 잡아야 할 것 같아요.」 · `data/dialogues/bond_sayra_3.json:17`
 - 켬: 대화 [camp_sayra_act1/close_end](../04_Dialogue_Database/camp_sayra_act1.md#node-close_end) 「…할 말이 있어요. 우리, 그만해요.」 (조건 [love: sayra]) · `data/dialogues/camp_sayra_act1.json:21`
@@ -1856,7 +1856,7 @@
 
 ## ended_tis
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, side, side_fight, talk
 
 - 켬: 대화 [bond_tis_3/over](../04_Dialogue_Database/bond_tis_3.md#node-over) 「…나도 모르겠어요. 모르는 채로는 못 하겠어요.」 · `data/dialogues/bond_tis_3.json:17`
 - 켬: 대화 [camp_tis_act1/close_end](../04_Dialogue_Database/camp_tis_act1.md#node-close_end) 「…할 말이 있어요. 우리, 그만해요.」 (조건 [love: tis]) · `data/dialogues/camp_tis_act1.json:21`
@@ -1865,7 +1865,7 @@
 
 ## ended_torvan
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, fight, king, leave, seat, side, side_fight, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [bond_torvan_3/over](../04_Dialogue_Database/bond_torvan_3.md#node-over) 「나는 누구의 두 번째로는 못 살아요. 미안해요.」 · `data/dialogues/bond_torvan_3.json:17`
 - 켬: 대화 [camp_torvan_act1/close_end](../04_Dialogue_Database/camp_torvan_act1.md#node-close_end) 「…할 말이 있어요. 우리, 그만해요.」 (조건 [love: torvan]) · `data/dialogues/camp_torvan_act1.json:23`
@@ -2124,7 +2124,7 @@
 
 ## fest_march_done
 
-이야기 깃발 · **읽지만 켜는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **읽지만 켜는 곳 없음** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켜는 곳 없음
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [등을 든 사람](../03_NPC_Database/calledan__march_0.md)(`march_0`) — 인물·적 등장 조건(꺼져 있어야 함)
@@ -2136,14 +2136,14 @@
 
 ## ff_bed_burned
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [ff_elke/bed](../04_Dialogue_Database/ff_elke.md#node-bed) 「그 침대를 쓸게요.」 (조건 꺼짐(`ff_fuel`)) · `data/dialogues/ff_elke.json:17`
 - 바꾸는 것 없음
 
 ## ff_elke_met
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [ff_elke/greet](../04_Dialogue_Database/ff_elke.md#node-greet) · `data/dialogues/ff_elke.json:10`
 - 바꿈: 대화 [ff_elke](../04_Dialogue_Database/ff_elke.md) — 시작 노드 갈림(again)
@@ -2152,7 +2152,7 @@
 
 ## ff_fuel
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [ff_elke/bed](../04_Dialogue_Database/ff_elke.md#node-bed) 「그 침대를 쓸게요.」 (조건 꺼짐(`ff_fuel`)) · `data/dialogues/ff_elke.json:17`
 - 켬: 대화 [ff_mup/coal_yes](../04_Dialogue_Database/ff_mup.md#node-coal_yes) 「숯이 있으면 조금만 나눠 줘요.」 (조건 (`cw_deal` 또는 `cw_drove` 또는 `cw_sent_half`) 그리고 꺼짐(`ff_fuel`)) · `data/dialogues/ff_mup.json:13`
@@ -2189,7 +2189,7 @@
 
 ## ff_hruna_met
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [ff_hruna/greet](../04_Dialogue_Database/ff_hruna.md#node-greet) · `data/dialogues/ff_hruna.json:10`
 - 바꿈: 대화 [ff_hruna](../04_Dialogue_Database/ff_hruna.md) — 시작 노드 갈림(family)
@@ -2198,7 +2198,7 @@
 
 ## ff_hruna_yes
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [ff_hruna/yes](../04_Dialogue_Database/ff_hruna.md#node-yes) · `data/dialogues/ff_hruna.json:18`
 - 켬: 대화 [ff_hruna/yes2](../04_Dialogue_Database/ff_hruna.md#node-yes2) 「뱃사공들은 봄마다 이 강을 열었어요. 아무도 빠져 죽지 않게.」 (설득(매력) DC 20 성공) · `data/dialogues/ff_hruna.json:19`
@@ -2209,21 +2209,21 @@
 
 ## ff_iskil_liked
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [ff_iskil/wait](../04_Dialogue_Database/ff_iskil.md#node-wait) 「(이야기가 끝날 때까지 기다린다)」 · `data/dialogues/ff_iskil.json:11`
 - 바꾸는 것 없음
 
 ## ff_iskil_met
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [ff_iskil/greet](../04_Dialogue_Database/ff_iskil.md#node-greet) · `data/dialogues/ff_iskil.json:10`
 - 바꿈: 대화 [ff_iskil](../04_Dialogue_Database/ff_iskil.md) — 시작 노드 갈림(again)
 
 ## ff_iskil_yes
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [ff_iskil/thaw](../04_Dialogue_Database/ff_iskil.md#node-thaw) 「얼음이 풀리면 너도 자랄 거야.」 (조건 `ff_tally`) · `data/dialogues/ff_iskil.json:17`
 - 바꿈: 대화 [ff_iskil](../04_Dialogue_Database/ff_iskil.md) — 시작 노드 갈림(grown)
@@ -2233,7 +2233,7 @@
 
 ## ff_jammed
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) 물체·장치 `brazier_low` (조건 `ff_fuel` 그리고 (`ff_hruna_yes` 또는 `dead_ff_hruna`); 장치 작동 — 순서 틀림) · `data/maps/frozen_ford.json:398`
 - 켬: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) 물체·장치 `brazier_mid` (조건 `ff_fuel` 그리고 (`ff_hruna_yes` 또는 `dead_ff_hruna`); 장치 작동 — 순서 틀림) · `data/maps/frozen_ford.json:432`
@@ -2262,7 +2262,7 @@
 
 ## ff_mog_home
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [ff_iskil/thaw](../04_Dialogue_Database/ff_iskil.md#node-thaw) 「얼음이 풀리면 너도 자랄 거야.」 (조건 `ff_tally`) · `data/dialogues/ff_iskil.json:17`
 - 켬: 대화 [ff_iskil/letgo](../04_Dialogue_Database/ff_iskil.md#node-letgo) 「아이는 할머니한테 돌려보내자. 기다리고 있어.」 (조건 꺼짐(`ff_mog_home`); 설득(매력) DC 15 성공) · `data/dialogues/ff_iskil.json:19`
@@ -2281,7 +2281,7 @@
 
 ## ff_mog_met
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [ff_mog/greet](../04_Dialogue_Database/ff_mog.md#node-greet) · `data/dialogues/ff_mog.json:10`
 - 바꿈: 퀘스트 [마흔한 번째 아이](../05_Quest_Database/sq_forty_one.md) — 퀘스트 시작
@@ -2297,7 +2297,7 @@
 
 ## ff_mup_asked
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [ff_mup/missing](../04_Dialogue_Database/ff_mup.md#node-missing) 「한 명이 없어요?」 · `data/dialogues/ff_mup.json:11`
 - 바꿈: 대화 [ff_mog/greet](../04_Dialogue_Database/ff_mog.md#node-greet) 선택지 1 — 선택지 조건
@@ -2310,7 +2310,7 @@
 
 ## ff_mup_paid
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [ff_mup/found](../04_Dialogue_Database/ff_mup.md#node-found) · `data/dialogues/ff_mup.json:20`
 - 바꿈: 대화 [ff_mup](../04_Dialogue_Database/ff_mup.md) — 시작 노드 갈림(found)(꺼져 있어야 함)
@@ -2405,7 +2405,7 @@
 
 ## ff_worm_dead
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [레모라즈](../03_NPC_Database/ff_worm.md)(`ff_worm`) (조건 꺼짐(`ff_thaw`); `ff_worm` 죽음(death_flags)) · `data/maps/frozen_ford.json:193`
 - 바꿈: 대화 [ff_hruna](../04_Dialogue_Database/ff_hruna.md) — 시작 노드 갈림(yes)

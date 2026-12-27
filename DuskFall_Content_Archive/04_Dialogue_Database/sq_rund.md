@@ -8,7 +8,7 @@
 | 맵 | [언덕길](../02_World_and_Maps/ember_road.md) |
 | 태도 | friendly |
 | 규모 | 노드 12 · 선택지 22(조건 1, 판정 2) · 끝 3 |
-| 실행 확인 | 엔진에서 선택지 22/22 실행, 줄거리 시뮬레이션이 노드 0/12 방문 |
+| 실행 확인 | 엔진에서 선택지 22/22 실행, 줄거리 시뮬레이션이 노드 4/12 방문 |
 | 원본 | `data/dialogues/sq_rund.json` |
 | 기획 메모(원본 note_ko) | 작은 퀘스트 '열어 보지 마시오' 1단 — 다리가 부러진 전령. 봉한 상자(sealed_box)를 하루장터의 오데트에게. |
 
@@ -91,7 +91,7 @@ flowchart TD
 |---|---|---|---|---|---|
 | 1 | 안에 뭐가 들었어요? | — | → [what](#node-what) | 구현 완료 — 엔진 실행 | `10` |
 | 2 | (부러진 다리를 맞춘다) | 🎲 의학(지혜) DC 12 | 성공 → [leg](#node-leg)<br>실패 → [leg_no](#node-leg_no) | 구현 완료 — 엔진 실행 | `10` |
-| 3 | (치유 물약을 건넨다) | [소지품: potion_of_healing] | → [potion](#node-potion)<br>아이템 잃음: [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1 | 구현 완료 — 엔진 실행 | `10` |
+| 3 | (치유 물약을 건넨다) | [소지품: potion_of_healing] | → [potion](#node-potion)<br>아이템 잃음: [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1 | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
 | 4 | 맡을게요. | — | → [take](#node-take) | 구현 완료 — 엔진 실행 | `10` |
 | 5 | 심부름값은 내가 받아야겠는데요. | — | → [fee](#node-fee) | 구현 완료 — 엔진 실행 | `10` |
 | 6 | 다른 사람한테 부탁해요. | — | → [no](#node-no) | 구현 완료 — 엔진 실행 | `10` |
@@ -177,7 +177,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 상자는 내가 맡을게요. 쉬어요. | — | → [take](#node-take) | 구현 완료 — 엔진 실행 | `17` |
+| 1 | 상자는 내가 맡을게요. 쉬어요. | — | → [take](#node-take) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `17` |
 
 ### node fee
 

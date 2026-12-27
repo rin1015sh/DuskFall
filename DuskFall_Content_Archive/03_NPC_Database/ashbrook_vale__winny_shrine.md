@@ -14,7 +14,7 @@
 | 거래 | 없음 |
 | 죽을 수 있는가 | 생물로 배치되어 공격할 수 있다(중립이면 범죄로 처리 — `scripts/rules/law.gd`). 죽음을 기억하는 깃발은 없다. |
 | 관련 퀘스트 | [집이 어느 쪽이야](../05_Quest_Database/sq_red_door.md)(퀘스트 단계 clue, 퀘스트 단계 done_all (완료), 퀘스트 단계 done_latch (완료), 퀘스트 단계 done_shrine (완료), 퀘스트 단계 home) |
-| 실행 확인 | 엔진 단위 실행 |
+| 실행 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
 
 **놓인 자리와 등장 조건**
 

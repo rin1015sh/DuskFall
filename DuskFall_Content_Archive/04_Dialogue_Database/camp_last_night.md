@@ -165,7 +165,7 @@ flowchart TD
 | 3 | (이세른 곁에 앉는다) | [동행: isern] 그리고 꺼짐(`night_isern`) | → [isern](#node-isern) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
 | 4 | (브루나 곁에 앉는다) | [동행: bruna] 그리고 꺼짐(`night_bruna`) | → [bruna](#node-bruna) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, seat, x_rite) · 엔진 실행 | `10` |
 | 5 | (레오닉 곁에 앉는다) | [동행: leonic] 그리고 꺼짐(`night_leonic`) | → [leonic](#node-leonic) | 구현 완료 — 줄거리 시뮬레이션(alt) · 엔진 실행 | `10` |
-| 6 | (이렌 곁에 앉는다) | [동행: iren] 그리고 꺼짐(`night_iren`) | → [iren](#node-iren) | 구현 완료 — 줄거리 시뮬레이션(dead, leave) · 엔진 실행 | `10` |
+| 6 | (이렌 곁에 앉는다) | [동행: iren] 그리고 꺼짐(`night_iren`) | → [iren](#node-iren) | 구현 완료 — 줄거리 시뮬레이션(dead) · 엔진 실행 | `10` |
 | 7 | (사이라 곁에 앉는다) | [동행: sayra] 그리고 꺼짐(`night_sayra`) | → [sayra](#node-sayra) | 구현 완료 — 줄거리 시뮬레이션(x_walk) · 엔진 실행 | `10` |
 | 8 | (오르소 곁에 앉는다) | [동행: orso] 그리고 꺼짐(`night_orso`) | → [orso](#node-orso) | 구현 완료 — 줄거리 시뮬레이션(black) · 엔진 실행 | `10` |
 | 9 | (불을 끄고 눕는다) | — | → [sleep](#node-sleep) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
@@ -331,7 +331,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 끝이 와도 내가 손을 잡고 있을게요. | — | → [iren_1](#node-iren_1) | 구현 완료 — 줄거리 시뮬레이션(dead, leave) · 엔진 실행 | `16` |
+| 1 | 끝이 와도 내가 손을 잡고 있을게요. | — | → [iren_1](#node-iren_1) | 구현 완료 — 줄거리 시뮬레이션(dead) · 엔진 실행 | `16` |
 | 2 | 숨은 쉬고 있어요? | — | → [iren_2](#node-iren_2) | 구현 완료 — 엔진 실행 | `16` |
 | 3 | 경계 밖에서 먹은 것 중에 뭐가 제일 맛있었어요? | — | → [iren_3](#node-iren_3) | 구현 완료 — 엔진 실행 | `16` |
 | 4 | (손목의 흰 천을 보여 준다) | [love: iren] | → [iren_love](#node-iren_love) | 구현 완료 — 엔진 실행 | `16` |
@@ -604,7 +604,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(dead, leave) · 엔진 실행 | `35` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(dead) · 엔진 실행 | `35` |
 
 ### node iren_2
 

@@ -8,7 +8,7 @@
 | 맵 | [하루장터](../02_World_and_Maps/lent_market.md) |
 | 태도 | indifferent |
 | 규모 | 노드 9 · 선택지 6(조건 2, 판정 1) · 끝 7 |
-| 실행 확인 | 엔진에서 선택지 6/6 실행, 줄거리 시뮬레이션이 노드 0/9 방문 |
+| 실행 확인 | 엔진에서 선택지 6/6 실행, 줄거리 시뮬레이션이 노드 3/9 방문 |
 | 원본 | `data/dialogues/sq_cat_mittens.json` |
 | 기획 메모(원본 note_ko) | 고양이 회의 — 여섯 마리 가운데 하나. 짐승의 말·쓰다듬기·물고기. ct_mittens |
 
@@ -73,7 +73,7 @@ flowchart TD
 |---|---|---|---|---|---|
 | 1 | 왜 집에 안 가? | ([주문 보유: speak_with_animals] 또는 `animals`) | → [talk](#node-talk) | 구현 완료 — 엔진 실행 | `10` |
 | 2 | (물고기를 하나 내민다) | [소지품: fish] | → [fish](#node-fish) | 구현 완료 — 엔진 실행 | `10` |
-| 3 | (손등을 내밀고 기다린다) | 🎲 동물 조련(지혜) DC 11 | 성공 → [pet](#node-pet)<br>실패 → [no](#node-no) | 구현 완료 — 엔진 실행 | `10` |
+| 3 | (손등을 내밀고 기다린다) | 🎲 동물 조련(지혜) DC 11 | 성공 → [pet](#node-pet)<br>실패 → [no](#node-no) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `10` |
 | 4 | (지나간다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `10` |
 
 ### node talk

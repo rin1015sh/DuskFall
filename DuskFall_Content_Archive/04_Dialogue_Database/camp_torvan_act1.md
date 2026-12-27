@@ -8,7 +8,7 @@
 | 맵 | 맵과 무관 |
 | 태도 | friendly |
 | 규모 | 노드 14 · 선택지 19(조건 6, 판정 1) · 끝 5 |
-| 실행 확인 | 엔진에서 선택지 19/19 실행, 줄거리 시뮬레이션이 노드 8/14 방문 |
+| 실행 확인 | 엔진에서 선택지 19/19 실행, 줄거리 시뮬레이션이 노드 10/14 방문 |
 | 원본 | `data/dialogues/camp_torvan_act1.json` |
 | 기획 메모(원본 note_ko) | 1막 캠프 대화(토르방). 긴 휴식 때 토르방 클릭. 상황 플래그로 선택지가 열림. 악 루트 이탈 포함. |
 
@@ -83,7 +83,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (가까이 다가간다) | [love: torvan] | → [close](#node-close) | 구현 완료 — 엔진 실행 | `10` |
+| 1 | (가까이 다가간다) | [love: torvan] | → [close](#node-close) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, leave, seat, side, side_fight, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
 | 2 | 짐은 왜 싸요, 토르방? | `act1_refugees_given` | → [leaving](#node-leaving) | 구현 완료 — 줄거리 시뮬레이션(leave) · 엔진 실행 | `10` |
 | 3 | 그 나무 말, 누구 거예요? | `torvan_horse_returned` | → [rine](#node-rine) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
 | 4 | 무덤 앞에서 협박한 거, 아직도 화났어요? | `torvan_coerced` | → [coerced](#node-coerced) | 구현 완료 — 엔진 실행 | `10` |
@@ -199,7 +199,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | (그대로 조금 더 있는다) | — | → [close_stay](#node-close_stay) | 구현 완료 — 엔진 실행 | `21` |
-| 2 | …할 말이 있어요. 우리, 그만해요. | — | → [close_end](#node-close_end) | 구현 완료 — 엔진 실행 | `21` |
+| 2 | …할 말이 있어요. 우리, 그만해요. | — | → [close_end](#node-close_end) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, leave, seat, side, side_fight, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `21` |
 
 ### node close_stay
 

@@ -8,7 +8,7 @@
 | 맵 | 맵과 무관 |
 | 태도 | friendly |
 | 규모 | 노드 12 · 선택지 16(조건 2, 판정 1) · 끝 3 |
-| 실행 확인 | 엔진에서 선택지 16/16 실행, 줄거리 시뮬레이션이 노드 7/12 방문 |
+| 실행 확인 | 엔진에서 선택지 16/16 실행, 줄거리 시뮬레이션이 노드 3/12 방문 |
 | 원본 | `data/dialogues/camp_sayra_act1.json` |
 | 기획 메모(원본 note_ko) | [C-사이라-1] 1막 캠프 대화. 장갑의 비밀(단장에게 말할지), 관문 마을 출신, 토르방을 알아봄. |
 
@@ -76,12 +76,12 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (가까이 다가간다) | [love: sayra] | → [close](#node-close) | 구현 완료 — 엔진 실행 | `10` |
-| 2 | 장갑 일, 단장한테 언제 말할 거야? | — | → [secret](#node-secret) | 구현 완료 — 줄거리 시뮬레이션(alt, king, seat, talk, x_rite, x_walk) · 엔진 실행 | `10` |
-| 3 | 어디 출신이야? | — | → [origin](#node-origin) | 구현 완료 — 줄거리 시뮬레이션(alt, king, seat, talk, x_rite, x_walk) · 엔진 실행 | `10` |
-| 4 | 토르방이 일곱째 관문 경비병이었대. | [동행: torvan] 그리고 `sayra_told_origin` | → [torvan](#node-torvan) | 구현 완료 — 줄거리 시뮬레이션(king, seat, talk, x_rite, x_walk) · 엔진 실행 | `10` |
-| 5 | 활은 왜 그렇게 닦아? | — | → [daily](#node-daily) | 구현 완료 — 줄거리 시뮬레이션(alt, king, seat, talk, x_rite, x_walk) · 엔진 실행 | `10` |
-| 6 | 쉬어. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, king, seat, talk, x_rite, x_walk) · 엔진 실행 | `10` |
+| 1 | (가까이 다가간다) | [love: sayra] | → [close](#node-close) | 구현 완료 — 줄거리 시뮬레이션(alt, king, seat, talk, x_walk) · 엔진 실행 | `10` |
+| 2 | 장갑 일, 단장한테 언제 말할 거야? | — | → [secret](#node-secret) | 구현 완료 — 엔진 실행 | `10` |
+| 3 | 어디 출신이야? | — | → [origin](#node-origin) | 구현 완료 — 엔진 실행 | `10` |
+| 4 | 토르방이 일곱째 관문 경비병이었대. | [동행: torvan] 그리고 `sayra_told_origin` | → [torvan](#node-torvan) | 구현 완료 — 엔진 실행 | `10` |
+| 5 | 활은 왜 그렇게 닦아? | — | → [daily](#node-daily) | 구현 완료 — 엔진 실행 | `10` |
+| 6 | 쉬어. | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `10` |
 
 ### node secret
 
@@ -92,7 +92,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 네 입으로 말해. 숨기다 들키면 더 아파. | 🎲 설득(매력) DC 13 | 성공 → [will_tell](#node-will_tell)<br>실패 → [not_yet](#node-not_yet) | 구현 완료 — 엔진 실행 | `11` |
-| 2 | 말하지 마. 네 일이잖아. | — | → [kept](#node-kept) | 구현 완료 — 줄거리 시뮬레이션(alt, king, seat, talk, x_rite, x_walk) · 엔진 실행 | `11` |
+| 2 | 말하지 마. 네 일이잖아. | — | → [kept](#node-kept) | 구현 완료 — 엔진 실행 | `11` |
 
 ### node will_tell
 
@@ -126,7 +126,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, king, seat, talk, x_rite, x_walk) · 엔진 실행 | `14` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `14` |
 
 ### node origin
 
@@ -138,7 +138,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, king, seat, talk, x_rite, x_walk) · 엔진 실행 | `15` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `15` |
 
 ### node torvan
 
@@ -150,7 +150,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(king, seat, talk, x_rite, x_walk) · 엔진 실행 | `16` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `16` |
 
 ### node daily
 
@@ -160,7 +160,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, king, seat, talk, x_rite, x_walk) · 엔진 실행 | `17` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `17` |
 
 ### node leave
 
@@ -177,7 +177,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | (그대로 조금 더 있는다) | — | → [close_stay](#node-close_stay) | 구현 완료 — 엔진 실행 | `19` |
-| 2 | …할 말이 있어요. 우리, 그만해요. | — | → [close_end](#node-close_end) | 구현 완료 — 엔진 실행 | `19` |
+| 2 | …할 말이 있어요. 우리, 그만해요. | — | → [close_end](#node-close_end) | 구현 완료 — 줄거리 시뮬레이션(alt, king, seat, talk, x_walk) · 엔진 실행 | `19` |
 
 ### node close_stay
 

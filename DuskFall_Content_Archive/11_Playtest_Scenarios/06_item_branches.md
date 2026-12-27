@@ -47,7 +47,7 @@
 | 테스트 ID | IT-003 |
 | 목적 | 보급 꾸러미을(를) 지니고 있을 때 |
 | 시작 조건 | 왕도 칼레단 · 켜져 있어야 할 깃발: `bell_5`, `act1_refugees_saved` · 꺼져 있어야 할 깃발: `dead_halda`, `halda_fed` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=bell_5,act1_refugees_saved --goto=58,78 --debug=1 --give=supply_pack` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=bell_5,act1_refugees_saved --goto=58,78 --debug=1 --give=supply_pack` |
 | 필요한 캐릭터·아이템 | 보급 꾸러미<br>[소지품: supply_pack] |
 | 행동 | 할다에게 말을 건다. |
 | 대화 선택지 | greet → 3번 「(가진 보급품을 나눈다)」 |
@@ -66,7 +66,7 @@
 | 테스트 ID | IT-004 |
 | 목적 | 보급 꾸러미을(를) 지니고 있을 때 |
 | 시작 조건 | 숯굽는 숲 · 켜져 있어야 할 깃발: `cw_ogre_ally` |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --flags=cw_ogre_ally --goto=34,35 --debug=1 --give=supply_pack` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --flags=cw_ogre_ally --goto=34,35 --debug=1 --give=supply_pack` |
 | 필요한 캐릭터·아이템 | 보급 꾸러미<br>[소지품: supply_pack] |
 | 행동 | 뭉치에게 말을 건다. |
 | 대화 선택지 | greet → 1번 「(보급품 한 꾸러미를 통째로 내민다)」 |
@@ -85,7 +85,7 @@
 | 테스트 ID | IT-005 |
 | 목적 | 보급 꾸러미을(를) 지니고 있을 때 |
 | 시작 조건 | 숯굽는 숲 · 켜져 있어야 할 깃발: `cw_ogre_ally` |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --flags=cw_ogre_ally --goto=34,35 --debug=1 --give=supply_pack` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --flags=cw_ogre_ally --goto=34,35 --debug=1 --give=supply_pack` |
 | 필요한 캐릭터·아이템 | 보급 꾸러미<br>[소지품: supply_pack] |
 | 행동 | 뭉치에게 말을 건다. |
 | 대화 선택지 | greet → 4번 「너 여기 왜 묶여 있어?」 (판정 통찰(지혜) DC 10 — 성공)<br>why → 1번 「(보급품 한 꾸러미를 내민다)」 |
@@ -180,7 +180,7 @@
 | 테스트 ID | IT-010 |
 | 목적 | 양배추을(를) 지니고 있을 때 |
 | 시작 조건 | 거인의 돌계단 · 켜져 있어야 할 깃발: `gs_three_met` · 꺼져 있어야 할 깃발: `dead_gs_three`, `gs_vote_goat`, `gs_no_goat` |
-| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --flags=gs_three_met --goto=29,49 --debug=1 --give=cabbage` |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=9 --create=0 --flags=gs_three_met --goto=29,49 --debug=1 --give=cabbage` |
 | 필요한 캐릭터·아이템 | 양배추<br>[소지품: cabbage] |
 | 행동 | 세 입에게 말을 건다. |
 | 대화 선택지 | again → 2번 「(염소에게 말한다)」<br>goat → 1번 「(양배추를 내민다)」 |
@@ -522,7 +522,7 @@
 | 테스트 ID | IT-028 |
 | 목적 | 빨간 사과을(를) 지니고 있을 때 |
 | 시작 조건 | 거인의 돌계단 · 켜져 있어야 할 깃발: `gs_three_met` · 꺼져 있어야 할 깃발: `dead_gs_three`, `gs_vote_goat`, `gs_no_goat` |
-| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --flags=gs_three_met --goto=29,49 --debug=1 --give=red_apple` |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=9 --create=0 --flags=gs_three_met --goto=29,49 --debug=1 --give=red_apple` |
 | 필요한 캐릭터·아이템 | 빨간 사과<br>[소지품: red_apple] |
 | 행동 | 세 입에게 말을 건다. |
 | 대화 선택지 | again → 2번 「(염소에게 말한다)」<br>goat → 2번 「(사과를 내민다)」 |
@@ -617,7 +617,7 @@
 | 테스트 ID | IT-033 |
 | 목적 | 숯 한 덩이을(를) 지니고 있을 때 |
 | 시작 조건 | 얼어붙은 여울 · 켜져 있어야 할 깃발: `ff_mog_home` · 꺼져 있어야 할 깃발: `dead_ff_mup`, `ff_mup_paid`, `cw_deal`, `cw_drove`, `cw_sent_half`, `ff_fuel` |
-| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=6 --create=0 --flags=ff_mog_home --goto=17,46 --debug=1 --give=lump_of_coal` |
+| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=8 --create=0 --flags=ff_mog_home --goto=17,46 --debug=1 --give=lump_of_coal` |
 | 필요한 캐릭터·아이템 | 숯 한 덩이<br>[소지품: lump_of_coal] |
 | 행동 | 보모 할멈 뭅에게 말을 건다. |
 | 대화 선택지 | found → 2번 「숯이 있으면 조금만 나눠 줘요.」<br>coal_no → 1번 「(가진 숯을 불에 넣어 준다)」 |
@@ -940,7 +940,7 @@
 | 테스트 ID | IT-050 |
 | 목적 | 봉한 상자을(를) 지니고 있을 때 |
 | 시작 조건 | 왕도 칼레단 · 켜져 있어야 할 깃발: 없음 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --goto=44,107 --debug=1 --give=sealed_box` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --goto=44,107 --debug=1 --give=sealed_box` |
 | 필요한 캐릭터·아이템 | 봉한 상자<br>[소지품: sealed_box] |
 | 행동 | 페렌에게 말을 건다. |
 | 대화 선택지 | greet → 1번 「(봉한 상자를 건넨다) 오데트가 보냈어요.」 |
@@ -1092,7 +1092,7 @@
 | 테스트 ID | IT-058 |
 | 목적 | 오데트의 가느다란 반지을(를) 지니고 있을 때 |
 | 시작 조건 | 왕도 칼레단 · 켜져 있어야 할 깃발: 없음 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --goto=44,107 --debug=1 --give=odette_ring` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --goto=44,107 --debug=1 --give=odette_ring` |
 | 필요한 캐릭터·아이템 | 오데트의 가느다란 반지<br>[소지품: odette_ring] |
 | 행동 | 페렌에게 말을 건다. |
 | 대화 선택지 | greet → 2번 「(반지를 건넨다) 오데트가 보냈어요.」 |
@@ -1529,7 +1529,7 @@
 | 테스트 ID | IT-081 |
 | 목적 | 로엔의 판결문을(를) 지니고 있을 때 |
 | 시작 조건 | 빛 없는 옥 · 켜져 있어야 할 깃발: `lg_verdict` · 꺼져 있어야 할 깃발: `lg_gate_up`, `dead_lg_bask`, `lg_judge_free` |
-| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --flags=lg_verdict --goto=170,6 --debug=1 --give=roens_verdict` |
+| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --flags=lg_verdict --goto=170,6 --debug=1 --give=roens_verdict` |
 | 필요한 캐릭터·아이템 | 로엔의 판결문 |
 | 행동 | 간수장 바스크에게 말을 건다. |
 | 대화 선택지 | greet → 2번 「죄수들을 데려가겠어.」<br>terms → 2번 「(완성된 판결문을 꺼낸다) 끝까지 다 쓰인 거야. 오백 내놔.」<br>sell_full → 1번 「(돈을 챙긴다)」 |
@@ -1548,7 +1548,7 @@
 | 테스트 ID | IT-082 |
 | 목적 | 감방 열쇠 뭉치(으)로 drain_wicket 열기 |
 | 시작 조건 | 빛 없는 옥 |
-| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --goto=49,34 --debug=1 --give=lg_cell_keys` |
+| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --goto=49,34 --debug=1 --give=lg_cell_keys` |
 | 필요한 캐릭터·아이템 | 감방 열쇠 뭉치 |
 | 행동 | `drain_wicket`을(를) 누른다. 물건을 지닌 때와 아닌 때를 모두 본다. |
 | 대화 선택지 | 없음 |
@@ -1567,7 +1567,7 @@
 | 테스트 ID | IT-083 |
 | 목적 | 감방 열쇠 뭉치(으)로 cell_havel 열기 |
 | 시작 조건 | 빛 없는 옥 |
-| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --goto=20,9 --debug=1 --give=lg_cell_keys` |
+| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --goto=20,9 --debug=1 --give=lg_cell_keys` |
 | 필요한 캐릭터·아이템 | 감방 열쇠 뭉치 |
 | 행동 | `cell_havel`을(를) 누른다. 물건을 지닌 때와 아닌 때를 모두 본다. |
 | 대화 선택지 | 없음 |
@@ -1586,7 +1586,7 @@
 | 테스트 ID | IT-084 |
 | 목적 | 감방 열쇠 뭉치(으)로 cell_siena 열기 |
 | 시작 조건 | 빛 없는 옥 |
-| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --goto=25,9 --debug=1 --give=lg_cell_keys` |
+| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --goto=25,9 --debug=1 --give=lg_cell_keys` |
 | 필요한 캐릭터·아이템 | 감방 열쇠 뭉치 |
 | 행동 | `cell_siena`을(를) 누른다. 물건을 지닌 때와 아닌 때를 모두 본다. |
 | 대화 선택지 | 없음 |
@@ -1605,7 +1605,7 @@
 | 테스트 ID | IT-085 |
 | 목적 | 감방 열쇠 뭉치(으)로 cell_empty 열기 |
 | 시작 조건 | 빛 없는 옥 |
-| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --goto=30,9 --debug=1 --give=lg_cell_keys` |
+| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --goto=30,9 --debug=1 --give=lg_cell_keys` |
 | 필요한 캐릭터·아이템 | 감방 열쇠 뭉치 |
 | 행동 | `cell_empty`을(를) 누른다. 물건을 지닌 때와 아닌 때를 모두 본다. |
 | 대화 선택지 | 없음 |
@@ -1624,7 +1624,7 @@
 | 테스트 ID | IT-086 |
 | 목적 | 감방 열쇠 뭉치(으)로 cell_pavel 열기 |
 | 시작 조건 | 빛 없는 옥 |
-| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --goto=35,9 --debug=1 --give=lg_cell_keys` |
+| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --goto=35,9 --debug=1 --give=lg_cell_keys` |
 | 필요한 캐릭터·아이템 | 감방 열쇠 뭉치 |
 | 행동 | `cell_pavel`을(를) 누른다. 물건을 지닌 때와 아닌 때를 모두 본다. |
 | 대화 선택지 | 없음 |
@@ -1643,7 +1643,7 @@
 | 테스트 ID | IT-087 |
 | 목적 | 감방 열쇠 뭉치(으)로 cell_miro 열기 |
 | 시작 조건 | 빛 없는 옥 |
-| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --goto=40,9 --debug=1 --give=lg_cell_keys` |
+| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --goto=40,9 --debug=1 --give=lg_cell_keys` |
 | 필요한 캐릭터·아이템 | 감방 열쇠 뭉치 |
 | 행동 | `cell_miro`을(를) 누른다. 물건을 지닌 때와 아닌 때를 모두 본다. |
 | 대화 선택지 | 없음 |
@@ -1662,7 +1662,7 @@
 | 테스트 ID | IT-088 |
 | 목적 | 감방 열쇠 뭉치(으)로 store_door 열기 |
 | 시작 조건 | 빛 없는 옥 |
-| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --goto=38,18 --debug=1 --give=lg_cell_keys` |
+| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --goto=38,18 --debug=1 --give=lg_cell_keys` |
 | 필요한 캐릭터·아이템 | 감방 열쇠 뭉치 |
 | 행동 | `store_door`을(를) 누른다. 물건을 지닌 때와 아닌 때를 모두 본다. |
 | 대화 선택지 | 없음 |
@@ -1681,7 +1681,7 @@
 | 테스트 ID | IT-089 |
 | 목적 | 감방 열쇠 뭉치(으)로 question_door 열기 |
 | 시작 조건 | 빛 없는 옥 |
-| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --goto=156,10 --debug=1 --give=lg_cell_keys` |
+| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --goto=156,10 --debug=1 --give=lg_cell_keys` |
 | 필요한 캐릭터·아이템 | 감방 열쇠 뭉치 |
 | 행동 | `question_door`을(를) 누른다. 물건을 지닌 때와 아닌 때를 모두 본다. |
 | 대화 선택지 | 없음 |
@@ -1700,7 +1700,7 @@
 | 테스트 ID | IT-090 |
 | 목적 | 감방 열쇠 뭉치(으)로 deep_door 열기 |
 | 시작 조건 | 빛 없는 옥 |
-| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --goto=218,19 --debug=1 --give=lg_cell_keys` |
+| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --goto=218,19 --debug=1 --give=lg_cell_keys` |
 | 필요한 캐릭터·아이템 | 감방 열쇠 뭉치 |
 | 행동 | `deep_door`을(를) 누른다. 물건을 지닌 때와 아닌 때를 모두 본다. |
 | 대화 선택지 | 없음 |

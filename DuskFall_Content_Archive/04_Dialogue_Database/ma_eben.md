@@ -8,7 +8,7 @@
 | 맵 | [기억의 투기장](../02_World_and_Maps/memory_arena.md) |
 | 태도 | indifferent |
 | 규모 | 노드 29 · 선택지 68(조건 46, 판정 0) · 끝 12 |
-| 실행 확인 | 엔진에서 선택지 68/68 실행, 줄거리 시뮬레이션이 노드 0/29 방문 |
+| 실행 확인 | 엔진에서 선택지 68/68 실행, 줄거리 시뮬레이션이 노드 10/29 방문 |
 | 원본 | `data/dialogues/ma_eben.json` |
 | 기획 메모(원본 note_ko) | 기억의 투기장 — 책 『왕이 이긴 싸움들』을 쓴 기록관. 글로 남아 있다. 싸울 장을 읽어 주고, 이기면 책에 안 쓴 사람의 이름을 들려준다. |
 
@@ -159,7 +159,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 여기가 어디예요? | — | → [where](#node-where) | 구현 완료 — 엔진 실행 | `10` |
+| 1 | 여기가 어디예요? | — | → [where](#node-where) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `10` |
 | 2 | 당신은 누구예요? | — | → [who](#node-who) | 구현 완료 — 엔진 실행 | `10` |
 | 3 | (물러난다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `10` |
 
@@ -201,7 +201,7 @@ flowchart TD
 | 7 | 성을 먹은 불이라는 붉은 용, 정말로 그랬어요? | `dead_ma_red` 그리고 꺼짐(`ma_told_red`) | → [true_red](#node-true_red) | 확인 필요 — 엔진 실행 | `13` |
 | 8 | 재의 왕자, 정말로 그랬어요? | `dead_ma_balor` 그리고 꺼짐(`ma_told_balor`) | → [true_balor](#node-true_balor) | 확인 필요 — 엔진 실행 | `13` |
 | 9 | 계약을 쓴 자, 정말로 그랬어요? | `dead_ma_pit` 그리고 꺼짐(`ma_told_pit`) | → [true_pit](#node-true_pit) | 확인 필요 — 엔진 실행 | `13` |
-| 10 | (싸울 장을 고른다) | 꺼짐(`ma_won_8`) | → [pick](#node-pick) | 구현 완료 — 엔진 실행 | `13` |
+| 10 | (싸울 장을 고른다) | 꺼짐(`ma_won_8`) | → [pick](#node-pick) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `13` |
 | 11 | (물러난다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `13` |
 
 ### node again
@@ -213,8 +213,8 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | (마지막 장을 편다) | `ma_won_8` 그리고 `ma_told_pit` 그리고 꺼짐(`ma_wrote`) 그리고 꺼짐(`ma_left_blank`) | → [last](#node-last) | 확인 필요 — 엔진 실행 | `14` |
-| 2 | 형제의 장, 정말로 그랬어요? | `ma_fire_done` 그리고 꺼짐(`ma_told_fire`) | → [true_fire](#node-true_fire) | 확인 필요 — 엔진 실행 | `14` |
-| 3 | 긴 겨울이라는 흰 용, 정말로 그랬어요? | `dead_ma_white` 그리고 꺼짐(`ma_told_white`) | → [true_white](#node-true_white) | 구현 완료 — 엔진 실행 | `14` |
+| 2 | 형제의 장, 정말로 그랬어요? | `ma_fire_done` 그리고 꺼짐(`ma_told_fire`) | → [true_fire](#node-true_fire) | 확인 필요 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `14` |
+| 3 | 긴 겨울이라는 흰 용, 정말로 그랬어요? | `dead_ma_white` 그리고 꺼짐(`ma_told_white`) | → [true_white](#node-true_white) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `14` |
 | 4 | 늪의 어머니라는 검은 용, 정말로 그랬어요? | `dead_ma_black` 그리고 꺼짐(`ma_told_black`) | → [true_black](#node-true_black) | 구현 완료 — 엔진 실행 | `14` |
 | 5 | 거짓말하는 숲이라는 초록 용, 정말로 그랬어요? | `dead_ma_green` 그리고 꺼짐(`ma_told_green`) | → [true_green](#node-true_green) | 구현 완료 — 엔진 실행 | `14` |
 | 6 | 모래 위의 천둥이라는 푸른 용, 정말로 그랬어요? | `dead_ma_blue` 그리고 꺼짐(`ma_told_blue`) | → [true_blue](#node-true_blue) | 확인 필요 — 엔진 실행 | `14` |
@@ -232,9 +232,9 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 불 거인 형제의 장 | 꺼짐(`ma_call_fire`) | → [read_fire](#node-read_fire) | 구현 완료 — 엔진 실행 | `15` |
-| 2 | 긴 겨울이라는 흰 용의 장 | 꺼짐(`ma_call_white`) | → [read_white](#node-read_white) | 구현 완료 — 엔진 실행 | `15` |
-| 3 | 늪의 어머니라는 검은 용의 장 | 꺼짐(`ma_call_black`) | → [read_black](#node-read_black) | 구현 완료 — 엔진 실행 | `15` |
+| 1 | 불 거인 형제의 장 | 꺼짐(`ma_call_fire`) | → [read_fire](#node-read_fire) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `15` |
+| 2 | 긴 겨울이라는 흰 용의 장 | 꺼짐(`ma_call_white`) | → [read_white](#node-read_white) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `15` |
+| 3 | 늪의 어머니라는 검은 용의 장 | 꺼짐(`ma_call_black`) | → [read_black](#node-read_black) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `15` |
 | 4 | 거짓말하는 숲이라는 초록 용의 장 | 꺼짐(`ma_call_green`) | → [read_green](#node-read_green) | 구현 완료 — 엔진 실행 | `15` |
 | 5 | 모래 위의 천둥이라는 푸른 용의 장 | 꺼짐(`ma_call_blue`) 그리고 `ma_won_3` | → [read_blue](#node-read_blue) | 확인 필요 — 엔진 실행 | `15` |
 | 6 | 성을 먹은 불이라는 붉은 용의 장 | 꺼짐(`ma_call_red`) 그리고 `ma_won_3` | → [read_red](#node-read_red) | 확인 필요 — 엔진 실행 | `15` |
@@ -316,7 +316,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (고개를 끄덕인다) | — | → [again2](#node-again2) | 확인 필요 — 엔진 실행 | `24` |
+| 1 | (고개를 끄덕인다) | — | → [again2](#node-again2) | 확인 필요 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `24` |
 | 2 | 왜 안 적었어요? | 꺼짐(`ma_why`) | → [why](#node-why) | 확인 필요 — 엔진 실행 | `24` |
 
 ### node true_white
@@ -329,7 +329,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (고개를 끄덕인다) | — | → [again2](#node-again2) | 구현 완료 — 엔진 실행 | `25` |
+| 1 | (고개를 끄덕인다) | — | → [again2](#node-again2) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `25` |
 | 2 | 왜 안 적었어요? | 꺼짐(`ma_why`) | → [why](#node-why) | 구현 완료 — 엔진 실행 | `25` |
 
 ### node true_black
@@ -439,7 +439,7 @@ flowchart TD
 | 7 | 성을 먹은 불이라는 붉은 용, 정말로 그랬어요? | `dead_ma_red` 그리고 꺼짐(`ma_told_red`) | → [true_red](#node-true_red) | 확인 필요 — 엔진 실행 | `33` |
 | 8 | 재의 왕자, 정말로 그랬어요? | `dead_ma_balor` 그리고 꺼짐(`ma_told_balor`) | → [true_balor](#node-true_balor) | 확인 필요 — 엔진 실행 | `33` |
 | 9 | 계약을 쓴 자, 정말로 그랬어요? | `dead_ma_pit` 그리고 꺼짐(`ma_told_pit`) | → [true_pit](#node-true_pit) | 확인 필요 — 엔진 실행 | `33` |
-| 10 | (싸울 장을 고른다) | 꺼짐(`ma_won_8`) | → [pick](#node-pick) | 구현 완료 — 엔진 실행 | `33` |
+| 10 | (싸울 장을 고른다) | 꺼짐(`ma_won_8`) | → [pick](#node-pick) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `33` |
 | 11 | (물러난다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `33` |
 
 ### node last

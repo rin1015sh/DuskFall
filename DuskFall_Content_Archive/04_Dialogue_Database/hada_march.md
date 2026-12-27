@@ -8,7 +8,7 @@
 | 맵 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 | 태도 | friendly |
 | 규모 | 노드 8 · 선택지 14(조건 2, 판정 0) · 끝 3 |
-| 실행 확인 | 엔진에서 선택지 14/14 실행, 줄거리 시뮬레이션이 노드 0/8 방문 |
+| 실행 확인 | 엔진에서 선택지 14/14 실행, 줄거리 시뮬레이션이 노드 6/8 방문 |
 | 원본 | `data/dialogues/hada_march.json` |
 | 기획 메모(원본 note_ko) | 바르탄 피난민 천막 — 감방 봉기의 하다를 다시 만난다(tc_rebels_free). 장부를 챙겨 갔으면 이름을 찾아 주고 있다. |
 
@@ -89,7 +89,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 오빈하고 젠트는요? | — | → [others](#node-others) | 구현 완료 — 엔진 실행 | `11` |
+| 1 | 오빈하고 젠트는요? | — | → [others](#node-others) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `11` |
 | 2 | 밀 이삭 셋을 묶은 도장, 본 적 있어요? | — | → [seal](#node-seal) | 구현 완료 — 엔진 실행 | `11` |
 | 3 | 잘 지내요, 하다. | — | → [bye](#node-bye) | 구현 완료 — 엔진 실행 | `11` |
 
@@ -102,7 +102,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 밀 이삭 셋을 묶은 도장, 본 적 있어요? | 꺼짐(`hada_seal`) | → [seal](#node-seal) | 구현 완료 — 엔진 실행 | `12` |
-| 2 | 오빈하고 젠트는요? | — | → [others](#node-others) | 구현 완료 — 엔진 실행 | `12` |
+| 2 | 오빈하고 젠트는요? | — | → [others](#node-others) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `12` |
 | 3 | 잘 지내요, 하다. | — | → [bye](#node-bye) | 구현 완료 — 엔진 실행 | `12` |
 
 ### node others
@@ -113,8 +113,8 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 밀 이삭 셋을 묶은 도장, 본 적 있어요? | 꺼짐(`hada_seal`) | → [seal](#node-seal) | 구현 완료 — 엔진 실행 | `13` |
-| 2 | 전해 줘요. 잘 싸웠다고. | — | → [thanks](#node-thanks) | 구현 완료 — 엔진 실행 | `13` |
+| 1 | 밀 이삭 셋을 묶은 도장, 본 적 있어요? | 꺼짐(`hada_seal`) | → [seal](#node-seal) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `13` |
+| 2 | 전해 줘요. 잘 싸웠다고. | — | → [thanks](#node-thanks) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `13` |
 | 3 | 잘 지내요. | — | → [bye](#node-bye) | 구현 완료 — 엔진 실행 | `13` |
 
 ### node seal
@@ -127,7 +127,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 고마워요. 이걸로 빚은 끝이에요. | — | → [bye](#node-bye) | 구현 완료 — 엔진 실행 | `14` |
+| 1 | 고마워요. 이걸로 빚은 끝이에요. | — | → [bye](#node-bye) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `14` |
 | 2 | 당신이 갖고 있어요. 여기도 다치는 사람이 있잖아요. | — | → [keep](#node-keep)<br>아이템 잃음: [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1 | 구현 완료 — 엔진 실행 | `14` |
 
 ### node keep

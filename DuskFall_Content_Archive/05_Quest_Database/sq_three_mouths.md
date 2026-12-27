@@ -15,7 +15,7 @@
 | 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
-| 완료 확인 | 시뮬레이션 길에서는 완료되지 않음(정적 분석만) |
+| 완료 확인 | 줄거리 시뮬레이션 side, side_fight에서 완료 깃발이 켜짐 |
 | 원본 | `data/content/regions/giant_stair_quests.json:6` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
@@ -73,6 +73,7 @@ flowchart TD
 조건: 깃발 `gs_rope_asked`
 
 - 대화 [gs_wida/rope](../04_Dialogue_Database/gs_wida.md#node-rope) 「꼭대기로 가는 다른 길은 없어요?」 (조건 꺼짐(`gs_rope`) 그리고 꺼짐(`gs_rope_asked`)) → [`gs_rope_asked`](../10_World_State_and_Flags/flags_ghij.md#gs_rope_asked) · `data/dialogues/gs_wida.json:16`
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ### met
 
@@ -83,6 +84,7 @@ flowchart TD
 조건: 깃발 `gs_three_met`
 
 - 대화 [gs_chimera/greet](../04_Dialogue_Database/gs_chimera.md#node-greet) → [`gs_three_met`](../10_World_State_and_Flags/flags_ghij.md#gs_three_met) · `data/dialogues/gs_chimera.json:10`
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ### voted — 완료
 
@@ -94,6 +96,7 @@ flowchart TD
 
 - 대화 [gs_chimera/pass](../04_Dialogue_Database/gs_chimera.md#node-pass) 「그럼 표결합시다.」 (조건 `gs_vote_lion` 그리고 `gs_vote_goat`) → [`gs_nest_ok`](../10_World_State_and_Flags/flags_ghij.md#gs_nest_ok) · `data/dialogues/gs_chimera.json:22`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +200(맵별 배율 적용)
+- 시뮬레이션에서 켜짐: side
 - `dead_gs_three`이(가) 꺼져 있어야 한다
 
 ### dead — 완료
@@ -105,6 +108,7 @@ flowchart TD
 조건: 깃발 `dead_gs_three`
 
 - [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [세 입](../03_NPC_Database/gs_three.md)(`three_mouths`) (조건 꺼짐(`dead_gs_three`); `three_mouths` 죽음) → [`dead_gs_three`](../10_World_State_and_Flags/flags_def.md#dead_gs_three) · `data/maps/giant_stair.json:120`
+- 시뮬레이션에서 켜짐: side_fight
 
 ## 닫히는 조건
 

@@ -8,7 +8,7 @@
 | 맵 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 | 태도 | indifferent |
 | 규모 | 노드 17 · 선택지 25(조건 6, 판정 4) · 끝 6 |
-| 실행 확인 | 엔진에서 선택지 25/25 실행, 줄거리 시뮬레이션이 노드 0/17 방문 |
+| 실행 확인 | 엔진에서 선택지 25/25 실행, 줄거리 시뮬레이션이 노드 5/17 방문 |
 | 원본 | `data/dialogues/sq_well.json` |
 | 기획 메모(원본 note_ko) | 작은 퀘스트 '우는 우물' — 명부에 오른 아이 로완이 아흐레째 숨어 있다. 구하기 전에 긴 휴식을 하면(night_well) 노래가 멎고, 아이는 누이를 찾으러 나갔다가 헌납 행렬에 끌려간다. |
 
@@ -102,7 +102,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (아래에 대고 묻는다) 거기 누구 있어요? | — | → [ask](#node-ask) | 구현 완료 — 엔진 실행 | `11` |
+| 1 | (아래에 대고 묻는다) 거기 누구 있어요? | — | → [ask](#node-ask) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `11` |
 | 2 | (밧줄을 타고 내려간다) | 🎲 운동(근력) DC 10 | 성공 → [down](#node-down)<br>실패 → [slip](#node-slip) | 구현 완료 — 엔진 실행 | `11` |
 | 3 | (끊어진 소절의 다음을 이어 부른다) | 🎲 공연(매력) DC 11 | 성공 → [sung](#node-sung)<br>실패 → [sour](#node-sour) | 구현 완료 — 엔진 실행 | `11` |
 | 4 | (그 노래, 뒤 소절을 알고 있다. 이어 부른다) | ([직업: bard] 또는 [동행: bruna]) | → [sung](#node-sung) | 구현 완료 — 엔진 실행 | `11` |
@@ -116,7 +116,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 없는 사람치고는 노래를 잘하네. | — | → [joke](#node-joke) | 구현 완료 — 엔진 실행 | `12` |
+| 1 | 없는 사람치고는 노래를 잘하네. | — | → [joke](#node-joke) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `12` |
 | 2 | 나는 헌납 관리가 아니야. | — | → [trust](#node-trust) | 구현 완료 — 엔진 실행 | `12` |
 | 3 | (밧줄을 타고 내려간다) | 🎲 운동(근력) DC 10 | 성공 → [down](#node-down)<br>실패 → [slip](#node-slip) | 구현 완료 — 엔진 실행 | `12` |
 | 4 | (그대로 둔다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `12` |
@@ -129,7 +129,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 내려갈게. 거기 있어. | — | → [down](#node-down) | 구현 완료 — 엔진 실행 | `13` |
+| 1 | 내려갈게. 거기 있어. | — | → [down](#node-down) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `13` |
 
 ### node trust
 
@@ -183,7 +183,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 나와. 숨을 곳을 알아. | `cr_done` 그리고 꺼짐(`cr_lie`) | → [out](#node-out) | 구현 완료 — 엔진 실행 | `18` |
-| 2 | 나와. 캠프에 자리를 알아봐 줄게. | 모두 꺼짐(`cr_done` 또는 `cr_lie`) | → [out2](#node-out2) | 구현 완료 — 엔진 실행 | `18` |
+| 2 | 나와. 캠프에 자리를 알아봐 줄게. | 모두 꺼짐(`cr_done` 또는 `cr_lie`) | → [out2](#node-out2) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `18` |
 | 3 | (빵과 마른 담요를 준다) 조금만 더 버텨. | ([소지품: white_bread] 또는 [소지품: supply_pack]) | → [fed](#node-fed) | 구현 완료 — 엔진 실행 | `18` |
 | 4 | 여기 있는 게 나을지도 몰라. | — | → [stay](#node-stay) | 구현 완료 — 엔진 실행 | `18` |
 

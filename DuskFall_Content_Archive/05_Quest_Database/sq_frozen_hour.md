@@ -107,6 +107,7 @@ flowchart TD
 조건: 깃발 `ff_elke_met`
 
 - 대화 [ff_elke/greet](../04_Dialogue_Database/ff_elke.md#node-greet) → [`ff_elke_met`](../10_World_State_and_Flags/flags_def.md#ff_elke_met) · `data/dialogues/ff_elke.json:10`
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ### order
 
@@ -128,6 +129,7 @@ flowchart TD
 
 - 대화 [ff_elke/bed](../04_Dialogue_Database/ff_elke.md#node-bed) 「그 침대를 쓸게요.」 (조건 꺼짐(`ff_fuel`)) → [`ff_fuel`](../10_World_State_and_Flags/flags_def.md#ff_fuel) · `data/dialogues/ff_elke.json:17`
 - 대화 [ff_mup/coal_yes](../04_Dialogue_Database/ff_mup.md#node-coal_yes) 「숯이 있으면 조금만 나눠 줘요.」 (조건 (`cw_deal` 또는 `cw_drove` 또는 `cw_sent_half`) 그리고 꺼짐(`ff_fuel`)) → [`ff_fuel`](../10_World_State_and_Flags/flags_def.md#ff_fuel) · `data/dialogues/ff_mup.json:13`
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ### hruna
 
@@ -138,6 +140,7 @@ flowchart TD
 조건: 깃발 `ff_hruna_met`
 
 - 대화 [ff_hruna/greet](../04_Dialogue_Database/ff_hruna.md#node-greet) → [`ff_hruna_met`](../10_World_State_and_Flags/flags_def.md#ff_hruna_met) · `data/dialogues/ff_hruna.json:10`
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ### worm
 
@@ -158,6 +161,7 @@ flowchart TD
 조건: 깃발 `ff_worm_dead`
 
 - [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [레모라즈](../03_NPC_Database/ff_worm.md)(`ff_worm`) (조건 꺼짐(`ff_thaw`); `ff_worm` 죽음(death_flags)) → [`ff_worm_dead`](../10_World_State_and_Flags/flags_def.md#ff_worm_dead) · `data/maps/frozen_ford.json:193`
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ### lit
 

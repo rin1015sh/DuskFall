@@ -37,16 +37,16 @@
 
 | 경로 | 성격 | 고를 말 | 전투 | 대화 | 이 경로에서 처음 확인하는 큰 결과 |
 |---|---|---|---|---|---|
-| seat | 왕의 자리에 앉는다 | [경로](routes/seat.md) | 23 | 466 | `act1_refugees_saved`, `act3_alone`, `act3_player_caught_sun`, `anchors_left`, `ashcloak_truce`, `bruna_goddess_released`, `gate_open`, `goblins_resettled`, `house_kept_freed`, `isern_took_heir`, `mark_spread_1`, `mark_spread_2`, `mark_spread_3`, `player_kept_endings`, `seventh_anchor_cut`, `square_passed`, `vesperon_heard_out`, `world_sun_set` |
-| x_rite | 의식을 고쳐 쓴다 | [경로](routes/x_rite.md) | 23 | 454 | `act3_rite_rewritten`, `act3_with_house`, `anchors_given`, `bruna_mantle_taken`, `goblins_sold`, `house_protected`, `isern_reversed_calc`, `mark_refused_1`, `mark_refused_2`, `mark_refused_3`, `seventh_anchor_kept` |
-| x_erase | 해를 쥐고 끝을 지운다 | [경로](routes/x_erase.md) | 37 | 407 | `ashcloak_fled`, `goblins_slain`, `house_seized`, `olune_given_to_king`, `player_erased_endings`, `vesperon_defied`, `world_endless` |
-| leave | 동료가 떠난다 | [경로](routes/leave.md) | 26 | 259 | `act1_refugees_given`, `act3_gnomon_shattered`, `isern_fled_with_maren`, `olune_released` |
-| x_walk | 탑을 떠난다 | [경로](routes/x_walk.md) | 23 | 444 | `act3_with_ashcloak`, `bruna_voice_embraced`, `goblins_scattered` |
-| alt | 브루나·티스·레오닉과 | [경로](routes/alt.md) | 25 | 455 | `act3_sun_set_free` |
-| black | 오드릭을 협박한다 | [경로](routes/black.md) | 25 | 453 | `act1_odric_blackmailed` |
-| king | 왕의 편에 선다 | [경로](routes/king.md) | 23 | 466 | `act3_vesperon_caught_sun` |
-| min | 꼭 지나야 하는 곳만, 말로 | [경로](routes/min.md) | 7 | 62 | 최소 길 확인 |
-| side | 여섯 지역을 말로 | [경로](routes/side.md) | 24 | 294 | 최소 길 확인 |
+| seat | 왕의 자리에 앉는다 | [경로](routes/seat.md) | 24 | 773 | `act1_refugees_saved`, `act3_alone`, `act3_player_caught_sun`, `anchors_left`, `ashcloak_truce`, `bruna_goddess_released`, `gate_open`, `goblins_resettled`, `house_kept_freed`, `isern_took_heir`, `mark_spread_1`, `mark_spread_2`, `mark_spread_3`, `player_kept_endings`, `seventh_anchor_cut`, `square_passed`, `vesperon_heard_out`, `world_sun_set` |
+| x_rite | 의식을 고쳐 쓴다 | [경로](routes/x_rite.md) | 24 | 755 | `act3_rite_rewritten`, `act3_with_house`, `anchors_given`, `bruna_mantle_taken`, `goblins_sold`, `house_protected`, `isern_reversed_calc`, `mark_refused_1`, `mark_refused_2`, `mark_refused_3`, `seventh_anchor_kept` |
+| x_erase | 해를 쥐고 끝을 지운다 | [경로](routes/x_erase.md) | 40 | 656 | `ashcloak_fled`, `goblins_slain`, `house_seized`, `olune_given_to_king`, `player_erased_endings`, `vesperon_defied`, `world_endless` |
+| leave | 동료가 떠난다 | [경로](routes/leave.md) | 27 | 474 | `act1_refugees_given`, `act3_gnomon_shattered`, `isern_fled_with_maren`, `olune_released` |
+| x_walk | 탑을 떠난다 | [경로](routes/x_walk.md) | 24 | 737 | `act3_with_ashcloak`, `bruna_voice_embraced`, `goblins_scattered` |
+| alt | 브루나·티스·레오닉과 | [경로](routes/alt.md) | 27 | 742 | `act3_sun_set_free` |
+| black | 오드릭을 협박한다 | [경로](routes/black.md) | 26 | 740 | `act1_odric_blackmailed` |
+| king | 왕의 편에 선다 | [경로](routes/king.md) | 24 | 773 | `act3_vesperon_caught_sun` |
+| min | 꼭 지나야 하는 곳만, 말로 | [경로](routes/min.md) | 7 | 64 | 최소 길 확인 |
+| side | 여섯 지역을 말로 | [경로](routes/side.md) | 34 | 486 | 최소 길 확인 |
 
 큰 갈림길의 결과 가운데 어떤 통주행에서도 나오지 않은 것: `ashcloak_slain`, `vesperon_bargained`. 이것들은 02 문서의 빠른 시작으로 본다.
 
@@ -77,4 +77,4 @@
 
 ## 미리 돌려 본 결과
 
-대화 시험 220개를 엔진에서 먼저 돌렸다. 96개는 적힌 길대로 열리고 깃발이 켜졌다. 전투가 걸린 시험은 전투가 시작되는 데까지만 보았다.
+대화 시험 220개를 엔진에서 먼저 돌렸다. 0개는 적힌 길대로 열리고 깃발이 켜졌다. 전투가 걸린 시험은 전투가 시작되는 데까지만 보았다.

@@ -61,10 +61,10 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 손님이 줄었어요? | — | → [fewer](#node-fewer) | 구현 완료 — 줄거리 시뮬레이션(x_erase, x_rite, x_walk) · 엔진 실행 | `28` |
-| 2 | 원장님은 잘 드세요? | — | → [abbess](#node-abbess) | 구현 완료 — 줄거리 시뮬레이션(x_erase, x_rite, x_walk) · 엔진 실행 | `35` |
-| 3 | 하나 얻어도 돼요? | 꺼짐(`house_bread_got`) | → [bread](#node-bread) | 구현 완료 — 줄거리 시뮬레이션(x_erase, x_rite, x_walk) · 엔진 실행 | `42` |
-| 4 | (나간다) | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(x_erase, x_rite, x_walk) · 엔진 실행 | `52` |
+| 1 | 손님이 줄었어요? | — | → [fewer](#node-fewer) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `28` |
+| 2 | 원장님은 잘 드세요? | — | → [abbess](#node-abbess) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `35` |
+| 3 | 하나 얻어도 돼요? | 꺼짐(`house_bread_got`) | → [bread](#node-bread) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `42` |
+| 4 | (나간다) | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `52` |
 
 ### node fewer
 
@@ -76,7 +76,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 원장님도 들으셔야겠네요. | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(x_erase, x_rite, x_walk) · 엔진 실행 | `74` |
+| 1 | 원장님도 들으셔야겠네요. | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `74` |
 
 ### node abbess
 
@@ -88,7 +88,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 누군지는 말 안 하시고요? | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(x_erase, x_rite, x_walk) · 엔진 실행 | `96` |
+| 1 | 누군지는 말 안 하시고요? | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `96` |
 
 ### node bread
 
@@ -100,7 +100,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (바삭) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(x_erase, x_rite, x_walk) · 엔진 실행 | `123` |
+| 1 | (바삭) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `123` |
 
 ### node leave
 

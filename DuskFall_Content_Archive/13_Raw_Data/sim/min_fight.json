@@ -1,16 +1,18 @@
 {
- "bugs": [],
+ "bugs": [
+  "[tithe_cells] [저장] 끝: world.favor 생김({  })"
+ ],
  "end": "에필로그: sunset, mill, torvan_9, tis_7, bruna_4, scar",
  "fights": [
-  "tithe_cells/cell_row 레벨 1: tithe_collector x1",
-  "tithe_cells/guardroom 레벨 1: tithe_collector x2",
-  "tithe_cells/oil_store 레벨 1: tithe_collector x2",
-  "ashbrook_vale/south_road 레벨 2: goblin_minion x2, goblin_boss x1",
+  "tithe_cells/guardroom 레벨 1: tithe_collector x1",
+  "tithe_cells/long_hall 레벨 1: tithe_collector x2",
+  "tithe_cells/oil_store 레벨 1: bandit x1, tithe_collector x2",
+  "ashbrook_vale/south_road 레벨 2: goblin_minion x1, goblin_boss x1",
   "ashbrook_vale/toll 레벨 2: bandit x2",
   "ashbrook_vale/shrine 레벨 2: skeleton x2, zombie x4",
   "ember_road/ambush 레벨 3: ashcloak_knight x1, sayra_bell x1",
   "ember_road/wreck 레벨 3: long_shadow x4",
-  "vartan_march/tithe_gate 레벨 4: vartan_guard x1, odric_vartan x1",
+  "vartan_march/tithe_gate 레벨 4: odric_vartan x1",
   "amber_fields/royal_road 레벨 5: dusk_hound x3",
   "calledan/gate_square 레벨 8: long_shadow x4, lamplighter x1",
   "gnomon/hall 레벨 9: amber_wraith x4",
@@ -59,6 +61,7 @@
   "knows_wick",
   "leonic_met",
   "mark_spread_1",
+  "night_border",
   "odric_yielded",
   "rr_hounds_done",
   "sayra_met",
@@ -66,9 +69,13 @@
   "seen_calledan_arrival",
   "seen_calledan_factions",
   "seen_lamplighter_bells",
+  "seen_tc_revolt",
   "seen_tithe_night",
   "square_passed",
+  "tc_oil_won",
   "tc_prisoner",
+  "tc_revolt",
+  "tc_revolt_met",
   "tis_met",
   "tis_owes",
   "tis_recruited",
@@ -77,6 +84,8 @@
   "torvan_coerced",
   "torvan_met",
   "torvan_recruited",
+  "bond_bruna_1",
+  "spark_bruna",
   "dream4_seen",
   "mark_spread_3",
   "cut_gnomon_arrive",
@@ -147,11 +156,11 @@
    "roster": [],
    "supplies": 0,
    "when": "arrive",
-   "xp": 340,
+   "xp": 300,
    "xp_why": {
-    "구역 정리": 80,
+    "구역 정리": 60,
     "장소 발견": 60,
-    "전투": 200
+    "전투": 180
    }
   },
   {
@@ -169,12 +178,12 @@
    "roster": [],
    "supplies": 0,
    "when": "leave",
-   "xp": 626,
+   "xp": 580,
    "xp_why": {
     "구역 정리": 39,
     "물리침": 52,
     "장소 발견": 26,
-    "전투": 169
+    "전투": 163
    }
   },
   {
@@ -255,11 +264,10 @@
    "roster": [],
    "supplies": 0,
    "when": "leave",
-   "xp": 3636,
+   "xp": 3444,
    "xp_why": {
     "물리침": 360,
-    "장소 발견": 288,
-    "전투": 192
+    "장소 발견": 288
    }
   },
   {
@@ -300,10 +308,10 @@
    "roster": [],
    "supplies": 0,
    "when": "leave",
-   "xp": 7670,
+   "xp": 7742,
    "xp_why": {
     "구역 정리": 45,
-    "장소 발견": 549,
+    "장소 발견": 621,
     "전투": 486
    }
   },
@@ -394,6 +402,7 @@
   }
  ],
  "talks": [
+  "tc_revolt (tithe_cells, zone): greet→together",
   "goblin_toll (ashbrook_vale, detected): greet→fight",
   "recruit_torvan (ashbrook_vale, click): greet→talk→scoff",
   "recruit_isern (ashbrook_vale, click): greet→leave",
@@ -430,6 +439,7 @@
   "camp_torvan_act2 (camp, camp): greet→leave",
   "camp_tis_act2 (camp, camp): greet→leave",
   "camp_bruna_act2 (camp, camp): greet→leave",
+  "night_border (camp, long_rest): greet→sleep",
   "camp_torvan_act2 (camp, camp): greet→leave",
   "camp_tis_act2 (camp, camp): greet→leave",
   "camp_bruna_act2 (camp, camp): greet→leave",
@@ -439,7 +449,7 @@
   "gnomon_gate (calledan, zone): greet→fight",
   "camp_torvan_act2 (camp, camp): greet→leave",
   "camp_tis_act2 (camp, camp): greet→leave",
-  "camp_bruna_act3 (camp, camp): greet→leave",
+  "bond_bruna_1 (camp, camp): greet→spark",
   "dream_garden_4 (camp, long_rest): greet→gift→accept",
   "camp_torvan_act2 (camp, camp): greet→leave",
   "camp_tis_act2 (camp, camp): greet→leave",

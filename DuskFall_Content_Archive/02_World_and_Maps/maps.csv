@@ -4,21 +4,21 @@ amber_garden,호박 정원,The Amber Garden,2막,구현 완료,66,50,8.0,7,0,6,7
 ashbrook_vale,잿개울 골짜기,Ashbrook Vale,1막,구현 완료,254,140,2.0,13,20,21,0,26,34,5,0,3,2,26,3,63,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/ashbrook_vale.json
 calledan,왕도 칼레단,"Calledan, the Royal City",3막,구현 완료,298,140,10.0,53,67,33,118,50,56,2,0,13,4,59,2,136,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/calledan.json
 camp,캠프,Camp,공용,구현 완료,12,9,,1,5,0,0,0,0,0,0,0,1,5,0,7,,data/maps/camp.json
-charcoal_wood,숯굽는 숲,Charcoal Wood,곁가지 지역,구현 완료,132,54,4.0,7,15,3,7,7,12,0,0,3,1,14,1,41,,data/maps/charcoal_wood.json
+charcoal_wood,숯굽는 숲,Charcoal Wood,곁가지 지역,구현 완료,132,54,4.0,7,15,3,7,7,12,0,0,3,1,14,1,41,side side_fight,data/maps/charcoal_wood.json
 drowned_bells,종골,Bellhollow,곁가지 지역,구현 완료,219,84,3.0,27,15,12,11,22,31,0,0,8,1,14,1,42,side side_fight,data/maps/drowned_bells.json
 ember_road,언덕길,The Hill Road,1막,구현 완료,162,80,3.0,7,4,13,0,16,19,4,0,5,4,6,2,40,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/ember_road.json
 forest_ford,숲 여울,Forest Ford,개발·시범(본편과 이어지지 않음),사용되지 않음,64,52,1.0,1,0,4,0,0,0,0,0,0,0,0,0,10,,data/maps/forest_ford.json
-frozen_ford,얼어붙은 여울,The Frozen Ford,곁가지 지역,구현 완료,162,60,9.0,9,9,4,11,7,7,0,0,1,1,12,1,28,,data/maps/frozen_ford.json
-giant_stair,거인의 돌계단,The Giant's Stair,곁가지 지역,구현 완료,60,78,10.0,6,7,3,0,5,4,0,0,1,1,5,1,19,,data/maps/giant_stair.json
+frozen_ford,얼어붙은 여울,The Frozen Ford,곁가지 지역,구현 완료,162,60,9.0,9,9,4,11,7,7,0,0,1,1,12,1,28,side side_fight,data/maps/frozen_ford.json
+giant_stair,거인의 돌계단,The Giant's Stair,곁가지 지역,구현 완료,60,78,10.0,6,7,3,0,5,4,0,0,1,1,5,1,19,side side_fight,data/maps/giant_stair.json
 gnomon,해시계탑,The Gnomon,3막,구현 완료,256,62,11.0,20,6,10,17,15,13,0,2,13,2,12,7,48,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/gnomon.json
 greyear_warren,회색귀 옛 굴,The Old Greyear Warren,곁가지 지역,구현 완료,330,40,7.0,7,4,14,17,6,17,5,0,7,1,5,1,29,side side_fight,data/maps/greyear_warren.json
-high_pass,고갯길,The High Pass,2막,구현 완료,80,72,7.0,4,1,2,0,3,2,0,0,0,2,1,1,9,,data/maps/high_pass.json
+high_pass,고갯길,The High Pass,2막,구현 완료,80,72,7.0,4,1,2,0,3,2,0,0,0,2,1,1,9,alt black dead fight king leave seat solo talk x_erase x_rite x_walk,data/maps/high_pass.json
 hill_path,바위 언덕길,Rocky Hill Path,개발·시범(본편과 이어지지 않음),사용되지 않음,24,16,1.0,1,0,5,0,1,3,0,0,0,0,0,0,14,,data/maps/hill_path.json
 house_of_evening,저녁의 집 본원,The House of Evening,2막,구현 완료,238,140,6.0,17,27,0,0,14,19,1,0,7,1,26,3,37,alt black dead fight king leave seat solo talk x_erase x_rite x_walk,data/maps/house_of_evening.json
 lent_market,하루장터,The Lent Market,곁가지 지역,구현 완료,197,84,6.0,26,53,28,23,14,36,1,0,6,1,56,1,104,side side_fight,data/maps/lent_market.json
 lightless_gaol,빛 없는 옥,The Lightless Gaol,곁가지 지역,구현 완료,225,50,9.0,22,27,16,2,9,52,1,1,7,2,15,1,52,side side_fight,data/maps/lightless_gaol.json
-memory_arena,기억의 투기장,The Arena of Memory,곁가지 지역,구현 완료,52,46,12.0,2,1,9,29,2,1,0,0,0,1,1,1,12,,data/maps/memory_arena.json
-name_library,이름의 서고,The Library of Names,곁가지 지역,구현 완료,93,42,11.0,8,6,3,4,6,9,0,0,0,2,9,1,21,,data/maps/name_library.json
+memory_arena,기억의 투기장,The Arena of Memory,곁가지 지역,구현 완료,52,46,12.0,2,1,9,29,2,1,0,0,0,1,1,1,12,side side_fight,data/maps/memory_arena.json
+name_library,이름의 서고,The Library of Names,곁가지 지역,구현 완료,93,42,11.0,8,6,3,4,6,9,0,0,0,2,9,1,21,side side_fight,data/maps/name_library.json
 noonhold,한낮 수도원,Noonhold,곁가지 지역,구현 완료,187,92,4.0,16,26,9,0,12,28,2,0,9,1,15,1,60,side side_fight,data/maps/noonhold.json
 old_observatory,옛 천문관,The Old Observatory,2막,구현 완료,192,80,7.0,14,0,7,0,9,12,0,0,6,1,3,2,32,alt black dead fight king leave seat solo talk x_erase x_rite x_walk,data/maps/old_observatory.json
 olune_sanctum,올루네 사원,The Temple of Olune,2막,구현 완료,176,80,8.0,18,1,10,7,8,8,1,0,8,2,4,5,28,alt black dead fight king leave seat solo talk x_erase x_rite x_walk,data/maps/olune_sanctum.json

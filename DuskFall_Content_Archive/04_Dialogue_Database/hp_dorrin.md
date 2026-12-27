@@ -8,7 +8,7 @@
 | 맵 | [고갯길](../02_World_and_Maps/high_pass.md) |
 | 태도 | friendly |
 | 규모 | 노드 13 · 선택지 17(조건 0, 판정 0) · 끝 2 |
-| 실행 확인 | 엔진에서 선택지 17/17 실행, 줄거리 시뮬레이션이 노드 0/13 방문 |
+| 실행 확인 | 엔진에서 선택지 17/17 실행, 줄거리 시뮬레이션이 노드 6/13 방문 |
 | 원본 | `data/dialogues/hp_dorrin.json` |
 | 기획 메모(원본 note_ko) | 고갯길 — 우편지기. 관문 마을이 깨어나면(seventh_anchor_cut) 편지 주인이 온다. |
 
@@ -130,7 +130,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 튼튼하게 짜요. | — | → [bye](#node-bye) | 구현 완료 — 엔진 실행 | `14` |
+| 1 | 튼튼하게 짜요. | — | → [bye](#node-bye) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `14` |
 
 ### node sent
 
@@ -160,7 +160,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 계속 쌓아 둬요. 찾으러 올 거예요. | — | → [shelve](#node-shelve) | 구현 완료 — 엔진 실행 | `17` |
+| 1 | 계속 쌓아 둬요. 찾으러 올 거예요. | — | → [shelve](#node-shelve) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `17` |
 | 2 | 돌려보내요. 부친 사람들도 알아야죠. | — | → [send](#node-send) | 구현 완료 — 엔진 실행 | `17` |
 
 ### node shelve
@@ -173,7 +173,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 발 조심하세요. | — | → [bye](#node-bye) | 구현 완료 — 엔진 실행 | `18` |
+| 1 | 발 조심하세요. | — | → [bye](#node-bye) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `18` |
 
 ### node send
 
@@ -195,7 +195,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 뭐라고 하던가요? | — | → [awake2](#node-awake2) | 구현 완료 — 엔진 실행 | `20` |
+| 1 | 뭐라고 하던가요? | — | → [awake2](#node-awake2) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_walk) · 엔진 실행 | `20` |
 | 2 | 잘됐네요. | — | → [bye](#node-bye) | 구현 완료 — 엔진 실행 | `20` |
 
 ### node awake2
@@ -206,7 +206,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (고개를 끄덕인다) | — | → [bye](#node-bye) | 구현 완료 — 엔진 실행 | `21` |
+| 1 | (고개를 끄덕인다) | — | → [bye](#node-bye) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_walk) · 엔진 실행 | `21` |
 
 ### node bye
 

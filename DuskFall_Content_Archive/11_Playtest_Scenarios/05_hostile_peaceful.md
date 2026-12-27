@@ -9,7 +9,7 @@
 | 테스트 ID | HP-001 |
 | 목적 | 원장 세레이(abbess_serei): 싸우게 되는 길 |
 | 시작 조건 | 저녁의 집 본원 · 켜져 있어야 할 깃발: `serei_went_down` · 꺼져 있어야 할 깃발: `dead_serei`, `evening_lamp_broken` |
-| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=6 --create=0 --flags=serei_went_down --goto=82,34 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=7 --create=0 --flags=serei_went_down --goto=82,34 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 원장 세레이에게 말을 건다.<br>이어지는 전투에서 이긴다. |
 | 대화 선택지 | shelter → 6번 「(저녁 등불을 깬다)」 |
@@ -18,7 +18,7 @@
 | 후속 콘텐츠 | 대화 [abbess_serei](../04_Dialogue_Database/abbess_serei.md) — 시작 노드 갈림(lamp_broken)<br>꺼짐: 대화 [abbess_serei/shelter](../04_Dialogue_Database/abbess_serei.md#node-shelter) 선택지 6 — 선택지 조건<br>꺼짐: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [긴 그림자](../03_NPC_Database/house_of_evening__long_shadow_0.md)(`long_shadow_0`) — 인물·적 등장 조건<br>꺼짐: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [긴 그림자](../03_NPC_Database/house_of_evening__long_shadow_0.md)(`long_shadow_1`) — 인물·적 등장 조건<br>꺼짐: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [긴 그림자](../03_NPC_Database/house_of_evening__long_shadow_2.md)(`long_shadow_2`) — 인물·적 등장 조건<br>[저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 맵 변화 `evening_lamp_broken` — 맵 변화: break<br>그 밖의 58곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | abbess_serei 조건과 freed_fight 노드의 효과를 본다 |
 | 원본 | `data/maps/house_of_evening.json:472`<br>`data/dialogues/abbess_serei.json:54` |
-| 미리 돌려 본 결과 | 엔진에서 확인: shelter→freed_fight (전투는 시작까지) |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [abbess_serei](../04_Dialogue_Database/abbess_serei.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 
 ## HP-002 원장 세레이(abbess_serei): 싸우게 되는 길
@@ -28,7 +28,7 @@
 | 테스트 ID | HP-002 |
 | 목적 | 원장 세레이(abbess_serei): 싸우게 되는 길 |
 | 시작 조건 | 저녁의 집 본원 · 켜져 있어야 할 깃발: `serei_went_down` · 꺼져 있어야 할 깃발: `dead_serei` |
-| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=6 --create=0 --flags=serei_went_down --goto=82,34 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=7 --create=0 --flags=serei_went_down --goto=82,34 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 원장 세레이에게 말을 건다.<br>이어지는 전투에서 이긴다. |
 | 대화 선택지 | shelter → 8번 「이제 이 집은 우리 거야. 수사들부터 물려.」 (판정 위협(매력) DC 18 — 실패) |
@@ -37,7 +37,7 @@
 | 후속 콘텐츠 | 대화 [abbess_serei](../04_Dialogue_Database/abbess_serei.md) — 시작 노드 갈림(after)<br>대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 6 — 선택지 조건<br>대화 [camp_torvan_act2/greet](../04_Dialogue_Database/camp_torvan_act2.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1 — 선택지 조건<br>꺼짐: 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2 — 선택지 조건<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_square`) — 인물·적 등장 조건<br>그 밖의 4곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | abbess_serei 조건과 seize_fight 노드의 효과를 본다 |
 | 원본 | `data/maps/house_of_evening.json:472`<br>`data/dialogues/abbess_serei.json:57` |
-| 미리 돌려 본 결과 | 엔진에서 확인: shelter→seize_fight (전투는 시작까지) |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [abbess_serei](../04_Dialogue_Database/abbess_serei.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 
 ## HP-003 원장 세레이(abbess_serei): 싸우게 되는 길
@@ -47,7 +47,7 @@
 | 테스트 ID | HP-003 |
 | 목적 | 원장 세레이(abbess_serei): 싸우게 되는 길 |
 | 시작 조건 | 저녁의 집 본원 · 켜져 있어야 할 깃발: `evening_lamp_broken` · 꺼져 있어야 할 깃발: `serei_went_down`, `dead_serei` |
-| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=6 --create=0 --flags=evening_lamp_broken --goto=113,66 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=7 --create=0 --flags=evening_lamp_broken --goto=113,66 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 원장 세레이에게 말을 건다.<br>이어지는 전투에서 이긴다. |
 | 대화 선택지 | 없음 |
@@ -56,7 +56,7 @@
 | 후속 콘텐츠 | 대화 [abbess_serei](../04_Dialogue_Database/abbess_serei.md) — 시작 노드 갈림(after)<br>대화 [fenel_last/line](../04_Dialogue_Database/fenel_last.md#node-line) 선택지 2 — 선택지 조건<br>대화 [house_cook](../04_Dialogue_Database/house_cook.md) — 시작 노드 갈림(freed)<br>대화 [house_doubter](../04_Dialogue_Database/house_doubter.md) — 시작 노드 갈림(freed)<br>대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1 — 선택지 조건<br>꺼짐: 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2 — 선택지 조건<br>그 밖의 50곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | abbess_serei 조건과 lamp_broken 노드의 효과를 본다 |
 | 원본 | `data/maps/house_of_evening.json:461`<br>`data/dialogues/abbess_serei.json:60` |
-| 미리 돌려 본 결과 | 엔진에서 확인: lamp_broken (전투는 시작까지) |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [abbess_serei](../04_Dialogue_Database/abbess_serei.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 
 ## HP-004 원장 세레이(abbess_serei): 싸우지 않는 길
@@ -66,7 +66,7 @@
 | 테스트 ID | HP-004 |
 | 목적 | 원장 세레이(abbess_serei): 싸우지 않는 길 |
 | 시작 조건 | 저녁의 집 본원 · 켜져 있어야 할 깃발: `serei_went_down` · 꺼져 있어야 할 깃발: `dead_serei` |
-| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=6 --create=0 --flags=serei_went_down --goto=82,34 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=7 --create=0 --flags=serei_went_down --goto=82,34 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 원장 세레이에게 말을 건다. |
 | 대화 선택지 | shelter → 4번 「이 사람들을 놓아주세요.」 (판정 설득(매력) DC 18 — 성공) |
@@ -75,7 +75,7 @@
 | 후속 콘텐츠 | 대화 [abbess_serei](../04_Dialogue_Database/abbess_serei.md) — 시작 노드 갈림(after)<br>대화 [fenel_last/line](../04_Dialogue_Database/fenel_last.md#node-line) 선택지 2 — 선택지 조건<br>대화 [house_cook](../04_Dialogue_Database/house_cook.md) — 시작 노드 갈림(freed)<br>대화 [house_doubter](../04_Dialogue_Database/house_doubter.md) — 시작 노드 갈림(freed)<br>대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1 — 선택지 조건<br>꺼짐: 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2 — 선택지 조건<br>그 밖의 50곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | abbess_serei 조건과 freed_peace 노드의 효과를 본다 |
 | 원본 | `data/maps/house_of_evening.json:472`<br>`data/dialogues/abbess_serei.json:53` |
-| 미리 돌려 본 결과 | 엔진에서 확인: shelter→freed_peace |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [abbess_serei](../04_Dialogue_Database/abbess_serei.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 
 ## HP-005 원장 세레이(abbess_serei): 싸우지 않는 길
@@ -85,7 +85,7 @@
 | 테스트 ID | HP-005 |
 | 목적 | 원장 세레이(abbess_serei): 싸우지 않는 길 |
 | 시작 조건 | 저녁의 집 본원 · 켜져 있어야 할 깃발: `serei_went_down` · 꺼져 있어야 할 깃발: `dead_serei` |
-| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=6 --create=0 --flags=serei_went_down --goto=82,34 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=7 --create=0 --flags=serei_went_down --goto=82,34 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 원장 세레이에게 말을 건다. |
 | 대화 선택지 | shelter → 7번 「그대로 두세요. 대신 왕께 가는 길을 열어 주세요.」 |
@@ -94,7 +94,7 @@
 | 후속 콘텐츠 | 대화 [abbess_serei](../04_Dialogue_Database/abbess_serei.md) — 시작 노드 갈림(after)<br>대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 4 — 선택지 조건<br>대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1 — 선택지 조건<br>꺼짐: 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2 — 선택지 조건<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_square`) — 인물·적 등장 조건<br>그 밖의 4곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | abbess_serei 조건과 protected 노드의 효과를 본다 |
 | 원본 | `data/maps/house_of_evening.json:472`<br>`data/dialogues/abbess_serei.json:55` |
-| 미리 돌려 본 결과 | 엔진에서 확인: shelter→protected |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [abbess_serei](../04_Dialogue_Database/abbess_serei.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 
 ## HP-006 원장 세레이(abbess_serei): 싸우지 않는 길
@@ -104,7 +104,7 @@
 | 테스트 ID | HP-006 |
 | 목적 | 원장 세레이(abbess_serei): 싸우지 않는 길 |
 | 시작 조건 | 저녁의 집 본원 · 켜져 있어야 할 깃발: `serei_went_down` · 꺼져 있어야 할 깃발: `dead_serei` |
-| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=6 --create=0 --flags=serei_went_down --goto=82,34 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=7 --create=0 --flags=serei_went_down --goto=82,34 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 원장 세레이에게 말을 건다. |
 | 대화 선택지 | shelter → 8번 「이제 이 집은 우리 거야. 수사들부터 물려.」 (판정 위협(매력) DC 18 — 성공) |
@@ -113,7 +113,7 @@
 | 후속 콘텐츠 | 대화 [abbess_serei](../04_Dialogue_Database/abbess_serei.md) — 시작 노드 갈림(after)<br>대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 6 — 선택지 조건<br>대화 [camp_torvan_act2/greet](../04_Dialogue_Database/camp_torvan_act2.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1 — 선택지 조건<br>꺼짐: 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2 — 선택지 조건<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_square`) — 인물·적 등장 조건<br>그 밖의 4곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | abbess_serei 조건과 seized 노드의 효과를 본다 |
 | 원본 | `data/maps/house_of_evening.json:472`<br>`data/dialogues/abbess_serei.json:56` |
-| 미리 돌려 본 결과 | 엔진에서 확인: shelter→seized |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [abbess_serei](../04_Dialogue_Database/abbess_serei.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 
 ## HP-007 사이라 벨(ashcloak_ambush): 싸우게 되는 길
@@ -132,7 +132,7 @@
 | 후속 콘텐츠 | 대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md) — 구역 진입 대화 조건<br>대화 [ashcloak_hunt/greet](../04_Dialogue_Database/ashcloak_hunt.md#node-greet) 선택지 3 — 선택지 조건<br>대화 [kiln_couple](../04_Dialogue_Database/kiln_couple.md) — 시작 노드 갈림(after_slain)<br>대화 [marok_camp/greet](../04_Dialogue_Database/marok_camp.md#node-greet) 선택지 1 — 선택지 조건<br>[호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md)(`hunt_avenger_0`) — 인물·적 등장 조건<br>그 밖의 27곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | ashcloak_ambush 조건과 fight 노드의 효과를 본다 |
 | 원본 | `data/maps/ember_road.json:562`<br>`data/dialogues/ashcloak_ambush.json:263` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→fight (전투는 시작까지) |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md), [언덕길](../02_World_and_Maps/ember_road.md) |
 
 ## HP-008 사이라 벨(ashcloak_ambush): 싸우지 않는 길
@@ -151,7 +151,7 @@
 | 후속 콘텐츠 | 대화 [ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md) — 시작 노드 갈림(settled)<br>대화 [eve_of_border/greet](../04_Dialogue_Database/eve_of_border.md#node-greet) 선택지 1 — 선택지 조건<br>대화 [kiln_couple](../04_Dialogue_Database/kiln_couple.md) — 시작 노드 갈림(after_truce)<br>대화 [marok_camp/greet](../04_Dialogue_Database/marok_camp.md#node-greet) 선택지 6 — 선택지 조건<br>꺼짐: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/_groups.md#amber_fieldscrater_scout_0)(`crater_scout_0`) — 인물·적 등장 조건<br>[호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/amber_fields__crater_ally_0.md)(`crater_ally_0`) — 인물·적 등장 조건<br>그 밖의 4곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | ashcloak_ambush 조건과 truce 노드의 효과를 본다 |
 | 원본 | `data/maps/ember_road.json:562`<br>`data/dialogues/ashcloak_ambush.json:221` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→mera→truce |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md), [언덕길](../02_World_and_Maps/ember_road.md) |
 
 ## HP-009 사이라 벨(ashcloak_ambush): 싸우지 않는 길
@@ -170,7 +170,7 @@
 | 후속 콘텐츠 | 대화 [ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md) — 시작 노드 갈림(settled)<br>대화 [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md) — 구역 진입 대화 조건<br>대화 [ashcloak_hunt/greet](../04_Dialogue_Database/ashcloak_hunt.md#node-greet) 선택지 1 — 선택지 조건<br>대화 [ashcloak_hunt/greet](../04_Dialogue_Database/ashcloak_hunt.md#node-greet) 선택지 2 — 선택지 조건<br>대화 [marok_camp/greet](../04_Dialogue_Database/marok_camp.md#node-greet) 선택지 7 — 선택지 조건<br>[호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰대](../03_NPC_Database/amber_fields__hunt_scout_0.md)(`hunt_scout_0`) — 인물·적 등장 조건<br>그 밖의 3곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | ashcloak_ambush 조건과 withdraw 노드의 효과를 본다 |
 | 원본 | `data/maps/ember_road.json:562`<br>`data/dialogues/ashcloak_ambush.json:242` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→withdraw |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md), [언덕길](../02_World_and_Maps/ember_road.md) |
 
 ## HP-010 재망토 정찰대(ashcloak_hunt): 싸우게 되는 길
@@ -180,7 +180,7 @@
 | 테스트 ID | HP-010 |
 | 목적 | 재망토 정찰대(ashcloak_hunt): 싸우게 되는 길 |
 | 시작 조건 | 호박 평원 · 켜져 있어야 할 깃발: `ashcloak_fled`, `mark_spread_2` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=ashcloak_fled,mark_spread_2 --goto=39,18 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=ashcloak_fled,mark_spread_2 --goto=39,18 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 재망토 정찰대에게 말을 건다.<br>이어지는 전투에서 이긴다. |
 | 대화 선택지 | greet → 2번 「(소매를 내려 손등을 가린다)」 |
@@ -189,7 +189,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | ashcloak_hunt 조건과 spread 노드의 효과를 본다 |
 | 원본 | `data/maps/amber_fields.json:965`<br>`data/dialogues/ashcloak_hunt.json:76` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→spread (전투는 시작까지) |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md), [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
 ## HP-011 재망토 정찰대(ashcloak_hunt): 싸우게 되는 길
@@ -199,7 +199,7 @@
 | 테스트 ID | HP-011 |
 | 목적 | 재망토 정찰대(ashcloak_hunt): 싸우게 되는 길 |
 | 시작 조건 | 호박 평원 · 켜져 있어야 할 깃발: `ashcloak_fled`, `ashcloak_slain` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=ashcloak_fled,ashcloak_slain --goto=39,18 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=ashcloak_fled,ashcloak_slain --goto=39,18 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 재망토 정찰대에게 말을 건다.<br>이어지는 전투에서 이긴다. |
 | 대화 선택지 | greet → 3번 「(망토들의 얼굴을 살핀다)」 |
@@ -208,7 +208,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | ashcloak_hunt 조건과 vengeance 노드의 효과를 본다 |
 | 원본 | `data/maps/amber_fields.json:965`<br>`data/dialogues/ashcloak_hunt.json:89` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→vengeance (전투는 시작까지) |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md), [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
 ## HP-012 재망토 정찰대(ashcloak_hunt): 싸우지 않는 길
@@ -218,7 +218,7 @@
 | 테스트 ID | HP-012 |
 | 목적 | 재망토 정찰대(ashcloak_hunt): 싸우지 않는 길 |
 | 시작 조건 | 호박 평원 · 켜져 있어야 할 깃발: `ashcloak_fled` · 꺼져 있어야 할 깃발: `mark_spread_2` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=ashcloak_fled --goto=39,18 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=ashcloak_fled --goto=39,18 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 재망토 정찰대에게 말을 건다. |
 | 대화 선택지 | greet → 1번 「(손등을 들어 보인다)」 |
@@ -227,7 +227,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | ashcloak_hunt 조건과 pass 노드의 효과를 본다 |
 | 원본 | `data/maps/amber_fields.json:965`<br>`data/dialogues/ashcloak_hunt.json:63` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→pass |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md), [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
 ## HP-013 통행소 산적(bandit_toll): 싸우게 되는 길
@@ -246,7 +246,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | bandit_toll 조건과 angry 노드의 효과를 본다 |
 | 원본 | `data/maps/ashbrook_vale.json:722`<br>`data/dialogues/bandit_toll.json:23` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→angry (전투는 시작까지) |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [bandit_toll](../04_Dialogue_Database/bandit_toll.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
 ## HP-014 통행소 산적(bandit_toll): 싸우게 되는 길
@@ -265,7 +265,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | bandit_toll 조건과 fight 노드의 효과를 본다 |
 | 원본 | `data/maps/ashbrook_vale.json:722`<br>`data/dialogues/bandit_toll.json:24` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→fight (전투는 시작까지) |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [bandit_toll](../04_Dialogue_Database/bandit_toll.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
 ## HP-015 통행소 산적(bandit_toll): 싸우지 않는 길
@@ -284,7 +284,7 @@
 | 후속 콘텐츠 | 대화 [bandit_toll](../04_Dialogue_Database/bandit_toll.md) — 시작 노드 갈림(settled) |
 | 실패 시 확인할 사항 | bandit_toll 조건과 let_pass 노드의 효과를 본다 |
 | 원본 | `data/maps/ashbrook_vale.json:722`<br>`data/dialogues/bandit_toll.json:19` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→let_pass |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [bandit_toll](../04_Dialogue_Database/bandit_toll.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
 ## HP-016 통행소 산적(bandit_toll): 싸우지 않는 길
@@ -303,7 +303,7 @@
 | 후속 콘텐츠 | 대화 [bandit_toll](../04_Dialogue_Database/bandit_toll.md) — 시작 노드 갈림(settled)<br>대화 [tower_captain/greet](../04_Dialogue_Database/tower_captain.md#node-greet) 선택지 1 — 선택지 조건 |
 | 실패 시 확인할 사항 | bandit_toll 조건과 scared_pass 노드의 효과를 본다 |
 | 원본 | `data/maps/ashbrook_vale.json:722`<br>`data/dialogues/bandit_toll.json:20` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→scared_pass |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [bandit_toll](../04_Dialogue_Database/bandit_toll.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
 ## HP-017 통행소 산적(bandit_toll): 싸우지 않는 길
@@ -322,7 +322,7 @@
 | 후속 콘텐츠 | 대화 [bandit_toll](../04_Dialogue_Database/bandit_toll.md) — 시작 노드 갈림(settled) |
 | 실패 시 확인할 사항 | bandit_toll 조건과 flee 노드의 효과를 본다 |
 | 원본 | `data/maps/ashbrook_vale.json:722`<br>`data/dialogues/bandit_toll.json:21` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→flee |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [bandit_toll](../04_Dialogue_Database/bandit_toll.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
 ## HP-018 통행소 산적(bandit_toll): 싸우지 않는 길
@@ -341,7 +341,7 @@
 | 후속 콘텐츠 | 대화 [bandit_toll](../04_Dialogue_Database/bandit_toll.md) — 시작 노드 갈림(settled) |
 | 실패 시 확인할 사항 | bandit_toll 조건과 paid 노드의 효과를 본다 |
 | 원본 | `data/maps/ashbrook_vale.json:722`<br>`data/dialogues/bandit_toll.json:22` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→paid |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [bandit_toll](../04_Dialogue_Database/bandit_toll.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
 ## HP-019 굴의 어미(beast_den_alpha): 싸우게 되는 길
@@ -360,7 +360,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | beast_den_alpha 조건과 bite 노드의 효과를 본다 |
 | 원본 | `data/dialogues/beast_den_alpha.json:7`<br>`data/dialogues/beast_den_alpha.json:25` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→bite |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [beast_den_alpha](../04_Dialogue_Database/beast_den_alpha.md), [언덕길](../02_World_and_Maps/ember_road.md) |
 
 ## HP-020 굴의 어미(beast_den_alpha): 싸우지 않는 길
@@ -379,7 +379,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | beast_den_alpha 조건과 told 노드의 효과를 본다 |
 | 원본 | `data/dialogues/beast_den_alpha.json:7`<br>`data/dialogues/beast_den_alpha.json:17` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→told |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [beast_den_alpha](../04_Dialogue_Database/beast_den_alpha.md), [언덕길](../02_World_and_Maps/ember_road.md) |
 
 ## HP-021 굴의 어미(beast_den_alpha): 싸우지 않는 길
@@ -398,7 +398,7 @@
 | 후속 콘텐츠 | 에필로그 `regions/den_pup` — 에필로그 장면 |
 | 실패 시 확인할 사항 | beast_den_alpha 조건과 heart 노드의 효과를 본다 |
 | 원본 | `data/dialogues/beast_den_alpha.json:7`<br>`data/dialogues/beast_den_alpha.json:22` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→heart |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [beast_den_alpha](../04_Dialogue_Database/beast_den_alpha.md), [언덕길](../02_World_and_Maps/ember_road.md) |
 
 ## HP-022 굴의 어미(beast_den_alpha): 싸우지 않는 길
@@ -417,7 +417,7 @@
 | 후속 콘텐츠 | 에필로그 `regions/den_pup` — 에필로그 장면 |
 | 실패 시 확인할 사항 | beast_den_alpha 조건과 wait 노드의 효과를 본다 |
 | 원본 | `data/dialogues/beast_den_alpha.json:7`<br>`data/dialogues/beast_den_alpha.json:23` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→pup→wait |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [beast_den_alpha](../04_Dialogue_Database/beast_den_alpha.md), [언덕길](../02_World_and_Maps/ember_road.md) |
 
 ## HP-023 굴의 어미(beast_den_alpha): 싸우지 않는 길
@@ -436,7 +436,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | beast_den_alpha 조건과 let 노드의 효과를 본다 |
 | 원본 | `data/dialogues/beast_den_alpha.json:7`<br>`data/dialogues/beast_den_alpha.json:24` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→let |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [beast_den_alpha](../04_Dialogue_Database/beast_den_alpha.md), [언덕길](../02_World_and_Maps/ember_road.md) |
 
 ## HP-024 귀가 찢긴 늑대(beast_farm_wolves): 싸우게 되는 길
@@ -455,7 +455,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | beast_farm_wolves 조건과 bite 노드의 효과를 본다 |
 | 원본 | `data/dialogues/beast_farm_wolves.json:7`<br>`data/dialogues/beast_farm_wolves.json:24` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→bite |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [beast_farm_wolves](../04_Dialogue_Database/beast_farm_wolves.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
 ## HP-025 귀가 찢긴 늑대(beast_farm_wolves): 싸우지 않는 길
@@ -474,7 +474,7 @@
 | 후속 콘텐츠 | 사건 장부 `d_vale_wolves_spared` — 사건 장부 |
 | 실패 시 확인할 사항 | beast_farm_wolves 조건과 trust 노드의 효과를 본다 |
 | 원본 | `data/dialogues/beast_farm_wolves.json:7`<br>`data/dialogues/beast_farm_wolves.json:21` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→trust |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [beast_farm_wolves](../04_Dialogue_Database/beast_farm_wolves.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
 ## HP-026 귀가 찢긴 늑대(beast_farm_wolves): 싸우지 않는 길
@@ -493,7 +493,7 @@
 | 후속 콘텐츠 | 사건 장부 `d_vale_wolves_spared` — 사건 장부<br>대화 [beast_den_alpha/greet](../04_Dialogue_Database/beast_den_alpha.md#node-greet) 선택지 1 — 선택지 조건 |
 | 실패 시 확인할 사항 | beast_farm_wolves 조건과 leave 노드의 효과를 본다 |
 | 원본 | `data/dialogues/beast_farm_wolves.json:7`<br>`data/dialogues/beast_farm_wolves.json:22` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→speech→leave |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [beast_farm_wolves](../04_Dialogue_Database/beast_farm_wolves.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
 ## HP-027 귀가 찢긴 늑대(beast_farm_wolves): 싸우지 않는 길
@@ -512,7 +512,7 @@
 | 후속 콘텐츠 | 사건 장부 `d_vale_wolves_spared` — 사건 장부 |
 | 실패 시 확인할 사항 | beast_farm_wolves 조건과 fed 노드의 효과를 본다 |
 | 원본 | `data/dialogues/beast_farm_wolves.json:7`<br>`data/dialogues/beast_farm_wolves.json:23` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→fed |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [beast_farm_wolves](../04_Dialogue_Database/beast_farm_wolves.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
 ## HP-028 알을 품은 거미(beast_grove_spiders): 싸우게 되는 길
@@ -531,7 +531,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | beast_grove_spiders 조건과 hungry 노드의 효과를 본다 |
 | 원본 | `data/dialogues/beast_grove_spiders.json:7`<br>`data/dialogues/beast_grove_spiders.json:22` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→hungry |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [beast_grove_spiders](../04_Dialogue_Database/beast_grove_spiders.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
 ## HP-029 알을 품은 거미(beast_grove_spiders): 싸우지 않는 길
@@ -550,7 +550,7 @@
 | 후속 콘텐츠 | 사건 장부 `d_grove_spiders_spared` — 사건 장부 |
 | 실패 시 확인할 사항 | beast_grove_spiders 조건과 deal 노드의 효과를 본다 |
 | 원본 | `data/dialogues/beast_grove_spiders.json:7`<br>`data/dialogues/beast_grove_spiders.json:20` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→deal |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [beast_grove_spiders](../04_Dialogue_Database/beast_grove_spiders.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
 ## HP-030 알을 품은 거미(beast_grove_spiders): 싸우지 않는 길
@@ -569,7 +569,7 @@
 | 후속 콘텐츠 | 사건 장부 `d_grove_spiders_spared` — 사건 장부 |
 | 실패 시 확인할 사항 | beast_grove_spiders 조건과 paid 노드의 효과를 본다 |
 | 원본 | `data/dialogues/beast_grove_spiders.json:7`<br>`data/dialogues/beast_grove_spiders.json:21` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→paid |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [beast_grove_spiders](../04_Dialogue_Database/beast_grove_spiders.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
 ## HP-031 브루나 오스케(bruna_high_priest): 싸우게 되는 길
@@ -588,7 +588,7 @@
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | bruna_high_priest 조건과 fight 노드의 효과를 본다 |
 | 원본 | `data/maps/gnomon.json:621`<br>`data/dialogues/bruna_high_priest.json:88` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→fight (전투는 시작까지) |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [bruna_high_priest](../04_Dialogue_Database/bruna_high_priest.md), [해시계탑](../02_World_and_Maps/gnomon.md) |
 
 ## HP-032 브루나 오스케(bruna_high_priest): 싸우지 않는 길
@@ -607,7 +607,7 @@
 | 후속 콘텐츠 | 에필로그 `bruna/bruna_2` — 에필로그 장면 |
 | 실패 시 확인할 사항 | bruna_high_priest 조건과 brewery 노드의 효과를 본다 |
 | 원본 | `data/maps/gnomon.json:621`<br>`data/dialogues/bruna_high_priest.json:71` |
-| 미리 돌려 본 결과 | 엔진에서 확인: greet→brewery |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [bruna_high_priest](../04_Dialogue_Database/bruna_high_priest.md), [해시계탑](../02_World_and_Maps/gnomon.md) |
 
 ## HP-033 카락 검은손(cw_captain): 싸우게 되는 길
@@ -617,7 +617,7 @@
 | 테스트 ID | HP-033 |
 | 목적 | 카락 검은손(cw_captain): 싸우게 되는 길 |
 | 시작 조건 | 숯굽는 숲 · 켜져 있어야 할 깃발: `cw_mittens` · 꺼져 있어야 할 깃발: `cw_drove`, `dead_cw_captain` |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --flags=cw_mittens --goto=15,13 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --flags=cw_mittens --goto=15,13 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 카락 검은손에게 말을 건다.<br>이어지는 전투에서 이긴다. |
 | 대화 선택지 | greet → 3번 「썰매에서 장갑을 봤어. 마흔 켤레.」<br>truth → 3번 「그래도 네가 한 일은 끝이 있어야 해. (무기를 뽑는다)」 |
@@ -636,7 +636,7 @@
 | 테스트 ID | HP-034 |
 | 목적 | 카락 검은손(cw_captain): 싸우지 않는 길 |
 | 시작 조건 | 숯굽는 숲 · 켜져 있어야 할 깃발: `cw_mittens` · 꺼져 있어야 할 깃발: `cw_drove`, `dead_cw_captain` |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --flags=cw_mittens --goto=15,13 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --flags=cw_mittens --goto=15,13 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 카락 검은손에게 말을 건다. |
 | 대화 선택지 | greet → 3번 「썰매에서 장갑을 봤어. 마흔 켤레.」<br>truth → 1번 「그럼 처음부터 그렇게 말했어야지. 값을 치르고 사.」<br>bargain → 1번 「팔 거야. 내가 가서 말할게.」 (판정 설득(매력) DC 13 — 성공) |
@@ -655,7 +655,7 @@
 | 테스트 ID | HP-035 |
 | 목적 | 카락 검은손(cw_captain): 싸우지 않는 길 |
 | 시작 조건 | 숯굽는 숲 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `cw_drove`, `dead_cw_captain` |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --goto=15,13 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --goto=15,13 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 카락 검은손에게 말을 건다. |
 | 대화 선택지 | greet → 4번 「숯광이 비었을 텐데. 내려가 봤나?」<br>empty → 3번 「짐 싸. 숯은 반만 가져가고.」 (판정 위협(매력) DC 13 — 성공) |
@@ -674,7 +674,7 @@
 | 테스트 ID | HP-036 |
 | 목적 | 문지기 우그(cw_gate): 싸우게 되는 길 |
 | 시작 조건 | 숯굽는 숲 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `cw_drove` |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --goto=19,22 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --goto=19,22 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 문지기 우그에게 말을 건다.<br>이어지는 전투에서 이긴다. |
 | 대화 선택지 | greet → 4번 「비켜.」<br>move → 1번 「(무기를 뽑는다)」 |
@@ -693,7 +693,7 @@
 | 테스트 ID | HP-037 |
 | 목적 | 문지기 우그(cw_gate): 싸우지 않는 길 |
 | 시작 조건 | 숯굽는 숲 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `cw_drove` |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --goto=19,22 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --goto=19,22 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 문지기 우그에게 말을 건다. |
 | 대화 선택지 | greet → 1번 「숯을 사러 왔어. 대장하고 이야기하고 싶은데.」 |
@@ -712,7 +712,7 @@
 | 테스트 ID | HP-038 |
 | 목적 | 문지기 우그(cw_gate): 싸우지 않는 길 |
 | 시작 조건 | 숯굽는 숲 · 켜져 있어야 할 깃발: `cw_mittens` · 꺼져 있어야 할 깃발: `cw_drove` |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --flags=cw_mittens --goto=19,22 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --flags=cw_mittens --goto=19,22 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 문지기 우그에게 말을 건다. |
 | 대화 선택지 | greet → 2번 「북쪽 겨울 이야기를 하러 왔어.」 |
@@ -731,7 +731,7 @@
 | 테스트 ID | HP-039 |
 | 목적 | 조는 간수 보름(cw_jailer): 싸우게 되는 길 |
 | 시작 조건 | 숯굽는 숲 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `cw_deal`, `cw_drove`, `cw_free` |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --goto=121,11 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --goto=121,11 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 조는 간수 보름에게 말을 건다.<br>이어지는 전투에서 이긴다. |
 | 대화 선택지 | greet → 1번 「그래, 교대. 올라가서 자.」 (판정 기만(매력) DC 12 — 실패) |
@@ -750,7 +750,7 @@
 | 테스트 ID | HP-040 |
 | 목적 | 조는 간수 보름(cw_jailer): 싸우지 않는 길 |
 | 시작 조건 | 숯굽는 숲 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `cw_deal`, `cw_drove`, `cw_free` |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --goto=121,11 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --goto=121,11 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 조는 간수 보름에게 말을 건다. |
 | 대화 선택지 | greet → 1번 「그래, 교대. 올라가서 자.」 (판정 기만(매력) DC 12 — 성공) |
@@ -769,7 +769,7 @@
 | 테스트 ID | HP-041 |
 | 목적 | 조는 간수 보름(cw_jailer): 싸우지 않는 길 |
 | 시작 조건 | 숯굽는 숲 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `cw_deal`, `cw_drove`, `cw_free` |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --goto=121,11 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --goto=121,11 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 조는 간수 보름에게 말을 건다. |
 | 대화 선택지 | greet → 2번 「(자장가처럼 낮게 흥얼거린다)」 (판정 공연(매력) DC 10 — 성공) |
@@ -788,7 +788,7 @@
 | 테스트 ID | HP-042 |
 | 목적 | 마고의 남편 루드(cw_rud): 싸우게 되는 길 |
 | 시작 조건 | 숯굽는 숲 · 켜져 있어야 할 깃발: `cw_free` · 꺼져 있어야 할 깃발: `dead_rud` |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --flags=cw_free --goto=32,31 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --flags=cw_free --goto=32,31 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 마고의 남편 루드에게 말을 건다.<br>이어지는 전투에서 이긴다. |
 | 대화 선택지 | greet → 1번 「도랑으로 나가는 구멍이 있어요. 지금 가요.」<br>how → 1번 「(흙을 천으로 받치며 한 명씩 내보낸다)」 (판정 은신(민첩) DC 13 — 실패) |
@@ -807,7 +807,7 @@
 | 테스트 ID | HP-043 |
 | 목적 | 마고의 남편 루드(cw_rud): 싸우지 않는 길 |
 | 시작 조건 | 숯굽는 숲 · 켜져 있어야 할 깃발: `cw_free` · 꺼져 있어야 할 깃발: `dead_rud` |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --flags=cw_free --goto=32,31 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --flags=cw_free --goto=32,31 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 마고의 남편 루드에게 말을 건다. |
 | 대화 선택지 | greet → 1번 「도랑으로 나가는 구멍이 있어요. 지금 가요.」<br>how → 3번 「먼저 저놈부터 어떻게 해 볼게요.」 |
@@ -826,7 +826,7 @@
 | 테스트 ID | HP-044 |
 | 목적 | 마고의 남편 루드(cw_rud): 싸우지 않는 길 |
 | 시작 조건 | 숯굽는 숲 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `dead_rud` |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --goto=32,31 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --goto=32,31 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 마고의 남편 루드에게 말을 건다. |
 | 대화 선택지 | greet → 1번 「도랑으로 나가는 구멍이 있어요. 지금 가요.」<br>how → 1번 「(흙을 천으로 받치며 한 명씩 내보낸다)」 (판정 은신(민첩) DC 13 — 성공) |
@@ -940,7 +940,7 @@
 | 테스트 ID | HP-050 |
 | 목적 | 수금 수사 페넬(debt_collector): 싸우게 되는 길 |
 | 시작 조건 | 호박 평원 · 켜져 있어야 할 깃발: `act1_odric_blackmailed` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=act1_odric_blackmailed --goto=48,90 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=act1_odric_blackmailed --goto=48,90 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 수금 수사 페넬에게 말을 건다.<br>이어지는 전투에서 이긴다. |
 | 대화 선택지 | greet → 1번 「빚은 영주가 졌잖아요. 서명한 사람한테 가서 받아요.」 (판정 설득(매력) DC 16 — 실패) |
@@ -959,7 +959,7 @@
 | 테스트 ID | HP-051 |
 | 목적 | 수금 수사 페넬(debt_collector): 싸우지 않는 길 |
 | 시작 조건 | 호박 평원 · 켜져 있어야 할 깃발: `act1_odric_blackmailed` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=act1_odric_blackmailed --goto=48,90 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=act1_odric_blackmailed --goto=48,90 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 수금 수사 페넬에게 말을 건다. |
 | 대화 선택지 | greet → 1번 「빚은 영주가 졌잖아요. 서명한 사람한테 가서 받아요.」 (판정 설득(매력) DC 16 — 성공) |
@@ -978,7 +978,7 @@
 | 테스트 ID | HP-052 |
 | 목적 | 수금 수사 페넬(debt_collector): 싸우지 않는 길 |
 | 시작 조건 | 호박 평원 · 켜져 있어야 할 깃발: `act1_odric_blackmailed` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=act1_odric_blackmailed --goto=48,90 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=act1_odric_blackmailed --goto=48,90 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 수금 수사 페넬에게 말을 건다. |
 | 대화 선택지 | greet → 2번 「여기 영수증이에요. 영주가 벌써 치렀어요.」 (판정 기만(매력) DC 15 — 성공) |
@@ -1016,7 +1016,7 @@
 | 테스트 ID | HP-054 |
 | 목적 | 서리 거인 흐루나(ff_hruna): 싸우게 되는 길 |
 | 시작 조건 | 얼어붙은 여울 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `dead_ff_hruna` |
-| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=6 --create=0 --goto=38,20 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=8 --create=0 --goto=38,20 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 서리 거인 흐루나에게 말을 건다.<br>이어지는 전투에서 이긴다. |
 | 대화 선택지 | greet → 3번 「비켜요. 이 강을 열 거예요.」<br>no → 1번 「(무기를 든다)」 |
@@ -1035,7 +1035,7 @@
 | 테스트 ID | HP-055 |
 | 목적 | 서리 거인 흐루나(ff_hruna): 싸우지 않는 길 |
 | 시작 조건 | 얼어붙은 여울 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `dead_ff_hruna` |
-| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=6 --create=0 --goto=38,20 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=8 --create=0 --goto=38,20 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 서리 거인 흐루나에게 말을 건다. |
 | 대화 선택지 | deal → 2번 「그 전에 할 말이 있어요.」<br>doubt → 1번 「뱃사공들은 봄마다 이 강을 열었어요. 아무도 빠져 죽지 않게.」 (판정 설득(매력) DC 20 — 실패) |
@@ -1054,7 +1054,7 @@
 | 테스트 ID | HP-056 |
 | 목적 | 서리 거인 흐루나(ff_hruna): 싸우지 않는 길 |
 | 시작 조건 | 얼어붙은 여울 · 켜져 있어야 할 깃발: `ff_worm_seen` · 꺼져 있어야 할 깃발: `dead_ff_hruna` |
-| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=6 --create=0 --flags=ff_worm_seen --goto=38,20 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=8 --create=0 --flags=ff_worm_seen --goto=38,20 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 서리 거인 흐루나에게 말을 건다. |
 | 대화 선택지 | deal → 1번 「왜 따뜻한지 알아냈어요. 벽 안쪽에 뜨거운 것이 자고 있어요.」 |
@@ -1073,7 +1073,7 @@
 | 테스트 ID | HP-057 |
 | 목적 | 흰 이빨 이스킬(ff_iskil): 싸우게 되는 길 |
 | 시작 조건 | 얼어붙은 여울 · 켜져 있어야 할 깃발: `ff_mog_home` · 꺼져 있어야 할 깃발: `dead_iskil` |
-| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=6 --create=0 --flags=ff_mog_home --goto=9,7 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=8 --create=0 --flags=ff_mog_home --goto=9,7 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 흰 이빨 이스킬에게 말을 건다.<br>이어지는 전투에서 이긴다. |
 | 대화 선택지 | alone → 1번 「이 겨울이 왜 네 거라는 거야?」<br>why → 4번 「그 겨울, 우리가 끝낼 거야.」 |
@@ -1092,7 +1092,7 @@
 | 테스트 ID | HP-058 |
 | 목적 | 흰 이빨 이스킬(ff_iskil): 싸우지 않는 길 |
 | 시작 조건 | 얼어붙은 여울 · 켜져 있어야 할 깃발: `ff_mog_home`, `ff_tally` · 꺼져 있어야 할 깃발: `dead_iskil` |
-| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=6 --create=0 --flags=ff_mog_home,ff_tally --goto=9,7 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=8 --create=0 --flags=ff_mog_home,ff_tally --goto=9,7 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 흰 이빨 이스킬에게 말을 건다. |
 | 대화 선택지 | alone → 1번 「이 겨울이 왜 네 거라는 거야?」<br>why → 1번 「바위에 그은 줄을 봤어. 열다섯 해 동안 한 번도 안 자랐더라.」<br>grow → 1번 「얼음이 풀리면 너도 자랄 거야.」<br>thaw → 1번 「강이 풀리면 하늘에서 봐.」 |
@@ -1111,7 +1111,7 @@
 | 테스트 ID | HP-059 |
 | 목적 | 흰 이빨 이스킬(ff_iskil): 싸우지 않는 길 |
 | 시작 조건 | 얼어붙은 여울 · 켜져 있어야 할 깃발: `ff_iskil_met` · 꺼져 있어야 할 깃발: `dead_iskil`, `ff_mog_home` |
-| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=6 --create=0 --flags=ff_iskil_met --goto=9,7 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=8 --create=0 --flags=ff_iskil_met --goto=9,7 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 흰 이빨 이스킬에게 말을 건다. |
 | 대화 선택지 | again → 1번 「이 겨울이 왜 네 거라는 거야?」<br>why → 3번 「아이는 할머니한테 돌려보내자. 기다리고 있어.」 (판정 설득(매력) DC 15 — 성공) |
@@ -1187,7 +1187,7 @@
 | 테스트 ID | HP-063 |
 | 목적 | 점등인 카일렌 모르(gnomon_gate): 싸우게 되는 길 |
 | 시작 조건 | 왕도 칼레단 · 켜져 있어야 할 깃발: 없음 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --goto=133,64 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --goto=133,64 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 점등인 카일렌 모르에게 말을 건다.<br>이어지는 전투에서 이긴다. |
 | 대화 선택지 | greet → 6번 「카일렌 모르. 궁정 점등관. 해 질 녘마다 궁의 등을 켜던 사람. 그게 당신이죠.」 (판정 설득(매력) DC 20 — 실패) |
@@ -1225,7 +1225,7 @@
 | 테스트 ID | HP-065 |
 | 목적 | 점등인 카일렌 모르(gnomon_gate): 싸우지 않는 길 |
 | 시작 조건 | 왕도 칼레단 · 켜져 있어야 할 깃발: `act3_with_house` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=act3_with_house --goto=133,64 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=act3_with_house --goto=133,64 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 점등인 카일렌 모르에게 말을 건다. |
 | 대화 선택지 | greet → 5번 「(함께 온 수사들에게 고갯짓한다) 저녁의 집이 왔어요. 문을 열어 주세요.」 |
@@ -1244,7 +1244,7 @@
 | 테스트 ID | HP-066 |
 | 목적 | 점등인 카일렌 모르(gnomon_gate): 싸우지 않는 길 |
 | 시작 조건 | 왕도 칼레단 · 켜져 있어야 할 깃발: 없음 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --goto=133,64 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --goto=133,64 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 점등인 카일렌 모르에게 말을 건다. |
 | 대화 선택지 | greet → 6번 「카일렌 모르. 궁정 점등관. 해 질 녘마다 궁의 등을 켜던 사람. 그게 당신이죠.」 (판정 설득(매력) DC 20 — 성공) |
@@ -1263,7 +1263,7 @@
 | 테스트 ID | HP-067 |
 | 목적 | 점등인 카일렌 모르(gnomon_gate): 싸우지 않는 길 |
 | 시작 조건 | 왕도 칼레단 · 켜져 있어야 할 깃발: 없음 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --goto=133,64 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --goto=133,64 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 점등인 카일렌 모르에게 말을 건다. |
 | 대화 선택지 | greet → 4번 「문 여는 값이 있을 것 아니에요. 얼마예요?」<br>price → 1번 「(하룻밤을 내준다) 어차피 잠도 안 올 거예요.」 |
@@ -1510,7 +1510,7 @@
 | 테스트 ID | HP-080 |
 | 목적 | 세 입(gs_chimera): 싸우게 되는 길 |
 | 시작 조건 | 거인의 돌계단 · 켜져 있어야 할 깃발: `gs_three_met` · 꺼져 있어야 할 깃발: `dead_gs_three` |
-| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --flags=gs_three_met --goto=29,49 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=9 --create=0 --flags=gs_three_met --goto=29,49 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 세 입에게 말을 건다.<br>이어지는 전투에서 이긴다. |
 | 대화 선택지 | again → 7번 「(무기를 든다)」 |
@@ -1529,7 +1529,7 @@
 | 테스트 ID | HP-081 |
 | 목적 | 세 입(gs_chimera): 싸우지 않는 길 |
 | 시작 조건 | 거인의 돌계단 · 켜져 있어야 할 깃발: `gs_three_met`, `gs_vote_lion`, `gs_vote_goat` · 꺼져 있어야 할 깃발: `dead_gs_three` |
-| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --flags=gs_three_met,gs_vote_lion,gs_vote_goat --goto=29,49 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=9 --create=0 --flags=gs_three_met,gs_vote_lion,gs_vote_goat --goto=29,49 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 세 입에게 말을 건다. |
 | 대화 선택지 | again → 4번 「그럼 표결합시다.」 |
@@ -1548,7 +1548,7 @@
 | 테스트 ID | HP-082 |
 | 목적 | 세 입(gs_chimera): 싸우지 않는 길 |
 | 시작 조건 | 거인의 돌계단 · 켜져 있어야 할 깃발: `gs_nest_ok` · 꺼져 있어야 할 깃발: `dead_gs_three` |
-| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --flags=gs_nest_ok --goto=29,49 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=9 --create=0 --flags=gs_nest_ok --goto=29,49 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 세 입에게 말을 건다. |
 | 대화 선택지 | 없음 |
@@ -1567,7 +1567,7 @@
 | 테스트 ID | HP-083 |
 | 목적 | 베스나(gs_vesna): 싸우게 되는 길 |
 | 시작 조건 | 거인의 돌계단 · 켜져 있어야 할 깃발: `gs_vesna_met` · 꺼져 있어야 할 깃발: `dead_gs_vesna` |
-| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --flags=gs_vesna_met --goto=31,12 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=9 --create=0 --flags=gs_vesna_met --goto=31,12 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 베스나에게 말을 건다.<br>이어지는 전투에서 이긴다. |
 | 대화 선택지 | again → 4번 「비켜요. 이 계단은 내가 끝내겠어요.」<br>war0 → 1번 「(무기를 든다)」 |
@@ -1586,7 +1586,7 @@
 | 테스트 ID | HP-084 |
 | 목적 | 베스나(gs_vesna): 싸우지 않는 길 |
 | 시작 조건 | 거인의 돌계단 · 켜져 있어야 할 깃발: `gs_vesna_met` · 꺼져 있어야 할 깃발: `dead_gs_vesna` |
-| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --flags=gs_vesna_met --goto=31,12 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=9 --create=0 --flags=gs_vesna_met --goto=31,12 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 베스나에게 말을 건다. |
 | 대화 선택지 | again → 3번 「왜 내려가지 않아요?」<br>down → 3번 「열다섯 해 동안 같은 계단의 양쪽 끝에 앉아 있었던 거네요.」 (판정 설득(매력) DC 15 — 실패) |
@@ -1605,7 +1605,7 @@
 | 테스트 ID | HP-085 |
 | 목적 | 베스나(gs_vesna): 싸우지 않는 길 |
 | 시작 조건 | 거인의 돌계단 · 켜져 있어야 할 깃발: `gs_vesna_met`, `gs_borun_why` · 꺼져 있어야 할 깃발: `dead_gs_vesna` |
-| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --flags=gs_vesna_met,gs_borun_why --goto=31,12 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=9 --create=0 --flags=gs_vesna_met,gs_borun_why --goto=31,12 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 베스나에게 말을 건다. |
 | 대화 선택지 | again → 1번 「당신을 위해서 쌓는 거예요.」<br>foryou → 1번 「오늘 하루만 밀지 말아요. 올라오게.」 |
@@ -1738,7 +1738,7 @@
 | 테스트 ID | HP-092 |
 | 목적 | 이렌 콜(iren_shelter_guard): 싸우게 되는 길 |
 | 시작 조건 | 저녁의 집 본원 · 켜져 있어야 할 깃발: 없음 |
-| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=6 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=7 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 구역 진입: 저녁의 집 본원 구역 「shelter_stairs」(`shelter_stairs`) · 필요한 인물 `iren_guard` · 우선순위 2.<br>이어지는 전투에서 이긴다.<br>상대는 HP 15%에서 물러난다(`iren_fled_shelter`). 죽어야 켜지는 깃발은 그 HP에 닿기 전에 한 번에 쓰러뜨려야 확인된다. |
 | 대화 선택지 | greet → 1번 「당신이 데려온 사람들, 지금 닳고 있어요. 같이 보러 가요.」 (판정 설득(매력) DC 18 — 실패) |
@@ -1757,7 +1757,7 @@
 | 테스트 ID | HP-093 |
 | 목적 | 이렌 콜(iren_shelter_guard): 싸우지 않는 길 |
 | 시작 조건 | 저녁의 집 본원 · 켜져 있어야 할 깃발: 없음 |
-| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=6 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=7 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 구역 진입: 저녁의 집 본원 구역 「shelter_stairs」(`shelter_stairs`) · 필요한 인물 `iren_guard` · 우선순위 2. |
 | 대화 선택지 | greet → 1번 「당신이 데려온 사람들, 지금 닳고 있어요. 같이 보러 가요.」 (판정 설득(매력) DC 18 — 성공) |
@@ -1776,7 +1776,7 @@
 | 테스트 ID | HP-094 |
 | 목적 | 이렌 콜(iren_shelter_guard): 싸우지 않는 길 |
 | 시작 조건 | 저녁의 집 본원 · 켜져 있어야 할 깃발: 없음 |
-| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=6 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=7 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 구역 진입: 저녁의 집 본원 구역 「shelter_stairs」(`shelter_stairs`) · 필요한 인물 `iren_guard` · 우선순위 2. |
 | 대화 선택지 | greet → 4번 「(돌아선다)」 |
@@ -1833,7 +1833,7 @@
 | 테스트 ID | HP-097 |
 | 목적 | 간수장 바스크(lg_bask): 싸우게 되는 길 |
 | 시작 조건 | 빛 없는 옥 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `lg_gate_up`, `dead_lg_bask` |
-| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --goto=170,6 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --goto=170,6 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 간수장 바스크에게 말을 건다.<br>이어지는 전투에서 이긴다. |
 | 대화 선택지 | greet → 4번 「(칼을 뽑는다)」 |
@@ -1852,7 +1852,7 @@
 | 테스트 ID | HP-098 |
 | 목적 | 간수장 바스크(lg_bask): 싸우지 않는 길 |
 | 시작 조건 | 빛 없는 옥 · 켜져 있어야 할 깃발: `lg_half`, `lg_royal_order` · 꺼져 있어야 할 깃발: `lg_gate_up`, `dead_lg_bask` |
-| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --flags=lg_half,lg_royal_order --goto=170,6 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --flags=lg_half,lg_royal_order --goto=170,6 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 간수장 바스크에게 말을 건다. |
 | 대화 선택지 | greet → 1번 「(앉는다) 화로에서 종이를 도로 꺼낸 거, 당신이지.」<br>page → 1번 「왕의 명령서도 봤어. '죽이면 그 말이 옳은 것이 된다.' 그래서 못 태운 거지.」 (판정 설득(매력) DC 14 — 성공)<br>turn → 1번 「손, 물에 담가. …고마워.」 |
@@ -1871,7 +1871,7 @@
 | 테스트 ID | HP-099 |
 | 목적 | 간수장 바스크(lg_bask): 싸우지 않는 길 |
 | 시작 조건 | 빛 없는 옥 · 켜져 있어야 할 깃발: `lg_half` · 꺼져 있어야 할 깃발: `lg_gate_up`, `dead_lg_bask`, `lg_verdict`, `lg_judge_free` |
-| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --flags=lg_half --goto=170,6 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --flags=lg_half --goto=170,6 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 간수장 바스크에게 말을 건다. |
 | 대화 선택지 | greet → 2번 「죄수들을 데려가겠어.」<br>terms → 1번 「(타다 만 반쪽을 꺼낸다) 반쪽이라도 오백이지? 가져가.」<br>sell → 1번 「(돈을 챙긴다)」 |
@@ -1890,7 +1890,7 @@
 | 테스트 ID | HP-100 |
 | 목적 | 간수장 바스크(lg_bask): 싸우지 않는 길 |
 | 시작 조건 | 빛 없는 옥 · 켜져 있어야 할 깃발: `lg_verdict` · 꺼져 있어야 할 깃발: `lg_gate_up`, `dead_lg_bask`, `lg_judge_free` |
-| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --flags=lg_verdict --goto=170,6 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --flags=lg_verdict --goto=170,6 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 간수장 바스크에게 말을 건다. |
 | 대화 선택지 | greet → 2번 「죄수들을 데려가겠어.」<br>terms → 2번 「(완성된 판결문을 꺼낸다) 끝까지 다 쓰인 거야. 오백 내놔.」<br>sell_full → 1번 「(돈을 챙긴다)」 |
@@ -1909,7 +1909,7 @@
 | 테스트 ID | HP-101 |
 | 목적 | 등불 간수(lg_turnkey): 싸우게 되는 길 |
 | 시작 조건 | 빛 없는 옥 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `lg_gate_up`, `lg_pass` |
-| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --goto=24,33 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --goto=24,33 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 등불 간수에게 말을 건다.<br>이어지는 전투에서 이긴다. |
 | 대화 선택지 | greet → 1번 「교대다. 네 등은 기름이 다 됐어.」 (판정 기만(매력) DC 16 — 실패) |
@@ -1928,7 +1928,7 @@
 | 테스트 ID | HP-102 |
 | 목적 | 등불 간수(lg_turnkey): 싸우지 않는 길 |
 | 시작 조건 | 빛 없는 옥 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `lg_gate_up` |
-| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --goto=24,33 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --goto=24,33 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 등불 간수에게 말을 건다. |
 | 대화 선택지 | greet → 3번 「누구 명으로 여기를 지키지?」<br>orders → 1번 「점등인이군.」<br>greet2 → 1번 「아직.」 |
@@ -1985,7 +1985,7 @@
 | 테스트 ID | HP-105 |
 | 목적 | 재망토 단장 마로크(marok_camp): 싸우게 되는 길 |
 | 시작 조건 | 호박 평원 · 켜져 있어야 할 깃발: `ashcloak_slain` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=ashcloak_slain --goto=82,13 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=ashcloak_slain --goto=82,13 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 재망토 단장 마로크에게 말을 건다.<br>이어지는 전투에서 이긴다. |
 | 대화 선택지 | greet → 1번 「사이라 일로 왔어요. 언덕길에서… 우리가 죽였어요.」<br>vengeance → 1번 「사이라가 먼저 겨눴어요. 그래도, 미안해요.」 (판정 설득(매력) DC 20 — 실패) |
@@ -2004,7 +2004,7 @@
 | 테스트 ID | HP-106 |
 | 목적 | 재망토 단장 마로크(marok_camp): 싸우지 않는 길 |
 | 시작 조건 | 호박 평원 · 켜져 있어야 할 깃발: 없음 |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --goto=82,13 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --goto=82,13 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 재망토 단장 마로크에게 말을 건다. |
 | 대화 선택지 | greet → 9번 「나중에 올게요.」 |
@@ -2099,7 +2099,7 @@
 | 테스트 ID | HP-111 |
 | 목적 | 채권관 벨리크(nl_belic): 싸우게 되는 길 |
 | 시작 조건 | 이름의 서고 · 켜져 있어야 할 깃발: `nl_names_free` · 꺼져 있어야 할 깃발: `nl_void`, `nl_evicted`, `dead_nl_belic` |
-| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --flags=nl_names_free --goto=23,6 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=10 --create=0 --flags=nl_names_free --goto=23,6 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 채권관 벨리크에게 말을 건다.<br>이어지는 전투에서 이긴다. |
 | 대화 선택지 | robbed → 1번 「(무기를 든다)」 |
@@ -2118,7 +2118,7 @@
 | 테스트 ID | HP-112 |
 | 목적 | 채권관 벨리크(nl_belic): 싸우지 않는 길 |
 | 시작 조건 | 이름의 서고 · 켜져 있어야 할 깃발: `nl_belic_met`, `nl_clause`, `read_book_of_names` · 꺼져 있어야 할 깃발: `nl_void`, `nl_evicted`, `dead_nl_belic`, `nl_belic_scared` |
-| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --flags=nl_belic_met,nl_clause,read_book_of_names --goto=23,6 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=10 --create=0 --flags=nl_belic_met,nl_clause,read_book_of_names --goto=23,6 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 채권관 벨리크에게 말을 건다. |
 | 대화 선택지 | again → 2번 「이름의 책은 열다섯 해 전에 끝났어요. 이 약정은 전부 무효예요.」<br>void → 1번 「(돈을 받는다)」 |
@@ -2137,7 +2137,7 @@
 | 테스트 ID | HP-113 |
 | 목적 | 채권관 벨리크(nl_belic): 싸우지 않는 길 |
 | 시작 조건 | 이름의 서고 · 켜져 있어야 할 깃발: `nl_belic_met`, `nl_clause`, `read_book_of_names` · 꺼져 있어야 할 깃발: `nl_void`, `nl_evicted`, `dead_nl_belic`, `nl_belic_scared` |
-| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --flags=nl_belic_met,nl_clause,read_book_of_names --goto=23,6 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=10 --create=0 --flags=nl_belic_met,nl_clause,read_book_of_names --goto=23,6 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 채권관 벨리크에게 말을 건다. |
 | 대화 선택지 | again → 2번 「이름의 책은 열다섯 해 전에 끝났어요. 이 약정은 전부 무효예요.」<br>void → 2번 「좋은 생각이네요. 감사관한테 가 볼게요.」 |
@@ -2156,7 +2156,7 @@
 | 테스트 ID | HP-114 |
 | 목적 | 사서(nl_golem): 싸우게 되는 길 |
 | 시작 조건 | 이름의 서고 · 켜져 있어야 할 깃발: `nl_golem_met` · 꺼져 있어야 할 깃발: `dead_nl_golem` |
-| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --flags=nl_golem_met --goto=23,27 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=10 --create=0 --flags=nl_golem_met --goto=23,27 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 사서에게 말을 건다.<br>이어지는 전투에서 이긴다. |
 | 대화 선택지 | again → 4번 「(책장에 불을 붙인다)」<br>fire0 → 1번 「(정말로 불을 붙인다)」 |
@@ -2175,7 +2175,7 @@
 | 테스트 ID | HP-115 |
 | 목적 | 사서(nl_golem): 싸우지 않는 길 |
 | 시작 조건 | 이름의 서고 · 켜져 있어야 할 깃발: `nl_golem_met`, `nl_margin` · 꺼져 있어야 할 깃발: `dead_nl_golem`, `nl_void`, `dead_nl_belic` |
-| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --flags=nl_golem_met,nl_margin --goto=23,27 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=10 --create=0 --flags=nl_golem_met,nl_margin --goto=23,27 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 사서에게 말을 건다. |
 | 대화 선택지 | again → 2번 「[whisper]그가 책을 훼손했어요. 서명까지 했고요.[/whisper]」<br>margin → 1번 「규칙 셋째 줄이요.」 |
@@ -2194,7 +2194,7 @@
 | 테스트 ID | HP-116 |
 | 목적 | 사서(nl_golem): 싸우지 않는 길 |
 | 시작 조건 | 이름의 서고 · 켜져 있어야 할 깃발: `nl_evicted` · 꺼져 있어야 할 깃발: `dead_nl_golem` |
-| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --flags=nl_evicted --goto=23,27 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=10 --create=0 --flags=nl_evicted --goto=23,27 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 사서에게 말을 건다. |
 | 대화 선택지 | 없음 |
@@ -2213,7 +2213,7 @@
 | 테스트 ID | HP-117 |
 | 목적 | 감사관 시세라(nl_sissera): 싸우게 되는 길 |
 | 시작 조건 | 이름의 서고 · 켜져 있어야 할 깃발: `nl_sissera_met` · 꺼져 있어야 할 깃발: `dead_nl_sissera` |
-| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --flags=nl_sissera_met --goto=41,8 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=10 --create=0 --flags=nl_sissera_met --goto=41,8 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 감사관 시세라에게 말을 건다.<br>이어지는 전투에서 이긴다. |
 | 대화 선택지 | again → 4번 「(장부를 빼앗는다)」<br>war0 → 1번 「(무기를 든다)」 |
@@ -2232,7 +2232,7 @@
 | 테스트 ID | HP-118 |
 | 목적 | 감사관 시세라(nl_sissera): 싸우지 않는 길 |
 | 시작 조건 | 이름의 서고 · 켜져 있어야 할 깃발: `nl_sissera_met`, `nl_clause`, `read_book_of_names` · 꺼져 있어야 할 깃발: `dead_nl_sissera`, `nl_names_free`, `nl_evicted`, `dead_nl_belic` |
-| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --flags=nl_sissera_met,nl_clause,read_book_of_names --goto=41,8 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=10 --create=0 --flags=nl_sissera_met,nl_clause,read_book_of_names --goto=41,8 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 감사관 시세라에게 말을 건다. |
 | 대화 선택지 | again → 1번 「약정이 전부 무효예요. 이름책이 끝났으니까요.」<br>void → 1번 「벨리크는요?」 |
@@ -2251,7 +2251,7 @@
 | 테스트 ID | HP-119 |
 | 목적 | 감사관 시세라(nl_sissera): 싸우지 않는 길 |
 | 시작 조건 | 이름의 서고 · 켜져 있어야 할 깃발: `nl_void` · 꺼져 있어야 할 깃발: `dead_nl_sissera` |
-| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --flags=nl_void --goto=41,8 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=10 --create=0 --flags=nl_void --goto=41,8 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 감사관 시세라에게 말을 건다. |
 | 대화 선택지 | 없음 |

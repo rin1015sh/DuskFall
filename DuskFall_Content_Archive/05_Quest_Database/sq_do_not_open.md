@@ -15,7 +15,7 @@
 | 실패 단계 | `shut` |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
-| 완료 확인 | 시뮬레이션 길에서는 완료되지 않음(정적 분석만) |
+| 완료 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk에서 완료 깃발이 켜짐 |
 | 원본 | `data/content/quests.json:562` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
@@ -106,6 +106,7 @@ flowchart TD
 조건: 깃발 `bx_met`
 
 - 대화 [sq_rund/ask](../04_Dialogue_Database/sq_rund.md#node-ask) → [`bx_met`](../10_World_State_and_Flags/flags_abc.md#bx_met) · `data/dialogues/sq_rund.json:10`
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### taken
 
@@ -117,6 +118,7 @@ flowchart TD
 
 - 대화 [sq_rund/take](../04_Dialogue_Database/sq_rund.md#node-take) 「상자, 내가 맡을게요.」 → [`bx_taken`](../10_World_State_and_Flags/flags_abc.md#bx_taken) · `data/dialogues/sq_rund.json:19`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 아이템 얻음: 봉한 상자 ×1
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### opened
 
@@ -128,6 +130,7 @@ flowchart TD
 
 - 대화 [sq_box_night/open](../04_Dialogue_Database/sq_box_night.md#node-open) 「(상자를 연다)」 → [`bx_opened`](../10_World_State_and_Flags/flags_abc.md#bx_opened) · `data/dialogues/sq_box_night.json:11`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +60(맵별 배율 적용); 아이템 얻음: 빈 상자 ×1
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### sold
 
@@ -172,6 +175,7 @@ flowchart TD
 - 대화 [sq_feren/story](../04_Dialogue_Database/sq_feren.md#node-story) 「흰 아침이었대요. 새가 스무 마리쯤, 빵 냄새가 나는.」 (조건 [소지품: odette_ring] 그리고 (`rw_told` 또는 `bx_opened`)) → [`lc_b`](../10_World_State_and_Flags/flags_klmn.md#lc_b) · `data/dialogues/sq_feren.json:20`
 - 대화 [sq_feren/dont](../04_Dialogue_Database/sq_feren.md#node-dont) 「기다리지 말래요.」 (조건 [소지품: odette_ring] 그리고 `rw_own`) → [`lc_b`](../10_World_State_and_Flags/flags_klmn.md#lc_b) · `data/dialogues/sq_feren.json:21`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +100(맵별 배율 적용); 경험치 +150(맵별 배율 적용); 경험치 +60(맵별 배율 적용)
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### shut — 실패
 

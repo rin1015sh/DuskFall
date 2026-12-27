@@ -8,7 +8,7 @@
 | 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 | 태도 | indifferent |
 | 규모 | 노드 6 · 선택지 5(조건 3, 판정 0) · 끝 4 |
-| 실행 확인 | 엔진에서 선택지 5/5 실행, 줄거리 시뮬레이션이 노드 0/6 방문 |
+| 실행 확인 | 엔진에서 선택지 5/5 실행, 줄거리 시뮬레이션이 노드 3/6 방문 |
 | 원본 | `data/dialogues/sq_magpie.json` |
 | 기획 메모(원본 note_ko) | 왼짝 장화 — 새끼를 둥지에 돌려주면 bt_nest(모기가 장화를 준다). |
 
@@ -63,8 +63,8 @@ flowchart TD
 |---|---|---|---|---|---|
 | 1 | (새끼를 빈자리에 내려놓는다) | [소지품: magpie_chick] | → [home](#node-home)<br>아이템 잃음: [까치 새끼](../07_Item_and_Equipment_Database/item_misc.md#magpie_chick) ×1 | 구현 완료 — 엔진 실행 | `10` |
 | 2 | 하나 떨어뜨렸죠? 고블린 아이가 데리고 있어요. | [주문 보유: speak_with_animals] 그리고 꺼짐(`bt_nest`) | → [talk](#node-talk) | 구현 완료 — 엔진 실행 | `10` |
-| 3 | (둥지의 숟가락을 슬쩍한다) | 꺼짐(`bt_spoon`) | → [spoon](#node-spoon) | 구현 완료 — 엔진 실행 | `10` |
-| 4 | (쪼이기 전에 내려간다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `10` |
+| 3 | (둥지의 숟가락을 슬쩍한다) | 꺼짐(`bt_spoon`) | → [spoon](#node-spoon) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
+| 4 | (쪼이기 전에 내려간다) | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
 
 ### node home
 

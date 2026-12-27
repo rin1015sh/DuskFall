@@ -79,6 +79,7 @@ flowchart TD
 
 - 대화 [sq_gren/bowl](../04_Dialogue_Database/sq_gren.md#node-bowl) 「(종 앞의 물그릇을 가리킨다) 물결로 보면 되겠네요.」 (자연(지능) DC 11 성공) → [`qb_asked`](../10_World_State_and_Flags/flags_opqr.md#qb_asked) · `data/dialogues/sq_gren.json:13`
 - 대화 [sq_gren/ask](../04_Dialogue_Database/sq_gren.md#node-ask) 「해 볼게요.」 → [`qb_asked`](../10_World_State_and_Flags/flags_opqr.md#qb_asked) · `data/dialogues/sq_gren.json:14`
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ### hint
 

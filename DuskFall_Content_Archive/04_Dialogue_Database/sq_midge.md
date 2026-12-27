@@ -8,7 +8,7 @@
 | 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 | 태도 | indifferent |
 | 규모 | 노드 16 · 선택지 23(조건 3, 판정 3) · 끝 9 |
-| 실행 확인 | 엔진에서 선택지 23/23 실행, 줄거리 시뮬레이션이 노드 0/16 방문 |
+| 실행 확인 | 엔진에서 선택지 23/23 실행, 줄거리 시뮬레이션이 노드 5/16 방문 |
 | 원본 | `data/dialogues/sq_midge.json` |
 | 기획 메모(원본 note_ko) | 장화를 새 둥지로 쓰는 고블린 아이. 장화 속에 까치 새끼가 있다. |
 
@@ -101,7 +101,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 장화 안에 뭐가 들었어? | — | → [chick](#node-chick) | 구현 완료 — 엔진 실행 | `10` |
+| 1 | 장화 안에 뭐가 들었어? | — | → [chick](#node-chick) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
 | 2 | 그 장화, 임자가 찾고 있어. | — | → [owner](#node-owner) | 구현 완료 — 엔진 실행 | `10` |
 | 3 | (이를 드러내고 마주 으르렁거린다) | 🎲 위협(매력) DC 10 | 성공 → [scare](#node-scare)<br>실패 → [laugh](#node-laugh) | 구현 완료 — 엔진 실행 | `10` |
 | 4 | (그냥 간다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `10` |
@@ -129,8 +129,8 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 내가 둥지에 올려 줄게. | — | → [nest](#node-nest) | 구현 완료 — 엔진 실행 | `12` |
-| 2 | (발목부터 봐 준다) | 🎲 의학(지혜) DC 10 | 성공 → [ankle](#node-ankle)<br>실패 → [ankle_no](#node-ankle_no) | 구현 완료 — 엔진 실행 | `12` |
-| 3 | 새는 두고, 장화만 줘. | — | → [owner](#node-owner) | 구현 완료 — 엔진 실행 | `12` |
+| 2 | (발목부터 봐 준다) | 🎲 의학(지혜) DC 10 | 성공 → [ankle](#node-ankle)<br>실패 → [ankle_no](#node-ankle_no) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `12` |
+| 3 | 새는 두고, 장화만 줘. | — | → [owner](#node-owner) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `12` |
 
 ### node owner
 
@@ -140,7 +140,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 장화 안에 뭐가 들었는데? | — | → [chick](#node-chick) | 구현 완료 — 엔진 실행 | `13` |
+| 1 | 장화 안에 뭐가 들었는데? | — | → [chick](#node-chick) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `13` |
 | 2 | 금화 다섯 닢이면 어때? | 금화 5 필요 | → [coin](#node-coin)<br>금화 -5 | 구현 완료 — 엔진 실행 | `13` |
 | 3 | 집이 바뀌면 되지. 이 모자가 더 따뜻해. | 🎲 설득(매력) DC 12 | 성공 → [hat](#node-hat)<br>실패 → [hat_no](#node-hat_no) | 구현 완료 — 엔진 실행 | `13` |
 | 4 | (그냥 간다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `13` |

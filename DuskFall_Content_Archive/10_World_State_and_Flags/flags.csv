@@ -18,8 +18,8 @@ act3_vesperon_yielded,이야기 깃발,구현 완료,node:vesperon_last/yield,,d
 act3_walked_away,이야기 깃발,구현 완료,node:gnomon_threshold/away,,quest:mq_halfsun | quest:mq_dream_garden | quest:mq_gnomon | quest:cq_orso | epilogue:world/walked_freed | epilogue:world/walked | epilogue:last/walked | bell:bell_7,,x_walk
 act3_with_ashcloak,이야기 깃발,구현 완료,node:calledan_factions/ashcloak | node:calledan_factions/ashcloak_cut | node:calledan_factions/ashcloak_heir,,dialogue:camp_last_night | spawn:calledan/gate_knight_0 | spawn:calledan/gate_knight_1 | spawn:calledan/gate_knight_2 | spawn:calledan/gate_knight_3 | spawn:calledan/dariya_gate | spawn:calledan/lm_debtor_gate | scenery:calledan/mood1 | ally:calledan/gate_square | quest:mq_ashcloak | quest:mq_gnomon,spawn:calledan/marok_square | spawn:calledan/square_knight_0 | spawn:calledan/square_knight_1 | spawn:calledan/square_knight_2,x_walk
 act3_with_house,이야기 깃발,구현 완료,node:calledan_factions/house | node:calledan_factions/house_seized | node:calledan_factions/house_heir,,dialogue:camp_last_night | option:gnomon_gate/greet/4 | spawn:calledan/dariya_gate | spawn:calledan/lm_debtor_gate | scenery:calledan/mood1 | quest:mq_ashcloak | quest:mq_house_of_evening | quest:mq_gnomon,spawn:calledan/serei_square | spawn:calledan/square_brother_0 | spawn:calledan/square_brother_1 | spawn:calledan/gate_brother_0 | spawn:calledan/gate_brother_1,x_erase x_rite
-anchors_given,이야기 깃발,구현 완료,node:spare_anchor/iren | node:spare_anchor/isern,,figure:gnomon/spare_beam | quest:mq_gnomon,dialogue:spare_anchor,leave x_rite x_walk
-anchors_left,이야기 깃발,구현 완료,node:spare_anchor/none,,option:vesperon_last/q2/5 | quest:mq_gnomon,dialogue:spare_anchor,alt black dead fight king min min_fight seat side side_fight solo talk x_erase
+anchors_given,이야기 깃발,구현 완료,node:spare_anchor/iren | node:spare_anchor/isern,,figure:gnomon/spare_beam | quest:mq_gnomon,dialogue:spare_anchor,x_rite x_walk
+anchors_left,이야기 깃발,구현 완료,node:spare_anchor/none,,option:vesperon_last/q2/5 | quest:mq_gnomon,dialogue:spare_anchor,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase
 ancient_text,대화 태그(살펴보기·자동 판정·주문),켜지지만 읽는 곳 없음,spell:comprehend_languages,,,,
 animals,대화 태그(살펴보기·자동 판정·주문),구현 완료,spell:speak_with_animals,,dialogue:beast_den_alpha | option:beast_den_alpha/greet/1 | dialogue:beast_farm_wolves | option:beast_farm_wolves/greet/0 | dialogue:beast_grove_spiders | option:sq_cat_butter/greet/0 | option:sq_cat_dozy/greet/0 | option:sq_cat_granny/greet/0 | option:sq_cat_mittens/greet/0 | option:sq_cat_patch/greet/0 | option:sq_cat_soot/greet/0 | option:sq_pepper/greet/0,,
 any_creature,대화 태그(살펴보기·자동 판정·주문),켜지지만 읽는 곳 없음,spell:tongues,,,,
@@ -41,30 +41,30 @@ bell_4,종,구현 완료,bell:bell_4,,option:gw_pib_after/greet/1 | scenery:ambe
 bell_5,종,구현 완료,bell:bell_5,,dialogue:calledan_odric | option:ose_healer/greet/1 | examine:amber_fields/border_gone | transition:amber_fields/vartan_swallowed | scenery:amber_fields/mood2 | spawn:calledan/halda | scenery:drowned_bells/mood2 | scenery:house_of_evening/mood1 | scenery:lent_market/mood2 | quest:sq_swallowed_vartan | gossip:gossip_seventh_gate_18,spawn:amber_fields/halda,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
 bell_6,종,구현 완료,bell:bell_6,,scenery:calledan/mood0,,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
 bell_7,종,켜지지만 읽는 곳 없음,bell:bell_7,,,,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
-bond_bruna_1,이야기 깃발,구현 완료,node:bond_bruna_1/spark | node:bond_bruna_1/pal | node:bond_bruna_1/off,,dialogue:bond_bruna_2 | dialogue:bond_bruna_2,dialogue:bond_bruna_1 | dialogue:bond_bruna_1,
-bond_bruna_2,이야기 깃발,구현 완료,node:bond_bruna_2/dark | node:bond_bruna_2/held | node:bond_bruna_2/no | node:bond_bruna_2/taken | node:bond_bruna_2/pal,,dialogue:bond_bruna_3 | dialogue:bond_bruna_3,dialogue:bond_bruna_2 | dialogue:bond_bruna_2,
-bond_bruna_3,이야기 깃발,구현 완료,node:bond_bruna_3/pal | node:bond_bruna_3/off | node:bond_bruna_3/good | node:bond_bruna_3/over,,,dialogue:bond_bruna_3 | dialogue:bond_bruna_3,
-bond_iren_1,이야기 깃발,구현 완료,node:bond_iren_1/spark | node:bond_iren_1/pal | node:bond_iren_1/off,,dialogue:bond_iren_2 | dialogue:bond_iren_2,dialogue:bond_iren_1 | dialogue:bond_iren_1,
-bond_iren_2,이야기 깃발,구현 완료,node:bond_iren_2/dark | node:bond_iren_2/held | node:bond_iren_2/no | node:bond_iren_2/taken | node:bond_iren_2/pal,,dialogue:bond_iren_3 | dialogue:bond_iren_3,dialogue:bond_iren_2 | dialogue:bond_iren_2,
-bond_iren_3,이야기 깃발,구현 완료,node:bond_iren_3/pal | node:bond_iren_3/off | node:bond_iren_3/good | node:bond_iren_3/over,,,dialogue:bond_iren_3 | dialogue:bond_iren_3,
-bond_isern_1,이야기 깃발,구현 완료,node:bond_isern_1/spark | node:bond_isern_1/pal | node:bond_isern_1/off,,dialogue:bond_isern_2 | dialogue:bond_isern_2,dialogue:bond_isern_1 | dialogue:bond_isern_1,
-bond_isern_2,이야기 깃발,구현 완료,node:bond_isern_2/dark | node:bond_isern_2/held | node:bond_isern_2/no | node:bond_isern_2/taken | node:bond_isern_2/pal,,dialogue:bond_isern_3 | dialogue:bond_isern_3,dialogue:bond_isern_2 | dialogue:bond_isern_2,
-bond_isern_3,이야기 깃발,구현 완료,node:bond_isern_3/pal | node:bond_isern_3/off | node:bond_isern_3/good | node:bond_isern_3/over,,,dialogue:bond_isern_3 | dialogue:bond_isern_3,
-bond_leonic_1,이야기 깃발,구현 완료,node:bond_leonic_1/spark | node:bond_leonic_1/pal | node:bond_leonic_1/off,,dialogue:bond_leonic_2 | dialogue:bond_leonic_2,dialogue:bond_leonic_1 | dialogue:bond_leonic_1,
-bond_leonic_2,이야기 깃발,구현 완료,node:bond_leonic_2/dark | node:bond_leonic_2/held | node:bond_leonic_2/no | node:bond_leonic_2/taken | node:bond_leonic_2/pal,,dialogue:bond_leonic_3 | dialogue:bond_leonic_3,dialogue:bond_leonic_2 | dialogue:bond_leonic_2,
-bond_leonic_3,이야기 깃발,구현 완료,node:bond_leonic_3/pal | node:bond_leonic_3/off | node:bond_leonic_3/good | node:bond_leonic_3/over,,,dialogue:bond_leonic_3 | dialogue:bond_leonic_3,
-bond_orso_1,이야기 깃발,구현 완료,node:bond_orso_1/spark | node:bond_orso_1/pal | node:bond_orso_1/off,,dialogue:bond_orso_2 | dialogue:bond_orso_2,dialogue:bond_orso_1 | dialogue:bond_orso_1,
-bond_orso_2,이야기 깃발,구현 완료,node:bond_orso_2/dark | node:bond_orso_2/held | node:bond_orso_2/no | node:bond_orso_2/taken | node:bond_orso_2/pal,,dialogue:bond_orso_3 | dialogue:bond_orso_3,dialogue:bond_orso_2 | dialogue:bond_orso_2,
-bond_orso_3,이야기 깃발,구현 완료,node:bond_orso_3/pal | node:bond_orso_3/off | node:bond_orso_3/good | node:bond_orso_3/over,,,dialogue:bond_orso_3 | dialogue:bond_orso_3,
-bond_sayra_1,이야기 깃발,구현 완료,node:bond_sayra_1/spark | node:bond_sayra_1/pal | node:bond_sayra_1/off,,dialogue:bond_sayra_2 | dialogue:bond_sayra_2,dialogue:bond_sayra_1 | dialogue:bond_sayra_1,
-bond_sayra_2,이야기 깃발,구현 완료,node:bond_sayra_2/dark | node:bond_sayra_2/held | node:bond_sayra_2/no | node:bond_sayra_2/taken | node:bond_sayra_2/pal,,dialogue:bond_sayra_3 | dialogue:bond_sayra_3,dialogue:bond_sayra_2 | dialogue:bond_sayra_2,
-bond_sayra_3,이야기 깃발,구현 완료,node:bond_sayra_3/pal | node:bond_sayra_3/off | node:bond_sayra_3/good | node:bond_sayra_3/over,,,dialogue:bond_sayra_3 | dialogue:bond_sayra_3,
-bond_tis_1,이야기 깃발,구현 완료,node:bond_tis_1/spark | node:bond_tis_1/pal | node:bond_tis_1/off,,dialogue:bond_tis_2 | dialogue:bond_tis_2,dialogue:bond_tis_1 | dialogue:bond_tis_1,
-bond_tis_2,이야기 깃발,구현 완료,node:bond_tis_2/dark | node:bond_tis_2/held | node:bond_tis_2/no | node:bond_tis_2/taken | node:bond_tis_2/pal,,dialogue:bond_tis_3 | dialogue:bond_tis_3,dialogue:bond_tis_2 | dialogue:bond_tis_2,
-bond_tis_3,이야기 깃발,구현 완료,node:bond_tis_3/pal | node:bond_tis_3/off | node:bond_tis_3/good | node:bond_tis_3/over,,,dialogue:bond_tis_3 | dialogue:bond_tis_3,
-bond_torvan_1,이야기 깃발,구현 완료,node:bond_torvan_1/spark | node:bond_torvan_1/pal | node:bond_torvan_1/off,,dialogue:bond_torvan_2 | dialogue:bond_torvan_2,dialogue:bond_torvan_1 | dialogue:bond_torvan_1,
-bond_torvan_2,이야기 깃발,구현 완료,node:bond_torvan_2/dark | node:bond_torvan_2/held | node:bond_torvan_2/no | node:bond_torvan_2/taken | node:bond_torvan_2/pal,,dialogue:bond_torvan_3 | dialogue:bond_torvan_3,dialogue:bond_torvan_2 | dialogue:bond_torvan_2,
-bond_torvan_3,이야기 깃발,구현 완료,node:bond_torvan_3/pal | node:bond_torvan_3/off | node:bond_torvan_3/good | node:bond_torvan_3/over,,,dialogue:bond_torvan_3 | dialogue:bond_torvan_3,
+bond_bruna_1,이야기 깃발,구현 완료,node:bond_bruna_1/spark | node:bond_bruna_1/pal | node:bond_bruna_1/off,,dialogue:bond_bruna_2 | dialogue:bond_bruna_2,dialogue:bond_bruna_1 | dialogue:bond_bruna_1,alt black dead fight king leave min min_fight seat side side_fight talk x_erase x_rite x_walk
+bond_bruna_2,이야기 깃발,구현 완료,node:bond_bruna_2/dark | node:bond_bruna_2/held | node:bond_bruna_2/no | node:bond_bruna_2/taken | node:bond_bruna_2/pal,,dialogue:bond_bruna_3 | dialogue:bond_bruna_3,dialogue:bond_bruna_2 | dialogue:bond_bruna_2,alt black dead fight king leave seat side side_fight talk x_erase x_rite x_walk
+bond_bruna_3,이야기 깃발,구현 완료,node:bond_bruna_3/pal | node:bond_bruna_3/off | node:bond_bruna_3/good | node:bond_bruna_3/over,,,dialogue:bond_bruna_3 | dialogue:bond_bruna_3,alt black dead fight king seat x_rite
+bond_iren_1,이야기 깃발,구현 완료,node:bond_iren_1/spark | node:bond_iren_1/pal | node:bond_iren_1/off,,dialogue:bond_iren_2 | dialogue:bond_iren_2,dialogue:bond_iren_1 | dialogue:bond_iren_1,dead leave
+bond_iren_2,이야기 깃발,구현 완료,node:bond_iren_2/dark | node:bond_iren_2/held | node:bond_iren_2/no | node:bond_iren_2/taken | node:bond_iren_2/pal,,dialogue:bond_iren_3 | dialogue:bond_iren_3,dialogue:bond_iren_2 | dialogue:bond_iren_2,dead leave
+bond_iren_3,이야기 깃발,구현 완료,node:bond_iren_3/pal | node:bond_iren_3/off | node:bond_iren_3/good | node:bond_iren_3/over,,,dialogue:bond_iren_3 | dialogue:bond_iren_3,dead
+bond_isern_1,이야기 깃발,구현 완료,node:bond_isern_1/spark | node:bond_isern_1/pal | node:bond_isern_1/off,,dialogue:bond_isern_2 | dialogue:bond_isern_2,dialogue:bond_isern_1 | dialogue:bond_isern_1,alt black fight king leave seat talk x_erase x_rite x_walk
+bond_isern_2,이야기 깃발,구현 완료,node:bond_isern_2/dark | node:bond_isern_2/held | node:bond_isern_2/no | node:bond_isern_2/taken | node:bond_isern_2/pal,,dialogue:bond_isern_3 | dialogue:bond_isern_3,dialogue:bond_isern_2 | dialogue:bond_isern_2,fight king leave seat talk x_erase x_rite x_walk
+bond_isern_3,이야기 깃발,구현 완료,node:bond_isern_3/pal | node:bond_isern_3/off | node:bond_isern_3/good | node:bond_isern_3/over,,,dialogue:bond_isern_3 | dialogue:bond_isern_3,fight king leave seat talk x_erase x_rite x_walk
+bond_leonic_1,이야기 깃발,구현 완료,node:bond_leonic_1/spark | node:bond_leonic_1/pal | node:bond_leonic_1/off,,dialogue:bond_leonic_2 | dialogue:bond_leonic_2,dialogue:bond_leonic_1 | dialogue:bond_leonic_1,alt x_rite
+bond_leonic_2,이야기 깃발,구현 완료,node:bond_leonic_2/dark | node:bond_leonic_2/held | node:bond_leonic_2/no | node:bond_leonic_2/taken | node:bond_leonic_2/pal,,dialogue:bond_leonic_3 | dialogue:bond_leonic_3,dialogue:bond_leonic_2 | dialogue:bond_leonic_2,alt x_rite
+bond_leonic_3,이야기 깃발,구현 완료,node:bond_leonic_3/pal | node:bond_leonic_3/off | node:bond_leonic_3/good | node:bond_leonic_3/over,,,dialogue:bond_leonic_3 | dialogue:bond_leonic_3,alt
+bond_orso_1,이야기 깃발,구현 완료,node:bond_orso_1/spark | node:bond_orso_1/pal | node:bond_orso_1/off,,dialogue:bond_orso_2 | dialogue:bond_orso_2,dialogue:bond_orso_1 | dialogue:bond_orso_1,black
+bond_orso_2,이야기 깃발,구현 완료,node:bond_orso_2/dark | node:bond_orso_2/held | node:bond_orso_2/no | node:bond_orso_2/taken | node:bond_orso_2/pal,,dialogue:bond_orso_3 | dialogue:bond_orso_3,dialogue:bond_orso_2 | dialogue:bond_orso_2,black
+bond_orso_3,이야기 깃발,구현 완료,node:bond_orso_3/pal | node:bond_orso_3/off | node:bond_orso_3/good | node:bond_orso_3/over,,,dialogue:bond_orso_3 | dialogue:bond_orso_3,black
+bond_sayra_1,이야기 깃발,구현 완료,node:bond_sayra_1/spark | node:bond_sayra_1/pal | node:bond_sayra_1/off,,dialogue:bond_sayra_2 | dialogue:bond_sayra_2,dialogue:bond_sayra_1 | dialogue:bond_sayra_1,alt king min seat side talk x_rite x_walk
+bond_sayra_2,이야기 깃발,구현 완료,node:bond_sayra_2/dark | node:bond_sayra_2/held | node:bond_sayra_2/no | node:bond_sayra_2/taken | node:bond_sayra_2/pal,,dialogue:bond_sayra_3 | dialogue:bond_sayra_3,dialogue:bond_sayra_2 | dialogue:bond_sayra_2,alt king min seat side talk x_rite x_walk
+bond_sayra_3,이야기 깃발,구현 완료,node:bond_sayra_3/pal | node:bond_sayra_3/off | node:bond_sayra_3/good | node:bond_sayra_3/over,,,dialogue:bond_sayra_3 | dialogue:bond_sayra_3,x_walk
+bond_tis_1,이야기 깃발,구현 완료,node:bond_tis_1/spark | node:bond_tis_1/pal | node:bond_tis_1/off,,dialogue:bond_tis_2 | dialogue:bond_tis_2,dialogue:bond_tis_1 | dialogue:bond_tis_1,alt black king leave min seat side side_fight talk x_erase x_walk
+bond_tis_2,이야기 깃발,구현 완료,node:bond_tis_2/dark | node:bond_tis_2/held | node:bond_tis_2/no | node:bond_tis_2/taken | node:bond_tis_2/pal,,dialogue:bond_tis_3 | dialogue:bond_tis_3,dialogue:bond_tis_2 | dialogue:bond_tis_2,alt black side side_fight talk
+bond_tis_3,이야기 깃발,구현 완료,node:bond_tis_3/pal | node:bond_tis_3/off | node:bond_tis_3/good | node:bond_tis_3/over,,,dialogue:bond_tis_3 | dialogue:bond_tis_3,alt black talk
+bond_torvan_1,이야기 깃발,구현 완료,node:bond_torvan_1/spark | node:bond_torvan_1/pal | node:bond_torvan_1/off,,dialogue:bond_torvan_2 | dialogue:bond_torvan_2,dialogue:bond_torvan_1 | dialogue:bond_torvan_1,alt black dead fight king leave seat side side_fight talk x_erase x_rite x_walk
+bond_torvan_2,이야기 깃발,구현 완료,node:bond_torvan_2/dark | node:bond_torvan_2/held | node:bond_torvan_2/no | node:bond_torvan_2/taken | node:bond_torvan_2/pal,,dialogue:bond_torvan_3 | dialogue:bond_torvan_3,dialogue:bond_torvan_2 | dialogue:bond_torvan_2,alt black fight king leave seat side side_fight talk x_erase x_rite x_walk
+bond_torvan_3,이야기 깃발,구현 완료,node:bond_torvan_3/pal | node:bond_torvan_3/off | node:bond_torvan_3/good | node:bond_torvan_3/over,,,dialogue:bond_torvan_3 | dialogue:bond_torvan_3,fight king seat talk x_erase x_rite
 border_stone_read,대화 태그(살펴보기·자동 판정·주문),구현 완료,examine:ashbrook_vale/border_stone,,quest:watch_inscription,,
 brand_tinted,이야기 깃발,구현 완료,code:brand,code:brand,option:dream_garden_4/greet/2 | code:sheet,,
 brand_used,이야기 깃발,구현 완료,code:brand,code:brand,option:dream_garden_3/greet/2 | option:lamplighter_bells/deal/0 | option:lamplighter_bells/deal/1 | code:sheet,,
@@ -93,30 +93,30 @@ bruna_voice_embraced,이야기 깃발,구현 완료,node:olune_last/embraced,,di
 bruna_voice_refused,이야기 깃발,구현 완료,node:bruna_mio/refused_ok | node:bruna_mio/refused_long,,dialogue:bruna_mio | option:camp_bruna_act1/greet/4 | spawn:amber_fields/mio_mother | spawn:amber_fields/mio | quest:cq_bruna,,alt black dead fight king seat x_erase x_rite
 bruna_walked_out,이야기 깃발,구현 완료,node:favor_bruna/last_0 | node:favor_bruna/last_1,,epilogue:bruna/bruna_walked,epilogue:love_bruna,
 bt_after,이야기 깃발,구현 완료,node:sq_felik_market/buried | node:sq_felik_market/let | node:sq_felik_market/bare,,dialogue:sq_felik_market,,
-bt_ankle,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_midge/ankle,,,,
+bt_ankle,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_midge/ankle,,,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 bt_buried,이야기 깃발,구현 완료,node:sq_felik/names | node:sq_felik/bury,,dialogue:sq_felik_market | quest:sq_left_boot,,
 bt_chick,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_midge/nest,,,,
-bt_done,이야기 깃발,구현 완료,node:sq_felik/back | node:sq_felik/names | node:sq_felik/bury | node:sq_felik/pity | node:sq_felik/ring | node:sq_felik/mine,,quest:sq_left_boot,spawn:ashbrook_vale/felik,
+bt_done,이야기 깃발,구현 완료,node:sq_felik/back | node:sq_felik/names | node:sq_felik/bury | node:sq_felik/pity | node:sq_felik/ring | node:sq_felik/mine,,quest:sq_left_boot,spawn:ashbrook_vale/felik,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 bt_doubt,이야기 깃발,구현 완료,node:sq_felik/see,,option:sq_felik/again/2 | quest:sq_left_boot,,
 bt_fooled,이야기 깃발,구현 완료,node:sq_felik/back,,dialogue:sq_felik_market,,
-bt_got,이야기 깃발,구현 완료,node:sq_midge/trade | node:sq_midge/ankle | node:sq_midge/hat | node:sq_midge/coin | node:sq_midge/food | node:sq_midge/scare,,dialogue:sq_midge | quest:sq_left_boot,,
+bt_got,이야기 깃발,구현 완료,node:sq_midge/trade | node:sq_midge/ankle | node:sq_midge/hat | node:sq_midge/coin | node:sq_midge/food | node:sq_midge/scare,,dialogue:sq_midge | quest:sq_left_boot,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 bt_kept,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_felik/mine,,,,
-bt_kid,이야기 깃발,구현 완료,node:sq_midge/greet,,option:sq_felik/again/2 | dialogue:sq_midge | quest:sq_left_boot | quest:sq_left_boot,,
+bt_kid,이야기 깃발,구현 완료,node:sq_midge/greet,,option:sq_felik/again/2 | dialogue:sq_midge | quest:sq_left_boot | quest:sq_left_boot,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 bt_kid_hint,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_magpie/talk,,,,
 bt_let,이야기 깃발,구현 완료,node:sq_felik/pity,,dialogue:sq_felik_market,,
-bt_met,이야기 깃발,구현 완료,node:sq_felik/ask,,dialogue:sq_felik | spawn:lent_market/felik_market | quest:sq_left_boot | quest:sq_left_boot,,
+bt_met,이야기 깃발,구현 완료,node:sq_felik/ask,,dialogue:sq_felik | spawn:lent_market/felik_market | quest:sq_left_boot | quest:sq_left_boot,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 bt_nest,이야기 깃발,구현 완료,node:sq_magpie/home,,dialogue:sq_magpie | option:sq_midge/again/0 | quest:sq_left_boot,option:sq_magpie/peck/1 | option:sq_midge/again/1,
-bt_ring,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_felik/ring,,,,
+bt_ring,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_felik/ring,,,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 bt_scared,이야기 깃발,구현 완료,node:sq_midge/scare,,,dialogue:sq_midge,
-bt_spoon,이야기 깃발,구현 완료,node:sq_magpie/spoon,,,option:sq_magpie/peck/2,
-bt_truth,이야기 깃발,구현 완료,node:sq_felik/lie | node:sq_felik/lie2,,quest:sq_left_boot,,
-bx_healed,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_rund/leg | node:sq_rund/potion,,,,
+bt_spoon,이야기 깃발,구현 완료,node:sq_magpie/spoon,,,option:sq_magpie/peck/2,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+bt_truth,이야기 깃발,구현 완료,node:sq_felik/lie | node:sq_felik/lie2,,quest:sq_left_boot,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+bx_healed,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_rund/leg | node:sq_rund/potion,,,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 bx_heard,이야기 깃발,구현 완료,node:sq_box_night/listen | node:sq_rund/hear,,option:sq_odette/sealed/0,,
-bx_met,이야기 깃발,구현 완료,node:sq_rund/ask,,dialogue:sq_rund | quest:sq_do_not_open | quest:sq_do_not_open,,
-bx_night,이야기 깃발,구현 완료,node:sq_box_night/sound,,,dialogue:sq_box_night,
-bx_opened,이야기 깃발,구현 완료,node:sq_box_night/open,,option:sq_feren/ring/0 | quest:sq_do_not_open,,
+bx_met,이야기 깃발,구현 완료,node:sq_rund/ask,,dialogue:sq_rund | quest:sq_do_not_open | quest:sq_do_not_open,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+bx_night,이야기 깃발,구현 완료,node:sq_box_night/sound,,,dialogue:sq_box_night,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+bx_opened,이야기 깃발,구현 완료,node:sq_box_night/open,,option:sq_feren/ring/0 | quest:sq_do_not_open,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 bx_sold,이야기 깃발,구현 완료,option:lm_stall/morning/0,,option:sq_odette/greet/3 | option:sq_odette/greet/4 | quest:sq_do_not_open,,
-bx_taken,이야기 깃발,구현 완료,node:sq_rund/take,,dialogue:sq_rund | quest:sq_do_not_open,,
+bx_taken,이야기 깃발,구현 완료,node:sq_rund/take,,dialogue:sq_rund | quest:sq_do_not_open,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 ca_lit_a,이야기 깃발,구현 완료,object:calledan/gate_lamp_a,,scenery:calledan/mood13,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 ca_lit_b,이야기 깃발,구현 완료,object:calledan/gate_lamp_b,,scenery:calledan/mood14,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 ca_lit_c,이야기 깃발,구현 완료,object:calledan/gate_lamp_c,,scenery:calledan/mood15,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
@@ -142,34 +142,34 @@ clash_torvan_tis_1,이야기 깃발,구현 완료,node:clash_torvan_tis/with_oth
 clash_torvan_tis_2,이야기 깃발,구현 완료,node:clash_torvan_tis/warned,,dialogue:clash_torvan_tis,,
 clash_torvan_tis_ok,이야기 깃발,구현 완료,node:clash_torvan_tis/with_leaver | node:clash_torvan_tis/calmed | node:clash_torvan_tis/calmed2 | node:clash_torvan_tis/stays | node:clash_torvan_tis/goes,,,dialogue:clash_torvan_tis,
 corpse,대화 태그(살펴보기·자동 판정·주문),구현 완료,spell:speak_with_dead,,dialogue:dead_caravan | dialogue:dead_courier_talk | dialogue:dead_gaol_eight | dialogue:dead_trapper | dialogue:dead_wet_walker,,
-cr_asked,이야기 깃발,구현 완료,node:sq_denna/ask,,dialogue:sq_denna | quest:sq_soy_crock | quest:sq_soy_crock,,
-cr_done,이야기 깃발,구현 완료,node:sq_denna/whole | node:sq_denna/seed | node:sq_denna/mended | node:sq_denna/swap_ok | node:sq_denna/flee,,dialogue:sq_denna | dialogue:sq_denna | option:sq_well/down/0 | option:sq_well/fedgreet/0 | spawn:amber_fields/denna_mill | quest:sq_soy_crock,option:sq_well/down/1 | option:sq_well/fedgreet/1,
+cr_asked,이야기 깃발,구현 완료,node:sq_denna/ask,,dialogue:sq_denna | quest:sq_soy_crock | quest:sq_soy_crock,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+cr_done,이야기 깃발,구현 완료,node:sq_denna/whole | node:sq_denna/seed | node:sq_denna/mended | node:sq_denna/swap_ok | node:sq_denna/flee,,dialogue:sq_denna | dialogue:sq_denna | option:sq_well/down/0 | option:sq_well/fedgreet/0 | spawn:amber_fields/denna_mill | quest:sq_soy_crock,option:sq_well/down/1 | option:sq_well/fedgreet/1,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 cr_late,이야기 깃발,구현 완료,node:sq_denna/late,,,dialogue:sq_denna | option:sq_denna/after_lie/0,
 cr_lie,이야기 깃발,구현 완료,node:sq_denna/swap_ok | node:sq_denna/flee,,dialogue:sq_denna,option:sq_well/down/0 | option:sq_well/down/1 | option:sq_well/fedgreet/0 | option:sq_well/fedgreet/1,
 cr_seed,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_denna/seed | node:sq_denna/mended,,,,
 cr_seek,이야기 깃발,구현 완료,node:sq_denna/seek,,quest:sq_soy_crock,,
-cr_whole,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_denna/whole,,,,
-ct_asked,이야기 깃발,구현 완료,node:sq_mila/ask,,dialogue:sq_mila | quest:sq_cat_council | quest:sq_cat_council,,
-ct_butter,이야기 깃발,구현 완료,node:sq_cat_butter/talk | node:sq_cat_butter/fish | node:sq_cat_butter/pet,,dialogue:sq_cat_butter | option:sq_pepper/greet/1,,
+cr_whole,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_denna/whole,,,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+ct_asked,이야기 깃발,구현 완료,node:sq_mila/ask,,dialogue:sq_mila | quest:sq_cat_council | quest:sq_cat_council,,side side_fight
+ct_butter,이야기 깃발,구현 완료,node:sq_cat_butter/talk | node:sq_cat_butter/fish | node:sq_cat_butter/pet,,dialogue:sq_cat_butter | option:sq_pepper/greet/1,,side side_fight
 ct_cruel,이야기 깃발,구현 완료,node:sq_mila/cruel,,dialogue:sq_mila | dialogue:sq_pepper,spawn:lent_market/cat_granny | spawn:lent_market/cat_dozy | spawn:lent_market/cat_patch | spawn:lent_market/cat_mittens | spawn:lent_market/cat_butter | spawn:lent_market/cat_soot,
-ct_done,이야기 깃발,구현 완료,node:sq_mila/buy | node:sq_mila/void | node:sq_mila/sorry | node:sq_mila/cruel,,dialogue:sq_mila | dialogue:sq_pepper | quest:sq_cat_council,,
-ct_dozy,이야기 깃발,구현 완료,node:sq_cat_dozy/talk | node:sq_cat_dozy/fish | node:sq_cat_dozy/pet,,dialogue:sq_cat_dozy | option:sq_pepper/greet/1,,
-ct_granny,이야기 깃발,구현 완료,node:sq_cat_granny/talk | node:sq_cat_granny/fish | node:sq_cat_granny/pet,,dialogue:sq_cat_granny | option:sq_pepper/greet/1,,
-ct_mittens,이야기 깃발,구현 완료,node:sq_cat_mittens/talk | node:sq_cat_mittens/fish | node:sq_cat_mittens/pet,,dialogue:sq_cat_mittens | option:sq_pepper/greet/1,,
+ct_done,이야기 깃발,구현 완료,node:sq_mila/buy | node:sq_mila/void | node:sq_mila/sorry | node:sq_mila/cruel,,dialogue:sq_mila | dialogue:sq_pepper | quest:sq_cat_council,,side side_fight
+ct_dozy,이야기 깃발,구현 완료,node:sq_cat_dozy/talk | node:sq_cat_dozy/fish | node:sq_cat_dozy/pet,,dialogue:sq_cat_dozy | option:sq_pepper/greet/1,,side side_fight
+ct_granny,이야기 깃발,구현 완료,node:sq_cat_granny/talk | node:sq_cat_granny/fish | node:sq_cat_granny/pet,,dialogue:sq_cat_granny | option:sq_pepper/greet/1,,side side_fight
+ct_mittens,이야기 깃발,구현 완료,node:sq_cat_mittens/talk | node:sq_cat_mittens/fish | node:sq_cat_mittens/pet,,dialogue:sq_cat_mittens | option:sq_pepper/greet/1,,side side_fight
 ct_odd,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_mila/odd,,,,
-ct_paid,이야기 깃발,구현 완료,node:sq_mila/buy | node:sq_mila/void,,dialogue:sq_cat_butter | dialogue:sq_cat_dozy | dialogue:sq_cat_granny | dialogue:sq_cat_mittens | dialogue:sq_cat_patch | dialogue:sq_cat_soot,,
-ct_patch,이야기 깃발,구현 완료,node:sq_cat_patch/talk | node:sq_cat_patch/fish | node:sq_cat_patch/pet,,dialogue:sq_cat_patch | option:sq_pepper/greet/1,,
+ct_paid,이야기 깃발,구현 완료,node:sq_mila/buy | node:sq_mila/void,,dialogue:sq_cat_butter | dialogue:sq_cat_dozy | dialogue:sq_cat_granny | dialogue:sq_cat_mittens | dialogue:sq_cat_patch | dialogue:sq_cat_soot,,side side_fight
+ct_patch,이야기 깃발,구현 완료,node:sq_cat_patch/talk | node:sq_cat_patch/fish | node:sq_cat_patch/pet,,dialogue:sq_cat_patch | option:sq_pepper/greet/1,,side side_fight
 ct_roof,이야기 깃발,구현 완료,node:sq_cat_butter/boss | node:sq_cat_butter/fish | node:sq_cat_dozy/boss | node:sq_cat_dozy/fish | node:sq_cat_granny/boss | node:sq_cat_granny/fish | node:sq_cat_mittens/boss | node:sq_cat_mittens/fish | node:sq_cat_patch/boss | node:sq_cat_patch/fish | node:sq_cat_soot/boss | node:sq_cat_soot/fish,,quest:sq_cat_council,,
 ct_roofhome,이야기 깃발,구현 완료,node:sq_mila/sorry,,dialogue:sq_mila,,
-ct_soot,이야기 깃발,구현 완료,node:sq_cat_soot/talk | node:sq_cat_soot/fish | node:sq_cat_soot/pet,,dialogue:sq_cat_soot | option:sq_pepper/greet/1,,
-ct_truth,이야기 깃발,구현 완료,node:sq_pepper/talk | node:sq_pepper/circle,,dialogue:sq_mila | option:sq_mila/wait/0 | quest:sq_cat_council | quest:sq_cat_council,,
-ct_void,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_mila/void,,,,
+ct_soot,이야기 깃발,구현 완료,node:sq_cat_soot/talk | node:sq_cat_soot/fish | node:sq_cat_soot/pet,,dialogue:sq_cat_soot | option:sq_pepper/greet/1,,side side_fight
+ct_truth,이야기 깃발,구현 완료,node:sq_pepper/talk | node:sq_pepper/circle,,dialogue:sq_mila | option:sq_mila/wait/0 | quest:sq_cat_council | quest:sq_cat_council,,side side_fight
+ct_void,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_mila/void,,,,side side_fight
 cut_amber_arrive,본 컷신,구현 완료,cutscene:amber_arrive,,,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 cut_amber_defied,본 컷신,구현 완료,cutscene:amber_defied,,,,
 cut_calledan_arrive,본 컷신,구현 완료,cutscene:calledan_arrive,,,,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
 cut_calledan_gate,본 컷신,구현 완료,cutscene:calledan_gate,,,,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
 cut_cells_wake,본 컷신,구현 완료,cutscene:cells_wake,,,,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
-cut_charcoal_wood_arrive,본 컷신,구현 완료,cutscene:charcoal_wood_arrive,,,,
+cut_charcoal_wood_arrive,본 컷신,구현 완료,cutscene:charcoal_wood_arrive,,,,side side_fight
 cut_drowned_bells_arrive,본 컷신,구현 완료,cutscene:drowned_bells_arrive,,,,side side_fight
 cut_ember_arrive,본 컷신,구현 완료,cutscene:ember_arrive,,,,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
 cut_ember_ashcloaks,본 컷신,구현 완료,cutscene:ember_ashcloaks,,,scenery:ember_road/mover42_ash_heap_0 | scenery:ember_road/mover43_ash_heap_1 | scenery:ember_road/mover44_ash_heap_2 | scenery:ember_road/mover45_ash_heap_3,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
@@ -178,8 +178,8 @@ cut_evening_shelter,본 컷신,구현 완료,cutscene:evening_shelter,,,,alt bla
 cut_evening_wake,본 컷신,구현 완료,cutscene:evening_wake,,,,alt black dead fight king leave seat solo talk
 cut_fields_arrive,본 컷신,구현 완료,cutscene:fields_arrive,,,,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
 cut_fields_crater,본 컷신,구현 완료,cutscene:fields_crater,,,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
-cut_frozen_ford_arrive,본 컷신,구현 완료,cutscene:frozen_ford_arrive,,,,
-cut_giant_stair_arrive,본 컷신,구현 완료,cutscene:giant_stair_arrive,,,,
+cut_frozen_ford_arrive,본 컷신,구현 완료,cutscene:frozen_ford_arrive,,,,side side_fight
+cut_giant_stair_arrive,본 컷신,구현 완료,cutscene:giant_stair_arrive,,,,side side_fight
 cut_gnomon_anchors,본 컷신,구현 완료,cutscene:gnomon_anchors,,,,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
 cut_gnomon_arrive,본 컷신,구현 완료,cutscene:gnomon_arrive,,,,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
 cut_gnomon_endless,본 컷신,구현 완료,cutscene:gnomon_endless,,,,king x_erase x_walk
@@ -188,11 +188,11 @@ cut_gnomon_king,본 컷신,구현 완료,cutscene:gnomon_king,,,,alt black dead 
 cut_gnomon_last_light,본 컷신,구현 완료,cutscene:gnomon_last_light,,,,alt black dead fight leave min min_fight seat side side_fight solo talk x_rite
 cut_gnomon_ring,본 컷신,구현 완료,cutscene:gnomon_ring,,,,
 cut_greyear_warren_arrive,본 컷신,구현 완료,cutscene:greyear_warren_arrive,,,,side side_fight
-cut_high_pass_arrive,본 컷신,구현 완료,cutscene:high_pass_arrive,,,,
+cut_high_pass_arrive,본 컷신,구현 완료,cutscene:high_pass_arrive,,,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 cut_lent_market_arrive,본 컷신,구현 완료,cutscene:lent_market_arrive,,,,side side_fight
 cut_lightless_gaol_arrive,본 컷신,구현 완료,cutscene:lightless_gaol_arrive,,,,side side_fight
-cut_memory_arena_arrive,본 컷신,구현 완료,cutscene:memory_arena_arrive,,,,
-cut_name_library_arrive,본 컷신,구현 완료,cutscene:name_library_arrive,,,,
+cut_memory_arena_arrive,본 컷신,구현 완료,cutscene:memory_arena_arrive,,,,side side_fight
+cut_name_library_arrive,본 컷신,구현 완료,cutscene:name_library_arrive,,,,side side_fight
 cut_noonhold_arrive,본 컷신,구현 완료,cutscene:noonhold_arrive,,,,side side_fight
 cut_observatory_arrive,본 컷신,구현 완료,cutscene:observatory_arrive,,,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 cut_observatory_dome,본 컷신,구현 완료,cutscene:observatory_dome,,,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
@@ -211,32 +211,32 @@ cut_vale_hollow,본 컷신,구현 완료,cutscene:vale_hollow,,,,alt black dead 
 cut_vartan_arrive,본 컷신,구현 완료,cutscene:vartan_arrive,,,,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
 cut_vartan_border,본 컷신,구현 완료,cutscene:vartan_border,,,,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
 cut_vartan_tithe,본 컷신,구현 완료,cutscene:vartan_tithe,,,,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
-cw_deal,이야기 깃발,구현 완료,node:cw_captain/deal,,dialogue:cw_captain | dialogue:cw_gate | dialogue:cw_guard | dialogue:cw_mago | dialogue:cw_rud | option:ff_mup/greet/2 | option:ff_mup/again/0 | option:ff_mup/found/0 | option:ff_mup/found2/0 | spawn:charcoal_wood/rud_yard | figure:charcoal_wood/back_0 | figure:charcoal_wood/back_1 | figure:charcoal_wood/back_2 | private:charcoal_wood/war_camp | spawn:frozen_ford/karak_ford | quest:sq_charcoal | quest:sq_charcoal | quest:sq_charcoal | epilogue:byroads/cw_receipt,option:ff_mup/greet/3 | option:ff_mup/again/1 | option:ff_mup/found/1 | option:ff_mup/found2/1 | spawn:charcoal_wood/rud | spawn:charcoal_wood/cw_yard_guard | spawn:charcoal_wood/cw_jailer | figure:charcoal_wood/held_0 | figure:charcoal_wood/held_1 | figure:charcoal_wood/held_2 | figure:charcoal_wood/held_3 | quest:sq_charcoal,
-cw_ditch_known,이야기 깃발,켜지지만 읽는 곳 없음,node:cw_mago/ditch,,,,
-cw_done,이야기 깃발,구현 완료,node:cw_mago/end_slain | node:cw_mago/end_deal,,dialogue:cw_mago | quest:sq_charcoal | quest:sq_charcoal | quest:sq_charcoal,,
+cw_deal,이야기 깃발,구현 완료,node:cw_captain/deal,,dialogue:cw_captain | dialogue:cw_gate | dialogue:cw_guard | dialogue:cw_mago | dialogue:cw_rud | option:ff_mup/greet/2 | option:ff_mup/again/0 | option:ff_mup/found/0 | option:ff_mup/found2/0 | spawn:charcoal_wood/rud_yard | figure:charcoal_wood/back_0 | figure:charcoal_wood/back_1 | figure:charcoal_wood/back_2 | private:charcoal_wood/war_camp | spawn:frozen_ford/karak_ford | quest:sq_charcoal | quest:sq_charcoal | quest:sq_charcoal | epilogue:byroads/cw_receipt,option:ff_mup/greet/3 | option:ff_mup/again/1 | option:ff_mup/found/1 | option:ff_mup/found2/1 | spawn:charcoal_wood/rud | spawn:charcoal_wood/cw_yard_guard | spawn:charcoal_wood/cw_jailer | figure:charcoal_wood/held_0 | figure:charcoal_wood/held_1 | figure:charcoal_wood/held_2 | figure:charcoal_wood/held_3 | quest:sq_charcoal,side
+cw_ditch_known,이야기 깃발,켜지지만 읽는 곳 없음,node:cw_mago/ditch,,,,side side_fight
+cw_done,이야기 깃발,구현 완료,node:cw_mago/end_slain | node:cw_mago/end_deal,,dialogue:cw_mago | quest:sq_charcoal | quest:sq_charcoal | quest:sq_charcoal,,side side_fight
 cw_drove,이야기 깃발,구현 완료,node:cw_captain/drove,,dialogue:cw_mago | dialogue:cw_rud | option:cw_tobi/greet/2 | dialogue:ff_karak | option:ff_mup/greet/2 | option:ff_mup/again/0 | option:ff_mup/found/0 | option:ff_mup/found2/0 | spawn:charcoal_wood/rud_yard | figure:charcoal_wood/back_0 | figure:charcoal_wood/back_1 | figure:charcoal_wood/back_2 | private:charcoal_wood/war_camp | spawn:frozen_ford/karak_ford | quest:sq_charcoal | quest:sq_charcoal | quest:sq_charcoal,option:ff_mup/greet/3 | option:ff_mup/again/1 | option:ff_mup/found/1 | option:ff_mup/found2/1 | spawn:charcoal_wood/rud | spawn:charcoal_wood/cw_captain | spawn:charcoal_wood/cw_gate | spawn:charcoal_wood/cw_guard_a | spawn:charcoal_wood/cw_guard_b | spawn:charcoal_wood/cw_yard_guard | spawn:charcoal_wood/cw_jailer | spawn:charcoal_wood/cw_goblin_sew | figure:charcoal_wood/held_0 | figure:charcoal_wood/held_1 | figure:charcoal_wood/held_2 | figure:charcoal_wood/held_3 | quest:sq_charcoal,
-cw_ford_heard,이야기 깃발,켜지지만 읽는 곳 없음,node:cw_guard/ford,,,,
-cw_free,이야기 깃발,구현 완료,node:cw_captain/deal | node:cw_captain/drove | node:cw_rud/out,,option:cw_captain/greet/3 | option:cw_captain/doubt/1 | dialogue:cw_mago | dialogue:cw_rud | spawn:charcoal_wood/rud_yard | figure:charcoal_wood/back_0 | figure:charcoal_wood/back_1 | figure:charcoal_wood/back_2 | quest:sq_charcoal | quest:sq_charcoal,spawn:charcoal_wood/rud | spawn:charcoal_wood/cw_jailer | figure:charcoal_wood/held_0 | figure:charcoal_wood/held_1 | figure:charcoal_wood/held_2 | figure:charcoal_wood/held_3,
+cw_ford_heard,이야기 깃발,켜지지만 읽는 곳 없음,node:cw_guard/ford,,,,side side_fight
+cw_free,이야기 깃발,구현 완료,node:cw_captain/deal | node:cw_captain/drove | node:cw_rud/out,,option:cw_captain/greet/3 | option:cw_captain/doubt/1 | dialogue:cw_mago | dialogue:cw_rud | spawn:charcoal_wood/rud_yard | figure:charcoal_wood/back_0 | figure:charcoal_wood/back_1 | figure:charcoal_wood/back_2 | quest:sq_charcoal | quest:sq_charcoal,spawn:charcoal_wood/rud | spawn:charcoal_wood/cw_jailer | figure:charcoal_wood/held_0 | figure:charcoal_wood/held_1 | figure:charcoal_wood/held_2 | figure:charcoal_wood/held_3,side
 cw_hands,이야기 깃발,구현 완료,node:cw_rud/hurt,,option:cw_captain/bargain/1,,
 cw_jailer_asleep,이야기 깃발,구현 완료,node:cw_jailer/up | node:cw_jailer/sleep | node:cw_jailer/paid,,dialogue:cw_jailer,,
 cw_jailer_gone,이야기 깃발,구현 완료,node:cw_jailer/up | node:cw_jailer/paid,,option:cw_rud/how/1,,
-cw_kiln_burst,이야기 깃발,켜지지만 읽는 곳 없음,object:charcoal_wood/kiln_a | object:charcoal_wood/kiln_c,,,,
-cw_kiln_cold,이야기 깃발,구현 완료,object:charcoal_wood/kiln_d,,spawn:charcoal_wood/tobi,,
+cw_kiln_burst,이야기 깃발,켜지지만 읽는 곳 없음,object:charcoal_wood/kiln_a | object:charcoal_wood/kiln_c,,,,side side_fight
+cw_kiln_cold,이야기 깃발,구현 완료,object:charcoal_wood/kiln_d,,spawn:charcoal_wood/tobi,,side side_fight
 cw_let_in,이야기 깃발,구현 완료,node:cw_gate/buy | node:cw_gate/winter | node:cw_gate/pw,,dialogue:cw_gate | private:charcoal_wood/war_camp,,
-cw_met,이야기 깃발,구현 완료,node:cw_mago/greet,,dialogue:cw_mago | quest:sq_charcoal | quest:sq_charcoal,,
-cw_mittens,대화 태그(살펴보기·자동 판정·주문),구현 완료,node:cw_captain/truth | node:cw_sewer/who | examine:charcoal_wood/sled_mittens,,option:cw_captain/greet/2 | option:cw_gate/greet/1 | option:cw_mago/slain/0 | option:ff_karak/deal/0 | option:ff_karak/drove/0 | quest:sq_charcoal,,
+cw_met,이야기 깃발,구현 완료,node:cw_mago/greet,,dialogue:cw_mago | quest:sq_charcoal | quest:sq_charcoal,,side side_fight
+cw_mittens,대화 태그(살펴보기·자동 판정·주문),구현 완료,node:cw_captain/truth | node:cw_sewer/who | examine:charcoal_wood/sled_mittens,,option:cw_captain/greet/2 | option:cw_gate/greet/1 | option:cw_mago/slain/0 | option:ff_karak/deal/0 | option:ff_karak/drove/0 | quest:sq_charcoal,,side side_fight
 cw_ogre_ally,이야기 깃발,구현 완료,node:cw_ogre/ally,,dialogue:cw_ogre | spawn:charcoal_wood/cw_ogre_friend,spawn:charcoal_wood/cw_ogre,
-cw_ogre_fed,이야기 깃발,구현 완료,node:cw_ogre/eat,,dialogue:cw_ogre | option:cw_ogre/free/1,,
-cw_ogre_gone,이야기 깃발,구현 완료,node:cw_ogre/gone | node:cw_ogre/rage,,,spawn:charcoal_wood/cw_ogre,
-cw_ogre_rampage,이야기 깃발,구현 완료,node:cw_ogre/rage,,,spawn:charcoal_wood/cw_guard_b,
+cw_ogre_fed,이야기 깃발,구현 완료,node:cw_ogre/eat,,dialogue:cw_ogre | option:cw_ogre/free/1,,side side_fight
+cw_ogre_gone,이야기 깃발,구현 완료,node:cw_ogre/gone | node:cw_ogre/rage,,,spawn:charcoal_wood/cw_ogre,side side_fight
+cw_ogre_rampage,이야기 깃발,구현 완료,node:cw_ogre/rage,,,spawn:charcoal_wood/cw_guard_b,side side_fight
 cw_rud_met,이야기 깃발,구현 완료,node:cw_rud/greet,,quest:sq_charcoal,,
-cw_sent_half,이야기 깃발,구현 완료,node:cw_mago/kids,,option:ff_mup/greet/2 | option:ff_mup/again/0 | option:ff_mup/found/0 | option:ff_mup/found2/0,option:ff_mup/greet/3 | option:ff_mup/again/1 | option:ff_mup/found/1 | option:ff_mup/found2/1,
+cw_sent_half,이야기 깃발,구현 완료,node:cw_mago/kids,,option:ff_mup/greet/2 | option:ff_mup/again/0 | option:ff_mup/found/0 | option:ff_mup/found2/0,option:ff_mup/greet/3 | option:ff_mup/again/1 | option:ff_mup/found/1 | option:ff_mup/found2/1,side_fight
 cw_sled_seen,대화 태그(살펴보기·자동 판정·주문),구현 완료,examine:ember_road/charcoal_track_sign,,quest:sq_charcoal | quest:sq_charcoal,,
-cw_smoke_known,이야기 깃발,켜지지만 읽는 곳 없음,node:cw_benno/smoke,,,,
-cw_tobi_home,이야기 깃발,구현 완료,node:cw_tobi/out,,dialogue:cw_benno | dialogue:cw_tobi | spawn:charcoal_wood/tobi_home,spawn:charcoal_wood/tobi,
-cw_tobi_known,이야기 깃발,구현 완료,node:cw_benno/tobi,,option:cw_tobi/greet/0,,
-cw_tobi_met,이야기 깃발,구현 완료,node:cw_tobi/greet,,quest:sq_charcoal,,
-cw_truth,이야기 깃발,구현 완료,node:cw_captain/truth,,option:ff_karak/deal/0 | option:ff_karak/drove/0 | quest:sq_charcoal,,
+cw_smoke_known,이야기 깃발,켜지지만 읽는 곳 없음,node:cw_benno/smoke,,,,side side_fight
+cw_tobi_home,이야기 깃발,구현 완료,node:cw_tobi/out,,dialogue:cw_benno | dialogue:cw_tobi | spawn:charcoal_wood/tobi_home,spawn:charcoal_wood/tobi,side side_fight
+cw_tobi_known,이야기 깃발,구현 완료,node:cw_benno/tobi,,option:cw_tobi/greet/0,,side side_fight
+cw_tobi_met,이야기 깃발,구현 완료,node:cw_tobi/greet,,quest:sq_charcoal,,side side_fight
+cw_truth,이야기 깃발,구현 완료,node:cw_captain/truth,,option:ff_karak/deal/0 | option:ff_karak/drove/0 | quest:sq_charcoal,,side side_fight
 db_bell_broken,이야기 깃발,구현 완료,option:db_pim_bell/broken/0,,dialogue:db_folk | dialogue:db_renna | spawn:drowned_bells/pim_after | quest:sq_bell_below | bell:bell_6,spawn:drowned_bells/pim_pit,
 db_bell_heard,이야기 깃발,구현 완료,option:db_arrive/bell/0 | option:db_folk/a2/0 | option:db_oda/ask/0 | option:db_pim/who/0 | node:dead_wet_walker/a0,,flag_effect:drowned_bells/db_bell_heard | quest:sq_bell_below | quest:sq_bell_below,option:db_pim/greet2/0,side side_fight
 db_bell_right,이야기 깃발,구현 완료,option:db_pim_bell/right/0,,dialogue:db_folk | dialogue:db_pim_bell | dialogue:db_renna | spawn:drowned_bells/pim_after | quest:sq_bell_below | epilogue:byroads/db_bell | bell:bell_6 | shop:shop_stilts | encounter:gn_top_echoes,spawn:drowned_bells/pim_pit,side side_fight
@@ -289,7 +289,7 @@ dead_courier_talk_done,인물의 생사,구현 완료,node:dead_courier_talk/res
 dead_courier_talk_q0,인물의 생사,구현 완료,node:dead_courier_talk/a0,,,option:dead_courier_talk/ask/0,
 dead_courier_talk_q1,인물의 생사,구현 완료,node:dead_courier_talk/a1,,,option:dead_courier_talk/ask/1,
 dead_courier_talk_q2,인물의 생사,구현 완료,node:dead_courier_talk/a2,,,option:dead_courier_talk/ask/2,
-dead_cw_captain,인물의 생사,구현 완료,spawn:charcoal_wood/cw_captain | spawn:frozen_ford/karak_ford,,dialogue:cw_mago | dialogue:cw_rud | option:cw_tobi/greet/2 | option:ff_mup/coal_no/1 | spawn:charcoal_wood/rud_yard | figure:charcoal_wood/back_0 | figure:charcoal_wood/back_1 | figure:charcoal_wood/back_2 | quest:sq_charcoal | quest:sq_charcoal | quest:sq_charcoal | epilogue:byroads/cw_cold,spawn:charcoal_wood/cw_captain | figure:charcoal_wood/held_0 | figure:charcoal_wood/held_1 | figure:charcoal_wood/held_2 | figure:charcoal_wood/held_3 | spawn:frozen_ford/karak_ford,
+dead_cw_captain,인물의 생사,구현 완료,spawn:charcoal_wood/cw_captain | spawn:frozen_ford/karak_ford,,dialogue:cw_mago | dialogue:cw_rud | option:cw_tobi/greet/2 | option:ff_mup/coal_no/1 | spawn:charcoal_wood/rud_yard | figure:charcoal_wood/back_0 | figure:charcoal_wood/back_1 | figure:charcoal_wood/back_2 | quest:sq_charcoal | quest:sq_charcoal | quest:sq_charcoal | epilogue:byroads/cw_cold,spawn:charcoal_wood/cw_captain | figure:charcoal_wood/held_0 | figure:charcoal_wood/held_1 | figure:charcoal_wood/held_2 | figure:charcoal_wood/held_3 | spawn:frozen_ford/karak_ford,side_fight
 dead_cw_mago,인물의 생사,구현 완료,spawn:charcoal_wood/mago,,quest:sq_charcoal,spawn:charcoal_wood/mago,
 dead_dariya,인물의 생사,구현 완료,spawn:calledan/dariya_square | spawn:calledan/dariya_gate | spawn:lent_market/dariya,,quest:sq_borrowed_day | name_line:dariya,spawn:calledan/dariya_square | spawn:calledan/lm_debtor_square | spawn:calledan/dariya_gate | spawn:calledan/lm_debtor_gate | ally:calledan/gate_square | ally:calledan/square | spawn:lent_market/dariya,
 dead_edwin_sorel,인물의 생사,구현 완료,spawn:noonhold/edwin | spawn:noonhold/edwin_noon | spawn:noonhold/edwin_court,,object:noonhold/noon_great_mirror | name_line:edwin_sorel,spawn:noonhold/edwin | spawn:noonhold/edwin_noon | spawn:noonhold/edwin_court,
@@ -300,7 +300,7 @@ dead_ff_elke,인물의 생사,구현 완료,spawn:frozen_ford/elke,,quest:sq_fro
 dead_ff_hruna,인물의 생사,구현 완료,spawn:frozen_ford/ff_hruna,,dialogue:ff_orm | dialogue:ff_orm | object:frozen_ford/brazier_low | object:frozen_ford/brazier_mid | object:frozen_ford/brazier_up | epilogue:byroads/ff_name,spawn:frozen_ford/ff_hruna | epilogue:byroads/ff_ferry,
 dead_ff_jost,인물의 생사,구현 완료,spawn:frozen_ford/jost,,,spawn:frozen_ford/jost,
 dead_ff_mup,인물의 생사,구현 완료,spawn:frozen_ford/mup,,,spawn:frozen_ford/mup,
-dead_ff_worm,인물의 생사,켜지지만 읽는 곳 없음,spawn:frozen_ford/ff_worm,,,,
+dead_ff_worm,인물의 생사,켜지지만 읽는 곳 없음,spawn:frozen_ford/ff_worm,,,,side side_fight
 dead_gaol_eight_done,인물의 생사,구현 완료,node:dead_gaol_eight/rest,,,dialogue:dead_gaol_eight,
 dead_gaol_eight_q0,인물의 생사,구현 완료,node:dead_gaol_eight/a0,,,option:dead_gaol_eight/ask/0,
 dead_gaol_eight_q1,인물의 생사,구현 완료,node:dead_gaol_eight/a1,,,option:dead_gaol_eight/ask/1,
@@ -309,7 +309,7 @@ dead_gav,인물의 생사,구현 완료,spawn:noonhold/gav,,name_line:gav,,
 dead_grushak,인물의 생사,구현 완료,spawn:ashbrook_vale/grushak | spawn:greyear_warren/grushak | spawn:greyear_warren/grushak_well,,quest:road_goblins | name_line:grushak,dialogue:recruit_torvan | spawn:greyear_warren/grushak | spawn:greyear_warren/grushak_well | quest:road_goblins,
 dead_gs_borun,인물의 생사,구현 완료,spawn:giant_stair/borun | spawn:giant_stair/borun_top,,dialogue:gs_vesna | dialogue:gs_wida | quest:sq_last_step,spawn:giant_stair/borun | spawn:giant_stair/borun_top | epilogue:byroads/gs_sunrise | epilogue:byroads/gs_empty_seat | epilogue:byroads/gs_rested,
 dead_gs_golem,인물의 생사,구현 완료,spawn:giant_stair/one_more | spawn:giant_stair/one_more_top,,,spawn:giant_stair/one_more | spawn:giant_stair/one_more_top,
-dead_gs_three,인물의 생사,구현 완료,spawn:giant_stair/three_mouths,,option:gs_wida/again/0 | quest:sq_three_mouths,spawn:giant_stair/three_mouths | quest:sq_three_mouths | epilogue:byroads/gs_vote,
+dead_gs_three,인물의 생사,구현 완료,spawn:giant_stair/three_mouths,,option:gs_wida/again/0 | quest:sq_three_mouths,spawn:giant_stair/three_mouths | quest:sq_three_mouths | epilogue:byroads/gs_vote,side_fight
 dead_gs_vesna,인물의 생사,구현 완료,spawn:giant_stair/vesna,,dialogue:gs_borun | dialogue:gs_borun | option:gs_golem/right/0 | dialogue:gs_wida | quest:sq_last_step | epilogue:byroads/gs_empty_seat,option:gs_golem/right/1 | spawn:giant_stair/vesna | quest:sq_last_step | epilogue:byroads/gs_sunrise,
 dead_gs_wida,인물의 생사,구현 완료,spawn:giant_stair/wida,,,spawn:giant_stair/wida,
 dead_hagen_rote,인물의 생사,구현 완료,spawn:drowned_bells/hagen_rote,,name_line:hagen_rote,,side_fight
@@ -343,15 +343,15 @@ dead_lg_siena,인물의 생사,구현 완료,spawn:calledan/lg_face_siena | spaw
 dead_lg_taul,인물의 생사,구현 완료,spawn:lightless_gaol/taul | spawn:lightless_gaol/taul_ally | spawn:lightless_gaol/taul_wild,,name_line:lg_taul,spawn:lightless_gaol/taul | spawn:lightless_gaol/taul_ally | spawn:lightless_gaol/taul_wild,
 dead_lg_vera,인물의 생사,구현 완료,spawn:calledan/lg_face_vera | spawn:lightless_gaol/vera | spawn:lightless_gaol/vera_wait,,name_line:lg_vera,spawn:lightless_gaol/vera | spawn:lightless_gaol/vera_wait,
 dead_ma_balor,인물의 생사,구현 완료,spawn:memory_arena/ma_balor,,option:ma_eben/where/7 | option:ma_eben/again/7 | option:ma_eben/again2/7 | spawn:memory_arena/ma_eben | flag_effect:memory_arena/dead_ma_balor | quest:sq_kings_victories,spawn:memory_arena/ma_balor,
-dead_ma_black,인물의 생사,구현 완료,spawn:memory_arena/ma_black,,option:ma_eben/where/3 | option:ma_eben/again/3 | option:ma_eben/again2/3 | spawn:memory_arena/ma_eben | flag_effect:memory_arena/dead_ma_black | flood:memory_arena/ma_mire_0 | flood:memory_arena/ma_mire_1 | flood:memory_arena/ma_mire_2 | quest:sq_kings_victories,spawn:memory_arena/ma_black,
+dead_ma_black,인물의 생사,구현 완료,spawn:memory_arena/ma_black,,option:ma_eben/where/3 | option:ma_eben/again/3 | option:ma_eben/again2/3 | spawn:memory_arena/ma_eben | flag_effect:memory_arena/dead_ma_black | flood:memory_arena/ma_mire_0 | flood:memory_arena/ma_mire_1 | flood:memory_arena/ma_mire_2 | quest:sq_kings_victories,spawn:memory_arena/ma_black,side side_fight
 dead_ma_blue,인물의 생사,구현 완료,spawn:memory_arena/ma_blue,,option:ma_eben/where/5 | option:ma_eben/again/5 | option:ma_eben/again2/5 | spawn:memory_arena/ma_eben | flag_effect:memory_arena/dead_ma_blue | quest:sq_kings_victories,spawn:memory_arena/ma_blue,
 dead_ma_eben,인물의 생사,구현 완료,spawn:memory_arena/ma_eben,,,spawn:memory_arena/ma_eben,
-dead_ma_fire_a,인물의 생사,구현 완료,spawn:memory_arena/ma_fire_a,,spawn:memory_arena/ma_eben | flag_effect:memory_arena/dead_ma_fire_a,spawn:memory_arena/ma_fire_a,
-dead_ma_fire_b,인물의 생사,구현 완료,spawn:memory_arena/ma_fire_b,,spawn:memory_arena/ma_eben | flag_effect:memory_arena/dead_ma_fire_b,spawn:memory_arena/ma_fire_b,
+dead_ma_fire_a,인물의 생사,구현 완료,spawn:memory_arena/ma_fire_a,,spawn:memory_arena/ma_eben | flag_effect:memory_arena/dead_ma_fire_a,spawn:memory_arena/ma_fire_a,side side_fight
+dead_ma_fire_b,인물의 생사,구현 완료,spawn:memory_arena/ma_fire_b,,spawn:memory_arena/ma_eben | flag_effect:memory_arena/dead_ma_fire_b,spawn:memory_arena/ma_fire_b,side side_fight
 dead_ma_green,인물의 생사,구현 완료,spawn:memory_arena/ma_green,,option:ma_eben/where/4 | option:ma_eben/again/4 | option:ma_eben/again2/4 | spawn:memory_arena/ma_eben | flag_effect:memory_arena/dead_ma_green | quest:sq_kings_victories,spawn:memory_arena/ma_green,
 dead_ma_pit,인물의 생사,구현 완료,spawn:memory_arena/ma_pit,,option:ma_eben/where/8 | option:ma_eben/again/8 | option:ma_eben/again2/8 | spawn:memory_arena/ma_eben | flag_effect:memory_arena/dead_ma_pit | quest:sq_kings_victories,spawn:memory_arena/ma_pit,
 dead_ma_red,인물의 생사,구현 완료,spawn:memory_arena/ma_red,,option:ma_eben/where/6 | option:ma_eben/again/6 | option:ma_eben/again2/6 | spawn:memory_arena/ma_eben | flag_effect:memory_arena/dead_ma_red | flood:memory_arena/ma_fire_0 | flood:memory_arena/ma_fire_1 | flood:memory_arena/ma_fire_2 | quest:sq_kings_victories,spawn:memory_arena/ma_red,
-dead_ma_white,인물의 생사,구현 완료,spawn:memory_arena/ma_white,,option:ma_eben/where/2 | option:ma_eben/again/2 | option:ma_eben/again2/2 | spawn:memory_arena/ma_eben | flag_effect:memory_arena/dead_ma_white | flood:memory_arena/ma_ice_0 | flood:memory_arena/ma_ice_1 | flood:memory_arena/ma_ice_2 | quest:sq_kings_victories,spawn:memory_arena/ma_white,
+dead_ma_white,인물의 생사,구현 완료,spawn:memory_arena/ma_white,,option:ma_eben/where/2 | option:ma_eben/again/2 | option:ma_eben/again2/2 | spawn:memory_arena/ma_eben | flag_effect:memory_arena/dead_ma_white | flood:memory_arena/ma_ice_0 | flood:memory_arena/ma_ice_1 | flood:memory_arena/ma_ice_2 | quest:sq_kings_victories,spawn:memory_arena/ma_white,side side_fight
 dead_madi,인물의 생사,구현 완료,spawn:starwreck/madi,,name_line:madi,spawn:starwreck/madi,
 dead_maren,인물의 생사,구현 완료,spawn:gnomon/maren,,name_line:maren,,
 dead_marok,인물의 생사,구현 완료,spawn:amber_fields/marok | spawn:calledan/marok_square,,option:calledan_factions/greet/2 | option:camp_sayra_act3/greet/2 | option:camp_sayra_act3/spread/1 | quest:mq_ashcloak | name_line:marok,option:calledan_factions/greet/0 | option:calledan_factions/greet/1 | option:camp_sayra_act3/greet/1 | option:camp_sayra_act3/spread/0 | spawn:calledan/marok_square,
@@ -361,7 +361,7 @@ dead_mother_cap,인물의 생사,구현 완료,spawn:greyear_warren/mother_cap,,
 dead_nh_gert,인물의 생사,구현 완료,spawn:noonhold/gert | spawn:noonhold/gert_back,,name_line:nh_gert,spawn:noonhold/gert | spawn:noonhold/gert_back,
 dead_nh_nona,인물의 생사,구현 완료,spawn:noonhold/nona | spawn:noonhold/nona_back,,option:nh_yuni/eaves/1 | option:nh_yuni/eaves2/1 | name_line:nh_nona,spawn:noonhold/nona | spawn:noonhold/nona_back,
 dead_nh_yuni,인물의 생사,구현 완료,spawn:amber_fields/yuni_mill | spawn:noonhold/yuni_eaves | spawn:noonhold/yuni_cell,,name_line:nh_yuni,spawn:amber_fields/yuni_mill | spawn:noonhold/yuni_eaves | spawn:noonhold/yuni_cell,
-dead_nl_belic,인물의 생사,구현 완료,spawn:name_library/nl_belic,,object:name_library/nl_vault_bar | quest:sq_name_loans | quest:sq_name_loans,option:nl_golem/names/1 | option:nl_golem/card/0 | option:nl_golem/again/1 | option:nl_sissera/again/0 | option:nl_sissera/again/1 | spawn:name_library/nl_belic | quest:sq_name_loans | epilogue:byroads/nl_foreclosed,
+dead_nl_belic,인물의 생사,구현 완료,spawn:name_library/nl_belic,,object:name_library/nl_vault_bar | quest:sq_name_loans | quest:sq_name_loans,option:nl_golem/names/1 | option:nl_golem/card/0 | option:nl_golem/again/1 | option:nl_sissera/again/0 | option:nl_sissera/again/1 | spawn:name_library/nl_belic | quest:sq_name_loans | epilogue:byroads/nl_foreclosed,side_fight
 dead_nl_cornel,인물의 생사,구현 완료,spawn:name_library/nl_cornel,,,spawn:name_library/nl_cornel | epilogue:byroads/nl_verdict,
 dead_nl_golem,인물의 생사,구현 완료,spawn:name_library/nl_golem,,,spawn:name_library/nl_golem | epilogue:byroads/nl_patron,
 dead_nl_marthe,인물의 생사,구현 완료,spawn:name_library/nl_marthe | spawn:name_library/nl_marthe_named,,,spawn:name_library/nl_marthe | spawn:name_library/nl_marthe_named | epilogue:byroads/nl_supper,
@@ -385,7 +385,7 @@ dead_rud,인물의 생사,구현 완료,spawn:charcoal_wood/rud | spawn:charcoal
 dead_ruka,인물의 생사,켜지지만 읽는 곳 없음,spawn:calledan/fence_ruka,,,,
 dead_salome,인물의 생사,구현 완료,spawn:lent_market/salome,,name_line:salome,,
 dead_sayra,인물의 생사,켜지지만 읽는 곳 없음,spawn:gnomon/sayra_foe,,,,
-dead_serei,인물의 생사,구현 완료,spawn:calledan/serei_square | spawn:calledan/block_serei | spawn:house_of_evening/serei | spawn:house_of_evening/serei_below | spawn:olune_sanctum/serei,,option:calledan_factions/greet/4 | option:orel_letters/greet/0 | quest:mq_house_of_evening | name_line:serei,option:calledan_factions/greet/3 | option:orel_letters/greet/1 | spawn:calledan/serei_square | spawn:calledan/block_serei | spawn:house_of_evening/serei | spawn:house_of_evening/serei_below | spawn:olune_sanctum/serei,black dead fight leave talk x_erase
+dead_serei,인물의 생사,구현 완료,spawn:calledan/serei_square | spawn:calledan/block_serei | spawn:house_of_evening/serei | spawn:house_of_evening/serei_below | spawn:olune_sanctum/serei,,option:calledan_factions/greet/4 | option:orel_letters/greet/0 | quest:mq_house_of_evening | name_line:serei,option:calledan_factions/greet/3 | option:orel_letters/greet/1 | spawn:calledan/serei_square | spawn:calledan/block_serei | spawn:house_of_evening/serei | spawn:house_of_evening/serei_below | spawn:olune_sanctum/serei,alt black dead fight leave solo talk x_erase
 dead_tc_corin,인물의 생사,구현 완료,spawn:tithe_cells/corin,,,spawn:tithe_cells/corin,
 dead_teven,인물의 생사,구현 완료,spawn:calledan/teven,,quest:sq_first_anchor | name_line:teven,bell:bell_4,
 dead_tis,인물의 생사,구현 완료,spawn:ashbrook_vale/tis | spawn:tithe_cells/tis,,,spawn:vartan_march/tis,
@@ -414,10 +414,10 @@ disguised,대화 태그(살펴보기·자동 판정·주문),켜지지만 읽는
 dn_all,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_vasco/all,,,,
 dn_asked,이야기 깃발,구현 완료,node:sq_duncan/what | node:sq_duncan/who,,option:sq_odette/ask/2 | option:sq_vasco/greet/0 | quest:sq_wages | quest:sq_wages,,
 dn_box,이야기 깃발,구현 완료,node:sq_duncan/morning,,option:sq_odette/after/0,,
-dn_bro,이야기 깃발,구현 완료,node:sq_duncan/bro | node:sq_duncan/paid | node:sq_duncan/morning | node:sq_duncan/freed,,option:sq_corbin/greet/0,option:sq_duncan/again/2,
-dn_done,이야기 깃발,구현 완료,node:sq_duncan/paid | node:sq_duncan/morning | node:sq_duncan/freed,,option:sq_corbin/duncan/0 | dialogue:sq_duncan | quest:sq_wages,option:sq_corbin/duncan/1 | option:sq_corbin/duncan/2,
+dn_bro,이야기 깃발,구현 완료,node:sq_duncan/bro | node:sq_duncan/paid | node:sq_duncan/morning | node:sq_duncan/freed,,option:sq_corbin/greet/0,option:sq_duncan/again/2,side side_fight
+dn_done,이야기 깃발,구현 완료,node:sq_duncan/paid | node:sq_duncan/morning | node:sq_duncan/freed,,option:sq_corbin/duncan/0 | dialogue:sq_duncan | quest:sq_wages,option:sq_corbin/duncan/1 | option:sq_corbin/duncan/2,side side_fight
 dn_met,이야기 깃발,구현 완료,node:sq_duncan/greet,,dialogue:sq_duncan | option:sq_vasco/name/0,,
-dn_paid,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_duncan/paid | node:sq_duncan/freed,,,,
+dn_paid,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_duncan/paid | node:sq_duncan/freed,,,,side side_fight
 dn_quest,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_duncan/ok,,,,
 dn_won,이야기 깃발,구현 완료,node:sq_vasco/give | node:sq_vasco/all | node:sq_vasco/bribe,,dialogue:sq_vasco | quest:sq_wages,option:sq_vasco/greet/2 | option:sq_vasco/dun/3 | option:sq_vasco/name/1 | option:sq_vasco/deny/0,
 dream1_seen,이야기 깃발,구현 완료,node:dream_garden_1/accept | node:dream_garden_1/refuse,,quest:mq_halfsun | quest:mq_dream_garden,dialogue:dream_garden_1,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
@@ -426,14 +426,14 @@ dream3_seen,이야기 깃발,구현 완료,node:dream_garden_3/greet,,transition
 dream4_seen,이야기 깃발,구현 완료,node:dream_garden_4/gift,,dialogue:camp_last_night | quest:mq_dream_garden,dialogue:dream_garden_4,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
 dream_old_man_sad,대화 태그(살펴보기·자동 판정·주문),구현 완료,node:dream_garden_1/greet,,option:dream_garden_1/greet/3,,
 ember_warned,이야기 깃발,켜지지만 읽는 곳 없음,node:kiln_couple/bowls,,,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
-ended_bruna,이야기 깃발,구현 완료,node:bond_bruna_3/over | node:camp_bruna_act1/close_end | node:camp_bruna_act2/close_end | node:camp_bruna_act3/close_end,,,epilogue:love_bruna,
-ended_iren,이야기 깃발,구현 완료,node:bond_iren_3/over | node:camp_iren_act1/close_end | node:camp_iren_act2/close_end | node:camp_iren_act3/close_end,,,epilogue:love_iren,
-ended_isern,이야기 깃발,구현 완료,node:bond_isern_3/over | node:camp_isern_act1/close_end | node:camp_isern_act2/close_end | node:camp_isern_act3/close_end,,,epilogue:love_isern,
-ended_leonic,이야기 깃발,구현 완료,node:bond_leonic_3/over | node:camp_leonic_act1/close_end | node:camp_leonic_act2/close_end | node:camp_leonic_act3/close_end,,,epilogue:love_leonic,
-ended_orso,이야기 깃발,구현 완료,node:bond_orso_3/over | node:camp_orso_act1/close_end | node:camp_orso_act2/close_end | node:camp_orso_act3/close_end,,,epilogue:love_orso,
-ended_sayra,이야기 깃발,구현 완료,node:bond_sayra_3/over | node:camp_sayra_act1/close_end | node:camp_sayra_act2/close_end | node:camp_sayra_act3/close_end,,,epilogue:love_sayra,
-ended_tis,이야기 깃발,구현 완료,node:bond_tis_3/over | node:camp_tis_act1/close_end | node:camp_tis_act2/close_end,,,epilogue:love_tis,
-ended_torvan,이야기 깃발,구현 완료,node:bond_torvan_3/over | node:camp_torvan_act1/close_end | node:camp_torvan_act2/close_end,,,epilogue:love_torvan,
+ended_bruna,이야기 깃발,구현 완료,node:bond_bruna_3/over | node:camp_bruna_act1/close_end | node:camp_bruna_act2/close_end | node:camp_bruna_act3/close_end,,,epilogue:love_bruna,alt black dead fight king leave seat side side_fight talk x_erase x_rite x_walk
+ended_iren,이야기 깃발,구현 완료,node:bond_iren_3/over | node:camp_iren_act1/close_end | node:camp_iren_act2/close_end | node:camp_iren_act3/close_end,,,epilogue:love_iren,dead leave
+ended_isern,이야기 깃발,구현 완료,node:bond_isern_3/over | node:camp_isern_act1/close_end | node:camp_isern_act2/close_end | node:camp_isern_act3/close_end,,,epilogue:love_isern,fight king leave seat talk x_erase x_rite x_walk
+ended_leonic,이야기 깃발,구현 완료,node:bond_leonic_3/over | node:camp_leonic_act1/close_end | node:camp_leonic_act2/close_end | node:camp_leonic_act3/close_end,,,epilogue:love_leonic,alt x_rite
+ended_orso,이야기 깃발,구현 완료,node:bond_orso_3/over | node:camp_orso_act1/close_end | node:camp_orso_act2/close_end | node:camp_orso_act3/close_end,,,epilogue:love_orso,black
+ended_sayra,이야기 깃발,구현 완료,node:bond_sayra_3/over | node:camp_sayra_act1/close_end | node:camp_sayra_act2/close_end | node:camp_sayra_act3/close_end,,,epilogue:love_sayra,alt king seat side talk x_rite x_walk
+ended_tis,이야기 깃발,구현 완료,node:bond_tis_3/over | node:camp_tis_act1/close_end | node:camp_tis_act2/close_end,,,epilogue:love_tis,alt black side side_fight talk
+ended_torvan,이야기 깃발,구현 완료,node:bond_torvan_3/over | node:camp_torvan_act1/close_end | node:camp_torvan_act2/close_end,,,epilogue:love_torvan,alt black fight king leave seat side side_fight talk x_erase x_rite x_walk
 evening_lamp_broken,이야기 깃발,구현 완료,node:abbess_serei/freed_fight | object:house_of_evening/evening_lamp,,dialogue:abbess_serei | flag_effect:house_of_evening/evening_lamp_broken | scenery:house_of_evening/story5 | deed:d_evening_lamp_broken,option:abbess_serei/shelter/5 | spawn:house_of_evening/long_shadow_0 | spawn:house_of_evening/long_shadow_1 | spawn:house_of_evening/long_shadow_2 | scenery:house_of_evening/mood5 | cutscene:evening_shelter,dead fight
 eye_lent,이야기 깃발,구현 완료,code:brand,code:brand,option:camp_leonic_act2/greet/4 | option:lamplighter_bells/deal/2,option:lamplighter_bells/deal/0 | option:lamplighter_bells/deal/1,
 eye_returned,이야기 깃발,켜지지만 읽는 곳 없음,code:brand,,,,
@@ -466,25 +466,25 @@ fenel_seeks_self,이야기 깃발,구현 완료,node:fenel_note/back,,option:fen
 fenel_shared,이야기 깃발,구현 완료,node:fenel_vault/share | node:fenel_vault/found,,option:fenel_last/king/1,,
 fenel_trail_1,이야기 깃발,구현 완료,node:fenel_note/greet,,spawn:calledan/fenel_last,dialogue:fenel_note,
 fenel_vault_done,이야기 깃발,구현 완료,node:fenel_vault/share | node:fenel_vault/found | node:fenel_vault/beaten | node:fenel_vault/slip,,spawn:calledan/fenel_last,spawn:lightless_gaol/fenel_vault,
-fest_march_done,이야기 깃발,읽지만 켜는 곳 없음,,,,spawn:calledan/march_0 | spawn:calledan/march_1 | spawn:calledan/march_2 | spawn:calledan/march_3 | spawn:calledan/march_4 | spawn:calledan/march_5,
-ff_bed_burned,이야기 깃발,켜지지만 읽는 곳 없음,node:ff_elke/bed,,,,
-ff_elke_met,이야기 깃발,구현 완료,node:ff_elke/greet,,dialogue:ff_elke | quest:sq_frozen_hour | quest:sq_frozen_hour,,
-ff_fuel,이야기 깃발,구현 완료,node:ff_elke/bed | node:ff_mup/coal_yes,,object:frozen_ford/brazier_low | object:frozen_ford/brazier_mid | object:frozen_ford/brazier_up | quest:sq_frozen_hour,option:ff_elke/how/1 | option:ff_elke/giant/0 | option:ff_elke/again/1 | option:ff_mup/greet/2 | option:ff_mup/greet/3 | option:ff_mup/again/0 | option:ff_mup/again/1 | option:ff_mup/found/0 | option:ff_mup/found/1 | option:ff_mup/found2/0 | option:ff_mup/found2/1,
+fest_march_done,이야기 깃발,읽지만 켜는 곳 없음,,,,spawn:calledan/march_0 | spawn:calledan/march_1 | spawn:calledan/march_2 | spawn:calledan/march_3 | spawn:calledan/march_4 | spawn:calledan/march_5,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+ff_bed_burned,이야기 깃발,켜지지만 읽는 곳 없음,node:ff_elke/bed,,,,side side_fight
+ff_elke_met,이야기 깃발,구현 완료,node:ff_elke/greet,,dialogue:ff_elke | quest:sq_frozen_hour | quest:sq_frozen_hour,,side side_fight
+ff_fuel,이야기 깃발,구현 완료,node:ff_elke/bed | node:ff_mup/coal_yes,,object:frozen_ford/brazier_low | object:frozen_ford/brazier_mid | object:frozen_ford/brazier_up | quest:sq_frozen_hour,option:ff_elke/how/1 | option:ff_elke/giant/0 | option:ff_elke/again/1 | option:ff_mup/greet/2 | option:ff_mup/greet/3 | option:ff_mup/again/0 | option:ff_mup/again/1 | option:ff_mup/found/0 | option:ff_mup/found/1 | option:ff_mup/found2/0 | option:ff_mup/found2/1,side side_fight
 ff_gave_coal,이야기 깃발,구현 완료,node:ff_mup/gave,,,option:ff_mup/coal_no/0,
 ff_hruna_deal,이야기 깃발,구현 완료,node:ff_hruna/notyet | node:ff_hruna/worm,,dialogue:ff_hruna,,
-ff_hruna_met,이야기 깃발,구현 완료,node:ff_hruna/greet,,dialogue:ff_hruna | quest:sq_frozen_hour | quest:sq_frozen_hour,,
-ff_hruna_yes,이야기 깃발,구현 완료,node:ff_hruna/yes | node:ff_hruna/yes2,,dialogue:ff_hruna | object:frozen_ford/brazier_low | object:frozen_ford/brazier_mid | object:frozen_ford/brazier_up,,
-ff_iskil_liked,이야기 깃발,켜지지만 읽는 곳 없음,node:ff_iskil/wait,,,,
-ff_iskil_met,이야기 깃발,구현 완료,node:ff_iskil/greet,,dialogue:ff_iskil,,
-ff_iskil_yes,이야기 깃발,구현 완료,node:ff_iskil/thaw,,dialogue:ff_iskil | dialogue:ff_iskil | dialogue:ff_mog | epilogue:byroads/ff_wings,,
-ff_jammed,이야기 깃발,켜지지만 읽는 곳 없음,object:frozen_ford/brazier_low | object:frozen_ford/brazier_mid | object:frozen_ford/brazier_up,,,,
+ff_hruna_met,이야기 깃발,구현 완료,node:ff_hruna/greet,,dialogue:ff_hruna | quest:sq_frozen_hour | quest:sq_frozen_hour,,side side_fight
+ff_hruna_yes,이야기 깃발,구현 완료,node:ff_hruna/yes | node:ff_hruna/yes2,,dialogue:ff_hruna | object:frozen_ford/brazier_low | object:frozen_ford/brazier_mid | object:frozen_ford/brazier_up,,side side_fight
+ff_iskil_liked,이야기 깃발,켜지지만 읽는 곳 없음,node:ff_iskil/wait,,,,side side_fight
+ff_iskil_met,이야기 깃발,구현 완료,node:ff_iskil/greet,,dialogue:ff_iskil,,side side_fight
+ff_iskil_yes,이야기 깃발,구현 완료,node:ff_iskil/thaw,,dialogue:ff_iskil | dialogue:ff_iskil | dialogue:ff_mog | epilogue:byroads/ff_wings,,side side_fight
+ff_jammed,이야기 깃발,켜지지만 읽는 곳 없음,object:frozen_ford/brazier_low | object:frozen_ford/brazier_mid | object:frozen_ford/brazier_up,,,,side side_fight
 ff_left,이야기 깃발,구현 완료,node:ff_elke/stay,,dialogue:ff_elke | quest:sq_frozen_hour | epilogue:byroads/ff_still,dialogue:ff_elke,
 ff_lit,이야기 깃발,구현 완료,object:frozen_ford/brazier_low | object:frozen_ford/brazier_mid | object:frozen_ford/brazier_up,,dialogue:ff_elke | quest:sq_frozen_hour,,
-ff_mog_home,이야기 깃발,구현 완료,node:ff_iskil/thaw | node:ff_iskil/letgo | node:ff_mog/home,,dialogue:ff_iskil | dialogue:ff_mog | dialogue:ff_mog | dialogue:ff_mog | dialogue:ff_mup | option:ff_mup/spring/0 | spawn:frozen_ford/mog_tent | quest:sq_forty_one | quest:sq_forty_one,option:ff_iskil/why/2 | spawn:frozen_ford/mog_rock,
-ff_mog_met,이야기 깃발,구현 완료,node:ff_mog/greet,,quest:sq_forty_one | quest:sq_forty_one,,
+ff_mog_home,이야기 깃발,구현 완료,node:ff_iskil/thaw | node:ff_iskil/letgo | node:ff_mog/home,,dialogue:ff_iskil | dialogue:ff_mog | dialogue:ff_mog | dialogue:ff_mog | dialogue:ff_mup | option:ff_mup/spring/0 | spawn:frozen_ford/mog_tent | quest:sq_forty_one | quest:sq_forty_one,option:ff_iskil/why/2 | spawn:frozen_ford/mog_rock,side side_fight
+ff_mog_met,이야기 깃발,구현 완료,node:ff_mog/greet,,quest:sq_forty_one | quest:sq_forty_one,,side side_fight
 ff_mog_trail,대화 태그(살펴보기·자동 판정·주문),구현 완료,examine:frozen_ford/small_boots,,quest:sq_forty_one | quest:sq_forty_one,,
-ff_mup_asked,이야기 깃발,구현 완료,node:ff_mup/missing,,option:ff_mog/greet/0 | dialogue:ff_mup | quest:sq_forty_one | quest:sq_forty_one,option:ff_mup/why/0 | option:ff_mup/coal_yes/0 | option:ff_mup/coal_no/2,
-ff_mup_paid,이야기 깃발,구현 완료,node:ff_mup/found,,dialogue:ff_mup,dialogue:ff_mup | option:ff_mup/spring/0,
+ff_mup_asked,이야기 깃발,구현 완료,node:ff_mup/missing,,option:ff_mog/greet/0 | dialogue:ff_mup | quest:sq_forty_one | quest:sq_forty_one,option:ff_mup/why/0 | option:ff_mup/coal_yes/0 | option:ff_mup/coal_no/2,side side_fight
+ff_mup_paid,이야기 깃발,구현 완료,node:ff_mup/found,,dialogue:ff_mup,dialogue:ff_mup | option:ff_mup/spring/0,side side_fight
 ff_mup_told,이야기 깃발,구현 완료,node:ff_mup/told,,,option:ff_mup/coal_no/1,
 ff_order,대화 태그(살펴보기·자동 판정·주문),구현 완료,examine:frozen_ford/ford_notches,,option:ff_hruna/doubt/1 | quest:sq_frozen_hour,,
 ff_orm_told,이야기 깃발,구현 완료,node:ff_orm/told | node:ff_orm/lied | node:ff_orm/quiet,,dialogue:ff_orm,,
@@ -493,7 +493,7 @@ ff_sword,이야기 깃발,구현 완료,node:ff_hruna/sword,,,option:ff_hruna/af
 ff_tally,대화 태그(살펴보기·자동 판정·주문),구현 완료,examine:frozen_ford/claw_tally,,option:ff_iskil/why/0,option:ff_iskil/why/1,
 ff_thaw,이야기 깃발,구현 완료,node:ff_elke/go2,,dialogue:ff_elke | dialogue:ff_hruna | dialogue:ff_iskil | dialogue:ff_iskil | dialogue:ff_karak | dialogue:ff_mup | spawn:frozen_ford/jost | spawn:frozen_ford/ff_orm | figure:frozen_ford/giant_child | scenery:frozen_ford/mood3 | quest:sq_frozen_hour | epilogue:byroads/ff_ferry | epilogue:byroads/ff_name,spawn:frozen_ford/ff_shade_0 | spawn:frozen_ford/ff_shade_1 | spawn:frozen_ford/ff_shade_2 | spawn:frozen_ford/ff_worm | figure:frozen_ford/jost_ice | figure:frozen_ford/rider_a | figure:frozen_ford/orm_ice | figure:frozen_ford/giant_child_ice | flood:frozen_ford/river | scenery:frozen_ford/mood2 | quest:sq_frozen_hour | quest:sq_frozen_hour | epilogue:byroads/ff_still,
 ff_track_seen,대화 태그(살펴보기·자동 판정·주문),켜지지만 읽는 곳 없음,examine:amber_fields/frozen_track,,,,
-ff_worm_dead,이야기 깃발,구현 완료,spawn:frozen_ford/ff_worm,,dialogue:ff_hruna | option:ff_hruna/family/3 | quest:sq_frozen_hour,option:ff_hruna/family/2,
+ff_worm_dead,이야기 깃발,구현 완료,spawn:frozen_ford/ff_worm,,dialogue:ff_hruna | option:ff_hruna/family/3 | quest:sq_frozen_hour,option:ff_hruna/family/2,side side_fight
 ff_worm_seen,대화 태그(살펴보기·자동 판정·주문),구현 완료,examine:frozen_ford/worm_glow,,option:ff_hruna/family/2 | option:ff_hruna/deal/0 | quest:sq_frozen_hour,,
 first_anchor_cut,이야기 깃발,구현 완료,node:first_anchor/cut,,dialogue:night_anchor | option:vesperon_last/q1/1 | figure:calledan/teven_rest | quest:sq_first_anchor,spawn:calledan/teven | figure:calledan/teven_beam,x_rite
 first_anchor_kept,이야기 깃발,구현 완료,node:first_anchor/keep,,quest:sq_first_anchor,,
@@ -531,38 +531,38 @@ greyear_story_heard,이야기 깃발,구현 완료,node:greyear_hollow/why | nod
 greyear_tunnel_map,대화 태그(살펴보기·자동 판정·주문),구현 완료,option:gw_grushak_well/map/0 | examine:greyear_warren/niv_claw | examine:greyear_warren/niv_claw,,option:gnomon_gate/greet/7 | transition:calledan/gnomon | quest:sq_greyear_warren,option:gw_grushak_well/greet/2,
 grove_spiders_spared,이야기 깃발,구현 완료,node:beast_grove_spiders/deal | node:beast_grove_spiders/paid,,quest:ashbrook_beasts | deed:d_grove_spiders_spared,,
 grushak_ran,이야기 깃발,구현 완료,spawn:ashbrook_vale/grushak,,quest:road_goblins,dialogue:recruit_torvan,dead fight min_fight side_fight x_erase
-gs_borun_knows,이야기 깃발,구현 완료,node:gs_borun/truth,,option:gs_golem/order/3 | option:gs_vesna/down/1 | option:gs_vesna/again/1,option:gs_borun/stopped/0 | option:gs_golem/order/4,
-gs_borun_met,이야기 깃발,구현 완료,node:gs_borun/greet,,dialogue:gs_borun | quest:sq_last_step | quest:sq_last_step,,
-gs_borun_why,이야기 깃발,구현 완료,node:gs_borun/whom,,option:gs_vesna/push/1 | option:gs_vesna/down/0 | option:gs_vesna/again/0,option:gs_borun/wind/3 | option:gs_borun/again/0,
-gs_golem_met,이야기 깃발,켜지지만 읽는 곳 없음,node:gs_golem/greet,,,,
+gs_borun_knows,이야기 깃발,구현 완료,node:gs_borun/truth,,option:gs_golem/order/3 | option:gs_vesna/down/1 | option:gs_vesna/again/1,option:gs_borun/stopped/0 | option:gs_golem/order/4,side side_fight
+gs_borun_met,이야기 깃발,구현 완료,node:gs_borun/greet,,dialogue:gs_borun | quest:sq_last_step | quest:sq_last_step,,side side_fight
+gs_borun_why,이야기 깃발,구현 완료,node:gs_borun/whom,,option:gs_vesna/push/1 | option:gs_vesna/down/0 | option:gs_vesna/again/0,option:gs_borun/wind/3 | option:gs_borun/again/0,side side_fight
+gs_golem_met,이야기 깃발,켜지지만 읽는 곳 없음,node:gs_golem/greet,,,,side side_fight
 gs_graves,대화 태그(살펴보기·자동 판정·주문),구현 완료,examine:giant_stair/grave_step,,option:gs_borun/golem/1 | option:gs_borun/again/3,,
-gs_graves_told,이야기 깃발,구현 완료,node:gs_borun/graves,,,option:gs_borun/golem/1 | option:gs_borun/again/3,
-gs_hammer,이야기 깃발,구현 완료,node:gs_borun/stop2 | node:gs_borun/hammer,,,option:gs_borun/top/0,
-gs_hands_seen,이야기 깃발,켜지지만 읽는 곳 없음,node:gs_golem/laid0,,,,
-gs_laid,이야기 깃발,구현 완료,node:gs_golem/laid,,dialogue:gs_borun | dialogue:gs_borun | dialogue:gs_golem | spawn:giant_stair/one_more_top | flood:giant_stair/last_three | quest:sq_last_step,spawn:giant_stair/one_more | scenery:giant_stair/story0 | scenery:giant_stair/story1 | scenery:giant_stair/story2 | scenery:giant_stair/story3 | scenery:giant_stair/story4,
-gs_line_free,이야기 깃발,켜지지만 읽는 곳 없음,node:gs_chimera/goat_y,,,,
-gs_met,이야기 깃발,구현 완료,node:gs_borun/up | node:gs_borun/up_alone,,dialogue:gs_borun | dialogue:gs_borun | dialogue:gs_vesna | dialogue:gs_wida | dialogue:gs_wida | spawn:giant_stair/borun_top | scenery:giant_stair/story5 | quest:sq_last_step | quest:sq_last_step | epilogue:byroads/gs_sunrise | epilogue:byroads/gs_empty_seat,spawn:giant_stair/borun | epilogue:byroads/gs_rested,
+gs_graves_told,이야기 깃발,구현 완료,node:gs_borun/graves,,,option:gs_borun/golem/1 | option:gs_borun/again/3,side side_fight
+gs_hammer,이야기 깃발,구현 완료,node:gs_borun/stop2 | node:gs_borun/hammer,,,option:gs_borun/top/0,side side_fight
+gs_hands_seen,이야기 깃발,켜지지만 읽는 곳 없음,node:gs_golem/laid0,,,,side side_fight
+gs_laid,이야기 깃발,구현 완료,node:gs_golem/laid,,dialogue:gs_borun | dialogue:gs_borun | dialogue:gs_golem | spawn:giant_stair/one_more_top | flood:giant_stair/last_three | quest:sq_last_step,spawn:giant_stair/one_more | scenery:giant_stair/story0 | scenery:giant_stair/story1 | scenery:giant_stair/story2 | scenery:giant_stair/story3 | scenery:giant_stair/story4,side side_fight
+gs_line_free,이야기 깃발,켜지지만 읽는 곳 없음,node:gs_chimera/goat_y,,,,side side_fight
+gs_met,이야기 깃발,구현 완료,node:gs_borun/up | node:gs_borun/up_alone,,dialogue:gs_borun | dialogue:gs_borun | dialogue:gs_vesna | dialogue:gs_wida | dialogue:gs_wida | spawn:giant_stair/borun_top | scenery:giant_stair/story5 | quest:sq_last_step | quest:sq_last_step | epilogue:byroads/gs_sunrise | epilogue:byroads/gs_empty_seat,spawn:giant_stair/borun | epilogue:byroads/gs_rested,side side_fight
 gs_needle,대화 태그(살펴보기·자동 판정·주문),구현 완료,examine:giant_stair/sun_shadow,,option:gs_borun/again/5,,
-gs_nest_ok,이야기 깃발,구현 완료,node:gs_chimera/pass,,dialogue:gs_chimera | option:gs_wida/again/0 | quest:sq_three_mouths | epilogue:byroads/gs_vote,,
+gs_nest_ok,이야기 깃발,구현 완료,node:gs_chimera/pass,,dialogue:gs_chimera | option:gs_wida/again/0 | quest:sq_three_mouths | epilogue:byroads/gs_vote,,side
 gs_no_dragon,이야기 깃발,구현 완료,node:gs_chimera/dragon_n,,,option:gs_chimera/floor/2 | option:gs_chimera/again/2 | option:gs_chimera/lion_y/2 | option:gs_chimera/lion_n/2 | option:gs_chimera/goat_y/2 | option:gs_chimera/goat_n/2 | option:gs_chimera/dragon_y/2 | option:gs_chimera/dragon_n/2,
 gs_no_goat,이야기 깃발,구현 완료,node:gs_chimera/goat_n,,,option:gs_chimera/floor/1 | option:gs_chimera/again/1 | option:gs_chimera/lion_y/1 | option:gs_chimera/lion_n/1 | option:gs_chimera/goat_y/1 | option:gs_chimera/goat_n/1 | option:gs_chimera/dragon_y/1 | option:gs_chimera/dragon_n/1,
 gs_no_lion,이야기 깃발,구현 완료,node:gs_chimera/lion_n,,,option:gs_chimera/floor/0 | option:gs_chimera/again/0 | option:gs_chimera/lion_y/0 | option:gs_chimera/lion_n/0 | option:gs_chimera/goat_y/0 | option:gs_chimera/goat_n/0 | option:gs_chimera/dragon_y/0 | option:gs_chimera/dragon_n/0,
 gs_order,대화 태그(살펴보기·자동 판정·주문),구현 완료,examine:giant_stair/step_marks,,option:gs_golem/order/3,option:gs_golem/order/4,
 gs_pushed,대화 태그(살펴보기·자동 판정·주문),구현 완료,examine:giant_stair/pushed_steps,,option:gs_borun/wind/1 | option:gs_vesna/down/1 | option:gs_vesna/again/1 | quest:sq_last_step,,
-gs_rope,이야기 깃발,구현 완료,"node:gs_borun/belt | node:gs_chimera/pass | spawn:giant_stair/three_mouths | link:giant_stair/42.0,22.0-40.0,18.0",,"option:gs_wida/again/0 | link:giant_stair/42.0,22.0-40.0,18.0 | quest:sq_last_step",option:gs_borun/wind/2 | option:gs_borun/golem/0 | option:gs_borun/pushed/0 | option:gs_borun/knew/0 | option:gs_borun/stopped/1 | option:gs_wida/who/1 | option:gs_wida/sums/2 | option:gs_wida/tell/0 | option:gs_wida/kind/0 | option:gs_wida/again/2,
-gs_rope_asked,이야기 깃발,구현 완료,node:gs_wida/rope,,quest:sq_three_mouths | quest:sq_three_mouths,option:gs_wida/again/2,
+gs_rope,이야기 깃발,구현 완료,"node:gs_borun/belt | node:gs_chimera/pass | spawn:giant_stair/three_mouths | link:giant_stair/42.0,22.0-40.0,18.0",,"option:gs_wida/again/0 | link:giant_stair/42.0,22.0-40.0,18.0 | quest:sq_last_step",option:gs_borun/wind/2 | option:gs_borun/golem/0 | option:gs_borun/pushed/0 | option:gs_borun/knew/0 | option:gs_borun/stopped/1 | option:gs_wida/who/1 | option:gs_wida/sums/2 | option:gs_wida/tell/0 | option:gs_wida/kind/0 | option:gs_wida/again/2,side side_fight
+gs_rope_asked,이야기 깃발,구현 완료,node:gs_wida/rope,,quest:sq_three_mouths | quest:sq_three_mouths,option:gs_wida/again/2,side side_fight
 gs_stopped,이야기 깃발,구현 완료,node:gs_borun/stop2,,dialogue:gs_borun | dialogue:gs_wida | quest:sq_last_step | epilogue:byroads/gs_rested,,
 gs_sums,대화 태그(살펴보기·자동 판정·주문),구현 완료,examine:giant_stair/wida_sums,,option:gs_borun/again/4,,
-gs_sums_told,이야기 깃발,구현 완료,node:gs_wida/sums,,option:gs_borun/again/4,,
-gs_three_met,이야기 깃발,구현 완료,node:gs_chimera/greet,,dialogue:gs_chimera | quest:sq_three_mouths | quest:sq_three_mouths,,
+gs_sums_told,이야기 깃발,구현 완료,node:gs_wida/sums,,option:gs_borun/again/4,,side side_fight
+gs_three_met,이야기 깃발,구현 완료,node:gs_chimera/greet,,dialogue:gs_chimera | quest:sq_three_mouths | quest:sq_three_mouths,,side side_fight
 gs_track_seen,대화 태그(살펴보기·자동 판정·주문),켜지지만 읽는 곳 없음,examine:amber_fields/drag_road,,,,
-gs_trident,이야기 깃발,구현 완료,node:gs_vesna/gift,,,option:gs_vesna/top/0,
-gs_vesna_met,이야기 깃발,구현 완료,node:gs_vesna/greet,,option:gs_borun/whom/1 | option:gs_borun/again/2 | option:gs_borun/stop/0 | option:gs_borun/stopped/0 | dialogue:gs_vesna | option:gs_wida/again/1 | quest:sq_last_step | quest:sq_last_step,option:gs_borun/wind/1 | option:gs_borun/again/1,
-gs_vesna_yes,이야기 깃발,구현 완료,node:gs_vesna/yes,,option:gs_golem/right/0 | dialogue:gs_vesna | quest:sq_last_step,option:gs_golem/right/1,
-gs_vote_dragon,이야기 깃발,구현 완료,node:gs_chimera/dragon_y,,option:gs_chimera/floor/4 | option:gs_chimera/floor/5 | option:gs_chimera/again/4 | option:gs_chimera/again/5 | option:gs_chimera/lion_y/4 | option:gs_chimera/lion_y/5 | option:gs_chimera/lion_n/4 | option:gs_chimera/lion_n/5 | option:gs_chimera/goat_y/4 | option:gs_chimera/goat_y/5 | option:gs_chimera/goat_n/4 | option:gs_chimera/goat_n/5 | option:gs_chimera/dragon_y/4 | option:gs_chimera/dragon_y/5 | option:gs_chimera/dragon_n/4 | option:gs_chimera/dragon_n/5,option:gs_chimera/floor/2 | option:gs_chimera/again/2 | option:gs_chimera/lion_y/2 | option:gs_chimera/lion_n/2 | option:gs_chimera/goat_y/2 | option:gs_chimera/goat_n/2 | option:gs_chimera/dragon_y/2 | option:gs_chimera/dragon_n/2,
-gs_vote_goat,이야기 깃발,구현 완료,node:gs_chimera/goat_y,,option:gs_chimera/floor/3 | option:gs_chimera/floor/5 | option:gs_chimera/again/3 | option:gs_chimera/again/5 | option:gs_chimera/lion_y/3 | option:gs_chimera/lion_y/5 | option:gs_chimera/lion_n/3 | option:gs_chimera/lion_n/5 | option:gs_chimera/goat_y/3 | option:gs_chimera/goat_y/5 | option:gs_chimera/goat_n/3 | option:gs_chimera/goat_n/5 | option:gs_chimera/dragon_y/3 | option:gs_chimera/dragon_y/5 | option:gs_chimera/dragon_n/3 | option:gs_chimera/dragon_n/5,option:gs_chimera/floor/1 | option:gs_chimera/floor/4 | option:gs_chimera/again/1 | option:gs_chimera/again/4 | option:gs_chimera/lion_y/1 | option:gs_chimera/lion_y/4 | option:gs_chimera/lion_n/1 | option:gs_chimera/lion_n/4 | option:gs_chimera/goat_y/1 | option:gs_chimera/goat_y/4 | option:gs_chimera/goat_n/1 | option:gs_chimera/goat_n/4 | option:gs_chimera/dragon_y/1 | option:gs_chimera/dragon_y/4 | option:gs_chimera/dragon_n/1 | option:gs_chimera/dragon_n/4,
+gs_trident,이야기 깃발,구현 완료,node:gs_vesna/gift,,,option:gs_vesna/top/0,side side_fight
+gs_vesna_met,이야기 깃발,구현 완료,node:gs_vesna/greet,,option:gs_borun/whom/1 | option:gs_borun/again/2 | option:gs_borun/stop/0 | option:gs_borun/stopped/0 | dialogue:gs_vesna | option:gs_wida/again/1 | quest:sq_last_step | quest:sq_last_step,option:gs_borun/wind/1 | option:gs_borun/again/1,side side_fight
+gs_vesna_yes,이야기 깃발,구현 완료,node:gs_vesna/yes,,option:gs_golem/right/0 | dialogue:gs_vesna | quest:sq_last_step,option:gs_golem/right/1,side side_fight
+gs_vote_dragon,이야기 깃발,구현 완료,node:gs_chimera/dragon_y,,option:gs_chimera/floor/4 | option:gs_chimera/floor/5 | option:gs_chimera/again/4 | option:gs_chimera/again/5 | option:gs_chimera/lion_y/4 | option:gs_chimera/lion_y/5 | option:gs_chimera/lion_n/4 | option:gs_chimera/lion_n/5 | option:gs_chimera/goat_y/4 | option:gs_chimera/goat_y/5 | option:gs_chimera/goat_n/4 | option:gs_chimera/goat_n/5 | option:gs_chimera/dragon_y/4 | option:gs_chimera/dragon_y/5 | option:gs_chimera/dragon_n/4 | option:gs_chimera/dragon_n/5,option:gs_chimera/floor/2 | option:gs_chimera/again/2 | option:gs_chimera/lion_y/2 | option:gs_chimera/lion_n/2 | option:gs_chimera/goat_y/2 | option:gs_chimera/goat_n/2 | option:gs_chimera/dragon_y/2 | option:gs_chimera/dragon_n/2,side side_fight
+gs_vote_goat,이야기 깃발,구현 완료,node:gs_chimera/goat_y,,option:gs_chimera/floor/3 | option:gs_chimera/floor/5 | option:gs_chimera/again/3 | option:gs_chimera/again/5 | option:gs_chimera/lion_y/3 | option:gs_chimera/lion_y/5 | option:gs_chimera/lion_n/3 | option:gs_chimera/lion_n/5 | option:gs_chimera/goat_y/3 | option:gs_chimera/goat_y/5 | option:gs_chimera/goat_n/3 | option:gs_chimera/goat_n/5 | option:gs_chimera/dragon_y/3 | option:gs_chimera/dragon_y/5 | option:gs_chimera/dragon_n/3 | option:gs_chimera/dragon_n/5,option:gs_chimera/floor/1 | option:gs_chimera/floor/4 | option:gs_chimera/again/1 | option:gs_chimera/again/4 | option:gs_chimera/lion_y/1 | option:gs_chimera/lion_y/4 | option:gs_chimera/lion_n/1 | option:gs_chimera/lion_n/4 | option:gs_chimera/goat_y/1 | option:gs_chimera/goat_y/4 | option:gs_chimera/goat_n/1 | option:gs_chimera/goat_n/4 | option:gs_chimera/dragon_y/1 | option:gs_chimera/dragon_y/4 | option:gs_chimera/dragon_n/1 | option:gs_chimera/dragon_n/4,side side_fight
 gs_vote_lion,이야기 깃발,구현 완료,node:gs_chimera/lion_y,,option:gs_chimera/floor/3 | option:gs_chimera/floor/4 | option:gs_chimera/again/3 | option:gs_chimera/again/4 | option:gs_chimera/lion_y/3 | option:gs_chimera/lion_y/4 | option:gs_chimera/lion_n/3 | option:gs_chimera/lion_n/4 | option:gs_chimera/goat_y/3 | option:gs_chimera/goat_y/4 | option:gs_chimera/goat_n/3 | option:gs_chimera/goat_n/4 | option:gs_chimera/dragon_y/3 | option:gs_chimera/dragon_y/4 | option:gs_chimera/dragon_n/3 | option:gs_chimera/dragon_n/4,option:gs_chimera/floor/0 | option:gs_chimera/floor/5 | option:gs_chimera/again/0 | option:gs_chimera/again/5 | option:gs_chimera/lion_y/0 | option:gs_chimera/lion_y/5 | option:gs_chimera/lion_n/0 | option:gs_chimera/lion_n/5 | option:gs_chimera/goat_y/0 | option:gs_chimera/goat_y/5 | option:gs_chimera/goat_n/0 | option:gs_chimera/goat_n/5 | option:gs_chimera/dragon_y/0 | option:gs_chimera/dragon_y/5 | option:gs_chimera/dragon_n/0 | option:gs_chimera/dragon_n/5,
-gs_wida_met,이야기 깃발,구현 완료,node:gs_wida/greet,,dialogue:gs_wida | quest:sq_last_step,,
+gs_wida_met,이야기 깃발,구현 완료,node:gs_wida/greet,,dialogue:gs_wida | quest:sq_last_step,,side side_fight
 gs_wida_paid,이야기 깃발,구현 완료,node:gs_wida/got,,,option:gs_wida/again/0,
 gw_brother_seen,대화 태그(살펴보기·자동 판정·주문),구현 완료,examine:greyear_warren/frozen_brother,,quest:sq_greyear_warren,,
 gw_brother_told,이야기 깃발,구현 완료,option:gw_grushak_well/words/0,,quest:sq_greyear_warren,option:gw_grushak_well/greet/0,
@@ -583,8 +583,8 @@ gw_roots_cut,이야기 깃발,구현 완료,object:greyear_warren/root_knot_a | 
 gw_shortcut_open,이야기 깃발,구현 완료,option:gw_grushak/way/0 | object:greyear_warren/shortcut_lever,,flag_effect:greyear_warren/gw_shortcut_open | quest:sq_greyear_warren,object:greyear_warren/shortcut_lever | quest:sq_greyear_warren,side side_fight
 gw_starved,대화 태그(살펴보기·자동 판정·주문),구현 완료,examine:greyear_warren/starved_camp,,quest:sq_greyear_warren,,
 gw_vent_rhythm,대화 태그(살펴보기·자동 판정·주문),켜지지만 읽는 곳 없음,examine:greyear_warren/vent_hole,,,,
-hada_met,이야기 깃발,구현 완료,node:hada_march/ledger | node:hada_march/plain,,dialogue:hada_march,,
-hada_seal,이야기 깃발,구현 완료,node:hada_march/seal,,,option:hada_march/again/0 | option:hada_march/others/0,
+hada_met,이야기 깃발,구현 완료,node:hada_march/ledger | node:hada_march/plain,,dialogue:hada_march,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+hada_seal,이야기 깃발,구현 완료,node:hada_march/seal,,,option:hada_march/again/0 | option:hada_march/others/0,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 halda_fed,이야기 깃발,구현 완료,node:calledan_halda/fed,,,option:calledan_halda/greet/2,alt fight king seat solo talk x_erase x_rite x_walk
 halda_square,이야기 깃발,구현 완료,node:calledan_halda/square,,,option:calledan_halda/greet/3,alt fight king seat solo talk x_erase x_rite x_walk
 has_dawn_shard,대화 태그(살펴보기·자동 판정·주문),구현 완료,node:marok_camp/truce | examine:amber_fields/fallen_sunshard,,dialogue:dream_garden_3 | option:torvan_rine/greet/1 | option:torvan_rine_alone/greet/0 | quest:sq_dawn_shard | quest:sq_dawn_shard | quest:sq_dawn_shard,,alt black king leave seat solo talk x_rite x_walk
@@ -594,29 +594,29 @@ heard_ashbrook_healer,대화 태그(살펴보기·자동 판정·주문),구현 
 heard_house_rumor,이야기 깃발,구현 완료,node:recruit_bruna/who | node:recruit_bruna_camp/mark,,quest:mq_halfsun | quest:mq_house_of_evening | quest:mq_house_of_evening | gossip:gossip_vartan_march_3,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 heard_lord_sends,이야기 깃발,구현 완료,node:house_outpost/convoy,,quest:mq_house_of_evening | quest:mq_vartan_tithe | quest:mq_vartan_tithe,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 hollow_hungry,대화 태그(살펴보기·자동 판정·주문),구현 완료,node:greyear_hollow/greet,,option:greyear_hollow/greet/3,,
-house_bread_count,이야기 깃발,구현 완료,node:house_cook/fewer,,option:abbess_serei/shelter/4,,x_erase x_rite x_walk
-house_bread_got,이야기 깃발,구현 완료,node:house_cook/bread,,,option:house_cook/greet/2,x_erase x_rite x_walk
+house_bread_count,이야기 깃발,구현 완료,node:house_cook/fewer,,option:abbess_serei/shelter/4,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+house_bread_got,이야기 깃발,구현 완료,node:house_cook/bread,,,option:house_cook/greet/2,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 house_cure_offered,이야기 깃발,구현 완료,node:house_outpost/cure,,option:abbess_serei/greet/0 | flag_effect:house_of_evening/house_cure_offered | private:house_of_evening/cloister | private:house_of_evening/chapel | private:house_of_evening/abbess_hall | private:house_of_evening/dormitory | quest:mq_halfsun | quest:mq_house_of_evening | quest:mq_house_of_evening,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 house_kept_freed,이야기 깃발,구현 완료,node:abbess_serei/freed_peace | node:abbess_serei/freed_fight | node:abbess_serei/lamp_broken,,dialogue:abbess_serei | option:fenel_last/line/1 | dialogue:house_cook | dialogue:house_doubter | option:orel_letters/greet/0 | option:vesperon_last/q2/2 | spawn:amber_fields/rr_house_0 | spawn:amber_fields/rr_house_1 | spawn:amber_fields/rr_house_2 | spawn:amber_fields/rr_house_3 | spawn:amber_fields/rr_house_4 | spawn:calledan/block_serei | spawn:calledan/block_priest_0 | spawn:calledan/block_priest_1 | spawn:calledan/procession_0 | spawn:calledan/procession_1 | spawn:calledan/procession_2 | spawn:calledan/inn_elder | flag_effect:house_of_evening/house_kept_freed | scenery:house_of_evening/mood6 | scenery:house_of_evening/mover0_wake_w0 | scenery:house_of_evening/mover1_wake_w1 | scenery:house_of_evening/mover2_wake_w2 | scenery:house_of_evening/mover3_wake_w3 | scenery:house_of_evening/mover4_wake_w4 | scenery:house_of_evening/mover5_wake_w5 | scenery:house_of_evening/mover6_wake_e0 | scenery:house_of_evening/mover7_wake_e1 | scenery:house_of_evening/mover8_wake_e2 | scenery:house_of_evening/mover9_wake_e3 | scenery:house_of_evening/mover10_wake_e4 | scenery:house_of_evening/mover11_wake_e5 | cutscene:evening_wake | quest:mq_house_of_evening | epilogue:world/walked_freed | epilogue:regions/sanctuary | bell:bell_3 | bell:bell_3 | deed:d_house_kept_freed,option:orel_letters/greet/1 | spawn:amber_fields/rr_ashcloak_0 | spawn:amber_fields/rr_ashcloak_1 | spawn:amber_fields/rr_ashcloak_2 | spawn:amber_fields/rr_ashcloak_3 | spawn:amber_fields/rr_ashcloak_4 | spawn:amber_fields/rr_ashcloak_5 | spawn:amber_fields/rr_hound_0 | spawn:amber_fields/rr_hound_1 | spawn:amber_fields/rr_hound_2 | spawn:amber_fields/rr_hound_late_0 | spawn:amber_fields/rr_hound_late_1 | spawn:amber_fields/rr_hound_late_2 | spawn:calledan/block_mage_0 | spawn:calledan/block_mage_1 | spawn:calledan/block_mage_2 | scenery:house_of_evening/mood5 | cutscene:evening_shelter,alt black dead fight king leave seat solo talk
 house_orders_given,이야기 깃발,구현 완료,node:calledan_house_asks/wake | node:calledan_house_asks/wait | node:calledan_house_asks/free,,,spawn:calledan/house_asks,x_erase x_walk
 house_protected,이야기 깃발,구현 완료,node:abbess_serei/protected,,dialogue:abbess_serei | option:calledan_factions/greet/3 | option:calledan_factions/greet/4 | option:orel_letters/greet/0 | spawn:calledan/serei_square | quest:mq_house_of_evening | epilogue:regions/house_grows | bell:bell_3 | bell:bell_3 | deed:d_house_protected,option:orel_letters/greet/1,x_rite
-house_saw_rows,이야기 깃발,구현 완료,node:house_doubter/wrong,,option:house_waiting/greet/2,,x_erase x_rite x_walk
+house_saw_rows,이야기 깃발,구현 완료,node:house_doubter/wrong,,option:house_waiting/greet/2,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 house_seized,이야기 깃발,구현 완료,node:abbess_serei/seized | node:abbess_serei/seize_fight,,dialogue:abbess_serei | option:calledan_factions/greet/5 | option:camp_torvan_act2/greet/4 | option:orel_letters/greet/0 | spawn:calledan/serei_square | spawn:calledan/house_asks | quest:mq_house_of_evening | bell:bell_3 | bell:bell_3 | deed:d_house_seized,option:orel_letters/greet/1,x_erase x_walk
 house_told_wait,이야기 깃발,켜지지만 읽는 곳 없음,node:calledan_house_asks/wait,,,,
 house_told_wake,이야기 깃발,켜지지만 읽는 곳 없음,node:calledan_house_asks/wake | node:calledan_house_asks/free,,,,x_erase x_walk
 house_truth_seen,이야기 깃발,구현 완료,node:abbess_serei/called | node:abbess_serei/shelter,,dialogue:dream_garden_3 | option:garden_vesperon/why2/1 | option:house_waiting/greet/2 | quest:mq_halfsun | quest:mq_house_of_evening | quest:mq_house_of_evening | bell:bell_3,gossip:gossip_house_of_evening_9,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
-house_wardens_away,이야기 깃발,구현 완료,node:house_doubter/helps,,dialogue:house_doubter | spawn:house_of_evening/praying_warden_0 | spawn:house_of_evening/praying_warden_1,spawn:house_of_evening/cloister_warden_0 | spawn:house_of_evening/cloister_warden_1,x_erase x_rite x_walk
+house_wardens_away,이야기 깃발,구현 완료,node:house_doubter/helps,,dialogue:house_doubter | spawn:house_of_evening/praying_warden_0 | spawn:house_of_evening/praying_warden_1,spawn:house_of_evening/cloister_warden_0 | spawn:house_of_evening/cloister_warden_1,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 hp_asked,이야기 깃발,구현 완료,node:hp_dorrin/promise,,dialogue:hp_dorrin | quest:sq_late_mail | quest:sq_late_mail,,
 hp_bag,대화 태그(살펴보기·자동 판정·주문),구현 완료,examine:high_pass/mail_bag | examine:high_pass/mail_bag,,dialogue:hp_dorrin | quest:sq_late_mail,dialogue:hp_dorrin,
-hp_bag_back,이야기 깃발,구현 완료,node:hp_dorrin/shelve | node:hp_dorrin/send,,,dialogue:hp_dorrin | quest:sq_late_mail,
-hp_kept,이야기 깃발,구현 완료,node:hp_dorrin/shelve,,dialogue:hp_dorrin | quest:sq_late_mail,,
+hp_bag_back,이야기 깃발,구현 완료,node:hp_dorrin/shelve | node:hp_dorrin/send,,,dialogue:hp_dorrin | quest:sq_late_mail,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+hp_kept,이야기 깃발,구현 완료,node:hp_dorrin/shelve,,dialogue:hp_dorrin | quest:sq_late_mail,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 hp_met,이야기 깃발,켜지지만 읽는 곳 없음,node:hp_dorrin/greet,,,,
 hp_sent,이야기 깃발,구현 완료,node:hp_dorrin/send,,dialogue:hp_dorrin | quest:sq_late_mail,,
 ida_knows,대화 태그(살펴보기·자동 판정·주문),구현 완료,node:tis_ida/greet,,option:tis_ida/tis/1,,
 inscription_dusk_rune,대화 태그(살펴보기·자동 판정·주문),구현 완료,node:recruit_isern/greet,,option:recruit_isern/greet/8 | option:recruit_isern/talk/8 | quest:watch_inscription,,
 iren_asked,이야기 깃발,켜지지만 읽는 곳 없음,node:iren_convoy/refuse,,,,dead leave
 iren_begged_player,이야기 깃발,구현 완료,node:iren_last/begged,,quest:cq_iren | epilogue:iren/iren_4 | epilogue:iren/iren_5,,
-iren_chose_end,이야기 깃발,구현 완료,node:iren_last/end,,quest:cq_iren | epilogue:iren/iren_6_haskin | epilogue:iren/iren_6 | epilogue:iren/iren_7 | epilogue:love_iren/love_iren_sun,,leave
+iren_chose_end,이야기 깃발,구현 완료,node:iren_last/end,,quest:cq_iren | epilogue:iren/iren_6_haskin | epilogue:iren/iren_6 | epilogue:iren/iren_7 | epilogue:love_iren/love_iren_sun,,
 iren_convoy_complete,이야기 깃발,구현 완료,node:iren_convoy/complete,,node:abbess_serei/given_line | node:recruit_iren_camp/greet | spawn:camp/iren | quest:cq_iren,dialogue:iren_convoy | spawn:vartan_march/iren,
 iren_faith_kept,이야기 깃발,구현 완료,node:iren_hospice/faith,,dialogue:bond_iren_3 | dialogue:bond_iren_3 | option:camp_iren_act2/greet/3 | dialogue:iren_hospice | quest:cq_iren,,
 iren_fled_shelter,이야기 깃발,켜지지만 읽는 곳 없음,spawn:house_of_evening/iren_guard,,,,fight x_erase
@@ -626,12 +626,12 @@ iren_freed_kept,이야기 깃발,구현 완료,node:iren_hospice/freed,,dialogue
 iren_kept_by_king,이야기 깃발,구현 완료,node:iren_last/king,,quest:cq_iren | epilogue:iren/iren_3,epilogue:love_iren,
 iren_left,이야기 깃발,읽지만 켜는 곳 없음,,,,epilogue:love_iren,
 iren_let_one_go,이야기 깃발,구현 완료,node:iren_convoy/let_go,,node:abbess_serei/given_line | option:camp_iren_act1/greet/3 | option:iren_hospice/truth/2 | option:iren_last/greet/2 | spawn:camp/iren | quest:cq_iren | epilogue:iren/iren_6_haskin,dialogue:iren_convoy | spawn:vartan_march/iren,dead leave
-iren_made_anchor,이야기 깃발,구현 완료,node:spare_anchor/iren,,quest:cq_iren | quest:cq_iren | epilogue:iren/iren_1 | epilogue:iren/iren_2,epilogue:love_iren,leave
+iren_made_anchor,이야기 깃발,구현 완료,node:spare_anchor/iren,,quest:cq_iren | quest:cq_iren | epilogue:iren/iren_1 | epilogue:iren/iren_2,epilogue:love_iren,
 iren_mentioned_stars,이야기 깃발,구현 완료,node:camp_iren_act1/stars,,quest:cq_iren,,dead leave
 iren_met,이야기 깃발,켜지지만 읽는 곳 없음,node:iren_convoy/greet | node:iren_shelter_guard/greet | node:iren_tithe/greet,,,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 iren_recruited,이야기 깃발,구현 완료,node:recruit_iren_camp/join,,option:abbess_serei/greet/1 | dialogue:bond_iren_2 | dialogue:bond_iren_2 | dialogue:iren_hospice | flag_effect:house_of_evening/iren_recruited | private:house_of_evening/cloister | private:house_of_evening/chapel | private:house_of_evening/abbess_hall | private:house_of_evening/dormitory | quest:cq_iren | epilogue:iren | epilogue:iren/iren_11,spawn:house_of_evening/iren_guard | spawn:house_of_evening/iren | spawn:vartan_march/iren,dead leave
-iren_told_illness,이야기 깃발,구현 완료,node:iren_tithe/why,,quest:cq_iren | quest:cq_iren,,dead leave
-iren_turned,이야기 깃발,구현 완료,node:iren_hospice/turned,,dialogue:bond_iren_3 | dialogue:bond_iren_3 | option:camp_iren_act2/greet/1 | dialogue:iren_hospice | option:iren_last/greet/1 | quest:cq_iren | epilogue:iren | epilogue:iren/iren_9,,alt black dead king leave seat solo talk x_rite x_walk
+iren_told_illness,이야기 깃발,구현 완료,node:iren_tithe/why,,quest:cq_iren | quest:cq_iren,,
+iren_turned,이야기 깃발,구현 완료,node:iren_hospice/turned,,dialogue:bond_iren_3 | dialogue:bond_iren_3 | option:camp_iren_act2/greet/1 | dialogue:iren_hospice | option:iren_last/greet/1 | quest:cq_iren | epilogue:iren | epilogue:iren/iren_9,,alt black dead king seat solo talk x_rite x_walk
 iren_walked_out,이야기 깃발,구현 완료,node:favor_iren/last_0 | node:favor_iren/last_1,,epilogue:iren/iren_walked,epilogue:love_iren,
 iren_weighed,이야기 깃발,구현 완료,node:recruit_iren_camp/light,,dialogue:recruit_iren_camp,,
 iren_went_home,이야기 깃발,구현 완료,node:iren_shelter_guard/greet | node:recruit_iren_camp/home,,,spawn:camp/iren,alt black fight king seat solo talk x_erase x_rite x_walk
@@ -688,14 +688,14 @@ knows_wick,이야기 깃발,구현 완료,node:lamplighter_bells/wick | node:lam
 lamplighter_remembers,이야기 깃발,구현 완료,object:calledan/gate_lamp_a | object:calledan/gate_lamp_b | object:calledan/gate_lamp_c | object:calledan/gate_lamp_d | object:calledan/gate_lamp_e | object:calledan/gate_lamp_f | object:calledan/gate_lamp_g,,object:calledan/gate_lamp_a | object:calledan/gate_lamp_b | object:calledan/gate_lamp_c | object:calledan/gate_lamp_d | object:calledan/gate_lamp_e | object:calledan/gate_lamp_f | object:calledan/gate_lamp_g,figure:calledan/vartan_bound_0 | figure:calledan/vartan_bound_1 | figure:calledan/vartan_bound_2 | figure:calledan/vartan_bound_3 | figure:calledan/vartan_bound_4 | figure:calledan/vartan_bound_5 | figure:calledan/vartan_bound_6 | figure:calledan/vartan_bound_7 | cutscene:calledan_gate,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 lamplighter_yielded,이야기 깃발,구현 완료,node:gnomon_gate/lamp_down,,quest:mq_gnomon,,black king leave min seat side solo talk x_rite x_walk
 last_night_seen,이야기 깃발,구현 완료,node:camp_last_night/sleep,,dialogue:tis_last_night | dialogue:torvan_gate | quest:mq_seven_bells | bell:bell_6,dialogue:camp_last_night | option:gnomon_gate/greet/0,alt black dead fight king leave seat side side_fight solo talk x_erase x_rite x_walk
-lc_a,이야기 깃발,구현 완료,node:sq_haslow/saw | node:sq_haslow/door | node:sq_haslow/soft | node:sq_haslow/soft2,,dialogue:sq_haslow | dialogue:sq_selma | quest:sq_last_cup,,
-lc_a_true,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_haslow/door,,,,
-lc_b,이야기 깃발,구현 완료,node:sq_feren/same | node:sq_feren/cost | node:sq_feren/watch | node:sq_feren/practice | node:sq_feren/box | node:sq_feren/story | node:sq_feren/dont,,dialogue:sq_feren | dialogue:sq_selma | quest:sq_do_not_open | quest:sq_last_cup,,
+lc_a,이야기 깃발,구현 완료,node:sq_haslow/saw | node:sq_haslow/door | node:sq_haslow/soft | node:sq_haslow/soft2,,dialogue:sq_haslow | dialogue:sq_selma | quest:sq_last_cup,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+lc_a_true,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_haslow/door,,,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+lc_b,이야기 깃발,구현 완료,node:sq_feren/same | node:sq_feren/cost | node:sq_feren/watch | node:sq_feren/practice | node:sq_feren/box | node:sq_feren/story | node:sq_feren/dont,,dialogue:sq_feren | dialogue:sq_selma | quest:sq_do_not_open | quest:sq_last_cup,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 lc_b_morning,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_feren/box,,,,
 lc_book,대화 태그(살펴보기·자동 판정·주문),구현 완료,examine:calledan/inn_ledger,,option:sq_gatekeeper/name/0 | option:sq_gatekeeper/closed/2,,
-lc_c,이야기 깃발,구현 완료,node:sq_corbin/free | node:sq_corbin/slow | node:sq_corbin/sing | node:sq_corbin/line,,dialogue:sq_corbin | dialogue:sq_selma | quest:sq_last_cup,,
+lc_c,이야기 깃발,구현 완료,node:sq_corbin/free | node:sq_corbin/slow | node:sq_corbin/sing | node:sq_corbin/line,,dialogue:sq_corbin | dialogue:sq_selma | quest:sq_last_cup,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 lc_c_true,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_corbin/free,,,,
-lc_d,이야기 깃발,구현 완료,node:sq_gatekeeper/lived | node:sq_gatekeeper/book,,dialogue:sq_gatekeeper | dialogue:sq_selma | quest:sq_last_cup,,
+lc_d,이야기 깃발,구현 완료,node:sq_gatekeeper/lived | node:sq_gatekeeper/book,,dialogue:sq_gatekeeper | dialogue:sq_selma | quest:sq_last_cup,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 lc_d_true,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_gatekeeper/book,,,,
 lc_done,이야기 깃발,구현 완료,node:sq_selma/toast,,dialogue:sq_selma | quest:sq_last_cup,,
 lc_gate,이야기 깃발,읽지만 켜는 곳 없음,,,,option:sq_selma/again/2,
@@ -719,12 +719,12 @@ leonic_pact_glimpsed,이야기 깃발,구현 완료,node:recruit_leonic/shadow,,
 leonic_pact_mentioned,이야기 깃발,구현 완료,node:camp_leonic_act1/ledger,,quest:cq_leonic,,alt black dead fight king leave seat talk x_erase x_rite x_walk
 leonic_pact_renegotiated,이야기 깃발,구현 완료,node:lamplighter_bill/reneg,,dialogue:bond_leonic_3 | dialogue:bond_leonic_3 | node:camp_last_night/leonic_2 | option:camp_leonic_act2/greet/2 | node:camp_leonic_act3/hat | quest:cq_leonic,dialogue:lamplighter_bill,
 leonic_paid_with_ally,이야기 깃발,구현 완료,node:lamplighter_bill/paid,,dialogue:bond_leonic_3 | dialogue:bond_leonic_3 | node:camp_last_night/leonic_2 | option:camp_leonic_act2/greet/3 | option:camp_leonic_act2/greet/4 | node:camp_leonic_act3/hat | option:lamplighter_bells/deal/2 | quest:cq_leonic,dialogue:lamplighter_bill,
-leonic_pressed,이야기 깃발,구현 완료,node:recruit_leonic/not_yet,,,option:recruit_leonic/roll/1,alt dead fight king leave seat talk x_erase x_rite x_walk
+leonic_pressed,이야기 깃발,구현 완료,node:recruit_leonic/not_yet,,,option:recruit_leonic/roll/1,alt dead fight king leave seat talk x_erase x_walk
 leonic_read_ledger,이야기 깃발,구현 완료,node:recruit_leonic/ledger,,quest:leonic_roll,option:recruit_leonic/after_saved/1 | option:recruit_leonic/after_given/0,black
 leonic_read_letter,이야기 깃발,구현 완료,node:leonic_mother_letter/fold,,,dialogue:leonic_mother_letter,
 leonic_recruited,이야기 깃발,구현 완료,node:recruit_leonic/join | node:recruit_leonic/join_ask | node:recruit_leonic/join_after | node:recruit_leonic/join_cold,,quest:leonic_roll | quest:cq_leonic | epilogue:leonic,option:tithe_night/greet/4 | option:tithe_night/decide/3 | spawn:vartan_march/leonic,alt black dead fight king leave seat talk x_erase x_rite x_walk
 leonic_secret_kept,이야기 깃발,구현 완료,node:recruit_leonic/kept,,option:recruit_leonic/roll/0 | quest:leonic_roll,option:recruit_leonic/shadow/0 | option:recruit_leonic/roll/1,alt dead fight king leave seat talk x_erase x_rite x_walk
-leonic_secret_told,이야기 깃발,구현 완료,node:tithe_night/told_shadow,,option:recruit_leonic/after_saved/0 | quest:leonic_roll,option:recruit_leonic/after_saved/2 | option:recruit_leonic/after_saved/3,
+leonic_secret_told,이야기 깃발,구현 완료,node:tithe_night/told_shadow,,option:recruit_leonic/after_saved/0 | quest:leonic_roll,option:recruit_leonic/after_saved/2 | option:recruit_leonic/after_saved/3,x_rite
 leonic_shadow_lag,대화 태그(살펴보기·자동 판정·주문),구현 완료,node:recruit_leonic/greet,,option:recruit_leonic/greet/1,,
 leonic_stood_by_father,이야기 깃발,구현 완료,node:tithe_night/leonic_stays,,option:camp_leonic_act1/greet/2 | dialogue:recruit_leonic | quest:cq_leonic | deed:d_leonic_stood_by_father | banter:banter_bad_customer,,
 leonic_walked_out,이야기 깃발,구현 완료,node:clash_leonic_isern/goes | node:favor_leonic/last_0 | node:favor_leonic/last_1,,epilogue:leonic/leonic_walked,epilogue:love_leonic,
@@ -791,8 +791,8 @@ lg_water_dry,이야기 깃발,구현 완료,object:lightless_gaol/water_valve,,s
 lg_wax_mold,이야기 깃발,구현 완료,option:lg_dorna/mold/0,,object:lightless_gaol/nine_8,,side side_fight
 lm_after_done,이야기 깃발,켜지지만 읽는 곳 없음,option:lm_after/fought/0 | option:lm_after/burned/0 | option:lm_after/quiet/0,,,,side side_fight
 lm_alarm,이야기 깃발,구현 완료,object:lent_market/glass_black | object:lent_market/glass_red | object:lent_market/glass_white,,spawn:lent_market/vault_golem | spawn:lent_market/vault_glass_0 | spawn:lent_market/vault_glass_1 | quest:sq_vault | quest:sq_vault,,side side_fight
-lm_bern_told,이야기 깃발,구현 완료,node:lm_bern/told,,dialogue:lm_bern | option:lm_dariya/debt/2 | option:lm_salome/greet/1 | object:lent_market/market_bell | quest:sq_sand_source | quest:sq_sand_source,,side side_fight
-lm_bern_witness,이야기 깃발,구현 완료,option:lm_bern/witness/0,,option:lm_rally_talk/start/0 | quest:sq_sand_source,option:lm_bern/again/0,side side_fight
+lm_bern_told,이야기 깃발,구현 완료,node:lm_bern/told,,dialogue:lm_bern | option:lm_dariya/debt/2 | option:lm_salome/greet/1 | object:lent_market/market_bell | quest:sq_sand_source | quest:sq_sand_source,,
+lm_bern_witness,이야기 깃발,구현 완료,option:lm_bern/witness/0,,option:lm_rally_talk/start/0 | quest:sq_sand_source,option:lm_bern/again/0,
 lm_bout1,이야기 깃발,구현 완료,object:lent_market/gong_one,,spawn:lent_market/houndmaster | spawn:lent_market/bout_hound_0 | spawn:lent_market/bout_hound_1 | spawn:lent_market/bout_hound_2 | spawn:lent_market/bout_hound_3,,side side_fight
 lm_bout1_won,이야기 깃발,구현 완료,spawn:lent_market/houndmaster | spawn:lent_market/houndmaster,,dialogue:lm_berge,spawn:lent_market/houndmaster | spawn:lent_market/bout_hound_0 | spawn:lent_market/bout_hound_1 | spawn:lent_market/bout_hound_2 | spawn:lent_market/bout_hound_3,side side_fight
 lm_bout2,이야기 깃발,구현 완료,object:lent_market/gong_two,,spawn:lent_market/bout_golem | spawn:lent_market/bout_glass_0 | spawn:lent_market/bout_glass_1 | spawn:lent_market/bout_glass_2 | spawn:lent_market/bout_glass_3 | hold:lent_market/arena,,side side_fight
@@ -826,7 +826,7 @@ lm_loophole,대화 태그(살펴보기·자동 판정·주문),구현 완료,exa
 lm_market_freed,이야기 깃발,구현 완료,option:lm_rally_talk/peace/0 | spawn:lent_market/salome_plaza | spawn:lent_market/salome_plaza | spawn:lent_market/salome_sift | spawn:lent_market/salome_sift,,dialogue:lm_after | dialogue:lm_bern | dialogue:lm_dariya | dialogue:lm_folk_0 | dialogue:lm_folk_1 | dialogue:lm_folk_2 | dialogue:lm_folk_3 | dialogue:lm_pim | dialogue:lm_riser | dialogue:sq_duncan | spawn:lent_market/folk_0 | spawn:lent_market/folk_1 | spawn:lent_market/folk_2 | spawn:lent_market/folk_3 | spawn:lent_market/stall_folk | figure:lent_market/returned_0 | figure:lent_market/returned_1 | figure:lent_market/returned_2 | figure:lent_market/returned_3 | figure:lent_market/returned_4 | figure:lent_market/returned_5 | private:lent_market/hall_upper | private:lent_market/vault_front | private:lent_market/hall_vault | quest:sq_vault | quest:sq_sand_source | quest:sq_sand_source | epilogue:byroads/lm_free | bell:bell_6 | deed:d_lm_market_freed | gossip:gossip_lent_market_13,dialogue:lm_arrive | option:lm_berge/prize/3 | option:lm_orven/later/0 | dialogue:lm_rally_talk | option:lm_vello/greet/2 | option:lm_vello/greet/3 | option:lm_vello/greet/4 | spawn:lent_market/vasco | spawn:lent_market/vello | spawn:lent_market/salome | spawn:lent_market/stall_guild | spawn:lent_market/gate_guard_0 | spawn:lent_market/gate_guard_1 | spawn:lent_market/gate_guard_2 | spawn:lent_market/hall_guard_0 | spawn:lent_market/hall_guard_1 | spawn:lent_market/hall_guard_2 | spawn:lent_market/hall_guard_3 | spawn:lent_market/salome_plaza | spawn:lent_market/rise_guard_0 | spawn:lent_market/rise_guard_1 | spawn:lent_market/rise_guard_2 | spawn:lent_market/rise_guard_3 | spawn:lent_market/rise_guard_4 | spawn:lent_market/salome_sift | spawn:lent_market/sift_guard_0 | spawn:lent_market/sift_guard_1 | spawn:lent_market/sift_guard_2 | spawn:lent_market/sift_guard_3 | figure:lent_market/sifted_0 | figure:lent_market/sifted_1 | figure:lent_market/sifted_2 | figure:lent_market/sifted_3 | figure:lent_market/sifted_4 | figure:lent_market/sifted_5 | figure:lent_market/sifted_6 | figure:lent_market/sifted_7 | object:lent_market/market_bell | object:lent_market/sift_furnace | bell:bell_6 | gossip:gossip_lent_market_12,side side_fight
 lm_nail,대화 태그(살펴보기·자동 판정·주문),구현 완료,examine:lent_market/broken_lamp,,option:lm_bern/greet/0 | option:lm_dariya/debt/2 | option:lm_rally_talk/start/2 | option:lm_salome/greet/1 | object:lent_market/market_bell | quest:sq_sand_source | quest:sq_sand_source,,
 lm_orven_fed,이야기 깃발,구현 완료,option:lm_orven/greet/1,,dialogue:lm_orven,,
-lm_pim_told,이야기 깃발,구현 완료,option:lm_pim/cart/0,,quest:sq_sand_source | quest:sq_sand_source,,side side_fight
+lm_pim_told,이야기 깃발,구현 완료,option:lm_pim/cart/0,,quest:sq_sand_source | quest:sq_sand_source,,
 lm_pit_champion,이야기 깃발,구현 완료,option:lm_berge/prize/0 | option:lm_berge/prize/1 | option:lm_berge/prize/2 | option:lm_berge/debt/0,,dialogue:lm_berge,,
 lm_pit_one,이야기 깃발,구현 완료,node:lm_berge/one,,dialogue:lm_berge | object:lent_market/gong_one,,side side_fight
 lm_pit_three,이야기 깃발,구현 완료,option:lm_berge/three/0,,object:lent_market/gong_three,dialogue:lm_berge,side side_fight
@@ -845,52 +845,52 @@ lm_salome_warned,이야기 깃발,켜지지만 읽는 곳 없음,option:lm_salom
 lm_sand_burned,이야기 깃발,구현 완료,object:lent_market/sift_furnace,,dialogue:lm_after | dialogue:lm_after | dialogue:lm_dariya | option:lm_dariya_calledan/greet/1 | dialogue:lm_folk_0 | dialogue:lm_folk_1 | dialogue:lm_folk_2 | dialogue:lm_folk_3 | dialogue:lm_pim | spawn:lent_market/salome_sift | spawn:lent_market/sift_guard_0 | spawn:lent_market/sift_guard_1 | spawn:lent_market/sift_guard_2 | spawn:lent_market/sift_guard_3 | figure:lent_market/yus_still | flag_effect:lent_market/lm_sand_burned | scenery:lent_market/mood6 | quest:sq_sand_source | quest:sq_sand_source,dialogue:lm_after | dialogue:lm_arrive | option:lm_dariya_calledan/greet/0 | option:lm_vello/greet/2 | option:lm_vello/greet/3 | option:lm_vello/greet/4 | spawn:lent_market/vasco | spawn:lent_market/vello | spawn:lent_market/salome | spawn:lent_market/yus_well | spawn:lent_market/stall_guild | spawn:lent_market/gate_guard_0 | spawn:lent_market/gate_guard_1 | spawn:lent_market/gate_guard_2 | spawn:lent_market/hall_guard_0 | spawn:lent_market/hall_guard_1 | spawn:lent_market/hall_guard_2 | spawn:lent_market/hall_guard_3 | object:lent_market/market_bell | quest:sq_sand_source,
 lm_seen_carry,이야기 깃발,구현 완료,option:lm_arrive/carry/0 | option:lm_orven/news/0,,quest:sq_borrowed_day | quest:sq_borrowed_day,,side side_fight
 lm_share,이야기 깃발,구현 완료,option:lm_salome/share/0,,dialogue:lm_bern | dialogue:lm_folk_0 | dialogue:lm_folk_1 | dialogue:lm_folk_2 | dialogue:lm_folk_3 | dialogue:lm_guard | dialogue:lm_pim | dialogue:lm_salome | dialogue:lm_salome | dialogue:lm_stall | private:lent_market/hall_upper | private:lent_market/vault_front | private:lent_market/hall_vault | quest:sq_sand_source | quest:sq_sand_source,option:lm_bern/again/0 | dialogue:lm_pim | dialogue:lm_salome | option:lm_salome/greet/1 | object:lent_market/market_bell | object:lent_market/sift_furnace,
-lm_sift_known,이야기 깃발,구현 완료,node:lm_bern/told,,flag_effect:lent_market/lm_sift_known,,side side_fight
+lm_sift_known,이야기 깃발,구현 완료,node:lm_bern/told,,flag_effect:lent_market/lm_sift_known,,
 lm_sift_seen,대화 태그(살펴보기·자동 판정·주문),구현 완료,examine:lent_market/sift_tables | examine:lent_market/sift_tables,,option:lm_bern/greet/1 | option:lm_dariya/debt/2 | option:lm_rally_talk/start/1 | option:lm_salome/greet/1 | object:lent_market/market_bell | quest:sq_sand_source | quest:sq_sand_source,,
 lm_trick_gone,이야기 깃발,구현 완료,option:lm_salome/inform/0 | option:lm_salome/giveback/0 | spawn:lent_market/trick,,quest:sq_vault,spawn:lent_market/trick | spawn:lent_market/trick_knife_0 | spawn:lent_market/trick_knife_1,
 lm_uprising,이야기 깃발,구현 완료,node:lm_rally_talk/fight,,spawn:lent_market/salome_plaza | spawn:lent_market/rise_guard_0 | spawn:lent_market/rise_guard_1 | spawn:lent_market/rise_guard_2 | spawn:lent_market/rise_guard_3 | spawn:lent_market/rise_guard_4,dialogue:lm_arrive | dialogue:lm_rally_talk | option:lm_vello/greet/2 | option:lm_vello/greet/3 | option:lm_vello/greet/4 | spawn:lent_market/vasco | spawn:lent_market/salome | spawn:lent_market/folk_0 | spawn:lent_market/folk_1 | spawn:lent_market/folk_2 | spawn:lent_market/folk_3 | spawn:lent_market/stall_guild | spawn:lent_market/gate_guard_0 | spawn:lent_market/gate_guard_1 | spawn:lent_market/gate_guard_2,
 lm_vault_open,이야기 깃발,구현 완료,object:lent_market/glass_black | object:lent_market/glass_red | object:lent_market/glass_white,,flag_effect:lent_market/lm_vault_open | quest:sq_vault | quest:sq_vault,object:lent_market/glass_black | object:lent_market/glass_red | object:lent_market/glass_white,
 lm_yus_promise,이야기 깃발,켜지지만 읽는 곳 없음,option:lm_dariya/still/0,,,,
-love_bruna,이야기 깃발,구현 완료,node:bond_bruna_2/yes,,epilogue:love_bruna,,
-love_iren,이야기 깃발,구현 완료,node:bond_iren_2/yes,,epilogue:love_iren,,
-love_isern,이야기 깃발,구현 완료,node:bond_isern_2/yes,,epilogue:love_isern,,
-love_leonic,이야기 깃발,구현 완료,node:bond_leonic_2/yes,,epilogue:love_leonic,,
-love_orso,이야기 깃발,구현 완료,node:bond_orso_2/yes,,epilogue:love_orso,,
-love_sayra,이야기 깃발,구현 완료,node:bond_sayra_2/yes,,epilogue:love_sayra,,
-love_tis,이야기 깃발,구현 완료,node:bond_tis_2/yes,,epilogue:love_tis,,
-love_torvan,이야기 깃발,구현 완료,node:bond_torvan_2/yes,,epilogue:love_torvan,,
+love_bruna,이야기 깃발,구현 완료,node:bond_bruna_2/yes,,epilogue:love_bruna,,alt black dead fight king leave seat side side_fight talk x_erase x_rite x_walk
+love_iren,이야기 깃발,구현 완료,node:bond_iren_2/yes,,epilogue:love_iren,,dead leave
+love_isern,이야기 깃발,구현 완료,node:bond_isern_2/yes,,epilogue:love_isern,,fight king leave seat talk x_erase x_rite x_walk
+love_leonic,이야기 깃발,구현 완료,node:bond_leonic_2/yes,,epilogue:love_leonic,,alt x_rite
+love_orso,이야기 깃발,구현 완료,node:bond_orso_2/yes,,epilogue:love_orso,,black
+love_sayra,이야기 깃발,구현 완료,node:bond_sayra_2/yes,,epilogue:love_sayra,,alt king min seat side talk x_rite x_walk
+love_tis,이야기 깃발,구현 완료,node:bond_tis_2/yes,,epilogue:love_tis,,alt black side side_fight talk
+love_torvan,이야기 깃발,구현 완료,node:bond_torvan_2/yes,,epilogue:love_torvan,,alt black fight king leave seat side side_fight talk x_erase x_rite x_walk
 ma_book_seen,대화 태그(살펴보기·자동 판정·주문),켜지지만 읽는 곳 없음,examine:name_library/ma_book_look,,,,
 ma_call_balor,이야기 깃발,구현 완료,node:ma_eben/read_balor,,spawn:memory_arena/ma_balor,option:ma_eben/pick/6 | spawn:memory_arena/ma_eben,
-ma_call_black,이야기 깃발,구현 완료,node:ma_eben/read_black,,spawn:memory_arena/ma_black,option:ma_eben/pick/2 | spawn:memory_arena/ma_eben | flood:memory_arena/ma_mire_0 | flood:memory_arena/ma_mire_1 | flood:memory_arena/ma_mire_2,
+ma_call_black,이야기 깃발,구현 완료,node:ma_eben/read_black,,spawn:memory_arena/ma_black,option:ma_eben/pick/2 | spawn:memory_arena/ma_eben | flood:memory_arena/ma_mire_0 | flood:memory_arena/ma_mire_1 | flood:memory_arena/ma_mire_2,side side_fight
 ma_call_blue,이야기 깃발,구현 완료,node:ma_eben/read_blue,,spawn:memory_arena/ma_blue,option:ma_eben/pick/4 | spawn:memory_arena/ma_eben,
-ma_call_fire,이야기 깃발,구현 완료,node:ma_eben/read_fire,,spawn:memory_arena/ma_fire_a | spawn:memory_arena/ma_fire_b,option:ma_eben/pick/0 | spawn:memory_arena/ma_eben,
+ma_call_fire,이야기 깃발,구현 완료,node:ma_eben/read_fire,,spawn:memory_arena/ma_fire_a | spawn:memory_arena/ma_fire_b,option:ma_eben/pick/0 | spawn:memory_arena/ma_eben,side side_fight
 ma_call_green,이야기 깃발,구현 완료,node:ma_eben/read_green,,spawn:memory_arena/ma_green,option:ma_eben/pick/3 | spawn:memory_arena/ma_eben,
 ma_call_pit,이야기 깃발,구현 완료,node:ma_eben/read_pit,,spawn:memory_arena/ma_pit,option:ma_eben/pick/7 | spawn:memory_arena/ma_eben,
 ma_call_red,이야기 깃발,구현 완료,node:ma_eben/read_red,,spawn:memory_arena/ma_red,option:ma_eben/pick/5 | spawn:memory_arena/ma_eben | flood:memory_arena/ma_fire_0 | flood:memory_arena/ma_fire_1 | flood:memory_arena/ma_fire_2,
-ma_call_white,이야기 깃발,구현 완료,node:ma_eben/read_white,,spawn:memory_arena/ma_white,option:ma_eben/pick/1 | spawn:memory_arena/ma_eben | flood:memory_arena/ma_ice_0 | flood:memory_arena/ma_ice_1 | flood:memory_arena/ma_ice_2,
-ma_eben_met,이야기 깃발,구현 완료,node:ma_eben/greet,,dialogue:ma_eben | quest:sq_kings_victories | quest:sq_kings_victories,,
-ma_fire_done,이야기 깃발,구현 완료,flag_effect:memory_arena/dead_ma_fire_a | flag_effect:memory_arena/dead_ma_fire_b,,option:ma_eben/where/1 | option:ma_eben/again/1 | option:ma_eben/again2/1 | flag_effect:memory_arena/ma_fire_done | quest:sq_kings_victories,,
+ma_call_white,이야기 깃발,구현 완료,node:ma_eben/read_white,,spawn:memory_arena/ma_white,option:ma_eben/pick/1 | spawn:memory_arena/ma_eben | flood:memory_arena/ma_ice_0 | flood:memory_arena/ma_ice_1 | flood:memory_arena/ma_ice_2,side side_fight
+ma_eben_met,이야기 깃발,구현 완료,node:ma_eben/greet,,dialogue:ma_eben | quest:sq_kings_victories | quest:sq_kings_victories,,side side_fight
+ma_fire_done,이야기 깃발,구현 완료,flag_effect:memory_arena/dead_ma_fire_a | flag_effect:memory_arena/dead_ma_fire_b,,option:ma_eben/where/1 | option:ma_eben/again/1 | option:ma_eben/again2/1 | flag_effect:memory_arena/ma_fire_done | quest:sq_kings_victories,,side side_fight
 ma_left_blank,이야기 깃발,구현 완료,node:ma_eben/blank,,dialogue:ma_eben | quest:sq_kings_victories | epilogue:byroads/ma_book_open,option:ma_eben/where/0 | option:ma_eben/again/0 | option:ma_eben/again2/0,
 ma_told_balor,이야기 깃발,구현 완료,node:ma_eben/true_balor,,,option:ma_eben/where/7 | option:ma_eben/again/7 | option:ma_eben/again2/7,
 ma_told_black,이야기 깃발,구현 완료,node:ma_eben/true_black,,,option:ma_eben/where/3 | option:ma_eben/again/3 | option:ma_eben/again2/3,
 ma_told_blue,이야기 깃발,구현 완료,node:ma_eben/true_blue,,,option:ma_eben/where/5 | option:ma_eben/again/5 | option:ma_eben/again2/5,
-ma_told_fire,이야기 깃발,구현 완료,node:ma_eben/true_fire,,,option:ma_eben/where/1 | option:ma_eben/again/1 | option:ma_eben/again2/1,
+ma_told_fire,이야기 깃발,구현 완료,node:ma_eben/true_fire,,,option:ma_eben/where/1 | option:ma_eben/again/1 | option:ma_eben/again2/1,side side_fight
 ma_told_green,이야기 깃발,구현 완료,node:ma_eben/true_green,,,option:ma_eben/where/4 | option:ma_eben/again/4 | option:ma_eben/again2/4,
 ma_told_pit,이야기 깃발,구현 완료,node:ma_eben/true_pit,,option:ma_eben/where/0 | option:ma_eben/again/0 | option:ma_eben/again2/0,option:ma_eben/where/8 | option:ma_eben/again/8 | option:ma_eben/again2/8,
 ma_told_red,이야기 깃발,구현 완료,node:ma_eben/true_red,,,option:ma_eben/where/6 | option:ma_eben/again/6 | option:ma_eben/again2/6,
-ma_told_white,이야기 깃발,구현 완료,node:ma_eben/true_white,,,option:ma_eben/where/2 | option:ma_eben/again/2 | option:ma_eben/again2/2,
+ma_told_white,이야기 깃발,구현 완료,node:ma_eben/true_white,,,option:ma_eben/where/2 | option:ma_eben/again/2 | option:ma_eben/again2/2,side side_fight
 ma_why,이야기 깃발,구현 완료,node:ma_eben/why,,,option:ma_eben/true_fire/1 | option:ma_eben/true_white/1 | option:ma_eben/true_black/1 | option:ma_eben/true_green/1 | option:ma_eben/true_blue/1 | option:ma_eben/true_red/1 | option:ma_eben/true_balor/1 | option:ma_eben/true_pit/1,
-ma_won_3,이야기 깃발,구현 완료,flag_effect:memory_arena/dead_ma_white | flag_effect:memory_arena/dead_ma_black | flag_effect:memory_arena/dead_ma_green | flag_effect:memory_arena/dead_ma_blue | flag_effect:memory_arena/dead_ma_red | flag_effect:memory_arena/dead_ma_balor | flag_effect:memory_arena/dead_ma_pit | flag_effect:memory_arena/ma_fire_done,,option:ma_eben/pick/4 | option:ma_eben/pick/5,,
+ma_won_3,이야기 깃발,구현 완료,flag_effect:memory_arena/dead_ma_white | flag_effect:memory_arena/dead_ma_black | flag_effect:memory_arena/dead_ma_green | flag_effect:memory_arena/dead_ma_blue | flag_effect:memory_arena/dead_ma_red | flag_effect:memory_arena/dead_ma_balor | flag_effect:memory_arena/dead_ma_pit | flag_effect:memory_arena/ma_fire_done,,option:ma_eben/pick/4 | option:ma_eben/pick/5,,side side_fight
 ma_won_5,이야기 깃발,구현 완료,flag_effect:memory_arena/dead_ma_white | flag_effect:memory_arena/dead_ma_black | flag_effect:memory_arena/dead_ma_green | flag_effect:memory_arena/dead_ma_blue | flag_effect:memory_arena/dead_ma_red | flag_effect:memory_arena/dead_ma_balor | flag_effect:memory_arena/dead_ma_pit | flag_effect:memory_arena/ma_fire_done,,option:ma_eben/pick/6 | option:ma_eben/pick/7,,
 ma_won_8,이야기 깃발,구현 완료,flag_effect:memory_arena/dead_ma_white | flag_effect:memory_arena/dead_ma_black | flag_effect:memory_arena/dead_ma_green | flag_effect:memory_arena/dead_ma_blue | flag_effect:memory_arena/dead_ma_red | flag_effect:memory_arena/dead_ma_balor | flag_effect:memory_arena/dead_ma_pit | flag_effect:memory_arena/ma_fire_done,,option:ma_eben/where/0 | option:ma_eben/again/0 | option:ma_eben/again2/0 | quest:sq_kings_victories,option:ma_eben/where/9 | option:ma_eben/again/9 | option:ma_eben/again2/9,
 ma_wrote,이야기 깃발,구현 완료,node:ma_eben/wrote,,quest:sq_kings_victories | epilogue:byroads/ma_book_closed,option:ma_eben/where/0 | option:ma_eben/again/0 | option:ma_eben/again2/0 | spawn:memory_arena/ma_eben | epilogue:byroads/ma_book_open,
 march_gift,이야기 깃발,구현 완료,option:st_last_march_square/all/0,,,option:st_last_march_square/all/0,
-march_lamp_1,이야기 깃발,읽지만 켜는 곳 없음,,,figure:calledan/march_fig_1 | flag_effect:calledan/march_lamp_1 | scenery:calledan/mood3,,
-march_lamp_2,이야기 깃발,읽지만 켜는 곳 없음,,,figure:calledan/march_fig_2 | flag_effect:calledan/march_lamp_2 | scenery:calledan/mood4,,
-march_lamp_3,이야기 깃발,읽지만 켜는 곳 없음,,,figure:calledan/march_fig_3 | flag_effect:calledan/march_lamp_3 | scenery:calledan/mood5,,
-march_lamp_4,이야기 깃발,읽지만 켜는 곳 없음,,,figure:calledan/march_fig_4 | flag_effect:calledan/march_lamp_4 | scenery:calledan/mood6,,
-march_lamp_5,이야기 깃발,읽지만 켜는 곳 없음,,,figure:calledan/march_fig_5 | flag_effect:calledan/march_lamp_5 | scenery:calledan/mood7,,
-march_lamp_6,이야기 깃발,읽지만 켜는 곳 없음,,,option:st_last_march_square/greet/0 | figure:calledan/march_fig_6 | flag_effect:calledan/march_lamp_6 | scenery:calledan/mood8,option:st_last_march_square/greet/1,
+march_lamp_1,이야기 깃발,읽지만 켜는 곳 없음,,,figure:calledan/march_fig_1 | flag_effect:calledan/march_lamp_1 | scenery:calledan/mood3,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+march_lamp_2,이야기 깃발,읽지만 켜는 곳 없음,,,figure:calledan/march_fig_2 | flag_effect:calledan/march_lamp_2 | scenery:calledan/mood4,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+march_lamp_3,이야기 깃발,읽지만 켜는 곳 없음,,,figure:calledan/march_fig_3 | flag_effect:calledan/march_lamp_3 | scenery:calledan/mood5,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+march_lamp_4,이야기 깃발,읽지만 켜는 곳 없음,,,figure:calledan/march_fig_4 | flag_effect:calledan/march_lamp_4 | scenery:calledan/mood6,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+march_lamp_5,이야기 깃발,읽지만 켜는 곳 없음,,,figure:calledan/march_fig_5 | flag_effect:calledan/march_lamp_5 | scenery:calledan/mood7,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+march_lamp_6,이야기 깃발,읽지만 켜는 곳 없음,,,option:st_last_march_square/greet/0 | figure:calledan/march_fig_6 | flag_effect:calledan/march_lamp_6 | scenery:calledan/mood8,option:st_last_march_square/greet/1,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 maren_freed,이야기 깃발,구현 완료,node:isern_maren/reversed | node:isern_maren/fled,,quest:cq_isern,spawn:gnomon/maren,leave x_rite
 maren_met,이야기 깃발,구현 완료,node:isern_maren/greet,,quest:cq_isern,,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
 mark_ash_fallen,이야기 깃발,구현 완료,node:vesperon_last/q3_ash,,quest:mq_gnomon | epilogue:last/ash,,
@@ -958,56 +958,56 @@ night_anchor_orso,이야기 깃발,구현 완료,node:night_anchor/orso,,,option
 night_anchor_sayra,이야기 깃발,구현 완료,node:night_anchor/sayra,,,option:night_anchor/greet/6,
 night_anchor_tis,이야기 깃발,구현 완료,node:night_anchor/tis,,,option:night_anchor/greet/1,
 night_anchor_torvan,이야기 깃발,구현 완료,node:night_anchor/torvan,,,option:night_anchor/greet/0,
-night_border,이야기 깃발,구현 완료,node:night_border/sleep,,,dialogue:night_border,
-night_border_bruna,이야기 깃발,구현 완료,node:night_border/bruna,,,option:night_border/greet/3,
-night_border_iren,이야기 깃발,구현 완료,node:night_border/iren,,,option:night_border/greet/5,
-night_border_isern,이야기 깃발,구현 완료,node:night_border/isern,,,option:night_border/greet/2,
-night_border_leonic,이야기 깃발,구현 완료,node:night_border/leonic,,,option:night_border/greet/4,
-night_border_orso,이야기 깃발,구현 완료,node:night_border/orso,,,option:night_border/greet/7,
-night_border_sayra,이야기 깃발,구현 완료,node:night_border/sayra,,,option:night_border/greet/6,
-night_border_tis,이야기 깃발,구현 완료,node:night_border/tis,,,option:night_border/greet/1,
-night_border_torvan,이야기 깃발,구현 완료,node:night_border/torvan,,,option:night_border/greet/0,
+night_border,이야기 깃발,구현 완료,node:night_border/sleep,,,dialogue:night_border,alt black dead fight king leave min min_fight seat side side_fight talk x_erase x_rite x_walk
+night_border_bruna,이야기 깃발,구현 완료,node:night_border/bruna,,,option:night_border/greet/3,alt black dead fight king seat talk x_erase x_rite x_walk
+night_border_iren,이야기 깃발,구현 완료,node:night_border/iren,,,option:night_border/greet/5,dead leave
+night_border_isern,이야기 깃발,구현 완료,node:night_border/isern,,,option:night_border/greet/2,alt black fight king leave seat talk x_erase x_rite x_walk
+night_border_leonic,이야기 깃발,구현 완료,node:night_border/leonic,,,option:night_border/greet/4,alt black dead fight king leave seat talk x_erase x_rite x_walk
+night_border_orso,이야기 깃발,구현 완료,node:night_border/orso,,,option:night_border/greet/7,black
+night_border_sayra,이야기 깃발,구현 완료,node:night_border/sayra,,,option:night_border/greet/6,alt king seat talk x_rite x_walk
+night_border_tis,이야기 깃발,구현 완료,node:night_border/tis,,,option:night_border/greet/1,alt black dead fight king seat talk x_erase x_rite x_walk
+night_border_torvan,이야기 깃발,구현 완료,node:night_border/torvan,,,option:night_border/greet/0,alt black fight king seat talk x_erase x_rite x_walk
 night_bruna,이야기 깃발,구현 완료,node:camp_last_night/bruna_1 | node:camp_last_night/bruna_2 | node:camp_last_night/bruna_3 | node:camp_last_night/bruna_love,,,option:camp_last_night/greet/3,alt black dead fight king seat x_rite
-night_iren,이야기 깃발,구현 완료,node:camp_last_night/iren_1 | node:camp_last_night/iren_2 | node:camp_last_night/iren_3 | node:camp_last_night/iren_love,,,option:camp_last_night/greet/5,dead leave
+night_iren,이야기 깃발,구현 완료,node:camp_last_night/iren_1 | node:camp_last_night/iren_2 | node:camp_last_night/iren_3 | node:camp_last_night/iren_love,,,option:camp_last_night/greet/5,dead
 night_isern,이야기 깃발,구현 완료,node:camp_last_night/isern_1 | node:camp_last_night/isern_2 | node:camp_last_night/isern_3 | node:camp_last_night/isern_love,,,option:camp_last_night/greet/2,fight king seat talk x_erase x_rite x_walk
 night_leonic,이야기 깃발,구현 완료,node:camp_last_night/leonic_1 | node:camp_last_night/leonic_2 | node:camp_last_night/leonic_3 | node:camp_last_night/leonic_love,,,option:camp_last_night/greet/4,alt
 night_orso,이야기 깃발,구현 완료,node:camp_last_night/orso_1 | node:camp_last_night/orso_2 | node:camp_last_night/orso_3 | node:camp_last_night/orso_love,,,option:camp_last_night/greet/7,black
 night_sayra,이야기 깃발,구현 완료,node:camp_last_night/sayra_1 | node:camp_last_night/sayra_2 | node:camp_last_night/sayra_3 | node:camp_last_night/sayra_love,,,option:camp_last_night/greet/6,x_walk
 night_tis,이야기 깃발,구현 완료,node:camp_last_night/tis_1 | node:camp_last_night/tis_2 | node:camp_last_night/tis_3 | node:camp_last_night/tis_love,,,option:camp_last_night/greet/1,alt black talk x_erase
-night_tithe,이야기 깃발,구현 완료,node:night_tithe/sleep,,,dialogue:night_tithe,
-night_tithe_bruna,이야기 깃발,구현 완료,node:night_tithe/bruna,,,option:night_tithe/greet/3,
-night_tithe_iren,이야기 깃발,구현 완료,node:night_tithe/iren,,,option:night_tithe/greet/5,
-night_tithe_isern,이야기 깃발,구현 완료,node:night_tithe/isern,,,option:night_tithe/greet/2,
-night_tithe_leonic,이야기 깃발,구현 완료,node:night_tithe/leonic,,,option:night_tithe/greet/4,
-night_tithe_orso,이야기 깃발,구현 완료,node:night_tithe/orso,,,option:night_tithe/greet/7,
-night_tithe_sayra,이야기 깃발,구현 완료,node:night_tithe/sayra,,,option:night_tithe/greet/6,
-night_tithe_tis,이야기 깃발,구현 완료,node:night_tithe/tis,,,option:night_tithe/greet/1,
-night_tithe_torvan,이야기 깃발,구현 완료,node:night_tithe/torvan,,,option:night_tithe/greet/0,
+night_tithe,이야기 깃발,구현 완료,node:night_tithe/sleep,,,dialogue:night_tithe,alt black dead fight king leave seat side side_fight talk x_erase x_rite x_walk
+night_tithe_bruna,이야기 깃발,구현 완료,node:night_tithe/bruna,,,option:night_tithe/greet/3,alt black dead fight king leave seat talk x_erase x_rite x_walk
+night_tithe_iren,이야기 깃발,구현 완료,node:night_tithe/iren,,,option:night_tithe/greet/5,dead leave
+night_tithe_isern,이야기 깃발,구현 완료,node:night_tithe/isern,,,option:night_tithe/greet/2,alt black fight king leave seat talk x_erase x_rite x_walk
+night_tithe_leonic,이야기 깃발,구현 완료,node:night_tithe/leonic,,,option:night_tithe/greet/4,alt black dead fight king leave seat talk x_erase x_rite x_walk
+night_tithe_orso,이야기 깃발,구현 완료,node:night_tithe/orso,,,option:night_tithe/greet/7,black
+night_tithe_sayra,이야기 깃발,구현 완료,node:night_tithe/sayra,,,option:night_tithe/greet/6,alt king seat talk x_rite x_walk
+night_tithe_tis,이야기 깃발,구현 완료,node:night_tithe/tis,,,option:night_tithe/greet/1,alt black dead fight king leave seat talk x_erase x_rite x_walk
+night_tithe_torvan,이야기 깃발,구현 완료,node:night_tithe/torvan,,,option:night_tithe/greet/0,alt black fight king leave seat talk x_erase x_rite x_walk
 night_torvan,이야기 깃발,구현 완료,node:camp_last_night/torvan_1 | node:camp_last_night/torvan_2 | node:camp_last_night/torvan_3 | node:camp_last_night/torvan_love,,,option:camp_last_night/greet/0,fight king seat talk x_erase x_rite
-nl_audit_hint,이야기 깃발,구현 완료,node:nl_sissera/error,,,option:nl_sissera/again/2,
-nl_belic_met,이야기 깃발,구현 완료,node:nl_belic/greet | node:nl_belic/robbed,,dialogue:nl_belic | quest:sq_name_loans | quest:sq_name_loans | epilogue:byroads/nl_foreclosed,,
-nl_belic_plan,이야기 깃발,켜지지만 읽는 곳 없음,node:nl_belic/then,,,,
+nl_audit_hint,이야기 깃발,구현 완료,node:nl_sissera/error,,,option:nl_sissera/again/2,side
+nl_belic_met,이야기 깃발,구현 완료,node:nl_belic/greet | node:nl_belic/robbed,,dialogue:nl_belic | quest:sq_name_loans | quest:sq_name_loans | epilogue:byroads/nl_foreclosed,,side side_fight
+nl_belic_plan,이야기 깃발,켜지지만 읽는 곳 없음,node:nl_belic/then,,,,side side_fight
 nl_belic_scared,이야기 깃발,구현 완료,node:nl_belic/void,,option:nl_sissera/greet/2 | option:nl_sissera/again/1,option:nl_belic/again/1,
-nl_bookmark,이야기 깃발,구현 완료,node:nl_golem/after,,dialogue:nl_golem | epilogue:byroads/nl_patron,,
+nl_bookmark,이야기 깃발,구현 완료,node:nl_golem/after,,dialogue:nl_golem | epilogue:byroads/nl_patron,,side
 nl_bribed,이야기 깃발,구현 완료,node:nl_belic/bribe,,quest:sq_name_loans,option:nl_sissera/greet/2 | option:nl_sissera/again/1,
 nl_card,대화 태그(살펴보기·자동 판정·주문),구현 완료,examine:name_library/nl_cards,,option:nl_golem/names/0 | option:nl_golem/book/0,,
 nl_clause,대화 태그(살펴보기·자동 판정·주문),구현 완료,examine:name_library/nl_contract,,option:nl_belic/then/1 | option:nl_belic/stop/0 | option:nl_belic/again/1 | option:nl_sissera/greet/1 | option:nl_sissera/audit/1 | option:nl_sissera/error/0 | option:nl_sissera/bribe/0 | option:nl_sissera/again/0 | quest:sq_name_loans | quest:sq_name_loans,,
 nl_cornel_free,이야기 깃발,구현 완료,node:nl_cornel/free,,dialogue:nl_cornel | quest:sq_two_blanks,,
-nl_cornel_met,이야기 깃발,구현 완료,node:nl_cornel/greet | node:nl_cornel/choose,,dialogue:nl_cornel | quest:sq_two_blanks | quest:sq_two_blanks,,
-nl_cornel_named,이야기 깃발,구현 완료,node:nl_cornel/take,,dialogue:nl_cornel | quest:sq_two_blanks | epilogue:byroads/nl_verdict,,
-nl_cornel_told,이야기 깃발,구현 완료,node:nl_cornel/what2,,quest:sq_two_blanks,option:nl_cornel/again/0,
-nl_evicted,이야기 깃발,구현 완료,node:nl_belic/flee | node:nl_golem/evict,,dialogue:nl_golem | object:name_library/nl_vault_bar | quest:sq_name_loans | quest:sq_name_loans,option:nl_sissera/again/0 | option:nl_sissera/again/1 | spawn:name_library/nl_belic | quest:sq_name_loans | epilogue:byroads/nl_foreclosed,
-nl_golem_met,이야기 깃발,구현 완료,node:nl_golem/greet,,dialogue:nl_golem,,
+nl_cornel_met,이야기 깃발,구현 완료,node:nl_cornel/greet | node:nl_cornel/choose,,dialogue:nl_cornel | quest:sq_two_blanks | quest:sq_two_blanks,,side side_fight
+nl_cornel_named,이야기 깃발,구현 완료,node:nl_cornel/take,,dialogue:nl_cornel | quest:sq_two_blanks | epilogue:byroads/nl_verdict,,side side_fight
+nl_cornel_told,이야기 깃발,구현 완료,node:nl_cornel/what2,,quest:sq_two_blanks,option:nl_cornel/again/0,side side_fight
+nl_evicted,이야기 깃발,구현 완료,node:nl_belic/flee | node:nl_golem/evict,,dialogue:nl_golem | object:name_library/nl_vault_bar | quest:sq_name_loans | quest:sq_name_loans,option:nl_sissera/again/0 | option:nl_sissera/again/1 | spawn:name_library/nl_belic | quest:sq_name_loans | epilogue:byroads/nl_foreclosed,side
+nl_golem_met,이야기 깃발,구현 완료,node:nl_golem/greet,,dialogue:nl_golem,,side side_fight
 nl_hint_book,이야기 깃발,켜지지만 읽는 곳 없음,node:nl_golem/upstairs,,,,
 nl_margin,대화 태그(살펴보기·자동 판정·주문),구현 완료,examine:name_library/nl_margin,,option:nl_golem/names/1 | option:nl_golem/card/0 | option:nl_golem/again/1 | quest:sq_name_loans,,
-nl_marthe_met,이야기 깃발,구현 완료,node:nl_marthe/greet | node:nl_marthe/named,,dialogue:nl_marthe | quest:sq_name_loans | quest:sq_name_loans,,
-nl_marthe_named,이야기 깃발,구현 완료,node:nl_marthe/called,,dialogue:nl_marthe | epilogue:byroads/nl_supper,,
-nl_names_free,이야기 깃발,구현 완료,object:name_library/nl_jars,,dialogue:nl_belic | dialogue:nl_cornel | dialogue:nl_marthe | dialogue:nl_sissera | spawn:name_library/nl_marthe_named | quest:sq_name_loans | quest:sq_name_loans | quest:sq_name_loans | quest:sq_name_loans | epilogue:byroads/nl_supper,option:nl_sissera/greet/1 | option:nl_sissera/greet/2 | option:nl_sissera/audit/1 | option:nl_sissera/error/0 | option:nl_sissera/again/0 | option:nl_sissera/again/1 | spawn:name_library/nl_marthe | spawn:name_library/nl_unpaid_0 | spawn:name_library/nl_unpaid_1 | spawn:name_library/nl_unpaid_2 | figure:name_library/nl_waiting_0 | figure:name_library/nl_waiting_1 | figure:name_library/nl_waiting_2 | figure:name_library/nl_waiting_3 | quest:sq_name_loans | epilogue:byroads/nl_foreclosed,
-nl_promised,이야기 깃발,켜지지만 읽는 곳 없음,node:nl_marthe/promise,,,,
+nl_marthe_met,이야기 깃발,구현 완료,node:nl_marthe/greet | node:nl_marthe/named,,dialogue:nl_marthe | quest:sq_name_loans | quest:sq_name_loans,,side side_fight
+nl_marthe_named,이야기 깃발,구현 완료,node:nl_marthe/called,,dialogue:nl_marthe | epilogue:byroads/nl_supper,,side side_fight
+nl_names_free,이야기 깃발,구현 완료,object:name_library/nl_jars,,dialogue:nl_belic | dialogue:nl_cornel | dialogue:nl_marthe | dialogue:nl_sissera | spawn:name_library/nl_marthe_named | quest:sq_name_loans | quest:sq_name_loans | quest:sq_name_loans | quest:sq_name_loans | epilogue:byroads/nl_supper,option:nl_sissera/greet/1 | option:nl_sissera/greet/2 | option:nl_sissera/audit/1 | option:nl_sissera/error/0 | option:nl_sissera/again/0 | option:nl_sissera/again/1 | spawn:name_library/nl_marthe | spawn:name_library/nl_unpaid_0 | spawn:name_library/nl_unpaid_1 | spawn:name_library/nl_unpaid_2 | figure:name_library/nl_waiting_0 | figure:name_library/nl_waiting_1 | figure:name_library/nl_waiting_2 | figure:name_library/nl_waiting_3 | quest:sq_name_loans | epilogue:byroads/nl_foreclosed,side side_fight
+nl_promised,이야기 깃발,켜지지만 읽는 곳 없음,node:nl_marthe/promise,,,,side side_fight
 nl_repaid,이야기 깃발,구현 완료,node:nl_belic/repay,,,option:nl_belic/again/3,
 nl_rules,대화 태그(살펴보기·자동 판정·주문),켜지지만 읽는 곳 없음,examine:name_library/nl_rules,,,,
 nl_signed,이야기 깃발,구현 완료,node:nl_belic/sign,,option:nl_belic/again/3,option:nl_belic/loan/0 | option:nl_belic/again/2,
-nl_sissera_met,이야기 깃발,구현 완료,node:nl_sissera/greet,,dialogue:nl_sissera,,
+nl_sissera_met,이야기 깃발,구현 완료,node:nl_sissera/greet,,dialogue:nl_sissera,,side
 nl_track_seen,대화 태그(살펴보기·자동 판정·주문),켜지지만 읽는 곳 없음,examine:calledan/library_stair_look,,,,
 nl_void,이야기 깃발,구현 완료,node:nl_sissera/void2,,dialogue:nl_sissera | object:name_library/nl_vault_bar | quest:sq_name_loans | quest:sq_name_loans,option:nl_golem/names/1 | option:nl_golem/card/0 | option:nl_golem/again/1 | spawn:name_library/nl_belic | quest:sq_name_loans | epilogue:byroads/nl_foreclosed,
 ob_dome_open,이야기 깃발,구현 완료,object:old_observatory/sun_lens,,scenery:old_observatory/mover2_dome_open_w | scenery:old_observatory/mover4_dome_open_e | scenery:old_observatory/mover5_dome_beam | scenery:old_observatory/mover13_top_beam | cutscene:observatory_dome,scenery:old_observatory/mover1_dome_w | scenery:old_observatory/mover3_dome_e,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
@@ -1066,7 +1066,7 @@ osrel_withdrew,이야기 깃발,켜지지만 읽는 곳 없음,node:osrel/yield,
 per_in_camp,이야기 깃발,구현 완료,node:per_arrives/tis | node:per_arrives/rest,,option:camp_tis_act2/greet/2,spawn:amber_fields/per_neighbor,alt black talk x_erase
 player_erased_endings,이야기 깃발,구현 완료,node:last_bell/erase,,epilogue:world/player_endless | epilogue:iren/iren_4,,x_erase
 player_kept_endings,이야기 깃발,구현 완료,node:last_bell/keep,,epilogue:world/player_night,,black seat
-qb_asked,이야기 깃발,구현 완료,node:sq_gren/bowl | node:sq_gren/ask,,dialogue:sq_gren | quest:sq_quiet_bells | quest:sq_quiet_bells,,
+qb_asked,이야기 깃발,구현 완료,node:sq_gren/bowl | node:sq_gren/ask,,dialogue:sq_gren | quest:sq_quiet_bells | quest:sq_quiet_bells,,side side_fight
 qb_done,이야기 깃발,구현 완료,node:sq_gren/gift,,dialogue:sq_gren | quest:sq_quiet_bells,,
 qb_hint,이야기 깃발,구현 완료,node:sq_gren/bowl,,quest:sq_quiet_bells,,
 qb_right,이야기 깃발,구현 완료,object:drowned_bells/supper_bell_d | object:drowned_bells/supper_bell_c | object:drowned_bells/supper_bell_b | object:drowned_bells/supper_bell_a,,dialogue:sq_gren | quest:sq_quiet_bells,,
@@ -1085,7 +1085,7 @@ rr_house_done,이야기 깃발,구현 완료,spawn:amber_fields/rr_house_0,,,spa
 rw_choice,이야기 깃발,구현 완료,node:sq_odette/duncan,,option:sq_duncan/again/1,,
 rw_given,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_odette/sealed | node:sq_odette/confess | node:sq_odette/liebox | node:sq_odette/sold,,,,
 rw_know,이야기 깃발,구현 완료,node:sq_odette/gave,,,option:sq_odette/after/0,
-rw_met,이야기 깃발,구현 완료,node:sq_odette/greet,,option:sq_feren/years/0,,
+rw_met,이야기 깃발,구현 완료,node:sq_odette/greet,,option:sq_feren/years/0,,side side_fight
 rw_own,이야기 깃발,구현 완료,node:sq_odette/own,,option:sq_feren/ring/1,option:sq_feren/say/0 | option:sq_feren/ring/2,
 rw_sent,이야기 깃발,구현 완료,node:sq_odette/duncan | node:sq_odette/yes | node:sq_odette/own | node:sq_odette/told | node:sq_odette/pay | node:sq_odette/sold,,option:sq_feren/say/0 | dialogue:sq_odette | quest:sq_do_not_open,,
 rw_shut,이야기 깃발,구현 완료,node:sq_odette/nothing | node:sq_odette/lost,,dialogue:sq_odette | quest:sq_do_not_open,,
@@ -1107,10 +1107,10 @@ sayra_let_go_revealed,이야기 깃발,구현 완료,node:sayra_gate/know,,dialo
 sayra_lowered_bow,이야기 깃발,구현 완료,node:sayra_last/lower,,quest:cq_sayra,,
 sayra_marok_accepts,이야기 깃발,구현 완료,node:marok_camp/accepts,,dialogue:bond_sayra_3 | dialogue:bond_sayra_3 | option:camp_sayra_act2/greet/5 | quest:cq_sayra | epilogue:sayra/sayra_4,option:marok_camp/greet/4,
 sayra_met,이야기 깃발,켜지지만 읽는 곳 없음,node:ashcloak_ambush/greet | node:recruit_sayra/greet,,,,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
-sayra_recognized_torvan,이야기 깃발,구현 완료,node:camp_sayra_act1/torvan,,quest:cq_sayra,,king seat talk x_rite x_walk
+sayra_recognized_torvan,이야기 깃발,구현 완료,node:camp_sayra_act1/torvan,,quest:cq_sayra,,
 sayra_recruited,이야기 깃발,구현 완료,node:recruit_sayra/join,,quest:cq_sayra | quest:cq_sayra | epilogue:sayra,,alt king min seat side talk x_rite x_walk
-sayra_secret_kept,이야기 깃발,구현 완료,node:camp_sayra_act1/kept,,quest:cq_sayra,,alt king seat talk x_rite x_walk
-sayra_told_origin,이야기 깃발,구현 완료,node:camp_sayra_act1/origin,,option:camp_sayra_act1/greet/3 | quest:cq_sayra,,alt king seat talk x_rite x_walk
+sayra_secret_kept,이야기 깃발,구현 완료,node:camp_sayra_act1/kept,,quest:cq_sayra,,
+sayra_told_origin,이야기 깃발,구현 완료,node:camp_sayra_act1/origin,,option:camp_sayra_act1/greet/3 | quest:cq_sayra,,
 sayra_took_oath,이야기 깃발,구현 완료,node:camp_sayra_act3/oath,,dialogue:camp_sayra_act3 | dialogue:sayra_last | quest:cq_sayra | quest:cq_sayra | quest:cq_sayra,,alt king min seat side talk x_rite x_walk
 sayra_walked_out,이야기 깃발,구현 완료,node:clash_sayra_bruna/goes | node:favor_sayra/last_0 | node:favor_sayra/last_1,,epilogue:sayra/sayra_walked,epilogue:love_sayra,
 sayra_will_tell,이야기 깃발,구현 완료,node:camp_sayra_act1/will_tell,,option:marok_camp/sayra/0 | quest:cq_sayra,,
@@ -1139,8 +1139,8 @@ seen_db_hagen,한 번 열린 대화,구현 완료,dialogue:db_hagen,,,,side side
 seen_debt_collector,한 번 열린 대화,구현 완료,dialogue:debt_collector,,,,black
 seen_gw_mother,한 번 열린 대화,구현 완료,dialogue:gw_mother,,,,side side_fight
 seen_iren_convoy,한 번 열린 대화,구현 완료,dialogue:iren_convoy,,,,dead leave
-seen_iren_hospice,한 번 열린 대화,구현 완료,dialogue:iren_hospice,,,,alt black dead king leave seat solo talk x_rite x_walk
-seen_iren_last,한 번 열린 대화,구현 완료,dialogue:iren_last,,,,dead leave
+seen_iren_hospice,한 번 열린 대화,구현 완료,dialogue:iren_hospice,,,,alt black dead king seat solo talk x_rite x_walk
+seen_iren_last,한 번 열린 대화,구현 완료,dialogue:iren_last,,,,dead
 seen_iren_shelter_guard,한 번 열린 대화,구현 완료,dialogue:iren_shelter_guard,,,,alt black fight king seat solo talk x_erase x_rite x_walk
 seen_isern_letter,한 번 열린 대화,구현 완료,dialogue:isern_letter,,,,fight king leave seat talk x_erase x_rite x_walk
 seen_isern_maren,한 번 열린 대화,구현 완료,dialogue:isern_maren,,,,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
@@ -1167,18 +1167,18 @@ seen_sd_wake,한 번 열린 대화,구현 완료,dialogue:sd_wake,,,,
 seen_shelter_threshold,한 번 열린 대화,구현 완료,dialogue:shelter_threshold,,,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 seen_sky_sinks,한 번 열린 대화,구현 완료,dialogue:sky_sinks,,,,alt black dead fight king leave seat solo talk x_erase x_walk
 seen_spare_anchor,한 번 열린 대화,구현 완료,dialogue:spare_anchor,,,,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
-seen_sq_winny_home,한 번 열린 대화,구현 완료,dialogue:sq_winny_home,,,,
+seen_sq_winny_home,한 번 열린 대화,구현 완료,dialogue:sq_winny_home,,,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 seen_sw_captain,한 번 열린 대화,구현 완료,dialogue:sw_captain,,,,
 seen_sw_warden,한 번 열린 대화,구현 완료,dialogue:sw_warden,,,,side side_fight
-seen_tc_revolt,한 번 열린 대화,구현 완료,dialogue:tc_revolt,,,,
+seen_tc_revolt,한 번 열린 대화,구현 완료,dialogue:tc_revolt,,,,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
 seen_tc_tis_exit,한 번 열린 대화,구현 완료,dialogue:tc_tis_exit,,,,alt black dead fight king leave seat talk x_erase x_rite x_walk
 seen_tithe_night,한 번 열린 대화,구현 완료,dialogue:tithe_night,,,,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
 seen_torvan_faces,한 번 열린 대화,구현 완료,dialogue:torvan_faces,,,,fight king seat talk x_erase x_rite
-seen_trial_stair,한 번 열린 대화,구현 완료,dialogue:trial_stair,,,,
+seen_trial_stair,한 번 열린 대화,구현 완료,dialogue:trial_stair,,,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 serei_believes,대화 태그(살펴보기·자동 판정·주문),구현 완료,node:abbess_serei/greet,,option:abbess_serei/greet/5,,
 serei_forgot_prayer,이야기 깃발,구현 완료,node:abbess_serei/tl_prayer,,option:abbess_serei/shelter/10,,
 serei_met_bruna,이야기 깃발,구현 완료,node:abbess_serei/bruna,,option:camp_bruna_act2/greet/4 | spawn:olune_sanctum/serei,,
-serei_second_plate,이야기 깃발,켜지지만 읽는 곳 없음,node:house_cook/abbess,,,,x_erase x_rite x_walk
+serei_second_plate,이야기 깃발,켜지지만 읽는 곳 없음,node:house_cook/abbess,,,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 serei_went_down,이야기 깃발,구현 완료,node:abbess_serei/go_down | node:shelter_threshold/steps,,dialogue:abbess_serei | option:orel_letters/greet/0 | spawn:house_of_evening/serei_below | private:house_of_evening/cloister | private:house_of_evening/chapel | private:house_of_evening/abbess_hall | private:house_of_evening/dormitory,option:orel_letters/greet/1 | dialogue:shelter_threshold | spawn:house_of_evening/serei,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 seventh_anchor_cut,이야기 깃발,구현 완료,node:seventh_anchor/cut | spawn:seventh_gate/kas,,option:calledan_factions/greet/1 | dialogue:gd_ruo | dialogue:hp_dorrin | option:marok_camp/greet/7 | dialogue:sayra_gate | dialogue:sky_sinks | dialogue:torvan_rine | dialogue:torvan_rine | option:torvan_rine/greet/0 | examine:calledan/tower_shut | spawn:seventh_gate/awake_0 | spawn:seventh_gate/awake_1 | spawn:seventh_gate/awake_2 | spawn:seventh_gate/awake_3 | figure:seventh_gate/rine_awake | figure:seventh_gate/sleeper_0 | figure:seventh_gate/sleeper_1 | figure:seventh_gate/sleeper_2 | figure:seventh_gate/kas_rest | scenery:seventh_gate/mood0 | scenery:seventh_gate/mover4_weight_down_w | scenery:seventh_gate/mover9_weight_down_e | scenery:seventh_gate/mover13_heap_a | scenery:seventh_gate/mover14_heap_b | cutscene:seventh_falls | quest:mq_seven_anchors | quest:mq_seven_anchors | epilogue:regions/gate_village | bell:bell_4 | bell:bell_4 | deed:d_seventh_anchor_cut,option:calledan_factions/greet/0 | dialogue:torvan_faces | spawn:calledan/teven | figure:calledan/teven_beam | spawn:seventh_gate/square_wraith_0 | spawn:seventh_gate/square_wraith_1 | spawn:seventh_gate/square_wraith_2 | spawn:seventh_gate/square_wraith_3 | spawn:seventh_gate/square_wraith_4 | spawn:seventh_gate/torvan_waiting | spawn:seventh_gate/kas | figure:seventh_gate/rine | figure:seventh_gate/runner_0 | figure:seventh_gate/runner_1 | figure:seventh_gate/runner_2 | figure:seventh_gate/runner_3 | figure:seventh_gate/mother | figure:seventh_gate/carter | figure:seventh_gate/baker | figure:seventh_gate/clothseller | figure:seventh_gate/guard_w | figure:seventh_gate/guard_e | figure:seventh_gate/gd_still_mira | figure:seventh_gate/gd_still_osk | figure:seventh_gate/gd_still_ruo | figure:seventh_gate/gd_still_jon | figure:seventh_gate/gd_still_nella | figure:seventh_gate/gd_still_dell | figure:seventh_gate/gd_still_teo | figure:seventh_gate/kas_beam | examine:seventh_gate/rine_frozen | examine:seventh_gate/gd_look_mira | examine:seventh_gate/gd_look_osk | examine:seventh_gate/gd_look_ruo | examine:seventh_gate/gd_look_jon | examine:seventh_gate/gd_look_nella | examine:seventh_gate/gd_look_dell | examine:seventh_gate/gd_look_teo | examine:seventh_gate/anchor_sun | scenery:seventh_gate/mood1 | scenery:seventh_gate/mover2_weight_w | scenery:seventh_gate/mover3_weight_chain_w | scenery:seventh_gate/mover7_weight_e | scenery:seventh_gate/mover8_weight_chain_e | scenery:seventh_gate/mover12_chain_square | cutscene:seventh_rine,alt black dead fight king leave seat solo talk x_erase x_walk
 seventh_anchor_kept,이야기 깃발,구현 완료,node:seventh_anchor/kept,,flag_effect:calledan/seventh_anchor_kept | quest:mq_seven_anchors | quest:sq_first_anchor | epilogue:regions/gate_evening | bell:bell_4 | bell:bell_4 | deed:d_seventh_anchor_kept,,x_rite
@@ -1296,22 +1296,22 @@ spared_vesperon,인물의 생사,구현 완료,spawn:gnomon/vesperon,,,name_line
 spared_yol_harn,인물의 생사,구현 완료,spawn:noonhold/yol_eaves | spawn:noonhold/yol_cell,,,name_line:yol_harn,
 spared_yug,인물의 생사,구현 완료,spawn:starwreck/yug,,,name_line:yug,
 spared_yus,인물의 생사,구현 완료,spawn:lent_market/yus_well,,,name_line:yus,
-spark_bruna,이야기 깃발,구현 완료,node:bond_bruna_1/spark,,dialogue:bond_bruna_2,,
-spark_iren,이야기 깃발,구현 완료,node:bond_iren_1/spark,,dialogue:bond_iren_2,,
-spark_isern,이야기 깃발,구현 완료,node:bond_isern_1/spark,,dialogue:bond_isern_2,,
-spark_leonic,이야기 깃발,구현 완료,node:bond_leonic_1/spark,,dialogue:bond_leonic_2,,
-spark_orso,이야기 깃발,구현 완료,node:bond_orso_1/spark,,dialogue:bond_orso_2,,
-spark_sayra,이야기 깃발,구현 완료,node:bond_sayra_1/spark,,dialogue:bond_sayra_2,,
-spark_tis,이야기 깃발,구현 완료,node:bond_tis_1/spark,,dialogue:bond_tis_2,,
-spark_torvan,이야기 깃발,구현 완료,node:bond_torvan_1/spark,,dialogue:bond_torvan_2,,
-square_blocked,이야기 깃발,구현 완료,node:calledan_factions/blocked,,spawn:calledan/block_knight_0 | spawn:calledan/block_knight_1 | spawn:calledan/block_knight_2 | spawn:calledan/block_knight_3 | spawn:calledan/block_serei | spawn:calledan/block_priest_0 | spawn:calledan/block_priest_1 | spawn:calledan/block_mage_0 | spawn:calledan/block_mage_1 | spawn:calledan/block_mage_2 | spawn:calledan/dariya_square | spawn:calledan/lm_debtor_square,spawn:calledan/marok_square | spawn:calledan/square_knight_0 | spawn:calledan/square_knight_1 | spawn:calledan/square_knight_2 | spawn:calledan/serei_square | spawn:calledan/square_brother_0 | spawn:calledan/square_brother_1 | spawn:calledan/osrel_square | spawn:calledan/square_mage_0 | spawn:calledan/square_mage_1 | spawn:calledan/house_asks | spawn:calledan/ch_looter,black dead leave talk
-square_passed,이야기 깃발,구현 완료,node:calledan_factions/slipped | node:calledan_factions/climbed | escape:calledan/square,,spawn:calledan/dariya_gate | spawn:calledan/lm_debtor_gate,spawn:calledan/block_knight_0 | spawn:calledan/block_knight_1 | spawn:calledan/block_knight_2 | spawn:calledan/block_knight_3 | spawn:calledan/block_serei | spawn:calledan/block_priest_0 | spawn:calledan/block_priest_1 | spawn:calledan/block_mage_0 | spawn:calledan/block_mage_1 | spawn:calledan/block_mage_2 | spawn:calledan/dariya_square | spawn:calledan/lm_debtor_square,alt fight king min min_fight seat side side_fight solo
-st_asked,이야기 깃발,구현 완료,node:sq_osk/ask,,dialogue:sq_osk | quest:sq_star_picker | quest:sq_star_picker,,
-st_done,이야기 깃발,구현 완료,node:sq_osk/truth | node:sq_osk/proof | node:sq_osk/lie | node:sq_osk/keep,,dialogue:sq_osk | dialogue:sq_osk | quest:sq_star_picker,,
+spark_bruna,이야기 깃발,구현 완료,node:bond_bruna_1/spark,,dialogue:bond_bruna_2,,alt black dead fight king leave min min_fight seat side side_fight talk x_erase x_rite x_walk
+spark_iren,이야기 깃발,구현 완료,node:bond_iren_1/spark,,dialogue:bond_iren_2,,dead leave
+spark_isern,이야기 깃발,구현 완료,node:bond_isern_1/spark,,dialogue:bond_isern_2,,alt black fight king leave seat talk x_erase x_rite x_walk
+spark_leonic,이야기 깃발,구현 완료,node:bond_leonic_1/spark,,dialogue:bond_leonic_2,,alt x_rite
+spark_orso,이야기 깃발,구현 완료,node:bond_orso_1/spark,,dialogue:bond_orso_2,,black
+spark_sayra,이야기 깃발,구현 완료,node:bond_sayra_1/spark,,dialogue:bond_sayra_2,,alt king min seat side talk x_rite x_walk
+spark_tis,이야기 깃발,구현 완료,node:bond_tis_1/spark,,dialogue:bond_tis_2,,alt black king leave min seat side side_fight talk x_erase x_walk
+spark_torvan,이야기 깃발,구현 완료,node:bond_torvan_1/spark,,dialogue:bond_torvan_2,,alt black dead fight king leave seat side side_fight talk x_erase x_rite x_walk
+square_blocked,이야기 깃발,구현 완료,node:calledan_factions/blocked,,spawn:calledan/block_knight_0 | spawn:calledan/block_knight_1 | spawn:calledan/block_knight_2 | spawn:calledan/block_knight_3 | spawn:calledan/block_serei | spawn:calledan/block_priest_0 | spawn:calledan/block_priest_1 | spawn:calledan/block_mage_0 | spawn:calledan/block_mage_1 | spawn:calledan/block_mage_2 | spawn:calledan/dariya_square | spawn:calledan/lm_debtor_square,spawn:calledan/marok_square | spawn:calledan/square_knight_0 | spawn:calledan/square_knight_1 | spawn:calledan/square_knight_2 | spawn:calledan/serei_square | spawn:calledan/square_brother_0 | spawn:calledan/square_brother_1 | spawn:calledan/osrel_square | spawn:calledan/square_mage_0 | spawn:calledan/square_mage_1 | spawn:calledan/house_asks | spawn:calledan/ch_looter,alt black dead fight leave solo talk
+square_passed,이야기 깃발,구현 완료,node:calledan_factions/slipped | node:calledan_factions/climbed | escape:calledan/square,,spawn:calledan/dariya_gate | spawn:calledan/lm_debtor_gate,spawn:calledan/block_knight_0 | spawn:calledan/block_knight_1 | spawn:calledan/block_knight_2 | spawn:calledan/block_knight_3 | spawn:calledan/block_serei | spawn:calledan/block_priest_0 | spawn:calledan/block_priest_1 | spawn:calledan/block_mage_0 | spawn:calledan/block_mage_1 | spawn:calledan/block_mage_2 | spawn:calledan/dariya_square | spawn:calledan/lm_debtor_square,king min min_fight seat side side_fight
+st_asked,이야기 깃발,구현 완료,node:sq_osk/ask,,dialogue:sq_osk | quest:sq_star_picker | quest:sq_star_picker,,side side_fight
+st_done,이야기 깃발,구현 완료,node:sq_osk/truth | node:sq_osk/proof | node:sq_osk/lie | node:sq_osk/keep,,dialogue:sq_osk | dialogue:sq_osk | quest:sq_star_picker,,side side_fight
 st_kept,이야기 깃발,구현 완료,node:sq_osk/keep,,dialogue:sq_osk,,
 st_lie,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_osk/lie,,,,
 st_proof,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_osk/proof,,,,
-st_truth,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_osk/truth,,,,
+st_truth,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_osk/truth,,,,side side_fight
 suggested,대화 태그(살펴보기·자동 판정·주문),켜지지만 읽는 곳 없음,code:suggested,,,,
 sw_aboard,이야기 깃발,구현 완료,option:sw_captain/watch/0 | option:sw_captain/orders/0 | option:sw_captain/again/0,,dialogue:sw_captain | dialogue:sw_captain | dialogue:sw_captain | quest:sq_long_fall,dialogue:sw_captain,
 sw_ain_ashore,이야기 깃발,구현 완료,option:sw_ain/ashore/0 | option:sw_ain/isern/0,,dialogue:sw_ain | spawn:starwreck/ain_camp | quest:sq_navigator | epilogue:byroads/sw_ashore | deed:d_sw_ain_ashore,spawn:starwreck/ain,
@@ -1344,9 +1344,9 @@ tc_bait_said,이야기 깃발,구현 완료,node:tc_tis/bait | node:tc_tis/no_ba
 tc_braced,이야기 깃발,구현 완료,node:tc_trapped/braced,,deed:d_tc_braced,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 tc_cell_open,이야기 깃발,구현 완료,node:tc_tis/join | object:tithe_cells/loose_bar,,flag_effect:tithe_cells/tc_cell_open,option:tc_tis/greet/3 | option:tc_tis/greet/4 | option:tc_tis/again/3 | option:tc_tis/again/4 | option:tc_tis/where/3 | option:tc_tis/where/4 | option:tc_tis/quake/3 | option:tc_tis/quake/4 | option:tc_tis/bait/3 | option:tc_tis/bait/4 | option:tc_tis/no_bait/3 | option:tc_tis/no_bait/4 | option:tc_tis/tools/3 | option:tc_tis/tools/4 | option:tc_tis/hint/3 | option:tc_tis/hint/4,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 tc_freed_corin,이야기 깃발,구현 완료,node:tc_trapped/lifted | node:tc_trapped/together | node:tc_trapped/braced,,option:recruit_torvan/talk/2 | dialogue:tc_tis_exit | option:torvan_graves/greet/5 | quest:mq_cells | deed:d_tc_freed,spawn:tithe_cells/corin | spawn:tithe_cells/bessa,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
-tc_gaoler_fooled,이야기 깃발,구현 완료,node:tc_gaoler/fooled,,,spawn:tithe_cells/gaoler,
-tc_gaoler_met,이야기 깃발,켜지지만 읽는 곳 없음,node:tc_gaoler/greet,,,,
-tc_gaoler_ok,이야기 깃발,구현 완료,node:tc_gaoler/dice | node:tc_gaoler/sky | node:tc_gaoler/fooled | node:tc_gaoler/asleep,,dialogue:tc_gaoler | private:tithe_cells/cell_row,,
+tc_gaoler_fooled,이야기 깃발,구현 완료,node:tc_gaoler/fooled,,,spawn:tithe_cells/gaoler,alt black king leave seat solo talk x_rite x_walk
+tc_gaoler_met,이야기 깃발,켜지지만 읽는 곳 없음,node:tc_gaoler/greet,,,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+tc_gaoler_ok,이야기 깃발,구현 완료,node:tc_gaoler/dice | node:tc_gaoler/sky | node:tc_gaoler/fooled | node:tc_gaoler/asleep,,dialogue:tc_gaoler | private:tithe_cells/cell_row,,alt black king leave seat solo talk x_rite x_walk
 tc_gaoler_ring,이야기 깃발,읽지만 켜는 곳 없음,,,dialogue:tc_gaoler,option:tc_gaoler/greet/2 | option:tc_gaoler/unsure/1,
 tc_gold_back,이야기 깃발,구현 완료,node:recruit_tis/tc_gold | node:tis_road/gold,,,option:recruit_tis/tc_again/0 | option:tis_road/greet/1,alt black dead fight king leave seat talk x_erase x_rite x_walk
 tc_hall_out,이야기 깃발,켜지지만 읽는 곳 없음,escape:tithe_cells/long_hall,,,,
@@ -1357,21 +1357,21 @@ tc_ledger,대화 태그(살펴보기·자동 판정·주문),구현 완료,exami
 tc_left_corin,이야기 깃발,구현 완료,node:tc_trapped/left,,dialogue:tc_tis_exit,,
 tc_names,대화 태그(살펴보기·자동 판정·주문),켜지지만 읽는 곳 없음,examine:tithe_cells/cell_tally | examine:tithe_cells/cell_tally,,,,
 tc_od_come,이야기 깃발,구현 완료,node:tc_odile/come,,,option:tc_odile/greet/3 | option:tc_odile/again/3 | option:tc_odile/who/3 | option:tc_odile/rest/3 | option:tc_odile/gone/3 | option:tc_odile/come/3,
-tc_od_free,이야기 깃발,켜지지만 읽는 곳 없음,node:tc_odile/after,,,,
+tc_od_free,이야기 깃발,켜지지만 읽는 곳 없음,node:tc_odile/after,,,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 tc_od_gone,이야기 깃발,구현 완료,node:tc_odile/gone,,option:tc_odile/greet/3 | option:tc_odile/again/3 | option:tc_odile/who/3 | option:tc_odile/rest/3 | option:tc_odile/gone/3 | option:tc_odile/come/3,option:tc_odile/greet/2 | option:tc_odile/again/2 | option:tc_odile/who/2 | option:tc_odile/rest/2 | option:tc_odile/gone/2 | option:tc_odile/come/2,
 tc_od_met,이야기 깃발,구현 완료,node:tc_odile/greet,,dialogue:tc_odile,,
 tc_od_rest,이야기 깃발,구현 완료,node:tc_odile/rest,,,option:tc_odile/greet/1 | option:tc_odile/again/1 | option:tc_odile/who/1 | option:tc_odile/rest/1 | option:tc_odile/gone/1 | option:tc_odile/come/1,
 tc_od_who,이야기 깃발,구현 완료,node:tc_odile/who,,,option:tc_odile/greet/0 | option:tc_odile/again/0 | option:tc_odile/who/0 | option:tc_odile/rest/0 | option:tc_odile/gone/0 | option:tc_odile/come/0,
 tc_oil,대화 태그(살펴보기·자동 판정·주문),켜지지만 읽는 곳 없음,examine:tithe_cells/oil_look,,,,
-tc_oil_won,이야기 깃발,구현 완료,zone:tithe_cells/oil_store,,dialogue:tc_odile | dialogue:tc_revolt,dialogue:tc_revolt,
-tc_plan_oil,이야기 깃발,구현 완료,node:tc_revolt/oil,,,option:tc_revolt/greet/1 | option:tc_revolt/again/1 | option:tc_revolt/oil/1 | option:tc_revolt/jent_ok/1 | option:tc_revolt/jent_no/1,
+tc_oil_won,이야기 깃발,구현 완료,zone:tithe_cells/oil_store,,dialogue:tc_odile | dialogue:tc_revolt,dialogue:tc_revolt,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
+tc_plan_oil,이야기 깃발,구현 완료,node:tc_revolt/oil,,,option:tc_revolt/greet/1 | option:tc_revolt/again/1 | option:tc_revolt/oil/1 | option:tc_revolt/jent_ok/1 | option:tc_revolt/jent_no/1,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 tc_prisoner,이야기 깃발,구현 완료,cutscene:cells_wake,,option:dying_merchant/greet/1 | option:recruit_torvan/talk/1 | option:recruit_torvan_march/stranger/0 | option:torvan_graves/greet/4 | cutscene:vale_from_below,cutscene:vale_arrive,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
-tc_rebels_free,이야기 깃발,구현 완료,node:tc_revolt/won,,dialogue:tc_revolt | spawn:vartan_march/hada | spawn:vartan_march/obin | spawn:vartan_march/jent | quest:mq_cells,,
+tc_rebels_free,이야기 깃발,구현 완료,node:tc_revolt/won,,dialogue:tc_revolt | spawn:vartan_march/hada | spawn:vartan_march/obin | spawn:vartan_march/jent | quest:mq_cells,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 tc_rebels_ledger,이야기 깃발,구현 완료,node:tc_revolt/names,,dialogue:hada_march,,
-tc_rebels_west,이야기 깃발,켜지지만 읽는 곳 없음,node:tc_revolt/west,,,,
-tc_revolt,이야기 깃발,구현 완료,node:tc_revolt/together,,ally:tithe_cells/oil_store,,
+tc_rebels_west,이야기 깃발,켜지지만 읽는 곳 없음,node:tc_revolt/west,,,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+tc_revolt,이야기 깃발,구현 완료,node:tc_revolt/together,,ally:tithe_cells/oil_store,,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
 tc_revolt_alone,이야기 깃발,켜지지만 읽는 곳 없음,node:tc_revolt/alone,,,,
-tc_revolt_met,이야기 깃발,구현 완료,node:tc_revolt/greet,,dialogue:tc_revolt | quest:mq_cells,,
+tc_revolt_met,이야기 깃발,구현 완료,node:tc_revolt/greet,,dialogue:tc_revolt | quest:mq_cells,,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk
 tc_tis_again,이야기 깃발,구현 완료,node:recruit_tis/tc_again,,,dialogue:recruit_tis,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 tc_tis_asked,이야기 깃발,켜지지만 읽는 곳 없음,node:tc_tis_exit/stay,,,,alt black dead fight king leave seat talk x_erase x_rite x_walk
 tc_tis_caught,이야기 깃발,켜지지만 읽는 곳 없음,node:tc_tis_exit/caught,,,,
@@ -1459,7 +1459,7 @@ tl_stay_said,이야기 깃발,구현 완료,node:dying_merchant/tl_stay,,,option
 tl_strap_said,이야기 깃발,구현 완료,node:nh_hesta/tl_strap,,,option:nh_hesta/greet/3,
 tl_sum_said,이야기 깃발,구현 완료,node:tithe_night/tl_sum,,,option:tithe_night/decide/7,
 tl_taste_said,이야기 깃발,구현 완료,node:gw_mother/tl_taste,,,option:gw_mother/why/4,
-tl_told,이야기 깃발,구현 완료,node:trial_stair/read,,quest:sq_sunless_trial | quest:sq_sunless_trial,dialogue:trial_stair | option:trial_stair/greet/0,
+tl_told,이야기 깃발,구현 완료,node:trial_stair/read,,quest:sq_sunless_trial | quest:sq_sunless_trial,dialogue:trial_stair | option:trial_stair/greet/0,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 tl_trade_said,이야기 깃발,구현 완료,node:recruit_tis/tl_trade,,,option:recruit_tis/greet/4,
 tl_verse_four,대화 태그(살펴보기·자동 판정·주문),구현 완료,examine:sunless_trial/tl_verse_4,,option:trial_mirror/greet/2 | option:trial_mirror/again/0,,
 tl_wind_said,이야기 깃발,구현 완료,node:marok_camp/tl_wind,,,option:marok_camp/greet/9,alt black dead fight king leave seat solo talk x_erase x_rite
@@ -1498,12 +1498,12 @@ tower_driven_off,이야기 깃발,구현 완료,node:tower_captain/leave_cold,,q
 tower_paid_off,이야기 깃발,구현 완료,node:tower_captain/paid,,quest:ashbrook_toll | deed:d_tower_paid_off,,
 tower_stood_down,이야기 깃발,구현 완료,node:tower_captain/stand_down,,quest:ashbrook_toll | epilogue:regions/seventh_post | deed:d_tower_stood_down,,alt black king leave seat solo talk x_rite x_walk
 true_bruna,이야기 깃발,구현 완료,node:bond_bruna_3/good,,epilogue:love_bruna,,
-true_iren,이야기 깃발,구현 완료,node:bond_iren_3/good,,epilogue:love_iren,,
-true_isern,이야기 깃발,구현 완료,node:bond_isern_3/good,,epilogue:love_isern,,
-true_leonic,이야기 깃발,구현 완료,node:bond_leonic_3/good,,epilogue:love_leonic,,
-true_orso,이야기 깃발,구현 완료,node:bond_orso_3/good,,epilogue:love_orso,,
+true_iren,이야기 깃발,구현 완료,node:bond_iren_3/good,,epilogue:love_iren,,dead
+true_isern,이야기 깃발,구현 완료,node:bond_isern_3/good,,epilogue:love_isern,,x_erase
+true_leonic,이야기 깃발,구현 완료,node:bond_leonic_3/good,,epilogue:love_leonic,,alt
+true_orso,이야기 깃발,구현 완료,node:bond_orso_3/good,,epilogue:love_orso,,black
 true_sayra,이야기 깃발,구현 완료,node:bond_sayra_3/good,,epilogue:love_sayra,,
-true_tis,이야기 깃발,구현 완료,node:bond_tis_3/good,,epilogue:love_tis,,
+true_tis,이야기 깃발,구현 완료,node:bond_tis_3/good,,epilogue:love_tis,,alt black
 true_torvan,이야기 깃발,구현 완료,node:bond_torvan_3/good,,epilogue:love_torvan,,
 truth,대화 태그(살펴보기·자동 판정·주문),켜지지만 읽는 곳 없음,spell:zone_of_truth,,,,
 vale_wolves_spared,이야기 깃발,구현 완료,node:beast_farm_wolves/trust | node:beast_farm_wolves/leave | node:beast_farm_wolves/fed,,quest:ashbrook_beasts | deed:d_vale_wolves_spared,,
@@ -1532,10 +1532,10 @@ vesperon_met,이야기 깃발,구현 완료,node:garden_vesperon/greet,,option:c
 vesperon_sincere,대화 태그(살펴보기·자동 판정·주문),구현 완료,node:garden_vesperon/greet,,option:garden_vesperon/greet/5 | option:garden_vesperon/ask/5,,
 vm_vault_hatch,이야기 깃발,구현 완료,"link:vartan_march/266,37-58,22 | link:vartan_swallowed/266,37-58,22",,"link:vartan_march/266,37-58,22 | link:vartan_swallowed/266,37-58,22",,
 vow_bruna,이야기 깃발,구현 완료,node:camp_last_night/bruna_1 | node:camp_last_night/bruna_love,,vow:bruna,,alt black dead fight king seat x_rite
-vow_iren,이야기 깃발,구현 완료,node:camp_last_night/iren_1 | node:camp_last_night/iren_love,,vow:iren,,dead leave
+vow_iren,이야기 깃발,구현 완료,node:camp_last_night/iren_1 | node:camp_last_night/iren_love,,vow:iren,,dead
 vow_isern,이야기 깃발,구현 완료,node:camp_last_night/isern_1 | node:camp_last_night/isern_love,,vow:isern,,fight king seat talk x_erase x_rite x_walk
 vow_kept_bruna,이야기 깃발,켜지지만 읽는 곳 없음,vow:bruna,,,,dead fight
-vow_kept_iren,이야기 깃발,켜지지만 읽는 곳 없음,vow:iren,,,,dead leave
+vow_kept_iren,이야기 깃발,켜지지만 읽는 곳 없음,vow:iren,,,,dead
 vow_kept_isern,이야기 깃발,켜지지만 읽는 곳 없음,vow:isern,,,,fight
 vow_kept_leonic,이야기 깃발,켜지지만 읽는 곳 없음,vow:leonic,,,,
 vow_kept_orso,이야기 깃발,켜지지만 읽는 곳 없음,vow:orso,,,,
@@ -1549,7 +1549,7 @@ vow_tis,이야기 깃발,구현 완료,node:camp_last_night/tis_1 | node:camp_la
 vow_torvan,이야기 깃발,구현 완료,node:camp_last_night/torvan_1 | node:camp_last_night/torvan_love,,vow:torvan,,fight king seat talk x_erase x_rite
 vs_lamp_carried,이야기 깃발,구현 완료,node:vartan_steward/lamp,,option:calledan_odric/page/0 | figure:vartan_swallowed/vs_wraith_0f | figure:vartan_swallowed/vs_wraith_1f | figure:vartan_swallowed/vs_wraith_2f | figure:vartan_swallowed/vs_wraith_3f | figure:vartan_swallowed/vs_wraith_4f | flag_effect:vartan_swallowed/vs_lamp_carried | quest:sq_swallowed_vartan | deed:d_vs_lamp_carried,option:calledan_odric/page/1 | spawn:vartan_swallowed/vs_wraith_0 | spawn:vartan_swallowed/vs_wraith_1 | spawn:vartan_swallowed/vs_wraith_2 | spawn:vartan_swallowed/vs_wraith_3 | spawn:vartan_swallowed/vs_wraith_4 | quest:sq_swallowed_vartan,
 vs_lied_to_steward,이야기 깃발,구현 완료,node:vartan_steward/lied,,deed:d_vs_lied_to_steward,,
-vs_met,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_vasco/greet,,,,
+vs_met,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_vasco/greet,,,,side side_fight
 vs_steward_knows,이야기 깃발,구현 완료,node:vartan_steward/given | node:vartan_steward/caught,,,option:vartan_steward/greet/6,
 vs_steward_rested,이야기 깃발,구현 완료,node:vartan_steward/lamp,,figure:vartan_swallowed/vs_steward,spawn:vartan_swallowed/emric,
 vs_told_lamp,이야기 깃발,켜지지만 읽는 곳 없음,node:vartan_steward/inside | node:vartan_steward/keep,,,,
@@ -1565,32 +1565,32 @@ waiting_known,이야기 깃발,구현 완료,node:house_waiting/pair,,option:hou
 waiting_left_alone,이야기 깃발,켜지지만 읽는 곳 없음,node:house_waiting/choice,,,,
 waiting_sent_home,이야기 깃발,구현 완료,node:house_waiting/home,,,spawn:house_of_evening/pilgrim_2 | spawn:house_of_evening/pilgrim_3,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 waiting_swapped,이야기 깃발,구현 완료,node:house_waiting/swapped,,dialogue:house_waiting,,
-wl_done,이야기 깃발,구현 완료,node:sq_denna/boy | node:sq_well/out2 | node:sq_well/tracks,,quest:sq_weeping_well,dialogue:night_well | dialogue:sq_well,
+wl_done,이야기 깃발,구현 완료,node:sq_denna/boy | node:sq_well/out2 | node:sq_well/tracks,,quest:sq_weeping_well,dialogue:night_well | dialogue:sq_well,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 wl_fed,이야기 깃발,구현 완료,node:sq_well/fed,,dialogue:sq_well | quest:sq_weeping_well,,
 wl_gone,이야기 깃발,구현 완료,node:night_well/greet,,dialogue:sq_rowan | dialogue:sq_well | spawn:amber_fields/rowan_mill | quest:sq_weeping_well | quest:sq_weeping_well,dialogue:night_well,
-wl_heard,이야기 깃발,구현 완료,node:sq_well/greet,,dialogue:night_well | quest:sq_weeping_well | quest:sq_weeping_well,,
-wl_met,이야기 깃발,구현 완료,node:sq_rowan/both | node:sq_rowan/sing | node:sq_rowan/sorry,,dialogue:sq_rowan,,
-wl_out,이야기 깃발,구현 완료,node:sq_well/out | node:sq_well/out2,,option:sq_denna/after/1 | spawn:vartan_march/rowan_boy | quest:sq_weeping_well,dialogue:night_well | dialogue:sq_well,
-wl_saved,이야기 깃발,구현 완료,node:sq_denna/boy | node:sq_well/out2,,spawn:amber_fields/lis_mill | spawn:amber_fields/rowan_mill,option:sq_denna/after/1,
-wl_sister,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_rowan/sis,,,,
+wl_heard,이야기 깃발,구현 완료,node:sq_well/greet,,dialogue:night_well | quest:sq_weeping_well | quest:sq_weeping_well,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+wl_met,이야기 깃발,구현 완료,node:sq_rowan/both | node:sq_rowan/sing | node:sq_rowan/sorry,,dialogue:sq_rowan,,alt fight king seat solo talk x_erase x_rite x_walk
+wl_out,이야기 깃발,구현 완료,node:sq_well/out | node:sq_well/out2,,option:sq_denna/after/1 | spawn:vartan_march/rowan_boy | quest:sq_weeping_well,dialogue:night_well | dialogue:sq_well,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+wl_saved,이야기 깃발,구현 완료,node:sq_denna/boy | node:sq_well/out2,,spawn:amber_fields/lis_mill | spawn:amber_fields/rowan_mill,option:sq_denna/after/1,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+wl_sister,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_rowan/sis,,,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 wl_song,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_well/sung,,,,
 wl_taken,이야기 깃발,구현 완료,node:sq_well/tracks,,quest:sq_weeping_well,,
 wn_alone,이야기 깃발,구현 완료,node:sq_winny/alone,,option:sq_winny_market/alone/0 | quest:sq_red_door,option:sq_winny_market/alone/1 | spawn:ashbrook_vale/mariel_cellar | spawn:ashbrook_vale/winny,
-wn_carry,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_winny/carry,,,,
-wn_clue,이야기 깃발,구현 완료,node:sq_bean/talk | node:sq_winny_home/inside,,quest:sq_red_door,,
-wn_dog,이야기 깃발,구현 완료,node:sq_bean/calm | node:sq_bean/snap | node:sq_bean/talk,,dialogue:sq_bean | option:sq_winny/again/2 | option:sq_winny/look/2 | quest:sq_red_door | quest:sq_red_door,,
+wn_carry,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_winny/carry,,,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+wn_clue,이야기 깃발,구현 완료,node:sq_bean/talk | node:sq_winny_home/inside,,quest:sq_red_door,,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+wn_dog,이야기 깃발,구현 완료,node:sq_bean/calm | node:sq_bean/snap | node:sq_bean/talk,,dialogue:sq_bean | option:sq_winny/again/2 | option:sq_winny/look/2 | quest:sq_red_door | quest:sq_red_door,,alt black dead fight king leave seat side side_fight solo talk x_erase x_rite x_walk
 wn_dogled,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_winny/dog,,,,
-wn_done,이야기 깃발,구현 완료,node:sq_winny_home/latch | node:sq_winny_home/shrine | node:sq_winny_home/soon,,option:sq_haslow/red/0 | option:sq_haslow/truth/0 | dialogue:sq_mariel | dialogue:sq_winny_home | dialogue:sq_winny_home | dialogue:sq_winny_market | dialogue:sq_winny_market | spawn:ashbrook_vale/mariel_home | spawn:lent_market/winny_market | quest:sq_red_door | quest:sq_red_door | quest:sq_red_door,spawn:ashbrook_vale/mariel_cellar,
+wn_done,이야기 깃발,구현 완료,node:sq_winny_home/latch | node:sq_winny_home/shrine | node:sq_winny_home/soon,,option:sq_haslow/red/0 | option:sq_haslow/truth/0 | dialogue:sq_mariel | dialogue:sq_winny_home | dialogue:sq_winny_home | dialogue:sq_winny_market | dialogue:sq_winny_market | spawn:ashbrook_vale/mariel_home | spawn:lent_market/winny_market | quest:sq_red_door | quest:sq_red_door | quest:sq_red_door,spawn:ashbrook_vale/mariel_cellar,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 wn_grandpa,이야기 깃발,구현 완료,node:sq_winny_market/grandpa,,option:sq_haslow/greet/0,option:sq_winny_market/again/0,
 wn_hand,이야기 깃발,켜지지만 읽는 곳 없음,node:sq_winny/hand,,,,
-wn_home,이야기 깃발,구현 완료,node:sq_winny_home/door,,option:sq_haslow/red/0 | option:sq_mariel/hide/0 | dialogue:sq_winny_home | quest:sq_red_door,option:sq_mariel/hide/1 | dialogue:sq_winny_home,
-wn_latched,이야기 깃발,구현 완료,node:sq_winny_home/latch,,spawn:ashbrook_vale/winny_in | quest:sq_red_door,spawn:ashbrook_vale/winny_door,
-wn_market,이야기 깃발,구현 완료,node:sq_winny_market/both | node:sq_winny_market/alone,,dialogue:sq_winny_market | dialogue:sq_winny_market,,
-wn_met,이야기 깃발,구현 완료,node:sq_winny/greet,,dialogue:sq_winny | option:sq_winny_market/alone/1 | option:sq_winny_market/alone/2 | spawn:ashbrook_vale/mariel_cellar | quest:sq_red_door | quest:sq_red_door,option:sq_winny_market/alone/3,
+wn_home,이야기 깃발,구현 완료,node:sq_winny_home/door,,option:sq_haslow/red/0 | option:sq_mariel/hide/0 | dialogue:sq_winny_home | quest:sq_red_door,option:sq_mariel/hide/1 | dialogue:sq_winny_home,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+wn_latched,이야기 깃발,구현 완료,node:sq_winny_home/latch,,spawn:ashbrook_vale/winny_in | quest:sq_red_door,spawn:ashbrook_vale/winny_door,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
+wn_market,이야기 깃발,구현 완료,node:sq_winny_market/both | node:sq_winny_market/alone,,dialogue:sq_winny_market | dialogue:sq_winny_market,,side side_fight
+wn_met,이야기 깃발,구현 완료,node:sq_winny/greet,,dialogue:sq_winny | option:sq_winny_market/alone/1 | option:sq_winny_market/alone/2 | spawn:ashbrook_vale/mariel_cellar | quest:sq_red_door | quest:sq_red_door,option:sq_winny_market/alone/3,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 wn_mother,이야기 깃발,구현 완료,node:sq_mariel/told,,dialogue:sq_winny_home | option:sq_winny_home/wait/0 | spawn:ashbrook_vale/mariel_home | quest:sq_red_door | quest:sq_red_door,option:sq_winny_home/wait/1 | option:sq_winny_home/wait/2 | option:sq_winny_home/wait/3 | spawn:ashbrook_vale/mariel_cellar,
 wn_mother_left,이야기 깃발,구현 완료,node:sq_winny_market/truth | node:sq_winny_market/stone,,,spawn:lent_market/bean_market | spawn:lent_market/mariel_market,
 wn_shrine,이야기 깃발,구현 완료,node:sq_winny_home/shrine,,spawn:ashbrook_vale/bean_shrine | spawn:ashbrook_vale/winny_shrine | quest:sq_red_door,spawn:ashbrook_vale/bean | spawn:ashbrook_vale/winny_door,
-wn_walk,이야기 깃발,구현 완료,node:sq_winny/carry | node:sq_winny/hand | node:sq_winny/dog,,dialogue:sq_winny_home | spawn:ashbrook_vale/winny_door | quest:sq_red_door,spawn:ashbrook_vale/winny,
+wn_walk,이야기 깃발,구현 완료,node:sq_winny/carry | node:sq_winny/hand | node:sq_winny/dog,,dialogue:sq_winny_home | spawn:ashbrook_vale/winny_door | quest:sq_red_door,spawn:ashbrook_vale/winny,alt black dead fight king leave seat solo talk x_erase x_rite x_walk
 world_endless,이야기 깃발,구현 완료,node:gnomon_threshold/away | node:last_bell/erase | node:last_bell/vesperon,,cutscene:gnomon_endless | quest:cq_sayra | epilogue:regions/house_grows | epilogue:torvan/torvan_5 | epilogue:torvan/torvan_8 | epilogue:tis/tis_2 | epilogue:tis/tis_3 | epilogue:tis/tis_6 | epilogue:isern/isern_5 | epilogue:isern/isern_6 | epilogue:bruna/bruna_3 | epilogue:bruna/bruna_5 | epilogue:leonic/leonic_5 | epilogue:orso/orso_6 | epilogue:love_torvan/love_torvan_endless | epilogue:love_tis/love_tis_endless | epilogue:love_isern/love_isern_endless | epilogue:love_bruna/love_bruna_endless | epilogue:love_leonic/love_leonic_endless | epilogue:love_iren/love_iren_endless | epilogue:love_sayra/love_sayra_endless | epilogue:love_orso/love_orso_endless | epilogue:last/endless | code:epilogue,epilogue:regions/seventh_post,king x_erase x_walk
 world_sun_set,이야기 깃발,구현 완료,node:last_bell/free_fell | node:last_bell/free_yielded | node:last_bell/keep | node:last_bell/rewritten | node:last_bell/shatter,,cutscene:gnomon_last_light | quest:cq_sayra | epilogue:regions/mill | epilogue:byroads/fenel_mother | epilogue:byroads/fenel_name | epilogue:byroads/orel_beds | epilogue:torvan/torvan_1 | epilogue:torvan/torvan_4 | epilogue:torvan/torvan_7 | epilogue:tis/tis_4 | epilogue:tis/tis_5 | epilogue:isern/isern_1 | epilogue:isern/isern_4 | epilogue:bruna/bruna_2 | epilogue:bruna/bruna_4 | epilogue:leonic/leonic_1 | epilogue:leonic/leonic_3 | epilogue:sayra/sayra_1 | epilogue:sayra/sayra_3 | epilogue:sayra/sayra_4 | epilogue:sayra/sayra_5 | epilogue:orso/orso_1 | epilogue:orso/orso_3 | epilogue:orso/orso_4 | epilogue:orso/orso_5 | epilogue:iren/iren_1 | epilogue:iren/iren_6_haskin | epilogue:iren/iren_6 | epilogue:iren/iren_8 | epilogue:iren/iren_9 | epilogue:iren/iren_10 | epilogue:love_torvan/love_torvan_sun | epilogue:love_tis/love_tis_sun | epilogue:love_isern/love_isern_sun | epilogue:love_bruna/love_bruna_sun | epilogue:love_leonic/love_leonic_sun | epilogue:love_iren/love_iren_sun | epilogue:love_sayra/love_sayra_sun | epilogue:love_orso/love_orso_sun | code:epilogue,,alt black dead fight leave min min_fight seat side side_fight solo talk x_rite
 wreck_calc_found,대화 태그(살펴보기·자동 판정·주문),구현 완료,examine:ember_road/wreck_chest | examine:ember_road/wreck_chest,,option:camp_isern_act1/greet/1 | option:recruit_isern_wagon/greet/0 | option:recruit_isern_wagon/stranger/0,,

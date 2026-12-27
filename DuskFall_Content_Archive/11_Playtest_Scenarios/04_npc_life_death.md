@@ -47,7 +47,7 @@
 | 테스트 ID | LD-003 |
 | 목적 | 보르스 데일을(를) 죽인다 |
 | 시작 조건 | 호박 평원 · 켤 깃발: `act1_refugees_saved`, `torvan_captain_spared` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=act1_refugees_saved,torvan_captain_spared --goto=40,120 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=act1_refugees_saved,torvan_captain_spared --goto=40,120 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 보르스 데일을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -66,7 +66,7 @@
 | 테스트 ID | LD-004 |
 | 목적 | 카락 검은손을(를) 죽인다 |
 | 시작 조건 | 숯굽는 숲 |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --goto=15,13 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --goto=15,13 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 카락 검은손을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -85,7 +85,7 @@
 | 테스트 ID | LD-005 |
 | 목적 | 숯막 주인 마고을(를) 죽인다 |
 | 시작 조건 | 숯굽는 숲 |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --goto=30,30 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --goto=30,30 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 숯막 주인 마고을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -104,7 +104,7 @@
 | 테스트 ID | LD-006 |
 | 목적 | 다리야을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 · 켤 깃발: `lm_dariya_free`, `square_blocked` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=lm_dariya_free,square_blocked --goto=70,77 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=lm_dariya_free,square_blocked --goto=70,77 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 다리야을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -142,7 +142,7 @@
 | 테스트 ID | LD-008 |
 | 목적 | 수금 수사 페넬을(를) 죽인다 |
 | 시작 조건 | 호박 평원 · 켤 깃발: `act1_odric_blackmailed` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=act1_odric_blackmailed --goto=48,90 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=act1_odric_blackmailed --goto=48,90 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 수금 수사 페넬을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -161,7 +161,7 @@
 | 테스트 ID | LD-009 |
 | 목적 | 수금 수사 페넬을(를) 비살상으로 쓰러뜨린다 |
 | 시작 조건 | 호박 평원 · 켤 깃발: `act1_odric_blackmailed` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=act1_odric_blackmailed --goto=48,90 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=act1_odric_blackmailed --goto=48,90 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 수금 수사 페넬을(를) 공격해 쓰러뜨린다(마지막 일격은 비살상).<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -180,7 +180,7 @@
 | 테스트 ID | LD-010 |
 | 목적 | 나루터의 엘케을(를) 죽인다 |
 | 시작 조건 | 얼어붙은 여울 |
-| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=6 --create=0 --goto=33,41 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=8 --create=0 --goto=33,41 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 나루터의 엘케을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -199,7 +199,7 @@
 | 테스트 ID | LD-011 |
 | 목적 | 서리 거인 흐루나을(를) 죽인다 |
 | 시작 조건 | 얼어붙은 여울 |
-| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=6 --create=0 --goto=38,20 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=8 --create=0 --goto=38,20 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 서리 거인 흐루나을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -218,7 +218,7 @@
 | 테스트 ID | LD-012 |
 | 목적 | 뱃사공 요스트을(를) 죽인다 |
 | 시작 조건 | 얼어붙은 여울 · 켤 깃발: `ff_thaw` |
-| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=6 --create=0 --flags=ff_thaw --goto=34,42 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=8 --create=0 --flags=ff_thaw --goto=34,42 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 뱃사공 요스트을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -237,7 +237,7 @@
 | 테스트 ID | LD-013 |
 | 목적 | 보모 할멈 뭅을(를) 죽인다 |
 | 시작 조건 | 얼어붙은 여울 |
-| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=6 --create=0 --goto=17,46 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=8 --create=0 --goto=17,46 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 보모 할멈 뭅을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -275,7 +275,7 @@
 | 테스트 ID | LD-015 |
 | 목적 | 보룬을(를) 죽인다 |
 | 시작 조건 | 거인의 돌계단 |
-| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --goto=31,31 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=9 --create=0 --goto=31,31 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 보룬을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -294,7 +294,7 @@
 | 테스트 ID | LD-016 |
 | 목적 | 하나 더을(를) 죽인다 |
 | 시작 조건 | 거인의 돌계단 |
-| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --goto=23,40 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=9 --create=0 --goto=23,40 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 하나 더을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -313,7 +313,7 @@
 | 테스트 ID | LD-017 |
 | 목적 | 세 입을(를) 죽인다 |
 | 시작 조건 | 거인의 돌계단 |
-| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --goto=29,49 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=9 --create=0 --goto=29,49 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 세 입을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -332,7 +332,7 @@
 | 테스트 ID | LD-018 |
 | 목적 | 베스나을(를) 죽인다 |
 | 시작 조건 | 거인의 돌계단 |
-| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --goto=31,12 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=9 --create=0 --goto=31,12 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 베스나을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -351,7 +351,7 @@
 | 테스트 ID | LD-019 |
 | 목적 | 측량사 위다을(를) 죽인다 |
 | 시작 조건 | 거인의 돌계단 |
-| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --goto=33,71 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=9 --create=0 --goto=33,71 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 측량사 위다을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -370,7 +370,7 @@
 | 테스트 ID | LD-020 |
 | 목적 | 할다을(를) 죽인다 |
 | 시작 조건 | 호박 평원 · 켤 깃발: `act1_refugees_saved` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=act1_refugees_saved --goto=32,108 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=act1_refugees_saved --goto=32,108 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 할다을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -427,7 +427,7 @@
 | 테스트 ID | LD-023 |
 | 목적 | 우편지기 도린을(를) 죽인다 |
 | 시작 조건 | 고갯길 |
-| 빠른 시작 | `godot --path . -- --map=high_pass --level=6 --create=0 --goto=52,17 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=high_pass --level=8 --create=0 --goto=52,17 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 우편지기 도린을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -446,7 +446,7 @@
 | 테스트 ID | LD-024 |
 | 목적 | 흰 이빨 이스킬을(를) 죽인다 |
 | 시작 조건 | 얼어붙은 여울 |
-| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=6 --create=0 --goto=9,7 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=8 --create=0 --goto=9,7 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 흰 이빨 이스킬을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -579,7 +579,7 @@
 | 테스트 ID | LD-031 |
 | 목적 | 점등인 카일렌 모르을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --goto=133,64 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --goto=133,64 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 점등인 카일렌 모르을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -617,7 +617,7 @@
 | 테스트 ID | LD-033 |
 | 목적 | 간수장 바스크을(를) 죽인다 |
 | 시작 조건 | 빛 없는 옥 |
-| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --goto=170,6 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --goto=170,6 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 간수장 바스크을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -636,7 +636,7 @@
 | 테스트 ID | LD-034 |
 | 목적 | 서기 도르나을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 · 켤 깃발: `lg_home`, `lg_free_dorna` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=lg_home,lg_free_dorna --goto=87,80 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=lg_home,lg_free_dorna --goto=87,80 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 서기 도르나을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -655,7 +655,7 @@
 | 테스트 ID | LD-035 |
 | 목적 | 재망토 하벨을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 · 켤 깃발: `lg_home`, `lg_free_havel` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=lg_home,lg_free_havel --goto=67,79 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=lg_home,lg_free_havel --goto=67,79 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 재망토 하벨을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -674,7 +674,7 @@
 | 테스트 ID | LD-036 |
 | 목적 | 심부름꾼 미로을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 · 켤 깃발: `lg_home`, `lg_free_miro` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=lg_home,lg_free_miro --goto=62,78 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=lg_home,lg_free_miro --goto=62,78 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 심부름꾼 미로을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -693,7 +693,7 @@
 | 테스트 ID | LD-037 |
 | 목적 | 빵장수 파벨을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 · 켤 깃발: `lg_home`, `lg_free_pavel`, `lg_pavel_turned` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=lg_home,lg_free_pavel,lg_pavel_turned --goto=90,78 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=lg_home,lg_free_pavel,lg_pavel_turned --goto=90,78 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 빵장수 파벨을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -712,7 +712,7 @@
 | 테스트 ID | LD-038 |
 | 목적 | 판사 로엔 하스트을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 · 켤 깃발: `lg_home`, `lg_judge_free` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=lg_home,lg_judge_free --goto=76,81 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=lg_home,lg_judge_free --goto=76,81 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 판사 로엔 하스트을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -731,7 +731,7 @@
 | 테스트 ID | LD-039 |
 | 목적 | 노래꾼 시에나을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 · 켤 깃발: `lg_home`, `lg_free_siena` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=lg_home,lg_free_siena --goto=72,81 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=lg_home,lg_free_siena --goto=72,81 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 노래꾼 시에나을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -750,7 +750,7 @@
 | 테스트 ID | LD-040 |
 | 목적 | 형리 타울을(를) 죽인다 |
 | 시작 조건 | 빛 없는 옥 |
-| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --goto=197,22 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --goto=197,22 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 형리 타울을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -769,7 +769,7 @@
 | 테스트 ID | LD-041 |
 | 목적 | 등지기 베라을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 · 켤 깃발: `lg_home`, `lg_free_vera` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=lg_home,lg_free_vera --goto=84,81 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=lg_home,lg_free_vera --goto=84,81 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 등지기 베라을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -788,7 +788,7 @@
 | 테스트 ID | LD-042 |
 | 목적 | 재의 왕자을(를) 죽인다 |
 | 시작 조건 | 기억의 투기장 · 켤 깃발: `ma_call_balor` |
-| 빠른 시작 | `godot --path . -- --map=memory_arena --level=6 --create=0 --flags=ma_call_balor --goto=25,16 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=memory_arena --level=12 --create=0 --flags=ma_call_balor --goto=25,16 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 재의 왕자을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -807,7 +807,7 @@
 | 테스트 ID | LD-043 |
 | 목적 | 늪의 어머니을(를) 죽인다 |
 | 시작 조건 | 기억의 투기장 · 켤 깃발: `ma_call_black` |
-| 빠른 시작 | `godot --path . -- --map=memory_arena --level=6 --create=0 --flags=ma_call_black --goto=25,15 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=memory_arena --level=12 --create=0 --flags=ma_call_black --goto=25,15 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 늪의 어머니을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -826,7 +826,7 @@
 | 테스트 ID | LD-044 |
 | 목적 | 모래 위의 천둥을(를) 죽인다 |
 | 시작 조건 | 기억의 투기장 · 켤 깃발: `ma_call_blue` |
-| 빠른 시작 | `godot --path . -- --map=memory_arena --level=6 --create=0 --flags=ma_call_blue --goto=25,15 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=memory_arena --level=12 --create=0 --flags=ma_call_blue --goto=25,15 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 모래 위의 천둥을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -845,7 +845,7 @@
 | 테스트 ID | LD-045 |
 | 목적 | 기록관 에벤을(를) 죽인다 |
 | 시작 조건 | 기억의 투기장 |
-| 빠른 시작 | `godot --path . -- --map=memory_arena --level=6 --create=0 --goto=27,33 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=memory_arena --level=12 --create=0 --goto=27,33 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 기록관 에벤을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -864,7 +864,7 @@
 | 테스트 ID | LD-046 |
 | 목적 | 형 카드룬을(를) 죽인다 |
 | 시작 조건 | 기억의 투기장 · 켤 깃발: `ma_call_fire` |
-| 빠른 시작 | `godot --path . -- --map=memory_arena --level=6 --create=0 --flags=ma_call_fire --goto=21,16 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=memory_arena --level=12 --create=0 --flags=ma_call_fire --goto=21,16 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 형 카드룬을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -883,7 +883,7 @@
 | 테스트 ID | LD-047 |
 | 목적 | 아우 카드렉을(를) 죽인다 |
 | 시작 조건 | 기억의 투기장 · 켤 깃발: `ma_call_fire` |
-| 빠른 시작 | `godot --path . -- --map=memory_arena --level=6 --create=0 --flags=ma_call_fire --goto=29,16 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=memory_arena --level=12 --create=0 --flags=ma_call_fire --goto=29,16 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 아우 카드렉을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -902,7 +902,7 @@
 | 테스트 ID | LD-048 |
 | 목적 | 거짓말하는 숲을(를) 죽인다 |
 | 시작 조건 | 기억의 투기장 · 켤 깃발: `ma_call_green` |
-| 빠른 시작 | `godot --path . -- --map=memory_arena --level=6 --create=0 --flags=ma_call_green --goto=25,15 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=memory_arena --level=12 --create=0 --flags=ma_call_green --goto=25,15 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 거짓말하는 숲을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -921,7 +921,7 @@
 | 테스트 ID | LD-049 |
 | 목적 | 계약을 쓴 자을(를) 죽인다 |
 | 시작 조건 | 기억의 투기장 · 켤 깃발: `ma_call_pit` |
-| 빠른 시작 | `godot --path . -- --map=memory_arena --level=6 --create=0 --flags=ma_call_pit --goto=25,16 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=memory_arena --level=12 --create=0 --flags=ma_call_pit --goto=25,16 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 계약을 쓴 자을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -940,7 +940,7 @@
 | 테스트 ID | LD-050 |
 | 목적 | 성을 먹은 불을(를) 죽인다 |
 | 시작 조건 | 기억의 투기장 · 켤 깃발: `ma_call_red` |
-| 빠른 시작 | `godot --path . -- --map=memory_arena --level=6 --create=0 --flags=ma_call_red --goto=25,15 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=memory_arena --level=12 --create=0 --flags=ma_call_red --goto=25,15 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 성을 먹은 불을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -959,7 +959,7 @@
 | 테스트 ID | LD-051 |
 | 목적 | 긴 겨울을(를) 죽인다 |
 | 시작 조건 | 기억의 투기장 · 켤 깃발: `ma_call_white` |
-| 빠른 시작 | `godot --path . -- --map=memory_arena --level=6 --create=0 --flags=ma_call_white --goto=25,15 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=memory_arena --level=12 --create=0 --flags=ma_call_white --goto=25,15 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 긴 겨울을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -997,7 +997,7 @@
 | 테스트 ID | LD-053 |
 | 목적 | 재망토 단장 마로크을(를) 죽인다 |
 | 시작 조건 | 호박 평원 |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --goto=82,13 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --goto=82,13 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 재망토 단장 마로크을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -1054,7 +1054,7 @@
 | 테스트 ID | LD-056 |
 | 목적 | 치유사 유니을(를) 죽인다 |
 | 시작 조건 | 호박 평원 · 켤 깃발: `nh_yuni_free` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=nh_yuni_free --goto=41,110 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=nh_yuni_free --goto=41,110 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 치유사 유니을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -1073,7 +1073,7 @@
 | 테스트 ID | LD-057 |
 | 목적 | 채권관 벨리크을(를) 죽인다 |
 | 시작 조건 | 이름의 서고 |
-| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --goto=23,6 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=10 --create=0 --goto=23,6 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 채권관 벨리크을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -1092,7 +1092,7 @@
 | 테스트 ID | LD-058 |
 | 목적 | 이름 없는 남자을(를) 죽인다 |
 | 시작 조건 | 이름의 서고 |
-| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --goto=8,26 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=10 --create=0 --goto=8,26 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 이름 없는 남자을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -1111,7 +1111,7 @@
 | 테스트 ID | LD-059 |
 | 목적 | 사서을(를) 죽인다 |
 | 시작 조건 | 이름의 서고 |
-| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --goto=23,27 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=10 --create=0 --goto=23,27 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 사서을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -1130,7 +1130,7 @@
 | 테스트 ID | LD-060 |
 | 목적 | 이름 없는 여자을(를) 죽인다 |
 | 시작 조건 | 이름의 서고 |
-| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --goto=5,22 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=10 --create=0 --goto=5,22 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 이름 없는 여자을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -1149,7 +1149,7 @@
 | 테스트 ID | LD-061 |
 | 목적 | 감사관 시세라을(를) 죽인다 |
 | 시작 조건 | 이름의 서고 |
-| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --goto=41,8 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=10 --create=0 --goto=41,8 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 감사관 시세라을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -1187,7 +1187,7 @@
 | 테스트 ID | LD-063 |
 | 목적 | 오드릭 바르탄을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --goto=139,63 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --goto=139,63 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 오드릭 바르탄을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -1206,7 +1206,7 @@
 | 테스트 ID | LD-064 |
 | 목적 | 오렐 수사을(를) 죽인다 |
 | 시작 조건 | 호박 평원 · 켤 깃발: `act1_refugees_given` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=act1_refugees_given --goto=20,46 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=act1_refugees_given --goto=20,46 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 오렐 수사을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -1225,7 +1225,7 @@
 | 테스트 ID | LD-065 |
 | 목적 | 천문원장 오스렐을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --goto=76,75 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --goto=76,75 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 천문원장 오스렐을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -1282,7 +1282,7 @@
 | 테스트 ID | LD-068 |
 | 목적 | 베 짜는 레나을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 · 켤 깃발: `db_oda_covered` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=db_oda_covered --goto=66,80 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=db_oda_covered --goto=66,80 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 베 짜는 레나을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -1301,7 +1301,7 @@
 | 테스트 ID | LD-069 |
 | 목적 | 마고의 남편 루드을(를) 죽인다 |
 | 시작 조건 | 숯굽는 숲 |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --goto=111,9 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --goto=111,9 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 마고의 남편 루드을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -1320,7 +1320,7 @@
 | 테스트 ID | LD-070 |
 | 목적 | 원장 세레이을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 · 켤 깃발: `house_protected` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=house_protected --goto=88,68 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=house_protected --goto=88,68 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 원장 세레이을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -1358,7 +1358,7 @@
 | 테스트 ID | LD-072 |
 | 목적 | 테반 루크을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --goto=209,78 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --goto=209,78 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 테반 루크을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |

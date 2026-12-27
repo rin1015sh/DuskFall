@@ -72,7 +72,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 저녁의 집은 아이를 받지 않았어요. 당신 기억이 흐려지는 거예요. | — | → [fading](#node-fading) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, king, leave, seat, solo, talk, x_rite, x_walk) · 엔진 실행 | `42` |
+| 1 | 저녁의 집은 아이를 받지 않았어요. 당신 기억이 흐려지는 거예요. | — | → [fading](#node-fading) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, king, seat, solo, talk, x_rite, x_walk) · 엔진 실행 | `42` |
 | 2 | 이분들은 닳고 있어요. 당신이 데려온 분들이요. | — | → [truth](#node-truth) | 구현 완료 — 엔진 실행 | `51` |
 | 3 | (곁에서 그 얼굴을 같이 본다) | — | → [truth](#node-truth) | 구현 완료 — 엔진 실행 | `60` |
 
@@ -84,7 +84,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 숨 쉬어요. | — | → [truth](#node-truth) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, king, leave, seat, solo, talk, x_rite, x_walk) · 엔진 실행 | `78` |
+| 1 | 숨 쉬어요. | — | → [truth](#node-truth) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, king, seat, solo, talk, x_rite, x_walk) · 엔진 실행 | `78` |
 
 ### node truth
 
@@ -95,8 +95,8 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 믿음을 지켜요, 이렌. | — | → [faith](#node-faith) | 구현 완료 — 엔진 실행 | `96` |
-| 2 | 이건 자비가 아니라 저장고예요. | 🎲 설득(매력) DC 16 | 성공 → [turned](#node-turned)<br>실패 → [faith](#node-faith)<br>실패 대답: 이렌은 당신의 말을 듣고 원장을 돌아봅니다. 원장은 그저 고개를 끄덕여 줍니다. 「[fear]저장고라면… 저는 창고지기예요? 아니에요. 왕께서 돌려주실 거예요. 그렇게 말씀하셨어요.[/fear]」 이렌은 첫 줄 할머니의 소매를 여며 줍니다. 「[sad]저는… 믿어야 해요. 안 믿으면, [tremble]제가 이분들한테 한 게 뭐가 돼요?[/tremble][/sad]」 | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, king, leave, seat, solo, talk, x_rite, x_walk)* · 엔진 실행 | `105` |
-| 3 | 하스킨 씨 손은 놓았잖아요. 놓아도 된다는 걸 당신은 알아요. | `iren_let_one_go`<br>🎲 설득(매력) DC 13 | 성공 → [turned](#node-turned)<br>실패 → [faith](#node-faith)<br>실패 대답: 이렌은 하스킨의 손을 놓았던 제 손을 내려다봅니다. 「[sad]그분은 돌아갈 데가 있었어요. 손녀가 있었고요. 이분들은… 놓아 드리면 어디로 가세요? 왕께서 돌려주실 거예요.[/sad]」 이렌은 그 손으로 첫 줄 할머니의 소매를 여며 줍니다. 「[sad]저는… 믿어야 해요. 안 믿으면, [tremble]제가 이분들한테 한 게 뭐가 돼요?[/tremble][/sad]」 | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, king, leave, seat, solo, talk, x_rite, x_walk)* · 엔진 실행 | `120` |
+| 2 | 이건 자비가 아니라 저장고예요. | 🎲 설득(매력) DC 16 | 성공 → [turned](#node-turned)<br>실패 → [faith](#node-faith)<br>실패 대답: 이렌은 당신의 말을 듣고 원장을 돌아봅니다. 원장은 그저 고개를 끄덕여 줍니다. 「[fear]저장고라면… 저는 창고지기예요? 아니에요. 왕께서 돌려주실 거예요. 그렇게 말씀하셨어요.[/fear]」 이렌은 첫 줄 할머니의 소매를 여며 줍니다. 「[sad]저는… 믿어야 해요. 안 믿으면, [tremble]제가 이분들한테 한 게 뭐가 돼요?[/tremble][/sad]」 | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, king, seat, solo, talk, x_rite, x_walk)* · 엔진 실행 | `105` |
+| 3 | 하스킨 씨 손은 놓았잖아요. 놓아도 된다는 걸 당신은 알아요. | `iren_let_one_go`<br>🎲 설득(매력) DC 13 | 성공 → [turned](#node-turned)<br>실패 → [faith](#node-faith)<br>실패 대답: 이렌은 하스킨의 손을 놓았던 제 손을 내려다봅니다. 「[sad]그분은 돌아갈 데가 있었어요. 손녀가 있었고요. 이분들은… 놓아 드리면 어디로 가세요? 왕께서 돌려주실 거예요.[/sad]」 이렌은 그 손으로 첫 줄 할머니의 소매를 여며 줍니다. 「[sad]저는… 믿어야 해요. 안 믿으면, [tremble]제가 이분들한테 한 게 뭐가 돼요?[/tremble][/sad]」 | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, king, seat, solo, talk, x_rite, x_walk)* · 엔진 실행 | `120` |
 | 4 | 깨워요. 당신이 앞장서요. | — | → [freed](#node-freed) | 구현 완료 — 엔진 실행 | `138` |
 
 ### node faith

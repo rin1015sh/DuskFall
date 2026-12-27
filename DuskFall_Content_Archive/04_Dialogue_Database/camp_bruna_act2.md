@@ -8,7 +8,7 @@
 | 맵 | 맵과 무관 |
 | 태도 | friendly |
 | 규모 | 노드 12 · 선택지 16(조건 5, 판정 0) · 끝 3 |
-| 실행 확인 | 엔진에서 선택지 16/16 실행, 줄거리 시뮬레이션이 노드 8/12 방문 |
+| 실행 확인 | 엔진에서 선택지 16/16 실행, 줄거리 시뮬레이션이 노드 10/12 방문 |
 | 원본 | `data/dialogues/camp_bruna_act2.json` |
 | 기획 메모(원본 note_ko) | 2막 캠프 대화(브루나). '그 밤' = [C-브루나-2] 직후. |
 
@@ -75,7 +75,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (가까이 다가간다) | [love: bruna] | → [close](#node-close) | 구현 완료 — 엔진 실행 | `10` |
+| 1 | (가까이 다가간다) | [love: bruna] | → [close](#node-close) | 구현 완료 — 줄거리 시뮬레이션(dead, side, side_fight) · 엔진 실행 | `10` |
 | 2 | (이름의 책을 내민다) 읽어 줄 이름이 있어요. | [이름의 책: unread] | → [names](#node-names) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, x_erase) · 엔진 실행 | `10` |
 | 3 | 그 종소리, 아직 귀에 있어요. | `bruna_goddess_released` | → [released](#node-released) | 구현 완료 — 줄거리 시뮬레이션(black, dead, fight, king, seat) · 엔진 실행 | `10` |
 | 4 | 브루나, 손이 빛나요. | `bruna_mantle_taken` | → [mantle](#node-mantle) | 구현 완료 — 줄거리 시뮬레이션(alt, x_rite) · 엔진 실행 | `10` |
@@ -170,7 +170,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | (그대로 조금 더 있는다) | — | → [close_stay](#node-close_stay) | 구현 완료 — 엔진 실행 | `19` |
-| 2 | …할 말이 있어요. 우리, 그만해요. | — | → [close_end](#node-close_end) | 구현 완료 — 엔진 실행 | `19` |
+| 2 | …할 말이 있어요. 우리, 그만해요. | — | → [close_end](#node-close_end) | 구현 완료 — 줄거리 시뮬레이션(dead, side, side_fight) · 엔진 실행 | `19` |
 
 ### node close_stay
 

@@ -15,7 +15,7 @@
 | 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
-| 완료 확인 | 시뮬레이션 길에서는 완료되지 않음(정적 분석만) |
+| 완료 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk에서 완료 깃발이 켜짐 |
 | 원본 | `data/content/quests.json:567` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
@@ -85,6 +85,7 @@ flowchart TD
 조건: 깃발 `wl_heard`
 
 - 대화 [sq_well/greet](../04_Dialogue_Database/sq_well.md#node-greet) → [`wl_heard`](../10_World_State_and_Flags/flags_wxyz.md#wl_heard) · `data/dialogues/sq_well.json:11`
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### fed
 
@@ -118,6 +119,7 @@ flowchart TD
 - 대화 [sq_well/out](../04_Dialogue_Database/sq_well.md#node-out) 「이제 나와. 숨을 곳을 알아.」 (조건 `cr_done` 그리고 꺼짐(`cr_lie`)) → [`wl_out`](../10_World_State_and_Flags/flags_wxyz.md#wl_out) · `data/dialogues/sq_well.json:19`
 - 대화 [sq_well/out2](../04_Dialogue_Database/sq_well.md#node-out2) 「이제 나와. 캠프에 자리를 알아봐 줄게.」 (조건 모두 꺼짐(`cr_done` 또는 `cr_lie`)) → [`wl_out`](../10_World_State_and_Flags/flags_wxyz.md#wl_out) · `data/dialogues/sq_well.json:20`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +200(맵별 배율 적용); 공동체 평판 +2: 순례자들 — 명부에 오른 아이를 숨겨 줬다
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### taken
 
@@ -142,6 +144,7 @@ flowchart TD
 - 대화 [sq_well/out2](../04_Dialogue_Database/sq_well.md#node-out2) 「이제 나와. 캠프에 자리를 알아봐 줄게.」 (조건 모두 꺼짐(`cr_done` 또는 `cr_lie`)) → [`wl_done`](../10_World_State_and_Flags/flags_wxyz.md#wl_done) · `data/dialogues/sq_well.json:20`
 - 대화 [sq_well/tracks](../04_Dialogue_Database/sq_well.md#node-tracks) 「(발자국을 살핀다)」 → [`wl_done`](../10_World_State_and_Flags/flags_wxyz.md#wl_done) · `data/dialogues/sq_well.json:26`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +200(맵별 배율 적용); 경험치 +60(맵별 배율 적용); 공동체 평판 +2: 순례자들 — 명부에 오른 아이를 숨겨 줬다; 공동체 평판 +3: 순례자들 — 명부에 오른 아이를 숨겨 줬다
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ## 닫히는 조건
 

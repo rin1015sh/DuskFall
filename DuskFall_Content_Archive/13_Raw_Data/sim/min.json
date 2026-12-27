@@ -1,10 +1,12 @@
 {
- "bugs": [],
+ "bugs": [
+  "[tithe_cells] [저장] 끝: world.favor 생김({  })"
+ ],
  "end": "에필로그: shattered, mill, torvan_9, tis_7, bruna_4, sayra_5, scar",
  "fights": [
-  "tithe_cells/cell_row 레벨 1: tithe_collector x1",
-  "tithe_cells/guardroom 레벨 1: tithe_collector x2",
-  "tithe_cells/oil_store 레벨 1: tithe_collector x2",
+  "tithe_cells/guardroom 레벨 1: tithe_collector x1",
+  "tithe_cells/long_hall 레벨 1: tithe_collector x2",
+  "tithe_cells/oil_store 레벨 1: bandit x1, tithe_collector x2",
   "ember_road/wreck 레벨 3: long_shadow x4",
   "amber_fields/royal_road 레벨 5: dusk_hound x3",
   "gnomon/hall 레벨 9: amber_wraith x4",
@@ -22,6 +24,9 @@
   "bell_3",
   "bell_4",
   "bell_5",
+  "bond_bruna_1",
+  "bond_sayra_1",
+  "bond_tis_1",
   "bruna_at_march",
   "bruna_camp_funeral",
   "bruna_met",
@@ -55,6 +60,7 @@
   "lamplighter_yielded",
   "leonic_met",
   "mark_spread_1",
+  "night_border",
   "rr_hounds_done",
   "sayra_asked",
   "sayra_met",
@@ -63,9 +69,16 @@
   "seen_calledan_arrival",
   "seen_calledan_factions",
   "seen_lamplighter_bells",
+  "seen_tc_revolt",
   "seen_tithe_night",
+  "spark_bruna",
+  "spark_sayra",
+  "spark_tis",
   "square_passed",
+  "tc_oil_won",
   "tc_prisoner",
+  "tc_revolt",
+  "tc_revolt_met",
   "tis_met",
   "tis_owes",
   "tis_recruited",
@@ -78,6 +91,8 @@
   "sayra_took_oath",
   "dream4_seen",
   "mark_spread_3",
+  "love_sayra",
+  "bond_sayra_2",
   "cut_gnomon_arrive",
   "cut_gnomon_hall",
   "seen_spare_anchor",
@@ -144,11 +159,11 @@
    "roster": [],
    "supplies": 0,
    "when": "arrive",
-   "xp": 340,
+   "xp": 300,
    "xp_why": {
-    "구역 정리": 80,
+    "구역 정리": 60,
     "장소 발견": 60,
-    "전투": 200
+    "전투": 180
    }
   },
   {
@@ -166,7 +181,7 @@
    "roster": [],
    "supplies": 0,
    "when": "leave",
-   "xp": 556,
+   "xp": 516,
    "xp_why": {
     "구역 정리": 26,
     "대화": 65,
@@ -303,10 +318,10 @@
    ],
    "supplies": 0,
    "when": "leave",
-   "xp": 7625,
+   "xp": 7697,
    "xp_why": {
     "구역 정리": 45,
-    "장소 발견": 549,
+    "장소 발견": 621,
     "전투": 486
    }
   },
@@ -405,6 +420,7 @@
   }
  ],
  "talks": [
+  "tc_revolt (tithe_cells, zone): greet→together",
   "goblin_toll (ashbrook_vale, detected): greet→hungry→fed",
   "recruit_torvan (ashbrook_vale, click): greet→talk→scoff",
   "recruit_isern (ashbrook_vale, click): greet→leave",
@@ -430,8 +446,8 @@
   "recruit_bruna_camp (vartan_march, click): greet→carry→sung→join",
   "tithe_night (vartan_march, zone): greet→want→decide→stand_down",
   "camp_torvan_act1 (camp, camp): greet→leave",
-  "camp_tis_act1 (camp, camp): greet→leave",
-  "camp_bruna_act1 (camp, camp): greet→leave",
+  "bond_tis_1 (camp, camp): greet→spark",
+  "bond_bruna_1 (camp, camp): greet→spark",
   "recruit_sayra (camp, click): greet→mark→refuse→if_not",
   "eve_of_border (camp, long_rest): greet→dream",
   "camp_torvan_act1 (camp, camp): greet→leave",
@@ -443,7 +459,8 @@
   "camp_torvan_act2 (camp, camp): greet→leave",
   "camp_tis_act2 (camp, camp): greet→leave",
   "camp_bruna_act2 (camp, camp): greet→leave",
-  "camp_sayra_act2 (camp, camp): greet→leave",
+  "bond_sayra_1 (camp, camp): greet→spark",
+  "night_border (camp, long_rest): greet→sleep",
   "camp_torvan_act2 (camp, camp): greet→leave",
   "camp_tis_act2 (camp, camp): greet→leave",
   "camp_bruna_act2 (camp, camp): greet→leave",
@@ -460,7 +477,7 @@
   "camp_torvan_act2 (camp, camp): greet→leave",
   "camp_tis_act2 (camp, camp): greet→leave",
   "camp_bruna_act3 (camp, camp): greet→leave",
-  "camp_sayra_act3 (camp, camp): after_oath→bye",
+  "bond_sayra_2 (camp, camp): heart→yes→dark",
   "spare_anchor (gnomon, zone): greet→none",
   "isern_maren (gnomon, zone): greet→alone",
   "gnomon_threshold (gnomon, zone): greet→up",

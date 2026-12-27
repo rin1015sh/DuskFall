@@ -8,7 +8,7 @@
 | 맵 | [올루네 사원](../02_World_and_Maps/olune_sanctum.md) |
 | 태도 | indifferent |
 | 규모 | 노드 3 · 선택지 2(조건 1, 판정 0) · 끝 2 |
-| 실행 확인 | 엔진에서 선택지 2/2 실행, 줄거리 시뮬레이션이 노드 0/3 방문 |
+| 실행 확인 | 엔진에서 선택지 2/2 실행, 줄거리 시뮬레이션이 노드 2/3 방문 |
 | 원본 | `data/dialogues/trial_stair.json` |
 | 기획 메모(원본 note_ko) | 납골당 — 해 없는 시험으로 내려가는 계단 앞. |
 
@@ -51,7 +51,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (글자를 손으로 짚어 본다) | 꺼짐(`tl_told`) | → [read](#node-read) | 구현 완료 — 엔진 실행 | `10` |
+| 1 | (글자를 손으로 짚어 본다) | 꺼짐(`tl_told`) | → [read](#node-read) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
 | 2 | (나중에 온다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `10` |
 
 ### node read

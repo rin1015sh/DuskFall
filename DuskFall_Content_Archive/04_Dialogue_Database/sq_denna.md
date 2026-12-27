@@ -8,7 +8,7 @@
 | 맵 | [호박 평원](../02_World_and_Maps/amber_fields.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 | 태도 | friendly |
 | 규모 | 노드 23 · 선택지 27(조건 8, 판정 1) · 끝 12 |
-| 실행 확인 | 엔진에서 선택지 27/27 실행, 줄거리 시뮬레이션이 노드 0/23 방문 |
+| 실행 확인 | 엔진에서 선택지 27/27 실행, 줄거리 시뮬레이션이 노드 8/23 방문 |
 | 원본 | `data/dialogues/sq_denna.json` |
 | 기획 메모(원본 note_ko) | 작은 퀘스트 '할머니의 간장독' — 바르탄 피난민 캠프. 독(soy_crock)은 45kg에 뛰거나 떨어지면 깨진다(fragile.gd). 깨지면 한 국자(soy_dregs)가 남는다. 솔직히 말하기·이어 붙이기·바꿔치기. |
 
@@ -114,7 +114,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 간장독이요? | — | → [what](#node-what) | 구현 완료 — 엔진 실행 | `10` |
+| 1 | 간장독이요? | — | → [what](#node-what) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
 | 2 | 수레에 실어 오지 그러셨어요. | — | → [cart](#node-cart) | 구현 완료 — 엔진 실행 | `10` |
 | 3 | 이 난리에 간장이 문제예요? | — | → [rude](#node-rude) | 구현 완료 — 엔진 실행 | `10` |
 | 4 | (그냥 지나간다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `10` |
@@ -149,7 +149,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 제가 가져올게요. | — | → [ask](#node-ask) | 구현 완료 — 엔진 실행 | `13` |
+| 1 | 제가 가져올게요. | — | → [ask](#node-ask) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `13` |
 | 2 | 독 하나 때문에 그 길을 가라고요? | — | → [far](#node-far) | 구현 완료 — 엔진 실행 | `13` |
 | 3 | (고개만 숙이고 물러난다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `13` |
 
@@ -174,7 +174,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 살살 걸을게요. | — | → [leave_ok](#node-leave_ok) | 구현 완료 — 엔진 실행 | `15` |
+| 1 | 살살 걸을게요. | — | → [leave_ok](#node-leave_ok) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `15` |
 
 ### node leave_ok
 
@@ -190,7 +190,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (독을 자리에 내려놓는다) | [소지품: soy_crock] | → [whole](#node-whole) | 구현 완료 — 엔진 실행 | `17` |
+| 1 | (독을 자리에 내려놓는다) | [소지품: soy_crock] | → [whole](#node-whole) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `17` |
 | 2 | 깨졌어요. 제 잘못이에요. 이만큼 남았어요. | [소지품: soy_dregs] 그리고 꺼짐([소지품: soy_crock]) | → [honest](#node-honest) | 확인 필요 — 엔진 실행 | `17` |
 | 3 | (깨진 독을 이어 붙여 내놓는다) 한 번 깨졌었어요. | [주문 보유: mending] 그리고 [소지품: soy_dregs] 그리고 꺼짐([소지품: soy_crock]) | → [mended](#node-mended) | 확인 필요 — 엔진 실행 | `17` |
 | 4 | 여기요. 그 독이에요. (다른 독을 내민다) | [소지품: plain_crock] 그리고 꺼짐([소지품: soy_crock])<br>🎲 기만(매력) DC 13 | 성공 → [swap_ok](#node-swap_ok)<br>실패 → [swap_no](#node-swap_no) | 구현 완료 — 엔진 실행 | `17` |
@@ -280,7 +280,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 먹고 다녀요. | — | → [leave_fed](#node-leave_fed) | 구현 완료 — 엔진 실행 | `27` |
+| 1 | 먹고 다녀요. | — | → [leave_fed](#node-leave_fed) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `27` |
 | 2 | 이 아이를 좀 맡아 주시겠어요? | `wl_out` 그리고 꺼짐(`wl_saved`) | → [boy](#node-boy) | 구현 완료 — 엔진 실행 | `27` |
 
 ### node after_lie

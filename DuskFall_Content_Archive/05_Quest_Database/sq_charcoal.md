@@ -15,7 +15,7 @@
 | 실패 단계 | `lost` |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
-| 완료 확인 | 시뮬레이션 길에서는 완료되지 않음(정적 분석만) |
+| 완료 확인 | 줄거리 시뮬레이션 side, side_fight에서 완료 깃발이 켜짐 |
 | 원본 | `data/content/regions/charcoal_wood_quests.json:5` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
@@ -168,6 +168,7 @@ flowchart TD
 조건: 깃발 `cw_met`
 
 - 대화 [cw_mago/greet](../04_Dialogue_Database/cw_mago.md#node-greet) → [`cw_met`](../10_World_State_and_Flags/flags_abc.md#cw_met) · `data/dialogues/cw_mago.json:10`
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ### mittens
 
@@ -180,6 +181,7 @@ flowchart TD
 - 대화 [cw_captain/truth](../04_Dialogue_Database/cw_captain.md#node-truth) 「썰매에서 장갑을 봤어. 마흔 켤레.」 (조건 `cw_mittens`) → [`cw_mittens`](../10_World_State_and_Flags/flags_abc.md#cw_mittens) · `data/dialogues/cw_captain.json:13`
 - 대화 [cw_sewer/who](../04_Dialogue_Database/cw_sewer.md#node-who) 「누구 건데?」 → [`cw_mittens`](../10_World_State_and_Flags/flags_abc.md#cw_mittens) · `data/dialogues/cw_sewer.json:10`
 - [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) 살펴보기 숯을 실은 썰매 `sled_mittens` (살펴보기 성공) → [`cw_mittens`](../10_World_State_and_Flags/flags_abc.md#cw_mittens) · `data/maps/charcoal_wood.json:457`
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ### freed
 
@@ -193,6 +195,7 @@ flowchart TD
 - 대화 [cw_captain/drove](../04_Dialogue_Database/cw_captain.md#node-drove) 「짐 싸. 숯은 반만 가져가고.」 (조건 `cw_free`; 위협(매력) DC 13 성공) → [`cw_free`](../10_World_State_and_Flags/flags_abc.md#cw_free) · `data/dialogues/cw_captain.json:20`
 - 대화 [cw_rud/out](../04_Dialogue_Database/cw_rud.md#node-out) 「(흙을 천으로 받치며 한 명씩 내보낸다)」 (은신(민첩) DC 13 성공) → [`cw_free`](../10_World_State_and_Flags/flags_abc.md#cw_free) · `data/dialogues/cw_rud.json:16`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +100(맵별 배율 적용); 경험치 +75(맵별 배율 적용)
+- 시뮬레이션에서 켜짐: side
 
 ### slain
 
@@ -204,6 +207,7 @@ flowchart TD
 
 - [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)(`cw_captain`) (조건 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_cw_captain`); `cw_captain` 죽음) → [`dead_cw_captain`](../10_World_State_and_Flags/flags_def.md#dead_cw_captain) · `data/maps/charcoal_wood.json:118`
 - [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)(`karak_ford`) (조건 (`cw_deal` 또는 `cw_drove`) 그리고 꺼짐(`dead_cw_captain`); `karak_ford` 죽음) → [`dead_cw_captain`](../10_World_State_and_Flags/flags_def.md#dead_cw_captain) · `data/maps/frozen_ford.json:179`
+- 시뮬레이션에서 켜짐: side_fight
 
 ### drove
 
@@ -226,6 +230,7 @@ flowchart TD
 
 - 대화 [cw_captain/deal](../04_Dialogue_Database/cw_captain.md#node-deal) 「팔 거야. 내가 가서 말할게.」 (조건 `cw_mittens`; 설득(매력) DC 13 성공) → [`cw_deal`](../10_World_State_and_Flags/flags_abc.md#cw_deal) · `data/dialogues/cw_captain.json:19`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +100(맵별 배율 적용)
+- 시뮬레이션에서 켜짐: side
 
 ### done_deal — 완료
 
@@ -238,8 +243,10 @@ flowchart TD
 - 대화 [cw_mago/end_slain](../04_Dialogue_Database/cw_mago.md#node-end_slain) 「다시는 못 오게 해 뒀어요.」 → [`cw_done`](../10_World_State_and_Flags/flags_abc.md#cw_done) · `data/dialogues/cw_mago.json:24`
 - 대화 [cw_mago/end_deal](../04_Dialogue_Database/cw_mago.md#node-end_deal) 「값은 제대로 쳐 받으세요.」 → [`cw_done`](../10_World_State_and_Flags/flags_abc.md#cw_done) · `data/dialogues/cw_mago.json:27`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +75(맵별 배율 적용); 금화 +45; 금화 +60; 아이템 얻음: 상급 치유 물약 ×1; 아이템 얻음: 상급 치유 물약 ×2
+- 시뮬레이션에서 켜짐: side, side_fight
 - 대화 [cw_captain/deal](../04_Dialogue_Database/cw_captain.md#node-deal) 「팔 거야. 내가 가서 말할게.」 (조건 `cw_mittens`; 설득(매력) DC 13 성공) → [`cw_deal`](../10_World_State_and_Flags/flags_abc.md#cw_deal) · `data/dialogues/cw_captain.json:19`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +100(맵별 배율 적용)
+- 시뮬레이션에서 켜짐: side
 
 ### done_drove — 완료
 
@@ -252,6 +259,7 @@ flowchart TD
 - 대화 [cw_mago/end_slain](../04_Dialogue_Database/cw_mago.md#node-end_slain) 「다시는 못 오게 해 뒀어요.」 → [`cw_done`](../10_World_State_and_Flags/flags_abc.md#cw_done) · `data/dialogues/cw_mago.json:24`
 - 대화 [cw_mago/end_deal](../04_Dialogue_Database/cw_mago.md#node-end_deal) 「값은 제대로 쳐 받으세요.」 → [`cw_done`](../10_World_State_and_Flags/flags_abc.md#cw_done) · `data/dialogues/cw_mago.json:27`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +75(맵별 배율 적용); 금화 +45; 금화 +60; 아이템 얻음: 상급 치유 물약 ×1; 아이템 얻음: 상급 치유 물약 ×2
+- 시뮬레이션에서 켜짐: side, side_fight
 - 대화 [cw_captain/drove](../04_Dialogue_Database/cw_captain.md#node-drove) 「짐 싸. 숯은 반만 가져가고.」 (조건 `cw_free`; 위협(매력) DC 13 성공) → [`cw_drove`](../10_World_State_and_Flags/flags_abc.md#cw_drove) · `data/dialogues/cw_captain.json:20`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +100(맵별 배율 적용)
 
@@ -266,8 +274,10 @@ flowchart TD
 - 대화 [cw_mago/end_slain](../04_Dialogue_Database/cw_mago.md#node-end_slain) 「다시는 못 오게 해 뒀어요.」 → [`cw_done`](../10_World_State_and_Flags/flags_abc.md#cw_done) · `data/dialogues/cw_mago.json:24`
 - 대화 [cw_mago/end_deal](../04_Dialogue_Database/cw_mago.md#node-end_deal) 「값은 제대로 쳐 받으세요.」 → [`cw_done`](../10_World_State_and_Flags/flags_abc.md#cw_done) · `data/dialogues/cw_mago.json:27`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +75(맵별 배율 적용); 금화 +45; 금화 +60; 아이템 얻음: 상급 치유 물약 ×1; 아이템 얻음: 상급 치유 물약 ×2
+- 시뮬레이션에서 켜짐: side, side_fight
 - [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)(`cw_captain`) (조건 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_cw_captain`); `cw_captain` 죽음) → [`dead_cw_captain`](../10_World_State_and_Flags/flags_def.md#dead_cw_captain) · `data/maps/charcoal_wood.json:118`
 - [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)(`karak_ford`) (조건 (`cw_deal` 또는 `cw_drove`) 그리고 꺼짐(`dead_cw_captain`); `karak_ford` 죽음) → [`dead_cw_captain`](../10_World_State_and_Flags/flags_def.md#dead_cw_captain) · `data/maps/frozen_ford.json:179`
+- 시뮬레이션에서 켜짐: side_fight
 - `cw_deal`이(가) 꺼져 있어야 한다
 - `cw_drove`이(가) 꺼져 있어야 한다
 

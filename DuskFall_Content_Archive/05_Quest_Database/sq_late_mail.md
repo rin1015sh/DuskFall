@@ -15,7 +15,7 @@
 | 실패 단계 | `lost` |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
-| 완료 확인 | 시뮬레이션 길에서는 완료되지 않음(정적 분석만) |
+| 완료 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk에서 완료 깃발이 켜짐 |
 | 원본 | `data/content/regions/high_pass_quests.json:5` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
@@ -98,6 +98,7 @@ flowchart TD
 
 - 대화 [hp_dorrin/shelve](../04_Dialogue_Database/hp_dorrin.md#node-shelve) 「계속 쌓아 둬요. 찾으러 올 거예요.」 → [`hp_kept`](../10_World_State_and_Flags/flags_ghij.md#hp_kept) · `data/dialogues/hp_dorrin.json:18`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +300(맵별 배율 적용); 금화 +80; 아이템 얻음: 최상급 치유 물약 ×2
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### sent — 완료
 

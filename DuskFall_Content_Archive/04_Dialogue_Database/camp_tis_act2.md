@@ -8,7 +8,7 @@
 | 맵 | 맵과 무관 |
 | 태도 | friendly |
 | 규모 | 노드 12 · 선택지 15(조건 4, 판정 1) · 끝 4 |
-| 실행 확인 | 엔진에서 선택지 15/15 실행, 줄거리 시뮬레이션이 노드 8/12 방문 |
+| 실행 확인 | 엔진에서 선택지 15/15 실행, 줄거리 시뮬레이션이 노드 10/12 방문 |
 | 원본 | `data/dialogues/camp_tis_act2.json` |
 | 기획 메모(원본 note_ko) | 2막 캠프 대화(티스). '그 밤' = [C-티스-2] 직후 — 동전을 처음 떨어뜨림. 자기 목소리(tis_own_voice). 폭로하면 떠남. |
 
@@ -76,7 +76,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (가까이 다가간다) | [love: tis] | → [close](#node-close) | 구현 완료 — 엔진 실행 | `10` |
+| 1 | (가까이 다가간다) | [love: tis] | → [close](#node-close) | 구현 완료 — 줄거리 시뮬레이션(alt, black) · 엔진 실행 | `10` |
 | 2 | 티스. 고요골에서 나온 뒤로 농담을 한 번도 안 했어. | `met_rowena` | → [night](#node-night) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `10` |
 | 3 | 아버지는 좀 어때? | `per_in_camp` | → [per](#node-per) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `10` |
 | 4 | 엄마가 계속 물어보지? 아빠 괜찮냐고. | `tis_mother_tricked` | → [tricked](#node-tricked) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `10` |
@@ -169,7 +169,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | (그대로 조금 더 있는다) | — | → [close_stay](#node-close_stay) | 구현 완료 — 엔진 실행 | `19` |
-| 2 | …할 말이 있어요. 우리, 그만해요. | — | → [close_end](#node-close_end) | 구현 완료 — 엔진 실행 | `19` |
+| 2 | …할 말이 있어요. 우리, 그만해요. | — | → [close_end](#node-close_end) | 구현 완료 — 줄거리 시뮬레이션(alt, black) · 엔진 실행 | `19` |
 
 ### node close_stay
 

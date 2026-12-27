@@ -351,7 +351,7 @@
 
 ## gs_borun_knows
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [gs_borun/truth](../04_Dialogue_Database/gs_borun.md#node-truth) 「꼭대기에 베스나가 있어요. 당신을 말리려고요.」 (조건 `gs_vesna_met` 그리고 꺼짐(`gs_borun_knows`)) · `data/dialogues/gs_borun.json:28`
 - 바꿈: 대화 [gs_borun/stopped](../04_Dialogue_Database/gs_borun.md#node-stopped) 선택지 1 — 선택지 조건(꺼져 있어야 함)
@@ -362,7 +362,7 @@
 
 ## gs_borun_met
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [gs_borun/greet](../04_Dialogue_Database/gs_borun.md#node-greet) · `data/dialogues/gs_borun.json:10`
 - 바꿈: 대화 [gs_borun](../04_Dialogue_Database/gs_borun.md) — 시작 노드 갈림(again)
@@ -371,7 +371,7 @@
 
 ## gs_borun_why
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [gs_borun/whom](../04_Dialogue_Database/gs_borun.md#node-whom) 「누가요?」 (조건 꺼짐(`gs_borun_why`)) · `data/dialogues/gs_borun.json:14`
 - 바꿈: 대화 [gs_borun/wind](../04_Dialogue_Database/gs_borun.md#node-wind) 선택지 4 — 선택지 조건(꺼져 있어야 함)
@@ -382,7 +382,7 @@
 
 ## gs_golem_met
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [gs_golem/greet](../04_Dialogue_Database/gs_golem.md#node-greet) · `data/dialogues/gs_golem.json:10`
 - 바꾸는 것 없음
@@ -397,7 +397,7 @@
 
 ## gs_graves_told
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [gs_borun/graves](../04_Dialogue_Database/gs_borun.md#node-graves) 「단에 묘비가 섞여 있어요.」 (조건 `gs_graves` 그리고 꺼짐(`gs_graves_told`)) · `data/dialogues/gs_borun.json:17`
 - 바꿈: 대화 [gs_borun/golem](../04_Dialogue_Database/gs_borun.md#node-golem) 선택지 2 — 선택지 조건(꺼져 있어야 함)
@@ -405,7 +405,7 @@
 
 ## gs_hammer
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [gs_borun/stop2](../04_Dialogue_Database/gs_borun.md#node-stop2) 「(함께 해를 본다)」 (조건 `gs_needle`) · `data/dialogues/gs_borun.json:27`
 - 켬: 대화 [gs_borun/hammer](../04_Dialogue_Database/gs_borun.md#node-hammer) 「보기 좋네요.」 (조건 꺼짐(`gs_hammer`)) · `data/dialogues/gs_borun.json:35`
@@ -413,14 +413,14 @@
 
 ## gs_hands_seen
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [gs_golem/laid0](../04_Dialogue_Database/gs_golem.md#node-laid0) 「(지켜본다)」 (조건 (`gs_order` 또는 `gs_borun_knows`) 그리고 꺼짐(`gs_vesna_yes`) 그리고 꺼짐(`dead_gs_vesna`)) · `data/dialogues/gs_golem.json:17`
 - 바꾸는 것 없음
 
 ## gs_laid
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [gs_golem/laid](../04_Dialogue_Database/gs_golem.md#node-laid) 「(지켜본다)」 (조건 (`gs_order` 또는 `gs_borun_knows`) 그리고 (`gs_vesna_yes` 또는 `dead_gs_vesna`)) · `data/dialogues/gs_golem.json:18`
 - 바꿈: 대화 [gs_borun](../04_Dialogue_Database/gs_borun.md) — 시작 노드 갈림(up_alone)
@@ -438,14 +438,14 @@
 
 ## gs_line_free
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [gs_chimera/goat_y](../04_Dialogue_Database/gs_chimera.md#node-goat_y) 「(양배추를 내민다)」 (조건 꺼짐(`gs_vote_goat`) 그리고 꺼짐(`gs_no_goat`) 그리고 [소지품: cabbage]) · `data/dialogues/gs_chimera.json:17`
 - 바꾸는 것 없음
 
 ## gs_met
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [gs_borun/up](../04_Dialogue_Database/gs_borun.md#node-up) 「아무 말 말고, 옆에 앉아요.」 · `data/dialogues/gs_borun.json:32`
 - 켬: 대화 [gs_borun/up_alone](../04_Dialogue_Database/gs_borun.md#node-up_alone) · `data/dialogues/gs_borun.json:33`
@@ -472,7 +472,7 @@
 
 ## gs_nest_ok
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side
 
 - 켬: 대화 [gs_chimera/pass](../04_Dialogue_Database/gs_chimera.md#node-pass) 「그럼 표결합시다.」 (조건 `gs_vote_lion` 그리고 `gs_vote_goat`) · `data/dialogues/gs_chimera.json:22`
 - 바꿈: 대화 [gs_chimera](../04_Dialogue_Database/gs_chimera.md) — 시작 노드 갈림(ok)
@@ -542,7 +542,7 @@
 
 ## gs_rope
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [gs_borun/belt](../04_Dialogue_Database/gs_borun.md#node-belt) 「벼랑으로 올라가 보고 싶어요. 줄이 있을까요?」 (조건 꺼짐(`gs_rope`)) · `data/dialogues/gs_borun.json:19`
 - 켬: 대화 [gs_chimera/pass](../04_Dialogue_Database/gs_chimera.md#node-pass) 「그럼 표결합시다.」 (조건 `gs_vote_lion` 그리고 `gs_vote_goat`) · `data/dialogues/gs_chimera.json:22`
@@ -564,7 +564,7 @@
 
 ## gs_rope_asked
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [gs_wida/rope](../04_Dialogue_Database/gs_wida.md#node-rope) 「꼭대기로 가는 다른 길은 없어요?」 (조건 꺼짐(`gs_rope`) 그리고 꺼짐(`gs_rope_asked`)) · `data/dialogues/gs_wida.json:16`
 - 바꿈: 대화 [gs_wida/again](../04_Dialogue_Database/gs_wida.md#node-again) 선택지 3 — 선택지 조건(꺼져 있어야 함)
@@ -590,14 +590,14 @@
 
 ## gs_sums_told
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [gs_wida/sums](../04_Dialogue_Database/gs_wida.md#node-sums) 「해까지 얼마나 남았죠?」 · `data/dialogues/gs_wida.json:13`
 - 바꿈: 대화 [gs_borun/again](../04_Dialogue_Database/gs_borun.md#node-again) 선택지 5 — 선택지 조건
 
 ## gs_three_met
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [gs_chimera/greet](../04_Dialogue_Database/gs_chimera.md#node-greet) · `data/dialogues/gs_chimera.json:10`
 - 바꿈: 대화 [gs_chimera](../04_Dialogue_Database/gs_chimera.md) — 시작 노드 갈림(again)
@@ -613,14 +613,14 @@
 
 ## gs_trident
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [gs_vesna/gift](../04_Dialogue_Database/gs_vesna.md#node-gift) 「그럴게요.」 (조건 꺼짐(`gs_trident`)) · `data/dialogues/gs_vesna.json:24`
 - 바꿈: 대화 [gs_vesna/top](../04_Dialogue_Database/gs_vesna.md#node-top) 선택지 1 — 선택지 조건(꺼져 있어야 함)
 
 ## gs_vesna_met
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [gs_vesna/greet](../04_Dialogue_Database/gs_vesna.md#node-greet) · `data/dialogues/gs_vesna.json:10`
 - 바꿈: 대화 [gs_borun/whom](../04_Dialogue_Database/gs_borun.md#node-whom) 선택지 2 — 선택지 조건
@@ -636,7 +636,7 @@
 
 ## gs_vesna_yes
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [gs_vesna/yes](../04_Dialogue_Database/gs_vesna.md#node-yes) 「오늘 하루만 밀지 말아요. 올라오게.」 (조건 `gs_borun_why`) · `data/dialogues/gs_vesna.json:17`
 - 바꿈: 대화 [gs_golem/right](../04_Dialogue_Database/gs_golem.md#node-right) 선택지 1 — 선택지 조건
@@ -646,7 +646,7 @@
 
 ## gs_vote_dragon
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [gs_chimera/dragon_y](../04_Dialogue_Database/gs_chimera.md#node-dragon_y) 「(금화 200닢을 낸다)」 (조건 꺼짐(`gs_vote_dragon`) 그리고 꺼짐(`gs_no_dragon`); 금화 200 지불) · `data/dialogues/gs_chimera.json:20`
 - 바꿈: 대화 [gs_chimera/floor](../04_Dialogue_Database/gs_chimera.md#node-floor) 선택지 3 — 선택지 조건(꺼져 있어야 함)
@@ -676,7 +676,7 @@
 
 ## gs_vote_goat
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [gs_chimera/goat_y](../04_Dialogue_Database/gs_chimera.md#node-goat_y) 「(양배추를 내민다)」 (조건 꺼짐(`gs_vote_goat`) 그리고 꺼짐(`gs_no_goat`) 그리고 [소지품: cabbage]) · `data/dialogues/gs_chimera.json:17`
 - 바꿈: 대화 [gs_chimera/floor](../04_Dialogue_Database/gs_chimera.md#node-floor) 선택지 2 — 선택지 조건(꺼져 있어야 함)
@@ -752,7 +752,7 @@
 
 ## gs_wida_met
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [gs_wida/greet](../04_Dialogue_Database/gs_wida.md#node-greet) · `data/dialogues/gs_wida.json:10`
 - 바꿈: 대화 [gs_wida](../04_Dialogue_Database/gs_wida.md) — 시작 노드 갈림(again)
@@ -980,7 +980,7 @@
 
 ## hada_met
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [hada_march/ledger](../04_Dialogue_Database/hada_march.md#node-ledger) · `data/dialogues/hada_march.json:10`
 - 켬: 대화 [hada_march/plain](../04_Dialogue_Database/hada_march.md#node-plain) · `data/dialogues/hada_march.json:11`
@@ -988,7 +988,7 @@
 
 ## hada_seal
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [hada_march/seal](../04_Dialogue_Database/hada_march.md#node-seal) 「밀 이삭 셋을 묶은 도장, 본 적 있어요?」 (조건 꺼짐(`hada_seal`)) · `data/dialogues/hada_march.json:14`
 - 바꿈: 대화 [hada_march/again](../04_Dialogue_Database/hada_march.md#node-again) 선택지 1 — 선택지 조건(꺼져 있어야 함)
@@ -1075,14 +1075,14 @@
 
 ## house_bread_count
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: x_erase, x_rite, x_walk
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [house_cook/fewer](../04_Dialogue_Database/house_cook.md#node-fewer) 「손님이 줄었어요?」 · `data/dialogues/house_cook.json:68`
 - 바꿈: 대화 [abbess_serei/shelter](../04_Dialogue_Database/abbess_serei.md#node-shelter) 선택지 5 — 선택지 조건
 
 ## house_bread_got
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: x_erase, x_rite, x_walk
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [house_cook/bread](../04_Dialogue_Database/house_cook.md#node-bread) 「하나 얻어도 돼요?」 (조건 꺼짐(`house_bread_got`)) · `data/dialogues/house_cook.json:112`
 - 바꿈: 대화 [house_cook/greet](../04_Dialogue_Database/house_cook.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)
@@ -1195,7 +1195,7 @@
 
 ## house_saw_rows
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: x_erase, x_rite, x_walk
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [house_doubter/wrong](../04_Dialogue_Database/house_doubter.md#node-wrong) 「손을 떠네요. 무슨 일 있었어요?」 · `data/dialogues/house_doubter.json:81`
 - 바꿈: 대화 [house_waiting/greet](../04_Dialogue_Database/house_waiting.md#node-greet) 선택지 3 — 선택지 조건
@@ -1250,7 +1250,7 @@
 
 ## house_wardens_away
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: x_erase, x_rite, x_walk
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [house_doubter/helps](../04_Dialogue_Database/house_doubter.md#node-helps) 「봤다고 말한 사람은 당신 하나예요. 하나면 충분해요.」 (설득(매력) DC 13 성공) · `data/dialogues/house_doubter.json:132`
 - 바꿈: 대화 [house_doubter](../04_Dialogue_Database/house_doubter.md) — 시작 노드 갈림(after)
@@ -1280,7 +1280,7 @@
 
 ## hp_bag_back
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [hp_dorrin/shelve](../04_Dialogue_Database/hp_dorrin.md#node-shelve) 「계속 쌓아 둬요. 찾으러 올 거예요.」 · `data/dialogues/hp_dorrin.json:18`
 - 켬: 대화 [hp_dorrin/send](../04_Dialogue_Database/hp_dorrin.md#node-send) 「돌려보내요. 부친 사람들도 알아야죠.」 · `data/dialogues/hp_dorrin.json:19`
@@ -1289,7 +1289,7 @@
 
 ## hp_kept
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [hp_dorrin/shelve](../04_Dialogue_Database/hp_dorrin.md#node-shelve) 「계속 쌓아 둬요. 찾으러 올 거예요.」 · `data/dialogues/hp_dorrin.json:18`
 - 바꿈: 대화 [hp_dorrin](../04_Dialogue_Database/hp_dorrin.md) — 시작 노드 갈림(kept)
@@ -1344,7 +1344,7 @@
 
 ## iren_chose_end
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: leave
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
 - 켬: 대화 [iren_last/end](../04_Dialogue_Database/iren_last.md#node-end) 「별을 보고 싶다고 했잖아요. 밤이 와야 떠요.」 (설득(매력) DC 18 성공) · `data/dialogues/iren_last.json:116`
 - 바꿈: 퀘스트 [멈춘 숨](../05_Quest_Database/cq_iren.md) — 퀘스트 단계 end (완료)
@@ -1445,7 +1445,7 @@
 
 ## iren_made_anchor
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: leave
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
 - 켬: 대화 [spare_anchor/iren](../04_Dialogue_Database/spare_anchor.md#node-iren) 「[이렌] 이렌. 저 빛 속에 서 줘요.」 (조건 [동행: iren]) · `data/dialogues/spare_anchor.json:69`
 - 바꿈: 퀘스트 [멈춘 숨](../05_Quest_Database/cq_iren.md) — 퀘스트 단계 anchor
@@ -1493,7 +1493,7 @@
 
 ## iren_told_illness
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: dead, leave
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
 - 켬: 대화 [iren_tithe/why](../04_Dialogue_Database/iren_tithe.md#node-why) 「다정한 사람이 왜 이런 줄 앞에 서 있어요?」 · `data/dialogues/iren_tithe.json:14`
 - 바꿈: 퀘스트 [멈춘 숨](../05_Quest_Database/cq_iren.md) — 퀘스트 시작
@@ -1501,7 +1501,7 @@
 
 ## iren_turned
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, king, leave, seat, solo, talk, x_rite, x_walk
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, king, seat, solo, talk, x_rite, x_walk
 
 - 켬: 대화 [iren_hospice/turned](../04_Dialogue_Database/iren_hospice.md#node-turned) 「이건 자비가 아니라 저장고예요.」 (설득(매력) DC 16 성공) · `data/dialogues/iren_hospice.json:170`
 - 바꿈: 대화 [bond_iren_3](../04_Dialogue_Database/bond_iren_3.md) — 긴 휴식 장면 조건

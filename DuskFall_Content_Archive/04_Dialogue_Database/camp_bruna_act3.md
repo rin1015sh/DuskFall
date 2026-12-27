@@ -8,7 +8,7 @@
 | 맵 | 맵과 무관 |
 | 태도 | friendly |
 | 규모 | 노드 8 · 선택지 10(조건 2, 판정 0) · 끝 3 |
-| 실행 확인 | 엔진에서 선택지 10/10 실행, 줄거리 시뮬레이션이 노드 5/8 방문 |
+| 실행 확인 | 엔진에서 선택지 10/10 실행, 줄거리 시뮬레이션이 노드 7/8 방문 |
 | 원본 | `data/dialogues/camp_bruna_act3.json` |
 | 기획 메모(원본 note_ko) | 3막 캠프(브루나). |
 
@@ -65,7 +65,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (가까이 다가간다) | [love: bruna] | → [close](#node-close) | 구현 완료 — 엔진 실행 | `10` |
+| 1 | (가까이 다가간다) | [love: bruna] | → [close](#node-close) | 구현 완료 — 줄거리 시뮬레이션(talk) · 엔진 실행 | `10` |
 | 2 | (이름의 책을 내민다) 읽어 줄 이름이 있어요. | [이름의 책: unread] | → [names](#node-names) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, talk, x_erase) · 엔진 실행 | `10` |
 | 3 | 내일 끝나면 뭐 할 거예요? | — | → [after](#node-after) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `10` |
 | 4 | 무서워요? | — | → [scared](#node-scared) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `10` |
@@ -118,7 +118,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | (그대로 조금 더 있는다) | — | → [close_stay](#node-close_stay) | 구현 완료 — 엔진 실행 | `15` |
-| 2 | …할 말이 있어요. 우리, 그만해요. | — | → [close_end](#node-close_end) | 구현 완료 — 엔진 실행 | `15` |
+| 2 | …할 말이 있어요. 우리, 그만해요. | — | → [close_end](#node-close_end) | 구현 완료 — 줄거리 시뮬레이션(talk) · 엔진 실행 | `15` |
 
 ### node close_stay
 

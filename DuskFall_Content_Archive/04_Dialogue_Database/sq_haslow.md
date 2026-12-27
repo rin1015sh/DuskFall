@@ -8,7 +8,7 @@
 | 맵 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 | 태도 | friendly |
 | 규모 | 노드 12 · 선택지 16(조건 3, 판정 2) · 끝 7 |
-| 실행 확인 | 엔진에서 선택지 16/16 실행, 줄거리 시뮬레이션이 노드 0/12 방문 |
+| 실행 확인 | 엔진에서 선택지 16/16 실행, 줄거리 시뮬레이션이 노드 6/12 방문 |
 | 원본 | `data/dialogues/sq_haslow.json` |
 | 기획 메모(원본 note_ko) | 마지막 손님 ① 간판장이 — 위니의 할아버지. 빨간 문. |
 
@@ -84,7 +84,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 마리엘이 전해 달래요. 문은 아직 빨갛다고. | `wn_grandpa` | → [door](#node-door) | 구현 완료 — 엔진 실행 | `10` |
-| 2 | 손톱의 그 빨간색은 뭐예요? | — | → [red](#node-red) | 구현 완료 — 엔진 실행 | `10` |
+| 2 | 손톱의 그 빨간색은 뭐예요? | — | → [red](#node-red) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
 | 3 | 얼마나 기다렸는지 알아요? | — | → [long](#node-long) | 구현 완료 — 엔진 실행 | `10` |
 | 4 | (자리를 뜬다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `10` |
 
@@ -98,7 +98,7 @@ flowchart TD
 |---|---|---|---|---|---|
 | 1 | (잿개울의 빨간 문을 봤다고 말한다) | (`wn_home` 또는 `wn_done`) | → [saw](#node-saw) | 구현 완료 — 엔진 실행 | `11` |
 | 2 | 문이 빨가면 아이도 잘 찾을 거예요. 아이한테도 길이니까. | 🎲 설득(매력) DC 15 | 성공 → [soft](#node-soft)<br>실패 → [hard](#node-hard) | 구현 완료 — 엔진 실행 | `11` |
-| 3 | 얼마나 기다렸는지 알아요? | — | → [long](#node-long) | 구현 완료 — 엔진 실행 | `11` |
+| 3 | 얼마나 기다렸는지 알아요? | — | → [long](#node-long) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `11` |
 | 4 | (자리를 뜬다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `11` |
 
 ### node long
@@ -110,7 +110,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 반나절이에요. | — | → [half](#node-half) | 구현 완료 — 엔진 실행 | `12` |
-| 2 | 열다섯 해예요. 따님은 어른이 됐어요. | — | → [truth](#node-truth) | 구현 완료 — 엔진 실행 | `12` |
+| 2 | 열다섯 해예요. 따님은 어른이 됐어요. | — | → [truth](#node-truth) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `12` |
 | 3 | (자리를 뜬다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `12` |
 
 ### node half
@@ -127,7 +127,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 딸이 하나 있어요. 위니. 신발을 늘 바꿔 신어요. | `wn_done` | → [door](#node-door) | 구현 완료 — 엔진 실행 | `14` |
+| 1 | 딸이 하나 있어요. 위니. 신발을 늘 바꿔 신어요. | `wn_done` | → [door](#node-door) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `14` |
 | 2 | (간판을 가리킨다) 아버지를 닮았으면, 뭐든 끝까지 칠하는 사람이겠죠. | 🎲 설득(매력) DC 13 | 성공 → [soft](#node-soft)<br>실패 → [hard](#node-hard) | 구현 완료 — 엔진 실행 | `14` |
 | 3 | 저도 몰라요. 직접 보러 가요. | — | → [soft2](#node-soft2) | 구현 완료 — 엔진 실행 | `14` |
 

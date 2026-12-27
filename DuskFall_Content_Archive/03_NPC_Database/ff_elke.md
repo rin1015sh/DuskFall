@@ -14,7 +14,7 @@
 | 거래 | 없음 |
 | 죽을 수 있는가 | 생물로 배치되어 공격할 수 있다(중립이면 범죄로 처리 — `scripts/rules/law.gd`). 죽으면 [`dead_ff_elke`](../10_World_State_and_Flags/flags_def.md#dead_ff_elke)이(가) 켜진다. |
 | 관련 퀘스트 | [겨울의 한 시각](../05_Quest_Database/sq_frozen_hour.md)(퀘스트 단계 elke, 퀘스트 단계 fuel, 퀘스트 단계 left (완료), 퀘스트 단계 lost (실패), 퀘스트 단계 thaw (완료), 퀘스트 시작) |
-| 실행 확인 | 엔진 단위 실행 |
+| 실행 확인 | 줄거리 시뮬레이션 side, side_fight |
 
 **놓인 자리와 등장 조건**
 

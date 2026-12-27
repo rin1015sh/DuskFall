@@ -9,7 +9,7 @@
 | 테스트 ID | SK-001 |
 | 목적 | 2막으로 넘어가면 닫히는 것과 새로 열리는 것 |
 | 시작 조건 | 앞의 곁가지 퀘스트를 하나도 하지 않은 상태 |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=act2_started --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=act2_started --debug=1` |
 | 필요한 캐릭터·아이템 | 비교를 위해 넘어가기 전에 저장 |
 | 행동 | 넘어가게 하는 일: 대화 `border_threshold/cross` 「넘는다. 남은 일은 여기 두고 간다.」<br>넘어간 뒤 아래 자리를 확인한다. |
 | 대화 선택지 | 없음 |
@@ -28,7 +28,7 @@
 | 테스트 ID | SK-002 |
 | 목적 | 3막으로 넘어가면 닫히는 것과 새로 열리는 것 |
 | 시작 조건 | 앞의 곁가지 퀘스트를 하나도 하지 않은 상태 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=act3_started --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=act3_started --debug=1` |
 | 필요한 캐릭터·아이템 | 비교를 위해 넘어가기 전에 저장 |
 | 행동 | 넘어가게 하는 일: 대화 `calledan_threshold/cross` 「넘는다. 저녁 들판에는 다시 못 온다.」<br>넘어간 뒤 아래 자리를 확인한다. |
 | 대화 선택지 | 없음 |
@@ -47,7 +47,7 @@
 | 테스트 ID | SK-003 |
 | 목적 | 종이 3번 울리면 닫히는 것과 새로 열리는 것 |
 | 시작 조건 | 앞의 곁가지 퀘스트를 하나도 하지 않은 상태 |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=bell_3 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=bell_3 --debug=1` |
 | 필요한 캐릭터·아이템 | 비교를 위해 넘어가기 전에 저장 |
 | 행동 | 넘어가게 하는 일: 종 `bell_3`(종 3번째)<br>넘어간 뒤 아래 자리를 확인한다. |
 | 대화 선택지 | 없음 |
@@ -66,7 +66,7 @@
 | 테스트 ID | SK-004 |
 | 목적 | 종이 4번 울리면 닫히는 것과 새로 열리는 것 |
 | 시작 조건 | 앞의 곁가지 퀘스트를 하나도 하지 않은 상태 |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=bell_4 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=bell_4 --debug=1` |
 | 필요한 캐릭터·아이템 | 비교를 위해 넘어가기 전에 저장 |
 | 행동 | 넘어가게 하는 일: 종 `bell_4`(종 4번째)<br>넘어간 뒤 아래 자리를 확인한다. |
 | 대화 선택지 | 없음 |
@@ -85,7 +85,7 @@
 | 테스트 ID | SK-005 |
 | 목적 | 종이 5번 울리면 닫히는 것과 새로 열리는 것 |
 | 시작 조건 | 앞의 곁가지 퀘스트를 하나도 하지 않은 상태 |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=bell_5 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=bell_5 --debug=1` |
 | 필요한 캐릭터·아이템 | 비교를 위해 넘어가기 전에 저장 |
 | 행동 | 넘어가게 하는 일: 종 `bell_5`(종 5번째)<br>넘어간 뒤 아래 자리를 확인한다. |
 | 대화 선택지 | 없음 |
@@ -104,7 +104,7 @@
 | 테스트 ID | SK-006 |
 | 목적 | 종이 6번 울리면 닫히는 것과 새로 열리는 것 |
 | 시작 조건 | 앞의 곁가지 퀘스트를 하나도 하지 않은 상태 |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=bell_6 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=bell_6 --debug=1` |
 | 필요한 캐릭터·아이템 | 비교를 위해 넘어가기 전에 저장 |
 | 행동 | 넘어가게 하는 일: 종 `bell_6`(종 6번째)<br>넘어간 뒤 아래 자리를 확인한다. |
 | 대화 선택지 | 없음 |
@@ -123,7 +123,7 @@
 | 테스트 ID | SK-007 |
 | 목적 | 저녁의 집 본원을(를) 아예 들르지 않는다 |
 | 시작 조건 | 이 맵에 가지 않고 본편을 끝까지 간다 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=act2_started,act3_started,knows_wick --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=act2_started,act3_started,knows_wick --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 칼레단부터 결말까지 간다. 최소 경로 [min](routes/min.md)이 같은 조건이다. |
 | 대화 선택지 | 없음 |
@@ -142,7 +142,7 @@
 | 테스트 ID | SK-008 |
 | 목적 | 옛 천문관을(를) 아예 들르지 않는다 |
 | 시작 조건 | 이 맵에 가지 않고 본편을 끝까지 간다 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=act2_started,act3_started,knows_wick --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=act2_started,act3_started,knows_wick --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 칼레단부터 결말까지 간다. 최소 경로 [min](routes/min.md)이 같은 조건이다. |
 | 대화 선택지 | 없음 |
@@ -161,7 +161,7 @@
 | 테스트 ID | SK-009 |
 | 목적 | 일곱째 관문을(를) 아예 들르지 않는다 |
 | 시작 조건 | 이 맵에 가지 않고 본편을 끝까지 간다 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=act2_started,act3_started,knows_wick --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=act2_started,act3_started,knows_wick --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 칼레단부터 결말까지 간다. 최소 경로 [min](routes/min.md)이 같은 조건이다. |
 | 대화 선택지 | 없음 |
@@ -180,7 +180,7 @@
 | 테스트 ID | SK-010 |
 | 목적 | 올루네 사원을(를) 아예 들르지 않는다 |
 | 시작 조건 | 이 맵에 가지 않고 본편을 끝까지 간다 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=act2_started,act3_started,knows_wick --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=act2_started,act3_started,knows_wick --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 칼레단부터 결말까지 간다. 최소 경로 [min](routes/min.md)이 같은 조건이다. |
 | 대화 선택지 | 없음 |
@@ -199,7 +199,7 @@
 | 테스트 ID | SK-011 |
 | 목적 | 호박 정원을(를) 아예 들르지 않는다 |
 | 시작 조건 | 이 맵에 가지 않고 본편을 끝까지 간다 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=act2_started,act3_started,knows_wick --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=act2_started,act3_started,knows_wick --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 칼레단부터 결말까지 간다. 최소 경로 [min](routes/min.md)이 같은 조건이다. |
 | 대화 선택지 | 없음 |
@@ -218,7 +218,7 @@
 | 테스트 ID | SK-012 |
 | 목적 | 종골을(를) 아예 들르지 않는다 |
 | 시작 조건 | 이 맵에 가지 않고 본편을 끝까지 간다 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=act2_started,act3_started,knows_wick --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=act2_started,act3_started,knows_wick --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 칼레단부터 결말까지 간다. 최소 경로 [min](routes/min.md)이 같은 조건이다. |
 | 대화 선택지 | 없음 |
@@ -237,7 +237,7 @@
 | 테스트 ID | SK-013 |
 | 목적 | 회색귀 옛 굴을(를) 아예 들르지 않는다 |
 | 시작 조건 | 이 맵에 가지 않고 본편을 끝까지 간다 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=act2_started,act3_started,knows_wick --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=act2_started,act3_started,knows_wick --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 칼레단부터 결말까지 간다. 최소 경로 [min](routes/min.md)이 같은 조건이다. |
 | 대화 선택지 | 없음 |
@@ -256,7 +256,7 @@
 | 테스트 ID | SK-014 |
 | 목적 | 하루장터을(를) 아예 들르지 않는다 |
 | 시작 조건 | 이 맵에 가지 않고 본편을 끝까지 간다 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=act2_started,act3_started,knows_wick --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=act2_started,act3_started,knows_wick --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 칼레단부터 결말까지 간다. 최소 경로 [min](routes/min.md)이 같은 조건이다. |
 | 대화 선택지 | 없음 |
@@ -275,7 +275,7 @@
 | 테스트 ID | SK-015 |
 | 목적 | 빛 없는 옥을(를) 아예 들르지 않는다 |
 | 시작 조건 | 이 맵에 가지 않고 본편을 끝까지 간다 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=act2_started,act3_started,knows_wick --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=act2_started,act3_started,knows_wick --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 칼레단부터 결말까지 간다. 최소 경로 [min](routes/min.md)이 같은 조건이다. |
 | 대화 선택지 | 없음 |
@@ -294,7 +294,7 @@
 | 테스트 ID | SK-016 |
 | 목적 | 한낮 수도원을(를) 아예 들르지 않는다 |
 | 시작 조건 | 이 맵에 가지 않고 본편을 끝까지 간다 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=act2_started,act3_started,knows_wick --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=act2_started,act3_started,knows_wick --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 칼레단부터 결말까지 간다. 최소 경로 [min](routes/min.md)이 같은 조건이다. |
 | 대화 선택지 | 없음 |
@@ -313,7 +313,7 @@
 | 테스트 ID | SK-017 |
 | 목적 | 별배 무덤을(를) 아예 들르지 않는다 |
 | 시작 조건 | 이 맵에 가지 않고 본편을 끝까지 간다 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=act2_started,act3_started,knows_wick --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=act2_started,act3_started,knows_wick --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 칼레단부터 결말까지 간다. 최소 경로 [min](routes/min.md)이 같은 조건이다. |
 | 대화 선택지 | 없음 |
@@ -332,7 +332,7 @@
 | 테스트 ID | SK-018 |
 | 목적 | 바르탄, 먹힌 뒤을(를) 아예 들르지 않는다 |
 | 시작 조건 | 이 맵에 가지 않고 본편을 끝까지 간다 |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=act2_started,act3_started,knows_wick --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=act2_started,act3_started,knows_wick --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 칼레단부터 결말까지 간다. 최소 경로 [min](routes/min.md)이 같은 조건이다. |
 | 대화 선택지 | 없음 |

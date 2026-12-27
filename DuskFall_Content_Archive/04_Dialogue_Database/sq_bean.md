@@ -8,7 +8,7 @@
 | 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 | 태도 | friendly |
 | 규모 | 노드 6 · 선택지 6(조건 3, 판정 1) · 끝 4 |
-| 실행 확인 | 엔진에서 선택지 6/6 실행, 줄거리 시뮬레이션이 노드 0/6 방문 |
+| 실행 확인 | 엔진에서 선택지 6/6 실행, 줄거리 시뮬레이션이 노드 4/6 방문 |
 | 원본 | `data/dialogues/sq_bean.json` |
 | 기획 메모(원본 note_ko) | 빨간 문 집의 개. 달래면 wn_dog(아이에게 '개를 따라가자'가 열린다). 짐승의 말이면 엄마가 간 곳까지. |
 
@@ -65,9 +65,9 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (쪼그려 앉아 손등을 내민다) | 🎲 동물 조련(지혜) DC 10 | 성공 → [calm](#node-calm)<br>실패 → [snap](#node-snap) | 구현 완료 — 엔진 실행 | `10` |
+| 1 | (쪼그려 앉아 손등을 내민다) | 🎲 동물 조련(지혜) DC 10 | 성공 → [calm](#node-calm)<br>실패 → [snap](#node-snap) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `10` |
 | 2 | 너, 누굴 기다리는 거야? | [주문 보유: speak_with_animals] | → [talk](#node-talk) | 구현 완료 — 엔진 실행 | `10` |
-| 3 | (먹을 것을 하나 던져 준다) | [소지품: dried_beef_sausage] | → [calm](#node-calm)<br>아이템 잃음: [말린 소고기 소시지](../07_Item_and_Equipment_Database/item_food.md#dried_beef_sausage) ×1 | 구현 완료 — 엔진 실행 | `10` |
+| 3 | (먹을 것을 하나 던져 준다) | [소지품: dried_beef_sausage] | → [calm](#node-calm)<br>아이템 잃음: [말린 소고기 소시지](../07_Item_and_Equipment_Database/item_food.md#dried_beef_sausage) ×1 | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `10` |
 | 4 | (그냥 둔다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `10` |
 
 ### node calm
@@ -103,7 +103,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 너, 누굴 기다리는 거야? | [주문 보유: speak_with_animals] | → [talk](#node-talk) | 구현 완료 — 엔진 실행 | `14` |
-| 2 | (귀 뒤를 긁어 준다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `14` |
+| 2 | (귀 뒤를 긁어 준다) | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `14` |
 
 ### node leave
 

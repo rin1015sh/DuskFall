@@ -8,7 +8,7 @@
 | 맵 | 맵과 무관 |
 | 태도 | friendly |
 | 규모 | 노드 11 · 선택지 15(조건 4, 판정 0) · 끝 4 |
-| 실행 확인 | 엔진에서 선택지 15/15 실행, 줄거리 시뮬레이션이 노드 7/11 방문 |
+| 실행 확인 | 엔진에서 선택지 15/15 실행, 줄거리 시뮬레이션이 노드 9/11 방문 |
 | 원본 | `data/dialogues/camp_isern_act1.json` |
 | 기획 메모(원본 note_ko) | 1막 캠프 대화(이세른) + [C-이세른-1] 낯익은 글자(불탄 마차 계산서 — 조사 태그 wreck_calc_found). |
 
@@ -74,7 +74,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (가까이 다가간다) | [love: isern] | → [close](#node-close) | 구현 완료 — 엔진 실행 | `10` |
+| 1 | (가까이 다가간다) | [love: isern] | → [close](#node-close) | 구현 완료 — 줄거리 시뮬레이션(leave) · 엔진 실행 | `10` |
 | 2 | 불탄 마차에서 계산서가 나왔어요. 서명이 I. M.이던데요. | `wreck_calc_found` | → [calc](#node-calc) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
 | 3 | 누구한테 쓰는 편지예요? | — | → [maren](#node-maren) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
 | 4 | 요즘은 하루에 몇 번이나 틀려요? | `isern_corrected` | → [corrected](#node-corrected) | 구현 완료 — 엔진 실행 | `10` |
@@ -160,7 +160,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | (그대로 조금 더 있는다) | — | → [close_stay](#node-close_stay) | 구현 완료 — 엔진 실행 | `18` |
-| 2 | …할 말이 있어요. 우리, 그만해요. | — | → [close_end](#node-close_end) | 구현 완료 — 엔진 실행 | `18` |
+| 2 | …할 말이 있어요. 우리, 그만해요. | — | → [close_end](#node-close_end) | 구현 완료 — 줄거리 시뮬레이션(leave) · 엔진 실행 | `18` |
 
 ### node close_stay
 

@@ -8,7 +8,7 @@
 | 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 | 태도 | friendly |
 | 규모 | 노드 11 · 선택지 10(조건 4, 판정 0) · 끝 7 |
-| 실행 확인 | 엔진에서 선택지 10/10 실행, 줄거리 시뮬레이션이 노드 0/11 방문 |
+| 실행 확인 | 엔진에서 선택지 10/10 실행, 줄거리 시뮬레이션이 노드 3/11 방문 |
 | 원본 | `data/dialogues/sq_winny_home.json` |
 | 기획 메모(원본 note_ko) | 빨간 문 앞. 집에는 아무도 없다 → 집에 두기·사당에 맡기기·엄마 찾기(농가 지하실). |
 
@@ -83,7 +83,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 잠깐만. 안을 먼저 볼게. | — | → [inside](#node-inside) | 구현 완료 — 엔진 실행 | `11` |
+| 1 | 잠깐만. 안을 먼저 볼게. | — | → [inside](#node-inside) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `11` |
 | 2 | 엄마가 어디 가셨을까? | — | → [where](#node-where) | 구현 완료 — 엔진 실행 | `11` |
 
 ### node wait
@@ -110,7 +110,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 엄마는 널 찾으러 가셨어. 내가 모셔 올게. 집 안에서 기다려. | — | → [find](#node-find) | 구현 완료 — 엔진 실행 | `13` |
-| 2 | 집 안에서 문 걸고 기다려. 콩이랑 같이. | — | → [latch](#node-latch) | 구현 완료 — 엔진 실행 | `13` |
+| 2 | 집 안에서 문 걸고 기다려. 콩이랑 같이. | — | → [latch](#node-latch) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `13` |
 | 3 | 언덕 너머 사당에 가 있자. 거기는 어른이 있어. | — | → [shrine](#node-shrine) | 구현 완료 — 엔진 실행 | `13` |
 
 ### node where

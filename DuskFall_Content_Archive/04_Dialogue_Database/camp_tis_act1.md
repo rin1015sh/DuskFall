@@ -8,7 +8,7 @@
 | 맵 | 맵과 무관 |
 | 태도 | friendly |
 | 규모 | 노드 12 · 선택지 18(조건 6, 판정 0) · 끝 3 |
-| 실행 확인 | 엔진에서 선택지 18/18 실행, 줄거리 시뮬레이션이 노드 7/12 방문 |
+| 실행 확인 | 엔진에서 선택지 18/18 실행, 줄거리 시뮬레이션이 노드 9/12 방문 |
 | 원본 | `data/dialogues/camp_tis_act1.json` |
 | 기획 메모(원본 note_ko) | 1막 캠프 대화(티스). |
 
@@ -77,7 +77,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (가까이 다가간다) | [love: tis] | → [close](#node-close) | 구현 완료 — 엔진 실행 | `10` |
+| 1 | (가까이 다가간다) | [love: tis] | → [close](#node-close) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight, talk) · 엔진 실행 | `10` |
 | 2 | 목소리 흉내, 언제부터 했어? | — | → [father](#node-father) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
 | 3 | 이다 씨 남편 목소리… 그거 뭐였어? | `tis_widow_voiced` | → [voiced](#node-voiced) | 구현 완료 — 엔진 실행 | `10` |
 | 4 | 이다 씨한테 사실대로 말했잖아. 후련해? | `tis_widow_told` | → [told](#node-told) | 구현 완료 — 줄거리 시뮬레이션(talk) · 엔진 실행 | `10` |
@@ -176,7 +176,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | (그대로 조금 더 있는다) | — | → [close_stay](#node-close_stay) | 구현 완료 — 엔진 실행 | `19` |
-| 2 | …할 말이 있어요. 우리, 그만해요. | — | → [close_end](#node-close_end) | 구현 완료 — 엔진 실행 | `19` |
+| 2 | …할 말이 있어요. 우리, 그만해요. | — | → [close_end](#node-close_end) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight, talk) · 엔진 실행 | `19` |
 
 ### node close_stay
 

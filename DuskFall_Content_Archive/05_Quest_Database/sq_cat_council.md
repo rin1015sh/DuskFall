@@ -15,7 +15,7 @@
 | 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
-| 완료 확인 | 시뮬레이션 길에서는 완료되지 않음(정적 분석만) |
+| 완료 확인 | 줄거리 시뮬레이션 side, side_fight에서 완료 깃발이 켜짐 |
 | 원본 | `data/content/quests.json:568` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
@@ -95,6 +95,7 @@ flowchart TD
 조건: 깃발 `ct_asked`
 
 - 대화 [sq_mila/ask](../04_Dialogue_Database/sq_mila.md#node-ask) 「찾아볼게요.」 → [`ct_asked`](../10_World_State_and_Flags/flags_abc.md#ct_asked) · `data/dialogues/sq_mila.json:14`
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ### roof
 
@@ -127,6 +128,7 @@ flowchart TD
 
 - 대화 [sq_pepper/talk](../04_Dialogue_Database/sq_pepper.md#node-talk) 「네가 대장이야?」 (조건 ([주문 보유: speak_with_animals] 또는 `animals`)) → [`ct_truth`](../10_World_State_and_Flags/flags_abc.md#ct_truth) · `data/dialogues/sq_pepper.json:11`
 - 대화 [sq_pepper/circle](../04_Dialogue_Database/sq_pepper.md#node-circle) 「(고양이처럼 둥글게 앉는다)」 (조건 `ct_soot` 그리고 `ct_butter` 그리고 `ct_mittens` 그리고 `ct_patch` 그리고 `ct_dozy` 그리고 `ct_granny`) → [`ct_truth`](../10_World_State_and_Flags/flags_abc.md#ct_truth) · `data/dialogues/sq_pepper.json:12`
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ### done — 완료
 
@@ -141,6 +143,7 @@ flowchart TD
 - 대화 [sq_mila/sorry](../04_Dialogue_Database/sq_mila.md#node-sorry) 「고양이들한테 직접 사과해요.」 (조건 `ct_truth`) → [`ct_done`](../10_World_State_and_Flags/flags_abc.md#ct_done) · `data/dialogues/sq_mila.json:20`
 - 대화 [sq_mila/cruel](../04_Dialogue_Database/sq_mila.md#node-cruel) 「앞으로도 필요하면 조금씩 팔아요. 들키지만 말고.」 (조건 `ct_truth`) → [`ct_done`](../10_World_State_and_Flags/flags_abc.md#ct_done) · `data/dialogues/sq_mila.json:21`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +200(맵별 배율 적용); 경험치 +250(맵별 배율 적용); 경험치 +300(맵별 배율 적용); 공동체 평판 -1: 하루장터 — 체질꾼에게서 고양이 낮잠을 되샀다; 금화 +20; 아이템 얻음: 삶은 눈자루 ×1; 아이템 얻음: 정신 저항의 영약 ×1
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ## 닫히는 조건
 

@@ -14,9 +14,9 @@
 
 ## 전투
 
-1. 초소 지하 감방·cell_row(수금꾼 1)
-2. 초소 지하 감방·수금꾼의 방(수금꾼 2)
-3. 초소 지하 감방·기름 창고(수금꾼 2)
+1. 초소 지하 감방·수금꾼의 방(수금꾼 1)
+2. 초소 지하 감방·내려앉는 복도(수금꾼 2)
+3. 초소 지하 감방·기름 창고(산적 1, 수금꾼 2)
 4. 언덕길·불탄 마차 행렬(늘어진 그림자 4)
 5. 호박 평원·멈춘 축제 행렬(황혼 사냥개 3)
 6. 해시계탑·hall(호박 망령 4)
@@ -24,6 +24,10 @@
 
 ## 대화와 고를 말
 
+
+### 초소 지하 감방
+
+- [tc_revolt](../../04_Dialogue_Database/tc_revolt.md): 1번 「좋아요. 셋을 세면 같이 들어가요.」 ⇒ `tc_revolt_met`, `tc_revolt`
 
 ### 잿개울 골짜기
 
@@ -55,6 +59,8 @@
 
 ### 캠프
 
+- [bond_tis_1](../../04_Dialogue_Database/bond_tis_1.md): 2번 「내 비밀은 이거예요. 컵 말고 당신만 보고 있었어요.」 ⇒ `bond_tis_1`, `spark_tis`
+- [bond_bruna_1](../../04_Dialogue_Database/bond_bruna_1.md): 2번 「돌아볼 때마다 당신이 있어서 그래요.」 ⇒ `bond_bruna_1`, `spark_bruna`
 - [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 2번 「그 장갑, 벗어 봐.」 → 1번 「같이 가자.」 → 1번 「안 번지면?」 ⇒ `sayra_met`, `sayra_asked`, `wait_sayra`
 - [eve_of_border](../../04_Dialogue_Database/eve_of_border.md): 4번 「(그냥 눈을 감는다)」 ⇒ `act1_seven_truth`, `dream2_seen`
 - [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 1번 「이제 같이 갈래?」 ⇒ `sayra_recruited`
@@ -66,6 +72,14 @@
 ### 호박 평원
 
 - [lamplighter_bells](../../04_Dialogue_Database/lamplighter_bells.md): 7번 「할 말 다 했으면 비켜 줘요. 칼레단으로 갈 거니까.」 ⇒ `knows_seven_bells`, `knows_wick`
+
+### 캠프
+
+- [bond_sayra_1](../../04_Dialogue_Database/bond_sayra_1.md): 2번 「오늘은 여기서 같이 지켜요. 가까운 데서 봐도 돼요.」 ⇒ `bond_sayra_1`, `spark_sayra`
+- [night_border](../../04_Dialogue_Database/night_border.md): 9번 「(자리에 눕는다)」 ⇒ `night_border`
+
+### 호박 평원
+
 - [calledan_threshold](../../04_Dialogue_Database/calledan_threshold.md): 1번 「넘는다. 저녁 들판에는 다시 못 온다.」 ⇒ `act3_started`
 
 ### 왕도 칼레단
@@ -78,6 +92,7 @@
 
 - [camp_sayra_act3](../../04_Dialogue_Database/camp_sayra_act3.md): 2번 「읽어 봐.」 → 1번 「명령이잖아. 지켜도 돼.」 ⇒ `sayra_took_oath`
 - [dream_garden_4](../../04_Dialogue_Database/dream_garden_4.md): 1번 「이번엔 무슨 선물인데요?」 → 1번 「(손을 잡는다)」 ⇒ `dream4_seen`, `mark_spread_3`
+- [bond_sayra_2](../../04_Dialogue_Database/bond_sayra_2.md): 1번 「(활을 내려놓고 맨손을 잡는다)」 → 1번 「오늘 보초는 남한테 맡겨요.」 ⇒ `love_sayra`, `bond_sayra_2`
 
 ### 해시계탑
 

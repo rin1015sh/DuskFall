@@ -50,19 +50,19 @@
 | [`lg_gate_up`](../10_World_State_and_Flags/flags_klmn.md#lg_gate_up) | 이야기 깃발 | 1 | 15 | 23 | 2 |
 | [`cw_drove`](../10_World_State_and_Flags/flags_abc.md#cw_drove) | 이야기 깃발 | 1 | 17 | 17 | 0 |
 | [`ashcloak_slain`](../10_World_State_and_Flags/flags_abc.md#ashcloak_slain) | 이야기 깃발 | 1 | 24 | 9 | 0 |
-| [`gs_vote_goat`](../10_World_State_and_Flags/flags_ghij.md#gs_vote_goat) | 이야기 깃발 | 1 | 16 | 16 | 0 |
+| [`gs_vote_goat`](../10_World_State_and_Flags/flags_ghij.md#gs_vote_goat) | 이야기 깃발 | 1 | 16 | 16 | 2 |
 | [`gs_vote_lion`](../10_World_State_and_Flags/flags_ghij.md#gs_vote_lion) | 이야기 깃발 | 1 | 16 | 16 | 0 |
-| [`cw_deal`](../10_World_State_and_Flags/flags_abc.md#cw_deal) | 이야기 깃발 | 1 | 19 | 12 | 0 |
+| [`cw_deal`](../10_World_State_and_Flags/flags_abc.md#cw_deal) | 이야기 깃발 | 1 | 19 | 12 | 1 |
 | [`gw_kids_moved`](../10_World_State_and_Flags/flags_ghij.md#gw_kids_moved) | 이야기 깃발 | 2 | 17 | 13 | 0 |
 | [`act3_started`](../10_World_State_and_Flags/flags_abc.md#act3_started) | 이야기 깃발 | 1 | 18 | 10 | 16 |
 | [`act3_sun_set_free`](../10_World_State_and_Flags/flags_abc.md#act3_sun_set_free) | 이야기 깃발 | 2 | 28 | 0 | 7 |
 | [`bruna_fight_together`](../10_World_State_and_Flags/flags_abc.md#bruna_fight_together) | 이야기 깃발 | 2 | 18 | 10 | 5 |
 | [`ff_thaw`](../10_World_State_and_Flags/flags_def.md#ff_thaw) | 이야기 깃발 | 1 | 13 | 13 | 0 |
-| [`nl_names_free`](../10_World_State_and_Flags/flags_klmn.md#nl_names_free) | 이야기 깃발 | 1 | 10 | 16 | 0 |
+| [`nl_names_free`](../10_World_State_and_Flags/flags_klmn.md#nl_names_free) | 이야기 깃발 | 1 | 10 | 16 | 2 |
 | [`torvan_daughter_woken`](../10_World_State_and_Flags/flags_stuv.md#torvan_daughter_woken) | 이야기 깃발 | 2 | 14 | 12 | 7 |
 | [`world_endless`](../10_World_State_and_Flags/flags_wxyz.md#world_endless) | 이야기 깃발 | 3 | 24 | 1 | 3 |
-| [`gs_vote_dragon`](../10_World_State_and_Flags/flags_ghij.md#gs_vote_dragon) | 이야기 깃발 | 1 | 16 | 8 | 0 |
-| [`square_blocked`](../10_World_State_and_Flags/flags_stuv.md#square_blocked) | 이야기 깃발 | 1 | 12 | 12 | 4 |
+| [`gs_vote_dragon`](../10_World_State_and_Flags/flags_ghij.md#gs_vote_dragon) | 이야기 깃발 | 1 | 16 | 8 | 2 |
+| [`square_blocked`](../10_World_State_and_Flags/flags_stuv.md#square_blocked) | 이야기 깃발 | 1 | 12 | 12 | 7 |
 | [`nh_mirrors_dark`](../10_World_State_and_Flags/flags_klmn.md#nh_mirrors_dark) | 이야기 깃발 | 1 | 12 | 11 | 2 |
 | [`lg_home`](../10_World_State_and_Flags/flags_klmn.md#lg_home) | 이야기 깃발 | 5 | 20 | 1 | 2 |
 | [`lm_share`](../10_World_State_and_Flags/flags_klmn.md#lm_share) | 이야기 깃발 | 1 | 15 | 6 | 0 |
@@ -70,7 +70,7 @@
 | [`nh_mirror_broken`](../10_World_State_and_Flags/flags_klmn.md#nh_mirror_broken) | 이야기 깃발 | 2 | 8 | 12 | 0 |
 | [`garden_awake`](../10_World_State_and_Flags/flags_ghij.md#garden_awake) | 이야기 깃발 | 1 | 7 | 12 | 3 |
 | [`bruna_voice_embraced`](../10_World_State_and_Flags/flags_abc.md#bruna_voice_embraced) | 이야기 깃발 | 1 | 14 | 4 | 1 |
-| [`dead_cw_captain`](../10_World_State_and_Flags/flags_def.md#dead_cw_captain) | 인물의 생사 | 2 | 12 | 6 | 0 |
+| [`dead_cw_captain`](../10_World_State_and_Flags/flags_def.md#dead_cw_captain) | 인물의 생사 | 2 | 12 | 6 | 1 |
 | [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) | 이야기 깃발 | 6 | 5 | 13 | 2 |
 | [`ashcloak_allied`](../10_World_State_and_Flags/flags_abc.md#ashcloak_allied) | 이야기 깃발 | 2 | 13 | 4 | 9 |
 | [`lm_dariya_free`](../10_World_State_and_Flags/flags_klmn.md#lm_dariya_free) | 이야기 깃발 | 6 | 11 | 6 | 2 |
@@ -78,7 +78,7 @@
 | [`tc_cell_open`](../10_World_State_and_Flags/flags_stuv.md#tc_cell_open) | 이야기 깃발 | 2 | 1 | 16 | 12 |
 | [`bruna_goddess_released`](../10_World_State_and_Flags/flags_abc.md#bruna_goddess_released) | 이야기 깃발 | 1 | 12 | 4 | 5 |
 | [`bruna_mantle_taken`](../10_World_State_and_Flags/flags_abc.md#bruna_mantle_taken) | 이야기 깃발 | 1 | 11 | 5 | 2 |
-| [`cw_free`](../10_World_State_and_Flags/flags_abc.md#cw_free) | 이야기 깃발 | 3 | 10 | 6 | 0 |
+| [`cw_free`](../10_World_State_and_Flags/flags_abc.md#cw_free) | 이야기 깃발 | 3 | 10 | 6 | 1 |
 | [`goblins_resettled`](../10_World_State_and_Flags/flags_ghij.md#goblins_resettled) | 이야기 깃발 | 1 | 16 | 0 | 7 |
 | [`lamplighter_remembers`](../10_World_State_and_Flags/flags_klmn.md#lamplighter_remembers) | 이야기 깃발 | 7 | 7 | 9 | 12 |
 | [`lg_dealt`](../10_World_State_and_Flags/flags_klmn.md#lg_dealt) | 이야기 깃발 | 3 | 9 | 7 | 0 |
@@ -87,15 +87,15 @@
 | [`tl_star`](../10_World_State_and_Flags/flags_stuv.md#tl_star) | 이야기 깃발 | 1 | 16 | 0 | 0 |
 | [`vs_lamp_carried`](../10_World_State_and_Flags/flags_stuv.md#vs_lamp_carried) | 이야기 깃발 | 1 | 9 | 7 | 0 |
 | [`act3_with_ashcloak`](../10_World_State_and_Flags/flags_abc.md#act3_with_ashcloak) | 이야기 깃발 | 3 | 11 | 4 | 1 |
-| [`ff_fuel`](../10_World_State_and_Flags/flags_def.md#ff_fuel) | 이야기 깃발 | 2 | 4 | 11 | 0 |
+| [`ff_fuel`](../10_World_State_and_Flags/flags_def.md#ff_fuel) | 이야기 깃발 | 2 | 4 | 11 | 2 |
 | [`iren_recruited`](../10_World_State_and_Flags/flags_ghij.md#iren_recruited) | 이야기 깃발 | 1 | 12 | 3 | 2 |
 | [`leonic_opened_land`](../10_World_State_and_Flags/flags_klmn.md#leonic_opened_land) | 이야기 깃발 | 1 | 7 | 8 | 0 |
 | [`gate_day_done`](../10_World_State_and_Flags/flags_ghij.md#gate_day_done) | 이야기 깃발 | 0 | 14 | 0 | 0 |
-| [`square_passed`](../10_World_State_and_Flags/flags_stuv.md#square_passed) | 이야기 깃발 | 3 | 2 | 12 | 9 |
+| [`square_passed`](../10_World_State_and_Flags/flags_stuv.md#square_passed) | 이야기 깃발 | 3 | 2 | 12 | 6 |
 | [`act3_with_house`](../10_World_State_and_Flags/flags_abc.md#act3_with_house) | 이야기 깃발 | 3 | 8 | 5 | 2 |
 | [`db_lower_dry`](../10_World_State_and_Flags/flags_def.md#db_lower_dry) | 이야기 깃발 | 2 | 10 | 3 | 2 |
-| [`gs_met`](../10_World_State_and_Flags/flags_ghij.md#gs_met) | 이야기 깃발 | 2 | 11 | 2 | 0 |
-| [`gs_rope`](../10_World_State_and_Flags/flags_ghij.md#gs_rope) | 이야기 깃발 | 4 | 3 | 10 | 0 |
+| [`gs_met`](../10_World_State_and_Flags/flags_ghij.md#gs_met) | 이야기 깃발 | 2 | 11 | 2 | 2 |
+| [`gs_rope`](../10_World_State_and_Flags/flags_ghij.md#gs_rope) | 이야기 깃발 | 4 | 3 | 10 | 2 |
 | [`nh_harun_down`](../10_World_State_and_Flags/flags_klmn.md#nh_harun_down) | 이야기 깃발 | 2 | 8 | 5 | 2 |
 
 ## 켜지지만 읽는 곳이 없는 깃발

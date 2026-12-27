@@ -15,7 +15,7 @@
 | 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
-| 완료 확인 | 시뮬레이션 길에서는 완료되지 않음(정적 분석만) |
+| 완료 확인 | 줄거리 시뮬레이션 side, side_fight에서 완료 깃발이 켜짐 |
 | 원본 | `data/content/regions/frozen_ford_quests.json:6` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
@@ -90,6 +90,7 @@ flowchart TD
 조건: 깃발 `ff_mup_asked`
 
 - 대화 [ff_mup/missing](../04_Dialogue_Database/ff_mup.md#node-missing) 「한 명이 없어요?」 → [`ff_mup_asked`](../10_World_State_and_Flags/flags_def.md#ff_mup_asked) · `data/dialogues/ff_mup.json:11`
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ### trail
 
@@ -110,6 +111,7 @@ flowchart TD
 조건: 깃발 `ff_mog_met`
 
 - 대화 [ff_mog/greet](../04_Dialogue_Database/ff_mog.md#node-greet) → [`ff_mog_met`](../10_World_State_and_Flags/flags_def.md#ff_mog_met) · `data/dialogues/ff_mog.json:10`
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ### home — 완료
 
@@ -123,6 +125,7 @@ flowchart TD
 - 대화 [ff_iskil/letgo](../04_Dialogue_Database/ff_iskil.md#node-letgo) 「아이는 할머니한테 돌려보내자. 기다리고 있어.」 (조건 꺼짐(`ff_mog_home`); 설득(매력) DC 15 성공) → [`ff_mog_home`](../10_World_State_and_Flags/flags_def.md#ff_mog_home) · `data/dialogues/ff_iskil.json:19`
 - 대화 [ff_mog/home](../04_Dialogue_Database/ff_mog.md#node-home) 「(함께 눈을 감겨 준다)」 → [`ff_mog_home`](../10_World_State_and_Flags/flags_def.md#ff_mog_home) · `data/dialogues/ff_mog.json:15`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +125(맵별 배율 적용); 경험치 +60(맵별 배율 적용)
+- 시뮬레이션에서 켜짐: side, side_fight
 - `dead_iskil`이(가) 꺼져 있어야 한다
 
 ### home_quiet — 완료
@@ -137,6 +140,7 @@ flowchart TD
 - 대화 [ff_iskil/letgo](../04_Dialogue_Database/ff_iskil.md#node-letgo) 「아이는 할머니한테 돌려보내자. 기다리고 있어.」 (조건 꺼짐(`ff_mog_home`); 설득(매력) DC 15 성공) → [`ff_mog_home`](../10_World_State_and_Flags/flags_def.md#ff_mog_home) · `data/dialogues/ff_iskil.json:19`
 - 대화 [ff_mog/home](../04_Dialogue_Database/ff_mog.md#node-home) 「(함께 눈을 감겨 준다)」 → [`ff_mog_home`](../10_World_State_and_Flags/flags_def.md#ff_mog_home) · `data/dialogues/ff_mog.json:15`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +125(맵별 배율 적용); 경험치 +60(맵별 배율 적용)
+- 시뮬레이션에서 켜짐: side, side_fight
 - [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [흰 이빨 이스킬](../03_NPC_Database/iskil.md)(`iskil`) (조건 꺼짐(`dead_iskil`); `iskil` 죽음) → [`dead_iskil`](../10_World_State_and_Flags/flags_def.md#dead_iskil) · `data/maps/frozen_ford.json:97`
 
 ## 닫히는 조건

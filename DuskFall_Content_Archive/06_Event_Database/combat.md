@@ -20,7 +20,7 @@
 - 시작: 적이 파티를 보거나 파티가 먼저 친다 · 등장 조건 `tc_tis_joined`
 - 내용: 적: 달려온 수금꾼 ×3 · 구역을 빠져나가면 끝남
 - 결과 깃발: [`tc_hall_out`](../10_World_State_and_Flags/flags_stuv.md#tc_hall_out)
-- 시뮬레이션에서 실제로 싸움: 없음
+- 시뮬레이션에서 실제로 싸움: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
 ### 초소 지하 감방 — 기름 창고
 
@@ -201,7 +201,7 @@
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 호박 망령 ×4, 와이번 ×1 · 증원 1번
 - 결과 깃발: `zone_cleared:field_wraiths_b`
-- 시뮬레이션에서 실제로 싸움: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+- 시뮬레이션에서 실제로 싸움: alt, black, dead, fight, king, leave, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
 ### 호박 평원 — 꺼진 등불 길
 
@@ -285,7 +285,7 @@
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 와이번 ×2
 - 결과 깃발: `zone_cleared:hp_nest`
-- 시뮬레이션에서 실제로 싸움: 없음
+- 시뮬레이션에서 실제로 싸움: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
@@ -381,7 +381,7 @@
 - 내용: 적: 재망토 기사 ×4, 원장 세레이 담 ×1, 저녁의 집 수사 ×2, 황혼 물든 마법사 ×3 · 증원 3번 · 구역을 빠져나가면 끝남 · 조건이 맞으면 아군 참전
 - 단계가 바뀌는 적: 원장 세레이 담
 - 결과 깃발: [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei), [`spared_serei`](../10_World_State_and_Flags/flags_stuv.md#spared_serei), [`square_passed`](../10_World_State_and_Flags/flags_stuv.md#square_passed)
-- 시뮬레이션에서 실제로 싸움: black, dead, leave, talk
+- 시뮬레이션에서 실제로 싸움: alt, black, dead, fight, leave, solo, talk
 - 뒤따르는 것: [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) → 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 4(막힘); 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 5; 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1; 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2(막힘) 등 11곳; [`spared_serei`](../10_World_State_and_Flags/flags_stuv.md#spared_serei) → 이름의 책 `serei`(막힘); [`square_passed`](../10_World_State_and_Flags/flags_stuv.md#square_passed) → [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/_groups.md#calledanblock_knight_0)(`block_knight_0`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/_groups.md#calledanblock_knight_0)(`block_knight_1`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/_groups.md#calledanblock_knight_0)(`block_knight_2`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/_groups.md#calledanblock_knight_0)(`block_knight_3`)(막힘) 등 14곳
 
 ### 왕도 칼레단 — 천문원 구역
@@ -391,7 +391,7 @@
 - 시작: 적이 파티를 보거나 파티가 먼저 친다 · 등장 조건 꺼짐(`observatory_calmed`)
 - 내용: 적: 황혼 물든 마법사 ×5 · 증원 2번
 - 결과 깃발: `zone_cleared:observatory_quarter`
-- 시뮬레이션에서 실제로 싸움: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+- 시뮬레이션에서 실제로 싸움: alt, black, dead, fight, king, leave, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
 ### 왕도 칼레단 — 서쪽 망루
 
@@ -804,7 +804,7 @@
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 워그 ×3
 - 결과 깃발: `zone_cleared:worg_hollow`
-- 시뮬레이션에서 실제로 싸움: 없음
+- 시뮬레이션에서 실제로 싸움: side, side_fight
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
@@ -822,7 +822,7 @@
 - 시작: 적이 파티를 보거나 파티가 먼저 친다 · 등장 조건 꺼짐(`ff_thaw`)
 - 내용: 적: 서리 망령 ×3
 - 결과 깃발: `zone_cleared:ice_field`
-- 시뮬레이션에서 실제로 싸움: 없음
+- 시뮬레이션에서 실제로 싸움: side, side_fight
 
 ### 얼어붙은 여울 — 얼음 밑 굴
 
@@ -831,7 +831,7 @@
 - 시작: 적이 파티를 보거나 파티가 먼저 친다 · 등장 조건 꺼짐(`ff_thaw`)
 - 내용: 적: 레모라즈 ×1
 - 결과 깃발: [`dead_ff_worm`](../10_World_State_and_Flags/flags_def.md#dead_ff_worm), [`ff_worm_dead`](../10_World_State_and_Flags/flags_def.md#ff_worm_dead), [`spared_ff_worm`](../10_World_State_and_Flags/flags_stuv.md#spared_ff_worm)
-- 시뮬레이션에서 실제로 싸움: 없음
+- 시뮬레이션에서 실제로 싸움: side, side_fight
 - 뒤따르는 것: [`ff_worm_dead`](../10_World_State_and_Flags/flags_def.md#ff_worm_dead) → 대화 [ff_hruna](../04_Dialogue_Database/ff_hruna.md); 대화 [ff_hruna/family](../04_Dialogue_Database/ff_hruna.md#node-family) 선택지 3(막힘); 대화 [ff_hruna/family](../04_Dialogue_Database/ff_hruna.md#node-family) 선택지 4; 퀘스트 [겨울의 한 시각](../05_Quest_Database/sq_frozen_hour.md)
 
 ### 얼어붙은 여울 — (이름 없는 구역 `worm_den`)
@@ -863,7 +863,7 @@
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 깎다 만 것 ×3
 - 결과 깃발: `zone_cleared:quarry`
-- 시뮬레이션에서 실제로 싸움: 없음
+- 시뮬레이션에서 실제로 싸움: side, side_fight
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
@@ -884,7 +884,7 @@
 - 시작: 적이 파티를 보거나 파티가 먼저 친다 · 등장 조건 꺼짐(`nl_names_free`)
 - 내용: 적: 못 갚은 것 ×3
 - 결과 깃발: `zone_cleared:nl_stacks`
-- 시뮬레이션에서 실제로 싸움: 없음
+- 시뮬레이션에서 실제로 싸움: side
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
@@ -911,7 +911,7 @@
 - 내용: 적: 형 카드룬 ×1, 아우 카드렉 ×1, 긴 겨울 ×1, 늪의 어머니 ×1, 거짓말하는 숲 ×1, 모래 위의 천둥 ×1, 성을 먹은 불 ×1, 재의 왕자 ×1, 계약을 쓴 자 ×1
 - 단계가 바뀌는 적: 계약을 쓴 자
 - 결과 깃발: [`dead_ma_balor`](../10_World_State_and_Flags/flags_def.md#dead_ma_balor), [`dead_ma_black`](../10_World_State_and_Flags/flags_def.md#dead_ma_black), [`dead_ma_blue`](../10_World_State_and_Flags/flags_def.md#dead_ma_blue), [`dead_ma_fire_a`](../10_World_State_and_Flags/flags_def.md#dead_ma_fire_a), [`dead_ma_fire_b`](../10_World_State_and_Flags/flags_def.md#dead_ma_fire_b), [`dead_ma_green`](../10_World_State_and_Flags/flags_def.md#dead_ma_green), [`dead_ma_pit`](../10_World_State_and_Flags/flags_def.md#dead_ma_pit), [`dead_ma_red`](../10_World_State_and_Flags/flags_def.md#dead_ma_red), [`dead_ma_white`](../10_World_State_and_Flags/flags_def.md#dead_ma_white), [`spared_ma_balor`](../10_World_State_and_Flags/flags_stuv.md#spared_ma_balor), [`spared_ma_black`](../10_World_State_and_Flags/flags_stuv.md#spared_ma_black), [`spared_ma_blue`](../10_World_State_and_Flags/flags_stuv.md#spared_ma_blue), [`spared_ma_fire_a`](../10_World_State_and_Flags/flags_stuv.md#spared_ma_fire_a), [`spared_ma_fire_b`](../10_World_State_and_Flags/flags_stuv.md#spared_ma_fire_b), [`spared_ma_green`](../10_World_State_and_Flags/flags_stuv.md#spared_ma_green), [`spared_ma_pit`](../10_World_State_and_Flags/flags_stuv.md#spared_ma_pit), [`spared_ma_red`](../10_World_State_and_Flags/flags_stuv.md#spared_ma_red), [`spared_ma_white`](../10_World_State_and_Flags/flags_stuv.md#spared_ma_white)
-- 시뮬레이션에서 실제로 싸움: 없음
+- 시뮬레이션에서 실제로 싸움: side, side_fight
 - 뒤따르는 것: [`dead_ma_balor`](../10_World_State_and_Flags/flags_def.md#dead_ma_balor) → 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 8; 대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 8; 대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 8; [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [재의 왕자](../03_NPC_Database/ma_balor.md)(`ma_balor`)(막힘) 등 7곳; [`dead_ma_black`](../10_World_State_and_Flags/flags_def.md#dead_ma_black) → 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 4; 대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 4; 대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 4; [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [늪의 어머니](../03_NPC_Database/ma_black.md)(`ma_black`)(막힘) 등 10곳; [`dead_ma_blue`](../10_World_State_and_Flags/flags_def.md#dead_ma_blue) → 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 6; 대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 6; 대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 6; [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [모래 위의 천둥](../03_NPC_Database/ma_blue.md)(`ma_blue`)(막힘) 등 7곳; [`dead_ma_fire_a`](../10_World_State_and_Flags/flags_def.md#dead_ma_fire_a) → [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [형 카드룬](../03_NPC_Database/ma_fire_a.md)(`ma_fire_a`)(막힘); [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`); [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_fire_a`; [`dead_ma_fire_b`](../10_World_State_and_Flags/flags_def.md#dead_ma_fire_b) → [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [아우 카드렉](../03_NPC_Database/ma_fire_b.md)(`ma_fire_b`)(막힘); [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`); [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_fire_b`; [`dead_ma_green`](../10_World_State_and_Flags/flags_def.md#dead_ma_green) → 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 5; 대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 5; 대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 5; [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [거짓말하는 숲](../03_NPC_Database/ma_green.md)(`ma_green`)(막힘) 등 7곳; [`dead_ma_pit`](../10_World_State_and_Flags/flags_def.md#dead_ma_pit) → 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 9; 대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 9; 대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 9; [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [계약을 쓴 자](../03_NPC_Database/ma_pit.md)(`ma_pit`)(막힘) 등 7곳; [`dead_ma_red`](../10_World_State_and_Flags/flags_def.md#dead_ma_red) → 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 7; 대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 7; 대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 7; [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [성을 먹은 불](../03_NPC_Database/ma_red.md)(`ma_red`)(막힘) 등 10곳; [`dead_ma_white`](../10_World_State_and_Flags/flags_def.md#dead_ma_white) → 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 3; 대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 3; 대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 3; [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [긴 겨울](../03_NPC_Database/ma_white.md)(`ma_white`)(막힘) 등 10곳
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |

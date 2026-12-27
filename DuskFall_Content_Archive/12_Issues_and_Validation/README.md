@@ -323,7 +323,7 @@
 - 근거: 완료 단계: done
 - 영향: 그 사람을 먼저 죽이면 일지에 진행 중으로 남는다. 다른 퀘스트에는 `dead_` 단계로 닫는 예가 있다(`sq_who_closed`, `sq_borrowed_day`, `sq_pilgrims`, `sq_navigator`).
 - 확인 방법: 정적 분석
-- 관련: [할머니의 간장독](../05_Quest_Database/sq_soy_crock.md), [간장독 할머니](../03_NPC_Database/amber_fields__denna_mill.md), [간장독 할머니](../03_NPC_Database/vartan_march__denna.md)
+- 관련: [할머니의 간장독](../05_Quest_Database/sq_soy_crock.md), [간장독 할머니](../03_NPC_Database/vartan_march__denna.md), [간장독 할머니](../03_NPC_Database/amber_fields__denna_mill.md)
 
 ### C-08 고양이 회의: 그릇 장수 밀라이(가) 먼저 죽으면 끝낼 길이 없음
 

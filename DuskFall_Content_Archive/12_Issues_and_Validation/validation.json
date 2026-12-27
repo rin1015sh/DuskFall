@@ -23,6 +23,6 @@
 {"item":"클래스","source":12,"archive":12,"missing":[],"how":"data/classes/*.json"},
 {"item":"대화와 효과가 켜는 깃발","source":977,"archive":977,"missing":[],"how":"데이터 전체의 set_flag"},
 {"item":"JSON 문법","source":72,"archive":72,"missing":[],"how":"파이썬 json으로 읽기"},
-{"item":"문서 사이 연결","source":29049,"archive":29049,"missing":[],"how":"모든 상대 연결의 파일과 머리글"},
+{"item":"문서 사이 연결","source":30349,"archive":30349,"missing":[],"how":"모든 상대 연결의 파일과 머리글"},
 {"item":"원본 위치(파일:줄)","source":20674,"archive":20674,"missing":[],"how":"적어 둔 위치의 파일과 줄이 있는지"}
 ]

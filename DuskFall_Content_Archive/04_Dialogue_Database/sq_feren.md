@@ -8,7 +8,7 @@
 | 맵 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 | 태도 | friendly |
 | 규모 | 노드 15 · 선택지 16(조건 7, 판정 2) · 끝 10 |
-| 실행 확인 | 엔진에서 선택지 16/16 실행, 줄거리 시뮬레이션이 노드 0/15 방문 |
+| 실행 확인 | 엔진에서 선택지 16/16 실행, 줄거리 시뮬레이션이 노드 6/15 방문 |
 | 원본 | `data/dialogues/sq_feren.json` |
 | 기획 메모(원본 note_ko) | 마지막 손님 ② 새신랑 — 오데트를 기다린다. 봉한 상자·반지·들은 이야기. |
 
@@ -91,7 +91,7 @@ flowchart TD
 |---|---|---|---|---|---|
 | 1 | (봉한 상자를 건넨다) 오데트가 보냈어요. | [소지품: sealed_box] | → [box](#node-box)<br>아이템 잃음: [봉한 상자](../07_Item_and_Equipment_Database/item_misc.md#sealed_box) ×1 | 구현 완료 — 엔진 실행 | `10` |
 | 2 | (반지를 건넨다) 오데트가 보냈어요. | [소지품: odette_ring] | → [ring](#node-ring)<br>아이템 잃음: [오데트의 가느다란 반지](../07_Item_and_Equipment_Database/item_misc.md#odette_ring) ×1 | 구현 완료 — 엔진 실행 | `10` |
-| 3 | 누구를 기다려요? | — | → [who](#node-who) | 구현 완료 — 엔진 실행 | `10` |
+| 3 | 누구를 기다려요? | — | → [who](#node-who) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
 | 4 | (자리를 뜬다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `10` |
 
 ### node who
@@ -102,7 +102,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 뭐라고 할 건데요? | — | → [say](#node-say) | 구현 완료 — 엔진 실행 | `11` |
+| 1 | 뭐라고 할 건데요? | — | → [say](#node-say) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `11` |
 | 2 | 해가 멈춘 지 열다섯 해예요. | — | → [years](#node-years) | 구현 완료 — 엔진 실행 | `11` |
 | 3 | (자리를 뜬다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `11` |
 
@@ -115,7 +115,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 오데트도 그랬어요. '늦은 건 너야'라고 전하래요. | `rw_sent` 그리고 꺼짐(`rw_own`) | → [same](#node-same) | 구현 완료 — 엔진 실행 | `12` |
-| 2 | 해가 멈춘 지 열다섯 해예요. | — | → [years](#node-years) | 구현 완료 — 엔진 실행 | `12` |
+| 2 | 해가 멈춘 지 열다섯 해예요. | — | → [years](#node-years) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `12` |
 | 3 | 그 말, 지금 해 봐요. 연습 삼아. | 🎲 설득(매력) DC 15 | 성공 → [practice](#node-practice)<br>실패 → [leave2](#node-leave2) | 구현 완료 — 엔진 실행 | `12` |
 
 ### node same
@@ -135,7 +135,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 오데트는 당신을 기다리면서 자기 하루를 다 팔았어요. | `rw_met` | → [cost](#node-cost) | 구현 완료 — 엔진 실행 | `14` |
-| 2 | (문 쪽 의자에 앉는다) 내가 대신 볼게요. 좀 쉬어요. | 🎲 통찰(지혜) DC 14 | 성공 → [watch](#node-watch)<br>실패 → [leave2](#node-leave2) | 구현 완료 — 엔진 실행 | `14` |
+| 2 | (문 쪽 의자에 앉는다) 내가 대신 볼게요. 좀 쉬어요. | 🎲 통찰(지혜) DC 14 | 성공 → [watch](#node-watch)<br>실패 → [leave2](#node-leave2) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `14` |
 | 3 | (자리를 뜬다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `14` |
 
 ### node cost

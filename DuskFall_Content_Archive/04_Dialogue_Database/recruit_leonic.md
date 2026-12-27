@@ -8,7 +8,7 @@
 | 맵 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 | 태도 | friendly |
 | 규모 | 노드 23 · 선택지 43(조건 17, 판정 1) · 끝 7 |
-| 실행 확인 | 엔진에서 선택지 43/43 실행, 줄거리 시뮬레이션이 노드 14/23 방문 |
+| 실행 확인 | 엔진에서 선택지 43/43 실행, 줄거리 시뮬레이션이 노드 16/23 방문 |
 | 원본 | `data/dialogues/recruit_leonic.json` |
 | 기획 메모(원본 note_ko) | [1-15] 바르탄 피난민 캠프의 레오닉. 낙인 공유로 먼저 다가오지만 같이 가자는 말은 사양한다(leonic_asked — 아버지를 의심하지 못한다). 여는 길: 비밀(leonic_secret_kept) + 피난민 명단(camp_roll_seen) / 장부(tithe_ledger_found) / 헌납의 밤 뒤(맞섬·남음·비밀을 말함 leonic_secret_told·호송). 마음이 상했으면 cold. 그림자 떡밥(점등인 계약). |
 
@@ -140,9 +140,9 @@ flowchart TD
 | 2 | 그림자가 늦게 움직이네요. 당신 것만. | `leonic_shadow_lag` | → [shadow](#node-shadow) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `12` |
 | 3 | 이 캠프는 뭐예요? 영주님이 만든 거예요? | — | → [camp](#node-camp) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `13` |
 | 4 | 같이 다닐래요? 손등 얘기할 사람도 필요하잖아요. | 꺼짐(`leonic_asked`) | → [ask](#node-ask) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `14` |
-| 5 | 피난민 명단에 점이 찍힌 이름이 있어요. 세어 보니 일흔이에요. | `camp_roll_seen` | → [roll](#node-roll) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `15` |
+| 5 | 피난민 명단에 점이 찍힌 이름이 있어요. 세어 보니 일흔이에요. | `camp_roll_seen` | → [roll](#node-roll) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, fight, king, leave, seat, talk, x_erase, x_walk) · 엔진 실행 | `15` |
 | 6 | 당신 아버지 장부예요. 읽어 볼래요? | `tithe_ledger_found` | → [ledger](#node-ledger) | 구현 완료 — 엔진 실행 | `16` |
-| 7 | 인사는 다음에 제대로 할게요. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(min, min_fight, side, side_fight) · 엔진 실행 | `17` |
+| 7 | 인사는 다음에 제대로 할게요. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(min, min_fight, side, side_fight, solo) · 엔진 실행 | `17` |
 
 ### node mark
 
@@ -210,8 +210,8 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 그럼 볼 만한 걸 찾아올게요. | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `37` |
-| 2 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `38` |
+| 1 | 그럼 볼 만한 걸 찾아올게요. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(x_rite) · 엔진 실행 | `37` |
+| 2 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, fight, king, leave, seat, talk, x_erase, x_walk) · 엔진 실행 | `38` |
 
 ### node roll
 
@@ -221,9 +221,9 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 직접 확인해 봐요. 아무한테도 말 안 할 테니까. | `leonic_secret_kept` 그리고 꺼짐([마음이 상함(호감 0 미만): leonic]) | → [join](#node-join) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `41` |
-| 2 | 서기 말고, 당신 눈으로 본 걸 믿어 봐요. | 꺼짐(`leonic_secret_kept`) 그리고 꺼짐([마음이 상함(호감 0 미만): leonic]) 그리고 꺼짐(`leonic_pressed`)<br>🎲 설득(매력) DC 14 | 성공 → [join](#node-join)<br>실패 → [not_yet](#node-not_yet) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `42` |
-| 3 | 아버지한테 물어보면 되겠네요. | — | → [not_yet](#node-not_yet) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `43` |
+| 1 | 직접 확인해 봐요. 아무한테도 말 안 할 테니까. | `leonic_secret_kept` 그리고 꺼짐([마음이 상함(호감 0 미만): leonic]) | → [join](#node-join) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, fight, king, leave, seat, talk, x_erase, x_walk)* · 엔진 실행 | `41` |
+| 2 | 서기 말고, 당신 눈으로 본 걸 믿어 봐요. | 꺼짐(`leonic_secret_kept`) 그리고 꺼짐([마음이 상함(호감 0 미만): leonic]) 그리고 꺼짐(`leonic_pressed`)<br>🎲 설득(매력) DC 14 | 성공 → [join](#node-join)<br>실패 → [not_yet](#node-not_yet) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, fight, king, leave, seat, talk, x_erase, x_walk)* · 엔진 실행 | `42` |
+| 3 | 아버지한테 물어보면 되겠네요. | — | → [not_yet](#node-not_yet) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, fight, king, leave, seat, talk, x_erase, x_walk)* · 엔진 실행 | `43` |
 | 4 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `44` |
 
 ### node not_yet
@@ -236,7 +236,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `47` |
+| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, fight, king, leave, seat, talk, x_erase, x_walk) · 엔진 실행 | `47` |
 
 ### node ledger
 
@@ -340,7 +340,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 그림자 얘기는 내가 했어요. 줄을 풀려고요. 미안해요. | `leonic_secret_told` | → [told](#node-told) | 구현 완료 — 엔진 실행 | `75` |
+| 1 | 그림자 얘기는 내가 했어요. 줄을 풀려고요. 미안해요. | `leonic_secret_told` | → [told](#node-told) | 구현 완료 — 줄거리 시뮬레이션(x_rite) · 엔진 실행 | `75` |
 | 2 | 장부예요. 11년 치가 다 적혀 있어요. | `tithe_ledger_found` 그리고 꺼짐(`leonic_read_ledger`) | → [ledger](#node-ledger) | 구현 완료 — 줄거리 시뮬레이션(black) · 엔진 실행 | `76` |
 | 3 | 당신 아버지가 해마다 보낸 거예요. 이제 어떻게 할래요? | 꺼짐(`leonic_secret_told`) 그리고 꺼짐([마음이 상함(호감 0 미만): leonic]) | → [join_after](#node-join_after) | 구현 완료 — 엔진 실행 | `77` |
 | 4 | 당신 아버지가 해마다 보낸 거예요. 이제 어떻게 할래요? | 꺼짐(`leonic_secret_told`) 그리고 [마음이 상함(호감 0 미만): leonic] | → [cold](#node-cold) | 구현 완료 — 엔진 실행 | `78` |
@@ -354,7 +354,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 맞아요. 물어봤어야 했어요. | — | → [join_cold](#node-join_cold) | 구현 완료 — 엔진 실행 | `82` |
+| 1 | 맞아요. 물어봤어야 했어요. | — | → [join_cold](#node-join_cold) | 구현 완료 — 줄거리 시뮬레이션(x_rite) · 엔진 실행 | `82` |
 | 2 | 물어봤으면 못 했을 거예요. | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `83` |
 
 ### node after_given

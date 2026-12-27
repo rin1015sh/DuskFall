@@ -8,7 +8,7 @@
 | 맵 | 맵과 무관 |
 | 태도 | indifferent |
 | 규모 | 노드 10 · 선택지 17(조건 8, 판정 0) · 끝 1 |
-| 실행 확인 | 엔진에서 선택지 17/17 실행, 줄거리 시뮬레이션이 노드 0/10 방문 |
+| 실행 확인 | 엔진에서 선택지 17/17 실행, 줄거리 시뮬레이션이 노드 10/10 방문 |
 | 원본 | `data/dialogues/night_tithe.json` |
 | 기획 메모(원본 note_ko) | 사건 뒤의 밤 — 동료마다 보통·연인·틀어짐 세 벌(says). |
 
@@ -72,15 +72,15 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (토르방 곁에 앉는다) | [here: torvan] 그리고 꺼짐(`night_tithe_torvan`) | → [torvan](#node-torvan) | 구현 완료 — 엔진 실행 | `10` |
-| 2 | (티스 곁에 앉는다) | [here: tis] 그리고 꺼짐(`night_tithe_tis`) | → [tis](#node-tis) | 구현 완료 — 엔진 실행 | `10` |
-| 3 | (이세른 곁에 앉는다) | [here: isern] 그리고 꺼짐(`night_tithe_isern`) | → [isern](#node-isern) | 구현 완료 — 엔진 실행 | `10` |
-| 4 | (브루나 곁에 앉는다) | [here: bruna] 그리고 꺼짐(`night_tithe_bruna`) | → [bruna](#node-bruna) | 구현 완료 — 엔진 실행 | `10` |
-| 5 | (레오닉 곁에 앉는다) | [here: leonic] 그리고 꺼짐(`night_tithe_leonic`) | → [leonic](#node-leonic) | 구현 완료 — 엔진 실행 | `10` |
-| 6 | (이렌 곁에 앉는다) | [here: iren] 그리고 꺼짐(`night_tithe_iren`) | → [iren](#node-iren) | 구현 완료 — 엔진 실행 | `10` |
-| 7 | (사이라 곁에 앉는다) | [here: sayra] 그리고 꺼짐(`night_tithe_sayra`) | → [sayra](#node-sayra) | 구현 완료 — 엔진 실행 | `10` |
-| 8 | (오르소 곁에 앉는다) | [here: orso] 그리고 꺼짐(`night_tithe_orso`) | → [orso](#node-orso) | 구현 완료 — 엔진 실행 | `10` |
-| 9 | (자리에 눕는다) | — | → [sleep](#node-sleep) | 구현 완료 — 엔진 실행 | `10` |
+| 1 | (토르방 곁에 앉는다) | [here: torvan] 그리고 꺼짐(`night_tithe_torvan`) | → [torvan](#node-torvan) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
+| 2 | (티스 곁에 앉는다) | [here: tis] 그리고 꺼짐(`night_tithe_tis`) | → [tis](#node-tis) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
+| 3 | (이세른 곁에 앉는다) | [here: isern] 그리고 꺼짐(`night_tithe_isern`) | → [isern](#node-isern) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
+| 4 | (브루나 곁에 앉는다) | [here: bruna] 그리고 꺼짐(`night_tithe_bruna`) | → [bruna](#node-bruna) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
+| 5 | (레오닉 곁에 앉는다) | [here: leonic] 그리고 꺼짐(`night_tithe_leonic`) | → [leonic](#node-leonic) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
+| 6 | (이렌 곁에 앉는다) | [here: iren] 그리고 꺼짐(`night_tithe_iren`) | → [iren](#node-iren) | 구현 완료 — 줄거리 시뮬레이션(dead, leave) · 엔진 실행 | `10` |
+| 7 | (사이라 곁에 앉는다) | [here: sayra] 그리고 꺼짐(`night_tithe_sayra`) | → [sayra](#node-sayra) | 구현 완료 — 줄거리 시뮬레이션(alt, king, seat, talk, x_rite, x_walk) · 엔진 실행 | `10` |
+| 8 | (오르소 곁에 앉는다) | [here: orso] 그리고 꺼짐(`night_tithe_orso`) | → [orso](#node-orso) | 구현 완료 — 줄거리 시뮬레이션(black) · 엔진 실행 | `10` |
+| 9 | (자리에 눕는다) | — | → [sleep](#node-sleep) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, side, side_fight, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
 
 ### node torvan
 
@@ -100,7 +100,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `11` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `11` |
 
 ### node tis
 
@@ -120,7 +120,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `12` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `12` |
 
 ### node isern
 
@@ -140,7 +140,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `13` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `13` |
 
 ### node bruna
 
@@ -160,7 +160,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `14` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `14` |
 
 ### node leonic
 
@@ -180,7 +180,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `15` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `15` |
 
 ### node iren
 
@@ -200,7 +200,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `16` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(dead, leave) · 엔진 실행 | `16` |
 
 ### node sayra
 
@@ -220,7 +220,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `17` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, king, seat, talk, x_rite, x_walk) · 엔진 실행 | `17` |
 
 ### node orso
 
@@ -240,7 +240,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `18` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(black) · 엔진 실행 | `18` |
 
 ### node sleep
 

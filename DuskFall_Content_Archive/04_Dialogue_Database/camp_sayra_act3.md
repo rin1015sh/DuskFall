@@ -141,7 +141,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 쉬어. | — | → [bye](#node-bye) | 구현 완료 — 줄거리 시뮬레이션(alt, king, min, seat, side, talk, x_rite, x_walk) · 엔진 실행 | `17` |
+| 1 | 쉬어. | — | → [bye](#node-bye) | 구현 완료 — 줄거리 시뮬레이션(alt, king, seat, side, talk, x_rite, x_walk) · 엔진 실행 | `17` |
 
 ### node after_cast
 

@@ -8,7 +8,7 @@
 | 맵 | [이름의 서고](../02_World_and_Maps/name_library.md) |
 | 태도 | indifferent |
 | 규모 | 노드 14 · 선택지 23(조건 5, 판정 0) · 끝 5 |
-| 실행 확인 | 엔진에서 선택지 23/23 실행, 줄거리 시뮬레이션이 노드 0/14 방문 |
+| 실행 확인 | 엔진에서 선택지 23/23 실행, 줄거리 시뮬레이션이 노드 10/14 방문 |
 | 원본 | `data/dialogues/nl_golem.json` |
 | 기획 메모(원본 note_ko) | 이름의 서고 — 규칙대로만 하는 강철 골렘 사서. 책을 훼손한 증거를 보이면 벨리크를 퇴실시킨다. |
 
@@ -94,7 +94,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (속삭인다) 여기서 무슨 일이 벌어지는 거죠? | — | → [what](#node-what) | 구현 완료 — 엔진 실행 | `10` |
+| 1 | (속삭인다) 여기서 무슨 일이 벌어지는 거죠? | — | → [what](#node-what) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `10` |
 | 2 | [whisper]책을 찾고 있어요.[/whisper] | — | → [book](#node-book) | 구현 완료 — 엔진 실행 | `10` |
 | 3 | (지나간다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `10` |
 
@@ -106,7 +106,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | [whisper]그자는 사람들 이름을 빼앗고 있어요.[/whisper] | — | → [names](#node-names) | 구현 완료 — 엔진 실행 | `11` |
+| 1 | [whisper]그자는 사람들 이름을 빼앗고 있어요.[/whisper] | — | → [names](#node-names) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `11` |
 | 2 | [whisper]책을 찾고 있어요.[/whisper] | — | → [book](#node-book) | 구현 완료 — 엔진 실행 | `11` |
 
 ### node names
@@ -117,7 +117,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | [whisper]그가 빌린 책이 연체됐어요.[/whisper] | `nl_card` | → [card](#node-card) | 구현 완료 — 엔진 실행 | `12` |
+| 1 | [whisper]그가 빌린 책이 연체됐어요.[/whisper] | `nl_card` | → [card](#node-card) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `12` |
 | 2 | [whisper]그가 책을 훼손했어요. 서명까지 했고요.[/whisper] | `nl_margin` 그리고 꺼짐(`nl_void`) 그리고 꺼짐(`dead_nl_belic`) | → [margin](#node-margin) | 구현 완료 — 엔진 실행 | `12` |
 | 3 | (물러난다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `12` |
 
@@ -129,7 +129,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | [whisper]『계약법 총론』.[/whisper] | `nl_card` | → [card](#node-card) | 구현 완료 — 엔진 실행 | `13` |
+| 1 | [whisper]『계약법 총론』.[/whisper] | `nl_card` | → [card](#node-card) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `13` |
 | 2 | [whisper]이름에 관한 책이요.[/whisper] | — | → [upstairs](#node-upstairs) | 구현 완료 — 엔진 실행 | `13` |
 | 3 | (고개를 젓는다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `13` |
 
@@ -153,8 +153,8 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | [whisper]그가 책을 훼손했어요. 서명까지 했고요.[/whisper] | `nl_margin` 그리고 꺼짐(`nl_void`) 그리고 꺼짐(`dead_nl_belic`) | → [margin](#node-margin) | 구현 완료 — 엔진 실행 | `15` |
-| 2 | (물러난다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `15` |
+| 1 | [whisper]그가 책을 훼손했어요. 서명까지 했고요.[/whisper] | `nl_margin` 그리고 꺼짐(`nl_void`) 그리고 꺼짐(`dead_nl_belic`) | → [margin](#node-margin) | 구현 완료 — 줄거리 시뮬레이션(side) · 엔진 실행 | `15` |
+| 2 | (물러난다) | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `15` |
 
 ### node margin
 
@@ -164,8 +164,8 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 규칙 셋째 줄이요. | — | → [evict](#node-evict) | 구현 완료 — 엔진 실행 | `16` |
-| 2 | [whisper]…정숙.[/whisper] | — | → [evict](#node-evict) | 구현 완료 — 엔진 실행 | `16` |
+| 1 | 규칙 셋째 줄이요. | — | → [evict](#node-evict) | 구현 완료 — 줄거리 시뮬레이션(side)* · 엔진 실행 | `16` |
+| 2 | [whisper]…정숙.[/whisper] | — | → [evict](#node-evict) | 구현 완료 — 줄거리 시뮬레이션(side)* · 엔진 실행 | `16` |
 
 ### node evict
 
@@ -183,7 +183,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | [whisper]책을 찾고 있어요.[/whisper] | — | → [book](#node-book) | 구현 완료 — 엔진 실행 | `18` |
+| 1 | [whisper]책을 찾고 있어요.[/whisper] | — | → [book](#node-book) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `18` |
 | 2 | [whisper]그가 책을 훼손했어요. 서명까지 했고요.[/whisper] | `nl_margin` 그리고 꺼짐(`nl_void`) 그리고 꺼짐(`dead_nl_belic`) | → [margin](#node-margin) | 구현 완료 — 엔진 실행 | `18` |
 | 3 | [whisper]위에 이름의 책이 있죠?[/whisper] | — | → [upstairs](#node-upstairs) | 구현 완료 — 엔진 실행 | `18` |
 | 4 | (책장에 불을 붙인다) | — | → [fire0](#node-fire0) | 구현 완료 — 엔진 실행 | `18` |

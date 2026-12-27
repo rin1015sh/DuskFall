@@ -15,7 +15,7 @@
 | 실패 단계 | `alone` |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
-| 완료 확인 | 시뮬레이션 길에서는 완료되지 않음(정적 분석만) |
+| 완료 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk에서 완료 깃발이 켜짐 |
 | 원본 | `data/content/quests.json:560` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
@@ -117,6 +117,7 @@ flowchart TD
 조건: 깃발 `wn_met`
 
 - 대화 [sq_winny/greet](../04_Dialogue_Database/sq_winny.md#node-greet) → [`wn_met`](../10_World_State_and_Flags/flags_wxyz.md#wn_met) · `data/dialogues/sq_winny.json:10`
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### dog
 
@@ -129,6 +130,7 @@ flowchart TD
 - 대화 [sq_bean/calm](../04_Dialogue_Database/sq_bean.md#node-calm) 「(쪼그려 앉아 손등을 내민다)」 (동물 조련(지혜) DC 10 성공) → [`wn_dog`](../10_World_State_and_Flags/flags_wxyz.md#wn_dog) · `data/dialogues/sq_bean.json:11`
 - 대화 [sq_bean/snap](../04_Dialogue_Database/sq_bean.md#node-snap) 「(쪼그려 앉아 손등을 내민다)」 (동물 조련(지혜) DC 10 실패) → [`wn_dog`](../10_World_State_and_Flags/flags_wxyz.md#wn_dog) · `data/dialogues/sq_bean.json:12`
 - 대화 [sq_bean/talk](../04_Dialogue_Database/sq_bean.md#node-talk) 「너, 누굴 기다리는 거야?」 (조건 [주문 보유: speak_with_animals]) → [`wn_dog`](../10_World_State_and_Flags/flags_wxyz.md#wn_dog) · `data/dialogues/sq_bean.json:13`
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
 ### walk
 
@@ -141,6 +143,7 @@ flowchart TD
 - 대화 [sq_winny/carry](../04_Dialogue_Database/sq_winny.md#node-carry) 「(아이를 안아 든다) 같이 찾아보자.」 → [`wn_walk`](../10_World_State_and_Flags/flags_wxyz.md#wn_walk) · `data/dialogues/sq_winny.json:14`
 - 대화 [sq_winny/hand](../04_Dialogue_Database/sq_winny.md#node-hand) 「손 잡아. 네가 앞장서.」 → [`wn_walk`](../10_World_State_and_Flags/flags_wxyz.md#wn_walk) · `data/dialogues/sq_winny.json:15`
 - 대화 [sq_winny/dog](../04_Dialogue_Database/sq_winny.md#node-dog) 「콩이가 길을 안대. 저 녀석을 따라가자.」 (조건 `wn_dog`) → [`wn_walk`](../10_World_State_and_Flags/flags_wxyz.md#wn_walk) · `data/dialogues/sq_winny.json:16`
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### home
 
@@ -151,6 +154,7 @@ flowchart TD
 조건: 깃발 `wn_home`
 
 - 대화 [sq_winny_home/door](../04_Dialogue_Database/sq_winny_home.md#node-door) → [`wn_home`](../10_World_State_and_Flags/flags_wxyz.md#wn_home) · `data/dialogues/sq_winny_home.json:11`
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### clue
 
@@ -162,6 +166,7 @@ flowchart TD
 
 - 대화 [sq_bean/talk](../04_Dialogue_Database/sq_bean.md#node-talk) 「너, 누굴 기다리는 거야?」 (조건 [주문 보유: speak_with_animals]) → [`wn_clue`](../10_World_State_and_Flags/flags_wxyz.md#wn_clue) · `data/dialogues/sq_bean.json:13`
 - 대화 [sq_winny_home/inside](../04_Dialogue_Database/sq_winny_home.md#node-inside) 「잠깐만. 안을 먼저 볼게.」 → [`wn_clue`](../10_World_State_and_Flags/flags_wxyz.md#wn_clue) · `data/dialogues/sq_winny_home.json:13`
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### mother
 
@@ -185,6 +190,7 @@ flowchart TD
 - 대화 [sq_winny_home/shrine](../04_Dialogue_Database/sq_winny_home.md#node-shrine) 「언덕 너머 사당에 가 있자. 거기는 어른이 있어.」 (조건 꺼짐(`wn_mother`)) → [`wn_done`](../10_World_State_and_Flags/flags_wxyz.md#wn_done) · `data/dialogues/sq_winny_home.json:17`
 - 대화 [sq_winny_home/soon](../04_Dialogue_Database/sq_winny_home.md#node-soon) 「엄마는 농가 지하실에 계셔. 곧 오실 거야.」 (조건 `wn_mother`) → [`wn_done`](../10_World_State_and_Flags/flags_wxyz.md#wn_done) · `data/dialogues/sq_winny_home.json:18`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +60(맵별 배율 적용); 경험치 +90(맵별 배율 적용)
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 - 대화 [sq_mariel/told](../04_Dialogue_Database/sq_mariel.md#node-told) 「위니가 집에서 기다려요. 콩이랑 같이요.」 (조건 `wn_home`) → [`wn_mother`](../10_World_State_and_Flags/flags_wxyz.md#wn_mother) · `data/dialogues/sq_mariel.json:12`
 
 ### done_latch — 완료
@@ -199,8 +205,10 @@ flowchart TD
 - 대화 [sq_winny_home/shrine](../04_Dialogue_Database/sq_winny_home.md#node-shrine) 「언덕 너머 사당에 가 있자. 거기는 어른이 있어.」 (조건 꺼짐(`wn_mother`)) → [`wn_done`](../10_World_State_and_Flags/flags_wxyz.md#wn_done) · `data/dialogues/sq_winny_home.json:17`
 - 대화 [sq_winny_home/soon](../04_Dialogue_Database/sq_winny_home.md#node-soon) 「엄마는 농가 지하실에 계셔. 곧 오실 거야.」 (조건 `wn_mother`) → [`wn_done`](../10_World_State_and_Flags/flags_wxyz.md#wn_done) · `data/dialogues/sq_winny_home.json:18`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +60(맵별 배율 적용); 경험치 +90(맵별 배율 적용)
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 - 대화 [sq_winny_home/latch](../04_Dialogue_Database/sq_winny_home.md#node-latch) 「집 안에서 문 걸고 기다려. 콩이랑 같이.」 (조건 꺼짐(`wn_mother`)) → [`wn_latched`](../10_World_State_and_Flags/flags_wxyz.md#wn_latched) · `data/dialogues/sq_winny_home.json:16`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +60(맵별 배율 적용)
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### done_shrine — 완료
 
@@ -214,6 +222,7 @@ flowchart TD
 - 대화 [sq_winny_home/shrine](../04_Dialogue_Database/sq_winny_home.md#node-shrine) 「언덕 너머 사당에 가 있자. 거기는 어른이 있어.」 (조건 꺼짐(`wn_mother`)) → [`wn_done`](../10_World_State_and_Flags/flags_wxyz.md#wn_done) · `data/dialogues/sq_winny_home.json:17`
 - 대화 [sq_winny_home/soon](../04_Dialogue_Database/sq_winny_home.md#node-soon) 「엄마는 농가 지하실에 계셔. 곧 오실 거야.」 (조건 `wn_mother`) → [`wn_done`](../10_World_State_and_Flags/flags_wxyz.md#wn_done) · `data/dialogues/sq_winny_home.json:18`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +60(맵별 배율 적용); 경험치 +90(맵별 배율 적용)
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 - 대화 [sq_winny_home/shrine](../04_Dialogue_Database/sq_winny_home.md#node-shrine) 「언덕 너머 사당에 가 있자. 거기는 어른이 있어.」 (조건 꺼짐(`wn_mother`)) → [`wn_shrine`](../10_World_State_and_Flags/flags_wxyz.md#wn_shrine) · `data/dialogues/sq_winny_home.json:17`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +60(맵별 배율 적용)
 

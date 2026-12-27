@@ -15,7 +15,7 @@
 | 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
-| 완료 확인 | 시뮬레이션 길에서는 완료되지 않음(정적 분석만) |
+| 완료 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk에서 완료 깃발이 켜짐 |
 | 원본 | `data/content/quests.json:561` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
@@ -113,6 +113,7 @@ flowchart TD
 조건: 깃발 `bt_met`
 
 - 대화 [sq_felik/ask](../04_Dialogue_Database/sq_felik.md#node-ask) → [`bt_met`](../10_World_State_and_Flags/flags_abc.md#bt_met) · `data/dialogues/sq_felik.json:10`
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### doubt
 
@@ -133,6 +134,7 @@ flowchart TD
 조건: 깃발 `bt_kid`
 
 - 대화 [sq_midge/greet](../04_Dialogue_Database/sq_midge.md#node-greet) → [`bt_kid`](../10_World_State_and_Flags/flags_abc.md#bt_kid) · `data/dialogues/sq_midge.json:10`
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### nest
 
@@ -160,6 +162,7 @@ flowchart TD
 - 대화 [sq_midge/food](../04_Dialogue_Database/sq_midge.md#node-food) 「(먹을 것을 내민다) 바꿀래?」 (조건 [소지품: dried_beef_sausage]) → [`bt_got`](../10_World_State_and_Flags/flags_abc.md#bt_got) · `data/dialogues/sq_midge.json:21`
 - 대화 [sq_midge/scare](../04_Dialogue_Database/sq_midge.md#node-scare) 「(이를 드러내고 마주 으르렁거린다)」 (위협(매력) DC 10 성공) → [`bt_got`](../10_World_State_and_Flags/flags_abc.md#bt_got) · `data/dialogues/sq_midge.json:22`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +30(맵별 배율 적용); 경험치 +40(맵별 배율 적용); 경험치 +50(맵별 배율 적용); 아이템 얻음: 왼짝 장화 ×1
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### truth
 
@@ -171,6 +174,7 @@ flowchart TD
 
 - 대화 [sq_felik/lie](../04_Dialogue_Database/sq_felik.md#node-lie) 「그 장화, 당신 거 맞아요?」 (조건 (`bt_doubt` 또는 `bt_kid`)) → [`bt_truth`](../10_World_State_and_Flags/flags_abc.md#bt_truth) · `data/dialogues/sq_felik.json:19`
 - 대화 [sq_felik/lie2](../04_Dialogue_Database/sq_felik.md#node-lie2) 「어디서 난 거예요?」 (조건 [소지품: left_boot]) → [`bt_truth`](../10_World_State_and_Flags/flags_abc.md#bt_truth) · `data/dialogues/sq_felik.json:21`
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### buried — 완료
 
@@ -199,6 +203,7 @@ flowchart TD
 - 대화 [sq_felik/ring](../04_Dialogue_Database/sq_felik.md#node-ring) 「(반지를 받는다)」 (조건 [소지품: left_boot]) → [`bt_done`](../10_World_State_and_Flags/flags_abc.md#bt_done) · `data/dialogues/sq_felik.json:25`
 - 대화 [sq_felik/mine](../04_Dialogue_Database/sq_felik.md#node-mine) 「장화는 내가 신기로 했어요.」 (조건 [소지품: left_boot]) → [`bt_done`](../10_World_State_and_Flags/flags_abc.md#bt_done) · `data/dialogues/sq_felik.json:26`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +40(맵별 배율 적용); 경험치 +50(맵별 배율 적용); 경험치 +75(맵별 배율 적용); 금화 +5; 아이템 얻음: 농가 안주인의 은반지 ×1
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ## 닫히는 조건
 

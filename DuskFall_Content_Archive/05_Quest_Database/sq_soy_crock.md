@@ -15,7 +15,7 @@
 | 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
-| 완료 확인 | 시뮬레이션 길에서는 완료되지 않음(정적 분석만) |
+| 완료 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk에서 완료 깃발이 켜짐 |
 | 원본 | `data/content/quests.json:566` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
@@ -74,6 +74,7 @@ flowchart TD
 조건: 깃발 `cr_asked`
 
 - 대화 [sq_denna/ask](../04_Dialogue_Database/sq_denna.md#node-ask) 「제가 가져올게요.」 → [`cr_asked`](../10_World_State_and_Flags/flags_abc.md#cr_asked) · `data/dialogues/sq_denna.json:15`
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### seek
 
@@ -99,6 +100,7 @@ flowchart TD
 - 대화 [sq_denna/swap_ok](../04_Dialogue_Database/sq_denna.md#node-swap_ok) 「여기요. 그 독이에요. (다른 독을 내민다)」 (조건 [소지품: plain_crock] 그리고 꺼짐([소지품: soy_crock]); 기만(매력) DC 13 성공) → [`cr_done`](../10_World_State_and_Flags/flags_abc.md#cr_done) · `data/dialogues/sq_denna.json:24`
 - 대화 [sq_denna/flee](../04_Dialogue_Database/sq_denna.md#node-flee) 「(독을 두고 도망치듯 나온다)」 (조건 [소지품: plain_crock] 그리고 꺼짐([소지품: soy_crock]); 기만(매력) DC 13 실패) → [`cr_done`](../10_World_State_and_Flags/flags_abc.md#cr_done) · `data/dialogues/sq_denna.json:26`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +150(맵별 배율 적용); 경험치 +60(맵별 배율 적용); 공동체 평판 +2: 순례자들 — 깨뜨린 독을 고쳐다 줬다; 공동체 평판 +2: 순례자들 — 깨뜨린 독을 숨기지 않았다; 공동체 평판 +2: 순례자들 — 할머니의 간장독을 날라 줬다; 아이템 얻음: 무거운 보급 꾸러미 ×1; 아이템 얻음: 보급 꾸러미 ×1; 아이템 얻음: 예순 해 된 간장 한 병 ×1
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ## 닫히는 조건
 

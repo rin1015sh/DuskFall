@@ -165,7 +165,6 @@ flowchart TD
 조건: 깃발 `sayra_secret_kept`
 
 - 대화 [camp_sayra_act1/kept](../04_Dialogue_Database/camp_sayra_act1.md#node-kept) 「말하지 마. 네 일이잖아.」 → [`sayra_secret_kept`](../10_World_State_and_Flags/flags_stuv.md#sayra_secret_kept) · `data/dialogues/camp_sayra_act1.json:14`
-- 시뮬레이션에서 켜짐: alt, king, seat, talk, x_rite, x_walk
 
 ### origin
 
@@ -176,7 +175,6 @@ flowchart TD
 조건: 깃발 `sayra_told_origin`
 
 - 대화 [camp_sayra_act1/origin](../04_Dialogue_Database/camp_sayra_act1.md#node-origin) 「어디 출신이야?」 → [`sayra_told_origin`](../10_World_State_and_Flags/flags_stuv.md#sayra_told_origin) · `data/dialogues/camp_sayra_act1.json:15`
-- 시뮬레이션에서 켜짐: alt, king, seat, talk, x_rite, x_walk
 
 ### face
 
@@ -187,7 +185,6 @@ flowchart TD
 조건: 깃발 `sayra_recognized_torvan`
 
 - 대화 [camp_sayra_act1/torvan](../04_Dialogue_Database/camp_sayra_act1.md#node-torvan) 「토르방이 일곱째 관문 경비병이었대.」 (조건 [동행: torvan] 그리고 `sayra_told_origin`) → [`sayra_recognized_torvan`](../10_World_State_and_Flags/flags_stuv.md#sayra_recognized_torvan) · `data/dialogues/camp_sayra_act1.json:16`
-- 시뮬레이션에서 켜짐: king, seat, talk, x_rite, x_walk
 
 ### accepted
 

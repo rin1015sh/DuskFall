@@ -14,15 +14,15 @@
 
 ## 전투
 
-1. 초소 지하 감방·cell_row(수금꾼 1)
-2. 초소 지하 감방·수금꾼의 방(수금꾼 2)
-3. 초소 지하 감방·기름 창고(수금꾼 2)
-4. 잿개울 골짜기·south_road(고블린 졸개 2, 고블린 두목 1)
+1. 초소 지하 감방·수금꾼의 방(수금꾼 1)
+2. 초소 지하 감방·내려앉는 복도(수금꾼 2)
+3. 초소 지하 감방·기름 창고(산적 1, 수금꾼 2)
+4. 잿개울 골짜기·south_road(고블린 졸개 1, 고블린 두목 1)
 5. 잿개울 골짜기·다리 통행소(산적 2)
 6. 잿개울 골짜기·길가 사당(해골 2, 좀비 4)
 7. 언덕길·바위 협로(재망토 기사 1, 재망토 부관 사이라 1)
 8. 언덕길·불탄 마차 행렬(늘어진 그림자 4)
-9. 바르탄 영지·tithe_gate(영지 경비 1, 오드릭 바르탄 1)
+9. 바르탄 영지·tithe_gate(오드릭 바르탄 1)
 10. 호박 평원·멈춘 축제 행렬(황혼 사냥개 3)
 11. 왕도 칼레단·해시계탑 정문 광장(늘어진 그림자 4, 점등인 카일렌 모르 1)
 12. 해시계탑·hall(호박 망령 4)
@@ -31,6 +31,10 @@
 
 ## 대화와 고를 말
 
+
+### 초소 지하 감방
+
+- [tc_revolt](../../04_Dialogue_Database/tc_revolt.md): 1번 「좋아요. 셋을 세면 같이 들어가요.」 ⇒ `tc_revolt_met`, `tc_revolt`
 
 ### 잿개울 골짜기
 
@@ -71,6 +75,13 @@
 ### 호박 평원
 
 - [lamplighter_bells](../../04_Dialogue_Database/lamplighter_bells.md): 7번 「할 말 다 했으면 비켜 줘요. 칼레단으로 갈 거니까.」 ⇒ `knows_seven_bells`, `knows_wick`
+
+### 캠프
+
+- [night_border](../../04_Dialogue_Database/night_border.md): 9번 「(자리에 눕는다)」 ⇒ `night_border`
+
+### 호박 평원
+
 - [calledan_threshold](../../04_Dialogue_Database/calledan_threshold.md): 1번 「넘는다. 저녁 들판에는 다시 못 온다.」 ⇒ `act3_started`
 
 ### 왕도 칼레단
@@ -81,6 +92,7 @@
 
 ### 캠프
 
+- [bond_bruna_1](../../04_Dialogue_Database/bond_bruna_1.md): 2번 「돌아볼 때마다 당신이 있어서 그래요.」 ⇒ `bond_bruna_1`, `spark_bruna`
 - [dream_garden_4](../../04_Dialogue_Database/dream_garden_4.md): 1번 「이번엔 무슨 선물인데요?」 → 1번 「(손을 잡는다)」 ⇒ `dream4_seen`, `mark_spread_3`
 
 ### 해시계탑

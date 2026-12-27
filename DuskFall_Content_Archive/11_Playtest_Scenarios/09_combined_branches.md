@@ -9,7 +9,7 @@
 | 테스트 ID | MX-001 |
 | 목적 | 대화 ashcloak_hunt/greet 선택지 1: ashcloak_fled + 꺼짐 mark_spread_2 |
 | 시작 조건 | 호박 평원. 켤 깃발: `ashcloak_fled` · 끌 깃발: `mark_spread_2` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=ashcloak_fled --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=ashcloak_fled --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`ashcloak_fled`을(를) 켜는 곳: 사이라 벨 대화 `ashcloak_ambush/withdraw` 「활 내려. 다섯으로는 우리 못 막아.」 / 언덕길의 사이라 벨(`sayra`)(`sayra` 물러남(HP 50%))<br>`mark_spread_2`을(를) 켜는 곳: 베스페론 대화 `dream_garden_3/accept` 「(손을 잡는다)」 |
 | 대화 선택지 | 대화 [ashcloak_hunt/greet](../04_Dialogue_Database/ashcloak_hunt.md#node-greet) 선택지 1 |
@@ -28,7 +28,7 @@
 | 테스트 ID | MX-002 |
 | 목적 | 대화 ashcloak_hunt/greet 선택지 2: ashcloak_fled + mark_spread_2 |
 | 시작 조건 | 호박 평원. 켤 깃발: `ashcloak_fled`, `mark_spread_2` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=ashcloak_fled,mark_spread_2 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=ashcloak_fled,mark_spread_2 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`ashcloak_fled`을(를) 켜는 곳: 사이라 벨 대화 `ashcloak_ambush/withdraw` 「활 내려. 다섯으로는 우리 못 막아.」 / 언덕길의 사이라 벨(`sayra`)(`sayra` 물러남(HP 50%))<br>`mark_spread_2`을(를) 켜는 곳: 베스페론 대화 `dream_garden_3/accept` 「(손을 잡는다)」 |
 | 대화 선택지 | 대화 [ashcloak_hunt/greet](../04_Dialogue_Database/ashcloak_hunt.md#node-greet) 선택지 2 |
@@ -47,7 +47,7 @@
 | 테스트 ID | MX-003 |
 | 목적 | 대화 ashcloak_hunt: ashcloak_fled + ashcloak_slain |
 | 시작 조건 | 호박 평원. 켤 깃발: `ashcloak_fled` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=ashcloak_fled --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=ashcloak_fled --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`ashcloak_fled`을(를) 켜는 곳: 사이라 벨 대화 `ashcloak_ambush/withdraw` 「활 내려. 다섯으로는 우리 못 막아.」 / 언덕길의 사이라 벨(`sayra`)(`sayra` 물러남(HP 50%))<br>`ashcloak_slain`을(를) 켜는 곳: 사이라 벨 대화 `ashcloak_ambush/fight` 「활 내려. 다섯으로는 우리 못 막아.」 전투 뒤 |
 | 대화 선택지 | 대화 [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md) |
@@ -313,7 +313,7 @@
 | 테스트 ID | MX-017 |
 | 목적 | 대화 calledan_factions/greet 선택지 1: ashcloak_allied + 꺼짐 dead_marok + 꺼짐 seventh_anchor_cut |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `ashcloak_allied` · 끌 깃발: `dead_marok`, `seventh_anchor_cut` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=ashcloak_allied --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=ashcloak_allied --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`ashcloak_allied`을(를) 켜는 곳: 재망토 단장 마로크 대화 `marok_camp/truce` 「사이라가 그랬어요. 경계 안에서 당신을 찾으라고.」 / 재망토 단장 마로크 대화 `marok_camp/allied` 「언덕길에선 서로 물러섰잖아요. 이번엔 같은 쪽에 서요.」<br>`dead_marok`을(를) 켜는 곳: 호박 평원의 재망토 단장 마로크(`marok`)(`marok` 죽음) / 왕도 칼레단의 재망토 단장 마로크(`marok_square`)(`marok_square` 죽음)<br>`seventh_anchor_cut`을(를) 켜는 곳: 카스 엘스 대화 `seventh_anchor/cut` 「끊을게요. 전할 말 있어요?」 / 일곱째 관문의 카스 엘스(`kas`)(`kas` 죽음(death_flags)) |
 | 대화 선택지 | 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 1 |
@@ -332,7 +332,7 @@
 | 테스트 ID | MX-018 |
 | 목적 | 대화 calledan_factions/greet 선택지 2: ashcloak_allied + 꺼짐 dead_marok + seventh_anchor_cut |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `ashcloak_allied`, `seventh_anchor_cut` · 끌 깃발: `dead_marok` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=ashcloak_allied,seventh_anchor_cut --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=ashcloak_allied,seventh_anchor_cut --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`ashcloak_allied`을(를) 켜는 곳: 재망토 단장 마로크 대화 `marok_camp/truce` 「사이라가 그랬어요. 경계 안에서 당신을 찾으라고.」 / 재망토 단장 마로크 대화 `marok_camp/allied` 「언덕길에선 서로 물러섰잖아요. 이번엔 같은 쪽에 서요.」<br>`dead_marok`을(를) 켜는 곳: 호박 평원의 재망토 단장 마로크(`marok`)(`marok` 죽음) / 왕도 칼레단의 재망토 단장 마로크(`marok_square`)(`marok_square` 죽음)<br>`seventh_anchor_cut`을(를) 켜는 곳: 카스 엘스 대화 `seventh_anchor/cut` 「끊을게요. 전할 말 있어요?」 / 일곱째 관문의 카스 엘스(`kas`)(`kas` 죽음(death_flags)) |
 | 대화 선택지 | 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 2 |
@@ -351,7 +351,7 @@
 | 테스트 ID | MX-019 |
 | 목적 | 대화 calledan_factions/greet 선택지 3: ashcloak_allied + dead_marok |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `ashcloak_allied`, `dead_marok` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=ashcloak_allied,dead_marok --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=ashcloak_allied,dead_marok --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`ashcloak_allied`을(를) 켜는 곳: 재망토 단장 마로크 대화 `marok_camp/truce` 「사이라가 그랬어요. 경계 안에서 당신을 찾으라고.」 / 재망토 단장 마로크 대화 `marok_camp/allied` 「언덕길에선 서로 물러섰잖아요. 이번엔 같은 쪽에 서요.」<br>`dead_marok`을(를) 켜는 곳: 호박 평원의 재망토 단장 마로크(`marok`)(`marok` 죽음) / 왕도 칼레단의 재망토 단장 마로크(`marok_square`)(`marok_square` 죽음) |
 | 대화 선택지 | 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 3 |
@@ -370,7 +370,7 @@
 | 테스트 ID | MX-020 |
 | 목적 | 대화 calledan_factions/greet 선택지 4: house_protected + 꺼짐 dead_serei |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `house_protected` · 끌 깃발: `dead_serei` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=house_protected --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=house_protected --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`house_protected`을(를) 켜는 곳: 원장 세레이 대화 `abbess_serei/protected` 「그대로 두세요. 대신 왕께 가는 길을 열어 주세요.」<br>`dead_serei`을(를) 켜는 곳: 왕도 칼레단의 원장 세레이(`serei_square`)(`serei_square` 죽음) / 왕도 칼레단의 원장 세레이(`block_serei`)(`block_serei` 죽음) |
 | 대화 선택지 | 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 4 |
@@ -389,7 +389,7 @@
 | 테스트 ID | MX-021 |
 | 목적 | 대화 calledan_factions/greet 선택지 5: house_protected + dead_serei + 꺼짐 dead_orel |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `house_protected`, `dead_serei` · 끌 깃발: `dead_orel` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=house_protected,dead_serei --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=house_protected,dead_serei --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`house_protected`을(를) 켜는 곳: 원장 세레이 대화 `abbess_serei/protected` 「그대로 두세요. 대신 왕께 가는 길을 열어 주세요.」<br>`dead_serei`을(를) 켜는 곳: 왕도 칼레단의 원장 세레이(`serei_square`)(`serei_square` 죽음) / 왕도 칼레단의 원장 세레이(`block_serei`)(`block_serei` 죽음)<br>`dead_orel`을(를) 켜는 곳: 호박 평원의 오렐 수사(`orel`)(`orel` 죽음) / 왕도 칼레단의 오렐 수사(`inn_orel`)(`inn_orel` 죽음) |
 | 대화 선택지 | 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 5 |
@@ -598,7 +598,7 @@
 | 테스트 ID | MX-032 |
 | 목적 | 대화 cw_rud: cw_free + cw_deal + cw_drove + dead_cw_captain |
 | 시작 조건 | 숯굽는 숲. 켤 깃발: `cw_free` |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --flags=cw_free --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --flags=cw_free --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`cw_free`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/deal` 「팔 거야. 내가 가서 말할게.」 / 카락 검은손 대화 `cw_captain/drove` 「짐 싸. 숯은 반만 가져가고.」<br>`cw_deal`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/deal` 「팔 거야. 내가 가서 말할게.」<br>`cw_drove`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/drove` 「짐 싸. 숯은 반만 가져가고.」<br>`dead_cw_captain`을(를) 켜는 곳: 숯굽는 숲의 카락 검은손(`cw_captain`)(`cw_captain` 죽음) / 얼어붙은 여울의 카락 검은손(`karak_ford`)(`karak_ford` 죽음) |
 | 대화 선택지 | 대화 [cw_rud](../04_Dialogue_Database/cw_rud.md) |
@@ -617,7 +617,7 @@
 | 테스트 ID | MX-033 |
 | 목적 | 대화 cw_tobi/greet 선택지 3: cw_drove + dead_cw_captain |
 | 시작 조건 | 숯굽는 숲. 켤 깃발: `cw_drove` |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --flags=cw_tobi_home,cw_drove --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --flags=cw_tobi_home,cw_drove --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`cw_drove`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/drove` 「짐 싸. 숯은 반만 가져가고.」<br>`dead_cw_captain`을(를) 켜는 곳: 숯굽는 숲의 카락 검은손(`cw_captain`)(`cw_captain` 죽음) / 얼어붙은 여울의 카락 검은손(`karak_ford`)(`karak_ford` 죽음) |
 | 대화 선택지 | 대화 [cw_tobi/greet](../04_Dialogue_Database/cw_tobi.md#node-greet) 선택지 3 |
@@ -693,7 +693,7 @@
 | 테스트 ID | MX-037 |
 | 목적 | 대화 ff_karak/deal 선택지 1: cw_mittens + cw_truth |
 | 시작 조건 | 얼어붙은 여울. 켤 깃발: `cw_mittens` |
-| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=6 --create=0 --flags=cw_deal,cw_mittens --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=8 --create=0 --flags=cw_deal,cw_mittens --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`cw_mittens`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/truth` 「썰매에서 장갑을 봤어. 마흔 켤레.」 / 바느질하는 고블린 니트 대화 `cw_sewer/who` 「누구 건데?」<br>`cw_truth`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/truth` 「썰매에서 장갑을 봤어. 마흔 켤레.」 |
 | 대화 선택지 | 대화 [ff_karak/deal](../04_Dialogue_Database/ff_karak.md#node-deal) 선택지 1 |
@@ -712,7 +712,7 @@
 | 테스트 ID | MX-038 |
 | 목적 | 대화 ff_mog: ff_mog_home + dead_iskil |
 | 시작 조건 | 얼어붙은 여울. 켤 깃발: `ff_mog_home`, `dead_iskil` |
-| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=6 --create=0 --flags=ff_mog_home,dead_iskil --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=8 --create=0 --flags=ff_mog_home,dead_iskil --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`ff_mog_home`을(를) 켜는 곳: 흰 이빨 이스킬 대화 `ff_iskil/thaw` 「얼음이 풀리면 너도 자랄 거야.」 / 흰 이빨 이스킬 대화 `ff_iskil/letgo` 「아이는 할머니한테 돌려보내자. 기다리고 있어.」<br>`dead_iskil`을(를) 켜는 곳: 얼어붙은 여울의 흰 이빨 이스킬(`iskil`)(`iskil` 죽음) |
 | 대화 선택지 | 대화 [ff_mog](../04_Dialogue_Database/ff_mog.md) |
@@ -731,7 +731,7 @@
 | 테스트 ID | MX-039 |
 | 목적 | 대화 ff_mup/greet 선택지 3: cw_deal + cw_drove + 꺼짐 ff_fuel |
 | 시작 조건 | 얼어붙은 여울. 켤 깃발: `cw_deal` · 끌 깃발: `ff_fuel` |
-| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=6 --create=0 --flags=cw_deal --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=8 --create=0 --flags=cw_deal --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`cw_deal`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/deal` 「팔 거야. 내가 가서 말할게.」<br>`cw_drove`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/drove` 「짐 싸. 숯은 반만 가져가고.」<br>`ff_fuel`을(를) 켜는 곳: 나루터의 엘케 대화 `ff_elke/bed` 「그 침대를 쓸게요.」 / 보모 할멈 뭅 대화 `ff_mup/coal_yes` 「숯이 있으면 조금만 나눠 줘요.」 |
 | 대화 선택지 | 대화 [ff_mup/greet](../04_Dialogue_Database/ff_mup.md#node-greet) 선택지 3 |
@@ -750,7 +750,7 @@
 | 테스트 ID | MX-040 |
 | 목적 | 대화 ff_mup/greet 선택지 4: 꺼짐 cw_deal + 꺼짐 cw_drove + 꺼짐 ff_fuel |
 | 시작 조건 | 얼어붙은 여울. 켤 깃발: 없음 · 끌 깃발: `cw_deal`, `cw_drove`, `cw_sent_half`, `ff_fuel` |
-| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=6 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=8 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`cw_deal`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/deal` 「팔 거야. 내가 가서 말할게.」<br>`cw_drove`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/drove` 「짐 싸. 숯은 반만 가져가고.」<br>`ff_fuel`을(를) 켜는 곳: 나루터의 엘케 대화 `ff_elke/bed` 「그 침대를 쓸게요.」 / 보모 할멈 뭅 대화 `ff_mup/coal_yes` 「숯이 있으면 조금만 나눠 줘요.」 |
 | 대화 선택지 | 대화 [ff_mup/greet](../04_Dialogue_Database/ff_mup.md#node-greet) 선택지 4 |
@@ -769,7 +769,7 @@
 | 테스트 ID | MX-041 |
 | 목적 | 대화 gs_borun/wind 선택지 2: gs_pushed + 꺼짐 gs_vesna_met |
 | 시작 조건 | 거인의 돌계단. 켤 깃발: `gs_pushed` · 끌 깃발: `gs_vesna_met` |
-| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --flags=gs_pushed --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=9 --create=0 --flags=gs_pushed --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`gs_pushed`을(를) 켜는 곳: 거인의 돌계단 살펴보기 떨어진 세 단 `pushed_steps`(살펴보기 성공)<br>`gs_vesna_met`을(를) 켜는 곳: 베스나 대화 `gs_vesna/greet` |
 | 대화 선택지 | 대화 [gs_borun/wind](../04_Dialogue_Database/gs_borun.md#node-wind) 선택지 2 |
@@ -788,7 +788,7 @@
 | 테스트 ID | MX-042 |
 | 목적 | 대화 gs_borun: gs_laid + dead_gs_vesna |
 | 시작 조건 | 거인의 돌계단. 켤 깃발: `gs_laid`, `dead_gs_vesna` |
-| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --flags=gs_laid,dead_gs_vesna --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=9 --create=0 --flags=gs_laid,dead_gs_vesna --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`gs_laid`을(를) 켜는 곳: 하나 더 대화 `gs_golem/laid` 「(지켜본다)」<br>`dead_gs_vesna`을(를) 켜는 곳: 거인의 돌계단의 베스나(`vesna`)(`vesna` 죽음) |
 | 대화 선택지 | 대화 [gs_borun](../04_Dialogue_Database/gs_borun.md) |
@@ -807,7 +807,7 @@
 | 테스트 ID | MX-043 |
 | 목적 | 대화 gs_golem/right 선택지 1: gs_vesna_yes + dead_gs_vesna |
 | 시작 조건 | 거인의 돌계단. 켤 깃발: `gs_vesna_yes` |
-| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --flags=gs_vesna_yes --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=9 --create=0 --flags=gs_vesna_yes --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`gs_vesna_yes`을(를) 켜는 곳: 베스나 대화 `gs_vesna/yes` 「오늘 하루만 밀지 말아요. 올라오게.」<br>`dead_gs_vesna`을(를) 켜는 곳: 거인의 돌계단의 베스나(`vesna`)(`vesna` 죽음) |
 | 대화 선택지 | 대화 [gs_golem/right](../04_Dialogue_Database/gs_golem.md#node-right) 선택지 1 |
@@ -826,7 +826,7 @@
 | 테스트 ID | MX-044 |
 | 목적 | 대화 gs_golem/right 선택지 2: 꺼짐 gs_vesna_yes + 꺼짐 dead_gs_vesna |
 | 시작 조건 | 거인의 돌계단. 켤 깃발: 없음 · 끌 깃발: `gs_vesna_yes`, `dead_gs_vesna` |
-| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=9 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`gs_vesna_yes`을(를) 켜는 곳: 베스나 대화 `gs_vesna/yes` 「오늘 하루만 밀지 말아요. 올라오게.」<br>`dead_gs_vesna`을(를) 켜는 곳: 거인의 돌계단의 베스나(`vesna`)(`vesna` 죽음) |
 | 대화 선택지 | 대화 [gs_golem/right](../04_Dialogue_Database/gs_golem.md#node-right) 선택지 2 |
@@ -845,7 +845,7 @@
 | 테스트 ID | MX-045 |
 | 목적 | 대화 gs_wida/again 선택지 1: gs_rope + gs_nest_ok + dead_gs_three |
 | 시작 조건 | 거인의 돌계단. 켤 깃발: `gs_rope`, `gs_nest_ok` · 끌 깃발: `gs_wida_paid` |
-| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --flags=gs_rope,gs_nest_ok --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=9 --create=0 --flags=gs_rope,gs_nest_ok --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`gs_rope`을(를) 켜는 곳: 보룬 대화 `gs_borun/belt` 「벼랑으로 올라가 보고 싶어요. 줄이 있을까요?」 / 세 입 대화 `gs_chimera/pass` 「그럼 표결합시다.」<br>`gs_nest_ok`을(를) 켜는 곳: 세 입 대화 `gs_chimera/pass` 「그럼 표결합시다.」<br>`dead_gs_three`을(를) 켜는 곳: 거인의 돌계단의 세 입(`three_mouths`)(`three_mouths` 죽음) |
 | 대화 선택지 | 대화 [gs_wida/again](../04_Dialogue_Database/gs_wida.md#node-again) 선택지 1 |
@@ -864,7 +864,7 @@
 | 테스트 ID | MX-046 |
 | 목적 | 대화 gs_wida: gs_met + dead_gs_vesna |
 | 시작 조건 | 거인의 돌계단. 켤 깃발: `gs_met`, `dead_gs_vesna` |
-| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --flags=gs_met,dead_gs_vesna --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=9 --create=0 --flags=gs_met,dead_gs_vesna --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`gs_met`을(를) 켜는 곳: 보룬 대화 `gs_borun/up` 「아무 말 말고, 옆에 앉아요.」 / 보룬 대화 `gs_borun/up_alone`<br>`dead_gs_vesna`을(를) 켜는 곳: 거인의 돌계단의 베스나(`vesna`)(`vesna` 죽음) |
 | 대화 선택지 | 대화 [gs_wida](../04_Dialogue_Database/gs_wida.md) |
@@ -921,7 +921,7 @@
 | 테스트 ID | MX-049 |
 | 목적 | 대화 iren_hospice: iren_recruited + iren_withdrew |
 | 시작 조건 | 저녁의 집 본원. 켤 깃발: `iren_recruited` |
-| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=6 --create=0 --flags=iren_recruited --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=7 --create=0 --flags=iren_recruited --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`iren_recruited`을(를) 켜는 곳: 이렌 콜 대화 `recruit_iren_camp/join` 「그래요. 같이 가요.」<br>`iren_withdrew`을(를) 켜는 곳: 이렌 콜 대화 `iren_shelter_guard/stood_aside` 「당신이 데려온 사람들, 지금 닳고 있어요. 같이 보러 가요.」 / 이렌 콜 대화 `iren_tithe/withdrew` 「이 줄에서 몇 분이나 가고 싶어 했어요? 당신은 물어봤죠?」 |
 | 대화 선택지 | 대화 [iren_hospice](../04_Dialogue_Database/iren_hospice.md) |
@@ -1035,7 +1035,7 @@
 | 테스트 ID | MX-055 |
 | 목적 | 대화 lg_bask/terms 선택지 1: lg_half + 꺼짐 lg_verdict + 꺼짐 lg_judge_free |
 | 시작 조건 | 빛 없는 옥. 켤 깃발: `lg_half` · 끌 깃발: `lg_verdict`, `lg_judge_free` |
-| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --flags=lg_half --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --flags=lg_half --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`lg_half`을(를) 켜는 곳: 빛 없는 옥 살펴보기 심문실 화로 `ash_brazier`(살펴보기 성공) / 빛 없는 옥 살펴보기 심문실 화로 `ash_brazier`(살펴보기 실패)<br>`lg_verdict`을(를) 켜는 곳: 판사 로엔 하스트 대화 `lg_roen/stays/0` 「(고개를 숙인다)」<br>`lg_judge_free`을(를) 켜는 곳: 판사 로엔 하스트 대화 `lg_roen/come/0` 「배수로에서 봬요.」 |
 | 대화 선택지 | 대화 [lg_bask/terms](../04_Dialogue_Database/lg_bask.md#node-terms) 선택지 1 |
@@ -1396,7 +1396,7 @@
 | 테스트 ID | MX-074 |
 | 목적 | 대화 nl_cornel/what2 선택지 1: lg_half + lg_judge_free |
 | 시작 조건 | 이름의 서고. 켤 깃발: `lg_half` |
-| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --flags=lg_half --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=10 --create=0 --flags=lg_half --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`lg_half`을(를) 켜는 곳: 빛 없는 옥 살펴보기 심문실 화로 `ash_brazier`(살펴보기 성공) / 빛 없는 옥 살펴보기 심문실 화로 `ash_brazier`(살펴보기 실패)<br>`lg_judge_free`을(를) 켜는 곳: 판사 로엔 하스트 대화 `lg_roen/come/0` 「배수로에서 봬요.」 |
 | 대화 선택지 | 대화 [nl_cornel/what2](../04_Dialogue_Database/nl_cornel.md#node-what2) 선택지 1 |
@@ -1415,7 +1415,7 @@
 | 테스트 ID | MX-075 |
 | 목적 | 대화 nl_golem/names 선택지 2: nl_margin + 꺼짐 nl_void + 꺼짐 dead_nl_belic |
 | 시작 조건 | 이름의 서고. 켤 깃발: `nl_margin` · 끌 깃발: `nl_void`, `dead_nl_belic` |
-| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --flags=nl_margin --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=10 --create=0 --flags=nl_margin --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`nl_margin`을(를) 켜는 곳: 이름의 서고 살펴보기 『계약법 총론』 `nl_margin`(살펴보기 성공)<br>`nl_void`을(를) 켜는 곳: 감사관 시세라 대화 `nl_sissera/void2` 「벨리크는요?」<br>`dead_nl_belic`을(를) 켜는 곳: 이름의 서고의 채권관 벨리크(`nl_belic`)(`nl_belic` 죽음) |
 | 대화 선택지 | 대화 [nl_golem/names](../04_Dialogue_Database/nl_golem.md#node-names) 선택지 2 |
@@ -1434,7 +1434,7 @@
 | 테스트 ID | MX-076 |
 | 목적 | 대화 nl_sissera/greet 선택지 3: 꺼짐 nl_bribed + 꺼짐 nl_names_free |
 | 시작 조건 | 이름의 서고. 켤 깃발: `nl_belic_scared` · 끌 깃발: `nl_bribed`, `nl_names_free` |
-| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --flags=nl_belic_scared --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=10 --create=0 --flags=nl_belic_scared --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`nl_bribed`을(를) 켜는 곳: 채권관 벨리크 대화 `nl_belic/bribe` 「(돈을 받는다)」<br>`nl_names_free`을(를) 켜는 곳: 이름의 서고 물체·장치 `nl_jars`(장치 작동) |
 | 대화 선택지 | 대화 [nl_sissera/greet](../04_Dialogue_Database/nl_sissera.md#node-greet) 선택지 3 |
@@ -1453,7 +1453,7 @@
 | 테스트 ID | MX-077 |
 | 목적 | 대화 nl_sissera/again 선택지 1: nl_clause + 꺼짐 nl_names_free + 꺼짐 nl_evicted + 꺼짐 dead_nl_belic |
 | 시작 조건 | 이름의 서고. 켤 깃발: `nl_clause`, `read_book_of_names` · 끌 깃발: `nl_names_free`, `nl_evicted`, `dead_nl_belic` |
-| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --flags=nl_clause,read_book_of_names --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=10 --create=0 --flags=nl_clause,read_book_of_names --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`nl_clause`을(를) 켜는 곳: 이름의 서고 살펴보기 대부 약정서 `nl_contract`(살펴보기 성공)<br>`nl_names_free`을(를) 켜는 곳: 이름의 서고 물체·장치 `nl_jars`(장치 작동)<br>`nl_evicted`을(를) 켜는 곳: 채권관 벨리크 대화 `nl_belic/flee` 「감사관한테 뭐라고 할 거예요?」 / 사서 대화 `nl_golem/evict` 「규칙 셋째 줄이요.」<br>`dead_nl_belic`을(를) 켜는 곳: 이름의 서고의 채권관 벨리크(`nl_belic`)(`nl_belic` 죽음) |
 | 대화 선택지 | 대화 [nl_sissera/again](../04_Dialogue_Database/nl_sissera.md#node-again) 선택지 1 |
@@ -1472,7 +1472,7 @@
 | 테스트 ID | MX-078 |
 | 목적 | 대화 nl_sissera/again 선택지 2: 꺼짐 nl_bribed + 꺼짐 nl_names_free + 꺼짐 nl_evicted + 꺼짐 dead_nl_belic |
 | 시작 조건 | 이름의 서고. 켤 깃발: `nl_belic_scared` · 끌 깃발: `nl_bribed`, `nl_names_free`, `nl_evicted`, `dead_nl_belic` |
-| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --flags=nl_belic_scared --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=10 --create=0 --flags=nl_belic_scared --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`nl_bribed`을(를) 켜는 곳: 채권관 벨리크 대화 `nl_belic/bribe` 「(돈을 받는다)」<br>`nl_names_free`을(를) 켜는 곳: 이름의 서고 물체·장치 `nl_jars`(장치 작동)<br>`nl_evicted`을(를) 켜는 곳: 채권관 벨리크 대화 `nl_belic/flee` 「감사관한테 뭐라고 할 거예요?」 / 사서 대화 `nl_golem/evict` 「규칙 셋째 줄이요.」<br>`dead_nl_belic`을(를) 켜는 곳: 이름의 서고의 채권관 벨리크(`nl_belic`)(`nl_belic` 죽음) |
 | 대화 선택지 | 대화 [nl_sissera/again](../04_Dialogue_Database/nl_sissera.md#node-again) 선택지 2 |
@@ -1491,7 +1491,7 @@
 | 테스트 ID | MX-079 |
 | 목적 | 대화 orel_letters/greet 선택지 1: dead_serei + house_seized + house_kept_freed + house_protected |
 | 시작 조건 | 저녁의 집 본원. 켤 깃발: `serei_went_down` |
-| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=6 --create=0 --flags=serei_went_down --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=7 --create=0 --flags=serei_went_down --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`dead_serei`을(를) 켜는 곳: 왕도 칼레단의 원장 세레이(`serei_square`)(`serei_square` 죽음) / 왕도 칼레단의 원장 세레이(`block_serei`)(`block_serei` 죽음)<br>`house_seized`을(를) 켜는 곳: 원장 세레이 대화 `abbess_serei/seized` 「이제 이 집은 우리 거야. 수사들부터 물려.」 / 원장 세레이 대화 `abbess_serei/seize_fight` 「이제 이 집은 우리 거야. 수사들부터 물려.」 전투 뒤<br>`house_kept_freed`을(를) 켜는 곳: 원장 세레이 대화 `abbess_serei/freed_peace` 「이 사람들을 놓아주세요.」 / 원장 세레이 대화 `abbess_serei/freed_fight` 「(저녁 등불을 깬다)」 전투 뒤<br>`house_protected`을(를) 켜는 곳: 원장 세레이 대화 `abbess_serei/protected` 「그대로 두세요. 대신 왕께 가는 길을 열어 주세요.」 |
 | 대화 선택지 | 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1 |
@@ -1510,7 +1510,7 @@
 | 테스트 ID | MX-080 |
 | 목적 | 대화 orel_letters/greet 선택지 2: 꺼짐 dead_serei + 꺼짐 house_seized + 꺼짐 house_kept_freed + 꺼짐 house_protected |
 | 시작 조건 | 저녁의 집 본원. 켤 깃발: 없음 · 끌 깃발: `serei_went_down`, `dead_serei`, `house_seized`, `house_kept_freed`, `house_protected` |
-| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=6 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=7 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`dead_serei`을(를) 켜는 곳: 왕도 칼레단의 원장 세레이(`serei_square`)(`serei_square` 죽음) / 왕도 칼레단의 원장 세레이(`block_serei`)(`block_serei` 죽음)<br>`house_seized`을(를) 켜는 곳: 원장 세레이 대화 `abbess_serei/seized` 「이제 이 집은 우리 거야. 수사들부터 물려.」 / 원장 세레이 대화 `abbess_serei/seize_fight` 「이제 이 집은 우리 거야. 수사들부터 물려.」 전투 뒤<br>`house_kept_freed`을(를) 켜는 곳: 원장 세레이 대화 `abbess_serei/freed_peace` 「이 사람들을 놓아주세요.」 / 원장 세레이 대화 `abbess_serei/freed_fight` 「(저녁 등불을 깬다)」 전투 뒤<br>`house_protected`을(를) 켜는 곳: 원장 세레이 대화 `abbess_serei/protected` 「그대로 두세요. 대신 왕께 가는 길을 열어 주세요.」 |
 | 대화 선택지 | 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2 |
@@ -1529,7 +1529,7 @@
 | 테스트 ID | MX-081 |
 | 목적 | 대화 ose_healer/greet 선택지 2: bell_5 + 꺼짐 dead_halda |
 | 시작 조건 | 호박 평원. 켤 깃발: `bell_5` · 끌 깃발: `dead_halda` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=act1_refugees_saved,bell_5 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=act1_refugees_saved,bell_5 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`bell_5`을(를) 켜는 곳: 종 `bell_5`(종 5번째)<br>`dead_halda`을(를) 켜는 곳: 호박 평원의 할다(`halda`)(`halda` 죽음) / 왕도 칼레단의 할다(`halda`)(`halda` 죽음) |
 | 대화 선택지 | 대화 [ose_healer/greet](../04_Dialogue_Database/ose_healer.md#node-greet) 선택지 2 |
@@ -1890,7 +1890,7 @@
 | 테스트 ID | MX-100 |
 | 목적 | 대화 sq_rowan: act2_started + wl_gone |
 | 시작 조건 | 호박 평원. 켤 깃발: `act2_started`, `wl_gone` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=wl_out,act2_started,wl_gone --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=wl_out,act2_started,wl_gone --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act2_started`을(를) 켜는 곳: 대화 `border_threshold/cross` 「넘는다. 남은 일은 여기 두고 간다.」<br>`wl_gone`을(를) 켜는 곳: 대화 `night_well/greet` |
 | 대화 선택지 | 대화 [sq_rowan](../04_Dialogue_Database/sq_rowan.md) |
@@ -1909,7 +1909,7 @@
 | 테스트 ID | MX-101 |
 | 목적 | 대화 sq_selma: lc_a + lc_b + lc_c + lc_d |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `lc_a`, `lc_b`, `lc_c`, `lc_d` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=lc_a,lc_b,lc_c,lc_d --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=lc_a,lc_b,lc_c,lc_d --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`lc_a`을(를) 켜는 곳: 하슬로 대화 `sq_haslow/saw` 「(잿개울의 빨간 문을 봤다고 말한다)」 / 하슬로 대화 `sq_haslow/door` 「마리엘이 전해 달래요. 문은 아직 빨갛다고.」<br>`lc_b`을(를) 켜는 곳: 페렌 대화 `sq_feren/same` 「늦은 건 너래요.」 / 페렌 대화 `sq_feren/cost` 「오데트는 당신을 기다리면서 자기 하루를 다 팔았어요.」<br>`lc_c`을(를) 켜는 곳: 코빈 대화 `sq_corbin/free` 「하루장터에서 일해요. 품삯은 받아 줬고, 이제 당신한테 온대…」 / 코빈 대화 `sq_corbin/slow` 「하루장터에서 일해요. 하루치를 못 받아서 느려졌어요.」<br>`lc_d`을(를) 켜는 곳: 이름 없는 문지기 대화 `sq_gatekeeper/lived` 「그럼 그 마흔 명은 살았네요. 당신이 문을 닫아서.」 / 이름 없는 문지기 대화 `sq_gatekeeper/book` 「여관 숙박부에 당신 이야기가 있어요.」 |
 | 대화 선택지 | 대화 [sq_selma](../04_Dialogue_Database/sq_selma.md) |
@@ -1928,7 +1928,7 @@
 | 테스트 ID | MX-102 |
 | 목적 | 대화 st_back_a: cw_free + cw_deal + cw_drove + dead_cw_captain |
 | 시작 조건 | 숯굽는 숲. 켤 깃발: `cw_free` |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --flags=cw_free --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --flags=cw_free --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`cw_free`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/deal` 「팔 거야. 내가 가서 말할게.」 / 카락 검은손 대화 `cw_captain/drove` 「짐 싸. 숯은 반만 가져가고.」<br>`cw_deal`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/deal` 「팔 거야. 내가 가서 말할게.」<br>`cw_drove`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/drove` 「짐 싸. 숯은 반만 가져가고.」<br>`dead_cw_captain`을(를) 켜는 곳: 숯굽는 숲의 카락 검은손(`cw_captain`)(`cw_captain` 죽음) / 얼어붙은 여울의 카락 검은손(`karak_ford`)(`karak_ford` 죽음) |
 | 대화 선택지 | 대화 [st_back_a](../04_Dialogue_Database/st_back_a.md) |
@@ -1947,7 +1947,7 @@
 | 테스트 ID | MX-103 |
 | 목적 | 대화 st_back_b: cw_free + cw_deal + cw_drove + dead_cw_captain |
 | 시작 조건 | 숯굽는 숲. 켤 깃발: `cw_free` |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --flags=cw_free --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --flags=cw_free --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`cw_free`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/deal` 「팔 거야. 내가 가서 말할게.」 / 카락 검은손 대화 `cw_captain/drove` 「짐 싸. 숯은 반만 가져가고.」<br>`cw_deal`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/deal` 「팔 거야. 내가 가서 말할게.」<br>`cw_drove`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/drove` 「짐 싸. 숯은 반만 가져가고.」<br>`dead_cw_captain`을(를) 켜는 곳: 숯굽는 숲의 카락 검은손(`cw_captain`)(`cw_captain` 죽음) / 얼어붙은 여울의 카락 검은손(`karak_ford`)(`karak_ford` 죽음) |
 | 대화 선택지 | 대화 [st_back_b](../04_Dialogue_Database/st_back_b.md) |
@@ -1966,7 +1966,7 @@
 | 테스트 ID | MX-104 |
 | 목적 | 대화 st_held_a: 꺼짐 cw_free + 꺼짐 cw_deal + 꺼짐 cw_drove + 꺼짐 dead_cw_captain |
 | 시작 조건 | 숯굽는 숲. 켤 깃발: 없음 · 끌 깃발: `cw_free`, `cw_deal`, `cw_drove`, `dead_cw_captain` |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`cw_free`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/deal` 「팔 거야. 내가 가서 말할게.」 / 카락 검은손 대화 `cw_captain/drove` 「짐 싸. 숯은 반만 가져가고.」<br>`cw_deal`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/deal` 「팔 거야. 내가 가서 말할게.」<br>`cw_drove`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/drove` 「짐 싸. 숯은 반만 가져가고.」<br>`dead_cw_captain`을(를) 켜는 곳: 숯굽는 숲의 카락 검은손(`cw_captain`)(`cw_captain` 죽음) / 얼어붙은 여울의 카락 검은손(`karak_ford`)(`karak_ford` 죽음) |
 | 대화 선택지 | 대화 [st_held_a](../04_Dialogue_Database/st_held_a.md) |
@@ -1985,7 +1985,7 @@
 | 테스트 ID | MX-105 |
 | 목적 | 대화 st_held_b: 꺼짐 cw_free + 꺼짐 cw_deal + 꺼짐 cw_drove + 꺼짐 dead_cw_captain |
 | 시작 조건 | 숯굽는 숲. 켤 깃발: 없음 · 끌 깃발: `cw_free`, `cw_deal`, `cw_drove`, `dead_cw_captain` |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`cw_free`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/deal` 「팔 거야. 내가 가서 말할게.」 / 카락 검은손 대화 `cw_captain/drove` 「짐 싸. 숯은 반만 가져가고.」<br>`cw_deal`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/deal` 「팔 거야. 내가 가서 말할게.」<br>`cw_drove`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/drove` 「짐 싸. 숯은 반만 가져가고.」<br>`dead_cw_captain`을(를) 켜는 곳: 숯굽는 숲의 카락 검은손(`cw_captain`)(`cw_captain` 죽음) / 얼어붙은 여울의 카락 검은손(`karak_ford`)(`karak_ford` 죽음) |
 | 대화 선택지 | 대화 [st_held_b](../04_Dialogue_Database/st_held_b.md) |
@@ -2194,7 +2194,7 @@
 | 테스트 ID | MX-116 |
 | 목적 | 호박 평원의 로완(`rowan_mill`): act1_refugees_saved + wl_gone |
 | 시작 조건 | 호박 평원. 켤 깃발: `act1_refugees_saved`, `wl_saved` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=act1_refugees_saved,wl_saved --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=act1_refugees_saved,wl_saved --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`wl_gone`을(를) 켜는 곳: 대화 `night_well/greet` |
 | 대화 선택지 | [호박 평원](../02_World_and_Maps/amber_fields.md)의 [로완](../03_NPC_Database/amber_fields__rowan_mill.md)(`rowan_mill`) |
@@ -2213,7 +2213,7 @@
 | 테스트 ID | MX-117 |
 | 목적 | 호박 평원의 간장독 할머니(`denna_mill`): act1_refugees_saved + cr_done |
 | 시작 조건 | 호박 평원. 켤 깃발: `act1_refugees_saved`, `cr_done` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=act1_refugees_saved,cr_done --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=act1_refugees_saved,cr_done --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`cr_done`을(를) 켜는 곳: 간장독 할머니 대화 `sq_denna/whole` 「(독을 자리에 내려놓는다)」 / 간장독 할머니 대화 `sq_denna/seed` 「이 독이면 될까요?」 |
 | 대화 선택지 | [호박 평원](../02_World_and_Maps/amber_fields.md)의 [간장독 할머니](../03_NPC_Database/amber_fields__denna_mill.md)(`denna_mill`) |
@@ -2232,7 +2232,7 @@
 | 테스트 ID | MX-118 |
 | 목적 | 호박 평원의 할다(`halda`): act1_refugees_saved + 꺼짐 bell_5 |
 | 시작 조건 | 호박 평원. 켤 깃발: `act1_refugees_saved` · 끌 깃발: `bell_5` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=act1_refugees_saved --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=act1_refugees_saved --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`bell_5`을(를) 켜는 곳: 종 `bell_5`(종 5번째) |
 | 대화 선택지 | [호박 평원](../02_World_and_Maps/amber_fields.md)의 [할다](../03_NPC_Database/halda.md)(`halda`) |
@@ -2251,7 +2251,7 @@
 | 테스트 ID | MX-119 |
 | 목적 | 호박 평원의 보르스 데일(`bors`): act1_refugees_saved + torvan_captain_spared |
 | 시작 조건 | 호박 평원. 켤 깃발: `act1_refugees_saved`, `torvan_captain_spared` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=act1_refugees_saved,torvan_captain_spared --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=act1_refugees_saved,torvan_captain_spared --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`torvan_captain_spared`을(를) 켜는 곳: 보르스 데일 대화 `torvan_bors/spared` 「명령은 위에서 왔어요. 이 사람도 도구였을 뿐이에요.」 / 보르스 데일 대화 `torvan_bors/spared_cold` 「명령은 위에서 왔어요. 이 사람도 도구였을 뿐이에요.」 |
 | 대화 선택지 | [호박 평원](../02_World_and_Maps/amber_fields.md)의 [보르스 데일](../03_NPC_Database/bors.md)(`bors`) |
@@ -2270,7 +2270,7 @@
 | 테스트 ID | MX-120 |
 | 목적 | 호박 평원의 오렐 수사(`orel`): act1_refugees_given + 꺼짐 dead_orel |
 | 시작 조건 | 호박 평원. 켤 깃발: `act1_refugees_given` · 끌 깃발: `dead_orel` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=act1_refugees_given --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=act1_refugees_given --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_given`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/given` 「좋아요. 이백에 하죠.」<br>`dead_orel`을(를) 켜는 곳: 호박 평원의 오렐 수사(`orel`)(`orel` 죽음) / 왕도 칼레단의 오렐 수사(`inn_orel`)(`inn_orel` 죽음) |
 | 대화 선택지 | [호박 평원](../02_World_and_Maps/amber_fields.md)의 [오렐 수사](../03_NPC_Database/orel.md)(`orel`) |
@@ -2289,7 +2289,7 @@
 | 테스트 ID | MX-121 |
 | 목적 | 호박 평원의 재망토 정찰병(`crater_scout_0`): 꺼짐 ashcloak_truce + 꺼짐 ashcloak_allied |
 | 시작 조건 | 호박 평원. 켤 깃발: 없음 · 끌 깃발: `ashcloak_truce`, `ashcloak_allied` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`ashcloak_truce`을(를) 켜는 곳: 사이라 벨 대화 `ashcloak_ambush/truce` 「죽 식기 전에 같이 내려가요.」<br>`ashcloak_allied`을(를) 켜는 곳: 재망토 단장 마로크 대화 `marok_camp/truce` 「사이라가 그랬어요. 경계 안에서 당신을 찾으라고.」 / 재망토 단장 마로크 대화 `marok_camp/allied` 「언덕길에선 서로 물러섰잖아요. 이번엔 같은 쪽에 서요.」 |
 | 대화 선택지 | [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/_groups.md#amber_fieldscrater_scout_0)(`crater_scout_0`) |
@@ -2308,7 +2308,7 @@
 | 테스트 ID | MX-122 |
 | 목적 | 호박 평원의 재망토 정찰병(`crater_ally_0`): ashcloak_truce + ashcloak_allied |
 | 시작 조건 | 호박 평원. 켤 깃발: `ashcloak_truce` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=ashcloak_truce --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=ashcloak_truce --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`ashcloak_truce`을(를) 켜는 곳: 사이라 벨 대화 `ashcloak_ambush/truce` 「죽 식기 전에 같이 내려가요.」<br>`ashcloak_allied`을(를) 켜는 곳: 재망토 단장 마로크 대화 `marok_camp/truce` 「사이라가 그랬어요. 경계 안에서 당신을 찾으라고.」 / 재망토 단장 마로크 대화 `marok_camp/allied` 「언덕길에선 서로 물러섰잖아요. 이번엔 같은 쪽에 서요.」 |
 | 대화 선택지 | [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/amber_fields__crater_ally_0.md)(`crater_ally_0`) |
@@ -2327,7 +2327,7 @@
 | 테스트 ID | MX-123 |
 | 목적 | 호박 평원의 재망토 복수조(`rr_ashcloak_0`): 꺼짐 house_kept_freed + ashcloak_slain + 꺼짐 marok_forgave |
 | 시작 조건 | 호박 평원. 켤 깃발: `ashcloak_slain` · 끌 깃발: `house_kept_freed`, `seen_ashcloak_hunt`, `marok_forgave`, `rr_house_done`, `rr_hounds_done` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=ashcloak_slain --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=ashcloak_slain --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`house_kept_freed`을(를) 켜는 곳: 원장 세레이 대화 `abbess_serei/freed_peace` 「이 사람들을 놓아주세요.」 / 원장 세레이 대화 `abbess_serei/freed_fight` 「(저녁 등불을 깬다)」 전투 뒤<br>`ashcloak_slain`을(를) 켜는 곳: 사이라 벨 대화 `ashcloak_ambush/fight` 「활 내려. 다섯으로는 우리 못 막아.」 전투 뒤<br>`marok_forgave`을(를) 켜는 곳: 재망토 단장 마로크 대화 `marok_camp/forgave` 「사이라가 먼저 겨눴어요. 그래도, 미안해요.」 |
 | 대화 선택지 | [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/rr_ashcloak_0.md)(`rr_ashcloak_0`) |
@@ -2346,7 +2346,7 @@
 | 테스트 ID | MX-124 |
 | 목적 | 호박 평원의 황혼 사냥개(`rr_hound_0`): 꺼짐 house_kept_freed + 꺼짐 ashcloak_slain |
 | 시작 조건 | 호박 평원. 켤 깃발: 없음 · 끌 깃발: `house_kept_freed`, `rr_house_done`, `rr_ashcloak_done`, `ashcloak_slain` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`house_kept_freed`을(를) 켜는 곳: 원장 세레이 대화 `abbess_serei/freed_peace` 「이 사람들을 놓아주세요.」 / 원장 세레이 대화 `abbess_serei/freed_fight` 「(저녁 등불을 깬다)」 전투 뒤<br>`ashcloak_slain`을(를) 켜는 곳: 사이라 벨 대화 `ashcloak_ambush/fight` 「활 내려. 다섯으로는 우리 못 막아.」 전투 뒤 |
 | 대화 선택지 | [호박 평원](../02_World_and_Maps/amber_fields.md)의 [황혼 사냥개](../03_NPC_Database/rr_hound_0.md)(`rr_hound_0`) |
@@ -2365,7 +2365,7 @@
 | 테스트 ID | MX-125 |
 | 목적 | 호박 평원의 황혼 사냥개(`rr_hound_late_0`): 꺼짐 house_kept_freed + ashcloak_slain + marok_forgave |
 | 시작 조건 | 호박 평원. 켤 깃발: `ashcloak_slain`, `seen_ashcloak_hunt` · 끌 깃발: `house_kept_freed`, `rr_house_done`, `rr_ashcloak_done` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=ashcloak_slain,seen_ashcloak_hunt --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=ashcloak_slain,seen_ashcloak_hunt --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`house_kept_freed`을(를) 켜는 곳: 원장 세레이 대화 `abbess_serei/freed_peace` 「이 사람들을 놓아주세요.」 / 원장 세레이 대화 `abbess_serei/freed_fight` 「(저녁 등불을 깬다)」 전투 뒤<br>`ashcloak_slain`을(를) 켜는 곳: 사이라 벨 대화 `ashcloak_ambush/fight` 「활 내려. 다섯으로는 우리 못 막아.」 전투 뒤<br>`marok_forgave`을(를) 켜는 곳: 재망토 단장 마로크 대화 `marok_camp/forgave` 「사이라가 먼저 겨눴어요. 그래도, 미안해요.」 |
 | 대화 선택지 | [호박 평원](../02_World_and_Maps/amber_fields.md)의 [황혼 사냥개](../03_NPC_Database/rr_hound_late_0.md)(`rr_hound_late_0`) |
@@ -2384,7 +2384,7 @@
 | 테스트 ID | MX-126 |
 | 목적 | 호박 평원의 치유사 유니(`yuni_mill`): nh_yuni_free + 꺼짐 dead_nh_yuni |
 | 시작 조건 | 호박 평원. 켤 깃발: `nh_yuni_free` · 끌 깃발: `dead_nh_yuni` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=nh_yuni_free --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=nh_yuni_free --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`nh_yuni_free`을(를) 켜는 곳: 치유사 유니 대화 `nh_yuni/free/0` 「처마에서 보자.」<br>`dead_nh_yuni`을(를) 켜는 곳: 호박 평원의 치유사 유니(`yuni_mill`)(`yuni_mill` 죽음) / 한낮 수도원의 치유사 유니(`yuni_eaves`)(`yuni_eaves` 죽음) |
 | 대화 선택지 | [호박 평원](../02_World_and_Maps/amber_fields.md)의 [치유사 유니](../03_NPC_Database/nh_yuni.md)(`yuni_mill`) |
@@ -2403,7 +2403,7 @@
 | 테스트 ID | MX-127 |
 | 목적 | 호박 평원의 미오의 어머니(`mio_mother`): act1_refugees_saved + bruna_voice_answered + bruna_voice_refused |
 | 시작 조건 | 호박 평원. 켤 깃발: `bell_3`, `act1_refugees_saved`, `bruna_voice_answered` |
-| 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=bell_3,act1_refugees_saved,bruna_voice_answered --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=bell_3,act1_refugees_saved,bruna_voice_answered --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`bruna_voice_answered`을(를) 켜는 곳: 미오의 어머니 대화 `bruna_mio/answered` 「불러요, 브루나. 누구든 간에 애부터 살려야죠.」<br>`bruna_voice_refused`을(를) 켜는 곳: 미오의 어머니 대화 `bruna_mio/refused_ok` 「천은 제가 짤게요. 한숨이라도 자 둬요.」 / 미오의 어머니 대화 `bruna_mio/refused_long` 「천은 제가 짤게요. 한숨이라도 자 둬요.」 |
 | 대화 선택지 | [호박 평원](../02_World_and_Maps/amber_fields.md)의 [미오의 어머니](../03_NPC_Database/mio_mother.md)(`mio_mother`) |
@@ -2517,7 +2517,7 @@
 | 테스트 ID | MX-133 |
 | 목적 | 왕도 칼레단의 재망토 단장 마로크(`marok_square`): ashcloak_allied + 꺼짐 dead_marok + 꺼짐 act3_with_ashcloak |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `ashcloak_allied` · 끌 깃발: `dead_marok`, `act3_with_ashcloak`, `square_blocked` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=ashcloak_allied --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=ashcloak_allied --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`ashcloak_allied`을(를) 켜는 곳: 재망토 단장 마로크 대화 `marok_camp/truce` 「사이라가 그랬어요. 경계 안에서 당신을 찾으라고.」 / 재망토 단장 마로크 대화 `marok_camp/allied` 「언덕길에선 서로 물러섰잖아요. 이번엔 같은 쪽에 서요.」<br>`dead_marok`을(를) 켜는 곳: 호박 평원의 재망토 단장 마로크(`marok`)(`marok` 죽음) / 왕도 칼레단의 재망토 단장 마로크(`marok_square`)(`marok_square` 죽음)<br>`act3_with_ashcloak`을(를) 켜는 곳: 대화 `calledan_factions/ashcloak` 「(마로크에게) 약속대로 왔어요. 우리가 설 자리는 어디예요?」 / 대화 `calledan_factions/ashcloak_cut` 「(마로크에게) 약속대로 왔어요. 카스가 지키던 데를 지나서요.」 |
 | 대화 선택지 | [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 단장 마로크](../03_NPC_Database/marok.md)(`marok_square`) |
@@ -2536,7 +2536,7 @@
 | 테스트 ID | MX-134 |
 | 목적 | 왕도 칼레단의 원장 세레이(`serei_square`): house_protected + house_seized + 꺼짐 dead_serei + 꺼짐 act3_with_house |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `house_protected` · 끌 깃발: `dead_serei`, `act3_with_house`, `square_blocked` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=house_protected --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=house_protected --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`house_protected`을(를) 켜는 곳: 원장 세레이 대화 `abbess_serei/protected` 「그대로 두세요. 대신 왕께 가는 길을 열어 주세요.」<br>`house_seized`을(를) 켜는 곳: 원장 세레이 대화 `abbess_serei/seized` 「이제 이 집은 우리 거야. 수사들부터 물려.」 / 원장 세레이 대화 `abbess_serei/seize_fight` 「이제 이 집은 우리 거야. 수사들부터 물려.」 전투 뒤<br>`dead_serei`을(를) 켜는 곳: 왕도 칼레단의 원장 세레이(`serei_square`)(`serei_square` 죽음) / 왕도 칼레단의 원장 세레이(`block_serei`)(`block_serei` 죽음)<br>`act3_with_house`을(를) 켜는 곳: 대화 `calledan_factions/house` 「(세레이에게) 원장님, 저 문 좀 열어 주시겠어요?」 / 대화 `calledan_factions/house_seized` 「(수사들에게) 이 집이 누구 말을 듣는지 잊었어? 문으로 가.」 |
 | 대화 선택지 | [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_square`) |
@@ -2555,7 +2555,7 @@
 | 테스트 ID | MX-135 |
 | 목적 | 왕도 칼레단의 원장 세레이(`block_serei`): 꺼짐 ashcloak_slain + house_kept_freed + 꺼짐 dead_serei |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `square_blocked`, `house_kept_freed` · 끌 깃발: `square_passed`, `ashcloak_slain`, `dead_serei` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=square_blocked,house_kept_freed --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=square_blocked,house_kept_freed --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`ashcloak_slain`을(를) 켜는 곳: 사이라 벨 대화 `ashcloak_ambush/fight` 「활 내려. 다섯으로는 우리 못 막아.」 전투 뒤<br>`house_kept_freed`을(를) 켜는 곳: 원장 세레이 대화 `abbess_serei/freed_peace` 「이 사람들을 놓아주세요.」 / 원장 세레이 대화 `abbess_serei/freed_fight` 「(저녁 등불을 깬다)」 전투 뒤<br>`dead_serei`을(를) 켜는 곳: 왕도 칼레단의 원장 세레이(`serei_square`)(`serei_square` 죽음) / 왕도 칼레단의 원장 세레이(`block_serei`)(`block_serei` 죽음) |
 | 대화 선택지 | [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`block_serei`) |
@@ -2574,7 +2574,7 @@
 | 테스트 ID | MX-136 |
 | 목적 | 왕도 칼레단의 저녁의 집 수사(`block_priest_0`): 꺼짐 ashcloak_slain + house_kept_freed |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `square_blocked`, `house_kept_freed` · 끌 깃발: `square_passed`, `ashcloak_slain` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=square_blocked,house_kept_freed --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=square_blocked,house_kept_freed --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`ashcloak_slain`을(를) 켜는 곳: 사이라 벨 대화 `ashcloak_ambush/fight` 「활 내려. 다섯으로는 우리 못 막아.」 전투 뒤<br>`house_kept_freed`을(를) 켜는 곳: 원장 세레이 대화 `abbess_serei/freed_peace` 「이 사람들을 놓아주세요.」 / 원장 세레이 대화 `abbess_serei/freed_fight` 「(저녁 등불을 깬다)」 전투 뒤 |
 | 대화 선택지 | [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [저녁의 집 수사](../03_NPC_Database/_groups.md#calledanblock_priest_0)(`block_priest_0`) |
@@ -2593,7 +2593,7 @@
 | 테스트 ID | MX-137 |
 | 목적 | 왕도 칼레단의 황혼 물든 마법사(`block_mage_0`): 꺼짐 ashcloak_slain + 꺼짐 house_kept_freed |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `square_blocked` · 끌 깃발: `square_passed`, `ashcloak_slain`, `house_kept_freed` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=square_blocked --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=square_blocked --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`ashcloak_slain`을(를) 켜는 곳: 사이라 벨 대화 `ashcloak_ambush/fight` 「활 내려. 다섯으로는 우리 못 막아.」 전투 뒤<br>`house_kept_freed`을(를) 켜는 곳: 원장 세레이 대화 `abbess_serei/freed_peace` 「이 사람들을 놓아주세요.」 / 원장 세레이 대화 `abbess_serei/freed_fight` 「(저녁 등불을 깬다)」 전투 뒤 |
 | 대화 선택지 | [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [황혼 물든 마법사](../03_NPC_Database/_groups.md#calledanblock_mage_0)(`block_mage_0`) |
@@ -2612,7 +2612,7 @@
 | 테스트 ID | MX-138 |
 | 목적 | 왕도 칼레단의 다리야(`dariya_square`): 꺼짐 lm_dariya_lost + 꺼짐 dead_dariya |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `lm_dariya_free`, `square_blocked` · 끌 깃발: `lm_dariya_lost`, `dead_dariya`, `square_passed` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=lm_dariya_free,square_blocked --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=lm_dariya_free,square_blocked --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`lm_dariya_lost`을(를) 켜는 곳: 조합장 살로메 바인 대화 `lm_salome/sold/0` 「(금화를 챙긴다)」<br>`dead_dariya`을(를) 켜는 곳: 왕도 칼레단의 다리야(`dariya_square`)(`dariya_square` 죽음) / 왕도 칼레단의 다리야(`dariya_gate`)(`dariya_gate` 죽음) |
 | 대화 선택지 | [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya_square`) |
@@ -2631,7 +2631,7 @@
 | 테스트 ID | MX-139 |
 | 목적 | 왕도 칼레단의 다리야(`dariya_gate`): 꺼짐 lm_dariya_lost + 꺼짐 dead_dariya + act3_with_ashcloak + act3_with_house + act3_alone |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `lm_dariya_free`, `act3_with_ashcloak` · 끌 깃발: `lm_dariya_lost`, `dead_dariya` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=lm_dariya_free,act3_with_ashcloak --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=lm_dariya_free,act3_with_ashcloak --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`lm_dariya_lost`을(를) 켜는 곳: 조합장 살로메 바인 대화 `lm_salome/sold/0` 「(금화를 챙긴다)」<br>`dead_dariya`을(를) 켜는 곳: 왕도 칼레단의 다리야(`dariya_square`)(`dariya_square` 죽음) / 왕도 칼레단의 다리야(`dariya_gate`)(`dariya_gate` 죽음)<br>`act3_with_ashcloak`을(를) 켜는 곳: 대화 `calledan_factions/ashcloak` 「(마로크에게) 약속대로 왔어요. 우리가 설 자리는 어디예요?」 / 대화 `calledan_factions/ashcloak_cut` 「(마로크에게) 약속대로 왔어요. 카스가 지키던 데를 지나서요.」<br>`act3_with_house`을(를) 켜는 곳: 대화 `calledan_factions/house` 「(세레이에게) 원장님, 저 문 좀 열어 주시겠어요?」 / 대화 `calledan_factions/house_seized` 「(수사들에게) 이 집이 누구 말을 듣는지 잊었어? 문으로 가.」<br>`act3_alone`을(를) 켜는 곳: 대화 `calledan_factions/osrel` 「이세른, 저 마법사들 중에 오스렐이 있어요? 주문부터 멈추게…」 / 대화 `calledan_factions/alone` 「어느 쪽 편도 안 들어요. 다들 비켜요.」 |
 | 대화 선택지 | [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya_gate`) |
@@ -2650,7 +2650,7 @@
 | 테스트 ID | MX-140 |
 | 목적 | 왕도 칼레단의 재망토 하벨(`lg_face_havel`): lg_home + 꺼짐 dead_lg_havel |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `lg_home`, `lg_free_havel` · 끌 깃발: `dead_lg_havel` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=lg_home,lg_free_havel --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=lg_home,lg_free_havel --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`lg_home`을(를) 켜는 곳: 대화 `lg_after/six2/0` 「(받는다) 광장에서 봐요.」 / 대화 `lg_after/vera/0` 「(반지를 쥔다)」<br>`dead_lg_havel`을(를) 켜는 곳: 왕도 칼레단의 재망토 하벨(`lg_face_havel`)(`lg_face_havel` 죽음) / 빛 없는 옥의 재망토 하벨(`havel`)(`havel` 죽음) |
 | 대화 선택지 | [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 하벨](../03_NPC_Database/lg_havel.md)(`lg_face_havel`) |
@@ -2669,7 +2669,7 @@
 | 테스트 ID | MX-141 |
 | 목적 | 왕도 칼레단의 판사 로엔 하스트(`lg_face_roen`): lg_home + lg_judge_free |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `lg_home`, `lg_judge_free` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=lg_home,lg_judge_free --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=lg_home,lg_judge_free --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`lg_home`을(를) 켜는 곳: 대화 `lg_after/six2/0` 「(받는다) 광장에서 봐요.」 / 대화 `lg_after/vera/0` 「(반지를 쥔다)」<br>`lg_judge_free`을(를) 켜는 곳: 판사 로엔 하스트 대화 `lg_roen/come/0` 「배수로에서 봬요.」 |
 | 대화 선택지 | [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [판사 로엔 하스트](../03_NPC_Database/lg_roen.md)(`lg_face_roen`) |
@@ -2688,7 +2688,7 @@
 | 테스트 ID | MX-142 |
 | 목적 | 왕도 칼레단의 할다(`halda`): bell_5 + act1_refugees_saved + 꺼짐 dead_halda |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `bell_5`, `act1_refugees_saved` · 끌 깃발: `dead_halda` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=bell_5,act1_refugees_saved --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=bell_5,act1_refugees_saved --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`bell_5`을(를) 켜는 곳: 종 `bell_5`(종 5번째)<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`dead_halda`을(를) 켜는 곳: 호박 평원의 할다(`halda`)(`halda` 죽음) / 왕도 칼레단의 할다(`halda`)(`halda` 죽음) |
 | 대화 선택지 | [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [할다](../03_NPC_Database/halda.md)(`halda`) |
@@ -2707,7 +2707,7 @@
 | 테스트 ID | MX-143 |
 | 목적 | 왕도 칼레단의 수금 수사 페넬(`fenel_last`): debt_shifted_to_odric + debt_forged + orso_given_to_house + spared_fenel |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `fenel_trail_1` · 끌 깃발: `fenel_closed` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=fenel_trail_1 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=fenel_trail_1 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`debt_shifted_to_odric`을(를) 켜는 곳: 수금 수사 페넬 대화 `debt_collector/odric` 「빚은 영주가 졌잖아요. 서명한 사람한테 가서 받아요.」<br>`debt_forged`을(를) 켜는 곳: 수금 수사 페넬 대화 `debt_collector/forged` 「여기 영수증이에요. 영주가 벌써 치렀어요.」<br>`orso_given_to_house`을(를) 켜는 곳: 수금 수사 페넬 대화 `debt_collector/give_orso` 「[오르소] 이 사람으로 하죠. 오르소요. 반쪽 해도 있어요.」<br>`spared_fenel`을(를) 켜는 곳: 호박 평원의 수금 수사 페넬(`fenel`)(`fenel` 비살상으로 쓰러뜨림) / 왕도 칼레단의 수금 수사 페넬(`fenel_last`)(`fenel_last` 비살상으로 쓰러뜨림) |
 | 대화 선택지 | [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_last`) |
@@ -2726,7 +2726,7 @@
 | 테스트 ID | MX-144 |
 | 목적 | 왕도 칼레단의 베 짜는 레나(`renna_asks`): db_oda_covered + 꺼짐 dead_renna |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `db_oda_covered` · 끌 깃발: `renna_answered`, `dead_renna` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=db_oda_covered --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=db_oda_covered --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`db_oda_covered`을(를) 켜는 곳: 촌장 오다 벨름 대화 `db_oda/cover/0` 「(받는다)」<br>`dead_renna`을(를) 켜는 곳: 왕도 칼레단의 베 짜는 레나(`renna_asks`)(`renna_asks` 죽음) / 종골의 베 짜는 레나(`renna`)(`renna` 죽음) |
 | 대화 선택지 | [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [베 짜는 레나](../03_NPC_Database/renna.md)(`renna_asks`) |
@@ -2745,7 +2745,7 @@
 | 테스트 ID | MX-145 |
 | 목적 | 왕도 칼레단의 오렐 수사(`inn_orel`): 꺼짐 act1_refugees_saved + 꺼짐 dead_orel |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: 없음 · 끌 깃발: `act1_refugees_saved`, `dead_orel` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`dead_orel`을(를) 켜는 곳: 호박 평원의 오렐 수사(`orel`)(`orel` 죽음) / 왕도 칼레단의 오렐 수사(`inn_orel`)(`inn_orel` 죽음) |
 | 대화 선택지 | [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오렐 수사](../03_NPC_Database/orel.md)(`inn_orel`) |
@@ -2764,7 +2764,7 @@
 | 테스트 ID | MX-146 |
 | 목적 | 왕도 칼레단의 늦게 온 상인(`inn_keeper_other`): 꺼짐 act1_refugees_saved + dead_orel |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `dead_orel` · 끌 깃발: `act1_refugees_saved` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=dead_orel --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=dead_orel --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`dead_orel`을(를) 켜는 곳: 호박 평원의 오렐 수사(`orel`)(`orel` 죽음) / 왕도 칼레단의 오렐 수사(`inn_orel`)(`inn_orel` 죽음) |
 | 대화 선택지 | [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [늦게 온 상인](../03_NPC_Database/calledan__inn_keeper_other.md)(`inn_keeper_other`) |
@@ -2783,7 +2783,7 @@
 | 테스트 ID | MX-147 |
 | 목적 | 왕도 칼레단의 테반 루크(`teven`): 꺼짐 first_anchor_cut + 꺼짐 seventh_anchor_cut |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: 없음 · 끌 깃발: `first_anchor_cut`, `seventh_anchor_cut` |
-| 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`first_anchor_cut`을(를) 켜는 곳: 테반 루크 대화 `first_anchor/cut` 「비슷해요. 당신을 끊으러 왔어요.」<br>`seventh_anchor_cut`을(를) 켜는 곳: 카스 엘스 대화 `seventh_anchor/cut` 「끊을게요. 전할 말 있어요?」 / 일곱째 관문의 카스 엘스(`kas`)(`kas` 죽음(death_flags)) |
 | 대화 선택지 | [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [테반 루크](../03_NPC_Database/teven.md)(`teven`) |
@@ -2840,7 +2840,7 @@
 | 테스트 ID | MX-150 |
 | 목적 | 숯굽는 숲의 마고의 남편 루드(`rud`): 꺼짐 cw_free + 꺼짐 cw_deal + 꺼짐 cw_drove + 꺼짐 dead_rud |
 | 시작 조건 | 숯굽는 숲. 켤 깃발: 없음 · 끌 깃발: `cw_free`, `cw_deal`, `cw_drove`, `dead_rud` |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`cw_free`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/deal` 「팔 거야. 내가 가서 말할게.」 / 카락 검은손 대화 `cw_captain/drove` 「짐 싸. 숯은 반만 가져가고.」<br>`cw_deal`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/deal` 「팔 거야. 내가 가서 말할게.」<br>`cw_drove`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/drove` 「짐 싸. 숯은 반만 가져가고.」<br>`dead_rud`을(를) 켜는 곳: 숯굽는 숲의 마고의 남편 루드(`rud`)(`rud` 죽음) / 숯굽는 숲의 마고의 남편 루드(`rud_yard`)(`rud_yard` 죽음) |
 | 대화 선택지 | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [마고의 남편 루드](../03_NPC_Database/rud.md)(`rud`) |
@@ -2859,7 +2859,7 @@
 | 테스트 ID | MX-151 |
 | 목적 | 숯굽는 숲의 마고의 남편 루드(`rud_yard`): cw_free + cw_deal + cw_drove + dead_cw_captain + 꺼짐 dead_rud |
 | 시작 조건 | 숯굽는 숲. 켤 깃발: `cw_free` · 끌 깃발: `dead_rud` |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --flags=cw_free --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --flags=cw_free --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`cw_free`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/deal` 「팔 거야. 내가 가서 말할게.」 / 카락 검은손 대화 `cw_captain/drove` 「짐 싸. 숯은 반만 가져가고.」<br>`cw_deal`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/deal` 「팔 거야. 내가 가서 말할게.」<br>`cw_drove`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/drove` 「짐 싸. 숯은 반만 가져가고.」<br>`dead_cw_captain`을(를) 켜는 곳: 숯굽는 숲의 카락 검은손(`cw_captain`)(`cw_captain` 죽음) / 얼어붙은 여울의 카락 검은손(`karak_ford`)(`karak_ford` 죽음)<br>`dead_rud`을(를) 켜는 곳: 숯굽는 숲의 마고의 남편 루드(`rud`)(`rud` 죽음) / 숯굽는 숲의 마고의 남편 루드(`rud_yard`)(`rud_yard` 죽음) |
 | 대화 선택지 | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [마고의 남편 루드](../03_NPC_Database/rud.md)(`rud_yard`) |
@@ -2878,7 +2878,7 @@
 | 테스트 ID | MX-152 |
 | 목적 | 숯굽는 숲의 카락 검은손(`cw_captain`): 꺼짐 cw_drove + 꺼짐 dead_cw_captain |
 | 시작 조건 | 숯굽는 숲. 켤 깃발: 없음 · 끌 깃발: `cw_drove`, `dead_cw_captain` |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`cw_drove`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/drove` 「짐 싸. 숯은 반만 가져가고.」<br>`dead_cw_captain`을(를) 켜는 곳: 숯굽는 숲의 카락 검은손(`cw_captain`)(`cw_captain` 죽음) / 얼어붙은 여울의 카락 검은손(`karak_ford`)(`karak_ford` 죽음) |
 | 대화 선택지 | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)(`cw_captain`) |
@@ -2897,7 +2897,7 @@
 | 테스트 ID | MX-153 |
 | 목적 | 숯굽는 숲의 조는 간수 보름(`cw_jailer`): 꺼짐 cw_deal + 꺼짐 cw_drove + 꺼짐 cw_free |
 | 시작 조건 | 숯굽는 숲. 켤 깃발: 없음 · 끌 깃발: `cw_deal`, `cw_drove`, `cw_free` |
-| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`cw_deal`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/deal` 「팔 거야. 내가 가서 말할게.」<br>`cw_drove`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/drove` 「짐 싸. 숯은 반만 가져가고.」<br>`cw_free`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/deal` 「팔 거야. 내가 가서 말할게.」 / 카락 검은손 대화 `cw_captain/drove` 「짐 싸. 숯은 반만 가져가고.」 |
 | 대화 선택지 | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [조는 간수 보름](../03_NPC_Database/charcoal_wood__cw_jailer.md)(`cw_jailer`) |
@@ -2992,7 +2992,7 @@
 | 테스트 ID | MX-158 |
 | 목적 | 얼어붙은 여울의 카락 검은손(`karak_ford`): cw_deal + cw_drove + 꺼짐 dead_cw_captain |
 | 시작 조건 | 얼어붙은 여울. 켤 깃발: `cw_deal` · 끌 깃발: `dead_cw_captain` |
-| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=6 --create=0 --flags=cw_deal --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=8 --create=0 --flags=cw_deal --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`cw_deal`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/deal` 「팔 거야. 내가 가서 말할게.」<br>`cw_drove`을(를) 켜는 곳: 카락 검은손 대화 `cw_captain/drove` 「짐 싸. 숯은 반만 가져가고.」<br>`dead_cw_captain`을(를) 켜는 곳: 숯굽는 숲의 카락 검은손(`cw_captain`)(`cw_captain` 죽음) / 얼어붙은 여울의 카락 검은손(`karak_ford`)(`karak_ford` 죽음) |
 | 대화 선택지 | [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)(`karak_ford`) |
@@ -3049,7 +3049,7 @@
 | 테스트 ID | MX-161 |
 | 목적 | 저녁의 집 본원의 이렌 콜(`iren_guard`): 꺼짐 iren_recruited + 꺼짐 iren_withdrew |
 | 시작 조건 | 저녁의 집 본원. 켤 깃발: 없음 · 끌 깃발: `iren_recruited`, `iren_withdrew` |
-| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=6 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=7 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`iren_recruited`을(를) 켜는 곳: 이렌 콜 대화 `recruit_iren_camp/join` 「그래요. 같이 가요.」<br>`iren_withdrew`을(를) 켜는 곳: 이렌 콜 대화 `iren_shelter_guard/stood_aside` 「당신이 데려온 사람들, 지금 닳고 있어요. 같이 보러 가요.」 / 이렌 콜 대화 `iren_tithe/withdrew` 「이 줄에서 몇 분이나 가고 싶어 했어요? 당신은 물어봤죠?」 |
 | 대화 선택지 | [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren_guard`) |
@@ -3068,7 +3068,7 @@
 | 테스트 ID | MX-162 |
 | 목적 | 저녁의 집 본원의 이렌 콜(`iren`): iren_withdrew + 꺼짐 iren_recruited |
 | 시작 조건 | 저녁의 집 본원. 켤 깃발: `iren_withdrew` · 끌 깃발: `iren_recruited` |
-| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=6 --create=0 --flags=iren_withdrew --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=house_of_evening --level=7 --create=0 --flags=iren_withdrew --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`iren_withdrew`을(를) 켜는 곳: 이렌 콜 대화 `iren_shelter_guard/stood_aside` 「당신이 데려온 사람들, 지금 닳고 있어요. 같이 보러 가요.」 / 이렌 콜 대화 `iren_tithe/withdrew` 「이 줄에서 몇 분이나 가고 싶어 했어요? 당신은 물어봤죠?」<br>`iren_recruited`을(를) 켜는 곳: 이렌 콜 대화 `recruit_iren_camp/join` 「그래요. 같이 가요.」 |
 | 대화 선택지 | [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) |
@@ -3125,7 +3125,7 @@
 | 테스트 ID | MX-165 |
 | 목적 | 빛 없는 옥의 판사 로엔 하스트(`roen`): 꺼짐 lg_judge_free + 꺼짐 dead_lg_roen |
 | 시작 조건 | 빛 없는 옥. 켤 깃발: 없음 · 끌 깃발: `lg_judge_free`, `dead_lg_roen` |
-| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`lg_judge_free`을(를) 켜는 곳: 판사 로엔 하스트 대화 `lg_roen/come/0` 「배수로에서 봬요.」<br>`dead_lg_roen`을(를) 켜는 곳: 왕도 칼레단의 판사 로엔 하스트(`lg_face_roen`)(`lg_face_roen` 죽음) / 빛 없는 옥의 판사 로엔 하스트(`roen`)(`roen` 죽음) |
 | 대화 선택지 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [판사 로엔 하스트](../03_NPC_Database/lg_roen.md)(`roen`) |
@@ -3144,7 +3144,7 @@
 | 테스트 ID | MX-166 |
 | 목적 | 빛 없는 옥의 판사 로엔 하스트(`roen_wait`): lg_judge_free + 꺼짐 lg_gate_up + 꺼짐 dead_lg_roen |
 | 시작 조건 | 빛 없는 옥. 켤 깃발: `lg_judge_free` · 끌 깃발: `lg_gate_up`, `dead_lg_roen` |
-| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --flags=lg_judge_free --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --flags=lg_judge_free --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`lg_judge_free`을(를) 켜는 곳: 판사 로엔 하스트 대화 `lg_roen/come/0` 「배수로에서 봬요.」<br>`lg_gate_up`을(를) 켜는 곳: 빛 없는 옥 물체·장치 `storm_winch`(장치 작동)<br>`dead_lg_roen`을(를) 켜는 곳: 왕도 칼레단의 판사 로엔 하스트(`lg_face_roen`)(`lg_face_roen` 죽음) / 빛 없는 옥의 판사 로엔 하스트(`roen`)(`roen` 죽음) |
 | 대화 선택지 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [판사 로엔 하스트](../03_NPC_Database/lg_roen.md)(`roen_wait`) |
@@ -3163,7 +3163,7 @@
 | 테스트 ID | MX-167 |
 | 목적 | 이름의 서고의 채권관 벨리크(`nl_belic`): 꺼짐 nl_void + 꺼짐 nl_evicted + 꺼짐 dead_nl_belic |
 | 시작 조건 | 이름의 서고. 켤 깃발: 없음 · 끌 깃발: `nl_void`, `nl_evicted`, `dead_nl_belic` |
-| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=10 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`nl_void`을(를) 켜는 곳: 감사관 시세라 대화 `nl_sissera/void2` 「벨리크는요?」<br>`nl_evicted`을(를) 켜는 곳: 채권관 벨리크 대화 `nl_belic/flee` 「감사관한테 뭐라고 할 거예요?」 / 사서 대화 `nl_golem/evict` 「규칙 셋째 줄이요.」<br>`dead_nl_belic`을(를) 켜는 곳: 이름의 서고의 채권관 벨리크(`nl_belic`)(`nl_belic` 죽음) |
 | 대화 선택지 | [이름의 서고](../02_World_and_Maps/name_library.md)의 [채권관 벨리크](../03_NPC_Database/nl_belic.md)(`nl_belic`) |

@@ -525,7 +525,7 @@
 
 ## qb_asked
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [sq_gren/bowl](../04_Dialogue_Database/sq_gren.md#node-bowl) 「(종 앞의 물그릇을 가리킨다) 물결로 보면 되겠네요.」 (자연(지능) DC 11 성공) · `data/dialogues/sq_gren.json:13`
 - 켬: 대화 [sq_gren/ask](../04_Dialogue_Database/sq_gren.md#node-ask) 「해 볼게요.」 · `data/dialogues/sq_gren.json:14`
@@ -712,7 +712,7 @@
 
 ## rw_met
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [sq_odette/greet](../04_Dialogue_Database/sq_odette.md#node-greet) · `data/dialogues/sq_odette.json:10`
 - 바꿈: 대화 [sq_feren/years](../04_Dialogue_Database/sq_feren.md#node-years) 선택지 1 — 선택지 조건

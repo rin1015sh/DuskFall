@@ -156,7 +156,7 @@
 
 ## sayra_recognized_torvan
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: king, seat, talk, x_rite, x_walk
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
 - 켬: 대화 [camp_sayra_act1/torvan](../04_Dialogue_Database/camp_sayra_act1.md#node-torvan) 「토르방이 일곱째 관문 경비병이었대.」 (조건 [동행: torvan] 그리고 `sayra_told_origin`) · `data/dialogues/camp_sayra_act1.json:16`
 - 바꿈: 퀘스트 [놓은 손](../05_Quest_Database/cq_sayra.md) — 퀘스트 단계 face
@@ -172,14 +172,14 @@
 
 ## sayra_secret_kept
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, king, seat, talk, x_rite, x_walk
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
 - 켬: 대화 [camp_sayra_act1/kept](../04_Dialogue_Database/camp_sayra_act1.md#node-kept) 「말하지 마. 네 일이잖아.」 · `data/dialogues/camp_sayra_act1.json:14`
 - 바꿈: 퀘스트 [놓은 손](../05_Quest_Database/cq_sayra.md) — 퀘스트 단계 secret
 
 ## sayra_told_origin
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, king, seat, talk, x_rite, x_walk
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
 - 켬: 대화 [camp_sayra_act1/origin](../04_Dialogue_Database/camp_sayra_act1.md#node-origin) 「어디 출신이야?」 · `data/dialogues/camp_sayra_act1.json:15`
 - 바꿈: 대화 [camp_sayra_act1/greet](../04_Dialogue_Database/camp_sayra_act1.md#node-greet) 선택지 4 — 선택지 조건
@@ -428,14 +428,14 @@
 
 ## seen_iren_hospice
 
-한 번 열린 대화 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, king, leave, seat, solo, talk, x_rite, x_walk
+한 번 열린 대화 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, king, seat, solo, talk, x_rite, x_walk
 
 - 켬: 대화 [iren_hospice](../04_Dialogue_Database/iren_hospice.md) (대화가 한 번 열림) · `data/dialogues/iren_hospice.json:1`
 - 바꾸는 것 없음(한 번만 열리게 하는 엔진 표시)
 
 ## seen_iren_last
 
-한 번 열린 대화 · **구현 완료** · 시뮬레이션에서 켜짐: dead, leave
+한 번 열린 대화 · **구현 완료** · 시뮬레이션에서 켜짐: dead
 
 - 켬: 대화 [iren_last](../04_Dialogue_Database/iren_last.md) (대화가 한 번 열림) · `data/dialogues/iren_last.json:1`
 - 바꾸는 것 없음(한 번만 열리게 하는 엔진 표시)
@@ -624,7 +624,7 @@
 
 ## seen_sq_winny_home
 
-한 번 열린 대화 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+한 번 열린 대화 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_winny_home](../04_Dialogue_Database/sq_winny_home.md) (대화가 한 번 열림) · `data/dialogues/sq_winny_home.json:1`
 - 바꾸는 것 없음(한 번만 열리게 하는 엔진 표시)
@@ -645,7 +645,7 @@
 
 ## seen_tc_revolt
 
-한 번 열린 대화 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+한 번 열린 대화 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [tc_revolt](../04_Dialogue_Database/tc_revolt.md) (대화가 한 번 열림) · `data/dialogues/tc_revolt.json:1`
 - 바꾸는 것 없음(한 번만 열리게 하는 엔진 표시)
@@ -673,7 +673,7 @@
 
 ## seen_trial_stair
 
-한 번 열린 대화 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+한 번 열린 대화 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [trial_stair](../04_Dialogue_Database/trial_stair.md) (대화가 한 번 열림) · `data/dialogues/trial_stair.json:1`
 - 바꾸는 것 없음(한 번만 열리게 하는 엔진 표시)
@@ -702,7 +702,7 @@
 
 ## serei_second_plate
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: x_erase, x_rite, x_walk
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [house_cook/abbess](../04_Dialogue_Database/house_cook.md#node-abbess) 「원장님은 잘 드세요?」 · `data/dialogues/house_cook.json:90`
 - 바꾸는 것 없음
@@ -1686,63 +1686,63 @@
 
 ## spark_bruna
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [bond_bruna_1/spark](../04_Dialogue_Database/bond_bruna_1.md#node-spark) 「돌아볼 때마다 당신이 있어서 그래요.」 · `data/dialogues/bond_bruna_1.json:13`
 - 바꿈: 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 시작 노드 갈림(heart)
 
 ## spark_iren
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: dead, leave
 
 - 켬: 대화 [bond_iren_1/spark](../04_Dialogue_Database/bond_iren_1.md#node-spark) 「일부러 있는 거예요. 첫 숨을 놓치기 싫어서.」 · `data/dialogues/bond_iren_1.json:13`
 - 바꿈: 대화 [bond_iren_2](../04_Dialogue_Database/bond_iren_2.md) — 시작 노드 갈림(heart)
 
 ## spark_isern
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [bond_isern_1/spark](../04_Dialogue_Database/bond_isern_1.md#node-spark) 「세 번은 당신 때문이에요. 자꾸 쳐다보게 돼서.」 · `data/dialogues/bond_isern_1.json:13`
 - 바꿈: 대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 시작 노드 갈림(heart)
 
 ## spark_leonic
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, x_rite
 
 - 켬: 대화 [bond_leonic_1/spark](../04_Dialogue_Database/bond_leonic_1.md#node-spark) 「(앉아서 왼쪽 신발 끈을 묶어 달라는 듯 발을 내민다)」 · `data/dialogues/bond_leonic_1.json:13`
 - 바꿈: 대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 시작 노드 갈림(heart)
 
 ## spark_orso
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: black
 
 - 켬: 대화 [bond_orso_1/spark](../04_Dialogue_Database/bond_orso_1.md#node-spark) 「끊긴 데서부터 들려줘요. 나머지는 같이 써요.」 · `data/dialogues/bond_orso_1.json:13`
 - 바꿈: 대화 [bond_orso_2](../04_Dialogue_Database/bond_orso_2.md) — 시작 노드 갈림(heart)
 
 ## spark_sayra
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, king, min, seat, side, talk, x_rite, x_walk
 
 - 켬: 대화 [bond_sayra_1/spark](../04_Dialogue_Database/bond_sayra_1.md#node-spark) 「오늘은 여기서 같이 지켜요. 가까운 데서 봐도 돼요.」 · `data/dialogues/bond_sayra_1.json:13`
 - 바꿈: 대화 [bond_sayra_2](../04_Dialogue_Database/bond_sayra_2.md) — 시작 노드 갈림(heart)
 
 ## spark_tis
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, king, leave, min, seat, side, side_fight, talk, x_erase, x_walk
 
 - 켬: 대화 [bond_tis_1/spark](../04_Dialogue_Database/bond_tis_1.md#node-spark) 「내 비밀은 이거예요. 컵 말고 당신만 보고 있었어요.」 · `data/dialogues/bond_tis_1.json:13`
 - 바꿈: 대화 [bond_tis_2](../04_Dialogue_Database/bond_tis_2.md) — 시작 노드 갈림(heart)
 
 ## spark_torvan
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, side, side_fight, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [bond_torvan_1/spark](../04_Dialogue_Database/bond_torvan_1.md#node-spark) 「나도 봤어요. 당신은 늘 나보다도 늦게 먹죠.」 · `data/dialogues/bond_torvan_1.json:13`
 - 바꿈: 대화 [bond_torvan_2](../04_Dialogue_Database/bond_torvan_2.md) — 시작 노드 갈림(heart)
 
 ## square_blocked
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: black, dead, leave, talk
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, leave, solo, talk
 
 - 켬: 대화 [calledan_factions/blocked](../04_Dialogue_Database/calledan_factions.md#node-blocked) 「(세 무리가 서로 노려보는 틈으로 빠져나간다)」 (은신(민첩) DC 15 실패) · `data/dialogues/calledan_factions.json:262`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 단장 마로크](../03_NPC_Database/marok.md)(`marok_square`) — 인물·적 등장 조건(꺼져 있어야 함)
@@ -1772,7 +1772,7 @@
 
 ## square_passed
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, fight, king, min, min_fight, seat, side, side_fight, solo
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: king, min, min_fight, seat, side, side_fight
 
 - 켬: 대화 [calledan_factions/slipped](../04_Dialogue_Database/calledan_factions.md#node-slipped) 「(세 무리가 서로 노려보는 틈으로 빠져나간다)」 (은신(민첩) DC 15 성공) · `data/dialogues/calledan_factions.json:234`
 - 켬: 대화 [calledan_factions/climbed](../04_Dialogue_Database/calledan_factions.md#node-climbed) 「(이름의 발코니로 기어올라 지붕 쪽으로 넘어간다)」 (운동(근력) DC 14 성공) · `data/dialogues/calledan_factions.json:248`
@@ -1794,7 +1794,7 @@
 
 ## st_asked
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [sq_osk/ask](../04_Dialogue_Database/sq_osk.md#node-ask) 「찾으면 가져올게요.」 · `data/dialogues/sq_osk.json:14`
 - 바꿈: 대화 [sq_osk](../04_Dialogue_Database/sq_osk.md) — 시작 노드 갈림(wait)
@@ -1803,7 +1803,7 @@
 
 ## st_done
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [sq_osk/truth](../04_Dialogue_Database/sq_osk.md#node-truth) 「넷은 부러졌어요. 하나는… 빠졌고요.」 (조건 [소지품: star_rivet*5]) · `data/dialogues/sq_osk.json:19`
 - 켬: 대화 [sq_osk/proof](../04_Dialogue_Database/sq_osk.md#node-proof) 「하나가 빠졌어요. 하지만 넷이 먼저 부러졌어요. 하나로는 못 버텨요.」 (조건 [소지품: star_rivet*5]; 조사(지능) DC 13 성공) · `data/dialogues/sq_osk.json:20`
@@ -1836,7 +1836,7 @@
 
 ## st_truth
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [sq_osk/truth](../04_Dialogue_Database/sq_osk.md#node-truth) 「넷은 부러졌어요. 하나는… 빠졌고요.」 (조건 [소지품: star_rivet*5]) · `data/dialogues/sq_osk.json:19`
 - 바꾸는 것 없음
@@ -2184,21 +2184,21 @@
 
 ## tc_gaoler_fooled
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, king, leave, seat, solo, talk, x_rite, x_walk
 
 - 켬: 대화 [tc_gaoler/fooled](../04_Dialogue_Database/tc_gaoler.md#node-fooled) 「그래, 교대다. 열쇠 주고 올라가서 자.」 (기만(매력) DC 12 성공) · `data/dialogues/tc_gaoler.json:14`
 - 바꿈: [초소 지하 감방](../02_World_and_Maps/tithe_cells.md)의 [졸린 간수](../03_NPC_Database/tithe_cells__gaoler.md)(`gaoler`) — 인물·적 등장 조건(꺼져 있어야 함)
 
 ## tc_gaoler_met
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [tc_gaoler/greet](../04_Dialogue_Database/tc_gaoler.md#node-greet) · `data/dialogues/tc_gaoler.json:10`
 - 바꾸는 것 없음
 
 ## tc_gaoler_ok
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, king, leave, seat, solo, talk, x_rite, x_walk
 
 - 켬: 대화 [tc_gaoler/dice](../04_Dialogue_Database/tc_gaoler.md#node-dice) 「(의자 밑의 주사위를 집는다) 한 판 할까? 열쇠 걸고.」 (조건 꺼짐(`tc_gaoler_ring`)) · `data/dialogues/tc_gaoler.json:12`
 - 켬: 대화 [tc_gaoler/sky](../04_Dialogue_Database/tc_gaoler.md#node-sky) 「모자는 위에서 누가 밟았어. 하늘 흔들릴 때.」 (기만(매력) DC 12 실패) · `data/dialogues/tc_gaoler.json:13`
@@ -2303,7 +2303,7 @@
 
 ## tc_od_free
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [tc_odile/after](../04_Dialogue_Database/tc_odile.md#node-after) · `data/dialogues/tc_odile.json:17`
 - 바꾸는 것 없음
@@ -2366,7 +2366,7 @@
 
 ## tc_oil_won
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) 구역 기름 창고 (구역의 적을 모두 처리) · `data/maps/tithe_cells.json:195`
 - 바꿈: 대화 [tc_odile](../04_Dialogue_Database/tc_odile.md) — 시작 노드 갈림(after)
@@ -2375,7 +2375,7 @@
 
 ## tc_plan_oil
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [tc_revolt/oil](../04_Dialogue_Database/tc_revolt.md#node-oil) 「통이 새고 있어요. 등잔부터 깨면 어때요?」 (조건 꺼짐(`tc_plan_oil`)) · `data/dialogues/tc_revolt.json:13`
 - 바꿈: 대화 [tc_revolt/greet](../04_Dialogue_Database/tc_revolt.md#node-greet) 선택지 2 — 선택지 조건(꺼져 있어야 함)
@@ -2398,7 +2398,7 @@
 
 ## tc_rebels_free
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [tc_revolt/won](../04_Dialogue_Database/tc_revolt.md#node-won) · `data/dialogues/tc_revolt.json:18`
 - 바꿈: 대화 [tc_revolt](../04_Dialogue_Database/tc_revolt.md) — 시작 노드 갈림(bye)
@@ -2416,14 +2416,14 @@
 
 ## tc_rebels_west
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [tc_revolt/west](../04_Dialogue_Database/tc_revolt.md#node-west) 「계단은 서쪽이에요. 같이 가요.」 · `data/dialogues/tc_revolt.json:20`
 - 바꾸는 것 없음
 
 ## tc_revolt
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [tc_revolt/together](../04_Dialogue_Database/tc_revolt.md#node-together) 「좋아요. 셋을 세면 같이 들어가요.」 · `data/dialogues/tc_revolt.json:16`
 - 바꿈: [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) 아군 참전 `oil_store` — 아군 참전 조건
@@ -2437,7 +2437,7 @@
 
 ## tc_revolt_met
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [tc_revolt/greet](../04_Dialogue_Database/tc_revolt.md#node-greet) · `data/dialogues/tc_revolt.json:11`
 - 바꿈: 대화 [tc_revolt](../04_Dialogue_Database/tc_revolt.md) — 시작 노드 갈림(again)
@@ -3186,7 +3186,7 @@
 
 ## tl_told
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [trial_stair/read](../04_Dialogue_Database/trial_stair.md#node-read) 「(글자를 손으로 짚어 본다)」 (조건 꺼짐(`tl_told`)) · `data/dialogues/trial_stair.json:11`
 - 바꿈: 대화 [trial_stair](../04_Dialogue_Database/trial_stair.md) — 구역 진입 대화 조건(꺼져 있어야 함)
@@ -3569,28 +3569,28 @@
 
 ## true_iren
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: dead
 
 - 켬: 대화 [bond_iren_3/good](../04_Dialogue_Database/bond_iren_3.md#node-good) 「망설일 거예요. 많이. 그러고 나서 당신 손을 잡고 고를게요.」 · `data/dialogues/bond_iren_3.json:16`
 - 바꿈: 에필로그 `love_iren` — 에필로그 묶음 love_iren
 
 ## true_isern
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: x_erase
 
 - 켬: 대화 [bond_isern_3/good](../04_Dialogue_Database/bond_isern_3.md#node-good) 「그때는 답을 내기 전에 나한테 보여 줘요. 같이 틀리게.」 · `data/dialogues/bond_isern_3.json:16`
 - 바꿈: 에필로그 `love_isern` — 에필로그 묶음 love_isern
 
 ## true_leonic
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt
 
 - 켬: 대화 [bond_leonic_3/good](../04_Dialogue_Database/bond_leonic_3.md#node-good) 「(백지를 접어 종이배로 만들어 돌려준다)」 · `data/dialogues/bond_leonic_3.json:16`
 - 바꿈: 에필로그 `love_leonic` — 에필로그 묶음 love_leonic
 
 ## true_orso
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: black
 
 - 켬: 대화 [bond_orso_3/good](../04_Dialogue_Database/bond_orso_3.md#node-good) 「(가방에서 하나를 꺼내) 이건 누구 거예요? 같이 돌려주러 가요.」 · `data/dialogues/bond_orso_3.json:16`
 - 바꿈: 에필로그 `love_orso` — 에필로그 묶음 love_orso
@@ -3604,7 +3604,7 @@
 
 ## true_tis
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black
 
 - 켬: 대화 [bond_tis_3/good](../04_Dialogue_Database/bond_tis_3.md#node-good) 「당신은 화나면 코를 훌쩍여요. 그건 아무도 안 시켰잖아요.」 · `data/dialogues/bond_tis_3.json:16`
 - 바꿈: 에필로그 `love_tis` — 에필로그 묶음 love_tis
@@ -3844,7 +3844,7 @@
 
 ## vow_iren
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: dead, leave
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: dead
 
 - 켬: 대화 [camp_last_night/iren_1](../04_Dialogue_Database/camp_last_night.md#node-iren_1) 「끝이 와도 내가 손을 잡고 있을게요.」 (조건 [동행: iren] 그리고 꺼짐(`night_iren`)) · `data/dialogues/camp_last_night.json:35`
 - 켬: 대화 [camp_last_night/iren_love](../04_Dialogue_Database/camp_last_night.md#node-iren_love) 「(손목의 흰 천을 보여 준다)」 (조건 [동행: iren] 그리고 꺼짐(`night_iren`) 그리고 [love: iren]) · `data/dialogues/camp_last_night.json:49`
@@ -3867,7 +3867,7 @@
 
 ## vow_kept_iren
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: dead, leave
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: dead
 
 - 켬: 약속 `iren` (조건 `vow_iren`; 약속 발동) · `data/content/vows.json:75`
 - 바꾸는 것 없음
@@ -3985,7 +3985,7 @@
 
 ## vs_met
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [sq_vasco/greet](../04_Dialogue_Database/sq_vasco.md#node-greet) · `data/dialogues/sq_vasco.json:10`
 - 바꾸는 것 없음

@@ -8,7 +8,7 @@
 | 맵 | 맵과 무관 |
 | 태도 | friendly |
 | 규모 | 노드 11 · 선택지 14(조건 5, 판정 0) · 끝 4 |
-| 실행 확인 | 엔진에서 선택지 14/14 실행, 줄거리 시뮬레이션이 노드 7/11 방문 |
+| 실행 확인 | 엔진에서 선택지 14/14 실행, 줄거리 시뮬레이션이 노드 9/11 방문 |
 | 원본 | `data/dialogues/camp_isern_act2.json` |
 | 기획 메모(원본 note_ko) | 2막 캠프 대화(이세른). '그 밤' = [C-이세른-2] 직후. '너도 공범'이면 떠남. |
 
@@ -73,7 +73,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (가까이 다가간다) | [love: isern] | → [close](#node-close) | 구현 완료 — 엔진 실행 | `10` |
+| 1 | (가까이 다가간다) | [love: isern] | → [close](#node-close) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_rite, x_walk) · 엔진 실행 | `10` |
 | 2 | 오늘은 편지지를 안 꺼냈네요. | `isern_memory_restored` | → [restored](#node-restored) | 구현 완료 — 줄거리 시뮬레이션(fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
 | 3 | 그걸 태우고도 편지를 쓰네요. | `isern_letter_burned` | → [burned](#node-burned) | 구현 완료 — 엔진 실행 | `10` |
 | 4 | 그 노인이 당신을 가장 좋은 학생이라고 불렀죠. | `vesperon_met` | → [student](#node-student) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
@@ -162,7 +162,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | (그대로 조금 더 있는다) | — | → [close_stay](#node-close_stay) | 구현 완료 — 엔진 실행 | `18` |
-| 2 | …할 말이 있어요. 우리, 그만해요. | — | → [close_end](#node-close_end) | 구현 완료 — 엔진 실행 | `18` |
+| 2 | …할 말이 있어요. 우리, 그만해요. | — | → [close_end](#node-close_end) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_rite, x_walk) · 엔진 실행 | `18` |
 
 ### node close_stay
 

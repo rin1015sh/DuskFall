@@ -8,7 +8,7 @@
 | 맵 | [호박 평원](../02_World_and_Maps/amber_fields.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 | 태도 | friendly |
 | 규모 | 노드 11 · 선택지 9(조건 0, 판정 0) · 끝 6 |
-| 실행 확인 | 엔진에서 선택지 9/9 실행, 줄거리 시뮬레이션이 노드 0/11 방문 |
+| 실행 확인 | 엔진에서 선택지 9/9 실행, 줄거리 시뮬레이션이 노드 7/11 방문 |
 | 원본 | `data/dialogues/sq_rowan.json` |
 | 기획 메모(원본 note_ko) | 우물의 아이 — 바르탄 캠프(할머니 곁)와 2막 낡은 방앗간. |
 
@@ -78,7 +78,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 누나 소식은? | — | → [sis](#node-sis) | 구현 완료 — 엔진 실행 | `10` |
+| 1 | 누나 소식은? | — | → [sis](#node-sis) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
 | 2 | 많이 먹어 둬. | — | → [bye](#node-bye) | 구현 완료 — 엔진 실행 | `10` |
 
 ### node sis
@@ -91,7 +91,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 그 문에 가면 찾아볼게. | — | → [bye](#node-bye) | 구현 완료 — 엔진 실행 | `11` |
+| 1 | 그 문에 가면 찾아볼게. | — | → [bye](#node-bye) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `11` |
 
 ### node mill
 
@@ -101,8 +101,8 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 둘 다 무사했구나. | — | → [both](#node-both) | 구현 완료 — 엔진 실행 | `12` |
-| 2 | 이제 다 아는 노래네. | — | → [both](#node-both) | 구현 완료 — 엔진 실행 | `12` |
+| 1 | 둘 다 무사했구나. | — | → [both](#node-both) | 구현 완료 — 줄거리 시뮬레이션(alt, fight, king, seat, solo, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `12` |
+| 2 | 이제 다 아는 노래네. | — | → [both](#node-both) | 구현 완료 — 줄거리 시뮬레이션(alt, fight, king, seat, solo, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `12` |
 
 ### node both
 
@@ -114,7 +114,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 이건 두 사람이 써. | — | → [keep](#node-keep) | 구현 완료 — 엔진 실행 | `13` |
+| 1 | 이건 두 사람이 써. | — | → [keep](#node-keep) | 구현 완료 — 줄거리 시뮬레이션(alt, fight, king, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `13` |
 | 2 | 고맙게 받을게. | — | → [takeit](#node-takeit) | 구현 완료 — 엔진 실행 | `13` |
 
 ### node keep

@@ -8,7 +8,7 @@
 | 맵 | [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) |
 | 태도 | friendly |
 | 규모 | 노드 12 · 선택지 23(조건 11, 판정 5) · 끝 6 |
-| 실행 확인 | 엔진에서 선택지 23/23 실행, 줄거리 시뮬레이션이 노드 0/12 방문 |
+| 실행 확인 | 엔진에서 선택지 23/23 실행, 줄거리 시뮬레이션이 노드 6/12 방문 |
 | 원본 | `data/dialogues/tc_revolt.json` |
 | 기획 메모(원본 note_ko) | 기름 창고 어귀 — 의자 다리를 든 죄수 셋. 함께 싸우기로 하면 맵 allies로 전투에 낀다(깃발 tc_revolt). 쓰러져도 죽지 않는다(downs). |
 
@@ -105,8 +105,8 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 좋아요. 셋을 세면 같이 들어가요. | — | → [together](#node-together) | 구현 완료 — 엔진 실행 | `11` |
-| 2 | 통이 새고 있어요. 등잔부터 깨면 어때요? | 꺼짐(`tc_plan_oil`) | → [oil](#node-oil) | 구현 완료 — 엔진 실행 | `11` |
+| 1 | 좋아요. 셋을 세면 같이 들어가요. | — | → [together](#node-together) | 구현 완료 — 줄거리 시뮬레이션(min, min_fight, side, side_fight) · 엔진 실행 | `11` |
+| 2 | 통이 새고 있어요. 등잔부터 깨면 어때요? | 꺼짐(`tc_plan_oil`) | → [oil](#node-oil) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `11` |
 | 3 | (젠트의 어깨를 잡는다) 뒤에만 붙어 있어. 그걸로 충분해. | 꺼짐(`tc_jent`)<br>🎲 설득(매력) DC 10 | 성공 → [jent_ok](#node-jent_ok)<br>실패 → [jent_no](#node-jent_no) | 구현 완료 — 엔진 실행 | `11` |
 | 4 | 여러분은 여기 있어요. 우리끼리 할게요. | — | → [alone](#node-alone) | 구현 완료 — 엔진 실행 | `11` |
 
@@ -133,7 +133,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 좋아요. 셋을 세면 같이 들어가요. | — | → [together](#node-together) | 구현 완료 — 엔진 실행 | `13` |
+| 1 | 좋아요. 셋을 세면 같이 들어가요. | — | → [together](#node-together) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `13` |
 | 2 | 통이 새고 있어요. 등잔부터 깨면 어때요? | 꺼짐(`tc_plan_oil`) | → [oil](#node-oil) | 사용되지 않음 — 엔진 실행 | `13` |
 | 3 | (젠트의 어깨를 잡는다) 뒤에만 붙어 있어. 그걸로 충분해. | 꺼짐(`tc_jent`)<br>🎲 설득(매력) DC 10 | 성공 → [jent_ok](#node-jent_ok)<br>실패 → [jent_no](#node-jent_no) | 구현 완료 — 엔진 실행 | `13` |
 | 4 | 여러분은 여기 있어요. 우리끼리 할게요. | — | → [alone](#node-alone) | 구현 완료 — 엔진 실행 | `13` |
@@ -195,7 +195,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 장부는 저 위 방에 있어요. 이름이 다 적혀 있을 거예요. | `tc_ledger` | → [names](#node-names) | 구현 완료 — 엔진 실행 | `18` |
-| 2 | 계단은 서쪽이에요. 같이 가요. | — | → [west](#node-west) | 구현 완료 — 엔진 실행 | `18` |
+| 2 | 계단은 서쪽이에요. 같이 가요. | — | → [west](#node-west) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `18` |
 | 3 | 각자 알아서 가죠. 오래 머물 곳은 아니에요. | — | → [part](#node-part) | 구현 완료 — 엔진 실행 | `18` |
 
 ### node names

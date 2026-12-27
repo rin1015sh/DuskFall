@@ -8,7 +8,7 @@
 | 맵 | [거인의 돌계단](../02_World_and_Maps/giant_stair.md) |
 | 태도 | indifferent |
 | 규모 | 노드 16 · 선택지 78(조건 50, 판정 5) · 끝 4 |
-| 실행 확인 | 엔진에서 선택지 78/78 실행, 줄거리 시뮬레이션이 노드 0/16 방문 |
+| 실행 확인 | 엔진에서 선택지 78/78 실행, 줄거리 시뮬레이션이 노드 11/16 방문 |
 | 원본 | `data/dialogues/gs_chimera.json` |
 | 기획 메모(원본 note_ko) | 거인의 돌계단 — 머리 셋이 다수결로 정하는 키메라. 둘을 설득하면 지나간다. 염소가 물고 있는 줄이 위다의 측량 줄이다. |
 
@@ -153,7 +153,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 잠깐, 발언권을 요청합니다. | — | → [floor](#node-floor) | 구현 완료 — 엔진 실행 | `10` |
+| 1 | 잠깐, 발언권을 요청합니다. | — | → [floor](#node-floor) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `10` |
 | 2 | (무기를 든다) | — | → [war](#node-war) | 구현 완료 — 엔진 실행 | `10` |
 | 3 | (물러난다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `10` |
 
@@ -165,7 +165,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (사자에게 말한다) | 꺼짐(`gs_vote_lion`) 그리고 꺼짐(`gs_no_lion`) | → [lion](#node-lion) | 구현 완료 — 엔진 실행 | `11` |
+| 1 | (사자에게 말한다) | 꺼짐(`gs_vote_lion`) 그리고 꺼짐(`gs_no_lion`) | → [lion](#node-lion) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `11` |
 | 2 | (염소에게 말한다) | 꺼짐(`gs_vote_goat`) 그리고 꺼짐(`gs_no_goat`) | → [goat](#node-goat) | 구현 완료 — 엔진 실행 | `11` |
 | 3 | (용에게 말한다) | 꺼짐(`gs_vote_dragon`) 그리고 꺼짐(`gs_no_dragon`) | → [dragon](#node-dragon) | 구현 완료 — 엔진 실행 | `11` |
 | 4 | 그럼 표결합시다. | `gs_vote_lion` 그리고 `gs_vote_goat` | → [pass](#node-pass) | 구현 완료 — 엔진 실행 | `11` |
@@ -183,7 +183,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | (사자에게 말한다) | 꺼짐(`gs_vote_lion`) 그리고 꺼짐(`gs_no_lion`) | → [lion](#node-lion) | 구현 완료 — 엔진 실행 | `12` |
-| 2 | (염소에게 말한다) | 꺼짐(`gs_vote_goat`) 그리고 꺼짐(`gs_no_goat`) | → [goat](#node-goat) | 구현 완료 — 엔진 실행 | `12` |
+| 2 | (염소에게 말한다) | 꺼짐(`gs_vote_goat`) 그리고 꺼짐(`gs_no_goat`) | → [goat](#node-goat) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `12` |
 | 3 | (용에게 말한다) | 꺼짐(`gs_vote_dragon`) 그리고 꺼짐(`gs_no_dragon`) | → [dragon](#node-dragon) | 구현 완료 — 엔진 실행 | `12` |
 | 4 | 그럼 표결합시다. | `gs_vote_lion` 그리고 `gs_vote_goat` | → [pass](#node-pass) | 구현 완료 — 엔진 실행 | `12` |
 | 5 | 그럼 표결합시다. | `gs_vote_lion` 그리고 `gs_vote_dragon` 그리고 꺼짐(`gs_vote_goat`) | → [pass](#node-pass) | 구현 완료 — 엔진 실행 | `12` |
@@ -201,7 +201,7 @@ flowchart TD
 |---|---|---|---|---|---|
 | 1 | 폐하의 계단을 지나게 해 주신다면, 아래에 가서 그 위엄을 전하겠습니다. | 🎲 공연(매력) DC 15 | 성공 → [lion_y](#node-lion_y)<br>실패 → [lion_n](#node-lion_n) | 구현 완료 — 엔진 실행 | `13` |
 | 2 | (눈을 피하지 않고 한 걸음 다가선다) | 🎲 위협(매력) DC 15 | 성공 → [lion_y](#node-lion_y)<br>실패 → [lion_n](#node-lion_n) | 구현 완료 — 엔진 실행 | `13` |
-| 3 | 다시 생각해 볼게요. | — | → [again](#node-again) | 구현 완료 — 엔진 실행 | `13` |
+| 3 | 다시 생각해 볼게요. | — | → [again](#node-again) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `13` |
 
 ### node lion_y
 
@@ -249,10 +249,10 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (양배추를 내민다) | [소지품: cabbage] | → [goat_y](#node-goat_y)<br>아이템 잃음: [양배추](../07_Item_and_Equipment_Database/item_food.md#cabbage) ×1 | 구현 완료 — 엔진 실행 | `16` |
-| 2 | (사과를 내민다) | [소지품: red_apple] | → [goat_y](#node-goat_y)<br>아이템 잃음: [빨간 사과](../07_Item_and_Equipment_Database/item_food.md#red_apple) ×1 | 구현 완료 — 엔진 실행 | `16` |
-| 3 | (염소가 무엇에 지쳤는지 헤아려 본다) | 🎲 통찰(지혜) DC 13 | 성공 → [goat_y](#node-goat_y)<br>실패 → [goat_n](#node-goat_n) | 구현 완료 — 엔진 실행 | `16` |
-| 4 | (귀 뒤를 긁어 준다) | 🎲 동물 조련(지혜) DC 13 | 성공 → [goat_y](#node-goat_y)<br>실패 → [goat_n](#node-goat_n) | 구현 완료 — 엔진 실행 | `16` |
+| 1 | (양배추를 내민다) | [소지품: cabbage] | → [goat_y](#node-goat_y)<br>아이템 잃음: [양배추](../07_Item_and_Equipment_Database/item_food.md#cabbage) ×1 | 구현 완료 — 줄거리 시뮬레이션(side, side_fight)* · 엔진 실행 | `16` |
+| 2 | (사과를 내민다) | [소지품: red_apple] | → [goat_y](#node-goat_y)<br>아이템 잃음: [빨간 사과](../07_Item_and_Equipment_Database/item_food.md#red_apple) ×1 | 구현 완료 — 줄거리 시뮬레이션(side, side_fight)* · 엔진 실행 | `16` |
+| 3 | (염소가 무엇에 지쳤는지 헤아려 본다) | 🎲 통찰(지혜) DC 13 | 성공 → [goat_y](#node-goat_y)<br>실패 → [goat_n](#node-goat_n) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight)* · 엔진 실행 | `16` |
+| 4 | (귀 뒤를 긁어 준다) | 🎲 동물 조련(지혜) DC 13 | 성공 → [goat_y](#node-goat_y)<br>실패 → [goat_n](#node-goat_n) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight)* · 엔진 실행 | `16` |
 | 5 | 다시 생각해 볼게요. | — | → [again](#node-again) | 구현 완료 — 엔진 실행 | `16` |
 
 ### node goat_y
@@ -267,7 +267,7 @@ flowchart TD
 |---|---|---|---|---|---|
 | 1 | (사자에게 말한다) | 꺼짐(`gs_vote_lion`) 그리고 꺼짐(`gs_no_lion`) | → [lion](#node-lion) | 구현 완료 — 엔진 실행 | `17` |
 | 2 | (염소에게 말한다) | 꺼짐(`gs_vote_goat`) 그리고 꺼짐(`gs_no_goat`) | → [goat](#node-goat) | 사용되지 않음 — 엔진 실행 | `17` |
-| 3 | (용에게 말한다) | 꺼짐(`gs_vote_dragon`) 그리고 꺼짐(`gs_no_dragon`) | → [dragon](#node-dragon) | 구현 완료 — 엔진 실행 | `17` |
+| 3 | (용에게 말한다) | 꺼짐(`gs_vote_dragon`) 그리고 꺼짐(`gs_no_dragon`) | → [dragon](#node-dragon) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `17` |
 | 4 | 그럼 표결합시다. | `gs_vote_lion` 그리고 `gs_vote_goat` | → [pass](#node-pass) | 구현 완료 — 엔진 실행 | `17` |
 | 5 | 그럼 표결합시다. | `gs_vote_lion` 그리고 `gs_vote_dragon` 그리고 꺼짐(`gs_vote_goat`) | → [pass](#node-pass) | 사용되지 않음 — 엔진 실행 | `17` |
 | 6 | 그럼 표결합시다. | `gs_vote_goat` 그리고 `gs_vote_dragon` 그리고 꺼짐(`gs_vote_lion`) | → [pass](#node-pass) | 구현 완료 — 엔진 실행 | `17` |
@@ -301,8 +301,8 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (금화 200닢을 낸다) | 금화 200 필요 | → [dragon_y](#node-dragon_y)<br>금화 -200 | 구현 완료 — 엔진 실행 | `19` |
-| 2 | 우리를 보내면 매달 받게 될 거야. 먹으면 한 번이지. | 🎲 기만(매력) DC 16 | 성공 → [dragon_y](#node-dragon_y)<br>실패 → [dragon_n](#node-dragon_n) | 구현 완료 — 엔진 실행 | `19` |
+| 1 | (금화 200닢을 낸다) | 금화 200 필요 | → [dragon_y](#node-dragon_y)<br>금화 -200 | 구현 완료 — 줄거리 시뮬레이션(side, side_fight)* · 엔진 실행 | `19` |
+| 2 | 우리를 보내면 매달 받게 될 거야. 먹으면 한 번이지. | 🎲 기만(매력) DC 16 | 성공 → [dragon_y](#node-dragon_y)<br>실패 → [dragon_n](#node-dragon_n) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight)* · 엔진 실행 | `19` |
 | 3 | 다시 생각해 볼게요. | — | → [again](#node-again) | 구현 완료 — 엔진 실행 | `19` |
 
 ### node dragon_y
@@ -318,10 +318,10 @@ flowchart TD
 | 1 | (사자에게 말한다) | 꺼짐(`gs_vote_lion`) 그리고 꺼짐(`gs_no_lion`) | → [lion](#node-lion) | 구현 완료 — 엔진 실행 | `20` |
 | 2 | (염소에게 말한다) | 꺼짐(`gs_vote_goat`) 그리고 꺼짐(`gs_no_goat`) | → [goat](#node-goat) | 구현 완료 — 엔진 실행 | `20` |
 | 3 | (용에게 말한다) | 꺼짐(`gs_vote_dragon`) 그리고 꺼짐(`gs_no_dragon`) | → [dragon](#node-dragon) | 사용되지 않음 — 엔진 실행 | `20` |
-| 4 | 그럼 표결합시다. | `gs_vote_lion` 그리고 `gs_vote_goat` | → [pass](#node-pass) | 구현 완료 — 엔진 실행 | `20` |
-| 5 | 그럼 표결합시다. | `gs_vote_lion` 그리고 `gs_vote_dragon` 그리고 꺼짐(`gs_vote_goat`) | → [pass](#node-pass) | 구현 완료 — 엔진 실행 | `20` |
-| 6 | 그럼 표결합시다. | `gs_vote_goat` 그리고 `gs_vote_dragon` 그리고 꺼짐(`gs_vote_lion`) | → [pass](#node-pass) | 구현 완료 — 엔진 실행 | `20` |
-| 7 | (무기를 든다) | — | → [war](#node-war) | 구현 완료 — 엔진 실행 | `20` |
+| 4 | 그럼 표결합시다. | `gs_vote_lion` 그리고 `gs_vote_goat` | → [pass](#node-pass) | 구현 완료 — 줄거리 시뮬레이션(side)* · 엔진 실행 | `20` |
+| 5 | 그럼 표결합시다. | `gs_vote_lion` 그리고 `gs_vote_dragon` 그리고 꺼짐(`gs_vote_goat`) | → [pass](#node-pass) | 구현 완료 — 줄거리 시뮬레이션(side)* · 엔진 실행 | `20` |
+| 6 | 그럼 표결합시다. | `gs_vote_goat` 그리고 `gs_vote_dragon` 그리고 꺼짐(`gs_vote_lion`) | → [pass](#node-pass) | 구현 완료 — 줄거리 시뮬레이션(side)* · 엔진 실행 | `20` |
+| 7 | (무기를 든다) | — | → [war](#node-war) | 구현 완료 — 줄거리 시뮬레이션(side_fight) · 엔진 실행 | `20` |
 | 8 | (물러난다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `20` |
 
 ### node dragon_n

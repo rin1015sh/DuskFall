@@ -528,7 +528,7 @@
 
 ## anchors_given
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: leave, x_rite, x_walk
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: x_rite, x_walk
 
 - 켬: 대화 [spare_anchor/iren](../04_Dialogue_Database/spare_anchor.md#node-iren) 「[이렌] 이렌. 저 빛 속에 서 줘요.」 (조건 [동행: iren]) · `data/dialogues/spare_anchor.json:73`
 - 켬: 대화 [spare_anchor/isern](../04_Dialogue_Database/spare_anchor.md#node-isern) 「[이세른] 이세른. 저 자리를 맡아 줘요.」 (조건 [동행: isern]) · `data/dialogues/spare_anchor.json:96`
@@ -538,7 +538,7 @@
 
 ## anchors_left
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, min, min_fight, seat, side, side_fight, solo, talk, x_erase
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase
 
 - 켬: 대화 [spare_anchor/none](../04_Dialogue_Database/spare_anchor.md#node-none) 「하나도 안 줘. 다들 뛰어!」 · `data/dialogues/spare_anchor.json:115`
 - 바꿈: 대화 [spare_anchor](../04_Dialogue_Database/spare_anchor.md) — 구역 진입 대화 조건(꺼져 있어야 함)
@@ -809,7 +809,7 @@
 
 ## bond_bruna_1
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [bond_bruna_1/spark](../04_Dialogue_Database/bond_bruna_1.md#node-spark) 「돌아볼 때마다 당신이 있어서 그래요.」 · `data/dialogues/bond_bruna_1.json:13`
 - 켬: 대화 [bond_bruna_1/pal](../04_Dialogue_Database/bond_bruna_1.md#node-pal) 「당신 신발은 누가 말려 줘요? 이리 줘요.」 · `data/dialogues/bond_bruna_1.json:14`
@@ -821,7 +821,7 @@
 
 ## bond_bruna_2
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, side, side_fight, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [bond_bruna_2/dark](../04_Dialogue_Database/bond_bruna_2.md#node-dark) 「(허리의 종을 풀어 준다)」 · `data/dialogues/bond_bruna_2.json:15`
 - 켬: 대화 [bond_bruna_2/held](../04_Dialogue_Database/bond_bruna_2.md#node-held) 「(남은 술을 나눠 마시며 밤을 새운다)」 · `data/dialogues/bond_bruna_2.json:16`
@@ -835,7 +835,7 @@
 
 ## bond_bruna_3
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, seat, x_rite
 
 - 켬: 대화 [bond_bruna_3/pal](../04_Dialogue_Database/bond_bruna_3.md#node-pal) 「나한테요. 대답도 해 줄게요.」 · `data/dialogues/bond_bruna_3.json:13`
 - 켬: 대화 [bond_bruna_3/off](../04_Dialogue_Database/bond_bruna_3.md#node-off) 「(곁에서 같이 하늘을 본다)」 · `data/dialogues/bond_bruna_3.json:14`
@@ -846,7 +846,7 @@
 
 ## bond_iren_1
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: dead, leave
 
 - 켬: 대화 [bond_iren_1/spark](../04_Dialogue_Database/bond_iren_1.md#node-spark) 「일부러 있는 거예요. 첫 숨을 놓치기 싫어서.」 · `data/dialogues/bond_iren_1.json:13`
 - 켬: 대화 [bond_iren_1/pal](../04_Dialogue_Database/bond_iren_1.md#node-pal) 「그럼 다음에도 옆에 있을게요.」 · `data/dialogues/bond_iren_1.json:14`
@@ -858,7 +858,7 @@
 
 ## bond_iren_2
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: dead, leave
 
 - 켬: 대화 [bond_iren_2/dark](../04_Dialogue_Database/bond_iren_2.md#node-dark) 「(그의 숨소리를 들으며 곁에 눕는다)」 · `data/dialogues/bond_iren_2.json:15`
 - 켬: 대화 [bond_iren_2/held](../04_Dialogue_Database/bond_iren_2.md#node-held) 「(밤새 그의 숨을 같이 센다)」 · `data/dialogues/bond_iren_2.json:16`
@@ -872,7 +872,7 @@
 
 ## bond_iren_3
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: dead
 
 - 켬: 대화 [bond_iren_3/pal](../04_Dialogue_Database/bond_iren_3.md#node-pal) 「얼굴을 말해 줘요. 내가 적을게요.」 · `data/dialogues/bond_iren_3.json:13`
 - 켬: 대화 [bond_iren_3/off](../04_Dialogue_Database/bond_iren_3.md#node-off) 「(곁에 앉아 이름을 듣는다)」 · `data/dialogues/bond_iren_3.json:14`
@@ -883,7 +883,7 @@
 
 ## bond_isern_1
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [bond_isern_1/spark](../04_Dialogue_Database/bond_isern_1.md#node-spark) 「세 번은 당신 때문이에요. 자꾸 쳐다보게 돼서.」 · `data/dialogues/bond_isern_1.json:13`
 - 켬: 대화 [bond_isern_1/pal](../04_Dialogue_Database/bond_isern_1.md#node-pal) 「같이 세 줘요. 나는 당신이 웃은 횟수를 셀게요.」 · `data/dialogues/bond_isern_1.json:14`
@@ -895,7 +895,7 @@
 
 ## bond_isern_2
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [bond_isern_2/dark](../04_Dialogue_Database/bond_isern_2.md#node-dark) 「(수첩을 덮어 준다)」 · `data/dialogues/bond_isern_2.json:15`
 - 켬: 대화 [bond_isern_2/held](../04_Dialogue_Database/bond_isern_2.md#node-held) 「(별 옆에 나란히 눕는다)」 · `data/dialogues/bond_isern_2.json:16`
@@ -909,7 +909,7 @@
 
 ## bond_isern_3
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [bond_isern_3/pal](../04_Dialogue_Database/bond_isern_3.md#node-pal) 「둘 다일 거예요. 옆에 있어 줄게요.」 · `data/dialogues/bond_isern_3.json:13`
 - 켬: 대화 [bond_isern_3/off](../04_Dialogue_Database/bond_isern_3.md#node-off) 「(상자를 제자리에 놓아 준다)」 · `data/dialogues/bond_isern_3.json:14`
@@ -920,7 +920,7 @@
 
 ## bond_leonic_1
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, x_rite
 
 - 켬: 대화 [bond_leonic_1/spark](../04_Dialogue_Database/bond_leonic_1.md#node-spark) 「(앉아서 왼쪽 신발 끈을 묶어 달라는 듯 발을 내민다)」 · `data/dialogues/bond_leonic_1.json:13`
 - 켬: 대화 [bond_leonic_1/pal](../04_Dialogue_Database/bond_leonic_1.md#node-pal) 「그럼 나란히 앉아요. 손수건은 접어 두고요.」 · `data/dialogues/bond_leonic_1.json:14`
@@ -932,7 +932,7 @@
 
 ## bond_leonic_2
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, x_rite
 
 - 켬: 대화 [bond_leonic_2/dark](../04_Dialogue_Database/bond_leonic_2.md#node-dark) 「(그의 손을 잡고 불가를 떠난다)」 · `data/dialogues/bond_leonic_2.json:15`
 - 켬: 대화 [bond_leonic_2/held](../04_Dialogue_Database/bond_leonic_2.md#node-held) 「(그의 머리를 어깨에 기대게 한다)」 · `data/dialogues/bond_leonic_2.json:16`
@@ -946,7 +946,7 @@
 
 ## bond_leonic_3
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt
 
 - 켬: 대화 [bond_leonic_3/pal](../04_Dialogue_Database/bond_leonic_3.md#node-pal) 「나는 서명 안 받아도 인정해요.」 · `data/dialogues/bond_leonic_3.json:13`
 - 켬: 대화 [bond_leonic_3/off](../04_Dialogue_Database/bond_leonic_3.md#node-off) 「(등불을 하나 더 켜 준다)」 · `data/dialogues/bond_leonic_3.json:14`
@@ -957,7 +957,7 @@
 
 ## bond_orso_1
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: black
 
 - 켬: 대화 [bond_orso_1/spark](../04_Dialogue_Database/bond_orso_1.md#node-spark) 「끊긴 데서부터 들려줘요. 나머지는 같이 써요.」 · `data/dialogues/bond_orso_1.json:13`
 - 켬: 대화 [bond_orso_1/pal](../04_Dialogue_Database/bond_orso_1.md#node-pal) 「관객 말고 박수 부대 할게요.」 · `data/dialogues/bond_orso_1.json:14`
@@ -969,7 +969,7 @@
 
 ## bond_orso_2
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: black
 
 - 켬: 대화 [bond_orso_2/dark](../04_Dialogue_Database/bond_orso_2.md#node-dark) 「(류트를 상자에 넣어 준다)」 · `data/dialogues/bond_orso_2.json:15`
 - 켬: 대화 [bond_orso_2/held](../04_Dialogue_Database/bond_orso_2.md#node-held) 「(한 곡 더 듣다가 어깨에 기대 잠든다)」 · `data/dialogues/bond_orso_2.json:16`
@@ -983,7 +983,7 @@
 
 ## bond_orso_3
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: black
 
 - 켬: 대화 [bond_orso_3/pal](../04_Dialogue_Database/bond_orso_3.md#node-pal) 「운이 안 맞아도 불러요. 나는 맨 앞줄에 있을게요.」 · `data/dialogues/bond_orso_3.json:13`
 - 켬: 대화 [bond_orso_3/off](../04_Dialogue_Database/bond_orso_3.md#node-off) 「(그의 류트를 대신 닦아 준다)」 · `data/dialogues/bond_orso_3.json:14`
@@ -994,7 +994,7 @@
 
 ## bond_sayra_1
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, king, min, seat, side, talk, x_rite, x_walk
 
 - 켬: 대화 [bond_sayra_1/spark](../04_Dialogue_Database/bond_sayra_1.md#node-spark) 「오늘은 여기서 같이 지켜요. 가까운 데서 봐도 돼요.」 · `data/dialogues/bond_sayra_1.json:13`
 - 켬: 대화 [bond_sayra_1/pal](../04_Dialogue_Database/bond_sayra_1.md#node-pal) 「그럼 내일은 내가 당신 모포를 볼게요.」 · `data/dialogues/bond_sayra_1.json:14`
@@ -1006,7 +1006,7 @@
 
 ## bond_sayra_2
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, king, min, seat, side, talk, x_rite, x_walk
 
 - 켬: 대화 [bond_sayra_2/dark](../04_Dialogue_Database/bond_sayra_2.md#node-dark) 「오늘 보초는 남한테 맡겨요.」 · `data/dialogues/bond_sayra_2.json:15`
 - 켬: 대화 [bond_sayra_2/held](../04_Dialogue_Database/bond_sayra_2.md#node-held) 「(손을 잡은 채 같이 보초를 선다)」 · `data/dialogues/bond_sayra_2.json:16`
@@ -1020,7 +1020,7 @@
 
 ## bond_sayra_3
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: x_walk
 
 - 켬: 대화 [bond_sayra_3/pal](../04_Dialogue_Database/bond_sayra_3.md#node-pal) 「무거우면 한쪽은 내가 들게요.」 · `data/dialogues/bond_sayra_3.json:13`
 - 켬: 대화 [bond_sayra_3/off](../04_Dialogue_Database/bond_sayra_3.md#node-off) 「(장갑이 마를 때까지 같이 기다린다)」 · `data/dialogues/bond_sayra_3.json:14`
@@ -1031,7 +1031,7 @@
 
 ## bond_tis_1
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, king, leave, min, seat, side, side_fight, talk, x_erase, x_walk
 
 - 켬: 대화 [bond_tis_1/spark](../04_Dialogue_Database/bond_tis_1.md#node-spark) 「내 비밀은 이거예요. 컵 말고 당신만 보고 있었어요.」 · `data/dialogues/bond_tis_1.json:13`
 - 켬: 대화 [bond_tis_1/pal](../04_Dialogue_Database/bond_tis_1.md#node-pal) 「한 판 더 해요. 이번엔 안 속아요.」 · `data/dialogues/bond_tis_1.json:14`
@@ -1043,7 +1043,7 @@
 
 ## bond_tis_2
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, side, side_fight, talk
 
 - 켬: 대화 [bond_tis_2/dark](../04_Dialogue_Database/bond_tis_2.md#node-dark) 「(촛불을 끈다)」 · `data/dialogues/bond_tis_2.json:15`
 - 켬: 대화 [bond_tis_2/held](../04_Dialogue_Database/bond_tis_2.md#node-held) 「오늘은 이대로 이야기만 해요.」 · `data/dialogues/bond_tis_2.json:16`
@@ -1057,7 +1057,7 @@
 
 ## bond_tis_3
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, talk
 
 - 켬: 대화 [bond_tis_3/pal](../04_Dialogue_Database/bond_tis_3.md#node-pal) 「시끄러운 친구들은 여기 많아요.」 · `data/dialogues/bond_tis_3.json:13`
 - 켬: 대화 [bond_tis_3/off](../04_Dialogue_Database/bond_tis_3.md#node-off) 「(동전을 대신 세워 준다)」 · `data/dialogues/bond_tis_3.json:14`
@@ -1068,7 +1068,7 @@
 
 ## bond_torvan_1
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, side, side_fight, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [bond_torvan_1/spark](../04_Dialogue_Database/bond_torvan_1.md#node-spark) 「나도 봤어요. 당신은 늘 나보다도 늦게 먹죠.」 · `data/dialogues/bond_torvan_1.json:13`
 - 켬: 대화 [bond_torvan_1/pal](../04_Dialogue_Database/bond_torvan_1.md#node-pal) 「내일은 내가 당신 것을 덮어 둘게요.」 · `data/dialogues/bond_torvan_1.json:14`
@@ -1080,7 +1080,7 @@
 
 ## bond_torvan_2
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, fight, king, leave, seat, side, side_fight, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [bond_torvan_2/dark](../04_Dialogue_Database/bond_torvan_2.md#node-dark) 「(보초를 바꿔 달라고 한다)」 · `data/dialogues/bond_torvan_2.json:15`
 - 켬: 대화 [bond_torvan_2/held](../04_Dialogue_Database/bond_torvan_2.md#node-held) 「(손만 잡고 나란히 앉는다)」 · `data/dialogues/bond_torvan_2.json:16`
@@ -1094,7 +1094,7 @@
 
 ## bond_torvan_3
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: fight, king, seat, talk, x_erase, x_rite
 
 - 켬: 대화 [bond_torvan_3/pal](../04_Dialogue_Database/bond_torvan_3.md#node-pal) 「혼자 시작하지는 않아도 돼요.」 · `data/dialogues/bond_torvan_3.json:13`
 - 켬: 대화 [bond_torvan_3/off](../04_Dialogue_Database/bond_torvan_3.md#node-off) 「(고개만 끄덕인다)」 · `data/dialogues/bond_torvan_3.json:14`
@@ -1449,7 +1449,7 @@
 
 ## bt_ankle
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_midge/ankle](../04_Dialogue_Database/sq_midge.md#node-ankle) 「(발목부터 봐 준다)」 (의학(지혜) DC 10 성공) · `data/dialogues/sq_midge.json:16`
 - 바꾸는 것 없음
@@ -1472,7 +1472,7 @@
 
 ## bt_done
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_felik/back](../04_Dialogue_Database/sq_felik.md#node-back) 「(장화를 돌려준다) 여기, 찾았어요.」 (조건 [소지품: left_boot]) · `data/dialogues/sq_felik.json:18`
 - 켬: 대화 [sq_felik/names](../04_Dialogue_Database/sq_felik.md#node-names) 「애들 이름이 뭐였어요?」 (조건 [소지품: left_boot]) · `data/dialogues/sq_felik.json:22`
@@ -1500,7 +1500,7 @@
 
 ## bt_got
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_midge/trade](../04_Dialogue_Database/sq_midge.md#node-trade) 「새끼를 둥지에 올려 줬어.」 (조건 `bt_nest`) · `data/dialogues/sq_midge.json:15`
 - 켬: 대화 [sq_midge/ankle](../04_Dialogue_Database/sq_midge.md#node-ankle) 「(발목부터 봐 준다)」 (의학(지혜) DC 10 성공) · `data/dialogues/sq_midge.json:16`
@@ -1520,7 +1520,7 @@
 
 ## bt_kid
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_midge/greet](../04_Dialogue_Database/sq_midge.md#node-greet) · `data/dialogues/sq_midge.json:10`
 - 바꿈: 대화 [sq_felik/again](../04_Dialogue_Database/sq_felik.md#node-again) 선택지 3 — 선택지 조건
@@ -1544,7 +1544,7 @@
 
 ## bt_met
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_felik/ask](../04_Dialogue_Database/sq_felik.md#node-ask) · `data/dialogues/sq_felik.json:10`
 - 바꿈: 대화 [sq_felik](../04_Dialogue_Database/sq_felik.md) — 시작 노드 갈림(again)
@@ -1565,7 +1565,7 @@
 
 ## bt_ring
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_felik/ring](../04_Dialogue_Database/sq_felik.md#node-ring) 「(반지를 받는다)」 (조건 [소지품: left_boot]) · `data/dialogues/sq_felik.json:25`
 - 바꾸는 것 없음
@@ -1579,14 +1579,14 @@
 
 ## bt_spoon
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_magpie/spoon](../04_Dialogue_Database/sq_magpie.md#node-spoon) 「(둥지의 숟가락을 슬쩍한다)」 (조건 꺼짐(`bt_spoon`)) · `data/dialogues/sq_magpie.json:13`
 - 바꿈: 대화 [sq_magpie/peck](../04_Dialogue_Database/sq_magpie.md#node-peck) 선택지 3 — 선택지 조건(꺼져 있어야 함)
 
 ## bt_truth
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_felik/lie](../04_Dialogue_Database/sq_felik.md#node-lie) 「그 장화, 당신 거 맞아요?」 (조건 (`bt_doubt` 또는 `bt_kid`)) · `data/dialogues/sq_felik.json:19`
 - 켬: 대화 [sq_felik/lie2](../04_Dialogue_Database/sq_felik.md#node-lie2) 「어디서 난 거예요?」 (조건 [소지품: left_boot]) · `data/dialogues/sq_felik.json:21`
@@ -1594,7 +1594,7 @@
 
 ## bx_healed
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_rund/leg](../04_Dialogue_Database/sq_rund.md#node-leg) 「(부러진 다리를 맞춘다)」 (의학(지혜) DC 12 성공) · `data/dialogues/sq_rund.json:15`
 - 켬: 대화 [sq_rund/potion](../04_Dialogue_Database/sq_rund.md#node-potion) 「(치유 물약을 건넨다)」 (조건 [소지품: potion_of_healing]) · `data/dialogues/sq_rund.json:17`
@@ -1610,7 +1610,7 @@
 
 ## bx_met
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_rund/ask](../04_Dialogue_Database/sq_rund.md#node-ask) · `data/dialogues/sq_rund.json:10`
 - 바꿈: 대화 [sq_rund](../04_Dialogue_Database/sq_rund.md) — 시작 노드 갈림(again)
@@ -1619,14 +1619,14 @@
 
 ## bx_night
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_box_night/sound](../04_Dialogue_Database/sq_box_night.md#node-sound) · `data/dialogues/sq_box_night.json:10`
 - 바꿈: 대화 [sq_box_night](../04_Dialogue_Database/sq_box_night.md) — 긴 휴식 장면 조건(꺼져 있어야 함)
 
 ## bx_opened
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_box_night/open](../04_Dialogue_Database/sq_box_night.md#node-open) 「(상자를 연다)」 · `data/dialogues/sq_box_night.json:11`
 - 바꿈: 대화 [sq_feren/ring](../04_Dialogue_Database/sq_feren.md#node-ring) 선택지 1 — 선택지 조건
@@ -1643,7 +1643,7 @@
 
 ## bx_taken
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_rund/take](../04_Dialogue_Database/sq_rund.md#node-take) 「상자, 내가 맡을게요.」 · `data/dialogues/sq_rund.json:19`
 - 바꿈: 대화 [sq_rund](../04_Dialogue_Database/sq_rund.md) — 시작 노드 갈림(after)
@@ -1851,7 +1851,7 @@
 
 ## cr_asked
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_denna/ask](../04_Dialogue_Database/sq_denna.md#node-ask) 「제가 가져올게요.」 · `data/dialogues/sq_denna.json:15`
 - 바꿈: 대화 [sq_denna](../04_Dialogue_Database/sq_denna.md) — 시작 노드 갈림(wait)
@@ -1860,7 +1860,7 @@
 
 ## cr_done
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_denna/whole](../04_Dialogue_Database/sq_denna.md#node-whole) 「(독을 자리에 내려놓는다)」 (조건 [소지품: soy_crock]) · `data/dialogues/sq_denna.json:19`
 - 켬: 대화 [sq_denna/seed](../04_Dialogue_Database/sq_denna.md#node-seed) 「이 독이면 될까요?」 (조건 [소지품: soy_dregs] 그리고 꺼짐([소지품: soy_crock]) 그리고 [소지품: plain_crock]) · `data/dialogues/sq_denna.json:22`
@@ -1913,14 +1913,14 @@
 
 ## cr_whole
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_denna/whole](../04_Dialogue_Database/sq_denna.md#node-whole) 「(독을 자리에 내려놓는다)」 (조건 [소지품: soy_crock]) · `data/dialogues/sq_denna.json:19`
 - 바꾸는 것 없음
 
 ## ct_asked
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [sq_mila/ask](../04_Dialogue_Database/sq_mila.md#node-ask) 「찾아볼게요.」 · `data/dialogues/sq_mila.json:14`
 - 바꿈: 대화 [sq_mila](../04_Dialogue_Database/sq_mila.md) — 시작 노드 갈림(wait)
@@ -1929,7 +1929,7 @@
 
 ## ct_butter
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [sq_cat_butter/talk](../04_Dialogue_Database/sq_cat_butter.md#node-talk) 「왜 집에 안 가?」 (조건 ([주문 보유: speak_with_animals] 또는 `animals`)) · `data/dialogues/sq_cat_butter.json:11`
 - 켬: 대화 [sq_cat_butter/fish](../04_Dialogue_Database/sq_cat_butter.md#node-fish) 「(물고기를 하나 내민다)」 (조건 [소지품: fish]) · `data/dialogues/sq_cat_butter.json:13`
@@ -1953,7 +1953,7 @@
 
 ## ct_done
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [sq_mila/buy](../04_Dialogue_Database/sq_mila.md#node-buy) 「되사 와요. 돈은 내가 보탤게요.」 (조건 `ct_truth`; 금화 35 지불) · `data/dialogues/sq_mila.json:17`
 - 켬: 대화 [sq_mila/void](../04_Dialogue_Database/sq_mila.md#node-void) 「체질꾼이 고양이한테서 산 거면, 계약서는 누가 썼죠?」 (조건 `ct_truth`; 역사(지능) DC 14 성공) · `data/dialogues/sq_mila.json:18`
@@ -1965,7 +1965,7 @@
 
 ## ct_dozy
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [sq_cat_dozy/talk](../04_Dialogue_Database/sq_cat_dozy.md#node-talk) 「왜 집에 안 가?」 (조건 ([주문 보유: speak_with_animals] 또는 `animals`)) · `data/dialogues/sq_cat_dozy.json:11`
 - 켬: 대화 [sq_cat_dozy/fish](../04_Dialogue_Database/sq_cat_dozy.md#node-fish) 「(물고기를 하나 내민다)」 (조건 [소지품: fish]) · `data/dialogues/sq_cat_dozy.json:13`
@@ -1975,7 +1975,7 @@
 
 ## ct_granny
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [sq_cat_granny/talk](../04_Dialogue_Database/sq_cat_granny.md#node-talk) 「왜 집에 안 가?」 (조건 ([주문 보유: speak_with_animals] 또는 `animals`)) · `data/dialogues/sq_cat_granny.json:11`
 - 켬: 대화 [sq_cat_granny/fish](../04_Dialogue_Database/sq_cat_granny.md#node-fish) 「(물고기를 하나 내민다)」 (조건 [소지품: fish]) · `data/dialogues/sq_cat_granny.json:13`
@@ -1985,7 +1985,7 @@
 
 ## ct_mittens
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [sq_cat_mittens/talk](../04_Dialogue_Database/sq_cat_mittens.md#node-talk) 「왜 집에 안 가?」 (조건 ([주문 보유: speak_with_animals] 또는 `animals`)) · `data/dialogues/sq_cat_mittens.json:11`
 - 켬: 대화 [sq_cat_mittens/fish](../04_Dialogue_Database/sq_cat_mittens.md#node-fish) 「(물고기를 하나 내민다)」 (조건 [소지품: fish]) · `data/dialogues/sq_cat_mittens.json:13`
@@ -2002,7 +2002,7 @@
 
 ## ct_paid
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [sq_mila/buy](../04_Dialogue_Database/sq_mila.md#node-buy) 「되사 와요. 돈은 내가 보탤게요.」 (조건 `ct_truth`; 금화 35 지불) · `data/dialogues/sq_mila.json:17`
 - 켬: 대화 [sq_mila/void](../04_Dialogue_Database/sq_mila.md#node-void) 「체질꾼이 고양이한테서 산 거면, 계약서는 누가 썼죠?」 (조건 `ct_truth`; 역사(지능) DC 14 성공) · `data/dialogues/sq_mila.json:18`
@@ -2015,7 +2015,7 @@
 
 ## ct_patch
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [sq_cat_patch/talk](../04_Dialogue_Database/sq_cat_patch.md#node-talk) 「왜 집에 안 가?」 (조건 ([주문 보유: speak_with_animals] 또는 `animals`)) · `data/dialogues/sq_cat_patch.json:11`
 - 켬: 대화 [sq_cat_patch/fish](../04_Dialogue_Database/sq_cat_patch.md#node-fish) 「(물고기를 하나 내민다)」 (조건 [소지품: fish]) · `data/dialogues/sq_cat_patch.json:13`
@@ -2050,7 +2050,7 @@
 
 ## ct_soot
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [sq_cat_soot/talk](../04_Dialogue_Database/sq_cat_soot.md#node-talk) 「왜 집에 안 가?」 (조건 ([주문 보유: speak_with_animals] 또는 `animals`)) · `data/dialogues/sq_cat_soot.json:11`
 - 켬: 대화 [sq_cat_soot/fish](../04_Dialogue_Database/sq_cat_soot.md#node-fish) 「(물고기를 하나 내민다)」 (조건 [소지품: fish]) · `data/dialogues/sq_cat_soot.json:13`
@@ -2060,7 +2060,7 @@
 
 ## ct_truth
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [sq_pepper/talk](../04_Dialogue_Database/sq_pepper.md#node-talk) 「네가 대장이야?」 (조건 ([주문 보유: speak_with_animals] 또는 `animals`)) · `data/dialogues/sq_pepper.json:11`
 - 켬: 대화 [sq_pepper/circle](../04_Dialogue_Database/sq_pepper.md#node-circle) 「(고양이처럼 둥글게 앉는다)」 (조건 `ct_soot` 그리고 `ct_butter` 그리고 `ct_mittens` 그리고 `ct_patch` 그리고 `ct_dozy` 그리고 `ct_granny`) · `data/dialogues/sq_pepper.json:12`
@@ -2071,7 +2071,7 @@
 
 ## ct_void
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [sq_mila/void](../04_Dialogue_Database/sq_mila.md#node-void) 「체질꾼이 고양이한테서 산 거면, 계약서는 누가 썼죠?」 (조건 `ct_truth`; 역사(지능) DC 14 성공) · `data/dialogues/sq_mila.json:18`
 - 바꾸는 것 없음
@@ -2113,7 +2113,7 @@
 
 ## cut_charcoal_wood_arrive
 
-본 컷신 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+본 컷신 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 컷신 `charcoal_wood_arrive`([숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)) (컷신 재생) · `data/cutscenes/charcoal_wood_arrive.json:1`
 - 바꾸는 것 없음(한 번만 열리게 하는 엔진 표시)
@@ -2179,14 +2179,14 @@
 
 ## cut_frozen_ford_arrive
 
-본 컷신 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+본 컷신 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 컷신 `frozen_ford_arrive`([얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)) (컷신 재생) · `data/cutscenes/frozen_ford_arrive.json:1`
 - 바꾸는 것 없음(한 번만 열리게 하는 엔진 표시)
 
 ## cut_giant_stair_arrive
 
-본 컷신 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+본 컷신 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 컷신 `giant_stair_arrive`([거인의 돌계단](../02_World_and_Maps/giant_stair.md)) (컷신 재생) · `data/cutscenes/giant_stair_arrive.json:1`
 - 바꾸는 것 없음(한 번만 열리게 하는 엔진 표시)
@@ -2249,7 +2249,7 @@
 
 ## cut_high_pass_arrive
 
-본 컷신 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+본 컷신 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 컷신 `high_pass_arrive`([고갯길](../02_World_and_Maps/high_pass.md)) (컷신 재생) · `data/cutscenes/high_pass_arrive.json:1`
 - 바꾸는 것 없음(한 번만 열리게 하는 엔진 표시)
@@ -2270,14 +2270,14 @@
 
 ## cut_memory_arena_arrive
 
-본 컷신 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+본 컷신 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 컷신 `memory_arena_arrive`([기억의 투기장](../02_World_and_Maps/memory_arena.md)) (컷신 재생) · `data/cutscenes/memory_arena_arrive.json:1`
 - 바꾸는 것 없음(한 번만 열리게 하는 엔진 표시)
 
 ## cut_name_library_arrive
 
-본 컷신 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+본 컷신 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 컷신 `name_library_arrive`([이름의 서고](../02_World_and_Maps/name_library.md)) (컷신 재생) · `data/cutscenes/name_library_arrive.json:1`
 - 바꾸는 것 없음(한 번만 열리게 하는 엔진 표시)
@@ -2410,7 +2410,7 @@
 
 ## cw_deal
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side
 
 - 켬: 대화 [cw_captain/deal](../04_Dialogue_Database/cw_captain.md#node-deal) 「팔 거야. 내가 가서 말할게.」 (조건 `cw_mittens`; 설득(매력) DC 13 성공) · `data/dialogues/cw_captain.json:19`
 - 바꿈: 대화 [cw_captain](../04_Dialogue_Database/cw_captain.md) — 시작 노드 갈림(after)
@@ -2447,14 +2447,14 @@
 
 ## cw_ditch_known
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [cw_mago/ditch](../04_Dialogue_Database/cw_mago.md#node-ditch) 「도랑 얘기 다시 해 줘요.」 · `data/dialogues/cw_mago.json:14`
 - 바꾸는 것 없음
 
 ## cw_done
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [cw_mago/end_slain](../04_Dialogue_Database/cw_mago.md#node-end_slain) 「다시는 못 오게 해 뒀어요.」 · `data/dialogues/cw_mago.json:24`
 - 켬: 대화 [cw_mago/end_deal](../04_Dialogue_Database/cw_mago.md#node-end_deal) 「값은 제대로 쳐 받으세요.」 · `data/dialogues/cw_mago.json:27`
@@ -2505,14 +2505,14 @@
 
 ## cw_ford_heard
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [cw_guard/ford](../04_Dialogue_Database/cw_guard.md#node-ford) 「어느 여울?」 · `data/dialogues/cw_guard.json:12`
 - 바꾸는 것 없음
 
 ## cw_free
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side
 
 - 켬: 대화 [cw_captain/deal](../04_Dialogue_Database/cw_captain.md#node-deal) 「팔 거야. 내가 가서 말할게.」 (조건 `cw_mittens`; 설득(매력) DC 13 성공) · `data/dialogues/cw_captain.json:19`
 - 켬: 대화 [cw_captain/drove](../04_Dialogue_Database/cw_captain.md#node-drove) 「짐 싸. 숯은 반만 가져가고.」 (조건 `cw_free`; 위협(매력) DC 13 성공) · `data/dialogues/cw_captain.json:20`
@@ -2560,7 +2560,7 @@
 
 ## cw_kiln_burst
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) 물체·장치 `kiln_a` (장치 작동) · `data/maps/charcoal_wood.json:298`
 - 켬: [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) 물체·장치 `kiln_c` (장치 작동) · `data/maps/charcoal_wood.json:326`
@@ -2568,7 +2568,7 @@
 
 ## cw_kiln_cold
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) 물체·장치 `kiln_d` (장치 작동) · `data/maps/charcoal_wood.json:343`
 - 바꿈: [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [가마 속의 아이 토비](../03_NPC_Database/charcoal_wood__tobi.md)(`tobi`) — 인물·적 등장 조건
@@ -2585,7 +2585,7 @@
 
 ## cw_met
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [cw_mago/greet](../04_Dialogue_Database/cw_mago.md#node-greet) · `data/dialogues/cw_mago.json:10`
 - 바꿈: 대화 [cw_mago](../04_Dialogue_Database/cw_mago.md) — 시작 노드 갈림(again)
@@ -2594,7 +2594,7 @@
 
 ## cw_mittens
 
-대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [cw_captain/truth](../04_Dialogue_Database/cw_captain.md#node-truth) 「썰매에서 장갑을 봤어. 마흔 켤레.」 (조건 `cw_mittens`) · `data/dialogues/cw_captain.json:13`
 - 켬: 대화 [cw_sewer/who](../04_Dialogue_Database/cw_sewer.md#node-who) 「누구 건데?」 · `data/dialogues/cw_sewer.json:10`
@@ -2617,7 +2617,7 @@
 
 ## cw_ogre_fed
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [cw_ogre/eat](../04_Dialogue_Database/cw_ogre.md#node-eat) 「(보급품 한 꾸러미를 통째로 내민다)」 (조건 [소지품: supply_pack]) · `data/dialogues/cw_ogre.json:11`
 - 바꿈: 대화 [cw_ogre](../04_Dialogue_Database/cw_ogre.md) — 시작 노드 갈림(fed)
@@ -2625,7 +2625,7 @@
 
 ## cw_ogre_gone
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [cw_ogre/gone](../04_Dialogue_Database/cw_ogre.md#node-gone) 「가고 싶은 데로 가.」 (운동(근력) DC 13 성공) · `data/dialogues/cw_ogre.json:15`
 - 켬: 대화 [cw_ogre/rage](../04_Dialogue_Database/cw_ogre.md#node-rage) 「카락이 준 작은 밥, 안 갚아 줄 거야?」 (운동(근력) DC 13 성공) · `data/dialogues/cw_ogre.json:17`
@@ -2633,7 +2633,7 @@
 
 ## cw_ogre_rampage
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [cw_ogre/rage](../04_Dialogue_Database/cw_ogre.md#node-rage) 「카락이 준 작은 밥, 안 갚아 줄 거야?」 (운동(근력) DC 13 성공) · `data/dialogues/cw_ogre.json:17`
 - 바꿈: [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [진영을 지키는 병사](../03_NPC_Database/charcoal_wood__cw_guard_b.md)(`cw_guard_b`) — 인물·적 등장 조건(꺼져 있어야 함)
@@ -2647,7 +2647,7 @@
 
 ## cw_sent_half
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side_fight
 
 - 켬: 대화 [cw_mago/kids](../04_Dialogue_Database/cw_mago.md#node-kids) 「북쪽에 저들의 아이들이 있어요. 벙어리장갑을 봤어요.」 (조건 `cw_mittens`) · `data/dialogues/cw_mago.json:23`
 - 바꿈: 대화 [ff_mup/greet](../04_Dialogue_Database/ff_mup.md#node-greet) 선택지 3 — 선택지 조건
@@ -2669,14 +2669,14 @@
 
 ## cw_smoke_known
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [cw_benno/smoke](../04_Dialogue_Database/cw_benno.md#node-smoke) 「연기를 보면 뭘 알 수 있는데요?」 · `data/dialogues/cw_benno.json:11`
 - 바꾸는 것 없음
 
 ## cw_tobi_home
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [cw_tobi/out](../04_Dialogue_Database/cw_tobi.md#node-out) 「벤노가 빵 말고 다른 것도 전해 달래. 이제 나와도 된다고.」 (조건 `cw_tobi_known`) · `data/dialogues/cw_tobi.json:12`
 - 바꿈: 대화 [cw_benno](../04_Dialogue_Database/cw_benno.md) — 시작 노드 갈림(after)
@@ -2686,21 +2686,21 @@
 
 ## cw_tobi_known
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [cw_benno/tobi](../04_Dialogue_Database/cw_benno.md#node-tobi) 「뭘 그렇게 무서워해요?」 · `data/dialogues/cw_benno.json:12`
 - 바꿈: 대화 [cw_tobi/greet](../04_Dialogue_Database/cw_tobi.md#node-greet) 선택지 1 — 선택지 조건
 
 ## cw_tobi_met
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [cw_tobi/greet](../04_Dialogue_Database/cw_tobi.md#node-greet) · `data/dialogues/cw_tobi.json:10`
 - 바꿈: 퀘스트 [검은손의 겨울](../05_Quest_Database/sq_charcoal.md) — 퀘스트 시작
 
 ## cw_truth
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [cw_captain/truth](../04_Dialogue_Database/cw_captain.md#node-truth) 「썰매에서 장갑을 봤어. 마흔 켤레.」 (조건 `cw_mittens`) · `data/dialogues/cw_captain.json:13`
 - 바꿈: 대화 [ff_karak/deal](../04_Dialogue_Database/ff_karak.md#node-deal) 선택지 1 — 선택지 조건

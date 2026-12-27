@@ -105,6 +105,7 @@ flowchart TD
 조건: 깃발 `tl_told`
 
 - 대화 [trial_stair/read](../04_Dialogue_Database/trial_stair.md#node-read) 「(글자를 손으로 짚어 본다)」 (조건 꺼짐(`tl_told`)) → [`tl_told`](../10_World_State_and_Flags/flags_stuv.md#tl_told) · `data/dialogues/trial_stair.json:11`
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### hub
 

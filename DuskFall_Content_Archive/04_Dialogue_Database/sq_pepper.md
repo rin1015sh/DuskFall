@@ -8,7 +8,7 @@
 | 맵 | [하루장터](../02_World_and_Maps/lent_market.md) |
 | 태도 | indifferent |
 | 규모 | 노드 10 · 선택지 9(조건 3, 판정 0) · 끝 5 |
-| 실행 확인 | 엔진에서 선택지 9/9 실행, 줄거리 시뮬레이션이 노드 0/10 방문 |
+| 실행 확인 | 엔진에서 선택지 9/9 실행, 줄거리 시뮬레이션이 노드 4/10 방문 |
 | 원본 | `data/dialogues/sq_pepper.json` |
 | 기획 메모(원본 note_ko) | 고양이 회의 — 지붕 위의 대장. 짐승의 말이거나 여섯 마리와 다 친해지면 사정을 알려 준다(ct_truth). |
 
@@ -73,7 +73,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 네가 대장이야? | ([주문 보유: speak_with_animals] 또는 `animals`) | → [talk](#node-talk) | 구현 완료 — 엔진 실행 | `10` |
-| 2 | (고양이처럼 둥글게 앉는다) | `ct_soot` 그리고 `ct_butter` 그리고 `ct_mittens` 그리고 `ct_patch` 그리고 `ct_dozy` 그리고 `ct_granny` | → [circle](#node-circle) | 구현 완료 — 엔진 실행 | `10` |
+| 2 | (고양이처럼 둥글게 앉는다) | `ct_soot` 그리고 `ct_butter` 그리고 `ct_mittens` 그리고 `ct_patch` 그리고 `ct_dozy` 그리고 `ct_granny` | → [circle](#node-circle) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `10` |
 | 3 | (물고기를 내민다) | [소지품: fish] | → [proud](#node-proud) | 구현 완료 — 엔진 실행 | `10` |
 | 4 | (내려간다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `10` |
 
@@ -100,7 +100,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (고개를 끄덕인다) 밀라한테 얘기해 볼게. | — | → [go](#node-go) | 구현 완료 — 엔진 실행 | `12` |
+| 1 | (고개를 끄덕인다) 밀라한테 얘기해 볼게. | — | → [go](#node-go) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `12` |
 
 ### node debt
 

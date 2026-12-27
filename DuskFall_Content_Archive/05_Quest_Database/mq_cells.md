@@ -131,6 +131,7 @@ flowchart TD
 조건: 깃발 `tc_revolt_met`
 
 - 대화 [tc_revolt/greet](../04_Dialogue_Database/tc_revolt.md#node-greet) → [`tc_revolt_met`](../10_World_State_and_Flags/flags_stuv.md#tc_revolt_met) · `data/dialogues/tc_revolt.json:11`
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
 ### free
 
@@ -141,6 +142,7 @@ flowchart TD
 조건: 깃발 `tc_rebels_free`
 
 - 대화 [tc_revolt/won](../04_Dialogue_Database/tc_revolt.md#node-won) → [`tc_rebels_free`](../10_World_State_and_Flags/flags_stuv.md#tc_rebels_free) · `data/dialogues/tc_revolt.json:18`
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### corin
 

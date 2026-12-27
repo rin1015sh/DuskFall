@@ -8,7 +8,7 @@
 | 맵 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 | 태도 | indifferent |
 | 규모 | 노드 8 · 선택지 12(조건 2, 판정 0) · 끝 4 |
-| 실행 확인 | 엔진에서 선택지 12/12 실행, 줄거리 시뮬레이션이 노드 0/8 방문 |
+| 실행 확인 | 엔진에서 선택지 12/12 실행, 줄거리 시뮬레이션이 노드 5/8 방문 |
 | 원본 | `data/dialogues/sq_gatekeeper.json` |
 | 기획 메모(원본 note_ko) | 마지막 손님 ④ — 그날 성문을 닫은 병사. 여관 숙박부의 '이름 모를 병사'(inn_ledger)로 풀린다. |
 
@@ -70,7 +70,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 당신이 닫았군요. | — | → [closed](#node-closed) | 구현 완료 — 엔진 실행 | `10` |
+| 1 | 당신이 닫았군요. | — | → [closed](#node-closed) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
 | 2 | 이름이 뭐예요? | — | → [name](#node-name) | 구현 완료 — 엔진 실행 | `10` |
 | 3 | (자리를 뜬다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `10` |
 
@@ -95,7 +95,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 그럼 그 마흔 명은 살았네요. 당신이 문을 닫아서. | — | → [lived](#node-lived) | 구현 완료 — 엔진 실행 | `12` |
-| 2 | 명령이면 다예요? | — | → [blame](#node-blame) | 구현 완료 — 엔진 실행 | `12` |
+| 2 | 명령이면 다예요? | — | → [blame](#node-blame) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `12` |
 | 3 | 여관 숙박부에 당신 이야기가 있어요. | (`lc_hint_gate` 또는 `lc_book`) | → [book](#node-book) | 구현 완료 — 엔진 실행 | `12` |
 | 4 | (자리를 뜬다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `12` |
 
@@ -115,7 +115,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 그래도 밖의 마흔 명은 굳지 않았어요. | — | → [lived](#node-lived) | 구현 완료 — 엔진 실행 | `14` |
+| 1 | 그래도 밖의 마흔 명은 굳지 않았어요. | — | → [lived](#node-lived) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `14` |
 | 2 | (자리를 뜬다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `14` |
 
 ### node book

@@ -15,7 +15,7 @@
 | 실패 단계 | `lost` |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
-| 완료 확인 | 시뮬레이션 길에서는 완료되지 않음(정적 분석만) |
+| 완료 확인 | 줄거리 시뮬레이션 side, side_fight에서 완료 깃발이 켜짐 |
 | 원본 | `data/content/regions/giant_stair_quests.json:5` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
@@ -121,6 +121,7 @@ flowchart TD
 조건: 깃발 `gs_borun_met`
 
 - 대화 [gs_borun/greet](../04_Dialogue_Database/gs_borun.md#node-greet) → [`gs_borun_met`](../10_World_State_and_Flags/flags_ghij.md#gs_borun_met) · `data/dialogues/gs_borun.json:10`
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ### pushed
 
@@ -145,6 +146,7 @@ flowchart TD
 - [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [세 입](../03_NPC_Database/gs_three.md)(`three_mouths`) (조건 꺼짐(`dead_gs_three`); `three_mouths` 죽음(death_flags)) → [`gs_rope`](../10_World_State_and_Flags/flags_ghij.md#gs_rope) · `data/maps/giant_stair.json:120`
 - [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 지름길 `42.0,22.0-40.0,18.0` (빗장·밧줄을 풂(a쪽 끝에서)) → [`gs_rope`](../10_World_State_and_Flags/flags_ghij.md#gs_rope) · `data/maps/giant_stair.json:332`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +200(맵별 배율 적용)
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ### vesna
 
@@ -155,6 +157,7 @@ flowchart TD
 조건: 깃발 `gs_vesna_met`
 
 - 대화 [gs_vesna/greet](../04_Dialogue_Database/gs_vesna.md#node-greet) → [`gs_vesna_met`](../10_World_State_and_Flags/flags_ghij.md#gs_vesna_met) · `data/dialogues/gs_vesna.json:10`
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ### vesna_yes
 
@@ -166,6 +169,7 @@ flowchart TD
 
 - 대화 [gs_vesna/yes](../04_Dialogue_Database/gs_vesna.md#node-yes) 「오늘 하루만 밀지 말아요. 올라오게.」 (조건 `gs_borun_why`) → [`gs_vesna_yes`](../10_World_State_and_Flags/flags_ghij.md#gs_vesna_yes) · `data/dialogues/gs_vesna.json:17`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +125(맵별 배율 적용)
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ### laid
 
@@ -177,6 +181,7 @@ flowchart TD
 
 - 대화 [gs_golem/laid](../04_Dialogue_Database/gs_golem.md#node-laid) 「(지켜본다)」 (조건 (`gs_order` 또는 `gs_borun_knows`) 그리고 (`gs_vesna_yes` 또는 `dead_gs_vesna`)) → [`gs_laid`](../10_World_State_and_Flags/flags_ghij.md#gs_laid) · `data/dialogues/gs_golem.json:18`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +150(맵별 배율 적용)
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ### met — 완료
 
@@ -189,6 +194,7 @@ flowchart TD
 - 대화 [gs_borun/up](../04_Dialogue_Database/gs_borun.md#node-up) 「아무 말 말고, 옆에 앉아요.」 → [`gs_met`](../10_World_State_and_Flags/flags_ghij.md#gs_met) · `data/dialogues/gs_borun.json:32`
 - 대화 [gs_borun/up_alone](../04_Dialogue_Database/gs_borun.md#node-up_alone) → [`gs_met`](../10_World_State_and_Flags/flags_ghij.md#gs_met) · `data/dialogues/gs_borun.json:33`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +250(맵별 배율 적용)
+- 시뮬레이션에서 켜짐: side, side_fight
 - `dead_gs_vesna`이(가) 꺼져 있어야 한다
 
 ### alone — 완료
@@ -202,6 +208,7 @@ flowchart TD
 - 대화 [gs_borun/up](../04_Dialogue_Database/gs_borun.md#node-up) 「아무 말 말고, 옆에 앉아요.」 → [`gs_met`](../10_World_State_and_Flags/flags_ghij.md#gs_met) · `data/dialogues/gs_borun.json:32`
 - 대화 [gs_borun/up_alone](../04_Dialogue_Database/gs_borun.md#node-up_alone) → [`gs_met`](../10_World_State_and_Flags/flags_ghij.md#gs_met) · `data/dialogues/gs_borun.json:33`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +250(맵별 배율 적용)
+- 시뮬레이션에서 켜짐: side, side_fight
 - [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [베스나](../03_NPC_Database/gs_vesna.md)(`vesna`) (조건 꺼짐(`dead_gs_vesna`); `vesna` 죽음) → [`dead_gs_vesna`](../10_World_State_and_Flags/flags_def.md#dead_gs_vesna) · `data/maps/giant_stair.json:73`
 
 ### stopped — 완료

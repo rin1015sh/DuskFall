@@ -15,7 +15,7 @@
 | 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
-| 완료 확인 | 시뮬레이션 길에서는 완료되지 않음(정적 분석만) |
+| 완료 확인 | 줄거리 시뮬레이션 side, side_fight에서 완료 깃발이 켜짐 |
 | 원본 | `data/content/regions/name_library_quests.json:5` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
@@ -123,6 +123,7 @@ flowchart TD
 
 - 대화 [nl_marthe/greet](../04_Dialogue_Database/nl_marthe.md#node-greet) → [`nl_marthe_met`](../10_World_State_and_Flags/flags_klmn.md#nl_marthe_met) · `data/dialogues/nl_marthe.json:10`
 - 대화 [nl_marthe/named](../04_Dialogue_Database/nl_marthe.md#node-named) → [`nl_marthe_met`](../10_World_State_and_Flags/flags_klmn.md#nl_marthe_met) · `data/dialogues/nl_marthe.json:16`
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ### belic
 
@@ -134,6 +135,7 @@ flowchart TD
 
 - 대화 [nl_belic/greet](../04_Dialogue_Database/nl_belic.md#node-greet) → [`nl_belic_met`](../10_World_State_and_Flags/flags_klmn.md#nl_belic_met) · `data/dialogues/nl_belic.json:10`
 - 대화 [nl_belic/robbed](../04_Dialogue_Database/nl_belic.md#node-robbed) → [`nl_belic_met`](../10_World_State_and_Flags/flags_klmn.md#nl_belic_met) · `data/dialogues/nl_belic.json:23`
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ### clause
 
@@ -168,7 +170,9 @@ flowchart TD
 - 대화 [nl_belic/flee](../04_Dialogue_Database/nl_belic.md#node-flee) 「감사관한테 뭐라고 할 거예요?」 → [`nl_evicted`](../10_World_State_and_Flags/flags_klmn.md#nl_evicted) · `data/dialogues/nl_belic.json:24`
 - 대화 [nl_golem/evict](../04_Dialogue_Database/nl_golem.md#node-evict) 「규칙 셋째 줄이요.」 (조건 `nl_margin` 그리고 꺼짐(`nl_void`) 그리고 꺼짐(`dead_nl_belic`)) → [`nl_evicted`](../10_World_State_and_Flags/flags_klmn.md#nl_evicted) · `data/dialogues/nl_golem.json:17`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +200(맵별 배율 적용); 경험치 +300(맵별 배율 적용)
+- 시뮬레이션에서 켜짐: side
 - [이름의 서고](../02_World_and_Maps/name_library.md)의 [채권관 벨리크](../03_NPC_Database/nl_belic.md)(`nl_belic`) (조건 꺼짐(`nl_void`) 그리고 꺼짐(`nl_evicted`) 그리고 꺼짐(`dead_nl_belic`); `nl_belic` 죽음) → [`dead_nl_belic`](../10_World_State_and_Flags/flags_def.md#dead_nl_belic) · `data/maps/name_library.json:17`
+- 시뮬레이션에서 켜짐: side_fight
 
 ### free_void — 완료
 
@@ -179,6 +183,7 @@ flowchart TD
 조건: (깃발 `nl_names_free` 그리고 깃발 `nl_void`)
 
 - [이름의 서고](../02_World_and_Maps/name_library.md) 물체·장치 `nl_jars` (장치 작동) → [`nl_names_free`](../10_World_State_and_Flags/flags_klmn.md#nl_names_free) · `data/maps/name_library.json:124`
+- 시뮬레이션에서 켜짐: side, side_fight
 - 대화 [nl_sissera/void2](../04_Dialogue_Database/nl_sissera.md#node-void2) 「벨리크는요?」 (조건 `nl_clause` 그리고 `read_book_of_names` 그리고 꺼짐(`nl_names_free`) 그리고 꺼짐(`nl_evicted`) 그리고 꺼짐(`dead_nl_belic`)) → [`nl_void`](../10_World_State_and_Flags/flags_klmn.md#nl_void) · `data/dialogues/nl_sissera.json:15`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +350(맵별 배율 적용); 아이템 얻음: 지옥 단조 판금 갑옷 ×1
 
@@ -191,9 +196,11 @@ flowchart TD
 조건: (깃발 `nl_names_free` 그리고 깃발 `nl_evicted`)
 
 - [이름의 서고](../02_World_and_Maps/name_library.md) 물체·장치 `nl_jars` (장치 작동) → [`nl_names_free`](../10_World_State_and_Flags/flags_klmn.md#nl_names_free) · `data/maps/name_library.json:124`
+- 시뮬레이션에서 켜짐: side, side_fight
 - 대화 [nl_belic/flee](../04_Dialogue_Database/nl_belic.md#node-flee) 「감사관한테 뭐라고 할 거예요?」 → [`nl_evicted`](../10_World_State_and_Flags/flags_klmn.md#nl_evicted) · `data/dialogues/nl_belic.json:24`
 - 대화 [nl_golem/evict](../04_Dialogue_Database/nl_golem.md#node-evict) 「규칙 셋째 줄이요.」 (조건 `nl_margin` 그리고 꺼짐(`nl_void`) 그리고 꺼짐(`dead_nl_belic`)) → [`nl_evicted`](../10_World_State_and_Flags/flags_klmn.md#nl_evicted) · `data/dialogues/nl_golem.json:17`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +200(맵별 배율 적용); 경험치 +300(맵별 배율 적용)
+- 시뮬레이션에서 켜짐: side
 
 ### free_dead — 완료
 
@@ -204,7 +211,9 @@ flowchart TD
 조건: (깃발 `nl_names_free` 그리고 깃발 `dead_nl_belic`)
 
 - [이름의 서고](../02_World_and_Maps/name_library.md) 물체·장치 `nl_jars` (장치 작동) → [`nl_names_free`](../10_World_State_and_Flags/flags_klmn.md#nl_names_free) · `data/maps/name_library.json:124`
+- 시뮬레이션에서 켜짐: side, side_fight
 - [이름의 서고](../02_World_and_Maps/name_library.md)의 [채권관 벨리크](../03_NPC_Database/nl_belic.md)(`nl_belic`) (조건 꺼짐(`nl_void`) 그리고 꺼짐(`nl_evicted`) 그리고 꺼짐(`dead_nl_belic`); `nl_belic` 죽음) → [`dead_nl_belic`](../10_World_State_and_Flags/flags_def.md#dead_nl_belic) · `data/maps/name_library.json:17`
+- 시뮬레이션에서 켜짐: side_fight
 
 ### free_stolen — 완료
 
@@ -215,6 +224,7 @@ flowchart TD
 조건: (깃발 `nl_names_free` 그리고 아님 깃발 `nl_void` 그리고 아님 깃발 `nl_evicted` 그리고 아님 깃발 `dead_nl_belic`)
 
 - [이름의 서고](../02_World_and_Maps/name_library.md) 물체·장치 `nl_jars` (장치 작동) → [`nl_names_free`](../10_World_State_and_Flags/flags_klmn.md#nl_names_free) · `data/maps/name_library.json:124`
+- 시뮬레이션에서 켜짐: side, side_fight
 - `nl_void`이(가) 꺼져 있어야 한다
 - `nl_evicted`이(가) 꺼져 있어야 한다
 - `dead_nl_belic`이(가) 꺼져 있어야 한다

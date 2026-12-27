@@ -15,7 +15,7 @@
 | 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
-| 완료 확인 | 시뮬레이션 길에서는 완료되지 않음(정적 분석만) |
+| 완료 확인 | 줄거리 시뮬레이션 side, side_fight에서 완료 깃발이 켜짐 |
 | 원본 | `data/content/quests.json:569` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
@@ -68,6 +68,7 @@ flowchart TD
 조건: 깃발 `st_asked`
 
 - 대화 [sq_osk/ask](../04_Dialogue_Database/sq_osk.md#node-ask) 「찾으면 가져올게요.」 → [`st_asked`](../10_World_State_and_Flags/flags_stuv.md#st_asked) · `data/dialogues/sq_osk.json:14`
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ### done — 완료
 
@@ -82,6 +83,7 @@ flowchart TD
 - 대화 [sq_osk/lie](../04_Dialogue_Database/sq_osk.md#node-lie) 「다섯 다 부러졌어요. 하늘이 그런 거예요.」 (조건 [소지품: star_rivet*5]; 기만(매력) DC 12 성공) → [`st_done`](../10_World_State_and_Flags/flags_stuv.md#st_done) · `data/dialogues/sq_osk.json:21`
 - 대화 [sq_osk/keep](../04_Dialogue_Database/sq_osk.md#node-keep) 「(못을 도로 쥔다) 이건 내가 가질게요.」 (조건 [소지품: star_rivet*5]) → [`st_done`](../10_World_State_and_Flags/flags_stuv.md#st_done) · `data/dialogues/sq_osk.json:23`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +400(맵별 배율 적용); 경험치 +500(맵별 배율 적용); 아이템 얻음: 구름 거인 힘의 영약 ×1; 아이템 얻음: 연기 화약 화살 ×3
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ## 결과가 바꾸는 것
 

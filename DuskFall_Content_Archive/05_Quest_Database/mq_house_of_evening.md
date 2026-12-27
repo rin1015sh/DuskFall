@@ -275,7 +275,7 @@ flowchart TD
 - [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei`) (조건 꺼짐(`serei_went_down`) 그리고 꺼짐(`dead_serei`); `serei` 죽음) → [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) · `data/maps/house_of_evening.json:461`
 - [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_below`) (조건 `serei_went_down` 그리고 꺼짐(`dead_serei`); `serei_below` 죽음) → [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) · `data/maps/house_of_evening.json:472`
 - [올루네 사원](../02_World_and_Maps/olune_sanctum.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei`) (조건 `serei_met_bruna` 그리고 꺼짐(`dead_serei`); `serei` 죽음) → [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) · `data/maps/olune_sanctum.json:821`
-- 시뮬레이션에서 켜짐: black, dead, fight, leave, talk, x_erase
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, leave, solo, talk, x_erase
 
 ## 닫히는 조건
 

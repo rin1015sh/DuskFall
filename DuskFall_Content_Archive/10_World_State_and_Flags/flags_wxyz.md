@@ -98,7 +98,7 @@
 
 ## wl_done
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_denna/boy](../04_Dialogue_Database/sq_denna.md#node-boy) 「이 아이를 좀 맡아 주시겠어요?」 (조건 `wl_out` 그리고 꺼짐(`wl_saved`)) · `data/dialogues/sq_denna.json:30`
 - 켬: 대화 [sq_well/out2](../04_Dialogue_Database/sq_well.md#node-out2) 「이제 나와. 캠프에 자리를 알아봐 줄게.」 (조건 모두 꺼짐(`cr_done` 또는 `cr_lie`)) · `data/dialogues/sq_well.json:20`
@@ -129,7 +129,7 @@
 
 ## wl_heard
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_well/greet](../04_Dialogue_Database/sq_well.md#node-greet) · `data/dialogues/sq_well.json:11`
 - 바꿈: 대화 [night_well](../04_Dialogue_Database/night_well.md) — 긴 휴식 장면 조건
@@ -138,7 +138,7 @@
 
 ## wl_met
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, fight, king, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_rowan/both](../04_Dialogue_Database/sq_rowan.md#node-both) 「둘 다 무사했구나.」 · `data/dialogues/sq_rowan.json:13`
 - 켬: 대화 [sq_rowan/sing](../04_Dialogue_Database/sq_rowan.md#node-sing) 「(다음 소절을 부른다)」 · `data/dialogues/sq_rowan.json:17`
@@ -147,7 +147,7 @@
 
 ## wl_out
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_well/out](../04_Dialogue_Database/sq_well.md#node-out) 「이제 나와. 숨을 곳을 알아.」 (조건 `cr_done` 그리고 꺼짐(`cr_lie`)) · `data/dialogues/sq_well.json:19`
 - 켬: 대화 [sq_well/out2](../04_Dialogue_Database/sq_well.md#node-out2) 「이제 나와. 캠프에 자리를 알아봐 줄게.」 (조건 모두 꺼짐(`cr_done` 또는 `cr_lie`)) · `data/dialogues/sq_well.json:20`
@@ -159,7 +159,7 @@
 
 ## wl_saved
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_denna/boy](../04_Dialogue_Database/sq_denna.md#node-boy) 「이 아이를 좀 맡아 주시겠어요?」 (조건 `wl_out` 그리고 꺼짐(`wl_saved`)) · `data/dialogues/sq_denna.json:30`
 - 켬: 대화 [sq_well/out2](../04_Dialogue_Database/sq_well.md#node-out2) 「이제 나와. 캠프에 자리를 알아봐 줄게.」 (조건 모두 꺼짐(`cr_done` 또는 `cr_lie`)) · `data/dialogues/sq_well.json:20`
@@ -169,7 +169,7 @@
 
 ## wl_sister
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_rowan/sis](../04_Dialogue_Database/sq_rowan.md#node-sis) 「누나 소식은?」 · `data/dialogues/sq_rowan.json:11`
 - 바꾸는 것 없음
@@ -201,14 +201,14 @@
 
 ## wn_carry
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_winny/carry](../04_Dialogue_Database/sq_winny.md#node-carry) 「(아이를 안아 든다) 같이 찾아보자.」 · `data/dialogues/sq_winny.json:14`
 - 바꾸는 것 없음
 
 ## wn_clue
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_bean/talk](../04_Dialogue_Database/sq_bean.md#node-talk) 「너, 누굴 기다리는 거야?」 (조건 [주문 보유: speak_with_animals]) · `data/dialogues/sq_bean.json:13`
 - 켬: 대화 [sq_winny_home/inside](../04_Dialogue_Database/sq_winny_home.md#node-inside) 「잠깐만. 안을 먼저 볼게.」 · `data/dialogues/sq_winny_home.json:13`
@@ -216,7 +216,7 @@
 
 ## wn_dog
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_bean/calm](../04_Dialogue_Database/sq_bean.md#node-calm) 「(쪼그려 앉아 손등을 내민다)」 (동물 조련(지혜) DC 10 성공) · `data/dialogues/sq_bean.json:11`
 - 켬: 대화 [sq_bean/snap](../04_Dialogue_Database/sq_bean.md#node-snap) 「(쪼그려 앉아 손등을 내민다)」 (동물 조련(지혜) DC 10 실패) · `data/dialogues/sq_bean.json:12`
@@ -236,7 +236,7 @@
 
 ## wn_done
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_winny_home/latch](../04_Dialogue_Database/sq_winny_home.md#node-latch) 「집 안에서 문 걸고 기다려. 콩이랑 같이.」 (조건 꺼짐(`wn_mother`)) · `data/dialogues/sq_winny_home.json:16`
 - 켬: 대화 [sq_winny_home/shrine](../04_Dialogue_Database/sq_winny_home.md#node-shrine) 「언덕 너머 사당에 가 있자. 거기는 어른이 있어.」 (조건 꺼짐(`wn_mother`)) · `data/dialogues/sq_winny_home.json:17`
@@ -272,7 +272,7 @@
 
 ## wn_home
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_winny_home/door](../04_Dialogue_Database/sq_winny_home.md#node-door) · `data/dialogues/sq_winny_home.json:11`
 - 바꿈: 대화 [sq_haslow/red](../04_Dialogue_Database/sq_haslow.md#node-red) 선택지 1 — 선택지 조건
@@ -284,7 +284,7 @@
 
 ## wn_latched
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_winny_home/latch](../04_Dialogue_Database/sq_winny_home.md#node-latch) 「집 안에서 문 걸고 기다려. 콩이랑 같이.」 (조건 꺼짐(`wn_mother`)) · `data/dialogues/sq_winny_home.json:16`
 - 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [위니](../03_NPC_Database/ashbrook_vale__winny_shrine.md)(`winny_in`) — 인물·적 등장 조건
@@ -293,7 +293,7 @@
 
 ## wn_market
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [sq_winny_market/both](../04_Dialogue_Database/sq_winny_market.md#node-both) · `data/dialogues/sq_winny_market.json:10`
 - 켬: 대화 [sq_winny_market/alone](../04_Dialogue_Database/sq_winny_market.md#node-alone) · `data/dialogues/sq_winny_market.json:14`
@@ -302,7 +302,7 @@
 
 ## wn_met
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_winny/greet](../04_Dialogue_Database/sq_winny.md#node-greet) · `data/dialogues/sq_winny.json:10`
 - 바꿈: 대화 [sq_winny](../04_Dialogue_Database/sq_winny.md) — 시작 노드 갈림(again)
@@ -350,7 +350,7 @@
 
 ## wn_walk
 
-이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [sq_winny/carry](../04_Dialogue_Database/sq_winny.md#node-carry) 「(아이를 안아 든다) 같이 찾아보자.」 · `data/dialogues/sq_winny.json:14`
 - 켬: 대화 [sq_winny/hand](../04_Dialogue_Database/sq_winny.md#node-hand) 「손 잡아. 네가 앞장서.」 · `data/dialogues/sq_winny.json:15`

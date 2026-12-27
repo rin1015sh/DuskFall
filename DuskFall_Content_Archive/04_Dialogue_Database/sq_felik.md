@@ -8,7 +8,7 @@
 | 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 | 태도 | indifferent |
 | 규모 | 노드 17 · 선택지 24(조건 8, 판정 2) · 끝 8 |
-| 실행 확인 | 엔진에서 선택지 24/24 실행, 줄거리 시뮬레이션이 노드 0/17 방문 |
+| 실행 확인 | 엔진에서 선택지 24/24 실행, 줄거리 시뮬레이션이 노드 7/17 방문 |
 | 원본 | `data/dialogues/sq_felik.json` |
 | 기획 메모(원본 note_ko) | 작은 퀘스트 '왼짝 장화' — 농부의 거짓말. 뒤축에 불탄 농가 주인의 반지가 들어 있다. |
 
@@ -99,7 +99,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 까치가 장화를 물어 가요? | — | → [mag](#node-mag) | 구현 완료 — 엔진 실행 | `10` |
+| 1 | 까치가 장화를 물어 가요? | — | → [mag](#node-mag) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
 | 2 | (농부가 어디를 보며 말하는지 살핀다) | 🎲 통찰(지혜) DC 12 | 성공 → [see](#node-see)<br>실패 → [nosee](#node-nosee) | 구현 완료 — 엔진 실행 | `10` |
 | 3 | 보면 가져다줄게요. | — | → [ok](#node-ok) | 구현 완료 — 엔진 실행 | `10` |
 | 4 | 남은 한 짝을 팔지 그래요. | — | → [sell](#node-sell) | 구현 완료 — 엔진 실행 | `10` |
@@ -113,7 +113,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | (농부가 어디를 보며 말하는지 살핀다) | 🎲 통찰(지혜) DC 12 | 성공 → [see](#node-see)<br>실패 → [nosee](#node-nosee) | 구현 완료 — 엔진 실행 | `11` |
-| 2 | 보면 가져다줄게요. | — | → [ok](#node-ok) | 구현 완료 — 엔진 실행 | `11` |
+| 2 | 보면 가져다줄게요. | — | → [ok](#node-ok) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `11` |
 
 ### node see
 
@@ -168,7 +168,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (그 앞에서 장화의 뒤축을 비틀어 본다) | [소지품: left_boot] | → [know](#node-know)<br>아이템 잃음: [왼짝 장화](../07_Item_and_Equipment_Database/magic_accessories.md#left_boot) ×1 | 구현 완료 — 엔진 실행 | `17` |
+| 1 | (그 앞에서 장화의 뒤축을 비틀어 본다) | [소지품: left_boot] | → [know](#node-know)<br>아이템 잃음: [왼짝 장화](../07_Item_and_Equipment_Database/magic_accessories.md#left_boot) ×1 | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `17` |
 | 2 | (장화를 돌려준다) 여기, 찾았어요. | [소지품: left_boot] | → [back](#node-back)<br>아이템 잃음: [왼짝 장화](../07_Item_and_Equipment_Database/magic_accessories.md#left_boot) ×1 | 구현 완료 — 엔진 실행 | `17` |
 | 3 | 그 장화, 당신 거 맞아요? | (`bt_doubt` 또는 `bt_kid`) | → [lie](#node-lie) | 구현 완료 — 엔진 실행 | `17` |
 | 4 | 장화는 내가 신기로 했어요. | [소지품: left_boot] | → [mine](#node-mine) | 구현 완료 — 엔진 실행 | `17` |
@@ -205,7 +205,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 어디서 난 거예요? | — | → [lie2](#node-lie2) | 구현 완료 — 엔진 실행 | `20` |
+| 1 | 어디서 난 거예요? | — | → [lie2](#node-lie2) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `20` |
 | 2 | 이유는 안 물을게요. 잘 가요. | — | → [pity](#node-pity) | 구현 완료 — 엔진 실행 | `20` |
 
 ### node lie2
@@ -219,7 +219,7 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 당신이 묻어 줘요. 주인 곁에. | — | → [bury](#node-bury) | 구현 완료 — 엔진 실행 | `21` |
-| 2 | (반지를 받는다) | — | → [ring](#node-ring) | 구현 완료 — 엔진 실행 | `21` |
+| 2 | (반지를 받는다) | — | → [ring](#node-ring) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `21` |
 | 3 | 애들 이름이 뭐였어요? | — | → [names](#node-names) | 구현 완료 — 엔진 실행 | `21` |
 
 ### node names

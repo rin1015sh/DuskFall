@@ -144,7 +144,6 @@ flowchart TD
 
 - 대화 [lm_pim/cart](../04_Dialogue_Database/lm_pim.md#node-cart) 선택지 1 「잘 셌어.」 → [`lm_pim_told`](../10_World_State_and_Flags/flags_klmn.md#lm_pim_told) · `data/dialogues/lm_pim.json:13`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +20(맵별 배율 적용)
-- 시뮬레이션에서 켜짐: side, side_fight
 
 ### nail
 
@@ -165,7 +164,6 @@ flowchart TD
 조건: 깃발 `lm_bern_told`
 
 - 대화 [lm_bern/told](../04_Dialogue_Database/lm_bern.md#node-told) 「(손톱을 보인다) 이런 걸 옮기시죠.」 (조건 `lm_nail`) → [`lm_bern_told`](../10_World_State_and_Flags/flags_klmn.md#lm_bern_told) · `data/dialogues/lm_bern.json:13`
-- 시뮬레이션에서 켜짐: side, side_fight
 
 ### seen
 
@@ -187,7 +185,6 @@ flowchart TD
 조건: 깃발 `lm_bern_witness`
 
 - 대화 [lm_bern/witness](../04_Dialogue_Database/lm_bern.md#node-witness) 선택지 1 「고마워요.」 (조건 꺼짐(`lm_bern_witness`) 그리고 꺼짐(`lm_share`); 설득(매력) DC 13 성공) → [`lm_bern_witness`](../10_World_State_and_Flags/flags_klmn.md#lm_bern_witness) · `data/dialogues/lm_bern.json:14`
-- 시뮬레이션에서 켜짐: side, side_fight
 
 ### crowd
 

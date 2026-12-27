@@ -14,7 +14,7 @@
 | 거래 | 없음 |
 | 죽을 수 있는가 | 생물로 배치되어 공격할 수 있다(중립이면 범죄로 처리 — `scripts/rules/law.gd`). 죽으면 [`dead_gs_vesna`](../10_World_State_and_Flags/flags_def.md#dead_gs_vesna)이(가) 켜진다. |
 | 관련 퀘스트 | [마지막 단](../05_Quest_Database/sq_last_step.md)(퀘스트 단계 alone (완료), 퀘스트 단계 vesna, 퀘스트 단계 vesna_yes, 퀘스트 시작) |
-| 실행 확인 | 엔진 단위 실행 |
+| 실행 확인 | 줄거리 시뮬레이션 side, side_fight |
 
 **놓인 자리와 등장 조건**
 

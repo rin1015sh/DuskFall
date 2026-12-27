@@ -251,7 +251,7 @@ flowchart TD
 
 - 대화 [spare_anchor/iren](../04_Dialogue_Database/spare_anchor.md#node-iren) 「[이렌] 이렌. 저 빛 속에 서 줘요.」 (조건 [동행: iren]) → [`anchors_given`](../10_World_State_and_Flags/flags_abc.md#anchors_given) · `data/dialogues/spare_anchor.json:73`
 - 대화 [spare_anchor/isern](../04_Dialogue_Database/spare_anchor.md#node-isern) 「[이세른] 이세른. 저 자리를 맡아 줘요.」 (조건 [동행: isern]) → [`anchors_given`](../10_World_State_and_Flags/flags_abc.md#anchors_given) · `data/dialogues/spare_anchor.json:96`
-- 시뮬레이션에서 켜짐: leave, x_rite, x_walk
+- 시뮬레이션에서 켜짐: x_rite, x_walk
 
 ### no_spare
 
@@ -262,7 +262,7 @@ flowchart TD
 조건: 깃발 `anchors_left`
 
 - 대화 [spare_anchor/none](../04_Dialogue_Database/spare_anchor.md#node-none) 「하나도 안 줘. 다들 뛰어!」 → [`anchors_left`](../10_World_State_and_Flags/flags_abc.md#anchors_left) · `data/dialogues/spare_anchor.json:115`
-- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, min, min_fight, seat, side, side_fight, solo, talk, x_erase
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase
 
 ### yielded
 

@@ -8,7 +8,7 @@
 | 맵 | [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) |
 | 태도 | indifferent |
 | 규모 | 노드 7 · 선택지 8(조건 2, 판정 2) · 끝 5 |
-| 실행 확인 | 엔진에서 선택지 8/8 실행, 줄거리 시뮬레이션이 노드 0/7 방문 |
+| 실행 확인 | 엔진에서 선택지 8/8 실행, 줄거리 시뮬레이션이 노드 3/7 방문 |
 | 원본 | `data/dialogues/tc_gaoler.json` |
 | 기획 메모(원본 note_ko) | 초소 지하 감방 복도 — 의자에서 조는 간수. 깨우면 둘러대거나(기만), 도로 재우거나, 싸운다. 열쇠는 허리춤에 있다(소매치기 pockets.json tc_gaoler). 술과 주사위 내기는 minigames(high_eye). |
 
@@ -72,10 +72,10 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 그래, 교대다. 열쇠 주고 올라가서 자. | 🎲 기만(매력) DC 12 | 성공 → [fooled](#node-fooled)<br>실패 → [unsure](#node-unsure) | 구현 완료 — 엔진 실행 | `10` |
+| 1 | 그래, 교대다. 열쇠 주고 올라가서 자. | 🎲 기만(매력) DC 12 | 성공 → [fooled](#node-fooled)<br>실패 → [unsure](#node-unsure) | 구현 완료 — 줄거리 시뮬레이션(alt, black, king, leave, seat, solo, talk, x_rite, x_walk)* · 엔진 실행 | `10` |
 | 2 | (목소리를 낮추고 자장가처럼 중얼거린다) 아직 한참 남았어. 더 자. | 🎲 공연(매력) DC 10 | 성공 → [asleep](#node-asleep)<br>실패 → [unsure](#node-unsure) | 구현 완료 — 엔진 실행 | `10` |
 | 3 | (의자 밑의 주사위를 집는다) 한 판 할까? 열쇠 걸고. | 꺼짐(`tc_gaoler_ring`) | → [dice](#node-dice) | 구현 완료 — 엔진 실행 | `10` |
-| 4 | 시끄럽게 굴면 다친다. 열쇠 내놔. | — | → [fight](#node-fight) | 구현 완료 — 엔진 실행 | `10` |
+| 4 | 시끄럽게 굴면 다친다. 열쇠 내놔. | — | → [fight](#node-fight) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, x_erase) · 엔진 실행 | `10` |
 | 5 | (조용히 뒤로 물러난다) | — | → [asleep](#node-asleep) | 구현 완료 — 엔진 실행 | `10` |
 
 ### node unsure

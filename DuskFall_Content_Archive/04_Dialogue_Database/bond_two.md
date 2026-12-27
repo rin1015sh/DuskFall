@@ -8,7 +8,7 @@
 | 맵 | 맵과 무관 |
 | 태도 | indifferent |
 | 규모 | 노드 11 · 선택지 19(조건 16, 판정 0) · 끝 9 |
-| 실행 확인 | 엔진에서 선택지 19/19 실행, 줄거리 시뮬레이션이 노드 0/11 방문 |
+| 실행 확인 | 엔진에서 선택지 19/19 실행, 줄거리 시뮬레이션이 노드 3/11 방문 |
 | 원본 | `data/dialogues/bond_two.json` |
 | 기획 메모(원본 note_ko) | 두 사람과 깊어지면 둘 다 묻는다. 고르거나, 모두 놓거나. |
 
@@ -91,7 +91,7 @@ flowchart TD
 | 6 | 이렌, 당신이에요. | [love: iren] 그리고 [here: iren] | → [with_iren](#node-with_iren) | 구현 완료 — 엔진 실행 | `10` |
 | 7 | 사이라, 당신이에요. | [love: sayra] 그리고 [here: sayra] | → [with_sayra](#node-with_sayra) | 구현 완료 — 엔진 실행 | `10` |
 | 8 | 오르소, 당신이에요. | [love: orso] 그리고 [here: orso] | → [with_orso](#node-with_orso) | 구현 완료 — 엔진 실행 | `10` |
-| 9 | 둘 다 놓치기 싫었어요. 미안해요. | — | → [both](#node-both) | 구현 완료 — 엔진 실행 | `10` |
+| 9 | 둘 다 놓치기 싫었어요. 미안해요. | — | → [both](#node-both) | 구현 완료 — 줄거리 시뮬레이션(x_rite) · 엔진 실행 | `10` |
 | 10 | …아무도 고를 수 없어요. 혼자 있을게요. | — | → [none](#node-none) | 구현 완료 — 엔진 실행 | `10` |
 
 ### node both
@@ -105,7 +105,7 @@ flowchart TD
 | 1 | 토르방, 당신이에요. | [love: torvan] 그리고 [here: torvan] | → [with_torvan](#node-with_torvan) | 구현 완료 — 엔진 실행 | `11` |
 | 2 | 티스, 당신이에요. | [love: tis] 그리고 [here: tis] | → [with_tis](#node-with_tis) | 구현 완료 — 엔진 실행 | `11` |
 | 3 | 이세른, 당신이에요. | [love: isern] 그리고 [here: isern] | → [with_isern](#node-with_isern) | 구현 완료 — 엔진 실행 | `11` |
-| 4 | 브루나, 당신이에요. | [love: bruna] 그리고 [here: bruna] | → [with_bruna](#node-with_bruna) | 구현 완료 — 엔진 실행 | `11` |
+| 4 | 브루나, 당신이에요. | [love: bruna] 그리고 [here: bruna] | → [with_bruna](#node-with_bruna) | 구현 완료 — 줄거리 시뮬레이션(x_rite) · 엔진 실행 | `11` |
 | 5 | 레오닉, 당신이에요. | [love: leonic] 그리고 [here: leonic] | → [with_leonic](#node-with_leonic) | 구현 완료 — 엔진 실행 | `11` |
 | 6 | 이렌, 당신이에요. | [love: iren] 그리고 [here: iren] | → [with_iren](#node-with_iren) | 구현 완료 — 엔진 실행 | `11` |
 | 7 | 사이라, 당신이에요. | [love: sayra] 그리고 [here: sayra] | → [with_sayra](#node-with_sayra) | 구현 완료 — 엔진 실행 | `11` |

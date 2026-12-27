@@ -137,6 +137,7 @@ flowchart TD
 - 대화 [sq_haslow/soft](../04_Dialogue_Database/sq_haslow.md#node-soft) 「문이 빨가면 아이도 잘 찾을 거예요. 아이한테도 길이니까.」 (설득(매력) DC 15 성공) → [`lc_a`](../10_World_State_and_Flags/flags_klmn.md#lc_a) · `data/dialogues/sq_haslow.json:17`
 - 대화 [sq_haslow/soft2](../04_Dialogue_Database/sq_haslow.md#node-soft2) 「저도 몰라요. 직접 보러 가요.」 → [`lc_a`](../10_World_State_and_Flags/flags_klmn.md#lc_a) · `data/dialogues/sq_haslow.json:18`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +40(맵별 배율 적용); 경험치 +80(맵별 배율 적용)
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### b
 
@@ -154,6 +155,7 @@ flowchart TD
 - 대화 [sq_feren/story](../04_Dialogue_Database/sq_feren.md#node-story) 「흰 아침이었대요. 새가 스무 마리쯤, 빵 냄새가 나는.」 (조건 [소지품: odette_ring] 그리고 (`rw_told` 또는 `bx_opened`)) → [`lc_b`](../10_World_State_and_Flags/flags_klmn.md#lc_b) · `data/dialogues/sq_feren.json:20`
 - 대화 [sq_feren/dont](../04_Dialogue_Database/sq_feren.md#node-dont) 「기다리지 말래요.」 (조건 [소지품: odette_ring] 그리고 `rw_own`) → [`lc_b`](../10_World_State_and_Flags/flags_klmn.md#lc_b) · `data/dialogues/sq_feren.json:21`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +100(맵별 배율 적용); 경험치 +150(맵별 배율 적용); 경험치 +60(맵별 배율 적용)
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### c
 
@@ -168,6 +170,7 @@ flowchart TD
 - 대화 [sq_corbin/sing](../04_Dialogue_Database/sq_corbin.md#node-sing) 「(류트를 바로 놓고 첫 소절을 뜯는다)」 (공연(매력) DC 13 성공) → [`lc_c`](../10_World_State_and_Flags/flags_klmn.md#lc_c) · `data/dialogues/sq_corbin.json:16`
 - 대화 [sq_corbin/line](../04_Dialogue_Database/sq_corbin.md#node-line) 「끝은 이렇게 하면 어때요. '일어나면 내가 있을게.'」 (설득(매력) DC 14 성공) → [`lc_c`](../10_World_State_and_Flags/flags_klmn.md#lc_c) · `data/dialogues/sq_corbin.json:17`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +100(맵별 배율 적용); 경험치 +60(맵별 배율 적용)
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### d
 
@@ -180,6 +183,7 @@ flowchart TD
 - 대화 [sq_gatekeeper/lived](../04_Dialogue_Database/sq_gatekeeper.md#node-lived) 「그럼 그 마흔 명은 살았네요. 당신이 문을 닫아서.」 → [`lc_d`](../10_World_State_and_Flags/flags_klmn.md#lc_d) · `data/dialogues/sq_gatekeeper.json:13`
 - 대화 [sq_gatekeeper/book](../04_Dialogue_Database/sq_gatekeeper.md#node-book) 「여관 숙박부에 당신 이야기가 있어요.」 (조건 (`lc_hint_gate` 또는 `lc_book`)) → [`lc_d`](../10_World_State_and_Flags/flags_klmn.md#lc_d) · `data/dialogues/sq_gatekeeper.json:15`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +120(맵별 배율 적용); 경험치 +80(맵별 배율 적용)
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### done — 완료
 

@@ -113,6 +113,7 @@ flowchart TD
 조건: 깃발 `ma_eben_met`
 
 - 대화 [ma_eben/greet](../04_Dialogue_Database/ma_eben.md#node-greet) → [`ma_eben_met`](../10_World_State_and_Flags/flags_klmn.md#ma_eben_met) · `data/dialogues/ma_eben.json:10`
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ### fire
 
@@ -124,6 +125,7 @@ flowchart TD
 
 - [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_fire_a` (조건 `dead_ma_fire_a`; 맵 변화 연결(ma_brothers 2개 모두)) → [`ma_fire_done`](../10_World_State_and_Flags/flags_klmn.md#ma_fire_done) · `data/maps/memory_arena.json:577`
 - [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_fire_b` (조건 `dead_ma_fire_b`; 맵 변화 연결(ma_brothers 2개 모두)) → [`ma_fire_done`](../10_World_State_and_Flags/flags_klmn.md#ma_fire_done) · `data/maps/memory_arena.json:578`
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ### white
 
@@ -134,6 +136,7 @@ flowchart TD
 조건: 깃발 `dead_ma_white`
 
 - [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [긴 겨울](../03_NPC_Database/ma_white.md)(`ma_white`) (조건 `ma_call_white` 그리고 꺼짐(`dead_ma_white`); `ma_white` 죽음) → [`dead_ma_white`](../10_World_State_and_Flags/flags_def.md#dead_ma_white) · `data/maps/memory_arena.json:85`
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ### black
 
@@ -144,6 +147,7 @@ flowchart TD
 조건: 깃발 `dead_ma_black`
 
 - [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [늪의 어머니](../03_NPC_Database/ma_black.md)(`ma_black`) (조건 `ma_call_black` 그리고 꺼짐(`dead_ma_black`); `ma_black` 죽음) → [`dead_ma_black`](../10_World_State_and_Flags/flags_def.md#dead_ma_black) · `data/maps/memory_arena.json:95`
+- 시뮬레이션에서 켜짐: side, side_fight
 
 ### green
 

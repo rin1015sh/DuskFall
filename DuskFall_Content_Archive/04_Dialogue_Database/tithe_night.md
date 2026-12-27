@@ -8,7 +8,7 @@
 | 맵 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 | 태도 | indifferent |
 | 규모 | 노드 18 · 선택지 30(조건 9, 판정 6) · 끝 5 |
-| 실행 확인 | 엔진에서 선택지 30/30 실행, 줄거리 시뮬레이션이 노드 8/18 방문 |
+| 실행 확인 | 엔진에서 선택지 30/30 실행, 줄거리 시뮬레이션이 노드 9/18 방문 |
 | 원본 | `data/dialogues/tithe_night.json` |
 | 기획 메모(원본 note_ko) | [1-18] 헌납의 밤 — 1막 큰 갈림길(B1-1). 오드릭 바르탄. 구함(act1_refugees_saved)·넘김(act1_refugees_given)·협박(act1_odric_blackmailed). 레오닉 동행 시 평화 해결 갈래. 동행하지 않아도 레오닉이 스스로 나온다(leonic_comes). 그림자를 말하면 줄은 풀리지만 마음을 잃는다(leonic_secret_told). |
 
@@ -196,10 +196,10 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지키는 걸로요. | 🎲 설득(매력) DC 18 | 성공 → [stand_down](#node-stand_down)<br>실패 → [fight](#node-fight)<br>실패 대답: 「[stern]창으로 막아지는 저녁이었으면 벌써 막았소. 저 손에 무기를 들려 주면 [b]일흔을 잃고, 일 년도 잃소.[/b] 그런 셈은 하지 않소. 경비대![/stern]」 오드릭이 뒤로 물러서며 덧붙입니다. 「줄은 다치지 않게 하시오. 일흔에서 하나라도 축나면 셈이 어긋나오.」 | 구현 완료 — 줄거리 시뮬레이션(alt, fight, king, min, seat, side, solo, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `41` |
+| 1 | 칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지키는 걸로요. | 🎲 설득(매력) DC 18 | 성공 → [stand_down](#node-stand_down)<br>실패 → [fight](#node-fight)<br>실패 대답: 「[stern]창으로 막아지는 저녁이었으면 벌써 막았소. 저 손에 무기를 들려 주면 [b]일흔을 잃고, 일 년도 잃소.[/b] 그런 셈은 하지 않소. 경비대![/stern]」 오드릭이 뒤로 물러서며 덧붙입니다. 「줄은 다치지 않게 하시오. 일흔에서 하나라도 축나면 셈이 어긋나오.」 | 구현 완료 — 줄거리 시뮬레이션(alt, fight, king, min, seat, side, solo, talk, x_erase, x_walk)* · 엔진 실행 | `41` |
 | 2 | 그 장부, 지금 내 손에 있어. 올해 헌납은 없어. | `tithe_ledger_found`<br>🎲 위협(매력) DC 14 | 성공 → [blackmail](#node-blackmail)<br>실패 → [fight](#node-fight)<br>실패 대답: 「[angry]당신 손에 있다. 그러면 [b]거기서 거두면[/b] 되는 일이군. 장부는 이 뜰을 나가지 못하오. 경비대![/angry]」 오드릭이 뒤로 물러서며 덧붙입니다. 「줄은 다치지 않게 하시오. 일흔에서 하나라도 축나면 셈이 어긋나오.」 | 구현 완료 — 줄거리 시뮬레이션(black, fight, x_erase)* · 엔진 실행 | `42` |
 | 3 | 손을 보탤게요. 값부터 듣고요. | — | → [help](#node-help) | 구현 완료 — 줄거리 시뮬레이션(alt, fight, king, seat, solo, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `43` |
-| 4 | 따님 그림자가 반 박자 늦더라고요. 이 사람들 앞에서 이유를 말해 볼까요? | `leonic_pact_glimpsed` 그리고 꺼짐([동행: leonic]) 그리고 꺼짐(`leonic_recruited`) | → [told_shadow](#node-told_shadow) | 구현 완료 — 엔진 실행 | `44` |
+| 4 | 따님 그림자가 반 박자 늦더라고요. 이 사람들 앞에서 이유를 말해 볼까요? | `leonic_pact_glimpsed` 그리고 꺼짐([동행: leonic]) 그리고 꺼짐(`leonic_recruited`) | → [told_shadow](#node-told_shadow) | 구현 완료 — 줄거리 시뮬레이션(x_rite) · 엔진 실행 | `44` |
 | 5 | 장부는 덮어. 칼로 하자. | — | → [fight](#node-fight) | 구현 완료 — 줄거리 시뮬레이션(fight, x_erase)* · 엔진 실행 | `45` |
 | 6 | 셈을 하셨다니 하나만 물을게요. 저 줄에 선 사람, 이름 하나만 대 보세요. | ([직업: paladin] 또는 [직업: cleric] 또는 [배경: noble]) 그리고 꺼짐(`tl_names_said`)<br>🎲 종교(지능) DC 14 | 성공 → [tl_names](#node-tl_names)<br>실패 → [help](#node-help)<br>실패 대답: 「[slow]이름을 알면 셈을 못 하오.[/slow] 그래서 이름은 이렌 경이 알고, 셈은 내가 하오.」 막힘없이 나온 대답입니다. 「당신들에게 사려는 건 발이오. 호송대와 함께 경계까지 가 주면 금화 이백, 그리고 이 영지의 친구라는 이름을 드리겠소.」 | 구현 완료 — 줄거리 시뮬레이션(alt, fight, king, seat, solo, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `46` |
 | 7 | 저도 서명한 적 있어요. 적힌 값이 다인 계약은 없더라고요. 뒷면은 읽어 봤어요? | [직업: warlock] 그리고 꺼짐(`tl_signed_said`) | → [tl_signed](#node-tl_signed) | 구현 완료 — 엔진 실행 | `47` |
@@ -215,7 +215,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 줄을 풀어요. 그럼 입 다물게요. | — | → [stand_down](#node-stand_down) | 구현 완료 — 엔진 실행 | `51` |
+| 1 | 줄을 풀어요. 그럼 입 다물게요. | — | → [stand_down](#node-stand_down) | 구현 완료 — 줄거리 시뮬레이션(x_rite) · 엔진 실행 | `51` |
 | 2 | …아니에요. 못 들은 걸로 해요. | — | → [decide](#node-decide) | 구현 완료 — 엔진 실행 | `52` |
 
 ### node help
