@@ -59,6 +59,11 @@ static func setters() -> Dictionary:
 	for kind: String in ["dialogue", "map", "encounter", "cutscene"]:
 		for e: Dictionary in RulesDB.entries(kind):
 			_collect(e, out)
+	for g: Dictionary in RulesDB.entries("gate_day"):  # 문을 닫은 날: 내보낸 사람마다 하나(gate_day.gd finish)
+		out["gate_day_done"] = true
+		out["gate_day_tried"] = true
+		for p: Dictionary in g["people"]:
+			out["gd_out_" + str(p["id"])] = true
 	return out
 
 

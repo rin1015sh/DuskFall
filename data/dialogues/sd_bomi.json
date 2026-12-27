@@ -1,0 +1,143 @@
+{
+ "schema": "dialogue_v1",
+ "id": "sd_bomi",
+ "note_ko": "팔아 버린 하루 — 빚꾼 카야의 딸. 어제의 나에게 고맙다고 한다",
+ "speaker": {
+  "ko": "보미",
+  "en": "Bomi"
+ },
+ "attitude": "friendly",
+ "start": "greet",
+ "source": "original",
+ "starts": [
+  {
+   "requires": [
+    "sd_given_kaya"
+   ],
+   "node": "happy"
+  },
+  {
+   "requires": [
+    "sd_given_guild|sd_given_harl"
+   ],
+   "node": "cold"
+  },
+  {
+   "requires": [
+    "sd_bottle"
+   ],
+   "node": "bottle"
+  },
+  {
+   "requires": [
+    "sd_c_bomi"
+   ],
+   "node": "wait"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "「어제 그 목마!」 아이가 손을 흔들며 뛰어오다가 당신 얼굴을 보고 멈춥니다. 「…왜 모르는 척해요? 어제 우리 엄마 업어다 등 밑에 놔줬잖아요. 나는 목에 태우고.」",
+    "en": "\"You gave me a ride yesterday!\" The girl runs up waving, sees your face, and stops. \"...Why are you acting like you don't know me? You carried my mom to the lamp. I was on your shoulders.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "미안. 어제 일이 기억 안 나.",
+      "en": "I'm sorry. I don't remember yesterday."
+     },
+     "goto": "sold"
+    }
+   ]
+  },
+  {
+   "id": "sold",
+   "text": {
+    "ko": "「하루 팔았구나.」 아이는 놀라지 않습니다. 「괜찮아요. 어제 그랬어요. 내일 모른 척해도 화내지 말라고. 그리고 문패에 '[b]집에 없음[/b]'이라고 써 줬어요.」 아이 뒤에서 여자 하나가 눈을 반쯤 감은 채 서 있습니다.",
+    "en": "\"Oh. You sold it.\" She isn't surprised. \"It's all right. You told me yesterday not to be cross if you didn't know me. And you wrote '[b]NOT HOME[/b]' on our door.\" Behind her, a woman stands with her eyes half closed."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "sd_c_bomi"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "wait",
+   "text": {
+    "ko": "보미가 어머니의 손가락을 하나씩 펴 주고 있습니다. 「오늘은 눈꺼풀이 조금 움직였어요. 어제보다요. 아마도.」",
+    "en": "Bomi is straightening her mother's fingers, one at a time. \"Her eyelids moved a little today. More than yesterday. I think.\""
+   },
+   "end": true
+  },
+  {
+   "id": "bottle",
+   "text": {
+    "ko": "아이가 당신 손의 병을 봅니다. 종이에 적힌 이름을 소리 내어 읽습니다. 「…카야. 우리 엄마 거예요.」",
+    "en": "The girl looks at the bottle in your hand and reads the label out loud. \"...Kaya. That's my mom's.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(병을 준다)",
+      "en": "(Give her the bottle.)"
+     },
+     "goto": "give"
+    },
+    {
+     "text": {
+      "ko": "(병을 도로 넣는다)",
+      "en": "(Put it away.)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "give",
+   "text": {
+    "ko": "아이가 두 손으로 병을 기울입니다. 한 알도 흘리지 않습니다. 여자의 가슴이 천천히 올라갔다가 내려옵니다. 카야: 「…보미야. 머리 누가 묶어 줬어?」 보미: 「어제 이 사람이요. 되게 못 묶어요.」",
+    "en": "The girl tips the bottle with both hands and doesn't spill a grain. The woman's chest slowly rises, and falls. Kaya: \"...Bomi. Who did your hair?\" Bomi: \"They did, yesterday. They're really bad at it.\""
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "sd_given_kaya"
+    },
+    {
+     "type": "set_flag",
+     "flag": "sd_done"
+    },
+    {
+     "type": "xp",
+     "add": 200
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "happy",
+   "text": {
+    "ko": "보미가 손가락을 꼽습니다. 「하루치니까 다 말하려면 빨리 해야 돼요. 서른두 개 적어 놨어요. 지금 아홉 개째.」 카야가 아이의 머리를 풀어 다시 묶습니다.",
+    "en": "Bomi is counting on her fingers. \"It's only a day's worth, so I have to talk fast. I wrote down thirty-two things. I'm on nine.\" Kaya undoes the girl's hair and ties it again."
+   },
+   "end": true
+  },
+  {
+   "id": "cold",
+   "text": {
+    "ko": "보미가 어머니 앞을 막아섭니다. 「[sad]어제 그 사람은 안 이랬어요.[/sad]」",
+    "en": "Bomi steps in front of her mother. \"[sad]You weren't like this yesterday.[/sad]\""
+   },
+   "end": true
+  }
+ ]
+}

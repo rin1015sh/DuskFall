@@ -1,0 +1,91 @@
+{
+ "schema": "dialogue_v1",
+ "id": "gd_jon",
+ "note_ko": "문을 닫은 날에 먼저 나간 사람 — 혼자서도 나갈 수 있었다고 원망한다",
+ "speaker": {
+  "ko": "대장장이 욘",
+  "en": "Jon the Smith"
+ },
+ "attitude": "friendly",
+ "start": "greet",
+ "source": "original",
+ "starts": [
+  {
+   "requires": [
+    "torvan_in_party"
+   ],
+   "node": "torvan"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "대장장이가 말굽을 두드리다가 멈춥니다. 「일곱째 관문? 난 제일 빨랐소. 스무 살이었고. 혼자 뛰어도 나갔을 거요.」 다시 망치질을 합니다. 「그런데 하사가 날 잡아 던졌지.」",
+    "en": "A smith stops hammering a horseshoe. \"The Seventh Gate? I was the fastest one there. Twenty years old. I'd have made it on my own.\" He goes back to hammering. \"But the sergeant grabbed me and threw me.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "그래서 화가 나요?",
+      "en": "And that makes you angry?"
+     },
+     "goto": "angry"
+    },
+    {
+     "text": {
+      "ko": "(인사한다)",
+      "en": "(Say goodbye.)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "angry",
+   "text": {
+    "ko": "「그 손으로 딴 사람을 잡았으면 둘이 나갔소. 그게 다요.」 말굽은 이미 식었는데 욘은 계속 두드립니다.",
+    "en": "\"If he'd used that hand on someone else, two of us would've got out. That's all.\" The horseshoe's gone cold. Jon keeps hammering."
+   },
+   "end": true
+  },
+  {
+   "id": "torvan",
+   "text": {
+    "ko": "욘이 망치를 내려놓습니다. 욘: 「당신이군.」 토르방: 「그래.」 욘: 「[angry]난 혼자서도 나갔어. 왜 나였소? 왜 그 손을 나한테 썼냐고.[/angry]」",
+    "en": "Jon puts down his hammer. Jon: \"It's you.\" Torvan: \"It is.\" Jon: \"[angry]I'd have made it alone. Why me? Why waste that hand on me?[/angry]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(토르방이 대답하게 둔다)",
+      "en": "(Let Torvan answer.)"
+     },
+     "goto": "torvan2"
+    },
+    {
+     "text": {
+      "ko": "그때는 아무도 몰랐잖아요.",
+      "en": "Nobody could have known that then."
+     },
+     "goto": "torvan3"
+    }
+   ]
+  },
+  {
+   "id": "torvan2",
+   "text": {
+    "ko": "토르방: 「잘못 골랐다.」 욘이 다음 말을 기다립니다. 토르방은 더 말하지 않습니다. 욘이 식은 말굽을 화덕에 도로 넣습니다. 욘: 「…끈 줘 보쇼. 버클이 다 닳았네.」",
+    "en": "Torvan: \"I chose wrong.\" Jon waits for more. There isn't any. He puts the cold horseshoe back in the fire. Jon: \"...Give me that strap. Your buckle's worn through.\""
+   },
+   "end": true
+  },
+  {
+   "id": "torvan3",
+   "text": {
+    "ko": "욘: 「당신한테 안 물었소.」 토르방이 고개를 젓습니다. 토르방: 「나는 알았어야 했다. 문지기니까.」 욘은 대꾸 없이 망치를 듭니다.",
+    "en": "Jon: \"I wasn't asking you.\" Torvan shakes his head. Torvan: \"I should have known. It was my gate.\" Jon picks up his hammer and says nothing."
+   },
+   "end": true
+  }
+ ]
+}

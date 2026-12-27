@@ -334,3 +334,16 @@
 | `vesperon_fight` | 왕과 싸움이 시작됨 | `vesperon_last` fight | 거울 레버 |
 
 `calledan_open`은 없앴다 — 성문은 `knows_wick`으로 열린다.
+
+## 문을 닫은 날·팔아 버린 하루 (2026-12-27)
+
+| 깃발 | 켜는 곳 | 보는 곳 |
+| --- | --- | --- |
+| `gate_day_done` | gate_day.gd finish | 관문 광장의 굳은 사람·살펴보기 |
+| `gate_day_tried` | 리네에게 달려감 | `torvan_gate_day` 시작 |
+| `gd_out_<mira·osk·ruo·jon·nella·dell·teo>` | 먼저 내보냄 | 칼레단·하루장터·호박 평원의 그 사람, 광장에는 없음 |
+| `gd_teo_gift` | 테오의 병을 받음 | `gd_teo` |
+| `sd_sold`·`sd_note` | 벨로에게 하루를 팖·쪽지를 봄 | 장마당 인물, 일지 |
+| `sd_c_<bomi·harl·vello·ama>` | 증언 | 빈 쪽방 벽의 셈 |
+| `sd_bottle` → `sd_given_<kaya·harl·guild>`·`sd_done` | 병을 찾음 → 줌 | 카야가 깨어남, 보미·하를의 말, 일지 |
+| `sd_harl_paid`·`sd_sorry` | 하를에게 모랫값·사과 | `sd_harl` |

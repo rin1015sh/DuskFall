@@ -1287,7 +1287,9 @@
   },
   {"id": "vartan_after_entry", "cell": [8, 70]},
   {"id": "frozen_entry", "cell": [130, 5]},
-  {"id": "stair_entry", "cell": [80, 134]}
+  {"id": "stair_entry", "cell": [80, 134]},
+  {"id": "gd_jon", "cell": [149, 130], "monster": "commoner", "team": "neutral", "faction": "gate_out", "facing": [1, 0], "name": {"ko": "대장장이 욘", "en": "Jon the Smith"}, "dialogue": "gd_jon", "when": ["gd_out_jon"], "look": {"skin": "#b88860", "hair": "#2e241c", "tunic": "#3a3a40", "hair_style": "hair_short", "weapon": "", "beard": "beard_short"}},
+  {"id": "gd_ruo", "cell": [151, 134], "monster": "commoner", "team": "neutral", "faction": "gate_out", "facing": [1, 0], "name": {"ko": "루오", "en": "Ruo"}, "dialogue": "gd_ruo", "when": ["gd_out_ruo"], "look": {"skin": "#d0a888", "hair": "#3a2a1e", "tunic": "#5a6a50", "hair_style": "hair_messy", "weapon": ""}}
  ],
  "waypoints": [
   {"id": "border_inside", "cell": [10, 72], "name": {"ko": "경계 안쪽", "en": "Inside the Border"}},

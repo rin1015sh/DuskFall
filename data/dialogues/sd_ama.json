@@ -1,0 +1,74 @@
+{
+ "schema": "dialogue_v1",
+ "id": "sd_ama",
+ "note_ko": "팔아 버린 하루 — 어제의 내가 밥을 먹고 간 집",
+ "speaker": {
+  "ko": "밥집 주인",
+  "en": "Eating House Keeper"
+ },
+ "attitude": "friendly",
+ "start": "greet",
+ "source": "original",
+ "starts": [
+  {
+   "requires": [
+    "sd_c_ama"
+   ],
+   "node": "after"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "앞치마를 두른 여자가 국자로 당신을 가리킵니다. 「국밥 세 그릇. 어제 저녁. 은화 아홉 닢인데, 넌 '내일의 나한테 받으라'고 하더라.」",
+    "en": "A woman in an apron points her ladle at you. \"Three bowls of soup. Last night. Nine silver, and you said, 'Get it from me tomorrow.'\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(금화 한 닢을 준다)",
+      "en": "(Give her a gold coin.)"
+     },
+     "goto": "tell",
+     "cost_gold": 1,
+     "effects": [
+      {
+       "type": "gold",
+       "add": -1
+      }
+     ]
+    },
+    {
+     "text": {
+      "ko": "어제 제가 또 뭐랬어요?",
+      "en": "What else did I say?"
+     },
+     "goto": "tell"
+    }
+   ]
+  },
+  {
+   "id": "tell",
+   "text": {
+    "ko": "「아무 말도 안 했지. 옆자리에서 우르사랑 덴이 [b]한 병씩[/b] 뺏겼다고 우는데, 넌 벽만 보고 먹더라.」 여자가 국자를 텁니다. 「그러더니 분필을 빌려 달래. 골목 끝 [b]빈 쪽방[/b]이 비었느냐고도 묻고.」",
+    "en": "\"Not a word. Ursa and Den were at the next table, crying that they'd lost [b]a bottle each[/b], and you ate and stared at the wall.\" She shakes out the ladle. \"Then you asked to borrow some chalk. And whether that [b]empty room[/b] down the alley was still empty.\""
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "sd_c_ama"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "after",
+   "text": {
+    "ko": "「분필은 돌려줘. 외상판에 써야 돼.」",
+    "en": "\"I want that chalk back. I need it for the tabs.\""
+   },
+   "end": true
+  }
+ ]
+}

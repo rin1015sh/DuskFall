@@ -3854,7 +3854,10 @@
    "dialogue": "calledan_house_asks",
    "when": ["house_seized", "!house_orders_given", "!square_blocked"]
   },
-  {"id": "library_entry", "cell": [106, 15]}
+  {"id": "library_entry", "cell": [106, 15]},
+  {"id": "gd_mira", "cell": [34, 121], "monster": "commoner", "team": "neutral", "faction": "gate_out", "facing": [-1, 0], "name": {"ko": "미라", "en": "Mira"}, "dialogue": "gd_mira", "when": ["gd_out_mira"], "look": {"skin": "#d8b090", "hair": "#6a5a50", "tunic": "#5a5a6a", "hair_style": "hair_bun", "weapon": ""}},
+  {"id": "gd_osk", "cell": [22, 125], "monster": "commoner", "team": "neutral", "faction": "gate_out", "facing": [1, 0], "name": {"ko": "오스크의 손녀", "en": "Osk's Granddaughter"}, "dialogue": "gd_osk", "when": ["gd_out_osk"], "look": {"skin": "#c89878", "hair": "#5a3a24", "tunic": "#4a5a72", "hair_style": "hair_long", "weapon": ""}},
+  {"id": "gd_teo", "cell": [36, 126], "monster": "commoner", "team": "neutral", "faction": "gate_out", "facing": [-1, 0], "name": {"ko": "테오", "en": "Teo"}, "dialogue": "gd_teo", "when": ["gd_out_teo"], "look": {"skin": "#c09070", "hair": "#a09a90", "tunic": "#4a3a34", "hair_style": "hair_short", "weapon": "", "beard": "beard_short"}}
  ],
  "figures": [
   {"id": "march_fig_1", "cell": [68, 63], "look": {"skin": "#d8b090", "hair": "#d8d4c8", "tunic": "#2e2a34", "outfit_parts": ["shawl"]}, "facing": [0, -1], "pose": ["idle", 0.0], "amber": false, "tool": "lantern", "dialogue": "st_last_march_square", "when": ["march_lamp_1"]},
@@ -4002,7 +4005,8 @@
    "pose": ["idle", 0.0],
    "amber": false,
    "when": ["!leonic_opened_land", "!lamplighter_remembers"]
-  }
+  },
+  {"id": "gd_toby", "cell": [33, 121], "look": {"skin": "#d8b090", "hair": "#5a3a24", "hair_style": "hair_messy", "tunic": "#6a5a3a", "weapon": ""}, "facing": [1, 0], "pose": ["idle", 0.0], "amber": false, "size": 0.96, "dialogue": "gd_mira", "when": ["gd_out_mira"]}
  ],
  "marches": [
   {"zone": "festival_street", "faction": "last_march", "path": [[30, 108], [30, 103], [31, 102], [31, 64]], "per_round": 8, "set": ["fest_march_done"], "lamp_flag": "march_lamp", "rise": {"monster": "amber_wraith", "count": {"normal": 1, "hard": 1}, "times": {"normal": 4, "hard": 6}, "most": 7, "cells": [[26, 66], [27, 70], [25, 74], [27, 78], [25, 82], [28, 86], [26, 90], [28, 64]], "text": {"ko": "굳은 인파 속에서 망령이 또 일어섭니다", "en": "Another wraith gets up out of the frozen crowd"}}, "sign": {"ko": "등을 든 여섯 사람이 걷기 시작합니다. 앞길을 열어 주세요", "en": "Six people carrying lanterns begin to walk. Clear the road ahead of them"}, "blocked": {"ko": "길이 막혀 행렬이 멈췄습니다", "en": "Something is in the road. The procession has stopped"}, "arrive": {"ko": "등 하나가 거리를 빠져나갔습니다", "en": "A lantern has left the street"}, "text": {"ko": "마지막 등이 모퉁이를 돌자, 망령들이 제자리에서 굳습니다", "en": "The last lantern turns the corner, and the wraiths go still where they stand"}, "lost": {"ko": "거리에 켜진 등이 없습니다", "en": "There isn't a lantern left alight in the street"}}

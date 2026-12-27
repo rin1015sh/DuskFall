@@ -1,0 +1,53 @@
+{
+ "$comment": "문을 닫은 날(scripts/rules/gate_day.gd)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["schema", "gate_days"],
+ "properties": {
+  "schema": {"const": "gate_day_v1"},
+  "note_ko": {"type": "string"},
+  "gate_days": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "turns", "teller", "after", "people", "child", "source", "title", "intro", "end"],
+    "properties": {
+     "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+     "turns": {"type": "integer", "minimum": 2},
+     "teller": {"type": "string"},
+     "after": {"type": "string"},
+     "source": {"enum": ["SRD 5.2.1", "original"]},
+     "title": {"$ref": "#/$defs/text"},
+     "sub": {"$ref": "#/$defs/text"},
+     "hero": {"type": "object"},
+     "order": {"type": "object"},
+     "extras": {"type": "array", "items": {"type": "object"}},
+     "intro": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+     "end": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+     "people": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/person"}},
+     "child": {"$ref": "#/$defs/person"}
+    }
+   }
+  }
+ },
+ "$defs": {
+  "text": {"type": "object", "additionalProperties": false, "required": ["ko", "en"], "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}},
+  "person": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["id", "cell", "look", "name", "see"],
+   "properties": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "cost": {"type": "integer", "minimum": 1, "maximum": 2},
+    "seen": {"type": "integer"},
+    "size": {"type": "number"},
+    "cell": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer"}},
+    "look": {"type": "object"},
+    "name": {"$ref": "#/$defs/text"},
+    "see": {"$ref": "#/$defs/text"},
+    "go": {"$ref": "#/$defs/text"}
+   }
+  }
+ }
+}

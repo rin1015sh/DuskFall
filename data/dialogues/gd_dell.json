@@ -1,0 +1,82 @@
+{
+ "schema": "dialogue_v1",
+ "id": "gd_dell",
+ "note_ko": "문을 닫은 날에 먼저 나간 사람 — 편지 서른네 통",
+ "speaker": {
+  "ko": "우편꾼 델",
+  "en": "Dell the Postman"
+ },
+ "attitude": "friendly",
+ "start": "greet",
+ "source": "original",
+ "starts": [
+  {
+   "requires": [
+    "torvan_in_party"
+   ],
+   "node": "torvan"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "남자의 편지 자루는 한쪽 귀퉁이가 뜯겨 있습니다. 「관문에서요. 자루가 문틈에 끼었는데 안 놨거든요. 서른네 통이었어요. 스물다섯 통은 배달했고요.」",
+    "en": "One corner of the man's mail sack is torn. \"That was the gate. It got stuck, and I wouldn't let go. Thirty-four letters. I've delivered twenty-five.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "나머지는요?",
+      "en": "And the rest?"
+     },
+     "goto": "rest"
+    },
+    {
+     "text": {
+      "ko": "(인사한다)",
+      "en": "(Say goodbye.)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rest",
+   "text": {
+    "ko": "델이 끈으로 묶은 아홉 통을 보여 줍니다. 「받는 사람이 문 안쪽이에요.」 겉봉마다 날짜가 같습니다.",
+    "en": "Dell shows you nine letters tied with string. \"They're addressed to people inside.\" Every envelope has the same date."
+   },
+   "end": true
+  },
+  {
+   "id": "torvan",
+   "text": {
+    "ko": "델이 자루를 등 뒤로 숨기다가 멋쩍게 도로 내놓습니다. 델: 「버릇이에요. 하사님이 '그거 놔' 하고 소리 질러서.」 토르방: 「안 놨잖아.」 델: 「안 놨죠.」",
+    "en": "Dell hides the sack behind his back, then sheepishly brings it out again. Dell: \"Habit. You kept shouting 'Drop it.'\" Torvan: \"You didn't.\" Dell: \"I didn't.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "몇 통이었는데요?",
+      "en": "How many letters?"
+     },
+     "goto": "torvan2"
+    },
+    {
+     "text": {
+      "ko": "(인사한다)",
+      "en": "(Say goodbye.)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "torvan2",
+   "text": {
+    "ko": "「서른네 통이요. 아홉 통은 아직 못 갔어요. 받는 사람이 문 안쪽이라.」 토르방이 묶음 맨 위의 이름을 읽습니다. 토르방: 「…빵집 헨. 외상값 얘기겠군.」",
+    "en": "\"Thirty-four. Nine still to go. They're for people inside.\" Torvan reads the name on top of the bundle. Torvan: \"...Hen, the baker. That'll be about his debts.\""
+   },
+   "end": true
+  }
+ ]
+}

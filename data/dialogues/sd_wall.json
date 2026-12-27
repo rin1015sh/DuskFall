@@ -1,0 +1,120 @@
+{
+ "schema": "dialogue_v1",
+ "id": "sd_wall",
+ "note_ko": "빈 쪽방의 벽. 병 셈(하를 2 + 우르사 1 + 덴 1 = 4, 장부 3)을 맞추거나 벽돌을 두드려 찾는다.",
+ "speaker": {
+  "ko": "벽의 분필 글씨",
+  "en": "Chalk on the Wall"
+ },
+ "attitude": "indifferent",
+ "start": "wall",
+ "source": "original",
+ "on_spot": {
+  "map": "lent_market",
+  "examine": "sd_wall",
+  "requires": [
+   "sd_sold",
+   "!sd_done",
+   "!sd_bottle"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "wall",
+   "text": {
+    "ko": "벽에 당신 글씨로 이름 넷이 적혀 있습니다. 하를, 우르사, 덴, 카야. 앞의 셋에는 이름마다 작은 병이 그려져 있고, 카야 옆에는 '집에 없음'이라고 썼다가 지운 자국이 있습니다. 맨 아래에 한 줄이 더 있습니다. 「[letter]세어 봐라.[/letter]」",
+    "en": "Four names are chalked on the wall in your handwriting: Harl, Ursa, Den, Kaya. The first three have little bottles drawn beside them. Next to Kaya, 'not home' has been written and rubbed out. There's one more line at the bottom. \"[letter]Count them.[/letter]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "하를이 두 병, 우르사와 덴이 한 병씩. 장부에는 세 병. 한 병이 비어요.",
+      "en": "Harl lost two, Ursa and Den one each. The ledger says three. One's missing."
+     },
+     "goto": "found",
+     "requires": [
+      "sd_c_vello",
+      "sd_c_harl",
+      "sd_c_ama"
+     ],
+     "effects": [
+      {
+       "type": "xp",
+       "add": 100
+      }
+     ]
+    },
+    {
+     "text": {
+      "ko": "(벽돌을 하나씩 두드려 본다)",
+      "en": "(Tap the bricks one by one.)"
+     },
+     "check": {
+      "ability": "int",
+      "skill": "investigation",
+      "dc": 14
+     },
+     "success": "found",
+     "fail": "bruise"
+    },
+    {
+     "text": {
+      "ko": "(사람들에게 더 물어보고 온다)",
+      "en": "(Go and ask around some more.)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bruise",
+   "text": {
+    "ko": "서른 장째에서 벽돌 하나가 통째로 빠져 발등에 떨어집니다. 틀린 벽돌입니다. 그 뒤로 옆 벽돌이 흔들리는 것이 보입니다.",
+    "en": "On the thirtieth, a whole brick comes loose and lands on your foot. It's the wrong brick. Behind it, though, you can see the next one wobble."
+   },
+   "effects": [
+    {
+     "type": "hurt",
+     "dice": "1d4"
+    }
+   ],
+   "options": [
+    {
+     "text": {
+      "ko": "(옆 벽돌을 뺀다)",
+      "en": "(Pull out the next brick.)"
+     },
+     "goto": "found"
+    }
+   ]
+  },
+  {
+   "id": "found",
+   "text": {
+    "ko": "카야의 이름 바로 밑, 분필 가루가 묻은 벽돌이 빠집니다. 안에 모래병 하나가 누워 있습니다. 종이에 당신 글씨가 있습니다. 「[letter]카야 거. 조합은 카야한테 안 판다. 하를한테는 네가 사과해라. 나는 못 하겠더라.[/letter]」",
+    "en": "Right under Kaya's name, a brick smudged with chalk slides out. A bottle of sand is lying inside, with a label in your handwriting. \"[letter]Kaya's. The Guild won't sell to her. You apologize to Harl. I couldn't.[/letter]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(병을 챙긴다)",
+      "en": "(Take the bottle.)"
+     },
+     "effects": [
+      {
+       "type": "set_flag",
+       "flag": "sd_bottle"
+      },
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

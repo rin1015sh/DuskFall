@@ -1,0 +1,90 @@
+{
+ "schema": "dialogue_v1",
+ "id": "gd_ruo",
+ "note_ko": "문을 닫은 날에 먼저 나간 사람 — 뒤에 할머니가 있던 아이. 스물둘이 됐다",
+ "speaker": {
+  "ko": "루오",
+  "en": "Ruo"
+ },
+ "attitude": "friendly",
+ "start": "greet",
+ "source": "original",
+ "starts": [
+  {
+   "requires": [
+    "seventh_anchor_cut"
+   ],
+   "node": "open"
+  },
+  {
+   "requires": [
+    "torvan_in_party"
+   ],
+   "node": "torvan"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "젊은 남자가 관문 쪽 길을 보며 앉아 있습니다. 「할머니 기다려요. 일곱 살 때 헤어졌는데, 저 길로밖에 못 나오시거든요.」",
+    "en": "A young man is sitting where he can see the road to the gate. \"I'm waiting for my gran. We got separated when I was seven. There's only one road she can come out by.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "어떻게 헤어졌어요?",
+      "en": "How did you get separated?"
+     },
+     "goto": "how"
+    },
+    {
+     "text": {
+      "ko": "(인사한다)",
+      "en": "(Say goodbye.)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "text": {
+    "ko": "「하사 아저씨가 저를 옆구리에 끼고 뛰었어요. 할머니가 뒤에 있다고 세 번 말했는데, 세 번 다 '알았다'고 했어요.」",
+    "en": "\"The sergeant tucked me under his arm and ran. I told him three times Gran was behind me. Three times he said, 'I heard you.'\""
+   },
+   "end": true
+  },
+  {
+   "id": "torvan",
+   "text": {
+    "ko": "길가에 앉은 젊은 남자가 토르방을 올려다봅니다. 루오: 「할머니가 뒤에 있다고 했잖아요.」 인사도 없습니다. 루오: 「세 번 말했어요.」 토르방: 「…알았다고 했지.」",
+    "en": "The young man by the road looks up at Torvan. Ruo: \"I told you Gran was behind me.\" There's no hello. Ruo: \"I said it three times.\" Torvan: \"...And I said I heard you.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(기다린다)",
+      "en": "(Wait.)"
+     },
+     "goto": "torvan2"
+    }
+   ]
+  },
+  {
+   "id": "torvan2",
+   "text": {
+    "ko": "토르방이 그 옆에 앉습니다. 둘 다 길을 봅니다. 루오: 「회색 숄이에요. 나오시면요.」 토르방: 「회색. 알았다.」 이번에는 한 번 더 말합니다. 토르방: 「회색 숄.」",
+    "en": "Torvan sits down next to him. They both watch the road. Ruo: \"She'll have a gray shawl. When she comes.\" Torvan: \"Gray. I heard you.\" This time he says it again. Torvan: \"Gray shawl.\""
+   },
+   "end": true
+  },
+  {
+   "id": "open",
+   "text": {
+    "ko": "루오 옆에 회색 숄을 두른 할머니가 앉아 사과를 깎고 있습니다. 할머니: 「루오 아버지인가? 우리 루오 못 봤수?」 루오가 사과 한 쪽을 받아 듭니다. 루오: 「…조금 있으면 와요.」",
+    "en": "An old woman in a gray shawl is sitting beside Ruo, peeling an apple. Old woman: \"Are you Ruo's father? Have you seen my Ruo?\" Ruo takes a slice of the apple. Ruo: \"...He'll be along soon.\""
+   },
+   "end": true
+  }
+ ]
+}

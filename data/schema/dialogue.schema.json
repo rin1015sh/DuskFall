@@ -358,6 +358,8 @@
             "open_shop",
             "play_table",
             "open_respec",
+            "gate_day",
+            "lost_day",
             "camp_revive",
             "leave_camp",
             "leave_party",
@@ -374,6 +376,7 @@
             "names_rite"
           ]
         },
+        "gate_day": {"type": "string"},
         "table": {"$comment": "play_table: data/content/tables.json", "type": "string"},
         "op": {
           "type": "string"

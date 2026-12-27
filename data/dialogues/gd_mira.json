@@ -1,0 +1,76 @@
+{
+ "schema": "dialogue_v1",
+ "id": "gd_mira",
+ "note_ko": "문을 닫은 날에 먼저 나간 사람 — 아이를 업은 어머니. 아이 토비는 열여섯이 됐다",
+ "speaker": {
+  "ko": "미라",
+  "en": "Mira"
+ },
+ "attitude": "friendly",
+ "start": "greet",
+ "source": "original",
+ "starts": [
+  {
+   "requires": [
+    "torvan_in_party"
+   ],
+   "node": "torvan"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "여자가 키 큰 소년의 신발 끈을 다시 묶어 주고 있습니다. 미라: 「일곱째 관문에서 나왔어요. 이 애는 그때 제 등에 있었고요.」 소년: 「저는 하나도 기억 안 나요. 엄마는 문 얘기만 나오면 제 신발 끈을 봐요.」",
+    "en": "A woman is retying the laces of a boy taller than she is. Mira: \"We came out of the Seventh Gate. He was on my back.\" Boy: \"I don't remember any of it. Whenever someone mentions the gate, she checks my laces.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "문을 닫던 하사를 알아요.",
+      "en": "I know the sergeant who closed it."
+     },
+     "goto": "know"
+    },
+    {
+     "text": {
+      "ko": "(인사한다)",
+      "en": "(Say goodbye.)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "know",
+   "text": {
+    "ko": "「그 사람이 등을 밀었어요. 멍이 한 달 갔죠.」 미라가 끈을 두 번 당겨 봅니다. 「전해 주세요. 애가 저만큼 컸다고.」",
+    "en": "\"He pushed me through. I had the bruise for a month.\" Mira pulls the laces twice. \"Tell him. Tell him how tall the boy got.\""
+   },
+   "end": true
+  },
+  {
+   "id": "torvan",
+   "text": {
+    "ko": "여자가 키 큰 소년의 신발 끈을 묶다가 토르방을 봅니다. 손이 멎습니다. 미라: 「…토비. 인사해. 엄마 등 민 아저씨야.」 소년이 꾸벅합니다. 토르방: 「몇 살이냐.」 소년: 「열여섯이요.」",
+    "en": "A woman tying a tall boy's laces looks up and sees Torvan. Her hands stop. Mira: \"...Toby. Say hello. That's the man who pushed me through.\" The boy bobs his head. Torvan: \"How old are you?\" Boy: \"Sixteen.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(토르방을 본다)",
+      "en": "(Look at Torvan.)"
+     },
+     "goto": "torvan2"
+    }
+   ]
+  },
+  {
+   "id": "torvan2",
+   "text": {
+    "ko": "토르방이 손을 들어 소년의 키를 재 보고는 도로 내립니다. 토르방: 「…신발 끈은 네가 묶어라. 다 컸다.」 미라가 소리 내어 웃습니다. 눈은 닦지 않습니다.",
+    "en": "Torvan lifts a hand to measure the boy's height, then lowers it. Torvan: \"...Tie your own laces. You're grown.\" Mira laughs out loud. She doesn't wipe her eyes."
+   },
+   "end": true
+  }
+ ]
+}

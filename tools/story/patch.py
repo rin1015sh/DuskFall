@@ -212,7 +212,7 @@ def _write_moods(m, items):
 def main():
     env = {k: v for k, v in globals().items() if not k.startswith("_") and k != "main"}
     n = 0
-    names = sys.argv[1:]
+    names = [a for a in sys.argv[1:] if a != "--text"]
     for f in ["tools/story/patches/%s.py" % x for x in names] or sorted(glob.glob("tools/story/patches/*.py")):
         runpy.run_path(f, init_globals=env); n += 1
     for p, j in _open.items():
@@ -225,8 +225,9 @@ def main():
         _write_moods(m, items)
     print("묶음 %d개를 파일 %d개에 얹었다" % (n, len(_open)))
     sys.path.insert(0, "tools/story")
-    import map_text
-    map_text.apply()  # 조사 글(map_text.json)은 늘 마지막에
+    if "--text" in sys.argv:  # 조사 글(map_text.json) 다시 얹기. 그 파일은 2026-12-27 설명조 걷어 내기보다 옛 글이라 맵의 새 글을 되돌린다 — 평소에는 쓰지 않는다
+        import map_text
+        map_text.apply()
 
 
 if __name__ == "__main__":

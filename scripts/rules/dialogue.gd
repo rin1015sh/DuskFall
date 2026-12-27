@@ -334,6 +334,10 @@ func _apply(effects: Array) -> void:
 				world["pending_ui"] = {"shop": e["shop"]}
 			"play_table":
 				world["pending_ui"] = {"table": str(e["table"])}  # 내기 놀이(table_window.gd)
+			"gate_day":
+				world["pending_ui"] = {"gate_day": str(e["gate_day"])}  # 문을 닫은 날(gate_day_view.gd)
+			"lost_day":
+				world["pending_ui"] = {"lost_day": true}  # 팔아 버린 하루(lost_day_view.gd)
 			"open_respec":
 				world["pending_ui"] = {"respec": speaker}  # 말하는 사람이 다시 고른다(화면 — respec_flow.gd)
 			"camp_revive":

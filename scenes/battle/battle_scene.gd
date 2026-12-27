@@ -458,6 +458,12 @@ func _check_combat() -> void:
 			dialog_ui._open_shop(pu["shop"])
 		elif pu.has("table"):
 			dialog_ui._open_table(str(pu["table"]))
+		elif pu.has("gate_day"):
+			preload("res://scenes/ui/gate_day_view.gd").open(self, str(pu["gate_day"]))
+			return
+		elif pu.has("lost_day"):
+			preload("res://scenes/ui/lost_day_view.gd").open(self)
+			return
 		elif pu.has("respec") and is_instance_valid(pu["respec"]):
 			RespecFlow.open(self, world, pu["respec"], _refresh)
 	if epilogue_win != null or cut.playing:

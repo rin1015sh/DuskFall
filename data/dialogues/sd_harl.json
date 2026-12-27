@@ -1,0 +1,186 @@
+{
+ "schema": "dialogue_v1",
+ "id": "sd_harl",
+ "note_ko": "팔아 버린 하루 — 문을 뜯기고 두 병을 빼앗긴 목수",
+ "speaker": {
+  "ko": "하를",
+  "en": "Harl"
+ },
+ "attitude": "friendly",
+ "start": "greet",
+ "source": "original",
+ "starts": [
+  {
+   "requires": [
+    "sd_harl_paid|sd_given_harl"
+   ],
+   "node": "done"
+  },
+  {
+   "requires": [
+    "sd_c_harl"
+   ],
+   "node": "after"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "문짝 없는 문틀을 어깨에 멘 남자가 당신을 보고 한 발 물러섭니다. 「[angry]또 왔냐. 남은 거 없다.[/angry] 어제 [b]두 병[/b] 다 가져갔잖아.」",
+    "en": "A man with an empty door frame on his shoulder sees you and takes a step back. \"[angry]Back again? There's nothing left.[/angry] You took [b]both bottles[/b] yesterday.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "제가 뭘 했는지 말해 주세요.",
+      "en": "Tell me what I did."
+     },
+     "goto": "tell"
+    }
+   ]
+  },
+  {
+   "id": "tell",
+   "text": {
+    "ko": "「문을 잠갔더니 어깨로 받더라. 떡갈나문데. 그러고는 영수증을 써 줬어. 글씨를 얼마나 꾹꾹 누르던지.」 하를이 종이를 내밉니다. 두 병. 당신 글씨입니다. 「나가면서 뭐라는 줄 알아? '사과는 내일 하겠다'고. 그래, 내일이다.」",
+    "en": "\"I locked the door. You put your shoulder through it. That's oak. Then you wrote me a receipt, pressing so hard you nearly tore it.\" Harl holds out the paper. Two bottles, in your handwriting. \"Know what you said on the way out? 'I'll apologize tomorrow.' Well. It's tomorrow.\""
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "sd_c_harl"
+    }
+   ],
+   "options": [
+    {
+     "text": {
+      "ko": "미안해요.",
+      "en": "I'm sorry."
+     },
+     "goto": "sorry"
+    },
+    {
+     "text": {
+      "ko": "그건 제가 아니었어요.",
+      "en": "That wasn't me."
+     },
+     "goto": "notme"
+    }
+   ]
+  },
+  {
+   "id": "sorry",
+   "text": {
+    "ko": "하를이 문틀을 내려놓습니다. 「…어제는 울더라. 문 받을 때는 안 울더니, 영수증 쓰면서.」",
+    "en": "Harl sets down the door frame. \"...You were crying yesterday. Not when you hit the door. When you wrote the receipt.\""
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "sd_sorry"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "notme",
+   "text": {
+    "ko": "하를이 당신의 까진 손마디를 턱으로 가리킵니다. 「문은 그 손을 기억할 거다.」",
+    "en": "Harl nods at your skinned knuckles. \"The door would know that hand.\""
+   },
+   "end": true
+  },
+  {
+   "id": "after",
+   "text": {
+    "ko": "하를이 문틀에 못을 박고 있습니다. 「모래 두 병이면 금화 마흔이다. 문값은 안 받아. 내 손으로 달 거니까.」",
+    "en": "Harl is hammering nails into the door frame. \"Two bottles, that's forty gold. I won't charge for the door. I'm hanging that myself.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(금화 마흔 닢을 준다)",
+      "en": "(Give him forty gold.)"
+     },
+     "goto": "paid",
+     "cost_gold": 40,
+     "effects": [
+      {
+       "type": "gold",
+       "add": -40
+      },
+      {
+       "type": "set_flag",
+       "flag": "sd_harl_paid"
+      },
+      {
+       "type": "xp",
+       "add": 60
+      }
+     ]
+    },
+    {
+     "text": {
+      "ko": "(카야의 모래병을 준다)",
+      "en": "(Give him Kaya's bottle.)"
+     },
+     "goto": "kaya",
+     "requires": [
+      "sd_bottle",
+      "!sd_done"
+     ]
+    },
+    {
+     "text": {
+      "ko": "(물러난다)",
+      "en": "(Step away.)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "paid",
+   "text": {
+    "ko": "하를이 금화를 세지 않고 앞치마에 넣습니다. 「문 다 달면 두드려 봐라. 이번엔 손등으로.」",
+    "en": "Harl drops the gold in his apron without counting it. \"Come and knock when it's up. Use your knuckles this time.\""
+   },
+   "end": true
+  },
+  {
+   "id": "kaya",
+   "text": {
+    "ko": "하를이 종이에 적힌 이름을 읽습니다. 못 두 개를 입에 문 채로 한참 그대로 있습니다. 「…이건 내 게 아닌데.」 그래도 병은 받습니다. 하를에게도 식구가 있습니다.",
+    "en": "Harl reads the name on the label. He stands there a while with two nails between his teeth. \"...This isn't mine.\" He takes the bottle all the same. Harl has a family, too."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "sd_given_harl"
+    },
+    {
+     "type": "set_flag",
+     "flag": "sd_done"
+    },
+    {
+     "type": "xp",
+     "add": 100
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "done",
+   "text": {
+    "ko": "새 문짝에 대패질이 한창입니다. 하를이 고개만 까딱합니다. 「덜 말랐다. 만지지 마.」",
+    "en": "Harl is busy planing a new door. He gives you a nod. \"It's not dry. Hands off.\""
+   },
+   "end": true
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "schema": "dialogue_v1",
+ "id": "gd_teo",
+ "note_ko": "문을 닫은 날에 먼저 나간 사람 — 토르방의 동료 병사. 다음에 나가겠다던 사람",
+ "speaker": {
+  "ko": "테오",
+  "en": "Teo"
+ },
+ "attitude": "friendly",
+ "start": "greet",
+ "source": "original",
+ "starts": [
+  {
+   "requires": [
+    "gd_teo_gift"
+   ],
+   "node": "again"
+  },
+  {
+   "requires": [
+    "torvan_in_party"
+   ],
+   "node": "torvan"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "수염이 센 남자가 빈 허리춤을 더듬다가 맙니다. 「일곱째 관문 근무였소. 난 다음에 나간다고 했지. 그 말을 네 번 했고, 다섯 번째에 걷어차였소.」",
+    "en": "A gray-bearded man feels for something at his empty belt, then stops. \"I was posted at the Seventh Gate. I kept saying I'd go next. I said it four times. The fifth time, I got kicked.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "걷어찬 사람을 원망해요?",
+      "en": "Do you hold it against him?"
+     },
+     "goto": "grudge"
+    },
+    {
+     "text": {
+      "ko": "(인사한다)",
+      "en": "(Say goodbye.)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "grudge",
+   "text": {
+    "ko": "「그 자리에 애 하나쯤 더 넣을 수 있었소.」 남자가 입가를 문지릅니다. 「그 생각을 안 하는 날도 있소. 어제가 그랬지.」",
+    "en": "\"There was room for a child where I went through.\" He rubs his mouth. \"Some days I don't think about it. Yesterday was one.\""
+   },
+   "end": true
+  },
+  {
+   "id": "torvan",
+   "text": {
+    "ko": "테오: 「하르크.」 토르방: 「테오.」 두 사람은 거기까지 말하고 한동안 서 있습니다. 테오: 「내 창은 어쨌냐.」 토르방: 「팔았다. 밥 사 먹었다.」",
+    "en": "Teo: \"Hark.\" Torvan: \"Teo.\" That's as far as they get, for a while. Teo: \"What did you do with my spear?\" Torvan: \"Sold it. Bought dinner.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(둘이 얘기하게 둔다)",
+      "en": "(Let them talk.)"
+     },
+     "goto": "torvan2"
+    }
+   ]
+  },
+  {
+   "id": "torvan2",
+   "text": {
+    "ko": "테오가 숨이 넘어가게 웃습니다. 그러고는 품에서 병 하나를 꺼내 당신에게 던집니다. 테오: 「저놈 옆에 있으면 필요할 거요. 저놈은 자기 차례를 안 챙겨.」",
+    "en": "Teo laughs until he can't breathe. Then he pulls out a bottle and tosses it to you. Teo: \"You'll need it, standing next to him. He never takes his own turn.\""
+   },
+   "effects": [
+    {
+     "type": "give_item",
+     "item": "potion_of_greater_healing"
+    },
+    {
+     "type": "set_flag",
+     "flag": "gd_teo_gift"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "again",
+   "text": {
+    "ko": "테오와 토르방이 고개만 끄덕입니다. 테오: 「창값은 달아 둔다.」",
+    "en": "Teo and Torvan nod at each other. Teo: \"You still owe me for the spear.\""
+   },
+   "end": true
+  }
+ ]
+}

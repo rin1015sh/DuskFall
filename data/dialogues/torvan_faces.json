@@ -43,21 +43,9 @@
         }
       ]
     },
-    {
-      "id": "lamps",
-      "text": {
-        "ko": "「광장에 등잔이 셋 있다. 내가 저녁마다 켰지. 빛이 닿으면 멈춘다. 그림자 밖으로 다니면 못 본 척해 줄 거고.」",
-        "en": "\"There are three lamps in the square. I lit them every evening. Where the light reaches, they stop. Keep out of the shadows and they'll let us by.\""
-      },
-      "end": true
-    },
-    {
-      "id": "must",
-      "text": {
-        "ko": "「[sad]…알아.[/sad]」 토르방이 칼자루를 쥐었다가 도로 놓습니다. 「광장 등잔을 켜면 멈춘다. 켤 수 있으면 켜라. [slow]부탁이다.[/slow]」",
-        "en": "\"[sad]...I know.[/sad]\" Torvan grips the hilt of his sword, then lets it go again. \"Light the lamps in the square and they stop. If you can light them, light them. [slow]Please.[/slow]\""
-      },
-      "end": true
-    }
+    {"id": "lamps", "text": {"ko": "「광장에 등잔이 셋 있다. 내가 저녁마다 켰지. 빛이 닿으면 멈춘다. 그림자 밖으로 다니면 못 본 척해 줄 거고.」", "en": "\"There are three lamps in the square. I lit them every evening. Where the light reaches, they stop. Keep out of the shadows and they'll let us by.\""}, "options": [{"text": {"ko": "그날 문 앞에는 누가 있었어요?", "en": "Who was at the gate that day?"}, "goto": "day"}, {"text": {"ko": "(광장 쪽으로 간다)", "en": "(Head for the square.)"}}]},
+    {"id": "must", "text": {"ko": "「[sad]…알아.[/sad]」 토르방이 칼자루를 쥐었다가 도로 놓습니다. 「광장 등잔을 켜면 멈춘다. 켤 수 있으면 켜라. [slow]부탁이다.[/slow]」", "en": "\"[sad]...I know.[/sad]\" Torvan grips the hilt of his sword, then lets it go again. \"Light the lamps in the square and they stop. If you can light them, light them. [slow]Please.[/slow]\""}, "options": [{"text": {"ko": "그날 문 앞에는 누가 있었어요?", "en": "Who was at the gate that day?"}, "goto": "day"}, {"text": {"ko": "(광장 쪽으로 간다)", "en": "(Head for the square.)"}}]},
+  {"id": "day", "text": {"ko": "토르방이 계단 아래를 봅니다. 여기서는 성벽 윗줄만 보입니다. 「[tired]…여섯을 세겠다고 했다. 그 기사가. 여섯이면 몇 명인지 아나.[/tired]」", "en": "Torvan looks down the steps. From here you can only see the top of the wall. \"[tired]...He said he'd count to six. The knight. You know how many people six is?[/tired]\""}, "options": [{"text": {"ko": "말해 줘요.", "en": "Tell me."}, "effects": [{"type": "gate_day", "gate_day": "seventh_gate"}]}, {"text": {"ko": "말 안 해도 돼요.", "en": "You don't have to."}, "goto": "quiet"}]},
+  {"id": "quiet", "text": {"ko": "토르방이 갑옷 끈을 당겨 봅니다. 두 번 당깁니다. 「됐다. …됐다. 내려가지.」", "en": "Torvan tugs at the strap of his armor, and tugs it again. \"It's fine. ...It's fine. Let's go down.\""}, "end": true}
   ]
 }

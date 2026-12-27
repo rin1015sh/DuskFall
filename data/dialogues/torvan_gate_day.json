@@ -1,0 +1,113 @@
+{
+ "schema": "dialogue_v1",
+ "id": "torvan_gate_day",
+ "note_ko": "문을 닫은 날이 끝난 뒤(gate_day.gd finish가 연다). gate_day_tried면 한 발 뗀 이야기부터.",
+ "speaker": {
+  "ko": "토르방 하르크",
+  "en": "Torvan Hark"
+ },
+ "attitude": "friendly",
+ "start": "still",
+ "source": "original",
+ "starts": [
+  {
+   "requires": [
+    "gate_day_tried"
+   ],
+   "node": "tried"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "tried",
+   "text": {
+    "ko": "토르방은 아직 계단 아래를 보고 있습니다. 「한 발 뗐다. …한 발. 어깨에 손이 올라왔고, 나는 돌아섰다. 뿌리칠 수 있는 손이었어.」",
+    "en": "Torvan is still looking down the steps. \"I took one step. ...One. There was a hand on my shoulder, and I turned back. I could have shaken it off.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "먼저 나간 사람들은 어떻게 됐어요?",
+      "en": "What happened to the ones who got out?"
+     },
+     "goto": "where"
+    },
+    {
+     "text": {
+      "ko": "(곁에 서 있는다)",
+      "en": "(Stand beside him.)"
+     },
+     "goto": "stand",
+     "favor": {
+      "torvan": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "still",
+   "text": {
+    "ko": "토르방은 아직 계단 아래를 보고 있습니다. 「뛰어 내려오는 건 봤다. 문도 보고 있었고. …둘 다 봤어.」",
+    "en": "Torvan is still looking down the steps. \"I saw her running. I was watching the gate, too. ...I saw both.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "먼저 나간 사람들은 어떻게 됐어요?",
+      "en": "What happened to the ones who got out?"
+     },
+     "goto": "where"
+    },
+    {
+     "text": {
+      "ko": "(곁에 서 있는다)",
+      "en": "(Stand beside him.)"
+     },
+     "goto": "stand",
+     "favor": {
+      "torvan": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "where",
+   "text": {
+    "ko": "「모른다. 칼레단으로 간다는 놈도 있었고, 장터로 간다는 놈도 있었다. 찾아본 적은 없다.」 토르방이 손바닥을 바지에 문지릅니다. 「만나면 뭐라고 하겠나. 잘 지냈냐고?」",
+    "en": "\"No idea. Some said they were heading for Calledan, some for the market. I never looked.\" Torvan rubs his palm on his trousers. \"What would I say to them? How've you been?\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "만나면 같이 물어봐요.",
+      "en": "If we meet them, we'll ask together."
+     },
+     "goto": "stand"
+    },
+    {
+     "text": {
+      "ko": "남은 사람들은 아래에 있겠네요.",
+      "en": "Then the others are still down there."
+     },
+     "goto": "below"
+    }
+   ]
+  },
+  {
+   "id": "below",
+   "text": {
+    "ko": "「있지. 선 자리까지 안다.」 토르방이 먼저 계단을 내려갑니다.",
+    "en": "\"They are. I know the exact spots.\" Torvan goes down the steps first."
+   },
+   "end": true
+  },
+  {
+   "id": "stand",
+   "text": {
+    "ko": "토르방이 갑옷 끈을 두 번 확인합니다. 「…됐다. 됐어. 내려가자.」",
+    "en": "Torvan checks the strap of his armor twice. \"...Right. That's it. Let's go down.\""
+   },
+   "end": true
+  }
+ ]
+}

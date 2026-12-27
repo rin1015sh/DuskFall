@@ -1,0 +1,84 @@
+{
+ "schema": "dialogue_v1",
+ "id": "sd_wake",
+ "note_ko": "판 하루가 지난 뒤 장마당에서 눈을 뜬다(lost_day_view.gd 뒤 on_flags로 열린다).",
+ "speaker": {
+  "ko": "이튿날",
+  "en": "The Next Day"
+ },
+ "attitude": "indifferent",
+ "start": "wake",
+ "source": "original",
+ "on_flags": {
+  "map": "lent_market",
+  "requires": [
+   "sd_sold"
+  ],
+  "priority": 50
+ },
+ "after": [
+  {
+   "who": "torvan",
+   "text": {
+    "ko": "내 장갑에 나뭇조각이 박혀 있다. 떡갈나무. 문짝이야.",
+    "en": "There are splinters in my glove. Oak. That's a door."
+   }
+  },
+  {
+   "who": "tis",
+   "text": {
+    "ko": "나 배불러. 근데 뭘 먹은 기억이 없어. 이게 제일 억울해.",
+    "en": "I'm full, and I don't remember eating. That's the worst part."
+   }
+  },
+  {
+   "who": "bruna",
+   "text": {
+    "ko": "저쪽에서 아이가 손을 흔드는데요. 아는 아이예요?",
+    "en": "There's a child waving at us over there. Do you know her?"
+   }
+  }
+ ],
+ "nodes": [
+  {
+   "id": "wake",
+   "text": {
+    "ko": "장마당 걸상입니다. 해는 어제 그 자리에 있습니다. 허리가 뻐근하고, 왼손 마디가 까져 있습니다. 손바닥은 분필 가루로 허옇습니다.",
+    "en": "You're on a bench in the market square. The sun is right where it was yesterday. Your back aches, and the knuckles of your left hand are skinned. Your palms are white with chalk."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(주머니를 뒤진다)",
+      "en": "(Go through your pockets.)"
+     },
+     "goto": "note"
+    }
+   ]
+  },
+  {
+   "id": "note",
+   "text": {
+    "ko": "몽당분필 하나와 접은 쪽지가 나옵니다. 쪽지에는 당신 글씨로 한 줄이 적혀 있습니다. 「[letter]셋이라고 했다. 넷이다.[/letter]」",
+    "en": "You find a stub of chalk and a folded note. There's one line on it, in your own hand. \"[letter]I told them three. It's four.[/letter]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(쪽지를 접어 넣는다)",
+      "en": "(Fold the note away.)"
+     },
+     "effects": [
+      {
+       "type": "set_flag",
+       "flag": "sd_note"
+      },
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

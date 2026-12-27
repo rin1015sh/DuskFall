@@ -1,0 +1,82 @@
+{
+ "schema": "dialogue_v1",
+ "id": "gd_osk",
+ "note_ko": "문을 닫은 날에 먼저 나간 사람 — 영감은 세 해 더 살고 죽었다",
+ "speaker": {
+  "ko": "오스크의 손녀",
+  "en": "Osk's Granddaughter"
+ },
+ "attitude": "friendly",
+ "start": "greet",
+ "source": "original",
+ "starts": [
+  {
+   "requires": [
+    "torvan_in_party"
+   ],
+   "node": "torvan"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "젊은 여자가 지팡이를 들고 있습니다. 다리는 멀쩡합니다. 「할아버지 거예요. 일곱째 관문에서 나와서 세 해 더 사셨어요. 저녁마다 문 쪽으로 의자를 돌려놓으셨고요.」",
+    "en": "A young woman is carrying a cane. There's nothing wrong with her legs. \"It was my grandfather's. He got out of the Seventh Gate and lived three more years. Every evening he turned his chair to face it.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "왜요?",
+      "en": "Why?"
+     },
+     "goto": "why"
+    },
+    {
+     "text": {
+      "ko": "(인사한다)",
+      "en": "(Say goodbye.)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "text": {
+    "ko": "「자기 걸음이 느려서 뒤에 둘은 못 나왔다고요. 세어 보셨대요.」 여자가 지팡이로 바닥을 한 번 짚습니다. 「저는 그 세 해가 좋았는데.」",
+    "en": "\"He said two people behind him didn't make it, because he was slow. He'd counted.\" She taps the cane once on the ground. \"I loved those three years.\""
+   },
+   "end": true
+  },
+  {
+   "id": "torvan",
+   "text": {
+    "ko": "젊은 여자가 지팡이로 토르방의 갑옷을 가리킵니다. 「그 끈. 할아버지가 말한 하사님 맞죠? 왜 할아버지였어요? 따지는 게 아니라 여쭤보는 거예요.」 토르방: 「앞에 있었다.」",
+    "en": "A young woman points a cane at Torvan's armor. \"Those straps. You're the sergeant he talked about. Why him? I'm not blaming you, I'm asking.\" Torvan: \"He was in front of me.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "그게 다예요?",
+      "en": "Is that all?"
+     },
+     "goto": "torvan2"
+    },
+    {
+     "text": {
+      "ko": "(인사한다)",
+      "en": "(Say goodbye.)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "torvan2",
+   "text": {
+    "ko": "토르방: 「지팡이를 떨어뜨렸다. 줍지 말라고 했는데 줍더군.」 여자가 지팡이를 내려다봅니다. 손잡이에 문틈에 긁힌 자국이 있습니다. 「…이거예요. 그 자국.」",
+    "en": "Torvan: \"He dropped his cane. I told him to leave it. He picked it up.\" The woman looks down. There's a long scrape on the handle, the width of a gate. \"...This is it. That's the mark.\""
+   },
+   "end": true
+  }
+ ]
+}

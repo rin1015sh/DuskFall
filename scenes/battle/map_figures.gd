@@ -54,6 +54,19 @@ func refresh(_first: bool) -> void:
 			_made.erase(id)
 
 
+func dolls() -> Array:
+	return _made.values()
+
+
+## 살아 움직이는 사람(문을 닫은 날 — gate_day_view.gd): {node, rig}. 지우는 것은 부른 쪽
+func live(f: Dictionary) -> Dictionary:
+	var out := _build(f)
+	var vp: SubViewport = out.get_child(0)
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	vp.get_child(0).set_process(true)
+	return {"node": out, "rig": vp.get_child(0)}
+
+
 func _build(f: Dictionary) -> Node3D:
 	var cell := Vector2i(int(f["cell"][0]), int(f["cell"][1]))
 	var p := Vector2(cell.x + 0.5, cell.y + 0.5 + FOOT)

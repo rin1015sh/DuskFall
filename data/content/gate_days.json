@@ -1,0 +1,308 @@
+{
+ "schema": "gate_day_v1",
+ "note_ko": "문을 닫은 날 — 15년 전 일곱째 관문의 여섯 턴(scripts/rules/gate_day.gd). 비용 합 10, 쓸 수 있는 턴 다섯. go = 내보낼 때, see = 골랐을 때",
+ "gate_days": [
+  {
+   "id": "seventh_gate",
+   "turns": 6,
+   "teller": "torvan",
+   "after": "torvan_gate_day",
+   "source": "original",
+   "title": {
+    "ko": "15년 전, 저녁",
+    "en": "Evening, Fifteen Years Ago"
+   },
+   "sub": {
+    "ko": "일곱째 관문의 하사 토르방",
+    "en": "Torvan, sergeant at the Seventh Gate"
+   },
+   "hero": {
+    "id": "hero",
+    "cell": [
+     42,
+     60
+    ],
+    "facing": [
+     -1,
+     0
+    ],
+    "look": {
+     "skin": "#c89878",
+     "hair": "#5a3a24",
+     "hair_style": "hair_short",
+     "tunic": "#6a2a24",
+     "armor": "chain_mail",
+     "weapon": ""
+    }
+   },
+   "order": {
+    "id": "order",
+    "cell": [
+     43,
+     61
+    ],
+    "facing": [
+     -1,
+     -1
+    ],
+    "look": {
+     "skin": "#d0a888",
+     "hair": "#3a3028",
+     "hair_style": "hair_long",
+     "tunic": "#3a4a6a",
+     "armor": "chain_mail",
+     "weapon": ""
+    }
+   },
+   "intro": [
+    {
+     "ko": "해가 언덕에 걸린 채 내려가지 않습니다. 종을 칠 시각이 지났습니다.",
+     "en": "The sun has caught on the hills and isn't going down. It's past time for the bell."
+    },
+    {
+     "ko": "기사 한 사람이 종이를 펴 보입니다. 기사: 「일곱째 관문을 닫으시오. 천문원의 명이오.」",
+     "en": "A knight holds out a sheet of paper. Knight: \"Close the Seventh Gate. By order of the Observatory.\""
+    },
+    {
+     "ko": "토르방: 「사람이 아직 안에 있습니다.」 기사: 「여섯을 세겠소.」",
+     "en": "Torvan: \"There are still people inside.\" Knight: \"I'll count to six.\""
+    }
+   ],
+   "people": [
+    {
+     "id": "mira",
+     "cost": 2,
+     "cell": [
+      38,
+      59
+     ],
+     "look": {
+      "skin": "#d8b090",
+      "hair": "#5a3a24",
+      "tunic": "#7a5a6a",
+      "weapon": "",
+      "hair_style": "hair_bun"
+     },
+     "name": {
+      "ko": "미라",
+      "en": "Mira"
+     },
+     "see": {
+      "ko": "아이를 업고 양손에 보따리를 들었습니다. 보따리는 놓지 않습니다.",
+      "en": "She has a child on her back and a bundle in each hand. She won't let go of the bundles."
+     },
+     "go": {
+      "ko": "보따리 하나가 문턱에 걸립니다. 토르방이 발로 밀어 넣고 여자의 등을 밉니다.",
+      "en": "One bundle snags on the threshold. Torvan shoves it through with his boot, then pushes her after it."
+     }
+    },
+    {
+     "id": "osk",
+     "cost": 2,
+     "cell": [
+      43,
+      58
+     ],
+     "look": {
+      "skin": "#c89878",
+      "hair": "#d8d4c8",
+      "tunic": "#4a5a72",
+      "weapon": "",
+      "hair_style": "hair_short",
+      "beard": "beard_short"
+     },
+     "name": {
+      "ko": "오스크 영감",
+      "en": "Old Osk"
+     },
+     "see": {
+      "ko": "지팡이를 짚었습니다. 한 걸음에 숨을 두 번 쉽니다.",
+      "en": "He's on a cane. He takes two breaths for every step."
+     },
+     "go": {
+      "ko": "영감이 지팡이를 놓칩니다. 토르방이 겨드랑이를 받쳐 끌고 갑니다.",
+      "en": "The old man drops his cane. Torvan hauls him along by the armpits."
+     }
+    },
+    {
+     "id": "ruo",
+     "cost": 2,
+     "cell": [
+      36,
+      57
+     ],
+     "look": {
+      "skin": "#d0a888",
+      "hair": "#3a2a1e",
+      "tunic": "#5a6a50",
+      "weapon": "",
+      "hair_style": "hair_messy"
+     },
+     "name": {
+      "ko": "루오",
+      "en": "Ruo"
+     },
+     "see": {
+      "ko": "일곱 살쯤 된 남자아이입니다. 문이 아니라 뒤를 보고 있습니다. 「할머니가 뒤에 있어요.」",
+      "en": "A boy of about seven. He's looking back, away from the gate. \"Gran's behind me.\""
+     },
+     "go": {
+      "ko": "「할머니가 뒤에 있어요.」 토르방이 아이를 옆구리에 끼고 뜁니다. 「알았다.」",
+      "en": "\"Gran's behind me.\" Torvan tucks him under one arm and runs. \"I heard you.\""
+     },
+     "size": 0.74
+    },
+    {
+     "id": "jon",
+     "cost": 1,
+     "cell": [
+      41,
+      57
+     ],
+     "look": {
+      "skin": "#b88860",
+      "hair": "#2e241c",
+      "tunic": "#3a3a40",
+      "weapon": "",
+      "hair_style": "hair_short"
+     },
+     "name": {
+      "ko": "대장간 욘",
+      "en": "Jon from the Forge"
+     },
+     "see": {
+      "ko": "스무 살, 빈손입니다. 줄에서 가장 빠릅니다.",
+      "en": "Twenty, nothing in his hands. He's the fastest one here."
+     },
+     "go": {
+      "ko": "욘은 부르기도 전에 뜁니다. 토르방이 어깨를 잡아 틈으로 던집니다.",
+      "en": "Jon is running before he's called. Torvan catches his shoulder and throws him at the gap."
+     }
+    },
+    {
+     "id": "nella",
+     "cost": 1,
+     "cell": [
+      39,
+      56
+     ],
+     "look": {
+      "skin": "#c09070",
+      "hair": "#8a8074",
+      "tunic": "#d8d0c0",
+      "weapon": "",
+      "hair_style": "hair_bun"
+     },
+     "name": {
+      "ko": "산파 넬라",
+      "en": "Nella the Midwife"
+     },
+     "see": {
+      "ko": "소매를 걷은 채입니다. 손이 아직 젖어 있습니다.",
+      "en": "Her sleeves are still rolled up. Her hands are wet."
+     },
+     "go": {
+      "ko": "「뒤에 하나 더 있어, 하사.」 넬라가 문턱에서 돌아보고는 나갑니다.",
+      "en": "\"There's one more behind me, Sergeant.\" Nella looks back from the threshold, and goes."
+     }
+    },
+    {
+     "id": "dell",
+     "cost": 1,
+     "cell": [
+      45,
+      57
+     ],
+     "look": {
+      "skin": "#d0a080",
+      "hair": "#6a3a1e",
+      "tunic": "#4a5a72",
+      "weapon": "",
+      "hair_style": "hair_short"
+     },
+     "name": {
+      "ko": "우편꾼 델",
+      "en": "Dell the Postman"
+     },
+     "see": {
+      "ko": "편지 자루를 끌어안고 있습니다.",
+      "en": "He's hugging a sack of letters."
+     },
+     "go": {
+      "ko": "자루가 틈에 끼입니다. 토르방이 델을 밀고, 델이 자루를 당깁니다.",
+      "en": "The sack sticks in the gap. Torvan pushes Dell, and Dell pulls the sack."
+     }
+    },
+    {
+     "id": "teo",
+     "cost": 1,
+     "cell": [
+      37,
+      61
+     ],
+     "look": {
+      "skin": "#c09070",
+      "hair": "#4a3020",
+      "tunic": "#6a2a24",
+      "weapon": "",
+      "armor": "chain_shirt",
+      "hair_style": "hair_short"
+     },
+     "name": {
+      "ko": "병사 테오",
+      "en": "Teo, a Guard"
+     },
+     "see": {
+      "ko": "창대로 사람들을 막고 섰습니다. 「나는 다음에. 나는 다음에.」",
+      "en": "He's holding the crowd back with his spear shaft. \"I'll go next. I'll go next.\""
+     },
+     "go": {
+      "ko": "토르방이 테오의 창을 뺏어 들고 등을 찹니다. 「다음이다. 가.」",
+      "en": "Torvan takes the spear off him and kicks him in the back. \"It's next. Go.\""
+     }
+    }
+   ],
+   "child": {
+    "id": "child",
+    "seen": 4,
+    "cell": [
+     40,
+     52
+    ],
+    "size": 0.66,
+    "look": {
+     "skin": "#e0b088",
+     "hair": "#8a5a30",
+     "tunic": "#b8564a",
+     "weapon": ""
+    },
+    "name": {
+     "ko": "리네",
+     "en": "Rine"
+    },
+    "see": {
+     "ko": "계단 위에서 다섯 살짜리가 뛰어 내려옵니다. 토르방의 딸입니다. 광장 하나만큼 멉니다.",
+     "en": "A five-year-old is running down the steps. It's Torvan's daughter. The whole square is between them."
+    },
+    "go": {
+     "ko": "토르방이 한 발을 뗍니다. 기사가 어깨를 잡습니다. 기사: 「하사. 문.」",
+     "en": "Torvan takes one step. The knight grips his shoulder. Knight: \"Sergeant. The gate.\""
+    }
+   },
+   "end": [
+    {
+     "ko": "두 아이가 손을 잡고 뜁니다. 큰 아이가 작은 아이를 끌다시피 합니다.",
+     "en": "Two children are running hand in hand, the bigger one half dragging the smaller."
+    },
+    {
+     "ko": "틈은 한 사람만큼 남았습니다. 작은 어깨 하나가 토르방의 옆구리를 스치고 나갑니다.",
+     "en": "There's room for one. A small shoulder brushes past Torvan's side and out."
+    },
+    {
+     "ko": "리네: 「아빠.」",
+     "en": "Rine: \"Dad.\""
+    }
+   ]
+  }
+ ]
+}
