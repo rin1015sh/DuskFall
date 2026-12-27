@@ -63,3 +63,8 @@
 - 핏자국·그을음·떨어진 무기(map_stories)는 판정 순간이 아니라 맞는 순간에 남는다(`_when_hit`).
 - 캡처: `--do_lead=<프레임>`(옮긴 뒤 기다림, 기본 20) · `--do_foe=<이름>@x,y`(맞을 쪽 옮김) · `--do_bow=<무기 id>`(원거리 세트에 쥐여 줌, `--do=act:ranged_attack@x,y`) · `--state=상태,상태`(파티에게 실제 상태).
 - 효과 자리(2026-12-24): 몸에 붙는 효과·판정 글자·탄은 `vfx._body`·`_pos`(떠 있는 높이 포함), 땅에 깔리는 효과는 `_foot`. 손 빛은 `actor_motion.hand_at`(높이 포함). 무기 궤적(doll_trail)은 캐릭터 판 바로 앞에서 깊이 시험을 받는다 — 앞에 선 사람·벽이 가린다.
+
+## 늦는 그림자 · 마지막 침묵 (2026-12-27)
+- `scenes/battle/late_shadow.gd`: actor_view가 놓은 드리운 그림자(`_cast`)를 프레임 끝에 옮긴다(지난 자리만큼 뒤로, 야영에서는 돌아섬). 재질은 그림마다 나눠 쓰므로 주인공 것만 복제해 짙게 한다.
+- `Sfx.fall_silent(초)` / `Sfx.end_silence(풀벌레)`: 모든 버스를 끈다. 침묵 중에는 컷신의 `hush(false)`가 소리를 되살리지 못한다. 일곱째 종 뒤의 저장·맵 이동도 침묵으로 시작한다(town_life). 결말 하늘(`epilogue_screen.SKIES`)의 `wake` = 풀벌레가 우는 초, 없으면 끝까지 침묵.
+- 소리 다시 만들기: `python3 tools/audio/make_insects.py`(numpy·ffmpeg).

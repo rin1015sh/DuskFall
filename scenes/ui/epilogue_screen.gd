@@ -11,11 +11,11 @@ const UiText := preload("res://scenes/ui/ui_text.gd")
 const Land := preload("res://scenes/ui/epilogue_land.gd")
 const Epilogue := preload("res://scripts/rules/epilogue.gd")
 const SKY := preload("res://scenes/ui/epilogue_sky.gdshader")
-## 해의 움직임: 처음 높이 → 끝 높이, 걸리는 시간, 밤, 재
+## 해의 움직임: 처음 높이 → 끝 높이, 걸리는 시간, 밤, 재. wake = 몇 초 뒤 풀벌레가 우나(없으면 끝까지 아무 소리도 없다)
 const SKIES := {
-	"sink": {"from": 0.16, "to": -0.24, "sec": 9.0, "night": 1.0, "ash": 0.0},
-	"fall": {"from": 0.2, "to": -0.3, "sec": 1.3, "night": 0.72, "ash": 1.0},
-	"linger": {"from": 0.14, "to": -0.2, "sec": 22.0, "night": 0.94, "ash": 0.0},
+	"sink": {"from": 0.16, "to": -0.24, "sec": 9.0, "night": 1.0, "ash": 0.0, "wake": 11.0},
+	"fall": {"from": 0.2, "to": -0.3, "sec": 1.3, "night": 0.72, "ash": 1.0, "wake": 8.0},
+	"linger": {"from": 0.14, "to": -0.2, "sec": 22.0, "night": 0.94, "ash": 0.0, "wake": 20.0},
 	"still": {"from": 0.13, "to": 0.13, "sec": 0.1, "night": 0.0, "ash": 0.0},
 }
 const MARKS := {"none": 0, "half": 1, "full": 2, "line": 3}
@@ -38,6 +38,7 @@ var _dots := Vector2i(480, 270)
 var _tw: Tween
 var _land_tw: Tween
 var _own: Array[Node] = []
+var caption: Label  # 첫 풀벌레가 울 때의 작은 글
 
 
 ## 장면을 열고, 끝나면 처음 화면(메인 메뉴)으로. start = 캡처용 첫 장 번호(하늘은 다 흐른 뒤로)
@@ -89,6 +90,15 @@ func _ready() -> void:
 	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(view)
 	_build_panel(root)
+	caption = Label.new()
+	caption.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	caption.offset_top = 40
+	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	caption.add_theme_font_size_override("font_size", 18)
+	caption.add_theme_color_override("font_color", S.TEXT)
+	caption.modulate.a = 0.0
+	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(caption)
 	root.modulate.a = 0.0
 	var fade := create_tween()
 	fade.tween_property(root, "modulate:a", 1.0, 1.2)
@@ -211,8 +221,9 @@ func _run_sky(kind: String, done := false) -> void:
 		mat.set_shader_parameter("sun_y", k["to"])
 		mat.set_shader_parameter("night", k["night"])
 		mat.set_shader_parameter("ash", k["ash"])
+		_wake(k, 0.1)
 		return
-	Sfx.play("far_bell")
+	_wake(k, float(k.get("wake", 0.0)))
 	_tw = create_tween().set_parallel()
 	_tw.tween_method(func(v: float) -> void: mat.set_shader_parameter("sun_y", v), float(k["from"]), float(k["to"]), float(k["sec"])) \
 		.set_delay(1.2).set_trans(Tween.TRANS_QUAD if kind == "fall" else Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN)
@@ -220,6 +231,21 @@ func _run_sky(kind: String, done := false) -> void:
 	if kind == "fall":
 		_tw.tween_method(func(v: float) -> void: mat.set_shader_parameter("flash", v), 0.9, 0.0, 1.6).set_delay(2.4)
 		_tw.tween_method(func(v: float) -> void: mat.set_shader_parameter("ash", v), 0.0, 1.0, 2.0).set_delay(2.6)
+
+
+## 일곱째 종의 침묵(sfx.gd): 해가 다 지고 밤이 오면 15년 만의 첫 풀벌레가 운다. 소리를 끈 사람도 알게 작은 글이 뜬다
+func _wake(k: Dictionary, sec: float) -> void:
+	Sfx.fall_silent()
+	if not k.has("wake"):
+		return
+	var tw := create_tween()
+	tw.tween_interval(sec)
+	tw.tween_callback(func() -> void:
+		Sfx.end_silence(true)
+		caption.text = UiText.t("epilogue_insects"))
+	tw.tween_property(caption, "modulate:a", 1.0, 1.5)
+	tw.tween_interval(3.5)
+	tw.tween_property(caption, "modulate:a", 0.0, 1.5)
 
 
 func _show_person(who: String) -> void:
@@ -236,6 +262,8 @@ func _show_person(who: String) -> void:
 
 
 func _exit_tree() -> void:
+	Sfx.end_silence()
+	Sfx.set_ambience("")
 	for c in _own:
 		if is_instance_valid(c):
 			c.free()

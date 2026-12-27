@@ -53,6 +53,8 @@
     "step_wood": {"files": ["steps/step_wood"], "bus": "steps"},
     "step_gravel": {"files": ["steps/step_gravel"], "bus": "steps"},
     "step_water": {"files": ["steps/step_water"], "bus": "steps"},
+    "first_cricket": {"files": ["ambience/first_cricket"], "bus": "ambience", "db": 12.0},
+    "amb_insects": {"files": ["ambience/night_insects"], "bus": "ambience", "loop": true, "db": 8.0},
     "amb_dread": {"files": ["ambience/dread_loop"], "bus": "ambience", "loop": true}
   },
   "damage": {

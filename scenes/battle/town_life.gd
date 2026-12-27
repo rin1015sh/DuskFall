@@ -4,12 +4,14 @@ extends Node
 
 const S := preload("res://scenes/ui/ui_style.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
+const Bells := preload("res://scripts/rules/bells.gd")
 const Daily := preload("res://scripts/rules/daily.gd")
 const IdleLife := preload("res://scenes/battle/idle_life.gd")
 const Tools := preload("res://scenes/battle/doll_tools.gd")
 const LINE_SEC := 2.6      # 짧은 말이 머무는 시간
 const SEC_PER_CHAR := 0.07
 const NEWS_GAP := 2.4
+const BELL_TAIL := 4.5     # 마지막 종의 여운 — 그 뒤로 아무 소리도 없다
 const CALL_SEC := 6.0  # 증원을 부르는 이의 표시
 
 var s: BattleScene
@@ -29,12 +31,21 @@ func _init(scene: BattleScene) -> void:
 
 func _ready() -> void:
 	s.add_child(IdleLife.new(s))  # 일감표가 없는 사람들의 제자리 동작
+	s.add_child(preload("res://scenes/battle/late_shadow.gd").new(s))  # 낙인이 번진 주인공의 늦는 그림자
 	EventBus.on_chore.connect(_on_chore)
 	EventBus.on_gossip.connect(_on_gossip)
 	EventBus.on_wave.connect(_on_wave)
 	EventBus.on_bell.connect(_on_bell)
+	if Bells.now(s.world) >= Bells.LAST:
+		Sfx.fall_silent()  # 마지막 종 뒤의 저장을 열었거나 맵을 넘어왔다
+	else:
+		Sfx.end_silence()
 	if s.args.has("daily"):
 		_show_all.call_deferred()
+
+
+func _exit_tree() -> void:
+	Sfx.end_silence()
 
 
 ## 캡처용 --daily=1: 맵의 마을 사람들이 첫 일감을 하고 있고, 첫 말을 주고받는다
@@ -91,6 +102,8 @@ func _on_wave(ctx: Dictionary) -> void:
 
 func _on_bell(ctx: Dictionary) -> void:
 	Sfx.play("far_bell")
+	if int(ctx["n"]) == Bells.LAST:
+		Sfx.fall_silent(BELL_TAIL)
 	s.notify.big("bell", UiText.t("bell_rings"), 0, S.GOLD_SOFT, 3.6)
 	var news: Array = ctx["news"]
 	if not news.is_empty():

@@ -189,5 +189,46 @@ func set_ambience(key: String) -> void:
 
 ## 온 소리를 죽였다가 되살린다(컷신 "hush" — 호박 평원으로 넘어오는 순간). UI 소리는 그대로.
 func hush(on: bool) -> void:
+	if last_silence:
+		return  # 일곱째 종 뒤에는 컷신이 끝나도 소리가 돌아오지 않는다
 	for k: String in ["sfx", "steps", "ambience", "music"]:
+		AudioServer.set_bus_mute(AudioServer.get_bus_index(BUS_NAMES[k]), on)
+
+
+## 일곱째 종의 침묵(2026-12-27): 마지막 종의 여운이 가시면 모든 소리(단추 소리까지)가 끊긴다. 밤이 온 결말에서만 풀벌레 한 마리로 돌아온다(epilogue_screen).
+## 해를 붙든 결말은 끝까지 조용하다.
+var last_silence := false
+var _quiet_no := 0  # 여운을 기다리는 동안 판이 바뀌면 없던 일로
+
+
+func fall_silent(after: float = 0.0) -> void:
+	_quiet_no += 1
+	var no := _quiet_no
+	if after > 0.0:
+		await get_tree().create_timer(after, true, false, true).timeout
+		if no != _quiet_no:
+			return
+	last_silence = true
+	_mute_all(true)
+
+
+## 침묵을 거둔다. insects = 첫 풀벌레가 울고, 이어서 밤 들판이 운다
+func end_silence(insects: bool = false) -> void:
+	_quiet_no += 1
+	if not last_silence:
+		return
+	last_silence = false
+	_mute_all(false)
+	if not insects:
+		return
+	set_ambience("")
+	play("first_cricket")
+	var no := _quiet_no
+	await get_tree().create_timer(6.2, true, false, true).timeout
+	if no == _quiet_no:
+		set_ambience("amb_insects")
+
+
+func _mute_all(on: bool) -> void:
+	for k: String in BUS_NAMES:
 		AudioServer.set_bus_mute(AudioServer.get_bus_index(BUS_NAMES[k]), on)

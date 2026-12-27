@@ -80,6 +80,7 @@ const TEXT := {
 	"fled": {"ko": "빠져나왔다", "en": "You got away"},
 	"victory": {"ko": "승리", "en": "Victory"},
 	"defeat": {"ko": "패배 — 게임 오버", "en": "Defeat — Game Over"},
+	"epilogue_insects": {"ko": "풀벌레가 웁니다", "en": "Somewhere, a cricket sings"},
 	"epilogue_next": {"ko": "계속", "en": "Continue"},
 	"epilogue_end": {"ko": "끝 — 처음 화면으로", "en": "The End — Main Menu"},
 	"defeat_title": {"ko": "패배", "en": "Defeat"},
