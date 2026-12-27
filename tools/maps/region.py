@@ -107,6 +107,7 @@ class Region:
         d["art"] = a; d.update(s.extra); d["source"] = "original"
         for k in [k for k, v in d.items() if v == []]: del d[k]
         open("data/maps/%s.json" % s.id, "w").write(dump(d) + "\n")
+        import way_out; way_out.apply(s.id)
         pacing(s.id, s.level, s.floor, s.xp)
         print(s.id, "소품", len(a["props"]), "생물", len(d["spawns"]), "집", {k: v for k, v in s.places().items()} if s.houses else "")
 

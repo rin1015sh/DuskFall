@@ -1043,7 +1043,8 @@
    "floor": "ground_ice"
   },
   {"type": "flags", "note_ko": "[under_ice] 굴 방", "points": [[133, 9], [138, 7], [145, 8], [146, 16], [141, 21], [135, 19], [132, 13]], "flags": ["impassable", "blocks_sight"], "remove": true},
-  {"type": "light", "note_ko": "[under_ice] 굴 어둠", "points": [[110, 2], [148, 2], [148, 31], [110, 31]], "light": "dark"}
+  {"type": "light", "note_ko": "[under_ice] 굴 어둠", "points": [[110, 2], [148, 2], [148, 31], [110, 31]], "light": "dark"},
+  {"type": "flags", "note_ko": "[나올 길] 자투리 막음", "points": [[7, 2], [8, 2], [8, 3], [7, 3]], "flags": ["impassable"]}
  ],
  "source": "original",
  "houses": [

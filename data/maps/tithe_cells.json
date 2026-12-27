@@ -269,7 +269,8 @@
   {"type": "region", "note_ko": "감방 터", "points": [[1, 31], [21, 31], [21, 32], [1, 32]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
   {"type": "region", "note_ko": "감방 터", "points": [[1, 32], [21, 32], [21, 33], [1, 33]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
   {"type": "region", "note_ko": "감방 터", "points": [[1, 33], [21, 33], [21, 34], [1, 34]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
-  {"type": "wall", "note_ko": "맵 테두리", "points": [[0, 0], [61, 0], [61, 34], [0, 34], [0, 0]], "material": "stone"}
+  {"type": "wall", "note_ko": "맵 테두리", "points": [[0, 0], [61, 0], [61, 34], [0, 34], [0, 0]], "material": "stone"},
+  {"type": "flags", "note_ko": "[나올 길] 오르기 지점", "points": [[44, 16], [45, 16], [45, 17], [44, 17]], "flags": ["climb"]}
  ],
  "houses": [
   {

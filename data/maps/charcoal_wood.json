@@ -910,7 +910,8 @@
    "flags": ["impassable", "blocks_sight"],
    "remove": true
   },
-  {"type": "light", "note_ko": "[coal_cellar] 굴 어둠", "points": [[104, 2], [130, 2], [130, 18], [104, 18]], "light": "dark"}
+  {"type": "light", "note_ko": "[coal_cellar] 굴 어둠", "points": [[104, 2], [130, 2], [130, 18], [104, 18]], "light": "dark"},
+  {"type": "flags", "note_ko": "[나올 길] 자투리 막음", "points": [[53, 3], [54, 3], [54, 4], [53, 4]], "flags": ["impassable"]}
  ],
  "source": "original"
 }

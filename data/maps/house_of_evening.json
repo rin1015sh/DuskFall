@@ -446,7 +446,10 @@
    "block": false,
    "points": [[18, 20], [26, 20], [28, 60], [24, 110], [18, 110], [16, 60]],
    "avoid_floors": ["floor_dirt", "floor_cobble", "ground_hardpan", "void"]
-  }
+  },
+  {"type": "flags", "note_ko": "[나올 길] 오르기 지점", "points": [[123, 53], [124, 53], [124, 54], [123, 54]], "flags": ["climb"]},
+  {"type": "flags", "note_ko": "[나올 길] 오르기 지점", "points": [[128, 62], [129, 62], [129, 63], [128, 63]], "flags": ["climb"]},
+  {"type": "flags", "note_ko": "[나올 길] 오르기 지점", "points": [[128, 90], [129, 90], [129, 91], [128, 91]], "flags": ["climb"]}
  ],
  "spawns": [
   {"id": "fighter", "cell": [153, 128]},
