@@ -30,6 +30,31 @@ static func rects() -> Dictionary:
 	return _rects
 
 
+## 발밑이 앞쪽 턱·담 윗면에 가려 일직선으로 잘리지 않게(2026-12-27 — 통나무·바위 밑동이 자로 자른 듯 끊겼다): 판을 카메라 쪽으로 당긴다(화면 자리는 그대로).
+## 낮은 턱(LIP 이하)만 — 진짜 벽 뒤에 선 물건은 그대로 가린다.
+const LIP := 1.35
+
+
+static func clear_front(mv, node: Node3D) -> void:
+	var sp: Variant = node.get_meta("sprite", null)
+	if not (sp is SpriteBase3D) or String(node.get_meta("kit_layer", "stand")) != "stand":
+		return
+	var s := sp as SpriteBase3D
+	var at := node.position + Vector3(0.0, 0.0, s.position.z * node.scale.z)
+	var half := s.get_item_rect().size.x * s.pixel_size * node.scale.x * 0.4
+	var cx := at.x + s.position.x * node.scale.x
+	var pull := 0.0
+	for i in 5:
+		var x := cx + half * (i - 2) / 2.0
+		for j in 5:
+			var t := j * 0.22
+			var up: float = mv.ground_at(Vector2(x, at.z + t * V.COS_P)) - node.position.y
+			if up > 0.02 and up <= LIP:
+				pull = maxf(pull, up / V.SIN_P + 0.03)
+	if pull > 0.0:
+		s.position += Vector3(0.0, pull * V.SIN_P / node.scale.y, pull * V.COS_P / node.scale.z)
+
+
 static func body(kit: RefCounted, id: String, v: String, flip := false) -> Rect2:
 	var r: Variant = rects().get("%s.%s" % [id, kit._variant_name(id, v)], null)
 	if r == null:

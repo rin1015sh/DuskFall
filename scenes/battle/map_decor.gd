@@ -85,6 +85,8 @@ func _build_props() -> void:
 			node.get_node("CastShadow").free()  # 상 위 물건 그림자가 허공에 뜨지 않게
 		mv.sorted.add_child(node)
 		_lay_on_ground(node)
+		if float(p.get("dy", 0.0)) >= -30.0 and mv_by.z == 0.0:
+			PropOrder.clear_front(mv, node)
 		if float(p.get("dy", 0.0)) < -30.0:
 			node.set_meta("hung", true)  # 벽걸이 — 벽이 사라지면 같이(building_walls)
 		if p.has("alpha"):
@@ -214,6 +216,7 @@ func _add_prop(id: String, variant: String, pos: Vector3, cell: Vector2i, opts: 
 	mv._prop_cells[node] = cell
 	_add_prop_at(cell, node)
 	_lay_on_ground(node)
+	PropOrder.clear_front(mv, node)
 	return node
 
 

@@ -1,4 +1,4 @@
-"""먹선 화풍 땅 식물·바위(2026-12-23 전면 개편 2단계). make_ink_flora.py 다음에 돌린다(같은 flora 시트에 이어 그림).
+"""먹선 화풍 땅 식물·바위(2026-12-23 전면 개편 2단계). make_ink_flora.py 다음에 돌린다(같은 flora 시트에 이어 그림). 바위·통나무는 진짜 입체로 그린다(ink_solid.py — 2026-12-27).
 
 1) 키트 시트의 옛 그림을 같은 칸·같은 발 자리에: 가시나무·큰 나무·탄 나무·키 큰 풀·들꽃·부들·갈대·그루터기·통나무(flora), 바위·이끼 바위·잡초(nature)
 2) 들풀 무리·경계 풀 술·잔가지·자갈 새 시트: assets/ink_kit/ink_meadow.png + meadow_kit.json (scenes/battle/map_meadow.gd)
@@ -11,6 +11,7 @@ import sys
 import numpy as np
 from PIL import Image
 import ink_tree as T
+from ink_solid import Rock, rocks, trunk
 from make_ink_flora import BARK, BARK_GREY, LEAF, OUT, Pic, ROOT, SRC, TRUNK, bare, broadleaf, pal
 
 GREEN = pal("#1d2816", "#2a391d", "#3b4f27", "#526a31", "#6d843d", "#8b9f4e", "#a9b765")
@@ -20,6 +21,8 @@ REED = pal("#2a2517", "#433a22", "#615531", "#807243", "#9d8e57", "#b9aa70", "#d
 WOOD = pal("#3a2618", "#6b4a2e", "#94704a", "#b8946a", "#d2b288")
 CHAR = pal("#0e0c0d", "#181516", "#231f20", "#302b2b", "#3f3838", "#514847", "#665b58")
 STONE = pal("#24241f", "#38382f", "#504f44", "#69675a", "#838071", "#9d9988", "#b7b29f")
+# 바위 전용(2026-12-27): 화면 보정이 밝은 쪽을 크림색으로 뭉개 면이 사라졌다 — 더 어둡고 차갑게, 단계 사이를 넓게
+ROCK = pal("#121416", "#1e2122", "#2e3130", "#43453f", "#5a5a50", "#747164", "#928c7a")
 MOSS = pal("#2a3519", "#3d4c22", "#4a5a27", "#55662c", "#627233", "#708039", "#7e8c42", "#8b984b")
 
 
@@ -135,7 +138,7 @@ def reeds(w, h, fx, fy, seed, n, heads=False, lie=False):
     return p
 
 
-def stump(w, h, fx, fy, seed, bark=BARK, moss=False, axe=False):
+def stump(w, h, fx, fy, seed, bark=TRUNK, moss=False, axe=False):
     p = Pic(w, h, seed)
     r = p.r
     p.shade(fx + 3, fy + 2, 17, 6, 80)
@@ -165,80 +168,74 @@ def stump(w, h, fx, fy, seed, bark=BARK, moss=False, axe=False):
     return p
 
 
-def log(w, h, fx, fy, seed, bark=BARK, moss=False, hollow=False):
+def log(w, h, fx, fy, seed, bark=TRUNK, moss=False, hollow=False):
     p = Pic(w, h, seed)
-    r = p.r
-    x0, x1, rad = 6, w - 14, 7.5
-    cy = fy - 6
-    p.shade((x0 + x1) / 2 + 3, fy + 2, (x1 - x0) * 0.52, 5, 90)
-    for x in range(int(x0), int(x1)):
-        wob = np.sin(x * 0.09 + seed) * 1.2
-        for y in np.arange(-rad, rad + 0.5, 0.5):
-            v = y / rad
-            lv = 4.4 - (v + 1) * 1.9 + 1.0 * np.sin(y * 1.9 + np.sin(x * 0.12) * 1.5) - (1 if (x * 7 + int(y)) % 23 == 0 else 0)
-            p.dot(x, round(cy + y + wob), bark[int(np.clip(lv, 0, 6))])
-    p.limb(x0 + (x1 - x0) * 0.62, cy - 5, -1.1, 9, 3, 1.6, bark, 0.02)
     cut = WOOD if bark is not CHAR else CHAR[1:6]
-    wob = np.sin(x1 * 0.09 + seed) * 1.2
-    for y in np.arange(-rad, rad + 0.5, 0.5):
-        for x in np.arange(-4.2, 4.7, 0.5):
-            d = np.hypot(x / 4.2, y / rad)
-            if d <= 1:
-                c = cut[1 if d > 0.84 else 3 if int(d * 6) % 2 else 4]
-                if hollow and d < 0.72:
-                    c = BARK[0]
-                p.dot(round(x1 + x), round(cy + y + wob), c)
-    if moss:
-        T.moss_cap(p, LEAF["green"], 0.42, seed, (p.a > 200) & (np.arange(w)[None, :] < x1 - 5), 4)
+    ln = min(fx, w - fx) * 1.72
+    trunk(p, fx - 2, fy - 1, ln, 7.6, 0.52, seed, bark, cut, 0.62 if moss else 0.0, LEAF["green"], hollow)
+    if bark is not CHAR:
+        for i, t in enumerate((-0.8, -0.15, 0.5)):  # 통나무 앞에 돋은 풀(벤 자리는 가리지 않는다)
+            tuft(p, fx - 2 + t * ln * 0.45, fy + 5 + t * 8, 5, 4, GREEN, 0.8, 1.4)
     return p
 
 
 def stone(p, cx, by, rx, rz, seed, moss=0.0, tone=0.0, planes=11):
-    """깎인 바위: 둥근 덩이의 겉면을 면 몇 장으로 끊어(가장 가까운 면 방향) 면마다 한 밝기, 모서리는 밝은 날·어두운 금."""
-    r = np.random.default_rng(seed)
-    d = r.normal(0, 1, (planes, 3))
-    d[:, 2] = abs(d[:, 2]) + 0.35
-    d /= np.linalg.norm(d, axis=1)[:, None]
-    light = np.array([-0.55, -0.62, 0.56])
-    cy = by - rz * 0.92
-    n0 = r.uniform(0, 6, 3)
-    H, W = p.h, p.w
-    yy, xx = np.mgrid[0:H, 0:W].astype(float)
-    ang = np.arctan2(yy - cy, xx - cx)
-    wob = 1 + 0.07 * np.sin(ang * 3 + n0[0]) + 0.05 * np.sin(ang * 5 + n0[1])
-    u, v = (xx - cx) / rx / wob, (yy - cy) / rz / wob
-    v = np.where(v > 0, v * 1.12, v)  # 밑은 땅에 묻혀 평평
-    q = u * u + v * v
-    z = np.sqrt(np.clip(1 - q, 0, 1))
-    N = np.dstack([u, v, z])
-    sc = N @ d.T
-    o = np.sort(sc, axis=2)
-    fid = sc.argmax(2)
-    lum = (d @ light)[fid]
-    lv = 1.75 + lum * 3.1 - v * 1.1 + tone
-    g = np.random.default_rng(seed + 1).random((H, W))
-    lv = lv + (g > 0.93) * 0.8 - (g < 0.06) * 0.9
-    edge = (o[..., -1] - o[..., -2]) < 0.035 * 14 / max(rx, 8)
-    lv = np.where(edge, lv + np.where(v < -0.1, 1.1, -1.3), lv)
-    inside = (q < 1) & (yy <= by)
-    lv = np.where(q > 0.86, np.where((u + v) < -0.4, lv + 0.6, lv - 0.9), lv)
-    for y, x in zip(*np.nonzero(inside)):
-        p.dot(x, y, STONE[int(np.clip(round(lv[y, x]), 0, 6))])
-    if moss > 0:
-        T.moss_cap(p, MOSS, moss * 0.8, seed, inside & (p.a > 200), rz * 0.12)
+    """작은 돌 하나(들풀 무리 시트) — 입체는 ink_solid"""
+    rocks(p, cx, by - 1, [Rock((0, 0), rx, rz * 2.1, seed, planes)], ROCK, seed, moss, MOSS)
 
 
 def rock(w, h, fx, fy, seed, parts, moss=0.0, grassy=True):
-    """바위 무리: parts = [(dx, 반지름, 높이), ...] 뒤에서 앞으로."""
+    """바위 무리: parts = [(dx, 반지름, 높이), ...] 첫째가 큰 바위(뒤), 나머지는 그 앞에 기댄다."""
     p = Pic(w, h, seed)
-    rmax = min(fx, w - fx) - 3
-    by = fy + 3
+    r = p.r
+    rmax = min(fx, w - fx) - 4
+    tall = max(rz for _, _, rz in parts)
+    flat = tall < 0.6  # 납작 바위: 앞뒤로도 얇게
+    room = (fy - 2 - (rmax * 0.30 if flat else 0)) / 0.80  # 발 자리 위로 쓸 수 있는 높이
+    list_ = []
     for i, (dx, rr, rz) in enumerate(parts):
-        stone(p, fx + dx * rmax, by - (len(parts) - 1 - i) * 1.5, rr * rmax, min(rz * rmax, (by - 3) / 1.95), seed * 7 + i, moss, 0.0, 7 + int(rr * 8))
-    p.shade(fx + 2, by, rmax * 0.95, 4 + rmax * 0.08, 90)
+        rad = rr * rmax
+        hh = min(rz / tall * room * 0.86, rad * (0.8 if flat else 2.3))
+        list_.append(Rock((dx * rmax, (0.0 if i == 0 and len(parts) > 1 else 0.42) * rmax * 0.55 - rmax * 0.12), rad, hh, seed * 7 + i, 5 + int(rr * 5), 0.5 if flat else 0.8))
+    if rmax > 14:  # 떨어져 나온 부스러기
+        for i in range(3):
+            a = r.uniform(0.15, 2.9)
+            list_.append(Rock((np.cos(a) * rmax * 0.95, np.sin(a) * rmax * 0.55), rmax * r.uniform(0.07, 0.13), rmax * 0.16, seed * 31 + i, 3))
+    rocks(p, fx, fy, list_, ROCK, seed, moss, MOSS)
     if grassy:
         for i in range(3 if rmax > 14 else 2):
-            tuft(p, fx + p.r.uniform(-1, 1) * rmax * 0.8, by + 1, 5 + rmax * 0.1, 5, GREEN, 0.7, 1.5)
+            t = (i + 0.5) / 3 * 2 - 1 + r.normal(0, 0.12)
+            tuft(p, fx + t * rmax * 0.8, fy + rmax * 0.30 * (1.1 - abs(t)) + 1, 4 + rmax * 0.09, 5, GREEN, 0.7, 1.5)
+    return p
+
+
+BRICK = pal("#1a110f", "#2c1b16", "#43281f", "#5a382b", "#70493a", "#875e4b", "#a07862")
+
+
+def rubble(w, h, fx, fy, seed, n, brick=False, scatter=False):
+    """무너진 돌 무더기: 바닥에 넓게 깔고 가운데로 쌓는다. 돌마다 면이 서고 서로 그늘을 드리운다."""
+    p = Pic(w, h, seed)
+    r = p.r
+    rx = min(fx, w - fx) - 4
+    ry = min(rx * 0.55, (h - fy) / 0.70 - 2)
+    out = []
+    if scatter:
+        for i in range(n):
+            a, d = i * 2.4 + r.normal(0, 0.2), np.sqrt((i + 0.6) / n)
+            s = rx * r.uniform(0.11, 0.20) * (1.25 - d * 0.5)
+            out.append(Rock((np.cos(a) * d * rx * 0.92, np.sin(a) * d * ry), s, s * 1.3, seed * 17 + i, 3, 0.8, 0.0, i % 3 == 0))
+    else:
+        tall = min((fy - 4 - ry * 0.35) / 0.80, rx * 0.75)
+        for lay, (k, sp, z) in enumerate(((n, 0.86, 0.0), (n // 2 + 1, 0.50, 0.30), (max(1, n // 5), 0.16, 0.58))):
+            for i in range(k):
+                a = i * 6.283 / k + r.normal(0, 0.16) + lay
+                s = rx * r.uniform(0.20, 0.31) * (0.72 if brick else 1.0)
+                out.append(Rock((np.cos(a) * sp * rx * r.uniform(0.86, 1.0), np.sin(a) * sp * ry * r.uniform(0.86, 1.0)), s, min(s * (1.1 if brick else 1.5), tall * (1 - z)), seed * 17 + lay * 40 + i, 4, 0.55 if brick else 0.8, z * tall * 0.8, brick or i % 3 != 1))
+        out.append(Rock((0, 0), rx * 0.62, tall * 0.62, seed, 6))  # 속: 틈으로 바닥이 비치지 않게
+    rocks(p, fx, fy, out, BRICK if brick else ROCK, seed)
+    if not brick:
+        for t in (-0.75, 0.55):
+            tuft(p, fx + t * rx, fy + ry * 0.62, 4, 4, GREEN, 0.7, 1.2)
     return p
 
 
@@ -328,6 +325,8 @@ KIT = {
         ("rock", "large_a", lambda *z: rock(*z, 115, R3)), ("rock", "large_b", lambda *z: rock(*z, 116, R3)), ("rock", "slab_a", lambda *z: rock(*z, 117, SLAB)), ("rock", "slab_b", lambda *z: rock(*z, 118, SLAB)),
         ("rock", "mossy", lambda *z: rock(*z, 119, R3, 0.5)), ("boulder_mossy", "a", lambda *z: rock(*z, 120, [(0.0, 0.7, 1.0), (0.6, 0.38, 0.42), (-0.58, 0.42, 0.4)], 0.5)),
         ("boulder_mossy", "b", lambda *z: rock(*z, 121, [(0.05, 0.72, 0.95), (-0.6, 0.38, 0.36), (0.55, 0.42, 0.46)], 0.5)),
+        ("rubble", "small", lambda *z: rubble(*z, 141, 7)), ("rubble", "small_b", lambda *z: rubble(*z, 142, 7)), ("rubble", "large", lambda *z: rubble(*z, 143, 11)), ("rubble", "large_b", lambda *z: rubble(*z, 144, 11)),
+        ("rubble", "scatter", lambda *z: rubble(*z, 145, 9, False, True)), ("rubble", "brick", lambda *z: rubble(*z, 146, 9, True)), ("rubble", "brick_large", lambda *z: rubble(*z, 147, 13, True)),
         ("weeds", "tuft_a", lambda *z: weeds(*z, 131, "tuft")), ("weeds", "tuft_b", lambda *z: weeds(*z, 132, "tuft")), ("weeds", "tuft_dry", lambda *z: weeds(*z, 133, "dry")),
         ("weeds", "fern", lambda *z: weeds(*z, 134, "fern")), ("weeds", "dead_bush", lambda *z: weeds(*z, 135, "dead")), ("weeds", "bramble", lambda *z: weeds(*z, 136, "bramble")), ("weeds", "sprouts", lambda *z: weeds(*z, 137, "sprouts")),
     ],
