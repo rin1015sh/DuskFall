@@ -256,7 +256,8 @@ func test_ashbrook_vale_region() -> void:
 			for z: String in g.zones(Vector2i(int(sp["cell"][0]), int(sp["cell"][1]))):
 				zones[z] = true
 	for z: Dictionary in map["zones"]:
-		assert_true(zones.has(z["id"]), "구역 %s에 적" % z["id"])
+		if z["id"] != "hawk_rock":  # 싸움 없는 볼거리(매바위 고원 2026-12-27)
+			assert_true(zones.has(z["id"]), "구역 %s에 적" % z["id"])
 	assert_false(_db().get_entry("dialogue", "bandit_toll").is_empty(), "통행소 대화")
 	# 맵 전면 개편(2026-12-19): 높이 0~16 — 감시탑 대지 10, 고블린 분지 2, 거미 숲 고원 7, 북쪽 산줄기 12↑
 	assert_eq(g.height(Vector2i(83, 20)), 10, "감시탑 대지 높이 10")

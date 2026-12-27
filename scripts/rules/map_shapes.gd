@@ -536,6 +536,7 @@ static func _layer_mask(t: Dictionary, layer: Dictionary) -> void:
 	var at: Array = layer.get("at", [0, 0])
 	var legend: Dictionary = layer["legend"]
 	var rows: Array = layer["rows"]
+	var bare := {}
 	for y in rows.size():
 		var row := String(rows[y])
 		for x in row.length():
@@ -547,6 +548,8 @@ static func _layer_mask(t: Dictionary, layer: Dictionary) -> void:
 			_paint(t, i, l)
 			if l.has("height"):
 				t["height"][i] = int(l["height"])
+			if bool(l.get("bare", false)):
+				bare[i] = true
 			if bool(l.get("clear", false)):
 				(t["surface"] as Dictionary).erase(i)
 				for f: String in ["wall", "impassable", "climb"]:
@@ -555,6 +558,8 @@ static func _layer_mask(t: Dictionary, layer: Dictionary) -> void:
 				t["surface"][i] = String(l["surface"])
 			for f: String in l.get("flags", []):
 				set_flag(t, i, f)
+	if bare.size() > 0:  # 범례 `bare`: 앞 층이 그 칸에 흩은 장식(나무·바위)도 걷는다
+		t["props"] = (t["props"] as Array).filter(func(p: Dictionary) -> bool: return not bare.has(idx(t, Vector2i(floori(float(p["at"][0])), floori(float(p["at"][1]))))))
 
 
 static func _layer_light(t: Dictionary, layer: Dictionary) -> void:
