@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 등 꺼진 골목 | 49,61 | `trick` | 중립 | 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`) | [lm_trick](../04_Dialogue_Database/lm_trick.md) | `data/maps/lent_market.json:57` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 등 꺼진 골목 | 49,61 | `trick` | 중립 | 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`) | [lm_trick](../04_Dialogue_Database/lm_trick.md) | `data/maps/lent_market.json:280` |
 
 겉모습: 인형 설정 `{"accent": "#a84038", "hair": "#1e1a1a", "hair_style": "hair_swept", "outfit_parts": ["glove_left"], "skin": "#c8a080", "tunic": "#3a4a3a"}` · 그림 `res://assets/actors/monsters/raider_archer.webp`
 
@@ -56,7 +56,7 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/lm_trick.md#node-greet) | 시작 | 이 골목은 등이 꺼져 있는데도 트릭의 손은 제 빠르기로 움직입니다. 손가락 위로 동전 하나를 굴리는 솜씨가 여간 아닙니다. 몸에 모래를 꽤 지니고 있는 모양입니다. 「[proud]조합 모래를 제일 많이 훔친 사람을 만나셨네. 자랑이 아니라 이력서야. 큰 걸 같이 할 사람을 찾거든.[/proud]」 | `bye`, `offer` |
+| [greet](../04_Dialogue_Database/lm_trick.md#node-greet) | 시작 | 이 골목은 등이 꺼져 있는데도 트릭의 손은 제 빠르기로 움직입니다. 손가락 위로 동전 하나를 굴리는 솜씨가 여간 아닙니다. 「[proud]조합 모래를 제일 많이 훔친 사람을 만나셨네. 자랑이 아니라 이력서야. 큰 걸 같이 할 사람을 찾거든.[/proud]」 | `bye`, `offer` |
 | [offer](../04_Dialogue_Database/lm_trick.md#node-offer) | `greet` 1번; `again` 1번 | 트릭이 손가락 셋을 펴 보입니다. 「지하 금고에 반지가 하나 있어. [gold]'첫 시간.'[/gold] 이 장터에서 처음 깎은 모래로 만든 거. 가져오면 사백. 길은 셋. 창구의 벨로를 말로 녹이든가, 창고 지붕을 타고 문서고 창으로 들어가든가, 야적장 밑에서 기어 올라가든가. 모래시계 차례를 틀리면 골렘이 일어나니까 읽고 뒤집어.」 | `bye`, `filed` |
 | [filed](../04_Dialogue_Database/lm_trick.md#node-filed) | `offer` 2번 | 손가락 위를 구르던 동전이 멈춥니다. 「[stern]…모르고 온 거야? 골목 깨진 등 밑을 봐. 나는 그걸 보고 나서 이 일을 시작했어. 그 전에는 그냥 도둑이었고.[/stern]」 | `bye` |
 | [again](../04_Dialogue_Database/lm_trick.md#node-again) | 시작 | 「[grin]빈손이네. 서두를 건 없어. 이 땅에서 제일 흔한 게 낮이니까.[/grin]」 | `bye`, `offer` |

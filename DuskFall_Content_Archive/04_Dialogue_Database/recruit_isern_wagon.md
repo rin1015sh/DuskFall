@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [언덕길](../02_World_and_Maps/ember_road.md)의 [이세른 몰라스](../03_NPC_Database/isern.md)에게 말 걸기(칸 58,28) | 꺼짐(`isern_recruited`) 그리고 꺼짐(`dead_isern`) | `data/maps/ember_road.json:89` |
+| [언덕길](../02_World_and_Maps/ember_road.md)의 [이세른 몰라스](../03_NPC_Database/isern.md)에게 말 걸기(칸 58,28) | 꺼짐(`isern_recruited`) 그리고 꺼짐(`dead_isern`) | `data/maps/ember_road.json:579` |
 
 ## 시작 노드
 

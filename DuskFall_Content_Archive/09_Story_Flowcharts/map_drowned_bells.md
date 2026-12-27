@@ -2,7 +2,7 @@
 
 [종골](../02_World_and_Maps/drowned_bells.md)에서 켜지는 깃발 가운데 퀘스트나 에필로그가 읽는 것만 그렸다. 마름모는 대화, 노란 칸은 깃발, 초록은 퀘스트 완료·실패, 보라는 에필로그 장면, 점선은 조건이다. 화살표 글은 고르는 말이다.
 
-화살표 글은 그 결과로 가는 가장 짧은 길에서 마지막으로 고르는 말과 그 길의 마지막 판정이다. 다른 길은 대화 문서에 있다. 화살표 92개의 근거 줄은 [story_edges.json](story_edges.json)에 있다.
+화살표 글은 그 결과로 가는 가장 짧은 길에서 마지막으로 고르는 말과 그 길의 마지막 판정이다. 다른 길은 대화 문서에 있다. 화살표 105개의 근거 줄은 [story_edges.json](story_edges.json)에 있다.
 
 ```mermaid
 flowchart LR
@@ -49,27 +49,37 @@ flowchart LR
   n34{"그물 깁는 사람<br/>db_folk"}:::dlg
   n35{"뱃사공 핌<br/>db_pim"}:::dlg
   n36{"젖은 종지기<br/>dead_wet_walker"}:::dlg
-  n37["종골 버티기 전투  belfry <br/>4라운드 버팀 또는 전멸"]:::dlg
-  n38(["db_tower_held"]):::flag
-  n39["종골의 촌장 오다 벨름( oda )<br/> oda  죽음"]:::fight
-  n40(["dead_oda_belm"]):::flag
-  n41["종골 물체·장치  tune_cracked <br/>장치 작동(순서 3.0/4.0번째)"]:::dlg
-  n42(["db_vault_open"]):::flag
-  n43["종골 물체·장치  tune_small <br/>장치 작동(순서 1.0/4.0번째)"]:::dlg
-  n44["종골 물체·장치  tune_mute <br/>장치 작동(순서 4.0/4.0번째)"]:::dlg
-  n45["종골 물체·장치  tune_great <br/>장치 작동(순서 2.0/4.0번째)"]:::dlg
-  n46(["db_salvage_known"]):::flag
-  n47["종골 물체·장치  pit_valve <br/>장치 작동"]:::dlg
-  n48(["db_pit_dry"]):::flag
-  n49(["db_pim_rope"]):::flag
-  n50["종골 살펴보기 닳은 밧줄 고리  quarry_marks <br/>살펴보기 성공"]:::dlg
-  n51{"베 짜는 레나<br/>db_renna"}:::dlg
-  n52(["db_renna_witness"]):::flag
-  n53(["db_oda_suspect"]):::flag
-  n54["종골 살펴보기 마을 공고문  village_notice <br/>살펴보기 성공"]:::dlg
-  n55(["db_notice"]):::flag
-  n56(["db_salvage_fight"]):::flag
-  n57(["db_lasko_dead"]):::flag
+  n37{"종지기 그렌<br/>sq_gren"}:::dlg
+  n38(["qb_done"]):::flag
+  n39(["조용한 종<br/>시작"]):::quest
+  n40["종골 물체·장치  supper_bell_d <br/>장치 작동(순서 2.0/4.0번째)"]:::dlg
+  n41(["qb_right"]):::flag
+  n42["종골 물체·장치  supper_bell_c <br/>장치 작동(순서 4.0/4.0번째)"]:::dlg
+  n43["종골 물체·장치  supper_bell_b <br/>장치 작동(순서 1.0/4.0번째)"]:::dlg
+  n44["종골 물체·장치  supper_bell_a <br/>장치 작동(순서 3.0/4.0번째)"]:::dlg
+  n45(["qb_asked"]):::flag
+  n46["종골 버티기 전투  belfry <br/>4라운드 버팀 또는 전멸"]:::dlg
+  n47(["db_tower_held"]):::flag
+  n48["종골의 촌장 오다 벨름( oda )<br/> oda  죽음"]:::fight
+  n49(["dead_oda_belm"]):::flag
+  n50["종골 물체·장치  tune_cracked <br/>장치 작동(순서 3.0/4.0번째)"]:::dlg
+  n51(["db_vault_open"]):::flag
+  n52["종골 물체·장치  tune_small <br/>장치 작동(순서 1.0/4.0번째)"]:::dlg
+  n53["종골 물체·장치  tune_mute <br/>장치 작동(순서 4.0/4.0번째)"]:::dlg
+  n54["종골 물체·장치  tune_great <br/>장치 작동(순서 2.0/4.0번째)"]:::dlg
+  n55(["db_salvage_known"]):::flag
+  n56["종골 물체·장치  pit_valve <br/>장치 작동"]:::dlg
+  n57(["db_pit_dry"]):::flag
+  n58(["qb_hint"]):::flag
+  n59(["db_pim_rope"]):::flag
+  n60["종골 살펴보기 닳은 밧줄 고리  quarry_marks <br/>살펴보기 성공"]:::dlg
+  n61{"베 짜는 레나<br/>db_renna"}:::dlg
+  n62(["db_renna_witness"]):::flag
+  n63(["db_oda_suspect"]):::flag
+  n64["종골 살펴보기 마을 공고문  village_notice <br/>살펴보기 성공"]:::dlg
+  n65(["db_notice"]):::flag
+  n66(["db_salvage_fight"]):::flag
+  n67(["db_lasko_dead"]):::flag
   n0 -->|"(눈을 감겨 준다)"| n1
   n2 --> n1
   n1 --> n3
@@ -131,39 +141,52 @@ flowchart LR
   n35 -->|"아직도 하고 있다고… 그럴 수도 있겠…"| n33
   n36 -->|"왜 물에서 걸어 나왔어요?"| n33
   n33 --> n3
-  n37 --> n38
-  n38 --> n3
-  n39 --> n40
-  n40 --> n10
-  n41 --> n42
-  n43 --> n42
-  n44 --> n42
-  n45 --> n42
-  n42 --> n3
-  n8 -->|"손잡이부터 찾아올게요."| n46
-  n8 -->|"그럼 라스코 둔의 아버지네요."| n46
-  n35 -->|"고마워. 그물 밑이라 이거지."| n46
-  n46 --> n6
-  n47 --> n48
-  n48 --> n3
-  n35 -->|"부두에서 공방으로 가는 밧줄도 네 솜…"| n49
-  n35 -->|"너 거길 혼자 올라갔어? 다음엔 어른…"| n49
-  n50 --> n49
-  n49 --> n3
-  n51 -->|"들려줘서 고마워요."| n52
-  n51 -->|"아무한테나 옮기진 않을게요."| n52
-  n52 --> n10
-  n8 -->|"그 손, 뭘 돌리던 손이에요? 판정 통찰(지혜) DC 13"| n53
-  n36 -->|"수문은 누가 닫았어요?"| n53
-  n53 --> n10
-  n54 --> n55
+  n37 -->|"다들 듣고 있어요."| n38
+  n38 --> n39
+  n40 --> n41
+  n42 --> n41
+  n43 --> n41
+  n44 --> n41
+  n41 -.->|"조건"| n37
+  n41 --> n39
+  n37 -->|"(종 앞의 물그릇을 가리킨다) 물결로… 판정 자연(지능) DC 11"| n45
+  n37 -->|"해 볼게요."| n45
+  n45 --> n39
+  n46 --> n47
+  n47 --> n3
+  n48 --> n49
+  n49 --> n10
+  n50 --> n51
+  n52 --> n51
+  n53 --> n51
+  n54 --> n51
+  n51 --> n3
+  n8 -->|"손잡이부터 찾아올게요."| n55
+  n8 -->|"그럼 라스코 둔의 아버지네요."| n55
+  n35 -->|"고마워. 그물 밑이라 이거지."| n55
   n55 --> n6
-  n4 -->|"(칼을 뽑는다)"| n56
-  n56 --> n6
-  n21 --> n57
-  n57 --> n6
+  n56 --> n57
+  n57 --> n3
+  n37 -->|"(종 앞의 물그릇을 가리킨다) 물결로… 판정 자연(지능) DC 11"| n58
+  n58 --> n39
+  n35 -->|"부두에서 공방으로 가는 밧줄도 네 솜…"| n59
+  n35 -->|"너 거길 혼자 올라갔어? 다음엔 어른…"| n59
+  n60 --> n59
+  n59 --> n3
+  n61 -->|"들려줘서 고마워요."| n62
+  n61 -->|"아무한테나 옮기진 않을게요."| n62
+  n62 --> n10
+  n8 -->|"그 손, 뭘 돌리던 손이에요? 판정 통찰(지혜) DC 13"| n63
+  n36 -->|"수문은 누가 닫았어요?"| n63
+  n63 --> n10
+  n64 --> n65
+  n65 --> n6
+  n4 -->|"(칼을 뽑는다)"| n66
+  n66 --> n6
+  n21 --> n67
+  n67 --> n6
 ```
 
 ## 이 그림의 대화
 
-[db_hagen](../04_Dialogue_Database/db_hagen.md), [db_lasko](../04_Dialogue_Database/db_lasko.md), [db_oda](../04_Dialogue_Database/db_oda.md), [db_pim_bell](../04_Dialogue_Database/db_pim_bell.md), [db_arrive](../04_Dialogue_Database/db_arrive.md), [db_folk](../04_Dialogue_Database/db_folk.md), [db_pim](../04_Dialogue_Database/db_pim.md), [dead_wet_walker](../04_Dialogue_Database/dead_wet_walker.md), [db_renna](../04_Dialogue_Database/db_renna.md)
+[db_hagen](../04_Dialogue_Database/db_hagen.md), [db_lasko](../04_Dialogue_Database/db_lasko.md), [db_oda](../04_Dialogue_Database/db_oda.md), [db_pim_bell](../04_Dialogue_Database/db_pim_bell.md), [db_arrive](../04_Dialogue_Database/db_arrive.md), [db_folk](../04_Dialogue_Database/db_folk.md), [db_pim](../04_Dialogue_Database/db_pim.md), [dead_wet_walker](../04_Dialogue_Database/dead_wet_walker.md), [sq_gren](../04_Dialogue_Database/sq_gren.md), [db_renna](../04_Dialogue_Database/db_renna.md)

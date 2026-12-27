@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [테반 루크](../03_NPC_Database/teven.md)에게 말 걸기(칸 209,78) | 꺼짐(`first_anchor_cut`) 그리고 꺼짐(`seventh_anchor_cut`) | `data/maps/calledan.json:810` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [테반 루크](../03_NPC_Database/teven.md)에게 말 걸기(칸 209,78) | 꺼짐(`first_anchor_cut`) 그리고 꺼짐(`seventh_anchor_cut`) | `data/maps/calledan.json:1110` |
 
 ## 시작 노드
 
@@ -55,12 +55,12 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 비슷해요. 당신을 끊으러 왔어요. | — | → [cut](#node-cut) | 구현 완료 — 줄거리 시뮬레이션(x_rite) · 엔진 실행 | `20` |
-| 2 | 장의사는 아니에요. 왜 이 자리에 자원했어요? | — | → [why](#node-why) | 구현 완료 — 줄거리 시뮬레이션(x_rite) · 엔진 실행 | `27` |
-| 3 | 줄자는 다음에요. 조금만 더 붙들고 계세요. | — | → [keep](#node-keep) | 구현 완료 — 엔진 실행 | `34` |
+| 2 | 장의사는 아니에요. 왜 이 자리에 자원했어요? | — | → [why](#node-why) | 구현 완료 — 줄거리 시뮬레이션(x_rite) · 엔진 실행 | `28` |
+| 3 | 줄자는 다음에요. 조금만 더 붙들고 계세요. | — | → [keep](#node-keep) | 구현 완료 — 엔진 실행 | `35` |
 
 ### node why
 
-`data/dialogues/first_anchor.json:43` · 화자 닻 테반 루크
+`data/dialogues/first_anchor.json:44` · 화자 닻 테반 루크
 
 > 「왕이 울었거든. 140년 왕 노릇에 처음이었네. 리세아 왕비 기일이었지. 그 늙은이가 코까지 푸는 걸 보니, 이 사람이 다시 안 울 수만 있다면 해 하나쯤이야 싶더군.」 테반이 웃다가 기침을 합니다. 「[smile]틀렸지. [slow]그래도 그땐 맞았네.[/slow][/smile]」
 
@@ -68,11 +68,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(x_rite) · 엔진 실행 | `56` |
+| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(x_rite) · 엔진 실행 | `57` |
 
 ### node cut
 
-`data/dialogues/first_anchor.json:65` · 화자 닻 테반 루크 · **대화 끝**
+`data/dialogues/first_anchor.json:66` · 화자 닻 테반 루크 · **대화 끝**
 
 > 빛줄기가 끊어지고, [gold]종이 웁니다.[/gold] 테반이 지팡이에 몸을 기댄 채 웃습니다. 「[smile]고맙네. 관은 작은 걸로 하게. 서 있는 동안 좀 줄었어. …왕한테 전하게. [fade]울어도 된다고.[/fade][/smile]」
 
@@ -80,7 +80,7 @@ flowchart TD
 
 ### node keep
 
-`data/dialogues/first_anchor.json:83` · 화자 닻 테반 루크 · **대화 끝**
+`data/dialogues/first_anchor.json:84` · 화자 닻 테반 루크 · **대화 끝**
 
 > 테반이 지팡이를 고쳐 쥡니다. 「그러지. 붙들고 안 놓는 건 늙은이들이 잘하네. 장의사한테는 내일 오라고 하게. 여긴 내일이 없으니까.」
 
@@ -98,5 +98,5 @@ flowchart TD
 | 켜지는 깃발·태그 | 그 뒤 영향받는 콘텐츠 |
 |---|---|
 | [`knows_teven_why`](../10_World_State_and_Flags/flags_klmn.md#knows_teven_why) | 퀘스트 [서쪽 망루의 닻](../05_Quest_Database/sq_first_anchor.md) — 퀘스트 단계 why<br>종 `bell_4` — 종소식 조건 |
-| [`first_anchor_cut`](../10_World_State_and_Flags/flags_def.md#first_anchor_cut) | 대화 [vesperon_last/q1](../04_Dialogue_Database/vesperon_last.md#node-q1) 선택지 2 — 선택지 조건<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [테반 루크](../03_NPC_Database/teven.md)(`teven`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `teven_beam` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `teven_rest` — 굳은 사람·장면 인물 등장 조건<br>퀘스트 [서쪽 망루의 닻](../05_Quest_Database/sq_first_anchor.md) — 퀘스트 단계 cut (완료) |
+| [`first_anchor_cut`](../10_World_State_and_Flags/flags_def.md#first_anchor_cut) | 대화 [night_anchor](../04_Dialogue_Database/night_anchor.md) — 긴 휴식 장면 조건<br>대화 [vesperon_last/q1](../04_Dialogue_Database/vesperon_last.md#node-q1) 선택지 2 — 선택지 조건<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [테반 루크](../03_NPC_Database/teven.md)(`teven`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `teven_beam` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `teven_rest` — 굳은 사람·장면 인물 등장 조건<br>퀘스트 [서쪽 망루의 닻](../05_Quest_Database/sq_first_anchor.md) — 퀘스트 단계 cut (완료) |
 | [`first_anchor_kept`](../10_World_State_and_Flags/flags_def.md#first_anchor_kept) | 퀘스트 [서쪽 망루의 닻](../05_Quest_Database/sq_first_anchor.md) — 퀘스트 단계 end_kept (완료) |

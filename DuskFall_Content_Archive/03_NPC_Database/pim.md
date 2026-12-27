@@ -24,10 +24,10 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [종골](../02_World_and_Maps/drowned_bells.md) | 말뚝마을 | 24,25 | `pim` | 중립 | 꺼짐(`db_hagen_done`) 그리고 꺼짐(`dead_pim`) | [db_pim](../04_Dialogue_Database/db_pim.md) | `data/maps/drowned_bells.json:43` |
-| [종골](../02_World_and_Maps/drowned_bells.md) | 종 구덩이 > 종 구덩이 | 133,16 | `pim_pit` | 중립 | `db_hagen_done` 그리고 꺼짐(`db_bell_right`) 그리고 꺼짐(`db_bell_broken`) 그리고 꺼짐(`db_bell_sold`) 그리고 꺼짐(`dead_pim`) | [db_pim_bell](../04_Dialogue_Database/db_pim_bell.md) | `data/maps/drowned_bells.json:56` |
-| [종골](../02_World_and_Maps/drowned_bells.md) | 말뚝마을 | 27,23 | `pim_after` | 중립 | (`db_bell_right` 또는 `db_bell_broken`) 그리고 꺼짐(`dead_pim`) | [db_pim_after](../04_Dialogue_Database/db_pim_after.md) | `data/maps/drowned_bells.json:69` |
-| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 40,32 | `pim_runner` | 중립 | `db_pim_leaves` 그리고 꺼짐(`dead_pim`) | [lm_pim](../04_Dialogue_Database/lm_pim.md) | `data/maps/lent_market.json:95` |
+| [종골](../02_World_and_Maps/drowned_bells.md) | 말뚝마을 | 24,25 | `pim` | 중립 | 꺼짐(`db_hagen_done`) 그리고 꺼짐(`dead_pim`) | [db_pim](../04_Dialogue_Database/db_pim.md) | `data/maps/drowned_bells.json:67` |
+| [종골](../02_World_and_Maps/drowned_bells.md) | 종 구덩이 > 종 구덩이 | 133,16 | `pim_pit` | 중립 | `db_hagen_done` 그리고 꺼짐(`db_bell_right`) 그리고 꺼짐(`db_bell_broken`) 그리고 꺼짐(`db_bell_sold`) 그리고 꺼짐(`dead_pim`) | [db_pim_bell](../04_Dialogue_Database/db_pim_bell.md) | `data/maps/drowned_bells.json:80` |
+| [종골](../02_World_and_Maps/drowned_bells.md) | 말뚝마을 | 27,23 | `pim_after` | 중립 | (`db_bell_right` 또는 `db_bell_broken`) 그리고 꺼짐(`dead_pim`) | [db_pim_after](../04_Dialogue_Database/db_pim_after.md) | `data/maps/drowned_bells.json:93` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 40,32 | `pim_runner` | 중립 | `db_pim_leaves` 그리고 꺼짐(`dead_pim`) | [lm_pim](../04_Dialogue_Database/lm_pim.md) | `data/maps/lent_market.json:341` |
 
 겉모습: 인형 설정 `{"accent": "#c8a03a", "hair": "#6a3a1e", "hair_style": "hair_messy", "outfit_parts": ["scarf"], "skin": "#d0a888", "tunic": "#4a7a72"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 
@@ -49,7 +49,7 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/db_pim.md#node-greet) | 시작 | 열두어 살쯤 된 아이가 부두에 매달려 물속을 들여다봅니다. 손가락으로 난간을 톡톡 두드리는데, 뭔가를 세고 있는 모양입니다. 「들려요? 한 번 치고 다음에 칠 때까지, 셀 때마다 똑같아요. 저절로 울리는 거면 안 그래요. [b]사람이 치는 거예요.[/b]」 | `bye`, `heir`, `lasko`, `way`, `who` |
+| [greet](../04_Dialogue_Database/db_pim.md#node-greet) | 시작 | 열두어 살쯤 된 아이가 부두에 매달려 물속을 들여다봅니다. 손가락으로 난간을 톡톡 두드립니다. 「들려요? 한 번 치고 다음에 칠 때까지, 셀 때마다 똑같아요. 저절로 울리는 거면 안 그래요. [b]사람이 치는 거예요.[/b]」 | `bye`, `heir`, `lasko`, `way`, `who` |
 | [who](../04_Dialogue_Database/db_pim.md#node-who) | `greet` 1번; `greet2` 1번 | 「하겐 할아버지요. 나는 못 봤는데 다들 그래요. 추를 떼러 내려갔다고. 떼러 간 사람이 왜 치겠어요? 못 떼서 그러는 거예요. [slow]아직도 하고 있는 거예요.[/slow]」 | `greet2` |
 | [way](../04_Dialogue_Database/db_pim.md#node-way) | `greet` 3번; `greet2` 2번 | 「[grin][whisper]비밀인데요.[/whisper] 북서쪽 벼랑 위에 옛날 채석장이 있어요. 거기 돌 고리에 내가 밧줄을 매 놨어요. 종루까지 가요. 꼭대기에서 치면 아래서 대답해요. …대답만 하는 건 아니지만.[/grin]」 | `greet2` |
 | [lasko](../04_Dialogue_Database/db_pim.md#node-lasko) | `greet` 4번; `greet2` 3번 | 「라스코는 나쁜 사람 아니에요. 화난 사람이에요. 아버지가 도둑이라고 여기서 쫓겨났거든요. 수문 손잡이 가져간 것도 그래서예요. 물 빠지면 다 볼 거 아니냐고. 근데 막상 겁나서 못 돌려요. 궤짝에 넣어 놨어요. 그물 밑에.」 | `greet2` |
@@ -67,7 +67,7 @@
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/db_pim_bell.md#node-greet) | 시작 | 핌이 노를 지팡이처럼 짚고 여기까지 내려와 있습니다. 종 앞에 쪼그리고 앉아 안쪽을 들여다봅니다. 「안에 이름이 있어요. 거꾸로 부어서 안쪽에 새긴 거예요. '[gold]하루 닫음.[/gold]' 이거, 어떻게 할 거예요?」 | `broken`, `right`, `sell` |
-| [right](../04_Dialogue_Database/db_pim_bell.md#node-right) | `greet` 1번 | 밧줄을 걸고 다 같이 당기자 종이 천천히 일어섭니다. 핌이 노 끝으로 [gold]딱 한 번[/gold] 종을 칩니다. 소리는 둑을 넘어 골짜기 아래까지 퍼져 가는데, 이번에는 누구도 느려지지 않습니다. 위에서 사람들이 문패를 들고 내려오기 시작합니다. 이제는 수를 세지 않고 [slow]이름을 부르면서 옵니다.[/slow] | — |
+| [right](../04_Dialogue_Database/db_pim_bell.md#node-right) | `greet` 1번 | 밧줄을 걸고 다 같이 당기자 종이 천천히 일어섭니다. 핌이 노 끝으로 [gold]딱 한 번[/gold] 종을 칩니다. 소리는 둑을 넘어 골짜기 아래까지 퍼져 가는데, 이번에는 누구도 느려지지 않습니다. 위에서 사람들이 문패를 들고 내려오기 시작합니다. 이제는 수를 세지 않고 이름을 부르면서 옵니다. | — |
 | [broken](../04_Dialogue_Database/db_pim_bell.md#node-broken) | `greet` 2번 | 세 번째 망치질에 금이 가고, 다섯 번째에 종이 갈라집니다. 이상하게도 소리는 전혀 나지 않습니다. 핌은 조각 하나를 주워 주머니에 넣고, 바닥에 떨어진 추를 당신 쪽으로 발로 밉니다. 「이건 가져가요. 하겐 할아버지가 십오 년 동안 떼려던 거잖아요. [slow]드디어 뗐네요.[/slow]」 | — |
 | [sell](../04_Dialogue_Database/db_pim_bell.md#node-sell) | `greet` 3번 | 인양꾼들이 도르래를 메고 내려옵니다. 종을 천으로 싸는데, 글자가 새겨진 안쪽부터 가려서 묶습니다. 끝까지 지켜보던 핌은 노를 어깨에 메고 먼저 올라가 버립니다. 당신에게 인사는 하지 않습니다. 이틀 뒤 말뚝마을은 텅 비고, 그 자리에 인양꾼들의 장이 섭니다. | — |
 

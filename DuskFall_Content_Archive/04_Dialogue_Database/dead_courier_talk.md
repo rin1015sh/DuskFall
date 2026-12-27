@@ -53,7 +53,7 @@ flowchart TD
 
 `data/dialogues/dead_courier_talk.json:10` · 화자 엎어진 전령
 
-> 전령이 입을 열자 말보다 먼저 재가 흘러나옵니다. 그러고도 전할 것이 남은 모양입니다. 「[wave]…전달. 사항.[/wave]」
+> 전령이 입을 열자 말보다 먼저 재가 흘러나옵니다. 「[wave]…전달. 사항.[/wave]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
@@ -102,7 +102,7 @@ flowchart TD
 
 `data/dialogues/dead_courier_talk.json:25` · 화자 엎어진 전령 · **대화 끝**
 
-> 가방 끈을 꼭 쥐고 있던 손가락이 스르르 풀립니다. 이제 전할 것을 다 전한 모양입니다.
+> 가방 끈을 꼭 쥐고 있던 손가락이 스르르 풀립니다.
 
 도착 효과: 깃발 켬: [`dead_courier_talk_done`](../10_World_State_and_Flags/flags_def.md#dead_courier_talk_done)
 

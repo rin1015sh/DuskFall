@@ -65,23 +65,23 @@ flowchart TD
 |---|---|---|---|---|---|
 | 1 | 정원에서 왕이 한 약속, 아직 생각나요? | `bargain_for_torvan` | → [bargain](#node-bargain) | 구현 완료 — 엔진 실행 | `29` |
 | 2 | 문은 맡길게요. 가요, 토르방. | — | → [held](#node-held) | 구현 완료 — 엔진 실행 | `39` |
-| 3 | 문 앞에는 다른 사람도 설 수 있어요. 아이 곁에는 당신뿐이에요. | 꺼짐(`torvan_trusts_party`)<br>🎲 설득(매력) DC 18 | 성공 → [stayed](#node-stayed)<br>실패 → [held_sorry](#node-held_sorry)<br>실패 대답: 「다른 놈을 세우면, 겁날 때 닫는다. 나도 그랬으니까. 난 두 번은 안 닫는다. …이번엔 [b]내가[/b] 정한다.」 토르방이 끈을 당겨 보고, 같은 끈을 한 번 더 당겨 봅니다. 그러고는 자리에서 일어섭니다. 「됐다. …됐다. 고맙다는 말은 살아서 돌아온 다음에.」 | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, seat, side, side_fight, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `46` |
-| 4 | 묶인 사람들도 같이 풀어 줬잖아요. 한 번만 더 내 말 듣고, 리네한테 가요. | `torvan_trusts_party`<br>🎲 설득(매력) DC 14 | 성공 → [stayed](#node-stayed)<br>실패 → [held_sorry](#node-held_sorry)<br>실패 대답: 「그래. 그 줄은 같이 끊었지. 그래서 간다. 이번엔 더 많이 나온다. 막아서는 놈이 없어야 하고. …이번엔 [b]내가[/b] 정한다.」 토르방이 끈을 당겨 보고, 같은 끈을 한 번 더 당겨 봅니다. 그러고는 자리에서 일어섭니다. 「됐다. …됐다. 고맙다는 말은 살아서 돌아온 다음에.」 | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, seat, side, side_fight, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `59` |
-| 5 | 리네 곁에 있으려면 해를 잡는 손부터 막아야죠. 같이 올라가요. | `torvan_daughter_left` 그리고 꺼짐(`torvan_daughter_woken`)<br>🎲 설득(매력) DC 16 | 성공 → [stayed_party](#node-stayed_party)<br>실패 → [held_sorry](#node-held_sorry)<br>실패 대답: 「해는 너희가 맡아라. 그 애는 관문 안에 있다. 깨면 문으로 뛸 거다. 그때 문이 [b]열려 있어야[/b] 한다. …이번엔 내가 정한다.」 토르방이 끈을 당겨 보고, 같은 끈을 한 번 더 당겨 봅니다. 그러고는 자리에서 일어섭니다. 「됐다. …됐다. 고맙다는 말은 살아서 돌아온 다음에.」 | 구현 완료 — 엔진 실행 | `75` |
+| 3 | 문 앞에는 다른 사람도 설 수 있어요. 아이 곁에는 당신뿐이에요. | 꺼짐(`torvan_trusts_party`)<br>🎲 설득(매력) DC 18 | 성공 → [stayed](#node-stayed)<br>실패 → [held_sorry](#node-held_sorry)<br>실패 대답: 「다른 놈을 세우면, 겁날 때 닫는다. 나도 그랬으니까. 난 두 번은 안 닫는다. …이번엔 [b]내가[/b] 정한다.」 토르방이 끈을 당겨 보고, 같은 끈을 한 번 더 당겨 봅니다. 그러고는 자리에서 일어섭니다. 「됐다. …됐다. 고맙다는 말은 살아서 돌아온 다음에.」 | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, seat, side, side_fight, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `48` |
+| 4 | 묶인 사람들도 같이 풀어 줬잖아요. 한 번만 더 내 말 듣고, 리네한테 가요. | `torvan_trusts_party`<br>🎲 설득(매력) DC 14 | 성공 → [stayed](#node-stayed)<br>실패 → [held_sorry](#node-held_sorry)<br>실패 대답: 「그래. 그 줄은 같이 끊었지. 그래서 간다. 이번엔 더 많이 나온다. 막아서는 놈이 없어야 하고. …이번엔 [b]내가[/b] 정한다.」 토르방이 끈을 당겨 보고, 같은 끈을 한 번 더 당겨 봅니다. 그러고는 자리에서 일어섭니다. 「됐다. …됐다. 고맙다는 말은 살아서 돌아온 다음에.」 | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, seat, side, side_fight, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `61` |
+| 5 | 리네 곁에 있으려면 해를 잡는 손부터 막아야죠. 같이 올라가요. | `torvan_daughter_left` 그리고 꺼짐(`torvan_daughter_woken`)<br>🎲 설득(매력) DC 16 | 성공 → [stayed_party](#node-stayed_party)<br>실패 → [held_sorry](#node-held_sorry)<br>실패 대답: 「해는 너희가 맡아라. 그 애는 관문 안에 있다. 깨면 문으로 뛸 거다. 그때 문이 [b]열려 있어야[/b] 한다. …이번엔 내가 정한다.」 토르방이 끈을 당겨 보고, 같은 끈을 한 번 더 당겨 봅니다. 그러고는 자리에서 일어섭니다. 「됐다. …됐다. 고맙다는 말은 살아서 돌아온 다음에.」 | 구현 완료 — 엔진 실행 | `78` |
 
 ### node bargain
 
-`data/dialogues/torvan_gate.json:94` · 화자 토르방 하르크
+`data/dialogues/torvan_gate.json:98` · 화자 토르방 하르크
 
 > 「[sad]…다섯 살 그대로. 아프지 않고. [wave]영원히.[/wave][/sad]」 토르방이 칼을 꽉 쥡니다. 「[sad]밤마다 그 말을 듣는다. 깨면 싫다고 한다. 애는 [b]커야[/b] 한다. 이도 빠지고. 내가 늙는 것도 보고.[/sad]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 그 대답이면 됐어요. | — | → [greet](#node-greet)<br>대답(도착 글 대신): 「그래. 됐다.」 토르방이 고개를 끄덕이고 칼에서 손을 뗍니다. 「그럼 관문 얘기다. 해가 지면 다 한꺼번에 몰려나온다. 문 앞에 누가 있어야 한다. 열어 두고 지키는 놈이.」 | 구현 완료 — 엔진 실행 | `101` |
+| 1 | 그 대답이면 됐어요. | — | → [greet](#node-greet)<br>대답(도착 글 대신): 「그래. 됐다.」 토르방이 고개를 끄덕이고 칼에서 손을 뗍니다. 「그럼 관문 얘기다. 해가 지면 다 한꺼번에 몰려나온다. 문 앞에 누가 있어야 한다. 열어 두고 지키는 놈이.」 | 구현 완료 — 엔진 실행 | `105` |
 
 ### node held
 
-`data/dialogues/torvan_gate.json:110` · 화자 토르방 하르크 · **대화 끝**
+`data/dialogues/torvan_gate.json:114` · 화자 토르방 하르크 · **대화 끝**
 
 > 「고맙다는 말은 살아서 돌아온 다음에 하지.」 토르방이 당신 손에 나무 말을 쥐여 줍니다. 「[smile]다리 네 개. [b]다 깎았다.[/b][/smile]」
 
@@ -97,7 +97,7 @@ flowchart TD
 
 ### node held_sorry
 
-`data/dialogues/torvan_gate.json:128` · 화자 토르방 하르크 · **대화 끝**
+`data/dialogues/torvan_gate.json:132` · 화자 토르방 하르크 · **대화 끝**
 
 > 「[stern]…맞는 말이다. 그래도 간다. 이번엔 [b]내가[/b] 정한다.[/stern]」 토르방이 끈을 당겨 보고, 같은 끈을 한 번 더 당겨 봅니다. 그러고는 자리에서 일어섭니다. 「됐다. …됐다. 고맙다는 말은 살아서 돌아온 다음에.」
 
@@ -105,7 +105,7 @@ flowchart TD
 
 ### node stayed
 
-`data/dialogues/torvan_gate.json:146` · 화자 토르방 하르크 · **대화 끝**
+`data/dialogues/torvan_gate.json:150` · 화자 토르방 하르크 · **대화 끝**
 
 > 토르방이 갑옷 끈을 하나 풀고, 또 하나를 풉니다. 손에는 나무 말이 들려 있습니다. 「[tired]…그래. 15년을 문만 지켰다. 하루쯤 안 지켜도 되겠지.[/tired]」
 
@@ -121,7 +121,7 @@ flowchart TD
 
 ### node stayed_party
 
-`data/dialogues/torvan_gate.json:160` · 화자 토르방 하르크 · **대화 끝**
+`data/dialogues/torvan_gate.json:164` · 화자 토르방 하르크 · **대화 끝**
 
 > 「…그래. 그 애 곁에 있으려면 꼭대기에 가야지.」 관문 쪽만 보고 있던 토르방이 당신 쪽으로 몸을 돌립니다. 「가자. [b]칼 들고.[/b]」
 
@@ -140,5 +140,5 @@ flowchart TD
 
 | 켜지는 깃발·태그 | 그 뒤 영향받는 콘텐츠 |
 |---|---|
-| [`torvan_held_gate`](../10_World_State_and_Flags/flags_stuv.md#torvan_held_gate) | 퀘스트 [일곱째 관문](../05_Quest_Database/cq_torvan.md) — 퀘스트 단계 horse<br>퀘스트 [일곱째 관문](../05_Quest_Database/cq_torvan.md) — 퀘스트 단계 held (완료)<br>에필로그 `torvan/torvan_3` — 에필로그 장면<br>에필로그 `torvan/torvan_4` — 에필로그 장면<br>에필로그 `torvan/torvan_5` — 에필로그 장면 |
+| [`torvan_held_gate`](../10_World_State_and_Flags/flags_stuv.md#torvan_held_gate) | 퀘스트 [일곱째 관문](../05_Quest_Database/cq_torvan.md) — 퀘스트 단계 horse<br>퀘스트 [일곱째 관문](../05_Quest_Database/cq_torvan.md) — 퀘스트 단계 held (완료)<br>에필로그 `torvan/torvan_3` — 에필로그 장면<br>에필로그 `torvan/torvan_4` — 에필로그 장면<br>에필로그 `torvan/torvan_5` — 에필로그 장면<br>에필로그 `love_torvan` — 에필로그 묶음 love_torvan(꺼져 있어야 함) |
 | [`torvan_stayed_with_rine`](../10_World_State_and_Flags/flags_stuv.md#torvan_stayed_with_rine) | 퀘스트 [일곱째 관문](../05_Quest_Database/cq_torvan.md) — 퀘스트 단계 stayed (완료)<br>에필로그 `torvan/torvan_6` — 에필로그 장면<br>에필로그 `torvan/torvan_7` — 에필로그 장면 |

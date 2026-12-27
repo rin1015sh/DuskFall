@@ -67,7 +67,7 @@
 | [greet](../04_Dialogue_Database/gw_pib_after.md#node-greet) | 시작 | 핍이 우물가에 걸터앉아 발을 흔들고 있습니다. 이제 눈은 반쯤 떴습니다. 「다른 애들은 아직 자. 해가 지면 깰 거래. 두레박 할배가 꿈에서 그랬어.」 | `names`, `song` |
 | [song](../04_Dialogue_Database/gw_pib_after.md#node-song) | `greet` 3번 | 「[grin]아니. 대신 배고파. 꿈에서는 배 안 고팠는데.[/grin]」 핍이 제 배를 통통 두드려 봅니다. 북 같은 소리가 나자 그게 우스운지 깔깔 웃습니다. | — |
 | [names](../04_Dialogue_Database/gw_pib_after.md#node-names) | `greet` 2번 | 핍이 진지한 얼굴로 손가락을 꼽습니다. 「여덟 중에 셋은 이름이 없대. 이름 붙이기 전에 잠들어서. 그루샥 아저씨가 나보고 정하래. 하나는 버섯. 하나는 버섯 둘. 하나는… 키 큰 거로 하고 싶은데. 너희처럼.」 | `mine`, `three` |
-| [mine](../04_Dialogue_Database/gw_pib_after.md#node-mine) | `names` 1번 | 핍이 당신의 이름을 입속에서 몇 번 굴려 봅니다. 「너무 길다. 앞에만 쓸게.」 그러고는 잠든 새끼 하나의 귀에 대고 그 이름을 속삭입니다. 아이의 발가락이 꼼지락거립니다. 들은 모양입니다. | 끝 |
+| [mine](../04_Dialogue_Database/gw_pib_after.md#node-mine) | `names` 1번 | 핍이 당신의 이름을 입속에서 몇 번 굴려 봅니다. 「너무 길다. 앞에만 쓸게.」 그러고는 잠든 새끼 하나의 귀에 대고 그 이름을 속삭입니다. 아이의 발가락이 꼼지락거립니다. | 끝 |
 | [three](../04_Dialogue_Database/gw_pib_after.md#node-three) | `names` 2번 | 반쯤 감겨 있던 핍의 눈이 번쩍 뜨입니다. 「[grin][b]그치![/b] 나도 그 생각 했어. 근데 어른이 말해야 진짜가 되는 거래.[/grin]」 | 끝 |
 
 ## 이름의 책에 적히는 줄(죽으면)

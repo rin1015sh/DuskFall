@@ -74,19 +74,19 @@ flowchart TD
 
 ### node respec
 
-`data/dialogues/camp_keeper.json:84` · 화자 캠프지기 우르사 · **대화 끝**
+`data/dialogues/camp_keeper.json:85` · 화자 캠프지기 우르사 · **대화 끝**
 
 > 「눈 감게. 불 쪽으로 더 붙어. 손에 밴 것부터 하나씩 풀어 보지.」
 
 ### node shop
 
-`data/dialogues/camp_keeper.json:92` · 화자 캠프지기 우르사 · **대화 끝**
+`data/dialogues/camp_keeper.json:93` · 화자 캠프지기 우르사 · **대화 끝**
 
 > 「골라 보게. 만졌으면 제자리에 놓고.」
 
 ### node bye
 
-`data/dialogues/camp_keeper.json:100` · 화자 캠프지기 우르사 · **대화 끝**
+`data/dialogues/camp_keeper.json:101` · 화자 캠프지기 우르사 · **대화 끝**
 
 > 「밥은 먹고 가나? …됐네, 가게. 불은 켜 두지.」
 

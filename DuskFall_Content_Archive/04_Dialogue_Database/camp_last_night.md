@@ -7,8 +7,8 @@
 | 상태 | **구현 완료** |
 | 맵 | 맵과 무관 |
 | 태도 | indifferent |
-| 규모 | 노드 34 · 선택지 57(조건 8, 판정 0) · 끝 1 |
-| 실행 확인 | 엔진에서 선택지 57/57 실행, 줄거리 시뮬레이션이 노드 18/34 방문 |
+| 규모 | 노드 42 · 선택지 73(조건 16, 판정 0) · 끝 1 |
+| 실행 확인 | 엔진에서 선택지 73/73 실행, 줄거리 시뮬레이션이 노드 18/42 방문 |
 | 원본 | `data/dialogues/camp_last_night.json` |
 | 기획 메모(원본 note_ko) | [3-05] 해시계탑 오르기 전 마지막 긴 휴식(성문 밖 야영). 동료 사이 B13 + 각 동료 3단계 대화로 가는 안내. |
 
@@ -64,6 +64,14 @@ flowchart TD
   n31["orso_1<br/>오르소가 손바닥을 내밉니다. 오르소: 「…<br/>⚑night_orso<br/>⚑vow_orso"]
   n32["orso_2<br/>오르소: 「있지! 한 줄이 반음 낮은 걸…<br/>⚑night_orso"]
   n33["orso_3<br/>오르소가 그 줄을 튕겨 들려줍니다. 당신…<br/>⚑night_orso"]
+  n34["torvan_love<br/>토르방: 「내일 말할까 했는데, 내일은 …<br/>⚑night_torvan<br/>⚑vow_torvan"]
+  n35["tis_love<br/>티스가 동전 하나를 도로 가져가 입을 맞…<br/>⚑night_tis<br/>⚑vow_tis"]
+  n36["isern_love<br/>이세른이 접은 종이를 건넵니다. 지금 읽…<br/>⚑night_isern<br/>⚑vow_isern"]
+  n37["bruna_love<br/>브루나: 「달걀이요. 네 개. 아니, 큰…<br/>⚑night_bruna<br/>⚑vow_bruna"]
+  n38["leonic_love<br/>레오닉이 놀라 고개를 듭니다. 매일 묻던…<br/>⚑night_leonic<br/>⚑vow_leonic"]
+  n39["iren_love<br/>이렌이 제 손목의 반쪽을 당신 것에 갖다…<br/>⚑night_iren<br/>⚑vow_iren"]
+  n40["sayra_love<br/>사이라가 오른쪽 장갑 낀 손으로 그 손을…<br/>⚑night_sayra<br/>⚑vow_sayra"]
+  n41["orso_love<br/>오르소: 「거의. 끝 소절만 비워 놨어.…<br/>⚑night_orso<br/>⚑vow_orso"]
   n0 -->|"🔒1. (토르방 곁에 앉는다)"| n1
   n0 -->|"🔒2. (티스 곁에 앉는다)"| n2
   n0 -->|"🔒3. (이세른 곁에 앉는다)"| n3
@@ -76,27 +84,35 @@ flowchart TD
   n1 -->|"1. 내일 문이 닫히면, 이번엔 같이 …"| n10
   n1 -->|"2. 나무 말은 다 깎았어요?"| n11
   n1 -->|"3. 무서워요?"| n12
+  n1 -->|"🔒4. (말없이 그의 손을 잡는다)"| n34
   n2 -->|"1. 그 왕, 우리 둘이 속이자."| n13
   n2 -->|"2. 지금 누구 목소리가 제일 듣고 싶…"| n14
   n2 -->|"3. 내일은 거짓말 하지 마. 하나만 …"| n15
+  n2 -->|"🔒4. (동전 두 개를 꺼내 보인다)"| n35
   n3 -->|"1. 쓰러지면 내가 깨울게요."| n16
   n3 -->|"2. 계산은 끝났어요?"| n17
   n3 -->|"3. 편지는 썼어요?"| n18
+  n3 -->|"🔒4. 오늘 편지는 썼어요?"| n36
   n4 -->|"1. 내일은 우리 장례 치르지 말아요."| n19
   n4 -->|"2. 술은 뭐가 제일 좋아요?"| n20
   n4 -->|"3. 기도는 했어요?"| n21
+  n4 -->|"🔒4. 내일모레 아침은 뭐예요?"| n37
   n5 -->|"1. 내일은 내가 옆에 설게요."| n22
   n5 -->|"2. 오늘은 모자 벗고 얘기해요."| n23
   n5 -->|"3. 칭찬 하나 할게요. 여기까지 잘 …"| n24
+  n5 -->|"🔒4. 오늘도 함께 있겠습니다."| n38
   n6 -->|"1. 끝이 와도 내가 손을 잡고 있을게…"| n25
   n6 -->|"2. 숨은 쉬고 있어요?"| n26
   n6 -->|"3. 경계 밖에서 먹은 것 중에 뭐가 …"| n27
+  n6 -->|"🔒4. (손목의 흰 천을 보여 준다)"| n39
   n7 -->|"1. 활 말고, 손을 빌려줘."| n28
   n7 -->|"2. 보초는 내가 설게."| n29
   n7 -->|"3. 장갑은 왜 자꾸 고쳐 껴?"| n30
+  n7 -->|"🔒4. (왼쪽 장갑을 끼고 손을 내민다)"| n40
   n8 -->|"1. 거래하자. 내가 치면 너도 치는 …"| n31
   n8 -->|"2. 내일 부를 노래는 있어?"| n32
   n8 -->|"3. 그 줄, 왜 안 고쳐?"| n33
+  n8 -->|"🔒4. 그 노래, 다 썼어요?"| n41
   n10 -->|"1. …"| n0
   n11 -->|"1. …"| n0
   n12 -->|"1. …"| n0
@@ -121,6 +137,14 @@ flowchart TD
   n31 -->|"1. …"| n0
   n32 -->|"1. …"| n0
   n33 -->|"1. …"| n0
+  n34 -->|"1. …"| n0
+  n35 -->|"1. …"| n0
+  n36 -->|"1. …"| n0
+  n37 -->|"1. …"| n0
+  n38 -->|"1. …"| n0
+  n39 -->|"1. …"| n0
+  n40 -->|"1. …"| n0
+  n41 -->|"1. …"| n0
   classDef fight fill:#7a2f2f,color:#fff
   classDef fin fill:#2f4f3f,color:#fff
   classDef dead fill:#555,color:#ddd,stroke-dasharray:4
@@ -130,25 +154,25 @@ flowchart TD
 
 ### node greet
 
-`data/dialogues/camp_last_night.json:21` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:10` · 화자 마지막 야영
 
 > 칼레단 성벽 아래에 모닥불을 피웠습니다. 올려다보면 해시계탑의 바늘이 해를 찌를 듯 서 있습니다. 그때 [gold]종이 웁니다.[/gold] 벌써 여섯 번째입니다. 그 울림이 다 가라앉고 나서야, 다들 하나씩 입을 엽니다.
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (토르방 곁에 앉는다) | [동행: torvan] 그리고 꺼짐(`night_torvan`) | → [torvan](#node-torvan) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `21` |
-| 2 | (티스 곁에 앉는다) | [동행: tis] 그리고 꺼짐(`night_tis`) | → [tis](#node-tis) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `21` |
-| 3 | (이세른 곁에 앉는다) | [동행: isern] 그리고 꺼짐(`night_isern`) | → [isern](#node-isern) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `21` |
-| 4 | (브루나 곁에 앉는다) | [동행: bruna] 그리고 꺼짐(`night_bruna`) | → [bruna](#node-bruna) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, seat, x_rite) · 엔진 실행 | `21` |
-| 5 | (레오닉 곁에 앉는다) | [동행: leonic] 그리고 꺼짐(`night_leonic`) | → [leonic](#node-leonic) | 구현 완료 — 줄거리 시뮬레이션(alt) · 엔진 실행 | `21` |
-| 6 | (이렌 곁에 앉는다) | [동행: iren] 그리고 꺼짐(`night_iren`) | → [iren](#node-iren) | 구현 완료 — 줄거리 시뮬레이션(dead, leave) · 엔진 실행 | `21` |
-| 7 | (사이라 곁에 앉는다) | [동행: sayra] 그리고 꺼짐(`night_sayra`) | → [sayra](#node-sayra) | 구현 완료 — 줄거리 시뮬레이션(x_walk) · 엔진 실행 | `21` |
-| 8 | (오르소 곁에 앉는다) | [동행: orso] 그리고 꺼짐(`night_orso`) | → [orso](#node-orso) | 구현 완료 — 줄거리 시뮬레이션(black) · 엔진 실행 | `21` |
-| 9 | (불을 끄고 눕는다) | — | → [sleep](#node-sleep) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `21` |
+| 1 | (토르방 곁에 앉는다) | [동행: torvan] 그리고 꺼짐(`night_torvan`) | → [torvan](#node-torvan) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `10` |
+| 2 | (티스 곁에 앉는다) | [동행: tis] 그리고 꺼짐(`night_tis`) | → [tis](#node-tis) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `10` |
+| 3 | (이세른 곁에 앉는다) | [동행: isern] 그리고 꺼짐(`night_isern`) | → [isern](#node-isern) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
+| 4 | (브루나 곁에 앉는다) | [동행: bruna] 그리고 꺼짐(`night_bruna`) | → [bruna](#node-bruna) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, seat, x_rite) · 엔진 실행 | `10` |
+| 5 | (레오닉 곁에 앉는다) | [동행: leonic] 그리고 꺼짐(`night_leonic`) | → [leonic](#node-leonic) | 구현 완료 — 줄거리 시뮬레이션(alt) · 엔진 실행 | `10` |
+| 6 | (이렌 곁에 앉는다) | [동행: iren] 그리고 꺼짐(`night_iren`) | → [iren](#node-iren) | 구현 완료 — 줄거리 시뮬레이션(dead, leave) · 엔진 실행 | `10` |
+| 7 | (사이라 곁에 앉는다) | [동행: sayra] 그리고 꺼짐(`night_sayra`) | → [sayra](#node-sayra) | 구현 완료 — 줄거리 시뮬레이션(x_walk) · 엔진 실행 | `10` |
+| 8 | (오르소 곁에 앉는다) | [동행: orso] 그리고 꺼짐(`night_orso`) | → [orso](#node-orso) | 구현 완료 — 줄거리 시뮬레이션(black) · 엔진 실행 | `10` |
+| 9 | (불을 끄고 눕는다) | — | → [sleep](#node-sleep) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `10` |
 
 ### node torvan
 
-`data/dialogues/camp_last_night.json:22` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:11` · 화자 마지막 야영
 
 > 토르방: 「고맙다는 말은 내려가서 한다.」
 
@@ -166,13 +190,14 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 내일 문이 닫히면, 이번엔 같이 잡아요. | — | → [torvan_1](#node-torvan_1) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `22` |
-| 2 | 나무 말은 다 깎았어요? | — | → [torvan_2](#node-torvan_2) | 구현 완료 — 엔진 실행 | `22` |
-| 3 | 무서워요? | — | → [torvan_3](#node-torvan_3) | 구현 완료 — 엔진 실행 | `22` |
+| 1 | 내일 문이 닫히면, 이번엔 같이 잡아요. | — | → [torvan_1](#node-torvan_1) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `11` |
+| 2 | 나무 말은 다 깎았어요? | — | → [torvan_2](#node-torvan_2) | 구현 완료 — 엔진 실행 | `11` |
+| 3 | 무서워요? | — | → [torvan_3](#node-torvan_3) | 구현 완료 — 엔진 실행 | `11` |
+| 4 | (말없이 그의 손을 잡는다) | [love: torvan] | → [torvan_love](#node-torvan_love) | 구현 완료 — 엔진 실행 | `11` |
 
 ### node tis
 
-`data/dialogues/camp_last_night.json:23` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:12` · 화자 마지막 야영
 
 > 티스: 「[grin]내일 날씨는 저녁. 마지막으로. 아, 이 예보는 공짜야.[/grin]」
 
@@ -190,13 +215,14 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 그 왕, 우리 둘이 속이자. | — | → [tis_1](#node-tis_1) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `23` |
-| 2 | 지금 누구 목소리가 제일 듣고 싶어? | — | → [tis_2](#node-tis_2) | 구현 완료 — 엔진 실행 | `23` |
-| 3 | 내일은 거짓말 하지 마. 하나만 빼고. | — | → [tis_3](#node-tis_3) | 구현 완료 — 엔진 실행 | `23` |
+| 1 | 그 왕, 우리 둘이 속이자. | — | → [tis_1](#node-tis_1) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `12` |
+| 2 | 지금 누구 목소리가 제일 듣고 싶어? | — | → [tis_2](#node-tis_2) | 구현 완료 — 엔진 실행 | `12` |
+| 3 | 내일은 거짓말 하지 마. 하나만 빼고. | — | → [tis_3](#node-tis_3) | 구현 완료 — 엔진 실행 | `12` |
+| 4 | (동전 두 개를 꺼내 보인다) | [love: tis] | → [tis_love](#node-tis_love) | 구현 완료 — 엔진 실행 | `12` |
 
 ### node isern
 
-`data/dialogues/camp_last_night.json:24` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:13` · 화자 마지막 야영
 
 > 이세른: 「내일 내가 틀리면 고쳐 줘요. 정확히는, 내일도요.」
 
@@ -230,13 +256,14 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 쓰러지면 내가 깨울게요. | — | → [isern_1](#node-isern_1) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `24` |
-| 2 | 계산은 끝났어요? | — | → [isern_2](#node-isern_2) | 구현 완료 — 엔진 실행 | `24` |
-| 3 | 편지는 썼어요? | — | → [isern_3](#node-isern_3) | 구현 완료 — 엔진 실행 | `24` |
+| 1 | 쓰러지면 내가 깨울게요. | — | → [isern_1](#node-isern_1) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `13` |
+| 2 | 계산은 끝났어요? | — | → [isern_2](#node-isern_2) | 구현 완료 — 엔진 실행 | `13` |
+| 3 | 편지는 썼어요? | — | → [isern_3](#node-isern_3) | 구현 완료 — 엔진 실행 | `13` |
+| 4 | 오늘 편지는 썼어요? | [love: isern] | → [isern_love](#node-isern_love) | 구현 완료 — 엔진 실행 | `13` |
 
 ### node bruna
 
-`data/dialogues/camp_last_night.json:25` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:14` · 화자 마지막 야영
 
 > 브루나: 「종은 닦아 놨고요, 삽은 안 챙겼어요. 내일은 쓸 일 없게 하려고요.」
 
@@ -254,15 +281,16 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 내일은 우리 장례 치르지 말아요. | — | → [bruna_1](#node-bruna_1) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, seat, x_rite) · 엔진 실행 | `25` |
-| 2 | 술은 뭐가 제일 좋아요? | — | → [bruna_2](#node-bruna_2) | 구현 완료 — 엔진 실행 | `25` |
-| 3 | 기도는 했어요? | — | → [bruna_3](#node-bruna_3) | 구현 완료 — 엔진 실행 | `25` |
+| 1 | 내일은 우리 장례 치르지 말아요. | — | → [bruna_1](#node-bruna_1) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, seat, x_rite) · 엔진 실행 | `14` |
+| 2 | 술은 뭐가 제일 좋아요? | — | → [bruna_2](#node-bruna_2) | 구현 완료 — 엔진 실행 | `14` |
+| 3 | 기도는 했어요? | — | → [bruna_3](#node-bruna_3) | 구현 완료 — 엔진 실행 | `14` |
+| 4 | 내일모레 아침은 뭐예요? | [love: bruna] | → [bruna_love](#node-bruna_love) | 구현 완료 — 엔진 실행 | `14` |
 
 ### node leonic
 
-`data/dialogues/camp_last_night.json:26` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:15` · 화자 마지막 야영
 
-> 레오닉: 「[smile]함께여서 다행입니다.[/smile]」 늘 그 앞에 붙던 '예의상'이라는 말이 오늘은 없습니다. 아무래도 진심인 모양입니다.
+> 레오닉: 「[smile]함께여서 다행입니다.[/smile]」 늘 그 앞에 붙던 '예의상'이라는 말이 오늘은 없습니다.
 
 조건부 대사 — [동료가 가장 많이 본 표식: leonic_order]일 때 위 글 대신:
 
@@ -278,13 +306,14 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 내일은 내가 옆에 설게요. | — | → [leonic_1](#node-leonic_1) | 구현 완료 — 줄거리 시뮬레이션(alt) · 엔진 실행 | `26` |
-| 2 | 오늘은 모자 벗고 얘기해요. | — | → [leonic_2](#node-leonic_2) | 구현 완료 — 엔진 실행 | `26` |
-| 3 | 칭찬 하나 할게요. 여기까지 잘 왔어요. | — | → [leonic_3](#node-leonic_3) | 구현 완료 — 엔진 실행 | `26` |
+| 1 | 내일은 내가 옆에 설게요. | — | → [leonic_1](#node-leonic_1) | 구현 완료 — 줄거리 시뮬레이션(alt) · 엔진 실행 | `15` |
+| 2 | 오늘은 모자 벗고 얘기해요. | — | → [leonic_2](#node-leonic_2) | 구현 완료 — 엔진 실행 | `15` |
+| 3 | 칭찬 하나 할게요. 여기까지 잘 왔어요. | — | → [leonic_3](#node-leonic_3) | 구현 완료 — 엔진 실행 | `15` |
+| 4 | 오늘도 함께 있겠습니다. | [love: leonic] | → [leonic_love](#node-leonic_love) | 구현 완료 — 엔진 실행 | `15` |
 
 ### node iren
 
-`data/dialogues/camp_last_night.json:27` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:16` · 화자 마지막 야영
 
 > 이렌: 「[smile]별 얘기는 내일 밤에 해요. [whisper]그때는 보일 테니까요.[/whisper][/smile]」
 
@@ -302,13 +331,14 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 끝이 와도 내가 손을 잡고 있을게요. | — | → [iren_1](#node-iren_1) | 구현 완료 — 줄거리 시뮬레이션(dead, leave) · 엔진 실행 | `27` |
-| 2 | 숨은 쉬고 있어요? | — | → [iren_2](#node-iren_2) | 구현 완료 — 엔진 실행 | `27` |
-| 3 | 경계 밖에서 먹은 것 중에 뭐가 제일 맛있었어요? | — | → [iren_3](#node-iren_3) | 구현 완료 — 엔진 실행 | `27` |
+| 1 | 끝이 와도 내가 손을 잡고 있을게요. | — | → [iren_1](#node-iren_1) | 구현 완료 — 줄거리 시뮬레이션(dead, leave) · 엔진 실행 | `16` |
+| 2 | 숨은 쉬고 있어요? | — | → [iren_2](#node-iren_2) | 구현 완료 — 엔진 실행 | `16` |
+| 3 | 경계 밖에서 먹은 것 중에 뭐가 제일 맛있었어요? | — | → [iren_3](#node-iren_3) | 구현 완료 — 엔진 실행 | `16` |
+| 4 | (손목의 흰 천을 보여 준다) | [love: iren] | → [iren_love](#node-iren_love) | 구현 완료 — 엔진 실행 | `16` |
 
 ### node sayra
 
-`data/dialogues/camp_last_night.json:28` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:17` · 화자 마지막 야영
 
 > 사이라: 「[sad]쏠 일 없게 해 줘. 부탁이야.[/sad]」
 
@@ -326,13 +356,14 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 활 말고, 손을 빌려줘. | — | → [sayra_1](#node-sayra_1) | 구현 완료 — 줄거리 시뮬레이션(x_walk) · 엔진 실행 | `28` |
-| 2 | 보초는 내가 설게. | — | → [sayra_2](#node-sayra_2) | 구현 완료 — 엔진 실행 | `28` |
-| 3 | 장갑은 왜 자꾸 고쳐 껴? | — | → [sayra_3](#node-sayra_3) | 구현 완료 — 엔진 실행 | `28` |
+| 1 | 활 말고, 손을 빌려줘. | — | → [sayra_1](#node-sayra_1) | 구현 완료 — 줄거리 시뮬레이션(x_walk) · 엔진 실행 | `17` |
+| 2 | 보초는 내가 설게. | — | → [sayra_2](#node-sayra_2) | 구현 완료 — 엔진 실행 | `17` |
+| 3 | 장갑은 왜 자꾸 고쳐 껴? | — | → [sayra_3](#node-sayra_3) | 구현 완료 — 엔진 실행 | `17` |
+| 4 | (왼쪽 장갑을 끼고 손을 내민다) | [love: sayra] | → [sayra_love](#node-sayra_love) | 구현 완료 — 엔진 실행 | `17` |
 
 ### node orso
 
-`data/dialogues/camp_last_night.json:29` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:18` · 화자 마지막 야영
 
 > 오르소: 「[grin]끝나면 술 한잔! 내가 산다. 외상도 아니고, 거래도 아니고, 그냥 산다고.[/grin]」
 
@@ -350,13 +381,14 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 거래하자. 내가 치면 너도 치는 걸로. | — | → [orso_1](#node-orso_1) | 구현 완료 — 줄거리 시뮬레이션(black) · 엔진 실행 | `29` |
-| 2 | 내일 부를 노래는 있어? | — | → [orso_2](#node-orso_2) | 구현 완료 — 엔진 실행 | `29` |
-| 3 | 그 줄, 왜 안 고쳐? | — | → [orso_3](#node-orso_3) | 구현 완료 — 엔진 실행 | `29` |
+| 1 | 거래하자. 내가 치면 너도 치는 걸로. | — | → [orso_1](#node-orso_1) | 구현 완료 — 줄거리 시뮬레이션(black) · 엔진 실행 | `18` |
+| 2 | 내일 부를 노래는 있어? | — | → [orso_2](#node-orso_2) | 구현 완료 — 엔진 실행 | `18` |
+| 3 | 그 줄, 왜 안 고쳐? | — | → [orso_3](#node-orso_3) | 구현 완료 — 엔진 실행 | `18` |
+| 4 | 그 노래, 다 썼어요? | [love: orso] | → [orso_love](#node-orso_love) | 구현 완료 — 엔진 실행 | `18` |
 
 ### node sleep
 
-`data/dialogues/camp_last_night.json:30` · 화자 마지막 야영 · **대화 끝**
+`data/dialogues/camp_last_night.json:19` · 화자 마지막 야영 · **대화 끝**
 
 > 당신은 불을 끄고 자리에 눕습니다. 불이 꺼져도 어두워지지는 않습니다. 해는 여전히 거기 있습니다.
 
@@ -364,7 +396,7 @@ flowchart TD
 
 ### node torvan_1
 
-`data/dialogues/camp_last_night.json:44` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:20` · 화자 마지막 야영
 
 > 토르방: 「…둘이면 안 닫힐 수도 있다.」 토르방이 갑옷 끈을 확인합니다. 한 번 하고, 또 한 번 합니다. 토르방: 「[stern]됐다. 네 앞엔 [b]내가 선다.[/b] 명령 아니다.[/stern]」
 
@@ -372,11 +404,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `44` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `20` |
 
 ### node torvan_2
 
-`data/dialogues/camp_last_night.json:45` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:21` · 화자 마지막 야영
 
 > 토르방이 주머니에서 깎다 만 나무 말을 꺼내 보여 줍니다. 토르방: 「다리 하나 남았다. 남겨 뒀다. 할 일이 있어야 돌아온다.」
 
@@ -384,11 +416,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `45` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `21` |
 
 ### node torvan_3
 
-`data/dialogues/camp_last_night.json:46` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:22` · 화자 마지막 야영
 
 > 토르방: 「[b]무섭다.[/b] 무서운 놈이 보초를 잘 선다. 안 무서운 놈은 잔다.」
 
@@ -396,11 +428,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `46` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `22` |
 
 ### node tis_1
 
-`data/dialogues/camp_last_night.json:47` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:23` · 화자 마지막 야영
 
 > 손가락 사이를 돌던 동전이 딱 멈춥니다. 티스: 「[surprise]해까지 속인 사람을? …그거 내 평생 제일 큰 판인데. 신호는 당신이 줘. 당신이 앞에서 치면, 내가 뒤에서.[/surprise]」
 
@@ -408,11 +440,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `47` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `23` |
 
 ### node tis_2
 
-`data/dialogues/camp_last_night.json:48` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:24` · 화자 마지막 야영
 
 > 티스: 「[sad]…[slow]내 거.[/slow] 웃기지. 남의 목소리는 백 개쯤 있는데.[/sad]」
 
@@ -420,11 +452,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `48` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `24` |
 
 ### node tis_3
 
-`data/dialogues/camp_last_night.json:49` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:25` · 화자 마지막 야영
 
 > 티스: 「[grin]하나나? 통 크네. 좋아. '나 안 무서워.'[/grin]」 그 말과 함께 손가락 사이를 돌던 동전이 멎습니다. 티스: 「[sad]…[whisper]방금 그게 그 하나였어.[/whisper][/sad]」
 
@@ -432,11 +464,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `49` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `25` |
 
 ### node isern_1
 
-`data/dialogues/camp_last_night.json:50` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:26` · 화자 마지막 야영
 
 > 이세른: 「깨워 놓고 코를 골았다고 놀릴 거잖아요.」 이세른이 하마터면 웃을 뻔합니다. 이세른: 「…알겠어요. 쓰러져도 한 번은 일어날게요. 깨우는 사람이 있는데 계속 누워 있는 건 앞뒤가 맞지 않으니까요.」
 
@@ -448,11 +480,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `50` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `26` |
 
 ### node isern_2
 
-`data/dialogues/camp_last_night.json:51` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:27` · 화자 마지막 야영
 
 > 이세른이 쥐고 있던 분필을 내려놓습니다. 이세른: 「세 번 했고, 세 번 다 같은 답이 나왔어요. 답이 마음에 들지 않을 때는 대개 계산이 맞은 거예요.」
 
@@ -464,11 +496,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `51` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `27` |
 
 ### node isern_3
 
-`data/dialogues/camp_last_night.json:52` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:28` · 화자 마지막 야영
 
 > 이세른: 「'마렌에게.' 거기까지 썼어요.」 그러고는 펜촉을 다시 잉크에 담급니다. 이세른: 「[smile]오늘은 그다음 줄도 쓸 수 있을 것 같아요.[/smile]」
 
@@ -480,11 +512,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `52` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `28` |
 
 ### node bruna_1
 
-`data/dialogues/camp_last_night.json:53` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:29` · 화자 마지막 야영
 
 > 브루나가 큰 소리로 웃다가 얼른 제 입을 막습니다. 브루나: 「[grin]아, 시— 아니, 죄송해요. 네, 내일은 휴무예요. 쓰러진 사람한테는 이럴 거예요. '[b]누구 맘대로 누워? 일어나.[/b]' 저한테도요.[/grin]」
 
@@ -492,11 +524,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, seat, x_rite) · 엔진 실행 | `53` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, seat, x_rite) · 엔진 실행 | `29` |
 
 ### node bruna_2
 
-`data/dialogues/camp_last_night.json:54` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:30` · 화자 마지막 야영
 
 > 브루나가 손가락을 하나씩 펴 가며 셉니다. 브루나: 「[smile]맥주, 능금주, 꿀술, 그리고 이름 모르는 거. 네 번째가 제일 좋아요. 누가 따라 줬는지만 기억나는 거.[/smile]」
 
@@ -504,11 +536,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `54` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `30` |
 
 ### node bruna_3
 
-`data/dialogues/camp_last_night.json:55` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:31` · 화자 마지막 야영
 
 > 브루나: 「[smile]했죠. 대답은 없고요. …근데 없으니까 좋더라고요. [whisper]조용한 게 어떤 건지, 이제 아니까.[/whisper][/smile]」
 
@@ -516,11 +548,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `55` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `31` |
 
 ### node leonic_1
 
-`data/dialogues/camp_last_night.json:56` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:32` · 화자 마지막 야영
 
 > 레오닉: 「…아니요.」 레오닉은 늘 하던 대로 모자를 고쳐 쓰지 않습니다. 레오닉: 「[stern][drop]앞에는 제가 서겠습니다.[/drop] 누가 저를 막아 주신 적은 많은데, 제가 막아 본 적은 한 번도 없어서요.[/stern]」
 
@@ -528,11 +560,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt) · 엔진 실행 | `56` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt) · 엔진 실행 | `32` |
 
 ### node leonic_2
 
-`data/dialogues/camp_last_night.json:57` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:33` · 화자 마지막 야영
 
 > 레오닉이 모자챙을 쥔 채 잠시 망설이다가, 벗습니다. 레오닉: 「…바람이 부는군요. 여기까지는 들어온 적이 없어서, [slow]부는 줄도 몰랐어요.[/slow]」
 
@@ -548,11 +580,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `57` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `33` |
 
 ### node leonic_3
 
-`data/dialogues/camp_last_night.json:58` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:34` · 화자 마지막 야영
 
 > 레오닉이 멀쩡한 모자를 두 번이나 고쳐 씁니다. 칭찬을 들으면 어쩔 줄을 모르는 모양입니다. 레오닉: 「[surprise]아. 그. 예. …날씨가 참. 저녁이군요.[/surprise]」
 
@@ -560,11 +592,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `58` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `34` |
 
 ### node iren_1
 
-`data/dialogues/camp_last_night.json:59` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:35` · 화자 마지막 야영
 
 > 이렌: 「[smile]…그럼 [slow]한 번은 돌아올게요.[/slow] 잡은 손이 있으면 길을 안 잃는다고, 제가 남들한테 백 번쯤 말했거든요. 맞는지 한번 보죠.[/smile]」
 
@@ -572,11 +604,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(dead, leave) · 엔진 실행 | `59` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(dead, leave) · 엔진 실행 | `35` |
 
 ### node iren_2
 
-`data/dialogues/camp_last_night.json:60` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:36` · 화자 마지막 야영
 
 > 그러고 보니 이렌의 가슴이 움직이지 않습니다. 당신이 묻고 나서야 멎었던 숨이 돌아옵니다. 이렌: 「잠깐 쉰 거예요. …세고 있었어요? [whisper]미안해요, 걱정하게 해서.[/whisper]」
 
@@ -584,11 +616,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `60` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `36` |
 
 ### node iren_3
 
-`data/dialogues/camp_last_night.json:61` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:37` · 화자 마지막 야영
 
 > 이렌이 그 맛이 떠오르는지 웃습니다. 이렌: 「[smile]양파요. 구운 거. 안에서는 아무것도 안 타거든요. 탄 데가 제일 맛있었어요.[/smile]」
 
@@ -596,11 +628,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `61` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `37` |
 
 ### node sayra_1
 
-`data/dialogues/camp_last_night.json:62` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:38` · 화자 마지막 야영
 
 > 사이라가 왼손 장갑을 벗습니다. 손등의 [gold]반쪽 해[/gold]가 불빛에 드러납니다. 사이라: 「[stern]한 번 놓은 손이야. 알지? [drop]이번엔 안 놔.[/drop] 네가 맞을 거, 나도 맞아.[/stern]」
 
@@ -608,11 +640,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(x_walk) · 엔진 실행 | `62` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(x_walk) · 엔진 실행 | `38` |
 
 ### node sayra_2
 
-`data/dialogues/camp_last_night.json:63` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:39` · 화자 마지막 야영
 
 > 사이라: 「[surprise]…자라고? 열다섯 해 만에 듣네, 그 말.[/surprise]」 사이라가 활을 내려놓습니다. 그래도 손 닿는 데입니다. 사이라: 「[tired]한 시간만.[/tired]」
 
@@ -620,11 +652,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `63` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `39` |
 
 ### node sayra_3
 
-`data/dialogues/camp_last_night.json:64` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:40` · 화자 마지막 야영
 
 > 사이라: 「맞은 적이 없어. 열네 살 때 받은 거라…」 사이라가 말하면서 또 장갑을 고쳐 끼려다가 그만둡니다. 사이라: 「[sad]아니다. 장갑은 멀쩡해. [whisper]손이 문제지.[/whisper][/sad]」
 
@@ -632,11 +664,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `64` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `40` |
 
 ### node orso_1
 
-`data/dialogues/camp_last_night.json:65` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:41` · 화자 마지막 야영
 
 > 오르소가 손바닥을 내밉니다. 오르소: 「[grin]선금은? …됐다. 외상으로 해 줄게. 평생 외상 준 적 없는데. 네 박자에 들어갈 테니까, 틀리지나 마.[/grin]」
 
@@ -644,11 +676,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(black) · 엔진 실행 | `65` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(black) · 엔진 실행 | `41` |
 
 ### node orso_2
 
-`data/dialogues/camp_last_night.json:66` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:42` · 화자 마지막 야영
 
 > 오르소: 「[grin][b]있지![/b] 한 줄이 반음 낮은 걸로. 왕이 조율해 달라고 하면 어떡하지? 왕한테도 출장비 받아도 되나?[/grin]」
 
@@ -656,11 +688,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `66` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `42` |
 
 ### node orso_3
 
-`data/dialogues/camp_last_night.json:67` · 화자 마지막 야영
+`data/dialogues/camp_last_night.json:43` · 화자 마지막 야영
 
 > 오르소가 그 줄을 튕겨 들려줍니다. 당신이 듣기에도 음이 조금 낮습니다. 오르소: 「[smile]고치면 누가 난 줄 알아. 엄마는 이 소리로 날 찾거든. [whisper]부엌에서도.[/whisper][/smile]」
 
@@ -668,7 +700,103 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `67` |
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `43` |
+
+### node torvan_love
+
+`data/dialogues/camp_last_night.json:44` · 화자 마지막 야영
+
+> 토르방: 「내일 말할까 했는데, 내일은 바쁠 거다.」 그가 당신의 갑옷 끈을 확인합니다. 한 번, 두 번. 그리고 세 번째로 당신의 이마에 입을 맞춥니다. 「[whisper]…사랑한다. 됐다. 말했다.[/whisper]」
+
+도착 효과: 깃발 켬: [`night_torvan`](../10_World_State_and_Flags/flags_klmn.md#night_torvan) / 깃발 켬: [`vow_torvan`](../10_World_State_and_Flags/flags_stuv.md#vow_torvan) / {"type": "favor", "who": "torvan", "add": 5, "ko": "{\"type\": \"favor\", \"who\": \"torvan\", \"add\": 5}"}
+
+| # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
+|---|---|---|---|---|---|
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `44` |
+
+### node tis_love
+
+`data/dialogues/camp_last_night.json:45` · 화자 마지막 야영
+
+> 티스가 동전 하나를 도로 가져가 입을 맞추고, 다시 당신의 손에 쥐여 줍니다. 티스: 「[whisper]내일 끝나면 받으러 갈게. 그러니까 너도 거기 있어야 돼. 이건 대사 아니야.[/whisper]」
+
+도착 효과: 깃발 켬: [`night_tis`](../10_World_State_and_Flags/flags_klmn.md#night_tis) / 깃발 켬: [`vow_tis`](../10_World_State_and_Flags/flags_stuv.md#vow_tis) / {"type": "favor", "who": "tis", "add": 5, "ko": "{\"type\": \"favor\", \"who\": \"tis\", \"add\": 5}"}
+
+| # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
+|---|---|---|---|---|---|
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `45` |
+
+### node isern_love
+
+`data/dialogues/camp_last_night.json:46` · 화자 마지막 야영
+
+> 이세른이 접은 종이를 건넵니다. 지금 읽지 말라고 합니다. 겉에는 날짜가 적혀 있습니다. [gold]모레의 날짜[/gold]입니다. 이세른은 그 이상 설명하지 않고, 당신도 묻지 않습니다. 둘 다 모레에 있을 생각이니까요.
+
+도착 효과: 깃발 켬: [`night_isern`](../10_World_State_and_Flags/flags_klmn.md#night_isern) / 깃발 켬: [`vow_isern`](../10_World_State_and_Flags/flags_stuv.md#vow_isern) / {"type": "favor", "who": "isern", "add": 5, "ko": "{\"type\": \"favor\", \"who\": \"isern\", \"add\": 5}"}
+
+| # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
+|---|---|---|---|---|---|
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `46` |
+
+### node bruna_love
+
+`data/dialogues/camp_last_night.json:47` · 화자 마지막 야영
+
+> 브루나: 「달걀이요. 네 개. [smile]아니, 큰일 하고 왔으니까 여섯 개.[/smile]」 그가 당신의 신발 끈을 묶어 줍니다. 풀리지 않는 매듭입니다. 「[tremble]돌아와서 풀어 달라고 해요. 나밖에 못 풀어, 이거.[/tremble]」
+
+도착 효과: 깃발 켬: [`night_bruna`](../10_World_State_and_Flags/flags_klmn.md#night_bruna) / 깃발 켬: [`vow_bruna`](../10_World_State_and_Flags/flags_stuv.md#vow_bruna) / {"type": "favor", "who": "bruna", "add": 5, "ko": "{\"type\": \"favor\", \"who\": \"bruna\", \"add\": 5}"}
+
+| # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
+|---|---|---|---|---|---|
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `47` |
+
+### node leonic_love
+
+`data/dialogues/camp_last_night.json:48` · 화자 마지막 야영
+
+> 레오닉이 놀라 고개를 듭니다. 매일 묻던 것은 그녀였으니까요. 레오닉: 「[smile]…제가 여쭙기도 전에요.[/smile]」 모자 속의 종이배가 바스락거립니다. 그녀가 당신의 손등에 입을 맞춥니다. 「내일도 여쭙겠습니다. [stern]반드시.[/stern]」
+
+도착 효과: 깃발 켬: [`night_leonic`](../10_World_State_and_Flags/flags_klmn.md#night_leonic) / 깃발 켬: [`vow_leonic`](../10_World_State_and_Flags/flags_stuv.md#vow_leonic) / {"type": "favor", "who": "leonic", "add": 5, "ko": "{\"type\": \"favor\", \"who\": \"leonic\", \"add\": 5}"}
+
+| # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
+|---|---|---|---|---|---|
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `48` |
+
+### node iren_love
+
+`data/dialogues/camp_last_night.json:49` · 화자 마지막 야영
+
+> 이렌이 제 손목의 반쪽을 당신 것에 갖다 댑니다. 찢긴 자리가 맞습니다. 이렌: 「내일 제가 이상한 말을 하면, 이걸 보여 주세요.」 숨이 한 번 멎고, 돌아옵니다. 「[whisper]그럼 돌아올게요. 어디에 있든.[/whisper]」
+
+도착 효과: 깃발 켬: [`night_iren`](../10_World_State_and_Flags/flags_klmn.md#night_iren) / 깃발 켬: [`vow_iren`](../10_World_State_and_Flags/flags_stuv.md#vow_iren) / {"type": "favor", "who": "iren", "add": 5, "ko": "{\"type\": \"favor\", \"who\": \"iren\", \"add\": 5}"}
+
+| # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
+|---|---|---|---|---|---|
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `49` |
+
+### node sayra_love
+
+`data/dialogues/camp_last_night.json:50` · 화자 마지막 야영
+
+> 사이라가 오른쪽 장갑 낀 손으로 그 손을 잡습니다. 한 켤레가 됩니다. 사이라: 「…내일, 문이 닫히면.」 말하다 맙니다. 그러다 끝까지 말합니다. 「[drop]안 놔.[/drop] 둘 다 안 놓을 거야. 그럼 됐어.」
+
+도착 효과: 깃발 켬: [`night_sayra`](../10_World_State_and_Flags/flags_klmn.md#night_sayra) / 깃발 켬: [`vow_sayra`](../10_World_State_and_Flags/flags_stuv.md#vow_sayra) / {"type": "favor", "who": "sayra", "add": 5, "ko": "{\"type\": \"favor\", \"who\": \"sayra\", \"add\": 5}"}
+
+| # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
+|---|---|---|---|---|---|
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `50` |
+
+### node orso_love
+
+`data/dialogues/camp_last_night.json:51` · 화자 마지막 야영
+
+> 오르소: 「거의. 끝 소절만 비워 놨어.」 그가 이번에는 천천히 말합니다. 겁을 먹지 않았거나, 겁먹은 채로도 괜찮은 것 같습니다. 「[smile]내일 끝나고 같이 채우자. 비워 둬야 [slow]돌아올 핑계[/slow]가 있지.[/smile]」
+
+도착 효과: 깃발 켬: [`night_orso`](../10_World_State_and_Flags/flags_klmn.md#night_orso) / 깃발 켬: [`vow_orso`](../10_World_State_and_Flags/flags_stuv.md#vow_orso) / {"type": "favor", "who": "orso", "add": 5, "ko": "{\"type\": \"favor\", \"who\": \"orso\", \"add\": 5}"}
+
+| # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
+|---|---|---|---|---|---|
+| 1 | … | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `51` |
 
 ## 끝나는 길
 

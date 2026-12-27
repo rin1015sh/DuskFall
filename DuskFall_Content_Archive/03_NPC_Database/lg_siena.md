@@ -18,13 +18,13 @@
 
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 
-- · 헤스타·다리야·유스·시에나·유니(해요체 젊은이) · 헤스타 = 화가 나 있음, 다리야 = 갚을 목록, 유스 = 느려서 단어가 빠짐, 시에나 = 노래 박자, 유니 = 배운 말 흉내 · `docs/story/VOICE_GUIDE.md:351`
+- · 헤스타·다리야·유스·시에나·유니(해요체 젊은이) · 헤스타 = 화가 나 있음, 다리야 = 갚을 목록, 유스 = 느려서 단어가 빠짐, 시에나 = 노래 박자, 유니 = 배운 말 흉내 · `docs/story/VOICE_GUIDE.md:356`
 
 **놓인 자리와 등장 조건**
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 72,81 | `lg_face_siena` | 중립 | `lg_home` 그리고 `lg_free_siena` | [lg_face_siena](../04_Dialogue_Database/lg_face_siena.md) | `data/maps/calledan.json:1488` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 72,81 | `lg_face_siena` | 중립 | `lg_home` 그리고 `lg_free_siena` | [lg_face_siena](../04_Dialogue_Database/lg_face_siena.md) | `data/maps/calledan.json:3723` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 첫째 옥 > 옥사 | 26,6 | `siena` | 중립 | 꺼짐(`lg_free_siena`) 그리고 꺼짐(`lg_riot`) 그리고 꺼짐(`dead_lg_siena`) | [lg_siena](../04_Dialogue_Database/lg_siena.md) | `data/maps/lightless_gaol.json:39` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 큰 배수로 | 51,11 | `siena_wait` | 중립 | `lg_free_siena` 그리고 꺼짐(`lg_gate_up`) 그리고 꺼짐(`dead_lg_siena`) | [lg_waiting](../04_Dialogue_Database/lg_waiting.md) | `data/maps/lightless_gaol.json:52` |
 
@@ -80,7 +80,7 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/lg_waiting.md#node-greet) | 시작 | 물소리가 나는 곳 옆에 사람들이 등을 맞대고 앉아 있습니다. 등불은 없습니다. 그래도 숨소리만 듣고 옆에 누가 있는지 다 아는 모양입니다. | `plan` |
+| [greet](../04_Dialogue_Database/lg_waiting.md#node-greet) | 시작 | 물소리가 나는 곳 옆에 사람들이 등을 맞대고 앉아 있습니다. 등불은 없습니다. 그래도 옆에 누가 있는지 숨소리만 듣고 다 압니다. | `plan` |
 | [plan](../04_Dialogue_Database/lg_waiting.md#node-plan) | `greet` 1번 | 어둠 속에서 누군가 시험 삼아 숨을 크게 들이쉬는 소리가 납니다. 「[whisper]…네 번이면 돼요.[/whisper] 감개는 물 건너예요. 우리는 문 앞에 붙어 있을게요.」 | — |
 
 ## 이름의 책에 적히는 줄(죽으면)

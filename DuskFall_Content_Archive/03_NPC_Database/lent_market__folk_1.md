@@ -21,14 +21,14 @@
 - 15년 전, 에셀모어의 마법사 왕 베스페론은 **"아무것도 끝나지 않는 세상"**을 만들려고 해를 지평선에 묶었다. 해넘이와 끝맺음의 여신 올루네는 하루를 닫지 못해 죽어 가고, `docs/story/00_overview.md:13`
 - · **저녁 종** · 올루네의 사제가 하루를 닫을 때 치는 종. 끝맺음의 소리 · 브루나의 허리 종, 15년 전 모든 종이 한꺼번에 울리고 멈춘 일, 3막 시한 "일곱 번의 종" · `docs/story/00_overview.md:34`
 - 올루네(Olune), 모든 하루를 닫는 어머니** — 해넘이·쉼·끝맺음. 죽은 이를 눕히고, 하루를 끝내 다음 날을 가능하게 한다. `docs/story/00_overview.md:43`
-- · E3a · **새 저녁의 주인 — 끝을 남긴 신** · `act3_player_caught_sun` + `player_kept_endings` · 주인공이 끝맺음의 자리에 앉아 하루를 닫는다. · `docs/story/03_act3.md:296`
+- · E3a · **새 저녁의 주인 — 끝을 남긴 신** · `act3_player_caught_sun` + `player_kept_endings` · 주인공이 끝맺음의 자리에 앉아 하루를 닫는다. · `docs/story/03_act3.md:297`
 - · 1단계 「멈춘 저녁」(15년 전) · 일곱 닻이 해를 지평선 한 점에 묶음. 해가 지지 않으니 올루네는 하루를 닫지 못하고 서서히 죽어 감 · 경계 안 모든 사람이 굳음. 마법사의 힘이 다시 차지 않아 황혼 물든 마법사들이 미쳐 감 · `docs/story/00_overview.md:87`
 
 **놓인 자리와 등장 조건**
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | (이름 없는 구역 `debtor_inn`) > 빚꾼 여인숙 | 22,35 | `folk_1` | 중립 | (`lm_market_freed` 또는 꺼짐(`lm_uprising`)) | [lm_folk_1](../04_Dialogue_Database/lm_folk_1.md) | `data/maps/lent_market.json:120` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | (이름 없는 구역 `debtor_inn`) > 빚꾼 여인숙 | 22,35 | `folk_1` | 중립 | (`lm_market_freed` 또는 꺼짐(`lm_uprising`)) | [lm_folk_1](../04_Dialogue_Database/lm_folk_1.md) | `data/maps/lent_market.json:366` |
 
 겉모습: 인형 설정 `{"hair": "#8a8074", "skin": "#d8b090", "tunic": "#6a5a48"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

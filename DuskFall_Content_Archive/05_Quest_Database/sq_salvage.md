@@ -102,7 +102,7 @@ flowchart TD
 
 **대화 태그 `db_notice`**
 
-- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 마을 공고문 `village_notice` (살펴보기 성공) · `data/maps/drowned_bells.json:315`
+- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 마을 공고문 `village_notice` (살펴보기 성공) · `data/maps/drowned_bells.json:453`
 
 **`db_lasko_met`**
 
@@ -115,8 +115,8 @@ flowchart TD
 - 대화 [db_lasko/father](../04_Dialogue_Database/db_lasko.md#node-father) 선택지 1 「손잡이 줘. 같이 열자.」 (조건 (`db_ledger` 또는 `db_letter`)) · `data/dialogues/db_lasko.json:16`
 - 대화 [db_lasko/buy](../04_Dialogue_Database/db_lasko.md#node-buy) 선택지 1 「(손잡이를 받는다)」 (금화 60 지불) · `data/dialogues/db_lasko.json:17`
 - 대화 [db_lasko/scared](../04_Dialogue_Database/db_lasko.md#node-scared) 선택지 1 「(손잡이를 챙긴다)」 (위협(매력) DC 14 성공) · `data/dialogues/db_lasko.json:18`
-- [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼 라스코 둔](../03_NPC_Database/lasko_dunn.md)(`lasko`) (조건 꺼짐(`dead_lasko_dunn`); `lasko` 죽음(death_flags)) · `data/maps/drowned_bells.json:106`
-- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 인양꾼 두목의 궤짝 `lasko_locker` (조건 꺼짐(`db_handle`); 살펴보기 성공) · `data/maps/drowned_bells.json:331`
+- [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼 라스코 둔](../03_NPC_Database/lasko_dunn.md)(`lasko`) (조건 꺼짐(`dead_lasko_dunn`); `lasko` 죽음(death_flags)) · `data/maps/drowned_bells.json:130`
+- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 인양꾼 두목의 궤짝 `lasko_locker` (조건 꺼짐(`db_handle`); 살펴보기 성공) · `data/maps/drowned_bells.json:474`
 
 **대화 태그 `db_handle`**
 
@@ -124,8 +124,8 @@ flowchart TD
 - 대화 [db_lasko/father](../04_Dialogue_Database/db_lasko.md#node-father) 선택지 1 「손잡이 줘. 같이 열자.」 (조건 (`db_ledger` 또는 `db_letter`)) · `data/dialogues/db_lasko.json:16`
 - 대화 [db_lasko/buy](../04_Dialogue_Database/db_lasko.md#node-buy) 선택지 1 「(손잡이를 받는다)」 (금화 60 지불) · `data/dialogues/db_lasko.json:17`
 - 대화 [db_lasko/scared](../04_Dialogue_Database/db_lasko.md#node-scared) 선택지 1 「(손잡이를 챙긴다)」 (위협(매력) DC 14 성공) · `data/dialogues/db_lasko.json:18`
-- [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼 라스코 둔](../03_NPC_Database/lasko_dunn.md)(`lasko`) (조건 꺼짐(`dead_lasko_dunn`); `lasko` 죽음(death_flags)) · `data/maps/drowned_bells.json:106`
-- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 인양꾼 두목의 궤짝 `lasko_locker` (조건 꺼짐(`db_handle`); 살펴보기 성공) · `data/maps/drowned_bells.json:331`
+- [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼 라스코 둔](../03_NPC_Database/lasko_dunn.md)(`lasko`) (조건 꺼짐(`dead_lasko_dunn`); `lasko` 죽음(death_flags)) · `data/maps/drowned_bells.json:130`
+- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 인양꾼 두목의 궤짝 `lasko_locker` (조건 꺼짐(`db_handle`); 살펴보기 성공) · `data/maps/drowned_bells.json:474`
 
 **`db_salvage_fight`**
 
@@ -141,7 +141,7 @@ flowchart TD
 
 조건: 대화 태그 `db_notice`
 
-- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 마을 공고문 `village_notice` (살펴보기 성공) → [`db_notice`](../10_World_State_and_Flags/flags_def.md#db_notice) · `data/maps/drowned_bells.json:315`
+- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 마을 공고문 `village_notice` (살펴보기 성공) → [`db_notice`](../10_World_State_and_Flags/flags_def.md#db_notice) · `data/maps/drowned_bells.json:453`
 
 ### handle
 
@@ -155,16 +155,16 @@ flowchart TD
 - 대화 [db_lasko/father](../04_Dialogue_Database/db_lasko.md#node-father) 선택지 1 「손잡이 줘. 같이 열자.」 (조건 (`db_ledger` 또는 `db_letter`)) → [`db_handle`](../10_World_State_and_Flags/flags_def.md#db_handle) · `data/dialogues/db_lasko.json:16`
 - 대화 [db_lasko/buy](../04_Dialogue_Database/db_lasko.md#node-buy) 선택지 1 「(손잡이를 받는다)」 (금화 60 지불) → [`db_handle`](../10_World_State_and_Flags/flags_def.md#db_handle) · `data/dialogues/db_lasko.json:17`
 - 대화 [db_lasko/scared](../04_Dialogue_Database/db_lasko.md#node-scared) 선택지 1 「(손잡이를 챙긴다)」 (위협(매력) DC 14 성공) → [`db_handle`](../10_World_State_and_Flags/flags_def.md#db_handle) · `data/dialogues/db_lasko.json:18`
-- [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼 라스코 둔](../03_NPC_Database/lasko_dunn.md)(`lasko`) (조건 꺼짐(`dead_lasko_dunn`); `lasko` 죽음(death_flags)) → [`db_handle`](../10_World_State_and_Flags/flags_def.md#db_handle) · `data/maps/drowned_bells.json:106`
-- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 인양꾼 두목의 궤짝 `lasko_locker` (조건 꺼짐(`db_handle`); 살펴보기 성공) → [`db_handle`](../10_World_State_and_Flags/flags_def.md#db_handle) · `data/maps/drowned_bells.json:331`
+- [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼 라스코 둔](../03_NPC_Database/lasko_dunn.md)(`lasko`) (조건 꺼짐(`dead_lasko_dunn`); `lasko` 죽음(death_flags)) → [`db_handle`](../10_World_State_and_Flags/flags_def.md#db_handle) · `data/maps/drowned_bells.json:130`
+- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 인양꾼 두목의 궤짝 `lasko_locker` (조건 꺼짐(`db_handle`); 살펴보기 성공) → [`db_handle`](../10_World_State_and_Flags/flags_def.md#db_handle) · `data/maps/drowned_bells.json:474`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +30(맵별 배율 적용); 경험치 +45(맵별 배율 적용); 경험치 +60(맵별 배율 적용); 아이템 얻음: 인양꾼의 갈고리 ×1
 - 시뮬레이션에서 켜짐: side, side_fight
 - 대화 [db_lasko/deal](../04_Dialogue_Database/db_lasko.md#node-deal) 선택지 1 「(악수한다)」 (설득(매력) DC 13 성공) → [`db_handle`](../10_World_State_and_Flags/flags_def.md#db_handle) · `data/dialogues/db_lasko.json:14`
 - 대화 [db_lasko/father](../04_Dialogue_Database/db_lasko.md#node-father) 선택지 1 「손잡이 줘. 같이 열자.」 (조건 (`db_ledger` 또는 `db_letter`)) → [`db_handle`](../10_World_State_and_Flags/flags_def.md#db_handle) · `data/dialogues/db_lasko.json:16`
 - 대화 [db_lasko/buy](../04_Dialogue_Database/db_lasko.md#node-buy) 선택지 1 「(손잡이를 받는다)」 (금화 60 지불) → [`db_handle`](../10_World_State_and_Flags/flags_def.md#db_handle) · `data/dialogues/db_lasko.json:17`
 - 대화 [db_lasko/scared](../04_Dialogue_Database/db_lasko.md#node-scared) 선택지 1 「(손잡이를 챙긴다)」 (위협(매력) DC 14 성공) → [`db_handle`](../10_World_State_and_Flags/flags_def.md#db_handle) · `data/dialogues/db_lasko.json:18`
-- [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼 라스코 둔](../03_NPC_Database/lasko_dunn.md)(`lasko`) (조건 꺼짐(`dead_lasko_dunn`); `lasko` 죽음(death_flags)) → [`db_handle`](../10_World_State_and_Flags/flags_def.md#db_handle) · `data/maps/drowned_bells.json:106`
-- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 인양꾼 두목의 궤짝 `lasko_locker` (조건 꺼짐(`db_handle`); 살펴보기 성공) → [`db_handle`](../10_World_State_and_Flags/flags_def.md#db_handle) · `data/maps/drowned_bells.json:331`
+- [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼 라스코 둔](../03_NPC_Database/lasko_dunn.md)(`lasko`) (조건 꺼짐(`dead_lasko_dunn`); `lasko` 죽음(death_flags)) → [`db_handle`](../10_World_State_and_Flags/flags_def.md#db_handle) · `data/maps/drowned_bells.json:130`
+- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 인양꾼 두목의 궤짝 `lasko_locker` (조건 꺼짐(`db_handle`); 살펴보기 성공) → [`db_handle`](../10_World_State_and_Flags/flags_def.md#db_handle) · `data/maps/drowned_bells.json:474`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +30(맵별 배율 적용); 경험치 +45(맵별 배율 적용); 경험치 +60(맵별 배율 적용); 아이템 얻음: 인양꾼의 갈고리 ×1
 - 시뮬레이션에서 켜짐: side, side_fight
 
@@ -199,8 +199,8 @@ flowchart TD
 
 조건: (깃발 `db_lower_dry` 그리고 깃발 `db_salvage_deal`)
 
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `sluice_winch` (조건 `db_handle` 그리고 꺼짐(`db_lower_dry`); 장치 작동) → [`db_lower_dry`](../10_World_State_and_Flags/flags_def.md#db_lower_dry) · `data/maps/drowned_bells.json:163`
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `sluice_gear` (조건 꺼짐(`db_lower_dry`); 장치 작동) → [`db_lower_dry`](../10_World_State_and_Flags/flags_def.md#db_lower_dry) · `data/maps/drowned_bells.json:181`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `sluice_winch` (조건 `db_handle` 그리고 꺼짐(`db_lower_dry`); 장치 작동) → [`db_lower_dry`](../10_World_State_and_Flags/flags_def.md#db_lower_dry) · `data/maps/drowned_bells.json:251`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `sluice_gear` (조건 꺼짐(`db_lower_dry`); 장치 작동) → [`db_lower_dry`](../10_World_State_and_Flags/flags_def.md#db_lower_dry) · `data/maps/drowned_bells.json:269`
 - 시뮬레이션에서 켜짐: side, side_fight
 - 대화 [db_lasko/deal](../04_Dialogue_Database/db_lasko.md#node-deal) 선택지 1 「(악수한다)」 (설득(매력) DC 13 성공) → [`db_salvage_deal`](../10_World_State_and_Flags/flags_def.md#db_salvage_deal) · `data/dialogues/db_lasko.json:14`
 - 대화 [db_lasko/father](../04_Dialogue_Database/db_lasko.md#node-father) 선택지 1 「손잡이 줘. 같이 열자.」 (조건 (`db_ledger` 또는 `db_letter`)) → [`db_salvage_deal`](../10_World_State_and_Flags/flags_def.md#db_salvage_deal) · `data/dialogues/db_lasko.json:16`
@@ -215,7 +215,7 @@ flowchart TD
 
 조건: 깃발 `db_lasko_dead`
 
-- [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼 라스코 둔](../03_NPC_Database/lasko_dunn.md)(`lasko`) (조건 꺼짐(`dead_lasko_dunn`); `lasko` 죽음(death_flags)) → [`db_lasko_dead`](../10_World_State_and_Flags/flags_def.md#db_lasko_dead) · `data/maps/drowned_bells.json:106`
+- [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼 라스코 둔](../03_NPC_Database/lasko_dunn.md)(`lasko`) (조건 꺼짐(`dead_lasko_dunn`); `lasko` 죽음(death_flags)) → [`db_lasko_dead`](../10_World_State_and_Flags/flags_def.md#db_lasko_dead) · `data/maps/drowned_bells.json:130`
 
 ### done — 완료
 
@@ -225,8 +225,8 @@ flowchart TD
 
 조건: 깃발 `db_lower_dry`
 
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `sluice_winch` (조건 `db_handle` 그리고 꺼짐(`db_lower_dry`); 장치 작동) → [`db_lower_dry`](../10_World_State_and_Flags/flags_def.md#db_lower_dry) · `data/maps/drowned_bells.json:163`
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `sluice_gear` (조건 꺼짐(`db_lower_dry`); 장치 작동) → [`db_lower_dry`](../10_World_State_and_Flags/flags_def.md#db_lower_dry) · `data/maps/drowned_bells.json:181`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `sluice_winch` (조건 `db_handle` 그리고 꺼짐(`db_lower_dry`); 장치 작동) → [`db_lower_dry`](../10_World_State_and_Flags/flags_def.md#db_lower_dry) · `data/maps/drowned_bells.json:251`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `sluice_gear` (조건 꺼짐(`db_lower_dry`); 장치 작동) → [`db_lower_dry`](../10_World_State_and_Flags/flags_def.md#db_lower_dry) · `data/maps/drowned_bells.json:269`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ## 닫히는 조건

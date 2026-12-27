@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 62,78 | `lg_face_miro` | 중립 | `lg_home` 그리고 `lg_free_miro` | [lg_face_miro](../04_Dialogue_Database/lg_face_miro.md) | `data/maps/calledan.json:1489` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 62,78 | `lg_face_miro` | 중립 | `lg_home` 그리고 `lg_free_miro` | [lg_face_miro](../04_Dialogue_Database/lg_face_miro.md) | `data/maps/calledan.json:3736` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 첫째 옥 > 옥사 | 41,7 | `miro` | 중립 | 꺼짐(`lg_free_miro`) 그리고 꺼짐(`dead_lg_miro`) | [lg_miro](../04_Dialogue_Database/lg_miro.md) | `data/maps/lightless_gaol.json:91` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 큰 배수로 | 52,12 | `miro_wait` | 중립 | `lg_free_miro` 그리고 꺼짐(`lg_gate_up`) 그리고 꺼짐(`dead_lg_miro`) | [lg_waiting](../04_Dialogue_Database/lg_waiting.md) | `data/maps/lightless_gaol.json:104` |
 
@@ -60,7 +60,7 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/lg_miro.md#node-greet) | 시작 | 열여섯쯤 되어 보이는 심부름꾼이 창살에 이마를 바짝 대고 있습니다. 당신이 오는 소리를 듣고 기다린 모양입니다. 「[grin]똑똑똑, 들었죠? 내가 쳤어요. 사슬이 우물까지는 닿거든요. 거기서 딱 멈춰요. 더럽게 딱.[/grin]」 | `heard`, `why` |
+| [greet](../04_Dialogue_Database/lg_miro.md#node-greet) | 시작 | 열여섯쯤 되어 보이는 심부름꾼이 창살에 이마를 바짝 대고 있습니다. 「[grin]똑똑똑, 들었죠? 내가 쳤어요. 사슬이 우물까지는 닿거든요. 거기서 딱 멈춰요. 더럽게 딱.[/grin]」 | `heard`, `why` |
 | [heard](../04_Dialogue_Database/lg_miro.md#node-heard) | `greet` 1번 | 미로가 창살에서 이마를 떼자 쇠에 눌린 자국이 두 줄 남아 있습니다. 「[surprise]…진짜요? [tremble]진짜 들렸어요?[/tremble] 나 이제 그냥 버릇으로 치던 건데. 자다가도 쳤는데.[/surprise]」 | `way` |
 | [why](../04_Dialogue_Database/lg_miro.md#node-why) | `greet` 2번 | 「편지요. 도르나 누나, 아니 서기님이 판결문을 베껴서 줬어요. 여덟 통. 일곱은 돌렸어요. 마지막 집에서 빵장수 아저씨를 만났고요.」 | `way` |
 | [way](../04_Dialogue_Database/lg_miro.md#node-way) | `heard` 1번; `why` 1번; `why` 2번 | 「마당 동쪽 쪽문이요. 열쇠는 초소 열쇠판에 있고요. 아니면 물 감옥 뒤 토사 물길. 수문은 물 건너 감개로 올리는데, 엄청 시끄러워요. 돌리는 사람은 뒤에 남고. 그래서 아무도 못 나갔어요.」 | — |
@@ -81,7 +81,7 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/lg_waiting.md#node-greet) | 시작 | 물소리가 나는 곳 옆에 사람들이 등을 맞대고 앉아 있습니다. 등불은 없습니다. 그래도 숨소리만 듣고 옆에 누가 있는지 다 아는 모양입니다. | `plan` |
+| [greet](../04_Dialogue_Database/lg_waiting.md#node-greet) | 시작 | 물소리가 나는 곳 옆에 사람들이 등을 맞대고 앉아 있습니다. 등불은 없습니다. 그래도 옆에 누가 있는지 숨소리만 듣고 다 압니다. | `plan` |
 | [plan](../04_Dialogue_Database/lg_waiting.md#node-plan) | `greet` 1번 | 어둠 속에서 누군가 시험 삼아 숨을 크게 들이쉬는 소리가 납니다. 「[whisper]…네 번이면 돼요.[/whisper] 감개는 물 건너예요. 우리는 문 앞에 붙어 있을게요.」 | — |
 
 ## 이름의 책에 적히는 줄(죽으면)

@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [별배 무덤](../02_World_and_Maps/starwreck.md)의 [선장 오르마](../03_NPC_Database/starwreck__echo_0.md)에게 말 걸기(칸 158,33) | 꺼짐(`sw_loop_broken`) | `data/maps/starwreck.json:125` |
+| [별배 무덤](../02_World_and_Maps/starwreck.md)의 [선장 오르마](../03_NPC_Database/starwreck__echo_0.md)에게 말 걸기(칸 158,33) | 꺼짐(`sw_loop_broken`) | `data/maps/starwreck.json:126` |
 | 구역 진입: [별배 무덤](../02_World_and_Maps/starwreck.md) 구역 「기운 갑판」(`ship_deck`) · 필요한 인물 `echo_0` | 꺼짐(`sw_loop_broken`) 그리고 꺼짐(`sw_aboard`) | `data/dialogues/sw_captain.json:9` |
 
 ## 시작 노드
@@ -92,7 +92,7 @@ flowchart TD
 
 `data/dialogues/sw_captain.json:15` · 화자 선장 오르마
 
-> 아주 잠깐, 바람이 멎습니다. 선장은 난간의 휘어진 자리를 봅니다. 수없이 붙잡아서 휜 모양입니다. 「…[wave]매번 셋을 잃어.[/wave] 매번 이번에는 다르리라 생각하지. 자네는 [b]처음 보는 얼굴[/b]이군. 그럼 이번에는 다를지도 모르겠다.」
+> 아주 잠깐, 바람이 멎습니다. 선장은 난간의 휘어진 자리를 봅니다. 붙잡힌 만큼 안쪽으로 휘었습니다. 「…[wave]매번 셋을 잃어.[/wave] 매번 이번에는 다르리라 생각하지. 자네는 [b]처음 보는 얼굴[/b]이군. 그럼 이번에는 다를지도 모르겠다.」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|

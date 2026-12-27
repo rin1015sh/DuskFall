@@ -164,7 +164,7 @@ flowchart TD
 
 조건: 깃발 `iren_mentioned_stars`
 
-- 대화 [camp_iren_act1/stars](../04_Dialogue_Database/camp_iren_act1.md#node-stars) 「고향 별은 어떤 곳이에요?」 → [`iren_mentioned_stars`](../10_World_State_and_Flags/flags_ghij.md#iren_mentioned_stars) · `data/dialogues/camp_iren_act1.json:90`
+- 대화 [camp_iren_act1/stars](../04_Dialogue_Database/camp_iren_act1.md#node-stars) 「고향 별은 어떤 곳이에요?」 → [`iren_mentioned_stars`](../10_World_State_and_Flags/flags_ghij.md#iren_mentioned_stars) · `data/dialogues/camp_iren_act1.json:12`
 - 시뮬레이션에서 켜짐: dead, leave
 
 ### faith
@@ -175,7 +175,7 @@ flowchart TD
 
 조건: 깃발 `iren_faith_kept`
 
-- 대화 [iren_hospice/faith](../04_Dialogue_Database/iren_hospice.md#node-faith) 「믿음을 지켜요, 이렌.」 → [`iren_faith_kept`](../10_World_State_and_Flags/flags_ghij.md#iren_faith_kept) · `data/dialogues/iren_hospice.json:140`
+- 대화 [iren_hospice/faith](../04_Dialogue_Database/iren_hospice.md#node-faith) 「믿음을 지켜요, 이렌.」 → [`iren_faith_kept`](../10_World_State_and_Flags/flags_ghij.md#iren_faith_kept) · `data/dialogues/iren_hospice.json:156`
 
 ### turned
 
@@ -185,7 +185,7 @@ flowchart TD
 
 조건: 깃발 `iren_turned`
 
-- 대화 [iren_hospice/turned](../04_Dialogue_Database/iren_hospice.md#node-turned) 「이건 자비가 아니라 저장고예요.」 (설득(매력) DC 16 성공) → [`iren_turned`](../10_World_State_and_Flags/flags_ghij.md#iren_turned) · `data/dialogues/iren_hospice.json:154`
+- 대화 [iren_hospice/turned](../04_Dialogue_Database/iren_hospice.md#node-turned) 「이건 자비가 아니라 저장고예요.」 (설득(매력) DC 16 성공) → [`iren_turned`](../10_World_State_and_Flags/flags_ghij.md#iren_turned) · `data/dialogues/iren_hospice.json:170`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +200(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: alt, black, dead, king, leave, seat, solo, talk, x_rite, x_walk
 
@@ -197,7 +197,7 @@ flowchart TD
 
 조건: 깃발 `iren_freed_kept`
 
-- 대화 [iren_hospice/freed](../04_Dialogue_Database/iren_hospice.md#node-freed) 「깨워요. 당신이 앞장서요.」 → [`iren_freed_kept`](../10_World_State_and_Flags/flags_ghij.md#iren_freed_kept) · `data/dialogues/iren_hospice.json:172`
+- 대화 [iren_hospice/freed](../04_Dialogue_Database/iren_hospice.md#node-freed) 「깨워요. 당신이 앞장서요.」 → [`iren_freed_kept`](../10_World_State_and_Flags/flags_ghij.md#iren_freed_kept) · `data/dialogues/iren_hospice.json:188`
 
 ### anchor
 
@@ -207,7 +207,7 @@ flowchart TD
 
 조건: 깃발 `iren_made_anchor`
 
-- 대화 [spare_anchor/iren](../04_Dialogue_Database/spare_anchor.md#node-iren) 「[이렌] 이렌. 저 빛 속에 서 줘요.」 (조건 [동행: iren]) → [`iren_made_anchor`](../10_World_State_and_Flags/flags_ghij.md#iren_made_anchor) · `data/dialogues/spare_anchor.json:64`
+- 대화 [spare_anchor/iren](../04_Dialogue_Database/spare_anchor.md#node-iren) 「[이렌] 이렌. 저 빛 속에 서 줘요.」 (조건 [동행: iren]) → [`iren_made_anchor`](../10_World_State_and_Flags/flags_ghij.md#iren_made_anchor) · `data/dialogues/spare_anchor.json:69`
 - 시뮬레이션에서 켜짐: leave
 
 ### fought
@@ -218,7 +218,7 @@ flowchart TD
 
 조건: 깃발 `iren_fought_last`
 
-- 대화 [iren_last/fight](../04_Dialogue_Database/iren_last.md#node-fight) 「별을 보고 싶다고 했잖아요. 밤이 와야 떠요.」 (설득(매력) DC 18 실패) → [`iren_fought_last`](../10_World_State_and_Flags/flags_ghij.md#iren_fought_last) · `data/dialogues/iren_last.json:151`
+- 대화 [iren_last/fight](../04_Dialogue_Database/iren_last.md#node-fight) 「별을 보고 싶다고 했잖아요. 밤이 와야 떠요.」 (설득(매력) DC 18 실패) → [`iren_fought_last`](../10_World_State_and_Flags/flags_ghij.md#iren_fought_last) · `data/dialogues/iren_last.json:158`
 - 시뮬레이션에서 켜짐: dead
 
 ### end — 완료
@@ -229,7 +229,7 @@ flowchart TD
 
 조건: 깃발 `iren_chose_end`
 
-- 대화 [iren_last/end](../04_Dialogue_Database/iren_last.md#node-end) 「별을 보고 싶다고 했잖아요. 밤이 와야 떠요.」 (설득(매력) DC 18 성공) → [`iren_chose_end`](../10_World_State_and_Flags/flags_ghij.md#iren_chose_end) · `data/dialogues/iren_last.json:109`
+- 대화 [iren_last/end](../04_Dialogue_Database/iren_last.md#node-end) 「별을 보고 싶다고 했잖아요. 밤이 와야 떠요.」 (설득(매력) DC 18 성공) → [`iren_chose_end`](../10_World_State_and_Flags/flags_ghij.md#iren_chose_end) · `data/dialogues/iren_last.json:116`
 - 시뮬레이션에서 켜짐: leave
 
 ### king — 완료
@@ -240,7 +240,7 @@ flowchart TD
 
 조건: 깃발 `iren_kept_by_king`
 
-- 대화 [iren_last/king](../04_Dialogue_Database/iren_last.md#node-king) 「우리도 왕의 편이에요. 왕의 곁에 서요.」 (조건 `act3_sided_with_vesperon`) → [`iren_kept_by_king`](../10_World_State_and_Flags/flags_ghij.md#iren_kept_by_king) · `data/dialogues/iren_last.json:137`
+- 대화 [iren_last/king](../04_Dialogue_Database/iren_last.md#node-king) 「우리도 왕의 편이에요. 왕의 곁에 서요.」 (조건 `act3_sided_with_vesperon`) → [`iren_kept_by_king`](../10_World_State_and_Flags/flags_ghij.md#iren_kept_by_king) · `data/dialogues/iren_last.json:144`
 
 ### begged — 완료
 
@@ -250,7 +250,7 @@ flowchart TD
 
 조건: 깃발 `iren_begged_player`
 
-- 대화 [iren_last/begged](../04_Dialogue_Database/iren_last.md#node-begged) 「해는 내가 잡아요. 말해 봐요. 살고 싶어요?」 (조건 `act3_claimed_seat`) → [`iren_begged_player`](../10_World_State_and_Flags/flags_ghij.md#iren_begged_player) · `data/dialogues/iren_last.json:123`
+- 대화 [iren_last/begged](../04_Dialogue_Database/iren_last.md#node-begged) 「해는 내가 잡아요. 말해 봐요. 살고 싶어요?」 (조건 `act3_claimed_seat`) → [`iren_begged_player`](../10_World_State_and_Flags/flags_ghij.md#iren_begged_player) · `data/dialogues/iren_last.json:130`
 
 ### end_iren_made_anchor — 완료
 
@@ -260,7 +260,7 @@ flowchart TD
 
 조건: 깃발 `iren_made_anchor`
 
-- 대화 [spare_anchor/iren](../04_Dialogue_Database/spare_anchor.md#node-iren) 「[이렌] 이렌. 저 빛 속에 서 줘요.」 (조건 [동행: iren]) → [`iren_made_anchor`](../10_World_State_and_Flags/flags_ghij.md#iren_made_anchor) · `data/dialogues/spare_anchor.json:64`
+- 대화 [spare_anchor/iren](../04_Dialogue_Database/spare_anchor.md#node-iren) 「[이렌] 이렌. 저 빛 속에 서 줘요.」 (조건 [동행: iren]) → [`iren_made_anchor`](../10_World_State_and_Flags/flags_ghij.md#iren_made_anchor) · `data/dialogues/spare_anchor.json:69`
 - 시뮬레이션에서 켜짐: leave
 
 ## 닫히는 조건
@@ -289,12 +289,12 @@ flowchart TD
 - [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren_guard`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건
 - [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [저녁의 집 수사](../03_NPC_Database/_groups.md#vartan_marchtithe_monk_0)(`tithe_monk_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [저녁의 집 수사](../03_NPC_Database/vartan_march__tithe_monk_0.md)(`tithe_monk_0`) — 인물·적 등장 조건(꺼져 있어야 함)
 
 **`iren_let_one_go`** (단계 let_one)
 
 - 대화 [abbess_serei/given_line](../04_Dialogue_Database/abbess_serei.md#node-given_line) — 조건부 대사
-- 대화 [camp_iren_act1/greet](../04_Dialogue_Database/camp_iren_act1.md#node-greet) 선택지 3 — 선택지 조건
+- 대화 [camp_iren_act1/greet](../04_Dialogue_Database/camp_iren_act1.md#node-greet) 선택지 4 — 선택지 조건
 - 대화 [iren_convoy](../04_Dialogue_Database/iren_convoy.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 대화 [iren_hospice/truth](../04_Dialogue_Database/iren_hospice.md#node-truth) 선택지 3 — 선택지 조건
 - 대화 [iren_last/greet](../04_Dialogue_Database/iren_last.md#node-greet) 선택지 3 — 선택지 조건
@@ -312,12 +312,16 @@ flowchart TD
 
 **`iren_faith_kept`** (단계 faith)
 
-- 대화 [camp_iren_act2/greet](../04_Dialogue_Database/camp_iren_act2.md#node-greet) 선택지 3 — 선택지 조건
+- 대화 [bond_iren_3](../04_Dialogue_Database/bond_iren_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_iren_3](../04_Dialogue_Database/bond_iren_3.md) — 캠프 대화 조건
+- 대화 [camp_iren_act2/greet](../04_Dialogue_Database/camp_iren_act2.md#node-greet) 선택지 4 — 선택지 조건
 - 대화 [iren_hospice](../04_Dialogue_Database/iren_hospice.md) — 시작 노드 갈림(after_faith)
 
 **`iren_turned`** (단계 turned)
 
-- 대화 [camp_iren_act2/greet](../04_Dialogue_Database/camp_iren_act2.md#node-greet) 선택지 1 — 선택지 조건
+- 대화 [bond_iren_3](../04_Dialogue_Database/bond_iren_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_iren_3](../04_Dialogue_Database/bond_iren_3.md) — 캠프 대화 조건
+- 대화 [camp_iren_act2/greet](../04_Dialogue_Database/camp_iren_act2.md#node-greet) 선택지 2 — 선택지 조건
 - 대화 [iren_hospice](../04_Dialogue_Database/iren_hospice.md) — 시작 노드 갈림(after_turned)
 - 대화 [iren_last/greet](../04_Dialogue_Database/iren_last.md#node-greet) 선택지 2 — 선택지 조건
 - 에필로그 `iren` — 에필로그 묶음 iren
@@ -325,7 +329,9 @@ flowchart TD
 
 **`iren_freed_kept`** (단계 freed)
 
-- 대화 [camp_iren_act2/greet](../04_Dialogue_Database/camp_iren_act2.md#node-greet) 선택지 2 — 선택지 조건
+- 대화 [bond_iren_3](../04_Dialogue_Database/bond_iren_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_iren_3](../04_Dialogue_Database/bond_iren_3.md) — 캠프 대화 조건
+- 대화 [camp_iren_act2/greet](../04_Dialogue_Database/camp_iren_act2.md#node-greet) 선택지 3 — 선택지 조건
 - 대화 [iren_hospice](../04_Dialogue_Database/iren_hospice.md) — 시작 노드 갈림(after_turned)
 - 에필로그 `iren` — 에필로그 묶음 iren
 - 에필로그 `iren/iren_10` — 에필로그 장면
@@ -334,6 +340,7 @@ flowchart TD
 
 - 에필로그 `iren/iren_1` — 에필로그 장면
 - 에필로그 `iren/iren_2` — 에필로그 장면
+- 에필로그 `love_iren` — 에필로그 묶음 love_iren(꺼져 있어야 함)
 
 **`iren_fought_last`** (단계 fought)
 
@@ -345,10 +352,12 @@ flowchart TD
 - 에필로그 `iren/iren_6_haskin` — 에필로그 장면
 - 에필로그 `iren/iren_6` — 에필로그 장면
 - 에필로그 `iren/iren_7` — 에필로그 장면
+- 에필로그 `love_iren/love_iren_sun` — 에필로그 장면
 
 **`iren_kept_by_king`** (단계 king)
 
 - 에필로그 `iren/iren_3` — 에필로그 장면
+- 에필로그 `love_iren` — 에필로그 묶음 love_iren(꺼져 있어야 함)
 
 **`iren_begged_player`** (단계 begged)
 
@@ -359,3 +368,4 @@ flowchart TD
 
 - 에필로그 `iren/iren_1` — 에필로그 장면
 - 에필로그 `iren/iren_2` — 에필로그 장면
+- 에필로그 `love_iren` — 에필로그 묶음 love_iren(꺼져 있어야 함)

@@ -24,8 +24,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 66,80 | `renna_asks` | 중립 | `db_oda_covered` 그리고 꺼짐(`renna_answered`) 그리고 꺼짐(`dead_renna`) | [calledan_renna](../04_Dialogue_Database/calledan_renna.md) | `data/maps/calledan.json:1497` |
-| [종골](../02_World_and_Maps/drowned_bells.md) | 말뚝마을 | 48,18 | `renna` | 중립 | 꺼짐(`db_bell_sold`) | [db_renna](../04_Dialogue_Database/db_renna.md) | `data/maps/drowned_bells.json:41` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 66,80 | `renna_asks` | 중립 | `db_oda_covered` 그리고 꺼짐(`renna_answered`) 그리고 꺼짐(`dead_renna`) | [calledan_renna](../04_Dialogue_Database/calledan_renna.md) | `data/maps/calledan.json:3838` |
+| [종골](../02_World_and_Maps/drowned_bells.md) | 말뚝마을 | 48,18 | `renna` | 중립 | 꺼짐(`db_bell_sold`) | [db_renna](../04_Dialogue_Database/db_renna.md) | `data/maps/drowned_bells.json:53` |
 
 겉모습: 인형 설정 `{"accent": "#b8864a", "hair": "#8a8074", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "skin": "#b88860", "tunic": "#7a4a4a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 
@@ -54,7 +54,7 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/calledan_renna.md#node-greet) | 시작 | 레나는 베 짜는 북을 손에 쥔 채로 왔습니다. 집에 두고 오는 걸 잊은 모양입니다. 「[tired]여기까지 걸었어요. 하나만 물으려고요. 당신들이 다녀간 뒤로 오다가 밤마다 쉰셋까지 세요. 쉰둘이었잖아요. [slow]늘 쉰둘이었는데.[/slow][/tired]」 | `lied`, `told` |
+| [greet](../04_Dialogue_Database/calledan_renna.md#node-greet) | 시작 | 레나는 베 짜는 북을 손에 쥔 채로 왔습니다. 「[tired]여기까지 걸었어요. 하나만 물으려고요. 당신들이 다녀간 뒤로 오다가 밤마다 쉰셋까지 세요. 쉰둘이었잖아요. [slow]늘 쉰둘이었는데.[/slow][/tired]」 | `lied`, `told` |
 | [told](../04_Dialogue_Database/calledan_renna.md#node-told) | `greet` 1번; `greet` 2번 | 북을 쥔 레나의 손에 힘이 꽉 들어갔다가 풀립니다. 「[sad]…장화 값은 받았어요, 거기서?[/sad]」 그렇게 물어 놓고 대답은 기다리지 않습니다. 「됐어요. 말해 줬으니까 됐어요. 돌아가서 내가 말할게요. 내 목소리로 하는 게 나아요. 거기 사람들은 내 욕은 들어 봤거든요.」 | 끝 |
 | [lied](../04_Dialogue_Database/calledan_renna.md#node-lied) | `greet` 3번 | 레나의 눈이 당신의 신발로 내려가 멎습니다. 「…좋은 장화네요. [slow]둑지기 거랑 똑같이 생겼어요.[/slow]」 그러고는 북을 고쳐 쥐고 돌아섭니다. 「[sad]나이 들면 그렇죠. 그런가 봐요.[/sad]」 | 끝 |
 

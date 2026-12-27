@@ -30,7 +30,7 @@
 flowchart TD
   S(["시작"]) --> n0
   n0["greet<br/>경계를 앞둔 마지막 언덕에서, 줄 가운데…<br/>⚑iren_met"]
-  n1["ask<br/>이렌이 눈을 깜빡입니다. 아무래도 그런 …"]
+  n1["ask<br/>이렌이 눈을 깜빡입니다. 「저요? …저는…"]
   n2["let_go<br/>이렌의 숨이 멎었다가 다시 이어집니다. …<br/>⚑iren_let_one_go"]
   n3["complete<br/>이렌이 노인을 부축해 일으킵니다. 「그래…<br/>⚑iren_convoy_complete"]
   n4(["refuse<br/>「아니에요.」 이렌이 줄 쪽을 봅니다. …<br/>⚑iren_asked"])
@@ -71,7 +71,7 @@ flowchart TD
 
 `data/dialogues/iren_convoy.json:15` · 화자 이렌 콜
 
-> 이렌이 눈을 깜빡입니다. 아무래도 그런 질문은 받아 본 적이 없는 모양입니다. 「[surprise]저요? …저는 모셔 가고 싶어요. 그게 자비니까요. 그런데 이분 손이, 차갑고 자꾸 떨려요. 제 손도 이랬거든요. 그래서… 모르겠어요. 당신이 정해 주세요.[/surprise]」
+> 이렌이 눈을 깜빡입니다. 「[surprise]저요? …저는 모셔 가고 싶어요. 그게 자비니까요. 그런데 이분 손이, 차갑고 자꾸 떨려요. 제 손도 이랬거든요. 그래서… 모르겠어요. 당신이 정해 주세요.[/surprise]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
@@ -130,6 +130,6 @@ flowchart TD
 | 켜지는 깃발·태그 | 그 뒤 영향받는 콘텐츠 |
 |---|---|
 | [`iren_met`](../10_World_State_and_Flags/flags_ghij.md#iren_met) | ⚠ 쓰는 곳 없음 |
-| [`iren_let_one_go`](../10_World_State_and_Flags/flags_ghij.md#iren_let_one_go) | 대화 [abbess_serei/given_line](../04_Dialogue_Database/abbess_serei.md#node-given_line) — 조건부 대사<br>대화 [camp_iren_act1/greet](../04_Dialogue_Database/camp_iren_act1.md#node-greet) 선택지 3 — 선택지 조건<br>대화 [iren_hospice/truth](../04_Dialogue_Database/iren_hospice.md#node-truth) 선택지 3 — 선택지 조건<br>대화 [iren_last/greet](../04_Dialogue_Database/iren_last.md#node-greet) 선택지 3 — 선택지 조건<br>[캠프](../02_World_and_Maps/camp.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건<br>[바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건(꺼져 있어야 함)<br>퀘스트 [멈춘 숨](../05_Quest_Database/cq_iren.md) — 퀘스트 단계 let_one<br>에필로그 `iren/iren_6_haskin` — 에필로그 장면 |
+| [`iren_let_one_go`](../10_World_State_and_Flags/flags_ghij.md#iren_let_one_go) | 대화 [abbess_serei/given_line](../04_Dialogue_Database/abbess_serei.md#node-given_line) — 조건부 대사<br>대화 [camp_iren_act1/greet](../04_Dialogue_Database/camp_iren_act1.md#node-greet) 선택지 4 — 선택지 조건<br>대화 [iren_hospice/truth](../04_Dialogue_Database/iren_hospice.md#node-truth) 선택지 3 — 선택지 조건<br>대화 [iren_last/greet](../04_Dialogue_Database/iren_last.md#node-greet) 선택지 3 — 선택지 조건<br>[캠프](../02_World_and_Maps/camp.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건<br>[바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건(꺼져 있어야 함)<br>퀘스트 [멈춘 숨](../05_Quest_Database/cq_iren.md) — 퀘스트 단계 let_one<br>에필로그 `iren/iren_6_haskin` — 에필로그 장면 |
 | [`iren_convoy_complete`](../10_World_State_and_Flags/flags_ghij.md#iren_convoy_complete) | 대화 [abbess_serei/given_line](../04_Dialogue_Database/abbess_serei.md#node-given_line) — 조건부 대사<br>대화 [recruit_iren_camp/greet](../04_Dialogue_Database/recruit_iren_camp.md#node-greet) — 조건부 대사<br>[캠프](../02_World_and_Maps/camp.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건<br>[바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건(꺼져 있어야 함)<br>퀘스트 [멈춘 숨](../05_Quest_Database/cq_iren.md) — 퀘스트 단계 complete |
 | [`iren_asked`](../10_World_State_and_Flags/flags_ghij.md#iren_asked) | ⚠ 쓰는 곳 없음 |

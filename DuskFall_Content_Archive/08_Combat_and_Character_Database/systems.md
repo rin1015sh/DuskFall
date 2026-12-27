@@ -60,7 +60,14 @@ BG3 적 처치 경험치: 보상 레벨(적 레벨과 구역 레벨 중 큰 값,
 | [하루장터](../02_World_and_Maps/lent_market.md) | 6 | 6 | 0.6 |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 9 | 8 | 0.8 |
 | [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) | 8 | 7 | 0.7 |
-| [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) | 1 | 1 | 4.0 |
+| [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) | 1 | 1 | 3.0 |
+| [해 없는 시험](../02_World_and_Maps/sunless_trial.md) | 8 | 8 | 1.0 |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 4 | 4 | 0.9 |
+| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) | 9 | 8 | 0.8 |
+| [거인의 돌계단](../02_World_and_Maps/giant_stair.md) | 10 | 9 | 0.8 |
+| [이름의 서고](../02_World_and_Maps/name_library.md) | 11 | 10 | 0.8 |
+| [기억의 투기장](../02_World_and_Maps/memory_arena.md) | 12 | 12 | 0.6 |
+| [고갯길](../02_World_and_Maps/high_pass.md) | 7 | 6 | 0.8 |
 
 ## 휴식과 자원
 
@@ -85,6 +92,8 @@ BG3 적 처치 경험치: 보상 레벨(적 레벨과 구역 레벨 중 큰 값,
 | 절도 (`theft`) | 2 | 10 |
 | 소매치기 (`pickpocket`) | 1 | 10 |
 | 파손 (`vandalism`) | 1 | 10 |
+| 폭행 (`assault`) | 2 | 0 |
+| 살인 (`murder`) | 4 | 0 |
 
 ## 공동체와 평판
 

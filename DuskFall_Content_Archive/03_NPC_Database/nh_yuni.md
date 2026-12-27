@@ -25,7 +25,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 버려진 물방앗간 | 41,110 | `yuni_mill` | 중립 | `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`) | [nh_yuni_mill](../04_Dialogue_Database/nh_yuni_mill.md) | `data/maps/amber_fields.json:651` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 버려진 물방앗간 | 41,110 | `yuni_mill` | 중립 | `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`) | [nh_yuni_mill](../04_Dialogue_Database/nh_yuni_mill.md) | `data/maps/amber_fields.json:1413` |
 | [한낮 수도원](../02_World_and_Maps/noonhold.md) | 순례자 처마 | 35,70 | `yuni_eaves` | 중립 | `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`) | [nh_yuni](../04_Dialogue_Database/nh_yuni.md) | `data/maps/noonhold.json:104` |
 | [한낮 수도원](../02_World_and_Maps/noonhold.md) | (이름 없는 구역 `noon_dorm`) > 수사 숙사 | 180,8 | `yuni_cell` | 중립 | 꺼짐(`nh_yuni_free`) 그리고 꺼짐(`dead_nh_yuni`) | [nh_yuni](../04_Dialogue_Database/nh_yuni.md) | `data/maps/noonhold.json:117` |
 

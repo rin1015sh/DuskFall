@@ -77,50 +77,50 @@ flowchart TD
 
 ### node where
 
-`data/dialogues/dream_garden_1.json:71` · 화자 정원의 노인
+`data/dialogues/dream_garden_1.json:72` · 화자 정원의 노인
 
 > 「정원이란다. 아주 오래된 정원인데, 해가 제일 고울 때 멈추어서 그 뒤로는 한 번도 저물지 않았지. 너는 많이 피곤해 보이는구나. 하기야 여기 오는 아이들은 다들 그렇더라.」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_walk) · 엔진 실행 | `78` |
+| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_walk) · 엔진 실행 | `79` |
 
 ### node who
 
-`data/dialogues/dream_garden_1.json:87` · 화자 정원의 노인
+`data/dialogues/dream_garden_1.json:88` · 화자 정원의 노인
 
 > 「[smile]늙은이지. 보다시피 정원 일을 하는. 이름은, 글쎄, 이름 같은 것은 다 끝난 사람들 묘비에나 새기는 것이라서 아직 끝나지 않은 나는 쓸 일이 별로 없단다.[/smile]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_walk) · 엔진 실행 | `94` |
+| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_walk) · 엔진 실행 | `95` |
 
 ### node mark
 
-`data/dialogues/dream_garden_1.json:103` · 화자 정원의 노인
+`data/dialogues/dream_garden_1.json:104` · 화자 정원의 노인
 
 > 「그건 병이 아니란다. 너는 아픈 게 아니라 [gold]남겨진[/gold] 거야. 끝을 마다한 너를 무언가가 골라 준 게지.」 노인이 꽃을 받치던 한 손을 떼어 당신 손등에 얹습니다. 「힘이 들거든 이걸 꼭 쥐어 보거라. 쓰러지는 그 순간을 멈추어 둘 수 있으니, 한 번은 쓰러지지 않을 게다.」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (손을 잡는다) 어떻게 쓰는 건지 알려 주세요. | — | → [accept](#node-accept) | 구현 완료 — 줄거리 시뮬레이션(min, min_fight, side, side_fight) · 엔진 실행 | `110` |
-| 2 | (손을 뺀다) 내 것도 아닌 힘은 됐어요. | — | → [refuse](#node-refuse) | 구현 완료 — 줄거리 시뮬레이션(x_rite) · 엔진 실행 | `117` |
-| 3 | 공짜로 주는 것치고는 너무 다정한데요. 대가는요? | — | → [cost](#node-cost) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_walk) · 엔진 실행 | `124` |
+| 1 | (손을 잡는다) 어떻게 쓰는 건지 알려 주세요. | — | → [accept](#node-accept) | 구현 완료 — 줄거리 시뮬레이션(min, min_fight, side, side_fight) · 엔진 실행 | `111` |
+| 2 | (손을 뺀다) 내 것도 아닌 힘은 됐어요. | — | → [refuse](#node-refuse) | 구현 완료 — 줄거리 시뮬레이션(x_rite) · 엔진 실행 | `118` |
+| 3 | 공짜로 주는 것치고는 너무 다정한데요. 대가는요? | — | → [cost](#node-cost) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_walk) · 엔진 실행 | `125` |
 
 ### node cost
 
-`data/dialogues/dream_garden_1.json:133` · 화자 정원의 노인
+`data/dialogues/dream_garden_1.json:134` · 화자 정원의 노인
 
 > 노인이 웃습니다. 「[smile]대가라. 젊은 사람들은 늘 셈부터 하더구나. 쓰면 쓸수록 저녁이 네 몸에 조금씩 더 오래 머물 게다. 그뿐이야. 그리고 저녁은, 있어 보면 알겠지만, [wave]참 따뜻하단다.[/wave][/smile]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (그래도 손을 잡는다) | — | → [accept](#node-accept) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_walk) · 엔진 실행 | `140` |
-| 2 | (손을 뺀다) 내 몸엔 내가 있을 거예요. | — | → [refuse](#node-refuse) | 구현 완료 — 엔진 실행 | `147` |
+| 1 | (그래도 손을 잡는다) | — | → [accept](#node-accept) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_walk) · 엔진 실행 | `141` |
+| 2 | (손을 뺀다) 내 몸엔 내가 있을 거예요. | — | → [refuse](#node-refuse) | 구현 완료 — 엔진 실행 | `148` |
 
 ### node accept
 
-`data/dialogues/dream_garden_1.json:156` · 화자 정원의 노인 · **대화 끝**
+`data/dialogues/dream_garden_1.json:157` · 화자 정원의 노인 · **대화 끝**
 
 > 「[smile]그래, 착하구나.[/smile]」 당신 손등의 반원이 [gold]호박빛[/gold]으로 달아오릅니다. 막 떨어지려던 꽃잎 하나가 공중에 멈춰 섭니다. 「끝이라는 건 고를 수 있는 것이고, 너는 그걸 고르지 않아도 된단다. 그 말만 기억해 두렴.」
 
@@ -128,7 +128,7 @@ flowchart TD
 
 ### node refuse
 
-`data/dialogues/dream_garden_1.json:174` · 화자 정원의 노인 · **대화 끝**
+`data/dialogues/dream_garden_1.json:175` · 화자 정원의 노인 · **대화 끝**
 
 > 노인은 섭섭한 기색 없이 손을 거둡니다. 「그래도 된단다. 문은 늘 열려 있으니까.」 그 사이에 받치고 있던 꽃에서 꽃잎이 한 장 떨어집니다. 노인의 눈이 꽃잎을 따라 내려가더니, 다시 올라오지 않습니다.
 
@@ -136,13 +136,13 @@ flowchart TD
 
 ### node flower
 
-`data/dialogues/dream_garden_1.json:192` · 화자 정원의 노인
+`data/dialogues/dream_garden_1.json:193` · 화자 정원의 노인
 
 > 노인이 꽃을 더 꼭 감쌉니다. 「[sad]놓으면 떨어지고, 떨어지면 그걸로 끝인데, 그래도 놓으라는 말이구나. …너는 아직 젊어서 그 말을 쉽게 하는 거란다.[/sad]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | …그럼 내 손의 이건요? 이것도 못 떨어지게 붙든 거예요? | — | → [mark](#node-mark) | 구현 완료 — 엔진 실행 | `199` |
+| 1 | …그럼 내 손의 이건요? 이것도 못 떨어지게 붙든 거예요? | — | → [mark](#node-mark) | 구현 완료 — 엔진 실행 | `200` |
 
 ## 끝나는 길
 

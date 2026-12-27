@@ -52,11 +52,11 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 쳐요, 브루나. | — | → [rang](#node-rang) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, min, min_fight, seat, side, side_fight, x_rite) · 엔진 실행 | `29` |
-| 2 | 치지 말아요. | — | → [silent](#node-silent) | 구현 완료 — 엔진 실행 | `36` |
+| 2 | 치지 말아요. | — | → [silent](#node-silent) | 구현 완료 — 엔진 실행 | `37` |
 
 ### node rang
 
-`data/dialogues/bruna_bell.json:45` · 화자 브루나 오스케 · **대화 끝**
+`data/dialogues/bruna_bell.json:47` · 화자 브루나 오스케 · **대화 끝**
 
 > [gold]종이 울립니다.[/gold] 15년을 닦기만 한 종인데도 소리는 막힘없이 하늘 끝까지 갑니다. 「[smile]…야, 너 이런 소리였냐.[/smile]」 브루나가 장례 노래를 시작합니다. 둘째 줄에 이르자, 아래 도시 어딘가에서 누군가의 목소리가 따라붙습니다.
 
@@ -64,7 +64,7 @@ flowchart TD
 
 ### node silent
 
-`data/dialogues/bruna_bell.json:59` · 화자 브루나 오스케 · **대화 끝**
+`data/dialogues/bruna_bell.json:61` · 화자 브루나 오스케 · **대화 끝**
 
 > 브루나는 종을 손바닥에 꼭 쥐고, 소리가 나지 않게 엄지로 추를 누릅니다. 「…그래요. 오늘은 아니네요. 신발은, [fade]신고 있죠, 뭐.[/fade]」
 

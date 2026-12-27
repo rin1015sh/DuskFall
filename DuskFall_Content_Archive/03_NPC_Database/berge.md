@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 모래 투기장 | 26,52 | `berge` | 중립 | 항상 | [lm_berge](../04_Dialogue_Database/lm_berge.md) | `data/maps/lent_market.json:93` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 모래 투기장 | 26,52 | `berge` | 중립 | 항상 | [lm_berge](../04_Dialogue_Database/lm_berge.md) | `data/maps/lent_market.json:329` |
 
 겉모습: 인형 설정 `{"accent": "#c8a040", "hair": "#2e241c", "hair_style": "hair_short", "outfit_parts": ["tabard"], "skin": "#8a6040", "tunic": "#7a3a2a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 
@@ -61,7 +61,7 @@
 | [wait1](../04_Dialogue_Database/lm_berge.md#node-wait1) | 시작 | 「징은 저 아래 있어. 내가 대신 쳐 줄 수는 없지.」 | `rules2` |
 | [rules2](../04_Dialogue_Database/lm_berge.md#node-rules2) | `wait1` 1번 | 「개는 큰 소리. 시계는 큰 숨 네 번. 어둠은 발밑. 외워 둬.」 | — |
 | [two](../04_Dialogue_Database/lm_berge.md#node-two) | 시작 | 베르게가 금화를 세어 당신 손에 쥐여 줍니다. 「오슬로가 개를 안고 울더라. 잘했어. 육십. 둘째 판은 저울 골렘이야. 부수려고 들지 마. 큰 모래시계가 다 떨어질 때까지만 서 있어. 큰 숨 네 번이야, [b]네 번[/b].」 | — |
-| [three](../04_Dialogue_Database/lm_berge.md#node-three) | 시작 | 베르게는 당신이 두 발로 서 있는 것을 보고 관중석을 한 번 돌아봅니다. 아무래도 반대쪽에 돈을 건 모양입니다. 「[surprise]…서 있네. 염병, 내기에서 졌어. 백이십. 셋째 판은 하단이야. 이 바닥에서 열다섯 해를 살았는데 안 느려졌어. 왜인지는 나도 몰라. 징을 치면 내가 등을 깬다.[/surprise]」 | — |
+| [three](../04_Dialogue_Database/lm_berge.md#node-three) | 시작 | 베르게는 당신이 두 발로 서 있는 것을 보고 관중석을 한 번 돌아봅니다. 「[surprise]…서 있네. 염병, 내기에서 졌어. 백이십. 셋째 판은 하단이야. 이 바닥에서 열다섯 해를 살았는데 안 느려졌어. 왜인지는 나도 몰라. 징을 치면 내가 등을 깬다.[/surprise]」 | — |
 | [prize](../04_Dialogue_Database/lm_berge.md#node-prize) | 시작 | 관중석이 조용합니다. 하단은 모래에 칼을 꽂아 둔 채 떠났고, 그 자리에는 아무도 발을 들이려 하지 않습니다. 베르게가 당신 앞에서 궤짝을 엽니다. 「약속은 약속이지. 하나. 유리 곡도, 하단이 신던 장화, 오슬로네 두건. 아니면 다른 거라도. 말했잖아, 아무거나라고.」 | `debt` |
 | [debt](../04_Dialogue_Database/lm_berge.md#node-debt) | `prize` 4번 | 베르게가 궤짝 뚜껑을 천천히 닫습니다. 「[tired]아무거나라고 한 내가 바보지.[/tired]」 그러더니 관중석 끝까지 들리도록 크게 웃습니다. 「[grin]들었지? [shout]오늘 상품은 삼천 하루다![/shout] 조합장한테는 내가 간다. 그 사람이 나한테 진 빚이 더 많거든.[/grin]」 | — |
 | [champ](../04_Dialogue_Database/lm_berge.md#node-champ) | 시작 | 「[grin]챔피언 오셨네! 저 모래 봐. 아직 아무도 안 쓸었어. 하단이 쓸지 말라더라고.[/grin]」 | `hadan` |

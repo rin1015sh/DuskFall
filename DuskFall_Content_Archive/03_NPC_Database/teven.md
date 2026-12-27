@@ -19,13 +19,13 @@
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 
 - 첫째 — 궁정 마법사 테반 루크(서쪽 망루) `docs/story/02_act2.md:223`
-- · 테반 루크 · 하게체 · 1 · 장의사 농담 · `docs/story/VOICE_GUIDE.md:335`
+- · 테반 루크 · 하게체 · 1 · 장의사 농담 · `docs/story/VOICE_GUIDE.md:340`
 
 **놓인 자리와 등장 조건**
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 서쪽 망루 꼭대기 > 망루 꼭대기 | 209,78 | `teven` | 중립 | 꺼짐(`first_anchor_cut`) 그리고 꺼짐(`seventh_anchor_cut`) | [first_anchor](../04_Dialogue_Database/first_anchor.md) | `data/maps/calledan.json:810` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 서쪽 망루 꼭대기 > 망루 꼭대기 | 209,78 | `teven` | 중립 | 꺼짐(`first_anchor_cut`) 그리고 꺼짐(`seventh_anchor_cut`) | [first_anchor](../04_Dialogue_Database/first_anchor.md) | `data/maps/calledan.json:1110` |
 
 겉모습: 인형 설정 `{"armor": "sunwarmed_robe", "cloak": "cloak_of_protection", "cloak_color": "#4a5a8a", "hair": "#e0dcd0", "hair_style": "hair_long", "skin": "#c89878", "tunic": "#3e4a72", "weapon": "quarterstaff"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

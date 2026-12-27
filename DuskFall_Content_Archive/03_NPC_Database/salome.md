@@ -18,17 +18,17 @@
 
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 
-- 셈은 셋에게만 남긴다.** 지금은 거의 모두가 수를 세며 감정을 말한다. 핌·살로메·다리야의 버릇으로 한정하면 개성이 되고, 나머지는 다른 방법을 찾는다. 본편에서는 오드릭과 레오닉이 가진다. `docs/story/VOICE_GUIDE.md:355`
-- · 합쇼체(-습니다) · 거리, 격식, 직업의 말 · 레오닉, 오렐(판매 문구), 살로메, 베른, 카스·점등인 · `docs/story/VOICE_GUIDE.md:127`
-- 어미는 이미 잘 나뉘어 있고 그루샥·라스코·마디·트릭·살로메·파벨·노나는 지금도 또렷하다. 겹치는 사람만 갈라 놓는다. `docs/story/VOICE_GUIDE.md:345`
-- · 살로메·하룬 전투 외침 · 평소 존대가 전투에서 반말로 바뀐다. 의도로 살리려면 바뀌는 순간의 한 줄을 둔다 · `docs/story/VOICE_GUIDE.md:352`
+- 셈은 셋에게만 남긴다.** 지금은 거의 모두가 수를 세며 감정을 말한다. 핌·살로메·다리야의 버릇으로 한정하면 개성이 되고, 나머지는 다른 방법을 찾는다. 본편에서는 오드릭과 레오닉이 가진다. `docs/story/VOICE_GUIDE.md:360`
+- · 합쇼체(-습니다) · 거리, 격식, 직업의 말 · 레오닉, 오렐(판매 문구), 살로메, 베른, 카스·점등인 · `docs/story/VOICE_GUIDE.md:132`
+- 어미는 이미 잘 나뉘어 있고 그루샥·라스코·마디·트릭·살로메·파벨·노나는 지금도 또렷하다. 겹치는 사람만 갈라 놓는다. `docs/story/VOICE_GUIDE.md:350`
+- · 살로메·하룬 전투 외침 · 평소 존대가 전투에서 반말로 바뀐다. 의도로 살리려면 바뀌는 순간의 한 줄을 둔다 · `docs/story/VOICE_GUIDE.md:357`
 - · R4 하루장터 `lent_market` · 됨 — 장마당·지붕길·투기장·회관 층 도면·금고·체질장. 호박 평원 남쪽 고요골 샛길에서 · `sq_borrowed_day`·`sq_vault`·`sq_sand_source` · 모래 투기장 세 판 · tests/test_lent_market.gd · 시뮬(보통 살로메 90~100%, 어려움 투기장 셋째 판 50%·살로메 70%) · `docs/content_expansion/DESIGN.md:117`
 
 **놓인 자리와 등장 조건**
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | (이름 없는 구역 `hall_floor`) > 저울 회관 | 67,30 | `salome` | 중립 | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) 그리고 꺼짐(`lm_uprising`) | [lm_salome](../04_Dialogue_Database/lm_salome.md) | `data/maps/lent_market.json:29` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | (이름 없는 구역 `hall_floor`) > 저울 회관 | 67,30 | `salome` | 중립 | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) 그리고 꺼짐(`lm_uprising`) | [lm_salome](../04_Dialogue_Database/lm_salome.md) | `data/maps/lent_market.json:229` |
 
 겉모습: 인형 설정 `{"accent": "#c8a040", "accent2": "#3a2430", "hair": "#c8c0b0", "hair_style": "hair_bun", "outfit_parts": ["stole"], "skin": "#d8b090", "tunic": "#5a2e3a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

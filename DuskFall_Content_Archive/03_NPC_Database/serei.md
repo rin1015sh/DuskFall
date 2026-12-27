@@ -1,9 +1,9 @@
-# 원장 세레이 담 (serei)
+# 원장 세레이 (serei)
 
 | 항목 | 내용 |
 |---|---|
 | 게임 화면 이름 | 원장 세레이 담 |
-| 영어 이름 | Abbess Serei Dahm |
+| 영어 이름 | Abbot Serei |
 | 상태 | **구현 완료** |
 | 한 사람으로 묶은 근거 | story_id |
 | 소속(세력) | `house_square`, `square_foes`, `house` — 공동체 저녁의 집 |
@@ -21,18 +21,18 @@
 - · 10년 전 · 올루네 사제였던 **세레이 담**이 "상냥한 목소리"를 따라 **저녁의 집** 세움 — 죽어 가는 이들을 경계 안으로 데려가는 요양원 · `docs/story/00_overview.md:58`
 - · **저녁의 집** (황혼 숭배단의 얼굴) · 모든 죽어 가는 이·낙인자를 경계 안으로. 베스페론이 신이 되면 모두 돌려받는다고 믿음 · 원장 세레이 담(인간, 옛 올루네 사제 — 프리스트), 기사 이렌 콜 · 1막 헌납을 도울 때(`act1_refugees_given`), 2막 본원에서 협조 · 헌납을 막음, 2막 본원 폭로(`house_kept_freed`) · `docs/story/00_overview.md:202`
 - · 브루나 — 목소리 = 베스페론, 끝없는 저녁의 신 · **받아들임** · 세레이 담(저녁의 집 원장)도 같은 목소리를 들은 옛 올루네 사제 — 브루나의 거울. 2막에 둘이 마주침 · `docs/story/00_overview.md:296`
-- 새 몬스터(2막): **황혼 물든 마법사**(CR 3~5, 바탕 priest·cultist_fanatic — 같은 주문 반복 AI), **부원장 오스렐**(CR 6), **재망토 단장 마로크**(CR 7, 바탕 bandit_captain + 팔라딘 주문), **재망토 기사 2막판**(CR 3), **정원 수호자**(CR 4, 바탕 돌 골렘 약화판), **종 지기**(CR 5, 바탕 와이트), **세레이 담**(CR 5, 바탕 priest). 기존: 와이번, 흉조 사냥개. `docs/story/02_act2.md:453`
-- 대화: `calledan_factions` — greet → ashcloak(`act3_with_ashcloak`, `!dead_marok`) / **ashcloak_heir**(마로크가 죽었으면 — 늙은 기사가 단장의 약속을 지킨다, 같은 플래그) / house(`act3_with_house`, `!dead_serei`) / **house_heir**(세레이가 죽었으면 오렐이 원장의 열쇠로 — 같은 플래그) / house_seized / osrel(`observatory_calmed` + alone, `!dead_osrel`) / alone. (2026-12-15: 죽은 지도자가 다시 나오지 않게 함) `docs/story/03_act3.md:106`
+- 새 몬스터(2막): **황혼 물든 마법사**(CR 3~5, 바탕 priest·cultist_fanatic — 같은 주문 반복 AI), **부원장 오스렐**(CR 6), **재망토 단장 마로크**(CR 7, 바탕 bandit_captain + 팔라딘 주문), **재망토 기사 2막판**(CR 3), **정원 수호자**(CR 4, 바탕 돌 골렘 약화판), **종 지기**(CR 5, 바탕 와이트), **세레이 담**(CR 5, 바탕 priest). 기존: 와이번, 흉조 사냥개. `docs/story/02_act2.md:458`
+- 대화: `calledan_factions` — greet → ashcloak(`act3_with_ashcloak`, `!dead_marok`) / **ashcloak_heir**(마로크가 죽었으면 — 늙은 기사가 단장의 약속을 지킨다, 같은 플래그) / house(`act3_with_house`, `!dead_serei`) / **house_heir**(세레이가 죽었으면 오렐이 원장의 열쇠로 — 같은 플래그) / house_seized / osrel(`observatory_calmed` + alone, `!dead_osrel`) / alone. (2026-12-15: 죽은 지도자가 다시 나오지 않게 함) `docs/story/03_act3.md:107`
 
 **놓인 자리와 등장 조건**
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 88,68 | `serei_square` | 중립 | (`house_protected` 또는 `house_seized`) 그리고 꺼짐(`dead_serei`) 그리고 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`) | — | `data/maps/calledan.json:1442` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 75,70 | `block_serei` | 적 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` 그리고 꺼짐(`dead_serei`) | — | `data/maps/calledan.json:1452` |
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 원장 회관 > (이름 없는 구역 `abbess_hall`) | 113,66 | `serei` | 중립 | 꺼짐(`serei_went_down`) 그리고 꺼짐(`dead_serei`) | [abbess_serei](../04_Dialogue_Database/abbess_serei.md) | `data/maps/house_of_evening.json:412` |
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 지하 쉼터 | 82,34 | `serei_below` | 중립 | `serei_went_down` 그리고 꺼짐(`dead_serei`) | [abbess_serei](../04_Dialogue_Database/abbess_serei.md) | `data/maps/house_of_evening.json:423` |
-| [올루네 사원](../02_World_and_Maps/olune_sanctum.md) | — | 43,28 | `serei` | 중립 | `serei_met_bruna` 그리고 꺼짐(`dead_serei`) | [serei_olune](../04_Dialogue_Database/serei_olune.md) | `data/maps/olune_sanctum.json:876` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 88,68 | `serei_square` | 중립 | (`house_protected` 또는 `house_seized`) 그리고 꺼짐(`dead_serei`) 그리고 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`) | [st_serei_square](../04_Dialogue_Database/st_serei_square.md) | `data/maps/calledan.json:3337` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 75,70 | `block_serei` | 적 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` 그리고 꺼짐(`dead_serei`) | — | `data/maps/calledan.json:3439` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 원장 회관 > (이름 없는 구역 `abbess_hall`) | 113,66 | `serei` | 중립 | 꺼짐(`serei_went_down`) 그리고 꺼짐(`dead_serei`) | [abbess_serei](../04_Dialogue_Database/abbess_serei.md) | `data/maps/house_of_evening.json:461` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 지하 쉼터 | 82,34 | `serei_below` | 중립 | `serei_went_down` 그리고 꺼짐(`dead_serei`) | [abbess_serei](../04_Dialogue_Database/abbess_serei.md) | `data/maps/house_of_evening.json:472` |
+| [올루네 사원](../02_World_and_Maps/olune_sanctum.md) | — | 43,28 | `serei` | 중립 | `serei_met_bruna` 그리고 꺼짐(`dead_serei`) | [serei_olune](../04_Dialogue_Database/serei_olune.md) | `data/maps/olune_sanctum.json:821` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/dried_pilgrim.webp`
 
@@ -40,21 +40,33 @@
 
 | 깃발 | 바뀌는 콘텐츠 |
 |---|---|
-| [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) | 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 4 — 선택지 조건(꺼져 있어야 함)<br>대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1 — 선택지 조건<br>대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2 — 선택지 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이 담](../03_NPC_Database/serei.md)(`serei_square`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이 담](../03_NPC_Database/serei.md)(`block_serei`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [원장 세레이 담](../03_NPC_Database/serei.md)(`serei`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [원장 세레이 담](../03_NPC_Database/serei.md)(`serei_below`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[올루네 사원](../02_World_and_Maps/olune_sanctum.md)의 [원장 세레이 담](../03_NPC_Database/serei.md)(`serei`) — 인물·적 등장 조건(꺼져 있어야 함)<br>퀘스트 [저녁의 집](../05_Quest_Database/mq_house_of_evening.md) — 퀘스트 단계 end_serei_dead (완료)<br>이름의 책 `serei` — 이름의 책에 적힘 |
+| [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) | 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 4 — 선택지 조건(꺼져 있어야 함)<br>대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1 — 선택지 조건<br>대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2 — 선택지 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_square`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`block_serei`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_below`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[올루네 사원](../02_World_and_Maps/olune_sanctum.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei`) — 인물·적 등장 조건(꺼져 있어야 함)<br>퀘스트 [저녁의 집](../05_Quest_Database/mq_house_of_evening.md) — 퀘스트 단계 end_serei_dead (완료)<br>이름의 책 `serei` — 이름의 책에 적힘 |
 | [`spared_serei`](../10_World_State_and_Flags/flags_stuv.md#spared_serei) | 이름의 책 `serei` — 이름의 책에 적힘(꺼져 있어야 함) |
 
 **관계·상태 변화**
 
 | 일어나는 곳 | 변화 |
 |---|---|
-| [abbess_serei/freed_peace](../04_Dialogue_Database/abbess_serei.md#node-freed_peace) | 평화: 원장 세레이 담이(가) 중립이 됨 |
-| [abbess_serei/freed_fight](../04_Dialogue_Database/abbess_serei.md#node-freed_fight) | **전투 시작/적대**: 원장 세레이 담와 그 세력 |
-| [abbess_serei/protected](../04_Dialogue_Database/abbess_serei.md#node-protected) | 평화: 원장 세레이 담이(가) 중립이 됨 |
-| [abbess_serei/seized](../04_Dialogue_Database/abbess_serei.md#node-seized) | 평화: 원장 세레이 담이(가) 중립이 됨 |
-| [abbess_serei/seize_fight](../04_Dialogue_Database/abbess_serei.md#node-seize_fight) | **전투 시작/적대**: 원장 세레이 담와 그 세력 |
-| [abbess_serei/lamp_broken](../04_Dialogue_Database/abbess_serei.md#node-lamp_broken) | **전투 시작/적대**: 원장 세레이 담와 그 세력 |
+| [abbess_serei/freed_peace](../04_Dialogue_Database/abbess_serei.md#node-freed_peace) | 평화: 원장 세레이이(가) 중립이 됨 |
+| [abbess_serei/freed_fight](../04_Dialogue_Database/abbess_serei.md#node-freed_fight) | **전투 시작/적대**: 원장 세레이와 그 세력 |
+| [abbess_serei/protected](../04_Dialogue_Database/abbess_serei.md#node-protected) | 평화: 원장 세레이이(가) 중립이 됨 |
+| [abbess_serei/seized](../04_Dialogue_Database/abbess_serei.md#node-seized) | 평화: 원장 세레이이(가) 중립이 됨 |
+| [abbess_serei/seize_fight](../04_Dialogue_Database/abbess_serei.md#node-seize_fight) | **전투 시작/적대**: 원장 세레이와 그 세력 |
+| [abbess_serei/lamp_broken](../04_Dialogue_Database/abbess_serei.md#node-lamp_broken) | **전투 시작/적대**: 원장 세레이와 그 세력 |
 
 ## 상황별 대사 전문
+
+### 대화 st_serei_square
+
+전체 분기: [st_serei_square](../04_Dialogue_Database/st_serei_square.md)
+
+- 언제: 왕도 칼레단의 원장 세레이 담에게 말 걸기(칸 88,68) — (`house_protected` 또는 `house_seized`) 그리고 꺼짐(`dead_serei`) 그리고 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`)
+- 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
+
+| 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
+|---|---|---|---|
+| [greet](../04_Dialogue_Database/st_serei_square.md#node-greet) | 시작 | 「쉼터 사람들을 데리고 나오는 데 이틀이 걸렸어요. 다들 해가 어느 쪽이냐고 물으시더군요. 저도 모른다고 했습니다. 처음으로 모른다고 했어요.」 | `q0` |
+| [q0](../04_Dialogue_Database/st_serei_square.md#node-q0) | `greet` 1번 | 「시간이 흐르면 다시 아프겠지요. 아픈 데 대는 손이 저희한테 마흔여섯 개 있습니다. 세어 봤어요.」 | — |
 
 ### 대화 abbess_serei
 
@@ -78,8 +90,8 @@
 | [bruna](../04_Dialogue_Database/abbess_serei.md#node-bruna) | `greet` 4번 | 원장이 브루나의 손을 두 손으로 감싸 쥡니다. 「[smile]알아요. 얼굴이 꼭 그때 저 같은걸요. 우린 같은 분께 대답을 받았네요, 형제님. 손이 차요. 잠은 주무세요? 무서워하지 말아요. 처음엔 다 그래요.[/smile]」 | `greet` |
 | [shelter](../04_Dialogue_Database/abbess_serei.md#node-shelter) | `fading` 1번; `given_line` 1번; `goblins_line` 1번; `refuse` 1번; `tl_monk` 1번 | 지하에는 굳은 사람들이 줄지어 서 있습니다. 앞줄로 갈수록 빛이 바래서, 맨 앞은 몸 너머가 반쯤 비쳐 보입니다. 원장은 그중 한 사람의 옷깃을 익숙한 손길로 바로잡아 줍니다. 「[smile]다들 평온하죠? 아프다는 분이 없어요.[/smile]」<br>— 자동 판정 `shelter_fading`: 앞줄로 갈수록 사람들 발밑의 그림자가 옅어집니다. 맨 앞에 선 노인은 팔 너머로 뒷사람의 단추가 비쳐 보일 정도입니다. | `fading`, `freed_fight`, `freed_peace`, `given_line`, `goblins_line`, `leave`, `protected`, `refuse`, `seize_fight`, `seized`, `tl_breath`, `tl_monk` |
 | [fading](../04_Dialogue_Database/abbess_serei.md#node-fading) | `shelter` 1번 | 원장은 앞줄 노인의 소매를 펴 주면서 차분하게 대답합니다. 「기다리시는 거예요. 왕께서 해를 잡으시면 이분들 남은 시간이 그 손이 되고, 왕께서 다 돌려주실 거예요. 다요.」 그런데 팔이 있어야 할 자리에서 원장의 손에 천만 잡힙니다. 「[surprise]…[tremble]그렇게 말씀하셨어요.[/tremble][/surprise]」 | `shelter` |
-| [given_line](../04_Dialogue_Database/abbess_serei.md#node-given_line) | `shelter` 2번 | 바르탄에서 온 일흔 명이 여기 서 있습니다. 헌납의 밤에 당신을 바라보던 얼굴도 그 표정 그대로 굳어 있습니다.<br>— `iren_let_one_go`일 때: 바르탄에서 온 일흔 명의 줄입니다. 헌납의 밤에 당신을 바라보던 얼굴도 그 표정 그대로 굳어 있습니다. 그런데 줄 한가운데 한 사람 자리가 비었고, 옆에서 당겨 선 사람도 없습니다.<br>— `iren_convoy_complete`일 때: 바르탄에서 온 일흔 명이 여기 서 있습니다. 헌납의 밤에 당신을 바라보던 얼굴도 그 표정 그대로 굳어 있습니다. 줄 한가운데에는 하스킨이 서 있는데, 손이 아직도 누군가의 손을 잡고 있는 모양입니다. | `shelter` |
-| [goblins_line](../04_Dialogue_Database/abbess_serei.md#node-goblins_line) | `shelter` 3번 | 줄 끝에는 니브 할매가 새끼들 앞을 막고 선 채 굳어 있습니다. 작은 손목마다 사슬에 쓸린 자국이 보입니다. 바르탄이 올해 헌납에 이들을 섞어 보낸 것입니다. | `shelter` |
+| [given_line](../04_Dialogue_Database/abbess_serei.md#node-given_line) | `shelter` 2번 | 바르탄에서 온 일흔 명이 여기 서 있습니다. 헌납의 밤에 당신을 바라보던 얼굴도 그 표정 그대로 굳어 있습니다.<br>— `iren_let_one_go`일 때: 바르탄에서 온 일흔 명의 줄입니다. 헌납의 밤에 당신을 바라보던 얼굴도 그 표정 그대로 굳어 있습니다. 그런데 줄 한가운데 한 사람 자리가 비었고, 옆에서 당겨 선 사람도 없습니다.<br>— `iren_convoy_complete`일 때: 바르탄에서 온 일흔 명이 여기 서 있습니다. 헌납의 밤에 당신을 바라보던 얼굴도 그 표정 그대로 굳어 있습니다. 줄 한가운데에는 하스킨이 서 있는데, 손은 아직도 누군가의 손을 잡은 모양으로 굳어 있습니다. | `shelter` |
+| [goblins_line](../04_Dialogue_Database/abbess_serei.md#node-goblins_line) | `shelter` 3번 | 줄 끝에는 니브 할매가 새끼들 앞을 막고 선 채 굳어 있습니다. 작은 손목마다 사슬에 쓸린 자국이 보입니다. 발치에 바르탄의 헌납 꼬리표가 떨어져 있습니다. | `shelter` |
 | [refuse](../04_Dialogue_Database/abbess_serei.md#node-refuse) | `shelter` 4번 실패; `shelter` 5번 실패; `shelter` 11번 실패 | 「걱정하시는 마음은 알아요. 그런데 지금 깨우면 제일 먼저 돌아오는 게 뭘까요? 아픔이에요. 왕께서 다 돌려주실 거예요. 약속을 어기는 분이 아니세요.」 | `shelter` |
 | [freed_peace](../04_Dialogue_Database/abbess_serei.md#node-freed_peace) | `shelter` 4번 성공; `shelter` 5번 성공; `tl_breath` 1번 | 세레이는 앞줄의 투명한 얼굴들을 하나씩 들여다봅니다. 「[sad]…돌려주실 거라고 믿었어요. 믿어야 했어요. 안 믿으면 [tremble]내가 이 사람들한테 한 게—[/tremble][/sad]」 그러고는 천장의 저녁 등불을 두 손으로 감싸 끕니다. 줄 끝에서부터 사람들이 하나둘 숨을 몰아쉬기 시작합니다. | 끝 |
 | [freed_fight](../04_Dialogue_Database/abbess_serei.md#node-freed_fight) | `shelter` 6번 | 등불이 깨지자 줄마다 기침이 터져 나옵니다. 세레이는 바닥에 흩어진 유리 조각을 맨손으로 그러모읍니다. 「무슨 짓을— 이분들이 아파요! 안 들려요? [shake]아프다고요![/shake] 수사들!」 | 끝 |

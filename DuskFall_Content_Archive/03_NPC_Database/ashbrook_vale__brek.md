@@ -25,7 +25,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | — | 44,88 | `brek` | 중립 | 항상 | [vartan_recruiter](../04_Dialogue_Database/vartan_recruiter.md) | `data/maps/ashbrook_vale.json:100` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | — | 44,88 | `brek` | 중립 | 항상 | [vartan_recruiter](../04_Dialogue_Database/vartan_recruiter.md) | `data/maps/ashbrook_vale.json:731` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 
@@ -41,7 +41,7 @@
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/vartan_recruiter.md#node-greet) | `gob` 1번; `estate` 1번; `tl_chains` 1번 | 「일꾼 구하오. 바르탄 영지 광산. 먹여 주고 재워 주오. 사람이든 아니든 상관없소.」 | `estate`, `gob`, `leave`, `tl_chains` |
-| [gob](../04_Dialogue_Database/vartan_recruiter.md#node-gob) | `greet` 1번 | 「움푹 땅에 고블린 한 무리가 있다 들었소. 데려오면 머릿수대로 쳐 주겠소. 사슬은 우리 쪽에서 준비하고.」 브렉은 무슨 말을 더 하려다가 그만둡니다. 당신이 묻지 않은 이야기인 모양입니다. 「…밥은 진짜로 나오오.」 | `greet` |
+| [gob](../04_Dialogue_Database/vartan_recruiter.md#node-gob) | `greet` 1번 | 「움푹 땅에 고블린 한 무리가 있다 들었소. 데려오면 머릿수대로 쳐 주겠소. 사슬은 우리 쪽에서 준비하고.」 브렉은 무슨 말을 더 하려다가 그만둡니다. 「…밥은 진짜로 나오오.」 | `greet` |
 | [estate](../04_Dialogue_Database/vartan_recruiter.md#node-estate) | `greet` 2번 | 「[wary]경계 바로 앞인데 경계가 안 넘어오는 땅이오. 영주님 덕이라고들 하오. 어떻게 하시는지는… [whisper]나는 광산 일만 보오.[/whisper][/wary]」 | `greet` |
 | [leave](../04_Dialogue_Database/vartan_recruiter.md#node-leave) | `greet` 3번 | 「마음 바뀌면 오시오. 나는 여기 있으니.」 | 끝 |
 | [tl_chains](../04_Dialogue_Database/vartan_recruiter.md#node-tl_chains) | `greet` 4번 | 브렉이 허리춤에 달린 고리를 얼른 손으로 덮습니다. 그래도 당신은 [b]열두 개[/b]까지 셌습니다. 「…머릿수당이오. 내 머리도 세고 있소. 올해는 광산이 아니라 서쪽으로 보낸다 하오. [whisper]왜냐고는, 안 물었소.[/whisper]」 | `greet` |

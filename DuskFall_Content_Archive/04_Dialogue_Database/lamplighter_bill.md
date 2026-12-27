@@ -69,52 +69,52 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | [레오닉] (레오닉이 앞으로 나선다. 막지 않는다) | [동행: leonic] | → [leonic](#node-leonic) | 구현 완료 — 줄거리 시뮬레이션(alt) · 엔진 실행 | `30` |
-| 2 | 반쪽 해를 지닌 눈이라면, 누구 눈 말이에요? | — | → [whose](#node-whose) | 구현 완료 — 엔진 실행 | `40` |
+| 2 | 반쪽 해를 지닌 눈이라면, 누구 눈 말이에요? | — | → [whose](#node-whose) | 구현 완료 — 엔진 실행 | `41` |
 
 ### node whose
 
-`data/dialogues/lamplighter_bill.json:49` · 화자 점등인
+`data/dialogues/lamplighter_bill.json:50` · 화자 점등인
 
 > 「표식을 지니신 분이면 어느 분이든 상관없습니다. 고르는 것은 저 아이 몫이고요.」 등불이 레오닉 쪽으로 기웁니다. 「그렇지, 내 눈.」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | [레오닉] (레오닉이 앞으로 나선다. 막지 않는다) | [동행: leonic] | → [leonic](#node-leonic) | 구현 완료 — 엔진 실행 | `56` |
-| 2 | 오늘은 아무 눈도 못 줘요. (등불이 꺼질 때까지 노려본다) | — | → [gone](#node-gone) | 구현 완료 — 엔진 실행 | `66` |
+| 1 | [레오닉] (레오닉이 앞으로 나선다. 막지 않는다) | [동행: leonic] | → [leonic](#node-leonic) | 구현 완료 — 엔진 실행 | `57` |
+| 2 | 오늘은 아무 눈도 못 줘요. (등불이 꺼질 때까지 노려본다) | — | → [gone](#node-gone) | 구현 완료 — 엔진 실행 | `67` |
 
 ### node gone
 
-`data/dialogues/lamplighter_bill.json:75` · 화자 점등인 · **대화 끝**
+`data/dialogues/lamplighter_bill.json:78` · 화자 점등인 · **대화 끝**
 
 > 등불이 꺼지고, 어둠 속에 목소리만 남습니다. 「한 번 푹 주무시고 오십시오. 다시 켜 두겠습니다.」
 
 ### node leonic
 
-`data/dialogues/lamplighter_bill.json:83` · 화자 점등인
+`data/dialogues/lamplighter_bill.json:86` · 화자 점등인
 
 > 레오닉: 「[sad]…제 눈으로 고르셨다고요. 다음 마을을. 그러면 아버지 장부의 일흔 명은, 제가, [tremble]제가 인사를 드리고 지나온 분들이었습니까.[/tremble][/sad]」 레오닉은 고개를 들지 못하는데, 레오닉의 그림자가 먼저 고개를 듭니다.
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 계약을 깨요, 레오닉. 뒷일은 같이 감당해요. | — | → [broken](#node-broken) | 구현 완료 — 줄거리 시뮬레이션(alt) · 엔진 실행 | `90` |
-| 2 | 눈이라고만 했지, 누구 눈인지는 안 정했죠. 다른 걸 내밀어 봐요, 레오닉. | 🎲 기만(매력) DC 17 | 성공 → [reneg](#node-reneg)<br>실패 → [insist](#node-insist) | 구현 완료 — 엔진 실행 | `97` |
-| 3 | 모자 벗은 얼굴로 말해요, 레오닉. 다른 값을 부르겠다고. | `leonic_hat_off`<br>🎲 기만(매력) DC 15 | 성공 → [reneg](#node-reneg)<br>실패 → [insist](#node-insist)<br>실패 대답: 레오닉은 모자를 벗고 다른 값을 부르려 합니다. 하지만 등불이 얼굴을 비추자 눈을 내리깔고 맙니다. 「[stern]모자를 벗으니 열두 살 때 얼굴 그대로구나, 내 눈. 그때도 값을 깎지는 못했지. 눈 하나, 영원히. 그 밖의 것은 받지 않는다.[/stern]」 | 구현 완료 — 엔진 실행 | `110` |
-| 4 | 값을 치러요, 레오닉. 누구 눈을 줄지는 당신이 고르고요. | `leonic_dark` | → [paid](#node-paid) | 구현 완료 — 엔진 실행 | `126` |
+| 1 | 계약을 깨요, 레오닉. 뒷일은 같이 감당해요. | — | → [broken](#node-broken) | 구현 완료 — 줄거리 시뮬레이션(alt) · 엔진 실행 | `93` |
+| 2 | 눈이라고만 했지, 누구 눈인지는 안 정했죠. 다른 걸 내밀어 봐요, 레오닉. | 🎲 기만(매력) DC 17 | 성공 → [reneg](#node-reneg)<br>실패 → [insist](#node-insist) | 구현 완료 — 엔진 실행 | `102` |
+| 3 | 모자 벗은 얼굴로 말해요, 레오닉. 다른 값을 부르겠다고. | `leonic_hat_off`<br>🎲 기만(매력) DC 15 | 성공 → [reneg](#node-reneg)<br>실패 → [insist](#node-insist)<br>실패 대답: 레오닉은 모자를 벗고 다른 값을 부르려 합니다. 하지만 등불이 얼굴을 비추자 눈을 내리깔고 맙니다. 「[stern]모자를 벗으니 열두 살 때 얼굴 그대로구나, 내 눈. 그때도 값을 깎지는 못했지. 눈 하나, 영원히. 그 밖의 것은 받지 않는다.[/stern]」 | 구현 완료 — 엔진 실행 | `116` |
+| 4 | 값을 치러요, 레오닉. 누구 눈을 줄지는 당신이 고르고요. | `leonic_dark` | → [paid](#node-paid) | 구현 완료 — 엔진 실행 | `133` |
 
 ### node insist
 
-`data/dialogues/lamplighter_bill.json:138` · 화자 점등인
+`data/dialogues/lamplighter_bill.json:147` · 화자 점등인
 
 > 「말씀이 유창하실수록 눈이 등을 피하시는군요. 눈 하나, 영원히. 그 밖의 것은 받지 않습니다.」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 그럼 거래는 없어요. 레오닉, 계약을 깨요. | — | → [broken](#node-broken) | 구현 완료 — 엔진 실행 | `145` |
-| 2 | 안 통하네요. 레오닉, 그냥 치러요. 누구든 하나 골라서. | `leonic_dark` | → [paid](#node-paid) | 구현 완료 — 엔진 실행 | `152` |
+| 1 | 그럼 거래는 없어요. 레오닉, 계약을 깨요. | — | → [broken](#node-broken) | 구현 완료 — 엔진 실행 | `154` |
+| 2 | 안 통하네요. 레오닉, 그냥 치러요. 누구든 하나 골라서. | `leonic_dark` | → [paid](#node-paid) | 구현 완료 — 엔진 실행 | `163` |
 
 ### node broken
 
-`data/dialogues/lamplighter_bill.json:164` · 화자 점등인 · **대화 끝**
+`data/dialogues/lamplighter_bill.json:177` · 화자 점등인 · **대화 끝**
 
 > 레오닉이 모자를 벗고 자기 그림자를 밟습니다. 천이 찢어지는 것 같은 소리가 납니다. 레오닉: 「[stern][drop]계약은 끝났습니다.[/drop] 예의상 드리는 말씀이 아닙니다.[/stern]」 등불이 흔들립니다. 「[stern]그럼 네 아버지 땅도 끝났다, 내 눈.[/stern]」 멀리 경계 쪽에서 빛의 벽이 한 걸음 내딛는 것이 보입니다.
 
@@ -122,7 +122,7 @@ flowchart TD
 
 ### node reneg
 
-`data/dialogues/lamplighter_bill.json:182` · 화자 점등인 · **대화 끝**
+`data/dialogues/lamplighter_bill.json:195` · 화자 점등인 · **대화 끝**
 
 > 레오닉이 허리를 곧게 폅니다. 레오닉: 「[stern]그림자 하나의 눈을 드리겠습니다. 반쪽 해를 지닌 자의 그림자, [b]제 것입니다.[/b][/stern]」 점등인이 소리 없이 웃습니다. 「[smile]영리해졌구나. 받으마.[/smile]」 그러자 그림자가 땅에 납작하게 붙습니다. 레오닉이 걸음을 옮겨도 그림자의 모양은 바뀌지 않습니다.
 
@@ -130,7 +130,7 @@ flowchart TD
 
 ### node paid
 
-`data/dialogues/lamplighter_bill.json:196` · 화자 점등인 · **대화 끝**
+`data/dialogues/lamplighter_bill.json:209` · 화자 점등인 · **대화 끝**
 
 > 레오닉이 모자를 깊이 눌러쓰고 일행을 둘러봅니다. 입술이 조금씩 움직입니다. 아무래도 사람을 세고 있는 것 같습니다. 레오닉: 「[sad][slow]…하나와 이천.[/slow][/sad]」 레오닉의 손이 한 사람을 가리킵니다. 손은 떨리지 않습니다. 등불이 그쪽으로 기웁니다.
 
@@ -149,6 +149,6 @@ flowchart TD
 
 | 켜지는 깃발·태그 | 그 뒤 영향받는 콘텐츠 |
 |---|---|
-| [`leonic_pact_broken`](../10_World_State_and_Flags/flags_klmn.md#leonic_pact_broken) | 대화 [calledan_inn_halda/greet](../04_Dialogue_Database/calledan_inn_halda.md#node-greet) 선택지 3 — 선택지 조건<br>대화 [calledan_inn_merchant/greet](../04_Dialogue_Database/calledan_inn_merchant.md#node-greet) 선택지 3 — 선택지 조건<br>대화 [calledan_inn_orel/greet](../04_Dialogue_Database/calledan_inn_orel.md#node-greet) 선택지 4 — 선택지 조건<br>대화 [camp_last_night/leonic_2](../04_Dialogue_Database/camp_last_night.md#node-leonic_2) — 조건부 대사<br>대화 [camp_leonic_act2/greet](../04_Dialogue_Database/camp_leonic_act2.md#node-greet) 선택지 1 — 선택지 조건<br>대화 [camp_leonic_act3/hat](../04_Dialogue_Database/camp_leonic_act3.md#node-hat) — 조건부 대사<br>대화 [gnomon_gate/greet](../04_Dialogue_Database/gnomon_gate.md#node-greet) 선택지 7 — 선택지 조건<br>대화 [lamplighter_bells/leonic](../04_Dialogue_Database/lamplighter_bells.md#node-leonic) — 조건부 대사<br>퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 broken |
-| [`leonic_pact_renegotiated`](../10_World_State_and_Flags/flags_klmn.md#leonic_pact_renegotiated) | 대화 [camp_last_night/leonic_2](../04_Dialogue_Database/camp_last_night.md#node-leonic_2) — 조건부 대사<br>대화 [camp_leonic_act2/greet](../04_Dialogue_Database/camp_leonic_act2.md#node-greet) 선택지 2 — 선택지 조건<br>대화 [camp_leonic_act3/hat](../04_Dialogue_Database/camp_leonic_act3.md#node-hat) — 조건부 대사<br>퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 renegotiated |
-| [`leonic_paid_with_ally`](../10_World_State_and_Flags/flags_klmn.md#leonic_paid_with_ally) | 대화 [camp_last_night/leonic_2](../04_Dialogue_Database/camp_last_night.md#node-leonic_2) — 조건부 대사<br>대화 [camp_leonic_act2/greet](../04_Dialogue_Database/camp_leonic_act2.md#node-greet) 선택지 3 — 선택지 조건<br>대화 [camp_leonic_act2/greet](../04_Dialogue_Database/camp_leonic_act2.md#node-greet) 선택지 4 — 선택지 조건<br>대화 [camp_leonic_act3/hat](../04_Dialogue_Database/camp_leonic_act3.md#node-hat) — 조건부 대사<br>대화 [lamplighter_bells/deal](../04_Dialogue_Database/lamplighter_bells.md#node-deal) 선택지 3 — 선택지 조건<br>퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 paid |
+| [`leonic_pact_broken`](../10_World_State_and_Flags/flags_klmn.md#leonic_pact_broken) | 대화 [bond_leonic_3](../04_Dialogue_Database/bond_leonic_3.md) — 긴 휴식 장면 조건<br>대화 [bond_leonic_3](../04_Dialogue_Database/bond_leonic_3.md) — 캠프 대화 조건<br>대화 [calledan_inn_halda/greet](../04_Dialogue_Database/calledan_inn_halda.md#node-greet) 선택지 3 — 선택지 조건<br>대화 [calledan_inn_merchant/greet](../04_Dialogue_Database/calledan_inn_merchant.md#node-greet) 선택지 3 — 선택지 조건<br>대화 [calledan_inn_orel/greet](../04_Dialogue_Database/calledan_inn_orel.md#node-greet) 선택지 4 — 선택지 조건<br>대화 [camp_last_night/leonic_2](../04_Dialogue_Database/camp_last_night.md#node-leonic_2) — 조건부 대사<br>대화 [camp_leonic_act2/greet](../04_Dialogue_Database/camp_leonic_act2.md#node-greet) 선택지 2 — 선택지 조건<br>대화 [camp_leonic_act3/hat](../04_Dialogue_Database/camp_leonic_act3.md#node-hat) — 조건부 대사<br>대화 [gnomon_gate/greet](../04_Dialogue_Database/gnomon_gate.md#node-greet) 선택지 7 — 선택지 조건<br>대화 [lamplighter_bells/leonic](../04_Dialogue_Database/lamplighter_bells.md#node-leonic) — 조건부 대사<br>퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 broken |
+| [`leonic_pact_renegotiated`](../10_World_State_and_Flags/flags_klmn.md#leonic_pact_renegotiated) | 대화 [bond_leonic_3](../04_Dialogue_Database/bond_leonic_3.md) — 긴 휴식 장면 조건<br>대화 [bond_leonic_3](../04_Dialogue_Database/bond_leonic_3.md) — 캠프 대화 조건<br>대화 [camp_last_night/leonic_2](../04_Dialogue_Database/camp_last_night.md#node-leonic_2) — 조건부 대사<br>대화 [camp_leonic_act2/greet](../04_Dialogue_Database/camp_leonic_act2.md#node-greet) 선택지 3 — 선택지 조건<br>대화 [camp_leonic_act3/hat](../04_Dialogue_Database/camp_leonic_act3.md#node-hat) — 조건부 대사<br>퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 renegotiated |
+| [`leonic_paid_with_ally`](../10_World_State_and_Flags/flags_klmn.md#leonic_paid_with_ally) | 대화 [bond_leonic_3](../04_Dialogue_Database/bond_leonic_3.md) — 긴 휴식 장면 조건<br>대화 [bond_leonic_3](../04_Dialogue_Database/bond_leonic_3.md) — 캠프 대화 조건<br>대화 [camp_last_night/leonic_2](../04_Dialogue_Database/camp_last_night.md#node-leonic_2) — 조건부 대사<br>대화 [camp_leonic_act2/greet](../04_Dialogue_Database/camp_leonic_act2.md#node-greet) 선택지 4 — 선택지 조건<br>대화 [camp_leonic_act2/greet](../04_Dialogue_Database/camp_leonic_act2.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [camp_leonic_act3/hat](../04_Dialogue_Database/camp_leonic_act3.md#node-hat) — 조건부 대사<br>대화 [lamplighter_bells/deal](../04_Dialogue_Database/lamplighter_bells.md#node-deal) 선택지 3 — 선택지 조건<br>퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 paid |

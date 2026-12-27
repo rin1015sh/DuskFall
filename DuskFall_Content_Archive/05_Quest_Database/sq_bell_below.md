@@ -163,11 +163,11 @@ flowchart TD
 
 - 대화 [db_pim/way](../04_Dialogue_Database/db_pim.md#node-way) 선택지 1 「부두에서 공방으로 가는 밧줄도 네 솜씨구나.」 → [`db_pim_rope`](../10_World_State_and_Flags/flags_def.md#db_pim_rope) · `data/dialogues/db_pim.json:11`
 - 대화 [db_pim/way](../04_Dialogue_Database/db_pim.md#node-way) 선택지 2 「너 거길 혼자 올라갔어? 다음엔 어른이랑 가.」 → [`db_pim_rope`](../10_World_State_and_Flags/flags_def.md#db_pim_rope) · `data/dialogues/db_pim.json:11`
-- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 닳은 밧줄 고리 `quarry_marks` (살펴보기 성공) → [`db_pim_rope`](../10_World_State_and_Flags/flags_def.md#db_pim_rope) · `data/maps/drowned_bells.json:345`
+- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 닳은 밧줄 고리 `quarry_marks` (살펴보기 성공) → [`db_pim_rope`](../10_World_State_and_Flags/flags_def.md#db_pim_rope) · `data/maps/drowned_bells.json:493`
 - 시뮬레이션에서 켜짐: side, side_fight
 - 대화 [db_pim/way](../04_Dialogue_Database/db_pim.md#node-way) 선택지 1 「부두에서 공방으로 가는 밧줄도 네 솜씨구나.」 → [`db_pim_rope`](../10_World_State_and_Flags/flags_def.md#db_pim_rope) · `data/dialogues/db_pim.json:11`
 - 대화 [db_pim/way](../04_Dialogue_Database/db_pim.md#node-way) 선택지 2 「너 거길 혼자 올라갔어? 다음엔 어른이랑 가.」 → [`db_pim_rope`](../10_World_State_and_Flags/flags_def.md#db_pim_rope) · `data/dialogues/db_pim.json:11`
-- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 닳은 밧줄 고리 `quarry_marks` (살펴보기 성공) → [`db_pim_rope`](../10_World_State_and_Flags/flags_def.md#db_pim_rope) · `data/maps/drowned_bells.json:345`
+- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 닳은 밧줄 고리 `quarry_marks` (살펴보기 성공) → [`db_pim_rope`](../10_World_State_and_Flags/flags_def.md#db_pim_rope) · `data/maps/drowned_bells.json:493`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ### dry
@@ -178,8 +178,8 @@ flowchart TD
 
 조건: 깃발 `db_lower_dry`
 
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `sluice_winch` (조건 `db_handle` 그리고 꺼짐(`db_lower_dry`); 장치 작동) → [`db_lower_dry`](../10_World_State_and_Flags/flags_def.md#db_lower_dry) · `data/maps/drowned_bells.json:163`
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `sluice_gear` (조건 꺼짐(`db_lower_dry`); 장치 작동) → [`db_lower_dry`](../10_World_State_and_Flags/flags_def.md#db_lower_dry) · `data/maps/drowned_bells.json:181`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `sluice_winch` (조건 `db_handle` 그리고 꺼짐(`db_lower_dry`); 장치 작동) → [`db_lower_dry`](../10_World_State_and_Flags/flags_def.md#db_lower_dry) · `data/maps/drowned_bells.json:251`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `sluice_gear` (조건 꺼짐(`db_lower_dry`); 장치 작동) → [`db_lower_dry`](../10_World_State_and_Flags/flags_def.md#db_lower_dry) · `data/maps/drowned_bells.json:269`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ### order
@@ -190,10 +190,10 @@ flowchart TD
 
 조건: 깃발 `db_vault_open`
 
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `tune_cracked` (장치 작동(순서 3.0/4.0번째)) → [`db_vault_open`](../10_World_State_and_Flags/flags_def.md#db_vault_open) · `data/maps/drowned_bells.json:1029`
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `tune_small` (장치 작동(순서 1.0/4.0번째)) → [`db_vault_open`](../10_World_State_and_Flags/flags_def.md#db_vault_open) · `data/maps/drowned_bells.json:1054`
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `tune_mute` (장치 작동(순서 4.0/4.0번째)) → [`db_vault_open`](../10_World_State_and_Flags/flags_def.md#db_vault_open) · `data/maps/drowned_bells.json:1079`
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `tune_great` (장치 작동(순서 2.0/4.0번째)) → [`db_vault_open`](../10_World_State_and_Flags/flags_def.md#db_vault_open) · `data/maps/drowned_bells.json:1104`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `tune_cracked` (장치 작동(순서 3.0/4.0번째)) → [`db_vault_open`](../10_World_State_and_Flags/flags_def.md#db_vault_open) · `data/maps/drowned_bells.json:1077`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `tune_small` (장치 작동(순서 1.0/4.0번째)) → [`db_vault_open`](../10_World_State_and_Flags/flags_def.md#db_vault_open) · `data/maps/drowned_bells.json:1102`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `tune_mute` (장치 작동(순서 4.0/4.0번째)) → [`db_vault_open`](../10_World_State_and_Flags/flags_def.md#db_vault_open) · `data/maps/drowned_bells.json:1127`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `tune_great` (장치 작동(순서 2.0/4.0번째)) → [`db_vault_open`](../10_World_State_and_Flags/flags_def.md#db_vault_open) · `data/maps/drowned_bells.json:1152`
 
 ### held
 
@@ -203,7 +203,7 @@ flowchart TD
 
 조건: 깃발 `db_tower_held`
 
-- [종골](../02_World_and_Maps/drowned_bells.md) 버티기 전투 `belfry` (4라운드 버팀 또는 전멸) → [`db_tower_held`](../10_World_State_and_Flags/flags_def.md#db_tower_held) · `data/maps/drowned_bells.json:499`
+- [종골](../02_World_and_Maps/drowned_bells.md) 버티기 전투 `belfry` (4라운드 버팀 또는 전멸) → [`db_tower_held`](../10_World_State_and_Flags/flags_def.md#db_tower_held) · `data/maps/drowned_bells.json:645`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ### pit
@@ -214,7 +214,7 @@ flowchart TD
 
 조건: 깃발 `db_pit_dry`
 
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `pit_valve` (장치 작동) → [`db_pit_dry`](../10_World_State_and_Flags/flags_def.md#db_pit_dry) · `data/maps/drowned_bells.json:1231`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `pit_valve` (장치 작동) → [`db_pit_dry`](../10_World_State_and_Flags/flags_def.md#db_pit_dry) · `data/maps/drowned_bells.json:1279`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ### rests
@@ -238,7 +238,7 @@ flowchart TD
 조건: (깃발 `db_hagen_done` 그리고 아님 깃발 `db_hagen_rests`)
 
 - 대화 [db_hagen/peace](../04_Dialogue_Database/db_hagen.md#node-peace) 선택지 1 「(눈을 감겨 준다)」 (조건 `db_oda_confessed`) → [`db_hagen_done`](../10_World_State_and_Flags/flags_def.md#db_hagen_done) · `data/dialogues/db_hagen.json:26`
-- [종골](../02_World_and_Maps/drowned_bells.md)의 [물에 묻힌 종장이 하겐](../03_NPC_Database/hagen_rote.md)(`hagen_rote`) (조건 꺼짐(`db_hagen_done`); `hagen_rote` 죽음(death_flags)) → [`db_hagen_done`](../10_World_State_and_Flags/flags_def.md#db_hagen_done) · `data/maps/drowned_bells.json:129`
+- [종골](../02_World_and_Maps/drowned_bells.md)의 [물에 묻힌 종장이 하겐](../03_NPC_Database/hagen_rote.md)(`hagen_rote`) (조건 꺼짐(`db_hagen_done`); `hagen_rote` 죽음(death_flags)) → [`db_hagen_done`](../10_World_State_and_Flags/flags_def.md#db_hagen_done) · `data/maps/drowned_bells.json:153`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +110(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: side, side_fight
 - `db_hagen_rests`이(가) 꺼져 있어야 한다

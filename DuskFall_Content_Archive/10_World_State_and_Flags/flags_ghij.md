@@ -1,12 +1,12 @@
 # 깃발 — GHIJ
 
-111개
+165개
 
 ## garden_awake
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: dead, fight, x_erase
 
-- 켬: 대화 [garden_vesperon/defied](../04_Dialogue_Database/garden_vesperon.md#node-defied) 「더 들을 것 없어요. 여기서 당신을 막을 거예요.」 · `data/dialogues/garden_vesperon.json:490`
+- 켬: 대화 [garden_vesperon/defied](../04_Dialogue_Database/garden_vesperon.md#node-defied) 「더 들을 것 없어요. 여기서 당신을 막을 거예요.」 · `data/dialogues/garden_vesperon.json:498`
 - 끔: [호박 정원](../02_World_and_Maps/amber_garden.md) 빠져나가기 `garden` (전투 구역을 빠져나감) · `data/maps/amber_garden.json:536`
 - 바꿈: [호박 정원](../02_World_and_Maps/amber_garden.md)의 [왕비의 석상](../03_NPC_Database/keeper_lisea.md)(`keeper_lisea`) — 인물·적 등장 조건
 - 바꿈: [호박 정원](../02_World_and_Maps/amber_garden.md)의 [첫째의 석상](../03_NPC_Database/keeper_first.md)(`keeper_first`) — 인물·적 등장 조건
@@ -49,11 +49,38 @@
 - 켬: [호박 정원](../02_World_and_Maps/amber_garden.md) 지름길 `54.0,24.0-58.0,45.0` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/amber_garden.json:1258`
 - 바꿈: [호박 정원](../02_World_and_Maps/amber_garden.md) 지름길 `54.0,24.0-58.0,45.0` — 지름길 열림
 
+## gate_day_done
+
+이야기 깃발 · **읽지만 켜는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켜는 곳 없음
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `gd_still_mira` — 굳은 사람·장면 인물 등장 조건
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `gd_still_osk` — 굳은 사람·장면 인물 등장 조건
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `gd_still_ruo` — 굳은 사람·장면 인물 등장 조건
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `gd_still_jon` — 굳은 사람·장면 인물 등장 조건
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `gd_still_nella` — 굳은 사람·장면 인물 등장 조건
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `gd_still_dell` — 굳은 사람·장면 인물 등장 조건
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `gd_still_teo` — 굳은 사람·장면 인물 등장 조건
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 살펴보기 미라 `gd_look_mira` — 살펴보기 조건
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 살펴보기 오스크 영감 `gd_look_osk` — 살펴보기 조건
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 살펴보기 루오 `gd_look_ruo` — 살펴보기 조건
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 살펴보기 대장간 욘 `gd_look_jon` — 살펴보기 조건
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 살펴보기 산파 넬라 `gd_look_nella` — 살펴보기 조건
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 살펴보기 우편꾼 델 `gd_look_dell` — 살펴보기 조건
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 살펴보기 병사 테오 `gd_look_teo` — 살펴보기 조건
+
+## gate_day_tried
+
+이야기 깃발 · **읽지만 켜는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켜는 곳 없음
+- 바꿈: 대화 [torvan_gate_day](../04_Dialogue_Database/torvan_gate_day.md) — 시작 노드 갈림(tried)
+
 ## gate_night_paid
 
 이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [gnomon_gate/night_paid](../04_Dialogue_Database/gnomon_gate.md#node-night_paid) 「(하룻밤을 내준다) 어차피 잠도 안 올 거예요.」 · `data/dialogues/gnomon_gate.json:190`
+- 켬: 대화 [gnomon_gate/night_paid](../04_Dialogue_Database/gnomon_gate.md#node-night_paid) 「(하룻밤을 내준다) 어차피 잠도 안 올 거예요.」 · `data/dialogues/gnomon_gate.json:192`
 - 바꾸는 것 없음
 
 ## gate_open
@@ -61,26 +88,97 @@
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [gnomon_gate/kept](../04_Dialogue_Database/gnomon_gate.md#node-kept) 「레오닉, 아버지가 하던 대로 해요. 이번엔 당신이 고르고요.」 (조건 [동행: leonic] 그리고 `leonic_dark`) · `data/dialogues/gnomon_gate.json:67`
-- 켬: 대화 [gnomon_gate/house_door](../04_Dialogue_Database/gnomon_gate.md#node-house_door) 「(함께 온 수사들에게 고갯짓한다) 저녁의 집이 왔어요. 문을 열어 주세요.」 (조건 `act3_with_house`) · `data/dialogues/gnomon_gate.json:101`
-- 켬: 대화 [gnomon_gate/lamp_down](../04_Dialogue_Database/gnomon_gate.md#node-lamp_down) 「카일렌 모르. 궁정 점등관. 해 질 녘마다 궁의 등을 켜던 사람. 그게 당신이죠.」 (설득(매력) DC 20 성공) · `data/dialogues/gnomon_gate.json:118`
-- 켬: 대화 [gnomon_gate/night_paid](../04_Dialogue_Database/gnomon_gate.md#node-night_paid) 「(하룻밤을 내준다) 어차피 잠도 안 올 거예요.」 · `data/dialogues/gnomon_gate.json:190`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [점등인 카일렌 모르](../03_NPC_Database/lamplighter.md)(`lamplighter`) (`lamplighter` 죽음(death_flags)) · `data/maps/calledan.json:1466`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_a` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:1661`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_b` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:1662`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_c` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:1663`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_d` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:1664`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_e` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:1665`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_f` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:1666`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_g` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:1667`
+- 켬: 대화 [gnomon_gate/house_door](../04_Dialogue_Database/gnomon_gate.md#node-house_door) 「(함께 온 수사들에게 고갯짓한다) 저녁의 집이 왔어요. 문을 열어 주세요.」 (조건 `act3_with_house`) · `data/dialogues/gnomon_gate.json:103`
+- 켬: 대화 [gnomon_gate/lamp_down](../04_Dialogue_Database/gnomon_gate.md#node-lamp_down) 「카일렌 모르. 궁정 점등관. 해 질 녘마다 궁의 등을 켜던 사람. 그게 당신이죠.」 (설득(매력) DC 20 성공) · `data/dialogues/gnomon_gate.json:120`
+- 켬: 대화 [gnomon_gate/night_paid](../04_Dialogue_Database/gnomon_gate.md#node-night_paid) 「(하룻밤을 내준다) 어차피 잠도 안 올 거예요.」 · `data/dialogues/gnomon_gate.json:192`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [점등인 카일렌 모르](../03_NPC_Database/lamplighter.md)(`lamplighter`) (`lamplighter` 죽음(death_flags)) · `data/maps/calledan.json:3531`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_a` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4121`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_b` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4146`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_c` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4171`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_d` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4196`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_e` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4221`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_f` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4246`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_g` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4271`
 - 바꿈: 대화 [gnomon_gate](../04_Dialogue_Database/gnomon_gate.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 바꿈: 대화 [gnomon_gate](../04_Dialogue_Database/gnomon_gate.md) — 시작 노드 갈림(settled)
-- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [늘어진 그림자](../03_NPC_Database/_groups.md#calledangate_shade_0)(`gate_shade_0`) — 인물·적 등장 조건(꺼져 있어야 함)
-- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [늘어진 그림자](../03_NPC_Database/_groups.md#calledangate_shade_0)(`gate_shade_1`) — 인물·적 등장 조건(꺼져 있어야 함)
-- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [늘어진 그림자](../03_NPC_Database/_groups.md#calledangate_shade_0)(`gate_shade_2`) — 인물·적 등장 조건(꺼져 있어야 함)
-- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [늘어진 그림자](../03_NPC_Database/_groups.md#calledangate_shade_0)(`gate_shade_3`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [긴 그림자](../03_NPC_Database/calledan__gate_shade_0.md)(`gate_shade_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [긴 그림자](../03_NPC_Database/calledan__gate_shade_0.md)(`gate_shade_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [긴 그림자](../03_NPC_Database/calledan__gate_shade_2.md)(`gate_shade_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [긴 그림자](../03_NPC_Database/calledan__gate_shade_2.md)(`gate_shade_3`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 맵 이동 → 해시계탑 — 맵 이동 칸 조건
-- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 화면 `mood13` — 빛과 색이 바뀜
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 화면 `mood20` — 빛과 색이 바뀜
 - 바꿈: 컷신 `calledan_gate`([왕도 칼레단](../02_World_and_Maps/calledan.md)) — 컷신 조건(꺼져 있어야 함)
+
+## gd_out_dell
+
+이야기 깃발 · **읽지만 켜는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켜는 곳 없음
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [우편꾼 델](../03_NPC_Database/lent_market__gd_dell.md)(`gd_dell`) — 인물·적 등장 조건
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `gd_still_dell` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 살펴보기 우편꾼 델 `gd_look_dell` — 살펴보기 조건(꺼져 있어야 함)
+
+## gd_out_jon
+
+이야기 깃발 · **읽지만 켜는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켜는 곳 없음
+- 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [대장장이 욘](../03_NPC_Database/amber_fields__gd_jon.md)(`gd_jon`) — 인물·적 등장 조건
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `gd_still_jon` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 살펴보기 대장간 욘 `gd_look_jon` — 살펴보기 조건(꺼져 있어야 함)
+
+## gd_out_mira
+
+이야기 깃발 · **읽지만 켜는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켜는 곳 없음
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [미라](../03_NPC_Database/calledan__gd_mira.md)(`gd_mira`) — 인물·적 등장 조건
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `gd_toby` — 굳은 사람·장면 인물 등장 조건
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `gd_still_mira` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 살펴보기 미라 `gd_look_mira` — 살펴보기 조건(꺼져 있어야 함)
+
+## gd_out_nella
+
+이야기 깃발 · **읽지만 켜는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켜는 곳 없음
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [산파 넬라](../03_NPC_Database/lent_market__gd_nella.md)(`gd_nella`) — 인물·적 등장 조건
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `gd_still_nella` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 살펴보기 산파 넬라 `gd_look_nella` — 살펴보기 조건(꺼져 있어야 함)
+
+## gd_out_osk
+
+이야기 깃발 · **읽지만 켜는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켜는 곳 없음
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오스크의 손녀](../03_NPC_Database/calledan__gd_osk.md)(`gd_osk`) — 인물·적 등장 조건
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `gd_still_osk` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 살펴보기 오스크 영감 `gd_look_osk` — 살펴보기 조건(꺼져 있어야 함)
+
+## gd_out_ruo
+
+이야기 깃발 · **읽지만 켜는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켜는 곳 없음
+- 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [루오](../03_NPC_Database/amber_fields__gd_ruo.md)(`gd_ruo`) — 인물·적 등장 조건
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `gd_still_ruo` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 살펴보기 루오 `gd_look_ruo` — 살펴보기 조건(꺼져 있어야 함)
+
+## gd_out_teo
+
+이야기 깃발 · **읽지만 켜는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켜는 곳 없음
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [테오](../03_NPC_Database/calledan__gd_teo.md)(`gd_teo`) — 인물·적 등장 조건
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `gd_still_teo` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 살펴보기 병사 테오 `gd_look_teo` — 살펴보기 조건(꺼져 있어야 함)
+
+## gd_teo_gift
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gd_teo/torvan2](../04_Dialogue_Database/gd_teo.md#node-torvan2) 「(둘이 얘기하게 둔다)」 · `data/dialogues/gd_teo.json:84`
+- 바꿈: 대화 [gd_teo](../04_Dialogue_Database/gd_teo.md) — 시작 노드 갈림(again)
 
 ## gnomon_climbed
 
@@ -116,12 +214,12 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, king, leave, min, seat, side, solo, talk, x_rite, x_walk
 
-- 켬: 대화 [goblin_toll/deal](../04_Dialogue_Database/goblin_toll.md#node-deal) 「상자를 열면 반은 너희 거야. 대신 길을 비켜.」 (조건 `goblin_starving`; 설득(매력) DC 10 성공) · `data/dialogues/goblin_toll.json:270`
-- 켬: 대화 [goblin_toll/fed](../04_Dialogue_Database/goblin_toll.md#node-fed) 「내 식량 나눠 줄게. 지금, 여기서.」 (조건 `goblin_starving`) · `data/dialogues/goblin_toll.json:291`
-- 켬: 대화 [goblin_toll/let_pass](../04_Dialogue_Database/goblin_toll.md#node-let_pass) 「우리끼리 싸워 봐야 둘 다 손해야. 그냥 보내 줘.」 (설득(매력) DC 20(기본 15, 태도 hostile 보정) 성공) · `data/dialogues/goblin_toll.json:316`
-- 켬: 대화 [goblin_toll/flee](../04_Dialogue_Database/goblin_toll.md#node-flee) 「덤불에 숨은 놈까지 다 해도 몇 안 되잖아. 비켜.」 (조건 `goblin_bluffing`; 위협(매력) DC 12 성공) · `data/dialogues/goblin_toll.json:333`
-- 켬: 대화 [goblin_toll/paid](../04_Dialogue_Database/goblin_toll.md#node-paid) 「자, 20닢. 세어 봐. (금화 20닢)」 (금화 20 지불) · `data/dialogues/goblin_toll.json:380`
-- 켬: 대화 [goblin_toll/tl_short_paid](../04_Dialogue_Database/goblin_toll.md#node-tl_short_paid) 「(금화를 꺼낸다)」 (조건 ([종족: gnome] 또는 [종족: halfling] 또는 [종족: dwarf]) 그리고 꺼짐(`tl_short_said`); 금화 10 지불) · `data/dialogues/goblin_toll.json:509`
+- 켬: 대화 [goblin_toll/deal](../04_Dialogue_Database/goblin_toll.md#node-deal) 「상자를 열면 반은 너희 거야. 대신 길을 비켜.」 (조건 `goblin_starving`; 설득(매력) DC 10 성공) · `data/dialogues/goblin_toll.json:278`
+- 켬: 대화 [goblin_toll/fed](../04_Dialogue_Database/goblin_toll.md#node-fed) 「내 식량 나눠 줄게. 지금, 여기서.」 (조건 `goblin_starving`) · `data/dialogues/goblin_toll.json:299`
+- 켬: 대화 [goblin_toll/let_pass](../04_Dialogue_Database/goblin_toll.md#node-let_pass) 「우리끼리 싸워 봐야 둘 다 손해야. 그냥 보내 줘.」 (설득(매력) DC 20(기본 15, 태도 hostile 보정) 성공) · `data/dialogues/goblin_toll.json:324`
+- 켬: 대화 [goblin_toll/flee](../04_Dialogue_Database/goblin_toll.md#node-flee) 「덤불에 숨은 놈까지 다 해도 몇 안 되잖아. 비켜.」 (조건 `goblin_bluffing`; 위협(매력) DC 12 성공) · `data/dialogues/goblin_toll.json:341`
+- 켬: 대화 [goblin_toll/paid](../04_Dialogue_Database/goblin_toll.md#node-paid) 「자, 20닢. 세어 봐. (금화 20닢)」 (금화 20 지불) · `data/dialogues/goblin_toll.json:389`
+- 켬: 대화 [goblin_toll/tl_short_paid](../04_Dialogue_Database/goblin_toll.md#node-tl_short_paid) 「(금화를 꺼낸다)」 (조건 ([종족: gnome] 또는 [종족: halfling] 또는 [종족: dwarf]) 그리고 꺼짐(`tl_short_said`); 금화 10 지불) · `data/dialogues/goblin_toll.json:519`
 - 바꿈: 대화 [goblin_toll](../04_Dialogue_Database/goblin_toll.md) — 시작 노드 갈림(settled)
 - 바꿈: 대화 [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) — 시작 노드 갈림(standoff)(꺼져 있어야 함)
 - 바꿈: 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 시작
@@ -131,8 +229,8 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, king, leave, min, seat, side, solo, talk, x_rite, x_walk
 
-- 켬: 대화 [goblin_toll/deal](../04_Dialogue_Database/goblin_toll.md#node-deal) 「상자를 열면 반은 너희 거야. 대신 길을 비켜.」 (조건 `goblin_starving`; 설득(매력) DC 10 성공) · `data/dialogues/goblin_toll.json:274`
-- 켬: 대화 [goblin_toll/fed](../04_Dialogue_Database/goblin_toll.md#node-fed) 「내 식량 나눠 줄게. 지금, 여기서.」 (조건 `goblin_starving`) · `data/dialogues/goblin_toll.json:295`
+- 켬: 대화 [goblin_toll/deal](../04_Dialogue_Database/goblin_toll.md#node-deal) 「상자를 열면 반은 너희 거야. 대신 길을 비켜.」 (조건 `goblin_starving`; 설득(매력) DC 10 성공) · `data/dialogues/goblin_toll.json:282`
+- 켬: 대화 [goblin_toll/fed](../04_Dialogue_Database/goblin_toll.md#node-fed) 「내 식량 나눠 줄게. 지금, 여기서.」 (조건 `goblin_starving`) · `data/dialogues/goblin_toll.json:303`
 - 바꿈: 대화 [greyear_hollow/greet](../04_Dialogue_Database/greyear_hollow.md#node-greet) 선택지 1 — 선택지 조건
 - 바꿈: 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 단계 fed
 - 바꿈: 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 단계 peace (완료)
@@ -151,9 +249,9 @@
 - 바꿈: 대화 [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md) — 시작 노드 갈림(settled)
 - 바꿈: 대화 [recruit_bruna/terms](../04_Dialogue_Database/recruit_bruna.md#node-terms) 선택지 2 — 선택지 조건
 - 바꿈: 대화 [recruit_bruna/waiting](../04_Dialogue_Database/recruit_bruna.md#node-waiting) 선택지 4 — 선택지 조건
-- 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [고블린 전사](../03_NPC_Database/_groups.md#ashbrook_valefarm_settler_a)(`farm_settler_a`) — 인물·적 등장 조건
-- 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [고블린 전사](../03_NPC_Database/_groups.md#ashbrook_valefarm_settler_a)(`farm_settler_b`) — 인물·적 등장 조건
-- 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [고블린 전사](../03_NPC_Database/_groups.md#ashbrook_valefarm_settler_a)(`farm_settler_c`) — 인물·적 등장 조건
+- 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [밭에 사는 회색귀](../03_NPC_Database/ashbrook_vale__farm_settler_a.md)(`farm_settler_a`) — 인물·적 등장 조건
+- 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [밭에 사는 회색귀](../03_NPC_Database/ashbrook_vale__farm_settler_b.md)(`farm_settler_b`) — 인물·적 등장 조건
+- 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [밭에 사는 회색귀](../03_NPC_Database/ashbrook_vale__farm_settler_c.md)(`farm_settler_c`) — 인물·적 등장 조건
 - 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 화면 `story23` — 바닥 이야기 장면이 나타남
 - 바꿈: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) — 인물·적 등장 조건
 - 바꿈: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak_well`) — 인물·적 등장 조건
@@ -197,9 +295,9 @@
 - 바꿈: 대화 [abbess_serei/shelter](../04_Dialogue_Database/abbess_serei.md#node-shelter) 선택지 3 — 선택지 조건
 - 바꿈: 대화 [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md) — 시작 노드 갈림(settled)
 - 바꿈: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 살펴보기 줄 끝의 작은 형체들 `greyears_frozen` — 살펴보기 조건
-- 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [사슬에 묶인 회색귀](../03_NPC_Database/_groups.md#vartan_marchchained_greyear_0)(`chained_greyear_0`) — 인물·적 등장 조건
-- 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [사슬에 묶인 회색귀](../03_NPC_Database/_groups.md#vartan_marchchained_greyear_0)(`chained_greyear_1`) — 인물·적 등장 조건
-- 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [사슬에 묶인 회색귀](../03_NPC_Database/_groups.md#vartan_marchchained_greyear_0)(`chained_greyear_2`) — 인물·적 등장 조건
+- 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [사슬에 묶인 회색귀](../03_NPC_Database/vartan_march__chained_greyear_0.md)(`chained_greyear_0`) — 인물·적 등장 조건
+- 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [사슬에 묶인 회색귀](../03_NPC_Database/vartan_march__chained_greyear_1.md)(`chained_greyear_1`) — 인물·적 등장 조건
+- 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [사슬에 묶인 회색귀](../03_NPC_Database/vartan_march__chained_greyear_2.md)(`chained_greyear_2`) — 인물·적 등장 조건
 - 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 사슬에 묶인 회색귀 `chained_greyears` — 살펴보기 조건
 - 바꿈: 퀘스트 [움푹 땅의 회색귀](../05_Quest_Database/ashbrook_hollow.md) — 퀘스트 단계 sold (완료)
 - 바꿈: 에필로그 `regions/greyears_wake` — 에필로그 장면
@@ -247,9 +345,425 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: dead, fight, min_fight, side_fight, x_erase
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) (`grushak` 물러남(HP 50%)) · `data/maps/ashbrook_vale.json:82`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) (`grushak` 물러남(HP 50%)) · `data/maps/ashbrook_vale.json:705`
 - 바꿈: 대화 [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) — 시작 노드 갈림(standoff)(꺼져 있어야 함)
 - 바꿈: 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 시작
+
+## gs_borun_knows
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_borun/truth](../04_Dialogue_Database/gs_borun.md#node-truth) 「꼭대기에 베스나가 있어요. 당신을 말리려고요.」 (조건 `gs_vesna_met` 그리고 꺼짐(`gs_borun_knows`)) · `data/dialogues/gs_borun.json:28`
+- 바꿈: 대화 [gs_borun/stopped](../04_Dialogue_Database/gs_borun.md#node-stopped) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_golem/order](../04_Dialogue_Database/gs_golem.md#node-order) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [gs_golem/order](../04_Dialogue_Database/gs_golem.md#node-order) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_vesna/down](../04_Dialogue_Database/gs_vesna.md#node-down) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [gs_vesna/again](../04_Dialogue_Database/gs_vesna.md#node-again) 선택지 2 — 선택지 조건
+
+## gs_borun_met
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_borun/greet](../04_Dialogue_Database/gs_borun.md#node-greet) · `data/dialogues/gs_borun.json:10`
+- 바꿈: 대화 [gs_borun](../04_Dialogue_Database/gs_borun.md) — 시작 노드 갈림(again)
+- 바꿈: 퀘스트 [마지막 단](../05_Quest_Database/sq_last_step.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [마지막 단](../05_Quest_Database/sq_last_step.md) — 퀘스트 단계 borun
+
+## gs_borun_why
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_borun/whom](../04_Dialogue_Database/gs_borun.md#node-whom) 「누가요?」 (조건 꺼짐(`gs_borun_why`)) · `data/dialogues/gs_borun.json:14`
+- 바꿈: 대화 [gs_borun/wind](../04_Dialogue_Database/gs_borun.md#node-wind) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_borun/again](../04_Dialogue_Database/gs_borun.md#node-again) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_vesna/push](../04_Dialogue_Database/gs_vesna.md#node-push) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [gs_vesna/down](../04_Dialogue_Database/gs_vesna.md#node-down) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [gs_vesna/again](../04_Dialogue_Database/gs_vesna.md#node-again) 선택지 1 — 선택지 조건
+
+## gs_golem_met
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_golem/greet](../04_Dialogue_Database/gs_golem.md#node-greet) · `data/dialogues/gs_golem.json:10`
+- 바꾸는 것 없음
+
+## gs_graves
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 살펴보기 이름이 있는 단 `grave_step` (살펴보기 성공) · `data/maps/giant_stair.json:195`
+- 바꿈: 대화 [gs_borun/golem](../04_Dialogue_Database/gs_borun.md#node-golem) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [gs_borun/again](../04_Dialogue_Database/gs_borun.md#node-again) 선택지 4 — 선택지 조건
+
+## gs_graves_told
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_borun/graves](../04_Dialogue_Database/gs_borun.md#node-graves) 「단에 묘비가 섞여 있어요.」 (조건 `gs_graves` 그리고 꺼짐(`gs_graves_told`)) · `data/dialogues/gs_borun.json:17`
+- 바꿈: 대화 [gs_borun/golem](../04_Dialogue_Database/gs_borun.md#node-golem) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_borun/again](../04_Dialogue_Database/gs_borun.md#node-again) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+
+## gs_hammer
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_borun/stop2](../04_Dialogue_Database/gs_borun.md#node-stop2) 「(함께 해를 본다)」 (조건 `gs_needle`) · `data/dialogues/gs_borun.json:27`
+- 켬: 대화 [gs_borun/hammer](../04_Dialogue_Database/gs_borun.md#node-hammer) 「보기 좋네요.」 (조건 꺼짐(`gs_hammer`)) · `data/dialogues/gs_borun.json:35`
+- 바꿈: 대화 [gs_borun/top](../04_Dialogue_Database/gs_borun.md#node-top) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+
+## gs_hands_seen
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_golem/laid0](../04_Dialogue_Database/gs_golem.md#node-laid0) 「(지켜본다)」 (조건 (`gs_order` 또는 `gs_borun_knows`) 그리고 꺼짐(`gs_vesna_yes`) 그리고 꺼짐(`dead_gs_vesna`)) · `data/dialogues/gs_golem.json:17`
+- 바꾸는 것 없음
+
+## gs_laid
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_golem/laid](../04_Dialogue_Database/gs_golem.md#node-laid) 「(지켜본다)」 (조건 (`gs_order` 또는 `gs_borun_knows`) 그리고 (`gs_vesna_yes` 또는 `dead_gs_vesna`)) · `data/dialogues/gs_golem.json:18`
+- 바꿈: 대화 [gs_borun](../04_Dialogue_Database/gs_borun.md) — 시작 노드 갈림(up_alone)
+- 바꿈: 대화 [gs_borun](../04_Dialogue_Database/gs_borun.md) — 시작 노드 갈림(ready)
+- 바꿈: 대화 [gs_golem](../04_Dialogue_Database/gs_golem.md) — 시작 노드 갈림(done)
+- 바꿈: [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [하나 더](../03_NPC_Database/gs_golem.md)(`one_more`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [하나 더](../03_NPC_Database/gs_golem.md)(`one_more_top`) — 인물·적 등장 조건
+- 바꿈: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 물 `last_three` — 물이 빠지는 조건
+- 바꿈: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 화면 `story0` — 바닥 이야기 장면이 나타남(꺼져 있어야 함)
+- 바꿈: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 화면 `story1` — 바닥 이야기 장면이 나타남(꺼져 있어야 함)
+- 바꿈: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 화면 `story2` — 바닥 이야기 장면이 나타남(꺼져 있어야 함)
+- 바꿈: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 화면 `story3` — 바닥 이야기 장면이 나타남(꺼져 있어야 함)
+- 바꿈: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 화면 `story4` — 바닥 이야기 장면이 나타남(꺼져 있어야 함)
+- 바꿈: 퀘스트 [마지막 단](../05_Quest_Database/sq_last_step.md) — 퀘스트 단계 laid
+
+## gs_line_free
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_chimera/goat_y](../04_Dialogue_Database/gs_chimera.md#node-goat_y) 「(양배추를 내민다)」 (조건 꺼짐(`gs_vote_goat`) 그리고 꺼짐(`gs_no_goat`) 그리고 [소지품: cabbage]) · `data/dialogues/gs_chimera.json:17`
+- 바꾸는 것 없음
+
+## gs_met
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_borun/up](../04_Dialogue_Database/gs_borun.md#node-up) 「아무 말 말고, 옆에 앉아요.」 · `data/dialogues/gs_borun.json:32`
+- 켬: 대화 [gs_borun/up_alone](../04_Dialogue_Database/gs_borun.md#node-up_alone) · `data/dialogues/gs_borun.json:33`
+- 바꿈: 대화 [gs_borun](../04_Dialogue_Database/gs_borun.md) — 시작 노드 갈림(top_alone)
+- 바꿈: 대화 [gs_borun](../04_Dialogue_Database/gs_borun.md) — 시작 노드 갈림(top)
+- 바꿈: 대화 [gs_vesna](../04_Dialogue_Database/gs_vesna.md) — 시작 노드 갈림(top)
+- 바꿈: 대화 [gs_wida](../04_Dialogue_Database/gs_wida.md) — 시작 노드 갈림(alone)
+- 바꿈: 대화 [gs_wida](../04_Dialogue_Database/gs_wida.md) — 시작 노드 갈림(met)
+- 바꿈: [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [보룬](../03_NPC_Database/gs_borun.md)(`borun`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [보룬](../03_NPC_Database/gs_borun.md)(`borun_top`) — 인물·적 등장 조건
+- 바꿈: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 화면 `story5` — 바닥 이야기 장면이 나타남
+- 바꿈: 퀘스트 [마지막 단](../05_Quest_Database/sq_last_step.md) — 퀘스트 단계 met (완료)
+- 바꿈: 퀘스트 [마지막 단](../05_Quest_Database/sq_last_step.md) — 퀘스트 단계 alone (완료)
+- 바꿈: 에필로그 `byroads/gs_sunrise` — 에필로그 장면
+- 바꿈: 에필로그 `byroads/gs_empty_seat` — 에필로그 장면
+- 바꿈: 에필로그 `byroads/gs_rested` — 에필로그 장면(꺼져 있어야 함)
+
+## gs_needle
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 살펴보기 해의 발치 `sun_shadow` (살펴보기 성공) · `data/maps/giant_stair.json:229`
+- 바꿈: 대화 [gs_borun/again](../04_Dialogue_Database/gs_borun.md#node-again) 선택지 6 — 선택지 조건
+
+## gs_nest_ok
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_chimera/pass](../04_Dialogue_Database/gs_chimera.md#node-pass) 「그럼 표결합시다.」 (조건 `gs_vote_lion` 그리고 `gs_vote_goat`) · `data/dialogues/gs_chimera.json:22`
+- 바꿈: 대화 [gs_chimera](../04_Dialogue_Database/gs_chimera.md) — 시작 노드 갈림(ok)
+- 바꿈: 대화 [gs_wida/again](../04_Dialogue_Database/gs_wida.md#node-again) 선택지 1 — 선택지 조건
+- 바꿈: 퀘스트 [다수결](../05_Quest_Database/sq_three_mouths.md) — 퀘스트 단계 voted (완료)
+- 바꿈: 에필로그 `byroads/gs_vote` — 에필로그 장면
+
+## gs_no_dragon
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_chimera/dragon_n](../04_Dialogue_Database/gs_chimera.md#node-dragon_n) 「우리를 보내면 매달 받게 될 거야. 먹으면 한 번이지.」 (조건 꺼짐(`gs_vote_dragon`) 그리고 꺼짐(`gs_no_dragon`); 기만(매력) DC 16 실패) · `data/dialogues/gs_chimera.json:21`
+- 바꿈: 대화 [gs_chimera/floor](../04_Dialogue_Database/gs_chimera.md#node-floor) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/again](../04_Dialogue_Database/gs_chimera.md#node-again) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/lion_y](../04_Dialogue_Database/gs_chimera.md#node-lion_y) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/lion_n](../04_Dialogue_Database/gs_chimera.md#node-lion_n) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/goat_y](../04_Dialogue_Database/gs_chimera.md#node-goat_y) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/goat_n](../04_Dialogue_Database/gs_chimera.md#node-goat_n) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/dragon_y](../04_Dialogue_Database/gs_chimera.md#node-dragon_y) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/dragon_n](../04_Dialogue_Database/gs_chimera.md#node-dragon_n) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+
+## gs_no_goat
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_chimera/goat_n](../04_Dialogue_Database/gs_chimera.md#node-goat_n) 「(염소가 무엇에 지쳤는지 헤아려 본다)」 (조건 꺼짐(`gs_vote_goat`) 그리고 꺼짐(`gs_no_goat`); 통찰(지혜) DC 13 실패) · `data/dialogues/gs_chimera.json:18`
+- 바꿈: 대화 [gs_chimera/floor](../04_Dialogue_Database/gs_chimera.md#node-floor) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/again](../04_Dialogue_Database/gs_chimera.md#node-again) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/lion_y](../04_Dialogue_Database/gs_chimera.md#node-lion_y) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/lion_n](../04_Dialogue_Database/gs_chimera.md#node-lion_n) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/goat_y](../04_Dialogue_Database/gs_chimera.md#node-goat_y) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/goat_n](../04_Dialogue_Database/gs_chimera.md#node-goat_n) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/dragon_y](../04_Dialogue_Database/gs_chimera.md#node-dragon_y) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/dragon_n](../04_Dialogue_Database/gs_chimera.md#node-dragon_n) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+
+## gs_no_lion
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_chimera/lion_n](../04_Dialogue_Database/gs_chimera.md#node-lion_n) 「폐하의 계단을 지나게 해 주신다면, 아래에 가서 그 위엄을 전하겠습니다.」 (조건 꺼짐(`gs_vote_lion`) 그리고 꺼짐(`gs_no_lion`); 공연(매력) DC 15 실패) · `data/dialogues/gs_chimera.json:15`
+- 바꿈: 대화 [gs_chimera/floor](../04_Dialogue_Database/gs_chimera.md#node-floor) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/again](../04_Dialogue_Database/gs_chimera.md#node-again) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/lion_y](../04_Dialogue_Database/gs_chimera.md#node-lion_y) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/lion_n](../04_Dialogue_Database/gs_chimera.md#node-lion_n) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/goat_y](../04_Dialogue_Database/gs_chimera.md#node-goat_y) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/goat_n](../04_Dialogue_Database/gs_chimera.md#node-goat_n) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/dragon_y](../04_Dialogue_Database/gs_chimera.md#node-dragon_y) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/dragon_n](../04_Dialogue_Database/gs_chimera.md#node-dragon_n) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+
+## gs_order
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 살펴보기 단에 새긴 끌 자국 `step_marks` (살펴보기 성공) · `data/maps/giant_stair.json:179`
+- 바꿈: 대화 [gs_golem/order](../04_Dialogue_Database/gs_golem.md#node-order) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [gs_golem/order](../04_Dialogue_Database/gs_golem.md#node-order) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+
+## gs_pushed
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 살펴보기 떨어진 세 단 `pushed_steps` (살펴보기 성공) · `data/maps/giant_stair.json:211`
+- 바꿈: 대화 [gs_borun/wind](../04_Dialogue_Database/gs_borun.md#node-wind) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [gs_vesna/down](../04_Dialogue_Database/gs_vesna.md#node-down) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [gs_vesna/again](../04_Dialogue_Database/gs_vesna.md#node-again) 선택지 2 — 선택지 조건
+- 바꿈: 퀘스트 [마지막 단](../05_Quest_Database/sq_last_step.md) — 퀘스트 단계 pushed
+
+## gs_rope
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_borun/belt](../04_Dialogue_Database/gs_borun.md#node-belt) 「벼랑으로 올라가 보고 싶어요. 줄이 있을까요?」 (조건 꺼짐(`gs_rope`)) · `data/dialogues/gs_borun.json:19`
+- 켬: 대화 [gs_chimera/pass](../04_Dialogue_Database/gs_chimera.md#node-pass) 「그럼 표결합시다.」 (조건 `gs_vote_lion` 그리고 `gs_vote_goat`) · `data/dialogues/gs_chimera.json:22`
+- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [세 입](../03_NPC_Database/gs_three.md)(`three_mouths`) (조건 꺼짐(`dead_gs_three`); `three_mouths` 죽음(death_flags)) · `data/maps/giant_stair.json:120`
+- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 지름길 `42.0,22.0-40.0,18.0` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/giant_stair.json:332`
+- 바꿈: 대화 [gs_borun/wind](../04_Dialogue_Database/gs_borun.md#node-wind) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_borun/golem](../04_Dialogue_Database/gs_borun.md#node-golem) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_borun/pushed](../04_Dialogue_Database/gs_borun.md#node-pushed) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_borun/knew](../04_Dialogue_Database/gs_borun.md#node-knew) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_borun/stopped](../04_Dialogue_Database/gs_borun.md#node-stopped) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_wida/who](../04_Dialogue_Database/gs_wida.md#node-who) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_wida/sums](../04_Dialogue_Database/gs_wida.md#node-sums) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_wida/tell](../04_Dialogue_Database/gs_wida.md#node-tell) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_wida/kind](../04_Dialogue_Database/gs_wida.md#node-kind) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_wida/again](../04_Dialogue_Database/gs_wida.md#node-again) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [gs_wida/again](../04_Dialogue_Database/gs_wida.md#node-again) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 지름길 `42.0,22.0-40.0,18.0` — 지름길 열림
+- 바꿈: 퀘스트 [마지막 단](../05_Quest_Database/sq_last_step.md) — 퀘스트 단계 rope
+
+## gs_rope_asked
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_wida/rope](../04_Dialogue_Database/gs_wida.md#node-rope) 「꼭대기로 가는 다른 길은 없어요?」 (조건 꺼짐(`gs_rope`) 그리고 꺼짐(`gs_rope_asked`)) · `data/dialogues/gs_wida.json:16`
+- 바꿈: 대화 [gs_wida/again](../04_Dialogue_Database/gs_wida.md#node-again) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [다수결](../05_Quest_Database/sq_three_mouths.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [다수결](../05_Quest_Database/sq_three_mouths.md) — 퀘스트 단계 rope
+
+## gs_stopped
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_borun/stop2](../04_Dialogue_Database/gs_borun.md#node-stop2) 「(함께 해를 본다)」 (조건 `gs_needle`) · `data/dialogues/gs_borun.json:27`
+- 바꿈: 대화 [gs_borun](../04_Dialogue_Database/gs_borun.md) — 시작 노드 갈림(stopped)
+- 바꿈: 대화 [gs_wida](../04_Dialogue_Database/gs_wida.md) — 시작 노드 갈림(stopped)
+- 바꿈: 퀘스트 [마지막 단](../05_Quest_Database/sq_last_step.md) — 퀘스트 단계 stopped (완료)
+- 바꿈: 에필로그 `byroads/gs_rested` — 에필로그 장면
+
+## gs_sums
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 살펴보기 위다의 셈 `wida_sums` (살펴보기 성공) · `data/maps/giant_stair.json:245`
+- 바꿈: 대화 [gs_borun/again](../04_Dialogue_Database/gs_borun.md#node-again) 선택지 5 — 선택지 조건
+
+## gs_sums_told
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_wida/sums](../04_Dialogue_Database/gs_wida.md#node-sums) 「해까지 얼마나 남았죠?」 · `data/dialogues/gs_wida.json:13`
+- 바꿈: 대화 [gs_borun/again](../04_Dialogue_Database/gs_borun.md#node-again) 선택지 5 — 선택지 조건
+
+## gs_three_met
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_chimera/greet](../04_Dialogue_Database/gs_chimera.md#node-greet) · `data/dialogues/gs_chimera.json:10`
+- 바꿈: 대화 [gs_chimera](../04_Dialogue_Database/gs_chimera.md) — 시작 노드 갈림(again)
+- 바꿈: 퀘스트 [다수결](../05_Quest_Database/sq_three_mouths.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [다수결](../05_Quest_Database/sq_three_mouths.md) — 퀘스트 단계 met
+
+## gs_track_seen
+
+대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 파인 길 `drag_road` (살펴보기 성공) · `data/maps/amber_fields.json:3550`
+- 바꾸는 것 없음
+
+## gs_trident
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_vesna/gift](../04_Dialogue_Database/gs_vesna.md#node-gift) 「그럴게요.」 (조건 꺼짐(`gs_trident`)) · `data/dialogues/gs_vesna.json:24`
+- 바꿈: 대화 [gs_vesna/top](../04_Dialogue_Database/gs_vesna.md#node-top) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+
+## gs_vesna_met
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_vesna/greet](../04_Dialogue_Database/gs_vesna.md#node-greet) · `data/dialogues/gs_vesna.json:10`
+- 바꿈: 대화 [gs_borun/whom](../04_Dialogue_Database/gs_borun.md#node-whom) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [gs_borun/wind](../04_Dialogue_Database/gs_borun.md#node-wind) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_borun/again](../04_Dialogue_Database/gs_borun.md#node-again) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_borun/again](../04_Dialogue_Database/gs_borun.md#node-again) 선택지 3 — 선택지 조건
+- 바꿈: 대화 [gs_borun/stop](../04_Dialogue_Database/gs_borun.md#node-stop) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [gs_borun/stopped](../04_Dialogue_Database/gs_borun.md#node-stopped) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [gs_vesna](../04_Dialogue_Database/gs_vesna.md) — 시작 노드 갈림(again)
+- 바꿈: 대화 [gs_wida/again](../04_Dialogue_Database/gs_wida.md#node-again) 선택지 2 — 선택지 조건
+- 바꿈: 퀘스트 [마지막 단](../05_Quest_Database/sq_last_step.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [마지막 단](../05_Quest_Database/sq_last_step.md) — 퀘스트 단계 vesna
+
+## gs_vesna_yes
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_vesna/yes](../04_Dialogue_Database/gs_vesna.md#node-yes) 「오늘 하루만 밀지 말아요. 올라오게.」 (조건 `gs_borun_why`) · `data/dialogues/gs_vesna.json:17`
+- 바꿈: 대화 [gs_golem/right](../04_Dialogue_Database/gs_golem.md#node-right) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [gs_golem/right](../04_Dialogue_Database/gs_golem.md#node-right) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_vesna](../04_Dialogue_Database/gs_vesna.md) — 시작 노드 갈림(wait)
+- 바꿈: 퀘스트 [마지막 단](../05_Quest_Database/sq_last_step.md) — 퀘스트 단계 vesna_yes
+
+## gs_vote_dragon
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_chimera/dragon_y](../04_Dialogue_Database/gs_chimera.md#node-dragon_y) 「(금화 200닢을 낸다)」 (조건 꺼짐(`gs_vote_dragon`) 그리고 꺼짐(`gs_no_dragon`); 금화 200 지불) · `data/dialogues/gs_chimera.json:20`
+- 바꿈: 대화 [gs_chimera/floor](../04_Dialogue_Database/gs_chimera.md#node-floor) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/floor](../04_Dialogue_Database/gs_chimera.md#node-floor) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/floor](../04_Dialogue_Database/gs_chimera.md#node-floor) 선택지 6 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/again](../04_Dialogue_Database/gs_chimera.md#node-again) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/again](../04_Dialogue_Database/gs_chimera.md#node-again) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/again](../04_Dialogue_Database/gs_chimera.md#node-again) 선택지 6 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/lion_y](../04_Dialogue_Database/gs_chimera.md#node-lion_y) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/lion_y](../04_Dialogue_Database/gs_chimera.md#node-lion_y) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/lion_y](../04_Dialogue_Database/gs_chimera.md#node-lion_y) 선택지 6 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/lion_n](../04_Dialogue_Database/gs_chimera.md#node-lion_n) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/lion_n](../04_Dialogue_Database/gs_chimera.md#node-lion_n) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/lion_n](../04_Dialogue_Database/gs_chimera.md#node-lion_n) 선택지 6 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/goat_y](../04_Dialogue_Database/gs_chimera.md#node-goat_y) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/goat_y](../04_Dialogue_Database/gs_chimera.md#node-goat_y) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/goat_y](../04_Dialogue_Database/gs_chimera.md#node-goat_y) 선택지 6 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/goat_n](../04_Dialogue_Database/gs_chimera.md#node-goat_n) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/goat_n](../04_Dialogue_Database/gs_chimera.md#node-goat_n) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/goat_n](../04_Dialogue_Database/gs_chimera.md#node-goat_n) 선택지 6 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/dragon_y](../04_Dialogue_Database/gs_chimera.md#node-dragon_y) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/dragon_y](../04_Dialogue_Database/gs_chimera.md#node-dragon_y) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/dragon_y](../04_Dialogue_Database/gs_chimera.md#node-dragon_y) 선택지 6 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/dragon_n](../04_Dialogue_Database/gs_chimera.md#node-dragon_n) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/dragon_n](../04_Dialogue_Database/gs_chimera.md#node-dragon_n) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/dragon_n](../04_Dialogue_Database/gs_chimera.md#node-dragon_n) 선택지 6 — 선택지 조건
+
+## gs_vote_goat
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_chimera/goat_y](../04_Dialogue_Database/gs_chimera.md#node-goat_y) 「(양배추를 내민다)」 (조건 꺼짐(`gs_vote_goat`) 그리고 꺼짐(`gs_no_goat`) 그리고 [소지품: cabbage]) · `data/dialogues/gs_chimera.json:17`
+- 바꿈: 대화 [gs_chimera/floor](../04_Dialogue_Database/gs_chimera.md#node-floor) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/floor](../04_Dialogue_Database/gs_chimera.md#node-floor) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/floor](../04_Dialogue_Database/gs_chimera.md#node-floor) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/floor](../04_Dialogue_Database/gs_chimera.md#node-floor) 선택지 6 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/again](../04_Dialogue_Database/gs_chimera.md#node-again) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/again](../04_Dialogue_Database/gs_chimera.md#node-again) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/again](../04_Dialogue_Database/gs_chimera.md#node-again) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/again](../04_Dialogue_Database/gs_chimera.md#node-again) 선택지 6 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/lion_y](../04_Dialogue_Database/gs_chimera.md#node-lion_y) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/lion_y](../04_Dialogue_Database/gs_chimera.md#node-lion_y) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/lion_y](../04_Dialogue_Database/gs_chimera.md#node-lion_y) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/lion_y](../04_Dialogue_Database/gs_chimera.md#node-lion_y) 선택지 6 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/lion_n](../04_Dialogue_Database/gs_chimera.md#node-lion_n) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/lion_n](../04_Dialogue_Database/gs_chimera.md#node-lion_n) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/lion_n](../04_Dialogue_Database/gs_chimera.md#node-lion_n) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/lion_n](../04_Dialogue_Database/gs_chimera.md#node-lion_n) 선택지 6 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/goat_y](../04_Dialogue_Database/gs_chimera.md#node-goat_y) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/goat_y](../04_Dialogue_Database/gs_chimera.md#node-goat_y) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/goat_y](../04_Dialogue_Database/gs_chimera.md#node-goat_y) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/goat_y](../04_Dialogue_Database/gs_chimera.md#node-goat_y) 선택지 6 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/goat_n](../04_Dialogue_Database/gs_chimera.md#node-goat_n) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/goat_n](../04_Dialogue_Database/gs_chimera.md#node-goat_n) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/goat_n](../04_Dialogue_Database/gs_chimera.md#node-goat_n) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/goat_n](../04_Dialogue_Database/gs_chimera.md#node-goat_n) 선택지 6 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/dragon_y](../04_Dialogue_Database/gs_chimera.md#node-dragon_y) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/dragon_y](../04_Dialogue_Database/gs_chimera.md#node-dragon_y) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/dragon_y](../04_Dialogue_Database/gs_chimera.md#node-dragon_y) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/dragon_y](../04_Dialogue_Database/gs_chimera.md#node-dragon_y) 선택지 6 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/dragon_n](../04_Dialogue_Database/gs_chimera.md#node-dragon_n) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/dragon_n](../04_Dialogue_Database/gs_chimera.md#node-dragon_n) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/dragon_n](../04_Dialogue_Database/gs_chimera.md#node-dragon_n) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/dragon_n](../04_Dialogue_Database/gs_chimera.md#node-dragon_n) 선택지 6 — 선택지 조건
+
+## gs_vote_lion
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_chimera/lion_y](../04_Dialogue_Database/gs_chimera.md#node-lion_y) 「폐하의 계단을 지나게 해 주신다면, 아래에 가서 그 위엄을 전하겠습니다.」 (조건 꺼짐(`gs_vote_lion`) 그리고 꺼짐(`gs_no_lion`); 공연(매력) DC 15 성공) · `data/dialogues/gs_chimera.json:14`
+- 바꿈: 대화 [gs_chimera/floor](../04_Dialogue_Database/gs_chimera.md#node-floor) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/floor](../04_Dialogue_Database/gs_chimera.md#node-floor) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/floor](../04_Dialogue_Database/gs_chimera.md#node-floor) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/floor](../04_Dialogue_Database/gs_chimera.md#node-floor) 선택지 6 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/again](../04_Dialogue_Database/gs_chimera.md#node-again) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/again](../04_Dialogue_Database/gs_chimera.md#node-again) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/again](../04_Dialogue_Database/gs_chimera.md#node-again) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/again](../04_Dialogue_Database/gs_chimera.md#node-again) 선택지 6 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/lion_y](../04_Dialogue_Database/gs_chimera.md#node-lion_y) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/lion_y](../04_Dialogue_Database/gs_chimera.md#node-lion_y) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/lion_y](../04_Dialogue_Database/gs_chimera.md#node-lion_y) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/lion_y](../04_Dialogue_Database/gs_chimera.md#node-lion_y) 선택지 6 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/lion_n](../04_Dialogue_Database/gs_chimera.md#node-lion_n) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/lion_n](../04_Dialogue_Database/gs_chimera.md#node-lion_n) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/lion_n](../04_Dialogue_Database/gs_chimera.md#node-lion_n) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/lion_n](../04_Dialogue_Database/gs_chimera.md#node-lion_n) 선택지 6 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/goat_y](../04_Dialogue_Database/gs_chimera.md#node-goat_y) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/goat_y](../04_Dialogue_Database/gs_chimera.md#node-goat_y) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/goat_y](../04_Dialogue_Database/gs_chimera.md#node-goat_y) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/goat_y](../04_Dialogue_Database/gs_chimera.md#node-goat_y) 선택지 6 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/goat_n](../04_Dialogue_Database/gs_chimera.md#node-goat_n) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/goat_n](../04_Dialogue_Database/gs_chimera.md#node-goat_n) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/goat_n](../04_Dialogue_Database/gs_chimera.md#node-goat_n) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/goat_n](../04_Dialogue_Database/gs_chimera.md#node-goat_n) 선택지 6 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/dragon_y](../04_Dialogue_Database/gs_chimera.md#node-dragon_y) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/dragon_y](../04_Dialogue_Database/gs_chimera.md#node-dragon_y) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/dragon_y](../04_Dialogue_Database/gs_chimera.md#node-dragon_y) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/dragon_y](../04_Dialogue_Database/gs_chimera.md#node-dragon_y) 선택지 6 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/dragon_n](../04_Dialogue_Database/gs_chimera.md#node-dragon_n) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gs_chimera/dragon_n](../04_Dialogue_Database/gs_chimera.md#node-dragon_n) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/dragon_n](../04_Dialogue_Database/gs_chimera.md#node-dragon_n) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [gs_chimera/dragon_n](../04_Dialogue_Database/gs_chimera.md#node-dragon_n) 선택지 6 — 선택지 조건(꺼져 있어야 함)
+
+## gs_wida_met
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_wida/greet](../04_Dialogue_Database/gs_wida.md#node-greet) · `data/dialogues/gs_wida.json:10`
+- 바꿈: 대화 [gs_wida](../04_Dialogue_Database/gs_wida.md) — 시작 노드 갈림(again)
+- 바꿈: 퀘스트 [마지막 단](../05_Quest_Database/sq_last_step.md) — 퀘스트 시작
+
+## gs_wida_paid
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gs_wida/got](../04_Dialogue_Database/gs_wida.md#node-got) 「줄을 되찾았어요.」 (조건 `gs_rope` 그리고 (`gs_nest_ok` 또는 `dead_gs_three`) 그리고 꺼짐(`gs_wida_paid`)) · `data/dialogues/gs_wida.json:19`
+- 바꿈: 대화 [gs_wida/again](../04_Dialogue_Database/gs_wida.md#node-again) 선택지 1 — 선택지 조건(꺼져 있어야 함)
 
 ## gw_brother_seen
 
@@ -410,7 +924,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 작은 발자국 `small_prints` (살펴보기 성공) · `data/maps/amber_fields.json:2351`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 작은 발자국 `small_prints` (살펴보기 성공) · `data/maps/amber_fields.json:3445`
 - 바꿈: 퀘스트 [회색귀의 옛 굴](../05_Quest_Database/sq_greyear_warren.md) — 퀘스트 시작
 
 ## gw_pup_has_your_name
@@ -464,18 +978,34 @@
 - 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 숨 쉬는 구멍 `vent_hole` (살펴보기 성공) · `data/maps/greyear_warren.json:490`
 - 바꾸는 것 없음
 
+## hada_met
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [hada_march/ledger](../04_Dialogue_Database/hada_march.md#node-ledger) · `data/dialogues/hada_march.json:10`
+- 켬: 대화 [hada_march/plain](../04_Dialogue_Database/hada_march.md#node-plain) · `data/dialogues/hada_march.json:11`
+- 바꿈: 대화 [hada_march](../04_Dialogue_Database/hada_march.md) — 시작 노드 갈림(again)
+
+## hada_seal
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [hada_march/seal](../04_Dialogue_Database/hada_march.md#node-seal) 「밀 이삭 셋을 묶은 도장, 본 적 있어요?」 (조건 꺼짐(`hada_seal`)) · `data/dialogues/hada_march.json:14`
+- 바꿈: 대화 [hada_march/again](../04_Dialogue_Database/hada_march.md#node-again) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [hada_march/others](../04_Dialogue_Database/hada_march.md#node-others) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+
 ## halda_fed
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, fight, king, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: 대화 [calledan_halda/fed](../04_Dialogue_Database/calledan_halda.md#node-fed) 「(가진 보급품을 나눈다)」 (조건 [소지품: supply_pack] 그리고 꺼짐(`halda_fed`)) · `data/dialogues/calledan_halda.json:46`
+- 켬: 대화 [calledan_halda/fed](../04_Dialogue_Database/calledan_halda.md#node-fed) 「(가진 보급품을 나눈다)」 (조건 [소지품: supply_pack] 그리고 꺼짐(`halda_fed`)) · `data/dialogues/calledan_halda.json:47`
 - 바꿈: 대화 [calledan_halda/greet](../04_Dialogue_Database/calledan_halda.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)
 
 ## halda_square
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, fight, king, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: 대화 [calledan_halda/square](../04_Dialogue_Database/calledan_halda.md#node-square) 「광장이 위험해질지도 몰라요. 사람들을 뒤로 물려 두세요.」 (조건 꺼짐(`halda_square`)) · `data/dialogues/calledan_halda.json:54`
+- 켬: 대화 [calledan_halda/square](../04_Dialogue_Database/calledan_halda.md#node-square) 「광장이 위험해질지도 몰라요. 사람들을 뒤로 물려 두세요.」 (조건 꺼짐(`halda_square`)) · `data/dialogues/calledan_halda.json:55`
 - 바꿈: 대화 [calledan_halda/greet](../04_Dialogue_Database/calledan_halda.md#node-greet) 선택지 4 — 선택지 조건(꺼져 있어야 함)
 
 ## has_dawn_shard
@@ -483,7 +1013,7 @@
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, king, leave, seat, solo, talk, x_rite, x_walk
 
 - 켬: 대화 [marok_camp/truce](../04_Dialogue_Database/marok_camp.md#node-truce) 「사이라가 그랬어요. 경계 안에서 당신을 찾으라고.」 (조건 `ashcloak_truce` 그리고 꺼짐(`ashcloak_allied`)) · `data/dialogues/marok_camp.json:52`
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 유리 흙 `fallen_sunshard` (살펴보기 성공) · `data/maps/amber_fields.json:2111`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 유리 흙 `fallen_sunshard` (살펴보기 성공) · `data/maps/amber_fields.json:3112`
 - 바꿈: 대화 [dream_garden_3](../04_Dialogue_Database/dream_garden_3.md) — 긴 휴식 장면 조건
 - 바꿈: 대화 [torvan_rine/greet](../04_Dialogue_Database/torvan_rine.md#node-greet) 선택지 2 — 선택지 조건
 - 바꿈: 대화 [torvan_rine_alone/greet](../04_Dialogue_Database/torvan_rine_alone.md#node-greet) 선택지 1 — 선택지 조건
@@ -495,23 +1025,23 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 지름길 `106.0,72.0-120.0,52.0` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/house_of_evening.json:2741`
+- 켬: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 지름길 `106.0,72.0-120.0,52.0` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/house_of_evening.json:3043`
 - 바꿈: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 지름길 `106.0,72.0-120.0,52.0` — 지름길 열림
 
 ## he_laundry_lift
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 지름길 `120.0,99.0-112.0,129.0` (빗장·밧줄을 풂(b쪽 끝에서)) · `data/maps/house_of_evening.json:2752`
+- 켬: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 지름길 `120.0,99.0-112.0,129.0` (빗장·밧줄을 풂(b쪽 끝에서)) · `data/maps/house_of_evening.json:3055`
 - 바꿈: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 지름길 `120.0,99.0-112.0,129.0` — 지름길 열림
 
 ## heard_ashbrook_healer
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: 대화 [dying_merchant/wound](../04_Dialogue_Database/dying_merchant.md#node-wound) 「정신 차려요. 손 치워 봐요, 상처 좀 볼게요.」 · `data/dialogues/dying_merchant.json:122`
-- 켬: 대화 [dying_merchant/mark](../04_Dialogue_Database/dying_merchant.md#node-mark) 「이거 뭐예요? 우리 손등에 있는 거.」 · `data/dialogues/dying_merchant.json:144`
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 마차에 꽂힌 쪽지 `hamon_note` (살펴보기 성공) · `data/maps/ashbrook_vale.json:986`
+- 켬: 대화 [dying_merchant/wound](../04_Dialogue_Database/dying_merchant.md#node-wound) 「정신 차려요. 손 치워 봐요, 상처 좀 볼게요.」 · `data/dialogues/dying_merchant.json:126`
+- 켬: 대화 [dying_merchant/mark](../04_Dialogue_Database/dying_merchant.md#node-mark) 「이거 뭐예요? 우리 손등에 있는 거.」 · `data/dialogues/dying_merchant.json:148`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 마차에 꽂힌 쪽지 `hamon_note` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1768`
 - 바꿈: 퀘스트 [반해 낙인](../05_Quest_Database/mq_halfsun.md) — 퀘스트 단계 healer_hint
 - 바꿈: 퀘스트 [잿개울의 치유사](../05_Quest_Database/mq_healer.md) — 퀘스트 시작
 - 바꿈: 퀘스트 [잿개울의 치유사](../05_Quest_Database/mq_healer.md) — 퀘스트 단계 go
@@ -603,7 +1133,7 @@
 - 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [황혼 사냥개](../03_NPC_Database/rr_hound_late_0.md)(`rr_hound_late_0`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 황혼 사냥개(`rr_hound_late_1`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 황혼 사냥개(`rr_hound_late_2`) — 인물·적 등장 조건(꺼져 있어야 함)
-- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이 담](../03_NPC_Database/serei.md)(`block_serei`) — 인물·적 등장 조건
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`block_serei`) — 인물·적 등장 조건
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [저녁의 집 수사](../03_NPC_Database/_groups.md#calledanblock_priest_0)(`block_priest_0`) — 인물·적 등장 조건
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [저녁의 집 수사](../03_NPC_Database/_groups.md#calledanblock_priest_0)(`block_priest_1`) — 인물·적 등장 조건
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [황혼 물든 마법사](../03_NPC_Database/_groups.md#calledanblock_mage_0)(`block_mage_0`) — 인물·적 등장 조건(꺼져 있어야 함)
@@ -641,9 +1171,9 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: x_erase, x_walk
 
-- 켬: 대화 [calledan_house_asks/wake](../04_Dialogue_Database/calledan_house_asks.md#node-wake) 「해가 지면 등을 꺼요. 그 전에 물을 데우고 담요를 개 둬요.」 · `data/dialogues/calledan_house_asks.json:43`
-- 켬: 대화 [calledan_house_asks/wait](../04_Dialogue_Database/calledan_house_asks.md#node-wait) 「건드리지 말고 그대로 둬요. 우리가 내려올 때까지.」 · `data/dialogues/calledan_house_asks.json:44`
-- 켬: 대화 [calledan_house_asks/free](../04_Dialogue_Database/calledan_house_asks.md#node-free) 「여긴 우리 집이 아니에요. 당신들이 정해요.」 · `data/dialogues/calledan_house_asks.json:52`
+- 켬: 대화 [calledan_house_asks/wake](../04_Dialogue_Database/calledan_house_asks.md#node-wake) 「해가 지면 등을 꺼요. 그 전에 물을 데우고 담요를 개 둬요.」 · `data/dialogues/calledan_house_asks.json:45`
+- 켬: 대화 [calledan_house_asks/wait](../04_Dialogue_Database/calledan_house_asks.md#node-wait) 「건드리지 말고 그대로 둬요. 우리가 내려올 때까지.」 · `data/dialogues/calledan_house_asks.json:46`
+- 켬: 대화 [calledan_house_asks/free](../04_Dialogue_Database/calledan_house_asks.md#node-free) 「여긴 우리 집이 아니에요. 당신들이 정해요.」 · `data/dialogues/calledan_house_asks.json:54`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [젊은 수사](../03_NPC_Database/calledan__house_asks.md)(`house_asks`) — 인물·적 등장 조건(꺼져 있어야 함)
 
 ## house_protected
@@ -656,7 +1186,7 @@
 - 바꿈: 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 5 — 선택지 조건
 - 바꿈: 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2 — 선택지 조건(꺼져 있어야 함)
-- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이 담](../03_NPC_Database/serei.md)(`serei_square`) — 인물·적 등장 조건
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_square`) — 인물·적 등장 조건
 - 바꿈: 퀘스트 [저녁의 집](../05_Quest_Database/mq_house_of_evening.md) — 퀘스트 단계 protected (완료)
 - 바꿈: 에필로그 `regions/house_grows` — 에필로그 장면
 - 바꿈: 종 `bell_3` — 종이 울리는 조건
@@ -667,7 +1197,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: x_erase, x_rite, x_walk
 
-- 켬: 대화 [house_doubter/wrong](../04_Dialogue_Database/house_doubter.md#node-wrong) 「손을 떠네요. 무슨 일 있었어요?」 · `data/dialogues/house_doubter.json:80`
+- 켬: 대화 [house_doubter/wrong](../04_Dialogue_Database/house_doubter.md#node-wrong) 「손을 떠네요. 무슨 일 있었어요?」 · `data/dialogues/house_doubter.json:81`
 - 바꿈: 대화 [house_waiting/greet](../04_Dialogue_Database/house_waiting.md#node-greet) 선택지 3 — 선택지 조건
 
 ## house_seized
@@ -678,10 +1208,10 @@
 - 켬: 대화 [abbess_serei/seize_fight](../04_Dialogue_Database/abbess_serei.md#node-seize_fight) 「이제 이 집은 우리 거야. 수사들부터 물려.」 (위협(매력) DC 18 실패; 그 인물(대화 상대)이 쓰러지거나 물러나면) · `data/dialogues/abbess_serei.json:57`
 - 바꿈: 대화 [abbess_serei](../04_Dialogue_Database/abbess_serei.md) — 시작 노드 갈림(after)
 - 바꿈: 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 6 — 선택지 조건
-- 바꿈: 대화 [camp_torvan_act2/greet](../04_Dialogue_Database/camp_torvan_act2.md#node-greet) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [camp_torvan_act2/greet](../04_Dialogue_Database/camp_torvan_act2.md#node-greet) 선택지 5 — 선택지 조건
 - 바꿈: 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2 — 선택지 조건(꺼져 있어야 함)
-- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이 담](../03_NPC_Database/serei.md)(`serei_square`) — 인물·적 등장 조건
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_square`) — 인물·적 등장 조건
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [젊은 수사](../03_NPC_Database/calledan__house_asks.md)(`house_asks`) — 인물·적 등장 조건
 - 바꿈: 퀘스트 [저녁의 집](../05_Quest_Database/mq_house_of_evening.md) — 퀘스트 단계 seized (완료)
 - 바꿈: 종 `bell_3` — 종이 울리는 조건
@@ -692,15 +1222,15 @@
 
 이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [calledan_house_asks/wait](../04_Dialogue_Database/calledan_house_asks.md#node-wait) 「건드리지 말고 그대로 둬요. 우리가 내려올 때까지.」 · `data/dialogues/calledan_house_asks.json:44`
+- 켬: 대화 [calledan_house_asks/wait](../04_Dialogue_Database/calledan_house_asks.md#node-wait) 「건드리지 말고 그대로 둬요. 우리가 내려올 때까지.」 · `data/dialogues/calledan_house_asks.json:46`
 - 바꾸는 것 없음
 
 ## house_told_wake
 
 이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: x_erase, x_walk
 
-- 켬: 대화 [calledan_house_asks/wake](../04_Dialogue_Database/calledan_house_asks.md#node-wake) 「해가 지면 등을 꺼요. 그 전에 물을 데우고 담요를 개 둬요.」 · `data/dialogues/calledan_house_asks.json:43`
-- 켬: 대화 [calledan_house_asks/free](../04_Dialogue_Database/calledan_house_asks.md#node-free) 「여긴 우리 집이 아니에요. 당신들이 정해요.」 · `data/dialogues/calledan_house_asks.json:56`
+- 켬: 대화 [calledan_house_asks/wake](../04_Dialogue_Database/calledan_house_asks.md#node-wake) 「해가 지면 등을 꺼요. 그 전에 물을 데우고 담요를 개 둬요.」 · `data/dialogues/calledan_house_asks.json:45`
+- 켬: 대화 [calledan_house_asks/free](../04_Dialogue_Database/calledan_house_asks.md#node-free) 「여긴 우리 집이 아니에요. 당신들이 정해요.」 · `data/dialogues/calledan_house_asks.json:58`
 - 바꾸는 것 없음
 
 ## house_truth_seen
@@ -722,12 +1252,63 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: x_erase, x_rite, x_walk
 
-- 켬: 대화 [house_doubter/helps](../04_Dialogue_Database/house_doubter.md#node-helps) 「봤다고 말한 사람은 당신 하나예요. 하나면 충분해요.」 (설득(매력) DC 13 성공) · `data/dialogues/house_doubter.json:128`
+- 켬: 대화 [house_doubter/helps](../04_Dialogue_Database/house_doubter.md#node-helps) 「봤다고 말한 사람은 당신 하나예요. 하나면 충분해요.」 (설득(매력) DC 13 성공) · `data/dialogues/house_doubter.json:132`
 - 바꿈: 대화 [house_doubter](../04_Dialogue_Database/house_doubter.md) — 시작 노드 갈림(after)
-- 바꿈: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [경비 수사](../03_NPC_Database/_groups.md#house_of_eveningcloister_warden_0)(`cloister_warden_0`) — 인물·적 등장 조건(꺼져 있어야 함)
-- 바꿈: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [경비 수사](../03_NPC_Database/_groups.md#house_of_eveningcloister_warden_0)(`cloister_warden_1`) — 인물·적 등장 조건(꺼져 있어야 함)
-- 바꿈: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [경비 수사](../03_NPC_Database/_groups.md#house_of_eveningcloister_warden_0)(`praying_warden_0`) — 인물·적 등장 조건
-- 바꿈: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [경비 수사](../03_NPC_Database/_groups.md#house_of_eveningcloister_warden_0)(`praying_warden_1`) — 인물·적 등장 조건
+- 바꿈: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [경비 수사](../03_NPC_Database/house_of_evening__cloister_warden_0.md)(`cloister_warden_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [경비 수사](../03_NPC_Database/house_of_evening__cloister_warden_1.md)(`cloister_warden_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [경비 수사](../03_NPC_Database/house_of_evening__praying_warden_0.md)(`praying_warden_0`) — 인물·적 등장 조건
+- 바꿈: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [경비 수사](../03_NPC_Database/house_of_evening__praying_warden_1.md)(`praying_warden_1`) — 인물·적 등장 조건
+
+## hp_asked
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [hp_dorrin/promise](../04_Dialogue_Database/hp_dorrin.md#node-promise) 「자루를 찾아올게요.」 · `data/dialogues/hp_dorrin.json:13`
+- 바꿈: 대화 [hp_dorrin](../04_Dialogue_Database/hp_dorrin.md) — 시작 노드 갈림(wait)
+- 바꿈: 퀘스트 [늦은 편지](../05_Quest_Database/sq_late_mail.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [늦은 편지](../05_Quest_Database/sq_late_mail.md) — 퀘스트 단계 bag
+
+## hp_bag
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [고갯길](../02_World_and_Maps/high_pass.md) 살펴보기 찢어진 우편 자루 `mail_bag` (살펴보기 성공) · `data/maps/high_pass.json:99`
+- 켬: [고갯길](../02_World_and_Maps/high_pass.md) 살펴보기 찢어진 우편 자루 `mail_bag` (살펴보기 실패) · `data/maps/high_pass.json:99`
+- 바꿈: 대화 [hp_dorrin](../04_Dialogue_Database/hp_dorrin.md) — 시작 노드 갈림(found)
+- 바꿈: 대화 [hp_dorrin](../04_Dialogue_Database/hp_dorrin.md) — 시작 노드 갈림(wait)(꺼져 있어야 함)
+- 바꿈: 퀘스트 [늦은 편지](../05_Quest_Database/sq_late_mail.md) — 퀘스트 단계 got
+
+## hp_bag_back
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [hp_dorrin/shelve](../04_Dialogue_Database/hp_dorrin.md#node-shelve) 「계속 쌓아 둬요. 찾으러 올 거예요.」 · `data/dialogues/hp_dorrin.json:18`
+- 켬: 대화 [hp_dorrin/send](../04_Dialogue_Database/hp_dorrin.md#node-send) 「돌려보내요. 부친 사람들도 알아야죠.」 · `data/dialogues/hp_dorrin.json:19`
+- 바꿈: 대화 [hp_dorrin](../04_Dialogue_Database/hp_dorrin.md) — 시작 노드 갈림(found)(꺼져 있어야 함)
+- 바꿈: 퀘스트 [늦은 편지](../05_Quest_Database/sq_late_mail.md) — 퀘스트 단계 lost (실패)(꺼져 있어야 함)
+
+## hp_kept
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [hp_dorrin/shelve](../04_Dialogue_Database/hp_dorrin.md#node-shelve) 「계속 쌓아 둬요. 찾으러 올 거예요.」 · `data/dialogues/hp_dorrin.json:18`
+- 바꿈: 대화 [hp_dorrin](../04_Dialogue_Database/hp_dorrin.md) — 시작 노드 갈림(kept)
+- 바꿈: 퀘스트 [늦은 편지](../05_Quest_Database/sq_late_mail.md) — 퀘스트 단계 done (완료)
+
+## hp_met
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [hp_dorrin/greet](../04_Dialogue_Database/hp_dorrin.md#node-greet) · `data/dialogues/hp_dorrin.json:10`
+- 바꾸는 것 없음
+
+## hp_sent
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [hp_dorrin/send](../04_Dialogue_Database/hp_dorrin.md#node-send) 「돌려보내요. 부친 사람들도 알아야죠.」 · `data/dialogues/hp_dorrin.json:19`
+- 바꿈: 대화 [hp_dorrin](../04_Dialogue_Database/hp_dorrin.md) — 시작 노드 갈림(sent)
+- 바꿈: 퀘스트 [늦은 편지](../05_Quest_Database/sq_late_mail.md) — 퀘스트 단계 sent (완료)
 
 ## ida_knows
 
@@ -756,7 +1337,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [iren_last/begged](../04_Dialogue_Database/iren_last.md#node-begged) 「해는 내가 잡아요. 말해 봐요. 살고 싶어요?」 (조건 `act3_claimed_seat`) · `data/dialogues/iren_last.json:123`
+- 켬: 대화 [iren_last/begged](../04_Dialogue_Database/iren_last.md#node-begged) 「해는 내가 잡아요. 말해 봐요. 살고 싶어요?」 (조건 `act3_claimed_seat`) · `data/dialogues/iren_last.json:130`
 - 바꿈: 퀘스트 [멈춘 숨](../05_Quest_Database/cq_iren.md) — 퀘스트 단계 begged (완료)
 - 바꿈: 에필로그 `iren/iren_4` — 에필로그 장면
 - 바꿈: 에필로그 `iren/iren_5` — 에필로그 장면
@@ -765,11 +1346,12 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: leave
 
-- 켬: 대화 [iren_last/end](../04_Dialogue_Database/iren_last.md#node-end) 「별을 보고 싶다고 했잖아요. 밤이 와야 떠요.」 (설득(매력) DC 18 성공) · `data/dialogues/iren_last.json:109`
+- 켬: 대화 [iren_last/end](../04_Dialogue_Database/iren_last.md#node-end) 「별을 보고 싶다고 했잖아요. 밤이 와야 떠요.」 (설득(매력) DC 18 성공) · `data/dialogues/iren_last.json:116`
 - 바꿈: 퀘스트 [멈춘 숨](../05_Quest_Database/cq_iren.md) — 퀘스트 단계 end (완료)
 - 바꿈: 에필로그 `iren/iren_6_haskin` — 에필로그 장면
 - 바꿈: 에필로그 `iren/iren_6` — 에필로그 장면
 - 바꿈: 에필로그 `iren/iren_7` — 에필로그 장면
+- 바꿈: 에필로그 `love_iren/love_iren_sun` — 에필로그 장면
 
 ## iren_convoy_complete
 
@@ -787,8 +1369,10 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [iren_hospice/faith](../04_Dialogue_Database/iren_hospice.md#node-faith) 「믿음을 지켜요, 이렌.」 · `data/dialogues/iren_hospice.json:140`
-- 바꿈: 대화 [camp_iren_act2/greet](../04_Dialogue_Database/camp_iren_act2.md#node-greet) 선택지 3 — 선택지 조건
+- 켬: 대화 [iren_hospice/faith](../04_Dialogue_Database/iren_hospice.md#node-faith) 「믿음을 지켜요, 이렌.」 · `data/dialogues/iren_hospice.json:156`
+- 바꿈: 대화 [bond_iren_3](../04_Dialogue_Database/bond_iren_3.md) — 긴 휴식 장면 조건
+- 바꿈: 대화 [bond_iren_3](../04_Dialogue_Database/bond_iren_3.md) — 캠프 대화 조건
+- 바꿈: 대화 [camp_iren_act2/greet](../04_Dialogue_Database/camp_iren_act2.md#node-greet) 선택지 4 — 선택지 조건
 - 바꿈: 대화 [iren_hospice](../04_Dialogue_Database/iren_hospice.md) — 시작 노드 갈림(after_faith)
 - 바꿈: 퀘스트 [멈춘 숨](../05_Quest_Database/cq_iren.md) — 퀘스트 단계 faith
 
@@ -796,21 +1380,21 @@
 
 이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: fight, x_erase
 
-- 켬: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren_guard`) (조건 꺼짐(`iren_recruited`) 그리고 꺼짐(`iren_withdrew`); `iren_guard` 물러남(HP 15%)) · `data/maps/house_of_evening.json:445`
+- 켬: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren_guard`) (조건 꺼짐(`iren_recruited`) 그리고 꺼짐(`iren_withdrew`); `iren_guard` 물러남(HP 15%)) · `data/maps/house_of_evening.json:570`
 - 바꾸는 것 없음
 
 ## iren_fled_tithe
 
 이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) (조건 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`); `iren` 물러남(HP 15%)) · `data/maps/vartan_march.json:405`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) (조건 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`); `iren` 물러남(HP 15%)) · `data/maps/vartan_march.json:749`
 - 바꾸는 것 없음
 
 ## iren_fought_last
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: dead
 
-- 켬: 대화 [iren_last/fight](../04_Dialogue_Database/iren_last.md#node-fight) 「별을 보고 싶다고 했잖아요. 밤이 와야 떠요.」 (설득(매력) DC 18 실패) · `data/dialogues/iren_last.json:151`
+- 켬: 대화 [iren_last/fight](../04_Dialogue_Database/iren_last.md#node-fight) 「별을 보고 싶다고 했잖아요. 밤이 와야 떠요.」 (설득(매력) DC 18 실패) · `data/dialogues/iren_last.json:158`
 - 바꿈: [해시계탑](../02_World_and_Maps/gnomon.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren_foe`) — 인물·적 등장 조건
 - 바꿈: 퀘스트 [멈춘 숨](../05_Quest_Database/cq_iren.md) — 퀘스트 단계 fought
 - 바꿈: 에필로그 `iren/iren_8` — 에필로그 장면
@@ -819,8 +1403,10 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [iren_hospice/freed](../04_Dialogue_Database/iren_hospice.md#node-freed) 「깨워요. 당신이 앞장서요.」 · `data/dialogues/iren_hospice.json:172`
-- 바꿈: 대화 [camp_iren_act2/greet](../04_Dialogue_Database/camp_iren_act2.md#node-greet) 선택지 2 — 선택지 조건
+- 켬: 대화 [iren_hospice/freed](../04_Dialogue_Database/iren_hospice.md#node-freed) 「깨워요. 당신이 앞장서요.」 · `data/dialogues/iren_hospice.json:188`
+- 바꿈: 대화 [bond_iren_3](../04_Dialogue_Database/bond_iren_3.md) — 긴 휴식 장면 조건
+- 바꿈: 대화 [bond_iren_3](../04_Dialogue_Database/bond_iren_3.md) — 캠프 대화 조건
+- 바꿈: 대화 [camp_iren_act2/greet](../04_Dialogue_Database/camp_iren_act2.md#node-greet) 선택지 3 — 선택지 조건
 - 바꿈: 대화 [iren_hospice](../04_Dialogue_Database/iren_hospice.md) — 시작 노드 갈림(after_turned)
 - 바꿈: 퀘스트 [멈춘 숨](../05_Quest_Database/cq_iren.md) — 퀘스트 단계 freed
 - 바꿈: 에필로그 `iren` — 에필로그 묶음 iren
@@ -830,9 +1416,17 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [iren_last/king](../04_Dialogue_Database/iren_last.md#node-king) 「우리도 왕의 편이에요. 왕의 곁에 서요.」 (조건 `act3_sided_with_vesperon`) · `data/dialogues/iren_last.json:137`
+- 켬: 대화 [iren_last/king](../04_Dialogue_Database/iren_last.md#node-king) 「우리도 왕의 편이에요. 왕의 곁에 서요.」 (조건 `act3_sided_with_vesperon`) · `data/dialogues/iren_last.json:144`
 - 바꿈: 퀘스트 [멈춘 숨](../05_Quest_Database/cq_iren.md) — 퀘스트 단계 king (완료)
 - 바꿈: 에필로그 `iren/iren_3` — 에필로그 장면
+- 바꿈: 에필로그 `love_iren` — 에필로그 묶음 love_iren(꺼져 있어야 함)
+
+## iren_left
+
+이야기 깃발 · **읽지만 켜는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켜는 곳 없음
+- 바꿈: 에필로그 `love_iren` — 에필로그 묶음 love_iren(꺼져 있어야 함)
 
 ## iren_let_one_go
 
@@ -840,7 +1434,7 @@
 
 - 켬: 대화 [iren_convoy/let_go](../04_Dialogue_Database/iren_convoy.md#node-let_go) 「풀어 줘요. 손녀 보고 싶다잖아요.」 · `data/dialogues/iren_convoy.json:19`
 - 바꿈: 대화 [abbess_serei/given_line](../04_Dialogue_Database/abbess_serei.md#node-given_line) — 조건부 대사
-- 바꿈: 대화 [camp_iren_act1/greet](../04_Dialogue_Database/camp_iren_act1.md#node-greet) 선택지 3 — 선택지 조건
+- 바꿈: 대화 [camp_iren_act1/greet](../04_Dialogue_Database/camp_iren_act1.md#node-greet) 선택지 4 — 선택지 조건
 - 바꿈: 대화 [iren_convoy](../04_Dialogue_Database/iren_convoy.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 바꿈: 대화 [iren_hospice/truth](../04_Dialogue_Database/iren_hospice.md#node-truth) 선택지 3 — 선택지 조건
 - 바꿈: 대화 [iren_last/greet](../04_Dialogue_Database/iren_last.md#node-greet) 선택지 3 — 선택지 조건
@@ -853,17 +1447,18 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: leave
 
-- 켬: 대화 [spare_anchor/iren](../04_Dialogue_Database/spare_anchor.md#node-iren) 「[이렌] 이렌. 저 빛 속에 서 줘요.」 (조건 [동행: iren]) · `data/dialogues/spare_anchor.json:64`
+- 켬: 대화 [spare_anchor/iren](../04_Dialogue_Database/spare_anchor.md#node-iren) 「[이렌] 이렌. 저 빛 속에 서 줘요.」 (조건 [동행: iren]) · `data/dialogues/spare_anchor.json:69`
 - 바꿈: 퀘스트 [멈춘 숨](../05_Quest_Database/cq_iren.md) — 퀘스트 단계 anchor
 - 바꿈: 퀘스트 [멈춘 숨](../05_Quest_Database/cq_iren.md) — 퀘스트 단계 end_iren_made_anchor (완료)
 - 바꿈: 에필로그 `iren/iren_1` — 에필로그 장면
 - 바꿈: 에필로그 `iren/iren_2` — 에필로그 장면
+- 바꿈: 에필로그 `love_iren` — 에필로그 묶음 love_iren(꺼져 있어야 함)
 
 ## iren_mentioned_stars
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: dead, leave
 
-- 켬: 대화 [camp_iren_act1/stars](../04_Dialogue_Database/camp_iren_act1.md#node-stars) 「고향 별은 어떤 곳이에요?」 · `data/dialogues/camp_iren_act1.json:90`
+- 켬: 대화 [camp_iren_act1/stars](../04_Dialogue_Database/camp_iren_act1.md#node-stars) 「고향 별은 어떤 곳이에요?」 · `data/dialogues/camp_iren_act1.json:12`
 - 바꿈: 퀘스트 [멈춘 숨](../05_Quest_Database/cq_iren.md) — 퀘스트 단계 stars
 
 ## iren_met
@@ -881,6 +1476,8 @@
 
 - 켬: 대화 [recruit_iren_camp/join](../04_Dialogue_Database/recruit_iren_camp.md#node-join) 「그래요. 같이 가요.」 · `data/dialogues/recruit_iren_camp.json:35`
 - 바꿈: 대화 [abbess_serei/greet](../04_Dialogue_Database/abbess_serei.md#node-greet) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [bond_iren_2](../04_Dialogue_Database/bond_iren_2.md) — 긴 휴식 장면 조건
+- 바꿈: 대화 [bond_iren_2](../04_Dialogue_Database/bond_iren_2.md) — 캠프 대화 조건
 - 바꿈: 대화 [iren_hospice](../04_Dialogue_Database/iren_hospice.md) — 구역 진입 대화 조건
 - 바꿈: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren_guard`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건(꺼져 있어야 함)
@@ -906,13 +1503,24 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, king, leave, seat, solo, talk, x_rite, x_walk
 
-- 켬: 대화 [iren_hospice/turned](../04_Dialogue_Database/iren_hospice.md#node-turned) 「이건 자비가 아니라 저장고예요.」 (설득(매력) DC 16 성공) · `data/dialogues/iren_hospice.json:154`
-- 바꿈: 대화 [camp_iren_act2/greet](../04_Dialogue_Database/camp_iren_act2.md#node-greet) 선택지 1 — 선택지 조건
+- 켬: 대화 [iren_hospice/turned](../04_Dialogue_Database/iren_hospice.md#node-turned) 「이건 자비가 아니라 저장고예요.」 (설득(매력) DC 16 성공) · `data/dialogues/iren_hospice.json:170`
+- 바꿈: 대화 [bond_iren_3](../04_Dialogue_Database/bond_iren_3.md) — 긴 휴식 장면 조건
+- 바꿈: 대화 [bond_iren_3](../04_Dialogue_Database/bond_iren_3.md) — 캠프 대화 조건
+- 바꿈: 대화 [camp_iren_act2/greet](../04_Dialogue_Database/camp_iren_act2.md#node-greet) 선택지 2 — 선택지 조건
 - 바꿈: 대화 [iren_hospice](../04_Dialogue_Database/iren_hospice.md) — 시작 노드 갈림(after_turned)
 - 바꿈: 대화 [iren_last/greet](../04_Dialogue_Database/iren_last.md#node-greet) 선택지 2 — 선택지 조건
 - 바꿈: 퀘스트 [멈춘 숨](../05_Quest_Database/cq_iren.md) — 퀘스트 단계 turned
 - 바꿈: 에필로그 `iren` — 에필로그 묶음 iren
 - 바꿈: 에필로그 `iren/iren_9` — 에필로그 장면
+
+## iren_walked_out
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [favor_iren/last_0](../04_Dialogue_Database/favor_iren.md#node-last_0) 「밤이 오면, 별을 봐요.」 · `data/dialogues/favor_iren.json:201`
+- 켬: 대화 [favor_iren/last_1](../04_Dialogue_Database/favor_iren.md#node-last_1) 「(천을 돌려준다)」 · `data/dialogues/favor_iren.json:219`
+- 바꿈: 에필로그 `iren/iren_walked` — 에필로그 장면
+- 바꿈: 에필로그 `love_iren` — 에필로그 묶음 love_iren(꺼져 있어야 함)
 
 ## iren_weighed
 
@@ -940,7 +1548,7 @@
 - 바꿈: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren_guard`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건
 - 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건(꺼져 있어야 함)
-- 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [저녁의 집 수사](../03_NPC_Database/_groups.md#vartan_marchtithe_monk_0)(`tithe_monk_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [저녁의 집 수사](../03_NPC_Database/vartan_march__tithe_monk_0.md)(`tithe_monk_0`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: 퀘스트 [멈춘 숨](../05_Quest_Database/cq_iren.md) — 퀘스트 시작
 - 바꿈: 퀘스트 [멈춘 숨](../05_Quest_Database/cq_iren.md) — 퀘스트 단계 withdrew
 
@@ -973,7 +1581,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
-- 켬: 대화 [isern_letter/chose](../04_Dialogue_Database/isern_letter.md#node-chose) 「당신이 당신한테 쓴 편지예요. 당신이 정해요.」 (통찰(지혜) DC 15 성공) · `data/dialogues/isern_letter.json:87`
+- 켬: 대화 [isern_letter/chose](../04_Dialogue_Database/isern_letter.md#node-chose) 「당신이 당신한테 쓴 편지예요. 당신이 정해요.」 (통찰(지혜) DC 15 성공) · `data/dialogues/isern_letter.json:95`
 - 바꿈: 퀘스트 [부치지 못한 편지](../05_Quest_Database/cq_isern.md) — 퀘스트 단계 chose
 
 ## isern_corrected
@@ -981,7 +1589,7 @@
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
 - 켬: 대화 [recruit_isern/impressed](../04_Dialogue_Database/recruit_isern.md#node-impressed) 「그 셋째 줄, 경고문이 아니라 순찰 기록이에요.」 (조건 꺼짐(`isern_corrected`); 역사(지능) DC 14 성공) · `data/dialogues/recruit_isern.json:42`
-- 바꿈: 대화 [camp_isern_act1/greet](../04_Dialogue_Database/camp_isern_act1.md#node-greet) 선택지 3 — 선택지 조건
+- 바꿈: 대화 [camp_isern_act1/greet](../04_Dialogue_Database/camp_isern_act1.md#node-greet) 선택지 4 — 선택지 조건
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 8 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [recruit_isern/talk](../04_Dialogue_Database/recruit_isern.md#node-talk) 선택지 8 — 선택지 조건(꺼져 있어야 함)
 
@@ -989,10 +1597,11 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: leave
 
-- 켬: 대화 [isern_maren/fled](../04_Dialogue_Database/isern_maren.md#node-fled) 「계산은 두고, 마렌을 데리고 가요.」 (조건 [동행: isern]) · `data/dialogues/isern_maren.json:211`
+- 켬: 대화 [isern_maren/fled](../04_Dialogue_Database/isern_maren.md#node-fled) 「계산은 두고, 마렌을 데리고 가요.」 (조건 [동행: isern]) · `data/dialogues/isern_maren.json:223`
 - 바꿈: 대화 [isern_maren](../04_Dialogue_Database/isern_maren.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 바꿈: 퀘스트 [부치지 못한 편지](../05_Quest_Database/cq_isern.md) — 퀘스트 단계 fled (완료)
 - 바꿈: 에필로그 `isern/isern_8` — 에필로그 장면
+- 바꿈: 에필로그 `love_isern` — 에필로그 묶음 love_isern(꺼져 있어야 함)
 
 ## isern_flinched
 
@@ -1047,11 +1656,12 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: x_rite
 
-- 켬: 대화 [isern_maren/reversed](../04_Dialogue_Database/isern_maren.md#node-reversed) 「계산을 뒤집어요, 이세른.」 (조건 [동행: isern] 그리고 `isern_memory_restored`) · `data/dialogues/isern_maren.json:169`
+- 켬: 대화 [isern_maren/reversed](../04_Dialogue_Database/isern_maren.md#node-reversed) 「계산을 뒤집어요, 이세른.」 (조건 [동행: isern] 그리고 `isern_memory_restored`) · `data/dialogues/isern_maren.json:181`
 - 바꿈: 퀘스트 [부치지 못한 편지](../05_Quest_Database/cq_isern.md) — 퀘스트 단계 holds
 - 바꿈: 에필로그 `isern/isern_3` — 에필로그 장면
 - 바꿈: 에필로그 `isern/isern_4` — 에필로그 장면
 - 바꿈: 에필로그 `isern/isern_5` — 에필로그 장면
+- 바꿈: 에필로그 `love_isern` — 에필로그 묶음 love_isern(꺼져 있어야 함)
 
 ## isern_knows_script
 
@@ -1066,18 +1676,21 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: leave
 
-- 켬: 대화 [camp_isern_act2/accuse](../04_Dialogue_Database/camp_isern_act2.md#node-accuse) 「당신도 공범이에요. 아침이 되면 모두에게 말하겠어요.」 (조건 `isern_memory_restored`) · `data/dialogues/camp_isern_act2.json:155`
+- 켬: 대화 [camp_isern_act2/accuse](../04_Dialogue_Database/camp_isern_act2.md#node-accuse) 「당신도 공범이에요. 아침이 되면 모두에게 말하겠어요.」 (조건 `isern_memory_restored`) · `data/dialogues/camp_isern_act2.json:15`
 - 바꿈: 대화 [isern_maren/greet](../04_Dialogue_Database/isern_maren.md#node-greet) 선택지 2 — 선택지 조건
 - 바꿈: 대화 [isern_maren/greet](../04_Dialogue_Database/isern_maren.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 퀘스트 [부치지 못한 편지](../05_Quest_Database/cq_isern.md) — 퀘스트 단계 isern_left
 - 바꿈: 퀘스트 [부치지 못한 편지](../05_Quest_Database/cq_isern.md) — 퀘스트 단계 end_isern_left (완료)
+- 바꿈: 에필로그 `love_isern` — 에필로그 묶음 love_isern(꺼져 있어야 함)
 
 ## isern_letter_burned
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [isern_letter/burned](../04_Dialogue_Database/isern_letter.md#node-burned) 「태워요. 지금의 당신으로 충분해요.」 · `data/dialogues/isern_letter.json:115`
-- 바꿈: 대화 [camp_isern_act2/greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) 선택지 2 — 선택지 조건
+- 켬: 대화 [isern_letter/burned](../04_Dialogue_Database/isern_letter.md#node-burned) 「태워요. 지금의 당신으로 충분해요.」 · `data/dialogues/isern_letter.json:123`
+- 바꿈: 대화 [bond_isern_3](../04_Dialogue_Database/bond_isern_3.md) — 긴 휴식 장면 조건
+- 바꿈: 대화 [bond_isern_3](../04_Dialogue_Database/bond_isern_3.md) — 캠프 대화 조건
+- 바꿈: 대화 [camp_isern_act2/greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) 선택지 3 — 선택지 조건
 - 바꿈: 대화 [isern_letter](../04_Dialogue_Database/isern_letter.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 바꿈: 대화 [isern_maren/isern](../04_Dialogue_Database/isern_maren.md#node-isern) 선택지 2 — 선택지 조건
 - 바꿈: 퀘스트 [부치지 못한 편지](../05_Quest_Database/cq_isern.md) — 퀘스트 단계 burned
@@ -1096,7 +1709,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 다리 옆 빨랫돌 `isern_line_c` (살펴보기 성공) · `data/maps/ashbrook_vale.json:993`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 다리 옆 빨랫돌 `isern_line_c` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1882`
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 3 — 선택지 조건
 - 바꿈: 대화 [recruit_isern/talk](../04_Dialogue_Database/recruit_isern.md#node-talk) 선택지 3 — 선택지 조건
 - 바꿈: 퀘스트 [떼어 간 석 줄](../05_Quest_Database/watch_inscription.md) — 퀘스트 단계 line_bridge
@@ -1105,7 +1718,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 농가 울타리의 고임돌 `isern_line_b` (살펴보기 성공) · `data/maps/ashbrook_vale.json:992`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 농가 울타리의 고임돌 `isern_line_b` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1868`
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 2 — 선택지 조건
 - 바꿈: 대화 [recruit_isern/talk](../04_Dialogue_Database/recruit_isern.md#node-talk) 선택지 2 — 선택지 조건
 - 바꿈: 퀘스트 [떼어 간 석 줄](../05_Quest_Database/watch_inscription.md) — 퀘스트 단계 line_farm
@@ -1114,7 +1727,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 글자가 있는 디딤돌 `isern_line_a` (살펴보기 성공) · `data/maps/ashbrook_vale.json:991`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 글자가 있는 디딤돌 `isern_line_a` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1854`
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [recruit_isern/talk](../04_Dialogue_Database/recruit_isern.md#node-talk) 선택지 1 — 선택지 조건
 - 바꿈: 퀘스트 [떼어 간 석 줄](../05_Quest_Database/watch_inscription.md) — 퀘스트 단계 line_shrine
@@ -1132,21 +1745,37 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: x_rite, x_walk
 
-- 켬: 대화 [spare_anchor/isern](../04_Dialogue_Database/spare_anchor.md#node-isern) 「[이세른] 이세른. 저 자리를 맡아 줘요.」 (조건 [동행: isern]) · `data/dialogues/spare_anchor.json:87`
+- 켬: 대화 [spare_anchor/isern](../04_Dialogue_Database/spare_anchor.md#node-isern) 「[이세른] 이세른. 저 자리를 맡아 줘요.」 (조건 [동행: isern]) · `data/dialogues/spare_anchor.json:92`
 - 바꿈: 퀘스트 [부치지 못한 편지](../05_Quest_Database/cq_isern.md) — 퀘스트 단계 anchor
 - 바꿈: 퀘스트 [부치지 못한 편지](../05_Quest_Database/cq_isern.md) — 퀘스트 단계 end_isern_made_anchor (완료)
 - 바꿈: 에필로그 `isern/isern_1` — 에필로그 장면
 - 바꿈: 에필로그 `isern/isern_2` — 에필로그 장면
+- 바꿈: 에필로그 `love_isern` — 에필로그 묶음 love_isern(꺼져 있어야 함)
 
 ## isern_memory_restored
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
-- 켬: 대화 [isern_letter/chose](../04_Dialogue_Database/isern_letter.md#node-chose) 「당신이 당신한테 쓴 편지예요. 당신이 정해요.」 (통찰(지혜) DC 15 성공) · `data/dialogues/isern_letter.json:83`
-- 켬: 대화 [isern_letter/restored](../04_Dialogue_Database/isern_letter.md#node-restored) 「봉인을 깨요. 알아야 고칠 수 있어요.」 · `data/dialogues/isern_letter.json:101`
+- 켬: 대화 [isern_letter/chose](../04_Dialogue_Database/isern_letter.md#node-chose) 「당신이 당신한테 쓴 편지예요. 당신이 정해요.」 (통찰(지혜) DC 15 성공) · `data/dialogues/isern_letter.json:91`
+- 켬: 대화 [isern_letter/restored](../04_Dialogue_Database/isern_letter.md#node-restored) 「봉인을 깨요. 알아야 고칠 수 있어요.」 · `data/dialogues/isern_letter.json:109`
+- 바꿈: 대화 [bond_isern_1/greet](../04_Dialogue_Database/bond_isern_1.md#node-greet) — 조건부 대사
+- 바꿈: 대화 [bond_isern_1/ask](../04_Dialogue_Database/bond_isern_1.md#node-ask) — 조건부 대사
+- 바꿈: 대화 [bond_isern_1/spark](../04_Dialogue_Database/bond_isern_1.md#node-spark) — 조건부 대사
+- 바꿈: 대화 [bond_isern_1/pal](../04_Dialogue_Database/bond_isern_1.md#node-pal) — 조건부 대사
+- 바꿈: 대화 [bond_isern_2/heart](../04_Dialogue_Database/bond_isern_2.md#node-heart) — 조건부 대사
+- 바꿈: 대화 [bond_isern_2/yes](../04_Dialogue_Database/bond_isern_2.md#node-yes) — 조건부 대사
+- 바꿈: 대화 [bond_isern_2/no](../04_Dialogue_Database/bond_isern_2.md#node-no) — 조건부 대사
+- 바꿈: 대화 [bond_isern_2/taken](../04_Dialogue_Database/bond_isern_2.md#node-taken) — 조건부 대사
+- 바꿈: 대화 [bond_isern_3](../04_Dialogue_Database/bond_isern_3.md) — 긴 휴식 장면 조건
+- 바꿈: 대화 [bond_isern_3](../04_Dialogue_Database/bond_isern_3.md) — 캠프 대화 조건
+- 바꿈: 대화 [bond_isern_3/greet](../04_Dialogue_Database/bond_isern_3.md#node-greet) — 조건부 대사
+- 바꿈: 대화 [bond_isern_3/pal](../04_Dialogue_Database/bond_isern_3.md#node-pal) — 조건부 대사
+- 바꿈: 대화 [bond_isern_3/love](../04_Dialogue_Database/bond_isern_3.md#node-love) — 조건부 대사
+- 바꿈: 대화 [bond_isern_3/good](../04_Dialogue_Database/bond_isern_3.md#node-good) — 조건부 대사
+- 바꿈: 대화 [bond_isern_3/over](../04_Dialogue_Database/bond_isern_3.md#node-over) — 조건부 대사
 - 바꿈: 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 7 — 선택지 조건
-- 바꿈: 대화 [camp_isern_act2/greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) 선택지 1 — 선택지 조건
-- 바꿈: 대화 [camp_isern_act2/greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [camp_isern_act2/greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [camp_isern_act2/greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) 선택지 5 — 선택지 조건
 - 바꿈: 대화 [camp_isern_act2/student](../04_Dialogue_Database/camp_isern_act2.md#node-student) — 조건부 대사
 - 바꿈: 대화 [camp_isern_act2/daily](../04_Dialogue_Database/camp_isern_act2.md#node-daily) — 조건부 대사
 - 바꿈: 대화 [camp_isern_act3/maren](../04_Dialogue_Database/camp_isern_act3.md#node-maren) — 조건부 대사
@@ -1191,7 +1820,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
-- 켬: 대화 [camp_isern_act1/pressed](../04_Dialogue_Database/camp_isern_act1.md#node-pressed) 「베스페론 이름이 나왔을 때 펜을 떨어뜨렸죠. 그리고 이 필체, 당신 편지랑 같아요.」 (조건 `wreck_calc_found` 그리고 `isern_flinched`) · `data/dialogues/camp_isern_act1.json:110`
+- 켬: 대화 [camp_isern_act1/pressed](../04_Dialogue_Database/camp_isern_act1.md#node-pressed) 「베스페론 이름이 나왔을 때 펜을 떨어뜨렸죠. 그리고 이 필체, 당신 편지랑 같아요.」 (조건 `wreck_calc_found` 그리고 `isern_flinched`) · `data/dialogues/camp_isern_act1.json:12`
 - 바꿈: 대화 [isern_letter](../04_Dialogue_Database/isern_letter.md) — 구역 진입 대화 조건
 - 바꿈: 퀘스트 [부치지 못한 편지](../05_Quest_Database/cq_isern.md) — 퀘스트 단계 pressed
 
@@ -1212,7 +1841,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: x_rite
 
-- 켬: 대화 [isern_maren/reversed](../04_Dialogue_Database/isern_maren.md#node-reversed) 「계산을 뒤집어요, 이세른.」 (조건 [동행: isern] 그리고 `isern_memory_restored`) · `data/dialogues/isern_maren.json:165`
+- 켬: 대화 [isern_maren/reversed](../04_Dialogue_Database/isern_maren.md#node-reversed) 「계산을 뒤집어요, 이세른.」 (조건 [동행: isern] 그리고 `isern_memory_restored`) · `data/dialogues/isern_maren.json:177`
 - 바꿈: 대화 [isern_maren](../04_Dialogue_Database/isern_maren.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 바꿈: 대화 [last_bell/greet](../04_Dialogue_Database/last_bell.md#node-greet) 선택지 6 — 선택지 조건
 - 바꿈: 퀘스트 [부치지 못한 편지](../05_Quest_Database/cq_isern.md) — 퀘스트 단계 reversed (완료)
@@ -1229,23 +1858,33 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
-- 켬: 대화 [camp_isern_act1/spared](../04_Dialogue_Database/camp_isern_act1.md#node-spared) 「그럼 다른 I. M.이겠네요. 넘어가요.」 (조건 `wreck_calc_found`) · `data/dialogues/camp_isern_act1.json:124`
+- 켬: 대화 [camp_isern_act1/spared](../04_Dialogue_Database/camp_isern_act1.md#node-spared) 「그럼 다른 I. M.이겠네요. 넘어가요.」 (조건 `wreck_calc_found`) · `data/dialogues/camp_isern_act1.json:13`
 - 바꿈: 퀘스트 [부치지 못한 편지](../05_Quest_Database/cq_isern.md) — 퀘스트 단계 spared
 
 ## isern_told_maren
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
-- 켬: 대화 [camp_isern_act1/maren](../04_Dialogue_Database/camp_isern_act1.md#node-maren) 「누구한테 쓰는 편지예요?」 · `data/dialogues/camp_isern_act1.json:146`
+- 켬: 대화 [camp_isern_act1/maren](../04_Dialogue_Database/camp_isern_act1.md#node-maren) 「누구한테 쓰는 편지예요?」 · `data/dialogues/camp_isern_act1.json:14`
 - 바꿈: 퀘스트 [부치지 못한 편지](../05_Quest_Database/cq_isern.md) — 퀘스트 단계 maren
 
 ## isern_took_heir
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: fight, king, seat, talk, x_erase, x_walk
 
-- 켬: 대화 [isern_maren/heir](../04_Dialogue_Database/isern_maren.md#node-heir) 「왕의 제안을 받아들여요.」 (조건 [동행: isern]) · `data/dialogues/isern_maren.json:197`
+- 켬: 대화 [isern_maren/heir](../04_Dialogue_Database/isern_maren.md#node-heir) 「왕의 제안을 받아들여요.」 (조건 [동행: isern]) · `data/dialogues/isern_maren.json:209`
 - 바꿈: 대화 [isern_maren](../04_Dialogue_Database/isern_maren.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 바꿈: 대화 [isern_maren](../04_Dialogue_Database/isern_maren.md) — 시작 노드 갈림(after_heir)
 - 바꿈: 퀘스트 [부치지 못한 편지](../05_Quest_Database/cq_isern.md) — 퀘스트 단계 heir (완료)
 - 바꿈: 에필로그 `isern/isern_6` — 에필로그 장면
 - 바꿈: 에필로그 `isern/isern_7` — 에필로그 장면
+- 바꿈: 에필로그 `love_isern` — 에필로그 묶음 love_isern(꺼져 있어야 함)
+
+## isern_walked_out
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [favor_isern/last_0](../04_Dialogue_Database/favor_isern.md#node-last_0) 「그 수첩, 저한테 주고 가요. 읽을게요.」 · `data/dialogues/favor_isern.json:201`
+- 켬: 대화 [favor_isern/last_1](../04_Dialogue_Database/favor_isern.md#node-last_1) 「마렌에게 안부 전해요.」 · `data/dialogues/favor_isern.json:219`
+- 바꿈: 에필로그 `isern/isern_walked` — 에필로그 장면
+- 바꿈: 에필로그 `love_isern` — 에필로그 묶음 love_isern(꺼져 있어야 함)

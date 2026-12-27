@@ -56,23 +56,23 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | [토르방] (벽 앞에 멈춰 선 토르방 곁으로 간다) | [동행: torvan] | → [torvan](#node-torvan) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `29` |
-| 2 | 넘는다. 남은 일은 여기 두고 간다. | — | → [cross](#node-cross) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, leave, min, min_fight, side, side_fight, solo) · 엔진 실행 | `39` |
-| 3 | 아직이다. | — | → [wait](#node-wait) | 구현 완료 — 줄거리 시뮬레이션(solo) · 엔진 실행 | `46` |
+| 2 | 넘는다. 남은 일은 여기 두고 간다. | — | → [cross](#node-cross) | 구현 완료 — 줄거리 시뮬레이션(alt, dead, leave, min, min_fight, side, side_fight, solo) · 엔진 실행 | `40` |
+| 3 | 아직이다. | — | → [wait](#node-wait) | 구현 완료 — 줄거리 시뮬레이션(solo) · 엔진 실행 | `47` |
 
 ### node torvan
 
-`data/dialogues/border_threshold.json:55` · 화자 황혼 경계
+`data/dialogues/border_threshold.json:56` · 화자 황혼 경계
 
 > 토르방은 벽을 세 걸음 앞에 두고 멈춰 서서 배낭끈을 당겨 봅니다. 토르방: 「15년 만이군. 이 빛을 등지고 섰던 게. 가자. 이번엔 [b]안쪽[/b]이다.」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 같이 넘어가요. 돌아올 길이 없어도. | — | → [cross](#node-cross) | 구현 완료 — 줄거리 시뮬레이션(black, fight, king, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `62` |
-| 2 | 조금만 더 있다 가요. | — | → [wait](#node-wait) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `69` |
+| 1 | 같이 넘어가요. 돌아올 길이 없어도. | — | → [cross](#node-cross) | 구현 완료 — 줄거리 시뮬레이션(black, fight, king, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `63` |
+| 2 | 조금만 더 있다 가요. | — | → [wait](#node-wait) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `72` |
 
 ### node cross
 
-`data/dialogues/border_threshold.json:78` · 화자 황혼 경계 · **대화 끝**
+`data/dialogues/border_threshold.json:82` · 화자 황혼 경계 · **대화 끝**
 
 > 빛을 지나는 순간 귀가 먹먹해지고, 당신의 그림자가 몸보다 길게 늘어납니다. 뒤를 돌아보니 두고 온 변경의 빛이 물속에서 보는 것처럼 흔들립니다.
 
@@ -80,7 +80,7 @@ flowchart TD
 
 ### node wait
 
-`data/dialogues/border_threshold.json:97` · 화자 황혼 경계 · **대화 끝**
+`data/dialogues/border_threshold.json:101` · 화자 황혼 경계 · **대화 끝**
 
 > 당신이 물러서자 손등의 온기가 천천히 식습니다.
 
@@ -95,4 +95,4 @@ flowchart TD
 
 | 켜지는 깃발·태그 | 그 뒤 영향받는 콘텐츠 |
 |---|---|
-| [`act2_started`](../10_World_State_and_Flags/flags_abc.md#act2_started) | 대화 [camp_bruna_act1](../04_Dialogue_Database/camp_bruna_act1.md) — 캠프 대화 조건(꺼져 있어야 함)<br>대화 [camp_bruna_act2](../04_Dialogue_Database/camp_bruna_act2.md) — 캠프 대화 조건<br>대화 [camp_iren_act1](../04_Dialogue_Database/camp_iren_act1.md) — 캠프 대화 조건(꺼져 있어야 함)<br>대화 [camp_iren_act2](../04_Dialogue_Database/camp_iren_act2.md) — 캠프 대화 조건<br>대화 [camp_isern_act1](../04_Dialogue_Database/camp_isern_act1.md) — 캠프 대화 조건(꺼져 있어야 함)<br>대화 [camp_isern_act2](../04_Dialogue_Database/camp_isern_act2.md) — 캠프 대화 조건<br>대화 [camp_leonic_act1](../04_Dialogue_Database/camp_leonic_act1.md) — 캠프 대화 조건(꺼져 있어야 함)<br>대화 [camp_leonic_act2](../04_Dialogue_Database/camp_leonic_act2.md) — 캠프 대화 조건<br>대화 [camp_orso_act1](../04_Dialogue_Database/camp_orso_act1.md) — 캠프 대화 조건(꺼져 있어야 함)<br>대화 [camp_orso_act2](../04_Dialogue_Database/camp_orso_act2.md) — 캠프 대화 조건<br>대화 [camp_sayra_act1](../04_Dialogue_Database/camp_sayra_act1.md) — 캠프 대화 조건(꺼져 있어야 함)<br>대화 [camp_sayra_act2](../04_Dialogue_Database/camp_sayra_act2.md) — 캠프 대화 조건<br>대화 [camp_tis_act1](../04_Dialogue_Database/camp_tis_act1.md) — 캠프 대화 조건(꺼져 있어야 함)<br>대화 [camp_tis_act2](../04_Dialogue_Database/camp_tis_act2.md) — 캠프 대화 조건<br>대화 [camp_torvan_act1](../04_Dialogue_Database/camp_torvan_act1.md) — 캠프 대화 조건(꺼져 있어야 함)<br>대화 [camp_torvan_act2](../04_Dialogue_Database/camp_torvan_act2.md) — 캠프 대화 조건<br>대화 [clash_orso_iren](../04_Dialogue_Database/clash_orso_iren.md) — 캠프 대화 조건<br>대화 [dream_garden_3](../04_Dialogue_Database/dream_garden_3.md) — 긴 휴식 장면 조건<br>대화 [lamplighter_bill](../04_Dialogue_Database/lamplighter_bill.md) — 긴 휴식 장면 조건<br>대화 [torvan_rine](../04_Dialogue_Database/torvan_rine.md) — 구역 진입 대화 조건<br>퀘스트 [반해 낙인](../05_Quest_Database/mq_halfsun.md) — 퀘스트 단계 crossed<br>퀘스트 [경계를 넘어](../05_Quest_Database/mq_crossing.md) — 퀘스트 단계 crossed (완료)<br>종 `bell_2` — 종이 울리는 조건<br>동료끼리의 말 `banter_did_you_ask` — 동료끼리의 말<br>동료끼리의 말 `banter_clipped_sum` — 동료끼리의 말<br>동료끼리의 말 `banter_wheat` — 동료끼리의 말<br>동료끼리의 말 `banter_bell_counts` — 동료끼리의 말 |
+| [`act2_started`](../10_World_State_and_Flags/flags_abc.md#act2_started) | 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 긴 휴식 장면 조건<br>대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 캠프 대화 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 긴 휴식 장면 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 캠프 대화 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 긴 휴식 장면 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 캠프 대화 조건<br>대화 [bond_orso_2](../04_Dialogue_Database/bond_orso_2.md) — 긴 휴식 장면 조건<br>대화 [bond_orso_2](../04_Dialogue_Database/bond_orso_2.md) — 캠프 대화 조건<br>대화 [bond_sayra_2](../04_Dialogue_Database/bond_sayra_2.md) — 긴 휴식 장면 조건<br>대화 [bond_sayra_2](../04_Dialogue_Database/bond_sayra_2.md) — 캠프 대화 조건<br>대화 [bond_tis_2](../04_Dialogue_Database/bond_tis_2.md) — 긴 휴식 장면 조건<br>대화 [bond_tis_2](../04_Dialogue_Database/bond_tis_2.md) — 캠프 대화 조건<br>대화 [bond_torvan_2](../04_Dialogue_Database/bond_torvan_2.md) — 긴 휴식 장면 조건<br>대화 [bond_torvan_2](../04_Dialogue_Database/bond_torvan_2.md) — 캠프 대화 조건<br>대화 [camp_bruna_act1](../04_Dialogue_Database/camp_bruna_act1.md) — 캠프 대화 조건(꺼져 있어야 함)<br>대화 [camp_bruna_act2](../04_Dialogue_Database/camp_bruna_act2.md) — 캠프 대화 조건<br>대화 [camp_iren_act1](../04_Dialogue_Database/camp_iren_act1.md) — 캠프 대화 조건(꺼져 있어야 함)<br>대화 [camp_iren_act2](../04_Dialogue_Database/camp_iren_act2.md) — 캠프 대화 조건<br>대화 [camp_isern_act1](../04_Dialogue_Database/camp_isern_act1.md) — 캠프 대화 조건(꺼져 있어야 함)<br>대화 [camp_isern_act2](../04_Dialogue_Database/camp_isern_act2.md) — 캠프 대화 조건<br>대화 [camp_leonic_act1](../04_Dialogue_Database/camp_leonic_act1.md) — 캠프 대화 조건(꺼져 있어야 함)<br>대화 [camp_leonic_act2](../04_Dialogue_Database/camp_leonic_act2.md) — 캠프 대화 조건<br>대화 [camp_orso_act1](../04_Dialogue_Database/camp_orso_act1.md) — 캠프 대화 조건(꺼져 있어야 함)<br>대화 [camp_orso_act2](../04_Dialogue_Database/camp_orso_act2.md) — 캠프 대화 조건<br>대화 [camp_sayra_act1](../04_Dialogue_Database/camp_sayra_act1.md) — 캠프 대화 조건(꺼져 있어야 함)<br>대화 [camp_sayra_act2](../04_Dialogue_Database/camp_sayra_act2.md) — 캠프 대화 조건<br>대화 [camp_tis_act1](../04_Dialogue_Database/camp_tis_act1.md) — 캠프 대화 조건(꺼져 있어야 함)<br>대화 [camp_tis_act2](../04_Dialogue_Database/camp_tis_act2.md) — 캠프 대화 조건<br>대화 [camp_torvan_act1](../04_Dialogue_Database/camp_torvan_act1.md) — 캠프 대화 조건(꺼져 있어야 함)<br>대화 [camp_torvan_act2](../04_Dialogue_Database/camp_torvan_act2.md) — 캠프 대화 조건<br>대화 [clash_orso_iren](../04_Dialogue_Database/clash_orso_iren.md) — 캠프 대화 조건<br>대화 [dream_garden_3](../04_Dialogue_Database/dream_garden_3.md) — 긴 휴식 장면 조건<br>대화 [lamplighter_bill](../04_Dialogue_Database/lamplighter_bill.md) — 긴 휴식 장면 조건<br>대화 [night_border](../04_Dialogue_Database/night_border.md) — 긴 휴식 장면 조건<br>대화 [night_well](../04_Dialogue_Database/night_well.md) — 긴 휴식 장면 조건(꺼져 있어야 함)<br>대화 [sq_rowan](../04_Dialogue_Database/sq_rowan.md) — 시작 노드 갈림(taken)<br>대화 [sq_rowan](../04_Dialogue_Database/sq_rowan.md) — 시작 노드 갈림(mill)<br>대화 [torvan_rine](../04_Dialogue_Database/torvan_rine.md) — 구역 진입 대화 조건<br>퀘스트 [반해 낙인](../05_Quest_Database/mq_halfsun.md) — 퀘스트 단계 crossed<br>퀘스트 [경계를 넘어](../05_Quest_Database/mq_crossing.md) — 퀘스트 단계 crossed (완료)<br>종 `bell_2` — 종이 울리는 조건<br>동료끼리의 말 `banter_did_you_ask` — 동료끼리의 말<br>동료끼리의 말 `banter_clipped_sum` — 동료끼리의 말<br>동료끼리의 말 `banter_wheat` — 동료끼리의 말<br>동료끼리의 말 `banter_bell_counts` — 동료끼리의 말 |

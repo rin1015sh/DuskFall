@@ -19,7 +19,7 @@
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 
 - 등장: 루트별 안내자 — 선: 피난민 대표 **할다**(인간 농부, friendly), 악: 이렌(동료), 기회주의: 없음 `docs/story/02_act2.md:80`
-- · 해요체 · 예의와 온기. **악의를 가장 잘 숨긴다** · 브루나, 이렌, 세레이, 이세른(기억 전), 할다 · `docs/story/VOICE_GUIDE.md:128`
+- · 해요체 · 예의와 온기. **악의를 가장 잘 숨긴다** · 브루나, 이렌, 세레이, 이세른(기억 전), 할다 · `docs/story/VOICE_GUIDE.md:133`
 - 늘어짐(00_overview 2.5.1):** 피난민들은 제 발로 들어온 사람들이라 지금은 평소대로 움직인다. 2막 동안 거점에 들를 때마다 바크가 조금씩 바뀐다 — 처음: 할다 "이상하네, 하루 종일 일해도 안 배고파요." / 두 번째 이후: 오세 "할다 걸음이 좀 느려졌어요. 본인은 모르고요." / 3막 [3-01]: "우리도 언젠가 저 들판 사람들처럼 되겠죠. 해가 안 지면." (en: "Strange — I work all day and never get hungry." / "Halda's walking a bit slower. She hasn't noticed." / "Someday we'll be like the people in those fields. If the sun never sets.") — 선 루트의 구원에 시한이 있다는 것을 보여 줌(엔진: 거점 방문 횟수 → 플래그 없음 → 2막 메인 진행 플래그 `house_truth_seen`·`knows_seven_anchors` 유무로 바크 단계를 나눔). `docs/story/02_act2.md:101`
 - 선: 할다(상점 `shop_mill` — 기본 보급), 피난민 치유사 **오세**(부활·치료 — 캠프지기 기능 일부), 과부 이다(살아 있음), 보르스(`torvan_captain_spared`면 — "술 끊었다." 통찰 12: 거짓말이다) `docs/story/02_act2.md:97`
 - 할다: "1년이라던 영주 말, 들었죠? 1년 안에 경계가 우리 마을 다 먹고 우릴 따라 들어올 거래요. 그럼 여기서 살아야죠. 방앗간 바퀴는 안 돌지만 지붕은 있어요." / "Heard what the lord said — one year? Within a year the border'll eat our whole village and follow us in. So we'll live here. The mill wheel doesn't turn, but the roof holds." `docs/story/02_act2.md:102`
@@ -28,9 +28,9 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 물방앗간 > 버려진 물방앗간 | 32,108 | `halda` | 중립 | `act1_refugees_saved` 그리고 꺼짐(`bell_5`) | [halda_mill](../04_Dialogue_Database/halda_mill.md) | `data/maps/amber_fields.json:573` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 58,78 | `halda` | 중립 | `bell_5` 그리고 `act1_refugees_saved` 그리고 꺼짐(`dead_halda`) | [calledan_halda](../04_Dialogue_Database/calledan_halda.md) | `data/maps/calledan.json:1495` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `inn_common`) > 여관 '느린 해' | 13,112 | `inn_halda` | 중립 | `act1_refugees_saved` | [calledan_inn_halda](../04_Dialogue_Database/calledan_inn_halda.md) | `data/maps/calledan.json:470` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 물방앗간 > 버려진 물방앗간 | 32,108 | `halda` | 중립 | `act1_refugees_saved` 그리고 꺼짐(`bell_5`) | [halda_mill](../04_Dialogue_Database/halda_mill.md) | `data/maps/amber_fields.json:813` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 58,78 | `halda` | 중립 | `bell_5` 그리고 `act1_refugees_saved` 그리고 꺼짐(`dead_halda`) | [calledan_halda](../04_Dialogue_Database/calledan_halda.md) | `data/maps/calledan.json:3814` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `inn_common`) > 여관 '느린 해' | 13,112 | `inn_halda` | 중립 | `act1_refugees_saved` | [calledan_inn_halda](../04_Dialogue_Database/calledan_inn_halda.md) | `data/maps/calledan.json:759` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

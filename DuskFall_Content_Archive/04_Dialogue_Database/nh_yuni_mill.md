@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [치유사 유니](../03_NPC_Database/nh_yuni.md)에게 말 걸기(칸 41,110) | `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`) | `data/maps/amber_fields.json:651` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [치유사 유니](../03_NPC_Database/nh_yuni.md)에게 말 걸기(칸 41,110) | `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`) | `data/maps/amber_fields.json:1413` |
 
 ## 시작 노드
 

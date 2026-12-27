@@ -27,7 +27,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 무너진 감시탑 | 82,21 | `tower_captain` | 적 | 항상 | [tower_captain](../04_Dialogue_Database/tower_captain.md) | `data/maps/ashbrook_vale.json:96` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 무너진 감시탑 | 82,21 | `tower_captain` | 적 | 항상 | [tower_captain](../04_Dialogue_Database/tower_captain.md) | `data/maps/ashbrook_vale.json:727` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_archer.webp`
 

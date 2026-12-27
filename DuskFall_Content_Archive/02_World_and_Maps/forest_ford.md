@@ -75,11 +75,14 @@
 | 아이템 | 어디서 |
 |---|---|
 | [고블린 노리개](../07_Item_and_Equipment_Database/item_material.md#goblin_trinket) | 시체 — 고블린 전사 `plateau_goblin_a` |
-| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 시체 — 고블린 전사 2명(총 ×5)<br>시체 — 고블린 졸개 `plateau_goblin_c` ×2 |
+| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 시체 — 고블린 전사 2명(총 ×11)<br>시체 — 고블린 졸개 `plateau_goblin_c` ×3 |
 | [단검](../07_Item_and_Equipment_Database/basic_weapons_armor.md#dagger) | 시체 — 고블린 졸개 2명(총 ×2) |
 | [단궁](../07_Item_and_Equipment_Database/basic_weapons_armor.md#shortbow) | 시체 — 고블린 전사 2명(총 ×2) |
+| [부러진 칼날](../07_Item_and_Equipment_Database/item_misc.md#broken_blade) | 시체 — 고블린 졸개 `plateau_goblin_b` |
+| [쇳조각](../07_Item_and_Equipment_Database/item_misc.md#iron_scrap) | 시체 — 고블린 전사 `plateau_goblin_a` |
 | [시미터](../07_Item_and_Equipment_Database/basic_weapons_armor.md#scimitar) | 시체 — 고블린 전사 2명(총 ×2) |
 | [짐승 송곳니](../07_Item_and_Equipment_Database/item_material.md#beast_fang) | 시체 — 고블린 전사 `plateau_goblin_a` |
+| [채소 수프](../07_Item_and_Equipment_Database/item_food.md#vegetable_soup) | 시체 — 고블린 전사 `slope_goblin` |
 | [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) | 시체 — 고블린 졸개 `plateau_goblin_c` |
 
 ## 지나가며 들리는 말

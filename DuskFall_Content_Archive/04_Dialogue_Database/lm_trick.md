@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [거간꾼 트릭](../03_NPC_Database/trick.md)에게 말 걸기(칸 49,61) | 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`) | `data/maps/lent_market.json:57` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [거간꾼 트릭](../03_NPC_Database/trick.md)에게 말 걸기(칸 49,61) | 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`) | `data/maps/lent_market.json:280` |
 
 ## 시작 노드
 
@@ -83,7 +83,7 @@ flowchart TD
 
 `data/dialogues/lm_trick.json:11` · 화자 거간꾼 트릭
 
-> 이 골목은 등이 꺼져 있는데도 트릭의 손은 제 빠르기로 움직입니다. 손가락 위로 동전 하나를 굴리는 솜씨가 여간 아닙니다. 몸에 모래를 꽤 지니고 있는 모양입니다. 「[proud]조합 모래를 제일 많이 훔친 사람을 만나셨네. 자랑이 아니라 이력서야. 큰 걸 같이 할 사람을 찾거든.[/proud]」
+> 이 골목은 등이 꺼져 있는데도 트릭의 손은 제 빠르기로 움직입니다. 손가락 위로 동전 하나를 굴리는 솜씨가 여간 아닙니다. 「[proud]조합 모래를 제일 많이 훔친 사람을 만나셨네. 자랑이 아니라 이력서야. 큰 걸 같이 할 사람을 찾거든.[/proud]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|

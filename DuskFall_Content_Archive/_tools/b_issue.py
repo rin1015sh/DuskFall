@@ -91,7 +91,7 @@ def auto(c):
         if P & Q or any(not neg and len(al) > 1 and set(al) <= Q for neg, al in A):
             con.append(ref)
     R.append(('스스로 어긋나는 조건', n, con, '같은 조건 안에서 켜짐과 꺼짐을 함께 요구하는지'))
-    no = sorted({a[5:] for f, L in c.g.cons.items() for a in [f] if f.startswith('item:') and not db.item(f[5:])})
+    no = sorted({a[5:] for f, L in c.g.cons.items() for a in [f] if f.startswith('item:') and not db.item(f[5:].split('*')[0])})
     lk = ['%s/%s 열쇠 %s' % (m, o['id'], o['lock']['key']) for m, r in c.maps.items() for o in r['objects'] if o.get('lock') and o['lock'].get('key') and not db.item(o['lock']['key'])]
     gv = ['%s/%s 아이템 %s' % (i, n_['id'], e['item']) for i, r in c.dialogues.items() for n_ in r['nodes'] for e in n_['effects'] + [x for o in n_['options'] for x in o['effects']] if e['type'] in ('give_item', 'take_item') and e['item'] != 'gold' and not db.item(e['item'])]
     R.append(('정의되지 않은 아이템 참조', len(c.items), no + lk + gv + ['배경 %s 장비 %s' % (i, q) for i, b in db.kind['background'].items() for q in b.get('equipment', []) if not db.item(q)], '조건·열쇠·대화 보상·배경 장비의 아이템 id를 아이템 데이터와 대조'))
@@ -197,7 +197,7 @@ def hand(c):
     add('E', '보통 난이도와 다른 조우 구성', '증원과 정예는 난이도에 따라 달라진다. 이야기 난이도에서는 증원이 없다.', ['data/rules/difficulty.json', 'scripts/rules/encounters.gd'], '난이도 데이터의 `waves`, `roles` 값.', '낮은 난이도에서 증원이 안 보여도 오류가 아니다.', '정적 분석', [])
     add('E', '판정에 실패하면 그 선택지가 사라짐', '실패한 판정 선택지는 다시 고를 수 없다. 고를 것이 하나도 남지 않을 때만 되살아난다.', ['scripts/rules/dialogue.gd'], '엔진 코드.', '선택지가 줄어든 것은 설계다.', '엔진 코드', [])
     add('E', '전리품이 새로 시작해도 같음', '적의 소지품은 맵과 배치 이름으로 정한 씨앗으로 굴린다.', ['scripts/rules/loot.gd'], '`13_Raw_Data/engine/loot_rolled.json`이 모든 플레이에서 같은 결과다.', '몇 번을 새로 해도 같은 적은 같은 물건을 지닌다.', '엔진 실행', [])
-    add('E', '감방의 티스: 방금 물은 말은 그 자리에서 숨음', '`tc_tis`의 답 노드마다 같은 물음 목록이 붙어 있고, 물은 말은 깃발로 숨긴다. 그래서 답을 들은 바로 그 노드에서는 그 물음이 절대 보이지 않는다.', [db.dsrc['tc_tis'].ref()], '자동 검사 「도달할 수 없는 노드와 선택지」의 `tc_tis` 7개가 모두 이것이다.', '플레이에는 영향이 없다. 물음 목록을 되풀이해 적은 결과다.', '정적 분석', ['dialogue:tc_tis'])
+    add('E', '방금 물은 말은 그 자리에서 숨음(감방의 티스·오딜, 세 머리)', '`tc_tis`·`tc_odile`·`tc_revolt`·`gs_chimera`의 답 노드마다 같은 물음 목록이 붙어 있고, 물은 말은 깃발로 숨긴다. 그래서 답을 들은 바로 그 노드에서는 그 물음이 절대 보이지 않는다.', [db.dsrc['tc_tis'].ref()], '자동 검사 「도달할 수 없는 노드와 선택지」의 `tc_tis` 7개가 모두 이것이다.', '플레이에는 영향이 없다. 물음 목록을 되풀이해 적은 결과다.', '정적 분석', ['dialogue:tc_tis'])
     add('E', '에필로그 두 장면의 id가 같음', '「탑을 떠났다」 결말에서 세상 장면과 마지막 장면의 id가 둘 다 `walked`다. 글은 서로 다르다.', ['data/content/epilogue.json:8', 'data/content/epilogue.json:147'], '통주행 x_walk에서 두 장면이 모두 나왔다.', '게임에서는 문제가 없다. 기록에서 같은 장면이 두 번 나온 것처럼 보일 뿐이다.', '통주행', [])
     add('E', '이야기 도중 닫히는 콘텐츠', '종(`bell_5` 등)과 3막 시작이 호박 평원의 인물과 바르탄 영지를 바꾼다. 바르탄은 종 5 뒤 「먹힌 뒤」 맵으로만 갈 수 있다.', ['data/content/bells.json'], '맵 문서의 등장 조건 표.', '늦게 돌아오면 사람이 없다. 설계된 시간 흐름이다.', '정적 분석 + 시뮬레이션', ['flag:bell_5'])
     n = collections.Counter()

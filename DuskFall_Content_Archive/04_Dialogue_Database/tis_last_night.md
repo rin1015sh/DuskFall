@@ -60,13 +60,13 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | (말없이 곁에 선다) | — | → [lie](#node-lie) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, seat, side, side_fight, x_rite, x_walk)* · 엔진 실행 | `34` |
-| 2 | 엄마 말고 네가 대답해, 티스. 네 목소리로. | 🎲 설득(매력) DC 16 | 성공 → [curtain](#node-curtain)<br>실패 → [lie](#node-lie)<br>실패 대답: 「[sad][whisper]내 목소리로 하면… 아빠가 엄마는 어디 갔냐고 물을 거야. 오늘은 그거 대답 못 해.[/whisper][/sad]」 티스가 커튼 뒤에 섭니다. 그리고 거기서 나온 것은 엄마 목소리입니다. 「'[wave]나 여기 있어, 페르. 자.[/wave]'」 페르가 그 목소리를 듣고 웃습니다. 페르: 「[smile]…응. 거기 있구나. 다행이다.[/smile]」 페르는 곧 잠이 듭니다. 아침이 오지 않는 밤 내내, 티스는 커튼 뒤에서 같은 말을 되풀이합니다. | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, seat, side, side_fight, x_rite, x_walk)* · 엔진 실행 | `41` |
-| 3 | 그날 밤 '티스' 하고 불렀던 그 목소리 있잖아. 아빠한테도 들려줘. | `tis_own_voice`<br>🎲 설득(매력) DC 13 | 성공 → [curtain](#node-curtain)<br>실패 → [lie](#node-lie)<br>실패 대답: 티스가 '아빠' 하고 입 모양만 만들어 봅니다. 소리는 나오지 않습니다. 「[sad][whisper]…안 나와. 그날은 나왔는데. 엄마 목소리는 나와. 8년을 했으니까.[/whisper][/sad]」 커튼 뒤로 들어간 티스가 엄마 목소리를 냅니다. 「'[wave]나 여기 있어, 페르. 자.[/wave]'」 페르: 「[smile]…응. 거기 있구나. 다행이다.[/smile]」 페르는 웃으면서 잠이 듭니다. 아침이 오지 않는 밤 내내, 티스는 커튼 뒤에서 같은 말을 되풀이합니다. | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, seat, side, side_fight, x_rite, x_walk)* · 엔진 실행 | `54` |
-| 4 | (밖에서 서성이는 로웨나를 들여보낸다) | `tis_mother_tricked` | → [mother](#node-mother) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `70` |
+| 2 | 엄마 말고 네가 대답해, 티스. 네 목소리로. | 🎲 설득(매력) DC 16 | 성공 → [curtain](#node-curtain)<br>실패 → [lie](#node-lie)<br>실패 대답: 「[sad][whisper]내 목소리로 하면… 아빠가 엄마는 어디 갔냐고 물을 거야. 오늘은 그거 대답 못 해.[/whisper][/sad]」 티스가 커튼 뒤에 섭니다. 그리고 거기서 나온 것은 엄마 목소리입니다. 「'[wave]나 여기 있어, 페르. 자.[/wave]'」 페르가 그 목소리를 듣고 웃습니다. 페르: 「[smile]…응. 거기 있구나. 다행이다.[/smile]」 페르는 곧 잠이 듭니다. 아침이 오지 않는 밤 내내, 티스는 커튼 뒤에서 같은 말을 되풀이합니다. | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, seat, side, side_fight, x_rite, x_walk)* · 엔진 실행 | `42` |
+| 3 | 그날 밤 '티스' 하고 불렀던 그 목소리 있잖아. 아빠한테도 들려줘. | `tis_own_voice`<br>🎲 설득(매력) DC 13 | 성공 → [curtain](#node-curtain)<br>실패 → [lie](#node-lie)<br>실패 대답: 티스가 '아빠' 하고 입 모양만 만들어 봅니다. 소리는 나오지 않습니다. 「[sad][whisper]…안 나와. 그날은 나왔는데. 엄마 목소리는 나와. 8년을 했으니까.[/whisper][/sad]」 커튼 뒤로 들어간 티스가 엄마 목소리를 냅니다. 「'[wave]나 여기 있어, 페르. 자.[/wave]'」 페르: 「[smile]…응. 거기 있구나. 다행이다.[/smile]」 페르는 웃으면서 잠이 듭니다. 아침이 오지 않는 밤 내내, 티스는 커튼 뒤에서 같은 말을 되풀이합니다. | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, seat, side, side_fight, x_rite, x_walk)* · 엔진 실행 | `56` |
+| 4 | (밖에서 서성이는 로웨나를 들여보낸다) | `tis_mother_tricked` | → [mother](#node-mother) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `73` |
 
 ### node lie
 
-`data/dialogues/tis_last_night.json:82` · 화자 티스 마르로우 · **대화 끝**
+`data/dialogues/tis_last_night.json:87` · 화자 티스 마르로우 · **대화 끝**
 
 > 티스의 입이 '아빠' 하고 부르려는 모양으로 벌어졌다가 닫힙니다. 결국 커튼 뒤에서 나온 것은 엄마 목소리입니다. 「'[wave]나 여기 있어, 페르. 자.[/wave]'」 페르가 그 목소리를 듣고 웃습니다. 페르: 「[smile]…응. 거기 있구나. [fade]다행이다.[/fade][/smile]」 페르는 곧 잠이 듭니다. 아침이 오지 않는 밤 내내, 티스는 커튼 뒤에서 같은 말을 되풀이합니다.
 
@@ -74,7 +74,7 @@ flowchart TD
 
 ### node curtain
 
-`data/dialogues/tis_last_night.json:96` · 화자 티스 마르로우 · **대화 끝**
+`data/dialogues/tis_last_night.json:101` · 화자 티스 마르로우 · **대화 끝**
 
 > 티스가 커튼을 걷습니다. 이번에는 제 목소리입니다. 「아빠. 나야. [drop]티스.[/drop]」 페르가 눈을 깜박이며 티스를 봅니다. 페르: 「[surprise]…티스? 많이 컸네. 엄마는?[/surprise]」 「[smile]엄마는… 잘 있어. 아빠, 나 이제 거짓말 안 해. 그래서 이 말만 할게. [slow]사랑해.[/slow] …까먹어도 돼. 또 말해 줄게.[/smile]」 페르는 웃으면서 잠이 듭니다. 티스는 커튼을 도로 치지 않습니다.
 
@@ -82,7 +82,7 @@ flowchart TD
 
 ### node mother
 
-`data/dialogues/tis_last_night.json:110` · 화자 티스 마르로우 · **대화 끝**
+`data/dialogues/tis_last_night.json:115` · 화자 티스 마르로우 · **대화 끝**
 
 > 로웨나가 천막 안으로 들어섭니다. 커튼 앞에서 잠깐 멈추더니, 제 손으로 걷습니다. 로웨나: 「[sad]페르. 나 왔어. 늦었지.[/sad]」 페르가 눈을 뜹니다. 페르: 「[smile]…로웨나. 목소리가 좀 변했네.[/smile]」 티스가 두 손으로 제 입을 틀어막습니다. 8년 동안 흉내 낸 목소리의 진짜 주인이 바로 앞에 있습니다. 막은 손 사이로 웃음이 새더니, 곧 울음이 따라 나옵니다.
 
@@ -101,6 +101,6 @@ flowchart TD
 | 켜지는 깃발·태그 | 그 뒤 영향받는 콘텐츠 |
 |---|---|
 | [`tis_last_night_seen`](../10_World_State_and_Flags/flags_stuv.md#tis_last_night_seen) | 퀘스트 [마지막 인사](../05_Quest_Database/cq_tis.md) — 퀘스트 단계 night |
-| [`tis_last_lie`](../10_World_State_and_Flags/flags_stuv.md#tis_last_lie) | 퀘스트 [마지막 인사](../05_Quest_Database/cq_tis.md) — 퀘스트 단계 last_lie (완료)<br>에필로그 `tis/tis_2` — 에필로그 장면 |
+| [`tis_last_lie`](../10_World_State_and_Flags/flags_stuv.md#tis_last_lie) | 퀘스트 [마지막 인사](../05_Quest_Database/cq_tis.md) — 퀘스트 단계 last_lie (완료)<br>에필로그 `tis/tis_2` — 에필로그 장면<br>에필로그 `love_tis` — 에필로그 묶음 love_tis(꺼져 있어야 함) |
 | [`tis_curtain_opened`](../10_World_State_and_Flags/flags_stuv.md#tis_curtain_opened) | 퀘스트 [마지막 인사](../05_Quest_Database/cq_tis.md) — 퀘스트 단계 curtain (완료)<br>에필로그 `tis/tis_4` — 에필로그 장면<br>에필로그 `tis/tis_5` — 에필로그 장면<br>에필로그 `tis/tis_6` — 에필로그 장면 |
 | [`tis_family_together`](../10_World_State_and_Flags/flags_stuv.md#tis_family_together) | 퀘스트 [마지막 인사](../05_Quest_Database/cq_tis.md) — 퀘스트 단계 family<br>에필로그 `tis/tis_4` — 에필로그 장면 |

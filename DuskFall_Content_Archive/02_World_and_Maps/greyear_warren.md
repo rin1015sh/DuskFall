@@ -101,7 +101,7 @@
 | [잠든 채 걷는 핍](../03_NPC_Database/pib.md) | 새끼방 | 262,14 | greyears | 꺼짐(`gw_kids_moved`) 그리고 꺼짐(`dead_pib`) | [gw_pib](../04_Dialogue_Database/gw_pib.md) | `53` |
 | [잠든 채 걷는 핍](../03_NPC_Database/pib.md) | 우물방 | 163,11 | greyears | `gw_kids_moved` 그리고 꺼짐(`dead_pib`) | [gw_pib_after](../04_Dialogue_Database/gw_pib_after.md) | `66` |
 
-### 굳은 사람·장면 인물(그림만 있고 대화하지 않는 인물)
+### 굳은 사람·장면 인물(그림. 대화가 달린 사람은 말을 걸 수 있다)
 
 | id | 곁의 살펴보기 | 자리 | 칸 | 등장 조건 |
 |---|---|---|---|---|
@@ -156,7 +156,7 @@
 
 **숨 쉬는 구멍** `vent_hole` — 생존 DC 12 · 칸 14,23 · (이름 없는 구역 `vent_sink`) · `data/maps/greyear_warren.json:490`
 
-- 성공: 구멍이 숨을 들이쉬고, 멈추었다가, 누런 홀씨를 내쉽니다. 땅 밑에 이만큼 큰 허파가 있다는 뜻입니다. 마른 땅만 밟으면 지나갈 수 있겠지만, 불은 켜지 않는 편이 낫겠습니다. — 켜지는 태그 [`gw_vent_rhythm`](../10_World_State_and_Flags/flags_ghij.md#gw_vent_rhythm)
+- 성공: 구멍이 숨을 들이쉬고, 멈추었다가, 누런 홀씨를 내쉽니다. 마른 땅만 밟으면 지나갈 수 있겠지만, 불은 켜지 않는 편이 낫겠습니다. — 켜지는 태그 [`gw_vent_rhythm`](../10_World_State_and_Flags/flags_ghij.md#gw_vent_rhythm)
 - 실패: 구멍이 누런 홀씨를 뿜다가 멎습니다. 당신은 언제 다시 뿜을지 재 보려다 놓칩니다. 홀씨는 젖은 땅에만 내려앉네요.
 
 **굶어 쓰러진 자리** `starved_camp` — 의학 DC 11 · 칸 24,27 · 버섯 숲 · 조건 (`goblins_scattered` 또는 `goblins_slain`) · `data/maps/greyear_warren.json:506`
@@ -176,7 +176,7 @@
 
 **닳지 않은 새끼들** `unworn_kids` — 자연 DC 13 · 칸 264,11 · 새끼방 · `data/maps/greyear_warren.json:561`
 
-- 성공: 술래잡기를 하다 멈춘 새끼 여덟이, 열다섯 해가 지났는데 솜털까지 그대로입니다. 발목마다 버섯 뿌리가 감겨 있고, [wave]그 뿌리가 숨을 쉽니다.[/wave] 무엇인가 이 애들의 꿈을 먹으면서, 먹는 동안은 닳지 않게 붙들어 두는 겁니다. — 켜지는 태그 [`gw_know_kids`](../10_World_State_and_Flags/flags_ghij.md#gw_know_kids)
+- 성공: 술래잡기를 하다 멈춘 새끼 여덟이, 열다섯 해가 지났는데 솜털까지 그대로입니다. 발목마다 버섯 뿌리가 감겨 있고, [wave]그 뿌리가 숨을 쉽니다.[/wave] 무엇인가 이 애들의 꿈을 먹고 있습니다. 먹는 동안은 닳지 않습니다. — 켜지는 태그 [`gw_know_kids`](../10_World_State_and_Flags/flags_ghij.md#gw_know_kids)
 - 실패: 새끼 여덟이 놀다가 그대로 굳었는데, 귀 끝 하나 상하지 않았습니다. 당신이 발목에 감긴 버섯 뿌리를 떼려 하자 뿌리가 먼저 움찔합니다. — 켜지는 태그 [`gw_know_kids`](../10_World_State_and_Flags/flags_ghij.md#gw_know_kids)
 
 ## 물체·장치·상자
@@ -278,24 +278,30 @@
 |---|---|
 | [가시껍질 방패](../07_Item_and_Equipment_Database/magic_armor.md#thornbark_shield) | 정해진 상자 `gallery_chest` |
 | [가시덤불 시미터](../07_Item_and_Equipment_Database/magic_weapons.md#briar_scimitar) | 정해진 상자 `terrace_chest` |
-| [고블린 노리개](../07_Item_and_Equipment_Database/item_material.md#goblin_trinket) | 시체 — 회색귀 두목 그루샥 `grushak_well` — 조건: `goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`)<br>시체 — 핍 `pib_well` — 조건: `gw_kids_moved` 그리고 꺼짐(`dead_pib`) |
+| [고블린 노리개](../07_Item_and_Equipment_Database/item_material.md#goblin_trinket) | 시체 — 회색귀 두목 그루샥 2명(총 ×2)<br>시체 — 잠든 채 걷는 핍 `pib` — 조건: 꺼짐(`gw_kids_moved`) 그리고 꺼짐(`dead_pib`)<br>시체 — 핍 `pib_well` — 조건: `gw_kids_moved` 그리고 꺼짐(`dead_pib`) |
 | [균사 가죽 갑옷](../07_Item_and_Equipment_Database/magic_armor.md#mycelial_leather) | 이름 있는 전리품 — 어미버섯 `mother_cap` — 조건: 꺼짐(`gw_mother_asleep`) |
 | [그루샥의 악수](../07_Item_and_Equipment_Database/magic_accessories.md#grushaks_grip) | 대화 [gw_grushak_well/moved](../04_Dialogue_Database/gw_grushak_well.md#node-moved) 선택지 1 |
-| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `terrace_chest`(잠김 DC 15) ×140<br>물체·상자 `terrace_crate` ×35<br>물체·상자 `gallery_chest`(잠김 DC 10) ×120<br>물체·상자 `well_box`(잠김 DC 15) ×75<br>물체·상자 `wood_crate` ×22<br>시체 — 회색귀 두목 그루샥 `grushak_well` — 조건: `goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`)<br>시체 — 핍 `pib_well` — 조건: `gw_kids_moved` 그리고 꺼짐(`dead_pib`) |
+| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `terrace_chest`(잠김 DC 15) ×140<br>물체·상자 `terrace_crate` ×35<br>물체·상자 `gallery_chest`(잠김 DC 10) ×120<br>물체·상자 `well_box`(잠김 DC 15) ×75<br>물체·상자 `wood_crate` ×22<br>시체 — 회색귀 두목 그루샥 `grushak` ×5 — 조건: `goblins_resettled` 그리고 꺼짐(`gw_grushak_guides`) 그리고 꺼짐(`dead_grushak`)<br>시체 — 잠든 채 걷는 핍 `pib` ×3 — 조건: 꺼짐(`gw_kids_moved`) 그리고 꺼짐(`dead_pib`)<br>시체 — 핍 `pib_well` ×2 — 조건: `gw_kids_moved` 그리고 꺼짐(`dead_pib`) |
 | [꿈의 갓](../07_Item_and_Equipment_Database/magic_accessories.md#dreaming_cap) | 대화 [gw_mother/spare](../04_Dialogue_Database/gw_mother.md#node-spare) 선택지 1 |
 | [단검](../07_Item_and_Equipment_Database/basic_weapons_armor.md#dagger) | 시체 — 잠든 채 걷는 핍 `pib` — 조건: 꺼짐(`gw_kids_moved`) 그리고 꺼짐(`dead_pib`)<br>시체 — 핍 `pib_well` — 조건: `gw_kids_moved` 그리고 꺼짐(`dead_pib`) |
 | [단궁](../07_Item_and_Equipment_Database/basic_weapons_armor.md#shortbow) | 시체 — 회색귀 두목 그루샥 2명(총 ×2) |
+| [바실리스크 기름](../07_Item_and_Equipment_Database/item_potion.md#basilisk_oil) | 시체 — 회색귀 두목 그루샥 `grushak_well` — 조건: `goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`) |
 | [보급 꾸러미](../07_Item_and_Equipment_Database/item_food.md#supply_pack) | 물체·상자 `terrace_crate`<br>물체·상자 `wood_crate` |
-| [부장 은화](../07_Item_and_Equipment_Database/item_material.md#grave_silver) | 시체 — 굴에 돌아온 망령 2명(총 ×2) |
+| [부장 은화](../07_Item_and_Equipment_Database/item_material.md#grave_silver) | 시체 — 굴에 돌아온 망령 2명(총 ×3) |
 | [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) | 물체·상자 `terrace_chest`(잠김 DC 15) ×2<br>대화 [gw_pib/carry](../04_Dialogue_Database/gw_pib.md#node-carry) 선택지 1 |
-| [수의 조각](../07_Item_and_Equipment_Database/item_material.md#shroud_scrap) | 시체 — 굴에 돌아온 망령 2명(총 ×2) |
+| [소갈비 구이](../07_Item_and_Equipment_Database/item_food.md#grilled_ox_ribs) | 시체 — 회색귀 두목 그루샥 `grushak_well` — 조건: `goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`) |
+| [쇳조각](../07_Item_and_Equipment_Database/item_misc.md#iron_scrap) | 시체 — 핍 `pib_well` — 조건: `gw_kids_moved` 그리고 꺼짐(`dead_pib`) |
+| [수의 조각](../07_Item_and_Equipment_Database/item_material.md#shroud_scrap) | 시체 — 굴에 돌아온 망령 `shade_1` — 조건: (`goblins_slain` 또는 `goblins_scattered`) |
+| [숫돌](../07_Item_and_Equipment_Database/item_misc.md#whetstone) | 시체 — 회색귀 두목 그루샥 `grushak_well` — 조건: `goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`) |
 | [시미터](../07_Item_and_Equipment_Database/basic_weapons_armor.md#scimitar) | 시체 — 회색귀 두목 그루샥 2명(총 ×2) |
 | [어둠 조각](../07_Item_and_Equipment_Database/item_material.md#dusk_shard) | 시체 — 굴에 돌아온 망령 `shade_2` — 조건: (`goblins_slain` 또는 `goblins_scattered`) |
-| [짐승 송곳니](../07_Item_and_Equipment_Database/item_material.md#beast_fang) | 시체 — 회색귀 두목 그루샥 `grushak_well` — 조건: `goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`)<br>시체 — 잠든 채 걷는 핍 `pib` — 조건: 꺼짐(`gw_kids_moved`) 그리고 꺼짐(`dead_pib`) |
+| [이상한 남은 음식](../07_Item_and_Equipment_Database/item_food.md#odd_leftovers) | 시체 — 잠든 채 걷는 핍 `pib` — 조건: 꺼짐(`gw_kids_moved`) 그리고 꺼짐(`dead_pib`) |
+| [주머니 속 빵 껍질](../07_Item_and_Equipment_Database/item_misc.md#stale_crust) | 시체 — 굴에 돌아온 망령 `shade_1` — 조건: (`goblins_slain` 또는 `goblins_scattered`) |
+| [짐승 송곳니](../07_Item_and_Equipment_Database/item_material.md#beast_fang) | 시체 — 회색귀 두목 그루샥 `grushak_well` — 조건: `goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`) |
 | [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) | 시체 — 회색귀 두목 그루샥 `grushak_well` — 조건: `goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`) |
-| [홀씨 갓](../07_Item_and_Equipment_Database/item_material.md#spore_cap) | 시체 — 어미버섯 `mother_cap` ×2 — 조건: 꺼짐(`gw_mother_asleep`)<br>시체 — 버섯 걸음이 6명(총 ×7)<br>시체 — 잠든 채 걷는 핍 `pib` — 조건: 꺼짐(`gw_kids_moved`) 그리고 꺼짐(`dead_pib`)<br>시체 — 핍 `pib_well` — 조건: `gw_kids_moved` 그리고 꺼짐(`dead_pib`)<br>시체 — 굴에 돌아온 망령 `shade_1` — 조건: (`goblins_slain` 또는 `goblins_scattered`)<br>시체 — 홀씨 피리꾼 2명(총 ×3)<br>증원 시체 — 버섯 걸음이(조우 `gw_mother`)<br>증원 시체 — 버섯 걸음이(조우 `gw_warren`) |
+| [홀씨 갓](../07_Item_and_Equipment_Database/item_material.md#spore_cap) | 시체 — 어미버섯 `mother_cap` ×2 — 조건: 꺼짐(`gw_mother_asleep`)<br>시체 — 버섯 걸음이 6명(총 ×7)<br>시체 — 굴에 돌아온 망령 `shade_1` — 조건: (`goblins_slain` 또는 `goblins_scattered`)<br>시체 — 홀씨 피리꾼 2명(총 ×3)<br>증원 시체 — 버섯 걸음이(조우 `gw_mother`)<br>증원 시체 — 버섯 걸음이(조우 `gw_warren`) |
 | [홀씨 방독면](../07_Item_and_Equipment_Database/magic_accessories.md#spore_mask) | 물체·상자 `gallery_chest`(잠김 DC 10) |
 | [홀씨 병](../07_Item_and_Equipment_Database/item_gear.md#spore_flask) | 물체·상자 `terrace_chest`(잠김 DC 15) ×2<br>물체·상자 `gallery_chest`(잠김 DC 10) ×2 |
 | [홀씨 지팡이](../07_Item_and_Equipment_Database/magic_weapons.md#spore_staff) | 대화 [gw_mother/sleep](../04_Dialogue_Database/gw_mother.md#node-sleep) 선택지 1 |
 | [회색 귀 부적](../07_Item_and_Equipment_Database/magic_accessories.md#greyear_charm) | 물체·상자 `well_box`(잠김 DC 15) |
-| [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) | 물체·상자 `terrace_crate` ×2 |
+| [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) | 물체·상자 `terrace_crate` ×2<br>시체 — 잠든 채 걷는 핍 `pib` — 조건: 꺼짐(`gw_kids_moved`) 그리고 꺼짐(`dead_pib`) |

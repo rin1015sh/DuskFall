@@ -49,7 +49,7 @@ flowchart TD
 
 `data/dialogues/orso_mother.json:20` · 화자 오르소 케인
 
-> 축제 거리 끝에서 오르소가 걸음을 멈춥니다. 앞에는 늙은 하프오크 여인이 굳은 채 서 있습니다. 흰 꽃을 던지려고 한 손을 들었고, 입은 누군가의 이름을 부르다 만 모양입니다. 「[sad]…엄마. 집 나와서 여기까지 15년 걸렸네. 빨리 온 편이지?[/sad]」
+> 축제 거리 끝에서 오르소가 걸음을 멈춥니다. 앞에는 늙은 하프오크 여인이 굳은 채 서 있습니다. 흰 꽃을 던지려고 한 손을 들었고, 입은 누군가의 이름을 부르다 말았습니다. 「[sad]…엄마. 집 나와서 여기까지 15년 걸렸네. 빨리 온 편이지?[/sad]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
@@ -64,11 +64,11 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 반지, 네가 챙겨. | — | → [ring](#node-ring) | 구현 완료 — 엔진 실행 | `43` |
-| 2 | 노래를 불러 드려. | — | → [sing](#node-sing) | 구현 완료 — 줄거리 시뮬레이션(black) · 엔진 실행 | `50` |
+| 2 | 노래를 불러 드려. | — | → [sing](#node-sing) | 구현 완료 — 줄거리 시뮬레이션(black) · 엔진 실행 | `51` |
 
 ### node ring
 
-`data/dialogues/orso_mother.json:59` · 화자 오르소 케인 · **대화 끝**
+`data/dialogues/orso_mother.json:62` · 화자 오르소 케인 · **대화 끝**
 
 > 오르소가 어머니 손가락의 반지를 잡습니다. 수백 번은 해 본 일일 텐데, 손이 자꾸 미끄러집니다. 「[sad]…왜 이렇게 안 빠져. [shake]시발.[/shake][/sad]」 그러다 반지가 빠집니다. 「[sad]기념품이야. 수집가는 늘 하나쯤 남기거든.[/sad]」 농담인데 웃는 사람이 없습니다. 반지가 있던 자리에는 눌린 자국이 하얗게 남았습니다.
 
@@ -76,7 +76,7 @@ flowchart TD
 
 ### node sing
 
-`data/dialogues/orso_mother.json:73` · 화자 오르소 케인 · **대화 끝**
+`data/dialogues/orso_mother.json:76` · 화자 오르소 케인 · **대화 끝**
 
 > 오르소가 노래를 부릅니다. 술집 노래가 아니라 [wave]올루네 성가대의 저녁 노래[/wave], 15년 동안 부르지 않은 노래입니다. 악기 줄 하나가 반음 낮은데도 고치지 않고 끝까지 갑니다. 노래가 끝나고도 반지에는 손을 대지 않습니다. 「[sad]술집 노래는 술집에 와서 들어, 엄마. 온다며. 오늘은 엄마 노래야.[/sad]」
 
@@ -93,5 +93,5 @@ flowchart TD
 
 | 켜지는 깃발·태그 | 그 뒤 영향받는 콘텐츠 |
 |---|---|
-| [`orso_took_ring`](../10_World_State_and_Flags/flags_opqr.md#orso_took_ring) | 대화 [camp_orso_act3/greet](../04_Dialogue_Database/camp_orso_act3.md#node-greet) 선택지 2 — 선택지 조건<br>퀘스트 [입장료](../05_Quest_Database/cq_orso.md) — 퀘스트 단계 ring (완료)<br>에필로그 `orso/orso_4` — 에필로그 장면 |
-| [`orso_sang_for_mother`](../10_World_State_and_Flags/flags_opqr.md#orso_sang_for_mother) | 대화 [camp_orso_act3/greet](../04_Dialogue_Database/camp_orso_act3.md#node-greet) 선택지 1 — 선택지 조건<br>퀘스트 [입장료](../05_Quest_Database/cq_orso.md) — 퀘스트 단계 sang (완료)<br>에필로그 `orso/orso_3` — 에필로그 장면 |
+| [`orso_took_ring`](../10_World_State_and_Flags/flags_opqr.md#orso_took_ring) | 대화 [camp_orso_act3/greet](../04_Dialogue_Database/camp_orso_act3.md#node-greet) 선택지 3 — 선택지 조건<br>퀘스트 [입장료](../05_Quest_Database/cq_orso.md) — 퀘스트 단계 ring (완료)<br>에필로그 `orso/orso_4` — 에필로그 장면 |
+| [`orso_sang_for_mother`](../10_World_State_and_Flags/flags_opqr.md#orso_sang_for_mother) | 대화 [camp_orso_act3/greet](../04_Dialogue_Database/camp_orso_act3.md#node-greet) 선택지 2 — 선택지 조건<br>퀘스트 [입장료](../05_Quest_Database/cq_orso.md) — 퀘스트 단계 sang (완료)<br>에필로그 `orso/orso_3` — 에필로그 장면 |

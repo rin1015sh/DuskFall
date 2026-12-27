@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [체질꾼 베른](../03_NPC_Database/bern_sifter.md)에게 말 걸기(칸 67,59) | 꺼짐(`dead_bern_sifter`) | `data/maps/lent_market.json:81` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [체질꾼 베른](../03_NPC_Database/bern_sifter.md)에게 말 걸기(칸 67,59) | 꺼짐(`dead_bern_sifter`) | `data/maps/lent_market.json:316` |
 
 ## 시작 노드
 
@@ -45,7 +45,7 @@ flowchart TD
   n5["again<br/>베른은 말하면서도 야적장 쪽으로는 눈을 …"]
   n6["signed<br/>베른이 당신 목에 걸린 인장을 알아봅니다…"]
   n7["gloves<br/>베른이 오늘은 맨손입니다. 손금마다 호박…"]
-  n8["done<br/>베른은 밀밭에서 막 돌아온 모양입니다. …"]
+  n8["done<br/>베른은 밀밭에서 막 돌아왔습니다. 소매에…"]
   n9(["bye<br/>베른은 두 손이 서로 닿지 않게 벌린 채…"])
   class n9 fin
   n0 -->|"🔒1. (손톱을 보인다) 이런 걸 옮기시…"| n2
@@ -158,7 +158,7 @@ flowchart TD
 
 `data/dialogues/lm_bern.json:19` · 화자 체질꾼 베른
 
-> 베른은 밀밭에서 막 돌아온 모양입니다. 소매에 먼지가 잔뜩 묻어 있습니다. 「다 털었습니다. 내일이면 또 앉겠지요. 그럼 내일 또 갑니다.」
+> 베른은 밀밭에서 막 돌아왔습니다. 소매에 먼지가 잔뜩 묻어 있습니다. 「다 털었습니다. 내일이면 또 앉겠지요. 그럼 내일 또 갑니다.」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|

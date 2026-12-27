@@ -53,7 +53,7 @@ dialogue:ashcloak_ambush#1,ashcloak_truce,spawn:camp/sayra,인물·적 등장 �
 dialogue:ashcloak_ambush#1,ashcloak_truce,quest:mq_ashcloak,퀘스트 단계 truce,False
 dialogue:ashcloak_ambush#1,ashcloak_truce,deed:d_ashcloak_truce,사건 장부,False
 dialogue:ashcloak_ambush#1,isern_flinched,option:camp_isern_act1/calc/0,선택지 조건,False
-dialogue:ashcloak_ambush#1,knows_vesperon_name,option:camp_torvan_act1/greet/3,선택지 조건,False
+dialogue:ashcloak_ambush#1,knows_vesperon_name,option:camp_torvan_act1/greet/4,선택지 조건,False
 dialogue:ashcloak_ambush#1,knows_vesperon_name,quest:mq_halfsun,퀘스트 단계 name,False
 dialogue:ashcloak_ambush#1,knows_vesperon_name,quest:mq_ashcloak,퀘스트 시작,False
 dialogue:ashcloak_ambush#1,knows_vesperon_name,quest:mq_ashcloak,퀘스트 단계 ambush,False
@@ -64,6 +64,148 @@ dialogue:beast_farm_wolves#0,vale_wolves_spared,quest:ashbrook_beasts,퀘스트 
 dialogue:beast_farm_wolves#0,vale_wolves_spared,deed:d_vale_wolves_spared,사건 장부,False
 dialogue:beast_grove_spiders#0,grove_spiders_spared,quest:ashbrook_beasts,퀘스트 단계 grove_spared,False
 dialogue:beast_grove_spiders#0,grove_spiders_spared,deed:d_grove_spiders_spared,사건 장부,False
+dialogue:bond_bruna_1#0,bond_bruna_1,dialogue:bond_bruna_2,긴 휴식 장면 조건,False
+dialogue:bond_bruna_1#0,bond_bruna_1,dialogue:bond_bruna_2,캠프 대화 조건,False
+dialogue:bond_bruna_1#0,spark_bruna,dialogue:bond_bruna_2,시작 노드 갈림(heart),False
+dialogue:bond_bruna_1#1,bond_bruna_1,dialogue:bond_bruna_2,긴 휴식 장면 조건,False
+dialogue:bond_bruna_1#1,bond_bruna_1,dialogue:bond_bruna_2,캠프 대화 조건,False
+dialogue:bond_bruna_1#1,spark_bruna,dialogue:bond_bruna_2,시작 노드 갈림(heart),False
+dialogue:bond_bruna_2#0,bond_bruna_2,dialogue:bond_bruna_3,긴 휴식 장면 조건,False
+dialogue:bond_bruna_2#0,bond_bruna_2,dialogue:bond_bruna_3,캠프 대화 조건,False
+dialogue:bond_bruna_2#0,love_bruna,epilogue:love_bruna,에필로그 묶음 love_bruna,False
+dialogue:bond_bruna_2#1,bond_bruna_2,dialogue:bond_bruna_3,긴 휴식 장면 조건,False
+dialogue:bond_bruna_2#1,bond_bruna_2,dialogue:bond_bruna_3,캠프 대화 조건,False
+dialogue:bond_bruna_2#1,love_bruna,epilogue:love_bruna,에필로그 묶음 love_bruna,False
+dialogue:bond_bruna_3#0,ended_bruna,epilogue:love_bruna,에필로그 묶음 love_bruna,True
+dialogue:bond_bruna_3#0,true_bruna,epilogue:love_bruna,에필로그 묶음 love_bruna,False
+dialogue:bond_bruna_3#1,ended_bruna,epilogue:love_bruna,에필로그 묶음 love_bruna,True
+dialogue:bond_bruna_3#1,true_bruna,epilogue:love_bruna,에필로그 묶음 love_bruna,False
+dialogue:bond_iren_1#0,bond_iren_1,dialogue:bond_iren_2,긴 휴식 장면 조건,False
+dialogue:bond_iren_1#0,bond_iren_1,dialogue:bond_iren_2,캠프 대화 조건,False
+dialogue:bond_iren_1#0,spark_iren,dialogue:bond_iren_2,시작 노드 갈림(heart),False
+dialogue:bond_iren_1#1,bond_iren_1,dialogue:bond_iren_2,긴 휴식 장면 조건,False
+dialogue:bond_iren_1#1,bond_iren_1,dialogue:bond_iren_2,캠프 대화 조건,False
+dialogue:bond_iren_1#1,spark_iren,dialogue:bond_iren_2,시작 노드 갈림(heart),False
+dialogue:bond_iren_2#0,bond_iren_2,dialogue:bond_iren_3,긴 휴식 장면 조건,False
+dialogue:bond_iren_2#0,bond_iren_2,dialogue:bond_iren_3,캠프 대화 조건,False
+dialogue:bond_iren_2#0,love_iren,epilogue:love_iren,에필로그 묶음 love_iren,False
+dialogue:bond_iren_2#1,bond_iren_2,dialogue:bond_iren_3,긴 휴식 장면 조건,False
+dialogue:bond_iren_2#1,bond_iren_2,dialogue:bond_iren_3,캠프 대화 조건,False
+dialogue:bond_iren_2#1,love_iren,epilogue:love_iren,에필로그 묶음 love_iren,False
+dialogue:bond_iren_3#0,ended_iren,epilogue:love_iren,에필로그 묶음 love_iren,True
+dialogue:bond_iren_3#0,true_iren,epilogue:love_iren,에필로그 묶음 love_iren,False
+dialogue:bond_iren_3#1,ended_iren,epilogue:love_iren,에필로그 묶음 love_iren,True
+dialogue:bond_iren_3#1,true_iren,epilogue:love_iren,에필로그 묶음 love_iren,False
+dialogue:bond_isern_1#0,bond_isern_1,dialogue:bond_isern_2,긴 휴식 장면 조건,False
+dialogue:bond_isern_1#0,bond_isern_1,dialogue:bond_isern_2,캠프 대화 조건,False
+dialogue:bond_isern_1#0,spark_isern,dialogue:bond_isern_2,시작 노드 갈림(heart),False
+dialogue:bond_isern_1#1,bond_isern_1,dialogue:bond_isern_2,긴 휴식 장면 조건,False
+dialogue:bond_isern_1#1,bond_isern_1,dialogue:bond_isern_2,캠프 대화 조건,False
+dialogue:bond_isern_1#1,spark_isern,dialogue:bond_isern_2,시작 노드 갈림(heart),False
+dialogue:bond_isern_2#0,bond_isern_2,dialogue:bond_isern_3,긴 휴식 장면 조건,False
+dialogue:bond_isern_2#0,bond_isern_2,dialogue:bond_isern_3,캠프 대화 조건,False
+dialogue:bond_isern_2#0,love_isern,epilogue:love_isern,에필로그 묶음 love_isern,False
+dialogue:bond_isern_2#1,bond_isern_2,dialogue:bond_isern_3,긴 휴식 장면 조건,False
+dialogue:bond_isern_2#1,bond_isern_2,dialogue:bond_isern_3,캠프 대화 조건,False
+dialogue:bond_isern_2#1,love_isern,epilogue:love_isern,에필로그 묶음 love_isern,False
+dialogue:bond_isern_3#0,ended_isern,epilogue:love_isern,에필로그 묶음 love_isern,True
+dialogue:bond_isern_3#0,true_isern,epilogue:love_isern,에필로그 묶음 love_isern,False
+dialogue:bond_isern_3#1,ended_isern,epilogue:love_isern,에필로그 묶음 love_isern,True
+dialogue:bond_isern_3#1,true_isern,epilogue:love_isern,에필로그 묶음 love_isern,False
+dialogue:bond_leonic_1#0,bond_leonic_1,dialogue:bond_leonic_2,긴 휴식 장면 조건,False
+dialogue:bond_leonic_1#0,bond_leonic_1,dialogue:bond_leonic_2,캠프 대화 조건,False
+dialogue:bond_leonic_1#0,spark_leonic,dialogue:bond_leonic_2,시작 노드 갈림(heart),False
+dialogue:bond_leonic_1#1,bond_leonic_1,dialogue:bond_leonic_2,긴 휴식 장면 조건,False
+dialogue:bond_leonic_1#1,bond_leonic_1,dialogue:bond_leonic_2,캠프 대화 조건,False
+dialogue:bond_leonic_1#1,spark_leonic,dialogue:bond_leonic_2,시작 노드 갈림(heart),False
+dialogue:bond_leonic_2#0,bond_leonic_2,dialogue:bond_leonic_3,긴 휴식 장면 조건,False
+dialogue:bond_leonic_2#0,bond_leonic_2,dialogue:bond_leonic_3,캠프 대화 조건,False
+dialogue:bond_leonic_2#0,love_leonic,epilogue:love_leonic,에필로그 묶음 love_leonic,False
+dialogue:bond_leonic_2#1,bond_leonic_2,dialogue:bond_leonic_3,긴 휴식 장면 조건,False
+dialogue:bond_leonic_2#1,bond_leonic_2,dialogue:bond_leonic_3,캠프 대화 조건,False
+dialogue:bond_leonic_2#1,love_leonic,epilogue:love_leonic,에필로그 묶음 love_leonic,False
+dialogue:bond_leonic_3#0,ended_leonic,epilogue:love_leonic,에필로그 묶음 love_leonic,True
+dialogue:bond_leonic_3#0,true_leonic,epilogue:love_leonic,에필로그 묶음 love_leonic,False
+dialogue:bond_leonic_3#1,ended_leonic,epilogue:love_leonic,에필로그 묶음 love_leonic,True
+dialogue:bond_leonic_3#1,true_leonic,epilogue:love_leonic,에필로그 묶음 love_leonic,False
+dialogue:bond_orso_1#0,bond_orso_1,dialogue:bond_orso_2,긴 휴식 장면 조건,False
+dialogue:bond_orso_1#0,bond_orso_1,dialogue:bond_orso_2,캠프 대화 조건,False
+dialogue:bond_orso_1#0,spark_orso,dialogue:bond_orso_2,시작 노드 갈림(heart),False
+dialogue:bond_orso_1#1,bond_orso_1,dialogue:bond_orso_2,긴 휴식 장면 조건,False
+dialogue:bond_orso_1#1,bond_orso_1,dialogue:bond_orso_2,캠프 대화 조건,False
+dialogue:bond_orso_1#1,spark_orso,dialogue:bond_orso_2,시작 노드 갈림(heart),False
+dialogue:bond_orso_2#0,bond_orso_2,dialogue:bond_orso_3,긴 휴식 장면 조건,False
+dialogue:bond_orso_2#0,bond_orso_2,dialogue:bond_orso_3,캠프 대화 조건,False
+dialogue:bond_orso_2#0,love_orso,epilogue:love_orso,에필로그 묶음 love_orso,False
+dialogue:bond_orso_2#1,bond_orso_2,dialogue:bond_orso_3,긴 휴식 장면 조건,False
+dialogue:bond_orso_2#1,bond_orso_2,dialogue:bond_orso_3,캠프 대화 조건,False
+dialogue:bond_orso_2#1,love_orso,epilogue:love_orso,에필로그 묶음 love_orso,False
+dialogue:bond_orso_3#0,ended_orso,epilogue:love_orso,에필로그 묶음 love_orso,True
+dialogue:bond_orso_3#0,true_orso,epilogue:love_orso,에필로그 묶음 love_orso,False
+dialogue:bond_orso_3#1,ended_orso,epilogue:love_orso,에필로그 묶음 love_orso,True
+dialogue:bond_orso_3#1,true_orso,epilogue:love_orso,에필로그 묶음 love_orso,False
+dialogue:bond_sayra_1#0,bond_sayra_1,dialogue:bond_sayra_2,긴 휴식 장면 조건,False
+dialogue:bond_sayra_1#0,bond_sayra_1,dialogue:bond_sayra_2,캠프 대화 조건,False
+dialogue:bond_sayra_1#0,spark_sayra,dialogue:bond_sayra_2,시작 노드 갈림(heart),False
+dialogue:bond_sayra_1#1,bond_sayra_1,dialogue:bond_sayra_2,긴 휴식 장면 조건,False
+dialogue:bond_sayra_1#1,bond_sayra_1,dialogue:bond_sayra_2,캠프 대화 조건,False
+dialogue:bond_sayra_1#1,spark_sayra,dialogue:bond_sayra_2,시작 노드 갈림(heart),False
+dialogue:bond_sayra_2#0,bond_sayra_2,dialogue:bond_sayra_3,긴 휴식 장면 조건,False
+dialogue:bond_sayra_2#0,bond_sayra_2,dialogue:bond_sayra_3,캠프 대화 조건,False
+dialogue:bond_sayra_2#0,love_sayra,epilogue:love_sayra,에필로그 묶음 love_sayra,False
+dialogue:bond_sayra_2#1,bond_sayra_2,dialogue:bond_sayra_3,긴 휴식 장면 조건,False
+dialogue:bond_sayra_2#1,bond_sayra_2,dialogue:bond_sayra_3,캠프 대화 조건,False
+dialogue:bond_sayra_2#1,love_sayra,epilogue:love_sayra,에필로그 묶음 love_sayra,False
+dialogue:bond_sayra_3#0,ended_sayra,epilogue:love_sayra,에필로그 묶음 love_sayra,True
+dialogue:bond_sayra_3#0,true_sayra,epilogue:love_sayra,에필로그 묶음 love_sayra,False
+dialogue:bond_sayra_3#1,ended_sayra,epilogue:love_sayra,에필로그 묶음 love_sayra,True
+dialogue:bond_sayra_3#1,true_sayra,epilogue:love_sayra,에필로그 묶음 love_sayra,False
+dialogue:bond_tis_1#0,bond_tis_1,dialogue:bond_tis_2,긴 휴식 장면 조건,False
+dialogue:bond_tis_1#0,bond_tis_1,dialogue:bond_tis_2,캠프 대화 조건,False
+dialogue:bond_tis_1#0,spark_tis,dialogue:bond_tis_2,시작 노드 갈림(heart),False
+dialogue:bond_tis_1#1,bond_tis_1,dialogue:bond_tis_2,긴 휴식 장면 조건,False
+dialogue:bond_tis_1#1,bond_tis_1,dialogue:bond_tis_2,캠프 대화 조건,False
+dialogue:bond_tis_1#1,spark_tis,dialogue:bond_tis_2,시작 노드 갈림(heart),False
+dialogue:bond_tis_2#0,bond_tis_2,dialogue:bond_tis_3,긴 휴식 장면 조건,False
+dialogue:bond_tis_2#0,bond_tis_2,dialogue:bond_tis_3,캠프 대화 조건,False
+dialogue:bond_tis_2#0,love_tis,epilogue:love_tis,에필로그 묶음 love_tis,False
+dialogue:bond_tis_2#1,bond_tis_2,dialogue:bond_tis_3,긴 휴식 장면 조건,False
+dialogue:bond_tis_2#1,bond_tis_2,dialogue:bond_tis_3,캠프 대화 조건,False
+dialogue:bond_tis_2#1,love_tis,epilogue:love_tis,에필로그 묶음 love_tis,False
+dialogue:bond_tis_3#0,ended_tis,epilogue:love_tis,에필로그 묶음 love_tis,True
+dialogue:bond_tis_3#0,true_tis,epilogue:love_tis,에필로그 묶음 love_tis,False
+dialogue:bond_tis_3#1,ended_tis,epilogue:love_tis,에필로그 묶음 love_tis,True
+dialogue:bond_tis_3#1,true_tis,epilogue:love_tis,에필로그 묶음 love_tis,False
+dialogue:bond_torvan_1#0,bond_torvan_1,dialogue:bond_torvan_2,긴 휴식 장면 조건,False
+dialogue:bond_torvan_1#0,bond_torvan_1,dialogue:bond_torvan_2,캠프 대화 조건,False
+dialogue:bond_torvan_1#0,spark_torvan,dialogue:bond_torvan_2,시작 노드 갈림(heart),False
+dialogue:bond_torvan_1#1,bond_torvan_1,dialogue:bond_torvan_2,긴 휴식 장면 조건,False
+dialogue:bond_torvan_1#1,bond_torvan_1,dialogue:bond_torvan_2,캠프 대화 조건,False
+dialogue:bond_torvan_1#1,spark_torvan,dialogue:bond_torvan_2,시작 노드 갈림(heart),False
+dialogue:bond_torvan_2#0,bond_torvan_2,dialogue:bond_torvan_3,긴 휴식 장면 조건,False
+dialogue:bond_torvan_2#0,bond_torvan_2,dialogue:bond_torvan_3,캠프 대화 조건,False
+dialogue:bond_torvan_2#0,love_torvan,epilogue:love_torvan,에필로그 묶음 love_torvan,False
+dialogue:bond_torvan_2#1,bond_torvan_2,dialogue:bond_torvan_3,긴 휴식 장면 조건,False
+dialogue:bond_torvan_2#1,bond_torvan_2,dialogue:bond_torvan_3,캠프 대화 조건,False
+dialogue:bond_torvan_2#1,love_torvan,epilogue:love_torvan,에필로그 묶음 love_torvan,False
+dialogue:bond_torvan_3#0,ended_torvan,epilogue:love_torvan,에필로그 묶음 love_torvan,True
+dialogue:bond_torvan_3#0,true_torvan,epilogue:love_torvan,에필로그 묶음 love_torvan,False
+dialogue:bond_torvan_3#1,ended_torvan,epilogue:love_torvan,에필로그 묶음 love_torvan,True
+dialogue:bond_torvan_3#1,true_torvan,epilogue:love_torvan,에필로그 묶음 love_torvan,False
+dialogue:border_threshold#0,act2_started,dialogue:bond_bruna_2,긴 휴식 장면 조건,False
+dialogue:border_threshold#0,act2_started,dialogue:bond_bruna_2,캠프 대화 조건,False
+dialogue:border_threshold#0,act2_started,dialogue:bond_isern_2,긴 휴식 장면 조건,False
+dialogue:border_threshold#0,act2_started,dialogue:bond_isern_2,캠프 대화 조건,False
+dialogue:border_threshold#0,act2_started,dialogue:bond_leonic_2,긴 휴식 장면 조건,False
+dialogue:border_threshold#0,act2_started,dialogue:bond_leonic_2,캠프 대화 조건,False
+dialogue:border_threshold#0,act2_started,dialogue:bond_orso_2,긴 휴식 장면 조건,False
+dialogue:border_threshold#0,act2_started,dialogue:bond_orso_2,캠프 대화 조건,False
+dialogue:border_threshold#0,act2_started,dialogue:bond_sayra_2,긴 휴식 장면 조건,False
+dialogue:border_threshold#0,act2_started,dialogue:bond_sayra_2,캠프 대화 조건,False
+dialogue:border_threshold#0,act2_started,dialogue:bond_tis_2,긴 휴식 장면 조건,False
+dialogue:border_threshold#0,act2_started,dialogue:bond_tis_2,캠프 대화 조건,False
+dialogue:border_threshold#0,act2_started,dialogue:bond_torvan_2,긴 휴식 장면 조건,False
+dialogue:border_threshold#0,act2_started,dialogue:bond_torvan_2,캠프 대화 조건,False
 dialogue:border_threshold#0,act2_started,dialogue:camp_bruna_act1,캠프 대화 조건,True
 dialogue:border_threshold#0,act2_started,dialogue:camp_bruna_act2,캠프 대화 조건,False
 dialogue:border_threshold#0,act2_started,dialogue:camp_iren_act1,캠프 대화 조건,True
@@ -83,6 +225,10 @@ dialogue:border_threshold#0,act2_started,dialogue:camp_torvan_act2,캠프 대화
 dialogue:border_threshold#0,act2_started,dialogue:clash_orso_iren,캠프 대화 조건,False
 dialogue:border_threshold#0,act2_started,dialogue:dream_garden_3,긴 휴식 장면 조건,False
 dialogue:border_threshold#0,act2_started,dialogue:lamplighter_bill,긴 휴식 장면 조건,False
+dialogue:border_threshold#0,act2_started,dialogue:night_border,긴 휴식 장면 조건,False
+dialogue:border_threshold#0,act2_started,dialogue:night_well,긴 휴식 장면 조건,True
+dialogue:border_threshold#0,act2_started,dialogue:sq_rowan,시작 노드 갈림(taken),False
+dialogue:border_threshold#0,act2_started,dialogue:sq_rowan,시작 노드 갈림(mill),False
 dialogue:border_threshold#0,act2_started,dialogue:torvan_rine,구역 진입 대화 조건,False
 dialogue:border_threshold#0,act2_started,quest:mq_halfsun,퀘스트 단계 crossed,False
 dialogue:border_threshold#0,act2_started,quest:mq_crossing,퀘스트 단계 crossed (완료),False
@@ -163,6 +309,7 @@ dialogue:calledan_factions#0,square_blocked,spawn:calledan/block_mage_2,인물·
 dialogue:calledan_factions#0,square_blocked,spawn:calledan/dariya_square,인물·적 등장 조건,False
 dialogue:calledan_factions#0,square_blocked,spawn:calledan/lm_debtor_square,인물·적 등장 조건,False
 dialogue:calledan_factions#0,square_blocked,spawn:calledan/house_asks,인물·적 등장 조건,True
+dialogue:calledan_factions#0,square_blocked,spawn:calledan/ch_looter,인물·적 등장 조건,True
 dialogue:calledan_factions#0,square_passed,spawn:calledan/block_knight_0,인물·적 등장 조건,True
 dialogue:calledan_factions#0,square_passed,spawn:calledan/block_knight_1,인물·적 등장 조건,True
 dialogue:calledan_factions#0,square_passed,spawn:calledan/block_knight_2,인물·적 등장 조건,True
@@ -190,6 +337,9 @@ dialogue:calledan_threshold#0,act3_started,dialogue:camp_orso_act3,캠프 대화
 dialogue:calledan_threshold#0,act3_started,dialogue:camp_sayra_act2,캠프 대화 조건,True
 dialogue:calledan_threshold#0,act3_started,dialogue:camp_sayra_act3,캠프 대화 조건,False
 dialogue:calledan_threshold#0,act3_started,dialogue:dream_garden_4,긴 휴식 장면 조건,False
+dialogue:calledan_threshold#0,act3_started,dialogue:night_anchor,긴 휴식 장면 조건,True
+dialogue:calledan_threshold#0,act3_started,dialogue:night_border,긴 휴식 장면 조건,True
+dialogue:calledan_threshold#0,act3_started,dialogue:night_tithe,긴 휴식 장면 조건,True
 dialogue:calledan_threshold#0,act3_started,quest:mq_halfsun,퀘스트 단계 act3,False
 dialogue:calledan_threshold#0,act3_started,quest:mq_seven_anchors,퀘스트 단계 end_left (완료),False
 dialogue:calledan_threshold#0,act3_started,quest:mq_seven_bells,퀘스트 시작,False
@@ -203,17 +353,28 @@ dialogue:calledan_threshold#0,act3_started,banter:banter_last_street,동료끼�
 dialogue:calledan_threshold#0,act3_started,banter:banter_quiet_city,동료끼리의 말,False
 dialogue:camp_bruna_act1#0,bruna_left,quest:cq_bruna,퀘스트 단계 left,False
 dialogue:camp_bruna_act1#0,bruna_left,quest:cq_bruna,퀘스트 단계 end_bruna_left (완료),False
+dialogue:camp_bruna_act1#0,bruna_left,epilogue:love_bruna,에필로그 묶음 love_bruna,True
 dialogue:camp_bruna_act1#0,bruna_told_brewery,option:bruna_high_priest/greet/0,선택지 조건,False
 dialogue:camp_bruna_act1#0,bruna_told_brewery,quest:cq_bruna,퀘스트 단계 brewery,False
+dialogue:camp_bruna_act1#0,ended_bruna,epilogue:love_bruna,에필로그 묶음 love_bruna,True
+dialogue:camp_bruna_act2#0,ended_bruna,epilogue:love_bruna,에필로그 묶음 love_bruna,True
+dialogue:camp_bruna_act3#0,ended_bruna,epilogue:love_bruna,에필로그 묶음 love_bruna,True
+dialogue:camp_iren_act1#0,ended_iren,epilogue:love_iren,에필로그 묶음 love_iren,True
 dialogue:camp_iren_act1#0,iren_mentioned_stars,quest:cq_iren,퀘스트 단계 stars,False
+dialogue:camp_iren_act2#0,ended_iren,epilogue:love_iren,에필로그 묶음 love_iren,True
+dialogue:camp_iren_act3#0,ended_iren,epilogue:love_iren,에필로그 묶음 love_iren,True
+dialogue:camp_isern_act1#0,ended_isern,epilogue:love_isern,에필로그 묶음 love_isern,True
 dialogue:camp_isern_act1#0,isern_pressed,dialogue:isern_letter,구역 진입 대화 조건,False
 dialogue:camp_isern_act1#0,isern_pressed,quest:cq_isern,퀘스트 단계 pressed,False
 dialogue:camp_isern_act1#0,isern_spared_doubt,quest:cq_isern,퀘스트 단계 spared,False
 dialogue:camp_isern_act1#0,isern_told_maren,quest:cq_isern,퀘스트 단계 maren,False
+dialogue:camp_isern_act2#0,ended_isern,epilogue:love_isern,에필로그 묶음 love_isern,True
 dialogue:camp_isern_act2#0,isern_left,option:isern_maren/greet/1,선택지 조건,False
 dialogue:camp_isern_act2#0,isern_left,option:isern_maren/greet/2,선택지 조건,True
 dialogue:camp_isern_act2#0,isern_left,quest:cq_isern,퀘스트 단계 isern_left,False
 dialogue:camp_isern_act2#0,isern_left,quest:cq_isern,퀘스트 단계 end_isern_left (완료),False
+dialogue:camp_isern_act2#0,isern_left,epilogue:love_isern,에필로그 묶음 love_isern,True
+dialogue:camp_isern_act3#0,ended_isern,epilogue:love_isern,에필로그 묶음 love_isern,True
 dialogue:camp_last_night#0,last_night_seen,option:gnomon_gate/greet/0,선택지 조건,True
 dialogue:camp_last_night#0,last_night_seen,dialogue:tis_last_night,캠프 대화 조건,False
 dialogue:camp_last_night#0,last_night_seen,dialogue:torvan_gate,캠프 대화 조건,False
@@ -235,6 +396,7 @@ dialogue:camp_last_night#0,vow_orso,vow:orso,약속이 전투에서 돌아옴,Fa
 dialogue:camp_last_night#0,vow_sayra,vow:sayra,약속이 전투에서 돌아옴,False
 dialogue:camp_last_night#0,vow_tis,vow:tis,약속이 전투에서 돌아옴,False
 dialogue:camp_last_night#0,vow_torvan,vow:torvan,약속이 전투에서 돌아옴,False
+dialogue:camp_leonic_act1#0,ended_leonic,epilogue:love_leonic,에필로그 묶음 love_leonic,True
 dialogue:camp_leonic_act1#0,leonic_dark,option:gnomon_gate/leonic/3,선택지 조건,False
 dialogue:camp_leonic_act1#0,leonic_dark,option:lamplighter_bill/leonic/3,선택지 조건,False
 dialogue:camp_leonic_act1#0,leonic_dark,option:lamplighter_bill/insist/1,선택지 조건,False
@@ -243,35 +405,53 @@ dialogue:camp_leonic_act1#0,leonic_dark,banter:banter_bad_customer,동료끼리�
 dialogue:camp_leonic_act1#0,leonic_doubts_father,quest:cq_leonic,퀘스트 단계 doubts,False
 dialogue:camp_leonic_act1#0,leonic_hat_off,option:lamplighter_bill/leonic/2,선택지 조건,False
 dialogue:camp_leonic_act1#0,leonic_pact_mentioned,quest:cq_leonic,퀘스트 단계 pact,False
+dialogue:camp_leonic_act2#0,ended_leonic,epilogue:love_leonic,에필로그 묶음 love_leonic,True
+dialogue:camp_leonic_act3#0,ended_leonic,epilogue:love_leonic,에필로그 묶음 love_leonic,True
+dialogue:camp_orso_act1#0,ended_orso,epilogue:love_orso,에필로그 묶음 love_orso,True
+dialogue:camp_orso_act1#0,orso_told_mother,dialogue:bond_orso_3,긴 휴식 장면 조건,False
+dialogue:camp_orso_act1#0,orso_told_mother,dialogue:bond_orso_3,캠프 대화 조건,False
 dialogue:camp_orso_act1#0,orso_told_mother,quest:cq_orso,퀘스트 단계 mother,False
+dialogue:camp_orso_act2#0,ended_orso,epilogue:love_orso,에필로그 묶음 love_orso,True
+dialogue:camp_orso_act3#0,ended_orso,epilogue:love_orso,에필로그 묶음 love_orso,True
+dialogue:camp_sayra_act1#0,ended_sayra,epilogue:love_sayra,에필로그 묶음 love_sayra,True
 dialogue:camp_sayra_act1#0,sayra_recognized_torvan,quest:cq_sayra,퀘스트 단계 face,False
 dialogue:camp_sayra_act1#0,sayra_secret_kept,quest:cq_sayra,퀘스트 단계 secret,False
-dialogue:camp_sayra_act1#0,sayra_told_origin,option:camp_sayra_act1/greet/2,선택지 조건,False
+dialogue:camp_sayra_act1#0,sayra_told_origin,option:camp_sayra_act1/greet/3,선택지 조건,False
 dialogue:camp_sayra_act1#0,sayra_told_origin,quest:cq_sayra,퀘스트 단계 origin,False
 dialogue:camp_sayra_act1#0,sayra_will_tell,option:marok_camp/sayra/0,선택지 조건,False
 dialogue:camp_sayra_act1#0,sayra_will_tell,quest:cq_sayra,퀘스트 단계 will_tell,False
+dialogue:camp_sayra_act2#0,ended_sayra,epilogue:love_sayra,에필로그 묶음 love_sayra,True
+dialogue:camp_sayra_act3#0,ended_sayra,epilogue:love_sayra,에필로그 묶음 love_sayra,True
 dialogue:camp_sayra_act3#0,sayra_cast_cloak,quest:cq_sayra,퀘스트 단계 cloak (완료),False
 dialogue:camp_sayra_act3#0,sayra_took_oath,dialogue:sayra_last,이어지는 장면 조건,False
 dialogue:camp_sayra_act3#0,sayra_took_oath,quest:cq_sayra,퀘스트 단계 oath,False
 dialogue:camp_sayra_act3#0,sayra_took_oath,quest:cq_sayra,퀘스트 단계 end_oath_set (완료),False
 dialogue:camp_sayra_act3#0,sayra_took_oath,quest:cq_sayra,퀘스트 단계 end_oath_endless (완료),False
+dialogue:camp_tis_act1#0,ended_tis,epilogue:love_tis,에필로그 묶음 love_tis,True
 dialogue:camp_tis_act1#0,tis_told_father,quest:cq_tis,퀘스트 단계 father,False
 dialogue:camp_tis_act1#0,tis_voice_scared,quest:cq_tis,퀘스트 단계 scared,False
+dialogue:camp_tis_act2#0,ended_tis,epilogue:love_tis,에필로그 묶음 love_tis,True
 dialogue:camp_tis_act2#0,tis_left,quest:cq_tis,퀘스트 단계 tis_left,False
 dialogue:camp_tis_act2#0,tis_left,quest:cq_tis,퀘스트 단계 end_tis_left (완료),False
 dialogue:camp_tis_act2#0,tis_left,epilogue:tis/tis_1,에필로그 장면,False
+dialogue:camp_tis_act2#0,tis_left,epilogue:love_tis,에필로그 묶음 love_tis,True
+dialogue:camp_tis_act2#0,tis_own_voice,dialogue:bond_tis_3,긴 휴식 장면 조건,False
+dialogue:camp_tis_act2#0,tis_own_voice,dialogue:bond_tis_3,캠프 대화 조건,False
 dialogue:camp_tis_act2#0,tis_own_voice,option:tis_last_night/greet/2,선택지 조건,False
 dialogue:camp_tis_act2#0,tis_own_voice,quest:cq_tis,퀘스트 단계 own,False
+dialogue:camp_torvan_act1#0,ended_torvan,epilogue:love_torvan,에필로그 묶음 love_torvan,True
 dialogue:camp_torvan_act1#0,torvan_left,spawn:camp/rine,인물·적 등장 조건,True
 dialogue:camp_torvan_act1#0,torvan_left,spawn:seventh_gate/torvan_waiting,인물·적 등장 조건,False
 dialogue:camp_torvan_act1#0,torvan_left,quest:cq_torvan,퀘스트 단계 left,False
 dialogue:camp_torvan_act1#0,torvan_left,quest:cq_torvan,퀘스트 단계 end_torvan_left (완료),False
 dialogue:camp_torvan_act1#0,torvan_left,epilogue:torvan/torvan_1,에필로그 장면,False
 dialogue:camp_torvan_act1#0,torvan_left,epilogue:torvan/torvan_2,에필로그 장면,False
-dialogue:camp_torvan_act1#0,torvan_stays_bitter,option:camp_torvan_act2/greet/4,선택지 조건,False
+dialogue:camp_torvan_act1#0,torvan_left,epilogue:love_torvan,에필로그 묶음 love_torvan,True
+dialogue:camp_torvan_act1#0,torvan_stays_bitter,option:camp_torvan_act2/greet/5,선택지 조건,False
 dialogue:camp_torvan_act1#0,torvan_told_rine,quest:cq_torvan,퀘스트 단계 rine,False
 dialogue:camp_torvan_act1#0,torvan_trusts_party,option:torvan_gate/greet/2,선택지 조건,True
 dialogue:camp_torvan_act1#0,torvan_trusts_party,option:torvan_gate/greet/3,선택지 조건,False
+dialogue:camp_torvan_act2#0,ended_torvan,epilogue:love_torvan,에필로그 묶음 love_torvan,True
 dialogue:camp_torvan_act2#0,torvan_accepts_rine,quest:cq_torvan,퀘스트 단계 accepts,False
 dialogue:camp_torvan_act2#0,torvan_left,spawn:camp/rine,인물·적 등장 조건,True
 dialogue:camp_torvan_act2#0,torvan_left,spawn:seventh_gate/torvan_waiting,인물·적 등장 조건,False
@@ -279,10 +459,15 @@ dialogue:camp_torvan_act2#0,torvan_left,quest:cq_torvan,퀘스트 단계 left,Fa
 dialogue:camp_torvan_act2#0,torvan_left,quest:cq_torvan,퀘스트 단계 end_torvan_left (완료),False
 dialogue:camp_torvan_act2#0,torvan_left,epilogue:torvan/torvan_1,에필로그 장면,False
 dialogue:camp_torvan_act2#0,torvan_left,epilogue:torvan/torvan_2,에필로그 장면,False
+dialogue:camp_torvan_act2#0,torvan_left,epilogue:love_torvan,에필로그 묶음 love_torvan,True
 dialogue:clash_leonic_isern#0,leonic_walked_out,epilogue:leonic/leonic_walked,에필로그 장면,False
+dialogue:clash_leonic_isern#0,leonic_walked_out,epilogue:love_leonic,에필로그 묶음 love_leonic,True
 dialogue:clash_orso_iren#0,orso_walked_out,epilogue:orso/orso_walked,에필로그 장면,False
+dialogue:clash_orso_iren#0,orso_walked_out,epilogue:love_orso,에필로그 묶음 love_orso,True
 dialogue:clash_sayra_bruna#0,sayra_walked_out,epilogue:sayra/sayra_walked,에필로그 장면,False
+dialogue:clash_sayra_bruna#0,sayra_walked_out,epilogue:love_sayra,에필로그 묶음 love_sayra,True
 dialogue:clash_torvan_tis#0,torvan_walked_out,epilogue:torvan/torvan_walked,에필로그 장면,False
+dialogue:clash_torvan_tis#0,torvan_walked_out,epilogue:love_torvan,에필로그 묶음 love_torvan,True
 dialogue:cloister_song#0,os_priests_rest,spawn:olune_sanctum/court_priest_0,인물·적 등장 조건,True
 dialogue:cloister_song#0,os_priests_rest,spawn:olune_sanctum/court_priest_1,인물·적 등장 조건,True
 dialogue:cloister_song#0,os_priests_rest,spawn:olune_sanctum/court_priest_2,인물·적 등장 조건,True
@@ -354,6 +539,7 @@ dialogue:debt_collector#1,orso_given_to_house,quest:sq_deferred_tithe,퀘스트 
 dialogue:debt_collector#1,orso_given_to_house,quest:cq_orso,퀘스트 단계 given (완료),False
 dialogue:debt_collector#1,orso_given_to_house,epilogue:orso/orso_1,에필로그 장면,False
 dialogue:debt_collector#1,orso_given_to_house,epilogue:orso/orso_2,에필로그 장면,False
+dialogue:debt_collector#1,orso_given_to_house,epilogue:love_orso,에필로그 묶음 love_orso,True
 dialogue:dream_garden_1#0,dream1_seen,quest:mq_halfsun,퀘스트 단계 dream,False
 dialogue:dream_garden_1#0,dream1_seen,quest:mq_dream_garden,퀘스트 시작,False
 dialogue:dream_garden_1#0,dream_old_man_sad,option:dream_garden_1/greet/3,선택지 조건,False
@@ -377,7 +563,7 @@ dialogue:dream_garden_4#0,dream4_seen,dialogue:camp_last_night,긴 휴식 장면
 dialogue:dream_garden_4#0,dream4_seen,quest:mq_dream_garden,퀘스트 단계 last,False
 dialogue:dream_garden_4#0,mark_refused_3,option:vesperon_last/q3/0,선택지 조건,False
 dialogue:dream_garden_4#0,mark_refused_3,quest:mq_dream_garden,퀘스트 단계 refused3 (완료),False
-dialogue:dream_garden_4#0,mark_spread_3,option:camp_sayra_act3/greet/2,선택지 조건,False
+dialogue:dream_garden_4#0,mark_spread_3,option:camp_sayra_act3/greet/3,선택지 조건,False
 dialogue:dream_garden_4#0,mark_spread_3,option:last_bell/greet/2,선택지 조건,False
 dialogue:dream_garden_4#0,mark_spread_3,option:last_bell/greet/3,선택지 조건,True
 dialogue:dream_garden_4#0,mark_spread_3,option:vesperon_last/greet/4,선택지 조건,False
@@ -388,10 +574,26 @@ dialogue:dream_garden_4#0,mark_spread_3,brand_power:amber_gaze,낙인의 힘 획
 dialogue:eve_of_border#0,act1_seven_truth,quest:mq_halfsun,퀘스트 단계 seven,False
 dialogue:eve_of_border#0,act1_seven_truth,quest:mq_crossing,퀘스트 단계 seven,False
 dialogue:eve_of_border#0,dream2_seen,quest:mq_dream_garden,퀘스트 단계 seven,False
+dialogue:favor_bruna#0,bruna_walked_out,epilogue:bruna/bruna_walked,에필로그 장면,False
+dialogue:favor_bruna#0,bruna_walked_out,epilogue:love_bruna,에필로그 묶음 love_bruna,True
+dialogue:favor_iren#0,iren_walked_out,epilogue:iren/iren_walked,에필로그 장면,False
+dialogue:favor_iren#0,iren_walked_out,epilogue:love_iren,에필로그 묶음 love_iren,True
+dialogue:favor_isern#0,isern_walked_out,epilogue:isern/isern_walked,에필로그 장면,False
+dialogue:favor_isern#0,isern_walked_out,epilogue:love_isern,에필로그 묶음 love_isern,True
+dialogue:favor_leonic#0,leonic_walked_out,epilogue:leonic/leonic_walked,에필로그 장면,False
+dialogue:favor_leonic#0,leonic_walked_out,epilogue:love_leonic,에필로그 묶음 love_leonic,True
+dialogue:favor_orso#0,orso_walked_out,epilogue:orso/orso_walked,에필로그 장면,False
+dialogue:favor_orso#0,orso_walked_out,epilogue:love_orso,에필로그 묶음 love_orso,True
+dialogue:favor_sayra#0,sayra_walked_out,epilogue:sayra/sayra_walked,에필로그 장면,False
+dialogue:favor_sayra#0,sayra_walked_out,epilogue:love_sayra,에필로그 묶음 love_sayra,True
+dialogue:favor_tis#0,tis_walked_out,epilogue:tis/tis_walked,에필로그 장면,False
+dialogue:favor_tis#0,tis_walked_out,epilogue:love_tis,에필로그 묶음 love_tis,True
+dialogue:favor_torvan#0,torvan_walked_out,epilogue:torvan/torvan_walked,에필로그 장면,False
+dialogue:favor_torvan#0,torvan_walked_out,epilogue:love_torvan,에필로그 묶음 love_torvan,True
 dialogue:fenel_note#0,fenel_seeks_self,option:fenel_last/king/1,선택지 조건,False
 dialogue:fenel_note#0,fenel_seeks_self,option:fenel_vault/greet/1,선택지 조건,False
 dialogue:fenel_note#0,fenel_trail_1,spawn:calledan/fenel_last,인물·적 등장 조건,False
-dialogue:garden_vesperon#0,bargain_for_iren,option:camp_iren_act2/greet/3,선택지 조건,False
+dialogue:garden_vesperon#0,bargain_for_iren,option:camp_iren_act2/greet/4,선택지 조건,False
 dialogue:garden_vesperon#0,bargain_for_iren,option:garden_vesperon/greet/4,선택지 조건,True
 dialogue:garden_vesperon#0,bargain_for_iren,option:garden_vesperon/ask/4,선택지 조건,True
 dialogue:garden_vesperon#0,bargain_for_iren,option:vesperon_last/q1/4,선택지 조건,False
@@ -429,7 +631,7 @@ dialogue:garden_vesperon#0,vesperon_defied,quest:mq_dream_garden,퀘스트 단�
 dialogue:garden_vesperon#0,vesperon_heard_out,option:vesperon_last/greet/0,선택지 조건,False
 dialogue:garden_vesperon#0,vesperon_heard_out,option:vesperon_last/q1/2,선택지 조건,False
 dialogue:garden_vesperon#0,vesperon_heard_out,quest:mq_dream_garden,퀘스트 단계 heard,False
-dialogue:garden_vesperon#0,vesperon_met,option:camp_isern_act2/greet/2,선택지 조건,False
+dialogue:garden_vesperon#0,vesperon_met,option:camp_isern_act2/greet/3,선택지 조건,False
 dialogue:garden_vesperon#0,vesperon_met,dialogue:dream_garden_3,긴 휴식 장면 조건,False
 dialogue:garden_vesperon#0,vesperon_met,quest:mq_dream_garden,퀘스트 단계 met,False
 dialogue:garden_vesperon#0,vesperon_sincere,option:garden_vesperon/greet/5,선택지 조건,False
@@ -439,7 +641,7 @@ dialogue:gnomon_gate#1,gate_open,spawn:calledan/gate_shade_1,인물·적 등장 
 dialogue:gnomon_gate#1,gate_open,spawn:calledan/gate_shade_2,인물·적 등장 조건,True
 dialogue:gnomon_gate#1,gate_open,spawn:calledan/gate_shade_3,인물·적 등장 조건,True
 dialogue:gnomon_gate#1,gate_open,transition:calledan/gnomon,맵 이동 칸 조건,False
-dialogue:gnomon_gate#1,gate_open,scenery:calledan/mood13,빛과 색이 바뀜,False
+dialogue:gnomon_gate#1,gate_open,scenery:calledan/mood20,빛과 색이 바뀜,False
 dialogue:gnomon_gate#1,gate_open,cutscene:calledan_gate,컷신 조건,True
 dialogue:gnomon_gate#1,lamplighter_yielded,quest:mq_gnomon,퀘스트 단계 lamp,False
 dialogue:gnomon_gate#1,leonic_kept_tithe,quest:cq_leonic,퀘스트 단계 son (완료),False
@@ -449,6 +651,7 @@ dialogue:gnomon_gate#1,leonic_lamp_out,node:lamplighter_bells/leonic,조건부 �
 dialogue:gnomon_gate#1,leonic_lamp_out,quest:cq_leonic,퀘스트 단계 lamp_out (완료),False
 dialogue:gnomon_gate#1,leonic_lamp_out,epilogue:leonic/leonic_1,에필로그 장면,False
 dialogue:gnomon_gate#1,leonic_lamp_out,epilogue:leonic/leonic_2,에필로그 장면,False
+dialogue:gnomon_gate#1,leonic_lamp_out,epilogue:love_leonic,에필로그 묶음 love_leonic,True
 dialogue:gnomon_gate#1,leonic_opened_land,dialogue:calledan_odric,시작 노드 갈림(greet),False
 dialogue:gnomon_gate#1,leonic_opened_land,node:calledan_odric/greet,조건부 대사,False
 dialogue:gnomon_gate#1,leonic_opened_land,option:calledan_odric/greet/1,선택지 조건,False
@@ -492,6 +695,14 @@ dialogue:gnomon_threshold#0,world_endless,epilogue:bruna/bruna_3,에필로그 �
 dialogue:gnomon_threshold#0,world_endless,epilogue:bruna/bruna_5,에필로그 장면,False
 dialogue:gnomon_threshold#0,world_endless,epilogue:leonic/leonic_5,에필로그 장면,False
 dialogue:gnomon_threshold#0,world_endless,epilogue:orso/orso_6,에필로그 장면,False
+dialogue:gnomon_threshold#0,world_endless,epilogue:love_torvan/love_torvan_endless,에필로그 장면,False
+dialogue:gnomon_threshold#0,world_endless,epilogue:love_tis/love_tis_endless,에필로그 장면,False
+dialogue:gnomon_threshold#0,world_endless,epilogue:love_isern/love_isern_endless,에필로그 장면,False
+dialogue:gnomon_threshold#0,world_endless,epilogue:love_bruna/love_bruna_endless,에필로그 장면,False
+dialogue:gnomon_threshold#0,world_endless,epilogue:love_leonic/love_leonic_endless,에필로그 장면,False
+dialogue:gnomon_threshold#0,world_endless,epilogue:love_iren/love_iren_endless,에필로그 장면,False
+dialogue:gnomon_threshold#0,world_endless,epilogue:love_sayra/love_sayra_endless,에필로그 장면,False
+dialogue:gnomon_threshold#0,world_endless,epilogue:love_orso/love_orso_endless,에필로그 장면,False
 dialogue:gnomon_threshold#0,world_endless,epilogue:last/endless,에필로그 장면,False
 dialogue:gnomon_threshold#0,world_endless,code:epilogue,에필로그 시작(엔진),False
 dialogue:goblin_toll#2,goblin_bluffing,option:goblin_toll/greet/1,선택지 조건,False
@@ -535,20 +746,26 @@ dialogue:iren_convoy#0,iren_convoy_complete,spawn:camp/iren,인물·적 등장 �
 dialogue:iren_convoy#0,iren_convoy_complete,spawn:vartan_march/iren,인물·적 등장 조건,True
 dialogue:iren_convoy#0,iren_convoy_complete,quest:cq_iren,퀘스트 단계 complete,False
 dialogue:iren_convoy#0,iren_let_one_go,node:abbess_serei/given_line,조건부 대사,False
-dialogue:iren_convoy#0,iren_let_one_go,option:camp_iren_act1/greet/2,선택지 조건,False
+dialogue:iren_convoy#0,iren_let_one_go,option:camp_iren_act1/greet/3,선택지 조건,False
 dialogue:iren_convoy#0,iren_let_one_go,option:iren_hospice/truth/2,선택지 조건,False
 dialogue:iren_convoy#0,iren_let_one_go,option:iren_last/greet/2,선택지 조건,False
 dialogue:iren_convoy#0,iren_let_one_go,spawn:camp/iren,인물·적 등장 조건,False
 dialogue:iren_convoy#0,iren_let_one_go,spawn:vartan_march/iren,인물·적 등장 조건,True
 dialogue:iren_convoy#0,iren_let_one_go,quest:cq_iren,퀘스트 단계 let_one,False
 dialogue:iren_convoy#0,iren_let_one_go,epilogue:iren/iren_6_haskin,에필로그 장면,False
-dialogue:iren_hospice#1,iren_faith_kept,option:camp_iren_act2/greet/2,선택지 조건,False
+dialogue:iren_hospice#1,iren_faith_kept,dialogue:bond_iren_3,긴 휴식 장면 조건,False
+dialogue:iren_hospice#1,iren_faith_kept,dialogue:bond_iren_3,캠프 대화 조건,False
+dialogue:iren_hospice#1,iren_faith_kept,option:camp_iren_act2/greet/3,선택지 조건,False
 dialogue:iren_hospice#1,iren_faith_kept,quest:cq_iren,퀘스트 단계 faith,False
-dialogue:iren_hospice#1,iren_freed_kept,option:camp_iren_act2/greet/1,선택지 조건,False
+dialogue:iren_hospice#1,iren_freed_kept,dialogue:bond_iren_3,긴 휴식 장면 조건,False
+dialogue:iren_hospice#1,iren_freed_kept,dialogue:bond_iren_3,캠프 대화 조건,False
+dialogue:iren_hospice#1,iren_freed_kept,option:camp_iren_act2/greet/2,선택지 조건,False
 dialogue:iren_hospice#1,iren_freed_kept,quest:cq_iren,퀘스트 단계 freed,False
 dialogue:iren_hospice#1,iren_freed_kept,epilogue:iren,에필로그 묶음 iren,False
 dialogue:iren_hospice#1,iren_freed_kept,epilogue:iren/iren_10,에필로그 장면,False
-dialogue:iren_hospice#1,iren_turned,option:camp_iren_act2/greet/0,선택지 조건,False
+dialogue:iren_hospice#1,iren_turned,dialogue:bond_iren_3,긴 휴식 장면 조건,False
+dialogue:iren_hospice#1,iren_turned,dialogue:bond_iren_3,캠프 대화 조건,False
+dialogue:iren_hospice#1,iren_turned,option:camp_iren_act2/greet/1,선택지 조건,False
 dialogue:iren_hospice#1,iren_turned,option:iren_last/greet/1,선택지 조건,False
 dialogue:iren_hospice#1,iren_turned,quest:cq_iren,퀘스트 단계 turned,False
 dialogue:iren_hospice#1,iren_turned,epilogue:iren,에필로그 묶음 iren,False
@@ -560,11 +777,13 @@ dialogue:iren_last#0,iren_chose_end,quest:cq_iren,퀘스트 단계 end (완료),
 dialogue:iren_last#0,iren_chose_end,epilogue:iren/iren_6_haskin,에필로그 장면,False
 dialogue:iren_last#0,iren_chose_end,epilogue:iren/iren_6,에필로그 장면,False
 dialogue:iren_last#0,iren_chose_end,epilogue:iren/iren_7,에필로그 장면,False
+dialogue:iren_last#0,iren_chose_end,epilogue:love_iren/love_iren_sun,에필로그 장면,False
 dialogue:iren_last#0,iren_fought_last,spawn:gnomon/iren_foe,인물·적 등장 조건,False
 dialogue:iren_last#0,iren_fought_last,quest:cq_iren,퀘스트 단계 fought,False
 dialogue:iren_last#0,iren_fought_last,epilogue:iren/iren_8,에필로그 장면,False
 dialogue:iren_last#0,iren_kept_by_king,quest:cq_iren,퀘스트 단계 king (완료),False
 dialogue:iren_last#0,iren_kept_by_king,epilogue:iren/iren_3,에필로그 장면,False
+dialogue:iren_last#0,iren_kept_by_king,epilogue:love_iren,에필로그 묶음 love_iren,True
 dialogue:iren_shelter_guard#1,iren_went_home,spawn:camp/iren,인물·적 등장 조건,True
 dialogue:iren_shelter_guard#1,iren_withdrew,dialogue:iren_hospice,구역 진입 대화 조건,False
 dialogue:iren_shelter_guard#1,iren_withdrew,option:vesperon_last/q2/3,선택지 조건,False
@@ -575,12 +794,29 @@ dialogue:iren_shelter_guard#1,iren_withdrew,spawn:vartan_march/tithe_monk_0,인�
 dialogue:iren_shelter_guard#1,iren_withdrew,quest:cq_iren,퀘스트 시작,False
 dialogue:iren_shelter_guard#1,iren_withdrew,quest:cq_iren,퀘스트 단계 withdrew,False
 dialogue:isern_letter#0,isern_chose_himself,quest:cq_isern,퀘스트 단계 chose,False
-dialogue:isern_letter#0,isern_letter_burned,option:camp_isern_act2/greet/1,선택지 조건,False
+dialogue:isern_letter#0,isern_letter_burned,dialogue:bond_isern_3,긴 휴식 장면 조건,False
+dialogue:isern_letter#0,isern_letter_burned,dialogue:bond_isern_3,캠프 대화 조건,False
+dialogue:isern_letter#0,isern_letter_burned,option:camp_isern_act2/greet/2,선택지 조건,False
 dialogue:isern_letter#0,isern_letter_burned,option:isern_maren/isern/1,선택지 조건,False
 dialogue:isern_letter#0,isern_letter_burned,quest:cq_isern,퀘스트 단계 burned,False
+dialogue:isern_letter#0,isern_memory_restored,node:bond_isern_1/greet,조건부 대사,False
+dialogue:isern_letter#0,isern_memory_restored,node:bond_isern_1/ask,조건부 대사,False
+dialogue:isern_letter#0,isern_memory_restored,node:bond_isern_1/spark,조건부 대사,False
+dialogue:isern_letter#0,isern_memory_restored,node:bond_isern_1/pal,조건부 대사,False
+dialogue:isern_letter#0,isern_memory_restored,node:bond_isern_2/heart,조건부 대사,False
+dialogue:isern_letter#0,isern_memory_restored,node:bond_isern_2/yes,조건부 대사,False
+dialogue:isern_letter#0,isern_memory_restored,node:bond_isern_2/no,조건부 대사,False
+dialogue:isern_letter#0,isern_memory_restored,node:bond_isern_2/taken,조건부 대사,False
+dialogue:isern_letter#0,isern_memory_restored,dialogue:bond_isern_3,긴 휴식 장면 조건,False
+dialogue:isern_letter#0,isern_memory_restored,dialogue:bond_isern_3,캠프 대화 조건,False
+dialogue:isern_letter#0,isern_memory_restored,node:bond_isern_3/greet,조건부 대사,False
+dialogue:isern_letter#0,isern_memory_restored,node:bond_isern_3/pal,조건부 대사,False
+dialogue:isern_letter#0,isern_memory_restored,node:bond_isern_3/love,조건부 대사,False
+dialogue:isern_letter#0,isern_memory_restored,node:bond_isern_3/good,조건부 대사,False
+dialogue:isern_letter#0,isern_memory_restored,node:bond_isern_3/over,조건부 대사,False
 dialogue:isern_letter#0,isern_memory_restored,option:calledan_factions/greet/6,선택지 조건,False
-dialogue:isern_letter#0,isern_memory_restored,option:camp_isern_act2/greet/0,선택지 조건,False
-dialogue:isern_letter#0,isern_memory_restored,option:camp_isern_act2/greet/3,선택지 조건,False
+dialogue:isern_letter#0,isern_memory_restored,option:camp_isern_act2/greet/1,선택지 조건,False
+dialogue:isern_letter#0,isern_memory_restored,option:camp_isern_act2/greet/4,선택지 조건,False
 dialogue:isern_letter#0,isern_memory_restored,node:camp_isern_act2/student,조건부 대사,False
 dialogue:isern_letter#0,isern_memory_restored,node:camp_isern_act2/daily,조건부 대사,False
 dialogue:isern_letter#0,isern_memory_restored,node:camp_isern_act3/maren,조건부 대사,False
@@ -610,12 +846,29 @@ dialogue:isern_letter#0,isern_memory_restored,quest:cq_isern,퀘스트 단계 re
 dialogue:isern_letter#0,isern_memory_restored,banter:banter_i_knew,동료끼리의 말,False
 dialogue:isern_letter#0,isern_memory_restored,banter:banter_no_proof,동료끼리의 말,True
 dialogue:isern_letter#1,isern_chose_himself,quest:cq_isern,퀘스트 단계 chose,False
-dialogue:isern_letter#1,isern_letter_burned,option:camp_isern_act2/greet/1,선택지 조건,False
+dialogue:isern_letter#1,isern_letter_burned,dialogue:bond_isern_3,긴 휴식 장면 조건,False
+dialogue:isern_letter#1,isern_letter_burned,dialogue:bond_isern_3,캠프 대화 조건,False
+dialogue:isern_letter#1,isern_letter_burned,option:camp_isern_act2/greet/2,선택지 조건,False
 dialogue:isern_letter#1,isern_letter_burned,option:isern_maren/isern/1,선택지 조건,False
 dialogue:isern_letter#1,isern_letter_burned,quest:cq_isern,퀘스트 단계 burned,False
+dialogue:isern_letter#1,isern_memory_restored,node:bond_isern_1/greet,조건부 대사,False
+dialogue:isern_letter#1,isern_memory_restored,node:bond_isern_1/ask,조건부 대사,False
+dialogue:isern_letter#1,isern_memory_restored,node:bond_isern_1/spark,조건부 대사,False
+dialogue:isern_letter#1,isern_memory_restored,node:bond_isern_1/pal,조건부 대사,False
+dialogue:isern_letter#1,isern_memory_restored,node:bond_isern_2/heart,조건부 대사,False
+dialogue:isern_letter#1,isern_memory_restored,node:bond_isern_2/yes,조건부 대사,False
+dialogue:isern_letter#1,isern_memory_restored,node:bond_isern_2/no,조건부 대사,False
+dialogue:isern_letter#1,isern_memory_restored,node:bond_isern_2/taken,조건부 대사,False
+dialogue:isern_letter#1,isern_memory_restored,dialogue:bond_isern_3,긴 휴식 장면 조건,False
+dialogue:isern_letter#1,isern_memory_restored,dialogue:bond_isern_3,캠프 대화 조건,False
+dialogue:isern_letter#1,isern_memory_restored,node:bond_isern_3/greet,조건부 대사,False
+dialogue:isern_letter#1,isern_memory_restored,node:bond_isern_3/pal,조건부 대사,False
+dialogue:isern_letter#1,isern_memory_restored,node:bond_isern_3/love,조건부 대사,False
+dialogue:isern_letter#1,isern_memory_restored,node:bond_isern_3/good,조건부 대사,False
+dialogue:isern_letter#1,isern_memory_restored,node:bond_isern_3/over,조건부 대사,False
 dialogue:isern_letter#1,isern_memory_restored,option:calledan_factions/greet/6,선택지 조건,False
-dialogue:isern_letter#1,isern_memory_restored,option:camp_isern_act2/greet/0,선택지 조건,False
-dialogue:isern_letter#1,isern_memory_restored,option:camp_isern_act2/greet/3,선택지 조건,False
+dialogue:isern_letter#1,isern_memory_restored,option:camp_isern_act2/greet/1,선택지 조건,False
+dialogue:isern_letter#1,isern_memory_restored,option:camp_isern_act2/greet/4,선택지 조건,False
 dialogue:isern_letter#1,isern_memory_restored,node:camp_isern_act2/student,조건부 대사,False
 dialogue:isern_letter#1,isern_memory_restored,node:camp_isern_act2/daily,조건부 대사,False
 dialogue:isern_letter#1,isern_memory_restored,node:camp_isern_act3/maren,조건부 대사,False
@@ -646,15 +899,18 @@ dialogue:isern_letter#1,isern_memory_restored,banter:banter_i_knew,동료끼리�
 dialogue:isern_letter#1,isern_memory_restored,banter:banter_no_proof,동료끼리의 말,True
 dialogue:isern_maren#1,isern_fled_with_maren,quest:cq_isern,퀘스트 단계 fled (완료),False
 dialogue:isern_maren#1,isern_fled_with_maren,epilogue:isern/isern_8,에필로그 장면,False
+dialogue:isern_maren#1,isern_fled_with_maren,epilogue:love_isern,에필로그 묶음 love_isern,True
 dialogue:isern_maren#1,isern_holds_angle,quest:cq_isern,퀘스트 단계 holds,False
 dialogue:isern_maren#1,isern_holds_angle,epilogue:isern/isern_3,에필로그 장면,False
 dialogue:isern_maren#1,isern_holds_angle,epilogue:isern/isern_4,에필로그 장면,False
 dialogue:isern_maren#1,isern_holds_angle,epilogue:isern/isern_5,에필로그 장면,False
+dialogue:isern_maren#1,isern_holds_angle,epilogue:love_isern,에필로그 묶음 love_isern,True
 dialogue:isern_maren#1,isern_reversed_calc,option:last_bell/greet/5,선택지 조건,False
 dialogue:isern_maren#1,isern_reversed_calc,quest:cq_isern,퀘스트 단계 reversed (완료),False
 dialogue:isern_maren#1,isern_took_heir,quest:cq_isern,퀘스트 단계 heir (완료),False
 dialogue:isern_maren#1,isern_took_heir,epilogue:isern/isern_6,에필로그 장면,False
 dialogue:isern_maren#1,isern_took_heir,epilogue:isern/isern_7,에필로그 장면,False
+dialogue:isern_maren#1,isern_took_heir,epilogue:love_isern,에필로그 묶음 love_isern,True
 dialogue:isern_maren#1,maren_freed,spawn:gnomon/maren,인물·적 등장 조건,True
 dialogue:isern_maren#1,maren_freed,quest:cq_isern,퀘스트 단계 maren_freed,False
 dialogue:isern_maren#1,maren_met,quest:cq_isern,퀘스트 단계 maren_met,False
@@ -669,22 +925,28 @@ dialogue:lamplighter_bells#0,knows_wick,quest:mq_halfsun,퀘스트 단계 wick,F
 dialogue:lamplighter_bells#0,knows_wick,quest:mq_seven_bells,퀘스트 단계 wick,False
 dialogue:lamplighter_bells#0,leonic_debt_taken,option:lamplighter_bells/deal/2,선택지 조건,True
 dialogue:lamplighter_bells#0,name_erased,option:lamplighter_bells/deal/3,선택지 조건,True
+dialogue:lamplighter_bill#0,leonic_pact_broken,dialogue:bond_leonic_3,긴 휴식 장면 조건,False
+dialogue:lamplighter_bill#0,leonic_pact_broken,dialogue:bond_leonic_3,캠프 대화 조건,False
 dialogue:lamplighter_bill#0,leonic_pact_broken,option:calledan_inn_halda/greet/2,선택지 조건,False
 dialogue:lamplighter_bill#0,leonic_pact_broken,option:calledan_inn_merchant/greet/2,선택지 조건,False
 dialogue:lamplighter_bill#0,leonic_pact_broken,option:calledan_inn_orel/greet/3,선택지 조건,False
 dialogue:lamplighter_bill#0,leonic_pact_broken,node:camp_last_night/leonic_2,조건부 대사,False
-dialogue:lamplighter_bill#0,leonic_pact_broken,option:camp_leonic_act2/greet/0,선택지 조건,False
+dialogue:lamplighter_bill#0,leonic_pact_broken,option:camp_leonic_act2/greet/1,선택지 조건,False
 dialogue:lamplighter_bill#0,leonic_pact_broken,node:camp_leonic_act3/hat,조건부 대사,False
 dialogue:lamplighter_bill#0,leonic_pact_broken,option:gnomon_gate/greet/6,선택지 조건,False
 dialogue:lamplighter_bill#0,leonic_pact_broken,node:lamplighter_bells/leonic,조건부 대사,False
 dialogue:lamplighter_bill#0,leonic_pact_broken,quest:cq_leonic,퀘스트 단계 broken,False
+dialogue:lamplighter_bill#0,leonic_pact_renegotiated,dialogue:bond_leonic_3,긴 휴식 장면 조건,False
+dialogue:lamplighter_bill#0,leonic_pact_renegotiated,dialogue:bond_leonic_3,캠프 대화 조건,False
 dialogue:lamplighter_bill#0,leonic_pact_renegotiated,node:camp_last_night/leonic_2,조건부 대사,False
-dialogue:lamplighter_bill#0,leonic_pact_renegotiated,option:camp_leonic_act2/greet/1,선택지 조건,False
+dialogue:lamplighter_bill#0,leonic_pact_renegotiated,option:camp_leonic_act2/greet/2,선택지 조건,False
 dialogue:lamplighter_bill#0,leonic_pact_renegotiated,node:camp_leonic_act3/hat,조건부 대사,False
 dialogue:lamplighter_bill#0,leonic_pact_renegotiated,quest:cq_leonic,퀘스트 단계 renegotiated,False
+dialogue:lamplighter_bill#0,leonic_paid_with_ally,dialogue:bond_leonic_3,긴 휴식 장면 조건,False
+dialogue:lamplighter_bill#0,leonic_paid_with_ally,dialogue:bond_leonic_3,캠프 대화 조건,False
 dialogue:lamplighter_bill#0,leonic_paid_with_ally,node:camp_last_night/leonic_2,조건부 대사,False
-dialogue:lamplighter_bill#0,leonic_paid_with_ally,option:camp_leonic_act2/greet/2,선택지 조건,False
 dialogue:lamplighter_bill#0,leonic_paid_with_ally,option:camp_leonic_act2/greet/3,선택지 조건,False
+dialogue:lamplighter_bill#0,leonic_paid_with_ally,option:camp_leonic_act2/greet/4,선택지 조건,False
 dialogue:lamplighter_bill#0,leonic_paid_with_ally,node:camp_leonic_act3/hat,조건부 대사,False
 dialogue:lamplighter_bill#0,leonic_paid_with_ally,option:lamplighter_bells/deal/2,선택지 조건,False
 dialogue:lamplighter_bill#0,leonic_paid_with_ally,quest:cq_leonic,퀘스트 단계 paid,False
@@ -721,6 +983,18 @@ dialogue:last_bell#0,act3_sun_set_free,epilogue:byroads/gw_kids_wake,에필로�
 dialogue:last_bell#0,act3_sun_set_free,epilogue:byroads/gw_kids_worn,에필로그 장면,False
 dialogue:last_bell#0,act3_sun_set_free,epilogue:byroads/sw_line,에필로그 장면,False
 dialogue:last_bell#0,act3_sun_set_free,epilogue:byroads/sw_ashore,에필로그 장면,False
+dialogue:last_bell#0,act3_sun_set_free,epilogue:byroads/cw_receipt,에필로그 장면,False
+dialogue:last_bell#0,act3_sun_set_free,epilogue:byroads/cw_cold,에필로그 장면,False
+dialogue:last_bell#0,act3_sun_set_free,epilogue:byroads/ff_ferry,에필로그 장면,False
+dialogue:last_bell#0,act3_sun_set_free,epilogue:byroads/ff_name,에필로그 장면,False
+dialogue:last_bell#0,act3_sun_set_free,epilogue:byroads/ff_still,에필로그 장면,False
+dialogue:last_bell#0,act3_sun_set_free,epilogue:byroads/ff_wings,에필로그 장면,False
+dialogue:last_bell#0,act3_sun_set_free,epilogue:byroads/gs_sunrise,에필로그 장면,False
+dialogue:last_bell#0,act3_sun_set_free,epilogue:byroads/gs_empty_seat,에필로그 장면,False
+dialogue:last_bell#0,act3_sun_set_free,epilogue:byroads/gs_rested,에필로그 장면,False
+dialogue:last_bell#0,act3_sun_set_free,epilogue:byroads/gs_vote,에필로그 장면,False
+dialogue:last_bell#0,act3_sun_set_free,epilogue:byroads/nl_supper,에필로그 장면,False
+dialogue:last_bell#0,act3_sun_set_free,epilogue:byroads/nl_foreclosed,에필로그 장면,False
 dialogue:last_bell#0,act3_vesperon_caught_sun,quest:mq_halfsun,퀘스트 단계 king (완료),False
 dialogue:last_bell#0,act3_vesperon_caught_sun,quest:mq_gnomon,퀘스트 단계 end_king (완료),False
 dialogue:last_bell#0,act3_vesperon_caught_sun,epilogue:world/king_god,에필로그 장면,False
@@ -742,6 +1016,14 @@ dialogue:last_bell#0,world_endless,epilogue:bruna/bruna_3,에필로그 장면,Fa
 dialogue:last_bell#0,world_endless,epilogue:bruna/bruna_5,에필로그 장면,False
 dialogue:last_bell#0,world_endless,epilogue:leonic/leonic_5,에필로그 장면,False
 dialogue:last_bell#0,world_endless,epilogue:orso/orso_6,에필로그 장면,False
+dialogue:last_bell#0,world_endless,epilogue:love_torvan/love_torvan_endless,에필로그 장면,False
+dialogue:last_bell#0,world_endless,epilogue:love_tis/love_tis_endless,에필로그 장면,False
+dialogue:last_bell#0,world_endless,epilogue:love_isern/love_isern_endless,에필로그 장면,False
+dialogue:last_bell#0,world_endless,epilogue:love_bruna/love_bruna_endless,에필로그 장면,False
+dialogue:last_bell#0,world_endless,epilogue:love_leonic/love_leonic_endless,에필로그 장면,False
+dialogue:last_bell#0,world_endless,epilogue:love_iren/love_iren_endless,에필로그 장면,False
+dialogue:last_bell#0,world_endless,epilogue:love_sayra/love_sayra_endless,에필로그 장면,False
+dialogue:last_bell#0,world_endless,epilogue:love_orso/love_orso_endless,에필로그 장면,False
 dialogue:last_bell#0,world_endless,epilogue:last/endless,에필로그 장면,False
 dialogue:last_bell#0,world_endless,code:epilogue,에필로그 시작(엔진),False
 dialogue:last_bell#0,world_sun_set,cutscene:gnomon_last_light,컷신 조건,False
@@ -775,6 +1057,14 @@ dialogue:last_bell#0,world_sun_set,epilogue:iren/iren_6,에필로그 장면,Fals
 dialogue:last_bell#0,world_sun_set,epilogue:iren/iren_8,에필로그 장면,False
 dialogue:last_bell#0,world_sun_set,epilogue:iren/iren_9,에필로그 장면,False
 dialogue:last_bell#0,world_sun_set,epilogue:iren/iren_10,에필로그 장면,False
+dialogue:last_bell#0,world_sun_set,epilogue:love_torvan/love_torvan_sun,에필로그 장면,False
+dialogue:last_bell#0,world_sun_set,epilogue:love_tis/love_tis_sun,에필로그 장면,False
+dialogue:last_bell#0,world_sun_set,epilogue:love_isern/love_isern_sun,에필로그 장면,False
+dialogue:last_bell#0,world_sun_set,epilogue:love_bruna/love_bruna_sun,에필로그 장면,False
+dialogue:last_bell#0,world_sun_set,epilogue:love_leonic/love_leonic_sun,에필로그 장면,False
+dialogue:last_bell#0,world_sun_set,epilogue:love_iren/love_iren_sun,에필로그 장면,False
+dialogue:last_bell#0,world_sun_set,epilogue:love_sayra/love_sayra_sun,에필로그 장면,False
+dialogue:last_bell#0,world_sun_set,epilogue:love_orso/love_orso_sun,에필로그 장면,False
 dialogue:last_bell#0,world_sun_set,code:epilogue,에필로그 시작(엔진),False
 dialogue:lg_after#0,lg_home,option:vesperon_last/q3/1,선택지 조건,False
 dialogue:lg_after#0,lg_home,spawn:calledan/lg_face_havel,인물·적 등장 조건,False
@@ -822,6 +1112,11 @@ dialogue:lm_rally_talk#0,lm_market_freed,dialogue:lm_folk_3,시작 노드 갈림
 dialogue:lm_rally_talk#0,lm_market_freed,option:lm_orven/later/0,선택지 조건,True
 dialogue:lm_rally_talk#0,lm_market_freed,dialogue:lm_pim,시작 노드 갈림(freed),False
 dialogue:lm_rally_talk#0,lm_market_freed,dialogue:lm_riser,시작 노드 갈림(b),False
+dialogue:lm_rally_talk#0,lm_market_freed,option:lm_vello/greet/2,선택지 조건,True
+dialogue:lm_rally_talk#0,lm_market_freed,option:lm_vello/greet/3,선택지 조건,True
+dialogue:lm_rally_talk#0,lm_market_freed,option:lm_vello/greet/4,선택지 조건,True
+dialogue:lm_rally_talk#0,lm_market_freed,dialogue:sq_duncan,시작 노드 갈림(freed),False
+dialogue:lm_rally_talk#0,lm_market_freed,spawn:lent_market/vasco,인물·적 등장 조건,True
 dialogue:lm_rally_talk#0,lm_market_freed,spawn:lent_market/vello,인물·적 등장 조건,True
 dialogue:lm_rally_talk#0,lm_market_freed,spawn:lent_market/salome,인물·적 등장 조건,True
 dialogue:lm_rally_talk#0,lm_market_freed,spawn:lent_market/folk_0,인물·적 등장 조건,False
@@ -878,6 +1173,10 @@ dialogue:lm_rally_talk#0,lm_market_freed,gossip:gossip_lent_market_12,마을 사
 dialogue:lm_rally_talk#0,lm_market_freed,gossip:gossip_lent_market_13,마을 사람 말,False
 dialogue:lm_rally_talk#0,lm_salome_left,dialogue:lm_after,시작 노드 갈림(quiet),False
 dialogue:lm_rally_talk#0,lm_uprising,dialogue:lm_arrive,구역 진입 대화 조건,True
+dialogue:lm_rally_talk#0,lm_uprising,option:lm_vello/greet/2,선택지 조건,True
+dialogue:lm_rally_talk#0,lm_uprising,option:lm_vello/greet/3,선택지 조건,True
+dialogue:lm_rally_talk#0,lm_uprising,option:lm_vello/greet/4,선택지 조건,True
+dialogue:lm_rally_talk#0,lm_uprising,spawn:lent_market/vasco,인물·적 등장 조건,True
 dialogue:lm_rally_talk#0,lm_uprising,spawn:lent_market/salome,인물·적 등장 조건,True
 dialogue:lm_rally_talk#0,lm_uprising,spawn:lent_market/folk_0,인물·적 등장 조건,True
 dialogue:lm_rally_talk#0,lm_uprising,spawn:lent_market/folk_1,인물·적 등장 조건,True
@@ -929,7 +1228,38 @@ dialogue:nh_wyvern#1,nh_wyvern_left,spawn:noonhold/wyvern_mother,인물·적 등
 dialogue:nh_wyvern#1,nh_wyvern_left,spawn:noonhold/wyvern_baited,인물·적 등장 조건,True
 dialogue:nh_wyvern#1,nh_wyvern_left,object:noonhold/bait_stake,장치 사용 조건,True
 dialogue:nh_wyvern#1,nh_wyvern_left,quest:sq_wyvern,퀘스트 단계 left (완료),False
-dialogue:olune_last#0,bruna_goddess_released,option:camp_bruna_act2/greet/1,선택지 조건,False
+dialogue:night_anchor#0,night_anchor_bruna,option:night_anchor/greet/3,선택지 조건,True
+dialogue:night_anchor#0,night_anchor_iren,option:night_anchor/greet/5,선택지 조건,True
+dialogue:night_anchor#0,night_anchor_isern,option:night_anchor/greet/2,선택지 조건,True
+dialogue:night_anchor#0,night_anchor_leonic,option:night_anchor/greet/4,선택지 조건,True
+dialogue:night_anchor#0,night_anchor_orso,option:night_anchor/greet/7,선택지 조건,True
+dialogue:night_anchor#0,night_anchor_sayra,option:night_anchor/greet/6,선택지 조건,True
+dialogue:night_anchor#0,night_anchor_tis,option:night_anchor/greet/1,선택지 조건,True
+dialogue:night_anchor#0,night_anchor_torvan,option:night_anchor/greet/0,선택지 조건,True
+dialogue:night_border#0,night_border_bruna,option:night_border/greet/3,선택지 조건,True
+dialogue:night_border#0,night_border_iren,option:night_border/greet/5,선택지 조건,True
+dialogue:night_border#0,night_border_isern,option:night_border/greet/2,선택지 조건,True
+dialogue:night_border#0,night_border_leonic,option:night_border/greet/4,선택지 조건,True
+dialogue:night_border#0,night_border_orso,option:night_border/greet/7,선택지 조건,True
+dialogue:night_border#0,night_border_sayra,option:night_border/greet/6,선택지 조건,True
+dialogue:night_border#0,night_border_tis,option:night_border/greet/1,선택지 조건,True
+dialogue:night_border#0,night_border_torvan,option:night_border/greet/0,선택지 조건,True
+dialogue:night_tithe#0,night_tithe_bruna,option:night_tithe/greet/3,선택지 조건,True
+dialogue:night_tithe#0,night_tithe_iren,option:night_tithe/greet/5,선택지 조건,True
+dialogue:night_tithe#0,night_tithe_isern,option:night_tithe/greet/2,선택지 조건,True
+dialogue:night_tithe#0,night_tithe_leonic,option:night_tithe/greet/4,선택지 조건,True
+dialogue:night_tithe#0,night_tithe_orso,option:night_tithe/greet/7,선택지 조건,True
+dialogue:night_tithe#0,night_tithe_sayra,option:night_tithe/greet/6,선택지 조건,True
+dialogue:night_tithe#0,night_tithe_tis,option:night_tithe/greet/1,선택지 조건,True
+dialogue:night_tithe#0,night_tithe_torvan,option:night_tithe/greet/0,선택지 조건,True
+dialogue:night_well#0,wl_gone,dialogue:sq_rowan,시작 노드 갈림(taken),False
+dialogue:night_well#0,wl_gone,dialogue:sq_well,시작 노드 갈림(silent),False
+dialogue:night_well#0,wl_gone,spawn:amber_fields/rowan_mill,인물·적 등장 조건,False
+dialogue:night_well#0,wl_gone,quest:sq_weeping_well,퀘스트 시작,False
+dialogue:night_well#0,wl_gone,quest:sq_weeping_well,퀘스트 단계 gone,False
+dialogue:olune_last#0,bruna_goddess_released,dialogue:bond_bruna_3,긴 휴식 장면 조건,False
+dialogue:olune_last#0,bruna_goddess_released,dialogue:bond_bruna_3,캠프 대화 조건,False
+dialogue:olune_last#0,bruna_goddess_released,option:camp_bruna_act2/greet/2,선택지 조건,False
 dialogue:olune_last#0,bruna_goddess_released,dialogue:serei_olune,시작 노드 갈림(after_rest),False
 dialogue:olune_last#0,bruna_goddess_released,figure:olune_sanctum/olune,굳은 사람·장면 인물 등장 조건,True
 dialogue:olune_last#0,bruna_goddess_released,scenery:olune_sanctum/mood1,빛과 색이 바뀜,False
@@ -942,7 +1272,9 @@ dialogue:olune_last#0,bruna_goddess_released,bell:bell_5,종이 울리는 조건
 dialogue:olune_last#0,bruna_goddess_released,bell:bell_5,종소식 조건,False
 dialogue:olune_last#0,bruna_goddess_released,deed:d_bruna_goddess_released,사건 장부,False
 dialogue:olune_last#0,bruna_goddess_released,banter:banter_god_invoice,동료끼리의 말,False
-dialogue:olune_last#0,bruna_mantle_taken,option:camp_bruna_act2/greet/2,선택지 조건,False
+dialogue:olune_last#0,bruna_mantle_taken,dialogue:bond_bruna_3,긴 휴식 장면 조건,False
+dialogue:olune_last#0,bruna_mantle_taken,dialogue:bond_bruna_3,캠프 대화 조건,False
+dialogue:olune_last#0,bruna_mantle_taken,option:camp_bruna_act2/greet/3,선택지 조건,False
 dialogue:olune_last#0,bruna_mantle_taken,option:last_bell/greet/5,선택지 조건,False
 dialogue:olune_last#0,bruna_mantle_taken,dialogue:serei_olune,시작 노드 갈림(after_mantle),False
 dialogue:olune_last#0,bruna_mantle_taken,option:vesperon_last/q2/6,선택지 조건,False
@@ -952,8 +1284,11 @@ dialogue:olune_last#0,bruna_mantle_taken,scenery:olune_sanctum/mover22_olune_aft
 dialogue:olune_last#0,bruna_mantle_taken,cutscene:olune_goddess,컷신 조건,True
 dialogue:olune_last#0,bruna_mantle_taken,quest:cq_bruna,퀘스트 단계 mantle,False
 dialogue:olune_last#0,bruna_mantle_taken,epilogue:bruna/bruna_1,에필로그 장면,False
+dialogue:olune_last#0,bruna_mantle_taken,epilogue:love_bruna,에필로그 묶음 love_bruna,True
 dialogue:olune_last#0,bruna_mantle_taken,bell:bell_5,종이 울리는 조건,False
 dialogue:olune_last#0,bruna_mantle_taken,bell:bell_5,종소식 조건,False
+dialogue:olune_last#0,bruna_voice_embraced,dialogue:bond_bruna_3,긴 휴식 장면 조건,False
+dialogue:olune_last#0,bruna_voice_embraced,dialogue:bond_bruna_3,캠프 대화 조건,False
 dialogue:olune_last#0,bruna_voice_embraced,dialogue:bruna_high_priest,구역 진입 대화 조건,False
 dialogue:olune_last#0,bruna_voice_embraced,dialogue:serei_olune,시작 노드 갈림(after_given),False
 dialogue:olune_last#0,bruna_voice_embraced,spawn:gnomon/high_priest_bruna,인물·적 등장 조건,False
@@ -994,42 +1329,80 @@ dialogue:olune_last#0,olune_released,deed:d_olune_released,사건 장부,False
 dialogue:olune_last#0,tl_seed_said,option:olune_last/why/1,선택지 조건,True
 dialogue:orel_letters#0,orel_letters_read,option:calledan_inn_orel/greet/1,선택지 조건,False
 dialogue:orel_letters#0,orel_letters_swapped,spawn:calledan/square_brother_1,인물·적 등장 조건,True
-dialogue:orso_mother#0,orso_sang_for_mother,option:camp_orso_act3/greet/0,선택지 조건,False
+dialogue:orso_mother#0,orso_sang_for_mother,option:camp_orso_act3/greet/1,선택지 조건,False
 dialogue:orso_mother#0,orso_sang_for_mother,quest:cq_orso,퀘스트 단계 sang (완료),False
 dialogue:orso_mother#0,orso_sang_for_mother,epilogue:orso/orso_3,에필로그 장면,False
-dialogue:orso_mother#0,orso_took_ring,option:camp_orso_act3/greet/1,선택지 조건,False
+dialogue:orso_mother#0,orso_took_ring,option:camp_orso_act3/greet/2,선택지 조건,False
 dialogue:orso_mother#0,orso_took_ring,quest:cq_orso,퀘스트 단계 ring (완료),False
 dialogue:orso_mother#0,orso_took_ring,epilogue:orso/orso_4,에필로그 장면,False
 dialogue:orso_relics#0,orso_left_relics,quest:cq_orso,퀘스트 단계 left,False
-dialogue:orso_relics#0,orso_returned_relics,option:camp_orso_act1/greet/3,선택지 조건,False
+dialogue:orso_relics#0,orso_returned_relics,dialogue:bond_orso_3,긴 휴식 장면 조건,False
+dialogue:orso_relics#0,orso_returned_relics,dialogue:bond_orso_3,캠프 대화 조건,False
+dialogue:orso_relics#0,orso_returned_relics,option:camp_orso_act1/greet/4,선택지 조건,False
 dialogue:orso_relics#0,orso_returned_relics,node:recruit_orso_camp/greet,조건부 대사,False
 dialogue:orso_relics#0,orso_returned_relics,quest:cq_orso,퀘스트 단계 returned,False
-dialogue:orso_relics#0,orso_took_loot,option:camp_orso_act2/greet/3,선택지 조건,False
+dialogue:orso_relics#0,orso_took_loot,dialogue:bond_orso_3,긴 휴식 장면 조건,False
+dialogue:orso_relics#0,orso_took_loot,dialogue:bond_orso_3,캠프 대화 조건,False
+dialogue:orso_relics#0,orso_took_loot,option:camp_orso_act2/greet/4,선택지 조건,False
 dialogue:orso_relics#0,orso_took_loot,node:recruit_orso_camp/greet,조건부 대사,False
 dialogue:orso_relics#0,orso_took_loot,quest:cq_orso,퀘스트 단계 took,False
-dialogue:orso_toll#1,orso_confessed,option:camp_orso_act2/greet/0,선택지 조건,False
+dialogue:orso_toll#1,orso_confessed,dialogue:bond_orso_3,긴 휴식 장면 조건,False
+dialogue:orso_toll#1,orso_confessed,dialogue:bond_orso_3,캠프 대화 조건,False
+dialogue:orso_toll#1,orso_confessed,option:camp_orso_act2/greet/1,선택지 조건,False
 dialogue:orso_toll#1,orso_confessed,quest:cq_orso,퀘스트 단계 confessed,False
 dialogue:orso_toll#1,orso_confessed,epilogue:orso/orso_5,에필로그 장면,False
 dialogue:orso_toll#1,orso_confessed,banter:banter_silver_bell,동료끼리의 말,False
-dialogue:orso_toll#1,orso_lied,option:camp_orso_act2/greet/1,선택지 조건,False
+dialogue:orso_toll#1,orso_lied,dialogue:bond_orso_3,긴 휴식 장면 조건,False
+dialogue:orso_toll#1,orso_lied,dialogue:bond_orso_3,캠프 대화 조건,False
+dialogue:orso_toll#1,orso_lied,option:camp_orso_act2/greet/2,선택지 조건,False
 dialogue:orso_toll#1,orso_lied,quest:cq_orso,퀘스트 단계 lied,False
-dialogue:orso_toll#1,orso_paid_off,option:camp_orso_act2/greet/2,선택지 조건,False
+dialogue:orso_toll#1,orso_paid_off,dialogue:bond_orso_3,긴 휴식 장면 조건,False
+dialogue:orso_toll#1,orso_paid_off,dialogue:bond_orso_3,캠프 대화 조건,False
+dialogue:orso_toll#1,orso_paid_off,option:camp_orso_act2/greet/3,선택지 조건,False
 dialogue:orso_toll#1,orso_paid_off,quest:cq_orso,퀘스트 단계 paid,False
+dialogue:sayra_gate#0,sayra_confessed_player,dialogue:bond_sayra_3,긴 휴식 장면 조건,False
+dialogue:sayra_gate#0,sayra_confessed_player,dialogue:bond_sayra_3,캠프 대화 조건,False
 dialogue:sayra_gate#0,sayra_confessed_player,quest:cq_sayra,퀘스트 단계 told_me,False
-dialogue:sayra_gate#0,sayra_confessed_torvan,option:camp_sayra_act2/greet/1,선택지 조건,False
+dialogue:sayra_gate#0,sayra_confessed_torvan,dialogue:bond_sayra_3,긴 휴식 장면 조건,False
+dialogue:sayra_gate#0,sayra_confessed_torvan,dialogue:bond_sayra_3,캠프 대화 조건,False
+dialogue:sayra_gate#0,sayra_confessed_torvan,option:camp_sayra_act2/greet/2,선택지 조건,False
 dialogue:sayra_gate#0,sayra_confessed_torvan,quest:cq_sayra,퀘스트 단계 told_torvan,False
-dialogue:sayra_gate#0,sayra_forgiven,option:camp_sayra_act2/greet/0,선택지 조건,False
+dialogue:sayra_gate#0,sayra_forgiven,dialogue:bond_sayra_3,긴 휴식 장면 조건,False
+dialogue:sayra_gate#0,sayra_forgiven,dialogue:bond_sayra_3,캠프 대화 조건,False
+dialogue:sayra_gate#0,sayra_forgiven,option:camp_sayra_act2/greet/1,선택지 조건,False
 dialogue:sayra_gate#0,sayra_forgiven,quest:cq_sayra,퀘스트 단계 forgiven,False
 dialogue:sayra_gate#0,sayra_forgiven,epilogue:sayra/sayra_3,에필로그 장면,False
-dialogue:sayra_gate#0,sayra_kept_rine_secret,option:camp_sayra_act2/greet/2,선택지 조건,False
+dialogue:sayra_gate#0,sayra_kept_rine_secret,option:camp_sayra_act2/greet/3,선택지 조건,False
 dialogue:sayra_gate#0,sayra_kept_rine_secret,quest:cq_sayra,퀘스트 단계 kept_rine,False
+dialogue:sayra_gate#0,sayra_let_go_revealed,dialogue:bond_sayra_3,긴 휴식 장면 조건,False
+dialogue:sayra_gate#0,sayra_let_go_revealed,dialogue:bond_sayra_3,캠프 대화 조건,False
 dialogue:sayra_gate#0,sayra_let_go_revealed,option:sayra_last/greet/1,선택지 조건,False
 dialogue:sayra_gate#0,sayra_let_go_revealed,quest:cq_sayra,퀘스트 단계 let_go,False
 dialogue:sayra_last#0,sayra_fought_last,spawn:gnomon/sayra_foe,인물·적 등장 조건,False
 dialogue:sayra_last#0,sayra_fought_last,quest:cq_sayra,퀘스트 단계 fought (완료),False
 dialogue:sayra_last#0,sayra_fought_last,epilogue:sayra/sayra_1,에필로그 장면,False
 dialogue:sayra_last#0,sayra_fought_last,epilogue:sayra/sayra_2,에필로그 장면,False
+dialogue:sayra_last#0,sayra_fought_last,epilogue:love_sayra,에필로그 묶음 love_sayra,True
 dialogue:sayra_last#0,sayra_lowered_bow,quest:cq_sayra,퀘스트 단계 lowered (완료),False
+dialogue:sd_bomi#1,sd_c_bomi,quest:sq_sold_day,퀘스트 단계 bomi,False
+dialogue:sd_bomi#1,sd_done,option:lm_vello/greet/2,선택지 조건,True
+dialogue:sd_bomi#1,sd_done,option:sd_harl/after/1,선택지 조건,True
+dialogue:sd_bomi#1,sd_done,dialogue:sd_wall,자리 대화 조건,True
+dialogue:sd_bomi#1,sd_given_kaya,figure:lent_market/sd_kaya_still,굳은 사람·장면 인물 등장 조건,True
+dialogue:sd_bomi#1,sd_given_kaya,figure:lent_market/sd_kaya,굳은 사람·장면 인물 등장 조건,False
+dialogue:sd_bomi#1,sd_given_kaya,quest:sq_sold_day,퀘스트 단계 kaya (완료),False
+dialogue:sd_bomi#2,sd_c_bomi,quest:sq_sold_day,퀘스트 단계 bomi,False
+dialogue:sd_bomi#2,sd_done,option:lm_vello/greet/2,선택지 조건,True
+dialogue:sd_bomi#2,sd_done,option:sd_harl/after/1,선택지 조건,True
+dialogue:sd_bomi#2,sd_done,dialogue:sd_wall,자리 대화 조건,True
+dialogue:sd_bomi#2,sd_given_kaya,figure:lent_market/sd_kaya_still,굳은 사람·장면 인물 등장 조건,True
+dialogue:sd_bomi#2,sd_given_kaya,figure:lent_market/sd_kaya,굳은 사람·장면 인물 등장 조건,False
+dialogue:sd_bomi#2,sd_given_kaya,quest:sq_sold_day,퀘스트 단계 kaya (완료),False
+dialogue:sd_wake#0,sd_note,quest:sq_sold_day,퀘스트 단계 wake,False
+dialogue:sd_wall#0,sd_bottle,option:lm_vello/greet/2,선택지 조건,False
+dialogue:sd_wall#0,sd_bottle,dialogue:sd_bomi,시작 노드 갈림(bottle),False
+dialogue:sd_wall#0,sd_bottle,option:sd_harl/after/1,선택지 조건,False
+dialogue:sd_wall#0,sd_bottle,quest:sq_sold_day,퀘스트 단계 bottle,False
 dialogue:shelter_threshold#0,serei_went_down,dialogue:abbess_serei,시작 노드 갈림(shelter),False
 dialogue:shelter_threshold#0,serei_went_down,option:orel_letters/greet/0,선택지 조건,False
 dialogue:shelter_threshold#0,serei_went_down,option:orel_letters/greet/1,선택지 조건,True
@@ -1047,12 +1420,78 @@ dialogue:spare_anchor#0,iren_made_anchor,quest:cq_iren,퀘스트 단계 anchor,F
 dialogue:spare_anchor#0,iren_made_anchor,quest:cq_iren,퀘스트 단계 end_iren_made_anchor (완료),False
 dialogue:spare_anchor#0,iren_made_anchor,epilogue:iren/iren_1,에필로그 장면,False
 dialogue:spare_anchor#0,iren_made_anchor,epilogue:iren/iren_2,에필로그 장면,False
+dialogue:spare_anchor#0,iren_made_anchor,epilogue:love_iren,에필로그 묶음 love_iren,True
 dialogue:spare_anchor#0,isern_made_anchor,quest:cq_isern,퀘스트 단계 anchor,False
 dialogue:spare_anchor#0,isern_made_anchor,quest:cq_isern,퀘스트 단계 end_isern_made_anchor (완료),False
 dialogue:spare_anchor#0,isern_made_anchor,epilogue:isern/isern_1,에필로그 장면,False
 dialogue:spare_anchor#0,isern_made_anchor,epilogue:isern/isern_2,에필로그 장면,False
+dialogue:spare_anchor#0,isern_made_anchor,epilogue:love_isern,에필로그 묶음 love_isern,True
+dialogue:sq_box_night#0,bx_heard,option:sq_odette/sealed/0,선택지 조건,False
+dialogue:sq_box_night#0,bx_opened,option:sq_feren/ring/0,선택지 조건,False
+dialogue:sq_box_night#0,bx_opened,quest:sq_do_not_open,퀘스트 단계 opened,False
+dialogue:sq_well#0,wl_done,dialogue:night_well,긴 휴식 장면 조건,True
+dialogue:sq_well#0,wl_done,quest:sq_weeping_well,퀘스트 단계 done (완료),False
+dialogue:sq_well#0,wl_fed,quest:sq_weeping_well,퀘스트 단계 fed,False
+dialogue:sq_well#0,wl_heard,dialogue:night_well,긴 휴식 장면 조건,False
+dialogue:sq_well#0,wl_heard,quest:sq_weeping_well,퀘스트 시작,False
+dialogue:sq_well#0,wl_heard,quest:sq_weeping_well,퀘스트 단계 heard,False
+dialogue:sq_well#0,wl_out,dialogue:night_well,긴 휴식 장면 조건,True
+dialogue:sq_well#0,wl_out,option:sq_denna/after/1,선택지 조건,False
+dialogue:sq_well#0,wl_out,spawn:vartan_march/rowan_boy,인물·적 등장 조건,False
+dialogue:sq_well#0,wl_out,quest:sq_weeping_well,퀘스트 단계 out,False
+dialogue:sq_well#0,wl_saved,option:sq_denna/after/1,선택지 조건,True
+dialogue:sq_well#0,wl_saved,spawn:amber_fields/lis_mill,인물·적 등장 조건,False
+dialogue:sq_well#0,wl_saved,spawn:amber_fields/rowan_mill,인물·적 등장 조건,False
+dialogue:sq_well#0,wl_taken,quest:sq_weeping_well,퀘스트 단계 taken,False
+dialogue:sq_winny_home#3,wn_clue,quest:sq_red_door,퀘스트 단계 clue,False
+dialogue:sq_winny_home#3,wn_done,option:sq_haslow/red/0,선택지 조건,False
+dialogue:sq_winny_home#3,wn_done,option:sq_haslow/truth/0,선택지 조건,False
+dialogue:sq_winny_home#3,wn_done,dialogue:sq_mariel,시작 노드 갈림(thanks),False
+dialogue:sq_winny_home#3,wn_done,dialogue:sq_winny_market,시작 노드 갈림(again),False
+dialogue:sq_winny_home#3,wn_done,dialogue:sq_winny_market,시작 노드 갈림(both),False
+dialogue:sq_winny_home#3,wn_done,spawn:ashbrook_vale/mariel_home,인물·적 등장 조건,False
+dialogue:sq_winny_home#3,wn_done,spawn:ashbrook_vale/mariel_cellar,인물·적 등장 조건,True
+dialogue:sq_winny_home#3,wn_done,spawn:lent_market/winny_market,인물·적 등장 조건,False
+dialogue:sq_winny_home#3,wn_done,quest:sq_red_door,퀘스트 단계 done_all (완료),False
+dialogue:sq_winny_home#3,wn_done,quest:sq_red_door,퀘스트 단계 done_latch (완료),False
+dialogue:sq_winny_home#3,wn_done,quest:sq_red_door,퀘스트 단계 done_shrine (완료),False
+dialogue:sq_winny_home#3,wn_home,option:sq_haslow/red/0,선택지 조건,False
+dialogue:sq_winny_home#3,wn_home,option:sq_mariel/hide/0,선택지 조건,False
+dialogue:sq_winny_home#3,wn_home,option:sq_mariel/hide/1,선택지 조건,True
+dialogue:sq_winny_home#3,wn_home,quest:sq_red_door,퀘스트 단계 home,False
+dialogue:sq_winny_home#3,wn_latched,spawn:ashbrook_vale/winny_in,인물·적 등장 조건,False
+dialogue:sq_winny_home#3,wn_latched,spawn:ashbrook_vale/winny_door,인물·적 등장 조건,True
+dialogue:sq_winny_home#3,wn_latched,quest:sq_red_door,퀘스트 단계 done_latch (완료),False
+dialogue:sq_winny_home#3,wn_shrine,spawn:ashbrook_vale/bean_shrine,인물·적 등장 조건,False
+dialogue:sq_winny_home#3,wn_shrine,spawn:ashbrook_vale/bean,인물·적 등장 조건,True
+dialogue:sq_winny_home#3,wn_shrine,spawn:ashbrook_vale/winny_shrine,인물·적 등장 조건,False
+dialogue:sq_winny_home#3,wn_shrine,spawn:ashbrook_vale/winny_door,인물·적 등장 조건,True
+dialogue:sq_winny_home#3,wn_shrine,quest:sq_red_door,퀘스트 단계 done_shrine (완료),False
+dialogue:st_last_march_square#0,march_gift,option:st_last_march_square/all/0,선택지 조건,True
+dialogue:st_last_march_square#1,march_gift,option:st_last_march_square/all/0,선택지 조건,True
+dialogue:st_last_march_square#2,march_gift,option:st_last_march_square/all/0,선택지 조건,True
+dialogue:st_last_march_square#3,march_gift,option:st_last_march_square/all/0,선택지 조건,True
+dialogue:st_last_march_square#4,march_gift,option:st_last_march_square/all/0,선택지 조건,True
+dialogue:st_last_march_square#5,march_gift,option:st_last_march_square/all/0,선택지 조건,True
 dialogue:sw_captain#1,sw_aboard,quest:sq_long_fall,퀘스트 단계 aboard,False
 dialogue:sw_warden#1,sw_warden_stood,option:sw_ain/choice/3,선택지 조건,True
+dialogue:tc_revolt#3,tc_jent,option:tc_revolt/greet/2,선택지 조건,True
+dialogue:tc_revolt#3,tc_jent,option:tc_revolt/again/2,선택지 조건,True
+dialogue:tc_revolt#3,tc_jent,option:tc_revolt/oil/2,선택지 조건,True
+dialogue:tc_revolt#3,tc_jent,option:tc_revolt/jent_ok/2,선택지 조건,True
+dialogue:tc_revolt#3,tc_jent,option:tc_revolt/jent_no/2,선택지 조건,True
+dialogue:tc_revolt#3,tc_plan_oil,option:tc_revolt/greet/1,선택지 조건,True
+dialogue:tc_revolt#3,tc_plan_oil,option:tc_revolt/again/1,선택지 조건,True
+dialogue:tc_revolt#3,tc_plan_oil,option:tc_revolt/oil/1,선택지 조건,True
+dialogue:tc_revolt#3,tc_plan_oil,option:tc_revolt/jent_ok/1,선택지 조건,True
+dialogue:tc_revolt#3,tc_plan_oil,option:tc_revolt/jent_no/1,선택지 조건,True
+dialogue:tc_revolt#3,tc_rebels_free,spawn:vartan_march/hada,인물·적 등장 조건,False
+dialogue:tc_revolt#3,tc_rebels_free,spawn:vartan_march/obin,인물·적 등장 조건,False
+dialogue:tc_revolt#3,tc_rebels_free,spawn:vartan_march/jent,인물·적 등장 조건,False
+dialogue:tc_revolt#3,tc_rebels_free,quest:mq_cells,퀘스트 단계 free,False
+dialogue:tc_revolt#3,tc_rebels_ledger,dialogue:hada_march,시작 노드 갈림(ledger),False
+dialogue:tc_revolt#3,tc_revolt,ally:tithe_cells/oil_store,아군 참전 조건,False
+dialogue:tc_revolt#3,tc_revolt_met,quest:mq_cells,퀘스트 단계 revolt,False
 dialogue:tc_tis_exit#0,tc_tis_gold,option:recruit_tis/tc_again/0,선택지 조건,False
 dialogue:tc_tis_exit#0,tc_tis_gold,option:tis_road/greet/1,선택지 조건,False
 dialogue:tis_last_night#0,tis_curtain_opened,quest:cq_tis,퀘스트 단계 curtain (완료),False
@@ -1063,13 +1502,29 @@ dialogue:tis_last_night#0,tis_family_together,quest:cq_tis,퀘스트 단계 fami
 dialogue:tis_last_night#0,tis_family_together,epilogue:tis/tis_4,에필로그 장면,False
 dialogue:tis_last_night#0,tis_last_lie,quest:cq_tis,퀘스트 단계 last_lie (완료),False
 dialogue:tis_last_night#0,tis_last_lie,epilogue:tis/tis_2,에필로그 장면,False
+dialogue:tis_last_night#0,tis_last_lie,epilogue:love_tis,에필로그 묶음 love_tis,True
 dialogue:tis_last_night#0,tis_last_night_seen,quest:cq_tis,퀘스트 단계 night,False
+dialogue:tithe_night#1,act1_odric_blackmailed,dialogue:bond_bruna_2,긴 휴식 장면 조건,False
+dialogue:tithe_night#1,act1_odric_blackmailed,dialogue:bond_bruna_2,캠프 대화 조건,False
+dialogue:tithe_night#1,act1_odric_blackmailed,dialogue:bond_isern_2,긴 휴식 장면 조건,False
+dialogue:tithe_night#1,act1_odric_blackmailed,dialogue:bond_isern_2,캠프 대화 조건,False
+dialogue:tithe_night#1,act1_odric_blackmailed,dialogue:bond_leonic_2,긴 휴식 장면 조건,False
+dialogue:tithe_night#1,act1_odric_blackmailed,dialogue:bond_leonic_2,캠프 대화 조건,False
+dialogue:tithe_night#1,act1_odric_blackmailed,dialogue:bond_orso_2,긴 휴식 장면 조건,False
+dialogue:tithe_night#1,act1_odric_blackmailed,dialogue:bond_orso_2,캠프 대화 조건,False
+dialogue:tithe_night#1,act1_odric_blackmailed,dialogue:bond_sayra_2,긴 휴식 장면 조건,False
+dialogue:tithe_night#1,act1_odric_blackmailed,dialogue:bond_sayra_2,캠프 대화 조건,False
+dialogue:tithe_night#1,act1_odric_blackmailed,dialogue:bond_tis_2,긴 휴식 장면 조건,False
+dialogue:tithe_night#1,act1_odric_blackmailed,dialogue:bond_tis_2,캠프 대화 조건,False
+dialogue:tithe_night#1,act1_odric_blackmailed,dialogue:bond_torvan_2,긴 휴식 장면 조건,False
+dialogue:tithe_night#1,act1_odric_blackmailed,dialogue:bond_torvan_2,캠프 대화 조건,False
 dialogue:tithe_night#1,act1_odric_blackmailed,dialogue:border_threshold,구역 진입 대화 조건,False
 dialogue:tithe_night#1,act1_odric_blackmailed,dialogue:calledan_odric,시작 노드 갈림(ledger),False
 dialogue:tithe_night#1,act1_odric_blackmailed,dialogue:debt_collector,구역 진입 대화 조건,False
 dialogue:tithe_night#1,act1_odric_blackmailed,dialogue:eve_of_border,긴 휴식 장면 조건,False
 dialogue:tithe_night#1,act1_odric_blackmailed,option:eve_of_border/greet/2,선택지 조건,False
 dialogue:tithe_night#1,act1_odric_blackmailed,dialogue:isern_observatory_door,구역 진입 대화 조건,True
+dialogue:tithe_night#1,act1_odric_blackmailed,dialogue:night_tithe,긴 휴식 장면 조건,False
 dialogue:tithe_night#1,act1_odric_blackmailed,dialogue:recruit_leonic,시작 노드 갈림(after_saved),False
 dialogue:tithe_night#1,act1_odric_blackmailed,option:recruit_leonic/ledger/0,선택지 조건,True
 dialogue:tithe_night#1,act1_odric_blackmailed,option:recruit_leonic/ledger/1,선택지 조건,False
@@ -1109,14 +1564,29 @@ dialogue:tithe_night#1,act1_odric_blackmailed,quest:sq_deferred_tithe,퀘스트 
 dialogue:tithe_night#1,act1_odric_blackmailed,bell:bell_2,종소식 조건,False
 dialogue:tithe_night#1,act1_odric_blackmailed,deed:d_act1_odric_blackmailed,사건 장부,False
 dialogue:tithe_night#1,act1_refugees_given,option:abbess_serei/shelter/1,선택지 조건,False
+dialogue:tithe_night#1,act1_refugees_given,dialogue:bond_bruna_2,긴 휴식 장면 조건,False
+dialogue:tithe_night#1,act1_refugees_given,dialogue:bond_bruna_2,캠프 대화 조건,False
+dialogue:tithe_night#1,act1_refugees_given,dialogue:bond_isern_2,긴 휴식 장면 조건,False
+dialogue:tithe_night#1,act1_refugees_given,dialogue:bond_isern_2,캠프 대화 조건,False
+dialogue:tithe_night#1,act1_refugees_given,dialogue:bond_leonic_2,긴 휴식 장면 조건,False
+dialogue:tithe_night#1,act1_refugees_given,dialogue:bond_leonic_2,캠프 대화 조건,False
+dialogue:tithe_night#1,act1_refugees_given,dialogue:bond_orso_2,긴 휴식 장면 조건,False
+dialogue:tithe_night#1,act1_refugees_given,dialogue:bond_orso_2,캠프 대화 조건,False
+dialogue:tithe_night#1,act1_refugees_given,dialogue:bond_sayra_2,긴 휴식 장면 조건,False
+dialogue:tithe_night#1,act1_refugees_given,dialogue:bond_sayra_2,캠프 대화 조건,False
+dialogue:tithe_night#1,act1_refugees_given,dialogue:bond_tis_2,긴 휴식 장면 조건,False
+dialogue:tithe_night#1,act1_refugees_given,dialogue:bond_tis_2,캠프 대화 조건,False
+dialogue:tithe_night#1,act1_refugees_given,dialogue:bond_torvan_2,긴 휴식 장면 조건,False
+dialogue:tithe_night#1,act1_refugees_given,dialogue:bond_torvan_2,캠프 대화 조건,False
 dialogue:tithe_night#1,act1_refugees_given,dialogue:border_threshold,구역 진입 대화 조건,False
 dialogue:tithe_night#1,act1_refugees_given,dialogue:calledan_odric,시작 노드 갈림(thanks),False
-dialogue:tithe_night#1,act1_refugees_given,option:camp_bruna_act1/greet/1,선택지 조건,False
-dialogue:tithe_night#1,act1_refugees_given,option:camp_torvan_act1/greet/0,선택지 조건,False
+dialogue:tithe_night#1,act1_refugees_given,option:camp_bruna_act1/greet/2,선택지 조건,False
+dialogue:tithe_night#1,act1_refugees_given,option:camp_torvan_act1/greet/1,선택지 조건,False
 dialogue:tithe_night#1,act1_refugees_given,dialogue:eve_of_border,긴 휴식 장면 조건,False
 dialogue:tithe_night#1,act1_refugees_given,option:eve_of_border/greet/1,선택지 조건,False
 dialogue:tithe_night#1,act1_refugees_given,dialogue:iren_convoy,구역 진입 대화 조건,False
 dialogue:tithe_night#1,act1_refugees_given,option:iren_tithe/greet/0,선택지 조건,True
+dialogue:tithe_night#1,act1_refugees_given,dialogue:night_tithe,긴 휴식 장면 조건,False
 dialogue:tithe_night#1,act1_refugees_given,dialogue:recruit_leonic,시작 노드 갈림(after_given),False
 dialogue:tithe_night#1,act1_refugees_given,option:recruit_leonic/ledger/0,선택지 조건,True
 dialogue:tithe_night#1,act1_refugees_given,option:recruit_leonic/ledger/1,선택지 조건,False
@@ -1159,15 +1629,33 @@ dialogue:tithe_night#1,act1_refugees_given,quest:mq_vartan_tithe,퀘스트 단�
 dialogue:tithe_night#1,act1_refugees_given,quest:mq_crossing,퀘스트 시작,False
 dialogue:tithe_night#1,act1_refugees_given,bell:bell_2,종소식 조건,False
 dialogue:tithe_night#1,act1_refugees_given,deed:d_act1_refugees_given,사건 장부,False
+dialogue:tithe_night#1,act1_refugees_saved,dialogue:bond_bruna_2,긴 휴식 장면 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,dialogue:bond_bruna_2,캠프 대화 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,dialogue:bond_isern_2,긴 휴식 장면 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,dialogue:bond_isern_2,캠프 대화 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,dialogue:bond_leonic_2,긴 휴식 장면 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,dialogue:bond_leonic_2,캠프 대화 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,dialogue:bond_orso_2,긴 휴식 장면 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,dialogue:bond_orso_2,캠프 대화 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,dialogue:bond_sayra_2,긴 휴식 장면 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,dialogue:bond_sayra_2,캠프 대화 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,dialogue:bond_tis_2,긴 휴식 장면 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,dialogue:bond_tis_2,캠프 대화 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,dialogue:bond_torvan_2,긴 휴식 장면 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,dialogue:bond_torvan_2,캠프 대화 조건,False
 dialogue:tithe_night#1,act1_refugees_saved,dialogue:border_threshold,구역 진입 대화 조건,False
 dialogue:tithe_night#1,act1_refugees_saved,dialogue:calledan_odric,시작 노드 갈림(seventy),False
 dialogue:tithe_night#1,act1_refugees_saved,option:calledan_odric/lost/0,선택지 조건,False
-dialogue:tithe_night#1,act1_refugees_saved,option:camp_torvan_act1/greet/4,선택지 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,option:camp_torvan_act1/greet/5,선택지 조건,False
 dialogue:tithe_night#1,act1_refugees_saved,dialogue:eve_of_border,긴 휴식 장면 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,dialogue:night_tithe,긴 휴식 장면 조건,False
 dialogue:tithe_night#1,act1_refugees_saved,dialogue:recruit_leonic,시작 노드 갈림(after_saved),False
 dialogue:tithe_night#1,act1_refugees_saved,option:recruit_leonic/ledger/0,선택지 조건,True
 dialogue:tithe_night#1,act1_refugees_saved,option:recruit_leonic/ledger/1,선택지 조건,False
 dialogue:tithe_night#1,act1_refugees_saved,option:vartan_steward/greet/3,선택지 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,spawn:amber_fields/lis_mill,인물·적 등장 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,spawn:amber_fields/rowan_mill,인물·적 등장 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,spawn:amber_fields/denna_mill,인물·적 등장 조건,False
 dialogue:tithe_night#1,act1_refugees_saved,spawn:amber_fields/halda,인물·적 등장 조건,False
 dialogue:tithe_night#1,act1_refugees_saved,spawn:amber_fields/ose,인물·적 등장 조건,False
 dialogue:tithe_night#1,act1_refugees_saved,spawn:amber_fields/ida,인물·적 등장 조건,False
@@ -1197,7 +1685,7 @@ dialogue:tithe_night#1,act1_refugees_saved,epilogue:regions/mill,에필로그 �
 dialogue:tithe_night#1,act1_refugees_saved,bell:bell_2,종소식 조건,False
 dialogue:tithe_night#1,act1_refugees_saved,deed:d_act1_refugees_saved,사건 장부,False
 dialogue:tithe_night#1,act1_refugees_saved,gossip:gossip_vartan_march_2,마을 사람 말,True
-dialogue:tithe_night#1,leonic_defied_father,option:camp_leonic_act1/greet/0,선택지 조건,False
+dialogue:tithe_night#1,leonic_defied_father,option:camp_leonic_act1/greet/1,선택지 조건,False
 dialogue:tithe_night#1,leonic_defied_father,dialogue:recruit_leonic,시작 노드 갈림(after_defied),False
 dialogue:tithe_night#1,leonic_defied_father,quest:cq_leonic,퀘스트 단계 defied,False
 dialogue:tithe_night#1,leonic_defied_father,deed:d_leonic_defied_father,사건 장부,False
@@ -1206,7 +1694,7 @@ dialogue:tithe_night#1,leonic_secret_told,option:recruit_leonic/after_saved/0,�
 dialogue:tithe_night#1,leonic_secret_told,option:recruit_leonic/after_saved/2,선택지 조건,True
 dialogue:tithe_night#1,leonic_secret_told,option:recruit_leonic/after_saved/3,선택지 조건,True
 dialogue:tithe_night#1,leonic_secret_told,quest:leonic_roll,퀘스트 단계 told,False
-dialogue:tithe_night#1,leonic_stood_by_father,option:camp_leonic_act1/greet/1,선택지 조건,False
+dialogue:tithe_night#1,leonic_stood_by_father,option:camp_leonic_act1/greet/2,선택지 조건,False
 dialogue:tithe_night#1,leonic_stood_by_father,dialogue:recruit_leonic,시작 노드 갈림(after_stood),False
 dialogue:tithe_night#1,leonic_stood_by_father,quest:cq_leonic,퀘스트 단계 stood,False
 dialogue:tithe_night#1,leonic_stood_by_father,deed:d_leonic_stood_by_father,사건 장부,False
@@ -1221,22 +1709,27 @@ dialogue:torvan_gate#0,torvan_held_gate,quest:cq_torvan,퀘스트 단계 held (�
 dialogue:torvan_gate#0,torvan_held_gate,epilogue:torvan/torvan_3,에필로그 장면,False
 dialogue:torvan_gate#0,torvan_held_gate,epilogue:torvan/torvan_4,에필로그 장면,False
 dialogue:torvan_gate#0,torvan_held_gate,epilogue:torvan/torvan_5,에필로그 장면,False
+dialogue:torvan_gate#0,torvan_held_gate,epilogue:love_torvan,에필로그 묶음 love_torvan,True
 dialogue:torvan_gate#0,torvan_stayed_with_rine,quest:cq_torvan,퀘스트 단계 stayed (완료),False
 dialogue:torvan_gate#0,torvan_stayed_with_rine,epilogue:torvan/torvan_6,에필로그 장면,False
 dialogue:torvan_gate#0,torvan_stayed_with_rine,epilogue:torvan/torvan_7,에필로그 장면,False
 dialogue:torvan_rine#0,rine_knows_father,dialogue:rine_camp,시작 노드 갈림(greet_knows),False
 dialogue:torvan_rine#0,rine_knows_father,quest:cq_torvan,퀘스트 단계 knows,False
-dialogue:torvan_rine#0,torvan_daughter_left,option:camp_torvan_act2/greet/1,선택지 조건,False
+dialogue:torvan_rine#0,torvan_daughter_left,dialogue:bond_torvan_3,긴 휴식 장면 조건,False
+dialogue:torvan_rine#0,torvan_daughter_left,dialogue:bond_torvan_3,캠프 대화 조건,False
+dialogue:torvan_rine#0,torvan_daughter_left,option:camp_torvan_act2/greet/2,선택지 조건,False
 dialogue:torvan_rine#0,torvan_daughter_left,option:torvan_gate/greet/4,선택지 조건,False
 dialogue:torvan_rine#0,torvan_daughter_left,node:torvan_gate/held,조건부 대사,False
 dialogue:torvan_rine#0,torvan_daughter_left,node:torvan_gate/stayed,조건부 대사,False
 dialogue:torvan_rine#0,torvan_daughter_left,quest:cq_torvan,퀘스트 단계 waiting,False
 dialogue:torvan_rine#0,torvan_daughter_left,epilogue:torvan/torvan_6,에필로그 장면,False
 dialogue:torvan_rine#0,torvan_daughter_left,banter:banter_still_reaching,동료끼리의 말,False
-dialogue:torvan_rine#0,torvan_daughter_woken,option:camp_torvan_act2/greet/0,선택지 조건,False
-dialogue:torvan_rine#0,torvan_daughter_woken,option:camp_torvan_act2/greet/1,선택지 조건,True
-dialogue:torvan_rine#0,torvan_daughter_woken,option:camp_torvan_act2/greet/3,선택지 조건,False
-dialogue:torvan_rine#0,torvan_daughter_woken,option:camp_torvan_act2/greet/5,선택지 조건,False
+dialogue:torvan_rine#0,torvan_daughter_woken,dialogue:bond_torvan_3,긴 휴식 장면 조건,False
+dialogue:torvan_rine#0,torvan_daughter_woken,dialogue:bond_torvan_3,캠프 대화 조건,False
+dialogue:torvan_rine#0,torvan_daughter_woken,option:camp_torvan_act2/greet/1,선택지 조건,False
+dialogue:torvan_rine#0,torvan_daughter_woken,option:camp_torvan_act2/greet/2,선택지 조건,True
+dialogue:torvan_rine#0,torvan_daughter_woken,option:camp_torvan_act2/greet/4,선택지 조건,False
+dialogue:torvan_rine#0,torvan_daughter_woken,option:camp_torvan_act2/greet/6,선택지 조건,False
 dialogue:torvan_rine#0,torvan_daughter_woken,option:garden_vesperon/greet/2,선택지 조건,True
 dialogue:torvan_rine#0,torvan_daughter_woken,option:garden_vesperon/ask/2,선택지 조건,True
 dialogue:torvan_rine#0,torvan_daughter_woken,dialogue:sayra_gate,시작 노드 갈림(greet_empty),False
@@ -1258,17 +1751,21 @@ dialogue:torvan_rine#0,torvan_daughter_woken,deed:d_torvan_daughter_woken,사건
 dialogue:torvan_rine#0,torvan_daughter_woken,banter:banter_mister,동료끼리의 말,False
 dialogue:torvan_rine#1,rine_knows_father,dialogue:rine_camp,시작 노드 갈림(greet_knows),False
 dialogue:torvan_rine#1,rine_knows_father,quest:cq_torvan,퀘스트 단계 knows,False
-dialogue:torvan_rine#1,torvan_daughter_left,option:camp_torvan_act2/greet/1,선택지 조건,False
+dialogue:torvan_rine#1,torvan_daughter_left,dialogue:bond_torvan_3,긴 휴식 장면 조건,False
+dialogue:torvan_rine#1,torvan_daughter_left,dialogue:bond_torvan_3,캠프 대화 조건,False
+dialogue:torvan_rine#1,torvan_daughter_left,option:camp_torvan_act2/greet/2,선택지 조건,False
 dialogue:torvan_rine#1,torvan_daughter_left,option:torvan_gate/greet/4,선택지 조건,False
 dialogue:torvan_rine#1,torvan_daughter_left,node:torvan_gate/held,조건부 대사,False
 dialogue:torvan_rine#1,torvan_daughter_left,node:torvan_gate/stayed,조건부 대사,False
 dialogue:torvan_rine#1,torvan_daughter_left,quest:cq_torvan,퀘스트 단계 waiting,False
 dialogue:torvan_rine#1,torvan_daughter_left,epilogue:torvan/torvan_6,에필로그 장면,False
 dialogue:torvan_rine#1,torvan_daughter_left,banter:banter_still_reaching,동료끼리의 말,False
-dialogue:torvan_rine#1,torvan_daughter_woken,option:camp_torvan_act2/greet/0,선택지 조건,False
-dialogue:torvan_rine#1,torvan_daughter_woken,option:camp_torvan_act2/greet/1,선택지 조건,True
-dialogue:torvan_rine#1,torvan_daughter_woken,option:camp_torvan_act2/greet/3,선택지 조건,False
-dialogue:torvan_rine#1,torvan_daughter_woken,option:camp_torvan_act2/greet/5,선택지 조건,False
+dialogue:torvan_rine#1,torvan_daughter_woken,dialogue:bond_torvan_3,긴 휴식 장면 조건,False
+dialogue:torvan_rine#1,torvan_daughter_woken,dialogue:bond_torvan_3,캠프 대화 조건,False
+dialogue:torvan_rine#1,torvan_daughter_woken,option:camp_torvan_act2/greet/1,선택지 조건,False
+dialogue:torvan_rine#1,torvan_daughter_woken,option:camp_torvan_act2/greet/2,선택지 조건,True
+dialogue:torvan_rine#1,torvan_daughter_woken,option:camp_torvan_act2/greet/4,선택지 조건,False
+dialogue:torvan_rine#1,torvan_daughter_woken,option:camp_torvan_act2/greet/6,선택지 조건,False
 dialogue:torvan_rine#1,torvan_daughter_woken,option:garden_vesperon/greet/2,선택지 조건,True
 dialogue:torvan_rine#1,torvan_daughter_woken,option:garden_vesperon/ask/2,선택지 조건,True
 dialogue:torvan_rine#1,torvan_daughter_woken,dialogue:sayra_gate,시작 노드 갈림(greet_empty),False
@@ -1288,6 +1785,17 @@ dialogue:torvan_rine#1,torvan_daughter_woken,quest:sq_dawn_shard,퀘스트 단�
 dialogue:torvan_rine#1,torvan_daughter_woken,quest:cq_torvan,퀘스트 단계 woken,False
 dialogue:torvan_rine#1,torvan_daughter_woken,deed:d_torvan_daughter_woken,사건 장부,False
 dialogue:torvan_rine#1,torvan_daughter_woken,banter:banter_mister,동료끼리의 말,False
+dialogue:trial_end#0,tl_prize,quest:sq_sunless_trial,퀘스트 단계 prize (완료),False
+dialogue:trial_mirror#1,tl_mirror_done,spawn:sunless_trial/tl_reflection,인물·적 등장 조건,True
+dialogue:trial_mirror#1,tl_mirror_done,object:sunless_trial/tl_shard_mirror,장치 사용 조건,False
+dialogue:trial_mirror#1,tl_mirror_fought,option:trial_mirror/greet/2,선택지 조건,False
+dialogue:trial_mirror#1,tl_mirror_fought,option:trial_mirror/again/0,선택지 조건,False
+dialogue:trial_mirror#1,tl_mirror_read,option:trial_mirror/greet/2,선택지 조건,False
+dialogue:trial_mirror#1,tl_mirror_read,option:trial_mirror/again/0,선택지 조건,False
+dialogue:trial_mirror#1,tl_mirror_seen,spawn:sunless_trial/tl_reflection,인물·적 등장 조건,False
+dialogue:trial_stair#0,tl_told,option:trial_stair/greet/0,선택지 조건,True
+dialogue:trial_stair#0,tl_told,quest:sq_sunless_trial,퀘스트 시작,False
+dialogue:trial_stair#0,tl_told,quest:sq_sunless_trial,퀘스트 단계 stair,False
 dialogue:vesperon_last#1,act3_claimed_seat,dialogue:bruna_bell,이어지는 장면 조건,False
 dialogue:vesperon_last#1,act3_claimed_seat,dialogue:iren_last,이어지는 장면 조건,False
 dialogue:vesperon_last#1,act3_claimed_seat,option:iren_last/greet/3,선택지 조건,False
@@ -1354,10 +1862,10 @@ cutscene:cells_wake,tc_prisoner,option:recruit_torvan_march/stranger/0,선택지
 cutscene:cells_wake,tc_prisoner,option:torvan_graves/greet/4,선택지 조건,False
 cutscene:cells_wake,tc_prisoner,cutscene:vale_arrive,컷신 조건,True
 cutscene:cells_wake,tc_prisoner,cutscene:vale_from_below,컷신 조건,False
-cutscene:ember_ashcloaks,cut_ember_ashcloaks,scenery:ember_road/mover46_ash_heap_0,움직이는 배경이 나타남,True
-cutscene:ember_ashcloaks,cut_ember_ashcloaks,scenery:ember_road/mover47_ash_heap_1,움직이는 배경이 나타남,True
-cutscene:ember_ashcloaks,cut_ember_ashcloaks,scenery:ember_road/mover48_ash_heap_2,움직이는 배경이 나타남,True
-cutscene:ember_ashcloaks,cut_ember_ashcloaks,scenery:ember_road/mover49_ash_heap_3,움직이는 배경이 나타남,True
+cutscene:ember_ashcloaks,cut_ember_ashcloaks,scenery:ember_road/mover42_ash_heap_0,움직이는 배경이 나타남,True
+cutscene:ember_ashcloaks,cut_ember_ashcloaks,scenery:ember_road/mover43_ash_heap_1,움직이는 배경이 나타남,True
+cutscene:ember_ashcloaks,cut_ember_ashcloaks,scenery:ember_road/mover44_ash_heap_2,움직이는 배경이 나타남,True
+cutscene:ember_ashcloaks,cut_ember_ashcloaks,scenery:ember_road/mover45_ash_heap_3,움직이는 배경이 나타남,True
 cutscene:olune_goddess,olune_watching,scenery:olune_sanctum/mover20_olune_closed,움직이는 배경이 나타남,True
 cutscene:olune_goddess,olune_watching,scenery:olune_sanctum/mover21_olune_open,움직이는 배경이 나타남,False
 cutscene:olune_goddess,olune_watching,scenery:olune_sanctum/mover22_olune_after,움직이는 배경이 나타남,False
@@ -1426,8 +1934,8 @@ death:amber_fields/orel,spared_orel,name_line:orel,이름의 책에 적힘,True
 death:amber_fields/marok,dead_marok,option:calledan_factions/greet/0,선택지 조건,True
 death:amber_fields/marok,dead_marok,option:calledan_factions/greet/1,선택지 조건,True
 death:amber_fields/marok,dead_marok,option:calledan_factions/greet/2,선택지 조건,False
-death:amber_fields/marok,dead_marok,option:camp_sayra_act3/greet/0,선택지 조건,True
-death:amber_fields/marok,dead_marok,option:camp_sayra_act3/greet/1,선택지 조건,False
+death:amber_fields/marok,dead_marok,option:camp_sayra_act3/greet/1,선택지 조건,True
+death:amber_fields/marok,dead_marok,option:camp_sayra_act3/greet/2,선택지 조건,False
 death:amber_fields/marok,dead_marok,option:camp_sayra_act3/spread/0,선택지 조건,True
 death:amber_fields/marok,dead_marok,option:camp_sayra_act3/spread/1,선택지 조건,False
 death:amber_fields/marok,dead_marok,spawn:calledan/marok_square,인물·적 등장 조건,True
@@ -1592,11 +2100,21 @@ death:ashbrook_vale/tower_captain,dead_tower_captain,name_line:tower_captain,이
 death:ashbrook_vale/tower_captain,spared_tower_captain,name_line:tower_captain,이름의 책에 적힘,True
 examine:calledan/gaol_well_look,lg_knock,quest:sq_gaolbreak,퀘스트 시작,False
 examine:calledan/gaol_well_look,lg_knock,quest:sq_gaolbreak,퀘스트 단계 listen,False
+examine:calledan/inn_ledger,lc_book,option:sq_gatekeeper/name/0,선택지 조건,False
+examine:calledan/inn_ledger,lc_book,option:sq_gatekeeper/closed/2,선택지 조건,False
 examine:calledan/book_of_names,read_book_of_names,option:lamplighter_bells/deal/3,선택지 조건,False
+examine:calledan/book_of_names,read_book_of_names,option:nl_belic/then/1,선택지 조건,False
+examine:calledan/book_of_names,read_book_of_names,option:nl_belic/stop/0,선택지 조건,False
+examine:calledan/book_of_names,read_book_of_names,option:nl_belic/again/1,선택지 조건,False
+examine:calledan/book_of_names,read_book_of_names,option:nl_sissera/greet/1,선택지 조건,False
+examine:calledan/book_of_names,read_book_of_names,option:nl_sissera/audit/1,선택지 조건,False
+examine:calledan/book_of_names,read_book_of_names,option:nl_sissera/error/0,선택지 조건,False
+examine:calledan/book_of_names,read_book_of_names,option:nl_sissera/bribe/0,선택지 조건,False
+examine:calledan/book_of_names,read_book_of_names,option:nl_sissera/again/0,선택지 조건,False
 examine:calledan/book_of_names,read_book_of_names,option:vesperon_last/q3/4,선택지 조건,False
 examine:calledan/water_plan,sewer_way_found,transition:calledan/gnomon,맵 이동 칸 조건,False
 examine:calledan/water_plan,sewer_way_found,flag_effect:calledan/sewer_way_found,맵 변화: mark,False
-object:calledan/gate_lamp_a,ca_lit_a,scenery:calledan/mood6,빛과 색이 바뀜,False
+object:calledan/gate_lamp_a,ca_lit_a,scenery:calledan/mood13,빛과 색이 바뀜,False
 object:calledan/gate_lamp_a,gate_open,dialogue:gnomon_gate,구역 진입 대화 조건,True
 object:calledan/gate_lamp_a,gate_open,dialogue:gnomon_gate,시작 노드 갈림(settled),False
 object:calledan/gate_lamp_a,gate_open,spawn:calledan/gate_shade_0,인물·적 등장 조건,True
@@ -1604,7 +2122,7 @@ object:calledan/gate_lamp_a,gate_open,spawn:calledan/gate_shade_1,인물·적 �
 object:calledan/gate_lamp_a,gate_open,spawn:calledan/gate_shade_2,인물·적 등장 조건,True
 object:calledan/gate_lamp_a,gate_open,spawn:calledan/gate_shade_3,인물·적 등장 조건,True
 object:calledan/gate_lamp_a,gate_open,transition:calledan/gnomon,맵 이동 칸 조건,False
-object:calledan/gate_lamp_a,gate_open,scenery:calledan/mood13,빛과 색이 바뀜,False
+object:calledan/gate_lamp_a,gate_open,scenery:calledan/mood20,빛과 색이 바뀜,False
 object:calledan/gate_lamp_a,gate_open,cutscene:calledan_gate,컷신 조건,True
 object:calledan/gate_lamp_a,lamplighter_remembers,figure:calledan/vartan_bound_0,굳은 사람·장면 인물 등장 조건,True
 object:calledan/gate_lamp_a,lamplighter_remembers,figure:calledan/vartan_bound_1,굳은 사람·장면 인물 등장 조건,True
@@ -1621,7 +2139,7 @@ object:calledan/gate_lamp_a,lamplighter_remembers,object:calledan/gate_lamp_e,�
 object:calledan/gate_lamp_a,lamplighter_remembers,object:calledan/gate_lamp_f,장치 작동 무리 진정 조건,False
 object:calledan/gate_lamp_a,lamplighter_remembers,object:calledan/gate_lamp_g,장치 작동 무리 진정 조건,False
 object:calledan/gate_lamp_a,lamplighter_remembers,cutscene:calledan_gate,컷신 조건,True
-object:calledan/gate_lamp_b,ca_lit_b,scenery:calledan/mood7,빛과 색이 바뀜,False
+object:calledan/gate_lamp_b,ca_lit_b,scenery:calledan/mood14,빛과 색이 바뀜,False
 object:calledan/gate_lamp_b,gate_open,dialogue:gnomon_gate,구역 진입 대화 조건,True
 object:calledan/gate_lamp_b,gate_open,dialogue:gnomon_gate,시작 노드 갈림(settled),False
 object:calledan/gate_lamp_b,gate_open,spawn:calledan/gate_shade_0,인물·적 등장 조건,True
@@ -1629,7 +2147,7 @@ object:calledan/gate_lamp_b,gate_open,spawn:calledan/gate_shade_1,인물·적 �
 object:calledan/gate_lamp_b,gate_open,spawn:calledan/gate_shade_2,인물·적 등장 조건,True
 object:calledan/gate_lamp_b,gate_open,spawn:calledan/gate_shade_3,인물·적 등장 조건,True
 object:calledan/gate_lamp_b,gate_open,transition:calledan/gnomon,맵 이동 칸 조건,False
-object:calledan/gate_lamp_b,gate_open,scenery:calledan/mood13,빛과 색이 바뀜,False
+object:calledan/gate_lamp_b,gate_open,scenery:calledan/mood20,빛과 색이 바뀜,False
 object:calledan/gate_lamp_b,gate_open,cutscene:calledan_gate,컷신 조건,True
 object:calledan/gate_lamp_b,lamplighter_remembers,figure:calledan/vartan_bound_0,굳은 사람·장면 인물 등장 조건,True
 object:calledan/gate_lamp_b,lamplighter_remembers,figure:calledan/vartan_bound_1,굳은 사람·장면 인물 등장 조건,True
@@ -1646,7 +2164,7 @@ object:calledan/gate_lamp_b,lamplighter_remembers,object:calledan/gate_lamp_e,�
 object:calledan/gate_lamp_b,lamplighter_remembers,object:calledan/gate_lamp_f,장치 작동 무리 진정 조건,False
 object:calledan/gate_lamp_b,lamplighter_remembers,object:calledan/gate_lamp_g,장치 작동 무리 진정 조건,False
 object:calledan/gate_lamp_b,lamplighter_remembers,cutscene:calledan_gate,컷신 조건,True
-object:calledan/gate_lamp_c,ca_lit_c,scenery:calledan/mood8,빛과 색이 바뀜,False
+object:calledan/gate_lamp_c,ca_lit_c,scenery:calledan/mood15,빛과 색이 바뀜,False
 object:calledan/gate_lamp_c,gate_open,dialogue:gnomon_gate,구역 진입 대화 조건,True
 object:calledan/gate_lamp_c,gate_open,dialogue:gnomon_gate,시작 노드 갈림(settled),False
 object:calledan/gate_lamp_c,gate_open,spawn:calledan/gate_shade_0,인물·적 등장 조건,True
@@ -1654,7 +2172,7 @@ object:calledan/gate_lamp_c,gate_open,spawn:calledan/gate_shade_1,인물·적 �
 object:calledan/gate_lamp_c,gate_open,spawn:calledan/gate_shade_2,인물·적 등장 조건,True
 object:calledan/gate_lamp_c,gate_open,spawn:calledan/gate_shade_3,인물·적 등장 조건,True
 object:calledan/gate_lamp_c,gate_open,transition:calledan/gnomon,맵 이동 칸 조건,False
-object:calledan/gate_lamp_c,gate_open,scenery:calledan/mood13,빛과 색이 바뀜,False
+object:calledan/gate_lamp_c,gate_open,scenery:calledan/mood20,빛과 색이 바뀜,False
 object:calledan/gate_lamp_c,gate_open,cutscene:calledan_gate,컷신 조건,True
 object:calledan/gate_lamp_c,lamplighter_remembers,figure:calledan/vartan_bound_0,굳은 사람·장면 인물 등장 조건,True
 object:calledan/gate_lamp_c,lamplighter_remembers,figure:calledan/vartan_bound_1,굳은 사람·장면 인물 등장 조건,True
@@ -1671,7 +2189,7 @@ object:calledan/gate_lamp_c,lamplighter_remembers,object:calledan/gate_lamp_e,�
 object:calledan/gate_lamp_c,lamplighter_remembers,object:calledan/gate_lamp_f,장치 작동 무리 진정 조건,False
 object:calledan/gate_lamp_c,lamplighter_remembers,object:calledan/gate_lamp_g,장치 작동 무리 진정 조건,False
 object:calledan/gate_lamp_c,lamplighter_remembers,cutscene:calledan_gate,컷신 조건,True
-object:calledan/gate_lamp_d,ca_lit_d,scenery:calledan/mood9,빛과 색이 바뀜,False
+object:calledan/gate_lamp_d,ca_lit_d,scenery:calledan/mood16,빛과 색이 바뀜,False
 object:calledan/gate_lamp_d,gate_open,dialogue:gnomon_gate,구역 진입 대화 조건,True
 object:calledan/gate_lamp_d,gate_open,dialogue:gnomon_gate,시작 노드 갈림(settled),False
 object:calledan/gate_lamp_d,gate_open,spawn:calledan/gate_shade_0,인물·적 등장 조건,True
@@ -1679,7 +2197,7 @@ object:calledan/gate_lamp_d,gate_open,spawn:calledan/gate_shade_1,인물·적 �
 object:calledan/gate_lamp_d,gate_open,spawn:calledan/gate_shade_2,인물·적 등장 조건,True
 object:calledan/gate_lamp_d,gate_open,spawn:calledan/gate_shade_3,인물·적 등장 조건,True
 object:calledan/gate_lamp_d,gate_open,transition:calledan/gnomon,맵 이동 칸 조건,False
-object:calledan/gate_lamp_d,gate_open,scenery:calledan/mood13,빛과 색이 바뀜,False
+object:calledan/gate_lamp_d,gate_open,scenery:calledan/mood20,빛과 색이 바뀜,False
 object:calledan/gate_lamp_d,gate_open,cutscene:calledan_gate,컷신 조건,True
 object:calledan/gate_lamp_d,lamplighter_remembers,figure:calledan/vartan_bound_0,굳은 사람·장면 인물 등장 조건,True
 object:calledan/gate_lamp_d,lamplighter_remembers,figure:calledan/vartan_bound_1,굳은 사람·장면 인물 등장 조건,True
@@ -1696,7 +2214,7 @@ object:calledan/gate_lamp_d,lamplighter_remembers,object:calledan/gate_lamp_e,�
 object:calledan/gate_lamp_d,lamplighter_remembers,object:calledan/gate_lamp_f,장치 작동 무리 진정 조건,False
 object:calledan/gate_lamp_d,lamplighter_remembers,object:calledan/gate_lamp_g,장치 작동 무리 진정 조건,False
 object:calledan/gate_lamp_d,lamplighter_remembers,cutscene:calledan_gate,컷신 조건,True
-object:calledan/gate_lamp_e,ca_lit_e,scenery:calledan/mood10,빛과 색이 바뀜,False
+object:calledan/gate_lamp_e,ca_lit_e,scenery:calledan/mood17,빛과 색이 바뀜,False
 object:calledan/gate_lamp_e,gate_open,dialogue:gnomon_gate,구역 진입 대화 조건,True
 object:calledan/gate_lamp_e,gate_open,dialogue:gnomon_gate,시작 노드 갈림(settled),False
 object:calledan/gate_lamp_e,gate_open,spawn:calledan/gate_shade_0,인물·적 등장 조건,True
@@ -1704,7 +2222,7 @@ object:calledan/gate_lamp_e,gate_open,spawn:calledan/gate_shade_1,인물·적 �
 object:calledan/gate_lamp_e,gate_open,spawn:calledan/gate_shade_2,인물·적 등장 조건,True
 object:calledan/gate_lamp_e,gate_open,spawn:calledan/gate_shade_3,인물·적 등장 조건,True
 object:calledan/gate_lamp_e,gate_open,transition:calledan/gnomon,맵 이동 칸 조건,False
-object:calledan/gate_lamp_e,gate_open,scenery:calledan/mood13,빛과 색이 바뀜,False
+object:calledan/gate_lamp_e,gate_open,scenery:calledan/mood20,빛과 색이 바뀜,False
 object:calledan/gate_lamp_e,gate_open,cutscene:calledan_gate,컷신 조건,True
 object:calledan/gate_lamp_e,lamplighter_remembers,figure:calledan/vartan_bound_0,굳은 사람·장면 인물 등장 조건,True
 object:calledan/gate_lamp_e,lamplighter_remembers,figure:calledan/vartan_bound_1,굳은 사람·장면 인물 등장 조건,True
@@ -1721,7 +2239,7 @@ object:calledan/gate_lamp_e,lamplighter_remembers,object:calledan/gate_lamp_d,�
 object:calledan/gate_lamp_e,lamplighter_remembers,object:calledan/gate_lamp_f,장치 작동 무리 진정 조건,False
 object:calledan/gate_lamp_e,lamplighter_remembers,object:calledan/gate_lamp_g,장치 작동 무리 진정 조건,False
 object:calledan/gate_lamp_e,lamplighter_remembers,cutscene:calledan_gate,컷신 조건,True
-object:calledan/gate_lamp_f,ca_lit_f,scenery:calledan/mood11,빛과 색이 바뀜,False
+object:calledan/gate_lamp_f,ca_lit_f,scenery:calledan/mood18,빛과 색이 바뀜,False
 object:calledan/gate_lamp_f,gate_open,dialogue:gnomon_gate,구역 진입 대화 조건,True
 object:calledan/gate_lamp_f,gate_open,dialogue:gnomon_gate,시작 노드 갈림(settled),False
 object:calledan/gate_lamp_f,gate_open,spawn:calledan/gate_shade_0,인물·적 등장 조건,True
@@ -1729,7 +2247,7 @@ object:calledan/gate_lamp_f,gate_open,spawn:calledan/gate_shade_1,인물·적 �
 object:calledan/gate_lamp_f,gate_open,spawn:calledan/gate_shade_2,인물·적 등장 조건,True
 object:calledan/gate_lamp_f,gate_open,spawn:calledan/gate_shade_3,인물·적 등장 조건,True
 object:calledan/gate_lamp_f,gate_open,transition:calledan/gnomon,맵 이동 칸 조건,False
-object:calledan/gate_lamp_f,gate_open,scenery:calledan/mood13,빛과 색이 바뀜,False
+object:calledan/gate_lamp_f,gate_open,scenery:calledan/mood20,빛과 색이 바뀜,False
 object:calledan/gate_lamp_f,gate_open,cutscene:calledan_gate,컷신 조건,True
 object:calledan/gate_lamp_f,lamplighter_remembers,figure:calledan/vartan_bound_0,굳은 사람·장면 인물 등장 조건,True
 object:calledan/gate_lamp_f,lamplighter_remembers,figure:calledan/vartan_bound_1,굳은 사람·장면 인물 등장 조건,True
@@ -1746,7 +2264,7 @@ object:calledan/gate_lamp_f,lamplighter_remembers,object:calledan/gate_lamp_d,�
 object:calledan/gate_lamp_f,lamplighter_remembers,object:calledan/gate_lamp_e,장치 작동 무리 진정 조건,False
 object:calledan/gate_lamp_f,lamplighter_remembers,object:calledan/gate_lamp_g,장치 작동 무리 진정 조건,False
 object:calledan/gate_lamp_f,lamplighter_remembers,cutscene:calledan_gate,컷신 조건,True
-object:calledan/gate_lamp_g,ca_lit_g,scenery:calledan/mood12,빛과 색이 바뀜,False
+object:calledan/gate_lamp_g,ca_lit_g,scenery:calledan/mood19,빛과 색이 바뀜,False
 object:calledan/gate_lamp_g,gate_open,dialogue:gnomon_gate,구역 진입 대화 조건,True
 object:calledan/gate_lamp_g,gate_open,dialogue:gnomon_gate,시작 노드 갈림(settled),False
 object:calledan/gate_lamp_g,gate_open,spawn:calledan/gate_shade_0,인물·적 등장 조건,True
@@ -1754,7 +2272,7 @@ object:calledan/gate_lamp_g,gate_open,spawn:calledan/gate_shade_1,인물·적 �
 object:calledan/gate_lamp_g,gate_open,spawn:calledan/gate_shade_2,인물·적 등장 조건,True
 object:calledan/gate_lamp_g,gate_open,spawn:calledan/gate_shade_3,인물·적 등장 조건,True
 object:calledan/gate_lamp_g,gate_open,transition:calledan/gnomon,맵 이동 칸 조건,False
-object:calledan/gate_lamp_g,gate_open,scenery:calledan/mood13,빛과 색이 바뀜,False
+object:calledan/gate_lamp_g,gate_open,scenery:calledan/mood20,빛과 색이 바뀜,False
 object:calledan/gate_lamp_g,gate_open,cutscene:calledan_gate,컷신 조건,True
 object:calledan/gate_lamp_g,lamplighter_remembers,figure:calledan/vartan_bound_0,굳은 사람·장면 인물 등장 조건,True
 object:calledan/gate_lamp_g,lamplighter_remembers,figure:calledan/vartan_bound_1,굳은 사람·장면 인물 등장 조건,True
@@ -1800,8 +2318,8 @@ combat:calledan/square,square_passed,spawn:calledan/lm_debtor_gate,인물·적 �
 death:calledan/marok_square,dead_marok,option:calledan_factions/greet/0,선택지 조건,True
 death:calledan/marok_square,dead_marok,option:calledan_factions/greet/1,선택지 조건,True
 death:calledan/marok_square,dead_marok,option:calledan_factions/greet/2,선택지 조건,False
-death:calledan/marok_square,dead_marok,option:camp_sayra_act3/greet/0,선택지 조건,True
-death:calledan/marok_square,dead_marok,option:camp_sayra_act3/greet/1,선택지 조건,False
+death:calledan/marok_square,dead_marok,option:camp_sayra_act3/greet/1,선택지 조건,True
+death:calledan/marok_square,dead_marok,option:camp_sayra_act3/greet/2,선택지 조건,False
 death:calledan/marok_square,dead_marok,option:camp_sayra_act3/spread/0,선택지 조건,True
 death:calledan/marok_square,dead_marok,option:camp_sayra_act3/spread/1,선택지 조건,False
 death:calledan/marok_square,dead_marok,quest:mq_ashcloak,퀘스트 단계 end_marok_dead (완료),False
@@ -1831,7 +2349,7 @@ death:calledan/lamplighter,gate_open,spawn:calledan/gate_shade_1,인물·적 등
 death:calledan/lamplighter,gate_open,spawn:calledan/gate_shade_2,인물·적 등장 조건,True
 death:calledan/lamplighter,gate_open,spawn:calledan/gate_shade_3,인물·적 등장 조건,True
 death:calledan/lamplighter,gate_open,transition:calledan/gnomon,맵 이동 칸 조건,False
-death:calledan/lamplighter,gate_open,scenery:calledan/mood13,빛과 색이 바뀜,False
+death:calledan/lamplighter,gate_open,scenery:calledan/mood20,빛과 색이 바뀜,False
 death:calledan/lamplighter,gate_open,cutscene:calledan_gate,컷신 조건,True
 death:calledan/lamplighter,spared_lamplighter,name_line:lamplighter,이름의 책에 적힘,True
 death:calledan/odric,dead_odric,name_line:odric,이름의 책에 적힘,False
@@ -1923,6 +2441,33 @@ death:calledan/block_serei,dead_serei,spawn:olune_sanctum/serei,인물·적 등�
 death:calledan/block_serei,dead_serei,quest:mq_house_of_evening,퀘스트 단계 end_serei_dead (완료),False
 death:calledan/block_serei,dead_serei,name_line:serei,이름의 책에 적힘,False
 death:calledan/block_serei,spared_serei,name_line:serei,이름의 책에 적힘,True
+examine:charcoal_wood/sled_mittens,cw_mittens,option:cw_captain/greet/2,선택지 조건,False
+examine:charcoal_wood/sled_mittens,cw_mittens,option:cw_gate/greet/1,선택지 조건,False
+examine:charcoal_wood/sled_mittens,cw_mittens,option:cw_mago/slain/0,선택지 조건,False
+examine:charcoal_wood/sled_mittens,cw_mittens,option:ff_karak/deal/0,선택지 조건,False
+examine:charcoal_wood/sled_mittens,cw_mittens,option:ff_karak/drove/0,선택지 조건,False
+examine:charcoal_wood/sled_mittens,cw_mittens,quest:sq_charcoal,퀘스트 단계 mittens,False
+object:charcoal_wood/kiln_d,cw_kiln_cold,spawn:charcoal_wood/tobi,인물·적 등장 조건,False
+death:charcoal_wood/mago,dead_cw_mago,quest:sq_charcoal,퀘스트 단계 lost (실패),False
+death:charcoal_wood/rud,dead_rud,spawn:charcoal_wood/rud_yard,인물·적 등장 조건,True
+death:charcoal_wood/rud_yard,dead_rud,spawn:charcoal_wood/rud,인물·적 등장 조건,True
+death:charcoal_wood/cw_captain,dead_cw_captain,dialogue:cw_mago,시작 노드 갈림(slain),False
+death:charcoal_wood/cw_captain,dead_cw_captain,dialogue:cw_rud,시작 노드 갈림(yard),False
+death:charcoal_wood/cw_captain,dead_cw_captain,option:cw_tobi/greet/2,선택지 조건,False
+death:charcoal_wood/cw_captain,dead_cw_captain,option:ff_mup/coal_no/1,선택지 조건,False
+death:charcoal_wood/cw_captain,dead_cw_captain,spawn:charcoal_wood/rud_yard,인물·적 등장 조건,False
+death:charcoal_wood/cw_captain,dead_cw_captain,figure:charcoal_wood/held_0,굳은 사람·장면 인물 등장 조건,True
+death:charcoal_wood/cw_captain,dead_cw_captain,figure:charcoal_wood/held_1,굳은 사람·장면 인물 등장 조건,True
+death:charcoal_wood/cw_captain,dead_cw_captain,figure:charcoal_wood/held_2,굳은 사람·장면 인물 등장 조건,True
+death:charcoal_wood/cw_captain,dead_cw_captain,figure:charcoal_wood/held_3,굳은 사람·장면 인물 등장 조건,True
+death:charcoal_wood/cw_captain,dead_cw_captain,figure:charcoal_wood/back_0,굳은 사람·장면 인물 등장 조건,False
+death:charcoal_wood/cw_captain,dead_cw_captain,figure:charcoal_wood/back_1,굳은 사람·장면 인물 등장 조건,False
+death:charcoal_wood/cw_captain,dead_cw_captain,figure:charcoal_wood/back_2,굳은 사람·장면 인물 등장 조건,False
+death:charcoal_wood/cw_captain,dead_cw_captain,spawn:frozen_ford/karak_ford,인물·적 등장 조건,True
+death:charcoal_wood/cw_captain,dead_cw_captain,quest:sq_charcoal,퀘스트 시작,False
+death:charcoal_wood/cw_captain,dead_cw_captain,quest:sq_charcoal,퀘스트 단계 slain,False
+death:charcoal_wood/cw_captain,dead_cw_captain,quest:sq_charcoal,퀘스트 단계 done_slain (완료),False
+death:charcoal_wood/cw_captain,dead_cw_captain,epilogue:byroads/cw_cold,에필로그 장면,False
 examine:drowned_bells/sluice_ledger,db_ledger,option:db_lasko/greet/2,선택지 조건,False
 examine:drowned_bells/sluice_ledger,db_ledger,option:db_lasko/again/0,선택지 조건,False
 examine:drowned_bells/sluice_ledger,db_ledger,option:db_lasko/when/1,선택지 조건,False
@@ -1952,6 +2497,14 @@ examine:drowned_bells/hagen_letter,db_letter,quest:sq_who_closed,퀘스트 시�
 examine:drowned_bells/hagen_letter,db_letter,quest:sq_who_closed,퀘스트 단계 letter,False
 examine:drowned_bells/nameplates,db_nameplates,option:db_renna/greet/2,선택지 조건,False
 examine:drowned_bells/nameplates,db_nameplates,option:db_renna/calm/1,선택지 조건,False
+object:drowned_bells/supper_bell_d,qb_right,dialogue:sq_gren,시작 노드 갈림(done),False
+object:drowned_bells/supper_bell_d,qb_right,quest:sq_quiet_bells,퀘스트 단계 right,False
+object:drowned_bells/supper_bell_c,qb_right,dialogue:sq_gren,시작 노드 갈림(done),False
+object:drowned_bells/supper_bell_c,qb_right,quest:sq_quiet_bells,퀘스트 단계 right,False
+object:drowned_bells/supper_bell_b,qb_right,dialogue:sq_gren,시작 노드 갈림(done),False
+object:drowned_bells/supper_bell_b,qb_right,quest:sq_quiet_bells,퀘스트 단계 right,False
+object:drowned_bells/supper_bell_a,qb_right,dialogue:sq_gren,시작 노드 갈림(done),False
+object:drowned_bells/supper_bell_a,qb_right,quest:sq_quiet_bells,퀘스트 단계 right,False
 object:drowned_bells/sluice_winch,db_lower_dry,option:db_oda/again/2,선택지 조건,True
 object:drowned_bells/sluice_winch,db_lower_dry,spawn:drowned_bells/drowned_0,인물·적 등장 조건,False
 object:drowned_bells/sluice_winch,db_lower_dry,spawn:drowned_bells/drowned_1,인물·적 등장 조건,False
@@ -2051,14 +2604,16 @@ death:drowned_bells/hagen_rote,db_hagen_done,gossip:gossip_drowned_bells_10,마�
 death:drowned_bells/hagen_rote,db_hagen_done,gossip:gossip_drowned_bells_11,마을 사람 말,False
 death:drowned_bells/hagen_rote,dead_hagen_rote,name_line:hagen_rote,이름의 책에 적힘,False
 death:drowned_bells/hagen_rote,spared_hagen_rote,name_line:hagen_rote,이름의 책에 적힘,True
-examine:ember_road/wreck_chest,wreck_calc_found,option:camp_isern_act1/greet/0,선택지 조건,False
+examine:ember_road/wreck_chest,wreck_calc_found,option:camp_isern_act1/greet/1,선택지 조건,False
 examine:ember_road/wreck_chest,wreck_calc_found,option:recruit_isern_wagon/greet/0,선택지 조건,False
 examine:ember_road/wreck_chest,wreck_calc_found,option:recruit_isern_wagon/stranger/0,선택지 조건,False
-examine:ember_road/ashcloak_orders,knows_vesperon_name,option:camp_torvan_act1/greet/3,선택지 조건,False
+examine:ember_road/ashcloak_orders,knows_vesperon_name,option:camp_torvan_act1/greet/4,선택지 조건,False
 examine:ember_road/ashcloak_orders,knows_vesperon_name,quest:mq_halfsun,퀘스트 단계 name,False
 examine:ember_road/ashcloak_orders,knows_vesperon_name,quest:mq_ashcloak,퀘스트 시작,False
 examine:ember_road/ashcloak_orders,knows_vesperon_name,quest:mq_ashcloak,퀘스트 단계 ambush,False
 examine:ember_road/noon_milestone,nh_heard_road,quest:sq_pilgrims,퀘스트 시작,False
+examine:ember_road/charcoal_track_sign,cw_sled_seen,quest:sq_charcoal,퀘스트 시작,False
+examine:ember_road/charcoal_track_sign,cw_sled_seen,quest:sq_charcoal,퀘스트 단계 sled,False
 combat:ember_road/ambush,ashcloak_fled,dialogue:ashcloak_ambush,시작 노드 갈림(settled),False
 combat:ember_road/ambush,ashcloak_fled,dialogue:ashcloak_hunt,구역 진입 대화 조건,False
 combat:ember_road/ambush,ashcloak_fled,option:ashcloak_hunt/greet/0,선택지 조건,False
@@ -2077,6 +2632,127 @@ retreat:ember_road/sayra,ashcloak_fled,spawn:amber_fields/hunt_scout_0,인물·�
 retreat:ember_road/sayra,ashcloak_fled,spawn:amber_fields/hunt_scout_1,인물·적 등장 조건,False
 retreat:ember_road/sayra,ashcloak_fled,spawn:amber_fields/hunt_scout_2,인물·적 등장 조건,False
 retreat:ember_road/sayra,ashcloak_fled,quest:mq_ashcloak,퀘스트 단계 fled,False
+examine:frozen_ford/ford_notches,ff_order,option:ff_hruna/doubt/1,선택지 조건,False
+examine:frozen_ford/ford_notches,ff_order,quest:sq_frozen_hour,퀘스트 단계 order,False
+examine:frozen_ford/claw_tally,ff_tally,option:ff_iskil/why/0,선택지 조건,False
+examine:frozen_ford/claw_tally,ff_tally,option:ff_iskil/why/1,선택지 조건,True
+examine:frozen_ford/small_boots,ff_mog_trail,quest:sq_forty_one,퀘스트 시작,False
+examine:frozen_ford/small_boots,ff_mog_trail,quest:sq_forty_one,퀘스트 단계 trail,False
+examine:frozen_ford/worm_glow,ff_worm_seen,option:ff_hruna/family/2,선택지 조건,False
+examine:frozen_ford/worm_glow,ff_worm_seen,option:ff_hruna/deal/0,선택지 조건,False
+examine:frozen_ford/worm_glow,ff_worm_seen,quest:sq_frozen_hour,퀘스트 단계 worm,False
+object:frozen_ford/brazier_low,ff_lit,dialogue:ff_elke,시작 노드 갈림(lit),False
+object:frozen_ford/brazier_low,ff_lit,quest:sq_frozen_hour,퀘스트 단계 lit,False
+object:frozen_ford/brazier_mid,ff_lit,dialogue:ff_elke,시작 노드 갈림(lit),False
+object:frozen_ford/brazier_mid,ff_lit,quest:sq_frozen_hour,퀘스트 단계 lit,False
+object:frozen_ford/brazier_up,ff_lit,dialogue:ff_elke,시작 노드 갈림(lit),False
+object:frozen_ford/brazier_up,ff_lit,quest:sq_frozen_hour,퀘스트 단계 lit,False
+combat:frozen_ford/under_ice,ff_worm_dead,dialogue:ff_hruna,시작 노드 갈림(yes),False
+combat:frozen_ford/under_ice,ff_worm_dead,option:ff_hruna/family/2,선택지 조건,True
+combat:frozen_ford/under_ice,ff_worm_dead,option:ff_hruna/family/3,선택지 조건,False
+combat:frozen_ford/under_ice,ff_worm_dead,quest:sq_frozen_hour,퀘스트 단계 worm_dead,False
+combat:frozen_ford/worm_den,ff_worm_dead,dialogue:ff_hruna,시작 노드 갈림(yes),False
+combat:frozen_ford/worm_den,ff_worm_dead,option:ff_hruna/family/2,선택지 조건,True
+combat:frozen_ford/worm_den,ff_worm_dead,option:ff_hruna/family/3,선택지 조건,False
+combat:frozen_ford/worm_den,ff_worm_dead,quest:sq_frozen_hour,퀘스트 단계 worm_dead,False
+death:frozen_ford/elke,dead_ff_elke,quest:sq_frozen_hour,퀘스트 단계 lost (실패),False
+death:frozen_ford/ff_hruna,dead_ff_hruna,dialogue:ff_orm,시작 노드 갈림(lone2),False
+death:frozen_ford/ff_hruna,dead_ff_hruna,dialogue:ff_orm,시작 노드 갈림(lone),False
+death:frozen_ford/ff_hruna,dead_ff_hruna,object:frozen_ford/brazier_low,장치 사용 조건,False
+death:frozen_ford/ff_hruna,dead_ff_hruna,object:frozen_ford/brazier_mid,장치 사용 조건,False
+death:frozen_ford/ff_hruna,dead_ff_hruna,object:frozen_ford/brazier_up,장치 사용 조건,False
+death:frozen_ford/ff_hruna,dead_ff_hruna,epilogue:byroads/ff_ferry,에필로그 장면,True
+death:frozen_ford/ff_hruna,dead_ff_hruna,epilogue:byroads/ff_name,에필로그 장면,False
+death:frozen_ford/iskil,dead_iskil,dialogue:ff_mog,시작 노드 갈림(tent2),False
+death:frozen_ford/iskil,dead_iskil,dialogue:ff_mog,시작 노드 갈림(dead),False
+death:frozen_ford/iskil,dead_iskil,quest:sq_forty_one,퀘스트 단계 home (완료),True
+death:frozen_ford/iskil,dead_iskil,quest:sq_forty_one,퀘스트 단계 home_quiet (완료),False
+death:frozen_ford/iskil,dead_iskil,epilogue:byroads/ff_wings,에필로그 장면,True
+death:frozen_ford/karak_ford,dead_cw_captain,dialogue:cw_mago,시작 노드 갈림(slain),False
+death:frozen_ford/karak_ford,dead_cw_captain,dialogue:cw_rud,시작 노드 갈림(yard),False
+death:frozen_ford/karak_ford,dead_cw_captain,option:cw_tobi/greet/2,선택지 조건,False
+death:frozen_ford/karak_ford,dead_cw_captain,option:ff_mup/coal_no/1,선택지 조건,False
+death:frozen_ford/karak_ford,dead_cw_captain,spawn:charcoal_wood/rud_yard,인물·적 등장 조건,False
+death:frozen_ford/karak_ford,dead_cw_captain,spawn:charcoal_wood/cw_captain,인물·적 등장 조건,True
+death:frozen_ford/karak_ford,dead_cw_captain,figure:charcoal_wood/held_0,굳은 사람·장면 인물 등장 조건,True
+death:frozen_ford/karak_ford,dead_cw_captain,figure:charcoal_wood/held_1,굳은 사람·장면 인물 등장 조건,True
+death:frozen_ford/karak_ford,dead_cw_captain,figure:charcoal_wood/held_2,굳은 사람·장면 인물 등장 조건,True
+death:frozen_ford/karak_ford,dead_cw_captain,figure:charcoal_wood/held_3,굳은 사람·장면 인물 등장 조건,True
+death:frozen_ford/karak_ford,dead_cw_captain,figure:charcoal_wood/back_0,굳은 사람·장면 인물 등장 조건,False
+death:frozen_ford/karak_ford,dead_cw_captain,figure:charcoal_wood/back_1,굳은 사람·장면 인물 등장 조건,False
+death:frozen_ford/karak_ford,dead_cw_captain,figure:charcoal_wood/back_2,굳은 사람·장면 인물 등장 조건,False
+death:frozen_ford/karak_ford,dead_cw_captain,quest:sq_charcoal,퀘스트 시작,False
+death:frozen_ford/karak_ford,dead_cw_captain,quest:sq_charcoal,퀘스트 단계 slain,False
+death:frozen_ford/karak_ford,dead_cw_captain,quest:sq_charcoal,퀘스트 단계 done_slain (완료),False
+death:frozen_ford/karak_ford,dead_cw_captain,epilogue:byroads/cw_cold,에필로그 장면,False
+death:frozen_ford/ff_worm,ff_worm_dead,dialogue:ff_hruna,시작 노드 갈림(yes),False
+death:frozen_ford/ff_worm,ff_worm_dead,option:ff_hruna/family/2,선택지 조건,True
+death:frozen_ford/ff_worm,ff_worm_dead,option:ff_hruna/family/3,선택지 조건,False
+death:frozen_ford/ff_worm,ff_worm_dead,quest:sq_frozen_hour,퀘스트 단계 worm_dead,False
+examine:giant_stair/step_marks,gs_order,option:gs_golem/order/3,선택지 조건,False
+examine:giant_stair/step_marks,gs_order,option:gs_golem/order/4,선택지 조건,True
+examine:giant_stair/grave_step,gs_graves,option:gs_borun/golem/1,선택지 조건,False
+examine:giant_stair/grave_step,gs_graves,option:gs_borun/again/3,선택지 조건,False
+examine:giant_stair/pushed_steps,gs_pushed,option:gs_borun/wind/1,선택지 조건,False
+examine:giant_stair/pushed_steps,gs_pushed,option:gs_vesna/down/1,선택지 조건,False
+examine:giant_stair/pushed_steps,gs_pushed,option:gs_vesna/again/1,선택지 조건,False
+examine:giant_stair/pushed_steps,gs_pushed,quest:sq_last_step,퀘스트 단계 pushed,False
+examine:giant_stair/sun_shadow,gs_needle,option:gs_borun/again/5,선택지 조건,False
+examine:giant_stair/wida_sums,gs_sums,option:gs_borun/again/4,선택지 조건,False
+"link:giant_stair/42.0,22.0-40.0,18.0",gs_rope,option:gs_borun/wind/2,선택지 조건,True
+"link:giant_stair/42.0,22.0-40.0,18.0",gs_rope,option:gs_borun/golem/0,선택지 조건,True
+"link:giant_stair/42.0,22.0-40.0,18.0",gs_rope,option:gs_borun/pushed/0,선택지 조건,True
+"link:giant_stair/42.0,22.0-40.0,18.0",gs_rope,option:gs_borun/knew/0,선택지 조건,True
+"link:giant_stair/42.0,22.0-40.0,18.0",gs_rope,option:gs_borun/stopped/1,선택지 조건,True
+"link:giant_stair/42.0,22.0-40.0,18.0",gs_rope,option:gs_wida/who/1,선택지 조건,True
+"link:giant_stair/42.0,22.0-40.0,18.0",gs_rope,option:gs_wida/sums/2,선택지 조건,True
+"link:giant_stair/42.0,22.0-40.0,18.0",gs_rope,option:gs_wida/tell/0,선택지 조건,True
+"link:giant_stair/42.0,22.0-40.0,18.0",gs_rope,option:gs_wida/kind/0,선택지 조건,True
+"link:giant_stair/42.0,22.0-40.0,18.0",gs_rope,option:gs_wida/again/0,선택지 조건,False
+"link:giant_stair/42.0,22.0-40.0,18.0",gs_rope,option:gs_wida/again/2,선택지 조건,True
+"link:giant_stair/42.0,22.0-40.0,18.0",gs_rope,quest:sq_last_step,퀘스트 단계 rope,False
+death:giant_stair/borun,dead_gs_borun,dialogue:gs_vesna,시작 노드 갈림(dead),False
+death:giant_stair/borun,dead_gs_borun,dialogue:gs_wida,시작 노드 갈림(dead),False
+death:giant_stair/borun,dead_gs_borun,spawn:giant_stair/borun_top,인물·적 등장 조건,True
+death:giant_stair/borun,dead_gs_borun,quest:sq_last_step,퀘스트 단계 lost (실패),False
+death:giant_stair/borun,dead_gs_borun,epilogue:byroads/gs_sunrise,에필로그 장면,True
+death:giant_stair/borun,dead_gs_borun,epilogue:byroads/gs_empty_seat,에필로그 장면,True
+death:giant_stair/borun,dead_gs_borun,epilogue:byroads/gs_rested,에필로그 장면,True
+death:giant_stair/borun_top,dead_gs_borun,dialogue:gs_vesna,시작 노드 갈림(dead),False
+death:giant_stair/borun_top,dead_gs_borun,dialogue:gs_wida,시작 노드 갈림(dead),False
+death:giant_stair/borun_top,dead_gs_borun,spawn:giant_stair/borun,인물·적 등장 조건,True
+death:giant_stair/borun_top,dead_gs_borun,quest:sq_last_step,퀘스트 단계 lost (실패),False
+death:giant_stair/borun_top,dead_gs_borun,epilogue:byroads/gs_sunrise,에필로그 장면,True
+death:giant_stair/borun_top,dead_gs_borun,epilogue:byroads/gs_empty_seat,에필로그 장면,True
+death:giant_stair/borun_top,dead_gs_borun,epilogue:byroads/gs_rested,에필로그 장면,True
+death:giant_stair/vesna,dead_gs_vesna,dialogue:gs_borun,시작 노드 갈림(top_alone),False
+death:giant_stair/vesna,dead_gs_vesna,dialogue:gs_borun,시작 노드 갈림(up_alone),False
+death:giant_stair/vesna,dead_gs_vesna,option:gs_golem/right/0,선택지 조건,False
+death:giant_stair/vesna,dead_gs_vesna,option:gs_golem/right/1,선택지 조건,True
+death:giant_stair/vesna,dead_gs_vesna,dialogue:gs_wida,시작 노드 갈림(alone),False
+death:giant_stair/vesna,dead_gs_vesna,quest:sq_last_step,퀘스트 단계 met (완료),True
+death:giant_stair/vesna,dead_gs_vesna,quest:sq_last_step,퀘스트 단계 alone (완료),False
+death:giant_stair/vesna,dead_gs_vesna,epilogue:byroads/gs_sunrise,에필로그 장면,True
+death:giant_stair/vesna,dead_gs_vesna,epilogue:byroads/gs_empty_seat,에필로그 장면,False
+death:giant_stair/one_more,dead_gs_golem,spawn:giant_stair/one_more_top,인물·적 등장 조건,True
+death:giant_stair/one_more_top,dead_gs_golem,spawn:giant_stair/one_more,인물·적 등장 조건,True
+death:giant_stair/three_mouths,dead_gs_three,option:gs_wida/again/0,선택지 조건,False
+death:giant_stair/three_mouths,dead_gs_three,quest:sq_three_mouths,퀘스트 단계 voted (완료),True
+death:giant_stair/three_mouths,dead_gs_three,quest:sq_three_mouths,퀘스트 단계 dead (완료),False
+death:giant_stair/three_mouths,dead_gs_three,epilogue:byroads/gs_vote,에필로그 장면,True
+death:giant_stair/three_mouths,gs_rope,option:gs_borun/wind/2,선택지 조건,True
+death:giant_stair/three_mouths,gs_rope,option:gs_borun/golem/0,선택지 조건,True
+death:giant_stair/three_mouths,gs_rope,option:gs_borun/pushed/0,선택지 조건,True
+death:giant_stair/three_mouths,gs_rope,option:gs_borun/knew/0,선택지 조건,True
+death:giant_stair/three_mouths,gs_rope,option:gs_borun/stopped/1,선택지 조건,True
+death:giant_stair/three_mouths,gs_rope,option:gs_wida/who/1,선택지 조건,True
+death:giant_stair/three_mouths,gs_rope,option:gs_wida/sums/2,선택지 조건,True
+death:giant_stair/three_mouths,gs_rope,option:gs_wida/tell/0,선택지 조건,True
+death:giant_stair/three_mouths,gs_rope,option:gs_wida/kind/0,선택지 조건,True
+death:giant_stair/three_mouths,gs_rope,option:gs_wida/again/0,선택지 조건,False
+death:giant_stair/three_mouths,gs_rope,option:gs_wida/again/2,선택지 조건,True
+death:giant_stair/three_mouths,gs_rope,"link:giant_stair/42.0,22.0-40.0,18.0",지름길 열림,False
+death:giant_stair/three_mouths,gs_rope,quest:sq_last_step,퀘스트 단계 rope,False
 examine:gnomon/chamberlain_ex,kings_order,spawn:gnomon/king_golem,인물·적 등장 조건,True
 examine:gnomon/chamberlain_ex,kings_order,figure:gnomon/golem_rest,굳은 사람·장면 인물 등장 조건,False
 object:gnomon/mirror_a,act3_vesperon_fell,dialogue:bruna_bell,이어지는 장면 조건,False
@@ -2203,6 +2879,10 @@ death:greyear_warren/mother_cap,gw_mother_burned,quest:sq_mother_cap,퀘스트 �
 death:greyear_warren/mother_cap,gw_mother_burned,epilogue:byroads/gw_kids_worn,에필로그 장면,False
 death:greyear_warren/mother_cap,gw_mother_burned,deed:d_gw_mother_burned,사건 장부,False
 death:greyear_warren/mother_cap,spared_mother_cap,name_line:mother_cap,이름의 책에 적힘,True
+examine:high_pass/mail_bag,hp_bag,dialogue:hp_dorrin,시작 노드 갈림(found),False
+examine:high_pass/mail_bag,hp_bag,dialogue:hp_dorrin,시작 노드 갈림(wait),True
+examine:high_pass/mail_bag,hp_bag,quest:sq_late_mail,퀘스트 단계 got,False
+death:high_pass/dorrin,dead_hp_dorrin,quest:sq_late_mail,퀘스트 단계 lost (실패),False
 examine:house_of_evening/shelter_ledger,shelter_ledger_taken,option:abbess_serei/shelter/8,선택지 조건,False
 examine:house_of_evening/shelter_ledger,shelter_ledger_taken,flag_effect:house_of_evening/shelter_ledger_taken,맵 변화: mark,False
 examine:house_of_evening/sewer_grate_force,sewer_grate_forced,flag_effect:house_of_evening/sewer_grate_forced,맵 변화: unlock,False
@@ -2292,6 +2972,10 @@ object:lent_market/sift_furnace,lm_sand_burned,dialogue:lm_folk_1,시작 노드 
 object:lent_market/sift_furnace,lm_sand_burned,dialogue:lm_folk_2,시작 노드 갈림(dark),False
 object:lent_market/sift_furnace,lm_sand_burned,dialogue:lm_folk_3,시작 노드 갈림(dark),False
 object:lent_market/sift_furnace,lm_sand_burned,dialogue:lm_pim,시작 노드 갈림(dark),False
+object:lent_market/sift_furnace,lm_sand_burned,option:lm_vello/greet/2,선택지 조건,True
+object:lent_market/sift_furnace,lm_sand_burned,option:lm_vello/greet/3,선택지 조건,True
+object:lent_market/sift_furnace,lm_sand_burned,option:lm_vello/greet/4,선택지 조건,True
+object:lent_market/sift_furnace,lm_sand_burned,spawn:lent_market/vasco,인물·적 등장 조건,True
 object:lent_market/sift_furnace,lm_sand_burned,spawn:lent_market/vello,인물·적 등장 조건,True
 object:lent_market/sift_furnace,lm_sand_burned,spawn:lent_market/salome,인물·적 등장 조건,True
 object:lent_market/sift_furnace,lm_sand_burned,spawn:lent_market/yus_well,인물·적 등장 조건,True
@@ -2373,6 +3057,11 @@ combat:lent_market/plaza,lm_market_freed,option:lm_orven/later/0,선택지 조�
 combat:lent_market/plaza,lm_market_freed,dialogue:lm_pim,시작 노드 갈림(freed),False
 combat:lent_market/plaza,lm_market_freed,dialogue:lm_rally_talk,이어지는 장면 조건,True
 combat:lent_market/plaza,lm_market_freed,dialogue:lm_riser,시작 노드 갈림(b),False
+combat:lent_market/plaza,lm_market_freed,option:lm_vello/greet/2,선택지 조건,True
+combat:lent_market/plaza,lm_market_freed,option:lm_vello/greet/3,선택지 조건,True
+combat:lent_market/plaza,lm_market_freed,option:lm_vello/greet/4,선택지 조건,True
+combat:lent_market/plaza,lm_market_freed,dialogue:sq_duncan,시작 노드 갈림(freed),False
+combat:lent_market/plaza,lm_market_freed,spawn:lent_market/vasco,인물·적 등장 조건,True
 combat:lent_market/plaza,lm_market_freed,spawn:lent_market/vello,인물·적 등장 조건,True
 combat:lent_market/plaza,lm_market_freed,spawn:lent_market/salome,인물·적 등장 조건,True
 combat:lent_market/plaza,lm_market_freed,spawn:lent_market/folk_0,인물·적 등장 조건,False
@@ -2440,6 +3129,11 @@ combat:lent_market/sift_hall,lm_market_freed,option:lm_orven/later/0,선택지 �
 combat:lent_market/sift_hall,lm_market_freed,dialogue:lm_pim,시작 노드 갈림(freed),False
 combat:lent_market/sift_hall,lm_market_freed,dialogue:lm_rally_talk,이어지는 장면 조건,True
 combat:lent_market/sift_hall,lm_market_freed,dialogue:lm_riser,시작 노드 갈림(b),False
+combat:lent_market/sift_hall,lm_market_freed,option:lm_vello/greet/2,선택지 조건,True
+combat:lent_market/sift_hall,lm_market_freed,option:lm_vello/greet/3,선택지 조건,True
+combat:lent_market/sift_hall,lm_market_freed,option:lm_vello/greet/4,선택지 조건,True
+combat:lent_market/sift_hall,lm_market_freed,dialogue:sq_duncan,시작 노드 갈림(freed),False
+combat:lent_market/sift_hall,lm_market_freed,spawn:lent_market/vasco,인물·적 등장 조건,True
 combat:lent_market/sift_hall,lm_market_freed,spawn:lent_market/vello,인물·적 등장 조건,True
 combat:lent_market/sift_hall,lm_market_freed,spawn:lent_market/salome,인물·적 등장 조건,True
 combat:lent_market/sift_hall,lm_market_freed,spawn:lent_market/folk_0,인물·적 등장 조건,False
@@ -2560,6 +3254,11 @@ retreat:lent_market/salome_plaza,lm_market_freed,option:lm_orven/later/0,선택�
 retreat:lent_market/salome_plaza,lm_market_freed,dialogue:lm_pim,시작 노드 갈림(freed),False
 retreat:lent_market/salome_plaza,lm_market_freed,dialogue:lm_rally_talk,이어지는 장면 조건,True
 retreat:lent_market/salome_plaza,lm_market_freed,dialogue:lm_riser,시작 노드 갈림(b),False
+retreat:lent_market/salome_plaza,lm_market_freed,option:lm_vello/greet/2,선택지 조건,True
+retreat:lent_market/salome_plaza,lm_market_freed,option:lm_vello/greet/3,선택지 조건,True
+retreat:lent_market/salome_plaza,lm_market_freed,option:lm_vello/greet/4,선택지 조건,True
+retreat:lent_market/salome_plaza,lm_market_freed,dialogue:sq_duncan,시작 노드 갈림(freed),False
+retreat:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/vasco,인물·적 등장 조건,True
 retreat:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/vello,인물·적 등장 조건,True
 retreat:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/salome,인물·적 등장 조건,True
 retreat:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/folk_0,인물·적 등장 조건,False
@@ -2626,6 +3325,11 @@ death:lent_market/salome_plaza,lm_market_freed,option:lm_orven/later/0,선택지
 death:lent_market/salome_plaza,lm_market_freed,dialogue:lm_pim,시작 노드 갈림(freed),False
 death:lent_market/salome_plaza,lm_market_freed,dialogue:lm_rally_talk,이어지는 장면 조건,True
 death:lent_market/salome_plaza,lm_market_freed,dialogue:lm_riser,시작 노드 갈림(b),False
+death:lent_market/salome_plaza,lm_market_freed,option:lm_vello/greet/2,선택지 조건,True
+death:lent_market/salome_plaza,lm_market_freed,option:lm_vello/greet/3,선택지 조건,True
+death:lent_market/salome_plaza,lm_market_freed,option:lm_vello/greet/4,선택지 조건,True
+death:lent_market/salome_plaza,lm_market_freed,dialogue:sq_duncan,시작 노드 갈림(freed),False
+death:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/vasco,인물·적 등장 조건,True
 death:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/vello,인물·적 등장 조건,True
 death:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/salome,인물·적 등장 조건,True
 death:lent_market/salome_plaza,lm_market_freed,spawn:lent_market/folk_0,인물·적 등장 조건,False
@@ -2692,6 +3396,11 @@ retreat:lent_market/salome_sift,lm_market_freed,option:lm_orven/later/0,선택�
 retreat:lent_market/salome_sift,lm_market_freed,dialogue:lm_pim,시작 노드 갈림(freed),False
 retreat:lent_market/salome_sift,lm_market_freed,dialogue:lm_rally_talk,이어지는 장면 조건,True
 retreat:lent_market/salome_sift,lm_market_freed,dialogue:lm_riser,시작 노드 갈림(b),False
+retreat:lent_market/salome_sift,lm_market_freed,option:lm_vello/greet/2,선택지 조건,True
+retreat:lent_market/salome_sift,lm_market_freed,option:lm_vello/greet/3,선택지 조건,True
+retreat:lent_market/salome_sift,lm_market_freed,option:lm_vello/greet/4,선택지 조건,True
+retreat:lent_market/salome_sift,lm_market_freed,dialogue:sq_duncan,시작 노드 갈림(freed),False
+retreat:lent_market/salome_sift,lm_market_freed,spawn:lent_market/vasco,인물·적 등장 조건,True
 retreat:lent_market/salome_sift,lm_market_freed,spawn:lent_market/vello,인물·적 등장 조건,True
 retreat:lent_market/salome_sift,lm_market_freed,spawn:lent_market/salome,인물·적 등장 조건,True
 retreat:lent_market/salome_sift,lm_market_freed,spawn:lent_market/folk_0,인물·적 등장 조건,False
@@ -2758,6 +3467,11 @@ death:lent_market/salome_sift,lm_market_freed,option:lm_orven/later/0,선택지 
 death:lent_market/salome_sift,lm_market_freed,dialogue:lm_pim,시작 노드 갈림(freed),False
 death:lent_market/salome_sift,lm_market_freed,dialogue:lm_rally_talk,이어지는 장면 조건,True
 death:lent_market/salome_sift,lm_market_freed,dialogue:lm_riser,시작 노드 갈림(b),False
+death:lent_market/salome_sift,lm_market_freed,option:lm_vello/greet/2,선택지 조건,True
+death:lent_market/salome_sift,lm_market_freed,option:lm_vello/greet/3,선택지 조건,True
+death:lent_market/salome_sift,lm_market_freed,option:lm_vello/greet/4,선택지 조건,True
+death:lent_market/salome_sift,lm_market_freed,dialogue:sq_duncan,시작 노드 갈림(freed),False
+death:lent_market/salome_sift,lm_market_freed,spawn:lent_market/vasco,인물·적 등장 조건,True
 death:lent_market/salome_sift,lm_market_freed,spawn:lent_market/vello,인물·적 등장 조건,True
 death:lent_market/salome_sift,lm_market_freed,spawn:lent_market/salome,인물·적 등장 조건,True
 death:lent_market/salome_sift,lm_market_freed,spawn:lent_market/folk_0,인물·적 등장 조건,False
@@ -2824,12 +3538,14 @@ examine:lightless_gaol/ash_brazier,lg_half,option:lg_roen/rest/0,선택지 조�
 examine:lightless_gaol/ash_brazier,lg_half,option:lg_roen/write/2,선택지 조건,False
 examine:lightless_gaol/ash_brazier,lg_half,option:lg_roen/decline/0,선택지 조건,False
 examine:lightless_gaol/ash_brazier,lg_half,option:lg_roen/again/0,선택지 조건,False
+examine:lightless_gaol/ash_brazier,lg_half,option:nl_cornel/what2/0,선택지 조건,False
 examine:lightless_gaol/ash_brazier,lg_half,quest:sq_judge,퀘스트 시작,False
 examine:lightless_gaol/ash_brazier,lg_half,quest:sq_judge,퀘스트 단계 half,False
 examine:lightless_gaol/warden_desk,lg_key_seven,object:lightless_gaol/nine_7,장치 사용 조건,False
 examine:lightless_gaol/warden_desk,lg_royal_order,option:lg_bask/terms/2,선택지 조건,False
 examine:lightless_gaol/warden_desk,lg_royal_order,option:lg_bask/page/0,선택지 조건,False
 examine:lightless_gaol/seal_press,lg_seal,option:lg_roen/write/0,선택지 조건,False
+examine:lightless_gaol/seal_press,lg_seal,option:nl_cornel/what2/0,선택지 조건,False
 examine:lightless_gaol/last_door_words,lg_last_words,quest:sq_last_sentence,퀘스트 시작,False
 examine:lightless_gaol/last_door_words,lg_last_words,quest:sq_last_sentence,퀘스트 단계 door,False
 object:lightless_gaol/storm_winch,lg_gate_up,dialogue:lg_after,이어지는 장면 조건,False
@@ -3114,6 +3830,183 @@ death:lightless_gaol/taul_wild,spared_lg_taul,name_line:lg_taul,이름의 책에
 death:lightless_gaol/bask_chase,dead_lg_bask,spawn:lightless_gaol/bask,인물·적 등장 조건,True
 death:lightless_gaol/bask_chase,dead_lg_bask,name_line:lg_bask,이름의 책에 적힘,False
 death:lightless_gaol/bask_chase,spared_lg_bask,name_line:lg_bask,이름의 책에 적힘,True
+combat:memory_arena/ma_sand,dead_ma_balor,option:ma_eben/where/7,선택지 조건,False
+combat:memory_arena/ma_sand,dead_ma_balor,option:ma_eben/again/7,선택지 조건,False
+combat:memory_arena/ma_sand,dead_ma_balor,option:ma_eben/again2/7,선택지 조건,False
+combat:memory_arena/ma_sand,dead_ma_balor,spawn:memory_arena/ma_balor,인물·적 등장 조건,True
+combat:memory_arena/ma_sand,dead_ma_balor,spawn:memory_arena/ma_eben,인물·적 등장 조건,False
+combat:memory_arena/ma_sand,dead_ma_balor,flag_effect:memory_arena/dead_ma_balor,맵 변화: link,False
+combat:memory_arena/ma_sand,dead_ma_balor,quest:sq_kings_victories,퀘스트 단계 balor,False
+combat:memory_arena/ma_sand,dead_ma_black,option:ma_eben/where/3,선택지 조건,False
+combat:memory_arena/ma_sand,dead_ma_black,option:ma_eben/again/3,선택지 조건,False
+combat:memory_arena/ma_sand,dead_ma_black,option:ma_eben/again2/3,선택지 조건,False
+combat:memory_arena/ma_sand,dead_ma_black,spawn:memory_arena/ma_black,인물·적 등장 조건,True
+combat:memory_arena/ma_sand,dead_ma_black,spawn:memory_arena/ma_eben,인물·적 등장 조건,False
+combat:memory_arena/ma_sand,dead_ma_black,flag_effect:memory_arena/dead_ma_black,맵 변화: link,False
+combat:memory_arena/ma_sand,dead_ma_black,flood:memory_arena/ma_mire_0,물이 빠지는 조건,False
+combat:memory_arena/ma_sand,dead_ma_black,flood:memory_arena/ma_mire_1,물이 빠지는 조건,False
+combat:memory_arena/ma_sand,dead_ma_black,flood:memory_arena/ma_mire_2,물이 빠지는 조건,False
+combat:memory_arena/ma_sand,dead_ma_black,quest:sq_kings_victories,퀘스트 단계 black,False
+combat:memory_arena/ma_sand,dead_ma_blue,option:ma_eben/where/5,선택지 조건,False
+combat:memory_arena/ma_sand,dead_ma_blue,option:ma_eben/again/5,선택지 조건,False
+combat:memory_arena/ma_sand,dead_ma_blue,option:ma_eben/again2/5,선택지 조건,False
+combat:memory_arena/ma_sand,dead_ma_blue,spawn:memory_arena/ma_blue,인물·적 등장 조건,True
+combat:memory_arena/ma_sand,dead_ma_blue,spawn:memory_arena/ma_eben,인물·적 등장 조건,False
+combat:memory_arena/ma_sand,dead_ma_blue,flag_effect:memory_arena/dead_ma_blue,맵 변화: link,False
+combat:memory_arena/ma_sand,dead_ma_blue,quest:sq_kings_victories,퀘스트 단계 blue,False
+combat:memory_arena/ma_sand,dead_ma_fire_a,spawn:memory_arena/ma_fire_a,인물·적 등장 조건,True
+combat:memory_arena/ma_sand,dead_ma_fire_a,spawn:memory_arena/ma_eben,인물·적 등장 조건,False
+combat:memory_arena/ma_sand,dead_ma_fire_a,flag_effect:memory_arena/dead_ma_fire_a,맵 변화: link,False
+combat:memory_arena/ma_sand,dead_ma_fire_b,spawn:memory_arena/ma_fire_b,인물·적 등장 조건,True
+combat:memory_arena/ma_sand,dead_ma_fire_b,spawn:memory_arena/ma_eben,인물·적 등장 조건,False
+combat:memory_arena/ma_sand,dead_ma_fire_b,flag_effect:memory_arena/dead_ma_fire_b,맵 변화: link,False
+combat:memory_arena/ma_sand,dead_ma_green,option:ma_eben/where/4,선택지 조건,False
+combat:memory_arena/ma_sand,dead_ma_green,option:ma_eben/again/4,선택지 조건,False
+combat:memory_arena/ma_sand,dead_ma_green,option:ma_eben/again2/4,선택지 조건,False
+combat:memory_arena/ma_sand,dead_ma_green,spawn:memory_arena/ma_green,인물·적 등장 조건,True
+combat:memory_arena/ma_sand,dead_ma_green,spawn:memory_arena/ma_eben,인물·적 등장 조건,False
+combat:memory_arena/ma_sand,dead_ma_green,flag_effect:memory_arena/dead_ma_green,맵 변화: link,False
+combat:memory_arena/ma_sand,dead_ma_green,quest:sq_kings_victories,퀘스트 단계 green,False
+combat:memory_arena/ma_sand,dead_ma_pit,option:ma_eben/where/8,선택지 조건,False
+combat:memory_arena/ma_sand,dead_ma_pit,option:ma_eben/again/8,선택지 조건,False
+combat:memory_arena/ma_sand,dead_ma_pit,option:ma_eben/again2/8,선택지 조건,False
+combat:memory_arena/ma_sand,dead_ma_pit,spawn:memory_arena/ma_pit,인물·적 등장 조건,True
+combat:memory_arena/ma_sand,dead_ma_pit,spawn:memory_arena/ma_eben,인물·적 등장 조건,False
+combat:memory_arena/ma_sand,dead_ma_pit,flag_effect:memory_arena/dead_ma_pit,맵 변화: link,False
+combat:memory_arena/ma_sand,dead_ma_pit,quest:sq_kings_victories,퀘스트 단계 pit,False
+combat:memory_arena/ma_sand,dead_ma_red,option:ma_eben/where/6,선택지 조건,False
+combat:memory_arena/ma_sand,dead_ma_red,option:ma_eben/again/6,선택지 조건,False
+combat:memory_arena/ma_sand,dead_ma_red,option:ma_eben/again2/6,선택지 조건,False
+combat:memory_arena/ma_sand,dead_ma_red,spawn:memory_arena/ma_red,인물·적 등장 조건,True
+combat:memory_arena/ma_sand,dead_ma_red,spawn:memory_arena/ma_eben,인물·적 등장 조건,False
+combat:memory_arena/ma_sand,dead_ma_red,flag_effect:memory_arena/dead_ma_red,맵 변화: link,False
+combat:memory_arena/ma_sand,dead_ma_red,flood:memory_arena/ma_fire_0,물이 빠지는 조건,False
+combat:memory_arena/ma_sand,dead_ma_red,flood:memory_arena/ma_fire_1,물이 빠지는 조건,False
+combat:memory_arena/ma_sand,dead_ma_red,flood:memory_arena/ma_fire_2,물이 빠지는 조건,False
+combat:memory_arena/ma_sand,dead_ma_red,quest:sq_kings_victories,퀘스트 단계 red,False
+combat:memory_arena/ma_sand,dead_ma_white,option:ma_eben/where/2,선택지 조건,False
+combat:memory_arena/ma_sand,dead_ma_white,option:ma_eben/again/2,선택지 조건,False
+combat:memory_arena/ma_sand,dead_ma_white,option:ma_eben/again2/2,선택지 조건,False
+combat:memory_arena/ma_sand,dead_ma_white,spawn:memory_arena/ma_white,인물·적 등장 조건,True
+combat:memory_arena/ma_sand,dead_ma_white,spawn:memory_arena/ma_eben,인물·적 등장 조건,False
+combat:memory_arena/ma_sand,dead_ma_white,flag_effect:memory_arena/dead_ma_white,맵 변화: link,False
+combat:memory_arena/ma_sand,dead_ma_white,flood:memory_arena/ma_ice_0,물이 빠지는 조건,False
+combat:memory_arena/ma_sand,dead_ma_white,flood:memory_arena/ma_ice_1,물이 빠지는 조건,False
+combat:memory_arena/ma_sand,dead_ma_white,flood:memory_arena/ma_ice_2,물이 빠지는 조건,False
+combat:memory_arena/ma_sand,dead_ma_white,quest:sq_kings_victories,퀘스트 단계 white,False
+death:memory_arena/ma_fire_a,dead_ma_fire_a,spawn:memory_arena/ma_eben,인물·적 등장 조건,False
+death:memory_arena/ma_fire_a,dead_ma_fire_a,flag_effect:memory_arena/dead_ma_fire_a,맵 변화: link,False
+death:memory_arena/ma_fire_b,dead_ma_fire_b,spawn:memory_arena/ma_eben,인물·적 등장 조건,False
+death:memory_arena/ma_fire_b,dead_ma_fire_b,flag_effect:memory_arena/dead_ma_fire_b,맵 변화: link,False
+death:memory_arena/ma_white,dead_ma_white,option:ma_eben/where/2,선택지 조건,False
+death:memory_arena/ma_white,dead_ma_white,option:ma_eben/again/2,선택지 조건,False
+death:memory_arena/ma_white,dead_ma_white,option:ma_eben/again2/2,선택지 조건,False
+death:memory_arena/ma_white,dead_ma_white,spawn:memory_arena/ma_eben,인물·적 등장 조건,False
+death:memory_arena/ma_white,dead_ma_white,flag_effect:memory_arena/dead_ma_white,맵 변화: link,False
+death:memory_arena/ma_white,dead_ma_white,flood:memory_arena/ma_ice_0,물이 빠지는 조건,False
+death:memory_arena/ma_white,dead_ma_white,flood:memory_arena/ma_ice_1,물이 빠지는 조건,False
+death:memory_arena/ma_white,dead_ma_white,flood:memory_arena/ma_ice_2,물이 빠지는 조건,False
+death:memory_arena/ma_white,dead_ma_white,quest:sq_kings_victories,퀘스트 단계 white,False
+death:memory_arena/ma_black,dead_ma_black,option:ma_eben/where/3,선택지 조건,False
+death:memory_arena/ma_black,dead_ma_black,option:ma_eben/again/3,선택지 조건,False
+death:memory_arena/ma_black,dead_ma_black,option:ma_eben/again2/3,선택지 조건,False
+death:memory_arena/ma_black,dead_ma_black,spawn:memory_arena/ma_eben,인물·적 등장 조건,False
+death:memory_arena/ma_black,dead_ma_black,flag_effect:memory_arena/dead_ma_black,맵 변화: link,False
+death:memory_arena/ma_black,dead_ma_black,flood:memory_arena/ma_mire_0,물이 빠지는 조건,False
+death:memory_arena/ma_black,dead_ma_black,flood:memory_arena/ma_mire_1,물이 빠지는 조건,False
+death:memory_arena/ma_black,dead_ma_black,flood:memory_arena/ma_mire_2,물이 빠지는 조건,False
+death:memory_arena/ma_black,dead_ma_black,quest:sq_kings_victories,퀘스트 단계 black,False
+death:memory_arena/ma_green,dead_ma_green,option:ma_eben/where/4,선택지 조건,False
+death:memory_arena/ma_green,dead_ma_green,option:ma_eben/again/4,선택지 조건,False
+death:memory_arena/ma_green,dead_ma_green,option:ma_eben/again2/4,선택지 조건,False
+death:memory_arena/ma_green,dead_ma_green,spawn:memory_arena/ma_eben,인물·적 등장 조건,False
+death:memory_arena/ma_green,dead_ma_green,flag_effect:memory_arena/dead_ma_green,맵 변화: link,False
+death:memory_arena/ma_green,dead_ma_green,quest:sq_kings_victories,퀘스트 단계 green,False
+death:memory_arena/ma_blue,dead_ma_blue,option:ma_eben/where/5,선택지 조건,False
+death:memory_arena/ma_blue,dead_ma_blue,option:ma_eben/again/5,선택지 조건,False
+death:memory_arena/ma_blue,dead_ma_blue,option:ma_eben/again2/5,선택지 조건,False
+death:memory_arena/ma_blue,dead_ma_blue,spawn:memory_arena/ma_eben,인물·적 등장 조건,False
+death:memory_arena/ma_blue,dead_ma_blue,flag_effect:memory_arena/dead_ma_blue,맵 변화: link,False
+death:memory_arena/ma_blue,dead_ma_blue,quest:sq_kings_victories,퀘스트 단계 blue,False
+death:memory_arena/ma_red,dead_ma_red,option:ma_eben/where/6,선택지 조건,False
+death:memory_arena/ma_red,dead_ma_red,option:ma_eben/again/6,선택지 조건,False
+death:memory_arena/ma_red,dead_ma_red,option:ma_eben/again2/6,선택지 조건,False
+death:memory_arena/ma_red,dead_ma_red,spawn:memory_arena/ma_eben,인물·적 등장 조건,False
+death:memory_arena/ma_red,dead_ma_red,flag_effect:memory_arena/dead_ma_red,맵 변화: link,False
+death:memory_arena/ma_red,dead_ma_red,flood:memory_arena/ma_fire_0,물이 빠지는 조건,False
+death:memory_arena/ma_red,dead_ma_red,flood:memory_arena/ma_fire_1,물이 빠지는 조건,False
+death:memory_arena/ma_red,dead_ma_red,flood:memory_arena/ma_fire_2,물이 빠지는 조건,False
+death:memory_arena/ma_red,dead_ma_red,quest:sq_kings_victories,퀘스트 단계 red,False
+death:memory_arena/ma_balor,dead_ma_balor,option:ma_eben/where/7,선택지 조건,False
+death:memory_arena/ma_balor,dead_ma_balor,option:ma_eben/again/7,선택지 조건,False
+death:memory_arena/ma_balor,dead_ma_balor,option:ma_eben/again2/7,선택지 조건,False
+death:memory_arena/ma_balor,dead_ma_balor,spawn:memory_arena/ma_eben,인물·적 등장 조건,False
+death:memory_arena/ma_balor,dead_ma_balor,flag_effect:memory_arena/dead_ma_balor,맵 변화: link,False
+death:memory_arena/ma_balor,dead_ma_balor,quest:sq_kings_victories,퀘스트 단계 balor,False
+death:memory_arena/ma_pit,dead_ma_pit,option:ma_eben/where/8,선택지 조건,False
+death:memory_arena/ma_pit,dead_ma_pit,option:ma_eben/again/8,선택지 조건,False
+death:memory_arena/ma_pit,dead_ma_pit,option:ma_eben/again2/8,선택지 조건,False
+death:memory_arena/ma_pit,dead_ma_pit,spawn:memory_arena/ma_eben,인물·적 등장 조건,False
+death:memory_arena/ma_pit,dead_ma_pit,flag_effect:memory_arena/dead_ma_pit,맵 변화: link,False
+death:memory_arena/ma_pit,dead_ma_pit,quest:sq_kings_victories,퀘스트 단계 pit,False
+examine:name_library/nl_cards,nl_card,option:nl_golem/names/0,선택지 조건,False
+examine:name_library/nl_cards,nl_card,option:nl_golem/book/0,선택지 조건,False
+examine:name_library/nl_margin,nl_margin,option:nl_golem/names/1,선택지 조건,False
+examine:name_library/nl_margin,nl_margin,option:nl_golem/card/0,선택지 조건,False
+examine:name_library/nl_margin,nl_margin,option:nl_golem/again/1,선택지 조건,False
+examine:name_library/nl_margin,nl_margin,quest:sq_name_loans,퀘스트 단계 margin,False
+examine:name_library/nl_contract,nl_clause,option:nl_belic/then/1,선택지 조건,False
+examine:name_library/nl_contract,nl_clause,option:nl_belic/stop/0,선택지 조건,False
+examine:name_library/nl_contract,nl_clause,option:nl_belic/again/1,선택지 조건,False
+examine:name_library/nl_contract,nl_clause,option:nl_sissera/greet/1,선택지 조건,False
+examine:name_library/nl_contract,nl_clause,option:nl_sissera/audit/1,선택지 조건,False
+examine:name_library/nl_contract,nl_clause,option:nl_sissera/error/0,선택지 조건,False
+examine:name_library/nl_contract,nl_clause,option:nl_sissera/bribe/0,선택지 조건,False
+examine:name_library/nl_contract,nl_clause,option:nl_sissera/again/0,선택지 조건,False
+examine:name_library/nl_contract,nl_clause,quest:sq_name_loans,퀘스트 시작,False
+examine:name_library/nl_contract,nl_clause,quest:sq_name_loans,퀘스트 단계 clause,False
+object:name_library/nl_jars,nl_names_free,dialogue:nl_belic,시작 노드 갈림(robbed),False
+object:name_library/nl_jars,nl_names_free,dialogue:nl_cornel,시작 노드 갈림(choose),False
+object:name_library/nl_jars,nl_names_free,dialogue:nl_marthe,시작 노드 갈림(named),False
+object:name_library/nl_jars,nl_names_free,dialogue:nl_sissera,시작 노드 갈림(closed),False
+object:name_library/nl_jars,nl_names_free,option:nl_sissera/greet/1,선택지 조건,True
+object:name_library/nl_jars,nl_names_free,option:nl_sissera/greet/2,선택지 조건,True
+object:name_library/nl_jars,nl_names_free,option:nl_sissera/audit/1,선택지 조건,True
+object:name_library/nl_jars,nl_names_free,option:nl_sissera/error/0,선택지 조건,True
+object:name_library/nl_jars,nl_names_free,option:nl_sissera/again/0,선택지 조건,True
+object:name_library/nl_jars,nl_names_free,option:nl_sissera/again/1,선택지 조건,True
+object:name_library/nl_jars,nl_names_free,spawn:name_library/nl_marthe,인물·적 등장 조건,True
+object:name_library/nl_jars,nl_names_free,spawn:name_library/nl_marthe_named,인물·적 등장 조건,False
+object:name_library/nl_jars,nl_names_free,spawn:name_library/nl_unpaid_0,인물·적 등장 조건,True
+object:name_library/nl_jars,nl_names_free,spawn:name_library/nl_unpaid_1,인물·적 등장 조건,True
+object:name_library/nl_jars,nl_names_free,spawn:name_library/nl_unpaid_2,인물·적 등장 조건,True
+object:name_library/nl_jars,nl_names_free,figure:name_library/nl_waiting_0,굳은 사람·장면 인물 등장 조건,True
+object:name_library/nl_jars,nl_names_free,figure:name_library/nl_waiting_1,굳은 사람·장면 인물 등장 조건,True
+object:name_library/nl_jars,nl_names_free,figure:name_library/nl_waiting_2,굳은 사람·장면 인물 등장 조건,True
+object:name_library/nl_jars,nl_names_free,figure:name_library/nl_waiting_3,굳은 사람·장면 인물 등장 조건,True
+object:name_library/nl_jars,nl_names_free,quest:sq_name_loans,퀘스트 단계 free_void (완료),False
+object:name_library/nl_jars,nl_names_free,quest:sq_name_loans,퀘스트 단계 free_evicted (완료),False
+object:name_library/nl_jars,nl_names_free,quest:sq_name_loans,퀘스트 단계 free_dead (완료),False
+object:name_library/nl_jars,nl_names_free,quest:sq_name_loans,퀘스트 단계 free_stolen (완료),False
+object:name_library/nl_jars,nl_names_free,quest:sq_name_loans,퀘스트 단계 bribed (완료),True
+object:name_library/nl_jars,nl_names_free,epilogue:byroads/nl_supper,에필로그 장면,False
+object:name_library/nl_jars,nl_names_free,epilogue:byroads/nl_foreclosed,에필로그 장면,True
+death:name_library/nl_golem,dead_nl_golem,epilogue:byroads/nl_patron,에필로그 장면,True
+death:name_library/nl_belic,dead_nl_belic,option:nl_golem/names/1,선택지 조건,True
+death:name_library/nl_belic,dead_nl_belic,option:nl_golem/card/0,선택지 조건,True
+death:name_library/nl_belic,dead_nl_belic,option:nl_golem/again/1,선택지 조건,True
+death:name_library/nl_belic,dead_nl_belic,option:nl_sissera/again/0,선택지 조건,True
+death:name_library/nl_belic,dead_nl_belic,option:nl_sissera/again/1,선택지 조건,True
+death:name_library/nl_belic,dead_nl_belic,object:name_library/nl_vault_bar,장치 사용 조건,False
+death:name_library/nl_belic,dead_nl_belic,quest:sq_name_loans,퀘스트 단계 gone,False
+death:name_library/nl_belic,dead_nl_belic,quest:sq_name_loans,퀘스트 단계 free_dead (완료),False
+death:name_library/nl_belic,dead_nl_belic,quest:sq_name_loans,퀘스트 단계 free_stolen (완료),True
+death:name_library/nl_belic,dead_nl_belic,epilogue:byroads/nl_foreclosed,에필로그 장면,True
+death:name_library/nl_marthe,dead_nl_marthe,spawn:name_library/nl_marthe_named,인물·적 등장 조건,True
+death:name_library/nl_marthe,dead_nl_marthe,epilogue:byroads/nl_supper,에필로그 장면,True
+death:name_library/nl_marthe_named,dead_nl_marthe,spawn:name_library/nl_marthe,인물·적 등장 조건,True
+death:name_library/nl_marthe_named,dead_nl_marthe,epilogue:byroads/nl_supper,에필로그 장면,True
+death:name_library/nl_cornel,dead_nl_cornel,epilogue:byroads/nl_verdict,에필로그 장면,True
 examine:noonhold/stair_shoes,nh_shoes_stair,option:nh_gav/greet/2,선택지 조건,False
 examine:noonhold/stair_shoes,nh_shoes_stair,quest:sq_pilgrims,퀘스트 시작,False
 examine:noonhold/stair_shoes,nh_shoes_stair,quest:sq_pilgrims,퀘스트 단계 shoes,False
@@ -3350,6 +4243,8 @@ death:seventh_gate/kas,knows_cut_hastens,quest:mq_halfsun,퀘스트 단계 haste
 death:seventh_gate/kas,knows_cut_hastens,quest:mq_seven_anchors,퀘스트 단계 hastens,False
 death:seventh_gate/kas,seventh_anchor_cut,option:calledan_factions/greet/0,선택지 조건,True
 death:seventh_gate/kas,seventh_anchor_cut,option:calledan_factions/greet/1,선택지 조건,False
+death:seventh_gate/kas,seventh_anchor_cut,dialogue:gd_ruo,시작 노드 갈림(open),False
+death:seventh_gate/kas,seventh_anchor_cut,dialogue:hp_dorrin,시작 노드 갈림(awake),False
 death:seventh_gate/kas,seventh_anchor_cut,option:marok_camp/greet/7,선택지 조건,False
 death:seventh_gate/kas,seventh_anchor_cut,dialogue:sayra_gate,시작 노드 갈림(greet_empty),False
 death:seventh_gate/kas,seventh_anchor_cut,dialogue:sky_sinks,구역 진입 대화 조건,False
@@ -3385,9 +4280,23 @@ death:seventh_gate/kas,seventh_anchor_cut,figure:seventh_gate/guard_e,굳은 사
 death:seventh_gate/kas,seventh_anchor_cut,figure:seventh_gate/sleeper_0,굳은 사람·장면 인물 등장 조건,False
 death:seventh_gate/kas,seventh_anchor_cut,figure:seventh_gate/sleeper_1,굳은 사람·장면 인물 등장 조건,False
 death:seventh_gate/kas,seventh_anchor_cut,figure:seventh_gate/sleeper_2,굳은 사람·장면 인물 등장 조건,False
+death:seventh_gate/kas,seventh_anchor_cut,figure:seventh_gate/gd_still_mira,굳은 사람·장면 인물 등장 조건,True
+death:seventh_gate/kas,seventh_anchor_cut,figure:seventh_gate/gd_still_osk,굳은 사람·장면 인물 등장 조건,True
+death:seventh_gate/kas,seventh_anchor_cut,figure:seventh_gate/gd_still_ruo,굳은 사람·장면 인물 등장 조건,True
+death:seventh_gate/kas,seventh_anchor_cut,figure:seventh_gate/gd_still_jon,굳은 사람·장면 인물 등장 조건,True
+death:seventh_gate/kas,seventh_anchor_cut,figure:seventh_gate/gd_still_nella,굳은 사람·장면 인물 등장 조건,True
+death:seventh_gate/kas,seventh_anchor_cut,figure:seventh_gate/gd_still_dell,굳은 사람·장면 인물 등장 조건,True
+death:seventh_gate/kas,seventh_anchor_cut,figure:seventh_gate/gd_still_teo,굳은 사람·장면 인물 등장 조건,True
 death:seventh_gate/kas,seventh_anchor_cut,figure:seventh_gate/kas_beam,굳은 사람·장면 인물 등장 조건,True
 death:seventh_gate/kas,seventh_anchor_cut,figure:seventh_gate/kas_rest,굳은 사람·장면 인물 등장 조건,False
 death:seventh_gate/kas,seventh_anchor_cut,examine:seventh_gate/rine_frozen,살펴보기 조건,True
+death:seventh_gate/kas,seventh_anchor_cut,examine:seventh_gate/gd_look_mira,살펴보기 조건,True
+death:seventh_gate/kas,seventh_anchor_cut,examine:seventh_gate/gd_look_osk,살펴보기 조건,True
+death:seventh_gate/kas,seventh_anchor_cut,examine:seventh_gate/gd_look_ruo,살펴보기 조건,True
+death:seventh_gate/kas,seventh_anchor_cut,examine:seventh_gate/gd_look_jon,살펴보기 조건,True
+death:seventh_gate/kas,seventh_anchor_cut,examine:seventh_gate/gd_look_nella,살펴보기 조건,True
+death:seventh_gate/kas,seventh_anchor_cut,examine:seventh_gate/gd_look_dell,살펴보기 조건,True
+death:seventh_gate/kas,seventh_anchor_cut,examine:seventh_gate/gd_look_teo,살펴보기 조건,True
 death:seventh_gate/kas,seventh_anchor_cut,examine:seventh_gate/anchor_sun,살펴보기 조건,True
 death:seventh_gate/kas,seventh_anchor_cut,scenery:seventh_gate/mood0,빛과 색이 바뀜,False
 death:seventh_gate/kas,seventh_anchor_cut,scenery:seventh_gate/mood1,빛과 색이 바뀜,True
@@ -3545,17 +4454,77 @@ death:starwreck/ain_camp,dead_ain,name_line:ain,이름의 책에 적힘,False
 death:starwreck/ain_camp,spared_ain,name_line:ain,이름의 책에 적힘,True
 death:starwreck/heart_warden,sw_warden_down,option:sw_ain/choice/3,선택지 조건,True
 death:starwreck/heart_warden,sw_warden_down,dialogue:sw_warden,구역 진입 대화 조건,True
+examine:sunless_trial/tl_verse_4,tl_verse_four,option:trial_mirror/greet/2,선택지 조건,False
+examine:sunless_trial/tl_verse_4,tl_verse_four,option:trial_mirror/again/0,선택지 조건,False
+object:sunless_trial/tl_shard_shadow,tl_open,flag_effect:sunless_trial/tl_open,"맵 변화: link, mark",False
+object:sunless_trial/tl_shard_shadow,tl_open,quest:sq_sunless_trial,퀘스트 단계 open,False
+object:sunless_trial/tl_shard_shadow,tl_shade,scenery:sunless_trial/mover0_tl_lamp_a_pool,움직이는 배경이 나타남,True
+object:sunless_trial/tl_shard_shadow,tl_shade,scenery:sunless_trial/mover1_tl_lamp_a,움직이는 배경이 나타남,True
+object:sunless_trial/tl_shard_shadow,tl_shade,scenery:sunless_trial/mover2_tl_lamp_b_pool,움직이는 배경이 나타남,True
+object:sunless_trial/tl_shard_shadow,tl_shade,scenery:sunless_trial/mover3_tl_lamp_b,움직이는 배경이 나타남,True
+object:sunless_trial/tl_shard_shadow,tl_shade,scenery:sunless_trial/mover4_tl_lamp_c_pool,움직이는 배경이 나타남,True
+object:sunless_trial/tl_shard_shadow,tl_shade,scenery:sunless_trial/mover5_tl_lamp_c,움직이는 배경이 나타남,True
+object:sunless_trial/tl_shard_shadow,tl_shade,scenery:sunless_trial/mover22_halo,움직이는 배경이 나타남,False
+object:sunless_trial/tl_shard_shadow,tl_shade,quest:sq_sunless_trial,퀘스트 단계 shade,False
+object:sunless_trial/tl_winch_a,tl_lamp_a,scenery:sunless_trial/mover0_tl_lamp_a_pool,움직이는 배경이 나타남,True
+object:sunless_trial/tl_winch_a,tl_lamp_a,scenery:sunless_trial/mover1_tl_lamp_a,움직이는 배경이 나타남,True
+object:sunless_trial/tl_winch_b,tl_lamp_b,scenery:sunless_trial/mover2_tl_lamp_b_pool,움직이는 배경이 나타남,True
+object:sunless_trial/tl_winch_b,tl_lamp_b,scenery:sunless_trial/mover3_tl_lamp_b,움직이는 배경이 나타남,True
+object:sunless_trial/tl_winch_c,tl_lamp_c,scenery:sunless_trial/mover4_tl_lamp_c_pool,움직이는 배경이 나타남,True
+object:sunless_trial/tl_winch_c,tl_lamp_c,scenery:sunless_trial/mover5_tl_lamp_c,움직이는 배경이 나타남,True
+object:sunless_trial/tl_shard_star,tl_open,flag_effect:sunless_trial/tl_open,"맵 변화: link, mark",False
+object:sunless_trial/tl_shard_star,tl_open,quest:sq_sunless_trial,퀘스트 단계 open,False
+object:sunless_trial/tl_shard_star,tl_star,scenery:sunless_trial/mover8_tl_step_33_22,움직이는 배경이 나타남,False
+object:sunless_trial/tl_shard_star,tl_star,scenery:sunless_trial/mover9_tl_step_33_21,움직이는 배경이 나타남,False
+object:sunless_trial/tl_shard_star,tl_star,scenery:sunless_trial/mover10_tl_step_34_20,움직이는 배경이 나타남,False
+object:sunless_trial/tl_shard_star,tl_star,scenery:sunless_trial/mover11_tl_step_35_20,움직이는 배경이 나타남,False
+object:sunless_trial/tl_shard_star,tl_star,scenery:sunless_trial/mover12_tl_step_36_19,움직이는 배경이 나타남,False
+object:sunless_trial/tl_shard_star,tl_star,scenery:sunless_trial/mover13_tl_step_37_19,움직이는 배경이 나타남,False
+object:sunless_trial/tl_shard_star,tl_star,scenery:sunless_trial/mover14_tl_step_38_20,움직이는 배경이 나타남,False
+object:sunless_trial/tl_shard_star,tl_star,scenery:sunless_trial/mover15_tl_step_39_20,움직이는 배경이 나타남,False
+object:sunless_trial/tl_shard_star,tl_star,scenery:sunless_trial/mover16_tl_step_40_19,움직이는 배경이 나타남,False
+object:sunless_trial/tl_shard_star,tl_star,scenery:sunless_trial/mover17_tl_step_40_18,움직이는 배경이 나타남,False
+object:sunless_trial/tl_shard_star,tl_star,scenery:sunless_trial/mover18_tl_step_39_17,움직이는 배경이 나타남,False
+object:sunless_trial/tl_shard_star,tl_star,scenery:sunless_trial/mover19_tl_step_38_17,움직이는 배경이 나타남,False
+object:sunless_trial/tl_shard_star,tl_star,scenery:sunless_trial/mover20_tl_step_37_16,움직이는 배경이 나타남,False
+object:sunless_trial/tl_shard_star,tl_star,scenery:sunless_trial/mover21_tl_step_37_15,움직이는 배경이 나타남,False
+object:sunless_trial/tl_shard_star,tl_star,scenery:sunless_trial/mover23_halo,움직이는 배경이 나타남,False
+object:sunless_trial/tl_shard_star,tl_star,quest:sq_sunless_trial,퀘스트 단계 star,False
+object:sunless_trial/tl_shard_weight,tl_heavy,scenery:sunless_trial/mover24_halo,움직이는 배경이 나타남,False
+object:sunless_trial/tl_shard_weight,tl_heavy,quest:sq_sunless_trial,퀘스트 단계 heavy,False
+object:sunless_trial/tl_shard_weight,tl_open,flag_effect:sunless_trial/tl_open,"맵 변화: link, mark",False
+object:sunless_trial/tl_shard_weight,tl_open,quest:sq_sunless_trial,퀘스트 단계 open,False
+object:sunless_trial/tl_shard_mirror,tl_open,flag_effect:sunless_trial/tl_open,"맵 변화: link, mark",False
+object:sunless_trial/tl_shard_mirror,tl_open,quest:sq_sunless_trial,퀘스트 단계 open,False
+object:sunless_trial/tl_shard_mirror,tl_self,scenery:sunless_trial/mover25_halo,움직이는 배경이 나타남,False
+object:sunless_trial/tl_shard_mirror,tl_self,quest:sq_sunless_trial,퀘스트 단계 self,False
+plate:sunless_trial/tl_plate_0,tl_pressed,flag_effect:sunless_trial/tl_pressed,맵 변화: link,False
+plate:sunless_trial/tl_plate_1,tl_pressed,flag_effect:sunless_trial/tl_pressed,맵 변화: link,False
+plate:sunless_trial/tl_plate_2,tl_pressed,flag_effect:sunless_trial/tl_pressed,맵 변화: link,False
+plate:sunless_trial/tl_plate_3,tl_pressed,flag_effect:sunless_trial/tl_pressed,맵 변화: link,False
+death:sunless_trial/tl_reflection,tl_mirror_done,dialogue:trial_mirror,구역 진입 대화 조건,True
+death:sunless_trial/tl_reflection,tl_mirror_done,object:sunless_trial/tl_shard_mirror,장치 사용 조건,False
+examine:tithe_cells/sack_ledger,tc_ledger,option:tc_revolt/won/0,선택지 조건,False
 examine:tithe_cells/sack_ledger,tc_ledger,quest:mq_cells,퀘스트 단계 ledger,False
 object:tithe_cells/loose_bar,tc_cell_open,option:tc_tis/greet/3,선택지 조건,True
+object:tithe_cells/loose_bar,tc_cell_open,option:tc_tis/greet/4,선택지 조건,True
 object:tithe_cells/loose_bar,tc_cell_open,option:tc_tis/again/3,선택지 조건,True
+object:tithe_cells/loose_bar,tc_cell_open,option:tc_tis/again/4,선택지 조건,True
 object:tithe_cells/loose_bar,tc_cell_open,option:tc_tis/where/3,선택지 조건,True
+object:tithe_cells/loose_bar,tc_cell_open,option:tc_tis/where/4,선택지 조건,True
 object:tithe_cells/loose_bar,tc_cell_open,option:tc_tis/quake/3,선택지 조건,True
+object:tithe_cells/loose_bar,tc_cell_open,option:tc_tis/quake/4,선택지 조건,True
 object:tithe_cells/loose_bar,tc_cell_open,option:tc_tis/bait/3,선택지 조건,True
+object:tithe_cells/loose_bar,tc_cell_open,option:tc_tis/bait/4,선택지 조건,True
 object:tithe_cells/loose_bar,tc_cell_open,option:tc_tis/no_bait/3,선택지 조건,True
+object:tithe_cells/loose_bar,tc_cell_open,option:tc_tis/no_bait/4,선택지 조건,True
 object:tithe_cells/loose_bar,tc_cell_open,option:tc_tis/tools/3,선택지 조건,True
+object:tithe_cells/loose_bar,tc_cell_open,option:tc_tis/tools/4,선택지 조건,True
+object:tithe_cells/loose_bar,tc_cell_open,option:tc_tis/hint/3,선택지 조건,True
+object:tithe_cells/loose_bar,tc_cell_open,option:tc_tis/hint/4,선택지 조건,True
 object:tithe_cells/loose_bar,tc_cell_open,flag_effect:tithe_cells/tc_cell_open,"맵 변화: mark, unlock",False
 death:tithe_cells/tis,dead_tis,spawn:vartan_march/tis,인물·적 등장 조건,True
-examine:vartan_march/tithe_ledger,tithe_ledger_found,option:camp_leonic_act1/greet/2,선택지 조건,False
+examine:vartan_march/tithe_ledger,tithe_ledger_found,option:camp_leonic_act1/greet/3,선택지 조건,False
 examine:vartan_march/tithe_ledger,tithe_ledger_found,option:recruit_leonic/greet/5,선택지 조건,False
 examine:vartan_march/tithe_ledger,tithe_ledger_found,option:recruit_leonic/after_saved/1,선택지 조건,False
 examine:vartan_march/tithe_ledger,tithe_ledger_found,option:recruit_leonic/after_given/0,선택지 조건,False
@@ -3563,7 +4532,7 @@ examine:vartan_march/tithe_ledger,tithe_ledger_found,option:tithe_night/greet/2,
 examine:vartan_march/tithe_ledger,tithe_ledger_found,option:tithe_night/decide/1,선택지 조건,False
 examine:vartan_march/tithe_ledger,tithe_ledger_found,examine:vartan_march/tithe_ledger_leonic,살펴보기 조건,True
 examine:vartan_march/tithe_ledger,tithe_ledger_found,quest:mq_vartan_tithe,퀘스트 단계 ledger,False
-examine:vartan_march/tithe_ledger_leonic,tithe_ledger_found,option:camp_leonic_act1/greet/2,선택지 조건,False
+examine:vartan_march/tithe_ledger_leonic,tithe_ledger_found,option:camp_leonic_act1/greet/3,선택지 조건,False
 examine:vartan_march/tithe_ledger_leonic,tithe_ledger_found,option:recruit_leonic/greet/5,선택지 조건,False
 examine:vartan_march/tithe_ledger_leonic,tithe_ledger_found,option:recruit_leonic/after_saved/1,선택지 조건,False
 examine:vartan_march/tithe_ledger_leonic,tithe_ledger_found,option:recruit_leonic/after_given/0,선택지 조건,False
@@ -3586,16 +4555,34 @@ death:vartan_march/orel,dead_orel,spawn:calledan/inn_orel,인물·적 등장 조
 death:vartan_march/orel,dead_orel,spawn:calledan/inn_keeper_other,인물·적 등장 조건,False
 death:vartan_march/orel,dead_orel,name_line:orel,이름의 책에 적힘,False
 death:vartan_march/orel,spared_orel,name_line:orel,이름의 책에 적힘,True
+retreat:vartan_march/odric,act1_refugees_saved,dialogue:bond_bruna_2,긴 휴식 장면 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,dialogue:bond_bruna_2,캠프 대화 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,dialogue:bond_isern_2,긴 휴식 장면 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,dialogue:bond_isern_2,캠프 대화 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,dialogue:bond_leonic_2,긴 휴식 장면 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,dialogue:bond_leonic_2,캠프 대화 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,dialogue:bond_orso_2,긴 휴식 장면 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,dialogue:bond_orso_2,캠프 대화 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,dialogue:bond_sayra_2,긴 휴식 장면 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,dialogue:bond_sayra_2,캠프 대화 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,dialogue:bond_tis_2,긴 휴식 장면 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,dialogue:bond_tis_2,캠프 대화 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,dialogue:bond_torvan_2,긴 휴식 장면 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,dialogue:bond_torvan_2,캠프 대화 조건,False
 retreat:vartan_march/odric,act1_refugees_saved,dialogue:border_threshold,구역 진입 대화 조건,False
 retreat:vartan_march/odric,act1_refugees_saved,dialogue:calledan_odric,시작 노드 갈림(seventy),False
 retreat:vartan_march/odric,act1_refugees_saved,option:calledan_odric/lost/0,선택지 조건,False
-retreat:vartan_march/odric,act1_refugees_saved,option:camp_torvan_act1/greet/4,선택지 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,option:camp_torvan_act1/greet/5,선택지 조건,False
 retreat:vartan_march/odric,act1_refugees_saved,dialogue:eve_of_border,긴 휴식 장면 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,dialogue:night_tithe,긴 휴식 장면 조건,False
 retreat:vartan_march/odric,act1_refugees_saved,dialogue:recruit_leonic,시작 노드 갈림(after_saved),False
 retreat:vartan_march/odric,act1_refugees_saved,option:recruit_leonic/ledger/0,선택지 조건,True
 retreat:vartan_march/odric,act1_refugees_saved,option:recruit_leonic/ledger/1,선택지 조건,False
 retreat:vartan_march/odric,act1_refugees_saved,dialogue:tithe_night,구역 진입 대화 조건,True
 retreat:vartan_march/odric,act1_refugees_saved,option:vartan_steward/greet/3,선택지 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,spawn:amber_fields/lis_mill,인물·적 등장 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,spawn:amber_fields/rowan_mill,인물·적 등장 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,spawn:amber_fields/denna_mill,인물·적 등장 조건,False
 retreat:vartan_march/odric,act1_refugees_saved,spawn:amber_fields/halda,인물·적 등장 조건,False
 retreat:vartan_march/odric,act1_refugees_saved,spawn:amber_fields/ose,인물·적 등장 조건,False
 retreat:vartan_march/odric,act1_refugees_saved,spawn:amber_fields/ida,인물·적 등장 조건,False
@@ -3701,6 +4688,9 @@ item_use:lm_salome/giveback/0/first_hour,lm_trick_gone,spawn:lent_market/trick,�
 item_use:lm_salome/giveback/0/first_hour,lm_trick_gone,spawn:lent_market/trick_knife_0,인물·적 등장 조건,True
 item_use:lm_salome/giveback/0/first_hour,lm_trick_gone,spawn:lent_market/trick_knife_1,인물·적 등장 조건,True
 item_use:lm_salome/giveback/0/first_hour,lm_trick_gone,quest:sq_vault,퀘스트 단계 gone (완료),False
+item_use:lm_stall/morning/0/sealed_box,bx_sold,option:sq_odette/greet/3,선택지 조건,False
+item_use:lm_stall/morning/0/sealed_box,bx_sold,option:sq_odette/greet/4,선택지 조건,False
+item_use:lm_stall/morning/0/sealed_box,bx_sold,quest:sq_do_not_open,퀘스트 단계 sold,False
 item_use:lm_trick/given/0/first_hour,lm_heist_returned,option:lm_salome/greet/2,선택지 조건,True
 item_use:lm_trick/given/0/first_hour,lm_heist_returned,option:lm_salome/greet/3,선택지 조건,True
 item_use:lm_trick/given/0/first_hour,lm_heist_returned,option:lm_salome/partner/1,선택지 조건,True

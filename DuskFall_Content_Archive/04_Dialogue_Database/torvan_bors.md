@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [보르스 데일](../03_NPC_Database/bors.md)에게 말 걸기(칸 49,101) | 꺼짐(`torvan_captain_killed`) | `data/maps/vartan_march.json:318` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [보르스 데일](../03_NPC_Database/bors.md)에게 말 걸기(칸 49,101) | 꺼짐(`torvan_captain_killed`) | `data/maps/vartan_march.json:614` |
 
 ## 시작 노드
 
@@ -47,7 +47,7 @@ flowchart TD
   class n9 fin
   n10(["leave<br/>「그럼 꺼져. 술도 없이 와서 지랄이야.…"])
   class n10 fin
-  n11(["settled<br/>보르스가 병마개를 도로 막습니다. 웬일로…"])
+  n11(["settled<br/>보르스가 병마개를 도로 막습니다. 「할 …"])
   class n11 fin
   n0 -->|"🔒1.  토르방  (토르방이 앞으로 나선…"| n1
   n0 -->|"2. 사람을 잘못 봤어요."| n10
@@ -78,23 +78,23 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | [토르방] (토르방이 앞으로 나선다) | [동행: torvan] | → [torvan](#node-torvan) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `28` |
-| 2 | 사람을 잘못 봤어요. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(dead, solo) · 엔진 실행 | `38` |
+| 2 | 사람을 잘못 봤어요. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(dead, solo) · 엔진 실행 | `39` |
 
 ### node torvan
 
-`data/dialogues/torvan_bors.json:47` · 화자 보르스 데일
+`data/dialogues/torvan_bors.json:48` · 화자 보르스 데일
 
 > 토르방: 「[surprise]…대장.[/surprise]」 그 한마디에 보르스가 켁켁거리며 웃습니다. 「[grin]개새끼, 살아 있었네. 나도 안 뒈졌다. 둘 다 더럽게 재수도 없지.[/grin]」 보르스가 끌어안고 있던 술병을 내밉니다. 「[grin]마셔. 15년 만이다.[/grin]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 그날 명령, 누가 내렸어요? | — | → [order](#node-order) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `54` |
-| 2 | 저녁의 집에 간다고 들었어요. | — | → [house](#node-house) | 구현 완료 — 엔진 실행 | `61` |
-| 3 | 토르방, 할 말 있으면 지금 해요. | — | → [choice](#node-choice) | 구현 완료 — 엔진 실행 | `68` |
+| 1 | 그날 명령, 누가 내렸어요? | — | → [order](#node-order) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `55` |
+| 2 | 저녁의 집에 간다고 들었어요. | — | → [house](#node-house) | 구현 완료 — 엔진 실행 | `62` |
+| 3 | 토르방, 할 말 있으면 지금 해요. | — | → [choice](#node-choice) | 구현 완료 — 엔진 실행 | `69` |
 
 ### node order
 
-`data/dialogues/torvan_bors.json:77` · 화자 보르스 데일
+`data/dialogues/torvan_bors.json:79` · 화자 보르스 데일
 
 > 「[angry]내가 내렸지. 이 주둥이로. 근데 거기 처넣어 준 건 위야. 재 망토 두른 왕실 기사 놈들이 천문원 봉인 찍힌 명령서를 들고 왔어. '지금 나오는 자는 왕의 씨앗을 품는다. 문을 닫아라.' 밑에 [b]마로크 엘스[/b]라고 써 있더라.[/angry]」 보르스가 그 이름을 말하고는 바닥에 침을 뱉습니다. 「[grin]그 새끼 지금 재망토 우두머리라며. 평생 남의 집 문만 닫고 다녀.[/grin]」
 
@@ -102,44 +102,44 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | [토르방] 재망토라면 우리도 만났어요. 언덕길에서. | `torvan_knew_ashcloak` | → [ashcloak](#node-ashcloak) | 구현 완료 — 엔진 실행 | `90` |
-| 2 | 들었죠, 토르방. 이제 당신 차례예요. | — | → [choice](#node-choice) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `100` |
+| 1 | [토르방] 재망토라면 우리도 만났어요. 언덕길에서. | `torvan_knew_ashcloak` | → [ashcloak](#node-ashcloak) | 구현 완료 — 엔진 실행 | `92` |
+| 2 | 들었죠, 토르방. 이제 당신 차례예요. | — | → [choice](#node-choice) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `103` |
 
 ### node ashcloak
 
-`data/dialogues/torvan_bors.json:109` · 화자 보르스 데일
+`data/dialogues/torvan_bors.json:113` · 화자 보르스 데일
 
 > 「[grin]아직도 그 지랄이야? 손등 까 보고 활 쏘고?[/grin]」 웃던 보르스의 눈이 토르방의 손등에서 멎습니다. 거기 있는 [gold]반원[/gold]을 본 겁니다. 얼굴에서 웃음이 싹 가십니다. 「[surprise]…너도냐, 하르크. 너도 그 씨앗이야? 염병. 그럼 그날 문은 뭐 하러 닫았어. [fade]뭐 하러.[/fade][/surprise]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (토르방을 돌아본다) | — | → [choice](#node-choice) | 구현 완료 — 엔진 실행 | `116` |
+| 1 | (토르방을 돌아본다) | — | → [choice](#node-choice) | 구현 완료 — 엔진 실행 | `120` |
 
 ### node house
 
-`data/dialogues/torvan_bors.json:125` · 화자 보르스 데일
+`data/dialogues/torvan_bors.json:129` · 화자 보르스 데일
 
-> 「[tired]어, 간다. 간이 썩었대. 저 수사 놈 말이, 거기 가면 안 아프대. 시간이 안 가서.[/tired]」 보르스가 술을 한 모금 넘기고 얼굴을 찡그립니다. 그 한 모금도 아픈 모양입니다. 「[tired]멈춘 채로 사는 게 사는 거냐고? 밤새 피 토해 보고 말해.[/tired]」
+> 「[tired]어, 간다. 간이 썩었대. 저 수사 놈 말이, 거기 가면 안 아프대. 시간이 안 가서.[/tired]」 보르스가 술을 한 모금 넘기고 얼굴을 찡그립니다. 「[tired]멈춘 채로 사는 게 사는 거냐고? 밤새 피 토해 보고 말해.[/tired]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (토르방을 돌아본다) | — | → [choice](#node-choice) | 구현 완료 — 엔진 실행 | `132` |
+| 1 | (토르방을 돌아본다) | — | → [choice](#node-choice) | 구현 완료 — 엔진 실행 | `136` |
 
 ### node choice
 
-`data/dialogues/torvan_bors.json:141` · 화자 보르스 데일
+`data/dialogues/torvan_bors.json:145` · 화자 보르스 데일
 
 > 「[angry]뭘 꼬나봐. 뽑게? 애비란 새끼가 제 딸 면전에 문을 처닫아 놓고, 이제 와서 나한테?[/angry]」 토르방의 손은 벌써 칼자루에 가 있습니다. 그런데 목소리는 오히려 더 낮아집니다. 토르방: 「[shake]…시발.[/shake] 그 애 얘기는 하지 마라.」 보르스가 먼저 눈을 돌립니다. 토르방은 칼을 뽑지도 놓지도 않은 채 당신을 봅니다. 당신의 말을 기다리는 것 같습니다.
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 저 입으로 문을 닫으라고 했어요. 갚아 줘요, 토르방. | — | → [killed](#node-killed) | 구현 완료 — 엔진 실행 | `148` |
-| 2 | 명령은 위에서 왔어요. 이 사람도 도구였을 뿐이에요. | 🎲 설득(매력) DC 12 | 성공 → [spared](#node-spared)<br>실패 → [spared_cold](#node-spared_cold) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `155` |
-| 3 | 저녁의 집에 가겠다는 사람이에요. 그냥 보내 줘요. | — | → [given](#node-given) | 구현 완료 — 엔진 실행 | `168` |
+| 1 | 저 입으로 문을 닫으라고 했어요. 갚아 줘요, 토르방. | — | → [killed](#node-killed) | 구현 완료 — 엔진 실행 | `152` |
+| 2 | 명령은 위에서 왔어요. 이 사람도 도구였을 뿐이에요. | 🎲 설득(매력) DC 12 | 성공 → [spared](#node-spared)<br>실패 → [spared_cold](#node-spared_cold) | 구현 완료 — 줄거리 시뮬레이션(alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `160` |
+| 3 | 저녁의 집에 가겠다는 사람이에요. 그냥 보내 줘요. | — | → [given](#node-given) | 구현 완료 — 엔진 실행 | `175` |
 
 ### node killed
 
-`data/dialogues/torvan_bors.json:177` · 화자 보르스 데일 · **대화 끝**
+`data/dialogues/torvan_bors.json:186` · 화자 보르스 데일 · **대화 끝**
 
 > 칼이 다 뽑히기도 전에 보르스가 술병을 내려놓습니다. 넘어지지 않게, 아주 조심스럽게 놓습니다. 「[sad]염병, 손은 왜 떠냐, 꼬마. 그날은 [b]한 번에[/b] 닫더니.[/sad]」 [red]그다음은 금방 끝났습니다.[/red] 토르방은 칼을 닦고, 다 닦은 칼을 또 닦습니다. 천막 밖에서는 누가 밥 먹으라고 소리치고 있습니다.
 
@@ -147,7 +147,7 @@ flowchart TD
 
 ### node spared
 
-`data/dialogues/torvan_bors.json:191` · 화자 보르스 데일 · **대화 끝**
+`data/dialogues/torvan_bors.json:200` · 화자 보르스 데일 · **대화 끝**
 
 > 토르방이 칼자루에서 손을 뗍니다. 얼마나 세게 쥐었는지 손바닥에 자국이 하얗게 남았습니다. 토르방: 「…술 끊어, 대장. 끊고 오래 살아. [b]봐주는 거 아니다.[/b]」
 
@@ -155,7 +155,7 @@ flowchart TD
 
 ### node spared_cold
 
-`data/dialogues/torvan_bors.json:209` · 화자 보르스 데일 · **대화 끝**
+`data/dialogues/torvan_bors.json:218` · 화자 보르스 데일 · **대화 끝**
 
 > 토르방: 「[stern]도구는 입이 없다. 이 사람은 [b]입으로[/b] 시켰다.[/stern]」 토르방은 그렇게 말하고 돌아섭니다. 그래도 칼은 뽑지 않았습니다. 그 등에 대고 보르스가 말합니다. 「[sad][slow]미안하다, 하르크.[/slow][/sad]」 토르방은 걸음을 멈추지 않습니다.
 
@@ -163,7 +163,7 @@ flowchart TD
 
 ### node given
 
-`data/dialogues/torvan_bors.json:223` · 화자 보르스 데일 · **대화 끝**
+`data/dialogues/torvan_bors.json:232` · 화자 보르스 데일 · **대화 끝**
 
 > 토르방: 「…가서 아프지 마쇼, 대장. 거기 가면 누굴 보게 될지 모르니까.」 보르스가 그 말에 웃다가, 뭔가 떠올랐는지 웃음을 멈춥니다. 「[surprise]…관문 마을도 [fade]저 안에 있지.[/fade][/surprise]」 토르방은 대답하지 않습니다. 보르스의 병에 남아 있던 술이 바닥으로 쏟아집니다.
 
@@ -171,15 +171,15 @@ flowchart TD
 
 ### node leave
 
-`data/dialogues/torvan_bors.json:237` · 화자 보르스 데일 · **대화 끝**
+`data/dialogues/torvan_bors.json:246` · 화자 보르스 데일 · **대화 끝**
 
 > 「[angry]그럼 꺼져. 술도 없이 와서 지랄이야.[/angry]」
 
 ### node settled
 
-`data/dialogues/torvan_bors.json:245` · 화자 보르스 데일 · **대화 끝**
+`data/dialogues/torvan_bors.json:254` · 화자 보르스 데일 · **대화 끝**
 
-> 보르스가 병마개를 도로 막습니다. 웬일로 더 마실 생각이 없는 모양입니다. 「할 말은 다 했다. 하르크 저 새끼 밥이나 챙겨 먹여. 안 챙기면 굶는 놈이야.」
+> 보르스가 병마개를 도로 막습니다. 「할 말은 다 했다. 하르크 저 새끼 밥이나 챙겨 먹여. 안 챙기면 굶는 놈이야.」
 
 ## 끝나는 길
 

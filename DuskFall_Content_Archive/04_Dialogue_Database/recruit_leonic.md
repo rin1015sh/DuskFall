@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [레오닉 바르탄](../03_NPC_Database/leonic.md)에게 말 걸기(칸 71,92) | 꺼짐(`leonic_recruited`) | `data/maps/vartan_march.json:300` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [레오닉 바르탄](../03_NPC_Database/leonic.md)에게 말 걸기(칸 71,92) | 꺼짐(`leonic_recruited`) | `data/maps/vartan_march.json:585` |
 
 ## 시작 노드
 
@@ -330,7 +330,7 @@ flowchart TD
 
 `data/dialogues/recruit_leonic.json:74` · 화자 레오닉 바르탄
 
-> 레오닉이 피난민들 사이에 서 있습니다. 누가 밤새 있었던 일을 이야기해 준 모양입니다. 그런데 아무도 그 앞에서는 영주의 이름을 말하지 않습니다. 「[sad]다들 저를 보시면 말씀을 멈추십니다. 그러니 여러분께 여쭙겠습니다. [tremble]아버지께서, 보내신 것이었습니까. 해마다.[/tremble][/sad]」
+> 레오닉이 피난민들 사이에 서 있습니다. 누가 밤새 있었던 일을 이야기해 주었습니다. 그런데 아무도 그 앞에서는 영주의 이름을 말하지 않습니다. 「[sad]다들 저를 보시면 말씀을 멈추십니다. 그러니 여러분께 여쭙겠습니다. [tremble]아버지께서, 보내신 것이었습니까. 해마다.[/tremble][/sad]」
 
 조건부 대사 — 꺼짐(`leonic_met`)일 때 위 글 대신:
 

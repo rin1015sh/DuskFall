@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [언덕길](../02_World_and_Maps/ember_road.md)의 [숯쟁이 도반](../03_NPC_Database/ember_road__kiln_man.md)에게 말 걸기(칸 24,64) | 조건 없음(항상) | `data/maps/ember_road.json:95` |
-| [언덕길](../02_World_and_Maps/ember_road.md)의 [숯쟁이 메라](../03_NPC_Database/ember_road__kiln_wife.md)에게 말 걸기(칸 22,65) | 조건 없음(항상) | `data/maps/ember_road.json:96` |
+| [언덕길](../02_World_and_Maps/ember_road.md)의 [숯쟁이 도반](../03_NPC_Database/ember_road__kiln_man.md)에게 말 걸기(칸 24,64) | 조건 없음(항상) | `data/maps/ember_road.json:593` |
+| [언덕길](../02_World_and_Maps/ember_road.md)의 [숯쟁이 메라](../03_NPC_Database/ember_road__kiln_wife.md)에게 말 걸기(칸 22,65) | 조건 없음(항상) | `data/maps/ember_road.json:604` |
 
 ## 시작 노드
 
@@ -78,23 +78,23 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 손등을 보고도 주네요. | — | → [hand](#node-hand) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `36` |
-| 2 | 이 앞길은 어때요? 조심할 거라도 있어요? | — | → [ahead](#node-ahead) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `43` |
-| 3 | 사발이 일곱 개예요. 두 분인데. | 🎲 통찰(지혜) DC 12 | 성공 → [bowls](#node-bowls)<br>실패 → [hand](#node-hand)<br>실패 대답: 여자가 사발을 얼른 포개어 등 뒤로 치웁니다. 남자는 못 들은 척 당신 손등만 보고 껄껄 웃습니다. 「[grin]사발이야 많으면 좋지. 그 손이 마음에 걸리오? 우리 손은 뭐 하얗소? 물은 색을 안 가려요.[/grin]」 | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `50` |
-| 4 | (물을 마시고 일어난다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `63` |
+| 2 | 이 앞길은 어때요? 조심할 거라도 있어요? | — | → [ahead](#node-ahead) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `44` |
+| 3 | 사발이 일곱 개예요. 두 분인데. | 🎲 통찰(지혜) DC 12 | 성공 → [bowls](#node-bowls)<br>실패 → [hand](#node-hand)<br>실패 대답: 여자가 사발을 얼른 포개어 등 뒤로 치웁니다. 남자는 못 들은 척 당신 손등만 보고 껄껄 웃습니다. 「[grin]사발이야 많으면 좋지. 그 손이 마음에 걸리오? 우리 손은 뭐 하얗소? 물은 색을 안 가려요.[/grin]」 | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `51` |
+| 4 | (물을 마시고 일어난다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `64` |
 
 ### node hand
 
-`data/dialogues/kiln_couple.json:72` · 화자 숯쟁이 부부
+`data/dialogues/kiln_couple.json:73` · 화자 숯쟁이 부부
 
 > 남자가 껄껄 웃습니다. 웃는 입에 이가 하나 비어 있습니다. 「[grin]우리 손은 뭐 하얗소? 물은 색을 안 가려요. 목이 마른가 안 마른가만 보지.[/grin]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | …그럼 염치없이 한 잔만 더요. | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `79` |
+| 1 | …그럼 염치없이 한 잔만 더요. | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `80` |
 
 ### node bowls
 
-`data/dialogues/kiln_couple.json:88` · 화자 숯쟁이 부부
+`data/dialogues/kiln_couple.json:90` · 화자 숯쟁이 부부
 
 > 여자는 이미 깨끗한 사발을 앞치마로 닦고 또 닦습니다. 「[wary]…다섯이 자고 갔어요. 재 묻은 망토에. 예의 바른 애들이에요. 설거지도 하고.[/wary]」 그러고는 남편을 봅니다. 남편은 말리지 않습니다. 「[b]바위 위에 있어요. 양쪽에.[/b] 당신 같은 손을 기다려요.」
 
@@ -102,23 +102,23 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 우리한테 왜 알려 줘요? 그 애들도 손님인데. | — | → [why](#node-why) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `105` |
-| 2 | 그 바위, 얼마나 단단해요? | — | → [rocks](#node-rocks) | 구현 완료 — 엔진 실행 | `112` |
+| 1 | 우리한테 왜 알려 줘요? 그 애들도 손님인데. | — | → [why](#node-why) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `107` |
+| 2 | 그 바위, 얼마나 단단해요? | — | → [rocks](#node-rocks) | 구현 완료 — 엔진 실행 | `114` |
 
 ### node ahead
 
-`data/dialogues/kiln_couple.json:121` · 화자 숯쟁이 부부
+`data/dialogues/kiln_couple.json:123` · 화자 숯쟁이 부부
 
 > 두 사람이 서로 눈치를 봅니다. 남자는 괜히 부지깽이로 재를 뒤적입니다. 「[wary]바위요. 바위가 많아요. 요즘은 바위를 잘 보고 다녀야 해요. 위쪽을.[/wary]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 바위 위에 누가 있군요. | — | → [bowls](#node-bowls) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `128` |
-| 2 | 바위 조심. 알겠어요. | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `135` |
+| 1 | 바위 위에 누가 있군요. | — | → [bowls](#node-bowls) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `130` |
+| 2 | 바위 조심. 알겠어요. | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `137` |
 
 ### node why
 
-`data/dialogues/kiln_couple.json:144` · 화자 숯쟁이 부부
+`data/dialogues/kiln_couple.json:146` · 화자 숯쟁이 부부
 
 > 「걔들 활 드는 애가 물을 두 번 마시더라고요. 한 번은 목말라서. [slow]한 번은 가기 싫어서.[/slow]」 여자가 다 닦은 사발을 엎어 놓습니다. 「안부 전해 줘요. 메라가 그랬다고. 죽 남았다고.」
 
@@ -126,39 +126,39 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 그 바위, 얼마나 단단해요? | — | → [rocks](#node-rocks) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `157` |
-| 2 | 전할게요. | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `164` |
+| 1 | 그 바위, 얼마나 단단해요? | — | → [rocks](#node-rocks) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `159` |
+| 2 | 전할게요. | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `166` |
 
 ### node rocks
 
-`data/dialogues/kiln_couple.json:173` · 화자 숯쟁이 부부
+`data/dialogues/kiln_couple.json:176` · 화자 숯쟁이 부부
 
 > 바위 이야기가 나오자 남자는 갑자기 전문가 같은 얼굴이 됩니다. 「[proud]길 서쪽 것 말이오, [b]쐐기 하나[/b]로 버텨요. 내가 받쳐 놨으니 알지. 동쪽 것도. 우리 마차 지나갈 때 구를까 봐. …빼면 굴러요. [whisper]그 말은 내가 안 한 걸로 합시다.[/whisper][/proud]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 그런 걸 왜 우리한테 알려 줘요? | 꺼짐(`kiln_message`) | → [why](#node-why) | 구현 완료 — 엔진 실행 | `180` |
-| 2 | 못 들은 걸로 할게요. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `190` |
+| 1 | 그런 걸 왜 우리한테 알려 줘요? | 꺼짐(`kiln_message`) | → [why](#node-why) | 구현 완료 — 엔진 실행 | `183` |
+| 2 | 못 들은 걸로 할게요. | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `193` |
 
 ### node leave
 
-`data/dialogues/kiln_couple.json:199` · 화자 숯쟁이 부부 · **대화 끝**
+`data/dialogues/kiln_couple.json:203` · 화자 숯쟁이 부부 · **대화 끝**
 
 > 떠나는 당신 뒤에서 여자가 사발 헹구는 소리가 들립니다. 두 사람이 사는 집인데, 일곱 개를 다 헹굽니다.
 
 ### node after_truce
 
-`data/dialogues/kiln_couple.json:207` · 화자 숯쟁이 부부
+`data/dialogues/kiln_couple.json:211` · 화자 숯쟁이 부부
 
 > 사발이 여덟 개로 늘었습니다. 여자가 그중 하나를 채워 당신에게 줍니다. 「다 먹고 갔어요, 죽. 활 든 애가 세 그릇. 그 말 전한 사람도 먹으라고, 한 그릇 남겨 뒀어요.」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (먹는다) | — | → [eaten](#node-eaten) | 구현 완료 — 줄거리 시뮬레이션(alt, black, king, leave, seat, solo, talk, x_rite, x_walk) · 엔진 실행 | `214` |
+| 1 | (먹는다) | — | → [eaten](#node-eaten) | 구현 완료 — 줄거리 시뮬레이션(alt, black, king, leave, seat, solo, talk, x_rite, x_walk) · 엔진 실행 | `218` |
 
 ### node eaten
 
-`data/dialogues/kiln_couple.json:223` · 화자 숯쟁이 부부 · **대화 끝**
+`data/dialogues/kiln_couple.json:228` · 화자 숯쟁이 부부 · **대화 끝**
 
 > 「[smile]짜죠? 걔가 울면서 먹어서 그래요.[/smile]」
 
@@ -166,7 +166,7 @@ flowchart TD
 
 ### node after_slain
 
-`data/dialogues/kiln_couple.json:242` · 화자 숯쟁이 부부 · **대화 끝**
+`data/dialogues/kiln_couple.json:247` · 화자 숯쟁이 부부 · **대화 끝**
 
 > 나와 있는 사발은 두 개뿐입니다. 나머지 다섯은 씻어서 엎어 놓았습니다. 여자가 당신 신발에 묻은 피를 보고 고개를 돌립니다. 그래도 물은 따라 줍니다. 「[sad]…마시고 가요.[/sad]」
 

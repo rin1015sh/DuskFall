@@ -9,7 +9,7 @@
 | 갈래 | 메인 퀘스트 |
 | 상태 | **구현 완료** |
 | 시작하게 하는 인물 | 인물이 아닌 사건·살펴보기로 시작 |
-| 관련 인물 | [티스 마르로우](../03_NPC_Database/tis.md), [들보에 깔린 남자](../03_NPC_Database/tc_corin.md), [돌을 파내는 아이](../03_NPC_Database/tithe_cells__bessa.md) |
+| 관련 인물 | [티스 마르로우](../03_NPC_Database/tis.md), [하다](../03_NPC_Database/tithe_cells__hada.md), [오빈](../03_NPC_Database/tithe_cells__obin.md), [젠트](../03_NPC_Database/tithe_cells__jent.md), [들보에 깔린 남자](../03_NPC_Database/tc_corin.md), [돌을 파내는 아이](../03_NPC_Database/tithe_cells__bessa.md) |
 | 맵 | [초소 지하 감방](../02_World_and_Maps/tithe_cells.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 | 끝나는 단계 | `out` |
 | 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
@@ -39,17 +39,22 @@ flowchart TD
   s_ledger["장부에는 갇힌 사람들이 '밀가루 자루'로 적혀 있다. 밀 이삭…"]
   p3["초소 지하 감방 살펴보기 펼쳐진 장부  sack_ledger "]:::src
   p4["초소 지하 감방 살펴보기 펼쳐진 장부  sack_ledger "]:::src
+  s_revolt["기름 창고 어귀에 죄수 셋이 의자 다리를 들고 숨어 있다. 하…"]
+  p5["하다<br/>대화 tc_revolt/greet"]:::src
+  s_free["수금꾼들을 몰아냈다. 하다와 두 사람은 걸어서 나갈 것이다."]
+  p6["하다<br/>대화 tc_revolt/won"]:::src
   s_corin["무너진 들보 밑에서 빵집 주인 코린과 딸 베사를 꺼냈다."]
-  p5["들보에 깔린 남자<br/>대화 tc_trapped/lifted<br/>(들보를 어깨로 밀어 올린다)<br/>판정 운동(근력) DC 12 성공"]:::src
-  p6["들보에 깔린 남자<br/>대화 tc_trapped/together<br/>티스, 반대쪽 좀 잡아."]:::src
-  p7["들보에 깔린 남자<br/>대화 tc_trapped/braced<br/>(등으로 들보를 받친다. 다치겠지만 틀림없이…"]:::src
+  p7["들보에 깔린 남자<br/>대화 tc_trapped/lifted<br/>(들보를 어깨로 밀어 올린다)<br/>판정 운동(근력) DC 12 성공"]:::src
+  p8["들보에 깔린 남자<br/>대화 tc_trapped/together<br/>티스, 반대쪽 좀 잡아."]:::src
+  p9["들보에 깔린 남자<br/>대화 tc_trapped/braced<br/>(등으로 들보를 받친다. 다치겠지만 틀림없이…"]:::src
   s_out(["완료<br/>감방에서 나왔다. 누가, 왜 사람을 모으는지는 아직 모른다."]):::done
-  p8["맵 잿개울 골짜기<br/>맵 방문"]:::src
+  p10["맵 잿개울 골짜기<br/>맵 방문"]:::src
   z1["이어지는 퀘스트<br/>반해 낙인"]:::next
   z2["이어지는 퀘스트<br/>잿개울의 치유사"]:::next
   z3["이어지는 퀘스트<br/>다리 통행소의 산적"]:::next
   z4["이어지는 퀘스트<br/>움푹 땅의 회색귀"]:::next
   z5["이어지는 퀘스트<br/>잿개울 골짜기의 짐승들"]:::next
+  Q -.-> p10
   Q -.-> p2
   Q -.-> p3
   Q -.-> p4
@@ -57,15 +62,18 @@ flowchart TD
   Q -.-> p6
   Q -.-> p7
   Q -.-> p8
+  Q -.-> p9
   p1 --> Q
   p1 --> s_cell
+  p10 --> s_out
   p2 --> s_tis
   p3 --> s_ledger
   p4 --> s_ledger
-  p5 --> s_corin
-  p6 --> s_corin
+  p5 --> s_revolt
+  p6 --> s_free
   p7 --> s_corin
-  p8 --> s_out
+  p8 --> s_corin
+  p9 --> s_corin
   s_out ==> z1
   s_out ==> z2
   s_out ==> z3
@@ -99,7 +107,7 @@ flowchart TD
 
 조건: 깃발 `tc_tis_joined`
 
-- 대화 [tc_tis/join](../04_Dialogue_Database/tc_tis.md#node-join) 「같이 나가자. 내 문 좀 열어 줘.」 → [`tc_tis_joined`](../10_World_State_and_Flags/flags_stuv.md#tc_tis_joined) · `data/dialogues/tc_tis.json:17`
+- 대화 [tc_tis/join](../04_Dialogue_Database/tc_tis.md#node-join) 「같이 나가자. 내 문 좀 열어 줘.」 → [`tc_tis_joined`](../10_World_State_and_Flags/flags_stuv.md#tc_tis_joined) · `data/dialogues/tc_tis.json:18`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 동료 영입: 티스 마르로우
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
@@ -111,8 +119,28 @@ flowchart TD
 
 조건: 대화 태그 `tc_ledger`
 
-- [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) 살펴보기 펼쳐진 장부 `sack_ledger` (살펴보기 성공) → [`tc_ledger`](../10_World_State_and_Flags/flags_stuv.md#tc_ledger) · `data/maps/tithe_cells.json:424`
-- [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) 살펴보기 펼쳐진 장부 `sack_ledger` (살펴보기 실패) → [`tc_ledger`](../10_World_State_and_Flags/flags_stuv.md#tc_ledger) · `data/maps/tithe_cells.json:424`
+- [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) 살펴보기 펼쳐진 장부 `sack_ledger` (살펴보기 성공) → [`tc_ledger`](../10_World_State_and_Flags/flags_stuv.md#tc_ledger) · `data/maps/tithe_cells.json:618`
+- [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) 살펴보기 펼쳐진 장부 `sack_ledger` (살펴보기 실패) → [`tc_ledger`](../10_World_State_and_Flags/flags_stuv.md#tc_ledger) · `data/maps/tithe_cells.json:618`
+
+### revolt
+
+일지 글: 기름 창고 어귀에 죄수 셋이 의자 다리를 들고 숨어 있다. 하다, 오빈, 젠트. 계단은 그 방 너머다.
+
+영어: Three prisoners are hiding by the oil store with chair legs in their hands: Hada, Obin and Jent. The stairs are past that room.
+
+조건: 깃발 `tc_revolt_met`
+
+- 대화 [tc_revolt/greet](../04_Dialogue_Database/tc_revolt.md#node-greet) → [`tc_revolt_met`](../10_World_State_and_Flags/flags_stuv.md#tc_revolt_met) · `data/dialogues/tc_revolt.json:11`
+
+### free
+
+일지 글: 수금꾼들을 몰아냈다. 하다와 두 사람은 걸어서 나갈 것이다.
+
+영어: The collectors are beaten. Hada and the other two will walk out of here.
+
+조건: 깃발 `tc_rebels_free`
+
+- 대화 [tc_revolt/won](../04_Dialogue_Database/tc_revolt.md#node-won) → [`tc_rebels_free`](../10_World_State_and_Flags/flags_stuv.md#tc_rebels_free) · `data/dialogues/tc_revolt.json:18`
 
 ### corin
 
@@ -141,7 +169,24 @@ flowchart TD
 
 **`tc_tis_joined`** (단계 tis)
 
-- [초소 지하 감방](../02_World_and_Maps/tithe_cells.md)의 [다락의 쇠뇌잡이](../03_NPC_Database/_groups.md#tithe_cellslookout)(`lookout`) — 인물·적 등장 조건
+- 대화 [tc_revolt/greet](../04_Dialogue_Database/tc_revolt.md#node-greet) — 조건부 대사
+- [초소 지하 감방](../02_World_and_Maps/tithe_cells.md)의 [달려온 수금꾼](../03_NPC_Database/_groups.md#tithe_cellschaser_a)(`chaser_c`) — 인물·적 등장 조건
+- [초소 지하 감방](../02_World_and_Maps/tithe_cells.md)의 [수금꾼](../03_NPC_Database/_groups.md#tithe_cellscollector_b)(`collector_b`) — 인물·적 등장 조건
+
+**`tc_ledger`** (단계 ledger)
+
+- 대화 [tc_revolt/won](../04_Dialogue_Database/tc_revolt.md#node-won) 선택지 1 — 선택지 조건
+
+**`tc_revolt_met`** (단계 revolt)
+
+- 대화 [tc_revolt](../04_Dialogue_Database/tc_revolt.md) — 시작 노드 갈림(again)
+
+**`tc_rebels_free`** (단계 free)
+
+- 대화 [tc_revolt](../04_Dialogue_Database/tc_revolt.md) — 시작 노드 갈림(bye)
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [하다](../03_NPC_Database/vartan_march__hada.md)(`hada`) — 인물·적 등장 조건
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오빈](../03_NPC_Database/vartan_march__obin.md)(`obin`) — 인물·적 등장 조건
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [젠트](../03_NPC_Database/vartan_march__jent.md)(`jent`) — 인물·적 등장 조건
 
 **`tc_freed_corin`** (단계 corin)
 

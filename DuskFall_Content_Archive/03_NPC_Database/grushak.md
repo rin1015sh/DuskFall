@@ -27,7 +27,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 골짜기 남쪽 길목 | 78,120 | `grushak` | 적 | 항상 | [goblin_toll](../04_Dialogue_Database/goblin_toll.md) | `data/maps/ashbrook_vale.json:82` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 골짜기 남쪽 길목 | 78,120 | `grushak` | 적 | 항상 | [goblin_toll](../04_Dialogue_Database/goblin_toll.md) | `data/maps/ashbrook_vale.json:705` |
 | [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) | 버섯 숲 | 34,18 | `grushak` | 중립 | `goblins_resettled` 그리고 꺼짐(`gw_grushak_guides`) 그리고 꺼짐(`dead_grushak`) | [gw_grushak](../04_Dialogue_Database/gw_grushak.md) | `data/maps/greyear_warren.json:27` |
 | [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) | 우물방 > 우물방 | 170,12 | `grushak_well` | 중립 | `goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`) | [gw_grushak_well](../04_Dialogue_Database/gw_grushak_well.md) | `data/maps/greyear_warren.json:40` |
 
@@ -67,14 +67,14 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/goblin_toll.md#node-greet) | `origin` 2번; `origin2` 1번; `hungry` 3번; `secret` 1번; `tl_short` 2번 | 「[shout]멈춰![/shout] 이 길 우리 거다. 지나가려면 금화 20닢. 없으면 신발.」<br>— 자동 판정 `goblin_bluffing`: 큰소리를 치는데 말끝이 떨립니다. 자꾸 덤불 쪽을 돌아보지만 거기서 대답하는 놈은 없습니다. 아무래도 보이는 것만큼 수가 많지는 않은 모양입니다.<br>— 자동 판정 `goblin_starving`: 당신은 고블린의 갈비뼈가 그대로 드러난 것을 알아차립니다. 활을 쥔 손보다 배를 움켜쥔 손에 힘이 더 들어가 있습니다. 분명 며칠은 굶었을 겁니다. | `angry`, `fight`, `flee`, `hungry`, `let_pass`, `origin`, `paid`, `secret`, `tl_grave`, `tl_lift`, `tl_short` |
+| [greet](../04_Dialogue_Database/goblin_toll.md#node-greet) | `origin` 2번; `origin2` 1번; `hungry` 3번; `secret` 1번; `tl_short` 2번 | 「[shout]멈춰![/shout] 이 길 우리 거다. 지나가려면 금화 20닢. 없으면 신발.」<br>— 자동 판정 `goblin_bluffing`: 큰소리를 치는데 말끝이 떨립니다. 자꾸 덤불 쪽을 돌아보지만 거기서 대답하는 놈은 없습니다.<br>— 자동 판정 `goblin_starving`: 당신은 고블린의 갈비뼈가 그대로 드러난 것을 알아차립니다. 활을 쥔 손보다 배를 움켜쥔 손에 힘이 더 들어가 있습니다. 분명 며칠은 굶었을 겁니다. | `angry`, `fight`, `flee`, `hungry`, `let_pass`, `origin`, `paid`, `secret`, `tl_grave`, `tl_lift`, `tl_short` |
 | [origin](../04_Dialogue_Database/goblin_toll.md#node-origin) | `greet` 5번 | 「[sad]해 지는 쪽. 거기 우리 굴이 있었다. 회색귀 굴. 저녁이 와서 먹었다. 굴도, 버섯밭도, 할매 동생도. 그래서 걸었다. 여기까지.[/sad]」 | `greet`, `origin2` |
 | [origin2](../04_Dialogue_Database/goblin_toll.md#node-origin2) | `origin` 1번 | 「해 안 지는 저녁. 들어가면 안 나온다. 서서 굳는다. 니브 할매가 그랬다. 할매는 서쪽 움푹 땅에 있다. 나머지 애들이랑.」 | `greet` |
 | [hungry](../04_Dialogue_Database/goblin_toll.md#node-hungry) | `greet` 3번; `tl_grave` 1번 | 「[sad][shake]…배고픈 게 죄냐.[/shake] 저 마차 궤짝에 먹을 거 있다. 냄새 난다. 안 열린다. 그리고 칼 든 놈이 앞에 섰다. 절뚝이는데 안 넘어진다. 넷이서 못 이긴다.[/sad]」 | `angry`, `deal`, `fed`, `greet` |
 | [deal](../04_Dialogue_Database/goblin_toll.md#node-deal) | `hungry` 1번 성공 | 「[surprise]반? 진짜 반? …약속이다, 키 큰 것. 약속 깨면 우리가 네 신발을 먹는다.[/surprise]」 | 끝 |
 | [fed](../04_Dialogue_Database/goblin_toll.md#node-fed) | `hungry` 2번 | 고블린들이 두 손으로 빵을 받아 듭니다. 그중 한 마리가 울음을 터뜨리자 그루샥이 녀석의 뒤통수를 때립니다. 「울지 마, 멍청아. …지나가라. 서쪽 움푹 땅에 가면 할매한테 그루샥이 보냈다고 해. 그럼 안 찌른다. 아마.」 | 끝 |
 | [let_pass](../04_Dialogue_Database/goblin_toll.md#node-let_pass) | `greet` 1번 성공 | 「…좋다. 오늘만이다. 내일 오면 또 받는다.」 | 끝 |
-| [flee](../04_Dialogue_Database/goblin_toll.md#node-flee) | `greet` 2번 성공; `tl_lift` 1번 | 고블린들이 슬금슬금 물러납니다. 그런데 한 놈이 동쪽 덤불을 힐끔 돌아보다가 그루샥에게 발등을 밟힙니다. 거기 뭔가 있는 모양입니다. 「[wary]안 봤다. 아무것도 안 봤다. 가라.[/wary]」 | 끝 |
+| [flee](../04_Dialogue_Database/goblin_toll.md#node-flee) | `greet` 2번 성공; `tl_lift` 1번 | 고블린들이 슬금슬금 물러납니다. 그런데 한 놈이 동쪽 덤불을 힐끔 돌아보다가 그루샥에게 발등을 밟힙니다. 「[wary]안 봤다. 아무것도 안 봤다. 가라.[/wary]」 | 끝 |
 | [secret](../04_Dialogue_Database/goblin_toll.md#node-secret) | `greet` 4번 | 고블린의 머릿속을 들여다보니 온통 한 가지 생각뿐입니다. 「[whisper]배고프다. 배고프다.[/whisper] 마차 궤짝에 먹을 거. 냄새가 난다. 안 열린다. [whisper]배고프다.[/whisper]」 | `greet` |
 | [paid](../04_Dialogue_Database/goblin_toll.md#node-paid) | `greet` 6번 | 「[grin]히히. 진짜 금이다. 지나가라. 신발은 봐준다.[/grin]」 | 끝 |
 | [angry](../04_Dialogue_Database/goblin_toll.md#node-angry) | `greet` 1번 실패; `greet` 2번 실패; `greet` 8번 실패; `hungry` 1번 실패 | 「말 많다! 말은 못 먹는다! [shout]쳐라![/shout]」 | 끝 |
@@ -110,7 +110,7 @@
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/gw_grushak_well.md#node-greet) | 시작 | 그루샥이 굳어 버린 노인 옆에 쪼그려 앉아 두레박을 들여다보고 있습니다. 「[sad]물이 아직 차다. [whisper]할배, 물 아직 차요.[/whisper][/sad]」 | `carry`, `map`, `words` |
-| [words](../04_Dialogue_Database/gw_grushak_well.md#node-words) | `greet` 1번 | 그루샥이 일어나 가슴을 펴더니, 외워 온 말을 한 번에 쏟아 냅니다. 「[proud]할매가 그랬다. 버섯 많이 길러 놨다고. 지붕 샌다고. 네가 고치라고. [slow]물은 됐으니 그만 긷고 오라고.[/slow] 끝.[/proud]」 노인은 대답하지 않습니다. 그런데 두레박의 물이 한 번 흔들립니다. 그루샥은 그걸 대답으로 치기로 한 모양입니다. | `map` |
+| [words](../04_Dialogue_Database/gw_grushak_well.md#node-words) | `greet` 1번 | 그루샥이 일어나 가슴을 펴더니, 외워 온 말을 한 번에 쏟아 냅니다. 「[proud]할매가 그랬다. 버섯 많이 길러 놨다고. 지붕 샌다고. 네가 고치라고. [slow]물은 됐으니 그만 긷고 오라고.[/slow] 끝.[/proud]」 노인은 대답하지 않습니다. 그런데 두레박의 물이 한 번 흔들립니다. 그루샥은 그걸 대답으로 칩니다. | `map` |
 | [map](../04_Dialogue_Database/gw_grushak_well.md#node-map) | `greet` 3번; `words` 1번 | 「할매가 젊어서 왕도에 훔치러 다녔다. 물길로. 그려 줬다. 물 관리청 밑에서 네모난 탑까지. 버섯 그림은 여기서 쉬었다는 뜻. 너 가져라. 나는 왕도 안 간다. 거기 고블린 없다. 맛없다.」 | `greet2` |
 | [greet2](../04_Dialogue_Database/gw_grushak_well.md#node-greet2) | `map` 1번 | 그루샥이 다시 노인 옆에 앉습니다. 이번에는 노인에게 등을 기대고 앉았습니다. | `carry` |
 | [carry](../04_Dialogue_Database/gw_grushak_well.md#node-carry) | `greet` 2번; `greet2` 1번 | 「뿌리가 잡고 있다. 억지로 떼면 발목 부러진다. 마디가 셋이다. 셋 다 끊으면 놓는다. 그럼 내가 업는다. 여덟 번 왔다 갔다. 할 수 있다.」 | `moved` |
@@ -121,7 +121,7 @@
 
 | 언제 | 원문 | 원본 |
 |---|---|---|
-| HP 50% 이하에서 물러날 때(잿개울 골짜기) | 그만! 그만. 너희 안 맛있다. 간다. 애들아, 간다! | `data/maps/ashbrook_vale.json:82` |
+| HP 50% 이하에서 물러날 때(잿개울 골짜기) | 그만! 그만. 너희 안 맛있다. 간다. 애들아, 간다! | `data/maps/ashbrook_vale.json:705` |
 
 ## 이름의 책에 적히는 줄(죽으면)
 

@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [종골](../02_World_and_Maps/drowned_bells.md) | 말뚝마을 | 53,22 | `folk_1` | 중립 | 꺼짐(`db_bell_sold`) | [db_folk](../04_Dialogue_Database/db_folk.md) | `data/maps/drowned_bells.json:94` |
+| [종골](../02_World_and_Maps/drowned_bells.md) | 말뚝마을 | 53,22 | `folk_1` | 중립 | 꺼짐(`db_bell_sold`) | [db_folk](../04_Dialogue_Database/db_folk.md) | `data/maps/drowned_bells.json:118` |
 
 겉모습: 인형 설정 `{"hair": "#8a8074", "skin": "#d8b090", "tunic": "#6a5a48"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

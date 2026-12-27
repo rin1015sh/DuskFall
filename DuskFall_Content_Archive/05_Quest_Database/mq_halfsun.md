@@ -9,7 +9,7 @@
 | 갈래 | 메인 퀘스트 |
 | 상태 | **구현 완료** |
 | 시작하게 하는 인물 | 인물이 아닌 사건·살펴보기로 시작 |
-| 관련 인물 | [쓰러진 상인 하몬](../03_NPC_Database/hamon.md), [베스페론](../03_NPC_Database/vesperon.md), [브루나 오스케](../03_NPC_Database/bruna.md), [사이라 벨](../03_NPC_Database/sayra.md), [오렐 수사](../03_NPC_Database/orel.md), [원장 세레이 담](../03_NPC_Database/serei.md), [재망토 단장 마로크](../03_NPC_Database/marok.md), [올루네](../03_NPC_Database/olune.md), [카스 엘스](../03_NPC_Database/kas.md), [점등인 카일렌 모르](../03_NPC_Database/lamplighter.md) |
+| 관련 인물 | [쓰러진 상인 하몬](../03_NPC_Database/hamon.md), [베스페론](../03_NPC_Database/vesperon.md), [브루나 오스케](../03_NPC_Database/bruna.md), [사이라 벨](../03_NPC_Database/sayra.md), [오렐 수사](../03_NPC_Database/orel.md), [원장 세레이](../03_NPC_Database/serei.md), [재망토 단장 마로크](../03_NPC_Database/marok.md), [올루네](../03_NPC_Database/olune.md), [카스 엘스](../03_NPC_Database/kas.md), [점등인 카일렌 모르](../03_NPC_Database/lamplighter.md) |
 | 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md), [언덕길](../02_World_and_Maps/ember_road.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md), [호박 평원](../02_World_and_Maps/amber_fields.md), [옛 천문관](../02_World_and_Maps/old_observatory.md), [호박 정원](../02_World_and_Maps/amber_garden.md), [올루네 사원](../02_World_and_Maps/olune_sanctum.md), [일곱째 관문](../02_World_and_Maps/seventh_gate.md), [해시계탑](../02_World_and_Maps/gnomon.md) |
 | 끝나는 단계 | `free`, `shattered`, `caught`, `king`, `rewritten`, `away` |
 | 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
@@ -63,8 +63,8 @@ flowchart TD
   s_crossed["경계를 넘었다. 답은 저녁 안에 있다."]
   p20["대화 border_threshold/cross<br/>넘는다. 남은 일은 여기 두고 간다."]:::src
   s_harvest["저녁의 집이 말한 '치료'는 낙인자를 모아 왕의 손으로 쓰는 …"]
-  p21["원장 세레이 담<br/>대화 abbess_serei/called<br/>왕께서 부르신다고요?"]:::src
-  p22["원장 세레이 담<br/>대화 abbess_serei/shelter"]:::src
+  p21["원장 세레이<br/>대화 abbess_serei/called<br/>왕께서 부르신다고요?"]:::src
+  p22["원장 세레이<br/>대화 abbess_serei/shelter"]:::src
   s_anchors["일곱 닻 — 해를 지평선에 묶은 일곱 사람. 하나가 끊어진 밤…"]
   p23["재망토 단장 마로크<br/>대화 marok_camp/anchors<br/>닻이 뭐예요?"]:::src
   p24["재망토 단장 마로크<br/>대화 marok_camp/son<br/>일곱째 관문에도 닻이 있어요?"]:::src
@@ -251,9 +251,9 @@ flowchart TD
 
 조건: 깃발 `heard_ashbrook_healer`
 
-- 대화 [dying_merchant/wound](../04_Dialogue_Database/dying_merchant.md#node-wound) 「정신 차려요. 손 치워 봐요, 상처 좀 볼게요.」 → [`heard_ashbrook_healer`](../10_World_State_and_Flags/flags_ghij.md#heard_ashbrook_healer) · `data/dialogues/dying_merchant.json:122`
-- 대화 [dying_merchant/mark](../04_Dialogue_Database/dying_merchant.md#node-mark) 「이거 뭐예요? 우리 손등에 있는 거.」 → [`heard_ashbrook_healer`](../10_World_State_and_Flags/flags_ghij.md#heard_ashbrook_healer) · `data/dialogues/dying_merchant.json:144`
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 마차에 꽂힌 쪽지 `hamon_note` (살펴보기 성공) → [`heard_ashbrook_healer`](../10_World_State_and_Flags/flags_ghij.md#heard_ashbrook_healer) · `data/maps/ashbrook_vale.json:986`
+- 대화 [dying_merchant/wound](../04_Dialogue_Database/dying_merchant.md#node-wound) 「정신 차려요. 손 치워 봐요, 상처 좀 볼게요.」 → [`heard_ashbrook_healer`](../10_World_State_and_Flags/flags_ghij.md#heard_ashbrook_healer) · `data/dialogues/dying_merchant.json:126`
+- 대화 [dying_merchant/mark](../04_Dialogue_Database/dying_merchant.md#node-mark) 「이거 뭐예요? 우리 손등에 있는 거.」 → [`heard_ashbrook_healer`](../10_World_State_and_Flags/flags_ghij.md#heard_ashbrook_healer) · `data/dialogues/dying_merchant.json:148`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 마차에 꽂힌 쪽지 `hamon_note` (살펴보기 성공) → [`heard_ashbrook_healer`](../10_World_State_and_Flags/flags_ghij.md#heard_ashbrook_healer) · `data/maps/ashbrook_vale.json:1768`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### dream
@@ -264,8 +264,8 @@ flowchart TD
 
 조건: 깃발 `dream1_seen`
 
-- 대화 [dream_garden_1/accept](../04_Dialogue_Database/dream_garden_1.md#node-accept) 「(손을 잡는다) 어떻게 쓰는 건지 알려 주세요.」 → [`dream1_seen`](../10_World_State_and_Flags/flags_def.md#dream1_seen) · `data/dialogues/dream_garden_1.json:167`
-- 대화 [dream_garden_1/refuse](../04_Dialogue_Database/dream_garden_1.md#node-refuse) 「(손을 뺀다) 내 것도 아닌 힘은 됐어요.」 → [`dream1_seen`](../10_World_State_and_Flags/flags_def.md#dream1_seen) · `data/dialogues/dream_garden_1.json:185`
+- 대화 [dream_garden_1/accept](../04_Dialogue_Database/dream_garden_1.md#node-accept) 「(손을 잡는다) 어떻게 쓰는 건지 알려 주세요.」 → [`dream1_seen`](../10_World_State_and_Flags/flags_def.md#dream1_seen) · `data/dialogues/dream_garden_1.json:168`
+- 대화 [dream_garden_1/refuse](../04_Dialogue_Database/dream_garden_1.md#node-refuse) 「(손을 뺀다) 내 것도 아닌 힘은 됐어요.」 → [`dream1_seen`](../10_World_State_and_Flags/flags_def.md#dream1_seen) · `data/dialogues/dream_garden_1.json:186`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
 ### handprint
@@ -278,7 +278,7 @@ flowchart TD
 
 - 대화 [recruit_bruna/mark](../04_Dialogue_Database/recruit_bruna.md#node-mark) 「치유사를 찾고 있었어요. 이 손등의 낙인 때문에.」 (조건 꺼짐(`knows_dusk_handprint`)) → [`knows_dusk_handprint`](../10_World_State_and_Flags/flags_klmn.md#knows_dusk_handprint) · `data/dialogues/recruit_bruna.json:20`
 - 대화 [recruit_bruna_camp/mark](../04_Dialogue_Database/recruit_bruna_camp.md#node-mark) 「치유사를 찾고 있어요. 이 손등의 낙인 때문에.」 (조건 꺼짐(`knows_dusk_handprint`)) → [`knows_dusk_handprint`](../10_World_State_and_Flags/flags_klmn.md#knows_dusk_handprint) · `data/dialogues/recruit_bruna_camp.json:19`
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 장례 기록장 `shrine_register` (살펴보기 성공) → [`knows_dusk_handprint`](../10_World_State_and_Flags/flags_klmn.md#knows_dusk_handprint) · `data/maps/ashbrook_vale.json:998`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 장례 기록장 `shrine_register` (살펴보기 성공) → [`knows_dusk_handprint`](../10_World_State_and_Flags/flags_klmn.md#knows_dusk_handprint) · `data/maps/ashbrook_vale.json:1968`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### handprint_record
@@ -291,7 +291,7 @@ flowchart TD
 
 - 대화 [recruit_bruna/mark](../04_Dialogue_Database/recruit_bruna.md#node-mark) 「치유사를 찾고 있었어요. 이 손등의 낙인 때문에.」 (조건 꺼짐(`knows_dusk_handprint`)) → [`knows_dusk_handprint`](../10_World_State_and_Flags/flags_klmn.md#knows_dusk_handprint) · `data/dialogues/recruit_bruna.json:20`
 - 대화 [recruit_bruna_camp/mark](../04_Dialogue_Database/recruit_bruna_camp.md#node-mark) 「치유사를 찾고 있어요. 이 손등의 낙인 때문에.」 (조건 꺼짐(`knows_dusk_handprint`)) → [`knows_dusk_handprint`](../10_World_State_and_Flags/flags_klmn.md#knows_dusk_handprint) · `data/dialogues/recruit_bruna_camp.json:19`
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 장례 기록장 `shrine_register` (살펴보기 성공) → [`knows_dusk_handprint`](../10_World_State_and_Flags/flags_klmn.md#knows_dusk_handprint) · `data/maps/ashbrook_vale.json:998`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 장례 기록장 `shrine_register` (살펴보기 성공) → [`knows_dusk_handprint`](../10_World_State_and_Flags/flags_klmn.md#knows_dusk_handprint) · `data/maps/ashbrook_vale.json:1968`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### rumor
@@ -315,9 +315,9 @@ flowchart TD
 조건: 깃발 `knows_vesperon_name`
 
 - 대화 [ashcloak_ambush/why](../04_Dialogue_Database/ashcloak_ambush.md#node-why) 「왜 우릴 죽이려는 거예요? 우린 이게 뭔지도 몰라요.」 → [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name) · `data/dialogues/ashcloak_ambush.json:72`
-- 대화 [ashcloak_ambush/withdraw](../04_Dialogue_Database/ashcloak_ambush.md#node-withdraw) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 성공) → [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name) · `data/dialogues/ashcloak_ambush.json:248`
-- 대화 [ashcloak_ambush/fight](../04_Dialogue_Database/ashcloak_ambush.md#node-fight) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 실패) → [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name) · `data/dialogues/ashcloak_ambush.json:272`
-- [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 재망토 가방 `ashcloak_orders` (살펴보기 성공) → [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name) · `data/maps/ember_road.json:496`
+- 대화 [ashcloak_ambush/withdraw](../04_Dialogue_Database/ashcloak_ambush.md#node-withdraw) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 성공) → [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name) · `data/dialogues/ashcloak_ambush.json:253`
+- 대화 [ashcloak_ambush/fight](../04_Dialogue_Database/ashcloak_ambush.md#node-fight) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 실패) → [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name) · `data/dialogues/ashcloak_ambush.json:277`
+- [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 재망토 가방 `ashcloak_orders` (살펴보기 성공) → [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name) · `data/maps/ember_road.json:1037`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
 ### cure
@@ -353,7 +353,7 @@ flowchart TD
 
 조건: 깃발 `act2_started`
 
-- 대화 [border_threshold/cross](../04_Dialogue_Database/border_threshold.md#node-cross) 「넘는다. 남은 일은 여기 두고 간다.」 → [`act2_started`](../10_World_State_and_Flags/flags_abc.md#act2_started) · `data/dialogues/border_threshold.json:85`
+- 대화 [border_threshold/cross](../04_Dialogue_Database/border_threshold.md#node-cross) 「넘는다. 남은 일은 여기 두고 간다.」 → [`act2_started`](../10_World_State_and_Flags/flags_abc.md#act2_started) · `data/dialogues/border_threshold.json:89`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
 ### harvest
@@ -391,8 +391,8 @@ flowchart TD
 
 조건: 깃발 `knows_vesperon_goal`
 
-- 대화 [garden_vesperon/why2](../04_Dialogue_Database/garden_vesperon.md#node-why2) 「(말없이 다음 말을 기다린다)」 → [`knows_vesperon_goal`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_goal) · `data/dialogues/garden_vesperon.json:259`
-- 대화 [garden_vesperon/defied](../04_Dialogue_Database/garden_vesperon.md#node-defied) 「더 들을 것 없어요. 여기서 당신을 막을 거예요.」 → [`knows_vesperon_goal`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_goal) · `data/dialogues/garden_vesperon.json:494`
+- 대화 [garden_vesperon/why2](../04_Dialogue_Database/garden_vesperon.md#node-why2) 「(말없이 다음 말을 기다린다)」 → [`knows_vesperon_goal`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_goal) · `data/dialogues/garden_vesperon.json:265`
+- 대화 [garden_vesperon/defied](../04_Dialogue_Database/garden_vesperon.md#node-defied) 「더 들을 것 없어요. 여기서 당신을 막을 거예요.」 → [`knows_vesperon_goal`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_goal) · `data/dialogues/garden_vesperon.json:502`
 - 대화 [olune_last/voice](../04_Dialogue_Database/olune_last.md#node-voice) 「사제들한테 대답한 목소리, 당신은 아니죠. 누구예요?」 → [`knows_vesperon_goal`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_goal) · `data/dialogues/olune_last.json:24`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
@@ -404,10 +404,10 @@ flowchart TD
 
 조건: 깃발 `knows_cut_hastens`
 
-- 대화 [seventh_anchor/father](../04_Dialogue_Database/seventh_anchor.md#node-father) 「마로크가 보냈어요. 당신을 끊어 달라고.」 (조건 (`marok_asked_cut` 또는 `knows_marok_order`)) → [`knows_cut_hastens`](../10_World_State_and_Flags/flags_klmn.md#knows_cut_hastens) · `data/dialogues/seventh_anchor.json:57`
-- 대화 [seventh_anchor/cut](../04_Dialogue_Database/seventh_anchor.md#node-cut) 「끊을게요. 전할 말 있어요?」 → [`knows_cut_hastens`](../10_World_State_and_Flags/flags_klmn.md#knows_cut_hastens) · `data/dialogues/seventh_anchor.json:99`
-- 대화 [seventh_anchor/kept](../04_Dialogue_Database/seventh_anchor.md#node-kept) 「아직은 못 끊어요. 더 버텨 줘요.」 → [`knows_cut_hastens`](../10_World_State_and_Flags/flags_klmn.md#knows_cut_hastens) · `data/dialogues/seventh_anchor.json:121`
-- [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [카스 엘스](../03_NPC_Database/kas.md)(`kas`) (조건 꺼짐(`seventh_anchor_cut`); `kas` 죽음(death_flags)) → [`knows_cut_hastens`](../10_World_State_and_Flags/flags_klmn.md#knows_cut_hastens) · `data/maps/seventh_gate.json:392`
+- 대화 [seventh_anchor/father](../04_Dialogue_Database/seventh_anchor.md#node-father) 「마로크가 보냈어요. 당신을 끊어 달라고.」 (조건 (`marok_asked_cut` 또는 `knows_marok_order`)) → [`knows_cut_hastens`](../10_World_State_and_Flags/flags_klmn.md#knows_cut_hastens) · `data/dialogues/seventh_anchor.json:58`
+- 대화 [seventh_anchor/cut](../04_Dialogue_Database/seventh_anchor.md#node-cut) 「끊을게요. 전할 말 있어요?」 → [`knows_cut_hastens`](../10_World_State_and_Flags/flags_klmn.md#knows_cut_hastens) · `data/dialogues/seventh_anchor.json:100`
+- 대화 [seventh_anchor/kept](../04_Dialogue_Database/seventh_anchor.md#node-kept) 「아직은 못 끊어요. 더 버텨 줘요.」 → [`knows_cut_hastens`](../10_World_State_and_Flags/flags_klmn.md#knows_cut_hastens) · `data/dialogues/seventh_anchor.json:122`
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [카스 엘스](../03_NPC_Database/kas.md)(`kas`) (조건 꺼짐(`seventh_anchor_cut`); `kas` 죽음(death_flags)) → [`knows_cut_hastens`](../10_World_State_and_Flags/flags_klmn.md#knows_cut_hastens) · `data/maps/seventh_gate.json:429`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +300(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
@@ -454,7 +454,7 @@ flowchart TD
 조건: 깃발 `knows_sunset_cost`
 
 - 대화 [olune_last/cost](../04_Dialogue_Database/olune_last.md#node-cost) 「이대로 해가 지면 어떻게 돼요?」 → [`knows_sunset_cost`](../10_World_State_and_Flags/flags_klmn.md#knows_sunset_cost) · `data/dialogues/olune_last.json:32`
-- 대화 [vesperon_last/talk](../04_Dialogue_Database/vesperon_last.md#node-talk) 「정원에서 당신 말을 끝까지 들었어요. 이번엔 당신 차례예요.」 (조건 `vesperon_heard_out`) → [`knows_sunset_cost`](../10_World_State_and_Flags/flags_klmn.md#knows_sunset_cost) · `data/dialogues/vesperon_last.json:103`
+- 대화 [vesperon_last/talk](../04_Dialogue_Database/vesperon_last.md#node-talk) 「정원에서 당신 말을 끝까지 들었어요. 이번엔 당신 차례예요.」 (조건 `vesperon_heard_out`) → [`knows_sunset_cost`](../10_World_State_and_Flags/flags_klmn.md#knows_sunset_cost) · `data/dialogues/vesperon_last.json:108`
 - [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 오스렐의 계산 `osrel_calc` (조건 꺼짐(`isern_memory_restored`); 살펴보기 성공) → [`knows_sunset_cost`](../10_World_State_and_Flags/flags_klmn.md#knows_sunset_cost) · `data/maps/old_observatory.json:390`
 - [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 오스렐의 계산 `osrel_calc_isern` (조건 `isern_memory_restored`; 살펴보기 성공) → [`knows_sunset_cost`](../10_World_State_and_Flags/flags_klmn.md#knows_sunset_cost) · `data/maps/old_observatory.json:407`
 - [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 오스렐의 계산 `osrel_calc_isern` (조건 `isern_memory_restored`; 살펴보기 실패) → [`knows_sunset_cost`](../10_World_State_and_Flags/flags_klmn.md#knows_sunset_cost) · `data/maps/old_observatory.json:407`
@@ -586,7 +586,7 @@ flowchart TD
 
 **`knows_vesperon_name`** (단계 name)
 
-- 대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 4 — 선택지 조건
+- 대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 5 — 선택지 조건
 - 퀘스트 [재 망토](../05_Quest_Database/mq_ashcloak.md) — 퀘스트 시작
 - 퀘스트 [재 망토](../05_Quest_Database/mq_ashcloak.md) — 퀘스트 단계 ambush
 
@@ -608,6 +608,20 @@ flowchart TD
 
 **`act2_started`** (단계 crossed)
 
+- 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 캠프 대화 조건
+- 대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 캠프 대화 조건
+- 대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 캠프 대화 조건
+- 대화 [bond_orso_2](../04_Dialogue_Database/bond_orso_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_orso_2](../04_Dialogue_Database/bond_orso_2.md) — 캠프 대화 조건
+- 대화 [bond_sayra_2](../04_Dialogue_Database/bond_sayra_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_sayra_2](../04_Dialogue_Database/bond_sayra_2.md) — 캠프 대화 조건
+- 대화 [bond_tis_2](../04_Dialogue_Database/bond_tis_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_tis_2](../04_Dialogue_Database/bond_tis_2.md) — 캠프 대화 조건
+- 대화 [bond_torvan_2](../04_Dialogue_Database/bond_torvan_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_torvan_2](../04_Dialogue_Database/bond_torvan_2.md) — 캠프 대화 조건
 - 대화 [border_threshold](../04_Dialogue_Database/border_threshold.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 대화 [camp_bruna_act1](../04_Dialogue_Database/camp_bruna_act1.md) — 캠프 대화 조건(꺼져 있어야 함)
 - 대화 [camp_bruna_act2](../04_Dialogue_Database/camp_bruna_act2.md) — 캠프 대화 조건
@@ -628,13 +642,13 @@ flowchart TD
 - 대화 [clash_orso_iren](../04_Dialogue_Database/clash_orso_iren.md) — 캠프 대화 조건
 - 대화 [dream_garden_3](../04_Dialogue_Database/dream_garden_3.md) — 긴 휴식 장면 조건
 - 대화 [lamplighter_bill](../04_Dialogue_Database/lamplighter_bill.md) — 긴 휴식 장면 조건
+- 대화 [night_border](../04_Dialogue_Database/night_border.md) — 긴 휴식 장면 조건
+- 대화 [night_well](../04_Dialogue_Database/night_well.md) — 긴 휴식 장면 조건(꺼져 있어야 함)
+- 대화 [sq_rowan](../04_Dialogue_Database/sq_rowan.md) — 시작 노드 갈림(taken)
+- 대화 [sq_rowan](../04_Dialogue_Database/sq_rowan.md) — 시작 노드 갈림(mill)
 - 대화 [torvan_rine](../04_Dialogue_Database/torvan_rine.md) — 구역 진입 대화 조건
 - 퀘스트 [경계를 넘어](../05_Quest_Database/mq_crossing.md) — 퀘스트 단계 crossed (완료)
-- 종 `bell_2` — 종이 울리는 조건
-- 동료끼리의 말 `banter_did_you_ask` — 동료끼리의 말
-- 동료끼리의 말 `banter_clipped_sum` — 동료끼리의 말
-- 동료끼리의 말 `banter_wheat` — 동료끼리의 말
-- 동료끼리의 말 `banter_bell_counts` — 동료끼리의 말
+- 그 밖에 5곳 — [`act2_started`](../10_World_State_and_Flags/flags_abc.md#act2_started)
 
 **`house_truth_seen`** (단계 harvest)
 
@@ -690,6 +704,9 @@ flowchart TD
 - 대화 [camp_sayra_act2](../04_Dialogue_Database/camp_sayra_act2.md) — 캠프 대화 조건(꺼져 있어야 함)
 - 대화 [camp_sayra_act3](../04_Dialogue_Database/camp_sayra_act3.md) — 캠프 대화 조건
 - 대화 [dream_garden_4](../04_Dialogue_Database/dream_garden_4.md) — 긴 휴식 장면 조건
+- 대화 [night_anchor](../04_Dialogue_Database/night_anchor.md) — 긴 휴식 장면 조건(꺼져 있어야 함)
+- 대화 [night_border](../04_Dialogue_Database/night_border.md) — 긴 휴식 장면 조건(꺼져 있어야 함)
+- 대화 [night_tithe](../04_Dialogue_Database/night_tithe.md) — 긴 휴식 장면 조건(꺼져 있어야 함)
 - 퀘스트 [일곱 닻](../05_Quest_Database/mq_seven_anchors.md) — 퀘스트 단계 end_left (완료)
 - 퀘스트 [일곱 번의 종](../05_Quest_Database/mq_seven_bells.md) — 퀘스트 시작
 - 퀘스트 [일곱 번의 종](../05_Quest_Database/mq_seven_bells.md) — 퀘스트 단계 gate
@@ -718,6 +735,18 @@ flowchart TD
 - 에필로그 `byroads/gw_kids_worn` — 에필로그 장면
 - 에필로그 `byroads/sw_line` — 에필로그 장면
 - 에필로그 `byroads/sw_ashore` — 에필로그 장면
+- 에필로그 `byroads/cw_receipt` — 에필로그 장면
+- 에필로그 `byroads/cw_cold` — 에필로그 장면
+- 에필로그 `byroads/ff_ferry` — 에필로그 장면
+- 에필로그 `byroads/ff_name` — 에필로그 장면
+- 에필로그 `byroads/ff_still` — 에필로그 장면
+- 에필로그 `byroads/ff_wings` — 에필로그 장면
+- 에필로그 `byroads/gs_sunrise` — 에필로그 장면
+- 에필로그 `byroads/gs_empty_seat` — 에필로그 장면
+- 에필로그 `byroads/gs_rested` — 에필로그 장면
+- 에필로그 `byroads/gs_vote` — 에필로그 장면
+- 에필로그 `byroads/nl_supper` — 에필로그 장면
+- 에필로그 `byroads/nl_foreclosed` — 에필로그 장면
 
 **`act3_gnomon_shattered`** (단계 shattered)
 

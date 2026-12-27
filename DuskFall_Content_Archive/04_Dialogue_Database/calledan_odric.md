@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)에게 말 걸기(칸 139,63) | 꺼짐(`dead_odric`) | `data/maps/calledan.json:1471` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)에게 말 걸기(칸 139,63) | 꺼짐(`dead_odric`) | `data/maps/calledan.json:3547` |
 
 ## 시작 노드
 
@@ -48,7 +48,7 @@ flowchart TD
   class n2 fin
   n3(["bye<br/>「문이 열리거든 비켜서 있어라. 치를 것…"])
   class n3 fin
-  n4["lost<br/>오드릭의 외투에 흙이 잔뜩 묻어 있는데,…<br/>⚑odric_met_3"]
+  n4["lost<br/>오드릭의 외투에 흙이 잔뜩 묻어 있습니다…<br/>⚑odric_met_3"]
   n5["people<br/>「…할다라는 여자가 빈 자루를 들고 지나…"]
   n6["nothing<br/>「하나 있다. 셈하는 버릇. 땅이 넘어갈…"]
   n7["ledger<br/>「장부로 나를 쥐었던 사람들이군. 올해는…<br/>⚑odric_met_3"]
@@ -140,7 +140,7 @@ flowchart TD
 
 `data/dialogues/calledan_odric.json:38` · 화자 오드릭 바르탄
 
-> 오드릭의 외투에 흙이 잔뜩 묻어 있는데, 털어 낼 생각도 하지 않는 모양입니다. 「[tired]어젯밤 종에 장원이 넘어갔다. 집사가 마지막까지 등을 들고 있었다더군. 땅이 없으면 영주도 없어야 셈이 맞는데, 나는 여기 이렇게 서 있다. 남는 수다. [slow]어디에도 못 적는.[/slow][/tired]」
+> 오드릭의 외투에 흙이 잔뜩 묻어 있습니다. 「[tired]어젯밤 종에 장원이 넘어갔다. 집사가 마지막까지 등을 들고 있었다더군. 땅이 없으면 영주도 없어야 셈이 맞는데, 나는 여기 이렇게 서 있다. 남는 수다. [slow]어디에도 못 적는.[/slow][/tired]」
 
 도착 효과: 깃발 켬: [`odric_met_3`](../10_World_State_and_Flags/flags_opqr.md#odric_met_3)
 

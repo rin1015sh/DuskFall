@@ -2,7 +2,7 @@
 
 [사이라 벨](../03_NPC_Database/sayra.md)의 합류, 개인 퀘스트, 에필로그 장면이다. 퀘스트 문서: [놓은 손](../05_Quest_Database/cq_sayra.md)
 
-화살표 글은 그 결과로 가는 가장 짧은 길에서 마지막으로 고르는 말과 그 길의 마지막 판정이다. 다른 길은 대화 문서에 있다. 화살표 76개의 근거 줄은 [story_edges.json](story_edges.json)에 있다.
+화살표 글은 그 결과로 가는 가장 짧은 길에서 마지막으로 고르는 말과 그 길의 마지막 판정이다. 다른 길은 대화 문서에 있다. 화살표 92개의 근거 줄은 [story_edges.json](story_edges.json)에 있다.
 
 ```mermaid
 flowchart LR
@@ -70,19 +70,35 @@ flowchart LR
   n55(["에필로그<br/>iren/iren_8"]):::epi
   n56(["에필로그<br/>iren/iren_9"]):::epi
   n57(["에필로그<br/>iren/iren_10"]):::epi
-  n58(["에필로그<br/>regions/house_grows"]):::epi
-  n59(["에필로그<br/>torvan/torvan_5"]):::epi
-  n60(["에필로그<br/>torvan/torvan_8"]):::epi
-  n61(["에필로그<br/>tis/tis_2"]):::epi
-  n62(["에필로그<br/>tis/tis_3"]):::epi
-  n63(["에필로그<br/>tis/tis_6"]):::epi
-  n64(["에필로그<br/>isern/isern_5"]):::epi
-  n65(["에필로그<br/>isern/isern_6"]):::epi
-  n66(["에필로그<br/>bruna/bruna_3"]):::epi
-  n67(["에필로그<br/>bruna/bruna_5"]):::epi
-  n68(["에필로그<br/>leonic/leonic_5"]):::epi
-  n69(["에필로그<br/>orso/orso_6"]):::epi
-  n70(["에필로그<br/>last/endless"]):::epi
+  n58(["에필로그<br/>love_torvan/love_torvan_sun"]):::epi
+  n59(["에필로그<br/>love_tis/love_tis_sun"]):::epi
+  n60(["에필로그<br/>love_isern/love_isern_sun"]):::epi
+  n61(["에필로그<br/>love_bruna/love_bruna_sun"]):::epi
+  n62(["에필로그<br/>love_leonic/love_leonic_sun"]):::epi
+  n63(["에필로그<br/>love_iren/love_iren_sun"]):::epi
+  n64(["에필로그<br/>love_sayra/love_sayra_sun"]):::epi
+  n65(["에필로그<br/>love_orso/love_orso_sun"]):::epi
+  n66(["에필로그<br/>regions/house_grows"]):::epi
+  n67(["에필로그<br/>torvan/torvan_5"]):::epi
+  n68(["에필로그<br/>torvan/torvan_8"]):::epi
+  n69(["에필로그<br/>tis/tis_2"]):::epi
+  n70(["에필로그<br/>tis/tis_3"]):::epi
+  n71(["에필로그<br/>tis/tis_6"]):::epi
+  n72(["에필로그<br/>isern/isern_5"]):::epi
+  n73(["에필로그<br/>isern/isern_6"]):::epi
+  n74(["에필로그<br/>bruna/bruna_3"]):::epi
+  n75(["에필로그<br/>bruna/bruna_5"]):::epi
+  n76(["에필로그<br/>leonic/leonic_5"]):::epi
+  n77(["에필로그<br/>orso/orso_6"]):::epi
+  n78(["에필로그<br/>love_torvan/love_torvan_endless"]):::epi
+  n79(["에필로그<br/>love_tis/love_tis_endless"]):::epi
+  n80(["에필로그<br/>love_isern/love_isern_endless"]):::epi
+  n81(["에필로그<br/>love_bruna/love_bruna_endless"]):::epi
+  n82(["에필로그<br/>love_leonic/love_leonic_endless"]):::epi
+  n83(["에필로그<br/>love_iren/love_iren_endless"]):::epi
+  n84(["에필로그<br/>love_sayra/love_sayra_endless"]):::epi
+  n85(["에필로그<br/>love_orso/love_orso_endless"]):::epi
+  n86(["에필로그<br/>last/endless"]):::epi
   n0 -->|"이제 같이 갈래?"| n1
   n2 -->|"네 입으로 말해. 숨기다 들키면 더 … 판정 설득(매력) DC 13"| n3
   n2 -->|"말하지 마. 네 일이잖아."| n4
@@ -146,19 +162,35 @@ flowchart LR
   n23 --> n55
   n23 --> n56
   n23 --> n57
-  n25 --> n58
-  n25 --> n59
-  n25 --> n60
-  n25 --> n61
-  n25 --> n62
-  n25 --> n63
-  n25 --> n64
-  n25 --> n65
+  n23 --> n58
+  n23 --> n59
+  n23 --> n60
+  n23 --> n61
+  n23 --> n62
+  n23 --> n63
+  n23 --> n64
+  n23 --> n65
   n25 --> n66
   n25 --> n67
   n25 --> n68
   n25 --> n69
   n25 --> n70
+  n25 --> n71
+  n25 --> n72
+  n25 --> n73
+  n25 --> n74
+  n25 --> n75
+  n25 --> n76
+  n25 --> n77
+  n25 --> n78
+  n25 --> n79
+  n25 --> n80
+  n25 --> n81
+  n25 --> n82
+  n25 --> n83
+  n25 --> n84
+  n25 --> n85
+  n25 --> n86
 ```
 
 ## 이 그림의 대화

@@ -34,11 +34,17 @@
 
 | 구역 | 적 | 정한 조우 | 시뮬레이션 |
 |---|---|---|---|
-| 축제 거리 | 적: 호박 망령 ×5, 축제 종지기 ×1 · 증원 2번 | `ca_festival` | alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
+| 축제 거리 | 적: 호박 망령 ×5, 축제 종지기 ×1 | `ca_festival` | alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
 | 축제 광장 | 적: 재망토 기사 ×4, 원장 세레이 담 ×1, 저녁의 집 수사 ×2, 황혼 물든 마법사 ×3 · 증원 3번 · 구역을 빠져나가면 끝남 · 조건이 맞으면 아군 참전 | `ca_square` | black, dead, leave, talk |
 | 천문원 구역 | 적: 황혼 물든 마법사 ×5 · 증원 2번 | `ca_observatory` | alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
 | 서쪽 망루 | 적: 깊은 그림자 ×5 · 증원 1번 | `ca_west_tower` | alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
 | 칼레단 하수로 | 적: 거대 거미 ×4, 깊은 그림자 ×3 · 증원 1번 | `ca_sewer` | alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
+
+## 숯굽는 숲
+
+| 구역 | 적 | 정한 조우 | 시뮬레이션 |
+|---|---|---|---|
+| 늑대 웅덩이 | 적: 워그 ×3 | `cw_hollow` | — |
 
 ## 종골
 
@@ -56,6 +62,20 @@
 | 불탄 마차 행렬 | 적: 늘어진 그림자 ×4 · 매복 있음 · 증원 2번 | `er_wreck` | alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk |
 | 늑대 굴 | 적: 다이어 울프 ×1, 늑대 ×3 · 증원 2번 | `er_den` | alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
 
+## 얼어붙은 여울
+
+| 구역 | 적 | 정한 조우 | 시뮬레이션 |
+|---|---|---|---|
+| 멈춘 강 | 적: 서리 망령 ×3 | `ff_ice` | — |
+| 얼음 밑 굴 | 적: 레모라즈 ×1 | — | — |
+| (이름 없는 구역 `worm_den`) | 적: 레모라즈 ×1 | `ff_worm` | — |
+
+## 거인의 돌계단
+
+| 구역 | 적 | 정한 조우 | 시뮬레이션 |
+|---|---|---|---|
+| 깎다 만 채석장 | 적: 깎다 만 것 ×3 | `gs_quarry` | — |
+
 ## 해시계탑
 
 | 구역 | 적 | 정한 조우 | 시뮬레이션 |
@@ -71,6 +91,12 @@
 | 버섯 숲 | 적: 버섯 걸음이 ×2, 홀씨 피리꾼 ×1 | — | side, side_fight |
 | 버섯밭 계단 | 적: 버섯 걸음이 ×3, 홀씨 피리꾼 ×1, 굴에 돌아온 망령 ×4 · 증원 1번 | `gw_warren` | side, side_fight |
 | 어미버섯 굴 | 적: 어미버섯 ×1, 버섯 걸음이 ×2 · 증원 1번 | `gw_mother` | — |
+
+## 고갯길
+
+| 구역 | 적 | 정한 조우 | 시뮬레이션 |
+|---|---|---|---|
+| 둥지 바위 | 적: 와이번 ×2 | `hp_nest` | — |
 
 ## 하루장터
 
@@ -88,6 +114,18 @@
 | 큰 배수로 | 적: 형리 타울 ×1, 간수장 바스크 ×1, 등불 간수 ×5, 사슬잡이 간수 ×1 · 증원 1번 · 4라운드 버티면 끝남 · 구역을 빠져나가면 끝남 · 조건이 맞으면 아군 참전 | `lg_drain` | side, side_fight |
 | 첫째 옥 | 적: 등불 간수 ×3, 사슬잡이 간수 ×1 · 증원 1번 | `lg_block` | side, side_fight |
 | 물 감옥 | 적: 물 밑의 죄수 ×4 · 증원 1번 | `lg_water` | side, side_fight |
+
+## 기억의 투기장
+
+| 구역 | 적 | 정한 조우 | 시뮬레이션 |
+|---|---|---|---|
+| 왕이 이긴 싸움들 | 적: 형 카드룬 ×1, 아우 카드렉 ×1, 긴 겨울 ×1, 늪의 어머니 ×1, 거짓말하는 숲 ×1, 모래 위의 천둥 ×1, 성을 먹은 불 ×1, 재의 왕자 ×1, 계약을 쓴 자 ×1 | `ma_sand` | — |
+
+## 이름의 서고
+
+| 구역 | 적 | 정한 조우 | 시뮬레이션 |
+|---|---|---|---|
+| 되돌아온 책 | 적: 못 갚은 것 ×3 | `nl_stacks` | — |
 
 ## 한낮 수도원
 
@@ -133,9 +171,9 @@
 
 | 구역 | 적 | 정한 조우 | 시뮬레이션 |
 |---|---|---|---|
-| (이름 없는 구역 `cell_row`) | 적: 졸린 간수 ×1 | — | alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk |
-| 수금꾼의 방 | 적: 수금꾼 ×2 | — | alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk |
-| 기름 창고 | 적: 짐꾼 ×1, 다락의 쇠뇌잡이 ×1, 수금꾼 조장 ×1 | — | alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk |
+| 수금꾼의 방 | 적: 수금꾼 ×1 | — | alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk |
+| 내려앉는 복도 | 적: 달려온 수금꾼 ×3 · 구역을 빠져나가면 끝남 | — | — |
+| 기름 창고 | 적: 짐꾼 ×1, 수금꾼 조장 ×1, 다락의 쇠뇌잡이 ×1, 수금꾼 ×1 · 조건이 맞으면 아군 참전 | — | alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk |
 
 ## 바르탄 영지
 

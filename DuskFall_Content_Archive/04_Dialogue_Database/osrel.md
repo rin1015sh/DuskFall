@@ -3,7 +3,7 @@
 | 항목 | 내용 |
 |---|---|
 | 화자 | 부원장 오스렐 / Vice-Director Osrel |
-| 인물 | [부원장 오스렐](../03_NPC_Database/osrel.md) |
+| 인물 | [천문원장 오스렐](../03_NPC_Database/osrel.md) |
 | 상태 | **구현 완료** |
 | 맵 | [옛 천문관](../02_World_and_Maps/old_observatory.md) |
 | 태도 | hostile |
@@ -55,31 +55,31 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 그날 일곱 점을 잰 기록을 봤어요. 당신 셈은 처음부터 맞았어요. | 🎲 역사(지능) DC 15 | 성공 → [yield](#node-yield)<br>실패 → [refuse](#node-refuse)<br>실패 대답: 「맞았다고? 처음부터? [tremble]그럼 그 답도 맞다는 거잖아.[/tremble] 아니야. 넌 이세른이 아니야. 이세른이라면 틀렸다고 했을 거야.」 벽의 숫자들이 황혼빛으로 타오릅니다. 「[shout]지우지 마! 거의 다 됐어![/shout]」 | 구현 완료 — 줄거리 시뮬레이션(fight, king, leave, seat, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `31` |
-| 2 | 두려운 건 식이 아니라 답이잖아요. 절반이라는 답. | 🎲 비전학(지능) DC 15 | 성공 → [yield](#node-yield)<br>실패 → [refuse](#node-refuse)<br>실패 대답: 절반이라는 말에 오스렐이 두 귀를 막습니다. 귓가에 분필 가루가 하얗게 묻습니다. 「[fear][shake]그 숫자 말하지 마.[/shake] 한 번만 더 하면 다르게 나와. 이세른이라면 틀렸다고 했을 거야. 넌 이세른이 아니야![/fear]」 벽의 숫자들이 황혼빛으로 타오릅니다. 「[shout]지우지 마! 거의 다 됐어![/shout]」 | 구현 완료 — 줄거리 시뮬레이션(fight, king, leave, seat, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `44` |
-| 3 | 분필 내려놔. (무기를 뽑는다) | — | → [refuse](#node-refuse)<br>대답(도착 글 대신): 오스렐이 분필을 가슴에 끌어안고 벽을 막아섭니다. 「이걸 놓으면 누가 마저 풀어. [tremble]아니야. 아니야![/tremble] 이세른이라면 그런 말 안 해.」 등 뒤에서 벽의 숫자들이 황혼빛으로 타오릅니다. 「[shout]지우지 마! 거의 다 됐어![/shout]」 | 구현 완료 — 줄거리 시뮬레이션(fight, x_erase)* · 엔진 실행 | `57` |
+| 2 | 두려운 건 식이 아니라 답이잖아요. 절반이라는 답. | 🎲 비전학(지능) DC 15 | 성공 → [yield](#node-yield)<br>실패 → [refuse](#node-refuse)<br>실패 대답: 절반이라는 말에 오스렐이 두 귀를 막습니다. 귓가에 분필 가루가 하얗게 묻습니다. 「[fear][shake]그 숫자 말하지 마.[/shake] 한 번만 더 하면 다르게 나와. 이세른이라면 틀렸다고 했을 거야. 넌 이세른이 아니야![/fear]」 벽의 숫자들이 황혼빛으로 타오릅니다. 「[shout]지우지 마! 거의 다 됐어![/shout]」 | 구현 완료 — 줄거리 시뮬레이션(fight, king, leave, seat, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `46` |
+| 3 | 분필 내려놔. (무기를 뽑는다) | — | → [refuse](#node-refuse)<br>대답(도착 글 대신): 오스렐이 분필을 가슴에 끌어안고 벽을 막아섭니다. 「이걸 놓으면 누가 마저 풀어. [tremble]아니야. 아니야![/tremble] 이세른이라면 그런 말 안 해.」 등 뒤에서 벽의 숫자들이 황혼빛으로 타오릅니다. 「[shout]지우지 마! 거의 다 됐어![/shout]」 | 구현 완료 — 줄거리 시뮬레이션(fight, x_erase)* · 엔진 실행 | `60` |
 
 ### node yield
 
-`data/dialogues/osrel.json:66` · 화자 부원장 오스렐 · **대화 끝**
+`data/dialogues/osrel.json:70` · 화자 부원장 오스렐 · **대화 끝**
 
 > 이세른: 「오스렐. 네 셈은 맞았어. [slow]틀린 건 그걸 자랑스러워한 나야.[/slow]」 오스렐이 분필을 떨어뜨리고 소리 없이 웁니다. 다른 마법사들의 손도 하나둘 멎습니다. 「[tired]…그럼 이제, [whisper]그만 써도 되나.[/whisper][/tired]」 그러고는 벽에서 물러나 바닥에 주저앉습니다.
 
-도착 효과: 깃발 켬: [`osrel_withdrew`](../10_World_State_and_Flags/flags_opqr.md#osrel_withdrew) / 평화: 부원장 오스렐이(가) 중립이 됨
+도착 효과: 깃발 켬: [`osrel_withdrew`](../10_World_State_and_Flags/flags_opqr.md#osrel_withdrew) / 평화: 천문원장 오스렐이(가) 중립이 됨
 
 ### node refuse
 
-`data/dialogues/osrel.json:83` · 화자 부원장 오스렐 · **대화 끝**
+`data/dialogues/osrel.json:87` · 화자 부원장 오스렐 · **대화 끝**
 
 > 「[angry]아니야. [tremble]아니야![/tremble] 넌 이세른이 아니야. 이세른이라면 틀렸다고 했을 거야.[/angry]」 벽의 숫자들이 황혼빛으로 타오릅니다. 「[shout]지우지 마! 거의 다 됐어![/shout]」
 
-도착 효과: **전투 시작/적대**: 부원장 오스렐와 그 세력
+도착 효과: **전투 시작/적대**: 천문원장 오스렐와 그 세력
 
 ## 끝나는 길
 
 | 끝 노드 | 가장 짧은 길 | 이때 일어나는 일 |
 |---|---|---|
-| [yield](#node-yield) | greet「그날 일곱 점을 잰 기록을 봤어요. 당신 셈은 …」(성공) | 깃발 켬: [`osrel_withdrew`](../10_World_State_and_Flags/flags_opqr.md#osrel_withdrew)<br>평화: 부원장 오스렐이(가) 중립이 됨 |
-| [refuse](#node-refuse) ⚔ | greet「그날 일곱 점을 잰 기록을 봤어요. 당신 셈은 …」(실패) | **전투 시작/적대**: 부원장 오스렐와 그 세력 |
+| [yield](#node-yield) | greet「그날 일곱 점을 잰 기록을 봤어요. 당신 셈은 …」(성공) | 깃발 켬: [`osrel_withdrew`](../10_World_State_and_Flags/flags_opqr.md#osrel_withdrew)<br>평화: 천문원장 오스렐이(가) 중립이 됨 |
+| [refuse](#node-refuse) ⚔ | greet「그날 일곱 점을 잰 기록을 봤어요. 당신 셈은 …」(실패) | **전투 시작/적대**: 천문원장 오스렐와 그 세력 |
 
 ## 이 대화가 바꾸는 월드
 

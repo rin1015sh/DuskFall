@@ -81,7 +81,7 @@ flowchart TD
 
 **대화 태그 `nh_old_sermon`**
 
-- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 강론대의 두루마리 `nave_sermon` (살펴보기 성공) · `data/maps/noonhold.json:1172`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 강론대의 두루마리 `nave_sermon` (살펴보기 성공) · `data/maps/noonhold.json:1202`
 
 **`nh_edwin_free`**
 
@@ -107,7 +107,7 @@ flowchart TD
 
 조건: 대화 태그 `nh_old_sermon`
 
-- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 강론대의 두루마리 `nave_sermon` (살펴보기 성공) → [`nh_old_sermon`](../10_World_State_and_Flags/flags_klmn.md#nh_old_sermon) · `data/maps/noonhold.json:1172`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 강론대의 두루마리 `nave_sermon` (살펴보기 성공) → [`nh_old_sermon`](../10_World_State_and_Flags/flags_klmn.md#nh_old_sermon) · `data/maps/noonhold.json:1202`
 
 ### edwin
 
@@ -180,7 +180,7 @@ flowchart TD
 조건: 깃발 `nh_mirror_broken`
 
 - 대화 [nh_edwin_noon/smash](../04_Dialogue_Database/nh_edwin_noon.md#node-smash) 선택지 1 「(조각 하나를 집는다)」 → [`nh_mirror_broken`](../10_World_State_and_Flags/flags_klmn.md#nh_mirror_broken) · `data/dialogues/nh_edwin_noon.json:12`
-- [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `noon_great_mirror` (조건 `nh_harun_down` 그리고 `dead_edwin_sorel` 그리고 꺼짐(`nh_mirrors_dark`); 장치 작동) → [`nh_mirror_broken`](../10_World_State_and_Flags/flags_klmn.md#nh_mirror_broken) · `data/maps/noonhold.json:1399`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `noon_great_mirror` (조건 `nh_harun_down` 그리고 `dead_edwin_sorel` 그리고 꺼짐(`nh_mirrors_dark`); 장치 작동) → [`nh_mirror_broken`](../10_World_State_and_Flags/flags_klmn.md#nh_mirror_broken) · `data/maps/noonhold.json:1429`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +75(맵별 배율 적용); 아이템 얻음: 깨진 정오 ×1
 
 ### bright — 완료
@@ -230,9 +230,9 @@ flowchart TD
 - 대화 [nh_yol/greet](../04_Dialogue_Database/nh_yol.md#node-greet) 선택지 4 — 선택지 조건
 - [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin_noon`) — 인물·적 등장 조건
 - [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장 하룬 벨](../03_NPC_Database/harun_vell.md)(`abbot_harun`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 파수 수사](../03_NPC_Database/_groups.md#noonholdabbot_guard_0)(`abbot_guard_0`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 파수 수사](../03_NPC_Database/_groups.md#noonholdabbot_guard_0)(`abbot_guard_1`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 수사](../03_NPC_Database/_groups.md#noonholdabbot_guard_2)(`abbot_guard_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장의 호위 수사](../03_NPC_Database/noonhold__abbot_guard_0.md)(`abbot_guard_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장의 호위 수사](../03_NPC_Database/noonhold__abbot_guard_1.md)(`abbot_guard_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장의 호위 수사](../03_NPC_Database/noonhold__abbot_guard_2.md)(`abbot_guard_2`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `noon_great_mirror` — 장치 사용 조건
 - [한낮 수도원](../02_World_and_Maps/noonhold.md) 맵 변화 `nh_harun_down` — 맵 변화: unlock
 - [한낮 수도원](../02_World_and_Maps/noonhold.md) 출입 제한 구역 `noon_dorm` — 출입 허락 조건

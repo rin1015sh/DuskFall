@@ -68,7 +68,7 @@
 
 `chapel` · 구역 · `data/maps/gnomon.json:574`
 
-- 사람: [브루나 오스케](../03_NPC_Database/bruna.md) (`bruna_voice_embraced`); [저녁의 수사](../03_NPC_Database/_groups.md#gnomonchapel_brother_0) 3명 (`bruna_voice_embraced`)
+- 사람: [브루나 오스케](../03_NPC_Database/bruna.md) (`bruna_voice_embraced`); [저녁의 수사](../03_NPC_Database/gnomon__chapel_brother_0.md) (`bruna_voice_embraced`); [저녁의 수사](../03_NPC_Database/gnomon__chapel_brother_1.md) (`bruna_voice_embraced`); [저녁의 수사](../03_NPC_Database/gnomon__chapel_brother_2.md) (`bruna_voice_embraced`)
 - 살펴볼 것: 종이 걸려 있던 자리(종교 DC 8)
 - 물체·장치: 상자·담긴 물건 1개(`chapel_crate`)
 - 드나드는 길: 추 승강기 타기(4층으로) 🔒
@@ -134,7 +134,7 @@
 
 `gnomon_tower_f4` · 층·지하·굴 · `data/maps/gnomon.json:1`
 
-- 사람: [브루나 오스케](../03_NPC_Database/bruna.md) (`bruna_voice_embraced`); [저녁의 수사](../03_NPC_Database/_groups.md#gnomonchapel_brother_0) 3명 (`bruna_voice_embraced`)
+- 사람: [브루나 오스케](../03_NPC_Database/bruna.md) (`bruna_voice_embraced`); [저녁의 수사](../03_NPC_Database/gnomon__chapel_brother_0.md) (`bruna_voice_embraced`); [저녁의 수사](../03_NPC_Database/gnomon__chapel_brother_1.md) (`bruna_voice_embraced`); [저녁의 수사](../03_NPC_Database/gnomon__chapel_brother_2.md) (`bruna_voice_embraced`)
 - 살펴볼 것: 종이 걸려 있던 자리(종교 DC 8)
 - 물체·장치: 상자·담긴 물건 1개(`chapel_crate`)
 - 드나드는 길: 위층으로 올라가기; 위층으로 올라가기; 벽 속 사다리 오르기; 벽 속 사다리 오르기; 추 승강기 타기(4층으로) 🔒
@@ -201,13 +201,13 @@
 | 인물 | 자리 | 칸 | 세력 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|
 | [브루나 오스케](../03_NPC_Database/bruna.md) | (이름 없는 구역 `chapel`) | 147,8 | gn_chapel | `bruna_voice_embraced` | [bruna_high_priest](../04_Dialogue_Database/bruna_high_priest.md) | `621` |
-| [저녁의 수사](../03_NPC_Database/_groups.md#gnomonchapel_brother_0) | (이름 없는 구역 `chapel`) | 144,9 | gn_chapel | `bruna_voice_embraced` | — | `632` |
-| [저녁의 수사](../03_NPC_Database/_groups.md#gnomonchapel_brother_0) | (이름 없는 구역 `chapel`) | 150,9 | gn_chapel | `bruna_voice_embraced` | — | `642` |
-| [저녁의 수사](../03_NPC_Database/_groups.md#gnomonchapel_brother_0) | (이름 없는 구역 `chapel`) | 152,10 | gn_chapel | `bruna_voice_embraced` | — | `652` |
+| [저녁의 수사](../03_NPC_Database/gnomon__chapel_brother_0.md) | (이름 없는 구역 `chapel`) | 144,9 | gn_chapel | `bruna_voice_embraced` | [st_gnomon_brother_a](../04_Dialogue_Database/st_gnomon_brother_a.md) | `632` |
+| [저녁의 수사](../03_NPC_Database/gnomon__chapel_brother_1.md) | (이름 없는 구역 `chapel`) | 150,9 | gn_chapel | `bruna_voice_embraced` | [st_gnomon_brother_b](../04_Dialogue_Database/st_gnomon_brother_b.md) | `642` |
+| [저녁의 수사](../03_NPC_Database/gnomon__chapel_brother_2.md) | (이름 없는 구역 `chapel`) | 152,10 | gn_chapel | `bruna_voice_embraced` | [st_gnomon_brother_c](../04_Dialogue_Database/st_gnomon_brother_c.md) | `652` |
 | [마렌](../03_NPC_Database/maren.md) | 계산의 방 | 183,15 | — | 꺼짐(`maren_freed`) | [isern_maren](../04_Dialogue_Database/isern_maren.md) | `837` |
 | [베스페론](../03_NPC_Database/vesperon.md) | (이름 없는 구역 `gnomon_top`) | 183,43 | gn_top | 항상 | [vesperon_last](../04_Dialogue_Database/vesperon_last.md) | `1221` |
 
-### 굳은 사람·장면 인물(그림만 있고 대화하지 않는 인물)
+### 굳은 사람·장면 인물(그림. 대화가 달린 사람은 말을 걸 수 있다)
 
 | id | 곁의 살펴보기 | 자리 | 칸 | 등장 조건 |
 |---|---|---|---|---|
@@ -241,25 +241,25 @@
 
 ### 조우 덧붙임(증원·정예·전리품)
 
-**gn_floor1** 구역 「hall」 `data/content/encounters.json:185`
+**gn_floor1** 구역 「hall」 `data/content/encounters.json:181`
 
 - 어려운 난이도 정예 배율 {"hp": 1.55, "dmg": 2.1, "hit": 2}
 - 2라운드 증원(난이도 normal 이상): 호박 망령 ×3 — 예고 「홀 기둥 뒤마다 호박빛이 하나씩 켜집니다」 → 「홀의 기둥 뒤에서 망령들이 나옵니다」
 - 3라운드 증원(난이도 hard 이상): 깊은 그림자 ×1, 호박 망령 ×1 — 예고 「홀 기둥 뒤마다 호박빛이 하나씩 켜집니다」 → 「홀이 더 어두워지더니, 그 어둠이 걸어 나옵니다」
 
-**gn_floor2** 구역 「gallery」 `data/content/encounters.json:191`
+**gn_floor2** 구역 「gallery」 `data/content/encounters.json:187`
 
 - 어려운 난이도 정예 배율 {"hp": 1.15, "dmg": 1.3, "hit": 1}
 - 3라운드 증원(난이도 normal 이상, `court_mage_0`가 살아 있으면): 궁정 마법사 ×1 — 예고 「궁정 마법사 하나가 벽의 설렁줄을 당깁니다. 그자를 쓰러뜨리지 않으면 하나가 더 옵니다」 → 「회랑 끝에서 궁정 마법사가 옵니다」
 - 전리품: [깜박이는 반지](../07_Item_and_Equipment_Database/magic_accessories.md#flickering_ring) — `court_mage_0`가 지님
 
-**gn_chapel** 구역 「chapel」 `data/content/encounters.json:197`
+**gn_chapel** 구역 「chapel」 `data/content/encounters.json:193`
 
 - 어려운 난이도 정예 배율 {"hp": 1.25, "dmg": 1.5, "hit": 1}
 - 3라운드 증원(난이도 normal 이상, `high_priest_bruna`가 살아 있으면): 사제 ×1 — 예고 「사제들이 저녁 기도를 부릅니다. 브루나가 서 있는 동안 신도가 계속 모입니다」 → 「신도들이 예배당으로 들어옵니다」
 - 전리품: [맹세지기 반지](../07_Item_and_Equipment_Database/magic_accessories.md#vowkeeper_ring) — `chapel_brother_0`가 지님
 
-**gn_top** 구역 「gnomon_top」 `data/content/encounters.json:217`
+**gn_top** 구역 「gnomon_top」 `data/content/encounters.json:213`
 
 - 어려운 난이도 정예 배율 {"hp": 1.35, "dmg": 1.7, "hit": 1}
 
@@ -294,7 +294,7 @@
 
 **왕의 침대** `king_bed` — 통찰 DC 10 · 칸 116,41 · 왕의 방 · `data/maps/gnomon.json:475`
 
-- 성공: 이불에 접힌 자국이 그대로인 것을 보니 15년 동안 아무도 눕지 않았습니다. 그런데 베개 옆에 개켜 둔 여자 옷 한 벌은 다릅니다. [slow]매일 새로 개킨 자국[/slow]이 있거든요.
+- 성공: 이불에 접힌 자국이 그대로인 것을 보니 15년 동안 아무도 눕지 않았습니다. 그런데 베개 옆에 개켜 둔 여자 옷 한 벌은 다릅니다. 매일 새로 개킨 자국이 있거든요.
 - 실패: 왕의 침대는 이불 주름이 자로 잰 듯 반듯합니다. 온 방에 먼지가 앉았는데 딱 한 군데만 먼지가 없군요.
 
 **왕의 책상** `king_desk` — 조사 DC 12 · 칸 106,54 · 왕의 방 · `data/maps/gnomon.json:490`
@@ -304,7 +304,7 @@
 
 **아이들의 방** `children_room` — 통찰 DC 8 · 칸 118,54 · 왕의 방 · `data/maps/gnomon.json:502`
 
-- 성공: 작은 침대가 두 개 있고, 벽에는 아이들 키를 잰 금이 있습니다. 셋의 금이 모두 [slow]같은 높이에서 멈췄습니다.[/slow]
+- 성공: 작은 침대가 두 개 있고, 벽에는 아이들 키를 잰 금이 있습니다. 셋의 금이 모두 같은 높이에서 멈췄습니다.
 - 실패: 작은 침대와 낮은 문고리가 있는 방입니다. 벽에 누가 금을 그어 두었는데, 벽지 무늬와 섞여 잘 알아볼 수 없습니다.
 
 **시종의 자리** `servant_niche` — 통찰 DC 5 · 칸 102,45 · 왕의 방 · `data/maps/gnomon.json:512`
@@ -329,7 +329,7 @@
 
 **해** `top_sun_ex` — 감지 DC 5 · 칸 183,40 · (이름 없는 구역 `gnomon_top`) · `data/maps/gnomon.json:1179`
 
-- 성공: 해가 손을 뻗으면 닿을 듯 가까운데 뜨겁지는 않습니다. 가까이서 보니 [gold][tremble]가장자리가 떨리고 있습니다.[/tremble][/gold] 15년 동안 붙잡혀 있던 것이 떨고 있는 겁니다.
+- 성공: 해가 손을 뻗으면 닿을 듯 가까운데 뜨겁지는 않습니다. 가까이서 보니 [gold][tremble]가장자리가 떨리고 있습니다.[/tremble][/gold]
 - 실패: 당신이 손으로 해를 가리자 손가락 사이가 붉게 비칩니다. 이렇게 가까운데도 얼굴이 익지 않는군요. 눈이 시려서 더는 볼 수가 없습니다.
 
 **해시계판** `top_dial_ex` — 조사 DC 5 · 칸 184,50 · (이름 없는 구역 `gnomon_top`) · `data/maps/gnomon.json:1199`
@@ -340,7 +340,7 @@
 **누가 자던 자리** `cellar_beds` — 통찰 DC 8 · 칸 225,6 · (이름 없는 구역 `gnomon_cellar`) · `data/maps/gnomon.json:1301`
 
 - 성공: 담요가 두 장 있고 벽에는 날을 센 금이 있습니다. 서른까지 세고는, 그 뒤로 금 대신 해를 그렸군요. 똑같은 해를 줄줄이 그려 놓았습니다.
-- 실패: 누가 자던 자리입니다. 벽에 금과 동그라미가 가득한 걸 보니, 뭔가를 세다가 도중에 다른 것을 세기 시작한 모양입니다.
+- 실패: 누가 자던 자리입니다. 벽에 금을 긋다가, 도중부터 동그라미로 바뀝니다.
 
 **비계 널** `scaffold_ex` — 생존 DC 10 · 칸 252,2 · 바깥 비계 — 위 발판 · `data/maps/gnomon.json:1362`
 
@@ -420,6 +420,9 @@
 | 대화 | [last_bell](../04_Dialogue_Database/last_bell.md) | 이어지는 장면(깃발이 켜지면 자동):  · 우선순위 10 — (`act3_vesperon_fell` 또는 `act3_vesperon_yielded` 또는 `act3_sided_with_vesperon` 또는 `act3_claimed_seat`) |
 | 대화 | [sayra_last](../04_Dialogue_Database/sayra_last.md) | 이어지는 장면(깃발이 켜지면 자동):  · 우선순위 20 — `act3_claimed_seat` 그리고 `sayra_took_oath` 그리고 [동행: sayra] |
 | 대화 | [spare_anchor](../04_Dialogue_Database/spare_anchor.md) | 구역 진입:  구역 「닻의 방」(`anchor_chamber`) — 꺼짐(`anchors_given`) 그리고 꺼짐(`anchors_left`) |
+| 대화 | [st_gnomon_brother_a](../04_Dialogue_Database/st_gnomon_brother_a.md) | 의 저녁의 수사에게 말 걸기(칸 144,9) — `bruna_voice_embraced` |
+| 대화 | [st_gnomon_brother_b](../04_Dialogue_Database/st_gnomon_brother_b.md) | 의 저녁의 수사에게 말 걸기(칸 150,9) — `bruna_voice_embraced` |
+| 대화 | [st_gnomon_brother_c](../04_Dialogue_Database/st_gnomon_brother_c.md) | 의 저녁의 수사에게 말 걸기(칸 152,10) — `bruna_voice_embraced` |
 | 대화 | [vesperon_last](../04_Dialogue_Database/vesperon_last.md) | 의 베스페론에게 말 걸기(칸 183,43); 구역 진입:  구역 「gnomon_top」(`gnomon_top`) · 필요한 인물 `vesperon` · 조건이 맞는 동안 되풀이 — 꺼짐(`vesperon_fight`) 그리고 꺼짐(`act3_vesperon_fell`) 그리고 꺼짐(`act3_vesperon_yielded`) 그리고 꺼짐(`act3_sided_with_vesperon`) 그리고 꺼짐(`act3_claimed_seat`) |
 | 컷신 | [gnomon_anchors](../06_Event_Database/cutscenes.md#gnomon_anchors) | {"zone": "anchor_chamber"} |
 | 컷신 | [gnomon_arrive](../06_Event_Database/cutscenes.md#gnomon_arrive) | {"arrive": true} — 꺼짐(`gnomon_climbed`) |
@@ -448,35 +451,52 @@
 |---|---|
 | [걸어 다니는 성채](../07_Item_and_Equipment_Database/magic_armor.md#walking_bastion) | 이름 있는 전리품 — 왕의 시종 골렘 `king_golem` — 조건: 꺼짐(`kings_order`) |
 | [곤봉](../07_Item_and_Equipment_Database/basic_weapons_armor.md#club) | 품·시체 — 마렌 `maren` — 조건: 꺼짐(`maren_freed`) |
+| [굳은 꽃잎](../07_Item_and_Equipment_Database/item_material.md#amber_petal) | 시체 — 궁정 마법사 2명(총 ×4)<br>품·시체 — 마렌 `maren` — 조건: 꺼짐(`maren_freed`) |
 | [궁극 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_supreme_healing) | 물체·상자 `king_chest`(잠김 DC 20) |
-| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `guard_crate` ×70<br>물체·상자 `gal_crate` ×90<br>물체·상자 `king_chest`(잠김 DC 20) ×260<br>물체·상자 `cellar_crate` ×48<br>품·시체 — 저녁의 수사 3명(총 ×33)<br>시체 — 궁정 마법사 3명(총 ×19)<br>품·시체 — 마렌 `maren` ×7 — 조건: 꺼짐(`maren_freed`)<br>증원 시체 — 사제(조우 `gn_chapel`) ×8<br>증원 시체 — 궁정 마법사(조우 `gn_floor2`) ×7 |
+| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `guard_crate` ×70<br>물체·상자 `gal_crate` ×90<br>물체·상자 `king_chest`(잠김 DC 20) ×260<br>물체·상자 `cellar_crate` ×48<br>품·시체 — 저녁의 수사 3명(총 ×33)<br>시체 — 궁정 마법사 3명(총 ×54)<br>품·시체 — 마렌 `maren` ×7 — 조건: 꺼짐(`maren_freed`)<br>증원 시체 — 사제(조우 `gn_chapel`) ×13<br>증원 시체 — 궁정 마법사(조우 `gn_floor2`) ×25 |
 | [기도 패](../07_Item_and_Equipment_Database/item_material.md#prayer_tag) | 증원 시체 — 사제(조우 `gn_chapel`) |
 | [깜박이는 반지](../07_Item_and_Equipment_Database/magic_accessories.md#flickering_ring) | 이름 있는 전리품 — 궁정 마법사 `court_mage_0` |
 | [대검](../07_Item_and_Equipment_Database/basic_weapons_armor.md#greatsword) | 시체 — 이렌 콜 `iren_foe` — 조건: `iren_fought_last` |
-| [마법사의 잉크](../07_Item_and_Equipment_Database/item_material.md#star_ink) | 시체 — 궁정 마법사 `court_mage_2` |
+| [독샘](../07_Item_and_Equipment_Database/item_material.md#venom_gland) | 시체 — 궁정 마법사 `court_mage_1` ×2<br>증원 시체 — 사제(조우 `gn_chapel`) |
+| [돼지 머리](../07_Item_and_Equipment_Database/item_food.md#pigs_head) | 시체 — 궁정 마법사 `court_mage_0` |
+| [마른 잉크병](../07_Item_and_Equipment_Database/item_misc.md#ink_pot) | 시체 — 궁정 마법사 `court_mage_1` |
+| [마법사의 잉크](../07_Item_and_Equipment_Database/item_material.md#star_ink) | 시체 — 궁정 마법사 `court_mage_1` |
 | [맹세지기 반지](../07_Item_and_Equipment_Database/magic_accessories.md#vowkeeper_ring) | 이름 있는 전리품 — 저녁의 수사 `chapel_brother_0` — 조건: `bruna_voice_embraced` |
 | [메이스](../07_Item_and_Equipment_Database/basic_weapons_armor.md#mace) | 품·시체 — 저녁의 수사 3명(총 ×3)<br>증원 시체 — 사제(조우 `gn_chapel`) |
 | [무지개 대지팡이](../07_Item_and_Equipment_Database/magic_weapons.md#prismatic_archstaff) | 정해진 상자 `king_chest` |
 | [보급 꾸러미](../07_Item_and_Equipment_Database/item_food.md#supply_pack) | 물체·상자 `cellar_crate` |
-| [부장 은화](../07_Item_and_Equipment_Database/item_material.md#grave_silver) | 시체 — 호박 망령 `hall_wraith_1` ×2 |
+| [부러진 칼날](../07_Item_and_Equipment_Database/item_misc.md#broken_blade) | 시체 — 이렌 콜 `iren_foe` — 조건: `iren_fought_last` |
+| [부장 은화](../07_Item_and_Equipment_Database/item_material.md#grave_silver) | 시체 — 호박 망령 3명(총 ×3)<br>증원 시체 — 호박 망령(조우 `gn_floor1`) 2명(총 ×4)<br>증원 시체 — 깊은 그림자(조우 `gn_floor1`) ×2 |
 | [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) | 물체·상자 `cellar_crate` ×2 |
 | [새벽 피 철퇴](../07_Item_and_Equipment_Database/magic_weapons.md#dawnblood_mace) | 정해진 상자 `chapel_crate` |
+| [섬 진판델](../07_Item_and_Equipment_Database/item_food.md#island_zinfandel) | 품·시체 — 마렌 `maren` — 조건: 꺼짐(`maren_freed`) |
 | [성수](../07_Item_and_Equipment_Database/item_gear.md#holy_water) | 물체·상자 `chapel_crate` ×2<br>품·시체 — 저녁의 수사 3명(총 ×3) |
 | [소검](../07_Item_and_Equipment_Database/basic_weapons_armor.md#shortsword) | 시체 — 사이라 벨 `sayra_foe` — 조건: `sayra_fought_last` |
-| [수의 조각](../07_Item_and_Equipment_Database/item_material.md#shroud_scrap) | 시체 — 호박 망령 3명(총 ×3)<br>시체 — 베스페론 `vesperon`<br>증원 시체 — 깊은 그림자(조우 `gn_floor1`) |
+| [쇳조각](../07_Item_and_Equipment_Database/item_misc.md#iron_scrap) | 시체 — 사이라 벨 `sayra_foe` — 조건: `sayra_fought_last` |
+| [수의 조각](../07_Item_and_Equipment_Database/item_material.md#shroud_scrap) | 시체 — 호박 망령 3명(총 ×3)<br>시체 — 베스페론 `vesperon` |
 | [숨 돌려주는 손](../07_Item_and_Equipment_Database/magic_accessories.md#hands_of_returning_breath) | 정해진 상자 `gal_crate` |
+| [숫돌](../07_Item_and_Equipment_Database/item_misc.md#whetstone) | 증원 시체 — 사제(조우 `gn_chapel`) |
 | [아다만틴 부목 갑옷](../07_Item_and_Equipment_Database/magic_armor.md#adamantine_splint_mail) | 정해진 상자 `guard_crate` |
 | [어둠 조각](../07_Item_and_Equipment_Database/item_material.md#dusk_shard) | 시체 — 호박 망령 2명(총 ×2) |
 | [여러 표적 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_many_targets) | 물체·상자 `guard_crate` ×3 |
 | [영웅의 영약](../07_Item_and_Equipment_Database/item_potion.md#elixir_of_heroism) | 물체·상자 `king_chest`(잠김 DC 20) |
 | [장궁](../07_Item_and_Equipment_Database/basic_weapons_armor.md#longbow) | 시체 — 사이라 벨 `sayra_foe` — 조건: `sayra_fought_last` |
 | [저녁 향](../07_Item_and_Equipment_Database/item_material.md#evening_incense) | 증원 시체 — 사제(조우 `gn_chapel`) |
-| [주문 두루마리: 마력탄](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_magic_missile) | 시체 — 궁정 마법사 `court_mage_2` |
+| [주문 두루마리: 가시 세례](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_thorn_volley) | 시체 — 궁정 마법사 `court_mage_0` |
+| [주문 두루마리: 그늘의 손아귀](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_umbral_grasp) | 시체 — 궁정 마법사 `court_mage_1` |
+| [주문 두루마리: 방패](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_shield) | 시체 — 궁정 마법사 2명(총 ×2) |
 | [주문 두루마리: 상급 회복](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_greater_restoration) | 물체·상자 `king_chest`(잠김 DC 20) |
-| [주문서 낱장](../07_Item_and_Equipment_Database/item_material.md#loose_pages) | 시체 — 궁정 마법사 `court_mage_0` |
+| [주문 두루마리: 원소 무기화](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_elemental_edge) | 증원 시체 — 궁정 마법사(조우 `gn_floor2`) |
+| [주문 두루마리: 전염병](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_contagion) | 증원 시체 — 궁정 마법사(조우 `gn_floor2`) |
+| [주문 두루마리: 휘감기](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_entangle) | 증원 시체 — 궁정 마법사(조우 `gn_floor2`) |
+| [주문서 낱장](../07_Item_and_Equipment_Database/item_material.md#loose_pages) | 시체 — 궁정 마법사 `court_mage_0`<br>증원 시체 — 궁정 마법사(조우 `gn_floor2`) |
+| [청포도](../07_Item_and_Equipment_Database/item_food.md#green_grapes) | 품·시체 — 저녁의 수사 `chapel_brother_0` — 조건: `bruna_voice_embraced` |
 | [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) | 물체·상자 `guard_crate` ×2<br>물체·상자 `gal_crate`<br>물체·상자 `chapel_crate` ×2 |
 | [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) | 품·시체 — 저녁의 수사 2명(총 ×2) |
-| [해시계 조각](../07_Item_and_Equipment_Database/item_material.md#sundial_splinter) | 시체 — 호박 망령 `hall_wraith_3`<br>시체 — 베스페론 `vesperon`<br>증원 시체 — 궁정 마법사(조우 `gn_floor2`) |
+| [태엽 부스러기](../07_Item_and_Equipment_Database/item_material.md#clear_spring) | 증원 시체 — 궁정 마법사(조우 `gn_floor2`) ×2 |
+| [해시계 조각](../07_Item_and_Equipment_Database/item_material.md#sundial_splinter) | 시체 — 궁정 마법사 `court_mage_2`<br>시체 — 호박 망령 `hall_wraith_3`<br>시체 — 베스페론 `vesperon` |
+| [향 몇 자루](../07_Item_and_Equipment_Database/item_misc.md#incense_stick) | 시체 — 호박 망령 `hall_wraith_1`<br>시체 — 저녁의 대사제 브루나 `high_priest_bruna` — 조건: `bruna_voice_embraced`<br>증원 시체 — 호박 망령(조우 `gn_floor1`) |
+| [횃불 밑동](../07_Item_and_Equipment_Database/item_misc.md#torch_stub) | 품·시체 — 마렌 `maren` — 조건: 꺼짐(`maren_freed`) |
 
 ## 지나가며 들리는 말
 

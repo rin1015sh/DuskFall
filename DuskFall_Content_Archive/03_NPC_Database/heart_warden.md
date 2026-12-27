@@ -25,7 +25,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [별배 무덤](../02_World_and_Maps/starwreck.md) | 별심장 방 > 별배 | 41,18 | `heart_warden` | 적 | 항상 | [sw_warden](../04_Dialogue_Database/sw_warden.md) | `data/maps/starwreck.json:130` |
+| [별배 무덤](../02_World_and_Maps/starwreck.md) | 별심장 방 > 별배 | 41,18 | `heart_warden` | 적 | 항상 | [sw_warden](../04_Dialogue_Database/sw_warden.md) | `data/maps/starwreck.json:131` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/copper_golem.webp`
 

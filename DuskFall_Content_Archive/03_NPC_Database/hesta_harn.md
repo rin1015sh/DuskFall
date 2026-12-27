@@ -18,7 +18,7 @@
 
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 
-- · 헤스타·다리야·유스·시에나·유니(해요체 젊은이) · 헤스타 = 화가 나 있음, 다리야 = 갚을 목록, 유스 = 느려서 단어가 빠짐, 시에나 = 노래 박자, 유니 = 배운 말 흉내 · `docs/story/VOICE_GUIDE.md:351`
+- · 헤스타·다리야·유스·시에나·유니(해요체 젊은이) · 헤스타 = 화가 나 있음, 다리야 = 갚을 목록, 유스 = 느려서 단어가 빠짐, 시에나 = 노래 박자, 유니 = 배운 말 흉내 · `docs/story/VOICE_GUIDE.md:356`
 
 **놓인 자리와 등장 조건**
 
@@ -59,7 +59,7 @@
 | [home](../04_Dialogue_Database/nh_hesta.md#node-home) | 시작 | 욜과 헤스타가 한 뼘쯤 사이를 두고 나란히 앉아 있습니다. 헤스타가 욜의 손을 끌어다 제 무릎에 올리는데, 하필 표식이 있는 쪽입니다. 「[smile]이거 가져가요. 이이 주려고 지었는데, 발이 퉁퉁 부어서 안 들어가요. 맨발로 좀 걸어 보라죠.[/smile]」 | — |
 | [ash](../04_Dialogue_Database/nh_hesta.md#node-ash) | 시작 | 헤스타는 당신의 얼굴부터 살핍니다. 아직 아무것도 묻지 않았는데, 손에 든 샌들을 먼저 내려놓습니다. 「…[tremble]산 너머로 갔어요?[/tremble]」 | `lie`, `seen`, `truth` |
 | [truth](../04_Dialogue_Database/nh_hesta.md#node-truth) | `ash` 1번; `seen` 1번 | 헤스타는 대답하지 않고, 끈 없는 샌들에 끈을 꿰기 시작합니다. 너무 세게 당기는 바람에 한 가닥이 끊어지고, 그러면 또 처음부터 다시 뀁니다. 다 꿴 샌들은 앞코를 아래로 돌려 계단 끝에 놓아둡니다. 「[sad]…[tremble]내려오는 길은 알아야 할 거 아니에요.[/tremble][/sad]」 | — |
-| [seen](../04_Dialogue_Database/nh_hesta.md#node-seen) | `ash` 2번 실패 | 헤스타가 샌들을 내려놓습니다. 당신 얼굴에서 벌써 다 읽은 모양입니다. 「[stern]그 얼굴로 동쪽이래. 봐주지 마요. 다들 나만 보면 봐줘요. [slow]진짜를 말해요.[/slow] 들을 테니까.[/stern]」 | `truth` |
+| [seen](../04_Dialogue_Database/nh_hesta.md#node-seen) | `ash` 2번 실패 | 헤스타가 샌들을 내려놓습니다. 「[stern]그 얼굴로 동쪽이래. 봐주지 마요. 다들 나만 보면 봐줘요. [slow]진짜를 말해요.[/slow] 들을 테니까.[/stern]」 | `truth` |
 | [lie](../04_Dialogue_Database/nh_hesta.md#node-lie) | `ash` 2번 성공 | 「[sad]동쪽. …동쪽.[/sad]」 헤스타가 그 말을 몇 번 입에 굴려 보더니 웃습니다. 「[smile]말도 없이. 만나면 가만 안 둬.[/smile]」 헤스타는 그날로 짐을 싸서 샌들 두 켤레를 들고 동쪽 길로 떠납니다. 처마 사람들은 아무 말 없이 빵 굽는 연기만 쳐다봅니다. | — |
 | [after](../04_Dialogue_Database/nh_hesta.md#node-after) | 시작 | 헤스타가 고개를 들고 계단 쪽을 봅니다. 「계단이 조용하네요. 이제 신발 치워도 되겠어요.」 | — |
 | [after_truth](../04_Dialogue_Database/nh_hesta.md#node-after_truth) | 시작 | 계단 끝에 샌들 한 켤레가 놓여 있습니다. 날마다 헤스타가 털어 주는지, 먼지 하나 앉지 않았습니다. | — |

@@ -62,7 +62,7 @@ flowchart TD
 
 **(맵 방문 `calledan` 그리고 `seventh_anchor_kept`)**
 
-- 대화 [seventh_anchor/kept](../04_Dialogue_Database/seventh_anchor.md#node-kept) 「아직은 못 끊어요. 더 버텨 줘요.」 · `data/dialogues/seventh_anchor.json:117`
+- 대화 [seventh_anchor/kept](../04_Dialogue_Database/seventh_anchor.md#node-kept) 「아직은 못 끊어요. 더 버텨 줘요.」 · `data/dialogues/seventh_anchor.json:118`
 
 ## 단계와 풀이 길
 
@@ -74,7 +74,7 @@ flowchart TD
 
 조건: 깃발 `knows_teven_why`
 
-- 대화 [first_anchor/why](../04_Dialogue_Database/first_anchor.md#node-why) 「장의사는 아니에요. 왜 이 자리에 자원했어요?」 → [`knows_teven_why`](../10_World_State_and_Flags/flags_klmn.md#knows_teven_why) · `data/dialogues/first_anchor.json:50`
+- 대화 [first_anchor/why](../04_Dialogue_Database/first_anchor.md#node-why) 「장의사는 아니에요. 왜 이 자리에 자원했어요?」 → [`knows_teven_why`](../10_World_State_and_Flags/flags_klmn.md#knows_teven_why) · `data/dialogues/first_anchor.json:51`
 - 시뮬레이션에서 켜짐: x_rite
 
 ### cut — 완료
@@ -85,7 +85,7 @@ flowchart TD
 
 조건: 깃발 `first_anchor_cut`
 
-- 대화 [first_anchor/cut](../04_Dialogue_Database/first_anchor.md#node-cut) 「비슷해요. 당신을 끊으러 왔어요.」 → [`first_anchor_cut`](../10_World_State_and_Flags/flags_def.md#first_anchor_cut) · `data/dialogues/first_anchor.json:72`
+- 대화 [first_anchor/cut](../04_Dialogue_Database/first_anchor.md#node-cut) 「비슷해요. 당신을 끊으러 왔어요.」 → [`first_anchor_cut`](../10_World_State_and_Flags/flags_def.md#first_anchor_cut) · `data/dialogues/first_anchor.json:73`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +500(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: x_rite
 
@@ -97,7 +97,7 @@ flowchart TD
 
 조건: 깃발 `first_anchor_kept`
 
-- 대화 [first_anchor/keep](../04_Dialogue_Database/first_anchor.md#node-keep) 「줄자는 다음에요. 조금만 더 붙들고 계세요.」 → [`first_anchor_kept`](../10_World_State_and_Flags/flags_def.md#first_anchor_kept) · `data/dialogues/first_anchor.json:90`
+- 대화 [first_anchor/keep](../04_Dialogue_Database/first_anchor.md#node-keep) 「줄자는 다음에요. 조금만 더 붙들고 계세요.」 → [`first_anchor_kept`](../10_World_State_and_Flags/flags_def.md#first_anchor_kept) · `data/dialogues/first_anchor.json:91`
 
 ### end_teven_dead — 완료
 
@@ -107,7 +107,7 @@ flowchart TD
 
 조건: 깃발 `dead_teven`
 
-- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [테반 루크](../03_NPC_Database/teven.md)(`teven`) (조건 꺼짐(`first_anchor_cut`) 그리고 꺼짐(`seventh_anchor_cut`); `teven` 죽음) → [`dead_teven`](../10_World_State_and_Flags/flags_def.md#dead_teven) · `data/maps/calledan.json:810`
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [테반 루크](../03_NPC_Database/teven.md)(`teven`) (조건 꺼짐(`first_anchor_cut`) 그리고 꺼짐(`seventh_anchor_cut`); `teven` 죽음) → [`dead_teven`](../10_World_State_and_Flags/flags_def.md#dead_teven) · `data/maps/calledan.json:1110`
 
 ## 닫히는 조건
 
@@ -126,6 +126,7 @@ flowchart TD
 
 **`first_anchor_cut`** (단계 cut)
 
+- 대화 [night_anchor](../04_Dialogue_Database/night_anchor.md) — 긴 휴식 장면 조건
 - 대화 [vesperon_last/q1](../04_Dialogue_Database/vesperon_last.md#node-q1) 선택지 2 — 선택지 조건
 - [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [테반 루크](../03_NPC_Database/teven.md)(`teven`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `teven_beam` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)

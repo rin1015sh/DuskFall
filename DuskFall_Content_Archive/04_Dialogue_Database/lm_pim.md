@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)에게 말 걸기(칸 40,32) | `db_pim_leaves` 그리고 꺼짐(`dead_pim`) | `data/maps/lent_market.json:95` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)에게 말 걸기(칸 40,32) | `db_pim_leaves` 그리고 꺼짐(`dead_pim`) | `data/maps/lent_market.json:341` |
 
 ## 시작 노드
 

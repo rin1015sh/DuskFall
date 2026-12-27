@@ -76,15 +76,15 @@
 
 ### 캠프
 
-- [camp_isern_act1](../../04_Dialogue_Database/camp_isern_act1.md): 2번 「누구한테 쓰는 편지예요?」 → 1번 「…」 → 4번 「엘프는 잠을 안 잔다던데, 밤새 뭐 해요?」 → 1번 「…」 → 5번 「방해했네요. 마저 써요.」 ⇒ `isern_told_maren`
-- [camp_torvan_act1](../../04_Dialogue_Database/camp_torvan_act1.md): 2번 「그 나무 말, 누구 거예요?」 → 1번 「(나무 말을 돌려준다)」 → 6번 「무슨 생각을 그렇게 해요? 칼 다 닳겠네.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_told_rine`
+- [camp_isern_act1](../../04_Dialogue_Database/camp_isern_act1.md): 3번 「누구한테 쓰는 편지예요?」 → 1번 「…」 → 5번 「엘프는 잠을 안 잔다던데, 밤새 뭐 해요?」 → 1번 「…」 → 6번 「방해했네요. 마저 써요.」 ⇒ `isern_told_maren`
+- [camp_torvan_act1](../../04_Dialogue_Database/camp_torvan_act1.md): 3번 「그 나무 말, 누구 거예요?」 → 1번 「(나무 말을 돌려준다)」 → 7번 「무슨 생각을 그렇게 해요? 칼 다 닳겠네.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_told_rine`
 - [dream_garden_1](../../04_Dialogue_Database/dream_garden_1.md): 3번 「내 손에 이거, 당신이 한 거예요?」 → 2번 「(손을 뺀다) 내 것도 아닌 힘은 됐어요.」 ⇒ `dream1_seen`, `mark_refused_1`
-- [camp_isern_act1](../../04_Dialogue_Database/camp_isern_act1.md): 2번 「누구한테 쓰는 편지예요?」 → 1번 「…」 → 4번 「엘프는 잠을 안 잔다던데, 밤새 뭐 해요?」 → 1번 「…」 → 5번 「방해했네요. 마저 써요.」 ⇒ `isern_told_maren`
-- [camp_torvan_act1](../../04_Dialogue_Database/camp_torvan_act1.md): 2번 「그 나무 말, 누구 거예요?」 → 1번 「(나무 말을 돌려준다)」 → 6번 「무슨 생각을 그렇게 해요? 칼 다 닳겠네.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_told_rine`
-- [camp_isern_act1](../../04_Dialogue_Database/camp_isern_act1.md): 2번 「누구한테 쓰는 편지예요?」 → 1번 「…」 → 4번 「엘프는 잠을 안 잔다던데, 밤새 뭐 해요?」 → 1번 「…」 → 5번 「방해했네요. 마저 써요.」 ⇒ `isern_told_maren`
-- [camp_torvan_act1](../../04_Dialogue_Database/camp_torvan_act1.md): 2번 「그 나무 말, 누구 거예요?」 → 1번 「(나무 말을 돌려준다)」 → 6번 「무슨 생각을 그렇게 해요? 칼 다 닳겠네.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_told_rine`
-- [camp_isern_act1](../../04_Dialogue_Database/camp_isern_act1.md): 2번 「누구한테 쓰는 편지예요?」 → 1번 「…」 → 4번 「엘프는 잠을 안 잔다던데, 밤새 뭐 해요?」 → 1번 「…」 → 5번 「방해했네요. 마저 써요.」 ⇒ `isern_told_maren`
-- [camp_torvan_act1](../../04_Dialogue_Database/camp_torvan_act1.md): 2번 「그 나무 말, 누구 거예요?」 → 1번 「(나무 말을 돌려준다)」 → 6번 「무슨 생각을 그렇게 해요? 칼 다 닳겠네.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_told_rine`
+- [camp_isern_act1](../../04_Dialogue_Database/camp_isern_act1.md): 3번 「누구한테 쓰는 편지예요?」 → 1번 「…」 → 5번 「엘프는 잠을 안 잔다던데, 밤새 뭐 해요?」 → 1번 「…」 → 6번 「방해했네요. 마저 써요.」 ⇒ `isern_told_maren`
+- [camp_torvan_act1](../../04_Dialogue_Database/camp_torvan_act1.md): 3번 「그 나무 말, 누구 거예요?」 → 1번 「(나무 말을 돌려준다)」 → 7번 「무슨 생각을 그렇게 해요? 칼 다 닳겠네.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_told_rine`
+- [camp_isern_act1](../../04_Dialogue_Database/camp_isern_act1.md): 3번 「누구한테 쓰는 편지예요?」 → 1번 「…」 → 5번 「엘프는 잠을 안 잔다던데, 밤새 뭐 해요?」 → 1번 「…」 → 6번 「방해했네요. 마저 써요.」 ⇒ `isern_told_maren`
+- [camp_torvan_act1](../../04_Dialogue_Database/camp_torvan_act1.md): 3번 「그 나무 말, 누구 거예요?」 → 1번 「(나무 말을 돌려준다)」 → 7번 「무슨 생각을 그렇게 해요? 칼 다 닳겠네.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_told_rine`
+- [camp_isern_act1](../../04_Dialogue_Database/camp_isern_act1.md): 3번 「누구한테 쓰는 편지예요?」 → 1번 「…」 → 5번 「엘프는 잠을 안 잔다던데, 밤새 뭐 해요?」 → 1번 「…」 → 6번 「방해했네요. 마저 써요.」 ⇒ `isern_told_maren`
+- [camp_torvan_act1](../../04_Dialogue_Database/camp_torvan_act1.md): 3번 「그 나무 말, 누구 거예요?」 → 1번 「(나무 말을 돌려준다)」 → 7번 「무슨 생각을 그렇게 해요? 칼 다 닳겠네.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_told_rine`
 
 ### 언덕길
 
@@ -97,14 +97,14 @@
 
 ### 캠프
 
-- [camp_isern_act1](../../04_Dialogue_Database/camp_isern_act1.md): 1번 「불탄 마차에서 계산서가 나왔어요. 서명이 I. M.이던데요.」 → 3번 「그럼 다른 I. M.이겠네요. 넘어가요.」 → 1번 「…」 → 2번 「누구한테 쓰는 편지예요?」 → 1번 「…」 → 4번 「엘프는 잠을 안 잔다던데, 밤새 뭐 해요?」 → 1번 「…」 → 1번 「불탄 마차에서 계산서가 나왔어요. 서명이 I. M.이던데요.」 → 1번 「베스페론 이름이 나왔을 때 펜을 떨어뜨렸죠. 그리고 이 필체…」 ⇒ `isern_pressed`, `isern_spared_doubt`, `isern_told_maren`
-- [camp_torvan_act1](../../04_Dialogue_Database/camp_torvan_act1.md): 2번 「그 나무 말, 누구 거예요?」 → 1번 「(나무 말을 돌려준다)」 → 4번 「베스페론이라는 이름, 알아요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「무슨 생각을 그렇게 해요? 칼 다 닳겠네.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_told_rine`
-- [camp_isern_act1](../../04_Dialogue_Database/camp_isern_act1.md): 1번 「불탄 마차에서 계산서가 나왔어요. 서명이 I. M.이던데요.」 → 3번 「그럼 다른 I. M.이겠네요. 넘어가요.」 → 1번 「…」 → 2번 「누구한테 쓰는 편지예요?」 → 1번 「…」 → 4번 「엘프는 잠을 안 잔다던데, 밤새 뭐 해요?」 → 1번 「…」 → 5번 「방해했네요. 마저 써요.」 ⇒ `isern_spared_doubt`, `isern_told_maren`
-- [camp_torvan_act1](../../04_Dialogue_Database/camp_torvan_act1.md): 2번 「그 나무 말, 누구 거예요?」 → 1번 「(나무 말을 돌려준다)」 → 4번 「베스페론이라는 이름, 알아요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「무슨 생각을 그렇게 해요? 칼 다 닳겠네.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_told_rine`
-- [camp_isern_act1](../../04_Dialogue_Database/camp_isern_act1.md): 1번 「불탄 마차에서 계산서가 나왔어요. 서명이 I. M.이던데요.」 → 3번 「그럼 다른 I. M.이겠네요. 넘어가요.」 → 1번 「…」 → 2번 「누구한테 쓰는 편지예요?」 → 1번 「…」 → 4번 「엘프는 잠을 안 잔다던데, 밤새 뭐 해요?」 → 1번 「…」 → 5번 「방해했네요. 마저 써요.」 ⇒ `isern_spared_doubt`, `isern_told_maren`
-- [camp_torvan_act1](../../04_Dialogue_Database/camp_torvan_act1.md): 2번 「그 나무 말, 누구 거예요?」 → 1번 「(나무 말을 돌려준다)」 → 4번 「베스페론이라는 이름, 알아요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「무슨 생각을 그렇게 해요? 칼 다 닳겠네.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_told_rine`
-- [camp_isern_act1](../../04_Dialogue_Database/camp_isern_act1.md): 1번 「불탄 마차에서 계산서가 나왔어요. 서명이 I. M.이던데요.」 → 3번 「그럼 다른 I. M.이겠네요. 넘어가요.」 → 1번 「…」 → 2번 「누구한테 쓰는 편지예요?」 → 1번 「…」 → 4번 「엘프는 잠을 안 잔다던데, 밤새 뭐 해요?」 → 1번 「…」 → 5번 「방해했네요. 마저 써요.」 ⇒ `isern_spared_doubt`, `isern_told_maren`
-- [camp_torvan_act1](../../04_Dialogue_Database/camp_torvan_act1.md): 2번 「그 나무 말, 누구 거예요?」 → 1번 「(나무 말을 돌려준다)」 → 4번 「베스페론이라는 이름, 알아요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「무슨 생각을 그렇게 해요? 칼 다 닳겠네.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_told_rine`
+- [camp_isern_act1](../../04_Dialogue_Database/camp_isern_act1.md): 2번 「불탄 마차에서 계산서가 나왔어요. 서명이 I. M.이던데요.」 → 3번 「그럼 다른 I. M.이겠네요. 넘어가요.」 → 1번 「…」 → 3번 「누구한테 쓰는 편지예요?」 → 1번 「…」 → 5번 「엘프는 잠을 안 잔다던데, 밤새 뭐 해요?」 → 1번 「…」 → 2번 「불탄 마차에서 계산서가 나왔어요. 서명이 I. M.이던데요.」 → 1번 「베스페론 이름이 나왔을 때 펜을 떨어뜨렸죠. 그리고 이 필체…」 ⇒ `isern_pressed`, `isern_spared_doubt`, `isern_told_maren`
+- [camp_torvan_act1](../../04_Dialogue_Database/camp_torvan_act1.md): 3번 「그 나무 말, 누구 거예요?」 → 1번 「(나무 말을 돌려준다)」 → 5번 「베스페론이라는 이름, 알아요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「무슨 생각을 그렇게 해요? 칼 다 닳겠네.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_told_rine`
+- [camp_isern_act1](../../04_Dialogue_Database/camp_isern_act1.md): 2번 「불탄 마차에서 계산서가 나왔어요. 서명이 I. M.이던데요.」 → 3번 「그럼 다른 I. M.이겠네요. 넘어가요.」 → 1번 「…」 → 3번 「누구한테 쓰는 편지예요?」 → 1번 「…」 → 5번 「엘프는 잠을 안 잔다던데, 밤새 뭐 해요?」 → 1번 「…」 → 6번 「방해했네요. 마저 써요.」 ⇒ `isern_spared_doubt`, `isern_told_maren`
+- [camp_torvan_act1](../../04_Dialogue_Database/camp_torvan_act1.md): 3번 「그 나무 말, 누구 거예요?」 → 1번 「(나무 말을 돌려준다)」 → 5번 「베스페론이라는 이름, 알아요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「무슨 생각을 그렇게 해요? 칼 다 닳겠네.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_told_rine`
+- [camp_isern_act1](../../04_Dialogue_Database/camp_isern_act1.md): 2번 「불탄 마차에서 계산서가 나왔어요. 서명이 I. M.이던데요.」 → 3번 「그럼 다른 I. M.이겠네요. 넘어가요.」 → 1번 「…」 → 3번 「누구한테 쓰는 편지예요?」 → 1번 「…」 → 5번 「엘프는 잠을 안 잔다던데, 밤새 뭐 해요?」 → 1번 「…」 → 6번 「방해했네요. 마저 써요.」 ⇒ `isern_spared_doubt`, `isern_told_maren`
+- [camp_torvan_act1](../../04_Dialogue_Database/camp_torvan_act1.md): 3번 「그 나무 말, 누구 거예요?」 → 1번 「(나무 말을 돌려준다)」 → 5번 「베스페론이라는 이름, 알아요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「무슨 생각을 그렇게 해요? 칼 다 닳겠네.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_told_rine`
+- [camp_isern_act1](../../04_Dialogue_Database/camp_isern_act1.md): 2번 「불탄 마차에서 계산서가 나왔어요. 서명이 I. M.이던데요.」 → 3번 「그럼 다른 I. M.이겠네요. 넘어가요.」 → 1번 「…」 → 3번 「누구한테 쓰는 편지예요?」 → 1번 「…」 → 5번 「엘프는 잠을 안 잔다던데, 밤새 뭐 해요?」 → 1번 「…」 → 6번 「방해했네요. 마저 써요.」 ⇒ `isern_spared_doubt`, `isern_told_maren`
+- [camp_torvan_act1](../../04_Dialogue_Database/camp_torvan_act1.md): 3번 「그 나무 말, 누구 거예요?」 → 1번 「(나무 말을 돌려준다)」 → 5번 「베스페론이라는 이름, 알아요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「무슨 생각을 그렇게 해요? 칼 다 닳겠네.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_told_rine`
 
 ### 바르탄 영지
 
@@ -125,31 +125,31 @@
 
 ### 캠프
 
-- [camp_isern_act1](../../04_Dialogue_Database/camp_isern_act1.md): 1번 「불탄 마차에서 계산서가 나왔어요. 서명이 I. M.이던데요.」 → 3번 「그럼 다른 I. M.이겠네요. 넘어가요.」 → 1번 「…」 → 2번 「누구한테 쓰는 편지예요?」 → 1번 「…」 → 4번 「엘프는 잠을 안 잔다던데, 밤새 뭐 해요?」 → 1번 「…」 → 5번 「방해했네요. 마저 써요.」 ⇒ `isern_spared_doubt`, `isern_told_maren`
-- [camp_torvan_act1](../../04_Dialogue_Database/camp_torvan_act1.md): 2번 「그 나무 말, 누구 거예요?」 → 1번 「(나무 말을 돌려준다)」 → 4번 「베스페론이라는 이름, 알아요?」 → 1번 「(다른 걸 묻는다)」 → 5번 「오늘 그 줄에 묶인 사람들. 괜찮아요, 당신은?」 → 1번 「(다른 걸 묻는다)」 → 6번 「무슨 생각을 그렇게 해요? 칼 다 닳겠네.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_told_rine`, `torvan_trusts_party`
-- [camp_bruna_act1](../../04_Dialogue_Database/camp_bruna_act1.md): 4번 「부르지 말라고 해서 미안해요. 힘들었죠?」 → 1번 「욕은 하셔도 돼요.」 → 5번 「올루네는 어떤 신이에요?」 → 1번 「그래서 신고 자는군요.」 → 6번 「사제 말고, 하고 싶은 거 있어요?」 → 1번 「쓴 걸로 한 잔 예약할게요.」 → 7번 「종은 왜 안 울려요?」 → 1번 「칠 날이 오겠죠.」 → 8번 「잘 자요.」 ⇒ `bruna_told_brewery`
-- [camp_tis_act1](../../04_Dialogue_Database/camp_tis_act1.md): 1번 「목소리 흉내, 언제부터 했어?」 → 1번 「(동전이 다시 구를 때까지 기다린다)」 → 4번 「협박한 거, 미안해.」 → 1번 「(다른 걸 묻는다)」 → 7번 「점쟁이님, 내일 날씨는요?」 → 1번 「(다른 걸 묻는다)」 → 8번 「그만 자자.」 ⇒ `tis_told_father`
-- [camp_leonic_act1](../../04_Dialogue_Database/camp_leonic_act1.md): 3번 「장부에 이런 줄이 있었어요. '레오닉에게는 말하지 말 것.'」 → 1번 「…」 → 4번 「모자 안 더워요?」 → 1번 「…」 → 5번 「쉬어요.」 ⇒ `leonic_pact_mentioned`
+- [camp_isern_act1](../../04_Dialogue_Database/camp_isern_act1.md): 2번 「불탄 마차에서 계산서가 나왔어요. 서명이 I. M.이던데요.」 → 3번 「그럼 다른 I. M.이겠네요. 넘어가요.」 → 1번 「…」 → 3번 「누구한테 쓰는 편지예요?」 → 1번 「…」 → 5번 「엘프는 잠을 안 잔다던데, 밤새 뭐 해요?」 → 1번 「…」 → 6번 「방해했네요. 마저 써요.」 ⇒ `isern_spared_doubt`, `isern_told_maren`
+- [camp_torvan_act1](../../04_Dialogue_Database/camp_torvan_act1.md): 3번 「그 나무 말, 누구 거예요?」 → 1번 「(나무 말을 돌려준다)」 → 5번 「베스페론이라는 이름, 알아요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「오늘 그 줄에 묶인 사람들. 괜찮아요, 당신은?」 → 1번 「(다른 걸 묻는다)」 → 7번 「무슨 생각을 그렇게 해요? 칼 다 닳겠네.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_told_rine`, `torvan_trusts_party`
+- [camp_bruna_act1](../../04_Dialogue_Database/camp_bruna_act1.md): 5번 「부르지 말라고 해서 미안해요. 힘들었죠?」 → 1번 「욕은 하셔도 돼요.」 → 6번 「올루네는 어떤 신이에요?」 → 1번 「그래서 신고 자는군요.」 → 7번 「사제 말고, 하고 싶은 거 있어요?」 → 1번 「쓴 걸로 한 잔 예약할게요.」 → 8번 「종은 왜 안 울려요?」 → 1번 「칠 날이 오겠죠.」 → 9번 「잘 자요.」 ⇒ `bruna_told_brewery`
+- [camp_tis_act1](../../04_Dialogue_Database/camp_tis_act1.md): 2번 「목소리 흉내, 언제부터 했어?」 → 1번 「(동전이 다시 구를 때까지 기다린다)」 → 5번 「협박한 거, 미안해.」 → 1번 「(다른 걸 묻는다)」 → 8번 「점쟁이님, 내일 날씨는요?」 → 1번 「(다른 걸 묻는다)」 → 9번 「그만 자자.」 ⇒ `tis_told_father`
+- [camp_leonic_act1](../../04_Dialogue_Database/camp_leonic_act1.md): 4번 「장부에 이런 줄이 있었어요. '레오닉에게는 말하지 말 것.'」 → 1번 「…」 → 5번 「모자 안 더워요?」 → 1번 「…」 → 6번 「쉬어요.」 ⇒ `leonic_pact_mentioned`
 - [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 1번 「여기까지 왜 왔어?」 → 1번 「그리고?」 → 1번 「같이 가자.」 → 1번 「안 번지면?」 ⇒ `sayra_met`, `sayra_asked`, `wait_sayra`
 - [eve_of_border](../../04_Dialogue_Database/eve_of_border.md): 1번 「(사이라의 전령이 두고 간 편지를 편다)」 → 1번 「(눈을 감는다)」 ⇒ `act1_seven_truth`, `dream2_seen`
-- [camp_isern_act1](../../04_Dialogue_Database/camp_isern_act1.md): 1번 「불탄 마차에서 계산서가 나왔어요. 서명이 I. M.이던데요.」 → 3번 「그럼 다른 I. M.이겠네요. 넘어가요.」 → 1번 「…」 → 2번 「누구한테 쓰는 편지예요?」 → 1번 「…」 → 4번 「엘프는 잠을 안 잔다던데, 밤새 뭐 해요?」 → 1번 「…」 → 5번 「방해했네요. 마저 써요.」 ⇒ `isern_spared_doubt`, `isern_told_maren`
-- [camp_torvan_act1](../../04_Dialogue_Database/camp_torvan_act1.md): 2번 「그 나무 말, 누구 거예요?」 → 1번 「(나무 말을 돌려준다)」 → 4번 「베스페론이라는 이름, 알아요?」 → 1번 「(다른 걸 묻는다)」 → 5번 「오늘 그 줄에 묶인 사람들. 괜찮아요, 당신은?」 → 1번 「(다른 걸 묻는다)」 → 6번 「무슨 생각을 그렇게 해요? 칼 다 닳겠네.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_told_rine`, `torvan_trusts_party`
-- [camp_bruna_act1](../../04_Dialogue_Database/camp_bruna_act1.md): 4번 「부르지 말라고 해서 미안해요. 힘들었죠?」 → 1번 「욕은 하셔도 돼요.」 → 5번 「올루네는 어떤 신이에요?」 → 1번 「그래서 신고 자는군요.」 → 6번 「사제 말고, 하고 싶은 거 있어요?」 → 1번 「쓴 걸로 한 잔 예약할게요.」 → 7번 「종은 왜 안 울려요?」 → 1번 「칠 날이 오겠죠.」 → 8번 「잘 자요.」 ⇒ `bruna_told_brewery`
-- [camp_tis_act1](../../04_Dialogue_Database/camp_tis_act1.md): 1번 「목소리 흉내, 언제부터 했어?」 → 1번 「(동전이 다시 구를 때까지 기다린다)」 → 4번 「협박한 거, 미안해.」 → 1번 「(다른 걸 묻는다)」 → 7번 「점쟁이님, 내일 날씨는요?」 → 1번 「(다른 걸 묻는다)」 → 8번 「그만 자자.」 ⇒ `tis_told_father`
-- [camp_leonic_act1](../../04_Dialogue_Database/camp_leonic_act1.md): 3번 「장부에 이런 줄이 있었어요. '레오닉에게는 말하지 말 것.'」 → 1번 「…」 → 4번 「모자 안 더워요?」 → 1번 「…」 → 5번 「쉬어요.」 ⇒ `leonic_pact_mentioned`
+- [camp_isern_act1](../../04_Dialogue_Database/camp_isern_act1.md): 2번 「불탄 마차에서 계산서가 나왔어요. 서명이 I. M.이던데요.」 → 3번 「그럼 다른 I. M.이겠네요. 넘어가요.」 → 1번 「…」 → 3번 「누구한테 쓰는 편지예요?」 → 1번 「…」 → 5번 「엘프는 잠을 안 잔다던데, 밤새 뭐 해요?」 → 1번 「…」 → 6번 「방해했네요. 마저 써요.」 ⇒ `isern_spared_doubt`, `isern_told_maren`
+- [camp_torvan_act1](../../04_Dialogue_Database/camp_torvan_act1.md): 3번 「그 나무 말, 누구 거예요?」 → 1번 「(나무 말을 돌려준다)」 → 5번 「베스페론이라는 이름, 알아요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「오늘 그 줄에 묶인 사람들. 괜찮아요, 당신은?」 → 1번 「(다른 걸 묻는다)」 → 7번 「무슨 생각을 그렇게 해요? 칼 다 닳겠네.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_told_rine`, `torvan_trusts_party`
+- [camp_bruna_act1](../../04_Dialogue_Database/camp_bruna_act1.md): 5번 「부르지 말라고 해서 미안해요. 힘들었죠?」 → 1번 「욕은 하셔도 돼요.」 → 6번 「올루네는 어떤 신이에요?」 → 1번 「그래서 신고 자는군요.」 → 7번 「사제 말고, 하고 싶은 거 있어요?」 → 1번 「쓴 걸로 한 잔 예약할게요.」 → 8번 「종은 왜 안 울려요?」 → 1번 「칠 날이 오겠죠.」 → 9번 「잘 자요.」 ⇒ `bruna_told_brewery`
+- [camp_tis_act1](../../04_Dialogue_Database/camp_tis_act1.md): 2번 「목소리 흉내, 언제부터 했어?」 → 1번 「(동전이 다시 구를 때까지 기다린다)」 → 5번 「협박한 거, 미안해.」 → 1번 「(다른 걸 묻는다)」 → 8번 「점쟁이님, 내일 날씨는요?」 → 1번 「(다른 걸 묻는다)」 → 9번 「그만 자자.」 ⇒ `tis_told_father`
+- [camp_leonic_act1](../../04_Dialogue_Database/camp_leonic_act1.md): 4번 「장부에 이런 줄이 있었어요. '레오닉에게는 말하지 말 것.'」 → 1번 「…」 → 5번 「모자 안 더워요?」 → 1번 「…」 → 6번 「쉬어요.」 ⇒ `leonic_pact_mentioned`
 - [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 3번 「단장한테 가서 본 대로 말해.」 → 1번 「그럼 가까이 있어.」 ⇒ `sayra_recruited`
-- [camp_isern_act1](../../04_Dialogue_Database/camp_isern_act1.md): 1번 「불탄 마차에서 계산서가 나왔어요. 서명이 I. M.이던데요.」 → 3번 「그럼 다른 I. M.이겠네요. 넘어가요.」 → 1번 「…」 → 2번 「누구한테 쓰는 편지예요?」 → 1번 「…」 → 4번 「엘프는 잠을 안 잔다던데, 밤새 뭐 해요?」 → 1번 「…」 → 5번 「방해했네요. 마저 써요.」 ⇒ `isern_spared_doubt`, `isern_told_maren`
-- [camp_torvan_act1](../../04_Dialogue_Database/camp_torvan_act1.md): 2번 「그 나무 말, 누구 거예요?」 → 1번 「(나무 말을 돌려준다)」 → 4번 「베스페론이라는 이름, 알아요?」 → 1번 「(다른 걸 묻는다)」 → 5번 「오늘 그 줄에 묶인 사람들. 괜찮아요, 당신은?」 → 1번 「(다른 걸 묻는다)」 → 6번 「무슨 생각을 그렇게 해요? 칼 다 닳겠네.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_told_rine`, `torvan_trusts_party`
-- [camp_bruna_act1](../../04_Dialogue_Database/camp_bruna_act1.md): 4번 「부르지 말라고 해서 미안해요. 힘들었죠?」 → 1번 「욕은 하셔도 돼요.」 → 5번 「올루네는 어떤 신이에요?」 → 1번 「그래서 신고 자는군요.」 → 6번 「사제 말고, 하고 싶은 거 있어요?」 → 1번 「쓴 걸로 한 잔 예약할게요.」 → 7번 「종은 왜 안 울려요?」 → 1번 「칠 날이 오겠죠.」 → 8번 「잘 자요.」 ⇒ `bruna_told_brewery`
-- [camp_tis_act1](../../04_Dialogue_Database/camp_tis_act1.md): 1번 「목소리 흉내, 언제부터 했어?」 → 1번 「(동전이 다시 구를 때까지 기다린다)」 → 4번 「협박한 거, 미안해.」 → 1번 「(다른 걸 묻는다)」 → 7번 「점쟁이님, 내일 날씨는요?」 → 1번 「(다른 걸 묻는다)」 → 8번 「그만 자자.」 ⇒ `tis_told_father`
-- [camp_leonic_act1](../../04_Dialogue_Database/camp_leonic_act1.md): 3번 「장부에 이런 줄이 있었어요. '레오닉에게는 말하지 말 것.'」 → 1번 「…」 → 4번 「모자 안 더워요?」 → 1번 「…」 → 5번 「쉬어요.」 ⇒ `leonic_pact_mentioned`
-- [camp_sayra_act1](../../04_Dialogue_Database/camp_sayra_act1.md): 1번 「장갑 일, 단장한테 언제 말할 거야?」 → 2번 「말하지 마. 네 일이잖아.」 → 1번 「…」 → 2번 「어디 출신이야?」 → 1번 「…」 → 3번 「토르방이 일곱째 관문 경비병이었대.」 → 1번 「…」 → 4번 「활은 왜 그렇게 닦아?」 → 1번 「…」 → 5번 「쉬어.」 ⇒ `sayra_secret_kept`, `sayra_told_origin`, `sayra_recognized_torvan`
-- [camp_isern_act1](../../04_Dialogue_Database/camp_isern_act1.md): 1번 「불탄 마차에서 계산서가 나왔어요. 서명이 I. M.이던데요.」 → 3번 「그럼 다른 I. M.이겠네요. 넘어가요.」 → 1번 「…」 → 2번 「누구한테 쓰는 편지예요?」 → 1번 「…」 → 4번 「엘프는 잠을 안 잔다던데, 밤새 뭐 해요?」 → 1번 「…」 → 5번 「방해했네요. 마저 써요.」 ⇒ `isern_spared_doubt`, `isern_told_maren`
-- [camp_torvan_act1](../../04_Dialogue_Database/camp_torvan_act1.md): 2번 「그 나무 말, 누구 거예요?」 → 1번 「(나무 말을 돌려준다)」 → 4번 「베스페론이라는 이름, 알아요?」 → 1번 「(다른 걸 묻는다)」 → 5번 「오늘 그 줄에 묶인 사람들. 괜찮아요, 당신은?」 → 1번 「(다른 걸 묻는다)」 → 6번 「무슨 생각을 그렇게 해요? 칼 다 닳겠네.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_told_rine`, `torvan_trusts_party`
-- [camp_bruna_act1](../../04_Dialogue_Database/camp_bruna_act1.md): 4번 「부르지 말라고 해서 미안해요. 힘들었죠?」 → 1번 「욕은 하셔도 돼요.」 → 5번 「올루네는 어떤 신이에요?」 → 1번 「그래서 신고 자는군요.」 → 6번 「사제 말고, 하고 싶은 거 있어요?」 → 1번 「쓴 걸로 한 잔 예약할게요.」 → 7번 「종은 왜 안 울려요?」 → 1번 「칠 날이 오겠죠.」 → 8번 「잘 자요.」 ⇒ `bruna_told_brewery`
-- [camp_tis_act1](../../04_Dialogue_Database/camp_tis_act1.md): 1번 「목소리 흉내, 언제부터 했어?」 → 1번 「(동전이 다시 구를 때까지 기다린다)」 → 4번 「협박한 거, 미안해.」 → 1번 「(다른 걸 묻는다)」 → 7번 「점쟁이님, 내일 날씨는요?」 → 1번 「(다른 걸 묻는다)」 → 8번 「그만 자자.」 ⇒ `tis_told_father`
-- [camp_leonic_act1](../../04_Dialogue_Database/camp_leonic_act1.md): 3번 「장부에 이런 줄이 있었어요. '레오닉에게는 말하지 말 것.'」 → 1번 「…」 → 4번 「모자 안 더워요?」 → 1번 「…」 → 5번 「쉬어요.」 ⇒ `leonic_pact_mentioned`
-- [camp_sayra_act1](../../04_Dialogue_Database/camp_sayra_act1.md): 1번 「장갑 일, 단장한테 언제 말할 거야?」 → 2번 「말하지 마. 네 일이잖아.」 → 1번 「…」 → 2번 「어디 출신이야?」 → 1번 「…」 → 3번 「토르방이 일곱째 관문 경비병이었대.」 → 1번 「…」 → 4번 「활은 왜 그렇게 닦아?」 → 1번 「…」 → 5번 「쉬어.」 ⇒ `sayra_secret_kept`, `sayra_told_origin`, `sayra_recognized_torvan`
+- [camp_isern_act1](../../04_Dialogue_Database/camp_isern_act1.md): 2번 「불탄 마차에서 계산서가 나왔어요. 서명이 I. M.이던데요.」 → 3번 「그럼 다른 I. M.이겠네요. 넘어가요.」 → 1번 「…」 → 3번 「누구한테 쓰는 편지예요?」 → 1번 「…」 → 5번 「엘프는 잠을 안 잔다던데, 밤새 뭐 해요?」 → 1번 「…」 → 6번 「방해했네요. 마저 써요.」 ⇒ `isern_spared_doubt`, `isern_told_maren`
+- [camp_torvan_act1](../../04_Dialogue_Database/camp_torvan_act1.md): 3번 「그 나무 말, 누구 거예요?」 → 1번 「(나무 말을 돌려준다)」 → 5번 「베스페론이라는 이름, 알아요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「오늘 그 줄에 묶인 사람들. 괜찮아요, 당신은?」 → 1번 「(다른 걸 묻는다)」 → 7번 「무슨 생각을 그렇게 해요? 칼 다 닳겠네.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_told_rine`, `torvan_trusts_party`
+- [camp_bruna_act1](../../04_Dialogue_Database/camp_bruna_act1.md): 5번 「부르지 말라고 해서 미안해요. 힘들었죠?」 → 1번 「욕은 하셔도 돼요.」 → 6번 「올루네는 어떤 신이에요?」 → 1번 「그래서 신고 자는군요.」 → 7번 「사제 말고, 하고 싶은 거 있어요?」 → 1번 「쓴 걸로 한 잔 예약할게요.」 → 8번 「종은 왜 안 울려요?」 → 1번 「칠 날이 오겠죠.」 → 9번 「잘 자요.」 ⇒ `bruna_told_brewery`
+- [camp_tis_act1](../../04_Dialogue_Database/camp_tis_act1.md): 2번 「목소리 흉내, 언제부터 했어?」 → 1번 「(동전이 다시 구를 때까지 기다린다)」 → 5번 「협박한 거, 미안해.」 → 1번 「(다른 걸 묻는다)」 → 8번 「점쟁이님, 내일 날씨는요?」 → 1번 「(다른 걸 묻는다)」 → 9번 「그만 자자.」 ⇒ `tis_told_father`
+- [camp_leonic_act1](../../04_Dialogue_Database/camp_leonic_act1.md): 4번 「장부에 이런 줄이 있었어요. '레오닉에게는 말하지 말 것.'」 → 1번 「…」 → 5번 「모자 안 더워요?」 → 1번 「…」 → 6번 「쉬어요.」 ⇒ `leonic_pact_mentioned`
+- [camp_sayra_act1](../../04_Dialogue_Database/camp_sayra_act1.md): 2번 「장갑 일, 단장한테 언제 말할 거야?」 → 2번 「말하지 마. 네 일이잖아.」 → 1번 「…」 → 3번 「어디 출신이야?」 → 1번 「…」 → 4번 「토르방이 일곱째 관문 경비병이었대.」 → 1번 「…」 → 5번 「활은 왜 그렇게 닦아?」 → 1번 「…」 → 6번 「쉬어.」 ⇒ `sayra_secret_kept`, `sayra_told_origin`, `sayra_recognized_torvan`
+- [camp_isern_act1](../../04_Dialogue_Database/camp_isern_act1.md): 2번 「불탄 마차에서 계산서가 나왔어요. 서명이 I. M.이던데요.」 → 3번 「그럼 다른 I. M.이겠네요. 넘어가요.」 → 1번 「…」 → 3번 「누구한테 쓰는 편지예요?」 → 1번 「…」 → 5번 「엘프는 잠을 안 잔다던데, 밤새 뭐 해요?」 → 1번 「…」 → 6번 「방해했네요. 마저 써요.」 ⇒ `isern_spared_doubt`, `isern_told_maren`
+- [camp_torvan_act1](../../04_Dialogue_Database/camp_torvan_act1.md): 3번 「그 나무 말, 누구 거예요?」 → 1번 「(나무 말을 돌려준다)」 → 5번 「베스페론이라는 이름, 알아요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「오늘 그 줄에 묶인 사람들. 괜찮아요, 당신은?」 → 1번 「(다른 걸 묻는다)」 → 7번 「무슨 생각을 그렇게 해요? 칼 다 닳겠네.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_told_rine`, `torvan_trusts_party`
+- [camp_bruna_act1](../../04_Dialogue_Database/camp_bruna_act1.md): 5번 「부르지 말라고 해서 미안해요. 힘들었죠?」 → 1번 「욕은 하셔도 돼요.」 → 6번 「올루네는 어떤 신이에요?」 → 1번 「그래서 신고 자는군요.」 → 7번 「사제 말고, 하고 싶은 거 있어요?」 → 1번 「쓴 걸로 한 잔 예약할게요.」 → 8번 「종은 왜 안 울려요?」 → 1번 「칠 날이 오겠죠.」 → 9번 「잘 자요.」 ⇒ `bruna_told_brewery`
+- [camp_tis_act1](../../04_Dialogue_Database/camp_tis_act1.md): 2번 「목소리 흉내, 언제부터 했어?」 → 1번 「(동전이 다시 구를 때까지 기다린다)」 → 5번 「협박한 거, 미안해.」 → 1번 「(다른 걸 묻는다)」 → 8번 「점쟁이님, 내일 날씨는요?」 → 1번 「(다른 걸 묻는다)」 → 9번 「그만 자자.」 ⇒ `tis_told_father`
+- [camp_leonic_act1](../../04_Dialogue_Database/camp_leonic_act1.md): 4번 「장부에 이런 줄이 있었어요. '레오닉에게는 말하지 말 것.'」 → 1번 「…」 → 5번 「모자 안 더워요?」 → 1번 「…」 → 6번 「쉬어요.」 ⇒ `leonic_pact_mentioned`
+- [camp_sayra_act1](../../04_Dialogue_Database/camp_sayra_act1.md): 2번 「장갑 일, 단장한테 언제 말할 거야?」 → 2번 「말하지 마. 네 일이잖아.」 → 1번 「…」 → 3번 「어디 출신이야?」 → 1번 「…」 → 4번 「토르방이 일곱째 관문 경비병이었대.」 → 1번 「…」 → 5번 「활은 왜 그렇게 닦아?」 → 1번 「…」 → 6번 「쉬어.」 ⇒ `sayra_secret_kept`, `sayra_told_origin`, `sayra_recognized_torvan`
 
 ### 바르탄 영지
 
@@ -171,31 +171,31 @@
 
 ### 캠프
 
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
 - [dream_garden_3](../../04_Dialogue_Database/dream_garden_3.md): 4번 「(손등이 따끔거린다) 또 뭘 주려는 거예요?」 → 2번 「(손을 잡지 않는다) 내 발로 걸을게요.」 ⇒ `dream3_seen`, `mark_refused_2`
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
 
 ### 저녁의 집 본원
 
@@ -220,30 +220,30 @@
 
 ### 캠프
 
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
 
 ### 호박 평원
 
@@ -258,30 +258,30 @@
 
 ### 캠프
 
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
 
 ### 옛 천문관
 
@@ -291,30 +291,30 @@
 
 ### 캠프
 
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
 
 ### 호박 평원
 
@@ -323,30 +323,30 @@
 
 ### 캠프
 
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
 
 ### 일곱째 관문
 
@@ -357,31 +357,31 @@
 
 ### 캠프
 
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
 - [rine_camp](../../04_Dialogue_Database/rine_camp.md): 1번 「아빠가 너 많이 기다렸어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
 
 ### 호박 평원
 
@@ -389,30 +389,30 @@
 
 ### 캠프
 
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
 
 ### 올루네 사원
 
@@ -421,55 +421,55 @@
 
 ### 캠프
 
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 3번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 4번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
 - [rine_camp](../../04_Dialogue_Database/rine_camp.md): 1번 「아빠가 너 많이 기다렸어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 3번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 3번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 3번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 3번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 3번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 3번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 3번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 4번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 4번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 4번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 4번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 4번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 4번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 4번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
 
 ### 호박 정원
 
@@ -477,55 +477,55 @@
 
 ### 캠프
 
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 3번 「그 노인이 당신을 가장 좋은 학생이라고 불렀죠.」 → 1번 「…」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 3번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 4번 「그 노인이 당신을 가장 좋은 학생이라고 불렀죠.」 → 1번 「…」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 4번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
 - [rine_camp](../../04_Dialogue_Database/rine_camp.md): 1번 「아빠가 너 많이 기다렸어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 3번 「그 노인이 당신을 가장 좋은 학생이라고 불렀죠.」 → 1번 「…」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 3번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 3번 「그 노인이 당신을 가장 좋은 학생이라고 불렀죠.」 → 1번 「…」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 3번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 3번 「그 노인이 당신을 가장 좋은 학생이라고 불렀죠.」 → 1번 「…」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 3번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 3번 「그 노인이 당신을 가장 좋은 학생이라고 불렀죠.」 → 1번 「…」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 3번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 3번 「그 노인이 당신을 가장 좋은 학생이라고 불렀죠.」 → 1번 「…」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 3번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 3번 「그 노인이 당신을 가장 좋은 학생이라고 불렀죠.」 → 1번 「…」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 3번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
-- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 1번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 3번 「그 노인이 당신을 가장 좋은 학생이라고 불렀죠.」 → 1번 「…」 → 5번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 3번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 5번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 6번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 5번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 6번 「쉬어요.」
-- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 6번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 7번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 4번 「그 노인이 당신을 가장 좋은 학생이라고 불렀죠.」 → 1번 「…」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 4번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 4번 「그 노인이 당신을 가장 좋은 학생이라고 불렀죠.」 → 1번 「…」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 4번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 4번 「그 노인이 당신을 가장 좋은 학생이라고 불렀죠.」 → 1번 「…」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 4번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 4번 「그 노인이 당신을 가장 좋은 학생이라고 불렀죠.」 → 1번 「…」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 4번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 4번 「그 노인이 당신을 가장 좋은 학생이라고 불렀죠.」 → 1번 「…」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 4번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 4번 「그 노인이 당신을 가장 좋은 학생이라고 불렀죠.」 → 1번 「…」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 4번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
+- [camp_isern_act2](../../04_Dialogue_Database/camp_isern_act2.md): 2번 「오늘은 편지지를 안 꺼냈네요.」 → 1번 「예전 당신이 더 좋았어요.」 → 1번 「연습치고는 괜찮았어요.」 → 4번 「그 노인이 당신을 가장 좋은 학생이라고 불렀죠.」 → 1번 「…」 → 6번 「명상할 때는 뭘 봐요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 4번 「브루나, 손이 빛나요.」 → 1번 「싫으면 내려놓을 수 있어요?」 → 1번 「뒤쪽은 내가 들게요.」 → 6번 「헤다한테 편지는 썼어요?」 → 1번 「나가서 직접 줘요.」 → 7번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act2](../../04_Dialogue_Database/camp_leonic_act2.md): 6번 「예의 차리지 말고요. 지금 어때요?」 → 1번 「…」 → 7번 「쉬어요.」
+- [camp_sayra_act2](../../04_Dialogue_Database/camp_sayra_act2.md): 7번 「쏘는 거 말고 할 줄 아는 거 있어?」 → 1번 「…」 → 8번 「쉬어.」
 
 ### 호박 평원
 
@@ -555,32 +555,32 @@
 
 ### 캠프
 
-- [camp_isern_act3](../../04_Dialogue_Database/camp_isern_act3.md): 1번 「마렌을 만나면 뭐라고 할 거예요?」 → 1번 「틀리면 고쳐 달라고 해요.」 → 2번 「분필은 왜 들고 있어요?」 → 1번 「못 지우면 옆에 이어 써요.」 → 3번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act3](../../04_Dialogue_Database/camp_bruna_act3.md): 2번 「내일 끝나면 뭐 할 거예요?」 → 1번 「삽은 같이 들어요.」 → 3번 「무서워요?」 → 1번 「(종을 주워 준다)」 → 4번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act3](../../04_Dialogue_Database/camp_leonic_act3.md): 1번 「아버지가 저 안에 있다던데요.」 → 1번 「…」 → 2번 「그 모자, 어떻게 할 거예요?」 → 1번 「…」 → 3번 「쉬어요.」
-- [camp_sayra_act3](../../04_Dialogue_Database/camp_sayra_act3.md): 1번 「읽어 봐.」 → 1번 「명령이잖아. 지켜도 돼.」 ⇒ `sayra_took_oath`
+- [camp_isern_act3](../../04_Dialogue_Database/camp_isern_act3.md): 2번 「마렌을 만나면 뭐라고 할 거예요?」 → 1번 「틀리면 고쳐 달라고 해요.」 → 3번 「분필은 왜 들고 있어요?」 → 1번 「못 지우면 옆에 이어 써요.」 → 4번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act3](../../04_Dialogue_Database/camp_bruna_act3.md): 3번 「내일 끝나면 뭐 할 거예요?」 → 1번 「삽은 같이 들어요.」 → 4번 「무서워요?」 → 1번 「(종을 주워 준다)」 → 5번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act3](../../04_Dialogue_Database/camp_leonic_act3.md): 2번 「아버지가 저 안에 있다던데요.」 → 1번 「…」 → 3번 「그 모자, 어떻게 할 거예요?」 → 1번 「…」 → 4번 「쉬어요.」
+- [camp_sayra_act3](../../04_Dialogue_Database/camp_sayra_act3.md): 2번 「읽어 봐.」 → 1번 「명령이잖아. 지켜도 돼.」 ⇒ `sayra_took_oath`
 - [rine_camp](../../04_Dialogue_Database/rine_camp.md): 1번 「아빠가 너 많이 기다렸어.」
 - [dream_garden_4](../../04_Dialogue_Database/dream_garden_4.md): 1번 「이번엔 무슨 선물인데요?」 → 2번 「(손을 잡지 않는다) 그런 건 쥐고 싶지 않아요.」 ⇒ `dream4_seen`, `mark_refused_3`
-- [camp_isern_act3](../../04_Dialogue_Database/camp_isern_act3.md): 1번 「마렌을 만나면 뭐라고 할 거예요?」 → 1번 「틀리면 고쳐 달라고 해요.」 → 2번 「분필은 왜 들고 있어요?」 → 1번 「못 지우면 옆에 이어 써요.」 → 3번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act3](../../04_Dialogue_Database/camp_bruna_act3.md): 2번 「내일 끝나면 뭐 할 거예요?」 → 1번 「삽은 같이 들어요.」 → 3번 「무서워요?」 → 1번 「(종을 주워 준다)」 → 4번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act3](../../04_Dialogue_Database/camp_leonic_act3.md): 1번 「아버지가 저 안에 있다던데요.」 → 1번 「…」 → 2번 「그 모자, 어떻게 할 거예요?」 → 1번 「…」 → 3번 「쉬어요.」
+- [camp_isern_act3](../../04_Dialogue_Database/camp_isern_act3.md): 2번 「마렌을 만나면 뭐라고 할 거예요?」 → 1번 「틀리면 고쳐 달라고 해요.」 → 3번 「분필은 왜 들고 있어요?」 → 1번 「못 지우면 옆에 이어 써요.」 → 4번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act3](../../04_Dialogue_Database/camp_bruna_act3.md): 3번 「내일 끝나면 뭐 할 거예요?」 → 1번 「삽은 같이 들어요.」 → 4번 「무서워요?」 → 1번 「(종을 주워 준다)」 → 5번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act3](../../04_Dialogue_Database/camp_leonic_act3.md): 2번 「아버지가 저 안에 있다던데요.」 → 1번 「…」 → 3번 「그 모자, 어떻게 할 거예요?」 → 1번 「…」 → 4번 「쉬어요.」
 - [rine_camp](../../04_Dialogue_Database/rine_camp.md): 1번 「아빠가 너 많이 기다렸어.」
 - [camp_last_night](../../04_Dialogue_Database/camp_last_night.md): 1번 「(토르방 곁에 앉는다)」 → 1번 「내일 문이 닫히면, 이번엔 같이 잡아요.」 → 1번 「…」 → 3번 「(이세른 곁에 앉는다)」 → 1번 「쓰러지면 내가 깨울게요.」 → 1번 「…」 → 4번 「(브루나 곁에 앉는다)」 → 1번 「내일은 우리 장례 치르지 말아요.」 → 1번 「…」 → 9번 「(불을 끄고 눕는다)」 ⇒ `last_night_seen`, `night_torvan`, `vow_torvan`, `night_isern`, `vow_isern`, `night_bruna`, `vow_bruna`
-- [camp_isern_act3](../../04_Dialogue_Database/camp_isern_act3.md): 1번 「마렌을 만나면 뭐라고 할 거예요?」 → 1번 「틀리면 고쳐 달라고 해요.」 → 2번 「분필은 왜 들고 있어요?」 → 1번 「못 지우면 옆에 이어 써요.」 → 3번 「쉬어요.」
+- [camp_isern_act3](../../04_Dialogue_Database/camp_isern_act3.md): 2번 「마렌을 만나면 뭐라고 할 거예요?」 → 1번 「틀리면 고쳐 달라고 해요.」 → 3번 「분필은 왜 들고 있어요?」 → 1번 「못 지우면 옆에 이어 써요.」 → 4번 「쉬어요.」
 - [torvan_gate](../../04_Dialogue_Database/torvan_gate.md): 3번 「문 앞에는 다른 사람도 설 수 있어요. 아이 곁에는 당신뿐이…」 [설득(매력) DC 18 성공] ⇒ `torvan_stayed_with_rine`
-- [camp_bruna_act3](../../04_Dialogue_Database/camp_bruna_act3.md): 2번 「내일 끝나면 뭐 할 거예요?」 → 1번 「삽은 같이 들어요.」 → 3번 「무서워요?」 → 1번 「(종을 주워 준다)」 → 4번 「잘 자요.」
+- [camp_bruna_act3](../../04_Dialogue_Database/camp_bruna_act3.md): 3번 「내일 끝나면 뭐 할 거예요?」 → 1번 「삽은 같이 들어요.」 → 4번 「무서워요?」 → 1번 「(종을 주워 준다)」 → 5번 「잘 자요.」
 - [tis_last_night](../../04_Dialogue_Database/tis_last_night.md): 1번 「(말없이 곁에 선다)」 ⇒ `tis_last_night_seen`, `tis_last_lie`
-- [camp_leonic_act3](../../04_Dialogue_Database/camp_leonic_act3.md): 1번 「아버지가 저 안에 있다던데요.」 → 1번 「…」 → 2번 「그 모자, 어떻게 할 거예요?」 → 1번 「…」 → 3번 「쉬어요.」
+- [camp_leonic_act3](../../04_Dialogue_Database/camp_leonic_act3.md): 2번 「아버지가 저 안에 있다던데요.」 → 1번 「…」 → 3번 「그 모자, 어떻게 할 거예요?」 → 1번 「…」 → 4번 「쉬어요.」
 - [rine_camp](../../04_Dialogue_Database/rine_camp.md): 1번 「아빠가 너 많이 기다렸어.」
-- [camp_isern_act3](../../04_Dialogue_Database/camp_isern_act3.md): 1번 「마렌을 만나면 뭐라고 할 거예요?」 → 1번 「틀리면 고쳐 달라고 해요.」 → 2번 「분필은 왜 들고 있어요?」 → 1번 「못 지우면 옆에 이어 써요.」 → 3번 「쉬어요.」
-- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 1번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 3번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 6번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 7번 「쉬어요.」 ⇒ `torvan_accepts_rine`
-- [camp_bruna_act3](../../04_Dialogue_Database/camp_bruna_act3.md): 2번 「내일 끝나면 뭐 할 거예요?」 → 1번 「삽은 같이 들어요.」 → 3번 「무서워요?」 → 1번 「(종을 주워 준다)」 → 4번 「잘 자요.」
-- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 5번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 6번 「잘 자.」
-- [camp_leonic_act3](../../04_Dialogue_Database/camp_leonic_act3.md): 1번 「아버지가 저 안에 있다던데요.」 → 1번 「…」 → 2번 「그 모자, 어떻게 할 거예요?」 → 1번 「…」 → 3번 「쉬어요.」
+- [camp_isern_act3](../../04_Dialogue_Database/camp_isern_act3.md): 2번 「마렌을 만나면 뭐라고 할 거예요?」 → 1번 「틀리면 고쳐 달라고 해요.」 → 3번 「분필은 왜 들고 있어요?」 → 1번 「못 지우면 옆에 이어 써요.」 → 4번 「쉬어요.」
+- [camp_torvan_act2](../../04_Dialogue_Database/camp_torvan_act2.md): 2번 「리네가 당신을 뭐라고 불러요?」 → 1번 「괜찮은 사람은 칼을 멈추지 않아요.」 [통찰(지혜) DC 12 성공] → 1번 「(더 묻지 않는다)」 → 4번 「마로크를 만나니 어땠어요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「리네가 스튜를 두 그릇이나 먹던데요.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_accepts_rine`
+- [camp_bruna_act3](../../04_Dialogue_Database/camp_bruna_act3.md): 3번 「내일 끝나면 뭐 할 거예요?」 → 1번 「삽은 같이 들어요.」 → 4번 「무서워요?」 → 1번 「(종을 주워 준다)」 → 5번 「잘 자요.」
+- [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」
+- [camp_leonic_act3](../../04_Dialogue_Database/camp_leonic_act3.md): 2번 「아버지가 저 안에 있다던데요.」 → 1번 「…」 → 3번 「그 모자, 어떻게 할 거예요?」 → 1번 「…」 → 4번 「쉬어요.」
 
 ### 해시계탑
 

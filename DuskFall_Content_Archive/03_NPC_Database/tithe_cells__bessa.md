@@ -20,7 +20,7 @@
 
 - 1. **engine_needs H1~H8** — 특히 H3(`_in_party` 끄기)·H4(`leave_party`)·H7(아이템 소모)·H8(에필로그)이 없으면 동료 이탈과 결말 화면이 데이터만으로 완성되지 않는다. `docs/story/00_overview.md:421`
 - 결과: 위 플래그. **새벽 조각 사용** — 엔진에 아이템 소모가 없어 플래그로만 처리(engine_needs `take_item` 높음으로 올림: 2막에서 처음 '하나뿐인 물건'이 생김). `docs/story/02_act2.md:265`
-- · **높음↑** · 아이템 소모·요구(`take_item`, 선택지 `requires_item`) · 새벽 조각(하나뿐), 저녁 등불 · 플래그로만(조각을 두 번 쓸 수 있는 구멍 — 2막 대화가 하나뿐이라 실제론 안 생김) · `docs/story/02_act2.md:461`
+- · **높음↑** · 아이템 소모·요구(`take_item`, 선택지 `requires_item`) · 새벽 조각(하나뿐), 저녁 등불 · 플래그로만(조각을 두 번 쓸 수 있는 구멍 — 2막 대화가 하나뿐이라 실제론 안 생김) · `docs/story/02_act2.md:466`
 - 버릇:** 갑옷 끈을 두 번 확인한다. 칼을 갈면서 말한다. 아이 앞에서만 말끝이 부드럽다. 우르사 스튜가 짜다고 생각하지만 말 안 한다. `docs/story/companions.md:41`
 - 호감도 생기면:** 아이·약자를 지키는 선택에 +, 명령을 이유로 한 잔혹함에 크게 −. `docs/story/companions.md:126`
 
@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) | 무너진 통로 > 초소 지하 | 10,21 | `bessa` | 중립 | 꺼짐(`tc_freed_corin`) | [tc_trapped](../04_Dialogue_Database/tc_trapped.md) | `data/maps/tithe_cells.json:91` |
+| [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) | 무너진 통로 > 초소 지하 | 10,26 | `bessa` | 중립 | 꺼짐(`tc_freed_corin`) | [tc_trapped](../04_Dialogue_Database/tc_trapped.md) | `data/maps/tithe_cells.json:169` |
 
 겉모습: 인형 설정 `{"accent": "#a84038", "hair": "#6a3a1e", "hair_style": "hair_braid", "outfit_parts": ["scarf"], "skin": "#d8b090", "tunic": "#6a5a6a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 
@@ -38,8 +38,8 @@
 
 전체 분기: [tc_trapped](../04_Dialogue_Database/tc_trapped.md) · 기획 메모: 무너진 통로 — 들보에 깔린 코린과 딸 베사. 첫 선택: 판정으로·다쳐 가며·티스와 함께 꺼내거나, 두고 간다. 실패해도 다른 길이 남는다.
 
-- 언제: 초소 지하 감방의 들보에 깔린 남자에게 말 걸기(칸 9,21) — 꺼짐(`tc_freed_corin`) 그리고 꺼짐(`dead_tc_corin`)
-- 언제: 초소 지하 감방의 돌을 파내는 아이에게 말 걸기(칸 10,21) — 꺼짐(`tc_freed_corin`)
+- 언제: 초소 지하 감방의 들보에 깔린 남자에게 말 걸기(칸 9,26) — 꺼짐(`tc_freed_corin`) 그리고 꺼짐(`dead_tc_corin`)
+- 언제: 초소 지하 감방의 돌을 파내는 아이에게 말 걸기(칸 10,26) — 꺼짐(`tc_freed_corin`)
 - 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |

@@ -84,7 +84,7 @@ flowchart TD
 
 조건: 깃발 `camp_roll_seen`
 
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 피난민 명단 `camp_roll` (살펴보기 성공) → [`camp_roll_seen`](../10_World_State_and_Flags/flags_abc.md#camp_roll_seen) · `data/maps/vartan_march.json:1570`
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 피난민 명단 `camp_roll` (살펴보기 성공) → [`camp_roll_seen`](../10_World_State_and_Flags/flags_abc.md#camp_roll_seen) · `data/maps/vartan_march.json:1973`
 
 ### secret
 

@@ -114,6 +114,12 @@ class DB:
                          ('name_lines', 'name_line', ['name_lines']), ('vows', 'vow', ['vows']), ('plates', 'plate', ['plates']),
                          ('brand_powers', 'brand_power', ['brand_powers'])]:
             self._list(C + f + '.json', k, ks[0])
+        # 주머니 뽑기(`pick`: 여럿 가운데 하나)는 물건마다 나눈 확률로 편다
+        for k, f in [('loot_table', 'rolls'), ('pocket', 'items')]:
+            for i, t in self.kind[k].items():
+                L = [dict({x: v for x, v in r.items() if x != 'pick'}, item=j, chance=r.get('chance', 1) / len(bag)) if 'pick' in r else r
+                     for r in t.get(f, []) for bag in [self.kind['loot_table'][r['pick']]['bag'] if 'pick' in r else [r.get('item')]] for j in bag]
+                self.kind[k][i] = dict(t, **{f: L})
         self._list(C + 'quests.json', 'quest', None)
         for f in sorted(glob.glob(ROOT + '/data/content/regions/*.json')):
             r = os.path.relpath(f, ROOT)

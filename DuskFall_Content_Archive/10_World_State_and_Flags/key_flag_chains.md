@@ -6,7 +6,7 @@
 
 ### act1_refugees_saved
 
-[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) · 켜는 곳 4 · 바꾸는 곳 25 · 막는 곳 14
+[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) · 켜는 곳 4 · 바꾸는 곳 43 · 막는 곳 14
 
 ```mermaid
 flowchart LR
@@ -22,108 +22,91 @@ flowchart LR
   x4 --> x1
   x5["바르탄 영지의 오드릭 바르탄( odric )"]:::src
   x5 --> x1
-  x6["대화 border_threshold"]
+  x6["대화 bond_bruna_2"]
   x1 --> x6
-  x7["act2_started"]:::flag
+  x7["bond_bruna_2"]:::flag
   x6 ==> x7
-  x8["대화 calledan_odric"]
+  x6 ==> x7
+  x6 ==> x7
+  x8["대화 bond_isern_2"]
   x1 --> x8
-  x9["odric_met_3"]:::flag
+  x9["bond_isern_2"]:::flag
   x8 ==> x9
   x8 ==> x9
   x8 ==> x9
-  x10["대화 calledan_odric/lost 선택지 1"]
+  x10["대화 bond_leonic_2"]
   x1 --> x10
-  x11["대화 camp_torvan_act1/greet 선택지 5"]
-  x1 --> x11
-  x12["대화 eve_of_border"]
+  x11["bond_leonic_2"]:::flag
+  x10 ==> x11
+  x10 ==> x11
+  x10 ==> x11
+  x12["대화 bond_orso_2"]
   x1 --> x12
-  x13["act1_seven_truth"]:::flag
+  x13["bond_orso_2"]:::flag
   x12 ==> x13
   x12 ==> x13
   x12 ==> x13
-  x14["대화 recruit_leonic"]
+  x14["대화 bond_sayra_2"]
   x1 --> x14
-  x15["leonic_asked"]:::flag
+  x15["bond_sayra_2"]:::flag
   x14 ==> x15
-  x16["leonic_met"]:::flag
-  x14 ==> x16
-  x14 ==> x16
-  x17["대화 recruit_leonic/ledger 선택지 1"]:::neg
-  x1 -. "막음" .-> x17
-  x18["대화 recruit_leonic/ledger 선택지 2"]
+  x14 ==> x15
+  x14 ==> x15
+  x16["대화 bond_tis_2"]
+  x1 --> x16
+  x17["bond_tis_2"]:::flag
+  x16 ==> x17
+  x16 ==> x17
+  x16 ==> x17
+  x18["그 밖의 45곳"]
   x1 --> x18
-  x19["대화 tithe_night"]:::neg
-  x1 -. "막음" .-> x19
-  x20["대화 vartan_steward/greet 선택지 4"]
-  x1 --> x20
-  x21["호박 평원의 할다( halda )"]
-  x1 --> x21
-  x22["dead_halda"]:::flag
-  x21 ==> x22
-  x23["spared_halda"]:::flag
-  x21 ==> x23
-  x24["호박 평원의 치유사 오세( ose )"]
-  x1 --> x24
-  x25["dead_ose"]:::flag
-  x24 ==> x25
-  x26["spared_ose"]:::flag
-  x24 ==> x26
-  x27["그 밖의 27곳"]
-  x1 --> x27
   x7 -. "막음" .-> x6
-  x28["대화 camp_bruna_act1"]:::neg
-  x7 -. "막음" .-> x28
-  x29["대화 camp_bruna_act2"]
-  x7 --> x29
-  x30["대화 camp_iren_act1"]:::neg
-  x7 -. "막음" .-> x30
-  x31["대화 camp_iren_act2"]
-  x7 --> x31
-  x32["그 밖의 23곳"]
-  x7 --> x32
-  x9 --> x8
-  x9 --> x8
-  x9 --> x8
+  x19["대화 bond_bruna_3"]
+  x7 --> x19
+  x7 -. "막음" .-> x6
+  x7 --> x19
+  x7 -. "막음" .-> x6
+  x7 --> x19
+  x9 -. "막음" .-> x8
+  x20["대화 bond_isern_3"]
+  x9 --> x20
+  x9 -. "막음" .-> x8
+  x9 --> x20
+  x9 -. "막음" .-> x8
+  x9 --> x20
+  x11 -. "막음" .-> x10
+  x21["대화 bond_leonic_3"]
+  x11 --> x21
+  x11 -. "막음" .-> x10
+  x11 --> x21
+  x11 -. "막음" .-> x10
+  x11 --> x21
   x13 -. "막음" .-> x12
-  x33["퀘스트 반해 낙인"]
-  x13 --> x33
-  x34["퀘스트 경계를 넘어"]
-  x13 --> x34
+  x22["대화 bond_orso_3"]
+  x13 --> x22
   x13 -. "막음" .-> x12
-  x13 --> x33
-  x13 --> x34
+  x13 --> x22
   x13 -. "막음" .-> x12
-  x13 --> x33
-  x13 --> x34
-  x35["대화 recruit_leonic/greet"]
-  x15 --> x35
-  x36["대화 recruit_leonic/greet 선택지 4"]:::neg
-  x15 -. "막음" .-> x36
-  x37["대화 tithe_night/greet 선택지 5"]
-  x15 --> x37
-  x38["퀘스트 점 찍힌 이름"]
-  x15 --> x38
-  x39["대화 recruit_leonic/after_saved"]:::neg
-  x16 -. "막음" .-> x39
-  x16 -. "막음" .-> x39
-  x40["대화 ose_healer/greet 선택지 2"]:::neg
-  x22 -. "막음" .-> x40
-  x41["대화 ose_healer/greet 선택지 3"]
-  x22 --> x41
-  x42["왕도 칼레단의 할다( halda )"]:::neg
-  x22 -. "막음" .-> x42
-  x43["이름의 책  halda "]
-  x22 --> x43
-  x23 -. "막음" .-> x43
-  x44["이름의 책  ose "]
-  x25 --> x44
-  x26 -. "막음" .-> x44
+  x13 --> x22
+  x15 -. "막음" .-> x14
+  x23["대화 bond_sayra_3"]
+  x15 --> x23
+  x15 -. "막음" .-> x14
+  x15 --> x23
+  x15 -. "막음" .-> x14
+  x15 --> x23
+  x17 -. "막음" .-> x16
+  x24["대화 bond_tis_3"]
+  x17 --> x24
+  x17 -. "막음" .-> x16
+  x17 --> x24
+  x17 -. "막음" .-> x16
+  x17 --> x24
 ```
 
 ### act1_refugees_given
 
-[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act1_refugees_given) · 켜는 곳 1 · 바꾸는 곳 22 · 막는 곳 30
+[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act1_refugees_given) · 켜는 곳 1 · 바꾸는 곳 37 · 막는 곳 30
 
 ```mermaid
 flowchart LR
@@ -135,111 +118,91 @@ flowchart LR
   x2 --> x1
   x3["대화 abbess_serei/shelter 선택지 2"]
   x1 --> x3
-  x4["대화 border_threshold"]
+  x4["대화 bond_bruna_2"]
   x1 --> x4
-  x5["act2_started"]:::flag
+  x5["bond_bruna_2"]:::flag
   x4 ==> x5
-  x6["대화 calledan_odric"]
+  x4 ==> x5
+  x4 ==> x5
+  x6["대화 bond_isern_2"]
   x1 --> x6
-  x7["odric_met_3"]:::flag
+  x7["bond_isern_2"]:::flag
   x6 ==> x7
   x6 ==> x7
   x6 ==> x7
-  x8["대화 camp_bruna_act1/greet 선택지 2"]
+  x8["대화 bond_leonic_2"]
   x1 --> x8
-  x9["대화 camp_torvan_act1/greet 선택지 1"]
-  x1 --> x9
-  x10["대화 eve_of_border"]
+  x9["bond_leonic_2"]:::flag
+  x8 ==> x9
+  x8 ==> x9
+  x8 ==> x9
+  x10["대화 bond_orso_2"]
   x1 --> x10
-  x11["act1_seven_truth"]:::flag
+  x11["bond_orso_2"]:::flag
   x10 ==> x11
   x10 ==> x11
   x10 ==> x11
-  x12["대화 eve_of_border/greet 선택지 2"]
+  x12["대화 bond_sayra_2"]
   x1 --> x12
-  x13["대화 iren_convoy"]
-  x1 --> x13
-  x14["iren_convoy_complete"]:::flag
-  x13 ==> x14
-  x15["iren_let_one_go"]:::flag
-  x13 ==> x15
-  x16["대화 iren_tithe/greet 선택지 1"]:::neg
-  x1 -. "막음" .-> x16
-  x17["대화 recruit_leonic"]
-  x1 --> x17
-  x18["leonic_asked"]:::flag
-  x17 ==> x18
-  x19["leonic_met"]:::flag
-  x17 ==> x19
-  x17 ==> x19
-  x20["대화 recruit_leonic/ledger 선택지 1"]:::neg
-  x1 -. "막음" .-> x20
-  x21["대화 recruit_leonic/ledger 선택지 2"]
-  x1 --> x21
-  x22["그 밖의 40곳"]
-  x1 --> x22
+  x13["bond_sayra_2"]:::flag
+  x12 ==> x13
+  x12 ==> x13
+  x12 ==> x13
+  x14["대화 bond_tis_2"]
+  x1 --> x14
+  x15["bond_tis_2"]:::flag
+  x14 ==> x15
+  x14 ==> x15
+  x14 ==> x15
+  x16["그 밖의 55곳"]
+  x1 --> x16
   x5 -. "막음" .-> x4
-  x23["대화 camp_bruna_act1"]:::neg
-  x5 -. "막음" .-> x23
-  x24["대화 camp_bruna_act2"]
-  x5 --> x24
-  x25["대화 camp_iren_act1"]:::neg
-  x5 -. "막음" .-> x25
-  x26["대화 camp_iren_act2"]
-  x5 --> x26
-  x27["그 밖의 23곳"]
-  x5 --> x27
-  x7 --> x6
-  x7 --> x6
-  x7 --> x6
+  x17["대화 bond_bruna_3"]
+  x5 --> x17
+  x5 -. "막음" .-> x4
+  x5 --> x17
+  x5 -. "막음" .-> x4
+  x5 --> x17
+  x7 -. "막음" .-> x6
+  x18["대화 bond_isern_3"]
+  x7 --> x18
+  x7 -. "막음" .-> x6
+  x7 --> x18
+  x7 -. "막음" .-> x6
+  x7 --> x18
+  x9 -. "막음" .-> x8
+  x19["대화 bond_leonic_3"]
+  x9 --> x19
+  x9 -. "막음" .-> x8
+  x9 --> x19
+  x9 -. "막음" .-> x8
+  x9 --> x19
   x11 -. "막음" .-> x10
-  x28["퀘스트 반해 낙인"]
-  x11 --> x28
-  x29["퀘스트 경계를 넘어"]
-  x11 --> x29
+  x20["대화 bond_orso_3"]
+  x11 --> x20
   x11 -. "막음" .-> x10
-  x11 --> x28
-  x11 --> x29
+  x11 --> x20
   x11 -. "막음" .-> x10
-  x11 --> x28
-  x11 --> x29
-  x30["대화 abbess_serei/given_line"]
-  x14 --> x30
-  x14 -. "막음" .-> x13
-  x31["대화 recruit_iren_camp/greet"]
-  x14 --> x31
-  x32["캠프의 이렌 콜( iren )"]
-  x14 --> x32
-  x33["바르탄 영지의 이렌 콜( iren )"]:::neg
-  x14 -. "막음" .-> x33
-  x34["그 밖의 1곳"]
-  x14 --> x34
-  x15 --> x30
-  x35["대화 camp_iren_act1/greet 선택지 3"]
-  x15 --> x35
-  x15 -. "막음" .-> x13
-  x36["대화 iren_hospice/truth 선택지 3"]
-  x15 --> x36
-  x37["대화 iren_last/greet 선택지 3"]
-  x15 --> x37
-  x38["그 밖의 4곳"]
-  x15 --> x38
-  x39["대화 recruit_leonic/greet"]
-  x18 --> x39
-  x40["대화 recruit_leonic/greet 선택지 4"]:::neg
-  x18 -. "막음" .-> x40
-  x41["대화 tithe_night/greet 선택지 5"]
-  x18 --> x41
-  x42["퀘스트 점 찍힌 이름"]
-  x18 --> x42
-  x43["대화 recruit_leonic/after_saved"]:::neg
-  x19 -. "막음" .-> x43
-  x19 -. "막음" .-> x43
+  x11 --> x20
+  x13 -. "막음" .-> x12
+  x21["대화 bond_sayra_3"]
+  x13 --> x21
+  x13 -. "막음" .-> x12
+  x13 --> x21
+  x13 -. "막음" .-> x12
+  x13 --> x21
+  x15 -. "막음" .-> x14
+  x22["대화 bond_tis_3"]
+  x15 --> x22
+  x15 -. "막음" .-> x14
+  x15 --> x22
+  x15 -. "막음" .-> x14
+  x15 --> x22
 ```
 
 ### act1_odric_blackmailed
 
-[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act1_odric_blackmailed) · 켜는 곳 1 · 바꾸는 곳 32 · 막는 곳 13
+[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act1_odric_blackmailed) · 켜는 곳 1 · 바꾸는 곳 47 · 막는 곳 13
 
 ```mermaid
 flowchart LR
@@ -249,123 +212,86 @@ flowchart LR
   x1["act1_odric_blackmailed"]:::flag
   x2["대화 tithe_night/blackmail"]:::src
   x2 --> x1
-  x3["대화 border_threshold"]
+  x3["대화 bond_bruna_2"]
   x1 --> x3
-  x4["act2_started"]:::flag
+  x4["bond_bruna_2"]:::flag
   x3 ==> x4
-  x5["대화 calledan_odric"]
+  x3 ==> x4
+  x3 ==> x4
+  x5["대화 bond_isern_2"]
   x1 --> x5
-  x6["odric_met_3"]:::flag
+  x6["bond_isern_2"]:::flag
   x5 ==> x6
   x5 ==> x6
   x5 ==> x6
-  x7["대화 debt_collector"]
+  x7["대화 bond_leonic_2"]
   x1 --> x7
-  x8["debt_forged"]:::flag
+  x8["bond_leonic_2"]:::flag
   x7 ==> x8
-  x9["debt_shifted_to_odric"]:::flag
-  x7 ==> x9
-  x10["orso_given_to_house"]:::flag
-  x7 ==> x10
-  x11["대화 eve_of_border"]
+  x7 ==> x8
+  x7 ==> x8
+  x9["대화 bond_orso_2"]
+  x1 --> x9
+  x10["bond_orso_2"]:::flag
+  x9 ==> x10
+  x9 ==> x10
+  x9 ==> x10
+  x11["대화 bond_sayra_2"]
   x1 --> x11
-  x12["act1_seven_truth"]:::flag
+  x12["bond_sayra_2"]:::flag
   x11 ==> x12
   x11 ==> x12
   x11 ==> x12
-  x13["대화 eve_of_border/greet 선택지 3"]
+  x13["대화 bond_tis_2"]
   x1 --> x13
-  x14["대화 isern_observatory_door"]:::neg
-  x1 -. "막음" .-> x14
-  x15["대화 recruit_leonic"]
+  x14["bond_tis_2"]:::flag
+  x13 ==> x14
+  x13 ==> x14
+  x13 ==> x14
+  x15["그 밖의 48곳"]
   x1 --> x15
-  x16["leonic_asked"]:::flag
-  x15 ==> x16
-  x17["leonic_met"]:::flag
-  x15 ==> x17
-  x15 ==> x17
-  x18["대화 recruit_leonic/ledger 선택지 1"]:::neg
-  x1 -. "막음" .-> x18
-  x19["대화 recruit_leonic/ledger 선택지 2"]
-  x1 --> x19
-  x20["대화 tithe_night"]:::neg
-  x1 -. "막음" .-> x20
-  x21["대화 vartan_steward/greet 선택지 5"]
-  x1 --> x21
-  x22["호박 평원의 수금 수사 페넬( fenel )"]
-  x1 --> x22
-  x23["dead_fenel"]:::flag
-  x22 ==> x23
-  x24["spared_fenel"]:::flag
-  x22 ==> x24
-  x25["그 밖의 33곳"]
-  x1 --> x25
   x4 -. "막음" .-> x3
-  x26["대화 camp_bruna_act1"]:::neg
-  x4 -. "막음" .-> x26
-  x27["대화 camp_bruna_act2"]
-  x4 --> x27
-  x28["대화 camp_iren_act1"]:::neg
-  x4 -. "막음" .-> x28
-  x29["대화 camp_iren_act2"]
-  x4 --> x29
-  x30["그 밖의 23곳"]
-  x4 --> x30
-  x6 --> x5
-  x6 --> x5
-  x6 --> x5
-  x8 --> x7
-  x31["왕도 칼레단의 수금 수사 페넬( fenel_last )"]
-  x8 --> x31
-  x32["퀘스트 미뤄진 헌납"]
-  x8 --> x32
-  x9 --> x7
-  x9 --> x31
-  x9 --> x32
-  x10 --> x7
-  x10 --> x31
-  x10 --> x32
-  x33["퀘스트 입장료"]
-  x10 --> x33
-  x34["에필로그  orso/orso_1 "]
-  x10 --> x34
-  x35["그 밖의 1곳"]
-  x10 --> x35
+  x16["대화 bond_bruna_3"]
+  x4 --> x16
+  x4 -. "막음" .-> x3
+  x4 --> x16
+  x4 -. "막음" .-> x3
+  x4 --> x16
+  x6 -. "막음" .-> x5
+  x17["대화 bond_isern_3"]
+  x6 --> x17
+  x6 -. "막음" .-> x5
+  x6 --> x17
+  x6 -. "막음" .-> x5
+  x6 --> x17
+  x8 -. "막음" .-> x7
+  x18["대화 bond_leonic_3"]
+  x8 --> x18
+  x8 -. "막음" .-> x7
+  x8 --> x18
+  x8 -. "막음" .-> x7
+  x8 --> x18
+  x10 -. "막음" .-> x9
+  x19["대화 bond_orso_3"]
+  x10 --> x19
+  x10 -. "막음" .-> x9
+  x10 --> x19
+  x10 -. "막음" .-> x9
+  x10 --> x19
   x12 -. "막음" .-> x11
-  x36["퀘스트 반해 낙인"]
-  x12 --> x36
-  x37["퀘스트 경계를 넘어"]
-  x12 --> x37
+  x20["대화 bond_sayra_3"]
+  x12 --> x20
   x12 -. "막음" .-> x11
-  x12 --> x36
-  x12 --> x37
+  x12 --> x20
   x12 -. "막음" .-> x11
-  x12 --> x36
-  x12 --> x37
-  x38["대화 recruit_leonic/greet"]
-  x16 --> x38
-  x39["대화 recruit_leonic/greet 선택지 4"]:::neg
-  x16 -. "막음" .-> x39
-  x40["대화 tithe_night/greet 선택지 5"]
-  x16 --> x40
-  x41["퀘스트 점 찍힌 이름"]
-  x16 --> x41
-  x42["대화 recruit_leonic/after_saved"]:::neg
-  x17 -. "막음" .-> x42
-  x17 -. "막음" .-> x42
-  x43["대화 fenel_note"]:::neg
-  x23 -. "막음" .-> x43
-  x23 -. "막음" .-> x31
-  x44["빛 없는 옥의 수금 수사 페넬( fenel_vault )"]:::neg
-  x23 -. "막음" .-> x44
-  x45["이름의 책  fenel "]
-  x23 --> x45
-  x46["대화 fenel_last/greet 선택지 1"]
-  x24 --> x46
-  x24 --> x43
-  x24 --> x31
-  x24 --> x44
-  x24 -. "막음" .-> x45
+  x12 --> x20
+  x14 -. "막음" .-> x13
+  x21["대화 bond_tis_3"]
+  x14 --> x21
+  x14 -. "막음" .-> x13
+  x14 --> x21
+  x14 -. "막음" .-> x13
+  x14 --> x21
 ```
 
 ### goblins_resettled
@@ -398,11 +324,11 @@ flowchart LR
   x1 --> x10
   x11["대화 recruit_bruna/waiting 선택지 4"]
   x1 --> x11
-  x12["잿개울 골짜기의 고블린 전사( farm_settler_a )"]
+  x12["잿개울 골짜기의 밭에 사는 회색귀( farm_settler_a )"]
   x1 --> x12
-  x13["잿개울 골짜기의 고블린 전사( farm_settler_b )"]
+  x13["잿개울 골짜기의 밭에 사는 회색귀( farm_settler_b )"]
   x1 --> x13
-  x14["잿개울 골짜기의 고블린 전사( farm_settler_c )"]
+  x14["잿개울 골짜기의 밭에 사는 회색귀( farm_settler_c )"]
   x1 --> x14
   x15["잿개울 골짜기 화면  story23 "]
   x1 --> x15
@@ -852,7 +778,7 @@ flowchart LR
 
 ### act2_started
 
-[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act2_started) · 켜는 곳 1 · 바꾸는 곳 19 · 막는 곳 9
+[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act2_started) · 켜는 곳 1 · 바꾸는 곳 36 · 막는 곳 10
 
 ```mermaid
 flowchart LR
@@ -862,40 +788,86 @@ flowchart LR
   x1["act2_started"]:::flag
   x2["대화 border_threshold/cross"]:::src
   x2 --> x1
-  x3["대화 border_threshold"]:::neg
-  x1 -. "막음" .-> x3
-  x4["대화 camp_bruna_act1"]:::neg
-  x1 -. "막음" .-> x4
-  x5["대화 camp_bruna_act2"]
+  x3["대화 bond_bruna_2"]
+  x1 --> x3
+  x4["bond_bruna_2"]:::flag
+  x3 ==> x4
+  x3 ==> x4
+  x3 ==> x4
+  x5["대화 bond_isern_2"]
   x1 --> x5
-  x6["대화 camp_iren_act1"]:::neg
-  x1 -. "막음" .-> x6
-  x7["대화 camp_iren_act2"]
+  x6["bond_isern_2"]:::flag
+  x5 ==> x6
+  x5 ==> x6
+  x5 ==> x6
+  x7["대화 bond_leonic_2"]
   x1 --> x7
-  x8["대화 camp_isern_act1"]:::neg
-  x1 -. "막음" .-> x8
-  x9["대화 camp_isern_act2"]
+  x8["bond_leonic_2"]:::flag
+  x7 ==> x8
+  x7 ==> x8
+  x7 ==> x8
+  x9["대화 bond_orso_2"]
   x1 --> x9
-  x10["isern_left"]:::flag
+  x10["bond_orso_2"]:::flag
   x9 ==> x10
-  x11["대화 camp_leonic_act1"]:::neg
-  x1 -. "막음" .-> x11
-  x12["대화 camp_leonic_act2"]
-  x1 --> x12
-  x13["대화 camp_orso_act1"]:::neg
-  x1 -. "막음" .-> x13
-  x14["대화 camp_orso_act2"]
-  x1 --> x14
-  x15["대화 camp_sayra_act1"]:::neg
-  x1 -. "막음" .-> x15
-  x16["그 밖의 16곳"]
-  x1 --> x16
-  x17["대화 isern_maren/greet 선택지 2"]
-  x10 --> x17
-  x18["대화 isern_maren/greet 선택지 3"]:::neg
-  x10 -. "막음" .-> x18
-  x19["퀘스트 부치지 못한 편지"]
+  x9 ==> x10
+  x9 ==> x10
+  x11["대화 bond_sayra_2"]
+  x1 --> x11
+  x12["bond_sayra_2"]:::flag
+  x11 ==> x12
+  x11 ==> x12
+  x11 ==> x12
+  x13["대화 bond_tis_2"]
+  x1 --> x13
+  x14["bond_tis_2"]:::flag
+  x13 ==> x14
+  x13 ==> x14
+  x13 ==> x14
+  x15["그 밖의 34곳"]
+  x1 --> x15
+  x4 -. "막음" .-> x3
+  x16["대화 bond_bruna_3"]
+  x4 --> x16
+  x4 -. "막음" .-> x3
+  x4 --> x16
+  x4 -. "막음" .-> x3
+  x4 --> x16
+  x6 -. "막음" .-> x5
+  x17["대화 bond_isern_3"]
+  x6 --> x17
+  x6 -. "막음" .-> x5
+  x6 --> x17
+  x6 -. "막음" .-> x5
+  x6 --> x17
+  x8 -. "막음" .-> x7
+  x18["대화 bond_leonic_3"]
+  x8 --> x18
+  x8 -. "막음" .-> x7
+  x8 --> x18
+  x8 -. "막음" .-> x7
+  x8 --> x18
+  x10 -. "막음" .-> x9
+  x19["대화 bond_orso_3"]
   x10 --> x19
+  x10 -. "막음" .-> x9
+  x10 --> x19
+  x10 -. "막음" .-> x9
+  x10 --> x19
+  x12 -. "막음" .-> x11
+  x20["대화 bond_sayra_3"]
+  x12 --> x20
+  x12 -. "막음" .-> x11
+  x12 --> x20
+  x12 -. "막음" .-> x11
+  x12 --> x20
+  x14 -. "막음" .-> x13
+  x21["대화 bond_tis_3"]
+  x14 --> x21
+  x14 -. "막음" .-> x13
+  x14 --> x21
+  x14 -. "막음" .-> x13
+  x14 --> x21
 ```
 
 ### house_kept_freed
@@ -959,11 +931,11 @@ flowchart LR
   x6 --> x5
   x26["대화 abbess_serei/shelter 선택지 6"]:::neg
   x6 -. "막음" .-> x26
-  x27["저녁의 집 본원의 늘어진 그림자( long_shadow_0 )"]:::neg
+  x27["저녁의 집 본원의 긴 그림자( long_shadow_0 )"]:::neg
   x6 -. "막음" .-> x27
-  x28["저녁의 집 본원의 늘어진 그림자( long_shadow_1 )"]:::neg
+  x28["저녁의 집 본원의 긴 그림자( long_shadow_1 )"]:::neg
   x6 -. "막음" .-> x28
-  x29["저녁의 집 본원의 늘어진 그림자( long_shadow_2 )"]:::neg
+  x29["저녁의 집 본원의 긴 그림자( long_shadow_2 )"]:::neg
   x6 -. "막음" .-> x29
   x30["그 밖의 5곳"]
   x6 --> x30
@@ -1037,7 +1009,7 @@ flowchart LR
   x1 --> x9
   x10["대화 orel_letters/greet 선택지 2"]:::neg
   x1 -. "막음" .-> x10
-  x11["왕도 칼레단의 원장 세레이 담( serei_square )"]
+  x11["왕도 칼레단의 원장 세레이( serei_square )"]
   x1 --> x11
   x12["dead_serei"]:::flag
   x11 ==> x12
@@ -1056,11 +1028,11 @@ flowchart LR
   x4 --> x3
   x19["대화 abbess_serei/shelter 선택지 6"]:::neg
   x4 -. "막음" .-> x19
-  x20["저녁의 집 본원의 늘어진 그림자( long_shadow_0 )"]:::neg
+  x20["저녁의 집 본원의 긴 그림자( long_shadow_0 )"]:::neg
   x4 -. "막음" .-> x20
-  x21["저녁의 집 본원의 늘어진 그림자( long_shadow_1 )"]:::neg
+  x21["저녁의 집 본원의 긴 그림자( long_shadow_1 )"]:::neg
   x4 -. "막음" .-> x21
-  x22["저녁의 집 본원의 늘어진 그림자( long_shadow_2 )"]:::neg
+  x22["저녁의 집 본원의 긴 그림자( long_shadow_2 )"]:::neg
   x4 -. "막음" .-> x22
   x23["그 밖의 5곳"]
   x4 --> x23
@@ -1124,13 +1096,13 @@ flowchart LR
   x4 ==> x7
   x8["대화 calledan_factions/greet 선택지 6"]
   x1 --> x8
-  x9["대화 camp_torvan_act2/greet 선택지 4"]
+  x9["대화 camp_torvan_act2/greet 선택지 5"]
   x1 --> x9
   x10["대화 orel_letters/greet 선택지 1"]
   x1 --> x10
   x11["대화 orel_letters/greet 선택지 2"]:::neg
   x1 -. "막음" .-> x11
-  x12["왕도 칼레단의 원장 세레이 담( serei_square )"]
+  x12["왕도 칼레단의 원장 세레이( serei_square )"]
   x1 --> x12
   x13["dead_serei"]:::flag
   x12 ==> x13
@@ -1149,11 +1121,11 @@ flowchart LR
   x5 --> x4
   x20["대화 abbess_serei/shelter 선택지 6"]:::neg
   x5 -. "막음" .-> x20
-  x21["저녁의 집 본원의 늘어진 그림자( long_shadow_0 )"]:::neg
+  x21["저녁의 집 본원의 긴 그림자( long_shadow_0 )"]:::neg
   x5 -. "막음" .-> x21
-  x22["저녁의 집 본원의 늘어진 그림자( long_shadow_1 )"]:::neg
+  x22["저녁의 집 본원의 긴 그림자( long_shadow_1 )"]:::neg
   x5 -. "막음" .-> x22
-  x23["저녁의 집 본원의 늘어진 그림자( long_shadow_2 )"]:::neg
+  x23["저녁의 집 본원의 긴 그림자( long_shadow_2 )"]:::neg
   x5 -. "막음" .-> x23
   x24["그 밖의 5곳"]
   x5 --> x24
@@ -1197,7 +1169,7 @@ flowchart LR
 
 ### seventh_anchor_cut
 
-[깃발 문서](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_cut) · 켜는 곳 2 · 바꾸는 곳 29 · 막는 곳 32
+[깃발 문서](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_cut) · 켜는 곳 2 · 바꾸는 곳 31 · 막는 곳 46
 
 ```mermaid
 flowchart LR
@@ -1213,70 +1185,82 @@ flowchart LR
   x1 -. "막음" .-> x4
   x5["대화 calledan_factions/greet 선택지 2"]
   x1 --> x5
-  x6["대화 marok_camp/greet 선택지 8"]
+  x6["대화 gd_ruo"]
   x1 --> x6
-  x7["대화 sayra_gate"]
+  x7["대화 hp_dorrin"]
   x1 --> x7
-  x8["sayra_confessed_player"]:::flag
+  x8["hp_asked"]:::flag
   x7 ==> x8
-  x9["sayra_confessed_torvan"]:::flag
+  x9["hp_bag_back"]:::flag
   x7 ==> x9
   x7 ==> x9
-  x10["대화 sky_sinks"]
+  x10["대화 marok_camp/greet 선택지 8"]
   x1 --> x10
-  x11["대화 torvan_faces"]:::neg
-  x1 -. "막음" .-> x11
-  x12["대화 torvan_rine"]
-  x1 --> x12
-  x13["rine_knows_father"]:::flag
-  x12 ==> x13
-  x14["torvan_daughter_left"]:::flag
-  x12 ==> x14
-  x15["torvan_daughter_woken"]:::flag
-  x12 ==> x15
-  x16["대화 torvan_rine/greet 선택지 1"]
+  x11["대화 sayra_gate"]
+  x1 --> x11
+  x12["sayra_confessed_player"]:::flag
+  x11 ==> x12
+  x13["sayra_confessed_torvan"]:::flag
+  x11 ==> x13
+  x11 ==> x13
+  x14["대화 sky_sinks"]
+  x1 --> x14
+  x15["대화 torvan_faces"]:::neg
+  x1 -. "막음" .-> x15
+  x16["대화 torvan_rine"]
   x1 --> x16
-  x17["왕도 칼레단의 테반 루크( teven )"]:::neg
-  x1 -. "막음" .-> x17
-  x18["왕도 칼레단 장면 인물  teven_beam "]:::neg
-  x1 -. "막음" .-> x18
-  x19["왕도 칼레단 살펴보기 무너진 망루  tower_shut "]
-  x1 --> x19
-  x20["그 밖의 49곳"]
+  x17["rine_knows_father"]:::flag
+  x16 ==> x17
+  x18["torvan_daughter_left"]:::flag
+  x16 ==> x18
+  x19["torvan_daughter_woken"]:::flag
+  x16 ==> x19
+  x20["대화 torvan_rine/greet 선택지 1"]
   x1 --> x20
-  x21["퀘스트 놓은 손"]
-  x8 --> x21
-  x22["대화 camp_sayra_act2/greet 선택지 2"]
-  x9 --> x22
-  x9 --> x21
-  x9 --> x22
-  x9 --> x21
-  x23["대화 rine_camp"]
-  x13 --> x23
-  x24["퀘스트 일곱째 관문"]
+  x21["왕도 칼레단의 테반 루크( teven )"]:::neg
+  x1 -. "막음" .-> x21
+  x22["그 밖의 65곳"]
+  x1 --> x22
+  x8 --> x7
+  x23["퀘스트 늦은 편지"]
+  x8 --> x23
+  x9 -. "막음" .-> x7
+  x9 -. "막음" .-> x23
+  x9 -. "막음" .-> x7
+  x9 -. "막음" .-> x23
+  x24["대화 bond_sayra_3"]
+  x12 --> x24
+  x25["퀘스트 놓은 손"]
+  x12 --> x25
   x13 --> x24
-  x25["대화 camp_torvan_act2/greet 선택지 2"]
-  x14 --> x25
-  x26["대화 torvan_gate/greet 선택지 5"]
-  x14 --> x26
-  x27["대화 torvan_gate/held"]
-  x14 --> x27
-  x28["대화 torvan_gate/stayed"]
-  x14 --> x28
-  x14 -. "막음" .-> x12
-  x29["그 밖의 3곳"]
-  x14 --> x29
-  x30["대화 camp_torvan_act2/greet 선택지 1"]
-  x15 --> x30
-  x15 -. "막음" .-> x25
-  x31["대화 camp_torvan_act2/greet 선택지 4"]
-  x15 --> x31
-  x32["대화 camp_torvan_act2/greet 선택지 6"]
-  x15 --> x32
-  x33["대화 garden_vesperon/greet 선택지 3"]:::neg
-  x15 -. "막음" .-> x33
-  x34["그 밖의 19곳"]
-  x15 --> x34
+  x26["대화 camp_sayra_act2/greet 선택지 3"]
+  x13 --> x26
+  x13 --> x25
+  x13 --> x24
+  x13 --> x26
+  x13 --> x25
+  x27["대화 rine_camp"]
+  x17 --> x27
+  x28["퀘스트 일곱째 관문"]
+  x17 --> x28
+  x29["대화 bond_torvan_3"]
+  x18 --> x29
+  x30["대화 camp_torvan_act2/greet 선택지 3"]
+  x18 --> x30
+  x31["대화 torvan_gate/greet 선택지 5"]
+  x18 --> x31
+  x32["대화 torvan_gate/held"]
+  x18 --> x32
+  x33["그 밖의 5곳"]
+  x18 --> x33
+  x19 --> x29
+  x34["대화 camp_torvan_act2/greet 선택지 2"]
+  x19 --> x34
+  x19 -. "막음" .-> x30
+  x35["대화 camp_torvan_act2/greet 선택지 5"]
+  x19 --> x35
+  x36["그 밖의 21곳"]
+  x19 --> x36
 ```
 
 ### seventh_anchor_kept
@@ -1411,7 +1395,7 @@ flowchart LR
 
 ### bruna_goddess_released
 
-[깃발 문서](../10_World_State_and_Flags/flags_abc.md#bruna_goddess_released) · 켜는 곳 1 · 바꾸는 곳 10 · 막는 곳 4
+[깃발 문서](../10_World_State_and_Flags/flags_abc.md#bruna_goddess_released) · 켜는 곳 1 · 바꾸는 곳 12 · 막는 곳 4
 
 ```mermaid
 flowchart LR
@@ -1421,49 +1405,42 @@ flowchart LR
   x1["bruna_goddess_released"]:::flag
   x2["대화 olune_last/released"]:::src
   x2 --> x1
-  x3["대화 camp_bruna_act2/greet 선택지 2"]
+  x3["대화 bond_bruna_3"]
   x1 --> x3
-  x4["대화 olune_last"]:::neg
-  x1 -. "막음" .-> x4
-  x5["대화 serei_olune"]
+  x4["bond_bruna_3"]:::flag
+  x3 ==> x4
+  x3 ==> x4
+  x3 ==> x4
+  x5["대화 camp_bruna_act2/greet 선택지 3"]
   x1 --> x5
-  x6["올루네 사원 장면 인물  olune "]:::neg
+  x6["대화 olune_last"]:::neg
   x1 -. "막음" .-> x6
-  x7["올루네 사원 화면  mood1 "]
+  x7["대화 serei_olune"]
   x1 --> x7
-  x8["올루네 사원 화면  mover21_olune_open "]:::neg
+  x8["올루네 사원 장면 인물  olune "]:::neg
   x1 -. "막음" .-> x8
-  x9["올루네 사원 화면  mover22_olune_after "]
+  x9["올루네 사원 화면  mood1 "]
   x1 --> x9
-  x10["컷신  olune_goddess (올루네 사원)"]:::neg
+  x10["올루네 사원 화면  mover21_olune_open "]:::neg
   x1 -. "막음" .-> x10
-  x11["컷신  olune_rest (올루네 사원)"]
+  x11["올루네 사원 화면  mover22_olune_after "]
   x1 --> x11
-  x12["퀘스트 하루를 닫는 노래"]
-  x1 --> x12
-  x13["종  bell_5 "]
+  x12["컷신  olune_goddess (올루네 사원)"]:::neg
+  x1 -. "막음" .-> x12
+  x13["컷신  olune_rest (올루네 사원)"]
   x1 --> x13
-  x14["bell_5"]:::flag
-  x13 ==> x14
-  x15["그 밖의 2곳"]
+  x14["퀘스트 하루를 닫는 노래"]
+  x1 --> x14
+  x15["그 밖의 4곳"]
   x1 --> x15
-  x16["대화 calledan_odric"]
-  x14 --> x16
-  x17["대화 ose_healer/greet 선택지 2"]
-  x14 --> x17
-  x18["호박 평원의 할다( halda )"]:::neg
-  x14 -. "막음" .-> x18
-  x19["호박 평원 살펴보기 경계가 서 있던 자리  border_gone "]
-  x14 --> x19
-  x20["호박 평원 맵 이동 → 바르탄, 먹힌 뒤"]
-  x14 --> x20
-  x21["그 밖의 7곳"]
-  x14 --> x21
+  x4 -. "막음" .-> x3
+  x4 -. "막음" .-> x3
+  x4 -. "막음" .-> x3
 ```
 
 ### bruna_mantle_taken
 
-[깃발 문서](../10_World_State_and_Flags/flags_abc.md#bruna_mantle_taken) · 켜는 곳 1 · 바꾸는 곳 9 · 막는 곳 4
+[깃발 문서](../10_World_State_and_Flags/flags_abc.md#bruna_mantle_taken) · 켜는 곳 1 · 바꾸는 곳 11 · 막는 곳 5
 
 ```mermaid
 flowchart LR
@@ -1473,51 +1450,42 @@ flowchart LR
   x1["bruna_mantle_taken"]:::flag
   x2["대화 olune_last/mantle"]:::src
   x2 --> x1
-  x3["대화 camp_bruna_act2/greet 선택지 3"]
+  x3["대화 bond_bruna_3"]
   x1 --> x3
-  x4["대화 last_bell/greet 선택지 6"]
-  x1 --> x4
-  x5["대화 olune_last"]:::neg
-  x1 -. "막음" .-> x5
-  x6["대화 serei_olune"]
+  x4["bond_bruna_3"]:::flag
+  x3 ==> x4
+  x3 ==> x4
+  x3 ==> x4
+  x5["대화 camp_bruna_act2/greet 선택지 4"]
+  x1 --> x5
+  x6["대화 last_bell/greet 선택지 6"]
   x1 --> x6
-  x7["대화 vesperon_last/q2 선택지 7"]
-  x1 --> x7
-  x8["올루네 사원 장면 인물  olune "]:::neg
-  x1 -. "막음" .-> x8
-  x9["올루네 사원 화면  mover21_olune_open "]:::neg
-  x1 -. "막음" .-> x9
-  x10["올루네 사원 화면  mover22_olune_after "]
-  x1 --> x10
-  x11["컷신  olune_goddess (올루네 사원)"]:::neg
+  x7["대화 olune_last"]:::neg
+  x1 -. "막음" .-> x7
+  x8["대화 serei_olune"]
+  x1 --> x8
+  x9["대화 vesperon_last/q2 선택지 7"]
+  x1 --> x9
+  x10["올루네 사원 장면 인물  olune "]:::neg
+  x1 -. "막음" .-> x10
+  x11["올루네 사원 화면  mover21_olune_open "]:::neg
   x1 -. "막음" .-> x11
-  x12["퀘스트 하루를 닫는 노래"]
+  x12["올루네 사원 화면  mover22_olune_after "]
   x1 --> x12
-  x13["에필로그  bruna/bruna_1 "]
-  x1 --> x13
-  x14["종  bell_5 "]
+  x13["컷신  olune_goddess (올루네 사원)"]:::neg
+  x1 -. "막음" .-> x13
+  x14["퀘스트 하루를 닫는 노래"]
   x1 --> x14
-  x15["bell_5"]:::flag
-  x14 ==> x15
-  x16["그 밖의 1곳"]
-  x1 --> x16
-  x17["대화 calledan_odric"]
-  x15 --> x17
-  x18["대화 ose_healer/greet 선택지 2"]
-  x15 --> x18
-  x19["호박 평원의 할다( halda )"]:::neg
-  x15 -. "막음" .-> x19
-  x20["호박 평원 살펴보기 경계가 서 있던 자리  border_gone "]
-  x15 --> x20
-  x21["호박 평원 맵 이동 → 바르탄, 먹힌 뒤"]
-  x15 --> x21
-  x22["그 밖의 7곳"]
-  x15 --> x22
+  x15["그 밖의 4곳"]
+  x1 --> x15
+  x4 -. "막음" .-> x3
+  x4 -. "막음" .-> x3
+  x4 -. "막음" .-> x3
 ```
 
 ### bruna_voice_embraced
 
-[깃발 문서](../10_World_State_and_Flags/flags_abc.md#bruna_voice_embraced) · 켜는 곳 1 · 바꾸는 곳 12 · 막는 곳 4
+[깃발 문서](../10_World_State_and_Flags/flags_abc.md#bruna_voice_embraced) · 켜는 곳 1 · 바꾸는 곳 14 · 막는 곳 4
 
 ```mermaid
 flowchart LR
@@ -1527,45 +1495,51 @@ flowchart LR
   x1["bruna_voice_embraced"]:::flag
   x2["대화 olune_last/embraced"]:::src
   x2 --> x1
-  x3["대화 bruna_high_priest"]
+  x3["대화 bond_bruna_3"]
   x1 --> x3
-  x4["bruna_put_down_bell"]:::flag
+  x4["bond_bruna_3"]:::flag
   x3 ==> x4
-  x5["대화 olune_last"]:::neg
-  x1 -. "막음" .-> x5
-  x6["대화 serei_olune"]
-  x1 --> x6
-  x7["해시계탑의 브루나 오스케( high_priest_bruna )"]
-  x1 --> x7
-  x8["dead_bruna_foe"]:::flag
-  x7 ==> x8
-  x9["spared_bruna_foe"]:::flag
-  x7 ==> x9
-  x10["해시계탑의 저녁의 수사( chapel_brother_0 )"]
-  x1 --> x10
-  x11["해시계탑의 저녁의 수사( chapel_brother_1 )"]
-  x1 --> x11
-  x12["해시계탑의 저녁의 수사( chapel_brother_2 )"]
+  x3 ==> x4
+  x3 ==> x4
+  x5["대화 bruna_high_priest"]
+  x1 --> x5
+  x6["bruna_put_down_bell"]:::flag
+  x5 ==> x6
+  x7["대화 olune_last"]:::neg
+  x1 -. "막음" .-> x7
+  x8["대화 serei_olune"]
+  x1 --> x8
+  x9["해시계탑의 브루나 오스케( high_priest_bruna )"]
+  x1 --> x9
+  x10["dead_bruna_foe"]:::flag
+  x9 ==> x10
+  x11["spared_bruna_foe"]:::flag
+  x9 ==> x11
+  x12["해시계탑의 저녁의 수사( chapel_brother_0 )"]
   x1 --> x12
-  x13["올루네 사원 장면 인물  olune "]:::neg
-  x1 -. "막음" .-> x13
-  x14["올루네 사원 화면  mover21_olune_open "]:::neg
-  x1 -. "막음" .-> x14
-  x15["올루네 사원 화면  mover22_olune_after "]
-  x1 --> x15
-  x16["컷신  olune_goddess (올루네 사원)"]:::neg
+  x13["해시계탑의 저녁의 수사( chapel_brother_1 )"]
+  x1 --> x13
+  x14["해시계탑의 저녁의 수사( chapel_brother_2 )"]
+  x1 --> x14
+  x15["올루네 사원 장면 인물  olune "]:::neg
+  x1 -. "막음" .-> x15
+  x16["올루네 사원 화면  mover21_olune_open "]:::neg
   x1 -. "막음" .-> x16
-  x17["퀘스트 하루를 닫는 노래"]
+  x17["올루네 사원 화면  mover22_olune_after "]
   x1 --> x17
-  x18["그 밖의 4곳"]
+  x18["그 밖의 6곳"]
   x1 --> x18
-  x4 --> x17
-  x19["에필로그  bruna/bruna_2 "]
-  x4 --> x19
-  x8 --> x17
-  x20["이름의 책  bruna_foe "]
-  x8 --> x20
-  x9 -. "막음" .-> x20
+  x4 -. "막음" .-> x3
+  x4 -. "막음" .-> x3
+  x4 -. "막음" .-> x3
+  x19["퀘스트 하루를 닫는 노래"]
+  x6 --> x19
+  x20["에필로그  bruna/bruna_2 "]
+  x6 --> x20
+  x10 --> x19
+  x21["이름의 책  bruna_foe "]
+  x10 --> x21
+  x11 -. "막음" .-> x21
 ```
 
 ### vesperon_heard_out
@@ -1724,7 +1698,7 @@ flowchart LR
   x1["mark_spread_3"]:::flag
   x2["대화 dream_garden_4/accept"]:::src
   x2 --> x1
-  x3["대화 camp_sayra_act3/greet 선택지 3"]
+  x3["대화 camp_sayra_act3/greet 선택지 4"]
   x1 --> x3
   x4["대화 last_bell/greet 선택지 3"]
   x1 --> x4
@@ -1777,7 +1751,7 @@ flowchart LR
 
 ### act3_started
 
-[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act3_started) · 켜는 곳 1 · 바꾸는 곳 18 · 막는 곳 7
+[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act3_started) · 켜는 곳 1 · 바꾸는 곳 18 · 막는 곳 10
 
 ```mermaid
 flowchart LR
@@ -1793,26 +1767,46 @@ flowchart LR
   x1 -. "막음" .-> x4
   x5["대화 camp_bruna_act3"]
   x1 --> x5
-  x6["대화 camp_iren_act2"]:::neg
-  x1 -. "막음" .-> x6
-  x7["대화 camp_iren_act3"]
-  x1 --> x7
-  x8["대화 camp_isern_act2"]:::neg
-  x1 -. "막음" .-> x8
-  x9["대화 camp_isern_act3"]
-  x1 --> x9
-  x10["대화 camp_leonic_act2"]:::neg
+  x6["ended_bruna"]:::flag
+  x5 ==> x6
+  x7["대화 camp_iren_act2"]:::neg
+  x1 -. "막음" .-> x7
+  x8["대화 camp_iren_act3"]
+  x1 --> x8
+  x9["ended_iren"]:::flag
+  x8 ==> x9
+  x10["대화 camp_isern_act2"]:::neg
   x1 -. "막음" .-> x10
-  x11["대화 camp_leonic_act3"]
+  x11["대화 camp_isern_act3"]
   x1 --> x11
-  x12["대화 camp_orso_act2"]:::neg
-  x1 -. "막음" .-> x12
-  x13["대화 camp_orso_act3"]
-  x1 --> x13
-  x14["대화 camp_sayra_act2"]:::neg
-  x1 -. "막음" .-> x14
-  x15["그 밖의 13곳"]
-  x1 --> x15
+  x12["ended_isern"]:::flag
+  x11 ==> x12
+  x13["대화 camp_leonic_act2"]:::neg
+  x1 -. "막음" .-> x13
+  x14["대화 camp_leonic_act3"]
+  x1 --> x14
+  x15["ended_leonic"]:::flag
+  x14 ==> x15
+  x16["대화 camp_orso_act2"]:::neg
+  x1 -. "막음" .-> x16
+  x17["대화 camp_orso_act3"]
+  x1 --> x17
+  x18["ended_orso"]:::flag
+  x17 ==> x18
+  x19["대화 camp_sayra_act2"]:::neg
+  x1 -. "막음" .-> x19
+  x20["그 밖의 16곳"]
+  x1 --> x20
+  x21["에필로그  love_bruna "]:::neg
+  x6 -. "막음" .-> x21
+  x22["에필로그  love_iren "]:::neg
+  x9 -. "막음" .-> x22
+  x23["에필로그  love_isern "]:::neg
+  x12 -. "막음" .-> x23
+  x24["에필로그  love_leonic "]:::neg
+  x15 -. "막음" .-> x24
+  x25["에필로그  love_orso "]:::neg
+  x18 -. "막음" .-> x25
 ```
 
 ### gate_open
@@ -1837,17 +1831,17 @@ flowchart LR
   x6 --> x1
   x7["대화 gnomon_gate"]:::neg
   x1 -. "막음" .-> x7
-  x8["왕도 칼레단의 늘어진 그림자( gate_shade_0 )"]:::neg
+  x8["왕도 칼레단의 긴 그림자( gate_shade_0 )"]:::neg
   x1 -. "막음" .-> x8
-  x9["왕도 칼레단의 늘어진 그림자( gate_shade_1 )"]:::neg
+  x9["왕도 칼레단의 긴 그림자( gate_shade_1 )"]:::neg
   x1 -. "막음" .-> x9
-  x10["왕도 칼레단의 늘어진 그림자( gate_shade_2 )"]:::neg
+  x10["왕도 칼레단의 긴 그림자( gate_shade_2 )"]:::neg
   x1 -. "막음" .-> x10
-  x11["왕도 칼레단의 늘어진 그림자( gate_shade_3 )"]:::neg
+  x11["왕도 칼레단의 긴 그림자( gate_shade_3 )"]:::neg
   x1 -. "막음" .-> x11
   x12["왕도 칼레단 맵 이동 → 해시계탑"]
   x1 --> x12
-  x13["왕도 칼레단 화면  mood13 "]
+  x13["왕도 칼레단 화면  mood20 "]
   x1 --> x13
   x14["컷신  calledan_gate (왕도 칼레단)"]:::neg
   x1 -. "막음" .-> x14
@@ -1957,7 +1951,7 @@ flowchart LR
   x5 ==> x7
   x8["대화 gnomon_gate/greet 선택지 5"]
   x1 --> x8
-  x9["왕도 칼레단의 원장 세레이 담( serei_square )"]:::neg
+  x9["왕도 칼레단의 원장 세레이( serei_square )"]:::neg
   x1 -. "막음" .-> x9
   x10["왕도 칼레단의 저녁의 집 수사( square_brother_0 )"]:::neg
   x1 -. "막음" .-> x10
@@ -2138,7 +2132,7 @@ flowchart LR
 
 ### isern_took_heir
 
-[깃발 문서](../10_World_State_and_Flags/flags_ghij.md#isern_took_heir) · 켜는 곳 1 · 바꾸는 곳 4 · 막는 곳 1
+[깃발 문서](../10_World_State_and_Flags/flags_ghij.md#isern_took_heir) · 켜는 곳 1 · 바꾸는 곳 4 · 막는 곳 2
 
 ```mermaid
 flowchart LR
@@ -2156,6 +2150,8 @@ flowchart LR
   x1 --> x5
   x6["에필로그  isern/isern_7 "]
   x1 --> x6
+  x7["에필로그  love_isern "]:::neg
+  x1 -. "막음" .-> x7
 ```
 
 ### act3_vesperon_yielded
@@ -2222,32 +2218,34 @@ flowchart LR
   x8 --> x26
   x27["에필로그  iren/iren_7 "]
   x8 --> x27
-  x28["해시계탑의 이렌 콜( iren_foe )"]
-  x9 --> x28
-  x9 --> x22
-  x29["에필로그  iren/iren_8 "]
+  x28["에필로그  love_iren/love_iren_sun "]
+  x8 --> x28
+  x29["해시계탑의 이렌 콜( iren_foe )"]
   x9 --> x29
-  x30["퀘스트 반해 낙인"]
-  x11 --> x30
-  x11 --> x17
-  x31["에필로그  world/shattered "]
+  x9 --> x22
+  x30["에필로그  iren/iren_8 "]
+  x9 --> x30
+  x31["퀘스트 반해 낙인"]
   x11 --> x31
-  x32["에필로그  torvan/torvan_6 "]
+  x11 --> x17
+  x32["에필로그  world/shattered "]
   x11 --> x32
-  x12 --> x30
+  x33["에필로그  torvan/torvan_6 "]
+  x11 --> x33
+  x12 --> x31
   x12 --> x17
-  x33["에필로그  last/full "]
-  x12 --> x33
-  x13 --> x30
+  x34["에필로그  last/full "]
+  x12 --> x34
+  x13 --> x31
   x13 --> x17
-  x34["에필로그  world/gentle "]
-  x13 --> x34
-  x35["에필로그  regions/gate_evening "]
+  x35["에필로그  world/gentle "]
   x13 --> x35
-  x36["에필로그  regions/sanctuary "]
+  x36["에필로그  regions/gate_evening "]
   x13 --> x36
-  x37["그 밖의 5곳"]
+  x37["에필로그  regions/sanctuary "]
   x13 --> x37
+  x38["그 밖의 5곳"]
+  x13 --> x38
 ```
 
 ### act3_vesperon_fell
@@ -2326,32 +2324,34 @@ flowchart LR
   x12 --> x31
   x32["에필로그  iren/iren_7 "]
   x12 --> x32
-  x33["해시계탑의 이렌 콜( iren_foe )"]
-  x13 --> x33
-  x13 --> x27
-  x34["에필로그  iren/iren_8 "]
+  x33["에필로그  love_iren/love_iren_sun "]
+  x12 --> x33
+  x34["해시계탑의 이렌 콜( iren_foe )"]
   x13 --> x34
-  x35["퀘스트 반해 낙인"]
-  x15 --> x35
-  x15 --> x23
-  x36["에필로그  world/shattered "]
+  x13 --> x27
+  x35["에필로그  iren/iren_8 "]
+  x13 --> x35
+  x36["퀘스트 반해 낙인"]
   x15 --> x36
-  x37["에필로그  torvan/torvan_6 "]
+  x15 --> x23
+  x37["에필로그  world/shattered "]
   x15 --> x37
-  x16 --> x35
+  x38["에필로그  torvan/torvan_6 "]
+  x15 --> x38
+  x16 --> x36
   x16 --> x23
-  x38["에필로그  last/full "]
-  x16 --> x38
-  x17 --> x35
+  x39["에필로그  last/full "]
+  x16 --> x39
+  x17 --> x36
   x17 --> x23
-  x39["에필로그  world/gentle "]
-  x17 --> x39
-  x40["에필로그  regions/gate_evening "]
+  x40["에필로그  world/gentle "]
   x17 --> x40
-  x41["에필로그  regions/sanctuary "]
+  x41["에필로그  regions/gate_evening "]
   x17 --> x41
-  x42["그 밖의 5곳"]
+  x42["에필로그  regions/sanctuary "]
   x17 --> x42
+  x43["그 밖의 5곳"]
+  x17 --> x43
 ```
 
 ### act3_walked_away
@@ -2388,7 +2388,7 @@ flowchart LR
 
 ### act3_sun_set_free
 
-[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act3_sun_set_free) · 켜는 곳 2 · 바꾸는 곳 16 · 막는 곳 0
+[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act3_sun_set_free) · 켜는 곳 2 · 바꾸는 곳 28 · 막는 곳 0
 
 ```mermaid
 flowchart LR
@@ -2424,7 +2424,7 @@ flowchart LR
   x1 --> x14
   x15["에필로그  byroads/nh_bright "]
   x1 --> x15
-  x16["그 밖의 4곳"]
+  x16["그 밖의 16곳"]
   x1 --> x16
 ```
 
@@ -2560,7 +2560,7 @@ flowchart LR
 
 ### world_sun_set
 
-[깃발 문서](../10_World_State_and_Flags/flags_wxyz.md#world_sun_set) · 켜는 곳 5 · 바꾸는 곳 32 · 막는 곳 0
+[깃발 문서](../10_World_State_and_Flags/flags_wxyz.md#world_sun_set) · 켜는 곳 5 · 바꾸는 곳 40 · 막는 곳 0
 
 ```mermaid
 flowchart LR
@@ -2602,13 +2602,13 @@ flowchart LR
   x1 --> x17
   x18["에필로그  isern/isern_1 "]
   x1 --> x18
-  x19["그 밖의 20곳"]
+  x19["그 밖의 28곳"]
   x1 --> x19
 ```
 
 ### world_endless
 
-[깃발 문서](../10_World_State_and_Flags/flags_wxyz.md#world_endless) · 켜는 곳 3 · 바꾸는 곳 16 · 막는 곳 1
+[깃발 문서](../10_World_State_and_Flags/flags_wxyz.md#world_endless) · 켜는 곳 3 · 바꾸는 곳 24 · 막는 곳 1
 
 ```mermaid
 flowchart LR
@@ -2646,6 +2646,6 @@ flowchart LR
   x1 --> x15
   x16["에필로그  bruna/bruna_3 "]
   x1 --> x16
-  x17["그 밖의 5곳"]
+  x17["그 밖의 13곳"]
   x1 --> x17
 ```

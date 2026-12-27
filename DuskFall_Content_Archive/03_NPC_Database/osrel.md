@@ -1,9 +1,9 @@
-# 부원장 오스렐 (osrel)
+# 천문원장 오스렐 (osrel)
 
 | 항목 | 내용 |
 |---|---|
 | 게임 화면 이름 | 부원장 오스렐 |
-| 영어 이름 | Vice-Director Osrel |
+| 영어 이름 | Osrel the Astronomer |
 | 상태 | **구현 완료** |
 | 한 사람으로 묶은 근거 | story_id |
 | 소속(세력) | `mage_square`, `ob_calc` |
@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 76,75 | `osrel_square` | 중립 | 꺼짐(`dead_osrel`) 그리고 꺼짐(`square_blocked`) | — | `data/maps/calledan.json:1445` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 76,75 | `osrel_square` | 중립 | 꺼짐(`dead_osrel`) 그리고 꺼짐(`square_blocked`) | [st_osrel_square](../04_Dialogue_Database/st_osrel_square.md) | `data/maps/calledan.json:3370` |
 | [옛 천문관](../02_World_and_Maps/old_observatory.md) | (이름 없는 구역 `calc_room`) > 계산실 | 134,4 | `osrel` | 적 | 항상 | — | `data/maps/old_observatory.json:431` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/grave_keeper.webp`
@@ -37,17 +37,29 @@
 
 | 깃발 | 바뀌는 콘텐츠 |
 |---|---|
-| [`dead_osrel`](../10_World_State_and_Flags/flags_def.md#dead_osrel) | 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 7 — 선택지 조건(꺼져 있어야 함)<br>대화 [osrel](../04_Dialogue_Database/osrel.md) — 구역 진입 대화 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [부원장 오스렐](../03_NPC_Database/osrel.md)(`osrel_square`) — 인물·적 등장 조건(꺼져 있어야 함)<br>이름의 책 `osrel` — 이름의 책에 적힘 |
+| [`dead_osrel`](../10_World_State_and_Flags/flags_def.md#dead_osrel) | 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 7 — 선택지 조건(꺼져 있어야 함)<br>대화 [osrel](../04_Dialogue_Database/osrel.md) — 구역 진입 대화 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [천문원장 오스렐](../03_NPC_Database/osrel.md)(`osrel_square`) — 인물·적 등장 조건(꺼져 있어야 함)<br>이름의 책 `osrel` — 이름의 책에 적힘 |
 | [`spared_osrel`](../10_World_State_and_Flags/flags_stuv.md#spared_osrel) | 이름의 책 `osrel` — 이름의 책에 적힘(꺼져 있어야 함) |
 
 **관계·상태 변화**
 
 | 일어나는 곳 | 변화 |
 |---|---|
-| [osrel/yield](../04_Dialogue_Database/osrel.md#node-yield) | 평화: 부원장 오스렐이(가) 중립이 됨 |
-| [osrel/refuse](../04_Dialogue_Database/osrel.md#node-refuse) | **전투 시작/적대**: 부원장 오스렐와 그 세력 |
+| [osrel/yield](../04_Dialogue_Database/osrel.md#node-yield) | 평화: 천문원장 오스렐이(가) 중립이 됨 |
+| [osrel/refuse](../04_Dialogue_Database/osrel.md#node-refuse) | **전투 시작/적대**: 천문원장 오스렐와 그 세력 |
 
 ## 상황별 대사 전문
+
+### 대화 st_osrel_square
+
+전체 분기: [st_osrel_square](../04_Dialogue_Database/st_osrel_square.md)
+
+- 언제: 왕도 칼레단의 부원장 오스렐에게 말 걸기(칸 76,75) — 꺼짐(`dead_osrel`) 그리고 꺼짐(`square_blocked`)
+- 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
+
+| 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
+|---|---|---|---|
+| [greet](../04_Dialogue_Database/st_osrel_square.md#node-greet) | 시작 | 오스렐이 분필로 광장 돌바닥에 원을 그리다가, 굳은 아이의 발끝에서 선을 멈춥니다. 「…이 아이를 옮기지 않고는 원이 닫히지 않는군. 열다섯 해 전에는 옮기라고 했을 거요.」 | `q0` |
+| [q0](../04_Dialogue_Database/st_osrel_square.md#node-q0) | `greet` 1번 | 「원을 비뚤게 그리면 되오. 계산은 내가 고생하면 되고.」 그가 아이를 비켜 선을 구부립니다. | — |
 
 ### 대화 osrel
 

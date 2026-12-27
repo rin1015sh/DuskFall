@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [언덕길](../02_World_and_Maps/ember_road.md) | — | 24,64 | `kiln_man` | 중립 | 항상 | [kiln_couple](../04_Dialogue_Database/kiln_couple.md) | `data/maps/ember_road.json:95` |
+| [언덕길](../02_World_and_Maps/ember_road.md) | — | 24,64 | `kiln_man` | 중립 | 항상 | [kiln_couple](../04_Dialogue_Database/kiln_couple.md) | `data/maps/ember_road.json:593` |
 
 겉모습: 인형 설정 `{"hair": "#4a4038", "skin": "#c89068", "tunic": "#3a3430", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

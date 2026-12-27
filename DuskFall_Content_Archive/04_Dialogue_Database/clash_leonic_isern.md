@@ -81,13 +81,13 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 레오닉 말이 맞아요. 누군가는 세야 해요. | — | → [with_leaver](#node-with_leaver) | 구현 완료 — 엔진 실행 | `45` |
-| 2 | 이세른은 이미 알아요. 벌은 그걸로 충분해요. | — | → [with_other](#node-with_other) | 구현 완료 — 엔진 실행 | `52` |
-| 3 | 두 사람 다 남의 장부를 물려받았잖아요. 서로 겨눌 일이 아니에요. | 🎲 설득(매력) DC 13 | 성공 → [calmed](#node-calmed)<br>실패 → [ignored](#node-ignored)<br>실패 대답: 이세른이 편지지를 접으며 고개를 젓습니다. 이세른: 「난 물려받은 게 아니야. 내 손으로 썼어.」 레오닉: 「예. 그래서 여쭌 것입니다. 저는 제 것이 아닌 줄도 세고 있으니까요.」 두 사람을 한데 묶은 말이 오히려 둘을 갈라놓은 모양입니다. 레오닉이 자리를 뜨고, 그림자는 한 박자 늦게 물러납니다. | 구현 완료 — 엔진 실행 | `59` |
-| 4 | (끼어들지 않는다) | — | → [ignored](#node-ignored) | 구현 완료 — 엔진 실행 | `72` |
+| 2 | 이세른은 이미 알아요. 벌은 그걸로 충분해요. | — | → [with_other](#node-with_other) | 구현 완료 — 엔진 실행 | `53` |
+| 3 | 두 사람 다 남의 장부를 물려받았잖아요. 서로 겨눌 일이 아니에요. | 🎲 설득(매력) DC 13 | 성공 → [calmed](#node-calmed)<br>실패 → [ignored](#node-ignored)<br>실패 대답: 이세른이 편지지를 접으며 고개를 젓습니다. 이세른: 「난 물려받은 게 아니야. 내 손으로 썼어.」 레오닉: 「예. 그래서 여쭌 것입니다. 저는 제 것이 아닌 줄도 세고 있으니까요.」 레오닉이 자리를 뜨고, 그림자는 한 박자 늦게 물러납니다. | 구현 완료 — 엔진 실행 | `61` |
+| 4 | (끼어들지 않는다) | — | → [ignored](#node-ignored) | 구현 완료 — 엔진 실행 | `75` |
 
 ### node with_leaver
 
-`data/dialogues/clash_leonic_isern.json:81` · 화자 레오닉과 이세른 · **대화 끝**
+`data/dialogues/clash_leonic_isern.json:84` · 화자 레오닉과 이세른 · **대화 끝**
 
 > 이세른: 「[sad]…같이 세어 줄래? [slow]혼자 세면 숫자가 자꾸 얼굴이 돼.[/slow][/sad]」 레오닉은 대답 대신 모자를 벗고 이세른 옆에 앉습니다.
 
@@ -95,7 +95,7 @@ flowchart TD
 
 ### node with_other
 
-`data/dialogues/clash_leonic_isern.json:95` · 화자 레오닉과 이세른 · **대화 끝**
+`data/dialogues/clash_leonic_isern.json:98` · 화자 레오닉과 이세른 · **대화 끝**
 
 > 레오닉의 모자챙이 내려와 눈을 가립니다. 레오닉: 「[stern]충분하다. 저희 집 식탁에서도 자주 듣던 말씀입니다. 대개는 누가 더 묻지 못하게 하실 때였습니다.[/stern]」
 
@@ -103,7 +103,7 @@ flowchart TD
 
 ### node ignored
 
-`data/dialogues/clash_leonic_isern.json:113` · 화자 레오닉과 이세른 · **대화 끝**
+`data/dialogues/clash_leonic_isern.json:116` · 화자 레오닉과 이세른 · **대화 끝**
 
 > 누구도 말리지 않자 이세른이 편지지를 반듯하게 접습니다. 이세른: 「…그러면 각자의 장부는 각자 덮는 것으로 하겠습니다.」 레오닉이 자리를 뜨고, 그림자는 한 박자 늦게 물러납니다.
 
@@ -111,7 +111,7 @@ flowchart TD
 
 ### node calmed
 
-`data/dialogues/clash_leonic_isern.json:131` · 화자 레오닉과 이세른 · **대화 끝**
+`data/dialogues/clash_leonic_isern.json:134` · 화자 레오닉과 이세른 · **대화 끝**
 
 > 이세른: 「네 아버지 장부, 지금도 있어?」 레오닉: 「…있습니다.」 이세른: 「내 것도 있어. 둘 다 펴 놓자. 끝까지.」
 
@@ -119,19 +119,19 @@ flowchart TD
 
 ### node again
 
-`data/dialogues/clash_leonic_isern.json:149` · 화자 레오닉과 이세른
+`data/dialogues/clash_leonic_isern.json:152` · 화자 레오닉과 이세른
 
 > 레오닉의 그림자가 레오닉보다 먼저 일어섭니다. 이번에는 이세른이 아니라 당신에게 묻습니다. 레오닉: 「[stern]한 번 더 여쭙겠습니다. 예의는 이번까지 갖추겠습니다. 저 사람은 용서를 받고 제 아버지는 그러지 못하는 까닭이 무엇인지, 말씀해 주시지 못하면 [b]다음에는 여쭙지 않고 떠나겠습니다.[/b][/stern]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 용서한 적 없어요. 다만 이세른은 지금 고치러 가고 있어요. 차이는 그거 하나예요. | — | → [calmed2](#node-calmed2) | 구현 완료 — 엔진 실행 | `156` |
-| 2 | 그건 아버지한테 가서 따져요. 이세른 말고. | — | → [warned](#node-warned) | 구현 완료 — 엔진 실행 | `163` |
-| 3 | (대답하지 못한다) | — | → [warned](#node-warned) | 구현 완료 — 엔진 실행 | `170` |
+| 1 | 용서한 적 없어요. 다만 이세른은 지금 고치러 가고 있어요. 차이는 그거 하나예요. | — | → [calmed2](#node-calmed2) | 구현 완료 — 엔진 실행 | `159` |
+| 2 | 그건 아버지한테 가서 따져요. 이세른 말고. | — | → [warned](#node-warned) | 구현 완료 — 엔진 실행 | `168` |
+| 3 | (대답하지 못한다) | — | → [warned](#node-warned) | 구현 완료 — 엔진 실행 | `176` |
 
 ### node calmed2
 
-`data/dialogues/clash_leonic_isern.json:179` · 화자 레오닉과 이세른 · **대화 끝**
+`data/dialogues/clash_leonic_isern.json:186` · 화자 레오닉과 이세른 · **대화 끝**
 
 > 이번에도 그림자가 먼저입니다. 그림자가 자리에 앉고 나서야 레오닉이 이세른을 봅니다. 레오닉: 「고치러 간다. …그건 셀 수 있겠군요. 그러면 저는 가시는 걸음을 세겠습니다.」
 
@@ -139,7 +139,7 @@ flowchart TD
 
 ### node warned
 
-`data/dialogues/clash_leonic_isern.json:197` · 화자 레오닉과 이세른 · **대화 끝**
+`data/dialogues/clash_leonic_isern.json:204` · 화자 레오닉과 이세른 · **대화 끝**
 
 > 레오닉: 「…말씀 감사합니다.」 인사할 때면 늘 모자챙으로 가던 손이 이번에는 움직이지 않습니다. 고개를 숙인 것은 그림자뿐입니다.
 
@@ -147,19 +147,19 @@ flowchart TD
 
 ### node last
 
-`data/dialogues/clash_leonic_isern.json:215` · 화자 레오닉과 이세른
+`data/dialogues/clash_leonic_isern.json:222` · 화자 레오닉과 이세른
 
 > 레오닉이 모자를 쓰고 장갑을 끼고 작은 가방까지 챙겨 들었습니다. 그림자는 벌써 길에 나가 있습니다. 레오닉: 「[stern]여쭙지 않겠다고 했지요. 약속은 지킵니다. 그것 하나는 아버지와 달라서.[/stern]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 하나만 더 달라져 봐요. 남아요. | [동료 반감 −3 이하: leonic]<br>🎲 설득(매력) DC 16 | 성공 → [stays](#node-stays)<br>실패 → [goes](#node-goes)<br>실패 대답: 레오닉이 가방을 고쳐 듭니다. 레오닉: 「[tired]이번에도 달라져야 하는 쪽은 저로군요. 여쭌 것에는 끝내 답이 없으셨고요. …[drop]바르탄은 빼 주십시오.[/drop][/tired]」 레오닉은 돌아보지 않고 떠납니다. 그림자만 한 박자 늦게 손을 흔드는데, 그쪽은 섭섭했던 모양입니다. | 구현 완료 — 엔진 실행 | `222` |
-| 2 | 하나만 더 달라져 봐요. 남아요. | 꺼짐([동료 반감 −3 이하: leonic])<br>🎲 설득(매력) DC 10 | 성공 → [stays](#node-stays)<br>실패 → [goes](#node-goes)<br>실패 대답: 레오닉이 잠깐 망설이다가 고개를 젓습니다. 레오닉: 「[sad]붙잡아 주셔서 감사합니다. 하지만 간다고 해 놓고 남으면, [slow]약속을 지킨다는 그 하나마저 없어집니다.[/slow] …바르탄은 빼고 기억해 주십시오.[/sad]」 레오닉이 길로 나서고, 그림자가 한 박자 늦게 손을 흔듭니다. 그쪽은 섭섭했던 모양입니다. | 구현 완료 — 엔진 실행 | `238` |
-| 3 | 잘 가요, 레오닉 바르탄. | — | → [goes](#node-goes) | 구현 완료 — 엔진 실행 | `254` |
+| 1 | 하나만 더 달라져 봐요. 남아요. | [동료 반감 −3 이하: leonic]<br>🎲 설득(매력) DC 16 | 성공 → [stays](#node-stays)<br>실패 → [goes](#node-goes)<br>실패 대답: 레오닉이 가방을 고쳐 듭니다. 레오닉: 「[tired]이번에도 달라져야 하는 쪽은 저로군요. 여쭌 것에는 끝내 답이 없으셨고요. …[drop]바르탄은 빼 주십시오.[/drop][/tired]」 레오닉은 돌아보지 않고 떠납니다. 그림자만 한 박자 늦게 손을 흔듭니다. | 구현 완료 — 엔진 실행 | `229` |
+| 2 | 하나만 더 달라져 봐요. 남아요. | 꺼짐([동료 반감 −3 이하: leonic])<br>🎲 설득(매력) DC 10 | 성공 → [stays](#node-stays)<br>실패 → [goes](#node-goes)<br>실패 대답: 레오닉이 잠깐 망설이다가 고개를 젓습니다. 레오닉: 「[sad]붙잡아 주셔서 감사합니다. 하지만 간다고 해 놓고 남으면, [slow]약속을 지킨다는 그 하나마저 없어집니다.[/slow] …바르탄은 빼고 기억해 주십시오.[/sad]」 레오닉이 길로 나서고, 그림자가 한 박자 늦게 손을 흔듭니다. | 구현 완료 — 엔진 실행 | `246` |
+| 3 | 잘 가요, 레오닉 바르탄. | — | → [goes](#node-goes) | 구현 완료 — 엔진 실행 | `263` |
 
 ### node stays
 
-`data/dialogues/clash_leonic_isern.json:263` · 화자 레오닉과 이세른 · **대화 끝**
+`data/dialogues/clash_leonic_isern.json:273` · 화자 레오닉과 이세른 · **대화 끝**
 
 > 길에 나가 있던 그림자가 되돌아와서 레오닉보다 먼저 자리에 앉습니다. 레오닉이 그것을 내려다보더니 모자를 벗습니다. 레오닉: 「…저것이 저보다 솔직하군요.」
 
@@ -167,9 +167,9 @@ flowchart TD
 
 ### node goes
 
-`data/dialogues/clash_leonic_isern.json:277` · 화자 레오닉과 이세른 · **대화 끝**
+`data/dialogues/clash_leonic_isern.json:287` · 화자 레오닉과 이세른 · **대화 끝**
 
-> 레오닉: 「[stern][drop]바르탄은 빼 주십시오.[/drop][/stern]」 레오닉은 그 말만 남기고 떠납니다. 그림자가 한 박자 늦게 손을 흔드는데, 그쪽은 섭섭했던 모양입니다.
+> 레오닉: 「[stern][drop]바르탄은 빼 주십시오.[/drop][/stern]」 레오닉은 그 말만 남기고 떠납니다. 그림자만 한 박자 늦게 손을 흔듭니다.
 
 도착 효과: 깃발 켬: [`clash_leonic_isern_ok`](../10_World_State_and_Flags/flags_abc.md#clash_leonic_isern_ok) / 깃발 켬: [`leonic_walked_out`](../10_World_State_and_Flags/flags_klmn.md#leonic_walked_out) / 파티 이탈: 레오닉 바르탄
 
@@ -194,4 +194,4 @@ flowchart TD
 | [`clash_leonic_isern_1`](../10_World_State_and_Flags/flags_abc.md#clash_leonic_isern_1) | 이 대화 안에서만 쓰임 |
 | [`wait_clash_leonic_isern`](../10_World_State_and_Flags/flags_wxyz.md#wait_clash_leonic_isern) | 이 대화 안에서만 쓰임 |
 | [`clash_leonic_isern_2`](../10_World_State_and_Flags/flags_abc.md#clash_leonic_isern_2) | 이 대화 안에서만 쓰임 |
-| [`leonic_walked_out`](../10_World_State_and_Flags/flags_klmn.md#leonic_walked_out) | 에필로그 `leonic/leonic_walked` — 에필로그 장면 |
+| [`leonic_walked_out`](../10_World_State_and_Flags/flags_klmn.md#leonic_walked_out) | 에필로그 `leonic/leonic_walked` — 에필로그 장면<br>에필로그 `love_leonic` — 에필로그 묶음 love_leonic(꺼져 있어야 함) |

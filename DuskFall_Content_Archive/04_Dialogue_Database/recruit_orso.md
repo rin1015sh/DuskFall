@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오르소 케인](../03_NPC_Database/orso.md)에게 말 걸기(칸 60,23) | `act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) 그리고 꺼짐(`orso_came`) | `data/maps/vartan_march.json:365` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오르소 케인](../03_NPC_Database/orso.md)에게 말 걸기(칸 60,23) | `act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) 그리고 꺼짐(`orso_came`) | `data/maps/vartan_march.json:690` |
 
 ## 시작 노드
 
@@ -70,7 +70,7 @@ flowchart TD
 
 자동 판정(숨은 굴림) 통찰 DC 12 성공 → 태그 [`orso_scared`](../10_World_State_and_Flags/flags_opqr.md#orso_scared), 덧붙는 글:
 
-> 사내는 잠시도 쉬지 않고 떠드는데, 눈은 당신 허리에 달린 빵 주머니에서 떨어지지 않습니다. 배가 어지간히 고픈 모양입니다.
+> 사내는 잠시도 쉬지 않고 떠드는데, 눈은 당신 허리에 달린 빵 주머니에서 떨어지지 않습니다.
 
 도착 효과: 깃발 켬: [`orso_met`](../10_World_State_and_Flags/flags_opqr.md#orso_met)
 

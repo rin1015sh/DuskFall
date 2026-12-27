@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [할다](../03_NPC_Database/halda.md)에게 말 걸기(칸 13,112) | `act1_refugees_saved` | `data/maps/calledan.json:470` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [할다](../03_NPC_Database/halda.md)에게 말 걸기(칸 13,112) | `act1_refugees_saved` | `data/maps/calledan.json:759` |
 
 ## 시작 노드
 

@@ -106,8 +106,8 @@ flowchart TD
 
 **`dream1_seen`**
 
-- 대화 [dream_garden_1/accept](../04_Dialogue_Database/dream_garden_1.md#node-accept) 「(손을 잡는다) 어떻게 쓰는 건지 알려 주세요.」 · `data/dialogues/dream_garden_1.json:167`
-- 대화 [dream_garden_1/refuse](../04_Dialogue_Database/dream_garden_1.md#node-refuse) 「(손을 뺀다) 내 것도 아닌 힘은 됐어요.」 · `data/dialogues/dream_garden_1.json:185`
+- 대화 [dream_garden_1/accept](../04_Dialogue_Database/dream_garden_1.md#node-accept) 「(손을 잡는다) 어떻게 쓰는 건지 알려 주세요.」 · `data/dialogues/dream_garden_1.json:168`
+- 대화 [dream_garden_1/refuse](../04_Dialogue_Database/dream_garden_1.md#node-refuse) 「(손을 뺀다) 내 것도 아닌 힘은 됐어요.」 · `data/dialogues/dream_garden_1.json:186`
 
 ## 단계와 풀이 길
 
@@ -119,7 +119,7 @@ flowchart TD
 
 조건: 깃발 `mark_spread_1`
 
-- 대화 [dream_garden_1/accept](../04_Dialogue_Database/dream_garden_1.md#node-accept) 「(손을 잡는다) 어떻게 쓰는 건지 알려 주세요.」 → [`mark_spread_1`](../10_World_State_and_Flags/flags_klmn.md#mark_spread_1) · `data/dialogues/dream_garden_1.json:163`
+- 대화 [dream_garden_1/accept](../04_Dialogue_Database/dream_garden_1.md#node-accept) 「(손을 잡는다) 어떻게 쓰는 건지 알려 주세요.」 → [`mark_spread_1`](../10_World_State_and_Flags/flags_klmn.md#mark_spread_1) · `data/dialogues/dream_garden_1.json:164`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_walk
 
 ### refused
@@ -130,7 +130,7 @@ flowchart TD
 
 조건: 깃발 `mark_refused_1`
 
-- 대화 [dream_garden_1/refuse](../04_Dialogue_Database/dream_garden_1.md#node-refuse) 「(손을 뺀다) 내 것도 아닌 힘은 됐어요.」 → [`mark_refused_1`](../10_World_State_and_Flags/flags_klmn.md#mark_refused_1) · `data/dialogues/dream_garden_1.json:181`
+- 대화 [dream_garden_1/refuse](../04_Dialogue_Database/dream_garden_1.md#node-refuse) 「(손을 뺀다) 내 것도 아닌 힘은 됐어요.」 → [`mark_refused_1`](../10_World_State_and_Flags/flags_klmn.md#mark_refused_1) · `data/dialogues/dream_garden_1.json:182`
 - 시뮬레이션에서 켜짐: x_rite
 
 ### seven
@@ -196,7 +196,7 @@ flowchart TD
 
 조건: 깃발 `vesperon_heard_out`
 
-- 대화 [garden_vesperon/heard](../04_Dialogue_Database/garden_vesperon.md#node-heard) 「기억은 해 둘게요. 약속은 아니에요.」 → [`vesperon_heard_out`](../10_World_State_and_Flags/flags_stuv.md#vesperon_heard_out) · `data/dialogues/garden_vesperon.json:353`
+- 대화 [garden_vesperon/heard](../04_Dialogue_Database/garden_vesperon.md#node-heard) 「기억은 해 둘게요. 약속은 아니에요.」 → [`vesperon_heard_out`](../10_World_State_and_Flags/flags_stuv.md#vesperon_heard_out) · `data/dialogues/garden_vesperon.json:361`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +200(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: alt, black, king, leave, seat, solo, talk, x_rite, x_walk
 
@@ -208,7 +208,7 @@ flowchart TD
 
 조건: 깃발 `vesperon_defied`
 
-- 대화 [garden_vesperon/defied](../04_Dialogue_Database/garden_vesperon.md#node-defied) 「더 들을 것 없어요. 여기서 당신을 막을 거예요.」 → [`vesperon_defied`](../10_World_State_and_Flags/flags_stuv.md#vesperon_defied) · `data/dialogues/garden_vesperon.json:486`
+- 대화 [garden_vesperon/defied](../04_Dialogue_Database/garden_vesperon.md#node-defied) 「더 들을 것 없어요. 여기서 당신을 막을 거예요.」 → [`vesperon_defied`](../10_World_State_and_Flags/flags_stuv.md#vesperon_defied) · `data/dialogues/garden_vesperon.json:494`
 - 시뮬레이션에서 켜짐: dead, fight, x_erase
 
 ### bargained
@@ -219,9 +219,9 @@ flowchart TD
 
 조건: 깃발 `vesperon_bargained`
 
-- 대화 [garden_vesperon/b_torvan](../04_Dialogue_Database/garden_vesperon.md#node-b_torvan) 「리네를 토르방한테 돌려줄 수 있어요?」 (조건 [동행: torvan] 그리고 꺼짐(`bargain_for_torvan`) 그리고 꺼짐(`torvan_daughter_woken`)) → [`vesperon_bargained`](../10_World_State_and_Flags/flags_stuv.md#vesperon_bargained) · `data/dialogues/garden_vesperon.json:387`
-- 대화 [garden_vesperon/b_isern](../04_Dialogue_Database/garden_vesperon.md#node-b_isern) 「마렌을 놓아줄 수 있어요? 이세른이 듣고 있어요.」 (조건 [동행: isern] 그리고 꺼짐(`bargain_for_isern`)) → [`vesperon_bargained`](../10_World_State_and_Flags/flags_stuv.md#vesperon_bargained) · `data/dialogues/garden_vesperon.json:420`
-- 대화 [garden_vesperon/b_iren](../04_Dialogue_Database/garden_vesperon.md#node-b_iren) 「이렌의 병, 당신은 고칠 수 있어요?」 (조건 [동행: iren] 그리고 꺼짐(`bargain_for_iren`)) → [`vesperon_bargained`](../10_World_State_and_Flags/flags_stuv.md#vesperon_bargained) · `data/dialogues/garden_vesperon.json:453`
+- 대화 [garden_vesperon/b_torvan](../04_Dialogue_Database/garden_vesperon.md#node-b_torvan) 「리네를 토르방한테 돌려줄 수 있어요?」 (조건 [동행: torvan] 그리고 꺼짐(`bargain_for_torvan`) 그리고 꺼짐(`torvan_daughter_woken`)) → [`vesperon_bargained`](../10_World_State_and_Flags/flags_stuv.md#vesperon_bargained) · `data/dialogues/garden_vesperon.json:395`
+- 대화 [garden_vesperon/b_isern](../04_Dialogue_Database/garden_vesperon.md#node-b_isern) 「마렌을 놓아줄 수 있어요? 이세른이 듣고 있어요.」 (조건 [동행: isern] 그리고 꺼짐(`bargain_for_isern`)) → [`vesperon_bargained`](../10_World_State_and_Flags/flags_stuv.md#vesperon_bargained) · `data/dialogues/garden_vesperon.json:428`
+- 대화 [garden_vesperon/b_iren](../04_Dialogue_Database/garden_vesperon.md#node-b_iren) 「이렌의 병, 당신은 고칠 수 있어요?」 (조건 [동행: iren] 그리고 꺼짐(`bargain_for_iren`)) → [`vesperon_bargained`](../10_World_State_and_Flags/flags_stuv.md#vesperon_bargained) · `data/dialogues/garden_vesperon.json:461`
 
 ### last
 
@@ -312,7 +312,7 @@ flowchart TD
 
 **`vesperon_met`** (단계 met)
 
-- 대화 [camp_isern_act2/greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) 선택지 3 — 선택지 조건
+- 대화 [camp_isern_act2/greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) 선택지 4 — 선택지 조건
 - 대화 [dream_garden_3](../04_Dialogue_Database/dream_garden_3.md) — 긴 휴식 장면 조건
 - 대화 [garden_vesperon](../04_Dialogue_Database/garden_vesperon.md) — 시작 노드 갈림(ask)
 - 대화 [garden_vesperon](../04_Dialogue_Database/garden_vesperon.md) — 대화 뒤 한마디 조건(tis)
@@ -337,7 +337,7 @@ flowchart TD
 
 **`mark_spread_3`** (단계 spread3)
 
-- 대화 [camp_sayra_act3/greet](../04_Dialogue_Database/camp_sayra_act3.md#node-greet) 선택지 3 — 선택지 조건
+- 대화 [camp_sayra_act3/greet](../04_Dialogue_Database/camp_sayra_act3.md#node-greet) 선택지 4 — 선택지 조건
 - 대화 [last_bell/greet](../04_Dialogue_Database/last_bell.md#node-greet) 선택지 3 — 선택지 조건
 - 대화 [last_bell/greet](../04_Dialogue_Database/last_bell.md#node-greet) 선택지 4 — 선택지 조건(꺼져 있어야 함)
 - 대화 [vesperon_last/greet](../04_Dialogue_Database/vesperon_last.md#node-greet) 선택지 5 — 선택지 조건

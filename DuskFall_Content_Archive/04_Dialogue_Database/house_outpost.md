@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오렐 수사](../03_NPC_Database/orel.md)에게 말 걸기(칸 24,70) | 조건 없음(항상) | `data/maps/vartan_march.json:347` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오렐 수사](../03_NPC_Database/orel.md)에게 말 걸기(칸 24,70) | 조건 없음(항상) | `data/maps/vartan_march.json:663` |
 
 ## 시작 노드
 
@@ -118,7 +118,7 @@ flowchart TD
 
 `data/dialogues/house_outpost.json:153` · 화자 오렐 수사
 
-> 「[wary]원하는 분들만 모십니다.[/wary]」 오렐은 공연히 찻잔을 반 바퀴 돌립니다. 그 말만으로는 마음에 걸리는 모양입니다. 「…대부분은요. 영주님께서 보내 주시는 분들도 있어요. 영주님은 정말 좋은 분이세요.」
+> 「[wary]원하는 분들만 모십니다.[/wary]」 오렐은 공연히 찻잔을 반 바퀴 돌립니다. 「…대부분은요. 영주님께서 보내 주시는 분들도 있어요. 영주님은 정말 좋은 분이세요.」
 
 도착 효과: 깃발 켬: [`heard_lord_sends`](../10_World_State_and_Flags/flags_ghij.md#heard_lord_sends)
 

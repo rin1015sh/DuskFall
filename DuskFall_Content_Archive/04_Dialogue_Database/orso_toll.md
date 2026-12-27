@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [페란](../03_NPC_Database/feran.md)에게 말 걸기(칸 129,63) | 조건 없음(항상) | `data/maps/amber_fields.json:628` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [페란](../03_NPC_Database/feran.md)에게 말 걸기(칸 129,63) | 조건 없음(항상) | `data/maps/amber_fields.json:1236` |
 | 구역 진입: [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 「feran」(`feran`) · 필요한 인물 `feran` | [동행: orso] | `data/dialogues/orso_toll.json:5` |
 
 ## 시작 노드
@@ -72,19 +72,19 @@ flowchart TD
 
 ### node orso
 
-`data/dialogues/orso_toll.json:55` · 화자 페란
+`data/dialogues/orso_toll.json:56` · 화자 페란
 
 > 오르소가 당신에게만 들리게 목소리를 낮춥니다. 오르소: 「[sad][whisper]…입장료였어. 내가 그렇게 불렀지. 노래 한 곡에 반지 하나.[/whisper][/sad]」 늘 하던 대로 웃어 보이려는데, 이번에는 입꼬리가 따라 주지 않습니다.
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 사실대로 말해, 오르소. | — | → [confessed](#node-confessed) | 구현 완료 — 줄거리 시뮬레이션(black) · 엔진 실행 | `62` |
-| 2 | 세상에 가수가 한둘이에요? 다른 사람이었겠죠. | 🎲 기만(매력) DC 15 | 성공 → [lied](#node-lied)<br>실패 → [caught](#node-caught) | 구현 완료 — 엔진 실행 | `69` |
-| 3 | 보상할게요. 금화 100닢이에요. | 금화 100 필요 | → [paid](#node-paid) | 구현 완료 — 엔진 실행 | `82` |
+| 1 | 사실대로 말해, 오르소. | — | → [confessed](#node-confessed) | 구현 완료 — 줄거리 시뮬레이션(black) · 엔진 실행 | `63` |
+| 2 | 세상에 가수가 한둘이에요? 다른 사람이었겠죠. | 🎲 기만(매력) DC 15 | 성공 → [lied](#node-lied)<br>실패 → [caught](#node-caught) | 구현 완료 — 엔진 실행 | `72` |
+| 3 | 보상할게요. 금화 100닢이에요. | 금화 100 필요 | → [paid](#node-paid) | 구현 완료 — 엔진 실행 | `87` |
 
 ### node confessed
 
-`data/dialogues/orso_toll.json:92` · 화자 페란 · **대화 끝**
+`data/dialogues/orso_toll.json:98` · 화자 페란 · **대화 끝**
 
 > 오르소: 「[sad][drop]내가 가져갔어.[/drop] 칼레단 갈 여비로 팔아서, 이제 없어.[/sad]」 오르소가 목에서 은방울 목걸이를 풀어 내밉니다. 오르소: 「[sad]이건 우리 엄마가 준 거야. 반지값은 못 돼. 그래도 받아.[/sad]」 페란은 방울을 손바닥에 올려놓고 들여다봅니다. 「[tired]…돌려받을 것은 반지가 아니었소. 이 사람이 깨어날 때 누가 곁에 있느냐지. 가시오.[/tired]」
 
@@ -92,17 +92,17 @@ flowchart TD
 
 ### node caught
 
-`data/dialogues/orso_toll.json:110` · 화자 페란
+`data/dialogues/orso_toll.json:116` · 화자 페란
 
 > 남자가 고개를 젓습니다. 「[calm]반음 낮은 줄까지, 아이가 흉내 낸 그대로요. 당신 어머니는 아시오? [shake]아들이 산 사람 손에서 반지를 빼 먹고사는 걸.[/shake][/calm]」 어머니 이야기가 나오자 오르소의 얼굴에서 웃음이 사라집니다. 무슨 말이든 농담으로 받던 사람이 이번에는 대꾸를 못 합니다.
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 사실대로 말해, 오르소. | — | → [confessed](#node-confessed) | 구현 완료 — 엔진 실행 | `110` |
+| 1 | 사실대로 말해, 오르소. | — | → [confessed](#node-confessed) | 구현 완료 — 엔진 실행 | `116` |
 
 ### node lied
 
-`data/dialogues/orso_toll.json:111` · 화자 페란 · **대화 끝**
+`data/dialogues/orso_toll.json:117` · 화자 페란 · **대화 끝**
 
 > 페란은 당신이 아니라 오르소의 입을 보고 있습니다. 「[stern]…그렇소? 그럼 그 가수를 만나거든 전해 주시오. [slow]노래는 좋았다고.[/slow][/stern]」 한마디쯤 받아칠 만한데, 오르소는 대답할 때를 놓치고 맙니다.
 
@@ -110,7 +110,7 @@ flowchart TD
 
 ### node paid
 
-`data/dialogues/orso_toll.json:125` · 화자 페란 · **대화 끝**
+`data/dialogues/orso_toll.json:131` · 화자 페란 · **대화 끝**
 
 > 페란이 금화를 받아 아내의 굳은 손에 쥐여 줍니다. 굳은 손가락은 금화를 문 채 그대로 멈춥니다. 「깨어나면 반지를 사 주겠소. …그때까지는 이 사람이 들고 있겠지.」
 
@@ -118,15 +118,15 @@ flowchart TD
 
 ### node leave
 
-`data/dialogues/orso_toll.json:143` · 화자 페란 · **대화 끝**
+`data/dialogues/orso_toll.json:149` · 화자 페란 · **대화 끝**
 
 > 남자는 대답 없이 아내의 손가락을 계속 감싸 쥐고 있습니다.
 
 ### node settled
 
-`data/dialogues/orso_toll.json:151` · 화자 페란 · **대화 끝**
+`data/dialogues/orso_toll.json:157` · 화자 페란 · **대화 끝**
 
-> 페란은 아내의 손가락을 감싸 쥔 채 당신을 돌아보지 않습니다. 더 할 말은 없는 모양입니다.
+> 페란은 아내의 손가락을 감싸 쥔 채 당신을 돌아보지 않습니다.
 
 ## 끝나는 길
 
@@ -142,6 +142,6 @@ flowchart TD
 
 | 켜지는 깃발·태그 | 그 뒤 영향받는 콘텐츠 |
 |---|---|
-| [`orso_confessed`](../10_World_State_and_Flags/flags_opqr.md#orso_confessed) | 대화 [camp_orso_act2/greet](../04_Dialogue_Database/camp_orso_act2.md#node-greet) 선택지 1 — 선택지 조건<br>퀘스트 [입장료](../05_Quest_Database/cq_orso.md) — 퀘스트 단계 confessed<br>에필로그 `orso/orso_5` — 에필로그 장면<br>동료끼리의 말 `banter_silver_bell` — 동료끼리의 말 |
-| [`orso_lied`](../10_World_State_and_Flags/flags_opqr.md#orso_lied) | 대화 [camp_orso_act2/greet](../04_Dialogue_Database/camp_orso_act2.md#node-greet) 선택지 2 — 선택지 조건<br>퀘스트 [입장료](../05_Quest_Database/cq_orso.md) — 퀘스트 단계 lied |
-| [`orso_paid_off`](../10_World_State_and_Flags/flags_opqr.md#orso_paid_off) | 대화 [camp_orso_act2/greet](../04_Dialogue_Database/camp_orso_act2.md#node-greet) 선택지 3 — 선택지 조건<br>퀘스트 [입장료](../05_Quest_Database/cq_orso.md) — 퀘스트 단계 paid |
+| [`orso_confessed`](../10_World_State_and_Flags/flags_opqr.md#orso_confessed) | 대화 [bond_orso_3](../04_Dialogue_Database/bond_orso_3.md) — 긴 휴식 장면 조건<br>대화 [bond_orso_3](../04_Dialogue_Database/bond_orso_3.md) — 캠프 대화 조건<br>대화 [camp_orso_act2/greet](../04_Dialogue_Database/camp_orso_act2.md#node-greet) 선택지 2 — 선택지 조건<br>퀘스트 [입장료](../05_Quest_Database/cq_orso.md) — 퀘스트 단계 confessed<br>에필로그 `orso/orso_5` — 에필로그 장면<br>동료끼리의 말 `banter_silver_bell` — 동료끼리의 말 |
+| [`orso_lied`](../10_World_State_and_Flags/flags_opqr.md#orso_lied) | 대화 [bond_orso_3](../04_Dialogue_Database/bond_orso_3.md) — 긴 휴식 장면 조건<br>대화 [bond_orso_3](../04_Dialogue_Database/bond_orso_3.md) — 캠프 대화 조건<br>대화 [camp_orso_act2/greet](../04_Dialogue_Database/camp_orso_act2.md#node-greet) 선택지 3 — 선택지 조건<br>퀘스트 [입장료](../05_Quest_Database/cq_orso.md) — 퀘스트 단계 lied |
+| [`orso_paid_off`](../10_World_State_and_Flags/flags_opqr.md#orso_paid_off) | 대화 [bond_orso_3](../04_Dialogue_Database/bond_orso_3.md) — 긴 휴식 장면 조건<br>대화 [bond_orso_3](../04_Dialogue_Database/bond_orso_3.md) — 캠프 대화 조건<br>대화 [camp_orso_act2/greet](../04_Dialogue_Database/camp_orso_act2.md#node-greet) 선택지 4 — 선택지 조건<br>퀘스트 [입장료](../05_Quest_Database/cq_orso.md) — 퀘스트 단계 paid |

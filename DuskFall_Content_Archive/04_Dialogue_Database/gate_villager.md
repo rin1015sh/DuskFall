@@ -16,10 +16,10 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md)에게 말 걸기(칸 38,55) | `seventh_anchor_cut` | `data/maps/seventh_gate.json:797` |
-| [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md)에게 말 걸기(칸 42,53) | `seventh_anchor_cut` | `data/maps/seventh_gate.json:809` |
-| [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md)에게 말 걸기(칸 33,46) | `seventh_anchor_cut` | `data/maps/seventh_gate.json:821` |
-| [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md)에게 말 걸기(칸 47,46) | `seventh_anchor_cut` | `data/maps/seventh_gate.json:833` |
+| [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md)에게 말 걸기(칸 38,55) | `seventh_anchor_cut` | `data/maps/seventh_gate.json:867` |
+| [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md)에게 말 걸기(칸 42,53) | `seventh_anchor_cut` | `data/maps/seventh_gate.json:879` |
+| [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md)에게 말 걸기(칸 33,46) | `seventh_anchor_cut` | `data/maps/seventh_gate.json:891` |
+| [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md)에게 말 걸기(칸 47,46) | `seventh_anchor_cut` | `data/maps/seventh_gate.json:903` |
 
 ## 시작 노드
 
@@ -59,13 +59,13 @@ flowchart TD
 
 ### node go
 
-`data/dialogues/gate_villager.json:36` · 화자 관문 마을 사람 · **대화 끝**
+`data/dialogues/gate_villager.json:37` · 화자 관문 마을 사람 · **대화 끝**
 
 > 「[sad]문이 열렸으니 나가야죠. 근데 다들 문 앞까지 갔다가 돌아와요. 빵 두고 왔다, 문 안 잠갔다, 하면서요. …밖에서 우리를 기다린 사람이 있을까요?[/sad]」
 
 ### node bye
 
-`data/dialogues/gate_villager.json:44` · 화자 관문 마을 사람 · **대화 끝**
+`data/dialogues/gate_villager.json:45` · 화자 관문 마을 사람 · **대화 끝**
 
 > 「당신들도요. 손등이 빛나네요. 예쁘다고 하면 안 되는 거죠?」
 

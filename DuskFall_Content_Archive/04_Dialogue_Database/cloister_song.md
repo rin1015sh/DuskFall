@@ -57,12 +57,12 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 둘이 부르면 장례라면서요. 불러요. 이번에도 따라갈게요. | `bruna_song_sung`<br>🎲 종교(지능) DC 12 | 성공 → [song](#node-song)<br>실패 → [off](#node-off)<br>실패 대답: 첫 줄은 지난번처럼 잘 맞았는데, 둘째 줄에서 어긋나고 맙니다. 그러자 사제들의 고개가 한꺼번에 이쪽으로 돌아옵니다. 눈마다 호박빛이 타고 있습니다. 「[surprise]이런 염— 아니, 당신은 잘 따라왔어요! 잿개울에선 그걸로 됐는데, 여긴 15년이잖아요. [shout]종![/shout] 안뜰에 떨어진 종을 세워요, 종소리는 알아들을 거예요![/surprise]」 | 구현 완료 — 줄거리 시뮬레이션(alt, black, king, seat, x_rite, x_walk)* · 엔진 실행 | `30` |
-| 2 | 장례 노래를 불러요. 모르는 데는 흥얼거릴게요. | 꺼짐(`bruna_song_sung`)<br>🎲 종교(지능) DC 15 | 성공 → [song](#node-song)<br>실패 → [off](#node-off) | 구현 완료 — 줄거리 시뮬레이션(alt, black, king, seat, x_rite, x_walk)* · 엔진 실행 | `46` |
-| 3 | 노래로 될 상대가 아니에요. 무기 들어요. | — | → [fight](#node-fight) | 구현 완료 — 줄거리 시뮬레이션(dead, fight) · 엔진 실행 | `62` |
+| 2 | 장례 노래를 불러요. 모르는 데는 흥얼거릴게요. | 꺼짐(`bruna_song_sung`)<br>🎲 종교(지능) DC 15 | 성공 → [song](#node-song)<br>실패 → [off](#node-off) | 구현 완료 — 줄거리 시뮬레이션(alt, black, king, seat, x_rite, x_walk)* · 엔진 실행 | `48` |
+| 3 | 노래로 될 상대가 아니에요. 무기 들어요. | — | → [fight](#node-fight) | 구현 완료 — 줄거리 시뮬레이션(dead, fight) · 엔진 실행 | `65` |
 
 ### node song
 
-`data/dialogues/cloister_song.json:71` · 화자 브루나 오스케 · **대화 끝**
+`data/dialogues/cloister_song.json:75` · 화자 브루나 오스케 · **대화 끝**
 
 > 두 사람의 [wave]노래[/wave]가 회랑 기둥 사이를 돕니다. 줄 맨 앞의 사제가 고개를 숙이자 그 옆이, 그 뒤가 따라 숙입니다. 호박빛이 꺼진 사제들은 서 있던 자리에 천천히 눕습니다. 「[sad]하루 닫는다. 고생들 했어, 15년이나. 할매도 누워. 형씨도. …[slow]됐다.[/slow] 신발은 내가 벗겨 줄게.[/sad]」
 
@@ -70,13 +70,13 @@ flowchart TD
 
 ### node off
 
-`data/dialogues/cloister_song.json:89` · 화자 브루나 오스케 · **대화 끝**
+`data/dialogues/cloister_song.json:93` · 화자 브루나 오스케 · **대화 끝**
 
 > 노래가 둘째 줄에서 어긋나고 맙니다. 그러자 사제들의 고개가 한꺼번에 이쪽으로 돌아옵니다. 눈마다 호박빛이 타고 있습니다. 「[surprise]이런 염— 아니, 너희 말고! 우리가 틀린 게 아니에요, 너무 기다린 거지. [shout]종![/shout] 안뜰에 떨어진 종을 세워요, 종소리는 알아들을 거예요![/surprise]」
 
 ### node fight
 
-`data/dialogues/cloister_song.json:97` · 화자 브루나 오스케 · **대화 끝**
+`data/dialogues/cloister_song.json:101` · 화자 브루나 오스케 · **대화 끝**
 
 > 브루나가 한숨을 삼키고 소매를 걷습니다. 「[tired]…그럼 빨리 끝내 줍시다. 오래 끌면 저 사람들 무릎만 상해요. 안뜰에 떨어진 종이 셋 있네요. 바로 세우면 울릴 거예요. 그 소리는 저 사람들도 알아들어요.[/tired]」
 

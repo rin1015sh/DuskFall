@@ -110,9 +110,9 @@ flowchart TD
 
 조건: 대화 태그 `tithe_ledger_found`
 
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 영주의 장부 `tithe_ledger` (살펴보기 성공) → [`tithe_ledger_found`](../10_World_State_and_Flags/flags_stuv.md#tithe_ledger_found) · `data/maps/vartan_march.json:1404`
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 맨 아래 서랍 `tithe_ledger_leonic` (조건 [동행: leonic] 그리고 꺼짐(`tithe_ledger_found`); 살펴보기 성공) → [`tithe_ledger_found`](../10_World_State_and_Flags/flags_stuv.md#tithe_ledger_found) · `data/maps/vartan_march.json:1420`
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 맨 아래 서랍 `tithe_ledger_leonic` (조건 [동행: leonic] 그리고 꺼짐(`tithe_ledger_found`); 살펴보기 실패) → [`tithe_ledger_found`](../10_World_State_and_Flags/flags_stuv.md#tithe_ledger_found) · `data/maps/vartan_march.json:1420`
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 영주의 장부 `tithe_ledger` (살펴보기 성공) → [`tithe_ledger_found`](../10_World_State_and_Flags/flags_stuv.md#tithe_ledger_found) · `data/maps/vartan_march.json:1734`
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 맨 아래 서랍 `tithe_ledger_leonic` (조건 [동행: leonic] 그리고 꺼짐(`tithe_ledger_found`); 살펴보기 성공) → [`tithe_ledger_found`](../10_World_State_and_Flags/flags_stuv.md#tithe_ledger_found) · `data/maps/vartan_march.json:1755`
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 맨 아래 서랍 `tithe_ledger_leonic` (조건 [동행: leonic] 그리고 꺼짐(`tithe_ledger_found`); 살펴보기 실패) → [`tithe_ledger_found`](../10_World_State_and_Flags/flags_stuv.md#tithe_ledger_found) · `data/maps/vartan_march.json:1755`
 
 ### saved — 완료
 
@@ -125,7 +125,7 @@ flowchart TD
 - 대화 [tithe_night/leonic_defy](../04_Dialogue_Database/tithe_night.md#node-leonic_defy) 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 (조건 [동행: leonic]; 설득(매력) DC 12 성공) → [`act1_refugees_saved`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) · `data/dialogues/tithe_night.json:36`
 - 대화 [tithe_night/stand_down](../04_Dialogue_Database/tithe_night.md#node-stand_down) 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지키는 걸로요.」 (설득(매력) DC 18 성공) → [`act1_refugees_saved`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) · `data/dialogues/tithe_night.json:59`
 - 대화 [tithe_night/fight](../04_Dialogue_Database/tithe_night.md#node-fight) 「그 줄 풀어. 두 번 말 안 해.」 (그 인물(대화 상대)이 쓰러지거나 물러나면) → [`act1_refugees_saved`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) · `data/dialogues/tithe_night.json:61`
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) (조건 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`); `odric` 물러남(HP 25%)) → [`act1_refugees_saved`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) · `data/maps/vartan_march.json:403`
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) (조건 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`); `odric` 물러남(HP 25%)) → [`act1_refugees_saved`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) · `data/maps/vartan_march.json:732`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +250(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: alt, fight, king, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
@@ -171,7 +171,7 @@ flowchart TD
 
 **`tithe_ledger_found`** (단계 ledger)
 
-- 대화 [camp_leonic_act1/greet](../04_Dialogue_Database/camp_leonic_act1.md#node-greet) 선택지 3 — 선택지 조건
+- 대화 [camp_leonic_act1/greet](../04_Dialogue_Database/camp_leonic_act1.md#node-greet) 선택지 4 — 선택지 조건
 - 대화 [recruit_leonic/greet](../04_Dialogue_Database/recruit_leonic.md#node-greet) 선택지 6 — 선택지 조건
 - 대화 [recruit_leonic/after_saved](../04_Dialogue_Database/recruit_leonic.md#node-after_saved) 선택지 2 — 선택지 조건
 - 대화 [recruit_leonic/after_given](../04_Dialogue_Database/recruit_leonic.md#node-after_given) 선택지 1 — 선택지 조건
@@ -181,56 +181,74 @@ flowchart TD
 
 **`act1_refugees_saved`** (단계 saved)
 
+- 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 캠프 대화 조건
+- 대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 캠프 대화 조건
+- 대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 캠프 대화 조건
+- 대화 [bond_orso_2](../04_Dialogue_Database/bond_orso_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_orso_2](../04_Dialogue_Database/bond_orso_2.md) — 캠프 대화 조건
+- 대화 [bond_sayra_2](../04_Dialogue_Database/bond_sayra_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_sayra_2](../04_Dialogue_Database/bond_sayra_2.md) — 캠프 대화 조건
+- 대화 [bond_tis_2](../04_Dialogue_Database/bond_tis_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_tis_2](../04_Dialogue_Database/bond_tis_2.md) — 캠프 대화 조건
+- 대화 [bond_torvan_2](../04_Dialogue_Database/bond_torvan_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_torvan_2](../04_Dialogue_Database/bond_torvan_2.md) — 캠프 대화 조건
 - 대화 [border_threshold](../04_Dialogue_Database/border_threshold.md) — 구역 진입 대화 조건
 - 대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md) — 시작 노드 갈림(seventy)
 - 대화 [calledan_odric/lost](../04_Dialogue_Database/calledan_odric.md#node-lost) 선택지 1 — 선택지 조건
-- 대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 5 — 선택지 조건
+- 대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 6 — 선택지 조건
 - 대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건
+- 대화 [night_tithe](../04_Dialogue_Database/night_tithe.md) — 긴 휴식 장면 조건
 - 대화 [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) — 시작 노드 갈림(after_saved)
 - 대화 [recruit_leonic/ledger](../04_Dialogue_Database/recruit_leonic.md#node-ledger) 선택지 1 — 선택지 조건(꺼져 있어야 함)
 - 대화 [recruit_leonic/ledger](../04_Dialogue_Database/recruit_leonic.md#node-ledger) 선택지 2 — 선택지 조건
 - 대화 [tithe_night](../04_Dialogue_Database/tithe_night.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 대화 [vartan_steward/greet](../04_Dialogue_Database/vartan_steward.md#node-greet) 선택지 4 — 선택지 조건
+- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [로완의 누이 리스](../03_NPC_Database/amber_fields__lis_mill.md)(`lis_mill`) — 인물·적 등장 조건
+- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [로완](../03_NPC_Database/amber_fields__rowan_mill.md)(`rowan_mill`) — 인물·적 등장 조건
+- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [간장독 할머니](../03_NPC_Database/amber_fields__denna_mill.md)(`denna_mill`) — 인물·적 등장 조건
 - [호박 평원](../02_World_and_Maps/amber_fields.md)의 [할다](../03_NPC_Database/halda.md)(`halda`) — 인물·적 등장 조건
 - [호박 평원](../02_World_and_Maps/amber_fields.md)의 [치유사 오세](../03_NPC_Database/ose.md)(`ose`) — 인물·적 등장 조건
 - [호박 평원](../02_World_and_Maps/amber_fields.md)의 [과부 이다](../03_NPC_Database/ida.md)(`ida`) — 인물·적 등장 조건
 - [호박 평원](../02_World_and_Maps/amber_fields.md)의 [보르스 데일](../03_NPC_Database/bors.md)(`bors`) — 인물·적 등장 조건
-- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [피난민](../03_NPC_Database/_groups.md#amber_fieldsmill_refugee_0)(`mill_refugee_0`) — 인물·적 등장 조건
-- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [피난민](../03_NPC_Database/_groups.md#amber_fieldsmill_refugee_0)(`mill_refugee_1`) — 인물·적 등장 조건
+- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [피난민](../03_NPC_Database/amber_fields__mill_refugee_0.md)(`mill_refugee_0`) — 인물·적 등장 조건
+- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [피난민](../03_NPC_Database/amber_fields__mill_refugee_1.md)(`mill_refugee_1`) — 인물·적 등장 조건
 - [호박 평원](../02_World_and_Maps/amber_fields.md)의 [미오의 어머니](../03_NPC_Database/mio_mother.md)(`mio_mother`) — 인물·적 등장 조건
 - [호박 평원](../02_World_and_Maps/amber_fields.md)의 [미오](../03_NPC_Database/mio.md)(`mio`) — 인물·적 등장 조건
 - [호박 평원](../02_World_and_Maps/amber_fields.md) 화면 `story3` — 바닥 이야기 장면이 나타남
 - [호박 평원](../02_World_and_Maps/amber_fields.md) 화면 `story4` — 바닥 이야기 장면이 나타남(꺼져 있어야 함)
 - [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [할다](../03_NPC_Database/halda.md)(`halda`) — 인물·적 등장 조건
 - [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [할다](../03_NPC_Database/halda.md)(`inn_halda`) — 인물·적 등장 조건
-- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오렐 수사](../03_NPC_Database/orel.md)(`inn_orel`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [늦게 온 상인](../03_NPC_Database/calledan__inn_keeper_other.md)(`inn_keeper_other`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [캠프](../02_World_and_Maps/camp.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) — 인물·적 등장 조건
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [저녁의 집 수사](../03_NPC_Database/_groups.md#vartan_marchtithe_monk_0)(`tithe_monk_0`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [영지 경비](../03_NPC_Database/_groups.md#vartan_marchtithe_guard_0)(`tithe_guard_0`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [영지 경비](../03_NPC_Database/_groups.md#vartan_marchtithe_guard_0)(`tithe_guard_1`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [영지 경비](../03_NPC_Database/_groups.md#vartan_marchtithe_guard_0)(`tithe_guard_2`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [영지 경비](../03_NPC_Database/_groups.md#vartan_marchtithe_guard_0)(`tithe_guard_3`) — 인물·적 등장 조건(꺼져 있어야 함)
-- 컷신 `vartan_tithe`([바르탄 영지](../02_World_and_Maps/vartan_march.md)) — 컷신 조건(꺼져 있어야 함)
-- 퀘스트 [경계를 넘어](../05_Quest_Database/mq_crossing.md) — 퀘스트 시작
-- 에필로그 `regions/mill` — 에필로그 장면
-- 종 `bell_2` — 종소식 조건
-- 사건 장부 `d_act1_refugees_saved` — 사건 장부
-- 마을 사람 말 `gossip_vartan_march_2` — 마을 사람 말(꺼져 있어야 함)
+- 그 밖에 16곳 — [`act1_refugees_saved`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved)
 
 **`act1_refugees_given`** (단계 given)
 
 - 대화 [abbess_serei/shelter](../04_Dialogue_Database/abbess_serei.md#node-shelter) 선택지 2 — 선택지 조건
+- 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 캠프 대화 조건
+- 대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 캠프 대화 조건
+- 대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 캠프 대화 조건
+- 대화 [bond_orso_2](../04_Dialogue_Database/bond_orso_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_orso_2](../04_Dialogue_Database/bond_orso_2.md) — 캠프 대화 조건
+- 대화 [bond_sayra_2](../04_Dialogue_Database/bond_sayra_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_sayra_2](../04_Dialogue_Database/bond_sayra_2.md) — 캠프 대화 조건
+- 대화 [bond_tis_2](../04_Dialogue_Database/bond_tis_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_tis_2](../04_Dialogue_Database/bond_tis_2.md) — 캠프 대화 조건
+- 대화 [bond_torvan_2](../04_Dialogue_Database/bond_torvan_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_torvan_2](../04_Dialogue_Database/bond_torvan_2.md) — 캠프 대화 조건
 - 대화 [border_threshold](../04_Dialogue_Database/border_threshold.md) — 구역 진입 대화 조건
 - 대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md) — 시작 노드 갈림(thanks)
-- 대화 [camp_bruna_act1/greet](../04_Dialogue_Database/camp_bruna_act1.md#node-greet) 선택지 2 — 선택지 조건
-- 대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 1 — 선택지 조건
+- 대화 [camp_bruna_act1/greet](../04_Dialogue_Database/camp_bruna_act1.md#node-greet) 선택지 3 — 선택지 조건
+- 대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 2 — 선택지 조건
 - 대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건
 - 대화 [eve_of_border/greet](../04_Dialogue_Database/eve_of_border.md#node-greet) 선택지 2 — 선택지 조건
 - 대화 [iren_convoy](../04_Dialogue_Database/iren_convoy.md) — 구역 진입 대화 조건
 - 대화 [iren_tithe/greet](../04_Dialogue_Database/iren_tithe.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 대화 [night_tithe](../04_Dialogue_Database/night_tithe.md) — 긴 휴식 장면 조건
 - 대화 [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) — 시작 노드 갈림(after_given)
 - 대화 [recruit_leonic/ledger](../04_Dialogue_Database/recruit_leonic.md#node-ledger) 선택지 1 — 선택지 조건(꺼져 있어야 함)
 - 대화 [recruit_leonic/ledger](../04_Dialogue_Database/recruit_leonic.md#node-ledger) 선택지 2 — 선택지 조건
@@ -239,74 +257,59 @@ flowchart TD
 - 대화 [vartan_steward/greet](../04_Dialogue_Database/vartan_steward.md#node-greet) 선택지 6 — 선택지 조건
 - 대화 [vartan_steward/greet](../04_Dialogue_Database/vartan_steward.md#node-greet) 선택지 7 — 선택지 조건
 - [호박 평원](../02_World_and_Maps/amber_fields.md)의 [오렐 수사](../03_NPC_Database/orel.md)(`orel`) — 인물·적 등장 조건
-- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [저녁의 집 수사](../03_NPC_Database/_groups.md#amber_fieldshouse_monk_0)(`house_monk_0`) — 인물·적 등장 조건
-- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [저녁의 집 수사](../03_NPC_Database/_groups.md#amber_fieldshouse_monk_0)(`house_monk_1`) — 인물·적 등장 조건
+- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [저녁의 집 수사](../03_NPC_Database/amber_fields__house_monk_0.md)(`house_monk_0`) — 인물·적 등장 조건
+- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [저녁의 집 수사](../03_NPC_Database/amber_fields__house_monk_1.md)(`house_monk_1`) — 인물·적 등장 조건
 - [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 살펴보기 여섯째 줄 `shelter_row_six` — 살펴보기 조건
 - [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [저녁의 집 수사](../03_NPC_Database/_groups.md#vartan_marchtithe_monk_0)(`tithe_monk_0`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [영지 경비](../03_NPC_Database/_groups.md#vartan_marchtithe_guard_0)(`tithe_guard_0`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [영지 경비](../03_NPC_Database/_groups.md#vartan_marchtithe_guard_0)(`tithe_guard_1`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [영지 경비](../03_NPC_Database/_groups.md#vartan_marchtithe_guard_0)(`tithe_guard_2`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [영지 경비](../03_NPC_Database/_groups.md#vartan_marchtithe_guard_0)(`tithe_guard_3`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [묶인 피난민](../03_NPC_Database/_groups.md#vartan_marchbound_refugee_0)(`bound_refugee_0`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [묶인 피난민](../03_NPC_Database/_groups.md#vartan_marchbound_refugee_0)(`bound_refugee_1`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [묶인 피난민](../03_NPC_Database/_groups.md#vartan_marchbound_refugee_0)(`bound_refugee_2`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [묶인 피난민](../03_NPC_Database/_groups.md#vartan_marchbound_refugee_0)(`bound_refugee_3`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [묶인 피난민](../03_NPC_Database/_groups.md#vartan_marchbound_refugee_0)(`bound_refugee_4`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [묶인 피난민](../03_NPC_Database/_groups.md#vartan_marchbound_refugee_0)(`bound_refugee_5`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [묶인 피난민](../03_NPC_Database/_groups.md#vartan_marchbound_refugee_0)(`bound_refugee_6`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [묶인 피난민](../03_NPC_Database/_groups.md#vartan_marchbound_refugee_0)(`bound_refugee_7`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [묶인 피난민](../03_NPC_Database/_groups.md#vartan_marchbound_refugee_0)(`bound_refugee_8`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [묶인 피난민](../03_NPC_Database/_groups.md#vartan_marchbound_refugee_0)(`bound_refugee_9`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [묶인 피난민](../03_NPC_Database/_groups.md#vartan_marchbound_refugee_0)(`bound_refugee_10`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [묶인 피난민](../03_NPC_Database/_groups.md#vartan_marchbound_refugee_0)(`bound_refugee_11`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 묶인 줄(북쪽) `rope_north` — 살펴보기 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 묶인 줄(가운데) `rope_middle` — 살펴보기 조건(꺼져 있어야 함)
-- 그 밖에 11곳 — [`act1_refugees_given`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_given)
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [저녁의 집 수사](../03_NPC_Database/vartan_march__tithe_monk_0.md)(`tithe_monk_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [바르탄 병사](../03_NPC_Database/vartan_march__tithe_guard_0.md)(`tithe_guard_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [바르탄 병사](../03_NPC_Database/vartan_march__tithe_guard_1.md)(`tithe_guard_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [바르탄 병사](../03_NPC_Database/vartan_march__tithe_guard_0.md)(`tithe_guard_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 그 밖에 26곳 — [`act1_refugees_given`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_given)
 
 **`act1_odric_blackmailed`** (단계 blackmail)
 
+- 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 캠프 대화 조건
+- 대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 캠프 대화 조건
+- 대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 캠프 대화 조건
+- 대화 [bond_orso_2](../04_Dialogue_Database/bond_orso_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_orso_2](../04_Dialogue_Database/bond_orso_2.md) — 캠프 대화 조건
+- 대화 [bond_sayra_2](../04_Dialogue_Database/bond_sayra_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_sayra_2](../04_Dialogue_Database/bond_sayra_2.md) — 캠프 대화 조건
+- 대화 [bond_tis_2](../04_Dialogue_Database/bond_tis_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_tis_2](../04_Dialogue_Database/bond_tis_2.md) — 캠프 대화 조건
+- 대화 [bond_torvan_2](../04_Dialogue_Database/bond_torvan_2.md) — 긴 휴식 장면 조건
+- 대화 [bond_torvan_2](../04_Dialogue_Database/bond_torvan_2.md) — 캠프 대화 조건
 - 대화 [border_threshold](../04_Dialogue_Database/border_threshold.md) — 구역 진입 대화 조건
 - 대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md) — 시작 노드 갈림(ledger)
 - 대화 [debt_collector](../04_Dialogue_Database/debt_collector.md) — 구역 진입 대화 조건
 - 대화 [eve_of_border](../04_Dialogue_Database/eve_of_border.md) — 긴 휴식 장면 조건
 - 대화 [eve_of_border/greet](../04_Dialogue_Database/eve_of_border.md#node-greet) 선택지 3 — 선택지 조건
 - 대화 [isern_observatory_door](../04_Dialogue_Database/isern_observatory_door.md) — 구역 진입 대화 조건(꺼져 있어야 함)
+- 대화 [night_tithe](../04_Dialogue_Database/night_tithe.md) — 긴 휴식 장면 조건
 - 대화 [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) — 시작 노드 갈림(after_saved)
 - 대화 [recruit_leonic/ledger](../04_Dialogue_Database/recruit_leonic.md#node-ledger) 선택지 1 — 선택지 조건(꺼져 있어야 함)
 - 대화 [recruit_leonic/ledger](../04_Dialogue_Database/recruit_leonic.md#node-ledger) 선택지 2 — 선택지 조건
 - 대화 [tithe_night](../04_Dialogue_Database/tithe_night.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 대화 [vartan_steward/greet](../04_Dialogue_Database/vartan_steward.md#node-greet) 선택지 5 — 선택지 조건
 - [호박 평원](../02_World_and_Maps/amber_fields.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel`) — 인물·적 등장 조건
-- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [저녁의 집 수사](../03_NPC_Database/_groups.md#amber_fieldsdebt_0)(`debt_0`) — 인물·적 등장 조건
-- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [저녁의 집 수사](../03_NPC_Database/_groups.md#amber_fieldsdebt_0)(`debt_1`) — 인물·적 등장 조건
-- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [저녁의 집 경비](../03_NPC_Database/_groups.md#amber_fieldsdebt_2)(`debt_2`) — 인물·적 등장 조건
-- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [저녁의 집 경비](../03_NPC_Database/_groups.md#amber_fieldsdebt_2)(`debt_3`) — 인물·적 등장 조건
+- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [저녁의 집 수사](../03_NPC_Database/amber_fields__debt_0.md)(`debt_0`) — 인물·적 등장 조건
+- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [저녁의 집 수사](../03_NPC_Database/amber_fields__debt_0.md)(`debt_1`) — 인물·적 등장 조건
+- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [저녁의 집 경비](../03_NPC_Database/amber_fields__debt_2.md)(`debt_2`) — 인물·적 등장 조건
+- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [저녁의 집 경비](../03_NPC_Database/amber_fields__debt_2.md)(`debt_3`) — 인물·적 등장 조건
 - [옛 천문관](../02_World_and_Maps/old_observatory.md) 맵 변화 `act1_odric_blackmailed` — 맵 변화: mark, unlock
 - [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오르소 케인](../03_NPC_Database/orso.md)(`orso`) — 인물·적 등장 조건
 - [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [저녁의 집 수사](../03_NPC_Database/_groups.md#vartan_marchtithe_monk_0)(`tithe_monk_0`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [영지 경비](../03_NPC_Database/_groups.md#vartan_marchtithe_guard_0)(`tithe_guard_0`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [영지 경비](../03_NPC_Database/_groups.md#vartan_marchtithe_guard_0)(`tithe_guard_1`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [영지 경비](../03_NPC_Database/_groups.md#vartan_marchtithe_guard_0)(`tithe_guard_2`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [영지 경비](../03_NPC_Database/_groups.md#vartan_marchtithe_guard_0)(`tithe_guard_3`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md) 맵 변화 `act1_odric_blackmailed` — 맵 변화: mark, unlock
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md) 화면 `story5` — 바닥 이야기 장면이 나타남
-- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 장면 인물 `vs_home_0` — 굳은 사람·장면 인물 등장 조건
-- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 장면 인물 `vs_home_1` — 굳은 사람·장면 인물 등장 조건
-- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 장면 인물 `vs_home_2` — 굳은 사람·장면 인물 등장 조건
-- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 장면 인물 `vs_home_3` — 굳은 사람·장면 인물 등장 조건
-- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 장면 인물 `vs_home_4` — 굳은 사람·장면 인물 등장 조건
-- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 장면 인물 `vs_home_5` — 굳은 사람·장면 인물 등장 조건
-- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 장면 인물 `vs_home_6` — 굳은 사람·장면 인물 등장 조건
-- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 장면 인물 `vs_home_7` — 굳은 사람·장면 인물 등장 조건
-- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 살펴보기 마지막 장 `vs_page_home` — 살펴보기 조건
-- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 살펴보기 마지막 장 `vs_page_saved` — 살펴보기 조건(꺼져 있어야 함)
-- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 살펴보기 빈 캠프 `vs_camp_saved` — 살펴보기 조건(꺼져 있어야 함)
-- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 살펴보기 멈춘 저녁 `vs_camp_home` — 살펴보기 조건
-- 컷신 `vartan_tithe`([바르탄 영지](../02_World_and_Maps/vartan_march.md)) — 컷신 조건(꺼져 있어야 함)
-- 그 밖에 4곳 — [`act1_odric_blackmailed`](../10_World_State_and_Flags/flags_abc.md#act1_odric_blackmailed)
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [저녁의 집 수사](../03_NPC_Database/vartan_march__tithe_monk_0.md)(`tithe_monk_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [바르탄 병사](../03_NPC_Database/vartan_march__tithe_guard_0.md)(`tithe_guard_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [바르탄 병사](../03_NPC_Database/vartan_march__tithe_guard_1.md)(`tithe_guard_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [바르탄 병사](../03_NPC_Database/vartan_march__tithe_guard_0.md)(`tithe_guard_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [바르탄 병사](../03_NPC_Database/vartan_march__tithe_guard_1.md)(`tithe_guard_3`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 그 밖에 19곳 — [`act1_odric_blackmailed`](../10_World_State_and_Flags/flags_abc.md#act1_odric_blackmailed)
 
 ## 다른 퀘스트와의 관계
 

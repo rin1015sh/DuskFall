@@ -26,7 +26,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [종골](../02_World_and_Maps/drowned_bells.md) | 말뚝마을 | 31,19 | `oda` | 중립 | 꺼짐(`db_oda_left`) 그리고 꺼짐(`dead_oda_belm`) | [db_oda](../04_Dialogue_Database/db_oda.md) | `data/maps/drowned_bells.json:29` |
+| [종골](../02_World_and_Maps/drowned_bells.md) | 말뚝마을 | 31,19 | `oda` | 중립 | 꺼짐(`db_oda_left`) 그리고 꺼짐(`dead_oda_belm`) | [db_oda](../04_Dialogue_Database/db_oda.md) | `data/maps/drowned_bells.json:40` |
 
 겉모습: 인형 설정 `{"accent": "#7a8a86", "hair": "#c8c0b0", "hair_style": "hair_bun", "outfit_parts": ["shawl"], "skin": "#c8a080", "tunic": "#4a5a5e"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 
@@ -60,7 +60,7 @@
 | [refuse](../04_Dialogue_Database/db_oda.md#node-refuse) | `truth` 1번 실패 | 오다가 고개를 젓습니다. 「내 입으로요. 그럼 저 백서른 명은 십오 년 동안 뭘 믿고 산 게 돼요? …말할 거면 당신들이 해요. [tremble]나는 저 얼굴들을 보고는 못 해요.[/tremble]」 | `bye`, `cover`, `expose` |
 | [expose](../04_Dialogue_Database/db_oda.md#node-expose) | `truth` 2번; `refuse` 1번 | 사람들이 물가에 모입니다. 장부 한 줄을 다 읽는 데는 숨 한 번이면 충분합니다. 신발 한 짝이 날아옵니다. 마을 사람: 「네가 닫았어? 네가? [shout]대답을 해, 이 개자식아![/shout]」 오다는 변명하지 않습니다. 집에 들어가 등불을 끄고, 작은 보퉁이 하나만 들고 나옵니다. 사람들이 갈라져 길을 내주지만, 울음소리는 큰길까지 오다를 따라갑니다. | — |
 | [cover](../04_Dialogue_Database/db_oda.md#node-cover) | `truth` 3번; `refuse` 2번 | 「…고맙다고는 안 할게요.」 오다가 신발장에서 장화 한 켤레와 돈주머니를 꺼내 당신 앞에 놓습니다. 「[sad]둑지기가 신던 거예요. …[slow]내가 신던 거요.[/slow][/sad]」 그날 밤에도 마을 사람들은 여느 때처럼 쉰둘을 셉니다. | — |
-| [quiet](../04_Dialogue_Database/db_oda.md#node-quiet) | 시작 | 종이 멎은 뒤로 오다는 둑에 올라가지 않습니다. 이제는 그럴 일이 없어진 모양입니다. 「[tired]조용하네요. 종이 울 때는 [slow]그 소리만 들으면 됐는데.[/slow][/tired]」 | `truth` |
+| [quiet](../04_Dialogue_Database/db_oda.md#node-quiet) | 시작 | 종이 멎은 뒤로 오다는 둑에 올라가지 않습니다. 「[tired]조용하네요. 종이 울 때는 [slow]그 소리만 들으면 됐는데.[/slow][/tired]」 | `truth` |
 | [bye](../04_Dialogue_Database/db_oda.md#node-bye) | `greet` 5번; `again` 4번; `ask` 1번; `thief` 2번; `truth` 4번; `refuse` 3번 | 오다는 다시 물 쪽으로 돌아섭니다. 소리는 나지 않지만 입술이 움직입니다. 수를 세고 있는 것 같습니다. | 끝 |
 | [tl_hero](../04_Dialogue_Database/db_oda.md#node-tl_hero) | `greet` 6번 | 당신의 말에 오다의 손이 멎습니다. 「[sad]…네. 해마다 그날이면 문 앞에 빵을 두고 가요. 덕분에 살았다고. [tremble]한 번도 못 먹었어요.[/tremble] 새들이 먹었지.[/sad]」 | `hands` |
 

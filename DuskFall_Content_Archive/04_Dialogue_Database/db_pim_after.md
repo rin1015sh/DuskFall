@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [종골](../02_World_and_Maps/drowned_bells.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)에게 말 걸기(칸 27,23) | (`db_bell_right` 또는 `db_bell_broken`) 그리고 꺼짐(`dead_pim`) | `data/maps/drowned_bells.json:69` |
+| [종골](../02_World_and_Maps/drowned_bells.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)에게 말 걸기(칸 27,23) | (`db_bell_right` 또는 `db_bell_broken`) 그리고 꺼짐(`dead_pim`) | `data/maps/drowned_bells.json:93` |
 
 ## 시작 노드
 

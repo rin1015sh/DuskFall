@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)에게 말 걸기(칸 85,104) | 꺼짐(`torvan_recruited`) 그리고 꺼짐(`torvan_at_march`) 그리고 `torvan_met` | `data/maps/ashbrook_vale.json:80` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)에게 말 걸기(칸 85,104) | 꺼짐(`torvan_recruited`) 그리고 꺼짐(`torvan_at_march`) 그리고 `torvan_met` | `data/maps/ashbrook_vale.json:691` |
 
 ## 시작 노드
 
@@ -249,7 +249,7 @@ flowchart TD
 | [`torvan_recruited`](../10_World_State_and_Flags/flags_stuv.md#torvan_recruited) | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)(`torvan`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)(`torvan`) — 인물·적 등장 조건(꺼져 있어야 함)<br>퀘스트 [열셋](../05_Quest_Database/torvan_thirteen.md) — 퀘스트 단계 joined (완료)<br>퀘스트 [일곱째 관문](../05_Quest_Database/cq_torvan.md) — 퀘스트 시작<br>에필로그 `torvan` — 에필로그 묶음 torvan |
 | [`torvan_knows_cargo`](../10_World_State_and_Flags/flags_stuv.md#torvan_knows_cargo) | 대화 [recruit_torvan/talk](../04_Dialogue_Database/recruit_torvan.md#node-talk) 선택지 2 — 선택지 조건(꺼져 있어야 함)<br>대화 [recruit_torvan/talk](../04_Dialogue_Database/recruit_torvan.md#node-talk) 선택지 3 — 선택지 조건<br>대화 [recruit_torvan/refuse](../04_Dialogue_Database/recruit_torvan.md#node-refuse) — 조건부 대사<br>퀘스트 [열셋](../05_Quest_Database/torvan_thirteen.md) — 퀘스트 단계 cargo |
 | [`torvan_told_freed`](../10_World_State_and_Flags/flags_stuv.md#torvan_told_freed) | 대화 [recruit_torvan/talk](../04_Dialogue_Database/recruit_torvan.md#node-talk) 선택지 3 — 선택지 조건(꺼져 있어야 함) |
-| [`torvan_horse_returned`](../10_World_State_and_Flags/flags_stuv.md#torvan_horse_returned) | 대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 2 — 선택지 조건<br>대화 [recruit_torvan/talk](../04_Dialogue_Database/recruit_torvan.md#node-talk) 선택지 6 — 선택지 조건(꺼져 있어야 함) |
+| [`torvan_horse_returned`](../10_World_State_and_Flags/flags_stuv.md#torvan_horse_returned) | 대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 3 — 선택지 조건<br>대화 [recruit_torvan/talk](../04_Dialogue_Database/recruit_torvan.md#node-talk) 선택지 6 — 선택지 조건(꺼져 있어야 함) |
 | [`torvan_leg_tended`](../10_World_State_and_Flags/flags_stuv.md#torvan_leg_tended) | 대화 [recruit_torvan/talk](../04_Dialogue_Database/recruit_torvan.md#node-talk) 선택지 4 — 선택지 조건(꺼져 있어야 함) |
-| [`torvan_coerced`](../10_World_State_and_Flags/flags_stuv.md#torvan_coerced) | 대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 3 — 선택지 조건 |
+| [`torvan_coerced`](../10_World_State_and_Flags/flags_stuv.md#torvan_coerced) | 대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 4 — 선택지 조건 |
 | [`torvan_pushed`](../10_World_State_and_Flags/flags_stuv.md#torvan_pushed) | 이 대화 안에서만 쓰임 |

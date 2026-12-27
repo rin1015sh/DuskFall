@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [이세른 몰라스](../03_NPC_Database/isern.md)에게 말 걸기(칸 75,90) | 꺼짐(`isern_recruited`) 그리고 꺼짐(`isern_at_wagon`) | `data/maps/ashbrook_vale.json:81` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [이세른 몰라스](../03_NPC_Database/isern.md)에게 말 걸기(칸 75,90) | 꺼짐(`isern_recruited`) 그리고 꺼짐(`isern_at_wagon`) | `data/maps/ashbrook_vale.json:695` |
 
 ## 시작 노드
 
@@ -49,7 +49,7 @@ flowchart TD
   class n14 fin
   n15(["whole_cold<br/>이세른이 네 줄을 나란히 놓고 읽습니다.…<br/>⚑isern_lines_done"])
   class n15 fin
-  n16(["leave<br/>이세른은 대답하지 않습니다. 펜이 벌써 …"])
+  n16(["leave<br/>이세른은 대답하지 않습니다. 펜은 벌써 …"])
   class n16 fin
   n0 -->|"🔒1. 사당 문턱에 뒤집혀 깔려 있었어요…"| n9
   n0 -->|"🔒2. 농가 울타리를 괴고 있었어요. '…"| n10
@@ -316,7 +316,7 @@ flowchart TD
 
 `data/dialogues/recruit_isern.json:82` · 화자 이세른 몰라스 · **대화 끝**
 
-> 이세른은 대답하지 않습니다. 펜이 벌써 다음 줄로 넘어간 것을 보니, 당신이 있다는 것도 잊은 모양입니다.
+> 이세른은 대답하지 않습니다. 펜은 벌써 다음 줄로 넘어갔습니다.
 
 ## 끝나는 길
 
@@ -333,7 +333,7 @@ flowchart TD
 | [`isern_met`](../10_World_State_and_Flags/flags_ghij.md#isern_met) | 대화 [recruit_isern_wagon](../04_Dialogue_Database/recruit_isern_wagon.md) — 시작 노드 갈림(stranger)(꺼져 있어야 함)<br>퀘스트 [떼어 간 석 줄](../05_Quest_Database/watch_inscription.md) — 퀘스트 시작 |
 | [`isern_knows_script`](../10_World_State_and_Flags/flags_ghij.md#isern_knows_script) | 퀘스트 [떼어 간 석 줄](../05_Quest_Database/watch_inscription.md) — 퀘스트 단계 scholar |
 | [`inscription_dusk_rune`](../10_World_State_and_Flags/flags_ghij.md#inscription_dusk_rune) | 퀘스트 [떼어 간 석 줄](../05_Quest_Database/watch_inscription.md) — 퀘스트 단계 rune |
-| [`isern_corrected`](../10_World_State_and_Flags/flags_ghij.md#isern_corrected) | 대화 [camp_isern_act1/greet](../04_Dialogue_Database/camp_isern_act1.md#node-greet) 선택지 3 — 선택지 조건 |
+| [`isern_corrected`](../10_World_State_and_Flags/flags_ghij.md#isern_corrected) | 대화 [camp_isern_act1/greet](../04_Dialogue_Database/camp_isern_act1.md#node-greet) 선택지 4 — 선택지 조건 |
 | [`isern_shared_mark`](../10_World_State_and_Flags/flags_ghij.md#isern_shared_mark) | 이 대화 안에서만 쓰임 |
 | [`isern_asked`](../10_World_State_and_Flags/flags_ghij.md#isern_asked) | 퀘스트 [떼어 간 석 줄](../05_Quest_Database/watch_inscription.md) — 퀘스트 단계 asked |
 | [`isern_got_shrine`](../10_World_State_and_Flags/flags_ghij.md#isern_got_shrine) | 이 대화 안에서만 쓰임 |

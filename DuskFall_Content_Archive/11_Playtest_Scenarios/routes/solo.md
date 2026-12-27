@@ -55,9 +55,9 @@
 
 ### 초소 지하 감방
 
-- [tc_tis](../../04_Dialogue_Database/tc_tis.md): 1번 「여기가 어디야? 저 사람들은 누구고?」 → 2번 「방금 하늘이 꿀렁한 거, 너도 느꼈어?」 → 6번 「나는 혼자 갈게.」 ⇒ `tc_tis_met`, `tc_asked_where`, `tc_asked_quake`
+- [tc_tis](../../04_Dialogue_Database/tc_tis.md): 1번 「여기가 어디야? 저 사람들은 누구고?」 → 2번 「방금 하늘이 꿀렁한 거, 너도 느꼈어?」 → 7번 「나는 혼자 갈게.」 ⇒ `tc_tis_met`, `tc_asked_where`, `tc_asked_quake`
 - [tc_trapped](../../04_Dialogue_Database/tc_trapped.md): 4번 「(등으로 들보를 받친다. 다치겠지만 틀림없이 된다)」 ⇒ `tc_freed_corin`, `tc_braced`
-- [tc_tis](../../04_Dialogue_Database/tc_tis.md): 6번 「나는 혼자 갈게.」
+- [tc_tis](../../04_Dialogue_Database/tc_tis.md): 7번 「나는 혼자 갈게.」
 
 ### 잿개울 골짜기
 

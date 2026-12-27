@@ -1,0 +1,39 @@
+# 피난민 (vartan_march.refugee_1)
+
+| 항목 | 내용 |
+|---|---|
+| 게임 화면 이름 | 피난민 |
+| 영어 이름 | Refugee |
+| 상태 | **구현 완료** |
+| 한 사람으로 묶은 근거 | 맵·이름·대화·세력이 같음 |
+| 소속(세력) | `refugees` — 공동체 물방앗간 사람들 |
+| 맵 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
+| 처음 태도 | 중립 |
+| 전투 능력 | [평민](../08_Combat_and_Character_Database/monsters.md#commoner) 수치 |
+| 대화 | 가능 |
+| 거래 | 없음 |
+| 죽을 수 있는가 | 생물로 배치되어 공격할 수 있다(중립이면 범죄로 처리 — `scripts/rules/law.gd`). 죽음을 기억하는 깃발은 없다. |
+| 관련 퀘스트 | 없음 |
+| 실행 확인 | 엔진 단위 실행 |
+
+**놓인 자리와 등장 조건**
+
+| 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
+|---|---|---|---|---|---|---|---|
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 74,93 | `refugee_1` | 중립 | 항상 | [st_refugee_1](../04_Dialogue_Database/st_refugee_1.md) | `data/maps/vartan_march.json:655` |
+
+겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
+
+## 상황별 대사 전문
+
+### 대화 st_refugee_1
+
+전체 분기: [st_refugee_1](../04_Dialogue_Database/st_refugee_1.md)
+
+- 언제: 바르탄 영지의 피난민에게 말 걸기(칸 74,93) — 조건 없음(항상)
+- 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
+
+| 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
+|---|---|---|---|
+| [greet](../04_Dialogue_Database/st_refugee_1.md#node-greet) | 시작 | 「문짝 떼어 온 사람 봤어요? 저기 저 천막. 집은 두고 문짝만 지고 왔대요.」 | `q0` |
+| [q0](../04_Dialogue_Database/st_refugee_1.md#node-q0) | `greet` 1번 | 「애들 키 잰 금이 거기 있대요. 나는 웃었어요. 그러고 밤에 생각하니까, 난 뭘 들고 왔나 싶더라고요. 국자예요. 국자 두 개.」 | — |

@@ -66,17 +66,17 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 우리가 닻을 끊었어요. 그래서 해가 내려갔고요. | — | → [truth](#node-truth) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_walk) · 엔진 실행 | `51` |
-| 2 | (말하지 못하고 누운 사람들을 본다) | — | → [quiet](#node-quiet) | 구현 완료 — 엔진 실행 | `58` |
+| 2 | (말하지 못하고 누운 사람들을 본다) | — | → [quiet](#node-quiet) | 구현 완료 — 엔진 실행 | `59` |
 
 ### node truth
 
-`data/dialogues/sky_sinks.json:67` · 화자 관문 마을 사람 · **대화 끝**
+`data/dialogues/sky_sinks.json:69` · 화자 관문 마을 사람 · **대화 끝**
 
 > 여자가 탑 꼭대기를 올려다봅니다. 「[surprise]…카스 도련님이 저기 있었어요? 해 질 때마다 손을 흔들어 주던 분인데.[/surprise]」 그러고는 들고 있던 바구니를 내려놓습니다. 「[slow]그럼 이제 좀 쉬시겠네.[/slow]」
 
 ### node quiet
 
-`data/dialogues/sky_sinks.json:75` · 화자 관문 마을 사람 · **대화 끝**
+`data/dialogues/sky_sinks.json:77` · 화자 관문 마을 사람 · **대화 끝**
 
 > 여자도 더 묻지 않습니다. 겉옷을 벗어 누운 사람 하나에게 덮어 줄 뿐입니다. 「문이 열려 있네요. 늘 열려 있었나요?」
 

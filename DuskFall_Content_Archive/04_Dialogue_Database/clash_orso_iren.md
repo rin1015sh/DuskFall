@@ -36,7 +36,7 @@ flowchart TD
   n0["greet<br/>오르소가 줄을 퉁기는데 셋째 줄이 오늘따…"]
   n1(["with_leaver<br/>이렌이 조심스럽게 입을 엽니다. 이렌: …<br/>⚑clash_orso_iren_ok"])
   class n1 fin
-  n2(["with_other<br/>오르소가 활짝 웃습니다. 동료가 아니라 …<br/>⚑clash_orso_iren_1<br/>⚑wait_clash_orso_iren"])
+  n2(["with_other<br/>오르소가 활짝 웃습니다. 손님한테 물건 …<br/>⚑clash_orso_iren_1<br/>⚑wait_clash_orso_iren"])
   class n2 fin
   n3(["ignored<br/>오르소는 말없이 류트를 자루에 넣습니다.…<br/>⚑clash_orso_iren_1<br/>⚑wait_clash_orso_iren"])
   class n3 fin
@@ -97,7 +97,7 @@ flowchart TD
 
 `data/dialogues/clash_orso_iren.json:53` · 화자 오르소와 이렌 · **대화 끝**
 
-> 오르소가 활짝 웃습니다. 동료가 아니라 손님에게 보여 주는 웃음입니다. 오르소: 「[grin]그럼, 그럼! 다들 몰랐대. 나도 상자에 뭐가 들었는지 몰랐고. 몰랐다는 놈들끼리 합창이나 할까?[/grin]」
+> 오르소가 활짝 웃습니다. 손님한테 물건 팔 때 짓는 웃음입니다. 오르소: 「[grin]그럼, 그럼! 다들 몰랐대. 나도 상자에 뭐가 들었는지 몰랐고. 몰랐다는 놈들끼리 합창이나 할까?[/grin]」
 
 도착 효과: 깃발 켬: [`clash_orso_iren_1`](../10_World_State_and_Flags/flags_abc.md#clash_orso_iren_1) / 깃발 켬: [`wait_clash_orso_iren`](../10_World_State_and_Flags/flags_wxyz.md#wait_clash_orso_iren)
 
@@ -105,7 +105,7 @@ flowchart TD
 
 `data/dialogues/clash_orso_iren.json:71` · 화자 오르소와 이렌 · **대화 끝**
 
-> 오르소는 말없이 류트를 자루에 넣습니다. 끈 묶는 소리가 유난히 큰 걸 보면 들으라고 하는 모양입니다. 이렌은 숨을 멈춘 채 그 끈만 보고 있습니다.
+> 오르소는 말없이 류트를 자루에 넣습니다. 끈 묶는 소리가 유난히 큽니다. 이렌은 숨을 멈춘 채 그 끈만 보고 있습니다.
 
 도착 효과: 깃발 켬: [`clash_orso_iren_1`](../10_World_State_and_Flags/flags_abc.md#clash_orso_iren_1) / 깃발 켬: [`wait_clash_orso_iren`](../10_World_State_and_Flags/flags_wxyz.md#wait_clash_orso_iren)
 
@@ -126,12 +126,12 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 너희 엄마 얘기, 내가 들을게. 끝까지. | — | → [calmed2](#node-calmed2) | 구현 완료 — 엔진 실행 | `114` |
-| 2 | 그건 둘이 풀어. | — | → [warned](#node-warned) | 구현 완료 — 엔진 실행 | `121` |
-| 3 | (불만 뒤적인다) | — | → [warned](#node-warned) | 구현 완료 — 엔진 실행 | `128` |
+| 2 | 그건 둘이 풀어. | — | → [warned](#node-warned) | 구현 완료 — 엔진 실행 | `122` |
+| 3 | (불만 뒤적인다) | — | → [warned](#node-warned) | 구현 완료 — 엔진 실행 | `130` |
 
 ### node calmed2
 
-`data/dialogues/clash_orso_iren.json:137` · 화자 오르소와 이렌 · **대화 끝**
+`data/dialogues/clash_orso_iren.json:140` · 화자 오르소와 이렌 · **대화 끝**
 
 > 오르소가 갈까 말까 하다가 엉거주춤 앉습니다. 오르소: 「…그거 긴데. 노래로 하면 짧고. 어느 쪽?」 결국 당신은 그날 밤 이야기도 듣고 노래도 듣습니다.
 
@@ -139,7 +139,7 @@ flowchart TD
 
 ### node warned
 
-`data/dialogues/clash_orso_iren.json:155` · 화자 오르소와 이렌 · **대화 끝**
+`data/dialogues/clash_orso_iren.json:158` · 화자 오르소와 이렌 · **대화 끝**
 
 > 오르소: 「[tired]그래, 그럴 줄 알았어.[/tired]」 오르소는 손님에게 보여 주는 그 웃음조차 꺼내지 않습니다.
 
@@ -147,19 +147,19 @@ flowchart TD
 
 ### node last
 
-`data/dialogues/clash_orso_iren.json:173` · 화자 오르소와 이렌
+`data/dialogues/clash_orso_iren.json:176` · 화자 오르소와 이렌
 
 > 오르소의 자리가 비어 있고 류트 자루만 남아 있습니다. 그때 덤불 뒤에서 목소리가 들립니다. 오르소: 「[surprise]…빌어먹을, 류트를 두고 갈 수가 있어야지. 못 본 걸로 해, 응?[/surprise]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 화난 거 알아. 셋째 줄 한 번만 쳐 보고 가. 이렌이 고쳐 놨어. | [동료 반감 −3 이하: orso]<br>🎲 설득(매력) DC 16 | 성공 → [stays](#node-stays)<br>실패 → [goes](#node-goes)<br>실패 대답: 덤불에서 손 하나가 나와 류트 자루를 끌고 들어갑니다. 줄은 울리지 않습니다. 오르소: 「[angry]화난 거 알면, 그날 알았어야지. 줄 하나 고쳤다고 퉁치는 거래는 안 해. 진짜로 간다고 했잖아.[/angry]」 노래가 어둠 속으로 멀어집니다. 끝까지 반음이 낮습니다. | 구현 완료 — 엔진 실행 | `180` |
-| 2 | 셋째 줄, 이렌이 고쳐 놨어. 한 번만 쳐 봐. | 꺼짐([동료 반감 −3 이하: orso])<br>🎲 설득(매력) DC 10 | 성공 → [stays](#node-stays)<br>실패 → [goes](#node-goes)<br>실패 대답: 덤불에서 손 하나가 나와 류트 자루를 끌고 들어갑니다. 한동안 기다려 봐도 줄은 울리지 않습니다. 오르소: 「[sad]…안 쳐. 쳤다가 맞으면 못 가잖아. 진짜로 간다고 했지, 나.[/sad]」 노래가 어둠 속으로 멀어집니다. [fade]끝까지 반음이 낮습니다.[/fade] | 구현 완료 — 엔진 실행 | `196` |
-| 3 | (류트를 던져 준다) 가. | — | → [goes](#node-goes) | 구현 완료 — 엔진 실행 | `212` |
+| 1 | 화난 거 알아. 셋째 줄 한 번만 쳐 보고 가. 이렌이 고쳐 놨어. | [동료 반감 −3 이하: orso]<br>🎲 설득(매력) DC 16 | 성공 → [stays](#node-stays)<br>실패 → [goes](#node-goes)<br>실패 대답: 덤불에서 손 하나가 나와 류트 자루를 끌고 들어갑니다. 줄은 울리지 않습니다. 오르소: 「[angry]화난 거 알면, 그날 알았어야지. 줄 하나 고쳤다고 퉁치는 거래는 안 해. 진짜로 간다고 했잖아.[/angry]」 노래가 어둠 속으로 멀어집니다. 끝까지 반음이 낮습니다. | 구현 완료 — 엔진 실행 | `183` |
+| 2 | 셋째 줄, 이렌이 고쳐 놨어. 한 번만 쳐 봐. | 꺼짐([동료 반감 −3 이하: orso])<br>🎲 설득(매력) DC 10 | 성공 → [stays](#node-stays)<br>실패 → [goes](#node-goes)<br>실패 대답: 덤불에서 손 하나가 나와 류트 자루를 끌고 들어갑니다. 한동안 기다려 봐도 줄은 울리지 않습니다. 오르소: 「[sad]…안 쳐. 쳤다가 맞으면 못 가잖아. 진짜로 간다고 했지, 나.[/sad]」 노래가 어둠 속으로 멀어집니다. [fade]끝까지 반음이 낮습니다.[/fade] | 구현 완료 — 엔진 실행 | `200` |
+| 3 | (류트를 던져 준다) 가. | — | → [goes](#node-goes) | 구현 완료 — 엔진 실행 | `217` |
 
 ### node stays
 
-`data/dialogues/clash_orso_iren.json:221` · 화자 오르소와 이렌 · **대화 끝**
+`data/dialogues/clash_orso_iren.json:227` · 화자 오르소와 이렌 · **대화 끝**
 
 > 덤불 속에서 셋째 줄이 한 번 울립니다. 정말로 음이 맞습니다. 그러고는 덤불이 조용해집니다. 오르소: 「…누가 고쳐 놓으면 도망간다고 했는데.」 잠시 뒤 오르소가 머리에 잎을 붙인 채 걸어 나옵니다. 오르소: 「[smile]늙었나 봐.[/smile]」
 
@@ -167,7 +167,7 @@ flowchart TD
 
 ### node goes
 
-`data/dialogues/clash_orso_iren.json:235` · 화자 오르소와 이렌 · **대화 끝**
+`data/dialogues/clash_orso_iren.json:241` · 화자 오르소와 이렌 · **대화 끝**
 
 > 류트는 어느새 오르소의 품에 안겨 있습니다. 그런데 줄은 한 번도 퉁기지 않습니다. 오르소: 「[sad]거 봐, 진짜로 간다고 했지.[/sad]」 어둠 속으로 노래가 멀어집니다. [fade]끝까지 반음이 낮습니다.[/fade]
 
@@ -194,4 +194,4 @@ flowchart TD
 | [`clash_orso_iren_1`](../10_World_State_and_Flags/flags_abc.md#clash_orso_iren_1) | 이 대화 안에서만 쓰임 |
 | [`wait_clash_orso_iren`](../10_World_State_and_Flags/flags_wxyz.md#wait_clash_orso_iren) | 이 대화 안에서만 쓰임 |
 | [`clash_orso_iren_2`](../10_World_State_and_Flags/flags_abc.md#clash_orso_iren_2) | 이 대화 안에서만 쓰임 |
-| [`orso_walked_out`](../10_World_State_and_Flags/flags_opqr.md#orso_walked_out) | 에필로그 `orso/orso_walked` — 에필로그 장면 |
+| [`orso_walked_out`](../10_World_State_and_Flags/flags_opqr.md#orso_walked_out) | 에필로그 `orso/orso_walked` — 에필로그 장면<br>에필로그 `love_orso` — 에필로그 묶음 love_orso(꺼져 있어야 함) |

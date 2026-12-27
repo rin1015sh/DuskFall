@@ -127,9 +127,9 @@ flowchart TD
 **`knows_vesperon_name`**
 
 - 대화 [ashcloak_ambush/why](../04_Dialogue_Database/ashcloak_ambush.md#node-why) 「왜 우릴 죽이려는 거예요? 우린 이게 뭔지도 몰라요.」 · `data/dialogues/ashcloak_ambush.json:72`
-- 대화 [ashcloak_ambush/withdraw](../04_Dialogue_Database/ashcloak_ambush.md#node-withdraw) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 성공) · `data/dialogues/ashcloak_ambush.json:248`
-- 대화 [ashcloak_ambush/fight](../04_Dialogue_Database/ashcloak_ambush.md#node-fight) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 실패) · `data/dialogues/ashcloak_ambush.json:272`
-- [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 재망토 가방 `ashcloak_orders` (살펴보기 성공) · `data/maps/ember_road.json:496`
+- 대화 [ashcloak_ambush/withdraw](../04_Dialogue_Database/ashcloak_ambush.md#node-withdraw) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 성공) · `data/dialogues/ashcloak_ambush.json:253`
+- 대화 [ashcloak_ambush/fight](../04_Dialogue_Database/ashcloak_ambush.md#node-fight) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 실패) · `data/dialogues/ashcloak_ambush.json:277`
+- [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 재망토 가방 `ashcloak_orders` (살펴보기 성공) · `data/maps/ember_road.json:1037`
 
 **맵 방문 `ember_road`**
 
@@ -146,9 +146,9 @@ flowchart TD
 조건: 깃발 `knows_vesperon_name`
 
 - 대화 [ashcloak_ambush/why](../04_Dialogue_Database/ashcloak_ambush.md#node-why) 「왜 우릴 죽이려는 거예요? 우린 이게 뭔지도 몰라요.」 → [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name) · `data/dialogues/ashcloak_ambush.json:72`
-- 대화 [ashcloak_ambush/withdraw](../04_Dialogue_Database/ashcloak_ambush.md#node-withdraw) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 성공) → [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name) · `data/dialogues/ashcloak_ambush.json:248`
-- 대화 [ashcloak_ambush/fight](../04_Dialogue_Database/ashcloak_ambush.md#node-fight) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 실패) → [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name) · `data/dialogues/ashcloak_ambush.json:272`
-- [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 재망토 가방 `ashcloak_orders` (살펴보기 성공) → [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name) · `data/maps/ember_road.json:496`
+- 대화 [ashcloak_ambush/withdraw](../04_Dialogue_Database/ashcloak_ambush.md#node-withdraw) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 성공) → [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name) · `data/dialogues/ashcloak_ambush.json:253`
+- 대화 [ashcloak_ambush/fight](../04_Dialogue_Database/ashcloak_ambush.md#node-fight) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 실패) → [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name) · `data/dialogues/ashcloak_ambush.json:277`
+- [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 재망토 가방 `ashcloak_orders` (살펴보기 성공) → [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name) · `data/maps/ember_road.json:1037`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
 ### truce
@@ -159,7 +159,7 @@ flowchart TD
 
 조건: 깃발 `ashcloak_truce`
 
-- 대화 [ashcloak_ambush/truce](../04_Dialogue_Database/ashcloak_ambush.md#node-truce) 「죽 식기 전에 같이 내려가요.」 (조건 `kiln_message`; 설득(매력) DC 10 성공) → [`ashcloak_truce`](../10_World_State_and_Flags/flags_abc.md#ashcloak_truce) · `data/dialogues/ashcloak_ambush.json:223`
+- 대화 [ashcloak_ambush/truce](../04_Dialogue_Database/ashcloak_ambush.md#node-truce) 「죽 식기 전에 같이 내려가요.」 (조건 `kiln_message`; 설득(매력) DC 10 성공) → [`ashcloak_truce`](../10_World_State_and_Flags/flags_abc.md#ashcloak_truce) · `data/dialogues/ashcloak_ambush.json:228`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +150(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: alt, black, king, leave, min, seat, side, solo, talk, x_rite, x_walk
 
@@ -171,8 +171,8 @@ flowchart TD
 
 조건: 깃발 `ashcloak_fled`
 
-- 대화 [ashcloak_ambush/withdraw](../04_Dialogue_Database/ashcloak_ambush.md#node-withdraw) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 성공) → [`ashcloak_fled`](../10_World_State_and_Flags/flags_abc.md#ashcloak_fled) · `data/dialogues/ashcloak_ambush.json:244`
-- [언덕길](../02_World_and_Maps/ember_road.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) (`sayra` 물러남(HP 50%)) → [`ashcloak_fled`](../10_World_State_and_Flags/flags_abc.md#ashcloak_fled) · `data/maps/ember_road.json:80`
+- 대화 [ashcloak_ambush/withdraw](../04_Dialogue_Database/ashcloak_ambush.md#node-withdraw) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 성공) → [`ashcloak_fled`](../10_World_State_and_Flags/flags_abc.md#ashcloak_fled) · `data/dialogues/ashcloak_ambush.json:249`
+- [언덕길](../02_World_and_Maps/ember_road.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) (`sayra` 물러남(HP 50%)) → [`ashcloak_fled`](../10_World_State_and_Flags/flags_abc.md#ashcloak_fled) · `data/maps/ember_road.json:562`
 - 시뮬레이션에서 켜짐: dead, fight, min_fight, side_fight, x_erase
 
 ### slain
@@ -183,7 +183,7 @@ flowchart TD
 
 조건: 깃발 `ashcloak_slain`
 
-- 대화 [ashcloak_ambush/fight](../04_Dialogue_Database/ashcloak_ambush.md#node-fight) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 실패; 그 인물(대화 상대)이 죽으면) → [`ashcloak_slain`](../10_World_State_and_Flags/flags_abc.md#ashcloak_slain) · `data/dialogues/ashcloak_ambush.json:265`
+- 대화 [ashcloak_ambush/fight](../04_Dialogue_Database/ashcloak_ambush.md#node-fight) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 실패; 그 인물(대화 상대)이 죽으면) → [`ashcloak_slain`](../10_World_State_and_Flags/flags_abc.md#ashcloak_slain) · `data/dialogues/ashcloak_ambush.json:270`
 
 ### forgave
 
@@ -227,9 +227,9 @@ flowchart TD
 
 조건: 깃발 `act3_with_ashcloak`
 
-- 대화 [calledan_factions/ashcloak](../04_Dialogue_Database/calledan_factions.md#node-ashcloak) 「(마로크에게) 약속대로 왔어요. 우리가 설 자리는 어디예요?」 (조건 `ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`seventh_anchor_cut`)) → [`act3_with_ashcloak`](../10_World_State_and_Flags/flags_abc.md#act3_with_ashcloak) · `data/dialogues/calledan_factions.json:113`
-- 대화 [calledan_factions/ashcloak_cut](../04_Dialogue_Database/calledan_factions.md#node-ashcloak_cut) 「(마로크에게) 약속대로 왔어요. 카스가 지키던 데를 지나서요.」 (조건 `ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 `seventh_anchor_cut`) → [`act3_with_ashcloak`](../10_World_State_and_Flags/flags_abc.md#act3_with_ashcloak) · `data/dialogues/calledan_factions.json:114`
-- 대화 [calledan_factions/ashcloak_heir](../04_Dialogue_Database/calledan_factions.md#node-ashcloak_heir) 「(재망토 부관들에게) 단장이 한 약속은 아직 살아 있어요?」 (조건 `ashcloak_allied` 그리고 `dead_marok`) → [`act3_with_ashcloak`](../10_World_State_and_Flags/flags_abc.md#act3_with_ashcloak) · `data/dialogues/calledan_factions.json:155`
+- 대화 [calledan_factions/ashcloak](../04_Dialogue_Database/calledan_factions.md#node-ashcloak) 「(마로크에게) 약속대로 왔어요. 우리가 설 자리는 어디예요?」 (조건 `ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`seventh_anchor_cut`)) → [`act3_with_ashcloak`](../10_World_State_and_Flags/flags_abc.md#act3_with_ashcloak) · `data/dialogues/calledan_factions.json:116`
+- 대화 [calledan_factions/ashcloak_cut](../04_Dialogue_Database/calledan_factions.md#node-ashcloak_cut) 「(마로크에게) 약속대로 왔어요. 카스가 지키던 데를 지나서요.」 (조건 `ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 `seventh_anchor_cut`) → [`act3_with_ashcloak`](../10_World_State_and_Flags/flags_abc.md#act3_with_ashcloak) · `data/dialogues/calledan_factions.json:117`
+- 대화 [calledan_factions/ashcloak_heir](../04_Dialogue_Database/calledan_factions.md#node-ashcloak_heir) 「(재망토 부관들에게) 단장이 한 약속은 아직 살아 있어요?」 (조건 `ashcloak_allied` 그리고 `dead_marok`) → [`act3_with_ashcloak`](../10_World_State_and_Flags/flags_abc.md#act3_with_ashcloak) · `data/dialogues/calledan_factions.json:158`
 - 시뮬레이션에서 켜짐: x_walk
 
 ### end_alone — 완료
@@ -240,8 +240,8 @@ flowchart TD
 
 조건: 깃발 `act3_alone`
 
-- 대화 [calledan_factions/osrel](../04_Dialogue_Database/calledan_factions.md#node-osrel) 「이세른, 저 마법사들 중에 오스렐이 있어요? 주문부터 멈추게 해요.」 (조건 [동행: isern] 그리고 `isern_memory_restored` 그리고 꺼짐(`dead_osrel`)) → [`act3_alone`](../10_World_State_and_Flags/flags_abc.md#act3_alone) · `data/dialogues/calledan_factions.json:137`
-- 대화 [calledan_factions/alone](../04_Dialogue_Database/calledan_factions.md#node-alone) 「어느 쪽 편도 안 들어요. 다들 비켜요.」 → [`act3_alone`](../10_World_State_and_Flags/flags_abc.md#act3_alone) · `data/dialogues/calledan_factions.json:183`
+- 대화 [calledan_factions/osrel](../04_Dialogue_Database/calledan_factions.md#node-osrel) 「이세른, 저 마법사들 중에 오스렐이 있어요? 주문부터 멈추게 해요.」 (조건 [동행: isern] 그리고 `isern_memory_restored` 그리고 꺼짐(`dead_osrel`)) → [`act3_alone`](../10_World_State_and_Flags/flags_abc.md#act3_alone) · `data/dialogues/calledan_factions.json:140`
+- 대화 [calledan_factions/alone](../04_Dialogue_Database/calledan_factions.md#node-alone) 「어느 쪽 편도 안 들어요. 다들 비켜요.」 → [`act3_alone`](../10_World_State_and_Flags/flags_abc.md#act3_alone) · `data/dialogues/calledan_factions.json:186`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk
 
 ### end_house — 완료
@@ -252,9 +252,9 @@ flowchart TD
 
 조건: 깃발 `act3_with_house`
 
-- 대화 [calledan_factions/house](../04_Dialogue_Database/calledan_factions.md#node-house) 「(세레이에게) 원장님, 저 문 좀 열어 주시겠어요?」 (조건 `house_protected` 그리고 꺼짐(`dead_serei`)) → [`act3_with_house`](../10_World_State_and_Flags/flags_abc.md#act3_with_house) · `data/dialogues/calledan_factions.json:115`
-- 대화 [calledan_factions/house_seized](../04_Dialogue_Database/calledan_factions.md#node-house_seized) 「(수사들에게) 이 집이 누구 말을 듣는지 잊었어? 문으로 가.」 (조건 `house_seized`) → [`act3_with_house`](../10_World_State_and_Flags/flags_abc.md#act3_with_house) · `data/dialogues/calledan_factions.json:123`
-- 대화 [calledan_factions/house_heir](../04_Dialogue_Database/calledan_factions.md#node-house_heir) 「(오렐 수사에게) 원장님 열쇠, 당신이 갖고 있죠. 문을 열어요.」 (조건 `house_protected` 그리고 `dead_serei` 그리고 꺼짐(`dead_orel`)) → [`act3_with_house`](../10_World_State_and_Flags/flags_abc.md#act3_with_house) · `data/dialogues/calledan_factions.json:169`
+- 대화 [calledan_factions/house](../04_Dialogue_Database/calledan_factions.md#node-house) 「(세레이에게) 원장님, 저 문 좀 열어 주시겠어요?」 (조건 `house_protected` 그리고 꺼짐(`dead_serei`)) → [`act3_with_house`](../10_World_State_and_Flags/flags_abc.md#act3_with_house) · `data/dialogues/calledan_factions.json:118`
+- 대화 [calledan_factions/house_seized](../04_Dialogue_Database/calledan_factions.md#node-house_seized) 「(수사들에게) 이 집이 누구 말을 듣는지 잊었어? 문으로 가.」 (조건 `house_seized`) → [`act3_with_house`](../10_World_State_and_Flags/flags_abc.md#act3_with_house) · `data/dialogues/calledan_factions.json:126`
+- 대화 [calledan_factions/house_heir](../04_Dialogue_Database/calledan_factions.md#node-house_heir) 「(오렐 수사에게) 원장님 열쇠, 당신이 갖고 있죠. 문을 열어요.」 (조건 `house_protected` 그리고 `dead_serei` 그리고 꺼짐(`dead_orel`)) → [`act3_with_house`](../10_World_State_and_Flags/flags_abc.md#act3_with_house) · `data/dialogues/calledan_factions.json:172`
 - 시뮬레이션에서 켜짐: x_erase, x_rite
 
 ### end_marok_dead — 완료
@@ -265,14 +265,14 @@ flowchart TD
 
 조건: 깃발 `dead_marok`
 
-- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 단장 마로크](../03_NPC_Database/marok.md)(`marok`) (`marok` 죽음) → [`dead_marok`](../10_World_State_and_Flags/flags_def.md#dead_marok) · `data/maps/amber_fields.json:583`
-- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 단장 마로크](../03_NPC_Database/marok.md)(`marok_square`) (조건 `ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`); `marok_square` 죽음) → [`dead_marok`](../10_World_State_and_Flags/flags_def.md#dead_marok) · `data/maps/calledan.json:1438`
+- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 단장 마로크](../03_NPC_Database/marok.md)(`marok`) (`marok` 죽음) → [`dead_marok`](../10_World_State_and_Flags/flags_def.md#dead_marok) · `data/maps/amber_fields.json:923`
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 단장 마로크](../03_NPC_Database/marok.md)(`marok_square`) (조건 `ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`); `marok_square` 죽음) → [`dead_marok`](../10_World_State_and_Flags/flags_def.md#dead_marok) · `data/maps/calledan.json:3293`
 
 ## 결과가 바꾸는 것
 
 **`knows_vesperon_name`** (단계 ambush)
 
-- 대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 4 — 선택지 조건
+- 대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 5 — 선택지 조건
 - 퀘스트 [반해 낙인](../05_Quest_Database/mq_halfsun.md) — 퀘스트 단계 name
 
 **`ashcloak_truce`** (단계 truce)
@@ -282,9 +282,9 @@ flowchart TD
 - 대화 [kiln_couple](../04_Dialogue_Database/kiln_couple.md) — 시작 노드 갈림(after_truce)
 - 대화 [marok_camp/greet](../04_Dialogue_Database/marok_camp.md#node-greet) 선택지 6 — 선택지 조건
 - [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/_groups.md#amber_fieldscrater_scout_0)(`crater_scout_0`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/_groups.md#amber_fieldscrater_ally_0)(`crater_ally_0`) — 인물·적 등장 조건
+- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/amber_fields__crater_ally_0.md)(`crater_ally_0`) — 인물·적 등장 조건
 - [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/_groups.md#amber_fieldscrater_scout_0)(`crater_scout_1`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/_groups.md#amber_fieldscrater_ally_0)(`crater_ally_1`) — 인물·적 등장 조건
+- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/amber_fields__crater_ally_0.md)(`crater_ally_1`) — 인물·적 등장 조건
 - [캠프](../02_World_and_Maps/camp.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) — 인물·적 등장 조건
 - 사건 장부 `d_ashcloak_truce` — 사건 장부
 
@@ -326,7 +326,7 @@ flowchart TD
 - [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/_groups.md#calledanblock_knight_0)(`block_knight_1`) — 인물·적 등장 조건
 - [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/_groups.md#calledanblock_knight_0)(`block_knight_2`) — 인물·적 등장 조건
 - [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/_groups.md#calledanblock_knight_0)(`block_knight_3`) — 인물·적 등장 조건
-- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이 담](../03_NPC_Database/serei.md)(`block_serei`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`block_serei`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [저녁의 집 수사](../03_NPC_Database/_groups.md#calledanblock_priest_0)(`block_priest_0`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [저녁의 집 수사](../03_NPC_Database/_groups.md#calledanblock_priest_0)(`block_priest_1`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [황혼 물든 마법사](../03_NPC_Database/_groups.md#calledanblock_mage_0)(`block_mage_0`) — 인물·적 등장 조건(꺼져 있어야 함)
@@ -364,9 +364,9 @@ flowchart TD
 - 대화 [marok_camp/son](../04_Dialogue_Database/marok_camp.md#node-son) — 조건부 대사
 - 대화 [marok_camp/tl_wind](../04_Dialogue_Database/marok_camp.md#node-tl_wind) — 조건부 대사
 - [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/_groups.md#amber_fieldscrater_scout_0)(`crater_scout_0`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/_groups.md#amber_fieldscrater_ally_0)(`crater_ally_0`) — 인물·적 등장 조건
+- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/amber_fields__crater_ally_0.md)(`crater_ally_0`) — 인물·적 등장 조건
 - [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/_groups.md#amber_fieldscrater_scout_0)(`crater_scout_1`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/_groups.md#amber_fieldscrater_ally_0)(`crater_ally_1`) — 인물·적 등장 조건
+- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/amber_fields__crater_ally_0.md)(`crater_ally_1`) — 인물·적 등장 조건
 - [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 단장 마로크](../03_NPC_Database/marok.md)(`marok_square`) — 인물·적 등장 조건
 - 에필로그 `regions/ashcloaks` — 에필로그 장면
 - 사건 장부 `d_ashcloak_allied` — 사건 장부
@@ -375,9 +375,9 @@ flowchart TD
 
 - 대화 [camp_last_night](../04_Dialogue_Database/camp_last_night.md) — 긴 휴식 장면 조건
 - [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 단장 마로크](../03_NPC_Database/marok.md)(`marok_square`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/_groups.md#calledansquare_knight_0)(`square_knight_0`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/_groups.md#calledansquare_knight_0)(`square_knight_1`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/_groups.md#calledansquare_knight_0)(`square_knight_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/calledan__square_knight_0.md)(`square_knight_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/calledan__square_knight_1.md)(`square_knight_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/calledan__square_knight_2.md)(`square_knight_2`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/calledan__gate_knight_0.md)(`gate_knight_0`) — 인물·적 등장 조건
 - [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/calledan__gate_knight_0.md)(`gate_knight_1`) — 인물·적 등장 조건
 - [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/calledan__gate_knight_0.md)(`gate_knight_2`) — 인물·적 등장 조건
@@ -400,11 +400,11 @@ flowchart TD
 
 - 대화 [camp_last_night](../04_Dialogue_Database/camp_last_night.md) — 긴 휴식 장면 조건
 - 대화 [gnomon_gate/greet](../04_Dialogue_Database/gnomon_gate.md#node-greet) 선택지 5 — 선택지 조건
-- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이 담](../03_NPC_Database/serei.md)(`serei_square`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [저녁의 집 수사](../03_NPC_Database/_groups.md#calledansquare_brother_0)(`square_brother_0`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [저녁의 집 수사](../03_NPC_Database/_groups.md#calledansquare_brother_0)(`square_brother_1`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [저녁의 집 수사](../03_NPC_Database/_groups.md#calledangate_brother_0)(`gate_brother_0`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [저녁의 집 수사](../03_NPC_Database/_groups.md#calledangate_brother_0)(`gate_brother_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_square`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [저녁의 집 수사](../03_NPC_Database/calledan__square_brother_0.md)(`square_brother_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [저녁의 집 수사](../03_NPC_Database/calledan__square_brother_1.md)(`square_brother_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [저녁의 집 수사](../03_NPC_Database/calledan__gate_brother_0.md)(`gate_brother_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [저녁의 집 수사](../03_NPC_Database/calledan__gate_brother_1.md)(`gate_brother_1`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya_gate`) — 인물·적 등장 조건
 - [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [장터에서 온 빚꾼](../03_NPC_Database/calledan__lm_debtor_square.md)(`lm_debtor_gate`) — 인물·적 등장 조건
 - [왕도 칼레단](../02_World_and_Maps/calledan.md) 화면 `mood1` — 빛과 색이 바뀜
@@ -416,8 +416,8 @@ flowchart TD
 - 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
 - 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 2 — 선택지 조건(꺼져 있어야 함)
 - 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 3 — 선택지 조건
-- 대화 [camp_sayra_act3/greet](../04_Dialogue_Database/camp_sayra_act3.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
-- 대화 [camp_sayra_act3/greet](../04_Dialogue_Database/camp_sayra_act3.md#node-greet) 선택지 2 — 선택지 조건
+- 대화 [camp_sayra_act3/greet](../04_Dialogue_Database/camp_sayra_act3.md#node-greet) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 대화 [camp_sayra_act3/greet](../04_Dialogue_Database/camp_sayra_act3.md#node-greet) 선택지 3 — 선택지 조건
 - 대화 [camp_sayra_act3/spread](../04_Dialogue_Database/camp_sayra_act3.md#node-spread) 선택지 1 — 선택지 조건(꺼져 있어야 함)
 - 대화 [camp_sayra_act3/spread](../04_Dialogue_Database/camp_sayra_act3.md#node-spread) 선택지 2 — 선택지 조건
 - [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 단장 마로크](../03_NPC_Database/marok.md)(`marok_square`) — 인물·적 등장 조건(꺼져 있어야 함)

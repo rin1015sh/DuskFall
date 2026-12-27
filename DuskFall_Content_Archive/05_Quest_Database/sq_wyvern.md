@@ -110,7 +110,7 @@ flowchart TD
 
 **`nh_has_egg`**
 
-- [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `egg_cradle` (장치 작동) · `data/maps/noonhold.json:1253`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `egg_cradle` (장치 작동) · `data/maps/noonhold.json:1283`
 
 **`nh_wyvern_slain`**
 
@@ -162,7 +162,7 @@ flowchart TD
 
 조건: 깃발 `nh_has_egg`
 
-- [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `egg_cradle` (장치 작동) → [`nh_has_egg`](../10_World_State_and_Flags/flags_klmn.md#nh_has_egg) · `data/maps/noonhold.json:1253`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `egg_cradle` (장치 작동) → [`nh_has_egg`](../10_World_State_and_Flags/flags_klmn.md#nh_has_egg) · `data/maps/noonhold.json:1283`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ### lured

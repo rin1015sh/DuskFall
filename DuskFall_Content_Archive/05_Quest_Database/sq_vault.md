@@ -127,19 +127,19 @@ flowchart TD
 
 **`lm_vault_open`**
 
-- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_black` (조건 꺼짐(`lm_vault_open`); 장치 작동(순서 2.0/3.0번째)) · `data/maps/lent_market.json:1523`
-- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_red` (조건 꺼짐(`lm_vault_open`); 장치 작동(순서 3.0/3.0번째)) · `data/maps/lent_market.json:1549`
-- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_white` (조건 꺼짐(`lm_vault_open`); 장치 작동(순서 1.0/3.0번째)) · `data/maps/lent_market.json:1575`
+- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_black` (조건 꺼짐(`lm_vault_open`); 장치 작동(순서 2.0/3.0번째)) · `data/maps/lent_market.json:1785`
+- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_red` (조건 꺼짐(`lm_vault_open`); 장치 작동(순서 3.0/3.0번째)) · `data/maps/lent_market.json:1811`
+- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_white` (조건 꺼짐(`lm_vault_open`); 장치 작동(순서 1.0/3.0번째)) · `data/maps/lent_market.json:1837`
 
 **`lm_alarm`**
 
-- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_black` (조건 꺼짐(`lm_vault_open`); 장치 작동 — 순서 틀림) · `data/maps/lent_market.json:1523`
-- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_red` (조건 꺼짐(`lm_vault_open`); 장치 작동 — 순서 틀림) · `data/maps/lent_market.json:1549`
-- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_white` (조건 꺼짐(`lm_vault_open`); 장치 작동 — 순서 틀림) · `data/maps/lent_market.json:1575`
+- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_black` (조건 꺼짐(`lm_vault_open`); 장치 작동 — 순서 틀림) · `data/maps/lent_market.json:1785`
+- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_red` (조건 꺼짐(`lm_vault_open`); 장치 작동 — 순서 틀림) · `data/maps/lent_market.json:1811`
+- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_white` (조건 꺼짐(`lm_vault_open`); 장치 작동 — 순서 틀림) · `data/maps/lent_market.json:1837`
 
 **`lm_first_hour`**
 
-- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `first_hour_stand` (장치 작동) · `data/maps/lent_market.json:1612`
+- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `first_hour_stand` (장치 작동) · `data/maps/lent_market.json:1874`
 
 ## 단계와 풀이 길
 
@@ -164,9 +164,9 @@ flowchart TD
 
 조건: 깃발 `lm_alarm`
 
-- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_black` (조건 꺼짐(`lm_vault_open`); 장치 작동 — 순서 틀림) → [`lm_alarm`](../10_World_State_and_Flags/flags_klmn.md#lm_alarm) · `data/maps/lent_market.json:1523`
-- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_red` (조건 꺼짐(`lm_vault_open`); 장치 작동 — 순서 틀림) → [`lm_alarm`](../10_World_State_and_Flags/flags_klmn.md#lm_alarm) · `data/maps/lent_market.json:1549`
-- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_white` (조건 꺼짐(`lm_vault_open`); 장치 작동 — 순서 틀림) → [`lm_alarm`](../10_World_State_and_Flags/flags_klmn.md#lm_alarm) · `data/maps/lent_market.json:1575`
+- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_black` (조건 꺼짐(`lm_vault_open`); 장치 작동 — 순서 틀림) → [`lm_alarm`](../10_World_State_and_Flags/flags_klmn.md#lm_alarm) · `data/maps/lent_market.json:1785`
+- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_red` (조건 꺼짐(`lm_vault_open`); 장치 작동 — 순서 틀림) → [`lm_alarm`](../10_World_State_and_Flags/flags_klmn.md#lm_alarm) · `data/maps/lent_market.json:1811`
+- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_white` (조건 꺼짐(`lm_vault_open`); 장치 작동 — 순서 틀림) → [`lm_alarm`](../10_World_State_and_Flags/flags_klmn.md#lm_alarm) · `data/maps/lent_market.json:1837`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ### golem
@@ -177,7 +177,7 @@ flowchart TD
 
 조건: 깃발 `lm_golem_down`
 
-- [하루장터](../02_World_and_Maps/lent_market.md)의 저울 골렘(`vault_golem`) (조건 `lm_alarm` 그리고 꺼짐(`lm_golem_down`); `vault_golem` 죽음(death_flags)) → [`lm_golem_down`](../10_World_State_and_Flags/flags_klmn.md#lm_golem_down) · `data/maps/lent_market.json:249`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 저울 골렘(`vault_golem`) (조건 `lm_alarm` 그리고 꺼짐(`lm_golem_down`); `vault_golem` 죽음(death_flags)) → [`lm_golem_down`](../10_World_State_and_Flags/flags_klmn.md#lm_golem_down) · `data/maps/lent_market.json:495`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ### open
@@ -188,9 +188,9 @@ flowchart TD
 
 조건: 깃발 `lm_vault_open`
 
-- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_black` (조건 꺼짐(`lm_vault_open`); 장치 작동(순서 2.0/3.0번째)) → [`lm_vault_open`](../10_World_State_and_Flags/flags_klmn.md#lm_vault_open) · `data/maps/lent_market.json:1523`
-- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_red` (조건 꺼짐(`lm_vault_open`); 장치 작동(순서 3.0/3.0번째)) → [`lm_vault_open`](../10_World_State_and_Flags/flags_klmn.md#lm_vault_open) · `data/maps/lent_market.json:1549`
-- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_white` (조건 꺼짐(`lm_vault_open`); 장치 작동(순서 1.0/3.0번째)) → [`lm_vault_open`](../10_World_State_and_Flags/flags_klmn.md#lm_vault_open) · `data/maps/lent_market.json:1575`
+- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_black` (조건 꺼짐(`lm_vault_open`); 장치 작동(순서 2.0/3.0번째)) → [`lm_vault_open`](../10_World_State_and_Flags/flags_klmn.md#lm_vault_open) · `data/maps/lent_market.json:1785`
+- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_red` (조건 꺼짐(`lm_vault_open`); 장치 작동(순서 3.0/3.0번째)) → [`lm_vault_open`](../10_World_State_and_Flags/flags_klmn.md#lm_vault_open) · `data/maps/lent_market.json:1811`
+- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_white` (조건 꺼짐(`lm_vault_open`); 장치 작동(순서 1.0/3.0번째)) → [`lm_vault_open`](../10_World_State_and_Flags/flags_klmn.md#lm_vault_open) · `data/maps/lent_market.json:1837`
 
 ### ring
 
@@ -200,7 +200,7 @@ flowchart TD
 
 조건: 깃발 `lm_first_hour`
 
-- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `first_hour_stand` (장치 작동) → [`lm_first_hour`](../10_World_State_and_Flags/flags_klmn.md#lm_first_hour) · `data/maps/lent_market.json:1612`
+- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `first_hour_stand` (장치 작동) → [`lm_first_hour`](../10_World_State_and_Flags/flags_klmn.md#lm_first_hour) · `data/maps/lent_market.json:1874`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ### returned — 완료
@@ -224,7 +224,7 @@ flowchart TD
 
 조건: (깃발 `lm_first_hour` 그리고 깃발 `lm_heist_kept`)
 
-- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `first_hour_stand` (장치 작동) → [`lm_first_hour`](../10_World_State_and_Flags/flags_klmn.md#lm_first_hour) · `data/maps/lent_market.json:1612`
+- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `first_hour_stand` (장치 작동) → [`lm_first_hour`](../10_World_State_and_Flags/flags_klmn.md#lm_first_hour) · `data/maps/lent_market.json:1874`
 - 시뮬레이션에서 켜짐: side, side_fight
 - 대화 [lm_trick/backed](../04_Dialogue_Database/lm_trick.md#node-backed) 선택지 1 「(골목을 떠난다)」 (위협(매력) DC 15 성공) → [`lm_heist_kept`](../10_World_State_and_Flags/flags_klmn.md#lm_heist_kept) · `data/dialogues/lm_trick.json:21`
 - 대화 [lm_trick/fight](../04_Dialogue_Database/lm_trick.md#node-fight) 「조합이 이 골목을 알면 곤란할 텐데. 칼 내려.」 (위협(매력) DC 15 실패) → [`lm_heist_kept`](../10_World_State_and_Flags/flags_klmn.md#lm_heist_kept) · `data/dialogues/lm_trick.json:22`
@@ -251,17 +251,17 @@ flowchart TD
 조건: (깃발 `lm_market_freed` 그리고 깃발 `lm_first_hour` 그리고 깃발 `lm_trick_gone`)
 
 - 대화 [lm_rally_talk/peace](../04_Dialogue_Database/lm_rally_talk.md#node-peace) 선택지 1 「(보낸다)」 (조건 `lm_sift_seen` 그리고 `lm_loophole`; 설득(매력) DC 12 성공) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/dialogues/lm_rally_talk.json:15`
-- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) (조건 `lm_uprising` 그리고 꺼짐(`lm_market_freed`); `salome_plaza` 죽음(death_flags)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:285`
-- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) (조건 `lm_uprising` 그리고 꺼짐(`lm_market_freed`); `salome_plaza` 물러남(HP 20%)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:285`
-- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) (조건 `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); `salome_sift` 죽음(death_flags)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:306`
-- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) (조건 `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); `salome_sift` 물러남(HP 20%)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:306`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) (조건 `lm_uprising` 그리고 꺼짐(`lm_market_freed`); `salome_plaza` 죽음(death_flags)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:531`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) (조건 `lm_uprising` 그리고 꺼짐(`lm_market_freed`); `salome_plaza` 물러남(HP 20%)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:531`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) (조건 `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); `salome_sift` 죽음(death_flags)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:552`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) (조건 `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); `salome_sift` 물러남(HP 20%)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:552`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +120(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: side, side_fight
-- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `first_hour_stand` (장치 작동) → [`lm_first_hour`](../10_World_State_and_Flags/flags_klmn.md#lm_first_hour) · `data/maps/lent_market.json:1612`
+- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `first_hour_stand` (장치 작동) → [`lm_first_hour`](../10_World_State_and_Flags/flags_klmn.md#lm_first_hour) · `data/maps/lent_market.json:1874`
 - 시뮬레이션에서 켜짐: side, side_fight
 - 대화 [lm_salome/inform](../04_Dialogue_Database/lm_salome.md#node-inform) 선택지 1 「(받는다)」 (조건 `lm_heist_known` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_kept`) 그리고 꺼짐(`lm_heist_sold`) 그리고 꺼짐(`lm_first_hour`)) → [`lm_trick_gone`](../10_World_State_and_Flags/flags_klmn.md#lm_trick_gone) · `data/dialogues/lm_salome.json:51`
 - 대화 [lm_salome/giveback](../04_Dialogue_Database/lm_salome.md#node-giveback) 선택지 1 「(받는다)」 (조건 `lm_first_hour` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_sold`)) → [`lm_trick_gone`](../10_World_State_and_Flags/flags_klmn.md#lm_trick_gone) · `data/dialogues/lm_salome.json:54`
-- [하루장터](../02_World_and_Maps/lent_market.md)의 [거간꾼 트릭](../03_NPC_Database/trick.md)(`trick`) (조건 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`); `trick` 죽음(death_flags)) → [`lm_trick_gone`](../10_World_State_and_Flags/flags_klmn.md#lm_trick_gone) · `data/maps/lent_market.json:57`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 [거간꾼 트릭](../03_NPC_Database/trick.md)(`trick`) (조건 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`); `trick` 죽음(death_flags)) → [`lm_trick_gone`](../10_World_State_and_Flags/flags_klmn.md#lm_trick_gone) · `data/maps/lent_market.json:280`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +40(맵별 배율 적용); 금화 +200; 금화 +250
 
 ## 닫히는 조건
@@ -360,6 +360,11 @@ flowchart TD
 - 대화 [lm_pim](../04_Dialogue_Database/lm_pim.md) — 시작 노드 갈림(freed)
 - 대화 [lm_rally_talk](../04_Dialogue_Database/lm_rally_talk.md) — 이어지는 장면 조건(꺼져 있어야 함)
 - 대화 [lm_riser](../04_Dialogue_Database/lm_riser.md) — 시작 노드 갈림(b)
+- 대화 [lm_vello/greet](../04_Dialogue_Database/lm_vello.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 대화 [lm_vello/greet](../04_Dialogue_Database/lm_vello.md#node-greet) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 대화 [lm_vello/greet](../04_Dialogue_Database/lm_vello.md#node-greet) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 대화 [sq_duncan](../04_Dialogue_Database/sq_duncan.md) — 시작 노드 갈림(freed)
+- [하루장터](../02_World_and_Maps/lent_market.md)의 [감독 바스코](../03_NPC_Database/lent_market__vasco.md)(`vasco`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [하루장터](../02_World_and_Maps/lent_market.md)의 [저울지기 벨로](../03_NPC_Database/vello.md)(`vello`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [하루장터](../02_World_and_Maps/lent_market.md)의 [조합장 살로메 바인](../03_NPC_Database/salome.md)(`salome`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [하루장터](../02_World_and_Maps/lent_market.md)의 [밀을 파는 사람](../03_NPC_Database/lent_market__folk_0.md)(`folk_0`) — 인물·적 등장 조건
@@ -382,12 +387,7 @@ flowchart TD
 - [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`rise_guard_3`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`rise_guard_4`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`sift_guard_0`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`sift_guard_1`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [하루장터](../02_World_and_Maps/lent_market.md)의 모래 재는 이(`sift_guard_2`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`sift_guard_3`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [하루장터](../02_World_and_Maps/lent_market.md) 장면 인물 `sifted_0` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
-- 그 밖에 26곳 — [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed)
+- 그 밖에 31곳 — [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed)
 
 **`lm_first_hour`** (단계 gone)
 

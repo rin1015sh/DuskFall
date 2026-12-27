@@ -1,6 +1,6 @@
 # 인물의 생존과 사망
 
-시험 46개.
+시험 75개.
 
 ## LD-001 항해사 아인을(를) 죽인다
 
@@ -17,7 +17,7 @@
 | 확인할 월드 상태 | `dead_ain` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [별배 무덤](../02_World_and_Maps/starwreck.md)의 [항해사 아인](../03_NPC_Database/ain.md)(`ain_camp`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/starwreck.json:71` |
+| 원본 | `data/maps/starwreck.json:72` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [항해사 아인](../03_NPC_Database/ain.md), [`dead_ain`](../10_World_State_and_Flags/flags_def.md#dead_ain), [별배 무덤](../02_World_and_Maps/starwreck.md) |
 
@@ -36,7 +36,7 @@
 | 확인할 월드 상태 | `dead_bern_sifter` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/lent_market.json:81` |
+| 원본 | `data/maps/lent_market.json:316` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [체질꾼 베른](../03_NPC_Database/bern_sifter.md), [`dead_bern_sifter`](../10_World_State_and_Flags/flags_def.md#dead_bern_sifter), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -55,15 +55,53 @@
 | 확인할 월드 상태 | `dead_bors` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [보르스 데일](../03_NPC_Database/bors.md)(`bors`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/amber_fields.json:576` |
+| 원본 | `data/maps/amber_fields.json:849` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [보르스 데일](../03_NPC_Database/bors.md), [`dead_bors`](../10_World_State_and_Flags/flags_def.md#dead_bors), [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## LD-004 다리야을(를) 죽인다
+## LD-004 카락 검은손을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | LD-004 |
+| 목적 | 카락 검은손을(를) 죽인다 |
+| 시작 조건 | 숯굽는 숲 |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --goto=15,13 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 카락 검은손을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 대화 [cw_mago](../04_Dialogue_Database/cw_mago.md): 나온다<br>대화 [cw_rud](../04_Dialogue_Database/cw_rud.md): 나온다<br>대화 [cw_tobi/greet](../04_Dialogue_Database/cw_tobi.md#node-greet) 선택지 3: 나온다<br>대화 [ff_mup/coal_no](../04_Dialogue_Database/ff_mup.md#node-coal_no) 선택지 2: 나온다<br>[숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [마고의 남편 루드](../03_NPC_Database/rud.md)(`rud_yard`): 나온다<br>[숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) 장면 인물 `held_0`: 달라지거나 나오지 않는다<br>[숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) 장면 인물 `held_1`: 달라지거나 나오지 않는다<br>[숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) 장면 인물 `held_2`: 달라지거나 나오지 않는다<br>[숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) 장면 인물 `held_3`: 달라지거나 나오지 않는다<br>[숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) 장면 인물 `back_0`: 나온다<br>[숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) 장면 인물 `back_1`: 나온다<br>[숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) 장면 인물 `back_2`: 나온다<br>퀘스트 [검은손의 겨울](../05_Quest_Database/sq_charcoal.md): 나온다<br>퀘스트 [검은손의 겨울](../05_Quest_Database/sq_charcoal.md): 나온다<br>퀘스트 [검은손의 겨울](../05_Quest_Database/sq_charcoal.md): 나온다<br>에필로그 `byroads/cw_cold`: 나온다 |
+| 확인할 월드 상태 | `dead_cw_captain` 켜짐 |
+| 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)(`karak_ford`) |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/charcoal_wood.json:118` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [카락 검은손](../03_NPC_Database/cw_captain.md), [`dead_cw_captain`](../10_World_State_and_Flags/flags_def.md#dead_cw_captain), [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) |
+
+## LD-005 숯막 주인 마고을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-005 |
+| 목적 | 숯막 주인 마고을(를) 죽인다 |
+| 시작 조건 | 숯굽는 숲 |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --goto=30,30 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 숯막 주인 마고을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 퀘스트 [검은손의 겨울](../05_Quest_Database/sq_charcoal.md): 나온다 |
+| 확인할 월드 상태 | `dead_cw_mago` 켜짐 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/charcoal_wood.json:25` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [숯막 주인 마고](../03_NPC_Database/cw_mago.md), [`dead_cw_mago`](../10_World_State_and_Flags/flags_def.md#dead_cw_mago), [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) |
+
+## LD-006 다리야을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-006 |
 | 목적 | 다리야을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 · 켤 깃발: `lm_dariya_free`, `square_blocked` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=lm_dariya_free,square_blocked --goto=70,77 --debug=1` |
@@ -74,15 +112,15 @@
 | 확인할 월드 상태 | `dead_dariya` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya_gate`), [하루장터](../02_World_and_Maps/lent_market.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:1481` |
+| 원본 | `data/maps/calledan.json:3660` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [다리야](../03_NPC_Database/dariya.md), [`dead_dariya`](../10_World_State_and_Flags/flags_def.md#dead_dariya), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## LD-005 옛 원장 에드빈을(를) 죽인다
+## LD-007 옛 원장 에드빈을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-005 |
+| 테스트 ID | LD-007 |
 | 목적 | 옛 원장 에드빈을(를) 죽인다 |
 | 시작 조건 | 한낮 수도원 |
 | 빠른 시작 | `godot --path . -- --map=noonhold --level=4 --create=0 --goto=182,60 --debug=1` |
@@ -97,11 +135,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md), [`dead_edwin_sorel`](../10_World_State_and_Flags/flags_def.md#dead_edwin_sorel), [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
-## LD-006 수금 수사 페넬을(를) 죽인다
+## LD-008 수금 수사 페넬을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-006 |
+| 테스트 ID | LD-008 |
 | 목적 | 수금 수사 페넬을(를) 죽인다 |
 | 시작 조건 | 호박 평원 · 켤 깃발: `act1_odric_blackmailed` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=act1_odric_blackmailed --goto=48,90 --debug=1` |
@@ -112,15 +150,15 @@
 | 확인할 월드 상태 | `dead_fenel` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_last`), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_vault`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/amber_fields.json:611` |
+| 원본 | `data/maps/amber_fields.json:1168` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [수금 수사 페넬](../03_NPC_Database/fenel.md), [`dead_fenel`](../10_World_State_and_Flags/flags_def.md#dead_fenel), [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## LD-007 수금 수사 페넬을(를) 비살상으로 쓰러뜨린다
+## LD-009 수금 수사 페넬을(를) 비살상으로 쓰러뜨린다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-007 |
+| 테스트 ID | LD-009 |
 | 목적 | 수금 수사 페넬을(를) 비살상으로 쓰러뜨린다 |
 | 시작 조건 | 호박 평원 · 켤 깃발: `act1_odric_blackmailed` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=act1_odric_blackmailed --goto=48,90 --debug=1` |
@@ -131,15 +169,91 @@
 | 확인할 월드 상태 | `spared_fenel` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/amber_fields.json:611` |
+| 원본 | `data/maps/amber_fields.json:1168` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [수금 수사 페넬](../03_NPC_Database/fenel.md), [`spared_fenel`](../10_World_State_and_Flags/flags_stuv.md#spared_fenel), [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## LD-008 회색귀 두목 그루샥을(를) 죽인다
+## LD-010 나루터의 엘케을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-008 |
+| 테스트 ID | LD-010 |
+| 목적 | 나루터의 엘케을(를) 죽인다 |
+| 시작 조건 | 얼어붙은 여울 |
+| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=6 --create=0 --goto=33,41 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 나루터의 엘케을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 퀘스트 [겨울의 한 시각](../05_Quest_Database/sq_frozen_hour.md): 나온다 |
+| 확인할 월드 상태 | `dead_ff_elke` 켜짐 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/frozen_ford.json:26` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [나루터의 엘케](../03_NPC_Database/ff_elke.md), [`dead_ff_elke`](../10_World_State_and_Flags/flags_def.md#dead_ff_elke), [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) |
+
+## LD-011 서리 거인 흐루나을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-011 |
+| 목적 | 서리 거인 흐루나을(를) 죽인다 |
+| 시작 조건 | 얼어붙은 여울 |
+| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=6 --create=0 --goto=38,20 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 서리 거인 흐루나을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 대화 [ff_orm](../04_Dialogue_Database/ff_orm.md): 나온다<br>대화 [ff_orm](../04_Dialogue_Database/ff_orm.md): 나온다<br>[얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) 물체·장치 `brazier_low`: 나온다<br>[얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) 물체·장치 `brazier_mid`: 나온다<br>[얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) 물체·장치 `brazier_up`: 나온다<br>에필로그 `byroads/ff_ferry`: 달라지거나 나오지 않는다<br>에필로그 `byroads/ff_name`: 나온다 |
+| 확인할 월드 상태 | `dead_ff_hruna` 켜짐 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/frozen_ford.json:74` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [서리 거인 흐루나](../03_NPC_Database/ff_hruna.md), [`dead_ff_hruna`](../10_World_State_and_Flags/flags_def.md#dead_ff_hruna), [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) |
+
+## LD-012 뱃사공 요스트을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-012 |
+| 목적 | 뱃사공 요스트을(를) 죽인다 |
+| 시작 조건 | 얼어붙은 여울 · 켤 깃발: `ff_thaw` |
+| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=6 --create=0 --flags=ff_thaw --goto=34,42 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 뱃사공 요스트을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 다른 콘텐츠의 변화는 없다 |
+| 확인할 월드 상태 | `dead_ff_jost` 켜짐 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/frozen_ford.json:51` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [뱃사공 요스트](../03_NPC_Database/ff_jost.md), [`dead_ff_jost`](../10_World_State_and_Flags/flags_def.md#dead_ff_jost), [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) |
+
+## LD-013 보모 할멈 뭅을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-013 |
+| 목적 | 보모 할멈 뭅을(를) 죽인다 |
+| 시작 조건 | 얼어붙은 여울 |
+| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=6 --create=0 --goto=17,46 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 보모 할멈 뭅을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 다른 콘텐츠의 변화는 없다 |
+| 확인할 월드 상태 | `dead_ff_mup` 켜짐 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/frozen_ford.json:155` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [보모 할멈 뭅](../03_NPC_Database/ff_mup.md), [`dead_ff_mup`](../10_World_State_and_Flags/flags_def.md#dead_ff_mup), [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) |
+
+## LD-014 회색귀 두목 그루샥을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-014 |
 | 목적 | 회색귀 두목 그루샥을(를) 죽인다 |
 | 시작 조건 | 잿개울 골짜기 |
 | 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --goto=78,120 --debug=1` |
@@ -150,15 +264,110 @@
 | 확인할 월드 상태 | `dead_grushak` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`), [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak_well`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:82` |
+| 원본 | `data/maps/ashbrook_vale.json:705` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [회색귀 두목 그루샥](../03_NPC_Database/grushak.md), [`dead_grushak`](../10_World_State_and_Flags/flags_def.md#dead_grushak), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
-## LD-009 할다을(를) 죽인다
+## LD-015 보룬을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-009 |
+| 테스트 ID | LD-015 |
+| 목적 | 보룬을(를) 죽인다 |
+| 시작 조건 | 거인의 돌계단 |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --goto=31,31 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 보룬을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 대화 [gs_vesna](../04_Dialogue_Database/gs_vesna.md): 나온다<br>대화 [gs_wida](../04_Dialogue_Database/gs_wida.md): 나온다<br>퀘스트 [마지막 단](../05_Quest_Database/sq_last_step.md): 나온다<br>에필로그 `byroads/gs_sunrise`: 달라지거나 나오지 않는다<br>에필로그 `byroads/gs_empty_seat`: 달라지거나 나오지 않는다<br>에필로그 `byroads/gs_rested`: 달라지거나 나오지 않는다 |
+| 확인할 월드 상태 | `dead_gs_borun` 켜짐 |
+| 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [보룬](../03_NPC_Database/gs_borun.md)(`borun_top`) |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/giant_stair.json:49` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [보룬](../03_NPC_Database/gs_borun.md), [`dead_gs_borun`](../10_World_State_and_Flags/flags_def.md#dead_gs_borun), [거인의 돌계단](../02_World_and_Maps/giant_stair.md) |
+
+## LD-016 하나 더을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-016 |
+| 목적 | 하나 더을(를) 죽인다 |
+| 시작 조건 | 거인의 돌계단 |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --goto=23,40 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 하나 더을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 다른 콘텐츠의 변화는 없다 |
+| 확인할 월드 상태 | `dead_gs_golem` 켜짐 |
+| 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [하나 더](../03_NPC_Database/gs_golem.md)(`one_more_top`) |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/giant_stair.json:96` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [하나 더](../03_NPC_Database/gs_golem.md), [`dead_gs_golem`](../10_World_State_and_Flags/flags_def.md#dead_gs_golem), [거인의 돌계단](../02_World_and_Maps/giant_stair.md) |
+
+## LD-017 세 입을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-017 |
+| 목적 | 세 입을(를) 죽인다 |
+| 시작 조건 | 거인의 돌계단 |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --goto=29,49 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 세 입을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 대화 [gs_wida/again](../04_Dialogue_Database/gs_wida.md#node-again) 선택지 1: 나온다<br>퀘스트 [다수결](../05_Quest_Database/sq_three_mouths.md): 달라지거나 나오지 않는다<br>퀘스트 [다수결](../05_Quest_Database/sq_three_mouths.md): 나온다<br>에필로그 `byroads/gs_vote`: 달라지거나 나오지 않는다 |
+| 확인할 월드 상태 | `dead_gs_three` 켜짐 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/giant_stair.json:120` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [세 입](../03_NPC_Database/gs_three.md), [`dead_gs_three`](../10_World_State_and_Flags/flags_def.md#dead_gs_three), [거인의 돌계단](../02_World_and_Maps/giant_stair.md) |
+
+## LD-018 베스나을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-018 |
+| 목적 | 베스나을(를) 죽인다 |
+| 시작 조건 | 거인의 돌계단 |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --goto=31,12 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 베스나을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 대화 [gs_borun](../04_Dialogue_Database/gs_borun.md): 나온다<br>대화 [gs_borun](../04_Dialogue_Database/gs_borun.md): 나온다<br>대화 [gs_golem/right](../04_Dialogue_Database/gs_golem.md#node-right) 선택지 1: 나온다<br>대화 [gs_golem/right](../04_Dialogue_Database/gs_golem.md#node-right) 선택지 2: 달라지거나 나오지 않는다<br>대화 [gs_wida](../04_Dialogue_Database/gs_wida.md): 나온다<br>퀘스트 [마지막 단](../05_Quest_Database/sq_last_step.md): 달라지거나 나오지 않는다<br>퀘스트 [마지막 단](../05_Quest_Database/sq_last_step.md): 나온다<br>에필로그 `byroads/gs_sunrise`: 달라지거나 나오지 않는다<br>에필로그 `byroads/gs_empty_seat`: 나온다 |
+| 확인할 월드 상태 | `dead_gs_vesna` 켜짐 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/giant_stair.json:73` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [베스나](../03_NPC_Database/gs_vesna.md), [`dead_gs_vesna`](../10_World_State_and_Flags/flags_def.md#dead_gs_vesna), [거인의 돌계단](../02_World_and_Maps/giant_stair.md) |
+
+## LD-019 측량사 위다을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-019 |
+| 목적 | 측량사 위다을(를) 죽인다 |
+| 시작 조건 | 거인의 돌계단 |
+| 빠른 시작 | `godot --path . -- --map=giant_stair --level=6 --create=0 --goto=33,71 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 측량사 위다을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 다른 콘텐츠의 변화는 없다 |
+| 확인할 월드 상태 | `dead_gs_wida` 켜짐 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/giant_stair.json:26` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [측량사 위다](../03_NPC_Database/gs_wida.md), [`dead_gs_wida`](../10_World_State_and_Flags/flags_def.md#dead_gs_wida), [거인의 돌계단](../02_World_and_Maps/giant_stair.md) |
+
+## LD-020 할다을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-020 |
 | 목적 | 할다을(를) 죽인다 |
 | 시작 조건 | 호박 평원 · 켤 깃발: `act1_refugees_saved` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=act1_refugees_saved --goto=32,108 --debug=1` |
@@ -169,15 +378,15 @@
 | 확인할 월드 상태 | `dead_halda` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [할다](../03_NPC_Database/halda.md)(`halda`), [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [할다](../03_NPC_Database/halda.md)(`inn_halda`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/amber_fields.json:573` |
+| 원본 | `data/maps/amber_fields.json:813` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [할다](../03_NPC_Database/halda.md), [`dead_halda`](../10_World_State_and_Flags/flags_def.md#dead_halda), [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## LD-010 원장 하룬 벨을(를) 죽인다
+## LD-021 원장 하룬 벨을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-010 |
+| 테스트 ID | LD-021 |
 | 목적 | 원장 하룬 벨을(를) 죽인다 |
 | 시작 조건 | 한낮 수도원 |
 | 빠른 시작 | `godot --path . -- --map=noonhold --level=4 --create=0 --goto=174,35 --debug=1` |
@@ -192,11 +401,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [원장 하룬 벨](../03_NPC_Database/harun_vell.md), [`dead_harun_vell`](../10_World_State_and_Flags/flags_def.md#dead_harun_vell), [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
-## LD-011 헤스타 하른을(를) 죽인다
+## LD-022 헤스타 하른을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-011 |
+| 테스트 ID | LD-022 |
 | 목적 | 헤스타 하른을(를) 죽인다 |
 | 시작 조건 | 한낮 수도원 |
 | 빠른 시작 | `godot --path . -- --map=noonhold --level=4 --create=0 --goto=45,66 --debug=1` |
@@ -211,11 +420,49 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [헤스타 하른](../03_NPC_Database/hesta_harn.md), [`dead_hesta_harn`](../10_World_State_and_Flags/flags_def.md#dead_hesta_harn), [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
-## LD-012 첫째의 석상을(를) 죽인다
+## LD-023 우편지기 도린을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-012 |
+| 테스트 ID | LD-023 |
+| 목적 | 우편지기 도린을(를) 죽인다 |
+| 시작 조건 | 고갯길 |
+| 빠른 시작 | `godot --path . -- --map=high_pass --level=6 --create=0 --goto=52,17 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 우편지기 도린을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 퀘스트 [늦은 편지](../05_Quest_Database/sq_late_mail.md): 나온다 |
+| 확인할 월드 상태 | `dead_hp_dorrin` 켜짐 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/high_pass.json:23` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [우편지기 도린](../03_NPC_Database/hp_dorrin.md), [`dead_hp_dorrin`](../10_World_State_and_Flags/flags_def.md#dead_hp_dorrin), [고갯길](../02_World_and_Maps/high_pass.md) |
+
+## LD-024 흰 이빨 이스킬을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-024 |
+| 목적 | 흰 이빨 이스킬을(를) 죽인다 |
+| 시작 조건 | 얼어붙은 여울 |
+| 빠른 시작 | `godot --path . -- --map=frozen_ford --level=6 --create=0 --goto=9,7 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 흰 이빨 이스킬을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 대화 [ff_mog](../04_Dialogue_Database/ff_mog.md): 나온다<br>대화 [ff_mog](../04_Dialogue_Database/ff_mog.md): 나온다<br>퀘스트 [마흔한 번째 아이](../05_Quest_Database/sq_forty_one.md): 달라지거나 나오지 않는다<br>퀘스트 [마흔한 번째 아이](../05_Quest_Database/sq_forty_one.md): 나온다<br>에필로그 `byroads/ff_wings`: 달라지거나 나오지 않는다 |
+| 확인할 월드 상태 | `dead_iskil` 켜짐 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/frozen_ford.json:97` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [흰 이빨 이스킬](../03_NPC_Database/iskil.md), [`dead_iskil`](../10_World_State_and_Flags/flags_def.md#dead_iskil), [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) |
+
+## LD-025 첫째의 석상을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-025 |
 | 목적 | 첫째의 석상을(를) 죽인다 |
 | 시작 조건 | 호박 정원 · 켤 깃발: `garden_awake` |
 | 빠른 시작 | `godot --path . -- --map=amber_garden --level=9 --create=0 --flags=garden_awake --goto=12,22 --debug=1` |
@@ -230,11 +477,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [첫째의 석상](../03_NPC_Database/keeper_first.md), [`dead_keeper_first`](../10_World_State_and_Flags/flags_def.md#dead_keeper_first), [호박 정원](../02_World_and_Maps/amber_garden.md) |
 
-## LD-013 손자의 석상을(를) 죽인다
+## LD-026 손자의 석상을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-013 |
+| 테스트 ID | LD-026 |
 | 목적 | 손자의 석상을(를) 죽인다 |
 | 시작 조건 | 호박 정원 · 켤 깃발: `garden_awake` |
 | 빠른 시작 | `godot --path . -- --map=amber_garden --level=9 --create=0 --flags=garden_awake --goto=28,22 --debug=1` |
@@ -249,11 +496,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [손자의 석상](../03_NPC_Database/keeper_grandson.md), [`dead_keeper_grandson`](../10_World_State_and_Flags/flags_def.md#dead_keeper_grandson), [호박 정원](../02_World_and_Maps/amber_garden.md) |
 
-## LD-014 왕비의 석상을(를) 죽인다
+## LD-027 왕비의 석상을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-014 |
+| 테스트 ID | LD-027 |
 | 목적 | 왕비의 석상을(를) 죽인다 |
 | 시작 조건 | 호박 정원 · 켤 깃발: `garden_awake` |
 | 빠른 시작 | `godot --path . -- --map=amber_garden --level=9 --create=0 --flags=garden_awake --goto=12,17 --debug=1` |
@@ -268,11 +515,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕비의 석상](../03_NPC_Database/keeper_lisea.md), [`dead_keeper_lisea`](../10_World_State_and_Flags/flags_def.md#dead_keeper_lisea), [호박 정원](../02_World_and_Maps/amber_garden.md) |
 
-## LD-015 둘째의 석상을(를) 죽인다
+## LD-028 둘째의 석상을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-015 |
+| 테스트 ID | LD-028 |
 | 목적 | 둘째의 석상을(를) 죽인다 |
 | 시작 조건 | 호박 정원 · 켤 깃발: `garden_awake` |
 | 빠른 시작 | `godot --path . -- --map=amber_garden --level=9 --create=0 --flags=garden_awake --goto=12,27 --debug=1` |
@@ -287,11 +534,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [둘째의 석상](../03_NPC_Database/keeper_second.md), [`dead_keeper_second`](../10_World_State_and_Flags/flags_def.md#dead_keeper_second), [호박 정원](../02_World_and_Maps/amber_garden.md) |
 
-## LD-016 스승의 석상을(를) 죽인다
+## LD-029 스승의 석상을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-016 |
+| 테스트 ID | LD-029 |
 | 목적 | 스승의 석상을(를) 죽인다 |
 | 시작 조건 | 호박 정원 · 켤 깃발: `garden_awake` |
 | 빠른 시작 | `godot --path . -- --map=amber_garden --level=9 --create=0 --flags=garden_awake --goto=28,27 --debug=1` |
@@ -306,11 +553,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [스승의 석상](../03_NPC_Database/keeper_teacher.md), [`dead_keeper_teacher`](../10_World_State_and_Flags/flags_def.md#dead_keeper_teacher), [호박 정원](../02_World_and_Maps/amber_garden.md) |
 
-## LD-017 셋째의 석상을(를) 죽인다
+## LD-030 셋째의 석상을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-017 |
+| 테스트 ID | LD-030 |
 | 목적 | 셋째의 석상을(를) 죽인다 |
 | 시작 조건 | 호박 정원 · 켤 깃발: `garden_awake` |
 | 빠른 시작 | `godot --path . -- --map=amber_garden --level=9 --create=0 --flags=garden_awake --goto=28,17 --debug=1` |
@@ -325,11 +572,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [셋째의 석상](../03_NPC_Database/keeper_third.md), [`dead_keeper_third`](../10_World_State_and_Flags/flags_def.md#dead_keeper_third), [호박 정원](../02_World_and_Maps/amber_garden.md) |
 
-## LD-018 점등인 카일렌 모르을(를) 죽인다
+## LD-031 점등인 카일렌 모르을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-018 |
+| 테스트 ID | LD-031 |
 | 목적 | 점등인 카일렌 모르을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --goto=133,64 --debug=1` |
@@ -340,15 +587,15 @@
 | 확인할 월드 상태 | `dead_lamplighter` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:1466` |
+| 원본 | `data/maps/calledan.json:3531` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [점등인 카일렌 모르](../03_NPC_Database/lamplighter.md), [`dead_lamplighter`](../10_World_State_and_Flags/flags_def.md#dead_lamplighter), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## LD-019 인양꾼 라스코 둔을(를) 죽인다
+## LD-032 인양꾼 라스코 둔을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-019 |
+| 테스트 ID | LD-032 |
 | 목적 | 인양꾼 라스코 둔을(를) 죽인다 |
 | 시작 조건 | 종골 |
 | 빠른 시작 | `godot --path . -- --map=drowned_bells --level=3 --create=0 --goto=44,71 --debug=1` |
@@ -359,15 +606,15 @@
 | 확인할 월드 상태 | `dead_lasko_dunn` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/drowned_bells.json:106` |
+| 원본 | `data/maps/drowned_bells.json:130` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [인양꾼 라스코 둔](../03_NPC_Database/lasko_dunn.md), [`dead_lasko_dunn`](../10_World_State_and_Flags/flags_def.md#dead_lasko_dunn), [종골](../02_World_and_Maps/drowned_bells.md) |
 
-## LD-020 간수장 바스크을(를) 죽인다
+## LD-033 간수장 바스크을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-020 |
+| 테스트 ID | LD-033 |
 | 목적 | 간수장 바스크을(를) 죽인다 |
 | 시작 조건 | 빛 없는 옥 |
 | 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --goto=170,6 --debug=1` |
@@ -382,11 +629,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [간수장 바스크](../03_NPC_Database/lg_bask.md), [`dead_lg_bask`](../10_World_State_and_Flags/flags_def.md#dead_lg_bask), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 
-## LD-021 서기 도르나을(를) 죽인다
+## LD-034 서기 도르나을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-021 |
+| 테스트 ID | LD-034 |
 | 목적 | 서기 도르나을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 · 켤 깃발: `lg_home`, `lg_free_dorna` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=lg_home,lg_free_dorna --goto=87,80 --debug=1` |
@@ -397,15 +644,15 @@
 | 확인할 월드 상태 | `dead_lg_dorna` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [서기 도르나](../03_NPC_Database/lg_dorna.md)(`dorna`), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [서기 도르나](../03_NPC_Database/lg_dorna.md)(`dorna_wait`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:1490` |
+| 원본 | `data/maps/calledan.json:3749` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [서기 도르나](../03_NPC_Database/lg_dorna.md), [`dead_lg_dorna`](../10_World_State_and_Flags/flags_def.md#dead_lg_dorna), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## LD-022 재망토 하벨을(를) 죽인다
+## LD-035 재망토 하벨을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-022 |
+| 테스트 ID | LD-035 |
 | 목적 | 재망토 하벨을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 · 켤 깃발: `lg_home`, `lg_free_havel` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=lg_home,lg_free_havel --goto=67,79 --debug=1` |
@@ -416,15 +663,15 @@
 | 확인할 월드 상태 | `dead_lg_havel` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [재망토 하벨](../03_NPC_Database/lg_havel.md)(`havel`), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [재망토 하벨](../03_NPC_Database/lg_havel.md)(`havel_wait`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:1487` |
+| 원본 | `data/maps/calledan.json:3710` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [재망토 하벨](../03_NPC_Database/lg_havel.md), [`dead_lg_havel`](../10_World_State_and_Flags/flags_def.md#dead_lg_havel), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## LD-023 심부름꾼 미로을(를) 죽인다
+## LD-036 심부름꾼 미로을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-023 |
+| 테스트 ID | LD-036 |
 | 목적 | 심부름꾼 미로을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 · 켤 깃발: `lg_home`, `lg_free_miro` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=lg_home,lg_free_miro --goto=62,78 --debug=1` |
@@ -435,15 +682,15 @@
 | 확인할 월드 상태 | `dead_lg_miro` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [심부름꾼 미로](../03_NPC_Database/lg_miro.md)(`miro`), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [심부름꾼 미로](../03_NPC_Database/lg_miro.md)(`miro_wait`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:1489` |
+| 원본 | `data/maps/calledan.json:3736` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [심부름꾼 미로](../03_NPC_Database/lg_miro.md), [`dead_lg_miro`](../10_World_State_and_Flags/flags_def.md#dead_lg_miro), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## LD-024 빵장수 파벨을(를) 죽인다
+## LD-037 빵장수 파벨을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-024 |
+| 테스트 ID | LD-037 |
 | 목적 | 빵장수 파벨을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 · 켤 깃발: `lg_home`, `lg_free_pavel`, `lg_pavel_turned` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=lg_home,lg_free_pavel,lg_pavel_turned --goto=90,78 --debug=1` |
@@ -454,15 +701,15 @@
 | 확인할 월드 상태 | `dead_lg_pavel` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)(`pavel`), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)(`pavel_wait`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:1492` |
+| 원본 | `data/maps/calledan.json:3775` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [빵장수 파벨](../03_NPC_Database/lg_pavel.md), [`dead_lg_pavel`](../10_World_State_and_Flags/flags_def.md#dead_lg_pavel), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## LD-025 판사 로엔 하스트을(를) 죽인다
+## LD-038 판사 로엔 하스트을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-025 |
+| 테스트 ID | LD-038 |
 | 목적 | 판사 로엔 하스트을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 · 켤 깃발: `lg_home`, `lg_judge_free` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=lg_home,lg_judge_free --goto=76,81 --debug=1` |
@@ -473,15 +720,15 @@
 | 확인할 월드 상태 | `dead_lg_roen` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [판사 로엔 하스트](../03_NPC_Database/lg_roen.md)(`roen`), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [판사 로엔 하스트](../03_NPC_Database/lg_roen.md)(`roen_wait`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:1493` |
+| 원본 | `data/maps/calledan.json:3788` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [판사 로엔 하스트](../03_NPC_Database/lg_roen.md), [`dead_lg_roen`](../10_World_State_and_Flags/flags_def.md#dead_lg_roen), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## LD-026 노래꾼 시에나을(를) 죽인다
+## LD-039 노래꾼 시에나을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-026 |
+| 테스트 ID | LD-039 |
 | 목적 | 노래꾼 시에나을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 · 켤 깃발: `lg_home`, `lg_free_siena` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=lg_home,lg_free_siena --goto=72,81 --debug=1` |
@@ -492,15 +739,15 @@
 | 확인할 월드 상태 | `dead_lg_siena` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [노래꾼 시에나](../03_NPC_Database/lg_siena.md)(`siena`), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [노래꾼 시에나](../03_NPC_Database/lg_siena.md)(`siena_wait`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:1488` |
+| 원본 | `data/maps/calledan.json:3723` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [노래꾼 시에나](../03_NPC_Database/lg_siena.md), [`dead_lg_siena`](../10_World_State_and_Flags/flags_def.md#dead_lg_siena), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## LD-027 형리 타울을(를) 죽인다
+## LD-040 형리 타울을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-027 |
+| 테스트 ID | LD-040 |
 | 목적 | 형리 타울을(를) 죽인다 |
 | 시작 조건 | 빛 없는 옥 |
 | 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=8 --create=0 --goto=197,22 --debug=1` |
@@ -515,11 +762,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [형리 타울](../03_NPC_Database/lg_taul.md), [`dead_lg_taul`](../10_World_State_and_Flags/flags_def.md#dead_lg_taul), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 
-## LD-028 등지기 베라을(를) 죽인다
+## LD-041 등지기 베라을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-028 |
+| 테스트 ID | LD-041 |
 | 목적 | 등지기 베라을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 · 켤 깃발: `lg_home`, `lg_free_vera` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=lg_home,lg_free_vera --goto=84,81 --debug=1` |
@@ -530,15 +777,205 @@
 | 확인할 월드 상태 | `dead_lg_vera` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등지기 베라](../03_NPC_Database/lg_vera.md)(`vera`), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등지기 베라](../03_NPC_Database/lg_vera.md)(`vera_wait`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:1491` |
+| 원본 | `data/maps/calledan.json:3762` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [등지기 베라](../03_NPC_Database/lg_vera.md), [`dead_lg_vera`](../10_World_State_and_Flags/flags_def.md#dead_lg_vera), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## LD-029 유리 줍는 마디을(를) 죽인다
+## LD-042 재의 왕자을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-029 |
+| 테스트 ID | LD-042 |
+| 목적 | 재의 왕자을(를) 죽인다 |
+| 시작 조건 | 기억의 투기장 · 켤 깃발: `ma_call_balor` |
+| 빠른 시작 | `godot --path . -- --map=memory_arena --level=6 --create=0 --flags=ma_call_balor --goto=25,16 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 재의 왕자을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 8: 나온다<br>대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 8: 나온다<br>대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 8: 나온다<br>[기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`): 나온다<br>[기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_balor`: 나온다<br>퀘스트 [왕이 이긴 싸움들](../05_Quest_Database/sq_kings_victories.md): 나온다 |
+| 확인할 월드 상태 | `dead_ma_balor` 켜짐 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/memory_arena.json:135` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [재의 왕자](../03_NPC_Database/ma_balor.md), [`dead_ma_balor`](../10_World_State_and_Flags/flags_def.md#dead_ma_balor), [기억의 투기장](../02_World_and_Maps/memory_arena.md) |
+
+## LD-043 늪의 어머니을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-043 |
+| 목적 | 늪의 어머니을(를) 죽인다 |
+| 시작 조건 | 기억의 투기장 · 켤 깃발: `ma_call_black` |
+| 빠른 시작 | `godot --path . -- --map=memory_arena --level=6 --create=0 --flags=ma_call_black --goto=25,15 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 늪의 어머니을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 4: 나온다<br>대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 4: 나온다<br>대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 4: 나온다<br>[기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`): 나온다<br>[기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_black`: 나온다<br>[기억의 투기장](../02_World_and_Maps/memory_arena.md) 물 `ma_mire_0`: 나온다<br>[기억의 투기장](../02_World_and_Maps/memory_arena.md) 물 `ma_mire_1`: 나온다<br>[기억의 투기장](../02_World_and_Maps/memory_arena.md) 물 `ma_mire_2`: 나온다<br>퀘스트 [왕이 이긴 싸움들](../05_Quest_Database/sq_kings_victories.md): 나온다 |
+| 확인할 월드 상태 | `dead_ma_black` 켜짐 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/memory_arena.json:95` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [늪의 어머니](../03_NPC_Database/ma_black.md), [`dead_ma_black`](../10_World_State_and_Flags/flags_def.md#dead_ma_black), [기억의 투기장](../02_World_and_Maps/memory_arena.md) |
+
+## LD-044 모래 위의 천둥을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-044 |
+| 목적 | 모래 위의 천둥을(를) 죽인다 |
+| 시작 조건 | 기억의 투기장 · 켤 깃발: `ma_call_blue` |
+| 빠른 시작 | `godot --path . -- --map=memory_arena --level=6 --create=0 --flags=ma_call_blue --goto=25,15 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 모래 위의 천둥을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 6: 나온다<br>대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 6: 나온다<br>대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 6: 나온다<br>[기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`): 나온다<br>[기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_blue`: 나온다<br>퀘스트 [왕이 이긴 싸움들](../05_Quest_Database/sq_kings_victories.md): 나온다 |
+| 확인할 월드 상태 | `dead_ma_blue` 켜짐 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/memory_arena.json:115` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [모래 위의 천둥](../03_NPC_Database/ma_blue.md), [`dead_ma_blue`](../10_World_State_and_Flags/flags_def.md#dead_ma_blue), [기억의 투기장](../02_World_and_Maps/memory_arena.md) |
+
+## LD-045 기록관 에벤을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-045 |
+| 목적 | 기록관 에벤을(를) 죽인다 |
+| 시작 조건 | 기억의 투기장 |
+| 빠른 시작 | `godot --path . -- --map=memory_arena --level=6 --create=0 --goto=27,33 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 기록관 에벤을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 다른 콘텐츠의 변화는 없다 |
+| 확인할 월드 상태 | `dead_ma_eben` 켜짐 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/memory_arena.json:155` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [기록관 에벤](../03_NPC_Database/ma_eben.md), [`dead_ma_eben`](../10_World_State_and_Flags/flags_def.md#dead_ma_eben), [기억의 투기장](../02_World_and_Maps/memory_arena.md) |
+
+## LD-046 형 카드룬을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-046 |
+| 목적 | 형 카드룬을(를) 죽인다 |
+| 시작 조건 | 기억의 투기장 · 켤 깃발: `ma_call_fire` |
+| 빠른 시작 | `godot --path . -- --map=memory_arena --level=6 --create=0 --flags=ma_call_fire --goto=21,16 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 형 카드룬을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`): 나온다<br>[기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_fire_a`: 나온다 |
+| 확인할 월드 상태 | `dead_ma_fire_a` 켜짐 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/memory_arena.json:65` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [형 카드룬](../03_NPC_Database/ma_fire_a.md), [`dead_ma_fire_a`](../10_World_State_and_Flags/flags_def.md#dead_ma_fire_a), [기억의 투기장](../02_World_and_Maps/memory_arena.md) |
+
+## LD-047 아우 카드렉을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-047 |
+| 목적 | 아우 카드렉을(를) 죽인다 |
+| 시작 조건 | 기억의 투기장 · 켤 깃발: `ma_call_fire` |
+| 빠른 시작 | `godot --path . -- --map=memory_arena --level=6 --create=0 --flags=ma_call_fire --goto=29,16 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 아우 카드렉을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`): 나온다<br>[기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_fire_b`: 나온다 |
+| 확인할 월드 상태 | `dead_ma_fire_b` 켜짐 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/memory_arena.json:75` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [아우 카드렉](../03_NPC_Database/ma_fire_b.md), [`dead_ma_fire_b`](../10_World_State_and_Flags/flags_def.md#dead_ma_fire_b), [기억의 투기장](../02_World_and_Maps/memory_arena.md) |
+
+## LD-048 거짓말하는 숲을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-048 |
+| 목적 | 거짓말하는 숲을(를) 죽인다 |
+| 시작 조건 | 기억의 투기장 · 켤 깃발: `ma_call_green` |
+| 빠른 시작 | `godot --path . -- --map=memory_arena --level=6 --create=0 --flags=ma_call_green --goto=25,15 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 거짓말하는 숲을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 5: 나온다<br>대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 5: 나온다<br>대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 5: 나온다<br>[기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`): 나온다<br>[기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_green`: 나온다<br>퀘스트 [왕이 이긴 싸움들](../05_Quest_Database/sq_kings_victories.md): 나온다 |
+| 확인할 월드 상태 | `dead_ma_green` 켜짐 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/memory_arena.json:105` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [거짓말하는 숲](../03_NPC_Database/ma_green.md), [`dead_ma_green`](../10_World_State_and_Flags/flags_def.md#dead_ma_green), [기억의 투기장](../02_World_and_Maps/memory_arena.md) |
+
+## LD-049 계약을 쓴 자을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-049 |
+| 목적 | 계약을 쓴 자을(를) 죽인다 |
+| 시작 조건 | 기억의 투기장 · 켤 깃발: `ma_call_pit` |
+| 빠른 시작 | `godot --path . -- --map=memory_arena --level=6 --create=0 --flags=ma_call_pit --goto=25,16 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 계약을 쓴 자을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 9: 나온다<br>대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 9: 나온다<br>대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 9: 나온다<br>[기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`): 나온다<br>[기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_pit`: 나온다<br>퀘스트 [왕이 이긴 싸움들](../05_Quest_Database/sq_kings_victories.md): 나온다 |
+| 확인할 월드 상태 | `dead_ma_pit` 켜짐 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/memory_arena.json:145` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [계약을 쓴 자](../03_NPC_Database/ma_pit.md), [`dead_ma_pit`](../10_World_State_and_Flags/flags_def.md#dead_ma_pit), [기억의 투기장](../02_World_and_Maps/memory_arena.md) |
+
+## LD-050 성을 먹은 불을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-050 |
+| 목적 | 성을 먹은 불을(를) 죽인다 |
+| 시작 조건 | 기억의 투기장 · 켤 깃발: `ma_call_red` |
+| 빠른 시작 | `godot --path . -- --map=memory_arena --level=6 --create=0 --flags=ma_call_red --goto=25,15 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 성을 먹은 불을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 7: 나온다<br>대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 7: 나온다<br>대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 7: 나온다<br>[기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`): 나온다<br>[기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_red`: 나온다<br>[기억의 투기장](../02_World_and_Maps/memory_arena.md) 물 `ma_fire_0`: 나온다<br>[기억의 투기장](../02_World_and_Maps/memory_arena.md) 물 `ma_fire_1`: 나온다<br>[기억의 투기장](../02_World_and_Maps/memory_arena.md) 물 `ma_fire_2`: 나온다<br>퀘스트 [왕이 이긴 싸움들](../05_Quest_Database/sq_kings_victories.md): 나온다 |
+| 확인할 월드 상태 | `dead_ma_red` 켜짐 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/memory_arena.json:125` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [성을 먹은 불](../03_NPC_Database/ma_red.md), [`dead_ma_red`](../10_World_State_and_Flags/flags_def.md#dead_ma_red), [기억의 투기장](../02_World_and_Maps/memory_arena.md) |
+
+## LD-051 긴 겨울을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-051 |
+| 목적 | 긴 겨울을(를) 죽인다 |
+| 시작 조건 | 기억의 투기장 · 켤 깃발: `ma_call_white` |
+| 빠른 시작 | `godot --path . -- --map=memory_arena --level=6 --create=0 --flags=ma_call_white --goto=25,15 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 긴 겨울을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 3: 나온다<br>대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 3: 나온다<br>대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 3: 나온다<br>[기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`): 나온다<br>[기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_white`: 나온다<br>[기억의 투기장](../02_World_and_Maps/memory_arena.md) 물 `ma_ice_0`: 나온다<br>[기억의 투기장](../02_World_and_Maps/memory_arena.md) 물 `ma_ice_1`: 나온다<br>[기억의 투기장](../02_World_and_Maps/memory_arena.md) 물 `ma_ice_2`: 나온다<br>퀘스트 [왕이 이긴 싸움들](../05_Quest_Database/sq_kings_victories.md): 나온다 |
+| 확인할 월드 상태 | `dead_ma_white` 켜짐 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/memory_arena.json:85` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [긴 겨울](../03_NPC_Database/ma_white.md), [`dead_ma_white`](../10_World_State_and_Flags/flags_def.md#dead_ma_white), [기억의 투기장](../02_World_and_Maps/memory_arena.md) |
+
+## LD-052 유리 줍는 마디을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-052 |
 | 목적 | 유리 줍는 마디을(를) 죽인다 |
 | 시작 조건 | 별배 무덤 |
 | 빠른 시작 | `godot --path . -- --map=starwreck --level=7 --create=0 --goto=29,38 --debug=1` |
@@ -549,34 +986,34 @@
 | 확인할 월드 상태 | `dead_madi` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/starwreck.json:48` |
+| 원본 | `data/maps/starwreck.json:49` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [유리 줍는 마디](../03_NPC_Database/madi.md), [`dead_madi`](../10_World_State_and_Flags/flags_def.md#dead_madi), [별배 무덤](../02_World_and_Maps/starwreck.md) |
 
-## LD-030 재망토 단장 마로크을(를) 죽인다
+## LD-053 재망토 단장 마로크을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-030 |
+| 테스트 ID | LD-053 |
 | 목적 | 재망토 단장 마로크을(를) 죽인다 |
 | 시작 조건 | 호박 평원 |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --goto=82,13 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 재망토 단장 마로크을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
-| 예상 결과 | 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 1: 달라지거나 나오지 않는다<br>대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 2: 달라지거나 나오지 않는다<br>대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 3: 나온다<br>대화 [camp_sayra_act3/greet](../04_Dialogue_Database/camp_sayra_act3.md#node-greet) 선택지 1: 달라지거나 나오지 않는다<br>대화 [camp_sayra_act3/greet](../04_Dialogue_Database/camp_sayra_act3.md#node-greet) 선택지 2: 나온다<br>대화 [camp_sayra_act3/spread](../04_Dialogue_Database/camp_sayra_act3.md#node-spread) 선택지 1: 달라지거나 나오지 않는다<br>대화 [camp_sayra_act3/spread](../04_Dialogue_Database/camp_sayra_act3.md#node-spread) 선택지 2: 나온다<br>퀘스트 [재 망토](../05_Quest_Database/mq_ashcloak.md): 나온다 |
+| 예상 결과 | 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 1: 달라지거나 나오지 않는다<br>대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 2: 달라지거나 나오지 않는다<br>대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 3: 나온다<br>대화 [camp_sayra_act3/greet](../04_Dialogue_Database/camp_sayra_act3.md#node-greet) 선택지 2: 달라지거나 나오지 않는다<br>대화 [camp_sayra_act3/greet](../04_Dialogue_Database/camp_sayra_act3.md#node-greet) 선택지 3: 나온다<br>대화 [camp_sayra_act3/spread](../04_Dialogue_Database/camp_sayra_act3.md#node-spread) 선택지 1: 달라지거나 나오지 않는다<br>대화 [camp_sayra_act3/spread](../04_Dialogue_Database/camp_sayra_act3.md#node-spread) 선택지 2: 나온다<br>퀘스트 [재 망토](../05_Quest_Database/mq_ashcloak.md): 나온다 |
 | 확인할 월드 상태 | `dead_marok` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 단장 마로크](../03_NPC_Database/marok.md)(`marok_square`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/amber_fields.json:583` |
+| 원본 | `data/maps/amber_fields.json:923` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [재망토 단장 마로크](../03_NPC_Database/marok.md), [`dead_marok`](../10_World_State_and_Flags/flags_def.md#dead_marok), [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## LD-031 사냥꾼 게르트을(를) 죽인다
+## LD-054 사냥꾼 게르트을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-031 |
+| 테스트 ID | LD-054 |
 | 목적 | 사냥꾼 게르트을(를) 죽인다 |
 | 시작 조건 | 한낮 수도원 |
 | 빠른 시작 | `godot --path . -- --map=noonhold --level=4 --create=0 --goto=50,69 --debug=1` |
@@ -591,11 +1028,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [사냥꾼 게르트](../03_NPC_Database/nh_gert.md), [`dead_nh_gert`](../10_World_State_and_Flags/flags_def.md#dead_nh_gert), [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
-## LD-032 처마지기 노나을(를) 죽인다
+## LD-055 처마지기 노나을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-032 |
+| 테스트 ID | LD-055 |
 | 목적 | 처마지기 노나을(를) 죽인다 |
 | 시작 조건 | 한낮 수도원 |
 | 빠른 시작 | `godot --path . -- --map=noonhold --level=4 --create=0 --goto=33,68 --debug=1` |
@@ -610,11 +1047,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [처마지기 노나](../03_NPC_Database/nh_nona.md), [`dead_nh_nona`](../10_World_State_and_Flags/flags_def.md#dead_nh_nona), [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
-## LD-033 치유사 유니을(를) 죽인다
+## LD-056 치유사 유니을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-033 |
+| 테스트 ID | LD-056 |
 | 목적 | 치유사 유니을(를) 죽인다 |
 | 시작 조건 | 호박 평원 · 켤 깃발: `nh_yuni_free` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=nh_yuni_free --goto=41,110 --debug=1` |
@@ -625,15 +1062,110 @@
 | 확인할 월드 상태 | `dead_nh_yuni` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [치유사 유니](../03_NPC_Database/nh_yuni.md)(`yuni_cell`), [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [치유사 유니](../03_NPC_Database/nh_yuni.md)(`yuni_eaves`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/amber_fields.json:651` |
+| 원본 | `data/maps/amber_fields.json:1413` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [치유사 유니](../03_NPC_Database/nh_yuni.md), [`dead_nh_yuni`](../10_World_State_and_Flags/flags_def.md#dead_nh_yuni), [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## LD-034 촌장 오다 벨름을(를) 죽인다
+## LD-057 채권관 벨리크을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-034 |
+| 테스트 ID | LD-057 |
+| 목적 | 채권관 벨리크을(를) 죽인다 |
+| 시작 조건 | 이름의 서고 |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --goto=23,6 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 채권관 벨리크을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 대화 [nl_golem/names](../04_Dialogue_Database/nl_golem.md#node-names) 선택지 2: 달라지거나 나오지 않는다<br>대화 [nl_golem/card](../04_Dialogue_Database/nl_golem.md#node-card) 선택지 1: 달라지거나 나오지 않는다<br>대화 [nl_golem/again](../04_Dialogue_Database/nl_golem.md#node-again) 선택지 2: 달라지거나 나오지 않는다<br>대화 [nl_sissera/again](../04_Dialogue_Database/nl_sissera.md#node-again) 선택지 1: 달라지거나 나오지 않는다<br>대화 [nl_sissera/again](../04_Dialogue_Database/nl_sissera.md#node-again) 선택지 2: 달라지거나 나오지 않는다<br>[이름의 서고](../02_World_and_Maps/name_library.md) 물체·장치 `nl_vault_bar`: 나온다<br>퀘스트 [이름 대부계](../05_Quest_Database/sq_name_loans.md): 나온다<br>퀘스트 [이름 대부계](../05_Quest_Database/sq_name_loans.md): 나온다<br>퀘스트 [이름 대부계](../05_Quest_Database/sq_name_loans.md): 달라지거나 나오지 않는다<br>에필로그 `byroads/nl_foreclosed`: 달라지거나 나오지 않는다 |
+| 확인할 월드 상태 | `dead_nl_belic` 켜짐 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/name_library.json:17` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [채권관 벨리크](../03_NPC_Database/nl_belic.md), [`dead_nl_belic`](../10_World_State_and_Flags/flags_def.md#dead_nl_belic), [이름의 서고](../02_World_and_Maps/name_library.md) |
+
+## LD-058 이름 없는 남자을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-058 |
+| 목적 | 이름 없는 남자을(를) 죽인다 |
+| 시작 조건 | 이름의 서고 |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --goto=8,26 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 이름 없는 남자을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 에필로그 `byroads/nl_verdict`: 달라지거나 나오지 않는다 |
+| 확인할 월드 상태 | `dead_nl_cornel` 켜짐 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/name_library.json:21` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [이름 없는 남자](../03_NPC_Database/nl_cornel.md), [`dead_nl_cornel`](../10_World_State_and_Flags/flags_def.md#dead_nl_cornel), [이름의 서고](../02_World_and_Maps/name_library.md) |
+
+## LD-059 사서을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-059 |
+| 목적 | 사서을(를) 죽인다 |
+| 시작 조건 | 이름의 서고 |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --goto=23,27 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 사서을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 에필로그 `byroads/nl_patron`: 달라지거나 나오지 않는다 |
+| 확인할 월드 상태 | `dead_nl_golem` 켜짐 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/name_library.json:16` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [사서](../03_NPC_Database/nl_golem.md), [`dead_nl_golem`](../10_World_State_and_Flags/flags_def.md#dead_nl_golem), [이름의 서고](../02_World_and_Maps/name_library.md) |
+
+## LD-060 이름 없는 여자을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-060 |
+| 목적 | 이름 없는 여자을(를) 죽인다 |
+| 시작 조건 | 이름의 서고 |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --goto=5,22 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 이름 없는 여자을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 에필로그 `byroads/nl_supper`: 달라지거나 나오지 않는다 |
+| 확인할 월드 상태 | `dead_nl_marthe` 켜짐 |
+| 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [이름의 서고](../02_World_and_Maps/name_library.md)의 [이름 없는 여자](../03_NPC_Database/nl_marthe.md)(`nl_marthe_named`) |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/name_library.json:19` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [이름 없는 여자](../03_NPC_Database/nl_marthe.md), [`dead_nl_marthe`](../10_World_State_and_Flags/flags_def.md#dead_nl_marthe), [이름의 서고](../02_World_and_Maps/name_library.md) |
+
+## LD-061 감사관 시세라을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-061 |
+| 목적 | 감사관 시세라을(를) 죽인다 |
+| 시작 조건 | 이름의 서고 |
+| 빠른 시작 | `godot --path . -- --map=name_library --level=6 --create=0 --goto=41,8 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 감사관 시세라을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 다른 콘텐츠의 변화는 없다 |
+| 확인할 월드 상태 | `dead_nl_sissera` 켜짐 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/name_library.json:18` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [감사관 시세라](../03_NPC_Database/nl_sissera.md), [`dead_nl_sissera`](../10_World_State_and_Flags/flags_def.md#dead_nl_sissera), [이름의 서고](../02_World_and_Maps/name_library.md) |
+
+## LD-062 촌장 오다 벨름을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-062 |
 | 목적 | 촌장 오다 벨름을(를) 죽인다 |
 | 시작 조건 | 종골 |
 | 빠른 시작 | `godot --path . -- --map=drowned_bells --level=3 --create=0 --goto=31,19 --debug=1` |
@@ -644,15 +1176,15 @@
 | 확인할 월드 상태 | `dead_oda_belm` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/drowned_bells.json:29` |
+| 원본 | `data/maps/drowned_bells.json:40` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [촌장 오다 벨름](../03_NPC_Database/oda_belm.md), [`dead_oda_belm`](../10_World_State_and_Flags/flags_def.md#dead_oda_belm), [종골](../02_World_and_Maps/drowned_bells.md) |
 
-## LD-035 오드릭 바르탄을(를) 죽인다
+## LD-063 오드릭 바르탄을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-035 |
+| 테스트 ID | LD-063 |
 | 목적 | 오드릭 바르탄을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --goto=139,63 --debug=1` |
@@ -663,15 +1195,15 @@
 | 확인할 월드 상태 | `dead_odric` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:1471` |
+| 원본 | `data/maps/calledan.json:3547` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [오드릭 바르탄](../03_NPC_Database/odric.md), [`dead_odric`](../10_World_State_and_Flags/flags_def.md#dead_odric), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## LD-036 오렐 수사을(를) 죽인다
+## LD-064 오렐 수사을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-036 |
+| 테스트 ID | LD-064 |
 | 목적 | 오렐 수사을(를) 죽인다 |
 | 시작 조건 | 호박 평원 · 켤 깃발: `act1_refugees_given` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=5 --create=0 --flags=act1_refugees_given --goto=20,46 --debug=1` |
@@ -682,34 +1214,34 @@
 | 확인할 월드 상태 | `dead_orel` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오렐 수사](../03_NPC_Database/orel.md)(`inn_orel`), [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오렐 수사](../03_NPC_Database/orel.md)(`orel`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/amber_fields.json:580` |
+| 원본 | `data/maps/amber_fields.json:892` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [오렐 수사](../03_NPC_Database/orel.md), [`dead_orel`](../10_World_State_and_Flags/flags_def.md#dead_orel), [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## LD-037 부원장 오스렐을(를) 죽인다
+## LD-065 천문원장 오스렐을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-037 |
-| 목적 | 부원장 오스렐을(를) 죽인다 |
+| 테스트 ID | LD-065 |
+| 목적 | 천문원장 오스렐을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --goto=76,75 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
-| 행동 | 부원장 오스렐을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 행동 | 천문원장 오스렐을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
 | 예상 결과 | 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 7: 달라지거나 나오지 않는다<br>대화 [osrel](../04_Dialogue_Database/osrel.md): 달라지거나 나오지 않는다 |
 | 확인할 월드 상태 | `dead_osrel` 켜짐 |
-| 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [옛 천문관](../02_World_and_Maps/old_observatory.md)의 [부원장 오스렐](../03_NPC_Database/osrel.md)(`osrel`) |
+| 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [옛 천문관](../02_World_and_Maps/old_observatory.md)의 [천문원장 오스렐](../03_NPC_Database/osrel.md)(`osrel`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:1445` |
+| 원본 | `data/maps/calledan.json:3370` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
-| 관련 문서 | [부원장 오스렐](../03_NPC_Database/osrel.md), [`dead_osrel`](../10_World_State_and_Flags/flags_def.md#dead_osrel), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
+| 관련 문서 | [천문원장 오스렐](../03_NPC_Database/osrel.md), [`dead_osrel`](../10_World_State_and_Flags/flags_def.md#dead_osrel), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## LD-038 잠든 채 걷는 핍을(를) 죽인다
+## LD-066 잠든 채 걷는 핍을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-038 |
+| 테스트 ID | LD-066 |
 | 목적 | 잠든 채 걷는 핍을(를) 죽인다 |
 | 시작 조건 | 회색귀 옛 굴 |
 | 빠른 시작 | `godot --path . -- --map=greyear_warren --level=7 --create=0 --goto=262,14 --debug=1` |
@@ -724,11 +1256,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [잠든 채 걷는 핍](../03_NPC_Database/pib.md), [`dead_pib`](../10_World_State_and_Flags/flags_def.md#dead_pib), [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) |
 
-## LD-039 뱃사공 핌을(를) 죽인다
+## LD-067 뱃사공 핌을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-039 |
+| 테스트 ID | LD-067 |
 | 목적 | 뱃사공 핌을(를) 죽인다 |
 | 시작 조건 | 종골 |
 | 빠른 시작 | `godot --path . -- --map=drowned_bells --level=3 --create=0 --goto=24,25 --debug=1` |
@@ -739,15 +1271,15 @@
 | 확인할 월드 상태 | `dead_pim` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [종골](../02_World_and_Maps/drowned_bells.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim_after`), [종골](../02_World_and_Maps/drowned_bells.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim_pit`), [하루장터](../02_World_and_Maps/lent_market.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim_runner`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/drowned_bells.json:43` |
+| 원본 | `data/maps/drowned_bells.json:67` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [뱃사공 핌](../03_NPC_Database/pim.md), [`dead_pim`](../10_World_State_and_Flags/flags_def.md#dead_pim), [종골](../02_World_and_Maps/drowned_bells.md) |
 
-## LD-040 베 짜는 레나을(를) 죽인다
+## LD-068 베 짜는 레나을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-040 |
+| 테스트 ID | LD-068 |
 | 목적 | 베 짜는 레나을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 · 켤 깃발: `db_oda_covered` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=db_oda_covered --goto=66,80 --debug=1` |
@@ -758,37 +1290,56 @@
 | 확인할 월드 상태 | `dead_renna` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [종골](../02_World_and_Maps/drowned_bells.md)의 [베 짜는 레나](../03_NPC_Database/renna.md)(`renna`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:1497` |
+| 원본 | `data/maps/calledan.json:3838` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [베 짜는 레나](../03_NPC_Database/renna.md), [`dead_renna`](../10_World_State_and_Flags/flags_def.md#dead_renna), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## LD-041 원장 세레이 담을(를) 죽인다
+## LD-069 마고의 남편 루드을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-041 |
-| 목적 | 원장 세레이 담을(를) 죽인다 |
+| 테스트 ID | LD-069 |
+| 목적 | 마고의 남편 루드을(를) 죽인다 |
+| 시작 조건 | 숯굽는 숲 |
+| 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=6 --create=0 --goto=111,9 --debug=1` |
+| 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
+| 행동 | 마고의 남편 루드을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 대화 선택지 | 없음 |
+| 예상 결과 | 다른 콘텐츠의 변화는 없다 |
+| 확인할 월드 상태 | `dead_rud` 켜짐 |
+| 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [마고의 남편 루드](../03_NPC_Database/rud.md)(`rud_yard`) |
+| 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
+| 원본 | `data/maps/charcoal_wood.json:68` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [마고의 남편 루드](../03_NPC_Database/rud.md), [`dead_rud`](../10_World_State_and_Flags/flags_def.md#dead_rud), [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) |
+
+## LD-070 원장 세레이을(를) 죽인다
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | LD-070 |
+| 목적 | 원장 세레이을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 · 켤 깃발: `house_protected` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --flags=house_protected --goto=88,68 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
-| 행동 | 원장 세레이 담을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
+| 행동 | 원장 세레이을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
 | 예상 결과 | 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 4: 달라지거나 나오지 않는다<br>대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 5: 나온다<br>대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1: 나온다<br>대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2: 달라지거나 나오지 않는다<br>퀘스트 [저녁의 집](../05_Quest_Database/mq_house_of_evening.md): 나온다 |
 | 확인할 월드 상태 | `dead_serei` 켜짐 |
-| 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이 담](../03_NPC_Database/serei.md)(`block_serei`), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [원장 세레이 담](../03_NPC_Database/serei.md)(`serei`), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [원장 세레이 담](../03_NPC_Database/serei.md)(`serei_below`), [올루네 사원](../02_World_and_Maps/olune_sanctum.md)의 [원장 세레이 담](../03_NPC_Database/serei.md)(`serei`) |
+| 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`block_serei`), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei`), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_below`), [올루네 사원](../02_World_and_Maps/olune_sanctum.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:1442` |
+| 원본 | `data/maps/calledan.json:3337` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
-| 관련 문서 | [원장 세레이 담](../03_NPC_Database/serei.md), [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
+| 관련 문서 | [원장 세레이](../03_NPC_Database/serei.md), [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## LD-042 들보에 깔린 남자을(를) 죽인다
+## LD-071 들보에 깔린 남자을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-042 |
+| 테스트 ID | LD-071 |
 | 목적 | 들보에 깔린 남자을(를) 죽인다 |
 | 시작 조건 | 초소 지하 감방 |
-| 빠른 시작 | `godot --path . -- --map=tithe_cells --level=1 --create=0 --goto=9,21 --debug=1` |
+| 빠른 시작 | `godot --path . -- --map=tithe_cells --level=1 --create=0 --goto=9,26 --debug=1` |
 | 필요한 캐릭터·아이템 | 대조를 위해 공격 전에 F5로 저장 |
 | 행동 | 들보에 깔린 남자을(를) 공격해 쓰러뜨린다.<br>전투가 끝난 뒤 관련된 맵과 인물을 확인한다. |
 | 대화 선택지 | 없음 |
@@ -796,15 +1347,15 @@
 | 확인할 월드 상태 | `dead_tc_corin` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/tithe_cells.json:78` |
+| 원본 | `data/maps/tithe_cells.json:156` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [들보에 깔린 남자](../03_NPC_Database/tc_corin.md), [`dead_tc_corin`](../10_World_State_and_Flags/flags_def.md#dead_tc_corin), [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) |
 
-## LD-043 테반 루크을(를) 죽인다
+## LD-072 테반 루크을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-043 |
+| 테스트 ID | LD-072 |
 | 목적 | 테반 루크을(를) 죽인다 |
 | 시작 조건 | 왕도 칼레단 |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=9 --create=0 --goto=209,78 --debug=1` |
@@ -815,15 +1366,15 @@
 | 확인할 월드 상태 | `dead_teven` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:810` |
+| 원본 | `data/maps/calledan.json:1110` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [테반 루크](../03_NPC_Database/teven.md), [`dead_teven`](../10_World_State_and_Flags/flags_def.md#dead_teven), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## LD-044 욜 하른을(를) 죽인다
+## LD-073 욜 하른을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-044 |
+| 테스트 ID | LD-073 |
 | 목적 | 욜 하른을(를) 죽인다 |
 | 시작 조건 | 한낮 수도원 · 켤 깃발: `nh_yol_free` |
 | 빠른 시작 | `godot --path . -- --map=noonhold --level=4 --create=0 --flags=nh_yol_free --goto=46,67 --debug=1` |
@@ -838,11 +1389,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [욜 하른](../03_NPC_Database/yol_harn.md), [`dead_yol_harn`](../10_World_State_and_Flags/flags_def.md#dead_yol_harn), [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
-## LD-045 시계지기 유그을(를) 죽인다
+## LD-074 시계지기 유그을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-045 |
+| 테스트 ID | LD-074 |
 | 목적 | 시계지기 유그을(를) 죽인다 |
 | 시작 조건 | 별배 무덤 |
 | 빠른 시작 | `godot --path . -- --map=starwreck --level=7 --create=0 --goto=35,39 --debug=1` |
@@ -853,15 +1404,15 @@
 | 확인할 월드 상태 | `dead_yug` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/starwreck.json:24` |
+| 원본 | `data/maps/starwreck.json:25` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [시계지기 유그](../03_NPC_Database/yug.md), [`dead_yug`](../10_World_State_and_Flags/flags_def.md#dead_yug), [별배 무덤](../02_World_and_Maps/starwreck.md) |
 
-## LD-046 유스을(를) 죽인다
+## LD-075 유스을(를) 죽인다
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | LD-046 |
+| 테스트 ID | LD-075 |
 | 목적 | 유스을(를) 죽인다 |
 | 시작 조건 | 하루장터 · 켤 깃발: `lm_dariya_free` |
 | 빠른 시작 | `godot --path . -- --map=lent_market --level=6 --create=0 --flags=lm_dariya_free --goto=25,30 --debug=1` |
@@ -872,6 +1423,6 @@
 | 확인할 월드 상태 | `dead_yus` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/lent_market.json:44` |
+| 원본 | `data/maps/lent_market.json:255` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [유스](../03_NPC_Database/yus.md), [`dead_yus`](../10_World_State_and_Flags/flags_def.md#dead_yus), [하루장터](../02_World_and_Maps/lent_market.md) |

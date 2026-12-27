@@ -18,8 +18,8 @@
 
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 
-- · E6 · **떠난 자** · `act3_walked_away` · 등 뒤에서 일곱 번째 종. 왕이 해를 잡는다 — 통로는 저녁의 집이 '정원의 손님'으로 모아 둔 낙인자들(쉼터를 해방했어도 칼레단 정원의 손님들은 그대로다 — 쉼터와 정원은 다른 곳, 02_act2 쉼터 명부). · `docs/story/03_act3.md:300`
-- 어휘·길이**: 가족과 정원의 말. 24자. **모든 인물 가운데 가장 긴 호흡.** 짧은 단문의 나열("첫째. 둘째.")은 이름을 읽을 때만 써서 귀하게 남긴다. `docs/story/VOICE_GUIDE.md:306`
+- · E6 · **떠난 자** · `act3_walked_away` · 등 뒤에서 일곱 번째 종. 왕이 해를 잡는다 — 통로는 저녁의 집이 '정원의 손님'으로 모아 둔 낙인자들(쉼터를 해방했어도 칼레단 정원의 손님들은 그대로다 — 쉼터와 정원은 다른 곳, 02_act2 쉼터 명부). · `docs/story/03_act3.md:301`
+- 어휘·길이**: 가족과 정원의 말. 24자. **모든 인물 가운데 가장 긴 호흡.** 짧은 단문의 나열("첫째. 둘째.")은 이름을 읽을 때만 써서 귀하게 남긴다. `docs/story/VOICE_GUIDE.md:311`
 - · B1-4 · 낙인 첫 수락 · `mark_spread_1` / `mark_refused_1` · 수락: 꿈속 노인이 2막에 더 자주·친밀하게. 거부: 첫 꿈 정원의 꽃 하나가 시든다(작은 징조) · `docs/story/00_overview.md:243`
 - · B2-4 · 호박 정원의 첫 대면 · `vesperon_heard_out`(끝까지 들음) / `vesperon_defied`(공격·거부) / `vesperon_bargained`(조건 거래 — 동료 하나의 소원) · 들음: 3막 설득 DC 낮아짐, 그의 맹점 선택지 하나 열림. 거부: 3막 첫 대면이 전투로 시작. 거래: 3막에 그 동료가 베스페론 쪽에서 흔들림 · `docs/story/00_overview.md:252`
 - · `mq_dream_garden` · 정원의 노인 · 1~2 · 첫 긴 휴식 → 호박 정원 · `docs/story/00_overview.md:315`
@@ -30,7 +30,7 @@
 |---|---|---|---|---|---|---|---|
 | [해시계탑](../02_World_and_Maps/gnomon.md) | (이름 없는 구역 `gnomon_top`) > 꼭대기 — 해시계 바늘 끝 | 183,43 | `vesperon` | 중립 | 항상 | [vesperon_last](../04_Dialogue_Database/vesperon_last.md) | `data/maps/gnomon.json:1221` |
 
-**장면 인물로 놓인 자리(대화 불가, 그림만)**
+**장면 인물로 놓인 자리**
 
 | 맵 | 칸 | 조건 | 원본 |
 |---|---|---|---|
@@ -163,7 +163,7 @@
 | [b_torvan](../04_Dialogue_Database/garden_vesperon.md#node-b_torvan) | `greet` 3번; `ask` 3번 | 토르방이 숨을 멈춥니다. 「[smile]돌려주다마다. 내가 신이 되면 그 아이는 다섯 살 그대로, 아픈 데 없이, [wave]언제까지나[/wave] 아버지 곁에 있을 게다.[/smile]」 토르방은 대답하지 않습니다. 배낭끈을 확인하던 손이 매듭 위에 놓인 채 움직이지 않습니다. | `ask`, `why1` |
 | [b_isern](../04_Dialogue_Database/garden_vesperon.md#node-b_isern) | `greet` 4번; `ask` 4번 | 「마렌은 셋째 닻이 끊어지던 밤에 벌써 풀려났단다. 지금은 내 탑에서 깨어 있지. 네가 오면 둘을 함께 있게 해 주마. 내 학생과 그 연인을, [wave]언제까지나.[/wave]」 이세른이 무언가 고쳐 말하려고 입을 엽니다. 하지만 문장을 잇지 못합니다. | `ask`, `why1` |
 | [b_iren](../04_Dialogue_Database/garden_vesperon.md#node-b_iren) | `greet` 5번; `ask` 5번 | 「[smile]이렌. 내 첫 기사가 되어 줄 아이로구나. 내가 신이 되면 누구보다 너부터 고쳐 주마. [slow]약속한단다.[/slow][/smile]」 이렌의 숨이 멎었다가 돌아옵니다. 그러더니 당신이 보는 앞에서 무릎을 꿇습니다. | `ask`, `why1` |
-| [defied](../04_Dialogue_Database/garden_vesperon.md#node-defied) | `greet` 7번; `ask` 7번; `why1` 2번; `why2` 3번; `why3` 2번 | 「[smile]막겠다고. 그래, 그래도 된단다. [wave]문은 늘 열려 있으니까.[/wave][/smile]」 노인의 모습이 웃는 얼굴 그대로 흐려집니다. 떠 있던 꽃잎이 한꺼번에 떨어지기 시작합니다. 그 사이로 정원지기 석상들이 고개를 돌립니다. [slow]하나도 빠짐없이 당신들 쪽입니다.[/slow] | 끝 |
+| [defied](../04_Dialogue_Database/garden_vesperon.md#node-defied) | `greet` 7번; `ask` 7번; `why1` 2번; `why2` 3번; `why3` 2번 | 「[smile]막겠다고. 그래, 그래도 된단다. [wave]문은 늘 열려 있으니까.[/wave][/smile]」 노인의 모습이 웃는 얼굴 그대로 흐려집니다. 떠 있던 꽃잎이 한꺼번에 떨어지기 시작합니다. 그 사이로 정원지기 석상들이 고개를 돌립니다. 하나도 빠짐없이 당신들 쪽입니다. | 끝 |
 
 ### 대화 spare_anchor
 
@@ -177,7 +177,7 @@
 | [greet](../04_Dialogue_Database/spare_anchor.md#node-greet) | 시작 | 둥근 방에 네 사람이 빛줄기에 묶여 있습니다. 그중 둘은 벌써 반쯤 투명해졌습니다. 바로 위에서 [gold]종이 울리더니,[/gold] 천장에서 목소리가 내려옵니다. 「[wave]들었느냐.[/wave] 너무 빨리 우는구나. 너희가 꼭대기에 닿기 전에 저 둘이 끊어지고, 마지막 종도 울리고 말겠지. …예비 닻이 있단다. 오래된 낙인을 지닌 아이 하나만 서 주면, 한 시간을 벌 수 있지.」 | `iren`, `isern`, `none` |
 | [iren](../04_Dialogue_Database/spare_anchor.md#node-iren) | `greet` 1번 | 이렌이 앞으로 나섭니다. 숨이 멎었다가, 다시 이어집니다. 이렌: 「…죽지 않고, 영원히 멈추는 거죠. 제가 원하던 거였어요.」 그러고는 빛에 가만히 손을 대 봅니다. 이렌: 「[smile]따뜻하네요. 이렇게 될 줄은 몰랐는데. 가요. 올라가요. 별은… [fade]다음에.[/fade][/smile]」 | 끝 |
 | [isern](../04_Dialogue_Database/spare_anchor.md#node-isern) | `greet` 2번 | 이세른이 빛줄기가 닿는 바닥을 눈으로 재어 봅니다. 이세른: 「[proud]일곱째 점은 내가 계산한 자리야. 그러니 거기 설 사람을 고르라면, 정확히는, 나 말고 답이 없지.[/proud]」 그러고는 당신을 돌아봅니다. 이세른: 「계산은 맞아. 이번에도. [drop]가.[/drop]」<br>— 꺼짐(`isern_memory_restored`)일 때: 이세른이 빛줄기가 닿는 바닥을 눈으로 재어 봅니다. 이세른: 「일곱째 점은, 벽의 글씨가 맞다면, 제가 계산한 자리예요. 그러니 거기 설 사람을 고르라면 정확히는 저 말고 답이 없는 셈이죠.」 그러고는 당신을 돌아봅니다. 이세른: 「계산은 맞아요. 기억은 안 나지만요. [drop]가요.[/drop]」 | 끝 |
-| [none](../04_Dialogue_Database/spare_anchor.md#node-none) | `greet` 3번 | 천장의 목소리가 웃습니다. 「그래, 뛰렴. 그럼 나는 너희를 기다리지 않고 [wave]먼저 잡기 시작하마.[/wave]」 위층에서 무언가 무겁게 가라앉는 소리가 납니다. 해가 한 뼘 더 내려앉은 겁니다. | 끝 |
+| [none](../04_Dialogue_Database/spare_anchor.md#node-none) | `greet` 3번 | 천장의 목소리가 웃습니다. 「그래, 뛰렴. 그럼 나는 너희를 기다리지 않고 [wave]먼저 잡기 시작하마.[/wave]」 위층에서 무언가 무겁게 가라앉는 소리가 납니다. 해가 한 뼘 더 내려앉았습니다. | 끝 |
 
 ## 다른 사람의 대화에서 하는 말
 

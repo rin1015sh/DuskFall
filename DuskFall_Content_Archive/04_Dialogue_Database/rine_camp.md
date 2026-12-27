@@ -59,34 +59,34 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 곧 올 거야. 아주 가까이 있어. | — | → [soon](#node-soon) | 구현 완료 — 엔진 실행 | `28` |
-| 2 | 밥은 먹었어? | — | → [food](#node-food) | 구현 완료 — 엔진 실행 | `35` |
+| 2 | 밥은 먹었어? | — | → [food](#node-food) | 구현 완료 — 엔진 실행 | `36` |
 
 ### node greet_knows
 
-`data/dialogues/rine_camp.json:44` · 화자 리네
+`data/dialogues/rine_camp.json:45` · 화자 리네
 
 > 리네가 다리 셋인 나무 말을 불 옆에 세웁니다. 말은 자꾸 넘어지는데, 리네는 그때마다 다시 세웁니다. 「[wary]아빠가 다리 하나 더 깎아 준대. 아빠 손이 [b]엄청[/b] 커졌어. 수염도 났어. 이상해.[/wary]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 아빠가 너 많이 기다렸어. | — | → [waited](#node-waited) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `51` |
-| 2 | 밥은 먹었어? | — | → [food](#node-food) | 구현 완료 — 엔진 실행 | `58` |
+| 1 | 아빠가 너 많이 기다렸어. | — | → [waited](#node-waited) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `52` |
+| 2 | 밥은 먹었어? | — | → [food](#node-food) | 구현 완료 — 엔진 실행 | `60` |
 
 ### node soon
 
-`data/dialogues/rine_camp.json:67` · 화자 리네 · **대화 끝**
+`data/dialogues/rine_camp.json:69` · 화자 리네 · **대화 끝**
 
 > 「[sad]…응.[/sad]」 리네가 토르방 쪽을 봅니다. 「저 아저씨도 그렇게 말했어. 그 말 할 때 울려고 했어.」
 
 ### node waited
 
-`data/dialogues/rine_camp.json:75` · 화자 리네 · **대화 끝**
+`data/dialogues/rine_camp.json:77` · 화자 리네 · **대화 끝**
 
 > 「알아. 아빠가 나 볼 때마다 숨 참아. 나 이제 안 멈추는데.」
 
 ### node food
 
-`data/dialogues/rine_camp.json:83` · 화자 리네 · **대화 끝**
+`data/dialogues/rine_camp.json:85` · 화자 리네 · **대화 끝**
 
 > 「[smile]스튜 먹었어. 두 그릇. 짠데 맛있어. 할머니가 더 준댔어.[/smile]」
 

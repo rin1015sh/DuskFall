@@ -118,7 +118,7 @@ flowchart TD
 
 조건: 깃발 `isern_told_maren`
 
-- 대화 [camp_isern_act1/maren](../04_Dialogue_Database/camp_isern_act1.md#node-maren) 「누구한테 쓰는 편지예요?」 → [`isern_told_maren`](../10_World_State_and_Flags/flags_ghij.md#isern_told_maren) · `data/dialogues/camp_isern_act1.json:146`
+- 대화 [camp_isern_act1/maren](../04_Dialogue_Database/camp_isern_act1.md#node-maren) 「누구한테 쓰는 편지예요?」 → [`isern_told_maren`](../10_World_State_and_Flags/flags_ghij.md#isern_told_maren) · `data/dialogues/camp_isern_act1.json:14`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
 ### pressed
@@ -129,7 +129,7 @@ flowchart TD
 
 조건: 깃발 `isern_pressed`
 
-- 대화 [camp_isern_act1/pressed](../04_Dialogue_Database/camp_isern_act1.md#node-pressed) 「베스페론 이름이 나왔을 때 펜을 떨어뜨렸죠. 그리고 이 필체, 당신 편지랑 같아요.」 (조건 `wreck_calc_found` 그리고 `isern_flinched`) → [`isern_pressed`](../10_World_State_and_Flags/flags_ghij.md#isern_pressed) · `data/dialogues/camp_isern_act1.json:110`
+- 대화 [camp_isern_act1/pressed](../04_Dialogue_Database/camp_isern_act1.md#node-pressed) 「베스페론 이름이 나왔을 때 펜을 떨어뜨렸죠. 그리고 이 필체, 당신 편지랑 같아요.」 (조건 `wreck_calc_found` 그리고 `isern_flinched`) → [`isern_pressed`](../10_World_State_and_Flags/flags_ghij.md#isern_pressed) · `data/dialogues/camp_isern_act1.json:12`
 - 시뮬레이션에서 켜짐: alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
 ### spared
@@ -140,7 +140,7 @@ flowchart TD
 
 조건: 깃발 `isern_spared_doubt`
 
-- 대화 [camp_isern_act1/spared](../04_Dialogue_Database/camp_isern_act1.md#node-spared) 「그럼 다른 I. M.이겠네요. 넘어가요.」 (조건 `wreck_calc_found`) → [`isern_spared_doubt`](../10_World_State_and_Flags/flags_ghij.md#isern_spared_doubt) · `data/dialogues/camp_isern_act1.json:124`
+- 대화 [camp_isern_act1/spared](../04_Dialogue_Database/camp_isern_act1.md#node-spared) 「그럼 다른 I. M.이겠네요. 넘어가요.」 (조건 `wreck_calc_found`) → [`isern_spared_doubt`](../10_World_State_and_Flags/flags_ghij.md#isern_spared_doubt) · `data/dialogues/camp_isern_act1.json:13`
 - 시뮬레이션에서 켜짐: alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
 ### restored
@@ -151,8 +151,8 @@ flowchart TD
 
 조건: 깃발 `isern_memory_restored`
 
-- 대화 [isern_letter/chose](../04_Dialogue_Database/isern_letter.md#node-chose) 「당신이 당신한테 쓴 편지예요. 당신이 정해요.」 (통찰(지혜) DC 15 성공) → [`isern_memory_restored`](../10_World_State_and_Flags/flags_ghij.md#isern_memory_restored) · `data/dialogues/isern_letter.json:83`
-- 대화 [isern_letter/restored](../04_Dialogue_Database/isern_letter.md#node-restored) 「봉인을 깨요. 알아야 고칠 수 있어요.」 → [`isern_memory_restored`](../10_World_State_and_Flags/flags_ghij.md#isern_memory_restored) · `data/dialogues/isern_letter.json:101`
+- 대화 [isern_letter/chose](../04_Dialogue_Database/isern_letter.md#node-chose) 「당신이 당신한테 쓴 편지예요. 당신이 정해요.」 (통찰(지혜) DC 15 성공) → [`isern_memory_restored`](../10_World_State_and_Flags/flags_ghij.md#isern_memory_restored) · `data/dialogues/isern_letter.json:91`
+- 대화 [isern_letter/restored](../04_Dialogue_Database/isern_letter.md#node-restored) 「봉인을 깨요. 알아야 고칠 수 있어요.」 → [`isern_memory_restored`](../10_World_State_and_Flags/flags_ghij.md#isern_memory_restored) · `data/dialogues/isern_letter.json:109`
 - 시뮬레이션에서 켜짐: fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
 ### burned
@@ -163,7 +163,7 @@ flowchart TD
 
 조건: 깃발 `isern_letter_burned`
 
-- 대화 [isern_letter/burned](../04_Dialogue_Database/isern_letter.md#node-burned) 「태워요. 지금의 당신으로 충분해요.」 → [`isern_letter_burned`](../10_World_State_and_Flags/flags_ghij.md#isern_letter_burned) · `data/dialogues/isern_letter.json:115`
+- 대화 [isern_letter/burned](../04_Dialogue_Database/isern_letter.md#node-burned) 「태워요. 지금의 당신으로 충분해요.」 → [`isern_letter_burned`](../10_World_State_and_Flags/flags_ghij.md#isern_letter_burned) · `data/dialogues/isern_letter.json:123`
 
 ### chose
 
@@ -173,7 +173,7 @@ flowchart TD
 
 조건: 깃발 `isern_chose_himself`
 
-- 대화 [isern_letter/chose](../04_Dialogue_Database/isern_letter.md#node-chose) 「당신이 당신한테 쓴 편지예요. 당신이 정해요.」 (통찰(지혜) DC 15 성공) → [`isern_chose_himself`](../10_World_State_and_Flags/flags_ghij.md#isern_chose_himself) · `data/dialogues/isern_letter.json:87`
+- 대화 [isern_letter/chose](../04_Dialogue_Database/isern_letter.md#node-chose) 「당신이 당신한테 쓴 편지예요. 당신이 정해요.」 (통찰(지혜) DC 15 성공) → [`isern_chose_himself`](../10_World_State_and_Flags/flags_ghij.md#isern_chose_himself) · `data/dialogues/isern_letter.json:95`
 - 시뮬레이션에서 켜짐: fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
 ### isern_left
@@ -184,7 +184,7 @@ flowchart TD
 
 조건: 깃발 `isern_left`
 
-- 대화 [camp_isern_act2/accuse](../04_Dialogue_Database/camp_isern_act2.md#node-accuse) 「당신도 공범이에요. 아침이 되면 모두에게 말하겠어요.」 (조건 `isern_memory_restored`) → [`isern_left`](../10_World_State_and_Flags/flags_ghij.md#isern_left) · `data/dialogues/camp_isern_act2.json:155`
+- 대화 [camp_isern_act2/accuse](../04_Dialogue_Database/camp_isern_act2.md#node-accuse) 「당신도 공범이에요. 아침이 되면 모두에게 말하겠어요.」 (조건 `isern_memory_restored`) → [`isern_left`](../10_World_State_and_Flags/flags_ghij.md#isern_left) · `data/dialogues/camp_isern_act2.json:15`
 - 시뮬레이션에서 켜짐: leave
 
 ### maren_met
@@ -206,7 +206,7 @@ flowchart TD
 
 조건: 깃발 `isern_holds_angle`
 
-- 대화 [isern_maren/reversed](../04_Dialogue_Database/isern_maren.md#node-reversed) 「계산을 뒤집어요, 이세른.」 (조건 [동행: isern] 그리고 `isern_memory_restored`) → [`isern_holds_angle`](../10_World_State_and_Flags/flags_ghij.md#isern_holds_angle) · `data/dialogues/isern_maren.json:169`
+- 대화 [isern_maren/reversed](../04_Dialogue_Database/isern_maren.md#node-reversed) 「계산을 뒤집어요, 이세른.」 (조건 [동행: isern] 그리고 `isern_memory_restored`) → [`isern_holds_angle`](../10_World_State_and_Flags/flags_ghij.md#isern_holds_angle) · `data/dialogues/isern_maren.json:181`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +1000(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: x_rite
 
@@ -218,8 +218,8 @@ flowchart TD
 
 조건: 깃발 `maren_freed`
 
-- 대화 [isern_maren/reversed](../04_Dialogue_Database/isern_maren.md#node-reversed) 「계산을 뒤집어요, 이세른.」 (조건 [동행: isern] 그리고 `isern_memory_restored`) → [`maren_freed`](../10_World_State_and_Flags/flags_klmn.md#maren_freed) · `data/dialogues/isern_maren.json:173`
-- 대화 [isern_maren/fled](../04_Dialogue_Database/isern_maren.md#node-fled) 「계산은 두고, 마렌을 데리고 가요.」 (조건 [동행: isern]) → [`maren_freed`](../10_World_State_and_Flags/flags_klmn.md#maren_freed) · `data/dialogues/isern_maren.json:215`
+- 대화 [isern_maren/reversed](../04_Dialogue_Database/isern_maren.md#node-reversed) 「계산을 뒤집어요, 이세른.」 (조건 [동행: isern] 그리고 `isern_memory_restored`) → [`maren_freed`](../10_World_State_and_Flags/flags_klmn.md#maren_freed) · `data/dialogues/isern_maren.json:185`
+- 대화 [isern_maren/fled](../04_Dialogue_Database/isern_maren.md#node-fled) 「계산은 두고, 마렌을 데리고 가요.」 (조건 [동행: isern]) → [`maren_freed`](../10_World_State_and_Flags/flags_klmn.md#maren_freed) · `data/dialogues/isern_maren.json:227`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +1000(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: leave, x_rite
 
@@ -231,7 +231,7 @@ flowchart TD
 
 조건: 깃발 `isern_reversed_calc`
 
-- 대화 [isern_maren/reversed](../04_Dialogue_Database/isern_maren.md#node-reversed) 「계산을 뒤집어요, 이세른.」 (조건 [동행: isern] 그리고 `isern_memory_restored`) → [`isern_reversed_calc`](../10_World_State_and_Flags/flags_ghij.md#isern_reversed_calc) · `data/dialogues/isern_maren.json:165`
+- 대화 [isern_maren/reversed](../04_Dialogue_Database/isern_maren.md#node-reversed) 「계산을 뒤집어요, 이세른.」 (조건 [동행: isern] 그리고 `isern_memory_restored`) → [`isern_reversed_calc`](../10_World_State_and_Flags/flags_ghij.md#isern_reversed_calc) · `data/dialogues/isern_maren.json:177`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +1000(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: x_rite
 
@@ -243,7 +243,7 @@ flowchart TD
 
 조건: 깃발 `isern_took_heir`
 
-- 대화 [isern_maren/heir](../04_Dialogue_Database/isern_maren.md#node-heir) 「왕의 제안을 받아들여요.」 (조건 [동행: isern]) → [`isern_took_heir`](../10_World_State_and_Flags/flags_ghij.md#isern_took_heir) · `data/dialogues/isern_maren.json:197`
+- 대화 [isern_maren/heir](../04_Dialogue_Database/isern_maren.md#node-heir) 「왕의 제안을 받아들여요.」 (조건 [동행: isern]) → [`isern_took_heir`](../10_World_State_and_Flags/flags_ghij.md#isern_took_heir) · `data/dialogues/isern_maren.json:209`
 - 시뮬레이션에서 켜짐: fight, king, seat, talk, x_erase, x_walk
 
 ### anchor
@@ -254,7 +254,7 @@ flowchart TD
 
 조건: 깃발 `isern_made_anchor`
 
-- 대화 [spare_anchor/isern](../04_Dialogue_Database/spare_anchor.md#node-isern) 「[이세른] 이세른. 저 자리를 맡아 줘요.」 (조건 [동행: isern]) → [`isern_made_anchor`](../10_World_State_and_Flags/flags_ghij.md#isern_made_anchor) · `data/dialogues/spare_anchor.json:87`
+- 대화 [spare_anchor/isern](../04_Dialogue_Database/spare_anchor.md#node-isern) 「[이세른] 이세른. 저 자리를 맡아 줘요.」 (조건 [동행: isern]) → [`isern_made_anchor`](../10_World_State_and_Flags/flags_ghij.md#isern_made_anchor) · `data/dialogues/spare_anchor.json:92`
 - 시뮬레이션에서 켜짐: x_rite, x_walk
 
 ### fled — 완료
@@ -265,7 +265,7 @@ flowchart TD
 
 조건: 깃발 `isern_fled_with_maren`
 
-- 대화 [isern_maren/fled](../04_Dialogue_Database/isern_maren.md#node-fled) 「계산은 두고, 마렌을 데리고 가요.」 (조건 [동행: isern]) → [`isern_fled_with_maren`](../10_World_State_and_Flags/flags_ghij.md#isern_fled_with_maren) · `data/dialogues/isern_maren.json:211`
+- 대화 [isern_maren/fled](../04_Dialogue_Database/isern_maren.md#node-fled) 「계산은 두고, 마렌을 데리고 가요.」 (조건 [동행: isern]) → [`isern_fled_with_maren`](../10_World_State_and_Flags/flags_ghij.md#isern_fled_with_maren) · `data/dialogues/isern_maren.json:223`
 - 시뮬레이션에서 켜짐: leave
 
 ### end_isern_made_anchor — 완료
@@ -276,7 +276,7 @@ flowchart TD
 
 조건: 깃발 `isern_made_anchor`
 
-- 대화 [spare_anchor/isern](../04_Dialogue_Database/spare_anchor.md#node-isern) 「[이세른] 이세른. 저 자리를 맡아 줘요.」 (조건 [동행: isern]) → [`isern_made_anchor`](../10_World_State_and_Flags/flags_ghij.md#isern_made_anchor) · `data/dialogues/spare_anchor.json:87`
+- 대화 [spare_anchor/isern](../04_Dialogue_Database/spare_anchor.md#node-isern) 「[이세른] 이세른. 저 자리를 맡아 줘요.」 (조건 [동행: isern]) → [`isern_made_anchor`](../10_World_State_and_Flags/flags_ghij.md#isern_made_anchor) · `data/dialogues/spare_anchor.json:92`
 - 시뮬레이션에서 켜짐: x_rite, x_walk
 
 ### end_isern_left — 완료
@@ -287,7 +287,7 @@ flowchart TD
 
 조건: 깃발 `isern_left`
 
-- 대화 [camp_isern_act2/accuse](../04_Dialogue_Database/camp_isern_act2.md#node-accuse) 「당신도 공범이에요. 아침이 되면 모두에게 말하겠어요.」 (조건 `isern_memory_restored`) → [`isern_left`](../10_World_State_and_Flags/flags_ghij.md#isern_left) · `data/dialogues/camp_isern_act2.json:155`
+- 대화 [camp_isern_act2/accuse](../04_Dialogue_Database/camp_isern_act2.md#node-accuse) 「당신도 공범이에요. 아침이 되면 모두에게 말하겠어요.」 (조건 `isern_memory_restored`) → [`isern_left`](../10_World_State_and_Flags/flags_ghij.md#isern_left) · `data/dialogues/camp_isern_act2.json:15`
 - 시뮬레이션에서 켜짐: leave
 
 ## 닫히는 조건
@@ -311,9 +311,24 @@ flowchart TD
 
 **`isern_memory_restored`** (단계 restored)
 
+- 대화 [bond_isern_1/greet](../04_Dialogue_Database/bond_isern_1.md#node-greet) — 조건부 대사
+- 대화 [bond_isern_1/ask](../04_Dialogue_Database/bond_isern_1.md#node-ask) — 조건부 대사
+- 대화 [bond_isern_1/spark](../04_Dialogue_Database/bond_isern_1.md#node-spark) — 조건부 대사
+- 대화 [bond_isern_1/pal](../04_Dialogue_Database/bond_isern_1.md#node-pal) — 조건부 대사
+- 대화 [bond_isern_2/heart](../04_Dialogue_Database/bond_isern_2.md#node-heart) — 조건부 대사
+- 대화 [bond_isern_2/yes](../04_Dialogue_Database/bond_isern_2.md#node-yes) — 조건부 대사
+- 대화 [bond_isern_2/no](../04_Dialogue_Database/bond_isern_2.md#node-no) — 조건부 대사
+- 대화 [bond_isern_2/taken](../04_Dialogue_Database/bond_isern_2.md#node-taken) — 조건부 대사
+- 대화 [bond_isern_3](../04_Dialogue_Database/bond_isern_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_isern_3](../04_Dialogue_Database/bond_isern_3.md) — 캠프 대화 조건
+- 대화 [bond_isern_3/greet](../04_Dialogue_Database/bond_isern_3.md#node-greet) — 조건부 대사
+- 대화 [bond_isern_3/pal](../04_Dialogue_Database/bond_isern_3.md#node-pal) — 조건부 대사
+- 대화 [bond_isern_3/love](../04_Dialogue_Database/bond_isern_3.md#node-love) — 조건부 대사
+- 대화 [bond_isern_3/good](../04_Dialogue_Database/bond_isern_3.md#node-good) — 조건부 대사
+- 대화 [bond_isern_3/over](../04_Dialogue_Database/bond_isern_3.md#node-over) — 조건부 대사
 - 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 7 — 선택지 조건
-- 대화 [camp_isern_act2/greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) 선택지 1 — 선택지 조건
-- 대화 [camp_isern_act2/greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) 선택지 4 — 선택지 조건
+- 대화 [camp_isern_act2/greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) 선택지 2 — 선택지 조건
+- 대화 [camp_isern_act2/greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) 선택지 5 — 선택지 조건
 - 대화 [camp_isern_act2/student](../04_Dialogue_Database/camp_isern_act2.md#node-student) — 조건부 대사
 - 대화 [camp_isern_act2/daily](../04_Dialogue_Database/camp_isern_act2.md#node-daily) — 조건부 대사
 - 대화 [camp_isern_act3/maren](../04_Dialogue_Database/camp_isern_act3.md#node-maren) — 조건부 대사
@@ -336,16 +351,13 @@ flowchart TD
 - [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `obs_board_c` — 장치 사용 조건
 - [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `obs_board_d` — 장치 사용 조건
 - [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `obs_board_e` — 장치 사용 조건
-- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 오스렐의 계산 `osrel_calc` — 살펴보기 조건(꺼져 있어야 함)
-- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 오스렐의 계산 `osrel_calc_isern` — 살펴보기 조건
-- 퀘스트 [일곱 닻](../05_Quest_Database/mq_seven_anchors.md) — 퀘스트 시작
-- 퀘스트 [일곱 닻](../05_Quest_Database/mq_seven_anchors.md) — 퀘스트 단계 maren
-- 동료끼리의 말 `banter_i_knew` — 동료끼리의 말
-- 동료끼리의 말 `banter_no_proof` — 동료끼리의 말(꺼져 있어야 함)
+- 그 밖에 6곳 — [`isern_memory_restored`](../10_World_State_and_Flags/flags_ghij.md#isern_memory_restored)
 
 **`isern_letter_burned`** (단계 burned)
 
-- 대화 [camp_isern_act2/greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) 선택지 2 — 선택지 조건
+- 대화 [bond_isern_3](../04_Dialogue_Database/bond_isern_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_isern_3](../04_Dialogue_Database/bond_isern_3.md) — 캠프 대화 조건
+- 대화 [camp_isern_act2/greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) 선택지 3 — 선택지 조건
 - 대화 [isern_letter](../04_Dialogue_Database/isern_letter.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 대화 [isern_maren/isern](../04_Dialogue_Database/isern_maren.md#node-isern) 선택지 2 — 선택지 조건
 
@@ -353,12 +365,14 @@ flowchart TD
 
 - 대화 [isern_maren/greet](../04_Dialogue_Database/isern_maren.md#node-greet) 선택지 2 — 선택지 조건
 - 대화 [isern_maren/greet](../04_Dialogue_Database/isern_maren.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 에필로그 `love_isern` — 에필로그 묶음 love_isern(꺼져 있어야 함)
 
 **`isern_holds_angle`** (단계 holds)
 
 - 에필로그 `isern/isern_3` — 에필로그 장면
 - 에필로그 `isern/isern_4` — 에필로그 장면
 - 에필로그 `isern/isern_5` — 에필로그 장면
+- 에필로그 `love_isern` — 에필로그 묶음 love_isern(꺼져 있어야 함)
 
 **`maren_freed`** (단계 maren_freed)
 
@@ -375,26 +389,31 @@ flowchart TD
 - 대화 [isern_maren](../04_Dialogue_Database/isern_maren.md) — 시작 노드 갈림(after_heir)
 - 에필로그 `isern/isern_6` — 에필로그 장면
 - 에필로그 `isern/isern_7` — 에필로그 장면
+- 에필로그 `love_isern` — 에필로그 묶음 love_isern(꺼져 있어야 함)
 
 **`isern_made_anchor`** (단계 anchor)
 
 - 에필로그 `isern/isern_1` — 에필로그 장면
 - 에필로그 `isern/isern_2` — 에필로그 장면
+- 에필로그 `love_isern` — 에필로그 묶음 love_isern(꺼져 있어야 함)
 
 **`isern_fled_with_maren`** (단계 fled)
 
 - 대화 [isern_maren](../04_Dialogue_Database/isern_maren.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 에필로그 `isern/isern_8` — 에필로그 장면
+- 에필로그 `love_isern` — 에필로그 묶음 love_isern(꺼져 있어야 함)
 
 **`isern_made_anchor`** (단계 end_isern_made_anchor)
 
 - 에필로그 `isern/isern_1` — 에필로그 장면
 - 에필로그 `isern/isern_2` — 에필로그 장면
+- 에필로그 `love_isern` — 에필로그 묶음 love_isern(꺼져 있어야 함)
 
 **`isern_left`** (단계 end_isern_left)
 
 - 대화 [isern_maren/greet](../04_Dialogue_Database/isern_maren.md#node-greet) 선택지 2 — 선택지 조건
 - 대화 [isern_maren/greet](../04_Dialogue_Database/isern_maren.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 에필로그 `love_isern` — 에필로그 묶음 love_isern(꺼져 있어야 함)
 
 ## 다른 퀘스트와의 관계
 

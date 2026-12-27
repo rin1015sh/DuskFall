@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [통행소 산적](../03_NPC_Database/ashbrook_vale__toll_boss.md)에게 말 걸기(칸 73,72) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:91` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [통행소 산적](../03_NPC_Database/ashbrook_vale__toll_boss.md)에게 말 걸기(칸 73,72) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:722` |
 
 ## 시작 노드
 
@@ -76,7 +76,7 @@ flowchart TD
 
 자동 판정(숨은 굴림) 통찰 DC 12 성공 → 태그 [`fears_captain`](../10_World_State_and_Flags/flags_def.md#fears_captain), 덧붙는 글:
 
-> 산적은 말을 한마디 할 때마다 북쪽 언덕 위의 탑을 힐끔거립니다. 그러고 나면 목소리가 조금씩 더 커집니다. 저 위에 있는 누군가가 들을까 봐 신경이 쓰이는 모양입니다.
+> 산적은 말을 한마디 할 때마다 북쪽 언덕 위의 탑을 힐끔거립니다. 그러고 나면 목소리가 조금씩 더 커집니다.
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|

@@ -20,9 +20,9 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 북문 앞마당 | 38,19 | `gate_guard_0` | 중립 | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_uprising`) 그리고 꺼짐(`lm_sand_burned`) | [lm_guard](../04_Dialogue_Database/lm_guard.md) | `data/maps/lent_market.json:180` |
-| [하루장터](../02_World_and_Maps/lent_market.md) | 북문 앞마당 | 47,19 | `gate_guard_1` | 중립 | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_uprising`) 그리고 꺼짐(`lm_sand_burned`) | [lm_guard](../04_Dialogue_Database/lm_guard.md) | `data/maps/lent_market.json:190` |
-| [하루장터](../02_World_and_Maps/lent_market.md) | (이름 없는 구역 `hall_terrace`) | 56,34 | `gate_guard_2` | 중립 | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_uprising`) 그리고 꺼짐(`lm_sand_burned`) | [lm_guard](../04_Dialogue_Database/lm_guard.md) | `data/maps/lent_market.json:200` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 북문 앞마당 | 38,19 | `gate_guard_0` | 중립 | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_uprising`) 그리고 꺼짐(`lm_sand_burned`) | [lm_guard](../04_Dialogue_Database/lm_guard.md) | `data/maps/lent_market.json:426` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 북문 앞마당 | 47,19 | `gate_guard_1` | 중립 | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_uprising`) 그리고 꺼짐(`lm_sand_burned`) | [lm_guard](../04_Dialogue_Database/lm_guard.md) | `data/maps/lent_market.json:436` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | (이름 없는 구역 `hall_terrace`) | 56,34 | `gate_guard_2` | 중립 | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_uprising`) 그리고 꺼짐(`lm_sand_burned`) | [lm_guard](../04_Dialogue_Database/lm_guard.md) | `data/maps/lent_market.json:446` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_archer.webp`
 

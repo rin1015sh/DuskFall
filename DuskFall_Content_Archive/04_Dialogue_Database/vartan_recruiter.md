@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [감독관 브렉](../03_NPC_Database/ashbrook_vale__brek.md)에게 말 걸기(칸 44,88) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:100` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [감독관 브렉](../03_NPC_Database/ashbrook_vale__brek.md)에게 말 걸기(칸 44,88) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:731` |
 
 ## 시작 노드
 
@@ -66,7 +66,7 @@ flowchart TD
 
 `data/dialogues/vartan_recruiter.json:15` · 화자 감독관 브렉
 
-> 「움푹 땅에 고블린 한 무리가 있다 들었소. 데려오면 머릿수대로 쳐 주겠소. 사슬은 우리 쪽에서 준비하고.」 브렉은 무슨 말을 더 하려다가 그만둡니다. 당신이 묻지 않은 이야기인 모양입니다. 「…밥은 진짜로 나오오.」
+> 「움푹 땅에 고블린 한 무리가 있다 들었소. 데려오면 머릿수대로 쳐 주겠소. 사슬은 우리 쪽에서 준비하고.」 브렉은 무슨 말을 더 하려다가 그만둡니다. 「…밥은 진짜로 나오오.」
 
 도착 효과: 깃발 켬: [`vartan_recruiter_met`](../10_World_State_and_Flags/flags_stuv.md#vartan_recruiter_met)
 

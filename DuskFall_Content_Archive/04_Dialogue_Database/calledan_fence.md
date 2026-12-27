@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [루카](../03_NPC_Database/fence_ruka.md)에게 말 걸기(칸 51,72) | 조건 없음(항상) | `data/maps/calledan.json:1494` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [루카](../03_NPC_Database/fence_ruka.md)에게 말 걸기(칸 51,72) | 조건 없음(항상) | `data/maps/calledan.json:3801` |
 
 ## 시작 노드
 
@@ -68,12 +68,12 @@ flowchart TD
 | 1 | 물건 좀 볼게요. | — | → [shop](#node-shop) | 구현 완료 — 엔진 실행 | `20` |
 | 2 | (티스 쪽을 눈짓한다) 둘이 아는 사이예요? | [동행: tis] | → [tis](#node-tis) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `27` |
 | 3 | 어디서 났는지 안 물어봐 줬으면 하는 물건이 있는데요. | — | → [hot](#node-hot) | 구현 완료 — 엔진 실행 | `37` |
-| 4 | 가게도 아닌데 여기 얼마나 서 있었어요? | — | → [long](#node-long) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, leave, seat, solo, x_rite, x_walk) · 엔진 실행 | `44` |
-| 5 | 나도 당신 못 봤어요. 갈게요. | — | → [bye](#node-bye) | 구현 완료 — 엔진 실행 | `51` |
+| 4 | 가게도 아닌데 여기 얼마나 서 있었어요? | — | → [long](#node-long) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, leave, seat, solo, x_rite, x_walk) · 엔진 실행 | `45` |
+| 5 | 나도 당신 못 봤어요. 갈게요. | — | → [bye](#node-bye) | 구현 완료 — 엔진 실행 | `52` |
 
 ### node shop
 
-`data/dialogues/calledan_fence.json:60` · 화자 이름 없는 가게의 루카 · **대화 끝**
+`data/dialogues/calledan_fence.json:62` · 화자 이름 없는 가게의 루카 · **대화 끝**
 
 > 「보기만 하는 건 공짜예요. 만지면 만진 거고요.」
 
@@ -81,17 +81,17 @@ flowchart TD
 
 ### node tis
 
-`data/dialogues/calledan_fence.json:74` · 화자 이름 없는 가게의 루카
+`data/dialogues/calledan_fence.json:76` · 화자 이름 없는 가게의 루카
 
 > 사과를 깎던 칼이 멈추고, 여태 이어지던 껍질이 툭 끊어집니다. 「[surprise]아. 저 사람 살아 있었네. 제 첫 손님이에요. 가짜 금반지를 진짜 값에 사 줬어요. 다음 날 진짜 금반지를 가짜 값에 팔아먹고 갔고. 어느 쪽이 손해인지 아직도 계산 중이에요. 다섯 해째.[/surprise]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 티스는 뭐래요? | — | → [tis2](#node-tis2) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `81` |
+| 1 | 티스는 뭐래요? | — | → [tis2](#node-tis2) | 구현 완료 — 줄거리 시뮬레이션(alt, black, talk, x_erase) · 엔진 실행 | `83` |
 
 ### node tis2
 
-`data/dialogues/calledan_fence.json:90` · 화자 이름 없는 가게의 루카 · **대화 끝**
+`data/dialogues/calledan_fence.json:92` · 화자 이름 없는 가게의 루카 · **대화 끝**
 
 > 「'첫 손님 할인'이었대요. 할인은 제가 해 주는 건데. 뒤쪽 물건도 보여 드릴게요. 저 사람 앞에서 아닌 척하면 저만 우스워지니까.」 루카가 혀를 차면서 발치의 상자를 끌어냅니다.
 
@@ -99,7 +99,7 @@ flowchart TD
 
 ### node hot
 
-`data/dialogues/calledan_fence.json:109` · 화자 이름 없는 가게의 루카 · **대화 끝**
+`data/dialogues/calledan_fence.json:111` · 화자 이름 없는 가게의 루카 · **대화 끝**
 
 > 「곤란한 물건은 없어요. 곤란한 주인이 있을 뿐이지. 반값이에요. 나머지 반은 제가 못 본 값이고요.」
 
@@ -107,28 +107,28 @@ flowchart TD
 
 ### node long
 
-`data/dialogues/calledan_fence.json:123` · 화자 이름 없는 가게의 루카
+`data/dialogues/calledan_fence.json:125` · 화자 이름 없는 가게의 루카
 
 > 「해가 저기 걸린 날부터요. 여기 골목은 하루 종일 그늘이에요. 십오 년 동안 한 번도 자리를 안 옮겼어요. 그늘이 안 옮기니까.」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 해가 다시 움직이면요? | — | → [moves](#node-moves) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, leave, seat, solo, x_rite, x_walk) · 엔진 실행 | `130` |
+| 1 | 해가 다시 움직이면요? | — | → [moves](#node-moves) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, leave, seat, solo, x_rite, x_walk) · 엔진 실행 | `132` |
 
 ### node moves
 
-`data/dialogues/calledan_fence.json:139` · 화자 이름 없는 가게의 루카
+`data/dialogues/calledan_fence.json:141` · 화자 이름 없는 가게의 루카
 
 > 루카가 사과를 반으로 갈라 한쪽을 당신에게 내밉니다. 「그럼 이사해야죠. 생각만 해도 귀찮네.」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (사과를 받는다) 이사 가기 전에 물건 좀 볼게요. | — | → [shop](#node-shop) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, leave, seat, solo, x_rite, x_walk) · 엔진 실행 | `146` |
-| 2 | 이사 가면 어디로 갔는지 써 붙여 놔요. 또 올게요. | — | → [bye](#node-bye) | 구현 완료 — 엔진 실행 | `153` |
+| 1 | (사과를 받는다) 이사 가기 전에 물건 좀 볼게요. | — | → [shop](#node-shop) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, king, leave, seat, solo, x_rite, x_walk) · 엔진 실행 | `148` |
+| 2 | 이사 가면 어디로 갔는지 써 붙여 놔요. 또 올게요. | — | → [bye](#node-bye) | 구현 완료 — 엔진 실행 | `155` |
 
 ### node bye
 
-`data/dialogues/calledan_fence.json:162` · 화자 이름 없는 가게의 루카 · **대화 끝**
+`data/dialogues/calledan_fence.json:164` · 화자 이름 없는 가게의 루카 · **대화 끝**
 
 > 「누가요? 여기 아무도 안 왔는데.」
 

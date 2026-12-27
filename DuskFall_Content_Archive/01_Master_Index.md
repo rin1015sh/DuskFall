@@ -1,50 +1,57 @@
 # 전체 색인
 
-게임 커밋 `3e4cc16`의 데이터다.
+게임 커밋 `974825d3`의 데이터다.
 
 ## 콘텐츠 수와 상태
 
 | 종류 | 전체 | 구현 완료 | 부분 구현 | 미구현 | 사용되지 않음 | 확인 필요 |
 |---|---|---|---|---|---|---|
-| [맵](02_World_and_Maps/README.md) | 26 | 20 | — | — | 6 | — |
-| [인물](03_NPC_Database/README.md) | 191 | 188 | 2 | — | 1 | — |
-| [대화](04_Dialogue_Database/README.md) | 226 | 223 | 3 | — | — | — |
-| [퀘스트](05_Quest_Database/README.md) | 48 | 48 | — | — | — | — |
-| [이벤트](06_Event_Database/README.md) | 1014 | 1002 | — | — | 12 | — |
-| [아이템](07_Item_and_Equipment_Database/README.md) | 1016 | 630 | — | — | 386 | — |
-| [몬스터](08_Combat_and_Character_Database/monsters.md) | 123 | 94 | — | — | 29 | — |
+| [맵](02_World_and_Maps/README.md) | 33 | 27 | — | — | 6 | — |
+| [인물](03_NPC_Database/README.md) | 357 | 334 | 18 | — | 1 | 4 |
+| [대화](04_Dialogue_Database/README.md) | 472 | 446 | 26 | — | — | — |
+| [퀘스트](05_Quest_Database/README.md) | 69 | 69 | — | — | — | — |
+| [이벤트](06_Event_Database/README.md) | 1423 | 1411 | — | — | 12 | — |
+| [아이템](07_Item_and_Equipment_Database/README.md) | 1045 | 846 | — | — | 199 | — |
+| [몬스터](08_Combat_and_Character_Database/monsters.md) | 134 | 123 | — | — | 11 | — |
 | [주문](08_Combat_and_Character_Database/README.md) | 309 | 190 | — | — | 119 | — |
 | [클래스 기능](08_Combat_and_Character_Database/README.md) | 375 | 367 | — | 8 | — | — |
 
-대화는 노드 1,645개, 선택지 2,340개다. 고를 말이 둘 이상인 갈림길은 515곳, 조건이 붙은 선택지는 583개, 판정이 붙은 선택지는 201개다.
+대화는 노드 3,154개, 선택지 4,323개다. 고를 말이 둘 이상인 갈림길은 1132곳, 조건이 붙은 선택지는 1018개, 판정이 붙은 선택지는 281개다.
 
-퀘스트는 단계 433개이고, 그 가운데 끝나는 단계(완료·실패)가 153개다.
+퀘스트는 단계 577개이고, 그 가운데 끝나는 단계(완료·실패)가 199개다.
 
-깃발은 1,137개다. 켜는 곳과 읽는 곳이 모두 있는 것 966개, 켜지지만 읽는 곳이 없는 것 169개, 읽지만 켜는 곳이 없는 것 0개, 개발용 2개다.
+깃발은 1,673개다. 켜는 곳과 읽는 곳이 모두 있는 것 1351개, 켜지지만 읽는 곳이 없는 것 268개, 읽지만 켜는 곳이 없는 것 52개, 개발용 2개다.
 
 ## 맵
 
 | 막 | 맵 | 인물 | 적 | 살펴보기 | 장치·물체 | 대화 | 상태 |
 |---|---|---|---|---|---|---|---|
-| 1막 | [잿개울 골짜기](02_World_and_Maps/ashbrook_vale.md) | 9 | 21 | 22 | 33 | 16 | 구현 완료 |
-| 1막 | [언덕길](02_World_and_Maps/ember_road.md) | 3 | 13 | 13 | 18 | 5 | 구현 완료 |
-| 1막 | [초소 지하 감방](02_World_and_Maps/tithe_cells.md) | 3 | 6 | 3 | 19 | 3 | 구현 완료 |
-| 1막 | [바르탄 영지](02_World_and_Maps/vartan_march.md) | 46 | 3 | 19 | 31 | 14 | 구현 완료 |
-| 2막 | [호박 평원](02_World_and_Maps/amber_fields.md) | 41 | 35 | 29 | 37 | 13 | 구현 완료 |
+| 1막 | [잿개울 골짜기](02_World_and_Maps/ashbrook_vale.md) | 20 | 21 | 26 | 34 | 26 | 구현 완료 |
+| 1막 | [언덕길](02_World_and_Maps/ember_road.md) | 4 | 13 | 16 | 19 | 6 | 구현 완료 |
+| 1막 | [초소 지하 감방](02_World_and_Maps/tithe_cells.md) | 8 | 8 | 4 | 21 | 6 | 구현 완료 |
+| 1막 | [바르탄 영지](02_World_and_Maps/vartan_march.md) | 51 | 3 | 19 | 35 | 47 | 구현 완료 |
+| 2막 | [호박 평원](02_World_and_Maps/amber_fields.md) | 46 | 35 | 33 | 40 | 36 | 구현 완료 |
 | 2막 | [호박 정원](02_World_and_Maps/amber_garden.md) | 0 | 6 | 16 | 2 | 1 | 구현 완료 |
-| 2막 | [저녁의 집 본원](02_World_and_Maps/house_of_evening.md) | 27 | 0 | 14 | 19 | 8 | 구현 완료 |
+| 2막 | [고갯길](02_World_and_Maps/high_pass.md) | 1 | 2 | 3 | 2 | 1 | 구현 완료 |
+| 2막 | [저녁의 집 본원](02_World_and_Maps/house_of_evening.md) | 27 | 0 | 14 | 19 | 26 | 구현 완료 |
 | 2막 | [옛 천문관](02_World_and_Maps/old_observatory.md) | 0 | 7 | 9 | 12 | 3 | 구현 완료 |
-| 2막 | [올루네 사원](02_World_and_Maps/olune_sanctum.md) | 1 | 10 | 8 | 8 | 3 | 구현 완료 |
-| 2막 | [일곱째 관문](02_World_and_Maps/seventh_gate.md) | 6 | 9 | 15 | 13 | 7 | 구현 완료 |
-| 3막 | [왕도 칼레단](02_World_and_Maps/calledan.md) | 49 | 33 | 25 | 37 | 27 | 구현 완료 |
-| 3막 | [해시계탑](02_World_and_Maps/gnomon.md) | 6 | 10 | 15 | 13 | 9 | 구현 완료 |
+| 2막 | [올루네 사원](02_World_and_Maps/olune_sanctum.md) | 1 | 10 | 8 | 8 | 4 | 구현 완료 |
+| 2막 | [일곱째 관문](02_World_and_Maps/seventh_gate.md) | 6 | 9 | 22 | 13 | 8 | 구현 완료 |
+| 3막 | [왕도 칼레단](02_World_and_Maps/calledan.md) | 67 | 33 | 50 | 59 | 59 | 구현 완료 |
+| 3막 | [해시계탑](02_World_and_Maps/gnomon.md) | 6 | 10 | 15 | 13 | 12 | 구현 완료 |
 | 공용 | [캠프](02_World_and_Maps/camp.md) | 5 | 0 | 0 | 0 | 5 | 구현 완료 |
-| 곁가지 지역 | [종골](02_World_and_Maps/drowned_bells.md) | 12 | 12 | 9 | 20 | 11 | 구현 완료 |
+| 곁가지 지역 | [숯굽는 숲](02_World_and_Maps/charcoal_wood.md) | 15 | 3 | 7 | 13 | 14 | 구현 완료 |
+| 곁가지 지역 | [종골](02_World_and_Maps/drowned_bells.md) | 15 | 12 | 22 | 31 | 14 | 구현 완료 |
+| 곁가지 지역 | [얼어붙은 여울](02_World_and_Maps/frozen_ford.md) | 9 | 4 | 7 | 7 | 12 | 구현 완료 |
+| 곁가지 지역 | [거인의 돌계단](02_World_and_Maps/giant_stair.md) | 7 | 3 | 5 | 4 | 5 | 구현 완료 |
 | 곁가지 지역 | [회색귀 옛 굴](02_World_and_Maps/greyear_warren.md) | 4 | 14 | 6 | 18 | 5 | 구현 완료 |
-| 곁가지 지역 | [하루장터](02_World_and_Maps/lent_market.md) | 27 | 28 | 8 | 31 | 23 | 구현 완료 |
+| 곁가지 지역 | [하루장터](02_World_and_Maps/lent_market.md) | 53 | 28 | 14 | 37 | 56 | 구현 완료 |
 | 곁가지 지역 | [빛 없는 옥](02_World_and_Maps/lightless_gaol.md) | 27 | 16 | 9 | 52 | 15 | 구현 완료 |
-| 곁가지 지역 | [한낮 수도원](02_World_and_Maps/noonhold.md) | 26 | 9 | 12 | 28 | 12 | 구현 완료 |
-| 곁가지 지역 | [별배 무덤](02_World_and_Maps/starwreck.md) | 4 | 13 | 9 | 15 | 6 | 구현 완료 |
+| 곁가지 지역 | [기억의 투기장](02_World_and_Maps/memory_arena.md) | 1 | 9 | 2 | 1 | 1 | 구현 완료 |
+| 곁가지 지역 | [이름의 서고](02_World_and_Maps/name_library.md) | 6 | 3 | 6 | 9 | 9 | 구현 완료 |
+| 곁가지 지역 | [한낮 수도원](02_World_and_Maps/noonhold.md) | 26 | 9 | 12 | 28 | 15 | 구현 완료 |
+| 곁가지 지역 | [별배 무덤](02_World_and_Maps/starwreck.md) | 5 | 13 | 9 | 20 | 7 | 구현 완료 |
+| 곁가지 지역 | [해 없는 시험](02_World_and_Maps/sunless_trial.md) | 1 | 0 | 4 | 13 | 2 | 구현 완료 |
 | 곁가지 지역 | [바르탄, 먹힌 뒤](02_World_and_Maps/vartan_swallowed.md) | 1 | 10 | 13 | 13 | 2 | 구현 완료 |
 | 개발·시범(본편과 이어지지 않음) | [숲 여울](02_World_and_Maps/forest_ford.md) | 0 | 4 | 0 | 0 | 0 | 사용되지 않음 |
 | 개발·시범(본편과 이어지지 않음) | [바위 언덕길](02_World_and_Maps/hill_path.md) | 0 | 5 | 1 | 3 | 0 | 사용되지 않음 |
@@ -57,7 +64,7 @@
 
 | 갈래 | 퀘스트 | 단계 | 끝나는 길 | 상태 |
 |---|---|---|---|---|
-| 메인 퀘스트 | [밀가루 열일곱 자루](05_Quest_Database/mq_cells.md) | 5 | 1 | 구현 완료 |
+| 메인 퀘스트 | [밀가루 열일곱 자루](05_Quest_Database/mq_cells.md) | 7 | 1 | 구현 완료 |
 | 메인 퀘스트 | [반해 낙인](05_Quest_Database/mq_halfsun.md) | 24 | 6 | 구현 완료 |
 | 메인 퀘스트 | [잿개울의 치유사](05_Quest_Database/mq_healer.md) | 3 | 2 | 구현 완료 |
 | 메인 퀘스트 | [정원의 노인](05_Quest_Database/mq_dream_garden.md) | 14 | 3 | 구현 완료 |
@@ -89,17 +96,38 @@
 | 동료 퀘스트 | [놓은 손](05_Quest_Database/cq_sayra.md) | 18 | 5 | 구현 완료 |
 | 동료 퀘스트 | [입장료](05_Quest_Database/cq_orso.md) | 12 | 4 | 구현 완료 |
 | 지역·곁가지 퀘스트 | [등을 켜 둔 집](05_Quest_Database/sq_swallowed_vartan.md) | 5 | 1 | 구현 완료 |
+| 지역·곁가지 퀘스트 | [집이 어느 쪽이야](05_Quest_Database/sq_red_door.md) | 10 | 4 | 구현 완료 |
+| 지역·곁가지 퀘스트 | [왼짝 장화](05_Quest_Database/sq_left_boot.md) | 8 | 2 | 구현 완료 |
+| 지역·곁가지 퀘스트 | [열어 보지 마시오](05_Quest_Database/sq_do_not_open.md) | 7 | 2 | 구현 완료 |
+| 지역·곁가지 퀘스트 | [받지 못한 품삯](05_Quest_Database/sq_wages.md) | 3 | 1 | 구현 완료 |
+| 지역·곁가지 퀘스트 | [마지막 손님](05_Quest_Database/sq_last_cup.md) | 7 | 1 | 구현 완료 |
+| 지역·곁가지 퀘스트 | [해 없는 시험](05_Quest_Database/sq_sunless_trial.md) | 8 | 1 | 구현 완료 |
+| 지역·곁가지 퀘스트 | [할머니의 간장독](05_Quest_Database/sq_soy_crock.md) | 3 | 1 | 구현 완료 |
+| 지역·곁가지 퀘스트 | [우는 우물](05_Quest_Database/sq_weeping_well.md) | 6 | 1 | 구현 완료 |
+| 지역·곁가지 퀘스트 | [고양이 회의](05_Quest_Database/sq_cat_council.md) | 4 | 1 | 구현 완료 |
+| 지역·곁가지 퀘스트 | [별 줍는 사람](05_Quest_Database/sq_star_picker.md) | 2 | 1 | 구현 완료 |
+| 지역·곁가지 퀘스트 | [조용한 종](05_Quest_Database/sq_quiet_bells.md) | 4 | 1 | 구현 완료 |
+| 지역·곁가지 퀘스트 | [검은손의 겨울](05_Quest_Database/sq_charcoal.md) | 11 | 4 | 구현 완료 |
 | 지역·곁가지 퀘스트 | [물 밑의 종](05_Quest_Database/sq_bell_below.md) | 11 | 3 | 구현 완료 |
 | 지역·곁가지 퀘스트 | [수문을 닫은 손](05_Quest_Database/sq_who_closed.md) | 8 | 4 | 구현 완료 |
 | 지역·곁가지 퀘스트 | [건져 올린 몫](05_Quest_Database/sq_salvage.md) | 7 | 4 | 구현 완료 |
+| 지역·곁가지 퀘스트 | [겨울의 한 시각](05_Quest_Database/sq_frozen_hour.md) | 10 | 3 | 구현 완료 |
+| 지역·곁가지 퀘스트 | [마흔한 번째 아이](05_Quest_Database/sq_forty_one.md) | 5 | 2 | 구현 완료 |
+| 지역·곁가지 퀘스트 | [마지막 단](05_Quest_Database/sq_last_step.md) | 10 | 4 | 구현 완료 |
+| 지역·곁가지 퀘스트 | [다수결](05_Quest_Database/sq_three_mouths.md) | 4 | 2 | 구현 완료 |
 | 지역·곁가지 퀘스트 | [회색귀의 옛 굴](05_Quest_Database/sq_greyear_warren.md) | 9 | 3 | 구현 완료 |
 | 지역·곁가지 퀘스트 | [어미버섯](05_Quest_Database/sq_mother_cap.md) | 8 | 4 | 구현 완료 |
+| 지역·곁가지 퀘스트 | [늦은 편지](05_Quest_Database/sq_late_mail.md) | 5 | 3 | 구현 완료 |
 | 지역·곁가지 퀘스트 | [빌린 하루](05_Quest_Database/sq_borrowed_day.md) | 11 | 7 | 구현 완료 |
 | 지역·곁가지 퀘스트 | [시간 금고](05_Quest_Database/sq_vault.md) | 9 | 4 | 구현 완료 |
 | 지역·곁가지 퀘스트 | [모래의 출처](05_Quest_Database/sq_sand_source.md) | 9 | 3 | 구현 완료 |
+| 지역·곁가지 퀘스트 | [팔아 버린 하루](05_Quest_Database/sq_sold_day.md) | 9 | 3 | 구현 완료 |
 | 지역·곁가지 퀘스트 | [등불 없는 탈출](05_Quest_Database/sq_gaolbreak.md) | 11 | 5 | 구현 완료 |
 | 지역·곁가지 퀘스트 | [왕을 재판한 사람](05_Quest_Database/sq_judge.md) | 7 | 3 | 구현 완료 |
 | 지역·곁가지 퀘스트 | [마지막 형](05_Quest_Database/sq_last_sentence.md) | 8 | 5 | 구현 완료 |
+| 지역·곁가지 퀘스트 | [왕이 이긴 싸움들](05_Quest_Database/sq_kings_victories.md) | 12 | 2 | 구현 완료 |
+| 지역·곁가지 퀘스트 | [이름 대부계](05_Quest_Database/sq_name_loans.md) | 10 | 5 | 구현 완료 |
+| 지역·곁가지 퀘스트 | [빈 이름표](05_Quest_Database/sq_two_blanks.md) | 4 | 2 | 구현 완료 |
 | 지역·곁가지 퀘스트 | [사라진 순례자](05_Quest_Database/sq_pilgrims.md) | 12 | 4 | 구현 완료 |
 | 지역·곁가지 퀘스트 | [벼랑의 그림자](05_Quest_Database/sq_wyvern.md) | 8 | 3 | 구현 완료 |
 | 지역·곁가지 퀘스트 | [두 원장](05_Quest_Database/sq_two_abbots.md) | 8 | 3 | 구현 완료 |

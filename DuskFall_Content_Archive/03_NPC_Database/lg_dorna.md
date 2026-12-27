@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 87,80 | `lg_face_dorna` | 중립 | `lg_home` 그리고 `lg_free_dorna` | [lg_face_dorna](../04_Dialogue_Database/lg_face_dorna.md) | `data/maps/calledan.json:1490` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 87,80 | `lg_face_dorna` | 중립 | `lg_home` 그리고 `lg_free_dorna` | [lg_face_dorna](../04_Dialogue_Database/lg_face_dorna.md) | `data/maps/calledan.json:3749` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | (이름 없는 구역 `question_room`) > 심문실과 간수장의 방 | 154,6 | `dorna` | 중립 | 꺼짐(`lg_free_dorna`) 그리고 꺼짐(`dead_lg_dorna`) | [lg_dorna](../04_Dialogue_Database/lg_dorna.md) | `data/maps/lightless_gaol.json:117` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 큰 배수로 | 51,13 | `dorna_wait` | 중립 | `lg_free_dorna` 그리고 꺼짐(`lg_gate_up`) 그리고 꺼짐(`dead_lg_dorna`) | [lg_waiting](../04_Dialogue_Database/lg_waiting.md) | `data/maps/lightless_gaol.json:130` |
 
@@ -57,9 +57,9 @@
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/lg_dorna.md#node-greet) | 시작 | 의자에 묶인 서기가 당신의 발소리를 듣고 입을 엽니다. 눈은 뜨지도 않습니다. 「열두 번째 묻는 거라면 열두 번째 대답하지요. 베꼈습니다. [b]여덟 부.[/b] 잘 썼어요.」 | `free`, `verdict` |
-| [free](../04_Dialogue_Database/lg_dorna.md#node-free) | `greet` 1번 | 그제야 도르나가 눈을 뜹니다. 당신 얼굴을 보고, 그다음에는 손을 봅니다. 등불을 들었는지 살피는 모양입니다. 「[surprise]…아. 그럼 이건 기록에 안 남겠네요.[/surprise]」 | `mold`, `verdict` |
+| [free](../04_Dialogue_Database/lg_dorna.md#node-free) | `greet` 1번 | 그제야 도르나가 눈을 뜹니다. 당신 얼굴을 보고, 그다음에는 손을 봅니다. 등불을 찾는 눈입니다. 「[surprise]…아. 그럼 이건 기록에 안 남겠네요.[/surprise]」 | `mold`, `verdict` |
 | [verdict](../04_Dialogue_Database/lg_dorna.md#node-verdict) | `greet` 2번; `free` 1번 | 「로엔 하스트 판사가 의식 전날 썼지요. 왕을 피고로 놓고. 원본은 간수장이 태우다 말았어요. 반쪽이 저 화로에 있을 겁니다. 나머지 반은 판사님 머릿속에 있고. 판사님은 물 감옥보다 더 아래 계십니다.」 | `mold` |
-| [mold](../04_Dialogue_Database/lg_dorna.md#node-mold) | `free` 2번; `verdict` 1번 | 「하나 더.」 도르나가 혀 밑에서 작은 밀랍 조각을 꺼냅니다. 여태 그걸 입에 물고 말한 모양입니다. 「[proud]증거 보관실 아홉 자물쇠 가운데 [b]여덟째[/b]. 본을 떠 두었어요. 서기는 뭐든 베끼니까요.[/proud]」 | — |
+| [mold](../04_Dialogue_Database/lg_dorna.md#node-mold) | `free` 2번; `verdict` 1번 | 「하나 더.」 도르나가 혀 밑에서 작은 밀랍 조각을 꺼냅니다. 말하는 내내 입에 물고 있던 겁니다. 「[proud]증거 보관실 아홉 자물쇠 가운데 [b]여덟째[/b]. 본을 떠 두었어요. 서기는 뭐든 베끼니까요.[/proud]」 | — |
 | [again](../04_Dialogue_Database/lg_dorna.md#node-again) | 시작 | 「[tired]손목이 저려요. 그 말은 심문 기록에 꼭 적으라고 했는데 안 적더군요.[/tired]」 | — |
 
 ### 대화 lg_waiting
@@ -77,7 +77,7 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/lg_waiting.md#node-greet) | 시작 | 물소리가 나는 곳 옆에 사람들이 등을 맞대고 앉아 있습니다. 등불은 없습니다. 그래도 숨소리만 듣고 옆에 누가 있는지 다 아는 모양입니다. | `plan` |
+| [greet](../04_Dialogue_Database/lg_waiting.md#node-greet) | 시작 | 물소리가 나는 곳 옆에 사람들이 등을 맞대고 앉아 있습니다. 등불은 없습니다. 그래도 옆에 누가 있는지 숨소리만 듣고 다 압니다. | `plan` |
 | [plan](../04_Dialogue_Database/lg_waiting.md#node-plan) | `greet` 1번 | 어둠 속에서 누군가 시험 삼아 숨을 크게 들이쉬는 소리가 납니다. 「[whisper]…네 번이면 돼요.[/whisper] 감개는 물 건너예요. 우리는 문 앞에 붙어 있을게요.」 | — |
 
 ## 이름의 책에 적히는 줄(죽으면)

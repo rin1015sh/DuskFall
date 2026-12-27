@@ -84,7 +84,7 @@ flowchart TD
 
 `data/dialogues/gw_pib_after.json:11` · 화자 핍 · **대화 끝**
 
-> 핍이 당신의 이름을 입속에서 몇 번 굴려 봅니다. 「너무 길다. 앞에만 쓸게.」 그러고는 잠든 새끼 하나의 귀에 대고 그 이름을 속삭입니다. 아이의 발가락이 꼼지락거립니다. 들은 모양입니다.
+> 핍이 당신의 이름을 입속에서 몇 번 굴려 봅니다. 「너무 길다. 앞에만 쓸게.」 그러고는 잠든 새끼 하나의 귀에 대고 그 이름을 속삭입니다. 아이의 발가락이 꼼지락거립니다.
 
 도착 효과: 깃발 켬: [`gw_pups_named`](../10_World_State_and_Flags/flags_ghij.md#gw_pups_named) / 깃발 켬: [`gw_pup_has_your_name`](../10_World_State_and_Flags/flags_ghij.md#gw_pup_has_your_name)
 

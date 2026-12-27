@@ -19,14 +19,14 @@
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 
 - 목적(디자인): 상냥하고 예의 바른, 아버지를 믿고 싶은 젊은이. 영입은 쉽다 — 어려운 건 [1-18]이다. `docs/story/01_act1.md:373`
-- · 카스 엘스 · 합쇼체 · 0 · 굳었을 때 나이 그대로의 젊은 군인. 아버지와 갈린다 · `docs/story/VOICE_GUIDE.md:334`
-- · 헤스타·다리야·유스·시에나·유니(해요체 젊은이) · 헤스타 = 화가 나 있음, 다리야 = 갚을 목록, 유스 = 느려서 단어가 빠짐, 시에나 = 노래 박자, 유니 = 배운 말 흉내 · `docs/story/VOICE_GUIDE.md:351`
+- · 카스 엘스 · 합쇼체 · 0 · 굳었을 때 나이 그대로의 젊은 군인. 아버지와 갈린다 · `docs/story/VOICE_GUIDE.md:339`
+- · 헤스타·다리야·유스·시에나·유니(해요체 젊은이) · 헤스타 = 화가 나 있음, 다리야 = 갚을 목록, 유스 = 느려서 단어가 빠짐, 시에나 = 노래 박자, 유니 = 배운 말 흉내 · `docs/story/VOICE_GUIDE.md:356`
 
 **놓인 자리와 등장 조건**
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 92,74 | `house_asks` | 중립 | `house_seized` 그리고 꺼짐(`house_orders_given`) 그리고 꺼짐(`square_blocked`) | [calledan_house_asks](../04_Dialogue_Database/calledan_house_asks.md) | `data/maps/calledan.json:1498` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 92,74 | `house_asks` | 중립 | `house_seized` 그리고 꺼짐(`house_orders_given`) 그리고 꺼짐(`square_blocked`) | [calledan_house_asks](../04_Dialogue_Database/calledan_house_asks.md) | `data/maps/calledan.json:3850` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/coffin_bearer.webp`
 

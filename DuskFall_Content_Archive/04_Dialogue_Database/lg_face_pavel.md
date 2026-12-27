@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)에게 말 걸기(칸 90,78) | `lg_home` 그리고 `lg_free_pavel` 그리고 `lg_pavel_turned` | `data/maps/calledan.json:1492` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)에게 말 걸기(칸 90,78) | `lg_home` 그리고 `lg_free_pavel` 그리고 `lg_pavel_turned` | `data/maps/calledan.json:3775` |
 
 ## 시작 노드
 
@@ -41,7 +41,7 @@ flowchart TD
 
 `data/dialogues/lg_face_pavel.json:9` · 화자 빵장수 파벨
 
-> 파벨이 광장 끝에 혼자 떨어져 서 있습니다. 손에 밀가루가 묻은 걸 보니 다시 빵을 굽는 모양입니다. 「[sad]다섯 사람한테 말했어요. 미로는 물통을 걷어찼고, 시에나는 아무 말 안 했고, 하벨은 빵을 달라더군요. [slow]그게 제일 힘들었어요.[/slow][/sad]」
+> 파벨이 광장 끝에 혼자 떨어져 서 있습니다. 손에 밀가루가 묻어 있습니다. 「[sad]다섯 사람한테 말했어요. 미로는 물통을 걷어찼고, 시에나는 아무 말 안 했고, 하벨은 빵을 달라더군요. [slow]그게 제일 힘들었어요.[/slow][/sad]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|

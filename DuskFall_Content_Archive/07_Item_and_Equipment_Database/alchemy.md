@@ -1,6 +1,6 @@
 # 연금술
 
-조합법 28개. 원본 `data/content/recipes.json`.
+조합법 29개. 원본 `data/content/recipes.json`.
 
 | 만드는 것 | 재료 | 원본 |
 |---|---|---|
@@ -32,3 +32,4 @@
 | [어둠 엘프 독](../07_Item_and_Equipment_Database/item_gear.md#dark_elf_poison) | [어둠 조각](../07_Item_and_Equipment_Database/item_material.md#dusk_shard) ×4, [독샘](../07_Item_and_Equipment_Database/item_material.md#venom_gland) ×1 | `data/content/recipes.json:205` |
 | [정확의 기름](../07_Item_and_Equipment_Database/item_gear.md#oil_of_accuracy) | [마법사의 잉크](../07_Item_and_Equipment_Database/item_material.md#star_ink) ×2, [한낮 유리](../07_Item_and_Equipment_Database/item_material.md#noon_glass) ×3 | `data/content/recipes.json:213` |
 | [묽은 예리함의 기름](../07_Item_and_Equipment_Database/item_gear.md#diluted_oil_of_sharpness) | [별쇠 부스러기](../07_Item_and_Equipment_Database/item_material.md#star_iron_crumb) ×3, [인형의 쇳조각](../07_Item_and_Equipment_Database/item_material.md#construct_plate) ×2 | `data/content/recipes.json:221` |
+| [언덕 거인 힘의 영약](../07_Item_and_Equipment_Database/item_potion.md#elixir_of_hill_giant_strength) | [별쇠 못](../07_Item_and_Equipment_Database/item_material.md#star_rivet) ×1 | `data/content/recipes.json:229` |

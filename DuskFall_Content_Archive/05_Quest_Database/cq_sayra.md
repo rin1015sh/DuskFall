@@ -154,7 +154,7 @@ flowchart TD
 
 조건: 깃발 `sayra_will_tell`
 
-- 대화 [camp_sayra_act1/will_tell](../04_Dialogue_Database/camp_sayra_act1.md#node-will_tell) 「네 입으로 말해. 숨기다 들키면 더 아파.」 (설득(매력) DC 13 성공) → [`sayra_will_tell`](../10_World_State_and_Flags/flags_stuv.md#sayra_will_tell) · `data/dialogues/camp_sayra_act1.json:104`
+- 대화 [camp_sayra_act1/will_tell](../04_Dialogue_Database/camp_sayra_act1.md#node-will_tell) 「네 입으로 말해. 숨기다 들키면 더 아파.」 (설득(매력) DC 13 성공) → [`sayra_will_tell`](../10_World_State_and_Flags/flags_stuv.md#sayra_will_tell) · `data/dialogues/camp_sayra_act1.json:12`
 
 ### secret
 
@@ -164,7 +164,7 @@ flowchart TD
 
 조건: 깃발 `sayra_secret_kept`
 
-- 대화 [camp_sayra_act1/kept](../04_Dialogue_Database/camp_sayra_act1.md#node-kept) 「말하지 마. 네 일이잖아.」 → [`sayra_secret_kept`](../10_World_State_and_Flags/flags_stuv.md#sayra_secret_kept) · `data/dialogues/camp_sayra_act1.json:142`
+- 대화 [camp_sayra_act1/kept](../04_Dialogue_Database/camp_sayra_act1.md#node-kept) 「말하지 마. 네 일이잖아.」 → [`sayra_secret_kept`](../10_World_State_and_Flags/flags_stuv.md#sayra_secret_kept) · `data/dialogues/camp_sayra_act1.json:14`
 - 시뮬레이션에서 켜짐: alt, king, seat, talk, x_rite, x_walk
 
 ### origin
@@ -175,7 +175,7 @@ flowchart TD
 
 조건: 깃발 `sayra_told_origin`
 
-- 대화 [camp_sayra_act1/origin](../04_Dialogue_Database/camp_sayra_act1.md#node-origin) 「어디 출신이야?」 → [`sayra_told_origin`](../10_World_State_and_Flags/flags_stuv.md#sayra_told_origin) · `data/dialogues/camp_sayra_act1.json:164`
+- 대화 [camp_sayra_act1/origin](../04_Dialogue_Database/camp_sayra_act1.md#node-origin) 「어디 출신이야?」 → [`sayra_told_origin`](../10_World_State_and_Flags/flags_stuv.md#sayra_told_origin) · `data/dialogues/camp_sayra_act1.json:15`
 - 시뮬레이션에서 켜짐: alt, king, seat, talk, x_rite, x_walk
 
 ### face
@@ -186,7 +186,7 @@ flowchart TD
 
 조건: 깃발 `sayra_recognized_torvan`
 
-- 대화 [camp_sayra_act1/torvan](../04_Dialogue_Database/camp_sayra_act1.md#node-torvan) 「토르방이 일곱째 관문 경비병이었대.」 (조건 [동행: torvan] 그리고 `sayra_told_origin`) → [`sayra_recognized_torvan`](../10_World_State_and_Flags/flags_stuv.md#sayra_recognized_torvan) · `data/dialogues/camp_sayra_act1.json:186`
+- 대화 [camp_sayra_act1/torvan](../04_Dialogue_Database/camp_sayra_act1.md#node-torvan) 「토르방이 일곱째 관문 경비병이었대.」 (조건 [동행: torvan] 그리고 `sayra_told_origin`) → [`sayra_recognized_torvan`](../10_World_State_and_Flags/flags_stuv.md#sayra_recognized_torvan) · `data/dialogues/camp_sayra_act1.json:16`
 - 시뮬레이션에서 켜짐: king, seat, talk, x_rite, x_walk
 
 ### accepted
@@ -228,7 +228,7 @@ flowchart TD
 
 조건: 깃발 `sayra_forgiven`
 
-- 대화 [sayra_gate/forgive](../04_Dialogue_Database/sayra_gate.md#node-forgive) 「토르방, 그 손을 놓게 만든 건 당신이 닫던 문이에요.」 (조건 [동행: torvan]; 설득(매력) DC 14 성공) → [`sayra_forgiven`](../10_World_State_and_Flags/flags_stuv.md#sayra_forgiven) · `data/dialogues/sayra_gate.json:124`
+- 대화 [sayra_gate/forgive](../04_Dialogue_Database/sayra_gate.md#node-forgive) 「토르방, 그 손을 놓게 만든 건 당신이 닫던 문이에요.」 (조건 [동행: torvan]; 설득(매력) DC 14 성공) → [`sayra_forgiven`](../10_World_State_and_Flags/flags_stuv.md#sayra_forgiven) · `data/dialogues/sayra_gate.json:130`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +200(맵별 배율 적용)
 
 ### told_torvan
@@ -239,8 +239,8 @@ flowchart TD
 
 조건: 깃발 `sayra_confessed_torvan`
 
-- 대화 [sayra_gate/forgive](../04_Dialogue_Database/sayra_gate.md#node-forgive) 「토르방, 그 손을 놓게 만든 건 당신이 닫던 문이에요.」 (조건 [동행: torvan]; 설득(매력) DC 14 성공) → [`sayra_confessed_torvan`](../10_World_State_and_Flags/flags_stuv.md#sayra_confessed_torvan) · `data/dialogues/sayra_gate.json:120`
-- 대화 [sayra_gate/cold](../04_Dialogue_Database/sayra_gate.md#node-cold) 「토르방, 그 손을 놓게 만든 건 당신이 닫던 문이에요.」 (조건 [동행: torvan]; 설득(매력) DC 14 실패) → [`sayra_confessed_torvan`](../10_World_State_and_Flags/flags_stuv.md#sayra_confessed_torvan) · `data/dialogues/sayra_gate.json:142`
+- 대화 [sayra_gate/forgive](../04_Dialogue_Database/sayra_gate.md#node-forgive) 「토르방, 그 손을 놓게 만든 건 당신이 닫던 문이에요.」 (조건 [동행: torvan]; 설득(매력) DC 14 성공) → [`sayra_confessed_torvan`](../10_World_State_and_Flags/flags_stuv.md#sayra_confessed_torvan) · `data/dialogues/sayra_gate.json:126`
+- 대화 [sayra_gate/cold](../04_Dialogue_Database/sayra_gate.md#node-cold) 「토르방, 그 손을 놓게 만든 건 당신이 닫던 문이에요.」 (조건 [동행: torvan]; 설득(매력) DC 14 실패) → [`sayra_confessed_torvan`](../10_World_State_and_Flags/flags_stuv.md#sayra_confessed_torvan) · `data/dialogues/sayra_gate.json:148`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +200(맵별 배율 적용)
 
 ### told_me
@@ -251,7 +251,7 @@ flowchart TD
 
 조건: 깃발 `sayra_confessed_player`
 
-- 대화 [sayra_gate/comfort](../04_Dialogue_Database/sayra_gate.md#node-comfort) 「네 잘못 아니야.」 → [`sayra_confessed_player`](../10_World_State_and_Flags/flags_stuv.md#sayra_confessed_player) · `data/dialogues/sayra_gate.json:156`
+- 대화 [sayra_gate/comfort](../04_Dialogue_Database/sayra_gate.md#node-comfort) 「네 잘못 아니야.」 → [`sayra_confessed_player`](../10_World_State_and_Flags/flags_stuv.md#sayra_confessed_player) · `data/dialogues/sayra_gate.json:162`
 - 시뮬레이션에서 켜짐: x_walk
 
 ### kept_rine
@@ -262,7 +262,7 @@ flowchart TD
 
 조건: 깃발 `sayra_kept_rine_secret`
 
-- 대화 [sayra_gate/kept](../04_Dialogue_Database/sayra_gate.md#node-kept) 「아무한테도 말 안 할게.」 → [`sayra_kept_rine_secret`](../10_World_State_and_Flags/flags_stuv.md#sayra_kept_rine_secret) · `data/dialogues/sayra_gate.json:170`
+- 대화 [sayra_gate/kept](../04_Dialogue_Database/sayra_gate.md#node-kept) 「아무한테도 말 안 할게.」 → [`sayra_kept_rine_secret`](../10_World_State_and_Flags/flags_stuv.md#sayra_kept_rine_secret) · `data/dialogues/sayra_gate.json:176`
 
 ### oath
 
@@ -272,7 +272,7 @@ flowchart TD
 
 조건: 깃발 `sayra_took_oath`
 
-- 대화 [camp_sayra_act3/oath](../04_Dialogue_Database/camp_sayra_act3.md#node-oath) 「명령이잖아. 지켜도 돼.」 (조건 꺼짐(`dead_marok`)) → [`sayra_took_oath`](../10_World_State_and_Flags/flags_stuv.md#sayra_took_oath) · `data/dialogues/camp_sayra_act3.json:155`
+- 대화 [camp_sayra_act3/oath](../04_Dialogue_Database/camp_sayra_act3.md#node-oath) 「명령이잖아. 지켜도 돼.」 (조건 꺼짐(`dead_marok`)) → [`sayra_took_oath`](../10_World_State_and_Flags/flags_stuv.md#sayra_took_oath) · `data/dialogues/camp_sayra_act3.json:15`
 - 시뮬레이션에서 켜짐: alt, king, min, seat, side, talk, x_rite, x_walk
 
 ### cloak — 완료
@@ -283,7 +283,7 @@ flowchart TD
 
 조건: 깃발 `sayra_cast_cloak`
 
-- 대화 [camp_sayra_act3/cast](../04_Dialogue_Database/camp_sayra_act3.md#node-cast) 「태워 버려.」 (조건 꺼짐(`dead_marok`)) → [`sayra_cast_cloak`](../10_World_State_and_Flags/flags_stuv.md#sayra_cast_cloak) · `data/dialogues/camp_sayra_act3.json:169`
+- 대화 [camp_sayra_act3/cast](../04_Dialogue_Database/camp_sayra_act3.md#node-cast) 「태워 버려.」 (조건 꺼짐(`dead_marok`)) → [`sayra_cast_cloak`](../10_World_State_and_Flags/flags_stuv.md#sayra_cast_cloak) · `data/dialogues/camp_sayra_act3.json:16`
 
 ### lowered — 완료
 
@@ -293,7 +293,7 @@ flowchart TD
 
 조건: 깃발 `sayra_lowered_bow`
 
-- 대화 [sayra_last/lower](../04_Dialogue_Database/sayra_last.md#node-lower) 「사이라. 나는 끝을 남길 거야. 믿어 줘.」 (설득(매력) DC 16 성공) → [`sayra_lowered_bow`](../10_World_State_and_Flags/flags_stuv.md#sayra_lowered_bow) · `data/dialogues/sayra_last.json:74`
+- 대화 [sayra_last/lower](../04_Dialogue_Database/sayra_last.md#node-lower) 「사이라. 나는 끝을 남길 거야. 믿어 줘.」 (설득(매력) DC 16 성공) → [`sayra_lowered_bow`](../10_World_State_and_Flags/flags_stuv.md#sayra_lowered_bow) · `data/dialogues/sayra_last.json:79`
 
 ### fought — 완료
 
@@ -303,7 +303,7 @@ flowchart TD
 
 조건: 깃발 `sayra_fought_last`
 
-- 대화 [sayra_last/fight](../04_Dialogue_Database/sayra_last.md#node-fight) 「사이라. 나는 끝을 남길 거야. 믿어 줘.」 (설득(매력) DC 16 실패) → [`sayra_fought_last`](../10_World_State_and_Flags/flags_stuv.md#sayra_fought_last) · `data/dialogues/sayra_last.json:88`
+- 대화 [sayra_last/fight](../04_Dialogue_Database/sayra_last.md#node-fight) 「사이라. 나는 끝을 남길 거야. 믿어 줘.」 (설득(매력) DC 16 실패) → [`sayra_fought_last`](../10_World_State_and_Flags/flags_stuv.md#sayra_fought_last) · `data/dialogues/sayra_last.json:93`
 
 ### end_oath_set — 완료
 
@@ -313,7 +313,7 @@ flowchart TD
 
 조건: (깃발 `sayra_took_oath` 그리고 깃발 `world_sun_set`)
 
-- 대화 [camp_sayra_act3/oath](../04_Dialogue_Database/camp_sayra_act3.md#node-oath) 「명령이잖아. 지켜도 돼.」 (조건 꺼짐(`dead_marok`)) → [`sayra_took_oath`](../10_World_State_and_Flags/flags_stuv.md#sayra_took_oath) · `data/dialogues/camp_sayra_act3.json:155`
+- 대화 [camp_sayra_act3/oath](../04_Dialogue_Database/camp_sayra_act3.md#node-oath) 「명령이잖아. 지켜도 돼.」 (조건 꺼짐(`dead_marok`)) → [`sayra_took_oath`](../10_World_State_and_Flags/flags_stuv.md#sayra_took_oath) · `data/dialogues/camp_sayra_act3.json:15`
 - 시뮬레이션에서 켜짐: alt, king, min, seat, side, talk, x_rite, x_walk
 - 대화 [last_bell/free_fell](../04_Dialogue_Database/last_bell.md#node-free_fell) 「(해가 지게 둔다)」 (조건 `act3_vesperon_fell`) → [`world_sun_set`](../10_World_State_and_Flags/flags_wxyz.md#world_sun_set) · `data/dialogues/last_bell.json:110`
 - 대화 [last_bell/free_yielded](../04_Dialogue_Database/last_bell.md#node-free_yielded) 「(해가 지게 둔다. 늙은 왕이 이름을 읽는다)」 (조건 `act3_vesperon_yielded`) → [`world_sun_set`](../10_World_State_and_Flags/flags_wxyz.md#world_sun_set) · `data/dialogues/last_bell.json:128`
@@ -330,7 +330,7 @@ flowchart TD
 
 조건: (깃발 `sayra_took_oath` 그리고 깃발 `world_endless`)
 
-- 대화 [camp_sayra_act3/oath](../04_Dialogue_Database/camp_sayra_act3.md#node-oath) 「명령이잖아. 지켜도 돼.」 (조건 꺼짐(`dead_marok`)) → [`sayra_took_oath`](../10_World_State_and_Flags/flags_stuv.md#sayra_took_oath) · `data/dialogues/camp_sayra_act3.json:155`
+- 대화 [camp_sayra_act3/oath](../04_Dialogue_Database/camp_sayra_act3.md#node-oath) 「명령이잖아. 지켜도 돼.」 (조건 꺼짐(`dead_marok`)) → [`sayra_took_oath`](../10_World_State_and_Flags/flags_stuv.md#sayra_took_oath) · `data/dialogues/camp_sayra_act3.json:15`
 - 시뮬레이션에서 켜짐: alt, king, min, seat, side, talk, x_rite, x_walk
 - 대화 [gnomon_threshold/away](../04_Dialogue_Database/gnomon_threshold.md#node-away) 「(돌아선다. 해는 남의 손에 맡기고, 여기서 영영 떠난다)」 → [`world_endless`](../10_World_State_and_Flags/flags_wxyz.md#world_endless) · `data/dialogues/gnomon_threshold.json:69`
 - 대화 [last_bell/erase](../04_Dialogue_Database/last_bell.md#node-erase) 「(손을 쥔다. 끝을 없앤다)」 (조건 `act3_claimed_seat` 그리고 `mark_spread_3`) → [`world_endless`](../10_World_State_and_Flags/flags_wxyz.md#world_endless) · `data/dialogues/last_bell.json:193`
@@ -362,38 +362,53 @@ flowchart TD
 
 **`sayra_told_origin`** (단계 origin)
 
-- 대화 [camp_sayra_act1/greet](../04_Dialogue_Database/camp_sayra_act1.md#node-greet) 선택지 3 — 선택지 조건
+- 대화 [camp_sayra_act1/greet](../04_Dialogue_Database/camp_sayra_act1.md#node-greet) 선택지 4 — 선택지 조건
 
 **`sayra_marok_accepts`** (단계 accepted)
 
-- 대화 [camp_sayra_act2/greet](../04_Dialogue_Database/camp_sayra_act2.md#node-greet) 선택지 5 — 선택지 조건
+- 대화 [bond_sayra_3](../04_Dialogue_Database/bond_sayra_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_sayra_3](../04_Dialogue_Database/bond_sayra_3.md) — 캠프 대화 조건
+- 대화 [camp_sayra_act2/greet](../04_Dialogue_Database/camp_sayra_act2.md#node-greet) 선택지 6 — 선택지 조건
 - 대화 [marok_camp/greet](../04_Dialogue_Database/marok_camp.md#node-greet) 선택지 5 — 선택지 조건(꺼져 있어야 함)
 - 에필로그 `sayra/sayra_4` — 에필로그 장면
 
 **`sayra_exiled`** (단계 exiled)
 
-- 대화 [camp_sayra_act2/greet](../04_Dialogue_Database/camp_sayra_act2.md#node-greet) 선택지 4 — 선택지 조건
+- 대화 [bond_sayra_3](../04_Dialogue_Database/bond_sayra_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_sayra_3](../04_Dialogue_Database/bond_sayra_3.md) — 캠프 대화 조건
+- 대화 [camp_sayra_act2/greet](../04_Dialogue_Database/camp_sayra_act2.md#node-greet) 선택지 5 — 선택지 조건
 - 대화 [marok_camp/greet](../04_Dialogue_Database/marok_camp.md#node-greet) 선택지 5 — 선택지 조건(꺼져 있어야 함)
 - 에필로그 `sayra/sayra_6` — 에필로그 장면
 - 사건 장부 `d_sayra_exiled` — 사건 장부
 
 **`sayra_let_go_revealed`** (단계 let_go)
 
+- 대화 [bond_sayra_3](../04_Dialogue_Database/bond_sayra_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_sayra_3](../04_Dialogue_Database/bond_sayra_3.md) — 캠프 대화 조건
 - 대화 [sayra_gate](../04_Dialogue_Database/sayra_gate.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 대화 [sayra_last/greet](../04_Dialogue_Database/sayra_last.md#node-greet) 선택지 2 — 선택지 조건
 
 **`sayra_forgiven`** (단계 forgiven)
 
-- 대화 [camp_sayra_act2/greet](../04_Dialogue_Database/camp_sayra_act2.md#node-greet) 선택지 1 — 선택지 조건
+- 대화 [bond_sayra_3](../04_Dialogue_Database/bond_sayra_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_sayra_3](../04_Dialogue_Database/bond_sayra_3.md) — 캠프 대화 조건
+- 대화 [camp_sayra_act2/greet](../04_Dialogue_Database/camp_sayra_act2.md#node-greet) 선택지 2 — 선택지 조건
 - 에필로그 `sayra/sayra_3` — 에필로그 장면
 
 **`sayra_confessed_torvan`** (단계 told_torvan)
 
-- 대화 [camp_sayra_act2/greet](../04_Dialogue_Database/camp_sayra_act2.md#node-greet) 선택지 2 — 선택지 조건
+- 대화 [bond_sayra_3](../04_Dialogue_Database/bond_sayra_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_sayra_3](../04_Dialogue_Database/bond_sayra_3.md) — 캠프 대화 조건
+- 대화 [camp_sayra_act2/greet](../04_Dialogue_Database/camp_sayra_act2.md#node-greet) 선택지 3 — 선택지 조건
+
+**`sayra_confessed_player`** (단계 told_me)
+
+- 대화 [bond_sayra_3](../04_Dialogue_Database/bond_sayra_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_sayra_3](../04_Dialogue_Database/bond_sayra_3.md) — 캠프 대화 조건
 
 **`sayra_kept_rine_secret`** (단계 kept_rine)
 
-- 대화 [camp_sayra_act2/greet](../04_Dialogue_Database/camp_sayra_act2.md#node-greet) 선택지 3 — 선택지 조건
+- 대화 [camp_sayra_act2/greet](../04_Dialogue_Database/camp_sayra_act2.md#node-greet) 선택지 4 — 선택지 조건
 
 **`sayra_took_oath`** (단계 oath)
 
@@ -409,6 +424,7 @@ flowchart TD
 - [해시계탑](../02_World_and_Maps/gnomon.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra_foe`) — 인물·적 등장 조건
 - 에필로그 `sayra/sayra_1` — 에필로그 장면
 - 에필로그 `sayra/sayra_2` — 에필로그 장면
+- 에필로그 `love_sayra` — 에필로그 묶음 love_sayra(꺼져 있어야 함)
 
 **`sayra_took_oath`** (단계 end_oath_set)
 
@@ -447,6 +463,14 @@ flowchart TD
 - 에필로그 `iren/iren_8` — 에필로그 장면
 - 에필로그 `iren/iren_9` — 에필로그 장면
 - 에필로그 `iren/iren_10` — 에필로그 장면
+- 에필로그 `love_torvan/love_torvan_sun` — 에필로그 장면
+- 에필로그 `love_tis/love_tis_sun` — 에필로그 장면
+- 에필로그 `love_isern/love_isern_sun` — 에필로그 장면
+- 에필로그 `love_bruna/love_bruna_sun` — 에필로그 장면
+- 에필로그 `love_leonic/love_leonic_sun` — 에필로그 장면
+- 에필로그 `love_iren/love_iren_sun` — 에필로그 장면
+- 에필로그 `love_sayra/love_sayra_sun` — 에필로그 장면
+- 에필로그 `love_orso/love_orso_sun` — 에필로그 장면
 - 코드 `epilogue` — 에필로그 시작(엔진)
 
 **`sayra_took_oath`** (단계 end_oath_endless)
@@ -470,5 +494,13 @@ flowchart TD
 - 에필로그 `bruna/bruna_5` — 에필로그 장면
 - 에필로그 `leonic/leonic_5` — 에필로그 장면
 - 에필로그 `orso/orso_6` — 에필로그 장면
+- 에필로그 `love_torvan/love_torvan_endless` — 에필로그 장면
+- 에필로그 `love_tis/love_tis_endless` — 에필로그 장면
+- 에필로그 `love_isern/love_isern_endless` — 에필로그 장면
+- 에필로그 `love_bruna/love_bruna_endless` — 에필로그 장면
+- 에필로그 `love_leonic/love_leonic_endless` — 에필로그 장면
+- 에필로그 `love_iren/love_iren_endless` — 에필로그 장면
+- 에필로그 `love_sayra/love_sayra_endless` — 에필로그 장면
+- 에필로그 `love_orso/love_orso_endless` — 에필로그 장면
 - 에필로그 `last/endless` — 에필로그 장면
 - 코드 `epilogue` — 에필로그 시작(엔진)

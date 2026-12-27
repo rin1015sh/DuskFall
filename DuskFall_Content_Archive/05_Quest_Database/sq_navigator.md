@@ -82,12 +82,12 @@ flowchart TD
 
 **`sw_loop_broken`**
 
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `starheart` (물체 부숨) · `data/maps/starwreck.json:576`
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_table` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 1.0/4.0번째)) · `data/maps/starwreck.json:715`
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_heart` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 4.0/4.0번째)) · `data/maps/starwreck.json:732`
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `loop_cut` (조건 `sw_loop_math` 그리고 꺼짐(`sw_loop_broken`); 장치 작동) · `data/maps/starwreck.json:758`
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_bell` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 2.0/4.0번째)) · `data/maps/starwreck.json:878`
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_sail` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 3.0/4.0번째)) · `data/maps/starwreck.json:895`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `starheart` (물체 부숨) · `data/maps/starwreck.json:582`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_table` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 1.0/4.0번째)) · `data/maps/starwreck.json:721`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_heart` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 4.0/4.0번째)) · `data/maps/starwreck.json:738`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `loop_cut` (조건 `sw_loop_math` 그리고 꺼짐(`sw_loop_broken`); 장치 작동) · `data/maps/starwreck.json:764`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_bell` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 2.0/4.0번째)) · `data/maps/starwreck.json:884`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_sail` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 3.0/4.0번째)) · `data/maps/starwreck.json:901`
 
 ## 단계와 풀이 길
 
@@ -99,7 +99,7 @@ flowchart TD
 
 조건: 대화 태그 `sw_survivors`
 
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 돌무더기 여덟 `eleven_stones` (살펴보기 성공) → [`sw_survivors`](../10_World_State_and_Flags/flags_stuv.md#sw_survivors) · `data/maps/starwreck.json:219`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 돌무더기 여덟 `eleven_stones` (살펴보기 성공) → [`sw_survivors`](../10_World_State_and_Flags/flags_stuv.md#sw_survivors) · `data/maps/starwreck.json:225`
 
 ### word
 
@@ -166,8 +166,8 @@ flowchart TD
 
 조건: 깃발 `dead_ain`
 
-- [별배 무덤](../02_World_and_Maps/starwreck.md)의 [항해사 아인](../03_NPC_Database/ain.md)(`ain`) (조건 `sw_loop_broken` 그리고 꺼짐(`sw_ain_ashore`) 그리고 꺼짐(`dead_ain`); `ain` 죽음) → [`dead_ain`](../10_World_State_and_Flags/flags_def.md#dead_ain) · `data/maps/starwreck.json:71`
-- [별배 무덤](../02_World_and_Maps/starwreck.md)의 [항해사 아인](../03_NPC_Database/ain.md)(`ain_camp`) (조건 `sw_ain_ashore` 그리고 꺼짐(`dead_ain`); `ain_camp` 죽음) → [`dead_ain`](../10_World_State_and_Flags/flags_def.md#dead_ain) · `data/maps/starwreck.json:95`
+- [별배 무덤](../02_World_and_Maps/starwreck.md)의 [항해사 아인](../03_NPC_Database/ain.md)(`ain`) (조건 `sw_loop_broken` 그리고 꺼짐(`sw_ain_ashore`) 그리고 꺼짐(`dead_ain`); `ain` 죽음) → [`dead_ain`](../10_World_State_and_Flags/flags_def.md#dead_ain) · `data/maps/starwreck.json:72`
+- [별배 무덤](../02_World_and_Maps/starwreck.md)의 [항해사 아인](../03_NPC_Database/ain.md)(`ain_camp`) (조건 `sw_ain_ashore` 그리고 꺼짐(`dead_ain`); `ain_camp` 죽음) → [`dead_ain`](../10_World_State_and_Flags/flags_def.md#dead_ain) · `data/maps/starwreck.json:96`
 
 ## 닫히는 조건
 

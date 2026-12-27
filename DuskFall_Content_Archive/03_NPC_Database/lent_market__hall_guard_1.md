@@ -18,14 +18,14 @@
 
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 
-- 기본**: 공석에서는 하오체, 딸에게 해라체, 3막에서는 모두에게 해라체. "보냅니다", "법니다" 같은 합쇼체 잔재는 지운다. `docs/story/VOICE_GUIDE.md:277`
-- · 이세른 해요체 → 해체 · `isern_memory_restored`(이미 있음) · 유지. 전환 전 하오체 잔재는 지운다 · `docs/story/VOICE_GUIDE.md:140`
+- 기본**: 공석에서는 하오체, 딸에게 해라체, 3막에서는 모두에게 해라체. "보냅니다", "법니다" 같은 합쇼체 잔재는 지운다. `docs/story/VOICE_GUIDE.md:282`
+- · 이세른 해요체 → 해체 · `isern_memory_restored`(이미 있음) · 유지. 전환 전 하오체 잔재는 지운다 · `docs/story/VOICE_GUIDE.md:145`
 
 **놓인 자리와 등장 조건**
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 회관 문서고 > 회관 위층 문서고 | 192,9 | `hall_guard_1` | 중립 | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) | [lm_guard](../04_Dialogue_Database/lm_guard.md) | `data/maps/lent_market.json:220` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 회관 문서고 > 회관 위층 문서고 | 192,9 | `hall_guard_1` | 중립 | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) | [lm_guard](../04_Dialogue_Database/lm_guard.md) | `data/maps/lent_market.json:466` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/grave_keeper.webp`
 

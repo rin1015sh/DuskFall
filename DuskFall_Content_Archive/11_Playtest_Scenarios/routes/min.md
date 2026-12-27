@@ -76,7 +76,7 @@
 
 ### 캠프
 
-- [camp_sayra_act3](../../04_Dialogue_Database/camp_sayra_act3.md): 1번 「읽어 봐.」 → 1번 「명령이잖아. 지켜도 돼.」 ⇒ `sayra_took_oath`
+- [camp_sayra_act3](../../04_Dialogue_Database/camp_sayra_act3.md): 2번 「읽어 봐.」 → 1번 「명령이잖아. 지켜도 돼.」 ⇒ `sayra_took_oath`
 - [dream_garden_4](../../04_Dialogue_Database/dream_garden_4.md): 1번 「이번엔 무슨 선물인데요?」 → 1번 「(손을 잡는다)」 ⇒ `dream4_seen`, `mark_spread_3`
 
 ### 해시계탑

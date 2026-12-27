@@ -19,15 +19,15 @@
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 
 - 2. 장면 카드에만 있고 아직 JSON이 없는 작은 대화(상점 NPC 한 줄, `osrel`, `cloister_song`, `manor_servant`, 수금 수사 페넬 등 — 각 장면 카드에 "데이터 작업 때"로 표시). `docs/story/00_overview.md:422`
-- 등장: 저녁의 집 수금 수사 **페넬**(priest, indifferent) + 수사·경비×4 `docs/story/02_act2.md:395`
-- · `af_debt` · [2-S02] · amber_fields / debt_ambush · 수금 수사 + 4 · 6 · 설득 16·기만 15 · `docs/story/02_act2.md:448`
+- 등장: 저녁의 집 수금 수사 **페넬**(priest, indifferent) + 수사·경비×4 `docs/story/02_act2.md:400`
+- · `af_debt` · [2-S02] · amber_fields / debt_ambush · 수금 수사 + 4 · 6 · 설득 16·기만 15 · `docs/story/02_act2.md:453`
 
 **놓인 자리와 등장 조건**
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `debt_ambush`) | 48,90 | `fenel` | 중립 | `act1_odric_blackmailed` | [debt_collector](../04_Dialogue_Database/debt_collector.md) | `data/maps/amber_fields.json:611` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 66,75 | `fenel_last` | 중립 | (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)) | [fenel_last](../04_Dialogue_Database/fenel_last.md) | `data/maps/calledan.json:1496` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `debt_ambush`) | 48,90 | `fenel` | 중립 | `act1_odric_blackmailed` | [debt_collector](../04_Dialogue_Database/debt_collector.md) | `data/maps/amber_fields.json:1168` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 66,75 | `fenel_last` | 중립 | (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)) | [fenel_last](../04_Dialogue_Database/fenel_last.md) | `data/maps/calledan.json:3826` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 왕의 압수품 > 물 감옥 | 199,5 | `fenel_vault` | 중립 | 꺼짐(`fenel_vault_done`) 그리고 꺼짐(`lg_gate_up`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)) | [fenel_vault](../04_Dialogue_Database/fenel_vault.md) | `data/maps/lightless_gaol.json:406` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/dried_pilgrim.webp`
@@ -86,7 +86,7 @@
 | [void](../04_Dialogue_Database/fenel_last.md#node-void) | `line` 3번 | 페넬은 당신이 한 말을 장부 귀퉁이에 받아 적고, 자까지 대어 밑줄을 긋습니다. 「받을 사람이 없는 빚. 그런 항목은 없어요. 만들어야겠네요.」 | `greet` |
 | [king](../04_Dialogue_Database/fenel_last.md#node-king) | `greet` 3번 | 페넬이 펜을 들고 당신을 올려다봅니다. 「이건 저녁의 집 자산이에요. 반출하려면 사유를 적어야 하고요. 셈이 틀렸다고 보여 드리러 가시는 거예요, 맞다고 보여 드리러 가시는 거예요?」 | `greet`, `king_yes` |
 | [king_yes](../04_Dialogue_Database/fenel_last.md#node-king_yes) | `king` 1번; `king` 2번 | 페넬이 가장 두꺼운 장부를 골라 당신 쪽으로 밀어 줍니다. 그런데 한 손은 아직 표지에서 떨어지지 않습니다. 「[sad]…보여 드리세요. 한 장도 안 빠졌어요. 빠진 게 없으면 가벼울 줄 알았는데, [slow]아니네요.[/slow][/sad]」 | `greet` |
-| [leave](../04_Dialogue_Database/fenel_last.md#node-leave) | `greet` 4번 | 몇 걸음 멀어지자 등 뒤에서 종이 누르는 소리가 들려옵니다. 탁, 탁. 바람이 또 장을 들추는 모양입니다. | 끝 |
+| [leave](../04_Dialogue_Database/fenel_last.md#node-leave) | `greet` 4번 | 몇 걸음 멀어지자 등 뒤에서 종이 누르는 소리가 들려옵니다. 탁, 탁. | 끝 |
 
 ### 대화 fenel_vault
 
@@ -98,15 +98,15 @@
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/fenel_vault.md#node-greet) | `what` 2번; `self` 3번; `miss` 1번; `race` 3번 | 선반 앞에 누가 앉아서 무릎에 장부를 펴 놓고 손가락으로 한 줄씩 훑고 있습니다. 당신이 들어왔는데도 그 손가락은 멈추지 않습니다. 「자물쇠 아홉 중 일곱은 제가 열었어요. 나머지 둘을 열어 주셔서 감사해요. 수고비는 달아 둘게요.」 | `leave`, `race`, `self`, `what` |
-| [what](../04_Dialogue_Database/fenel_vault.md#node-what) | `greet` 1번 | 「안 맞는 줄이요. 수도로 가신 분이 [b]삼백열둘[/b], 받았다는 분이 [b]삼백열셋[/b]. 한 분이 남아요. 저는 남는 분을 없애는 사람이고요. …장부에서요.」 마지막 말은 장을 한 장 넘기고 나서야 덧붙인 것입니다. | `greet`, `self` |
+| [what](../04_Dialogue_Database/fenel_vault.md#node-what) | `greet` 1번 | 「안 맞는 줄이요. 수도로 가신 분이 [b]삼백열둘[/b], 받았다는 분이 [b]삼백열셋[/b]. 한 분이 남아요. 저는 남는 분을 없애는 사람이고요. …장부에서요.」 마지막 말은 장을 한 장 넘기고 나서 나왔습니다. | `greet`, `self` |
 | [self](../04_Dialogue_Database/fenel_vault.md#node-self) | `greet` 2번; `what` 1번 | 줄을 훑던 손가락이 뚝 멎고, 페넬이 그제야 고개를 듭니다. 「[sad]…저는 저녁의 집 문 앞에 놓여 있었대요. 이름표도 없이. 이름은 원장님이 지어 주셨고요. 그러니까 어느 장부엔가 저를 들여온 줄이 있어야 해요. 없으면 저는, [slow]셈 밖이에요.[/slow][/sad]」 | `found`, `greet`, `miss`, `share` |
 | [share](../04_Dialogue_Database/fenel_vault.md#node-share) | `self` 1번 | 당신이 이름을 하나씩 부르자 페넬이 전부 받아 적습니다. 한 번도 되묻지 않습니다. 「[stern]…교환이니까 저도 하나 드릴게요. 판결문은 [b]셋째 선반[/b]이에요. 간수장이 '태움'이라고 적어 놓고 태우지 않았어요. 거짓 기재예요. 사람을 때리는 것보다 나쁘죠.[/stern]」 | 끝 |
 | [found](../04_Dialogue_Database/fenel_vault.md#node-found) | `self` 2번 성공 | 페넬이 당신 손가락이 짚은 자리를 들여다봅니다. 「[surprise]…원장님 글씨네요. 십구 년 전. '아이 하나. [slow]셈에 넣지 말 것.[/slow]'[/surprise]」 페넬은 장부를 덮었다가 다시 펴 보고, 또 덮습니다. 「칼레단으로 가야겠어요. 원본은 거기 있으니까.」 | 끝 |
 | [miss](../04_Dialogue_Database/fenel_vault.md#node-miss) | `self` 2번 실패 | 페넬이 번진 자리를 압지로 꾹 누릅니다. 「그건 제가 방금 묻힌 잉크예요. …그래도 읽으려고는 하셨네요. 보통은 두께만 보고 가시는데.」 | `greet` |
-| [race](../04_Dialogue_Database/fenel_vault.md#node-race) | `greet` 3번 | 페넬이 장부를 품에 꼭 안고 일어섭니다. 「[wary]싫은데요.[/wary]」 그러면서 문까지 깔린 바닥 돌을 눈으로 하나씩 짚어 갑니다. 아무래도 달아날 길을 재는 모양입니다. | `beaten`, `greet`, `slip` |
+| [race](../04_Dialogue_Database/fenel_vault.md#node-race) | `greet` 3번 | 페넬이 장부를 품에 꼭 안고 일어섭니다. 「[wary]싫은데요.[/wary]」 그러면서 문까지 깔린 바닥 돌을 눈으로 하나씩 짚어 갑니다. | `beaten`, `greet`, `slip` |
 | [beaten](../04_Dialogue_Database/fenel_vault.md#node-beaten) | `race` 1번 성공; `race` 2번 성공 | 페넬이 장부를 선반에 내려놓더니, 그 와중에도 모서리를 반듯하게 맞춥니다. 「[tired]…일 대 영으로 적어 둘게요. 다음 장에서 봬요.[/tired]」 | 끝 |
 | [slip](../04_Dialogue_Database/fenel_vault.md#node-slip) | `race` 1번 실패; `race` 2번 실패 | 막아섰다고 생각한 순간, 페넬이 당신 겨드랑이 밑으로 쏙 빠져나갑니다. 장부도 함께 사라졌고, 계단에서 목소리만 올라옵니다. 「[grin]수고비는 두 배로 달아 뒀어요![/grin]」 | 끝 |
-| [leave](../04_Dialogue_Database/fenel_vault.md#node-leave) | `greet` 4번 | 등 뒤에서 장부 넘기는 소리가 고르게 이어집니다. 한 줄도 건너뛰지 않고 읽는 모양입니다. | 끝 |
+| [leave](../04_Dialogue_Database/fenel_vault.md#node-leave) | `greet` 4번 | 등 뒤에서 장부 넘기는 소리가 고르게 이어집니다. | 끝 |
 
 ### 대화 fenel_note
 

@@ -119,7 +119,7 @@ flowchart TD
 
 `data/dialogues/nh_harun.json:33` · 화자 원장 하룬 벨
 
-> 하룬이 쥐고 있던 거울 끈을 놓습니다. 빛이 반 뼘쯤 비껴 나가 애꿎은 벽을 데웁니다. 그는 돌판 앞에 무릎을 꿇고, 타 버린 손자국 하나에 제 손을 맞춰 봅니다. 크기가 다르자, [slow]그 옆의 것에도 맞춰 봅니다.[/slow]
+> 하룬이 쥐고 있던 거울 끈을 놓습니다. 빛이 반 뼘쯤 비껴 나가 애꿎은 벽을 데웁니다. 그는 돌판 앞에 무릎을 꿇고, 타 버린 손자국 하나에 제 손을 맞춰 봅니다. 크기가 다르자, 그 옆의 것에도 맞춰 봅니다.
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
@@ -129,7 +129,7 @@ flowchart TD
 
 `data/dialogues/nh_harun.json:36` · 화자 원장 하룬 벨
 
-> 하룬이 종을 한 번 치자, 욜이 신을 벗고 제 발로 걸어 올라옵니다. 그는 당신을 보고 고개를 숙입니다. 고맙다는 뜻인 모양입니다. 당신은 약속대로 문 쪽을 보고 서 있습니다. [red]빛은 이번에도 표식에서 멈추지 않습니다.[/red] 등 뒤에서 하룬이 거울을 반 뼘 더 물리는 소리가 들립니다. 「[whisper]다음에는.[/whisper]」
+> 하룬이 종을 한 번 치자, 욜이 신을 벗고 제 발로 걸어 올라옵니다. 그는 당신을 보고 고개를 숙입니다. 그러고는 거울 쪽으로 돌아섭니다. 당신은 약속대로 문 쪽을 보고 서 있습니다. [red]빛은 이번에도 표식에서 멈추지 않습니다.[/red] 등 뒤에서 하룬이 거울을 반 뼘 더 물리는 소리가 들립니다. 「[whisper]다음에는.[/whisper]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
@@ -214,7 +214,7 @@ flowchart TD
 
 | 켜지는 깃발·태그 | 그 뒤 영향받는 콘텐츠 |
 |---|---|
-| [`nh_harun_down`](../10_World_State_and_Flags/flags_klmn.md#nh_harun_down) | 대화 [nh_yol/greet](../04_Dialogue_Database/nh_yol.md#node-greet) 선택지 4 — 선택지 조건<br>[한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin_noon`) — 인물·적 등장 조건<br>[한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장 하룬 벨](../03_NPC_Database/harun_vell.md)(`abbot_harun`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 파수 수사](../03_NPC_Database/_groups.md#noonholdabbot_guard_0)(`abbot_guard_0`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 파수 수사](../03_NPC_Database/_groups.md#noonholdabbot_guard_0)(`abbot_guard_1`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 수사](../03_NPC_Database/_groups.md#noonholdabbot_guard_2)(`abbot_guard_2`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `noon_great_mirror` — 장치 사용 조건<br>[한낮 수도원](../02_World_and_Maps/noonhold.md) 맵 변화 `nh_harun_down` — 맵 변화: unlock<br>[한낮 수도원](../02_World_and_Maps/noonhold.md) 출입 제한 구역 `noon_dorm` — 출입 허락 조건<br>퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md) — 퀘스트 시작<br>퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md) — 퀘스트 단계 choose |
+| [`nh_harun_down`](../10_World_State_and_Flags/flags_klmn.md#nh_harun_down) | 대화 [nh_yol/greet](../04_Dialogue_Database/nh_yol.md#node-greet) 선택지 4 — 선택지 조건<br>[한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin_noon`) — 인물·적 등장 조건<br>[한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장 하룬 벨](../03_NPC_Database/harun_vell.md)(`abbot_harun`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장의 호위 수사](../03_NPC_Database/noonhold__abbot_guard_0.md)(`abbot_guard_0`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장의 호위 수사](../03_NPC_Database/noonhold__abbot_guard_1.md)(`abbot_guard_1`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장의 호위 수사](../03_NPC_Database/noonhold__abbot_guard_2.md)(`abbot_guard_2`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `noon_great_mirror` — 장치 사용 조건<br>[한낮 수도원](../02_World_and_Maps/noonhold.md) 맵 변화 `nh_harun_down` — 맵 변화: unlock<br>[한낮 수도원](../02_World_and_Maps/noonhold.md) 출입 제한 구역 `noon_dorm` — 출입 허락 조건<br>퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md) — 퀘스트 시작<br>퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md) — 퀘스트 단계 choose |
 | [`nh_harun_yielded`](../10_World_State_and_Flags/flags_klmn.md#nh_harun_yielded) | 퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md) — 퀘스트 단계 yielded |
 | [`nh_brand_truth`](../10_World_State_and_Flags/flags_klmn.md#nh_brand_truth) | 대화 [nh_yuni](../04_Dialogue_Database/nh_yuni.md) — 대화 뒤 한마디 조건(isern)<br>퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 단계 truth |
 | [`nh_harun_kept`](../10_World_State_and_Flags/flags_klmn.md#nh_harun_kept) | [한낮 수도원](../02_World_and_Maps/noonhold.md) 출입 제한 구역 `noon_dorm` — 출입 허락 조건<br>퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md) — 퀘스트 시작<br>퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md) — 퀘스트 단계 bright (완료)<br>에필로그 `byroads/nh_bright` — 에필로그 장면<br>사건 장부 `d_nh_harun_kept` — 사건 장부 |

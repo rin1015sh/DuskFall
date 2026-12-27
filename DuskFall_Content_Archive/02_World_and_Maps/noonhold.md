@@ -112,7 +112,7 @@
 
 `noon_room` · 구역 · `data/maps/noonhold.json:778`
 
-- 사람: [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md) (`nh_edwin_free` 그리고 `nh_harun_down` 그리고 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`dead_edwin_sorel`)); [원장 하룬 벨](../03_NPC_Database/harun_vell.md) (꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`)); [한낮의 파수 수사](../03_NPC_Database/_groups.md#noonholdabbot_guard_0) 2명 (꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`)); [한낮의 수사](../03_NPC_Database/_groups.md#noonholdabbot_guard_2) (꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`))
+- 사람: [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md) (`nh_edwin_free` 그리고 `nh_harun_down` 그리고 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`dead_edwin_sorel`)); [원장 하룬 벨](../03_NPC_Database/harun_vell.md) (꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`)); [원장의 호위 수사](../03_NPC_Database/noonhold__abbot_guard_0.md) (꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`)); [원장의 호위 수사](../03_NPC_Database/noonhold__abbot_guard_1.md) (꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`)); [원장의 호위 수사](../03_NPC_Database/noonhold__abbot_guard_2.md) (꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`))
 - 살펴볼 것: 정오의 단(의학 DC 12)
 - 물체·장치: 장치 3개(`noon_glass_a`, `noon_glass_b`, `noon_great_mirror`)
 - 드나드는 길: 위층으로 올라가기
@@ -142,7 +142,7 @@
 
 `hall_f3` · 층·지하·굴 · `data/maps/noonhold.json:1`
 
-- 사람: [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md) (`nh_edwin_free` 그리고 `nh_harun_down` 그리고 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`dead_edwin_sorel`)); [원장 하룬 벨](../03_NPC_Database/harun_vell.md) (꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`)); [한낮의 파수 수사](../03_NPC_Database/_groups.md#noonholdabbot_guard_0) 2명 (꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`)); [한낮의 수사](../03_NPC_Database/_groups.md#noonholdabbot_guard_2) (꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`))
+- 사람: [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md) (`nh_edwin_free` 그리고 `nh_harun_down` 그리고 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`dead_edwin_sorel`)); [원장 하룬 벨](../03_NPC_Database/harun_vell.md) (꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`)); [원장의 호위 수사](../03_NPC_Database/noonhold__abbot_guard_0.md) (꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`)); [원장의 호위 수사](../03_NPC_Database/noonhold__abbot_guard_1.md) (꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`)); [원장의 호위 수사](../03_NPC_Database/noonhold__abbot_guard_2.md) (꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`))
 - 살펴볼 것: 정오의 단(의학 DC 12)
 - 물체·장치: 장치 3개(`noon_glass_a`, `noon_glass_b`, `noon_great_mirror`)
 - 드나드는 길: 위층으로 올라가기
@@ -160,7 +160,7 @@
 
 ### 한낮 본당
 
-`hall` · 건물 1층 · `data/maps/noonhold.json:1114`
+`hall` · 건물 1층 · `data/maps/noonhold.json:1144`
 
 도면 메모: 한낮 본당 — 1층 회중석, 2층 숙사(참회방 = 유니·욜, 순례 명부, 알 부화실), 3층 정오의 방(하룬, 거울 둘), 지하 재 창고(옛 원장, 재 된 순례자, 협곡으로 난 재 구멍)
 
@@ -201,9 +201,9 @@
 | [한낮의 수사](../03_NPC_Database/noonhold__nave_monk_0.md) | 한낮 본당 | 47,19 | noon_monks | 꺼짐(`nh_mirror_broken`) | [nh_monk](../04_Dialogue_Database/nh_monk.md) | `235` |
 | [숙사 지기 수사](../03_NPC_Database/noonhold__dorm_monk.md) | (이름 없는 구역 `noon_dorm`) | 172,7 | noon_monks | 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`nh_monks_told`) | [nh_monk](../04_Dialogue_Database/nh_monk.md) | `247` |
 | [원장 하룬 벨](../03_NPC_Database/harun_vell.md) | 정오의 방 | 174,35 | noon_abbot | 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`) | [nh_harun](../04_Dialogue_Database/nh_harun.md) | `259` |
-| [한낮의 파수 수사](../03_NPC_Database/_groups.md#noonholdabbot_guard_0) | 정오의 방 | 171,32 | noon_abbot | 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`) | — | `271` |
-| [한낮의 파수 수사](../03_NPC_Database/_groups.md#noonholdabbot_guard_0) | 정오의 방 | 177,32 | noon_abbot | 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`) | — | `272` |
-| [한낮의 수사](../03_NPC_Database/_groups.md#noonholdabbot_guard_2) | 정오의 방 | 168,37 | noon_abbot | 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`) | — | `273` |
+| [원장의 호위 수사](../03_NPC_Database/noonhold__abbot_guard_0.md) | 정오의 방 | 171,32 | noon_abbot | 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`) | [st_abbot_guard_a](../04_Dialogue_Database/st_abbot_guard_a.md) | `271` |
+| [원장의 호위 수사](../03_NPC_Database/noonhold__abbot_guard_1.md) | 정오의 방 | 177,32 | noon_abbot | 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`) | [st_abbot_guard_b](../04_Dialogue_Database/st_abbot_guard_b.md) | `272` |
+| [원장의 호위 수사](../03_NPC_Database/noonhold__abbot_guard_2.md) | 정오의 방 | 168,37 | noon_abbot | 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`) | [st_abbot_guard_c](../04_Dialogue_Database/st_abbot_guard_c.md) | `273` |
 | [저녁을 보는 수사](../03_NPC_Database/noonhold__dusk_monk_0.md) | 거울 뜰 | 41,43 | noon_monks | (`nh_mirrors_dark` 또는 `nh_mirror_broken`) | [nh_monk](../04_Dialogue_Database/nh_monk.md) | `275` |
 | [저녁을 보는 수사](../03_NPC_Database/noonhold__dusk_monk_0.md) | 거울 뜰 | 37,41 | noon_monks | (`nh_mirrors_dark` 또는 `nh_mirror_broken`) | [nh_monk](../04_Dialogue_Database/nh_monk.md) | `287` |
 
@@ -271,32 +271,32 @@
 
 **처마의 우물** `dry_well` — 자연 DC 9 · 칸 54,68 · 순례자 처마 · `data/maps/noonhold.json:691`
 
-- 성공: 돌벽의 물때가 지금 물보다 두 뼘은 위에 있습니다. 위쪽 거울이 바위를 데우는 바람에 샘이 마르고 있는 겁니다. 거울이 더 밝아지면 이 우물은 끝입니다.
+- 성공: 돌벽의 물때가 지금 물보다 두 뼘은 위에 있습니다. 위쪽 거울이 바위를 데우면서 샘이 마르고 있습니다. 거울이 더 밝아지면 이 우물은 끝입니다.
 - 실패: 돌멩이를 떨어뜨리니 물소리가 한참 만에 올라옵니다. 수도원 사람들이 마시는 우물치고는 두레박 줄이 너무 깁니다.
 
-**강론대의 두루마리** `nave_sermon` — 종교 DC 11 · 칸 38,13 · 한낮 본당 · `data/maps/noonhold.json:1172`
+**강론대의 두루마리** `nave_sermon` — 종교 DC 11 · 칸 38,13 · 한낮 본당 · `data/maps/noonhold.json:1202`
 
 - 성공: 강론대에는 새 원장의 글씨가 펼쳐져 있습니다. 「해는 지지 않는다. 우리가 눈을 돌릴 뿐이다.」 그런데 그 밑으로 누가 긁어 지운 옛 강론이 비칩니다. 「일을 마쳤으면 그늘에 앉아라. 브란께서는 저녁밥 냄새를 좋아하신다.」 — 켜지는 태그 [`nh_old_sermon`](../10_World_State_and_Flags/flags_klmn.md#nh_old_sermon)
 - 실패: 강론대에 두루마리가 펼쳐져 있습니다. 「해는 지지 않는다. 우리가 눈을 돌릴 뿐이다.」 양피지가 여기만 얇습니다. 그늘에서 비춰 보면 다를 것 같은데, 이 방에는 그늘이 없네요.
 
-**순례 명부** `pilgrim_register` — 조사 DC 11 · 칸 181,4 · (이름 없는 구역 `noon_dorm`) · `data/maps/noonhold.json:1273`
+**순례 명부** `pilgrim_register` — 조사 DC 11 · 칸 181,4 · (이름 없는 구역 `noon_dorm`) · `data/maps/noonhold.json:1303`
 
 - 성공: 해가 흔들린 밤부터 스물세 명이 이름을 올렸고, 이름마다 손등의 반쪽 해와 작은 원이 그려져 있습니다. 스물두 원은 채워져 '정오에 듦'이라 적혔는데, 나간 날을 적는 칸은 하나도 쓰지 않았습니다. 마지막 이름 욜 하른의 원만 아직 비어 있습니다. — 켜지는 태그 [`nh_register`](../10_World_State_and_Flags/flags_klmn.md#nh_register)
 - 실패: 해가 흔들린 밤부터 스물세 명이 들어왔고, '정오에 듦'이라는 글이 줄줄이 이어집니다. 나간 사람을 찾아 넘겨 보지만 볕에 바랜 칸뿐입니다. — 켜지는 태그 [`nh_register`](../10_World_State_and_Flags/flags_klmn.md#nh_register)
 
-**신발 선반** `shoe_shelf` — 통찰 DC 9 · 칸 170,3 · (이름 없는 구역 `noon_dorm`) · `data/maps/noonhold.json:1295`
+**신발 선반** `shoe_shelf` — 통찰 DC 9 · 칸 170,3 · (이름 없는 구역 `noon_dorm`) · `data/maps/noonhold.json:1325`
 
-- 성공: 순례자들은 신을 벗고 본당에 듭니다. 선반에는 신 스물두 켤레가 나갈 때 신기 좋게 놓여 있습니다. 가장 오래된 것에도 거미줄이 없으니, 누가 날마다 털어 주는 모양입니다. — 켜지는 태그 [`nh_shoes`](../10_World_State_and_Flags/flags_klmn.md#nh_shoes)
+- 성공: 순례자들은 신을 벗고 본당에 듭니다. 선반에는 신 스물두 켤레가 나갈 때 신기 좋게 놓여 있습니다. 가장 오래된 것에도 거미줄이 없습니다. — 켜지는 태그 [`nh_shoes`](../10_World_State_and_Flags/flags_klmn.md#nh_shoes)
 - 실패: 신이 스물두 켤레 놓여 있습니다. 나갈 때 신기 좋으라고 누가 앞코를 모두 문 쪽으로 돌려놓았습니다. — 켜지는 태그 [`nh_shoes`](../10_World_State_and_Flags/flags_klmn.md#nh_shoes)
 
-**정오의 단** `noon_altar` — 의학 DC 12 · 칸 174,34 · 정오의 방 · `data/maps/noonhold.json:1419`
+**정오의 단** `noon_altar` — 의학 DC 12 · 칸 174,34 · 정오의 방 · `data/maps/noonhold.json:1449`
 
 - 성공: 돌판에 [red]손 모양이 스물두 번[/red] 겹쳐 탔습니다. 모두 왼손이고, 손등이 위를 향했습니다. 표식은 정말 사라졌지만 손도 함께 사라졌습니다. 빛이 표식에서 멈춘 자국은 하나도 없습니다. — 켜지는 태그 [`nh_altar_hands`](../10_World_State_and_Flags/flags_klmn.md#nh_altar_hands)
 - 실패: 돌판에 손 모양이 몇 번이고 겹쳐 탔습니다. 돌 사이 줄눈마다 재가 끼어 있습니다. — 켜지는 태그 [`nh_altar_hands`](../10_World_State_and_Flags/flags_klmn.md#nh_altar_hands)
 
-**재 더미** `ash_heap` — 의학 DC 11 · 칸 171,59 · 재 창고 · `data/maps/noonhold.json:1531`
+**재 더미** `ash_heap` — 의학 DC 11 · 칸 171,59 · 재 창고 · `data/maps/noonhold.json:1561`
 
-- 성공: 이것은 장작을 태운 재가 아닙니다. 단추와 죔쇠가 있고, 녹아서 유리에 엉긴 반지와 아이 신발의 징도 있습니다. 누군가 쇠붙이를 체로 골라내고는, 차마 버리지 못해 항아리에 담아 둔 모양입니다. — 켜지는 태그 [`nh_ash_seen`](../10_World_State_and_Flags/flags_klmn.md#nh_ash_seen)
+- 성공: 이것은 장작을 태운 재가 아닙니다. 단추와 죔쇠가 있고, 녹아서 유리에 엉긴 반지와 아이 신발의 징도 있습니다. 누군가 쇠붙이를 체로 골라내고, 버리지 않고 항아리에 담아 두었습니다. — 켜지는 태그 [`nh_ash_seen`](../10_World_State_and_Flags/flags_klmn.md#nh_ash_seen)
 - 실패: 장작을 태운 재라기에는 너무 곱습니다. 재를 헤치던 손끝에 단추 하나가 걸립니다. 손이 거기서 멎습니다. — 켜지는 태그 [`nh_ash_seen`](../10_World_State_and_Flags/flags_klmn.md#nh_ash_seen)
 
 ## 물체·장치·상자
@@ -321,16 +321,16 @@
 | `ledge_chest` | 상자·담긴 물건(잠김) | 마른 폭포 협곡 | 9,52 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×38, [정오의 연고](../07_Item_and_Equipment_Database/item_potion.md#noon_salve) ×1, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>정해진 전리품: [희미한 빛의 장갑](../07_Item_and_Equipment_Database/magic_accessories.md#gloves_of_pale_glow)<br>내구 12 · AC 15 | `576` |
 | `shelf_crate` | 상자·담긴 물건 | 미끼 터 | 77,51 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×13, [보급 꾸러미](../07_Item_and_Equipment_Database/item_food.md#supply_pack) ×1<br>내구 8 · AC 15 | `586` |
 | `eaves_crate` | 상자·담긴 물건 | 순례자 처마 | 59,75 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×8, [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) ×2<br>내구 8 · AC 15 | `587` |
-| `nave_pantry` | 상자·담긴 물건 | 한낮 본당 | 49,13 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×14, [성수](../07_Item_and_Equipment_Database/item_gear.md#holy_water) ×1, [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) ×3<br>내구 8 · AC 15 | `1188` |
-| `penance_door` | 문(잠김) | (이름 없는 구역 `noon_dorm`) | 176,9 | 잠김 DC 15<br>내구 22 · AC 15 | `1242` |
-| `egg_cradle` | 장치 | (이름 없는 구역 `noon_dorm`) | 183,13 | 작동 → 깃발 `nh_has_egg` 켬 · note {"en": "The egg turns over once in your arms", "ko": "알이 품 안에서 한 번 뒤척입니다"}<br>내구 30 · AC 19 | `1253` |
-| `dorm_crate` | 상자·담긴 물건 | (이름 없는 구역 `noon_dorm`) | 164,5 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×11, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1, [보급 꾸러미](../07_Item_and_Equipment_Database/item_food.md#supply_pack) ×1<br>내구 8 · AC 15 | `1269` |
-| `noon_glass_a` | 장치 | 정오의 방 | 165,35 | 판정 운동 DC 11<br>작동 → action noon_mace · dim abbot_harun · note {"en": "The light on the mace sinks", "ko": "철퇴의 빛이 사그라듭니다"}<br>작동 → action noon_brand · dim abbot_harun · note {"en": "The glow on the brand cools", "ko": "달군 쇠의 빛이 식습니다"}<br>작동 → action noon_ray · dim abbot_harun · note {"en": "The beam grows thin", "ko": "빛줄기가 가늘어집니다"}<br>내구 30 · AC 19 | `1355` |
-| `noon_glass_b` | 장치 | 정오의 방 | 183,35 | 판정 운동 DC 11<br>작동 → action noon_mace · dim abbot_harun · note {"en": "The light on the mace sinks", "ko": "철퇴의 빛이 사그라듭니다"}<br>작동 → action noon_brand · dim abbot_harun · note {"en": "The glow on the brand cools", "ko": "달군 쇠의 빛이 식습니다"}<br>작동 → action noon_ray · dim abbot_harun · note {"en": "The beam grows thin", "ko": "빛줄기가 가늘어집니다"}<br>내구 30 · AC 19 | `1377` |
-| `noon_great_mirror` | 장치 | 정오의 방 | 174,31 | 쓸 수 있는 조건: `nh_harun_down` 그리고 `dead_edwin_sorel` 그리고 꺼짐(`nh_mirrors_dark`)<br>작동 → 깃발 `nh_mirror_broken` 켬 · note {"en": "The light spills across the floor and soaks away", "ko": "빛이 바닥에 쏟아졌다가 스며듭니다"}<br>내구 30 · AC 19 | `1399` |
-| `edwin_door` | 문(잠김) | 재 창고 | 179,60 | 잠김 DC 15<br>내구 35 · AC 18 | `1488` |
-| `cellar_mirror` | 장치 | 재 창고 | 167,66 | 판정 감지 DC 11<br>작동 → 빛 cellar_mirror_l<br>작동 → note {"en": "one of the ash-figures settles in the light", "ko": "재 하나가 빛 속에서 가라앉습니다"} · vanish ash_pilgrim<br>내구 30 · AC 19 | `1499` |
-| `cellar_chest` | 상자·담긴 물건(잠김) | 재 창고 | 183,70 | 잠김 DC 15<br>안에 든 것: [재 유리구슬](../07_Item_and_Equipment_Database/item_gear.md#ash_glass_beads) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×52, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>내구 12 · AC 15 | `1518` |
+| `nave_pantry` | 상자·담긴 물건 | 한낮 본당 | 49,13 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×14, [성수](../07_Item_and_Equipment_Database/item_gear.md#holy_water) ×1, [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) ×3<br>내구 8 · AC 15 | `1218` |
+| `penance_door` | 문(잠김) | (이름 없는 구역 `noon_dorm`) | 176,9 | 잠김 DC 15<br>내구 22 · AC 15 | `1272` |
+| `egg_cradle` | 장치 | (이름 없는 구역 `noon_dorm`) | 183,13 | 작동 → 깃발 `nh_has_egg` 켬 · note {"en": "The egg turns over once in your arms", "ko": "알이 품 안에서 한 번 뒤척입니다"}<br>내구 30 · AC 19 | `1283` |
+| `dorm_crate` | 상자·담긴 물건 | (이름 없는 구역 `noon_dorm`) | 164,5 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×11, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1, [보급 꾸러미](../07_Item_and_Equipment_Database/item_food.md#supply_pack) ×1<br>내구 8 · AC 15 | `1299` |
+| `noon_glass_a` | 장치 | 정오의 방 | 165,35 | 판정 운동 DC 11<br>작동 → action noon_mace · dim abbot_harun · note {"en": "The light on the mace sinks", "ko": "철퇴의 빛이 사그라듭니다"}<br>작동 → action noon_brand · dim abbot_harun · note {"en": "The glow on the brand cools", "ko": "달군 쇠의 빛이 식습니다"}<br>작동 → action noon_ray · dim abbot_harun · note {"en": "The beam grows thin", "ko": "빛줄기가 가늘어집니다"}<br>내구 30 · AC 19 | `1385` |
+| `noon_glass_b` | 장치 | 정오의 방 | 183,35 | 판정 운동 DC 11<br>작동 → action noon_mace · dim abbot_harun · note {"en": "The light on the mace sinks", "ko": "철퇴의 빛이 사그라듭니다"}<br>작동 → action noon_brand · dim abbot_harun · note {"en": "The glow on the brand cools", "ko": "달군 쇠의 빛이 식습니다"}<br>작동 → action noon_ray · dim abbot_harun · note {"en": "The beam grows thin", "ko": "빛줄기가 가늘어집니다"}<br>내구 30 · AC 19 | `1407` |
+| `noon_great_mirror` | 장치 | 정오의 방 | 174,31 | 쓸 수 있는 조건: `nh_harun_down` 그리고 `dead_edwin_sorel` 그리고 꺼짐(`nh_mirrors_dark`)<br>작동 → 깃발 `nh_mirror_broken` 켬 · note {"en": "The light spills across the floor and soaks away", "ko": "빛이 바닥에 쏟아졌다가 스며듭니다"}<br>내구 30 · AC 19 | `1429` |
+| `edwin_door` | 문(잠김) | 재 창고 | 179,60 | 잠김 DC 15<br>내구 35 · AC 18 | `1518` |
+| `cellar_mirror` | 장치 | 재 창고 | 167,66 | 판정 감지 DC 11<br>작동 → 빛 cellar_mirror_l<br>작동 → note {"en": "one of the ash-figures settles in the light", "ko": "재 하나가 빛 속에서 가라앉습니다"} · vanish ash_pilgrim<br>내구 30 · AC 19 | `1529` |
+| `cellar_chest` | 상자·담긴 물건(잠김) | 재 창고 | 183,70 | 잠김 DC 15<br>안에 든 것: [재 유리구슬](../07_Item_and_Equipment_Database/item_gear.md#ash_glass_beads) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×52, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>내구 12 · AC 15 | `1548` |
 
 ## 층·굴·지름길
 
@@ -429,6 +429,9 @@
 | 대화 | [nh_wyvern](../04_Dialogue_Database/nh_wyvern.md) | 의 벼랑의 푸른 어미에게 말 걸기(칸 67,31) — 꺼짐(`nh_bait_set`) 그리고 꺼짐(`nh_wyvern_left`); 구역 진입:  구역 「와이번 둥지」(`wyvern_nest`) · 필요한 인물 `wyvern_mother` — 꺼짐(`nh_wyvern_slain`) 그리고 꺼짐(`nh_wyvern_left`) |
 | 대화 | [nh_yol](../04_Dialogue_Database/nh_yol.md) | 의 욜 하른에게 말 걸기(칸 46,67) — `nh_yol_free` 그리고 꺼짐(`dead_yol_harn`); 의 욜 하른에게 말 걸기(칸 182,9) — 꺼짐(`nh_yol_free`) 그리고 꺼짐(`nh_yol_burned`) 그리고 꺼짐(`dead_yol_harn`) |
 | 대화 | [nh_yuni](../04_Dialogue_Database/nh_yuni.md) | 의 견습 수사 유니에게 말 걸기(칸 35,70) — `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`); 의 견습 수사 유니에게 말 걸기(칸 180,8) — 꺼짐(`nh_yuni_free`) 그리고 꺼짐(`dead_nh_yuni`) |
+| 대화 | [st_abbot_guard_a](../04_Dialogue_Database/st_abbot_guard_a.md) | 의 한낮의 파수 수사에게 말 걸기(칸 171,32) — 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`) |
+| 대화 | [st_abbot_guard_b](../04_Dialogue_Database/st_abbot_guard_b.md) | 의 한낮의 파수 수사에게 말 걸기(칸 177,32) — 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`) |
+| 대화 | [st_abbot_guard_c](../04_Dialogue_Database/st_abbot_guard_c.md) | 의 한낮의 수사에게 말 걸기(칸 168,37) — 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`) |
 | 컷신 | [noonhold_arrive](../06_Event_Database/cutscenes.md#noonhold_arrive) | {"arrive": true} |
 
 ## 관련 퀘스트
@@ -443,35 +446,65 @@
 
 | 아이템 | 어디서 |
 |---|---|
+| [가장자리를 깎은 은화](../07_Item_and_Equipment_Database/item_misc.md#clipped_coin) | 품·시체 — 사냥꾼 게르트 `gert` — 조건: 꺼짐(`nh_mirrors_bright`) 그리고 꺼짐(`dead_nh_gert`) |
 | [곤봉](../07_Item_and_Equipment_Database/basic_weapons_armor.md#club) | 품·시체 — 저녁을 보는 수사 2명(총 ×2)<br>품·시체 — 옛 원장 에드빈 2명(총 ×2)<br>품·시체 — 원장 에드빈 `edwin_court` — 조건: `nh_mirrors_dark` 그리고 꺼짐(`dead_edwin_sorel`)<br>품·시체 — 사냥꾼 게르트 2명(총 ×2)<br>품·시체 — 헤스타 하른 `hesta` — 조건: 꺼짐(`nh_hesta_lie`) 그리고 꺼짐(`dead_hesta_harn`)<br>품·시체 — 처마지기 노나 2명(총 ×2)<br>품·시체 — 욜 하른 2명(총 ×2)<br>품·시체 — 견습 수사 유니 2명(총 ×2) |
-| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `noon_coffer` ×70<br>물체·상자 `gorge_crate` ×9<br>물체·상자 `ledge_chest`(잠김 DC 15) ×38<br>물체·상자 `shelf_crate` ×13<br>물체·상자 `eaves_crate` ×8<br>물체·상자 `nave_pantry` ×14<br>물체·상자 `dorm_crate` ×11<br>물체·상자 `cellar_chest`(잠김 DC 15) ×52<br>시체 — 한낮의 파수 수사 `abbot_guard_1` ×4 — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`)<br>시체 — 한낮의 수사 `abbot_guard_2` ×8 — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`)<br>시체 — 원장 하룬 벨 `abbot_harun` ×5 — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`)<br>품·시체 — 숙사 지기 수사 `dorm_monk` ×7 — 조건: 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`nh_monks_told`)<br>품·시체 — 저녁을 보는 수사 2명(총 ×18)<br>품·시체 — 옛 원장 에드빈 2명(총 ×15)<br>품·시체 — 원장 에드빈 `edwin_court` ×3 — 조건: `nh_mirrors_dark` 그리고 꺼짐(`dead_edwin_sorel`)<br>품·시체 — 한낮의 파수 수사 3명(총 ×23)<br>품·시체 — 한낮의 수사 3명(총 ×19)<br>품·시체 — 문지기 수사 가브 `gav` ×7 — 조건: 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`)<br>품·시체 — 사냥꾼 게르트 2명(총 ×4)<br>품·시체 — 헤스타 하른 `hesta` — 조건: 꺼짐(`nh_hesta_lie`) 그리고 꺼짐(`dead_hesta_harn`)<br>품·시체 — 처마지기 노나 2명(총 ×5)<br>품·시체 — 욜 하른 2명(총 ×7)<br>품·시체 — 견습 수사 유니 2명(총 ×12) |
+| [궁정 스위트 와인](../07_Item_and_Equipment_Database/item_food.md#sweet_court_wine) | 품·시체 — 옛 원장 에드빈 `edwin` — 조건: 꺼짐(`nh_edwin_free`) 그리고 꺼짐(`dead_edwin_sorel`) |
+| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `noon_coffer` ×70<br>물체·상자 `gorge_crate` ×9<br>물체·상자 `ledge_chest`(잠김 DC 15) ×38<br>물체·상자 `shelf_crate` ×13<br>물체·상자 `eaves_crate` ×8<br>물체·상자 `nave_pantry` ×14<br>물체·상자 `dorm_crate` ×11<br>물체·상자 `cellar_chest`(잠김 DC 15) ×52<br>시체 — 한낮의 파수 수사 `abbot_guard_1` ×7 — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`)<br>시체 — 한낮의 수사 `abbot_guard_2` ×6 — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`)<br>시체 — 원장 하룬 벨 `abbot_harun` ×4 — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`)<br>품·시체 — 숙사 지기 수사 `dorm_monk` ×7 — 조건: 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`nh_monks_told`)<br>품·시체 — 저녁을 보는 수사 2명(총 ×18)<br>품·시체 — 옛 원장 에드빈 2명(총 ×15)<br>품·시체 — 원장 에드빈 `edwin_court` ×3 — 조건: `nh_mirrors_dark` 그리고 꺼짐(`dead_edwin_sorel`)<br>품·시체 — 한낮의 파수 수사 3명(총 ×23)<br>품·시체 — 한낮의 수사 3명(총 ×19)<br>품·시체 — 문지기 수사 가브 `gav` ×7 — 조건: 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`)<br>품·시체 — 사냥꾼 게르트 2명(총 ×4)<br>품·시체 — 헤스타 하른 `hesta` — 조건: 꺼짐(`nh_hesta_lie`) 그리고 꺼짐(`dead_hesta_harn`)<br>품·시체 — 처마지기 노나 2명(총 ×5)<br>품·시체 — 욜 하른 2명(총 ×7)<br>품·시체 — 견습 수사 유니 2명(총 ×12) |
 | [기도 패](../07_Item_and_Equipment_Database/item_material.md#prayer_tag) | 시체 — 한낮의 파수 수사 2명(총 ×2)<br>시체 — 한낮의 수사 `abbot_guard_2` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`) |
 | [기름병](../07_Item_and_Equipment_Database/item_gear.md#oil_flask) | 물체·상자 `gorge_crate` |
+| [깨끗한 붕대](../07_Item_and_Equipment_Database/item_misc.md#bandage) | 시체 — 재가 된 순례자 `cellar_ash_1` |
 | [깨진 정오](../07_Item_and_Equipment_Database/magic_weapons.md#shard_of_noon) | 대화 [nh_edwin_noon/smash](../04_Dialogue_Database/nh_edwin_noon.md#node-smash) 선택지 1 |
 | [날개의 부적](../07_Item_and_Equipment_Database/magic_accessories.md#wing_charm) | 대화 [nh_wyvern/calm](../04_Dialogue_Database/nh_wyvern.md#node-calm) 선택지 1 |
-| [독샘](../07_Item_and_Equipment_Database/item_material.md#venom_gland) | 시체 — 벼랑의 푸른 어미 `wyvern_baited` — 조건: `nh_bait_set` 그리고 꺼짐(`nh_wyvern_left`) |
+| [녹슨 고리쇠](../07_Item_and_Equipment_Database/item_misc.md#rusty_buckle) | 시체 — 한낮의 수사 `abbot_guard_2` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`)<br>품·시체 — 욜 하른 `yol_eaves` — 조건: `nh_yol_free` 그리고 꺼짐(`dead_yol_harn`) |
+| [달걀](../07_Item_and_Equipment_Database/item_food.md#chicken_egg) | 품·시체 — 한낮의 파수 수사 `gate_warden_1` — 조건: 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) |
+| [독샘](../07_Item_and_Equipment_Database/item_material.md#venom_gland) | 품·시체 — 한낮의 파수 수사 `gate_warden_2` — 조건: 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`)<br>시체 — 벼랑의 푸른 어미 `wyvern_baited` — 조건: `nh_bait_set` 그리고 꺼짐(`nh_wyvern_left`) |
+| [딱딱해진 빵](../07_Item_and_Equipment_Database/item_food.md#stale_bread) | 품·시체 — 문지기 수사 가브 `gav` — 조건: 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) |
+| [마른 잉크병](../07_Item_and_Equipment_Database/item_misc.md#ink_pot) | 품·시체 — 견습 수사 유니 `yuni_cell` — 조건: 꺼짐(`nh_yuni_free`) 그리고 꺼짐(`dead_nh_yuni`) |
+| [마법사의 잉크](../07_Item_and_Equipment_Database/item_material.md#star_ink) | 품·시체 — 옛 원장 에드빈 `edwin_noon` — 조건: `nh_edwin_free` 그리고 `nh_harun_down` 그리고 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`dead_edwin_sorel`) |
+| [매운 돼지고기 소시지](../07_Item_and_Equipment_Database/item_food.md#spicy_pork_sausage) | 품·시체 — 저녁을 보는 수사 `dusk_monk_1` — 조건: (`nh_mirrors_dark` 또는 `nh_mirror_broken`)<br>품·시체 — 견습 수사 유니 `yuni_cell` — 조건: 꺼짐(`nh_yuni_free`) 그리고 꺼짐(`dead_nh_yuni`) |
 | [메이스](../07_Item_and_Equipment_Database/basic_weapons_armor.md#mace) | 시체 — 한낮의 수사 `abbot_guard_2` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`)<br>품·시체 — 한낮의 수사 3명(총 ×3) |
+| [배](../07_Item_and_Equipment_Database/item_food.md#pear) | 시체 — 한낮의 수사 `abbot_guard_2` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`) |
 | [보급 꾸러미](../07_Item_and_Equipment_Database/item_food.md#supply_pack) | 물체·상자 `gorge_crate`<br>물체·상자 `shelf_crate`<br>물체·상자 `dorm_crate` |
+| [부러진 칼날](../07_Item_and_Equipment_Database/item_misc.md#broken_blade) | 품·시체 — 처마지기 노나 `nona_back` — 조건: `nh_mirrors_bright` 그리고 (`nh_mirrors_dark` 또는 `nh_mirror_broken`) 그리고 꺼짐(`dead_nh_nona`)<br>품·시체 — 견습 수사 유니 `yuni_eaves` — 조건: `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`) |
 | [부장 은화](../07_Item_and_Equipment_Database/item_material.md#grave_silver) | 시체 — 재가 된 순례자 `cellar_ash_1` ×2<br>증원 시체 — 재가 된 순례자(조우 `nh_gorge`) |
+| [비스킷](../07_Item_and_Equipment_Database/item_food.md#biscuit) | 품·시체 — 한낮의 수사 `nave_monk_1` — 조건: 꺼짐(`nh_mirror_broken`) |
 | [빨간 사과](../07_Item_and_Equipment_Database/item_food.md#red_apple) | 품·시체 — 원장 에드빈 `edwin_court` — 조건: `nh_mirrors_dark` 그리고 꺼짐(`dead_edwin_sorel`)<br>품·시체 — 옛 원장 에드빈 `edwin_noon` — 조건: `nh_edwin_free` 그리고 `nh_harun_down` 그리고 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`dead_edwin_sorel`)<br>품·시체 — 욜 하른 `yol_cell` — 조건: 꺼짐(`nh_yol_free`) 그리고 꺼짐(`nh_yol_burned`) 그리고 꺼짐(`dead_yol_harn`)<br>품·시체 — 견습 수사 유니 `yuni_cell` — 조건: 꺼짐(`nh_yuni_free`) 그리고 꺼짐(`dead_nh_yuni`) |
 | [사뿐한 낙하의 장화](../07_Item_and_Equipment_Database/magic_accessories.md#boots_of_drifting_descent) | 이름 있는 전리품 — 벼랑의 푸른 어미 `wyvern_mother` — 조건: 꺼짐(`nh_bait_set`) 그리고 꺼짐(`nh_wyvern_left`) |
+| [생선 머리](../07_Item_and_Equipment_Database/item_food.md#fish_head) | 시체 — 한낮의 파수 수사 `abbot_guard_0` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`) |
 | [성수](../07_Item_and_Equipment_Database/item_gear.md#holy_water) | 물체·상자 `nave_pantry`<br>시체 — 한낮의 파수 수사 `abbot_guard_0` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`)<br>품·시체 — 숙사 지기 수사 `dorm_monk` — 조건: 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`nh_monks_told`)<br>품·시체 — 저녁을 보는 수사 2명(총 ×2)<br>품·시체 — 한낮의 파수 수사 `gate_warden_2` — 조건: 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`)<br>품·시체 — 한낮의 수사 `nave_monk_0` — 조건: 꺼짐(`nh_mirror_broken`) |
+| [쇳조각](../07_Item_and_Equipment_Database/item_misc.md#iron_scrap) | 품·시체 — 옛 원장 에드빈 `edwin` — 조건: 꺼짐(`nh_edwin_free`) 그리고 꺼짐(`dead_edwin_sorel`) |
 | [수의 조각](../07_Item_and_Equipment_Database/item_material.md#shroud_scrap) | 시체 — 재가 된 순례자 4명(총 ×4) |
+| [시큼한 빵](../07_Item_and_Equipment_Database/item_food.md#sourdough_bread) | 품·시체 — 저녁을 보는 수사 `dusk_monk_0` — 조건: (`nh_mirrors_dark` 또는 `nh_mirror_broken`) |
+| [어디 것인지 모를 열쇠](../07_Item_and_Equipment_Database/item_misc.md#rusted_trap_key) | 시체 — 원장 하룬 벨 `abbot_harun` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`) |
 | [엄한 심판자의 가면](../07_Item_and_Equipment_Database/magic_accessories.md#stern_judges_mask) | 이름 있는 전리품 — 원장 하룬 벨 `abbot_harun` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`) |
 | [와이번의 목깃](../07_Item_and_Equipment_Database/item_material.md#wyvern_plume) | 시체 — 벼랑의 푸른 어미 2명(총 ×2) |
+| [완두콩 수프](../07_Item_and_Equipment_Database/item_food.md#split_pea_soup) | 시체 — 한낮의 파수 수사 `abbot_guard_1` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`) |
 | [원장의 볕 장갑](../07_Item_and_Equipment_Database/magic_accessories.md#abbots_sun_gloves) | 대화 [nh_harun/deal_yol](../04_Dialogue_Database/nh_harun.md#node-deal_yol) 선택지 1<br>대화 [nh_harun/deal](../04_Dialogue_Database/nh_harun.md#node-deal) 선택지 1 |
+| [으깬 감자](../07_Item_and_Equipment_Database/item_food.md#mashed_potatoes) | 품·시체 — 한낮의 수사 `nave_monk_0` — 조건: 꺼짐(`nh_mirror_broken`) |
 | [재 유리구슬](../07_Item_and_Equipment_Database/item_gear.md#ash_glass_beads) | 물체·상자 `cellar_chest`(잠김 DC 15)<br>대화 [nh_hesta/truth](../04_Dialogue_Database/nh_hesta.md#node-truth) 선택지 1 |
-| [저녁 향](../07_Item_and_Equipment_Database/item_material.md#evening_incense) | 시체 — 한낮의 파수 수사 `abbot_guard_0` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`)<br>시체 — 원장 하룬 벨 `abbot_harun` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`) |
+| [저녁 향](../07_Item_and_Equipment_Database/item_material.md#evening_incense) | 시체 — 한낮의 파수 수사 `abbot_guard_0` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`)<br>시체 — 원장 하룬 벨 `abbot_harun` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`)<br>품·시체 — 저녁을 보는 수사 `dusk_monk_0` — 조건: (`nh_mirrors_dark` 또는 `nh_mirror_broken`)<br>품·시체 — 한낮의 수사 `nave_monk_1` — 조건: 꺼짐(`nh_mirror_broken`) |
 | [저녁밥 전곤](../07_Item_and_Equipment_Database/magic_weapons.md#supper_mace) | 대화 [nh_edwin_noon/cover](../04_Dialogue_Database/nh_edwin_noon.md#node-cover) 선택지 1 |
 | [정오의 연고](../07_Item_and_Equipment_Database/item_potion.md#noon_salve) | 물체·상자 `noon_coffer` ×2<br>물체·상자 `ledge_chest`(잠김 DC 15)<br>대화 [nh_yuni/eaves](../04_Dialogue_Database/nh_yuni.md#node-eaves) 선택지 1 ×2 |
+| [주머니 속 빵 껍질](../07_Item_and_Equipment_Database/item_misc.md#stale_crust) | 품·시체 — 사냥꾼 게르트 `gert_back` — 조건: `nh_mirrors_bright` 그리고 (`nh_mirrors_dark` 또는 `nh_mirror_broken`) 그리고 꺼짐(`dead_nh_gert`) |
+| [주문 두루마리: 냉기 분사](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_cone_of_cold) | 시체 — 벼랑의 푸른 어미 `wyvern_mother` — 조건: 꺼짐(`nh_bait_set`) 그리고 꺼짐(`nh_wyvern_left`) |
+| [주문 두루마리: 독 광선](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_ray_of_sickness) | 시체 — 한낮의 파수 수사 `abbot_guard_0` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`) |
+| [주문 두루마리: 성역](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_sanctuary) | 시체 — 재가 되라고 말하던 이 `gorge_ash_3` |
+| [쥐 꼬치 튀김](../07_Item_and_Equipment_Database/item_food.md#fried_rat_skewer) | 시체 — 원장 하룬 벨 `abbot_harun` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`) |
 | [짐승 송곳니](../07_Item_and_Equipment_Database/item_material.md#beast_fang) | 시체 — 벼랑의 푸른 어미 2명(총 ×5) |
+| [채소 수프](../07_Item_and_Equipment_Database/item_food.md#vegetable_soup) | 품·시체 — 숙사 지기 수사 `dorm_monk` — 조건: 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`nh_monks_told`) |
 | [천 계단 샌들](../07_Item_and_Equipment_Database/magic_accessories.md#thousand_step_sandals) | 대화 [nh_hesta/home](../04_Dialogue_Database/nh_hesta.md#node-home) 선택지 1 |
 | [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) | 물체·상자 `ledge_chest`(잠김 DC 15)<br>물체·상자 `dorm_crate`<br>물체·상자 `cellar_chest`(잠김 DC 15)<br>대화 [nh_gert/left](../04_Dialogue_Database/nh_gert.md#node-left) 선택지 1 ×2 |
+| [타다 남은 초](../07_Item_and_Equipment_Database/item_misc.md#candle_stub) | 시체 — 한낮의 파수 수사 `abbot_guard_1` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`)<br>시체 — 재가 되라고 말하던 이 `gorge_ash_3`<br>품·시체 — 처마지기 노나 `nona` — 조건: 꺼짐(`nh_mirrors_bright`) 그리고 꺼짐(`dead_nh_nona`) |
+| [태엽 부스러기](../07_Item_and_Equipment_Database/item_material.md#clear_spring) | 시체 — 원장 하룬 벨 `abbot_harun` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`) |
 | [푸른 비늘 망토](../07_Item_and_Equipment_Database/magic_accessories.md#blue_scale_cloak) | 대화 [nh_gert/slain](../04_Dialogue_Database/nh_gert.md#node-slain) 선택지 1 |
-| [한낮 유리](../07_Item_and_Equipment_Database/item_material.md#noon_glass) | 함정 `cellar_noon_glass` 해체(DC 15) ×3<br>시체 — 한낮의 파수 수사 `abbot_guard_1` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`)<br>시체 — 원장 하룬 벨 `abbot_harun` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`)<br>시체 — 재가 된 순례자 `cellar_ash_1`<br>증원 시체 — 재가 된 순례자(조우 `nh_gorge`) |
+| [한낮 유리](../07_Item_and_Equipment_Database/item_material.md#noon_glass) | 함정 `cellar_noon_glass` 해체(DC 15) ×3<br>시체 — 한낮의 파수 수사 `abbot_guard_1` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`)<br>시체 — 재가 된 순례자 `cellar_ash_1`<br>시체 — 재가 되라고 말하던 이 `gorge_ash_3`<br>증원 시체 — 재가 된 순례자(조우 `nh_gorge`) |
 | [해독제](../07_Item_and_Equipment_Database/item_potion.md#antidote) | 대화 [nh_gert/left](../04_Dialogue_Database/nh_gert.md#node-left) 선택지 1 |
 | [해를 세 든 렌즈](../07_Item_and_Equipment_Database/magic_accessories.md#noon_lens) | 물체·상자 `noon_coffer` |
+| [햇살 멜론 반쪽](../07_Item_and_Equipment_Database/item_food.md#sunmelon_half) | 품·시체 — 원장 에드빈 `edwin_court` — 조건: `nh_mirrors_dark` 그리고 꺼짐(`dead_edwin_sorel`) |
+| [홀씨 갓](../07_Item_and_Equipment_Database/item_material.md#spore_cap) | 시체 — 한낮의 파수 수사 `abbot_guard_1` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`)<br>품·시체 — 숙사 지기 수사 `dorm_monk` — 조건: 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`nh_monks_told`) |
+| [횃불 밑동](../07_Item_and_Equipment_Database/item_misc.md#torch_stub) | 품·시체 — 헤스타 하른 `hesta` — 조건: 꺼짐(`nh_hesta_lie`) 그리고 꺼짐(`dead_hesta_harn`) |
 | [희미한 빛의 장갑](../07_Item_and_Equipment_Database/magic_accessories.md#gloves_of_pale_glow) | 정해진 상자 `ledge_chest` |
+| [흰 버섯](../07_Item_and_Equipment_Database/item_food.md#white_mushroom) | 시체 — 재가 되라고 말하던 이 `gorge_ash_3` |
 | [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) | 물체·상자 `eaves_crate` ×2<br>물체·상자 `nave_pantry` ×3<br>품·시체 — 사냥꾼 게르트 `gert` — 조건: 꺼짐(`nh_mirrors_bright`) 그리고 꺼짐(`dead_nh_gert`)<br>품·시체 — 헤스타 하른 `hesta` — 조건: 꺼짐(`nh_hesta_lie`) 그리고 꺼짐(`dead_hesta_harn`)<br>품·시체 — 처마지기 노나 `nona` — 조건: 꺼짐(`nh_mirrors_bright`) 그리고 꺼짐(`dead_nh_nona`)<br>품·시체 — 욜 하른 `yol_eaves` — 조건: `nh_yol_free` 그리고 꺼짐(`dead_yol_harn`)<br>품·시체 — 견습 수사 유니 `yuni_eaves` — 조건: `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`) |
 
 ## 지나가며 들리는 말

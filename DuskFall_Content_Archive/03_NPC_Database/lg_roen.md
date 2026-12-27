@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 76,81 | `lg_face_roen` | 중립 | `lg_home` 그리고 `lg_judge_free` | [lg_face_roen](../04_Dialogue_Database/lg_face_roen.md) | `data/maps/calledan.json:1493` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 76,81 | `lg_face_roen` | 중립 | `lg_home` 그리고 `lg_judge_free` | [lg_face_roen](../04_Dialogue_Database/lg_face_roen.md) | `data/maps/calledan.json:3788` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 판사의 독방 > 판사의 독방 | 130,9 | `roen` | 중립 | 꺼짐(`lg_judge_free`) 그리고 꺼짐(`dead_lg_roen`) | [lg_roen](../04_Dialogue_Database/lg_roen.md) | `data/maps/lightless_gaol.json:182` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 큰 배수로 | 52,10 | `roen_wait` | 중립 | `lg_judge_free` 그리고 꺼짐(`lg_gate_up`) 그리고 꺼짐(`dead_lg_roen`) | [lg_waiting](../04_Dialogue_Database/lg_waiting.md) | `data/maps/lightless_gaol.json:195` |
 
@@ -73,7 +73,7 @@
 | [ask](../04_Dialogue_Database/lg_roen.md#node-ask) | `rest` 2번; `out` 2번; `write` 3번; `again` 2번 | 사각거리던 펜 소리가 멎습니다. 「내가 느려지기 전에 끝까지 읽을 수 있겠소? 판결문은 [b]서른 줄[/b]이오.」 | `come`, `decline`, `rest` |
 | [decline](../04_Dialogue_Database/lg_roen.md#node-decline) | `ask` 2번 실패 | 「[stern]듣기 좋은 말이오. 듣기 좋은 말을 믿고 내려온 사람이 이 층에 여럿 있소.[/stern]」 판사는 고개를 젓고 종이를 앞으로 당겨 놓습니다. 「반쪽을 가져오시오. 쓰는 건 할 수 있으니.」 | `bye`, `write` |
 | [come](../04_Dialogue_Database/lg_roen.md#node-come) | `ask` 1번; `ask` 2번 성공 | 판사가 책을 탁 덮습니다. 십오 년 동안 늘 읽던 데를 접어 두었는데, 이번에는 접지 않았습니다. 「[stern][slow]…그렇다면 가야지.[/slow] 이건 두고 가겠소. 두드리면 조용해지는 물건인데, 광장은 조용할 필요가 없을 테니.[/stern]」 그러면서 당신 손에 묵직한 판사봉을 쥐여 줍니다. | — |
-| [sold](../04_Dialogue_Database/lg_roen.md#node-sold) | 시작 | 판사는 당신 얼굴을 보고, 빈손을 보고, 촛불로 눈을 돌립니다. 벌써 짐작한 모양입니다. 「값을 받았군. [slow]얼마였소?[/slow] …기록해 두려는 거요. 판결이 얼마에 팔렸는지도 판결의 일부니까.」 | `sold2` |
+| [sold](../04_Dialogue_Database/lg_roen.md#node-sold) | 시작 | 판사는 당신 얼굴을 보고, 빈손을 보고, 촛불로 눈을 돌립니다. 「값을 받았군. [slow]얼마였소?[/slow] …기록해 두려는 거요. 판결이 얼마에 팔렸는지도 판결의 일부니까.」 | `sold2` |
 | [sold2](../04_Dialogue_Database/lg_roen.md#node-sold2) | `sold` 1번 | 판사가 그 액수를 종이에 받아 적습니다. 「왕의 값치고는 싸군. 내 값치고는 비싸고.」 | 끝 |
 | [waiting](../04_Dialogue_Database/lg_roen.md#node-waiting) | 시작 | 판사는 읽던 줄을 손가락으로 짚은 채 당신을 맞습니다. 「아직이오? 괜찮소. 기다리는 데는 이력이 났으니.」 | — |
 | [again](../04_Dialogue_Database/lg_roen.md#node-again) | 시작 | 「방청인께서 돌아오셨군.」 | `ask`, `bye`, `write` |
@@ -95,7 +95,7 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/lg_waiting.md#node-greet) | 시작 | 물소리가 나는 곳 옆에 사람들이 등을 맞대고 앉아 있습니다. 등불은 없습니다. 그래도 숨소리만 듣고 옆에 누가 있는지 다 아는 모양입니다. | `plan` |
+| [greet](../04_Dialogue_Database/lg_waiting.md#node-greet) | 시작 | 물소리가 나는 곳 옆에 사람들이 등을 맞대고 앉아 있습니다. 등불은 없습니다. 그래도 옆에 누가 있는지 숨소리만 듣고 다 압니다. | `plan` |
 | [plan](../04_Dialogue_Database/lg_waiting.md#node-plan) | `greet` 1번 | 어둠 속에서 누군가 시험 삼아 숨을 크게 들이쉬는 소리가 납니다. 「[whisper]…네 번이면 돼요.[/whisper] 감개는 물 건너예요. 우리는 문 앞에 붙어 있을게요.」 | — |
 
 ## 이름의 책에 적히는 줄(죽으면)

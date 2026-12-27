@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 북문 앞마당 | 30,22 | `folk_3` | 중립 | (`lm_market_freed` 또는 꺼짐(`lm_uprising`)) | [lm_folk_3](../04_Dialogue_Database/lm_folk_3.md) | `data/maps/lent_market.json:144` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 북문 앞마당 | 30,22 | `folk_3` | 중립 | (`lm_market_freed` 또는 꺼짐(`lm_uprising`)) | [lm_folk_3](../04_Dialogue_Database/lm_folk_3.md) | `data/maps/lent_market.json:390` |
 
 겉모습: 인형 설정 `{"hair": "#a07040", "skin": "#e0b898", "tunic": "#7a4a6a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

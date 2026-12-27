@@ -16,15 +16,15 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [티스 마르로우](../03_NPC_Database/tis.md)에게 말 걸기(칸 59,105) | 꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`) | `data/maps/vartan_march.json:310` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [티스 마르로우](../03_NPC_Database/tis.md)에게 말 걸기(칸 59,105) | 꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`) | `data/maps/vartan_march.json:605` |
 
 ## 시작 노드
 
 | 순서 | 조건(먼저 맞는 것) | 시작 노드 | 원본 |
 |---|---|---|---|
-| 1 | `tis_coerced` | [threat](#node-threat) | `data/dialogues/recruit_tis_camp.json:207` |
-| 2 | 꺼짐(`tis_fled_toll`) 그리고 `tis_met` | [ahead](#node-ahead) | `data/dialogues/recruit_tis_camp.json:213` |
-| 3 | 꺼짐(`tis_fled_toll`) | [stranger](#node-stranger) | `data/dialogues/recruit_tis_camp.json:220` |
+| 1 | `tis_coerced` | [threat](#node-threat) | `data/dialogues/recruit_tis_camp.json:218` |
+| 2 | 꺼짐(`tis_fled_toll`) 그리고 `tis_met` | [ahead](#node-ahead) | `data/dialogues/recruit_tis_camp.json:224` |
+| 3 | 꺼짐(`tis_fled_toll`) | [stranger](#node-stranger) | `data/dialogues/recruit_tis_camp.json:231` |
 | 기본 | 위 조건이 모두 맞지 않을 때 | [greet](#node-greet) | `data/dialogues/recruit_tis_camp.json` |
 
 ## 분기 흐름도
@@ -75,22 +75,22 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 무서워서 못 살겠네. 가자. | — | → [join](#node-join) | 구현 완료 — 엔진 실행 | `20` |
-| 2 | 농담 말고. 손등 그거 때문이지? | — | → [mark](#node-mark) | 구현 완료 — 엔진 실행 | `27` |
-| 3 | 떠들어. 난 너 안 데려가. | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `34` |
+| 2 | 농담 말고. 손등 그거 때문이지? | — | → [mark](#node-mark) | 구현 완료 — 엔진 실행 | `28` |
+| 3 | 떠들어. 난 너 안 데려가. | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `35` |
 
 ### node mark
 
-`data/dialogues/recruit_tis_camp.json:43` · 화자 티스 마르로우
+`data/dialogues/recruit_tis_camp.json:46` · 화자 티스 마르로우
 
 > 티스가 장갑을 벗어 손등을 보여 줍니다. 「[sad]…응. 혼자 있으니까 [tremble]무섭더라.[/tremble][/sad]」 장갑을 도로 끼는데 한 번에 들어가지 않아 두 번 만에야 낍니다. 「무섭다고 한 거 어디 가서 말하지 마. 장사 망해.」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 혼자 안 있어도 돼. 가자. | — | → [join](#node-join) | 구현 완료 — 엔진 실행 | `50` |
+| 1 | 혼자 안 있어도 돼. 가자. | — | → [join](#node-join) | 구현 완료 — 엔진 실행 | `53` |
 
 ### node join
 
-`data/dialogues/recruit_tis_camp.json:59` · 화자 티스 마르로우 · **대화 끝**
+`data/dialogues/recruit_tis_camp.json:64` · 화자 티스 마르로우 · **대화 끝**
 
 > 「[smile]좋아. 서로 등은 봐 주자. 지갑은 각자 보고.[/smile]」
 
@@ -98,25 +98,25 @@ flowchart TD
 
 ### node leave
 
-`data/dialogues/recruit_tis_camp.json:76` · 화자 티스 마르로우 · **대화 끝**
+`data/dialogues/recruit_tis_camp.json:81` · 화자 티스 마르로우 · **대화 끝**
 
 > 「매정하네. 다리 얘기, 한 번에 한 닢씩 받고 팔아야지. 마음 바뀌면 이다 아줌마 천막으로 와.」
 
 ### node threat
 
-`data/dialogues/recruit_tis_camp.json:84` · 화자 티스 마르로우
+`data/dialogues/recruit_tis_camp.json:89` · 화자 티스 마르로우
 
 > 「[wary]어머, 협박범이네.[/wary]」 티스가 천막 기둥을 사이에 두고 섭니다. 농담처럼 굴지만 출구 쪽 발이 벌써 틀어져 있습니다. 「이번엔 뭐로 협박할 거야? 여기 산적은 없는데.」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 미안해. 이번엔 그냥 물어보는 거야. 같이 갈래? | — | → [asked](#node-asked) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, x_erase, x_rite, x_walk) · 엔진 실행 | `91` |
-| 2 | 협박 아니야. 손등 그거, 나도 있어. | — | → [mark](#node-mark) | 구현 완료 — 엔진 실행 | `98` |
-| 3 | (물러난다) | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(solo) · 엔진 실행 | `105` |
+| 1 | 미안해. 이번엔 그냥 물어보는 거야. 같이 갈래? | — | → [asked](#node-asked) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, x_erase, x_rite, x_walk) · 엔진 실행 | `96` |
+| 2 | 협박 아니야. 손등 그거, 나도 있어. | — | → [mark](#node-mark) | 구현 완료 — 엔진 실행 | `103` |
+| 3 | (물러난다) | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(solo) · 엔진 실행 | `112` |
 
 ### node asked
 
-`data/dialogues/recruit_tis_camp.json:114` · 화자 티스 마르로우
+`data/dialogues/recruit_tis_camp.json:121` · 화자 티스 마르로우
 
 > 티스가 기둥 뒤에서 한쪽 눈만 내밉니다. 「…'싫어' 하면?」 당신이 아무것도 하지 않자, 나머지 한쪽 눈도 나옵니다. 「[surprise]어머. 진짜 물어본 거네.[/surprise]」
 
@@ -124,24 +124,24 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 그래도 '응'이면 좋겠는데. | — | → [join](#node-join) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, x_erase, x_rite, x_walk) · 엔진 실행 | `130` |
-| 2 | 싫으면 안 가도 돼. | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `137` |
+| 1 | 그래도 '응'이면 좋겠는데. | — | → [join](#node-join) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, x_erase, x_rite, x_walk) · 엔진 실행 | `137` |
+| 2 | 싫으면 안 가도 돼. | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `145` |
 
 ### node ahead
 
-`data/dialogues/recruit_tis_camp.json:146` · 화자 티스 마르로우
+`data/dialogues/recruit_tis_camp.json:156` · 화자 티스 마르로우
 
 > 「[grin]어머, 또 우연이네.[/grin]」 티스가 이다의 솥을 저으면서 말합니다. 솥 안에는 물이 더 많습니다. 「나 여기서 사흘째 죽 저어. 돈은 안 받아. [whisper]…소문내지 마.[/whisper]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 그 솥, 다 저으면 같이 가자. | — | → [join](#node-join) | 구현 완료 — 엔진 실행 | `153` |
-| 2 | 손등 그거 때문에 여기 온 거지? | — | → [mark](#node-mark) | 구현 완료 — 엔진 실행 | `160` |
-| 3 | (지나간다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `167` |
+| 1 | 그 솥, 다 저으면 같이 가자. | — | → [join](#node-join) | 구현 완료 — 엔진 실행 | `163` |
+| 2 | 손등 그거 때문에 여기 온 거지? | — | → [mark](#node-mark) | 구현 완료 — 엔진 실행 | `171` |
+| 3 | (지나간다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `178` |
 
 ### node stranger
 
-`data/dialogues/recruit_tis_camp.json:176` · 화자 티스 마르로우
+`data/dialogues/recruit_tis_camp.json:187` · 화자 티스 마르로우
 
 > 피난민 솥을 젓던 하플링이 당신 손등을 보고 국자를 멈춥니다. 「[grin]어머, 손등에 해가 반쯤 걸렸네. 이런 손금은 특별 요금…[/grin]」 말이 끊깁니다. 장갑 낀 손이 국자를 꽉 쥡니다. 「[fear]…아프진 않지? 나도 안 아파. 그게 더 이상하지?[/fear]」
 
@@ -149,8 +149,8 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 응. 그래서 고치러 가는 길이야. | — | → [mark](#node-mark) | 구현 완료 — 엔진 실행 | `189` |
-| 2 | (지나간다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `196` |
+| 1 | 응. 그래서 고치러 가는 길이야. | — | → [mark](#node-mark) | 구현 완료 — 엔진 실행 | `200` |
+| 2 | (지나간다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `207` |
 
 ## 끝나는 길
 

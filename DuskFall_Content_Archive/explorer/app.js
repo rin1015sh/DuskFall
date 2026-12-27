@@ -31,10 +31,18 @@ const stCls = s => s === '구현 완료' ? 'ok' : /부분|확인|켜지지만/.t
 const badge = s => s ? `<span class="st ${stCls(s)}">${esc(s)}</span>` : '';
 
 // ---------- 읽기: 서버로 열면 원본 JSON을, 파일로 열면 같은 내용을 감싼 data/*.js를 읽는다 ----------
-const RAW = {};
+const RAW = {}, WEB = !!MANIFEST.web;
 window.ARCHIVE = { put: (k, v) => { RAW[k] = v; } };
 function script(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src)); document.head.append(s); }); }
+async function grab(k) { // 웹판: 받은 만큼 보여 준다
+  const r = await fetch(`data/${k}.json`); if (!r.ok) throw new Error(`data/${k}.json`);
+  const rd = r.body.getReader(), dec = new TextDecoder(); let t = '';
+  for (;;) { const { done, value } = await rd.read(); if (done) break; t += dec.decode(value, { stream: true }); got += value.length; const p = Math.min(100, Math.round(got / all * 100)), b = $('#prog'); if (b) { b.value = p; $('#progt').textContent = `자료 ${p}%`; } }
+  RAW[k] = JSON.parse(t + dec.decode());
+}
+let got = 0; const all = Object.values(MANIFEST.bytes || {}).reduce((a, b) => a + b, 0);
 async function load() {
+  if (WEB) { await Promise.all(Object.keys(MANIFEST.files).map(grab)); $('#src').textContent = MANIFEST.date; return; }
   const web = location.protocol.startsWith('http');
   let via = '원본 JSON';
   await Promise.all(Object.entries(MANIFEST.files).map(async ([k, f]) => {
@@ -72,7 +80,7 @@ const A = (t, id, text) => BY[t] && BY[t].has(id) ? `<a href="${href(t, id)}">${
 const flagA = f => BY.flag.has(f) ? A('flag', f) : `<code>${esc(f)}</code>`;
 // `깃발`과 [글](주소)가 섞인 글 → 연결
 function rich(s) {
-  return esc(s).replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, t, u) => { const l = docLink(u.replace(/&amp;/g, '&')); return l ? `<a href="${l}">${t}</a>` : `<a href="../11_Playtest_Scenarios/${u}">${t}</a>`; })
+  return esc(s).replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, t, u) => { const l = docLink(u.replace(/&amp;/g, '&')); return l ? `<a href="${l}">${t}</a>` : WEB ? t : `<a href="../11_Playtest_Scenarios/${u}">${t}</a>`; })
     .replace(/`([^`]+)`/g, (m, f) => BY.flag.has(f) ? A('flag', f) : `<code>${f}</code>`).replace(/&lt;br\/?&gt;/g, '<br>');
 }
 function docLink(u) {
@@ -125,7 +133,7 @@ function vDlg(d, el, nodeId) {
     const b = o.check ? `<div>${t}</div><div class="row"><button data-o="${o.i}" data-r="success">성공하면 ${esc(o.success || '끝')}</button><button data-o="${o.i}" data-r="fail">실패하면 ${esc(o.fail || '끝')}</button></div>` : `<button class="t" data-o="${o.i}" data-r="goto">${t}</button>`;
     return `<div class="opt">${b}<div class="meta">${m.join(' · ')} ${src(o.src)}</div>${o.reply ? `<div class="meta">답: ${esc(plain(o.reply))}</div>` : ''}${o.fail_reply ? `<div class="meta">실패 때 답: ${esc(plain(o.fail_reply))}</div>` : ''}</div>`;
   };
-  el.innerHTML = head('dlg', d) + dl([['말하는 사람', d.npcs.map(p => A('npc', p)).join(', ')], ['열리는 때', d.triggers.map(t => `${rich(t.ko)} <span class="muted">${rich(t.cond)}</span>`).join('<br>')], ['맵', d.maps.map(m => A('map', m)).join(', ')], ['켜는 깃발', d.flags_set.map(flagA).join(', ')], ['원본', src(d.source)], ['문서', `<a href="../04_Dialogue_Database/${d.id}.md">04_Dialogue_Database/${d.id}.md</a>`]]) +
+  el.innerHTML = head('dlg', d) + dl([['말하는 사람', d.npcs.map(p => A('npc', p)).join(', ')], ['열리는 때', d.triggers.map(t => `${rich(t.ko)} <span class="muted">${rich(t.cond)}</span>`).join('<br>')], ['맵', d.maps.map(m => A('map', m)).join(', ')], ['켜는 깃발', d.flags_set.map(flagA).join(', ')], ['원본', src(d.source)], ['문서', WEB ? '' : `<a href="../04_Dialogue_Database/${d.id}.md">04_Dialogue_Database/${d.id}.md</a>`]]) +
     `<h2>대화 따라가기</h2><div class="row">${starts.map(([s, c]) => `<button data-start="${esc(s)}">${esc(cut(c === '기본 시작' ? c : '시작: ' + c.replace(/`/g, ''), 60))}</button>`).join('')}<button id="undo" ${play.trail.length ? '' : 'disabled'}>한 걸음 뒤로</button><button id="g">${play.graph ? '분기 그림 닫기' : '분기 그림 보기'}</button></div>
     <div class="play"><div class="trail">${[...play.trail.map(t => esc(t.node)), esc(n.id)].join(' → ')}</div>
     <h3>${esc(ko(n.speaker) || '')}</h3><div class="say">${esc(plain(n.text))}</div><div class="en">${esc(en(n.text).replace(/\[\/?[a-z_]+\]/g, ''))}</div>
@@ -161,7 +169,7 @@ function vNpc(p, el) {
   const D = p.dialogues.map(i => BY.dlg.get(i)).filter(Boolean);
   const Q = uniq([...Object.keys(p.quests || {}).filter(k => BY.quest.has(k)), ...DB.quest.filter(q => q.npcs.includes(p.id)).map(q => q.id)]);
   const extra = [['동행 대화', p.banters], ['소문', p.gossips], ['전투 중 말', p.combat_lines], ['경고', p.warn_lines]].filter(x => arr(x[1]).length);
-  el.innerHTML = head('npc', p) + dl([['다른 이름', arr(p.names).map(esc).join(', ')], ['맵', p.maps.map(m => A('map', m)).join(', ')], ['세력', arr(p.factions).map(esc).join(', ')], ['문서', p.file ? `<a href="../${p.file}">${esc(p.file)}</a>` : ''], ['원본', src(p.source)]]) +
+  el.innerHTML = head('npc', p) + dl([['다른 이름', arr(p.names).map(esc).join(', ')], ['맵', p.maps.map(m => A('map', m)).join(', ')], ['세력', arr(p.factions).map(esc).join(', ')], ['문서', WEB ? '' : p.file ? `<a href="../${p.file}">${esc(p.file)}</a>` : ''], ['원본', src(p.source)]]) +
     `<h2>나오는 곳</h2>${table(['맵', '칸', '조건', '전투 데이터', '대화', '원본'], p.spawns.map(s => [A('map', s.map), cell(s.cell), rich(s.cond || '항상'), s.monster ? A('mon', s.monster) : '', s.dialogue ? A('dlg', s.dialogue) : '', src(s.src)]))}
     <h2>대화</h2>${table(['대화', '노드', '선택지', '켜는 깃발', '상태'], D.map(d => [A('dlg', d.id, `${d.title} (${d.id})`), d.stats.nodes, d.stats.options, d.flags_set.map(flagA).join(', '), badge(d.status)]))}
     <h2>관련 퀘스트</h2>${Q.map(q => A('quest', q)).join(', ') || '<p class="muted">없음</p>'}
@@ -180,15 +188,16 @@ function vMap(m, el) {
     ['장치와 물체', m.objects.filter(o => o.interactive).map(s => ({ c: s.cell, n: s.id, h: `${esc(s.kind)} <code>${esc(s.id)}</code>`, r: [s.info.map(rich).join('<br>'), Object.keys(s.loot || {}).map(i => A('item', i)).join(', ')], src: s.src, p: s.place }))],
     ['함정', m.traps.map(s => ({ c: s.cell || (s.cells || [])[0], n: s.id, h: `<code>${esc(s.id)}</code>`, r: [esc(ko(s.name) || ''), ''], src: s.src, p: s.place }))]];
   const E = DB.event.filter(e => e.map === m.id);
-  el.innerHTML = head('map', m) + dl([['막', esc(m.act)], ['레벨', m.area_level], ['들어오는 길', m.entries.map(e => `${A('map', e.frm)} <span class="muted">${rich(e.cond)}</span>`).join('<br>') || esc(m.reach)], ['나가는 길', m.exits.map(e => `${A('map', e.to)} <span class="muted">${rich(e.cond)}</span>`).join('<br>')], ['퀘스트', (Array.isArray(m.quests) ? m.quests : Object.keys(m.quests || {})).map(q => A('quest', q.id || q)).join(', ')], ['문서', `<a href="../02_World_and_Maps/${m.id}.md">02_World_and_Maps/${m.id}.md</a>`], ['원본', src(m.source)]]) +
-    (g.file ? `<h2>배치도</h2><p class="muted">표의 칸 번호를 누르면 그 자리를 표시한다.</p><div class="map"><img alt="${esc(ko(m.name))} 배치도" src="../02_World_and_Maps/${g.file}"><span class="dot sel" hidden></span></div>` : '') +
+  el.innerHTML = head('map', m) + dl([['막', esc(m.act)], ['레벨', m.area_level], ['들어오는 길', m.entries.map(e => `${A('map', e.frm)} <span class="muted">${rich(e.cond)}</span>`).join('<br>') || esc(m.reach)], ['나가는 길', m.exits.map(e => `${A('map', e.to)} <span class="muted">${rich(e.cond)}</span>`).join('<br>')], ['퀘스트', (Array.isArray(m.quests) ? m.quests : Object.keys(m.quests || {})).map(q => A('quest', q.id || q)).join(', ')], ['문서', WEB ? '' : `<a href="../02_World_and_Maps/${m.id}.md">02_World_and_Maps/${m.id}.md</a>`], ['원본', src(m.source)]]) +
+    (WEB && ATLAS[m.id] ? '<div id="atlas"></div>' : g.file && !WEB ? `<h2>배치도</h2><p class="muted">표의 칸 번호를 누르면 그 자리를 표시한다.</p><div class="map"><img alt="${esc(ko(m.name))} 배치도" src="../02_World_and_Maps/${g.file}"><span class="dot sel" hidden></span></div>` : '') +
     S.map(([t, L]) => `<h2>${t} ${L.length}</h2>${table(['칸', '이름', '장소', '조건', '내용', '원본'], L.map(x => [x.c ? `<button data-c="${x.c[0]},${x.c[1]}">${cell(x.c)}</button>` : '', x.h, esc(arr(x.p).join(', ')), x.r[0], x.r[1], src(x.src)]))}`).join('') +
     `<h2>이벤트 ${E.length}</h2>${table(['종류', '언제', '켜는 깃발'], E.map(e => [esc(e.type), A('event', e.id, cut(e.trigger || e.id, 70)), e.sets.map(flagA).join(', ')]))}` + usedBy('map', m.id);
+  if ($('#atlas', el)) { el.querySelector('h1').after($('#atlas', el)); atlasView(m.id, $('#atlas', el)); }
   el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const [x, y] = b.dataset.c.split(',').map(Number), d = $('.map .dot', el), w = $('.map', el); if (!d) return; d.hidden = false; d.style.left = (x + .5) * k + 'px'; d.style.top = (y + .5) * k + 'px'; w.scrollIntoView({ block: 'center' }); w.scrollTo((x + .5) * k - w.clientWidth / 2, (y + .5) * k - w.clientHeight / 2); });
 }
 const prodRow = p => `${ref(p.ref)} <span class="muted">${esc(p.how)}</span>`;
 function vQuest(q, el) {
-  el.innerHTML = head('quest', q) + `<p>${esc(plain(q.desc))}</p>` + dl([['맡기는 사람', q.givers.map(p => A('npc', p)).join(', ')], ['관련 인물', q.npcs.map(p => A('npc', p)).join(', ')], ['맵', q.maps.map(m => A('map', m)).join(', ')], ['통주행에서 끝난 경로', arr(q.sim_done).join(', ') || '없음'], ['이어지는 퀘스트', Object.keys(q.related_quests).map(i => A('quest', i)).join(', ')], ['문서', `<a href="../05_Quest_Database/${q.id}.md">05_Quest_Database/${q.id}.md</a>`], ['원본', src(q.source)]]) +
+  el.innerHTML = head('quest', q) + `<p>${esc(plain(q.desc))}</p>` + dl([['맡기는 사람', q.givers.map(p => A('npc', p)).join(', ')], ['관련 인물', q.npcs.map(p => A('npc', p)).join(', ')], ['맵', q.maps.map(m => A('map', m)).join(', ')], ['통주행에서 끝난 경로', arr(q.sim_done).join(', ') || '없음'], ['이어지는 퀘스트', Object.keys(q.related_quests).map(i => A('quest', i)).join(', ')], ['문서', WEB ? '' : `<a href="../05_Quest_Database/${q.id}.md">05_Quest_Database/${q.id}.md</a>`], ['원본', src(q.source)]]) +
     `<h2>시작</h2>${table(['깃발', '켜는 곳'], q.start.map(f => [flagA(f.flag), f.producers.map(prodRow).join('<br>') || '켜는 곳 없음']))}
     <h2>단계 ${q.steps.length}</h2>${table(['단계', '일지 글', '조건', '켜는 곳', '상태'], q.steps.map(s => [`<code>${esc(s.id)}</code> ${s.completes ? '<span class="st ok">완료</span>' : s.fails ? '<span class="st bad">실패</span>' : ''}`, esc(plain(s.text)), rich(s.cond), s.flags.map(f => f.producers.slice(0, 5).map(prodRow).join('<br>')).join('<br>') || '', badge(s.status)]))}
     <h2>서로 막는 결과</h2>${table(['이 결과가 켜지면', '닿을 수 없는 결과'], Object.entries(q.blocked_by || {}).map(([a, b]) => [flagA(a), b.map(flagA).join(', ')]))}
@@ -229,7 +238,7 @@ function vGeneric(x, el) {
   const t = cur.t, skip = new Set(['id', 'name', 'status', '_s', 'schema', 'art', 'data']);
   const show = v => v == null ? '' : typeof v !== 'object' ? rich(String(v)) : v.ko ? esc(plain(v)) : Array.isArray(v) && v.every(q => typeof q !== 'object') ? v.map(q => rich(String(q))).join(', ') : `<code>${esc(cut(JSON.stringify(v), 1500))}</code>`;
   let h = head(t, x);
-  if (t === 'cls') h += dl([['생명 주사위', 'd' + x.hit_die], ['원본', src(x.src || `data/classes/${x.id}.json`)], ['문서', `<a href="../08_Combat_and_Character_Database/classes/${x.id}.md">08_Combat_and_Character_Database/classes/${x.id}.md</a>`]]) + `<h2>기능</h2>${table(['레벨', '이름', '설명', '상태'], [...arr(x.features).map(f => [f.level, f, '']), ...arr(x.subclasses).flatMap(s => arr(s.features).map(f => [f.level, f, ko(s.name)]))].sort((a, b) => a[0] - b[0]).map(([l, f, s]) => [l, esc(ko(f.name)) + (s ? ` <span class="muted">${esc(s)}</span>` : ''), esc(ko(f.desc) || f.notes_ko || ''), badge(f.status || '')]))}`;
+  if (t === 'cls') h += dl([['생명 주사위', 'd' + x.hit_die], ['원본', src(x.src || `data/classes/${x.id}.json`)], ['문서', WEB ? '' : `<a href="../08_Combat_and_Character_Database/classes/${x.id}.md">08_Combat_and_Character_Database/classes/${x.id}.md</a>`]]) + `<h2>기능</h2>${table(['레벨', '이름', '설명', '상태'], [...arr(x.features).map(f => [f.level, f, '']), ...arr(x.subclasses).flatMap(s => arr(s.features).map(f => [f.level, f, ko(s.name)]))].sort((a, b) => a[0] - b[0]).map(([l, f, s]) => [l, esc(ko(f.name)) + (s ? ` <span class="muted">${esc(s)}</span>` : ''), esc(ko(f.desc) || f.notes_ko || ''), badge(f.status || '')]))}`;
   else h += dl(Object.entries(x).filter(([k]) => !skip.has(k)).map(([k, v]) => [esc(k), show(v)]));
   if (t === 'mon') h += `<h2>행동</h2>${table(['이름', '내용'], arr(x.data?.actions).map(a => [esc(ko(a.name) || a.id), `<code>${esc(JSON.stringify(a))}</code>`]))}`;
   el.innerHTML = h + (t === 'mon' ? usedBy('monster', x.id) : '');
@@ -260,16 +269,16 @@ function rows() {
   $('#items').innerHTML = L.slice(0, shown).map(x => `<a href="${itemHref(t, x)}" class="${x.id === cur.id ? 'on' : ''}">${esc(cut(T[t].title(x), 90))}<small>${esc(T[t].sub(x))} ${stat(t, x) && stat(t, x) !== '구현 완료' ? badge(stat(t, x)) : ''}</small></a>`).join('') + (L.length > shown ? '<button id="more">더 보기</button>' : '') || '<p class="muted" style="padding:12px">맞는 것이 없습니다. 거르기를 풀어 보세요.</p>';
   const m = $('#more'); if (m) m.onclick = () => { shown += 400; rows(); };
 }
+const galleryHead = () => `<h1>맵 전체 보기</h1><p>게임 화면을 그대로 이어 찍은 지도입니다. 하나를 누르면 확대하고 끌어 보며 인물, 출구, 상자 자리를 볼 수 있습니다.</p>`;
 function home() {
   const q = $('#q').value.trim();
   if (q) return search(q);
   const st = {}; for (const k of Object.keys(T)) DB[k].forEach(x => { const s = stat(k, x); if (s) (st[s] = st[s] || {})[k] = (st[s][k] || 0) + 1; });
   const ks = Object.keys(T).filter(k => DB[k].some(x => stat(k, x)));
-  $('#main').innerHTML = `<h1>무엇을 찾나요?</h1><p>위 칸에 이름이나 대사 일부를 넣으면 모든 종류에서 찾습니다. 종류를 고르면 상태, 갈래, 맵으로 거를 수 있습니다.</p>
+  $('#main').innerHTML = (WEB ? galleryHead() + atlasGallery() : '') + `<h1${WEB ? ' class="next"' : ''}>무엇을 찾나요?</h1><p>위 칸에 이름이나 대사 일부를 넣으면 모든 종류에서 찾습니다. 종류를 고르면 상태, 갈래, 맵으로 거를 수 있습니다.</p>
   <div class="stats">${Object.entries(T).map(([k, t]) => `<a href="#/${k}"><b>${DB[k].length.toLocaleString()}</b>${t.ko}</a>`).join('')}</div>
   <h2>상태별 수</h2>${table(['상태', ...ks.map(k => T[k].ko)], Object.entries(st).map(([s, r]) => [badge(s), ...ks.map(k => r[k] ? `<a href="#/${k}" data-s="${esc(s)}" data-k="${k}">${r[k]}</a>` : '')]))}
-  <h2>문제</h2>${DB.issue.map(x => `<p>${A('issue', x.id)}</p>`).join('')}
-  <h2>문서</h2><p><a href="../01_Master_Index.md">전체 색인</a> · <a href="../09_Story_Flowcharts/README.md">흐름도 색인</a> · <a href="../11_Playtest_Scenarios/README.md">플레이테스트 계획</a> · <a href="../12_Issues_and_Validation/README.md">문제와 누락 감사</a></p>`;
+  <h2>문제</h2>${DB.issue.map(x => `<p>${A('issue', x.id)}</p>`).join('')}` + (WEB ? '' : `<h2>문서</h2><p><a href="../01_Master_Index.md">전체 색인</a> · <a href="../09_Story_Flowcharts/README.md">흐름도 색인</a> · <a href="../11_Playtest_Scenarios/README.md">플레이테스트 계획</a> · <a href="../12_Issues_and_Validation/README.md">문제와 누락 감사</a></p>`);
   $('#main').querySelectorAll('[data-k]').forEach(a => a.addEventListener('click', () => { F[a.dataset.k] = { s: a.dataset.s, m: '', k: '', q: '' }; }));
 }
 function search(q) {
@@ -293,8 +302,16 @@ function route() {
   else el.innerHTML = id ? `<h1>찾을 수 없습니다</h1><p><code>${esc(id)}</code>은(는) ${T[t].ko} 목록에 없습니다.</p>` : t === 'issue' ? `<h1>자동 검사</h1>${table(['검사', '본 수', '걸린 수', '걸린 것', '방법'], DB.auto.map(a => [esc(a.check), a.checked, a.found.length, a.found.slice(0, 12).map(rich).join('<br>') || '없음', esc(a.method)]))}` : `<h1>${T[t].ko} ${DB[t].length.toLocaleString()}개</h1><p>왼쪽 목록에서 하나를 고르세요.</p>`;
 }
 (async () => {
+  const early = () => { // 웹판: 자료를 받는 동안에도 맵 그림은 바로 본다
+    const id = location.hash.split('/')[2], bar = $('.load') || Object.assign(document.createElement('p'), { className: 'load', innerHTML: '<progress id="prog" max="100" value="0"></progress> <span id="progt">자료 0%</span>' }), m = $('#main');
+    $('#body').className = 'home';
+    if (location.hash.startsWith('#/map/') && ATLAS[id]) { m.innerHTML = `<p><a href="#/">맵 모음으로</a></p><h1>${esc(ATLAS[id].name)}</h1><div id="atlas"></div>`; m.prepend(bar); atlasView(id, $('#atlas')); }
+    else { m.innerHTML = location.hash.length < 3 ? galleryHead() + atlasGallery() : ''; m.prepend(bar); }
+    scrollTo(0, 0);
+  };
+  if (WEB) { early(); addEventListener('hashchange', early); }
   try { await load(); prepare(); } catch (e) { $('#main').innerHTML = `<h1>데이터를 읽지 못했습니다</h1><p>아카이브 폴더 전체가 함께 있는지 확인하세요. 읽지 못한 파일: <code>${esc(e.message)}</code></p>`; return; }
-  addEventListener('hashchange', route);
+  removeEventListener('hashchange', early); addEventListener('hashchange', route);
   let h; $('#q').addEventListener('input', () => { clearTimeout(h); h = setTimeout(() => { if (location.hash.length > 2) location.hash = '#/'; else home(); }, 200); });
   route();
 })();

@@ -16,14 +16,14 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰대](../03_NPC_Database/amber_fields__hunt_scout_0.md)에게 말 걸기(칸 39,18) | `ashcloak_fled` | `data/maps/amber_fields.json:588` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰대](../03_NPC_Database/amber_fields__hunt_scout_0.md)에게 말 걸기(칸 43,16) | `ashcloak_fled` | `data/maps/amber_fields.json:589` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰대](../03_NPC_Database/amber_fields__hunt_scout_0.md)에게 말 걸기(칸 41,12) | `ashcloak_fled` | `data/maps/amber_fields.json:590` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md)에게 말 걸기(칸 38,20) | `ashcloak_slain` | `data/maps/amber_fields.json:591` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md)에게 말 걸기(칸 42,19) | `ashcloak_slain` | `data/maps/amber_fields.json:592` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md)에게 말 걸기(칸 40,14) | `ashcloak_slain` | `data/maps/amber_fields.json:593` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md)에게 말 걸기(칸 42,10) | `ashcloak_slain` | `data/maps/amber_fields.json:594` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md)에게 말 걸기(칸 37,12) | `ashcloak_slain` | `data/maps/amber_fields.json:595` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰대](../03_NPC_Database/amber_fields__hunt_scout_0.md)에게 말 걸기(칸 39,18) | `ashcloak_fled` | `data/maps/amber_fields.json:965` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰대](../03_NPC_Database/amber_fields__hunt_scout_0.md)에게 말 걸기(칸 43,16) | `ashcloak_fled` | `data/maps/amber_fields.json:976` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰대](../03_NPC_Database/amber_fields__hunt_scout_0.md)에게 말 걸기(칸 41,12) | `ashcloak_fled` | `data/maps/amber_fields.json:987` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md)에게 말 걸기(칸 38,20) | `ashcloak_slain` | `data/maps/amber_fields.json:998` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md)에게 말 걸기(칸 42,19) | `ashcloak_slain` | `data/maps/amber_fields.json:1009` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md)에게 말 걸기(칸 40,14) | `ashcloak_slain` | `data/maps/amber_fields.json:1020` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md)에게 말 걸기(칸 42,10) | `ashcloak_slain` | `data/maps/amber_fields.json:1031` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md)에게 말 걸기(칸 37,12) | `ashcloak_slain` | `data/maps/amber_fields.json:1042` |
 | 구역 진입: [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 「ashcloak_hunt」(`ashcloak_hunt`) | (`ashcloak_fled` 또는 `ashcloak_slain`) | `data/dialogues/ashcloak_hunt.json:9` |
 
 ## 시작 노드
@@ -58,17 +58,17 @@ flowchart TD
 
 `data/dialogues/ashcloak_hunt.json:20` · 화자 재망토 정찰대
 
-> 협곡 위에 재 묻은 망토들이 늘어서서 당신을 내려다보고 있습니다. 시위는 벌써 당겨져 있습니다. 당신이 이리로 올 줄 알고 기다린 모양입니다.
+> 협곡 위에 재 묻은 망토들이 늘어서서 당신을 내려다보고 있습니다. 시위는 벌써 당겨져 있습니다.
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | (손등을 들어 보인다) | `ashcloak_fled` 그리고 꺼짐(`mark_spread_2`) | → [pass](#node-pass) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, x_erase) · 엔진 실행 | `27` |
-| 2 | (소매를 내려 손등을 가린다) | `ashcloak_fled` 그리고 `mark_spread_2` | → [spread](#node-spread) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, x_erase) · 엔진 실행 | `38` |
-| 3 | (망토들의 얼굴을 살핀다) | `ashcloak_slain` | → [vengeance](#node-vengeance) | 구현 완료 — 엔진 실행 | `49` |
+| 2 | (소매를 내려 손등을 가린다) | `ashcloak_fled` 그리고 `mark_spread_2` | → [spread](#node-spread) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, x_erase) · 엔진 실행 | `39` |
+| 3 | (망토들의 얼굴을 살핀다) | `ashcloak_slain` | → [vengeance](#node-vengeance) | 구현 완료 — 엔진 실행 | `51` |
 
 ### node pass
 
-`data/dialogues/ashcloak_hunt.json:61` · 화자 재망토 정찰대 · **대화 끝**
+`data/dialogues/ashcloak_hunt.json:63` · 화자 재망토 정찰대 · **대화 끝**
 
 > 「…아직 안 번졌군. 부관님 말이 맞았어. 가라. 오늘은 못 본 걸로 한다.」
 
@@ -76,7 +76,7 @@ flowchart TD
 
 ### node spread
 
-`data/dialogues/ashcloak_hunt.json:74` · 화자 재망토 정찰대 · **대화 끝**
+`data/dialogues/ashcloak_hunt.json:76` · 화자 재망토 정찰대 · **대화 끝**
 
 > 「[sad]가려도 보인다. 거기까지 번졌잖아. …[shake]시발,[/shake] 안 번지길 바랐는데.[/sad]」
 
@@ -84,7 +84,7 @@ flowchart TD
 
 ### node vengeance
 
-`data/dialogues/ashcloak_hunt.json:87` · 화자 재망토 정찰대 · **대화 끝**
+`data/dialogues/ashcloak_hunt.json:89` · 화자 재망토 정찰대 · **대화 끝**
 
 > 「[angry]언덕길에서 다섯. 전부 내 밥을 나눠 먹던 놈들이다. 이름은 하나씩 불러 주지. [red]네놈들이 뒈질 때까지,[/red] [slow]천천히.[/slow][/angry]」
 

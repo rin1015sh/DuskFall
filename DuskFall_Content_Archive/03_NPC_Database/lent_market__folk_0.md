@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 34,40 | `folk_0` | 중립 | (`lm_market_freed` 또는 꺼짐(`lm_uprising`)) | [lm_folk_0](../04_Dialogue_Database/lm_folk_0.md) | `data/maps/lent_market.json:108` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 34,40 | `folk_0` | 중립 | (`lm_market_freed` 또는 꺼짐(`lm_uprising`)) | [lm_folk_0](../04_Dialogue_Database/lm_folk_0.md) | `data/maps/lent_market.json:354` |
 
 겉모습: 인형 설정 `{"hair": "#4a3020", "skin": "#c09070", "tunic": "#8a5a3a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

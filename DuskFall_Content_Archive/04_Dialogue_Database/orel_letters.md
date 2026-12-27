@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| 자리·물건에 말 걸기(살펴보기): [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 살펴보기 `orel_letters` | 꺼짐(`orel_letters_read`) | `data/dialogues/orel_letters.json:166` |
+| 자리·물건에 말 걸기(살펴보기): [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 살펴보기 `orel_letters` | 꺼짐(`orel_letters_read`) | `data/dialogues/orel_letters.json:169` |
 
 ## 시작 노드
 
@@ -87,12 +87,12 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | (오렐의 글씨로 한 통을 더 쓴다) 광장은 비워 두셔도 됩니다. | 🎲 기만(매력) DC 14 | 성공 → [swapped](#node-swapped)<br>실패 → [blot](#node-blot) | 구현 완료 — 엔진 실행 | `80` |
-| 2 | (편지를 챙긴다) | — | → [taken](#node-taken) | 구현 완료 — 엔진 실행 | `93` |
-| 3 | (도로 묶어 둔다) | — | → [leave_read](#node-leave_read) | 구현 완료 — 엔진 실행 | `100` |
+| 2 | (편지를 챙긴다) | — | → [taken](#node-taken) | 구현 완료 — 엔진 실행 | `94` |
+| 3 | (도로 묶어 둔다) | — | → [leave_read](#node-leave_read) | 구현 완료 — 엔진 실행 | `102` |
 
 ### node swapped
 
-`data/dialogues/orel_letters.json:109` · 화자 편지 묶음 · **대화 끝**
+`data/dialogues/orel_letters.json:112` · 화자 편지 묶음 · **대화 끝**
 
 > 당신은 다섯 통을 옆에 펴 놓고 한 획씩 따라 씁니다. 마지막 줄도 똑같이 '친절한 분들입니다'로 맺습니다. 거기서 획이 조금 떨렸지만 괜찮을 겁니다. 오렐의 글씨도 꼭 그 자리에서 떨리니까요.
 
@@ -100,13 +100,13 @@ flowchart TD
 
 ### node blot
 
-`data/dialogues/orel_letters.json:127` · 화자 편지 묶음 · **대화 끝**
+`data/dialogues/orel_letters.json:130` · 화자 편지 묶음 · **대화 끝**
 
 > 잉크가 번져서 '친절한'이라는 글자가 뭉개집니다. 이래서는 누구도 속지 않을 겁니다. 당신은 여섯 번째 편지를 불쏘시개로 쓰고, 다섯 통은 도로 묶어 둡니다.
 
 ### node taken
 
-`data/dialogues/orel_letters.json:135` · 화자 편지 묶음 · **대화 끝**
+`data/dialogues/orel_letters.json:138` · 화자 편지 묶음 · **대화 끝**
 
 > 당신은 편지 다섯 통을 품에 넣습니다. 다 합쳐도 마른 빵 한 쪽보다 얇습니다.
 
@@ -114,13 +114,13 @@ flowchart TD
 
 ### node leave_read
 
-`data/dialogues/orel_letters.json:149` · 화자 편지 묶음 · **대화 끝**
+`data/dialogues/orel_letters.json:152` · 화자 편지 묶음 · **대화 끝**
 
 > 당신은 끈을 원래대로 묶어 놓습니다. 두 번 돌리고 매듭을 한 번 지으니, 손댄 티가 나지 않습니다.
 
 ### node leave
 
-`data/dialogues/orel_letters.json:157` · 화자 편지 묶음 · **대화 끝**
+`data/dialogues/orel_letters.json:160` · 화자 편지 묶음 · **대화 끝**
 
 > 당신은 편지 묶음을 그대로 둡니다. 끈은 여전히 단단히 묶여 있습니다.
 
@@ -140,5 +140,5 @@ flowchart TD
 | 켜지는 깃발·태그 | 그 뒤 영향받는 콘텐츠 |
 |---|---|
 | [`orel_letters_read`](../10_World_State_and_Flags/flags_opqr.md#orel_letters_read) | 대화 [calledan_inn_orel/greet](../04_Dialogue_Database/calledan_inn_orel.md#node-greet) 선택지 2 — 선택지 조건 |
-| [`orel_letters_swapped`](../10_World_State_and_Flags/flags_opqr.md#orel_letters_swapped) | [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [저녁의 집 수사](../03_NPC_Database/_groups.md#calledansquare_brother_0)(`square_brother_1`) — 인물·적 등장 조건(꺼져 있어야 함) |
+| [`orel_letters_swapped`](../10_World_State_and_Flags/flags_opqr.md#orel_letters_swapped) | [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [저녁의 집 수사](../03_NPC_Database/calledan__square_brother_1.md)(`square_brother_1`) — 인물·적 등장 조건(꺼져 있어야 함) |
 | [`orel_letters_taken`](../10_World_State_and_Flags/flags_opqr.md#orel_letters_taken) | ⚠ 쓰는 곳 없음 |

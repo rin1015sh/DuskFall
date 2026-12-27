@@ -141,7 +141,7 @@ flowchart TD
 
 조건: 깃발 `leonic_doubts_father`
 
-- 대화 [camp_leonic_act1/doubts](../04_Dialogue_Database/camp_leonic_act1.md#node-doubts) 「도리 말고요. 당신은 뭘 원했어요?」 (조건 `leonic_stood_by_father`; 설득(매력) DC 13 성공) → [`leonic_doubts_father`](../10_World_State_and_Flags/flags_klmn.md#leonic_doubts_father) · `data/dialogues/camp_leonic_act1.json:131`
+- 대화 [camp_leonic_act1/doubts](../04_Dialogue_Database/camp_leonic_act1.md#node-doubts) 「도리 말고요. 당신은 뭘 원했어요?」 (조건 `leonic_stood_by_father`; 설득(매력) DC 13 성공) → [`leonic_doubts_father`](../10_World_State_and_Flags/flags_klmn.md#leonic_doubts_father) · `data/dialogues/camp_leonic_act1.json:13`
 
 ### dark
 
@@ -151,7 +151,7 @@ flowchart TD
 
 조건: 깃발 `leonic_dark`
 
-- 대화 [camp_leonic_act1/dark](../04_Dialogue_Database/camp_leonic_act1.md#node-dark) 「잘한 거예요. 셈할 줄 아는 게 죄는 아니에요.」 (조건 `leonic_stood_by_father`) → [`leonic_dark`](../10_World_State_and_Flags/flags_klmn.md#leonic_dark) · `data/dialogues/camp_leonic_act1.json:169`
+- 대화 [camp_leonic_act1/dark](../04_Dialogue_Database/camp_leonic_act1.md#node-dark) 「잘한 거예요. 셈할 줄 아는 게 죄는 아니에요.」 (조건 `leonic_stood_by_father`) → [`leonic_dark`](../10_World_State_and_Flags/flags_klmn.md#leonic_dark) · `data/dialogues/camp_leonic_act1.json:15`
 
 ### pact
 
@@ -161,7 +161,7 @@ flowchart TD
 
 조건: 깃발 `leonic_pact_mentioned`
 
-- 대화 [camp_leonic_act1/ledger](../04_Dialogue_Database/camp_leonic_act1.md#node-ledger) 「장부에 이런 줄이 있었어요. '레오닉에게는 말하지 말 것.'」 (조건 `tithe_ledger_found`) → [`leonic_pact_mentioned`](../10_World_State_and_Flags/flags_klmn.md#leonic_pact_mentioned) · `data/dialogues/camp_leonic_act1.json:191`
+- 대화 [camp_leonic_act1/ledger](../04_Dialogue_Database/camp_leonic_act1.md#node-ledger) 「장부에 이런 줄이 있었어요. '레오닉에게는 말하지 말 것.'」 (조건 `tithe_ledger_found`) → [`leonic_pact_mentioned`](../10_World_State_and_Flags/flags_klmn.md#leonic_pact_mentioned) · `data/dialogues/camp_leonic_act1.json:16`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
 ### broken
@@ -172,7 +172,7 @@ flowchart TD
 
 조건: 깃발 `leonic_pact_broken`
 
-- 대화 [lamplighter_bill/broken](../04_Dialogue_Database/lamplighter_bill.md#node-broken) 「계약을 깨요, 레오닉. 뒷일은 같이 감당해요.」 (조건 [동행: leonic]) → [`leonic_pact_broken`](../10_World_State_and_Flags/flags_klmn.md#leonic_pact_broken) · `data/dialogues/lamplighter_bill.json:171`
+- 대화 [lamplighter_bill/broken](../04_Dialogue_Database/lamplighter_bill.md#node-broken) 「계약을 깨요, 레오닉. 뒷일은 같이 감당해요.」 (조건 [동행: leonic]) → [`leonic_pact_broken`](../10_World_State_and_Flags/flags_klmn.md#leonic_pact_broken) · `data/dialogues/lamplighter_bill.json:184`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +200(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: alt
 
@@ -184,7 +184,7 @@ flowchart TD
 
 조건: 깃발 `leonic_pact_renegotiated`
 
-- 대화 [lamplighter_bill/reneg](../04_Dialogue_Database/lamplighter_bill.md#node-reneg) 「눈이라고만 했지, 누구 눈인지는 안 정했죠. 다른 걸 내밀어 봐요, 레오닉.」 (조건 [동행: leonic]; 기만(매력) DC 17 성공) → [`leonic_pact_renegotiated`](../10_World_State_and_Flags/flags_klmn.md#leonic_pact_renegotiated) · `data/dialogues/lamplighter_bill.json:189`
+- 대화 [lamplighter_bill/reneg](../04_Dialogue_Database/lamplighter_bill.md#node-reneg) 「눈이라고만 했지, 누구 눈인지는 안 정했죠. 다른 걸 내밀어 봐요, 레오닉.」 (조건 [동행: leonic]; 기만(매력) DC 17 성공) → [`leonic_pact_renegotiated`](../10_World_State_and_Flags/flags_klmn.md#leonic_pact_renegotiated) · `data/dialogues/lamplighter_bill.json:202`
 
 ### paid
 
@@ -194,7 +194,7 @@ flowchart TD
 
 조건: 깃발 `leonic_paid_with_ally`
 
-- 대화 [lamplighter_bill/paid](../04_Dialogue_Database/lamplighter_bill.md#node-paid) 「값을 치러요, 레오닉. 누구 눈을 줄지는 당신이 고르고요.」 (조건 [동행: leonic] 그리고 `leonic_dark`) → [`leonic_paid_with_ally`](../10_World_State_and_Flags/flags_klmn.md#leonic_paid_with_ally) · `data/dialogues/lamplighter_bill.json:196`
+- 대화 [lamplighter_bill/paid](../04_Dialogue_Database/lamplighter_bill.md#node-paid) 「값을 치러요, 레오닉. 누구 눈을 줄지는 당신이 고르고요.」 (조건 [동행: leonic] 그리고 `leonic_dark`) → [`leonic_paid_with_ally`](../10_World_State_and_Flags/flags_klmn.md#leonic_paid_with_ally) · `data/dialogues/lamplighter_bill.json:209`
 
 ### lord — 완료
 
@@ -250,14 +250,14 @@ flowchart TD
 
 **`leonic_defied_father`** (단계 defied)
 
-- 대화 [camp_leonic_act1/greet](../04_Dialogue_Database/camp_leonic_act1.md#node-greet) 선택지 1 — 선택지 조건
+- 대화 [camp_leonic_act1/greet](../04_Dialogue_Database/camp_leonic_act1.md#node-greet) 선택지 2 — 선택지 조건
 - 대화 [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) — 시작 노드 갈림(after_defied)
 - 사건 장부 `d_leonic_defied_father` — 사건 장부
 - 동료끼리의 말 `banter_hat_off` — 동료끼리의 말
 
 **`leonic_stood_by_father`** (단계 stood)
 
-- 대화 [camp_leonic_act1/greet](../04_Dialogue_Database/camp_leonic_act1.md#node-greet) 선택지 2 — 선택지 조건
+- 대화 [camp_leonic_act1/greet](../04_Dialogue_Database/camp_leonic_act1.md#node-greet) 선택지 3 — 선택지 조건
 - 대화 [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) — 시작 노드 갈림(after_stood)
 - 사건 장부 `d_leonic_stood_by_father` — 사건 장부
 - 동료끼리의 말 `banter_bad_customer` — 동료끼리의 말
@@ -271,11 +271,13 @@ flowchart TD
 
 **`leonic_pact_broken`** (단계 broken)
 
+- 대화 [bond_leonic_3](../04_Dialogue_Database/bond_leonic_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_leonic_3](../04_Dialogue_Database/bond_leonic_3.md) — 캠프 대화 조건
 - 대화 [calledan_inn_halda/greet](../04_Dialogue_Database/calledan_inn_halda.md#node-greet) 선택지 3 — 선택지 조건
 - 대화 [calledan_inn_merchant/greet](../04_Dialogue_Database/calledan_inn_merchant.md#node-greet) 선택지 3 — 선택지 조건
 - 대화 [calledan_inn_orel/greet](../04_Dialogue_Database/calledan_inn_orel.md#node-greet) 선택지 4 — 선택지 조건
 - 대화 [camp_last_night/leonic_2](../04_Dialogue_Database/camp_last_night.md#node-leonic_2) — 조건부 대사
-- 대화 [camp_leonic_act2/greet](../04_Dialogue_Database/camp_leonic_act2.md#node-greet) 선택지 1 — 선택지 조건
+- 대화 [camp_leonic_act2/greet](../04_Dialogue_Database/camp_leonic_act2.md#node-greet) 선택지 2 — 선택지 조건
 - 대화 [camp_leonic_act3/hat](../04_Dialogue_Database/camp_leonic_act3.md#node-hat) — 조건부 대사
 - 대화 [gnomon_gate/greet](../04_Dialogue_Database/gnomon_gate.md#node-greet) 선택지 7 — 선택지 조건
 - 대화 [lamplighter_bells/leonic](../04_Dialogue_Database/lamplighter_bells.md#node-leonic) — 조건부 대사
@@ -283,16 +285,20 @@ flowchart TD
 
 **`leonic_pact_renegotiated`** (단계 renegotiated)
 
+- 대화 [bond_leonic_3](../04_Dialogue_Database/bond_leonic_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_leonic_3](../04_Dialogue_Database/bond_leonic_3.md) — 캠프 대화 조건
 - 대화 [camp_last_night/leonic_2](../04_Dialogue_Database/camp_last_night.md#node-leonic_2) — 조건부 대사
-- 대화 [camp_leonic_act2/greet](../04_Dialogue_Database/camp_leonic_act2.md#node-greet) 선택지 2 — 선택지 조건
+- 대화 [camp_leonic_act2/greet](../04_Dialogue_Database/camp_leonic_act2.md#node-greet) 선택지 3 — 선택지 조건
 - 대화 [camp_leonic_act3/hat](../04_Dialogue_Database/camp_leonic_act3.md#node-hat) — 조건부 대사
 - 대화 [lamplighter_bill](../04_Dialogue_Database/lamplighter_bill.md) — 긴 휴식 장면 조건(꺼져 있어야 함)
 
 **`leonic_paid_with_ally`** (단계 paid)
 
+- 대화 [bond_leonic_3](../04_Dialogue_Database/bond_leonic_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_leonic_3](../04_Dialogue_Database/bond_leonic_3.md) — 캠프 대화 조건
 - 대화 [camp_last_night/leonic_2](../04_Dialogue_Database/camp_last_night.md#node-leonic_2) — 조건부 대사
-- 대화 [camp_leonic_act2/greet](../04_Dialogue_Database/camp_leonic_act2.md#node-greet) 선택지 3 — 선택지 조건
 - 대화 [camp_leonic_act2/greet](../04_Dialogue_Database/camp_leonic_act2.md#node-greet) 선택지 4 — 선택지 조건
+- 대화 [camp_leonic_act2/greet](../04_Dialogue_Database/camp_leonic_act2.md#node-greet) 선택지 5 — 선택지 조건
 - 대화 [camp_leonic_act3/hat](../04_Dialogue_Database/camp_leonic_act3.md#node-hat) — 조건부 대사
 - 대화 [lamplighter_bells/deal](../04_Dialogue_Database/lamplighter_bells.md#node-deal) 선택지 3 — 선택지 조건
 - 대화 [lamplighter_bill](../04_Dialogue_Database/lamplighter_bill.md) — 긴 휴식 장면 조건(꺼져 있어야 함)
@@ -324,3 +330,4 @@ flowchart TD
 - 대화 [lamplighter_bells/leonic](../04_Dialogue_Database/lamplighter_bells.md#node-leonic) — 조건부 대사
 - 에필로그 `leonic/leonic_1` — 에필로그 장면
 - 에필로그 `leonic/leonic_2` — 에필로그 장면
+- 에필로그 `love_leonic` — 에필로그 묶음 love_leonic(꺼져 있어야 함)

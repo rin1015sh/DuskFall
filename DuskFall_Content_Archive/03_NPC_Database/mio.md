@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 버려진 물방앗간 | 23,114 | `mio` | 중립 | `bell_3` 그리고 `act1_refugees_saved` 그리고 (`bruna_voice_answered` 또는 `bruna_voice_refused`) | [af_mio](../04_Dialogue_Database/af_mio.md) | `data/maps/amber_fields.json:653` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 버려진 물방앗간 | 23,114 | `mio` | 중립 | `bell_3` 그리고 `act1_refugees_saved` 그리고 (`bruna_voice_answered` 또는 `bruna_voice_refused`) | [af_mio](../04_Dialogue_Database/af_mio.md) | `data/maps/amber_fields.json:1438` |
 
 겉모습: 인형 설정 `{"anatomy": {"feet": "bare", "hands": "human", "skull": "human"}, "extras": [], "hair": "#4a3020", "hair_style": "hair_short", "skin": "#d8a880", "tunic": "#8a6a4a"}` · 그림 `res://assets/actors/monsters/goblin.webp`
 
@@ -51,7 +51,7 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/af_mio.md#node-greet) | `why` 1번; `bruna` 1번 | 아이는 열이 다 내렸는데도 이마에 젖은 천을 두르고 있습니다. 턱을 치켜든 걸 보니 이제는 훈장인 모양입니다. 「[proud]나 이제 안 뜨거워요. 만져 봐도 돼요. 엄마가 아무나 만지게 하지 말랬는데, 당신은 아무나 아니래요.[/proud]」 | `bell`, `bruna`, `bye`, `why` |
+| [greet](../04_Dialogue_Database/af_mio.md#node-greet) | `why` 1번; `bruna` 1번 | 아이는 열이 다 내렸는데도 이마에 젖은 천을 두르고 있습니다. 턱은 잔뜩 치켜들었습니다. 「[proud]나 이제 안 뜨거워요. 만져 봐도 돼요. 엄마가 아무나 만지게 하지 말랬는데, 당신은 아무나 아니래요.[/proud]」 | `bell`, `bruna`, `bye`, `why` |
 | [why](../04_Dialogue_Database/af_mio.md#node-why) | `greet` 2번 | 「열이 안 내릴 때 옆에 있던 사람이 여기로 갔대서요. 엄마는 고맙다고 하러 왔고, 나는 그 종 보러 왔어요. 허리에 달린 거. 소리 안 내던데. 고장 났어요?」 | `greet` |
 | [bruna](../04_Dialogue_Database/af_mio.md#node-bruna) | `greet` 1번 | 브루나가 이마에서 손등을 떼는 동안, 아이는 벌써 브루나의 허리에 달린 종을 만지작거립니다. 브루나: 「[smile]식었네요. 진짜로. …이거 고장 난 거 아니에요. 차례를 기다리는 거예요. 누가 다 끝냈을 때, 잘 끝냈을 때 치는 거라서.[/smile]」 「못 끝내면요?」 그 말에 종을 쥔 브루나의 손이 멈춥니다. 브루나: 「그때도 쳐요. [slow]그때는 더 크게요.[/slow]」 | `greet` |
 | [bell](../04_Dialogue_Database/af_mio.md#node-bell) | `greet` 3번 | 「[proud]브루나 아저씨가 가르쳐 줬어요. 세게 치는 게 아니래요. 치고 나서 손을 안 떼는 거래요. 끝날 때까지.[/proud]」 옆에 있던 어머니가 아이의 머리를 쓸어 넘겨 줍니다. 미오의 어머니: 「[smile]방앗간에 작은 사당을 하나 놓기로 했어요. 누가 돌볼지는 아직인데… 애가 자꾸 자기래요.[/smile]」 | `grown`, `keeper` |

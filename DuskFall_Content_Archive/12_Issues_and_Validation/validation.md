@@ -4,33 +4,33 @@
 
 | 항목 | 원본 | 아카이브 | 빠짐 | 방법 |
 |---|---|---|---|---|
-| 대화 | 226 | 226 | 0 | data/dialogues/*.json 파일 |
-| 대화 노드 | 1,645 | 1,645 | 0 | nodes[] |
-| 선택지 | 2,340 | 2,340 | 0 | options[] |
-| 대사와 선택지 글(원문 그대로) | 4,276 | 4,276 | 0 | 한국어 글이 문서에 한 글자도 빠짐없이 있는지 |
-| 선택지의 조건·판정·이동·효과 | 3,985 | 3,985 | 0 | 원본 값과 dialogues.json 값을 하나씩 비교 |
-| 대화 흐름도의 화살표 | 226 | 226 | 0 | 원본의 이동 수와 그림의 화살표 수 |
-| 맵 | 26 | 26 | 0 | data/maps/*.json 파일 |
-| 배치된 인물과 적 | 708 | 708 | 0 | 맵 JSON(도면 안까지) `spawns`, 맵마다 id로 셈 |
-| 인물상 | 184 | 184 | 0 | 맵 JSON(도면 안까지) `figures`, 맵마다 id로 셈 |
-| 살펴보기 | 256 | 256 | 0 | 맵 JSON(도면 안까지) `examines`, 맵마다 id로 셈 |
-| 장치와 물체 | 425 | 425 | 0 | 맵 JSON(도면 안까지) `objects`, 맵마다 id로 셈 |
+| 대화 | 472 | 472 | 0 | data/dialogues/*.json 파일 |
+| 대화 노드 | 3,154 | 3,154 | 0 | nodes[] |
+| 선택지 | 4,323 | 4,323 | 0 | options[] |
+| 대사와 선택지 글(원문 그대로) | 7,842 | 7,842 | 0 | 한국어 글이 문서에 한 글자도 빠짐없이 있는지 |
+| 선택지의 조건·판정·이동·효과 | 7,477 | 7,477 | 0 | 원본 값과 dialogues.json 값을 하나씩 비교 |
+| 대화 흐름도의 화살표 | 472 | 472 | 0 | 원본의 이동 수와 그림의 화살표 수 |
+| 맵 | 33 | 33 | 0 | data/maps/*.json 파일 |
+| 배치된 인물과 적 | 892 | 892 | 0 | 맵 JSON(도면 안까지) `spawns`, 맵마다 id로 셈 |
+| 인물상 | 304 | 304 | 0 | 맵 JSON(도면 안까지) `figures`, 맵마다 id로 셈 |
+| 살펴보기 | 353 | 353 | 0 | 맵 JSON(도면 안까지) `examines`, 맵마다 id로 셈 |
+| 장치와 물체 | 529 | 529 | 0 | 맵 JSON(도면 안까지) `objects`, 맵마다 id로 셈 |
 | 함정 | 29 | 29 | 0 | 맵 JSON(도면 안까지) `traps`, 맵마다 id로 셈 |
-| 지름길 | 68 | 131 | 0 | 맵 JSON(도면 안까지) `links`, 맵마다 id로 셈 |
+| 지름길 | 74 | 137 | 0 | 맵 JSON(도면 안까지) `links`, 맵마다 id로 셈 |
 | 숨긴 곳 | 7 | 7 | 0 | 맵 JSON(도면 안까지) `secrets`, 맵마다 id로 셈 |
-| 말하거나 이야기에 이름이 있는 배치 | 228 | 228 | 0 | dialogue·companion·story_id가 있는 배치 |
-| 말하는 사람이 정해진 대화 | 226 | 211 | 15(참고) | 대화마다 인물이 있는지. 해설이나 자리에 붙은 장면은 사람이 없다 |
-| 퀘스트 | 48 | 48 | 0 | quests.json과 지역 파일 |
-| 퀘스트 단계 | 433 | 433 | 0 | steps[] |
-| 아이템(글로 적힌 것) | 1,016 | 1,016 | 0 | items·weapons·armor 목록(지역 파일 포함) |
+| 말하거나 이야기에 이름이 있는 배치 | 449 | 449 | 0 | dialogue·companion·story_id가 있는 배치 |
+| 말하는 사람이 정해진 대화 | 472 | 414 | 58(참고) | 대화마다 인물이 있는지. 해설이나 자리에 붙은 장면은 사람이 없다 |
+| 퀘스트 | 69 | 69 | 0 | quests.json과 지역 파일 |
+| 퀘스트 단계 | 577 | 577 | 0 | steps[] |
+| 아이템(글로 적힌 것) | 1,045 | 1,045 | 0 | items·weapons·armor 목록(지역 파일 포함) |
 | 주문 | 309 | 309 | 0 | spells.json |
-| 몬스터 | 123 | 123 | 0 | data/monsters/*.json |
+| 몬스터 | 134 | 134 | 0 | data/monsters/*.json |
 | 클래스 | 12 | 12 | 0 | data/classes/*.json |
-| 대화와 효과가 켜는 깃발 | 620 | 620 | 0 | 데이터 전체의 set_flag |
-| JSON 문법 | 65 | 65 | 0 | 파이썬 json으로 읽기 |
-| 문서 사이 연결 | 18,460 | 18,460 | 0 | 모든 상대 연결의 파일과 머리글 |
-| 원본 위치(파일:줄) | 14,904 | 14,904 | 0 | 적어 둔 위치의 파일과 줄이 있는지 |
-| 이야기 흐름도의 화살표 | 1,644 | 1,644 | 0 | 화살표마다 근거 줄이 있는 원본 파일에 그 깃발이 있는지 |
+| 대화와 효과가 켜는 깃발 | 977 | 977 | 0 | 데이터 전체의 set_flag |
+| JSON 문법 | 72 | 72 | 0 | 파이썬 json으로 읽기 |
+| 문서 사이 연결 | 29,049 | 29,049 | 0 | 모든 상대 연결의 파일과 머리글 |
+| 원본 위치(파일:줄) | 20,674 | 20,674 | 0 | 적어 둔 위치의 파일과 줄이 있는지 |
+| 이야기 흐름도의 화살표 | 1,893 | 1,893 | 0 | 화살표마다 근거 줄이 있는 원본 파일에 그 깃발이 있는지 |
 
 지름길의 원본 수는 맵에 직접 적힌 것만이다. 아카이브 수에는 건물 도면이 만들어 내는 계단도 들어 있다.
 
@@ -40,7 +40,7 @@
 
 해설이나 자리에 붙은 장면이라 말하는 인물이 따로 없다. 대화 자체는 모두 추출했다.
 
-`border_threshold`, `calledan_arrival`, `calledan_factions`, `calledan_threshold`, `camp_last_night`, `db_arrive`, `eve_of_border`, `gnomon_threshold`, `last_bell`, `lg_after`, `lg_descend`, `lg_well`, `lm_after`, `lm_rally_talk`, `lm_ring_talk`
+`bond_two`, `border_threshold`, `calledan_arrival`, `calledan_factions`, `calledan_threshold`, `camp_last_night`, `db_arrive`, `eve_of_border`, `favor_bruna`, `favor_iren`, `favor_isern`, `favor_leonic`, `favor_orso`, `favor_sayra`, `favor_tis`, `favor_torvan`, `gnomon_threshold`, `last_bell`, `law_body`, `lg_after`, `lg_descend`, `lg_well`, `lm_after`, `lm_rally_talk`, `lm_ring_talk`, `night_anchor`, `night_border`, `night_tithe`, `night_well`, `sd_wake`, `sd_wall`, `sq_box_night`, `sq_well`, `st_back_a`, `st_back_b`, `st_bound_land_a`, `st_bound_land_b`, `st_bound_land_c`, `st_bound_land_d`, `st_giant_child`, `st_gob_kid_a`, `st_gob_kid_b`, `st_gob_kid_c`, `st_held_a`, `st_held_b`, `st_returned_a`, `st_returned_b`, `st_returned_c`, `st_returned_d`, `st_returned_e`, `st_returned_f`, `st_rine_awake`, `st_waiting_a`, `st_waiting_b`, `st_waiting_c`, `st_waiting_d`, `trial_end`, `trial_stair`
 
 
 ## 게임을 띄워 확인한 것

@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [젊은 수사](../03_NPC_Database/calledan__house_asks.md)에게 말 걸기(칸 92,74) | `house_seized` 그리고 꺼짐(`house_orders_given`) 그리고 꺼짐(`square_blocked`) | `data/maps/calledan.json:1498` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [젊은 수사](../03_NPC_Database/calledan__house_asks.md)에게 말 걸기(칸 92,74) | `house_seized` 그리고 꺼짐(`house_orders_given`) 그리고 꺼짐(`square_blocked`) | `data/maps/calledan.json:3850` |
 
 ## 시작 노드
 
@@ -55,12 +55,12 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 해가 지면 등을 꺼요. 그 전에 물을 데우고 담요를 개 둬요. | — | → [wake](#node-wake) | 구현 완료 — 엔진 실행 | `20` |
-| 2 | 건드리지 말고 그대로 둬요. 우리가 내려올 때까지. | — | → [wait](#node-wait) | 구현 완료 — 엔진 실행 | `27` |
-| 3 | 여긴 우리 집이 아니에요. 당신들이 정해요. | — | → [free](#node-free) | 구현 완료 — 줄거리 시뮬레이션(x_erase, x_walk) · 엔진 실행 | `34` |
+| 2 | 건드리지 말고 그대로 둬요. 우리가 내려올 때까지. | — | → [wait](#node-wait) | 구현 완료 — 엔진 실행 | `28` |
+| 3 | 여긴 우리 집이 아니에요. 당신들이 정해요. | — | → [free](#node-free) | 구현 완료 — 줄거리 시뮬레이션(x_erase, x_walk) · 엔진 실행 | `35` |
 
 ### node wake
 
-`data/dialogues/calledan_house_asks.json:43` · 화자 젊은 수사 · **대화 끝**
+`data/dialogues/calledan_house_asks.json:45` · 화자 젊은 수사 · **대화 끝**
 
 > 수사는 소매를 걷어붙이고 손바닥에 물, 담요, 등이라고 받아 적습니다. 「몇 명분입니까. …전부요. 네. [b]전부.[/b]」 그러고는 걸어서 나가는가 싶더니, 두 걸음 만에 뛰기 시작합니다.
 
@@ -68,7 +68,7 @@ flowchart TD
 
 ### node wait
 
-`data/dialogues/calledan_house_asks.json:44` · 화자 젊은 수사 · **대화 끝**
+`data/dialogues/calledan_house_asks.json:46` · 화자 젊은 수사 · **대화 끝**
 
 > 「네. 그대로. 원장님도 늘 그렇게 말씀하셨습니다.」 수사가 고개를 숙입니다. 물으러 올 때는 한참 머뭇거리더니, 물러가는 것은 금방입니다.
 
@@ -76,7 +76,7 @@ flowchart TD
 
 ### node free
 
-`data/dialogues/calledan_house_asks.json:45` · 화자 젊은 수사 · **대화 끝**
+`data/dialogues/calledan_house_asks.json:47` · 화자 젊은 수사 · **대화 끝**
 
 > 「[surprise]…저희가요?[/surprise]」 수사가 뒤를 돌아보고, 뒤에 선 수사들도 덩달아 자기 뒤를 돌아봅니다. 수사는 애꿎은 빈 물통만 들었다 놓습니다. 「정해 본 적이 없어서요. 저는, [slow]저는 물을 데우고 싶습니다.[/slow]」
 

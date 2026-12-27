@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [종골](../02_World_and_Maps/drowned_bells.md)의 [베 짜는 레나](../03_NPC_Database/renna.md)에게 말 걸기(칸 48,18) | 꺼짐(`db_bell_sold`) | `data/maps/drowned_bells.json:41` |
+| [종골](../02_World_and_Maps/drowned_bells.md)의 [베 짜는 레나](../03_NPC_Database/renna.md)에게 말 걸기(칸 48,18) | 꺼짐(`db_bell_sold`) | `data/maps/drowned_bells.json:53` |
 
 ## 시작 노드
 

@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [짐꾼](../03_NPC_Database/lent_market__folk_2.md)에게 말 걸기(칸 47,46) | (`lm_market_freed` 또는 꺼짐(`lm_uprising`)) | `data/maps/lent_market.json:132` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [짐꾼](../03_NPC_Database/lent_market__folk_2.md)에게 말 걸기(칸 47,46) | (`lm_market_freed` 또는 꺼짐(`lm_uprising`)) | `data/maps/lent_market.json:378` |
 
 ## 시작 노드
 
@@ -72,7 +72,7 @@ flowchart TD
 
 `data/dialogues/lm_folk_2.json:12` · 화자 짐꾼 · **대화 끝**
 
-> 짐꾼이 당신의 인장을 보더니 짐을 반대쪽 어깨로 옮겨 멥니다. 이제 당신과 짐꾼 사이를 그 짐이 가로막고 있습니다. 아무래도 말을 섞고 싶지 않은 모양입니다.
+> 짐꾼이 당신의 인장을 보더니 짐을 반대쪽 어깨로 옮겨 멥니다. 이제 당신과 짐꾼 사이를 그 짐이 가로막고 있습니다.
 
 ## 끝나는 길
 

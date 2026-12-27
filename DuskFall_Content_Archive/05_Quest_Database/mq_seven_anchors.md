@@ -117,8 +117,8 @@ flowchart TD
 
 **`isern_memory_restored`**
 
-- 대화 [isern_letter/chose](../04_Dialogue_Database/isern_letter.md#node-chose) 「당신이 당신한테 쓴 편지예요. 당신이 정해요.」 (통찰(지혜) DC 15 성공) · `data/dialogues/isern_letter.json:83`
-- 대화 [isern_letter/restored](../04_Dialogue_Database/isern_letter.md#node-restored) 「봉인을 깨요. 알아야 고칠 수 있어요.」 · `data/dialogues/isern_letter.json:101`
+- 대화 [isern_letter/chose](../04_Dialogue_Database/isern_letter.md#node-chose) 「당신이 당신한테 쓴 편지예요. 당신이 정해요.」 (통찰(지혜) DC 15 성공) · `data/dialogues/isern_letter.json:91`
+- 대화 [isern_letter/restored](../04_Dialogue_Database/isern_letter.md#node-restored) 「봉인을 깨요. 알아야 고칠 수 있어요.」 · `data/dialogues/isern_letter.json:109`
 
 **대화 태그 `knows_seven_anchors`**
 
@@ -179,8 +179,8 @@ flowchart TD
 
 조건: 깃발 `seventh_anchor_cut`
 
-- 대화 [seventh_anchor/cut](../04_Dialogue_Database/seventh_anchor.md#node-cut) 「끊을게요. 전할 말 있어요?」 → [`seventh_anchor_cut`](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_cut) · `data/dialogues/seventh_anchor.json:95`
-- [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [카스 엘스](../03_NPC_Database/kas.md)(`kas`) (조건 꺼짐(`seventh_anchor_cut`); `kas` 죽음(death_flags)) → [`seventh_anchor_cut`](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_cut) · `data/maps/seventh_gate.json:392`
+- 대화 [seventh_anchor/cut](../04_Dialogue_Database/seventh_anchor.md#node-cut) 「끊을게요. 전할 말 있어요?」 → [`seventh_anchor_cut`](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_cut) · `data/dialogues/seventh_anchor.json:96`
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [카스 엘스](../03_NPC_Database/kas.md)(`kas`) (조건 꺼짐(`seventh_anchor_cut`); `kas` 죽음(death_flags)) → [`seventh_anchor_cut`](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_cut) · `data/maps/seventh_gate.json:429`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +300(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_walk
 
@@ -192,7 +192,7 @@ flowchart TD
 
 조건: 깃발 `seventh_anchor_kept`
 
-- 대화 [seventh_anchor/kept](../04_Dialogue_Database/seventh_anchor.md#node-kept) 「아직은 못 끊어요. 더 버텨 줘요.」 → [`seventh_anchor_kept`](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_kept) · `data/dialogues/seventh_anchor.json:117`
+- 대화 [seventh_anchor/kept](../04_Dialogue_Database/seventh_anchor.md#node-kept) 「아직은 못 끊어요. 더 버텨 줘요.」 → [`seventh_anchor_kept`](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_kept) · `data/dialogues/seventh_anchor.json:118`
 - 시뮬레이션에서 켜짐: x_rite
 
 ### hastens
@@ -203,10 +203,10 @@ flowchart TD
 
 조건: 깃발 `knows_cut_hastens`
 
-- 대화 [seventh_anchor/father](../04_Dialogue_Database/seventh_anchor.md#node-father) 「마로크가 보냈어요. 당신을 끊어 달라고.」 (조건 (`marok_asked_cut` 또는 `knows_marok_order`)) → [`knows_cut_hastens`](../10_World_State_and_Flags/flags_klmn.md#knows_cut_hastens) · `data/dialogues/seventh_anchor.json:57`
-- 대화 [seventh_anchor/cut](../04_Dialogue_Database/seventh_anchor.md#node-cut) 「끊을게요. 전할 말 있어요?」 → [`knows_cut_hastens`](../10_World_State_and_Flags/flags_klmn.md#knows_cut_hastens) · `data/dialogues/seventh_anchor.json:99`
-- 대화 [seventh_anchor/kept](../04_Dialogue_Database/seventh_anchor.md#node-kept) 「아직은 못 끊어요. 더 버텨 줘요.」 → [`knows_cut_hastens`](../10_World_State_and_Flags/flags_klmn.md#knows_cut_hastens) · `data/dialogues/seventh_anchor.json:121`
-- [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [카스 엘스](../03_NPC_Database/kas.md)(`kas`) (조건 꺼짐(`seventh_anchor_cut`); `kas` 죽음(death_flags)) → [`knows_cut_hastens`](../10_World_State_and_Flags/flags_klmn.md#knows_cut_hastens) · `data/maps/seventh_gate.json:392`
+- 대화 [seventh_anchor/father](../04_Dialogue_Database/seventh_anchor.md#node-father) 「마로크가 보냈어요. 당신을 끊어 달라고.」 (조건 (`marok_asked_cut` 또는 `knows_marok_order`)) → [`knows_cut_hastens`](../10_World_State_and_Flags/flags_klmn.md#knows_cut_hastens) · `data/dialogues/seventh_anchor.json:58`
+- 대화 [seventh_anchor/cut](../04_Dialogue_Database/seventh_anchor.md#node-cut) 「끊을게요. 전할 말 있어요?」 → [`knows_cut_hastens`](../10_World_State_and_Flags/flags_klmn.md#knows_cut_hastens) · `data/dialogues/seventh_anchor.json:100`
+- 대화 [seventh_anchor/kept](../04_Dialogue_Database/seventh_anchor.md#node-kept) 「아직은 못 끊어요. 더 버텨 줘요.」 → [`knows_cut_hastens`](../10_World_State_and_Flags/flags_klmn.md#knows_cut_hastens) · `data/dialogues/seventh_anchor.json:122`
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [카스 엘스](../03_NPC_Database/kas.md)(`kas`) (조건 꺼짐(`seventh_anchor_cut`); `kas` 죽음(death_flags)) → [`knows_cut_hastens`](../10_World_State_and_Flags/flags_klmn.md#knows_cut_hastens) · `data/maps/seventh_gate.json:429`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +300(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
@@ -218,8 +218,8 @@ flowchart TD
 
 조건: 깃발 `isern_memory_restored`
 
-- 대화 [isern_letter/chose](../04_Dialogue_Database/isern_letter.md#node-chose) 「당신이 당신한테 쓴 편지예요. 당신이 정해요.」 (통찰(지혜) DC 15 성공) → [`isern_memory_restored`](../10_World_State_and_Flags/flags_ghij.md#isern_memory_restored) · `data/dialogues/isern_letter.json:83`
-- 대화 [isern_letter/restored](../04_Dialogue_Database/isern_letter.md#node-restored) 「봉인을 깨요. 알아야 고칠 수 있어요.」 → [`isern_memory_restored`](../10_World_State_and_Flags/flags_ghij.md#isern_memory_restored) · `data/dialogues/isern_letter.json:101`
+- 대화 [isern_letter/chose](../04_Dialogue_Database/isern_letter.md#node-chose) 「당신이 당신한테 쓴 편지예요. 당신이 정해요.」 (통찰(지혜) DC 15 성공) → [`isern_memory_restored`](../10_World_State_and_Flags/flags_ghij.md#isern_memory_restored) · `data/dialogues/isern_letter.json:91`
+- 대화 [isern_letter/restored](../04_Dialogue_Database/isern_letter.md#node-restored) 「봉인을 깨요. 알아야 고칠 수 있어요.」 → [`isern_memory_restored`](../10_World_State_and_Flags/flags_ghij.md#isern_memory_restored) · `data/dialogues/isern_letter.json:109`
 - 시뮬레이션에서 켜짐: fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
 ### end_cut — 완료
@@ -230,8 +230,8 @@ flowchart TD
 
 조건: 깃발 `seventh_anchor_cut`
 
-- 대화 [seventh_anchor/cut](../04_Dialogue_Database/seventh_anchor.md#node-cut) 「끊을게요. 전할 말 있어요?」 → [`seventh_anchor_cut`](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_cut) · `data/dialogues/seventh_anchor.json:95`
-- [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [카스 엘스](../03_NPC_Database/kas.md)(`kas`) (조건 꺼짐(`seventh_anchor_cut`); `kas` 죽음(death_flags)) → [`seventh_anchor_cut`](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_cut) · `data/maps/seventh_gate.json:392`
+- 대화 [seventh_anchor/cut](../04_Dialogue_Database/seventh_anchor.md#node-cut) 「끊을게요. 전할 말 있어요?」 → [`seventh_anchor_cut`](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_cut) · `data/dialogues/seventh_anchor.json:96`
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [카스 엘스](../03_NPC_Database/kas.md)(`kas`) (조건 꺼짐(`seventh_anchor_cut`); `kas` 죽음(death_flags)) → [`seventh_anchor_cut`](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_cut) · `data/maps/seventh_gate.json:429`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +300(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_walk
 
@@ -277,6 +277,8 @@ flowchart TD
 
 - 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
 - 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 2 — 선택지 조건
+- 대화 [gd_ruo](../04_Dialogue_Database/gd_ruo.md) — 시작 노드 갈림(open)
+- 대화 [hp_dorrin](../04_Dialogue_Database/hp_dorrin.md) — 시작 노드 갈림(awake)
 - 대화 [marok_camp/greet](../04_Dialogue_Database/marok_camp.md#node-greet) 선택지 8 — 선택지 조건
 - 대화 [sayra_gate](../04_Dialogue_Database/sayra_gate.md) — 시작 노드 갈림(greet_empty)
 - 대화 [sky_sinks](../04_Dialogue_Database/sky_sinks.md) — 구역 진입 대화 조건
@@ -313,9 +315,7 @@ flowchart TD
 - [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `sleeper_0` — 굳은 사람·장면 인물 등장 조건
 - [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `sleeper_1` — 굳은 사람·장면 인물 등장 조건
 - [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `sleeper_2` — 굳은 사람·장면 인물 등장 조건
-- [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `kas_beam` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
-- [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `kas_rest` — 굳은 사람·장면 인물 등장 조건
-- 그 밖에 19곳 — [`seventh_anchor_cut`](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_cut)
+- 그 밖에 35곳 — [`seventh_anchor_cut`](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_cut)
 
 **`seventh_anchor_kept`** (단계 kept)
 
@@ -332,9 +332,24 @@ flowchart TD
 
 **`isern_memory_restored`** (단계 maren)
 
+- 대화 [bond_isern_1/greet](../04_Dialogue_Database/bond_isern_1.md#node-greet) — 조건부 대사
+- 대화 [bond_isern_1/ask](../04_Dialogue_Database/bond_isern_1.md#node-ask) — 조건부 대사
+- 대화 [bond_isern_1/spark](../04_Dialogue_Database/bond_isern_1.md#node-spark) — 조건부 대사
+- 대화 [bond_isern_1/pal](../04_Dialogue_Database/bond_isern_1.md#node-pal) — 조건부 대사
+- 대화 [bond_isern_2/heart](../04_Dialogue_Database/bond_isern_2.md#node-heart) — 조건부 대사
+- 대화 [bond_isern_2/yes](../04_Dialogue_Database/bond_isern_2.md#node-yes) — 조건부 대사
+- 대화 [bond_isern_2/no](../04_Dialogue_Database/bond_isern_2.md#node-no) — 조건부 대사
+- 대화 [bond_isern_2/taken](../04_Dialogue_Database/bond_isern_2.md#node-taken) — 조건부 대사
+- 대화 [bond_isern_3](../04_Dialogue_Database/bond_isern_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_isern_3](../04_Dialogue_Database/bond_isern_3.md) — 캠프 대화 조건
+- 대화 [bond_isern_3/greet](../04_Dialogue_Database/bond_isern_3.md#node-greet) — 조건부 대사
+- 대화 [bond_isern_3/pal](../04_Dialogue_Database/bond_isern_3.md#node-pal) — 조건부 대사
+- 대화 [bond_isern_3/love](../04_Dialogue_Database/bond_isern_3.md#node-love) — 조건부 대사
+- 대화 [bond_isern_3/good](../04_Dialogue_Database/bond_isern_3.md#node-good) — 조건부 대사
+- 대화 [bond_isern_3/over](../04_Dialogue_Database/bond_isern_3.md#node-over) — 조건부 대사
 - 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 7 — 선택지 조건
-- 대화 [camp_isern_act2/greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) 선택지 1 — 선택지 조건
-- 대화 [camp_isern_act2/greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) 선택지 4 — 선택지 조건
+- 대화 [camp_isern_act2/greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) 선택지 2 — 선택지 조건
+- 대화 [camp_isern_act2/greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) 선택지 5 — 선택지 조건
 - 대화 [camp_isern_act2/student](../04_Dialogue_Database/camp_isern_act2.md#node-student) — 조건부 대사
 - 대화 [camp_isern_act2/daily](../04_Dialogue_Database/camp_isern_act2.md#node-daily) — 조건부 대사
 - 대화 [camp_isern_act3/maren](../04_Dialogue_Database/camp_isern_act3.md#node-maren) — 조건부 대사
@@ -357,16 +372,14 @@ flowchart TD
 - [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `obs_board_c` — 장치 사용 조건
 - [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `obs_board_d` — 장치 사용 조건
 - [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `obs_board_e` — 장치 사용 조건
-- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 오스렐의 계산 `osrel_calc` — 살펴보기 조건(꺼져 있어야 함)
-- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 오스렐의 계산 `osrel_calc_isern` — 살펴보기 조건
-- 퀘스트 [부치지 못한 편지](../05_Quest_Database/cq_isern.md) — 퀘스트 단계 restored
-- 동료끼리의 말 `banter_i_knew` — 동료끼리의 말
-- 동료끼리의 말 `banter_no_proof` — 동료끼리의 말(꺼져 있어야 함)
+- 그 밖에 5곳 — [`isern_memory_restored`](../10_World_State_and_Flags/flags_ghij.md#isern_memory_restored)
 
 **`seventh_anchor_cut`** (단계 end_cut)
 
 - 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
 - 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 2 — 선택지 조건
+- 대화 [gd_ruo](../04_Dialogue_Database/gd_ruo.md) — 시작 노드 갈림(open)
+- 대화 [hp_dorrin](../04_Dialogue_Database/hp_dorrin.md) — 시작 노드 갈림(awake)
 - 대화 [marok_camp/greet](../04_Dialogue_Database/marok_camp.md#node-greet) 선택지 8 — 선택지 조건
 - 대화 [sayra_gate](../04_Dialogue_Database/sayra_gate.md) — 시작 노드 갈림(greet_empty)
 - 대화 [sky_sinks](../04_Dialogue_Database/sky_sinks.md) — 구역 진입 대화 조건
@@ -403,9 +416,7 @@ flowchart TD
 - [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `sleeper_0` — 굳은 사람·장면 인물 등장 조건
 - [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `sleeper_1` — 굳은 사람·장면 인물 등장 조건
 - [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `sleeper_2` — 굳은 사람·장면 인물 등장 조건
-- [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `kas_beam` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
-- [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `kas_rest` — 굳은 사람·장면 인물 등장 조건
-- 그 밖에 19곳 — [`seventh_anchor_cut`](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_cut)
+- 그 밖에 35곳 — [`seventh_anchor_cut`](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_cut)
 
 **`act3_started`** (단계 end_left)
 
@@ -423,6 +434,9 @@ flowchart TD
 - 대화 [camp_sayra_act2](../04_Dialogue_Database/camp_sayra_act2.md) — 캠프 대화 조건(꺼져 있어야 함)
 - 대화 [camp_sayra_act3](../04_Dialogue_Database/camp_sayra_act3.md) — 캠프 대화 조건
 - 대화 [dream_garden_4](../04_Dialogue_Database/dream_garden_4.md) — 긴 휴식 장면 조건
+- 대화 [night_anchor](../04_Dialogue_Database/night_anchor.md) — 긴 휴식 장면 조건(꺼져 있어야 함)
+- 대화 [night_border](../04_Dialogue_Database/night_border.md) — 긴 휴식 장면 조건(꺼져 있어야 함)
+- 대화 [night_tithe](../04_Dialogue_Database/night_tithe.md) — 긴 휴식 장면 조건(꺼져 있어야 함)
 - 퀘스트 [반해 낙인](../05_Quest_Database/mq_halfsun.md) — 퀘스트 단계 act3
 - 퀘스트 [일곱 번의 종](../05_Quest_Database/mq_seven_bells.md) — 퀘스트 시작
 - 퀘스트 [일곱 번의 종](../05_Quest_Database/mq_seven_bells.md) — 퀘스트 단계 gate

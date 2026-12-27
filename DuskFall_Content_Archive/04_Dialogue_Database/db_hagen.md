@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [종골](../02_World_and_Maps/drowned_bells.md)의 [물에 묻힌 종장이 하겐](../03_NPC_Database/hagen_rote.md)에게 말 걸기(칸 148,16) | 꺼짐(`db_hagen_done`) | `data/maps/drowned_bells.json:129` |
+| [종골](../02_World_and_Maps/drowned_bells.md)의 [물에 묻힌 종장이 하겐](../03_NPC_Database/hagen_rote.md)에게 말 걸기(칸 148,16) | 꺼짐(`db_hagen_done`) | `data/maps/drowned_bells.json:153` |
 | 구역 진입: [종골](../02_World_and_Maps/drowned_bells.md) 구역 「종 구덩이」(`bell_pit`) · 필요한 인물 `hagen_rote` | 꺼짐(`db_hagen_done`) | `data/dialogues/db_hagen.json:8` |
 
 ## 시작 노드
@@ -76,7 +76,7 @@ flowchart TD
 | 4 | 위에 백서른 명이 살아 있어요. 당신이 벌어 준 시간으로요. | `db_doorways`<br>🎲 통찰(지혜) DC 14 | 성공 → [peace](#node-peace)<br>실패 → [rage](#node-rage)<br>실패 대답: 노인은 '백서른'이라는 말에 손가락을 꼽다가 멈춥니다. 「[surprise]백서른? 그거밖에 안 돼? [shake]그럼 나머지는.[/shake] 애들이 아직 계단에 있잖아! 수문 닫지 마![/surprise]」 추가 벽을 치자, 말라 있던 구덩이에 물소리가 차오릅니다. 망자들이 고개를 듭니다. | 구현 완료 — 엔진 실행 | `15` |
 | 5 | (함께 추를 붙든다) | — | → [pull](#node-pull) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `16` |
 | 6 | 비켜, 영감. 당신은 벌써 죽었어. | — | → [rage](#node-rage)<br>대답(도착 글 대신): 「[surprise]죽어? 내가?[/surprise]」 노인은 물에 불은 제 손을 내려다보더니, 추를 더 세게 움켜쥡니다. 「죽을 틈이 어디 있어, 애들이 계단에 있는데! [shout]너나 비켜![/shout]」 추가 벽을 치자, 말라 있던 구덩이에 물소리가 차오릅니다. 망자들이 고개를 듭니다. | 구현 완료 — 엔진 실행 | `17` |
-| 7 | (종소리를 입으로 받는다. 한 음 낮게, 길게. 끝나는 소리로) | ([직업: bard] 또는 [배경: entertainer] 또는 [숙련: performance]) 그리고 꺼짐(`tl_last_note_said`)<br>🎲 공연(매력) DC 13 | 성공 → [tl_last_note](#node-tl_last_note)<br>실패 → [rage](#node-rage)<br>실패 대답: 당신은 종소리를 받아 부르지만, 음이 끝나지 못하고 위로 들립니다. 종장이의 귀에는 그게 다르게 들린 모양입니다. 「누가 또 쳤어! [shout]치지 말라니까![/shout] 애들이 느려진다고, 애들이!」 추가 벽을 치자, 말라 있던 구덩이에 물소리가 차오릅니다. 망자들이 고개를 듭니다. | 구현 완료 — 엔진 실행 | `18` |
+| 7 | (종소리를 입으로 받는다. 한 음 낮게, 길게. 끝나는 소리로) | ([직업: bard] 또는 [배경: entertainer] 또는 [숙련: performance]) 그리고 꺼짐(`tl_last_note_said`)<br>🎲 공연(매력) DC 13 | 성공 → [tl_last_note](#node-tl_last_note)<br>실패 → [rage](#node-rage)<br>실패 대답: 당신은 종소리를 받아 부르지만, 음이 끝나지 못하고 위로 들립니다. 「누가 또 쳤어! [shout]치지 말라니까![/shout] 애들이 느려진다고, 애들이!」 추가 벽을 치자, 말라 있던 구덩이에 물소리가 차오릅니다. 망자들이 고개를 듭니다. | 구현 완료 — 엔진 실행 | `18` |
 
 ### node pull
 
@@ -112,7 +112,7 @@ flowchart TD
 
 `data/dialogues/db_hagen.json:29` · 화자 물에 묻힌 종장이 하겐
 
-> 노인의 손이 당신의 음을 따라 천천히 내려옵니다. 평생 종을 만든 사람이니, 그것이 종이 멎을 때 나는 소리라는 걸 귀가 먼저 알아들었을 겁니다. 추는 저 혼자 한 번 흔들리지만, [slow]이번에는 벽에 닿지 않습니다.[/slow]
+> 노인의 손이 당신의 음을 따라 천천히 내려옵니다. 평생 종을 만든 사람이니, 그것이 종이 멎을 때 나는 소리라는 걸 귀가 먼저 알아들었을 겁니다. 추는 저 혼자 한 번 흔들리지만, 이번에는 벽에 닿지 않습니다.
 
 도착 효과: 깃발 켬: [`tl_last_note_said`](../10_World_State_and_Flags/flags_stuv.md#tl_last_note_said)
 

@@ -55,12 +55,12 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | [이렌] 이렌. 저 빛 속에 서 줘요. | [동행: iren] | → [iren](#node-iren) | 구현 완료 — 줄거리 시뮬레이션(leave) · 엔진 실행 | `28` |
-| 2 | [이세른] 이세른. 저 자리를 맡아 줘요. | [동행: isern] | → [isern](#node-isern) | 구현 완료 — 줄거리 시뮬레이션(x_rite, x_walk) · 엔진 실행 | `38` |
-| 3 | 하나도 안 줘. 다들 뛰어! | — | → [none](#node-none) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, min, min_fight, seat, side, side_fight, solo, talk, x_erase) · 엔진 실행 | `48` |
+| 2 | [이세른] 이세른. 저 자리를 맡아 줘요. | [동행: isern] | → [isern](#node-isern) | 구현 완료 — 줄거리 시뮬레이션(x_rite, x_walk) · 엔진 실행 | `40` |
+| 3 | 하나도 안 줘. 다들 뛰어! | — | → [none](#node-none) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, min, min_fight, seat, side, side_fight, solo, talk, x_erase) · 엔진 실행 | `52` |
 
 ### node iren
 
-`data/dialogues/spare_anchor.json:57` · 화자 베스페론의 목소리 · **대화 끝**
+`data/dialogues/spare_anchor.json:62` · 화자 베스페론의 목소리 · **대화 끝**
 
 > 이렌이 앞으로 나섭니다. 숨이 멎었다가, 다시 이어집니다. 이렌: 「…죽지 않고, 영원히 멈추는 거죠. 제가 원하던 거였어요.」 그러고는 빛에 가만히 손을 대 봅니다. 이렌: 「[smile]따뜻하네요. 이렇게 될 줄은 몰랐는데. 가요. 올라가요. 별은… [fade]다음에.[/fade][/smile]」
 
@@ -68,7 +68,7 @@ flowchart TD
 
 ### node isern
 
-`data/dialogues/spare_anchor.json:80` · 화자 베스페론의 목소리 · **대화 끝**
+`data/dialogues/spare_anchor.json:85` · 화자 베스페론의 목소리 · **대화 끝**
 
 > 이세른이 빛줄기가 닿는 바닥을 눈으로 재어 봅니다. 이세른: 「[proud]일곱째 점은 내가 계산한 자리야. 그러니 거기 설 사람을 고르라면, 정확히는, 나 말고 답이 없지.[/proud]」 그러고는 당신을 돌아봅니다. 이세른: 「계산은 맞아. 이번에도. [drop]가.[/drop]」
 
@@ -80,9 +80,9 @@ flowchart TD
 
 ### node none
 
-`data/dialogues/spare_anchor.json:103` · 화자 베스페론의 목소리 · **대화 끝**
+`data/dialogues/spare_anchor.json:108` · 화자 베스페론의 목소리 · **대화 끝**
 
-> 천장의 목소리가 웃습니다. 「그래, 뛰렴. 그럼 나는 너희를 기다리지 않고 [wave]먼저 잡기 시작하마.[/wave]」 위층에서 무언가 무겁게 가라앉는 소리가 납니다. 해가 한 뼘 더 내려앉은 겁니다.
+> 천장의 목소리가 웃습니다. 「그래, 뛰렴. 그럼 나는 너희를 기다리지 않고 [wave]먼저 잡기 시작하마.[/wave]」 위층에서 무언가 무겁게 가라앉는 소리가 납니다. 해가 한 뼘 더 내려앉았습니다.
 
 도착 효과: 깃발 켬: [`anchors_left`](../10_World_State_and_Flags/flags_abc.md#anchors_left)
 
@@ -98,7 +98,7 @@ flowchart TD
 
 | 켜지는 깃발·태그 | 그 뒤 영향받는 콘텐츠 |
 |---|---|
-| [`iren_made_anchor`](../10_World_State_and_Flags/flags_ghij.md#iren_made_anchor) | 퀘스트 [멈춘 숨](../05_Quest_Database/cq_iren.md) — 퀘스트 단계 anchor<br>퀘스트 [멈춘 숨](../05_Quest_Database/cq_iren.md) — 퀘스트 단계 end_iren_made_anchor (완료)<br>에필로그 `iren/iren_1` — 에필로그 장면<br>에필로그 `iren/iren_2` — 에필로그 장면 |
+| [`iren_made_anchor`](../10_World_State_and_Flags/flags_ghij.md#iren_made_anchor) | 퀘스트 [멈춘 숨](../05_Quest_Database/cq_iren.md) — 퀘스트 단계 anchor<br>퀘스트 [멈춘 숨](../05_Quest_Database/cq_iren.md) — 퀘스트 단계 end_iren_made_anchor (완료)<br>에필로그 `iren/iren_1` — 에필로그 장면<br>에필로그 `iren/iren_2` — 에필로그 장면<br>에필로그 `love_iren` — 에필로그 묶음 love_iren(꺼져 있어야 함) |
 | [`anchors_given`](../10_World_State_and_Flags/flags_abc.md#anchors_given) | [해시계탑](../02_World_and_Maps/gnomon.md) 장면 인물 `spare_beam` — 굳은 사람·장면 인물 등장 조건<br>퀘스트 [해시계탑](../05_Quest_Database/mq_gnomon.md) — 퀘스트 단계 spare |
-| [`isern_made_anchor`](../10_World_State_and_Flags/flags_ghij.md#isern_made_anchor) | 퀘스트 [부치지 못한 편지](../05_Quest_Database/cq_isern.md) — 퀘스트 단계 anchor<br>퀘스트 [부치지 못한 편지](../05_Quest_Database/cq_isern.md) — 퀘스트 단계 end_isern_made_anchor (완료)<br>에필로그 `isern/isern_1` — 에필로그 장면<br>에필로그 `isern/isern_2` — 에필로그 장면 |
+| [`isern_made_anchor`](../10_World_State_and_Flags/flags_ghij.md#isern_made_anchor) | 퀘스트 [부치지 못한 편지](../05_Quest_Database/cq_isern.md) — 퀘스트 단계 anchor<br>퀘스트 [부치지 못한 편지](../05_Quest_Database/cq_isern.md) — 퀘스트 단계 end_isern_made_anchor (완료)<br>에필로그 `isern/isern_1` — 에필로그 장면<br>에필로그 `isern/isern_2` — 에필로그 장면<br>에필로그 `love_isern` — 에필로그 묶음 love_isern(꺼져 있어야 함) |
 | [`anchors_left`](../10_World_State_and_Flags/flags_abc.md#anchors_left) | 대화 [vesperon_last/q2](../04_Dialogue_Database/vesperon_last.md#node-q2) 선택지 6 — 선택지 조건<br>퀘스트 [해시계탑](../05_Quest_Database/mq_gnomon.md) — 퀘스트 단계 no_spare |

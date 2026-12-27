@@ -2,7 +2,7 @@
 
 [이렌 콜](../03_NPC_Database/iren.md)의 합류, 개인 퀘스트, 에필로그 장면이다. 퀘스트 문서: [멈춘 숨](../05_Quest_Database/cq_iren.md)
 
-화살표 글은 그 결과로 가는 가장 짧은 길에서 마지막으로 고르는 말과 그 길의 마지막 판정이다. 다른 길은 대화 문서에 있다. 화살표 37개의 근거 줄은 [story_edges.json](story_edges.json)에 있다.
+화살표 글은 그 결과로 가는 가장 짧은 길에서 마지막으로 고르는 말과 그 길의 마지막 판정이다. 다른 길은 대화 문서에 있다. 화살표 38개의 근거 줄은 [story_edges.json](story_edges.json)에 있다.
 
 ```mermaid
 flowchart LR
@@ -44,9 +44,10 @@ flowchart LR
   n29(["에필로그<br/>iren/iren_8"]):::epi
   n30(["에필로그<br/>iren/iren_6"]):::epi
   n31(["에필로그<br/>iren/iren_7"]):::epi
-  n32(["에필로그<br/>iren/iren_3"]):::epi
-  n33(["에필로그<br/>iren/iren_4"]):::epi
-  n34(["에필로그<br/>iren/iren_5"]):::epi
+  n32(["에필로그<br/>love_iren/love_iren_sun"]):::epi
+  n33(["에필로그<br/>iren/iren_3"]):::epi
+  n34(["에필로그<br/>iren/iren_4"]):::epi
+  n35(["에필로그<br/>iren/iren_5"]):::epi
   n0 -->|"그래요. 같이 가요."| n1
   n2 -->|"당신이 데려온 사람들, 지금 닳고 있… 판정 설득(매력) DC 18"| n3
   n4 -->|"이 줄에서 몇 분이나 가고 싶어 했어… 판정 설득(매력) DC 16"| n3
@@ -81,9 +82,10 @@ flowchart LR
   n19 --> n24
   n19 --> n30
   n19 --> n31
-  n20 --> n32
-  n21 --> n33
+  n19 --> n32
+  n20 --> n33
   n21 --> n34
+  n21 --> n35
 ```
 
 ## 이 그림의 대화

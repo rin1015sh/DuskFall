@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 멈춘 축제 행렬 | 133,76 | `rr_house_0` | 적 | `house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`) | — | `data/maps/amber_fields.json:629` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 멈춘 축제 행렬 | 133,76 | `rr_house_0` | 적 | `house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`) | — | `data/maps/amber_fields.json:1247` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/grave_keeper.webp`
 

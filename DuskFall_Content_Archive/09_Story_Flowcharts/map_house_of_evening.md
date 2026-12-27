@@ -12,7 +12,7 @@ flowchart LR
   classDef epi fill:#e8def5,stroke:#6a4a9a,color:#111;
   classDef fight fill:#f3d6d2,stroke:#a03a30,color:#111;
   classDef map fill:#dfeaf0,stroke:#33606f,color:#111;
-  n0{"원장 세레이 담<br/>abbess_serei"}:::dlg
+  n0{"원장 세레이<br/>abbess_serei"}:::dlg
   n1(["house_kept_freed"]):::flag
   n2(["저녁의 집<br/>시작"]):::quest
   n3(["에필로그<br/>world/walked_freed"]):::epi
@@ -20,17 +20,17 @@ flowchart LR
   n5(["house_protected"]):::flag
   n6(["에필로그<br/>regions/house_grows"]):::epi
   n7(["house_seized"]):::flag
-  n8["저녁의 집 본원의 원장 세레이 담( serei )<br/> serei  죽음"]:::fight
-  n9(["dead_serei"]):::flag
-  n10["저녁의 집 본원의 원장 세레이 담( serei_below )<br/> serei_below  죽음"]:::fight
-  n11{"이렌 콜<br/>iren_hospice"}:::dlg
-  n12(["iren_turned"]):::flag
-  n13(["멈춘 숨<br/>시작"]):::quest
-  n14(["에필로그<br/>iren"]):::epi
-  n15(["에필로그<br/>iren/iren_9"]):::epi
-  n16(["iren_freed_kept"]):::flag
-  n17(["에필로그<br/>iren/iren_10"]):::epi
-  n18(["iren_faith_kept"]):::flag
+  n8{"이렌 콜<br/>iren_hospice"}:::dlg
+  n9(["iren_turned"]):::flag
+  n10(["멈춘 숨<br/>시작"]):::quest
+  n11(["에필로그<br/>iren"]):::epi
+  n12(["에필로그<br/>iren/iren_9"]):::epi
+  n13(["iren_freed_kept"]):::flag
+  n14(["에필로그<br/>iren/iren_10"]):::epi
+  n15(["iren_faith_kept"]):::flag
+  n16["저녁의 집 본원의 원장 세레이( serei )<br/> serei  죽음"]:::fight
+  n17(["dead_serei"]):::flag
+  n18["저녁의 집 본원의 원장 세레이( serei_below )<br/> serei_below  죽음"]:::fight
   n19(["house_truth_seen"]):::flag
   n20(["반해 낙인<br/>시작"]):::quest
   n21{"이렌 콜<br/>iren_shelter_guard"}:::dlg
@@ -55,26 +55,26 @@ flowchart LR
   n0 -->|"이제 이 집은 우리 거야. 수사들부터… 판정 위협(매력) DC 18"| n7
   n0 -->|"이제 이 집은 우리 거야. 수사들부터… 판정 위협(매력) DC 18 실패 전투 뒤"| n7
   n7 --> n2
-  n8 --> n9
-  n10 --> n9
-  n9 --> n2
-  n11 -->|"이건 자비가 아니라 저장고예요. 판정 설득(매력) DC 16"| n12
-  n12 --> n13
-  n12 --> n14
-  n12 --> n15
-  n11 -->|"깨워요. 당신이 앞장서요."| n16
-  n16 --> n13
-  n16 --> n14
+  n8 -->|"이건 자비가 아니라 저장고예요. 판정 설득(매력) DC 16"| n9
+  n9 --> n10
+  n9 --> n11
+  n9 --> n12
+  n8 -->|"깨워요. 당신이 앞장서요."| n13
+  n13 --> n10
+  n13 --> n11
+  n13 --> n14
+  n8 -->|"믿음을 지켜요, 이렌."| n15
+  n15 --> n10
   n16 --> n17
-  n11 -->|"믿음을 지켜요, 이렌."| n18
-  n18 --> n13
+  n18 --> n17
+  n17 --> n2
   n0 -->|"왕께서 부르신다고요?"| n19
   n0 --> n19
   n19 --> n20
   n19 --> n2
   n21 -->|"당신이 데려온 사람들, 지금 닳고 있… 판정 설득(매력) DC 18"| n22
-  n22 -.->|"조건"| n11
-  n22 --> n13
+  n22 -.->|"조건"| n8
+  n22 --> n10
   n0 -->|"(줄 끝의 작은 형체들을 본다)"| n23
   n24 --> n23
   n23 --> n2
@@ -83,8 +83,8 @@ flowchart LR
   n27 -.->|"조건"| n0
   n28 -.->|"조건"| n0
   n29 -.->|"조건"| n0
-  n27 -.->|"조건"| n11
-  n30 -.->|"조건"| n11
+  n27 -.->|"조건"| n8
+  n30 -.->|"조건"| n8
 ```
 
 ## 이 그림의 대화

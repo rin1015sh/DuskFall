@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [서기 도르나](../03_NPC_Database/lg_dorna.md)에게 말 걸기(칸 87,80) | `lg_home` 그리고 `lg_free_dorna` | `data/maps/calledan.json:1490` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [서기 도르나](../03_NPC_Database/lg_dorna.md)에게 말 걸기(칸 87,80) | `lg_home` 그리고 `lg_free_dorna` | `data/maps/calledan.json:3749` |
 
 ## 시작 노드
 

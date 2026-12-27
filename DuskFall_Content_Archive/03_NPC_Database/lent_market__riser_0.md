@@ -20,9 +20,9 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 32,43 | `riser_0` | 중립 | `lm_crowd_won` | [lm_riser](../04_Dialogue_Database/lm_riser.md) | `data/maps/lent_market.json:326` |
-| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 37,44 | `riser_1` | 중립 | `lm_crowd_won` | [lm_riser](../04_Dialogue_Database/lm_riser.md) | `data/maps/lent_market.json:337` |
-| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 40,45 | `riser_2` | 중립 | `lm_crowd_won` | [lm_riser](../04_Dialogue_Database/lm_riser.md) | `data/maps/lent_market.json:348` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 32,43 | `riser_0` | 중립 | `lm_crowd_won` | [lm_riser](../04_Dialogue_Database/lm_riser.md) | `data/maps/lent_market.json:572` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 37,44 | `riser_1` | 중립 | `lm_crowd_won` | [lm_riser](../04_Dialogue_Database/lm_riser.md) | `data/maps/lent_market.json:583` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 40,45 | `riser_2` | 중립 | `lm_crowd_won` | [lm_riser](../04_Dialogue_Database/lm_riser.md) | `data/maps/lent_market.json:594` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_archer.webp`
 

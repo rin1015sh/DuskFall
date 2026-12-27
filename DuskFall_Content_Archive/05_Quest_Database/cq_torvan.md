@@ -144,7 +144,7 @@ flowchart TD
 
 조건: 깃발 `torvan_told_rine`
 
-- 대화 [camp_torvan_act1/rine](../04_Dialogue_Database/camp_torvan_act1.md#node-rine) 「그 나무 말, 누구 거예요?」 (조건 `torvan_horse_returned`) → [`torvan_told_rine`](../10_World_State_and_Flags/flags_stuv.md#torvan_told_rine) · `data/dialogues/camp_torvan_act1.json:100`
+- 대화 [camp_torvan_act1/rine](../04_Dialogue_Database/camp_torvan_act1.md#node-rine) 「그 나무 말, 누구 거예요?」 (조건 `torvan_horse_returned`) → [`torvan_told_rine`](../10_World_State_and_Flags/flags_stuv.md#torvan_told_rine) · `data/dialogues/camp_torvan_act1.json:11`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
 ### order
@@ -155,7 +155,7 @@ flowchart TD
 
 조건: 깃발 `knows_marok_order`
 
-- 대화 [torvan_bors/order](../04_Dialogue_Database/torvan_bors.md#node-order) 「그날 명령, 누가 내렸어요?」 (조건 [동행: torvan]) → [`knows_marok_order`](../10_World_State_and_Flags/flags_klmn.md#knows_marok_order) · `data/dialogues/torvan_bors.json:84`
+- 대화 [torvan_bors/order](../04_Dialogue_Database/torvan_bors.md#node-order) 「그날 명령, 누가 내렸어요?」 (조건 [동행: torvan]) → [`knows_marok_order`](../10_World_State_and_Flags/flags_klmn.md#knows_marok_order) · `data/dialogues/torvan_bors.json:86`
 - 시뮬레이션에서 켜짐: alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
 ### killed
@@ -166,7 +166,7 @@ flowchart TD
 
 조건: 깃발 `torvan_captain_killed`
 
-- 대화 [torvan_bors/killed](../04_Dialogue_Database/torvan_bors.md#node-killed) 「저 입으로 문을 닫으라고 했어요. 갚아 줘요, 토르방.」 (조건 [동행: torvan]) → [`torvan_captain_killed`](../10_World_State_and_Flags/flags_stuv.md#torvan_captain_killed) · `data/dialogues/torvan_bors.json:184`
+- 대화 [torvan_bors/killed](../04_Dialogue_Database/torvan_bors.md#node-killed) 「저 입으로 문을 닫으라고 했어요. 갚아 줘요, 토르방.」 (조건 [동행: torvan]) → [`torvan_captain_killed`](../10_World_State_and_Flags/flags_stuv.md#torvan_captain_killed) · `data/dialogues/torvan_bors.json:193`
 
 ### bors_dead
 
@@ -176,8 +176,8 @@ flowchart TD
 
 조건: (깃발 `dead_bors` 그리고 아님 깃발 `torvan_captain_killed`)
 
-- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [보르스 데일](../03_NPC_Database/bors.md)(`bors`) (조건 `act1_refugees_saved` 그리고 `torvan_captain_spared`; `bors` 죽음) → [`dead_bors`](../10_World_State_and_Flags/flags_def.md#dead_bors) · `data/maps/amber_fields.json:576`
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [보르스 데일](../03_NPC_Database/bors.md)(`bors`) (조건 꺼짐(`torvan_captain_killed`); `bors` 죽음) → [`dead_bors`](../10_World_State_and_Flags/flags_def.md#dead_bors) · `data/maps/vartan_march.json:318`
+- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [보르스 데일](../03_NPC_Database/bors.md)(`bors`) (조건 `act1_refugees_saved` 그리고 `torvan_captain_spared`; `bors` 죽음) → [`dead_bors`](../10_World_State_and_Flags/flags_def.md#dead_bors) · `data/maps/amber_fields.json:849`
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [보르스 데일](../03_NPC_Database/bors.md)(`bors`) (조건 꺼짐(`torvan_captain_killed`); `bors` 죽음) → [`dead_bors`](../10_World_State_and_Flags/flags_def.md#dead_bors) · `data/maps/vartan_march.json:614`
 - `torvan_captain_killed`이(가) 꺼져 있어야 한다
 
 ### spared
@@ -188,8 +188,8 @@ flowchart TD
 
 조건: 깃발 `torvan_captain_spared`
 
-- 대화 [torvan_bors/spared](../04_Dialogue_Database/torvan_bors.md#node-spared) 「명령은 위에서 왔어요. 이 사람도 도구였을 뿐이에요.」 (조건 [동행: torvan]; 설득(매력) DC 12 성공) → [`torvan_captain_spared`](../10_World_State_and_Flags/flags_stuv.md#torvan_captain_spared) · `data/dialogues/torvan_bors.json:198`
-- 대화 [torvan_bors/spared_cold](../04_Dialogue_Database/torvan_bors.md#node-spared_cold) 「명령은 위에서 왔어요. 이 사람도 도구였을 뿐이에요.」 (조건 [동행: torvan]; 설득(매력) DC 12 실패) → [`torvan_captain_spared`](../10_World_State_and_Flags/flags_stuv.md#torvan_captain_spared) · `data/dialogues/torvan_bors.json:216`
+- 대화 [torvan_bors/spared](../04_Dialogue_Database/torvan_bors.md#node-spared) 「명령은 위에서 왔어요. 이 사람도 도구였을 뿐이에요.」 (조건 [동행: torvan]; 설득(매력) DC 12 성공) → [`torvan_captain_spared`](../10_World_State_and_Flags/flags_stuv.md#torvan_captain_spared) · `data/dialogues/torvan_bors.json:207`
+- 대화 [torvan_bors/spared_cold](../04_Dialogue_Database/torvan_bors.md#node-spared_cold) 「명령은 위에서 왔어요. 이 사람도 도구였을 뿐이에요.」 (조건 [동행: torvan]; 설득(매력) DC 12 실패) → [`torvan_captain_spared`](../10_World_State_and_Flags/flags_stuv.md#torvan_captain_spared) · `data/dialogues/torvan_bors.json:225`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +100(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
@@ -201,7 +201,7 @@ flowchart TD
 
 조건: 깃발 `torvan_captain_given`
 
-- 대화 [torvan_bors/given](../04_Dialogue_Database/torvan_bors.md#node-given) 「저녁의 집에 가겠다는 사람이에요. 그냥 보내 줘요.」 (조건 [동행: torvan]) → [`torvan_captain_given`](../10_World_State_and_Flags/flags_stuv.md#torvan_captain_given) · `data/dialogues/torvan_bors.json:230`
+- 대화 [torvan_bors/given](../04_Dialogue_Database/torvan_bors.md#node-given) 「저녁의 집에 가겠다는 사람이에요. 그냥 보내 줘요.」 (조건 [동행: torvan]) → [`torvan_captain_given`](../10_World_State_and_Flags/flags_stuv.md#torvan_captain_given) · `data/dialogues/torvan_bors.json:239`
 
 ### left
 
@@ -211,8 +211,8 @@ flowchart TD
 
 조건: 깃발 `torvan_left`
 
-- 대화 [camp_torvan_act1/gone](../04_Dialogue_Database/camp_torvan_act1.md#node-gone) 「경계 안에 당신 딸이 있어요. 혼자 가서 어떻게 찾을 건데요?」 (조건 `act1_refugees_given`; 설득(매력) DC 20 실패) → [`torvan_left`](../10_World_State_and_Flags/flags_stuv.md#torvan_left) · `data/dialogues/camp_torvan_act1.json:258`
-- 대화 [camp_torvan_act2/leave_seized](../04_Dialogue_Database/camp_torvan_act2.md#node-leave_seized) 「짐을 쌌네요. 저녁의 집 때문이에요?」 (조건 `house_seized` 그리고 `torvan_daughter_woken`) → [`torvan_left`](../10_World_State_and_Flags/flags_stuv.md#torvan_left) · `data/dialogues/camp_torvan_act2.json:197`
+- 대화 [camp_torvan_act1/gone](../04_Dialogue_Database/camp_torvan_act1.md#node-gone) 「경계 안에 당신 딸이 있어요. 혼자 가서 어떻게 찾을 건데요?」 (조건 `act1_refugees_given`; 설득(매력) DC 20 실패) → [`torvan_left`](../10_World_State_and_Flags/flags_stuv.md#torvan_left) · `data/dialogues/camp_torvan_act1.json:19`
+- 대화 [camp_torvan_act2/leave_seized](../04_Dialogue_Database/camp_torvan_act2.md#node-leave_seized) 「짐을 쌌네요. 저녁의 집 때문이에요?」 (조건 `house_seized` 그리고 `torvan_daughter_woken`) → [`torvan_left`](../10_World_State_and_Flags/flags_stuv.md#torvan_left) · `data/dialogues/camp_torvan_act2.json:16`
 - 시뮬레이션에서 켜짐: leave
 
 ### woken
@@ -223,8 +223,8 @@ flowchart TD
 
 조건: 깃발 `torvan_daughter_woken`
 
-- 대화 [torvan_rine/woken](../04_Dialogue_Database/torvan_rine.md#node-woken) 「(뒤따라 뛴다)」 → [`torvan_daughter_woken`](../10_World_State_and_Flags/flags_stuv.md#torvan_daughter_woken) · `data/dialogues/torvan_rine.json:144`
-- 대화 [torvan_rine_alone/woken](../04_Dialogue_Database/torvan_rine_alone.md#node-woken) 「(숨을 죽인다)」 (조건 `has_dawn_shard`) → [`torvan_daughter_woken`](../10_World_State_and_Flags/flags_stuv.md#torvan_daughter_woken) · `data/dialogues/torvan_rine_alone.json:91`
+- 대화 [torvan_rine/woken](../04_Dialogue_Database/torvan_rine.md#node-woken) 「(뒤따라 뛴다)」 → [`torvan_daughter_woken`](../10_World_State_and_Flags/flags_stuv.md#torvan_daughter_woken) · `data/dialogues/torvan_rine.json:147`
+- 대화 [torvan_rine_alone/woken](../04_Dialogue_Database/torvan_rine_alone.md#node-woken) 「(숨을 죽인다)」 (조건 `has_dawn_shard`) → [`torvan_daughter_woken`](../10_World_State_and_Flags/flags_stuv.md#torvan_daughter_woken) · `data/dialogues/torvan_rine_alone.json:95`
 - 시뮬레이션에서 켜짐: fight, king, leave, seat, talk, x_erase, x_rite
 
 ### knows
@@ -235,7 +235,7 @@ flowchart TD
 
 조건: 깃발 `rine_knows_father`
 
-- 대화 [torvan_rine/rine_knows](../04_Dialogue_Database/torvan_rine.md#node-rine_knows) 「리네, 이 아저씨가 네 아빠야.」 (설득(매력) DC 15 성공) → [`rine_knows_father`](../10_World_State_and_Flags/flags_opqr.md#rine_knows_father) · `data/dialogues/torvan_rine.json:179`
+- 대화 [torvan_rine/rine_knows](../04_Dialogue_Database/torvan_rine.md#node-rine_knows) 「리네, 이 아저씨가 네 아빠야.」 (설득(매력) DC 15 성공) → [`rine_knows_father`](../10_World_State_and_Flags/flags_opqr.md#rine_knows_father) · `data/dialogues/torvan_rine.json:184`
 - 시뮬레이션에서 켜짐: fight, king, seat, talk, x_erase, x_rite
 
 ### accepts
@@ -246,7 +246,7 @@ flowchart TD
 
 조건: 깃발 `torvan_accepts_rine`
 
-- 대화 [camp_torvan_act2/woken2](../04_Dialogue_Database/camp_torvan_act2.md#node-woken2) 「괜찮은 사람은 칼을 멈추지 않아요.」 (조건 `torvan_daughter_woken`; 통찰(지혜) DC 12 성공) → [`torvan_accepts_rine`](../10_World_State_and_Flags/flags_stuv.md#torvan_accepts_rine) · `data/dialogues/camp_torvan_act2.json:127`
+- 대화 [camp_torvan_act2/woken2](../04_Dialogue_Database/camp_torvan_act2.md#node-woken2) 「괜찮은 사람은 칼을 멈추지 않아요.」 (조건 `torvan_daughter_woken`; 통찰(지혜) DC 12 성공) → [`torvan_accepts_rine`](../10_World_State_and_Flags/flags_stuv.md#torvan_accepts_rine) · `data/dialogues/camp_torvan_act2.json:12`
 - 시뮬레이션에서 켜짐: fight, king, seat, talk, x_erase, x_rite
 
 ### waiting
@@ -257,7 +257,7 @@ flowchart TD
 
 조건: 깃발 `torvan_daughter_left`
 
-- 대화 [torvan_rine/left](../04_Dialogue_Database/torvan_rine.md#node-left) 「지금은 두고, 해가 질 때까지 기다려요.」 → [`torvan_daughter_left`](../10_World_State_and_Flags/flags_stuv.md#torvan_daughter_left) · `data/dialogues/torvan_rine.json:209`
+- 대화 [torvan_rine/left](../04_Dialogue_Database/torvan_rine.md#node-left) 「지금은 두고, 해가 질 때까지 기다려요.」 → [`torvan_daughter_left`](../10_World_State_and_Flags/flags_stuv.md#torvan_daughter_left) · `data/dialogues/torvan_rine.json:214`
 
 ### horse
 
@@ -267,8 +267,8 @@ flowchart TD
 
 조건: 깃발 `torvan_held_gate`
 
-- 대화 [torvan_gate/held](../04_Dialogue_Database/torvan_gate.md#node-held) 「문은 맡길게요. 가요, 토르방.」 → [`torvan_held_gate`](../10_World_State_and_Flags/flags_stuv.md#torvan_held_gate) · `data/dialogues/torvan_gate.json:117`
-- 대화 [torvan_gate/held_sorry](../04_Dialogue_Database/torvan_gate.md#node-held_sorry) 「문 앞에는 다른 사람도 설 수 있어요. 아이 곁에는 당신뿐이에요.」 (조건 꺼짐(`torvan_trusts_party`); 설득(매력) DC 18 실패) → [`torvan_held_gate`](../10_World_State_and_Flags/flags_stuv.md#torvan_held_gate) · `data/dialogues/torvan_gate.json:135`
+- 대화 [torvan_gate/held](../04_Dialogue_Database/torvan_gate.md#node-held) 「문은 맡길게요. 가요, 토르방.」 → [`torvan_held_gate`](../10_World_State_and_Flags/flags_stuv.md#torvan_held_gate) · `data/dialogues/torvan_gate.json:121`
+- 대화 [torvan_gate/held_sorry](../04_Dialogue_Database/torvan_gate.md#node-held_sorry) 「문 앞에는 다른 사람도 설 수 있어요. 아이 곁에는 당신뿐이에요.」 (조건 꺼짐(`torvan_trusts_party`); 설득(매력) DC 18 실패) → [`torvan_held_gate`](../10_World_State_and_Flags/flags_stuv.md#torvan_held_gate) · `data/dialogues/torvan_gate.json:139`
 
 ### held — 완료
 
@@ -278,8 +278,8 @@ flowchart TD
 
 조건: 깃발 `torvan_held_gate`
 
-- 대화 [torvan_gate/held](../04_Dialogue_Database/torvan_gate.md#node-held) 「문은 맡길게요. 가요, 토르방.」 → [`torvan_held_gate`](../10_World_State_and_Flags/flags_stuv.md#torvan_held_gate) · `data/dialogues/torvan_gate.json:117`
-- 대화 [torvan_gate/held_sorry](../04_Dialogue_Database/torvan_gate.md#node-held_sorry) 「문 앞에는 다른 사람도 설 수 있어요. 아이 곁에는 당신뿐이에요.」 (조건 꺼짐(`torvan_trusts_party`); 설득(매력) DC 18 실패) → [`torvan_held_gate`](../10_World_State_and_Flags/flags_stuv.md#torvan_held_gate) · `data/dialogues/torvan_gate.json:135`
+- 대화 [torvan_gate/held](../04_Dialogue_Database/torvan_gate.md#node-held) 「문은 맡길게요. 가요, 토르방.」 → [`torvan_held_gate`](../10_World_State_and_Flags/flags_stuv.md#torvan_held_gate) · `data/dialogues/torvan_gate.json:121`
+- 대화 [torvan_gate/held_sorry](../04_Dialogue_Database/torvan_gate.md#node-held_sorry) 「문 앞에는 다른 사람도 설 수 있어요. 아이 곁에는 당신뿐이에요.」 (조건 꺼짐(`torvan_trusts_party`); 설득(매력) DC 18 실패) → [`torvan_held_gate`](../10_World_State_and_Flags/flags_stuv.md#torvan_held_gate) · `data/dialogues/torvan_gate.json:139`
 
 ### stayed — 완료
 
@@ -289,8 +289,8 @@ flowchart TD
 
 조건: 깃발 `torvan_stayed_with_rine`
 
-- 대화 [torvan_gate/stayed](../04_Dialogue_Database/torvan_gate.md#node-stayed) 「문 앞에는 다른 사람도 설 수 있어요. 아이 곁에는 당신뿐이에요.」 (조건 꺼짐(`torvan_trusts_party`); 설득(매력) DC 18 성공) → [`torvan_stayed_with_rine`](../10_World_State_and_Flags/flags_stuv.md#torvan_stayed_with_rine) · `data/dialogues/torvan_gate.json:153`
-- 대화 [torvan_gate/stayed_party](../04_Dialogue_Database/torvan_gate.md#node-stayed_party) 「리네 곁에 있으려면 해를 잡는 손부터 막아야죠. 같이 올라가요.」 (조건 `torvan_daughter_left` 그리고 꺼짐(`torvan_daughter_woken`); 설득(매력) DC 16 성공) → [`torvan_stayed_with_rine`](../10_World_State_and_Flags/flags_stuv.md#torvan_stayed_with_rine) · `data/dialogues/torvan_gate.json:167`
+- 대화 [torvan_gate/stayed](../04_Dialogue_Database/torvan_gate.md#node-stayed) 「문 앞에는 다른 사람도 설 수 있어요. 아이 곁에는 당신뿐이에요.」 (조건 꺼짐(`torvan_trusts_party`); 설득(매력) DC 18 성공) → [`torvan_stayed_with_rine`](../10_World_State_and_Flags/flags_stuv.md#torvan_stayed_with_rine) · `data/dialogues/torvan_gate.json:157`
+- 대화 [torvan_gate/stayed_party](../04_Dialogue_Database/torvan_gate.md#node-stayed_party) 「리네 곁에 있으려면 해를 잡는 손부터 막아야죠. 같이 올라가요.」 (조건 `torvan_daughter_left` 그리고 꺼짐(`torvan_daughter_woken`); 설득(매력) DC 16 성공) → [`torvan_stayed_with_rine`](../10_World_State_and_Flags/flags_stuv.md#torvan_stayed_with_rine) · `data/dialogues/torvan_gate.json:171`
 - 시뮬레이션에서 켜짐: alt, black, fight, king, seat, side, side_fight, talk, x_erase, x_rite, x_walk
 
 ### end_torvan_left — 완료
@@ -301,8 +301,8 @@ flowchart TD
 
 조건: 깃발 `torvan_left`
 
-- 대화 [camp_torvan_act1/gone](../04_Dialogue_Database/camp_torvan_act1.md#node-gone) 「경계 안에 당신 딸이 있어요. 혼자 가서 어떻게 찾을 건데요?」 (조건 `act1_refugees_given`; 설득(매력) DC 20 실패) → [`torvan_left`](../10_World_State_and_Flags/flags_stuv.md#torvan_left) · `data/dialogues/camp_torvan_act1.json:258`
-- 대화 [camp_torvan_act2/leave_seized](../04_Dialogue_Database/camp_torvan_act2.md#node-leave_seized) 「짐을 쌌네요. 저녁의 집 때문이에요?」 (조건 `house_seized` 그리고 `torvan_daughter_woken`) → [`torvan_left`](../10_World_State_and_Flags/flags_stuv.md#torvan_left) · `data/dialogues/camp_torvan_act2.json:197`
+- 대화 [camp_torvan_act1/gone](../04_Dialogue_Database/camp_torvan_act1.md#node-gone) 「경계 안에 당신 딸이 있어요. 혼자 가서 어떻게 찾을 건데요?」 (조건 `act1_refugees_given`; 설득(매력) DC 20 실패) → [`torvan_left`](../10_World_State_and_Flags/flags_stuv.md#torvan_left) · `data/dialogues/camp_torvan_act1.json:19`
+- 대화 [camp_torvan_act2/leave_seized](../04_Dialogue_Database/camp_torvan_act2.md#node-leave_seized) 「짐을 쌌네요. 저녁의 집 때문이에요?」 (조건 `house_seized` 그리고 `torvan_daughter_woken`) → [`torvan_left`](../10_World_State_and_Flags/flags_stuv.md#torvan_left) · `data/dialogues/camp_torvan_act2.json:16`
 - 시뮬레이션에서 켜짐: leave
 
 ## 닫히는 조건
@@ -355,13 +355,16 @@ flowchart TD
 - [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)(`torvan_waiting`) — 인물·적 등장 조건
 - 에필로그 `torvan/torvan_1` — 에필로그 장면
 - 에필로그 `torvan/torvan_2` — 에필로그 장면
+- 에필로그 `love_torvan` — 에필로그 묶음 love_torvan(꺼져 있어야 함)
 
 **`torvan_daughter_woken`** (단계 woken)
 
-- 대화 [camp_torvan_act2/greet](../04_Dialogue_Database/camp_torvan_act2.md#node-greet) 선택지 1 — 선택지 조건
-- 대화 [camp_torvan_act2/greet](../04_Dialogue_Database/camp_torvan_act2.md#node-greet) 선택지 2 — 선택지 조건(꺼져 있어야 함)
-- 대화 [camp_torvan_act2/greet](../04_Dialogue_Database/camp_torvan_act2.md#node-greet) 선택지 4 — 선택지 조건
-- 대화 [camp_torvan_act2/greet](../04_Dialogue_Database/camp_torvan_act2.md#node-greet) 선택지 6 — 선택지 조건
+- 대화 [bond_torvan_3](../04_Dialogue_Database/bond_torvan_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_torvan_3](../04_Dialogue_Database/bond_torvan_3.md) — 캠프 대화 조건
+- 대화 [camp_torvan_act2/greet](../04_Dialogue_Database/camp_torvan_act2.md#node-greet) 선택지 2 — 선택지 조건
+- 대화 [camp_torvan_act2/greet](../04_Dialogue_Database/camp_torvan_act2.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 대화 [camp_torvan_act2/greet](../04_Dialogue_Database/camp_torvan_act2.md#node-greet) 선택지 5 — 선택지 조건
+- 대화 [camp_torvan_act2/greet](../04_Dialogue_Database/camp_torvan_act2.md#node-greet) 선택지 7 — 선택지 조건
 - 대화 [garden_vesperon/greet](../04_Dialogue_Database/garden_vesperon.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)
 - 대화 [garden_vesperon/ask](../04_Dialogue_Database/garden_vesperon.md#node-ask) 선택지 3 — 선택지 조건(꺼져 있어야 함)
 - 대화 [sayra_gate](../04_Dialogue_Database/sayra_gate.md) — 시작 노드 갈림(greet_empty)
@@ -388,7 +391,9 @@ flowchart TD
 
 **`torvan_daughter_left`** (단계 waiting)
 
-- 대화 [camp_torvan_act2/greet](../04_Dialogue_Database/camp_torvan_act2.md#node-greet) 선택지 2 — 선택지 조건
+- 대화 [bond_torvan_3](../04_Dialogue_Database/bond_torvan_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_torvan_3](../04_Dialogue_Database/bond_torvan_3.md) — 캠프 대화 조건
+- 대화 [camp_torvan_act2/greet](../04_Dialogue_Database/camp_torvan_act2.md#node-greet) 선택지 3 — 선택지 조건
 - 대화 [torvan_gate/greet](../04_Dialogue_Database/torvan_gate.md#node-greet) 선택지 5 — 선택지 조건
 - 대화 [torvan_gate/held](../04_Dialogue_Database/torvan_gate.md#node-held) — 조건부 대사
 - 대화 [torvan_gate/stayed](../04_Dialogue_Database/torvan_gate.md#node-stayed) — 조건부 대사
@@ -402,6 +407,7 @@ flowchart TD
 - 에필로그 `torvan/torvan_3` — 에필로그 장면
 - 에필로그 `torvan/torvan_4` — 에필로그 장면
 - 에필로그 `torvan/torvan_5` — 에필로그 장면
+- 에필로그 `love_torvan` — 에필로그 묶음 love_torvan(꺼져 있어야 함)
 
 **`torvan_held_gate`** (단계 held)
 
@@ -409,6 +415,7 @@ flowchart TD
 - 에필로그 `torvan/torvan_3` — 에필로그 장면
 - 에필로그 `torvan/torvan_4` — 에필로그 장면
 - 에필로그 `torvan/torvan_5` — 에필로그 장면
+- 에필로그 `love_torvan` — 에필로그 묶음 love_torvan(꺼져 있어야 함)
 
 **`torvan_stayed_with_rine`** (단계 stayed)
 
@@ -422,6 +429,7 @@ flowchart TD
 - [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)(`torvan_waiting`) — 인물·적 등장 조건
 - 에필로그 `torvan/torvan_1` — 에필로그 장면
 - 에필로그 `torvan/torvan_2` — 에필로그 장면
+- 에필로그 `love_torvan` — 에필로그 묶음 love_torvan(꺼져 있어야 함)
 
 ## 다른 퀘스트와의 관계
 

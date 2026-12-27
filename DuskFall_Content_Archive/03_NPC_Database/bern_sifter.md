@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | (이름 없는 구역 `sift_yard`) | 67,59 | `bern` | 중립 | 꺼짐(`dead_bern_sifter`) | [lm_bern](../04_Dialogue_Database/lm_bern.md) | `data/maps/lent_market.json:81` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | (이름 없는 구역 `sift_yard`) | 67,59 | `bern` | 중립 | 꺼짐(`dead_bern_sifter`) | [lm_bern](../04_Dialogue_Database/lm_bern.md) | `data/maps/lent_market.json:316` |
 
 겉모습: 인형 설정 `{"accent": "#d8d0c0", "hair": "#8a8074", "outfit_parts": ["glove_left"], "skin": "#c09070", "tunic": "#5a5044"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 
@@ -58,7 +58,7 @@
 | [again](../04_Dialogue_Database/lm_bern.md#node-again) | 시작 | 베른은 말하면서도 야적장 쪽으로는 눈을 돌리지 않습니다. 「[sad]문은 열려 있습니다.[/sad]」 | `afraid`, `witness` |
 | [signed](../04_Dialogue_Database/lm_bern.md#node-signed) | 시작 | 베른이 당신 목에 걸린 인장을 알아봅니다. 「[tired]…그렇군요.[/tired]」 더 묻지 않고 장갑을 도로 낍니다. 「[tired]내일도 내려가야겠네요.[/tired]」 | — |
 | [gloves](../04_Dialogue_Database/lm_bern.md#node-gloves) | 시작 | 베른이 오늘은 맨손입니다. 손금마다 호박빛 가루가 박혀 있는데, 씻는다고 빠질 것 같지 않습니다. 벗어 둔 장갑은 깨끗이 빨아 놓았습니다. 「이제 필요 없습니다. 저는 밀밭에 가 있으려고요. 세워 놓은 사람들 어깨에 먼지가 앉아서. 털어 줄 사람은 있어야지요.」 | — |
-| [done](../04_Dialogue_Database/lm_bern.md#node-done) | 시작 | 베른은 밀밭에서 막 돌아온 모양입니다. 소매에 먼지가 잔뜩 묻어 있습니다. 「다 털었습니다. 내일이면 또 앉겠지요. 그럼 내일 또 갑니다.」 | — |
+| [done](../04_Dialogue_Database/lm_bern.md#node-done) | 시작 | 베른은 밀밭에서 막 돌아왔습니다. 소매에 먼지가 잔뜩 묻어 있습니다. 「다 털었습니다. 내일이면 또 앉겠지요. 그럼 내일 또 갑니다.」 | — |
 | [bye](../04_Dialogue_Database/lm_bern.md#node-bye) | `greet` 4번; `shut` 1번; `told` 2번; `afraid` 1번 | 베른은 두 손이 서로 닿지 않게 벌린 채 그대로 앉아 있습니다. | 끝 |
 
 ## 다른 사람의 대화에서 하는 말

@@ -18,13 +18,13 @@
 
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 
-- 어미는 이미 잘 나뉘어 있고 그루샥·라스코·마디·트릭·살로메·파벨·노나는 지금도 또렷하다. 겹치는 사람만 갈라 놓는다. `docs/story/VOICE_GUIDE.md:345`
+- 어미는 이미 잘 나뉘어 있고 그루샥·라스코·마디·트릭·살로메·파벨·노나는 지금도 또렷하다. 겹치는 사람만 갈라 놓는다. `docs/story/VOICE_GUIDE.md:350`
 
 **놓인 자리와 등장 조건**
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 90,78 | `lg_face_pavel` | 중립 | `lg_home` 그리고 `lg_free_pavel` 그리고 `lg_pavel_turned` | [lg_face_pavel](../04_Dialogue_Database/lg_face_pavel.md) | `data/maps/calledan.json:1492` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 90,78 | `lg_face_pavel` | 중립 | `lg_home` 그리고 `lg_free_pavel` 그리고 `lg_pavel_turned` | [lg_face_pavel](../04_Dialogue_Database/lg_face_pavel.md) | `data/maps/calledan.json:3775` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 첫째 옥 > 옥사 | 36,6 | `pavel` | 중립 | 꺼짐(`lg_free_pavel`) 그리고 꺼짐(`lg_riot`) 그리고 꺼짐(`dead_lg_pavel`) | [lg_pavel](../04_Dialogue_Database/lg_pavel.md) | `data/maps/lightless_gaol.json:65` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 큰 배수로 | 54,12 | `pavel_wait` | 중립 | `lg_free_pavel` 그리고 꺼짐(`lg_gate_up`) 그리고 꺼짐(`dead_lg_pavel`) | [lg_waiting](../04_Dialogue_Database/lg_waiting.md) | `data/maps/lightless_gaol.json:78` |
 
@@ -48,7 +48,7 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/lg_face_pavel.md#node-greet) | 시작 | 파벨이 광장 끝에 혼자 떨어져 서 있습니다. 손에 밀가루가 묻은 걸 보니 다시 빵을 굽는 모양입니다. 「[sad]다섯 사람한테 말했어요. 미로는 물통을 걷어찼고, 시에나는 아무 말 안 했고, 하벨은 빵을 달라더군요. [slow]그게 제일 힘들었어요.[/slow][/sad]」 | — |
+| [greet](../04_Dialogue_Database/lg_face_pavel.md#node-greet) | 시작 | 파벨이 광장 끝에 혼자 떨어져 서 있습니다. 손에 밀가루가 묻어 있습니다. 「[sad]다섯 사람한테 말했어요. 미로는 물통을 걷어찼고, 시에나는 아무 말 안 했고, 하벨은 빵을 달라더군요. [slow]그게 제일 힘들었어요.[/slow][/sad]」 | — |
 
 ### 대화 lg_pavel
 
@@ -70,7 +70,7 @@
 | [go](../04_Dialogue_Database/lg_pavel.md#node-go) | `greet` 4번; `why` 1번 실패; `why` 2번 | 「고마워요. 정말 고마워요.」 파벨은 그러면서 물통을 품에 꼭 안습니다. 나가겠다는 사람이 물통은 왜 챙기는지 모르겠습니다. | — |
 | [again](../04_Dialogue_Database/lg_pavel.md#node-again) | 시작 | 「족쇄는요? 풀리겠지요?」 | `bowl`, `stay` |
 | [stay](../04_Dialogue_Database/lg_pavel.md#node-stay) | `again` 1번 실패 | 당신이 물통을 쳐다보자 파벨이 얼른 내려놓습니다. 「[wary]그냥, 버릇이에요.[/wary]」 | — |
-| [left](../04_Dialogue_Database/lg_pavel.md#node-left) | 시작 | 파벨은 벽을 보고 돌아앉아 있습니다. 물통은 문밖에 나와 있는데, 스스로 내놓은 모양입니다. | `turned` |
+| [left](../04_Dialogue_Database/lg_pavel.md#node-left) | 시작 | 파벨은 벽을 보고 돌아앉아 있습니다. 물통은 문밖에 나와 있습니다. | `turned` |
 
 ### 대화 lg_waiting
 
@@ -87,7 +87,7 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/lg_waiting.md#node-greet) | 시작 | 물소리가 나는 곳 옆에 사람들이 등을 맞대고 앉아 있습니다. 등불은 없습니다. 그래도 숨소리만 듣고 옆에 누가 있는지 다 아는 모양입니다. | `plan` |
+| [greet](../04_Dialogue_Database/lg_waiting.md#node-greet) | 시작 | 물소리가 나는 곳 옆에 사람들이 등을 맞대고 앉아 있습니다. 등불은 없습니다. 그래도 옆에 누가 있는지 숨소리만 듣고 다 압니다. | `plan` |
 | [plan](../04_Dialogue_Database/lg_waiting.md#node-plan) | `greet` 1번 | 어둠 속에서 누군가 시험 삼아 숨을 크게 들이쉬는 소리가 납니다. 「[whisper]…네 번이면 돼요.[/whisper] 감개는 물 건너예요. 우리는 문 앞에 붙어 있을게요.」 | — |
 
 ## 이름의 책에 적히는 줄(죽으면)

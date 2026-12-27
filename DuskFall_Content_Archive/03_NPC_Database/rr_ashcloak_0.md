@@ -20,14 +20,14 @@
 
 - 전투(적대 시): 조우 `af_ashcloak_camp` — 마로크(CR 7), 재망토 기사×6, Lv6~7. **해법:** ① 정면(어려움) ② [설득 20] 용서 ③ 야영지 뒤 바위 언덕에서 천막 기름통 굴리기(불 — 엄폐 파괴) ④ 피하기: 야영지를 돌아가면 [2-S03] 복수조가 대신 온다. `docs/story/02_act2.md:182`
 - · `ashcloak_slain` · [2-S03] 복수조 매복. [2-06]은 적대(설득 20 — 마로크의 용서). · `docs/story/02_act2.md:56`
-- 등장: 루트별 — `house_kept_freed`면 저녁의 집 수사와 황혼 물든 마법사(복수) / `ashcloak_slain`이고 [2-S03]을 안 했으면 재망토 복수조 / 그 밖엔 흉조 사냥개 무리(기존 몬스터, 해시계탑 종소리에 몰려옴) `docs/story/02_act2.md:360`
-- fled: 정찰대 3 — 대사 "아직 안 번졌군. 다행이다. …오늘은 지나가라." (낙인 2단계 `mark_spread_2`면 대신 전투). / slain: 복수조(재망토 기사×5, Lv6~7) — 전투 전 "사이라는 활을 먼저 겨눴다. 그건 안다. 그래도 사이라였다." `docs/story/02_act2.md:402`
+- 등장: 루트별 — `house_kept_freed`면 저녁의 집 수사와 황혼 물든 마법사(복수) / `ashcloak_slain`이고 [2-S03]을 안 했으면 재망토 복수조 / 그 밖엔 흉조 사냥개 무리(기존 몬스터, 해시계탑 종소리에 몰려옴) `docs/story/02_act2.md:365`
+- fled: 정찰대 3 — 대사 "아직 안 번졌군. 다행이다. …오늘은 지나가라." (낙인 2단계 `mark_spread_2`면 대신 전투). / slain: 복수조(재망토 기사×5, Lv6~7) — 전투 전 "사이라는 활을 먼저 겨눴다. 그건 안다. 그래도 사이라였다." `docs/story/02_act2.md:407`
 
 **놓인 자리와 등장 조건**
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 멈춘 축제 행렬 | 133,76 | `rr_ashcloak_0` | 적 | 꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`) | — | `data/maps/amber_fields.json:634` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 멈춘 축제 행렬 | 133,76 | `rr_ashcloak_0` | 적 | 꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`) | — | `data/maps/amber_fields.json:1288` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_archer.webp`
 

@@ -5,6 +5,8 @@ from core import *
 ANY_TOKEN_OK = ('class', 'subclass', 'species', 'background', 'cap', 'prof', 'spell', 'level', 'regard', 'most', 'fond', 'sour', 'warm', 'cool', 'kin', 'shunned', 'knows', 'wanted', 'names', 'law')
 
 
+GATE_DAYS = json.load(open(ROOT + '/data/content/gate_days.json', encoding='utf-8'))['gate_days']
+
 class Reach:
     def __init__(self, db, g):
         self.db, self.g = db, g
@@ -23,7 +25,7 @@ class Reach:
     def atom(self, a):
         if ':' in a:
             h, v = a.split(':', 1)
-            return v in self.items if h == 'item' else h in ANY_TOKEN_OK
+            return v.split('*')[0] in self.items if h == 'item' else v.split('_')[0] in self.comp or v == 'two' if h in ('favor', 'love', 'here') else h in ANY_TOKEN_OK  # 호감도·연애·곁에 있음
         if a.endswith('_in_party'):
             return a[:-9] in self.comp
         return a in self.flags
@@ -72,7 +74,15 @@ class Reach:
                 why = '캠프에서 %s에게 말 걸기' % d['companion_talk']['who']
             if 'on_spot' in d and d['on_spot']['map'] in self.maps and self.ok(d['on_spot'].get('requires')):
                 why = '자리 대화 ' + d['on_spot']['map']
-            if i == 'law_confront':
+            if i.startswith('favor_') and i[6:] in self.comp:
+                why = '호감도가 갈리는 자리(favor.gd)'
+            for m in self.maps:
+                if any(f.get('dialogue') == i and self.ok(f.get('when')) for f in db.map[m].get('figures', [])):
+                    why = '굳은 사람·행인에게 말 걸기 ' + m
+            for g in GATE_DAYS:
+                if g['after'] == i and 'gate_day_done' in self.flags:
+                    why = '「문을 닫은 날」이 끝난 뒤'
+            if i in ('law_confront', 'law_body'):
                 why = '범죄 추궁(law.gd DIALOGUE)'
             if i in ('pick_blackmail', 'pick_recruit', 'pick_fear'):
                 why = '소매치기 발각(pickpocket.gd)'
@@ -90,6 +100,10 @@ class Reach:
         if any('mark_spread_%d' % k in self.flags for k in (1, 2, 3)):
             self.put(self.flags, 'brand_used', '낙인의 힘 사용')
             self.put(self.flags, 'brand_tinted', '낙인의 힘 세 번')
+        for m in list(self.maps):
+            for x in db.map[m].get('marches', []):  # 행렬 지키기(march.gd): 닿은 사람 수만큼 등불 깃발
+                for f in x.get('set', []) + (['%s_%d' % (x['lamp_flag'], n + 1) for n in range(len(x.get('walkers', [])) or 6)] if x.get('lamp_flag') else []):
+                    self.put(self.flags, f, '행렬 지키기 ' + m)
         for i in db.kind['vow']:
             if 'vow_' + i in self.flags and i in self.comp:
                 self.put(self.flags, 'vow_kept_' + i, '약속 발동')
@@ -119,6 +133,11 @@ class Reach:
                 self.put(self.shops, e['shop'], why)
             elif t == 'travel':
                 self.put(self.maps, e['to'], why)
+            elif t == 'gate_day':
+                for g in GATE_DAYS:
+                    if g['id'] == e['gate_day']:
+                        for f in ['gate_day_done', 'gate_day_tried'] + ['gd_out_' + x['id'] for x in g['people']]:
+                            self.put(self.flags, f, '문을 닫은 날(gate_day.gd)')
             elif t == 'recruit' and d:
                 for w in companions_of(self.db, d):
                     self.put(self.comp, w, why)

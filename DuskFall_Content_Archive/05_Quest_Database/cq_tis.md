@@ -102,7 +102,7 @@ flowchart TD
 
 **`tis_recruited`**
 
-- 대화 [recruit_tis_camp/join](../04_Dialogue_Database/recruit_tis_camp.md#node-join) 「그 솥, 다 저으면 같이 가자.」 · `data/dialogues/recruit_tis_camp.json:66`
+- 대화 [recruit_tis_camp/join](../04_Dialogue_Database/recruit_tis_camp.md#node-join) 「그 솥, 다 저으면 같이 가자.」 · `data/dialogues/recruit_tis_camp.json:71`
 - 대화 [tis_road/join](../04_Dialogue_Database/tis_road.md#node-join) 「그냥 '같이 가자' 하면 돼.」 (조건 [마음이 기욺(호감 +2 이상): tis]) · `data/dialogues/tis_road.json:35`
 - 대화 [tis_road/join_price](../04_Dialogue_Database/tis_road.md#node-join_price) 「값은 나중에 정하자. 가자.」 (조건 [마음이 기욺(호감 +2 이상): tis]) · `data/dialogues/tis_road.json:36`
 
@@ -116,7 +116,7 @@ flowchart TD
 
 조건: 깃발 `tis_told_father`
 
-- 대화 [camp_tis_act1/father](../04_Dialogue_Database/camp_tis_act1.md#node-father) 「목소리 흉내, 언제부터 했어?」 → [`tis_told_father`](../10_World_State_and_Flags/flags_stuv.md#tis_told_father) · `data/dialogues/camp_tis_act1.json:107`
+- 대화 [camp_tis_act1/father](../04_Dialogue_Database/camp_tis_act1.md#node-father) 「목소리 흉내, 언제부터 했어?」 → [`tis_told_father`](../10_World_State_and_Flags/flags_stuv.md#tis_told_father) · `data/dialogues/camp_tis_act1.json:11`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
 ### told
@@ -127,8 +127,8 @@ flowchart TD
 
 조건: 깃발 `tis_widow_told`
 
-- 대화 [tis_ida/told](../04_Dialogue_Database/tis_ida.md#node-told) 「티스, 이분한테는 사실대로 말해.」 (조건 [동행: tis]) → [`tis_widow_told`](../10_World_State_and_Flags/flags_stuv.md#tis_widow_told) · `data/dialogues/tis_ida.json:105`
-- 대화 [tis_ida/knew](../04_Dialogue_Database/tis_ida.md#node-knew) 「이다 씨. 그 목소리가 누구 건지, 이미 알고 계셨죠?」 (조건 [동행: tis] 그리고 `ida_knows`) → [`tis_widow_told`](../10_World_State_and_Flags/flags_stuv.md#tis_widow_told) · `data/dialogues/tis_ida.json:116`
+- 대화 [tis_ida/told](../04_Dialogue_Database/tis_ida.md#node-told) 「티스, 이분한테는 사실대로 말해.」 (조건 [동행: tis]) → [`tis_widow_told`](../10_World_State_and_Flags/flags_stuv.md#tis_widow_told) · `data/dialogues/tis_ida.json:111`
+- 대화 [tis_ida/knew](../04_Dialogue_Database/tis_ida.md#node-knew) 「이다 씨. 그 목소리가 누구 건지, 이미 알고 계셨죠?」 (조건 [동행: tis] 그리고 `ida_knows`) → [`tis_widow_told`](../10_World_State_and_Flags/flags_stuv.md#tis_widow_told) · `data/dialogues/tis_ida.json:122`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +100(맵별 배율 적용); 금화 -50
 - 시뮬레이션에서 켜짐: talk
 
@@ -140,7 +140,7 @@ flowchart TD
 
 조건: 깃발 `tis_widow_voiced`
 
-- 대화 [tis_ida/voiced](../04_Dialogue_Database/tis_ida.md#node-voiced) 「티스, 해 드려. 한 번만 더.」 (조건 [동행: tis]) → [`tis_widow_voiced`](../10_World_State_and_Flags/flags_stuv.md#tis_widow_voiced) · `data/dialogues/tis_ida.json:124`
+- 대화 [tis_ida/voiced](../04_Dialogue_Database/tis_ida.md#node-voiced) 「티스, 해 드려. 한 번만 더.」 (조건 [동행: tis]) → [`tis_widow_voiced`](../10_World_State_and_Flags/flags_stuv.md#tis_widow_voiced) · `data/dialogues/tis_ida.json:130`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 금화 +20
 
 ### scared
@@ -151,7 +151,7 @@ flowchart TD
 
 조건: 깃발 `tis_voice_scared`
 
-- 대화 [camp_tis_act1/voiced](../04_Dialogue_Database/camp_tis_act1.md#node-voiced) 「이다 씨 남편 목소리… 그거 뭐였어?」 (조건 `tis_widow_voiced`) → [`tis_voice_scared`](../10_World_State_and_Flags/flags_stuv.md#tis_voice_scared) · `data/dialogues/camp_tis_act1.json:129`
+- 대화 [camp_tis_act1/voiced](../04_Dialogue_Database/camp_tis_act1.md#node-voiced) 「이다 씨 남편 목소리… 그거 뭐였어?」 (조건 `tis_widow_voiced`) → [`tis_voice_scared`](../10_World_State_and_Flags/flags_stuv.md#tis_voice_scared) · `data/dialogues/camp_tis_act1.json:12`
 
 ### tricked
 
@@ -161,7 +161,7 @@ flowchart TD
 
 조건: 깃발 `tis_mother_tricked`
 
-- 대화 [tis_rowena/tricked](../04_Dialogue_Database/tis_rowena.md#node-tricked) 「티스, 거짓말로라도 데리고 나가자. 아빠가 죽어 간다고 해.」 (조건 [동행: tis]; 기만(매력) DC 17 성공) → [`tis_mother_tricked`](../10_World_State_and_Flags/flags_stuv.md#tis_mother_tricked) · `data/dialogues/tis_rowena.json:163`
+- 대화 [tis_rowena/tricked](../04_Dialogue_Database/tis_rowena.md#node-tricked) 「티스, 거짓말로라도 데리고 나가자. 아빠가 죽어 간다고 해.」 (조건 [동행: tis]; 기만(매력) DC 17 성공) → [`tis_mother_tricked`](../10_World_State_and_Flags/flags_stuv.md#tis_mother_tricked) · `data/dialogues/tis_rowena.json:171`
 - 시뮬레이션에서 켜짐: alt, black, talk, x_erase
 
 ### let_go
@@ -172,7 +172,7 @@ flowchart TD
 
 조건: 깃발 `tis_mother_let_go`
 
-- 대화 [tis_rowena/let_go](../04_Dialogue_Database/tis_rowena.md#node-let_go) 「티스, 네 엄마야. 네가 정해.」 (조건 [동행: tis]) → [`tis_mother_let_go`](../10_World_State_and_Flags/flags_stuv.md#tis_mother_let_go) · `data/dialogues/tis_rowena.json:193`
+- 대화 [tis_rowena/let_go](../04_Dialogue_Database/tis_rowena.md#node-let_go) 「티스, 네 엄마야. 네가 정해.」 (조건 [동행: tis]) → [`tis_mother_let_go`](../10_World_State_and_Flags/flags_stuv.md#tis_mother_let_go) · `data/dialogues/tis_rowena.json:201`
 
 ### exposed
 
@@ -182,7 +182,7 @@ flowchart TD
 
 조건: 깃발 `tis_mother_exposed`
 
-- 대화 [tis_rowena/exposed](../04_Dialogue_Database/tis_rowena.md#node-exposed) 「그럼 재망토에 이 마을을 알릴게요. 그 사람들이 다 끝내 주겠죠.」 (조건 [동행: tis]) → [`tis_mother_exposed`](../10_World_State_and_Flags/flags_stuv.md#tis_mother_exposed) · `data/dialogues/tis_rowena.json:207`
+- 대화 [tis_rowena/exposed](../04_Dialogue_Database/tis_rowena.md#node-exposed) 「그럼 재망토에 이 마을을 알릴게요. 그 사람들이 다 끝내 주겠죠.」 (조건 [동행: tis]) → [`tis_mother_exposed`](../10_World_State_and_Flags/flags_stuv.md#tis_mother_exposed) · `data/dialogues/tis_rowena.json:215`
 
 ### own
 
@@ -192,7 +192,7 @@ flowchart TD
 
 조건: 깃발 `tis_own_voice`
 
-- 대화 [camp_tis_act2/own](../04_Dialogue_Database/camp_tis_act2.md#node-own) 「엄마 목소리 말고. 네 목소리로 네 이름을 불러 봐.」 (조건 `met_rowena`; 설득(매력) DC 13 성공) → [`tis_own_voice`](../10_World_State_and_Flags/flags_stuv.md#tis_own_voice) · `data/dialogues/camp_tis_act2.json:109`
+- 대화 [camp_tis_act2/own](../04_Dialogue_Database/camp_tis_act2.md#node-own) 「엄마 목소리 말고. 네 목소리로 네 이름을 불러 봐.」 (조건 `met_rowena`; 설득(매력) DC 13 성공) → [`tis_own_voice`](../10_World_State_and_Flags/flags_stuv.md#tis_own_voice) · `data/dialogues/camp_tis_act2.json:12`
 - 시뮬레이션에서 켜짐: alt, black, talk, x_erase
 
 ### tis_left
@@ -203,7 +203,7 @@ flowchart TD
 
 조건: 깃발 `tis_left`
 
-- 대화 [camp_tis_act2/expose](../04_Dialogue_Database/camp_tis_act2.md#node-expose) 「다들 모아 놓고 말할 거야. 네가 그동안 뭘 팔고 다녔는지.」 → [`tis_left`](../10_World_State_and_Flags/flags_stuv.md#tis_left) · `data/dialogues/camp_tis_act2.json:179`
+- 대화 [camp_tis_act2/expose](../04_Dialogue_Database/camp_tis_act2.md#node-expose) 「다들 모아 놓고 말할 거야. 네가 그동안 뭘 팔고 다녔는지.」 → [`tis_left`](../10_World_State_and_Flags/flags_stuv.md#tis_left) · `data/dialogues/camp_tis_act2.json:16`
 - 시뮬레이션에서 켜짐: leave
 
 ### curtain — 완료
@@ -214,8 +214,8 @@ flowchart TD
 
 조건: 깃발 `tis_curtain_opened`
 
-- 대화 [tis_last_night/curtain](../04_Dialogue_Database/tis_last_night.md#node-curtain) 「엄마 말고 네가 대답해, 티스. 네 목소리로.」 (설득(매력) DC 16 성공) → [`tis_curtain_opened`](../10_World_State_and_Flags/flags_stuv.md#tis_curtain_opened) · `data/dialogues/tis_last_night.json:103`
-- 대화 [tis_last_night/mother](../04_Dialogue_Database/tis_last_night.md#node-mother) 「(밖에서 서성이는 로웨나를 들여보낸다)」 (조건 `tis_mother_tricked`) → [`tis_curtain_opened`](../10_World_State_and_Flags/flags_stuv.md#tis_curtain_opened) · `data/dialogues/tis_last_night.json:117`
+- 대화 [tis_last_night/curtain](../04_Dialogue_Database/tis_last_night.md#node-curtain) 「엄마 말고 네가 대답해, 티스. 네 목소리로.」 (설득(매력) DC 16 성공) → [`tis_curtain_opened`](../10_World_State_and_Flags/flags_stuv.md#tis_curtain_opened) · `data/dialogues/tis_last_night.json:108`
+- 대화 [tis_last_night/mother](../04_Dialogue_Database/tis_last_night.md#node-mother) 「(밖에서 서성이는 로웨나를 들여보낸다)」 (조건 `tis_mother_tricked`) → [`tis_curtain_opened`](../10_World_State_and_Flags/flags_stuv.md#tis_curtain_opened) · `data/dialogues/tis_last_night.json:122`
 - 시뮬레이션에서 켜짐: alt, black, talk, x_erase
 
 ### night
@@ -237,7 +237,7 @@ flowchart TD
 
 조건: 깃발 `tis_family_together`
 
-- 대화 [tis_last_night/mother](../04_Dialogue_Database/tis_last_night.md#node-mother) 「(밖에서 서성이는 로웨나를 들여보낸다)」 (조건 `tis_mother_tricked`) → [`tis_family_together`](../10_World_State_and_Flags/flags_stuv.md#tis_family_together) · `data/dialogues/tis_last_night.json:121`
+- 대화 [tis_last_night/mother](../04_Dialogue_Database/tis_last_night.md#node-mother) 「(밖에서 서성이는 로웨나를 들여보낸다)」 (조건 `tis_mother_tricked`) → [`tis_family_together`](../10_World_State_and_Flags/flags_stuv.md#tis_family_together) · `data/dialogues/tis_last_night.json:126`
 - 시뮬레이션에서 켜짐: alt, black, talk, x_erase
 
 ### last_lie — 완료
@@ -248,7 +248,7 @@ flowchart TD
 
 조건: 깃발 `tis_last_lie`
 
-- 대화 [tis_last_night/lie](../04_Dialogue_Database/tis_last_night.md#node-lie) 「(말없이 곁에 선다)」 → [`tis_last_lie`](../10_World_State_and_Flags/flags_stuv.md#tis_last_lie) · `data/dialogues/tis_last_night.json:89`
+- 대화 [tis_last_night/lie](../04_Dialogue_Database/tis_last_night.md#node-lie) 「(말없이 곁에 선다)」 → [`tis_last_lie`](../10_World_State_and_Flags/flags_stuv.md#tis_last_lie) · `data/dialogues/tis_last_night.json:94`
 - 시뮬레이션에서 켜짐: dead, fight, king, seat, side, side_fight, x_rite, x_walk
 
 ### end_tis_left — 완료
@@ -259,7 +259,7 @@ flowchart TD
 
 조건: 깃발 `tis_left`
 
-- 대화 [camp_tis_act2/expose](../04_Dialogue_Database/camp_tis_act2.md#node-expose) 「다들 모아 놓고 말할 거야. 네가 그동안 뭘 팔고 다녔는지.」 → [`tis_left`](../10_World_State_and_Flags/flags_stuv.md#tis_left) · `data/dialogues/camp_tis_act2.json:179`
+- 대화 [camp_tis_act2/expose](../04_Dialogue_Database/camp_tis_act2.md#node-expose) 「다들 모아 놓고 말할 거야. 네가 그동안 뭘 팔고 다녔는지.」 → [`tis_left`](../10_World_State_and_Flags/flags_stuv.md#tis_left) · `data/dialogues/camp_tis_act2.json:16`
 - 시뮬레이션에서 켜짐: leave
 
 ## 닫히는 조건
@@ -275,17 +275,19 @@ flowchart TD
 
 **`tis_widow_told`** (단계 told)
 
-- 대화 [camp_tis_act1/greet](../04_Dialogue_Database/camp_tis_act1.md#node-greet) 선택지 3 — 선택지 조건
+- 대화 [camp_tis_act1/greet](../04_Dialogue_Database/camp_tis_act1.md#node-greet) 선택지 4 — 선택지 조건
 - 대화 [tis_ida](../04_Dialogue_Database/tis_ida.md) — 시작 노드 갈림(after_told)
 
 **`tis_widow_voiced`** (단계 voiced)
 
-- 대화 [camp_tis_act1/greet](../04_Dialogue_Database/camp_tis_act1.md#node-greet) 선택지 2 — 선택지 조건
+- 대화 [camp_tis_act1/greet](../04_Dialogue_Database/camp_tis_act1.md#node-greet) 선택지 3 — 선택지 조건
 - 대화 [tis_ida](../04_Dialogue_Database/tis_ida.md) — 시작 노드 갈림(after_voiced)
 
 **`tis_mother_tricked`** (단계 tricked)
 
-- 대화 [camp_tis_act2/greet](../04_Dialogue_Database/camp_tis_act2.md#node-greet) 선택지 3 — 선택지 조건
+- 대화 [bond_tis_3](../04_Dialogue_Database/bond_tis_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_tis_3](../04_Dialogue_Database/bond_tis_3.md) — 캠프 대화 조건
+- 대화 [camp_tis_act2/greet](../04_Dialogue_Database/camp_tis_act2.md#node-greet) 선택지 4 — 선택지 조건
 - 대화 [tis_last_night/greet](../04_Dialogue_Database/tis_last_night.md#node-greet) 선택지 4 — 선택지 조건
 - 대화 [tis_rowena](../04_Dialogue_Database/tis_rowena.md) — 시작 노드 갈림(after_tricked)
 - 동료끼리의 말 `banter_same_illness` — 동료끼리의 말
@@ -293,6 +295,8 @@ flowchart TD
 
 **`tis_mother_let_go`** (단계 let_go)
 
+- 대화 [bond_tis_3](../04_Dialogue_Database/bond_tis_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_tis_3](../04_Dialogue_Database/bond_tis_3.md) — 캠프 대화 조건
 - 대화 [tis_rowena](../04_Dialogue_Database/tis_rowena.md) — 시작 노드 갈림(after_let_go)
 - 에필로그 `tis/tis_3` — 에필로그 장면
 - 동료끼리의 말 `banter_same_illness` — 동료끼리의 말
@@ -300,6 +304,8 @@ flowchart TD
 
 **`tis_mother_exposed`** (단계 exposed)
 
+- 대화 [bond_tis_3](../04_Dialogue_Database/bond_tis_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_tis_3](../04_Dialogue_Database/bond_tis_3.md) — 캠프 대화 조건
 - 대화 [calledan_inn_halda/greet](../04_Dialogue_Database/calledan_inn_halda.md#node-greet) 선택지 2 — 선택지 조건
 - 대화 [calledan_inn_merchant/greet](../04_Dialogue_Database/calledan_inn_merchant.md#node-greet) 선택지 2 — 선택지 조건
 - 대화 [calledan_inn_orel/greet](../04_Dialogue_Database/calledan_inn_orel.md#node-greet) 선택지 3 — 선택지 조건
@@ -310,11 +316,14 @@ flowchart TD
 
 **`tis_own_voice`** (단계 own)
 
+- 대화 [bond_tis_3](../04_Dialogue_Database/bond_tis_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_tis_3](../04_Dialogue_Database/bond_tis_3.md) — 캠프 대화 조건
 - 대화 [tis_last_night/greet](../04_Dialogue_Database/tis_last_night.md#node-greet) 선택지 3 — 선택지 조건
 
 **`tis_left`** (단계 tis_left)
 
 - 에필로그 `tis/tis_1` — 에필로그 장면
+- 에필로그 `love_tis` — 에필로그 묶음 love_tis(꺼져 있어야 함)
 
 **`tis_curtain_opened`** (단계 curtain)
 
@@ -333,7 +342,9 @@ flowchart TD
 **`tis_last_lie`** (단계 last_lie)
 
 - 에필로그 `tis/tis_2` — 에필로그 장면
+- 에필로그 `love_tis` — 에필로그 묶음 love_tis(꺼져 있어야 함)
 
 **`tis_left`** (단계 end_tis_left)
 
 - 에필로그 `tis/tis_1` — 에필로그 장면
+- 에필로그 `love_tis` — 에필로그 묶음 love_tis(꺼져 있어야 함)

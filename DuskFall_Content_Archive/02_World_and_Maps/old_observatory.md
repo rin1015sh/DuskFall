@@ -69,7 +69,7 @@
 
 `calc_room` · 구역 · `data/maps/old_observatory.json:365`
 
-- 사람: [부원장 오스렐](../03_NPC_Database/osrel.md)
+- 사람: [천문원장 오스렐](../03_NPC_Database/osrel.md)
 - 적: 황혼 물든 마법사 ×3
 - 살펴볼 것: 오스렐의 계산(비전학 DC 13), 오스렐의 계산(비전학 DC 5)
 - 사건: 대화 [osrel](../04_Dialogue_Database/osrel.md); 조우 `ob_calc`
@@ -109,7 +109,7 @@
 
 `observatory_f2` · 층·지하·굴 · `data/maps/old_observatory.json:1`
 
-- 사람: [부원장 오스렐](../03_NPC_Database/osrel.md)
+- 사람: [천문원장 오스렐](../03_NPC_Database/osrel.md)
 - 적: 황혼 물든 마법사 ×3
 - 살펴볼 것: 오스렐의 계산(비전학 DC 13), 오스렐의 계산(비전학 DC 5)
 - 물체·장치: 상자·담긴 물건(잠김) 1개(`calc_office_chest`)
@@ -151,7 +151,7 @@
 | 자리 | 적 | 수 | 등장 조건 | 특징 | 원본 |
 |---|---|---|---|---|---|
 | (이름 없는 구역 `stacks`) | 황혼 물든 마법사 (`dusk_mage`) | 3 | 항상 | 순찰 | `262` |
-| (이름 없는 구역 `calc_room`) | [부원장 오스렐](../03_NPC_Database/osrel.md) (`osrel`) | 1 | 항상 | — | `431` |
+| (이름 없는 구역 `calc_room`) | [천문원장 오스렐](../03_NPC_Database/osrel.md) (`osrel`) | 1 | 항상 | — | `431` |
 | (이름 없는 구역 `calc_room`) | 황혼 물든 마법사 (`dusk_mage`) | 3 | 항상 | — | `432` |
 
 ### 조우 덧붙임(증원·정예·전리품)
@@ -190,7 +190,7 @@
 **일곱 닻 명부** `anchor_roster_isern` — 역사 DC 5 · 칸 40,11 · (이름 없는 구역 `stacks`) · 조건 [동행: isern] · `data/maps/old_observatory.json:238`
 
 - 성공: 이세른이 별 이름을 걷어 내며 명부를 읽어 줍니다. 「[letter]왕명에 의한 일곱 닻. 해의 길 일곱 점에 각 한 사람. / 첫째 — 궁정 마법사 테반 루크(서쪽 망루) / 둘째 — 기사 카스 엘스(일곱째 관문 탑) / 셋째 — 음유시인 마렌(해시계탑 중층) ※ 수석 천문학자의 반려. 왕께서 직접 지명. / 넷째~일곱째 — (칼레단 안. 이름 지워짐) / 닻은 깨어 있으되 늙지 않는다. 해가 지는 날까지.[/letter]」 셋째 줄을 짚은 손가락이 떨어질 줄을 모릅니다. — 켜지는 태그 [`knows_seven_anchors`](../10_World_State_and_Flags/flags_klmn.md#knows_seven_anchors)
-- 실패: 이세른이 별 이름을 걷어 내며 읽어 줍니다. 해의 길 일곱 점에 사람이 하나씩인데, 첫째가 테반 루크, 둘째가 카스 엘스, 셋째가 [slow]마렌[/slow]입니다. 거기서 손가락이 멎습니다. 나머지 이름은 지워졌습니다. — 켜지는 태그 [`knows_seven_anchors`](../10_World_State_and_Flags/flags_klmn.md#knows_seven_anchors)
+- 실패: 이세른이 별 이름을 걷어 내며 읽어 줍니다. 해의 길 일곱 점에 사람이 하나씩인데, 첫째가 테반 루크, 둘째가 카스 엘스, 셋째가 마렌입니다. 거기서 손가락이 멎습니다. 나머지 이름은 지워졌습니다. — 켜지는 태그 [`knows_seven_anchors`](../10_World_State_and_Flags/flags_klmn.md#knows_seven_anchors)
 
 **오스렐의 계산** `osrel_calc` — 비전학 DC 13 · 칸 131,3 · (이름 없는 구역 `calc_room`) · 조건 꺼짐(`isern_memory_restored`) · `data/maps/old_observatory.json:390`
 
@@ -209,7 +209,7 @@
 
 **고리 길의 별자리** `ring_chart` — 비전학 DC 13 · 칸 133,46 · 관측대 · `data/maps/old_observatory.json:594`
 
-- 성공: 고리 바닥에 박힌 놋쇠 별을 따라가 보니 한 바퀴가 하룻밤입니다. 학생들은 밤마다 이 고리를 밀며 계절을 걸었던 겁니다. 마지막 바퀴는 가을에 멈춰 있습니다.
+- 성공: 고리 바닥에 박힌 놋쇠 별을 따라가 보니 한 바퀴가 하룻밤입니다. 학생들은 밤마다 이 고리를 밀며 계절을 걸었습니다. 마지막 바퀴는 가을에 멈춰 있습니다.
 - 실패: 고리 바닥에 놋쇠가 점점이 박혀 있습니다. 무늬를 따라 걷다 보니 어디서 시작했는지 잊어버렸습니다.
 
 **돔 위에서 보기** `dome_view` — 감지 DC 10 · 칸 177,22 · 돔 바깥길 · `data/maps/old_observatory.json:745`
@@ -301,21 +301,35 @@
 
 | 아이템 | 어디서 |
 |---|---|
-| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `student_pack` ×35<br>물체·상자 `stacks_chest`(잠김 DC 15) ×120<br>물체·상자 `calc_office_chest`(잠김 DC 20) ×220<br>물체·상자 `ring_chest`(잠김 DC 20) ×180<br>물체·상자 `dome_chest`(잠김 DC 15) ×140<br>시체 — 황혼 물든 마법사 5명(총 ×47)<br>시체 — 부원장 오스렐 `osrel` ×14<br>증원 시체 — 황혼 물든 마법사(조우 `ob_calc`) ×6 |
+| [가장자리를 깎은 은화](../07_Item_and_Equipment_Database/item_misc.md#clipped_coin) | 증원 시체 — 황혼 물든 마법사(조우 `ob_calc`) |
+| [거미줄 타래](../07_Item_and_Equipment_Database/item_material.md#spider_silk) | 시체 — 황혼 물든 마법사 `calc_mage_2` |
+| [굳은 꽃잎](../07_Item_and_Equipment_Database/item_material.md#amber_petal) | 시체 — 황혼 물든 마법사 2명(총 ×3)<br>증원 시체 — 황혼 물든 마법사(조우 `ob_stacks`) |
+| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `student_pack` ×35<br>물체·상자 `stacks_chest`(잠김 DC 15) ×120<br>물체·상자 `calc_office_chest`(잠김 DC 20) ×220<br>물체·상자 `ring_chest`(잠김 DC 20) ×180<br>물체·상자 `dome_chest`(잠김 DC 15) ×140<br>시체 — 황혼 물든 마법사 6명(총 ×120)<br>증원 시체 — 황혼 물든 마법사(조우 `ob_calc`) ×23<br>증원 시체 — 황혼 물든 마법사(조우 `ob_stacks`) ×19 |
 | [기름병](../07_Item_and_Equipment_Database/item_gear.md#oil_flask) | 물체·상자 `stacks_larder` |
 | [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) | 물체·상자 `student_pack` |
+| [녹슨 고리쇠](../07_Item_and_Equipment_Database/item_misc.md#rusty_buckle) | 시체 — 황혼 물든 마법사 `stacks_mage_1` |
 | [단단한 치즈 덩이](../07_Item_and_Equipment_Database/item_food.md#hard_cheese_wheel) | 물체·상자 `stacks_larder` ×2 |
-| [마법사의 잉크](../07_Item_and_Equipment_Database/item_material.md#star_ink) | 시체 — 황혼 물든 마법사 2명(총 ×2)<br>증원 시체 — 황혼 물든 마법사(조우 `ob_calc`)<br>증원 시체 — 황혼 물든 마법사(조우 `ob_stacks`) |
+| [독샘](../07_Item_and_Equipment_Database/item_material.md#venom_gland) | 시체 — 황혼 물든 마법사 `calc_mage_0` |
+| [마법사의 잉크](../07_Item_and_Equipment_Database/item_material.md#star_ink) | 시체 — 황혼 물든 마법사 3명(총 ×3)<br>시체 — 부원장 오스렐 `osrel`<br>증원 시체 — 황혼 물든 마법사(조우 `ob_stacks`) |
 | [마음읽기 펜던트](../07_Item_and_Equipment_Database/magic_accessories.md#mindreaders_pendant) | 정해진 상자 `ring_chest` |
-| [별쇠 부스러기](../07_Item_and_Equipment_Database/item_material.md#star_iron_crumb) | 시체 — 황혼 물든 마법사 2명(총 ×2) |
+| [별쇠 부스러기](../07_Item_and_Equipment_Database/item_material.md#star_iron_crumb) | 시체 — 황혼 물든 마법사 2명(총 ×2)<br>시체 — 부원장 오스렐 `osrel` |
+| [보급 꾸러미](../07_Item_and_Equipment_Database/item_food.md#supply_pack) | 시체 — 황혼 물든 마법사 `stacks_mage_0` |
 | [비탄의 지팡이](../07_Item_and_Equipment_Database/magic_weapons.md#lament_staff) | 이름 있는 전리품 — 부원장 오스렐 `osrel` |
 | [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) | 물체·상자 `calc_office_chest`(잠김 DC 20) ×2<br>물체·상자 `ring_chest`(잠김 DC 20) |
 | [예리한 학자의 모자](../07_Item_and_Equipment_Database/magic_accessories.md#keen_scholars_cap) | 이름 있는 전리품 — 황혼 물든 마법사 `stacks_mage_0` |
 | [저녁 그림자 창](../07_Item_and_Equipment_Database/magic_weapons.md#eventide_shadow_spear) | 정해진 상자 `dome_chest` |
-| [주문 두루마리: 마력탄](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_magic_missile) | 물체·상자 `stacks_chest`(잠김 DC 15)<br>시체 — 황혼 물든 마법사 `stacks_mage_0`<br>증원 시체 — 황혼 물든 마법사(조우 `ob_calc`) |
+| [주문 두루마리: 나무껍질 피부](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_barkskin) | 증원 시체 — 황혼 물든 마법사(조우 `ob_stacks`) |
+| [주문 두루마리: 도약](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_jump) | 시체 — 황혼 물든 마법사 `calc_mage_0` |
+| [주문 두루마리: 독 광선](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_ray_of_sickness) | 시체 — 황혼 물든 마법사 `calc_mage_1` |
+| [주문 두루마리: 마력탄](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_magic_missile) | 물체·상자 `stacks_chest`(잠김 DC 15) |
+| [주문 두루마리: 상처 치료](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_cure_wounds) | 시체 — 황혼 물든 마법사 `calc_mage_2` |
+| [주문 두루마리: 신의 은총](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_divine_favor) | 시체 — 황혼 물든 마법사 `stacks_mage_0` |
 | [주문 두루마리: 안개 걸음](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_misty_step) | 물체·상자 `ring_chest`(잠김 DC 20) |
+| [주문 두루마리: 저주 부여](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_bestow_curse) | 시체 — 황혼 물든 마법사 `stacks_mage_1` |
+| [주문 두루마리: 최면 문양](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_hypnotic_pattern) | 증원 시체 — 황혼 물든 마법사(조우 `ob_calc`) |
 | [주문검사의 장갑](../07_Item_and_Equipment_Database/magic_accessories.md#gloves_of_the_spellblade) | 정해진 상자 `calc_office_chest` |
-| [주문서 낱장](../07_Item_and_Equipment_Database/item_material.md#loose_pages) | 시체 — 부원장 오스렐 `osrel`<br>시체 — 황혼 물든 마법사 3명(총 ×3) |
+| [주문서 낱장](../07_Item_and_Equipment_Database/item_material.md#loose_pages) | 시체 — 황혼 물든 마법사 3명(총 ×3) |
 | [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) | 물체·상자 `dome_chest`(잠김 DC 15) |
 | [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) | 물체·상자 `student_pack` ×2 |
+| [향 몇 자루](../07_Item_and_Equipment_Database/item_misc.md#incense_stick) | 시체 — 황혼 물든 마법사 `stacks_mage_0` |
 | [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) | 물체·상자 `stacks_larder` ×3 |

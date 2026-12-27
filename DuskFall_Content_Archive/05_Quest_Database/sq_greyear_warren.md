@@ -9,7 +9,7 @@
 | 갈래 | 지역·곁가지 퀘스트 |
 | 상태 | **구현 완료** |
 | 시작하게 하는 인물 | 인물이 아닌 사건·살펴보기로 시작 |
-| 관련 인물 | [회색귀 두목 그루샥](../03_NPC_Database/grushak.md), [원장 세레이 담](../03_NPC_Database/serei.md) |
+| 관련 인물 | [회색귀 두목 그루샥](../03_NPC_Database/grushak.md), [원장 세레이](../03_NPC_Database/serei.md) |
 | 맵 | [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md), [호박 평원](../02_World_and_Maps/amber_fields.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 | 끝나는 단계 | `end_resettled`, `cleared`, `end_sold` |
 | 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
@@ -43,7 +43,7 @@ flowchart TD
   s_starved["굴 입구 스무 걸음 앞에 회색귀 셋이 굶어 쓰러져 있었다. 우…"]
   p6["회색귀 옛 굴 살펴보기 굶어 쓰러진 자리  starved_ca…"]:::src
   s_frozen["니브 할매의 무리는 저녁의 집 쉼터에 굳어 있었다."]
-  p7["원장 세레이 담<br/>대화 abbess_serei/goblins_line<br/>(줄 끝의 작은 형체들을 본다)"]:::src
+  p7["원장 세레이<br/>대화 abbess_serei/goblins_line<br/>(줄 끝의 작은 형체들을 본다)"]:::src
   p8["저녁의 집 본원 살펴보기 줄 끝의 작은 형체들  greyear…"]:::src
   s_brother["우물가에 니브의 동생 타브가 두레박을 든 채 굳어 있다."]
   p9["회색귀 옛 굴 살펴보기 우물가의 늙은 고블린  frozen_b…"]:::src
@@ -98,7 +98,7 @@ flowchart TD
 
 **대화 태그 `gw_prints`**
 
-- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 작은 발자국 `small_prints` (살펴보기 성공) · `data/maps/amber_fields.json:2351`
+- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 작은 발자국 `small_prints` (살펴보기 성공) · `data/maps/amber_fields.json:3445`
 
 ## 단계와 풀이 길
 
@@ -147,7 +147,7 @@ flowchart TD
 조건: 깃발 `found_greyears_frozen`
 
 - 대화 [abbess_serei/goblins_line](../04_Dialogue_Database/abbess_serei.md#node-goblins_line) 「(줄 끝의 작은 형체들을 본다)」 (조건 `goblins_sold`) → [`found_greyears_frozen`](../10_World_State_and_Flags/flags_def.md#found_greyears_frozen) · `data/dialogues/abbess_serei.json:47`
-- [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 살펴보기 줄 끝의 작은 형체들 `greyears_frozen` (조건 `goblins_sold`; 살펴보기 성공) → [`found_greyears_frozen`](../10_World_State_and_Flags/flags_def.md#found_greyears_frozen) · `data/maps/house_of_evening.json:1504`
+- [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 살펴보기 줄 끝의 작은 형체들 `greyears_frozen` (조건 `goblins_sold`; 살펴보기 성공) → [`found_greyears_frozen`](../10_World_State_and_Flags/flags_def.md#found_greyears_frozen) · `data/maps/house_of_evening.json:1726`
 
 ### brother
 

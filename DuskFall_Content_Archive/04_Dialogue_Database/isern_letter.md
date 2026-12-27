@@ -60,23 +60,23 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 봉인을 깨요. 알아야 고칠 수 있어요. | — | → [restored](#node-restored) | 구현 완료 — 엔진 실행 | `24` |
-| 2 | 태워요. 지금의 당신으로 충분해요. | — | → [burned](#node-burned) | 구현 완료 — 엔진 실행 | `31` |
-| 3 | 당신이 당신한테 쓴 편지예요. 당신이 정해요. | 🎲 통찰(지혜) DC 15 | 성공 → [chose](#node-chose)<br>실패 → [silent](#node-silent) | 구현 완료 — 줄거리 시뮬레이션(fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `38` |
+| 2 | 태워요. 지금의 당신으로 충분해요. | — | → [burned](#node-burned) | 구현 완료 — 엔진 실행 | `33` |
+| 3 | 당신이 당신한테 쓴 편지예요. 당신이 정해요. | 🎲 통찰(지혜) DC 15 | 성공 → [chose](#node-chose)<br>실패 → [silent](#node-silent) | 구현 완료 — 줄거리 시뮬레이션(fight, king, leave, seat, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `42` |
 
 ### node silent
 
-`data/dialogues/isern_letter.json:53` · 화자 이세른 몰라스
+`data/dialogues/isern_letter.json:59` · 화자 이세른 몰라스
 
 > 이세른은 편지를 쥔 채 꼼짝도 하지 않습니다. 「[sad][slow]…당신이 정해 줘요.[/slow] 내가 정해야 한다는 말은 옳지만, 나는 15년 전에도 남이 정한 대로 계산한 사람이에요.[/sad]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 그럼 깨요. | — | → [restored](#node-restored) | 구현 완료 — 엔진 실행 | `60` |
-| 2 | 그럼 태워요. | — | → [burned](#node-burned) | 구현 완료 — 엔진 실행 | `67` |
+| 1 | 그럼 깨요. | — | → [restored](#node-restored) | 구현 완료 — 엔진 실행 | `66` |
+| 2 | 그럼 태워요. | — | → [burned](#node-burned) | 구현 완료 — 엔진 실행 | `74` |
 
 ### node chose
 
-`data/dialogues/isern_letter.json:76` · 화자 이세른 몰라스 · **대화 끝**
+`data/dialogues/isern_letter.json:84` · 화자 이세른 몰라스 · **대화 끝**
 
 > 이세른이 편지의 마지막 줄을 손톱으로 짚고 있습니다. 「깰게요. 마렌의 얼굴이 보고 싶어요. 더 그럴듯한 이유를 대고 싶은데, 그게 다라서 부끄럽네요.」 이세른이 서랍 바닥의 봉인을 누릅니다. 두 눈이 텅 비었다가, 잃었던 것이 밀려들듯 가득 찹니다. 「[surprise]아. 그래. 그랬지. [fade]그날 내가—[/fade][/surprise]」 이세른은 그 문장을 끝맺지 못합니다.
 
@@ -84,7 +84,7 @@ flowchart TD
 
 ### node restored
 
-`data/dialogues/isern_letter.json:94` · 화자 이세른 몰라스 · **대화 끝**
+`data/dialogues/isern_letter.json:102` · 화자 이세른 몰라스 · **대화 끝**
 
 > 이세른이 봉인을 누르자 두 눈이 텅 비었다가 다시 가득 찹니다. 구부정하던 등이 곧게 펴져, 잠깐 다른 사람을 보는 것 같습니다. 「기억났어. 계산도, 마렌 얼굴도. [slow]그날 내가 웃은 것도.[/slow]」 이세른은 편지를 네모반듯하게 접습니다. 「[tired][shake]빌어먹게 정확했네.[/shake] …고맙다는 말은 아직 할 줄 아는지 모르겠어.[/tired]」
 
@@ -92,7 +92,7 @@ flowchart TD
 
 ### node burned
 
-`data/dialogues/isern_letter.json:108` · 화자 이세른 몰라스 · **대화 끝**
+`data/dialogues/isern_letter.json:116` · 화자 이세른 몰라스 · **대화 끝**
 
 > 편지가 타들어 갑니다. 이세른은 마지막 귀퉁이가 까맣게 말릴 때까지 눈을 떼지 않습니다. 「태운 게 맞았는지 이제 내 손으로는 검산할 수 없네요. 그러니 틀렸다 싶으면 당신이 고쳐 줘요.」
 
@@ -110,6 +110,6 @@ flowchart TD
 
 | 켜지는 깃발·태그 | 그 뒤 영향받는 콘텐츠 |
 |---|---|
-| [`isern_memory_restored`](../10_World_State_and_Flags/flags_ghij.md#isern_memory_restored) | 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 7 — 선택지 조건<br>대화 [camp_isern_act2/greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) 선택지 1 — 선택지 조건<br>대화 [camp_isern_act2/greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) 선택지 4 — 선택지 조건<br>대화 [camp_isern_act2/student](../04_Dialogue_Database/camp_isern_act2.md#node-student) — 조건부 대사<br>대화 [camp_isern_act2/daily](../04_Dialogue_Database/camp_isern_act2.md#node-daily) — 조건부 대사<br>대화 [camp_isern_act3/maren](../04_Dialogue_Database/camp_isern_act3.md#node-maren) — 조건부 대사<br>대화 [camp_isern_act3/chalk](../04_Dialogue_Database/camp_isern_act3.md#node-chalk) — 조건부 대사<br>대화 [camp_last_night/isern](../04_Dialogue_Database/camp_last_night.md#node-isern) — 조건부 대사<br>대화 [camp_last_night/isern_1](../04_Dialogue_Database/camp_last_night.md#node-isern_1) — 조건부 대사<br>대화 [camp_last_night/isern_2](../04_Dialogue_Database/camp_last_night.md#node-isern_2) — 조건부 대사<br>대화 [camp_last_night/isern_3](../04_Dialogue_Database/camp_last_night.md#node-isern_3) — 조건부 대사<br>대화 [clash_leonic_isern](../04_Dialogue_Database/clash_leonic_isern.md) — 캠프 대화 조건<br>대화 [garden_vesperon](../04_Dialogue_Database/garden_vesperon.md) — 대화 뒤 한마디 조건(isern)(꺼져 있어야 함)<br>대화 [garden_vesperon](../04_Dialogue_Database/garden_vesperon.md) — 대화 뒤 한마디 조건(isern)<br>대화 [isern_maren/isern](../04_Dialogue_Database/isern_maren.md#node-isern) 선택지 1 — 선택지 조건<br>대화 [isern_maren/reversed](../04_Dialogue_Database/isern_maren.md#node-reversed) — 조건부 대사(꺼져 있어야 함)<br>대화 [isern_maren/heir](../04_Dialogue_Database/isern_maren.md#node-heir) — 조건부 대사(꺼져 있어야 함)<br>대화 [osrel](../04_Dialogue_Database/osrel.md) — 구역 진입 대화 조건<br>대화 [spare_anchor/isern](../04_Dialogue_Database/spare_anchor.md#node-isern) — 조건부 대사(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `obs_board_a` — 장치 사용 조건<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `obs_board_b` — 장치 사용 조건<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `obs_board_c` — 장치 사용 조건<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `obs_board_d` — 장치 사용 조건<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `obs_board_e` — 장치 사용 조건<br>[옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 오스렐의 계산 `osrel_calc` — 살펴보기 조건(꺼져 있어야 함)<br>[옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 오스렐의 계산 `osrel_calc_isern` — 살펴보기 조건<br>퀘스트 [일곱 닻](../05_Quest_Database/mq_seven_anchors.md) — 퀘스트 시작<br>퀘스트 [일곱 닻](../05_Quest_Database/mq_seven_anchors.md) — 퀘스트 단계 maren<br>퀘스트 [부치지 못한 편지](../05_Quest_Database/cq_isern.md) — 퀘스트 단계 restored<br>동료끼리의 말 `banter_i_knew` — 동료끼리의 말<br>동료끼리의 말 `banter_no_proof` — 동료끼리의 말(꺼져 있어야 함) |
+| [`isern_memory_restored`](../10_World_State_and_Flags/flags_ghij.md#isern_memory_restored) | 대화 [bond_isern_1/greet](../04_Dialogue_Database/bond_isern_1.md#node-greet) — 조건부 대사<br>대화 [bond_isern_1/ask](../04_Dialogue_Database/bond_isern_1.md#node-ask) — 조건부 대사<br>대화 [bond_isern_1/spark](../04_Dialogue_Database/bond_isern_1.md#node-spark) — 조건부 대사<br>대화 [bond_isern_1/pal](../04_Dialogue_Database/bond_isern_1.md#node-pal) — 조건부 대사<br>대화 [bond_isern_2/heart](../04_Dialogue_Database/bond_isern_2.md#node-heart) — 조건부 대사<br>대화 [bond_isern_2/yes](../04_Dialogue_Database/bond_isern_2.md#node-yes) — 조건부 대사<br>대화 [bond_isern_2/no](../04_Dialogue_Database/bond_isern_2.md#node-no) — 조건부 대사<br>대화 [bond_isern_2/taken](../04_Dialogue_Database/bond_isern_2.md#node-taken) — 조건부 대사<br>대화 [bond_isern_3](../04_Dialogue_Database/bond_isern_3.md) — 긴 휴식 장면 조건<br>대화 [bond_isern_3](../04_Dialogue_Database/bond_isern_3.md) — 캠프 대화 조건<br>대화 [bond_isern_3/greet](../04_Dialogue_Database/bond_isern_3.md#node-greet) — 조건부 대사<br>대화 [bond_isern_3/pal](../04_Dialogue_Database/bond_isern_3.md#node-pal) — 조건부 대사<br>대화 [bond_isern_3/love](../04_Dialogue_Database/bond_isern_3.md#node-love) — 조건부 대사<br>대화 [bond_isern_3/good](../04_Dialogue_Database/bond_isern_3.md#node-good) — 조건부 대사<br>대화 [bond_isern_3/over](../04_Dialogue_Database/bond_isern_3.md#node-over) — 조건부 대사<br>대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 7 — 선택지 조건<br>대화 [camp_isern_act2/greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) 선택지 2 — 선택지 조건<br>대화 [camp_isern_act2/greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [camp_isern_act2/student](../04_Dialogue_Database/camp_isern_act2.md#node-student) — 조건부 대사<br>대화 [camp_isern_act2/daily](../04_Dialogue_Database/camp_isern_act2.md#node-daily) — 조건부 대사<br>대화 [camp_isern_act3/maren](../04_Dialogue_Database/camp_isern_act3.md#node-maren) — 조건부 대사<br>대화 [camp_isern_act3/chalk](../04_Dialogue_Database/camp_isern_act3.md#node-chalk) — 조건부 대사<br>대화 [camp_last_night/isern](../04_Dialogue_Database/camp_last_night.md#node-isern) — 조건부 대사<br>대화 [camp_last_night/isern_1](../04_Dialogue_Database/camp_last_night.md#node-isern_1) — 조건부 대사<br>대화 [camp_last_night/isern_2](../04_Dialogue_Database/camp_last_night.md#node-isern_2) — 조건부 대사<br>대화 [camp_last_night/isern_3](../04_Dialogue_Database/camp_last_night.md#node-isern_3) — 조건부 대사<br>대화 [clash_leonic_isern](../04_Dialogue_Database/clash_leonic_isern.md) — 캠프 대화 조건<br>대화 [garden_vesperon](../04_Dialogue_Database/garden_vesperon.md) — 대화 뒤 한마디 조건(isern)(꺼져 있어야 함)<br>대화 [garden_vesperon](../04_Dialogue_Database/garden_vesperon.md) — 대화 뒤 한마디 조건(isern)<br>대화 [isern_maren/isern](../04_Dialogue_Database/isern_maren.md#node-isern) 선택지 1 — 선택지 조건<br>대화 [isern_maren/reversed](../04_Dialogue_Database/isern_maren.md#node-reversed) — 조건부 대사(꺼져 있어야 함)<br>대화 [isern_maren/heir](../04_Dialogue_Database/isern_maren.md#node-heir) — 조건부 대사(꺼져 있어야 함)<br>대화 [osrel](../04_Dialogue_Database/osrel.md) — 구역 진입 대화 조건<br>대화 [spare_anchor/isern](../04_Dialogue_Database/spare_anchor.md#node-isern) — 조건부 대사(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `obs_board_a` — 장치 사용 조건<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `obs_board_b` — 장치 사용 조건<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `obs_board_c` — 장치 사용 조건<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `obs_board_d` — 장치 사용 조건<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `obs_board_e` — 장치 사용 조건<br>[옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 오스렐의 계산 `osrel_calc` — 살펴보기 조건(꺼져 있어야 함)<br>[옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 오스렐의 계산 `osrel_calc_isern` — 살펴보기 조건<br>퀘스트 [일곱 닻](../05_Quest_Database/mq_seven_anchors.md) — 퀘스트 시작<br>퀘스트 [일곱 닻](../05_Quest_Database/mq_seven_anchors.md) — 퀘스트 단계 maren<br>퀘스트 [부치지 못한 편지](../05_Quest_Database/cq_isern.md) — 퀘스트 단계 restored<br>동료끼리의 말 `banter_i_knew` — 동료끼리의 말<br>동료끼리의 말 `banter_no_proof` — 동료끼리의 말(꺼져 있어야 함) |
 | [`isern_chose_himself`](../10_World_State_and_Flags/flags_ghij.md#isern_chose_himself) | 퀘스트 [부치지 못한 편지](../05_Quest_Database/cq_isern.md) — 퀘스트 단계 chose |
-| [`isern_letter_burned`](../10_World_State_and_Flags/flags_ghij.md#isern_letter_burned) | 대화 [camp_isern_act2/greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) 선택지 2 — 선택지 조건<br>대화 [isern_maren/isern](../04_Dialogue_Database/isern_maren.md#node-isern) 선택지 2 — 선택지 조건<br>퀘스트 [부치지 못한 편지](../05_Quest_Database/cq_isern.md) — 퀘스트 단계 burned |
+| [`isern_letter_burned`](../10_World_State_and_Flags/flags_ghij.md#isern_letter_burned) | 대화 [bond_isern_3](../04_Dialogue_Database/bond_isern_3.md) — 긴 휴식 장면 조건<br>대화 [bond_isern_3](../04_Dialogue_Database/bond_isern_3.md) — 캠프 대화 조건<br>대화 [camp_isern_act2/greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) 선택지 3 — 선택지 조건<br>대화 [isern_maren/isern](../04_Dialogue_Database/isern_maren.md#node-isern) 선택지 2 — 선택지 조건<br>퀘스트 [부치지 못한 편지](../05_Quest_Database/cq_isern.md) — 퀘스트 단계 burned |

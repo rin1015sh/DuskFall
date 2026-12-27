@@ -30,11 +30,11 @@
 |---|---|---|---|---|---|---|---|
 | [캠프](../02_World_and_Maps/camp.md) | — | 7,6 | `rine` | 중립 | `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) | [rine_camp](../04_Dialogue_Database/rine_camp.md) | `data/maps/camp.json:121` |
 
-**장면 인물로 놓인 자리(대화 불가, 그림만)**
+**장면 인물로 놓인 자리**
 
 | 맵 | 칸 | 조건 | 원본 |
 |---|---|---|---|
-| [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | 40,59 | 꺼짐(`seventh_anchor_cut`) 그리고 꺼짐(`torvan_daughter_woken`) | `data/maps/seventh_gate.json:856` |
+| [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | 40,59 | 꺼짐(`seventh_anchor_cut`) 그리고 꺼짐(`torvan_daughter_woken`) | `data/maps/seventh_gate.json:926` |
 
 겉모습: 인형 설정 `{"hair": "#8a5a30", "scale": 0.66, "skin": "#e0b088", "tunic": "#b8564a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

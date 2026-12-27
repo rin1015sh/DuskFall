@@ -4,8 +4,8 @@ import b_item
 
 ROLE_KO = {  # 원본 note_ko 첫 문장과 이어진 자리에서 읽은 역할(기획 메모가 근거)
 }
-ACT = [('1막', ['tithe_cells', 'ashbrook_vale', 'ember_road', 'vartan_march']), ('2막', ['amber_fields', 'house_of_evening', 'old_observatory', 'seventh_gate', 'olune_sanctum', 'amber_garden']), ('3막', ['calledan', 'gnomon']),
-       ('곁가지 지역', ['drowned_bells', 'noonhold', 'lent_market', 'greyear_warren', 'starwreck', 'lightless_gaol', 'vartan_swallowed']), ('공용', ['camp']), ('개발·시범(본편과 이어지지 않음)', ['sandbox', 'test_arena', 'terrain_presets_demo', 'forest_ford', 'hill_path', 'sunken_ruin'])]
+ACT = [('1막', ['tithe_cells', 'ashbrook_vale', 'ember_road', 'vartan_march']), ('2막', ['amber_fields', 'house_of_evening', 'old_observatory', 'high_pass', 'seventh_gate', 'olune_sanctum', 'amber_garden']), ('3막', ['calledan', 'gnomon']),
+       ('곁가지 지역', ['drowned_bells', 'noonhold', 'lent_market', 'greyear_warren', 'starwreck', 'lightless_gaol', 'charcoal_wood', 'frozen_ford', 'giant_stair', 'name_library', 'sunless_trial', 'memory_arena', 'vartan_swallowed']), ('공용', ['camp']), ('개발·시범(본편과 이어지지 않음)', ['sandbox', 'test_arena', 'terrain_presets_demo', 'forest_ford', 'hill_path', 'sunken_ruin'])]
 KIND_KO = {'cave': '굴 입구', 'stairs': '계단', 'ladder': '사다리', 'rope': '밧줄', 'door': '문', 'hole': '구멍', 'upper': '위층', 'cellar': '지하'}
 
 
@@ -450,7 +450,7 @@ def page(c, r):
         o.append('')
     o += ['## 등장 인물', '', table(['인물', '자리', '칸', '세력', '등장 조건', '대화', '원본'], [[L('npc', e['person']) if e['person'] else e['name'], npl(e['place'][:1]), '%d,%d' % tuple(e['cell']), e['faction'], e['cond'] or '항상', L('dlg', e['dialogue']) if e['dialogue'] else '', '`%s`' % e['src'].split(':')[-1]] for e in r['npcs']]) if r['npcs'] else '없다.\n']
     if r['figures']:
-        o += ['### 굳은 사람·장면 인물(그림만 있고 대화하지 않는 인물)', '', table(['id', '곁의 살펴보기', '자리', '칸', '등장 조건'], [['`%s`' % f['id'], f['label'], npl(f['place'][:1]), '%d,%d' % tuple(f['cell']), f['cond'] or '항상'] for f in r['figures']])]
+        o += ['### 굳은 사람·장면 인물(그림. 대화가 달린 사람은 말을 걸 수 있다)', '', table(['id', '곁의 살펴보기', '자리', '칸', '등장 조건'], [['`%s`' % f['id'], f['label'], npl(f['place'][:1]), '%d,%d' % tuple(f['cell']), f['cond'] or '항상'] for f in r['figures']])]
     o += ['## 적', '']
     if r['enemies']:
         o.append(table(['자리', '적', '수', '등장 조건', '특징', '원본'], [[npl(k[0]), (L('npc', k[4]) if k[4] else k[1]) + ' (`%s`)' % k[2], len(v), k[3] or '항상', '; '.join(filter(None, ['매복' if any(e['ambush'] for e in v) else '', '순찰' if any(e['patrol'] for e in v) else '', 'HP %d%%에 물러남' % round(100 * v[0]['retreat'].get('at_hp', 0)) if v[0]['retreat'] else ''])), '`%s`' % v[0]['src'].split(':')[-1]] for k, v in enemy_groups(r).items()]))

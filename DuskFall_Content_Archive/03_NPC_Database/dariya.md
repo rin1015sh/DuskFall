@@ -28,9 +28,9 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 70,77 | `dariya_square` | 중립 | `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`) | [lm_dariya_calledan](../04_Dialogue_Database/lm_dariya_calledan.md) | `data/maps/calledan.json:1481` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 해시계탑 정문 광장 | 119,72 | `dariya_gate` | 중립 | `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 (`act3_with_ashcloak` 또는 `act3_with_house` 또는 `act3_alone` 또는 `square_passed`) | [lm_dariya_calledan](../04_Dialogue_Database/lm_dariya_calledan.md) | `data/maps/calledan.json:1483` |
-| [하루장터](../02_World_and_Maps/lent_market.md) | (이름 없는 구역 `debtor_inn`) > 빚꾼 여인숙 | 23,29 | `dariya` | 중립 | 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) | [lm_dariya](../04_Dialogue_Database/lm_dariya.md) | `data/maps/lent_market.json:31` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 70,77 | `dariya_square` | 중립 | `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`) | [lm_dariya_calledan](../04_Dialogue_Database/lm_dariya_calledan.md) | `data/maps/calledan.json:3660` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 해시계탑 정문 광장 | 119,72 | `dariya_gate` | 중립 | `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 (`act3_with_ashcloak` 또는 `act3_with_house` 또는 `act3_alone` 또는 `square_passed`) | [lm_dariya_calledan](../04_Dialogue_Database/lm_dariya_calledan.md) | `data/maps/calledan.json:3684` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | (이름 없는 구역 `debtor_inn`) > 빚꾼 여인숙 | 23,29 | `dariya` | 중립 | 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) | [lm_dariya](../04_Dialogue_Database/lm_dariya.md) | `data/maps/lent_market.json:242` |
 
 겉모습: 인형 설정 `{"accent": "#c88a3a", "hair": "#2e241c", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "skin": "#b88860", "tunic": "#6a4a5a"}` · 그림 `res://assets/actors/monsters/raider_archer.webp`, `res://assets/actors/monsters/raider_cutthroat.webp`
 
@@ -99,7 +99,7 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [start](../04_Dialogue_Database/lm_arrive.md#node-start) | 시작 | 담장 안으로 들어서자 갑자기 시끄러워집니다. 물건값을 깎는 소리, 망치 소리, 아이 우는 소리가 한꺼번에 들려옵니다. 이 평원에서 며칠 만에 듣는, 제 빠르기로 나는 소리입니다. 다만 모래등 밑에서만 그런 모양입니다. 등과 등 사이를 지날 때마다 당신의 무릎이 조금씩 무거워집니다. | `carry` |
+| [start](../04_Dialogue_Database/lm_arrive.md#node-start) | 시작 | 담장 안으로 들어서자 갑자기 시끄러워집니다. 물건값을 깎는 소리, 망치 소리, 아이 우는 소리가 한꺼번에 들려옵니다. 이 평원에서 며칠 만에 듣는, 제 빠르기로 나는 소리입니다. 다만 모래등 밑에서만 그렇습니다. 등과 등 사이를 지날 때마다 당신의 무릎이 조금씩 무거워집니다. | `carry` |
 | [carry](../04_Dialogue_Database/lm_arrive.md#node-carry) | `start` 1번 | 누군가 제 몸만 한 사람을 업고 등에서 등으로 걸어가고 있습니다. 업힌 이의 손이 어깨에서 미끄러지는데, 떨어지는 것이 이상할 만큼 느립니다. 업은 이는 멈춰 서서 그 손을 어깨에 다시 올려 주고는 여인숙 쪽으로 갑니다. 한두 번 해 본 솜씨가 아닌 것 같습니다. | — |
 
 ## 이름의 책에 적히는 줄(죽으면)

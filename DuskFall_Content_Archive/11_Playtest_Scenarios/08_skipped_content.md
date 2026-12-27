@@ -13,11 +13,11 @@
 | 필요한 캐릭터·아이템 | 비교를 위해 넘어가기 전에 저장 |
 | 행동 | 넘어가게 하는 일: 대화 `border_threshold/cross` 「넘는다. 남은 일은 여기 두고 간다.」<br>넘어간 뒤 아래 자리를 확인한다. |
 | 대화 선택지 | 없음 |
-| 예상 결과 | 사라지거나 닫힌다: 대화 [border_threshold](../04_Dialogue_Database/border_threshold.md)<br>사라지거나 닫힌다: 대화 [camp_bruna_act1](../04_Dialogue_Database/camp_bruna_act1.md)<br>사라지거나 닫힌다: 대화 [camp_iren_act1](../04_Dialogue_Database/camp_iren_act1.md)<br>사라지거나 닫힌다: 대화 [camp_isern_act1](../04_Dialogue_Database/camp_isern_act1.md)<br>사라지거나 닫힌다: 대화 [camp_leonic_act1](../04_Dialogue_Database/camp_leonic_act1.md)<br>사라지거나 닫힌다: 대화 [camp_orso_act1](../04_Dialogue_Database/camp_orso_act1.md)<br>사라지거나 닫힌다: 대화 [camp_sayra_act1](../04_Dialogue_Database/camp_sayra_act1.md)<br>사라지거나 닫힌다: 대화 [camp_tis_act1](../04_Dialogue_Database/camp_tis_act1.md)<br>사라지거나 닫힌다: 대화 [camp_torvan_act1](../04_Dialogue_Database/camp_torvan_act1.md)<br>열린다: 대화 [camp_bruna_act2](../04_Dialogue_Database/camp_bruna_act2.md)<br>열린다: 대화 [camp_iren_act2](../04_Dialogue_Database/camp_iren_act2.md)<br>열린다: 대화 [camp_isern_act2](../04_Dialogue_Database/camp_isern_act2.md)<br>열린다: 대화 [camp_leonic_act2](../04_Dialogue_Database/camp_leonic_act2.md)<br>열린다: 대화 [camp_orso_act2](../04_Dialogue_Database/camp_orso_act2.md)<br>열린다: 대화 [camp_sayra_act2](../04_Dialogue_Database/camp_sayra_act2.md)<br>열린다: 대화 [camp_tis_act2](../04_Dialogue_Database/camp_tis_act2.md)<br>열린다: 대화 [camp_torvan_act2](../04_Dialogue_Database/camp_torvan_act2.md)<br>열린다: 대화 [clash_orso_iren](../04_Dialogue_Database/clash_orso_iren.md)<br>열린다: 대화 [dream_garden_3](../04_Dialogue_Database/dream_garden_3.md)<br>열린다: 대화 [lamplighter_bill](../04_Dialogue_Database/lamplighter_bill.md)<br>열린다: 대화 [torvan_rine](../04_Dialogue_Database/torvan_rine.md)<br>그 밖의 7곳 |
+| 예상 결과 | 사라지거나 닫힌다: 대화 [border_threshold](../04_Dialogue_Database/border_threshold.md)<br>사라지거나 닫힌다: 대화 [camp_bruna_act1](../04_Dialogue_Database/camp_bruna_act1.md)<br>사라지거나 닫힌다: 대화 [camp_iren_act1](../04_Dialogue_Database/camp_iren_act1.md)<br>사라지거나 닫힌다: 대화 [camp_isern_act1](../04_Dialogue_Database/camp_isern_act1.md)<br>사라지거나 닫힌다: 대화 [camp_leonic_act1](../04_Dialogue_Database/camp_leonic_act1.md)<br>사라지거나 닫힌다: 대화 [camp_orso_act1](../04_Dialogue_Database/camp_orso_act1.md)<br>사라지거나 닫힌다: 대화 [camp_sayra_act1](../04_Dialogue_Database/camp_sayra_act1.md)<br>사라지거나 닫힌다: 대화 [camp_tis_act1](../04_Dialogue_Database/camp_tis_act1.md)<br>사라지거나 닫힌다: 대화 [camp_torvan_act1](../04_Dialogue_Database/camp_torvan_act1.md)<br>사라지거나 닫힌다: 대화 [night_well](../04_Dialogue_Database/night_well.md)<br>열린다: 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md)<br>열린다: 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md)<br>열린다: 대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md)<br>열린다: 대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md)<br>열린다: 대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md)<br>열린다: 대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md)<br>열린다: 대화 [bond_orso_2](../04_Dialogue_Database/bond_orso_2.md)<br>열린다: 대화 [bond_orso_2](../04_Dialogue_Database/bond_orso_2.md)<br>열린다: 대화 [bond_sayra_2](../04_Dialogue_Database/bond_sayra_2.md)<br>열린다: 대화 [bond_sayra_2](../04_Dialogue_Database/bond_sayra_2.md)<br>열린다: 대화 [bond_tis_2](../04_Dialogue_Database/bond_tis_2.md)<br>열린다: 대화 [bond_tis_2](../04_Dialogue_Database/bond_tis_2.md)<br>그 밖의 24곳 |
 | 확인할 월드 상태 | `act2_started` 켜짐 |
 | 후속 콘텐츠 | [`act2_started`](../10_World_State_and_Flags/flags_abc.md#act2_started) |
 | 실패 시 확인할 사항 | 각 자리의 `when`을 본다 |
-| 원본 | `data/dialogues/border_threshold.json:85` |
+| 원본 | `data/dialogues/border_threshold.json:89` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [`act2_started`](../10_World_State_and_Flags/flags_abc.md#act2_started) |
 
@@ -32,7 +32,7 @@
 | 필요한 캐릭터·아이템 | 비교를 위해 넘어가기 전에 저장 |
 | 행동 | 넘어가게 하는 일: 대화 `calledan_threshold/cross` 「넘는다. 저녁 들판에는 다시 못 온다.」<br>넘어간 뒤 아래 자리를 확인한다. |
 | 대화 선택지 | 없음 |
-| 예상 결과 | 사라지거나 닫힌다: 대화 [calledan_threshold](../04_Dialogue_Database/calledan_threshold.md)<br>사라지거나 닫힌다: 대화 [camp_bruna_act2](../04_Dialogue_Database/camp_bruna_act2.md)<br>사라지거나 닫힌다: 대화 [camp_iren_act2](../04_Dialogue_Database/camp_iren_act2.md)<br>사라지거나 닫힌다: 대화 [camp_isern_act2](../04_Dialogue_Database/camp_isern_act2.md)<br>사라지거나 닫힌다: 대화 [camp_leonic_act2](../04_Dialogue_Database/camp_leonic_act2.md)<br>사라지거나 닫힌다: 대화 [camp_orso_act2](../04_Dialogue_Database/camp_orso_act2.md)<br>사라지거나 닫힌다: 대화 [camp_sayra_act2](../04_Dialogue_Database/camp_sayra_act2.md)<br>열린다: 대화 [camp_bruna_act3](../04_Dialogue_Database/camp_bruna_act3.md)<br>열린다: 대화 [camp_iren_act3](../04_Dialogue_Database/camp_iren_act3.md)<br>열린다: 대화 [camp_isern_act3](../04_Dialogue_Database/camp_isern_act3.md)<br>열린다: 대화 [camp_leonic_act3](../04_Dialogue_Database/camp_leonic_act3.md)<br>열린다: 대화 [camp_orso_act3](../04_Dialogue_Database/camp_orso_act3.md)<br>열린다: 대화 [camp_sayra_act3](../04_Dialogue_Database/camp_sayra_act3.md)<br>열린다: 대화 [dream_garden_4](../04_Dialogue_Database/dream_garden_4.md)<br>열린다: 퀘스트 [반해 낙인](../05_Quest_Database/mq_halfsun.md)<br>열린다: 퀘스트 [일곱 닻](../05_Quest_Database/mq_seven_anchors.md)<br>열린다: 퀘스트 [일곱 번의 종](../05_Quest_Database/mq_seven_bells.md)<br>열린다: 퀘스트 [일곱 번의 종](../05_Quest_Database/mq_seven_bells.md)<br>열린다: 퀘스트 [일곱 번의 종](../05_Quest_Database/mq_seven_bells.md)<br>그 밖의 6곳 |
+| 예상 결과 | 사라지거나 닫힌다: 대화 [calledan_threshold](../04_Dialogue_Database/calledan_threshold.md)<br>사라지거나 닫힌다: 대화 [camp_bruna_act2](../04_Dialogue_Database/camp_bruna_act2.md)<br>사라지거나 닫힌다: 대화 [camp_iren_act2](../04_Dialogue_Database/camp_iren_act2.md)<br>사라지거나 닫힌다: 대화 [camp_isern_act2](../04_Dialogue_Database/camp_isern_act2.md)<br>사라지거나 닫힌다: 대화 [camp_leonic_act2](../04_Dialogue_Database/camp_leonic_act2.md)<br>사라지거나 닫힌다: 대화 [camp_orso_act2](../04_Dialogue_Database/camp_orso_act2.md)<br>사라지거나 닫힌다: 대화 [camp_sayra_act2](../04_Dialogue_Database/camp_sayra_act2.md)<br>사라지거나 닫힌다: 대화 [night_anchor](../04_Dialogue_Database/night_anchor.md)<br>사라지거나 닫힌다: 대화 [night_border](../04_Dialogue_Database/night_border.md)<br>사라지거나 닫힌다: 대화 [night_tithe](../04_Dialogue_Database/night_tithe.md)<br>열린다: 대화 [camp_bruna_act3](../04_Dialogue_Database/camp_bruna_act3.md)<br>열린다: 대화 [camp_iren_act3](../04_Dialogue_Database/camp_iren_act3.md)<br>열린다: 대화 [camp_isern_act3](../04_Dialogue_Database/camp_isern_act3.md)<br>열린다: 대화 [camp_leonic_act3](../04_Dialogue_Database/camp_leonic_act3.md)<br>열린다: 대화 [camp_orso_act3](../04_Dialogue_Database/camp_orso_act3.md)<br>열린다: 대화 [camp_sayra_act3](../04_Dialogue_Database/camp_sayra_act3.md)<br>열린다: 대화 [dream_garden_4](../04_Dialogue_Database/dream_garden_4.md)<br>열린다: 퀘스트 [반해 낙인](../05_Quest_Database/mq_halfsun.md)<br>열린다: 퀘스트 [일곱 닻](../05_Quest_Database/mq_seven_anchors.md)<br>열린다: 퀘스트 [일곱 번의 종](../05_Quest_Database/mq_seven_bells.md)<br>열린다: 퀘스트 [일곱 번의 종](../05_Quest_Database/mq_seven_bells.md)<br>열린다: 퀘스트 [일곱 번의 종](../05_Quest_Database/mq_seven_bells.md)<br>그 밖의 6곳 |
 | 확인할 월드 상태 | `act3_started` 켜짐 |
 | 후속 콘텐츠 | [`act3_started`](../10_World_State_and_Flags/flags_abc.md#act3_started) |
 | 실패 시 확인할 사항 | 각 자리의 `when`을 본다 |
@@ -166,7 +166,7 @@
 | 행동 | 칼레단부터 결말까지 간다. 최소 경로 [min](routes/min.md)이 같은 조건이다. |
 | 대화 선택지 | 없음 |
 | 예상 결과 | 본편이 막히지 않는다<br>끝나지 않은 채 남는 퀘스트: [반해 낙인](../05_Quest_Database/mq_halfsun.md), [일곱 닻](../05_Quest_Database/mq_seven_anchors.md), [새벽 조각](../05_Quest_Database/sq_dawn_shard.md), [일곱째 관문](../05_Quest_Database/cq_torvan.md), [놓은 손](../05_Quest_Database/cq_sayra.md) |
-| 확인할 월드 상태 | 다른 맵이 읽는 깃발 가운데 꺼진 채 남는 것: `sayra_let_go_revealed`, `sayra_confessed_torvan`, `sayra_forgiven`, `sayra_kept_rine_secret`, `seventh_anchor_cut`, `seventh_anchor_kept`, `torvan_daughter_woken`, `rine_knows_father`, `torvan_daughter_left` |
+| 확인할 월드 상태 | 다른 맵이 읽는 깃발 가운데 꺼진 채 남는 것: `sayra_let_go_revealed`, `sayra_confessed_torvan`, `sayra_forgiven`, `sayra_confessed_player`, `sayra_kept_rine_secret`, `seventh_anchor_cut`, `seventh_anchor_kept`, `torvan_daughter_woken`, `rine_knows_father`, `torvan_daughter_left` |
 | 후속 콘텐츠 | 에필로그에 이 지역 장면이 나오지 않는다 |
 | 실패 시 확인할 사항 | 칼레단과 해시계탑의 조건을 본다 |
 | 원본 | `data/maps/seventh_gate.json` |
@@ -184,8 +184,8 @@
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 칼레단부터 결말까지 간다. 최소 경로 [min](routes/min.md)이 같은 조건이다. |
 | 대화 선택지 | 없음 |
-| 예상 결과 | 본편이 막히지 않는다<br>끝나지 않은 채 남는 퀘스트: [반해 낙인](../05_Quest_Database/mq_halfsun.md), [저녁의 집](../05_Quest_Database/mq_house_of_evening.md), [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md) |
-| 확인할 월드 상태 | 다른 맵이 읽는 깃발 가운데 꺼진 채 남는 것: `os_priests_rest`, `knows_vesperon_goal`, `bruna_goddess_released`, `bruna_mantle_taken`, `bruna_voice_embraced`, `olune_released`, `olune_given_to_king`, `tl_seed_said`, `dead_serei` |
+| 예상 결과 | 본편이 막히지 않는다<br>끝나지 않은 채 남는 퀘스트: [반해 낙인](../05_Quest_Database/mq_halfsun.md), [저녁의 집](../05_Quest_Database/mq_house_of_evening.md), [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md), [해 없는 시험](../05_Quest_Database/sq_sunless_trial.md) |
+| 확인할 월드 상태 | 다른 맵이 읽는 깃발 가운데 꺼진 채 남는 것: `os_priests_rest`, `knows_vesperon_goal`, `bruna_goddess_released`, `bruna_mantle_taken`, `bruna_voice_embraced`, `olune_released`, `olune_given_to_king`, `tl_seed_said`, `tl_told`, `dead_serei` |
 | 후속 콘텐츠 | 에필로그에 이 지역 장면이 나오지 않는다 |
 | 실패 시 확인할 사항 | 칼레단과 해시계탑의 조건을 본다 |
 | 원본 | `data/maps/olune_sanctum.json` |
@@ -222,8 +222,8 @@
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 칼레단부터 결말까지 간다. 최소 경로 [min](routes/min.md)이 같은 조건이다. |
 | 대화 선택지 | 없음 |
-| 예상 결과 | 본편이 막히지 않는다<br>끝나지 않은 채 남는 퀘스트: [물 밑의 종](../05_Quest_Database/sq_bell_below.md), [수문을 닫은 손](../05_Quest_Database/sq_who_closed.md), [건져 올린 몫](../05_Quest_Database/sq_salvage.md) |
-| 확인할 월드 상태 | 다른 맵이 읽는 깃발 가운데 꺼진 채 남는 것: `db_bell_heard`, `db_hagen_rests`, `db_hagen_done`, `tl_last_note_said`, `tl_hold_said`, `db_handle`, `db_salvage_deal`, `db_lasko_met`, `db_lasko_cleared`, `db_salvage_bought`, `db_salvage_cowed`, `db_oda_done`, `db_oda_confessed`, `db_oda_exposed` 외 19개 |
+| 예상 결과 | 본편이 막히지 않는다<br>끝나지 않은 채 남는 퀘스트: [조용한 종](../05_Quest_Database/sq_quiet_bells.md), [물 밑의 종](../05_Quest_Database/sq_bell_below.md), [수문을 닫은 손](../05_Quest_Database/sq_who_closed.md), [건져 올린 몫](../05_Quest_Database/sq_salvage.md) |
+| 확인할 월드 상태 | 다른 맵이 읽는 깃발 가운데 꺼진 채 남는 것: `db_bell_heard`, `db_hagen_rests`, `db_hagen_done`, `tl_last_note_said`, `tl_hold_said`, `db_handle`, `db_salvage_deal`, `db_lasko_met`, `db_lasko_cleared`, `db_salvage_bought`, `db_salvage_cowed`, `db_oda_done`, `db_oda_confessed`, `db_oda_exposed` 외 22개 |
 | 후속 콘텐츠 | 에필로그에 이 지역 장면이 나오지 않는다 |
 | 실패 시 확인할 사항 | 칼레단과 해시계탑의 조건을 본다 |
 | 원본 | `data/maps/drowned_bells.json` |
@@ -260,8 +260,8 @@
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 칼레단부터 결말까지 간다. 최소 경로 [min](routes/min.md)이 같은 조건이다. |
 | 대화 선택지 | 없음 |
-| 예상 결과 | 본편이 막히지 않는다<br>끝나지 않은 채 남는 퀘스트: [빌린 하루](../05_Quest_Database/sq_borrowed_day.md), [시간 금고](../05_Quest_Database/sq_vault.md), [모래의 출처](../05_Quest_Database/sq_sand_source.md) |
-| 확인할 월드 상태 | 다른 맵이 읽는 깃발 가운데 꺼진 채 남는 것: `fenel_trail_1`, `fenel_seeks_self`, `lm_pit_one`, `lm_pit_two`, `lm_pit_three`, `lm_pit_champion`, `lm_dariya_free`, `lm_bern_told`, `lm_bern_witness`, `lm_gloves_given`, `lm_dariya_met`, `lm_day_repaid`, `lm_orven_fed`, `lm_salome_left` 외 24개 |
+| 예상 결과 | 본편이 막히지 않는다<br>끝나지 않은 채 남는 퀘스트: [열어 보지 마시오](../05_Quest_Database/sq_do_not_open.md), [받지 못한 품삯](../05_Quest_Database/sq_wages.md), [고양이 회의](../05_Quest_Database/sq_cat_council.md), [빌린 하루](../05_Quest_Database/sq_borrowed_day.md), [시간 금고](../05_Quest_Database/sq_vault.md), [모래의 출처](../05_Quest_Database/sq_sand_source.md), [팔아 버린 하루](../05_Quest_Database/sq_sold_day.md) |
+| 확인할 월드 상태 | 다른 맵이 읽는 깃발 가운데 꺼진 채 남는 것: `fenel_trail_1`, `fenel_seeks_self`, `lm_pit_one`, `lm_pit_two`, `lm_pit_three`, `lm_pit_champion`, `lm_dariya_free`, `lm_bern_told`, `lm_bern_witness`, `lm_gloves_given`, `lm_dariya_met`, `lm_day_repaid`, `lm_orven_fed`, `lm_salome_left` 외 64개 |
 | 후속 콘텐츠 | 에필로그에 이 지역 장면이 나오지 않는다 |
 | 실패 시 확인할 사항 | 칼레단과 해시계탑의 조건을 본다 |
 | 원본 | `data/maps/lent_market.json` |
@@ -317,8 +317,8 @@
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 칼레단부터 결말까지 간다. 최소 경로 [min](routes/min.md)이 같은 조건이다. |
 | 대화 선택지 | 없음 |
-| 예상 결과 | 본편이 막히지 않는다<br>끝나지 않은 채 남는 퀘스트: [스무 해째 추락](../05_Quest_Database/sq_long_fall.md), [마지막 항해사](../05_Quest_Database/sq_navigator.md) |
-| 확인할 월드 상태 | 다른 맵이 읽는 깃발 가운데 꺼진 채 남는 것: `sw_watchword`, `sw_line_lit`, `sw_ain_ashore`, `tl_chart_said`, `sw_note_given`, `sw_aboard`, `sw_shard_sold`, `sw_warden_stood`, `sw_heard_ship`, `sw_yug_thanked`, `sw_warden_down`, `sw_survivors`, `sw_heart_seen`, `sw_order_known` 외 2개 |
+| 예상 결과 | 본편이 막히지 않는다<br>끝나지 않은 채 남는 퀘스트: [별 줍는 사람](../05_Quest_Database/sq_star_picker.md), [스무 해째 추락](../05_Quest_Database/sq_long_fall.md), [마지막 항해사](../05_Quest_Database/sq_navigator.md) |
+| 확인할 월드 상태 | 다른 맵이 읽는 깃발 가운데 꺼진 채 남는 것: `st_asked`, `st_done`, `st_kept`, `sw_watchword`, `sw_line_lit`, `sw_ain_ashore`, `tl_chart_said`, `sw_note_given`, `sw_aboard`, `sw_shard_sold`, `sw_warden_stood`, `sw_heard_ship`, `sw_yug_thanked`, `sw_warden_down` 외 5개 |
 | 후속 콘텐츠 | 에필로그에 이 지역 장면이 나오지 않는다 |
 | 실패 시 확인할 사항 | 칼레단과 해시계탑의 조건을 본다 |
 | 원본 | `data/maps/starwreck.json` |

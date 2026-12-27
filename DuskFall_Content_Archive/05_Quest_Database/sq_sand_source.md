@@ -105,12 +105,12 @@ flowchart TD
 
 **대화 태그 `lm_nail`**
 
-- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 깨진 모래등 `broken_lamp` (살펴보기 성공) · `data/maps/lent_market.json:722`
+- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 깨진 모래등 `broken_lamp` (살펴보기 성공) · `data/maps/lent_market.json:1036`
 
 **대화 태그 `lm_sift_seen`**
 
-- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 체질하는 상 `sift_tables` (살펴보기 성공) · `data/maps/lent_market.json:740`
-- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 체질하는 상 `sift_tables` (살펴보기 실패) · `data/maps/lent_market.json:740`
+- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 체질하는 상 `sift_tables` (살펴보기 성공) · `data/maps/lent_market.json:1057`
+- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 체질하는 상 `sift_tables` (살펴보기 실패) · `data/maps/lent_market.json:1057`
 
 **`lm_bern_told`**
 
@@ -122,11 +122,11 @@ flowchart TD
 
 **`lm_sand_burned`**
 
-- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `sift_furnace` (조건 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_share`); 장치 작동) · `data/maps/lent_market.json:661`
+- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `sift_furnace` (조건 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_share`); 장치 작동) · `data/maps/lent_market.json:970`
 
 **`lm_rally`**
 
-- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `market_bell` (조건 (`lm_nail` 또는 `lm_sift_seen` 또는 `lm_bern_told`) 그리고 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) 그리고 꺼짐(`lm_share`); 장치 작동) · `data/maps/lent_market.json:643`
+- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `market_bell` (조건 (`lm_nail` 또는 `lm_sift_seen` 또는 `lm_bern_told`) 그리고 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) 그리고 꺼짐(`lm_share`); 장치 작동) · `data/maps/lent_market.json:952`
 
 **`lm_share`**
 
@@ -154,7 +154,7 @@ flowchart TD
 
 조건: 대화 태그 `lm_nail`
 
-- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 깨진 모래등 `broken_lamp` (살펴보기 성공) → [`lm_nail`](../10_World_State_and_Flags/flags_klmn.md#lm_nail) · `data/maps/lent_market.json:722`
+- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 깨진 모래등 `broken_lamp` (살펴보기 성공) → [`lm_nail`](../10_World_State_and_Flags/flags_klmn.md#lm_nail) · `data/maps/lent_market.json:1036`
 
 ### bern
 
@@ -175,8 +175,8 @@ flowchart TD
 
 조건: 대화 태그 `lm_sift_seen`
 
-- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 체질하는 상 `sift_tables` (살펴보기 성공) → [`lm_sift_seen`](../10_World_State_and_Flags/flags_klmn.md#lm_sift_seen) · `data/maps/lent_market.json:740`
-- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 체질하는 상 `sift_tables` (살펴보기 실패) → [`lm_sift_seen`](../10_World_State_and_Flags/flags_klmn.md#lm_sift_seen) · `data/maps/lent_market.json:740`
+- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 체질하는 상 `sift_tables` (살펴보기 성공) → [`lm_sift_seen`](../10_World_State_and_Flags/flags_klmn.md#lm_sift_seen) · `data/maps/lent_market.json:1057`
+- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 체질하는 상 `sift_tables` (살펴보기 실패) → [`lm_sift_seen`](../10_World_State_and_Flags/flags_klmn.md#lm_sift_seen) · `data/maps/lent_market.json:1057`
 
 ### witness
 
@@ -209,10 +209,10 @@ flowchart TD
 조건: (깃발 `lm_market_freed` 그리고 아님 깃발 `lm_sand_burned`)
 
 - 대화 [lm_rally_talk/peace](../04_Dialogue_Database/lm_rally_talk.md#node-peace) 선택지 1 「(보낸다)」 (조건 `lm_sift_seen` 그리고 `lm_loophole`; 설득(매력) DC 12 성공) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/dialogues/lm_rally_talk.json:15`
-- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) (조건 `lm_uprising` 그리고 꺼짐(`lm_market_freed`); `salome_plaza` 죽음(death_flags)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:285`
-- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) (조건 `lm_uprising` 그리고 꺼짐(`lm_market_freed`); `salome_plaza` 물러남(HP 20%)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:285`
-- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) (조건 `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); `salome_sift` 죽음(death_flags)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:306`
-- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) (조건 `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); `salome_sift` 물러남(HP 20%)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:306`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) (조건 `lm_uprising` 그리고 꺼짐(`lm_market_freed`); `salome_plaza` 죽음(death_flags)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:531`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) (조건 `lm_uprising` 그리고 꺼짐(`lm_market_freed`); `salome_plaza` 물러남(HP 20%)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:531`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) (조건 `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); `salome_sift` 죽음(death_flags)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:552`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) (조건 `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); `salome_sift` 물러남(HP 20%)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:552`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +120(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: side, side_fight
 - `lm_sand_burned`이(가) 꺼져 있어야 한다
@@ -226,13 +226,13 @@ flowchart TD
 조건: (깃발 `lm_market_freed` 그리고 깃발 `lm_sand_burned`)
 
 - 대화 [lm_rally_talk/peace](../04_Dialogue_Database/lm_rally_talk.md#node-peace) 선택지 1 「(보낸다)」 (조건 `lm_sift_seen` 그리고 `lm_loophole`; 설득(매력) DC 12 성공) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/dialogues/lm_rally_talk.json:15`
-- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) (조건 `lm_uprising` 그리고 꺼짐(`lm_market_freed`); `salome_plaza` 죽음(death_flags)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:285`
-- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) (조건 `lm_uprising` 그리고 꺼짐(`lm_market_freed`); `salome_plaza` 물러남(HP 20%)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:285`
-- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) (조건 `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); `salome_sift` 죽음(death_flags)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:306`
-- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) (조건 `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); `salome_sift` 물러남(HP 20%)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:306`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) (조건 `lm_uprising` 그리고 꺼짐(`lm_market_freed`); `salome_plaza` 죽음(death_flags)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:531`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) (조건 `lm_uprising` 그리고 꺼짐(`lm_market_freed`); `salome_plaza` 물러남(HP 20%)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:531`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) (조건 `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); `salome_sift` 죽음(death_flags)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:552`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) (조건 `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); `salome_sift` 물러남(HP 20%)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:552`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +120(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: side, side_fight
-- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `sift_furnace` (조건 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_share`); 장치 작동) → [`lm_sand_burned`](../10_World_State_and_Flags/flags_klmn.md#lm_sand_burned) · `data/maps/lent_market.json:661`
+- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `sift_furnace` (조건 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_share`); 장치 작동) → [`lm_sand_burned`](../10_World_State_and_Flags/flags_klmn.md#lm_sand_burned) · `data/maps/lent_market.json:970`
 
 ### share — 완료
 
@@ -310,6 +310,11 @@ flowchart TD
 - 대화 [lm_pim](../04_Dialogue_Database/lm_pim.md) — 시작 노드 갈림(freed)
 - 대화 [lm_rally_talk](../04_Dialogue_Database/lm_rally_talk.md) — 이어지는 장면 조건(꺼져 있어야 함)
 - 대화 [lm_riser](../04_Dialogue_Database/lm_riser.md) — 시작 노드 갈림(b)
+- 대화 [lm_vello/greet](../04_Dialogue_Database/lm_vello.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 대화 [lm_vello/greet](../04_Dialogue_Database/lm_vello.md#node-greet) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 대화 [lm_vello/greet](../04_Dialogue_Database/lm_vello.md#node-greet) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 대화 [sq_duncan](../04_Dialogue_Database/sq_duncan.md) — 시작 노드 갈림(freed)
+- [하루장터](../02_World_and_Maps/lent_market.md)의 [감독 바스코](../03_NPC_Database/lent_market__vasco.md)(`vasco`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [하루장터](../02_World_and_Maps/lent_market.md)의 [저울지기 벨로](../03_NPC_Database/vello.md)(`vello`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [하루장터](../02_World_and_Maps/lent_market.md)의 [조합장 살로메 바인](../03_NPC_Database/salome.md)(`salome`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [하루장터](../02_World_and_Maps/lent_market.md)의 [밀을 파는 사람](../03_NPC_Database/lent_market__folk_0.md)(`folk_0`) — 인물·적 등장 조건
@@ -332,12 +337,7 @@ flowchart TD
 - [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`rise_guard_3`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`rise_guard_4`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`sift_guard_0`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`sift_guard_1`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [하루장터](../02_World_and_Maps/lent_market.md)의 모래 재는 이(`sift_guard_2`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`sift_guard_3`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [하루장터](../02_World_and_Maps/lent_market.md) 장면 인물 `sifted_0` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
-- 그 밖에 25곳 — [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed)
+- 그 밖에 30곳 — [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed)
 
 **`lm_sand_burned`** (단계 exposed)
 
@@ -353,6 +353,10 @@ flowchart TD
 - 대화 [lm_folk_2](../04_Dialogue_Database/lm_folk_2.md) — 시작 노드 갈림(dark)
 - 대화 [lm_folk_3](../04_Dialogue_Database/lm_folk_3.md) — 시작 노드 갈림(dark)
 - 대화 [lm_pim](../04_Dialogue_Database/lm_pim.md) — 시작 노드 갈림(dark)
+- 대화 [lm_vello/greet](../04_Dialogue_Database/lm_vello.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 대화 [lm_vello/greet](../04_Dialogue_Database/lm_vello.md#node-greet) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 대화 [lm_vello/greet](../04_Dialogue_Database/lm_vello.md#node-greet) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- [하루장터](../02_World_and_Maps/lent_market.md)의 [감독 바스코](../03_NPC_Database/lent_market__vasco.md)(`vasco`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [하루장터](../02_World_and_Maps/lent_market.md)의 [저울지기 벨로](../03_NPC_Database/vello.md)(`vello`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [하루장터](../02_World_and_Maps/lent_market.md)의 [조합장 살로메 바인](../03_NPC_Database/salome.md)(`salome`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [하루장터](../02_World_and_Maps/lent_market.md)의 [유스](../03_NPC_Database/yus.md)(`yus_well`) — 인물·적 등장 조건(꺼져 있어야 함)
@@ -389,6 +393,11 @@ flowchart TD
 - 대화 [lm_pim](../04_Dialogue_Database/lm_pim.md) — 시작 노드 갈림(freed)
 - 대화 [lm_rally_talk](../04_Dialogue_Database/lm_rally_talk.md) — 이어지는 장면 조건(꺼져 있어야 함)
 - 대화 [lm_riser](../04_Dialogue_Database/lm_riser.md) — 시작 노드 갈림(b)
+- 대화 [lm_vello/greet](../04_Dialogue_Database/lm_vello.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 대화 [lm_vello/greet](../04_Dialogue_Database/lm_vello.md#node-greet) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 대화 [lm_vello/greet](../04_Dialogue_Database/lm_vello.md#node-greet) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 대화 [sq_duncan](../04_Dialogue_Database/sq_duncan.md) — 시작 노드 갈림(freed)
+- [하루장터](../02_World_and_Maps/lent_market.md)의 [감독 바스코](../03_NPC_Database/lent_market__vasco.md)(`vasco`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [하루장터](../02_World_and_Maps/lent_market.md)의 [저울지기 벨로](../03_NPC_Database/vello.md)(`vello`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [하루장터](../02_World_and_Maps/lent_market.md)의 [조합장 살로메 바인](../03_NPC_Database/salome.md)(`salome`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [하루장터](../02_World_and_Maps/lent_market.md)의 [밀을 파는 사람](../03_NPC_Database/lent_market__folk_0.md)(`folk_0`) — 인물·적 등장 조건
@@ -411,12 +420,7 @@ flowchart TD
 - [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`rise_guard_3`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`rise_guard_4`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`sift_guard_0`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`sift_guard_1`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [하루장터](../02_World_and_Maps/lent_market.md)의 모래 재는 이(`sift_guard_2`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`sift_guard_3`) — 인물·적 등장 조건(꺼져 있어야 함)
-- [하루장터](../02_World_and_Maps/lent_market.md) 장면 인물 `sifted_0` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
-- 그 밖에 25곳 — [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed)
+- 그 밖에 30곳 — [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed)
 
 **`lm_sand_burned`** (단계 burned)
 
@@ -432,6 +436,10 @@ flowchart TD
 - 대화 [lm_folk_2](../04_Dialogue_Database/lm_folk_2.md) — 시작 노드 갈림(dark)
 - 대화 [lm_folk_3](../04_Dialogue_Database/lm_folk_3.md) — 시작 노드 갈림(dark)
 - 대화 [lm_pim](../04_Dialogue_Database/lm_pim.md) — 시작 노드 갈림(dark)
+- 대화 [lm_vello/greet](../04_Dialogue_Database/lm_vello.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 대화 [lm_vello/greet](../04_Dialogue_Database/lm_vello.md#node-greet) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 대화 [lm_vello/greet](../04_Dialogue_Database/lm_vello.md#node-greet) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- [하루장터](../02_World_and_Maps/lent_market.md)의 [감독 바스코](../03_NPC_Database/lent_market__vasco.md)(`vasco`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [하루장터](../02_World_and_Maps/lent_market.md)의 [저울지기 벨로](../03_NPC_Database/vello.md)(`vello`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [하루장터](../02_World_and_Maps/lent_market.md)의 [조합장 살로메 바인](../03_NPC_Database/salome.md)(`salome`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [하루장터](../02_World_and_Maps/lent_market.md)의 [유스](../03_NPC_Database/yus.md)(`yus_well`) — 인물·적 등장 조건(꺼져 있어야 함)

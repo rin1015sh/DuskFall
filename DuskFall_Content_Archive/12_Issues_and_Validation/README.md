@@ -1,12 +1,12 @@
 # 문제와 누락 감사
 
-자동 검사 18가지와 손으로 확인한 항목 35개다. 이 가운데 10개는 고쳤고, 제목에 「고침」이라고 적었다.
+자동 검사 18가지와 손으로 확인한 항목 44개다. 이 가운데 10개는 고쳤고, 제목에 「고침」이라고 적었다.
 
 | 분류 | 뜻 | 수 |
 |---|---|---|
 | A | 확실한 오류 | 8 |
 | B | 콘텐츠 연결 누락 | 10 |
-| C | 분기 설계상 문제 | 4 |
+| C | 분기 설계상 문제 | 13 |
 | D | 구현 여부 확인 필요 | 7 |
 | E | 의도된 설계일 가능성 | 6 |
 
@@ -16,24 +16,24 @@
 
 | 검사 | 본 수 | 걸린 수 | 걸린 것 | 방법 |
 |---|---|---|---|---|
-| 존재하지 않는 대화 노드 참조 | 2695 | 0 | 없음 | 모든 goto·success·fail·start를 노드 목록과 대조 |
-| 겹치는 노드 id | 1645 | 0 | 없음 | 대화 안에서 id가 두 번 나오는지 |
-| 엔진에서 선택지 실행 실패 | 2541 | 0 | 없음 | 모든 선택지를 dialogue.gd로 실행(판정은 20과 1 두 번) |
-| 도달할 수 없는 노드와 선택지 | 3985 | 8 | tc_tis/where 선택지 1<br>tc_tis/quake 선택지 2<br>tc_tis/bait 선택지 2<br>tc_tis/bait 선택지 5<br>tc_tis/no_bait 선택지 2<br>tc_tis/no_bait 선택지 5<br>tc_tis/tools 선택지 4<br>torvan_rine/greet 선택지 1 | 대화 안의 조건을 함께 들고 모든 길을 따라감 |
-| 여는 곳이 없는 대화 | 226 | 0 | 없음 | 배치·구역·깃발·휴식·코드 트리거를 모두 모음 |
-| 채울 수 없는 퀘스트 단계 | 433 | 0 | 없음 | 단계 조건의 깃발·구역을 켜는 곳이 있는지 |
-| 끝낼 수 없는 퀘스트 | 48 | 0 | 없음 | 채울 수 있는 완료 단계가 하나도 없는지 |
-| 잘못된 맵·인물·물체·구역 참조 | 1085 | 0 | 없음 | 이동 도착 자리, 맵 변화 대상, 구역, 조우 소환자, 배치 몬스터·대화 |
-| 스스로 어긋나는 조건 | 3232 | 0 | 없음 | 같은 조건 안에서 켜짐과 꺼짐을 함께 요구하는지 |
-| 정의되지 않은 아이템 참조 | 1016 | 3 | 배경 acolyte 장비 holy_symbol<br>배경 acolyte 장비 robe<br>배경 sage 장비 robe | 조건·열쇠·대화 보상·배경 장비의 아이템 id를 아이템 데이터와 대조 |
-| 여러 맵에 나오는데 죽음이 기록되지 않는 인물 | 29 | 0 | 없음 | story_id가 없으면 dead_ 깃발이 켜지지 않는다 |
-| 보상을 되풀이해 받는 선택지 | 80 | 0 | 없음 | 보상을 받은 상태로 대화를 다시 열어 같은 선택지에 닿는지. 엔진이 한 번만 주는 보상은 뺀다 |
+| 존재하지 않는 대화 노드 참조 | 4922 | 0 | 없음 | 모든 goto·success·fail·start를 노드 목록과 대조 |
+| 겹치는 노드 id | 3154 | 0 | 없음 | 대화 안에서 id가 두 번 나오는지 |
+| 엔진에서 선택지 실행 실패 | 4604 | 0 | 없음 | 모든 선택지를 dialogue.gd로 실행(판정은 20과 1 두 번) |
+| 도달할 수 없는 노드와 선택지 | 7477 | 32 | ff_hruna/family 선택지 4<br>gs_chimera/lion_y 선택지 1<br>gs_chimera/lion_y 선택지 6<br>gs_chimera/lion_n 선택지 1<br>gs_chimera/lion_n 선택지 4<br>gs_chimera/lion_n 선택지 5<br>gs_chimera/goat_y 선택지 2<br>gs_chimera/goat_y 선택지 5<br>gs_chimera/goat_n 선택지 2<br>gs_chimera/goat_n 선택지 4<br>gs_chimera/goat_n 선택지 6<br>gs_chimera/dragon_y 선택지 3<br>gs_chimera/dragon_n 선택지 3<br>gs_chimera/dragon_n 선택지 5<br>gs_chimera/dragon_n 선택지 6<br>tc_odile/who 선택지 1<br>tc_odile/rest 선택지 2<br>tc_odile/gone 선택지 3<br>tc_odile/come 선택지 3<br>tc_odile/come 선택지 4<br>tc_revolt/oil 선택지 2<br>tc_revolt/jent_ok 선택지 3<br>tc_revolt/jent_no 선택지 3<br>tc_tis/where 선택지 1<br>tc_tis/quake 선택지 2<br>tc_tis/bait 선택지 2<br>tc_tis/bait 선택지 6<br>tc_tis/no_bait 선택지 2<br>tc_tis/no_bait 선택지 6<br>tc_tis/tools 선택지 4<br>그 밖의 2개 | 대화 안의 조건을 함께 들고 모든 길을 따라감 |
+| 여는 곳이 없는 대화 | 472 | 0 | 없음 | 배치·구역·깃발·휴식·코드 트리거를 모두 모음 |
+| 채울 수 없는 퀘스트 단계 | 577 | 0 | 없음 | 단계 조건의 깃발·구역을 켜는 곳이 있는지 |
+| 끝낼 수 없는 퀘스트 | 69 | 0 | 없음 | 채울 수 있는 완료 단계가 하나도 없는지 |
+| 잘못된 맵·인물·물체·구역 참조 | 1549 | 0 | 없음 | 이동 도착 자리, 맵 변화 대상, 구역, 조우 소환자, 배치 몬스터·대화 |
+| 스스로 어긋나는 조건 | 5519 | 0 | 없음 | 같은 조건 안에서 켜짐과 꺼짐을 함께 요구하는지 |
+| 정의되지 않은 아이템 참조 | 1045 | 3 | 배경 acolyte 장비 holy_symbol<br>배경 acolyte 장비 robe<br>배경 sage 장비 robe | 조건·열쇠·대화 보상·배경 장비의 아이템 id를 아이템 데이터와 대조 |
+| 여러 맵에 나오는데 죽음이 기록되지 않는 인물 | 30 | 0 | 없음 | story_id가 없으면 dead_ 깃발이 켜지지 않는다 |
+| 보상을 되풀이해 받는 선택지 | 83 | 0 | 없음 | 보상을 받은 상태로 대화를 다시 열어 같은 선택지에 닿는지. 엔진이 한 번만 주는 보상은 뺀다 |
 | 배타여야 할 결과가 함께 켜짐 | 15 | 1 | seventh_anchor_kept 뒤에 seventh_anchor_cut(node:seventh_anchor/cut) | 큰 갈림길 15묶음에서 한 결과를 낸 뒤 다른 결과에 닿는지 |
-| `!a\|b` 조건(엔진은 「둘 다 꺼짐」으로 읽는다) | 5 | 0 | 없음 | 나온 곳을 모두 찾아 앞뒤 내용과 대조. 여기 적은 것은 뜻이 어긋난 것만이다 |
-| 없는 리소스 경로 | 212 | 0 | 없음 | 데이터 JSON의 res:// 경로가 파일로 있는지 |
-| 재료를 얻을 곳이 없는 연금술 | 28 | 9 | 상급 치유 물약 ← 흐르는 물방울<br>최상급 치유 물약 ← 흐르는 물방울<br>화염 저항의 영약 ← 꺼지지 않는 불씨<br>냉기 저항의 영약 ← 꺼지지 않는 불씨<br>나무껍질의 영약 ← 두근거리는 돌<br>영웅의 영약 ← 꺼지지 않는 불씨<br>연금술사의 불 ← 꺼지지 않는 불씨<br>성수 ← 흐르는 물방울<br>연기 화약 폭탄 ← 꺼지지 않는 불씨 | 재료마다 전리품(실제로 굴린 결과)·상점·상자·대화 보상을 확인 |
+| `!a\|b` 조건(엔진은 「둘 다 꺼짐」으로 읽는다) | 7 | 0 | 없음 | 나온 곳을 모두 찾아 앞뒤 내용과 대조. 여기 적은 것은 뜻이 어긋난 것만이다 |
+| 없는 리소스 경로 | 222 | 0 | 없음 | 데이터 JSON의 res:// 경로가 파일로 있는지 |
+| 재료를 얻을 곳이 없는 연금술 | 29 | 9 | 상급 치유 물약 ← 흐르는 물방울<br>최상급 치유 물약 ← 흐르는 물방울<br>화염 저항의 영약 ← 꺼지지 않는 불씨<br>냉기 저항의 영약 ← 꺼지지 않는 불씨<br>나무껍질의 영약 ← 두근거리는 돌<br>영웅의 영약 ← 꺼지지 않는 불씨<br>연금술사의 불 ← 꺼지지 않는 불씨<br>성수 ← 흐르는 물방울<br>연기 화약 폭탄 ← 꺼지지 않는 불씨 | 재료마다 전리품(실제로 굴린 결과)·상점·상자·대화 보상을 확인 |
 | 이룰 곳이 없는 배경 영감 목표 | 35 | 30 | appraise_goods<br>calm_beast<br>command_respect<br>con_a_mark<br>daring_stunt<br>defend_commoners<br>escape_pursuit<br>face_the_dark<br>false_identity<br>forage_wilds<br>help_the_poor<br>hold_the_line<br>honor_contract<br>identify_magic<br>learn_secret<br>lie_successfully<br>perform_crowd<br>protect_ally<br>resist_whispers<br>respect_nature<br>save_a_victim<br>show_mercy<br>show_noblesse<br>stand_up_to_tyrant<br>strike_bargain<br>talk_out_of_trouble<br>track_quarry<br>uphold_faith<br>use_family_name<br>win_audience | 살펴보기 goal, 대화 inspiration_goal, 코드의 Goals.complete를 확인 |
-| 한 사람이 죽으면 끝낼 길이 없고 실패 단계도 없는 퀘스트 | 48 | 2 | sq_swallowed_vartan: 오드릭 바르탄<br>sq_bell_below: 뱃사공 핌 | 완료 단계를 켜는 모든 곳에 같은 인물이 필요한지 |
+| 한 사람이 죽으면 끝낼 길이 없고 실패 단계도 없는 퀘스트 | 69 | 11 | sq_swallowed_vartan: 오드릭 바르탄<br>sq_left_boot: 맨발의 농부<br>sq_wages: 느린 일꾼<br>sq_last_cup: 눈먼 셀마<br>sq_soy_crock: 간장독 할머니, 간장독 할머니<br>sq_cat_council: 그릇 장수 밀라<br>sq_star_picker: 별 줍는 노인<br>sq_quiet_bells: 종지기 그렌<br>sq_bell_below: 뱃사공 핌<br>sq_kings_victories: 기록관 에벤<br>sq_two_blanks: 이름 없는 남자 | 완료 단계를 켜는 모든 곳에 같은 인물이 필요한지 |
 
 ## A. 확실한 오류
 
@@ -73,7 +73,7 @@
 
 하루장터 사람 네 무리의 등장 조건 `!lm_uprising|lm_market_freed`를 엔진은 「봉기도 해방도 없을 때」로 읽는다. 해방 뒤를 위해 써 둔 대사 `freed`가 `lm_folk_0`~`lm_folk_3`에 있는 것으로 보아, 뜻은 「봉기 전이거나 해방 뒤」로 보인다.
 
-- 위치: `data/maps/lent_market.json:117`, `data/maps/lent_market.json:129`, `data/maps/lent_market.json:141`, `data/maps/lent_market.json:153`
+- 위치: `data/maps/lent_market.json:363`, `data/maps/lent_market.json:375`, `data/maps/lent_market.json:387`, `data/maps/lent_market.json:399`
 - 근거: `!`는 `|` 전체에 걸린다(`scripts/rules/dialogue.gd` requires_met). 그래서 `lm_market_freed`가 켜지면 네 무리가 모두 사라진다.
 - 영향: 장터를 해방해도 고마워하는 사람들의 대사 네 벌을 볼 수 없다.
 - 확인 방법: 정적 분석(도달할 수 없는 노드 4개). 엔진의 조건 함수로 확인
@@ -87,7 +87,7 @@
 
 페넬의 등장 조건 `!dead_fenel|spared_fenel`이 같은 까닭으로 「죽지도 살려 주지도 않았을 때」가 된다. 비살상으로 쓰러뜨려 `spared_fenel`이 켜지면 페넬이 나오지 않는다.
 
-- 위치: `data/maps/calledan.json:1496`, `data/maps/lightless_gaol.json:406`, `data/dialogues/fenel_note.json:78`
+- 위치: `data/maps/calledan.json:3835`, `data/maps/lightless_gaol.json:406`, `data/dialogues/fenel_note.json:78`
 - 근거: 그래서 `fenel_last/greet` 1번 선택지와 `spared` 노드는 조건이 채워질 수 없다.
 - 영향: 페넬을 살려 준 플레이어는 칼레단의 마지막 만남과 옥의 만남, 쪽지를 모두 놓친다.
 - 확인 방법: 정적 분석(도달할 수 없는 노드·선택지)
@@ -114,7 +114,7 @@
 
 `kiln_couple`의 노드 `eaten`이 `stew_pot`을 준다. 이 id는 아이템 데이터에 없다.
 
-- 위치: `data/dialogues/kiln_couple.json:236`
+- 위치: `data/dialogues/kiln_couple.json:241`
 - 근거: 엔진에서 그 선택지를 실행하면 소지품에 `stew_pot` 1개가 생기지만 이름·그림·무게·값을 읽을 곳이 없다(`13_Raw_Data/engine/dialogue_exec.json`).
 - 영향: 소지품 창에 이름 없는 물건이 생기거나 보이지 않을 수 있다. 화면에서 어떻게 보이는지는 확인 불가.
 - 확인 방법: 엔진 실행
@@ -142,7 +142,7 @@
 
 단계 `clear`는 `zone_cleared: south_road`를 기다리는데, 시작을 감옥으로 옮기며 새로 만든 남쪽 길 구역이 잿개울 골짜기의 `zone_rewards`에 없었다.
 
-- 위치: `data/content/quests.json:139`, `data/maps/ashbrook_vale.json:1018`
+- 위치: `data/content/quests.json:139`, `data/maps/ashbrook_vale.json:2187`
 - 근거: A-01과 같은 까닭이다. 식량을 나누는 길(`goblins_fed_watch`)만 끝났다.
 - 영향: 일지에 끝없이 진행 중으로 남았다.
 - 확인 방법: 아카이브를 다시 만들며 자동 검사 「채울 수 없는 퀘스트 단계」가 찾았다
@@ -186,7 +186,7 @@
 
 불·물·흙의 정수는 정령의 전리품으로만 정해져 있는데, 정령은 어느 맵에도 적으로 놓이지 않았다.
 
-- 위치: `data/content/loot_tables.json:402`, `data/content/loot_tables.json:415`, `data/content/loot_tables.json:428`
+- 위치: `data/content/loot_tables.json:1018`, `data/content/loot_tables.json:1031`, `data/content/loot_tables.json:1044`
 - 근거: 엔진으로 만든 모든 적·증원의 소지품과 상점·상자·대화 보상에 세 재료가 없다.
 - 영향: 상급·최상급 치유 물약, 화염·냉기 저항, 나무껍질, 영웅심, 연금술사의 불, 성수, 연막탄을 만들 수 없다(다른 데서 완제품을 얻을 수는 있다).
 - 확인 방법: 정적 분석 + 엔진에서 굴린 전리품
@@ -247,7 +247,7 @@
 
 호박 평원의 수금 수사 페넬에는 `story_id`가 없다. 칼레단과 빛 없는 옥의 페넬에는 있다.
 
-- 위치: `data/maps/amber_fields.json:611`
+- 위치: `data/maps/amber_fields.json:1168`
 - 근거: `dead_`/`spared_` 깃발은 `story_id`가 있는 인물만 켠다(`scripts/rules/battle_results.gd:30`).
 - 영향: 호박 평원에서 페넬을 죽여도 다른 조건이 맞으면 빛 없는 옥과 칼레단에 살아서 나온다.
 - 확인 방법: 정적 분석
@@ -269,7 +269,7 @@
 
 `calledan_factions/alone` 1번 선택지는 엔진에서 주사위 20을 내도 실패했다.
 
-- 위치: `data/dialogues/calledan_factions.json:189`
+- 위치: `data/dialogues/calledan_factions.json:192`
 - 근거: 시험 파티(레벨 6 기본 네 명)로 20과 1을 모두 굴린 결과다. 3막 권장 레벨의 숙련·장비라면 넘을 수도 있다.
 - 영향: 다른 갈래가 있어 진행은 막히지 않는다. 의도한 난도인지 확인이 필요하다.
 - 확인 방법: 엔진 실행(레벨 6 파티)
@@ -285,7 +285,77 @@
 - 확인 방법: 정적 분석
 - 관련: [등을 켜 둔 집](../05_Quest_Database/sq_swallowed_vartan.md), [오드릭 바르탄](../03_NPC_Database/odric.md)
 
-### C-04 물 밑의 종: 뱃사공 핌이(가) 먼저 죽으면 끝낼 길이 없음
+### C-04 왼짝 장화: 맨발의 농부이(가) 먼저 죽으면 끝낼 길이 없음
+
+이 퀘스트를 끝내는 단계가 모두 한 사람과의 대화에 걸려 있고, 그 사람이 죽었을 때의 실패 단계가 없다.
+
+- 위치: `data/content/quests.json:561`
+- 근거: 완료 단계: buried, done
+- 영향: 그 사람을 먼저 죽이면 일지에 진행 중으로 남는다. 다른 퀘스트에는 `dead_` 단계로 닫는 예가 있다(`sq_who_closed`, `sq_borrowed_day`, `sq_pilgrims`, `sq_navigator`).
+- 확인 방법: 정적 분석
+- 관련: [왼짝 장화](../05_Quest_Database/sq_left_boot.md), [맨발의 농부](../03_NPC_Database/ashbrook_vale__felik.md)
+
+### C-05 받지 못한 품삯: 느린 일꾼이(가) 먼저 죽으면 끝낼 길이 없음
+
+이 퀘스트를 끝내는 단계가 모두 한 사람과의 대화에 걸려 있고, 그 사람이 죽었을 때의 실패 단계가 없다.
+
+- 위치: `data/content/quests.json:563`
+- 근거: 완료 단계: done
+- 영향: 그 사람을 먼저 죽이면 일지에 진행 중으로 남는다. 다른 퀘스트에는 `dead_` 단계로 닫는 예가 있다(`sq_who_closed`, `sq_borrowed_day`, `sq_pilgrims`, `sq_navigator`).
+- 확인 방법: 정적 분석
+- 관련: [받지 못한 품삯](../05_Quest_Database/sq_wages.md), [느린 일꾼](../03_NPC_Database/lent_market__duncan.md)
+
+### C-06 마지막 손님: 눈먼 셀마이(가) 먼저 죽으면 끝낼 길이 없음
+
+이 퀘스트를 끝내는 단계가 모두 한 사람과의 대화에 걸려 있고, 그 사람이 죽었을 때의 실패 단계가 없다.
+
+- 위치: `data/content/quests.json:564`
+- 근거: 완료 단계: done
+- 영향: 그 사람을 먼저 죽이면 일지에 진행 중으로 남는다. 다른 퀘스트에는 `dead_` 단계로 닫는 예가 있다(`sq_who_closed`, `sq_borrowed_day`, `sq_pilgrims`, `sq_navigator`).
+- 확인 방법: 정적 분석
+- 관련: [마지막 손님](../05_Quest_Database/sq_last_cup.md), [눈먼 셀마](../03_NPC_Database/calledan__lc_selma.md)
+
+### C-07 할머니의 간장독: 간장독 할머니, 간장독 할머니이(가) 먼저 죽으면 끝낼 길이 없음
+
+이 퀘스트를 끝내는 단계가 모두 한 사람과의 대화에 걸려 있고, 그 사람이 죽었을 때의 실패 단계가 없다.
+
+- 위치: `data/content/quests.json:566`
+- 근거: 완료 단계: done
+- 영향: 그 사람을 먼저 죽이면 일지에 진행 중으로 남는다. 다른 퀘스트에는 `dead_` 단계로 닫는 예가 있다(`sq_who_closed`, `sq_borrowed_day`, `sq_pilgrims`, `sq_navigator`).
+- 확인 방법: 정적 분석
+- 관련: [할머니의 간장독](../05_Quest_Database/sq_soy_crock.md), [간장독 할머니](../03_NPC_Database/amber_fields__denna_mill.md), [간장독 할머니](../03_NPC_Database/vartan_march__denna.md)
+
+### C-08 고양이 회의: 그릇 장수 밀라이(가) 먼저 죽으면 끝낼 길이 없음
+
+이 퀘스트를 끝내는 단계가 모두 한 사람과의 대화에 걸려 있고, 그 사람이 죽었을 때의 실패 단계가 없다.
+
+- 위치: `data/content/quests.json:568`
+- 근거: 완료 단계: done
+- 영향: 그 사람을 먼저 죽이면 일지에 진행 중으로 남는다. 다른 퀘스트에는 `dead_` 단계로 닫는 예가 있다(`sq_who_closed`, `sq_borrowed_day`, `sq_pilgrims`, `sq_navigator`).
+- 확인 방법: 정적 분석
+- 관련: [고양이 회의](../05_Quest_Database/sq_cat_council.md), [그릇 장수 밀라](../03_NPC_Database/lent_market__mila.md)
+
+### C-09 별 줍는 사람: 별 줍는 노인이(가) 먼저 죽으면 끝낼 길이 없음
+
+이 퀘스트를 끝내는 단계가 모두 한 사람과의 대화에 걸려 있고, 그 사람이 죽었을 때의 실패 단계가 없다.
+
+- 위치: `data/content/quests.json:569`
+- 근거: 완료 단계: done
+- 영향: 그 사람을 먼저 죽이면 일지에 진행 중으로 남는다. 다른 퀘스트에는 `dead_` 단계로 닫는 예가 있다(`sq_who_closed`, `sq_borrowed_day`, `sq_pilgrims`, `sq_navigator`).
+- 확인 방법: 정적 분석
+- 관련: [별 줍는 사람](../05_Quest_Database/sq_star_picker.md), [별 줍는 노인](../03_NPC_Database/starwreck__osk.md)
+
+### C-10 조용한 종: 종지기 그렌이(가) 먼저 죽으면 끝낼 길이 없음
+
+이 퀘스트를 끝내는 단계가 모두 한 사람과의 대화에 걸려 있고, 그 사람이 죽었을 때의 실패 단계가 없다.
+
+- 위치: `data/content/quests.json:570`
+- 근거: 완료 단계: done
+- 영향: 그 사람을 먼저 죽이면 일지에 진행 중으로 남는다. 다른 퀘스트에는 `dead_` 단계로 닫는 예가 있다(`sq_who_closed`, `sq_borrowed_day`, `sq_pilgrims`, `sq_navigator`).
+- 확인 방법: 정적 분석
+- 관련: [조용한 종](../05_Quest_Database/sq_quiet_bells.md), [종지기 그렌](../03_NPC_Database/drowned_bells__gren.md)
+
+### C-11 물 밑의 종: 뱃사공 핌이(가) 먼저 죽으면 끝낼 길이 없음
 
 이 퀘스트를 끝내는 단계가 모두 한 사람과의 대화에 걸려 있고, 그 사람이 죽었을 때의 실패 단계가 없다.
 
@@ -294,6 +364,26 @@
 - 영향: 그 사람을 먼저 죽이면 일지에 진행 중으로 남는다. 다른 퀘스트에는 `dead_` 단계로 닫는 예가 있다(`sq_who_closed`, `sq_borrowed_day`, `sq_pilgrims`, `sq_navigator`).
 - 확인 방법: 정적 분석
 - 관련: [물 밑의 종](../05_Quest_Database/sq_bell_below.md), [뱃사공 핌](../03_NPC_Database/pim.md)
+
+### C-12 왕이 이긴 싸움들: 기록관 에벤이(가) 먼저 죽으면 끝낼 길이 없음
+
+이 퀘스트를 끝내는 단계가 모두 한 사람과의 대화에 걸려 있고, 그 사람이 죽었을 때의 실패 단계가 없다.
+
+- 위치: `data/content/regions/memory_arena_quests.json:5`
+- 근거: 완료 단계: wrote, left
+- 영향: 그 사람을 먼저 죽이면 일지에 진행 중으로 남는다. 다른 퀘스트에는 `dead_` 단계로 닫는 예가 있다(`sq_who_closed`, `sq_borrowed_day`, `sq_pilgrims`, `sq_navigator`).
+- 확인 방법: 정적 분석
+- 관련: [왕이 이긴 싸움들](../05_Quest_Database/sq_kings_victories.md), [기록관 에벤](../03_NPC_Database/ma_eben.md)
+
+### C-13 빈 이름표: 이름 없는 남자이(가) 먼저 죽으면 끝낼 길이 없음
+
+이 퀘스트를 끝내는 단계가 모두 한 사람과의 대화에 걸려 있고, 그 사람이 죽었을 때의 실패 단계가 없다.
+
+- 위치: `data/content/regions/name_library_quests.json:6`
+- 근거: 완료 단계: named, unnamed
+- 영향: 그 사람을 먼저 죽이면 일지에 진행 중으로 남는다. 다른 퀘스트에는 `dead_` 단계로 닫는 예가 있다(`sq_who_closed`, `sq_borrowed_day`, `sq_pilgrims`, `sq_navigator`).
+- 확인 방법: 정적 분석
+- 관련: [빈 이름표](../05_Quest_Database/sq_two_blanks.md), [이름 없는 남자](../03_NPC_Database/nl_cornel.md)
 
 ## D. 구현 여부 확인 필요
 
@@ -311,7 +401,7 @@
 
 맵 배치에는 Mollas, 대화에는 Molas로 적힌 곳이 있다.
 
-- 위치: `data/maps/ember_road.json:89`, `data/dialogues/recruit_isern.json`
+- 위치: `data/maps/ember_road.json:584`, `data/dialogues/recruit_isern.json`
 - 근거: 한국어 이름은 모두 몰라스다.
 - 영향: 영어 화면에서 이름표가 달라 보인다.
 - 확인 방법: 글 비교
@@ -322,16 +412,16 @@
 용·거인·악마 등은 데이터와 전투 시험에는 있지만 본편 맵·증원·소환 어디에도 없다.
 
 - 위치: `data/monsters`
-- 근거: 목록: 성룡 흑룡, 성룡 청룡, 성룡 녹룡, 성룡 적룡, 성룡 백룡, 발로르, 버그베어 전사, 키메라, 광신도, 불의 거인, 서리 거인, 놀 전사, 홉고블린 전사, 뿔 악마, 얼음 악마, 강철 골렘, 코볼트 전사, 오우거, 구덩이 악마, 레모라즈, 바위 거인, 돌 골렘, 폭풍 거인, 허수아비, 트롤, 워그, 젊은 녹룡, 젊은 적룡, 젊은 백룡
+- 근거: 목록: 키메라, 광신도, 놀 전사, 뿔 악마, 코볼트 전사, 구덩이 악마, 허수아비, 트롤, 젊은 녹룡, 젊은 적룡, 젊은 백룡
 - 영향: 앞으로 쓸 재고인지 버린 것인지 데이터로는 알 수 없다.
 - 확인 방법: 정적 분석
 
-### D-04 얻는 곳이 없는 아이템 386개
+### D-04 얻는 곳이 없는 아이템 199개
 
 아이템 데이터에는 있지만 상점·전리품·상자·대화·제작·주문 어디서도 나오지 않는다.
 
 - 위치: `data/content/items.json`
-- 근거: 갈래별: 음식(야영 보급) 171, 주문 두루마리 148, 도구·잡화 26, 물약 9, 마법 물품 8, martial_melee 8, heavy 4, 연금술 재료 3, simple_melee 3, medium 3, 이야기 물건 1, simple_ranged 1, light 1
+- 근거: 갈래별: 주문 두루마리 114, 음식(야영 보급) 51, 도구·잡화 9, martial_melee 8, heavy 4, 물약 3, 연금술 재료 3, medium 3, 이야기 물건 1, simple_melee 1, simple_ranged 1, light 1
 - 영향: 음식과 두루마리가 대부분이다. 디버그 창으로는 넣을 수 있다. 재고로 둔 것인지 확인이 필요하다.
 - 확인 방법: 정적 분석 + 엔진에서 굴린 전리품
 
@@ -358,7 +448,7 @@
 
 대화 스키마에는 있지만 처리하는 코드도, 쓰는 대화도 없다.
 
-- 위치: `data/schema/dialogue.schema.json:356`
+- 위치: `data/schema/dialogue.schema.json:364`
 - 근거: 코드와 대화 전체 검색.
 - 영향: 영향 없음.
 - 확인 방법: 정적 분석
@@ -392,9 +482,9 @@
 - 영향: 몇 번을 새로 해도 같은 적은 같은 물건을 지닌다.
 - 확인 방법: 엔진 실행
 
-### E-04 감방의 티스: 방금 물은 말은 그 자리에서 숨음
+### E-04 방금 물은 말은 그 자리에서 숨음(감방의 티스·오딜, 세 머리)
 
-`tc_tis`의 답 노드마다 같은 물음 목록이 붙어 있고, 물은 말은 깃발로 숨긴다. 그래서 답을 들은 바로 그 노드에서는 그 물음이 절대 보이지 않는다.
+`tc_tis`·`tc_odile`·`tc_revolt`·`gs_chimera`의 답 노드마다 같은 물음 목록이 붙어 있고, 물은 말은 깃발로 숨긴다. 그래서 답을 들은 바로 그 노드에서는 그 물음이 절대 보이지 않는다.
 
 - 위치: `data/dialogues/tc_tis.json:1`
 - 근거: 자동 검사 「도달할 수 없는 노드와 선택지」의 `tc_tis` 7개가 모두 이것이다.

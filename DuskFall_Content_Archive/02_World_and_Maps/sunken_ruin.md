@@ -71,9 +71,11 @@
 
 | 아이템 | 어디서 |
 |---|---|
-| [고블린 노리개](../07_Item_and_Equipment_Database/item_material.md#goblin_trinket) | 시체 — 고블린 전사 2명(총 ×2) |
-| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 시체 — 고블린 전사 2명(총 ×6) |
+| [고블린 노리개](../07_Item_and_Equipment_Database/item_material.md#goblin_trinket) | 시체 — 고블린 전사 3명(총 ×3) |
+| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 시체 — 고블린 전사 3명(총 ×17) |
 | [단궁](../07_Item_and_Equipment_Database/basic_weapons_armor.md#shortbow) | 시체 — 고블린 전사 3명(총 ×3) |
+| [돼지 등심](../07_Item_and_Equipment_Database/item_food.md#pork_loin) | 시체 — 고블린 전사 `gallery_goblin` |
 | [시미터](../07_Item_and_Equipment_Database/basic_weapons_armor.md#scimitar) | 시체 — 고블린 전사 3명(총 ×3) |
-| [짐승 송곳니](../07_Item_and_Equipment_Database/item_material.md#beast_fang) | 시체 — 고블린 전사 `gallery_goblin` |
+| [어디 것인지 모를 열쇠](../07_Item_and_Equipment_Database/item_misc.md#rusted_trap_key) | 시체 — 고블린 전사 `gallery_goblin` |
+| [짐승 송곳니](../07_Item_and_Equipment_Database/item_material.md#beast_fang) | 시체 — 고블린 전사 2명(총 ×2) |
 | [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) | 시체 — 고블린 전사 `gallery_goblin` |

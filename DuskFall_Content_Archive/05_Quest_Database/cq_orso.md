@@ -152,7 +152,7 @@ flowchart TD
 
 조건: 깃발 `orso_told_mother`
 
-- 대화 [camp_orso_act1/origin](../04_Dialogue_Database/camp_orso_act1.md#node-origin) 「어디 출신이야?」 → [`orso_told_mother`](../10_World_State_and_Flags/flags_opqr.md#orso_told_mother) · `data/dialogues/camp_orso_act1.json:84`
+- 대화 [camp_orso_act1/origin](../04_Dialogue_Database/camp_orso_act1.md#node-origin) 「어디 출신이야?」 → [`orso_told_mother`](../10_World_State_and_Flags/flags_opqr.md#orso_told_mother) · `data/dialogues/camp_orso_act1.json:11`
 - 시뮬레이션에서 켜짐: black
 
 ### given — 완료
@@ -163,7 +163,7 @@ flowchart TD
 
 조건: 깃발 `orso_given_to_house`
 
-- 대화 [debt_collector/give_orso](../04_Dialogue_Database/debt_collector.md#node-give_orso) 「[오르소] 이 사람으로 하죠. 오르소요. 반쪽 해도 있어요.」 (조건 [동행: orso]) → [`orso_given_to_house`](../10_World_State_and_Flags/flags_opqr.md#orso_given_to_house) · `data/dialogues/debt_collector.json:122`
+- 대화 [debt_collector/give_orso](../04_Dialogue_Database/debt_collector.md#node-give_orso) 「[오르소] 이 사람으로 하죠. 오르소요. 반쪽 해도 있어요.」 (조건 [동행: orso]) → [`orso_given_to_house`](../10_World_State_and_Flags/flags_opqr.md#orso_given_to_house) · `data/dialogues/debt_collector.json:127`
 
 ### confessed
 
@@ -173,7 +173,7 @@ flowchart TD
 
 조건: 깃발 `orso_confessed`
 
-- 대화 [orso_toll/confessed](../04_Dialogue_Database/orso_toll.md#node-confessed) 「사실대로 말해, 오르소.」 (조건 [동행: orso]) → [`orso_confessed`](../10_World_State_and_Flags/flags_opqr.md#orso_confessed) · `data/dialogues/orso_toll.json:99`
+- 대화 [orso_toll/confessed](../04_Dialogue_Database/orso_toll.md#node-confessed) 「사실대로 말해, 오르소.」 (조건 [동행: orso]) → [`orso_confessed`](../10_World_State_and_Flags/flags_opqr.md#orso_confessed) · `data/dialogues/orso_toll.json:105`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +200(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: black
 
@@ -185,7 +185,7 @@ flowchart TD
 
 조건: 깃발 `orso_lied`
 
-- 대화 [orso_toll/lied](../04_Dialogue_Database/orso_toll.md#node-lied) 「세상에 가수가 한둘이에요? 다른 사람이었겠죠.」 (조건 [동행: orso]; 기만(매력) DC 15 성공) → [`orso_lied`](../10_World_State_and_Flags/flags_opqr.md#orso_lied) · `data/dialogues/orso_toll.json:118`
+- 대화 [orso_toll/lied](../04_Dialogue_Database/orso_toll.md#node-lied) 「세상에 가수가 한둘이에요? 다른 사람이었겠죠.」 (조건 [동행: orso]; 기만(매력) DC 15 성공) → [`orso_lied`](../10_World_State_and_Flags/flags_opqr.md#orso_lied) · `data/dialogues/orso_toll.json:124`
 
 ### paid
 
@@ -195,7 +195,7 @@ flowchart TD
 
 조건: 깃발 `orso_paid_off`
 
-- 대화 [orso_toll/paid](../04_Dialogue_Database/orso_toll.md#node-paid) 「보상할게요. 금화 100닢이에요.」 (조건 [동행: orso]; 금화 100 지불) → [`orso_paid_off`](../10_World_State_and_Flags/flags_opqr.md#orso_paid_off) · `data/dialogues/orso_toll.json:132`
+- 대화 [orso_toll/paid](../04_Dialogue_Database/orso_toll.md#node-paid) 「보상할게요. 금화 100닢이에요.」 (조건 [동행: orso]; 금화 100 지불) → [`orso_paid_off`](../10_World_State_and_Flags/flags_opqr.md#orso_paid_off) · `data/dialogues/orso_toll.json:138`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 금화 -100
 
 ### ring — 완료
@@ -206,7 +206,7 @@ flowchart TD
 
 조건: 깃발 `orso_took_ring`
 
-- 대화 [orso_mother/ring](../04_Dialogue_Database/orso_mother.md#node-ring) 「반지, 네가 챙겨.」 → [`orso_took_ring`](../10_World_State_and_Flags/flags_opqr.md#orso_took_ring) · `data/dialogues/orso_mother.json:66`
+- 대화 [orso_mother/ring](../04_Dialogue_Database/orso_mother.md#node-ring) 「반지, 네가 챙겨.」 → [`orso_took_ring`](../10_World_State_and_Flags/flags_opqr.md#orso_took_ring) · `data/dialogues/orso_mother.json:69`
 
 ### sang — 완료
 
@@ -216,7 +216,7 @@ flowchart TD
 
 조건: 깃발 `orso_sang_for_mother`
 
-- 대화 [orso_mother/sing](../04_Dialogue_Database/orso_mother.md#node-sing) 「노래를 불러 드려.」 → [`orso_sang_for_mother`](../10_World_State_and_Flags/flags_opqr.md#orso_sang_for_mother) · `data/dialogues/orso_mother.json:80`
+- 대화 [orso_mother/sing](../04_Dialogue_Database/orso_mother.md#node-sing) 「노래를 불러 드려.」 → [`orso_sang_for_mother`](../10_World_State_and_Flags/flags_opqr.md#orso_sang_for_mother) · `data/dialogues/orso_mother.json:83`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +300(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: black
 
@@ -249,13 +249,22 @@ flowchart TD
 
 **`orso_took_loot`** (단계 took)
 
-- 대화 [camp_orso_act2/greet](../04_Dialogue_Database/camp_orso_act2.md#node-greet) 선택지 4 — 선택지 조건
+- 대화 [bond_orso_3](../04_Dialogue_Database/bond_orso_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_orso_3](../04_Dialogue_Database/bond_orso_3.md) — 캠프 대화 조건
+- 대화 [camp_orso_act2/greet](../04_Dialogue_Database/camp_orso_act2.md#node-greet) 선택지 5 — 선택지 조건
 - 대화 [recruit_orso_camp/greet](../04_Dialogue_Database/recruit_orso_camp.md#node-greet) — 조건부 대사
 
 **`orso_returned_relics`** (단계 returned)
 
-- 대화 [camp_orso_act1/greet](../04_Dialogue_Database/camp_orso_act1.md#node-greet) 선택지 4 — 선택지 조건
+- 대화 [bond_orso_3](../04_Dialogue_Database/bond_orso_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_orso_3](../04_Dialogue_Database/bond_orso_3.md) — 캠프 대화 조건
+- 대화 [camp_orso_act1/greet](../04_Dialogue_Database/camp_orso_act1.md#node-greet) 선택지 5 — 선택지 조건
 - 대화 [recruit_orso_camp/greet](../04_Dialogue_Database/recruit_orso_camp.md#node-greet) — 조건부 대사
+
+**`orso_told_mother`** (단계 mother)
+
+- 대화 [bond_orso_3](../04_Dialogue_Database/bond_orso_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_orso_3](../04_Dialogue_Database/bond_orso_3.md) — 캠프 대화 조건
 
 **`orso_given_to_house`** (단계 given)
 
@@ -264,32 +273,39 @@ flowchart TD
 - 퀘스트 [미뤄진 헌납](../05_Quest_Database/sq_deferred_tithe.md) — 퀘스트 단계 orso (완료)
 - 에필로그 `orso/orso_1` — 에필로그 장면
 - 에필로그 `orso/orso_2` — 에필로그 장면
+- 에필로그 `love_orso` — 에필로그 묶음 love_orso(꺼져 있어야 함)
 
 **`orso_confessed`** (단계 confessed)
 
-- 대화 [camp_orso_act2/greet](../04_Dialogue_Database/camp_orso_act2.md#node-greet) 선택지 1 — 선택지 조건
+- 대화 [bond_orso_3](../04_Dialogue_Database/bond_orso_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_orso_3](../04_Dialogue_Database/bond_orso_3.md) — 캠프 대화 조건
+- 대화 [camp_orso_act2/greet](../04_Dialogue_Database/camp_orso_act2.md#node-greet) 선택지 2 — 선택지 조건
 - 대화 [orso_toll](../04_Dialogue_Database/orso_toll.md) — 시작 노드 갈림(settled)
 - 에필로그 `orso/orso_5` — 에필로그 장면
 - 동료끼리의 말 `banter_silver_bell` — 동료끼리의 말
 
 **`orso_lied`** (단계 lied)
 
-- 대화 [camp_orso_act2/greet](../04_Dialogue_Database/camp_orso_act2.md#node-greet) 선택지 2 — 선택지 조건
+- 대화 [bond_orso_3](../04_Dialogue_Database/bond_orso_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_orso_3](../04_Dialogue_Database/bond_orso_3.md) — 캠프 대화 조건
+- 대화 [camp_orso_act2/greet](../04_Dialogue_Database/camp_orso_act2.md#node-greet) 선택지 3 — 선택지 조건
 - 대화 [orso_toll](../04_Dialogue_Database/orso_toll.md) — 시작 노드 갈림(settled)
 
 **`orso_paid_off`** (단계 paid)
 
-- 대화 [camp_orso_act2/greet](../04_Dialogue_Database/camp_orso_act2.md#node-greet) 선택지 3 — 선택지 조건
+- 대화 [bond_orso_3](../04_Dialogue_Database/bond_orso_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_orso_3](../04_Dialogue_Database/bond_orso_3.md) — 캠프 대화 조건
+- 대화 [camp_orso_act2/greet](../04_Dialogue_Database/camp_orso_act2.md#node-greet) 선택지 4 — 선택지 조건
 - 대화 [orso_toll](../04_Dialogue_Database/orso_toll.md) — 시작 노드 갈림(settled)
 
 **`orso_took_ring`** (단계 ring)
 
-- 대화 [camp_orso_act3/greet](../04_Dialogue_Database/camp_orso_act3.md#node-greet) 선택지 2 — 선택지 조건
+- 대화 [camp_orso_act3/greet](../04_Dialogue_Database/camp_orso_act3.md#node-greet) 선택지 3 — 선택지 조건
 - 에필로그 `orso/orso_4` — 에필로그 장면
 
 **`orso_sang_for_mother`** (단계 sang)
 
-- 대화 [camp_orso_act3/greet](../04_Dialogue_Database/camp_orso_act3.md#node-greet) 선택지 1 — 선택지 조건
+- 대화 [camp_orso_act3/greet](../04_Dialogue_Database/camp_orso_act3.md#node-greet) 선택지 2 — 선택지 조건
 - 에필로그 `orso/orso_3` — 에필로그 장면
 
 **`orso_recruited`** (단계 end_unvisited)

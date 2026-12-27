@@ -20,7 +20,15 @@ def triggers(c, i):
                 o = dict(type=k, map=e.get('map'), zone=e.get('zone'), npc=e.get('npc') or e.get('who'), examine=e.get('examine'), faction=e.get('faction'), requires=e.get('requires', []),
                          priority=e.get('priority'), once=e.get('once', True) if k == 'on_enter' else (True if k == 'on_flags' else None), src=s.ref(k, j) if isinstance(d[k], list) else s.ref(k))
                 out.append({a: b for a, b in o.items() if b is not None})
-    if i == 'law_confront':
+    for m, md_ in c.db.map.items():
+        for sp in md_.get('figures', []):
+            if sp.get('dialogue') == i:
+                out.append(dict(type='object', map=m, what='그 자리의 사람에게 말 걸기(칸 %d,%d)' % tuple(sp['cell'][:2]), requires=sp.get('when', []), src=find_line(c.db.msrc[m], sp['id'])))
+    if i.startswith('favor_'):
+        out.append(dict(type='code', what='호감도가 바닥나거나 돌아설 때', requires=[], src='scripts/rules/favor.gd'))
+    if any(g['after'] == i for g in R.GATE_DAYS):
+        out.append(dict(type='code', what='「문을 닫은 날」을 마친 뒤', requires=['gate_day_done'], src='data/content/gate_days.json'))
+    if i in ('law_confront', 'law_body'):
         out.append(dict(type='code', what='범죄가 들켜 추궁받을 때', requires=[], src='scripts/rules/law.gd'))
     if i.startswith('pick_'):
         out.append(dict(type='code', what='소매치기가 들켰을 때(품 표의 temper)', requires=[], src='scripts/rules/pickpocket.gd'))

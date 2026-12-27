@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [점등인 카일렌 모르](../03_NPC_Database/lamplighter.md)에게 말 걸기(칸 133,64) | 조건 없음(항상) | `data/maps/calledan.json:1466` |
-| 구역 진입: [왕도 칼레단](../02_World_and_Maps/calledan.md) 구역 「lamp_front」(`lamp_front`) · 필요한 인물 `lamplighter` · 조건이 맞는 동안 되풀이 | 꺼짐(`gate_open`) | `data/dialogues/gnomon_gate.json:194` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [점등인 카일렌 모르](../03_NPC_Database/lamplighter.md)에게 말 걸기(칸 133,64) | 조건 없음(항상) | `data/maps/calledan.json:3531` |
+| 구역 진입: [왕도 칼레단](../02_World_and_Maps/calledan.md) 구역 「lamp_front」(`lamp_front`) · 필요한 인물 `lamplighter` · 조건이 맞는 동안 되풀이 | 꺼짐(`gate_open`) | `data/dialogues/gnomon_gate.json:196` |
 
 ## 시작 노드
 
@@ -97,7 +97,7 @@ flowchart TD
 
 `data/dialogues/gnomon_gate.json:21` · 화자 점등인 카일렌 모르
 
-> 정문 앞 가장 큰 등 아래에 점등인이 서 있습니다. 그 곁에는 오드릭 바르탄과 저녁의 집 수사 둘, 그리고 사슬에 묶인 바르탄 사람 열 명이 있습니다. 땅이 먹혀 가는 영주가 왕에게 마지막 헌납을 하러 온 것입니다. 「기다렸습니다, 반쪽 해의 손님들. 이 문은 해 질 녘에만 열립니다. 그런데 해가 지지를 않는군요.」
+> 정문 앞 가장 큰 등 아래에 점등인이 서 있습니다. 그 곁에는 오드릭 바르탄과 저녁의 집 수사 둘, 그리고 사슬에 묶인 바르탄 사람 열 명이 있습니다. 오드릭의 장화에 바르탄의 붉은 흙이 묻어 있습니다. 「기다렸습니다, 반쪽 해의 손님들. 이 문은 해 질 녘에만 열립니다. 그런데 해가 지지를 않는군요.」
 
 조건부 대사 — (`leonic_opened_land` 또는 `odric_freed_ten`)일 때 위 글 대신:
 
@@ -135,7 +135,7 @@ flowchart TD
 
 `data/dialogues/gnomon_gate.json:23` · 화자 점등인 카일렌 모르
 
-> 오드릭 바르탄: 「[stern]셈도 할 줄 모르는 아이에게 이천 명을 맡기라는 말인가.[/stern]」 그 말에 레오닉이 한 걸음 나섭니다. 레오닉: 「[stern]송구합니다만 아버지, 셈은 제가 더 잘합니다. [b]이천 명을 다 살리는[/b] 셈을요.[/stern]」 오드릭은 대꾸할 말을 찾습니다. 하지만 찾지 못한 모양입니다.
+> 오드릭 바르탄: 「[stern]셈도 할 줄 모르는 아이에게 이천 명을 맡기라는 말인가.[/stern]」 그 말에 레오닉이 한 걸음 나섭니다. 레오닉: 「[stern]송구합니다만 아버지, 셈은 제가 더 잘합니다. [b]이천 명을 다 살리는[/b] 셈을요.[/stern]」 오드릭은 대꾸할 말을 찾습니다.
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
@@ -175,7 +175,7 @@ flowchart TD
 
 ### node house_door
 
-`data/dialogues/gnomon_gate.json:94` · 화자 점등인 카일렌 모르 · **대화 끝**
+`data/dialogues/gnomon_gate.json:96` · 화자 점등인 카일렌 모르 · **대화 끝**
 
 > 수사들이 정문의 빗장을 풉니다. 점등인은 말리지 않고 지켜보다가 들고 있던 등불을 내립니다. 「…저녁의 집이 여신다면, 열린 것입니다. 올라가십시오. 꼭대기에서 왕께서 기다리십니다.」
 
@@ -183,7 +183,7 @@ flowchart TD
 
 ### node lamp_down
 
-`data/dialogues/gnomon_gate.json:111` · 화자 점등인 카일렌 모르 · **대화 끝**
+`data/dialogues/gnomon_gate.json:113` · 화자 점등인 카일렌 모르 · **대화 끝**
 
 > 점등인의 손에서 등이 흔들립니다. 「[sad]…해 질 녘마다. 예, 그랬지요. 궁의 등은 서른여덟, 아니요, 서른일곱 개였습니다. 마지막 해넘이 날 서른여섯 개를 켰는데— 하나를 못 켰습니다. 해가 지지 않아서요.[/sad]」 그는 15년 동안 들고 있던 등을 바닥에 내려놓고, 옆으로 비켜섭니다.
 
@@ -191,13 +191,13 @@ flowchart TD
 
 ### node tunnel
 
-`data/dialogues/gnomon_gate.json:136` · 화자 점등인 카일렌 모르 · **대화 끝**
+`data/dialogues/gnomon_gate.json:138` · 화자 점등인 카일렌 모르 · **대화 끝**
 
 > 당신은 그루샥이 그려 준 지도를 폅니다. 광장 남쪽 물 관리청의 지하에서 탑 아래까지 굵은 선이 이어져 있습니다. 버섯을 그려 놓은 옆에는 '이쪽, 먹지 마'라고 적혀 있습니다.
 
 ### node fight
 
-`data/dialogues/gnomon_gate.json:144` · 화자 점등인 카일렌 모르 · **대화 끝**
+`data/dialogues/gnomon_gate.json:146` · 화자 점등인 카일렌 모르 · **대화 끝**
 
 > 점등인이 등을 들어 올립니다. 그러자 광장의 그림자가 모두 당신들 쪽으로 눕습니다. 「말씀은 여기까지 듣겠습니다. 앞에 계신 분부터 켜 드리지요.」
 
@@ -205,40 +205,40 @@ flowchart TD
 
 ### node not_yet
 
-`data/dialogues/gnomon_gate.json:157` · 화자 점등인 카일렌 모르 · **대화 끝**
+`data/dialogues/gnomon_gate.json:159` · 화자 점등인 카일렌 모르 · **대화 끝**
 
 > 점등인이 등불을 조금 낮춥니다. 「다녀오십시오. 문은 여기 있습니다. 종도 하룻밤은 참아 주겠지요. …마지막 밤은 길게 보내시기를 권합니다. 짧게 보낸 분들이 제게 그 이야기를 많이 하셨습니다.」
 
 ### node lamps
 
-`data/dialogues/gnomon_gate.json:165` · 화자 점등인 카일렌 모르
+`data/dialogues/gnomon_gate.json:167` · 화자 점등인 카일렌 모르
 
 > 점등인의 눈이 당신을 따라 꺼진 등으로 옮겨 갑니다. 등을 들지 않은 손이 저도 모르게 심지를 돋우는 시늉을 합니다. 「[wary]…손대지 마십시오. 순서가 있습니다. 해가 지면, 서른부터. 해가 지면.[/wary]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (서른부터. 순서를 기억해 둔다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `172` |
+| 1 | (서른부터. 순서를 기억해 둔다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `174` |
 
 ### node settled
 
-`data/dialogues/gnomon_gate.json:181` · 화자 점등인 카일렌 모르 · **대화 끝**
+`data/dialogues/gnomon_gate.json:183` · 화자 점등인 카일렌 모르 · **대화 끝**
 
 > 점등인은 옆으로 비켜선 채 꺼진 등들을 바라보고 있습니다. 「…문은 열려 있습니다.」
 
 ### node price
 
-`data/dialogues/gnomon_gate.json:189` · 화자 점등인 카일렌 모르
+`data/dialogues/gnomon_gate.json:191` · 화자 점등인 카일렌 모르
 
 > 점등인은 인사도 없이 값부터 말합니다. 「하룻밤입니다. 아껴 두신 쉼을 제게 주십시오. 짧은 쉼은 지금 전부, 다음 긴 밤은 반만. 그러면 싸우지 않고 문을 열어 드립니다. 위에서 후회하시겠지만, 그건 문값에 들어 있지 않습니다.」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (하룻밤을 내준다) 어차피 잠도 안 올 거예요. | — | → [night_paid](#node-night_paid) | 구현 완료 — 엔진 실행 | `189` |
-| 2 | 잠은 못 줘요. 위에서 쓸 거라서요. | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `189` |
+| 1 | (하룻밤을 내준다) 어차피 잠도 안 올 거예요. | — | → [night_paid](#node-night_paid) | 구현 완료 — 엔진 실행 | `191` |
+| 2 | 잠은 못 줘요. 위에서 쓸 거라서요. | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `191` |
 
 ### node night_paid
 
-`data/dialogues/gnomon_gate.json:190` · 화자 점등인 카일렌 모르 · **대화 끝**
+`data/dialogues/gnomon_gate.json:192` · 화자 점등인 카일렌 모르 · **대화 끝**
 
 > 갑자기 하품이 나옵니다. 당신만이 아니라 일행 모두가 한꺼번에 하품을 합니다. 점등인의 등불이 그만큼 밝아집니다. 「[tired]…열다섯 해 만에 졸리는군요. 올라가십시오. 눈은 감지 마시고요.[/tired]」
 
@@ -246,17 +246,17 @@ flowchart TD
 
 ### node names
 
-`data/dialogues/gnomon_gate.json:191` · 화자 점등인 카일렌 모르
+`data/dialogues/gnomon_gate.json:193` · 화자 점등인 카일렌 모르
 
 > 오드릭이 종이를 꺼냅니다. 앞면에는 헌납이, 뒷면에는 이름 열 개가 적혀 있습니다. 그는 레오닉에게 뒷면이 보이게 내밉니다. 오드릭 바르탄: 「[slow]이쪽이 앞이다.[/slow] 네 어머니 셈으로는.」 레오닉이 열 줄을 다 읽을 때까지 광장에서 입을 여는 사람이 없습니다.
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (묶인 사람들을 본다. 이제 이름을 안다) | — | → [opened](#node-opened) | 구현 완료 — 엔진 실행 | `191` |
+| 1 | (묶인 사람들을 본다. 이제 이름을 안다) | — | → [opened](#node-opened) | 구현 완료 — 엔진 실행 | `193` |
 
 ### node names_alone
 
-`data/dialogues/gnomon_gate.json:192` · 화자 점등인 카일렌 모르
+`data/dialogues/gnomon_gate.json:194` · 화자 점등인 카일렌 모르
 
 > 수사들이 사슬을 당기자 오드릭이 그 앞을 막아섭니다. 오드릭 바르탄: 「[stern]읽어 줄까.[/stern]」 그는 열 사람의 이름을 소리 내어 읽으면서, 이름 하나마다 고리 하나를 풉니다. 말리려고 손을 뻗던 수사도 다음 이름이 들리자 손을 거둡니다. 오드릭 바르탄: 「[tired]…셈이 끝났다. [drop]영이다.[/drop][/tired]」
 
@@ -264,7 +264,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (빈 사슬을 넘어 점등인 앞에 선다) | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `192` |
+| 1 | (빈 사슬을 넘어 점등인 앞에 선다) | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `194` |
 
 ## 끝나는 길
 
@@ -284,9 +284,9 @@ flowchart TD
 | 켜지는 깃발·태그 | 그 뒤 영향받는 콘텐츠 |
 |---|---|
 | [`leonic_opened_land`](../10_World_State_and_Flags/flags_klmn.md#leonic_opened_land) | 대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md) — 시작 노드 갈림(greet)<br>대화 [calledan_odric/greet](../04_Dialogue_Database/calledan_odric.md#node-greet) — 조건부 대사<br>대화 [calledan_odric/greet](../04_Dialogue_Database/calledan_odric.md#node-greet) 선택지 2 — 선택지 조건<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_0` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_1` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_2` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_3` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_4` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_5` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_6` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_7` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)<br>퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 lord (완료)<br>에필로그 `leonic/leonic_3` — 에필로그 장면<br>에필로그 `leonic/leonic_4` — 에필로그 장면 |
-| [`gate_open`](../10_World_State_and_Flags/flags_ghij.md#gate_open) | [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [늘어진 그림자](../03_NPC_Database/_groups.md#calledangate_shade_0)(`gate_shade_0`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [늘어진 그림자](../03_NPC_Database/_groups.md#calledangate_shade_0)(`gate_shade_1`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [늘어진 그림자](../03_NPC_Database/_groups.md#calledangate_shade_0)(`gate_shade_2`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [늘어진 그림자](../03_NPC_Database/_groups.md#calledangate_shade_0)(`gate_shade_3`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 맵 이동 → 해시계탑 — 맵 이동 칸 조건<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 화면 `mood13` — 빛과 색이 바뀜<br>컷신 `calledan_gate`([왕도 칼레단](../02_World_and_Maps/calledan.md)) — 컷신 조건(꺼져 있어야 함) |
+| [`gate_open`](../10_World_State_and_Flags/flags_ghij.md#gate_open) | [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [긴 그림자](../03_NPC_Database/calledan__gate_shade_0.md)(`gate_shade_0`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [긴 그림자](../03_NPC_Database/calledan__gate_shade_0.md)(`gate_shade_1`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [긴 그림자](../03_NPC_Database/calledan__gate_shade_2.md)(`gate_shade_2`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [긴 그림자](../03_NPC_Database/calledan__gate_shade_2.md)(`gate_shade_3`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 맵 이동 → 해시계탑 — 맵 이동 칸 조건<br>[왕도 칼레단](../02_World_and_Maps/calledan.md) 화면 `mood20` — 빛과 색이 바뀜<br>컷신 `calledan_gate`([왕도 칼레단](../02_World_and_Maps/calledan.md)) — 컷신 조건(꺼져 있어야 함) |
 | [`leonic_kept_tithe`](../10_World_State_and_Flags/flags_klmn.md#leonic_kept_tithe) | 퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 son (완료)<br>에필로그 `leonic/leonic_5` — 에필로그 장면<br>에필로그 `leonic/leonic_6` — 에필로그 장면 |
-| [`leonic_lamp_out`](../10_World_State_and_Flags/flags_klmn.md#leonic_lamp_out) | 대화 [lamplighter_bells/leonic](../04_Dialogue_Database/lamplighter_bells.md#node-leonic) — 조건부 대사<br>퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 lamp_out (완료)<br>에필로그 `leonic/leonic_1` — 에필로그 장면<br>에필로그 `leonic/leonic_2` — 에필로그 장면 |
+| [`leonic_lamp_out`](../10_World_State_and_Flags/flags_klmn.md#leonic_lamp_out) | 대화 [lamplighter_bells/leonic](../04_Dialogue_Database/lamplighter_bells.md#node-leonic) — 조건부 대사<br>퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 lamp_out (완료)<br>에필로그 `leonic/leonic_1` — 에필로그 장면<br>에필로그 `leonic/leonic_2` — 에필로그 장면<br>에필로그 `love_leonic` — 에필로그 묶음 love_leonic(꺼져 있어야 함) |
 | [`lamplighter_yielded`](../10_World_State_and_Flags/flags_klmn.md#lamplighter_yielded) | 퀘스트 [해시계탑](../05_Quest_Database/mq_gnomon.md) — 퀘스트 단계 lamp |
 | [`gate_night_paid`](../10_World_State_and_Flags/flags_ghij.md#gate_night_paid) | ⚠ 쓰는 곳 없음 |
 | [`odric_freed_ten`](../10_World_State_and_Flags/flags_opqr.md#odric_freed_ten) | 대화 [calledan_odric/greet](../04_Dialogue_Database/calledan_odric.md#node-greet) — 조건부 대사<br>사건 장부 `d_odric_freed_ten` — 사건 장부 |

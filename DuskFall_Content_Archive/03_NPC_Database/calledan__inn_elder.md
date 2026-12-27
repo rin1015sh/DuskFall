@@ -18,15 +18,15 @@
 
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 
-- 목적(디자인): 반전 3 — "막기만 하면 된다"는 믿음이 흔들린다. 해가 그냥 지면 깨어나는 이 절반이 죽는다. 그는 틀리지 않았다 — 플레이어는 이미 [2-14] 올루네·[2-09] 오스렐의 계산·[2-13] 관문 마을에서 같은 답을 봤을 수 있다(그러면 이 순간은 '거짓말인가'가 아니라 '그렇다면 다른 길은 없나'가 된다. 다른 길 = 올루네의 손을 이은 브루나 — E5). 그래서 말로 겨룰 가치가 있다. 그동안 쌓은 모든 것(정원에서 들은 것, 쉼터에서 깨운 것, 리네, 이렌의 질문, 테반의 말, 시간을 산 것)이 설득 선택지로 돌아온다. `docs/story/03_act3.md:217`
-- · 쉼터에서 깨어난 사람들 · `house_kept_freed` · 16 · `docs/story/03_act3.md:226`
-- · `house_kept_freed` + (E1·E1b·E5) · 저녁의 집 쉼터에서 깨어난 이들은 대부분 그해 겨울을 넘기지 못했다. 그들은 그 겨울을 자기 손으로 살았다. 세레이 담은 그들의 장례를 모두 직접 치렀다. 종을 쳐서. · Most of those who woke in the House's sanctuary did not survive that winter. They lived that winter with their own hands. Serei Dahm held every one of their funerals herself. Ringing the bell. · `docs/story/03_act3.md:331`
+- 목적(디자인): 반전 3 — "막기만 하면 된다"는 믿음이 흔들린다. 해가 그냥 지면 깨어나는 이 절반이 죽는다. 그는 틀리지 않았다 — 플레이어는 이미 [2-14] 올루네·[2-09] 오스렐의 계산·[2-13] 관문 마을에서 같은 답을 봤을 수 있다(그러면 이 순간은 '거짓말인가'가 아니라 '그렇다면 다른 길은 없나'가 된다. 다른 길 = 올루네의 손을 이은 브루나 — E5). 그래서 말로 겨룰 가치가 있다. 그동안 쌓은 모든 것(정원에서 들은 것, 쉼터에서 깨운 것, 리네, 이렌의 질문, 테반의 말, 시간을 산 것)이 설득 선택지로 돌아온다. `docs/story/03_act3.md:218`
+- · 쉼터에서 깨어난 사람들 · `house_kept_freed` · 16 · `docs/story/03_act3.md:227`
+- · `house_kept_freed` + (E1·E1b·E5) · 저녁의 집 쉼터에서 깨어난 이들은 대부분 그해 겨울을 넘기지 못했다. 그들은 그 겨울을 자기 손으로 살았다. 세레이 담은 그들의 장례를 모두 직접 치렀다. 종을 쳐서. · Most of those who woke in the House's sanctuary did not survive that winter. They lived that winter with their own hands. Serei Dahm held every one of their funerals herself. Ringing the bell. · `docs/story/03_act3.md:332`
 
 **놓인 자리와 등장 조건**
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `inn_common`) > 여관 '느린 해' | 19,113 | `inn_elder` | 중립 | `house_kept_freed` | [calledan_awakened](../04_Dialogue_Database/calledan_awakened.md) | `data/maps/calledan.json:504` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `inn_common`) > 여관 '느린 해' | 19,113 | `inn_elder` | 중립 | `house_kept_freed` | [calledan_awakened](../04_Dialogue_Database/calledan_awakened.md) | `data/maps/calledan.json:794` |
 
 겉모습: 인형 설정 `{"hair": "#d8d4c8", "skin": "#d0a888", "tunic": "#7a7468", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

@@ -95,8 +95,8 @@ flowchart TD
 
 **대화 태그 `sw_fall_seen`**
 
-- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 북쪽의 불빛 `far_fall` (살펴보기 성공) · `data/maps/amber_fields.json:2352`
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 떨어지는 불빛 `falling_light` (살펴보기 성공) · `data/maps/starwreck.json:198`
+- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 북쪽의 불빛 `far_fall` (살펴보기 성공) · `data/maps/amber_fields.json:3466`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 떨어지는 불빛 `falling_light` (살펴보기 성공) · `data/maps/starwreck.json:204`
 
 ## 단계와 풀이 길
 
@@ -119,7 +119,7 @@ flowchart TD
 
 조건: 대화 태그 `sw_log_read`
 
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 항해 일지 `ship_log` (살펴보기 성공) → [`sw_log_read`](../10_World_State_and_Flags/flags_stuv.md#sw_log_read) · `data/maps/starwreck.json:790`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 항해 일지 `ship_log` (살펴보기 성공) → [`sw_log_read`](../10_World_State_and_Flags/flags_stuv.md#sw_log_read) · `data/maps/starwreck.json:796`
 
 ### order
 
@@ -129,7 +129,7 @@ flowchart TD
 
 조건: 대화 태그 `sw_order_known`
 
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 복도의 당직 수칙 `crew_rules` (살펴보기 성공) → [`sw_order_known`](../10_World_State_and_Flags/flags_stuv.md#sw_order_known) · `data/maps/starwreck.json:811`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 복도의 당직 수칙 `crew_rules` (살펴보기 성공) → [`sw_order_known`](../10_World_State_and_Flags/flags_stuv.md#sw_order_known) · `data/maps/starwreck.json:817`
 
 ### math
 
@@ -139,7 +139,7 @@ flowchart TD
 
 조건: 대화 태그 `sw_loop_math`
 
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 별판의 셈 `star_math` (살펴보기 성공) → [`sw_loop_math`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_math) · `data/maps/starwreck.json:832`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 별판의 셈 `star_math` (살펴보기 성공) → [`sw_loop_math`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_math) · `data/maps/starwreck.json:838`
 
 ### aboard
 
@@ -162,12 +162,12 @@ flowchart TD
 
 조건: (깃발 `sw_loop_broken` 그리고 아님 깃발 `sw_heart_broken`)
 
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `starheart` (물체 부숨) → [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) · `data/maps/starwreck.json:576`
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_table` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 1.0/4.0번째)) → [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) · `data/maps/starwreck.json:715`
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_heart` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 4.0/4.0번째)) → [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) · `data/maps/starwreck.json:732`
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `loop_cut` (조건 `sw_loop_math` 그리고 꺼짐(`sw_loop_broken`); 장치 작동) → [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) · `data/maps/starwreck.json:758`
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_bell` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 2.0/4.0번째)) → [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) · `data/maps/starwreck.json:878`
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_sail` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 3.0/4.0번째)) → [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) · `data/maps/starwreck.json:895`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `starheart` (물체 부숨) → [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) · `data/maps/starwreck.json:582`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_table` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 1.0/4.0번째)) → [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) · `data/maps/starwreck.json:721`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_heart` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 4.0/4.0번째)) → [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) · `data/maps/starwreck.json:738`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `loop_cut` (조건 `sw_loop_math` 그리고 꺼짐(`sw_loop_broken`); 장치 작동) → [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) · `data/maps/starwreck.json:764`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_bell` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 2.0/4.0번째)) → [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) · `data/maps/starwreck.json:884`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_sail` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 3.0/4.0번째)) → [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) · `data/maps/starwreck.json:901`
 - 시뮬레이션에서 켜짐: side, side_fight
 - `sw_heart_broken`이(가) 꺼져 있어야 한다
 
@@ -179,7 +179,7 @@ flowchart TD
 
 조건: 깃발 `sw_heart_broken`
 
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `starheart` (물체 부숨) → [`sw_heart_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_heart_broken) · `data/maps/starwreck.json:576`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `starheart` (물체 부숨) → [`sw_heart_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_heart_broken) · `data/maps/starwreck.json:582`
 
 ## 닫히는 조건
 

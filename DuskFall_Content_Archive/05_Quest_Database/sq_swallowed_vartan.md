@@ -103,7 +103,7 @@ flowchart TD
 
 조건: 깃발 `vs_lamp_carried`
 
-- 대화 [vartan_steward/lamp](../04_Dialogue_Database/vartan_steward.md#node-lamp) 「(등을 받아 든다)」 (조건 [동행: leonic]) → [`vs_lamp_carried`](../10_World_State_and_Flags/flags_stuv.md#vs_lamp_carried) · `data/dialogues/vartan_steward.json:333`
+- 대화 [vartan_steward/lamp](../04_Dialogue_Database/vartan_steward.md#node-lamp) 「(등을 받아 든다)」 (조건 [동행: leonic]) → [`vs_lamp_carried`](../10_World_State_and_Flags/flags_stuv.md#vs_lamp_carried) · `data/dialogues/vartan_steward.json:341`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +900(맵별 배율 적용)
 
 ### hall
@@ -114,8 +114,8 @@ flowchart TD
 
 조건: (구역 정리 `manor` 그리고 아님 깃발 `vs_lamp_carried`)
 
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md) 구역 바르탄 장원 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:manor` · `data/maps/vartan_march.json:1178`
-- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 구역 등을 켜 둔 장원 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:manor` · `data/maps/vartan_swallowed.json:1`
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md) 구역 바르탄 장원 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:manor` · `data/maps/vartan_march.json:1504`
+- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 구역 등을 켜 둔 장원 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:manor` · `data/maps/vartan_swallowed.json:925`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 구역 정리 경험치
 - `vs_lamp_carried`이(가) 꺼져 있어야 한다
 
@@ -127,8 +127,8 @@ flowchart TD
 
 조건: 깃발 `vartan_mother_letter`
 
-- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 살펴보기 부치지 않은 편지 `vs_mother_letter` (살펴보기 성공) → [`vartan_mother_letter`](../10_World_State_and_Flags/flags_stuv.md#vartan_mother_letter) · `data/maps/vartan_swallowed.json:1`
-- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 살펴보기 부치지 않은 편지 `vs_mother_letter` (살펴보기 실패) → [`vartan_mother_letter`](../10_World_State_and_Flags/flags_stuv.md#vartan_mother_letter) · `data/maps/vartan_swallowed.json:1`
+- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 살펴보기 부치지 않은 편지 `vs_mother_letter` (살펴보기 성공) → [`vartan_mother_letter`](../10_World_State_and_Flags/flags_stuv.md#vartan_mother_letter) · `data/maps/vartan_swallowed.json:1470`
+- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 살펴보기 부치지 않은 편지 `vs_mother_letter` (살펴보기 실패) → [`vartan_mother_letter`](../10_World_State_and_Flags/flags_stuv.md#vartan_mother_letter) · `data/maps/vartan_swallowed.json:1470`
 
 ### page
 
@@ -138,12 +138,12 @@ flowchart TD
 
 조건: 깃발 `vartan_last_page`
 
-- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 살펴보기 마지막 장 `vs_page_given` (조건 `act1_refugees_given`; 살펴보기 성공) → [`vartan_last_page`](../10_World_State_and_Flags/flags_stuv.md#vartan_last_page) · `data/maps/vartan_swallowed.json:1`
-- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 살펴보기 마지막 장 `vs_page_given` (조건 `act1_refugees_given`; 살펴보기 실패) → [`vartan_last_page`](../10_World_State_and_Flags/flags_stuv.md#vartan_last_page) · `data/maps/vartan_swallowed.json:1`
-- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 살펴보기 마지막 장 `vs_page_home` (조건 `act1_odric_blackmailed` 그리고 꺼짐(`act1_refugees_given`); 살펴보기 성공) → [`vartan_last_page`](../10_World_State_and_Flags/flags_stuv.md#vartan_last_page) · `data/maps/vartan_swallowed.json:1`
-- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 살펴보기 마지막 장 `vs_page_home` (조건 `act1_odric_blackmailed` 그리고 꺼짐(`act1_refugees_given`); 살펴보기 실패) → [`vartan_last_page`](../10_World_State_and_Flags/flags_stuv.md#vartan_last_page) · `data/maps/vartan_swallowed.json:1`
-- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 살펴보기 마지막 장 `vs_page_saved` (조건 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`act1_refugees_given`); 살펴보기 성공) → [`vartan_last_page`](../10_World_State_and_Flags/flags_stuv.md#vartan_last_page) · `data/maps/vartan_swallowed.json:1`
-- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 살펴보기 마지막 장 `vs_page_saved` (조건 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`act1_refugees_given`); 살펴보기 실패) → [`vartan_last_page`](../10_World_State_and_Flags/flags_stuv.md#vartan_last_page) · `data/maps/vartan_swallowed.json:1`
+- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 살펴보기 마지막 장 `vs_page_given` (조건 `act1_refugees_given`; 살펴보기 성공) → [`vartan_last_page`](../10_World_State_and_Flags/flags_stuv.md#vartan_last_page) · `data/maps/vartan_swallowed.json:1732`
+- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 살펴보기 마지막 장 `vs_page_given` (조건 `act1_refugees_given`; 살펴보기 실패) → [`vartan_last_page`](../10_World_State_and_Flags/flags_stuv.md#vartan_last_page) · `data/maps/vartan_swallowed.json:1732`
+- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 살펴보기 마지막 장 `vs_page_home` (조건 `act1_odric_blackmailed` 그리고 꺼짐(`act1_refugees_given`); 살펴보기 성공) → [`vartan_last_page`](../10_World_State_and_Flags/flags_stuv.md#vartan_last_page) · `data/maps/vartan_swallowed.json:1755`
+- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 살펴보기 마지막 장 `vs_page_home` (조건 `act1_odric_blackmailed` 그리고 꺼짐(`act1_refugees_given`); 살펴보기 실패) → [`vartan_last_page`](../10_World_State_and_Flags/flags_stuv.md#vartan_last_page) · `data/maps/vartan_swallowed.json:1755`
+- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 살펴보기 마지막 장 `vs_page_saved` (조건 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`act1_refugees_given`); 살펴보기 성공) → [`vartan_last_page`](../10_World_State_and_Flags/flags_stuv.md#vartan_last_page) · `data/maps/vartan_swallowed.json:1778`
+- [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 살펴보기 마지막 장 `vs_page_saved` (조건 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`act1_refugees_given`); 살펴보기 실패) → [`vartan_last_page`](../10_World_State_and_Flags/flags_stuv.md#vartan_last_page) · `data/maps/vartan_swallowed.json:1778`
 
 ### returned — 완료
 

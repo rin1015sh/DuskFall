@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)에게 말 걸기(칸 64,112) | 꺼짐(`bruna_at_march`) | `data/maps/ashbrook_vale.json:102` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)에게 말 걸기(칸 64,112) | 꺼짐(`bruna_at_march`) | `data/maps/ashbrook_vale.json:744` |
 
 ## 시작 노드
 
@@ -153,7 +153,7 @@ flowchart TD
 
 자동 판정(숨은 굴림) 통찰 DC 13 성공 → 태그 [`bruna_hides_mark`](../10_World_State_and_Flags/flags_abc.md#bruna_hides_mark), 덧붙는 글:
 
-> 산 사람한테 생긴 건 못 봤다고 말하면서, 브루나는 제 손목부터 가렸습니다. 거기에 보이고 싶지 않은 것이 있는 모양입니다.
+> 산 사람한테 생긴 건 못 봤다고 말하면서, 브루나는 제 손목부터 가렸습니다.
 
 도착 효과: 깃발 켬: [`knows_dusk_handprint`](../10_World_State_and_Flags/flags_klmn.md#knows_dusk_handprint)
 

@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [하루를 사는 노인](../03_NPC_Database/lent_market__folk_1.md)에게 말 걸기(칸 22,35) | (`lm_market_freed` 또는 꺼짐(`lm_uprising`)) | `data/maps/lent_market.json:120` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [하루를 사는 노인](../03_NPC_Database/lent_market__folk_1.md)에게 말 걸기(칸 22,35) | (`lm_market_freed` 또는 꺼짐(`lm_uprising`)) | `data/maps/lent_market.json:366` |
 
 ## 시작 노드
 

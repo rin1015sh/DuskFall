@@ -3,7 +3,7 @@
 | 항목 | 내용 |
 |---|---|
 | 화자 | 원장 세레이 담 / Abbess Serei Dahm |
-| 인물 | [원장 세레이 담](../03_NPC_Database/serei.md) |
+| 인물 | [원장 세레이](../03_NPC_Database/serei.md) |
 | 상태 | **구현 완료** |
 | 맵 | [올루네 사원](../02_World_and_Maps/olune_sanctum.md) |
 | 태도 | friendly |
@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [올루네 사원](../02_World_and_Maps/olune_sanctum.md)의 [원장 세레이 담](../03_NPC_Database/serei.md)에게 말 걸기(칸 43,28) | `serei_met_bruna` 그리고 꺼짐(`dead_serei`) | `data/maps/olune_sanctum.json:876` |
+| [올루네 사원](../02_World_and_Maps/olune_sanctum.md)의 [원장 세레이](../03_NPC_Database/serei.md)에게 말 걸기(칸 43,28) | `serei_met_bruna` 그리고 꺼짐(`dead_serei`) | `data/maps/olune_sanctum.json:821` |
 
 ## 시작 노드
 
@@ -68,51 +68,51 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | [브루나] 원장님도 들었죠, 그 목소리. | [동행: bruna] | → [bruna](#node-bruna) | 구현 완료 — 엔진 실행 | `40` |
-| 2 | 문고리는 잡고 왜 안 들어가요? | — | → [door](#node-door) | 구현 완료 — 엔진 실행 | `50` |
-| 3 | 먼저 들어갈게요. 비켜 주세요. | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `57` |
+| 2 | 문고리는 잡고 왜 안 들어가요? | — | → [door](#node-door) | 구현 완료 — 엔진 실행 | `51` |
+| 3 | 먼저 들어갈게요. 비켜 주세요. | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `58` |
 
 ### node bruna
 
-`data/dialogues/serei_olune.json:66` · 화자 원장 세레이 담
+`data/dialogues/serei_olune.json:67` · 화자 원장 세레이 담
 
 > 「[smile]들었지요, [fade]형제…[/fade][/smile]」 원장은 늘 부르던 호칭을 끝맺지 못합니다. 문고리를 쥐지 않은 손으로 브루나의 소매를 잡으면서도, 눈은 문에서 떼지 않습니다. 「[sad]나도 들었어, 브루나. [whisper]다정했지?[/whisper] 우리 여신님은 15년 동안 한마디도 안 하셨는데.[/sad]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 그럼 왜 안 들어가요? | — | → [door](#node-door) | 구현 완료 — 엔진 실행 | `73` |
-| 2 | (브루나가 소매를 뺀다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `80` |
+| 1 | 그럼 왜 안 들어가요? | — | → [door](#node-door) | 구현 완료 — 엔진 실행 | `74` |
+| 2 | (브루나가 소매를 뺀다) | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `81` |
 
 ### node door
 
-`data/dialogues/serei_olune.json:89` · 화자 원장 세레이 담
+`data/dialogues/serei_olune.json:90` · 화자 원장 세레이 담
 
 > 원장이 쥔 문고리에 땀자국이 나 있습니다. 「대답하실까 봐요. 안 하실까 봐 무섭던 때는 지났어요. [tremble]지금은 대답하실까 봐 무서워요.[/tremble] 그러면 제가 그분들을 왜 세워 뒀는지, 말씀드려야 하잖아요?」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 그건 직접 말해요. 먼저 들어갈게요. | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `96` |
+| 1 | 그건 직접 말해요. 먼저 들어갈게요. | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `97` |
 
 ### node leave
 
-`data/dialogues/serei_olune.json:105` · 화자 원장 세레이 담 · **대화 끝**
+`data/dialogues/serei_olune.json:107` · 화자 원장 세레이 담 · **대화 끝**
 
 > 원장이 문에서 비켜섭니다. 어쩐지 조금 마음을 놓은 것처럼 보입니다. 「그러세요. …안부 좀 전해 주시겠어요? 종 닦던 세레이라고 하면 아실 거예요.」
 
 ### node after_rest
 
-`data/dialogues/serei_olune.json:113` · 화자 원장 세레이 담 · **대화 끝**
+`data/dialogues/serei_olune.json:115` · 화자 원장 세레이 담 · **대화 끝**
 
 > 원장의 손이 이제 문고리에서 떨어져 있습니다. 「방금 울렸죠. 한 번. 스무 해를 닦은 종인데, 저런 소리였나요? …가 봐야겠어요. 우리 분들이 깨어 계실 때 뵙고 싶어졌어요.」
 
 ### node after_mantle
 
-`data/dialogues/serei_olune.json:121` · 화자 원장 세레이 담 · **대화 끝**
+`data/dialogues/serei_olune.json:123` · 화자 원장 세레이 담 · **대화 끝**
 
 > 원장이 브루나의 손등 위에 제 손을 가만히 겹칩니다. 「[smile]따뜻하네, 브루나. 대답해 주는 쪽이 됐구나. …그 자리, 나는 못 앉았을 거야. [slow]나라면 한 분도 못 보냈을 테니까.[/slow][/smile]」
 
 ### node after_given
 
-`data/dialogues/serei_olune.json:129` · 화자 원장 세레이 담 · **대화 끝**
+`data/dialogues/serei_olune.json:131` · 화자 원장 세레이 담 · **대화 끝**
 
 > 원장이 눈을 감고 귀를 기울입니다. 그런데 가만히 모은 손이 떨리고 있습니다. 「[sad]들리세요? 이제 어디서나 들려요. 크고, 다정하고. …[tremble]그런데 왜 종소리가 듣고 싶을까요?[/tremble][/sad]」
 

@@ -84,8 +84,16 @@
 | 아이템 | 어디서 |
 |---|---|
 | [고블린 노리개](../07_Item_and_Equipment_Database/item_material.md#goblin_trinket) | 시체 — 고블린 전사 3명(총 ×3) |
-| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `cave_chest`(잠김 DC 15) ×25<br>시체 — 고블린 두목 `cave_guard`<br>시체 — 고블린 전사 `hill_archer_b` ×2 |
+| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `cave_chest`(잠김 DC 15) ×25<br>시체 — 고블린 두목 `cave_guard` ×9<br>시체 — 고블린 전사 2명(총 ×12) |
+| [낡은 허리띠](../07_Item_and_Equipment_Database/item_misc.md#leather_belt) | 시체 — 고블린 두목 `cave_guard` |
+| [녹슨 못 한 줌](../07_Item_and_Equipment_Database/item_misc.md#rusty_nails) | 시체 — 고블린 전사 `hill_archer_b` |
 | [단궁](../07_Item_and_Equipment_Database/basic_weapons_armor.md#shortbow) | 시체 — 고블린 두목 `cave_guard`<br>시체 — 고블린 전사 4명(총 ×4) |
+| [단단한 치즈 조각](../07_Item_and_Equipment_Database/item_food.md#hard_cheese_wedge) | 시체 — 고블린 전사 `hill_archer_a` |
+| [라즈베리](../07_Item_and_Equipment_Database/item_food.md#raspberry) | 시체 — 고블린 전사 `mound_goblin` |
+| [번개 저항의 영약](../07_Item_and_Equipment_Database/item_potion.md#elixir_of_lightning_resistance) | 시체 — 고블린 두목 `cave_guard` |
+| [뼈 호루라기](../07_Item_and_Equipment_Database/item_material.md#bone_whistle) | 시체 — 고블린 전사 `path_goblin` |
 | [시미터](../07_Item_and_Equipment_Database/basic_weapons_armor.md#scimitar) | 시체 — 고블린 두목 `cave_guard`<br>시체 — 고블린 전사 4명(총 ×4) |
-| [짐승 송곳니](../07_Item_and_Equipment_Database/item_material.md#beast_fang) | 시체 — 고블린 전사 2명(총 ×2) |
+| [짐승 송곳니](../07_Item_and_Equipment_Database/item_material.md#beast_fang) | 시체 — 고블린 전사 `path_goblin` |
 | [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) | 물체·상자 `cave_chest`(잠김 DC 15) |
+| [향 몇 자루](../07_Item_and_Equipment_Database/item_misc.md#incense_stick) | 시체 — 고블린 전사 `path_goblin` |
+| [횃불 밑동](../07_Item_and_Equipment_Database/item_misc.md#torch_stub) | 시체 — 고블린 전사 `hill_archer_a` |

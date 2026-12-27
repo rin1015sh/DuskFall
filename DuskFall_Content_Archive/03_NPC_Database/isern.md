@@ -4,7 +4,7 @@
 |---|---|
 | 게임 화면 이름 | 이세른 몰라스 |
 | 영어 이름 | Isern Mollas |
-| 상태 | **구현 완료** |
+| 상태 | **부분 구현** |
 | 한 사람으로 묶은 근거 | 동료 이름 |
 | 소속(세력) | — |
 | 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [언덕길](../02_World_and_Maps/ember_road.md), [옛 천문관](../02_World_and_Maps/old_observatory.md) |
@@ -27,8 +27,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | — | 75,90 | `isern` | 동료 | 꺼짐(`isern_recruited`) 그리고 꺼짐(`isern_at_wagon`) | [recruit_isern](../04_Dialogue_Database/recruit_isern.md) | `data/maps/ashbrook_vale.json:81` |
-| [언덕길](../02_World_and_Maps/ember_road.md) | — | 58,28 | `isern` | 동료 | 꺼짐(`isern_recruited`) 그리고 꺼짐(`dead_isern`) | [recruit_isern_wagon](../04_Dialogue_Database/recruit_isern_wagon.md) | `data/maps/ember_road.json:89` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | — | 75,90 | `isern` | 동료 | 꺼짐(`isern_recruited`) 그리고 꺼짐(`isern_at_wagon`) | [recruit_isern](../04_Dialogue_Database/recruit_isern.md) | `data/maps/ashbrook_vale.json:695` |
+| [언덕길](../02_World_and_Maps/ember_road.md) | — | 58,28 | `isern` | 동료 | 꺼짐(`isern_recruited`) 그리고 꺼짐(`dead_isern`) | [recruit_isern_wagon](../04_Dialogue_Database/recruit_isern_wagon.md) | `data/maps/ember_road.json:579` |
 
 겉모습: 몬스터·클래스 기본 인형
 
@@ -79,7 +79,7 @@
 | [sorry](../04_Dialogue_Database/recruit_isern.md#node-sorry) | `lied` 1번 | 「그게 두 번째 단계예요.」 이세른이 펜을 도로 듭니다. | `talk` |
 | [whole](../04_Dialogue_Database/recruit_isern.md#node-whole) | `greet` 4번; `talk` 4번 | 이세른이 네 줄을 나란히 놓습니다. 「'해 기우는 쪽을 지켜라. 저녁이 오면 문을 닫고, 종이 울리면 열어라. 닫는 손은 안쪽에 남는다.'」 한참 동안 책을 덮지 않습니다. 「순찰 수칙인 줄 알았는데, 이건 [b]교대 순번[/b]이에요. 누군가는 남기로 하고 간 거예요.」 그러더니 짐을 챙깁니다. 생각보다 빠릅니다. 「좋아요, 잠깐만 동행할게요. 잠깐이라는 건, 정확히는, 다음 비문까지예요.」 | 끝 |
 | [whole_cold](../04_Dialogue_Database/recruit_isern.md#node-whole_cold) | `greet` 5번; `talk` 5번 | 이세른이 네 줄을 나란히 놓고 읽습니다. 「…고마워요. 이건 진심이에요.」 그러고는 책을 덮습니다. 「같이 가는 건 다른 이야기고요. 저는 틀린 말은 고칠 수 있는데, 거짓말은 어디서부터 고쳐야 하는지 모르겠어요. 언덕길에 불탄 마차가 있대요. 거기 기록이 있다고. [b]먼저 갈게요.[/b]」 | 끝 |
-| [leave](../04_Dialogue_Database/recruit_isern.md#node-leave) | `greet` 12번; `talk` 12번; `corrected_back` 2번; `offer` 2번; `lied` 2번 | 이세른은 대답하지 않습니다. 펜이 벌써 다음 줄로 넘어간 것을 보니, 당신이 있다는 것도 잊은 모양입니다. | 끝 |
+| [leave](../04_Dialogue_Database/recruit_isern.md#node-leave) | `greet` 12번; `talk` 12번; `corrected_back` 2번; `offer` 2번; `lied` 2번 | 이세른은 대답하지 않습니다. 펜은 벌써 다음 줄로 넘어갔습니다. | 끝 |
 
 ### 대화 recruit_isern_wagon
 
@@ -99,6 +99,60 @@
 | [join_cold](../04_Dialogue_Database/recruit_isern_wagon.md#node-join_cold) | `calc` 2번; `calc` 3번 | 이세른이 새 장을 폅니다. 맨 위에 당신 이름을 적고 그 아래를 비워 둡니다. 「빈칸으로 시작할게요. 오늘부터요.」 | 끝 |
 | [leave](../04_Dialogue_Database/recruit_isern_wagon.md#node-leave) | `greet` 3번; `stranger` 3번; `ask` 1번; `calc` 4번 | 「네.」 이세른은 벌써 다음 장을 넘기고 있습니다. | 끝 |
 
+### 대화 bond_isern_1
+
+전체 분기: [bond_isern_1](../04_Dialogue_Database/bond_isern_1.md) · 기획 메모: 동료와의 밤 1 — 눈치채기. 마음을 비치면 spark_. tools 없이 data에서 고친다.
+
+- 언제: 긴 휴식 · 필요한 인물 `isern` · 우선순위 8 — [favor: isern_20] 그리고 꺼짐(`bond_isern_1`)
+- 언제: 캠프·동행 중 동료에게 말 걸기 · 필요한 인물 `isern` · 우선순위 60 — [favor: isern_20] 그리고 꺼짐(`bond_isern_1`)
+- 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
+
+| 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
+|---|---|---|---|
+| [greet](../04_Dialogue_Database/bond_isern_1.md#node-greet) | 시작 | 이세른이 수첩에 막대를 긋고 있습니다. 「오늘 당신이 한숨을 쉰 횟수예요. 열한 번이에요. 어제보다 넷이 늘었어요. 원인을 알고 싶어요.」<br>— `isern_memory_restored`일 때: 이세른이 수첩에 막대를 긋고 있습니다. 「오늘 당신이 한숨 쉰 횟수야. 열한 번. 어제보다 넷이 늘었어. 원인을 알고 싶어.」 | `ask`, `off`, `pal`, `spark` |
+| [ask](../04_Dialogue_Database/bond_isern_1.md#node-ask) | `greet` 1번 | 「모든 사람의 것을 세지는 않아요.」 이세른이 제 말에 제가 놀란 듯 펜을 멈춥니다. 「…방금 그 문장은 기록하지 않겠어요.」<br>— `isern_memory_restored`일 때: 「모두의 걸 세는 건 아니야.」 이세른이 제 말에 제가 놀란 듯 펜을 멈춥니다. 「…방금 그 문장은 기록 안 할래.」 | `off`, `pal`, `spark` |
+| [spark](../04_Dialogue_Database/bond_isern_1.md#node-spark) | `greet` 2번; `ask` 1번 | 이세른이 수첩을 거꾸로 듭니다. 알아차리지 못한 것 같습니다. 「그, 그건 표본이 너무 작아요. 결론을 내기에는.」 그가 막대 셋에 동그라미를 칩니다. 「[whisper]관찰을… 계속하겠어요.[/whisper]」<br>— `isern_memory_restored`일 때: 이세른이 수첩을 거꾸로 듭니다. 알아차리지 못한 것 같습니다. 「그, 그건 표본이 너무 작아. 결론을 내기엔.」 그가 막대 셋에 동그라미를 칩니다. 「[whisper]관찰은… 계속할게.[/whisper]」 | 끝 |
+| [pal](../04_Dialogue_Database/bond_isern_1.md#node-pal) | `greet` 3번; `ask` 2번 | 「그건 0이라서 셀 것이 없어요.」 그렇게 말하면서 이세른의 입꼬리가 올라갑니다. 당신은 손가락 하나를 폅니다. 「[surprise]…이건 무효예요.[/surprise]」<br>— `isern_memory_restored`일 때: 「그건 0이라서 셀 게 없어.」 그렇게 말하면서 이세른의 입꼬리가 올라갑니다. 당신은 손가락 하나를 폅니다. 「[surprise]…이건 무효야.[/surprise]」 | 끝 |
+| [off](../04_Dialogue_Database/bond_isern_1.md#node-off) | `greet` 4번; `ask` 3번 | 이세른이 고개를 끄덕이고 그 장을 깨끗이 찢어 불에 넣습니다. 타는 동안 막대 열한 개가 잠깐 빛납니다. | 끝 |
+
+### 대화 bond_isern_2
+
+전체 분기: [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) · 기획 메모: 동료와의 밤 2 — 고백. 마음을 비친 적이 없어도 여기서 말할 수 있다. 밤은 어둠으로 넘긴다.
+
+- 언제: 긴 휴식 · 필요한 인물 `isern` · 우선순위 8 — [favor: isern_40] 그리고 `bond_isern_1` 그리고 (`act1_refugees_saved` 또는 `act1_refugees_given` 또는 `act1_odric_blackmailed` 또는 `act2_started`) 그리고 꺼짐(`bond_isern_2`)
+- 언제: 캠프·동행 중 동료에게 말 걸기 · 필요한 인물 `isern` · 우선순위 60 — [favor: isern_40] 그리고 `bond_isern_1` 그리고 (`act1_refugees_saved` 또는 `act1_refugees_given` 또는 `act1_odric_blackmailed` 또는 `act2_started`) 그리고 꺼짐(`bond_isern_2`)
+- 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
+- 말머리: `spark_isern`이면 → `heart`
+
+| 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
+|---|---|---|---|
+| [greet](../04_Dialogue_Database/bond_isern_2.md#node-greet) | 시작 | 이세른이 흙바닥에 별자리를 그려 놓고 당신을 부릅니다. 뜨지 않은 지 열다섯 해가 된 별들입니다. 손가락 하나만큼 빈자리가 있군요. 이름이 아직 없는 별이라고 합니다. | `heart`, `pal` |
+| [heart](../04_Dialogue_Database/bond_isern_2.md#node-heart) | `greet` 1번 | 이세른이 흙 묻은 손가락을 내려다봅니다. 「146년 동안 저는 확인된 것만 말했어요. 이건 확인할 수가 없어요. 잴 단위도 없고, 반복하면 값이 매번 커져요.」 그가 숨을 고릅니다. 「[tremble]그래도 말하겠어요. 당신을 사랑하는 것 같아요.[/tremble] '같아요'는 빼겠어요.」<br>— `isern_memory_restored`일 때: 이세른이 흙 묻은 손가락을 내려다봅니다. 「146년 동안 난 확인된 것만 말했어. 이건 확인할 수가 없어. 잴 단위도 없고, 반복하면 값이 매번 커져.」 그가 숨을 고릅니다. 「[tremble]그래도 말할래. 당신을 사랑하는 것 같아.[/tremble] '같아'는 뺄게.」 | `no`, `taken`, `yes` |
+| [yes](../04_Dialogue_Database/bond_isern_2.md#node-yes) | `heart` 1번 | 이세른은 대답할 말을 찾다가 포기합니다. 대신 당신의 손목을 잡고 맥을 짚습니다. 하나, 둘. 그러다 세는 것을 잊습니다. 「[smile]…처음이에요. 세다가 놓친 건.[/smile]」<br>— `isern_memory_restored`일 때: 이세른은 대답할 말을 찾다가 포기합니다. 대신 당신의 손목을 잡고 맥을 짚습니다. 하나, 둘. 그러다 세는 것을 잊습니다. 「[smile]…처음이야. 세다가 놓친 건.[/smile]」 | `dark`, `held` |
+| [dark](../04_Dialogue_Database/bond_isern_2.md#node-dark) | `yes` 1번 | 이세른이 등불의 심지를 직접 내립니다. [fade]흙에 그린 별들은 아침까지 아무도 밟지 않았습니다.[/fade] 다음 날 수첩에는 한 줄이 있습니다. '기록 없음. 이유: 바빴음.' | 끝 |
+| [held](../04_Dialogue_Database/bond_isern_2.md#node-held) | `yes` 2번 | 두 사람은 흙에 그린 하늘을 베고 눕습니다. 이세른이 없는 별을 하나씩 가리킵니다. 당신은 그가 가리키는 대로 봅니다. 정말로 있는 것 같습니다. | 끝 |
+| [no](../04_Dialogue_Database/bond_isern_2.md#node-no) | `heart` 3번 | 「알겠어요. 가설 기각.」 이세른이 별들을 하나도 지우지 않고 일어섭니다. 「[sad]다만 자료는 버리지 않겠어요. 좋은 자료였어요.[/sad]」<br>— `isern_memory_restored`일 때: 「알았어. 가설 기각.」 이세른이 별들을 하나도 지우지 않고 일어섭니다. 「[sad]근데 자료는 안 버릴래. 좋은 자료였어.[/sad]」 | 끝 |
+| [taken](../04_Dialogue_Database/bond_isern_2.md#node-taken) | `heart` 2번 | 「알고 있어요. 관측 자료는 충분했으니까요.」 이세른이 흙 위의 빈자리를 손바닥으로 지웁니다. 「그래도 가설은 말해 두어야 해요. 말하지 않은 가설은 틀릴 수도 없으니까요.」<br>— `isern_memory_restored`일 때: 「알아. 관측 자료는 충분했으니까.」 이세른이 흙 위의 빈자리를 손바닥으로 지웁니다. 「그래도 가설은 말해 둬야 해. 말 안 한 가설은 틀릴 수도 없거든.」 | 끝 |
+| [pal](../04_Dialogue_Database/bond_isern_2.md#node-pal) | `greet` 2번 | 그 별의 이름은 '거꾸로 읽은 지도'가 됩니다. 이세른은 정식 명칭으로 적기를 거부하다가, 결국 아주 작은 글씨로 적습니다. | 끝 |
+
+### 대화 bond_isern_3
+
+전체 분기: [bond_isern_3](../04_Dialogue_Database/bond_isern_3.md) · 기획 메모: 동료와의 밤 3 — 고비. 그 사람의 이야기가 갈린 뒤. 연인이면 true_/ended_, 아니면 벗으로.
+
+- 언제: 긴 휴식 · 필요한 인물 `isern` · 우선순위 8 — `bond_isern_2` 그리고 (`isern_memory_restored` 또는 `isern_letter_burned`) 그리고 꺼짐(`bond_isern_3`)
+- 언제: 캠프·동행 중 동료에게 말 걸기 · 필요한 인물 `isern` · 우선순위 60 — `bond_isern_2` 그리고 (`isern_memory_restored` 또는 `isern_letter_burned`) 그리고 꺼짐(`bond_isern_3`)
+- 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
+- 말머리: [love: isern]이면 → `love`
+
+| 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
+|---|---|---|---|
+| [greet](../04_Dialogue_Database/bond_isern_3.md#node-greet) | 시작 | 이세른이 편지 상자를 앞에 두고 앉아 있습니다. 부치지 못한 편지가 가득합니다. 「마렌에게 쓴 것들이에요. 열다섯 해 치예요. 직접 전하면 화를 낼까요, 웃을까요.」<br>— `isern_memory_restored`일 때: 이세른이 편지 상자를 앞에 두고 앉아 있습니다. 부치지 못한 편지가 가득합니다. 「마렌한테 쓴 거야. 열다섯 해 치. 직접 주면 화낼까, 웃을까.」 | `off`, `pal` |
+| [pal](../04_Dialogue_Database/bond_isern_3.md#node-pal) | `greet` 1번 | 이세른이 상자 뚜껑을 닫습니다. 「그럼 한 번은 화를 내고 한 번은 웃는 것으로 예상하겠어요.」 그가 잠깐 뒤에 덧붙입니다. 「고마워요. 이건 예상에 없던 말이에요.」<br>— `isern_memory_restored`일 때: 이세른이 상자 뚜껑을 닫습니다. 「그럼 한 번 화내고 한 번 웃는 걸로 예상할게.」 그가 잠깐 뒤에 덧붙입니다. 「고마워. 이건 예상에 없던 말이야.」 | 끝 |
+| [off](../04_Dialogue_Database/bond_isern_3.md#node-off) | `greet` 2번 | 이세른이 상자의 각도를 조금 고칩니다. 당신이 놓은 자리에서 손톱만큼 왼쪽입니다. | 끝 |
+| [love](../04_Dialogue_Database/bond_isern_3.md#node-love) | 시작 | 이세른이 편지 상자를 당신 앞으로 밀어 놓습니다. 「마렌에게 쓴 거예요. 저는 그 사람을 사랑했고, 그 사람을 버리는 계산을 끝까지 했어요. [slow]그걸 할 수 있는 사람이에요, 저는.[/slow] 다음 계산에 당신이 들어 있으면 어떻게 하겠어요?」<br>— `isern_memory_restored`일 때: 이세른이 편지 상자를 당신 앞으로 밀어 놓습니다. 「마렌한테 쓴 거야. 난 그 사람을 사랑했고, 그 사람을 버리는 계산을 끝까지 했어. [slow]난 그럴 수 있는 사람이야.[/slow] 다음 계산에 당신이 들어 있으면 어떡할래?」 | `good`, `over` |
+| [good](../04_Dialogue_Database/bond_isern_3.md#node-good) | `love` 1번 | 이세른이 웃습니다. 소리를 내서 웃는 것은 처음입니다. 「[smile]그건 수학이 아니에요.[/smile]」 그는 새 종이를 꺼내 첫 줄을 씁니다. 당신의 이름으로 시작하는 편지입니다. 「이건 부칠 거예요. [whisper]매일이요.[/whisper]」<br>— `isern_memory_restored`일 때: 이세른이 웃습니다. 소리를 내서 웃는 것은 처음입니다. 「[smile]그건 수학이 아니야.[/smile]」 그는 새 종이를 꺼내 첫 줄을 씁니다. 당신의 이름으로 시작하는 편지입니다. 「이건 부칠 거야. [whisper]매일.[/whisper]」 | 끝 |
+| [over](../04_Dialogue_Database/bond_isern_3.md#node-over) | `love` 2번 | 이세른이 고개를 끄덕입니다. 여러 번 끄덕입니다. 「[sad]맞는 답이에요. 맞는 답이라서 고칠 데가 없네요.[/sad]」<br>— `isern_memory_restored`일 때: 이세른이 고개를 끄덕입니다. 여러 번 끄덕입니다. 「[sad]맞는 답이야. 맞는 답이라서 고칠 데가 없네.[/sad]」 | 끝 |
+
 ### 대화 camp_isern_act1
 
 전체 분기: [camp_isern_act1](../04_Dialogue_Database/camp_isern_act1.md) · 기획 메모: 1막 캠프 대화(이세른) + [C-이세른-1] 낯익은 글자(불탄 마차 계산서 — 조사 태그 wreck_calc_found).
@@ -108,14 +162,17 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/camp_isern_act1.md#node-greet) | `spared` 1번; `maren` 1번; `corrected` 1번; `daily` 1번 | 이세른이 무릎에 편지지를 올려 두고 무언가를 쓰고 있습니다. 언제 봐도 첫 줄은 똑같이 '마렌에게.'입니다. 「말해도 돼요. 쓰면서 듣는 건 어렵지 않고, 정확히는 쓰는 쪽이 더 더디니까요.」 | `calc`, `corrected`, `daily`, `leave`, `maren` |
-| [calc](../04_Dialogue_Database/camp_isern_act1.md#node-calc) | `greet` 1번 | 「흔한 머리글자예요. 이반 메르, 이솔 마크, 내가 이름을 댈 수 있는 사람만 세어도 천문원에 I. M.이 열은 있었을 거예요.」 대답은 막힘이 없는데, 펜은 아까부터 종이 한 자리에 멈춰 있습니다. 그 밑으로 잉크가 번져 갑니다. | `pressed`, `spared` |
+| [greet](../04_Dialogue_Database/camp_isern_act1.md#node-greet) | `spared` 1번; `maren` 1번; `corrected` 1번; `daily` 1번 | 이세른이 무릎에 편지지를 올려 두고 무언가를 쓰고 있습니다. 언제 봐도 첫 줄은 똑같이 '마렌에게.'입니다. 「말해도 돼요. 쓰면서 듣는 건 어렵지 않고, 정확히는 쓰는 쪽이 더 더디니까요.」 | `calc`, `close`, `corrected`, `daily`, `leave`, `maren` |
+| [calc](../04_Dialogue_Database/camp_isern_act1.md#node-calc) | `greet` 2번 | 「흔한 머리글자예요. 이반 메르, 이솔 마크, 내가 이름을 댈 수 있는 사람만 세어도 천문원에 I. M.이 열은 있었을 거예요.」 대답은 막힘이 없는데, 펜은 아까부터 종이 한 자리에 멈춰 있습니다. 그 밑으로 잉크가 번져 갑니다. | `pressed`, `spared` |
 | [pressed](../04_Dialogue_Database/camp_isern_act1.md#node-pressed) | `calc` 1번; `calc` 2번 | 이세른이 쓰던 편지지를 계산서 옆에 나란히 놓습니다. 손이 떨리자 다른 손으로 꾹 눌러 둡니다. 「[fear]…같은 필체네요. 그런데 나는 해의 길을 일곱 점에 묶는 계산 같은 건 해 본 적이 없고, 했다면 그런 걸 잊었을 리도 없어요. [slow]기억은 없다는데 손은 안다고 하면,[/slow] 둘 중 어느 쪽을 고쳐야 하는 걸까요. …오늘은 여기까지만 할게요.[/fear]」 | 끝 |
 | [spared](../04_Dialogue_Database/camp_isern_act1.md#node-spared) | `calc` 3번 | 이세른이 당신 말을 고쳐 주려는 듯 입을 열었다가 그만둡니다. 남의 말을 고칠 기회를 그냥 보내다니, 이 사람답지 않은 일입니다. 「…고마워요. 무엇이 고마운지는 정확히 말하지 못하겠지만, 틀린 인사는 아닐 거예요.」 | `greet` |
-| [maren](../04_Dialogue_Database/camp_isern_act1.md#node-maren) | `greet` 2번 | 이세른이 쓰던 편지를 접으며 대답합니다. 「[sad]수도에 두고 온 동반자예요. 류트를 탔고, 내가 별 이야기를 하면 그걸 곡으로 만들었는데, 틀린 데를 고쳐 주면 곡이 망가진다고 화를 냈어요. 부칠 데가 없으니 부치지는 않아요. [slow]얼굴이 자꾸 흐려져서,[/slow] 쓰는 동안만이라도 붙잡아 두려는 거예요.[/sad]」 | `greet` |
-| [corrected](../04_Dialogue_Database/camp_isern_act1.md#node-corrected) | `greet` 3번 | 「당신 덕분에 하루 두 번으로 줄었어요. 목표는 한 번인데, 영영 이루지 못할 목표라서 오히려 마음에 들어요.」 | `greet` |
-| [daily](../04_Dialogue_Database/camp_isern_act1.md#node-daily) | `greet` 4번 | 「잠이 아니라 명상이고, 정확히는 네 시간이에요. 그동안 당신들 코 고는 소리를 세는데 토르방이 일등, 놀랍게도 티스가 이등이에요.」 | `greet` |
-| [leave](../04_Dialogue_Database/camp_isern_act1.md#node-leave) | `greet` 5번 | 당신이 물러나자 펜 소리가 다시 이어집니다. | 끝 |
+| [maren](../04_Dialogue_Database/camp_isern_act1.md#node-maren) | `greet` 3번 | 이세른이 쓰던 편지를 접으며 대답합니다. 「[sad]수도에 두고 온 동반자예요. 류트를 탔고, 내가 별 이야기를 하면 그걸 곡으로 만들었는데, 틀린 데를 고쳐 주면 곡이 망가진다고 화를 냈어요. 부칠 데가 없으니 부치지는 않아요. [slow]얼굴이 자꾸 흐려져서,[/slow] 쓰는 동안만이라도 붙잡아 두려는 거예요.[/sad]」 | `greet` |
+| [corrected](../04_Dialogue_Database/camp_isern_act1.md#node-corrected) | `greet` 4번 | 「당신 덕분에 하루 두 번으로 줄었어요. 목표는 한 번인데, 영영 이루지 못할 목표라서 오히려 마음에 들어요.」 | `greet` |
+| [daily](../04_Dialogue_Database/camp_isern_act1.md#node-daily) | `greet` 5번 | 「잠이 아니라 명상이고, 정확히는 네 시간이에요. 그동안 당신들 코 고는 소리를 세는데 토르방이 일등, 놀랍게도 티스가 이등이에요.」 | `greet` |
+| [leave](../04_Dialogue_Database/camp_isern_act1.md#node-leave) | `greet` 6번 | 당신이 물러나자 펜 소리가 다시 이어집니다. | 끝 |
+| [close](../04_Dialogue_Database/camp_isern_act1.md#node-close) | `greet` 1번 | 이세른이 당신의 맥을 짚습니다. 하나, 둘. 요즘은 늘 셋에서 그만둡니다. 이유를 물으니 [whisper]충분한 표본이라서[/whisper]라고 합니다. | `close_end`, `close_stay` |
+| [close_stay](../04_Dialogue_Database/camp_isern_act1.md#node-close_stay) | `close` 1번 | 모닥불이 한 번 무너졌다가 다시 자리를 잡습니다. 아무도 두 사람을 부르지 않습니다. | 끝 |
+| [close_end](../04_Dialogue_Database/camp_isern_act1.md#node-close_end) | `close` 2번 | 이세른은 까닭을 묻지 않습니다. 물어도 되는지 한참 생각하는 얼굴입니다. 그러고는 고개를 끄덕입니다. 모닥불 곁의 자리가 [sad]한 뼘 넓어집니다.[/sad] | 끝 |
 
 ### 대화 camp_isern_act2
 
@@ -126,14 +183,17 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) | `restored2` 1번; `burned` 1번; `student` 1번; `daily` 1번 | 이세른이 하늘을 올려다보고 있습니다. 별은 하나도 떠 있지 않은데, 눈은 어느 한 곳을 정해 두고 보는 것 같습니다. | `accuse`, `burned`, `daily`, `leave`, `restored`, `student` |
-| [restored](../04_Dialogue_Database/camp_isern_act2.md#node-restored) | `greet` 1번 | 이세른이 손끝에 밴 묵은 잉크를 문지르며 말합니다. 「[sad]이제 안 써. 쓸 필요가 없지. 얼굴이 선명하니까. 마렌 얼굴이 선명해지니까 내가 한 짓도 선명해졌어. [drop]둘이 한 묶음이더라.[/drop][/sad]」 | `restored2` |
+| [greet](../04_Dialogue_Database/camp_isern_act2.md#node-greet) | `restored2` 1번; `burned` 1번; `student` 1번; `daily` 1번 | 이세른이 하늘을 올려다보고 있습니다. 별은 하나도 떠 있지 않은데, 눈은 어느 한 곳을 정해 두고 보는 것 같습니다. | `accuse`, `burned`, `close`, `daily`, `leave`, `restored`, `student` |
+| [restored](../04_Dialogue_Database/camp_isern_act2.md#node-restored) | `greet` 2번 | 이세른이 손끝에 밴 묵은 잉크를 문지르며 말합니다. 「[sad]이제 안 써. 쓸 필요가 없지. 얼굴이 선명하니까. 마렌 얼굴이 선명해지니까 내가 한 짓도 선명해졌어. [drop]둘이 한 묶음이더라.[/drop][/sad]」 | `restored2` |
 | [restored2](../04_Dialogue_Database/camp_isern_act2.md#node-restored2) | `restored` 1번 | 「나도. 그 사람은 고맙다고 할 줄 알았으니까.」 이세른이 등을 돌리려다 말고 당신을 봅니다. 「[slow]…고마워.[/slow] 방금 건 연습이야.」 | `greet` |
-| [burned](../04_Dialogue_Database/camp_isern_act2.md#node-burned) | `greet` 2번 | 이세른이 편지지를 돌려 당신에게 보여 줍니다. '마렌에게. 미안하다.'라고 적혀 있습니다. 「[sad]계속 쓰고는 있는데, 첫 줄이 바뀌었어요. 무엇이 미안한지 모르고 쓰는 사과라서, 이것도 사과로 쳐도 되는지는 아직 검산하지 못했어요.[/sad]」 | `greet` |
-| [student](../04_Dialogue_Database/camp_isern_act2.md#node-student) | `greet` 3번 | 「[sad]그 노인이 나를 그렇게 불렀을 때 나는 기뻤어요. 정확히는 숨 한 번 쉴 동안이었는데, 그 한 번 때문에 나머지를 전부 의심하게 돼요.[/sad]」<br>— `isern_memory_restored`일 때: 이세른은 별 없는 하늘에서 눈을 떼지 않고 대답합니다. 「[sad]기뻤어. 숨 한 번 쉴 동안. 15년 전에는 더 오래 기뻤지. [slow]그게 일곱 명 값이었고.[/slow][/sad]」 | `greet` |
-| [accuse](../04_Dialogue_Database/camp_isern_act2.md#node-accuse) | `greet` 4번 | 이세른이 변명 한마디 없이 당신을 똑바로 보다가 자리에서 일어섭니다. 「[stern][drop]맞아. 공범이야.[/drop] 그럼 공범답게 주인에게 돌아가지. 칼레단에서 봐. 어느 쪽에 서 있을지는 그때 계산할게.[/stern]」 | 끝 |
-| [daily](../04_Dialogue_Database/camp_isern_act2.md#node-daily) | `greet` 5번 | 「별이요. 여기서는 뜨지 않지만 위치는 외우고 있어서, 지금 당신 머리 위에 류트자리가 있다는 것도 알아요. 정식 이름은 아니고 마렌이 붙인 거예요.」<br>— `isern_memory_restored`일 때: 이세른이 손가락으로 허공에 줄을 몇 개 그어 보입니다. 「[smile]별. 안 떠도 자리는 외우니까. 지금 당신 머리 위에 류트자리가 있어. 정식 이름 아니야. 마렌이 붙였어. 이제 기억나.[/smile]」 | `greet` |
-| [leave](../04_Dialogue_Database/camp_isern_act2.md#node-leave) | `greet` 6번 | 이세른은 고개를 끄덕이고 다시 별 없는 하늘을 올려다봅니다. | 끝 |
+| [burned](../04_Dialogue_Database/camp_isern_act2.md#node-burned) | `greet` 3번 | 이세른이 편지지를 돌려 당신에게 보여 줍니다. '마렌에게. 미안하다.'라고 적혀 있습니다. 「[sad]계속 쓰고는 있는데, 첫 줄이 바뀌었어요. 무엇이 미안한지 모르고 쓰는 사과라서, 이것도 사과로 쳐도 되는지는 아직 검산하지 못했어요.[/sad]」 | `greet` |
+| [student](../04_Dialogue_Database/camp_isern_act2.md#node-student) | `greet` 4번 | 「[sad]그 노인이 나를 그렇게 불렀을 때 나는 기뻤어요. 정확히는 숨 한 번 쉴 동안이었는데, 그 한 번 때문에 나머지를 전부 의심하게 돼요.[/sad]」<br>— `isern_memory_restored`일 때: 이세른은 별 없는 하늘에서 눈을 떼지 않고 대답합니다. 「[sad]기뻤어. 숨 한 번 쉴 동안. 15년 전에는 더 오래 기뻤지. [slow]그게 일곱 명 값이었고.[/slow][/sad]」 | `greet` |
+| [accuse](../04_Dialogue_Database/camp_isern_act2.md#node-accuse) | `greet` 5번 | 이세른이 변명 한마디 없이 당신을 똑바로 보다가 자리에서 일어섭니다. 「[stern][drop]맞아. 공범이야.[/drop] 그럼 공범답게 주인에게 돌아가지. 칼레단에서 봐. 어느 쪽에 서 있을지는 그때 계산할게.[/stern]」 | 끝 |
+| [daily](../04_Dialogue_Database/camp_isern_act2.md#node-daily) | `greet` 6번 | 「별이요. 여기서는 뜨지 않지만 위치는 외우고 있어서, 지금 당신 머리 위에 류트자리가 있다는 것도 알아요. 정식 이름은 아니고 마렌이 붙인 거예요.」<br>— `isern_memory_restored`일 때: 이세른이 손가락으로 허공에 줄을 몇 개 그어 보입니다. 「[smile]별. 안 떠도 자리는 외우니까. 지금 당신 머리 위에 류트자리가 있어. 정식 이름 아니야. 마렌이 붙였어. 이제 기억나.[/smile]」 | `greet` |
+| [leave](../04_Dialogue_Database/camp_isern_act2.md#node-leave) | `greet` 7번 | 이세른은 고개를 끄덕이고 다시 별 없는 하늘을 올려다봅니다. | 끝 |
+| [close](../04_Dialogue_Database/camp_isern_act2.md#node-close) | `greet` 1번 | 이세른이 당신의 맥을 짚습니다. 하나, 둘. 요즘은 늘 셋에서 그만둡니다. 이유를 물으니 [whisper]충분한 표본이라서[/whisper]라고 합니다. | `close_end`, `close_stay` |
+| [close_stay](../04_Dialogue_Database/camp_isern_act2.md#node-close_stay) | `close` 1번 | 모닥불이 한 번 무너졌다가 다시 자리를 잡습니다. 아무도 두 사람을 부르지 않습니다. | 끝 |
+| [close_end](../04_Dialogue_Database/camp_isern_act2.md#node-close_end) | `close` 2번 | 이세른은 까닭을 묻지 않습니다. 물어도 되는지 한참 생각하는 얼굴입니다. 그러고는 고개를 끄덕입니다. 모닥불 곁의 자리가 [sad]한 뼘 넓어집니다.[/sad] | 끝 |
 
 ### 대화 camp_isern_act3
 
@@ -144,10 +204,13 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/camp_isern_act3.md#node-greet) | `maren` 1번; `chalk` 1번 | 이세른이 분필 하나를 손안에서 굴리고 있습니다. 무언가 쓰려는 것은 아니고, 손이 가만있지를 못하는 모양입니다. | `chalk`, `leave`, `maren` |
-| [maren](../04_Dialogue_Database/camp_isern_act3.md#node-maren) | `greet` 1번 | 「'고맙다'부터 하려고 연습하고 있어요. 그래도 그 사람은 분명히 순서가 틀렸다고, 미안하다가 먼저라고 할 거예요. 내 순서를 고치는 사람은 늘 그 사람이었으니까요.」<br>— `isern_memory_restored`일 때: 「'고맙다'부터. 연습했어. 그 애는 순서가 틀렸다고 하겠지. 미안하다가 먼저라고.」 이세른의 손안에서 분필이 한 바퀴 돕니다. 「맞는 말이라서 더 싫어.」 | `greet` |
-| [chalk](../04_Dialogue_Database/camp_isern_act3.md#node-chalk) | `greet` 2번 | 「15년 전의 식을 고치려면 지워지는 것으로 써야 해요. 잉크로 쓴 건 지울 수 없으니까요.」 이세른이 손끝에 묻은 하얀 가루를 가만히 들여다봅니다. 「…사람도 그런지는 아직 증명하지 못했어요.」<br>— `isern_memory_restored`일 때: 「[stern]내 식을 고치러 가니까. 지워지는 걸로 써야지. 잉크로 썼다가 15년이 갔어.[/stern]」 이세른이 손끝에 묻은 가루를 탁탁 털어 냅니다. 「…사람도 고쳐지는지는 몰라. [b]증명 안 됐어.[/b]」 | `greet` |
-| [leave](../04_Dialogue_Database/camp_isern_act3.md#node-leave) | `greet` 3번 | 내내 구르던 분필이 이세른의 손안에서 멈춥니다. 쉬라는 말은 들은 모양입니다. | 끝 |
+| [greet](../04_Dialogue_Database/camp_isern_act3.md#node-greet) | `maren` 1번; `chalk` 1번 | 이세른이 분필 하나를 손안에서 굴리고 있습니다. 무언가 쓰려는 것은 아니고, 손이 가만있지를 못하는 모양입니다. | `chalk`, `close`, `leave`, `maren` |
+| [maren](../04_Dialogue_Database/camp_isern_act3.md#node-maren) | `greet` 2번 | 「'고맙다'부터 하려고 연습하고 있어요. 그래도 그 사람은 분명히 순서가 틀렸다고, 미안하다가 먼저라고 할 거예요. 내 순서를 고치는 사람은 늘 그 사람이었으니까요.」<br>— `isern_memory_restored`일 때: 「'고맙다'부터. 연습했어. 그 애는 순서가 틀렸다고 하겠지. 미안하다가 먼저라고.」 이세른의 손안에서 분필이 한 바퀴 돕니다. 「맞는 말이라서 더 싫어.」 | `greet` |
+| [chalk](../04_Dialogue_Database/camp_isern_act3.md#node-chalk) | `greet` 3번 | 「15년 전의 식을 고치려면 지워지는 것으로 써야 해요. 잉크로 쓴 건 지울 수 없으니까요.」 이세른이 손끝에 묻은 하얀 가루를 가만히 들여다봅니다. 「…사람도 그런지는 아직 증명하지 못했어요.」<br>— `isern_memory_restored`일 때: 「[stern]내 식을 고치러 가니까. 지워지는 걸로 써야지. 잉크로 썼다가 15년이 갔어.[/stern]」 이세른이 손끝에 묻은 가루를 탁탁 털어 냅니다. 「…사람도 고쳐지는지는 몰라. [b]증명 안 됐어.[/b]」 | `greet` |
+| [leave](../04_Dialogue_Database/camp_isern_act3.md#node-leave) | `greet` 4번 | 내내 구르던 분필이 이세른의 손안에서 멈춥니다. | 끝 |
+| [close](../04_Dialogue_Database/camp_isern_act3.md#node-close) | `greet` 1번 | 이세른이 당신의 맥을 짚습니다. 하나, 둘. 요즘은 늘 셋에서 그만둡니다. 이유를 물으니 [whisper]충분한 표본이라서[/whisper]라고 합니다. | `close_end`, `close_stay` |
+| [close_stay](../04_Dialogue_Database/camp_isern_act3.md#node-close_stay) | `close` 1번 | 모닥불이 한 번 무너졌다가 다시 자리를 잡습니다. 아무도 두 사람을 부르지 않습니다. | 끝 |
+| [close_end](../04_Dialogue_Database/camp_isern_act3.md#node-close_end) | `close` 2번 | 이세른은 까닭을 묻지 않습니다. 물어도 되는지 한참 생각하는 얼굴입니다. 그러고는 고개를 끄덕입니다. 모닥불 곁의 자리가 [sad]한 뼘 넓어집니다.[/sad] | 끝 |
 
 ### 대화 isern_letter
 
@@ -214,6 +277,14 @@
 | 대화 [isern_maren/heir](../04_Dialogue_Database/isern_maren.md#node-heir) | 꺼짐(`isern_memory_restored`) | 「[tired]고치지 못한다면, 맞는 계산 쪽에 서는 수밖에 없겠네요. [slow]…15년 전에도 이랬을까요.[/slow][/tired]」 |
 | 대화 [isern_maren/fled](../04_Dialogue_Database/isern_maren.md#node-fled) | — | 「[smile]가자. 남쪽 바다로. 별이 잘 보인대.[/smile]」 |
 | 대화 [isern_maren/fled](../04_Dialogue_Database/isern_maren.md#node-fled) | — | 「미안해. [fade]또 도망이야.[/fade]」 |
+| 대화 [night_anchor/isern](../04_Dialogue_Database/night_anchor.md#node-isern) | — | 「계산대로라면 그림자는 두 치를 움직여야 했어요. 실제로는 한 치 반이에요. 누군가 [slow]아직 붙들고 있다[/slow]는 뜻이에요.」 |
+| 대화 [night_anchor/isern](../04_Dialogue_Database/night_anchor.md#node-isern) | 꺼짐([favor: isern_0]) | 「결과는 맞았어요. 과정은… 나중에 따로 이야기하지요.」 |
+| 대화 [night_border/isern](../04_Dialogue_Database/night_border.md#node-isern) | — | 「한 시간 동안 머리카락 한 올만큼도 움직이지 않았어요. 아름다울 정도로 정확해요. [sad]누가 계산했는지, 솜씨가 좋네요.[/sad]」 |
+| 대화 [night_border/isern](../04_Dialogue_Database/night_border.md#node-isern) | [love: isern] | 「움직이지 않으니까, 여기는 계속 겹쳐 있을 거예요. [whisper]멈춘 해에도 쓸 데가 있네요.[/whisper]」 |
+| 대화 [night_border/isern](../04_Dialogue_Database/night_border.md#node-isern) | 꺼짐([favor: isern_0]) | 「거기 서 있으면 제 막대에 당신 그림자가 닿아요.」 |
+| 대화 [night_tithe/isern](../04_Dialogue_Database/night_tithe.md#node-isern) | — | 「줄에 선 사람이 몇이었는지 세었어요. 세지 말 걸 그랬어요. 숫자가 되니까 견딜 만해졌거든요. [sad]견딜 만하면 안 되는데.[/sad]」 |
+| 대화 [night_tithe/isern](../04_Dialogue_Database/night_tithe.md#node-isern) | [love: isern] | 「[whisper]십 분만요.[/whisper]」 |
+| 대화 [night_tithe/isern](../04_Dialogue_Database/night_tithe.md#node-isern) | 꺼짐([favor: isern_0]) | 「기록은 정확히 해 두겠어요. 누가 무슨 말을 했고, 누가 하지 않았는지.」 |
 | 대화 [osrel/yield](../04_Dialogue_Database/osrel.md#node-yield) | — | 「오스렐. 네 셈은 맞았어. [slow]틀린 건 그걸 자랑스러워한 나야.[/slow]」 |
 | 대화 [spare_anchor/isern](../04_Dialogue_Database/spare_anchor.md#node-isern) | — | 「[proud]일곱째 점은 내가 계산한 자리야. 그러니 거기 설 사람을 고르라면, 정확히는, 나 말고 답이 없지.[/proud]」 |
 | 대화 [spare_anchor/isern](../04_Dialogue_Database/spare_anchor.md#node-isern) | — | 「계산은 맞아. 이번에도. [drop]가.[/drop]」 |
@@ -260,12 +331,15 @@
 
 | 장면 | 조건(먼저 맞는 것) | 원문 |
 |---|---|---|
+| `isern_walked` | 깃발 `isern_walked_out` | 이세른은 수첩을 두고 떠났습니다. 어느 마을 학교의 칠판에 매일 아침 같은 문장이 적힌다고 합니다. [slow]'틀린 데가 있으면 고쳐 주세요.'[/slow] |
 | `isern_1` | (깃발 `isern_made_anchor` 그리고 깃발 `world_sun_set`) | 해가 지는 순간, 이세른이 붙들고 있던 빛줄기가 풀렸습니다. 이세른은 [fade]별을 보지 못하고[/fade] 끝났습니다. 마렌은 일곱째 자리에 류트를 내려놓고 탑을 내려왔습니다. |
 | `isern_2` | 깃발 `isern_made_anchor` | 해는 지지 않고, 이세른은 지금도 일곱째 자리에 서서 그곳을 지킵니다. 마렌은 매일 류트를 들고 그 탑을 오릅니다. |
-| `isern_3` | (깃발 `isern_holds_angle` 그리고 깃발 `act3_rite_rewritten`) | 해는 다정하게 졌습니다. 저녁 하나를 받은 이세른은 계산의 방에서 걸어 내려와 마렌에게 편지 상자를 건넸습니다. 그중 마지막 편지만 받는 사람이 [slow]'이세른에게'[/slow]였습니다. 이제는 쓰지 않아도 되는 편지입니다. |
-| `isern_4` | (깃발 `isern_holds_angle` 그리고 깃발 `world_sun_set`) | 해는 한꺼번에 떨어졌습니다. 이세른은 그 무게를 붙든 채 계산의 방에서 끝났습니다. 편지 상자는 마렌이 받았습니다. 그중 마지막 편지만 받는 사람이 [slow]'이세른에게'[/slow]였습니다. |
-| `isern_5` | (깃발 `isern_holds_angle` 그리고 깃발 `world_endless`) | 해는 지지 않았습니다. 이세른은 지금도 계산의 방에서 [slow]아무도 쓰지 않을 각도[/slow]를 붙들고 있습니다. 그 곁에서 마렌이 류트를 탑니다. |
+| `isern_3` | (깃발 `isern_holds_angle` 그리고 깃발 `act3_rite_rewritten`) | 해는 다정하게 졌습니다. 저녁 하나를 받은 이세른은 계산의 방에서 걸어 내려와 마렌에게 편지 상자를 건넸습니다. 그중 마지막 편지만 받는 사람이 '이세른에게'였습니다. 이제는 쓰지 않아도 되는 편지입니다. |
+| `isern_4` | (깃발 `isern_holds_angle` 그리고 깃발 `world_sun_set`) | 해는 한꺼번에 떨어졌습니다. 이세른은 그 무게를 붙든 채 계산의 방에서 끝났습니다. 편지 상자는 마렌이 받았습니다. 그중 마지막 편지만 받는 사람이 '이세른에게'였습니다. |
+| `isern_5` | (깃발 `isern_holds_angle` 그리고 깃발 `world_endless`) | 해는 지지 않았습니다. 이세른은 지금도 계산의 방에서 아무도 쓰지 않을 각도를 붙들고 있습니다. 그 곁에서 마렌이 류트를 탑니다. |
 | `isern_6` | (깃발 `isern_took_heir` 그리고 깃발 `world_endless`) | 이세른은 새 질서의 대마법사가 되었습니다. 편지는 더 쓰지 않습니다. 그 곁에서 마렌은 [fade]류트를 놓았습니다.[/fade] |
 | `isern_7` | 깃발 `isern_took_heir` | 왕의 학생은 왕을 잃었습니다. 이세른은 몰락의 기록을 쓰지 않았습니다. 그 뒤로 [fade]아무것도 쓰지 않았습니다.[/fade] |
 | `isern_8` | 깃발 `isern_fled_with_maren` | 두 사람은 별이 잘 보인다는 남쪽 바다로 갔습니다. 해가 졌는지 안 졌는지, 이세른은 [slow]끝내 확인하지 않았습니다.[/slow] |
-| `isern_9` | 항상(앞의 것이 모두 안 맞을 때) | 이세른은 살아남아 몰락의 기록을 썼습니다. 그 책의 첫 장에는 [slow]이세른 자신의 죄[/slow]가 적혀 있습니다. |
+| `isern_9` | 항상(앞의 것이 모두 안 맞을 때) | 이세른은 살아남아 몰락의 기록을 썼습니다. 그 책의 첫 장에는 이세른 자신의 죄가 적혀 있습니다. |
+| `love_isern_sun` | 깃발 `world_sun_set` | 이세른은 매일 편지를 부칩니다. 받는 사람은 같은 집에 삽니다. 우체부가 까닭을 묻자 이세른은 배달 시간을 재는 중이라고 했습니다. [smile]편지는 늘 당신의 이름으로 시작합니다.[/smile] |
+| `love_isern_endless` | 깃발 `world_endless` | 해가 움직이지 않으니 두 사람의 그림자도 움직이지 않습니다. 이세른은 겹치는 자리에 돌을 하나 놓아두었습니다. [slow]돌은 아직 거기 있습니다.[/slow] |

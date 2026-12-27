@@ -18,7 +18,7 @@
 
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
 
-- 대화: `calledan_factions` — greet → ashcloak(`act3_with_ashcloak`, `!dead_marok`) / **ashcloak_heir**(마로크가 죽었으면 — 늙은 기사가 단장의 약속을 지킨다, 같은 플래그) / house(`act3_with_house`, `!dead_serei`) / **house_heir**(세레이가 죽었으면 오렐이 원장의 열쇠로 — 같은 플래그) / house_seized / osrel(`observatory_calmed` + alone, `!dead_osrel`) / alone. (2026-12-15: 죽은 지도자가 다시 나오지 않게 함) `docs/story/03_act3.md:106`
+- 대화: `calledan_factions` — greet → ashcloak(`act3_with_ashcloak`, `!dead_marok`) / **ashcloak_heir**(마로크가 죽었으면 — 늙은 기사가 단장의 약속을 지킨다, 같은 플래그) / house(`act3_with_house`, `!dead_serei`) / **house_heir**(세레이가 죽었으면 오렐이 원장의 열쇠로 — 같은 플래그) / house_seized / osrel(`observatory_calmed` + alone, `!dead_osrel`) / alone. (2026-12-15: 죽은 지도자가 다시 나오지 않게 함) `docs/story/03_act3.md:107`
 - 계기: 오렐 수사 클릭 `docs/story/01_act1.md:383`
 - 등장: 오렐 수사(인간 priest_acolyte, friendly, 세력 `house`), 이렌 콜(아스트란 팔라딘 — 입구 경비, indifferent, 세력 `house` — 이 장면에선 말 걸면 "수사님께 말씀하세요." 한 줄) `docs/story/01_act1.md:385`
 - 악: 오렐 수사(상점 `shop_house` — 저녁의 집 물품: 마비·수면 계열 소모품), 수사들 `docs/story/02_act2.md:98`
@@ -28,9 +28,9 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 출장 수도원 | 20,46 | `orel` | 중립 | `act1_refugees_given` 그리고 꺼짐(`dead_orel`) | [orel_house_shop](../04_Dialogue_Database/orel_house_shop.md) | `data/maps/amber_fields.json:580` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `inn_common`) > 여관 '느린 해' | 13,112 | `inn_orel` | 중립 | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`dead_orel`) | [calledan_inn_orel](../04_Dialogue_Database/calledan_inn_orel.md) | `data/maps/calledan.json:481` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 저녁의 집 출장소 | 24,70 | `orel` | 중립 | 항상 | [house_outpost](../04_Dialogue_Database/house_outpost.md) | `data/maps/vartan_march.json:347` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 출장 수도원 | 20,46 | `orel` | 중립 | `act1_refugees_given` 그리고 꺼짐(`dead_orel`) | [orel_house_shop](../04_Dialogue_Database/orel_house_shop.md) | `data/maps/amber_fields.json:892` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `inn_common`) > 여관 '느린 해' | 13,112 | `inn_orel` | 중립 | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`dead_orel`) | [calledan_inn_orel](../04_Dialogue_Database/calledan_inn_orel.md) | `data/maps/calledan.json:771` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 저녁의 집 출장소 | 24,70 | `orel` | 중립 | 항상 | [house_outpost](../04_Dialogue_Database/house_outpost.md) | `data/maps/vartan_march.json:663` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/coffin_bearer.webp`
 
@@ -93,7 +93,7 @@
 | [cure](../04_Dialogue_Database/house_outpost.md#node-cure) | `greet` 1번 | 오렐이 당신 손등의 반원을 보더니 들고 있던 찻주전자를 내려놓습니다. 「[smile]물론입니다. 아, 축복받은 표식이군요. 이건 병이 아니라 부르심입니다. 본원에 가시면 원장님께서 그 짐을 내려 주실 겁니다. 경계 안, 사흘 걸음입니다. …원장님 말씀으로는요.[/smile]」 | `free`, `greet` |
 | [free](../04_Dialogue_Database/house_outpost.md#node-free) | `cure` 1번 | 「저녁은 값을 받지 않습니다. 다만, 음, 가시는 길에 함께 갈 분들이 있어요. 아픈 분들이요. 호위를 서 주시면 저희야 감사하지요.」 | `greet` |
 | [what](../04_Dialogue_Database/house_outpost.md#node-what) | `greet` 2번 | 「요양원입니다. 죽어 가는 분들을 저녁 안으로 모십니다. 시간이 멈추어 아프지 않습니다. 끝을 조금 미루는 것뿐입니다. 누구에게나 미룰 권리가 있습니다.」 오렐은 단숨에 거기까지 말하고 나서야 숨을 쉽니다. 「[smile]…저는 이 대목이 제일 좋아요.[/smile]」 | `greet` |
-| [convoy](../04_Dialogue_Database/house_outpost.md#node-convoy) | `greet` 3번 | 「[wary]원하는 분들만 모십니다.[/wary]」 오렐은 공연히 찻잔을 반 바퀴 돌립니다. 그 말만으로는 마음에 걸리는 모양입니다. 「…대부분은요. 영주님께서 보내 주시는 분들도 있어요. 영주님은 정말 좋은 분이세요.」 | `greet` |
+| [convoy](../04_Dialogue_Database/house_outpost.md#node-convoy) | `greet` 3번 | 「[wary]원하는 분들만 모십니다.[/wary]」 오렐은 공연히 찻잔을 반 바퀴 돌립니다. 「…대부분은요. 영주님께서 보내 주시는 분들도 있어요. 영주님은 정말 좋은 분이세요.」 | `greet` |
 | [rehearsed](../04_Dialogue_Database/house_outpost.md#node-rehearsed) | `greet` 4번 | 오렐의 미소가 그 자리에 굳습니다. 「[surprise]…[slow]수천 번이요.[/slow] 돌아가시는 분들께 같은 말을 수천 번. 이상한가요? 장례 사제들도 같은 노래를 부르잖아요. 어서 오십… 아, 이건 했지요.[/surprise]」 | `greet` |
 | [iren](../04_Dialogue_Database/house_outpost.md#node-iren) | `greet` 5번 | 「이렌 경이세요. 저녁의 집의 기사님이십니다. 저희 첫 환자이기도 하셨고요. 경계 밖에 너무 계시면 안 되는 분이라… 아, 이건 문구에 없는 말이네요.」 | `greet` |
 | [leave](../04_Dialogue_Database/house_outpost.md#node-leave) | `greet` 6번 | 「저녁은 기다립니다.」 | 끝 |

@@ -20,13 +20,13 @@
 
 - 선: 할다(상점 `shop_mill` — 기본 보급), 피난민 치유사 **오세**(부활·치료 — 캠프지기 기능 일부), 과부 이다(살아 있음), 보르스(`torvan_captain_spared`면 — "술 끊었다." 통찰 12: 거짓말이다) `docs/story/02_act2.md:97`
 - 늘어짐(00_overview 2.5.1):** 피난민들은 제 발로 들어온 사람들이라 지금은 평소대로 움직인다. 2막 동안 거점에 들를 때마다 바크가 조금씩 바뀐다 — 처음: 할다 "이상하네, 하루 종일 일해도 안 배고파요." / 두 번째 이후: 오세 "할다 걸음이 좀 느려졌어요. 본인은 모르고요." / 3막 [3-01]: "우리도 언젠가 저 들판 사람들처럼 되겠죠. 해가 안 지면." (en: "Strange — I work all day and never get hungry." / "Halda's walking a bit slower. She hasn't noticed." / "Someday we'll be like the people in those fields. If the sun never sets.") — 선 루트의 구원에 시한이 있다는 것을 보여 줌(엔진: 거점 방문 횟수 → 플래그 없음 → 2막 메인 진행 플래그 `house_truth_seen`·`knows_seven_anchors` 유무로 바크 단계를 나눔). `docs/story/02_act2.md:101`
-- 11. "저런, 거기 내내 서 계셨어요? 다리 아프시겠다. 내려오세요. 앉아서 얘기해요." `docs/story/VOICE_GUIDE.md:371`
+- 11. "저런, 거기 내내 서 계셨어요? 다리 아프시겠다. 내려오세요. 앉아서 얘기해요." `docs/story/VOICE_GUIDE.md:376`
 
 **놓인 자리와 등장 조건**
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 버려진 물방앗간 | 36,119 | `ose` | 중립 | `act1_refugees_saved` | [ose_healer](../04_Dialogue_Database/ose_healer.md) | `data/maps/amber_fields.json:574` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 버려진 물방앗간 | 36,119 | `ose` | 중립 | `act1_refugees_saved` | [ose_healer](../04_Dialogue_Database/ose_healer.md) | `data/maps/amber_fields.json:825` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/coffin_bearer.webp`
 

@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [종골](../02_World_and_Maps/drowned_bells.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)에게 말 걸기(칸 133,16) | `db_hagen_done` 그리고 꺼짐(`db_bell_right`) 그리고 꺼짐(`db_bell_broken`) 그리고 꺼짐(`db_bell_sold`) 그리고 꺼짐(`dead_pim`) | `data/maps/drowned_bells.json:56` |
+| [종골](../02_World_and_Maps/drowned_bells.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)에게 말 걸기(칸 133,16) | `db_hagen_done` 그리고 꺼짐(`db_bell_right`) 그리고 꺼짐(`db_bell_broken`) 그리고 꺼짐(`db_bell_sold`) 그리고 꺼짐(`dead_pim`) | `data/maps/drowned_bells.json:80` |
 
 ## 시작 노드
 
@@ -60,7 +60,7 @@ flowchart TD
 
 `data/dialogues/db_pim_bell.json:11` · 화자 뱃사공 핌
 
-> 밧줄을 걸고 다 같이 당기자 종이 천천히 일어섭니다. 핌이 노 끝으로 [gold]딱 한 번[/gold] 종을 칩니다. 소리는 둑을 넘어 골짜기 아래까지 퍼져 가는데, 이번에는 누구도 느려지지 않습니다. 위에서 사람들이 문패를 들고 내려오기 시작합니다. 이제는 수를 세지 않고 [slow]이름을 부르면서 옵니다.[/slow]
+> 밧줄을 걸고 다 같이 당기자 종이 천천히 일어섭니다. 핌이 노 끝으로 [gold]딱 한 번[/gold] 종을 칩니다. 소리는 둑을 넘어 골짜기 아래까지 퍼져 가는데, 이번에는 누구도 느려지지 않습니다. 위에서 사람들이 문패를 들고 내려오기 시작합니다. 이제는 수를 세지 않고 이름을 부르면서 옵니다.
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|

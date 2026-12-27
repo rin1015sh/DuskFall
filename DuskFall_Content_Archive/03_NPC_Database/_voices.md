@@ -211,11 +211,11 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [ask](../04_Dialogue_Database/dead_courier_talk.md#node-ask) | `a0` 1번; `a1` 1번; `a2` 1번 | 전령이 입을 열자 말보다 먼저 재가 흘러나옵니다. 그러고도 전할 것이 남은 모양입니다. 「[wave]…전달. 사항.[/wave]」 | `a0`, `a1`, `a2`, `rest` |
+| [ask](../04_Dialogue_Database/dead_courier_talk.md#node-ask) | `a0` 1번; `a1` 1번; `a2` 1번 | 전령이 입을 열자 말보다 먼저 재가 흘러나옵니다. 「[wave]…전달. 사항.[/wave]」 | `a0`, `a1`, `a2`, `rest` |
 | [a0](../04_Dialogue_Database/dead_courier_talk.md#node-a0) | `ask` 1번 | 「받는 이. 바르탄 영주 오드릭. 보내는 이. 저녁의 집. '올해는 열로 모자랍니다.' 이상.」 | `ask` |
 | [a1](../04_Dialogue_Database/dead_courier_talk.md#node-a1) | `ask` 2번 | 「재를 두른 자들. 숲을 태웠다. 숨을 데를 없애려고. 나는 거기 숨어 있었다.」 | `ask` |
 | [a2](../04_Dialogue_Database/dead_courier_talk.md#node-a2) | `ask` 3번 | 「받는 이. 집. 늦는다고. [fade]…많이 늦는다고.[/fade]」 | `ask` |
-| [rest](../04_Dialogue_Database/dead_courier_talk.md#node-rest) | `ask` 4번 | 가방 끈을 꼭 쥐고 있던 손가락이 스르르 풀립니다. 이제 전할 것을 다 전한 모양입니다. | 끝 |
+| [rest](../04_Dialogue_Database/dead_courier_talk.md#node-rest) | `ask` 4번 | 가방 끈을 꼭 쥐고 있던 손가락이 스르르 풀립니다. | 끝 |
 
 ## voice.dead_gaol_eight
 
@@ -374,7 +374,7 @@
 | [paid](../04_Dialogue_Database/law_confront.md#node-paid) | `greet` 2번; `returned` 1번 | 「받았어요. 장부에는 '물건값'이라고 적을게요. 다음에는 정말 물건값이면 좋겠네요.」 | — |
 | [bribed](../04_Dialogue_Database/law_confront.md#node-bribed) | `greet` 3번 | 금화를 받은 손이 슬그머니 닫힙니다. 「[wary]…제가 잘못 본 것 같네요. 오늘은 해가 좀 눈부셔서요.[/wary]」 | — |
 | [let_go](../04_Dialogue_Database/law_confront.md#node-let_go) | `greet` 4번 성공 | 당신을 가만히 보던 얼굴에서 한숨이 새어 나옵니다. 「[sad][slow]저도 그런 해가 있었어요.[/slow] 가요. 대신 여기서 그 얼굴로 다시 만나지는 말죠.[/sad]」 | — |
-| [let_go_lie](../04_Dialogue_Database/law_confront.md#node-let_go_lie) | `greet` 5번 성공 | 「[wary]…그래요? 옷이 비슷했나. 됐어요, 가 봐요.[/wary]」 돌아서 가는데 등 뒤로 시선이 한 번 더 따라붙습니다. 다 믿지는 않은 모양입니다. | — |
+| [let_go_lie](../04_Dialogue_Database/law_confront.md#node-let_go_lie) | `greet` 5번 성공 | 「[wary]…그래요? 옷이 비슷했나. 됐어요, 가 봐요.[/wary]」 돌아서 가는데 등 뒤로 시선이 한 번 더 따라붙습니다. | — |
 | [let_go_fear](../04_Dialogue_Database/law_confront.md#node-let_go_fear) | `greet` 6번 성공 | 상대가 주위를 둘러보고는 한 걸음 물러납니다. 「[tremble]…아니요.[/tremble] 저도 집에 가야죠. 저는 아무것도 못 봤어요.」 | — |
 | [unmoved](../04_Dialogue_Database/law_confront.md#node-unmoved) | `greet` 4번 실패 | 「[tired]그 말, 오늘만 세 번째예요. 다들 먹일 입이 있더라고요. 벌금은 {fine}닢 그대로예요.[/tired]」 | `greet` |
 | [insulted](../04_Dialogue_Database/law_confront.md#node-insulted) | `greet` 5번 실패; `greet` 6번 실패 | 상대의 표정이 굳더니 수첩에 줄 하나를 더 긋습니다. 「[angry]그렇게 나올 줄은 몰랐네요. 벌금을 더 적을게요. 이제 {fine}닢이에요.[/angry]」 | `greet` |

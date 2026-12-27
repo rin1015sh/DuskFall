@@ -55,12 +55,12 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 사이라. 나는 끝을 남길 거야. 믿어 줘. | 🎲 설득(매력) DC 16 | 성공 → [lower](#node-lower)<br>실패 → [fight](#node-fight)<br>실패 대답: 「[sad]믿어. 믿는데… 그 자리에 앉으면 다들 그렇게 말했을 거 아냐. 난 맹세했어.[/sad]」 당신을 겨눈 화살촉이 내내 떨리고 있었는데, 이제 떨리지 않습니다. 「[sad]…미안해. [drop]셋, 안 셀게.[/drop][/sad]」 | 구현 완료 — 엔진 실행 | `29` |
-| 2 | 이번엔 놓지 마. 쏘지 말고, 내 손을 잡아. | `sayra_let_go_revealed`<br>🎲 설득(매력) DC 12 | 성공 → [lower](#node-lower)<br>실패 → [fight](#node-fight)<br>실패 대답: 사이라의 왼손이 활에서 떨어질 듯하다가, 다시 꽉 쥡니다. 「[sad][tremble]그 손을 잡으면 활을 놓아야 하잖아.[/tremble] 이번엔… 이번엔 내가 할 일을 놓으면 안 돼.[/sad]」 화살촉의 떨림이 멎습니다. 「[sad]…미안해. [drop]셋, 안 셀게.[/drop][/sad]」 | 구현 완료 — 엔진 실행 | `42` |
-| 3 | 그럼 쏴. 이 손은 안 거둬. | — | → [fight](#node-fight) | 구현 완료 — 엔진 실행 | `58` |
+| 2 | 이번엔 놓지 마. 쏘지 말고, 내 손을 잡아. | `sayra_let_go_revealed`<br>🎲 설득(매력) DC 12 | 성공 → [lower](#node-lower)<br>실패 → [fight](#node-fight)<br>실패 대답: 사이라의 왼손이 활에서 떨어질 듯하다가, 다시 꽉 쥡니다. 「[sad][tremble]그 손을 잡으면 활을 놓아야 하잖아.[/tremble] 이번엔… 이번엔 내가 할 일을 놓으면 안 돼.[/sad]」 화살촉의 떨림이 멎습니다. 「[sad]…미안해. [drop]셋, 안 셀게.[/drop][/sad]」 | 구현 완료 — 엔진 실행 | `44` |
+| 3 | 그럼 쏴. 이 손은 안 거둬. | — | → [fight](#node-fight) | 구현 완료 — 엔진 실행 | `61` |
 
 ### node lower
 
-`data/dialogues/sayra_last.json:67` · 화자 사이라 벨 · **대화 끝**
+`data/dialogues/sayra_last.json:72` · 화자 사이라 벨 · **대화 끝**
 
 > 시위가 천천히 풀리고, 화살이 사이라의 발치에 떨어집니다. 「[tired]…15년 전엔 손을 놨는데. 오늘은 활을 놓네.[/tired]」 사이라가 다가와 당신 옆에 섭니다. 「[stern]끝, 남겨. [slow]약속해.[/slow][/stern]」
 
@@ -68,7 +68,7 @@ flowchart TD
 
 ### node fight
 
-`data/dialogues/sayra_last.json:81` · 화자 사이라 벨 · **대화 끝**
+`data/dialogues/sayra_last.json:86` · 화자 사이라 벨 · **대화 끝**
 
 > 당신을 겨눈 화살촉이 내내 떨리고 있었는데, 이제 떨리지 않습니다. 「[sad]…미안해. [drop]셋, 안 셀게.[/drop][/sad]」
 
@@ -86,4 +86,4 @@ flowchart TD
 | 켜지는 깃발·태그 | 그 뒤 영향받는 콘텐츠 |
 |---|---|
 | [`sayra_lowered_bow`](../10_World_State_and_Flags/flags_stuv.md#sayra_lowered_bow) | 퀘스트 [놓은 손](../05_Quest_Database/cq_sayra.md) — 퀘스트 단계 lowered (완료) |
-| [`sayra_fought_last`](../10_World_State_and_Flags/flags_stuv.md#sayra_fought_last) | [해시계탑](../02_World_and_Maps/gnomon.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra_foe`) — 인물·적 등장 조건<br>퀘스트 [놓은 손](../05_Quest_Database/cq_sayra.md) — 퀘스트 단계 fought (완료)<br>에필로그 `sayra/sayra_1` — 에필로그 장면<br>에필로그 `sayra/sayra_2` — 에필로그 장면 |
+| [`sayra_fought_last`](../10_World_State_and_Flags/flags_stuv.md#sayra_fought_last) | [해시계탑](../02_World_and_Maps/gnomon.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra_foe`) — 인물·적 등장 조건<br>퀘스트 [놓은 손](../05_Quest_Database/cq_sayra.md) — 퀘스트 단계 fought (완료)<br>에필로그 `sayra/sayra_1` — 에필로그 장면<br>에필로그 `sayra/sayra_2` — 에필로그 장면<br>에필로그 `love_sayra` — 에필로그 묶음 love_sayra(꺼져 있어야 함) |

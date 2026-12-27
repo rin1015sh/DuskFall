@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [초소 지하 감방](../02_World_and_Maps/tithe_cells.md)의 [들보에 깔린 남자](../03_NPC_Database/tc_corin.md)에게 말 걸기(칸 9,21) | 꺼짐(`tc_freed_corin`) 그리고 꺼짐(`dead_tc_corin`) | `data/maps/tithe_cells.json:78` |
-| [초소 지하 감방](../02_World_and_Maps/tithe_cells.md)의 [돌을 파내는 아이](../03_NPC_Database/tithe_cells__bessa.md)에게 말 걸기(칸 10,21) | 꺼짐(`tc_freed_corin`) | `data/maps/tithe_cells.json:91` |
+| [초소 지하 감방](../02_World_and_Maps/tithe_cells.md)의 [들보에 깔린 남자](../03_NPC_Database/tc_corin.md)에게 말 걸기(칸 9,26) | 꺼짐(`tc_freed_corin`) 그리고 꺼짐(`dead_tc_corin`) | `data/maps/tithe_cells.json:156` |
+| [초소 지하 감방](../02_World_and_Maps/tithe_cells.md)의 [돌을 파내는 아이](../03_NPC_Database/tithe_cells__bessa.md)에게 말 걸기(칸 10,26) | 꺼짐(`tc_freed_corin`) | `data/maps/tithe_cells.json:169` |
 
 ## 시작 노드
 

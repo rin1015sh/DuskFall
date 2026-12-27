@@ -180,7 +180,7 @@ def body(c, r, F, full=True):
     if po:
         o += ['**이야기에 따라 옮겨 서는 자리**(파티가 보지 않을 때 옮긴다)', '', table(['맵', '칸', '배치 id', '옮기는 조건', '대화'], [[L('map', m), '%d,%d' % tuple(q['cell']), '`%s`' % s, cond_ko(q.get('when')) or '항상', L('dlg', q['dialogue']) if q.get('dialogue') else ''] for m, s, q in po])]
     if r['figures']:
-        o += ['**장면 인물로 놓인 자리(대화 불가, 그림만)**', '', table(['맵', '칸', '조건', '원본'], [[L('map', s['map']), '%d,%d' % tuple(s['cell']), s['cond'] or '항상', '`%s`' % s['src']] for s in r['figures']])]
+        o += ['**장면 인물로 놓인 자리**', '', table(['맵', '칸', '조건', '원본'], [[L('map', s['map']), '%d,%d' % tuple(s['cell']), s['cond'] or '항상', '`%s`' % s['src']] for s in r['figures']])]
     lk = next((s['look'] for s in r['spawns'] if s['look']), None)
     if r['spawns']:
         img = [db.kind['monster'][m]['art'].get('image', '') for m in r['monsters']]

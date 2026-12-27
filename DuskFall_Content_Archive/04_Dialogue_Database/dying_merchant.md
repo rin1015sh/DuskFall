@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [쓰러진 상인 하몬](../03_NPC_Database/hamon.md)에게 말 걸기(칸 82,128) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:86` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [쓰러진 상인 하몬](../03_NPC_Database/hamon.md)에게 말 걸기(칸 82,128) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:717` |
 
 ## 시작 노드
 
@@ -64,14 +64,14 @@ flowchart TD
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
 | 1 | 정신 차려요. 손 치워 봐요, 상처 좀 볼게요. | — | → [wound](#node-wound) | 구현 완료 — 엔진 실행 | `19` |
-| 2 | 당신 마차에 창살이 달려 있네요. 나도 저기 실려 왔어요. | `tc_prisoner` 그리고 꺼짐(`tc_wagon_said`) | → [tc_wagon](#node-tc_wagon) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `26` |
-| 3 | 이거 뭐예요? 우리 손등에 있는 거. | — | → [mark](#node-mark) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `37` |
-| 4 | 고블린은 몇이었어요? 어디로 갔어요? | — | → [goblins](#node-goblins) | 구현 완료 — 엔진 실행 | `44` |
-| 5 | 끝까지 여기 있을게요. 이름이 뭐예요? | ([직업: cleric] 또는 [직업: paladin] 또는 [숙련: medicine]) 그리고 꺼짐(`tl_stay_said`) | → [tl_stay](#node-tl_stay) | 구현 완료 — 엔진 실행 | `51` |
+| 2 | 당신 마차에 창살이 달려 있네요. 나도 저기 실려 왔어요. | `tc_prisoner` 그리고 꺼짐(`tc_wagon_said`) | → [tc_wagon](#node-tc_wagon) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `27` |
+| 3 | 이거 뭐예요? 우리 손등에 있는 거. | — | → [mark](#node-mark) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `39` |
+| 4 | 고블린은 몇이었어요? 어디로 갔어요? | — | → [goblins](#node-goblins) | 구현 완료 — 엔진 실행 | `46` |
+| 5 | 끝까지 여기 있을게요. 이름이 뭐예요? | ([직업: cleric] 또는 [직업: paladin] 또는 [숙련: medicine]) 그리고 꺼짐(`tl_stay_said`) | → [tl_stay](#node-tl_stay) | 구현 완료 — 엔진 실행 | `53` |
 
 ### node tc_wagon
 
-`data/dialogues/dying_merchant.json:64` · 화자 쓰러진 상인 하몬
+`data/dialogues/dying_merchant.json:66` · 화자 쓰러진 상인 하몬
 
 > 남자가 당신을 다시 봅니다. 이번에는 오래 봅니다. 「…열일곱 자루. 밀가루랬어. [slow]밤에만 실으래. 묻지 말래.[/slow] 삯이 두 배라 안 물었어.」 피 묻은 손이 눈을 가립니다. 「[tremble]자루가 울더라고. 고양이가 들었나 했지. 그렇게 생각하기로 했지.[/tremble]」
 
@@ -79,12 +79,12 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 저기 서 있는 용병은요? 저 사람도 알았어요? | — | → [tc_guard](#node-tc_guard) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `77` |
-| 2 | …손 치워 봐요. 상처 좀 볼게요. | — | → [wound](#node-wound) | 구현 완료 — 엔진 실행 | `84` |
+| 1 | 저기 서 있는 용병은요? 저 사람도 알았어요? | — | → [tc_guard](#node-tc_guard) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `79` |
+| 2 | …손 치워 봐요. 상처 좀 볼게요. | — | → [wound](#node-wound) | 구현 완료 — 엔진 실행 | `86` |
 
 ### node tc_guard
 
-`data/dialogues/dying_merchant.json:93` · 화자 쓰러진 상인 하몬
+`data/dialogues/dying_merchant.json:96` · 화자 쓰러진 상인 하몬
 
 > 「아니. 그 친구는 밀가루 지키는 줄 알아. 한 번 묻더라고. 밀가루가 왜 이렇게 가볍냐고. [fade]내가… 웃어넘겼어.[/fade]」
 
@@ -92,11 +92,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | …손 치워 봐요. 상처 좀 볼게요. | — | → [wound](#node-wound) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `106` |
+| 1 | …손 치워 봐요. 상처 좀 볼게요. | — | → [wound](#node-wound) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `109` |
 
 ### node wound
 
-`data/dialogues/dying_merchant.json:115` · 화자 쓰러진 상인 하몬 · **대화 끝**
+`data/dialogues/dying_merchant.json:119` · 화자 쓰러진 상인 하몬 · **대화 끝**
 
 > 손을 치우자 배에 난 [red]깊은 상처[/red]가 보입니다. 이미 손쓸 수 있는 때는 지났습니다. 「[tired]됐어, 됐어. [slow]장사꾼은 손해 보는 셈은 할 줄 알아.[/slow] …잿개울. 골짜기 지나 길가 사당에, 사제가 있댔어. 사람도 고치고 죽은 것도 눕힌다고. 거기로 가. 그 손 보여 줘.[/tired]」 남자가 턱으로 마차를 가리킵니다. 「[tired]궤짝. 바닥 고리를 당기면 열려. 빵이야. …이젠 아무나 먹으라고 해.[/tired]」
 
@@ -104,7 +104,7 @@ flowchart TD
 
 ### node mark
 
-`data/dialogues/dying_merchant.json:137` · 화자 쓰러진 상인 하몬
+`data/dialogues/dying_merchant.json:141` · 화자 쓰러진 상인 하몬
 
 > 「[fear]몰라. 아프지도 않아. 이만큼 생겼으면 아파야 되잖아. 안 아파. 그게 더, 염병… 잿개울 사당에 사제가 있댔어. 거기 가 봐.[/fear]」
 
@@ -112,21 +112,21 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 당신은요? 배에서 피가 나잖아요. | — | → [wound](#node-wound) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `150` |
+| 1 | 당신은요? 배에서 피가 나잖아요. | — | → [wound](#node-wound) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `154` |
 
 ### node goblins
 
-`data/dialogues/dying_merchant.json:159` · 화자 쓰러진 상인 하몬
+`data/dialogues/dying_merchant.json:164` · 화자 쓰러진 상인 하몬
 
 > 「넷, 다섯. 눈이 굶었어. 우리 짐을, 빵부터 뜯더라고. …저기 서 있는 용병. 행렬 호위. 사흘째 저러고 있어. 고집이 더럽게 세.」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 얘기는 그만하고, 당신부터 봐요. 두고는 못 가요. | — | → [wound](#node-wound) | 구현 완료 — 엔진 실행 | `166` |
+| 1 | 얘기는 그만하고, 당신부터 봐요. 두고는 못 가요. | — | → [wound](#node-wound) | 구현 완료 — 엔진 실행 | `171` |
 
 ### node tl_stay
 
-`data/dialogues/dying_merchant.json:175` · 화자 쓰러진 상인 하몬
+`data/dialogues/dying_merchant.json:181` · 화자 쓰러진 상인 하몬
 
 > 당신이 곁에 앉자 남자의 가쁜 숨이 조금 느려집니다. 「하몬. 하몬 텔. …마차 바닥 판자 하나가 들려. 거기 있는 거, [slow]딸 주려고 산 건데.[/slow] 셈이 이상하게 됐네. [fade]네가 가져.[/fade]」
 
@@ -134,7 +134,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 하몬. 손 치워 봐요. 배 좀 볼게요. | — | → [wound](#node-wound) | 구현 완료 — 엔진 실행 | `192` |
+| 1 | 하몬. 손 치워 봐요. 배 좀 볼게요. | — | → [wound](#node-wound) | 구현 완료 — 엔진 실행 | `198` |
 
 ## 끝나는 길
 

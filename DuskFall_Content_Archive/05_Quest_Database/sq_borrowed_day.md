@@ -112,8 +112,8 @@ flowchart TD
 
 **대화 태그 `lm_ledger`**
 
-- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 빚 장부 `debt_ledger` (살펴보기 성공) · `data/maps/lent_market.json:1643`
-- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 빚 장부 `debt_ledger` (살펴보기 실패) · `data/maps/lent_market.json:1643`
+- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 빚 장부 `debt_ledger` (살펴보기 성공) · `data/maps/lent_market.json:1905`
+- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 빚 장부 `debt_ledger` (살펴보기 실패) · `data/maps/lent_market.json:1905`
 
 ## 단계와 풀이 길
 
@@ -148,7 +148,7 @@ flowchart TD
 
 조건: 대화 태그 `lm_loophole`
 
-- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 빌린 하루의 계약서 `lent_contract` (살펴보기 성공) → [`lm_loophole`](../10_World_State_and_Flags/flags_klmn.md#lm_loophole) · `data/maps/lent_market.json:1437`
+- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 빌린 하루의 계약서 `lent_contract` (살펴보기 성공) → [`lm_loophole`](../10_World_State_and_Flags/flags_klmn.md#lm_loophole) · `data/maps/lent_market.json:1694`
 
 ### ledger
 
@@ -158,8 +158,8 @@ flowchart TD
 
 조건: 대화 태그 `lm_ledger`
 
-- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 빚 장부 `debt_ledger` (살펴보기 성공) → [`lm_ledger`](../10_World_State_and_Flags/flags_klmn.md#lm_ledger) · `data/maps/lent_market.json:1643`
-- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 빚 장부 `debt_ledger` (살펴보기 실패) → [`lm_ledger`](../10_World_State_and_Flags/flags_klmn.md#lm_ledger) · `data/maps/lent_market.json:1643`
+- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 빚 장부 `debt_ledger` (살펴보기 성공) → [`lm_ledger`](../10_World_State_and_Flags/flags_klmn.md#lm_ledger) · `data/maps/lent_market.json:1905`
+- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 빚 장부 `debt_ledger` (살펴보기 실패) → [`lm_ledger`](../10_World_State_and_Flags/flags_klmn.md#lm_ledger) · `data/maps/lent_market.json:1905`
 
 ### paid — 완료
 
@@ -234,9 +234,9 @@ flowchart TD
 
 조건: 깃발 `dead_dariya`
 
-- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya_square`) (조건 `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`); `dariya_square` 죽음) → [`dead_dariya`](../10_World_State_and_Flags/flags_def.md#dead_dariya) · `data/maps/calledan.json:1481`
-- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya_gate`) (조건 `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 (`act3_with_ashcloak` 또는 `act3_with_house` 또는 `act3_alone` 또는 `square_passed`); `dariya_gate` 죽음) → [`dead_dariya`](../10_World_State_and_Flags/flags_def.md#dead_dariya) · `data/maps/calledan.json:1483`
-- [하루장터](../02_World_and_Maps/lent_market.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya`) (조건 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`); `dariya` 죽음) → [`dead_dariya`](../10_World_State_and_Flags/flags_def.md#dead_dariya) · `data/maps/lent_market.json:31`
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya_square`) (조건 `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`); `dariya_square` 죽음) → [`dead_dariya`](../10_World_State_and_Flags/flags_def.md#dead_dariya) · `data/maps/calledan.json:3660`
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya_gate`) (조건 `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 (`act3_with_ashcloak` 또는 `act3_with_house` 또는 `act3_alone` 또는 `square_passed`); `dariya_gate` 죽음) → [`dead_dariya`](../10_World_State_and_Flags/flags_def.md#dead_dariya) · `data/maps/calledan.json:3684`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya`) (조건 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`); `dariya` 죽음) → [`dead_dariya`](../10_World_State_and_Flags/flags_def.md#dead_dariya) · `data/maps/lent_market.json:242`
 
 ## 닫히는 조건
 

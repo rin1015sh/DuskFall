@@ -19,11 +19,11 @@ const ROUTES := {
 }
 ## 이야기 차례. 허브(호박 평원)는 곁 맵을 하나씩 다녀온다
 const ORDER := ["tithe_cells", "ashbrook_vale", "ember_road", "vartan_march", "amber_fields", "house_of_evening", "amber_fields", "old_observatory",
-	"amber_fields", "seventh_gate", "amber_fields", "olune_sanctum", "amber_fields", "amber_garden", "amber_fields", "calledan", "gnomon"]
+	"amber_fields", "high_pass", "seventh_gate", "high_pass", "amber_fields", "olune_sanctum", "amber_fields", "amber_garden", "amber_fields", "calledan", "gnomon"]
 ## 월드 확장 여섯 지역을 모두 들르는 길(본편은 꼭 지나야 하는 곳만)
-const REGIONS := ["drowned_bells", "noonhold", "lent_market", "greyear_warren", "starwreck", "lightless_gaol"]
-const ORDER_SIDE := ["tithe_cells", "ashbrook_vale", "drowned_bells", "ashbrook_vale", "ember_road", "noonhold", "ember_road", "vartan_march", "amber_fields",
-	"lent_market", "amber_fields", "greyear_warren", "amber_fields", "starwreck", "amber_fields", "calledan", "lightless_gaol", "calledan", "gnomon"]
+const REGIONS := ["drowned_bells", "noonhold", "lent_market", "greyear_warren", "starwreck", "lightless_gaol", "charcoal_wood", "frozen_ford", "giant_stair", "name_library", "memory_arena"]
+const ORDER_SIDE := ["tithe_cells", "ashbrook_vale", "drowned_bells", "ashbrook_vale", "ember_road", "charcoal_wood", "ember_road", "noonhold", "ember_road", "vartan_march", "amber_fields",
+	"lent_market", "amber_fields", "greyear_warren", "amber_fields", "starwreck", "amber_fields", "frozen_ford", "amber_fields", "giant_stair", "amber_fields", "calledan", "lightless_gaol", "calledan", "name_library", "memory_arena", "name_library", "calledan", "gnomon"]
 const ORDER_MIN := ["tithe_cells", "ashbrook_vale", "ember_road", "vartan_march", "amber_fields", "calledan", "gnomon"]
 
 var _done := false
@@ -51,6 +51,7 @@ func _process(_d: float) -> bool:
 		print("== 길 %s: %s" % [name, end])
 		for r: Dictionary in s.rows:
 			print("   ", JSON.stringify(r))
+		print("   호감도 ", JSON.stringify(s.w.get("favor", {})), " 따짐·떠남 ", s.w["flags"].keys().filter(func(f: String) -> bool: return f.begins_with("favor_") or f.ends_with("_walked_out")))
 		for f: String in s.fights:
 			print("   전투 ", f)
 		for b: String in s.bugs:

@@ -20,10 +20,10 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | 일곱째 관문 광장 | 38,55 | `awake_0` | 중립 | `seventh_anchor_cut` | [gate_villager](../04_Dialogue_Database/gate_villager.md) | `data/maps/seventh_gate.json:797` |
-| [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | 일곱째 관문 광장 | 42,53 | `awake_1` | 중립 | `seventh_anchor_cut` | [gate_villager](../04_Dialogue_Database/gate_villager.md) | `data/maps/seventh_gate.json:809` |
-| [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | 일곱째 관문 광장 | 33,46 | `awake_2` | 중립 | `seventh_anchor_cut` | [gate_villager](../04_Dialogue_Database/gate_villager.md) | `data/maps/seventh_gate.json:821` |
-| [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | 일곱째 관문 광장 | 47,46 | `awake_3` | 중립 | `seventh_anchor_cut` | [gate_villager](../04_Dialogue_Database/gate_villager.md) | `data/maps/seventh_gate.json:833` |
+| [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | 일곱째 관문 광장 | 38,55 | `awake_0` | 중립 | `seventh_anchor_cut` | [gate_villager](../04_Dialogue_Database/gate_villager.md) | `data/maps/seventh_gate.json:867` |
+| [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | 일곱째 관문 광장 | 42,53 | `awake_1` | 중립 | `seventh_anchor_cut` | [gate_villager](../04_Dialogue_Database/gate_villager.md) | `data/maps/seventh_gate.json:879` |
+| [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | 일곱째 관문 광장 | 33,46 | `awake_2` | 중립 | `seventh_anchor_cut` | [gate_villager](../04_Dialogue_Database/gate_villager.md) | `data/maps/seventh_gate.json:891` |
+| [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | 일곱째 관문 광장 | 47,46 | `awake_3` | 중립 | `seventh_anchor_cut` | [gate_villager](../04_Dialogue_Database/gate_villager.md) | `data/maps/seventh_gate.json:903` |
 
 겉모습: 인형 설정 `{"hair": "#4a3020", "skin": "#c8a080", "tunic": "#5a6a50", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

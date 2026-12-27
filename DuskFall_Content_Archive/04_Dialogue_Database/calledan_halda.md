@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [할다](../03_NPC_Database/halda.md)에게 말 걸기(칸 58,78) | `bell_5` 그리고 `act1_refugees_saved` 그리고 꺼짐(`dead_halda`) | `data/maps/calledan.json:1495` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [할다](../03_NPC_Database/halda.md)에게 말 걸기(칸 58,78) | `bell_5` 그리고 `act1_refugees_saved` 그리고 꺼짐(`dead_halda`) | `data/maps/calledan.json:3814` |
 
 ## 시작 노드
 
@@ -88,7 +88,7 @@ flowchart TD
 
 ### node fed
 
-`data/dialogues/calledan_halda.json:46` · 화자 할다
+`data/dialogues/calledan_halda.json:47` · 화자 할다
 
 > 할다는 보급품을 자루에 넣지 않고 두 손으로 받아 듭니다. 「[smile][slow]…이건 외상 아니에요.[/slow] 저울 없이 받은 건 갚는 법이 달라요. 광장 사람들한테 당신 얘기를 할게요. 나쁜 얘기 빼고.[/smile]」
 
@@ -96,11 +96,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 나쁜 얘기도 조금은 해도 돼요. | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, fight, king, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `46` |
+| 1 | 나쁜 얘기도 조금은 해도 돼요. | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, fight, king, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `47` |
 
 ### node square
 
-`data/dialogues/calledan_halda.json:47` · 화자 할다
+`data/dialogues/calledan_halda.json:48` · 화자 할다
 
 > 「알아요. 헌납의 밤도 광장이었어요. 그때는 다들 줄을 섰죠. 이번엔 줄 말고 뒷문 쪽에 서 있으라고 할게요. 서로 손 잡고요. 뛰면 넘어지니까.」
 
@@ -108,11 +108,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 네. 손 놓지 말라고 해 주세요. | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, fight, king, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `60` |
+| 1 | 네. 손 놓지 말라고 해 주세요. | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, fight, king, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `61` |
 
 ### node bye
 
-`data/dialogues/calledan_halda.json:69` · 화자 할다 · **대화 끝**
+`data/dialogues/calledan_halda.json:71` · 화자 할다 · **대화 끝**
 
 > 「[smile]살아서 봐요. 그게 제일 싼 거예요.[/smile]」
 

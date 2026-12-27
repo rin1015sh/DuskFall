@@ -4,7 +4,7 @@
 |---|---|
 | 게임 화면 이름 | 사이라 벨, 재망토 부관 사이라 |
 | 영어 이름 | Sayra Bell |
-| 상태 | **구현 완료** |
+| 상태 | **부분 구현** |
 | 한 사람으로 묶은 근거 | 동료 이름 |
 | 소속(세력) | `ashcloak`, `top_sayra` — 공동체 잿빛 망토 |
 | 맵 | [캠프](../02_World_and_Maps/camp.md), [언덕길](../02_World_and_Maps/ember_road.md), [해시계탑](../02_World_and_Maps/gnomon.md), [일곱째 관문](../02_World_and_Maps/seventh_gate.md) |
@@ -30,7 +30,7 @@
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
 | [캠프](../02_World_and_Maps/camp.md) | — | 3,5 | `sayra` | 동료 | `act1_refugees_saved` 그리고 `ashcloak_truce` | [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) | `data/maps/camp.json:146` |
-| [언덕길](../02_World_and_Maps/ember_road.md) | 바위 협로 | 40,29 | `sayra` | 적 | 항상 | [ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md) | `data/maps/ember_road.json:80` |
+| [언덕길](../02_World_and_Maps/ember_road.md) | 바위 협로 | 40,29 | `sayra` | 적 | 항상 | [ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md) | `data/maps/ember_road.json:562` |
 | [해시계탑](../02_World_and_Maps/gnomon.md) | (이름 없는 구역 `gnomon_top`) > 꼭대기 — 해시계 바늘 끝 | 185,43 | `sayra_foe` | 적 | `sayra_fought_last` | — | `data/maps/gnomon.json:1233` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_archer.webp`, `res://assets/actors/monsters/raider_archer.webp`
@@ -60,7 +60,7 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/recruit_sayra.md#node-greet) | `why` 2번 | 모닥불 가장자리에 재로 물들인 망토를 두른 궁수가 서 있습니다. 활은 등에 메고 있으니 싸우러 온 것은 아닌 모양입니다. 「[wary]헌납 막았다며. 바르탄 영주한테서 일흔 명을. …우린 그런 거 안 해. 막는 쪽이 아니라, 쏘는 쪽이라.[/wary]」<br>— 자동 판정 `sayra_glove`: 사이라가 왼손 장갑을 자꾸 고쳐 낍니다. 당신은 언덕길에서도 똑같은 모습을 봤습니다. | `hint`, `leave`, `mark`, `why` |
+| [greet](../04_Dialogue_Database/recruit_sayra.md#node-greet) | `why` 2번 | 모닥불 가장자리에 재로 물들인 망토를 두른 궁수가 서 있습니다. 활은 등에 메고 있습니다. 「[wary]헌납 막았다며. 바르탄 영주한테서 일흔 명을. …우린 그런 거 안 해. 막는 쪽이 아니라, 쏘는 쪽이라.[/wary]」<br>— 자동 판정 `sayra_glove`: 사이라가 왼손 장갑을 자꾸 고쳐 낍니다. 당신은 언덕길에서도 똑같은 모습을 봤습니다. | `hint`, `leave`, `mark`, `why` |
 | [why](../04_Dialogue_Database/recruit_sayra.md#node-why) | `greet` 1번 | 「[wary]단장님 편지. 전하러. [fade]그리고…[/fade][/wary]」 말은 거기서 끊기고, 사이라의 손이 장갑으로 갑니다. | `greet`, `mark` |
 | [hint](../04_Dialogue_Database/recruit_sayra.md#node-hint) | `greet` 3번 | 「너희가 말을 잘해서. …아니, 거짓말. [slow]손이 말을 안 들었어.[/slow] 이유는 있고.」 | `mark` |
 | [mark](../04_Dialogue_Database/recruit_sayra.md#node-mark) | `greet` 2번; `why` 1번; `hint` 1번 | 사이라가 장갑을 벗어 손등을 보여 줍니다. 당신의 것과 닮은 [gold]잿빛 반원[/gold]이 있습니다. 「[sad]너희랑 같은 밤에 생겼어. 언덕길에서 너희 손등 보는데 내 손이 화끈거리더라. 재망토는 낙인자를 쏴. 예외 없어. 단장님이 알면… 못 쏘실 거야. 나는. 그럼 단장님이 무너져. [tremble]시발, 차라리 쏘시면 좋겠는데.[/tremble][/sad]」 | `refuse`, `tell_first` |
@@ -69,7 +69,7 @@
 | [if_not](../04_Dialogue_Database/recruit_sayra.md#node-if_not) | `refuse` 1번 | 사이라가 입을 열었다가 그냥 닫습니다. 그런 경우는 생각해 본 적이 없는 얼굴입니다. 「[fade]…그건, 내일.[/fade]」 | 끝 |
 | [settle](../04_Dialogue_Database/recruit_sayra.md#node-settle) | `refuse` 2번 | 사이라는 정말로 불에서 열 걸음을 셉니다. 그리고 거기 앉아, 활을 무릎에 올려놓습니다. 시위는 걸지 않았습니다. | 끝 |
 | [watching](../04_Dialogue_Database/recruit_sayra.md#node-watching) | 시작 | 사이라는 열 걸음 밖에서 꼼짝도 않고 앉아 있습니다. 「[wary]자. 깨어 있으면 못 보잖아.[/wary]」 | 끝 |
-| [morning](../04_Dialogue_Database/recruit_sayra.md#node-morning) | 시작 | 사이라는 불에서 세 걸음 떨어진 데 앉아 있습니다. 밤사이 일곱 걸음을 옮겨 온 모양입니다. 눈 밑이 거뭇합니다. 「[tired]안 번졌어. 밤새 봤는데. 너도, [slow]…나도.[/slow] 한 명은 잠꼬대로 빵을 찾더라. 그런 걸 쏘라고 배웠어, 내가.[/tired]」 | `doubt`, `join`, `leave`, `tell_after` |
+| [morning](../04_Dialogue_Database/recruit_sayra.md#node-morning) | 시작 | 사이라는 불에서 세 걸음 떨어진 데 앉아 있습니다. 밤사이 일곱 걸음을 옮겨 왔습니다. 눈 밑이 거뭇합니다. 「[tired]안 번졌어. 밤새 봤는데. 너도, [slow]…나도.[/slow] 한 명은 잠꼬대로 빵을 찾더라. 그런 걸 쏘라고 배웠어, 내가.[/tired]」 | `doubt`, `join`, `leave`, `tell_after` |
 | [doubt](../04_Dialogue_Database/recruit_sayra.md#node-doubt) | `morning` 2번; `tell_after` 2번 | 「손은 봤어. 안 번져.」 사이라가 당신을 봅니다. 활을 겨눌 때의 눈입니다. 「근데 너희가 한 일도 들었거든. 낙인 때문이 아니라 그냥 그런 놈들이면, 그건 내가 뭘 봐야 알아?」 | `join`, `leave` |
 | [tell_after](../04_Dialogue_Database/recruit_sayra.md#node-tell_after) | `morning` 3번 | 「[sad]…못 해. 아직은.[/sad]」 사이라가 장갑 낀 손을 겨드랑이에 끼웁니다. 「한 명으로는 안 믿으셔. 하룻밤으로도. 더 오래 보고, 그다음에. [slow]그때까지는 가까이 있어야 돼.[/slow]」 | `doubt`, `join`, `leave` |
 | [join](../04_Dialogue_Database/recruit_sayra.md#node-join) | `morning` 1번; `doubt` 1번; `tell_after` 1번 | 「좋아. 활은 내가 들게. 뭐가 됐든… 쏠 때 쏘는 사람 하나는 있어야 하니까.」 사이라가 일어나 불가로 옵니다. 세 걸음, 두 걸음. 그러고는 불을 쬐는 법을 잊은 사람처럼 손을 어정쩡하게 내밉니다. | 끝 |
@@ -86,18 +86,72 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/ashcloak_ambush.md#node-greet) | 시작 | 「[stern]거기 서. 소매 걷어. 손등.[/stern]」 바위 위에서 활시위 당기는 소리가 들립니다. 당신의 손등을 본 궁수가 짧게 숨을 내쉽니다. 「[tired]…역시. 반쪽 해네. 미안한데, 너희는 여기까지야.[/tired]」<br>— 자동 판정 `ashcloak_reluctant`: 시위는 팽팽한데 목소리는 몹시 지쳐 있습니다. 미안하다고 할 때마다 활끝이 조금씩 처지는 것도 보입니다. 아무래도 쏘고 싶지 않은 모양입니다.<br>— 자동 판정 `ashcloak_heraldry`: 당신은 재로 물들인 저 망토를 알아봅니다. 사라진 왕국 에셀모어의 기사들이 입는 상복입니다. | `fight`, `heraldry`, `mera`, `torvan`, `why`, `withdraw` |
+| [greet](../04_Dialogue_Database/ashcloak_ambush.md#node-greet) | 시작 | 「[stern]거기 서. 소매 걷어. 손등.[/stern]」 바위 위에서 활시위 당기는 소리가 들립니다. 당신의 손등을 본 궁수가 짧게 숨을 내쉽니다. 「[tired]…역시. 반쪽 해네. 미안한데, 너희는 여기까지야.[/tired]」<br>— 자동 판정 `ashcloak_reluctant`: 시위는 팽팽한데 목소리는 몹시 지쳐 있습니다. 미안하다고 할 때마다 활끝이 조금씩 처지는 것도 보입니다.<br>— 자동 판정 `ashcloak_heraldry`: 당신은 재로 물들인 저 망토를 알아봅니다. 사라진 왕국 에셀모어의 기사들이 입는 상복입니다. | `fight`, `heraldry`, `mera`, `torvan`, `why`, `withdraw` |
 | [heraldry](../04_Dialogue_Database/ashcloak_ambush.md#node-heraldry) | `greet` 3번 | 「[tired]응. 상복이야. 15년째 장례 중이거든. 끝나질 않아서… 아직 못 벗었어.[/tired]」 | `why` |
 | [torvan](../04_Dialogue_Database/ashcloak_ambush.md#node-torvan) | `greet` 4번 | 토르방이 당신 앞으로 나섭니다. 토르방: 「[stern]일곱째 관문. 그날 명령 들고 온 놈들. [b]그 망토였다.[/b][/stern]」 겨누고 있던 사이라의 활끝이 흔들립니다. 「[surprise]…관문 경비병? 살아 있었어? 그럼 너는 알겠네. 우리가 왜 이러는지.[/surprise]」 | `why` |
 | [why](../04_Dialogue_Database/ashcloak_ambush.md#node-why) | `greet` 2번; `heraldry` 1번; `torvan` 1번; `mera` 2번 | 「[stern]몰라? 그게 제일 위험해. 15년 전에도 그랬어. 일곱이 그걸 지녔는데 뭔지는 하나도 몰랐고, 그날 해가 멈췄어. [gold]베스페론[/gold] 왕이 고른 일곱이었어. 그 왕이 지금 또 고르고 있어. …[drop]너희를.[/drop][/stern]」 | `decide`, `vesperon` |
 | [vesperon](../04_Dialogue_Database/ashcloak_ambush.md#node-vesperon) | `why` 1번 | 「[angry]미친 왕. 에셀모어의 마지막 왕. 해를 지평선에 못 박은 놈.[/angry]」 당신의 얼굴을 살피던 사이라가 활을 조금 내립니다. 「[surprise]…진짜 처음 듣는 얼굴이네. 하, 젠장.[/surprise]」 | `decide`, `isern` |
 | [isern](../04_Dialogue_Database/ashcloak_ambush.md#node-isern) | `vesperon` 1번 | 이세른이 허리를 굽혀 펜을 줍는데, 그 손이 떨리고 있습니다. 이세른: 「괜찮아요. 정확히는 손이 미끄러졌을 뿐이고, 저 사람의 이야기와는 아무 관계도 없는 일이에요. …계속하세요.」 | `decide` |
 | [decide](../04_Dialogue_Database/ashcloak_ambush.md#node-decide) | `why` 2번; `vesperon` 2번; `isern` 1번; `mera` 1번 실패 | 「[stern]할 말 있으면 지금 해. 없으면… 빨리 끝낼게.[/stern]」 | `fight`, `truce`, `withdraw` |
-| [truce](../04_Dialogue_Database/ashcloak_ambush.md#node-truce) | `decide` 1번 성공; `decide` 2번 성공; `decide` 3번 성공; `mera` 1번 성공 | 사이라가 제일 먼저 시위를 풉니다. 「[tired]…내려. 다들 내려.[/tired]」 그 말에 바위 위 여기저기서 참았던 숨을 내쉽니다. 쏘고 싶던 사람은 없었던 모양입니다. 「[stern]오늘은 안 쏴. 근데 그게 번지는 거 보이면, 다음엔 말 안 걸어. 단장님한테 너희 얘기 해 둘게. 마로크 엘스. 경계 안에서 만나게 될 거야. 아마.[/stern]」 | 끝 |
+| [truce](../04_Dialogue_Database/ashcloak_ambush.md#node-truce) | `decide` 1번 성공; `decide` 2번 성공; `decide` 3번 성공; `mera` 1번 성공 | 사이라가 제일 먼저 시위를 풉니다. 「[tired]…내려. 다들 내려.[/tired]」 그 말에 바위 위 여기저기서 참았던 숨을 내쉽니다. 「[stern]오늘은 안 쏴. 근데 그게 번지는 거 보이면, 다음엔 말 안 걸어. 단장님한테 너희 얘기 해 둘게. 마로크 엘스. 경계 안에서 만나게 될 거야. 아마.[/stern]」 | 끝 |
 | [withdraw](../04_Dialogue_Database/ashcloak_ambush.md#node-withdraw) | `greet` 5번 성공; `decide` 4번 성공 | 기사 하나가 먼저 활을 내립니다. 사이라가 그쪽을 노려보지만 말리지는 않습니다. 「[stern]…내려. 다 내려. 착각하지 마. 너희가 센 게 아니라 우리가 지친 거야. 그 손, [gold]베스페론[/gold]이 고른 손이야. 안 끝났어.[/stern]」 | 끝 |
 | [fight](../04_Dialogue_Database/ashcloak_ambush.md#node-fight) | `greet` 5번 실패; `greet` 6번; `decide` 1번 실패; `decide` 2번 실패; `decide` 3번 실패; `decide` 4번 실패 | 시위가 끝까지 당겨집니다. 사이라의 손이 내내 떨리고 있었는데, 이제 떨리지 않습니다. 「[angry]빌어먹을. …베스페론한테 넘기느니 여기서 끝내. 셋 세면 쏜다. [drop]하나.[/drop][/angry]」 | 끝 |
 | [settled](../04_Dialogue_Database/ashcloak_ambush.md#node-settled) | 시작 | 「[stern]얘기 끝났잖아. 가. 활 다시 올라가기 전에.[/stern]」 | 끝 |
 | [mera](../04_Dialogue_Database/ashcloak_ambush.md#node-mera) | `greet` 1번 | 활시위가 천천히 풀립니다. 바위 위에서 누군가 웃음을 참는 소리도 들립니다. 「…그 아주머니는 아무한테나 물을 줘.」 사이라가 숨을 길게 내쉽니다. 「아니, 아무한테나는 아니지. 사람은 볼 줄 아니까. …말해 봐. 짧게.」 | `decide`, `truce`, `why` |
+
+### 대화 bond_sayra_1
+
+전체 분기: [bond_sayra_1](../04_Dialogue_Database/bond_sayra_1.md) · 기획 메모: 동료와의 밤 1 — 눈치채기. 마음을 비치면 spark_. tools 없이 data에서 고친다.
+
+- 언제: 긴 휴식 · 필요한 인물 `sayra` · 우선순위 8 — [favor: sayra_15] 그리고 꺼짐(`bond_sayra_1`)
+- 언제: 캠프·동행 중 동료에게 말 걸기 · 필요한 인물 `sayra` · 우선순위 60 — [favor: sayra_15] 그리고 꺼짐(`bond_sayra_1`)
+- 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
+
+| 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
+|---|---|---|---|
+| [greet](../04_Dialogue_Database/bond_sayra_1.md#node-greet) | 시작 | 보초를 서던 사이라가 바위 옆자리를 턱으로 가리킵니다. 「앉든가. …여기서 보면, 네 모포가 제일 잘 보여.」 잠깐 말이 끊깁니다. 「지키기 좋다고. 그 얘기야.」 | `ask`, `off`, `pal`, `spark` |
+| [ask](../04_Dialogue_Database/bond_sayra_1.md#node-ask) | `greet` 1번 | 「아니. 가끔.」 사이라가 장갑을 고쳐 낍니다. 「너 잘 때 손을 펴고 자더라. 난 주먹 쥐고 자는데. …부러워서 본 거야. [whisper]처음엔.[/whisper]」 | `off`, `pal`, `spark` |
+| [spark](../04_Dialogue_Database/bond_sayra_1.md#node-spark) | `greet` 2번; `ask` 1번 | 사이라가 화살을 한 대 떨어뜨립니다. 줍지 않습니다. 「…가까우면, 조준이 안 돼.」 그러면서도 비켜나지는 않습니다. 어깨가 닿은 채로, 두 사람은 아무것도 없는 언덕을 아주 열심히 봅니다. | 끝 |
+| [pal](../04_Dialogue_Database/bond_sayra_1.md#node-pal) | `greet` 3번; `ask` 2번 | 「…내가 자는 걸?」 사이라가 그 생각을 이리저리 굴려 봅니다. 「[smile]이상하네. 근데 싫진… 않아.[/smile]」 | 끝 |
+| [off](../04_Dialogue_Database/bond_sayra_1.md#node-off) | `greet` 4번; `ask` 3번 | 「알았어.」 사이라가 바로 돌아앉습니다. 그날부터 그의 바위는 다른 쪽을 향합니다. 변명은 하지 않습니다. | 끝 |
+
+### 대화 bond_sayra_2
+
+전체 분기: [bond_sayra_2](../04_Dialogue_Database/bond_sayra_2.md) · 기획 메모: 동료와의 밤 2 — 고백. 마음을 비친 적이 없어도 여기서 말할 수 있다. 밤은 어둠으로 넘긴다.
+
+- 언제: 긴 휴식 · 필요한 인물 `sayra` · 우선순위 8 — [favor: sayra_30] 그리고 `bond_sayra_1` 그리고 (`act1_refugees_saved` 또는 `act1_refugees_given` 또는 `act1_odric_blackmailed` 또는 `act2_started`) 그리고 꺼짐(`bond_sayra_2`)
+- 언제: 캠프·동행 중 동료에게 말 걸기 · 필요한 인물 `sayra` · 우선순위 60 — [favor: sayra_30] 그리고 `bond_sayra_1` 그리고 (`act1_refugees_saved` 또는 `act1_refugees_given` 또는 `act1_odric_blackmailed` 또는 `act2_started`) 그리고 꺼짐(`bond_sayra_2`)
+- 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
+- 말머리: `spark_sayra`이면 → `heart`
+
+| 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
+|---|---|---|---|
+| [greet](../04_Dialogue_Database/bond_sayra_2.md#node-greet) | 시작 | 사이라가 활을 당신에게 내밉니다. 「잡아 봐. 남한테 준 적 없어. 단장님한테도.」 시위에 손때가 까맣게 배어 있습니다. | `heart`, `pal` |
+| [heart](../04_Dialogue_Database/bond_sayra_2.md#node-heart) | `greet` 1번 | 사이라가 입을 열었다가 닫습니다. 활을 닦으려고 손을 뻗었는데, 활은 당신이 들고 있습니다. 「…나는, 손을 놓은 적이 있어. 언제 얘기인지는… 말할게. 언젠가.」 그가 장갑을 벗습니다. 「[tremble]근데 너는, 놓기 싫어. 그게… 무서울 만큼. 그래.[/tremble]」 | `no`, `taken`, `yes` |
+| [yes](../04_Dialogue_Database/bond_sayra_2.md#node-yes) | `heart` 1번 | 사이라의 손이 주먹을 쥐려다가 멈춥니다. 하나씩, 손가락이 펴집니다. 「[whisper]…폈다.[/whisper]」 자기 손을 보면서 하는 말입니다. 「[smile]야. 이거 봐. 폈어.[/smile]」 | `dark`, `held` |
+| [dark](../04_Dialogue_Database/bond_sayra_2.md#node-dark) | `yes` 1번 | 사이라가 열다섯 해 만에 보초를 거릅니다. [fade]활은 손 닿지 않는 데 있었습니다.[/fade] 아침에 일어나 보니 그는 아직 자고 있습니다. 손을 펴고서. | 끝 |
+| [held](../04_Dialogue_Database/bond_sayra_2.md#node-held) | `yes` 2번 | 한 손으로는 활을 쏠 수 없습니다. 둘 다 그것을 알고, 둘 다 말하지 않습니다. 다행히 그날 밤에는 아무도 오지 않습니다. | 끝 |
+| [no](../04_Dialogue_Database/bond_sayra_2.md#node-no) | `heart` 3번 | 「…그래. 옆이면 됐어.」 사이라가 장갑을 다시 낍니다. 한 번에 제대로 낍니다. 「[sad]말하니까 좀 낫다. 진짜로.[/sad]」 | 끝 |
+| [taken](../04_Dialogue_Database/bond_sayra_2.md#node-taken) | `heart` 2번 | 「응. 봤어. 밤에 다 보인다니까, 여기서.」 사이라가 활을 돌려받습니다. 「그 손… 놓지 마. 놓으면, 내가 쏜다. [smile]농담이야. 반은.[/smile]」 | 끝 |
+| [pal](../04_Dialogue_Database/bond_sayra_2.md#node-pal) | `greet` 2번 | 「어깨 내려. 숨은 반만 쉬고. 그다음엔… 놓으면 돼.」 화살은 과녁에서 한참 벗어나 솥을 맞힙니다. 토르방이든 누구든 고함을 지르기 전에, 사이라가 [smile]소리 내어 웃습니다.[/smile] | 끝 |
+
+### 대화 bond_sayra_3
+
+전체 분기: [bond_sayra_3](../04_Dialogue_Database/bond_sayra_3.md) · 기획 메모: 동료와의 밤 3 — 고비. 그 사람의 이야기가 갈린 뒤. 연인이면 true_/ended_, 아니면 벗으로.
+
+- 언제: 긴 휴식 · 필요한 인물 `sayra` · 우선순위 8 — `bond_sayra_2` 그리고 (`sayra_let_go_revealed` 또는 `sayra_forgiven` 또는 `sayra_exiled` 또는 `sayra_marok_accepts` 또는 `sayra_confessed_player` 또는 `sayra_confessed_torvan`) 그리고 꺼짐(`bond_sayra_3`)
+- 언제: 캠프·동행 중 동료에게 말 걸기 · 필요한 인물 `sayra` · 우선순위 60 — `bond_sayra_2` 그리고 (`sayra_let_go_revealed` 또는 `sayra_forgiven` 또는 `sayra_exiled` 또는 `sayra_marok_accepts` 또는 `sayra_confessed_player` 또는 `sayra_confessed_torvan`) 그리고 꺼짐(`bond_sayra_3`)
+- 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
+- 말머리: [love: sayra]이면 → `love`
+
+| 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
+|---|---|---|---|
+| [greet](../04_Dialogue_Database/bond_sayra_3.md#node-greet) | 시작 | 사이라가 장갑을 벗어 불가에 널어 두었습니다. 「말하고 나면, 손이 가벼울 줄 알았는데. [sad]똑같이 무거워. 근데… 이제 왜 무거운지는 알아.[/sad]」 | `off`, `pal` |
+| [pal](../04_Dialogue_Database/bond_sayra_3.md#node-pal) | `greet` 1번 | 「[smile]…손을 어떻게 나눠 들어.[/smile]」 사이라가 핀잔을 주면서 손을 내밉니다. 당신은 받칩니다. 정말로 조금 무겁습니다. | 끝 |
+| [off](../04_Dialogue_Database/bond_sayra_3.md#node-off) | `greet` 2번 | 장갑은 진작에 말랐습니다. 둘 다 그 이야기를 하지 않습니다. | 끝 |
+| [love](../04_Dialogue_Database/bond_sayra_3.md#node-love) | 시작 | 사이라가 짐을 꾸려 놓았습니다. 떠나지는 않고, 짐 옆에 앉아 있습니다. 「나 같은 거 옆에 있으면… 너도 놓칠지 몰라. 내가. 문이 닫히는데, 틈이 한 사람 치밖에 없으면.」 그가 당신을 못 봅니다. 「[tremble]그때 내가 또 놓으면, 어떡해?[/tremble]」 | `good`, `over` |
+| [good](../04_Dialogue_Database/bond_sayra_3.md#node-good) | `love` 1번 | 사이라가 그 말을 입속으로 되풀이합니다. 둘 중 하나만. 그러더니 짐을 풉니다. 하나씩, 제자리에. 「…그 생각을, 왜 못 했지. [slow]열다섯 해 동안.[/slow]」 마지막으로 꺼낸 것은 장갑입니다. 그는 왼쪽 것을 [smile]당신에게 줍니다.[/smile] | 끝 |
+| [over](../04_Dialogue_Database/bond_sayra_3.md#node-over) | `love` 2번 | 「…응. 맞아. 맞는 말이야.」 사이라가 짐을 어깨에 멥니다. 멀리 가지는 않습니다. 보초 서는 바위까지입니다. 「[sad]그래도 밤엔 볼 거야. 지키기 좋으니까. …그 얘기야.[/sad]」 | 끝 |
 
 ### 대화 camp_sayra_act1
 
@@ -108,15 +162,18 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/camp_sayra_act1.md#node-greet) | `will_tell` 1번; `not_yet` 1번; `kept` 1번; `origin` 1번; `torvan` 1번; `daily` 1번 | 사이라가 모닥불 곁에서 활을 닦고 있습니다. 가만 보니 다 닦은 데를 또 닦습니다. | `daily`, `leave`, `origin`, `secret`, `torvan` |
-| [secret](../04_Dialogue_Database/camp_sayra_act1.md#node-secret) | `greet` 1번 | 「[sad]몰라. 단장님이 나 열네 살 때 주워서, 밥 먹이고 활 쥐여 주고… 그런 사람한테 뭐라고 해. '저도 쏘셔야 돼요', 그래?[/sad]」 | `kept`, `not_yet`, `will_tell` |
+| [greet](../04_Dialogue_Database/camp_sayra_act1.md#node-greet) | `will_tell` 1번; `not_yet` 1번; `kept` 1번; `origin` 1번; `torvan` 1번; `daily` 1번 | 사이라가 모닥불 곁에서 활을 닦고 있습니다. 가만 보니 다 닦은 데를 또 닦습니다. | `close`, `daily`, `leave`, `origin`, `secret`, `torvan` |
+| [secret](../04_Dialogue_Database/camp_sayra_act1.md#node-secret) | `greet` 2번 | 「[sad]몰라. 단장님이 나 열네 살 때 주워서, 밥 먹이고 활 쥐여 주고… 그런 사람한테 뭐라고 해. '저도 쏘셔야 돼요', 그래?[/sad]」 | `kept`, `not_yet`, `will_tell` |
 | [will_tell](../04_Dialogue_Database/camp_sayra_act1.md#node-will_tell) | `secret` 1번 성공 | 사이라가 닦던 활을 내려놓습니다. 「[stern]…경계 안에서 만나면, 말할게. 남한테 듣는 것보단… 응. [drop]내 입으로.[/drop][/stern]」 | `greet` |
-| [not_yet](../04_Dialogue_Database/camp_sayra_act1.md#node-not_yet) | `secret` 1번 실패 | 「맞는 말이야. 근데 넌 단장님이 활 드는 거 못 봤잖아. 표식 있는 사람한테. 난… 생각해 볼게.」 사이라는 다시 활을 닦기 시작합니다. 그 이야기는 더 하고 싶지 않은 모양입니다. | `greet` |
+| [not_yet](../04_Dialogue_Database/camp_sayra_act1.md#node-not_yet) | `secret` 1번 실패 | 「맞는 말이야. 근데 넌 단장님이 활 드는 거 못 봤잖아. 표식 있는 사람한테. 난… 생각해 볼게.」 사이라는 다시 활을 닦기 시작합니다. | `greet` |
 | [kept](../04_Dialogue_Database/camp_sayra_act1.md#node-kept) | `secret` 2번 | 「[smile]고마워. 그런 말 처음 들어. 재망토에선 다들 맹세가 먼저라고… 됐어. 아무튼.[/smile]」 사이라가 왼손 장갑을 당겨 고쳐 낍니다. | `greet` |
-| [origin](../04_Dialogue_Database/camp_sayra_act1.md#node-origin) | `greet` 2번 | 「일곱째 관문 마을. 열네 살까지. 그날 저녁에 빠져나왔어. 문 닫히기 [fade]직전에…[/fade] 다음에.」 사이라가 내려놓았던 활을 도로 집어 듭니다. 오늘은 여기까지인 것 같습니다. | `greet` |
-| [torvan](../04_Dialogue_Database/camp_sayra_act1.md#node-torvan) | `greet` 3번 | 활을 닦던 천이 멎습니다. 사이라가 모닥불 건너, 열두 걸음쯤 떨어진 토르방의 얼굴을 뜯어봅니다. 「[surprise]…뭐? 그 문 닫던 사람, 나 얼굴 기억해. 근데… 아니야. 수염이 없었어. [whisper]아닐 거야.[/whisper][/surprise]」 | `greet` |
-| [daily](../04_Dialogue_Database/camp_sayra_act1.md#node-daily) | `greet` 4번 | 「닦고 있으면 말 안 걸거든, 다들. …너 빼고.」 | `greet` |
-| [leave](../04_Dialogue_Database/camp_sayra_act1.md#node-leave) | `greet` 5번 | 「자. 보초는 내가 서. 어차피 잠 없어.」 | 끝 |
+| [origin](../04_Dialogue_Database/camp_sayra_act1.md#node-origin) | `greet` 3번 | 「일곱째 관문 마을. 열네 살까지. 그날 저녁에 빠져나왔어. 문 닫히기 [fade]직전에…[/fade] 다음에.」 사이라가 내려놓았던 활을 도로 집어 듭니다. 오늘은 여기까지인 것 같습니다. | `greet` |
+| [torvan](../04_Dialogue_Database/camp_sayra_act1.md#node-torvan) | `greet` 4번 | 활을 닦던 천이 멎습니다. 사이라가 모닥불 건너, 열두 걸음쯤 떨어진 토르방의 얼굴을 뜯어봅니다. 「[surprise]…뭐? 그 문 닫던 사람, 나 얼굴 기억해. 근데… 아니야. 수염이 없었어. [whisper]아닐 거야.[/whisper][/surprise]」 | `greet` |
+| [daily](../04_Dialogue_Database/camp_sayra_act1.md#node-daily) | `greet` 5번 | 「닦고 있으면 말 안 걸거든, 다들. …너 빼고.」 | `greet` |
+| [leave](../04_Dialogue_Database/camp_sayra_act1.md#node-leave) | `greet` 6번 | 「자. 보초는 내가 서. 어차피 잠 없어.」 | 끝 |
+| [close](../04_Dialogue_Database/camp_sayra_act1.md#node-close) | `greet` 1번 | 사이라가 말없이 옆으로 조금 비킵니다. 엉덩이 반쪽만큼입니다. 「…앉아. [whisper]넓으면 떨어지잖아.[/whisper]」 | `close_end`, `close_stay` |
+| [close_stay](../04_Dialogue_Database/camp_sayra_act1.md#node-close_stay) | `close` 1번 | 모닥불이 한 번 무너졌다가 다시 자리를 잡습니다. 아무도 두 사람을 부르지 않습니다. | 끝 |
+| [close_end](../04_Dialogue_Database/camp_sayra_act1.md#node-close_end) | `close` 2번 | 사이라는 까닭을 묻지 않습니다. 물어도 되는지 한참 생각하는 얼굴입니다. 그러고는 고개를 끄덕입니다. 모닥불 곁의 자리가 [sad]한 뼘 넓어집니다.[/sad] | 끝 |
 
 ### 대화 camp_sayra_act2
 
@@ -127,14 +184,17 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/camp_sayra_act2.md#node-greet) | `forgiven` 1번; `cold` 1번; `kept` 1번; `exiled` 1번; `accepted` 1번; `daily` 1번 | 사이라가 화살 깃을 고르고 있습니다. 그런데 당신이 보기에는 성한 깃도 몇 개 버리고 있습니다. 손만 움직이고 생각은 딴 데 가 있는 모양입니다. | `accepted`, `cold`, `daily`, `exiled`, `forgiven`, `kept`, `leave` |
-| [forgiven](../04_Dialogue_Database/camp_sayra_act2.md#node-forgiven) | `greet` 1번 | 「[smile]아침에 깃을 같이 손질했어. 말은 한마디도 안 하고. 근데 그게… 좋더라.[/smile]」 사이라가 깃 하나를 들어 빛에 비춰 봅니다. 이번 것은 버리지 않습니다. | `greet` |
-| [cold](../04_Dialogue_Database/camp_sayra_act2.md#node-cold) | `greet` 2번 | 「[sad]응. 괜찮아. 나라도 그래. 15년 동안 미워할 사람이 필요했던 건… 나도니까.[/sad]」 | `greet` |
-| [kept](../04_Dialogue_Database/camp_sayra_act2.md#node-kept) | `greet` 3번 | 「[tired]언젠가는. …열다섯 해째 그 소리네. 젠장.[/tired]」 | `greet` |
-| [exiled](../04_Dialogue_Database/camp_sayra_act2.md#node-exiled) | `greet` 4번 | 「재망토가 집이었는데. 집에서 쫓겨난 거, 두 번째야. 첫 번째는 문이었고. [fade]이번엔…[/fade]」 사이라는 말을 맺지 못하고 다시 깃을 고르기 시작합니다. | `greet` |
-| [accepted](../04_Dialogue_Database/camp_sayra_act2.md#node-accepted) | `greet` 5번 | 「[smile]'번지지 않는 한.' 단장님은 꼭 조건을 달아. 근데 조건이 있으면… 지킬 수 있잖아. 고맙더라, 그게.[/smile]」 | `greet` |
-| [daily](../04_Dialogue_Database/camp_sayra_act2.md#node-daily) | `greet` 6번 | 「요리. 못해. 바느질도. 노래는… 안 해. 토르방이 웃을걸.」 | `greet` |
-| [leave](../04_Dialogue_Database/camp_sayra_act2.md#node-leave) | `greet` 7번 | 「잘 자.」 | 끝 |
+| [greet](../04_Dialogue_Database/camp_sayra_act2.md#node-greet) | `forgiven` 1번; `cold` 1번; `kept` 1번; `exiled` 1번; `accepted` 1번; `daily` 1번 | 사이라가 화살 깃을 고르고 있습니다. 그런데 당신이 보기에는 성한 깃도 몇 개 버리고 있습니다. | `accepted`, `close`, `cold`, `daily`, `exiled`, `forgiven`, `kept`, `leave` |
+| [forgiven](../04_Dialogue_Database/camp_sayra_act2.md#node-forgiven) | `greet` 2번 | 「[smile]아침에 깃을 같이 손질했어. 말은 한마디도 안 하고. 근데 그게… 좋더라.[/smile]」 사이라가 깃 하나를 들어 빛에 비춰 봅니다. 이번 것은 버리지 않습니다. | `greet` |
+| [cold](../04_Dialogue_Database/camp_sayra_act2.md#node-cold) | `greet` 3번 | 「[sad]응. 괜찮아. 나라도 그래. 15년 동안 미워할 사람이 필요했던 건… 나도니까.[/sad]」 | `greet` |
+| [kept](../04_Dialogue_Database/camp_sayra_act2.md#node-kept) | `greet` 4번 | 「[tired]언젠가는. …열다섯 해째 그 소리네. 젠장.[/tired]」 | `greet` |
+| [exiled](../04_Dialogue_Database/camp_sayra_act2.md#node-exiled) | `greet` 5번 | 「재망토가 집이었는데. 집에서 쫓겨난 거, 두 번째야. 첫 번째는 문이었고. [fade]이번엔…[/fade]」 사이라는 말을 맺지 못하고 다시 깃을 고르기 시작합니다. | `greet` |
+| [accepted](../04_Dialogue_Database/camp_sayra_act2.md#node-accepted) | `greet` 6번 | 「[smile]'번지지 않는 한.' 단장님은 꼭 조건을 달아. 근데 조건이 있으면… 지킬 수 있잖아. 고맙더라, 그게.[/smile]」 | `greet` |
+| [daily](../04_Dialogue_Database/camp_sayra_act2.md#node-daily) | `greet` 7번 | 「요리. 못해. 바느질도. 노래는… 안 해. 토르방이 웃을걸.」 | `greet` |
+| [leave](../04_Dialogue_Database/camp_sayra_act2.md#node-leave) | `greet` 8번 | 「잘 자.」 | 끝 |
+| [close](../04_Dialogue_Database/camp_sayra_act2.md#node-close) | `greet` 1번 | 사이라가 말없이 옆으로 조금 비킵니다. 엉덩이 반쪽만큼입니다. 「…앉아. [whisper]넓으면 떨어지잖아.[/whisper]」 | `close_end`, `close_stay` |
+| [close_stay](../04_Dialogue_Database/camp_sayra_act2.md#node-close_stay) | `close` 1번 | 모닥불이 한 번 무너졌다가 다시 자리를 잡습니다. 아무도 두 사람을 부르지 않습니다. | 끝 |
+| [close_end](../04_Dialogue_Database/camp_sayra_act2.md#node-close_end) | `close` 2번 | 사이라는 까닭을 묻지 않습니다. 물어도 되는지 한참 생각하는 얼굴입니다. 그러고는 고개를 끄덕입니다. 모닥불 곁의 자리가 [sad]한 뼘 넓어집니다.[/sad] | 끝 |
 
 ### 대화 camp_sayra_act3
 
@@ -147,15 +207,18 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/camp_sayra_act3.md#node-greet) | 시작 | 사이라가 편지 한 통을 쥐고 있습니다. 재망토 인장이 찍혀 있고, 얼마나 꽉 쥐었는지 귀퉁이가 벌써 구겨졌습니다. 「[stern]전령이 왔었어. 마지막 명령이래.[/stern]」 | `letter`, `letter_left`, `spread` |
-| [spread](../04_Dialogue_Database/camp_sayra_act3.md#node-spread) | `greet` 3번 | 사이라가 당신의 손등을 보고, 자기 활을 보고, 다시 손등을 봅니다. 「[sad]…그래서 보내셨구나.[/sad]」 | `letter`, `letter_left` |
-| [letter](../04_Dialogue_Database/camp_sayra_act3.md#node-letter) | `greet` 1번; `spread` 1번 | 당신은 편지를 받아 읽습니다. 마로크의 편지: 「[letter]사이라. / 꼭대기에서 누군가 해에 손을 뻗으면 — 그게 누구든, 심지를 지닌 그 아이라도 — [red]쏘아라.[/red] 해를 잡는 손이 없어야 해가 진다. 너만 할 수 있다. 미안하다. — 마로크[/letter]」 | `cast`, `oath` |
-| [letter_left](../04_Dialogue_Database/camp_sayra_act3.md#node-letter_left) | `greet` 2번; `spread` 2번 | 「쓰러지기 전에 써 두신 거래. '사이라. 꼭대기에서 누군가 해에 손을 뻗으면 — 그게 누구든 — [red]쏘아라.[/red] 해를 잡는 손이 없어야 해가 진다. 너만 할 수 있다. 미안하다. — 마로크'」 여기까지 읽고 사이라의 목소리가 갈라집니다. 「[sad][tremble]시발.[/tremble] …단장님 죽인 사람 옆에서 이걸 읽고 있네, 내가.[/sad]」 | `cast`, `oath` |
+| [greet](../04_Dialogue_Database/camp_sayra_act3.md#node-greet) | 시작 | 사이라가 편지 한 통을 쥐고 있습니다. 재망토 인장이 찍혀 있고, 얼마나 꽉 쥐었는지 귀퉁이가 벌써 구겨졌습니다. 「[stern]전령이 왔었어. 마지막 명령이래.[/stern]」 | `close`, `letter`, `letter_left`, `spread` |
+| [spread](../04_Dialogue_Database/camp_sayra_act3.md#node-spread) | `greet` 4번 | 사이라가 당신의 손등을 보고, 자기 활을 보고, 다시 손등을 봅니다. 「[sad]…그래서 보내셨구나.[/sad]」 | `letter`, `letter_left` |
+| [letter](../04_Dialogue_Database/camp_sayra_act3.md#node-letter) | `greet` 2번; `spread` 1번 | 당신은 편지를 받아 읽습니다. 마로크의 편지: 「[letter]사이라. / 꼭대기에서 누군가 해에 손을 뻗으면 — 그게 누구든, 심지를 지닌 그 아이라도 — [red]쏘아라.[/red] 해를 잡는 손이 없어야 해가 진다. 너만 할 수 있다. 미안하다. — 마로크[/letter]」 | `cast`, `oath` |
+| [letter_left](../04_Dialogue_Database/camp_sayra_act3.md#node-letter_left) | `greet` 3번; `spread` 2번 | 「쓰러지기 전에 써 두신 거래. '사이라. 꼭대기에서 누군가 해에 손을 뻗으면 — 그게 누구든 — [red]쏘아라.[/red] 해를 잡는 손이 없어야 해가 진다. 너만 할 수 있다. 미안하다. — 마로크'」 여기까지 읽고 사이라의 목소리가 갈라집니다. 「[sad][tremble]시발.[/tremble] …단장님 죽인 사람 옆에서 이걸 읽고 있네, 내가.[/sad]」 | `cast`, `oath` |
 | [oath](../04_Dialogue_Database/camp_sayra_act3.md#node-oath) | `letter` 1번; `letter_left` 1번 | 「…그래. 누군가는 그 활을 들어야 하니까. 나라서 다행이야. 네가 안 뻗으면 쏠 일도 없어.」 사이라가 당신의 손을 봅니다. 「[sad]그러니까… [slow]뻗지 마.[/slow][/sad]」 | 끝 |
 | [cast](../04_Dialogue_Database/camp_sayra_act3.md#node-cast) | `letter` 2번; `letter_left` 2번 | 편지가 불 속에서 타들어 갑니다. 사이라가 재로 물들인 망토까지 벗어 그 위에 던집니다. 「열다섯 해 동안 쏘는 사람이었어. 내일은 그냥… 옆에 서 있는 사람 할래.」 | 끝 |
 | [after_oath](../04_Dialogue_Database/camp_sayra_act3.md#node-after_oath) | 시작 | 「활은 챙겼어. 쏠 일 없으면… 제일 좋고.」 | `bye` |
 | [after_cast](../04_Dialogue_Database/camp_sayra_act3.md#node-after_cast) | 시작 | 「어깨가 가벼워. 이상하게.」 | `bye` |
 | [bye](../04_Dialogue_Database/camp_sayra_act3.md#node-bye) | `after_oath` 1번; `after_cast` 1번 | 「…응. 너도.」 | 끝 |
+| [close](../04_Dialogue_Database/camp_sayra_act3.md#node-close) | `greet` 1번 | 사이라가 말없이 옆으로 조금 비킵니다. 엉덩이 반쪽만큼입니다. 「…앉아. [whisper]넓으면 떨어지잖아.[/whisper]」 | `close_end`, `close_stay` |
+| [close_stay](../04_Dialogue_Database/camp_sayra_act3.md#node-close_stay) | `close` 1번 | 모닥불이 한 번 무너졌다가 다시 자리를 잡습니다. 아무도 두 사람을 부르지 않습니다. | 끝 |
+| [close_end](../04_Dialogue_Database/camp_sayra_act3.md#node-close_end) | `close` 2번 | 사이라는 까닭을 묻지 않습니다. 물어도 되는지 한참 생각하는 얼굴입니다. 그러고는 고개를 끄덕입니다. 모닥불 곁의 자리가 [sad]한 뼘 넓어집니다.[/sad] | 끝 |
 
 ### 대화 clash_sayra_bruna
 
@@ -225,8 +288,17 @@
 | 대화 [camp_last_night/sayra_2](../04_Dialogue_Database/camp_last_night.md#node-sayra_2) | — | 「[tired]한 시간만.[/tired]」 |
 | 대화 [camp_last_night/sayra_3](../04_Dialogue_Database/camp_last_night.md#node-sayra_3) | — | 「맞은 적이 없어. 열네 살 때 받은 거라…」 |
 | 대화 [camp_last_night/sayra_3](../04_Dialogue_Database/camp_last_night.md#node-sayra_3) | — | 「[sad]아니다. 장갑은 멀쩡해. [whisper]손이 문제지.[/whisper][/sad]」 |
+| 대화 [camp_last_night/sayra_love](../04_Dialogue_Database/camp_last_night.md#node-sayra_love) | — | 「…내일, 문이 닫히면.」 |
 | 대화 [marok_camp/sayra](../04_Dialogue_Database/marok_camp.md#node-sayra) | — | 「[sad]단장님. …저도예요.[/sad]」 |
 | 대화 [marok_camp/exiled](../04_Dialogue_Database/marok_camp.md#node-exiled) | — | 「[sad][tremble]…네. 단장님.[/tremble][/sad]」 |
+| 대화 [night_anchor/sayra](../04_Dialogue_Database/night_anchor.md#node-sayra) | — | 「활을 쏘면, 그림자 보고 바람을 읽거든. 여기선 늘 똑같았는데. 오늘은… 다시 재야 했어.」 |
+| 대화 [night_anchor/sayra](../04_Dialogue_Database/night_anchor.md#node-sayra) | [love: sayra] | 「…모양은, 맞네.」 |
+| 대화 [night_anchor/sayra](../04_Dialogue_Database/night_anchor.md#node-sayra) | 꺼짐([favor: sayra_0]) | 「나머지도 끊을 거지. 그럼 됐어.」 |
+| 대화 [night_border/sayra](../04_Dialogue_Database/night_border.md#node-sayra) | — | 「보초 서기 좋네. 밤이 없으니까.」 |
+| 대화 [night_border/sayra](../04_Dialogue_Database/night_border.md#node-sayra) | [love: sayra] | 「이러면 밤이야. [smile]둘이서만.[/smile]」 |
+| 대화 [night_border/sayra](../04_Dialogue_Database/night_border.md#node-sayra) | 꺼짐([favor: sayra_0]) | 「…여긴 내가 볼게. 넌 저쪽 봐.」 |
+| 대화 [night_tithe/sayra](../04_Dialogue_Database/night_tithe.md#node-sayra) | — | 「그 줄에서… 애 하나가 옆 사람 손을 잡고 있었어. 꽉.」 |
+| 대화 [night_tithe/sayra](../04_Dialogue_Database/night_tithe.md#node-sayra) | [love: sayra] | 「…등이 따뜻하면, 덜 무섭더라. [whisper]처음 알았어.[/whisper]」 |
 
 ## 대화가 끝난 뒤의 한마디
 
@@ -253,18 +325,20 @@
 | 언제 | 원문 | 원본 |
 |---|---|---|
 | HP 50% — 「사이라 — 안개로 숨는다」 | 가까이 오지 마. 활이 먼저 울어. | `data/monsters/sayra_foe.json:1` |
-| HP 50% 이하에서 물러날 때(언덕길) | …그만. 그만해! | `data/maps/ember_road.json:80` |
+| HP 50% 이하에서 물러날 때(언덕길) | …그만. 그만해! | `data/maps/ember_road.json:562` |
 | 마지막 전투의 약속 발동(상대 vesperon) | 안 놔. 이번엔. | `data/content/vows.json:89` |
 
 ## 결말 뒤 이야기
 
 | 장면 | 조건(먼저 맞는 것) | 원문 |
 |---|---|---|
-| `sayra_walked` | 깃발 `sayra_walked_out` | 사이라는 말을 해 주고 떠났습니다. 그 뒤로 길에서 화살을 맞았다는 낙인자는 없었습니다. 그들의 뒤를 [slow]누가 지켜보고 있었는지[/slow]는 아무도 모릅니다. |
+| `sayra_walked` | 깃발 `sayra_walked_out` | 사이라는 말을 해 주고 떠났습니다. 그 뒤로 길에서 화살을 맞았다는 낙인자는 없었습니다. |
 | `sayra_1` | (깃발 `sayra_fought_last` 그리고 깃발 `world_sun_set`) | 사이라는 해를 잡으려던 손을 쏘았고, 해는 졌습니다. 그날 이후 사이라는 활을 들지 않았습니다. 일곱째 관문 옆 문지기 오두막에 활 하나가 걸려 있습니다. [slow]시위는 풀려 있습니다.[/slow] |
-| `sayra_2` | 깃발 `sayra_fought_last` | 화살은 빗나갔고, 해는 지지 않았습니다. 사이라는 해시계탑이 보이는 언덕에 지금도 [slow]시위를 당긴 채[/slow] 서 있습니다. 저녁이 그대로 붙잡은 겁니다. |
-| `sayra_3` | (깃발 `sayra_forgiven` 그리고 깃발 `world_sun_set`) | 리네가 깨어난 날, 관문 앞에는 사이라가 있었습니다. 리네는 사이라를 알아보지 못했습니다. 사이라는 아무 말 없이 그 애의 손을 잡았고, [slow]이번에는 놓지 않았습니다.[/slow] 토르방은 문지기를 하나 더 두었습니다. |
-| `sayra_4` | (깃발 `sayra_marok_accepts` 그리고 깃발 `world_sun_set`) | 해가 지자 재망토에게는 쏠 사람이 없어졌습니다. 마로크는 망토를 벗었고, 사이라는 그를 처음으로 [slow]'아버지'[/slow]라고 불렀습니다. 마로크는 대답 대신 사이라의 활을 고쳐 주었습니다. |
+| `sayra_2` | 깃발 `sayra_fought_last` | 화살은 빗나갔고, 해는 지지 않았습니다. 사이라는 해시계탑이 보이는 언덕에 지금도 시위를 당긴 채 서 있습니다. |
+| `sayra_3` | (깃발 `sayra_forgiven` 그리고 깃발 `world_sun_set`) | 리네가 깨어난 날, 관문 앞에는 사이라가 있었습니다. 리네는 사이라를 알아보지 못했습니다. 사이라는 아무 말 없이 그 애의 손을 잡았고, 이번에는 놓지 않았습니다. 토르방은 문지기를 하나 더 두었습니다. |
+| `sayra_4` | (깃발 `sayra_marok_accepts` 그리고 깃발 `world_sun_set`) | 해가 지자 재망토에게는 쏠 사람이 없어졌습니다. 마로크는 망토를 벗었고, 사이라는 그를 처음으로 '아버지'라고 불렀습니다. 마로크는 대답 대신 사이라의 활을 고쳐 주었습니다. |
 | `sayra_5` | 깃발 `world_sun_set` | 사이라는 변경의 길잡이가 되었습니다. 낙인이 사라진 사람들을 집까지 데려다주는 일을 합니다. 장갑은 이제 [slow]끼지 않습니다.[/slow] |
 | `sayra_6` | 깃발 `sayra_exiled` | 재망토도 집도 잃은 사이라는 저녁이 따라오지 않는 곳까지 북쪽으로 갔습니다. 이제는 지켜 줄 사람이 없는데도, 사이라는 [slow]밤마다 깨어 있습니다.[/slow] |
 | `sayra_7` | 항상(앞의 것이 모두 안 맞을 때) | 사이라는 해시계탑이 보이는 언덕에서 보초를 섭니다. 해가 지지 않으니, [slow]교대하러 오는 사람도 없습니다.[/slow] |
+| `love_sayra_sun` | 깃발 `world_sun_set` | 사이라는 왼쪽 장갑이 없습니다. 당신에게 있으니까요. 추운 날이면 두 사람은 맨손을 맞잡고 다닙니다. 어느 쪽도 먼저 놓지 않습니다. |
+| `love_sayra_endless` | 깃발 `world_endless` | 밤이 오지 않는 언덕에서 두 사람은 눈가리개를 나눠 씁니다. 그러면 밤입니다. [slow]둘이서만.[/slow] |

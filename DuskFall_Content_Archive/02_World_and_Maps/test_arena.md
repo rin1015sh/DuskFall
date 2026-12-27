@@ -49,7 +49,7 @@
 
 **오래된 해골** `old_skeleton` — 조사 DC 12 · 칸 5,8 · (이름 없는 구역 `arena`) · `data/maps/test_arena.json:477`
 
-- 성공: 뼈 사이를 헤치자 녹슨 도둑 도구가 나옵니다. 아무래도 자물쇠를 따던 사람이었던 모양입니다. — 얻는 것 [도둑 도구](../07_Item_and_Equipment_Database/item_tool.md#thieves_tools)
+- 성공: 뼈 사이를 헤치자 녹슨 도둑 도구가 나옵니다. — 얻는 것 [도둑 도구](../07_Item_and_Equipment_Database/item_tool.md#thieves_tools)
 - 실패: 오래된 해골인데, 뼈가 묘하게 한쪽으로 몰려 있습니다. 헤집어 봐도 먼지만 납니다.
 
 ## 물체·장치·상자

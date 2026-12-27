@@ -110,7 +110,7 @@ flowchart TD
 
 조건: 깃발 `bruna_told_brewery`
 
-- 대화 [camp_bruna_act1/dream](../04_Dialogue_Database/camp_bruna_act1.md#node-dream) 「사제 말고, 하고 싶은 거 있어요?」 → [`bruna_told_brewery`](../10_World_State_and_Flags/flags_abc.md#bruna_told_brewery) · `data/dialogues/camp_bruna_act1.json:76`
+- 대화 [camp_bruna_act1/dream](../04_Dialogue_Database/camp_bruna_act1.md#node-dream) 「사제 말고, 하고 싶은 거 있어요?」 → [`bruna_told_brewery`](../10_World_State_and_Flags/flags_abc.md#bruna_told_brewery) · `data/dialogues/camp_bruna_act1.json:14`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
 ### answered
@@ -121,7 +121,7 @@ flowchart TD
 
 조건: 깃발 `bruna_voice_answered`
 
-- 대화 [bruna_mio/answered](../04_Dialogue_Database/bruna_mio.md#node-answered) 「불러요, 브루나. 누구든 간에 애부터 살려야죠.」 (조건 [동행: bruna]) → [`bruna_voice_answered`](../10_World_State_and_Flags/flags_abc.md#bruna_voice_answered) · `data/dialogues/bruna_mio.json:90`
+- 대화 [bruna_mio/answered](../04_Dialogue_Database/bruna_mio.md#node-answered) 「불러요, 브루나. 누구든 간에 애부터 살려야죠.」 (조건 [동행: bruna]) → [`bruna_voice_answered`](../10_World_State_and_Flags/flags_abc.md#bruna_voice_answered) · `data/dialogues/bruna_mio.json:98`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +50(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: leave, x_walk
 
@@ -133,8 +133,8 @@ flowchart TD
 
 조건: 깃발 `bruna_voice_refused`
 
-- 대화 [bruna_mio/refused_ok](../04_Dialogue_Database/bruna_mio.md#node-refused_ok) 「천은 제가 짤게요. 한숨이라도 자 둬요.」 (조건 [동행: bruna]; 의학(지혜) DC 14 성공) → [`bruna_voice_refused`](../10_World_State_and_Flags/flags_abc.md#bruna_voice_refused) · `data/dialogues/bruna_mio.json:109`
-- 대화 [bruna_mio/refused_long](../04_Dialogue_Database/bruna_mio.md#node-refused_long) 「천은 제가 짤게요. 한숨이라도 자 둬요.」 (조건 [동행: bruna]; 의학(지혜) DC 14 실패) → [`bruna_voice_refused`](../10_World_State_and_Flags/flags_abc.md#bruna_voice_refused) · `data/dialogues/bruna_mio.json:127`
+- 대화 [bruna_mio/refused_ok](../04_Dialogue_Database/bruna_mio.md#node-refused_ok) 「천은 제가 짤게요. 한숨이라도 자 둬요.」 (조건 [동행: bruna]; 의학(지혜) DC 14 성공) → [`bruna_voice_refused`](../10_World_State_and_Flags/flags_abc.md#bruna_voice_refused) · `data/dialogues/bruna_mio.json:117`
+- 대화 [bruna_mio/refused_long](../04_Dialogue_Database/bruna_mio.md#node-refused_long) 「천은 제가 짤게요. 한숨이라도 자 둬요.」 (조건 [동행: bruna]; 의학(지혜) DC 14 실패) → [`bruna_voice_refused`](../10_World_State_and_Flags/flags_abc.md#bruna_voice_refused) · `data/dialogues/bruna_mio.json:135`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +50(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, seat, x_erase, x_rite
 
@@ -146,7 +146,7 @@ flowchart TD
 
 조건: 깃발 `bruna_left`
 
-- 대화 [camp_bruna_act1/leaving](../04_Dialogue_Database/camp_bruna_act1.md#node-leaving) 「브루나, 짐은 왜 싸요?」 (조건 `act1_refugees_given`) → [`bruna_left`](../10_World_State_and_Flags/flags_abc.md#bruna_left) · `data/dialogues/camp_bruna_act1.json:114`
+- 대화 [camp_bruna_act1/leaving](../04_Dialogue_Database/camp_bruna_act1.md#node-leaving) 「브루나, 짐은 왜 싸요?」 (조건 `act1_refugees_given`) → [`bruna_left`](../10_World_State_and_Flags/flags_abc.md#bruna_left) · `data/dialogues/camp_bruna_act1.json:16`
 - 시뮬레이션에서 켜짐: leave
 
 ### released
@@ -192,7 +192,7 @@ flowchart TD
 
 조건: 깃발 `bruna_rang_bell`
 
-- 대화 [bruna_bell/rang](../04_Dialogue_Database/bruna_bell.md#node-rang) 「쳐요, 브루나.」 → [`bruna_rang_bell`](../10_World_State_and_Flags/flags_abc.md#bruna_rang_bell) · `data/dialogues/bruna_bell.json:52`
+- 대화 [bruna_bell/rang](../04_Dialogue_Database/bruna_bell.md#node-rang) 「쳐요, 브루나.」 → [`bruna_rang_bell`](../10_World_State_and_Flags/flags_abc.md#bruna_rang_bell) · `data/dialogues/bruna_bell.json:54`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, min, min_fight, seat, side, side_fight, x_rite
 
 ### putdown
@@ -203,7 +203,7 @@ flowchart TD
 
 조건: 깃발 `bruna_put_down_bell`
 
-- 대화 [bruna_high_priest/brewery](../04_Dialogue_Database/bruna_high_priest.md#node-brewery) 「양조장 이름이 뭐였죠?」 (조건 `bruna_told_brewery`; 설득(매력) DC 15 성공) → [`bruna_put_down_bell`](../10_World_State_and_Flags/flags_abc.md#bruna_put_down_bell) · `data/dialogues/bruna_high_priest.json:73`
+- 대화 [bruna_high_priest/brewery](../04_Dialogue_Database/bruna_high_priest.md#node-brewery) 「양조장 이름이 뭐였죠?」 (조건 `bruna_told_brewery`; 설득(매력) DC 15 성공) → [`bruna_put_down_bell`](../10_World_State_and_Flags/flags_abc.md#bruna_put_down_bell) · `data/dialogues/bruna_high_priest.json:78`
 - 시뮬레이션에서 켜짐: x_walk
 
 ### silent — 완료
@@ -214,7 +214,7 @@ flowchart TD
 
 조건: 깃발 `bruna_silenced_bell`
 
-- 대화 [bruna_bell/silent](../04_Dialogue_Database/bruna_bell.md#node-silent) 「치지 말아요.」 → [`bruna_silenced_bell`](../10_World_State_and_Flags/flags_abc.md#bruna_silenced_bell) · `data/dialogues/bruna_bell.json:66`
+- 대화 [bruna_bell/silent](../04_Dialogue_Database/bruna_bell.md#node-silent) 「치지 말아요.」 → [`bruna_silenced_bell`](../10_World_State_and_Flags/flags_abc.md#bruna_silenced_bell) · `data/dialogues/bruna_bell.json:68`
 
 ### end_bruna_put_down_bell — 완료
 
@@ -224,7 +224,7 @@ flowchart TD
 
 조건: 깃발 `bruna_put_down_bell`
 
-- 대화 [bruna_high_priest/brewery](../04_Dialogue_Database/bruna_high_priest.md#node-brewery) 「양조장 이름이 뭐였죠?」 (조건 `bruna_told_brewery`; 설득(매력) DC 15 성공) → [`bruna_put_down_bell`](../10_World_State_and_Flags/flags_abc.md#bruna_put_down_bell) · `data/dialogues/bruna_high_priest.json:73`
+- 대화 [bruna_high_priest/brewery](../04_Dialogue_Database/bruna_high_priest.md#node-brewery) 「양조장 이름이 뭐였죠?」 (조건 `bruna_told_brewery`; 설득(매력) DC 15 성공) → [`bruna_put_down_bell`](../10_World_State_and_Flags/flags_abc.md#bruna_put_down_bell) · `data/dialogues/bruna_high_priest.json:78`
 - 시뮬레이션에서 켜짐: x_walk
 
 ### end_bruna_left — 완료
@@ -235,7 +235,7 @@ flowchart TD
 
 조건: 깃발 `bruna_left`
 
-- 대화 [camp_bruna_act1/leaving](../04_Dialogue_Database/camp_bruna_act1.md#node-leaving) 「브루나, 짐은 왜 싸요?」 (조건 `act1_refugees_given`) → [`bruna_left`](../10_World_State_and_Flags/flags_abc.md#bruna_left) · `data/dialogues/camp_bruna_act1.json:114`
+- 대화 [camp_bruna_act1/leaving](../04_Dialogue_Database/camp_bruna_act1.md#node-leaving) 「브루나, 짐은 왜 싸요?」 (조건 `act1_refugees_given`) → [`bruna_left`](../10_World_State_and_Flags/flags_abc.md#bruna_left) · `data/dialogues/camp_bruna_act1.json:16`
 - 시뮬레이션에서 켜짐: leave
 
 ### end_hp_fought — 완료
@@ -270,7 +270,7 @@ flowchart TD
 **`bruna_voice_answered`** (단계 answered)
 
 - 대화 [bruna_mio](../04_Dialogue_Database/bruna_mio.md) — 시작 노드 갈림(mended)
-- 대화 [camp_bruna_act1/greet](../04_Dialogue_Database/camp_bruna_act1.md#node-greet) 선택지 3 — 선택지 조건
+- 대화 [camp_bruna_act1/greet](../04_Dialogue_Database/camp_bruna_act1.md#node-greet) 선택지 4 — 선택지 조건
 - 대화 [olune_last/voice](../04_Dialogue_Database/olune_last.md#node-voice) 선택지 3 — 선택지 조건
 - [호박 평원](../02_World_and_Maps/amber_fields.md)의 [미오의 어머니](../03_NPC_Database/mio_mother.md)(`mio_mother`) — 인물·적 등장 조건
 - [호박 평원](../02_World_and_Maps/amber_fields.md)의 [미오](../03_NPC_Database/mio.md)(`mio`) — 인물·적 등장 조건
@@ -278,13 +278,19 @@ flowchart TD
 **`bruna_voice_refused`** (단계 refused)
 
 - 대화 [bruna_mio](../04_Dialogue_Database/bruna_mio.md) — 시작 노드 갈림(mended)
-- 대화 [camp_bruna_act1/greet](../04_Dialogue_Database/camp_bruna_act1.md#node-greet) 선택지 4 — 선택지 조건
+- 대화 [camp_bruna_act1/greet](../04_Dialogue_Database/camp_bruna_act1.md#node-greet) 선택지 5 — 선택지 조건
 - [호박 평원](../02_World_and_Maps/amber_fields.md)의 [미오의 어머니](../03_NPC_Database/mio_mother.md)(`mio_mother`) — 인물·적 등장 조건
 - [호박 평원](../02_World_and_Maps/amber_fields.md)의 [미오](../03_NPC_Database/mio.md)(`mio`) — 인물·적 등장 조건
 
+**`bruna_left`** (단계 left)
+
+- 에필로그 `love_bruna` — 에필로그 묶음 love_bruna(꺼져 있어야 함)
+
 **`bruna_goddess_released`** (단계 released)
 
-- 대화 [camp_bruna_act2/greet](../04_Dialogue_Database/camp_bruna_act2.md#node-greet) 선택지 2 — 선택지 조건
+- 대화 [bond_bruna_3](../04_Dialogue_Database/bond_bruna_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_bruna_3](../04_Dialogue_Database/bond_bruna_3.md) — 캠프 대화 조건
+- 대화 [camp_bruna_act2/greet](../04_Dialogue_Database/camp_bruna_act2.md#node-greet) 선택지 3 — 선택지 조건
 - 대화 [olune_last](../04_Dialogue_Database/olune_last.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 대화 [serei_olune](../04_Dialogue_Database/serei_olune.md) — 시작 노드 갈림(after_rest)
 - [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 장면 인물 `olune` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
@@ -300,7 +306,9 @@ flowchart TD
 
 **`bruna_mantle_taken`** (단계 mantle)
 
-- 대화 [camp_bruna_act2/greet](../04_Dialogue_Database/camp_bruna_act2.md#node-greet) 선택지 3 — 선택지 조건
+- 대화 [bond_bruna_3](../04_Dialogue_Database/bond_bruna_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_bruna_3](../04_Dialogue_Database/bond_bruna_3.md) — 캠프 대화 조건
+- 대화 [camp_bruna_act2/greet](../04_Dialogue_Database/camp_bruna_act2.md#node-greet) 선택지 4 — 선택지 조건
 - 대화 [last_bell/greet](../04_Dialogue_Database/last_bell.md#node-greet) 선택지 6 — 선택지 조건
 - 대화 [olune_last](../04_Dialogue_Database/olune_last.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 대화 [serei_olune](../04_Dialogue_Database/serei_olune.md) — 시작 노드 갈림(after_mantle)
@@ -310,18 +318,21 @@ flowchart TD
 - [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 화면 `mover22_olune_after` — 움직이는 배경이 나타남
 - 컷신 `olune_goddess`([올루네 사원](../02_World_and_Maps/olune_sanctum.md)) — 컷신 조건(꺼져 있어야 함)
 - 에필로그 `bruna/bruna_1` — 에필로그 장면
+- 에필로그 `love_bruna` — 에필로그 묶음 love_bruna(꺼져 있어야 함)
 - 종 `bell_5` — 종이 울리는 조건
 - 종 `bell_5` — 종소식 조건
 
 **`bruna_voice_embraced`** (단계 voice)
 
+- 대화 [bond_bruna_3](../04_Dialogue_Database/bond_bruna_3.md) — 긴 휴식 장면 조건
+- 대화 [bond_bruna_3](../04_Dialogue_Database/bond_bruna_3.md) — 캠프 대화 조건
 - 대화 [bruna_high_priest](../04_Dialogue_Database/bruna_high_priest.md) — 구역 진입 대화 조건
 - 대화 [olune_last](../04_Dialogue_Database/olune_last.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 대화 [serei_olune](../04_Dialogue_Database/serei_olune.md) — 시작 노드 갈림(after_given)
 - [해시계탑](../02_World_and_Maps/gnomon.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)(`high_priest_bruna`) — 인물·적 등장 조건
-- [해시계탑](../02_World_and_Maps/gnomon.md)의 [저녁의 수사](../03_NPC_Database/_groups.md#gnomonchapel_brother_0)(`chapel_brother_0`) — 인물·적 등장 조건
-- [해시계탑](../02_World_and_Maps/gnomon.md)의 [저녁의 수사](../03_NPC_Database/_groups.md#gnomonchapel_brother_0)(`chapel_brother_1`) — 인물·적 등장 조건
-- [해시계탑](../02_World_and_Maps/gnomon.md)의 [저녁의 수사](../03_NPC_Database/_groups.md#gnomonchapel_brother_0)(`chapel_brother_2`) — 인물·적 등장 조건
+- [해시계탑](../02_World_and_Maps/gnomon.md)의 [저녁의 수사](../03_NPC_Database/gnomon__chapel_brother_0.md)(`chapel_brother_0`) — 인물·적 등장 조건
+- [해시계탑](../02_World_and_Maps/gnomon.md)의 [저녁의 수사](../03_NPC_Database/gnomon__chapel_brother_1.md)(`chapel_brother_1`) — 인물·적 등장 조건
+- [해시계탑](../02_World_and_Maps/gnomon.md)의 [저녁의 수사](../03_NPC_Database/gnomon__chapel_brother_2.md)(`chapel_brother_2`) — 인물·적 등장 조건
 - [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 장면 인물 `olune` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
 - [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 화면 `mover21_olune_open` — 움직이는 배경이 나타남(꺼져 있어야 함)
 - [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 화면 `mover22_olune_after` — 움직이는 배경이 나타남
@@ -342,6 +353,10 @@ flowchart TD
 **`bruna_put_down_bell`** (단계 end_bruna_put_down_bell)
 
 - 에필로그 `bruna/bruna_2` — 에필로그 장면
+
+**`bruna_left`** (단계 end_bruna_left)
+
+- 에필로그 `love_bruna` — 에필로그 묶음 love_bruna(꺼져 있어야 함)
 
 **`dead_bruna_foe`** (단계 end_hp_fought)
 

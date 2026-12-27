@@ -72,10 +72,10 @@ flowchart LR
   n57(["player_kept_endings"]):::flag
   n58(["player_erased_endings"]):::flag
   n59(["house_kept_freed<br/>저녁의 집 본원에서"]):::flag
-  n60(["knows_wick<br/>호박 평원에서"]):::flag
-  n61(["bruna_mantle_taken<br/>올루네 사원에서"]):::flag
-  n62(["bargain_for_iren<br/>호박 정원에서"]):::flag
-  n63(["torvan_daughter_woken<br/>일곱째 관문에서"]):::flag
+  n60(["bruna_mantle_taken<br/>올루네 사원에서"]):::flag
+  n61(["torvan_daughter_woken<br/>일곱째 관문에서"]):::flag
+  n62(["knows_wick<br/>호박 평원에서"]):::flag
+  n63(["bargain_for_iren<br/>호박 정원에서"]):::flag
   n64(["vesperon_heard_out<br/>호박 정원에서"]):::flag
   n65(["isern_memory_restored<br/>옛 천문관에서"]):::flag
   n66(["isern_letter_burned<br/>옛 천문관에서"]):::flag
@@ -190,7 +190,7 @@ flowchart LR
   n68 -.->|"조건"| n23
   n69 -.->|"조건"| n23
   n70 -.->|"조건"| n26
-  n61 -.->|"조건"| n31
+  n60 -.->|"조건"| n31
   n71 -.->|"조건"| n49
 ```
 

@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [차례를 기다리는 소프](../03_NPC_Database/house_of_evening__pilgrim_2.md)에게 말 걸기(칸 97,128) | 꺼짐(`waiting_sent_home`) | `data/maps/house_of_evening.json:471` |
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [차례를 기다리는 가렛](../03_NPC_Database/house_of_evening__pilgrim_3.md)에게 말 걸기(칸 98,128) | 꺼짐(`waiting_sent_home`) | `data/maps/house_of_evening.json:472` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [차례를 기다리는 소프](../03_NPC_Database/house_of_evening__pilgrim_2.md)에게 말 걸기(칸 97,128) | 꺼짐(`waiting_sent_home`) | `data/maps/house_of_evening.json:633` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [차례를 기다리는 가렛](../03_NPC_Database/house_of_evening__pilgrim_3.md)에게 말 걸기(칸 98,128) | 꺼짐(`waiting_sent_home`) | `data/maps/house_of_evening.json:645` |
 
 ## 시작 노드
 
@@ -81,21 +81,21 @@ flowchart TD
 | 1 | 안에서 뭘 하는지 알아요? | — | → [know](#node-know) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `28` |
 | 2 | 둘은 어떤 사이예요? | — | → [pair](#node-pair) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `35` |
 | 3 | 앞줄 사람들은 닳고 있어요. 팔 건너로 손이 보여요. | (`house_saw_rows` 또는 `shelter_fading` 또는 `house_truth_seen`) | → [truth](#node-truth) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `42` |
-| 4 | (지나간다) | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `52` |
+| 4 | (지나간다) | — | → [leave](#node-leave) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `53` |
 
 ### node know
 
-`data/dialogues/house_waiting.json:61` · 화자 차례를 기다리는 두 사람
+`data/dialogues/house_waiting.json:62` · 화자 차례를 기다리는 두 사람
 
 > 소프: 「안 아프대요.」 옆에 있던 사람도 고개를 끄덕이며 똑같이 말합니다. 가렛: 「안 아프대요.」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 그것만 듣고요? | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `68` |
+| 1 | 그것만 듣고요? | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `69` |
 
 ### node pair
 
-`data/dialogues/house_waiting.json:77` · 화자 차례를 기다리는 두 사람
+`data/dialogues/house_waiting.json:78` · 화자 차례를 기다리는 두 사람
 
 > 소프가 옆에 앉은 가렛의 담요를 당겨 덮어 줍니다. 소프: 「[smile]여기서 만났어요. 그쪽은 가슴, 이쪽은 피. 의사가 둘 다 겨울까지랬어요. 겨울이 안 와서 이러고 있죠.[/smile]」
 
@@ -103,35 +103,35 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 그럼 겨울은 아직 안 온 거네요. 둘 다. | — | → [winter](#node-winter) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `90` |
-| 2 | (담요를 여며 준다) | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `97` |
+| 1 | 그럼 겨울은 아직 안 온 거네요. 둘 다. | — | → [winter](#node-winter) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `91` |
+| 2 | (담요를 여며 준다) | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `99` |
 
 ### node truth
 
-`data/dialogues/house_waiting.json:106` · 화자 차례를 기다리는 두 사람
+`data/dialogues/house_waiting.json:109` · 화자 차례를 기다리는 두 사람
 
 > 가렛이 번호표를 뒤집어 봅니다. 혹시 그런 말이 적혀 있나 본 모양인데, 뒷면에는 아무 글도 없습니다. 가렛: 「[tired]…닳는다고요.[/tired]」 먼저 웃어 버린 건 소프입니다. 웃음에 기침이 섞입니다. 소프: 「[grin]그럼 여기서 닳으나 저기서 닳으나. 저기는 서서 닳네요. 지랄, 다리 아프게.[/grin]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 여기서는 말할 사람이 있잖아요. | `waiting_known` | → [home](#node-home) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `113` |
-| 2 | 피 쪽은 약이 있어요. 고요한 게 아니라 낫는 약이요. | 🎲 의학(지혜) DC 13 | 성공 → [home](#node-home)<br>실패 → [unsure](#node-unsure)<br>실패 대답: 약 이야기를 꺼냈지만, 무슨 약이냐는 물음에 당신의 대답이 조금 늦습니다. 소프는 그 틈을 알아차리고 웃어 줍니다. 소프: 「[smile]의사도 꼭 거기서 말이 느려졌어요. 마음은 고마워요. 그래도… 여긴 안 아프다고, 바로 대답해 줬거든요.[/smile]」 소프의 눈이 다시 문으로 갑니다. | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `123` |
-| 3 | (이야기하는 사이 번호표 둘을 맨 뒷번호와 바꿔 놓는다) | 🎲 손재주(민첩) DC 13 | 성공 → [swapped](#node-swapped)<br>실패 → [unsure](#node-unsure)<br>실패 대답: 번호표에 손을 뻗는데, 소프의 손이 그 위를 먼저 덮습니다. 화를 내는 것 같지는 않습니다. 소프: 「한 달을 쥐고 있었어요. 자면서도요. 그러니까 알아요, 누가 만지면. …마음은 고마워요.」 소프는 번호표 둘을 가지런히 모아 쥐고 문을 봅니다. | 구현 완료 — 엔진 실행 | `136` |
-| 4 | 선택은 두 분이 하세요. | — | → [choice](#node-choice) | 구현 완료 — 엔진 실행 | `149` |
+| 1 | 여기서는 말할 사람이 있잖아요. | `waiting_known` | → [home](#node-home) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `116` |
+| 2 | 피 쪽은 약이 있어요. 고요한 게 아니라 낫는 약이요. | 🎲 의학(지혜) DC 13 | 성공 → [home](#node-home)<br>실패 → [unsure](#node-unsure)<br>실패 대답: 약 이야기를 꺼냈지만, 무슨 약이냐는 물음에 당신의 대답이 조금 늦습니다. 소프는 그 틈을 알아차리고 웃어 줍니다. 소프: 「[smile]의사도 꼭 거기서 말이 느려졌어요. 마음은 고마워요. 그래도… 여긴 안 아프다고, 바로 대답해 줬거든요.[/smile]」 소프의 눈이 다시 문으로 갑니다. | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk)* · 엔진 실행 | `127` |
+| 3 | (이야기하는 사이 번호표 둘을 맨 뒷번호와 바꿔 놓는다) | 🎲 손재주(민첩) DC 13 | 성공 → [swapped](#node-swapped)<br>실패 → [unsure](#node-unsure)<br>실패 대답: 번호표에 손을 뻗는데, 소프의 손이 그 위를 먼저 덮습니다. 화를 내는 것 같지는 않습니다. 소프: 「한 달을 쥐고 있었어요. 자면서도요. 그러니까 알아요, 누가 만지면. …마음은 고마워요.」 소프는 번호표 둘을 가지런히 모아 쥐고 문을 봅니다. | 구현 완료 — 엔진 실행 | `141` |
+| 4 | 선택은 두 분이 하세요. | — | → [choice](#node-choice) | 구현 완료 — 엔진 실행 | `155` |
 
 ### node winter
 
-`data/dialogues/house_waiting.json:158` · 화자 차례를 기다리는 두 사람
+`data/dialogues/house_waiting.json:165` · 화자 차례를 기다리는 두 사람
 
 > 두 사람이 그 생각은 못 했다는 듯 서로를 봅니다. 가렛: 「[surprise]…그러네. 의사 말대로면 우린 아직 가을이네요.[/surprise]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 가을엔 할 일이 많죠. | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `165` |
+| 1 | 가을엔 할 일이 많죠. | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행 | `172` |
 
 ### node home
 
-`data/dialogues/house_waiting.json:174` · 화자 차례를 기다리는 두 사람 · **대화 끝**
+`data/dialogues/house_waiting.json:181` · 화자 차례를 기다리는 두 사람 · **대화 끝**
 
 > 가렛이 번호표를 접어 종이배를 만듭니다. 가렛: 「…바르탄까지 이틀이죠. 이틀은 가 봤으니까. 죽을 때 죽더라도 앉아서 죽어야지, 서서가 뭐야.」 옆을 보니 소프는 벌써 담요를 개고 있습니다.
 
@@ -139,7 +139,7 @@ flowchart TD
 
 ### node swapped
 
-`data/dialogues/house_waiting.json:201` · 화자 차례를 기다리는 두 사람 · **대화 끝**
+`data/dialogues/house_waiting.json:208` · 화자 차례를 기다리는 두 사람 · **대화 끝**
 
 > 수사가 나와서 삼백십사번을 부르는데 일어서는 사람이 없습니다. 가렛이 제 번호표를 내려다봅니다. 거기에는 [b]사백이십칠[/b]이라고 적혀 있습니다. 가렛: 「[surprise]…어. 한참 남았네.[/surprise]」 소프: 「[surprise]아이고, 다행—[/surprise]」 소프는 어깨에서 힘이 쭉 빠졌다가, 얼른 제 입을 막습니다.
 
@@ -147,17 +147,17 @@ flowchart TD
 
 ### node unsure
 
-`data/dialogues/house_waiting.json:219` · 화자 차례를 기다리는 두 사람
+`data/dialogues/house_waiting.json:226` · 화자 차례를 기다리는 두 사람
 
 > 소프는 번호표를 가지런히 모아 쥐고 문을 봅니다. 소프: 「마음은 고마워요. 그래도… 한 달을 기다렸으니까요.」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 선택은 두 분이 하세요. | — | → [choice](#node-choice) | 구현 완료 — 엔진 실행 | `226` |
+| 1 | 선택은 두 분이 하세요. | — | → [choice](#node-choice) | 구현 완료 — 엔진 실행 | `233` |
 
 ### node choice
 
-`data/dialogues/house_waiting.json:235` · 화자 차례를 기다리는 두 사람 · **대화 끝**
+`data/dialogues/house_waiting.json:243` · 화자 차례를 기다리는 두 사람 · **대화 끝**
 
 > 두 사람은 대답하지 않습니다. 소프가 담요를 당겨 가렛의 어깨까지 덮어 줄 뿐입니다.
 
@@ -165,13 +165,13 @@ flowchart TD
 
 ### node leave
 
-`data/dialogues/house_waiting.json:249` · 화자 차례를 기다리는 두 사람 · **대화 끝**
+`data/dialogues/house_waiting.json:257` · 화자 차례를 기다리는 두 사람 · **대화 끝**
 
 > 소프: 「저녁은 기다려요. …우리도요.」
 
 ### node still
 
-`data/dialogues/house_waiting.json:257` · 화자 차례를 기다리는 두 사람 · **대화 끝**
+`data/dialogues/house_waiting.json:265` · 화자 차례를 기다리는 두 사람 · **대화 끝**
 
 > 두 사람이 사백이십칠번 번호표를 부채 삼아 부치고 있습니다. 소프: 「[smile]아직 멀었대요. 어제는 둘이 노래를 했어요. 가사를 다 까먹어서 그냥 소리만요.[/smile]」
 

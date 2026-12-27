@@ -16,10 +16,10 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼](../03_NPC_Database/drowned_bells__diver_0.md)에게 말 걸기(칸 38,71) | 조건 없음(항상) | `data/maps/drowned_bells.json:119` |
-| [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼](../03_NPC_Database/drowned_bells__diver_0.md)에게 말 걸기(칸 49,69) | 조건 없음(항상) | `data/maps/drowned_bells.json:120` |
-| [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼](../03_NPC_Database/drowned_bells__diver_0.md)에게 말 걸기(칸 34,70) | 조건 없음(항상) | `data/maps/drowned_bells.json:121` |
-| [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼](../03_NPC_Database/drowned_bells__diver_0.md)에게 말 걸기(칸 51,71) | 조건 없음(항상) | `data/maps/drowned_bells.json:122` |
+| [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼](../03_NPC_Database/drowned_bells__diver_0.md)에게 말 걸기(칸 38,71) | 조건 없음(항상) | `data/maps/drowned_bells.json:143` |
+| [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼](../03_NPC_Database/drowned_bells__diver_0.md)에게 말 걸기(칸 49,69) | 조건 없음(항상) | `data/maps/drowned_bells.json:144` |
+| [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼](../03_NPC_Database/drowned_bells__diver_0.md)에게 말 걸기(칸 34,70) | 조건 없음(항상) | `data/maps/drowned_bells.json:145` |
+| [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼](../03_NPC_Database/drowned_bells__diver_0.md)에게 말 걸기(칸 51,71) | 조건 없음(항상) | `data/maps/drowned_bells.json:146` |
 
 ## 시작 노드
 
@@ -57,7 +57,7 @@ flowchart TD
 
 `data/dialogues/db_diver.json:10` · 화자 인양꾼
 
-> 「[grin]라스코 저 새끼가 밥을 먹어. 석 달 만에. 내 것까지 처먹더라니까.[/grin]」 입으로는 욕을 하는데 자꾸 웃음이 새어 나옵니다. 어지간히 마음을 졸였던 모양입니다.
+> 「[grin]라스코 저 새끼가 밥을 먹어. 석 달 만에. 내 것까지 처먹더라니까.[/grin]」 입으로는 욕을 하는데 자꾸 웃음이 새어 나옵니다.
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|

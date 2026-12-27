@@ -22,13 +22,13 @@
 - 그 밤**(`torvan_daughter_left`): "그 손, 아직도 뻗고 있더군. 15년째. 누가 잡아 주길." / "내가 잡으면 그 애는 서른일곱 살 남자랑 사는 거다. 기다리면… 언젠가 해가 지면, 그 애는 아빠를 만나겠지. 늙은 아빠를." `docs/story/companions.md:92`
 - · **떠난 경비병** · `torvan_left` · 바르탄 피난민들과 남는다. 경계가 영지를 삼키는 해, 피난민을 이끌고 남쪽으로 간다. 리네 소식은 끝까지 듣지 못한다(E1·E5면 마지막 줄: "그해 겨울, 수염 없는 남자를 찾는 소녀가 남쪽 마을에 왔다"). · `docs/story/companions.md:119`
 - 2. 술 취한 남자: 「잔을 들어 올렸다. 누군가의 이름을 외치는 입 모양.」 / "Cup raised. Mouth shaped around someone's name." `docs/story/03_act3.md:86`
-- · `torvan_left` + `world_sun_set` · 토르방은 바르탄 피난민들과 남쪽으로 갔다. 그해 겨울, 수염 없는 남자를 찾는 소녀가 남쪽 마을에 왔다. · Torvan went south with the Vartan refugees. That winter, a girl looking for a man without a beard came to a southern village. · `docs/story/03_act3.md:345`
+- · `torvan_left` + `world_sun_set` · 토르방은 바르탄 피난민들과 남쪽으로 갔다. 그해 겨울, 수염 없는 남자를 찾는 소녀가 남쪽 마을에 왔다. · Torvan went south with the Vartan refugees. That winter, a girl looking for a man without a beard came to a southern village. · `docs/story/03_act3.md:346`
 
 **놓인 자리와 등장 조건**
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) | 무너진 통로 > 초소 지하 | 9,21 | `corin` | 중립 | 꺼짐(`tc_freed_corin`) 그리고 꺼짐(`dead_tc_corin`) | [tc_trapped](../04_Dialogue_Database/tc_trapped.md) | `data/maps/tithe_cells.json:78` |
+| [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) | 무너진 통로 > 초소 지하 | 9,26 | `corin` | 중립 | 꺼짐(`tc_freed_corin`) 그리고 꺼짐(`dead_tc_corin`) | [tc_trapped](../04_Dialogue_Database/tc_trapped.md) | `data/maps/tithe_cells.json:156` |
 
 겉모습: 인형 설정 `{"accent": "#8a7a5a", "hair": "#4a3020", "outfit_parts": ["shawl"], "skin": "#c8a080", "tunic": "#7a6a50"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 
@@ -44,8 +44,8 @@
 
 전체 분기: [tc_trapped](../04_Dialogue_Database/tc_trapped.md) · 기획 메모: 무너진 통로 — 들보에 깔린 코린과 딸 베사. 첫 선택: 판정으로·다쳐 가며·티스와 함께 꺼내거나, 두고 간다. 실패해도 다른 길이 남는다.
 
-- 언제: 초소 지하 감방의 들보에 깔린 남자에게 말 걸기(칸 9,21) — 꺼짐(`tc_freed_corin`) 그리고 꺼짐(`dead_tc_corin`)
-- 언제: 초소 지하 감방의 돌을 파내는 아이에게 말 걸기(칸 10,21) — 꺼짐(`tc_freed_corin`)
+- 언제: 초소 지하 감방의 들보에 깔린 남자에게 말 걸기(칸 9,26) — 꺼짐(`tc_freed_corin`) 그리고 꺼짐(`dead_tc_corin`)
+- 언제: 초소 지하 감방의 돌을 파내는 아이에게 말 걸기(칸 10,26) — 꺼짐(`tc_freed_corin`)
 - 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |

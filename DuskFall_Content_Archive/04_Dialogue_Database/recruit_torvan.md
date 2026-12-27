@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)에게 말 걸기(칸 79,125) | 꺼짐(`torvan_recruited`) 그리고 꺼짐(`torvan_at_march`) | `data/maps/ashbrook_vale.json:80` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)에게 말 걸기(칸 79,125) | 꺼짐(`torvan_recruited`) 그리고 꺼짐(`torvan_at_march`) | `data/maps/ashbrook_vale.json:683` |
 
 ## 시작 노드
 
@@ -34,7 +34,7 @@ flowchart TD
   S -->|" torvan_met "| n5
   S -->|"꺼짐( goblin_toll_passed ) 그리고 꺼짐( dead_gr…"| n0
   n0["standoff<br/>부서진 마차 앞에 남자 하나가 칼을 짚고…"]
-  n1(["fight<br/>남자가 처음으로 당신을 곁눈질합니다. 「…<br/>⚔ 전투"])
+  n1(["fight<br/>남자가 당신을 곁눈질합니다. 「왼쪽을 맡…<br/>⚔ 전투"])
   class n1 fight
   n2(["let_talk<br/>「말.」 남자는 그 낱말을 처음 들어 본…"])
   class n2 fin
@@ -43,7 +43,7 @@ flowchart TD
   n4["greet<br/>고블린이 물러난 길을 남자가 한참 더 노…<br/>⚑torvan_met"]
   n5["talk<br/>토르방이 다친 다리에서 무게를 옮깁니다.…"]
   n6["caravan<br/>「열넷이었다. 지금은 나 하나. 하늘이 …"]
-  n7["cargo<br/>토르방이 처음으로 당신 얼굴을 똑바로 봅…<br/>⚑torvan_knows_cargo"]
+  n7["cargo<br/>토르방이 당신 얼굴을 똑바로 봅니다. 「…<br/>⚑torvan_knows_cargo"]
   n8["cargo_kind<br/>「그 말은 하지 마라.」 화난 목소리는 …"]
   n9["cargo_hard<br/>「그래.」 토르방이 고개를 끄덕입니다. …"]
   n10["freed<br/>「…둘.」 토르방이 손가락 두 개를 폈다…<br/>⚑torvan_told_freed"]
@@ -112,7 +112,7 @@ flowchart TD
 
 `data/dialogues/recruit_torvan.json:15` · 화자 토르방 하르크 · **대화 끝**
 
-> 남자가 처음으로 당신을 곁눈질합니다. 「왼쪽을 맡아라. [stern]내 앞으로는 나오지 말고.[/stern]」
+> 남자가 당신을 곁눈질합니다. 「왼쪽을 맡아라. [stern]내 앞으로는 나오지 말고.[/stern]」
 
 도착 효과: **전투 시작/적대**: 세력 `road_goblins`
 
@@ -136,7 +136,7 @@ flowchart TD
 
 자동 판정(숨은 굴림) 의학 DC 10 성공 → 태그 [`torvan_leg_hurt`](../10_World_State_and_Flags/flags_stuv.md#torvan_leg_hurt), 덧붙는 글:
 
-> 왼쪽 다리에 감은 천이 [red]검붉게[/red] 젖어 있습니다. 벽에서 등을 떼지 않는 걸 보니 혼자 서 있기도 힘든 모양입니다.
+> 왼쪽 다리에 감은 천이 [red]검붉게[/red] 젖어 있습니다. 벽에서 등을 떼지 못합니다.
 
 자동 판정(숨은 굴림) 통찰 DC 12 성공 → 태그 [`torvan_sees_mark`](../10_World_State_and_Flags/flags_stuv.md#torvan_sees_mark), 덧붙는 글:
 
@@ -181,7 +181,7 @@ flowchart TD
 
 `data/dialogues/recruit_torvan.json:36` · 화자 토르방 하르크
 
-> 토르방이 처음으로 당신 얼굴을 똑바로 봅니다. 「밀가루라고 했다.」 그 말을 하고 나서 한참 동안 아무 말도 하지 않습니다. 「…열일곱 자루. 가벼웠다. 한 번 물었다. [sad]한 번만 물었다.[/sad]」
+> 토르방이 당신 얼굴을 똑바로 봅니다. 「밀가루라고 했다.」 칼자루의 가죽끈을 풀었다가 다시 감습니다. 「…열일곱 자루. 가벼웠다. 한 번 물었다. [sad]한 번만 물었다.[/sad]」
 
 도착 효과: 깃발 켬: [`torvan_knows_cargo`](../10_World_State_and_Flags/flags_stuv.md#torvan_knows_cargo)
 
@@ -340,5 +340,5 @@ flowchart TD
 | [`torvan_knows_cargo`](../10_World_State_and_Flags/flags_stuv.md#torvan_knows_cargo) | 대화 [torvan_graves/greet](../04_Dialogue_Database/torvan_graves.md#node-greet) 선택지 5 — 선택지 조건(꺼져 있어야 함)<br>대화 [torvan_graves/greet](../04_Dialogue_Database/torvan_graves.md#node-greet) 선택지 6 — 선택지 조건<br>퀘스트 [열셋](../05_Quest_Database/torvan_thirteen.md) — 퀘스트 단계 cargo |
 | [`torvan_told_freed`](../10_World_State_and_Flags/flags_stuv.md#torvan_told_freed) | 대화 [torvan_graves/greet](../04_Dialogue_Database/torvan_graves.md#node-greet) 선택지 6 — 선택지 조건(꺼져 있어야 함) |
 | [`torvan_leg_tended`](../10_World_State_and_Flags/flags_stuv.md#torvan_leg_tended) | 대화 [torvan_graves/greet](../04_Dialogue_Database/torvan_graves.md#node-greet) 선택지 8 — 선택지 조건(꺼져 있어야 함) |
-| [`torvan_horse_returned`](../10_World_State_and_Flags/flags_stuv.md#torvan_horse_returned) | 대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 2 — 선택지 조건<br>대화 [torvan_graves/greet](../04_Dialogue_Database/torvan_graves.md#node-greet) 선택지 7 — 선택지 조건(꺼져 있어야 함) |
+| [`torvan_horse_returned`](../10_World_State_and_Flags/flags_stuv.md#torvan_horse_returned) | 대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 3 — 선택지 조건<br>대화 [torvan_graves/greet](../04_Dialogue_Database/torvan_graves.md#node-greet) 선택지 7 — 선택지 조건(꺼져 있어야 함) |
 | [`torvan_asked`](../10_World_State_and_Flags/flags_stuv.md#torvan_asked) | 퀘스트 [열셋](../05_Quest_Database/torvan_thirteen.md) — 퀘스트 단계 asked |

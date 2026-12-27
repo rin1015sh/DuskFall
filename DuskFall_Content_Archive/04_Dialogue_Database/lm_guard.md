@@ -16,13 +16,13 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__gate_guard_0.md)에게 말 걸기(칸 38,19) | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_uprising`) 그리고 꺼짐(`lm_sand_burned`) | `data/maps/lent_market.json:180` |
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__gate_guard_0.md)에게 말 걸기(칸 47,19) | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_uprising`) 그리고 꺼짐(`lm_sand_burned`) | `data/maps/lent_market.json:190` |
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__gate_guard_0.md)에게 말 걸기(칸 56,34) | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_uprising`) 그리고 꺼짐(`lm_sand_burned`) | `data/maps/lent_market.json:200` |
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__hall_guard_0.md)에게 말 걸기(칸 191,6) | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) | `data/maps/lent_market.json:210` |
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [모래 재는 이](../03_NPC_Database/lent_market__hall_guard_1.md)에게 말 걸기(칸 192,9) | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) | `data/maps/lent_market.json:220` |
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__hall_guard_0.md)에게 말 걸기(칸 186,9) | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) | `data/maps/lent_market.json:230` |
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__hall_guard_0.md)에게 말 걸기(칸 193,27) | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) | `data/maps/lent_market.json:240` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__gate_guard_0.md)에게 말 걸기(칸 38,19) | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_uprising`) 그리고 꺼짐(`lm_sand_burned`) | `data/maps/lent_market.json:426` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__gate_guard_0.md)에게 말 걸기(칸 47,19) | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_uprising`) 그리고 꺼짐(`lm_sand_burned`) | `data/maps/lent_market.json:436` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__gate_guard_0.md)에게 말 걸기(칸 56,34) | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_uprising`) 그리고 꺼짐(`lm_sand_burned`) | `data/maps/lent_market.json:446` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__hall_guard_0.md)에게 말 걸기(칸 191,6) | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) | `data/maps/lent_market.json:456` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [모래 재는 이](../03_NPC_Database/lent_market__hall_guard_1.md)에게 말 걸기(칸 192,9) | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) | `data/maps/lent_market.json:466` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__hall_guard_0.md)에게 말 걸기(칸 186,9) | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) | `data/maps/lent_market.json:476` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__hall_guard_0.md)에게 말 걸기(칸 193,27) | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) | `data/maps/lent_market.json:486` |
 
 ## 시작 노드
 

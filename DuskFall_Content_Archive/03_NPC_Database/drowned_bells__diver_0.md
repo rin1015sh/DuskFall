@@ -20,10 +20,10 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [종골](../02_World_and_Maps/drowned_bells.md) | 인양꾼 터 | 38,71 | `diver_0` | 중립 | 항상 | [db_diver](../04_Dialogue_Database/db_diver.md) | `data/maps/drowned_bells.json:119` |
-| [종골](../02_World_and_Maps/drowned_bells.md) | 인양꾼 터 | 49,69 | `diver_1` | 중립 | 항상 | [db_diver](../04_Dialogue_Database/db_diver.md) | `data/maps/drowned_bells.json:120` |
-| [종골](../02_World_and_Maps/drowned_bells.md) | 인양꾼 터 | 34,70 | `diver_2` | 중립 | 항상 | [db_diver](../04_Dialogue_Database/db_diver.md) | `data/maps/drowned_bells.json:121` |
-| [종골](../02_World_and_Maps/drowned_bells.md) | 인양꾼 터 | 51,71 | `diver_3` | 중립 | 항상 | [db_diver](../04_Dialogue_Database/db_diver.md) | `data/maps/drowned_bells.json:122` |
+| [종골](../02_World_and_Maps/drowned_bells.md) | 인양꾼 터 | 38,71 | `diver_0` | 중립 | 항상 | [db_diver](../04_Dialogue_Database/db_diver.md) | `data/maps/drowned_bells.json:143` |
+| [종골](../02_World_and_Maps/drowned_bells.md) | 인양꾼 터 | 49,69 | `diver_1` | 중립 | 항상 | [db_diver](../04_Dialogue_Database/db_diver.md) | `data/maps/drowned_bells.json:144` |
+| [종골](../02_World_and_Maps/drowned_bells.md) | 인양꾼 터 | 34,70 | `diver_2` | 중립 | 항상 | [db_diver](../04_Dialogue_Database/db_diver.md) | `data/maps/drowned_bells.json:145` |
+| [종골](../02_World_and_Maps/drowned_bells.md) | 인양꾼 터 | 51,71 | `diver_3` | 중립 | 항상 | [db_diver](../04_Dialogue_Database/db_diver.md) | `data/maps/drowned_bells.json:146` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 
@@ -43,7 +43,7 @@
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
 | [a](../04_Dialogue_Database/db_diver.md#node-a) | 시작 | 「[surprise]물 밑에서 손을 잡혔어. 염병, 놓으라니까 놓더라고. …[slow]말을 알아들은 거잖아, 그거.[/slow][/surprise]」 | — |
-| [b](../04_Dialogue_Database/db_diver.md#node-b) | 시작 | 「[grin]라스코 저 새끼가 밥을 먹어. 석 달 만에. 내 것까지 처먹더라니까.[/grin]」 입으로는 욕을 하는데 자꾸 웃음이 새어 나옵니다. 어지간히 마음을 졸였던 모양입니다. | — |
+| [b](../04_Dialogue_Database/db_diver.md#node-b) | 시작 | 「[grin]라스코 저 새끼가 밥을 먹어. 석 달 만에. 내 것까지 처먹더라니까.[/grin]」 입으로는 욕을 하는데 자꾸 웃음이 새어 나옵니다. | — |
 
 ## 다른 사람의 대화에서 하는 말
 

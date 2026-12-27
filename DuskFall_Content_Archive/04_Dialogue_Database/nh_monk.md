@@ -97,7 +97,7 @@ flowchart TD
 
 `data/dialogues/nh_monk.json:13` · 화자 한낮의 수사
 
-> 수사가 재 묻은 단추를 받아 듭니다. 처마에서 누구나 사는 나무 단추인데, 그의 옷에도 똑같은 것이 달려 있습니다. 그가 빗자루를 놓자 회중석에서 한 사람이 더 일어섭니다. 아무도 소리치지 않습니다. 그런데 위층에서 [slow]창을 내려놓는 소리가 하나씩, 하나씩[/slow] 들려옵니다.
+> 수사가 재 묻은 단추를 받아 듭니다. 처마에서 누구나 사는 나무 단추인데, 그의 옷에도 똑같은 것이 달려 있습니다. 그가 빗자루를 놓자 회중석에서 한 사람이 더 일어섭니다. 아무도 소리치지 않습니다. 그런데 위층에서 창을 내려놓는 소리가 하나씩, 하나씩 들려옵니다.
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
@@ -143,5 +143,5 @@ flowchart TD
 
 | 켜지는 깃발·태그 | 그 뒤 영향받는 콘텐츠 |
 |---|---|
-| [`nh_monks_told`](../10_World_State_and_Flags/flags_klmn.md#nh_monks_told) | 대화 [nh_harun/greet](../04_Dialogue_Database/nh_harun.md#node-greet) 선택지 3 — 선택지 조건<br>대화 [nh_harun/count](../04_Dialogue_Database/nh_harun.md#node-count) 선택지 1 — 선택지 조건<br>[한낮 수도원](../02_World_and_Maps/noonhold.md)의 [숙사 지기 수사](../03_NPC_Database/noonhold__dorm_monk.md)(`dorm_monk`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 파수 수사](../03_NPC_Database/_groups.md#noonholdabbot_guard_0)(`abbot_guard_0`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 파수 수사](../03_NPC_Database/_groups.md#noonholdabbot_guard_0)(`abbot_guard_1`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 수사](../03_NPC_Database/_groups.md#noonholdabbot_guard_2)(`abbot_guard_2`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[한낮 수도원](../02_World_and_Maps/noonhold.md) 맵 변화 `nh_monks_told` — 맵 변화: unlock<br>[한낮 수도원](../02_World_and_Maps/noonhold.md) 출입 제한 구역 `noon_dorm` — 출입 허락 조건<br>퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 단계 told |
+| [`nh_monks_told`](../10_World_State_and_Flags/flags_klmn.md#nh_monks_told) | 대화 [nh_harun/greet](../04_Dialogue_Database/nh_harun.md#node-greet) 선택지 3 — 선택지 조건<br>대화 [nh_harun/count](../04_Dialogue_Database/nh_harun.md#node-count) 선택지 1 — 선택지 조건<br>[한낮 수도원](../02_World_and_Maps/noonhold.md)의 [숙사 지기 수사](../03_NPC_Database/noonhold__dorm_monk.md)(`dorm_monk`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장의 호위 수사](../03_NPC_Database/noonhold__abbot_guard_0.md)(`abbot_guard_0`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장의 호위 수사](../03_NPC_Database/noonhold__abbot_guard_1.md)(`abbot_guard_1`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장의 호위 수사](../03_NPC_Database/noonhold__abbot_guard_2.md)(`abbot_guard_2`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[한낮 수도원](../02_World_and_Maps/noonhold.md) 맵 변화 `nh_monks_told` — 맵 변화: unlock<br>[한낮 수도원](../02_World_and_Maps/noonhold.md) 출입 제한 구역 `noon_dorm` — 출입 허락 조건<br>퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 단계 told |
 | [`nh_brand_truth`](../10_World_State_and_Flags/flags_klmn.md#nh_brand_truth) | 대화 [nh_yuni](../04_Dialogue_Database/nh_yuni.md) — 대화 뒤 한마디 조건(isern)<br>퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 단계 truth |

@@ -16,13 +16,13 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| 구역 진입: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 구역 「rine_spot」(`rine_spot`) · 필요한 인물 `sayra` | [동행: sayra] 그리고 꺼짐(`sayra_let_go_revealed`) | `data/dialogues/sayra_gate.json:178` |
+| 구역 진입: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 구역 「rine_spot」(`rine_spot`) · 필요한 인물 `sayra` | [동행: sayra] 그리고 꺼짐(`sayra_let_go_revealed`) | `data/dialogues/sayra_gate.json:184` |
 
 ## 시작 노드
 
 | 순서 | 조건(먼저 맞는 것) | 시작 노드 | 원본 |
 |---|---|---|---|
-| 1 | (`torvan_daughter_woken` 또는 `seventh_anchor_cut`) | [greet_empty](#node-greet_empty) | `data/dialogues/sayra_gate.json:188` |
+| 1 | (`torvan_daughter_woken` 또는 `seventh_anchor_cut`) | [greet_empty](#node-greet_empty) | `data/dialogues/sayra_gate.json:194` |
 | 기본 | 위 조건이 모두 맞지 않을 때 | [greet](#node-greet) | `data/dialogues/sayra_gate.json` |
 
 ## 분기 흐름도
@@ -90,22 +90,22 @@ flowchart TD
 |---|---|---|---|---|---|
 | 1 | (토르방이 사이라를 본다) | [동행: torvan] | → [torvan](#node-torvan) | 구현 완료 — 엔진 실행 | `58` |
 | 2 | 네 잘못 아니야. | — | → [comfort](#node-comfort) | 구현 완료 — 줄거리 시뮬레이션(x_walk) · 엔진 실행 | `68` |
-| 3 | 아무한테도 말 안 할게. | — | → [kept](#node-kept) | 구현 완료 — 엔진 실행 | `75` |
+| 3 | 아무한테도 말 안 할게. | — | → [kept](#node-kept) | 구현 완료 — 엔진 실행 | `77` |
 
 ### node torvan
 
-`data/dialogues/sayra_gate.json:84` · 화자 사이라 벨
+`data/dialogues/sayra_gate.json:88` · 화자 사이라 벨
 
 > 갑옷 끈을 만지던 토르방의 손이 멎어 있습니다. 토르방: 「[stern]그 틈. 내가 닫던 문이다. [b]그 애는 내 딸이다.[/b][/stern]」 사이라의 얼굴에서 핏기가 싹 가십니다.
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 토르방, 그 손을 놓게 만든 건 당신이 닫던 문이에요. | 🎲 설득(매력) DC 14 | 성공 → [forgive](#node-forgive)<br>실패 → [cold](#node-cold) | 구현 완료 — 엔진 실행 | `91` |
-| 2 | (두 사람을 둔다) | — | → [cold](#node-cold) | 구현 완료 — 엔진 실행 | `104` |
+| 1 | 토르방, 그 손을 놓게 만든 건 당신이 닫던 문이에요. | 🎲 설득(매력) DC 14 | 성공 → [forgive](#node-forgive)<br>실패 → [cold](#node-cold) | 구현 완료 — 엔진 실행 | `95` |
+| 2 | (두 사람을 둔다) | — | → [cold](#node-cold) | 구현 완료 — 엔진 실행 | `110` |
 
 ### node forgive
 
-`data/dialogues/sayra_gate.json:113` · 화자 사이라 벨 · **대화 끝**
+`data/dialogues/sayra_gate.json:119` · 화자 사이라 벨 · **대화 끝**
 
 > 토르방이 문을 봅니다. 그러고 나서 사이라를 봅니다. 토르방: 「손을 놓은 건 네가 아니다. [b]문을 닫은 건 나다.[/b] 열네 살짜리가 문보다 무거운 걸 들 순 없지.」 그 말에 사이라가 무릎을 꿇습니다. 토르방이 떨어진 활을 주워 건넵니다. 토르방: 「[stern]일어서라.[/stern]」
 
@@ -113,7 +113,7 @@ flowchart TD
 
 ### node cold
 
-`data/dialogues/sayra_gate.json:135` · 화자 사이라 벨 · **대화 끝**
+`data/dialogues/sayra_gate.json:141` · 화자 사이라 벨 · **대화 끝**
 
 > 토르방: 「[stern]…문은 내가 닫았다. 그건 안다. [slow]지금은 그 말밖에 못 하겠다.[/slow][/stern]」 토르방이 돌아섭니다. 사이라는 떨어진 활을 줍지 않습니다.
 
@@ -121,7 +121,7 @@ flowchart TD
 
 ### node comfort
 
-`data/dialogues/sayra_gate.json:149` · 화자 사이라 벨 · **대화 끝**
+`data/dialogues/sayra_gate.json:155` · 화자 사이라 벨 · **대화 끝**
 
 > 「[sad]다들 그래. 근데 놓는 순간을 내 손이 기억해. 그건 못 지워. …그래도 말은 했네. 15년 만에.[/sad]」 사이라가 왼손 장갑을 고쳐 낍니다.
 
@@ -129,7 +129,7 @@ flowchart TD
 
 ### node kept
 
-`data/dialogues/sayra_gate.json:163` · 화자 사이라 벨 · **대화 끝**
+`data/dialogues/sayra_gate.json:169` · 화자 사이라 벨 · **대화 끝**
 
 > 「[sad]고마워. …아니. 이건 고마워하면 안 되는 거잖아.[/sad]」 사이라가 떨어뜨렸던 활을 줍습니다.
 
@@ -148,8 +148,8 @@ flowchart TD
 
 | 켜지는 깃발·태그 | 그 뒤 영향받는 콘텐츠 |
 |---|---|
-| [`sayra_let_go_revealed`](../10_World_State_and_Flags/flags_stuv.md#sayra_let_go_revealed) | 대화 [sayra_last/greet](../04_Dialogue_Database/sayra_last.md#node-greet) 선택지 2 — 선택지 조건<br>퀘스트 [놓은 손](../05_Quest_Database/cq_sayra.md) — 퀘스트 단계 let_go |
-| [`sayra_confessed_torvan`](../10_World_State_and_Flags/flags_stuv.md#sayra_confessed_torvan) | 대화 [camp_sayra_act2/greet](../04_Dialogue_Database/camp_sayra_act2.md#node-greet) 선택지 2 — 선택지 조건<br>퀘스트 [놓은 손](../05_Quest_Database/cq_sayra.md) — 퀘스트 단계 told_torvan |
-| [`sayra_forgiven`](../10_World_State_and_Flags/flags_stuv.md#sayra_forgiven) | 대화 [camp_sayra_act2/greet](../04_Dialogue_Database/camp_sayra_act2.md#node-greet) 선택지 1 — 선택지 조건<br>퀘스트 [놓은 손](../05_Quest_Database/cq_sayra.md) — 퀘스트 단계 forgiven<br>에필로그 `sayra/sayra_3` — 에필로그 장면 |
-| [`sayra_confessed_player`](../10_World_State_and_Flags/flags_stuv.md#sayra_confessed_player) | 퀘스트 [놓은 손](../05_Quest_Database/cq_sayra.md) — 퀘스트 단계 told_me |
-| [`sayra_kept_rine_secret`](../10_World_State_and_Flags/flags_stuv.md#sayra_kept_rine_secret) | 대화 [camp_sayra_act2/greet](../04_Dialogue_Database/camp_sayra_act2.md#node-greet) 선택지 3 — 선택지 조건<br>퀘스트 [놓은 손](../05_Quest_Database/cq_sayra.md) — 퀘스트 단계 kept_rine |
+| [`sayra_let_go_revealed`](../10_World_State_and_Flags/flags_stuv.md#sayra_let_go_revealed) | 대화 [bond_sayra_3](../04_Dialogue_Database/bond_sayra_3.md) — 긴 휴식 장면 조건<br>대화 [bond_sayra_3](../04_Dialogue_Database/bond_sayra_3.md) — 캠프 대화 조건<br>대화 [sayra_last/greet](../04_Dialogue_Database/sayra_last.md#node-greet) 선택지 2 — 선택지 조건<br>퀘스트 [놓은 손](../05_Quest_Database/cq_sayra.md) — 퀘스트 단계 let_go |
+| [`sayra_confessed_torvan`](../10_World_State_and_Flags/flags_stuv.md#sayra_confessed_torvan) | 대화 [bond_sayra_3](../04_Dialogue_Database/bond_sayra_3.md) — 긴 휴식 장면 조건<br>대화 [bond_sayra_3](../04_Dialogue_Database/bond_sayra_3.md) — 캠프 대화 조건<br>대화 [camp_sayra_act2/greet](../04_Dialogue_Database/camp_sayra_act2.md#node-greet) 선택지 3 — 선택지 조건<br>퀘스트 [놓은 손](../05_Quest_Database/cq_sayra.md) — 퀘스트 단계 told_torvan |
+| [`sayra_forgiven`](../10_World_State_and_Flags/flags_stuv.md#sayra_forgiven) | 대화 [bond_sayra_3](../04_Dialogue_Database/bond_sayra_3.md) — 긴 휴식 장면 조건<br>대화 [bond_sayra_3](../04_Dialogue_Database/bond_sayra_3.md) — 캠프 대화 조건<br>대화 [camp_sayra_act2/greet](../04_Dialogue_Database/camp_sayra_act2.md#node-greet) 선택지 2 — 선택지 조건<br>퀘스트 [놓은 손](../05_Quest_Database/cq_sayra.md) — 퀘스트 단계 forgiven<br>에필로그 `sayra/sayra_3` — 에필로그 장면 |
+| [`sayra_confessed_player`](../10_World_State_and_Flags/flags_stuv.md#sayra_confessed_player) | 대화 [bond_sayra_3](../04_Dialogue_Database/bond_sayra_3.md) — 긴 휴식 장면 조건<br>대화 [bond_sayra_3](../04_Dialogue_Database/bond_sayra_3.md) — 캠프 대화 조건<br>퀘스트 [놓은 손](../05_Quest_Database/cq_sayra.md) — 퀘스트 단계 told_me |
+| [`sayra_kept_rine_secret`](../10_World_State_and_Flags/flags_stuv.md#sayra_kept_rine_secret) | 대화 [camp_sayra_act2/greet](../04_Dialogue_Database/camp_sayra_act2.md#node-greet) 선택지 4 — 선택지 조건<br>퀘스트 [놓은 손](../05_Quest_Database/cq_sayra.md) — 퀘스트 단계 kept_rine |

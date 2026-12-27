@@ -21,14 +21,14 @@
 - · 기회주의 루트 전용 동료 **오르소 케인** · 장원 지하실 [1-S06] 영입 → 유물 창고 → [2-S02] 빚쟁이에게 넘기기 가능 · [2-S07] 페란 → [3-01] 어머니. 대화 7개(+ `debt_collector`), `cq_orso`·`sq_deferred_tithe`, 에필로그 7줄 · `docs/story/00_overview.md:455`
 - 호박 평원 [2-S07]:** 3년 전 오르소가 노래를 부르며 반지를 빼 간 굳은 여인, 그 곁의 남편 페란(늘어짐 — 아내를 쫓아 들어왔다). `orso_toll` — 고백 `orso_confessed`(어머니의 은방울 목걸이를 건넴) / [기만 15] 거짓말 `orso_lied` / 금화 100 `orso_paid_off`. `docs/story/companions.md:592`
 - · 남성 인물 · 하오체 그대로(오드릭·브렉·페란·하스킨 등) · `docs/story/00_overview.md:466`
-- 장소: `amber_fields` 동쪽 — 굳은 여인과 아주 느리게 움직이는 남편 페란(늘어짐, 3년 전 아내를 쫓아 들어옴) `docs/story/02_act2.md:414`
-- 계기: 오르소 동행 시 구역 진입(H6) / 없으면 페란 클릭 — 짧은 대화(greet → leave) `docs/story/02_act2.md:415`
+- 장소: `amber_fields` 동쪽 — 굳은 여인과 아주 느리게 움직이는 남편 페란(늘어짐, 3년 전 아내를 쫓아 들어옴) `docs/story/02_act2.md:419`
+- 계기: 오르소 동행 시 구역 진입(H6) / 없으면 페란 클릭 — 짧은 대화(greet → leave) `docs/story/02_act2.md:420`
 
 **놓인 자리와 등장 조건**
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `feran`) | 129,63 | `feran` | 중립 | 항상 | [orso_toll](../04_Dialogue_Database/orso_toll.md) | `data/maps/amber_fields.json:628` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `feran`) | 129,63 | `feran` | 중립 | 항상 | [orso_toll](../04_Dialogue_Database/orso_toll.md) | `data/maps/amber_fields.json:1236` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 
@@ -59,7 +59,7 @@
 | [lied](../04_Dialogue_Database/orso_toll.md#node-lied) | `orso` 2번 성공 | 페란은 당신이 아니라 오르소의 입을 보고 있습니다. 「[stern]…그렇소? 그럼 그 가수를 만나거든 전해 주시오. [slow]노래는 좋았다고.[/slow][/stern]」 한마디쯤 받아칠 만한데, 오르소는 대답할 때를 놓치고 맙니다. | 끝 |
 | [paid](../04_Dialogue_Database/orso_toll.md#node-paid) | `orso` 3번 | 페란이 금화를 받아 아내의 굳은 손에 쥐여 줍니다. 굳은 손가락은 금화를 문 채 그대로 멈춥니다. 「깨어나면 반지를 사 주겠소. …그때까지는 이 사람이 들고 있겠지.」 | 끝 |
 | [leave](../04_Dialogue_Database/orso_toll.md#node-leave) | `greet` 2번 | 남자는 대답 없이 아내의 손가락을 계속 감싸 쥐고 있습니다. | 끝 |
-| [settled](../04_Dialogue_Database/orso_toll.md#node-settled) | 시작 | 페란은 아내의 손가락을 감싸 쥔 채 당신을 돌아보지 않습니다. 더 할 말은 없는 모양입니다. | 끝 |
+| [settled](../04_Dialogue_Database/orso_toll.md#node-settled) | 시작 | 페란은 아내의 손가락을 감싸 쥔 채 당신을 돌아보지 않습니다. | 끝 |
 
 ## 이름의 책에 적히는 줄(죽으면)
 
