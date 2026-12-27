@@ -1,0 +1,7 @@
+{
+ "schema": "encounter_v1",
+ "note_ko": "고갯길 조우",
+ "encounters": [
+  {"id": "hp_nest", "map": "high_pass", "zone": "hp_nest", "source": "original"}
+ ]
+}

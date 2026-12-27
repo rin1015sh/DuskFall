@@ -1,0 +1,7 @@
+{
+ "schema": "quest_v1",
+ "note_ko": "고갯길 서브퀘스트",
+ "quests": [
+  {"id": "sq_late_mail", "name": {"ko": "늦은 편지", "en": "Late Mail"}, "desc": {"ko": "고갯길 쉼터의 우편지기가 관문 마을 앞으로 온 편지를 열다섯 해째 지킨다. 올해 자루는 와이번이 채 갔다.", "en": "The mail keeper at the High Pass has guarded letters for the gate village for fifteen years. A wyvern took this year's bag."}, "start": [{"flag": "hp_asked"}], "steps": [{"id": "bag", "when": {"flag": "hp_asked"}, "text": {"ko": "돌다리 건너 둥지 바위에서 우편 자루를 찾는다. 갈색 가죽에 빨간 끈이다.", "en": "Find the mailbag on Nest Rock, across the stone bridge. It's brown leather with a red cord."}}, {"id": "got", "when": {"tag": "hp_bag"}, "text": {"ko": "자루를 찾았다. 쉼터의 도린에게 가져간다.", "en": "Found the bag. Take it back to Dorrin at the pass house."}}, {"id": "done", "when": {"flag": "hp_kept"}, "text": {"ko": "도린이 편지를 열여섯째 칸에 꽂았다.", "en": "Dorrin filed the letters on the sixteenth shelf."}, "completes": true}, {"id": "sent", "when": {"flag": "hp_sent"}, "text": {"ko": "도린이 편지를 부친 사람들에게 돌려보냈다. 봉투마다 「아직 기다리는 중」이라고 적어서.", "en": "Dorrin sent the letters back to the people who wrote them, with \"still waiting\" on every envelope."}, "completes": true}, {"id": "lost", "when": {"all": [{"flag": "dead_hp_dorrin"}, {"not": {"flag": "hp_bag_back"}}]}, "text": {"ko": "도린이 죽었다. 편지를 지킬 사람이 없다.", "en": "Dorrin is dead. There's no one left to keep the letters."}, "fails": true}], "source": "original"}
+ ]
+}

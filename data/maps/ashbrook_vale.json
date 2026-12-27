@@ -2343,7 +2343,10 @@
   {"cell": [41, 39], "flags": ["impassable"]},
   {"cell": [41, 40], "flags": ["impassable"]},
   {"cell": [42, 39], "flags": ["impassable"]},
-  {"cell": [42, 40], "flags": ["impassable"]}
+  {"cell": [42, 40], "flags": ["impassable"]},
+  {"cell": [106, 7], "flags": ["impassable"]},
+  {"cell": [107, 7], "flags": ["impassable"]},
+  {"cell": [108, 8], "flags": ["impassable"]}
  ],
  "collapses": [{"id": "tower_undercroft", "cells": [[86, 24], [87, 24], [86, 25], [87, 25]], "drop": 2, "note_ko": "감시탑 옛 지하 썩은 마루", "max_kg": 140}],
  "world_rect": [0, 0, 160, 140],

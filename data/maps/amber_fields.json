@@ -600,7 +600,169 @@
   {"type": "flags", "note_ko": "[얼어붙은 여울] 길 치움", "points": [[128, 1], [133, 1], [134, 20], [141, 34], [136, 36], [129, 20]], "flags": ["impassable"], "remove": true},
   {"type": "path", "note_ko": "[얼어붙은 여울] 북쪽 눈길", "points": [[130.5, 1], [131, 12], [134, 22], [139, 33]], "width": 2.2, "material": "earth", "floor": "floor_dirt"},
   {"type": "flags", "note_ko": "[거인의 돌계단] 길 치움", "points": [[77, 124], [83, 124], [83, 139], [77, 139]], "flags": ["impassable"], "remove": true},
-  {"type": "path", "note_ko": "[거인의 돌계단] 남쪽 길", "points": [[79, 124], [79.5, 130], [80.5, 139]], "width": 2.2, "material": "earth", "floor": "floor_dirt"}
+  {"type": "path", "note_ko": "[거인의 돌계단] 남쪽 길", "points": [[79, 124], [79.5, 130], [80.5, 139]], "width": 2.2, "material": "earth", "floor": "floor_dirt"},
+  {
+   "type": "mask",
+   "note_ko": "[벼랑] 갈라진 틈·바위산·고갯길 어귀(tools/maps/amber_pass.py가 만든다)",
+   "rows": [
+    "00000000000000000000000000011111222            33333333                                                        22111000000011122      221110000000112222        ",
+    "00000000000000000000000000011111222            33333333                                                        22111000000011222      22111000000111222         ",
+    "00000000000000000000000000011111222            333333333                                                       22111000000011222      22111000000111222         ",
+    "00000000000000000000000000111111222            33333333                                                        22111100000011222      22111000000111222      333",
+    "00000000000000000000000000111111222            33333333                                                        22111100000011222      22211000000111222      333",
+    "11110000000000000000000000111111222            33333333                                                        22111100000011222      22211000000111222      333",
+    "11111111000000000000000000111111222            33333333                                                        222111000000112222     22211000000111222      333",
+    "11111111111100000000000000111111222            33333333                                                        221111000000111222     22211000011112222      333",
+    "22222222111111110000000000111111222            333333333                                                       221111111110111222     2221111111111222       333",
+    "22222222221111111110000000111111222            333333333                                                       221111111111111222     2221111111111222       333",
+    "22222222222111111111110001111111222            333333333                                                       222111111111111222     2221111111111222      3333",
+    "22222222222221111111111111111111222            333333333                                                       222211111111111222     222111111111222     333333",
+    "22222222222222211111111111111111222            333333333                                                       222211111111111222      2221111111122      333333",
+    "     222222222211111111111111111222            33333333                                                        222211111111111222      2222111111222     3333333",
+    "        222222222111111111111112222            33333333                                                        222221111111112222      2222111112222     3333333",
+    "          2222222211111111111112222            33333333                                                        2222211111111122222      22211112222      3333333",
+    "           222222221111111111112222            33333333                                                         222221111111122222      22211112222     33333333",
+    "            22222222111111111112222            33333333                                                         222222221111222222       2221122222     33333333",
+    "            22222222221111111112222            33333333                                                          22222222211222222       222222222      33333333",
+    "             2222222221111111112222            33333333                                                           2222222222222222       22222222      333333333",
+    "              222222222111111112222            3333333                                                            2222222222222222       22222222      333333333",
+    "44             22222222222222112222            3333333                                                             22222222222222         222222      3333333333",
+    "44444           2222222222222222222            3333333                                                                222222222           22222       3333333333",
+    "444444            22222222222222222            333333                                                                   222222            22222      33333333333",
+    "4444444            2222222222222222            333333                                                                     222              222       33333333333",
+    "44444444            222222222222222            333333                                                                      22              222       33333333333",
+    "444444444             2222222222222            33333                                                                                       22       333333333333",
+    "4444444444             222222222222            33333                                                                                        2       333333333333",
+    "44444444444             22222222222             3333                                                                                               3333333333333",
+    "444444444444              222222222              33                                                                                                 333333333333",
+    "444444444444               2222                   3                                                                                                  33333333355",
+    "4444444444444                                                                                                                                         3333355555",
+    "444444444                                                                                                                                              555555555",
+    "                                                                                                                                                     55555555555",
+    "                                                                                                                                        55    555555555555555555",
+    "                                                                                                                                      555    5555555555555555555",
+    "                                                                                                                                     555    55555555555555555555",
+    "                                                                                                                                   55555    55555555555555555555",
+    "                                                                                                                                   5555    555555555555555555555",
+    "                                                                                                                                   555     555555555555         ",
+    "                                                                                                                                   555     55555555555       666",
+    "                                                                                                                                   55           55 6            ",
+    "                                                                                                                                                  666           ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                     66666        66666      5                                                                  ",
+    "                                                                     66665555555            555                                                                 ",
+    "                                                                    555555555555555555     5555                                                                 ",
+    "                                      555       5555555     66      55555555555555555      5555                                                                 ",
+    "                                   555555     555555555555 66      5555555555555555       5555                                                                  ",
+    "                                 55555555     5555555555555555     555555555555555      5555555                                                                 ",
+    "                                555555555     5555555555555555    55555555             55555555                                                                 ",
+    "                                 5  5 555     555555555555555     5                     5555555                                                                 ",
+    "                                       66     5555       5                              5555555                                                                 ",
+    "                                       66                                             77777777777                                                               ",
+    "                                                                                      77777777777                                                               ",
+    "                                                                                      77777777777                                                               ",
+    "                                                                                      77777777777                                                               ",
+    "                                                                                       5555555                                                                  ",
+    "                                                                                       5555555                                                                  ",
+    "                                                                                     6 555555                                                                   ",
+    "                                                                                   6666555555                                                                   ",
+    "                                                                          55         55555555                                                                   ",
+    "                                                                          5555555555555555555                                                                   ",
+    "                                                                           55555555555555555                                                                    ",
+    "                                                                            555555555555555                                                                     ",
+    "                                                                            65555555555555 66                                                                   ",
+    "                                                                            66655  5555                                                                         ",
+    "                                                                             666                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                               4",
+    "                                                                                                           88    88888888888888888888888       999999:    444444",
+    "                                                                                                8888888888888888888888888888888888888888888      999::::   44444",
+    "                                                          8    8888888                8888888888888888888888888888888888888888888888888888888     99:::::   4444",
+    "                                                        8888888888888888888           8888888888888888888;;;;;;;;;;;;;;;;;;;;;;;;;888888888888     ::::::<   444",
+    "                                                       8888888888888888;888           888888888;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;88888888     :::<<<<    ",
+    "                                                        888;;;;;;;;;;;;;8888          8888;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;88888888     <<<<<<<<<<",
+    "                                                        888;;;;;;;;;;;;;8888         88888;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;888888888    <<<<<<<<<",
+    "                                                        888;;;;;;;;;;;;;8888         88888;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;8888888     <<<<<<<<",
+    "                                                       8888;;;;;;;;;;;;;;888         8888;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;88888888     <<<<<<",
+    "                                                        8888  ;;;;;88;;88888         8 888;;;; 88     ;;;;;;=       888  ;;;;;;;888      ;;88                  <",
+    "                                                                                                                                                                ",
+    "                                                                                                                                                                "
+   ],
+   "legend": {
+    "0": {"height": 14, "floor": "ground_rock", "material": "earth", "flags": ["wall"]},
+    "1": {"height": 11, "floor": "ground_rock", "material": "stone"},
+    "2": {"height": 8, "floor": "ground_rock", "material": "stone"},
+    "3": {"height": 7, "floor": "ground_rock", "material": "stone"},
+    "4": {"height": 6, "floor": "ground_rock", "material": "stone"},
+    "5": {"height": 0, "floor": "void", "material": "stone", "flags": ["impassable"], "clear": true, "bare": true},
+    "6": {"height": 3},
+    "7": {"height": 2, "floor": "ground_rock", "material": "stone", "clear": true, "bare": true},
+    "8": {"height": 6},
+    "9": {"height": 3, "floor": "ground_hardpan", "material": "earth", "clear": true, "bare": true},
+    ":": {"height": 4, "floor": "ground_hardpan", "material": "earth", "clear": true, "bare": true},
+    ";": {"height": 9, "floor": "ground_rock", "material": "stone"},
+    "<": {"height": 5, "floor": "ground_hardpan", "material": "earth", "clear": true, "bare": true},
+    "=": {"height": 9}
+   }
+  }
  ],
  "spawns": [
   {
@@ -1288,8 +1450,30 @@
   {"id": "vartan_after_entry", "cell": [8, 70]},
   {"id": "frozen_entry", "cell": [130, 5]},
   {"id": "stair_entry", "cell": [80, 134]},
-  {"id": "gd_jon", "cell": [149, 130], "monster": "commoner", "team": "neutral", "faction": "gate_out", "facing": [1, 0], "name": {"ko": "대장장이 욘", "en": "Jon the Smith"}, "dialogue": "gd_jon", "when": ["gd_out_jon"], "look": {"skin": "#b88860", "hair": "#2e241c", "tunic": "#3a3a40", "hair_style": "hair_short", "weapon": "", "beard": "beard_short"}},
-  {"id": "gd_ruo", "cell": [151, 134], "monster": "commoner", "team": "neutral", "faction": "gate_out", "facing": [1, 0], "name": {"ko": "루오", "en": "Ruo"}, "dialogue": "gd_ruo", "when": ["gd_out_ruo"], "look": {"skin": "#d0a888", "hair": "#3a2a1e", "tunic": "#5a6a50", "hair_style": "hair_messy", "weapon": ""}}
+  {
+   "id": "gd_jon",
+   "cell": [149, 130],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "gate_out",
+   "facing": [1, 0],
+   "name": {"ko": "대장장이 욘", "en": "Jon the Smith"},
+   "dialogue": "gd_jon",
+   "when": ["gd_out_jon"],
+   "look": {"skin": "#b88860", "hair": "#2e241c", "tunic": "#3a3a40", "hair_style": "hair_short", "weapon": "", "beard": "beard_short"}
+  },
+  {
+   "id": "gd_ruo",
+   "cell": [151, 134],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "gate_out",
+   "facing": [1, 0],
+   "name": {"ko": "루오", "en": "Ruo"},
+   "dialogue": "gd_ruo",
+   "when": ["gd_out_ruo"],
+   "look": {"skin": "#d0a888", "hair": "#3a2a1e", "tunic": "#5a6a50", "hair_style": "hair_messy", "weapon": ""}
+  }
  ],
  "waypoints": [
   {"id": "border_inside", "cell": [10, 72], "name": {"ko": "경계 안쪽", "en": "Inside the Border"}},
@@ -1322,9 +1506,9 @@
   {"cell": [39, 1], "to": "old_observatory", "spawn": "amber_entry", "name": {"ko": "옛 천문관으로", "en": "To the Old Observatory"}},
   {"cell": [40, 1], "to": "old_observatory", "spawn": "amber_entry", "name": {"ko": "옛 천문관으로", "en": "To the Old Observatory"}},
   {"cell": [41, 1], "to": "old_observatory", "spawn": "amber_entry", "name": {"ko": "옛 천문관으로", "en": "To the Old Observatory"}},
-  {"cell": [157, 134], "to": "seventh_gate", "spawn": "amber_entry", "name": {"ko": "일곱째 관문으로", "en": "To the Seventh Gate"}},
-  {"cell": [157, 135], "to": "seventh_gate", "spawn": "amber_entry", "name": {"ko": "일곱째 관문으로", "en": "To the Seventh Gate"}},
-  {"cell": [157, 136], "to": "seventh_gate", "spawn": "amber_entry", "name": {"ko": "일곱째 관문으로", "en": "To the Seventh Gate"}},
+  {"cell": [157, 134], "to": "high_pass", "spawn": "amber_entry", "name": {"ko": "고갯길로", "en": "To the High Pass"}},
+  {"cell": [157, 135], "to": "high_pass", "spawn": "amber_entry", "name": {"ko": "고갯길로", "en": "To the High Pass"}},
+  {"cell": [157, 136], "to": "high_pass", "spawn": "amber_entry", "name": {"ko": "고갯길로", "en": "To the High Pass"}},
   {"cell": [3, 16], "to": "greyear_warren", "spawn": "fields_entry", "name": {"ko": "회색귀 옛 굴로", "en": "To the Old Greyear Warren"}},
   {"cell": [3, 17], "to": "greyear_warren", "spawn": "fields_entry", "name": {"ko": "회색귀 옛 굴로", "en": "To the Old Greyear Warren"}},
   {"cell": [3, 18], "to": "greyear_warren", "spawn": "fields_entry", "name": {"ko": "회색귀 옛 굴로", "en": "To the Old Greyear Warren"}},
@@ -1786,11 +1970,9 @@
    {"id": "crystal", "v": "red_small", "at": [89, 82]},
    {"id": "statue_robed", "v": "intact", "at": [100, 66]},
    {"id": "crystal", "v": "red_small", "at": [101, 66]},
-   {"id": "cart", "v": "hay", "at": [34, 64]},
    {"id": "cart", "v": "sacks", "at": [76, 80]},
    {"id": "pillar", "v": "stump", "at": [89, 81]},
    {"id": "hay_bale", "v": "stack", "at": [28, 62]},
-   {"id": "hay_bale", "v": "stack", "at": [38, 66]},
    {"id": "hay_bale", "v": "stack", "at": [52, 60]},
    {"id": "hay_bale", "v": "stack", "at": [56, 74]},
    {"id": "hay_bale", "v": "stack", "at": [66, 64]},
@@ -1839,7 +2021,6 @@
    {"id": "signpost", "v": "leaning", "at": [40, 3]},
    {"id": "signpost", "v": "two", "at": [6, 40]},
    {"id": "signpost", "v": "leaning", "at": [8, 132]},
-   {"id": "signpost", "v": "two", "at": [155, 134]},
    {"id": "signpost", "v": "leaning", "at": [155, 6]},
    {"id": "wood_railing", "at": [83, 23], "v": "straight"},
    {"id": "winch", "at": [34, 115], "v": "idle"},
@@ -1874,9 +2055,6 @@
    {"id": "weeds", "at": [77, 71], "v": "tuft_dry"},
    {"id": "footprints", "at": [81, 68], "v": "dust"},
    {"id": "road_patch", "at": [84, 69], "v": "dirt"},
-   {"id": "gravel", "at": [88, 70], "v": "sparse"},
-   {"id": "footprints", "at": [91, 70], "v": "dust"},
-   {"id": "road_patch", "at": [95, 71], "v": "dirt"},
    {"id": "gravel", "at": [98, 72], "v": "sparse"},
    {"id": "footprints", "at": [102, 72], "v": "dust"},
    {"id": "bollard", "at": [85, 72], "v": "stone"},
@@ -1953,7 +2131,6 @@
    {"id": "road_patch", "at": [41, 13], "v": "dirt"},
    {"id": "gravel", "at": [40, 10], "v": "sparse"},
    {"id": "footprints", "at": [40, 6], "v": "dust"},
-   {"id": "bollard", "at": [46, 64], "v": "stone"},
    {"id": "weeds", "at": [45, 51], "v": "tuft_dry"},
    {"id": "crows", "at": [44, 38], "v": "few"},
    {"id": "hay_bale", "at": [44, 25], "v": "loose"},
@@ -1971,13 +2148,9 @@
    {"id": "gravel", "at": [141, 121], "v": "sparse"},
    {"id": "footprints", "at": [143, 124], "v": "dust"},
    {"id": "road_patch", "at": [145, 126], "v": "dirt"},
-   {"id": "gravel", "at": [148, 128], "v": "sparse"},
-   {"id": "footprints", "at": [151, 130], "v": "dust"},
-   {"id": "road_patch", "at": [154, 133], "v": "dirt"},
    {"id": "weeds", "at": [125, 95], "v": "tuft_dry"},
    {"id": "crows", "at": [130, 107], "v": "few"},
    {"id": "hay_bale", "at": [136, 118], "v": "loose"},
-   {"id": "bollard", "at": [145, 129], "v": "stone"},
    {"id": "footprints", "at": [124, 65], "v": "dust"},
    {"id": "road_patch", "at": [126, 62], "v": "dirt"},
    {"id": "gravel", "at": [127, 59], "v": "sparse"},
@@ -1999,7 +2172,6 @@
    {"id": "footprints", "at": [153, 9], "v": "dust"},
    {"id": "weeds", "at": [130, 59], "v": "tuft_dry"},
    {"id": "crows", "at": [135, 48], "v": "few"},
-   {"id": "hay_bale", "at": [141, 37], "v": "loose"},
    {"id": "bollard", "at": [148, 25], "v": "stone"},
    {"id": "weeds", "at": [154, 14], "v": "tuft_dry"},
    {"id": "water_yoke", "at": [36, 61], "v": "set_down"},
@@ -2201,7 +2373,8 @@
    {"kind": "rubble", "x": 16.14, "z": 33.76, "n": 4, "spread": 0.45},
    {"kind": "rubble", "x": 33.67, "z": 50.43, "n": 4, "spread": 0.45},
    {"kind": "rubble", "x": 9.28, "z": 39.87, "n": 4, "spread": 0.45},
-   {"kind": "waterwheel", "x": 30.6, "z": 113.12, "r": 1.2}
+   {"kind": "waterwheel", "x": 30.6, "z": 113.12, "r": 1.2},
+   {"kind": "rock_arch", "x0": 86.0, "x1": 97.0, "z0": 68, "z1": 72, "deck": 2, "ends": [4, 4], "foot": -12}
   ],
   "ruin_block": [
    [7, 68],
@@ -2289,7 +2462,8 @@
    {"rect": [58, 98, 46, 32], "exposure": 1.04, "tint": [1.08, 1.0, 0.82], "shadow": [1.0, 0.88, 0.8]}
   ],
   "meadow_look": "wheat",
-  "ruin_floor": {"street_rutted": "furrow"}
+  "ruin_floor": {"street_rutted": "furrow"},
+  "void": {"hi": "#8a4a1e", "mid": "#4a2618", "lo": "#1a100e", "drift": 0.1, "cliff": 14, "mist": [-3.4, -6.0, -8.4, -10.6], "mist_col": "#7a4a24", "deep": "#4a2814"}
  },
  "zones": [
   {"id": "entry", "points": [[4, 60], [20, 60], [20, 82], [4, 82]]},
@@ -2307,12 +2481,44 @@
   {"id": "royal_road", "points": [[126, 68], [142, 68], [142, 87], [126, 87]]},
   {"id": "hill", "points": [[146, 70], [159, 70], [159, 80], [150, 80], [146, 75]]},
   {"id": "calledan_gate", "points": [[147, 62], [155, 62], [155, 66], [147, 66]]},
-  {"id": "river_under", "points": [[206, 2], [256, 2], [256, 36], [206, 36]]}
+  {"id": "river_under", "points": [[206, 2], [256, 2], [256, 36], [206, 36]]},
+  {"id": "sun_rift", "points": [[84, 60], [98, 60], [98, 82], [72, 82], [72, 75], [84, 75]]}
  ],
  "volleys": [
-  {"id": "field_volley_a", "rect": [126, 105, 24, 2], "dir": 1, "kind": "arrow", "dice": "5d6", "damage_type": "piercing", "save": "dex", "dc": 14, "text": {"ko": "멈춰 있던 화살들이 마저 날아갑니다", "en": "The hanging arrows finish their flight"}},
-  {"id": "field_volley_b", "rect": [127, 112, 25, 2], "dir": -1, "kind": "arrow", "dice": "5d6", "damage_type": "piercing", "save": "dex", "dc": 14, "text": {"ko": "멈춰 있던 화살들이 마저 날아갑니다", "en": "The hanging arrows finish their flight"}},
-  {"id": "field_flame", "rect": [122, 117, 13, 2], "dir": 1, "kind": "fire", "dice": "5d6", "damage_type": "fire", "save": "dex", "dc": 14, "surface": "fire", "text": {"ko": "허공에 굳어 있던 불길이 마저 쏟아집니다", "en": "The fire frozen in the air comes pouring down"}}
+  {
+   "id": "field_volley_a",
+   "rect": [126, 105, 24, 2],
+   "dir": 1,
+   "kind": "arrow",
+   "dice": "5d6",
+   "damage_type": "piercing",
+   "save": "dex",
+   "dc": 14,
+   "text": {"ko": "멈춰 있던 화살들이 마저 날아갑니다", "en": "The hanging arrows finish their flight"}
+  },
+  {
+   "id": "field_volley_b",
+   "rect": [127, 112, 25, 2],
+   "dir": -1,
+   "kind": "arrow",
+   "dice": "5d6",
+   "damage_type": "piercing",
+   "save": "dex",
+   "dc": 14,
+   "text": {"ko": "멈춰 있던 화살들이 마저 날아갑니다", "en": "The hanging arrows finish their flight"}
+  },
+  {
+   "id": "field_flame",
+   "rect": [122, 117, 13, 2],
+   "dir": 1,
+   "kind": "fire",
+   "dice": "5d6",
+   "damage_type": "fire",
+   "save": "dex",
+   "dc": 14,
+   "surface": "fire",
+   "text": {"ko": "허공에 굳어 있던 불길이 마저 쏟아집니다", "en": "The fire frozen in the air comes pouring down"}
+  }
  ],
  "figures": [
   {"id": "archer_a0", "cell": [124, 105], "look": {"skin": "#c8a080", "hair": "#3a2a1e", "tunic": "#5a5450", "weapon": "longbow"}, "facing": [1, 0], "pose": ["attack_ranged", 0.35]},
@@ -2322,9 +2528,57 @@
   {"id": "fire_mage", "cell": [120, 117], "look": {"skin": "#d0a888", "hair": "#c8c0b0", "tunic": "#6a3a3a"}, "facing": [1, 0], "pose": ["cast_point", 0.3]}
  ],
  "objects": [
-  {"id": "field_lamp_a", "cell": [129, 103], "material": "metal", "hp": 20, "ac": 19, "blocks_movement": true, "art": "street_lamp.unlit", "lever": {"on": false, "once": true, "verb": {"ko": "등 켜기", "en": "Light the lamp"}, "art_off": "street_lamp.unlit", "art_on": "street_lamp.lit", "links": [{"light": "field_lamp_a"}, {"volley": "field_volley_a"}]}},
-  {"id": "field_lamp_b", "cell": [131, 115], "material": "metal", "hp": 20, "ac": 19, "blocks_movement": true, "art": "street_lamp.unlit", "lever": {"on": false, "once": true, "verb": {"ko": "등 켜기", "en": "Light the lamp"}, "art_off": "street_lamp.unlit", "art_on": "street_lamp.lit", "links": [{"light": "field_lamp_b"}, {"volley": "field_volley_b"}]}},
-  {"id": "field_lamp_c", "cell": [125, 115], "material": "metal", "hp": 20, "ac": 19, "blocks_movement": true, "art": "street_lamp.unlit", "lever": {"on": false, "once": true, "verb": {"ko": "등 켜기", "en": "Light the lamp"}, "art_off": "street_lamp.unlit", "art_on": "street_lamp.lit", "links": [{"light": "field_lamp_c"}, {"volley": "field_flame"}]}},
+  {
+   "id": "field_lamp_a",
+   "cell": [129, 103],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "street_lamp.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {"ko": "등 켜기", "en": "Light the lamp"},
+    "art_off": "street_lamp.unlit",
+    "art_on": "street_lamp.lit",
+    "links": [{"light": "field_lamp_a"}, {"volley": "field_volley_a"}]
+   }
+  },
+  {
+   "id": "field_lamp_b",
+   "cell": [131, 115],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "street_lamp.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {"ko": "등 켜기", "en": "Light the lamp"},
+    "art_off": "street_lamp.unlit",
+    "art_on": "street_lamp.lit",
+    "links": [{"light": "field_lamp_b"}, {"volley": "field_volley_b"}]
+   }
+  },
+  {
+   "id": "field_lamp_c",
+   "cell": [125, 115],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "street_lamp.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {"ko": "등 켜기", "en": "Light the lamp"},
+    "art_off": "street_lamp.unlit",
+    "art_on": "street_lamp.lit",
+    "links": [{"light": "field_lamp_c"}, {"volley": "field_flame"}]
+   }
+  },
   {
    "material": "glass",
    "hp": 6,
@@ -2715,7 +2969,21 @@
   }
  ],
  "examines": [
-  {"id": "hung_arrows", "cell": [125, 104], "ability": "wis", "skill": "perception", "dc": 8, "name": {"ko": "허공에 걸린 화살", "en": "Arrows Hung in the Air"}, "success": {"text": {"ko": "화살 수십 대가 가슴 높이에 떠 있습니다. 깃은 아직 떨리는 모양 그대로입니다. 꺼진 등 밑에 나방 한 마리가 떨어져 있습니다. 부싯돌을 켜자, 불빛이 닿은 쪽 날개만 한 번 퍼덕입니다.", "en": "Dozens of arrows hang at chest height, the fletching bent as if still shivering. A moth lies under the dead lamp. You strike a flint, and where the light touches it, one wing beats, once."}}, "fail": {"text": {"ko": "화살 수십 대가 가슴 높이에 떠 있습니다. 촉은 모두 동쪽을 봅니다. 줄 끝에 꺼진 등이 하나 서 있습니다.", "en": "Dozens of arrows hang at chest height, every point turned east. At the end of the line stands a dead lamp."}}},
+  {
+   "id": "hung_arrows",
+   "cell": [125, 104],
+   "ability": "wis",
+   "skill": "perception",
+   "dc": 8,
+   "name": {"ko": "허공에 걸린 화살", "en": "Arrows Hung in the Air"},
+   "success": {
+    "text": {
+     "ko": "화살 수십 대가 가슴 높이에 떠 있습니다. 깃은 아직 떨리는 모양 그대로입니다. 꺼진 등 밑에 나방 한 마리가 떨어져 있습니다. 부싯돌을 켜자, 불빛이 닿은 쪽 날개만 한 번 퍼덕입니다.",
+     "en": "Dozens of arrows hang at chest height, the fletching bent as if still shivering. A moth lies under the dead lamp. You strike a flint, and where the light touches it, one wing beats, once."
+    }
+   },
+   "fail": {"text": {"ko": "화살 수십 대가 가슴 높이에 떠 있습니다. 촉은 모두 동쪽을 봅니다. 줄 끝에 꺼진 등이 하나 서 있습니다.", "en": "Dozens of arrows hang at chest height, every point turned east. At the end of the line stands a dead lamp."}}
+  },
   {
    "id": "garden_petals",
    "cell": [155, 95],
@@ -2815,12 +3083,7 @@
    "skill": "insight",
    "dc": 8,
    "name": {"ko": "늙은 사제", "en": "The Old Priest"},
-   "success": {
-    "text": {
-     "ko": "늙은 사제가 종을 칠 망치를 들어 올리고 있습니다. 그 순간은 아직도 오지 않았습니다.",
-     "en": "The old priest has his hammer raised to strike the bell. That moment still hasn't come."
-    }
-   },
+   "success": {"text": {"ko": "늙은 사제가 종을 칠 망치를 들어 올리고 있습니다. 그 순간은 아직도 오지 않았습니다.", "en": "The old priest has his hammer raised to strike the bell. That moment still hasn't come."}},
    "fail": {
     "text": {"ko": "늙은 사제가 팔을 치켜든 채 서 있는데, 한 손으로 버틸 만한 무게가 아닙니다. 눈은 서쪽에 가 있습니다.", "en": "The old priest stands with one arm raised, and it's holding up more than one arm should. His eyes are on the west."}
    }
@@ -2880,12 +3143,7 @@
      "en": "The village rules are written out neatly on the board by the well. \"Stillvale rules: 1. Do not hurry. 2. Do not call anyone by name. 3. Tomorrow's work does not come tomorrow either.\""
     }
    },
-   "fail": {
-    "text": {
-     "ko": "「고요골 규칙」까지는 또렷한데, 그 밑은 손때에 번들거려 읽히지 않습니다.",
-     "en": "\"Stillvale rules\" is clear enough, but everything below it has been worn shiny by hands."
-    }
-   }
+   "fail": {"text": {"ko": "「고요골 규칙」까지는 또렷한데, 그 밑은 손때에 번들거려 읽히지 않습니다.", "en": "\"Stillvale rules\" is clear enough, but everything below it has been worn shiny by hands."}}
   },
   {
    "id": "canyon_rocks",
@@ -3141,12 +3399,7 @@
      "en": "A mill hand used to sleep here. There are seventeen marks on the wall, and the tunnel that runs to the cellar at Stillvale is the same person's work. Beside the last mark it says, \"People there never say they're hungry. Something's wrong.\""
     }
    },
-   "fail": {
-    "text": {
-     "ko": "짚자리와 빈 그릇이 있습니다. 벽에 뭔가 새겨 두었는데 물이끼가 다 덮어 버렸습니다.",
-     "en": "There's a straw bed and an empty bowl. They cut something into the wall, but the river weed has grown over it."
-    }
-   }
+   "fail": {"text": {"ko": "짚자리와 빈 그릇이 있습니다. 벽에 뭔가 새겨 두었는데 물이끼가 다 덮어 버렸습니다.", "en": "There's a straw bed and an empty bowl. They cut something into the wall, but the river weed has grown over it."}}
   },
   {
    "id": "camp_boats",
@@ -3313,6 +3566,21 @@
      "en": "Something heavy was dragged south along here. In the distance you can see something that starts to climb into the sky, and stops."
     }
    }
+  },
+  {
+   "id": "rift_edge",
+   "cell": [85, 73],
+   "ability": "int",
+   "skill": "nature",
+   "dc": 12,
+   "name": {"ko": "틈 가장자리", "en": "The Rift Edge"},
+   "success": {
+    "text": {
+     "ko": "갈라진 벽에 밀 뿌리가 아직 매달려 있습니다. 돌을 떨어뜨리니 열을 셀 때까지 소리가 나지 않다가, 돌이 다시 손 높이로 천천히 떠오릅니다.",
+     "en": "Wheat roots still hang from the torn wall. A dropped stone makes no sound for a count of ten, then drifts slowly back up to hand height."
+    }
+   },
+   "fail": {"text": {"ko": "돌을 떨어뜨려 봅니다. 바닥에 닿는 소리가 들리지 않습니다.", "en": "You drop a stone. You never hear it land."}}
   }
  ],
  "discoveries": [
@@ -3325,7 +3593,8 @@
   {"zone": "lamps", "size": "small", "name": {"ko": "꺼진 등불 길", "en": "The Road of Dead Lamps"}},
   {"zone": "royal_road", "size": "small", "name": {"ko": "멈춘 축제 행렬", "en": "The Halted Procession"}},
   {"zone": "hill", "size": "medium", "name": {"ko": "점등인의 언덕", "en": "The Lamplighter's Hill"}},
-  {"zone": "river_under", "size": "small", "name": {"ko": "굳은 강 밑", "en": "Under the Still River"}}
+  {"zone": "river_under", "size": "small", "name": {"ko": "굳은 강 밑", "en": "Under the Still River"}},
+  {"zone": "sun_rift", "size": "small", "name": {"ko": "해가 쪼갠 틈", "en": "The Sun-Split Rift"}}
  ],
  "zone_rewards": [
   {"zone": "crater", "step": "combat_close_major"},
@@ -3345,11 +3614,9 @@
   {"cell": [70, 76], "flags": ["impassable"]},
   {"cell": [88, 82], "flags": ["impassable"]},
   {"cell": [100, 66], "flags": ["impassable"]},
-  {"cell": [34, 64], "flags": ["impassable"]},
   {"cell": [76, 80], "flags": ["impassable"]},
   {"cell": [89, 81], "flags": ["impassable"]},
   {"cell": [28, 62], "flags": ["impassable"]},
-  {"cell": [38, 66], "flags": ["impassable"]},
   {"cell": [52, 60], "flags": ["impassable"]},
   {"cell": [56, 74], "flags": ["impassable"]},
   {"cell": [66, 64], "flags": ["impassable"]},
@@ -3381,7 +3648,6 @@
   {"cell": [40, 3], "flags": ["impassable"]},
   {"cell": [6, 40], "flags": ["impassable"]},
   {"cell": [8, 132], "flags": ["impassable"]},
-  {"cell": [155, 134], "flags": ["impassable"]},
   {"cell": [155, 6], "flags": ["impassable"]},
   {"cell": [83, 23], "flags": ["impassable"]},
   {"cell": [34, 115], "flags": ["impassable"]},

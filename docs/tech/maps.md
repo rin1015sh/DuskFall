@@ -11,7 +11,7 @@
   강 `height`(2026-12-19)를 주면 물 띠 전체를 그 높이로 고른다(없으면 지형 골짜기를 따라 깎음 — 자연 지형 위에서 물이 계단처럼 보임).
   다리: path `bridge: "wood"` → 칸 표 bridges(곡선)·bridge_cells(규칙상 마른 칸, 그림은 밑에 원래 물) → map_bridges._build_bridges(곡선 판자 그물, ground_at = 판 높이).
   키트 다리 조각(meta walkable)을 쓰면 물 판 위에 그린다. 자연 지형 맵의 빛 층 드리운 그림자는 벽만(땅은 terrain_natural이 부드럽게 굽는다).
-  시범 지역 ashbrook_vale(244×140 — 본 지역 160×140 + 층 구역, 전투 5곳 — 생성 스크립트 없이 JSON이 원본(개편 때 한 번 변환), 대화 bandit_toll, sim_battle av_* 조우).
+  시범 지역 ashbrook_vale(244×140 — 본 지역 160×140 + 층 구역, 전투 5곳 — 자연 지형 길은 tools/maps/ashbrook_pass.py가 BASE 커밋의 JSON을 고쳐 만든다 — 손질은 그 파일에서, 대화 bandit_toll, sim_battle av_* 조우).
 
 
 - scatter `avoid_floors`(2026-12-19): 이 바닥 그림 칸은 비운다 — 장식이 길(floor_dirt·floor_cobble·ground_hardpan)을 막지 않게. 마을·캠프처럼 바닥 자체가 흙길 그림인 곳은 빈 목록.
@@ -41,6 +41,8 @@
   연결은 a = 위(내려가는 뚜껑), b = 아래(올라가는 사다리). `bar` {flag, end: 막힌 쪽, text} = 반대쪽에서만 푸는 빗장. 그림은 `art_a`·`art_b`.
   층이 갈라진 땅을 깊이 파려면 fill부터 높이를 통째로 올린다(언덕길 +2 — 가장 낮은 높이가 0이라서).
 
+- **깎기 틀 crag.py(2026-12-27)**: `s=Sculpt(d)` → `keep`(싸움터·건물 — 옛 높이 그대로)·`keep_way`(옛 길) → `raise_`(산, `bare=True`면 소품도 걷음)·`lower`·`fissure`(허공 틈, `necks` = 건널 땅)·`way`(높이가 적힌 길)·`bridge`(돌다리) → `d['layers'].append(s.layer(이름))` → `report(옛, 새, 시작 칸)`이 새로 막힌 지점·구역 높이 달라짐을 적는다.
+  산 가장자리는 굽이치게 점을 여럿 준다(네 점이면 자로 그은 벽이 된다). 떨어질 수 있는 낙차는 8단까지(test_high_pass가 다섯 맵을 잰다). 맵 이음 칸 양쪽 높이도 거기서 잰다.
 - **낭떠러지와 자연 지형 길(2026-12-27 — 본보기 tools/maps/ember_pass.py)**: 파이썬이 여러모꼴·굽은 줄·잡음으로 칸을 정해 `mask` 층 하나로 굽는다(줄마다 글자, 높이·바닥이 범례).
   허공 = 바닥 `"void"` + `impassable`. 돌다리 = 허공 칸에 높이만 준 칸(바닥 `"void"`, 막힘 없음) + `art.ruin_build` `rock_arch`. 다리 밑이 걷는 땅이면 `art.ruin_under`에 밑 높이를 적고, 밑으로 지나가는 길은 `links`(kind cave)로 잇는다 — 한 칸에 높이가 하나뿐이라서.
   path `"ease": n` = 길 높이를 앞뒤 n칸 평균으로 고른다(비탈 경계 위의 길이 바둑판처럼 들쭉날쭉하던 것).

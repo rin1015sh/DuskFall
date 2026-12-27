@@ -1,0 +1,69 @@
+{
+ "schema": "cutscene_v1",
+ "id": "high_pass_arrive",
+ "map": "high_pass",
+ "on": {
+  "arrive": true
+ },
+ "steps": [
+  {
+   "cam": [
+    6,
+    13
+   ],
+   "zoom": 1.0,
+   "cut": true,
+   "fade": 1,
+   "fade_sec": 0.0,
+   "wait": 0.3
+  },
+  {
+   "cam": [
+    10,
+    13
+   ],
+   "zoom": 1.0,
+   "sec": 3.0,
+   "text": {
+    "ko": "들판이 끝나는 자리에서 땅도 끝납니다. 남은 것은 벼랑에 붙은 길 하나입니다.",
+    "en": "Where the fields end, so does the ground. All that's left is one path clinging to the cliff."
+   },
+   "fade": 0,
+   "fade_sec": 1.2
+  },
+  {
+   "cam": [
+    38,
+    22
+   ],
+   "zoom": 0.5,
+   "sec": 3.8,
+   "text": {
+    "ko": "돌다리 밑으로 구름이 지나갑니다. 멀리서 가죽 돛이 펄럭이는 소리가 납니다.",
+    "en": "Clouds drift by beneath a bridge of stone. Somewhere far off, something snaps like a leather sail."
+   }
+  },
+  {
+   "cam": [
+    38,
+    22
+   ],
+   "zoom": 0.5,
+   "sec": 2.6,
+   "title": {
+    "ko": "고갯길",
+    "en": "The High Pass"
+   },
+   "sub": {
+    "ko": "관문으로 가는 벼랑길",
+    "en": "The cliff road to the gate"
+   }
+  },
+  {
+   "cam": "party",
+   "zoom": 1.0,
+   "sec": 1.6
+  }
+ ],
+ "source": "original"
+}

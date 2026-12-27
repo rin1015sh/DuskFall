@@ -189,10 +189,11 @@ func _jump_spot(c: Node, to: Vector2i, allies: Array) -> Vector2i:
 	var reach: int = Combat.jump_distance(c)
 	var best := Vector2i(-1, -1)
 	var best_key := Vector2i(1 << 20, 1 << 20)
+	var dead := {}  # 목적지로 못 가는 땅(한 칸이 못 가면 거기서 걸어 닿는 칸도 모두 못 간다 — 칸마다 온 맵을 뒤지지 않게, 2026-12-27)
 	for dy in range(-reach, reach + 1):
 		for dx in range(-reach, reach + 1):
 			var n := from + Vector2i(dx, dy)
-			if n == from or not grid.in_bounds(n) or grid.blocks_movement(n) or grid.creature_at(n) != null:
+			if n == from or dead.has(n) or not grid.in_bounds(n) or grid.blocks_movement(n) or grid.creature_at(n) != null:
 				continue
 			if grid.height(n) - grid.height(from) > 1 or not grid.has_line_of_sight(from, n, true):
 				continue
@@ -203,6 +204,8 @@ func _jump_spot(c: Node, to: Vector2i, allies: Array) -> Vector2i:
 			var saved: Vector2i = grid.cell_of(c)
 			grid._placement[c]["cell"] = n
 			var ok: bool = n == to or not grid.find_path(c, to, -1, allies).is_empty()
+			if not ok:
+				dead.merge(grid.reachable_from(c, allies))
 			grid._placement[c]["cell"] = saved
 			if ok:
 				best = n
@@ -811,6 +814,7 @@ func advance(delta: float) -> void:
 		walks.clear()
 		return
 	_update_trail()
+	_follow_clock += delta
 	_update_followers()
 	_update_patrols(delta)
 	Trials.advance(self, delta)  # 움직이는 등불
@@ -962,6 +966,11 @@ func _apart(a: Node, b: Node) -> bool:
 	return FloorLinks.floor_of(world, grid.cell_of(a)) != FloorLinks.floor_of(world, grid.cell_of(b))
 
 
+## 갈 수 없는 곳(벼랑 아래 등)에 있는 리더를 따라갈 때: 실패하면 0.5초부터 두 배씩 뜸하게 다시 찾는다(2026-12-27 — 프레임마다 맵 전체를 뒤져 멈췄다).
+const FOLLOW_RETRY_MAX := 4.0
+var _follow_clock := 0.0
+
+
 func _update_followers() -> void:
 	if leader == null or (not walks.has(leader) and _trail.size() < 2):
 		return
@@ -983,9 +992,17 @@ func _update_followers() -> void:
 		var b := _blocker(o, tc)
 		if b != null and b != o:
 			continue
+		if _follow_clock < float(o.get_meta("follow_retry", 0.0)):
+			continue
 		o.set_meta("follow_cell", tc)
 		var far := here.distance_to(target) > FOLLOW_GAP * 2.0
-		walk_to(o, tc, target, Callable(), WALK_CPS * (1.35 if far else 1.0))
+		if walk_to(o, tc, target, Callable(), WALK_CPS * (1.35 if far else 1.0)):
+			o.set_meta("follow_gap", 0.0)
+		else:
+			var gap := clampf(float(o.get_meta("follow_gap", 0.0)) * 2.0, 0.5, FOLLOW_RETRY_MAX)
+			o.set_meta("follow_gap", gap)
+			o.set_meta("follow_retry", _follow_clock + gap)
+			return  # 한 프레임에 맵 전체를 뒤지는 일은 한 번만
 
 
 # ---------- 적 순찰·수색 ----------

@@ -63,5 +63,6 @@ d['examines'].append({'id':'hawk_cairn','cell':[117,20],'ability':'wis','skill':
  'fail':{'text':T('누가 쌓은 돌무지입니다. 바람에 끈이 흔들립니다.','Someone stacked these stones. Cords flutter in the wind.')}})
 a['props']+=[{'id':'rock','v':'medium_a','at':[117,19]},{'id':'rock','v':'mossy','at':[122,14]},{'id':'rock','v':'medium_a','at':[130,20]}]
 d['flags']=[f for f in d['flags'] if not gone(f['cell'])]
+d['flags']+=[{'cell':c,'flags':['impassable']} for c in([106,7],[107,7],[108,8])]   # 골 끝 9단 벼랑 가장자리 — 떨어질 수 있는 낙차는 8단까지
 open(F,'w').write(dump(d)+'\n')
 report(old,d,(79,134))

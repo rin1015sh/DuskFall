@@ -979,9 +979,9 @@
  ],
  "waypoints": [{"id": "gate_road", "cell": [40, 7], "name": {"ko": "관문 마을 들머리", "en": "Village Approach"}}, {"id": "gate_square", "cell": [40, 45], "name": {"ko": "관문 광장", "en": "Gate Square"}}],
  "transitions": [
-  {"cell": [39, 1], "to": "amber_fields", "spawn": "gate_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}},
-  {"cell": [40, 1], "to": "amber_fields", "spawn": "gate_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}},
-  {"cell": [41, 1], "to": "amber_fields", "spawn": "gate_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}}
+  {"cell": [39, 1], "to": "high_pass", "spawn": "gate_entry", "name": {"ko": "고갯길로", "en": "To the High Pass"}},
+  {"cell": [40, 1], "to": "high_pass", "spawn": "gate_entry", "name": {"ko": "고갯길로", "en": "To the High Pass"}},
+  {"cell": [41, 1], "to": "high_pass", "spawn": "gate_entry", "name": {"ko": "고갯길로", "en": "To the High Pass"}}
  ],
  "objects": [
   {
