@@ -105,8 +105,9 @@ func options() -> Array:
 			row["dc"] = dc_of(ck)
 			row["skill"] = ck.get("skill", "")
 			var help := CheckHelp.of(world, ck, speaker)
-			row["mode"] = CheckHelp.mode(help)
-			row["chance"] = Interact.preview_check(speaker, ck["ability"], ck.get("skill", ""), row["dc"], 0.0, row["mode"])["chance"]
+			var pv: Dictionary = Interact.CheckParts.of(speaker, ck["ability"], ck.get("skill", ""), row["dc"], help)
+			row["mode"] = pv["mode"]
+			row["chance"] = pv["chance"]
 		elif o.has("save"):
 			row["kind"] = "save"
 			row["dc"] = int(o["save"]["dc"])

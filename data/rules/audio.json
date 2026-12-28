@@ -37,6 +37,8 @@
     "item_pick": {"files": ["sfx/item_pick"], "bus": "ui"},
     "treasure": {"files": ["sfx/treasure"], "bus": "ui", "db": -3.0},
     "coin": {"files": ["sfx/coin_drop"], "bus": "ui"},
+    "dice_tap": {"files": ["sfx/dice_tap_1", "sfx/dice_tap_2", "sfx/dice_tap_3"], "bus": "ui"},
+    "dice_settle": {"files": ["sfx/dice_settle"], "bus": "ui"},
     "chest_open": {"files": ["sfx/chest_open"]},
     "unlock": {"files": ["sfx/key_unlock"]},
     "door_open": {"files": ["sfx/old_door"]},

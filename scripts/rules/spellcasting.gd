@@ -485,6 +485,7 @@ static func can_cast(world: Dictionary, caster: Node, spell_id: String, aim: Vec
 		var rt := range_tiles(spell)
 		if metamagic_for(caster, spell) == "distant":
 			rt = 6 if spell["range"]["type"] == "touch" else rt + rt / 2  # 원거리 주문(BG3): 사거리 +50%, 접촉·근접은 9m(6칸)
+		rt = maxi(rt, int(opts.get("beside", 0)))  # 판정을 거드는 주문: 싸움 밖에서는 걸어가 손을 얹는다(check_parts.gd)
 		var reach_rt: int = rt if spell["range"]["type"] == "touch" else grid.effective_range(caster, aim, rt)  # 접촉은 높이로 늘지 않는다
 		if grid.distance(grid.cell_of(caster), aim) > reach_rt:
 			return "사거리 밖"

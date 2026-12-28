@@ -7,6 +7,7 @@ extends RefCounted
 ## 자물쇠는 물체의 "lock": {"dc", "key", "locked"}.
 ## 도구 숙련은 없다 — 자물쇠·함정은 손재주(민첩)로 통일(5단계 결정 1).
 
+const CheckParts := preload("res://scripts/rules/check_parts.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
 const Area := preload("res://scripts/rules/area.gd")
 const Stealth := preload("res://scripts/rules/stealth.gd")
@@ -538,10 +539,8 @@ static func reroll(world: Dictionary, c: Node, r: Dictionary, kind: String) -> D
 	return r
 
 
-## 보이는 굴림 미리보기: 성공 확률(자연 20·1 반영)과 보너스.
+## 보이는 굴림 미리보기: 성공 확률(자연 20·1 반영)과 보너스. mode = 대화·장치가 주는 유리(+)·불리(−) — 상태·장비의 것은 스스로 더한다.
 static func preview_check(c: Node, ability: String, skill: String, dc: int, assist_avg: float = 0.0, mode: int = 0) -> Dictionary:
-	var bonus: float = c.ability_mod(ability) + c.check_flat(ability) + int(c.skill_bonuses.get(skill, 0)) + assist_avg + Resolver.avg_bonus_dice(c, "ability_check")
-	var p := clampf((21.0 - (dc - bonus)) / 20.0, 0.05, 0.95)
-	if mode != 0:  # 유리 = 둘 중 하나만 되면, 불리 = 둘 다 되어야
-		p = 1.0 - (1.0 - p) * (1.0 - p) if mode > 0 else p * p
-	return {"dc": dc, "bonus": bonus, "chance": p}
+	var why: Array = [] if mode == 0 else [{"good": mode > 0, "text": {}}]
+	var p: Dictionary = CheckParts.of(c, ability, skill, dc - roundi(assist_avg), {"why": why})
+	return {"dc": dc, "bonus": (int(p["min"]) + int(p["max"])) / 2.0 + assist_avg, "chance": p["chance"], "mode": p["mode"]}

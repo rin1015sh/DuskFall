@@ -382,7 +382,7 @@ func _process(delta: float) -> void:
 		s.dlg_portrait.texture = _next_face
 		_next_face = null
 	caption.offset_top = 12 if s.dialog_ui.plate_win.showing != "" else 64  # 그림이 화면을 덮으면 위쪽 단추 자리가 빈다
-	caption.visible = s.dlg != null and s.dlg_panel.visible and tale.get_total_character_count() > 0 and not letter.visible
+	caption.visible = s.dlg != null and s.dlg_panel.visible and tale.get_total_character_count() > 0 and not letter.visible and s._roll_ctx.is_empty()
 	if reading() and not _cur.typing:
 		next_label.modulate.a = 0.55 + 0.45 * sin(_since * 5.0)
 

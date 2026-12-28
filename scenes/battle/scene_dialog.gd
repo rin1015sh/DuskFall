@@ -10,7 +10,6 @@ const ItemReveal := preload("res://scenes/ui/item_reveal.gd")
 const PickWindow := preload("res://scenes/ui/pickpocket_window.gd")
 const LootWindow := preload("res://scenes/ui/loot_window.gd")
 const ExamineWindow := preload("res://scenes/ui/examine_window.gd")
-const Interact := preload("res://scripts/rules/interact.gd")
 const Stealth := preload("res://scripts/rules/stealth.gd")
 const TalkTokens := preload("res://scripts/rules/talk_tokens.gd")
 const Dialogue := preload("res://scripts/rules/dialogue.gd")
@@ -19,9 +18,7 @@ const TalkPose := preload("res://scenes/battle/talk_pose.gd")
 const Figures := preload("res://scripts/rules/figures.gd")
 const ShopWindow := preload("res://scenes/ui/shop_window.gd")
 const S := preload("res://scenes/ui/ui_style.gd")
-const DiceRoll := preload("res://scenes/ui/dice_roll.gd")
-const RollMath := preload("res://scenes/ui/roll_math.gd")
-const CheckHelp := preload("res://scripts/rules/check_help.gd")
+const RollWindow := preload("res://scenes/ui/roll_window.gd")
 
 var s: BattleScene
 var pick_win: Control  # 소매치기 창
@@ -200,10 +197,15 @@ func _choose_option(index: int) -> void:
 	var ck: Dictionary = s.dlg.option_check(index)
 	if not ck.is_empty():
 		# 보이는 굴림: 판정 창에서 굴리고(실패하면 영감·전술적 판단) 그 결과로 고른다
-		_visible_roll(s.dlg.speaker, ck["ability"], ck["skill"], int(ck["dc"]), _skill_name(ck["skill"]), func(res: Dictionary) -> void:
+		_visible_roll(s.dlg.speaker, ck["ability"], ck["skill"], int(ck["dc"]), _said(index), func(res: Dictionary) -> void:
 			_finish_choice(index, {"result": res}), ck["help"])
 		return
 	_finish_choice(index, {})
+
+
+## 판정 창 맨 위에 거는 말: 누가 무엇이라 했나
+func _said(index: int) -> String:
+	return "%s: %s" % [s.dlg.speaker.label(), UiText.name_of(Dialogue.Law.fill(s.world, s.dlg.node()["options"][index]["text"]))]
 
 
 func _finish_choice(index: int, opts: Dictionary) -> void:
@@ -357,119 +359,20 @@ func _skill_name(skill: String) -> String:
 	return TalkTokens.SKILLS.get(skill, skill) if UiText.lang == "ko" else skill.capitalize()
 
 
-## 판정 창을 띄운다: DC·보너스·성공 확률을 먼저 보여 주고(굴리기), 실패하면 영감 재굴림·전술적 판단을 고른다.
-## 끝나면 cb(결과)를 부른다.
-## help = 거드는 것·막는 것(check_help.gd of): 주사위 둘을 함께 굴려 보인다
+## 판정 창(scenes/ui/roll_window.gd)을 띄운다: 난이도·받는 점수·성공 확률을 먼저 보여 주고, 실패하면 영감 재굴림·전술적 판단을 고른다.
+## title = 고른 말·하려는 일(기술 이름과 같으면 숨긴다). help = 거드는 것·막는 것(check_help.gd of). 끝나면 cb(결과)를 부른다.
 func _visible_roll(c: Node, ability: String, skill: String, dc: int, title: String, cb: Callable, help: Dictionary = {}) -> void:
-	s._roll_ctx = {"c": c, "ability": ability, "skill": skill, "dc": dc, "title": title, "cb": cb, "result": {}, "help": help}
-	_draw_roll()
-
-
-func _draw_roll() -> void:
-	if s.roll_panel == null:
-		s.roll_panel = PanelContainer.new()
-		s.roll_panel.add_theme_stylebox_override("panel", S.panel(18, S.BRONZE, S.BG_DEEP, 2))
-		s.roll_panel.anchor_left = 0.5
-		s.roll_panel.anchor_right = 0.5
-		s.roll_panel.anchor_top = 0.5
-		s.roll_panel.anchor_bottom = 0.5
-		s.roll_panel.offset_left = -190
-		s.roll_panel.offset_right = 190
-		s.roll_panel.offset_top = -150
-		s.roll_panel.grow_vertical = Control.GROW_DIRECTION_BOTH
-		s.ui.get_child(0).add_child(s.roll_panel)
-	for ch in s.roll_panel.get_children():
-		ch.queue_free()
-	s.roll_panel.visible = true
-	var c: Node = s._roll_ctx["c"]
-	var v := VBoxContainer.new()
-	v.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.add_theme_constant_override("separation", 8)
-	s.roll_panel.add_child(v)
-	var sk := _skill_name(s._roll_ctx["skill"])
-	var t := S.title(UiText.t("roll_title") % sk if s._roll_ctx["title"] in [sk, ""] else "%s — %s" % [sk, s._roll_ctx["title"]], 20)
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(t)
-	var help: Dictionary = s._roll_ctx.get("help", {})
-	var pv := Interact.preview_check(c, s._roll_ctx["ability"], s._roll_ctx["skill"], s._roll_ctx["dc"], 0.0, CheckHelp.mode(help))
-	var info := Label.new()
-	info.text = "%s · %s  —  DC %d · %+d · %d%%" % [c.label(), _skill_name(s._roll_ctx["skill"]), s._roll_ctx["dc"], int(pv["bonus"]), roundi(pv["chance"] * 100)]
-	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	info.add_theme_color_override("font_color", S.TEXT_DIM)
-	v.add_child(info)
-	var res: Dictionary = s._roll_ctx["result"]
-	var mode := int(res.get("mode", 0)) if not res.is_empty() else CheckHelp.mode(help)
-	if mode != 0:
-		var hl := Label.new()
-		hl.text = UiText.t("roll_adv" if mode > 0 else "roll_dis")
-		for w: Dictionary in help.get("why", []):
-			hl.text += "\n" + ("▲ " if w["good"] else "▼ ") + UiText.name_of(w["text"])
-		hl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		hl.add_theme_color_override("font_color", S.GOLD_SOFT if mode > 0 else S.WARN)
-		v.add_child(hl)
-	# 주사위 연출(2026-12-05): 굴리면 d20이 구르다 실제 값에 멈추고, 그다음 합계·결과·다시 굴리기 단추
-	var dice := DiceRoll.new()
-	var tray := HBoxContainer.new()
-	tray.alignment = BoxContainer.ALIGNMENT_CENTER
-	tray.add_theme_constant_override("separation", 14)
-	v.add_child(tray)
-	tray.add_child(dice)
-	var rolling: bool = s._roll_ctx.get("rolling", false) and not res.is_empty()
-	if not res.is_empty():
-		dice.instant = not rolling or (s.args.has("shot") and s.args.get("roll", "") != "anim")
-		dice.roll(int(res["natural"]), res["success"])
-		if mode != 0 and res.get("rolls", []).size() == 2:  # 함께 굴린 나머지 하나 — 버려지는 눈이라 흐리게
-			var other := DiceRoll.new()
-			other.instant = dice.instant
-			tray.add_child(other)
-			var pair: Array = res["rolls"]
-			other.roll(int(pair[1] if int(pair[0]) == int(res["natural"]) else pair[0]), false)
-			other.modulate.a = 1.0 if rolling and not dice.instant else 0.4
-	if rolling and not dice.instant:
-		dice.finished.connect(func() -> void:
-			s._roll_ctx["rolling"] = false
-			s.get_tree().create_timer(0.0 if dice.skipped else 0.35).timeout.connect(func() -> void:
-				if not s._roll_ctx.is_empty():
-					_draw_roll()))
-		return
-	if res.is_empty():
-		tray.visible = false  # 굴리기 전에는 셈 조각의 'd20'만
-	else:
-		var big := S.title(UiText.t("success") if res["success"] else UiText.t("failure"), 30)
-		big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		big.add_theme_color_override("font_color", S.HP_ALLY.lightened(0.3) if res["success"] else S.HP.lightened(0.3))
-		v.add_child(big)
-	v.add_child(RollMath.make(c, s._roll_ctx["ability"], s._roll_ctx["skill"], int(s._roll_ctx["dc"]), int(pv["bonus"]), res))
-	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 6)
-	v.add_child(row)
-	if res.is_empty():
-		var go := Button.new()
-		go.text = UiText.t("roll_go")
-		go.pressed.connect(func() -> void:
-			s._roll_ctx["result"] = Interact.visible_check(s.world, c, s._roll_ctx["ability"], s._roll_ctx["skill"], s._roll_ctx["dc"], help)
-			s._roll_ctx["rolling"] = true
-			_draw_roll())
-		row.add_child(go)
-		return
-	for opt: String in Interact.reroll_options(s.world, c, res):
-		var b := Button.new()
-		b.text = UiText.t("roll_inspiration") % int(s.world.get("inspiration", 0)) if opt == "inspiration" else UiText.t("roll_tactical") % c.resource(c.cap_resource("check_boost_d10"))
-		b.pressed.connect(func() -> void:
-			s._roll_ctx["result"] = Interact.reroll(s.world, c, res, opt)
-			s._roll_ctx["rolling"] = true
-			_draw_roll())
-		row.add_child(b)
-	var ok := Button.new()
-	ok.text = UiText.t("roll_accept")
-	ok.pressed.connect(func() -> void:
-		s.roll_panel.visible = false
-		var cb: Callable = s._roll_ctx["cb"]
-		var final: Dictionary = s._roll_ctx["result"]
+	s._roll_ctx = {"c": c, "ability": ability, "skill": skill, "dc": dc, "title": title, "result": {}, "help": help, "cb": func(res: Dictionary) -> void:
 		s._roll_ctx = {}
-		cb.call(final))
-	row.add_child(ok)
+		s.dlg_panel.modulate.a = 1.0
+		s._refresh()
+		cb.call(res)}
+	s.dlg_panel.modulate.a = 0.0  # 대화 글이 판정 창 뒤로 비치지 않게(이야기 글은 dialog_pages가 _roll_ctx를 보고 숨긴다)
+	if s.roll_panel == null:
+		s.roll_panel = RollWindow.new()
+		s.ui.get_child(0).add_child(s.roll_panel)
+	s.roll_panel.move_to_front()
+	s.roll_panel.open(s.world, s._roll_ctx, s.args.has("shot") and s.args.get("roll", "") != "anim")
 
 
 ## 싸움이 정해졌지만 마지막 말이 아직 화면에 있다(battle_scene._check_combat가 기다린다)

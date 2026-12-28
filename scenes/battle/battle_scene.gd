@@ -370,17 +370,7 @@ func _ready() -> void:
 	if args.has("shop"):
 		dialog_ui._open_shop(args["shop"], str(args.get("pick", "")))
 	if args.has("roll"):
-		dialog_ui._visible_roll(selected, "dex", "sleight_of_hand", 15, dialog_ui._skill_name("sleight_of_hand"), func(_r: Dictionary) -> void: pass)
-		if args["roll"] == "fail":
-			Dice.force([2])
-			_roll_ctx["result"] = Interact.visible_check(world, selected, "dex", "sleight_of_hand", 15)
-			world["inspiration"] = 1
-			dialog_ui._draw_roll()
-		elif args["roll"] == "anim":
-			# 캡처용: 주사위가 구르는 중(--frames로 고름)
-			_roll_ctx["result"] = Interact.visible_check(world, selected, "dex", "sleight_of_hand", 15)
-			_roll_ctx["rolling"] = true
-			dialog_ui._draw_roll()
+		capture._capture_roll(str(args["roll"]))
 	if args.has("steal"):
 		dialog_ui.open_steal(args["steal"])
 	if args.has("dialogue"):
@@ -1016,7 +1006,7 @@ var loot_win: Control
 var shop_panel: Control
 
 
-var roll_panel: PanelContainer
+var roll_panel: Control
 var _roll_ctx := {}
 
 

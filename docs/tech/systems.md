@@ -264,7 +264,7 @@
 
 ## 감방 튜토리얼의 장치 (2026-12-26 — 결정 rules/changes/2·4·7)
 - 맵은 `tools/maps/tithe_cells.py`가 만든다. 방 차례 = 배우는 차례. 도면의 빈칸 + 층 `rock: true` = 파지 않은 바위(다락으로 그리지 않는다).
-- **판정 거들기** `check_help.gd`: `check.adv`/`dis` `[{requires, why}]`(대화·레버). 판정 창의 셈은 `scenes/ui/roll_math.gd`.
+- **판정 거들기** `check_help.gd`: `check.adv`/`dis` `[{requires, why}]`(대화·레버). 판정에 붙는 점수 목록·확률·굴리기 전 도움은 `check_parts.gd`(of·helpers·aid — 카드 합 = ability_check의 bonus, 시험 test_check_parts). ability_check 결과의 `dice_added`(도움 주사위 눈들)·`inspired`(바드의 격려)로 창이 셈을 되짚는다.
 - **내려앉는 천장** `cave_in.gd`: 맵 `cave_ins`. 상태 `world["cave_in"]`(저장). 달아나기는 `escapes`(zone_escape.gd)와 짝.
 - **침상 방** 맵 `bunks`(Rest.bunk) · **쓰러지는 이웃** 스폰 `downs` · 봉기는 `allies`에 깃발 `tc_revolt`.
 - **배움 카드** `tutor.gd`: `when.did`(roll·save·steal·short_rest·long_rest·favor)는 그 일을 처음 한 뒤에 뜬다. 감방에서는 카드를 끌 수 없다.

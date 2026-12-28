@@ -136,6 +136,24 @@ func _capture_recruit() -> void:
 				preload("res://scripts/rules/progression.gd").recruit(s.world, c)
 
 
+## 시험: --roll=before|adv|win|fail|nat20|nat1|anim [--roll_line=<고른 말>] 판정 창. adv = 유리 + 곁에서 걸어 줄 도움, anim = 구르는 연출(--fixed-fps 30 --shots=…, 유리는 --roll_adv).
+func _capture_roll(kind: String) -> void:
+	var c: Node = s.selected
+	var help := {}
+	if kind == "adv" or s.args.has("roll_adv"):
+		help = {"advantage": ["-"], "why": [{"good": true, "text": {"ko": "곁에서 봐 둔 버릇", "en": "You know the tell"}}]}
+	if kind == "adv":
+		for o: Node in s.world["party"]:
+			o.spells.append_array(["guidance", "enhance_ability"])
+	s.dialog_ui._visible_roll(c, "dex", "sleight_of_hand", 15, str(s.args.get("roll_line", "")), func(_r: Dictionary) -> void: pass, help)
+	var force: Dictionary = {"win": [14, 9], "fail": [3, 2], "nat20": [20, 6], "nat1": [1, 1], "anim": [17, 5]}
+	if not force.has(kind):
+		return
+	Dice.force(force[kind])
+	s.world["inspiration"] = 1
+	s.roll_panel.roll()
+
+
 ## 시험: --talk_mate=<동료 id> [--talk_at=프레임] [--talk_pick=0,1] 그 동료를 누른 것처럼(캠프에서 동료 대화 — --camp와 함께), 선택지를 차례로 고름.
 func _capture_talk() -> void:
 	for c: Node in s.world.get("party", []) + s.world.get("roster", []):

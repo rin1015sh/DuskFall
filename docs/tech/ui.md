@@ -135,3 +135,9 @@
   누르면 설명: `InfoCard.clickable(칸, host, world, c, 키)`(뜬 카드)·`side_card`(창 옆 카드), 생물이 없는 화면은 world {}·c null. 아이콘 줄은 `scenes/ui/skill_chips.gd`. 전투·탐험 카드는 scene_hud `peek(키)`(대상을 고르지 않는 스킬은 5초), 자리는 왼쪽 아래. 오른쪽 위 흐린 큰 그림은 `skill_ghost.gd`.
   살펴보기 단추는 메타 `inspect_card`를 단 카드가 보일 때만 그 위에 뜬다 — 새 카드를 만들면 이 메타를 단다.
 - 범위·사거리 표시(2026-12-28): 무기로 여럿을 치는 행동의 칸은 `scripts/rules/strike_area.gd`(미리보기 = 실행), 사거리 둘레는 `scenes/battle/aim_range.gd`.
+
+## 판정 창 (2026-12-28)
+- `scenes/ui/roll_window.gd`(흐름 before → rolling → tally → done) + `roll_frame.gd`(종 모양 금테 틀) + `roll_card.gd`(점수 카드·도움 카드) + `dice_roll.gd`(20면체). 띄우기는 `dialog_ui._visible_roll`, 결과는 `cb`.
+- 자리는 1280×720 기준 `stage`에 놓고 화면에 맞춰 0.6~1.4배. 주사위는 화면 밖에서 굴러오므로 창 전체 층에 따로 그린다(`dice.place(자리, 반지름)`).
+- 20면체: `FACES` 면 순서 = 숫자, `settle(n)` 멎은 자세, `pose(...)` 구르는 자리·높이·자세(남은 거리 ÷ 반지름만큼 되감음), 튀는 박자 `BOUNCES`(소리도 여기). 소리 만들기 `python3 tools/audio/make_dice.py`.
+- 누르면 구르기·셈을 건너뛴다. 캡처: `--roll=before|adv|win|fail|nat20|nat1|anim`(anim은 `--fixed-fps 30 --shots=… --frames=95`, `--roll_adv`), 고른 말 `--roll_line=…`.

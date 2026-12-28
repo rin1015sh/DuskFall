@@ -275,12 +275,18 @@ static func hit_probability(ac: int, attack_bonus: float) -> float:
 
 
 ## 굴림에 더하는 주사위 수정치(Bless +1d4, Bane −1d4 — modify stat attack_roll/saving_throw, add가 주사위 식).
-static func roll_bonus_dice(c: Node, stat: String) -> int:
+## log을 주면 무엇이 몇을 냈는지 차례로 적는다(판정 창 카드).
+static func roll_bonus_dice(c: Node, stat: String, log: Variant = null) -> int:
 	var total := 0
+	if log != null:
+		log.clear()
 	for m in c.modifier_entries():
 		var e: Dictionary = m["effect"]
 		if e["type"] == "modify" and e["stat"] == stat and typeof(e.get("add")) == TYPE_STRING:
-			total += Dice.roll(e["add"], stat)["total"]
+			var n: int = Dice.roll(e["add"], stat)["total"]
+			total += n
+			if log != null:
+				log.append(n)
 	return total
 
 
@@ -940,11 +946,9 @@ static func ability_check(creature: Node, ability: String, dc: int, opts: Dictio
 			+ (creature.proficiency_bonus / 2 if creature.has_cap("half_proficiency_physical") and ability in ["str", "dex", "con"] \
 				and not creature.skill_bonuses.has(str(opts.get("skill", "")))  else 0),
 		"advantage": opts.get("advantage", []).duplicate(), "disadvantage": opts.get("disadvantage", []).duplicate(),
-		"success": false, "natural": 0, "total": 0, "mode": 0, "ctx": {}, "skill": str(opts.get("skill", ""))}
+		"success": false, "natural": 0, "total": 0, "mode": 0, "ctx": {}, "dice_added": [], "skill": str(opts.get("skill", ""))}
 	if str(opts.get("skill", "")) == "stealth":
-		var armor := str(creature.get_meta("armor", ""))
-		if armor != "" and bool(RulesDB.get_entry("armor", armor).get("stealth_disadvantage", false)) \
-				and not creature.has_cap("quiet_armor") and not (creature.has_cap("medium_armor_master") and str(RulesDB.get_entry("armor", armor).get("category", "")) == "medium"):
+		if armor_stealth_bad(creature):
 			res["disadvantage"].append("갑옷(은신 불리)")  # SRD 갑옷 표 Stealth Disadvantage
 		res["bonus"] += ResolverFeats._wolf_stealth(creature)
 	if opts.get("requires_sight", false) and creature.has_flag("fails_sight_checks"):
@@ -963,21 +967,23 @@ static func ability_check(creature: Node, ability: String, dc: int, opts: Dictio
 		var d := ResolverFeats.luck(creature, Dice.d20(res["mode"], "%s %s 판정" % [creature.label(), ability]))
 		res["rolls"] = d["rolls"]  # 유리·불리면 둘(판정 창이 함께 보여 준다)
 		res["natural"] = d["natural"]
-		res["total"] = ResolverFeats._reliable(creature, res["skill"], d["natural"]) + res["bonus"] + roll_bonus_dice(creature, "ability_check")
+		res["total"] = ResolverFeats._reliable(creature, res["skill"], d["natural"]) + res["bonus"] + roll_bonus_dice(creature, "ability_check", res["dice_added"])
 		res["success"] = d["natural"] == 20 or (d["natural"] != 1 and res["total"] >= dc)
 		if not res["success"] and d["natural"] != 1:  # (뛰어난 운동선수 절반 숙련은 bonus에 이미 들어 있다)
-			res["total"] += ResolverFeats.inspire(creature)
+			res["inspired"] = ResolverFeats.inspire(creature)
+			res["total"] += int(res["inspired"])
 			res["success"] = res["total"] >= dc
 		if not res["success"] and ResolverFeats.heroic(creature):
 			d = ResolverFeats.luck(creature, Dice.d20(res["mode"], "%s %s 판정(영웅적 영감)" % [creature.label(), ability]))
+			res["rolls"] = d["rolls"]
 			res["natural"] = d["natural"]
-			res["total"] = ResolverFeats._reliable(creature, res["skill"], d["natural"]) + res["bonus"] + roll_bonus_dice(creature, "ability_check")
+			res["total"] = ResolverFeats._reliable(creature, res["skill"], d["natural"]) + res["bonus"] + roll_bonus_dice(creature, "ability_check", res["dice_added"])
 			res["success"] = d["natural"] == 20 or (d["natural"] != 1 and res["total"] >= dc)
 		if not res["success"] and lucky(creature, "판정"):
 			var nat := Dice.die(20)
 			if nat > int(res["natural"]):
 				res["natural"] = nat
-				res["total"] = ResolverFeats._reliable(creature, res["skill"], nat) + res["bonus"] + roll_bonus_dice(creature, "ability_check")  # 인도(BG3) 등 능력 판정 +주사위
+				res["total"] = ResolverFeats._reliable(creature, res["skill"], nat) + res["bonus"] + roll_bonus_dice(creature, "ability_check", res["dice_added"])  # 인도(BG3) 등 능력 판정 +주사위
 				res["success"] = nat == 20 or (nat != 1 and res["total"] >= dc)
 	Dice.log_text("%s %s 판정: %s vs DC %d → %s" % [creature.label(), ability,
 		"자동 실패" if res["auto"] else "%d + %d = %d" % [res["natural"], res["bonus"], res["total"]],
@@ -987,6 +993,16 @@ static func ability_check(creature: Node, ability: String, dc: int, opts: Dictio
 		if not opts.get("visible", false):
 			Features.hook("on_check_failed", creature, {"res": res})  # 숨은 판정은 자동(전술적 판단 등)
 	return res
+
+
+## 입은 갑옷이 은신을 방해하나(SRD 갑옷 표 Stealth Disadvantage)
+static func armor_stealth_bad(c: Node) -> bool:
+	var armor := str(c.get_meta("armor", ""))
+	if armor == "":
+		return false
+	var def := RulesDB.get_entry("armor", armor)
+	return bool(def.get("stealth_disadvantage", false)) and not c.has_cap("quiet_armor") \
+		and not (c.has_cap("medium_armor_master") and str(def.get("category", "")) == "medium")
 
 
 ## 내성을 강요하는 효과(주문 등). 모든 대상의 내성을 먼저 굴리고, 피해 주사위는 모든 대상에
