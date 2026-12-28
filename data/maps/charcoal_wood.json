@@ -412,7 +412,7 @@
    "name": {"ko": "흰 연기가 오르는 가마", "en": "The Kiln with White Smoke"},
    "success": {
     "text": {
-     "ko": "연기가 희고 축축합니다. 나무에서 아직 물이 빠지는 중입니다. 지금 헐면 바람이 들어가 통째로 타오를 것입니다.",
+     "ko": "연기가 희고 축축합니다. 나무에서 아직 물이 빠지는 중입니다. 지금 헐면 바람이 들어가 통째로 타오릅니다.",
      "en": "The smoke is white and damp. The wood inside is still sweating out its water. Break the kiln open now and the air will set the whole thing ablaze."
     }
    },
@@ -427,8 +427,8 @@
    "name": {"ko": "푸른 연기가 오르는 가마", "en": "The Kiln with Blue Smoke"},
    "success": {
     "text": {
-     "ko": "연기가 가늘고 푸릅니다. 다 익은 가마입니다. 숯쟁이라면 오늘 안에 헐 것입니다. 옆면의 흙은 한 번 파냈다가 다시 덮은 자리입니다.",
-     "en": "The smoke is thin and blue. This kiln is done, and a burner would open it before the day is out. On one side, the earth has been dug up once and packed back."
+     "ko": "연기가 가늘고 푸릅니다. 다 익은 가마입니다. 이제 헐 때입니다. 옆면의 흙은 한 번 파냈다가 다시 덮은 자리입니다.",
+     "en": "The smoke is thin and blue. This kiln is done, and it's time to open it. On one side, the earth has been dug up once and packed back."
     }
    },
    "fail": {"text": {"ko": "가느다란 푸른 연기 한 줄이 곧게 올라갑니다. 다른 가마보다 조용합니다.", "en": "A single thin line of blue smoke rises straight up. This kiln is quieter than the others."}}
@@ -485,8 +485,8 @@
    "name": {"ko": "진흙의 큰 발자국", "en": "Big Tracks in the Mud"},
    "success": {
     "text": {
-     "ko": "늑대보다 두 배는 큰 발자국 셋이 웅덩이를 돕니다. 사람 신발 자국 하나가 웅덩이로 들어갔는데, 나온 자국은 없습니다. 바람은 웅덩이에서 이쪽으로 붑니다. 지금은 냄새를 들키지 않을 것입니다.",
-     "en": "Three sets of tracks, twice the size of a wolf's, circle the hollow. One pair of boots went in and never came out. The wind is blowing from the hollow toward you, so they won't have your scent yet."
+     "ko": "늑대보다 두 배는 큰 발자국 셋이 웅덩이를 돕니다. 사람 신발 자국 하나가 웅덩이로 들어갔는데, 나온 자국은 없습니다. 바람은 웅덩이에서 이쪽으로 붑니다. 저쪽에서는 당신 냄새를 맡지 못합니다.",
+     "en": "Three sets of tracks, twice the size of a wolf's, circle the hollow. One pair of boots went in and never came out. The wind is blowing from the hollow toward you, so they don't have your scent."
     }
    },
    "fail": {"text": {"ko": "늑대 발자국인데, 너무 큽니다.", "en": "They look like wolf tracks, except that they're far too big."}}

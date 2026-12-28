@@ -13,8 +13,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "토르방이 굳은 아이 앞에 앉아 있습니다. 당신이 온 것을 알 텐데도 돌아보지 않습니다. 「늦었군. 아니, 내가 일찍 온 거지. [slow]15년 늦게.[/slow]」",
-        "en": "Torvan is sitting in front of the frozen child. He must know you're there, but he doesn't turn around. \"You're late. No. I came early. [slow]Fifteen years late.[/slow]\""
+        "ko": "토르방이 굳은 아이 앞에 앉아 있습니다. 돌아보지 않습니다. 「늦었군. 아니, 내가 일찍 온 거지. [slow]15년 늦게.[/slow]」",
+        "en": "Torvan is sitting in front of the frozen child. He doesn't turn around. \"You're late. No. I came early. [slow]Fifteen years late.[/slow]\""
       },
       "options": [
         {

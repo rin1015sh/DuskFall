@@ -28,7 +28,7 @@
 
 1. ChatGPT에 **공통 프롬프트 + 장면 프롬프트**를 함께 넣는다. 크기는 가로 1536×1024.
 2. 첨부: 화풍 기준으로 메인 메뉴 원화 `tools/art/src/title_key_art.png`, 인물이 나오면 `docs/art/illust_refs/<참고>.png`("이 인물의 머리·수염·체격·옷 모양을 따라 달라"고 쓴다. 망토는 참고 그림에서 모두 남색으로 보이는데, 색은 프롬프트의 글이 맞다). 첫 그림이 마음에 들면 다음부터는 그 그림도 첨부해 화풍을 맞춘다.
-3. 고르는 눈: ① 작게 줄여도(가로 200픽셀) 무슨 장면인지 보이는가 ② 아래 가운데가 비었는가 ③ 글자·서명이 없는가 ④ 손가락 수.
+3. 고르는 눈: ① 작게 줄여도(가로 200픽셀) 무슨 장면인지 보이는가 ② 아래 가운데가 비었는가(검은 상자가 아니라 이어지는 땅이어야 한다) ③ 글자·서명이 없는가 ④ 손가락 수.
 4. 그림을 id 이름으로 이 대화에 올려 주면 변환은 내가 한다. 직접 하려면:
 
 ```bash
@@ -49,9 +49,17 @@ Fantasy game story illustration, smooth digital painting, NOT pixel art. Landsca
 Big clear shapes with strong dark silhouettes, three or four value steps per material, crisp edges, little fine detail. No grain, no texture noise, no blur, no bokeh, no lens flare.
 World: a kingdom where the sun stopped half below the horizon fifteen years ago. Low amber light, long violet shadows.
 Palette: amber gold #E8A84A, dusk plum #5A3A4E, slate blue #3A4460, bone #E4D8C0, near-black brown #1E1618.
-Composition rule: a dialogue box will cover the lower middle of the picture (from 23% to 77% of the width, the bottom 45% of the height). Keep faces, hands and important objects in the upper half or in the left and right thirds. Leave the lower middle as calm dark ground. Keep a 7% margin at every edge.
-No text, no letters, no signature, no border, no UI.
+Composition: one continuous painted scene that fills the whole canvas edge to edge. Faces, hands and important objects sit in the upper half or in the left and right thirds. The lower centre is a quiet part of the same place: the same floor, grass, water or stone, painted with the same light, perspective and brushwork, running unbroken to the bottom edge, only simpler and with no objects on it. Light fades gradually, with no straight-edged dark areas.
+No text, no letters, no signature, no border.
 Scene:
+```
+
+### 아래에 검은 사각형이 생기면
+
+옛 공통 프롬프트(2026-12-28 전)의 "대화창이 아래 45%를 덮는다"를 생성기가 진짜 상자로 그린 것이다. 위의 새 공통 프롬프트로 다시 뽑는다. 이미 뽑은 그림이 마음에 들면 그 그림을 첨부하고 아래처럼 고쳐 달라고 한다. 프롬프트에 dialogue box·UI·panel 같은 낱말을 넣지 않는다("넣지 말라"고 써도 그리는 일이 있다).
+
+```text
+Keep this picture exactly as it is: same characters, composition, colours and light. Only repaint the flat dark rectangle at the bottom. Continue the ground of the scene through that area down to the bottom edge, with the same perspective, light and brushwork, quiet and simple, blending seamlessly into its surroundings.
 ```
 
 ## 4. 일러스트 37장

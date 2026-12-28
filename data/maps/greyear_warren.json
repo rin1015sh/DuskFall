@@ -499,8 +499,8 @@
    "name": {"ko": "숨 쉬는 구멍", "en": "The Breathing Hole"},
    "success": {
     "text": {
-     "ko": "구멍이 숨을 들이쉬고, 멈추었다가, 누런 홀씨를 내쉽니다. 마른 땅만 밟으면 지나갈 수 있겠지만, 불은 켜지 않는 편이 낫겠습니다.",
-     "en": "The hole breathes in, waits, and breathes out a plume of yellow spores. You could walk across if you keep to the dry patches, but you'd better not light a fire."
+     "ko": "구멍이 숨을 들이쉬고, 멈추었다가, 누런 홀씨를 내쉽니다. 마른 땅에는 홀씨가 없습니다. 홀씨는 불이 잘 붙습니다.",
+     "en": "The hole breathes in, waits, and breathes out a plume of yellow spores. There are no spores on the dry patches. Spores catch fire easily."
     },
     "unlock": ["gw_vent_rhythm"]
    },
@@ -516,8 +516,8 @@
    "requires": ["goblins_scattered|goblins_slain"],
    "success": {
     "text": {
-     "ko": "작은 몸 셋이 서로 기대어 있습니다. 굴 입구까지 스무 걸음을 남기고 발이 먼저 굳는 바람에, 집에 다 와서 들어가지 못한 겁니다. 주머니마다 든 회색 귀 부적은 무너진 초소의 고블린들이 차고 있던 것과 같습니다.",
-     "en": "Three small bodies are leaning on one another. Their feet froze first, twenty paces from the mouth of the warren, so they came all the way home and couldn't go in. Each has a grey ear charm in a pocket, the same kind the goblins at the fallen watch were wearing."
+     "ko": "작은 몸 셋이 서로 기대어 있습니다. 굴 입구까지 스무 걸음을 남기고 발이 먼저 굳었습니다. 주머니마다 든 회색 귀 부적은 무너진 초소의 고블린들이 차고 있던 것과 같습니다.",
+     "en": "Three small bodies are leaning on one another. Their feet froze first, twenty paces from the mouth of the warren. Each has a grey ear charm in a pocket, the same kind the goblins at the fallen watch were wearing."
     },
     "unlock": ["gw_starved"]
    },
@@ -532,8 +532,8 @@
    "name": {"ko": "벽의 손톱 글씨", "en": "Claw-Marks on the Wall"},
    "success": {
     "text": {
-     "ko": "니브가 손톱으로 쓴 글씨입니다. 「돌아온다. 다정하게 저주하러.」 그 옆에는 이 굴이 아니라 네모난 탑과 물길이 그려져 있는데, 바로 [b]칼레단 하수로[/b]입니다. 할매는 젊어서 왕도까지 훔치러 다닌 모양이군요.",
-     "en": "Niv wrote this with a claw. \"We'll be back. To curse you, kindly.\" The drawing beside it isn't of this warren at all. It shows a square tower and waterways, and those are [b]the sewers of Calledan[/b]. It seems Gran Niv went thieving as far as the capital when she was young."
+     "ko": "니브가 손톱으로 쓴 글씨입니다. 「돌아온다. 다정하게 저주하러.」 그 옆에는 이 굴이 아니라 네모난 탑과 물길이 그려져 있는데, 바로 [b]칼레단 하수로[/b]입니다. 물길 곳곳에 훔친 물건이 그려져 있습니다.",
+     "en": "Niv wrote this with a claw. \"We'll be back. To curse you, kindly.\" The drawing beside it isn't of this warren at all. It shows a square tower and waterways, and those are [b]the sewers of Calledan[/b]. Stolen goods are sketched in all along the channels."
     },
     "unlock": ["greyear_tunnel_map", "gw_claw_read"]
    },

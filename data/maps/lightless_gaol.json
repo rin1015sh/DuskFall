@@ -538,7 +538,7 @@
    "name": {"ko": "벼랑 턱의 그을음 없는 돌", "en": "Clean Stone on the Ledge"},
    "success": {
     "text": {
-     "ko": "다른 돌에는 모두 등불 그을음이 앉았는데 이 틈의 둘레만 깨끗합니다. 누가 어깨를 비비며 드나든 겁니다. 안쪽에서 짚 냄새가 나는 것을 보니 감방으로 이어집니다.",
+     "ko": "다른 돌에는 모두 등불 그을음이 앉았는데 이 틈의 둘레만 깨끗합니다. 누가 어깨를 비비며 드나든 자리입니다. 안쪽에서 짚 냄새가 나는 것을 보니 감방으로 이어집니다.",
      "en": "Every other stone here is black with lamp soot, but the edges of this crack are clean. Someone has been squeezing through, shoulder first. You can smell straw inside, so it must open into a cell."
     },
     "unlock": ["lg_crack"]
@@ -666,7 +666,7 @@
    "bar": {
     "flag": "lg_pipe_open",
     "end": "b",
-    "text": {"ko": "안쪽에서 쇠살이 물려 있습니다. 물 감옥 쪽에서 밀어야 열리겠습니다.", "en": "The grate is wedged from the inside. It will only open if you push it from the water gaol side."},
+    "text": {"ko": "안쪽에서 쇠살이 물려 있습니다. 물 감옥 쪽에서 밀어야 열립니다.", "en": "The grate is wedged from the inside. It will only open if you push it from the water gaol side."},
     "open": {"ko": "당신은 쇠살을 밀어냈습니다. 이제 배수로와 물 감옥이 이어졌습니다", "en": "You push the grate out of the way. The drain and the water gaol are joined now"}
    }
   }
@@ -1270,7 +1270,7 @@
        "name": {"ko": "죄수 명부", "en": "The Prisoners' Register"},
        "success": {
         "text": {
-         "ko": "하벨은 문을 닫으라는 명을 거슬렀고, 시에나는 금지된 노래를 불렀고, 파벨은 저녁이 길다고 말했고, 미로는 편지를 날랐답니다. 위층의 도르나는 판결문을 베꼈고, 아래층의 베라는 등불을 껐습니다. 그런데 파벨의 줄만 잉크 색이 다릅니다. 분명 나중에 써 넣은 이름입니다.",
+         "ko": "하벨은 문을 닫으라는 명을 거슬렀고, 시에나는 금지된 노래를 불렀고, 파벨은 저녁이 길다고 말했고, 미로는 편지를 날랐답니다. 위층의 도르나는 판결문을 베꼈고, 아래층의 베라는 등불을 껐습니다. 그런데 파벨의 줄만 잉크 색이 다릅니다. 나중에 써 넣은 이름입니다.",
          "en": "Havel refused an order to shut a gate, Siena sang a forbidden song, Pavel said the evening was long, and Miro carried letters. Dorna, on the floor above, copied a verdict, and Vera, on the floor below, put out a lamp. But Pavel's line is in a different ink. Someone added that name later."
         },
         "unlock": ["lg_register", "lg_pavel_ink"]

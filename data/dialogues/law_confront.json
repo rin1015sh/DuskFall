@@ -363,8 +363,8 @@
   {
    "id": "flee",
    "text": {
-    "ko": "발소리가 당신을 따라오다가 점점 멀어집니다. 그래도 얼굴은 이미 봤을 겁니다. 한동안은 이 근처에서 눈에 띄지 않는 게 좋겠습니다.",
-    "en": "Footsteps come after you, then fall further and further behind. They'll have seen your face, though. You'd best not be noticed around here for a while."
+    "ko": "발소리가 당신을 따라오다가 점점 멀어집니다. 그래도 얼굴은 이미 보였습니다.",
+    "en": "Footsteps come after you, then fall further and further behind. They saw your face, though."
    },
    "options": [
     {

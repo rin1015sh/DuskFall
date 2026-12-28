@@ -98,8 +98,8 @@
   {
    "id": "with_other",
    "text": {
-    "ko": "사이라: 「[surprise][shake]그때면 늦—[/shake][/surprise]」 사이라는 말을 하다 말고 화살 하나를 부러뜨립니다. 아마 못 쓰는 화살이었을 겁니다. 그렇게 믿어 두는 편이 좋겠습니다.",
-    "en": "Sayra: \"[surprise][shake]By then it's too —[/shake][/surprise]\" She breaks off and snaps an arrow in two. It was probably a bad one. You'd do well to believe so."
+    "ko": "사이라: 「[surprise][shake]그때면 늦—[/shake][/surprise]」 사이라는 말을 하다 말고 화살 하나를 부러뜨립니다.",
+    "en": "Sayra: \"[surprise][shake]By then it's too —[/shake][/surprise]\" She breaks off and snaps an arrow in two."
    },
    "effects": [
     {

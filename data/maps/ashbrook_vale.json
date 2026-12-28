@@ -1231,8 +1231,8 @@
    },
    "fail": {
     "text": {
-     "ko": "찢어진 짐 자루들인데 식량은 부스러기까지 털렸습니다. 자루 하나에서 딱딱한 것이 만져집니다. 아무래도 장작 토막 같습니다.",
-     "en": "The packs are torn open and picked clean to the last crumb. You can feel something hard at the bottom of one. It's probably just a stick of firewood."
+     "ko": "찢어진 짐 자루들인데 식량은 부스러기까지 털렸습니다. 자루 하나에서 딱딱한 것이 만져집니다. 장작 토막만 합니다.",
+     "en": "The packs are torn open and picked clean to the last crumb. You can feel something hard at the bottom of one. It's about the size of a stick of firewood."
     }
    }
   },
@@ -1245,8 +1245,8 @@
    "name": {"ko": "발자국", "en": "Tracks"},
    "success": {
     "text": {
-     "ko": "고블린 넷이 숲에서 나와 북쪽 길을 막고 섰습니다. 한 놈은 동쪽 덤불로 들어가서 나오지 않았습니다. 서쪽 나무 그늘로 돌면 눈에 덜 띄겠습니다.",
-     "en": "Four goblins came out of the woods and stood across the north road. One went into the brush on the east side and hasn't come out. If you circle west under the trees, they're less likely to see you."
+     "ko": "고블린 넷이 숲에서 나와 북쪽 길을 막고 섰습니다. 한 놈은 동쪽 덤불로 들어가서 나오지 않았습니다. 서쪽은 나무 그늘이 짙어 눈에 덜 띕니다.",
+     "en": "Four goblins came out of the woods and stood across the north road. One went into the brush on the east side and hasn't come out. To the west the shade under the trees is deep, and harder to see into."
     },
     "unlock": ["knows_brush_goblin"]
    },
@@ -1330,7 +1330,7 @@
     "goal": "decipher_text"
    },
    "fail": {
-    "text": {"ko": "받침의 글은 이끼가 다 파먹고 「뒤쪽」이라는 한마디만 남았습니다. 그래도 뒤로 돌아가 볼 까닭은 되겠군요.", "en": "Moss has eaten the words on the plinth, and only \"rear\" is left. Still, that's reason enough to walk around the back."}
+    "text": {"ko": "받침의 글은 이끼가 다 파먹고 「뒤쪽」이라는 한마디만 남았습니다.", "en": "Moss has eaten the words on the plinth, and only \"rear\" is left."}
    }
   },
   {
@@ -1394,7 +1394,7 @@
    "name": {"ko": "장례 기록장", "en": "Funeral Register"},
    "fail": {
     "text": {
-     "ko": "이 사당의 사제가 묻은 이의 이름과 날짜를 적어 둔 것입니다. 뒤로 갈수록 같은 말이 되풀이되는데, 하필 그 자리마다 촛농이 덮여 있습니다.",
+     "ko": "이 사당의 사제가 묻은 이의 이름과 날짜를 적어 두었습니다. 뒤로 갈수록 같은 말이 되풀이되는데, 하필 그 자리마다 촛농이 덮여 있습니다.",
      "en": "The priest of this shrine wrote down the names of the buried, and the dates. Toward the end the same phrase keeps coming back, but candle wax has covered it every time."
     }
    },
@@ -1415,14 +1415,14 @@
    "name": {"ko": "능선 끝 바위", "en": "Boulder on the Ridge"},
    "fail": {
     "text": {
-     "ko": "고블린들이 능선 위에 큰 바위를 올려 두었습니다. 길을 막으려던 것 같은데, 놓은 자리가 영 엉뚱합니다.",
-     "en": "The goblins have hauled a big rock up onto the ridge. You'd think it was meant to block the road, but they've put it in a very odd place."
+     "ko": "고블린들이 능선 위에 큰 바위를 올려 두었습니다. 길을 막기에는 놓은 자리가 영 엉뚱합니다.",
+     "en": "The goblins have hauled a big rock up onto the ridge. It's a very odd place to put it if they meant to block the road."
     }
    },
    "success": {
     "text": {
-     "ko": "고블린들이 '손님맞이'로 쌓아 둔 바위인데, 쐐기가 제 야영지 쪽을 보고 박혀 있습니다. 이게 내려가면 모닥불까지 굴러가겠네요.",
-     "en": "This is the rock the goblins set up to 'welcome' visitors, but they drove the wedge in facing their own camp. If it goes, it'll roll all the way to their fire."
+     "ko": "고블린들이 '손님맞이'로 쌓아 둔 바위인데, 쐐기가 제 야영지 쪽을 보고 박혀 있습니다. 비탈은 모닥불까지 이어집니다.",
+     "en": "This is the rock the goblins set up to 'welcome' visitors, but they drove the wedge in facing their own camp. The slope runs all the way down to their fire."
     }
    }
   },
@@ -1436,8 +1436,8 @@
    "fail": {"text": {"ko": "당신이 디디자 마루가 발밑에서 조금 가라앉습니다. 한 발 물러서니 천천히 도로 올라오는군요.", "en": "The boards dip a little when you put your weight on them. You step back, and slowly they rise again."}},
    "success": {
     "text": {
-     "ko": "돌바닥 사이로 마루가 내려앉아 있습니다. 밑은 비어 있습니다. 옛 수비대가 쓰던 지하입니다. 한 사람이면 몰라도 둘이 올라서면 버티지 못할 겁니다.",
-     "en": "The boards between the flagstones are sagging. It's hollow underneath, the old garrison's undercroft. They might hold one person, but they won't hold two."
+     "ko": "돌바닥 사이로 마루가 내려앉아 있습니다. 밑은 비어 있습니다. 옛 수비대가 쓰던 지하입니다. 한 사람은 버티지만 둘이 올라서면 꺼집니다.",
+     "en": "The boards between the flagstones are sagging. It's hollow underneath, the old garrison's undercroft. They hold one person, but not two."
     }
    }
   },
@@ -1471,14 +1471,14 @@
    "name": {"ko": "덫꾼 표시", "en": "Trapper's Mark"},
    "fail": {
     "text": {
-     "ko": "나무껍질에 칼집이 나 있는데, 껍질을 벗기려던 자국은 아닙니다. 아무래도 아는 사람만 읽으라고 낸 표시 같습니다.",
-     "en": "There are knife cuts in the bark, and they aren't from someone stripping it. It looks like a sign meant for people who already know how to read it."
+     "ko": "나무껍질에 칼집이 나 있는데, 껍질을 벗기려던 자국은 아닙니다. 간격이 일정합니다.",
+     "en": "There are knife cuts in the bark, and they aren't from someone stripping it. They're evenly spaced."
     }
    },
    "success": {
     "text": {
-     "ko": "나무껍질에 칼집이 셋 나 있습니다. 근처에 곰덫을 묻어 두었다는 덫꾼들의 표시입니다. 숲으로 들어가는 길 양옆을 조심하는 게 좋겠습니다.",
-     "en": "There are three knife notches in the bark. It's a trapper's sign, and it means bear traps are buried nearby. You'd do well to watch both sides of the trail into the woods."
+     "ko": "나무껍질에 칼집이 셋 나 있습니다. 근처에 곰덫을 묻어 두었다는 덫꾼들의 표시입니다. 칼집은 숲으로 들어가는 길 양옆에 다 나 있습니다.",
+     "en": "There are three knife notches in the bark. It's a trapper's sign, and it means bear traps are buried nearby. The notches run down both sides of the trail into the woods."
     }
    }
   },

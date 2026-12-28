@@ -21,8 +21,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "이제 마지막 계단입니다. 위에서는 해의 열기가 내려오고, 아래에는 축제가 굳은 채로 서 있습니다. 이 계단 끝에서 모든 것이 정해집니다. [b]지금 돌아서면 당신은 이 일에서 영영 손을 떼게 됩니다.[/b] 그러면 해는 다른 손이 잡을 겁니다.",
-        "en": "This is the last stair. You can feel the heat of the sun coming down from above, and below you the festival still stands frozen. Everything will be decided at the top. [b]If you turn back now, you're done with this for good.[/b] Then some other hand will catch the sun."
+        "ko": "이제 마지막 계단입니다. 위에서는 해의 열기가 내려오고, 아래에는 축제가 굳은 채로 서 있습니다. 이 계단 끝에서 모든 것이 정해집니다. [b]지금 돌아서면 당신은 이 일에서 영영 손을 떼게 됩니다.[/b] 그러면 해는 다른 손이 잡습니다.",
+        "en": "This is the last stair. You can feel the heat of the sun coming down from above, and below you the festival still stands frozen. Everything will be decided at the top. [b]If you turn back now, you're done with this for good.[/b] Then some other hand catches the sun."
       },
       "options": [
         {

@@ -834,8 +834,8 @@
    },
    "fail": {
     "text": {
-     "ko": "마로크 엘스가 서명한 명령서에 「낙인자는 보는 즉시.」라고 적혀 있습니다. 함께 든 일지는 반쯤 탔는데, 이름 하나를 자꾸 피해서 쓴 것 같습니다.",
-     "en": "There's an order signed by Marok Els, and it says \"The marked, on sight.\" The journal beside it is half burned, but it seems to keep stepping around a certain name."
+     "ko": "마로크 엘스가 서명한 명령서에 「낙인자는 보는 즉시.」라고 적혀 있습니다. 함께 든 일지는 반쯤 탔는데, 이름 하나가 있을 자리마다 비어 있습니다.",
+     "en": "There's an order signed by Marok Els, and it says \"The marked, on sight.\" The journal beside it is half burned, and wherever a certain name should be, there's a blank."
     }
    }
   },
@@ -877,14 +877,14 @@
    "name": {"ko": "괴어 둔 바위", "en": "A Propped Boulder"},
    "fail": {
     "text": {
-     "ko": "바위가 금방이라도 구를 것 같은데 구르지 않습니다. 밑이 그늘져서 무엇이 받치고 있는지는 보이지 않습니다.",
-     "en": "The boulder looks as if it'll roll at any moment, and it doesn't. It's too dark underneath for you to see what's holding it."
+     "ko": "바위가 비탈 끝에 기우뚱 걸려 있는데 구르지 않습니다. 밑이 그늘져서 무엇이 받치고 있는지는 보이지 않습니다.",
+     "en": "The boulder leans out over the slope, and it doesn't roll. It's too dark underneath for you to see what's holding it."
     }
    },
    "success": {
     "text": {
-     "ko": "이 바위는 쐐기 하나로 버티고 있습니다. 쐐기를 부수면 동쪽 바위 턱을 지나 그 아래 길까지 굴러갈 겁니다.",
-     "en": "A single wedge is all that's holding this boulder. Break it, and the boulder will roll east across the ledge and on down to the road."
+     "ko": "이 바위는 쐐기 하나로 버티고 있습니다. 쐐기를 부수면 동쪽 바위 턱을 지나 그 아래 길까지 굴러갑니다.",
+     "en": "A single wedge is all that's holding this boulder. Break it, and the boulder rolls east across the ledge and on down to the road."
     }
    }
   },
@@ -896,7 +896,7 @@
    "dc": 10,
    "name": {"ko": "괴어 둔 바위", "en": "A Propped Boulder"},
    "fail": {"text": {"ko": "둥근 바위 하나가 길 위쪽에 얹혀 있고, 둘레의 흙이 파헤쳐져 있습니다.", "en": "A round boulder sits above the road, and the earth around it has been dug up."}},
-   "success": {"text": {"ko": "누군가 일부러 괴어 둔 바위입니다. 쐐기를 치우면 서쪽 바위 턱 위를 쓸고 지나갈 겁니다.", "en": "Somebody propped this boulder up on purpose. Take the wedge away, and it'll sweep west right across the ledge."}}
+   "success": {"text": {"ko": "누군가 일부러 괴어 둔 바위입니다. 쐐기를 치우면 서쪽 바위 턱 위를 쓸고 지나갑니다.", "en": "Somebody propped this boulder up on purpose. Take the wedge away, and it sweeps west right across the ledge."}}
   },
   {
    "id": "hill_cache",
@@ -962,8 +962,8 @@
    },
    "success": {
     "text": {
-     "ko": "사람 뼈인가 했는데 소와 사슴의 뼈입니다. 이 늑대들은 사람을 피해 온 겁니다. 굴 안쪽에는 새끼들이 있습니다.",
-     "en": "You feared these were human, but they're cattle and deer. The wolves have been keeping away from people. There are pups further in."
+     "ko": "사람 뼈인가 했는데 소와 사슴의 뼈입니다. 사람 뼈는 하나도 없습니다. 굴 안쪽에는 새끼들이 있습니다.",
+     "en": "You feared these were human, but they're cattle and deer. There isn't one human bone. There are pups further in."
     }
    }
   },

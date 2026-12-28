@@ -14,7 +14,7 @@
    "lines": [
     {"ko": "받침돌에 이름이 새겨져 있는데, 누가 매일 손으로 쓸었는지 글자가 닳아 있습니다.", "en": "There's a name on the plinth. Someone has run a hand over it every day, and the letters have worn down."},
     {"ko": "돌로 깎은 얼굴인데 눈가에 물 자국이 있습니다. 여기에는 비가 오지 않습니다.", "en": "The face is carved stone, but there are water stains beneath the eyes. It doesn't rain here."},
-    {"ko": "석상의 발치에 마른 꽃이 한 송이 놓여 있습니다. 어제 놓은 것처럼 보입니다.", "en": "A dried flower lies at the statue's feet. It looks as if it was put there yesterday."}
+    {"ko": "석상의 발치에 마른 꽃이 한 송이 놓여 있습니다. 꽃잎은 아직 빛깔이 있습니다.", "en": "A dried flower lies at the statue's feet. The petals still have their colour."}
    ],
    "source": "original"
   },
@@ -39,7 +39,7 @@
    "lines": [
     {"ko": "옷자락 끝이 모래로 부서져 발밑에 작은 언덕을 만들었습니다.", "en": "The hem of the clothing has crumbled to sand and made a little hill at the feet."},
     {"ko": "가까이 귀를 대자 모래 흐르는 소리가 납니다. 몸 안쪽에서 나는 소리입니다.", "en": "Put your ear close and you can hear sand running. It's coming from inside."},
-    {"ko": "한쪽 눈이 당신을 따라옵니다. 한 뼘을 움직이는 데 한나절은 걸릴 것 같습니다.", "en": "One eye is following you. At that rate it will take half a day to move an inch."},
+    {"ko": "한쪽 눈이 당신을 따라옵니다. 한 뼘을 움직이는 데 한나절이 걸립니다.", "en": "One eye is following you. It takes half a day to move an inch."},
     {"ko": "손목에 빚 문서가 묶여 있습니다. 갚을 날짜 칸에 '다 갚을 때까지'라고 적혀 있습니다.", "en": "A debt slip is tied to the wrist. Under 'due,' someone has written 'until it's paid.'"}
    ],
    "source": "original"

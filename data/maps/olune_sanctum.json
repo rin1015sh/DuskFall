@@ -206,7 +206,7 @@
   {"id": "os_hydra_sign", "cell": [9, 53], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "잘린 머리 하나", "en": "One Severed Head"}, "success": {"text": {"ko": "잘린 자리를 불로 지진 자국이 있습니다. 옆에 새긴 글은 짧습니다. 「하나 됐다. 넷 남았」", "en": "The cut's been burned shut. Beside it someone scratched a short message: \"One down. Four to\""}}, "fail": {"text": {"ko": "커다란 뱀 머리입니다. 죽은 지 오래됐습니다.", "en": "A big snake's head, long dead."}}},
   {"id": "os_oni_sign", "cell": [19, 29], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "작은 신발 한 줄", "en": "A Row of Small Shoes"}, "success": {"text": {"ko": "짝이 모두 맞습니다. 맨 끝 한 짝은 아직 따뜻합니다. 발자국은 집 쪽이 아니라 숲 쪽으로 났습니다. 이 아이는 도망쳤습니다.", "en": "They're all in pairs. The one at the end is still warm. The footprints go to the woods, not to the house. This one got away."}}, "fail": {"text": {"ko": "아이 신발들이 놓여 있습니다.", "en": "Some children's shoes."}}},
   {"id": "os_grove_sign", "cell": [65, 23], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "도낏자루만 남은 그루터기", "en": "A Stump with an Axe Handle"}, "success": {"text": {"ko": "도끼는 날이 없습니다. 날은 옆 나무 줄기에 박혀 있고, 그 나무는 어제 여기 없었습니다.", "en": "The axe has no head. The head's in the trunk of the next tree, and that tree wasn't there yesterday."}}, "fail": {"text": {"ko": "오래된 그루터기입니다.", "en": "An old stump."}}},
-  {"id": "os_chimera_sign", "cell": [71, 52], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "세 갈래로 물린 자국", "en": "Three Kinds of Bite"}, "success": {"text": {"ko": "암염소 한 마리에 물린 자국이 셋입니다. 서로 먼저 먹겠다고 다툰 모양인데, 발자국은 한 마리 것입니다.", "en": "One dead goat, three different bites. They fought over who got to eat first, but there's only one set of tracks."}}, "fail": {"text": {"ko": "암염소가 물려 죽었습니다. 늑대 짓이라기에는 자국이 너무 큽니다.", "en": "Something has killed a goat. The bites are too big for a wolf."}}},
+  {"id": "os_chimera_sign", "cell": [71, 52], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "세 갈래로 물린 자국", "en": "Three Kinds of Bite"}, "success": {"text": {"ko": "암염소 한 마리에 물린 자국이 셋입니다. 발자국은 한 마리 것입니다.", "en": "One dead goat, three different bites. There's only one set of tracks."}}, "fail": {"text": {"ko": "암염소가 물려 죽었습니다. 늑대 짓이라기에는 자국이 너무 큽니다.", "en": "Something has killed a goat. The bites are too big for a wolf."}}},
   {
    "id": "empty_graves",
    "cell": [37, 66],
@@ -216,7 +216,7 @@
    "name": {"ko": "빈 무덤들", "en": "Empty Graves"},
    "success": {
     "text": {
-     "ko": "정원의 무덤이 모두 열려 있는데, 흙이 바깥쪽으로 밀려나 있습니다. 누가 판 것이 아니라 [b]안에서 걸어 나온[/b] 겁니다. 발자국은 전부 북쪽 회랑으로 갑니다.",
+     "ko": "정원의 무덤이 모두 열려 있는데, 흙이 바깥쪽으로 밀려나 있습니다. [b]안에서 걸어 나온[/b] 구덩이입니다. 발자국은 전부 북쪽 회랑으로 갑니다.",
      "en": "Every grave in the garden stands open, and the earth has been pushed outward. Nobody dug these up. The dead [b]walked out[/b]. All the footprints lead north, to the cloister."
     }
    },
@@ -231,8 +231,8 @@
    "name": {"ko": "떨어진 종", "en": "A Fallen Bell"},
    "success": {
     "text": {
-     "ko": "종루의 종 일곱 가운데 셋이 안뜰로 떨어졌습니다. 종에는 지평선에 반쯤 걸린 해와 '하루 닫음'이라는 글이 새겨져 있습니다. 금이 가지 않아 바로 세우면 울릴 겁니다. 저 사제들이 평생 하루를 끝내던 소리입니다.",
-     "en": "Three of the belfry's seven bells have fallen into the court. A sun half-sunk on the horizon is cast into the side, and around the lip it says 'The day is closed.' It isn't cracked, so it would ring if you set it upright. For these priests, that sound ended every day of their lives."
+     "ko": "종루의 종 일곱 가운데 셋이 안뜰로 떨어졌습니다. 종에는 지평선에 반쯤 걸린 해와 '하루 닫음'이라는 글이 새겨져 있습니다. 금이 가지 않아 바로 세우면 울립니다. 저 사제들이 평생 하루를 끝내던 소리입니다.",
+     "en": "Three of the belfry's seven bells have fallen into the court. A sun half-sunk on the horizon is cast into the side, and around the lip it says 'The day is closed.' It isn't cracked, so it will ring if you set it upright. For these priests, that sound ended every day of their lives."
     }
    },
    "fail": {"text": {"ko": "종루에서 떨어진 큰 종입니다. 기울어 있을 뿐, 어디 깨진 데는 없습니다.", "en": "It's a great bell that came down from the belfry. It has tipped over, but it isn't broken anywhere."}}
@@ -250,7 +250,7 @@
      "en": "The water comes up to your waist, not your ankles. Only the tips of the headstones show in their rows, with funeral lanterns drifting between them. It's standing water, but it trembles very faintly at every hour when a bell ought to ring. Set the bells upright, and it might remember where to go."
     }
    },
-   "fail": {"text": {"ko": "물 위로 비석 끝만 나와 있고, 떠다니던 등이 거기에 부딪힙니다. 분명 고인 물인데 수면이 이따금 저 혼자 떨립니다.", "en": "Only the tips of the headstones clear the water, and a drifting lantern bumps against one. It's standing water, no doubt about it, but now and then the surface shivers all by itself."}}
+   "fail": {"text": {"ko": "물 위로 비석 끝만 나와 있고, 떠다니던 등이 거기에 부딪힙니다. 고인 물인데 수면이 이따금 저 혼자 떨립니다.", "en": "Only the tips of the headstones clear the water, and a drifting lantern bumps against one. It's standing water, but now and then the surface shivers all by itself."}}
   }
  ],
  "flags": [

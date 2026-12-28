@@ -24,7 +24,7 @@
       {"text": {"ko": "다리에서 받은 돈으로 뭘 하려고요?", "en": "What's the toll money for?"}, "goto": "money"},
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
     ]},
-    {"id": "no_rule", "text": {"ko": "「그런 규정 없어. 규정집은 내가 다 외웠다.」 그는 다시 칼을 갈기 시작합니다. 그래도 화가 난 것 같지는 않습니다. 「[smile]…그래도 지어 준 놈은 네가 처음이군.[/smile]」", "en": "\"There's no such rule. I know the book by heart.\" He goes back to honing the blade, though he doesn't seem angry. \"[smile]...You're the first who bothered to make one up for me, though.[/smile]\""}, "options": [
+    {"id": "no_rule", "text": {"ko": "「그런 규정 없어. 규정집은 내가 다 외웠다.」 그는 다시 칼을 갈기 시작합니다. 손놀림이 아까보다 느립니다. 「[smile]…그래도 지어 준 놈은 네가 처음이군.[/smile]」", "en": "\"There's no such rule. I know the book by heart.\" He goes back to honing the blade, slower than before. \"[smile]...You're the first who bothered to make one up for me, though.[/smile]\""}, "options": [
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
     ]},
     {"id": "money", "text": {"ko": "「밀린 봉급. 여섯 사람분. 셋은 뒈졌으니까 그 집에 보내야지. …계산은 정확해. 이자는 안 붙였어.」", "en": "\"Back pay. Six men's worth. Three are dead and buried, so it goes to their families. ...The figures are right. I didn't add interest.\""}, "options": [

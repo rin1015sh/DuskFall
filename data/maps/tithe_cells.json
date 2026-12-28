@@ -587,12 +587,12 @@
        "name": {"ko": "기름 냄새", "en": "The Smell of Oil"},
        "success": {
         "text": {
-         "ko": "통 셋이 새고 있고, 바로 옆 바닥에 등잔이 놓여 있습니다. 저 등잔이 깨지면 이 방 한가운데가 불바다가 됩니다. 누가 그 옆에 서 있을 때면 더 좋겠습니다.",
-         "en": "Three barrels are leaking, and someone has left lamps on the floor right beside them. Break a lamp, and the middle of this room goes up. Best done when somebody is standing there."
+         "ko": "통 셋이 새고 있고, 바로 옆 바닥에 등잔이 놓여 있습니다. 저 등잔이 깨지면 이 방 한가운데가 불바다가 됩니다.",
+         "en": "Three barrels are leaking, and someone has left lamps on the floor right beside them. Break a lamp, and the middle of this room goes up."
         },
         "unlock": ["tc_oil"]
        },
-       "fail": {"text": {"ko": "기름 냄새가 코를 찌릅니다. 불은 조심하는 편이 좋겠습니다.", "en": "The whole room reeks of oil. Best be careful with fire."}}
+       "fail": {"text": {"ko": "기름 냄새가 코를 찌릅니다. 불똥 하나면 붙습니다.", "en": "The whole room reeks of oil. One spark would do it."}}
       }
      ],
      "rock": true,

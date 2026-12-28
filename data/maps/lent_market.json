@@ -1104,8 +1104,8 @@
    },
    "fail": {
     "text": {
-     "ko": "창고 벽에 신발 자국이 나 있는데, 벽을 걸어 올라가기라도 한 것 같은 높이입니다. 이 길로 다니는 사람이 분명 장터 어딘가에 있을 겁니다.",
-     "en": "There are shoe marks on the warehouse wall, so high up that someone might have walked it. Whoever uses this way must be somewhere in the market."
+     "ko": "창고 벽에 신발 자국이 나 있습니다. 사람 키보다 높은 데까지 이어집니다. 새로 난 자국입니다.",
+     "en": "There are shoe marks on the warehouse wall, going up higher than a person's head. They're fresh."
     }
    }
   },

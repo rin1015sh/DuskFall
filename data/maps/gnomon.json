@@ -379,8 +379,8 @@
        },
        "fail": {
         "text": {
-         "ko": "왕실 식구를 그린 큰 그림입니다. 화가 말고 다른 사람이 손을 댄 데가 있는 것 같은데, 높이 걸려 있어 자세히 보이지 않습니다.",
-         "en": "It's a large painting of the royal family. Someone other than the painter seems to have been at it, but it hangs too high for you to see it properly."
+         "ko": "왕실 식구를 그린 큰 그림입니다. 붓질이 다른 데가 한 군데 있는데, 높이 걸려 있어 자세히 보이지 않습니다.",
+         "en": "It's a large painting of the royal family. The brushwork is different in one place, but it hangs too high for you to see it properly."
         }
        }
       }
@@ -853,7 +853,7 @@
          "en": "These figures join up seven points, and there isn't a single mistake in them. At the very bottom is some small writing. \"Checked by Maren. Correct. But are these numbers people?\" Nobody has written an answer."
         }
        },
-       "fail": {"text": {"ko": "벽이 온통 계산식입니다. 일곱 점을 잇는 것 같기는 한데, 무엇을 구하려던 것인지는 따라갈 수가 없습니다.", "en": "The whole wall is covered in figures. They seem to join up seven points, but you can't follow what they were meant to find."}}
+       "fail": {"text": {"ko": "벽이 온통 계산식입니다. 일곱 점을 잇는 식인데, 무엇을 구하는 것인지는 따라갈 수가 없습니다.", "en": "The whole wall is covered in figures. They join up seven points, but you can't follow what they were meant to find."}}
       }
      ],
      "spawns": [
@@ -1228,8 +1228,8 @@
        "name": {"ko": "해시계판", "en": "The Dial"},
        "success": {
         "text": {
-         "ko": "이 바닥 전체가 해시계이고, 바늘의 그림자가 시계 방향으로 돕니다. 그림자 안은 서늘해서 해의 빛이 닿지 않는데, 아마 왕의 빛도 마찬가지일 겁니다. 바깥 고리에는 이음매를 따라 금이 가 있어서 큰 충격이 오면 버티지 못하겠습니다.",
-         "en": "This whole floor is a sundial, and the shadow of the needle turns clockwise around it. It's cool inside the shadow, where the sun's light can't reach, and most likely the King's can't either. The outer ring is cracked along its seam, and it won't survive a great shock."
+         "ko": "이 바닥 전체가 해시계이고, 바늘의 그림자가 시계 방향으로 돕니다. 그림자 안은 서늘합니다. 해의 빛도, 왕의 빛도 거기에는 닿지 않습니다. 바깥 고리에는 이음매를 따라 금이 가 있어서 큰 충격이 오면 버티지 못합니다.",
+         "en": "This whole floor is a sundial, and the shadow of the needle turns clockwise around it. It's cool inside the shadow, where neither the sun's light nor the King's can reach. The outer ring is cracked along its seam, and it won't survive a great shock."
         }
        },
        "fail": {
@@ -1391,8 +1391,8 @@
        "name": {"ko": "비계 널", "en": "The Boards"},
        "success": {
         "text": {
-         "ko": "안쪽 널은 단단합니다. 바깥쪽 널 넷은 색이 다른데, 밟으면 꺼질 만큼 썩었습니다. 탑 벽에 붙어 걸으면 괜찮겠습니다.",
-         "en": "The inner boards are sound. Four of the outer ones are a different color, and they're so rotten that they'd give way under you. You'll be all right if you keep close to the tower wall."
+         "ko": "안쪽 널은 단단합니다. 바깥쪽 널 넷은 색이 다른데, 밟으면 꺼질 만큼 썩었습니다. 탑 벽 쪽 널은 디뎌도 울리지 않습니다.",
+         "en": "The inner boards are sound. Four of the outer ones are a different color, and they're so rotten that they'd give way under you. Close to the tower wall, they don't even creak."
         }
        },
        "fail": {"text": {"ko": "널이 군데군데 낡아서, 디딜 때마다 어느 쪽에선가 삐걱 소리가 납니다. 탑 벽 쪽은 조용한 편이네요.", "en": "Some of the boards are old, and one or another of them creaks at every step you take. It's quieter over by the tower wall."}}

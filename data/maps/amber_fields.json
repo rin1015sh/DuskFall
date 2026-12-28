@@ -2595,8 +2595,8 @@
    },
    "fail": {
     "text": {
-     "ko": "여기 흙은 유리처럼 녹아 있습니다. 방금 어디선가 빛이 깜빡인 것 같은데, 다시 보면 그저 번들거리는 흙입니다.",
-     "en": "The soil here has melted like glass. You thought a light flickered somewhere just now, but when you look again it's only shiny dirt."
+     "ko": "여기 흙은 유리처럼 녹아 있습니다. 어디선가 빛이 한 번 깜빡였는데, 다시 보면 번들거리는 흙입니다.",
+     "en": "The soil here has melted like glass. A light flickered somewhere, but when you look again it's only shiny dirt."
     }
    }
   },
@@ -2624,8 +2624,8 @@
    "name": {"ko": "협곡 위 바위", "en": "Rocks on the Canyon Rim"},
    "success": {
     "text": {
-     "ko": "협곡 서쪽 벽에 위로 오를 만한 틈이 하나 있습니다. 저 위에서는 길 전체가 내려다보이겠군요. 활을 쏜다면 저 자리를 먼저 잡는 쪽이 이길 겁니다.",
-     "en": "There's a crack in the canyon's west wall that you could climb. From up there you'd see the whole length of the path. If it comes to bows, whoever takes that spot first will win."
+     "ko": "협곡 서쪽 벽에 위로 오를 만한 틈이 하나 있습니다. 저 위에서는 길 전체가 내려다보입니다. 활을 쏘기 좋은 자리입니다.",
+     "en": "There's a crack in the canyon's west wall that you could climb. From up there you can see the whole length of the path. It's a good spot for a bow."
     }
    },
    "fail": {
@@ -2647,7 +2647,7 @@
    },
    "success": {
     "text": {
-     "ko": "양쪽 절벽 끝에 바위가 쐐기 하나로 걸려 있습니다. 아래 협곡 길은 좁아서 피할 데가 없습니다. 위에서 쐐기를 치면 길이 한 번은 깨끗이 쓸리겠네요.",
+     "ko": "양쪽 절벽 끝에 바위가 쐐기 하나로 걸려 있습니다. 아래 협곡 길은 좁아서 피할 데가 없습니다. 위에서 쐐기를 치면 바위가 길을 한 번 쓸고 지나갑니다.",
      "en": "There are boulders at the lip of both cliffs, each held back by a wedge. The road below is narrow, with nowhere to step aside. Knock out a wedge from above, and the road gets swept clean, once."
     }
    }
@@ -2662,8 +2662,8 @@
    "fail": {"text": {"ko": "비탈을 따라 나무 홈통이 내려갑니다. 물길인가 싶은데, 물길치고는 냄새가 미끈합니다.", "en": "A wooden chute runs down the slope. You'd take it for a water channel, except that it smells too greasy for water."}},
    "success": {
     "text": {
-     "ko": "나무 홈통이 비탈 아래로 이어지고, 위쪽 통에는 기름이 가득 들어 있습니다. 레버를 당기면 언덕길이 온통 미끄러워질 겁니다. 거기 불까지 붙이면 더 볼만하겠지요.",
-     "en": "A wooden chute runs down the slope from a tank that's full of oil. Pull the lever and the whole hill road will turn slick. Add a spark to that, and it gets a good deal worse."
+     "ko": "나무 홈통이 비탈 아래로 이어지고, 위쪽 통에는 기름이 가득 들어 있습니다. 레버를 당기면 언덕길이 온통 미끄러워집니다. 기름에는 불도 붙습니다.",
+     "en": "A wooden chute runs down the slope from a tank that's full of oil. Pull the lever and the whole hill road turns slick. Oil burns, too."
     }
    }
   },
@@ -2697,8 +2697,8 @@
    "fail": {"text": {"ko": "가장자리에서 잔돌이 자꾸 굴러떨어집니다. 바닥에 닿는 소리가 생각보다 늦게 들립니다.", "en": "Pebbles keep slipping over the edge. The sound of them landing comes later than you'd expect."}},
    "success": {
     "text": {
-     "ko": "가장자리 흙은 밑이 텅 비어 있습니다. 한 사람은 버티겠지만 둘이 올라서면 무너질 겁니다. 적을 이리로 꾀어낼 수만 있다면 쓸모가 있겠군요.",
-     "en": "The ground at the rim is hollow underneath. It'll hold one person, but it won't hold two. That could come in handy, if you can lure an enemy onto it."
+     "ko": "가장자리 흙은 밑이 텅 비어 있습니다. 한 사람은 버티지만 둘이 올라서면 무너집니다. 적도 마찬가지입니다.",
+     "en": "The ground at the rim is hollow underneath. It holds one person, but not two. The same goes for your enemies."
     }
    }
   },
@@ -2712,8 +2712,8 @@
    "fail": {"text": {"ko": "한 걸음 디딜 때마다 마루가 삐걱거리며 웁니다. 그저 낡아서일까요, 아니면 다른 까닭이 있는 걸까요?", "en": "The floor groans with every step you take. Is it just old, or is there some other reason?"}},
    "success": {
     "text": {
-     "ko": "당신이 발로 두드려 보니 마루 밑이 비어 있습니다. 아래에 저장고가 있는 모양인데, 잘못 디디면 그대로 꺼질 것 같습니다.",
-     "en": "You tap the boards with your foot, and they sound hollow. There must be a cellar down there, and one careless step looks likely to take you into it."
+     "ko": "당신이 발로 두드려 보니 마루 밑이 비어 있습니다. 아래는 저장고입니다. 잘못 디디면 그대로 꺼집니다.",
+     "en": "You tap the boards with your foot, and they sound hollow. There's a cellar down there, and one careless step will take you into it."
     }
    }
   },
@@ -2743,8 +2743,8 @@
    "name": {"ko": "수도원 기록부", "en": "Chapter Register"},
    "fail": {
     "text": {
-     "ko": "기도 시간과 초 값만 몇 해 치가 이어지고, 한 쪽은 눌어붙어 떨어지지 않습니다. 어딘가에 맞춰 볼 다른 장부가 있을 겁니다.",
-     "en": "It's years and years of prayer hours and candle money, and one page is stuck fast. There must be another ledger somewhere that you could check it against."
+     "ko": "기도 시간과 초 값만 몇 해 치가 이어지고, 한 쪽은 눌어붙어 떨어지지 않습니다. 맞춰 볼 다른 장부가 필요합니다.",
+     "en": "It's years and years of prayer hours and candle money, and one page is stuck fast. You need another ledger to check it against."
     }
    },
    "success": {
@@ -2990,8 +2990,8 @@
    },
    "fail": {
     "text": {
-     "ko": "벽이 섰던 자리가 휑합니다. 이제 한 걸음이면 저쪽입니다. 멀리서 뭔가 움직인 것 같은데, 다시 보면 보이지 않습니다.",
-     "en": "There's nothing where the wall used to stand, and one step would take you across. You thought something moved, far off. When you look again, you can't find it."
+     "ko": "벽이 섰던 자리가 휑합니다. 이제 한 걸음이면 저쪽입니다. 멀리서 뭔가 움직였는데, 다시 보면 보이지 않습니다.",
+     "en": "There's nothing where the wall used to stand, and one step would take you across. Something moved, far off. When you look again, you can't find it."
     }
    }
   },

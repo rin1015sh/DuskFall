@@ -190,7 +190,7 @@
       ],
       "options": [
         {
-          "fail_reply": {"ko": "틈은 분명히 있었습니다. 그런데 당신이 반쯤 빠져나갔을 때, 서로를 노려보던 눈들이 한꺼번에 당신을 찾아냅니다. 누군가: 「[shout]저기![/shout] 몰래 탑으로 가려고? 돌아가든가, [red]여기서 뒈지든가.[/red]」 칼끝이 모두 당신 쪽으로 모입니다.", "en": "There was a gap, sure enough. But you're only halfway through it when all those glaring eyes find you at once. Someone: \"[shout]There![/shout] Sneaking off to the tower, are you? Turn around, or [red]drop dead right here.[/red]\" Every blade swings round to you."}, "text": {
+          "fail_reply": {"ko": "틈은 있었습니다. 그런데 당신이 반쯤 빠져나갔을 때, 서로를 노려보던 눈들이 한꺼번에 당신을 찾아냅니다. 누군가: 「[shout]저기![/shout] 몰래 탑으로 가려고? 돌아가든가, [red]여기서 뒈지든가.[/red]」 칼끝이 모두 당신 쪽으로 모입니다.", "en": "There was a gap. But you're only halfway through it when all those glaring eyes find you at once. Someone: \"[shout]There![/shout] Sneaking off to the tower, are you? Turn around, or [red]drop dead right here.[/red]\" Every blade swings round to you."}, "text": {
             "ko": "(세 무리가 서로 노려보는 틈으로 빠져나간다)",
             "en": "(Slip away while they glare at one another)"
           },

@@ -463,15 +463,15 @@
    "name": {"ko": "쉼터 명부", "en": "The Sanctuary Ledger"},
    "success": {
     "text": {
-     "ko": "기도문 사이에 끼워 둔 글을 차례대로 맞추자 쉼터의 명부가 됩니다. 「[letter]반쪽 해를 지닌 자: 쉼터에 두지 말 것. 수도로 보낼 것. 왕께서 부르시는 날까지 정원에서 쉬게 할 것.\n줄 1 (10년 전): 이렌 콜 — 첫 손님. 아스트란. 이름표만 둠. 그 아이는 밖을 돌며 데려오는 일을 한다.\n줄 6 (올해): 바르탄 헌납 일흔 + α. 그중 고블린 열둘 — 영주가 섞어 보냄. 받을지 원장님께 여쭐 것. → 받으라 하심. '저녁은 고블린도 쉬게 한다.'[/letter]」 당신은 명부를 챙깁니다. 원장 앞에 펼쳐 보일 수 있겠습니다.",
-     "en": "You put the pages tucked between the prayers back in order, and they make a register. \"[letter]Bearers of the half-sun: do not keep in the sanctuary. Send to the capital. Let them rest in the garden until the King calls.\nRow 1 (ten years ago): Iren Kol — first guest. Astran. Name tag only. He travels outside, bringing others in.\nRow 6 (this year): Vartan tithe, seventy plus. Twelve goblins among them — the lord mixed them in. Ask the Abbess whether to accept. → She said yes. 'The evening lets goblins rest too.'[/letter]\" You take the ledger with you. You could open it in front of the Abbess."
+     "ko": "기도문 사이에 끼워 둔 글을 차례대로 맞추자 쉼터의 명부가 됩니다. 「[letter]반쪽 해를 지닌 자: 쉼터에 두지 말 것. 수도로 보낼 것. 왕께서 부르시는 날까지 정원에서 쉬게 할 것.\n줄 1 (10년 전): 이렌 콜 — 첫 손님. 아스트란. 이름표만 둠. 그 아이는 밖을 돌며 데려오는 일을 한다.\n줄 6 (올해): 바르탄 헌납 일흔 + α. 그중 고블린 열둘 — 영주가 섞어 보냄. 받을지 원장님께 여쭐 것. → 받으라 하심. '저녁은 고블린도 쉬게 한다.'[/letter]」 당신은 명부를 챙깁니다.",
+     "en": "You put the pages tucked between the prayers back in order, and they make a register. \"[letter]Bearers of the half-sun: do not keep in the sanctuary. Send to the capital. Let them rest in the garden until the King calls.\nRow 1 (ten years ago): Iren Kol — first guest. Astran. Name tag only. He travels outside, bringing others in.\nRow 6 (this year): Vartan tithe, seventy plus. Twelve goblins among them — the lord mixed them in. Ask the Abbess whether to accept. → She said yes. 'The evening lets goblins rest too.'[/letter]\" You take the ledger with you."
     },
     "unlock": ["shelter_ledger_taken"]
    },
    "fail": {
     "text": {
-     "ko": "기도문 사이에 편지가, 편지 사이에 숫자가 끼어 있습니다. 분명 누가 일부러 섞어 놓은 순서입니다. 섞은 사람이 아니면 풀기 어렵겠습니다.",
-     "en": "There are letters slipped between the prayers, and figures slipped between the letters. Someone shuffled these on purpose. You'd need to be that someone to put them back."
+     "ko": "기도문 사이에 편지가, 편지 사이에 숫자가 끼어 있습니다. 순서가 일부러 뒤섞여 있습니다. 몇 장을 맞추다 놓쳤습니다.",
+     "en": "There are letters slipped between the prayers, and figures slipped between the letters. Someone shuffled these on purpose. You match a few pages, then lose the thread."
     }
    }
   },
@@ -531,7 +531,7 @@
    "name": {"ko": "줄 끝의 작은 형체들", "en": "Small Figures at the End"},
    "success": {
     "text": {
-     "ko": "줄 끝에 선 것은 니브 할매와 회색귀 새끼들입니다. 손목마다 사슬 자국이 남아 있습니다. 바르탄이 올해 헌납에 이들을 섞어 보낸 겁니다.",
+     "ko": "줄 끝에 선 것은 니브 할매와 회색귀 새끼들입니다. 손목마다 사슬 자국이 남아 있습니다. 바르탄이 올해 헌납에 섞어 보낸 이들입니다.",
      "en": "At the end of the row stand Gran Niv and the young Greyears. There are chain marks on every wrist. Vartan mixed them into this year's tithe."
     },
     "unlock": ["found_greyears_frozen"]
@@ -573,8 +573,8 @@
    },
    "fail": {
     "text": {
-     "ko": "종틀에 종은 없고 등불이 걸려 있습니다. 들보가 군데군데 팬 것을 보니, 얌전히 바꿔 단 것 같지는 않습니다.",
-     "en": "There's a lamp hanging in the frame where a bell ought to be. The beam is gouged here and there, which is rough work for a change of ornament."
+     "ko": "종틀에 종은 없고 등불이 걸려 있습니다. 들보가 군데군데 패었습니다.",
+     "en": "There's a lamp hanging in the frame where a bell ought to be. The beam is gouged here and there."
     }
    }
   },
@@ -593,8 +593,8 @@
    },
    "success": {
     "text": {
-     "ko": "머리 위에 무쇠 향로가 가는 줄 하나로 매달려 있습니다. 줄이 많이 낡았습니다. 누가 저 줄을 끊으면 밑에 있는 사람은 크게 다칠 겁니다.",
-     "en": "Iron censers hang overhead, each on a single thin cord. The cords are badly worn. If anyone cut one, whoever was standing below would be hurt."
+     "ko": "머리 위에 무쇠 향로가 가는 줄 하나로 매달려 있습니다. 줄이 많이 낡았습니다. 저 줄이 끊어지면 밑에 있는 사람은 크게 다칩니다.",
+     "en": "Iron censers hang overhead, each on a single thin cord. The cords are badly worn. If one is cut, whoever is standing below gets hurt."
     }
    }
   },
@@ -611,7 +611,7 @@
      "en": "The floor gives a low creak at every step. Plenty of people use this room, and yet the boards are worn only along one wall."
     }
    },
-   "success": {"text": {"ko": "발끝으로 두드려 보니 마루 밑이 텅 비어 있습니다. 한 사람은 버티겠지만, 둘이 올라서면 꺼질 겁니다.", "en": "You tap the boards with your toe and they sound hollow. They'll hold one person. With two, the floor will give."}}
+   "success": {"text": {"ko": "발끝으로 두드려 보니 마루 밑이 텅 비어 있습니다. 한 사람은 버티지만, 둘이 올라서면 꺼집니다.", "en": "You tap the boards with your toe and they sound hollow. They hold one person. With two, the floor gives."}}
   },
   {
    "id": "sewer_mouth",
@@ -628,8 +628,8 @@
    },
    "success": {
     "text": {
-     "ko": "언덕 밑으로 물길이 뚫려 있고, 안쪽은 녹슨 쇠창살이 막고 있습니다. 경첩이 다 삭았으니 힘깨나 쓰면 들어 올릴 수 있을 것 같습니다.",
-     "en": "A channel runs in under the hill, with a rusted grate across it further in. The hinges are nearly eaten through. With enough muscle, you could probably lift it."
+     "ko": "언덕 밑으로 물길이 뚫려 있고, 안쪽은 녹슨 쇠창살이 막고 있습니다. 경첩이 다 삭아서, 힘깨나 쓰면 들립니다.",
+     "en": "A channel runs in under the hill, with a rusted grate across it further in. The hinges are nearly eaten through. With enough muscle, it lifts."
     }
    }
   },
@@ -642,8 +642,8 @@
    "name": {"ko": "담쟁이 덮인 담", "en": "Ivy-Covered Wall"},
    "fail": {
     "text": {
-     "ko": "담쟁이가 담을 다 덮었는데, 한 군데만 잎이 안쪽으로 꺼져 있습니다. 밑이 절벽이라 가까이 가서 보기는 어렵겠습니다.",
-     "en": "Ivy covers the whole wall, but in one place the leaves sag inward. There's a cliff underneath, and no easy way to get closer."
+     "ko": "담쟁이가 담을 다 덮었는데, 한 군데만 잎이 안쪽으로 꺼져 있습니다. 밑은 절벽입니다.",
+     "en": "Ivy covers the whole wall, but in one place the leaves sag inward. There's a cliff underneath."
     }
    },
    "success": {
@@ -682,8 +682,8 @@
    },
    "success": {
     "text": {
-     "ko": "순례자들의 짐마다 똑같은 쪽지가 들어 있습니다. 「본원에서 쉬면 낫는다.」 그런데 누운 사람 하나는 몸이 이미 식었습니다. 차례를 기다리다 숨진 겁니다.",
-     "en": "There's the same note in every pilgrim's bundle. \"Rest at the mother house and be healed.\" But one of the people lying here has already gone cold. They died waiting their turn."
+     "ko": "순례자들의 짐마다 똑같은 쪽지가 들어 있습니다. 「본원에서 쉬면 낫는다.」 그런데 누운 사람 하나는 몸이 이미 식었습니다. 손에는 아직 차례표가 있습니다.",
+     "en": "There's the same note in every pilgrim's bundle. \"Rest at the mother house and be healed.\" But one of the people lying here has already gone cold. There's still a tag with a number in one hand."
     }
    }
   },
@@ -1858,7 +1858,7 @@
    "bar": {
     "flag": "he_laundry_lift",
     "end": "b",
-    "text": {"ko": "빈 바구니가 절벽 위에 매여 있습니다. 위에서 누가 풀어 주어야 내려올 겁니다.", "en": "The empty basket is tied off at the top of the cliff. Someone up there will have to let it down."}
+    "text": {"ko": "빈 바구니가 절벽 위에 매여 있습니다. 위에서 누가 풀어 주어야 내려옵니다.", "en": "The empty basket is tied off at the top of the cliff. Someone up there has to let it down."}
    }
   }
  ],

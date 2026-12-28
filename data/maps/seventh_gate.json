@@ -760,8 +760,8 @@
        },
        "fail": {
         "text": {
-         "ko": "문이 모두 열려 있고 상에는 저녁이 차려져 있습니다. 집마다 뭔가 하나씩 어긋난 것 같은데, 아무리 들여다봐도 짚이지 않습니다.",
-         "en": "Every door is open, and there's supper on every table. Each house seems to have some one thing wrong with it, but look as you might, you can't find it."
+         "ko": "문이 모두 열려 있고 상에는 저녁이 차려져 있습니다. 집마다 뭔가 하나씩 어긋나 있는데, 아무리 들여다봐도 짚이지 않습니다.",
+         "en": "Every door is open, and there's supper on every table. Each house has some one thing wrong with it, but look as you might, you can't find it."
         }
        }
       }
@@ -1037,14 +1037,14 @@
    "name": {"ko": "일곱째 관문", "en": "The Seventh Gate"},
    "success": {
     "text": {
-     "ko": "관문은 활짝 열려 있습니다. 적어도 안에서 보면 그렇습니다. 그런데 문짝 안쪽에 [red]어른과 아이의 손톱자국, 손바닥 자국[/red]이 겹겹입니다. 밖에서는 닫은 문이, 안에서는 해가 멈춘 순간 닫히지 않은 채로 남은 겁니다.",
+     "ko": "관문은 활짝 열려 있습니다. 적어도 안에서 보면 그렇습니다. 그런데 문짝 안쪽에 [red]어른과 아이의 손톱자국, 손바닥 자국[/red]이 겹겹입니다. 밖에서는 닫은 문이, 안에서는 해가 멈춘 순간 닫히지 않은 채로 남았습니다.",
      "en": "The gate stands wide open, at least from the inside. But its inner face is covered in [red]scratches and palm prints, grown and small[/red], layer upon layer. The gate was shut from outside, and in here, since the moment the sun stopped, it has stayed unshut."
     }
    },
    "fail": {
     "text": {
-     "ko": "커다란 문짝이 열린 채 서 있는데 안쪽 면이 거칩니다. 비바람에 삭은 것 같지는 않습니다. 그늘이 져서 더 자세히는 보이지 않습니다.",
-     "en": "The great doors stand open, and their inner face is rough. It doesn't look like the work of weather. It's too deep in shadow to see any more than that."
+     "ko": "커다란 문짝이 열린 채 서 있는데 안쪽 면이 거칩니다. 비바람에 삭은 자국은 아닙니다. 그늘이 져서 더 자세히는 보이지 않습니다.",
+     "en": "The great doors stand open, and their inner face is rough. It isn't the work of weather. It's too deep in shadow to see any more than that."
     }
    }
   },
@@ -1057,7 +1057,7 @@
    "name": {"ko": "경계의 빛", "en": "The Light of the Border"},
    "success": {
     "text": {
-     "ko": "관문에서 서른 걸음 앞에 호박빛이 벽처럼 서 있습니다. 토르방이 15년을 서 있던 자리가 바로 저 너머입니다. 안에서 밖으로는 나갈 수 없습니다. 해가 움직여야 저 문도 다시 문 구실을 할 겁니다.",
+     "ko": "관문에서 서른 걸음 앞에 호박빛이 벽처럼 서 있습니다. 토르방이 15년을 서 있던 자리가 바로 저 너머입니다. 안에서 밖으로는 나갈 수 없습니다. 해가 움직여야 저 문도 다시 문이 됩니다.",
      "en": "Thirty paces beyond the gate, amber light stands like a wall. The place where Torvan stood for fifteen years is just on the other side. There's no way out through it from in here. The gate won't be a gate again until the sun moves."
     }
    },
@@ -1077,7 +1077,7 @@
      "en": "It's Bors, and he's frozen. This was the 'rest' the House promised him. His face is turned toward the gate."
     }
    },
-   "fail": {"text": {"ko": "보르스입니다. 부르면 욕부터 튀어나올 것 같은 얼굴입니다. 그런데 불러도 대답이 없습니다.", "en": "It's Bors. He has the face of a man who'd curse you just for saying his name. You say it, and he doesn't."}}
+   "fail": {"text": {"ko": "보르스입니다. 불러도 욕 한마디 돌아오지 않습니다.", "en": "It's Bors. You say his name, and he doesn't even curse at you."}}
   },
   {
    "id": "empty_bottles",
@@ -1095,8 +1095,8 @@
    },
    "fail": {
     "text": {
-     "ko": "빈 술병이 나뒹구는데 마신 사람은 없습니다. 술 마실 데가 여기만은 아닐 텐데, 하필 왜 여기였을까요?",
-     "en": "There are empty bottles lying about, and no sign of whoever drank them. There must be better places for a drink. Why here, of all places?"
+     "ko": "빈 술병이 나뒹구는데 마신 사람은 없습니다.",
+     "en": "There are empty bottles lying about, and no sign of whoever drank them."
     }
    }
   },
@@ -1216,7 +1216,7 @@
    "bar": {
     "flag": "sg_chain_down",
     "end": "a",
-    "text": {"ko": "탑으로 가는 쇠사슬이 팽팽하게 당겨져 있어 손이 닿지 않습니다. 어디선가 풀어 주어야 늘어질 겁니다.", "en": "The chain to the tower is drawn tight, well out of your reach. It will have to be let out from somewhere."}
+    "text": {"ko": "탑으로 가는 쇠사슬이 팽팽하게 당겨져 있어 손이 닿지 않습니다. 어디선가 풀어 주어야 늘어집니다.", "en": "The chain to the tower is drawn tight, well out of your reach. It has to be let out from somewhere."}
    }
   }
  ],

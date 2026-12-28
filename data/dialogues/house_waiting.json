@@ -140,7 +140,7 @@
     },
     {
      "marks": ["deceit"],
-     "fail_reply": {"ko": "번호표에 손을 뻗는데, 소프의 손이 그 위를 먼저 덮습니다. 화를 내는 것 같지는 않습니다. 소프: 「한 달을 쥐고 있었어요. 자면서도요. 그러니까 알아요, 누가 만지면. …마음은 고마워요.」 소프는 번호표 둘을 가지런히 모아 쥐고 문을 봅니다.", "en": "You reach for the tags, but Soph's hand covers them first. There's no anger in it. Soph: \"I've held on to these for a month. In my sleep, even. So I know when someone touches them. ...It's kind of you.\" Soph squares up the two tags and looks at the door."}, "text": {
+     "fail_reply": {"ko": "번호표에 손을 뻗는데, 소프의 손이 그 위를 먼저 덮습니다. 소프: 「한 달을 쥐고 있었어요. 자면서도요. 그러니까 알아요, 누가 만지면. …마음은 고마워요.」 소프는 번호표 둘을 가지런히 모아 쥐고 문을 봅니다.", "en": "You reach for the tags, but Soph's hand covers them first. Soph: \"I've held on to these for a month. In my sleep, even. So I know when someone touches them. ...It's kind of you.\" Soph squares up the two tags and looks at the door."}, "text": {
       "ko": "(이야기하는 사이 번호표 둘을 맨 뒷번호와 바꿔 놓는다)",
       "en": "(While you talk, switch both tags for the last ones in the pile)"
      },
