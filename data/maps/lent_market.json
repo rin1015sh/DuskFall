@@ -27,7 +27,7 @@
   {"id": "lm_gladiator_1", "cell": [18, 11], "monster": "bugbear_stalker", "faction": "lm_gladiator", "facing": [-1, 0]},
   {"id": "lm_gladiator_0", "cell": [15, 10], "monster": "gladiator", "faction": "lm_gladiator", "facing": [-1, 0]},
   {"id": "lm_slops_2", "cell": [73, 10], "monster": "gray_ooze", "faction": "lm_slops", "facing": [-1, 0]},
-  {"id": "lm_slops_1", "cell": [79, 10], "monster": "gelatinous_cube", "faction": "lm_slops", "facing": [-1, 0]},
+  {"id": "lm_slops_1", "cell": [78, 9], "monster": "gelatinous_cube", "faction": "lm_slops", "facing": [-1, 0]},
   {"id": "lm_slops_0", "cell": [76, 8], "monster": "ochre_jelly", "faction": "lm_slops", "facing": [-1, 0]},
   {
    "id": "mila", "story_id": "mila",
@@ -535,7 +535,7 @@
   },
   {"id": "bout_second_0", "cell": [22, 63], "monster": "hourglass_guard", "faction": "lm_bout_three", "facing": [0, -1], "when": ["lm_bout3", "!lm_bout3_won"]},
   {"id": "bout_second_1", "cell": [30, 63], "monster": "hourglass_guard", "faction": "lm_bout_three", "facing": [0, -1], "when": ["lm_bout3", "!lm_bout3_won"]},
-  {"id": "bout_second_2", "cell": [26, 66], "monster": "sand_weigher", "faction": "lm_bout_three", "facing": [0, -1], "when": ["lm_bout3", "!lm_bout3_won"]},
+  {"id": "bout_second_2", "cell": [26, 65], "monster": "sand_weigher", "faction": "lm_bout_three", "facing": [0, -1], "when": ["lm_bout3", "!lm_bout3_won"]},
   {
    "id": "salome_plaza",
    "cell": [36, 32],

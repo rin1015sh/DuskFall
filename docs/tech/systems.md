@@ -311,3 +311,12 @@
 - `Travel.camp_of(맵)` = 맵 데이터 `camp_map`(없으면 camp). 캠프 맵은 `"camp": true`. 쉬는 동료는 `camp_spots`의 제 칸에 선다(travel.enter).
 - scripts/rules/camp_party.gd: 캠프에서 `companion_talk` 대화의 첫 노드에 선택지를 덧붙인다. 빈자리면 들이기, 꽉 찼으면 남을 동료 고르기, 파티 동료면 쉬게 하기. 내가 만든 캐릭터는 고를 수 없다. 대답은 dialogues/camp_party.json의 `join_<이름>`·`rest_<이름>`. 새 동료를 만들면 두 노드를 더한다(시험이 잡는다).
 - 옛 캠프(12×9)에서 저장한 파일은 save_migrate `_old_camp`가 불가로 옮긴다.
+
+## 몬스터 데이터 묶음과 비어 있던 능력 (2026-12-28 — 결정 rules/changes/3·5)
+
+- 새 100마리는 `python3 tools/monsters/srd_table.py`가 표 하나에서 `data/monsters/*.json`을 쓴다. 그 표에 있는 몬스터는 JSON을 손으로 고치지 않는다.
+- 행동·몸에 붙는 새 키: `auras`(둘레에서 차례를 시작하면), `death_burst`(죽을 때), `when_hurt`(다쳤을 때 갈라짐 등), `retaliate`(때린 이에게), `swallow_release`(삼킨 이를 뱉는 피해), `traits.stopped_by`(재생을 멈추는 피해 종류), `familiar`(사역마). 처리는 `monster_traits.gd`·`monster_tricks.gd`·`combat_monster.gd`.
+- 재생: `turn_manager.check_end`는 `regen_down`인 적을 아직 산 것으로 친다. `regen_blocked`(불·산)면 그 자리에서 끝난다.
+- 구역 정리: `world.zones_hot`(적이 선 적 있는 구역)에 있어야 `check_zone_rewards`가 정리로 친다.
+- 합류: `progression.recruit`가 `story_spawns.stand_again`을 불러 깃발 때문에 치워진 동료를 제자리에 세운다. 합류 대화를 더하면 tests/test_story_spawns.gd가 저절로 본다.
+- 일지 따라가기(`quest_track.gd`): 단계의 깃발을 켜는 곳을 대화(on_enter·on_flags·posts)·캠프·컷신·구역·버티기·물러남까지 거슬러 찾는다. 새 퀘스트 단계에 자리가 없으면 tests/test_quest_track.gd가 막는다.

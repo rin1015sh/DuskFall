@@ -183,3 +183,25 @@ static func nodes(world: Dictionary) -> Array:
 		if is_instance_valid(e["c"]):
 			out.append(e["c"])
 	return out
+
+
+## 합류한 사람을 제자리에 다시 세운다(2026-12-28): 대화가 '<누구>_recruited' 깃발을 합류보다 먼저 켜면 when이 꺼져
+## 파티에 들기도 전에 치워졌다 — 다음 맵으로 갈 때까지 보이지 않는 동료가 되었다.
+static func stand_again(world: Dictionary, c: Node) -> void:
+	var grid: Node = world.get("grid")
+	if grid == null or grid.has_creature(c) or c.dead:
+		return
+	var at := Vector2i(-1, -1)
+	for e: Dictionary in world.get("held_spawns", {}).values():
+		if e["c"] == c:
+			at = e["cell"]
+	if at.x < 0:
+		for p: Node in world.get("party", []):
+			if p != c and grid.has_creature(p):
+				at = grid.cell_of(p)
+				break
+	if at.x < 0:
+		return
+	var cell := _free_near(grid, at)
+	if cell.x >= 0:
+		grid.place(c, cell, int(c.get_meta("cells", 1)))

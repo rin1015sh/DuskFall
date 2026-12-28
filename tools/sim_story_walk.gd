@@ -499,6 +499,9 @@ func _bring() -> void:
 	for p: Node in w["party"]:
 		if p == leader() or p.dead:
 			continue
+		if not grid.has_creature(p):
+			bug("파티원이 맵 위에 없다: %s" % p.label())
+			continue
 		var c: Vector2i = R["floor_links"].free_near(grid, taken[0], taken)
 		if c.x >= 0:
 			taken.append(c)

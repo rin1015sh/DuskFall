@@ -252,7 +252,7 @@
   },
   {
    "id": "yard_b",
-   "cell": [44, 36],
+   "cell": [43, 36],
    "monster": "lg_turnkey",
    "team": "neutral",
    "faction": "lg_yard",
@@ -377,14 +377,14 @@
   {"id": "chase_1", "cell": [54, 36], "monster": "lg_turnkey", "faction": "lg_pursuit", "facing": [0, -1], "when": ["lg_gate_up", "!lg_dealt", "!lg_held", "!lg_fled"], "light": {"bright": 2, "dim": 2}},
   {
    "id": "chase_2",
-   "cell": [53, 38],
+   "cell": [53, 37],
    "monster": "lg_chainman",
    "faction": "lg_pursuit",
    "facing": [0, -1],
    "when": ["lg_gate_up", "!lg_dealt", "!lg_held", "!lg_fled"],
    "light": {"bright": 2, "dim": 2}
   },
-  {"id": "chase_3", "cell": [52, 39], "monster": "lg_turnkey", "faction": "lg_pursuit", "facing": [0, -1], "when": ["lg_gate_up", "!lg_dealt", "!lg_held", "!lg_fled"], "light": {"bright": 2, "dim": 2}},
+  {"id": "chase_3", "cell": [52, 37], "monster": "lg_turnkey", "faction": "lg_pursuit", "facing": [0, -1], "when": ["lg_gate_up", "!lg_dealt", "!lg_held", "!lg_fled"], "light": {"bright": 2, "dim": 2}},
   {
    "id": "betray_0",
    "cell": [62, 14],

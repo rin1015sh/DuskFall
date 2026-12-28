@@ -27,6 +27,11 @@ description: 몬스터·NPC 전투 데이터를 추가한다. SRD 몬스터 변�
   `level` 기본값은 `progression.json` `cr_to_level` 표(CR 1/4 이하 1, 1/2 → 2, 1 → 3, 2 → 4 …). 종류는 보통 `combatant`,
   떼 짐승·졸개 `pack`, 우두머리 `elite`, 중간 보스 `miniboss`, 최종 보스 `boss`, 민간인 `civilian`, 소환수·동료 `zero`.
 
+- 특별한 능력은 먼저 있는 키로: `auras`·`death_burst`·`when_hurt`·`retaliate`·`swallow_release`·`traits.stopped_by`(재생을 멈추는 피해)·`familiar` — 뜻은 docs/tech/systems.md "몬스터 데이터 묶음".
+- SRD 몬스터 여럿을 한 번에 넣을 때는 `tools/monsters/srd_table.py` 표에 줄을 더하고 돌린다(그 표의 몬스터는 JSON을 손으로 고치지 않는다).
+- 겉모습: `art.doll`(사람꼴은 doll, 짐승은 `anatomy`). `tools/monster_shots.tscn --ids=<id>`로 네 방향을 찍어 확인하고, 초상(`tools/art/portrait_ink`)과 전리품·시체 아이템 아이콘도 챙긴다.
+- 우두머리(`boss`·`miniboss`)는 `data/content/boss_intros.json`에 이명과 등장 동작을 한 줄 넣는다. 맵에 놓지 않은 몬스터는 재고로 남으니 놓을 자리까지 정한다.
+
 ## 순서
 
 1. 변환안을 보여 주고 확인받는다.

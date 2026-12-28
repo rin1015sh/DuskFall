@@ -126,3 +126,8 @@
 - 조건 `when`: map·zone·requires(대화 조건 문법)·combat(없으면 탐험 중에만)·my_turn·round·hurt·down·level_ready·seen(먼저 읽은 카드). 적힌 것이 모두 맞아야 하고, 여럿이면 `order`가 작은 것.
 - 게임을 멈추지 않는다. 대화·컷신·창이 떠 있으면 숨는다. 상태 `world["tutor"] = {on, seen}`은 저장·맵 이동에 따라간다. 없으면(옛 저장) 꺼진 것.
 - 끄기 = 카드의 '그만 알려 주기', 다시 보기·켜기 = 일지 '배운 것'. 캡처 `--tutorial=1`.
+
+## 화면 밝기·글자 크기·게임 도중 설정 (2026-12-28)
+
+- `scenes/ui/game_settings.gd`: `brightness`(0.5 = 만든 그대로) → `gamma()`가 pixel_post 셰이더 `user_gamma`로(맵 화면만, UI는 그대로). `text_size`(0~1) → `reading_px()`가 대화·편지·일지·자막 글자를 1.3배까지.
+- 게임 도중에는 저장 창 아래 '설정'으로 연다(`save_window.open(…, in_game=true)`). 패널은 메인 메뉴와 같은 `menu_panels.options`이고, 열려 있는 동안 저장 목록은 숨긴다. 시험 tests/test_game_settings.gd.

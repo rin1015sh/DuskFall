@@ -324,6 +324,7 @@ static func recruit(world: Dictionary, c: Node) -> String:
 	if party.size() < PARTY_MAX:
 		party.append(c)
 		world["party"] = party
+		load("res://scripts/rules/story_spawns.gd").stand_again(world, c)
 		if world.get("explore") != null:
 			var ex: Node = world["explore"]
 			if not c in ex.party:

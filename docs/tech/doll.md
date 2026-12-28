@@ -111,3 +111,8 @@
 - 마을 사람의 일감 동작 `chore_*`는 `tools/base_motions.py`가 만든다(때 맞춰 부르는 쪽은 scenes/battle/town_life.gd, 데이터 chores.json).
 
 - **곁머리(2026-12-26)**: 네발 몸 모습 데이터 `anatomy.side_heads` [{skull, skin, skin2, horn_color, eye_color, side: -1|1, size}] = 같은 목 밑동에서 갈라진 머리를 더 단다(키메라 — 사자 가운데, 염소 왼쪽, 용 오른쪽). beast_body.gd `_side_heads`.
+
+## 몬스터 몸 더하기 (2026-12-28)
+
+- 새 몸 모형은 `scenes/battle/beast_more.gd`(멧돼지·사슴·코끼리·코뿔소·하마·게·전갈·지네·악어·히드라·젤라틴 큐브·미믹·촉수 뿌리·박쥐·나는 검 등), 움직임은 `beast_moves.gd`. 고르는 이름은 데이터 `art.doll.anatomy`.
+- 모든 몬스터를 네 방향으로 한 번에 보려면 `res://tools/monster_shots.tscn`(실행법은 ART_DIRECTION 3절 표).

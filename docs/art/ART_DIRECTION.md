@@ -121,6 +121,7 @@
 | --- | --- | --- | --- |
 | 키트 그림 도트 변환 | assets/dungeon_kit/*.webp → assets/pixel_kit | `python3 tools/pixelize_kit.py [시트]` 후 `godot --headless --path . --import` (가는 풀잎 BLADE_LIFT·어두운 나무 TREE_LIFT·나무 잎 다시 찍기 LEAF_C는 그림별 처리) | 키트 원본을 고치거나 더할 때 |
 | 얼굴 초상(사람·몬스터 전부) | tools/art/portrait_ink/*.py → assets/portrait/parts.png·parts.json(부품 653개, 96×112도트 기준) | `python3 tools/art/portrait_ink/bake.py` 후 `godot --headless --path . --import`. 확인 `godot --headless --path . -s res://tools/portrait_sheet.gd -- --out=<png> --rows=people,class,species,hair,beard,mood,monster --ids=all`, 장비 `--rows=gear --ids=<갑옷·목걸이>` | 머리·수염·눈·갑옷 무늬·모자·몬스터 머리를 더하거나 고칠 때(docs/tech/doll.md 초상) |
+| 몬스터 외형 모음(콘텐츠 아카이브) | 인형 data/monsters art.doll → 네 자세 그림 | `xvfb-run -a godot --path . --rendering-driver opengl3 res://tools/monster_shots.tscn -- --out=<폴더> [--ids=a,b]` → `python3 -B DuskFall_Content_Archive/_tools/b_monster_art.py <폴더>`. 새 짐승 몸은 scenes/battle/beast_more.gd, 초상은 tools/art/portrait_ink/beasts_more.py |
 | 편지 양피지 | tools/art/letter_paper.py → assets/ui/letter/paper.webp(700×860) | `python3 tools/art/letter_paper.py` 후 `--import` | 편지 배경을 고칠 때(위아래 말린 자리는 letter_view.gd patch_margin과 맞춘다) |
 | 바닥 장식(풀·꽃·돌멩이·잎·폐허 윗돌) | 코드로 그림 → assets/pixel_decor | `python3 tools/make_decor.py` | 바닥 그림 색이 바뀌거나 장식 추가 |
 | 벽 갓돌(윗면 판석·앞 턱 띠, 돌·이끼, 솟은 벽 윗면 어둠) | 코드로 그림 → assets/pixel_decor/wall_cap.png | `python3 tools/make_wall_cap.py` 뒤 `godot --headless --path . --import` | 벽 윗면 색·판석 모양을 바꿀 때 |
