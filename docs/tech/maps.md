@@ -52,3 +52,6 @@
   맵을 고쳐 땅이 없어지면 옛 저장의 일행은 가까운 땅에 선다(save_extras.standable).
 
 - **맵 점검이 여는 문(2026-12-26)**: 깃발·열쇠에 더해 지레 `links`의 `door`가 여는 잠긴 문도 '이야기로 열리는 문'으로 보고 안쪽을 잰다(map_check.gd `_open_story_doors`).
+- 집 층의 옷(2026-12-28): `houses[].style`(cottage·manor·abbey·keep·shed…)과 층의 `surfaces`(벽·바닥 재질)·`style`로 같은 집도 다르게. `roof: none`·`deck: none`이면 지붕·난간 없이(수레·짐칸). 지붕 `cross`는 집 안쪽 칸에만 둔다(밖이면 지붕만 뜬다).
+- 바닥 `cave_roof` = 지하의 빈 곳(검은 굴 지붕). 이 칸에는 자동 장식을 두지 않는다. 지하만 있는 맵은 `art.surround: false`.
+- `art.void {hi, mid, lo, drift, sun}` + 바닥 `void` = 허공. 둘레는 `round_walls`의 타원과 같은 모양의 mask로 자르면 가장자리가 둥글다(memory_arena).

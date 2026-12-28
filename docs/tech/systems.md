@@ -306,3 +306,8 @@
 - **멈춘 줄(2026-12-27, scripts/rules/volleys.gd)**: 맵 `volleys [{id, rect, dir, kind, dice, damage_type, save, dc, surface?, text}]` + 장치 연결 `{"volley": id}`. 쓴 줄은 `world["counters"]["volley_<id>"]`. 그림은 scenes/battle/volley_view.gd, 등 옆에 섰을 때의 줄 표시는 highlights.gd. 등은 줄 밖에 둔다(시험이 본다). 시뮬 `--lamps`.
 - **문을 닫은 날(2026-12-27, scripts/rules/gate_day.gd)**: 대화 효과 `{"type": "gate_day", "gate_day": id}` → `pending_ui.gate_day` → scenes/ui/gate_day_view.gd. 사람·비용·글은 data/content/gate_days.json. 지금 맵 위에서 돌리되 파티·굳은 사람을 감추고 `map_figures.live()`로 움직이는 인형을 세운다. 결과 깃발 `gate_day_done`·`gate_day_tried`·`gd_out_<id>`. 끝나면 `after` 대화가 열린다. 사람·대화는 tools/story/patches/w12_gate_day.py.
 - **팔아 버린 하루(2026-12-27, scripts/rules/lost_day.gd)**: 대화 효과 `lost_day` → `pending_ui.lost_day` → scenes/ui/lost_day_view.gd(검은 화면) → `pass_day`(시간만 감)·`wake`(맵별 자리로 옮김) → on_flags 대화 `sd_wake`. 인물·벽·일지는 tools/story/patches/w13_sold_day.py, 깃발 `sd_*`.
+
+## 지역별 캠프와 들이기·쉬게 하기 (2026-12-28)
+- `Travel.camp_of(맵)` = 맵 데이터 `camp_map`(없으면 camp). 캠프 맵은 `"camp": true`. 쉬는 동료는 `camp_spots`의 제 칸에 선다(travel.enter).
+- scripts/rules/camp_party.gd: 캠프에서 `companion_talk` 대화의 첫 노드에 선택지를 덧붙인다. 빈자리면 들이기, 꽉 찼으면 남을 동료 고르기, 파티 동료면 쉬게 하기. 내가 만든 캐릭터는 고를 수 없다. 대답은 dialogues/camp_party.json의 `join_<이름>`·`rest_<이름>`. 새 동료를 만들면 두 노드를 더한다(시험이 잡는다).
+- 옛 캠프(12×9)에서 저장한 파일은 save_migrate `_old_camp`가 불가로 옮긴다.
