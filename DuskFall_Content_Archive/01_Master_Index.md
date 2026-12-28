@@ -1,6 +1,6 @@
 # 전체 색인
 
-게임 커밋 `08f443f6`의 데이터다.
+게임 커밋 `8155e7a9`의 데이터다.
 
 ## 콘텐츠 수와 상태
 
@@ -12,9 +12,9 @@
 | [퀘스트](05_Quest_Database/README.md) | 69 | 69 | — | — | — | — |
 | [이벤트](06_Event_Database/README.md) | 1456 | 1444 | — | — | 12 | — |
 | [아이템](07_Item_and_Equipment_Database/README.md) | 1045 | 1044 | — | — | 1 | — |
-| [몬스터](08_Combat_and_Character_Database/monsters.md) | 134 | 132 | — | — | 2 | — |
-| [주문](08_Combat_and_Character_Database/README.md) | 309 | 190 | — | — | 119 | — |
-| [클래스 기능](08_Combat_and_Character_Database/README.md) | 375 | 367 | — | 8 | — | — |
+| [몬스터](08_Combat_and_Character_Database/monsters.md) | 139 | 137 | — | — | 2 | — |
+| [주문](08_Combat_and_Character_Database/README.md) | 310 | 191 | — | — | 119 | — |
+| [클래스 기능](08_Combat_and_Character_Database/README.md) | 375 | 375 | — | — | — | — |
 
 대화는 노드 3,154개, 선택지 4,350개다. 고를 말이 둘 이상인 갈림길은 1132곳, 조건이 붙은 선택지는 1045개, 판정이 붙은 선택지는 281개다.
 

@@ -9,6 +9,5 @@
 {"name":"하인 대화 `manor_servant`와 캠프 밤 습격 `camp_night`","note":"바르탄 영지. 문서에 아직이라고 적혀 있고 대화 파일도 없다","source":"docs/story/engine_needs.md:89","status":"미구현"},
 {"name":"배경 음악","note":"자산과 라이선스를 고르기를 기다림. 자리와 이름은 `data/rules/audio.json`","source":"docs/ROADMAP.md:54","status":"미구현"},
 {"name":"장면 일러스트 16장","note":"글과 그림 지시는 `data/content/plates.json`에 있고 그림만 없다","source":"docs/ROADMAP.md:54","status":"미구현"},
-{"name":"새 지역 환경음","note":"여섯 지역","source":"docs/ROADMAP.md:57","status":"미구현"},
-{"name":"클래스 기능 8개","note":"데이터에 이름만 있고 메모에 보류라고 적혀 있다","source":"../08_Combat_and_Character_Database/README.md","status":"미구현"}
+{"name":"새 지역 환경음","note":"여섯 지역","source":"docs/ROADMAP.md:57","status":"미구현"}
 ]

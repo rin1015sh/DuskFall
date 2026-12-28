@@ -1,6 +1,6 @@
 # 몬스터와 적
 
-134종. 배치 수는 엔진이 지은 맵 기준이다. 수치는 보통 난이도 값이고, 난이도가 적 HP와 명중을 바꾼다([규칙과 성장](systems.md)).
+139종. 배치 수는 엔진이 지은 맵 기준이다. 수치는 보통 난이도 값이고, 난이도가 적 HP와 명중을 바꾼다([규칙과 성장](systems.md)).
 
 | 몬스터 | 레벨 | 분류 | HP | AC | 배치 | 상태 |
 |---|---|---|---|---|---|---|
@@ -20,6 +20,8 @@
 | [채권관 벨리크](#belic) | 12 | miniboss | 240 | 18 | 1 | 구현 완료 |
 | [종 울리는 망자](#bell_crier) | 3 | elite | 27 | 12 | 6 | 구현 완료 |
 | [종 지기](#bell_keeper) | 8 | miniboss | 112 | 15 | 1 | 구현 완료 |
+| [어치](#blue_jay) | 1 | zero | 5 | 12 | 0 | 구현 완료 |
+| [매인 망령](#bound_shade) | 6 | zero | 31 | 14 | 0 | 구현 완료 |
 | [거간꾼 트릭](#broker_trick) | 5 | elite | 78 | 16 | 1 | 구현 완료 |
 | [갈색 곰](#brown_bear) | 3 | combatant | 22 | 11 | 0 | 구현 완료 |
 | [버그베어 전사](#bugbear_warrior) | 3 | combatant | 33 | 14 | 2 | 구현 완료 |
@@ -49,9 +51,12 @@
 | [선장 오르마](#echo_captain) | 7 | combatant | 140 | 16 | 1 | 구현 완료 |
 | [되풀이하는 포수](#echo_gunner) | 5 | combatant | 44 | 14 | 3 | 구현 완료 |
 | [되풀이하는 선원](#echo_sailor) | 5 | combatant | 52 | 15 | 3 | 구현 완료 |
+| [묵은 망령](#elder_shade) | 6 | zero | 48 | 12 | 0 | 구현 완료 |
 | [불 정령](#fire_elemental) | 7 | combatant | 93 | 13 | 1 | 구현 완료 |
 | [불의 거인](#fire_giant) | 10 | combatant | 162 | 18 | 2 | 구현 완료 |
+| [여린 망령](#frail_shade) | 6 | zero | 17 | 12 | 0 | 구현 완료 |
 | [서리 거인](#frost_giant) | 9 | combatant | 149 | 15 | 2 | 구현 완료 |
+| [곰팡이 좀비](#fungal_zombie) | 3 | zero | 9 | 8 | 0 | 구현 완료 |
 | [정원 수호자](#garden_keeper) | 8 | combatant | 50 | 14 | 6 | 구현 완료 |
 | [구울](#ghoul) | 3 | combatant | 22 | 12 | 2 | 구현 완료 |
 | [거대 오소리](#giant_badger) | 1 | zero | 13 | 13 | 0 | 구현 완료 |
@@ -399,6 +404,32 @@
 - 행동 방식: `{"style": "melee"}`
 - 원본 메모: 자체 몬스터(황혼낙하 — 올루네 사원 종탑). 종 일곱 가운데 하나를 쳐서 깨운 존재. 바탕 SRD 와이트(CR 3)를 힘 18·HP 112로 키우고 종추(큰망치)와 재충전 종소리(천둥 6d8)를 더함 — 7~8레벨 4인 선택 전투용(사용자 확인 2026-12-24). 햇빛 민감은 와이트 그대로.
 - 나오는 곳: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) ×1
+
+## blue_jay
+
+**어치** (Jay) · 아주 작음 짐승 · 레벨 1 · 도전 지수 0 · 경험치 분류 zero · `data/monsters/blue_jay.json:1` · 구현 완료
+
+- HP 5 · AC 12 · 이동 12칸 · 무게 1kg · 시야 8칸
+- 능력치 근력 2 민첩 15 건강 8 지능 2 지혜 12 매력 7 · 내성 근력 -4 민첩 +2 건강 -1 지능 -4 지혜 +1 매력 -2
+- 행동: **부리 쪼기** — 근접 공격 명중 +4, 사거리 1칸, 1 관통
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 변환술 셰이프 체인저의 새 모습(BG3 수치): HP 5, AC 12, 비행. 적으로는 나오지 않는다.
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `scripts/rules/effects/bird_form.gd`
+
+## bound_shade
+
+**매인 망령** (Bound Shade) · 아주 작음 언데드 · 레벨 6 · 도전 지수 0 · 경험치 분류 zero · `data/monsters/bound_shade.json:1` · 구현 완료
+
+- HP 31 · AC 14 · 이동 0칸 · 무게 1kg · 시야 12칸 · {"darkvision_tiles": 12}
+- 능력치 근력 13 민첩 14 건강 11 지능 10 지혜 10 매력 11 · 내성 근력 +1 민첩 +2 건강 +0 지능 +0 지혜 +0 매력 +0
+- 저항: 산성, 천둥, 화염, 번개
+- 면역: 사령, 냉기, 독
+- 상태 면역: 중독, 넘어짐
+- 행동: **넋 삼키기** — `{"type": "save", "ability": "con", "dc": 11, "range_tiles": 12, "targets": 1, "fail": [{"type": "damage", "dice": "2d6", "damage_type": "necrotic", "heal_summoner": 0.5}]}`
+- 행동: **넋 당기기** — `{"type": "save", "ability": "con", "dc": 11, "range_tiles": 12, "targets": 1, "fail": [{"type": "damage", "dice": "1d6", "damage_type": "necrotic"}, {"type": "push", "tiles": 3, "toward": true}]}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 주술 칼날의 망령(BG3 수치): 움직이지 못하고 12칸 안을 노린다. 피해에 부른 이의 매력, 임시 HP는 부른 이 레벨 절반. BG3의 비마법 물리 저항과 '뒤에 있다' 반응은 뺐다.
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `scripts/rules/summon_life.gd`
 
 ## broker_trick
 
@@ -799,6 +830,21 @@
 - 원본 메모: 자체(별배). 마지막 한 시간을 되풀이하는 아스트란 선원. CR 3, 별빛 칼.
 - 나오는 곳: [별배 무덤](../02_World_and_Maps/starwreck.md) ×3
 
+## elder_shade
+
+**묵은 망령** (Elder Shade) · 아주 작음 언데드 · 레벨 6 · 도전 지수 0 · 경험치 분류 zero · `data/monsters/elder_shade.json:1` · 구현 완료
+
+- HP 48 · AC 12 · 이동 0칸 · 무게 1kg · 시야 12칸 · {"darkvision_tiles": 12}
+- 능력치 근력 16 민첩 14 건강 11 지능 10 지혜 10 매력 11 · 내성 근력 +3 민첩 +2 건강 +0 지능 +0 지혜 +0 매력 +0
+- 저항: 산성, 천둥, 화염, 번개
+- 면역: 사령, 냉기, 독
+- 상태 면역: 중독, 넘어짐
+- 행동: **넋 삼키기** — `{"type": "save", "ability": "con", "dc": 11, "range_tiles": 12, "targets": 1, "fail": [{"type": "damage", "dice": "2d6", "damage_type": "necrotic", "heal_summoner": 0.5}]}`
+- 행동: **넋 붙들기** — `{"type": "save", "ability": "con", "dc": 11, "range_tiles": 12, "targets": 1, "fail": [{"type": "damage", "dice": "1d6", "damage_type": "necrotic"}, {"type": "push", "tiles": 6, "toward": true}]}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 주술 칼날의 망령(BG3 수치): 움직이지 못하고 12칸 안을 노린다. 피해에 부른 이의 매력, 임시 HP는 부른 이 레벨 절반. BG3의 비마법 물리 저항과 '뒤에 있다' 반응은 뺐다.
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `scripts/rules/summon_life.gd`
+
 ## fire_elemental
 
 **불 정령** (Fire Elemental) · 큼 원소 · 레벨 7 · 도전 지수 5 · 경험치 분류 combatant · `data/monsters/fire_elemental.json:1` · 구현 완료
@@ -829,6 +875,20 @@
 - 원본 메모: 망치 던지기: 3칸 밀고 다음 공격 불리. 그림은 임시.
 - 나오는 곳: [기억의 투기장](../02_World_and_Maps/memory_arena.md) ×2
 
+## frail_shade
+
+**여린 망령** (Frail Shade) · 아주 작음 언데드 · 레벨 6 · 도전 지수 0 · 경험치 분류 zero · `data/monsters/frail_shade.json:1` · 구현 완료
+
+- HP 17 · AC 12 · 이동 0칸 · 무게 1kg · 시야 12칸 · {"darkvision_tiles": 12}
+- 능력치 근력 11 민첩 14 건강 11 지능 10 지혜 10 매력 11 · 내성 근력 +0 민첩 +2 건강 +0 지능 +0 지혜 +0 매력 +0
+- 저항: 산성, 천둥, 화염, 번개
+- 면역: 사령, 냉기, 독
+- 상태 면역: 중독, 넘어짐
+- 행동: **넋 당기기** — `{"type": "save", "ability": "con", "dc": 11, "range_tiles": 12, "targets": 1, "fail": [{"type": "damage", "dice": "1d6", "damage_type": "necrotic"}, {"type": "push", "tiles": 3, "toward": true}]}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 주술 칼날의 망령(BG3 수치): 움직이지 못하고 12칸 안을 노린다. 피해에 부른 이의 매력, 임시 HP는 부른 이 레벨 절반. BG3의 비마법 물리 저항과 '뒤에 있다' 반응은 뺐다.
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `scripts/rules/summon_life.gd`
+
 ## frost_giant
 
 **서리 거인** (Frost Giant) · 거대 거인 · 레벨 9 · 도전 지수 8 · 경험치 분류 combatant · `data/monsters/frost_giant.json:1` · 구현 완료
@@ -843,6 +903,20 @@
 - 행동 방식: `{"style": "melee"}`
 - 원본 메모: 대궁 속도 감소·함성(보너스 행동 임시 HP)은 1차 생략. 그림은 임시.
 - 나오는 곳: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) ×2(중립)
+
+## fungal_zombie
+
+**곰팡이 좀비** (Fungal Zombie) · 보통 언데드 · 레벨 3 · 도전 지수 0 · 경험치 분류 zero · `data/monsters/fungal_zombie.json:1` · 구현 완료
+
+- HP 9 · AC 8 · 이동 6칸 · 무게 70kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 16 민첩 6 건강 16 지능 3 지혜 6 매력 5 · 내성 근력 +3 민첩 -2 건강 +3 지능 -4 지혜 -2 매력 -3
+- 면역: 독
+- 상태 면역: 중독
+- 행동: **후려치기** — 근접 공격 명중 +5, 사거리 1칸, 2d6+3 타격 `{"on_hit": [{"type": "apply_condition", "id": "crawling_gnaw", "turns": 10, "exclude": {"creature_type": ["construct", "elemental", "ooze", "plant", "undead"]}}]}`
+- 특성: 언데드의 끈기 — `{"hook": "on_hp_zero", "script": "undead_fortitude"}`
+- 행동 방식: `{"style": "melee", "role": "brute"}`
+- 원본 메모: 포자의 회합이 일으키는 좀비(BG3 수치): HP 9, 후려치기 2d6+3, 맞은 생물에 곰팡이 물림(10턴) — 그대로 죽으면 새끼 좀비.
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `scripts/rules/summon_life.gd`
 
 ## garden_keeper
 
@@ -870,7 +944,7 @@
 - 행동: **할퀴기** — 근접 공격 명중 +4, 사거리 1칸, 1d4+2 참격 `{"on_hit": [{"type": "apply_condition", "id": "paralyzed", "turns": 1, "save": {"ability": "con", "dc": 10}, "exclude": {"creature_type": ["undead"], "species": ["elf"]}}]}`
 - 연속 공격 `{"count": 2, "actions": ["bite"]}`
 - 행동 방식: `{"style": "melee"}`
-- 나오는 곳: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) ×1, [바르탄 영지](../02_World_and_Maps/vartan_march.md) ×1
+- 나오는 곳: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) ×1, [바르탄 영지](../02_World_and_Maps/vartan_march.md) ×1 · 주문·기능·코드가 만듦: `scripts/rules/effects/summon.gd`
 
 ## giant_badger
 
@@ -2162,4 +2236,4 @@
 - 행동: **후려치기** — 근접 공격 명중 +3, 사거리 1칸, 1d8+1 타격
 - 특성: 언데드의 끈기 — `{"hook": "on_hp_zero", "script": "undead_fortitude"}`
 - 행동 방식: `{"style": "melee", "role": "brute"}`
-- 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×4 · 주문·기능·코드가 만듦: `scripts/rules/effects/summon.gd`
+- 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×4 · 주문·기능·코드가 만듦: `scripts/rules/summon_life.gd`, `scripts/rules/effects/summon.gd`

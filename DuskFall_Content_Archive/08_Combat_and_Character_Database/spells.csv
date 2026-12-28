@@ -308,3 +308,4 @@ mind_jolt_strike,정신 충격 일격,Mind-Jolt Strike,4,enchantment,paladin,[],
 exile_strike,추방 일격,Exile Strike,5,abjuration,paladin,[],attack,접촉,,2턴 · 집중,apply: apply_condition id=exile_strike_ready / 스크립트 `scripts/rules/effects/smite_attack.gd`,smite_attack,included,구현 완료,data/content/spells.json:16525
 sundering_wave,분쇄의 파동,Sundering Wave,5,evocation,paladin,[],action,자신,둘레 6칸,즉시,건강 내성 / 실패: 피해 5d6 천둥; 피해 5d6 광휘; apply_condition id=prone / 성공: 피해 5d6 천둥 ×0.5; 피해 5d6 광휘 ×0.5,,included,구현 완료,data/content/spells.json:16575
 twin_gate,쌍둥이 관문,Twin Gate,6,conjuration,sorcerer warlock wizard,[],action,12칸,,10턴 · 집중,스크립트 `scripts/rules/effects/twin_gate.gd`,twin_gate,included,구현 완료,data/content/spells.json:16657
+bird_form,새 모습,Bird Form,4,transmutation,,[],action,자신,,5턴 · 집중,스크립트 `scripts/rules/effects/bird_form.gd`,bird_form,included,구현 완료,data/content/spells.json:16703

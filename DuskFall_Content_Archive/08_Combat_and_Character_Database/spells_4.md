@@ -1,6 +1,6 @@
 # 4레벨 주문
 
-36개. 「사용되지 않음」은 데이터에는 있지만 `game_status`가 included가 아니라 게임에서 고르거나 쓸 수 없는 주문이다(`scripts/rules/spellcasting.gd:452`).
+37개. 「사용되지 않음」은 데이터에는 있지만 `game_status`가 included가 아니라 게임에서 고르거나 쓸 수 없는 주문이다(`scripts/rules/spellcasting.gd:452`).
 
 | 주문 | 학파 | 배우는 곳 | 시전 | 사거리 | 범위 | 지속 | 효과 | 높은 슬롯 | 게임 메모 | 상태 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -40,3 +40,4 @@
 | 돌 빚기 (`stone_shape`)<br>Stone Shape | 변환 | 클레릭, 드루이드, 위저드 | 행동 | 접촉 | — | 즉시 | — | — | 지형 편집 — 1차 제외 | 사용되지 않음 |
 | 휘감는 덩굴 (`strangling_vine`)<br>Strangling Vine | 소환 | 드루이드 | 보너스 행동 | 6칸 | — | 10턴 · 집중 | 민첩 내성 / 스크립트 `scripts/rules/effects/strangling_vine.gd` | — | BG3 수치: 덩굴(집중 10턴) — 6칸 안 적 민첩 내성 실패면 4칸 끌어옴, 다시 쓰기 보너스 행동 | 구현 완료 |
 | 정신 충격 일격 (`mind_jolt_strike`)<br>Mind-Jolt Strike | 환혹 | 팔라딘 | attack | 접촉 | — | 1턴 · 집중 | apply: apply_condition id=mind_jolt_ready / 스크립트 `scripts/rules/effects/smite_attack.gd` | — | BG3 수치: 근접 무기 공격 + 4d6 정신, 지혜 내성 실패면 1턴 공격·판정 불리·반응 불가 | 구현 완료 |
+| 새 모습 (`bird_form`)<br>Bird Form | 변환 | — | 행동 | 자신 | — | 5턴 · 집중 | 스크립트 `scripts/rules/effects/bird_form.gd` | — | 변환술 10레벨 기능이 슬롯 없이 쓴다(BG3): 어치로 변신, 집중 5턴, 비행. 주문 목록에는 없다. | 구현 완료 |

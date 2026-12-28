@@ -23,6 +23,7 @@
 | 자연 회복 (`natural_recovery`) | {"2": 1} | 긴 휴식 | land |
 | 우주의 징조 (`cosmic_omen`) | "proficiency_bonus" | 긴 휴식 | stars |
 | 별자리 지도 (`innate_guiding_bolt`) | "proficiency_bonus" | 긴 휴식 | stars |
+| 곰팡이 감염 (`fungal_infestation`) | {"6": 4} | 긴 휴식 | spores |
 
 ## 기능
 
@@ -63,7 +64,7 @@
 |---|---|---|---|---|---|
 | 2 | 포자 후광 (`halo_of_spores`) | — | BG3: 반응 — 4칸 안 적이 공격하면 건강 내성 실패 시 사령 1d4(6레벨 1d6, 10레벨 1d8), 공생체면 두 배. | 행동 | 구현 완료 |
 | 2 | 공생체 (`symbiotic_entity`) | — | BG3: 행동 + 야생 형상 1회, 임시 HP 레벨 × 4(긴 휴식까지, 임시 HP가 다 하면 끝), 무기·맨손 명중 사령 1d6, 포자 후광 두 배. | 스크립트 `symbiotic_entity`, 행동 | 구현 완료 |
-| 6 | 곰팡이 감염 (`fungal_infestation`) | — | BG3: 반응으로 시체를 곰팡이 좀비로 — 시체·소환 장치가 생기면 넣는다. | — | 미구현 |
+| 6 | 곰팡이 감염 (`fungal_infestation`) | — | BG3: 반응 + 전용 충전(긴 휴식에 4회), 2칸 안에서 적 짐승·인간형이 죽으면 곰팡이 좀비로 일으킨다(긴 휴식까지, 내 편). 좀비가 문 자국(곰팡이 물림)을 단 채 죽은 적은 새끼 좀비가 된다(HP 10, 열 턴). | 행동 | 구현 완료 |
 | 10 | 분산 포자 (`spreading_spores`) | — | BG3: 보너스 행동, 공생체 중 6칸 안 칸 둘레 적 건강 내성 실패 사령 2d8(남는 구름은 단순화). | 스크립트 `spreading_spores`, 행동 | 구현 완료 |
 
 ## 하위 클래스: 별의 회합 (stars)

@@ -15,4 +15,3 @@
 | 배경 음악 | 자산과 라이선스를 고르기를 기다림. 자리와 이름은 `data/rules/audio.json` | `docs/ROADMAP.md:54` |
 | 장면 일러스트 16장 | 글과 그림 지시는 `data/content/plates.json`에 있고 그림만 없다 | `docs/ROADMAP.md:54` |
 | 새 지역 환경음 | 여섯 지역 | `docs/ROADMAP.md:57` |
-| 클래스 기능 8개 | 데이터에 이름만 있고 메모에 보류라고 적혀 있다 | [../08_Combat_and_Character_Database/README.md](../08_Combat_and_Character_Database/README.md) |

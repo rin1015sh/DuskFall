@@ -1,6 +1,6 @@
 # 아이템과 장비 데이터베이스
 
-총 1045종(아이템 997, 기본 무기 35, 기본 갑옷 13). 엔진이 몬스터마다 만들어 내는 시체 물건(`corpse_*`) 140종은 콘텐츠가 아니라 자동 생성물이라 목록에서 뺐다.
+총 1045종(아이템 997, 기본 무기 35, 기본 갑옷 13). 엔진이 몬스터마다 만들어 내는 시체 물건(`corpse_*`) 145종은 콘텐츠가 아니라 자동 생성물이라 목록에서 뺐다.
 
 파일: [items.json](items.json) · [items.csv](items.csv) · [item_sources.csv](item_sources.csv) · [shops.md](shops.md) · [alchemy.md](alchemy.md) · [loot_rules.md](loot_rules.md)
 
