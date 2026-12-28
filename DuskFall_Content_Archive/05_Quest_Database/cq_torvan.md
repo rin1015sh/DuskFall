@@ -176,8 +176,8 @@ flowchart TD
 
 조건: (깃발 `dead_bors` 그리고 아님 깃발 `torvan_captain_killed`)
 
-- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [보르스 데일](../03_NPC_Database/bors.md)(`bors`) (조건 `act1_refugees_saved` 그리고 `torvan_captain_spared`; `bors` 죽음) → [`dead_bors`](../10_World_State_and_Flags/flags_def.md#dead_bors) · `data/maps/amber_fields.json:850`
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [보르스 데일](../03_NPC_Database/bors.md)(`bors`) (조건 꺼짐(`torvan_captain_killed`); `bors` 죽음) → [`dead_bors`](../10_World_State_and_Flags/flags_def.md#dead_bors) · `data/maps/vartan_march.json:110`
+- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [보르스 데일](../03_NPC_Database/bors.md)(`bors`) (조건 `act1_refugees_saved` 그리고 `torvan_captain_spared`; `bors` 죽음) → [`dead_bors`](../10_World_State_and_Flags/flags_def.md#dead_bors) · `data/maps/amber_fields.json:874`
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [보르스 데일](../03_NPC_Database/bors.md)(`bors`) (조건 꺼짐(`torvan_captain_killed`); `bors` 죽음) → [`dead_bors`](../10_World_State_and_Flags/flags_def.md#dead_bors) · `data/maps/vartan_march.json:136`
 - `torvan_captain_killed`이(가) 꺼져 있어야 한다
 
 ### spared

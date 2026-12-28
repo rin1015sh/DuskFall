@@ -17,7 +17,7 @@
 | 방법 | 조건 | 원본 |
 |---|---|---|
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등불 간수](../03_NPC_Database/lightless_gaol__yard_a.md)에게 말 걸기(칸 24,33) | 꺼짐(`lg_gate_up`) | `data/maps/lightless_gaol.json:242` |
-| [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등불 간수](../03_NPC_Database/lightless_gaol__yard_a.md)에게 말 걸기(칸 44,36) | 꺼짐(`lg_gate_up`) | `data/maps/lightless_gaol.json:254` |
+| [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등불 간수](../03_NPC_Database/lightless_gaol__yard_a.md)에게 말 걸기(칸 43,36) | 꺼짐(`lg_gate_up`) | `data/maps/lightless_gaol.json:254` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [사슬잡이 간수](../03_NPC_Database/lightless_gaol__yard_c.md)에게 말 걸기(칸 35,29) | 꺼짐(`lg_gate_up`) | `data/maps/lightless_gaol.json:266` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등불 간수](../03_NPC_Database/lightless_gaol__block_a.md)에게 말 걸기(칸 21,11) | 꺼짐(`lg_riot`) 그리고 꺼짐(`lg_gate_up`) | `data/maps/lightless_gaol.json:277` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등불 간수](../03_NPC_Database/lightless_gaol__block_a.md)에게 말 걸기(칸 44,12) | 꺼짐(`lg_riot`) 그리고 꺼짐(`lg_gate_up`) | `data/maps/lightless_gaol.json:289` |

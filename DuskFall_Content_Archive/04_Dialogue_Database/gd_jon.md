@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [대장장이 욘](../03_NPC_Database/amber_fields__gd_jon.md)에게 말 걸기(칸 149,130) | `gd_out_jon` | `data/maps/amber_fields.json:1455` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [대장장이 욘](../03_NPC_Database/amber_fields__gd_jon.md)에게 말 걸기(칸 149,130) | `gd_out_jon` | `data/maps/amber_fields.json:1479` |
 
 ## 시작 노드
 

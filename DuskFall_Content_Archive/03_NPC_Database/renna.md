@@ -24,8 +24,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 66,80 | `renna_asks` | 중립 | `db_oda_covered` 그리고 꺼짐(`renna_answered`) 그리고 꺼짐(`dead_renna`) | [calledan_renna](../04_Dialogue_Database/calledan_renna.md) | `data/maps/calledan.json:592` |
-| [종골](../02_World_and_Maps/drowned_bells.md) | 말뚝마을 | 48,18 | `renna` | 중립 | 꺼짐(`db_bell_sold`) | [db_renna](../04_Dialogue_Database/db_renna.md) | `data/maps/drowned_bells.json:53` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 66,80 | `renna_asks` | 중립 | `db_oda_covered` 그리고 꺼짐(`renna_answered`) 그리고 꺼짐(`dead_renna`) | [calledan_renna](../04_Dialogue_Database/calledan_renna.md) | `data/maps/calledan.json:612` |
+| [종골](../02_World_and_Maps/drowned_bells.md) | 말뚝마을 | 48,18 | `renna` | 중립 | 꺼짐(`db_bell_sold`) | [db_renna](../04_Dialogue_Database/db_renna.md) | `data/maps/drowned_bells.json:62` |
 
 겉모습: 인형 설정 `{"accent": "#b8864a", "hair": "#8a8074", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "skin": "#b88860", "tunic": "#7a4a4a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 
@@ -33,7 +33,7 @@
 
 | 깃발 | 바뀌는 콘텐츠 |
 |---|---|
-| [`dead_renna`](../10_World_State_and_Flags/flags_def.md#dead_renna) | 대화 [db_pim/greet](../04_Dialogue_Database/db_pim.md#node-greet) 선택지 2 — 선택지 조건<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [베 짜는 레나](../03_NPC_Database/renna.md)(`renna_asks`) — 인물·적 등장 조건(꺼져 있어야 함)<br>이름의 책 `renna` — 이름의 책에 적힘 |
+| [`dead_renna`](../10_World_State_and_Flags/flags_def.md#dead_renna) | 대화 [db_pim/greet](../04_Dialogue_Database/db_pim.md#node-greet) 선택지 2 — 선택지 조건<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [베 짜는 레나](../03_NPC_Database/renna.md)(`renna_asks`) — 인물·적 등장 조건(꺼져 있어야 함)<br>에필로그 `byroads/renna_voice` — 에필로그 장면(꺼져 있어야 함)<br>이름의 책 `renna` — 이름의 책에 적힘 |
 | [`spared_renna`](../10_World_State_and_Flags/flags_stuv.md#spared_renna) | 이름의 책 `renna` — 이름의 책에 적힘(꺼져 있어야 함) |
 
 **관계·상태 변화**

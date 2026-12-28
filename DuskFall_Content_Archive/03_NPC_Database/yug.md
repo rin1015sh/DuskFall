@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [별배 무덤](../02_World_and_Maps/starwreck.md) | 벼랑 야영지 | 35,39 | `yug` | 중립 | 꺼짐(`dead_yug`) | [sw_yug](../04_Dialogue_Database/sw_yug.md) | `data/maps/starwreck.json:27` |
+| [별배 무덤](../02_World_and_Maps/starwreck.md) | 벼랑 야영지 | 35,39 | `yug` | 중립 | 꺼짐(`dead_yug`) | [sw_yug](../04_Dialogue_Database/sw_yug.md) | `data/maps/starwreck.json:36` |
 
 겉모습: 인형 설정 `{"accent": "#8a4a3a", "accent2": "#4a3a2a", "beard": "beard_full", "body_type": "body_m", "hair": "#c8c4bc", "hair_style": "hair_short_curly", "outfit_parts": ["scarf", "satchel", "belt"], "skin": "#c89878", "tunic": "#6a5a48", "weapon": "quarterstaff"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [피난민](../03_NPC_Database/amber_fields__mill_refugee_1.md)에게 말 걸기(칸 12,110) | `act1_refugees_saved` | `data/maps/amber_fields.json:872` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [피난민](../03_NPC_Database/amber_fields__mill_refugee_1.md)에게 말 걸기(칸 12,110) | `act1_refugees_saved` | `data/maps/amber_fields.json:896` |
 
 ## 시작 노드
 

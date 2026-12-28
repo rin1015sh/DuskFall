@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [트릭의 칼잡이](../03_NPC_Database/lent_market__trick_knife_0.md)에게 말 걸기(칸 51,60) | 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`) | `data/maps/lent_market.json:294` |
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [트릭의 칼잡이](../03_NPC_Database/lent_market__trick_knife_0.md)에게 말 걸기(칸 48,62) | 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`) | `data/maps/lent_market.json:305` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [트릭의 칼잡이](../03_NPC_Database/lent_market__trick_knife_0.md)에게 말 걸기(칸 51,60) | 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`) | `data/maps/lent_market.json:303` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [트릭의 칼잡이](../03_NPC_Database/lent_market__trick_knife_0.md)에게 말 걸기(칸 48,62) | 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`) | `data/maps/lent_market.json:314` |
 
 ## 시작 노드
 

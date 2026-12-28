@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 40,41 | `stall_guild` | 중립 | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) 그리고 꺼짐(`lm_uprising`) | [lm_stall](../04_Dialogue_Database/lm_stall.md) | `data/maps/lent_market.json:402` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 40,41 | `stall_guild` | 중립 | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) 그리고 꺼짐(`lm_uprising`) | [lm_stall](../04_Dialogue_Database/lm_stall.md) | `data/maps/lent_market.json:411` |
 
 겉모습: 인형 설정 `{"accent": "#c8a040", "hair": "#3a2a1e", "outfit_parts": ["stole"], "skin": "#d0a888", "tunic": "#4a4a6a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [페란](../03_NPC_Database/feran.md)에게 말 걸기(칸 129,63) | 조건 없음(항상) | `data/maps/amber_fields.json:1237` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [페란](../03_NPC_Database/feran.md)에게 말 걸기(칸 129,63) | 조건 없음(항상) | `data/maps/amber_fields.json:1261` |
 | 구역 진입: [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 「feran」(`feran`) · 필요한 인물 `feran` | [동행: orso] | `data/dialogues/orso_toll.json:5` |
 
 ## 시작 노드

@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [저울지기 벨로](../03_NPC_Database/vello.md)에게 말 걸기(칸 61,35) | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) | `data/maps/lent_market.json:216` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [저울지기 벨로](../03_NPC_Database/vello.md)에게 말 걸기(칸 61,35) | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) | `data/maps/lent_market.json:225` |
 
 ## 시작 노드
 

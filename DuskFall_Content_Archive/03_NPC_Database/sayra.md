@@ -38,7 +38,7 @@
 | [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md) | — | 36,20 | `sayra` | 동료 | `act1_refugees_saved` 그리고 `ashcloak_truce` | [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) | `data/maps/camp_march.json:335` |
 | [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md) | — | 36,20 | `sayra` | 동료 | `act1_refugees_saved` 그리고 `ashcloak_truce` | [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) | `data/maps/camp_marsh.json:310` |
 | [눈막이 캠프](../02_World_and_Maps/camp_snow.md) | — | 36,20 | `sayra` | 동료 | `act1_refugees_saved` 그리고 `ashcloak_truce` | [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) | `data/maps/camp_snow.json:316` |
-| [언덕길](../02_World_and_Maps/ember_road.md) | 바위 협로 | 40,29 | `sayra` | 적 | 항상 | [ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md) | `data/maps/ember_road.json:562` |
+| [언덕길](../02_World_and_Maps/ember_road.md) | 바위 협로 | 40,29 | `sayra` | 적 | 항상 | [ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md) | `data/maps/ember_road.json:571` |
 | [해시계탑](../02_World_and_Maps/gnomon.md) | (이름 없는 구역 `gnomon_top`) > 꼭대기 — 해시계 바늘 끝 | 185,43 | `sayra_foe` | 적 | `sayra_fought_last` | — | `data/maps/gnomon.json:1257` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_archer.webp`, `res://assets/actors/monsters/raider_archer.webp`
@@ -335,13 +335,14 @@
 | `banter_feathers` | 항상 | 레오닉 바르탄: 활을 가르쳐 주실 수 있습니까?<br>사이라 벨: 왜. 그림자가 있잖아.<br>레오닉 바르탄: 제 손으로 하는 걸 하나쯤 갖고 싶어서요.<br>사이라 벨: …모자부터 벗어. 시위에 걸려. |
 | `banter_sleeve` | 항상 | 사이라 벨: 내 장갑 훔쳤지.<br>티스 마르로우: 돌려놨잖아요.<br>사이라 벨: 왜 돌려놨어.<br>티스 마르로우: 안에 해가 있던데요. 난 해는 안 팔아요. |
 | `banter_bow_wax` | 항상 | 브루나 오스케: 활은 왜 자꾸 닦아요?<br>사이라 벨: 너는 종을 왜 닦아.<br>브루나 오스케: …칠 일이 없으니까.<br>사이라 벨: 나는 쏠 일이 없었으면 해서. |
+| `banter_trick_vials` | `lm_heist_gift` | 티스 마르로우: 트릭이 준 병, 마개에 이빨 자국 있는 거 봤어?<br>사이라 벨: 급할 때 입으로 땄겠지.<br>티스 마르로우: 아껴 둔 걸 준 거야. 우리한테. |
 
 ## 전투 중의 말
 
 | 언제 | 원문 | 원본 |
 |---|---|---|
 | HP 50% — 「사이라 — 안개로 숨는다」 | 가까이 오지 마. 활이 먼저 울어. | `data/monsters/sayra_foe.json:1` |
-| HP 50% 이하에서 물러날 때(언덕길) | …그만. 그만해! | `data/maps/ember_road.json:562` |
+| HP 50% 이하에서 물러날 때(언덕길) | …그만. 그만해! | `data/maps/ember_road.json:571` |
 | 마지막 전투의 약속 발동(상대 vesperon) | 안 놔. 이번엔. | `data/content/vows.json:89` |
 
 ## 결말 뒤 이야기

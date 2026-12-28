@@ -16,12 +16,12 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) 그 자리의 사람에게 말 걸기(칸 68,63) | `march_lamp_1` | `data/maps/calledan.json:620` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) 그 자리의 사람에게 말 걸기(칸 71,62) | `march_lamp_2` | `data/maps/calledan.json:621` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) 그 자리의 사람에게 말 걸기(칸 80,62) | `march_lamp_3` | `data/maps/calledan.json:622` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) 그 자리의 사람에게 말 걸기(칸 83,63) | `march_lamp_4` | `data/maps/calledan.json:623` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) 그 자리의 사람에게 말 걸기(칸 70,65) | `march_lamp_5` | `data/maps/calledan.json:624` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) 그 자리의 사람에게 말 걸기(칸 81,65) | `march_lamp_6` | `data/maps/calledan.json:625` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) 그 자리의 사람에게 말 걸기(칸 68,63) | `march_lamp_1` | `data/maps/calledan.json:640` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) 그 자리의 사람에게 말 걸기(칸 71,62) | `march_lamp_2` | `data/maps/calledan.json:641` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) 그 자리의 사람에게 말 걸기(칸 80,62) | `march_lamp_3` | `data/maps/calledan.json:642` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) 그 자리의 사람에게 말 걸기(칸 83,63) | `march_lamp_4` | `data/maps/calledan.json:643` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) 그 자리의 사람에게 말 걸기(칸 70,65) | `march_lamp_5` | `data/maps/calledan.json:644` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) 그 자리의 사람에게 말 걸기(칸 81,65) | `march_lamp_6` | `data/maps/calledan.json:645` |
 
 ## 시작 노드
 

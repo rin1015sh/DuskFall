@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 출장 수도원 예배당 > 출장 수도원 | 16,40 | `house_monk_0` | 중립 | `act1_refugees_given` | [st_fields_monk_a](../04_Dialogue_Database/st_fields_monk_a.md) | `data/maps/amber_fields.json:905` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 출장 수도원 예배당 > 출장 수도원 | 16,40 | `house_monk_0` | 중립 | `act1_refugees_given` | [st_fields_monk_a](../04_Dialogue_Database/st_fields_monk_a.md) | `data/maps/amber_fields.json:929` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/coffin_bearer.webp`
 

@@ -16,9 +16,9 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [황혼 물든 마법사](../03_NPC_Database/calledan__calm_mage_0.md)에게 말 걸기(칸 107,30) | `observatory_calmed` | `data/maps/calledan.json:252` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [황혼 물든 마법사](../03_NPC_Database/calledan__calm_mage_0.md)에게 말 걸기(칸 117,31) | `observatory_calmed` | `data/maps/calledan.json:263` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [황혼 물든 마법사](../03_NPC_Database/calledan__calm_mage_0.md)에게 말 걸기(칸 110,38) | `observatory_calmed` | `data/maps/calledan.json:274` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [황혼 물든 마법사](../03_NPC_Database/calledan__calm_mage_0.md)에게 말 걸기(칸 107,30) | `observatory_calmed` | `data/maps/calledan.json:272` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [황혼 물든 마법사](../03_NPC_Database/calledan__calm_mage_0.md)에게 말 걸기(칸 117,31) | `observatory_calmed` | `data/maps/calledan.json:283` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [황혼 물든 마법사](../03_NPC_Database/calledan__calm_mage_0.md)에게 말 걸기(칸 110,38) | `observatory_calmed` | `data/maps/calledan.json:294` |
 
 ## 시작 노드
 

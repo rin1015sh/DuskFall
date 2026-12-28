@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) | 마흔한 켤레의 천막 | 17,46 | `mup` | 중립 | 꺼짐(`dead_ff_mup`) | [ff_mup](../04_Dialogue_Database/ff_mup.md) | `data/maps/frozen_ford.json:160` |
+| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) | 마흔한 켤레의 천막 | 17,46 | `mup` | 중립 | 꺼짐(`dead_ff_mup`) | [ff_mup](../04_Dialogue_Database/ff_mup.md) | `data/maps/frozen_ford.json:166` |
 
 겉모습: 인형 설정 `{"anatomy": {"feet": "bare", "hands": "claw", "skull": "goblin", "stance": {"arms": 8.0, "crouch": 16.0, "neck": 12.0, "splay": 8.0}, "weight": "light"}, "body_mul": {"head_r": 1.34}, "extras": ["ears_big"], "eye_color": "#d8b030", "hair": "#00000000", "hunch": 22.0, "skin": "#8a9450", "template": "small", "tunic": "#6a4a5a", "weapon": ""}` · 그림 `res://assets/actors/monsters/goblin.webp`
 

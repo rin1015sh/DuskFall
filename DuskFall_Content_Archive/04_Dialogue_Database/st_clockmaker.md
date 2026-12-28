@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [늙은 시계공 하르](../03_NPC_Database/lent_market__lm_clockmaker.md)에게 말 걸기(칸 14,45) | 조건 없음(항상) | `data/maps/lent_market.json:2015` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [늙은 시계공 하르](../03_NPC_Database/lent_market__lm_clockmaker.md)에게 말 걸기(칸 14,45) | 조건 없음(항상) | `data/maps/lent_market.json:2032` |
 
 ## 시작 노드
 

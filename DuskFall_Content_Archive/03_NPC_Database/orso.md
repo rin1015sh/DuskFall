@@ -38,7 +38,7 @@
 | [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md) | — | 17,26 | `orso` | 동료 | `orso_freed` | [recruit_orso_camp](../04_Dialogue_Database/recruit_orso_camp.md) | `data/maps/camp_march.json:337` |
 | [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md) | — | 17,26 | `orso` | 동료 | `orso_freed` | [recruit_orso_camp](../04_Dialogue_Database/recruit_orso_camp.md) | `data/maps/camp_marsh.json:312` |
 | [눈막이 캠프](../02_World_and_Maps/camp_snow.md) | — | 17,26 | `orso` | 동료 | `orso_freed` | [recruit_orso_camp](../04_Dialogue_Database/recruit_orso_camp.md) | `data/maps/camp_snow.json:318` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 바르탄 장원 본채 > 바르탄 장원 | 60,23 | `orso` | 동료 | `act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) 그리고 꺼짐(`orso_came`) | [recruit_orso](../04_Dialogue_Database/recruit_orso.md) | `data/maps/vartan_march.json:186` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 바르탄 장원 본채 > 바르탄 장원 | 60,23 | `orso` | 동료 | `act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) 그리고 꺼짐(`orso_came`) | [recruit_orso](../04_Dialogue_Database/recruit_orso.md) | `data/maps/vartan_march.json:212` |
 
 겉모습: 몬스터·클래스 기본 인형
 

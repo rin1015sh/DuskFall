@@ -136,5 +136,5 @@ flowchart TD
 
 | 켜지는 깃발·태그 | 그 뒤 영향받는 콘텐츠 |
 |---|---|
-| [`den_wolves_spared`](../10_World_State_and_Flags/flags_def.md#den_wolves_spared) | ⚠ 쓰는 곳 없음 |
+| [`den_wolves_spared`](../10_World_State_and_Flags/flags_def.md#den_wolves_spared) | 동료끼리의 말 `banter_den_wolves` — 동료끼리의 말 |
 | [`den_pup_promise`](../10_World_State_and_Flags/flags_def.md#den_pup_promise) | 에필로그 `regions/den_pup` — 에필로그 장면 |

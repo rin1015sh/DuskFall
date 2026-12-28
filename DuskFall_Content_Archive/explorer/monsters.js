@@ -1,5 +1,5 @@
 'use strict';
-// 몬스터: 외형 그림(explorer/monsters/<id>.webp — 한 줄에 네 자세)과 능력치를 읽기 좋은 말로
+// 몬스터: 외형 그림(explorer/monsters.webp 한 장 — 몬스터마다 네 자세가 나란히)과 능력치를 읽기 좋은 말로
 const POSE = ['앞', '옆', '뒤', '공격'];
 const TYPE = { humanoid: '인간형', undead: '언데드', ooze: '점액', beast: '짐승', fey: '요정', plant: '식물', dragon: '용', construct: '구조체', monstrosity: '괴수', giant: '거인', fiend: '마족', elemental: '원소', celestial: '천상', aberration: '이형' };
 const SIZE = { tiny: '아주 작음', small: '작음', medium: '중간', large: '큼(2×2칸)', huge: '거대(3×3칸)', gargantuan: '초대형' };
@@ -11,12 +11,14 @@ const condKo = c => (MANIFEST.cond || {})[c] || c;
 const list2 = (a, m) => arr(a).map(v => esc(typeof v === 'string' ? m[v] || v : m[v.type] ? m[v.type] + (v.note ? ` (${v.note})` : '') : JSON.stringify(v))).join(', ');
 const sign = n => (n >= 0 ? '+' : '−') + Math.abs(n);
 
-function monPic(id, pose, k, cls = '') { // 네 자세 가운데 한 칸
-  const a = (MANIFEST.mon_art || {})[id]; if (!a) return '';
-  const [w, h] = a;
-  return `<span class="mfr ${cls}" style="width:${w * k}px;height:${h * k}px"><img src="monsters/${encodeURIComponent(id)}.webp" alt="" loading="lazy" decoding="async" style="width:${w * 4 * k}px;height:${h * k}px;margin-left:${-w * pose * k}px"></span>`;
+function monCut(a, x, y, w, h, k, cls) { // 그림판에서 네모 하나를 k배로
+  const [W, H] = MANIFEST.mon_art.size;
+  return `<span class="mfr ${cls}" style="width:${w * k}px;height:${h * k}px;background-size:${W * k}px ${H * k}px;background-position:${-(a[0] + x) * k}px ${-(a[1] + y) * k}px"></span>`;
 }
-function monThumb(id) { return monPic(id, 0, 1, 'thumb'); }
+const monAt = id => (MANIFEST.mon_art && MANIFEST.mon_art.at[id]) || null;
+function monPic(id, pose, k) { const a = monAt(id); return a ? monCut(a, a[2] * pose, 0, a[2], a[3], k, '') : ''; } // 네 자세 가운데 한 칸
+function monFront(id, k, cls = '') { const a = monAt(id); return a ? monCut(a, a[4], a[5], a[6] - a[4], a[7] - a[5], k, cls) : ''; } // 앞모습만, 빈 둘레를 잘라서
+function monThumb(id) { return monFront(id, 1, 'thumb'); }
 
 function fxKo(e) {
   const t = e.turns ? ` ${e.turns}턴` : '';
@@ -44,7 +46,7 @@ function actKo(a) {
 }
 
 function vMon(x, el) {
-  const d = x.data, [w] = (MANIFEST.mon_art || {})[x.id] || [40], k = Math.max(2, Math.min(4, Math.floor(200 / w)));
+  const d = x.data, w = (monAt(x.id) || [0, 0, 40])[2], k = innerWidth < 800 ? 2 : Math.max(2, Math.min(4, Math.floor(200 / w)));
   const by = new Map(); arr(x.placed).forEach(p => by.set(p.map, (by.get(p.map) || 0) + 1));
   const sp = d.spellcasting, spells = sp ? uniq([...arr(sp.spells), ...arr(sp.at_will), ...arr(sp.list)].map(s => typeof s === 'string' ? s : s.id || s.spell)) : [];
   const multi = d.multiattack;
@@ -62,5 +64,5 @@ function vMon(x, el) {
 function monGallery(L) { // 갈래마다 묶은 외형 모음
   const g = new Map(); L.forEach(x => { const t = TYPE[x.creature_type] || x.creature_type; g.has(t) ? g.get(t).push(x) : g.set(t, [x]); });
   return `<h1>몬스터 ${L.length}</h1><p>게임에 나오는 모습 그대로입니다. 하나를 누르면 네 방향 자세와 능력치, 나오는 맵이 보입니다.</p>` +
-    [...g].sort((a, b) => b[1].length - a[1].length).map(([t, M]) => `<h2>${esc(t)} ${M.length}</h2><div class="mgal">${M.sort((a, b) => a.level - b.level || ko(a.name).localeCompare(ko(b.name), 'ko')).map(x => `<a href="${href('mon', x.id)}">${monPic(x.id, 0, 2)}<b>${esc(ko(x.name))}</b><small>레벨 ${x.level}</small></a>`).join('')}</div>`).join('');
+    [...g].sort((a, b) => b[1].length - a[1].length).map(([t, M]) => `<h2>${esc(t)} ${M.length}</h2><div class="mgal">${M.sort((a, b) => a.level - b.level || ko(a.name).localeCompare(ko(b.name), 'ko')).map(x => `<a href="${href('mon', x.id)}">${monFront(x.id, 2)}<b>${esc(ko(x.name))}</b><small>레벨 ${x.level}</small></a>`).join('')}</div>`).join('');
 }

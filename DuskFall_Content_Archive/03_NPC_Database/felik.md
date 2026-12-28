@@ -27,7 +27,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | — | 56,101 | `felik` | 중립 | 꺼짐(`bt_done`) | [sq_felik](../04_Dialogue_Database/sq_felik.md) | `data/maps/ashbrook_vale.json:572` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | — | 56,101 | `felik` | 중립 | 꺼짐(`bt_done`) | [sq_felik](../04_Dialogue_Database/sq_felik.md) | `data/maps/ashbrook_vale.json:586` |
 
 겉모습: 인형 설정 `{"hair": "#6a5a48", "skin": "#c89a78", "tunic": "#7a6238", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

@@ -101,7 +101,7 @@ flowchart TD
 
 조건: 구역 정리 `debt_ambush`
 
-- [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 debt_ambush (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:debt_ambush` · `data/maps/amber_fields.json:1899`
+- [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 debt_ambush (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:debt_ambush` · `data/maps/amber_fields.json:1930`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 구역 정리 경험치
 
 ## 닫히는 조건

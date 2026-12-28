@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [원장 세레이](../03_NPC_Database/serei.md)에게 말 걸기(칸 113,66) | 꺼짐(`serei_went_down`) 그리고 꺼짐(`dead_serei`) | `data/maps/house_of_evening.json:17` |
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [원장 세레이](../03_NPC_Database/serei.md)에게 말 걸기(칸 82,34) | `serei_went_down` 그리고 꺼짐(`dead_serei`) | `data/maps/house_of_evening.json:28` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [원장 세레이](../03_NPC_Database/serei.md)에게 말 걸기(칸 113,66) | 꺼짐(`serei_went_down`) 그리고 꺼짐(`dead_serei`) | `data/maps/house_of_evening.json:23` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [원장 세레이](../03_NPC_Database/serei.md)에게 말 걸기(칸 82,34) | `serei_went_down` 그리고 꺼짐(`dead_serei`) | `data/maps/house_of_evening.json:34` |
 
 ## 시작 노드
 

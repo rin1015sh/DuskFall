@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) 그 자리의 사람에게 말 걸기(칸 39,17) | `ff_thaw` | `data/maps/frozen_ford.json:258` |
+| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) 그 자리의 사람에게 말 걸기(칸 39,17) | `ff_thaw` | `data/maps/frozen_ford.json:264` |
 
 ## 시작 노드
 

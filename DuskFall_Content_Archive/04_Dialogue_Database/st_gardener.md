@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [정원지기 수사](../03_NPC_Database/house_of_evening__gardener.md)에게 말 걸기(칸 50,70) | 조건 없음(항상) | `data/maps/house_of_evening.json:147` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [정원지기 수사](../03_NPC_Database/house_of_evening__gardener.md)에게 말 걸기(칸 50,70) | 조건 없음(항상) | `data/maps/house_of_evening.json:153` |
 
 ## 시작 노드
 

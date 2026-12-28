@@ -16,15 +16,15 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 파수 수사](../03_NPC_Database/noonhold__gate_warden_0.md)에게 말 걸기(칸 35,50) | 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) | `data/maps/noonhold.json:39` |
-| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 파수 수사](../03_NPC_Database/noonhold__gate_warden_0.md)에게 말 걸기(칸 41,50) | 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) | `data/maps/noonhold.json:40` |
-| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 파수 수사](../03_NPC_Database/noonhold__gate_warden_0.md)에게 말 걸기(칸 36,48) | 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) | `data/maps/noonhold.json:41` |
-| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 수사](../03_NPC_Database/noonhold__gate_warden_3.md)에게 말 걸기(칸 42,47) | 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) | `data/maps/noonhold.json:42` |
-| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 수사](../03_NPC_Database/noonhold__nave_monk_0.md)에게 말 걸기(칸 35,17) | 꺼짐(`nh_mirror_broken`) | `data/maps/noonhold.json:43` |
-| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 수사](../03_NPC_Database/noonhold__nave_monk_0.md)에게 말 걸기(칸 47,19) | 꺼짐(`nh_mirror_broken`) | `data/maps/noonhold.json:44` |
-| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [숙사 지기 수사](../03_NPC_Database/noonhold__dorm_monk.md)에게 말 걸기(칸 172,7) | 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`nh_monks_told`) | `data/maps/noonhold.json:45` |
-| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [저녁을 보는 수사](../03_NPC_Database/noonhold__dusk_monk_0.md)에게 말 걸기(칸 41,43) | (`nh_mirrors_dark` 또는 `nh_mirror_broken`) | `data/maps/noonhold.json:50` |
-| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [저녁을 보는 수사](../03_NPC_Database/noonhold__dusk_monk_0.md)에게 말 걸기(칸 37,41) | (`nh_mirrors_dark` 또는 `nh_mirror_broken`) | `data/maps/noonhold.json:51` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 파수 수사](../03_NPC_Database/noonhold__gate_warden_0.md)에게 말 걸기(칸 35,50) | 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) | `data/maps/noonhold.json:48` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 파수 수사](../03_NPC_Database/noonhold__gate_warden_0.md)에게 말 걸기(칸 41,50) | 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) | `data/maps/noonhold.json:49` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 파수 수사](../03_NPC_Database/noonhold__gate_warden_0.md)에게 말 걸기(칸 36,48) | 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) | `data/maps/noonhold.json:50` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 수사](../03_NPC_Database/noonhold__gate_warden_3.md)에게 말 걸기(칸 42,47) | 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) | `data/maps/noonhold.json:51` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 수사](../03_NPC_Database/noonhold__nave_monk_0.md)에게 말 걸기(칸 35,17) | 꺼짐(`nh_mirror_broken`) | `data/maps/noonhold.json:52` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 수사](../03_NPC_Database/noonhold__nave_monk_0.md)에게 말 걸기(칸 47,19) | 꺼짐(`nh_mirror_broken`) | `data/maps/noonhold.json:53` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [숙사 지기 수사](../03_NPC_Database/noonhold__dorm_monk.md)에게 말 걸기(칸 172,7) | 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`nh_monks_told`) | `data/maps/noonhold.json:54` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [저녁을 보는 수사](../03_NPC_Database/noonhold__dusk_monk_0.md)에게 말 걸기(칸 41,43) | (`nh_mirrors_dark` 또는 `nh_mirror_broken`) | `data/maps/noonhold.json:59` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [저녁을 보는 수사](../03_NPC_Database/noonhold__dusk_monk_0.md)에게 말 걸기(칸 37,41) | (`nh_mirrors_dark` 또는 `nh_mirror_broken`) | `data/maps/noonhold.json:60` |
 
 ## 시작 노드
 

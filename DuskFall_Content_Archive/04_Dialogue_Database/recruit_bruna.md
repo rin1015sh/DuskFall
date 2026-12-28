@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)에게 말 걸기(칸 64,112) | 꺼짐(`bruna_at_march`) | `data/maps/ashbrook_vale.json:748` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)에게 말 걸기(칸 64,112) | 꺼짐(`bruna_at_march`) | `data/maps/ashbrook_vale.json:762` |
 
 ## 시작 노드
 

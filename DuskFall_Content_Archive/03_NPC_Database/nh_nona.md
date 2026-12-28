@@ -24,8 +24,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 순례자 처마 | 33,68 | `nona` | 중립 | 꺼짐(`nh_mirrors_bright`) 그리고 꺼짐(`dead_nh_nona`) | [nh_nona](../04_Dialogue_Database/nh_nona.md) | `data/maps/noonhold.json:29` |
-| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 순례자 처마 | 33,68 | `nona_back` | 중립 | `nh_mirrors_bright` 그리고 (`nh_mirrors_dark` 또는 `nh_mirror_broken`) 그리고 꺼짐(`dead_nh_nona`) | [nh_nona](../04_Dialogue_Database/nh_nona.md) | `data/maps/noonhold.json:30` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 순례자 처마 | 33,68 | `nona` | 중립 | 꺼짐(`nh_mirrors_bright`) 그리고 꺼짐(`dead_nh_nona`) | [nh_nona](../04_Dialogue_Database/nh_nona.md) | `data/maps/noonhold.json:38` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 순례자 처마 | 33,68 | `nona_back` | 중립 | `nh_mirrors_bright` 그리고 (`nh_mirrors_dark` 또는 `nh_mirror_broken`) 그리고 꺼짐(`dead_nh_nona`) | [nh_nona](../04_Dialogue_Database/nh_nona.md) | `data/maps/noonhold.json:39` |
 
 겉모습: 인형 설정 `{"accent": "#c8a03a", "hair": "#c8c0b0", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "skin": "#d0a888", "tunic": "#8a6a3a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

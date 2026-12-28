@@ -28,4 +28,4 @@
 
 | 맵 | 칸 | 조건 | 원본 |
 |---|---|---|---|
-| [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | 40,59 | 꺼짐(`seventh_anchor_cut`) 그리고 꺼짐(`torvan_daughter_woken`) | `data/maps/seventh_gate.json:858` |
+| [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | 40,59 | 꺼짐(`seventh_anchor_cut`) 그리고 꺼짐(`torvan_daughter_woken`) | `data/maps/seventh_gate.json:882` |

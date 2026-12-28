@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [종골](../02_World_and_Maps/drowned_bells.md) | 그물 집 > 말뚝마을 | 20,19 | `db_net_widow` | 중립 | 항상 | [st_net_widow](../04_Dialogue_Database/st_net_widow.md) | `data/maps/drowned_bells.json:1236` |
+| [종골](../02_World_and_Maps/drowned_bells.md) | 그물 집 > 말뚝마을 | 20,19 | `db_net_widow` | 중립 | 항상 | [st_net_widow](../04_Dialogue_Database/st_net_widow.md) | `data/maps/drowned_bells.json:1253` |
 
 겉모습: 인형 설정 `{"hair": "#8a8078", "skin": "#c8a080", "tunic": "#4a5a6a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

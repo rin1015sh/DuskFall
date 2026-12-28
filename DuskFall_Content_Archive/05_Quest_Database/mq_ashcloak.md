@@ -129,7 +129,7 @@ flowchart TD
 - 대화 [ashcloak_ambush/why](../04_Dialogue_Database/ashcloak_ambush.md#node-why) 「왜 우릴 죽이려는 거예요? 우린 이게 뭔지도 몰라요.」 · `data/dialogues/ashcloak_ambush.json:72`
 - 대화 [ashcloak_ambush/withdraw](../04_Dialogue_Database/ashcloak_ambush.md#node-withdraw) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 성공) · `data/dialogues/ashcloak_ambush.json:254`
 - 대화 [ashcloak_ambush/fight](../04_Dialogue_Database/ashcloak_ambush.md#node-fight) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 실패) · `data/dialogues/ashcloak_ambush.json:278`
-- [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 재망토 가방 `ashcloak_orders` (살펴보기 성공) · `data/maps/ember_road.json:804`
+- [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 재망토 가방 `ashcloak_orders` (살펴보기 성공) · `data/maps/ember_road.json:822`
 
 **맵 방문 `ember_road`**
 
@@ -148,7 +148,7 @@ flowchart TD
 - 대화 [ashcloak_ambush/why](../04_Dialogue_Database/ashcloak_ambush.md#node-why) 「왜 우릴 죽이려는 거예요? 우린 이게 뭔지도 몰라요.」 → [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name) · `data/dialogues/ashcloak_ambush.json:72`
 - 대화 [ashcloak_ambush/withdraw](../04_Dialogue_Database/ashcloak_ambush.md#node-withdraw) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 성공) → [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name) · `data/dialogues/ashcloak_ambush.json:254`
 - 대화 [ashcloak_ambush/fight](../04_Dialogue_Database/ashcloak_ambush.md#node-fight) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 실패) → [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name) · `data/dialogues/ashcloak_ambush.json:278`
-- [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 재망토 가방 `ashcloak_orders` (살펴보기 성공) → [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name) · `data/maps/ember_road.json:804`
+- [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 재망토 가방 `ashcloak_orders` (살펴보기 성공) → [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name) · `data/maps/ember_road.json:822`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
 ### truce
@@ -172,7 +172,7 @@ flowchart TD
 조건: 깃발 `ashcloak_fled`
 
 - 대화 [ashcloak_ambush/withdraw](../04_Dialogue_Database/ashcloak_ambush.md#node-withdraw) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 성공) → [`ashcloak_fled`](../10_World_State_and_Flags/flags_abc.md#ashcloak_fled) · `data/dialogues/ashcloak_ambush.json:250`
-- [언덕길](../02_World_and_Maps/ember_road.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) (`sayra` 물러남(HP 50%)) → [`ashcloak_fled`](../10_World_State_and_Flags/flags_abc.md#ashcloak_fled) · `data/maps/ember_road.json:562`
+- [언덕길](../02_World_and_Maps/ember_road.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) (`sayra` 물러남(HP 50%)) → [`ashcloak_fled`](../10_World_State_and_Flags/flags_abc.md#ashcloak_fled) · `data/maps/ember_road.json:571`
 - 시뮬레이션에서 켜짐: dead, fight, min_fight, side_fight, x_erase
 
 ### slain
@@ -265,8 +265,8 @@ flowchart TD
 
 조건: 깃발 `dead_marok`
 
-- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 단장 마로크](../03_NPC_Database/marok.md)(`marok`) (`marok` 죽음) → [`dead_marok`](../10_World_State_and_Flags/flags_def.md#dead_marok) · `data/maps/amber_fields.json:924`
-- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 단장 마로크](../03_NPC_Database/marok.md)(`marok_square`) (조건 `ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`); `marok_square` 죽음) → [`dead_marok`](../10_World_State_and_Flags/flags_def.md#dead_marok) · `data/maps/calledan.json:47`
+- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 단장 마로크](../03_NPC_Database/marok.md)(`marok`) (`marok` 죽음) → [`dead_marok`](../10_World_State_and_Flags/flags_def.md#dead_marok) · `data/maps/amber_fields.json:948`
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 단장 마로크](../03_NPC_Database/marok.md)(`marok_square`) (조건 `ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`); `marok_square` 죽음) → [`dead_marok`](../10_World_State_and_Flags/flags_def.md#dead_marok) · `data/maps/calledan.json:67`
 
 ## 결과가 바꾸는 것
 

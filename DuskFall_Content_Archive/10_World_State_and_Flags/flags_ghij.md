@@ -91,14 +91,14 @@
 - 켬: 대화 [gnomon_gate/house_door](../04_Dialogue_Database/gnomon_gate.md#node-house_door) 「(함께 온 수사들에게 고갯짓한다) 저녁의 집이 왔어요. 문을 열어 주세요.」 (조건 `act3_with_house`) · `data/dialogues/gnomon_gate.json:103`
 - 켬: 대화 [gnomon_gate/lamp_down](../04_Dialogue_Database/gnomon_gate.md#node-lamp_down) 「카일렌 모르. 궁정 점등관. 해 질 녘마다 궁의 등을 켜던 사람. 그게 당신이죠.」 (설득(매력) DC 20 성공) · `data/dialogues/gnomon_gate.json:120`
 - 켬: 대화 [gnomon_gate/night_paid](../04_Dialogue_Database/gnomon_gate.md#node-night_paid) 「(하룻밤을 내준다) 어차피 잠도 안 올 거예요.」 · `data/dialogues/gnomon_gate.json:192`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [점등인 카일렌 모르](../03_NPC_Database/lamplighter.md)(`lamplighter`) (`lamplighter` 죽음(death_flags)) · `data/maps/calledan.json:285`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_a` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:876`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_b` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:901`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_c` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:926`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_d` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:951`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_e` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:976`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_f` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:1001`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_g` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:1026`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [점등인 카일렌 모르](../03_NPC_Database/lamplighter.md)(`lamplighter`) (`lamplighter` 죽음(death_flags)) · `data/maps/calledan.json:305`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_a` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:899`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_b` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:924`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_c` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:949`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_d` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:974`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_e` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:999`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_f` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:1024`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_g` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:1049`
 - 바꿈: 대화 [gnomon_gate](../04_Dialogue_Database/gnomon_gate.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 바꿈: 대화 [gnomon_gate](../04_Dialogue_Database/gnomon_gate.md) — 시작 노드 갈림(settled)
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [긴 그림자](../03_NPC_Database/calledan__gate_shade_0.md)(`gate_shade_0`) — 인물·적 등장 조건(꺼져 있어야 함)
@@ -345,7 +345,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: dead, fight, min_fight, side_fight, x_erase
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) (`grushak` 물러남(HP 50%)) · `data/maps/ashbrook_vale.json:709`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) (`grushak` 물러남(HP 50%)) · `data/maps/ashbrook_vale.json:723`
 - 바꿈: 대화 [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) — 시작 노드 갈림(standoff)(꺼져 있어야 함)
 - 바꿈: 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 시작
 
@@ -608,7 +608,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 파인 길 `drag_road` (살펴보기 성공) · `data/maps/amber_fields.json:2975`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 파인 길 `drag_road` (살펴보기 성공) · `data/maps/amber_fields.json:3020`
 - 바꾸는 것 없음
 
 ## gs_trident
@@ -809,10 +809,10 @@
 
 ## gw_grushak_home
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
 - 켬: 대화 [gw_grushak_well/done](../04_Dialogue_Database/gw_grushak_well.md#node-done) 선택지 1 「조심해서 가.」 · `data/dialogues/gw_grushak_well.json:17`
-- 바꾸는 것 없음
+- 바꿈: 에필로그 `byroads/grushak_home` — 에필로그 장면
 
 ## gw_heard_mother
 
@@ -924,7 +924,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 작은 발자국 `small_prints` (살펴보기 성공) · `data/maps/amber_fields.json:2870`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 작은 발자국 `small_prints` (살펴보기 성공) · `data/maps/amber_fields.json:2915`
 - 바꿈: 퀘스트 [회색귀의 옛 굴](../05_Quest_Database/sq_greyear_warren.md) — 퀘스트 시작
 
 ## gw_pup_has_your_name
@@ -1013,7 +1013,7 @@
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, king, leave, seat, solo, talk, x_rite, x_walk
 
 - 켬: 대화 [marok_camp/truce](../04_Dialogue_Database/marok_camp.md#node-truce) 「사이라가 그랬어요. 경계 안에서 당신을 찾으라고.」 (조건 `ashcloak_truce` 그리고 꺼짐(`ashcloak_allied`)) · `data/dialogues/marok_camp.json:52`
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 유리 흙 `fallen_sunshard` (살펴보기 성공) · `data/maps/amber_fields.json:2537`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 유리 흙 `fallen_sunshard` (살펴보기 성공) · `data/maps/amber_fields.json:2582`
 - 바꿈: 대화 [dream_garden_3](../04_Dialogue_Database/dream_garden_3.md) — 긴 휴식 장면 조건
 - 바꿈: 대화 [torvan_rine/greet](../04_Dialogue_Database/torvan_rine.md#node-greet) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [torvan_rine_alone/greet](../04_Dialogue_Database/torvan_rine_alone.md#node-greet) 선택지 1 — 선택지 조건
@@ -1025,14 +1025,14 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 지름길 `106.0,72.0-120.0,52.0` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/house_of_evening.json:1830`
+- 켬: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 지름길 `106.0,72.0-120.0,52.0` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/house_of_evening.json:1847`
 - 바꿈: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 지름길 `106.0,72.0-120.0,52.0` — 지름길 열림
 
 ## he_laundry_lift
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 지름길 `120.0,99.0-112.0,129.0` (빗장·밧줄을 풂(b쪽 끝에서)) · `data/maps/house_of_evening.json:1842`
+- 켬: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 지름길 `120.0,99.0-112.0,129.0` (빗장·밧줄을 풂(b쪽 끝에서)) · `data/maps/house_of_evening.json:1859`
 - 바꿈: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 지름길 `120.0,99.0-112.0,129.0` — 지름길 열림
 
 ## heard_ashbrook_healer
@@ -1041,7 +1041,7 @@
 
 - 켬: 대화 [dying_merchant/wound](../04_Dialogue_Database/dying_merchant.md#node-wound) 「정신 차려요. 손 치워 봐요, 상처 좀 볼게요.」 · `data/dialogues/dying_merchant.json:126`
 - 켬: 대화 [dying_merchant/mark](../04_Dialogue_Database/dying_merchant.md#node-mark) 「이거 뭐예요? 우리 손등에 있는 거.」 · `data/dialogues/dying_merchant.json:148`
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 마차에 꽂힌 쪽지 `hamon_note` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1162`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 마차에 꽂힌 쪽지 `hamon_note` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1191`
 - 바꿈: 퀘스트 [반해 낙인](../05_Quest_Database/mq_halfsun.md) — 퀘스트 단계 healer_hint
 - 바꿈: 퀘스트 [잿개울의 치유사](../05_Quest_Database/mq_healer.md) — 퀘스트 시작
 - 바꿈: 퀘스트 [잿개울의 치유사](../05_Quest_Database/mq_healer.md) — 퀘스트 단계 go
@@ -1272,8 +1272,8 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [고갯길](../02_World_and_Maps/high_pass.md) 살펴보기 찢어진 우편 자루 `mail_bag` (살펴보기 성공) · `data/maps/high_pass.json:103`
-- 켬: [고갯길](../02_World_and_Maps/high_pass.md) 살펴보기 찢어진 우편 자루 `mail_bag` (살펴보기 실패) · `data/maps/high_pass.json:103`
+- 켬: [고갯길](../02_World_and_Maps/high_pass.md) 살펴보기 찢어진 우편 자루 `mail_bag` (살펴보기 성공) · `data/maps/high_pass.json:113`
+- 켬: [고갯길](../02_World_and_Maps/high_pass.md) 살펴보기 찢어진 우편 자루 `mail_bag` (살펴보기 실패) · `data/maps/high_pass.json:113`
 - 바꿈: 대화 [hp_dorrin](../04_Dialogue_Database/hp_dorrin.md) — 시작 노드 갈림(found)
 - 바꿈: 대화 [hp_dorrin](../04_Dialogue_Database/hp_dorrin.md) — 시작 노드 갈림(wait)(꺼져 있어야 함)
 - 바꿈: 퀘스트 [늦은 편지](../05_Quest_Database/sq_late_mail.md) — 퀘스트 단계 got
@@ -1388,14 +1388,14 @@
 
 이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: fight, x_erase
 
-- 켬: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren_guard`) (조건 꺼짐(`iren_recruited`) 그리고 꺼짐(`iren_withdrew`); `iren_guard` 물러남(HP 15%)) · `data/maps/house_of_evening.json:126`
+- 켬: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren_guard`) (조건 꺼짐(`iren_recruited`) 그리고 꺼짐(`iren_withdrew`); `iren_guard` 물러남(HP 15%)) · `data/maps/house_of_evening.json:132`
 - 바꾸는 것 없음
 
 ## iren_fled_tithe
 
 이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) (조건 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`); `iren` 물러남(HP 15%)) · `data/maps/vartan_march.json:245`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) (조건 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`); `iren` 물러남(HP 15%)) · `data/maps/vartan_march.json:271`
 - 바꾸는 것 없음
 
 ## iren_fought_last
@@ -1735,7 +1735,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 다리 옆 빨랫돌 `isern_line_c` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1276`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 다리 옆 빨랫돌 `isern_line_c` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1305`
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 3 — 선택지 조건
 - 바꿈: 대화 [recruit_isern/talk](../04_Dialogue_Database/recruit_isern.md#node-talk) 선택지 3 — 선택지 조건
 - 바꿈: 퀘스트 [떼어 간 석 줄](../05_Quest_Database/watch_inscription.md) — 퀘스트 단계 line_bridge
@@ -1744,7 +1744,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 농가 울타리의 고임돌 `isern_line_b` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1262`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 농가 울타리의 고임돌 `isern_line_b` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1291`
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 2 — 선택지 조건
 - 바꿈: 대화 [recruit_isern/talk](../04_Dialogue_Database/recruit_isern.md#node-talk) 선택지 2 — 선택지 조건
 - 바꿈: 퀘스트 [떼어 간 석 줄](../05_Quest_Database/watch_inscription.md) — 퀘스트 단계 line_farm
@@ -1753,7 +1753,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 글자가 있는 디딤돌 `isern_line_a` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1248`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 글자가 있는 디딤돌 `isern_line_a` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1277`
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [recruit_isern/talk](../04_Dialogue_Database/recruit_isern.md#node-talk) 선택지 1 — 선택지 조건
 - 바꿈: 퀘스트 [떼어 간 석 줄](../05_Quest_Database/watch_inscription.md) — 퀘스트 단계 line_shrine

@@ -27,9 +27,9 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 골짜기 남쪽 길목 | 79,125 | `torvan` | 동료 | 꺼짐(`torvan_recruited`) 그리고 꺼짐(`torvan_at_march`) | [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) | `data/maps/ashbrook_vale.json:687` |
-| [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | (이름 없는 구역 `rine_spot`) > 일곱째 관문 광장 | 41,58 | `torvan_waiting` | 동료 | `torvan_left` 그리고 꺼짐(`torvan_daughter_woken`) 그리고 꺼짐(`seventh_anchor_cut`) | [torvan_rine_alone](../04_Dialogue_Database/torvan_rine_alone.md) | `data/maps/seventh_gate.json:847` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 86,105 | `torvan` | 동료 | 꺼짐(`torvan_recruited`) 그리고 꺼짐(`dead_torvan`) | [recruit_torvan_march](../04_Dialogue_Database/recruit_torvan_march.md) | `data/maps/vartan_march.json:133` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 골짜기 남쪽 길목 | 79,125 | `torvan` | 동료 | 꺼짐(`torvan_recruited`) 그리고 꺼짐(`torvan_at_march`) | [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) | `data/maps/ashbrook_vale.json:701` |
+| [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | (이름 없는 구역 `rine_spot`) > 일곱째 관문 광장 | 41,58 | `torvan_waiting` | 동료 | `torvan_left` 그리고 꺼짐(`torvan_daughter_woken`) 그리고 꺼짐(`seventh_anchor_cut`) | [torvan_rine_alone](../04_Dialogue_Database/torvan_rine_alone.md) | `data/maps/seventh_gate.json:871` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 86,105 | `torvan` | 동료 | 꺼짐(`torvan_recruited`) 그리고 꺼짐(`dead_torvan`) | [recruit_torvan_march](../04_Dialogue_Database/recruit_torvan_march.md) | `data/maps/vartan_march.json:159` |
 
 **이야기에 따라 옮겨 서는 자리**(파티가 보지 않을 때 옮긴다)
 
@@ -444,6 +444,7 @@
 | `banter_calledan_shadow` | `act3_started` · 맵 왕도 칼레단, 해시계탑 | 이세른 몰라스: 15년 전에 이 성문의 그림자를 쟀어요.<br>토르방 하르크: 몇이었나.<br>이세른 몰라스: 지금하고 같아요. 그게 문제죠. |
 | `banter_watch` | 항상 | 토르방 하르크: 잠은 자나.<br>사이라 벨: 원래 잠이 없어.<br>토르방 하르크: 보초 선 놈들이 다 그렇게 말했지. 셋째 날에 쓰러졌고.<br>사이라 벨: …그럼 둘째 날에 깨울게. |
 | `banter_customers` | 항상 | 토르방 하르크: 그 사람들을 손님이라고 부르지 마라.<br>오르소 케인: 그럼 뭐라고 불러. 이름을 모르는데.<br>토르방 하르크: 그럼 물어봐.<br>오르소 케인: …대답을 못 하잖아.<br>토르방 하르크: 그래도. |
+| `banter_den_wolves` | `den_wolves_spared` | 티스 마르로우: 굴 지나올 때 숨 참았죠.<br>토르방 하르크: 새끼가 자고 있었다.<br>티스 마르로우: 늑대는 코로 깨요. 숨이 아니라.<br>토르방 하르크: …다음엔 씻고 가지. |
 
 ## 전투 중의 말
 

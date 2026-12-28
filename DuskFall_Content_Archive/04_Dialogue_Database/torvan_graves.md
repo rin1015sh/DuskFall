@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)에게 말 걸기(칸 85,104) | 꺼짐(`torvan_recruited`) 그리고 꺼짐(`torvan_at_march`) 그리고 `torvan_met` | `data/maps/ashbrook_vale.json:695` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)에게 말 걸기(칸 85,104) | 꺼짐(`torvan_recruited`) 그리고 꺼짐(`torvan_at_march`) 그리고 `torvan_met` | `data/maps/ashbrook_vale.json:709` |
 
 ## 시작 노드
 

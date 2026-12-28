@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [차례를 기다리는 소프](../03_NPC_Database/house_of_evening__pilgrim_2.md)에게 말 걸기(칸 97,128) | 꺼짐(`waiting_sent_home`) | `data/maps/house_of_evening.json:189` |
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [차례를 기다리는 가렛](../03_NPC_Database/house_of_evening__pilgrim_3.md)에게 말 걸기(칸 98,128) | 꺼짐(`waiting_sent_home`) | `data/maps/house_of_evening.json:201` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [차례를 기다리는 소프](../03_NPC_Database/house_of_evening__pilgrim_2.md)에게 말 걸기(칸 97,128) | 꺼짐(`waiting_sent_home`) | `data/maps/house_of_evening.json:195` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [차례를 기다리는 가렛](../03_NPC_Database/house_of_evening__pilgrim_3.md)에게 말 걸기(칸 98,128) | 꺼짐(`waiting_sent_home`) | `data/maps/house_of_evening.json:207` |
 
 ## 시작 노드
 

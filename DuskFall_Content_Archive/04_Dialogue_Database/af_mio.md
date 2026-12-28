@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [미오의 어머니](../03_NPC_Database/mio_mother.md)에게 말 걸기(칸 22,114) | `bell_3` 그리고 `act1_refugees_saved` 그리고 (`bruna_voice_answered` 또는 `bruna_voice_refused`) | `data/maps/amber_fields.json:1427` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [미오](../03_NPC_Database/mio.md)에게 말 걸기(칸 23,114) | `bell_3` 그리고 `act1_refugees_saved` 그리고 (`bruna_voice_answered` 또는 `bruna_voice_refused`) | `data/maps/amber_fields.json:1439` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [미오의 어머니](../03_NPC_Database/mio_mother.md)에게 말 걸기(칸 22,114) | `bell_3` 그리고 `act1_refugees_saved` 그리고 (`bruna_voice_answered` 또는 `bruna_voice_refused`) | `data/maps/amber_fields.json:1451` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [미오](../03_NPC_Database/mio.md)에게 말 걸기(칸 23,114) | `bell_3` 그리고 `act1_refugees_saved` 그리고 (`bruna_voice_answered` 또는 `bruna_voice_refused`) | `data/maps/amber_fields.json:1463` |
 
 ## 시작 노드
 
@@ -137,4 +137,4 @@ flowchart TD
 |---|---|
 | [`mio_met`](../10_World_State_and_Flags/flags_klmn.md#mio_met) | 이 대화 안에서만 쓰임 |
 | [`mio_keeps_bell`](../10_World_State_and_Flags/flags_klmn.md#mio_keeps_bell) | 에필로그 `bruna/bruna_mio` — 에필로그 장면 |
-| [`mio_mother_keeps_bell`](../10_World_State_and_Flags/flags_klmn.md#mio_mother_keeps_bell) | ⚠ 쓰는 곳 없음 |
+| [`mio_mother_keeps_bell`](../10_World_State_and_Flags/flags_klmn.md#mio_mother_keeps_bell) | 에필로그 `byroads/mio_bell` — 에필로그 장면 |

@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) | 거인이 앉은 둑 | 38,20 | `ff_hruna` | 중립 | 꺼짐(`dead_ff_hruna`) | [ff_hruna](../04_Dialogue_Database/ff_hruna.md) | `data/maps/frozen_ford.json:79` |
+| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) | 거인이 앉은 둑 | 38,20 | `ff_hruna` | 중립 | 꺼짐(`dead_ff_hruna`) | [ff_hruna](../04_Dialogue_Database/ff_hruna.md) | `data/maps/frozen_ford.json:85` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/ice_golem.webp`
 

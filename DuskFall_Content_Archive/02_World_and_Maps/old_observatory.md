@@ -22,7 +22,7 @@
 
 | 나가는 곳 | 도착 | 도착 자리 | 조건 | 원본 |
 |---|---|---|---|---|
-| 호박 평원으로 [39, 78] | [호박 평원](../02_World_and_Maps/amber_fields.md) | `observatory_entry` | 조건 없음(항상) | `data/maps/old_observatory.json:24` |
+| 호박 평원으로 [39, 78] | [호박 평원](../02_World_and_Maps/amber_fields.md) | `observatory_entry` | 조건 없음(항상) | `data/maps/old_observatory.json:46` |
 
 | 들어오는 곳 | 이름 | 조건 |
 |---|---|---|
@@ -30,28 +30,82 @@
 
 ## 안의 장소
 
+### 가시 박힌 바위
+
+`ob_manticores` · 구역 · `data/maps/old_observatory.json:13`
+
+- 적: 만티코어 ×2
+- 살펴볼 것: 고슴도치가 된 허수아비(감지 DC 12)
+- 물체·장치: 상자·담긴 물건 1개(`ob_manticores_crate`)
+- 사건: 조우 `ob_manticores`
+
+### 조각상이 하나 많은 뜰
+
+`ob_gargoyles` · 구역 · `data/maps/old_observatory.json:14`
+
+- 적: 가고일 ×3
+- 살펴볼 것: 빈 받침대 셋(감지 DC 12)
+- 물체·장치: 상자·담긴 물건 1개(`ob_gargoyles_crate`)
+- 사건: 조우 `ob_gargoyles`
+
+### 꿰맨 사람
+
+`ob_golem` · 구역 · `data/maps/old_observatory.json:15`
+
+- 적: 호문쿨루스 ×2; 살 골렘 ×1
+- 살펴볼 것: 이름표 여섯 장(감지 DC 12)
+- 물체·장치: 상자·담긴 물건(잠김) 1개(`ob_golem_chest`)
+- 사건: 조우 `ob_golem`
+
+### 끊어졌다 이어지는 거미줄
+
+`ob_phase` · 구역 · `data/maps/old_observatory.json:16`
+
+- 적: 위상거미 ×3
+- 살펴볼 것: 한가운데가 없는 거미줄(감지 DC 12)
+- 물체·장치: 상자·담긴 물건 1개(`ob_phase_crate`)
+- 사건: 조우 `ob_phase`
+
+### 바람이 잠긴 자리
+
+`ob_wind` · 구역 · `data/maps/old_observatory.json:17`
+
+- 적: 공기 정령 ×1
+- 살펴볼 것: 부러진 풍향계(감지 DC 12)
+- 물체·장치: 상자·담긴 물건 1개(`ob_wind_crate`)
+- 사건: 조우 `ob_wind`
+
+### 두고 간 연구실
+
+`ob_mage` · 구역 · `data/maps/old_observatory.json:18`
+
+- 적: 나는 칼 ×1; 움직이는 갑옷 ×1; 마법사 ×1
+- 살펴볼 것: 혼자 도는 부엌칼(감지 DC 12)
+- 물체·장치: 상자·담긴 물건(잠김) 1개(`ob_mage_chest`)
+- 사건: 조우 `ob_mage`
+
 ### 협곡 숲길
 
-`observatory_path` · 구역 · 이동 지점 협곡 숲길 · `data/maps/old_observatory.json:13`
+`observatory_path` · 구역 · 이동 지점 협곡 숲길 · `data/maps/old_observatory.json:19`
 
 - 배치된 콘텐츠 없음
 
 ### 옛 천문관
 
-`forecourt` · 구역 · 이동 지점 천문관 앞마당 · `data/maps/old_observatory.json:14`
+`forecourt` · 구역 · 이동 지점 천문관 앞마당 · `data/maps/old_observatory.json:20`
 
 - 살펴볼 것: 버려진 천막(통찰 DC 10)
 - 물체·장치: 상자·담긴 물건 1개(`student_pack`)
 
 ### (이름 없는 구역 observatory_door)
 
-`observatory_door` · 구역 · `data/maps/old_observatory.json:15`
+`observatory_door` · 구역 · `data/maps/old_observatory.json:21`
 
 - 사건: 대화 [isern_observatory_door](../04_Dialogue_Database/isern_observatory_door.md)
 
 ### 해 돌
 
-`sun_stones` · 구역 · `data/maps/old_observatory.json:16`
+`sun_stones` · 구역 · `data/maps/old_observatory.json:22`
 
 - 살펴볼 것: 해 돌(역사 DC 12)
 
@@ -150,34 +204,91 @@
 
 | 자리 | 적 | 수 | 등장 조건 | 특징 | 원본 |
 |---|---|---|---|---|---|
+| 가시 박힌 바위 | 만티코어 (`manticore`) | 2 | 항상 | — | `25` |
+| 조각상이 하나 많은 뜰 | 가고일 (`gargoyle`) | 3 | 항상 | 매복 | `27` |
+| 꿰맨 사람 | 호문쿨루스 (`homunculus`) | 2 | 항상 | — | `30` |
+| 꿰맨 사람 | 살 골렘 (`flesh_golem`) | 1 | 항상 | — | `32` |
+| 끊어졌다 이어지는 거미줄 | 위상거미 (`phase_spider`) | 3 | 항상 | 매복 | `33` |
+| 바람이 잠긴 자리 | 공기 정령 (`air_elemental`) | 1 | 항상 | — | `36` |
+| 두고 간 연구실 | 나는 칼 (`flying_sword`) | 1 | 항상 | — | `37` |
+| 두고 간 연구실 | 움직이는 갑옷 (`animated_armor`) | 1 | 항상 | — | `38` |
+| 두고 간 연구실 | 마법사 (`mage`) | 1 | 항상 | — | `39` |
 | (이름 없는 구역 `stacks`) | 황혼 물든 마법사 (`dusk_mage`) | 3 | 항상 | 순찰 | `11` |
 | (이름 없는 구역 `calc_room`) | [천문원장 오스렐](../03_NPC_Database/osrel.md) (`osrel`) | 1 | 항상 | — | `11` |
 | (이름 없는 구역 `calc_room`) | 황혼 물든 마법사 (`dusk_mage`) | 3 | 항상 | — | `11` |
 
 ### 조우 덧붙임(증원·정예·전리품)
 
-**ob_stacks** 구역 「stacks」 `data/content/encounters.json:111`
+**ob_stacks** 구역 「stacks」 `data/content/encounters.json:112`
 
 - 어려운 난이도 정예 배율 {"hp": 1.15, "dmg": 1.3, "hit": 1}
 - 3라운드 증원(난이도 normal 이상, `stacks_mage_0`가 살아 있으면): 황혼 물든 마법사 ×1 — 예고 「마법사 하나가 서가를 두드립니다. 그자를 쓰러뜨리지 않으면 뒤에서 하나가 더 나옵니다」 → 「서가 뒤에서 마법사가 나타납니다」
 - 전리품: [예리한 학자의 모자](../07_Item_and_Equipment_Database/magic_accessories.md#keen_scholars_cap) — `stacks_mage_0`가 지님
 
-**ob_calc** 구역 「calc_room」 `data/content/encounters.json:117`
+**ob_calc** 구역 「calc_room」 `data/content/encounters.json:118`
 
 - 어려운 난이도 정예 배율 {"hp": 1.05, "dmg": 1.1, "hit": 0}
 - 3라운드 증원(난이도 hard 이상, `osrel`가 살아 있으면): 황혼 물든 마법사 ×1 — 예고 「오스렐이 탁자를 내리칩니다. 오스렐을 쓰러뜨리지 않으면 제자가 뛰어옵니다」 → 「계산실로 마법사가 뛰어듭니다」
 - 전리품: [비탄의 지팡이](../07_Item_and_Equipment_Database/magic_weapons.md#lament_staff) — `osrel`가 지님
 
-전투 구역을 정리하면 경험치와 「구역 정리」 기록이 남는 곳: (이름 없는 구역 `stacks`)(`stacks`), (이름 없는 구역 `calc_room`)(`calc_room`)
+**ob_mage** 구역 「두고 간 연구실」 `data/content/regions/wild_more_encounters.json:197`
+
+
+**ob_wind** 구역 「바람이 잠긴 자리」 `data/content/regions/wild_more_encounters.json:203`
+
+
+**ob_phase** 구역 「끊어졌다 이어지는 거미줄」 `data/content/regions/wild_more_encounters.json:209`
+
+
+**ob_golem** 구역 「꿰맨 사람」 `data/content/regions/wild_more_encounters.json:215`
+
+
+**ob_gargoyles** 구역 「조각상이 하나 많은 뜰」 `data/content/regions/wild_more_encounters.json:221`
+
+
+**ob_manticores** 구역 「가시 박힌 바위」 `data/content/regions/wild_more_encounters.json:269`
+
+
+전투 구역을 정리하면 경험치와 「구역 정리」 기록이 남는 곳: 가시 박힌 바위(`ob_manticores`), 조각상이 하나 많은 뜰(`ob_gargoyles`), 꿰맨 사람(`ob_golem`), 끊어졌다 이어지는 거미줄(`ob_phase`), 바람이 잠긴 자리(`ob_wind`), 두고 간 연구실(`ob_mage`), (이름 없는 구역 `stacks`)(`stacks`), (이름 없는 구역 `calc_room`)(`calc_room`)
 
 ## 살펴보기
 
-**해 돌** `sun_stones` — 역사 DC 12 · 칸 23,19 · 해 돌 · `data/maps/old_observatory.json:16`
+**고슴도치가 된 허수아비** `ob_manticores_sign` — 감지 DC 12 · 칸 53,57 · 가시 박힌 바위 · `data/maps/old_observatory.json:76`
+
+- 성공: 누가 방패를 든 허수아비를 세워 두었습니다. 가시가 마흔 개쯤 박혔습니다. 꾀는 좋았는데 본인은 밖에 있었습니다.
+- 실패: 가시투성이 허수아비입니다.
+
+**빈 받침대 셋** `ob_gargoyles_sign` — 감지 DC 12 · 칸 56,17 · 조각상이 하나 많은 뜰 · `data/maps/old_observatory.json:77`
+
+- 성공: 받침대에 이끼가 없습니다. 석상이 방금까지 앉아 있었다는 뜻입니다.
+- 실패: 석상이 없는 받침대입니다.
+
+**이름표 여섯 장** `ob_golem_sign` — 감지 DC 12 · 칸 57,39 · 꿰맨 사람 · `data/maps/old_observatory.json:78`
+
+- 성공: 팔, 다리, 몸통, 머리. 부위마다 이름이 다릅니다. 여섯째 장에는 「나」라고만 적혀 있는데 글씨가 서툽니다.
+- 실패: 낡은 이름표들입니다.
+
+**한가운데가 없는 거미줄** `ob_phase_sign` — 감지 DC 12 · 칸 21,39 · 끊어졌다 이어지는 거미줄 · `data/maps/old_observatory.json:79`
+
+- 성공: 거미줄이 허공에서 끊겼다가 두 걸음 뒤에서 이어집니다. 사이의 두 걸음은 다른 곳에 있습니다.
+- 실패: 끊어진 거미줄입니다.
+
+**부러진 풍향계** `ob_wind_sign` — 감지 DC 12 · 칸 68,17 · 바람이 잠긴 자리 · `data/maps/old_observatory.json:80`
+
+- 성공: 화살이 한 방향을 가리키다 멈춘 게 아니라 사방으로 감겨 있습니다. 바람이 안쪽에서 나가려고 했습니다.
+- 실패: 망가진 풍향계입니다.
+
+**혼자 도는 부엌칼** `ob_mage_sign` — 감지 DC 12 · 칸 4,53 · 두고 간 연구실 · `data/maps/old_observatory.json:81`
+
+- 성공: 칼이 도마 위에서 혼자 당근을 썹니다. 주인은 이런 것까지 살려 놓고 창문은 닦지 않았습니다.
+- 실패: 도마와 당근이 놓여 있습니다.
+
+**해 돌** `sun_stones` — 역사 DC 12 · 칸 23,19 · 해 돌 · `data/maps/old_observatory.json:22`
 
 - 성공: 둥글게 선 돌 일곱에 해가 지나는 자리가 하나씩 새겨져 있습니다. 그런데 일곱 모두 같은 날 같은 시각에 맞춰져 있습니다. [gold]큰 해넘이제 날의 해넘이[/gold]입니다.
 - 실패: 둥글게 선 돌들은 해가 가는 길을 재던 것 같은데, 눈금이 다 닳았습니다. 돌끼리 서로 무언가를 맞춰 보고 있는 것처럼도 보입니다.
 
-**버려진 천막** `student_camp` — 통찰 DC 10 · 칸 51,37 · 옛 천문관 · `data/maps/old_observatory.json:64`
+**버려진 천막** `student_camp` — 통찰 DC 10 · 칸 51,37 · 옛 천문관 · `data/maps/old_observatory.json:98`
 
 - 성공: 천문원 학생이 쓰던 천막입니다. 두고 간 공책의 마지막 장에 이렇게 적혀 있습니다. 「[letter]부원장님이 문을 잠갔다. 안에서 다들 같은 식을 쓰고 있다. 나는 셈이 느려서 살았다.[/letter]」
 - 실패: 천문원 학생이 쓰던 천막입니다. 급히 떠난 흔적 말고는 알아낼 것이 없습니다.
@@ -221,8 +332,14 @@
 
 | id | 종류 | 자리 | 칸 | 내용 | 원본 |
 |---|---|---|---|---|---|
-| `observatory_door` | 문(잠김) | 옛 천문관 | 40,29 | 잠김 DC 20<br>내구 40 · AC 15 | `15` |
-| `student_pack` | 상자·담긴 물건 | 옛 천문관 | 53,37 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×35, [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) ×1, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×2<br>내구 8 · AC 15 | `38` |
+| `ob_manticores_crate` | 상자·담긴 물건 | 가시 박힌 바위 | 58,57 | 안에 든 것: [괴물 처치 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_monstrosity_slaying) ×2, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×112, [반판금 갑옷](../07_Item_and_Equipment_Database/basic_weapons_armor.md#half_plate_armor) ×1<br>내구 8 · AC 15 | `51` |
+| `ob_gargoyles_crate` | 상자·담긴 물건 | 조각상이 하나 많은 뜰 | 64,17 | 안에 든 것: [꿰뚫는 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_piercing) ×3, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×108, [전쟁 곡괭이](../07_Item_and_Equipment_Database/basic_weapons_armor.md#war_pick) ×1<br>내구 8 · AC 15 | `52` |
+| `ob_golem_chest` | 상자·담긴 물건(잠김) | 꿰맨 사람 | 65,39 | 잠김 DC 15<br>안에 든 것: [번개 저항의 영약](../07_Item_and_Equipment_Database/item_potion.md#elixir_of_lightning_resistance) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×135, [주문 두루마리: 번개 줄기](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_lightning_bolt) ×1<br>내구 12 · AC 15 | `53` |
+| `ob_phase_crate` | 상자·담긴 물건 | 끊어졌다 이어지는 거미줄 | 27,39 | 안에 든 것: [기어다니는 자 점액](../07_Item_and_Equipment_Database/item_gear.md#crawler_mucus) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×115, [주문 두루마리: 점멸](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_blink) ×1<br>내구 8 · AC 15 | `54` |
+| `ob_wind_crate` | 상자·담긴 물건 | 바람이 잠긴 자리 | 76,17 | 안에 든 것: [원소 처치 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_elemental_slaying) ×2, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×140, [비행 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_flying) ×1<br>내구 8 · AC 15 | `55` |
+| `ob_mage_chest` | 상자·담긴 물건(잠김) | 두고 간 연구실 | 12,53 | 잠김 DC 15<br>안에 든 것: [구조물 처치 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_construct_slaying) ×2, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×180, [육척봉](../07_Item_and_Equipment_Database/basic_weapons_armor.md#quarterstaff) ×1, [주문 두루마리: 냉기 분사](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_cone_of_cold) ×1<br>내구 12 · AC 15 | `56` |
+| `observatory_door` | 문(잠김) | 옛 천문관 | 40,29 | 잠김 DC 20<br>내구 40 · AC 15 | `21` |
+| `student_pack` | 상자·담긴 물건 | 옛 천문관 | 53,37 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×35, [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) ×1, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×2<br>내구 8 · AC 15 | `66` |
 | `stacks_oil_a` | 쏟아지는 통 | (이름 없는 구역 `stacks`) | 45,12 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 15 | `11` |
 | `stacks_oil_b` | 쏟아지는 통 | (이름 없는 구역 `stacks`) | 48,27 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 15 | `11` |
 | `stacks_chest` | 상자·담긴 물건(잠김) | (이름 없는 구역 `stacks`) | 33,27 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×120, [주문 두루마리: 마력탄](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_magic_missile) ×1<br>내구 12 · AC 15 | `11` |
@@ -257,11 +374,11 @@
 
 | 언제 | 무엇 | 내용 | 원본 |
 |---|---|---|---|
-| 깃발이 켜지면 [`act1_odric_blackmailed`](../10_World_State_and_Flags/flags_abc.md#act1_odric_blackmailed) | 자물쇠 열림 | {"object": "observatory_door"} | `data/maps/old_observatory.json:41` |
-| 깃발이 켜지면 [`act1_odric_blackmailed`](../10_World_State_and_Flags/flags_abc.md#act1_odric_blackmailed) | 지도 표시 | 오드릭의 서고 열쇠가 맞는다 {"object": "observatory_door"} | `data/maps/old_observatory.json:41` |
-| 깃발이 켜지면 [`observatory_sealed_open`](../10_World_State_and_Flags/flags_opqr.md#observatory_sealed_open) | 자물쇠 열림 | {"object": "observatory_door"} | `data/maps/old_observatory.json:45` |
-| 물이 빠짐 `ob_ring_a` | 물 | {"note": "바깥 고리 다리"} | `data/maps/old_observatory.json:135` |
-| 물이 빠짐 `ob_ring_b` | 물 | {"note": "안쪽 고리 다리"} | `data/maps/old_observatory.json:136` |
+| 깃발이 켜지면 [`act1_odric_blackmailed`](../10_World_State_and_Flags/flags_abc.md#act1_odric_blackmailed) | 자물쇠 열림 | {"object": "observatory_door"} | `data/maps/old_observatory.json:69` |
+| 깃발이 켜지면 [`act1_odric_blackmailed`](../10_World_State_and_Flags/flags_abc.md#act1_odric_blackmailed) | 지도 표시 | 오드릭의 서고 열쇠가 맞는다 {"object": "observatory_door"} | `data/maps/old_observatory.json:69` |
+| 깃발이 켜지면 [`observatory_sealed_open`](../10_World_State_and_Flags/flags_opqr.md#observatory_sealed_open) | 자물쇠 열림 | {"object": "observatory_door"} | `data/maps/old_observatory.json:73` |
+| 물이 빠짐 `ob_ring_a` | 물 | {"note": "바깥 고리 다리"} | `data/maps/old_observatory.json:182` |
+| 물이 빠짐 `ob_ring_b` | 물 | {"note": "안쪽 고리 다리"} | `data/maps/old_observatory.json:183` |
 
 화면이 바뀌는 것(규칙에는 영향 없음):
 
@@ -303,33 +420,50 @@
 |---|---|
 | [가장자리를 깎은 은화](../07_Item_and_Equipment_Database/item_misc.md#clipped_coin) | 증원 시체 — 황혼 물든 마법사(조우 `ob_calc`) |
 | [거미줄 타래](../07_Item_and_Equipment_Database/item_material.md#spider_silk) | 시체 — 황혼 물든 마법사 `calc_mage_2` |
+| [괴물 처치 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_monstrosity_slaying) | 물체·상자 `ob_manticores_crate` ×2 |
+| [구조물 처치 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_construct_slaying) | 물체·상자 `ob_mage_chest`(잠김 DC 15) ×2 |
 | [굳은 꽃잎](../07_Item_and_Equipment_Database/item_material.md#amber_petal) | 시체 — 황혼 물든 마법사 2명(총 ×3)<br>증원 시체 — 황혼 물든 마법사(조우 `ob_stacks`) |
-| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `student_pack` ×35<br>물체·상자 `stacks_chest`(잠김 DC 15) ×120<br>물체·상자 `calc_office_chest`(잠김 DC 20) ×220<br>물체·상자 `ring_chest`(잠김 DC 20) ×180<br>물체·상자 `dome_chest`(잠김 DC 15) ×140<br>시체 — 황혼 물든 마법사 6명(총 ×120)<br>증원 시체 — 황혼 물든 마법사(조우 `ob_calc`) ×23<br>증원 시체 — 황혼 물든 마법사(조우 `ob_stacks`) ×19 |
+| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `ob_manticores_crate` ×112<br>물체·상자 `ob_gargoyles_crate` ×108<br>물체·상자 `ob_golem_chest`(잠김 DC 15) ×135<br>물체·상자 `ob_phase_crate` ×115<br>물체·상자 `ob_wind_crate` ×140<br>물체·상자 `ob_mage_chest`(잠김 DC 15) ×180<br>물체·상자 `student_pack` ×35<br>물체·상자 `stacks_chest`(잠김 DC 15) ×120<br>물체·상자 `calc_office_chest`(잠김 DC 20) ×220<br>물체·상자 `ring_chest`(잠김 DC 20) ×180<br>물체·상자 `dome_chest`(잠김 DC 15) ×140<br>시체 — 황혼 물든 마법사 6명(총 ×120)<br>증원 시체 — 황혼 물든 마법사(조우 `ob_calc`) ×23<br>증원 시체 — 황혼 물든 마법사(조우 `ob_stacks`) ×19 |
 | [기름병](../07_Item_and_Equipment_Database/item_gear.md#oil_flask) | 물체·상자 `stacks_larder` |
+| [기어다니는 자 점액](../07_Item_and_Equipment_Database/item_gear.md#crawler_mucus) | 물체·상자 `ob_phase_crate` |
 | [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) | 물체·상자 `student_pack` |
+| [꿰뚫는 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_piercing) | 물체·상자 `ob_gargoyles_crate` ×3 |
 | [녹슨 고리쇠](../07_Item_and_Equipment_Database/item_misc.md#rusty_buckle) | 시체 — 황혼 물든 마법사 `stacks_mage_1` |
 | [단단한 치즈 덩이](../07_Item_and_Equipment_Database/item_food.md#hard_cheese_wheel) | 물체·상자 `stacks_larder` ×2 |
 | [독샘](../07_Item_and_Equipment_Database/item_material.md#venom_gland) | 시체 — 황혼 물든 마법사 `calc_mage_0` |
 | [마법사의 잉크](../07_Item_and_Equipment_Database/item_material.md#star_ink) | 시체 — 황혼 물든 마법사 3명(총 ×3)<br>시체 — 부원장 오스렐 `osrel`<br>증원 시체 — 황혼 물든 마법사(조우 `ob_stacks`) |
 | [마음읽기 펜던트](../07_Item_and_Equipment_Database/magic_accessories.md#mindreaders_pendant) | 정해진 상자 `ring_chest` |
-| [별쇠 부스러기](../07_Item_and_Equipment_Database/item_material.md#star_iron_crumb) | 시체 — 황혼 물든 마법사 2명(총 ×2)<br>시체 — 부원장 오스렐 `osrel` |
+| [반판금 갑옷](../07_Item_and_Equipment_Database/basic_weapons_armor.md#half_plate_armor) | 물체·상자 `ob_manticores_crate` |
+| [번개 저항의 영약](../07_Item_and_Equipment_Database/item_potion.md#elixir_of_lightning_resistance) | 물체·상자 `ob_golem_chest`(잠김 DC 15) |
+| [별쇠 부스러기](../07_Item_and_Equipment_Database/item_material.md#star_iron_crumb) | 시체 — 황혼 물든 마법사 2명(총 ×2)<br>시체 — 가고일 `ob_gargoyles_2`<br>시체 — 나는 칼 `ob_mage_2`<br>시체 — 공기 정령 `ob_wind_0`<br>시체 — 부원장 오스렐 `osrel` |
 | [보급 꾸러미](../07_Item_and_Equipment_Database/item_food.md#supply_pack) | 시체 — 황혼 물든 마법사 `stacks_mage_0` |
 | [비탄의 지팡이](../07_Item_and_Equipment_Database/magic_weapons.md#lament_staff) | 이름 있는 전리품 — 부원장 오스렐 `osrel` |
+| [비행 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_flying) | 물체·상자 `ob_wind_crate` |
 | [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) | 물체·상자 `calc_office_chest`(잠김 DC 20) ×2<br>물체·상자 `ring_chest`(잠김 DC 20) |
+| [숫돌](../07_Item_and_Equipment_Database/item_misc.md#whetstone) | 시체 — 마법사 `ob_mage_0` |
 | [예리한 학자의 모자](../07_Item_and_Equipment_Database/magic_accessories.md#keen_scholars_cap) | 이름 있는 전리품 — 황혼 물든 마법사 `stacks_mage_0` |
+| [원소 처치 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_elemental_slaying) | 물체·상자 `ob_wind_crate` ×2 |
+| [육척봉](../07_Item_and_Equipment_Database/basic_weapons_armor.md#quarterstaff) | 물체·상자 `ob_mage_chest`(잠김 DC 15) |
+| [인형의 쇳조각](../07_Item_and_Equipment_Database/item_material.md#construct_plate) | 시체 — 살 골렘 `ob_golem_0`<br>시체 — 움직이는 갑옷 `ob_mage_1`<br>시체 — 나는 칼 `ob_mage_2` |
 | [저녁 그림자 창](../07_Item_and_Equipment_Database/magic_weapons.md#eventide_shadow_spear) | 정해진 상자 `dome_chest` |
+| [저녁 향](../07_Item_and_Equipment_Database/item_material.md#evening_incense) | 시체 — 마법사 `ob_mage_0` |
+| [전쟁 곡괭이](../07_Item_and_Equipment_Database/basic_weapons_armor.md#war_pick) | 물체·상자 `ob_gargoyles_crate` |
 | [주문 두루마리: 나무껍질 피부](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_barkskin) | 증원 시체 — 황혼 물든 마법사(조우 `ob_stacks`) |
+| [주문 두루마리: 냉기 분사](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_cone_of_cold) | 물체·상자 `ob_mage_chest`(잠김 DC 15) |
 | [주문 두루마리: 도약](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_jump) | 시체 — 황혼 물든 마법사 `calc_mage_0` |
 | [주문 두루마리: 독 광선](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_ray_of_sickness) | 시체 — 황혼 물든 마법사 `calc_mage_1` |
 | [주문 두루마리: 마력탄](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_magic_missile) | 물체·상자 `stacks_chest`(잠김 DC 15) |
+| [주문 두루마리: 번개 줄기](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_lightning_bolt) | 물체·상자 `ob_golem_chest`(잠김 DC 15) |
 | [주문 두루마리: 상처 치료](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_cure_wounds) | 시체 — 황혼 물든 마법사 `calc_mage_2` |
 | [주문 두루마리: 신의 은총](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_divine_favor) | 시체 — 황혼 물든 마법사 `stacks_mage_0` |
 | [주문 두루마리: 안개 걸음](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_misty_step) | 물체·상자 `ring_chest`(잠김 DC 20) |
 | [주문 두루마리: 저주 부여](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_bestow_curse) | 시체 — 황혼 물든 마법사 `stacks_mage_1` |
+| [주문 두루마리: 점멸](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_blink) | 물체·상자 `ob_phase_crate` |
 | [주문 두루마리: 최면 문양](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_hypnotic_pattern) | 증원 시체 — 황혼 물든 마법사(조우 `ob_calc`) |
 | [주문검사의 장갑](../07_Item_and_Equipment_Database/magic_accessories.md#gloves_of_the_spellblade) | 정해진 상자 `calc_office_chest` |
 | [주문서 낱장](../07_Item_and_Equipment_Database/item_material.md#loose_pages) | 시체 — 황혼 물든 마법사 3명(총 ×3) |
 | [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) | 물체·상자 `dome_chest`(잠김 DC 15) |
 | [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) | 물체·상자 `student_pack` ×2 |
+| [태엽 부스러기](../07_Item_and_Equipment_Database/item_material.md#clear_spring) | 시체 — 살 골렘 `ob_golem_0`<br>시체 — 호문쿨루스 `ob_golem_1`<br>시체 — 나는 칼 `ob_mage_2` |
 | [향 몇 자루](../07_Item_and_Equipment_Database/item_misc.md#incense_stick) | 시체 — 황혼 물든 마법사 `stacks_mage_0` |
 | [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) | 물체·상자 `stacks_larder` ×3 |

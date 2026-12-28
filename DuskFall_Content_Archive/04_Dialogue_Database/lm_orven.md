@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [여인숙 주인 오르벤](../03_NPC_Database/orven.md)에게 말 걸기(칸 15,34) | 조건 없음(항상) | `data/maps/lent_market.json:268` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [여인숙 주인 오르벤](../03_NPC_Database/orven.md)에게 말 걸기(칸 15,34) | 조건 없음(항상) | `data/maps/lent_market.json:277` |
 
 ## 시작 노드
 

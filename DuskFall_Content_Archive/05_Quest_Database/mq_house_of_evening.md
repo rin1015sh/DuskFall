@@ -210,7 +210,7 @@ flowchart TD
 조건: 깃발 `found_greyears_frozen`
 
 - 대화 [abbess_serei/goblins_line](../04_Dialogue_Database/abbess_serei.md#node-goblins_line) 「(줄 끝의 작은 형체들을 본다)」 (조건 `goblins_sold`) → [`found_greyears_frozen`](../10_World_State_and_Flags/flags_def.md#found_greyears_frozen) · `data/dialogues/abbess_serei.json:47`
-- [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 살펴보기 줄 끝의 작은 형체들 `greyears_frozen` (조건 `goblins_sold`; 살펴보기 성공) → [`found_greyears_frozen`](../10_World_State_and_Flags/flags_def.md#found_greyears_frozen) · `data/maps/house_of_evening.json:513`
+- [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 살펴보기 줄 끝의 작은 형체들 `greyears_frozen` (조건 `goblins_sold`; 살펴보기 성공) → [`found_greyears_frozen`](../10_World_State_and_Flags/flags_def.md#found_greyears_frozen) · `data/maps/house_of_evening.json:525`
 
 ### freed — 완료
 
@@ -270,11 +270,11 @@ flowchart TD
 
 조건: 깃발 `dead_serei`
 
-- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_square`) (조건 (`house_protected` 또는 `house_seized`) 그리고 꺼짐(`dead_serei`) 그리고 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`); `serei_square` 죽음) → [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) · `data/maps/calledan.json:91`
-- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`block_serei`) (조건 `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` 그리고 꺼짐(`dead_serei`); `block_serei` 죽음) → [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) · `data/maps/calledan.json:193`
-- [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei`) (조건 꺼짐(`serei_went_down`) 그리고 꺼짐(`dead_serei`); `serei` 죽음) → [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) · `data/maps/house_of_evening.json:17`
-- [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_below`) (조건 `serei_went_down` 그리고 꺼짐(`dead_serei`); `serei_below` 죽음) → [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) · `data/maps/house_of_evening.json:28`
-- [올루네 사원](../02_World_and_Maps/olune_sanctum.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei`) (조건 `serei_met_bruna` 그리고 꺼짐(`dead_serei`); `serei` 죽음) → [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) · `data/maps/olune_sanctum.json:59`
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_square`) (조건 (`house_protected` 또는 `house_seized`) 그리고 꺼짐(`dead_serei`) 그리고 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`); `serei_square` 죽음) → [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) · `data/maps/calledan.json:111`
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`block_serei`) (조건 `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` 그리고 꺼짐(`dead_serei`); `block_serei` 죽음) → [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) · `data/maps/calledan.json:213`
+- [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei`) (조건 꺼짐(`serei_went_down`) 그리고 꺼짐(`dead_serei`); `serei` 죽음) → [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) · `data/maps/house_of_evening.json:23`
+- [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_below`) (조건 `serei_went_down` 그리고 꺼짐(`dead_serei`); `serei_below` 죽음) → [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) · `data/maps/house_of_evening.json:34`
+- [올루네 사원](../02_World_and_Maps/olune_sanctum.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei`) (조건 `serei_met_bruna` 그리고 꺼짐(`dead_serei`); `serei` 죽음) → [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) · `data/maps/olune_sanctum.json:69`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, leave, solo, talk, x_erase
 
 ## 닫히는 조건

@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 등 꺼진 골목 | 44,61 | `cat_granny` | 중립 | 꺼짐(`ct_cruel`) | [sq_cat_granny](../04_Dialogue_Database/sq_cat_granny.md) | `data/maps/lent_market.json:46` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 등 꺼진 골목 | 44,61 | `cat_granny` | 중립 | 꺼짐(`ct_cruel`) | [sq_cat_granny](../04_Dialogue_Database/sq_cat_granny.md) | `data/maps/lent_market.json:55` |
 
 겉모습: 인형 설정 `{"hair": "#6a6458", "skin": "#8a8478", "skin2": "#c4beb0"}` · 그림 `res://assets/actors/monsters/canyon_bat.webp`
 

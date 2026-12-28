@@ -1,6 +1,6 @@
 # 아이템을 지녀야 열리는 일
 
-60개. 원본 JSON: [events.json](events.json)
+61개. 원본 JSON: [events.json](events.json)
 
 ## 잿개울 골짜기
 
@@ -66,7 +66,7 @@
 | 아이템을 지녀야 열리는 선택 | 봉한 상자을(를) 지니고 lm_stall/p의 선택지를 고른다 | [소지품: sealed_box] | 이 상자, 얼마 쳐줘요? | — | — | `data/dialogues/lm_stall.json:10` |
 | 아이템을 지녀야 열리는 선택 | 봉한 상자을(를) 지니고 lm_stall/morning의 선택지를 고른다(아이템을 내준다) | — | 팔게요. | 켜짐 `bx_sold` | [`bx_sold`](../10_World_State_and_Flags/flags_abc.md#bx_sold) → 대화 [sq_odette/greet](../04_Dialogue_Database/sq_odette.md#node-greet) 선택지 4; 대화 [sq_odette/greet](../04_Dialogue_Database/sq_odette.md#node-greet) 선택지 5; 퀘스트 [열어 보지 마시오](../05_Quest_Database/sq_do_not_open.md) | `data/dialogues/lm_stall.json:11` |
 | 아이템을 지녀야 열리는 선택 | 첫 시간을(를) 지니고 lm_trick/given의 선택지를 고른다(아이템을 내준다) | — | (골목을 떠난다) | 켜짐 `lm_heist_returned` | [`lm_heist_returned`](../10_World_State_and_Flags/flags_klmn.md#lm_heist_returned) → 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 3(막힘); 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 4(막힘); 대화 [lm_salome/partner](../04_Dialogue_Database/lm_salome.md#node-partner) 선택지 2(막힘); 대화 [lm_trick](../04_Dialogue_Database/lm_trick.md) 등 10곳 | `data/dialogues/lm_trick.json:18` |
-| 아이템을 지녀야 열리는 선택 | 첫 시간을(를) 지니고 lm_trick/gift의 선택지를 고른다(아이템을 내준다) | — | (받는다) | 켜짐 `lm_heist_gift`, 켜짐 `lm_heist_returned` | [`lm_heist_returned`](../10_World_State_and_Flags/flags_klmn.md#lm_heist_returned) → 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 3(막힘); 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 4(막힘); 대화 [lm_salome/partner](../04_Dialogue_Database/lm_salome.md#node-partner) 선택지 2(막힘); 대화 [lm_trick](../04_Dialogue_Database/lm_trick.md) 등 10곳 | `data/dialogues/lm_trick.json:19` |
+| 아이템을 지녀야 열리는 선택 | 첫 시간을(를) 지니고 lm_trick/gift의 선택지를 고른다(아이템을 내준다) | — | (받는다) | 켜짐 `lm_heist_gift`, 켜짐 `lm_heist_returned` | [`lm_heist_gift`](../10_World_State_and_Flags/flags_klmn.md#lm_heist_gift) → 동료끼리의 말 `banter_trick_vials`<br>[`lm_heist_returned`](../10_World_State_and_Flags/flags_klmn.md#lm_heist_returned) → 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 3(막힘); 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 4(막힘); 대화 [lm_salome/partner](../04_Dialogue_Database/lm_salome.md#node-partner) 선택지 2(막힘); 대화 [lm_trick](../04_Dialogue_Database/lm_trick.md) 등 10곳 | `data/dialogues/lm_trick.json:19` |
 | 아이템을 지녀야 열리는 선택 | 물고기을(를) 지니고 sq_cat_butter/greet의 선택지를 고른다 | [소지품: fish] | (물고기를 하나 내민다) | — | — | `data/dialogues/sq_cat_butter.json:10` |
 | 아이템을 지녀야 열리는 선택 | 물고기을(를) 지니고 sq_cat_dozy/greet의 선택지를 고른다 | [소지품: fish] | (물고기를 하나 내민다) | — | — | `data/dialogues/sq_cat_dozy.json:10` |
 | 아이템을 지녀야 열리는 선택 | 물고기을(를) 지니고 sq_cat_granny/greet의 선택지를 고른다 | [소지품: fish] | (물고기를 하나 내민다) | — | — | `data/dialogues/sq_cat_granny.json:10` |
@@ -89,7 +89,8 @@
 | 아이템을 지녀야 열리는 선택 | 별쇠 못을(를) 지니고 sq_osk/wait의 선택지를 고른다 | [소지품: star_rivet] | 이거, 값이 꽤 나가던데요. | — | — | `data/dialogues/sq_osk.json:15` |
 | 아이템을 지녀야 열리는 선택 | star_rivet*5을(를) 지니고 sq_osk/after_kept의 선택지를 고른다 | [소지품: star_rivet*5] | …이거, 가져가세요. | — | — | `data/dialogues/sq_osk.json:25` |
 | 아이템을 지녀야 열리는 선택 | 이렌 콜의 쪽지을(를) 지니고 sw_ain_camp/greet의 선택지를 고른다(아이템을 내준다) | `sw_survivors` 그리고 꺼짐(`sw_note_given`) | (이렌의 쪽지를 건넨다) | 켜짐 `sw_note_given` | — | `data/dialogues/sw_ain_camp.json:9` |
-| 아이템을 지녀야 열리는 선택 | 별심장 조각을(를) 지니고 sw_madi/greet의 선택지를 고른다(아이템을 내준다) | `sw_heart_broken` 그리고 꺼짐(`sw_shard_sold`) | (별심장 조각을 내민다) 이거, 살래요? (금화 400) | 켜짐 `sw_shard_sold` | [`sw_shard_sold`](../10_World_State_and_Flags/flags_stuv.md#sw_shard_sold) → 사건 장부 `d_sw_shard_sold` | `data/dialogues/sw_madi.json:9` |
+| 아이템을 지녀야 열리는 선택 | 별심장 조각을(를) 지니고 sw_madi/greet의 선택지를 고른다(아이템을 내준다) | `sw_heart_broken` 그리고 꺼짐(`sw_shard_sold`) | (별심장 조각을 내민다) 이거, 살래요? (금화 400) | 켜짐 `sw_shard_sold` | [`sw_shard_sold`](../10_World_State_and_Flags/flags_stuv.md#sw_shard_sold) → 대화 [sw_madi](../04_Dialogue_Database/sw_madi.md)(막힘); 대화 [sw_madi/waiting](../04_Dialogue_Database/sw_madi.md#node-waiting) 선택지 1(막힘); 사건 장부 `d_sw_shard_sold` | `data/dialogues/sw_madi.json:51` |
+| 아이템을 지녀야 열리는 선택 | 별심장 조각을(를) 지니고 sw_madi/waiting의 선택지를 고른다(아이템을 내준다) | `sw_heart_broken` 그리고 꺼짐(`sw_shard_sold`) | (별심장 조각을 내민다) 이거, 살래요? (금화 400) | 켜짐 `sw_shard_sold` | [`sw_shard_sold`](../10_World_State_and_Flags/flags_stuv.md#sw_shard_sold) → 대화 [sw_madi](../04_Dialogue_Database/sw_madi.md)(막힘); 대화 [sw_madi/greet](../04_Dialogue_Database/sw_madi.md#node-greet) 선택지 4(막힘); 사건 장부 `d_sw_shard_sold` | `data/dialogues/sw_madi.json:205` |
 
 ## 빛 없는 옥
 

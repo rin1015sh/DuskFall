@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [체질꾼 베른](../03_NPC_Database/bern_sifter.md)에게 말 걸기(칸 67,59) | 꺼짐(`dead_bern_sifter`) | `data/maps/lent_market.json:316` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [체질꾼 베른](../03_NPC_Database/bern_sifter.md)에게 말 걸기(칸 67,59) | 꺼짐(`dead_bern_sifter`) | `data/maps/lent_market.json:325` |
 
 ## 시작 노드
 

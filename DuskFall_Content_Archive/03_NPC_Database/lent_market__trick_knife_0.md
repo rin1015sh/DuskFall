@@ -20,8 +20,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 등 꺼진 골목 | 51,60 | `trick_knife_0` | 중립 | 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`) | [lm_knife](../04_Dialogue_Database/lm_knife.md) | `data/maps/lent_market.json:294` |
-| [하루장터](../02_World_and_Maps/lent_market.md) | 등 꺼진 골목 | 48,62 | `trick_knife_1` | 중립 | 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`) | [lm_knife](../04_Dialogue_Database/lm_knife.md) | `data/maps/lent_market.json:305` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 등 꺼진 골목 | 51,60 | `trick_knife_0` | 중립 | 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`) | [lm_knife](../04_Dialogue_Database/lm_knife.md) | `data/maps/lent_market.json:303` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 등 꺼진 골목 | 48,62 | `trick_knife_1` | 중립 | 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`) | [lm_knife](../04_Dialogue_Database/lm_knife.md) | `data/maps/lent_market.json:314` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_archer.webp`
 

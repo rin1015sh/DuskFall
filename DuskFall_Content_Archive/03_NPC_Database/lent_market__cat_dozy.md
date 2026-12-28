@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 모래 투기장 | 12,54 | `cat_dozy` | 중립 | 꺼짐(`ct_cruel`) | [sq_cat_dozy](../04_Dialogue_Database/sq_cat_dozy.md) | `data/maps/lent_market.json:58` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 모래 투기장 | 12,54 | `cat_dozy` | 중립 | 꺼짐(`ct_cruel`) | [sq_cat_dozy](../04_Dialogue_Database/sq_cat_dozy.md) | `data/maps/lent_market.json:67` |
 
 겉모습: 인형 설정 `{"hair": "#7a5434", "skin": "#a87a52", "skin2": "#dcc4a0"}` · 그림 `res://assets/actors/monsters/canyon_bat.webp`
 

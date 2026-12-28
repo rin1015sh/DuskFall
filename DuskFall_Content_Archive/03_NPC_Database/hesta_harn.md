@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 순례자 처마 | 45,66 | `hesta` | 중립 | 꺼짐(`nh_hesta_lie`) 그리고 꺼짐(`dead_hesta_harn`) | [nh_hesta](../04_Dialogue_Database/nh_hesta.md) | `data/maps/noonhold.json:26` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 순례자 처마 | 45,66 | `hesta` | 중립 | 꺼짐(`nh_hesta_lie`) 그리고 꺼짐(`dead_hesta_harn`) | [nh_hesta](../04_Dialogue_Database/nh_hesta.md) | `data/maps/noonhold.json:35` |
 
 겉모습: 인형 설정 `{"accent": "#a8864a", "hair": "#4a3020", "hair_style": "hair_bun", "outfit_parts": ["scarf"], "skin": "#c09070", "tunic": "#6a5a48"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

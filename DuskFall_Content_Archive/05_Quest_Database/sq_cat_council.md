@@ -157,7 +157,7 @@ flowchart TD
 
 조건: 깃발 `dead_mila`
 
-- [하루장터](../02_World_and_Maps/lent_market.md)의 [그릇 장수 밀라](../03_NPC_Database/mila.md)(`mila`) (`mila` 죽음) → [`dead_mila`](../10_World_State_and_Flags/flags_def.md#dead_mila) · `data/maps/lent_market.json:24`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 [그릇 장수 밀라](../03_NPC_Database/mila.md)(`mila`) (`mila` 죽음) → [`dead_mila`](../10_World_State_and_Flags/flags_def.md#dead_mila) · `data/maps/lent_market.json:33`
 
 ## 닫히는 조건
 

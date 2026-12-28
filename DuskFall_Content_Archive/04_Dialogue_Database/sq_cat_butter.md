@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [버터](../03_NPC_Database/lent_market__cat_butter.md)에게 말 걸기(칸 23,48) | 꺼짐(`ct_cruel`) | `data/maps/lent_market.json:94` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [버터](../03_NPC_Database/lent_market__cat_butter.md)에게 말 걸기(칸 23,48) | 꺼짐(`ct_cruel`) | `data/maps/lent_market.json:103` |
 
 ## 시작 노드
 

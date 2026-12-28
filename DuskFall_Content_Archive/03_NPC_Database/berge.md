@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 모래 투기장 | 26,52 | `berge` | 중립 | 항상 | [lm_berge](../04_Dialogue_Database/lm_berge.md) | `data/maps/lent_market.json:329` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 모래 투기장 | 26,52 | `berge` | 중립 | 항상 | [lm_berge](../04_Dialogue_Database/lm_berge.md) | `data/maps/lent_market.json:338` |
 
 겉모습: 인형 설정 `{"accent": "#c8a040", "hair": "#2e241c", "hair_style": "hair_short", "outfit_parts": ["tabard"], "skin": "#8a6040", "tunic": "#7a3a2a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

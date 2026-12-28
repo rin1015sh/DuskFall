@@ -25,7 +25,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 정오의 방 > 정오의 방 | 171,32 | `abbot_guard_0` | 중립 | 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`) | [st_abbot_guard_a](../04_Dialogue_Database/st_abbot_guard_a.md) | `data/maps/noonhold.json:47` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 정오의 방 > 정오의 방 | 171,32 | `abbot_guard_0` | 중립 | 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`) | [st_abbot_guard_a](../04_Dialogue_Database/st_abbot_guard_a.md) | `data/maps/noonhold.json:56` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/coffin_bearer.webp`
 

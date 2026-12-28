@@ -105,12 +105,12 @@ flowchart TD
 
 **대화 태그 `lm_nail`**
 
-- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 깨진 모래등 `broken_lamp` (살펴보기 성공) · `data/maps/lent_market.json:1036`
+- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 깨진 모래등 `broken_lamp` (살펴보기 성공) · `data/maps/lent_market.json:1049`
 
 **대화 태그 `lm_sift_seen`**
 
-- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 체질하는 상 `sift_tables` (살펴보기 성공) · `data/maps/lent_market.json:1057`
-- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 체질하는 상 `sift_tables` (살펴보기 실패) · `data/maps/lent_market.json:1057`
+- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 체질하는 상 `sift_tables` (살펴보기 성공) · `data/maps/lent_market.json:1070`
+- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 체질하는 상 `sift_tables` (살펴보기 실패) · `data/maps/lent_market.json:1070`
 
 **`lm_bern_told`**
 
@@ -122,11 +122,11 @@ flowchart TD
 
 **`lm_sand_burned`**
 
-- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `sift_furnace` (조건 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_share`); 장치 작동) · `data/maps/lent_market.json:970`
+- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `sift_furnace` (조건 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_share`); 장치 작동) · `data/maps/lent_market.json:981`
 
 **`lm_rally`**
 
-- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `market_bell` (조건 (`lm_nail` 또는 `lm_sift_seen` 또는 `lm_bern_told`) 그리고 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) 그리고 꺼짐(`lm_share`); 장치 작동) · `data/maps/lent_market.json:952`
+- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `market_bell` (조건 (`lm_nail` 또는 `lm_sift_seen` 또는 `lm_bern_told`) 그리고 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) 그리고 꺼짐(`lm_share`); 장치 작동) · `data/maps/lent_market.json:963`
 
 **`lm_share`**
 
@@ -153,7 +153,7 @@ flowchart TD
 
 조건: 대화 태그 `lm_nail`
 
-- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 깨진 모래등 `broken_lamp` (살펴보기 성공) → [`lm_nail`](../10_World_State_and_Flags/flags_klmn.md#lm_nail) · `data/maps/lent_market.json:1036`
+- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 깨진 모래등 `broken_lamp` (살펴보기 성공) → [`lm_nail`](../10_World_State_and_Flags/flags_klmn.md#lm_nail) · `data/maps/lent_market.json:1049`
 
 ### bern
 
@@ -173,8 +173,8 @@ flowchart TD
 
 조건: 대화 태그 `lm_sift_seen`
 
-- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 체질하는 상 `sift_tables` (살펴보기 성공) → [`lm_sift_seen`](../10_World_State_and_Flags/flags_klmn.md#lm_sift_seen) · `data/maps/lent_market.json:1057`
-- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 체질하는 상 `sift_tables` (살펴보기 실패) → [`lm_sift_seen`](../10_World_State_and_Flags/flags_klmn.md#lm_sift_seen) · `data/maps/lent_market.json:1057`
+- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 체질하는 상 `sift_tables` (살펴보기 성공) → [`lm_sift_seen`](../10_World_State_and_Flags/flags_klmn.md#lm_sift_seen) · `data/maps/lent_market.json:1070`
+- [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 체질하는 상 `sift_tables` (살펴보기 실패) → [`lm_sift_seen`](../10_World_State_and_Flags/flags_klmn.md#lm_sift_seen) · `data/maps/lent_market.json:1070`
 
 ### witness
 
@@ -206,10 +206,10 @@ flowchart TD
 조건: (깃발 `lm_market_freed` 그리고 아님 깃발 `lm_sand_burned`)
 
 - 대화 [lm_rally_talk/peace](../04_Dialogue_Database/lm_rally_talk.md#node-peace) 선택지 1 「(보낸다)」 (조건 `lm_sift_seen` 그리고 `lm_loophole`; 설득(매력) DC 12 성공) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/dialogues/lm_rally_talk.json:15`
-- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) (조건 `lm_uprising` 그리고 꺼짐(`lm_market_freed`); `salome_plaza` 죽음(death_flags)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:531`
-- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) (조건 `lm_uprising` 그리고 꺼짐(`lm_market_freed`); `salome_plaza` 물러남(HP 20%)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:531`
-- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) (조건 `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); `salome_sift` 죽음(death_flags)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:552`
-- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) (조건 `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); `salome_sift` 물러남(HP 20%)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:552`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) (조건 `lm_uprising` 그리고 꺼짐(`lm_market_freed`); `salome_plaza` 죽음(death_flags)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:540`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) (조건 `lm_uprising` 그리고 꺼짐(`lm_market_freed`); `salome_plaza` 물러남(HP 20%)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:540`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) (조건 `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); `salome_sift` 죽음(death_flags)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:561`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) (조건 `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); `salome_sift` 물러남(HP 20%)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:561`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +120(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: side, side_fight
 - `lm_sand_burned`이(가) 꺼져 있어야 한다
@@ -223,13 +223,13 @@ flowchart TD
 조건: (깃발 `lm_market_freed` 그리고 깃발 `lm_sand_burned`)
 
 - 대화 [lm_rally_talk/peace](../04_Dialogue_Database/lm_rally_talk.md#node-peace) 선택지 1 「(보낸다)」 (조건 `lm_sift_seen` 그리고 `lm_loophole`; 설득(매력) DC 12 성공) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/dialogues/lm_rally_talk.json:15`
-- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) (조건 `lm_uprising` 그리고 꺼짐(`lm_market_freed`); `salome_plaza` 죽음(death_flags)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:531`
-- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) (조건 `lm_uprising` 그리고 꺼짐(`lm_market_freed`); `salome_plaza` 물러남(HP 20%)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:531`
-- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) (조건 `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); `salome_sift` 죽음(death_flags)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:552`
-- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) (조건 `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); `salome_sift` 물러남(HP 20%)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:552`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) (조건 `lm_uprising` 그리고 꺼짐(`lm_market_freed`); `salome_plaza` 죽음(death_flags)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:540`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) (조건 `lm_uprising` 그리고 꺼짐(`lm_market_freed`); `salome_plaza` 물러남(HP 20%)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:540`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) (조건 `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); `salome_sift` 죽음(death_flags)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:561`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) (조건 `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); `salome_sift` 물러남(HP 20%)) → [`lm_market_freed`](../10_World_State_and_Flags/flags_klmn.md#lm_market_freed) · `data/maps/lent_market.json:561`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +120(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: side, side_fight
-- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `sift_furnace` (조건 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_share`); 장치 작동) → [`lm_sand_burned`](../10_World_State_and_Flags/flags_klmn.md#lm_sand_burned) · `data/maps/lent_market.json:970`
+- [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `sift_furnace` (조건 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_share`); 장치 작동) → [`lm_sand_burned`](../10_World_State_and_Flags/flags_klmn.md#lm_sand_burned) · `data/maps/lent_market.json:981`
 
 ### share — 완료
 

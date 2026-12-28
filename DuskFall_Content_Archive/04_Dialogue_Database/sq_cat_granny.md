@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [할멈](../03_NPC_Database/lent_market__cat_granny.md)에게 말 걸기(칸 44,61) | 꺼짐(`ct_cruel`) | `data/maps/lent_market.json:46` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [할멈](../03_NPC_Database/lent_market__cat_granny.md)에게 말 걸기(칸 44,61) | 꺼짐(`ct_cruel`) | `data/maps/lent_market.json:55` |
 
 ## 시작 노드
 

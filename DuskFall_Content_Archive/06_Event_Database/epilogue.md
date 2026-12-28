@@ -45,6 +45,9 @@
 |---|---|---|---|
 | `fenel_mother` | (깃발 `fenel_mother_woke` 그리고 깃발 `world_sun_set`) | 쉼터 첫 줄에서 깨어난 여자 앞에서, 페넬은 사흘을 서 있기만 했습니다. 넷째 날 먼저 입을 연 것은 여자였습니다. 밥은 먹었느냐고 물었습니다. 페넬은 그 말을 어느 장부에도 적지 않았습니다. | hills |
 | `fenel_name` | (깃발 `fenel_named` 그리고 깃발 `world_sun_set`) | 페넬은 장부를 새로 샀습니다. 첫 장에는 자기 이름을 적고, 나머지 장에는 저녁의 집에서 깨어난 사람들의 이름을 적었습니다. 갚아야 할 것은 한 줄도 적지 않았습니다. | hills |
+| `grushak_home` | (깃발 `gw_grushak_home` 그리고 아님 깃발 `dead_grushak` 그리고 (깃발 `act3_sun_set_free` 또는 깃발 `act3_rite_rewritten`)) | 그루샥은 할매에게 다 말했습니다. 버섯은 집채만 해졌고, 잠든 아이 여덟은 여든이 되었습니다. 할매는 끝까지 듣고 나서 지붕을 가리켰습니다. 비가 새고 있었습니다. | hills |
+| `mio_bell` | (깃발 `mio_mother_keeps_bell` 그리고 (깃발 `act3_sun_set_free` 또는 깃발 `act3_rite_rewritten`)) | 미오의 어머니는 저녁마다 종을 한 번 칩니다. 아이들은 그 소리를 밥 먹으라는 소리로 압니다. 미오는 늘 제일 늦게 들어옵니다. 무릎에 흙을 묻히고요. | road |
+| `renna_voice` | (깃발 `renna_told` 그리고 아님 깃발 `dead_renna`) | 레나는 종골 우물가에 서서 자기 목소리로 말했습니다. 쉰셋째 이름은 바엘 둔이라고. 욕이 먼저 나왔고, 그다음에 누가 모자를 벗었습니다. 요즘 레나는 쉰셋까지 세고 잠듭니다. | hills |
 | `orel_beds` | (깃발 `orel_turned` 그리고 깃발 `world_sun_set`) | 오렐의 여관에서는 아침마다 누군가 코를 골았습니다. 오렐은 깨우지 않고 내버려 두었습니다. 손님이 일어나 침상이 식으면, 그걸 다시 데워 놓았습니다. 편지는 [slow]더 쓰지 않았습니다.[/slow] | street |
 | `db_bell` | (깃발 `db_bell_right` 그리고 깃발 `act3_sun_set_free`) | 종골의 [gold]종[/gold]이 울렸습니다. 이번에는 밤이 왔다고 알리는 소리였습니다. 물가에 있던 노인 하나가 세어 보니 모두 [b]쉰두 번[/b]이었습니다. | hills |
 | `nh_dark` | (깃발 `nh_mirrors_dark` 그리고 깃발 `act3_sun_set_free`) | 한낮 수도원에서는 이제 하루에 세 번 밥을 먹습니다. 아침도 있고 점심도 있고 저녁도 있으니까요. 에드빈은 그중에서 저녁 종을 제일 좋아합니다. | hills |

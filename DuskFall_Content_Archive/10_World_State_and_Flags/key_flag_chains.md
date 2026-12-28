@@ -6,7 +6,7 @@
 
 ### act1_refugees_saved
 
-[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) · 켜는 곳 4 · 바꾸는 곳 51 · 막는 곳 14
+[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) · 켜는 곳 4 · 바꾸는 곳 51 · 막는 곳 15
 
 ```mermaid
 flowchart LR
@@ -58,7 +58,7 @@ flowchart LR
   x16 ==> x17
   x16 ==> x17
   x16 ==> x17
-  x18["그 밖의 53곳"]
+  x18["그 밖의 54곳"]
   x1 --> x18
   x7 -. "막음" .-> x6
   x19["대화 bond_bruna_3"]
@@ -106,7 +106,7 @@ flowchart LR
 
 ### act1_refugees_given
 
-[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act1_refugees_given) · 켜는 곳 1 · 바꾸는 곳 37 · 막는 곳 30
+[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act1_refugees_given) · 켜는 곳 1 · 바꾸는 곳 37 · 막는 곳 31
 
 ```mermaid
 flowchart LR
@@ -154,7 +154,7 @@ flowchart LR
   x14 ==> x15
   x14 ==> x15
   x14 ==> x15
-  x16["그 밖의 55곳"]
+  x16["그 밖의 56곳"]
   x1 --> x16
   x5 -. "막음" .-> x4
   x17["대화 bond_bruna_3"]
@@ -202,7 +202,7 @@ flowchart LR
 
 ### act1_odric_blackmailed
 
-[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act1_odric_blackmailed) · 켜는 곳 1 · 바꾸는 곳 47 · 막는 곳 13
+[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act1_odric_blackmailed) · 켜는 곳 1 · 바꾸는 곳 47 · 막는 곳 14
 
 ```mermaid
 flowchart LR
@@ -248,7 +248,7 @@ flowchart LR
   x13 ==> x14
   x13 ==> x14
   x13 ==> x14
-  x15["그 밖의 48곳"]
+  x15["그 밖의 49곳"]
   x1 --> x15
   x4 -. "막음" .-> x3
   x16["대화 bond_bruna_3"]
@@ -378,7 +378,7 @@ flowchart LR
   x17 -. "막음" .-> x19
   x34["퀘스트 남쪽 길의 고블린"]
   x17 --> x34
-  x35["그 밖의 1곳"]
+  x35["그 밖의 2곳"]
   x17 --> x35
   x36["이름의 책  grushak "]:::neg
   x18 -. "막음" .-> x36
@@ -782,7 +782,7 @@ flowchart LR
 
 ### act2_started
 
-[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act2_started) · 켜는 곳 1 · 바꾸는 곳 36 · 막는 곳 10
+[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act2_started) · 켜는 곳 1 · 바꾸는 곳 36 · 막는 곳 11
 
 ```mermaid
 flowchart LR
@@ -828,7 +828,7 @@ flowchart LR
   x13 ==> x14
   x13 ==> x14
   x13 ==> x14
-  x15["그 밖의 34곳"]
+  x15["그 밖의 35곳"]
   x1 --> x15
   x4 -. "막음" .-> x3
   x16["대화 bond_bruna_3"]
@@ -2248,7 +2248,7 @@ flowchart LR
   x13 --> x36
   x37["에필로그  regions/sanctuary "]
   x13 --> x37
-  x38["그 밖의 5곳"]
+  x38["그 밖의 7곳"]
   x13 --> x38
 ```
 
@@ -2354,7 +2354,7 @@ flowchart LR
   x17 --> x41
   x42["에필로그  regions/sanctuary "]
   x17 --> x42
-  x43["그 밖의 5곳"]
+  x43["그 밖의 7곳"]
   x17 --> x43
 ```
 
@@ -2392,7 +2392,7 @@ flowchart LR
 
 ### act3_sun_set_free
 
-[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act3_sun_set_free) · 켜는 곳 2 · 바꾸는 곳 28 · 막는 곳 0
+[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act3_sun_set_free) · 켜는 곳 2 · 바꾸는 곳 30 · 막는 곳 0
 
 ```mermaid
 flowchart LR
@@ -2422,13 +2422,13 @@ flowchart LR
   x1 --> x11
   x12["에필로그  regions/ashcloaks "]
   x1 --> x12
-  x13["에필로그  byroads/db_bell "]
+  x13["에필로그  byroads/grushak_home "]
   x1 --> x13
-  x14["에필로그  byroads/nh_dark "]
+  x14["에필로그  byroads/mio_bell "]
   x1 --> x14
-  x15["에필로그  byroads/nh_bright "]
+  x15["에필로그  byroads/db_bell "]
   x1 --> x15
-  x16["그 밖의 16곳"]
+  x16["그 밖의 18곳"]
   x1 --> x16
 ```
 
@@ -2508,7 +2508,7 @@ flowchart LR
 
 ### act3_rite_rewritten
 
-[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act3_rite_rewritten) · 켜는 곳 1 · 바꾸는 곳 10 · 막는 곳 0
+[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act3_rite_rewritten) · 켜는 곳 1 · 바꾸는 곳 12 · 막는 곳 0
 
 ```mermaid
 flowchart LR
@@ -2532,12 +2532,16 @@ flowchart LR
   x1 --> x8
   x9["에필로그  regions/ashcloaks "]
   x1 --> x9
-  x10["에필로그  torvan/torvan_3 "]
+  x10["에필로그  byroads/grushak_home "]
   x1 --> x10
-  x11["에필로그  isern/isern_3 "]
+  x11["에필로그  byroads/mio_bell "]
   x1 --> x11
-  x12["에필로그  bruna/bruna_1 "]
+  x12["에필로그  torvan/torvan_3 "]
   x1 --> x12
+  x13["에필로그  isern/isern_3 "]
+  x1 --> x13
+  x14["에필로그  bruna/bruna_1 "]
+  x1 --> x14
 ```
 
 ### act3_gnomon_shattered

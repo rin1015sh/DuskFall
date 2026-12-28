@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [이렌 콜](../03_NPC_Database/iren.md)에게 말 걸기(칸 62,15) | `iren_withdrew` 그리고 꺼짐(`iren_recruited`) | `data/maps/house_of_evening.json:137` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [이렌 콜](../03_NPC_Database/iren.md)에게 말 걸기(칸 62,15) | `iren_withdrew` 그리고 꺼짐(`iren_recruited`) | `data/maps/house_of_evening.json:143` |
 | 구역 진입: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 구역 「shelter_old」(`shelter_old`) · 필요한 인물 `iren` | (`iren_recruited` 또는 `iren_withdrew`) | `data/dialogues/iren_hospice.json:5` |
 
 ## 시작 노드

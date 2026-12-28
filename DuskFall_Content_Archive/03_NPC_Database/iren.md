@@ -37,9 +37,9 @@
 | [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md) | — | 13,21 | `iren` | 동료 | (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`) | [recruit_iren_camp](../04_Dialogue_Database/recruit_iren_camp.md) | `data/maps/camp_marsh.json:311` |
 | [눈막이 캠프](../02_World_and_Maps/camp_snow.md) | — | 13,21 | `iren` | 동료 | (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`) | [recruit_iren_camp](../04_Dialogue_Database/recruit_iren_camp.md) | `data/maps/camp_snow.json:317` |
 | [해시계탑](../02_World_and_Maps/gnomon.md) | (이름 없는 구역 `gnomon_top`) > 꼭대기 — 해시계 바늘 끝 | 186,44 | `iren_foe` | 적 | `iren_fought_last` | — | `data/maps/gnomon.json:1256` |
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 지하 쉼터 | 100,49 | `iren_guard` | 동료 | 꺼짐(`iren_recruited`) 그리고 꺼짐(`iren_withdrew`) | [iren_shelter_guard](../04_Dialogue_Database/iren_shelter_guard.md) | `data/maps/house_of_evening.json:126` |
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | (이름 없는 구역 `shelter_old`) > 지하 쉼터 | 62,15 | `iren` | 동료 | `iren_withdrew` 그리고 꺼짐(`iren_recruited`) | [iren_hospice](../04_Dialogue_Database/iren_hospice.md) | `data/maps/house_of_evening.json:137` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | (이름 없는 구역 `tithe_gate`) | 110,97 | `iren` | 동료 | 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`) | [iren_tithe](../04_Dialogue_Database/iren_tithe.md) | `data/maps/vartan_march.json:245` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 지하 쉼터 | 100,49 | `iren_guard` | 동료 | 꺼짐(`iren_recruited`) 그리고 꺼짐(`iren_withdrew`) | [iren_shelter_guard](../04_Dialogue_Database/iren_shelter_guard.md) | `data/maps/house_of_evening.json:132` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | (이름 없는 구역 `shelter_old`) > 지하 쉼터 | 62,15 | `iren` | 동료 | `iren_withdrew` 그리고 꺼짐(`iren_recruited`) | [iren_hospice](../04_Dialogue_Database/iren_hospice.md) | `data/maps/house_of_evening.json:143` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | (이름 없는 구역 `tithe_gate`) | 110,97 | `iren` | 동료 | 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`) | [iren_tithe](../04_Dialogue_Database/iren_tithe.md) | `data/maps/vartan_march.json:271` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_archer.webp`
 
@@ -330,8 +330,8 @@
 | 언제 | 원문 | 원본 |
 |---|---|---|
 | HP 50% — 「이렌 — 맹세를 버린다」 | 왕께 드린 맹세였다. 이제 나한테 남은 건 이 칼뿐이야. | `data/monsters/iren_foe.json:1` |
-| HP 15% 이하에서 물러날 때(저녁의 집 본원) | …여기까지예요. 원장님을… 부탁드려요. | `data/maps/house_of_evening.json:126` |
-| HP 15% 이하에서 물러날 때(바르탄 영지) | …여기까지입니다. 경계 안에서 다시 뵙지요. | `data/maps/vartan_march.json:245` |
+| HP 15% 이하에서 물러날 때(저녁의 집 본원) | …여기까지예요. 원장님을… 부탁드려요. | `data/maps/house_of_evening.json:132` |
+| HP 15% 이하에서 물러날 때(바르탄 영지) | …여기까지입니다. 경계 안에서 다시 뵙지요. | `data/maps/vartan_march.json:271` |
 | 마지막 전투의 약속 발동(상대 vesperon) | 손, 놓지 마세요. 한 번은 돌아올게요. | `data/content/vows.json:75` |
 
 ## 결말 뒤 이야기

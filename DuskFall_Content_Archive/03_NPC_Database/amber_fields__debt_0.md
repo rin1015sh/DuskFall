@@ -20,8 +20,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `debt_ambush`) | 50,88 | `debt_0` | 중립 | `act1_odric_blackmailed` | [st_debt_monk](../04_Dialogue_Database/st_debt_monk.md) | `data/maps/amber_fields.json:1181` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `debt_ambush`) | 50,93 | `debt_1` | 중립 | `act1_odric_blackmailed` | [st_debt_monk](../04_Dialogue_Database/st_debt_monk.md) | `data/maps/amber_fields.json:1192` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `debt_ambush`) | 50,88 | `debt_0` | 중립 | `act1_odric_blackmailed` | [st_debt_monk](../04_Dialogue_Database/st_debt_monk.md) | `data/maps/amber_fields.json:1205` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `debt_ambush`) | 50,93 | `debt_1` | 중립 | `act1_odric_blackmailed` | [st_debt_monk](../04_Dialogue_Database/st_debt_monk.md) | `data/maps/amber_fields.json:1216` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/coffin_bearer.webp`
 

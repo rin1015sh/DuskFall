@@ -25,7 +25,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [종골](../02_World_and_Maps/drowned_bells.md) | 종 구덩이 > 종 구덩이 | 148,16 | `hagen_rote` | 적 | 꺼짐(`db_hagen_done`) | [db_hagen](../04_Dialogue_Database/db_hagen.md) | `data/maps/drowned_bells.json:153` |
+| [종골](../02_World_and_Maps/drowned_bells.md) | 종 구덩이 > 종 구덩이 | 148,16 | `hagen_rote` | 적 | 꺼짐(`db_hagen_done`) | [db_hagen](../04_Dialogue_Database/db_hagen.md) | `data/maps/drowned_bells.json:162` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/grave_keeper.webp`
 

@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 북문 앞마당 | 28,23 | `felik_market` | 중립 | `bt_met` | [sq_felik_market](../04_Dialogue_Database/sq_felik_market.md) | `data/maps/lent_market.json:118` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 북문 앞마당 | 28,23 | `felik_market` | 중립 | `bt_met` | [sq_felik_market](../04_Dialogue_Database/sq_felik_market.md) | `data/maps/lent_market.json:127` |
 
 겉모습: 인형 설정 `{"hair": "#6a5a48", "skin": "#c89a78", "tunic": "#7a6238", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

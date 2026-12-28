@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [점등인 카일렌 모르](../03_NPC_Database/lamplighter.md)에게 말 걸기(칸 133,64) | 조건 없음(항상) | `data/maps/calledan.json:285` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [점등인 카일렌 모르](../03_NPC_Database/lamplighter.md)에게 말 걸기(칸 133,64) | 조건 없음(항상) | `data/maps/calledan.json:305` |
 | 구역 진입: [왕도 칼레단](../02_World_and_Maps/calledan.md) 구역 「lamp_front」(`lamp_front`) · 필요한 인물 `lamplighter` · 조건이 맞는 동안 되풀이 | 꺼짐(`gate_open`) | `data/dialogues/gnomon_gate.json:196` |
 
 ## 시작 노드

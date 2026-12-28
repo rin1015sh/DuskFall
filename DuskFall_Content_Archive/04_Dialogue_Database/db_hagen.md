@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [종골](../02_World_and_Maps/drowned_bells.md)의 [물에 묻힌 종장이 하겐](../03_NPC_Database/hagen_rote.md)에게 말 걸기(칸 148,16) | 꺼짐(`db_hagen_done`) | `data/maps/drowned_bells.json:153` |
+| [종골](../02_World_and_Maps/drowned_bells.md)의 [물에 묻힌 종장이 하겐](../03_NPC_Database/hagen_rote.md)에게 말 걸기(칸 148,16) | 꺼짐(`db_hagen_done`) | `data/maps/drowned_bells.json:162` |
 | 구역 진입: [종골](../02_World_and_Maps/drowned_bells.md) 구역 「종 구덩이」(`bell_pit`) · 필요한 인물 `hagen_rote` | 꺼짐(`db_hagen_done`) | `data/dialogues/db_hagen.json:8` |
 
 ## 시작 노드

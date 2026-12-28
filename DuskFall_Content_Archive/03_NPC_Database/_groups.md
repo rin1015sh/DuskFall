@@ -26,8 +26,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 떨어진 해 구덩이 | 100,30 | `crater_scout_0` | 적 | 꺼짐(`ashcloak_truce`) 그리고 꺼짐(`ashcloak_allied`) | — | `data/maps/amber_fields.json:1058` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 떨어진 해 구덩이 | 108,28 | `crater_scout_1` | 적 | 꺼짐(`ashcloak_truce`) 그리고 꺼짐(`ashcloak_allied`) | — | `data/maps/amber_fields.json:1078` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 떨어진 해 구덩이 | 100,30 | `crater_scout_0` | 적 | 꺼짐(`ashcloak_truce`) 그리고 꺼짐(`ashcloak_allied`) | — | `data/maps/amber_fields.json:1082` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 떨어진 해 구덩이 | 108,28 | `crater_scout_1` | 적 | 꺼짐(`ashcloak_truce`) 그리고 꺼짐(`ashcloak_allied`) | — | `data/maps/amber_fields.json:1102` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_archer.webp`
 
@@ -55,7 +55,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `field_wraiths_a`) | 140,97 | `field_wraith_a_2` | 적 | 항상 | — | `data/maps/amber_fields.json:1226` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `field_wraiths_a`) | 140,97 | `field_wraith_a_2` | 적 | 항상 | — | `data/maps/amber_fields.json:1250` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/wraith.webp`
 
@@ -83,7 +83,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 꺼진 등불 길 | 110,75 | `lamp_shade_2` | 적 | 항상 | — | `data/maps/amber_fields.json:1234` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 꺼진 등불 길 | 110,75 | `lamp_shade_2` | 적 | 항상 | — | `data/maps/amber_fields.json:1258` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/wraith.webp`
 
@@ -111,8 +111,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 멈춘 축제 행렬 | 139,78 | `rr_house_3` | 적 | `house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`) | — | `data/maps/amber_fields.json:1269` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 멈춘 축제 행렬 | 130,80 | `rr_house_4` | 적 | `house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`) | — | `data/maps/amber_fields.json:1279` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 멈춘 축제 행렬 | 139,78 | `rr_house_3` | 적 | `house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`) | — | `data/maps/amber_fields.json:1293` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 멈춘 축제 행렬 | 130,80 | `rr_house_4` | 적 | `house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`) | — | `data/maps/amber_fields.json:1303` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/dried_pilgrim.webp`, `res://assets/actors/monsters/coffin_bearer.webp`
 
@@ -140,11 +140,11 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 멈춘 축제 행렬 | 135,80 | `rr_ashcloak_1` | 적 | 꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`) | — | `data/maps/amber_fields.json:1301` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 멈춘 축제 행렬 | 137,75 | `rr_ashcloak_2` | 적 | 꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`) | — | `data/maps/amber_fields.json:1311` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 멈춘 축제 행렬 | 139,78 | `rr_ashcloak_3` | 적 | 꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`) | — | `data/maps/amber_fields.json:1321` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 멈춘 축제 행렬 | 130,80 | `rr_ashcloak_4` | 적 | 꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`) | — | `data/maps/amber_fields.json:1331` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 멈춘 축제 행렬 | 134,70 | `rr_ashcloak_5` | 적 | 꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`) | — | `data/maps/amber_fields.json:1341` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 멈춘 축제 행렬 | 135,80 | `rr_ashcloak_1` | 적 | 꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`) | — | `data/maps/amber_fields.json:1325` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 멈춘 축제 행렬 | 137,75 | `rr_ashcloak_2` | 적 | 꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`) | — | `data/maps/amber_fields.json:1335` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 멈춘 축제 행렬 | 139,78 | `rr_ashcloak_3` | 적 | 꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`) | — | `data/maps/amber_fields.json:1345` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 멈춘 축제 행렬 | 130,80 | `rr_ashcloak_4` | 적 | 꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`) | — | `data/maps/amber_fields.json:1355` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 멈춘 축제 행렬 | 134,70 | `rr_ashcloak_5` | 적 | 꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`) | — | `data/maps/amber_fields.json:1365` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_archer.webp`
 
@@ -172,12 +172,12 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 길가 사당 | 75,105 | `shrine_dead_a` | 적 | `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) | — | `data/maps/ashbrook_vale.json:759` |
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 길가 사당 | 78,104 | `shrine_dead_b` | 적 | `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) | — | `data/maps/ashbrook_vale.json:768` |
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 길가 사당 | 81,106 | `shrine_dead_c` | 적 | `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) | — | `data/maps/ashbrook_vale.json:777` |
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 골짜기 남쪽 길목 > 길가 사당 | 75,114 | `shrine_dead_d` | 적 | `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) | — | `data/maps/ashbrook_vale.json:786` |
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 골짜기 남쪽 길목 > 길가 사당 | 78,115 | `shrine_dead_e` | 적 | `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) | — | `data/maps/ashbrook_vale.json:795` |
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 길가 사당 | 81,113 | `shrine_dead_f` | 적 | `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) | — | `data/maps/ashbrook_vale.json:804` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 길가 사당 | 75,105 | `shrine_dead_a` | 적 | `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) | — | `data/maps/ashbrook_vale.json:773` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 길가 사당 | 78,104 | `shrine_dead_b` | 적 | `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) | — | `data/maps/ashbrook_vale.json:782` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 길가 사당 | 81,106 | `shrine_dead_c` | 적 | `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) | — | `data/maps/ashbrook_vale.json:791` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 골짜기 남쪽 길목 > 길가 사당 | 75,114 | `shrine_dead_d` | 적 | `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) | — | `data/maps/ashbrook_vale.json:800` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 골짜기 남쪽 길목 > 길가 사당 | 78,115 | `shrine_dead_e` | 적 | `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) | — | `data/maps/ashbrook_vale.json:809` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 길가 사당 | 81,113 | `shrine_dead_f` | 적 | `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) | — | `data/maps/ashbrook_vale.json:818` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/deadman.webp`, `res://assets/actors/monsters/skeleton_warrior.webp`
 
@@ -213,7 +213,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 거리 | 24,76 | `fest_wraith_2` | 적 | 항상 | — | `data/maps/calledan.json:42` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 거리 | 24,76 | `fest_wraith_2` | 적 | 항상 | — | `data/maps/calledan.json:62` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/wraith.webp`
 
@@ -241,10 +241,10 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 68,66 | `block_knight_0` | 적 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain` | — | `data/maps/calledan.json:157` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 82,66 | `block_knight_1` | 적 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain` | — | `data/maps/calledan.json:166` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 70,72 | `block_knight_2` | 적 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain` | — | `data/maps/calledan.json:175` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 80,72 | `block_knight_3` | 적 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain` | — | `data/maps/calledan.json:184` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 68,66 | `block_knight_0` | 적 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain` | — | `data/maps/calledan.json:177` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 82,66 | `block_knight_1` | 적 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain` | — | `data/maps/calledan.json:186` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 70,72 | `block_knight_2` | 적 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain` | — | `data/maps/calledan.json:195` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 80,72 | `block_knight_3` | 적 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain` | — | `data/maps/calledan.json:204` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_archer.webp`
 
@@ -272,8 +272,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 70,69 | `block_priest_0` | 적 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` | — | `data/maps/calledan.json:202` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 81,69 | `block_priest_1` | 적 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` | — | `data/maps/calledan.json:211` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 70,69 | `block_priest_0` | 적 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` | — | `data/maps/calledan.json:222` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 81,69 | `block_priest_1` | 적 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` | — | `data/maps/calledan.json:231` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/dried_pilgrim.webp`
 
@@ -301,9 +301,9 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 69,68 | `block_mage_0` | 적 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 꺼짐(`house_kept_freed`) | — | `data/maps/calledan.json:220` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 82,68 | `block_mage_1` | 적 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 꺼짐(`house_kept_freed`) | — | `data/maps/calledan.json:229` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 75,73 | `block_mage_2` | 적 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 꺼짐(`house_kept_freed`) | — | `data/maps/calledan.json:238` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 69,68 | `block_mage_0` | 적 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 꺼짐(`house_kept_freed`) | — | `data/maps/calledan.json:240` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 82,68 | `block_mage_1` | 적 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 꺼짐(`house_kept_freed`) | — | `data/maps/calledan.json:249` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 75,73 | `block_mage_2` | 적 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 꺼짐(`house_kept_freed`) | — | `data/maps/calledan.json:258` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/grave_keeper.webp`
 
@@ -339,7 +339,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 마른 폭포 협곡 | 17,66 | `gorge_ash_3` | 적 | 항상 | — | `data/maps/noonhold.json:54` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 마른 폭포 협곡 | 17,66 | `gorge_ash_3` | 적 | 항상 | — | `data/maps/noonhold.json:63` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/grave_keeper.webp`
 
@@ -367,12 +367,12 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [올루네 사원](../02_World_and_Maps/olune_sanctum.md) | (이름 없는 구역 `cloister`) | 35,38 | `court_priest_0` | 적 | 꺼짐(`os_priests_rest`) | — | `data/maps/olune_sanctum.json:53` |
-| [올루네 사원](../02_World_and_Maps/olune_sanctum.md) | (이름 없는 구역 `cloister`) | 38,39 | `court_priest_1` | 적 | 꺼짐(`os_priests_rest`) | — | `data/maps/olune_sanctum.json:54` |
-| [올루네 사원](../02_World_and_Maps/olune_sanctum.md) | (이름 없는 구역 `cloister`) | 43,39 | `court_priest_2` | 적 | 꺼짐(`os_priests_rest`) | — | `data/maps/olune_sanctum.json:55` |
-| [올루네 사원](../02_World_and_Maps/olune_sanctum.md) | (이름 없는 구역 `cloister`) | 34,41 | `court_priest_3` | 적 | 꺼짐(`os_priests_rest`) | — | `data/maps/olune_sanctum.json:56` |
-| [올루네 사원](../02_World_and_Maps/olune_sanctum.md) | (이름 없는 구역 `cloister`) | 38,42 | `court_priest_4` | 적 | 꺼짐(`os_priests_rest`) | — | `data/maps/olune_sanctum.json:57` |
-| [올루네 사원](../02_World_and_Maps/olune_sanctum.md) | (이름 없는 구역 `cloister`) | 43,42 | `court_priest_5` | 적 | 꺼짐(`os_priests_rest`) | — | `data/maps/olune_sanctum.json:58` |
+| [올루네 사원](../02_World_and_Maps/olune_sanctum.md) | (이름 없는 구역 `cloister`) | 35,38 | `court_priest_0` | 적 | 꺼짐(`os_priests_rest`) | — | `data/maps/olune_sanctum.json:63` |
+| [올루네 사원](../02_World_and_Maps/olune_sanctum.md) | (이름 없는 구역 `cloister`) | 38,39 | `court_priest_1` | 적 | 꺼짐(`os_priests_rest`) | — | `data/maps/olune_sanctum.json:64` |
+| [올루네 사원](../02_World_and_Maps/olune_sanctum.md) | (이름 없는 구역 `cloister`) | 43,39 | `court_priest_2` | 적 | 꺼짐(`os_priests_rest`) | — | `data/maps/olune_sanctum.json:65` |
+| [올루네 사원](../02_World_and_Maps/olune_sanctum.md) | (이름 없는 구역 `cloister`) | 34,41 | `court_priest_3` | 적 | 꺼짐(`os_priests_rest`) | — | `data/maps/olune_sanctum.json:66` |
+| [올루네 사원](../02_World_and_Maps/olune_sanctum.md) | (이름 없는 구역 `cloister`) | 38,42 | `court_priest_4` | 적 | 꺼짐(`os_priests_rest`) | — | `data/maps/olune_sanctum.json:67` |
+| [올루네 사원](../02_World_and_Maps/olune_sanctum.md) | (이름 없는 구역 `cloister`) | 43,42 | `court_priest_5` | 적 | 꺼짐(`os_priests_rest`) | — | `data/maps/olune_sanctum.json:68` |
 
 겉모습: 인형 설정 `{"accent": "#c8a868", "accent2": "#8a5a2a", "outfit_parts": ["stole"], "tunic": "#7d6a4a"}` · 그림 `res://assets/actors/monsters/wraith.webp`
 
@@ -434,7 +434,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | 일곱째 관문 광장 | 32,60 | `square_wraith_4` | 적 | 꺼짐(`seventh_anchor_cut`) | — | `data/maps/seventh_gate.json:790` |
+| [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | 일곱째 관문 광장 | 32,60 | `square_wraith_4` | 적 | 꺼짐(`seventh_anchor_cut`) | — | `data/maps/seventh_gate.json:814` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/ghoul.webp`
 
@@ -645,6 +645,6 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 버려진 초소 | 135,53 | `amber_wraith_2` | 적 | 항상 | — | `data/maps/vartan_march.json:440` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 버려진 초소 | 135,53 | `amber_wraith_2` | 적 | 항상 | — | `data/maps/vartan_march.json:466` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/ghoul.webp`

@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [별배 무덤](../02_World_and_Maps/starwreck.md)의 [선장 오르마](../03_NPC_Database/starwreck__echo_0.md)에게 말 걸기(칸 158,33) | 꺼짐(`sw_loop_broken`) | `data/maps/starwreck.json:128` |
+| [별배 무덤](../02_World_and_Maps/starwreck.md)의 [선장 오르마](../03_NPC_Database/starwreck__echo_0.md)에게 말 걸기(칸 158,33) | 꺼짐(`sw_loop_broken`) | `data/maps/starwreck.json:137` |
 | 구역 진입: [별배 무덤](../02_World_and_Maps/starwreck.md) 구역 「기운 갑판」(`ship_deck`) · 필요한 인물 `echo_0` | 꺼짐(`sw_loop_broken`) 그리고 꺼짐(`sw_aboard`) | `data/dialogues/sw_captain.json:9` |
 
 ## 시작 노드

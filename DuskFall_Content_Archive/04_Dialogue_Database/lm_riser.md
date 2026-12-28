@@ -16,9 +16,9 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [일어선 빚꾼](../03_NPC_Database/lent_market__riser_0.md)에게 말 걸기(칸 32,43) | `lm_crowd_won` | `data/maps/lent_market.json:572` |
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [일어선 빚꾼](../03_NPC_Database/lent_market__riser_0.md)에게 말 걸기(칸 37,44) | `lm_crowd_won` | `data/maps/lent_market.json:583` |
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [일어선 빚꾼](../03_NPC_Database/lent_market__riser_0.md)에게 말 걸기(칸 40,45) | `lm_crowd_won` | `data/maps/lent_market.json:594` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [일어선 빚꾼](../03_NPC_Database/lent_market__riser_0.md)에게 말 걸기(칸 32,43) | `lm_crowd_won` | `data/maps/lent_market.json:581` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [일어선 빚꾼](../03_NPC_Database/lent_market__riser_0.md)에게 말 걸기(칸 37,44) | `lm_crowd_won` | `data/maps/lent_market.json:592` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [일어선 빚꾼](../03_NPC_Database/lent_market__riser_0.md)에게 말 걸기(칸 40,45) | `lm_crowd_won` | `data/maps/lent_market.json:603` |
 
 ## 시작 노드
 

@@ -273,7 +273,7 @@
 
 `madi_glass` · 금화 520 · 유리와 별쇠. · 원본 `data/content/regions/starwreck_shops.json:5`
 
-여는 곳: 대화 [sw_madi/greet](../04_Dialogue_Database/sw_madi.md#node-greet) 선택지 1 · 주인: madi · 공동체 별난파 해변
+여는 곳: 대화 [sw_madi/greet](../04_Dialogue_Database/sw_madi.md#node-greet) 선택지 1; 대화 [sw_madi/waiting](../04_Dialogue_Database/sw_madi.md#node-waiting) 선택지 2 · 주인: madi · 공동체 별난파 해변
 
 | 물건 | 수량 | 기본값 |
 |---|---|---|

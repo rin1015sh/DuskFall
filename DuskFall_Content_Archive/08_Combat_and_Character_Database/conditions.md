@@ -1,42 +1,42 @@
 # 상태
 
-248개. 쓰는 곳은 데이터에서 id를 찾은 수다.
+263개. 쓰는 곳은 데이터에서 id를 찾은 수다.
 
 | 상태 | 갈래 | 설명(원본 메모) | 쓰는 곳 | 원본 |
 |---|---|---|---|---|
-| 실명 (`blinded`) | srd | 시야 원뿔 0(5단계). | 몬스터 11, 주문 5, 상태 3, 무기 행동 4, 아이템 14, 표면 2 | `data/rules/conditions.json:5` |
-| 매혹 (`charmed`) | srd | 매혹한 자를 공격하거나 피해·마법 효과의 대상으로 삼을 수 없다. | 주문 4, 몬스터 13, 아이템 6, 클래스 3, 상태 5, 무기 행동 1 | `data/rules/conditions.json:34` |
-| 공포 (`frightened`) | srd | BG3: 움직일 수 없고, 공격·능력 판정 불리(원인이 보이든 말든). | 아이템 10, 몬스터 19, 클래스 3, 상태 6, 무기 행동 5, 주문 1 | `data/rules/conditions.json:59` |
-| 행동 불능 (`incapacitated`) | srd | BG3: 행동·보너스 행동·반응·이동 불가, 집중 깨짐. | 상태 11, 주문 2 | `data/rules/conditions.json:88` |
-| 투명 (`invisible`) | srd | 숨기 성공도 이 상태로 나타낸다(원문 Hide, source 'hide'). 젖으면 풀린다(4단계 투명 행). 숨기로 얻은 투명이 젖음에 풀리는지는 5단계에서 다시 정한다. | 몬스터 2, 상태 3, 아이템 1, 주문 2 | `data/rules/conditions.json:106` |
-| 마비 (`paralyzed`) | srd | BG3: 이동·행동·반응 불가, 받는 공격 유리, 3m(2칸) 안 공격은 치명타, 근력·민첩 내성 자동 실패. | 몬스터 13, 상태 2, 아이템 4, 주문 2 | `data/rules/conditions.json:137` |
-| 석화 (`petrified`) | srd | — | 몬스터 12, 아이템 1 | `data/rules/conditions.json:168` |
-| 중독 (`poisoned`) | srd | — | 몬스터 53, 상태 9, 아이템 11, 클래스 2, 주문 4, 표면 1 | `data/rules/conditions.json:208` |
-| 넘어짐 (`prone`) | srd | BG3: 넘어진 동안 행동·보너스 행동·반응 불가(일어나면 이어서), 근력·민첩 내성 불리, 2칸(3m) 안 공격은 유리(원거리 불리 없음). 일어서기 = 남은 이동력 절반(턴 시작에 자동). 넘어지면 집중이 끊기고, 자기 턴이면 턴이 끝난다. | 몬스터 26, 아이템 12, 상태 4, 주문 6, 무기 행동 6, 표면 3, 클래스 1 | `data/rules/conditions.json:233` |
-| 속박 (`restrained`) | srd | 거미줄과 몬스터 붙잡기 대체에도 쓴다(4단계). | 무기 행동 1, 주문 4, 상태 4, 몬스터 5, 아이템 4, 표면 1 | `data/rules/conditions.json:275` |
-| 기절 (`stunned`) | srd | — | 아이템 4 | `data/rules/conditions.json:313` |
-| 의식 불명 (`unconscious`) | srd | BG3 쓰러짐: 근접 공격은 거리와 상관없이(리치 무기 포함) 늘 치명타. 회복하면 일어선다(넘어짐도 풀림). | 몬스터 3, 상태 1 | `data/rules/conditions.json:341` |
-| 젖음 (`wet`) | environment | 물에서 나온 뒤 2턴. 연소와 함께 있을 수 없다(4단계 중첩 규칙 5). | 표면 4, 상태 1, 몬스터 3, 아이템 1 | `data/rules/conditions.json:380` |
-| 냉기 (`chilled`) | environment | BG3 냉기: 냉기 취약·화염 저항. 젖음과 만나면 빙결. 지속은 턴 시작에 준다(changes/4 2026-12-11). | 주문 3, 상태 1, 표면 1, 아이템 3 | `data/rules/conditions.json:421` |
+| 실명 (`blinded`) | srd | 시야 원뿔 0(5단계). | 아이템 14, 몬스터 16, 주문 5, 상태 4, 무기 행동 4, 표면 2 | `data/rules/conditions.json:5` |
+| 매혹 (`charmed`) | srd | 매혹한 자를 공격하거나 피해·마법 효과의 대상으로 삼을 수 없다. | 몬스터 31, 상태 5, 아이템 6, 클래스 3, 무기 행동 1, 주문 4 | `data/rules/conditions.json:34` |
+| 공포 (`frightened`) | srd | BG3: 움직일 수 없고, 공격·능력 판정 불리(원인이 보이든 말든). | 몬스터 40, 아이템 10, 주문 1, 상태 6, 무기 행동 5, 클래스 3 | `data/rules/conditions.json:59` |
+| 행동 불능 (`incapacitated`) | srd | BG3: 행동·보너스 행동·반응·이동 불가, 집중 깨짐. | 상태 12, 주문 2 | `data/rules/conditions.json:88` |
+| 투명 (`invisible`) | srd | 숨기 성공도 이 상태로 나타낸다(원문 Hide, source 'hide'). 젖으면 풀린다(4단계 투명 행). 숨기로 얻은 투명이 젖음에 풀리는지는 5단계에서 다시 정한다. | 상태 3, 주문 2, 몬스터 2, 아이템 1 | `data/rules/conditions.json:106` |
+| 마비 (`paralyzed`) | srd | BG3: 이동·행동·반응 불가, 받는 공격 유리, 3m(2칸) 안 공격은 치명타, 근력·민첩 내성 자동 실패. | 몬스터 26, 아이템 4, 상태 2, 주문 2 | `data/rules/conditions.json:137` |
+| 석화 (`petrified`) | srd | — | 몬스터 27, 아이템 1 | `data/rules/conditions.json:168` |
+| 중독 (`poisoned`) | srd | — | 몬스터 84, 상태 10, 아이템 11, 주문 4, 표면 1, 클래스 2 | `data/rules/conditions.json:208` |
+| 넘어짐 (`prone`) | srd | BG3: 넘어진 동안 행동·보너스 행동·반응 불가(일어나면 이어서), 근력·민첩 내성 불리, 2칸(3m) 안 공격은 유리(원거리 불리 없음). 일어서기 = 남은 이동력 절반(턴 시작에 자동). 넘어지면 집중이 끊기고, 자기 턴이면 턴이 끝난다. | 몬스터 50, 주문 6, 아이템 12, 무기 행동 6, 표면 3, 상태 4, 클래스 1 | `data/rules/conditions.json:233` |
+| 속박 (`restrained`) | srd | 거미줄과 몬스터 붙잡기 대체에도 쓴다(4단계). | 몬스터 27, 아이템 4, 상태 8, 무기 행동 1, 표면 1, 주문 4 | `data/rules/conditions.json:275` |
+| 기절 (`stunned`) | srd | — | 몬스터 3, 아이템 4 | `data/rules/conditions.json:313` |
+| 의식 불명 (`unconscious`) | srd | BG3 쓰러짐: 근접 공격은 거리와 상관없이(리치 무기 포함) 늘 치명타. 회복하면 일어선다(넘어짐도 풀림). | 몬스터 10, 상태 1 | `data/rules/conditions.json:341` |
+| 젖음 (`wet`) | environment | 물에서 나온 뒤 2턴. 연소와 함께 있을 수 없다(4단계 중첩 규칙 5). | 몬스터 4, 표면 4, 상태 1, 아이템 1 | `data/rules/conditions.json:380` |
+| 냉기 (`chilled`) | environment | BG3 냉기: 냉기 취약·화염 저항. 젖음과 만나면 빙결. 지속은 턴 시작에 준다(changes/4 2026-12-11). | 상태 1, 아이템 3, 주문 3, 표면 1 | `data/rules/conditions.json:421` |
 | 빙결 (`frozen`) | environment | BG3 빙결(냉기 + 젖음): 무력화 1턴, 타격·천둥·역장 취약(맞으면 깨져 풀린다), 화염 저항, 연소 면역. 지속은 턴 끝에 줄어 한 턴을 잃는다. | 상태 2 | `data/rules/conditions.json:457` |
 | 감전 (`electrocuted`) | environment | BG3 감전(전기 물): 턴 시작마다 번개 1d4, 지속도 턴 시작에 준다. | 아이템 2, 표면 1 | `data/rules/conditions.json:502` |
-| 연소 (`burning`) | environment | 물·젖음으로 풀린다. | 무기 행동 2, 아이템 11, 상태 3, 몬스터 1, 표면 1 | `data/rules/conditions.json:525` |
-| 산 (`acid`) | environment | 표면에서 나온 뒤 2턴. | 상태 9, 몬스터 9, 아이템 10, 재주 1, 주문 7, 표면 1, 클래스 4, 무기 행동 1 | `data/rules/conditions.json:548` |
+| 연소 (`burning`) | environment | 물·젖음으로 풀린다. | 아이템 11, 몬스터 2, 표면 1, 상태 3, 무기 행동 2 | `data/rules/conditions.json:525` |
+| 산 (`acid`) | environment | 표면에서 나온 뒤 2턴. | 몬스터 21, 상태 11, 재주 1, 주문 7, 아이템 10, 클래스 4, 무기 행동 1, 표면 1 | `data/rules/conditions.json:548` |
 | 무기 담금 (`coated_weapon`) | environment | 담근 표면에 따라 화염 또는 독. 상태를 걸 때 params.damage_type으로 정한다. 젖으면 풀린다. | 상태 1 | `data/rules/conditions.json:568` |
-| 윤곽 (`outlined`) | spell | Faerie Fire 전용(주문 변환표: 윤곽 — 투명·은신 무효, 공격 유리). 룰북 4단계 상태 목록 밖, 주문 효과를 상태로 나타낸 것. | 아이템 2, 주문 1, 무기 행동 1 | `data/rules/conditions.json:591` |
-| 기습당함 (`surprised`) | combat | 룰북 3단계 기습(BG3 방식): 전투 시작 때 상대를 감지하지 못한 생물은 첫 턴에 이동·행동·반응 불가. 첫 턴이 끝나면 풀린다. | 클래스 1, 상태 1 | `data/rules/conditions.json:615` |
-| 둔화 (`slowed`) | spell | Slow 주문 표지(효과는 수정치). 반복 내성용. | 몬스터 5, 아이템 2, 상태 1 | `data/rules/conditions.json:631` |
+| 윤곽 (`outlined`) | spell | Faerie Fire 전용(주문 변환표: 윤곽 — 투명·은신 무효, 공격 유리). 룰북 4단계 상태 목록 밖, 주문 효과를 상태로 나타낸 것. | 무기 행동 1, 아이템 2, 주문 1 | `data/rules/conditions.json:591` |
+| 기습당함 (`surprised`) | combat | 룰북 3단계 기습(BG3 방식): 전투 시작 때 상대를 감지하지 못한 생물은 첫 턴에 이동·행동·반응 불가. 첫 턴이 끝나면 풀린다. | 상태 1, 클래스 1 | `data/rules/conditions.json:615` |
+| 둔화 (`slowed`) | spell | Slow 주문 표지(효과는 수정치). 반복 내성용. | 상태 1 | `data/rules/conditions.json:631` |
 | 쇠약 (`enfeebled`) | spell | Ray of Enfeeblement 표지(효과는 수정치). 반복 내성용. | 코드 | `data/rules/conditions.json:643` |
 | 성역 (`sanctuary_ward`) | spell | Sanctuary 표지: 공격·시전하면 끝(효과는 수정치). | 코드 | `data/rules/conditions.json:655` |
-| 다리 부상 (`hamstrung`) | combat | 무기 액션 '다리 쏘기': 속도 절반. 회복하면 풀린다(BG3). | 무기 행동 1, 상태 1 | `data/rules/conditions.json:667` |
+| 다리 부상 (`hamstrung`) | combat | 무기 액션 '다리 쏘기': 속도 절반. 회복하면 풀린다(BG3). | 상태 1, 무기 행동 1 | `data/rules/conditions.json:667` |
 | 비틀거림 (`reeling`) | combat | 무기 액션 '울리는 일격·손잡이 치기': 지혜 내성 불리, 반응 불가, AC에 민첩 보너스 없음. 돕기로 풀린다(BG3). | 무기 행동 3, 아이템 1 | `data/rules/conditions.json:688` |
 | 불구 (`crippled`) | combat | 무기 액션 '힘줄 끊기': 속도 0, 민첩 내성 불리. 회복하면 풀린다(BG3). | 무기 행동 2 | `data/rules/conditions.json:720` |
 | 균형 잃음 (`off_balance`) | combat | 무기 액션 '현란한 손놀림·돌진 찌르기': 근력·민첩 판정 불리, 이 생물을 노린 공격 유리. 피해를 받거나 돕기로 풀린다(BG3). | 무기 행동 2 | `data/rules/conditions.json:748` |
 | 숨 막힘 (`winded`) | combat | 무기 액션 '명치 치기': 건강 내성 불리, 턴마다 행동 하나 적음. 회복하면 풀린다(BG3). | 무기 행동 1 | `data/rules/conditions.json:781` |
-| 출혈 (`bleeding`) | combat | 무기 액션 '찢어 베기': 턴 시작마다 참격 2, 건강 내성 불리. 회복하면 풀린다. 구조물·원소·식물·점액·언데드는 걸리지 않는다(BG3). | 아이템 7, 무기 행동 3, 상태 1 | `data/rules/conditions.json:809` |
+| 출혈 (`bleeding`) | combat | 무기 액션 '찢어 베기': 턴 시작마다 참격 2, 건강 내성 불리. 회복하면 풀린다. 구조물·원소·식물·점액·언데드는 걸리지 않는다(BG3). | 아이템 7, 상태 2, 무기 행동 3 | `data/rules/conditions.json:809` |
 | 벌어진 상처 (`open_wound`) | combat | 무기 액션 '꿰뚫기·관통 사격': 이 생물을 맞힌 공격은 관통 2 추가. 회복하면 풀린다(BG3). | 무기 행동 2 | `data/rules/conditions.json:850` |
-| 힘 빠진 손 (`weak_grip`) | combat | 무기 액션 '손목 치기': 공격 굴림·근력 내성 불리. 돕기로 풀린다(BG3). | 무기 행동 1 | `data/rules/conditions.json:869` |
-| 무기 놓침 (`disarmed`) | combat | 무기 액션 '무기 쳐내기': 다음 자기 턴이 끝날 때까지 무기 공격을 못 한다(무기를 줍는 데 턴을 쓴다 — BG3 무기 떨어뜨리기의 단순화). | 무기 행동 3, 클래스 1, 아이템 2 | `data/rules/conditions.json:900` |
+| 힘 빠진 손 (`weak_grip`) | combat | 무기 액션 '손목 치기': 공격 굴림·근력 내성 불리. 돕기로 풀린다(BG3). | 무기 행동 1, 몬스터 1 | `data/rules/conditions.json:869` |
+| 무기 놓침 (`disarmed`) | combat | 무기 액션 '무기 쳐내기': 다음 자기 턴이 끝날 때까지 무기 공격을 못 한다(무기를 줍는 데 턴을 쓴다 — BG3 무기 떨어뜨리기의 단순화). | 무기 행동 3, 아이템 2, 클래스 1 | `data/rules/conditions.json:900` |
 | 비행 (`flying`) | spell | Fly·비행 생물: 높이·지형·바닥 표면을 무시하고 움직인다. 고도는 생물 값(altitude). | 아이템 1 | `data/rules/conditions.json:916` |
 | 공중 부양 (`levitating`) | spell | Levitate: 떠 있어 스스로 걷지 못한다(벽·천장을 밀어야 함 — 1차 생략). | 코드 | `data/rules/conditions.json:932` |
 | 에테르 (`ethereal`) | spell | Blink: 다른 차원에 있어 공격·범위의 대상이 되지 않는다. 자기 턴 시작에 돌아온다. | 상태 1 | `data/rules/conditions.json:947` |
@@ -48,8 +48,8 @@
 | 저주 (`cursed`) | spell | Bestow Curse: 효과는 시전 인스턴스(선택한 저주)가 붙인다. | 아이템 1 | `data/rules/conditions.json:1070` |
 | 사냥꾼의 표식 (`hunters_marked`) | spell | Hunter's Mark(BG3): 건 시전자가 무기 공격으로 맞히면 +1d6(무기 피해 종류). 쓰러지면 18칸 안 가장 가까운 적에게 자동으로 옮긴다(사용자 결정). | 주문 1 | `data/rules/conditions.json:1082` |
 | 속박의 일격 준비 (`ensnaring_ready`) | spell | Ensnaring Strike: 다음 무기 명중에 대상 근력 내성(큰 생물 유리), 실패하면 휘감김. 발동하면 사라진다. | 주문 1 | `data/rules/conditions.json:1108` |
-| 휘감김 (`ensnared`) | spell | Ensnaring Strike: 속박 + 턴 시작마다 1d6 관통. 행동으로 근력(운동) 판정으로 풀린다(속박 풀기와 같다). | 상태 1, 아이템 4 | `data/rules/conditions.json:1138` |
-| 나무껍질 피부 (`barkskin`) | spell | Barkskin: AC가 17보다 낮으면 17. | 클래스 3, 아이템 1, 주문 1 | `data/rules/conditions.json:1163` |
+| 휘감김 (`ensnared`) | spell | Ensnaring Strike: 속박 + 턴 시작마다 1d6 관통. 행동으로 근력(운동) 판정으로 풀린다(속박 풀기와 같다). | 아이템 4, 상태 1 | `data/rules/conditions.json:1138` |
+| 나무껍질 피부 (`barkskin`) | spell | Barkskin: AC가 17보다 낮으면 17. | 주문 1, 클래스 3, 아이템 1 | `data/rules/conditions.json:1163` |
 | 숙련 없는 갑옷 (`armor_unproficient`) | combat | BG3식: 숙련 없는 갑옷·방패를 입으면 공격·능력 판정·내성 불리, 주문 시전 불가(장비가 자동으로 건다). | 코드 | `data/rules/conditions.json:1182` |
 | 짐 무거움 (`encumbered`) | combat | BG3식: 들고 있는 무게가 운반량(40 + 10 × 근력 kg)의 80%를 넘으면. 이동 2/3(이동 비용 1.5배), 도약 절반. | 코드 | `data/rules/conditions.json:1217` |
 | 짐 매우 무거움 (`heavily_encumbered`) | combat | BG3식: 운반량(40 + 10 × 근력 kg)의 93.33%를 넘으면. 이동 1/3, 도약·오르기 불가, 공격·능력 판정·근력·민첩·건강 내성 불리. | 코드 | `data/rules/conditions.json:1242` |
@@ -58,8 +58,8 @@
 | 타오름 (`seared`) | spell | Searing Smite: 턴 시작마다 1d6 화염(올린 슬롯만큼 커짐), 턴 끝 건강 내성 성공하면 끝. | 상태 1 | `data/rules/conditions.json:1354` |
 | 빛나는 강타 준비 (`shining_smite_ready`) | spell | Shining Smite: 다음 근접 명중에 2d6 광휘(+슬롯마다 1d6), 대상은 빛남(집중). | 주문 1 | `data/rules/conditions.json:1375` |
 | 빛남 (`shining`) | spell | Shining Smite: 이 생물을 노리는 공격 유리. 빛 5피트·투명 불가는 1차 생략. | 상태 1 | `data/rules/conditions.json:1405` |
-| 신의 은총 (`divine_favor`) | spell | Divine Favor: 무기 명중마다 1d4 광휘(1분, 집중 없음 — 2024). | 주문 1, 클래스 2, 아이템 1 | `data/rules/conditions.json:1425` |
-| 영웅심 (`heroism`) | spell | Heroism: 공포 면역, 턴 시작마다 임시 HP = 시전자 주문 능력 수정치(최소 1). | 아이템 3, 주문 1, 클래스 2 | `data/rules/conditions.json:1446` |
+| 신의 은총 (`divine_favor`) | spell | Divine Favor: 무기 명중마다 1d4 광휘(1분, 집중 없음 — 2024). | 클래스 2, 아이템 1, 주문 1 | `data/rules/conditions.json:1425` |
+| 영웅심 (`heroism`) | spell | Heroism: 공포 면역, 턴 시작마다 임시 HP = 시전자 주문 능력 수정치(최소 1). | 클래스 2, 주문 1, 아이템 3 | `data/rules/conditions.json:1446` |
 | 격노 (`raging`) | combat | 바바리안 분노: 타격·관통·참격 저항, 근력 공격 피해 +2(1~8레벨), 근력 판정·내성 유리, 주문·집중 불가. 매 턴 공격·내성 강요·분노 연장으로 이어진다(원문, 최대 100턴). | 상태 20, 클래스 1 | `data/rules/conditions.json:1469` |
 | 바드의 격려 (`bardic_inspiration`) | combat | 실패한 d20 시험(공격·능력 판정·내성)에 영감 주사위를 자동으로 굴려 더하고 사라진다(BG3식). 긴 휴식까지. | 무기 행동 3, 아이템 1, 클래스 1 | `data/rules/conditions.json:1518` |
 | 조롱당함 (`mocked`) | spell | Vicious Mockery: 다음 공격 굴림 하나 불리(1턴 — BG3). | 주문 1, 무기 행동 1 | `data/rules/conditions.json:1530` |
@@ -75,20 +75,20 @@
 | 저주 (`hexed`) | spell | Hex: 시전자가 공격으로 맞힐 때마다 +1d6 사령. 대상이 쓰러지면 가장 가까운 적에게 자동으로 옮긴다(사냥꾼의 표식과 같음). 고른 능력 판정 불리는 1차 생략. | 주문 1 | `data/rules/conditions.json:1845` |
 | 변신 (`wild_shaped`) | combat | 드루이드 야생 형상 중: 주문 시전 불가(집중은 유지). 짐승 능력치·공격은 wild_shape.gd. | 코드 | `data/rules/conditions.json:1869` |
 | 신성한 감각에 드러남 (`divine_sensed`) | spell | 팔라딘 신성한 감각: 위치·종류가 드러났다(표시). 숨어도 감춰지지 않는다(신성한 감각이 숨기 투명을 지운다). | 코드 | `data/rules/conditions.json:1884` |
-| 발이 묶임 (`hobbled`) | environment | 마름쇠: 속도 0(자기 다음 턴 시작까지 — 이번 턴 끝에 풀린다). | 표면 1, 몬스터 2 | `data/rules/conditions.json:1896` |
+| 발이 묶임 (`hobbled`) | environment | 마름쇠: 속도 0(자기 다음 턴 시작까지 — 이번 턴 끝에 풀린다). | 몬스터 3, 표면 1 | `data/rules/conditions.json:1896` |
 | 영웅적 영감 (`heroic_inspiration`) | combat | 실패한 d20 시험(공격·내성·능력 판정)을 한 번 자동으로 다시 굴리고 사라진다(BG3식 자동 — 원문은 아무 주사위나 다시 굴림). | 코드 | `data/rules/conditions.json:1912` |
-| 추방 (`banished`) | spell | Banishment: 무해한 다른 차원 — 무력화, 공격·범위의 대상이 되지 않는다. 주문이 끝나면 돌아온다. | 무기 행동 1, 주문 1, 상태 1 | `data/rules/conditions.json:1927` |
+| 추방 (`banished`) | spell | Banishment: 무해한 다른 차원 — 무력화, 공격·범위의 대상이 되지 않는다. 주문이 끝나면 돌아온다. | 상태 1, 무기 행동 1, 주문 1 | `data/rules/conditions.json:1927` |
 | 죽음 방비 (`death_warded`) | spell | Death Ward: 처음 0 HP가 될 때 1 HP로 남고 끝난다. | 주문 1, 아이템 1 | `data/rules/conditions.json:1943` |
 | 자유 이동 (`free_movement`) | spell | Freedom of Movement: 마비·속박 면역(걸려 있던 것도 풀린다 — 원문은 주문·마법 효과만). | 아이템 1, 주문 1 | `data/rules/conditions.json:1958` |
-| 악몽 (`nightmare`) | spell | Phantasmal Killer: 공격·능력 판정 불리, 턴 시작마다 4d10 정신, 턴 끝 지혜 내성 성공하면 끝. | 주문 1 | `data/rules/conditions.json:1978` |
+| 악몽 (`nightmare`) | spell | Phantasmal Killer: 공격·능력 판정 불리, 턴 시작마다 4d10 정신, 턴 끝 지혜 내성 성공하면 끝. | 주문 1, 몬스터 1 | `data/rules/conditions.json:1978` |
 | 산성 화상 (`acid_burn`) | spell | Vitriolic Sphere: 다음 턴 시작에 5d4 산. | 주문 1 | `data/rules/conditions.json:2013` |
 | 따뜻한 방패 (`fire_shield_warm`) | spell | Fire Shield: 냉기 저항, 1칸 안에서 근접 공격으로 맞힌 생물에게 2d8 화염. | 코드 | `data/rules/conditions.json:2034` |
 | 차가운 방패 (`fire_shield_chill`) | spell | Fire Shield: 화염 저항, 1칸 안에서 근접 공격으로 맞힌 생물에게 2d8 냉기. | 코드 | `data/rules/conditions.json:2059` |
 | 혼미 (`dazed`) | combat | 교묘한 일격 현혹: 다음 턴에 이동·행동·보너스 행동 중 하나만 — 1차는 행동만 남긴다. | 아이템 1, 상태 1, 몬스터 1 | `data/rules/conditions.json:2084` |
 | 영웅의 연회 (`feasted`) | spell | Heroes' Feast: 독 저항, 중독·공포 면역 — 긴 휴식까지(최대 HP +11은 주문 효과로). | 주문 1 | `data/rules/conditions.json:2100` |
 | 춤 (`dancing`) | spell | Irresistible Dance: 매혹, 제자리 춤(속도 0), 민첩 내성·공격 불리, 받는 공격 유리. | 주문 1 | `data/rules/conditions.json:2125` |
-| 지옥의 상처 (`infernal_wound`) | combat | 뿔 악마 꼬리: 턴 시작마다 3d6(원문은 HP 손실·회복으로 닫힘 — 1차는 10턴). | 몬스터 2 | `data/rules/conditions.json:2166` |
-| 반응 불가 (`reactionless`) | combat | 발로르 번개 칼날: 반응을 쓸 수 없다. | 아이템 1, 몬스터 1, 주문 1 | `data/rules/conditions.json:2187` |
+| 지옥의 상처 (`infernal_wound`) | combat | 뿔 악마 꼬리: 턴 시작마다 3d6(회복하면 닫힌다, 길어도 10턴). | 몬스터 2 | `data/rules/conditions.json:2166` |
+| 반응 불가 (`reactionless`) | combat | 발로르 번개 칼날: 반응을 쓸 수 없다. | 몬스터 1, 주문 1, 아이템 1 | `data/rules/conditions.json:2187` |
 | 구덩이 악마의 독 (`pit_fiend_poison`) | combat | 구덩이 악마 물기: 중독 + 턴 시작 6d6 독(회복 불가는 생략). | 아이템 1, 몬스터 2 | `data/rules/conditions.json:2205` |
 | 주의 산만 (`distracted`) | combat | 기법 '주의 돌리기': 이 생물을 노린 다음 공격 하나가 유리(공격받으면 풀린다). | 무기 행동 1 | `data/rules/conditions.json:2229` |
 | 도발당함 (`goaded`) | combat | 기법 '도발 공격': 공격 굴림이 불리(BG3 — 모든 공격). | 무기 행동 1 | `data/rules/conditions.json:2251` |
@@ -115,7 +115,7 @@
 | 방어적 기만 공격 (`defensive_flourish`) | combat | AC +4(다음 내 턴까지). | 무기 행동 1 | `data/rules/conditions.json:2702` |
 | 영감의 망토 (`mantle_of_inspiration`) | spell | 근접 공격으로 이 생물을 맞힌 생물은 1턴 매혹(긴 휴식까지). | 클래스 1 | `data/rules/conditions.json:2722` |
 | 위엄의 망토 (`mantle_of_majesty`) | spell | 매 턴 보너스 행동으로 명령(슬롯 없이). | 클래스 1 | `data/rules/conditions.json:2738` |
-| 광란 (`frenzy`) | combat | 광전사 분노(광란의 일격·분노의 투척). | 클래스 1, 상태 1 | `data/rules/conditions.json:2751` |
+| 광란 (`frenzy`) | combat | 광전사 분노(광란의 일격·분노의 투척). | 상태 1, 클래스 1 | `data/rules/conditions.json:2751` |
 | 광란의 긴장 (`frenzied_strain`) | combat | 명중 −(층 수). 광란이 끝나면 사라진다(primal.attack_context). | 코드 | `data/rules/conditions.json:2764` |
 | 격노: 곰의 심장 (`rage_bear_heart`) | combat | 정신 말고 모든 피해 저항. | 클래스 1 | `data/rules/conditions.json:2777` |
 | 격노: 독수리의 심장 (`rage_eagle_heart`) | combat | 나를 노리는 기회 공격 불리, 질주 보너스 행동. | 클래스 1 | `data/rules/conditions.json:2810` |
@@ -173,7 +173,7 @@
 | 정신 충격 일격 준비 (`mind_jolt_ready`) | spell | 정신 충격 일격: 근접 무기 명중에 4d6 정신, 지혜 내성 실패면 흔들림 1턴. | 주문 1 | `data/rules/conditions.json:3833` |
 | 흔들림 (`jolted`) | spell | 정신 충격 일격: 공격·능력 판정 불리, 반응 불가. | 상태 1 | `data/rules/conditions.json:3869` |
 | 추방 일격 준비 (`exile_strike_ready`) | spell | 추방 일격: 근접 무기 명중에 5d10 역장, 맞은 뒤 HP 50 이하면 추방(주문 동안). | 주문 1 | `data/rules/conditions.json:3899` |
-| 서리 갑주 (`rime_mantle`) | spell | 서리 갑주: 임시 HP가 남아 있으면 근접으로 맞힌 생물에게 냉기(5 × 슬롯). 임시 HP가 다 떨어지면 끝. | 아이템 2, 주문 1 | `data/rules/conditions.json:3928` |
+| 서리 갑주 (`rime_mantle`) | spell | 서리 갑주: 임시 HP가 남아 있으면 근접으로 맞힌 생물에게 냉기(5 × 슬롯). 임시 HP가 다 떨어지면 끝. | 주문 1, 아이템 2 | `data/rules/conditions.json:3928` |
 | 결투 강요 (`challenged_duel`) | spell | 결투 강요: 건 생물 아닌 생물을 노린 공격 불리. | 주문 1, 무기 행동 1 | `data/rules/conditions.json:3945` |
 | 광기 (`maddened`) | spell | 광기의 관: 자기 턴에 건 생물이 아닌 가장 가까운 생물을 근접 공격한다(AI). 인간형만. | 주문 1, 아이템 2 | `data/rules/conditions.json:3966` |
 | 매료됨 (`enthralled`) | spell | 매료: 지혜 판정 불리(주변을 살피지 못함). | 아이템 2, 주문 1 | `data/rules/conditions.json:3993` |
@@ -187,10 +187,10 @@
 | 원소 무기화(번개) (`elemental_edge_lightning`) | spell | 원소 무기화: 무기 명중 +1, 무기 명중마다 번개 1d4(5·6레벨 슬롯 2d4). | 코드 | `data/rules/conditions.json:4193` |
 | 원소 무기화(산) (`elemental_edge_acid`) | spell | 원소 무기화: 무기 명중 +1, 무기 명중마다 산 1d4(5·6레벨 슬롯 2d4). | 코드 | `data/rules/conditions.json:4221` |
 | 원소 무기화(천둥) (`elemental_edge_thunder`) | spell | 원소 무기화: 무기 명중 +1, 무기 명중마다 천둥 1d4(5·6레벨 슬롯 2d4). | 코드 | `data/rules/conditions.json:4249` |
-| 잠듦 (`asleep`) | spell | 수면(BG3 잠듦): 무의식(무력화·넘어짐, 근접 자동 치명타). 피해를 받거나 돕기로 깬다. | 아이템 1, 주문 1, 상태 1 | `data/rules/conditions.json:4277` |
+| 잠듦 (`asleep`) | spell | 수면(BG3 잠듦): 무의식(무력화·넘어짐, 근접 자동 치명타). 피해를 받거나 돕기로 깬다. | 상태 1, 아이템 1, 주문 1 | `data/rules/conditions.json:4277` |
 | 경계 (`vigilant`) | combat | 경계의 영약(BG3): 기습당하지 않는다. 기습은 전투 시작 판정이 surprised 상태로 건다. | 아이템 1 | `data/rules/conditions.json:4298` |
 | 회복 막힘 (`withered_healing`) | combat | 비탄의 화살(BG3): 1턴 동안 HP를 회복할 수 없다. | 아이템 1 | `data/rules/conditions.json:4313` |
-| 재앙 (`baned`) | combat | 재앙의 기름(BG3 코팅): 명중·내성 −1d4 2턴. | 상태 1, 아이템 3 | `data/rules/conditions.json:4327` |
+| 재앙 (`baned`) | combat | 재앙의 기름(BG3 코팅): 명중·내성 −1d4 2턴. | 아이템 3, 상태 1 | `data/rules/conditions.json:4327` |
 | 독소(d4) (`toxin_d4`) | combat | 독소 코팅(BG3): 다음 턴에 1d4 독 피해. | 상태 1 | `data/rules/conditions.json:4352` |
 | 독소(d6) (`toxin_d6`) | combat | 독소 코팅(BG3): 다음 턴에 1d6 독 피해. | 상태 1 | `data/rules/conditions.json:4374` |
 | 독소(d8) (`toxin_d8`) | combat | 독소 코팅(BG3): 다음 턴에 1d8 독 피해. | 상태 1 | `data/rules/conditions.json:4396` |
@@ -211,44 +211,59 @@
 | 번개 충전 (`lightning_charges`) | combat | BG3: 명중 +1, 명중마다 번개 1. 5턴 넘게 쌓이면 다음 명중에 모두 풀려 번개 1d8. 턴 시작마다 1 준다. | 아이템 1 | `data/rules/conditions.json:4813` |
 | 역장 전도 (`force_conduit`) | combat | BG3: 받는 베기·관통·타격 피해가 남은 턴만큼 준다(최대 7). 5턴 넘게 쌓였을 때 근접 공격에 맞으면 4칸 안 적에게 역장 1d4를 터뜨리고 사라진다. | 아이템 2 | `data/rules/conditions.json:4849` |
 | 열기 (`built_heat`) | combat | BG3: 턴 시작마다 화염 1d4를 입는다(최대 7). 4턴 넘게 쌓이면 다음 무기 명중에 모두 풀어 남은 턴만큼 화염을 더한다(BG3의 따로 쓰는 '열 수렴'을 자동으로 — 자체). | 아이템 2 | `data/rules/conditions.json:4871` |
-| 추진력 (`momentum`) | combat | BG3: 남은 턴마다 이동 1칸(1.5m) 증가. 넘어지거나 묶이면 사라진다(최대 5는 자체 값). | 무기 행동 1, 아이템 2 | `data/rules/conditions.json:4900` |
-| 휘청임 (`unsteady`) | combat | 아다만틴 방어구에 부딪힌 충격: 남은 턴마다 공격 굴림 −1(BG3 '비틀거림'을 따른 값). | 아이템 3 | `data/rules/conditions.json:4928` |
-| 침묵 (`silenced`) | combat | 목소리가 나오지 않아 음성 구성 요소가 있는 주문을 쓸 수 없다. | 아이템 3, 몬스터 1, 상태 1 | `data/rules/conditions.json:4948` |
-| 파열 (`ruptured`) | combat | 한 칸 움직일 때마다 관통 2(자체 값). 회복하면 풀린다. | 아이템 1 | `data/rules/conditions.json:4963` |
-| 어둠의 저주 (`shade_cursed`) | combat | 가려진 칸에 들어가거나 거기서 턴을 시작하면 사령 2d8(턴당 한 번). | 무기 행동 1 | `data/rules/conditions.json:4980` |
-| 목 졸림 (`garroted`) | combat | 움직일 수 없고 말할 수 없으며 턴 시작마다 타격 1d6(자체 값). | 무기 행동 1 | `data/rules/conditions.json:4996` |
-| 얼얼함 (`numbed`) | combat | 행동·보너스 행동·반응을 할 수 없다(BG3 이름, 풀이는 자체 — 무력화와 같다). | 무기 행동 2, 아이템 1 | `data/rules/conditions.json:5022` |
-| 웃음 발작 (`laughing`) | combat | 넘어지고 웃느라 아무것도 못 한다. 피해를 받으면 풀린다. | 무기 행동 1, 아이템 3 | `data/rules/conditions.json:5037` |
-| 바람 걸음의 일격 (`gale_step`) | combat | 다음 무기 명중에 역장 1d8. | 아이템 1 | `data/rules/conditions.json:5056` |
-| 정신의 날 (`mind_edge`) | combat | 다음 근접 무기 명중에 정신 1d4. | 아이템 1 | `data/rules/conditions.json:5078` |
-| 원소 흡수: 산 (`absorbed_acid`) | combat | 흡수한 원소: 다음 근접 무기 명중에 산 1d6. | 코드 | `data/rules/conditions.json:5101` |
-| 원소 흡수: 냉기 (`absorbed_cold`) | combat | 흡수한 원소: 다음 근접 무기 명중에 냉기 1d6. | 코드 | `data/rules/conditions.json:5124` |
-| 원소 흡수: 화염 (`absorbed_fire`) | combat | 흡수한 원소: 다음 근접 무기 명중에 화염 1d6. | 코드 | `data/rules/conditions.json:5147` |
-| 원소 흡수: 번개 (`absorbed_lightning`) | combat | 흡수한 원소: 다음 근접 무기 명중에 번개 1d6. | 코드 | `data/rules/conditions.json:5170` |
-| 원소 흡수: 천둥 (`absorbed_thunder`) | combat | 흡수한 원소: 다음 근접 무기 명중에 천둥 1d6. | 코드 | `data/rules/conditions.json:5193` |
-| 회로 접속 (`clockwork_linked`) | combat | 구조물처럼: 무기 명중 유리, 번개 저항, 중독·매혹·공포에 걸리지 않는다. | 무기 행동 1 | `data/rules/conditions.json:5216` |
-| 타오르는 방벽 (`ember_guard`) | combat | 방패 뒤에 웅크림: AC +1, 근접 공격이 빗나간 적에게 화염이 튄다. | 무기 행동 1 | `data/rules/conditions.json:5248` |
-| 반사 껍질 (`mirror_shell`) | combat | 나를 맞힌 원거리 공격을 쏜 이에게 되돌린다. | 무기 행동 1 | `data/rules/conditions.json:5267` |
-| 거인 모습 (`giant_form`) | combat | 무기 피해 +1d6, 근력 판정·내성 유리(BG3). | 무기 행동 1 | `data/rules/conditions.json:5282` |
-| 치유의 향 (`incense_aura`) | combat | 2칸 안에서 턴을 시작하는 아군이 1d4 회복. | 무기 행동 1 | `data/rules/conditions.json:5323` |
-| 비전 축전지 (`arcane_battery`) | combat | 다음에 쓰는 주문 하나는 슬롯을 쓰지 않는다(BG3). | 무기 행동 1 | `data/rules/conditions.json:5335` |
-| 생명 정수 (`life_essence`) | combat | 다음에 쓰는 사령술 주문 하나는 슬롯을 쓰지 않는다(BG3). | 아이템 1 | `data/rules/conditions.json:5348` |
-| 원소의 은총: 불꽃 (`favour_fire`) | combat | 그 원소에 저항하고, 내가 주는 그 원소 피해가 숙련 보너스만큼 는다. | 무기 행동 1 | `data/rules/conditions.json:5363` |
-| 원소의 은총: 서리 (`favour_cold`) | combat | 그 원소에 저항하고, 내가 주는 그 원소 피해가 숙련 보너스만큼 는다. | 무기 행동 1 | `data/rules/conditions.json:5384` |
-| 원소의 은총: 번개 (`favour_lightning`) | combat | 그 원소에 저항하고, 내가 주는 그 원소 피해가 숙련 보너스만큼 는다. | 무기 행동 1 | `data/rules/conditions.json:5405` |
-| 비전 탄환 (`force_rounds`) | combat | 이번 턴 이 쇠뇌의 명중마다 역장 1d4. | 무기 행동 1 | `data/rules/conditions.json:5426` |
-| 천상의 빛 화살 (`celestial_shot`) | combat | 이 활의 명중마다 광휘 1d4. | 무기 행동 1 | `data/rules/conditions.json:5438` |
-| 천상의 가속 (`celestial_haste`) | combat | 이동 +6칸, AC +2, 민첩 내성 유리, 턴마다 행동 하나 더. 끝나도 무기력해지지 않는다. | 무기 행동 1 | `data/rules/conditions.json:5450` |
-| 드러난 무기 (`weapon_revealed`) | combat | 보이지 않는 무기의 궤적이 드러났다: 유리를 잃는다. | 아이템 1 | `data/rules/conditions.json:5483` |
-| 진홍의 보답 1 (`scarlet_1`) | combat | 적을 죽일 때마다: 명중·주문 DC·이 무기 피해 +1(BG3 — 최대 3, 긴 휴식까지). | 아이템 1, 상태 2 | `data/rules/conditions.json:5495` |
-| 진홍의 보답 2 (`scarlet_2`) | combat | 적을 죽일 때마다: 명중·주문 DC·이 무기 피해 +2(BG3 — 최대 3, 긴 휴식까지). | 상태 2, 아이템 1 | `data/rules/conditions.json:5523` |
-| 진홍의 보답 3 (`scarlet_3`) | combat | 적을 죽일 때마다: 명중·주문 DC·이 무기 피해 +3(BG3 — 최대 3, 긴 휴식까지). | 무기 행동 1, 아이템 1, 상태 2 | `data/rules/conditions.json:5551` |
-| 이름을 빼앗김 (`name_taken`) | combat | 이름을 빼앗겼다(name_theft.gd). 행동할 수 없다. 아군이 보너스 행동 「이름 불러 주기」로 맞는 이야기를 부르면 바로 돌아온다. 아무도 부르지 못해도 3턴이면 풀린다. | 코드 | `data/rules/conditions.json:5579` |
-| 되찾은 이름 (`name_held`) | combat | 이 싸움에서는 이름을 다시 빼앗기지 않는다(name_theft.gd). | 코드 | `data/rules/conditions.json:5594` |
-| 수호막 (`boss_ward`) | combat | 우두머리 단계(boss.gd): 불러낸 부하가 살아 있는 동안 모든 피해에 저항. 부하를 다 쓰러뜨리면 풀린다. | 코드 | `data/rules/conditions.json:5606` |
-| 물러설 곳 없음 (`oathless`) | combat | 우두머리 단계(boss.gd): 이동 +2칸·명중 +1, 대신 AC −1. | 몬스터 3 | `data/rules/conditions.json:5639` |
-| 어둠에 익은 눈 (`lamp_oiled`) | combat | 우두머리 단계(boss.gd): 이동 +2칸. | 몬스터 1 | `data/rules/conditions.json:5668` |
-| 함께 치기 (`vow_strike`) | combat | 마지막 밤의 약속: 두 사람의 공격 굴림 +1d4, 3턴. | 코드 | `data/rules/conditions.json:5687` |
-| 대신 맞기 (`vow_shield`) | combat | 마지막 밤의 약속: 동료가 앞을 막아 준다. AC +2, 내성 +1d4, 3턴. | 코드 | `data/rules/conditions.json:5688` |
-| 한 번 더 일어서기 (`vow_rise`) | combat | 마지막 밤의 약속: 처음 0 HP가 될 때 1 HP로 남고 끝난다. 그 싸움 동안. | 코드 | `data/rules/conditions.json:5689` |
-| 곰팡이 물림 (`crawling_gnaw`) | combat | 이 상태로 죽으면 곰팡이 좀비를 부른 이의 새끼 좀비로 일어난다(summon_life.gd). | 몬스터 1 | `data/rules/conditions.json:5690` |
+| 추진력 (`momentum`) | combat | BG3: 남은 턴마다 이동 1칸(1.5m) 증가. 넘어지거나 묶이면 사라진다(최대 5는 자체 값). | 아이템 2, 무기 행동 1 | `data/rules/conditions.json:4900` |
+| 휘청임 (`unsteady`) | combat | 아다만틴 방어구에 부딪힌 충격: 남은 턴마다 공격 굴림 −1(BG3 '비틀거림'을 따른 값). | 아이템 3 | `data/rules/conditions.json:4929` |
+| 침묵 (`silenced`) | combat | 목소리가 나오지 않아 음성 구성 요소가 있는 주문을 쓸 수 없다. | 아이템 3, 상태 1, 몬스터 1 | `data/rules/conditions.json:4949` |
+| 파열 (`ruptured`) | combat | 한 칸 움직일 때마다 관통 2(자체 값). 회복하면 풀린다. | 아이템 1 | `data/rules/conditions.json:4964` |
+| 어둠의 저주 (`shade_cursed`) | combat | 가려진 칸에 들어가거나 거기서 턴을 시작하면 사령 2d8(턴당 한 번). | 무기 행동 1 | `data/rules/conditions.json:4981` |
+| 목 졸림 (`garroted`) | combat | 움직일 수 없고 말할 수 없으며 턴 시작마다 타격 1d6(자체 값). | 무기 행동 1 | `data/rules/conditions.json:4997` |
+| 얼얼함 (`numbed`) | combat | 행동·보너스 행동·반응을 할 수 없다(BG3 이름, 풀이는 자체 — 무력화와 같다). | 무기 행동 2, 아이템 1 | `data/rules/conditions.json:5023` |
+| 웃음 발작 (`laughing`) | combat | 넘어지고 웃느라 아무것도 못 한다. 피해를 받으면 풀린다. | 아이템 3, 무기 행동 1 | `data/rules/conditions.json:5038` |
+| 바람 걸음의 일격 (`gale_step`) | combat | 다음 무기 명중에 역장 1d8. | 아이템 1 | `data/rules/conditions.json:5057` |
+| 정신의 날 (`mind_edge`) | combat | 다음 근접 무기 명중에 정신 1d4. | 아이템 1 | `data/rules/conditions.json:5079` |
+| 원소 흡수: 산 (`absorbed_acid`) | combat | 흡수한 원소: 다음 근접 무기 명중에 산 1d6. | 코드 | `data/rules/conditions.json:5102` |
+| 원소 흡수: 냉기 (`absorbed_cold`) | combat | 흡수한 원소: 다음 근접 무기 명중에 냉기 1d6. | 코드 | `data/rules/conditions.json:5125` |
+| 원소 흡수: 화염 (`absorbed_fire`) | combat | 흡수한 원소: 다음 근접 무기 명중에 화염 1d6. | 코드 | `data/rules/conditions.json:5148` |
+| 원소 흡수: 번개 (`absorbed_lightning`) | combat | 흡수한 원소: 다음 근접 무기 명중에 번개 1d6. | 코드 | `data/rules/conditions.json:5171` |
+| 원소 흡수: 천둥 (`absorbed_thunder`) | combat | 흡수한 원소: 다음 근접 무기 명중에 천둥 1d6. | 코드 | `data/rules/conditions.json:5194` |
+| 회로 접속 (`clockwork_linked`) | combat | 구조물처럼: 무기 명중 유리, 번개 저항, 중독·매혹·공포에 걸리지 않는다. | 무기 행동 1 | `data/rules/conditions.json:5217` |
+| 타오르는 방벽 (`ember_guard`) | combat | 방패 뒤에 웅크림: AC +1, 근접 공격이 빗나간 적에게 화염이 튄다. | 무기 행동 1 | `data/rules/conditions.json:5249` |
+| 반사 껍질 (`mirror_shell`) | combat | 나를 맞힌 원거리 공격을 쏜 이에게 되돌린다. | 무기 행동 1 | `data/rules/conditions.json:5268` |
+| 거인 모습 (`giant_form`) | combat | 무기 피해 +1d6, 근력 판정·내성 유리(BG3). | 무기 행동 1 | `data/rules/conditions.json:5283` |
+| 치유의 향 (`incense_aura`) | combat | 2칸 안에서 턴을 시작하는 아군이 1d4 회복. | 무기 행동 1 | `data/rules/conditions.json:5324` |
+| 비전 축전지 (`arcane_battery`) | combat | 다음에 쓰는 주문 하나는 슬롯을 쓰지 않는다(BG3). | 무기 행동 1 | `data/rules/conditions.json:5336` |
+| 생명 정수 (`life_essence`) | combat | 다음에 쓰는 사령술 주문 하나는 슬롯을 쓰지 않는다(BG3). | 아이템 1 | `data/rules/conditions.json:5349` |
+| 원소의 은총: 불꽃 (`favour_fire`) | combat | 그 원소에 저항하고, 내가 주는 그 원소 피해가 숙련 보너스만큼 는다. | 무기 행동 1 | `data/rules/conditions.json:5364` |
+| 원소의 은총: 서리 (`favour_cold`) | combat | 그 원소에 저항하고, 내가 주는 그 원소 피해가 숙련 보너스만큼 는다. | 무기 행동 1 | `data/rules/conditions.json:5385` |
+| 원소의 은총: 번개 (`favour_lightning`) | combat | 그 원소에 저항하고, 내가 주는 그 원소 피해가 숙련 보너스만큼 는다. | 무기 행동 1 | `data/rules/conditions.json:5406` |
+| 비전 탄환 (`force_rounds`) | combat | 이번 턴 이 쇠뇌의 명중마다 역장 1d4. | 무기 행동 1 | `data/rules/conditions.json:5427` |
+| 천상의 빛 화살 (`celestial_shot`) | combat | 이 활의 명중마다 광휘 1d4. | 무기 행동 1 | `data/rules/conditions.json:5439` |
+| 천상의 가속 (`celestial_haste`) | combat | 이동 +6칸, AC +2, 민첩 내성 유리, 턴마다 행동 하나 더. 끝나도 무기력해지지 않는다. | 무기 행동 1 | `data/rules/conditions.json:5451` |
+| 드러난 무기 (`weapon_revealed`) | combat | 보이지 않는 무기의 궤적이 드러났다: 유리를 잃는다. | 아이템 1 | `data/rules/conditions.json:5484` |
+| 진홍의 보답 1 (`scarlet_1`) | combat | 적을 죽일 때마다: 명중·주문 DC·이 무기 피해 +1(BG3 — 최대 3, 긴 휴식까지). | 상태 2, 아이템 1 | `data/rules/conditions.json:5496` |
+| 진홍의 보답 2 (`scarlet_2`) | combat | 적을 죽일 때마다: 명중·주문 DC·이 무기 피해 +2(BG3 — 최대 3, 긴 휴식까지). | 상태 2, 아이템 1 | `data/rules/conditions.json:5524` |
+| 진홍의 보답 3 (`scarlet_3`) | combat | 적을 죽일 때마다: 명중·주문 DC·이 무기 피해 +3(BG3 — 최대 3, 긴 휴식까지). | 상태 2, 무기 행동 1, 아이템 1 | `data/rules/conditions.json:5552` |
+| 이름을 빼앗김 (`name_taken`) | combat | 이름을 빼앗겼다(name_theft.gd). 행동할 수 없다. 아군이 보너스 행동 「이름 불러 주기」로 맞는 이야기를 부르면 바로 돌아온다. 아무도 부르지 못해도 3턴이면 풀린다. | 코드 | `data/rules/conditions.json:5580` |
+| 되찾은 이름 (`name_held`) | combat | 이 싸움에서는 이름을 다시 빼앗기지 않는다(name_theft.gd). | 코드 | `data/rules/conditions.json:5595` |
+| 수호막 (`boss_ward`) | combat | 우두머리 단계(boss.gd): 불러낸 부하가 살아 있는 동안 모든 피해에 저항. 부하를 다 쓰러뜨리면 풀린다. | 코드 | `data/rules/conditions.json:5607` |
+| 물러설 곳 없음 (`oathless`) | combat | 우두머리 단계(boss.gd): 이동 +2칸·명중 +1, 대신 AC −1. | 몬스터 3 | `data/rules/conditions.json:5640` |
+| 어둠에 익은 눈 (`lamp_oiled`) | combat | 우두머리 단계(boss.gd): 이동 +2칸. | 몬스터 1 | `data/rules/conditions.json:5669` |
+| 함께 치기 (`vow_strike`) | combat | 마지막 밤의 약속: 두 사람의 공격 굴림 +1d4, 3턴. | 코드 | `data/rules/conditions.json:5688` |
+| 대신 맞기 (`vow_shield`) | combat | 마지막 밤의 약속: 동료가 앞을 막아 준다. AC +2, 내성 +1d4, 3턴. | 코드 | `data/rules/conditions.json:5689` |
+| 한 번 더 일어서기 (`vow_rise`) | combat | 마지막 밤의 약속: 처음 0 HP가 될 때 1 HP로 남고 끝난다. 그 싸움 동안. | 코드 | `data/rules/conditions.json:5690` |
+| 곰팡이 물림 (`crawling_gnaw`) | combat | 이 상태로 죽으면 곰팡이 좀비를 부른 이의 새끼 좀비로 일어난다(summon_life.gd). | 몬스터 1 | `data/rules/conditions.json:5691` |
+| 삼켜짐 (`swallowed`) | combat | 큰 괴물의 뱃속: 묶이고 눈이 먼 채 턴 시작마다 산 피해. 빠져나오거나 괴물이 한 번에 크게 다치거나 죽으면 풀린다. | 몬스터 2 | `data/rules/conditions.json:5703` |
+| 물에 갇힘 (`whelmed`) | combat | 물의 정령 휘감기: 묶이고 턴 시작마다 2d8. 행동으로 빠져나온다. | 몬스터 1 | `data/rules/conditions.json:5704` |
+| 얼어 굳음 (`frost_stiff`) | combat | 다음 턴 끝까지 이동 −4칸. | 몬스터 2 | `data/rules/conditions.json:5705` |
+| 발이 무거움 (`heavy_step`) | combat | 다음 턴 끝까지 이동 −2칸. | 몬스터 1 | `data/rules/conditions.json:5706` |
+| 독한 안개 (`miasma`) | combat | 다음 턴 끝까지 AC −2. | 몬스터 1 | `data/rules/conditions.json:5707` |
+| 함성 (`war_cry`) | combat | 다음 턴 끝까지 공격 굴림이 유리. | 몬스터 2 | `data/rules/conditions.json:5708` |
+| 느려짐 (`time_drag`) | combat | 이동 −3칸, AC −2, 반응 없음(느리게 주문과 같은 수치 — 주문이 아닌 감속). | 몬스터 6, 아이템 2, 상태 1 | `data/rules/conditions.json:5709` |
+| 굳어 감 (`stiffening`) | combat | 살갗이 돌로 굳기 시작한다. 턴 끝 건강 내성에 성공하면 풀리고, 실패하면 석화된다. | 몬스터 3 | `data/rules/conditions.json:5710` |
+| 피를 빨림 (`bled_dry`) | combat | 몸에 들러붙어 피를 빤다. 행동으로 떼어 내거나 곁에서 떼어 주거나 그것을 죽이면 풀린다. | 몬스터 1 | `data/rules/conditions.json:5711` |
+| 노래에 홀림 (`lured`) | combat | 노래에 이끌려 아무것도 하지 못한다. 다치면 깨고, 턴 끝마다 지혜 내성을 다시 한다. | 몬스터 1 | `data/rules/conditions.json:5712` |
+| 몸속에 갇힘 (`engulfed`) | combat | 무른 몸속에 갇혀 턴 시작마다 산 피해. 행동으로 빠져나온다. | 몬스터 2 | `data/rules/conditions.json:5713` |
+| 녹슮 (`rusted`) | combat | 갑옷과 무기가 삭았다. AC −1, 무기 명중 −1. | 몬스터 1 | `data/rules/conditions.json:5714` |
+| 독기에 뒤틀림 (`wracked`) | combat | 중독되고 턴 시작마다 독 피해. 턴 끝 건강 내성에 성공하면 풀린다. | 몬스터 1 | `data/rules/conditions.json:5715` |
+| 힘이 빠져나감 (`sapped_strength`) | combat | 그림자가 힘을 훔쳐 갔다. 공격 굴림과 근력 내성이 불리. | 몬스터 1 | `data/rules/conditions.json:5716` |
+| 썩는 저주 (`rotting_curse`) | combat | HP를 회복하지 못한다. | 몬스터 1 | `data/rules/conditions.json:5717` |

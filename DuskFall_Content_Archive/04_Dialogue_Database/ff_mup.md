@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [보모 할멈 뭅](../03_NPC_Database/ff_mup.md)에게 말 걸기(칸 17,46) | 꺼짐(`dead_ff_mup`) | `data/maps/frozen_ford.json:160` |
+| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [보모 할멈 뭅](../03_NPC_Database/ff_mup.md)에게 말 걸기(칸 17,46) | 꺼짐(`dead_ff_mup`) | `data/maps/frozen_ford.json:166` |
 
 ## 시작 노드
 

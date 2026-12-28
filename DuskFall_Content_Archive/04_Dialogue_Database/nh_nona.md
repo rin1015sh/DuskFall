@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [처마지기 노나](../03_NPC_Database/nh_nona.md)에게 말 걸기(칸 33,68) | 꺼짐(`nh_mirrors_bright`) 그리고 꺼짐(`dead_nh_nona`) | `data/maps/noonhold.json:29` |
-| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [처마지기 노나](../03_NPC_Database/nh_nona.md)에게 말 걸기(칸 33,68) | `nh_mirrors_bright` 그리고 (`nh_mirrors_dark` 또는 `nh_mirror_broken`) 그리고 꺼짐(`dead_nh_nona`) | `data/maps/noonhold.json:30` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [처마지기 노나](../03_NPC_Database/nh_nona.md)에게 말 걸기(칸 33,68) | 꺼짐(`nh_mirrors_bright`) 그리고 꺼짐(`dead_nh_nona`) | `data/maps/noonhold.json:38` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [처마지기 노나](../03_NPC_Database/nh_nona.md)에게 말 걸기(칸 33,68) | `nh_mirrors_bright` 그리고 (`nh_mirrors_dark` 또는 `nh_mirror_broken`) 그리고 꺼짐(`dead_nh_nona`) | `data/maps/noonhold.json:39` |
 
 ## 시작 노드
 

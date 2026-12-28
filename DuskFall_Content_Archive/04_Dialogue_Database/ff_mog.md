@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [고블린 아이 모그](../03_NPC_Database/frozen_ford__mog_rock.md)에게 말 걸기(칸 13,9) | 꺼짐(`ff_mog_home`) | `data/maps/frozen_ford.json:114` |
-| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [모그](../03_NPC_Database/frozen_ford__mog_tent.md)에게 말 걸기(칸 16,44) | `ff_mog_home` | `data/maps/frozen_ford.json:137` |
+| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [고블린 아이 모그](../03_NPC_Database/frozen_ford__mog_rock.md)에게 말 걸기(칸 13,9) | 꺼짐(`ff_mog_home`) | `data/maps/frozen_ford.json:120` |
+| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [모그](../03_NPC_Database/frozen_ford__mog_tent.md)에게 말 걸기(칸 16,44) | `ff_mog_home` | `data/maps/frozen_ford.json:143` |
 
 ## 시작 노드
 

@@ -2,7 +2,7 @@
 
 [종골](../02_World_and_Maps/drowned_bells.md)에서 켜지는 깃발 가운데 퀘스트나 에필로그가 읽는 것만 그렸다. 마름모는 대화, 노란 칸은 깃발, 초록은 퀘스트 완료·실패, 보라는 에필로그 장면, 점선은 조건이다. 화살표 글은 고르는 말이다.
 
-화살표 글은 그 결과로 가는 가장 짧은 길에서 마지막으로 고르는 말과 그 길의 마지막 판정이다. 다른 길은 대화 문서에 있다. 화살표 111개의 근거 줄은 [story_edges.json](story_edges.json)에 있다.
+화살표 글은 그 결과로 가는 가장 짧은 길에서 마지막으로 고르는 말과 그 길의 마지막 판정이다. 다른 길은 대화 문서에 있다. 화살표 112개의 근거 줄은 [story_edges.json](story_edges.json)에 있다.
 
 ```mermaid
 flowchart LR
@@ -44,48 +44,50 @@ flowchart LR
   n29["종골 물체·장치  sluice_winch <br/>장치 작동"]:::dlg
   n30(["db_lower_dry"]):::flag
   n31["종골 물체·장치  sluice_gear <br/>장치 작동"]:::dlg
-  n32{"자동 장면<br/>db_arrive"}:::dlg
-  n33(["db_bell_heard"]):::flag
-  n34{"그물 깁는 사람<br/>db_folk"}:::dlg
-  n35{"뱃사공 핌<br/>db_pim"}:::dlg
-  n36{"젖은 종지기<br/>dead_wet_walker"}:::dlg
-  n37{"종지기 그렌<br/>sq_gren"}:::dlg
-  n38(["qb_done"]):::flag
-  n39(["조용한 종<br/>시작"]):::quest
-  n40["종골 물체·장치  supper_bell_d <br/>장치 작동(순서 2.0/4.0번째)"]:::dlg
-  n41(["qb_right"]):::flag
-  n42["종골 물체·장치  supper_bell_c <br/>장치 작동(순서 4.0/4.0번째)"]:::dlg
-  n43["종골 물체·장치  supper_bell_b <br/>장치 작동(순서 1.0/4.0번째)"]:::dlg
-  n44["종골 물체·장치  supper_bell_a <br/>장치 작동(순서 3.0/4.0번째)"]:::dlg
-  n45(["qb_asked"]):::flag
-  n46["종골의 종지기 그렌( gren )<br/> gren  죽음"]:::fight
-  n47(["dead_gren"]):::flag
-  n48["종골 버티기 전투  belfry <br/>4라운드 버팀 또는 전멸"]:::dlg
-  n49(["db_tower_held"]):::flag
-  n50["종골의 촌장 오다 벨름( oda )<br/> oda  죽음"]:::fight
-  n51(["dead_oda_belm"]):::flag
-  n52["종골의 뱃사공 핌( pim )<br/> pim  죽음"]:::fight
-  n53(["dead_pim"]):::flag
-  n54["종골의 뱃사공 핌( pim_pit )<br/> pim_pit  죽음"]:::fight
-  n55["종골의 뱃사공 핌( pim_after )<br/> pim_after  죽음"]:::fight
-  n56["종골 물체·장치  tune_cracked <br/>장치 작동(순서 3.0/4.0번째)"]:::dlg
-  n57(["db_vault_open"]):::flag
-  n58["종골 물체·장치  tune_small <br/>장치 작동(순서 1.0/4.0번째)"]:::dlg
-  n59["종골 물체·장치  tune_mute <br/>장치 작동(순서 4.0/4.0번째)"]:::dlg
-  n60["종골 물체·장치  tune_great <br/>장치 작동(순서 2.0/4.0번째)"]:::dlg
-  n61(["db_salvage_known"]):::flag
-  n62["종골 물체·장치  pit_valve <br/>장치 작동"]:::dlg
-  n63(["db_pit_dry"]):::flag
-  n64(["qb_hint"]):::flag
-  n65(["db_pim_rope"]):::flag
-  n66["종골 살펴보기 닳은 밧줄 고리  quarry_marks <br/>살펴보기 성공"]:::dlg
-  n67{"베 짜는 레나<br/>db_renna"}:::dlg
-  n68(["db_renna_witness"]):::flag
-  n69(["db_oda_suspect"]):::flag
-  n70["종골 살펴보기 마을 공고문  village_notice <br/>살펴보기 성공"]:::dlg
-  n71(["db_notice"]):::flag
-  n72(["db_salvage_fight"]):::flag
-  n73(["db_lasko_dead"]):::flag
+  n32["종골의 베 짜는 레나( renna )<br/> renna  죽음"]:::fight
+  n33(["dead_renna"]):::flag
+  n34{"자동 장면<br/>db_arrive"}:::dlg
+  n35(["db_bell_heard"]):::flag
+  n36{"그물 깁는 사람<br/>db_folk"}:::dlg
+  n37{"뱃사공 핌<br/>db_pim"}:::dlg
+  n38{"젖은 종지기<br/>dead_wet_walker"}:::dlg
+  n39{"종지기 그렌<br/>sq_gren"}:::dlg
+  n40(["qb_done"]):::flag
+  n41(["조용한 종<br/>시작"]):::quest
+  n42["종골 물체·장치  supper_bell_d <br/>장치 작동(순서 2.0/4.0번째)"]:::dlg
+  n43(["qb_right"]):::flag
+  n44["종골 물체·장치  supper_bell_c <br/>장치 작동(순서 4.0/4.0번째)"]:::dlg
+  n45["종골 물체·장치  supper_bell_b <br/>장치 작동(순서 1.0/4.0번째)"]:::dlg
+  n46["종골 물체·장치  supper_bell_a <br/>장치 작동(순서 3.0/4.0번째)"]:::dlg
+  n47(["qb_asked"]):::flag
+  n48["종골의 종지기 그렌( gren )<br/> gren  죽음"]:::fight
+  n49(["dead_gren"]):::flag
+  n50["종골 버티기 전투  belfry <br/>4라운드 버팀 또는 전멸"]:::dlg
+  n51(["db_tower_held"]):::flag
+  n52["종골의 촌장 오다 벨름( oda )<br/> oda  죽음"]:::fight
+  n53(["dead_oda_belm"]):::flag
+  n54["종골의 뱃사공 핌( pim )<br/> pim  죽음"]:::fight
+  n55(["dead_pim"]):::flag
+  n56["종골의 뱃사공 핌( pim_pit )<br/> pim_pit  죽음"]:::fight
+  n57["종골의 뱃사공 핌( pim_after )<br/> pim_after  죽음"]:::fight
+  n58["종골 물체·장치  tune_cracked <br/>장치 작동(순서 3.0/4.0번째)"]:::dlg
+  n59(["db_vault_open"]):::flag
+  n60["종골 물체·장치  tune_small <br/>장치 작동(순서 1.0/4.0번째)"]:::dlg
+  n61["종골 물체·장치  tune_mute <br/>장치 작동(순서 4.0/4.0번째)"]:::dlg
+  n62["종골 물체·장치  tune_great <br/>장치 작동(순서 2.0/4.0번째)"]:::dlg
+  n63(["db_salvage_known"]):::flag
+  n64["종골 물체·장치  pit_valve <br/>장치 작동"]:::dlg
+  n65(["db_pit_dry"]):::flag
+  n66(["qb_hint"]):::flag
+  n67(["db_pim_rope"]):::flag
+  n68["종골 살펴보기 닳은 밧줄 고리  quarry_marks <br/>살펴보기 성공"]:::dlg
+  n69{"베 짜는 레나<br/>db_renna"}:::dlg
+  n70(["db_renna_witness"]):::flag
+  n71(["db_oda_suspect"]):::flag
+  n72["종골 살펴보기 마을 공고문  village_notice <br/>살펴보기 성공"]:::dlg
+  n73(["db_notice"]):::flag
+  n74(["db_salvage_fight"]):::flag
+  n75(["db_lasko_dead"]):::flag
   n0 -->|"(눈을 감겨 준다)"| n1
   n2 --> n1
   n1 --> n3
@@ -141,62 +143,63 @@ flowchart LR
   n31 --> n30
   n30 --> n3
   n30 --> n6
-  n32 -->|"(물 밑을 살펴보기로 한다)"| n33
-  n34 -->|"(물 쪽을 한 번 돌아본다)"| n33
-  n8 -->|"손잡이부터 찾아올게요."| n33
-  n35 -->|"아직도 하고 있다고… 그럴 수도 있겠…"| n33
-  n36 -->|"왜 물에서 걸어 나왔어요?"| n33
-  n33 --> n3
-  n37 -->|"다들 듣고 있어요."| n38
-  n38 --> n39
+  n32 --> n33
+  n34 -->|"(물 밑을 살펴보기로 한다)"| n35
+  n36 -->|"(물 쪽을 한 번 돌아본다)"| n35
+  n8 -->|"손잡이부터 찾아올게요."| n35
+  n37 -->|"아직도 하고 있다고… 그럴 수도 있겠…"| n35
+  n38 -->|"왜 물에서 걸어 나왔어요?"| n35
+  n35 --> n3
+  n39 -->|"다들 듣고 있어요."| n40
   n40 --> n41
-  n42 --> n41
+  n42 --> n43
+  n44 --> n43
+  n45 --> n43
+  n46 --> n43
+  n43 -.->|"조건"| n39
   n43 --> n41
-  n44 --> n41
-  n41 -.->|"조건"| n37
-  n41 --> n39
-  n37 -->|"(종 앞의 물그릇을 가리킨다) 물결로… 판정 자연(지능) DC 11"| n45
-  n37 -->|"해 볼게요."| n45
-  n45 --> n39
-  n46 --> n47
-  n47 --> n39
+  n39 -->|"(종 앞의 물그릇을 가리킨다) 물결로… 판정 자연(지능) DC 11"| n47
+  n39 -->|"해 볼게요."| n47
+  n47 --> n41
   n48 --> n49
-  n49 --> n3
+  n49 --> n41
   n50 --> n51
-  n51 --> n10
+  n51 --> n3
   n52 --> n53
-  n54 --> n53
-  n55 --> n53
-  n53 --> n3
-  n56 --> n57
-  n58 --> n57
-  n59 --> n57
-  n60 --> n57
-  n57 --> n3
-  n8 -->|"손잡이부터 찾아올게요."| n61
-  n8 -->|"그럼 라스코 둔의 아버지네요."| n61
-  n35 -->|"고마워. 그물 밑이라 이거지."| n61
-  n61 --> n6
-  n62 --> n63
-  n63 --> n3
-  n37 -->|"(종 앞의 물그릇을 가리킨다) 물결로… 판정 자연(지능) DC 11"| n64
-  n64 --> n39
-  n35 -->|"부두에서 공방으로 가는 밧줄도 네 솜…"| n65
-  n35 -->|"너 거길 혼자 올라갔어? 다음엔 어른…"| n65
-  n66 --> n65
+  n53 --> n10
+  n54 --> n55
+  n56 --> n55
+  n57 --> n55
+  n55 --> n3
+  n58 --> n59
+  n60 --> n59
+  n61 --> n59
+  n62 --> n59
+  n59 --> n3
+  n8 -->|"손잡이부터 찾아올게요."| n63
+  n8 -->|"그럼 라스코 둔의 아버지네요."| n63
+  n37 -->|"고마워. 그물 밑이라 이거지."| n63
+  n63 --> n6
+  n64 --> n65
   n65 --> n3
-  n67 -->|"들려줘서 고마워요."| n68
-  n67 -->|"아무한테나 옮기진 않을게요."| n68
-  n68 --> n10
-  n8 -->|"그 손, 뭘 돌리던 손이에요? 판정 통찰(지혜) DC 13"| n69
-  n36 -->|"수문은 누가 닫았어요?"| n69
-  n69 --> n10
-  n70 --> n71
-  n71 --> n6
-  n4 -->|"(칼을 뽑는다)"| n72
-  n72 --> n6
-  n21 --> n73
+  n39 -->|"(종 앞의 물그릇을 가리킨다) 물결로… 판정 자연(지능) DC 11"| n66
+  n66 --> n41
+  n37 -->|"부두에서 공방으로 가는 밧줄도 네 솜…"| n67
+  n37 -->|"너 거길 혼자 올라갔어? 다음엔 어른…"| n67
+  n68 --> n67
+  n67 --> n3
+  n69 -->|"들려줘서 고마워요."| n70
+  n69 -->|"아무한테나 옮기진 않을게요."| n70
+  n70 --> n10
+  n8 -->|"그 손, 뭘 돌리던 손이에요? 판정 통찰(지혜) DC 13"| n71
+  n38 -->|"수문은 누가 닫았어요?"| n71
+  n71 --> n10
+  n72 --> n73
   n73 --> n6
+  n4 -->|"(칼을 뽑는다)"| n74
+  n74 --> n6
+  n21 --> n75
+  n75 --> n6
 ```
 
 ## 이 그림의 대화

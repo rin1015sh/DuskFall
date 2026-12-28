@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [이웃 마타](../03_NPC_Database/per_neighbor.md)에게 말 걸기(칸 33,122) | `met_rowena` 그리고 꺼짐(`per_in_camp`) | `data/maps/amber_fields.json:882` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [이웃 마타](../03_NPC_Database/per_neighbor.md)에게 말 걸기(칸 33,122) | `met_rowena` 그리고 꺼짐(`per_in_camp`) | `data/maps/amber_fields.json:906` |
 
 ## 시작 노드
 

@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 42,44 | `mila` | 중립 | 항상 | [sq_mila](../04_Dialogue_Database/sq_mila.md) | `data/maps/lent_market.json:24` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 42,44 | `mila` | 중립 | 항상 | [sq_mila](../04_Dialogue_Database/sq_mila.md) | `data/maps/lent_market.json:33` |
 
 겉모습: 인형 설정 `{"hair": "#5a3a24", "skin": "#d0a080", "tunic": "#8a5a4a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

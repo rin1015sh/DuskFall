@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오스크의 손녀](../03_NPC_Database/calledan__gd_osk.md)에게 말 걸기(칸 22,125) | `gd_out_osk` | `data/maps/calledan.json:616` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오스크의 손녀](../03_NPC_Database/calledan__gd_osk.md)에게 말 걸기(칸 22,125) | `gd_out_osk` | `data/maps/calledan.json:636` |
 
 ## 시작 노드
 

@@ -28,9 +28,9 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 70,77 | `dariya_square` | 중립 | `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`) | [lm_dariya_calledan](../04_Dialogue_Database/lm_dariya_calledan.md) | `data/maps/calledan.json:414` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 해시계탑 정문 광장 | 119,72 | `dariya_gate` | 중립 | `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 (`act3_with_ashcloak` 또는 `act3_with_house` 또는 `act3_alone` 또는 `square_passed`) | [lm_dariya_calledan](../04_Dialogue_Database/lm_dariya_calledan.md) | `data/maps/calledan.json:438` |
-| [하루장터](../02_World_and_Maps/lent_market.md) | (이름 없는 구역 `debtor_inn`) > 빚꾼 여인숙 | 23,29 | `dariya` | 중립 | 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) | [lm_dariya](../04_Dialogue_Database/lm_dariya.md) | `data/maps/lent_market.json:242` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 70,77 | `dariya_square` | 중립 | `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`) | [lm_dariya_calledan](../04_Dialogue_Database/lm_dariya_calledan.md) | `data/maps/calledan.json:434` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 해시계탑 정문 광장 | 119,72 | `dariya_gate` | 중립 | `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 (`act3_with_ashcloak` 또는 `act3_with_house` 또는 `act3_alone` 또는 `square_passed`) | [lm_dariya_calledan](../04_Dialogue_Database/lm_dariya_calledan.md) | `data/maps/calledan.json:458` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | (이름 없는 구역 `debtor_inn`) > 빚꾼 여인숙 | 23,29 | `dariya` | 중립 | 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) | [lm_dariya](../04_Dialogue_Database/lm_dariya.md) | `data/maps/lent_market.json:251` |
 
 겉모습: 인형 설정 `{"accent": "#c88a3a", "hair": "#2e241c", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "skin": "#b88860", "tunic": "#6a4a5a"}` · 그림 `res://assets/actors/monsters/raider_archer.webp`, `res://assets/actors/monsters/raider_cutthroat.webp`
 

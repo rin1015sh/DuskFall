@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [긴 그림자](../03_NPC_Database/calledan__gate_shade_0.md)에게 말 걸기(칸 125,69) | 꺼짐(`gate_open`) | `data/maps/calledan.json:296` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [긴 그림자](../03_NPC_Database/calledan__gate_shade_0.md)에게 말 걸기(칸 127,74) | 꺼짐(`gate_open`) | `data/maps/calledan.json:297` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [긴 그림자](../03_NPC_Database/calledan__gate_shade_0.md)에게 말 걸기(칸 125,69) | 꺼짐(`gate_open`) | `data/maps/calledan.json:316` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [긴 그림자](../03_NPC_Database/calledan__gate_shade_0.md)에게 말 걸기(칸 127,74) | 꺼짐(`gate_open`) | `data/maps/calledan.json:317` |
 
 ## 시작 노드
 

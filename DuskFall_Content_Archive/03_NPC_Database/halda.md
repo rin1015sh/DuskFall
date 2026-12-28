@@ -28,8 +28,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 물방앗간 > 버려진 물방앗간 | 32,108 | `halda` | 중립 | `act1_refugees_saved` 그리고 꺼짐(`bell_5`) | [halda_mill](../04_Dialogue_Database/halda_mill.md) | `data/maps/amber_fields.json:814` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 58,78 | `halda` | 중립 | `bell_5` 그리고 `act1_refugees_saved` 그리고 꺼짐(`dead_halda`) | [calledan_halda](../04_Dialogue_Database/calledan_halda.md) | `data/maps/calledan.json:568` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 물방앗간 > 버려진 물방앗간 | 32,108 | `halda` | 중립 | `act1_refugees_saved` 그리고 꺼짐(`bell_5`) | [halda_mill](../04_Dialogue_Database/halda_mill.md) | `data/maps/amber_fields.json:838` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 58,78 | `halda` | 중립 | `bell_5` 그리고 `act1_refugees_saved` 그리고 꺼짐(`dead_halda`) | [calledan_halda](../04_Dialogue_Database/calledan_halda.md) | `data/maps/calledan.json:588` |
 | [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `inn_common`) > 여관 '느린 해' | 13,112 | `inn_halda` | 중립 | `act1_refugees_saved` | [calledan_inn_halda](../04_Dialogue_Database/calledan_inn_halda.md) | `data/maps/calledan.json:11` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`

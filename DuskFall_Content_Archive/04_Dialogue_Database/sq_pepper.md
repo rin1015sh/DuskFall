@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [후추](../03_NPC_Database/lent_market__cat_pepper.md)에게 말 걸기(칸 66,48) | 조건 없음(항상) | `data/maps/lent_market.json:35` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [후추](../03_NPC_Database/lent_market__cat_pepper.md)에게 말 걸기(칸 66,48) | 조건 없음(항상) | `data/maps/lent_market.json:44` |
 
 ## 시작 노드
 

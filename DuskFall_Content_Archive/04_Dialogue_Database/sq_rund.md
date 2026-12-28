@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [언덕길](../02_World_and_Maps/ember_road.md)의 [다친 전령](../03_NPC_Database/ember_road__rund.md)에게 말 걸기(칸 18,68) | 조건 없음(항상) | `data/maps/ember_road.json:545` |
+| [언덕길](../02_World_and_Maps/ember_road.md)의 [다친 전령](../03_NPC_Database/ember_road__rund.md)에게 말 걸기(칸 18,68) | 조건 없음(항상) | `data/maps/ember_road.json:554` |
 
 ## 시작 노드
 

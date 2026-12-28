@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)에게 말 걸기(칸 78,120) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:709` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)에게 말 걸기(칸 78,120) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:723` |
 | [시험 동굴](../02_World_and_Maps/test_arena.md)의 [goblin_a](../03_NPC_Database/test_arena__goblin_a.md)에게 말 걸기(칸 12,3) | 조건 없음(항상) | `data/maps/test_arena.json:204` |
 | [시험 동굴](../02_World_and_Maps/test_arena.md) 주인 있는 상자 `chest`를 건드림 | 조건 없음(항상) | `data/maps/test_arena.json:154` |
 

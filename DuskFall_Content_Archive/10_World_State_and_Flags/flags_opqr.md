@@ -19,7 +19,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 지름길 `56.0,24.0-187.0,13.0` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/old_observatory.json:131`
+- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 지름길 `56.0,24.0-187.0,13.0` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/old_observatory.json:178`
 - 바꿈: [옛 천문관](../02_World_and_Maps/old_observatory.md) 지름길 `56.0,24.0-187.0,13.0` — 지름길 열림
 
 ## ob_ring_a
@@ -138,7 +138,7 @@
 
 이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: fight, min_fight, side_fight, x_erase
 
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) (조건 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`); `odric` 물러남(HP 25%)) · `data/maps/vartan_march.json:228`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) (조건 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`); `odric` 물러남(HP 25%)) · `data/maps/vartan_march.json:254`
 - 바꾸는 것 없음
 
 ## olune_given_to_king
@@ -235,10 +235,10 @@
 
 ## orel_sent_away
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
 - 켬: 대화 [calledan_inn_orel/out](../04_Dialogue_Database/calledan_inn_orel.md#node-out) 「나가. 이 여관에서, 지금.」 (조건 `orel_letters_read` 그리고 꺼짐(`orel_faced`)) · `data/dialogues/calledan_inn_orel.json:29`
-- 바꾸는 것 없음
+- 바꿈: 동료끼리의 말 `banter_orel_ash` — 동료끼리의 말
 
 ## orel_turned
 
@@ -435,7 +435,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 물체·장치 `court_bell_e` (장치 작동) · `data/maps/olune_sanctum.json:174`
+- 켬: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 물체·장치 `court_bell_e` (장치 작동) · `data/maps/olune_sanctum.json:187`
 - 바꿈: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 물 `east_garden` — 물이 빠지는 조건
 - 바꿈: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 화면 `mover5_lantern` — 움직이는 배경이 나타남(꺼져 있어야 함)
 - 바꿈: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 화면 `mover6_lantern` — 움직이는 배경이 나타남(꺼져 있어야 함)
@@ -453,14 +453,14 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 물체·장치 `court_bell_n` (장치 작동) · `data/maps/olune_sanctum.json:156`
+- 켬: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 물체·장치 `court_bell_n` (장치 작동) · `data/maps/olune_sanctum.json:169`
 - 바꿈: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 물 `crypt_room` — 물이 빠지는 조건
 
 ## os_bell_w
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 물체·장치 `court_bell_w` (장치 작동) · `data/maps/olune_sanctum.json:138`
+- 켬: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 물체·장치 `court_bell_w` (장치 작동) · `data/maps/olune_sanctum.json:151`
 - 바꿈: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 물 `west_garden` — 물이 빠지는 조건
 - 바꿈: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 화면 `mover0_lantern` — 움직이는 배경이 나타남(꺼져 있어야 함)
 - 바꿈: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 화면 `mover1_lantern` — 움직이는 배경이 나타남(꺼져 있어야 함)
@@ -560,10 +560,10 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `supper_bell_d` (장치 작동(순서 2.0/4.0번째)) · `data/maps/drowned_bells.json:187`
-- 켬: [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `supper_bell_c` (장치 작동(순서 4.0/4.0번째)) · `data/maps/drowned_bells.json:203`
-- 켬: [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `supper_bell_b` (장치 작동(순서 1.0/4.0번째)) · `data/maps/drowned_bells.json:219`
-- 켬: [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `supper_bell_a` (장치 작동(순서 3.0/4.0번째)) · `data/maps/drowned_bells.json:235`
+- 켬: [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `supper_bell_d` (장치 작동(순서 2.0/4.0번째)) · `data/maps/drowned_bells.json:198`
+- 켬: [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `supper_bell_c` (장치 작동(순서 4.0/4.0번째)) · `data/maps/drowned_bells.json:214`
+- 켬: [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `supper_bell_b` (장치 작동(순서 1.0/4.0번째)) · `data/maps/drowned_bells.json:230`
+- 켬: [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `supper_bell_a` (장치 작동(순서 3.0/4.0번째)) · `data/maps/drowned_bells.json:246`
 - 바꿈: 대화 [sq_gren](../04_Dialogue_Database/sq_gren.md) — 시작 노드 갈림(done)
 - 바꿈: 퀘스트 [조용한 종](../05_Quest_Database/sq_quiet_bells.md) — 퀘스트 단계 right
 
@@ -600,10 +600,10 @@
 
 ## renna_told
 
-이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
 - 켬: 대화 [calledan_renna/told](../04_Dialogue_Database/calledan_renna.md#node-told) 「수문을 닫은 건 오다예요. 우리는 알고도 덮었고요.」 · `data/dialogues/calledan_renna.json:57`
-- 바꾸는 것 없음
+- 바꿈: 에필로그 `byroads/renna_voice` — 에필로그 장면
 
 ## rine_knows_father
 
@@ -617,35 +617,35 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 묶인 줄(가운데) `rope_middle` (조건 꺼짐(`act1_refugees_given`); 살펴보기 성공) · `data/maps/vartan_march.json:511`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 묶인 줄(가운데) `rope_middle` (조건 꺼짐(`act1_refugees_given`); 살펴보기 성공) · `data/maps/vartan_march.json:562`
 - 바꾸는 것 없음
 
 ## rope_cut_north
 
 대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 묶인 줄(북쪽) `rope_north` (조건 꺼짐(`act1_refugees_given`); 살펴보기 성공) · `data/maps/vartan_march.json:511`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 묶인 줄(북쪽) `rope_north` (조건 꺼짐(`act1_refugees_given`); 살펴보기 성공) · `data/maps/vartan_march.json:562`
 - 바꾸는 것 없음
 
 ## rope_cut_south
 
 대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 묶인 줄(남쪽) `rope_south` (조건 꺼짐(`act1_refugees_given`); 살펴보기 성공) · `data/maps/vartan_march.json:511`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 묶인 줄(남쪽) `rope_south` (조건 꺼짐(`act1_refugees_given`); 살펴보기 성공) · `data/maps/vartan_march.json:562`
 - 바꾸는 것 없음
 
 ## rowena_letter_seen
 
 대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 공중의 편지 `frozen_letter` (살펴보기 성공) · `data/maps/amber_fields.json:2714`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 공중의 편지 `frozen_letter` (살펴보기 성공) · `data/maps/amber_fields.json:2759`
 - 바꾸는 것 없음
 
 ## rr_ashcloak_done
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/rr_ashcloak_0.md)(`rr_ashcloak_0`) (조건 꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`); `rr_ashcloak_0` 죽음(death_flags)) · `data/maps/amber_fields.json:1289`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/rr_ashcloak_0.md)(`rr_ashcloak_0`) (조건 꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`); `rr_ashcloak_0` 죽음(death_flags)) · `data/maps/amber_fields.json:1313`
 - 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [황혼 물든 마법사](../03_NPC_Database/rr_house_0.md)(`rr_house_0`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 황혼 물든 마법사(`rr_house_1`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 사제 시종(`rr_house_2`) — 인물·적 등장 조건(꺼져 있어야 함)
@@ -662,8 +662,8 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [황혼 사냥개](../03_NPC_Database/rr_hound_0.md)(`rr_hound_0`) (조건 꺼짐(`house_kept_freed`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`ashcloak_slain`); `rr_hound_0` 죽음(death_flags)) · `data/maps/amber_fields.json:1351`
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [황혼 사냥개](../03_NPC_Database/rr_hound_late_0.md)(`rr_hound_late_0`) (조건 꺼짐(`house_kept_freed`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_ashcloak_done`) 그리고 `ashcloak_slain` 그리고 (`seen_ashcloak_hunt` 또는 `marok_forgave`); `rr_hound_late_0` 죽음(death_flags)) · `data/maps/amber_fields.json:1380`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [황혼 사냥개](../03_NPC_Database/rr_hound_0.md)(`rr_hound_0`) (조건 꺼짐(`house_kept_freed`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`ashcloak_slain`); `rr_hound_0` 죽음(death_flags)) · `data/maps/amber_fields.json:1375`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [황혼 사냥개](../03_NPC_Database/rr_hound_late_0.md)(`rr_hound_late_0`) (조건 꺼짐(`house_kept_freed`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_ashcloak_done`) 그리고 `ashcloak_slain` 그리고 (`seen_ashcloak_hunt` 또는 `marok_forgave`); `rr_hound_late_0` 죽음(death_flags)) · `data/maps/amber_fields.json:1404`
 - 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [황혼 물든 마법사](../03_NPC_Database/rr_house_0.md)(`rr_house_0`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 황혼 물든 마법사(`rr_house_1`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 사제 시종(`rr_house_2`) — 인물·적 등장 조건(꺼져 있어야 함)
@@ -680,7 +680,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [황혼 물든 마법사](../03_NPC_Database/rr_house_0.md)(`rr_house_0`) (조건 `house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`); `rr_house_0` 죽음(death_flags)) · `data/maps/amber_fields.json:1248`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [황혼 물든 마법사](../03_NPC_Database/rr_house_0.md)(`rr_house_0`) (조건 `house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`); `rr_house_0` 죽음(death_flags)) · `data/maps/amber_fields.json:1272`
 - 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/rr_ashcloak_0.md)(`rr_ashcloak_0`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/_groups.md#amber_fieldsrr_ashcloak_1)(`rr_ashcloak_1`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/_groups.md#amber_fieldsrr_ashcloak_1)(`rr_ashcloak_2`) — 인물·적 등장 조건(꺼져 있어야 함)

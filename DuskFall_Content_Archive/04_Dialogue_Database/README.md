@@ -1,6 +1,6 @@
 # 대화 데이터베이스
 
-대화 473개, 노드 3170개, 선택지 4350개(조건 1045, 판정 281), 끝 노드 1198개. 대사는 원본 그대로이며 `[shout]` 같은 표시도 원본의 연출 표시다. 영어 원문은 `dialogues.json`·CSV·탐색기에 있다.
+대화 475개, 노드 3190개, 선택지 4383개(조건 1047, 판정 286), 끝 노드 1198개. 대사는 원본 그대로이며 `[shout]` 같은 표시도 원본의 연출 표시다. 영어 원문은 `dialogues.json`·CSV·탐색기에 있다.
 
 파일: [dialogues.json](dialogues.json) · [dialogue_nodes.csv](dialogue_nodes.csv) · [dialogue_options.csv](dialogue_options.csv)
 
@@ -82,7 +82,7 @@
 | [sq_midge](../04_Dialogue_Database/sq_midge.md) | 꼬마 고블린 모기 | [꼬마 고블린 모기](../03_NPC_Database/ashbrook_vale__midge.md) | 16 | 23 | 3 | 9 | 구현 완료 |
 | [sq_winny](../04_Dialogue_Database/sq_winny.md) | 위니 | [길 잃은 아이](../03_NPC_Database/ashbrook_vale__winny.md) | 9 | 16 | 0 | 5 | 구현 완료 |
 | [sq_winny_home](../04_Dialogue_Database/sq_winny_home.md) | 위니 | [위니](../03_NPC_Database/ashbrook_vale__winny_shrine.md) | 11 | 10 | 0 | 7 | 구현 완료 |
-| [st_settler_a](../04_Dialogue_Database/st_settler_a.md) | 밭에 사는 회색귀 | [밭에 사는 회색귀](../03_NPC_Database/ashbrook_vale__farm_settler_a.md) | 2 | 3 | 0 | 0 | 구현 완료 |
+| [st_settler_a](../04_Dialogue_Database/st_settler_a.md) | 밭에 사는 회색귀 | [밭에 사는 회색귀](../03_NPC_Database/ashbrook_vale__farm_settler_a.md) | 3 | 5 | 0 | 0 | 구현 완료 |
 | [st_settler_b](../04_Dialogue_Database/st_settler_b.md) | 밭에 사는 회색귀 | [밭에 사는 회색귀](../03_NPC_Database/ashbrook_vale__farm_settler_b.md) | 2 | 3 | 0 | 0 | 구현 완료 |
 | [st_settler_c](../04_Dialogue_Database/st_settler_c.md) | 밭에 사는 회색귀 | [밭에 사는 회색귀](../03_NPC_Database/ashbrook_vale__farm_settler_c.md) | 2 | 3 | 0 | 0 | 구현 완료 |
 | [tis_road](../04_Dialogue_Database/tis_road.md) | 티스 마르로우 | [티스 마르로우](../03_NPC_Database/tis.md) | 10 | 14 | 1 | 4 | 구현 완료 |
@@ -462,7 +462,7 @@
 | [sw_ain](../04_Dialogue_Database/sw_ain.md) | 항해사 아인 | [항해사 아인](../03_NPC_Database/ain.md) | 12 | 19 | 0 | 0 | 구현 완료 |
 | [sw_ain_camp](../04_Dialogue_Database/sw_ain_camp.md) | 항해사 아인 | [항해사 아인](../03_NPC_Database/ain.md) | 3 | 5 | 0 | 0 | 구현 완료 |
 | [sw_captain](../04_Dialogue_Database/sw_captain.md) | 선장 오르마 | [선장 오르마](../03_NPC_Database/starwreck__echo_0.md) | 7 | 10 | 2 | 1 | 구현 완료 |
-| [sw_madi](../04_Dialogue_Database/sw_madi.md) | 유리 줍는 마디 | [유리 줍는 마디](../03_NPC_Database/madi.md) | 5 | 10 | 0 | 0 | 구현 완료 |
+| [sw_madi](../04_Dialogue_Database/sw_madi.md) | 유리 줍는 마디 | [유리 줍는 마디](../03_NPC_Database/madi.md) | 6 | 14 | 0 | 0 | 구현 완료 |
 | [sw_warden](../04_Dialogue_Database/sw_warden.md) | 별심장 파수 | [별심장 파수](../03_NPC_Database/heart_warden.md) | 4 | 6 | 1 | 1 | 구현 완료 |
 | [sw_yug](../04_Dialogue_Database/sw_yug.md) | 시계지기 유그 | [시계지기 유그](../03_NPC_Database/yug.md) | 9 | 17 | 0 | 0 | 구현 완료 |
 
@@ -494,6 +494,7 @@
 | [house_outpost](../04_Dialogue_Database/house_outpost.md) | 오렐 수사 | [오렐 수사](../03_NPC_Database/orel.md) | 8 | 13 | 0 | 1 | 구현 완료 |
 | [iren_convoy](../04_Dialogue_Database/iren_convoy.md) | 이렌 콜 | [이렌 콜](../03_NPC_Database/iren.md) | 6 | 9 | 0 | 2 | 구현 완료 |
 | [iren_tithe](../04_Dialogue_Database/iren_tithe.md) | 이렌 콜 | [이렌 콜](../03_NPC_Database/iren.md) | 5 | 4 | 1 | 3 | 구현 완료 |
+| [manor_servant](../04_Dialogue_Database/manor_servant.md) | 넬 | [넬](../03_NPC_Database/vartan_march__manor_nell.md) | 9 | 14 | 4 | 0 | 구현 완료 |
 | [orso_relics](../04_Dialogue_Database/orso_relics.md) | 오르소 케인 | [오르소 케인](../03_NPC_Database/orso.md) | 5 | 5 | 0 | 3 | 구현 완료 |
 | [recruit_bruna_camp](../04_Dialogue_Database/recruit_bruna_camp.md) | 브루나 오스케 | [브루나 오스케](../03_NPC_Database/bruna.md) | 9 | 14 | 0 | 4 | 구현 완료 |
 | [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) | 레오닉 바르탄 | [레오닉 바르탄](../03_NPC_Database/leonic.md) | 23 | 43 | 1 | 7 | 구현 완료 |
@@ -526,7 +527,7 @@
 | [st_refugee_4](../04_Dialogue_Database/st_refugee_4.md) | 피난민 | [피난민](../03_NPC_Database/vartan_march__refugee_4.md) | 2 | 3 | 0 | 0 | 구현 완료 |
 | [st_refugee_5](../04_Dialogue_Database/st_refugee_5.md) | 피난민 | [피난민](../03_NPC_Database/vartan_march__refugee_5.md) | 2 | 3 | 0 | 0 | 구현 완료 |
 | [st_refugee_6](../04_Dialogue_Database/st_refugee_6.md) | 피난민 | [피난민](../03_NPC_Database/vartan_march__refugee_6.md) | 2 | 3 | 0 | 0 | 구현 완료 |
-| [st_refugee_7](../04_Dialogue_Database/st_refugee_7.md) | 피난민 | [피난민](../03_NPC_Database/vartan_march__refugee_7.md) | 2 | 3 | 0 | 0 | 구현 완료 |
+| [st_refugee_7](../04_Dialogue_Database/st_refugee_7.md) | 피난민 | [피난민](../03_NPC_Database/vartan_march__refugee_7.md) | 5 | 7 | 0 | 0 | 구현 완료 |
 | [st_tithe_guard_a](../04_Dialogue_Database/st_tithe_guard_a.md) | 바르탄 병사 | [바르탄 병사](../03_NPC_Database/vartan_march__tithe_guard_0.md) | 2 | 3 | 0 | 0 | 구현 완료 |
 | [st_tithe_guard_b](../04_Dialogue_Database/st_tithe_guard_b.md) | 바르탄 병사 | [바르탄 병사](../03_NPC_Database/vartan_march__tithe_guard_1.md) | 2 | 3 | 0 | 0 | 구현 완료 |
 | [st_tithe_monk](../04_Dialogue_Database/st_tithe_monk.md) | 저녁의 집 수사 | [저녁의 집 수사](../03_NPC_Database/vartan_march__tithe_monk_0.md) | 2 | 3 | 0 | 0 | 구현 완료 |
@@ -624,3 +625,4 @@
 | [tis_last_night](../04_Dialogue_Database/tis_last_night.md) | 티스 마르로우 | [티스 마르로우](../03_NPC_Database/tis.md) | 4 | 4 | 2 | 3 | 구현 완료 |
 | [torvan_gate](../04_Dialogue_Database/torvan_gate.md) | 토르방 하르크 | [토르방 하르크](../03_NPC_Database/torvan.md) | 6 | 6 | 3 | 4 | 구현 완료 |
 | [torvan_gate_day](../04_Dialogue_Database/torvan_gate_day.md) | 토르방 하르크 | [토르방 하르크](../03_NPC_Database/torvan.md) | 5 | 6 | 0 | 2 | 구현 완료 |
+| [vm_camp_night](../04_Dialogue_Database/vm_camp_night.md) | 한밤 | — | 6 | 9 | 1 | 0 | 구현 완료 |

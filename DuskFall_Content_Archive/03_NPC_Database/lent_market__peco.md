@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 29,46 | `peco` | 중립 | 항상 | [sq_peco](../04_Dialogue_Database/sq_peco.md) | `data/maps/lent_market.json:166` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 29,46 | `peco` | 중립 | 항상 | [sq_peco](../04_Dialogue_Database/sq_peco.md) | `data/maps/lent_market.json:175` |
 
 겉모습: 인형 설정 `{"hair": "#d8d4c8", "skin": "#c8a080", "tunic": "#4a5a4a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

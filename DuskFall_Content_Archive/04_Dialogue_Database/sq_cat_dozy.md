@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [잠꾸러기](../03_NPC_Database/lent_market__cat_dozy.md)에게 말 걸기(칸 12,54) | 꺼짐(`ct_cruel`) | `data/maps/lent_market.json:58` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [잠꾸러기](../03_NPC_Database/lent_market__cat_dozy.md)에게 말 걸기(칸 12,54) | 꺼짐(`ct_cruel`) | `data/maps/lent_market.json:67` |
 
 ## 시작 노드
 

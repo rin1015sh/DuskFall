@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | (이름 없는 구역 `hall_floor`) > 저울 회관 | 61,35 | `vello` | 중립 | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) | [lm_vello](../04_Dialogue_Database/lm_vello.md) | `data/maps/lent_market.json:216` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | (이름 없는 구역 `hall_floor`) > 저울 회관 | 61,35 | `vello` | 중립 | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) | [lm_vello](../04_Dialogue_Database/lm_vello.md) | `data/maps/lent_market.json:225` |
 
 겉모습: 인형 설정 `{"accent": "#c8a040", "hair": "#5a3a24", "hair_style": "hair_swept", "outfit_parts": ["stole"], "skin": "#e0b898", "tunic": "#4a4a6a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

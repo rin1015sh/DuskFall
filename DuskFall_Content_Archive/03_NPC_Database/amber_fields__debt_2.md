@@ -20,8 +20,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `debt_ambush`) | 46,87 | `debt_2` | 중립 | `act1_odric_blackmailed` | [st_debt_guard](../04_Dialogue_Database/st_debt_guard.md) | `data/maps/amber_fields.json:1203` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `debt_ambush`) | 46,95 | `debt_3` | 중립 | `act1_odric_blackmailed` | [st_debt_guard](../04_Dialogue_Database/st_debt_guard.md) | `data/maps/amber_fields.json:1214` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `debt_ambush`) | 46,87 | `debt_2` | 중립 | `act1_odric_blackmailed` | [st_debt_guard](../04_Dialogue_Database/st_debt_guard.md) | `data/maps/amber_fields.json:1227` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `debt_ambush`) | 46,95 | `debt_3` | 중립 | `act1_odric_blackmailed` | [st_debt_guard](../04_Dialogue_Database/st_debt_guard.md) | `data/maps/amber_fields.json:1238` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/steel_hill_guard.webp`
 

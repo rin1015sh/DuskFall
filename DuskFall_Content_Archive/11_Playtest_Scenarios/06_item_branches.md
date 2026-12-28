@@ -1,6 +1,6 @@
 # 아이템에 따른 분기
 
-시험 92개.
+시험 93개.
 
 ## IT-001 치유 물약을(를) 지니고 있을 때
 
@@ -17,7 +17,7 @@
 | 확인할 월드 상태 | 소지품에서 치유 물약 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `ashcloak_armory` 호박 평원 물체·장치 `ashcloak_armory`; 품·시체 — 재망토 기사 `ashcloak_camp_2` 호박 평원의 재망토 기사(`ashcloak_camp_2`); 품·시체 — 재망토 기사 `ashcloak_camp_3` 호박 평원의 재망토 기사(`ashcloak_camp_3`) |
 | 실패 시 확인할 사항 | hada_march 조건과 seal 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:40`<br>`data/dialogues/hada_march.json:14` |
+| 원본 | `data/maps/vartan_march.json:60`<br>`data/dialogues/hada_march.json:14` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [hada_march](../04_Dialogue_Database/hada_march.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -36,7 +36,7 @@
 | 확인할 월드 상태 | 소지품에서 치유 물약 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `ashcloak_armory` 호박 평원 물체·장치 `ashcloak_armory`; 품·시체 — 재망토 기사 `ashcloak_camp_2` 호박 평원의 재망토 기사(`ashcloak_camp_2`); 품·시체 — 재망토 기사 `ashcloak_camp_3` 호박 평원의 재망토 기사(`ashcloak_camp_3`) |
 | 실패 시 확인할 사항 | sq_rund 조건과 ask 노드의 효과를 본다 |
-| 원본 | `data/maps/ember_road.json:545`<br>`data/dialogues/sq_rund.json:10` |
+| 원본 | `data/maps/ember_road.json:554`<br>`data/dialogues/sq_rund.json:10` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_rund](../04_Dialogue_Database/sq_rund.md), [언덕길](../02_World_and_Maps/ember_road.md) |
 
@@ -55,7 +55,7 @@
 | 확인할 월드 상태 | 소지품에서 보급 꾸러미 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 시체 — 저녁의 집 수사 `rr_house_3` 호박 평원의 저녁의 집 수사(`rr_house_3`); 증원 시체 — 재망토 고참 기사(조우 `af_ashcloak_hunt`) 조우 `af_ashcloak_hunt`; 물체·상자 `arbor_chest` 호박 정원 물체·장치 `arbor_chest` |
 | 실패 시 확인할 사항 | calledan_halda 조건과 greet 노드의 효과를 본다 |
-| 원본 | `data/maps/calledan.json:568`<br>`data/dialogues/calledan_halda.json:13` |
+| 원본 | `data/maps/calledan.json:588`<br>`data/dialogues/calledan_halda.json:13` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [calledan_halda](../04_Dialogue_Database/calledan_halda.md), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -224,9 +224,9 @@
 | 대화 선택지 | greet → 2번 「(물고기를 하나 내민다)」 |
 | 예상 결과 | greet 노드에 닿는다<br>같은 자리에서 물건 없이 말을 걸면 이 선택지가 없거나 물건이 줄지 않는다 |
 | 확인할 월드 상태 | 소지품에서 물고기 하나가 줄어드는지 본다 |
-| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 시체 — 광신도 `vm_cult_3` 바르탄 영지의 광신도(`vm_cult_3`) |
+| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 물체·상자 `db_toads_crate` 종골 물체·장치 `db_toads_crate` |
 | 실패 시 확인할 사항 | sq_cat_butter 조건과 greet 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:94`<br>`data/dialogues/sq_cat_butter.json:10` |
+| 원본 | `data/maps/lent_market.json:103`<br>`data/dialogues/sq_cat_butter.json:10` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_cat_butter](../04_Dialogue_Database/sq_cat_butter.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -243,9 +243,9 @@
 | 대화 선택지 | greet → 2번 「(물고기를 하나 내민다)」 |
 | 예상 결과 | fish 노드에 닿는다: 「물고기가 사라지는 데에는 눈 한 번 깜빡할 시간이면 충분합니다. 고양이가 당신의 신발에 뺨을 한 번 문지르고, 지붕 쪽을 봅니다.」<br>같은 자리에서 물건 없이 말을 걸면 이 선택지가 없거나 물건이 줄지 않는다 |
 | 확인할 월드 상태 | 소지품에서 물고기 하나가 줄어드는지 본다 |
-| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 시체 — 광신도 `vm_cult_3` 바르탄 영지의 광신도(`vm_cult_3`) |
+| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 물체·상자 `db_toads_crate` 종골 물체·장치 `db_toads_crate` |
 | 실패 시 확인할 사항 | sq_cat_butter 조건과 fish 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:94`<br>`data/dialogues/sq_cat_butter.json:13` |
+| 원본 | `data/maps/lent_market.json:103`<br>`data/dialogues/sq_cat_butter.json:13` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_cat_butter](../04_Dialogue_Database/sq_cat_butter.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -262,9 +262,9 @@
 | 대화 선택지 | greet → 2번 「(물고기를 하나 내민다)」 |
 | 예상 결과 | greet 노드에 닿는다<br>같은 자리에서 물건 없이 말을 걸면 이 선택지가 없거나 물건이 줄지 않는다 |
 | 확인할 월드 상태 | 소지품에서 물고기 하나가 줄어드는지 본다 |
-| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 시체 — 광신도 `vm_cult_3` 바르탄 영지의 광신도(`vm_cult_3`) |
+| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 물체·상자 `db_toads_crate` 종골 물체·장치 `db_toads_crate` |
 | 실패 시 확인할 사항 | sq_cat_dozy 조건과 greet 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:58`<br>`data/dialogues/sq_cat_dozy.json:10` |
+| 원본 | `data/maps/lent_market.json:67`<br>`data/dialogues/sq_cat_dozy.json:10` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_cat_dozy](../04_Dialogue_Database/sq_cat_dozy.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -281,9 +281,9 @@
 | 대화 선택지 | greet → 2번 「(물고기를 하나 내민다)」 |
 | 예상 결과 | fish 노드에 닿는다: 「물고기가 사라지는 데에는 눈 한 번 깜빡할 시간이면 충분합니다. 고양이가 당신의 신발에 뺨을 한 번 문지르고, 지붕 쪽을 봅니다.」<br>같은 자리에서 물건 없이 말을 걸면 이 선택지가 없거나 물건이 줄지 않는다 |
 | 확인할 월드 상태 | 소지품에서 물고기 하나가 줄어드는지 본다 |
-| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 시체 — 광신도 `vm_cult_3` 바르탄 영지의 광신도(`vm_cult_3`) |
+| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 물체·상자 `db_toads_crate` 종골 물체·장치 `db_toads_crate` |
 | 실패 시 확인할 사항 | sq_cat_dozy 조건과 fish 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:58`<br>`data/dialogues/sq_cat_dozy.json:13` |
+| 원본 | `data/maps/lent_market.json:67`<br>`data/dialogues/sq_cat_dozy.json:13` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_cat_dozy](../04_Dialogue_Database/sq_cat_dozy.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -300,9 +300,9 @@
 | 대화 선택지 | greet → 2번 「(물고기를 하나 내민다)」 |
 | 예상 결과 | greet 노드에 닿는다<br>같은 자리에서 물건 없이 말을 걸면 이 선택지가 없거나 물건이 줄지 않는다 |
 | 확인할 월드 상태 | 소지품에서 물고기 하나가 줄어드는지 본다 |
-| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 시체 — 광신도 `vm_cult_3` 바르탄 영지의 광신도(`vm_cult_3`) |
+| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 물체·상자 `db_toads_crate` 종골 물체·장치 `db_toads_crate` |
 | 실패 시 확인할 사항 | sq_cat_granny 조건과 greet 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:46`<br>`data/dialogues/sq_cat_granny.json:10` |
+| 원본 | `data/maps/lent_market.json:55`<br>`data/dialogues/sq_cat_granny.json:10` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_cat_granny](../04_Dialogue_Database/sq_cat_granny.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -319,9 +319,9 @@
 | 대화 선택지 | greet → 2번 「(물고기를 하나 내민다)」 |
 | 예상 결과 | fish 노드에 닿는다: 「물고기가 사라지는 데에는 눈 한 번 깜빡할 시간이면 충분합니다. 고양이가 당신의 신발에 뺨을 한 번 문지르고, 지붕 쪽을 봅니다.」<br>같은 자리에서 물건 없이 말을 걸면 이 선택지가 없거나 물건이 줄지 않는다 |
 | 확인할 월드 상태 | 소지품에서 물고기 하나가 줄어드는지 본다 |
-| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 시체 — 광신도 `vm_cult_3` 바르탄 영지의 광신도(`vm_cult_3`) |
+| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 물체·상자 `db_toads_crate` 종골 물체·장치 `db_toads_crate` |
 | 실패 시 확인할 사항 | sq_cat_granny 조건과 fish 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:46`<br>`data/dialogues/sq_cat_granny.json:13` |
+| 원본 | `data/maps/lent_market.json:55`<br>`data/dialogues/sq_cat_granny.json:13` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_cat_granny](../04_Dialogue_Database/sq_cat_granny.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -338,9 +338,9 @@
 | 대화 선택지 | greet → 2번 「(물고기를 하나 내민다)」 |
 | 예상 결과 | greet 노드에 닿는다<br>같은 자리에서 물건 없이 말을 걸면 이 선택지가 없거나 물건이 줄지 않는다 |
 | 확인할 월드 상태 | 소지품에서 물고기 하나가 줄어드는지 본다 |
-| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 시체 — 광신도 `vm_cult_3` 바르탄 영지의 광신도(`vm_cult_3`) |
+| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 물체·상자 `db_toads_crate` 종골 물체·장치 `db_toads_crate` |
 | 실패 시 확인할 사항 | sq_cat_mittens 조건과 greet 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:82`<br>`data/dialogues/sq_cat_mittens.json:10` |
+| 원본 | `data/maps/lent_market.json:91`<br>`data/dialogues/sq_cat_mittens.json:10` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_cat_mittens](../04_Dialogue_Database/sq_cat_mittens.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -357,9 +357,9 @@
 | 대화 선택지 | greet → 2번 「(물고기를 하나 내민다)」 |
 | 예상 결과 | fish 노드에 닿는다: 「물고기가 사라지는 데에는 눈 한 번 깜빡할 시간이면 충분합니다. 고양이가 당신의 신발에 뺨을 한 번 문지르고, 지붕 쪽을 봅니다.」<br>같은 자리에서 물건 없이 말을 걸면 이 선택지가 없거나 물건이 줄지 않는다 |
 | 확인할 월드 상태 | 소지품에서 물고기 하나가 줄어드는지 본다 |
-| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 시체 — 광신도 `vm_cult_3` 바르탄 영지의 광신도(`vm_cult_3`) |
+| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 물체·상자 `db_toads_crate` 종골 물체·장치 `db_toads_crate` |
 | 실패 시 확인할 사항 | sq_cat_mittens 조건과 fish 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:82`<br>`data/dialogues/sq_cat_mittens.json:13` |
+| 원본 | `data/maps/lent_market.json:91`<br>`data/dialogues/sq_cat_mittens.json:13` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_cat_mittens](../04_Dialogue_Database/sq_cat_mittens.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -376,9 +376,9 @@
 | 대화 선택지 | greet → 2번 「(물고기를 하나 내민다)」 |
 | 예상 결과 | greet 노드에 닿는다<br>같은 자리에서 물건 없이 말을 걸면 이 선택지가 없거나 물건이 줄지 않는다 |
 | 확인할 월드 상태 | 소지품에서 물고기 하나가 줄어드는지 본다 |
-| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 시체 — 광신도 `vm_cult_3` 바르탄 영지의 광신도(`vm_cult_3`) |
+| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 물체·상자 `db_toads_crate` 종골 물체·장치 `db_toads_crate` |
 | 실패 시 확인할 사항 | sq_cat_patch 조건과 greet 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:70`<br>`data/dialogues/sq_cat_patch.json:10` |
+| 원본 | `data/maps/lent_market.json:79`<br>`data/dialogues/sq_cat_patch.json:10` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_cat_patch](../04_Dialogue_Database/sq_cat_patch.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -395,9 +395,9 @@
 | 대화 선택지 | greet → 2번 「(물고기를 하나 내민다)」 |
 | 예상 결과 | fish 노드에 닿는다: 「물고기가 사라지는 데에는 눈 한 번 깜빡할 시간이면 충분합니다. 고양이가 당신의 신발에 뺨을 한 번 문지르고, 지붕 쪽을 봅니다.」<br>같은 자리에서 물건 없이 말을 걸면 이 선택지가 없거나 물건이 줄지 않는다 |
 | 확인할 월드 상태 | 소지품에서 물고기 하나가 줄어드는지 본다 |
-| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 시체 — 광신도 `vm_cult_3` 바르탄 영지의 광신도(`vm_cult_3`) |
+| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 물체·상자 `db_toads_crate` 종골 물체·장치 `db_toads_crate` |
 | 실패 시 확인할 사항 | sq_cat_patch 조건과 fish 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:70`<br>`data/dialogues/sq_cat_patch.json:13` |
+| 원본 | `data/maps/lent_market.json:79`<br>`data/dialogues/sq_cat_patch.json:13` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_cat_patch](../04_Dialogue_Database/sq_cat_patch.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -414,9 +414,9 @@
 | 대화 선택지 | greet → 2번 「(물고기를 하나 내민다)」 |
 | 예상 결과 | greet 노드에 닿는다<br>같은 자리에서 물건 없이 말을 걸면 이 선택지가 없거나 물건이 줄지 않는다 |
 | 확인할 월드 상태 | 소지품에서 물고기 하나가 줄어드는지 본다 |
-| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 시체 — 광신도 `vm_cult_3` 바르탄 영지의 광신도(`vm_cult_3`) |
+| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 물체·상자 `db_toads_crate` 종골 물체·장치 `db_toads_crate` |
 | 실패 시 확인할 사항 | sq_cat_soot 조건과 greet 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:106`<br>`data/dialogues/sq_cat_soot.json:10` |
+| 원본 | `data/maps/lent_market.json:115`<br>`data/dialogues/sq_cat_soot.json:10` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_cat_soot](../04_Dialogue_Database/sq_cat_soot.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -433,9 +433,9 @@
 | 대화 선택지 | greet → 2번 「(물고기를 하나 내민다)」 |
 | 예상 결과 | fish 노드에 닿는다: 「물고기가 사라지는 데에는 눈 한 번 깜빡할 시간이면 충분합니다. 고양이가 당신의 신발에 뺨을 한 번 문지르고, 지붕 쪽을 봅니다.」<br>같은 자리에서 물건 없이 말을 걸면 이 선택지가 없거나 물건이 줄지 않는다 |
 | 확인할 월드 상태 | 소지품에서 물고기 하나가 줄어드는지 본다 |
-| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 시체 — 광신도 `vm_cult_3` 바르탄 영지의 광신도(`vm_cult_3`) |
+| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 물체·상자 `db_toads_crate` 종골 물체·장치 `db_toads_crate` |
 | 실패 시 확인할 사항 | sq_cat_soot 조건과 fish 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:106`<br>`data/dialogues/sq_cat_soot.json:13` |
+| 원본 | `data/maps/lent_market.json:115`<br>`data/dialogues/sq_cat_soot.json:13` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_cat_soot](../04_Dialogue_Database/sq_cat_soot.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -452,9 +452,9 @@
 | 대화 선택지 | greet → 3번 「(물고기를 내민다)」 |
 | 예상 결과 | greet 노드에 닿는다<br>같은 자리에서 물건 없이 말을 걸면 이 선택지가 없거나 물건이 줄지 않는다 |
 | 확인할 월드 상태 | 소지품에서 물고기 하나가 줄어드는지 본다 |
-| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 시체 — 광신도 `vm_cult_3` 바르탄 영지의 광신도(`vm_cult_3`) |
+| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 물체·상자 `db_toads_crate` 종골 물체·장치 `db_toads_crate` |
 | 실패 시 확인할 사항 | sq_pepper 조건과 greet 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:35`<br>`data/dialogues/sq_pepper.json:10` |
+| 원본 | `data/maps/lent_market.json:44`<br>`data/dialogues/sq_pepper.json:10` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_pepper](../04_Dialogue_Database/sq_pepper.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -471,9 +471,9 @@
 | 대화 선택지 | greet → 3번 「(물고기를 내민다)」 |
 | 예상 결과 | proud 노드에 닿는다: 「후추가 물고기를 봅니다. 당신을 봅니다. 앞발로 물고기를 지붕 밖으로 [drop]툭[/drop] 밀어 버립니다. 아래에서 버터의 환호성이 들립니」<br>같은 자리에서 물건 없이 말을 걸면 이 선택지가 없거나 물건이 줄지 않는다 |
 | 확인할 월드 상태 | 소지품에서 물고기 하나가 줄어드는지 본다 |
-| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 시체 — 광신도 `vm_cult_3` 바르탄 영지의 광신도(`vm_cult_3`) |
+| 후속 콘텐츠 | 얻는 곳: 시체 — 산적 두목 `tower_captain` 잿개울 골짜기의 두목 하르트 벤(`tower_captain`); 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` 왕도 칼레단의 쉼터에서 깨어난 노인(`inn_elder`); 물체·상자 `db_toads_crate` 종골 물체·장치 `db_toads_crate` |
 | 실패 시 확인할 사항 | sq_pepper 조건과 proud 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:35`<br>`data/dialogues/sq_pepper.json:15` |
+| 원본 | `data/maps/lent_market.json:44`<br>`data/dialogues/sq_pepper.json:15` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_pepper](../04_Dialogue_Database/sq_pepper.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -492,7 +492,7 @@
 | 확인할 월드 상태 | 소지품에서 말린 소고기 소시지 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 품·시체 — 고요골 사람 `stillvale_2` 호박 평원의 고요골 사람(`stillvale_2`) |
 | 실패 시 확인할 사항 | sq_bean 조건과 bark 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:584`<br>`data/dialogues/sq_bean.json:10` |
+| 원본 | `data/maps/ashbrook_vale.json:598`<br>`data/dialogues/sq_bean.json:10` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_bean](../04_Dialogue_Database/sq_bean.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -511,7 +511,7 @@
 | 확인할 월드 상태 | 소지품에서 말린 소고기 소시지 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 품·시체 — 고요골 사람 `stillvale_2` 호박 평원의 고요골 사람(`stillvale_2`) |
 | 실패 시 확인할 사항 | sq_midge 조건과 again 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:561`<br>`data/dialogues/sq_midge.json:11` |
+| 원본 | `data/maps/ashbrook_vale.json:575`<br>`data/dialogues/sq_midge.json:11` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_midge](../04_Dialogue_Database/sq_midge.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -606,7 +606,7 @@
 | 확인할 월드 상태 | 소지품에서 새벽 조각 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 살펴보기 「유리 흙」 성공 호박 평원 살펴보기 유리 흙 `fallen_sunshard`; 대화 `marok_camp` 노드 `truce` 대화 marok_camp/truce |
 | 실패 시 확인할 사항 | torvan_rine_alone 조건과 shard 노드의 효과를 본다 |
-| 원본 | `data/maps/seventh_gate.json:847`<br>`data/dialogues/torvan_rine_alone.json:66` |
+| 원본 | `data/maps/seventh_gate.json:871`<br>`data/dialogues/torvan_rine_alone.json:66` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [torvan_rine_alone](../04_Dialogue_Database/torvan_rine_alone.md), [일곱째 관문](../02_World_and_Maps/seventh_gate.md) |
 
@@ -625,7 +625,7 @@
 | 확인할 월드 상태 | 소지품에서 숯 한 덩이 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `kiln_b` 숯굽는 숲 물체·장치 `kiln_b` |
 | 실패 시 확인할 사항 | ff_mup 조건과 coal_no 노드의 효과를 본다 |
-| 원본 | `data/maps/frozen_ford.json:160`<br>`data/dialogues/ff_mup.json:14` |
+| 원본 | `data/maps/frozen_ford.json:166`<br>`data/dialogues/ff_mup.json:14` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [ff_mup](../04_Dialogue_Database/ff_mup.md), [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) |
 
@@ -644,7 +644,7 @@
 | 확인할 월드 상태 | 소지품에서 이름이 적힌 하루 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `sq_vasco` 노드 `give` 대화 sq_vasco/give; 대화 `sq_vasco` 노드 `all` 대화 sq_vasco/all; 대화 `sq_vasco` 노드 `bribe` 대화 sq_vasco/bribe |
 | 실패 시 확인할 사항 | sq_duncan 조건과 again 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:189`<br>`data/dialogues/sq_duncan.json:15` |
+| 원본 | `data/maps/lent_market.json:198`<br>`data/dialogues/sq_duncan.json:15` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_duncan](../04_Dialogue_Database/sq_duncan.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -663,7 +663,7 @@
 | 확인할 월드 상태 | 소지품에서 까치 새끼 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `sq_midge` 노드 `nest` 대화 sq_midge/nest |
 | 실패 시 확인할 사항 | sq_magpie 조건과 peck 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:550`<br>`data/dialogues/sq_magpie.json:10` |
+| 원본 | `data/maps/ashbrook_vale.json:564`<br>`data/dialogues/sq_magpie.json:10` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_magpie](../04_Dialogue_Database/sq_magpie.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -682,7 +682,7 @@
 | 확인할 월드 상태 | 소지품에서 까치 새끼 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `sq_midge` 노드 `nest` 대화 sq_midge/nest |
 | 실패 시 확인할 사항 | sq_midge 조건과 again 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:561`<br>`data/dialogues/sq_midge.json:11` |
+| 원본 | `data/maps/ashbrook_vale.json:575`<br>`data/dialogues/sq_midge.json:11` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_midge](../04_Dialogue_Database/sq_midge.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -701,7 +701,7 @@
 | 확인할 월드 상태 | 소지품에서 감독의 품삯 장부 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `vasco_desk` 하루장터 물체·장치 `vasco_desk` |
 | 실패 시 확인할 사항 | sq_vasco 조건과 dun 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:177`<br>`data/dialogues/sq_vasco.json:11` |
+| 원본 | `data/maps/lent_market.json:186`<br>`data/dialogues/sq_vasco.json:11` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_vasco](../04_Dialogue_Database/sq_vasco.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -720,7 +720,7 @@
 | 확인할 월드 상태 | 소지품에서 왼짝 장화 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `sq_midge` 노드 `trade` 대화 sq_midge/trade; 대화 `sq_midge` 노드 `ankle` 대화 sq_midge/ankle; 대화 `sq_midge` 노드 `hat` 대화 sq_midge/hat |
 | 실패 시 확인할 사항 | sq_felik 조건과 again 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:572`<br>`data/dialogues/sq_felik.json:17` |
+| 원본 | `data/maps/ashbrook_vale.json:586`<br>`data/dialogues/sq_felik.json:17` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_felik](../04_Dialogue_Database/sq_felik.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -739,7 +739,7 @@
 | 확인할 월드 상태 | 소지품에서 왼짝 장화 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `sq_midge` 노드 `trade` 대화 sq_midge/trade; 대화 `sq_midge` 노드 `ankle` 대화 sq_midge/ankle; 대화 `sq_midge` 노드 `hat` 대화 sq_midge/hat |
 | 실패 시 확인할 사항 | sq_felik 조건과 again 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:572`<br>`data/dialogues/sq_felik.json:17` |
+| 원본 | `data/maps/ashbrook_vale.json:586`<br>`data/dialogues/sq_felik.json:17` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_felik](../04_Dialogue_Database/sq_felik.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -758,7 +758,7 @@
 | 확인할 월드 상태 | 소지품에서 왼짝 장화 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `sq_midge` 노드 `trade` 대화 sq_midge/trade; 대화 `sq_midge` 노드 `ankle` 대화 sq_midge/ankle; 대화 `sq_midge` 노드 `hat` 대화 sq_midge/hat |
 | 실패 시 확인할 사항 | sq_felik 조건과 again 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:572`<br>`data/dialogues/sq_felik.json:17` |
+| 원본 | `data/maps/ashbrook_vale.json:586`<br>`data/dialogues/sq_felik.json:17` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_felik](../04_Dialogue_Database/sq_felik.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -777,7 +777,7 @@
 | 확인할 월드 상태 | 소지품에서 왼짝 장화 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `sq_midge` 노드 `trade` 대화 sq_midge/trade; 대화 `sq_midge` 노드 `ankle` 대화 sq_midge/ankle; 대화 `sq_midge` 노드 `hat` 대화 sq_midge/hat |
 | 실패 시 확인할 사항 | sq_felik 조건과 lie 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:572`<br>`data/dialogues/sq_felik.json:19` |
+| 원본 | `data/maps/ashbrook_vale.json:586`<br>`data/dialogues/sq_felik.json:19` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_felik](../04_Dialogue_Database/sq_felik.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -796,7 +796,7 @@
 | 확인할 월드 상태 | 소지품에서 왼짝 장화 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `sq_midge` 노드 `trade` 대화 sq_midge/trade; 대화 `sq_midge` 노드 `ankle` 대화 sq_midge/ankle; 대화 `sq_midge` 노드 `hat` 대화 sq_midge/hat |
 | 실패 시 확인할 사항 | sq_felik 조건과 lie 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:572`<br>`data/dialogues/sq_felik.json:19` |
+| 원본 | `data/maps/ashbrook_vale.json:586`<br>`data/dialogues/sq_felik.json:19` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_felik](../04_Dialogue_Database/sq_felik.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -815,7 +815,7 @@
 | 확인할 월드 상태 | 소지품에서 왼짝 장화 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `sq_midge` 노드 `trade` 대화 sq_midge/trade; 대화 `sq_midge` 노드 `ankle` 대화 sq_midge/ankle; 대화 `sq_midge` 노드 `hat` 대화 sq_midge/hat |
 | 실패 시 확인할 사항 | sq_felik 조건과 lie 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:572`<br>`data/dialogues/sq_felik.json:19` |
+| 원본 | `data/maps/ashbrook_vale.json:586`<br>`data/dialogues/sq_felik.json:19` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_felik](../04_Dialogue_Database/sq_felik.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -834,7 +834,7 @@
 | 확인할 월드 상태 | 소지품에서 왼짝 장화 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `sq_midge` 노드 `trade` 대화 sq_midge/trade; 대화 `sq_midge` 노드 `ankle` 대화 sq_midge/ankle; 대화 `sq_midge` 노드 `hat` 대화 sq_midge/hat |
 | 실패 시 확인할 사항 | sq_felik 조건과 lie 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:572`<br>`data/dialogues/sq_felik.json:19` |
+| 원본 | `data/maps/ashbrook_vale.json:586`<br>`data/dialogues/sq_felik.json:19` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_felik](../04_Dialogue_Database/sq_felik.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -853,7 +853,7 @@
 | 확인할 월드 상태 | 소지품에서 봉한 상자 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `sq_rund` 노드 `take` 대화 sq_rund/take |
 | 실패 시 확인할 사항 | lm_stall 조건과 a 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:402`<br>`data/dialogues/lm_stall.json:9` |
+| 원본 | `data/maps/lent_market.json:411`<br>`data/dialogues/lm_stall.json:9` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [lm_stall](../04_Dialogue_Database/lm_stall.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -872,7 +872,7 @@
 | 확인할 월드 상태 | 소지품에서 봉한 상자 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `sq_rund` 노드 `take` 대화 sq_rund/take |
 | 실패 시 확인할 사항 | lm_stall 조건과 p 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:402`<br>`data/dialogues/lm_stall.json:10` |
+| 원본 | `data/maps/lent_market.json:411`<br>`data/dialogues/lm_stall.json:10` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [lm_stall](../04_Dialogue_Database/lm_stall.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -891,7 +891,7 @@
 | 확인할 월드 상태 | 소지품에서 봉한 상자 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `sq_rund` 노드 `take` 대화 sq_rund/take |
 | 실패 시 확인할 사항 | lm_stall 조건과 morning 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:402`<br>`data/dialogues/lm_stall.json:11` |
+| 원본 | `data/maps/lent_market.json:411`<br>`data/dialogues/lm_stall.json:11` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [lm_stall](../04_Dialogue_Database/lm_stall.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -929,7 +929,7 @@
 | 확인할 월드 상태 | 소지품에서 봉한 상자 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `sq_rund` 노드 `take` 대화 sq_rund/take |
 | 실패 시 확인할 사항 | sq_duncan 조건과 again 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:189`<br>`data/dialogues/sq_duncan.json:15` |
+| 원본 | `data/maps/lent_market.json:198`<br>`data/dialogues/sq_duncan.json:15` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_duncan](../04_Dialogue_Database/sq_duncan.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -967,7 +967,7 @@
 | 확인할 월드 상태 | 소지품에서 봉한 상자 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `sq_rund` 노드 `take` 대화 sq_rund/take |
 | 실패 시 확인할 사항 | sq_odette 조건과 greet 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:200`<br>`data/dialogues/sq_odette.json:10` |
+| 원본 | `data/maps/lent_market.json:209`<br>`data/dialogues/sq_odette.json:10` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_odette](../04_Dialogue_Database/sq_odette.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -986,7 +986,7 @@
 | 확인할 월드 상태 | 소지품에서 봉한 상자 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `sq_rund` 노드 `take` 대화 sq_rund/take |
 | 실패 시 확인할 사항 | sq_odette 조건과 own 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:200`<br>`data/dialogues/sq_odette.json:18` |
+| 원본 | `data/maps/lent_market.json:209`<br>`data/dialogues/sq_odette.json:18` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_odette](../04_Dialogue_Database/sq_odette.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -1005,7 +1005,7 @@
 | 확인할 월드 상태 | 소지품에서 빈 상자 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `sq_box_night` 노드 `open` 대화 sq_box_night/open |
 | 실패 시 확인할 사항 | sq_odette 조건과 greet 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:200`<br>`data/dialogues/sq_odette.json:10` |
+| 원본 | `data/maps/lent_market.json:209`<br>`data/dialogues/sq_odette.json:10` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_odette](../04_Dialogue_Database/sq_odette.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -1024,7 +1024,7 @@
 | 확인할 월드 상태 | 소지품에서 빈 상자 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `sq_box_night` 노드 `open` 대화 sq_box_night/open |
 | 실패 시 확인할 사항 | sq_odette 조건과 greet 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:200`<br>`data/dialogues/sq_odette.json:10` |
+| 원본 | `data/maps/lent_market.json:209`<br>`data/dialogues/sq_odette.json:10` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_odette](../04_Dialogue_Database/sq_odette.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -1043,7 +1043,7 @@
 | 확인할 월드 상태 | 소지품에서 빈 상자 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `sq_box_night` 노드 `open` 대화 sq_box_night/open |
 | 실패 시 확인할 사항 | sq_odette 조건과 told 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:200`<br>`data/dialogues/sq_odette.json:20` |
+| 원본 | `data/maps/lent_market.json:209`<br>`data/dialogues/sq_odette.json:20` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_odette](../04_Dialogue_Database/sq_odette.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -1062,7 +1062,7 @@
 | 확인할 월드 상태 | 소지품에서 빈 상자 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `sq_box_night` 노드 `open` 대화 sq_box_night/open |
 | 실패 시 확인할 사항 | sq_odette 조건과 pay 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:200`<br>`data/dialogues/sq_odette.json:21` |
+| 원본 | `data/maps/lent_market.json:209`<br>`data/dialogues/sq_odette.json:21` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_odette](../04_Dialogue_Database/sq_odette.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -1081,7 +1081,7 @@
 | 확인할 월드 상태 | 소지품에서 빈 상자 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `sq_box_night` 노드 `open` 대화 sq_box_night/open |
 | 실패 시 확인할 사항 | sq_odette 조건과 nothing 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:200`<br>`data/dialogues/sq_odette.json:22` |
+| 원본 | `data/maps/lent_market.json:209`<br>`data/dialogues/sq_odette.json:22` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_odette](../04_Dialogue_Database/sq_odette.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -1119,7 +1119,7 @@
 | 확인할 월드 상태 | 소지품에서 예순 해 된 간장독 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `denna_crock` 바르탄 영지 물체·장치 `denna_crock` |
 | 실패 시 확인할 사항 | sq_denna 조건과 wait 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:17` |
+| 원본 | `data/maps/vartan_march.json:49`<br>`data/dialogues/sq_denna.json:17` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1138,7 +1138,7 @@
 | 확인할 월드 상태 | 소지품에서 예순 해 된 간장독 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `denna_crock` 바르탄 영지 물체·장치 `denna_crock` |
 | 실패 시 확인할 사항 | sq_denna 조건과 wait 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:17` |
+| 원본 | `data/maps/vartan_march.json:49`<br>`data/dialogues/sq_denna.json:17` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1157,7 +1157,7 @@
 | 확인할 월드 상태 | 소지품에서 예순 해 된 간장독 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `denna_crock` 바르탄 영지 물체·장치 `denna_crock` |
 | 실패 시 확인할 사항 | sq_denna 조건과 wait 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:17` |
+| 원본 | `data/maps/vartan_march.json:49`<br>`data/dialogues/sq_denna.json:17` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1176,7 +1176,7 @@
 | 확인할 월드 상태 | 소지품에서 예순 해 된 간장독 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `denna_crock` 바르탄 영지 물체·장치 `denna_crock` |
 | 실패 시 확인할 사항 | sq_denna 조건과 wait 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:17` |
+| 원본 | `data/maps/vartan_march.json:49`<br>`data/dialogues/sq_denna.json:17` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1195,7 +1195,7 @@
 | 확인할 월드 상태 | 소지품에서 예순 해 된 간장독 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `denna_crock` 바르탄 영지 물체·장치 `denna_crock` |
 | 실패 시 확인할 사항 | sq_denna 조건과 whole 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:19` |
+| 원본 | `data/maps/vartan_march.json:49`<br>`data/dialogues/sq_denna.json:19` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1214,7 +1214,7 @@
 | 확인할 월드 상태 | 소지품에서 간장 한 국자 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳:  |
 | 실패 시 확인할 사항 | sq_denna 조건과 wait 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:17` |
+| 원본 | `data/maps/vartan_march.json:49`<br>`data/dialogues/sq_denna.json:17` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1233,7 +1233,7 @@
 | 확인할 월드 상태 | 소지품에서 간장 한 국자 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳:  |
 | 실패 시 확인할 사항 | sq_denna 조건과 wait 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:17` |
+| 원본 | `data/maps/vartan_march.json:49`<br>`data/dialogues/sq_denna.json:17` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1252,7 +1252,7 @@
 | 확인할 월드 상태 | 소지품에서 간장 한 국자 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳:  |
 | 실패 시 확인할 사항 | sq_denna 조건과 seed 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:22` |
+| 원본 | `data/maps/vartan_march.json:49`<br>`data/dialogues/sq_denna.json:22` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1271,7 +1271,7 @@
 | 확인할 월드 상태 | 소지품에서 간장 한 국자 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳:  |
 | 실패 시 확인할 사항 | sq_denna 조건과 mended 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:23` |
+| 원본 | `data/maps/vartan_march.json:49`<br>`data/dialogues/sq_denna.json:23` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1290,7 +1290,7 @@
 | 확인할 월드 상태 | 소지품에서 간장 한 국자 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳:  |
 | 실패 시 확인할 사항 | sq_denna 조건과 swap_no 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:25` |
+| 원본 | `data/maps/vartan_march.json:49`<br>`data/dialogues/sq_denna.json:25` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1309,7 +1309,7 @@
 | 확인할 월드 상태 | 소지품에서 빈 독 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `camp_crock` 바르탄 영지 물체·장치 `camp_crock` |
 | 실패 시 확인할 사항 | sq_denna 조건과 wait 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:17` |
+| 원본 | `data/maps/vartan_march.json:49`<br>`data/dialogues/sq_denna.json:17` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1328,7 +1328,7 @@
 | 확인할 월드 상태 | 소지품에서 빈 독 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `camp_crock` 바르탄 영지 물체·장치 `camp_crock` |
 | 실패 시 확인할 사항 | sq_denna 조건과 honest 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:20` |
+| 원본 | `data/maps/vartan_march.json:49`<br>`data/dialogues/sq_denna.json:20` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1347,7 +1347,7 @@
 | 확인할 월드 상태 | 소지품에서 빈 독 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `camp_crock` 바르탄 영지 물체·장치 `camp_crock` |
 | 실패 시 확인할 사항 | sq_denna 조건과 seed 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:22` |
+| 원본 | `data/maps/vartan_march.json:49`<br>`data/dialogues/sq_denna.json:22` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1366,7 +1366,7 @@
 | 확인할 월드 상태 | 소지품에서 빈 독 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `camp_crock` 바르탄 영지 물체·장치 `camp_crock` |
 | 실패 시 확인할 사항 | sq_denna 조건과 swap_ok 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:24` |
+| 원본 | `data/maps/vartan_march.json:49`<br>`data/dialogues/sq_denna.json:24` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1385,7 +1385,7 @@
 | 확인할 월드 상태 | 소지품에서 빈 독 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `camp_crock` 바르탄 영지 물체·장치 `camp_crock` |
 | 실패 시 확인할 사항 | sq_denna 조건과 flee 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:26` |
+| 원본 | `data/maps/vartan_march.json:49`<br>`data/dialogues/sq_denna.json:26` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1404,7 +1404,7 @@
 | 확인할 월드 상태 | 소지품에서 별쇠 못 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `star_rivet_4` 별배 무덤 물체·장치 `star_rivet_4`; 물체·상자 `star_rivet_3` 별배 무덤 물체·장치 `star_rivet_3`; 물체·상자 `star_rivet_2` 별배 무덤 물체·장치 `star_rivet_2` |
 | 실패 시 확인할 사항 | sq_osk 조건과 wait 노드의 효과를 본다 |
-| 원본 | `data/maps/starwreck.json:20`<br>`data/dialogues/sq_osk.json:15` |
+| 원본 | `data/maps/starwreck.json:29`<br>`data/dialogues/sq_osk.json:15` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_osk](../04_Dialogue_Database/sq_osk.md), [별배 무덤](../02_World_and_Maps/starwreck.md) |
 
@@ -1423,7 +1423,7 @@
 | 확인할 월드 상태 | 소지품에서 별쇠 못 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `star_rivet_4` 별배 무덤 물체·장치 `star_rivet_4`; 물체·상자 `star_rivet_3` 별배 무덤 물체·장치 `star_rivet_3`; 물체·상자 `star_rivet_2` 별배 무덤 물체·장치 `star_rivet_2` |
 | 실패 시 확인할 사항 | sq_osk 조건과 truth 노드의 효과를 본다 |
-| 원본 | `data/maps/starwreck.json:20`<br>`data/dialogues/sq_osk.json:19` |
+| 원본 | `data/maps/starwreck.json:29`<br>`data/dialogues/sq_osk.json:19` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_osk](../04_Dialogue_Database/sq_osk.md), [별배 무덤](../02_World_and_Maps/starwreck.md) |
 
@@ -1442,7 +1442,7 @@
 | 확인할 월드 상태 | 소지품에서 별쇠 못 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `star_rivet_4` 별배 무덤 물체·장치 `star_rivet_4`; 물체·상자 `star_rivet_3` 별배 무덤 물체·장치 `star_rivet_3`; 물체·상자 `star_rivet_2` 별배 무덤 물체·장치 `star_rivet_2` |
 | 실패 시 확인할 사항 | sq_osk 조건과 proof 노드의 효과를 본다 |
-| 원본 | `data/maps/starwreck.json:20`<br>`data/dialogues/sq_osk.json:20` |
+| 원본 | `data/maps/starwreck.json:29`<br>`data/dialogues/sq_osk.json:20` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_osk](../04_Dialogue_Database/sq_osk.md), [별배 무덤](../02_World_and_Maps/starwreck.md) |
 
@@ -1461,7 +1461,7 @@
 | 확인할 월드 상태 | 소지품에서 별쇠 못 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `star_rivet_4` 별배 무덤 물체·장치 `star_rivet_4`; 물체·상자 `star_rivet_3` 별배 무덤 물체·장치 `star_rivet_3`; 물체·상자 `star_rivet_2` 별배 무덤 물체·장치 `star_rivet_2` |
 | 실패 시 확인할 사항 | sq_osk 조건과 lie 노드의 효과를 본다 |
-| 원본 | `data/maps/starwreck.json:20`<br>`data/dialogues/sq_osk.json:21` |
+| 원본 | `data/maps/starwreck.json:29`<br>`data/dialogues/sq_osk.json:21` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_osk](../04_Dialogue_Database/sq_osk.md), [별배 무덤](../02_World_and_Maps/starwreck.md) |
 
@@ -1480,7 +1480,7 @@
 | 확인할 월드 상태 | 소지품에서 첫 시간 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `lm_ring_talk` 노드 `start` 선택지 1 대화 lm_ring_talk/start 선택지 1 |
 | 실패 시 확인할 사항 | lm_salome 조건과 giveback 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:229`<br>`data/dialogues/lm_salome.json:54` |
+| 원본 | `data/maps/lent_market.json:238`<br>`data/dialogues/lm_salome.json:54` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [lm_salome](../04_Dialogue_Database/lm_salome.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -1499,7 +1499,7 @@
 | 확인할 월드 상태 | 소지품에서 첫 시간 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `lm_ring_talk` 노드 `start` 선택지 1 대화 lm_ring_talk/start 선택지 1 |
 | 실패 시 확인할 사항 | lm_trick 조건과 given 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:280`<br>`data/dialogues/lm_trick.json:18` |
+| 원본 | `data/maps/lent_market.json:289`<br>`data/dialogues/lm_trick.json:18` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [lm_trick](../04_Dialogue_Database/lm_trick.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -1518,7 +1518,7 @@
 | 확인할 월드 상태 | 소지품에서 첫 시간 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `lm_ring_talk` 노드 `start` 선택지 1 대화 lm_ring_talk/start 선택지 1 |
 | 실패 시 확인할 사항 | lm_trick 조건과 gift 노드의 효과를 본다 |
-| 원본 | `data/maps/lent_market.json:280`<br>`data/dialogues/lm_trick.json:19` |
+| 원본 | `data/maps/lent_market.json:289`<br>`data/dialogues/lm_trick.json:19` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [lm_trick](../04_Dialogue_Database/lm_trick.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -1727,15 +1727,34 @@
 | 확인할 월드 상태 | 소지품에서 별심장 조각 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `starheart` 별배 무덤 물체·장치 `starheart`; 대화 `sw_ain` 노드 `isern` 선택지 1 대화 sw_ain/isern 선택지 1 |
 | 실패 시 확인할 사항 | sw_madi 조건과 greet 노드의 효과를 본다 |
-| 원본 | `data/maps/starwreck.json:51`<br>`data/dialogues/sw_madi.json:9` |
+| 원본 | `data/maps/starwreck.json:60`<br>`data/dialogues/sw_madi.json:12` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sw_madi](../04_Dialogue_Database/sw_madi.md), [별배 무덤](../02_World_and_Maps/starwreck.md) |
 
-## IT-092 이렌 콜의 쪽지을(를) 지니고 있을 때
+## IT-092 별심장 조각을(를) 지니고 있을 때
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | IT-092 |
+| 목적 | 별심장 조각을(를) 지니고 있을 때 |
+| 시작 조건 | 별배 무덤 · 켜져 있어야 할 깃발: `sw_madi_offer`, `sw_heart_broken` · 꺼져 있어야 할 깃발: `dead_madi`, `sw_shard_sold` |
+| 빠른 시작 | `godot --path . -- --map=starwreck --level=7 --create=0 --flags=sw_madi_offer,sw_heart_broken --goto=29,38 --debug=1 --give=starheart_shard` |
+| 필요한 캐릭터·아이템 | 별심장 조각 |
+| 행동 | 유리 줍는 마디에게 말을 건다. |
+| 대화 선택지 | waiting → 1번 「(별심장 조각을 내민다) 이거, 살래요? (금화 400)」 |
+| 예상 결과 | waiting 노드에 닿는다<br>같은 자리에서 물건 없이 말을 걸면 이 선택지가 없거나 물건이 줄지 않는다 |
+| 확인할 월드 상태 | 소지품에서 별심장 조각 하나가 줄어드는지 본다 |
+| 후속 콘텐츠 | 얻는 곳: 물체·상자 `starheart` 별배 무덤 물체·장치 `starheart`; 대화 `sw_ain` 노드 `isern` 선택지 1 대화 sw_ain/isern 선택지 1 |
+| 실패 시 확인할 사항 | sw_madi 조건과 waiting 노드의 효과를 본다 |
+| 원본 | `data/maps/starwreck.json:60`<br>`data/dialogues/sw_madi.json:198` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [sw_madi](../04_Dialogue_Database/sw_madi.md), [별배 무덤](../02_World_and_Maps/starwreck.md) |
+
+## IT-093 이렌 콜의 쪽지을(를) 지니고 있을 때
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | IT-093 |
 | 목적 | 이렌 콜의 쪽지을(를) 지니고 있을 때 |
 | 시작 조건 | 별배 무덤 · 켜져 있어야 할 깃발: `sw_ain_ashore`, `sw_survivors` · 꺼져 있어야 할 깃발: `dead_ain`, `sw_note_given` |
 | 빠른 시작 | `godot --path . -- --map=starwreck --level=7 --create=0 --flags=sw_ain_ashore,sw_survivors --goto=37,41 --debug=1 --give=kols_letter` |
@@ -1746,6 +1765,6 @@
 | 확인할 월드 상태 | 소지품에서 이렌 콜의 쪽지 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `camp_cache`(잠김 DC 15) 별배 무덤 물체·장치 `camp_cache` |
 | 실패 시 확인할 사항 | sw_ain_camp 조건과 greet 노드의 효과를 본다 |
-| 원본 | `data/maps/starwreck.json:98`<br>`data/dialogues/sw_ain_camp.json:9` |
+| 원본 | `data/maps/starwreck.json:107`<br>`data/dialogues/sw_ain_camp.json:9` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sw_ain_camp](../04_Dialogue_Database/sw_ain_camp.md), [별배 무덤](../02_World_and_Maps/starwreck.md) |

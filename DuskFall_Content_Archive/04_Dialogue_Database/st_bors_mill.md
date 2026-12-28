@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [보르스 데일](../03_NPC_Database/bors.md)에게 말 걸기(칸 40,120) | `act1_refugees_saved` 그리고 `torvan_captain_spared` | `data/maps/amber_fields.json:850` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [보르스 데일](../03_NPC_Database/bors.md)에게 말 걸기(칸 40,120) | `act1_refugees_saved` 그리고 `torvan_captain_spared` | `data/maps/amber_fields.json:874` |
 
 ## 시작 노드
 

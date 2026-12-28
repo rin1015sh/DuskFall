@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 44,34 | `winny_market` | 중립 | `wn_done` | [sq_winny_market](../04_Dialogue_Database/sq_winny_market.md) | `data/maps/lent_market.json:142` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 44,34 | `winny_market` | 중립 | `wn_done` | [sq_winny_market](../04_Dialogue_Database/sq_winny_market.md) | `data/maps/lent_market.json:151` |
 
 겉모습: 인형 설정 `{"body_mul": {"head_r": 1.16}, "hair": "#a05a2a", "skin": "#e0b898", "template": "small", "tunic": "#c86a4a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

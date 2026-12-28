@@ -1,42 +1,42 @@
 ﻿id,name_ko,name_en,act,status,width,height,area_level,places,npc_spawns,enemy_spawns,figures,examines,interactive_objects,traps,secrets,links,exits,dialogues,cutscenes,items,sim_routes,source
-amber_fields,호박 평원,The Amber Fields,2막,구현 완료,283,140,6.0,30,46,36,5,34,41,2,0,8,12,36,2,104,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/amber_fields.json
+amber_fields,호박 평원,The Amber Fields,2막,구현 완료,283,140,6.0,37,46,60,5,41,48,2,0,8,12,36,2,117,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/amber_fields.json
 amber_garden,호박 정원,The Amber Garden,2막,구현 완료,66,50,8.0,7,0,6,7,16,2,0,0,1,1,1,2,8,alt black dead fight king leave seat solo talk x_erase x_rite x_walk,data/maps/amber_garden.json
-ashbrook_vale,잿개울 골짜기,Ashbrook Vale,1막,구현 완료,254,140,2.0,14,20,25,0,27,35,5,0,3,2,26,3,67,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/ashbrook_vale.json
-calledan,왕도 칼레단,"Calledan, the Royal City",3막,구현 완료,298,140,10.0,54,67,34,118,51,57,2,0,13,4,59,2,138,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/calledan.json
+ashbrook_vale,잿개울 골짜기,Ashbrook Vale,1막,구현 완료,254,140,2.0,19,20,39,0,32,40,5,0,3,2,26,3,79,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/ashbrook_vale.json
+calledan,왕도 칼레단,"Calledan, the Royal City",3막,구현 완료,298,140,10.0,57,67,51,118,54,60,2,0,13,4,59,2,147,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/calledan.json
 camp,숲속 캠프,Forest Camp,공용,구현 완료,50,38,,1,5,0,0,0,0,0,0,0,1,5,0,7,,data/maps/camp.json
-camp_amber,밀밭 가 캠프,Wheatfield Camp,공용,구현 완료,50,38,,1,5,0,0,0,0,0,0,0,1,5,0,0,,data/maps/camp_amber.json
-camp_ash,재 들판 캠프,Ashfield Camp,공용,구현 완료,50,38,,1,5,0,0,0,0,0,0,0,1,5,0,0,,data/maps/camp_ash.json
-camp_cave,바위 밑 캠프,Camp under the Rock,공용,구현 완료,50,38,,1,5,0,0,0,0,0,0,0,1,5,0,0,,data/maps/camp_cave.json
-camp_city,성문 밖 여인숙 마당,Inn Yard by the City Gate,공용,구현 완료,95,38,,3,5,0,0,0,0,0,0,0,1,5,0,0,,data/maps/camp_city.json
-camp_crag,옛 단 위의 캠프,Camp on the Old Terrace,공용,구현 완료,50,38,,1,5,0,0,0,0,0,0,0,1,5,0,0,,data/maps/camp_crag.json
-camp_march,무너진 담 밑 캠프,Camp under the Broken Wall,공용,구현 완료,50,38,,1,5,0,0,0,0,0,0,0,1,5,0,0,,data/maps/camp_march.json
-camp_marsh,갈대섬 캠프,Reed Island Camp,공용,구현 완료,50,38,,1,5,0,0,0,0,0,0,0,1,5,0,0,,data/maps/camp_marsh.json
-camp_snow,눈막이 캠프,Snowbreak Camp,공용,구현 완료,50,38,,1,5,0,0,0,0,0,0,0,1,5,0,0,,data/maps/camp_snow.json
+camp_amber,밀밭 가 캠프,Wheatfield Camp,공용,구현 완료,50,38,,1,5,0,0,0,0,0,0,0,1,5,0,8,,data/maps/camp_amber.json
+camp_ash,재 들판 캠프,Ashfield Camp,공용,구현 완료,50,38,,1,5,0,0,0,0,0,0,0,1,5,0,10,,data/maps/camp_ash.json
+camp_cave,바위 밑 캠프,Camp under the Rock,공용,구현 완료,50,38,,1,5,0,0,0,0,0,0,0,1,5,0,9,,data/maps/camp_cave.json
+camp_city,성문 밖 여인숙 마당,Inn Yard by the City Gate,공용,구현 완료,95,38,,3,5,0,0,0,0,0,0,0,1,5,0,11,,data/maps/camp_city.json
+camp_crag,옛 단 위의 캠프,Camp on the Old Terrace,공용,구현 완료,50,38,,1,5,0,0,0,0,0,0,0,1,5,0,10,,data/maps/camp_crag.json
+camp_march,무너진 담 밑 캠프,Camp under the Broken Wall,공용,구현 완료,50,38,,1,5,0,0,0,0,0,0,0,1,5,0,12,,data/maps/camp_march.json
+camp_marsh,갈대섬 캠프,Reed Island Camp,공용,구현 완료,50,38,,1,5,0,0,0,0,0,0,0,1,5,0,10,,data/maps/camp_marsh.json
+camp_snow,눈막이 캠프,Snowbreak Camp,공용,구현 완료,50,38,,1,5,0,0,0,0,0,0,0,1,5,0,8,,data/maps/camp_snow.json
 charcoal_wood,숯굽는 숲,Charcoal Wood,곁가지 지역,구현 완료,132,54,4.0,8,15,7,7,8,13,0,0,3,1,14,1,45,side side_fight,data/maps/charcoal_wood.json
-drowned_bells,종골,Bellhollow,곁가지 지역,구현 완료,219,84,3.0,27,15,12,11,22,31,0,0,8,1,14,1,42,side side_fight,data/maps/drowned_bells.json
-ember_road,언덕길,The Hill Road,1막,구현 완료,162,80,3.0,7,4,13,0,16,19,4,0,5,4,6,2,40,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/ember_road.json
-forest_ford,숲 여울,Forest Ford,개발·시범(본편과 이어지지 않음),사용되지 않음,64,52,1.0,1,0,4,0,0,0,0,0,0,0,0,0,10,,data/maps/forest_ford.json
-frozen_ford,얼어붙은 여울,The Frozen Ford,곁가지 지역,구현 완료,162,60,9.0,11,9,7,11,9,9,0,0,1,1,12,1,34,side side_fight,data/maps/frozen_ford.json
+drowned_bells,종골,Bellhollow,곁가지 지역,구현 완료,219,84,3.0,29,15,19,11,24,33,0,0,8,1,14,1,46,side side_fight,data/maps/drowned_bells.json
+ember_road,언덕길,The Hill Road,1막,구현 완료,162,80,3.0,10,4,22,0,19,22,4,0,5,4,6,2,51,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/ember_road.json
+forest_ford,숲 여울,Forest Ford,개발·시범(본편과 이어지지 않음),사용되지 않음,64,52,1.0,3,0,12,0,2,2,0,0,0,0,0,0,13,,data/maps/forest_ford.json
+frozen_ford,얼어붙은 여울,The Frozen Ford,곁가지 지역,구현 완료,162,60,9.0,12,9,12,11,10,10,0,0,1,1,12,1,36,side side_fight,data/maps/frozen_ford.json
 giant_stair,거인의 돌계단,The Giant's Stair,곁가지 지역,구현 완료,60,78,10.0,7,7,4,0,6,5,0,0,1,1,5,1,25,side side_fight,data/maps/giant_stair.json
 gnomon,해시계탑,The Gnomon,3막,구현 완료,256,62,11.0,20,6,10,17,15,13,0,2,13,2,12,7,48,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/gnomon.json
 greyear_warren,회색귀 옛 굴,The Old Greyear Warren,곁가지 지역,구현 완료,330,40,7.0,8,4,15,17,7,18,5,0,7,1,5,1,34,side side_fight,data/maps/greyear_warren.json
-high_pass,고갯길,The High Pass,2막,구현 완료,80,72,7.0,5,1,3,0,4,3,0,0,0,2,1,1,14,alt black dead fight king leave seat solo talk x_erase x_rite x_walk,data/maps/high_pass.json
+high_pass,고갯길,The High Pass,2막,구현 완료,80,72,7.0,7,1,7,0,6,5,0,0,0,2,1,1,15,alt black dead fight king leave seat solo talk x_erase x_rite x_walk,data/maps/high_pass.json
 hill_path,바위 언덕길,Rocky Hill Path,개발·시범(본편과 이어지지 않음),사용되지 않음,24,16,1.0,1,0,5,0,1,3,0,0,0,0,0,0,14,,data/maps/hill_path.json
-house_of_evening,저녁의 집 본원,The House of Evening,2막,구현 완료,238,140,6.0,17,27,0,0,14,19,1,0,7,1,26,3,37,alt black dead fight king leave seat solo talk x_erase x_rite x_walk,data/maps/house_of_evening.json
-lent_market,하루장터,The Lent Market,곁가지 지역,구현 완료,197,84,6.0,26,53,28,23,14,36,1,0,6,1,56,1,104,side side_fight,data/maps/lent_market.json
+house_of_evening,저녁의 집 본원,The House of Evening,2막,구현 완료,238,140,6.0,19,27,6,0,16,21,1,0,7,1,26,3,47,alt black dead fight king leave seat solo talk x_erase x_rite x_walk,data/maps/house_of_evening.json
+lent_market,하루장터,The Lent Market,곁가지 지역,구현 완료,197,84,6.0,28,53,35,23,16,38,1,0,6,1,56,1,115,side side_fight,data/maps/lent_market.json
 lightless_gaol,빛 없는 옥,The Lightless Gaol,곁가지 지역,구현 완료,225,50,9.0,22,27,16,2,9,52,1,1,7,2,15,1,52,side side_fight,data/maps/lightless_gaol.json
 memory_arena,기억의 투기장,The Arena of Memory,곁가지 지역,구현 완료,52,46,12.0,2,1,9,29,2,1,0,0,0,1,1,1,12,side side_fight,data/maps/memory_arena.json
 name_library,이름의 서고,The Library of Names,곁가지 지역,구현 완료,93,42,11.0,8,6,3,4,6,9,0,0,0,2,9,1,21,side side_fight,data/maps/name_library.json
-noonhold,한낮 수도원,Noonhold,곁가지 지역,구현 완료,187,92,4.0,16,26,9,0,12,28,2,0,9,1,15,1,60,side side_fight,data/maps/noonhold.json
-old_observatory,옛 천문관,The Old Observatory,2막,구현 완료,192,80,7.0,14,0,7,0,9,12,0,0,6,1,3,2,32,alt black dead fight king leave seat solo talk x_erase x_rite x_walk,data/maps/old_observatory.json
-olune_sanctum,올루네 사원,The Temple of Olune,2막,구현 완료,176,80,8.0,19,1,11,7,9,9,1,0,8,2,4,5,31,alt black dead fight king leave seat solo talk x_erase x_rite x_walk,data/maps/olune_sanctum.json
+noonhold,한낮 수도원,Noonhold,곁가지 지역,구현 완료,187,92,4.0,18,26,16,0,14,30,2,0,9,1,15,1,63,side side_fight,data/maps/noonhold.json
+old_observatory,옛 천문관,The Old Observatory,2막,구현 완료,192,80,7.0,20,0,22,0,15,18,0,0,6,1,3,2,49,alt black dead fight king leave seat solo talk x_erase x_rite x_walk,data/maps/old_observatory.json
+olune_sanctum,올루네 사원,The Temple of Olune,2막,구현 완료,176,80,8.0,22,1,18,7,12,12,1,0,8,2,4,5,41,alt black dead fight king leave seat solo talk x_erase x_rite x_walk,data/maps/olune_sanctum.json
 sandbox,테스트 공간,Test Sandbox,개발·시범(본편과 이어지지 않음),사용되지 않음,26,16,,1,0,5,0,0,5,0,2,0,0,0,0,2,,data/maps/sandbox.json
-seventh_gate,일곱째 관문,The Seventh Gate,2막,구현 완료,167,80,7.0,25,6,9,25,22,13,1,0,10,1,8,3,23,alt black dead fight king leave seat solo talk x_erase x_rite x_walk,data/maps/seventh_gate.json
-starwreck,별배 무덤,The Starwreck,곁가지 지역,구현 완료,175,48,8.0,15,5,14,2,10,21,1,0,5,1,7,1,36,side side_fight,data/maps/starwreck.json
+seventh_gate,일곱째 관문,The Seventh Gate,2막,구현 완료,167,80,7.0,30,6,28,25,27,18,1,0,10,1,8,3,36,alt black dead fight king leave seat solo talk x_erase x_rite x_walk,data/maps/seventh_gate.json
+starwreck,별배 무덤,The Starwreck,곁가지 지역,구현 완료,175,48,8.0,18,5,20,2,13,24,1,0,5,1,7,1,40,side side_fight,data/maps/starwreck.json
 sunken_ruin,가라앉은 성소 협곡,Sunken Sanctum Gorge,개발·시범(본편과 이어지지 않음),사용되지 않음,32,24,1.0,1,0,3,0,0,0,0,0,0,0,0,0,8,,data/maps/sunken_ruin.json
 sunless_trial,해 없는 시험,The Sunless Trial,곁가지 지역,구현 완료,93,42,8.0,8,1,0,0,4,10,0,0,0,1,2,0,5,,data/maps/sunless_trial.json
 terrain_presets_demo,지형 프리셋 모음,Terrain Preset Gallery,개발·시범(본편과 이어지지 않음),사용되지 않음,40,26,,0,0,0,0,0,0,0,0,0,0,0,0,0,,data/maps/terrain_presets_demo.json
 test_arena,시험 동굴,Test Cave,개발·시범(본편과 이어지지 않음),사용되지 않음,16,12,,1,0,1,0,1,2,1,0,0,0,1,0,3,,data/maps/test_arena.json
 tithe_cells,초소 지하 감방,The Cells Below the Watch,1막,구현 완료,107,35,1.0,10,8,8,0,4,21,0,0,0,1,6,1,50,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/tithe_cells.json
-vartan_march,바르탄 영지,The Vartan March,1막,구현 완료,287,140,4.0,20,51,8,0,24,37,2,1,8,2,47,3,70,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/vartan_march.json
-vartan_swallowed,"바르탄, 먹힌 뒤","Vartan, After",곁가지 지역,구현 완료,287,140,8.0,13,1,10,19,17,16,0,1,8,1,2,0,17,,data/maps/vartan_swallowed.json
+vartan_march,바르탄 영지,The Vartan March,1막,구현 완료,287,140,4.0,28,52,32,0,31,44,2,1,8,2,48,3,87,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/vartan_march.json
+vartan_swallowed,"바르탄, 먹힌 뒤","Vartan, After",곁가지 지역,구현 완료,287,140,8.0,17,1,28,19,21,20,0,1,8,1,2,0,25,,data/maps/vartan_swallowed.json

@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 40,30 | `sd_harl` | 중립 | `sd_sold` | [sd_harl](../04_Dialogue_Database/sd_harl.md) | `data/maps/lent_market.json:606` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 40,30 | `sd_harl` | 중립 | `sd_sold` | [sd_harl](../04_Dialogue_Database/sd_harl.md) | `data/maps/lent_market.json:615` |
 
 겉모습: 인형 설정 `{"beard": "beard_short", "hair": "#5a3a24", "hair_style": "hair_short", "skin": "#b88860", "tunic": "#7a6a4a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

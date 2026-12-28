@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 23,38 | `odette` | 중립 | 항상 | [sq_odette](../04_Dialogue_Database/sq_odette.md) | `data/maps/lent_market.json:200` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 23,38 | `odette` | 중립 | 항상 | [sq_odette](../04_Dialogue_Database/sq_odette.md) | `data/maps/lent_market.json:209` |
 
 겉모습: 인형 설정 `{"hair": "#e8e4dc", "skin": "#e0c8b4", "tunic": "#5a4a6a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

@@ -20,9 +20,9 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `ashcloak_hunt`) | 39,18 | `hunt_scout_0` | 중립 | `ashcloak_fled` | [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md) | `data/maps/amber_fields.json:966` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `ashcloak_hunt`) | 43,16 | `hunt_scout_1` | 중립 | `ashcloak_fled` | [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md) | `data/maps/amber_fields.json:977` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `ashcloak_hunt`) | 41,12 | `hunt_scout_2` | 중립 | `ashcloak_fled` | [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md) | `data/maps/amber_fields.json:988` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `ashcloak_hunt`) | 39,18 | `hunt_scout_0` | 중립 | `ashcloak_fled` | [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md) | `data/maps/amber_fields.json:990` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `ashcloak_hunt`) | 43,16 | `hunt_scout_1` | 중립 | `ashcloak_fled` | [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md) | `data/maps/amber_fields.json:1001` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `ashcloak_hunt`) | 41,12 | `hunt_scout_2` | 중립 | `ashcloak_fled` | [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md) | `data/maps/amber_fields.json:1012` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_archer.webp`
 

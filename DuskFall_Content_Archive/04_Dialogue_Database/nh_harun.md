@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장 하룬 벨](../03_NPC_Database/harun_vell.md)에게 말 걸기(칸 174,35) | 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`) | `data/maps/noonhold.json:46` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장 하룬 벨](../03_NPC_Database/harun_vell.md)에게 말 걸기(칸 174,35) | 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`) | `data/maps/noonhold.json:55` |
 | 구역 진입: [한낮 수도원](../02_World_and_Maps/noonhold.md) 구역 「정오의 방」(`noon_room`) · 필요한 인물 `abbot_harun` | 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_harun_kept`) | `data/dialogues/nh_harun.json:9` |
 
 ## 시작 노드

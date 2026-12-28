@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | (이름 없는 구역 `hall_floor`) > 저울 회관 | 67,30 | `salome` | 중립 | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) 그리고 꺼짐(`lm_uprising`) | [lm_salome](../04_Dialogue_Database/lm_salome.md) | `data/maps/lent_market.json:229` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | (이름 없는 구역 `hall_floor`) > 저울 회관 | 67,30 | `salome` | 중립 | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) 그리고 꺼짐(`lm_uprising`) | [lm_salome](../04_Dialogue_Database/lm_salome.md) | `data/maps/lent_market.json:238` |
 
 겉모습: 인형 설정 `{"accent": "#c8a040", "accent2": "#3a2430", "hair": "#c8c0b0", "hair_style": "hair_bun", "outfit_parts": ["stole"], "skin": "#d8b090", "tunic": "#5a2e3a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

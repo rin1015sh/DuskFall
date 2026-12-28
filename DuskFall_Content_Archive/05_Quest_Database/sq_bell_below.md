@@ -177,11 +177,11 @@ flowchart TD
 
 - 대화 [db_pim/way](../04_Dialogue_Database/db_pim.md#node-way) 선택지 1 「부두에서 공방으로 가는 밧줄도 네 솜씨구나.」 → [`db_pim_rope`](../10_World_State_and_Flags/flags_def.md#db_pim_rope) · `data/dialogues/db_pim.json:11`
 - 대화 [db_pim/way](../04_Dialogue_Database/db_pim.md#node-way) 선택지 2 「너 거길 혼자 올라갔어? 다음엔 어른이랑 가.」 → [`db_pim_rope`](../10_World_State_and_Flags/flags_def.md#db_pim_rope) · `data/dialogues/db_pim.json:11`
-- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 닳은 밧줄 고리 `quarry_marks` (살펴보기 성공) → [`db_pim_rope`](../10_World_State_and_Flags/flags_def.md#db_pim_rope) · `data/maps/drowned_bells.json:493`
+- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 닳은 밧줄 고리 `quarry_marks` (살펴보기 성공) → [`db_pim_rope`](../10_World_State_and_Flags/flags_def.md#db_pim_rope) · `data/maps/drowned_bells.json:506`
 - 시뮬레이션에서 켜짐: side, side_fight
 - 대화 [db_pim/way](../04_Dialogue_Database/db_pim.md#node-way) 선택지 1 「부두에서 공방으로 가는 밧줄도 네 솜씨구나.」 → [`db_pim_rope`](../10_World_State_and_Flags/flags_def.md#db_pim_rope) · `data/dialogues/db_pim.json:11`
 - 대화 [db_pim/way](../04_Dialogue_Database/db_pim.md#node-way) 선택지 2 「너 거길 혼자 올라갔어? 다음엔 어른이랑 가.」 → [`db_pim_rope`](../10_World_State_and_Flags/flags_def.md#db_pim_rope) · `data/dialogues/db_pim.json:11`
-- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 닳은 밧줄 고리 `quarry_marks` (살펴보기 성공) → [`db_pim_rope`](../10_World_State_and_Flags/flags_def.md#db_pim_rope) · `data/maps/drowned_bells.json:493`
+- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 닳은 밧줄 고리 `quarry_marks` (살펴보기 성공) → [`db_pim_rope`](../10_World_State_and_Flags/flags_def.md#db_pim_rope) · `data/maps/drowned_bells.json:506`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ### dry
@@ -192,8 +192,8 @@ flowchart TD
 
 조건: 깃발 `db_lower_dry`
 
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `sluice_winch` (조건 `db_handle` 그리고 꺼짐(`db_lower_dry`); 장치 작동) → [`db_lower_dry`](../10_World_State_and_Flags/flags_def.md#db_lower_dry) · `data/maps/drowned_bells.json:251`
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `sluice_gear` (조건 꺼짐(`db_lower_dry`); 장치 작동) → [`db_lower_dry`](../10_World_State_and_Flags/flags_def.md#db_lower_dry) · `data/maps/drowned_bells.json:269`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `sluice_winch` (조건 `db_handle` 그리고 꺼짐(`db_lower_dry`); 장치 작동) → [`db_lower_dry`](../10_World_State_and_Flags/flags_def.md#db_lower_dry) · `data/maps/drowned_bells.json:262`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `sluice_gear` (조건 꺼짐(`db_lower_dry`); 장치 작동) → [`db_lower_dry`](../10_World_State_and_Flags/flags_def.md#db_lower_dry) · `data/maps/drowned_bells.json:280`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ### order
@@ -204,10 +204,10 @@ flowchart TD
 
 조건: 깃발 `db_vault_open`
 
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `tune_cracked` (장치 작동(순서 3.0/4.0번째)) → [`db_vault_open`](../10_World_State_and_Flags/flags_def.md#db_vault_open) · `data/maps/drowned_bells.json:747`
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `tune_small` (장치 작동(순서 1.0/4.0번째)) → [`db_vault_open`](../10_World_State_and_Flags/flags_def.md#db_vault_open) · `data/maps/drowned_bells.json:772`
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `tune_mute` (장치 작동(순서 4.0/4.0번째)) → [`db_vault_open`](../10_World_State_and_Flags/flags_def.md#db_vault_open) · `data/maps/drowned_bells.json:797`
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `tune_great` (장치 작동(순서 2.0/4.0번째)) → [`db_vault_open`](../10_World_State_and_Flags/flags_def.md#db_vault_open) · `data/maps/drowned_bells.json:822`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `tune_cracked` (장치 작동(순서 3.0/4.0번째)) → [`db_vault_open`](../10_World_State_and_Flags/flags_def.md#db_vault_open) · `data/maps/drowned_bells.json:764`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `tune_small` (장치 작동(순서 1.0/4.0번째)) → [`db_vault_open`](../10_World_State_and_Flags/flags_def.md#db_vault_open) · `data/maps/drowned_bells.json:789`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `tune_mute` (장치 작동(순서 4.0/4.0번째)) → [`db_vault_open`](../10_World_State_and_Flags/flags_def.md#db_vault_open) · `data/maps/drowned_bells.json:814`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `tune_great` (장치 작동(순서 2.0/4.0번째)) → [`db_vault_open`](../10_World_State_and_Flags/flags_def.md#db_vault_open) · `data/maps/drowned_bells.json:839`
 
 ### held
 
@@ -217,7 +217,7 @@ flowchart TD
 
 조건: 깃발 `db_tower_held`
 
-- [종골](../02_World_and_Maps/drowned_bells.md) 버티기 전투 `belfry` (4라운드 버팀 또는 전멸) → [`db_tower_held`](../10_World_State_and_Flags/flags_def.md#db_tower_held) · `data/maps/drowned_bells.json:645`
+- [종골](../02_World_and_Maps/drowned_bells.md) 버티기 전투 `belfry` (4라운드 버팀 또는 전멸) → [`db_tower_held`](../10_World_State_and_Flags/flags_def.md#db_tower_held) · `data/maps/drowned_bells.json:662`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ### pit
@@ -228,7 +228,7 @@ flowchart TD
 
 조건: 깃발 `db_pit_dry`
 
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `pit_valve` (장치 작동) → [`db_pit_dry`](../10_World_State_and_Flags/flags_def.md#db_pit_dry) · `data/maps/drowned_bells.json:949`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `pit_valve` (장치 작동) → [`db_pit_dry`](../10_World_State_and_Flags/flags_def.md#db_pit_dry) · `data/maps/drowned_bells.json:966`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ### rests
@@ -252,7 +252,7 @@ flowchart TD
 조건: (깃발 `db_hagen_done` 그리고 아님 깃발 `db_hagen_rests`)
 
 - 대화 [db_hagen/peace](../04_Dialogue_Database/db_hagen.md#node-peace) 선택지 1 「(눈을 감겨 준다)」 (조건 `db_oda_confessed`) → [`db_hagen_done`](../10_World_State_and_Flags/flags_def.md#db_hagen_done) · `data/dialogues/db_hagen.json:26`
-- [종골](../02_World_and_Maps/drowned_bells.md)의 [물에 묻힌 종장이 하겐](../03_NPC_Database/hagen_rote.md)(`hagen_rote`) (조건 꺼짐(`db_hagen_done`); `hagen_rote` 죽음(death_flags)) → [`db_hagen_done`](../10_World_State_and_Flags/flags_def.md#db_hagen_done) · `data/maps/drowned_bells.json:153`
+- [종골](../02_World_and_Maps/drowned_bells.md)의 [물에 묻힌 종장이 하겐](../03_NPC_Database/hagen_rote.md)(`hagen_rote`) (조건 꺼짐(`db_hagen_done`); `hagen_rote` 죽음(death_flags)) → [`db_hagen_done`](../10_World_State_and_Flags/flags_def.md#db_hagen_done) · `data/maps/drowned_bells.json:162`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +110(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: side, side_fight
 - `db_hagen_rests`이(가) 꺼져 있어야 한다
@@ -299,10 +299,10 @@ flowchart TD
 
 조건: 깃발 `dead_pim`
 
-- [종골](../02_World_and_Maps/drowned_bells.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim`) (조건 꺼짐(`db_hagen_done`) 그리고 꺼짐(`dead_pim`); `pim` 죽음) → [`dead_pim`](../10_World_State_and_Flags/flags_def.md#dead_pim) · `data/maps/drowned_bells.json:67`
-- [종골](../02_World_and_Maps/drowned_bells.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim_pit`) (조건 `db_hagen_done` 그리고 꺼짐(`db_bell_right`) 그리고 꺼짐(`db_bell_broken`) 그리고 꺼짐(`db_bell_sold`) 그리고 꺼짐(`dead_pim`); `pim_pit` 죽음) → [`dead_pim`](../10_World_State_and_Flags/flags_def.md#dead_pim) · `data/maps/drowned_bells.json:80`
-- [종골](../02_World_and_Maps/drowned_bells.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim_after`) (조건 (`db_bell_right` 또는 `db_bell_broken`) 그리고 꺼짐(`dead_pim`); `pim_after` 죽음) → [`dead_pim`](../10_World_State_and_Flags/flags_def.md#dead_pim) · `data/maps/drowned_bells.json:93`
-- [하루장터](../02_World_and_Maps/lent_market.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim_runner`) (조건 `db_pim_leaves` 그리고 꺼짐(`dead_pim`); `pim_runner` 죽음) → [`dead_pim`](../10_World_State_and_Flags/flags_def.md#dead_pim) · `data/maps/lent_market.json:341`
+- [종골](../02_World_and_Maps/drowned_bells.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim`) (조건 꺼짐(`db_hagen_done`) 그리고 꺼짐(`dead_pim`); `pim` 죽음) → [`dead_pim`](../10_World_State_and_Flags/flags_def.md#dead_pim) · `data/maps/drowned_bells.json:76`
+- [종골](../02_World_and_Maps/drowned_bells.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim_pit`) (조건 `db_hagen_done` 그리고 꺼짐(`db_bell_right`) 그리고 꺼짐(`db_bell_broken`) 그리고 꺼짐(`db_bell_sold`) 그리고 꺼짐(`dead_pim`); `pim_pit` 죽음) → [`dead_pim`](../10_World_State_and_Flags/flags_def.md#dead_pim) · `data/maps/drowned_bells.json:89`
+- [종골](../02_World_and_Maps/drowned_bells.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim_after`) (조건 (`db_bell_right` 또는 `db_bell_broken`) 그리고 꺼짐(`dead_pim`); `pim_after` 죽음) → [`dead_pim`](../10_World_State_and_Flags/flags_def.md#dead_pim) · `data/maps/drowned_bells.json:102`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim_runner`) (조건 `db_pim_leaves` 그리고 꺼짐(`dead_pim`); `pim_runner` 죽음) → [`dead_pim`](../10_World_State_and_Flags/flags_def.md#dead_pim) · `data/maps/lent_market.json:350`
 
 ## 닫히는 조건
 

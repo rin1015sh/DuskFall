@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [로웨나 마르로우](../03_NPC_Database/rowena.md)에게 말 걸기(칸 83,112) | 조건 없음(항상) | `data/maps/amber_fields.json:1098` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [로웨나 마르로우](../03_NPC_Database/rowena.md)에게 말 걸기(칸 83,112) | 조건 없음(항상) | `data/maps/amber_fields.json:1122` |
 
 ## 시작 노드
 

@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [종골](../02_World_and_Maps/drowned_bells.md)의 [그물 깁는 사람](../03_NPC_Database/drowned_bells__folk_0.md)에게 말 걸기(칸 38,23) | 꺼짐(`db_bell_sold`) | `data/maps/drowned_bells.json:106` |
-| [종골](../02_World_and_Maps/drowned_bells.md)의 [늙은 어부](../03_NPC_Database/drowned_bells__folk_1.md)에게 말 걸기(칸 53,22) | 꺼짐(`db_bell_sold`) | `data/maps/drowned_bells.json:118` |
+| [종골](../02_World_and_Maps/drowned_bells.md)의 [그물 깁는 사람](../03_NPC_Database/drowned_bells__folk_0.md)에게 말 걸기(칸 38,23) | 꺼짐(`db_bell_sold`) | `data/maps/drowned_bells.json:115` |
+| [종골](../02_World_and_Maps/drowned_bells.md)의 [늙은 어부](../03_NPC_Database/drowned_bells__folk_1.md)에게 말 걸기(칸 53,22) | 꺼짐(`db_bell_sold`) | `data/maps/drowned_bells.json:127` |
 
 ## 시작 노드
 

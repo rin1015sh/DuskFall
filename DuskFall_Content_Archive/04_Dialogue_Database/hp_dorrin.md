@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [고갯길](../02_World_and_Maps/high_pass.md)의 [우편지기 도린](../03_NPC_Database/hp_dorrin.md)에게 말 걸기(칸 52,17) | 꺼짐(`dead_hp_dorrin`) | `data/maps/high_pass.json:25` |
+| [고갯길](../02_World_and_Maps/high_pass.md)의 [우편지기 도린](../03_NPC_Database/hp_dorrin.md)에게 말 걸기(칸 52,17) | 꺼짐(`dead_hp_dorrin`) | `data/maps/high_pass.json:31` |
 
 ## 시작 노드
 

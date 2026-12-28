@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | — | 6,58 | `midge` | 중립 | 항상 | [sq_midge](../04_Dialogue_Database/sq_midge.md) | `data/maps/ashbrook_vale.json:561` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | — | 6,58 | `midge` | 중립 | 항상 | [sq_midge](../04_Dialogue_Database/sq_midge.md) | `data/maps/ashbrook_vale.json:575` |
 
 겉모습: 인형 설정 `{"body_mul": {"head_r": 1.3}, "weapon": ""}` · 그림 `res://assets/actors/monsters/goblin.webp`
 

@@ -447,8 +447,8 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 불탄 문서함 `wreck_chest` (살펴보기 성공) · `data/maps/ember_road.json:782`
-- 켬: [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 불탄 문서함 `wreck_chest` (살펴보기 실패) · `data/maps/ember_road.json:782`
+- 켬: [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 불탄 문서함 `wreck_chest` (살펴보기 성공) · `data/maps/ember_road.json:800`
+- 켬: [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 불탄 문서함 `wreck_chest` (살펴보기 실패) · `data/maps/ember_road.json:800`
 - 바꿈: 대화 [camp_isern_act1/greet](../04_Dialogue_Database/camp_isern_act1.md#node-greet) 선택지 2 — 선택지 조건
 - 바꿈: 대화 [recruit_isern_wagon/greet](../04_Dialogue_Database/recruit_isern_wagon.md#node-greet) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [recruit_isern_wagon/stranger](../04_Dialogue_Database/recruit_isern_wagon.md#node-stranger) 선택지 1 — 선택지 조건

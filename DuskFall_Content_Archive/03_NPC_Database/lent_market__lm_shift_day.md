@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 겹친 쪽방 > 등 꺼진 골목 | 58,58 | `lm_shift_day` | 중립 | 항상 | [st_shift_day](../04_Dialogue_Database/st_shift_day.md) | `data/maps/lent_market.json:2111` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 겹친 쪽방 > 등 꺼진 골목 | 58,58 | `lm_shift_day` | 중립 | 항상 | [st_shift_day](../04_Dialogue_Database/st_shift_day.md) | `data/maps/lent_market.json:2128` |
 
 겉모습: 인형 설정 `{"hair": "#5a3a24", "skin": "#b08060", "tunic": "#6a5a4a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

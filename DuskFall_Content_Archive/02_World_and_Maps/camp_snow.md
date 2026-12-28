@@ -100,4 +100,13 @@
 
 ## 찾을 수 있는 아이템
 
-없다.
+| 아이템 | 어디서 |
+|---|---|
+| [가장자리를 깎은 은화](../07_Item_and_Equipment_Database/item_misc.md#clipped_coin) | 시체 — 산적 두목 `camp_keeper` |
+| [거미줄 타래](../07_Item_and_Equipment_Database/item_material.md#spider_silk) | 품·시체 — 리네 `rine` — 조건: `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
+| [경쇠뇌](../07_Item_and_Equipment_Database/basic_weapons_armor.md#light_crossbow) | 시체 — 산적 두목 `camp_keeper` |
+| [곤봉](../07_Item_and_Equipment_Database/basic_weapons_armor.md#club) | 품·시체 — 리네 `rine` — 조건: `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
+| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 시체 — 산적 두목 `camp_keeper` ×9<br>품·시체 — 리네 `rine` ×11 — 조건: `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
+| [낡은 허리띠](../07_Item_and_Equipment_Database/item_misc.md#leather_belt) | 품·시체 — 리네 `rine` — 조건: `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
+| [시미터](../07_Item_and_Equipment_Database/basic_weapons_armor.md#scimitar) | 시체 — 산적 두목 `camp_keeper` |
+| [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) | 시체 — 산적 두목 `camp_keeper` |

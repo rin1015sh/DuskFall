@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)에게 말 걸기(칸 48,90) | `act1_odric_blackmailed` | `data/maps/amber_fields.json:1169` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)에게 말 걸기(칸 48,90) | `act1_odric_blackmailed` | `data/maps/amber_fields.json:1193` |
 | 구역 진입: [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 「debt_ambush」(`debt_ambush`) · 필요한 인물 `fenel` | `act1_odric_blackmailed` | `data/dialogues/debt_collector.json:9` |
 
 ## 시작 노드

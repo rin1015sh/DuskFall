@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md)의 [집사 엠릭](../03_NPC_Database/vartan_swallowed__emric.md)에게 말 걸기(칸 70,38) | 꺼짐(`vs_steward_rested`) | `data/maps/vartan_swallowed.json:27` |
+| [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md)의 [집사 엠릭](../03_NPC_Database/vartan_swallowed__emric.md)에게 말 걸기(칸 70,38) | 꺼짐(`vs_steward_rested`) | `data/maps/vartan_swallowed.json:45` |
 
 ## 시작 노드
 

@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [투기장 주인 베르게](../03_NPC_Database/berge.md)에게 말 걸기(칸 26,52) | 조건 없음(항상) | `data/maps/lent_market.json:329` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [투기장 주인 베르게](../03_NPC_Database/berge.md)에게 말 걸기(칸 26,52) | 조건 없음(항상) | `data/maps/lent_market.json:338` |
 
 ## 시작 노드
 

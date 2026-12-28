@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [별배 무덤](../02_World_and_Maps/starwreck.md)의 [별 줍는 노인](../03_NPC_Database/osk.md)에게 말 걸기(칸 28,40) | 조건 없음(항상) | `data/maps/starwreck.json:20` |
+| [별배 무덤](../02_World_and_Maps/starwreck.md)의 [별 줍는 노인](../03_NPC_Database/osk.md)에게 말 걸기(칸 28,40) | 조건 없음(항상) | `data/maps/starwreck.json:29` |
 
 ## 시작 노드
 

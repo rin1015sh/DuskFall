@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)에게 말 걸기(칸 52,95) | 꺼짐(`bruna_recruited`) 그리고 꺼짐(`dead_bruna`) | `data/maps/vartan_march.json:142` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)에게 말 걸기(칸 52,95) | 꺼짐(`bruna_recruited`) 그리고 꺼짐(`dead_bruna`) | `data/maps/vartan_march.json:168` |
 
 ## 시작 노드
 

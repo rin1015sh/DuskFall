@@ -100,4 +100,15 @@
 
 ## 찾을 수 있는 아이템
 
-없다.
+| 아이템 | 어디서 |
+|---|---|
+| [거미줄 타래](../07_Item_and_Equipment_Database/item_material.md#spider_silk) | 품·시체 — 리네 `rine` — 조건: `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
+| [경쇠뇌](../07_Item_and_Equipment_Database/basic_weapons_armor.md#light_crossbow) | 시체 — 산적 두목 `camp_keeper` |
+| [곤봉](../07_Item_and_Equipment_Database/basic_weapons_armor.md#club) | 품·시체 — 리네 `rine` — 조건: `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
+| [교묘한 움직임의 영약](../07_Item_and_Equipment_Database/item_potion.md#elixir_of_guileful_movement) | 시체 — 산적 두목 `camp_keeper` |
+| [귀 접힌 책](../07_Item_and_Equipment_Database/item_misc.md#dog_eared_book) | 시체 — 산적 두목 `camp_keeper` |
+| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 시체 — 산적 두목 `camp_keeper` ×18<br>품·시체 — 리네 `rine` ×11 — 조건: `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
+| [낡은 허리띠](../07_Item_and_Equipment_Database/item_misc.md#leather_belt) | 품·시체 — 리네 `rine` — 조건: `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
+| [시미터](../07_Item_and_Equipment_Database/basic_weapons_armor.md#scimitar) | 시체 — 산적 두목 `camp_keeper` |
+| [우유](../07_Item_and_Equipment_Database/item_food.md#milk) | 시체 — 산적 두목 `camp_keeper` |
+| [쥐 꼬치 튀김](../07_Item_and_Equipment_Database/item_food.md#fried_rat_skewer) | 시체 — 산적 두목 `camp_keeper` |

@@ -28,8 +28,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `lamp_front`) > 해시계탑 정문 광장 | 139,63 | `odric` | 중립 | 꺼짐(`dead_odric`) | [calledan_odric](../04_Dialogue_Database/calledan_odric.md) | `data/maps/calledan.json:301` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | (이름 없는 구역 `tithe_gate`) | 108,94 | `odric` | 중립 | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | [tithe_night](../04_Dialogue_Database/tithe_night.md) | `data/maps/vartan_march.json:228` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `lamp_front`) > 해시계탑 정문 광장 | 139,63 | `odric` | 중립 | 꺼짐(`dead_odric`) | [calledan_odric](../04_Dialogue_Database/calledan_odric.md) | `data/maps/calledan.json:321` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | (이름 없는 구역 `tithe_gate`) | 108,94 | `odric` | 중립 | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | [tithe_night](../04_Dialogue_Database/tithe_night.md) | `data/maps/vartan_march.json:254` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_archer.webp`
 
@@ -119,7 +119,7 @@
 
 | 언제 | 원문 | 원본 |
 |---|---|---|
-| HP 25% 이하에서 물러날 때(바르탄 영지) | …그만. 데려가라. 일 년이다. 일 년 뒤엔 너희 몫이다. | `data/maps/vartan_march.json:228` |
+| HP 25% 이하에서 물러날 때(바르탄 영지) | …그만. 데려가라. 일 년이다. 일 년 뒤엔 너희 몫이다. | `data/maps/vartan_march.json:254` |
 
 ## 이름의 책에 적히는 줄(죽으면)
 

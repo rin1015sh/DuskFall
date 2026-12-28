@@ -97,7 +97,7 @@ flowchart TD
 
 조건: 깃발 `dead_osk`
 
-- [별배 무덤](../02_World_and_Maps/starwreck.md)의 [별 줍는 노인](../03_NPC_Database/osk.md)(`osk`) (`osk` 죽음) → [`dead_osk`](../10_World_State_and_Flags/flags_def.md#dead_osk) · `data/maps/starwreck.json:20`
+- [별배 무덤](../02_World_and_Maps/starwreck.md)의 [별 줍는 노인](../03_NPC_Database/osk.md)(`osk`) (`osk` 죽음) → [`dead_osk`](../10_World_State_and_Flags/flags_def.md#dead_osk) · `data/maps/starwreck.json:29`
 
 ## 결과가 바꾸는 것
 

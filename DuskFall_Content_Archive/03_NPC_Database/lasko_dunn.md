@@ -26,7 +26,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [종골](../02_World_and_Maps/drowned_bells.md) | 인양꾼 터 | 44,71 | `lasko` | 중립 | 꺼짐(`dead_lasko_dunn`) | [db_lasko](../04_Dialogue_Database/db_lasko.md) | `data/maps/drowned_bells.json:130` |
+| [종골](../02_World_and_Maps/drowned_bells.md) | 인양꾼 터 | 44,71 | `lasko` | 중립 | 꺼짐(`dead_lasko_dunn`) | [db_lasko](../04_Dialogue_Database/db_lasko.md) | `data/maps/drowned_bells.json:139` |
 
 겉모습: 인형 설정 `{"accent": "#8a4a2a", "hair": "#2e241c", "hair_style": "hair_swept", "outfit_parts": ["glove_left"], "skin": "#a87850", "tunic": "#5a4a34"}` · 그림 `res://assets/actors/monsters/raider_archer.webp`
 

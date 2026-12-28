@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 재망토 야영지 | 88,26 | `ashcloak_camp_3` | 중립 | 항상 | [st_camp_knight_3](../04_Dialogue_Database/st_camp_knight_3.md) | `data/maps/amber_fields.json:956` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 재망토 야영지 | 88,26 | `ashcloak_camp_3` | 중립 | 항상 | [st_camp_knight_3](../04_Dialogue_Database/st_camp_knight_3.md) | `data/maps/amber_fields.json:980` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_archer.webp`
 

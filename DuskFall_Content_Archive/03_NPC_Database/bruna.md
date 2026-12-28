@@ -27,9 +27,9 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 길가 사당 | 64,112 | `bruna` | 동료 | 꺼짐(`bruna_at_march`) | [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) | `data/maps/ashbrook_vale.json:748` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 길가 사당 | 64,112 | `bruna` | 동료 | 꺼짐(`bruna_at_march`) | [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) | `data/maps/ashbrook_vale.json:762` |
 | [해시계탑](../02_World_and_Maps/gnomon.md) | (이름 없는 구역 `chapel`) > 4층 — 종 없는 예배당 | 147,8 | `high_priest_bruna` | 중립 | `bruna_voice_embraced` | [bruna_high_priest](../04_Dialogue_Database/bruna_high_priest.md) | `data/maps/gnomon.json:639` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 52,95 | `bruna` | 동료 | 꺼짐(`bruna_recruited`) 그리고 꺼짐(`dead_bruna`) | [recruit_bruna_camp](../04_Dialogue_Database/recruit_bruna_camp.md) | `data/maps/vartan_march.json:142` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 52,95 | `bruna` | 동료 | 꺼짐(`bruna_recruited`) 그리고 꺼짐(`dead_bruna`) | [recruit_bruna_camp](../04_Dialogue_Database/recruit_bruna_camp.md) | `data/maps/vartan_march.json:168` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/dried_pilgrim.webp`
 
@@ -342,6 +342,7 @@
 | `banter_quiet_city` | `act3_started` · 맵 왕도 칼레단 | 레오닉 바르탄: 수도에 오면 드레스를 입을 줄 알았습니다.<br>브루나 오스케: 지금 옷도 좋아요. 피만 좀 닦으면.<br>레오닉 바르탄: 제 피가 아니라서 예의상 두었습니다. |
 | `banter_holding_hands` | 항상 | 브루나 오스케: 손 잡는 거, 우리 사제들이랑 똑같네요.<br>이렌 콜: 저는 보내 드리려고 잡는 게 아니에요.<br>브루나 오스케: 알아요. 그래서 무서운 거예요. |
 | `banter_bow_wax` | 항상 | 브루나 오스케: 활은 왜 자꾸 닦아요?<br>사이라 벨: 너는 종을 왜 닦아.<br>브루나 오스케: …칠 일이 없으니까.<br>사이라 벨: 나는 쏠 일이 없었으면 해서. |
+| `banter_orel_ash` | `orel_sent_away` | 브루나 오스케: 그 여관, 문지방에 발자국 아직 있을까요?<br>이세른 몰라스: 재 위의 발자국은 바람 한 번이면 없어집니다.<br>브루나 오스케: 안에서 문을 닫아 뒀잖아요, 우리가. |
 
 ## 전투 중의 말
 

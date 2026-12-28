@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼 라스코 둔](../03_NPC_Database/lasko_dunn.md)에게 말 걸기(칸 44,71) | 꺼짐(`dead_lasko_dunn`) | `data/maps/drowned_bells.json:130` |
+| [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼 라스코 둔](../03_NPC_Database/lasko_dunn.md)에게 말 걸기(칸 44,71) | 꺼짐(`dead_lasko_dunn`) | `data/maps/drowned_bells.json:139` |
 
 ## 시작 노드
 

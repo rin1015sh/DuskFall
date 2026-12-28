@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 37,45 | `sd_bomi` | 중립 | `sd_sold` | [sd_bomi](../04_Dialogue_Database/sd_bomi.md) | `data/maps/lent_market.json:608` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 37,45 | `sd_bomi` | 중립 | `sd_sold` | [sd_bomi](../04_Dialogue_Database/sd_bomi.md) | `data/maps/lent_market.json:617` |
 
 겉모습: 인형 설정 `{"body_mul": {"head_r": 1.16}, "hair": "#3a2a1e", "hair_style": "hair_braid", "skin": "#d8b090", "template": "small", "tunic": "#a86a4a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

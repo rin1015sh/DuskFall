@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `lamp_front`) > 해시계탑 정문 광장 | 138,60 | `gate_brother_0` | 중립 | 꺼짐(`act3_with_house`) | [st_gate_brother_a](../04_Dialogue_Database/st_gate_brother_a.md) | `data/maps/calledan.json:312` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `lamp_front`) > 해시계탑 정문 광장 | 138,60 | `gate_brother_0` | 중립 | 꺼짐(`act3_with_house`) | [st_gate_brother_a](../04_Dialogue_Database/st_gate_brother_a.md) | `data/maps/calledan.json:332` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/dried_pilgrim.webp`
 

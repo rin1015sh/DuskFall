@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [산파 넬라](../03_NPC_Database/lent_market__gd_nella.md)에게 말 걸기(칸 36,40) | `gd_out_nella` | `data/maps/lent_market.json:605` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [산파 넬라](../03_NPC_Database/lent_market__gd_nella.md)에게 말 걸기(칸 36,40) | `gd_out_nella` | `data/maps/lent_market.json:614` |
 
 ## 시작 노드
 

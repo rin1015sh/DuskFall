@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 33,38 | `duncan` | 중립 | 항상 | [sq_duncan](../04_Dialogue_Database/sq_duncan.md) | `data/maps/lent_market.json:189` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 33,38 | `duncan` | 중립 | 항상 | [sq_duncan](../04_Dialogue_Database/sq_duncan.md) | `data/maps/lent_market.json:198` |
 
 겉모습: 인형 설정 `{"hair": "#6a3a1e", "skin": "#c89a78", "tunic": "#7a6a4a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

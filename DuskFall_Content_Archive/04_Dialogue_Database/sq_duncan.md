@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [느린 일꾼](../03_NPC_Database/duncan.md)에게 말 걸기(칸 33,38) | 조건 없음(항상) | `data/maps/lent_market.json:189` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [느린 일꾼](../03_NPC_Database/duncan.md)에게 말 걸기(칸 33,38) | 조건 없음(항상) | `data/maps/lent_market.json:198` |
 
 ## 시작 노드
 

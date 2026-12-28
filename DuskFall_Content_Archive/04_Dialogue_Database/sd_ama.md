@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [밥집 주인](../03_NPC_Database/lent_market__sd_ama.md)에게 말 걸기(칸 27,48) | `sd_sold` | `data/maps/lent_market.json:607` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [밥집 주인](../03_NPC_Database/lent_market__sd_ama.md)에게 말 걸기(칸 27,48) | `sd_sold` | `data/maps/lent_market.json:616` |
 
 ## 시작 노드
 

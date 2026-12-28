@@ -27,9 +27,9 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 다리 통행소 | 76,75 | `tis` | 동료 | 꺼짐(`tis_fled_toll`) 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`tis_at_march`) | [recruit_tis](../04_Dialogue_Database/recruit_tis.md) | `data/maps/ashbrook_vale.json:737` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 다리 통행소 | 76,75 | `tis` | 동료 | 꺼짐(`tis_fled_toll`) 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`tis_at_march`) | [recruit_tis](../04_Dialogue_Database/recruit_tis.md) | `data/maps/ashbrook_vale.json:751` |
 | [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) | (이름 없는 구역 `cell_row`) > 초소 지하 | 9,4 | `tis` | 동료 | 항상 | [tc_tis](../04_Dialogue_Database/tc_tis.md) | `data/maps/tithe_cells.json:14` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 59,105 | `tis` | 동료 | 꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`) | [recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md) | `data/maps/vartan_march.json:101` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 59,105 | `tis` | 동료 | 꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`) | [recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md) | `data/maps/vartan_march.json:127` |
 
 **이야기에 따라 옮겨 서는 자리**(파티가 보지 않을 때 옮긴다)
 
@@ -360,6 +360,8 @@
 | `banter_last_street` | `act3_started` · 맵 왕도 칼레단 | 티스 마르로우: 저 사람들, 다 깨면 배고프겠다.<br>브루나 오스케: 15년 치요.<br>티스 마르로우: 빵집부터 깨우자고 해요, 우리. |
 | `banter_counting_breath` | 항상 | 티스 마르로우: 방금 숨 안 쉬었죠.<br>이렌 콜: 쉬는 거예요.<br>티스 마르로우: 그건 내가 써먹어야겠다. '안 훔쳤어요. 쉬는 거예요.' |
 | `banter_sleeve` | 항상 | 사이라 벨: 내 장갑 훔쳤지.<br>티스 마르로우: 돌려놨잖아요.<br>사이라 벨: 왜 돌려놨어.<br>티스 마르로우: 안에 해가 있던데요. 난 해는 안 팔아요. |
+| `banter_den_wolves` | `den_wolves_spared` | 티스 마르로우: 굴 지나올 때 숨 참았죠.<br>토르방 하르크: 새끼가 자고 있었다.<br>티스 마르로우: 늑대는 코로 깨요. 숨이 아니라.<br>토르방 하르크: …다음엔 씻고 가지. |
+| `banter_trick_vials` | `lm_heist_gift` | 티스 마르로우: 트릭이 준 병, 마개에 이빨 자국 있는 거 봤어?<br>사이라 벨: 급할 때 입으로 땄겠지.<br>티스 마르로우: 아껴 둔 걸 준 거야. 우리한테. |
 
 ## 전투 중의 말
 

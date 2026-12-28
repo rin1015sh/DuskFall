@@ -20,9 +20,9 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 길가 사당 | 63,110 | `winny_shrine` | 중립 | `wn_shrine` | [sq_winny_home](../04_Dialogue_Database/sq_winny_home.md) | `data/maps/ashbrook_vale.json:632` |
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 위니의 집 | 47,80 | `winny_in` | 중립 | `wn_latched` | [sq_winny_home](../04_Dialogue_Database/sq_winny_home.md) | `data/maps/ashbrook_vale.json:644` |
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 빨간 문 집 | 45,83 | `winny_door` | 중립 | `wn_walk` 그리고 꺼짐(`wn_latched`) 그리고 꺼짐(`wn_shrine`) | [sq_winny_home](../04_Dialogue_Database/sq_winny_home.md) | `data/maps/ashbrook_vale.json:656` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 길가 사당 | 63,110 | `winny_shrine` | 중립 | `wn_shrine` | [sq_winny_home](../04_Dialogue_Database/sq_winny_home.md) | `data/maps/ashbrook_vale.json:646` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 위니의 집 | 47,80 | `winny_in` | 중립 | `wn_latched` | [sq_winny_home](../04_Dialogue_Database/sq_winny_home.md) | `data/maps/ashbrook_vale.json:658` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 빨간 문 집 | 45,83 | `winny_door` | 중립 | `wn_walk` 그리고 꺼짐(`wn_latched`) 그리고 꺼짐(`wn_shrine`) | [sq_winny_home](../04_Dialogue_Database/sq_winny_home.md) | `data/maps/ashbrook_vale.json:670` |
 
 겉모습: 인형 설정 `{"body_mul": {"head_r": 1.16}, "hair": "#a05a2a", "skin": "#e0b898", "template": "small", "tunic": "#c86a4a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

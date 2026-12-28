@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [종골](../02_World_and_Maps/drowned_bells.md) | 말뚝마을 | 36,19 | `gren` | 중립 | 항상 | [sq_gren](../04_Dialogue_Database/sq_gren.md) | `data/maps/drowned_bells.json:21` |
+| [종골](../02_World_and_Maps/drowned_bells.md) | 말뚝마을 | 36,19 | `gren` | 중립 | 항상 | [sq_gren](../04_Dialogue_Database/sq_gren.md) | `data/maps/drowned_bells.json:30` |
 
 겉모습: 인형 설정 `{"hair": "#c8c4bc", "skin": "#b88860", "tunic": "#3e5a6a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

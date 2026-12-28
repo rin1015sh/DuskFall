@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [마리엘](../03_NPC_Database/ashbrook_vale__mariel_home.md)에게 말 걸기(칸 43,84) | `wn_mother` 그리고 `wn_done` | `data/maps/ashbrook_vale.json:608` |
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [숨어 있는 여자](../03_NPC_Database/ashbrook_vale__mariel_cellar.md)에게 말 걸기(칸 222,59) | `wn_met` 그리고 꺼짐(`wn_mother`) 그리고 꺼짐(`wn_done`) 그리고 꺼짐(`wn_alone`) | `data/maps/ashbrook_vale.json:620` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [마리엘](../03_NPC_Database/ashbrook_vale__mariel_home.md)에게 말 걸기(칸 43,84) | `wn_mother` 그리고 `wn_done` | `data/maps/ashbrook_vale.json:622` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [숨어 있는 여자](../03_NPC_Database/ashbrook_vale__mariel_cellar.md)에게 말 걸기(칸 222,59) | `wn_met` 그리고 꺼짐(`wn_mother`) 그리고 꺼짐(`wn_done`) 그리고 꺼짐(`wn_alone`) | `data/maps/ashbrook_vale.json:634` |
 
 ## 시작 노드
 

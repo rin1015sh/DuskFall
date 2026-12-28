@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [거간꾼 트릭](../03_NPC_Database/trick.md)에게 말 걸기(칸 49,61) | 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`) | `data/maps/lent_market.json:280` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [거간꾼 트릭](../03_NPC_Database/trick.md)에게 말 걸기(칸 49,61) | 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`) | `data/maps/lent_market.json:289` |
 
 ## 시작 노드
 
@@ -247,5 +247,5 @@ flowchart TD
 | [`lm_heist_known`](../10_World_State_and_Flags/flags_klmn.md#lm_heist_known) | 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 3 — 선택지 조건<br>퀘스트 [시간 금고](../05_Quest_Database/sq_vault.md) — 퀘스트 시작<br>퀘스트 [시간 금고](../05_Quest_Database/sq_vault.md) — 퀘스트 단계 ways |
 | [`lm_roof_known`](../10_World_State_and_Flags/flags_klmn.md#lm_roof_known) | [하루장터](../02_World_and_Maps/lent_market.md) 맵 변화 `lm_roof_known` — 맵 변화: mark |
 | [`lm_heist_returned`](../10_World_State_and_Flags/flags_klmn.md#lm_heist_returned) | 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)<br>대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 4 — 선택지 조건(꺼져 있어야 함)<br>대화 [lm_salome/partner](../04_Dialogue_Database/lm_salome.md#node-partner) 선택지 2 — 선택지 조건(꺼져 있어야 함)<br>[하루장터](../02_World_and_Maps/lent_market.md)의 [거간꾼 트릭](../03_NPC_Database/trick.md)(`trick`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[하루장터](../02_World_and_Maps/lent_market.md)의 [트릭의 칼잡이](../03_NPC_Database/lent_market__trick_knife_0.md)(`trick_knife_0`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[하루장터](../02_World_and_Maps/lent_market.md)의 [트릭의 칼잡이](../03_NPC_Database/lent_market__trick_knife_0.md)(`trick_knife_1`) — 인물·적 등장 조건(꺼져 있어야 함)<br>퀘스트 [시간 금고](../05_Quest_Database/sq_vault.md) — 퀘스트 단계 returned (완료)<br>사건 장부 `d_lm_heist_returned` — 사건 장부 |
-| [`lm_heist_gift`](../10_World_State_and_Flags/flags_klmn.md#lm_heist_gift) | ⚠ 쓰는 곳 없음 |
+| [`lm_heist_gift`](../10_World_State_and_Flags/flags_klmn.md#lm_heist_gift) | 동료끼리의 말 `banter_trick_vials` — 동료끼리의 말 |
 | [`lm_heist_kept`](../10_World_State_and_Flags/flags_klmn.md#lm_heist_kept) | 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)<br>퀘스트 [시간 금고](../05_Quest_Database/sq_vault.md) — 퀘스트 단계 kept (완료)<br>사건 장부 `d_lm_heist_kept` — 사건 장부 |

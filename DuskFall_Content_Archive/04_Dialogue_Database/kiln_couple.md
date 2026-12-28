@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [언덕길](../02_World_and_Maps/ember_road.md)의 [숯쟁이 도반](../03_NPC_Database/ember_road__kiln_man.md)에게 말 걸기(칸 24,64) | 조건 없음(항상) | `data/maps/ember_road.json:593` |
-| [언덕길](../02_World_and_Maps/ember_road.md)의 [숯쟁이 메라](../03_NPC_Database/ember_road__kiln_wife.md)에게 말 걸기(칸 22,65) | 조건 없음(항상) | `data/maps/ember_road.json:604` |
+| [언덕길](../02_World_and_Maps/ember_road.md)의 [숯쟁이 도반](../03_NPC_Database/ember_road__kiln_man.md)에게 말 걸기(칸 24,64) | 조건 없음(항상) | `data/maps/ember_road.json:602` |
+| [언덕길](../02_World_and_Maps/ember_road.md)의 [숯쟁이 메라](../03_NPC_Database/ember_road__kiln_wife.md)에게 말 걸기(칸 22,65) | 조건 없음(항상) | `data/maps/ember_road.json:613` |
 
 ## 시작 노드
 

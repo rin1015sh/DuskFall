@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 고요골 | 78,114 | `stillvale_1` | 중립 | 항상 | [st_stillvale_1](../04_Dialogue_Database/st_stillvale_1.md) | `data/maps/amber_fields.json:1119` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 고요골 | 78,114 | `stillvale_1` | 중립 | 항상 | [st_stillvale_1](../04_Dialogue_Database/st_stillvale_1.md) | `data/maps/amber_fields.json:1143` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

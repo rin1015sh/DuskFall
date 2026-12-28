@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [언덕길](../02_World_and_Maps/ember_road.md) | — | 18,68 | `rund` | 중립 | 항상 | [sq_rund](../04_Dialogue_Database/sq_rund.md) | `data/maps/ember_road.json:545` |
+| [언덕길](../02_World_and_Maps/ember_road.md) | — | 18,68 | `rund` | 중립 | 항상 | [sq_rund](../04_Dialogue_Database/sq_rund.md) | `data/maps/ember_road.json:554` |
 
 겉모습: 인형 설정 `{"hair": "#5a3a24", "skin": "#d8b090", "tunic": "#3e5a7a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

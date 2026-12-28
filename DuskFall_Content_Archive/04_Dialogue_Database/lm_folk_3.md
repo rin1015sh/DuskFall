@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [줄 선 여행자](../03_NPC_Database/lent_market__folk_3.md)에게 말 걸기(칸 30,22) | (`lm_market_freed` 또는 꺼짐(`lm_uprising`)) | `data/maps/lent_market.json:390` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [줄 선 여행자](../03_NPC_Database/lent_market__folk_3.md)에게 말 걸기(칸 30,22) | (`lm_market_freed` 또는 꺼짐(`lm_uprising`)) | `data/maps/lent_market.json:399` |
 
 ## 시작 노드
 

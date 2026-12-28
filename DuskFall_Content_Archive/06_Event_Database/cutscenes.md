@@ -443,6 +443,8 @@
 - 제목: **바르탄 영지** — 빚으로 지은 집
 - 글: 그 너머에 [gold]빛의 벽[/gold]이 서 있습니다. 벽은 하늘까지 닿아 있습니다.
 
+뒤따르는 것: [`cut_vartan_arrive`](../10_World_State_and_Flags/flags_abc.md#cut_vartan_arrive) → 대화 [vm_camp_night](../04_Dialogue_Database/vm_camp_night.md)
+
 ## vartan_border
 
 [바르탄 영지](../02_World_and_Maps/vartan_march.md) · 구역 「황혼 경계」에 들어서면 · `data/cutscenes/vartan_border.json:1`

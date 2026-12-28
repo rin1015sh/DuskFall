@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [맨발의 농부](../03_NPC_Database/felik.md)에게 말 걸기(칸 56,101) | 꺼짐(`bt_done`) | `data/maps/ashbrook_vale.json:572` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [맨발의 농부](../03_NPC_Database/felik.md)에게 말 걸기(칸 56,101) | 꺼짐(`bt_done`) | `data/maps/ashbrook_vale.json:586` |
 
 ## 시작 노드
 

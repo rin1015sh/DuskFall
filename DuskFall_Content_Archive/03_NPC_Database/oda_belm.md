@@ -26,7 +26,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [종골](../02_World_and_Maps/drowned_bells.md) | 말뚝마을 | 31,19 | `oda` | 중립 | 꺼짐(`db_oda_left`) 그리고 꺼짐(`dead_oda_belm`) | [db_oda](../04_Dialogue_Database/db_oda.md) | `data/maps/drowned_bells.json:40` |
+| [종골](../02_World_and_Maps/drowned_bells.md) | 말뚝마을 | 31,19 | `oda` | 중립 | 꺼짐(`db_oda_left`) 그리고 꺼짐(`dead_oda_belm`) | [db_oda](../04_Dialogue_Database/db_oda.md) | `data/maps/drowned_bells.json:49` |
 
 겉모습: 인형 설정 `{"accent": "#7a8a86", "hair": "#c8c0b0", "hair_style": "hair_bun", "outfit_parts": ["shawl"], "skin": "#c8a080", "tunic": "#4a5a5e"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

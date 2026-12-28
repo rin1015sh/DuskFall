@@ -27,7 +27,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 골짜기 남쪽 길목 | 78,120 | `grushak` | 적 | 항상 | [goblin_toll](../04_Dialogue_Database/goblin_toll.md) | `data/maps/ashbrook_vale.json:709` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 골짜기 남쪽 길목 | 78,120 | `grushak` | 적 | 항상 | [goblin_toll](../04_Dialogue_Database/goblin_toll.md) | `data/maps/ashbrook_vale.json:723` |
 | [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) | 버섯 숲 | 34,18 | `grushak` | 중립 | `goblins_resettled` 그리고 꺼짐(`gw_grushak_guides`) 그리고 꺼짐(`dead_grushak`) | [gw_grushak](../04_Dialogue_Database/gw_grushak.md) | `data/maps/greyear_warren.json:29` |
 | [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) | 우물방 > 우물방 | 170,12 | `grushak_well` | 중립 | `goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`) | [gw_grushak_well](../04_Dialogue_Database/gw_grushak_well.md) | `data/maps/greyear_warren.json:42` |
 
@@ -37,7 +37,7 @@
 
 | 깃발 | 바뀌는 콘텐츠 |
 |---|---|
-| [`dead_grushak`](../10_World_State_and_Flags/flags_def.md#dead_grushak) | 대화 [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) — 시작 노드 갈림(standoff)(꺼져 있어야 함)<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak_well`) — 인물·적 등장 조건(꺼져 있어야 함)<br>퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 시작<br>퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 단계 peace (완료)(꺼져 있어야 함)<br>이름의 책 `grushak` — 이름의 책에 적힘 |
+| [`dead_grushak`](../10_World_State_and_Flags/flags_def.md#dead_grushak) | 대화 [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) — 시작 노드 갈림(standoff)(꺼져 있어야 함)<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak_well`) — 인물·적 등장 조건(꺼져 있어야 함)<br>퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 시작<br>퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 단계 peace (완료)(꺼져 있어야 함)<br>에필로그 `byroads/grushak_home` — 에필로그 장면(꺼져 있어야 함)<br>이름의 책 `grushak` — 이름의 책에 적힘 |
 | [`spared_grushak`](../10_World_State_and_Flags/flags_stuv.md#spared_grushak) | 이름의 책 `grushak` — 이름의 책에 적힘(꺼져 있어야 함) |
 
 **관계·상태 변화**
@@ -121,7 +121,7 @@
 
 | 언제 | 원문 | 원본 |
 |---|---|---|
-| HP 50% 이하에서 물러날 때(잿개울 골짜기) | 그만! 그만. 너희 안 맛있다. 간다. 애들아, 간다! | `data/maps/ashbrook_vale.json:709` |
+| HP 50% 이하에서 물러날 때(잿개울 골짜기) | 그만! 그만. 너희 안 맛있다. 간다. 애들아, 간다! | `data/maps/ashbrook_vale.json:723` |
 
 ## 이름의 책에 적히는 줄(죽으면)
 

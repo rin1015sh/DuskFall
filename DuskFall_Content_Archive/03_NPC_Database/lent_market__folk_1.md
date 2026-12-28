@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | (이름 없는 구역 `debtor_inn`) > 빚꾼 여인숙 | 22,35 | `folk_1` | 중립 | (`lm_market_freed` 또는 꺼짐(`lm_uprising`)) | [lm_folk_1](../04_Dialogue_Database/lm_folk_1.md) | `data/maps/lent_market.json:366` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | (이름 없는 구역 `debtor_inn`) > 빚꾼 여인숙 | 22,35 | `folk_1` | 중립 | (`lm_market_freed` 또는 꺼짐(`lm_uprising`)) | [lm_folk_1](../04_Dialogue_Database/lm_folk_1.md) | `data/maps/lent_market.json:375` |
 
 겉모습: 인형 설정 `{"hair": "#8a8074", "skin": "#d8b090", "tunic": "#6a5a48"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

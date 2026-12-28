@@ -21,7 +21,7 @@
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 옥문 앞마당 | 24,33 | `yard_a` | 중립 | 꺼짐(`lg_gate_up`) | [lg_turnkey](../04_Dialogue_Database/lg_turnkey.md) | `data/maps/lightless_gaol.json:242` |
-| [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 옥문 앞마당 | 44,36 | `yard_b` | 중립 | 꺼짐(`lg_gate_up`) | [lg_turnkey](../04_Dialogue_Database/lg_turnkey.md) | `data/maps/lightless_gaol.json:254` |
+| [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 옥문 앞마당 | 43,36 | `yard_b` | 중립 | 꺼짐(`lg_gate_up`) | [lg_turnkey](../04_Dialogue_Database/lg_turnkey.md) | `data/maps/lightless_gaol.json:254` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/bone_knight.webp`
 
@@ -38,7 +38,7 @@
 전체 분기: [lg_turnkey](../04_Dialogue_Database/lg_turnkey.md) · 기획 메모: 중립 간수 모두가 쓴다. 교대인 척하면 lg_pass(온 옥을 걸어 다닌다) — 간수장 대화가 그것을 알아본다.
 
 - 언제: 빛 없는 옥의 등불 간수에게 말 걸기(칸 24,33) — 꺼짐(`lg_gate_up`)
-- 언제: 빛 없는 옥의 등불 간수에게 말 걸기(칸 44,36) — 꺼짐(`lg_gate_up`)
+- 언제: 빛 없는 옥의 등불 간수에게 말 걸기(칸 43,36) — 꺼짐(`lg_gate_up`)
 - 언제: 빛 없는 옥의 사슬잡이 간수에게 말 걸기(칸 35,29) — 꺼짐(`lg_gate_up`)
 - 언제: 빛 없는 옥의 등불 간수에게 말 걸기(칸 21,11) — 꺼짐(`lg_riot`) 그리고 꺼짐(`lg_gate_up`)
 - 언제: 빛 없는 옥의 등불 간수에게 말 걸기(칸 44,12) — 꺼짐(`lg_riot`) 그리고 꺼짐(`lg_gate_up`)

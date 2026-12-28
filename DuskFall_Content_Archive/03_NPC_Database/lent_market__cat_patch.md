@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 51,47 | `cat_patch` | 중립 | 꺼짐(`ct_cruel`) | [sq_cat_patch](../04_Dialogue_Database/sq_cat_patch.md) | `data/maps/lent_market.json:70` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 51,47 | `cat_patch` | 중립 | 꺼짐(`ct_cruel`) | [sq_cat_patch](../04_Dialogue_Database/sq_cat_patch.md) | `data/maps/lent_market.json:79` |
 
 겉모습: 인형 설정 `{"hair": "#2a2622", "skin": "#e4ddd0", "skin2": "#f4f0e8"}` · 그림 `res://assets/actors/monsters/canyon_bat.webp`
 

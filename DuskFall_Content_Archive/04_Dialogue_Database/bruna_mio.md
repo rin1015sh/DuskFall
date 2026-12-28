@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [미오의 어머니](../03_NPC_Database/mio_mother.md)에게 말 걸기(칸 62,87) | 조건 없음(항상) | `data/maps/vartan_march.json:122` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [미오의 어머니](../03_NPC_Database/mio_mother.md)에게 말 걸기(칸 62,87) | 조건 없음(항상) | `data/maps/vartan_march.json:148` |
 
 ## 시작 노드
 

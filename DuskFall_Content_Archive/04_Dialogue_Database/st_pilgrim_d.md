@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [병든 순례자](../03_NPC_Database/house_of_evening__pilgrim_5.md)에게 말 걸기(칸 104,133) | 조건 없음(항상) | `data/maps/house_of_evening.json:223` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [병든 순례자](../03_NPC_Database/house_of_evening__pilgrim_5.md)에게 말 걸기(칸 104,133) | 조건 없음(항상) | `data/maps/house_of_evening.json:229` |
 
 ## 시작 노드
 

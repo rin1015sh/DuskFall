@@ -22,7 +22,7 @@
 
 | 나가는 곳 | 도착 | 도착 자리 | 조건 | 원본 |
 |---|---|---|---|---|
-| 고갯길로 [39, 1] | [고갯길](../02_World_and_Maps/high_pass.md) | `gate_entry` | 조건 없음(항상) | `data/maps/seventh_gate.json:914` |
+| 고갯길로 [39, 1] | [고갯길](../02_World_and_Maps/high_pass.md) | `gate_entry` | 조건 없음(항상) | `data/maps/seventh_gate.json:938` |
 
 | 들어오는 곳 | 이름 | 조건 |
 |---|---|---|
@@ -30,16 +30,62 @@
 
 ## 안의 장소
 
+### 덧창 닫힌 집터
+
+`sg_vampires` · 구역 · `data/maps/seventh_gate.json:774`
+
+- 적: 큰박쥐 ×3; 흡혈귀 수하 ×1
+- 살펴볼 것: 두 사람분 식탁(감지 DC 12)
+- 물체·장치: 상자·담긴 물건(잠김) 1개(`sg_vampires_chest`)
+- 사건: 조우 `sg_vampires`
+
+### 길을 잘못 가르치는 불빛
+
+`sg_mummies` · 구역 · `data/maps/seventh_gate.json:775`
+
+- 적: 도깨비불 ×2; 미라 ×1
+- 살펴볼 것: 맞은편을 가리키는 이정표(감지 DC 12), 마을 돌비(역사 DC 8)
+- 물체·장치: 상자·담긴 물건(잠김) 1개(`sg_mummies_chest`)
+- 사건: 조우 `sg_mummies`
+
+### 주인 없는 짐
+
+`sg_mimics` · 구역 · `data/maps/seventh_gate.json:776`
+
+- 적: 미믹 ×2
+- 살펴볼 것: 숨 쉬는 짐 꼬리표(감지 DC 12)
+- 물체·장치: 상자·담긴 물건 1개(`sg_mimics_crate`)
+- 드나드는 길: 쇠사슬 타고 탑으로 건너기 🔒
+- 사건: 조우 `sg_mimics`
+
+### 마구간지기의 밤
+
+`sg_stable` · 구역 · `data/maps/seventh_gate.json:777`
+
+- 적: 유령 ×1; 미노타우로스 해골 ×1; 해골 군마 ×2
+- 살펴볼 것: 빗겨진 갈기(감지 DC 12)
+- 물체·장치: 상자·담긴 물건 1개(`sg_stable_crate`)
+- 사건: 조우 `sg_stable`
+
+### 발소리 없는 행렬
+
+`sg_wraith` · 구역 · `data/maps/seventh_gate.json:778`
+
+- 적: 그림자 ×2; 망령 ×3; 악령 ×1
+- 살펴볼 것: 꺼진 등불 여섯(감지 DC 12)
+- 물체·장치: 상자·담긴 물건 1개(`sg_wraith_crate`)
+- 사건: 조우 `sg_wraith`
+
 ### (이름 없는 구역 village_lane)
 
-`village_lane` · 구역 · `data/maps/seventh_gate.json:774`
+`village_lane` · 구역 · `data/maps/seventh_gate.json:779`
 
 - 드나드는 길: 위층으로 올라가기
 - 사건: 대화 [torvan_faces](../04_Dialogue_Database/torvan_faces.md)
 
 ### 일곱째 관문 광장
 
-`square` · 구역 · 이동 지점 관문 광장 · `data/maps/seventh_gate.json:775`
+`square` · 구역 · 이동 지점 관문 광장 · `data/maps/seventh_gate.json:780`
 
 - 사람: [성문 밑에서 굶던 이](../03_NPC_Database/_groups.md#seventh_gatesquare_wraith_4) (꺼짐(`seventh_anchor_cut`)); [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md) 4명 (`seventh_anchor_cut`); [토르방 하르크](../03_NPC_Database/torvan.md) (`torvan_left` 그리고 꺼짐(`torvan_daughter_woken`) 그리고 꺼짐(`seventh_anchor_cut`))
 - 적: 호박 망령 ×4 (꺼짐(`seventh_anchor_cut`))
@@ -50,7 +96,7 @@
 
 ### (이름 없는 구역 rine_spot)
 
-`rine_spot` · 구역 · `data/maps/seventh_gate.json:776`
+`rine_spot` · 구역 · `data/maps/seventh_gate.json:781`
 
 - 사람: [토르방 하르크](../03_NPC_Database/torvan.md) (`torvan_left` 그리고 꺼짐(`torvan_daughter_woken`) 그리고 꺼짐(`seventh_anchor_cut`))
 - 살펴볼 것: 손을 뻗은 아이(통찰 DC 8), 미라(감지 DC 5), 오스크 영감(감지 DC 5), 대장간 욘(감지 DC 5), 산파 넬라(감지 DC 5), 병사 테오(감지 DC 5)
@@ -58,7 +104,7 @@
 
 ### 열린 관문
 
-`gate` · 구역 · `data/maps/seventh_gate.json:777`
+`gate` · 구역 · `data/maps/seventh_gate.json:782`
 
 - 살펴볼 것: 일곱째 관문(감지 DC 10), 경계의 빛(비전학 DC 12)
 
@@ -228,19 +274,19 @@
 
 `_outside` · 나머지
 
-- 살펴볼 것: 굳은 보르스(통찰 DC 8), 빈 술병(통찰 DC 8), 마을 돌비(역사 DC 8)
+- 살펴볼 것: 굳은 보르스(통찰 DC 8), 빈 술병(통찰 DC 8)
 - 물체·장치: 상자·담긴 물건 1개(`baker_crate`)
-- 드나드는 길: 매달린 집들로 내려가기; 벽 밑으로 내려가기; 벽 속 통로로 들어가기; 쇠사슬 타고 탑으로 건너기 🔒
+- 드나드는 길: 매달린 집들로 내려가기; 벽 밑으로 내려가기; 벽 속 통로로 들어가기
 
 ## 등장 인물
 
 | 인물 | 자리 | 칸 | 세력 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|
-| [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md) | 일곱째 관문 광장 | 38,55 | gate_village | `seventh_anchor_cut` | [gate_villager](../04_Dialogue_Database/gate_villager.md) | `799` |
-| [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md) | 일곱째 관문 광장 | 42,53 | gate_village | `seventh_anchor_cut` | [gate_villager](../04_Dialogue_Database/gate_villager.md) | `811` |
-| [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md) | 일곱째 관문 광장 | 33,46 | gate_village | `seventh_anchor_cut` | [gate_villager](../04_Dialogue_Database/gate_villager.md) | `823` |
-| [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md) | 일곱째 관문 광장 | 47,46 | gate_village | `seventh_anchor_cut` | [gate_villager](../04_Dialogue_Database/gate_villager.md) | `835` |
-| [토르방 하르크](../03_NPC_Database/torvan.md) | (이름 없는 구역 `rine_spot`) | 41,58 | — | `torvan_left` 그리고 꺼짐(`torvan_daughter_woken`) 그리고 꺼짐(`seventh_anchor_cut`) | [torvan_rine_alone](../04_Dialogue_Database/torvan_rine_alone.md) | `847` |
+| [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md) | 일곱째 관문 광장 | 38,55 | gate_village | `seventh_anchor_cut` | [gate_villager](../04_Dialogue_Database/gate_villager.md) | `823` |
+| [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md) | 일곱째 관문 광장 | 42,53 | gate_village | `seventh_anchor_cut` | [gate_villager](../04_Dialogue_Database/gate_villager.md) | `835` |
+| [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md) | 일곱째 관문 광장 | 33,46 | gate_village | `seventh_anchor_cut` | [gate_villager](../04_Dialogue_Database/gate_villager.md) | `847` |
+| [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md) | 일곱째 관문 광장 | 47,46 | gate_village | `seventh_anchor_cut` | [gate_villager](../04_Dialogue_Database/gate_villager.md) | `859` |
+| [토르방 하르크](../03_NPC_Database/torvan.md) | (이름 없는 구역 `rine_spot`) | 41,58 | — | `torvan_left` 그리고 꺼짐(`torvan_daughter_woken`) 그리고 꺼짐(`seventh_anchor_cut`) | [torvan_rine_alone](../04_Dialogue_Database/torvan_rine_alone.md) | `871` |
 | [카스 엘스](../03_NPC_Database/kas.md) | 관문 탑 꼭대기 | 129,54 | — | 꺼짐(`seventh_anchor_cut`) | [seventh_anchor](../04_Dialogue_Database/seventh_anchor.md) | `429` |
 
 ### 굳은 사람·장면 인물(그림. 대화가 달린 사람은 말을 걸 수 있다)
@@ -277,89 +323,140 @@
 
 | 자리 | 적 | 수 | 등장 조건 | 특징 | 원본 |
 |---|---|---|---|---|---|
-| 일곱째 관문 광장 | 호박 망령 (`amber_wraith`) | 4 | 꺼짐(`seventh_anchor_cut`) | — | `785` |
-| 일곱째 관문 광장 | [성문 밑에서 굶던 이](../03_NPC_Database/_groups.md#seventh_gatesquare_wraith_4) (`ghoul`) | 1 | 꺼짐(`seventh_anchor_cut`) | — | `790` |
+| 덧창 닫힌 집터 | 큰박쥐 (`giant_bat`) | 3 | 항상 | — | `785` |
+| 덧창 닫힌 집터 | 흡혈귀 수하 (`vampire_spawn`) | 1 | 항상 | — | `788` |
+| 길을 잘못 가르치는 불빛 | 도깨비불 (`will_o_wisp`) | 2 | 항상 | — | `789` |
+| 길을 잘못 가르치는 불빛 | 미라 (`mummy`) | 1 | 항상 | — | `791` |
+| 주인 없는 짐 | 미믹 (`mimic`) | 2 | 항상 | 매복 | `792` |
+| 마구간지기의 밤 | 유령 (`ghost`) | 1 | 항상 | — | `794` |
+| 마구간지기의 밤 | 미노타우로스 해골 (`minotaur_skeleton`) | 1 | 항상 | — | `795` |
+| 마구간지기의 밤 | 해골 군마 (`warhorse_skeleton`) | 2 | 항상 | — | `796` |
+| 발소리 없는 행렬 | 그림자 (`shadow`) | 2 | 항상 | — | `798` |
+| 발소리 없는 행렬 | 망령 (`specter`) | 3 | 항상 | — | `800` |
+| 발소리 없는 행렬 | 악령 (`wraith`) | 1 | 항상 | — | `803` |
+| 일곱째 관문 광장 | 호박 망령 (`amber_wraith`) | 4 | 꺼짐(`seventh_anchor_cut`) | — | `809` |
+| 일곱째 관문 광장 | [성문 밑에서 굶던 이](../03_NPC_Database/_groups.md#seventh_gatesquare_wraith_4) (`ghoul`) | 1 | 꺼짐(`seventh_anchor_cut`) | — | `814` |
 | (이름 없는 구역 `tower_stair`) | 늘어진 그림자 (`long_shadow`) | 4 | 항상 | — | `311` |
 
 ### 조우 덧붙임(증원·정예·전리품)
 
-**sg_square** 구역 「일곱째 관문 광장」 `data/content/encounters.json:123`
+**sg_square** 구역 「일곱째 관문 광장」 `data/content/encounters.json:124`
 
 - 어려운 난이도 정예 배율 {"hp": 1.7, "dmg": 2.45, "hit": 3}
 - 2라운드 증원(난이도 normal 이상): 호박 망령 ×2 — 예고 「광장으로 난 골목마다 발 끄는 소리가 들립니다」 → 「골목에서 망령들이 나옵니다」
 - 3라운드 증원(난이도 hard 이상): 호박 망령 ×2 — 예고 「광장으로 난 골목마다 발 끄는 소리가 들립니다」 → 「망령 둘이 더 광장으로 들어섭니다」
 
-**sg_tower_stair** 구역 「tower_stair」 `data/content/encounters.json:129`
+**sg_tower_stair** 구역 「tower_stair」 `data/content/encounters.json:130`
 
 - 어려운 난이도 정예 배율 {"hp": 1.7, "dmg": 2.45, "hit": 3}
 - 2라운드 증원(난이도 normal 이상): 늘어진 그림자 ×2 — 예고 「계단이 위에서부터 한 단씩 어두워집니다」 → 「계단 아래로 그림자들이 흘러내립니다」
 - 2라운드 증원(난이도 hard 이상): 깊은 그림자 ×1 — 예고 「계단이 위에서부터 한 단씩 어두워집니다」 → 「가장 깊은 그림자가 일어섭니다」
 
-전투 구역을 정리하면 경험치와 「구역 정리」 기록이 남는 곳: 일곱째 관문 광장(`square`), (이름 없는 구역 `tower_stair`)(`tower_stair`)
+**sg_wraith** 구역 「발소리 없는 행렬」 `data/content/regions/wild_more_encounters.json:227`
+
+
+**sg_stable** 구역 「마구간지기의 밤」 `data/content/regions/wild_more_encounters.json:233`
+
+
+**sg_mimics** 구역 「주인 없는 짐」 `data/content/regions/wild_more_encounters.json:239`
+
+
+**sg_mummies** 구역 「길을 잘못 가르치는 불빛」 `data/content/regions/wild_more_encounters.json:245`
+
+
+**sg_vampires** 구역 「덧창 닫힌 집터」 `data/content/regions/wild_more_encounters.json:251`
+
+
+전투 구역을 정리하면 경험치와 「구역 정리」 기록이 남는 곳: 덧창 닫힌 집터(`sg_vampires`), 길을 잘못 가르치는 불빛(`sg_mummies`), 주인 없는 짐(`sg_mimics`), 마구간지기의 밤(`sg_stable`), 발소리 없는 행렬(`sg_wraith`), 일곱째 관문 광장(`square`), (이름 없는 구역 `tower_stair`)(`tower_stair`)
 
 ## 살펴보기
 
-**손을 뻗은 아이** `rine_frozen` — 통찰 DC 8 · 칸 40,58 · (이름 없는 구역 `rine_spot`) · 조건 꺼짐(`seventh_anchor_cut`) 그리고 꺼짐(`torvan_daughter_woken`) · `data/maps/seventh_gate.json:977`
+**두 사람분 식탁** `sg_vampires_sign` — 감지 DC 12 · 칸 4,36 · 덧창 닫힌 집터 · `data/maps/seventh_gate.json:1005`
+
+- 성공: 접시에 먼지가 앉았는데 잔은 깨끗합니다. 잔 바닥에 굳은 것은 포도주가 아닙니다.
+- 실패: 차려 놓은 식탁입니다. 먹을 것은 없습니다.
+
+**맞은편을 가리키는 이정표** `sg_mummies_sign` — 감지 DC 12 · 칸 27,18 · 길을 잘못 가르치는 불빛 · `data/maps/seventh_gate.json:1006`
+
+- 성공: 이정표를 억지로 돌린 자국이 있습니다. 붕대 올이 못에 걸려 있습니다.
+- 실패: 이정표입니다. 글자는 지워졌습니다.
+
+**숨 쉬는 짐 꼬리표** `sg_mimics_sign` — 감지 DC 12 · 칸 56,45 · 주인 없는 짐 · `data/maps/seventh_gate.json:1007`
+
+- 성공: 「찾아가실 분: 아무나」 꼬리표가 아주 조금씩 부풀었다 꺼집니다.
+- 실패: 짐 꼬리표입니다. 주인 이름은 없습니다.
+
+**빗겨진 갈기** `sg_stable_sign` — 감지 DC 12 · 칸 63,65 · 마구간지기의 밤 · `data/maps/seventh_gate.json:1008`
+
+- 성공: 뼈만 남은 말의 갈기가 곱게 땋여 있습니다. 오늘 땋은 것처럼 리본이 빳빳합니다.
+- 실패: 말뼈입니다.
+
+**꺼진 등불 여섯** `sg_wraith_sign` — 감지 DC 12 · 칸 19,36 · 발소리 없는 행렬 · `data/maps/seventh_gate.json:1009`
+
+- 성공: 등불이 길을 따라 일정한 간격으로 놓였습니다. 유리 안쪽에 서리가 끼었습니다. 맨 앞자리는 비어 있습니다.
+- 실패: 빈 등불들입니다.
+
+**손을 뻗은 아이** `rine_frozen` — 통찰 DC 8 · 칸 40,58 · (이름 없는 구역 `rine_spot`) · 조건 꺼짐(`seventh_anchor_cut`) 그리고 꺼짐(`torvan_daughter_woken`) · `data/maps/seventh_gate.json:1011`
 
 - 성공: 다섯 살쯤 된 아이가 문을 향해 손을 뻗은 채 호박빛으로 굳어 있습니다. 손바닥은 비었는데 손가락이 조금 굽어 있습니다.
 - 실패: 다섯 살이나 되었을까 싶은 아이가 굳어 있습니다. 뻗은 손을 눈으로 좇으면 관문이 나옵니다. 거기 무엇이 있었는지는 이제 보이지 않습니다.
 
-**일곱째 관문** `gate_marks` — 감지 DC 10 · 칸 40,65 · 열린 관문 · `data/maps/seventh_gate.json:998`
+**일곱째 관문** `gate_marks` — 감지 DC 10 · 칸 40,65 · 열린 관문 · `data/maps/seventh_gate.json:1032`
 
 - 성공: 관문은 활짝 열려 있습니다. 적어도 안에서 보면 그렇습니다. 그런데 문짝 안쪽에 [red]어른과 아이의 손톱자국, 손바닥 자국[/red]이 겹겹입니다. 밖에서는 닫은 문이, 안에서는 해가 멈춘 순간 닫히지 않은 채로 남은 겁니다.
 - 실패: 커다란 문짝이 열린 채 서 있는데 안쪽 면이 거칩니다. 비바람에 삭은 것 같지는 않습니다. 그늘이 져서 더 자세히는 보이지 않습니다.
 
-**경계의 빛** `border_light` — 비전학 DC 12 · 칸 40,71 · 열린 관문 · `data/maps/seventh_gate.json:1018`
+**경계의 빛** `border_light` — 비전학 DC 12 · 칸 40,71 · 열린 관문 · `data/maps/seventh_gate.json:1052`
 
 - 성공: 관문에서 서른 걸음 앞에 호박빛이 벽처럼 서 있습니다. 토르방이 15년을 서 있던 자리가 바로 저 너머입니다. 안에서 밖으로는 나갈 수 없습니다. 해가 움직여야 저 문도 다시 문 구실을 할 겁니다.
 - 실패: 관문 앞에 호박빛이 벽처럼 서 있습니다. 손을 대자 손이 물속에 든 것처럼 느려집니다.
 
-**굳은 보르스** `bors_frozen` — 통찰 DC 8 · 칸 42,13 · 구역 밖 · 조건 `torvan_captain_given` · `data/maps/seventh_gate.json:1033`
+**굳은 보르스** `bors_frozen` — 통찰 DC 8 · 칸 42,13 · 구역 밖 · 조건 `torvan_captain_given` · `data/maps/seventh_gate.json:1067`
 
 - 성공: 보르스가 굳어 있습니다. 저녁의 집 사람들이 약속한 '쉼'이 이것이었습니다. 얼굴은 관문을 향해 있습니다.
 - 실패: 보르스입니다. 부르면 욕부터 튀어나올 것 같은 얼굴입니다. 그런데 불러도 대답이 없습니다.
 
-**빈 술병** `empty_bottles` — 통찰 DC 8 · 칸 45,13 · 구역 밖 · 조건 꺼짐(`torvan_captain_given`) · `data/maps/seventh_gate.json:1049`
+**빈 술병** `empty_bottles` — 통찰 DC 8 · 칸 45,13 · 구역 밖 · 조건 꺼짐(`torvan_captain_given`) · `data/maps/seventh_gate.json:1083`
 
 - 성공: 관문이 보이는 자리에 빈 술병이 여섯 개 있습니다. 발자국은 관문 쪽으로 몇 걸음 갔다가 되돌아 나갑니다.
 - 실패: 빈 술병이 나뒹구는데 마신 사람은 없습니다. 술 마실 데가 여기만은 아닐 텐데, 하필 왜 여기였을까요?
 
-**마을 돌비** `festival_board` — 역사 DC 8 · 칸 36,11 · 구역 밖 · `data/maps/seventh_gate.json:1070`
+**마을 돌비** `festival_board` — 역사 DC 8 · 칸 36,11 · 길을 잘못 가르치는 불빛 · `data/maps/seventh_gate.json:1104`
 
 - 성공: 마을 돌비에 새긴 글이 또렷하게 읽힙니다. 「일곱째 관문 마을. 해가 마지막으로 닿는 문. 저녁마다 등잔 셋을 켠다. 돌아오는 이가 길을 잃지 않게.」
 - 실패: 마을 돌비입니다. '일곱째 관문 마을'까지는 또렷하게 읽힙니다. 그 밑은 해가 비스듬히 들어 획마다 그늘이 지는 바람에 알아볼 수가 없습니다.
 
-**미라** `gd_look_mira` — 감지 DC 5 · 칸 38,59 · (이름 없는 구역 `rine_spot`) · 조건 `gate_day_done` 그리고 꺼짐(`gd_out_mira`) 그리고 꺼짐(`seventh_anchor_cut`) · `data/maps/seventh_gate.json:1089`
+**미라** `gd_look_mira` — 감지 DC 5 · 칸 38,59 · (이름 없는 구역 `rine_spot`) · 조건 `gate_day_done` 그리고 꺼짐(`gd_out_mira`) 그리고 꺼짐(`seventh_anchor_cut`) · `data/maps/seventh_gate.json:1123`
 
 - 성공: 여자가 업은 아이의 신발 한 짝이 벗겨지다 만 채 멎어 있습니다. 양손의 보따리는 놓지 않았습니다.
 - 실패: 보따리를 든 여자가 아이를 업고 서 있습니다. 문 쪽으로 몸이 기울어 있습니다.
 
-**오스크 영감** `gd_look_osk` — 감지 DC 5 · 칸 43,58 · (이름 없는 구역 `rine_spot`) · 조건 `gate_day_done` 그리고 꺼짐(`gd_out_osk`) 그리고 꺼짐(`seventh_anchor_cut`) · `data/maps/seventh_gate.json:1090`
+**오스크 영감** `gd_look_osk` — 감지 DC 5 · 칸 43,58 · (이름 없는 구역 `rine_spot`) · 조건 `gate_day_done` 그리고 꺼짐(`gd_out_osk`) 그리고 꺼짐(`seventh_anchor_cut`) · `data/maps/seventh_gate.json:1124`
 
 - 성공: 노인의 지팡이가 땅에 닿기 한 뼘 전에 멎어 있습니다. 노인은 지팡이가 아니라 앞사람 등을 봅니다.
 - 실패: 지팡이 짚은 노인이 문을 향해 한 발을 내밀고 굳어 있습니다.
 
-**루오** `gd_look_ruo` — 감지 DC 5 · 칸 36,57 · 일곱째 관문 광장 · 조건 `gate_day_done` 그리고 꺼짐(`gd_out_ruo`) 그리고 꺼짐(`seventh_anchor_cut`) · `data/maps/seventh_gate.json:1091`
+**루오** `gd_look_ruo` — 감지 DC 5 · 칸 36,57 · 일곱째 관문 광장 · 조건 `gate_day_done` 그리고 꺼짐(`gd_out_ruo`) 그리고 꺼짐(`seventh_anchor_cut`) · `data/maps/seventh_gate.json:1125`
 
 - 성공: 남자아이가 뒤를 돌아보고 있습니다. 입 모양이 '할머니'입니다.
 - 실패: 예닐곱 살 먹은 남자아이입니다. 혼자만 문을 등지고 있습니다.
 
-**대장간 욘** `gd_look_jon` — 감지 DC 5 · 칸 41,57 · (이름 없는 구역 `rine_spot`) · 조건 `gate_day_done` 그리고 꺼짐(`gd_out_jon`) 그리고 꺼짐(`seventh_anchor_cut`) · `data/maps/seventh_gate.json:1092`
+**대장간 욘** `gd_look_jon` — 감지 DC 5 · 칸 41,57 · (이름 없는 구역 `rine_spot`) · 조건 `gate_day_done` 그리고 꺼짐(`gd_out_jon`) 그리고 꺼짐(`seventh_anchor_cut`) · `data/maps/seventh_gate.json:1126`
 
 - 성공: 젊은 남자는 두 발이 다 땅에서 떨어져 있습니다. 문까지 다섯 걸음 남았습니다.
 - 실패: 달리던 젊은 남자입니다. 앞치마에 불똥 자국이 있습니다.
 
-**산파 넬라** `gd_look_nella` — 감지 DC 5 · 칸 39,56 · (이름 없는 구역 `rine_spot`) · 조건 `gate_day_done` 그리고 꺼짐(`gd_out_nella`) 그리고 꺼짐(`seventh_anchor_cut`) · `data/maps/seventh_gate.json:1093`
+**산파 넬라** `gd_look_nella` — 감지 DC 5 · 칸 39,56 · (이름 없는 구역 `rine_spot`) · 조건 `gate_day_done` 그리고 꺼짐(`gd_out_nella`) 그리고 꺼짐(`seventh_anchor_cut`) · `data/maps/seventh_gate.json:1127`
 
 - 성공: 여자의 소매가 걷혀 있고 손끝에 물방울이 맺혀 있습니다. 물방울은 떨어지지 않습니다.
 - 실패: 소매를 걷은 여자가 사람들 사이에 끼어 있습니다.
 
-**우편꾼 델** `gd_look_dell` — 감지 DC 5 · 칸 45,57 · 일곱째 관문 광장 · 조건 `gate_day_done` 그리고 꺼짐(`gd_out_dell`) 그리고 꺼짐(`seventh_anchor_cut`) · `data/maps/seventh_gate.json:1094`
+**우편꾼 델** `gd_look_dell` — 감지 DC 5 · 칸 45,57 · 일곱째 관문 광장 · 조건 `gate_day_done` 그리고 꺼짐(`gd_out_dell`) 그리고 꺼짐(`seventh_anchor_cut`) · `data/maps/seventh_gate.json:1128`
 
 - 성공: 자루에서 편지 한 통이 반쯤 삐져나와 있습니다. 받는 사람은 칼레단의 빵집입니다.
 - 실패: 우편 자루를 멘 남자가 자루 끈을 두 손으로 쥐고 있습니다.
 
-**병사 테오** `gd_look_teo` — 감지 DC 5 · 칸 37,61 · (이름 없는 구역 `rine_spot`) · 조건 `gate_day_done` 그리고 꺼짐(`gd_out_teo`) 그리고 꺼짐(`seventh_anchor_cut`) · `data/maps/seventh_gate.json:1095`
+**병사 테오** `gd_look_teo` — 감지 DC 5 · 칸 37,61 · (이름 없는 구역 `rine_spot`) · 조건 `gate_day_done` 그리고 꺼짐(`gd_out_teo`) 그리고 꺼짐(`seventh_anchor_cut`) · `data/maps/seventh_gate.json:1129`
 
 - 성공: 병사가 창대를 가로로 들고 사람들을 막고 있습니다. 등은 문 쪽입니다. 돌아보지 않습니다.
 - 실패: 관문 병사 하나가 사람들 앞을 막고 서 있습니다.
@@ -413,10 +510,15 @@
 
 | id | 종류 | 자리 | 칸 | 내용 | 원본 |
 |---|---|---|---|---|---|
-| `square_lamp_w` | 장치 | 일곱째 관문 광장 | 34,48 | 판정 손재주 DC 12<br>작동 → 빛 square_lamp_w<br>내구 20 · AC 19 | `920` |
-| `square_lamp_e` | 장치 | 일곱째 관문 광장 | 47,48 | 판정 손재주 DC 12<br>작동 → 빛 square_lamp_e<br>내구 20 · AC 19 | `938` |
-| `square_lamp_s` | 장치 | 일곱째 관문 광장 | 46,56 | 판정 손재주 DC 12<br>작동 → 빛 square_lamp_s<br>내구 20 · AC 19 | `956` |
-| `baker_crate` | 상자·담긴 물건 | 구역 밖 | 31,42 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×9, [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) ×4<br>내구 8 · AC 15 | `973` |
+| `sg_vampires_chest` | 상자·담긴 물건(잠김) | 덧창 닫힌 집터 | 10,36 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×165, [보물창고 레드](../07_Item_and_Equipment_Database/item_food.md#hoard_red) ×1, [성수](../07_Item_and_Equipment_Database/item_gear.md#holy_water) ×3, [주문 두루마리: 흡혈의 손길](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_vampiric_touch) ×1<br>내구 12 · AC 15 | `943` |
+| `sg_mummies_chest` | 상자·담긴 물건(잠김) | 길을 잘못 가르치는 불빛 | 35,18 | 잠김 DC 15<br>안에 든 것: [사령 저항의 영약](../07_Item_and_Equipment_Database/item_potion.md#elixir_of_necrotic_resistance) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×145, [주문 두루마리: 저주 해제](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_remove_curse) ×1<br>내구 12 · AC 15 | `944` |
+| `sg_mimics_crate` | 상자·담긴 물건 | 주인 없는 짐 | 64,45 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×120, [고리 갑옷](../07_Item_and_Equipment_Database/basic_weapons_armor.md#ring_mail) ×1, [주문 두루마리: 생각 탐지](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_detect_thoughts) ×1<br>내구 8 · AC 15 | `945` |
+| `sg_stable_crate` | 상자·담긴 물건 | 마구간지기의 밤 | 69,65 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×128, [대도끼](../07_Item_and_Equipment_Database/basic_weapons_armor.md#greataxe) ×1, [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) ×1<br>내구 8 · AC 15 | `946` |
+| `sg_wraith_crate` | 상자·담긴 물건 | 발소리 없는 행렬 | 27,36 | 안에 든 것: [언데드 처치 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_undead_slaying) ×2, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×150, [주문 두루마리: 죽음 방비](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_death_ward) ×1<br>내구 8 · AC 15 | `947` |
+| `square_lamp_w` | 장치 | 일곱째 관문 광장 | 34,48 | 판정 손재주 DC 12<br>작동 → 빛 square_lamp_w<br>내구 20 · AC 19 | `949` |
+| `square_lamp_e` | 장치 | 일곱째 관문 광장 | 47,48 | 판정 손재주 DC 12<br>작동 → 빛 square_lamp_e<br>내구 20 · AC 19 | `967` |
+| `square_lamp_s` | 장치 | 일곱째 관문 광장 | 46,56 | 판정 손재주 DC 12<br>작동 → 빛 square_lamp_s<br>내구 20 · AC 19 | `985` |
+| `baker_crate` | 상자·담긴 물건 | 구역 밖 | 31,42 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×9, [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) ×4<br>내구 8 · AC 15 | `1002` |
 | `tower_stores` | 상자·담긴 물건 | (이름 없는 구역 `tower_foot`) | 55,53 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×18, [기름병](../07_Item_and_Equipment_Database/item_gear.md#oil_flask) ×2, [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) ×2<br>내구 8 · AC 15 | `214` |
 | `shutter_a` | 장치 | (이름 없는 구역 `tower_stair`) | 133,3 | 판정 손재주 DC 10<br>작동 → 빛 shutter_light_b<br>내구 15 · AC 15 | `255` |
 | `shutter_b` | 장치 | (이름 없는 구역 `tower_stair`) | 129,7 | 판정 손재주 DC 10<br>작동 → 빛 shutter_light_a<br>내구 15 · AC 15 | `273` |
@@ -434,7 +536,7 @@
 | 매달린 집들로 내려가기 | 성벽 위로 올라가기 | 사다리 | 구역 밖 30,37 | 매달린 집들 162,62 | 항상 |
 | 벽 밑으로 내려가기 | 매달린 집들로 올라가기 | 사다리 | 매달린 집들 150,63 | 구역 밖 17,41 | 항상 |
 | 벽 속 통로로 들어가기 | 벽 밑으로 나가기 | 굴 입구 | 구역 밖 50,38 | 벽 속 통로 154,46 | 항상 |
-| 쇠사슬 타고 탑으로 건너기 | 쇠사슬 타고 성벽 위로 건너기 | 밧줄 | 구역 밖 60,37 | (이름 없는 구역 `tower_winch`) 125,31 | 이쪽 끝에서만 열 수 있음 → [`sg_chain_down`](../10_World_State_and_Flags/flags_stuv.md#sg_chain_down)<br>막힌 쪽 글: 「탑으로 가는 쇠사슬이 팽팽하게 당겨져 있어 손이 닿지 않습니다. 어디선가 풀어 주어야 늘어질 겁니다.」<br>열릴 때: 「」 |
+| 쇠사슬 타고 탑으로 건너기 | 쇠사슬 타고 성벽 위로 건너기 | 밧줄 | 주인 없는 짐 60,37 | (이름 없는 구역 `tower_winch`) 125,31 | 이쪽 끝에서만 열 수 있음 → [`sg_chain_down`](../10_World_State_and_Flags/flags_stuv.md#sg_chain_down)<br>막힌 쪽 글: 「탑으로 가는 쇠사슬이 팽팽하게 당겨져 있어 손이 닿지 않습니다. 어디선가 풀어 주어야 늘어질 겁니다.」<br>열릴 때: 「」 |
 | 위층으로 올라가기 | 아래층으로 내려가기 | 계단 | (이름 없는 구역 `tower_foot`) 65,48 | (이름 없는 구역 `tower_stair`) 135,2 | 항상 |
 | 위층으로 올라가기 | 아래층으로 내려가기 | 계단 | (이름 없는 구역 `tower_stair`) 125,10 | (이름 없는 구역 `tower_winch`) 125,34 | 항상 |
 | 위층으로 올라가기 | 아래층으로 내려가기 | 계단 | (이름 없는 구역 `tower_winch`) 135,26 | 관문 탑 꼭대기 135,50 | 항상 |
@@ -518,24 +620,37 @@
 |---|---|
 | [가장자리를 깎은 은화](../07_Item_and_Equipment_Database/item_misc.md#clipped_coin) | 품·시체 — 관문 마을 사람 `awake_1` — 조건: `seventh_anchor_cut` |
 | [거미줄 타래](../07_Item_and_Equipment_Database/item_material.md#spider_silk) | 증원 시체 — 호박 망령(조우 `sg_square`) |
+| [고리 갑옷](../07_Item_and_Equipment_Database/basic_weapons_armor.md#ring_mail) | 물체·상자 `sg_mimics_crate` |
 | [곤봉](../07_Item_and_Equipment_Database/basic_weapons_armor.md#club) | 품·시체 — 관문 마을 사람 4명(총 ×4)<br>품·시체 — 카스 엘스 `kas` — 조건: 꺼짐(`seventh_anchor_cut`) |
-| [굳은 꽃잎](../07_Item_and_Equipment_Database/item_material.md#amber_petal) | 시체 — 호박 망령 `square_wraith_3` — 조건: 꺼짐(`seventh_anchor_cut`)<br>시체 — 늘어진 그림자 `stair_shade_3`<br>증원 시체 — 호박 망령(조우 `sg_square`) |
-| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `baker_crate` ×9<br>물체·상자 `tower_stores` ×18<br>물체·상자 `kas_chest`(잠김 DC 15) ×180<br>물체·상자 `hark_chest` ×12<br>물체·상자 `wall_chest`(잠김 DC 15) ×120<br>물체·상자 `nest_crate` ×22<br>품·시체 — 관문 마을 사람 4명(총 ×38)<br>품·시체 — 카스 엘스 `kas` ×11 — 조건: 꺼짐(`seventh_anchor_cut`) |
+| [굳은 꽃잎](../07_Item_and_Equipment_Database/item_material.md#amber_petal) | 시체 — 해골 군마 `sg_stable_1`<br>시체 — 유령 `sg_stable_3`<br>시체 — 호박 망령 `square_wraith_3` — 조건: 꺼짐(`seventh_anchor_cut`)<br>시체 — 늘어진 그림자 `stair_shade_3`<br>증원 시체 — 호박 망령(조우 `sg_square`) |
+| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `sg_vampires_chest`(잠김 DC 15) ×165<br>물체·상자 `sg_mummies_chest`(잠김 DC 15) ×145<br>물체·상자 `sg_mimics_crate` ×120<br>물체·상자 `sg_stable_crate` ×128<br>물체·상자 `sg_wraith_crate` ×150<br>물체·상자 `baker_crate` ×9<br>물체·상자 `tower_stores` ×18<br>물체·상자 `kas_chest`(잠김 DC 15) ×180<br>물체·상자 `hark_chest` ×12<br>물체·상자 `wall_chest`(잠김 DC 15) ×120<br>물체·상자 `nest_crate` ×22<br>품·시체 — 관문 마을 사람 4명(총 ×38)<br>품·시체 — 카스 엘스 `kas` ×11 — 조건: 꺼짐(`seventh_anchor_cut`) |
 | [기름병](../07_Item_and_Equipment_Database/item_gear.md#oil_flask) | 물체·상자 `tower_stores` ×2<br>물체·상자 `wall_chest`(잠김 DC 15) |
 | [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) | 물체·상자 `hark_chest` |
 | [낡은 허리띠](../07_Item_and_Equipment_Database/item_misc.md#leather_belt) | 품·시체 — 관문 마을 사람 2명(총 ×2) |
-| [부장 은화](../07_Item_and_Equipment_Database/item_material.md#grave_silver) | 시체 — 호박 망령 2명(총 ×4)<br>시체 — 성문 밑에서 굶던 이 `square_wraith_4` ×2 — 조건: 꺼짐(`seventh_anchor_cut`)<br>시체 — 늘어진 그림자 2명(총 ×2)<br>증원 시체 — 호박 망령(조우 `sg_square`) 2명(총 ×3)<br>증원 시체 — 늘어진 그림자(조우 `sg_tower_stair`) 2명(총 ×3) |
+| [노끈 타래](../07_Item_and_Equipment_Database/item_misc.md#twine) | 시체 — 망령 `sg_wraith_1`<br>시체 — 그림자 `sg_wraith_5` |
+| [대도끼](../07_Item_and_Equipment_Database/basic_weapons_armor.md#greataxe) | 물체·상자 `sg_stable_crate` |
+| [마른 잉크병](../07_Item_and_Equipment_Database/item_misc.md#ink_pot) | 시체 — 해골 군마 `sg_stable_1`<br>시체 — 악령 `sg_wraith_0` |
+| [보물창고 레드](../07_Item_and_Equipment_Database/item_food.md#hoard_red) | 물체·상자 `sg_vampires_chest`(잠김 DC 15) |
+| [부장 은화](../07_Item_and_Equipment_Database/item_material.md#grave_silver) | 시체 — 미라 `sg_mummies_0`<br>시체 — 도깨비불 `sg_mummies_2` ×2<br>시체 — 해골 군마 `sg_stable_0` ×2<br>시체 — 미노타우로스 해골 `sg_stable_2`<br>시체 — 유령 `sg_stable_3`<br>시체 — 그림자 `sg_wraith_5` ×2<br>시체 — 호박 망령 2명(총 ×4)<br>시체 — 성문 밑에서 굶던 이 `square_wraith_4` ×2 — 조건: 꺼짐(`seventh_anchor_cut`)<br>시체 — 늘어진 그림자 2명(총 ×2)<br>증원 시체 — 호박 망령(조우 `sg_square`) 2명(총 ×3)<br>증원 시체 — 늘어진 그림자(조우 `sg_tower_stair`) 2명(총 ×3) |
 | [빨간 사과](../07_Item_and_Equipment_Database/item_food.md#red_apple) | 품·시체 — 카스 엘스 `kas` — 조건: 꺼짐(`seventh_anchor_cut`) |
+| [사령 저항의 영약](../07_Item_and_Equipment_Database/item_potion.md#elixir_of_necrotic_resistance) | 물체·상자 `sg_mummies_chest`(잠김 DC 15) |
 | [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) | 물체·상자 `kas_chest`(잠김 DC 15)<br>물체·상자 `wall_chest`(잠김 DC 15) |
 | [생기 흐름의 장화](../07_Item_and_Equipment_Database/magic_accessories.md#boots_of_the_vital_current) | 정해진 상자 `wall_chest` |
 | [서리 장막 방패](../07_Item_and_Equipment_Database/magic_armor.md#frostveil_shield) | 정해진 상자 `kas_chest` |
+| [성수](../07_Item_and_Equipment_Database/item_gear.md#holy_water) | 물체·상자 `sg_vampires_chest`(잠김 DC 15) ×3 |
 | [쇳조각](../07_Item_and_Equipment_Database/item_misc.md#iron_scrap) | 품·시체 — 카스 엘스 `kas` — 조건: 꺼짐(`seventh_anchor_cut`) |
 | [수상한 고기](../07_Item_and_Equipment_Database/item_food.md#suspicious_meat) | 품·시체 — 카스 엘스 `kas` — 조건: 꺼짐(`seventh_anchor_cut`) |
-| [수의 조각](../07_Item_and_Equipment_Database/item_material.md#shroud_scrap) | 시체 — 호박 망령 2명(총 ×2)<br>시체 — 성문 밑에서 굶던 이 `square_wraith_4` — 조건: 꺼짐(`seventh_anchor_cut`)<br>시체 — 늘어진 그림자 `stair_shade_2`<br>증원 시체 — 호박 망령(조우 `sg_square`)<br>증원 시체 — 깊은 그림자(조우 `sg_tower_stair`) |
+| [수의 조각](../07_Item_and_Equipment_Database/item_material.md#shroud_scrap) | 시체 — 미라 `sg_mummies_0`<br>시체 — 도깨비불 `sg_mummies_1`<br>시체 — 해골 군마 `sg_stable_0`<br>시체 — 유령 `sg_stable_3`<br>시체 — 악령 `sg_wraith_0`<br>시체 — 망령 `sg_wraith_1`<br>시체 — 그림자 `sg_wraith_5`<br>시체 — 호박 망령 2명(총 ×2)<br>시체 — 성문 밑에서 굶던 이 `square_wraith_4` — 조건: 꺼짐(`seventh_anchor_cut`)<br>시체 — 늘어진 그림자 `stair_shade_2`<br>증원 시체 — 호박 망령(조우 `sg_square`)<br>증원 시체 — 깊은 그림자(조우 `sg_tower_stair`) |
 | [숫돌](../07_Item_and_Equipment_Database/item_misc.md#whetstone) | 시체 — 늘어진 그림자 `stair_shade_2` |
 | [어둠 조각](../07_Item_and_Equipment_Database/item_material.md#dusk_shard) | 시체 — 호박 망령 `square_wraith_1` — 조건: 꺼짐(`seventh_anchor_cut`)<br>시체 — 늘어진 그림자 2명(총 ×2)<br>증원 시체 — 늘어진 그림자(조우 `sg_tower_stair`) |
+| [언데드 처치 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_undead_slaying) | 물체·상자 `sg_wraith_crate` ×2 |
 | [저녁 향](../07_Item_and_Equipment_Database/item_material.md#evening_incense) | 증원 시체 — 깊은 그림자(조우 `sg_tower_stair`) |
+| [주문 두루마리: 생각 탐지](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_detect_thoughts) | 물체·상자 `sg_mimics_crate` |
+| [주문 두루마리: 저주 해제](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_remove_curse) | 물체·상자 `sg_mummies_chest`(잠김 DC 15) |
+| [주문 두루마리: 죽음 방비](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_death_ward) | 물체·상자 `sg_wraith_crate` |
 | [주문 두루마리: 하급 회복](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_lesser_restoration) | 물체·상자 `kas_chest`(잠김 DC 15) |
+| [주문 두루마리: 흡혈의 손길](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_vampiric_touch) | 물체·상자 `sg_vampires_chest`(잠김 DC 15) |
+| [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) | 물체·상자 `sg_stable_crate` |
 | [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) | 물체·상자 `hark_chest`<br>물체·상자 `nest_crate` |
 | [호박 수프](../07_Item_and_Equipment_Database/item_food.md#pumpkin_soup) | 품·시체 — 관문 마을 사람 `awake_1` — 조건: `seventh_anchor_cut` |
 | [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) | 물체·상자 `baker_crate` ×4<br>물체·상자 `tower_stores` ×2<br>물체·상자 `nest_crate` ×2 |

@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 등 꺼진 골목 | 49,61 | `trick` | 중립 | 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`) | [lm_trick](../04_Dialogue_Database/lm_trick.md) | `data/maps/lent_market.json:280` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 등 꺼진 골목 | 49,61 | `trick` | 중립 | 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`) | [lm_trick](../04_Dialogue_Database/lm_trick.md) | `data/maps/lent_market.json:289` |
 
 겉모습: 인형 설정 `{"accent": "#a84038", "hair": "#1e1a1a", "hair_style": "hair_swept", "outfit_parts": ["glove_left"], "skin": "#c8a080", "tunic": "#3a4a3a"}` · 그림 `res://assets/actors/monsters/raider_archer.webp`
 

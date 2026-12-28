@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [우편꾼 델](../03_NPC_Database/lent_market__gd_dell.md)에게 말 걸기(칸 38,35) | `gd_out_dell` | `data/maps/lent_market.json:604` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [우편꾼 델](../03_NPC_Database/lent_market__gd_dell.md)에게 말 걸기(칸 38,35) | `gd_out_dell` | `data/maps/lent_market.json:613` |
 
 ## 시작 노드
 

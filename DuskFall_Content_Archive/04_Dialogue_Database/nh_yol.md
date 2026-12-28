@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [욜 하른](../03_NPC_Database/yol_harn.md)에게 말 걸기(칸 46,67) | `nh_yol_free` 그리고 꺼짐(`dead_yol_harn`) | `data/maps/noonhold.json:31` |
-| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [욜 하른](../03_NPC_Database/yol_harn.md)에게 말 걸기(칸 182,9) | 꺼짐(`nh_yol_free`) 그리고 꺼짐(`nh_yol_burned`) 그리고 꺼짐(`dead_yol_harn`) | `data/maps/noonhold.json:34` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [욜 하른](../03_NPC_Database/yol_harn.md)에게 말 걸기(칸 46,67) | `nh_yol_free` 그리고 꺼짐(`dead_yol_harn`) | `data/maps/noonhold.json:40` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [욜 하른](../03_NPC_Database/yol_harn.md)에게 말 걸기(칸 182,9) | 꺼짐(`nh_yol_free`) 그리고 꺼짐(`nh_yol_burned`) 그리고 꺼짐(`dead_yol_harn`) | `data/maps/noonhold.json:43` |
 
 ## 시작 노드
 

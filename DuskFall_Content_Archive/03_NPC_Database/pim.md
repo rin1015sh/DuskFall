@@ -24,10 +24,10 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [종골](../02_World_and_Maps/drowned_bells.md) | 말뚝마을 | 24,25 | `pim` | 중립 | 꺼짐(`db_hagen_done`) 그리고 꺼짐(`dead_pim`) | [db_pim](../04_Dialogue_Database/db_pim.md) | `data/maps/drowned_bells.json:67` |
-| [종골](../02_World_and_Maps/drowned_bells.md) | 종 구덩이 > 종 구덩이 | 133,16 | `pim_pit` | 중립 | `db_hagen_done` 그리고 꺼짐(`db_bell_right`) 그리고 꺼짐(`db_bell_broken`) 그리고 꺼짐(`db_bell_sold`) 그리고 꺼짐(`dead_pim`) | [db_pim_bell](../04_Dialogue_Database/db_pim_bell.md) | `data/maps/drowned_bells.json:80` |
-| [종골](../02_World_and_Maps/drowned_bells.md) | 말뚝마을 | 27,23 | `pim_after` | 중립 | (`db_bell_right` 또는 `db_bell_broken`) 그리고 꺼짐(`dead_pim`) | [db_pim_after](../04_Dialogue_Database/db_pim_after.md) | `data/maps/drowned_bells.json:93` |
-| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 40,32 | `pim_runner` | 중립 | `db_pim_leaves` 그리고 꺼짐(`dead_pim`) | [lm_pim](../04_Dialogue_Database/lm_pim.md) | `data/maps/lent_market.json:341` |
+| [종골](../02_World_and_Maps/drowned_bells.md) | 말뚝마을 | 24,25 | `pim` | 중립 | 꺼짐(`db_hagen_done`) 그리고 꺼짐(`dead_pim`) | [db_pim](../04_Dialogue_Database/db_pim.md) | `data/maps/drowned_bells.json:76` |
+| [종골](../02_World_and_Maps/drowned_bells.md) | 종 구덩이 > 종 구덩이 | 133,16 | `pim_pit` | 중립 | `db_hagen_done` 그리고 꺼짐(`db_bell_right`) 그리고 꺼짐(`db_bell_broken`) 그리고 꺼짐(`db_bell_sold`) 그리고 꺼짐(`dead_pim`) | [db_pim_bell](../04_Dialogue_Database/db_pim_bell.md) | `data/maps/drowned_bells.json:89` |
+| [종골](../02_World_and_Maps/drowned_bells.md) | 말뚝마을 | 27,23 | `pim_after` | 중립 | (`db_bell_right` 또는 `db_bell_broken`) 그리고 꺼짐(`dead_pim`) | [db_pim_after](../04_Dialogue_Database/db_pim_after.md) | `data/maps/drowned_bells.json:102` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 40,32 | `pim_runner` | 중립 | `db_pim_leaves` 그리고 꺼짐(`dead_pim`) | [lm_pim](../04_Dialogue_Database/lm_pim.md) | `data/maps/lent_market.json:350` |
 
 겉모습: 인형 설정 `{"accent": "#c8a03a", "hair": "#6a3a1e", "hair_style": "hair_messy", "outfit_parts": ["scarf"], "skin": "#d0a888", "tunic": "#4a7a72"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

@@ -103,10 +103,10 @@ flowchart TD
 
 조건: 깃발 `qb_right`
 
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `supper_bell_d` (장치 작동(순서 2.0/4.0번째)) → [`qb_right`](../10_World_State_and_Flags/flags_opqr.md#qb_right) · `data/maps/drowned_bells.json:187`
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `supper_bell_c` (장치 작동(순서 4.0/4.0번째)) → [`qb_right`](../10_World_State_and_Flags/flags_opqr.md#qb_right) · `data/maps/drowned_bells.json:203`
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `supper_bell_b` (장치 작동(순서 1.0/4.0번째)) → [`qb_right`](../10_World_State_and_Flags/flags_opqr.md#qb_right) · `data/maps/drowned_bells.json:219`
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `supper_bell_a` (장치 작동(순서 3.0/4.0번째)) → [`qb_right`](../10_World_State_and_Flags/flags_opqr.md#qb_right) · `data/maps/drowned_bells.json:235`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `supper_bell_d` (장치 작동(순서 2.0/4.0번째)) → [`qb_right`](../10_World_State_and_Flags/flags_opqr.md#qb_right) · `data/maps/drowned_bells.json:198`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `supper_bell_c` (장치 작동(순서 4.0/4.0번째)) → [`qb_right`](../10_World_State_and_Flags/flags_opqr.md#qb_right) · `data/maps/drowned_bells.json:214`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `supper_bell_b` (장치 작동(순서 1.0/4.0번째)) → [`qb_right`](../10_World_State_and_Flags/flags_opqr.md#qb_right) · `data/maps/drowned_bells.json:230`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `supper_bell_a` (장치 작동(순서 3.0/4.0번째)) → [`qb_right`](../10_World_State_and_Flags/flags_opqr.md#qb_right) · `data/maps/drowned_bells.json:246`
 
 ### done — 완료
 
@@ -127,7 +127,7 @@ flowchart TD
 
 조건: 깃발 `dead_gren`
 
-- [종골](../02_World_and_Maps/drowned_bells.md)의 [종지기 그렌](../03_NPC_Database/gren.md)(`gren`) (`gren` 죽음) → [`dead_gren`](../10_World_State_and_Flags/flags_def.md#dead_gren) · `data/maps/drowned_bells.json:21`
+- [종골](../02_World_and_Maps/drowned_bells.md)의 [종지기 그렌](../03_NPC_Database/gren.md)(`gren`) (`gren` 죽음) → [`dead_gren`](../10_World_State_and_Flags/flags_def.md#dead_gren) · `data/maps/drowned_bells.json:30`
 
 ## 결과가 바꾸는 것
 

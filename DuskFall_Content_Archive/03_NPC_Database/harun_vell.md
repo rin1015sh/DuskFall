@@ -25,7 +25,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 정오의 방 > 정오의 방 | 174,35 | `abbot_harun` | 중립 | 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`) | [nh_harun](../04_Dialogue_Database/nh_harun.md) | `data/maps/noonhold.json:46` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 정오의 방 > 정오의 방 | 174,35 | `abbot_harun` | 중립 | 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`) | [nh_harun](../04_Dialogue_Database/nh_harun.md) | `data/maps/noonhold.json:55` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/dried_pilgrim.webp`
 

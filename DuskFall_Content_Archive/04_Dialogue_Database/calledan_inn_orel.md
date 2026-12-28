@@ -224,4 +224,4 @@ flowchart TD
 | [`orel_watching`](../10_World_State_and_Flags/flags_opqr.md#orel_watching) | ⚠ 쓰는 곳 없음 |
 | [`orel_faced`](../10_World_State_and_Flags/flags_opqr.md#orel_faced) | 이 대화 안에서만 쓰임 |
 | [`orel_turned`](../10_World_State_and_Flags/flags_opqr.md#orel_turned) | 에필로그 `byroads/orel_beds` — 에필로그 장면 |
-| [`orel_sent_away`](../10_World_State_and_Flags/flags_opqr.md#orel_sent_away) | ⚠ 쓰는 곳 없음 |
+| [`orel_sent_away`](../10_World_State_and_Flags/flags_opqr.md#orel_sent_away) | 동료끼리의 말 `banter_orel_ash` — 동료끼리의 말 |

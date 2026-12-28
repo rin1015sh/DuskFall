@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [이세른 몰라스](../03_NPC_Database/isern.md)에게 말 걸기(칸 75,90) | 꺼짐(`isern_recruited`) 그리고 꺼짐(`isern_at_wagon`) | `data/maps/ashbrook_vale.json:699` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [이세른 몰라스](../03_NPC_Database/isern.md)에게 말 걸기(칸 75,90) | 꺼짐(`isern_recruited`) 그리고 꺼짐(`isern_at_wagon`) | `data/maps/ashbrook_vale.json:713` |
 
 ## 시작 노드
 

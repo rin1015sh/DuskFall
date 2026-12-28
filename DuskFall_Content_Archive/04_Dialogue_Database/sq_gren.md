@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [종골](../02_World_and_Maps/drowned_bells.md)의 [종지기 그렌](../03_NPC_Database/gren.md)에게 말 걸기(칸 36,19) | 조건 없음(항상) | `data/maps/drowned_bells.json:21` |
+| [종골](../02_World_and_Maps/drowned_bells.md)의 [종지기 그렌](../03_NPC_Database/gren.md)에게 말 걸기(칸 36,19) | 조건 없음(항상) | `data/maps/drowned_bells.json:30` |
 
 ## 시작 노드
 

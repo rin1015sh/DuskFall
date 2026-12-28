@@ -26,7 +26,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 불탄 농가 | 22,112 | `farm_settler_a` | 중립 | `goblins_resettled` | [st_settler_a](../04_Dialogue_Database/st_settler_a.md) | `data/maps/ashbrook_vale.json:723` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 불탄 농가 | 22,112 | `farm_settler_a` | 중립 | `goblins_resettled` | [st_settler_a](../04_Dialogue_Database/st_settler_a.md) | `data/maps/ashbrook_vale.json:737` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/goblin_swordsman.webp`
 
@@ -38,11 +38,13 @@
 
 - 언제: 잿개울 골짜기의 고블린 전사에게 말 걸기(칸 22,112) — `goblins_resettled`
 - 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
+- 말머리: `farm_cellar_known` 그리고 꺼짐(`settler_a_cellar`)이면 → `cellar`
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/st_settler_a.md#node-greet) | 시작 | 「이거 순무. 이거 풀. 이거 순무. 이거… 농부, 이거 뭐야?」 고블린이 뿌리째 뽑은 것을 당신 코앞에 내밉니다. | `q0` |
 | [q0](../04_Dialogue_Database/st_settler_a.md#node-q0) | `greet` 1번 | 고블린이 얼른 도로 심고 흙을 다독입니다. 「미안. 더 자.」 | — |
+| [cellar](../04_Dialogue_Database/st_settler_a.md#node-cellar) | 시작 | 「너 지하실 봤지? 냄새 난다, 너한테서. 버섯은 우리가 안 심었다. 혼자 왔다. 그래서 이름 지어 줬다. 농부 둘.」 | — |
 
 ## 길에서 나누는 말
 

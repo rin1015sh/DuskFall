@@ -217,7 +217,7 @@ flowchart TD
 
 조건: 깃발 `dead_felik`
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [맨발의 농부](../03_NPC_Database/felik.md)(`felik`) (조건 꺼짐(`bt_done`); `felik` 죽음) → [`dead_felik`](../10_World_State_and_Flags/flags_def.md#dead_felik) · `data/maps/ashbrook_vale.json:572`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [맨발의 농부](../03_NPC_Database/felik.md)(`felik`) (조건 꺼짐(`bt_done`); `felik` 죽음) → [`dead_felik`](../10_World_State_and_Flags/flags_def.md#dead_felik) · `data/maps/ashbrook_vale.json:586`
 
 ## 닫히는 조건
 

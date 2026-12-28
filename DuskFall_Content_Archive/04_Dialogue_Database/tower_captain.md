@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [두목 하르트 벤](../03_NPC_Database/tower_captain.md)에게 말 걸기(칸 82,21) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:731` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [두목 하르트 벤](../03_NPC_Database/tower_captain.md)에게 말 걸기(칸 82,21) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:745` |
 
 ## 시작 노드
 

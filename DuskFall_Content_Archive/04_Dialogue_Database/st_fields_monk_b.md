@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [저녁의 집 수사](../03_NPC_Database/amber_fields__house_monk_1.md)에게 말 걸기(칸 26,42) | `act1_refugees_given` | `data/maps/amber_fields.json:915` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [저녁의 집 수사](../03_NPC_Database/amber_fields__house_monk_1.md)에게 말 걸기(칸 26,42) | `act1_refugees_given` | `data/maps/amber_fields.json:939` |
 
 ## 시작 노드
 

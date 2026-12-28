@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [오데트](../03_NPC_Database/lent_market__odette.md)에게 말 걸기(칸 23,38) | 조건 없음(항상) | `data/maps/lent_market.json:200` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [오데트](../03_NPC_Database/lent_market__odette.md)에게 말 걸기(칸 23,38) | 조건 없음(항상) | `data/maps/lent_market.json:209` |
 
 ## 시작 노드
 

@@ -100,4 +100,15 @@
 
 ## 찾을 수 있는 아이템
 
-없다.
+| 아이템 | 어디서 |
+|---|---|
+| [거미줄 타래](../07_Item_and_Equipment_Database/item_material.md#spider_silk) | 품·시체 — 리네 `rine` — 조건: `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
+| [경쇠뇌](../07_Item_and_Equipment_Database/basic_weapons_armor.md#light_crossbow) | 시체 — 산적 두목 `camp_keeper` |
+| [곤봉](../07_Item_and_Equipment_Database/basic_weapons_armor.md#club) | 품·시체 — 리네 `rine` — 조건: `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
+| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 시체 — 산적 두목 `camp_keeper` ×16<br>품·시체 — 리네 `rine` ×11 — 조건: `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
+| [깨끗한 붕대](../07_Item_and_Equipment_Database/item_misc.md#bandage) | 시체 — 산적 두목 `camp_keeper` |
+| [낡은 허리띠](../07_Item_and_Equipment_Database/item_misc.md#leather_belt) | 품·시체 — 리네 `rine` — 조건: `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
+| [손수 구운 쿠키](../07_Item_and_Equipment_Database/item_food.md#homemade_cookies) | 시체 — 산적 두목 `camp_keeper` |
+| [시미터](../07_Item_and_Equipment_Database/basic_weapons_armor.md#scimitar) | 시체 — 산적 두목 `camp_keeper` |
+| [찢어진 현상 전단](../07_Item_and_Equipment_Database/item_material.md#torn_bounty) | 시체 — 산적 두목 `camp_keeper` |
+| [커피](../07_Item_and_Equipment_Database/item_food.md#coffee) | 시체 — 산적 두목 `camp_keeper` |

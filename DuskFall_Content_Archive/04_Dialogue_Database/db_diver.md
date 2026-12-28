@@ -16,10 +16,10 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼](../03_NPC_Database/drowned_bells__diver_0.md)에게 말 걸기(칸 38,71) | 조건 없음(항상) | `data/maps/drowned_bells.json:143` |
-| [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼](../03_NPC_Database/drowned_bells__diver_0.md)에게 말 걸기(칸 49,69) | 조건 없음(항상) | `data/maps/drowned_bells.json:144` |
-| [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼](../03_NPC_Database/drowned_bells__diver_0.md)에게 말 걸기(칸 34,70) | 조건 없음(항상) | `data/maps/drowned_bells.json:145` |
-| [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼](../03_NPC_Database/drowned_bells__diver_0.md)에게 말 걸기(칸 51,71) | 조건 없음(항상) | `data/maps/drowned_bells.json:146` |
+| [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼](../03_NPC_Database/drowned_bells__diver_0.md)에게 말 걸기(칸 38,71) | 조건 없음(항상) | `data/maps/drowned_bells.json:152` |
+| [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼](../03_NPC_Database/drowned_bells__diver_0.md)에게 말 걸기(칸 49,69) | 조건 없음(항상) | `data/maps/drowned_bells.json:153` |
+| [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼](../03_NPC_Database/drowned_bells__diver_0.md)에게 말 걸기(칸 34,70) | 조건 없음(항상) | `data/maps/drowned_bells.json:154` |
+| [종골](../02_World_and_Maps/drowned_bells.md)의 [인양꾼](../03_NPC_Database/drowned_bells__diver_0.md)에게 말 걸기(칸 51,71) | 조건 없음(항상) | `data/maps/drowned_bells.json:155` |
 
 ## 시작 노드
 

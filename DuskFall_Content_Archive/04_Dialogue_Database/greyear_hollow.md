@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [이야기꾼 니브](../03_NPC_Database/hollow_boss.md)에게 말 걸기(칸 30,41) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:728` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [이야기꾼 니브](../03_NPC_Database/hollow_boss.md)에게 말 걸기(칸 30,41) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:742` |
 
 ## 시작 노드
 

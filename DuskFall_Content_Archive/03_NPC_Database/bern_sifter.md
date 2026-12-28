@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | (이름 없는 구역 `sift_yard`) | 67,59 | `bern` | 중립 | 꺼짐(`dead_bern_sifter`) | [lm_bern](../04_Dialogue_Database/lm_bern.md) | `data/maps/lent_market.json:316` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | (이름 없는 구역 `sift_yard`) | 67,59 | `bern` | 중립 | 꺼짐(`dead_bern_sifter`) | [lm_bern](../04_Dialogue_Database/lm_bern.md) | `data/maps/lent_market.json:325` |
 
 겉모습: 인형 설정 `{"accent": "#d8d0c0", "hair": "#8a8074", "outfit_parts": ["glove_left"], "skin": "#c09070", "tunic": "#5a5044"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 북문 앞마당 | 14,23 | `cat_soot` | 중립 | 꺼짐(`ct_cruel`) | [sq_cat_soot](../04_Dialogue_Database/sq_cat_soot.md) | `data/maps/lent_market.json:106` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 북문 앞마당 | 14,23 | `cat_soot` | 중립 | 꺼짐(`ct_cruel`) | [sq_cat_soot](../04_Dialogue_Database/sq_cat_soot.md) | `data/maps/lent_market.json:115` |
 
 겉모습: 인형 설정 `{"hair": "#16181e", "skin": "#20222a", "skin2": "#2c2e36"}` · 그림 `res://assets/actors/monsters/canyon_bat.webp`
 

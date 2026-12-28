@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | — | 9,50 | `magpie_mother` | 중립 | 항상 | [sq_magpie](../04_Dialogue_Database/sq_magpie.md) | `data/maps/ashbrook_vale.json:550` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | — | 9,50 | `magpie_mother` | 중립 | 항상 | [sq_magpie](../04_Dialogue_Database/sq_magpie.md) | `data/maps/ashbrook_vale.json:564` |
 
 겉모습: 인형 설정 `{"hair": "#2a4a6a", "skin": "#20242c", "skin2": "#e8e8e4"}` · 그림 `res://assets/actors/monsters/canyon_bat.webp`
 

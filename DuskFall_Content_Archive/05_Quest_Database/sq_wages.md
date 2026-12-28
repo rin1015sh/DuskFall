@@ -120,7 +120,7 @@ flowchart TD
 
 조건: 깃발 `dead_duncan`
 
-- [하루장터](../02_World_and_Maps/lent_market.md)의 [느린 일꾼](../03_NPC_Database/duncan.md)(`duncan`) (`duncan` 죽음) → [`dead_duncan`](../10_World_State_and_Flags/flags_def.md#dead_duncan) · `data/maps/lent_market.json:189`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 [느린 일꾼](../03_NPC_Database/duncan.md)(`duncan`) (`duncan` 죽음) → [`dead_duncan`](../10_World_State_and_Flags/flags_def.md#dead_duncan) · `data/maps/lent_market.json:198`
 
 ## 닫히는 조건
 

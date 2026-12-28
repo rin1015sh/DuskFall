@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [이렌 콜](../03_NPC_Database/iren.md)에게 말 걸기(칸 100,49) | 꺼짐(`iren_recruited`) 그리고 꺼짐(`iren_withdrew`) | `data/maps/house_of_evening.json:126` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [이렌 콜](../03_NPC_Database/iren.md)에게 말 걸기(칸 100,49) | 꺼짐(`iren_recruited`) 그리고 꺼짐(`iren_withdrew`) | `data/maps/house_of_evening.json:132` |
 | 구역 진입: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 구역 「shelter_stairs」(`shelter_stairs`) · 필요한 인물 `iren_guard` · 우선순위 2 | 조건 없음(항상) | `data/dialogues/iren_shelter_guard.json:7` |
 
 ## 시작 노드

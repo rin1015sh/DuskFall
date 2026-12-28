@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [할다](../03_NPC_Database/halda.md)에게 말 걸기(칸 32,108) | `act1_refugees_saved` 그리고 꺼짐(`bell_5`) | `data/maps/amber_fields.json:814` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [할다](../03_NPC_Database/halda.md)에게 말 걸기(칸 32,108) | `act1_refugees_saved` 그리고 꺼짐(`bell_5`) | `data/maps/amber_fields.json:838` |
 
 ## 시작 노드
 

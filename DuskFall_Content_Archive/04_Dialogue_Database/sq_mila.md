@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [그릇 장수 밀라](../03_NPC_Database/mila.md)에게 말 걸기(칸 42,44) | 조건 없음(항상) | `data/maps/lent_market.json:24` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [그릇 장수 밀라](../03_NPC_Database/mila.md)에게 말 걸기(칸 42,44) | 조건 없음(항상) | `data/maps/lent_market.json:33` |
 
 ## 시작 노드
 

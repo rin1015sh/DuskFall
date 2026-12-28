@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [별배 무덤](../02_World_and_Maps/starwreck.md)의 [별심장 파수](../03_NPC_Database/heart_warden.md)에게 말 걸기(칸 41,18) | 조건 없음(항상) | `data/maps/starwreck.json:133` |
+| [별배 무덤](../02_World_and_Maps/starwreck.md)의 [별심장 파수](../03_NPC_Database/heart_warden.md)에게 말 걸기(칸 41,18) | 조건 없음(항상) | `data/maps/starwreck.json:142` |
 | 구역 진입: [별배 무덤](../02_World_and_Maps/starwreck.md) 구역 「별심장 방」(`heart_hold`) · 필요한 인물 `heart_warden` | 꺼짐(`sw_warden_stood`) 그리고 꺼짐(`sw_warden_down`) | `data/dialogues/sw_warden.json:9` |
 
 ## 시작 노드

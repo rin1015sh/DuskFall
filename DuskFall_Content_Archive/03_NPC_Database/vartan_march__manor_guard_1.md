@@ -25,7 +25,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | — | 71,48 | `manor_guard_1` | 중립 | 항상 | [st_manor_guard_1](../04_Dialogue_Database/st_manor_guard_1.md) | `data/maps/vartan_march.json:180` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | — | 71,48 | `manor_guard_1` | 중립 | 항상 | [st_manor_guard_1](../04_Dialogue_Database/st_manor_guard_1.md) | `data/maps/vartan_march.json:206` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/steel_hill_guard.webp`
 

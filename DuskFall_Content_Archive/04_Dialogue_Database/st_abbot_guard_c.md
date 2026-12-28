@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장의 호위 수사](../03_NPC_Database/noonhold__abbot_guard_2.md)에게 말 걸기(칸 168,37) | 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`) | `data/maps/noonhold.json:49` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장의 호위 수사](../03_NPC_Database/noonhold__abbot_guard_2.md)에게 말 걸기(칸 168,37) | 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`) | `data/maps/noonhold.json:58` |
 
 ## 시작 노드
 

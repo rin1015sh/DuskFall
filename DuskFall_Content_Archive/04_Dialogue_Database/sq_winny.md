@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [길 잃은 아이](../03_NPC_Database/ashbrook_vale__winny.md)에게 말 걸기(칸 66,88) | 꺼짐(`wn_walk`) 그리고 꺼짐(`wn_alone`) | `data/maps/ashbrook_vale.json:668` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [길 잃은 아이](../03_NPC_Database/ashbrook_vale__winny.md)에게 말 걸기(칸 66,88) | 꺼짐(`wn_walk`) 그리고 꺼짐(`wn_alone`) | `data/maps/ashbrook_vale.json:682` |
 
 ## 시작 노드
 

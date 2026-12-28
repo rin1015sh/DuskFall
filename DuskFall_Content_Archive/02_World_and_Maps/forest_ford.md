@@ -26,9 +26,27 @@
 
 ## 안의 장소
 
+### 게 구멍이 난 둑
+
+`fr_bank` · 구역 · `data/maps/forest_ford.json:37`
+
+- 적: 피모기 ×2; 큰게 ×2
+- 살펴볼 것: 집게에 잘린 낚싯대(생존 DC 10)
+- 물체·장치: 상자·담긴 물건 1개(`fr_bank_crate`)
+- 사건: 조우 `fr_bank`
+
+### 쥐가 파먹은 나무둥치
+
+`fr_rats` · 구역 · `data/maps/forest_ford.json:38`
+
+- 적: 불딱정벌레 ×1; 큰쥐 ×3
+- 살펴볼 것: 갉아 먹힌 배낭(생존 DC 10)
+- 물체·장치: 상자·담긴 물건 1개(`fr_rats_crate`)
+- 사건: 조우 `fr_rats`
+
 ### 여울 언덕
 
-`hill` · 구역 · `data/maps/forest_ford.json:30`
+`hill` · 구역 · `data/maps/forest_ford.json:39`
 
 - 적: 고블린 전사 ×2; 고블린 졸개 ×2
 
@@ -40,18 +58,41 @@
 
 | 자리 | 적 | 수 | 등장 조건 | 특징 | 원본 |
 |---|---|---|---|---|---|
-| 여울 언덕 | 고블린 전사 (`goblin_warrior`) | 2 | 항상 | — | `39` |
-| 여울 언덕 | 고블린 졸개 (`goblin_minion`) | 2 | 항상 | — | `40` |
+| 게 구멍이 난 둑 | 피모기 (`stirge`) | 2 | 항상 | — | `50` |
+| 게 구멍이 난 둑 | 큰게 (`giant_crab`) | 2 | 항상 | — | `52` |
+| 쥐가 파먹은 나무둥치 | 불딱정벌레 (`giant_fire_beetle`) | 1 | 항상 | — | `54` |
+| 쥐가 파먹은 나무둥치 | 큰쥐 (`giant_rat`) | 3 | 항상 | — | `55` |
+| 여울 언덕 | 고블린 전사 (`goblin_warrior`) | 2 | 항상 | — | `62` |
+| 여울 언덕 | 고블린 졸개 (`goblin_minion`) | 2 | 항상 | — | `63` |
 
-전투 구역을 정리하면 경험치와 「구역 정리」 기록이 남는 곳: 여울 언덕(`hill`)
+### 조우 덧붙임(증원·정예·전리품)
+
+**fr_rats** 구역 「쥐가 파먹은 나무둥치」 `data/content/regions/wild_more_encounters.json:5`
+
+
+**fr_bank** 구역 「게 구멍이 난 둑」 `data/content/regions/wild_more_encounters.json:11`
+
+
+전투 구역을 정리하면 경험치와 「구역 정리」 기록이 남는 곳: 게 구멍이 난 둑(`fr_bank`), 쥐가 파먹은 나무둥치(`fr_rats`), 여울 언덕(`hill`)
 
 ## 살펴보기
 
-없다.
+**집게에 잘린 낚싯대** `fr_bank_sign` — 생존 DC 10 · 칸 50,49 · 게 구멍이 난 둑 · `data/maps/forest_ford.json:2`
+
+- 성공: 낚싯대가 가위로 자른 듯 끊겼습니다. 옆에 벗어 둔 장화가 가지런합니다. 맨발로 뛴 발자국은 숲까지 이어집니다.
+- 실패: 부러진 낚싯대입니다.
+
+**갉아 먹힌 배낭** `fr_rats_sign` — 생존 DC 10 · 칸 33,42 · 쥐가 파먹은 나무둥치 · `data/maps/forest_ford.json:3`
+
+- 성공: 끈부터 갉았습니다. 소금 친 가죽이 맛있었던 모양입니다. 불딱정벌레 껍질도 잇자국투성이입니다.
+- 실패: 낡은 배낭입니다. 쥐똥이 가득합니다.
 
 ## 물체·장치·상자
 
-없다.
+| id | 종류 | 자리 | 칸 | 내용 | 원본 |
+|---|---|---|---|---|---|
+| `fr_bank_crate` | 상자·담긴 물건 | 게 구멍이 난 둑 | 58,49 | 안에 든 것: [게 집게발](../07_Item_and_Equipment_Database/item_food.md#crab_claws) ×2, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×11, [투창](../07_Item_and_Equipment_Database/basic_weapons_armor.md#javelin) ×2<br>내구 8 · AC 15 | `5` |
+| `fr_rats_crate` | 상자·담긴 물건 | 쥐가 파먹은 나무둥치 | 42,42 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×9, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>내구 8 · AC 15 | `6` |
 
 ## 숨은 것과 함정
 
@@ -74,8 +115,9 @@
 
 | 아이템 | 어디서 |
 |---|---|
+| [게 집게발](../07_Item_and_Equipment_Database/item_food.md#crab_claws) | 물체·상자 `fr_bank_crate` ×2 |
 | [고블린 노리개](../07_Item_and_Equipment_Database/item_material.md#goblin_trinket) | 시체 — 고블린 전사 `plateau_goblin_a` |
-| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 시체 — 고블린 전사 2명(총 ×11)<br>시체 — 고블린 졸개 `plateau_goblin_c` ×3 |
+| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `fr_bank_crate` ×11<br>물체·상자 `fr_rats_crate` ×9<br>시체 — 고블린 전사 2명(총 ×11)<br>시체 — 고블린 졸개 `plateau_goblin_c` ×3 |
 | [단검](../07_Item_and_Equipment_Database/basic_weapons_armor.md#dagger) | 시체 — 고블린 졸개 2명(총 ×2) |
 | [단궁](../07_Item_and_Equipment_Database/basic_weapons_armor.md#shortbow) | 시체 — 고블린 전사 2명(총 ×2) |
 | [부러진 칼날](../07_Item_and_Equipment_Database/item_misc.md#broken_blade) | 시체 — 고블린 졸개 `plateau_goblin_b` |
@@ -83,6 +125,8 @@
 | [시미터](../07_Item_and_Equipment_Database/basic_weapons_armor.md#scimitar) | 시체 — 고블린 전사 2명(총 ×2) |
 | [짐승 송곳니](../07_Item_and_Equipment_Database/item_material.md#beast_fang) | 시체 — 고블린 전사 `plateau_goblin_a` |
 | [채소 수프](../07_Item_and_Equipment_Database/item_food.md#vegetable_soup) | 시체 — 고블린 전사 `slope_goblin` |
+| [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) | 물체·상자 `fr_rats_crate` |
+| [투창](../07_Item_and_Equipment_Database/basic_weapons_armor.md#javelin) | 물체·상자 `fr_bank_crate` ×2 |
 | [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) | 시체 — 고블린 졸개 `plateau_goblin_c` |
 
 ## 지나가며 들리는 말

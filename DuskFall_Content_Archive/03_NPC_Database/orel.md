@@ -28,9 +28,9 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 출장 수도원 | 20,46 | `orel` | 중립 | `act1_refugees_given` 그리고 꺼짐(`dead_orel`) | [orel_house_shop](../04_Dialogue_Database/orel_house_shop.md) | `data/maps/amber_fields.json:893` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 출장 수도원 | 20,46 | `orel` | 중립 | `act1_refugees_given` 그리고 꺼짐(`dead_orel`) | [orel_house_shop](../04_Dialogue_Database/orel_house_shop.md) | `data/maps/amber_fields.json:917` |
 | [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `inn_common`) > 여관 '느린 해' | 13,112 | `inn_orel` | 중립 | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`dead_orel`) | [calledan_inn_orel](../04_Dialogue_Database/calledan_inn_orel.md) | `data/maps/calledan.json:11` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 저녁의 집 출장소 | 24,70 | `orel` | 중립 | 항상 | [house_outpost](../04_Dialogue_Database/house_outpost.md) | `data/maps/vartan_march.json:159` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 저녁의 집 출장소 | 24,70 | `orel` | 중립 | 항상 | [house_outpost](../04_Dialogue_Database/house_outpost.md) | `data/maps/vartan_march.json:185` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/coffin_bearer.webp`
 

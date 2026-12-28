@@ -20,8 +20,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | (이름 없는 구역 `tithe_gate`) | 120,93 | `bound_refugee_5` | 중립 | 꺼짐(`act1_refugees_given`) | [st_bound_f](../04_Dialogue_Database/st_bound_f.md) | `data/maps/vartan_march.json:362` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | (이름 없는 구역 `tithe_gate`) | 121,95 | `bound_refugee_6` | 중립 | 꺼짐(`act1_refugees_given`) | [st_bound_f](../04_Dialogue_Database/st_bound_f.md) | `data/maps/vartan_march.json:373` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | (이름 없는 구역 `tithe_gate`) | 120,93 | `bound_refugee_5` | 중립 | 꺼짐(`act1_refugees_given`) | [st_bound_f](../04_Dialogue_Database/st_bound_f.md) | `data/maps/vartan_march.json:388` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | (이름 없는 구역 `tithe_gate`) | 121,95 | `bound_refugee_6` | 중립 | 꺼짐(`act1_refugees_given`) | [st_bound_f](../04_Dialogue_Database/st_bound_f.md) | `data/maps/vartan_march.json:399` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

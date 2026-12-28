@@ -21,7 +21,7 @@
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
 | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 말뚝 진영 | 15,13 | `cw_captain` | 중립 | 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_cw_captain`) | [cw_captain](../04_Dialogue_Database/cw_captain.md) | `data/maps/charcoal_wood.json:123` |
-| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) | 마흔한 켤레의 천막 | 20,44 | `karak_ford` | 중립 | (`cw_deal` 또는 `cw_drove`) 그리고 꺼짐(`dead_cw_captain`) | [ff_karak](../04_Dialogue_Database/ff_karak.md) | `data/maps/frozen_ford.json:184` |
+| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) | 마흔한 켤레의 천막 | 20,44 | `karak_ford` | 중립 | (`cw_deal` 또는 `cw_drove`) 그리고 꺼짐(`dead_cw_captain`) | [ff_karak](../04_Dialogue_Database/ff_karak.md) | `data/maps/frozen_ford.json:190` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/hobgoblin.webp`
 

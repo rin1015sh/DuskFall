@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) | 흰 이빨 바위 | 9,7 | `iskil` | 중립 | 꺼짐(`dead_iskil`) | [ff_iskil](../04_Dialogue_Database/ff_iskil.md) | `data/maps/frozen_ford.json:102` |
+| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) | 흰 이빨 바위 | 9,7 | `iskil` | 중립 | 꺼짐(`dead_iskil`) | [ff_iskil](../04_Dialogue_Database/ff_iskil.md) | `data/maps/frozen_ford.json:108` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/frost_wolf.webp`
 

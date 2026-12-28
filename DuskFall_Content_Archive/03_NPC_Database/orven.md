@@ -25,7 +25,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | (이름 없는 구역 `debtor_inn`) > 빚꾼 여인숙 | 15,34 | `orven` | 중립 | 항상 | [lm_orven](../04_Dialogue_Database/lm_orven.md) | `data/maps/lent_market.json:268` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | (이름 없는 구역 `debtor_inn`) > 빚꾼 여인숙 | 15,34 | `orven` | 중립 | 항상 | [lm_orven](../04_Dialogue_Database/lm_orven.md) | `data/maps/lent_market.json:277` |
 
 겉모습: 인형 설정 `{"accent": "#c8a040", "hair": "#c8c0b0", "outfit_parts": ["tabard"], "skin": "#d0a888", "tunic": "#5a6a4a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

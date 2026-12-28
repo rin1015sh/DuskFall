@@ -2,7 +2,7 @@
 
 [호박 평원](../02_World_and_Maps/amber_fields.md)에서 켜지는 깃발 가운데 퀘스트나 에필로그가 읽는 것만 그렸다. 마름모는 대화, 노란 칸은 깃발, 초록은 퀘스트 완료·실패, 보라는 에필로그 장면, 점선은 조건이다. 화살표 글은 고르는 말이다.
 
-화살표 글은 그 결과로 가는 가장 짧은 길에서 마지막으로 고르는 말과 그 길의 마지막 판정이다. 다른 길은 대화 문서에 있다. 화살표 93개의 근거 줄은 [story_edges.json](story_edges.json)에 있다.
+화살표 글은 그 결과로 가는 가장 짧은 길에서 마지막으로 고르는 말과 그 길의 마지막 판정이다. 다른 길은 대화 문서에 있다. 화살표 95개의 근거 줄은 [story_edges.json](story_edges.json)에 있다.
 
 ```mermaid
 flowchart LR
@@ -80,14 +80,16 @@ flowchart LR
   n65["호박 평원 살펴보기 북쪽의 불빛  far_fall <br/>살펴보기 성공"]:::dlg
   n66(["sw_fall_seen"]):::flag
   n67(["스무 해째 추락<br/>시작"]):::quest
-  n68(["ashcloak_truce<br/>언덕길에서"]):::flag
-  n69(["ashcloak_fled<br/>언덕길에서"]):::flag
-  n70(["ashcloak_slain<br/>언덕길에서"]):::flag
-  n71(["seventh_anchor_cut<br/>일곱째 관문에서"]):::flag
-  n72(["knows_marok_order<br/>바르탄 영지에서"]):::flag
-  n73(["read_book_of_names<br/>왕도 칼레단에서"]):::flag
-  n74(["act1_odric_blackmailed<br/>바르탄 영지에서"]):::flag
-  n75(["wl_out<br/>바르탄 영지에서"]):::flag
+  n68(["mio_mother_keeps_bell"]):::flag
+  n69(["에필로그<br/>byroads/mio_bell"]):::epi
+  n70(["ashcloak_truce<br/>언덕길에서"]):::flag
+  n71(["ashcloak_fled<br/>언덕길에서"]):::flag
+  n72(["ashcloak_slain<br/>언덕길에서"]):::flag
+  n73(["seventh_anchor_cut<br/>일곱째 관문에서"]):::flag
+  n74(["knows_marok_order<br/>바르탄 영지에서"]):::flag
+  n75(["read_book_of_names<br/>왕도 칼레단에서"]):::flag
+  n76(["act1_odric_blackmailed<br/>바르탄 영지에서"]):::flag
+  n77(["wl_out<br/>바르탄 영지에서"]):::flag
   n0 -->|"미오가 하면 되겠네요. 끝까지 손을 …"| n1
   n1 --> n2
   n3 -->|"사실대로 말해, 오르소."| n4
@@ -173,14 +175,16 @@ flowchart LR
   n63 --> n64
   n65 --> n66
   n66 --> n67
-  n68 -.->|"조건"| n9
-  n69 -.->|"조건"| n9
+  n0 -->|"아이한테는 너무 무거운 일이에요. 어…"| n68
+  n68 --> n69
   n70 -.->|"조건"| n9
   n71 -.->|"조건"| n9
   n72 -.->|"조건"| n9
-  n73 -.->|"조건"| n33
-  n74 -.->|"조건"| n35
-  n75 -.->|"조건"| n45
+  n73 -.->|"조건"| n9
+  n74 -.->|"조건"| n9
+  n75 -.->|"조건"| n33
+  n76 -.->|"조건"| n35
+  n77 -.->|"조건"| n45
 ```
 
 ## 이 그림의 대화

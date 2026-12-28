@@ -2,10 +2,9 @@
 from ctx import *
 import verify_archive
 
-PLAN = [('숯굽는 숲', '새 공간. 기획서 7-2', 'docs/ROADMAP.md:55'), ('이름의 서고', '새 공간. 기획서 7-2', 'docs/ROADMAP.md:55'), ('등불 없는 길', '새 공간. 기획서 7-2', 'docs/ROADMAP.md:55'), ('얼어붙은 여울', '새 공간. 기획서 7-2', 'docs/ROADMAP.md:55'),
-        ('숨은 공간과 작은 이야기', '기획서 7-1, 7-3', 'docs/ROADMAP.md:55'), ('안 나오는 몬스터 더 섞기', '시체 5종과 짐승 3종만 넣었다고 적혀 있다', 'docs/ROADMAP.md:55'), ('동료마다 다른 관계 대사', '관계의 동료별 짧은 대사', 'docs/ROADMAP.md:55'),
-        ('하인 대화 `manor_servant`와 캠프 밤 습격 `camp_night`', '바르탄 영지. 문서에 아직이라고 적혀 있고 대화 파일도 없다', 'docs/story/engine_needs.md:89'), ('배경 음악', '자산과 라이선스를 고르기를 기다림. 자리와 이름은 `data/rules/audio.json`', 'docs/ROADMAP.md:54'), ('장면 일러스트 16장', '글과 그림 지시는 `data/content/plates.json`에 있고 그림만 없다', 'docs/ROADMAP.md:54'),
-        ('새 지역 환경음', '여섯 지역', 'docs/ROADMAP.md:57')]
+PLAN = [('등불 없는 길', '새 공간. 기획서 7-2', 'docs/plan/CONTENT_IMMERSION.md'), ('숨은 공간과 작은 이야기', '기획서 7-1, 7-3 가운데 남은 것', 'docs/ROADMAP.md'),
+        ('배경 음악', '자산과 라이선스를 고르기를 기다림. 자리와 이름은 `data/rules/audio.json`', 'docs/ROADMAP.md'), ('장면 일러스트 16장', '글과 그림 지시는 `data/content/plates.json`에 있고 그림만 없다', 'docs/ROADMAP.md'),
+        ('지역 환경음', '소리 자산이 없다. 맵 `art.ambience`에 이름만 넣으면 난다', 'docs/tech/fx.md')]
 
 
 def write(c):
@@ -55,6 +54,7 @@ def write(c):
         '## 상태 표시', '', table(['표시', '뜻'], [[S_DONE, '데이터가 이어져 있고, 도달할 수 있고, 동작하는 코드가 있다'], [S_PART, '일부 갈래나 단계가 막혀 있다'], [S_NONE, '이름이나 기획만 있고 동작이 없다'], [S_UNUSED, '데이터는 있지만 본편에서 닿을 수 없다'], [S_CHECK, '정적 분석과 엔진 실행으로 결론을 낼 수 없었다']]),
         '구현 완료는 사람이 플레이해 재미와 화면까지 확인했다는 뜻이 아니다.', '', '## 근거의 세 단계', '', table(['표시', '뜻'], [['정적 분석', '데이터와 코드의 조건을 읽어 맞춰 본 것'], ['엔진 실행', '선택지 %s개를 게임의 대화 코드로 하나씩 실행한 것. 조건은 강제로 채웠다' % format(nopt, ',')], ['통주행', '게임 코드로 처음부터 결말까지 간 %d개 경로. 전투는 바로 이긴 것으로 넘겼다. 전체 노드 %s개 가운데 %d개를 지나갔다' % (len(c.sims), format(c.totals['nodes'], ','), simn)]]),
         '## 탐색기', '', '`explorer/index.html`을 두 번 누르면 열린다. 인터넷이 필요 없다. 파일로 열면 브라우저가 JSON을 직접 읽지 못하므로 같은 내용의 `explorer/data/*.js`를 읽는다. 원본 JSON을 그대로 읽게 하려면 이 폴더에서 `python3 -m http.server 8000`을 실행하고 `http://localhost:8000/explorer/`를 연다.', '',
+        '### 몬스터 외형', '', '몬스터 탭은 게임이 쓰는 모습을 앞·옆·뒤·공격 네 자세로 보여 준다. 그림은 `explorer/monsters.webp` 한 장이다. 몬스터를 더하거나 겉모습을 바꾸면 `_tools/b_monster_art.py` 머리글대로 다시 찍는다.', '',
         '### 웹판(링크로 여는 탐색기 + 맵 전체 보기)', '', '게임이나 이 저장소를 받지 않고 링크로 여는 판이 따로 있다. 맵 화면에는 작은 배치도 대신 실제 게임 화면을 이어 찍은 전체 지도가 나온다.', '', '1. `tools/map_atlas.gd`로 맵을 찍는다. 지붕을 덮은 바깥은 `<그림 폴더>/closed`(`--roofs=closed --only=main`), 걷은 모습과 지하·위층은 `<그림 폴더>/open`(`--roofs=open`)에 넣는다.', '2. `python3 -B _tools/build_web.py <그림 폴더> <내보낼 폴더>`를 실행하고, 나온 폴더를 그대로 올린다. 그림이 커서 저장소에는 넣지 않는다.', '',
         '흐름도는 Mermaid로 적었다. GitHub나 VS Code 미리보기에서 그림으로 보인다.', '',
         '## 게임이 바뀌면 다시 만들기', '', '1. `python3 -B _tools/build_all.py`를 실행한다. 데이터만 바뀌었을 때는 이것으로 대부분 갱신된다.', '2. 맵, 전리품, 규칙이 바뀌었으면 엔진 덤프를 먼저 다시 뽑는다. `_tools/dump_engine.gd`, `dump_loot.gd`, `dump_texts.gd`, `exec_dialogues.gd`, `run_cases.gd`의 머리글에 실행법이 있다. 결과는 `13_Raw_Data/engine`에 넣는다.', '3. 통주행은 게임의 `tools/sim_story.gd`와 `_tools/sim_story_extra.gd`로 다시 돌려 `13_Raw_Data/sim`에 넣는다.', '4. `python3 -B _tools/verify_archive.py`가 원본과 견준 결과를 보여 준다.', '',

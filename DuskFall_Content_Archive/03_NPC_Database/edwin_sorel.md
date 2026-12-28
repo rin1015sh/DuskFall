@@ -20,9 +20,9 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 재 창고 | 182,60 | `edwin` | 중립 | 꺼짐(`nh_edwin_free`) 그리고 꺼짐(`dead_edwin_sorel`) | [nh_edwin](../04_Dialogue_Database/nh_edwin.md) | `data/maps/noonhold.json:35` |
-| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 정오의 방 > 정오의 방 | 172,37 | `edwin_noon` | 중립 | `nh_edwin_free` 그리고 `nh_harun_down` 그리고 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`dead_edwin_sorel`) | [nh_edwin_noon](../04_Dialogue_Database/nh_edwin_noon.md) | `data/maps/noonhold.json:36` |
-| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 거울 뜰 | 40,30 | `edwin_court` | 중립 | `nh_mirrors_dark` 그리고 꺼짐(`dead_edwin_sorel`) | [nh_edwin_after](../04_Dialogue_Database/nh_edwin_after.md) | `data/maps/noonhold.json:37` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 재 창고 | 182,60 | `edwin` | 중립 | 꺼짐(`nh_edwin_free`) 그리고 꺼짐(`dead_edwin_sorel`) | [nh_edwin](../04_Dialogue_Database/nh_edwin.md) | `data/maps/noonhold.json:44` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 정오의 방 > 정오의 방 | 172,37 | `edwin_noon` | 중립 | `nh_edwin_free` 그리고 `nh_harun_down` 그리고 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`dead_edwin_sorel`) | [nh_edwin_noon](../04_Dialogue_Database/nh_edwin_noon.md) | `data/maps/noonhold.json:45` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 거울 뜰 | 40,30 | `edwin_court` | 중립 | `nh_mirrors_dark` 그리고 꺼짐(`dead_edwin_sorel`) | [nh_edwin_after](../04_Dialogue_Database/nh_edwin_after.md) | `data/maps/noonhold.json:46` |
 
 겉모습: 인형 설정 `{"accent": "#f0e0a8", "accent2": "#a8742a", "beard": "beard_full", "hair": "#d8d8d0", "hair_style": "hair_long", "outfit_parts": ["stole"], "skin": "#c8a080", "tunic": "#8a8478"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

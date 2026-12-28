@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 38,35 | `gd_dell` | 중립 | `gd_out_dell` | [gd_dell](../04_Dialogue_Database/gd_dell.md) | `data/maps/lent_market.json:604` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 38,35 | `gd_dell` | 중립 | `gd_out_dell` | [gd_dell](../04_Dialogue_Database/gd_dell.md) | `data/maps/lent_market.json:613` |
 
 겉모습: 인형 설정 `{"hair": "#7a5a48", "hair_style": "hair_short", "skin": "#d0a080", "tunic": "#4a5a72", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

@@ -27,8 +27,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | — | 75,90 | `isern` | 동료 | 꺼짐(`isern_recruited`) 그리고 꺼짐(`isern_at_wagon`) | [recruit_isern](../04_Dialogue_Database/recruit_isern.md) | `data/maps/ashbrook_vale.json:699` |
-| [언덕길](../02_World_and_Maps/ember_road.md) | — | 58,28 | `isern` | 동료 | 꺼짐(`isern_recruited`) 그리고 꺼짐(`dead_isern`) | [recruit_isern_wagon](../04_Dialogue_Database/recruit_isern_wagon.md) | `data/maps/ember_road.json:579` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | — | 75,90 | `isern` | 동료 | 꺼짐(`isern_recruited`) 그리고 꺼짐(`isern_at_wagon`) | [recruit_isern](../04_Dialogue_Database/recruit_isern.md) | `data/maps/ashbrook_vale.json:713` |
+| [언덕길](../02_World_and_Maps/ember_road.md) | — | 58,28 | `isern` | 동료 | 꺼짐(`isern_recruited`) 그리고 꺼짐(`dead_isern`) | [recruit_isern_wagon](../04_Dialogue_Database/recruit_isern_wagon.md) | `data/maps/ember_road.json:588` |
 
 겉모습: 몬스터·클래스 기본 인형
 
@@ -320,6 +320,7 @@
 | `banter_calledan_shadow` | `act3_started` · 맵 왕도 칼레단, 해시계탑 | 이세른 몰라스: 15년 전에 이 성문의 그림자를 쟀어요.<br>토르방 하르크: 몇이었나.<br>이세른 몰라스: 지금하고 같아요. 그게 문제죠. |
 | `banter_your_illness` | 항상 | 이세른 몰라스: 당신 병은 멈춘 게 아니라 늘어난 거예요.<br>이렌 콜: 알아요.<br>이세른 몰라스: …아는 사람한테 말한 건 처음이네요.<br>이렌 콜: 말해 주는 사람도 처음이에요. |
 | `banter_flat_string` | 항상 | 이세른 몰라스: 셋째 줄이 반음 낮아요.<br>오르소 케인: 알아.<br>이세른 몰라스: 고쳐 줄까요?<br>오르소 케인: 누가 고치면 도망갈 거야. 진짜로. |
+| `banter_orel_ash` | `orel_sent_away` | 브루나 오스케: 그 여관, 문지방에 발자국 아직 있을까요?<br>이세른 몰라스: 재 위의 발자국은 바람 한 번이면 없어집니다.<br>브루나 오스케: 안에서 문을 닫아 뒀잖아요, 우리가. |
 
 ## 전투 중의 말
 

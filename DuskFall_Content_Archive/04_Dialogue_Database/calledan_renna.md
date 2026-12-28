@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [베 짜는 레나](../03_NPC_Database/renna.md)에게 말 걸기(칸 66,80) | `db_oda_covered` 그리고 꺼짐(`renna_answered`) 그리고 꺼짐(`dead_renna`) | `data/maps/calledan.json:592` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [베 짜는 레나](../03_NPC_Database/renna.md)에게 말 걸기(칸 66,80) | `db_oda_covered` 그리고 꺼짐(`renna_answered`) 그리고 꺼짐(`dead_renna`) | `data/maps/calledan.json:612` |
 
 ## 시작 노드
 
@@ -84,5 +84,5 @@ flowchart TD
 | 켜지는 깃발·태그 | 그 뒤 영향받는 콘텐츠 |
 |---|---|
 | [`renna_answered`](../10_World_State_and_Flags/flags_opqr.md#renna_answered) | [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [베 짜는 레나](../03_NPC_Database/renna.md)(`renna_asks`) — 인물·적 등장 조건(꺼져 있어야 함) |
-| [`renna_told`](../10_World_State_and_Flags/flags_opqr.md#renna_told) | ⚠ 쓰는 곳 없음 |
+| [`renna_told`](../10_World_State_and_Flags/flags_opqr.md#renna_told) | 에필로그 `byroads/renna_voice` — 에필로그 장면 |
 | [`renna_lied`](../10_World_State_and_Flags/flags_opqr.md#renna_lied) | ⚠ 쓰는 곳 없음 |

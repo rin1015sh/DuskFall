@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 다리 통행소 | 73,72 | `toll_boss` | 적 | 항상 | [bandit_toll](../04_Dialogue_Database/bandit_toll.md) | `data/maps/ashbrook_vale.json:726` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 다리 통행소 | 73,72 | `toll_boss` | 적 | 항상 | [bandit_toll](../04_Dialogue_Database/bandit_toll.md) | `data/maps/ashbrook_vale.json:740` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

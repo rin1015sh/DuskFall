@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [경비 수사](../03_NPC_Database/house_of_evening__praying_warden_0.md)에게 말 걸기(칸 78,70) | `house_wardens_away` | `data/maps/house_of_evening.json:233` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [경비 수사](../03_NPC_Database/house_of_evening__praying_warden_0.md)에게 말 걸기(칸 78,70) | `house_wardens_away` | `data/maps/house_of_evening.json:239` |
 
 ## 시작 노드
 

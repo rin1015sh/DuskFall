@@ -182,18 +182,18 @@
 | 원본 | `data/content/epilogue.json:17` |
 | 미리 돌려 본 결과 | 시뮬레이션 16개에서 나온 장면: ashcloaks, gate_evening, gate_village, greyears, mill, sanctuary, seventh_post |
 
-## EN-011 에필로그 묶음 byroads(장면 28개)
+## EN-011 에필로그 묶음 byroads(장면 31개)
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | EN-011 |
-| 목적 | 에필로그 묶음 byroads(장면 28개) |
+| 목적 | 에필로그 묶음 byroads(장면 31개) |
 | 시작 조건 | 결말 직전. 묶음 조건: 없음 |
 | 빠른 시작 | `godot --path . -- --map=gnomon --level=11 --create=0 --flags=world_sun_set --epilogue=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 장면마다 `--flags=`에 그 조건의 깃발을 더해 연다. |
 | 대화 선택지 | 없음 |
-| 예상 결과 | `fenel_mother`: (깃발 `fenel_mother_woke` 그리고 깃발 `world_sun_set`)<br>`fenel_name`: (깃발 `fenel_named` 그리고 깃발 `world_sun_set`)<br>`orel_beds`: (깃발 `orel_turned` 그리고 깃발 `world_sun_set`)<br>`db_bell`: (깃발 `db_bell_right` 그리고 깃발 `act3_sun_set_free`)<br>`nh_dark`: (깃발 `nh_mirrors_dark` 그리고 깃발 `act3_sun_set_free`)<br>`nh_bright`: (깃발 `nh_harun_kept` 그리고 아님 깃발 `nh_mirrors_dark` 그리고 아님 깃발 `nh_mirror_broken` 그리고 깃발 `act3_sun_set_free`)<br>`lm_free`: (깃발 `lm_market_freed`)<br>`lg_home`: (깃발 `lg_home` 그리고 깃발 `lg_saved_3`)<br>`gw_kids_wake`: (깃발 `gw_kids_moved` 그리고 깃발 `act3_sun_set_free`)<br>`gw_kids_worn`: (깃발 `gw_mother_burned` 그리고 아님 깃발 `gw_kids_moved` 그리고 깃발 `act3_sun_set_free`)<br>`sw_line`: (깃발 `sw_line_lit` 그리고 깃발 `act3_sun_set_free`)<br>`sw_ashore`: (깃발 `sw_ain_ashore` 그리고 깃발 `act3_sun_set_free`)<br>`cw_receipt`: (깃발 `cw_deal` 그리고 깃발 `act3_sun_set_free`)<br>`cw_cold`: (깃발 `dead_cw_captain` 그리고 깃발 `act3_sun_set_free`)<br>`ff_ferry`: (깃발 `ff_thaw` 그리고 깃발 `act3_sun_set_free` 그리고 아님 깃발 `dead_ff_hruna`)<br>`ff_name`: (깃발 `ff_thaw` 그리고 깃발 `dead_ff_hruna` 그리고 깃발 `act3_sun_set_free`)<br>`ff_still`: (깃발 `ff_left` 그리고 깃발 `act3_sun_set_free` 그리고 아님 깃발 `ff_thaw`)<br>`ff_wings`: (깃발 `ff_iskil_yes` 그리고 깃발 `act3_sun_set_free` 그리고 아님 깃발 `dead_iskil`)<br>`gs_sunrise`: (깃발 `gs_met` 그리고 깃발 `act3_sun_set_free` 그리고 아님 깃발 `dead_gs_vesna` 그리고 아님 깃발 `dead_gs_borun`)<br>`gs_empty_seat`: (깃발 `dead_gs_vesna` 그리고 깃발 `gs_met` 그리고 깃발 `act3_sun_set_free` 그리고 아님 깃발 `dead_gs_borun`)<br>`gs_rested`: (깃발 `gs_stopped` 그리고 깃발 `act3_sun_set_free` 그리고 아님 깃발 `gs_met` 그리고 아님 깃발 `dead_gs_borun`)<br>`gs_vote`: (깃발 `gs_nest_ok` 그리고 깃발 `act3_sun_set_free` 그리고 아님 깃발 `dead_gs_three`)<br>`nl_supper`: (깃발 `nl_names_free` 그리고 깃발 `nl_marthe_named` 그리고 깃발 `act3_sun_set_free` 그리고 아님 깃발 `dead_nl_marthe`)<br>`nl_foreclosed`: (깃발 `nl_belic_met` 그리고 깃발 `act3_sun_set_free` 그리고 아님 깃발 `nl_names_free` 그리고 아님 깃발 `nl_void` 그리고 아님 깃발 `nl_evicted` 그리고 아님 깃발 `dead_nl_belic`)<br>`nl_verdict`: (깃발 `nl_cornel_named` 그리고 아님 깃발 `dead_nl_cornel`)<br>`nl_patron`: (깃발 `nl_bookmark` 그리고 아님 깃발 `dead_nl_golem`)<br>`ma_book_closed`: (깃발 `ma_wrote`)<br>`ma_book_open`: (깃발 `ma_left_blank` 그리고 아님 깃발 `ma_wrote`) |
+| 예상 결과 | `fenel_mother`: (깃발 `fenel_mother_woke` 그리고 깃발 `world_sun_set`)<br>`fenel_name`: (깃발 `fenel_named` 그리고 깃발 `world_sun_set`)<br>`grushak_home`: (깃발 `gw_grushak_home` 그리고 아님 깃발 `dead_grushak` 그리고 (깃발 `act3_sun_set_free` 또는 깃발 `act3_rite_rewritten`))<br>`mio_bell`: (깃발 `mio_mother_keeps_bell` 그리고 (깃발 `act3_sun_set_free` 또는 깃발 `act3_rite_rewritten`))<br>`renna_voice`: (깃발 `renna_told` 그리고 아님 깃발 `dead_renna`)<br>`orel_beds`: (깃발 `orel_turned` 그리고 깃발 `world_sun_set`)<br>`db_bell`: (깃발 `db_bell_right` 그리고 깃발 `act3_sun_set_free`)<br>`nh_dark`: (깃발 `nh_mirrors_dark` 그리고 깃발 `act3_sun_set_free`)<br>`nh_bright`: (깃발 `nh_harun_kept` 그리고 아님 깃발 `nh_mirrors_dark` 그리고 아님 깃발 `nh_mirror_broken` 그리고 깃발 `act3_sun_set_free`)<br>`lm_free`: (깃발 `lm_market_freed`)<br>`lg_home`: (깃발 `lg_home` 그리고 깃발 `lg_saved_3`)<br>`gw_kids_wake`: (깃발 `gw_kids_moved` 그리고 깃발 `act3_sun_set_free`)<br>`gw_kids_worn`: (깃발 `gw_mother_burned` 그리고 아님 깃발 `gw_kids_moved` 그리고 깃발 `act3_sun_set_free`)<br>`sw_line`: (깃발 `sw_line_lit` 그리고 깃발 `act3_sun_set_free`)<br>`sw_ashore`: (깃발 `sw_ain_ashore` 그리고 깃발 `act3_sun_set_free`)<br>`cw_receipt`: (깃발 `cw_deal` 그리고 깃발 `act3_sun_set_free`)<br>`cw_cold`: (깃발 `dead_cw_captain` 그리고 깃발 `act3_sun_set_free`)<br>`ff_ferry`: (깃발 `ff_thaw` 그리고 깃발 `act3_sun_set_free` 그리고 아님 깃발 `dead_ff_hruna`)<br>`ff_name`: (깃발 `ff_thaw` 그리고 깃발 `dead_ff_hruna` 그리고 깃발 `act3_sun_set_free`)<br>`ff_still`: (깃발 `ff_left` 그리고 깃발 `act3_sun_set_free` 그리고 아님 깃발 `ff_thaw`)<br>`ff_wings`: (깃발 `ff_iskil_yes` 그리고 깃발 `act3_sun_set_free` 그리고 아님 깃발 `dead_iskil`)<br>`gs_sunrise`: (깃발 `gs_met` 그리고 깃발 `act3_sun_set_free` 그리고 아님 깃발 `dead_gs_vesna` 그리고 아님 깃발 `dead_gs_borun`)<br>`gs_empty_seat`: (깃발 `dead_gs_vesna` 그리고 깃발 `gs_met` 그리고 깃발 `act3_sun_set_free` 그리고 아님 깃발 `dead_gs_borun`)<br>`gs_rested`: (깃발 `gs_stopped` 그리고 깃발 `act3_sun_set_free` 그리고 아님 깃발 `gs_met` 그리고 아님 깃발 `dead_gs_borun`)<br>`gs_vote`: (깃발 `gs_nest_ok` 그리고 깃발 `act3_sun_set_free` 그리고 아님 깃발 `dead_gs_three`)<br>`nl_supper`: (깃발 `nl_names_free` 그리고 깃발 `nl_marthe_named` 그리고 깃발 `act3_sun_set_free` 그리고 아님 깃발 `dead_nl_marthe`)<br>`nl_foreclosed`: (깃발 `nl_belic_met` 그리고 깃발 `act3_sun_set_free` 그리고 아님 깃발 `nl_names_free` 그리고 아님 깃발 `nl_void` 그리고 아님 깃발 `nl_evicted` 그리고 아님 깃발 `dead_nl_belic`)<br>`nl_verdict`: (깃발 `nl_cornel_named` 그리고 아님 깃발 `dead_nl_cornel`)<br>`nl_patron`: (깃발 `nl_bookmark` 그리고 아님 깃발 `dead_nl_golem`)<br>`ma_book_closed`: (깃발 `ma_wrote`)<br>`ma_book_open`: (깃발 `ma_left_blank` 그리고 아님 깃발 `ma_wrote`) |
 | 확인할 월드 상태 | 조건 표와 같은 장면이 나온다. 맞는 것을 모두, 많아야 8장 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/epilogue.gd`의 고르는 차례를 본다 |
@@ -215,7 +215,7 @@
 | 확인할 월드 상태 | 조건 표와 같은 장면이 나온다. 위에서부터 처음 맞는 한 장 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/epilogue.gd`의 고르는 차례를 본다 |
-| 원본 | `data/content/epilogue.json:59` |
+| 원본 | `data/content/epilogue.json:62` |
 | 미리 돌려 본 결과 | 시뮬레이션 16개에서 나온 장면: torvan_1, torvan_7, torvan_8, torvan_9 |
 
 ## EN-013 에필로그 묶음 tis(장면 8개)
@@ -233,7 +233,7 @@
 | 확인할 월드 상태 | 조건 표와 같은 장면이 나온다. 위에서부터 처음 맞는 한 장 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/epilogue.gd`의 고르는 차례를 본다 |
-| 원본 | `data/content/epilogue.json:73` |
+| 원본 | `data/content/epilogue.json:76` |
 | 미리 돌려 본 결과 | 시뮬레이션 16개에서 나온 장면: tis_1, tis_2, tis_4, tis_6, tis_7 |
 
 ## EN-014 에필로그 묶음 isern(장면 10개)
@@ -251,7 +251,7 @@
 | 확인할 월드 상태 | 조건 표와 같은 장면이 나온다. 위에서부터 처음 맞는 한 장 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/epilogue.gd`의 고르는 차례를 본다 |
-| 원본 | `data/content/epilogue.json:85` |
+| 원본 | `data/content/epilogue.json:88` |
 | 미리 돌려 본 결과 | 시뮬레이션 16개에서 나온 장면: isern_1, isern_2, isern_6, isern_7, isern_8, isern_9 |
 
 ## EN-015 에필로그 묶음 bruna(장면 8개)
@@ -269,7 +269,7 @@
 | 확인할 월드 상태 | 조건 표와 같은 장면이 나온다. 위에서부터 처음 맞는 한 장 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/epilogue.gd`의 고르는 차례를 본다 |
-| 원본 | `data/content/epilogue.json:99` |
+| 원본 | `data/content/epilogue.json:102` |
 | 미리 돌려 본 결과 | 시뮬레이션 16개에서 나온 장면: bruna_1, bruna_3, bruna_4, bruna_5, bruna_6 |
 
 ## EN-016 에필로그 묶음 leonic(장면 8개)
@@ -287,7 +287,7 @@
 | 확인할 월드 상태 | 조건 표와 같은 장면이 나온다. 위에서부터 처음 맞는 한 장 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/epilogue.gd`의 고르는 차례를 본다 |
-| 원본 | `data/content/epilogue.json:111` |
+| 원본 | `data/content/epilogue.json:114` |
 | 미리 돌려 본 결과 | 시뮬레이션 16개에서 나온 장면: leonic_1, leonic_7 |
 
 ## EN-017 에필로그 묶음 sayra(장면 8개)
@@ -305,7 +305,7 @@
 | 확인할 월드 상태 | 조건 표와 같은 장면이 나온다. 위에서부터 처음 맞는 한 장 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/epilogue.gd`의 고르는 차례를 본다 |
-| 원본 | `data/content/epilogue.json:123` |
+| 원본 | `data/content/epilogue.json:126` |
 | 미리 돌려 본 결과 | 시뮬레이션 16개에서 나온 장면: sayra_5, sayra_7 |
 
 ## EN-018 에필로그 묶음 orso(장면 8개)
@@ -323,7 +323,7 @@
 | 확인할 월드 상태 | 조건 표와 같은 장면이 나온다. 위에서부터 처음 맞는 한 장 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/epilogue.gd`의 고르는 차례를 본다 |
-| 원본 | `data/content/epilogue.json:135` |
+| 원본 | `data/content/epilogue.json:138` |
 | 미리 돌려 본 결과 | 시뮬레이션 16개에서 나온 장면: orso_3 |
 
 ## EN-019 에필로그 묶음 iren(장면 13개)
@@ -341,7 +341,7 @@
 | 확인할 월드 상태 | 조건 표와 같은 장면이 나온다. 위에서부터 처음 맞는 한 장 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/epilogue.gd`의 고르는 차례를 본다 |
-| 원본 | `data/content/epilogue.json:147` |
+| 원본 | `data/content/epilogue.json:150` |
 | 미리 돌려 본 결과 | 시뮬레이션 16개에서 나온 장면: iren_11, iren_8, iren_9 |
 
 ## EN-020 에필로그 묶음 love_torvan(장면 2개)
@@ -359,7 +359,7 @@
 | 확인할 월드 상태 | 조건 표와 같은 장면이 나온다. 위에서부터 처음 맞는 한 장 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/epilogue.gd`의 고르는 차례를 본다 |
-| 원본 | `data/content/epilogue.json:164` |
+| 원본 | `data/content/epilogue.json:167` |
 | 미리 돌려 본 결과 | 시뮬레이션 16개에서 나온 장면: 없음 |
 
 ## EN-021 에필로그 묶음 love_tis(장면 2개)
@@ -377,7 +377,7 @@
 | 확인할 월드 상태 | 조건 표와 같은 장면이 나온다. 위에서부터 처음 맞는 한 장 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/epilogue.gd`의 고르는 차례를 본다 |
-| 원본 | `data/content/epilogue.json:165` |
+| 원본 | `data/content/epilogue.json:168` |
 | 미리 돌려 본 결과 | 시뮬레이션 16개에서 나온 장면: 없음 |
 
 ## EN-022 에필로그 묶음 love_isern(장면 2개)
@@ -395,7 +395,7 @@
 | 확인할 월드 상태 | 조건 표와 같은 장면이 나온다. 위에서부터 처음 맞는 한 장 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/epilogue.gd`의 고르는 차례를 본다 |
-| 원본 | `data/content/epilogue.json:166` |
+| 원본 | `data/content/epilogue.json:169` |
 | 미리 돌려 본 결과 | 시뮬레이션 16개에서 나온 장면: 없음 |
 
 ## EN-023 에필로그 묶음 love_bruna(장면 2개)
@@ -413,7 +413,7 @@
 | 확인할 월드 상태 | 조건 표와 같은 장면이 나온다. 위에서부터 처음 맞는 한 장 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/epilogue.gd`의 고르는 차례를 본다 |
-| 원본 | `data/content/epilogue.json:167` |
+| 원본 | `data/content/epilogue.json:170` |
 | 미리 돌려 본 결과 | 시뮬레이션 16개에서 나온 장면: 없음 |
 
 ## EN-024 에필로그 묶음 love_leonic(장면 2개)
@@ -431,7 +431,7 @@
 | 확인할 월드 상태 | 조건 표와 같은 장면이 나온다. 위에서부터 처음 맞는 한 장 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/epilogue.gd`의 고르는 차례를 본다 |
-| 원본 | `data/content/epilogue.json:168` |
+| 원본 | `data/content/epilogue.json:171` |
 | 미리 돌려 본 결과 | 시뮬레이션 16개에서 나온 장면: 없음 |
 
 ## EN-025 에필로그 묶음 love_iren(장면 2개)
@@ -449,7 +449,7 @@
 | 확인할 월드 상태 | 조건 표와 같은 장면이 나온다. 위에서부터 처음 맞는 한 장 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/epilogue.gd`의 고르는 차례를 본다 |
-| 원본 | `data/content/epilogue.json:169` |
+| 원본 | `data/content/epilogue.json:172` |
 | 미리 돌려 본 결과 | 시뮬레이션 16개에서 나온 장면: 없음 |
 
 ## EN-026 에필로그 묶음 love_sayra(장면 2개)
@@ -467,7 +467,7 @@
 | 확인할 월드 상태 | 조건 표와 같은 장면이 나온다. 위에서부터 처음 맞는 한 장 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/epilogue.gd`의 고르는 차례를 본다 |
-| 원본 | `data/content/epilogue.json:170` |
+| 원본 | `data/content/epilogue.json:173` |
 | 미리 돌려 본 결과 | 시뮬레이션 16개에서 나온 장면: 없음 |
 
 ## EN-027 에필로그 묶음 love_orso(장면 2개)
@@ -485,7 +485,7 @@
 | 확인할 월드 상태 | 조건 표와 같은 장면이 나온다. 위에서부터 처음 맞는 한 장 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/epilogue.gd`의 고르는 차례를 본다 |
-| 원본 | `data/content/epilogue.json:171` |
+| 원본 | `data/content/epilogue.json:174` |
 | 미리 돌려 본 결과 | 시뮬레이션 16개에서 나온 장면: 없음 |
 
 ## EN-028 에필로그 last/full
@@ -503,7 +503,7 @@
 | 확인할 월드 상태 | `flag` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 묶음 안에서 위에 있는 장면이 먼저 맞으면 그것이 나온다 |
-| 원본 | `data/content/epilogue.json:173` |
+| 원본 | `data/content/epilogue.json:176` |
 | 미리 돌려 본 결과 | 나온 시뮬레이션: black, seat, x_erase |
 
 ## EN-029 에필로그 last/ash
@@ -521,7 +521,7 @@
 | 확인할 월드 상태 | `flag` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 묶음 안에서 위에 있는 장면이 먼저 맞으면 그것이 나온다 |
-| 원본 | `data/content/epilogue.json:174` |
+| 원본 | `data/content/epilogue.json:177` |
 | 미리 돌려 본 결과 | 나온 시뮬레이션: 없음 |
 
 ## EN-030 에필로그 last/walked
@@ -539,7 +539,7 @@
 | 확인할 월드 상태 | `flag` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 묶음 안에서 위에 있는 장면이 먼저 맞으면 그것이 나온다 |
-| 원본 | `data/content/epilogue.json:175` |
+| 원본 | `data/content/epilogue.json:178` |
 | 미리 돌려 본 결과 | 나온 시뮬레이션: x_walk |
 
 ## EN-031 에필로그 last/endless
@@ -557,7 +557,7 @@
 | 확인할 월드 상태 | `flag` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 묶음 안에서 위에 있는 장면이 먼저 맞으면 그것이 나온다 |
-| 원본 | `data/content/epilogue.json:176` |
+| 원본 | `data/content/epilogue.json:179` |
 | 미리 돌려 본 결과 | 나온 시뮬레이션: king |
 
 ## EN-032 에필로그 last/scar
@@ -575,5 +575,5 @@
 | 확인할 월드 상태 | 없음 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 묶음 안에서 위에 있는 장면이 먼저 맞으면 그것이 나온다 |
-| 원본 | `data/content/epilogue.json:177` |
+| 원본 | `data/content/epilogue.json:180` |
 | 미리 돌려 본 결과 | 나온 시뮬레이션: alt, dead, fight, leave, min, min_fight, side, side_fight, solo, talk, x_rite |

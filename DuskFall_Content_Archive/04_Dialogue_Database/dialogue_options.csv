@@ -2336,6 +2336,20 @@ ma_eben,again2,11,(물러난다),(Back away),,,,leave,,,,,,,구현 완료,엔진
 ma_eben,last,1,(적는다 — '그리고 날이 저물었다.'),(Write: 'And then the day ended.'),,,,wrote,,,,wrote: 깃발 켬: `ma_wrote` / 금화 +1000 / 경험치 +500(맵별 배율 적용),,,확인 필요,엔진 실행,data/dialogues/ma_eben.json:34
 ma_eben,last,2,비워 둬요. 아직 안 끝났으니까.,Leave it blank. It isn't over yet.,,,,blank,,,,blank: 깃발 켬: `ma_left_blank` / 금화 +1000 / 경험치 +500(맵별 배율 적용),,,확인 필요,엔진 실행,data/dialogues/ma_eben.json:34
 ma_eben,last,3,(책을 도로 건넨다),(Hand the book back),,,,leave,,,,,,,확인 필요,엔진 실행,data/dialogues/ma_eben.json:34
+manor_servant,greet,1,영주님이 부르셨어. 정문으로 오지 말라던데.,His lordship sent for us. He said not to use the front.,,기만(매력) DC 15,,,let_in,no,,let_in: 깃발 켬: `vm_servant_let_in` / 경험치 +40(맵별 배율 적용) || no: 깃발 켬: `vm_servant_shut`,,,구현 완료,엔진 실행,data/dialogues/manor_servant.json:39
+manor_servant,greet,2,혼자 셋을 나르라고 했어? 우리가 들어 줄게.,They've got you hauling three on your own? Let us.,,운동(근력) DC 10,,,carried,spilled,,carried: 깃발 켬: `vm_servant_let_in` / 깃발 켬: `vm_apron` / 경험치 +40(맵별 배율 적용) || spilled: 깃발 켬: `vm_servant_shut`,,,구현 완료,엔진 실행,data/dialogues/manor_servant.json:52
+manor_servant,greet,3,이만한 밀가루면 아래 캠프가 이틀은 먹겠는데.,That much flour would feed the camp below for two days.,,,,flour,,,,,,,구현 완료,엔진 실행,data/dialogues/manor_servant.json:65
+manor_servant,greet,4,(지나간다),(Move on),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/manor_servant.json:72
+manor_servant,flour,1,밧줄에 묶인 사람들을 풀어 주려고 왔어. 안에 볼 게 있어.,We're here to get those people off the rope. There's something inside we need to see.,,설득(매력) DC 10,,,let_in,no,,let_in: 깃발 켬: `vm_servant_let_in` / 경험치 +40(맵별 배율 적용) || no: 깃발 켬: `vm_servant_shut`,,,구현 완료,엔진 실행,data/dialogues/manor_servant.json:92
+manor_servant,flour,2,그럼 자루부터 나르자.,"Let's get these sacks in first, then.",,운동(근력) DC 10,,,carried,spilled,,carried: 깃발 켬: `vm_servant_let_in` / 깃발 켬: `vm_apron` / 경험치 +40(맵별 배율 적용) || spilled: 깃발 켬: `vm_servant_shut`,,,구현 완료,엔진 실행,data/dialogues/manor_servant.json:105
+manor_servant,flour,3,(지나간다),(Move on),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/manor_servant.json:118
+manor_servant,let_in,1,고마워.,Thank you.,,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/manor_servant.json:148
+manor_servant,carried,1,(앞치마를 두른다),(Tie on the aprons),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/manor_servant.json:182
+manor_servant,spilled,1,미안해.,Sorry.,,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/manor_servant.json:208
+manor_servant,no,1,(물러난다),(Step back),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/manor_servant.json:234
+manor_servant,shut,1,(지나간다),(Move on),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/manor_servant.json:254
+manor_servant,open_again,1,(지나간다),(Move on),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/manor_servant.json:274
+manor_servant,apron_again,1,(끈을 고쳐 맨다),(Retie the strings),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/manor_servant.json:294
 marok_camp,greet,1,사이라 일로 왔어요. 언덕길에서… 우리가 죽였어요.,It's about Sayra. On the hill road... we killed her.,`ashcloak_slain`,,,vengeance,,,,,,,구현 완료,엔진 실행,data/dialogues/marok_camp.json:10
 marok_camp,greet,2,닻이 뭐예요?,What are the anchors?,,,,anchors,,,,anchors: 깃발 켬: `knows_seven_anchors`,,,구현 완료,"줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite) · 엔진 실행",data/dialogues/marok_camp.json:11
 marok_camp,greet,3,일곱째 관문에도 닻이 있어요?,Is there an anchor at the Seventh Gate?,,,,son,,,,son: 깃발 켬: `knows_seven_anchors` / 깃발 켬: `marok_asked_cut`,,,구현 완료,엔진 실행,data/dialogues/marok_camp.json:12
@@ -3779,9 +3793,13 @@ st_refugee_5,q0,1,저도 하나 빌게요. (고개를 끄덕인다),I'll put in 
 st_refugee_6,greet,1,이름이 뭔데요?,What was it called?,,,,q0,,,,,,,구현 완료,"줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행",data/dialogues/st_refugee_6.json:19
 st_refugee_6,greet,2,(지나간다),(Move on),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/st_refugee_6.json:26
 st_refugee_6,q0,1,(지나간다),(Move on),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/st_refugee_6.json:46
-st_refugee_7,greet,1,갈 거예요?,Will you go?,,,,q0,,,,,,,구현 완료,"줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행",data/dialogues/st_refugee_7.json:19
-st_refugee_7,greet,2,(지나간다),(Move on),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/st_refugee_7.json:26
-st_refugee_7,q0,1,(지나간다),(Move on),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/st_refugee_7.json:46
+st_refugee_7,greet,1,갈 거예요?,Will you go?,,,,q0,,,,,,,구현 완료,"줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk) · 엔진 실행",data/dialogues/st_refugee_7.json:1
+st_refugee_7,greet,2,(지나간다),(Move on),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/st_refugee_7.json:1
+st_refugee_7,q0,1,(지나간다),(Move on),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/st_refugee_7.json:1
+st_refugee_7,saved,1,(웃는다),(Smile),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/st_refugee_7.json:1
+st_refugee_7,sung,1,(한 절 불러 준다),(Sing her a verse),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/st_refugee_7.json:1
+st_refugee_7,ignored,1,…들렸어.,...We heard.,,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/st_refugee_7.json:1
+st_refugee_7,ignored,2,(말없이 지나간다),(Walk on without a word),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/st_refugee_7.json:1
 st_returned_a,greet,1,안 갚아도 될 것 같은데요.,I don't think you owe it anymore.,,,,q0,,,,,,,구현 완료,엔진 실행,data/dialogues/st_returned_a.json:19
 st_returned_a,greet,2,(지나간다),(Move on),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/st_returned_a.json:26
 st_returned_a,q0,1,(지나간다),(Move on),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/st_returned_a.json:46
@@ -3816,6 +3834,8 @@ st_serei_square,q0,1,(지나간다),(Move on),,,,,,,대화 끝,,,,구현 완료,
 st_settler_a,greet,1,순무야.,That's a turnip.,,,,q0,,,,,,,구현 완료,"줄거리 시뮬레이션(alt, black, king, leave, seat, solo, talk) · 엔진 실행",data/dialogues/st_settler_a.json:19
 st_settler_a,greet,2,(지나간다),(Move on),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/st_settler_a.json:26
 st_settler_a,q0,1,(지나간다),(Move on),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/st_settler_a.json:46
+st_settler_a,cellar,1,농부 하나는 누군데?,Who's Farmer One?,,,,,,,깃발 켬: `settler_a_cellar` / 대화 끝,,,,구현 완료,엔진 실행,data/dialogues/st_settler_a.json:66
+st_settler_a,cellar,2,(버섯 냄새를 털어 낸다),(Brush off the smell),,,,,,,깃발 켬: `settler_a_cellar` / 대화 끝,,,,구현 완료,엔진 실행,data/dialogues/st_settler_a.json:81
 st_settler_b,greet,1,도둑이 왔어?,Did any come?,,,,q0,,,,,,,구현 완료,"줄거리 시뮬레이션(alt, black, king, leave, seat, solo, talk) · 엔진 실행",data/dialogues/st_settler_b.json:19
 st_settler_b,greet,2,(지나간다),(Move on),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/st_settler_b.json:26
 st_settler_b,q0,1,(지나간다),(Move on),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/st_settler_b.json:46
@@ -3934,16 +3954,20 @@ sw_captain,orders,1,알아 올게요.,I'll find out.,,,,,,,평화: 세력 `sw_cr
 sw_captain,again,1,이번에는 다를 거예요.,It will be.,,,,,,,평화: 세력 `sw_crew` 전체이(가) 중립이 됨 / 깃발 켬: `sw_aboard` / 경험치 +120(맵별 배율 적용) / 대화 끝,,,,구현 완료,엔진 실행,data/dialogues/sw_captain.json:15
 sw_captain,dead,1,(무기를 든다),(Draw your weapons),,,,,,,**전투 시작/적대**: 세력 `sw_crew` / 대화 끝,,,,구현 완료,엔진 실행,data/dialogues/sw_captain.json:16
 sw_captain,wait,1,(움직인다),(Get moving),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/sw_captain.json:18
-sw_madi,greet,1,(물건을 본다),(Look at the wares),,,,,,,상점 열기: 마디의 유리 자루 / 대화 끝,,,,구현 완료,엔진 실행,data/dialogues/sw_madi.json:9
-sw_madi,greet,2,저 밑에 뭐가 있어요?,What's down there?,,,,down,,,,,,,구현 완료,"줄거리 시뮬레이션(side, side_fight) · 엔진 실행",data/dialogues/sw_madi.json:9
-sw_madi,greet,3,"별심장이라는 거, 들어 봤어요?",Have you heard of a starheart?,(`sw_heart_seen` 또는 `sw_heard_ship`),,,heart,,,,,,,구현 완료,"줄거리 시뮬레이션(side, side_fight) · 엔진 실행",data/dialogues/sw_madi.json:9
-sw_madi,greet,4,"(별심장 조각을 내민다) 이거, 살래요? (금화 400)",(Hold out the starheart shard) Want to buy this? (400 gold),`sw_heart_broken` 그리고 꺼짐(`sw_shard_sold`),,,sold,,,아이템 잃음: 별심장 조각 ×1 / 금화 +400 / 깃발 켬: `sw_shard_sold`,,,,구현 완료,엔진 실행,data/dialogues/sw_madi.json:9
-sw_madi,greet,5,됐어요.,Never mind.,,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/sw_madi.json:9
-sw_madi,down,1,(한 걸음 다가선다) 다른 것도 물어볼게요.,(Step closer) I've got something else to ask.,,,,greet,,,깃발 켬: `sw_know_lightning`,,마디가 유리 조각에서 눈을 떼지 않고 손짓만 합니다. 「물어봐. 거기 서서. 한 발 더 오면 은화 석 닢 밟는다.」,,구현 완료,"줄거리 시뮬레이션(side, side_fight) · 엔진 실행",data/dialogues/sw_madi.json:10
-sw_madi,heart,1,생각해 볼게요.,I'll think about it.,,,,,,,깃발 켬: `sw_madi_offer` / 대화 끝,,,,구현 완료,엔진 실행,data/dialogues/sw_madi.json:11
-sw_madi,heart,2,그 조각 하나에 사람 목숨이 들 텐데요.,That shard might cost someone their life.,,,,cost,,,깃발 켬: `sw_madi_offer`,,,,구현 완료,"줄거리 시뮬레이션(side, side_fight) · 엔진 실행",data/dialogues/sw_madi.json:11
-sw_madi,cost,1,…알겠어요.,I see.,,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/sw_madi.json:12
-sw_madi,sold,1,(돌아선다),(Turn away),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/sw_madi.json:13
+sw_madi,greet,1,(물건을 본다),(Look at the wares),,,,,,,상점 열기: 마디의 유리 자루 / 대화 끝,,,,구현 완료,엔진 실행,data/dialogues/sw_madi.json:19
+sw_madi,greet,2,저 밑에 뭐가 있어요?,What's down there?,,,,down,,,,,,,구현 완료,"줄거리 시뮬레이션(side, side_fight) · 엔진 실행",data/dialogues/sw_madi.json:34
+sw_madi,greet,3,"별심장이라는 거, 들어 봤어요?",Have you heard of a starheart?,(`sw_heart_seen` 또는 `sw_heard_ship`),,,heart,,,,,,,구현 완료,"줄거리 시뮬레이션(side, side_fight) · 엔진 실행",data/dialogues/sw_madi.json:41
+sw_madi,greet,4,"(별심장 조각을 내민다) 이거, 살래요? (금화 400)",(Hold out the starheart shard) Want to buy this? (400 gold),`sw_heart_broken` 그리고 꺼짐(`sw_shard_sold`),,,sold,,,아이템 잃음: 별심장 조각 ×1 / 금화 +400 / 깃발 켬: `sw_shard_sold`,,,,구현 완료,엔진 실행,data/dialogues/sw_madi.json:51
+sw_madi,greet,5,됐어요.,Never mind.,,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/sw_madi.json:79
+sw_madi,down,1,(한 걸음 다가선다) 다른 것도 물어볼게요.,(Step closer) I've got something else to ask.,,,,greet,,,깃발 켬: `sw_know_lightning`,,마디가 유리 조각에서 눈을 떼지 않고 손짓만 합니다. 「물어봐. 거기 서서. 한 발 더 오면 은화 석 닢 밟는다.」,,구현 완료,"줄거리 시뮬레이션(side, side_fight) · 엔진 실행",data/dialogues/sw_madi.json:99
+sw_madi,heart,1,생각해 볼게요.,I'll think about it.,,,,,,,깃발 켬: `sw_madi_offer` / 대화 끝,,,,구현 완료,엔진 실행,data/dialogues/sw_madi.json:125
+sw_madi,heart,2,그 조각 하나에 사람 목숨이 들 텐데요.,That shard might cost someone their life.,,,,cost,,,깃발 켬: `sw_madi_offer`,,,,구현 완료,"줄거리 시뮬레이션(side, side_fight) · 엔진 실행",data/dialogues/sw_madi.json:140
+sw_madi,cost,1,…알겠어요.,I see.,,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/sw_madi.json:165
+sw_madi,sold,1,(돌아선다),(Turn away),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/sw_madi.json:185
+sw_madi,waiting,1,"(별심장 조각을 내민다) 이거, 살래요? (금화 400)",(Hold out the starheart shard) Want to buy this? (400 gold),`sw_heart_broken` 그리고 꺼짐(`sw_shard_sold`),,,sold,,,아이템 잃음: 별심장 조각 ×1 / 금화 +400 / 깃발 켬: `sw_shard_sold`,,,,구현 완료,엔진 실행,data/dialogues/sw_madi.json:205
+sw_madi,waiting,2,(물건을 본다),(Look at the wares),,,,,,,상점 열기: 마디의 유리 자루 / 대화 끝,,,,구현 완료,엔진 실행,data/dialogues/sw_madi.json:233
+sw_madi,waiting,3,다른 얘기부터 하죠.,Something else first.,,,,greet,,,,,,,구현 완료,엔진 실행,data/dialogues/sw_madi.json:248
+sw_madi,waiting,4,아직이에요.,Not yet.,,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/sw_madi.json:255
 sw_warden,greet,1,"하늘이 부르면, 우리가 간다.","When the sky calls, we go.",`sw_watchword`,,,stand,,,,,,,구현 완료,줄거리 시뮬레이션(side)* · 엔진 실행,data/dialogues/sw_warden.json:11
 sw_warden,greet,2,암호는 오늘 바뀌었다. 확인해 봐.,The watchword changed today. Check your orders.,,기만(매력) DC 18,,,stand,fight,,fight: **전투 시작/적대**: 세력 `sw_heart` / 대화 끝,,"거인의 눈에서 빛이 빠르게 깜박입니다. 무언가를 뒤지는 모양인데, 곧 멎습니다. 「[calm][slow]변경 기록. 없음. 마지막 명령. 스무 해 전. 거짓. 침입자.[/slow] 심장을 지킨다. [fade]심장을….[/fade][/calm]」 양쪽의 기둥 둘이 환하게 밝아집니다.",구현 완료,"줄거리 시뮬레이션(side, side_fight)* · 엔진 실행",data/dialogues/sw_warden.json:11
 sw_warden,greet,3,(물러난다),(Step back),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/sw_warden.json:11
@@ -4349,3 +4373,12 @@ vesperon_last,weigh,2,"(왜 끝나야 하는지, 그 답만 닿았다. 칼을 �
 vesperon_last,weigh,3,"(누가 값을 치르는지, 그 답만 닿았다. 칼을 뽑는다)",(Who pays: only that answer reached him. Draw your sword),꺼짐(`king_q1`) 그리고 `king_q2` 그리고 꺼짐(`king_q3`),,,shaken,,,,shaken: 베스페론의 HP를 75%로 깎고 시작 / 깃발 켬: `vesperon_fight` / 전투 결과 깃발(베스페론이 쓰러지거나 물러나면): `act3_vesperon_fell` / **전투 시작/적대**: 베스페론와 그 세력,,,구현 완료,엔진 실행,data/dialogues/vesperon_last.json:176
 vesperon_last,weigh,4,"(무엇이 다른지, 그 답만 닿았다. 칼을 뽑는다)",(What makes you different: only that answer reached him. Draw your sword),꺼짐(`king_q1`) 그리고 꺼짐(`king_q2`) 그리고 `king_q3`,,,shaken,,,,shaken: 베스페론의 HP를 75%로 깎고 시작 / 깃발 켬: `vesperon_fight` / 전투 결과 깃발(베스페론이 쓰러지거나 물러나면): `act3_vesperon_fell` / **전투 시작/적대**: 베스페론와 그 세력,,,구현 완료,엔진 실행,data/dialogues/vesperon_last.json:176
 vesperon_last,weigh,5,(하나도 닿지 않았다. 칼을 뽑는다),(None of it reached him. Draw your sword),꺼짐(`king_q1`) 그리고 꺼짐(`king_q2`) 그리고 꺼짐(`king_q3`),,,fight,,,,fight: 깃발 켬: `vesperon_fight` / 전투 결과 깃발(베스페론이 쓰러지거나 물러나면): `act3_vesperon_fell` / **전투 시작/적대**: 베스페론와 그 세력,,,구현 완료,엔진 실행,data/dialogues/vesperon_last.json:176
+vm_camp_night,greet,1,일어나! 아래로 내려간다.,Up! We're going down there.,,,,run,,,,,,,구현 완료,엔진 실행,data/dialogues/vm_camp_night.json:36
+vm_camp_night,greet,2,"브루나, 저게 뭔지 알겠어?","Bruna, do you know what that is?",[동행: bruna],,,bruna,,,,,,,구현 완료,엔진 실행,data/dialogues/vm_camp_night.json:43
+vm_camp_night,greet,3,(불에 장작을 더 넣고 돌아눕는다),(Put another log on the fire and turn over),,,,stay,,,,stay: 깃발 켬: `vm_night_ignored` / 공동체 평판 -1: 순례자들 — 냄비 소리를 듣고도 내려오지 않았다,,,구현 완료,엔진 실행,data/dialogues/vm_camp_night.json:53
+vm_camp_night,bruna,1,(브루나를 따라 부른다),(Sing along with Bruna),,종교(지능) DC 13,,,sung,broken,,"sung: 깃발 켬: `vm_night_sung` / 경험치 +150(맵별 배율 적용) / 공동체 평판 +1: 순례자들 — 밤에 캠프 끝에서 노래를 불러 주었다 / {""type"": ""favor"", ""who"": ""bruna"", ""add"": 3}",,,구현 완료,엔진 실행,data/dialogues/vm_camp_night.json:69
+vm_camp_night,bruna,2,노래로 될 일이 아니야. 무기 들어.,This won't be settled with a song. Get your weapons.,,,,run,,,,,,,구현 완료,엔진 실행,data/dialogues/vm_camp_night.json:82
+vm_camp_night,sung,1,(캠프로 돌아간다),(Go back to camp),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/vm_camp_night.json:122
+vm_camp_night,broken,1,(무기를 뽑는다),(Draw your weapon),,,,,,,깃발 켬: `vm_night_raid` / 맵 이동: 바르탄 영지 / 대화 끝,,,,구현 완료,엔진 실행,data/dialogues/vm_camp_night.json:142
+vm_camp_night,run,1,(불 꺼진 천막 쪽으로 달린다),(Run for the dark tents),,,,,,,깃발 켬: `vm_night_raid` / 맵 이동: 바르탄 영지 / 대화 끝,,,,구현 완료,엔진 실행,data/dialogues/vm_camp_night.json:171
+vm_camp_night,stay,1,(짐을 챙긴다),(Pack up),,,,,,,대화 끝,,,,구현 완료,엔진 실행,data/dialogues/vm_camp_night.json:215

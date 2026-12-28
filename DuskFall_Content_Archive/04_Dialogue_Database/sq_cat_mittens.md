@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [반장갑](../03_NPC_Database/lent_market__cat_mittens.md)에게 말 걸기(칸 10,38) | 꺼짐(`ct_cruel`) | `data/maps/lent_market.json:82` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [반장갑](../03_NPC_Database/lent_market__cat_mittens.md)에게 말 걸기(칸 10,38) | 꺼짐(`ct_cruel`) | `data/maps/lent_market.json:91` |
 
 ## 시작 노드
 

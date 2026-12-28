@@ -25,7 +25,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 48,38 | `vasco` | 중립 | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) 그리고 꺼짐(`lm_uprising`) | [sq_vasco](../04_Dialogue_Database/sq_vasco.md) | `data/maps/lent_market.json:177` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 48,38 | `vasco` | 중립 | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) 그리고 꺼짐(`lm_uprising`) | [sq_vasco](../04_Dialogue_Database/sq_vasco.md) | `data/maps/lent_market.json:186` |
 
 겉모습: 인형 설정 `{"hair": "#2e241c", "skin": "#b88860", "tunic": "#6a3a2a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

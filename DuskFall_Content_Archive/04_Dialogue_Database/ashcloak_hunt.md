@@ -16,14 +16,14 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰대](../03_NPC_Database/amber_fields__hunt_scout_0.md)에게 말 걸기(칸 39,18) | `ashcloak_fled` | `data/maps/amber_fields.json:966` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰대](../03_NPC_Database/amber_fields__hunt_scout_0.md)에게 말 걸기(칸 43,16) | `ashcloak_fled` | `data/maps/amber_fields.json:977` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰대](../03_NPC_Database/amber_fields__hunt_scout_0.md)에게 말 걸기(칸 41,12) | `ashcloak_fled` | `data/maps/amber_fields.json:988` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md)에게 말 걸기(칸 38,20) | `ashcloak_slain` | `data/maps/amber_fields.json:999` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md)에게 말 걸기(칸 42,19) | `ashcloak_slain` | `data/maps/amber_fields.json:1010` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md)에게 말 걸기(칸 40,14) | `ashcloak_slain` | `data/maps/amber_fields.json:1021` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md)에게 말 걸기(칸 42,10) | `ashcloak_slain` | `data/maps/amber_fields.json:1032` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md)에게 말 걸기(칸 37,12) | `ashcloak_slain` | `data/maps/amber_fields.json:1043` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰대](../03_NPC_Database/amber_fields__hunt_scout_0.md)에게 말 걸기(칸 39,18) | `ashcloak_fled` | `data/maps/amber_fields.json:990` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰대](../03_NPC_Database/amber_fields__hunt_scout_0.md)에게 말 걸기(칸 43,16) | `ashcloak_fled` | `data/maps/amber_fields.json:1001` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰대](../03_NPC_Database/amber_fields__hunt_scout_0.md)에게 말 걸기(칸 41,12) | `ashcloak_fled` | `data/maps/amber_fields.json:1012` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md)에게 말 걸기(칸 38,20) | `ashcloak_slain` | `data/maps/amber_fields.json:1023` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md)에게 말 걸기(칸 42,19) | `ashcloak_slain` | `data/maps/amber_fields.json:1034` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md)에게 말 걸기(칸 40,14) | `ashcloak_slain` | `data/maps/amber_fields.json:1045` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md)에게 말 걸기(칸 42,10) | `ashcloak_slain` | `data/maps/amber_fields.json:1056` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md)에게 말 걸기(칸 37,12) | `ashcloak_slain` | `data/maps/amber_fields.json:1067` |
 | 구역 진입: [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 「ashcloak_hunt」(`ashcloak_hunt`) | (`ashcloak_fled` 또는 `ashcloak_slain`) | `data/dialogues/ashcloak_hunt.json:9` |
 
 ## 시작 노드

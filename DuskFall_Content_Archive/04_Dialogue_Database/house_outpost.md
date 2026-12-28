@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오렐 수사](../03_NPC_Database/orel.md)에게 말 걸기(칸 24,70) | 조건 없음(항상) | `data/maps/vartan_march.json:159` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오렐 수사](../03_NPC_Database/orel.md)에게 말 걸기(칸 24,70) | 조건 없음(항상) | `data/maps/vartan_march.json:185` |
 
 ## 시작 노드
 

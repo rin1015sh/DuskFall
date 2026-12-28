@@ -27,7 +27,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | — | 66,88 | `winny` | 중립 | 꺼짐(`wn_walk`) 그리고 꺼짐(`wn_alone`) | [sq_winny](../04_Dialogue_Database/sq_winny.md) | `data/maps/ashbrook_vale.json:668` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | — | 66,88 | `winny` | 중립 | 꺼짐(`wn_walk`) 그리고 꺼짐(`wn_alone`) | [sq_winny](../04_Dialogue_Database/sq_winny.md) | `data/maps/ashbrook_vale.json:682` |
 
 겉모습: 인형 설정 `{"body_mul": {"head_r": 1.16}, "hair": "#a05a2a", "skin": "#e0b898", "template": "small", "tunic": "#c86a4a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

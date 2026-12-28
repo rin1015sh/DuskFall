@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 77,112 | `refugee_7` | 중립 | 항상 | [st_refugee_7](../04_Dialogue_Database/st_refugee_7.md) | `data/maps/vartan_march.json:157` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 77,112 | `refugee_7` | 중립 | 항상 | [st_refugee_7](../04_Dialogue_Database/st_refugee_7.md) | `data/maps/vartan_march.json:183` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 
@@ -32,8 +32,14 @@
 
 - 언제: 바르탄 영지의 피난민에게 말 걸기(칸 77,112) — 조건 없음(항상)
 - 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
+- 말머리: `vm_night_saved`이면 → `saved`
+- 말머리: `vm_night_sung`이면 → `sung`
+- 말머리: `vm_night_ignored`이면 → `ignored`
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/st_refugee_7.md#node-greet) | 시작 | 「수사님들 말로는 저녁의 집에 가면 배가 안 고프대요. 배가 안 고픈 게 어떤 건지 생각이 안 나서, 좋은 건지도 모르겠어요.」 | `q0` |
 | [q0](../04_Dialogue_Database/st_refugee_7.md#node-q0) | `greet` 1번 | 「우리 엄마는 가재요. 저는 엄마가 먼저 물어봐 주면 좋겠어요. 나한테도.」 | — |
+| [saved](../04_Dialogue_Database/st_refugee_7.md#node-saved) | 시작 | 「엄마가 냄비 바닥이 뚫어지게 두드렸어요. 그래도 온 건 언니들뿐이었어요. …구멍은 제가 자랑하고 다녀요.」 | — |
+| [sung](../04_Dialogue_Database/st_refugee_7.md#node-sung) | 시작 | 「그 노래 다시 불러 줄 수 있어요? 엄마는 둘째 절을 자꾸 까먹어요.」 | — |
+| [ignored](../04_Dialogue_Database/st_refugee_7.md#node-ignored) | 시작 | 「옆 천막 할아버지가 없어졌어요. 신발은 그대로 있어요. 냄비 소리, 위에서는 안 들렸어요?」 | — |

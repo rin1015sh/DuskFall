@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [통행소 산적](../03_NPC_Database/ashbrook_vale__toll_boss.md)에게 말 걸기(칸 73,72) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:726` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [통행소 산적](../03_NPC_Database/ashbrook_vale__toll_boss.md)에게 말 걸기(칸 73,72) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:740` |
 
 ## 시작 노드
 

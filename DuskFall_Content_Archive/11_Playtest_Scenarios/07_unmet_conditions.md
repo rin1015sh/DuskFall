@@ -21,22 +21,22 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## UC-002 호박 평원: 잠긴 물건 5개
+## UC-002 호박 평원: 잠긴 물건 7개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-002 |
-| 목적 | 호박 평원: 잠긴 물건 5개 |
+| 목적 | 호박 평원: 잠긴 물건 7개 |
 | 시작 조건 | 호박 평원 |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 열쇠 없이 |
-| 행동 | `ashcloak_chest` 칸 80,6: DC 20.0<br>`house_offering_box` 칸 20,40: DC 15.0<br>`debt_cart_box` 칸 47,92: DC 15.0<br>`stillvale_cellar_box` 칸 93,120: DC 10.0<br>`river_chest` 칸 232,23: DC 15.0 |
+| 행동 | `af_medusa_chest` 칸 22,97: DC 15.0<br>`af_circus_chest` 칸 37,73: DC 10.0<br>`ashcloak_chest` 칸 80,6: DC 20.0<br>`house_offering_box` 칸 20,40: DC 15.0<br>`debt_cart_box` 칸 47,92: DC 15.0<br>`stillvale_cellar_box` 칸 93,120: DC 10.0<br>`river_chest` 칸 232,23: DC 15.0 |
 | 대화 선택지 | 없음 |
 | 예상 결과 | 열쇠가 없으면 자물쇠 따기 판정을 한다<br>실패하면 열리지 않는다 |
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/amber_fields.json:2047` |
+| 원본 | `data/maps/amber_fields.json:1985` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
@@ -78,22 +78,22 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
-## UC-005 잿개울 골짜기: 잠긴 물건 3개
+## UC-005 잿개울 골짜기: 잠긴 물건 4개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-005 |
-| 목적 | 잿개울 골짜기: 잠긴 물건 3개 |
+| 목적 | 잿개울 골짜기: 잠긴 물건 4개 |
 | 시작 조건 | 잿개울 골짜기 |
 | 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 열쇠 없이 |
-| 행동 | `wagon_chest` 칸 84,125: DC 15.0<br>`toll_chest` 칸 86,66: DC 10.0<br>`tower_chest` 칸 88,20: DC 15.0 |
+| 행동 | `av_poachers_chest` 칸 120,93: DC 10.0<br>`wagon_chest` 칸 84,125: DC 15.0<br>`toll_chest` 칸 86,66: DC 10.0<br>`tower_chest` 칸 88,20: DC 15.0 |
 | 대화 선택지 | 없음 |
 | 예상 결과 | 열쇠가 없으면 자물쇠 따기 판정을 한다<br>실패하면 열리지 않는다 |
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:855` |
+| 원본 | `data/maps/ashbrook_vale.json:873` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -116,22 +116,22 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## UC-007 왕도 칼레단: 잠긴 물건 23개
+## UC-007 왕도 칼레단: 잠긴 물건 26개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-007 |
-| 목적 | 왕도 칼레단: 잠긴 물건 23개 |
+| 목적 | 왕도 칼레단: 잠긴 물건 26개 |
 | 시작 조건 | 왕도 칼레단 |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 열쇠 없이 |
-| 행동 | `ca_devil_chest` 칸 150,30: DC 20.0<br>`alley_chest` 칸 52,70: DC 15.0<br>`garden_chest` 칸 104,125: DC 15.0<br>`inn_guest_chest` 칸 217,10: DC 15.0<br>`teven_chest` 칸 205,56: DC 15.0<br>`archive_strongbox` 칸 106,14: DC 20.0<br>`librarian_chest` 칸 219,107: DC 15.0<br>`float_chest` 칸 252,4: DC 15.0<br>`roof_chest` 칸 278,27: DC 20.0<br>`ch_weaver_chest` 칸 11,124: DC 10.0<br>`ch_manor_box` 칸 19,68: DC 15.0<br>`ch_singer_case` 칸 42,82: DC 10.0<br>`ch_clerk_box` 칸 37,42: DC 15.0<br>`ch_dowry` 칸 46,42: DC 15.0<br>`ch_palace_coffer` 칸 86,36: DC 20.0<br>`ch_tax_box` 칸 72,16: DC 20.0<br>`ch_court_shelf` 칸 82,16: DC 15.0<br>`ch_star_box` 칸 135,14: DC 15.0<br>`ch_vestry` 칸 149,14: DC 10.0<br>`ch_apoth_drawer` 칸 101,52: DC 15.0<br>`ch_printer_till` 칸 107,80: DC 10.0<br>`ch_tavern_till` 칸 86,114: DC 10.0<br>`ch_armorer_chest` 칸 138,99: DC 20.0 |
+| 행동 | `ca_clay_chest` 칸 85,119: DC 20.0<br>`ca_forge_chest` 칸 83,43: DC 20.0<br>`ca_knights_chest` 칸 138,41: DC 20.0<br>`ca_devil_chest` 칸 150,30: DC 20.0<br>`alley_chest` 칸 52,70: DC 15.0<br>`garden_chest` 칸 104,125: DC 15.0<br>`inn_guest_chest` 칸 217,10: DC 15.0<br>`teven_chest` 칸 205,56: DC 15.0<br>`archive_strongbox` 칸 106,14: DC 20.0<br>`librarian_chest` 칸 219,107: DC 15.0<br>`float_chest` 칸 252,4: DC 15.0<br>`roof_chest` 칸 278,27: DC 20.0<br>`ch_weaver_chest` 칸 11,124: DC 10.0<br>`ch_manor_box` 칸 19,68: DC 15.0<br>`ch_singer_case` 칸 42,82: DC 10.0<br>`ch_clerk_box` 칸 37,42: DC 15.0<br>`ch_dowry` 칸 46,42: DC 15.0<br>`ch_palace_coffer` 칸 86,36: DC 20.0<br>`ch_tax_box` 칸 72,16: DC 20.0<br>`ch_court_shelf` 칸 82,16: DC 15.0<br>`ch_star_box` 칸 135,14: DC 15.0<br>`ch_vestry` 칸 149,14: DC 10.0<br>`ch_apoth_drawer` 칸 101,52: DC 15.0<br>`ch_printer_till` 칸 107,80: DC 10.0<br>`ch_tavern_till` 칸 86,114: DC 10.0<br>`ch_armorer_chest` 칸 138,99: DC 20.0 |
 | 대화 선택지 | 없음 |
 | 예상 결과 | 열쇠가 없으면 자물쇠 따기 판정을 한다<br>실패하면 열리지 않는다 |
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/calledan.json:802` |
+| 원본 | `data/maps/calledan.json:822` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -211,22 +211,22 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [종골](../02_World_and_Maps/drowned_bells.md) |
 
-## UC-012 종골: 잠긴 물건 8개
+## UC-012 종골: 잠긴 물건 9개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-012 |
-| 목적 | 종골: 잠긴 물건 8개 |
+| 목적 | 종골: 잠긴 물건 9개 |
 | 시작 조건 | 종골 |
 | 빠른 시작 | `godot --path . -- --map=drowned_bells --level=3 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 열쇠 없이 |
-| 행동 | `quarry_chest` 칸 15,5: DC 15.0<br>`street_chest` 칸 27,42: DC 15.0<br>`vault_door` 칸 184,32: DC 20.0<br>`founder_chest` 칸 184,30: DC 0.0<br>`ringer_locker` 칸 216,9: DC 25.0<br>`db_oda_chest` 칸 40,11: DC 15.0<br>`db_sunk_box_1` 칸 30,35: DC 15.0<br>`db_sunk_box_3` 칸 49,48: DC 10.0 |
+| 행동 | `db_hag_chest` 칸 77,29: DC 15.0<br>`quarry_chest` 칸 15,5: DC 15.0<br>`street_chest` 칸 27,42: DC 15.0<br>`vault_door` 칸 184,32: DC 20.0<br>`founder_chest` 칸 184,30: DC 0.0<br>`ringer_locker` 칸 216,9: DC 25.0<br>`db_oda_chest` 칸 40,11: DC 15.0<br>`db_sunk_box_1` 칸 30,35: DC 15.0<br>`db_sunk_box_3` 칸 49,48: DC 10.0 |
 | 대화 선택지 | 없음 |
 | 예상 결과 | 열쇠가 없으면 자물쇠 따기 판정을 한다<br>실패하면 열리지 않는다 |
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/drowned_bells.json:290` |
+| 원본 | `data/maps/drowned_bells.json:195` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [종골](../02_World_and_Maps/drowned_bells.md) |
 
@@ -264,7 +264,7 @@
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/ember_road.json:655` |
+| 원본 | `data/maps/ember_road.json:670` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [언덕길](../02_World_and_Maps/ember_road.md) |
 
@@ -302,7 +302,7 @@
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/frozen_ford.json:403` |
+| 원본 | `data/maps/frozen_ford.json:410` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) |
 
@@ -435,7 +435,7 @@
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/high_pass.json:74` |
+| 원본 | `data/maps/high_pass.json:82` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [고갯길](../02_World_and_Maps/high_pass.md) |
 
@@ -458,22 +458,22 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 
-## UC-025 저녁의 집 본원: 잠긴 물건 4개
+## UC-025 저녁의 집 본원: 잠긴 물건 5개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-025 |
-| 목적 | 저녁의 집 본원: 잠긴 물건 4개 |
+| 목적 | 저녁의 집 본원: 잠긴 물건 5개 |
 | 시작 조건 | 저녁의 집 본원 |
 | 빠른 시작 | `godot --path . -- --map=house_of_evening --level=7 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 열쇠 없이 |
-| 행동 | `main_gate` 칸 82,118: DC 20.0<br>`sewer_grate` 칸 43,30: DC 20.0<br>`abbess_chest` 칸 116,62: DC 15.0<br>`dorm_cellar_box` 칸 117,114: DC 10.0 |
+| 행동 | `he_pilgrims_chest` 칸 34,88: DC 15.0<br>`main_gate` 칸 82,118: DC 20.0<br>`sewer_grate` 칸 43,30: DC 20.0<br>`abbess_chest` 칸 116,62: DC 15.0<br>`dorm_cellar_box` 칸 117,114: DC 10.0 |
 | 대화 선택지 | 없음 |
 | 예상 결과 | 열쇠가 없으면 자물쇠 따기 판정을 한다<br>실패하면 열리지 않는다 |
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/house_of_evening.json:257` |
+| 원본 | `data/maps/house_of_evening.json:323` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 
@@ -496,22 +496,22 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [하루장터](../02_World_and_Maps/lent_market.md) |
 
-## UC-027 하루장터: 잠긴 물건 6개
+## UC-027 하루장터: 잠긴 물건 7개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-027 |
-| 목적 | 하루장터: 잠긴 물건 6개 |
+| 목적 | 하루장터: 잠긴 물건 7개 |
 | 시작 조건 | 하루장터 |
 | 빠른 시작 | `godot --path . -- --map=lent_market --level=6 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 열쇠 없이 |
-| 행동 | `sift_yard_door` 칸 69,62: DC 20.0<br>`roof_chest` 칸 62,47: DC 15.0<br>`sift_chest` 칸 139,26: DC 15.0<br>`archive_chest` 칸 194,6: DC 15.0<br>`hours_door` 칸 187,30: DC 20.0<br>`hours_chest` 칸 192,33: DC 15.0 |
+| 행동 | `lm_gladiator_chest` 칸 19,13: DC 15.0<br>`sift_yard_door` 칸 69,62: DC 20.0<br>`roof_chest` 칸 62,47: DC 15.0<br>`sift_chest` 칸 139,26: DC 15.0<br>`archive_chest` 칸 194,6: DC 15.0<br>`hours_door` 칸 187,30: DC 20.0<br>`hours_chest` 칸 192,33: DC 15.0 |
 | 대화 선택지 | 없음 |
 | 예상 결과 | 열쇠가 없으면 자물쇠 따기 판정을 한다<br>실패하면 열리지 않는다 |
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/lent_market.json:881` |
+| 원본 | `data/maps/lent_market.json:733` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [하루장터](../02_World_and_Maps/lent_market.md) |
 
@@ -644,7 +644,7 @@
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/noonhold.json:81` |
+| 원본 | `data/maps/noonhold.json:92` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
@@ -667,22 +667,22 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [옛 천문관](../02_World_and_Maps/old_observatory.md) |
 
-## UC-036 옛 천문관: 잠긴 물건 5개
+## UC-036 옛 천문관: 잠긴 물건 7개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-036 |
-| 목적 | 옛 천문관: 잠긴 물건 5개 |
+| 목적 | 옛 천문관: 잠긴 물건 7개 |
 | 시작 조건 | 옛 천문관 |
 | 빠른 시작 | `godot --path . -- --map=old_observatory --level=8 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 열쇠 없이 |
-| 행동 | `observatory_door` 칸 40,29: DC 20.0<br>`stacks_chest` 칸 33,27: DC 15.0<br>`calc_office_chest` 칸 143,21: DC 20.0<br>`ring_chest` 칸 137,43: DC 20.0<br>`dome_chest` 칸 184,20: DC 15.0 |
+| 행동 | `ob_golem_chest` 칸 65,39: DC 15.0<br>`ob_mage_chest` 칸 12,53: DC 15.0<br>`observatory_door` 칸 40,29: DC 20.0<br>`stacks_chest` 칸 33,27: DC 15.0<br>`calc_office_chest` 칸 143,21: DC 20.0<br>`ring_chest` 칸 137,43: DC 20.0<br>`dome_chest` 칸 184,20: DC 15.0 |
 | 대화 선택지 | 없음 |
 | 예상 결과 | 열쇠가 없으면 자물쇠 따기 판정을 한다<br>실패하면 열리지 않는다 |
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/old_observatory.json:15` |
+| 원본 | `data/maps/old_observatory.json:53` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [옛 천문관](../02_World_and_Maps/old_observatory.md) |
 
@@ -705,22 +705,22 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [올루네 사원](../02_World_and_Maps/olune_sanctum.md) |
 
-## UC-038 올루네 사원: 잠긴 물건 3개
+## UC-038 올루네 사원: 잠긴 물건 4개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-038 |
-| 목적 | 올루네 사원: 잠긴 물건 3개 |
+| 목적 | 올루네 사원: 잠긴 물건 4개 |
 | 시작 조건 | 올루네 사원 |
 | 빠른 시작 | `godot --path . -- --map=olune_sanctum --level=9 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 열쇠 없이 |
-| 행동 | `os_chimera_chest` 칸 76,53: DC 15.0<br>`crypt_chest` 칸 142,15: DC 15.0<br>`chapel_chest` 칸 160,27: DC 15.0 |
+| 행동 | `os_oni_chest` 칸 27,29: DC 20.0<br>`os_chimera_chest` 칸 76,53: DC 15.0<br>`crypt_chest` 칸 142,15: DC 15.0<br>`chapel_chest` 칸 160,27: DC 15.0 |
 | 대화 선택지 | 없음 |
 | 예상 결과 | 열쇠가 없으면 자물쇠 따기 판정을 한다<br>실패하면 열리지 않는다 |
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/olune_sanctum.json:136` |
+| 원본 | `data/maps/olune_sanctum.json:147` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [올루네 사원](../02_World_and_Maps/olune_sanctum.md) |
 
@@ -743,36 +743,36 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [일곱째 관문](../02_World_and_Maps/seventh_gate.md) |
 
-## UC-040 일곱째 관문: 잠긴 물건 2개
+## UC-040 일곱째 관문: 잠긴 물건 4개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-040 |
-| 목적 | 일곱째 관문: 잠긴 물건 2개 |
+| 목적 | 일곱째 관문: 잠긴 물건 4개 |
 | 시작 조건 | 일곱째 관문 |
 | 빠른 시작 | `godot --path . -- --map=seventh_gate --level=8 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 열쇠 없이 |
-| 행동 | `kas_chest` 칸 130,29: DC 15.0<br>`wall_chest` 칸 160,46: DC 15.0 |
+| 행동 | `sg_vampires_chest` 칸 10,36: DC 15.0<br>`sg_mummies_chest` 칸 35,18: DC 15.0<br>`kas_chest` 칸 130,29: DC 15.0<br>`wall_chest` 칸 160,46: DC 15.0 |
 | 대화 선택지 | 없음 |
 | 예상 결과 | 열쇠가 없으면 자물쇠 따기 판정을 한다<br>실패하면 열리지 않는다 |
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/seventh_gate.json:342` |
+| 원본 | `data/maps/seventh_gate.json:943` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [일곱째 관문](../02_World_and_Maps/seventh_gate.md) |
 
-## UC-041 별배 무덤: 조건이 없으면 보이지 않아야 할 말 12개
+## UC-041 별배 무덤: 조건이 없으면 보이지 않아야 할 말 13개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-041 |
-| 목적 | 별배 무덤: 조건이 없으면 보이지 않아야 할 말 12개 |
+| 목적 | 별배 무덤: 조건이 없으면 보이지 않아야 할 말 13개 |
 | 시작 조건 | 별배 무덤. 깃발을 켜지 않은 상태 |
 | 빠른 시작 | `godot --path . -- --map=starwreck --level=7 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 기본 파티(파이터, 로그) |
 | 행동 | 아래 대화를 열어 그 말이 보이지 않는지 본다. 이야기 순서를 거스르지 않고 확인하려면 새 게임에서 그 맵에 처음 닿았을 때 본다. |
-| 대화 선택지 | [sq_osk](../04_Dialogue_Database/sq_osk.md)/wait 1번 「다섯 개 다 찾았어요.」: [소지품: star_rivet*5]<br>[sq_osk](../04_Dialogue_Database/sq_osk.md)/wait 3번 「이거, 값이 꽤 나가던데요.」: [소지품: star_rivet]<br>[sq_osk](../04_Dialogue_Database/sq_osk.md)/after_kept 1번 「…이거, 가져가세요.」: [소지품: star_rivet*5]<br>[sw_ain](../04_Dialogue_Database/sw_ain.md)/years 1번 「북쪽 굴에 돌무더기가 여덟 있어요.」: `sw_survivors`<br>[sw_ain](../04_Dialogue_Database/sw_ain.md)/years 3번 「별판이 열다섯 해 치 어긋나 있어요. 당신 계산은 맞았어요.…」: ([직업: wizard] 또는 [배경: sage] 또는 [종족: astran]) 그리고 꺼짐(`tl_chart_said`)<br>[sw_ain](../04_Dialogue_Database/sw_ain.md)/crew 2번 「(이렌) 아인. 나야. 데리러 못 와서… 미안해.」: [동행: iren]<br>[sw_ain](../04_Dialogue_Database/sw_ain.md)/choice 3번 「(이세른) 그 별판의 기록을 제가 받아도 될까요? 저도 정확…」: [동행: isern] 그리고 꺼짐(`sw_heart_broken`)<br>[sw_ain_camp](../04_Dialogue_Database/sw_ain_camp.md)/greet 2번 「(이렌의 쪽지를 건넨다)」: `sw_survivors` 그리고 꺼짐(`sw_note_given`)<br>[sw_captain](../04_Dialogue_Database/sw_captain.md)/greet 1번 「당직 교대하러 왔어요. 별판, 종, 돛, 심장 순서로요.」: `sw_order_known`<br>[sw_madi](../04_Dialogue_Database/sw_madi.md)/greet 3번 「별심장이라는 거, 들어 봤어요?」: (`sw_heart_seen` 또는 `sw_heard_ship`)<br>[sw_madi](../04_Dialogue_Database/sw_madi.md)/greet 4번 「(별심장 조각을 내민다) 이거, 살래요? (금화 400)」: `sw_heart_broken` 그리고 꺼짐(`sw_shard_sold`)<br>[sw_warden](../04_Dialogue_Database/sw_warden.md)/greet 1번 「하늘이 부르면, 우리가 간다.」: `sw_watchword` |
+| 대화 선택지 | [sq_osk](../04_Dialogue_Database/sq_osk.md)/wait 1번 「다섯 개 다 찾았어요.」: [소지품: star_rivet*5]<br>[sq_osk](../04_Dialogue_Database/sq_osk.md)/wait 3번 「이거, 값이 꽤 나가던데요.」: [소지품: star_rivet]<br>[sq_osk](../04_Dialogue_Database/sq_osk.md)/after_kept 1번 「…이거, 가져가세요.」: [소지품: star_rivet*5]<br>[sw_ain](../04_Dialogue_Database/sw_ain.md)/years 1번 「북쪽 굴에 돌무더기가 여덟 있어요.」: `sw_survivors`<br>[sw_ain](../04_Dialogue_Database/sw_ain.md)/years 3번 「별판이 열다섯 해 치 어긋나 있어요. 당신 계산은 맞았어요.…」: ([직업: wizard] 또는 [배경: sage] 또는 [종족: astran]) 그리고 꺼짐(`tl_chart_said`)<br>[sw_ain](../04_Dialogue_Database/sw_ain.md)/crew 2번 「(이렌) 아인. 나야. 데리러 못 와서… 미안해.」: [동행: iren]<br>[sw_ain](../04_Dialogue_Database/sw_ain.md)/choice 3번 「(이세른) 그 별판의 기록을 제가 받아도 될까요? 저도 정확…」: [동행: isern] 그리고 꺼짐(`sw_heart_broken`)<br>[sw_ain_camp](../04_Dialogue_Database/sw_ain_camp.md)/greet 2번 「(이렌의 쪽지를 건넨다)」: `sw_survivors` 그리고 꺼짐(`sw_note_given`)<br>[sw_captain](../04_Dialogue_Database/sw_captain.md)/greet 1번 「당직 교대하러 왔어요. 별판, 종, 돛, 심장 순서로요.」: `sw_order_known`<br>[sw_madi](../04_Dialogue_Database/sw_madi.md)/greet 3번 「별심장이라는 거, 들어 봤어요?」: (`sw_heart_seen` 또는 `sw_heard_ship`)<br>[sw_madi](../04_Dialogue_Database/sw_madi.md)/greet 4번 「(별심장 조각을 내민다) 이거, 살래요? (금화 400)」: `sw_heart_broken` 그리고 꺼짐(`sw_shard_sold`)<br>[sw_madi](../04_Dialogue_Database/sw_madi.md)/waiting 1번 「(별심장 조각을 내민다) 이거, 살래요? (금화 400)」: `sw_heart_broken` 그리고 꺼짐(`sw_shard_sold`)<br>[sw_warden](../04_Dialogue_Database/sw_warden.md)/greet 1번 「하늘이 부르면, 우리가 간다.」: `sw_watchword` |
 | 예상 결과 | 조건을 채우지 않으면 목록에 나오지 않는다. 회색으로도 보이지 않는다<br>조건을 채우면 나온다 |
 | 확인할 월드 상태 | 바뀌는 깃발 없음 |
 | 후속 콘텐츠 | 없음 |
@@ -796,7 +796,7 @@
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/starwreck.json:181` |
+| 원본 | `data/maps/starwreck.json:193` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [별배 무덤](../02_World_and_Maps/starwreck.md) |
 
@@ -895,22 +895,22 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
-## UC-048 바르탄 영지: 잠긴 물건 8개
+## UC-048 바르탄 영지: 잠긴 물건 11개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-048 |
-| 목적 | 바르탄 영지: 잠긴 물건 8개 |
+| 목적 | 바르탄 영지: 잠긴 물건 11개 |
 | 시작 조건 | 바르탄 영지 |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 열쇠 없이 |
-| 행동 | `vm_cult_chest` 칸 96,65: DC 15.0<br>`servant_door` 칸 50,34: DC 15.0<br>`cellar_door` 칸 61,29: DC 25.0<br>`relic_chest` 칸 62,27: DC 20.0<br>`manor_strongbox` 칸 77,31: DC 15.0<br>`gallery_chest` 칸 218,14: DC 15.0<br>`bf_plinth_chest` 칸 143,24: DC 15.0<br>`east_wing_chest` 칸 266,86: DC 15.0 |
+| 행동 | `vm_deserters_chest` 칸 105,12: DC 15.0<br>`vm_graves_chest` 칸 84,76: DC 15.0<br>`vm_wererats_chest` 칸 55,12: DC 10.0<br>`vm_cult_chest` 칸 96,65: DC 15.0<br>`servant_door` 칸 50,34: DC 15.0<br>`cellar_door` 칸 61,29: DC 25.0<br>`relic_chest` 칸 62,27: DC 20.0<br>`manor_strongbox` 칸 77,31: DC 15.0<br>`gallery_chest` 칸 218,14: DC 15.0<br>`bf_plinth_chest` 칸 143,24: DC 15.0<br>`east_wing_chest` 칸 266,86: DC 15.0 |
 | 대화 선택지 | 없음 |
 | 예상 결과 | 열쇠가 없으면 자물쇠 따기 판정을 한다<br>실패하면 열리지 않는다 |
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/vartan_march.json:478` |
+| 원본 | `data/maps/vartan_march.json:514` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -933,21 +933,21 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) |
 
-## UC-050 바르탄, 먹힌 뒤: 잠긴 물건 2개
+## UC-050 바르탄, 먹힌 뒤: 잠긴 물건 3개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-050 |
-| 목적 | 바르탄, 먹힌 뒤: 잠긴 물건 2개 |
+| 목적 | 바르탄, 먹힌 뒤: 잠긴 물건 3개 |
 | 시작 조건 | 바르탄, 먹힌 뒤 |
 | 빠른 시작 | `godot --path . -- --map=vartan_swallowed --level=6 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 열쇠 없이 |
-| 행동 | `servant_door` 칸 50,34: DC 15.0<br>`bf_plinth_chest` 칸 143,24: DC 15.0 |
+| 행동 | `vs_nightmares_chest` 칸 140,71: DC 15.0<br>`servant_door` 칸 50,34: DC 15.0<br>`bf_plinth_chest` 칸 143,24: DC 15.0 |
 | 대화 선택지 | 없음 |
 | 예상 결과 | 열쇠가 없으면 자물쇠 따기 판정을 한다<br>실패하면 열리지 않는다 |
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/vartan_swallowed.json:54` |
+| 원본 | `data/maps/vartan_swallowed.json:78` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) |

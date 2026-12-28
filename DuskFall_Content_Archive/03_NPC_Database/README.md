@@ -1,6 +1,6 @@
 # 인물 데이터베이스
 
-인물 324명(동료 8명 포함), 무리·이름 없는 인물 묶음 21개(47명), 사물·짐승·공용 화자 12개.
+인물 325명(동료 8명 포함), 무리·이름 없는 인물 묶음 21개(47명), 사물·짐승·공용 화자 12개.
 
 파일: [npcs.json](npcs.json) · [npcs.csv](npcs.csv) · [npc_lines.csv](npc_lines.csv) · [무리](_groups.md) · [사물·짐승·공용 화자](_voices.md)
 
@@ -80,7 +80,7 @@
 | [길 잃은 아이](../03_NPC_Database/ashbrook_vale__winny.md) | `red_door` | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 1 | 9 | [집이 어느 쪽이야](../05_Quest_Database/sq_red_door.md) | 중립 | — | 구현 완료 |
 | [회색귀 두목 그루샥](../03_NPC_Database/grushak.md) | `road_goblins`, `greyears` | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) | 3 | 28 | [움푹 땅의 회색귀](../05_Quest_Database/ashbrook_hollow.md), [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md), [회색귀의 옛 굴](../05_Quest_Database/sq_greyear_warren.md), [어미버섯](../05_Quest_Database/sq_mother_cap.md) | 적 | — | 구현 완료 |
 | [쓰러진 상인 하몬](../03_NPC_Database/hamon.md) | — | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 1 | 7 | [반해 낙인](../05_Quest_Database/mq_halfsun.md), [잿개울의 치유사](../05_Quest_Database/mq_healer.md), [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) | 중립 | — | 구현 완료 |
-| [밭에 사는 회색귀](../03_NPC_Database/ashbrook_vale__farm_settler_a.md) | `settled_goblins` | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 1 | 2 | — | 중립 | — | 구현 완료 |
+| [밭에 사는 회색귀](../03_NPC_Database/ashbrook_vale__farm_settler_a.md) | `settled_goblins` | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 1 | 3 | — | 중립 | — | 구현 완료 |
 | [밭에 사는 회색귀](../03_NPC_Database/ashbrook_vale__farm_settler_b.md) | `settled_goblins` | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 1 | 2 | — | 중립 | — | 구현 완료 |
 | [밭에 사는 회색귀](../03_NPC_Database/ashbrook_vale__farm_settler_c.md) | `settled_goblins` | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 1 | 2 | — | 중립 | — | 구현 완료 |
 | [통행소 산적](../03_NPC_Database/ashbrook_vale__toll_boss.md) | `toll_bandits` | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 1 | 10 | [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md) | 적 | — | 구현 완료 |
@@ -292,7 +292,7 @@
 | [카스 엘스](../03_NPC_Database/kas.md) | — | [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | 1 | 5 | [반해 낙인](../05_Quest_Database/mq_halfsun.md), [일곱 닻](../05_Quest_Database/mq_seven_anchors.md), [서쪽 망루의 닻](../05_Quest_Database/sq_first_anchor.md) | 중립 | — | 구현 완료 |
 | [별 줍는 노인](../03_NPC_Database/osk.md) | `wreck_folk` | [별배 무덤](../02_World_and_Maps/starwreck.md) | 1 | 17 | [별 줍는 사람](../05_Quest_Database/sq_star_picker.md) | 중립 | — | 구현 완료 |
 | [시계지기 유그](../03_NPC_Database/yug.md) | `folk` | [별배 무덤](../02_World_and_Maps/starwreck.md) | 1 | 9 | [스무 해째 추락](../05_Quest_Database/sq_long_fall.md) | 중립 | — | 구현 완료 |
-| [유리 줍는 마디](../03_NPC_Database/madi.md) | `folk` | [별배 무덤](../02_World_and_Maps/starwreck.md) | 1 | 5 | — | 중립 | 있음 | 구현 완료 |
+| [유리 줍는 마디](../03_NPC_Database/madi.md) | `folk` | [별배 무덤](../02_World_and_Maps/starwreck.md) | 1 | 6 | — | 중립 | 있음 | 구현 완료 |
 | [항해사 아인](../03_NPC_Database/ain.md) | `folk` | [별배 무덤](../02_World_and_Maps/starwreck.md) | 2 | 15 | [마지막 항해사](../05_Quest_Database/sq_navigator.md) | 중립 | — | 구현 완료 |
 | [선장 오르마](../03_NPC_Database/starwreck__echo_0.md) | `sw_crew` | [별배 무덤](../02_World_and_Maps/starwreck.md) | 1 | 7 | [스무 해째 추락](../05_Quest_Database/sq_long_fall.md) | 적 | — | 구현 완료 |
 | [별심장 파수](../03_NPC_Database/heart_warden.md) | `sw_heart` | [별배 무덤](../02_World_and_Maps/starwreck.md) | 1 | 4 | — | 적 | — | 구현 완료 |
@@ -309,6 +309,7 @@
 | [하다](../03_NPC_Database/vartan_march__hada.md) | `refugees` | [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 1 | 8 | — | 중립 | — | 구현 완료 |
 | [오빈](../03_NPC_Database/vartan_march__obin.md) | `refugees` | [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 1 | 2 | — | 중립 | — | 구현 완료 |
 | [젠트](../03_NPC_Database/vartan_march__jent.md) | `refugees` | [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 1 | 2 | — | 중립 | — | 구현 완료 |
+| [넬](../03_NPC_Database/vartan_march__manor_nell.md) | `vartan_kitchen` | [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 1 | 9 | — | 중립 | — | 구현 완료 |
 | [피난민](../03_NPC_Database/vartan_march__refugee_0.md) | `refugees` | [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 1 | 2 | — | 중립 | — | 구현 완료 |
 | [피난민](../03_NPC_Database/vartan_march__refugee_1.md) | `refugees` | [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 1 | 2 | — | 중립 | — | 구현 완료 |
 | [피난민](../03_NPC_Database/vartan_march__refugee_2.md) | `refugees` | [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 1 | 2 | — | 중립 | — | 구현 완료 |
@@ -316,7 +317,7 @@
 | [피난민](../03_NPC_Database/vartan_march__refugee_4.md) | `refugees` | [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 1 | 2 | — | 중립 | — | 구현 완료 |
 | [피난민](../03_NPC_Database/vartan_march__refugee_5.md) | `refugees` | [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 1 | 2 | — | 중립 | — | 구현 완료 |
 | [피난민](../03_NPC_Database/vartan_march__refugee_6.md) | `refugees` | [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 1 | 2 | — | 중립 | — | 구현 완료 |
-| [피난민](../03_NPC_Database/vartan_march__refugee_7.md) | `refugees` | [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 1 | 2 | — | 중립 | — | 구현 완료 |
+| [피난민](../03_NPC_Database/vartan_march__refugee_7.md) | `refugees` | [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 1 | 5 | — | 중립 | — | 구현 완료 |
 | [저녁의 집 수사](../03_NPC_Database/vartan_march__house_monk.md) | `house` | [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 1 | 3 | — | 중립 | — | 구현 완료 |
 | [바르탄 병사](../03_NPC_Database/vartan_march__manor_guard_0.md) | `vartan_manor` | [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 1 | 2 | — | 중립 | — | 구현 완료 |
 | [바르탄 병사](../03_NPC_Database/vartan_march__manor_guard_1.md) | `vartan_manor` | [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 1 | 2 | — | 중립 | — | 구현 완료 |

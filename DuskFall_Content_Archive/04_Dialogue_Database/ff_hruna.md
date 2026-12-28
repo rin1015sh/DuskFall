@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [서리 거인 흐루나](../03_NPC_Database/ff_hruna.md)에게 말 걸기(칸 38,20) | 꺼짐(`dead_ff_hruna`) | `data/maps/frozen_ford.json:79` |
+| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [서리 거인 흐루나](../03_NPC_Database/ff_hruna.md)에게 말 걸기(칸 38,20) | 꺼짐(`dead_ff_hruna`) | `data/maps/frozen_ford.json:85` |
 
 ## 시작 노드
 

@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 46,34 | `bean_market` | 중립 | 꺼짐(`wn_mother_left`) | [sq_bean](../04_Dialogue_Database/sq_bean.md) | `data/maps/lent_market.json:130` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 46,34 | `bean_market` | 중립 | 꺼짐(`wn_mother_left`) | [sq_bean](../04_Dialogue_Database/sq_bean.md) | `data/maps/lent_market.json:139` |
 
 겉모습: 인형 설정 `{"hair": "#8a6428", "skin": "#c89a4a", "skin2": "#ecd8a8"}` · 그림 `res://assets/actors/monsters/frost_wolf.webp`
 

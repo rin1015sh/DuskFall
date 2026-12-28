@@ -2,7 +2,7 @@
 
 [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)에서 켜지는 깃발 가운데 퀘스트나 에필로그가 읽는 것만 그렸다. 마름모는 대화, 노란 칸은 깃발, 초록은 퀘스트 완료·실패, 보라는 에필로그 장면, 점선은 조건이다. 화살표 글은 고르는 말이다.
 
-화살표 글은 그 결과로 가는 가장 짧은 길에서 마지막으로 고르는 말과 그 길의 마지막 판정이다. 다른 길은 대화 문서에 있다. 화살표 56개의 근거 줄은 [story_edges.json](story_edges.json)에 있다.
+화살표 글은 그 결과로 가는 가장 짧은 길에서 마지막으로 고르는 말과 그 길의 마지막 판정이다. 다른 길은 대화 문서에 있다. 화살표 58개의 근거 줄은 [story_edges.json](story_edges.json)에 있다.
 
 ```mermaid
 flowchart LR
@@ -50,6 +50,8 @@ flowchart LR
   n35["회색귀 옛 굴 구역 버섯밭 계단<br/>구역의 적을 모두 처리(쓰러뜨리거나 평화…"]:::dlg
   n36(["zone_cleared:warren"]):::flag
   n37(["gw_claw_read"]):::flag
+  n38(["gw_grushak_home"]):::flag
+  n39(["에필로그<br/>byroads/grushak_home"]):::epi
   n0 -->|"(지도를 받는다)"| n1
   n2 --> n1
   n1 --> n3
@@ -106,6 +108,8 @@ flowchart LR
   n36 --> n3
   n2 --> n37
   n37 --> n3
+  n0 -->|"조심해서 가."| n38
+  n38 --> n39
 ```
 
 ## 이 그림의 대화

@@ -165,7 +165,7 @@ flowchart TD
 
 조건: 구역 정리 `hollow`
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 고블린 움푹 땅 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:hollow` · `data/maps/ashbrook_vale.json:838`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 고블린 움푹 땅 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:hollow` · `data/maps/ashbrook_vale.json:852`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 구역 정리 경험치
 
 ## 결과가 바꾸는 것

@@ -85,12 +85,12 @@ flowchart TD
 
 **대화 태그 `db_ledger`**
 
-- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 수문 장부 `sluice_ledger` (살펴보기 성공) · `data/maps/drowned_bells.json:411`
+- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 수문 장부 `sluice_ledger` (살펴보기 성공) · `data/maps/drowned_bells.json:424`
 
 **대화 태그 `db_letter`**
 
-- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 책상 위의 편지 `hagen_letter` (살펴보기 성공) · `data/maps/drowned_bells.json:869`
-- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 책상 위의 편지 `hagen_letter` (살펴보기 실패) · `data/maps/drowned_bells.json:869`
+- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 책상 위의 편지 `hagen_letter` (살펴보기 성공) · `data/maps/drowned_bells.json:886`
+- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 책상 위의 편지 `hagen_letter` (살펴보기 실패) · `data/maps/drowned_bells.json:886`
 
 **`db_renna_witness`**
 
@@ -141,7 +141,7 @@ flowchart TD
 
 조건: 대화 태그 `db_ledger`
 
-- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 수문 장부 `sluice_ledger` (살펴보기 성공) → [`db_ledger`](../10_World_State_and_Flags/flags_def.md#db_ledger) · `data/maps/drowned_bells.json:411`
+- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 수문 장부 `sluice_ledger` (살펴보기 성공) → [`db_ledger`](../10_World_State_and_Flags/flags_def.md#db_ledger) · `data/maps/drowned_bells.json:424`
 
 ### letter
 
@@ -151,8 +151,8 @@ flowchart TD
 
 조건: 대화 태그 `db_letter`
 
-- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 책상 위의 편지 `hagen_letter` (살펴보기 성공) → [`db_letter`](../10_World_State_and_Flags/flags_def.md#db_letter) · `data/maps/drowned_bells.json:869`
-- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 책상 위의 편지 `hagen_letter` (살펴보기 실패) → [`db_letter`](../10_World_State_and_Flags/flags_def.md#db_letter) · `data/maps/drowned_bells.json:869`
+- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 책상 위의 편지 `hagen_letter` (살펴보기 성공) → [`db_letter`](../10_World_State_and_Flags/flags_def.md#db_letter) · `data/maps/drowned_bells.json:886`
+- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 책상 위의 편지 `hagen_letter` (살펴보기 실패) → [`db_letter`](../10_World_State_and_Flags/flags_def.md#db_letter) · `data/maps/drowned_bells.json:886`
 
 ### confessed — 완료
 
@@ -196,7 +196,7 @@ flowchart TD
 
 조건: 깃발 `dead_oda_belm`
 
-- [종골](../02_World_and_Maps/drowned_bells.md)의 [촌장 오다 벨름](../03_NPC_Database/oda_belm.md)(`oda`) (조건 꺼짐(`db_oda_left`) 그리고 꺼짐(`dead_oda_belm`); `oda` 죽음) → [`dead_oda_belm`](../10_World_State_and_Flags/flags_def.md#dead_oda_belm) · `data/maps/drowned_bells.json:40`
+- [종골](../02_World_and_Maps/drowned_bells.md)의 [촌장 오다 벨름](../03_NPC_Database/oda_belm.md)(`oda`) (조건 꺼짐(`db_oda_left`) 그리고 꺼짐(`dead_oda_belm`); `oda` 죽음) → [`dead_oda_belm`](../10_World_State_and_Flags/flags_def.md#dead_oda_belm) · `data/maps/drowned_bells.json:49`
 
 ## 닫히는 조건
 

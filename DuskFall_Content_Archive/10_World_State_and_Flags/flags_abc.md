@@ -33,6 +33,7 @@
 - 바꿈: 대화 [recruit_leonic/ledger](../04_Dialogue_Database/recruit_leonic.md#node-ledger) 선택지 2 — 선택지 조건
 - 바꿈: 대화 [tithe_night](../04_Dialogue_Database/tithe_night.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 바꿈: 대화 [vartan_steward/greet](../04_Dialogue_Database/vartan_steward.md#node-greet) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [vm_camp_night](../04_Dialogue_Database/vm_camp_night.md) — 긴 휴식 장면 조건(꺼져 있어야 함)
 - 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel`) — 인물·적 등장 조건
 - 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [저녁의 집 수사](../03_NPC_Database/amber_fields__debt_0.md)(`debt_0`) — 인물·적 등장 조건
 - 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [저녁의 집 수사](../03_NPC_Database/amber_fields__debt_0.md)(`debt_1`) — 인물·적 등장 조건
@@ -104,6 +105,7 @@
 - 바꿈: 대화 [vartan_steward/greet](../04_Dialogue_Database/vartan_steward.md#node-greet) 선택지 5 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [vartan_steward/greet](../04_Dialogue_Database/vartan_steward.md#node-greet) 선택지 6 — 선택지 조건
 - 바꿈: 대화 [vartan_steward/greet](../04_Dialogue_Database/vartan_steward.md#node-greet) 선택지 7 — 선택지 조건
+- 바꿈: 대화 [vm_camp_night](../04_Dialogue_Database/vm_camp_night.md) — 긴 휴식 장면 조건(꺼져 있어야 함)
 - 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [오렐 수사](../03_NPC_Database/orel.md)(`orel`) — 인물·적 등장 조건
 - 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [저녁의 집 수사](../03_NPC_Database/amber_fields__house_monk_0.md)(`house_monk_0`) — 인물·적 등장 조건
 - 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [저녁의 집 수사](../03_NPC_Database/amber_fields__house_monk_1.md)(`house_monk_1`) — 인물·적 등장 조건
@@ -148,7 +150,7 @@
 - 켬: 대화 [tithe_night/leonic_defy](../04_Dialogue_Database/tithe_night.md#node-leonic_defy) 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 (조건 [동행: leonic]; 설득(매력) DC 12 성공) · `data/dialogues/tithe_night.json:37`
 - 켬: 대화 [tithe_night/stand_down](../04_Dialogue_Database/tithe_night.md#node-stand_down) 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지키는 걸로요.」 (설득(매력) DC 18 성공) · `data/dialogues/tithe_night.json:61`
 - 켬: 대화 [tithe_night/fight](../04_Dialogue_Database/tithe_night.md#node-fight) 「그 줄 풀어. 두 번 말 안 해.」 (그 인물(대화 상대)이 쓰러지거나 물러나면) · `data/dialogues/tithe_night.json:63`
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) (조건 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`); `odric` 물러남(HP 25%)) · `data/maps/vartan_march.json:228`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) (조건 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`); `odric` 물러남(HP 25%)) · `data/maps/vartan_march.json:254`
 - 바꿈: 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 긴 휴식 장면 조건
 - 바꿈: 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 캠프 대화 조건
 - 바꿈: 대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 긴 휴식 장면 조건
@@ -174,6 +176,7 @@
 - 바꿈: 대화 [recruit_leonic/ledger](../04_Dialogue_Database/recruit_leonic.md#node-ledger) 선택지 2 — 선택지 조건
 - 바꿈: 대화 [tithe_night](../04_Dialogue_Database/tithe_night.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 바꿈: 대화 [vartan_steward/greet](../04_Dialogue_Database/vartan_steward.md#node-greet) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [vm_camp_night](../04_Dialogue_Database/vm_camp_night.md) — 긴 휴식 장면 조건(꺼져 있어야 함)
 - 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [로완의 누이 리스](../03_NPC_Database/amber_fields__lis_mill.md)(`lis_mill`) — 인물·적 등장 조건
 - 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [로완](../03_NPC_Database/amber_fields__rowan_mill.md)(`rowan_mill`) — 인물·적 등장 조건
 - 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [간장독 할머니](../03_NPC_Database/denna.md)(`denna_mill`) — 인물·적 등장 조건
@@ -271,6 +274,7 @@
 - 바꿈: 대화 [sq_rowan](../04_Dialogue_Database/sq_rowan.md) — 시작 노드 갈림(taken)
 - 바꿈: 대화 [sq_rowan](../04_Dialogue_Database/sq_rowan.md) — 시작 노드 갈림(mill)
 - 바꿈: 대화 [torvan_rine](../04_Dialogue_Database/torvan_rine.md) — 구역 진입 대화 조건
+- 바꿈: 대화 [vm_camp_night](../04_Dialogue_Database/vm_camp_night.md) — 긴 휴식 장면 조건(꺼져 있어야 함)
 - 바꿈: 퀘스트 [반해 낙인](../05_Quest_Database/mq_halfsun.md) — 퀘스트 단계 crossed
 - 바꿈: 퀘스트 [경계를 넘어](../05_Quest_Database/mq_crossing.md) — 퀘스트 단계 crossed (완료)
 - 바꿈: 종 `bell_2` — 종이 울리는 조건
@@ -340,6 +344,8 @@
 - 바꿈: 에필로그 `regions/sanctuary` — 에필로그 장면
 - 바꿈: 에필로그 `regions/den_pup` — 에필로그 장면
 - 바꿈: 에필로그 `regions/ashcloaks` — 에필로그 장면
+- 바꿈: 에필로그 `byroads/grushak_home` — 에필로그 장면
+- 바꿈: 에필로그 `byroads/mio_bell` — 에필로그 장면
 - 바꿈: 에필로그 `torvan/torvan_3` — 에필로그 장면
 - 바꿈: 에필로그 `isern/isern_3` — 에필로그 장면
 - 바꿈: 에필로그 `bruna/bruna_1` — 에필로그 장면
@@ -408,6 +414,8 @@
 - 바꿈: 에필로그 `regions/greyears_wake` — 에필로그 장면
 - 바꿈: 에필로그 `regions/den_pup` — 에필로그 장면
 - 바꿈: 에필로그 `regions/ashcloaks` — 에필로그 장면
+- 바꿈: 에필로그 `byroads/grushak_home` — 에필로그 장면
+- 바꿈: 에필로그 `byroads/mio_bell` — 에필로그 장면
 - 바꿈: 에필로그 `byroads/db_bell` — 에필로그 장면
 - 바꿈: 에필로그 `byroads/nh_dark` — 에필로그 장면
 - 바꿈: 에필로그 `byroads/nh_bright` — 에필로그 장면
@@ -618,7 +626,7 @@
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: dead, fight, min_fight, side_fight, x_erase
 
 - 켬: 대화 [ashcloak_ambush/withdraw](../04_Dialogue_Database/ashcloak_ambush.md#node-withdraw) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 성공) · `data/dialogues/ashcloak_ambush.json:250`
-- 켬: [언덕길](../02_World_and_Maps/ember_road.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) (`sayra` 물러남(HP 50%)) · `data/maps/ember_road.json:562`
+- 켬: [언덕길](../02_World_and_Maps/ember_road.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) (`sayra` 물러남(HP 50%)) · `data/maps/ember_road.json:571`
 - 바꿈: 대화 [ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md) — 시작 노드 갈림(settled)
 - 바꿈: 대화 [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md) — 구역 진입 대화 조건
 - 바꿈: 대화 [ashcloak_hunt/greet](../04_Dialogue_Database/ashcloak_hunt.md#node-greet) 선택지 1 — 선택지 조건
@@ -648,7 +656,7 @@
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
 - 켬: 대화 [ashcloak_ambush/fight](../04_Dialogue_Database/ashcloak_ambush.md#node-fight) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 실패; 그 인물(대화 상대)이 죽으면) · `data/dialogues/ashcloak_ambush.json:271`
-- 끔: [언덕길](../02_World_and_Maps/ember_road.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) (`sayra` 물러남) · `data/maps/ember_road.json:562`
+- 끔: [언덕길](../02_World_and_Maps/ember_road.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) (`sayra` 물러남) · `data/maps/ember_road.json:571`
 - 바꿈: 대화 [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md) — 구역 진입 대화 조건
 - 바꿈: 대화 [ashcloak_hunt/greet](../04_Dialogue_Database/ashcloak_hunt.md#node-greet) 선택지 3 — 선택지 조건
 - 바꿈: 대화 [kiln_couple](../04_Dialogue_Database/kiln_couple.md) — 시작 노드 갈림(after_slain)
@@ -712,7 +720,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 지름길 `91.0,22.0-210.0,33.0` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/ashbrook_vale.json:1765`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 지름길 `91.0,22.0-210.0,33.0` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/ashbrook_vale.json:1804`
 - 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 지름길 `91.0,22.0-210.0,33.0` — 지름길 열림
 
 ## bandit_toll_passed
@@ -1127,7 +1135,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 국경 표석 `border_stone` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1227`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 국경 표석 `border_stone` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1256`
 - 바꿈: 퀘스트 [떼어 간 석 줄](../05_Quest_Database/watch_inscription.md) — 퀘스트 시작
 
 ## brand_tinted
@@ -1243,7 +1251,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: dead, fight, min_fight, side_fight, x_erase
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 길가 사당 (조건 `bruna_fight_together`; 구역의 적을 모두 처리) · `data/maps/ashbrook_vale.json:1589`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 길가 사당 (조건 `bruna_fight_together`; 구역의 적을 모두 처리) · `data/maps/ashbrook_vale.json:1628`
 - 바꿈: 대화 [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) — 시작 노드 갈림(laid)
 - 바꿈: 대화 [recruit_bruna/greet](../04_Dialogue_Database/recruit_bruna.md#node-greet) 선택지 4 — 선택지 조건
 - 바꿈: 대화 [recruit_bruna/greet](../04_Dialogue_Database/recruit_bruna.md#node-greet) 선택지 7 — 선택지 조건(꺼져 있어야 함)
@@ -1310,7 +1318,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 통행세 판 `toll_board` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1416`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 통행세 판 `toll_board` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1445`
 - 바꿈: 대화 [recruit_bruna/ask](../04_Dialogue_Database/recruit_bruna.md#node-ask) 선택지 3 — 선택지 조건
 - 바꿈: 대화 [recruit_bruna/terms](../04_Dialogue_Database/recruit_bruna.md#node-terms) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [recruit_bruna/waiting](../04_Dialogue_Database/recruit_bruna.md#node-waiting) 선택지 2 — 선택지 조건
@@ -1673,63 +1681,63 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_a` (장치 작동) · `data/maps/calledan.json:876`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_a` (장치 작동) · `data/maps/calledan.json:899`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 화면 `mood13` — 빛과 색이 바뀜
 
 ## ca_lit_b
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_b` (장치 작동) · `data/maps/calledan.json:901`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_b` (장치 작동) · `data/maps/calledan.json:924`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 화면 `mood14` — 빛과 색이 바뀜
 
 ## ca_lit_c
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_c` (장치 작동) · `data/maps/calledan.json:926`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_c` (장치 작동) · `data/maps/calledan.json:949`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 화면 `mood15` — 빛과 색이 바뀜
 
 ## ca_lit_d
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_d` (장치 작동) · `data/maps/calledan.json:951`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_d` (장치 작동) · `data/maps/calledan.json:974`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 화면 `mood16` — 빛과 색이 바뀜
 
 ## ca_lit_e
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_e` (장치 작동) · `data/maps/calledan.json:976`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_e` (장치 작동) · `data/maps/calledan.json:999`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 화면 `mood17` — 빛과 색이 바뀜
 
 ## ca_lit_f
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_f` (장치 작동) · `data/maps/calledan.json:1001`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_f` (장치 작동) · `data/maps/calledan.json:1024`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 화면 `mood18` — 빛과 색이 바뀜
 
 ## ca_lit_g
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_g` (장치 작동) · `data/maps/calledan.json:1026`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_g` (장치 작동) · `data/maps/calledan.json:1049`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 화면 `mood19` — 빛과 색이 바뀜
 
 ## ca_roof_rope
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 지름길 `51.0,79.0-283.0,38.0` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/calledan.json:1653`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 지름길 `51.0,79.0-283.0,38.0` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/calledan.json:1685`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 지름길 `51.0,79.0-283.0,38.0` — 지름길 열림
 
 ## camp_roll_seen
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 피난민 명단 `camp_roll` (살펴보기 성공) · `data/maps/vartan_march.json:511`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 피난민 명단 `camp_roll` (살펴보기 성공) · `data/maps/vartan_march.json:562`
 - 바꿈: 대화 [recruit_leonic/greet](../04_Dialogue_Database/recruit_leonic.md#node-greet) 선택지 5 — 선택지 조건
 - 바꿈: 퀘스트 [점 찍힌 이름](../05_Quest_Database/leonic_roll.md) — 퀘스트 단계 roll
 
@@ -1744,7 +1752,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 수도원 기록부 `chapter_register` (살펴보기 성공) · `data/maps/amber_fields.json:2693`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 수도원 기록부 `chapter_register` (살펴보기 성공) · `data/maps/amber_fields.json:2738`
 - 바꾸는 것 없음
 
 ## charmed
@@ -2421,7 +2429,7 @@
 본 컷신 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 컷신 `vartan_arrive`([바르탄 영지](../02_World_and_Maps/vartan_march.md)) (컷신 재생) · `data/cutscenes/vartan_arrive.json:1`
-- 바꾸는 것 없음(한 번만 열리게 하는 엔진 표시)
+- 바꿈: 대화 [vm_camp_night](../04_Dialogue_Database/vm_camp_night.md) — 긴 휴식 장면 조건
 
 ## cut_vartan_border
 
@@ -2692,7 +2700,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 숯 부스러기가 떨어진 길 `charcoal_track_sign` (살펴보기 성공) · `data/maps/ember_road.json:1014`
+- 켬: [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 숯 부스러기가 떨어진 길 `charcoal_track_sign` (살펴보기 성공) · `data/maps/ember_road.json:1032`
 - 바꿈: 퀘스트 [검은손의 겨울](../05_Quest_Database/sq_charcoal.md) — 퀘스트 시작
 - 바꿈: 퀘스트 [검은손의 겨울](../05_Quest_Database/sq_charcoal.md) — 퀘스트 단계 sled
 

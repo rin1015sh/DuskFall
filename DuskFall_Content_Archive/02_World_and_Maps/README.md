@@ -1,6 +1,6 @@
 # 월드와 맵
 
-맵 41개(본편 35, 이어지지 않는 개발·시범 맵 6), 안의 장소 429곳.
+맵 41개(본편 35, 이어지지 않는 개발·시범 맵 6), 안의 장소 489곳.
 
 파일: [maps.json](maps.json) · [maps.csv](maps.csv) · [places.csv](places.csv) · [map_contents.csv](map_contents.csv)
 
@@ -94,46 +94,46 @@ flowchart LR
 | 맵 | 레벨 | 장소 | 인물 | 적 | 살펴보기 | 장치·상자 | 함정 | 대화 | 컷신 | 상태 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) | 1.0 | 10 | 8 | 8 | 4 | 21 | 0 | 6 | 1 | 구현 완료 |
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 2.0 | 14 | 20 | 25 | 27 | 35 | 5 | 26 | 3 | 구현 완료 |
-| [언덕길](../02_World_and_Maps/ember_road.md) | 3.0 | 7 | 4 | 13 | 16 | 19 | 4 | 6 | 2 | 구현 완료 |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 4.0 | 20 | 51 | 8 | 24 | 37 | 2 | 47 | 3 | 구현 완료 |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 2.0 | 19 | 20 | 39 | 32 | 40 | 5 | 26 | 3 | 구현 완료 |
+| [언덕길](../02_World_and_Maps/ember_road.md) | 3.0 | 10 | 4 | 22 | 19 | 22 | 4 | 6 | 2 | 구현 완료 |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 4.0 | 28 | 52 | 32 | 31 | 44 | 2 | 48 | 3 | 구현 완료 |
 
 ## 2막
 
 | 맵 | 레벨 | 장소 | 인물 | 적 | 살펴보기 | 장치·상자 | 함정 | 대화 | 컷신 | 상태 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 6.0 | 30 | 46 | 36 | 34 | 41 | 2 | 36 | 2 | 구현 완료 |
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 6.0 | 17 | 27 | 0 | 14 | 19 | 1 | 26 | 3 | 구현 완료 |
-| [옛 천문관](../02_World_and_Maps/old_observatory.md) | 7.0 | 14 | 0 | 7 | 9 | 12 | 0 | 3 | 2 | 구현 완료 |
-| [고갯길](../02_World_and_Maps/high_pass.md) | 7.0 | 5 | 1 | 3 | 4 | 3 | 0 | 1 | 1 | 구현 완료 |
-| [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | 7.0 | 25 | 6 | 9 | 22 | 13 | 1 | 8 | 3 | 구현 완료 |
-| [올루네 사원](../02_World_and_Maps/olune_sanctum.md) | 8.0 | 19 | 1 | 11 | 9 | 9 | 1 | 4 | 5 | 구현 완료 |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 6.0 | 37 | 46 | 60 | 41 | 48 | 2 | 36 | 2 | 구현 완료 |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 6.0 | 19 | 27 | 6 | 16 | 21 | 1 | 26 | 3 | 구현 완료 |
+| [옛 천문관](../02_World_and_Maps/old_observatory.md) | 7.0 | 20 | 0 | 22 | 15 | 18 | 0 | 3 | 2 | 구현 완료 |
+| [고갯길](../02_World_and_Maps/high_pass.md) | 7.0 | 7 | 1 | 7 | 6 | 5 | 0 | 1 | 1 | 구현 완료 |
+| [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | 7.0 | 30 | 6 | 28 | 27 | 18 | 1 | 8 | 3 | 구현 완료 |
+| [올루네 사원](../02_World_and_Maps/olune_sanctum.md) | 8.0 | 22 | 1 | 18 | 12 | 12 | 1 | 4 | 5 | 구현 완료 |
 | [호박 정원](../02_World_and_Maps/amber_garden.md) | 8.0 | 7 | 0 | 6 | 16 | 2 | 0 | 1 | 2 | 구현 완료 |
 
 ## 3막
 
 | 맵 | 레벨 | 장소 | 인물 | 적 | 살펴보기 | 장치·상자 | 함정 | 대화 | 컷신 | 상태 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 10.0 | 54 | 67 | 34 | 51 | 57 | 2 | 59 | 2 | 구현 완료 |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 10.0 | 57 | 67 | 51 | 54 | 60 | 2 | 59 | 2 | 구현 완료 |
 | [해시계탑](../02_World_and_Maps/gnomon.md) | 11.0 | 20 | 6 | 10 | 15 | 13 | 0 | 12 | 7 | 구현 완료 |
 
 ## 곁가지 지역
 
 | 맵 | 레벨 | 장소 | 인물 | 적 | 살펴보기 | 장치·상자 | 함정 | 대화 | 컷신 | 상태 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [종골](../02_World_and_Maps/drowned_bells.md) | 3.0 | 27 | 15 | 12 | 22 | 31 | 0 | 14 | 1 | 구현 완료 |
-| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 4.0 | 16 | 26 | 9 | 12 | 28 | 2 | 15 | 1 | 구현 완료 |
-| [하루장터](../02_World_and_Maps/lent_market.md) | 6.0 | 26 | 53 | 28 | 14 | 36 | 1 | 56 | 1 | 구현 완료 |
+| [종골](../02_World_and_Maps/drowned_bells.md) | 3.0 | 29 | 15 | 19 | 24 | 33 | 0 | 14 | 1 | 구현 완료 |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 4.0 | 18 | 26 | 16 | 14 | 30 | 2 | 15 | 1 | 구현 완료 |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 6.0 | 28 | 53 | 35 | 16 | 38 | 1 | 56 | 1 | 구현 완료 |
 | [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) | 7.0 | 8 | 4 | 15 | 7 | 18 | 5 | 5 | 1 | 구현 완료 |
-| [별배 무덤](../02_World_and_Maps/starwreck.md) | 8.0 | 15 | 5 | 14 | 10 | 21 | 1 | 7 | 1 | 구현 완료 |
+| [별배 무덤](../02_World_and_Maps/starwreck.md) | 8.0 | 18 | 5 | 20 | 13 | 24 | 1 | 7 | 1 | 구현 완료 |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 9.0 | 22 | 27 | 16 | 9 | 52 | 1 | 15 | 1 | 구현 완료 |
 | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 4.0 | 8 | 15 | 7 | 8 | 13 | 0 | 14 | 1 | 구현 완료 |
-| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) | 9.0 | 11 | 9 | 7 | 9 | 9 | 0 | 12 | 1 | 구현 완료 |
+| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) | 9.0 | 12 | 9 | 12 | 10 | 10 | 0 | 12 | 1 | 구현 완료 |
 | [거인의 돌계단](../02_World_and_Maps/giant_stair.md) | 10.0 | 7 | 7 | 4 | 6 | 5 | 0 | 5 | 1 | 구현 완료 |
 | [이름의 서고](../02_World_and_Maps/name_library.md) | 11.0 | 8 | 6 | 3 | 6 | 9 | 0 | 9 | 1 | 구현 완료 |
 | [해 없는 시험](../02_World_and_Maps/sunless_trial.md) | 8.0 | 8 | 1 | 0 | 4 | 10 | 0 | 2 | 0 | 구현 완료 |
 | [기억의 투기장](../02_World_and_Maps/memory_arena.md) | 12.0 | 2 | 1 | 9 | 2 | 1 | 0 | 1 | 1 | 구현 완료 |
-| [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) | 8.0 | 13 | 1 | 10 | 17 | 16 | 0 | 2 | 0 | 구현 완료 |
+| [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) | 8.0 | 17 | 1 | 28 | 21 | 20 | 0 | 2 | 0 | 구현 완료 |
 
 ## 공용
 
@@ -156,6 +156,6 @@ flowchart LR
 | [테스트 공간](../02_World_and_Maps/sandbox.md) | — | 1 | 0 | 5 | 0 | 5 | 0 | 0 | 0 | 사용되지 않음 |
 | [시험 동굴](../02_World_and_Maps/test_arena.md) | — | 1 | 0 | 1 | 1 | 2 | 1 | 1 | 0 | 사용되지 않음 |
 | [지형 프리셋 모음](../02_World_and_Maps/terrain_presets_demo.md) | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 사용되지 않음 |
-| [숲 여울](../02_World_and_Maps/forest_ford.md) | 1.0 | 1 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 사용되지 않음 |
+| [숲 여울](../02_World_and_Maps/forest_ford.md) | 1.0 | 3 | 0 | 12 | 2 | 2 | 0 | 0 | 0 | 사용되지 않음 |
 | [바위 언덕길](../02_World_and_Maps/hill_path.md) | 1.0 | 1 | 0 | 5 | 1 | 3 | 0 | 0 | 0 | 사용되지 않음 |
 | [가라앉은 성소 협곡](../02_World_and_Maps/sunken_ruin.md) | 1.0 | 1 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 사용되지 않음 |

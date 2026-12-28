@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 45,33 | `mariel_market` | 중립 | 꺼짐(`wn_mother_left`) | [sq_winny_market](../04_Dialogue_Database/sq_winny_market.md) | `data/maps/lent_market.json:154` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 하루장터 | 45,33 | `mariel_market` | 중립 | 꺼짐(`wn_mother_left`) | [sq_winny_market](../04_Dialogue_Database/sq_winny_market.md) | `data/maps/lent_market.json:163` |
 
 겉모습: 인형 설정 `{"hair": "#8a4a26", "skin": "#d8a888", "tunic": "#5a6a4a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

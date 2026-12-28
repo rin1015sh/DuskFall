@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) 그 자리의 사람에게 말 걸기(칸 47,4) | `lm_market_freed` | `data/maps/lent_market.json:671` |
+| [하루장터](../02_World_and_Maps/lent_market.md) 그 자리의 사람에게 말 걸기(칸 47,4) | `lm_market_freed` | `data/maps/lent_market.json:680` |
 
 ## 시작 노드
 

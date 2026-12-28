@@ -27,7 +27,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 골짜기 남쪽 길목 | 82,128 | `hamon` | 중립 | 항상 | [dying_merchant](../04_Dialogue_Database/dying_merchant.md) | `data/maps/ashbrook_vale.json:721` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 골짜기 남쪽 길목 | 82,128 | `hamon` | 중립 | 항상 | [dying_merchant](../04_Dialogue_Database/dying_merchant.md) | `data/maps/ashbrook_vale.json:735` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

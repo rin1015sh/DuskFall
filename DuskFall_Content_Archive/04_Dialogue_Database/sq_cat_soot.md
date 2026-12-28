@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [까망이](../03_NPC_Database/lent_market__cat_soot.md)에게 말 걸기(칸 14,23) | 꺼짐(`ct_cruel`) | `data/maps/lent_market.json:106` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [까망이](../03_NPC_Database/lent_market__cat_soot.md)에게 말 걸기(칸 14,23) | 꺼짐(`ct_cruel`) | `data/maps/lent_market.json:115` |
 
 ## 시작 노드
 

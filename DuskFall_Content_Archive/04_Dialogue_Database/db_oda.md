@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [종골](../02_World_and_Maps/drowned_bells.md)의 [촌장 오다 벨름](../03_NPC_Database/oda_belm.md)에게 말 걸기(칸 31,19) | 꺼짐(`db_oda_left`) 그리고 꺼짐(`dead_oda_belm`) | `data/maps/drowned_bells.json:40` |
+| [종골](../02_World_and_Maps/drowned_bells.md)의 [촌장 오다 벨름](../03_NPC_Database/oda_belm.md)에게 말 걸기(칸 31,19) | 꺼짐(`db_oda_left`) 그리고 꺼짐(`dead_oda_belm`) | `data/maps/drowned_bells.json:49` |
 
 ## 시작 노드
 

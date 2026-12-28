@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 76,75 | `osrel_square` | 중립 | 꺼짐(`dead_osrel`) 그리고 꺼짐(`square_blocked`) | [st_osrel_square](../04_Dialogue_Database/st_osrel_square.md) | `data/maps/calledan.json:124` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 76,75 | `osrel_square` | 중립 | 꺼짐(`dead_osrel`) 그리고 꺼짐(`square_blocked`) | [st_osrel_square](../04_Dialogue_Database/st_osrel_square.md) | `data/maps/calledan.json:144` |
 | [옛 천문관](../02_World_and_Maps/old_observatory.md) | (이름 없는 구역 `calc_room`) > 계산실 | 134,4 | `osrel` | 적 | 항상 | — | `data/maps/old_observatory.json:11` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/grave_keeper.webp`

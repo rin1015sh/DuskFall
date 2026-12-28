@@ -16,10 +16,10 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/calledan__gate_knight_0.md)에게 말 걸기(칸 122,64) | `act3_with_ashcloak` | `data/maps/calledan.json:334` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/calledan__gate_knight_0.md)에게 말 걸기(칸 122,68) | `act3_with_ashcloak` | `data/maps/calledan.json:345` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/calledan__gate_knight_0.md)에게 말 걸기(칸 121,66) | `act3_with_ashcloak` | `data/maps/calledan.json:356` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/calledan__gate_knight_0.md)에게 말 걸기(칸 120,69) | `act3_with_ashcloak` | `data/maps/calledan.json:367` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/calledan__gate_knight_0.md)에게 말 걸기(칸 122,64) | `act3_with_ashcloak` | `data/maps/calledan.json:354` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/calledan__gate_knight_0.md)에게 말 걸기(칸 122,68) | `act3_with_ashcloak` | `data/maps/calledan.json:365` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/calledan__gate_knight_0.md)에게 말 걸기(칸 121,66) | `act3_with_ashcloak` | `data/maps/calledan.json:376` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/calledan__gate_knight_0.md)에게 말 걸기(칸 120,69) | `act3_with_ashcloak` | `data/maps/calledan.json:387` |
 
 ## 시작 노드
 

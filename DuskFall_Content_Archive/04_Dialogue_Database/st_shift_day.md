@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [낮에 자는 로브](../03_NPC_Database/lent_market__lm_shift_day.md)에게 말 걸기(칸 58,58) | 조건 없음(항상) | `data/maps/lent_market.json:2111` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [낮에 자는 로브](../03_NPC_Database/lent_market__lm_shift_day.md)에게 말 걸기(칸 58,58) | 조건 없음(항상) | `data/maps/lent_market.json:2128` |
 
 ## 시작 노드
 

@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [고갯길](../02_World_and_Maps/high_pass.md) | 고개 쉼터 | 52,17 | `dorrin` | 중립 | 꺼짐(`dead_hp_dorrin`) | [hp_dorrin](../04_Dialogue_Database/hp_dorrin.md) | `data/maps/high_pass.json:25` |
+| [고갯길](../02_World_and_Maps/high_pass.md) | 고개 쉼터 | 52,17 | `dorrin` | 중립 | 꺼짐(`dead_hp_dorrin`) | [hp_dorrin](../04_Dialogue_Database/hp_dorrin.md) | `data/maps/high_pass.json:31` |
 
 겉모습: 인형 설정 `{"accent": "#a0522d", "accent2": "#3a3028", "beard": "beard_short", "body_type": "body_m", "hair": "#8a8078", "hair_style": "hair_short", "outfit_parts": ["scarf", "belt"], "skin": "#c89a78", "tunic": "#5a6a4a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

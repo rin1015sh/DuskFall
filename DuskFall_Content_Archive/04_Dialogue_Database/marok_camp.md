@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 단장 마로크](../03_NPC_Database/marok.md)에게 말 걸기(칸 82,13) | 조건 없음(항상) | `data/maps/amber_fields.json:924` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 단장 마로크](../03_NPC_Database/marok.md)에게 말 걸기(칸 82,13) | 조건 없음(항상) | `data/maps/amber_fields.json:948` |
 
 ## 시작 노드
 

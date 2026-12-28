@@ -16,9 +16,9 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [위니](../03_NPC_Database/ashbrook_vale__winny_shrine.md)에게 말 걸기(칸 63,110) | `wn_shrine` | `data/maps/ashbrook_vale.json:632` |
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [위니](../03_NPC_Database/ashbrook_vale__winny_shrine.md)에게 말 걸기(칸 47,80) | `wn_latched` | `data/maps/ashbrook_vale.json:644` |
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [위니](../03_NPC_Database/ashbrook_vale__winny_shrine.md)에게 말 걸기(칸 45,83) | `wn_walk` 그리고 꺼짐(`wn_latched`) 그리고 꺼짐(`wn_shrine`) | `data/maps/ashbrook_vale.json:656` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [위니](../03_NPC_Database/ashbrook_vale__winny_shrine.md)에게 말 걸기(칸 63,110) | `wn_shrine` | `data/maps/ashbrook_vale.json:646` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [위니](../03_NPC_Database/ashbrook_vale__winny_shrine.md)에게 말 걸기(칸 47,80) | `wn_latched` | `data/maps/ashbrook_vale.json:658` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [위니](../03_NPC_Database/ashbrook_vale__winny_shrine.md)에게 말 걸기(칸 45,83) | `wn_walk` 그리고 꺼짐(`wn_latched`) 그리고 꺼짐(`wn_shrine`) | `data/maps/ashbrook_vale.json:670` |
 | 구역 진입: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 「빨간 문 집」(`red_door`) · 필요한 인물 `winny_door` | `wn_walk` 그리고 꺼짐(`wn_home`) | `data/dialogues/sq_winny_home.json:5` |
 
 ## 시작 노드

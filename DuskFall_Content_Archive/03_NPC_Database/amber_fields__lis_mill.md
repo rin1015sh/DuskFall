@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 물방앗간 > 버려진 물방앗간 | 30,111 | `lis_mill` | 중립 | `act1_refugees_saved` 그리고 `wl_saved` | [sq_rowan](../04_Dialogue_Database/sq_rowan.md) | `data/maps/amber_fields.json:770` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 물방앗간 > 버려진 물방앗간 | 30,111 | `lis_mill` | 중립 | `act1_refugees_saved` 그리고 `wl_saved` | [sq_rowan](../04_Dialogue_Database/sq_rowan.md) | `data/maps/amber_fields.json:794` |
 
 겉모습: 인형 설정 `{"hair": "#6a4a2a", "skin": "#d8b090", "tunic": "#7a5a4a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

@@ -125,9 +125,8 @@ def atlas(shots, out):
 def main(shots, out):
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out + '/data')
-    for f in ('app.js', 'atlas.js', 'monsters.js', 'graph.js', 'style.css', 'index.html'):
+    for f in ('app.js', 'atlas.js', 'monsters.js', 'monsters.webp', 'graph.js', 'style.css', 'index.html'):
         shutil.copy(ARC + '/explorer/' + f, out)
-    shutil.copytree(ARC + '/explorer/monsters', out + '/monsters', ignore=shutil.ignore_patterns('index.json'))
     h = open(out + '/index.html', encoding='utf-8').read()
     open(out + '/index.html', 'w', encoding='utf-8').write(h.replace('</title>', '</title>\n' + HEAD, 1))
     man = open(ARC + '/explorer/data/manifest.js', encoding='utf-8').read()

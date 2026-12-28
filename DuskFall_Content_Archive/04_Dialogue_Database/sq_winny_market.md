@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [위니](../03_NPC_Database/lent_market__winny_market.md)에게 말 걸기(칸 44,34) | `wn_done` | `data/maps/lent_market.json:142` |
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [마리엘](../03_NPC_Database/lent_market__mariel_market.md)에게 말 걸기(칸 45,33) | 꺼짐(`wn_mother_left`) | `data/maps/lent_market.json:154` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [위니](../03_NPC_Database/lent_market__winny_market.md)에게 말 걸기(칸 44,34) | `wn_done` | `data/maps/lent_market.json:151` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [마리엘](../03_NPC_Database/lent_market__mariel_market.md)에게 말 걸기(칸 45,33) | 꺼짐(`wn_mother_left`) | `data/maps/lent_market.json:163` |
 
 ## 시작 노드
 

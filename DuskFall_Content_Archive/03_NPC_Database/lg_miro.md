@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 62,78 | `lg_face_miro` | 중립 | `lg_home` 그리고 `lg_free_miro` | [lg_face_miro](../04_Dialogue_Database/lg_face_miro.md) | `data/maps/calledan.json:490` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 62,78 | `lg_face_miro` | 중립 | `lg_home` 그리고 `lg_free_miro` | [lg_face_miro](../04_Dialogue_Database/lg_face_miro.md) | `data/maps/calledan.json:510` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 첫째 옥 > 옥사 | 41,7 | `miro` | 중립 | 꺼짐(`lg_free_miro`) 그리고 꺼짐(`dead_lg_miro`) | [lg_miro](../04_Dialogue_Database/lg_miro.md) | `data/maps/lightless_gaol.json:91` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 큰 배수로 | 52,12 | `miro_wait` | 중립 | `lg_free_miro` 그리고 꺼짐(`lg_gate_up`) 그리고 꺼짐(`dead_lg_miro`) | [lg_waiting](../04_Dialogue_Database/lg_waiting.md) | `data/maps/lightless_gaol.json:104` |
 

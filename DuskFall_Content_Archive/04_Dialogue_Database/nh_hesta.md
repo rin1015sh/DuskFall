@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [헤스타 하른](../03_NPC_Database/hesta_harn.md)에게 말 걸기(칸 45,66) | 꺼짐(`nh_hesta_lie`) 그리고 꺼짐(`dead_hesta_harn`) | `data/maps/noonhold.json:26` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [헤스타 하른](../03_NPC_Database/hesta_harn.md)에게 말 걸기(칸 45,66) | 꺼짐(`nh_hesta_lie`) 그리고 꺼짐(`dead_hesta_harn`) | `data/maps/noonhold.json:35` |
 
 ## 시작 노드
 

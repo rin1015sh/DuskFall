@@ -95,8 +95,8 @@ flowchart TD
 
 **대화 태그 `sw_fall_seen`**
 
-- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 북쪽의 불빛 `far_fall` (살펴보기 성공) · `data/maps/amber_fields.json:2891`
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 떨어지는 불빛 `falling_light` (살펴보기 성공) · `data/maps/starwreck.json:208`
+- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 북쪽의 불빛 `far_fall` (살펴보기 성공) · `data/maps/amber_fields.json:2936`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 떨어지는 불빛 `falling_light` (살펴보기 성공) · `data/maps/starwreck.json:223`
 
 ## 단계와 풀이 길
 
@@ -119,7 +119,7 @@ flowchart TD
 
 조건: 대화 태그 `sw_log_read`
 
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 항해 일지 `ship_log` (살펴보기 성공) → [`sw_log_read`](../10_World_State_and_Flags/flags_stuv.md#sw_log_read) · `data/maps/starwreck.json:338`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 항해 일지 `ship_log` (살펴보기 성공) → [`sw_log_read`](../10_World_State_and_Flags/flags_stuv.md#sw_log_read) · `data/maps/starwreck.json:359`
 
 ### order
 
@@ -129,7 +129,7 @@ flowchart TD
 
 조건: 대화 태그 `sw_order_known`
 
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 복도의 당직 수칙 `crew_rules` (살펴보기 성공) → [`sw_order_known`](../10_World_State_and_Flags/flags_stuv.md#sw_order_known) · `data/maps/starwreck.json:338`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 복도의 당직 수칙 `crew_rules` (살펴보기 성공) → [`sw_order_known`](../10_World_State_and_Flags/flags_stuv.md#sw_order_known) · `data/maps/starwreck.json:359`
 
 ### math
 
@@ -139,7 +139,7 @@ flowchart TD
 
 조건: 대화 태그 `sw_loop_math`
 
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 별판의 셈 `star_math` (살펴보기 성공) → [`sw_loop_math`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_math) · `data/maps/starwreck.json:338`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 별판의 셈 `star_math` (살펴보기 성공) → [`sw_loop_math`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_math) · `data/maps/starwreck.json:359`
 
 ### aboard
 
@@ -162,12 +162,12 @@ flowchart TD
 
 조건: (깃발 `sw_loop_broken` 그리고 아님 깃발 `sw_heart_broken`)
 
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `starheart` (물체 부숨) → [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) · `data/maps/starwreck.json:338`
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_table` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 1.0/4.0번째)) → [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) · `data/maps/starwreck.json:338`
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_heart` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 4.0/4.0번째)) → [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) · `data/maps/starwreck.json:338`
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `loop_cut` (조건 `sw_loop_math` 그리고 꺼짐(`sw_loop_broken`); 장치 작동) → [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) · `data/maps/starwreck.json:338`
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_bell` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 2.0/4.0번째)) → [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) · `data/maps/starwreck.json:338`
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_sail` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 3.0/4.0번째)) → [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) · `data/maps/starwreck.json:338`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `starheart` (물체 부숨) → [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) · `data/maps/starwreck.json:359`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_table` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 1.0/4.0번째)) → [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) · `data/maps/starwreck.json:359`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_heart` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 4.0/4.0번째)) → [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) · `data/maps/starwreck.json:359`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `loop_cut` (조건 `sw_loop_math` 그리고 꺼짐(`sw_loop_broken`); 장치 작동) → [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) · `data/maps/starwreck.json:359`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_bell` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 2.0/4.0번째)) → [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) · `data/maps/starwreck.json:359`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_sail` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 3.0/4.0번째)) → [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) · `data/maps/starwreck.json:359`
 - 시뮬레이션에서 켜짐: side, side_fight
 - `sw_heart_broken`이(가) 꺼져 있어야 한다
 
@@ -179,7 +179,7 @@ flowchart TD
 
 조건: 깃발 `sw_heart_broken`
 
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `starheart` (물체 부숨) → [`sw_heart_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_heart_broken) · `data/maps/starwreck.json:338`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `starheart` (물체 부숨) → [`sw_heart_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_heart_broken) · `data/maps/starwreck.json:359`
 
 ## 닫히는 조건
 
@@ -233,6 +233,7 @@ flowchart TD
 - 대화 [sw_ain/choice](../04_Dialogue_Database/sw_ain.md#node-choice) 선택지 1 — 선택지 조건(꺼져 있어야 함)
 - 대화 [sw_ain/choice](../04_Dialogue_Database/sw_ain.md#node-choice) 선택지 3 — 선택지 조건(꺼져 있어야 함)
 - 대화 [sw_madi/greet](../04_Dialogue_Database/sw_madi.md#node-greet) 선택지 4 — 선택지 조건
+- 대화 [sw_madi/waiting](../04_Dialogue_Database/sw_madi.md#node-waiting) 선택지 1 — 선택지 조건
 - [별배 무덤](../02_World_and_Maps/starwreck.md) 화면 `mover8_heart_beam` — 움직이는 배경이 나타남(꺼져 있어야 함)
 
 **`sw_heart_broken`** (단계 shattered)
@@ -240,6 +241,7 @@ flowchart TD
 - 대화 [sw_ain/choice](../04_Dialogue_Database/sw_ain.md#node-choice) 선택지 1 — 선택지 조건(꺼져 있어야 함)
 - 대화 [sw_ain/choice](../04_Dialogue_Database/sw_ain.md#node-choice) 선택지 3 — 선택지 조건(꺼져 있어야 함)
 - 대화 [sw_madi/greet](../04_Dialogue_Database/sw_madi.md#node-greet) 선택지 4 — 선택지 조건
+- 대화 [sw_madi/waiting](../04_Dialogue_Database/sw_madi.md#node-waiting) 선택지 1 — 선택지 조건
 - [별배 무덤](../02_World_and_Maps/starwreck.md) 화면 `mover8_heart_beam` — 움직이는 배경이 나타남(꺼져 있어야 함)
 
 ## 다른 퀘스트와의 관계

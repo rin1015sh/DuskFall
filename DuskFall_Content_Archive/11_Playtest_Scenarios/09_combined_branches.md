@@ -1,6 +1,6 @@
 # 여러 분기가 겹칠 때
 
-시험 195개.
+시험 196개.
 
 ## MX-001 대화 ashcloak_hunt/greet 선택지 1: ashcloak_fled + 꺼짐 mark_spread_2
 
@@ -2012,7 +2012,7 @@
 | 확인할 월드 상태 | 조건: `seventh_anchor_cut` 그리고 꺼짐(`torvan_daughter_woken`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/seventh_gate.json:867` |
+| 원본 | `data/maps/seventh_gate.json:891` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [st_rine_awake](../04_Dialogue_Database/st_rine_awake.md) |
 
@@ -2187,11 +2187,30 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [vesperon_last](../04_Dialogue_Database/vesperon_last.md) |
 
-## MX-116 호박 평원의 로완(`rowan_mill`): act1_refugees_saved + wl_gone
+## MX-116 대화 vm_camp_night: 꺼짐 act1_refugees_saved + 꺼짐 act1_refugees_given + 꺼짐 act1_odric_blackmailed + 꺼짐 act2_started
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | MX-116 |
+| 목적 | 대화 vm_camp_night: 꺼짐 act1_refugees_saved + 꺼짐 act1_refugees_given + 꺼짐 act1_odric_blackmailed + 꺼짐 act2_started |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `cut_vartan_arrive` · 끌 깃발: `act1_refugees_saved`, `act1_refugees_given`, `act1_odric_blackmailed`, `act2_started`, `vm_night_seen` |
+| 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=cut_vartan_arrive --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`act1_refugees_given`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/given` 「좋아요. 이백에 하죠.」<br>`act1_odric_blackmailed`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/blackmail` 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」<br>`act2_started`을(를) 켜는 곳: 대화 `border_threshold/cross` 「넘는다. 남은 일은 여기 두고 간다.」 |
+| 대화 선택지 | 대화 [vm_camp_night](../04_Dialogue_Database/vm_camp_night.md) |
+| 예상 결과 | 조건이 다 맞으면 대화 `vm_camp_night`이(가) 저절로 열린다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`act2_started`) 그리고 꺼짐(`vm_night_seen`) 그리고 `cut_vartan_arrive` |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/dialogues/vm_camp_night.json:5` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [vm_camp_night](../04_Dialogue_Database/vm_camp_night.md) |
+
+## MX-117 호박 평원의 로완(`rowan_mill`): act1_refugees_saved + wl_gone
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-117 |
 | 목적 | 호박 평원의 로완(`rowan_mill`): act1_refugees_saved + wl_gone |
 | 시작 조건 | 호박 평원. 켤 깃발: `act1_refugees_saved`, `wl_saved` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=act1_refugees_saved,wl_saved --debug=1` |
@@ -2202,15 +2221,15 @@
 | 확인할 월드 상태 | 조건: `act1_refugees_saved` 그리고 (`wl_saved` 또는 `wl_gone`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/amber_fields.json:782` |
+| 원본 | `data/maps/amber_fields.json:806` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## MX-117 호박 평원의 간장독 할머니(`denna_mill`): act1_refugees_saved + cr_done
+## MX-118 호박 평원의 간장독 할머니(`denna_mill`): act1_refugees_saved + cr_done
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-117 |
+| 테스트 ID | MX-118 |
 | 목적 | 호박 평원의 간장독 할머니(`denna_mill`): act1_refugees_saved + cr_done |
 | 시작 조건 | 호박 평원. 켤 깃발: `act1_refugees_saved`, `cr_done` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=act1_refugees_saved,cr_done --debug=1` |
@@ -2221,15 +2240,15 @@
 | 확인할 월드 상태 | 조건: `act1_refugees_saved` 그리고 `cr_done` |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/amber_fields.json:794` |
+| 원본 | `data/maps/amber_fields.json:818` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## MX-118 호박 평원의 할다(`halda`): act1_refugees_saved + 꺼짐 bell_5
+## MX-119 호박 평원의 할다(`halda`): act1_refugees_saved + 꺼짐 bell_5
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-118 |
+| 테스트 ID | MX-119 |
 | 목적 | 호박 평원의 할다(`halda`): act1_refugees_saved + 꺼짐 bell_5 |
 | 시작 조건 | 호박 평원. 켤 깃발: `act1_refugees_saved` · 끌 깃발: `bell_5` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=act1_refugees_saved --debug=1` |
@@ -2240,15 +2259,15 @@
 | 확인할 월드 상태 | 조건: `act1_refugees_saved` 그리고 꺼짐(`bell_5`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/amber_fields.json:814` |
+| 원본 | `data/maps/amber_fields.json:838` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## MX-119 호박 평원의 보르스 데일(`bors`): act1_refugees_saved + torvan_captain_spared
+## MX-120 호박 평원의 보르스 데일(`bors`): act1_refugees_saved + torvan_captain_spared
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-119 |
+| 테스트 ID | MX-120 |
 | 목적 | 호박 평원의 보르스 데일(`bors`): act1_refugees_saved + torvan_captain_spared |
 | 시작 조건 | 호박 평원. 켤 깃발: `act1_refugees_saved`, `torvan_captain_spared` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=act1_refugees_saved,torvan_captain_spared --debug=1` |
@@ -2259,15 +2278,15 @@
 | 확인할 월드 상태 | 조건: `act1_refugees_saved` 그리고 `torvan_captain_spared` |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/amber_fields.json:850` |
+| 원본 | `data/maps/amber_fields.json:874` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## MX-120 호박 평원의 오렐 수사(`orel`): act1_refugees_given + 꺼짐 dead_orel
+## MX-121 호박 평원의 오렐 수사(`orel`): act1_refugees_given + 꺼짐 dead_orel
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-120 |
+| 테스트 ID | MX-121 |
 | 목적 | 호박 평원의 오렐 수사(`orel`): act1_refugees_given + 꺼짐 dead_orel |
 | 시작 조건 | 호박 평원. 켤 깃발: `act1_refugees_given` · 끌 깃발: `dead_orel` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=act1_refugees_given --debug=1` |
@@ -2278,15 +2297,15 @@
 | 확인할 월드 상태 | 조건: `act1_refugees_given` 그리고 꺼짐(`dead_orel`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/amber_fields.json:893` |
+| 원본 | `data/maps/amber_fields.json:917` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## MX-121 호박 평원의 재망토 정찰병(`crater_scout_0`): 꺼짐 ashcloak_truce + 꺼짐 ashcloak_allied
+## MX-122 호박 평원의 재망토 정찰병(`crater_scout_0`): 꺼짐 ashcloak_truce + 꺼짐 ashcloak_allied
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-121 |
+| 테스트 ID | MX-122 |
 | 목적 | 호박 평원의 재망토 정찰병(`crater_scout_0`): 꺼짐 ashcloak_truce + 꺼짐 ashcloak_allied |
 | 시작 조건 | 호박 평원. 켤 깃발: 없음 · 끌 깃발: `ashcloak_truce`, `ashcloak_allied` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --debug=1` |
@@ -2297,15 +2316,15 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`ashcloak_truce`) 그리고 꺼짐(`ashcloak_allied`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/amber_fields.json:1058` |
+| 원본 | `data/maps/amber_fields.json:1082` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## MX-122 호박 평원의 재망토 정찰병(`crater_ally_0`): ashcloak_truce + ashcloak_allied
+## MX-123 호박 평원의 재망토 정찰병(`crater_ally_0`): ashcloak_truce + ashcloak_allied
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-122 |
+| 테스트 ID | MX-123 |
 | 목적 | 호박 평원의 재망토 정찰병(`crater_ally_0`): ashcloak_truce + ashcloak_allied |
 | 시작 조건 | 호박 평원. 켤 깃발: `ashcloak_truce` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=ashcloak_truce --debug=1` |
@@ -2316,15 +2335,15 @@
 | 확인할 월드 상태 | 조건: (`ashcloak_truce` 또는 `ashcloak_allied`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/amber_fields.json:1067` |
+| 원본 | `data/maps/amber_fields.json:1091` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## MX-123 호박 평원의 재망토 복수조(`rr_ashcloak_0`): 꺼짐 house_kept_freed + ashcloak_slain + 꺼짐 marok_forgave
+## MX-124 호박 평원의 재망토 복수조(`rr_ashcloak_0`): 꺼짐 house_kept_freed + ashcloak_slain + 꺼짐 marok_forgave
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-123 |
+| 테스트 ID | MX-124 |
 | 목적 | 호박 평원의 재망토 복수조(`rr_ashcloak_0`): 꺼짐 house_kept_freed + ashcloak_slain + 꺼짐 marok_forgave |
 | 시작 조건 | 호박 평원. 켤 깃발: `ashcloak_slain` · 끌 깃발: `house_kept_freed`, `seen_ashcloak_hunt`, `marok_forgave`, `rr_house_done`, `rr_hounds_done` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=ashcloak_slain --debug=1` |
@@ -2335,15 +2354,15 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/amber_fields.json:1289` |
+| 원본 | `data/maps/amber_fields.json:1313` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## MX-124 호박 평원의 황혼 사냥개(`rr_hound_0`): 꺼짐 house_kept_freed + 꺼짐 ashcloak_slain
+## MX-125 호박 평원의 황혼 사냥개(`rr_hound_0`): 꺼짐 house_kept_freed + 꺼짐 ashcloak_slain
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-124 |
+| 테스트 ID | MX-125 |
 | 목적 | 호박 평원의 황혼 사냥개(`rr_hound_0`): 꺼짐 house_kept_freed + 꺼짐 ashcloak_slain |
 | 시작 조건 | 호박 평원. 켤 깃발: 없음 · 끌 깃발: `house_kept_freed`, `rr_house_done`, `rr_ashcloak_done`, `ashcloak_slain` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --debug=1` |
@@ -2354,15 +2373,15 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`house_kept_freed`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`ashcloak_slain`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/amber_fields.json:1351` |
+| 원본 | `data/maps/amber_fields.json:1375` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## MX-125 호박 평원의 황혼 사냥개(`rr_hound_late_0`): 꺼짐 house_kept_freed + ashcloak_slain + marok_forgave
+## MX-126 호박 평원의 황혼 사냥개(`rr_hound_late_0`): 꺼짐 house_kept_freed + ashcloak_slain + marok_forgave
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-125 |
+| 테스트 ID | MX-126 |
 | 목적 | 호박 평원의 황혼 사냥개(`rr_hound_late_0`): 꺼짐 house_kept_freed + ashcloak_slain + marok_forgave |
 | 시작 조건 | 호박 평원. 켤 깃발: `ashcloak_slain`, `seen_ashcloak_hunt` · 끌 깃발: `house_kept_freed`, `rr_house_done`, `rr_ashcloak_done` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=ashcloak_slain,seen_ashcloak_hunt --debug=1` |
@@ -2373,15 +2392,15 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`house_kept_freed`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_ashcloak_done`) 그리고 `ashcloak_slain` 그리고 (`seen_ashcloak_hunt` 또는 `marok_forgave`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/amber_fields.json:1380` |
+| 원본 | `data/maps/amber_fields.json:1404` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## MX-126 호박 평원의 치유사 유니(`yuni_mill`): nh_yuni_free + 꺼짐 dead_nh_yuni
+## MX-127 호박 평원의 치유사 유니(`yuni_mill`): nh_yuni_free + 꺼짐 dead_nh_yuni
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-126 |
+| 테스트 ID | MX-127 |
 | 목적 | 호박 평원의 치유사 유니(`yuni_mill`): nh_yuni_free + 꺼짐 dead_nh_yuni |
 | 시작 조건 | 호박 평원. 켤 깃발: `nh_yuni_free` · 끌 깃발: `dead_nh_yuni` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=nh_yuni_free --debug=1` |
@@ -2392,15 +2411,15 @@
 | 확인할 월드 상태 | 조건: `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/amber_fields.json:1414` |
+| 원본 | `data/maps/amber_fields.json:1438` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## MX-127 호박 평원의 미오의 어머니(`mio_mother`): act1_refugees_saved + bruna_voice_answered + bruna_voice_refused
+## MX-128 호박 평원의 미오의 어머니(`mio_mother`): act1_refugees_saved + bruna_voice_answered + bruna_voice_refused
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-127 |
+| 테스트 ID | MX-128 |
 | 목적 | 호박 평원의 미오의 어머니(`mio_mother`): act1_refugees_saved + bruna_voice_answered + bruna_voice_refused |
 | 시작 조건 | 호박 평원. 켤 깃발: `bell_3`, `act1_refugees_saved`, `bruna_voice_answered` |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=bell_3,act1_refugees_saved,bruna_voice_answered --debug=1` |
@@ -2411,15 +2430,15 @@
 | 확인할 월드 상태 | 조건: `bell_3` 그리고 `act1_refugees_saved` 그리고 (`bruna_voice_answered` 또는 `bruna_voice_refused`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/amber_fields.json:1427` |
+| 원본 | `data/maps/amber_fields.json:1451` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
-## MX-128 잿개울 골짜기의 마리엘(`mariel_home`): wn_mother + wn_done
+## MX-129 잿개울 골짜기의 마리엘(`mariel_home`): wn_mother + wn_done
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-128 |
+| 테스트 ID | MX-129 |
 | 목적 | 잿개울 골짜기의 마리엘(`mariel_home`): wn_mother + wn_done |
 | 시작 조건 | 잿개울 골짜기. 켤 깃발: `wn_mother`, `wn_done` |
 | 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --flags=wn_mother,wn_done --debug=1` |
@@ -2430,15 +2449,15 @@
 | 확인할 월드 상태 | 조건: `wn_mother` 그리고 `wn_done` |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:608` |
+| 원본 | `data/maps/ashbrook_vale.json:622` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
-## MX-129 잿개울 골짜기의 숨어 있는 여자(`mariel_cellar`): wn_met + 꺼짐 wn_mother + 꺼짐 wn_done + 꺼짐 wn_alone
+## MX-130 잿개울 골짜기의 숨어 있는 여자(`mariel_cellar`): wn_met + 꺼짐 wn_mother + 꺼짐 wn_done + 꺼짐 wn_alone
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-129 |
+| 테스트 ID | MX-130 |
 | 목적 | 잿개울 골짜기의 숨어 있는 여자(`mariel_cellar`): wn_met + 꺼짐 wn_mother + 꺼짐 wn_done + 꺼짐 wn_alone |
 | 시작 조건 | 잿개울 골짜기. 켤 깃발: `wn_met` · 끌 깃발: `wn_mother`, `wn_done`, `wn_alone` |
 | 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --flags=wn_met --debug=1` |
@@ -2449,15 +2468,15 @@
 | 확인할 월드 상태 | 조건: `wn_met` 그리고 꺼짐(`wn_mother`) 그리고 꺼짐(`wn_done`) 그리고 꺼짐(`wn_alone`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:620` |
+| 원본 | `data/maps/ashbrook_vale.json:634` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
-## MX-130 잿개울 골짜기의 위니(`winny_door`): wn_walk + 꺼짐 wn_latched + 꺼짐 wn_shrine
+## MX-131 잿개울 골짜기의 위니(`winny_door`): wn_walk + 꺼짐 wn_latched + 꺼짐 wn_shrine
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-130 |
+| 테스트 ID | MX-131 |
 | 목적 | 잿개울 골짜기의 위니(`winny_door`): wn_walk + 꺼짐 wn_latched + 꺼짐 wn_shrine |
 | 시작 조건 | 잿개울 골짜기. 켤 깃발: `wn_walk` · 끌 깃발: `wn_latched`, `wn_shrine` |
 | 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --flags=wn_walk --debug=1` |
@@ -2468,15 +2487,15 @@
 | 확인할 월드 상태 | 조건: `wn_walk` 그리고 꺼짐(`wn_latched`) 그리고 꺼짐(`wn_shrine`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:656` |
+| 원본 | `data/maps/ashbrook_vale.json:670` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
-## MX-131 잿개울 골짜기의 티스 마르로우(`tis`): 꺼짐 tis_fled_toll + 꺼짐 tis_recruited
+## MX-132 잿개울 골짜기의 티스 마르로우(`tis`): 꺼짐 tis_fled_toll + 꺼짐 tis_recruited
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-131 |
+| 테스트 ID | MX-132 |
 | 목적 | 잿개울 골짜기의 티스 마르로우(`tis`): 꺼짐 tis_fled_toll + 꺼짐 tis_recruited |
 | 시작 조건 | 잿개울 골짜기. 켤 깃발: 없음 · 끌 깃발: `tis_fled_toll`, `tis_recruited`, `tis_at_march` |
 | 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --debug=1` |
@@ -2487,15 +2506,15 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`tis_fled_toll`) 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`tis_at_march`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:737` |
+| 원본 | `data/maps/ashbrook_vale.json:751` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
-## MX-132 잿개울 골짜기의 일어선 피난민(`shrine_dead_a`): bruna_fight_together + 꺼짐 bruna_recruited
+## MX-133 잿개울 골짜기의 일어선 피난민(`shrine_dead_a`): bruna_fight_together + 꺼짐 bruna_recruited
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-132 |
+| 테스트 ID | MX-133 |
 | 목적 | 잿개울 골짜기의 일어선 피난민(`shrine_dead_a`): bruna_fight_together + 꺼짐 bruna_recruited |
 | 시작 조건 | 잿개울 골짜기. 켤 깃발: `bruna_fight_together` · 끌 깃발: `bruna_recruited` |
 | 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --flags=bruna_fight_together --debug=1` |
@@ -2506,15 +2525,15 @@
 | 확인할 월드 상태 | 조건: `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:759` |
+| 원본 | `data/maps/ashbrook_vale.json:773` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
-## MX-133 왕도 칼레단의 재망토 단장 마로크(`marok_square`): ashcloak_allied + 꺼짐 dead_marok + 꺼짐 act3_with_ashcloak
+## MX-134 왕도 칼레단의 재망토 단장 마로크(`marok_square`): ashcloak_allied + 꺼짐 dead_marok + 꺼짐 act3_with_ashcloak
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-133 |
+| 테스트 ID | MX-134 |
 | 목적 | 왕도 칼레단의 재망토 단장 마로크(`marok_square`): ashcloak_allied + 꺼짐 dead_marok + 꺼짐 act3_with_ashcloak |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `ashcloak_allied` · 끌 깃발: `dead_marok`, `act3_with_ashcloak`, `square_blocked` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=ashcloak_allied --debug=1` |
@@ -2525,15 +2544,15 @@
 | 확인할 월드 상태 | 조건: `ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:47` |
+| 원본 | `data/maps/calledan.json:67` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-134 왕도 칼레단의 원장 세레이(`serei_square`): house_protected + house_seized + 꺼짐 dead_serei + 꺼짐 act3_with_house
+## MX-135 왕도 칼레단의 원장 세레이(`serei_square`): house_protected + house_seized + 꺼짐 dead_serei + 꺼짐 act3_with_house
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-134 |
+| 테스트 ID | MX-135 |
 | 목적 | 왕도 칼레단의 원장 세레이(`serei_square`): house_protected + house_seized + 꺼짐 dead_serei + 꺼짐 act3_with_house |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `house_protected` · 끌 깃발: `dead_serei`, `act3_with_house`, `square_blocked` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=house_protected --debug=1` |
@@ -2544,15 +2563,15 @@
 | 확인할 월드 상태 | 조건: (`house_protected` 또는 `house_seized`) 그리고 꺼짐(`dead_serei`) 그리고 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:91` |
+| 원본 | `data/maps/calledan.json:111` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-135 왕도 칼레단의 원장 세레이(`block_serei`): 꺼짐 ashcloak_slain + house_kept_freed + 꺼짐 dead_serei
+## MX-136 왕도 칼레단의 원장 세레이(`block_serei`): 꺼짐 ashcloak_slain + house_kept_freed + 꺼짐 dead_serei
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-135 |
+| 테스트 ID | MX-136 |
 | 목적 | 왕도 칼레단의 원장 세레이(`block_serei`): 꺼짐 ashcloak_slain + house_kept_freed + 꺼짐 dead_serei |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `square_blocked`, `house_kept_freed` · 끌 깃발: `square_passed`, `ashcloak_slain`, `dead_serei` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=square_blocked,house_kept_freed --debug=1` |
@@ -2563,15 +2582,15 @@
 | 확인할 월드 상태 | 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` 그리고 꺼짐(`dead_serei`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:193` |
+| 원본 | `data/maps/calledan.json:213` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-136 왕도 칼레단의 저녁의 집 수사(`block_priest_0`): 꺼짐 ashcloak_slain + house_kept_freed
+## MX-137 왕도 칼레단의 저녁의 집 수사(`block_priest_0`): 꺼짐 ashcloak_slain + house_kept_freed
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-136 |
+| 테스트 ID | MX-137 |
 | 목적 | 왕도 칼레단의 저녁의 집 수사(`block_priest_0`): 꺼짐 ashcloak_slain + house_kept_freed |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `square_blocked`, `house_kept_freed` · 끌 깃발: `square_passed`, `ashcloak_slain` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=square_blocked,house_kept_freed --debug=1` |
@@ -2582,15 +2601,15 @@
 | 확인할 월드 상태 | 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:202` |
+| 원본 | `data/maps/calledan.json:222` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-137 왕도 칼레단의 황혼 물든 마법사(`block_mage_0`): 꺼짐 ashcloak_slain + 꺼짐 house_kept_freed
+## MX-138 왕도 칼레단의 황혼 물든 마법사(`block_mage_0`): 꺼짐 ashcloak_slain + 꺼짐 house_kept_freed
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-137 |
+| 테스트 ID | MX-138 |
 | 목적 | 왕도 칼레단의 황혼 물든 마법사(`block_mage_0`): 꺼짐 ashcloak_slain + 꺼짐 house_kept_freed |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `square_blocked` · 끌 깃발: `square_passed`, `ashcloak_slain`, `house_kept_freed` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=square_blocked --debug=1` |
@@ -2601,15 +2620,15 @@
 | 확인할 월드 상태 | 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 꺼짐(`house_kept_freed`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:220` |
+| 원본 | `data/maps/calledan.json:240` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-138 왕도 칼레단의 다리야(`dariya_square`): 꺼짐 lm_dariya_lost + 꺼짐 dead_dariya
+## MX-139 왕도 칼레단의 다리야(`dariya_square`): 꺼짐 lm_dariya_lost + 꺼짐 dead_dariya
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-138 |
+| 테스트 ID | MX-139 |
 | 목적 | 왕도 칼레단의 다리야(`dariya_square`): 꺼짐 lm_dariya_lost + 꺼짐 dead_dariya |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `lm_dariya_free`, `square_blocked` · 끌 깃발: `lm_dariya_lost`, `dead_dariya`, `square_passed` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=lm_dariya_free,square_blocked --debug=1` |
@@ -2620,15 +2639,15 @@
 | 확인할 월드 상태 | 조건: `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:414` |
+| 원본 | `data/maps/calledan.json:434` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-139 왕도 칼레단의 다리야(`dariya_gate`): 꺼짐 lm_dariya_lost + 꺼짐 dead_dariya + act3_with_ashcloak + act3_with_house + act3_alone
+## MX-140 왕도 칼레단의 다리야(`dariya_gate`): 꺼짐 lm_dariya_lost + 꺼짐 dead_dariya + act3_with_ashcloak + act3_with_house + act3_alone
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-139 |
+| 테스트 ID | MX-140 |
 | 목적 | 왕도 칼레단의 다리야(`dariya_gate`): 꺼짐 lm_dariya_lost + 꺼짐 dead_dariya + act3_with_ashcloak + act3_with_house + act3_alone |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `lm_dariya_free`, `act3_with_ashcloak` · 끌 깃발: `lm_dariya_lost`, `dead_dariya` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=lm_dariya_free,act3_with_ashcloak --debug=1` |
@@ -2639,15 +2658,15 @@
 | 확인할 월드 상태 | 조건: `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 (`act3_with_ashcloak` 또는 `act3_with_house` 또는 `act3_alone` 또는 `square_passed`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:438` |
+| 원본 | `data/maps/calledan.json:458` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-140 왕도 칼레단의 재망토 하벨(`lg_face_havel`): lg_home + 꺼짐 dead_lg_havel
+## MX-141 왕도 칼레단의 재망토 하벨(`lg_face_havel`): lg_home + 꺼짐 dead_lg_havel
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-140 |
+| 테스트 ID | MX-141 |
 | 목적 | 왕도 칼레단의 재망토 하벨(`lg_face_havel`): lg_home + 꺼짐 dead_lg_havel |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `lg_home`, `lg_free_havel` · 끌 깃발: `dead_lg_havel` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=lg_home,lg_free_havel --debug=1` |
@@ -2658,15 +2677,15 @@
 | 확인할 월드 상태 | 조건: `lg_home` 그리고 `lg_free_havel` 그리고 꺼짐(`dead_lg_havel`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:464` |
+| 원본 | `data/maps/calledan.json:484` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-141 왕도 칼레단의 판사 로엔 하스트(`lg_face_roen`): lg_home + lg_judge_free
+## MX-142 왕도 칼레단의 판사 로엔 하스트(`lg_face_roen`): lg_home + lg_judge_free
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-141 |
+| 테스트 ID | MX-142 |
 | 목적 | 왕도 칼레단의 판사 로엔 하스트(`lg_face_roen`): lg_home + lg_judge_free |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `lg_home`, `lg_judge_free` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=lg_home,lg_judge_free --debug=1` |
@@ -2677,15 +2696,15 @@
 | 확인할 월드 상태 | 조건: `lg_home` 그리고 `lg_judge_free` |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:542` |
+| 원본 | `data/maps/calledan.json:562` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-142 왕도 칼레단의 할다(`halda`): bell_5 + act1_refugees_saved + 꺼짐 dead_halda
+## MX-143 왕도 칼레단의 할다(`halda`): bell_5 + act1_refugees_saved + 꺼짐 dead_halda
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-142 |
+| 테스트 ID | MX-143 |
 | 목적 | 왕도 칼레단의 할다(`halda`): bell_5 + act1_refugees_saved + 꺼짐 dead_halda |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `bell_5`, `act1_refugees_saved` · 끌 깃발: `dead_halda` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=bell_5,act1_refugees_saved --debug=1` |
@@ -2696,15 +2715,15 @@
 | 확인할 월드 상태 | 조건: `bell_5` 그리고 `act1_refugees_saved` 그리고 꺼짐(`dead_halda`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:568` |
+| 원본 | `data/maps/calledan.json:588` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-143 왕도 칼레단의 수금 수사 페넬(`fenel_last`): debt_shifted_to_odric + debt_forged + orso_given_to_house + spared_fenel
+## MX-144 왕도 칼레단의 수금 수사 페넬(`fenel_last`): debt_shifted_to_odric + debt_forged + orso_given_to_house + spared_fenel
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-143 |
+| 테스트 ID | MX-144 |
 | 목적 | 왕도 칼레단의 수금 수사 페넬(`fenel_last`): debt_shifted_to_odric + debt_forged + orso_given_to_house + spared_fenel |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `fenel_trail_1` · 끌 깃발: `fenel_closed` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=fenel_trail_1 --debug=1` |
@@ -2715,15 +2734,15 @@
 | 확인할 월드 상태 | 조건: (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:580` |
+| 원본 | `data/maps/calledan.json:600` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-144 왕도 칼레단의 베 짜는 레나(`renna_asks`): db_oda_covered + 꺼짐 dead_renna
+## MX-145 왕도 칼레단의 베 짜는 레나(`renna_asks`): db_oda_covered + 꺼짐 dead_renna
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-144 |
+| 테스트 ID | MX-145 |
 | 목적 | 왕도 칼레단의 베 짜는 레나(`renna_asks`): db_oda_covered + 꺼짐 dead_renna |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `db_oda_covered` · 끌 깃발: `renna_answered`, `dead_renna` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=db_oda_covered --debug=1` |
@@ -2734,15 +2753,15 @@
 | 확인할 월드 상태 | 조건: `db_oda_covered` 그리고 꺼짐(`renna_answered`) 그리고 꺼짐(`dead_renna`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:592` |
+| 원본 | `data/maps/calledan.json:612` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-145 왕도 칼레단의 오렐 수사(`inn_orel`): 꺼짐 act1_refugees_saved + 꺼짐 dead_orel
+## MX-146 왕도 칼레단의 오렐 수사(`inn_orel`): 꺼짐 act1_refugees_saved + 꺼짐 dead_orel
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-145 |
+| 테스트 ID | MX-146 |
 | 목적 | 왕도 칼레단의 오렐 수사(`inn_orel`): 꺼짐 act1_refugees_saved + 꺼짐 dead_orel |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: 없음 · 끌 깃발: `act1_refugees_saved`, `dead_orel` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --debug=1` |
@@ -2757,11 +2776,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-146 왕도 칼레단의 늦게 온 상인(`inn_keeper_other`): 꺼짐 act1_refugees_saved + dead_orel
+## MX-147 왕도 칼레단의 늦게 온 상인(`inn_keeper_other`): 꺼짐 act1_refugees_saved + dead_orel
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-146 |
+| 테스트 ID | MX-147 |
 | 목적 | 왕도 칼레단의 늦게 온 상인(`inn_keeper_other`): 꺼짐 act1_refugees_saved + dead_orel |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: `dead_orel` · 끌 깃발: `act1_refugees_saved` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --flags=dead_orel --debug=1` |
@@ -2776,11 +2795,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-147 왕도 칼레단의 테반 루크(`teven`): 꺼짐 first_anchor_cut + 꺼짐 seventh_anchor_cut
+## MX-148 왕도 칼레단의 테반 루크(`teven`): 꺼짐 first_anchor_cut + 꺼짐 seventh_anchor_cut
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-147 |
+| 테스트 ID | MX-148 |
 | 목적 | 왕도 칼레단의 테반 루크(`teven`): 꺼짐 first_anchor_cut + 꺼짐 seventh_anchor_cut |
 | 시작 조건 | 왕도 칼레단. 켤 깃발: 없음 · 끌 깃발: `first_anchor_cut`, `seventh_anchor_cut` |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --debug=1` |
@@ -2795,11 +2814,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-148 숲속 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
+## MX-149 숲속 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-148 |
+| 테스트 ID | MX-149 |
 | 목적 | 숲속 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left |
 | 시작 조건 | 숲속 캠프. 켤 깃발: `torvan_daughter_woken` · 끌 깃발: `torvan_left` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=torvan_daughter_woken --debug=1` |
@@ -2814,11 +2833,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [숲속 캠프](../02_World_and_Maps/camp.md) |
 
-## MX-149 숲속 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
+## MX-150 숲속 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-149 |
+| 테스트 ID | MX-150 |
 | 목적 | 숲속 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce |
 | 시작 조건 | 숲속 캠프. 켤 깃발: `act1_refugees_saved`, `ashcloak_truce` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=act1_refugees_saved,ashcloak_truce --debug=1` |
@@ -2833,11 +2852,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [숲속 캠프](../02_World_and_Maps/camp.md) |
 
-## MX-150 밀밭 가 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
+## MX-151 밀밭 가 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-150 |
+| 테스트 ID | MX-151 |
 | 목적 | 밀밭 가 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left |
 | 시작 조건 | 밀밭 가 캠프. 켤 깃발: `torvan_daughter_woken` · 끌 깃발: `torvan_left` |
 | 빠른 시작 | `godot --path . -- --map=camp_amber --level=6 --create=0 --flags=torvan_daughter_woken --debug=1` |
@@ -2852,11 +2871,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md) |
 
-## MX-151 밀밭 가 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
+## MX-152 밀밭 가 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-151 |
+| 테스트 ID | MX-152 |
 | 목적 | 밀밭 가 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce |
 | 시작 조건 | 밀밭 가 캠프. 켤 깃발: `act1_refugees_saved`, `ashcloak_truce` |
 | 빠른 시작 | `godot --path . -- --map=camp_amber --level=6 --create=0 --flags=act1_refugees_saved,ashcloak_truce --debug=1` |
@@ -2871,11 +2890,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md) |
 
-## MX-152 재 들판 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
+## MX-153 재 들판 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-152 |
+| 테스트 ID | MX-153 |
 | 목적 | 재 들판 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left |
 | 시작 조건 | 재 들판 캠프. 켤 깃발: `torvan_daughter_woken` · 끌 깃발: `torvan_left` |
 | 빠른 시작 | `godot --path . -- --map=camp_ash --level=6 --create=0 --flags=torvan_daughter_woken --debug=1` |
@@ -2890,11 +2909,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [재 들판 캠프](../02_World_and_Maps/camp_ash.md) |
 
-## MX-153 재 들판 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
+## MX-154 재 들판 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-153 |
+| 테스트 ID | MX-154 |
 | 목적 | 재 들판 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce |
 | 시작 조건 | 재 들판 캠프. 켤 깃발: `act1_refugees_saved`, `ashcloak_truce` |
 | 빠른 시작 | `godot --path . -- --map=camp_ash --level=6 --create=0 --flags=act1_refugees_saved,ashcloak_truce --debug=1` |
@@ -2909,11 +2928,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [재 들판 캠프](../02_World_and_Maps/camp_ash.md) |
 
-## MX-154 바위 밑 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
+## MX-155 바위 밑 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-154 |
+| 테스트 ID | MX-155 |
 | 목적 | 바위 밑 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left |
 | 시작 조건 | 바위 밑 캠프. 켤 깃발: `torvan_daughter_woken` · 끌 깃발: `torvan_left` |
 | 빠른 시작 | `godot --path . -- --map=camp_cave --level=6 --create=0 --flags=torvan_daughter_woken --debug=1` |
@@ -2928,11 +2947,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바위 밑 캠프](../02_World_and_Maps/camp_cave.md) |
 
-## MX-155 바위 밑 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
+## MX-156 바위 밑 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-155 |
+| 테스트 ID | MX-156 |
 | 목적 | 바위 밑 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce |
 | 시작 조건 | 바위 밑 캠프. 켤 깃발: `act1_refugees_saved`, `ashcloak_truce` |
 | 빠른 시작 | `godot --path . -- --map=camp_cave --level=6 --create=0 --flags=act1_refugees_saved,ashcloak_truce --debug=1` |
@@ -2947,11 +2966,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바위 밑 캠프](../02_World_and_Maps/camp_cave.md) |
 
-## MX-156 성문 밖 여인숙 마당의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
+## MX-157 성문 밖 여인숙 마당의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-156 |
+| 테스트 ID | MX-157 |
 | 목적 | 성문 밖 여인숙 마당의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left |
 | 시작 조건 | 성문 밖 여인숙 마당. 켤 깃발: `torvan_daughter_woken` · 끌 깃발: `torvan_left` |
 | 빠른 시작 | `godot --path . -- --map=camp_city --level=6 --create=0 --flags=torvan_daughter_woken --debug=1` |
@@ -2966,11 +2985,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md) |
 
-## MX-157 성문 밖 여인숙 마당의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
+## MX-158 성문 밖 여인숙 마당의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-157 |
+| 테스트 ID | MX-158 |
 | 목적 | 성문 밖 여인숙 마당의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce |
 | 시작 조건 | 성문 밖 여인숙 마당. 켤 깃발: `act1_refugees_saved`, `ashcloak_truce` |
 | 빠른 시작 | `godot --path . -- --map=camp_city --level=6 --create=0 --flags=act1_refugees_saved,ashcloak_truce --debug=1` |
@@ -2985,11 +3004,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md) |
 
-## MX-158 옛 단 위의 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
+## MX-159 옛 단 위의 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-158 |
+| 테스트 ID | MX-159 |
 | 목적 | 옛 단 위의 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left |
 | 시작 조건 | 옛 단 위의 캠프. 켤 깃발: `torvan_daughter_woken` · 끌 깃발: `torvan_left` |
 | 빠른 시작 | `godot --path . -- --map=camp_crag --level=6 --create=0 --flags=torvan_daughter_woken --debug=1` |
@@ -3004,11 +3023,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md) |
 
-## MX-159 옛 단 위의 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
+## MX-160 옛 단 위의 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-159 |
+| 테스트 ID | MX-160 |
 | 목적 | 옛 단 위의 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce |
 | 시작 조건 | 옛 단 위의 캠프. 켤 깃발: `act1_refugees_saved`, `ashcloak_truce` |
 | 빠른 시작 | `godot --path . -- --map=camp_crag --level=6 --create=0 --flags=act1_refugees_saved,ashcloak_truce --debug=1` |
@@ -3023,11 +3042,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md) |
 
-## MX-160 무너진 담 밑 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
+## MX-161 무너진 담 밑 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-160 |
+| 테스트 ID | MX-161 |
 | 목적 | 무너진 담 밑 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left |
 | 시작 조건 | 무너진 담 밑 캠프. 켤 깃발: `torvan_daughter_woken` · 끌 깃발: `torvan_left` |
 | 빠른 시작 | `godot --path . -- --map=camp_march --level=6 --create=0 --flags=torvan_daughter_woken --debug=1` |
@@ -3042,11 +3061,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md) |
 
-## MX-161 무너진 담 밑 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
+## MX-162 무너진 담 밑 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-161 |
+| 테스트 ID | MX-162 |
 | 목적 | 무너진 담 밑 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce |
 | 시작 조건 | 무너진 담 밑 캠프. 켤 깃발: `act1_refugees_saved`, `ashcloak_truce` |
 | 빠른 시작 | `godot --path . -- --map=camp_march --level=6 --create=0 --flags=act1_refugees_saved,ashcloak_truce --debug=1` |
@@ -3061,11 +3080,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md) |
 
-## MX-162 갈대섬 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
+## MX-163 갈대섬 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-162 |
+| 테스트 ID | MX-163 |
 | 목적 | 갈대섬 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left |
 | 시작 조건 | 갈대섬 캠프. 켤 깃발: `torvan_daughter_woken` · 끌 깃발: `torvan_left` |
 | 빠른 시작 | `godot --path . -- --map=camp_marsh --level=6 --create=0 --flags=torvan_daughter_woken --debug=1` |
@@ -3080,11 +3099,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md) |
 
-## MX-163 갈대섬 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
+## MX-164 갈대섬 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-163 |
+| 테스트 ID | MX-164 |
 | 목적 | 갈대섬 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce |
 | 시작 조건 | 갈대섬 캠프. 켤 깃발: `act1_refugees_saved`, `ashcloak_truce` |
 | 빠른 시작 | `godot --path . -- --map=camp_marsh --level=6 --create=0 --flags=act1_refugees_saved,ashcloak_truce --debug=1` |
@@ -3099,11 +3118,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md) |
 
-## MX-164 눈막이 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
+## MX-165 눈막이 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-164 |
+| 테스트 ID | MX-165 |
 | 목적 | 눈막이 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left |
 | 시작 조건 | 눈막이 캠프. 켤 깃발: `torvan_daughter_woken` · 끌 깃발: `torvan_left` |
 | 빠른 시작 | `godot --path . -- --map=camp_snow --level=6 --create=0 --flags=torvan_daughter_woken --debug=1` |
@@ -3118,11 +3137,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [눈막이 캠프](../02_World_and_Maps/camp_snow.md) |
 
-## MX-165 눈막이 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
+## MX-166 눈막이 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-165 |
+| 테스트 ID | MX-166 |
 | 목적 | 눈막이 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce |
 | 시작 조건 | 눈막이 캠프. 켤 깃발: `act1_refugees_saved`, `ashcloak_truce` |
 | 빠른 시작 | `godot --path . -- --map=camp_snow --level=6 --create=0 --flags=act1_refugees_saved,ashcloak_truce --debug=1` |
@@ -3137,11 +3156,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [눈막이 캠프](../02_World_and_Maps/camp_snow.md) |
 
-## MX-166 숯굽는 숲의 마고의 남편 루드(`rud`): 꺼짐 cw_free + 꺼짐 cw_deal + 꺼짐 cw_drove + 꺼짐 dead_rud
+## MX-167 숯굽는 숲의 마고의 남편 루드(`rud`): 꺼짐 cw_free + 꺼짐 cw_deal + 꺼짐 cw_drove + 꺼짐 dead_rud
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-166 |
+| 테스트 ID | MX-167 |
 | 목적 | 숯굽는 숲의 마고의 남편 루드(`rud`): 꺼짐 cw_free + 꺼짐 cw_deal + 꺼짐 cw_drove + 꺼짐 dead_rud |
 | 시작 조건 | 숯굽는 숲. 켤 깃발: 없음 · 끌 깃발: `cw_free`, `cw_deal`, `cw_drove`, `dead_rud` |
 | 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --debug=1` |
@@ -3156,11 +3175,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) |
 
-## MX-167 숯굽는 숲의 마고의 남편 루드(`rud_yard`): cw_free + cw_deal + cw_drove + dead_cw_captain + 꺼짐 dead_rud
+## MX-168 숯굽는 숲의 마고의 남편 루드(`rud_yard`): cw_free + cw_deal + cw_drove + dead_cw_captain + 꺼짐 dead_rud
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-167 |
+| 테스트 ID | MX-168 |
 | 목적 | 숯굽는 숲의 마고의 남편 루드(`rud_yard`): cw_free + cw_deal + cw_drove + dead_cw_captain + 꺼짐 dead_rud |
 | 시작 조건 | 숯굽는 숲. 켤 깃발: `cw_free` · 끌 깃발: `dead_rud` |
 | 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --flags=cw_free --debug=1` |
@@ -3175,11 +3194,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) |
 
-## MX-168 숯굽는 숲의 카락 검은손(`cw_captain`): 꺼짐 cw_drove + 꺼짐 dead_cw_captain
+## MX-169 숯굽는 숲의 카락 검은손(`cw_captain`): 꺼짐 cw_drove + 꺼짐 dead_cw_captain
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-168 |
+| 테스트 ID | MX-169 |
 | 목적 | 숯굽는 숲의 카락 검은손(`cw_captain`): 꺼짐 cw_drove + 꺼짐 dead_cw_captain |
 | 시작 조건 | 숯굽는 숲. 켤 깃발: 없음 · 끌 깃발: `cw_drove`, `dead_cw_captain` |
 | 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --debug=1` |
@@ -3194,11 +3213,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) |
 
-## MX-169 숯굽는 숲의 조는 간수 보름(`cw_jailer`): 꺼짐 cw_deal + 꺼짐 cw_drove + 꺼짐 cw_free
+## MX-170 숯굽는 숲의 조는 간수 보름(`cw_jailer`): 꺼짐 cw_deal + 꺼짐 cw_drove + 꺼짐 cw_free
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-169 |
+| 테스트 ID | MX-170 |
 | 목적 | 숯굽는 숲의 조는 간수 보름(`cw_jailer`): 꺼짐 cw_deal + 꺼짐 cw_drove + 꺼짐 cw_free |
 | 시작 조건 | 숯굽는 숲. 켤 깃발: 없음 · 끌 깃발: `cw_deal`, `cw_drove`, `cw_free` |
 | 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --debug=1` |
@@ -3213,11 +3232,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) |
 
-## MX-170 종골의 뱃사공 핌(`pim`): 꺼짐 db_hagen_done + 꺼짐 dead_pim
+## MX-171 종골의 뱃사공 핌(`pim`): 꺼짐 db_hagen_done + 꺼짐 dead_pim
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-170 |
+| 테스트 ID | MX-171 |
 | 목적 | 종골의 뱃사공 핌(`pim`): 꺼짐 db_hagen_done + 꺼짐 dead_pim |
 | 시작 조건 | 종골. 켤 깃발: 없음 · 끌 깃발: `db_hagen_done`, `dead_pim` |
 | 빠른 시작 | `godot --path . -- --map=drowned_bells --level=3 --create=0 --debug=1` |
@@ -3228,15 +3247,15 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`db_hagen_done`) 그리고 꺼짐(`dead_pim`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/drowned_bells.json:67` |
+| 원본 | `data/maps/drowned_bells.json:76` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [종골](../02_World_and_Maps/drowned_bells.md) |
 
-## MX-171 종골의 뱃사공 핌(`pim_pit`): db_hagen_done + 꺼짐 db_bell_right + 꺼짐 db_bell_broken + 꺼짐 db_bell_sold + 꺼짐 dead_pim
+## MX-172 종골의 뱃사공 핌(`pim_pit`): db_hagen_done + 꺼짐 db_bell_right + 꺼짐 db_bell_broken + 꺼짐 db_bell_sold + 꺼짐 dead_pim
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-171 |
+| 테스트 ID | MX-172 |
 | 목적 | 종골의 뱃사공 핌(`pim_pit`): db_hagen_done + 꺼짐 db_bell_right + 꺼짐 db_bell_broken + 꺼짐 db_bell_sold + 꺼짐 dead_pim |
 | 시작 조건 | 종골. 켤 깃발: `db_hagen_done` · 끌 깃발: `db_bell_right`, `db_bell_broken`, `db_bell_sold`, `dead_pim` |
 | 빠른 시작 | `godot --path . -- --map=drowned_bells --level=3 --create=0 --flags=db_hagen_done --debug=1` |
@@ -3247,15 +3266,15 @@
 | 확인할 월드 상태 | 조건: `db_hagen_done` 그리고 꺼짐(`db_bell_right`) 그리고 꺼짐(`db_bell_broken`) 그리고 꺼짐(`db_bell_sold`) 그리고 꺼짐(`dead_pim`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/drowned_bells.json:80` |
+| 원본 | `data/maps/drowned_bells.json:89` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [종골](../02_World_and_Maps/drowned_bells.md) |
 
-## MX-172 종골의 뱃사공 핌(`pim_after`): db_bell_right + db_bell_broken + 꺼짐 dead_pim
+## MX-173 종골의 뱃사공 핌(`pim_after`): db_bell_right + db_bell_broken + 꺼짐 dead_pim
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-172 |
+| 테스트 ID | MX-173 |
 | 목적 | 종골의 뱃사공 핌(`pim_after`): db_bell_right + db_bell_broken + 꺼짐 dead_pim |
 | 시작 조건 | 종골. 켤 깃발: `db_bell_right` · 끌 깃발: `dead_pim` |
 | 빠른 시작 | `godot --path . -- --map=drowned_bells --level=3 --create=0 --flags=db_bell_right --debug=1` |
@@ -3266,15 +3285,15 @@
 | 확인할 월드 상태 | 조건: (`db_bell_right` 또는 `db_bell_broken`) 그리고 꺼짐(`dead_pim`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/drowned_bells.json:93` |
+| 원본 | `data/maps/drowned_bells.json:102` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [종골](../02_World_and_Maps/drowned_bells.md) |
 
-## MX-173 언덕길의 이세른 몰라스(`isern`): 꺼짐 isern_recruited + 꺼짐 dead_isern
+## MX-174 언덕길의 이세른 몰라스(`isern`): 꺼짐 isern_recruited + 꺼짐 dead_isern
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-173 |
+| 테스트 ID | MX-174 |
 | 목적 | 언덕길의 이세른 몰라스(`isern`): 꺼짐 isern_recruited + 꺼짐 dead_isern |
 | 시작 조건 | 언덕길. 켤 깃발: 없음 · 끌 깃발: `isern_recruited`, `dead_isern` |
 | 빠른 시작 | `godot --path . -- --map=ember_road --level=3 --create=0 --debug=1` |
@@ -3285,15 +3304,15 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`isern_recruited`) 그리고 꺼짐(`dead_isern`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/ember_road.json:579` |
+| 원본 | `data/maps/ember_road.json:588` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [언덕길](../02_World_and_Maps/ember_road.md) |
 
-## MX-174 얼어붙은 여울의 카락 검은손(`karak_ford`): cw_deal + cw_drove + 꺼짐 dead_cw_captain
+## MX-175 얼어붙은 여울의 카락 검은손(`karak_ford`): cw_deal + cw_drove + 꺼짐 dead_cw_captain
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-174 |
+| 테스트 ID | MX-175 |
 | 목적 | 얼어붙은 여울의 카락 검은손(`karak_ford`): cw_deal + cw_drove + 꺼짐 dead_cw_captain |
 | 시작 조건 | 얼어붙은 여울. 켤 깃발: `cw_deal` · 끌 깃발: `dead_cw_captain` |
 | 빠른 시작 | `godot --path . -- --map=frozen_ford --level=8 --create=0 --flags=cw_deal --debug=1` |
@@ -3304,15 +3323,15 @@
 | 확인할 월드 상태 | 조건: (`cw_deal` 또는 `cw_drove`) 그리고 꺼짐(`dead_cw_captain`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/frozen_ford.json:184` |
+| 원본 | `data/maps/frozen_ford.json:190` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) |
 
-## MX-175 회색귀 옛 굴의 회색귀 두목 그루샥(`grushak`): goblins_resettled + 꺼짐 gw_grushak_guides + 꺼짐 dead_grushak
+## MX-176 회색귀 옛 굴의 회색귀 두목 그루샥(`grushak`): goblins_resettled + 꺼짐 gw_grushak_guides + 꺼짐 dead_grushak
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-175 |
+| 테스트 ID | MX-176 |
 | 목적 | 회색귀 옛 굴의 회색귀 두목 그루샥(`grushak`): goblins_resettled + 꺼짐 gw_grushak_guides + 꺼짐 dead_grushak |
 | 시작 조건 | 회색귀 옛 굴. 켤 깃발: `goblins_resettled` · 끌 깃발: `gw_grushak_guides`, `dead_grushak` |
 | 빠른 시작 | `godot --path . -- --map=greyear_warren --level=7 --create=0 --flags=goblins_resettled --debug=1` |
@@ -3327,11 +3346,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) |
 
-## MX-176 회색귀 옛 굴의 회색귀 두목 그루샥(`grushak_well`): goblins_resettled + gw_grushak_guides + 꺼짐 dead_grushak
+## MX-177 회색귀 옛 굴의 회색귀 두목 그루샥(`grushak_well`): goblins_resettled + gw_grushak_guides + 꺼짐 dead_grushak
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-176 |
+| 테스트 ID | MX-177 |
 | 목적 | 회색귀 옛 굴의 회색귀 두목 그루샥(`grushak_well`): goblins_resettled + gw_grushak_guides + 꺼짐 dead_grushak |
 | 시작 조건 | 회색귀 옛 굴. 켤 깃발: `goblins_resettled`, `gw_grushak_guides` · 끌 깃발: `dead_grushak` |
 | 빠른 시작 | `godot --path . -- --map=greyear_warren --level=7 --create=0 --flags=goblins_resettled,gw_grushak_guides --debug=1` |
@@ -3346,11 +3365,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) |
 
-## MX-177 저녁의 집 본원의 이렌 콜(`iren_guard`): 꺼짐 iren_recruited + 꺼짐 iren_withdrew
+## MX-178 저녁의 집 본원의 이렌 콜(`iren_guard`): 꺼짐 iren_recruited + 꺼짐 iren_withdrew
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-177 |
+| 테스트 ID | MX-178 |
 | 목적 | 저녁의 집 본원의 이렌 콜(`iren_guard`): 꺼짐 iren_recruited + 꺼짐 iren_withdrew |
 | 시작 조건 | 저녁의 집 본원. 켤 깃발: 없음 · 끌 깃발: `iren_recruited`, `iren_withdrew` |
 | 빠른 시작 | `godot --path . -- --map=house_of_evening --level=7 --create=0 --debug=1` |
@@ -3361,15 +3380,15 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`iren_recruited`) 그리고 꺼짐(`iren_withdrew`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/house_of_evening.json:126` |
+| 원본 | `data/maps/house_of_evening.json:132` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 
-## MX-178 저녁의 집 본원의 이렌 콜(`iren`): iren_withdrew + 꺼짐 iren_recruited
+## MX-179 저녁의 집 본원의 이렌 콜(`iren`): iren_withdrew + 꺼짐 iren_recruited
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-178 |
+| 테스트 ID | MX-179 |
 | 목적 | 저녁의 집 본원의 이렌 콜(`iren`): iren_withdrew + 꺼짐 iren_recruited |
 | 시작 조건 | 저녁의 집 본원. 켤 깃발: `iren_withdrew` · 끌 깃발: `iren_recruited` |
 | 빠른 시작 | `godot --path . -- --map=house_of_evening --level=7 --create=0 --flags=iren_withdrew --debug=1` |
@@ -3380,15 +3399,15 @@
 | 확인할 월드 상태 | 조건: `iren_withdrew` 그리고 꺼짐(`iren_recruited`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/house_of_evening.json:137` |
+| 원본 | `data/maps/house_of_evening.json:143` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 
-## MX-179 하루장터의 다리야(`dariya`): 꺼짐 lm_dariya_lost + 꺼짐 dead_dariya
+## MX-180 하루장터의 다리야(`dariya`): 꺼짐 lm_dariya_lost + 꺼짐 dead_dariya
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-179 |
+| 테스트 ID | MX-180 |
 | 목적 | 하루장터의 다리야(`dariya`): 꺼짐 lm_dariya_lost + 꺼짐 dead_dariya |
 | 시작 조건 | 하루장터. 켤 깃발: 없음 · 끌 깃발: `lm_dariya_lost`, `dead_dariya` |
 | 빠른 시작 | `godot --path . -- --map=lent_market --level=6 --create=0 --debug=1` |
@@ -3399,15 +3418,15 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/lent_market.json:242` |
+| 원본 | `data/maps/lent_market.json:251` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [하루장터](../02_World_and_Maps/lent_market.md) |
 
-## MX-180 하루장터의 거간꾼 트릭(`trick`): 꺼짐 lm_heist_returned + 꺼짐 lm_trick_gone
+## MX-181 하루장터의 거간꾼 트릭(`trick`): 꺼짐 lm_heist_returned + 꺼짐 lm_trick_gone
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-180 |
+| 테스트 ID | MX-181 |
 | 목적 | 하루장터의 거간꾼 트릭(`trick`): 꺼짐 lm_heist_returned + 꺼짐 lm_trick_gone |
 | 시작 조건 | 하루장터. 켤 깃발: 없음 · 끌 깃발: `lm_heist_returned`, `lm_trick_gone` |
 | 빠른 시작 | `godot --path . -- --map=lent_market --level=6 --create=0 --debug=1` |
@@ -3418,15 +3437,15 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/lent_market.json:280` |
+| 원본 | `data/maps/lent_market.json:289` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [하루장터](../02_World_and_Maps/lent_market.md) |
 
-## MX-181 빛 없는 옥의 판사 로엔 하스트(`roen`): 꺼짐 lg_judge_free + 꺼짐 dead_lg_roen
+## MX-182 빛 없는 옥의 판사 로엔 하스트(`roen`): 꺼짐 lg_judge_free + 꺼짐 dead_lg_roen
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-181 |
+| 테스트 ID | MX-182 |
 | 목적 | 빛 없는 옥의 판사 로엔 하스트(`roen`): 꺼짐 lg_judge_free + 꺼짐 dead_lg_roen |
 | 시작 조건 | 빛 없는 옥. 켤 깃발: 없음 · 끌 깃발: `lg_judge_free`, `dead_lg_roen` |
 | 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --debug=1` |
@@ -3441,11 +3460,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 
-## MX-182 빛 없는 옥의 판사 로엔 하스트(`roen_wait`): lg_judge_free + 꺼짐 lg_gate_up + 꺼짐 dead_lg_roen
+## MX-183 빛 없는 옥의 판사 로엔 하스트(`roen_wait`): lg_judge_free + 꺼짐 lg_gate_up + 꺼짐 dead_lg_roen
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-182 |
+| 테스트 ID | MX-183 |
 | 목적 | 빛 없는 옥의 판사 로엔 하스트(`roen_wait`): lg_judge_free + 꺼짐 lg_gate_up + 꺼짐 dead_lg_roen |
 | 시작 조건 | 빛 없는 옥. 켤 깃발: `lg_judge_free` · 끌 깃발: `lg_gate_up`, `dead_lg_roen` |
 | 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --flags=lg_judge_free --debug=1` |
@@ -3460,11 +3479,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 
-## MX-183 이름의 서고의 채권관 벨리크(`nl_belic`): 꺼짐 nl_void + 꺼짐 nl_evicted + 꺼짐 dead_nl_belic
+## MX-184 이름의 서고의 채권관 벨리크(`nl_belic`): 꺼짐 nl_void + 꺼짐 nl_evicted + 꺼짐 dead_nl_belic
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-183 |
+| 테스트 ID | MX-184 |
 | 목적 | 이름의 서고의 채권관 벨리크(`nl_belic`): 꺼짐 nl_void + 꺼짐 nl_evicted + 꺼짐 dead_nl_belic |
 | 시작 조건 | 이름의 서고. 켤 깃발: 없음 · 끌 깃발: `nl_void`, `nl_evicted`, `dead_nl_belic` |
 | 빠른 시작 | `godot --path . -- --map=name_library --level=10 --create=0 --debug=1` |
@@ -3479,11 +3498,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [이름의 서고](../02_World_and_Maps/name_library.md) |
 
-## MX-184 한낮 수도원의 치유사 유니(`yuni_eaves`): nh_yuni_free + 꺼짐 dead_nh_yuni
+## MX-185 한낮 수도원의 치유사 유니(`yuni_eaves`): nh_yuni_free + 꺼짐 dead_nh_yuni
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-184 |
+| 테스트 ID | MX-185 |
 | 목적 | 한낮 수도원의 치유사 유니(`yuni_eaves`): nh_yuni_free + 꺼짐 dead_nh_yuni |
 | 시작 조건 | 한낮 수도원. 켤 깃발: `nh_yuni_free` · 끌 깃발: `dead_nh_yuni` |
 | 빠른 시작 | `godot --path . -- --map=noonhold --level=4 --create=0 --flags=nh_yuni_free --debug=1` |
@@ -3494,15 +3513,15 @@
 | 확인할 월드 상태 | 조건: `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/noonhold.json:32` |
+| 원본 | `data/maps/noonhold.json:41` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
-## MX-185 한낮 수도원의 치유사 유니(`yuni_cell`): 꺼짐 nh_yuni_free + 꺼짐 dead_nh_yuni
+## MX-186 한낮 수도원의 치유사 유니(`yuni_cell`): 꺼짐 nh_yuni_free + 꺼짐 dead_nh_yuni
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-185 |
+| 테스트 ID | MX-186 |
 | 목적 | 한낮 수도원의 치유사 유니(`yuni_cell`): 꺼짐 nh_yuni_free + 꺼짐 dead_nh_yuni |
 | 시작 조건 | 한낮 수도원. 켤 깃발: 없음 · 끌 깃발: `nh_yuni_free`, `dead_nh_yuni` |
 | 빠른 시작 | `godot --path . -- --map=noonhold --level=4 --create=0 --debug=1` |
@@ -3513,15 +3532,15 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`nh_yuni_free`) 그리고 꺼짐(`dead_nh_yuni`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/noonhold.json:33` |
+| 원본 | `data/maps/noonhold.json:42` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
-## MX-186 한낮 수도원의 옛 원장 에드빈(`edwin_noon`): nh_edwin_free + nh_harun_down + 꺼짐 nh_mirrors_dark + 꺼짐 nh_mirror_broken + 꺼짐 dead_edwin_sorel
+## MX-187 한낮 수도원의 옛 원장 에드빈(`edwin_noon`): nh_edwin_free + nh_harun_down + 꺼짐 nh_mirrors_dark + 꺼짐 nh_mirror_broken + 꺼짐 dead_edwin_sorel
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-186 |
+| 테스트 ID | MX-187 |
 | 목적 | 한낮 수도원의 옛 원장 에드빈(`edwin_noon`): nh_edwin_free + nh_harun_down + 꺼짐 nh_mirrors_dark + 꺼짐 nh_mirror_broken + 꺼짐 dead_edwin_sorel |
 | 시작 조건 | 한낮 수도원. 켤 깃발: `nh_edwin_free`, `nh_harun_down` · 끌 깃발: `nh_mirrors_dark`, `nh_mirror_broken`, `dead_edwin_sorel` |
 | 빠른 시작 | `godot --path . -- --map=noonhold --level=4 --create=0 --flags=nh_edwin_free,nh_harun_down --debug=1` |
@@ -3532,15 +3551,15 @@
 | 확인할 월드 상태 | 조건: `nh_edwin_free` 그리고 `nh_harun_down` 그리고 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`dead_edwin_sorel`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/noonhold.json:36` |
+| 원본 | `data/maps/noonhold.json:45` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
-## MX-187 한낮 수도원의 숙사 지기 수사(`dorm_monk`): 꺼짐 nh_mirror_broken + 꺼짐 nh_monks_told
+## MX-188 한낮 수도원의 숙사 지기 수사(`dorm_monk`): 꺼짐 nh_mirror_broken + 꺼짐 nh_monks_told
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-187 |
+| 테스트 ID | MX-188 |
 | 목적 | 한낮 수도원의 숙사 지기 수사(`dorm_monk`): 꺼짐 nh_mirror_broken + 꺼짐 nh_monks_told |
 | 시작 조건 | 한낮 수도원. 켤 깃발: 없음 · 끌 깃발: `nh_mirror_broken`, `nh_monks_told` |
 | 빠른 시작 | `godot --path . -- --map=noonhold --level=4 --create=0 --debug=1` |
@@ -3551,15 +3570,15 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`nh_monks_told`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/noonhold.json:45` |
+| 원본 | `data/maps/noonhold.json:54` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
-## MX-188 한낮 수도원의 원장의 호위 수사(`abbot_guard_0`): 꺼짐 nh_harun_down + 꺼짐 nh_monks_told
+## MX-189 한낮 수도원의 원장의 호위 수사(`abbot_guard_0`): 꺼짐 nh_harun_down + 꺼짐 nh_monks_told
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-188 |
+| 테스트 ID | MX-189 |
 | 목적 | 한낮 수도원의 원장의 호위 수사(`abbot_guard_0`): 꺼짐 nh_harun_down + 꺼짐 nh_monks_told |
 | 시작 조건 | 한낮 수도원. 켤 깃발: 없음 · 끌 깃발: `nh_harun_down`, `nh_monks_told` |
 | 빠른 시작 | `godot --path . -- --map=noonhold --level=4 --create=0 --debug=1` |
@@ -3570,15 +3589,15 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/noonhold.json:47` |
+| 원본 | `data/maps/noonhold.json:56` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
-## MX-189 일곱째 관문의 토르방 하르크(`torvan_waiting`): torvan_left + 꺼짐 torvan_daughter_woken + 꺼짐 seventh_anchor_cut
+## MX-190 일곱째 관문의 토르방 하르크(`torvan_waiting`): torvan_left + 꺼짐 torvan_daughter_woken + 꺼짐 seventh_anchor_cut
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-189 |
+| 테스트 ID | MX-190 |
 | 목적 | 일곱째 관문의 토르방 하르크(`torvan_waiting`): torvan_left + 꺼짐 torvan_daughter_woken + 꺼짐 seventh_anchor_cut |
 | 시작 조건 | 일곱째 관문. 켤 깃발: `torvan_left` · 끌 깃발: `torvan_daughter_woken`, `seventh_anchor_cut` |
 | 빠른 시작 | `godot --path . -- --map=seventh_gate --level=8 --create=0 --flags=torvan_left --debug=1` |
@@ -3589,15 +3608,15 @@
 | 확인할 월드 상태 | 조건: `torvan_left` 그리고 꺼짐(`torvan_daughter_woken`) 그리고 꺼짐(`seventh_anchor_cut`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/seventh_gate.json:847` |
+| 원본 | `data/maps/seventh_gate.json:871` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [일곱째 관문](../02_World_and_Maps/seventh_gate.md) |
 
-## MX-190 바르탄 영지의 티스 마르로우(`tis`): 꺼짐 tis_recruited + 꺼짐 dead_tis
+## MX-191 바르탄 영지의 티스 마르로우(`tis`): 꺼짐 tis_recruited + 꺼짐 dead_tis
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-190 |
+| 테스트 ID | MX-191 |
 | 목적 | 바르탄 영지의 티스 마르로우(`tis`): 꺼짐 tis_recruited + 꺼짐 dead_tis |
 | 시작 조건 | 바르탄 영지. 켤 깃발: 없음 · 끌 깃발: `tis_recruited`, `dead_tis` |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --debug=1` |
@@ -3608,15 +3627,15 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/vartan_march.json:101` |
+| 원본 | `data/maps/vartan_march.json:127` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
-## MX-191 바르탄 영지의 토르방 하르크(`torvan`): 꺼짐 torvan_recruited + 꺼짐 dead_torvan
+## MX-192 바르탄 영지의 토르방 하르크(`torvan`): 꺼짐 torvan_recruited + 꺼짐 dead_torvan
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-191 |
+| 테스트 ID | MX-192 |
 | 목적 | 바르탄 영지의 토르방 하르크(`torvan`): 꺼짐 torvan_recruited + 꺼짐 dead_torvan |
 | 시작 조건 | 바르탄 영지. 켤 깃발: 없음 · 끌 깃발: `torvan_recruited`, `dead_torvan` |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --debug=1` |
@@ -3627,15 +3646,15 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`torvan_recruited`) 그리고 꺼짐(`dead_torvan`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/vartan_march.json:133` |
+| 원본 | `data/maps/vartan_march.json:159` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
-## MX-192 바르탄 영지의 브루나 오스케(`bruna`): 꺼짐 bruna_recruited + 꺼짐 dead_bruna
+## MX-193 바르탄 영지의 브루나 오스케(`bruna`): 꺼짐 bruna_recruited + 꺼짐 dead_bruna
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-192 |
+| 테스트 ID | MX-193 |
 | 목적 | 바르탄 영지의 브루나 오스케(`bruna`): 꺼짐 bruna_recruited + 꺼짐 dead_bruna |
 | 시작 조건 | 바르탄 영지. 켤 깃발: 없음 · 끌 깃발: `bruna_recruited`, `dead_bruna` |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --debug=1` |
@@ -3646,15 +3665,15 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`bruna_recruited`) 그리고 꺼짐(`dead_bruna`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/vartan_march.json:142` |
+| 원본 | `data/maps/vartan_march.json:168` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
-## MX-193 바르탄 영지의 오르소 케인(`orso`): act1_odric_blackmailed + 꺼짐 orso_recruited
+## MX-194 바르탄 영지의 오르소 케인(`orso`): act1_odric_blackmailed + 꺼짐 orso_recruited
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-193 |
+| 테스트 ID | MX-194 |
 | 목적 | 바르탄 영지의 오르소 케인(`orso`): act1_odric_blackmailed + 꺼짐 orso_recruited |
 | 시작 조건 | 바르탄 영지. 켤 깃발: `act1_odric_blackmailed` · 끌 깃발: `orso_recruited`, `orso_came` |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --flags=act1_odric_blackmailed --debug=1` |
@@ -3665,15 +3684,15 @@
 | 확인할 월드 상태 | 조건: `act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) 그리고 꺼짐(`orso_came`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/vartan_march.json:186` |
+| 원본 | `data/maps/vartan_march.json:212` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
-## MX-194 바르탄 영지의 이렌 콜(`iren`): 꺼짐 iren_withdrew + 꺼짐 iren_recruited + 꺼짐 act1_refugees_saved + 꺼짐 act1_odric_blackmailed + 꺼짐 iren_let_one_go + 꺼짐 iren_convoy_complete
+## MX-195 바르탄 영지의 이렌 콜(`iren`): 꺼짐 iren_withdrew + 꺼짐 iren_recruited + 꺼짐 act1_refugees_saved + 꺼짐 act1_odric_blackmailed + 꺼짐 iren_let_one_go + 꺼짐 iren_convoy_complete
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-194 |
+| 테스트 ID | MX-195 |
 | 목적 | 바르탄 영지의 이렌 콜(`iren`): 꺼짐 iren_withdrew + 꺼짐 iren_recruited + 꺼짐 act1_refugees_saved + 꺼짐 act1_odric_blackmailed + 꺼짐 iren_let_one_go + 꺼짐 iren_convoy_complete |
 | 시작 조건 | 바르탄 영지. 켤 깃발: 없음 · 끌 깃발: `iren_withdrew`, `iren_recruited`, `act1_refugees_saved`, `act1_odric_blackmailed`, `iren_let_one_go`, `iren_convoy_complete` |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --debug=1` |
@@ -3684,15 +3703,15 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/vartan_march.json:245` |
+| 원본 | `data/maps/vartan_march.json:271` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
-## MX-195 바르탄 영지의 저녁의 집 수사(`tithe_monk_0`): 꺼짐 iren_withdrew + 꺼짐 act1_refugees_saved + 꺼짐 act1_refugees_given + 꺼짐 act1_odric_blackmailed
+## MX-196 바르탄 영지의 저녁의 집 수사(`tithe_monk_0`): 꺼짐 iren_withdrew + 꺼짐 act1_refugees_saved + 꺼짐 act1_refugees_given + 꺼짐 act1_odric_blackmailed
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-195 |
+| 테스트 ID | MX-196 |
 | 목적 | 바르탄 영지의 저녁의 집 수사(`tithe_monk_0`): 꺼짐 iren_withdrew + 꺼짐 act1_refugees_saved + 꺼짐 act1_refugees_given + 꺼짐 act1_odric_blackmailed |
 | 시작 조건 | 바르탄 영지. 켤 깃발: 없음 · 끌 깃발: `iren_withdrew`, `act1_refugees_saved`, `act1_refugees_given`, `act1_odric_blackmailed` |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --debug=1` |
@@ -3703,6 +3722,6 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`iren_withdrew`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/vartan_march.json:256` |
+| 원본 | `data/maps/vartan_march.json:282` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
