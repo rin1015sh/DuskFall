@@ -44,7 +44,7 @@
 | [home_lamp](../04_Dialogue_Database/vartan_steward.md#node-home_lamp) | `home` 1번 성공; `home` 2번 | 당신의 말이 노인에게 닿는 데도 시간이 걸립니다. 떨리던 등이 천천히 멎습니다. 「[smile]…[slow]웃고… 계셨군요.[/slow] 그럼… 상은… 안 치워도… 되겠습니다.[/smile]」 노인이 당신에게 등을 내밉니다. | `lamp` |
 | [given](../04_Dialogue_Database/vartan_steward.md#node-given) | `greet` 6번 | 노인이 안주머니에서 접은 종이를 꺼냅니다. 접힌 자리가 닳아 있습니다. 「[sad]압니다. [slow]제가… 깨끗이… 옮겨 적었으니까요.[/slow] 글씨가… 좋다고… 하셔서. …그분들 몫으로… 켜 둔 겁니다. 이건… 못… 드립니다.[/sad]」 | `greet`, `keep` |
 | [keep](../04_Dialogue_Database/vartan_steward.md#node-keep) | `given` 1번 | 「예.」 노인이 등을 조금 더 높이 듭니다. 그 빛이 당신에게도 비칩니다. 「…안은… [b]난로 옆… 줄을…[/b] 당기십시오.」 | 끝 |
-| [lied](../04_Dialogue_Database/vartan_steward.md#node-lied) | `greet` 7번 성공 | 노인이 눈을 감습니다. 다 감는 데 숨 다섯 번이 걸립니다. 「[smile]…[slow]다행… 입니다.[/slow] 제가… 적은… 이름들이라.[/smile]」 노인은 가벼운 손짓으로 등을 내밉니다. 하지만 받아 들 당신에게 그 등은 가볍지 않을 겁니다. | `lamp` |
+| [lied](../04_Dialogue_Database/vartan_steward.md#node-lied) | `greet` 7번 성공 | 노인이 눈을 감습니다. 다 감는 데 숨 다섯 번이 걸립니다. 「[smile]…[slow]다행… 입니다.[/slow] 제가… 적은… 이름들이라.[/smile]」 노인은 가벼운 손짓으로 등을 내밉니다. | `lamp` |
 | [caught](../04_Dialogue_Database/vartan_steward.md#node-caught) | `greet` 7번 실패 | 노인이 당신을 봅니다. 등은 내밀지 않습니다. 「…명단은… 제가… 적었습니다. 돌아온 분이… 없는 건… [b]제가… 압니다.[/b]」 | `greet` |
 | [stay](../04_Dialogue_Database/vartan_steward.md#node-stay) | `home` 1번 실패 | 노인이 고개를 젓습니다. 한 번 젓는 동안 구름 하나가 지나갈 만큼 느립니다. 「[sad]…저는… 등을… 돌리고 있어서… [tremble]얼굴은… 못… 뵈었습니다.[/tremble][/sad]」 | `home` |
 | [lamp](../04_Dialogue_Database/vartan_steward.md#node-lamp) | `leonic` 1번; `saved` 1번; `home_lamp` 1번; `lied` 1번 | 당신의 손으로 넘어온 등은 [gold]따뜻합니다.[/gold] 엠릭이 현관 계단에 앉습니다. 무릎 굽히는 법을 잊었던 사람처럼 조심스럽습니다. 노인은 눈을 감고, 다시 뜨지 않습니다. 홀 안에서 무언가 끌리던 소리가 멎고, 등불 빛이 문턱을 넘어 안으로 들어갑니다. | 끝 |

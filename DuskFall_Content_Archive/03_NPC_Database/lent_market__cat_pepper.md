@@ -46,4 +46,4 @@
 | [go](../04_Dialogue_Database/sq_pepper.md#node-go) | `circle` 1번; `terms` 1번 | 후추가 눈을 천천히 감았다가 뜹니다. 고양이들 사이에서는 악수 같은 것입니다. | 끝 |
 | [sleep](../04_Dialogue_Database/sq_pepper.md#node-sleep) | 시작 | 후추가 여섯 마리의 한가운데에서 자고 있습니다. 회의는 끝났습니다. 한쪽 눈이 떠지더니 당신을 확인하고 다시 감깁니다. | 끝 |
 | [scorn](../04_Dialogue_Database/sq_pepper.md#node-scorn) | 시작 | 후추가 당신에게서 등을 돌리고 앉습니다. 회의에서 당신의 이름이 나왔습니다. | 끝 |
-| [leave](../04_Dialogue_Database/sq_pepper.md#node-leave) | `greet` 4번 | 발자국 하나가 비어 있습니다. 당신 자리인지도 모릅니다. | 끝 |
+| [leave](../04_Dialogue_Database/sq_pepper.md#node-leave) | `greet` 4번 | 발자국 하나가 비어 있습니다. | 끝 |

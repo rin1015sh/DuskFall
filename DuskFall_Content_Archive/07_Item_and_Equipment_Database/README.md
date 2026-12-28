@@ -167,7 +167,7 @@
 | [성큼걸음 반지](../07_Item_and_Equipment_Database/magic_accessories.md#striders_band) | 반지 | 고급 | [언덕길](../02_World_and_Maps/ember_road.md): 이름 있는 전리품 — 재망토 기사 `ashcloak_nw_a` |
 | [맑은 눈 반지](../07_Item_and_Equipment_Database/magic_accessories.md#clear_eye_ring) | 반지 | 고급 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 정해진 상자 `overlook_cache` |
 | [도약꾼의 반지](../07_Item_and_Equipment_Database/magic_accessories.md#leapers_ring) | 반지 | 고급 | [언덕길](../02_World_and_Maps/ember_road.md): 정해진 상자 `gorge_strongbox` |
-| [나그네의 반지](../07_Item_and_Equipment_Database/magic_accessories.md#wayfarers_ring) | 반지 | 고급 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 이름 있는 전리품 — 산적 `toll_boss` |
+| [나그네의 반지](../07_Item_and_Equipment_Database/magic_accessories.md#wayfarers_ring) | 반지 | 고급 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 이름 있는 전리품 — 산적 칼잡이 `toll_boss` |
 | [흥정꾼의 반지](../07_Item_and_Equipment_Database/magic_accessories.md#hagglers_ring) | 반지 | 고급 | [바르탄 영지](../02_World_and_Maps/vartan_march.md): 이름 있는 전리품 — 오드릭 바르탄 `odric` — 조건: 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) |
 | [학자의 띠](../07_Item_and_Equipment_Database/magic_accessories.md#scholars_band) | 반지 | 고급 | [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `archive_strongbox`(잠김 DC 20) |
 | [거짓 광택의 반지](../07_Item_and_Equipment_Database/magic_accessories.md#ring_of_false_luster) | 반지 | 고급 | [호박 평원](../02_World_and_Maps/amber_fields.md): 이름 있는 전리품 — 수금 수사 페넬 `fenel` — 조건: `act1_odric_blackmailed` |

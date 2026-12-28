@@ -1,6 +1,6 @@
 # 몬스터와 적
 
-239종. 배치 수는 엔진이 지은 맵 기준이다. 수치는 보통 난이도 값이고, 난이도가 적 HP와 명중을 바꾼다([규칙과 성장](systems.md)).
+247종. 배치 수는 엔진이 지은 맵 기준이다. 수치는 보통 난이도 값이고, 난이도가 적 HP와 명중을 바꾼다([규칙과 성장](systems.md)).
 
 | 몬스터 | 레벨 | 분류 | HP | AC | 배치 | 상태 |
 |---|---|---|---|---|---|---|
@@ -16,14 +16,16 @@
 | [땅굴벌레](#ankheg) | 4 | combatant | 45 | 14 | 2 | 구현 완료 |
 | [유인원](#ape) | 2 | pack | 19 | 12 | 2 | 구현 완료 |
 | [재가 된 순례자](#ash_pilgrim) | 3 | combatant | 26 | 11 | 7 | 구현 완료 |
+| [재망토 궁수](#ashcloak_archer) | 4 | combatant | 45 | 15 | 2 | 구현 완료 |
 | [재망토 기사](#ashcloak_knight) | 2 | combatant | 18 | 13 | 5 | 구현 완료 |
-| [재망토 고참 기사](#ashcloak_veteran) | 4 | combatant | 45 | 16 | 38 | 구현 완료 |
+| [재망토 고참 기사](#ashcloak_veteran) | 4 | combatant | 45 | 16 | 36 | 구현 완료 |
 | [암살자](#assassin) | 9 | miniboss | 97 | 16 | 1 | 구현 완료 |
 | [깨어난 나무](#awakened_tree) | 4 | combatant | 59 | 13 | 2 | 구현 완료 |
 | [아제르 파수병](#azer_sentinel) | 4 | combatant | 39 | 17 | 2 | 구현 완료 |
 | [발로르](#balor) | 12 | boss | 287 | 19 | 1 | 구현 완료 |
-| [산적](#bandit) | 1 | combatant | 11 | 12 | 11 | 구현 완료 |
+| [산적 칼잡이](#bandit) | 1 | combatant | 11 | 12 | 9 | 구현 완료 |
 | [산적 두목](#bandit_captain) | 4 | elite | 52 | 15 | 12 | 구현 완료 |
+| [산적 쇠뇌잡이](#bandit_crossbowman) | 1 | combatant | 11 | 12 | 2 | 구현 완료 |
 | [바실리스크](#basilisk) | 5 | combatant | 52 | 15 | 2 | 구현 완료 |
 | [채권관 벨리크](#belic) | 12 | miniboss | 240 | 18 | 1 | 구현 완료 |
 | [종 울리는 망자](#bell_crier) | 3 | elite | 27 | 12 | 6 | 구현 완료 |
@@ -107,9 +109,10 @@
 | [검투사](#gladiator) | 7 | miniboss | 112 | 16 | 1 | 구현 완료 |
 | [유리 사냥개](#glass_hound) | 3 | combatant | 22 | 13 | 10 | 구현 완료 |
 | [놀 전사](#gnoll_warrior) | 2 | combatant | 27 | 15 | 4 | 구현 완료 |
+| [고블린 궁수](#goblin_archer) | 1 | combatant | 10 | 13 | 1 | 구현 완료 |
 | [고블린 두목](#goblin_boss) | 3 | elite | 21 | 17 | 4 | 구현 완료 |
 | [고블린 졸개](#goblin_minion) | 1 | pack | 7 | 12 | 17 | 구현 완료 |
-| [고블린 전사](#goblin_warrior) | 1 | combatant | 10 | 15 | 7 | 구현 완료 |
+| [고블린 검사](#goblin_warrior) | 1 | combatant | 10 | 15 | 6 | 구현 완료 |
 | [회색 점액](#gray_ooze) | 2 | pack | 22 | 9 | 1 | 구현 완료 |
 | [녹색 마귀할멈](#green_hag) | 5 | miniboss | 82 | 17 | 1 | 구현 완료 |
 | [그리폰](#griffon) | 4 | combatant | 59 | 12 | 2 | 구현 완료 |
@@ -123,12 +126,14 @@
 | [지옥견](#hell_hound) | 5 | combatant | 58 | 15 | 3 | 구현 완료 |
 | [저녁의 대사제 브루나](#high_priest_bruna) | 12 | boss | 120 | 17 | 1 | 구현 완료 |
 | [언덕거인](#hill_giant) | 7 | elite | 105 | 13 | 1 | 구현 완료 |
+| [홉고블린 궁수](#hobgoblin_archer) | 2 | combatant | 11 | 14 | 0 | 사용되지 않음 |
 | [홉고블린 대장](#hobgoblin_captain) | 5 | elite | 58 | 17 | 1 | 구현 완료 |
 | [홉고블린 전사](#hobgoblin_warrior) | 2 | combatant | 11 | 18 | 4 | 구현 완료 |
 | [호문쿨루스](#homunculus) | 1 | pack | 4 | 13 | 2 | 구현 완료 |
 | [뿔 악마](#horned_devil) | 11 | combatant | 199 | 18 | 1 | 구현 완료 |
 | [불길한 징조의 사냥개](#hound_of_ill_omen) | 3 | zero | 22 | 14 | 0 | 구현 완료 |
-| [모래시계 조합 경비](#hourglass_guard) | 3 | combatant | 30 | 15 | 18 | 구현 완료 |
+| [모래시계 쇠뇌병](#hourglass_crossbowman) | 3 | combatant | 30 | 14 | 1 | 구현 완료 |
+| [모래시계 조합 경비](#hourglass_guard) | 3 | combatant | 30 | 15 | 17 | 구현 완료 |
 | [히드라](#hydra) | 9 | miniboss | 184 | 15 | 1 | 구현 완료 |
 | [얼음 악마](#ice_devil) | 12 | combatant | 228 | 18 | 1 | 구현 완료 |
 | [얼음 메피트](#ice_mephit) | 2 | pack | 21 | 11 | 3 | 구현 완료 |
@@ -139,6 +144,7 @@
 | [카락 검은손](#karak_blackhand) | 5 | miniboss | 58 | 17 | 2 | 구현 완료 |
 | [왕의 시종 골렘](#king_golem) | 10 | combatant | 130 | 17 | 1 | 구현 완료 |
 | [기사](#knight) | 5 | elite | 52 | 18 | 2 | 구현 완료 |
+| [코볼트 병 던지기꾼](#kobold_flinger) | 1 | combatant | 7 | 14 | 0 | 사용되지 않음 |
 | [코볼트 전사](#kobold_warrior) | 1 | combatant | 7 | 14 | 4 | 구현 완료 |
 | [점등인 카일렌 모르](#lamplighter) | 12 | boss | 138 | 16 | 1 | 구현 완료 |
 | [등을 든 사람](#lantern_bearer) | 1 | civilian | 60 | 12 | 6 | 구현 완료 |
@@ -203,6 +209,7 @@
 | [그림자](#shadow) | 2 | pack | 27 | 12 | 6 | 구현 완료 |
 | [썩은 덩굴무지](#shambling_mound) | 7 | elite | 110 | 15 | 1 | 구현 완료 |
 | [해골](#skeleton) | 1 | combatant | 13 | 14 | 2 | 구현 완료 |
+| [해골 궁수](#skeleton_archer) | 1 | combatant | 13 | 14 | 0 | 사용되지 않음 |
 | [망령](#specter) | 3 | pack | 22 | 12 | 3 | 구현 완료 |
 | [홀씨 피리꾼](#spore_piper) | 5 | combatant | 48 | 13 | 2 | 구현 완료 |
 | [스프라이트](#sprite) | 1 | pack | 10 | 15 | 2 | 구현 완료 |
@@ -222,7 +229,8 @@
 | [트롤](#troll) | 7 | combatant | 94 | 15 | 1 | 구현 완료 |
 | [못 갚은 것](#unpaid) | 9 | elite | 92 | 15 | 5 | 구현 완료 |
 | [흡혈귀 수하](#vampire_spawn) | 7 | elite | 90 | 16 | 1 | 구현 완료 |
-| [영지 경비](#vartan_guard) | 1 | combatant | 16 | 14 | 20 | 구현 완료 |
+| [바르탄 쇠뇌병](#vartan_crossbowman) | 1 | combatant | 16 | 13 | 3 | 구현 완료 |
+| [영지 경비](#vartan_guard) | 1 | combatant | 16 | 14 | 17 | 구현 완료 |
 | [베스페론](#vesperon) | 12 | boss | 210 | 17 | 1 | 구현 완료 |
 | [보랏빛 균사](#violet_fungus) | 1 | pack | 18 | 5 | 3 | 구현 완료 |
 | [브록](#vrock) | 8 | elite | 152 | 15 | 1 | 구현 완료 |
@@ -265,7 +273,7 @@
 
 ## adult_black_dragon
 
-**성룡 흑룡** (Adult Black Dragon) · 거대 용 · 레벨 12 · 도전 지수 14 · 경험치 분류 boss · `data/monsters/adult_black_dragon.json:1` · 구현 완료
+**성룡 흑룡** (Adult Black Dragon) · 초거대 용 · 레벨 12 · 도전 지수 14 · 경험치 분류 boss · `data/monsters/adult_black_dragon.json:1` · 구현 완료
 
 - HP 195 · AC 19 · 이동 8칸 · 무게 4000kg · 시야 8칸 · {"darkvision_tiles": 24}
 - 능력치 근력 23 민첩 14 건강 21 지능 14 지혜 13 매력 19 · 내성 근력 +6 민첩 +7 건강 +5 지능 +2 지혜 +6 매력 +4
@@ -283,7 +291,7 @@
 
 ## adult_blue_dragon
 
-**성룡 청룡** (Adult Blue Dragon) · 거대 용 · 레벨 12 · 도전 지수 16 · 경험치 분류 boss · `data/monsters/adult_blue_dragon.json:1` · 구현 완료
+**성룡 청룡** (Adult Blue Dragon) · 초거대 용 · 레벨 12 · 도전 지수 16 · 경험치 분류 boss · `data/monsters/adult_blue_dragon.json:1` · 구현 완료
 
 - HP 212 · AC 19 · 이동 8칸 · 무게 4000kg · 시야 8칸 · {"darkvision_tiles": 24}
 - 능력치 근력 25 민첩 10 건강 23 지능 16 지혜 15 매력 20 · 내성 근력 +7 민첩 +5 건강 +6 지능 +3 지혜 +7 매력 +5
@@ -301,7 +309,7 @@
 
 ## adult_green_dragon
 
-**성룡 녹룡** (Adult Green Dragon) · 거대 용 · 레벨 12 · 도전 지수 15 · 경험치 분류 boss · `data/monsters/adult_green_dragon.json:1` · 구현 완료
+**성룡 녹룡** (Adult Green Dragon) · 초거대 용 · 레벨 12 · 도전 지수 15 · 경험치 분류 boss · `data/monsters/adult_green_dragon.json:1` · 구현 완료
 
 - HP 207 · AC 19 · 이동 8칸 · 무게 4000kg · 시야 8칸 · {"darkvision_tiles": 24}
 - 능력치 근력 23 민첩 12 건강 21 지능 18 지혜 15 매력 18 · 내성 근력 +6 민첩 +6 건강 +5 지능 +4 지혜 +7 매력 +4
@@ -319,7 +327,7 @@
 
 ## adult_red_dragon
 
-**성룡 적룡** (Adult Red Dragon) · 거대 용 · 레벨 12 · 도전 지수 17 · 경험치 분류 boss · `data/monsters/adult_red_dragon.json:1` · 구현 완료
+**성룡 적룡** (Adult Red Dragon) · 초거대 용 · 레벨 12 · 도전 지수 17 · 경험치 분류 boss · `data/monsters/adult_red_dragon.json:1` · 구현 완료
 
 - HP 256 · AC 19 · 이동 8칸 · 무게 4000kg · 시야 8칸 · {"darkvision_tiles": 24}
 - 능력치 근력 27 민첩 10 건강 25 지능 16 지혜 13 매력 23 · 내성 근력 +8 민첩 +6 건강 +7 지능 +3 지혜 +7 매력 +6
@@ -337,7 +345,7 @@
 
 ## adult_white_dragon
 
-**성룡 백룡** (Adult White Dragon) · 거대 용 · 레벨 12 · 도전 지수 13 · 경험치 분류 boss · `data/monsters/adult_white_dragon.json:1` · 구현 완료
+**성룡 백룡** (Adult White Dragon) · 초거대 용 · 레벨 12 · 도전 지수 13 · 경험치 분류 boss · `data/monsters/adult_white_dragon.json:1` · 구현 완료
 
 - HP 200 · AC 18 · 이동 8칸 · 무게 4000kg · 시야 8칸 · {"darkvision_tiles": 24}
 - 능력치 근력 22 민첩 10 건강 22 지능 8 지혜 12 매력 12 · 내성 근력 +6 민첩 +5 건강 +6 지능 -1 지혜 +6 매력 +1
@@ -437,6 +445,20 @@
 - 원본 메모: 자체(한낮 수도원). 바탕 SRD 좀비 — CR 1. 손이 하나 없다. 화염 면역, 광휘 취약, 빛 속에서는 불리하다(빛 민감 — 거울로 빛을 들이면 약해진다).
 - 나오는 곳: [한낮 수도원](../02_World_and_Maps/noonhold.md) ×7
 
+## ashcloak_archer
+
+**재망토 궁수** (Ashcloak Archer) · 보통 인간형 · 레벨 4 · 도전 지수 2 · 경험치 분류 combatant · `data/monsters/ashcloak_archer.json:1` · 구현 완료
+
+- HP 45 · AC 15 · 이동 6칸 · 무게 75kg · 시야 8칸
+- 능력치 근력 16 민첩 13 건강 14 지능 10 지혜 11 매력 10 · 내성 근력 +3 민첩 +1 건강 +2 지능 +0 지혜 +0 매력 +0
+- 기술: 운동 +5, 감지 +2
+- 행동: **단검** — 근접 공격 명중 +5, 사거리 1칸, 1d4+3 관통
+- 행동: **장궁** — 원거리 공격 명중 +3, 사거리 12칸, 1d8+1 관통 + 1d6 화염
+- 연속 공격 `{"count": 2, "actions": ["dagger", "longbow"]}`
+- 행동 방식: `{"style": "skirmisher", "role": "archer"}`
+- 원본 메모: 자체 몬스터(황혼낙하 2막 재망토 기사). 바탕 SRD 노련한 전사(Warrior Veteran) — 장궁 화살에 재(화염 1d6). 시뮬(2026-12-18)로 CR 3(HP 65·AC 17) → CR 2(HP 45·AC 16·대검 2d6+2): 다섯이 6레벨 파티를 58%로 이겨서. 1막판 ashcloak_knight의 2막판.
+- 나오는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md) ×2
+
 ## ashcloak_knight
 
 **재망토 기사** (Ashcloak Knight) · 보통 인간형 · 레벨 2 · 도전 지수 0.5 · 경험치 분류 combatant · `data/monsters/ashcloak_knight.json:1` · 구현 완료
@@ -458,11 +480,10 @@
 - 능력치 근력 16 민첩 13 건강 14 지능 10 지혜 11 매력 10 · 내성 근력 +3 민첩 +1 건강 +2 지능 +0 지혜 +0 매력 +0
 - 기술: 운동 +5, 감지 +2
 - 행동: **대검** — 근접 공격 명중 +5, 사거리 1칸, 2d6+2 참격
-- 행동: **장궁** — 원거리 공격 명중 +3, 사거리 12칸, 1d8+1 관통 + 1d6 화염
-- 연속 공격 `{"count": 2, "actions": ["greatsword", "longbow"]}`
-- 행동 방식: `{"style": "skirmisher"}`
+- 연속 공격 `{"count": 2, "actions": ["greatsword"]}`
+- 행동 방식: `{"style": "melee", "role": "melee"}`
 - 원본 메모: 자체 몬스터(황혼낙하 2막 재망토 기사). 바탕 SRD 노련한 전사(Warrior Veteran) — 장궁 화살에 재(화염 1d6). 시뮬(2026-12-18)로 CR 3(HP 65·AC 17) → CR 2(HP 45·AC 16·대검 2d6+2): 다섯이 6레벨 파티를 58%로 이겨서. 1막판 ashcloak_knight의 2막판.
-- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×14(중립), [호박 평원](../02_World_and_Maps/amber_fields.md) ×9, [왕도 칼레단](../02_World_and_Maps/calledan.md) ×7(중립), [왕도 칼레단](../02_World_and_Maps/calledan.md) ×7, [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) ×1(중립)
+- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×14(중립), [호박 평원](../02_World_and_Maps/amber_fields.md) ×9, [왕도 칼레단](../02_World_and_Maps/calledan.md) ×7(중립), [왕도 칼레단](../02_World_and_Maps/calledan.md) ×5, [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) ×1(중립)
 
 ## assassin
 
@@ -525,14 +546,13 @@
 
 ## bandit
 
-**산적** (Bandit) · 보통 인간형 · 레벨 1 · 도전 지수 0.125 · 경험치 분류 combatant · `data/monsters/bandit.json:1` · 구현 완료
+**산적 칼잡이** (Bandit Cutthroat) · 보통 인간형 · 레벨 1 · 도전 지수 0.125 · 경험치 분류 combatant · `data/monsters/bandit.json:1` · 구현 완료
 
 - HP 11 · AC 12 · 이동 6칸 · 무게 70kg · 시야 8칸
 - 능력치 근력 11 민첩 12 건강 12 지능 10 지혜 10 매력 10 · 내성 근력 +0 민첩 +1 건강 +1 지능 +0 지혜 +0 매력 +0
 - 행동: **시미터** — 근접 공격 명중 +3, 사거리 1칸, 1d6+1 참격
-- 행동: **경쇠뇌** — 원거리 공격 명중 +3, 사거리 12칸, 1d8+1 관통
-- 행동 방식: `{"style": "skirmisher"}`
-- 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×2(중립), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×7, [왕도 칼레단](../02_World_and_Maps/calledan.md) ×1(중립), [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) ×1
+- 행동 방식: `{"style": "melee", "role": "melee"}`
+- 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×2(중립), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×5, [왕도 칼레단](../02_World_and_Maps/calledan.md) ×1(중립), [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) ×1
 
 ## bandit_captain
 
@@ -546,6 +566,17 @@
 - 연속 공격 `{"count": 2, "actions": ["scimitar", "light_crossbow"]}`
 - 행동 방식: `{"style": "skirmisher"}`
 - 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×1, [숲속 캠프](../02_World_and_Maps/camp.md) ×1(중립), [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md) ×1(중립), [재 들판 캠프](../02_World_and_Maps/camp_ash.md) ×1(중립), [바위 밑 캠프](../02_World_and_Maps/camp_cave.md) ×1(중립), [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md) ×1(중립), [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md) ×1(중립), [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md) ×1(중립), [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md) ×1(중립), [눈막이 캠프](../02_World_and_Maps/camp_snow.md) ×1(중립), [하루장터](../02_World_and_Maps/lent_market.md) ×2(중립)
+
+## bandit_crossbowman
+
+**산적 쇠뇌잡이** (Bandit Crossbowman) · 보통 인간형 · 레벨 1 · 도전 지수 0.125 · 경험치 분류 combatant · `data/monsters/bandit_crossbowman.json:1` · 구현 완료
+
+- HP 11 · AC 12 · 이동 6칸 · 무게 70kg · 시야 8칸
+- 능력치 근력 11 민첩 12 건강 12 지능 10 지혜 10 매력 10 · 내성 근력 +0 민첩 +1 건강 +1 지능 +0 지혜 +0 매력 +0
+- 행동: **단검** — 근접 공격 명중 +3, 사거리 1칸, 1d4+1 관통
+- 행동: **경쇠뇌** — 원거리 공격 명중 +3, 사거리 12칸, 1d8+1 관통
+- 행동 방식: `{"style": "skirmisher", "role": "archer"}`
+- 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×2
 
 ## basilisk
 
@@ -1667,6 +1698,19 @@
 - 원본 메모: 광폭(하루 1회): 피투성이가 된 적을 다치게 한 턴에 절반만큼 더 달려가 한 번 더 찢는다.
 - 나오는 곳: [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) ×4
 
+## goblin_archer
+
+**고블린 궁수** (Goblin Archer) · 작음 요정 · 레벨 1 · 도전 지수 0.25 · 경험치 분류 combatant · `data/monsters/goblin_archer.json:1` · 구현 완료
+
+- HP 10 · AC 13 · 이동 6칸 · 무게 20kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 8 민첩 15 건강 10 지능 10 지혜 8 매력 8 · 내성 근력 -1 민첩 +2 건강 +0 지능 +0 지혜 -1 매력 -1
+- 기술: 은신 +4
+- 행동: **단검** — 근접 공격 명중 +4, 사거리 1칸, 1d4+2 관통
+- 행동: **단궁** — 원거리 공격 명중 +4, 사거리 12칸, 1d6+2 관통 `{"extra_if_advantage": [{"dice": "1d4", "damage_type": "piercing"}]}`
+- 보너스 행동: **날렵한 탈출** — `{"kind": "bonus_action", "options": ["disengage", "hide"]}`
+- 행동 방식: `{"style": "skirmisher", "role": "archer"}`
+- 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×1
+
 ## goblin_boss
 
 **고블린 두목** (Goblin Boss) · 작음 요정 · 레벨 3 · 도전 지수 1 · 경험치 분류 elite · `data/monsters/goblin_boss.json:1` · 구현 완료
@@ -1695,16 +1739,15 @@
 
 ## goblin_warrior
 
-**고블린 전사** (Goblin Warrior) · 작음 요정 · 레벨 1 · 도전 지수 0.25 · 경험치 분류 combatant · `data/monsters/goblin_warrior.json:1` · 구현 완료
+**고블린 검사** (Goblin Swordsman) · 작음 요정 · 레벨 1 · 도전 지수 0.25 · 경험치 분류 combatant · `data/monsters/goblin_warrior.json:1` · 구현 완료
 
 - HP 10 · AC 15 · 이동 6칸 · 무게 20kg · 시야 8칸 · {"darkvision_tiles": 12}
 - 능력치 근력 8 민첩 15 건강 10 지능 10 지혜 8 매력 8 · 내성 근력 -1 민첩 +2 건강 +0 지능 +0 지혜 -1 매력 -1
 - 기술: 은신 +4
 - 행동: **시미터** — 근접 공격 명중 +4, 사거리 1칸, 1d6+2 참격 `{"extra_if_advantage": [{"dice": "1d4", "damage_type": "slashing"}]}`
-- 행동: **단궁** — 원거리 공격 명중 +4, 사거리 12칸, 1d6+2 관통 `{"extra_if_advantage": [{"dice": "1d4", "damage_type": "piercing"}]}`
 - 보너스 행동: **날렵한 탈출** — `{"kind": "bonus_action", "options": ["disengage", "hide"]}`
-- 행동 방식: `{"style": "skirmisher"}`
-- 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×3(중립), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×4, [숲 여울](../02_World_and_Maps/forest_ford.md) ×2, [바위 언덕길](../02_World_and_Maps/hill_path.md) ×4, [가라앉은 성소 협곡](../02_World_and_Maps/sunken_ruin.md) ×3
+- 행동 방식: `{"style": "melee", "role": "melee"}`
+- 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×3(중립), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×3, [숲 여울](../02_World_and_Maps/forest_ford.md) ×2, [바위 언덕길](../02_World_and_Maps/hill_path.md) ×4, [가라앉은 성소 협곡](../02_World_and_Maps/sunken_ruin.md) ×3
 
 ## gray_ooze
 
@@ -1906,6 +1949,18 @@
 - 행동 방식: `{"style": "melee", "role": "brute"}`
 - 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×1
 
+## hobgoblin_archer
+
+**홉고블린 궁수** (Hobgoblin Archer) · 보통 요정 · 레벨 2 · 도전 지수 0.5 · 경험치 분류 combatant · `data/monsters/hobgoblin_archer.json:1` · 사용되지 않음
+
+- HP 11 · AC 14 · 이동 6칸 · 무게 80kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 13 민첩 12 건강 12 지능 10 지혜 10 매력 9 · 내성 근력 +1 민첩 +1 건강 +1 지능 +0 지혜 +0 매력 -1
+- 행동: **단검** — 근접 공격 명중 +3, 사거리 1칸, 1d4+1 관통
+- 행동: **장궁** — 원거리 공격 명중 +3, 사거리 12칸, 1d8+1 관통 + 3d4 독
+- 특성: 무리 전술 — `{}`
+- 행동 방식: `{"style": "skirmisher", "role": "archer"}`
+- 나오는 곳: 배치 없음
+
 ## hobgoblin_captain
 
 **홉고블린 대장** (Hobgoblin Captain) · 보통 요정 · 레벨 5 · 도전 지수 3 · 경험치 분류 elite · `data/monsters/hobgoblin_captain.json:1` · 구현 완료
@@ -1926,7 +1981,6 @@
 - HP 11 · AC 18 · 이동 6칸 · 무게 80kg · 시야 8칸 · {"darkvision_tiles": 12}
 - 능력치 근력 13 민첩 12 건강 12 지능 10 지혜 10 매력 9 · 내성 근력 +1 민첩 +1 건강 +1 지능 +0 지혜 +0 매력 -1
 - 행동: **장검** — 근접 공격 명중 +3, 사거리 1칸, 2d10+1 참격
-- 행동: **장궁** — 원거리 공격 명중 +3, 사거리 12칸, 1d8+1 관통 + 3d4 독
 - 특성: 무리 전술 — `{}`
 - 행동 방식: `{"style": "melee", "role": "defender"}`
 - 나오는 곳: [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) ×3(중립), [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) ×1
@@ -1974,6 +2028,19 @@
 - 원본 메모: 그림자 마법 소서러가 부르는 사냥개 — SRD 다이어 울프 수치(그림자 몬스트로시티로).
 - 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `scripts/rules/effects/hound_of_ill_omen.gd`, `data/classes/sorcerer.json`
 
+## hourglass_crossbowman
+
+**모래시계 쇠뇌병** (Hourglass Crossbowman) · 보통 인간형 · 레벨 3 · 도전 지수 1 · 경험치 분류 combatant · `data/monsters/hourglass_crossbowman.json:1` · 구현 완료
+
+- HP 30 · AC 14 · 이동 6칸 · 무게 80kg · 시야 8칸
+- 능력치 근력 15 민첩 16 건강 14 지능 14 지혜 11 매력 14 · 내성 근력 +4 민첩 +5 건강 +2 지능 +2 지혜 +2 매력 +2
+- 기술: 운동 +2, 기만 +2
+- 행동: **단검** — 근접 공격 명중 +5, 사거리 1칸, 1d4+3 관통
+- 행동: **경쇠뇌** — 원거리 공격 명중 +5, 사거리 12칸, 1d8+3 관통
+- 행동 방식: `{"style": "skirmisher", "role": "archer"}`
+- 원본 메모: 자체(하루장터). 바탕 SRD 산적 두목 — CR 1로 낮춤. 미늘창으로 두 칸 밖을 친다.
+- 나오는 곳: [하루장터](../02_World_and_Maps/lent_market.md) ×1
+
 ## hourglass_guard
 
 **모래시계 조합 경비** (Hourglass Guard) · 보통 인간형 · 레벨 3 · 도전 지수 1 · 경험치 분류 combatant · `data/monsters/hourglass_guard.json:1` · 구현 완료
@@ -1982,10 +2049,9 @@
 - 능력치 근력 15 민첩 16 건강 14 지능 14 지혜 11 매력 14 · 내성 근력 +4 민첩 +5 건강 +2 지능 +2 지혜 +2 매력 +2
 - 기술: 운동 +2, 기만 +2
 - 행동: **미늘창** — 근접 공격 명중 +5, 사거리 2칸, 1d10+3 참격
-- 행동: **경쇠뇌** — 원거리 공격 명중 +5, 사거리 12칸, 1d8+3 관통
-- 행동 방식: `{"style": "melee"}`
+- 행동 방식: `{"style": "melee", "role": "defender"}`
 - 원본 메모: 자체(하루장터). 바탕 SRD 산적 두목 — CR 1로 낮춤. 미늘창으로 두 칸 밖을 친다.
-- 나오는 곳: [하루장터](../02_World_and_Maps/lent_market.md) ×6(중립), [하루장터](../02_World_and_Maps/lent_market.md) ×12 · 보스 단계가 부름: `salome_vayne`
+- 나오는 곳: [하루장터](../02_World_and_Maps/lent_market.md) ×6(중립), [하루장터](../02_World_and_Maps/lent_market.md) ×11 · 보스 단계가 부름: `salome_vayne`
 
 ## hydra
 
@@ -2092,7 +2158,7 @@
 
 ## iskil
 
-**흰 이빨 이스킬** (Iskil Whitefang) · 큼 용 · 레벨 8 · 도전 지수 8 · 경험치 분류 miniboss · `data/monsters/iskil.json:1` · 구현 완료
+**흰 이빨 이스킬** (Iskil Whitefang) · 거대 용 · 레벨 8 · 도전 지수 8 · 경험치 분류 miniboss · `data/monsters/iskil.json:1` · 구현 완료
 
 - HP 210 · AC 17 · 이동 8칸 · 무게 900kg · 시야 8칸 · {"darkvision_tiles": 24}
 - 능력치 근력 18 민첩 10 건강 18 지능 6 지혜 11 매력 12 · 내성 근력 +4 민첩 +3 건강 +4 지능 -2 지혜 +3 매력 +1
@@ -2153,6 +2219,18 @@
 - 연속 공격 `{"count": 2, "actions": ["greatsword", "heavy_crossbow"]}`
 - 행동 방식: `{"style": "melee", "role": "defender"}`
 - 나오는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md) ×2
+
+## kobold_flinger
+
+**코볼트 병 던지기꾼** (Kobold Flask-Flinger) · 작음 용 · 레벨 1 · 도전 지수 0.125 · 경험치 분류 combatant · `data/monsters/kobold_flinger.json:1` · 사용되지 않음
+
+- HP 7 · AC 14 · 이동 6칸 · 무게 15kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 7 민첩 15 건강 9 지능 8 지혜 7 매력 8 · 내성 근력 -2 민첩 +2 건강 -1 지능 -1 지혜 -2 매력 -1
+- 행동: **단검** — both 공격 명중 +4, 사거리 4칸, 1d4+2 관통
+- 특성: 무리 전술 — `{}`
+- 특성: 햇빛 민감 — `{}`
+- 행동 방식: `{"style": "skirmisher", "role": "archer"}`
+- 나오는 곳: 배치 없음
 
 ## kobold_warrior
 
@@ -3100,9 +3178,22 @@
 - 면역: 독
 - 상태 면역: 중독
 - 행동: **소검** — 근접 공격 명중 +5, 사거리 1칸, 1d6+3 관통
-- 행동: **단궁** — 원거리 공격 명중 +5, 사거리 12칸, 1d6+3 관통
 - 행동 방식: `{"style": "melee", "role": "defender"}`
 - 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×2 · 주문·기능·코드가 만듦: `scripts/rules/effects/summon.gd`
+
+## skeleton_archer
+
+**해골 궁수** (Skeleton Archer) · 보통 언데드 · 레벨 1 · 도전 지수 0.25 · 경험치 분류 combatant · `data/monsters/skeleton_archer.json:1` · 사용되지 않음
+
+- HP 13 · AC 14 · 이동 6칸 · 무게 30kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 10 민첩 16 건강 15 지능 6 지혜 8 매력 5 · 내성 근력 +0 민첩 +3 건강 +2 지능 -2 지혜 -1 매력 -3
+- 취약: 타격
+- 면역: 독
+- 상태 면역: 중독
+- 행동: **단검** — 근접 공격 명중 +5, 사거리 1칸, 1d4+3 관통
+- 행동: **단궁** — 원거리 공격 명중 +5, 사거리 12칸, 1d6+3 관통
+- 행동 방식: `{"style": "skirmisher", "role": "archer"}`
+- 나오는 곳: 배치 없음
 
 ## specter
 
@@ -3366,6 +3457,19 @@
 - 행동 방식: `{"style": "melee", "role": "assassin"}`
 - 나오는 곳: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) ×1
 
+## vartan_crossbowman
+
+**바르탄 쇠뇌병** (Vartan Crossbowman) · 보통 인간형 · 레벨 1 · 도전 지수 0.25 · 경험치 분류 combatant · `data/monsters/vartan_crossbowman.json:1` · 구현 완료
+
+- HP 16 · AC 13 · 이동 6칸 · 무게 70kg · 시야 8칸
+- 능력치 근력 13 민첩 12 건강 12 지능 10 지혜 11 매력 10 · 내성 근력 +1 민첩 +1 건강 +1 지능 +0 지혜 +0 매력 +0
+- 기술: 감지 +2
+- 행동: **단검** — 근접 공격 명중 +3, 사거리 1칸, 1d4+1 관통
+- 행동: **경쇠뇌** — 원거리 공격 명중 +3, 사거리 12칸, 1d8+1 관통
+- 행동 방식: `{"style": "skirmisher", "role": "archer"}`
+- 원본 메모: 자체 몬스터(황혼낙하 1막 바르탄 영지 경비). 바탕 SRD 산적(Bandit) + 사슬 셔츠(AC 14)·창 — CR 1/4(SRD 경비 Guard 수준). 영지 무단 침입 보초.
+- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×1, [바르탄 영지](../02_World_and_Maps/vartan_march.md) ×2
+
 ## vartan_guard
 
 **영지 경비** (Estate Guard) · 보통 인간형 · 레벨 1 · 도전 지수 0.25 · 경험치 분류 combatant · `data/monsters/vartan_guard.json:1` · 구현 완료
@@ -3374,10 +3478,9 @@
 - 능력치 근력 13 민첩 12 건강 12 지능 10 지혜 11 매력 10 · 내성 근력 +1 민첩 +1 건강 +1 지능 +0 지혜 +0 매력 +0
 - 기술: 감지 +2
 - 행동: **창** — 근접 공격 명중 +3, 사거리 1칸, 1d6+1 관통
-- 행동: **경쇠뇌** — 원거리 공격 명중 +3, 사거리 12칸, 1d8+1 관통
-- 행동 방식: `{"style": "skirmisher"}`
+- 행동 방식: `{"style": "melee", "role": "melee"}`
 - 원본 메모: 자체 몬스터(황혼낙하 1막 바르탄 영지 경비). 바탕 SRD 산적(Bandit) + 사슬 셔츠(AC 14)·창 — CR 1/4(SRD 경비 Guard 수준). 영지 무단 침입 보초.
-- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×2(중립), [호박 평원](../02_World_and_Maps/amber_fields.md) ×3, [왕도 칼레단](../02_World_and_Maps/calledan.md) ×1(중립), [바르탄 영지](../02_World_and_Maps/vartan_march.md) ×10(중립), [바르탄 영지](../02_World_and_Maps/vartan_march.md) ×4
+- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×2(중립), [호박 평원](../02_World_and_Maps/amber_fields.md) ×2, [왕도 칼레단](../02_World_and_Maps/calledan.md) ×1(중립), [바르탄 영지](../02_World_and_Maps/vartan_march.md) ×10(중립), [바르탄 영지](../02_World_and_Maps/vartan_march.md) ×2
 
 ## vesperon
 
@@ -3619,7 +3722,7 @@
 
 ## young_green_dragon
 
-**젊은 녹룡** (Young Green Dragon) · 큼 용 · 레벨 9 · 도전 지수 8 · 경험치 분류 miniboss · `data/monsters/young_green_dragon.json:1` · 구현 완료
+**젊은 녹룡** (Young Green Dragon) · 거대 용 · 레벨 9 · 도전 지수 8 · 경험치 분류 miniboss · `data/monsters/young_green_dragon.json:1` · 구현 완료
 
 - HP 136 · AC 18 · 이동 8칸 · 무게 900kg · 시야 8칸 · {"darkvision_tiles": 24}
 - 능력치 근력 19 민첩 12 건강 17 지능 16 지혜 13 매력 15 · 내성 근력 +4 민첩 +4 건강 +3 지능 +3 지혜 +4 매력 +2
@@ -3635,7 +3738,7 @@
 
 ## young_red_dragon
 
-**젊은 적룡** (Young Red Dragon) · 큼 용 · 레벨 10 · 도전 지수 10 · 경험치 분류 miniboss · `data/monsters/young_red_dragon.json:1` · 구현 완료
+**젊은 적룡** (Young Red Dragon) · 거대 용 · 레벨 10 · 도전 지수 10 · 경험치 분류 miniboss · `data/monsters/young_red_dragon.json:1` · 구현 완료
 
 - HP 178 · AC 18 · 이동 8칸 · 무게 1000kg · 시야 8칸 · {"darkvision_tiles": 24}
 - 능력치 근력 23 민첩 10 건강 21 지능 14 지혜 11 매력 19 · 내성 근력 +6 민첩 +4 건강 +5 지능 +2 지혜 +4 매력 +4
@@ -3650,7 +3753,7 @@
 
 ## young_white_dragon
 
-**젊은 백룡** (Young White Dragon) · 큼 용 · 레벨 8 · 도전 지수 6 · 경험치 분류 miniboss · `data/monsters/young_white_dragon.json:1` · 구현 완료
+**젊은 백룡** (Young White Dragon) · 거대 용 · 레벨 8 · 도전 지수 6 · 경험치 분류 miniboss · `data/monsters/young_white_dragon.json:1` · 구현 완료
 
 - HP 123 · AC 17 · 이동 8칸 · 무게 900kg · 시야 8칸 · {"darkvision_tiles": 24}
 - 능력치 근력 18 민첩 10 건강 18 지능 6 지혜 11 매력 12 · 내성 근력 +4 민첩 +3 건강 +4 지능 -2 지혜 +3 매력 +1

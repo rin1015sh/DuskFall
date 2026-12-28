@@ -46,7 +46,7 @@ flowchart TD
   class n7 fin
   n8(["scorn<br/>후추가 당신에게서 등을 돌리고 앉습니다.…"])
   class n8 fin
-  n9(["leave<br/>발자국 하나가 비어 있습니다. 당신 자리…"])
+  n9(["leave<br/>발자국 하나가 비어 있습니다."])
   class n9 fin
   n0 -->|"🔒1. 네가 대장이야?"| n1
   n0 -->|"🔒2. (고양이처럼 둥글게 앉는다)"| n2
@@ -152,7 +152,7 @@ flowchart TD
 
 `data/dialogues/sq_pepper.json:19` · 화자 후추 · **대화 끝**
 
-> 발자국 하나가 비어 있습니다. 당신 자리인지도 모릅니다.
+> 발자국 하나가 비어 있습니다.
 
 ## 끝나는 길
 

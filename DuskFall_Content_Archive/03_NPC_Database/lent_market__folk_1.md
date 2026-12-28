@@ -48,5 +48,5 @@
 |---|---|---|---|
 | [a](../04_Dialogue_Database/lm_folk_1.md#node-a) | 시작 | 노인이 편지 한 장을 쥐고 있습니다. 얼마나 자주 펴 보았는지 접힌 자리가 닳아서 갈라졌습니다. 「[smile]손주가 온다고 했어. 편지에 그랬지. 그래서 하루씩 사 두는 거야. 오는 날 굳어 있으면 안 되잖아.[/smile]」 | 끝 |
 | [freed](../04_Dialogue_Database/lm_folk_1.md#node-freed) | 시작 | 노인이 텅 빈 모래 주머니를 만지작거립니다. 「[sad]여태 사다 쓴 날들 말이야. 그게 다 누구 거였는지, 이름이라도 알면 좋겠는데.[/sad]」 | 끝 |
-| [dark](../04_Dialogue_Database/lm_folk_1.md#node-dark) | 시작 | 노인은 북문을 바라보고 앉아 있습니다. 손주가 온다면 그리로 올 겁니다. 당신을 알아보고 아주 천천히 웃습니다. 「[smile][slow]…굳어도… 이쪽을 보고… 굳을 거야.[/slow][/smile]」 | 끝 |
+| [dark](../04_Dialogue_Database/lm_folk_1.md#node-dark) | 시작 | 노인은 북문을 바라보고 앉아 있습니다. 당신을 알아보고 아주 천천히 웃습니다. 「[smile][slow]…굳어도… 이쪽을 보고… 굳을 거야.[/slow][/smile]」 | 끝 |
 | [share](../04_Dialogue_Database/lm_folk_1.md#node-share) | 시작 | 「조합에 말 좀 전해 주게. 하루 값이 또 올랐어.」 | 끝 |

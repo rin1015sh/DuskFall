@@ -57,7 +57,7 @@
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/sw_warden.md#node-greet) | 시작 | 쇠로 된 거인이 [gold]푸른 구슬[/gold] 앞을 막고 서 있습니다. 입은 움직이지 않는데, 가슴 속에서 녹슨 목소리가 갈려 나옵니다. 「[slow]심장실. 승무원만. 암호.[/slow]」 | `fight`, `stand` |
 | [stand](../04_Dialogue_Database/sw_warden.md#node-stand) | `greet` 1번; `greet` 2번 성공 | 거인의 눈에서 빛이 두 번 깜박입니다. 「[slow]승무원 확인. 스무 해. …늦은 교대.[/slow]」 거인이 무릎을 꿇고 팔을 내리는데, 한쪽 팔이 어깨에서 떨어져 나와 바닥에 [b]쿵[/b] 꽂힙니다. 스무 해를 버티는 동안 이음매가 닳아 칼날처럼 갈려 있습니다. | — |
-| [idle](../04_Dialogue_Database/sw_warden.md#node-idle) | 시작 | 거인은 아직도 무릎을 꿇고 있습니다. 하나 남은 팔은 구슬을 가려 주려는 듯 들려 있습니다. 「[slow]교대. 확인. …쉬어.[/slow]」 아무래도 자기 자신에게 하는 말 같습니다. | — |
+| [idle](../04_Dialogue_Database/sw_warden.md#node-idle) | 시작 | 거인은 아직도 무릎을 꿇고 있습니다. 하나 남은 팔은 구슬 앞에 들려 있습니다. 「[slow]교대. 확인. …쉬어.[/slow]」 | — |
 | [fight](../04_Dialogue_Database/sw_warden.md#node-fight) | `greet` 2번 실패; `greet` 4번 | 「[calm][slow]암호 불일치. 침입자.[/slow] 심장을 지킨다. 심장을 지킨다. [fade]심장을….[/fade][/calm]」 같은 말이 뚝 끊기더니, 양쪽의 기둥 둘이 환하게 밝아집니다. | 끝 |
 
 ## 전투 중의 말

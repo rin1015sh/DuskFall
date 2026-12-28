@@ -115,7 +115,7 @@ flowchart TD
 
 `data/dialogues/bond_isern_2.json:16` · 화자 이세른 · **대화 끝**
 
-> 두 사람은 흙에 그린 하늘을 베고 눕습니다. 이세른이 없는 별을 하나씩 가리킵니다. 당신은 그가 가리키는 대로 봅니다. 정말로 있는 것 같습니다.
+> 두 사람은 흙에 그린 하늘을 베고 눕습니다. 이세른이 없는 별을 하나씩 가리킵니다. 당신은 그가 가리키는 대로 봅니다.
 
 도착 효과: 깃발 켬: [`bond_isern_2`](../10_World_State_and_Flags/flags_abc.md#bond_isern_2)
 

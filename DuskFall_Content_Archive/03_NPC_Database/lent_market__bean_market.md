@@ -38,7 +38,7 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [bark](../04_Dialogue_Database/sq_bean.md#node-bark) | 시작 | 누런 개 한 마리가 말뚝에 묶인 채 당신을 향해 짖습니다. 줄이 팽팽합니다. 그런데 꼬리는 흔들고 있군요. 아무래도 무서워서 짖는 것 같습니다. | `calm`, `leave`, `snap`, `talk` |
+| [bark](../04_Dialogue_Database/sq_bean.md#node-bark) | 시작 | 누런 개 한 마리가 말뚝에 묶인 채 당신을 향해 짖습니다. 줄이 팽팽합니다. 그런데 꼬리는 흔들고 있군요. | `calm`, `leave`, `snap`, `talk` |
 | [calm](../04_Dialogue_Database/sq_bean.md#node-calm) | `bark` 1번 성공; `bark` 3번 | 개가 당신의 손 냄새를 맡더니 갑자기 조용해집니다. 목에 건 나무 조각에 삐뚤빼뚤한 글씨가 새겨져 있습니다. '콩이. 위니 거.' 개는 남쪽 큰길을 보며 낑낑댑니다. | 끝 |
 | [snap](../04_Dialogue_Database/sq_bean.md#node-snap) | `bark` 1번 실패 | 개가 당신의 소매를 덥석 물었다가, 스스로도 놀란 듯 놓습니다. 다치지는 않았습니다. 목에 건 나무 조각이 흔들립니다. '콩이'라고 적혀 있습니다. 어쨌든 이름은 알았군요. | 끝 |
 | [talk](../04_Dialogue_Database/sq_bean.md#node-talk) | `bark` 2번; `glad` 1번 | 「[surprise]말한다! 사람이 말한다![/surprise] 작은 사람, 큰길로 갔다. 큰 사람, 작은 사람 찾으러 갔다. [b]탄 집[/b] 쪽. 늑대 냄새. 큰 사람, [b]땅 밑으로[/b] 숨었다. 콩이는 묶여 있다. [sad]콩이는 착한 개다. 근데 묶여 있다.[/sad]」 | 끝 |

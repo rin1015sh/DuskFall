@@ -48,7 +48,7 @@
 
 `hill` · 구역 · `data/maps/forest_ford.json:39`
 
-- 적: 고블린 전사 ×2; 고블린 졸개 ×2
+- 적: 고블린 검사 ×2; 고블린 졸개 ×2
 
 ## 등장 인물
 
@@ -62,7 +62,7 @@
 | 게 구멍이 난 둑 | 큰게 (`giant_crab`) | 2 | 항상 | — | `52` |
 | 쥐가 파먹은 나무둥치 | 불딱정벌레 (`giant_fire_beetle`) | 1 | 항상 | — | `54` |
 | 쥐가 파먹은 나무둥치 | 큰쥐 (`giant_rat`) | 3 | 항상 | — | `55` |
-| 여울 언덕 | 고블린 전사 (`goblin_warrior`) | 2 | 항상 | — | `62` |
+| 여울 언덕 | 고블린 검사 (`goblin_warrior`) | 2 | 항상 | — | `62` |
 | 여울 언덕 | 고블린 졸개 (`goblin_minion`) | 2 | 항상 | — | `63` |
 
 ### 조우 덧붙임(증원·정예·전리품)
@@ -116,15 +116,15 @@
 | 아이템 | 어디서 |
 |---|---|
 | [게 집게발](../07_Item_and_Equipment_Database/item_food.md#crab_claws) | 물체·상자 `fr_bank_crate` ×2 |
-| [고블린 노리개](../07_Item_and_Equipment_Database/item_material.md#goblin_trinket) | 시체 — 고블린 전사 `plateau_goblin_a` |
-| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `fr_bank_crate` ×11<br>물체·상자 `fr_rats_crate` ×9<br>시체 — 고블린 전사 2명(총 ×11)<br>시체 — 고블린 졸개 `plateau_goblin_c` ×3 |
+| [고블린 노리개](../07_Item_and_Equipment_Database/item_material.md#goblin_trinket) | 시체 — 고블린 검사 `plateau_goblin_a` |
+| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `fr_bank_crate` ×11<br>물체·상자 `fr_rats_crate` ×9<br>시체 — 고블린 검사 2명(총 ×11)<br>시체 — 고블린 졸개 `plateau_goblin_c` ×3 |
 | [단검](../07_Item_and_Equipment_Database/basic_weapons_armor.md#dagger) | 시체 — 고블린 졸개 2명(총 ×2) |
-| [단궁](../07_Item_and_Equipment_Database/basic_weapons_armor.md#shortbow) | 시체 — 고블린 전사 2명(총 ×2) |
+| [단궁](../07_Item_and_Equipment_Database/basic_weapons_armor.md#shortbow) | 시체 — 고블린 검사 2명(총 ×2) |
 | [부러진 칼날](../07_Item_and_Equipment_Database/item_misc.md#broken_blade) | 시체 — 고블린 졸개 `plateau_goblin_b` |
-| [쇳조각](../07_Item_and_Equipment_Database/item_misc.md#iron_scrap) | 시체 — 고블린 전사 `plateau_goblin_a` |
-| [시미터](../07_Item_and_Equipment_Database/basic_weapons_armor.md#scimitar) | 시체 — 고블린 전사 2명(총 ×2) |
-| [짐승 송곳니](../07_Item_and_Equipment_Database/item_material.md#beast_fang) | 시체 — 고블린 전사 `plateau_goblin_a` |
-| [채소 수프](../07_Item_and_Equipment_Database/item_food.md#vegetable_soup) | 시체 — 고블린 전사 `slope_goblin` |
+| [쇳조각](../07_Item_and_Equipment_Database/item_misc.md#iron_scrap) | 시체 — 고블린 검사 `plateau_goblin_a` |
+| [시미터](../07_Item_and_Equipment_Database/basic_weapons_armor.md#scimitar) | 시체 — 고블린 검사 2명(총 ×2) |
+| [짐승 송곳니](../07_Item_and_Equipment_Database/item_material.md#beast_fang) | 시체 — 고블린 검사 `plateau_goblin_a` |
+| [채소 수프](../07_Item_and_Equipment_Database/item_food.md#vegetable_soup) | 시체 — 고블린 검사 `slope_goblin` |
 | [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) | 물체·상자 `fr_rats_crate` |
 | [투창](../07_Item_and_Equipment_Database/basic_weapons_armor.md#javelin) | 물체·상자 `fr_bank_crate` ×2 |
 | [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) | 시체 — 고블린 졸개 `plateau_goblin_c` |

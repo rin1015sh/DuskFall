@@ -145,7 +145,7 @@ flowchart TD
 
 `data/dialogues/sq_winny_market.json:16` · 화자 마리엘 · **대화 끝**
 
-> 여자는 아무 말도 하지 않습니다. 당신의 얼굴을 외우려는 듯 오래 봅니다. 「[slow]…어느 쪽으로 갔어요.[/slow]」 당신이 대답하자, 여자는 뛰기 시작합니다. 개가 그 뒤를 따릅니다.
+> 여자는 아무 말도 하지 않습니다. 당신의 얼굴을 오래 봅니다. 「[slow]…어느 쪽으로 갔어요.[/slow]」 당신이 대답하자, 여자는 뛰기 시작합니다. 개가 그 뒤를 따릅니다.
 
 도착 효과: 깃발 켬: [`wn_mother_left`](../10_World_State_and_Flags/flags_wxyz.md#wn_mother_left)
 

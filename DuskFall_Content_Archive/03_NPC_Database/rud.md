@@ -59,7 +59,7 @@
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/cw_rud.md#node-greet) | 시작 | 수염에 숯가루가 앉은 남자가 아이들 앞을 막아섭니다. 당신이 고블린이 아닌 것을 보고 천천히 앉습니다. 「[whisper]목소리 낮춰요. 저쪽에 하나 자요.[/whisper] 자는 척일 수도 있고.」 | `how`, `hurt`, `mago` |
-| [mago](../04_Dialogue_Database/cw_rud.md#node-mago) | `greet` 2번 | 「[tremble]마고 괜찮아요?[/tremble] 밥은 먹고 있대요?」 루드가 웃는 것 같기도 하고 아닌 것 같기도 한 소리를 냅니다. 「저 사람 화나면 밥을 안 먹는데.」 | `how` |
+| [mago](../04_Dialogue_Database/cw_rud.md#node-mago) | `greet` 2번 | 「[tremble]마고 괜찮아요?[/tremble] 밥은 먹고 있대요?」 루드가 웃다 만 소리를 냅니다. 「저 사람 화나면 밥을 안 먹는데.」 | `how` |
 | [hurt](../04_Dialogue_Database/cw_rud.md#node-hurt) | `greet` 3번 | 「다치진 않았어요. 이상하죠. 대장이 하루에 한 번 와서 [slow]애들 손을 봐요.[/slow] 텄는지, 얼었는지. 기름도 주고 갔어요.」 | `how` |
 | [how](../04_Dialogue_Database/cw_rud.md#node-how) | `greet` 1번; `mago` 1번; `mago` 2번; `hurt` 1번 | 「구멍은 우리도 알아요. 근데 애들이 기어가면 흙이 쏟아져서 소리가 나요. [b]저놈이 깨면 끝이에요.[/b]」 | `out`, `wait`, `wake` |
 | [wait](../04_Dialogue_Database/cw_rud.md#node-wait) | `how` 3번 | 「빨리요. 막내가 재채기를 참고 있어요.」 | 끝 |

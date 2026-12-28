@@ -67,7 +67,7 @@
 | [turned](../04_Dialogue_Database/lg_pavel.md#node-turned) | `bowl` 1번 성공; `bowl` 2번; `shame` 1번; `left` 1번 | 파벨은 물통을 뒤집어 놓고 한 번 만져 보더니, 발로 저만치 밀어 버립니다. 「[sad]…말할게요. 미로한테 먼저. [slow]그 애가 제일 작았으니까.[/slow][/sad]」 | — |
 | [shame](../04_Dialogue_Database/lg_pavel.md#node-shame) | `bowl` 1번 실패 | 파벨은 물통을 와락 끌어안습니다. 이가 딱딱 부딪치는 소리까지 들립니다. 「못 해요. 들키면, 들키면 나는… [tremble]아, 시발, 나 빵장수예요. 빵 굽는 사람이라고요.[/tremble] 그래도 풀어는 줄 거지요?」 | `leave`, `turned` |
 | [leave](../04_Dialogue_Database/lg_pavel.md#node-leave) | `bowl` 3번; `shame` 2번 | 파벨은 당신을 붙잡지 않습니다. 「[fade]…그래요. 그게 맞지요.[/fade]」 멀어지면서 귀를 기울여 보지만, 물통 치는 소리는 끝까지 나지 않습니다. | 끝 |
-| [go](../04_Dialogue_Database/lg_pavel.md#node-go) | `greet` 4번; `why` 1번 실패; `why` 2번 | 「고마워요. 정말 고마워요.」 파벨은 그러면서 물통을 품에 꼭 안습니다. 나가겠다는 사람이 물통은 왜 챙기는지 모르겠습니다. | — |
+| [go](../04_Dialogue_Database/lg_pavel.md#node-go) | `greet` 4번; `why` 1번 실패; `why` 2번 | 「고마워요. 정말 고마워요.」 파벨은 그러면서 물통을 품에 꼭 안습니다. | — |
 | [again](../04_Dialogue_Database/lg_pavel.md#node-again) | 시작 | 「족쇄는요? 풀리겠지요?」 | `bowl`, `stay` |
 | [stay](../04_Dialogue_Database/lg_pavel.md#node-stay) | `again` 1번 실패 | 당신이 물통을 쳐다보자 파벨이 얼른 내려놓습니다. 「[wary]그냥, 버릇이에요.[/wary]」 | — |
 | [left](../04_Dialogue_Database/lg_pavel.md#node-left) | 시작 | 파벨은 벽을 보고 돌아앉아 있습니다. 물통은 문밖에 나와 있습니다. | `turned` |

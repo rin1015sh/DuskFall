@@ -19,10 +19,10 @@
 {"item":"퀘스트 단계","source":588,"archive":588,"missing":[],"how":"steps[]"},
 {"item":"아이템(글로 적힌 것)","source":1045,"archive":1045,"missing":[],"how":"items·weapons·armor 목록(지역 파일 포함)"},
 {"item":"주문","source":311,"archive":311,"missing":[],"how":"spells.json"},
-{"item":"몬스터","source":239,"archive":239,"missing":[],"how":"data/monsters/*.json"},
+{"item":"몬스터","source":247,"archive":247,"missing":[],"how":"data/monsters/*.json"},
 {"item":"클래스","source":12,"archive":12,"missing":[],"how":"data/classes/*.json"},
 {"item":"대화와 효과가 켜는 깃발","source":985,"archive":985,"missing":[],"how":"데이터 전체의 set_flag"},
 {"item":"JSON 문법","source":81,"archive":81,"missing":[],"how":"파이썬 json으로 읽기"},
-{"item":"문서 사이 연결","source":31387,"archive":31387,"missing":[],"how":"모든 상대 연결의 파일과 머리글"},
-{"item":"원본 위치(파일:줄)","source":21246,"archive":21246,"missing":[],"how":"적어 둔 위치의 파일과 줄이 있는지"}
+{"item":"문서 사이 연결","source":31395,"archive":31395,"missing":[],"how":"모든 상대 연결의 파일과 머리글"},
+{"item":"원본 위치(파일:줄)","source":21254,"archive":21254,"missing":[],"how":"적어 둔 위치의 파일과 줄이 있는지"}
 ]

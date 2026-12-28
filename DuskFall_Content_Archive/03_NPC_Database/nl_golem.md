@@ -55,7 +55,7 @@
 | [names](../04_Dialogue_Database/nl_golem.md#node-names) | `what` 1번 | 「[whisper]규칙에 없음.[/whisper]」 골렘은 벽에 붙은 네 줄을 가리킵니다. 정숙. 불. 훼손. 연체. [drop]사람에 대한 규칙은 없습니다.[/drop] | `card`, `leave`, `margin` |
 | [book](../04_Dialogue_Database/nl_golem.md#node-book) | `greet` 2번; `what` 2번; `again` 1번 | 「[whisper]제목.[/whisper]」 | `card`, `leave`, `upstairs` |
 | [upstairs](../04_Dialogue_Database/nl_golem.md#node-upstairs) | `book` 2번; `again` 3번 | 「[whisper]이름의 책. 왕의 책. 위층. 열람 가능. 반출 금지.[/whisper]」 골렘이 천장을 가리킵니다. 「[whisper]마지막 장이 비었음. 훼손 아님. 확인함.[/whisper]」 | `leave` |
-| [card](../04_Dialogue_Database/nl_golem.md#node-card) | `names` 1번; `book` 1번 | 골렘이 카드를 들여다봅니다. 「[whisper]반납일. 큰 해넘이제 다음 날.[/whisper]」 천장을 봅니다. 위의 저녁을 봅니다. 「[whisper]…다음 날. 오지 않음. 연체 [b]아님.[/b][/whisper]」 어딘가에서 악마가 [grin]웃은 것 같습니다.[/grin] | `leave`, `margin` |
+| [card](../04_Dialogue_Database/nl_golem.md#node-card) | `names` 1번; `book` 1번 | 골렘이 카드를 들여다봅니다. 「[whisper]반납일. 큰 해넘이제 다음 날.[/whisper]」 천장을 봅니다. 위의 저녁을 봅니다. 「[whisper]…다음 날. 오지 않음. 연체 [b]아님.[/b][/whisper]」 어딘가에서 악마가 [grin]웃습니다.[/grin] | `leave`, `margin` |
 | [margin](../04_Dialogue_Database/nl_golem.md#node-margin) | `names` 2번; `card` 1번; `again` 2번 | 골렘이 『계약법 총론』을 펼칩니다. 한 장. 또 한 장. 붉은 글씨가 지날 때마다 눈의 불빛이 조금씩 밝아집니다. 마지막 장이 있던 자리에서, 손가락이 멎습니다. 「…[b]찢음.[/b]」 속삭임이 아닙니다. | `evict` |
 | [evict](../04_Dialogue_Database/nl_golem.md#node-evict) | `margin` 1번; `margin` 2번 | 쇠 발소리가 대부계로 들어갑니다. 「아, 사서님. 무슨 일로—」 그리고 [shake]무언가 큰 것이 계단을 한 칸씩 끌려 올라가는 소리[/shake]가 납니다. 「약정서에 따르면! 제 임차권은! [shout]이건 부당한—[/shout]」 「[b]퇴실.[/b]」 문이 닫힙니다. 골렘이 돌아와 손을 텁니다. 「[whisper]정숙.[/whisper]」 | 끝 |
 | [again](../04_Dialogue_Database/nl_golem.md#node-again) | 시작 | 「[whisper]정숙.[/whisper]」 | `book`, `fire0`, `leave`, `margin`, `upstairs` |

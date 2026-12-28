@@ -63,6 +63,6 @@
 | [lie2](../04_Dialogue_Database/sq_felik.md#node-lie2) | `know` 1번 | 「불탄 집 안주인 손에서. 이미 죽어 있었소. [slow]나는 겨울에 애가 둘 죽었고.[/slow]」 농부가 반지를 주워 당신 쪽으로 내밉니다. 손이 떨립니다. 「가져가시오. 이걸 넣고 걸으면 발이 아파.」 | `bury`, `names`, `ring` |
 | [names](../04_Dialogue_Database/sq_felik.md#node-names) | `lie2` 3번 | 농부가 입을 열었다가 닫고, 다시 엽니다. 「…[slow]리스하고, 톰.[/slow]」 그는 한 번 더, 이번에는 조금 크게 말합니다. 「리스하고 톰. 겨울 뒤로 소리 내어 말한 적이 없었소.」 농부가 반지를 꽉 쥡니다. 「이건 제자리에 갖다 놓으리다.」 | 끝 |
 | [bury](../04_Dialogue_Database/sq_felik.md#node-bury) | `lie` 1번; `lie2` 1번 | 농부는 고개를 끄덕이고 장화 끈을 맵니다. 두 짝을 다 신고 서니 생각보다 키가 큰 사람이군요. 「무덤은 내가 파리다. 삽질은 할 줄 아니까. …[slow]고맙소.[/slow] 욕을 할 줄 알았는데.」 | 끝 |
-| [pity](../04_Dialogue_Database/sq_felik.md#node-pity) | `lie` 2번; `know` 2번 | 농부가 장화를 끌어안고 고개를 숙입니다. 무슨 말을 하려다가 끝내 하지 못하고, 남쪽으로 절뚝이며 갑니다. 몇 걸음 만에 멈춰 서서 맨발로 땅을 한 번 문지릅니다. 부끄러워하는 것 같습니다. | 끝 |
+| [pity](../04_Dialogue_Database/sq_felik.md#node-pity) | `lie` 2번; `know` 2번 | 농부가 장화를 끌어안고 고개를 숙입니다. 무슨 말을 하려다가 끝내 하지 못하고, 남쪽으로 절뚝이며 갑니다. 몇 걸음 만에 멈춰 서서 맨발로 땅을 한 번 문지릅니다. | 끝 |
 | [ring](../04_Dialogue_Database/sq_felik.md#node-ring) | `lie2` 2번 | 당신의 손바닥에 놓인 반지는 아직 미지근합니다. 농부는 장화를 신고 일어나, 이번에는 절뚝이지 않고 걸어갑니다. | 끝 |
 | [mine](../04_Dialogue_Database/sq_felik.md#node-mine) | `again` 4번; `lie` 3번 | 「[angry]허, 이런 날강도를 봤나![/angry]」 농부가 하나 남은 장화를 벗어 치켜들었다가, 도로 신습니다. 던지고 나면 맨발이 둘이 됩니다. | 끝 |

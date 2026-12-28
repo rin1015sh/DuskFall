@@ -120,7 +120,7 @@
 `toll` · 구역 · `data/maps/ashbrook_vale.json:863`
 
 - 사람: [통행소 산적](../03_NPC_Database/ashbrook_vale__toll_boss.md); [티스 마르로우](../03_NPC_Database/tis.md) (꺼짐(`tis_fled_toll`) 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`tis_at_march`))
-- 적: 산적 ×1
+- 적: 산적 칼잡이 ×1
 - 살펴볼 것: 통행세 판(감지 DC 0), 다리 위의 집(조사 DC 10)
 - 물체·장치: 상자·담긴 물건(잠김) 1개(`toll_chest`); 쏟아지는 통 2개(`oil_barrel`, `toll_water`); 떨어뜨릴 수 있는 물체 1개(`toll_gate_load`); 터지는 물체 1개(`toll_keg`)
 - 사건: 조우 `av_toll`
@@ -130,7 +130,7 @@
 `hollow` · 구역 · `data/maps/ashbrook_vale.json:852`
 
 - 사람: [이야기꾼 니브](../03_NPC_Database/hollow_boss.md)
-- 적: 고블린 전사 ×2
+- 적: 고블린 검사 ×2
 - 살펴볼 것: 능선 끝 바위(감지 DC 11), 갈비뼈 집(자연 DC 12)
 - 물체·장치: 상자·담긴 물건 1개(`hollow_stash`); 쏟아지는 통 1개(`oil_barrel`); 굴릴 수 있는 바위 1개(`hollow_boulder`); 부수면 일이 생기는 물체 1개(`hollow_wedge`); 터지는 물체 1개(`hollow_keg`); 떨어뜨릴 수 있는 물체 1개(`hollow_rocknet`)
 - 사건: 컷신 `vale_hollow`([잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)); 조우 `av_hollow`
@@ -140,7 +140,7 @@
 `tower` · 구역 · `data/maps/ashbrook_vale.json:852`
 
 - 사람: [두목 하르트 벤](../03_NPC_Database/tower_captain.md)
-- 적: 산적 ×1
+- 적: 산적 칼잡이 ×1
 - 살펴볼 것: 머리 없는 석상(역사 DC 12), 꺼진 마루(감지 DC 12)
 - 물체·장치: 상자·담긴 물건(잠김) 1개(`tower_chest`); 굴릴 수 있는 바위 1개(`tower_boulder`); 부수면 일이 생기는 물체 1개(`tower_wedge`); 상자·담긴 물건 1개(`undercroft_cache`)
 - 드나드는 길: 탑 밑 굴로 내려가기 🔒
@@ -250,11 +250,11 @@
 | 골짜기 남쪽 길목 | [회색귀 두목 그루샥](../03_NPC_Database/grushak.md) (`goblin_boss`) | 1 | 항상 | HP 50%에 물러남 | `723` |
 | 골짜기 남쪽 길목 | 고블린 졸개 (`goblin_minion`) | 3 | 항상 | — | `732` |
 | 다리 통행소 | [통행소 산적](../03_NPC_Database/ashbrook_vale__toll_boss.md) (`bandit`) | 1 | 항상 | — | `740` |
-| 다리 통행소 | 산적 (`bandit`) | 1 | 항상 | — | `741` |
+| 다리 통행소 | 산적 칼잡이 (`bandit`) | 1 | 항상 | — | `741` |
 | 고블린 움푹 땅 | [이야기꾼 니브](../03_NPC_Database/hollow_boss.md) (`goblin_boss`) | 1 | 항상 | — | `742` |
-| 고블린 움푹 땅 | 고블린 전사 (`goblin_warrior`) | 2 | 항상 | — | `743` |
+| 고블린 움푹 땅 | 고블린 검사 (`goblin_warrior`) | 2 | 항상 | — | `743` |
 | 무너진 감시탑 | [두목 하르트 벤](../03_NPC_Database/tower_captain.md) (`bandit_captain`) | 1 | 항상 | — | `745` |
-| 무너진 감시탑 | 산적 (`bandit`) | 1 | 항상 | 순찰 | `746` |
+| 무너진 감시탑 | 산적 칼잡이 (`bandit`) | 1 | 항상 | 순찰 | `746` |
 | 거미 숲 | 거대 거미 (`giant_spider`) | 2 | 항상 | — | `747` |
 | 길가 사당 | [일어선 피난민](../03_NPC_Database/_groups.md#ashbrook_valeshrine_dead_a) (`zombie`) | 3 | `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) | — | `773` |
 | 길가 사당 | [일어선 피난민](../03_NPC_Database/_groups.md#ashbrook_valeshrine_dead_a) (`skeleton`) | 1 | `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) | — | `782` |
@@ -270,20 +270,20 @@
 
 **av_toll** 구역 「다리 통행소」 `data/content/encounters.json:11`
 
-- 2라운드 증원(난이도 normal 이상, `toll_boss`가 살아 있으면, 파티가 2명 이상): 산적 ×1 — 예고 「산적 하나가 뿔피리를 붑니다. 그자를 쓰러뜨리지 않으면 다리 건너에서 더 옵니다」 → 「순찰 돌던 산적이 뛰어 돌아옵니다」
-- 3라운드 증원(난이도 normal 이상, `toll_boss`가 살아 있으면, 파티가 3명 이상): 산적 ×1 — 예고 「산적 하나가 뿔피리를 붑니다. 그자를 쓰러뜨리지 않으면 다리 건너에서 더 옵니다」 → 「다리 건너에서 산적이 달려옵니다」
-- 3라운드 증원(난이도 hard 이상, `toll_boss`가 살아 있으면, 파티가 3명 이상): 산적 ×1 — 예고 「산적 하나가 뿔피리를 붑니다. 그자를 쓰러뜨리지 않으면 다리 건너에서 더 옵니다」 → 「망을 보던 산적도 뒤따라옵니다」
+- 2라운드 증원(난이도 normal 이상, `toll_boss`가 살아 있으면, 파티가 2명 이상): 산적 칼잡이 ×1 — 예고 「산적 하나가 뿔피리를 붑니다. 그자를 쓰러뜨리지 않으면 다리 건너에서 더 옵니다」 → 「순찰 돌던 산적이 뛰어 돌아옵니다」
+- 3라운드 증원(난이도 normal 이상, `toll_boss`가 살아 있으면, 파티가 3명 이상): 산적 쇠뇌잡이 ×1 — 예고 「산적 하나가 뿔피리를 붑니다. 그자를 쓰러뜨리지 않으면 다리 건너에서 더 옵니다」 → 「다리 건너에서 산적이 달려옵니다」
+- 3라운드 증원(난이도 hard 이상, `toll_boss`가 살아 있으면, 파티가 3명 이상): 산적 칼잡이 ×1 — 예고 「산적 하나가 뿔피리를 붑니다. 그자를 쓰러뜨리지 않으면 다리 건너에서 더 옵니다」 → 「망을 보던 산적도 뒤따라옵니다」
 - 전리품: [나그네의 반지](../07_Item_and_Equipment_Database/magic_accessories.md#wayfarers_ring) — `toll_boss`가 지님
 
 **av_hollow** 구역 「고블린 움푹 땅」 `data/content/encounters.json:18`
 
-- 3라운드 증원(난이도 normal 이상, `hollow_boss`가 살아 있으면, 파티가 4명 이상): 고블린 전사 ×1 — 예고 「고블린 두목이 냄비 뚜껑을 두드립니다. 두목을 쓰러뜨리지 않으면 숨은 고블린이 더 나옵니다」 → 「움푹 꺼진 땅 뒤에서 고블린이 기어 나옵니다」
-- 3라운드 증원(난이도 hard 이상, `hollow_boss`가 살아 있으면, 파티가 4명 이상): 고블린 전사 ×1 — 예고 「고블린 두목이 냄비 뚜껑을 두드립니다. 두목을 쓰러뜨리지 않으면 숨은 고블린이 더 나옵니다」 → 「숨어 있던 고블린이 하나 더 뛰어듭니다」
+- 3라운드 증원(난이도 normal 이상, `hollow_boss`가 살아 있으면, 파티가 4명 이상): 고블린 검사 ×1 — 예고 「고블린 두목이 냄비 뚜껑을 두드립니다. 두목을 쓰러뜨리지 않으면 숨은 고블린이 더 나옵니다」 → 「움푹 꺼진 땅 뒤에서 고블린이 기어 나옵니다」
+- 3라운드 증원(난이도 hard 이상, `hollow_boss`가 살아 있으면, 파티가 4명 이상): 고블린 궁수 ×1 — 예고 「고블린 두목이 냄비 뚜껑을 두드립니다. 두목을 쓰러뜨리지 않으면 숨은 고블린이 더 나옵니다」 → 「숨어 있던 고블린이 하나 더 뛰어듭니다」
 - 전리품: [가시덤불 사수의 장갑](../07_Item_and_Equipment_Database/magic_accessories.md#gloves_of_the_bramble_archer) — `hollow_boss`가 지님
 
 **av_tower** 구역 「무너진 감시탑」 `data/content/encounters.json:25`
 
-- 2라운드 증원(난이도 normal 이상, `tower_captain`가 살아 있으면, 파티가 4명 이상): 산적 ×1 — 예고 「산적 두목이 탑에 대고 다 나오라고 고함칩니다. 두목이 서 있는 한 안에서 더 나옵니다」 → 「탑 안에서 산적 하나가 뛰어나옵니다」
+- 2라운드 증원(난이도 normal 이상, `tower_captain`가 살아 있으면, 파티가 4명 이상): 산적 쇠뇌잡이 ×1 — 예고 「산적 두목이 탑에 대고 다 나오라고 고함칩니다. 두목이 서 있는 한 안에서 더 나옵니다」 → 「탑 안에서 산적 하나가 뛰어나옵니다」
 - 전리품: [롱소드 +1](../07_Item_and_Equipment_Database/magic_weapons.md#longsword_plus_1) — `tower_captain`가 지님
 
 **av_grove** 구역 「거미 숲」 `data/content/encounters.json:31`
@@ -583,7 +583,7 @@
 | [`bruna_fight_together`](../10_World_State_and_Flags/flags_abc.md#bruna_fight_together) | 나타남: 일어선 피난민 ×6 |
 | [`bruna_recruited`](../10_World_State_and_Flags/flags_abc.md#bruna_recruited) | 사라짐: 일어선 피난민 ×6 |
 | [`bt_done`](../10_World_State_and_Flags/flags_abc.md#bt_done) | 사라짐: 맨발의 농부 |
-| [`goblins_resettled`](../10_World_State_and_Flags/flags_ghij.md#goblins_resettled) | 나타남: 고블린 전사 ×3 |
+| [`goblins_resettled`](../10_World_State_and_Flags/flags_ghij.md#goblins_resettled) | 나타남: 고블린 검사 ×3 |
 | [`isern_at_wagon`](../10_World_State_and_Flags/flags_ghij.md#isern_at_wagon) | 사라짐: 이세른 몰라스 |
 | [`isern_recruited`](../10_World_State_and_Flags/flags_ghij.md#isern_recruited) | 사라짐: 이세른 몰라스 |
 | [`tis_at_march`](../10_World_State_and_Flags/flags_stuv.md#tis_at_march) | 사라짐: 티스 마르로우 |
@@ -610,12 +610,12 @@
 
 | 종류 | 이름 | 언제 |
 |---|---|---|
-| 대화 | [bandit_toll](../04_Dialogue_Database/bandit_toll.md) | 의 산적에게 말 걸기(칸 73,72) |
+| 대화 | [bandit_toll](../04_Dialogue_Database/bandit_toll.md) | 의 산적 칼잡이에게 말 걸기(칸 73,72) |
 | 대화 | [beast_farm_wolves](../04_Dialogue_Database/beast_farm_wolves.md) | 자리·물건에 말 걸기(살펴보기):  세력 `vale_wolves` — (`animals` 또는 [숙련: animal_handling] 또는 [직업: druid] 또는 [직업: ranger]) |
 | 대화 | [beast_grove_spiders](../04_Dialogue_Database/beast_grove_spiders.md) | 자리·물건에 말 걸기(살펴보기):  세력 `grove_spiders` — `animals` |
 | 대화 | [dead_caravan](../04_Dialogue_Database/dead_caravan.md) | 자리·물건에 말 걸기(살펴보기):  살펴보기 `caravan_wreck` — `corpse` 그리고 꺼짐(`dead_caravan_done`) |
 | 대화 | [dead_trapper](../04_Dialogue_Database/dead_trapper.md) | 자리·물건에 말 걸기(살펴보기):  살펴보기 `den_victim` — `corpse` 그리고 꺼짐(`dead_trapper_done`) |
-| 대화 | [dying_merchant](../04_Dialogue_Database/dying_merchant.md) | 의 산적에게 말 걸기(칸 82,128) |
+| 대화 | [dying_merchant](../04_Dialogue_Database/dying_merchant.md) | 의 산적 칼잡이에게 말 걸기(칸 82,128) |
 | 대화 | [goblin_toll](../04_Dialogue_Database/goblin_toll.md) | 의 고블린 두목에게 말 걸기(칸 78,120) |
 | 대화 | [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md) | 의 고블린 두목에게 말 걸기(칸 30,41) |
 | 대화 | [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) | 의 브루나 오스케에게 말 걸기(칸 64,112) — 꺼짐(`bruna_at_march`) |
@@ -629,13 +629,13 @@
 | 대화 | [sq_midge](../04_Dialogue_Database/sq_midge.md) | 의 꼬마 고블린 모기에게 말 걸기(칸 6,58) |
 | 대화 | [sq_winny](../04_Dialogue_Database/sq_winny.md) | 의 길 잃은 아이에게 말 걸기(칸 66,88) — 꺼짐(`wn_walk`) 그리고 꺼짐(`wn_alone`) |
 | 대화 | [sq_winny_home](../04_Dialogue_Database/sq_winny_home.md) | 의 위니에게 말 걸기(칸 63,110) — `wn_shrine`; 의 위니에게 말 걸기(칸 47,80) — `wn_latched`; 의 위니에게 말 걸기(칸 45,83) — `wn_walk` 그리고 꺼짐(`wn_latched`) 그리고 꺼짐(`wn_shrine`); 구역 진입:  구역 「빨간 문 집」(`red_door`) · 필요한 인물 `winny_door` — `wn_walk` 그리고 꺼짐(`wn_home`) |
-| 대화 | [st_settler_a](../04_Dialogue_Database/st_settler_a.md) | 의 고블린 전사에게 말 걸기(칸 22,112) — `goblins_resettled` |
-| 대화 | [st_settler_b](../04_Dialogue_Database/st_settler_b.md) | 의 고블린 전사에게 말 걸기(칸 24,114) — `goblins_resettled` |
-| 대화 | [st_settler_c](../04_Dialogue_Database/st_settler_c.md) | 의 고블린 전사에게 말 걸기(칸 36,110) — `goblins_resettled` |
+| 대화 | [st_settler_a](../04_Dialogue_Database/st_settler_a.md) | 의 고블린 검사에게 말 걸기(칸 22,112) — `goblins_resettled` |
+| 대화 | [st_settler_b](../04_Dialogue_Database/st_settler_b.md) | 의 고블린 검사에게 말 걸기(칸 24,114) — `goblins_resettled` |
+| 대화 | [st_settler_c](../04_Dialogue_Database/st_settler_c.md) | 의 고블린 검사에게 말 걸기(칸 36,110) — `goblins_resettled` |
 | 대화 | [tis_road](../04_Dialogue_Database/tis_road.md) | 의 티스 마르로우에게 말 걸기(칸 147,74) — 꺼짐(`tis_fled_toll`) 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`tis_at_march`) 그리고 `tis_owes` |
 | 대화 | [torvan_graves](../04_Dialogue_Database/torvan_graves.md) | 의 토르방 하르크에게 말 걸기(칸 85,104) — 꺼짐(`torvan_recruited`) 그리고 꺼짐(`torvan_at_march`) 그리고 `torvan_met` |
 | 대화 | [tower_captain](../04_Dialogue_Database/tower_captain.md) | 의 산적 두목에게 말 걸기(칸 82,21) |
-| 대화 | [vartan_recruiter](../04_Dialogue_Database/vartan_recruiter.md) | 의 산적에게 말 걸기(칸 44,88) |
+| 대화 | [vartan_recruiter](../04_Dialogue_Database/vartan_recruiter.md) | 의 산적 칼잡이에게 말 걸기(칸 44,88) |
 | 컷신 | [vale_arrive](../06_Event_Database/cutscenes.md#vale_arrive) | {"arrive": true} — 꺼짐(`tc_prisoner`) |
 | 컷신 | [vale_from_below](../06_Event_Database/cutscenes.md#vale_from_below) | {"arrive": true} — `tc_prisoner` |
 | 컷신 | [vale_hollow](../06_Event_Database/cutscenes.md#vale_hollow) | {"zone": "hollow"} |
@@ -671,32 +671,32 @@
 | [가장자리를 깎은 은화](../07_Item_and_Equipment_Database/item_misc.md#clipped_coin) | 품·시체 — 위니 `winny_shrine` — 조건: `wn_shrine` |
 | [간단한 독소](../07_Item_and_Equipment_Database/item_gear.md#simple_toxin) | 물체·상자 `av_nest_crate` |
 | [거미줄 타래](../07_Item_and_Equipment_Database/item_material.md#spider_silk) | 시체 — 거대 거미 2명(총 ×2)<br>증원 시체 — 거대 거미(조우 `av_grove`) 2명(총 ×2) |
-| [경쇠뇌](../07_Item_and_Equipment_Database/basic_weapons_armor.md#light_crossbow) | 시체 — 산적 5명(총 ×5)<br>시체 — 산적 두목 `tower_captain`<br>증원 시체 — 산적(조우 `av_toll`) 3명(총 ×3)<br>증원 시체 — 산적(조우 `av_tower`) |
-| [고구마](../07_Item_and_Equipment_Database/item_food.md#sweet_potato) | 증원 시체 — 고블린 전사(조우 `av_hollow`) |
+| [경쇠뇌](../07_Item_and_Equipment_Database/basic_weapons_armor.md#light_crossbow) | 시체 — 산적 칼잡이 5명(총 ×5)<br>시체 — 산적 두목 `tower_captain`<br>증원 시체 — 산적 칼잡이(조우 `av_toll`) 3명(총 ×3)<br>증원 시체 — 산적 칼잡이(조우 `av_tower`) |
+| [고구마](../07_Item_and_Equipment_Database/item_food.md#sweet_potato) | 증원 시체 — 고블린 검사(조우 `av_hollow`) |
 | [고무의 전투판](../07_Item_and_Equipment_Database/magic_armor.md#rallying_warboard) | 정해진 상자 `undercroft_cache` |
-| [고블린 노리개](../07_Item_and_Equipment_Database/item_material.md#goblin_trinket) | 시체 — 코볼트 전사 3명(총 ×3)<br>시체 — 고블린 전사 2명(총 ×2)<br>시체 — 고블린 두목 2명(총 ×2)<br>시체 — 고블린 졸개 2명(총 ×2)<br>증원 시체 — 고블린 전사(조우 `av_hollow`) 2명(총 ×2) |
+| [고블린 노리개](../07_Item_and_Equipment_Database/item_material.md#goblin_trinket) | 시체 — 코볼트 전사 3명(총 ×3)<br>시체 — 고블린 검사 2명(총 ×2)<br>시체 — 고블린 두목 2명(총 ×2)<br>시체 — 고블린 졸개 2명(총 ×2)<br>증원 시체 — 고블린 검사(조우 `av_hollow`) 2명(총 ×2) |
 | [곤봉](../07_Item_and_Equipment_Database/basic_weapons_armor.md#club) | 품·시체 — 맨발의 농부 `felik` — 조건: 꺼짐(`bt_done`)<br>품·시체 — 숨어 있는 여자 `mariel_cellar` — 조건: `wn_met` 그리고 꺼짐(`wn_mother`) 그리고 꺼짐(`wn_done`) 그리고 꺼짐(`wn_alone`)<br>품·시체 — 마리엘 `mariel_home` — 조건: `wn_mother` 그리고 `wn_done`<br>품·시체 — 길 잃은 아이 `winny` — 조건: 꺼짐(`wn_walk`) 그리고 꺼짐(`wn_alone`)<br>품·시체 — 위니 3명(총 ×3) |
-| [굳은 꽃잎](../07_Item_and_Equipment_Database/item_material.md#amber_petal) | 증원 시체 — 산적(조우 `av_tower`) |
-| [귀 접힌 책](../07_Item_and_Equipment_Database/item_misc.md#dog_eared_book) | 시체 — 산적 `hamon`<br>시체 — 고블린 졸개 `road_gob_b`<br>증원 시체 — 산적(조우 `av_toll`) |
-| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `av_hawks_crate` ×15<br>물체·상자 `av_nest_crate` ×13<br>물체·상자 `av_poachers_chest`(잠김 DC 10) ×32<br>물체·상자 `av_boar_crate` ×16<br>물체·상자 `av_bears_crate` ×14<br>물체·상자 `av_kobolds_crate` ×18<br>물체·상자 `wagon_chest`(잠김 DC 15) ×50<br>물체·상자 `toll_chest`(잠김 DC 10) ×40<br>물체·상자 `hollow_stash` ×30<br>물체·상자 `tower_chest`(잠김 DC 15) ×80<br>물체·상자 `hawk_cache` ×22<br>시체 — 코볼트 전사 3명(총 ×18)<br>시체 — 산적 5명(총 ×43)<br>시체 — 고블린 전사 5명(총 ×33)<br>품·시체 — 맨발의 농부 `felik` ×14 — 조건: 꺼짐(`bt_done`)<br>시체 — 고블린 두목 2명(총 ×13)<br>품·시체 — 숨어 있는 여자 `mariel_cellar` ×11 — 조건: `wn_met` 그리고 꺼짐(`wn_mother`) 그리고 꺼짐(`wn_done`) 그리고 꺼짐(`wn_alone`)<br>품·시체 — 마리엘 `mariel_home` ×5 — 조건: `wn_mother` 그리고 `wn_done`<br>시체 — 꼬마 고블린 모기 `midge` ×9<br>시체 — 고블린 졸개 3명(총 ×15)<br>시체 — 산적 두목 `tower_captain` ×18<br>품·시체 — 길 잃은 아이 `winny` ×13 — 조건: 꺼짐(`wn_walk`) 그리고 꺼짐(`wn_alone`)<br>품·시체 — 위니 3명(총 ×18)<br>증원 시체 — 고블린 전사(조우 `av_hollow`) ×9<br>증원 시체 — 산적(조우 `av_toll`) 3명(총 ×37)<br>증원 시체 — 산적(조우 `av_tower`) ×14 |
+| [굳은 꽃잎](../07_Item_and_Equipment_Database/item_material.md#amber_petal) | 증원 시체 — 산적 칼잡이(조우 `av_tower`) |
+| [귀 접힌 책](../07_Item_and_Equipment_Database/item_misc.md#dog_eared_book) | 시체 — 산적 칼잡이 `hamon`<br>시체 — 고블린 졸개 `road_gob_b`<br>증원 시체 — 산적 칼잡이(조우 `av_toll`) |
+| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `av_hawks_crate` ×15<br>물체·상자 `av_nest_crate` ×13<br>물체·상자 `av_poachers_chest`(잠김 DC 10) ×32<br>물체·상자 `av_boar_crate` ×16<br>물체·상자 `av_bears_crate` ×14<br>물체·상자 `av_kobolds_crate` ×18<br>물체·상자 `wagon_chest`(잠김 DC 15) ×50<br>물체·상자 `toll_chest`(잠김 DC 10) ×40<br>물체·상자 `hollow_stash` ×30<br>물체·상자 `tower_chest`(잠김 DC 15) ×80<br>물체·상자 `hawk_cache` ×22<br>시체 — 코볼트 전사 3명(총 ×18)<br>시체 — 산적 칼잡이 5명(총 ×43)<br>시체 — 고블린 검사 5명(총 ×33)<br>품·시체 — 맨발의 농부 `felik` ×14 — 조건: 꺼짐(`bt_done`)<br>시체 — 고블린 두목 2명(총 ×13)<br>품·시체 — 숨어 있는 여자 `mariel_cellar` ×11 — 조건: `wn_met` 그리고 꺼짐(`wn_mother`) 그리고 꺼짐(`wn_done`) 그리고 꺼짐(`wn_alone`)<br>품·시체 — 마리엘 `mariel_home` ×5 — 조건: `wn_mother` 그리고 `wn_done`<br>시체 — 꼬마 고블린 모기 `midge` ×9<br>시체 — 고블린 졸개 3명(총 ×15)<br>시체 — 산적 두목 `tower_captain` ×18<br>품·시체 — 길 잃은 아이 `winny` ×13 — 조건: 꺼짐(`wn_walk`) 그리고 꺼짐(`wn_alone`)<br>품·시체 — 위니 3명(총 ×18)<br>증원 시체 — 고블린 검사(조우 `av_hollow`) ×9<br>증원 시체 — 산적 칼잡이(조우 `av_toll`) 3명(총 ×37)<br>증원 시체 — 산적 칼잡이(조우 `av_tower`) ×14 |
 | [깃털 낙하 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_feather_fall) | 물체·상자 `av_hawks_crate` |
 | [까치 새끼](../07_Item_and_Equipment_Database/item_misc.md#magpie_chick) | 대화 [sq_midge/nest](../04_Dialogue_Database/sq_midge.md#node-nest) |
 | [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) | 물체·상자 `wagon_chest`(잠김 DC 15) ×4<br>물체·상자 `farm_crate` ×2<br>물체·상자 `hollow_stash` ×2<br>물체·상자 `lost_pack` ×2<br>물체·상자 `overlook_cache` ×2<br>물체·상자 `cellar_shelf` ×3 |
-| [나그네의 반지](../07_Item_and_Equipment_Database/magic_accessories.md#wayfarers_ring) | 이름 있는 전리품 — 산적 `toll_boss` |
-| [낡은 허리띠](../07_Item_and_Equipment_Database/item_misc.md#leather_belt) | 시체 — 고블린 전사 `farm_settler_a` — 조건: `goblins_resettled` |
+| [나그네의 반지](../07_Item_and_Equipment_Database/magic_accessories.md#wayfarers_ring) | 이름 있는 전리품 — 산적 칼잡이 `toll_boss` |
+| [낡은 허리띠](../07_Item_and_Equipment_Database/item_misc.md#leather_belt) | 시체 — 고블린 검사 `farm_settler_a` — 조건: `goblins_resettled` |
 | [낫](../07_Item_and_Equipment_Database/basic_weapons_armor.md#sickle) | 물체·상자 `av_kobolds_crate` |
-| [노끈 타래](../07_Item_and_Equipment_Database/item_misc.md#twine) | 품·시체 — 숨어 있는 여자 `mariel_cellar` — 조건: `wn_met` 그리고 꺼짐(`wn_mother`) 그리고 꺼짐(`wn_done`) 그리고 꺼짐(`wn_alone`)<br>시체 — 산적 `toll_bandit_a`<br>증원 시체 — 고블린 전사(조우 `av_hollow`) |
+| [노끈 타래](../07_Item_and_Equipment_Database/item_misc.md#twine) | 품·시체 — 숨어 있는 여자 `mariel_cellar` — 조건: `wn_met` 그리고 꺼짐(`wn_mother`) 그리고 꺼짐(`wn_done`) 그리고 꺼짐(`wn_alone`)<br>시체 — 산적 칼잡이 `toll_bandit_a`<br>증원 시체 — 고블린 검사(조우 `av_hollow`) |
 | [녹슨 못 한 줌](../07_Item_and_Equipment_Database/item_misc.md#rusty_nails) | 품·시체 — 길 잃은 아이 `winny` — 조건: 꺼짐(`wn_walk`) 그리고 꺼짐(`wn_alone`) |
 | [농가 안주인의 은반지](../07_Item_and_Equipment_Database/item_misc.md#farm_ring) | 대화 [sq_felik/ring](../04_Dialogue_Database/sq_felik.md#node-ring) |
 | [늑대 가죽](../07_Item_and_Equipment_Database/item_material.md#wolf_pelt) | 시체 — 늑대 2명(총 ×2)<br>증원 시체 — 늑대(조우 `av_farm`) |
 | [단검](../07_Item_and_Equipment_Database/basic_weapons_armor.md#dagger) | 시체 — 코볼트 전사 4명(총 ×4)<br>시체 — 꼬마 고블린 모기 `midge`<br>시체 — 고블린 졸개 3명(총 ×3) |
-| [단궁](../07_Item_and_Equipment_Database/basic_weapons_armor.md#shortbow) | 시체 — 고블린 전사 5명(총 ×5)<br>시체 — 고블린 두목 2명(총 ×2)<br>시체 — 일어선 피난민 2명(총 ×2)<br>증원 시체 — 고블린 전사(조우 `av_hollow`) 2명(총 ×2) |
+| [단궁](../07_Item_and_Equipment_Database/basic_weapons_armor.md#shortbow) | 시체 — 고블린 검사 5명(총 ×5)<br>시체 — 고블린 두목 2명(총 ×2)<br>시체 — 일어선 피난민 2명(총 ×2)<br>증원 시체 — 고블린 검사(조우 `av_hollow`) 2명(총 ×2) |
 | [독샘](../07_Item_and_Equipment_Database/item_material.md#venom_gland) | 증원 시체 — 거대 거미(조우 `av_grove`) 2명(총 ×2) |
 | [돼지 등심](../07_Item_and_Equipment_Database/item_food.md#pork_loin) | 물체·상자 `av_boar_crate` |
-| [라즈베리](../07_Item_and_Equipment_Database/item_food.md#raspberry) | 시체 — 산적 `hamon` |
+| [라즈베리](../07_Item_and_Equipment_Database/item_food.md#raspberry) | 시체 — 산적 칼잡이 `hamon` |
 | [롱소드 +1](../07_Item_and_Equipment_Database/magic_weapons.md#longsword_plus_1) | 이름 있는 전리품 — 산적 두목 `tower_captain`<br>대화 [tower_captain/stand_down](../04_Dialogue_Database/tower_captain.md#node-stand_down) |
-| [마른 잉크병](../07_Item_and_Equipment_Database/item_misc.md#ink_pot) | 시체 — 코볼트 전사 `av_kobolds_1`<br>증원 시체 — 산적(조우 `av_toll`) |
-| [말린 소시지 꿰미](../07_Item_and_Equipment_Database/item_food.md#dried_sausage_links) | 증원 시체 — 산적(조우 `av_toll`)<br>증원 시체 — 산적(조우 `av_tower`) |
+| [마른 잉크병](../07_Item_and_Equipment_Database/item_misc.md#ink_pot) | 시체 — 코볼트 전사 `av_kobolds_1`<br>증원 시체 — 산적 칼잡이(조우 `av_toll`) |
+| [말린 소시지 꿰미](../07_Item_and_Equipment_Database/item_food.md#dried_sausage_links) | 증원 시체 — 산적 칼잡이(조우 `av_toll`)<br>증원 시체 — 산적 칼잡이(조우 `av_tower`) |
 | [맑은 눈 반지](../07_Item_and_Equipment_Database/magic_accessories.md#clear_eye_ring) | 정해진 상자 `overlook_cache` |
 | [망꾼의 방패](../07_Item_and_Equipment_Database/magic_armor.md#lookouts_shield) | 정해진 상자 `tower_chest` |
 | [머리 없는 물고기](../07_Item_and_Equipment_Database/item_food.md#headless_fish) | 시체 — 왈패 `av_poachers_2` |
@@ -707,49 +707,49 @@
 | [보호의 망토](../07_Item_and_Equipment_Database/magic_accessories.md#cloak_of_protection) | 물체·상자 `lost_pack` |
 | [부러진 칼날](../07_Item_and_Equipment_Database/item_misc.md#broken_blade) | 시체 — 코볼트 전사 `av_kobolds_2`<br>시체 — 일어선 피난민 `shrine_dead_c` — 조건: `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`)<br>품·시체 — 위니 `winny_door` — 조건: `wn_walk` 그리고 꺼짐(`wn_latched`) 그리고 꺼짐(`wn_shrine`) |
 | [부장 은화](../07_Item_and_Equipment_Database/item_material.md#grave_silver) | 시체 — 일어선 피난민 4명(총 ×7)<br>대화 [sq_magpie/spoon](../04_Dialogue_Database/sq_magpie.md#node-spoon) |
-| [분홍 행운 와인](../07_Item_and_Equipment_Database/item_food.md#pink_fortune_wine) | 시체 — 산적 `toll_boss` |
+| [분홍 행운 와인](../07_Item_and_Equipment_Database/item_food.md#pink_fortune_wine) | 시체 — 산적 칼잡이 `toll_boss` |
 | [불의 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_fire) | 물체·상자 `av_hawks_crate` ×2<br>물체·상자 `undercroft_cache` ×3<br>물체·상자 `den_egg_cache` ×4 |
 | [빨간 사과](../07_Item_and_Equipment_Database/item_food.md#red_apple) | 품·시체 — 숨어 있는 여자 `mariel_cellar` — 조건: `wn_met` 그리고 꺼짐(`wn_mother`) 그리고 꺼짐(`wn_done`) 그리고 꺼짐(`wn_alone`)<br>품·시체 — 마리엘 `mariel_home` — 조건: `wn_mother` 그리고 `wn_done`<br>품·시체 — 길 잃은 아이 `winny` — 조건: 꺼짐(`wn_walk`) 그리고 꺼짐(`wn_alone`)<br>품·시체 — 위니 3명(총 ×3) |
-| [뼈 호루라기](../07_Item_and_Equipment_Database/item_material.md#bone_whistle) | 시체 — 산적 `brek`<br>시체 — 고블린 전사 2명(총 ×2)<br>시체 — 일어선 피난민 `shrine_dead_a` — 조건: `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`)<br>시체 — 산적 두목 `tower_captain` |
+| [뼈 호루라기](../07_Item_and_Equipment_Database/item_material.md#bone_whistle) | 시체 — 산적 칼잡이 `brek`<br>시체 — 고블린 검사 2명(총 ×2)<br>시체 — 일어선 피난민 `shrine_dead_a` — 조건: `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`)<br>시체 — 산적 두목 `tower_captain` |
 | [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) | 물체·상자 `tower_chest`(잠김 DC 15) |
 | [생 스테이크](../07_Item_and_Equipment_Database/item_food.md#raw_steak) | 물체·상자 `av_poachers_chest`(잠김 DC 10) ×2 |
 | [생가죽 갑옷](../07_Item_and_Equipment_Database/basic_weapons_armor.md#hide_armor) | 물체·상자 `av_kobolds_crate` |
 | [소검](../07_Item_and_Equipment_Database/basic_weapons_armor.md#shortsword) | 시체 — 척후 2명(총 ×2)<br>시체 — 일어선 피난민 2명(총 ×2) |
-| [쇳조각](../07_Item_and_Equipment_Database/item_misc.md#iron_scrap) | 시체 — 척후 `av_poachers_0`<br>품·시체 — 마리엘 `mariel_home` — 조건: `wn_mother` 그리고 `wn_done`<br>시체 — 산적 `tower_bandit_a`<br>증원 시체 — 산적(조우 `av_toll`) |
+| [쇳조각](../07_Item_and_Equipment_Database/item_misc.md#iron_scrap) | 시체 — 척후 `av_poachers_0`<br>품·시체 — 마리엘 `mariel_home` — 조건: `wn_mother` 그리고 `wn_done`<br>시체 — 산적 칼잡이 `tower_bandit_a`<br>증원 시체 — 산적 칼잡이(조우 `av_toll`) |
 | [쇼트소드 +1](../07_Item_and_Equipment_Database/magic_weapons.md#shortsword_plus_1) | 물체·상자 `tower_chest`(잠김 DC 15) |
-| [수상한 고기](../07_Item_and_Equipment_Database/item_food.md#suspicious_meat) | 시체 — 고블린 전사 `farm_settler_c` — 조건: `goblins_resettled` |
+| [수상한 고기](../07_Item_and_Equipment_Database/item_food.md#suspicious_meat) | 시체 — 고블린 검사 `farm_settler_c` — 조건: `goblins_resettled` |
 | [수의 조각](../07_Item_and_Equipment_Database/item_material.md#shroud_scrap) | 시체 — 일어선 피난민 2명(총 ×2) |
 | [숫돌](../07_Item_and_Equipment_Database/item_misc.md#whetstone) | 시체 — 왈패 `av_poachers_2` |
-| [시미터](../07_Item_and_Equipment_Database/basic_weapons_armor.md#scimitar) | 시체 — 산적 5명(총 ×5)<br>시체 — 고블린 전사 5명(총 ×5)<br>시체 — 고블린 두목 2명(총 ×2)<br>시체 — 산적 두목 `tower_captain`<br>증원 시체 — 고블린 전사(조우 `av_hollow`) 2명(총 ×2)<br>증원 시체 — 산적(조우 `av_toll`) 3명(총 ×3)<br>증원 시체 — 산적(조우 `av_tower`) |
+| [시미터](../07_Item_and_Equipment_Database/basic_weapons_armor.md#scimitar) | 시체 — 산적 칼잡이 5명(총 ×5)<br>시체 — 고블린 검사 5명(총 ×5)<br>시체 — 고블린 두목 2명(총 ×2)<br>시체 — 산적 두목 `tower_captain`<br>증원 시체 — 고블린 검사(조우 `av_hollow`) 2명(총 ×2)<br>증원 시체 — 산적 칼잡이(조우 `av_toll`) 3명(총 ×3)<br>증원 시체 — 산적 칼잡이(조우 `av_tower`) |
 | [시큼한 빵](../07_Item_and_Equipment_Database/item_food.md#sourdough_bread) | 품·시체 — 위니 `winny_door` — 조건: `wn_walk` 그리고 꺼짐(`wn_latched`) 그리고 꺼짐(`wn_shrine`) |
-| [엎지른 으깬 감자](../07_Item_and_Equipment_Database/item_food.md#spilled_mashed_potatoes) | 증원 시체 — 고블린 전사(조우 `av_hollow`) |
+| [엎지른 으깬 감자](../07_Item_and_Equipment_Database/item_food.md#spilled_mashed_potatoes) | 증원 시체 — 고블린 검사(조우 `av_hollow`) |
 | [연금술사의 불](../07_Item_and_Equipment_Database/item_gear.md#alchemists_fire) | 물체·상자 `hollow_stash` |
 | [왼짝 장화](../07_Item_and_Equipment_Database/magic_accessories.md#left_boot) | 대화 [sq_midge/trade](../04_Dialogue_Database/sq_midge.md#node-trade)<br>대화 [sq_midge/ankle](../04_Dialogue_Database/sq_midge.md#node-ankle)<br>대화 [sq_midge/hat](../04_Dialogue_Database/sq_midge.md#node-hat)<br>대화 [sq_midge/coin](../04_Dialogue_Database/sq_midge.md#node-coin)<br>대화 [sq_midge/food](../04_Dialogue_Database/sq_midge.md#node-food)<br>대화 [sq_midge/scare](../04_Dialogue_Database/sq_midge.md#node-scare) |
 | [우유 한 사발](../07_Item_and_Equipment_Database/item_food.md#milk_bowl) | 품·시체 — 길 잃은 아이 `winny` — 조건: 꺼짐(`wn_walk`) 그리고 꺼짐(`wn_alone`) |
 | [장궁](../07_Item_and_Equipment_Database/basic_weapons_armor.md#longbow) | 물체·상자 `av_poachers_chest`(잠김 DC 10)<br>시체 — 척후 2명(총 ×2) |
-| [저당 잡힌 반지](../07_Item_and_Equipment_Database/item_material.md#pawned_ring) | 시체 — 산적 `toll_bandit_a`<br>증원 시체 — 산적(조우 `av_toll`) 2명(총 ×2) |
+| [저당 잡힌 반지](../07_Item_and_Equipment_Database/item_material.md#pawned_ring) | 시체 — 산적 칼잡이 `toll_bandit_a`<br>증원 시체 — 산적 칼잡이(조우 `av_toll`) 2명(총 ×2) |
 | [조용한 손끝 장갑](../07_Item_and_Equipment_Database/magic_accessories.md#gloves_of_quiet_fingers) | 정해진 상자 `den_egg_cache` |
 | [주머니 속 빵 껍질](../07_Item_and_Equipment_Database/item_misc.md#stale_crust) | 시체 — 일어선 피난민 `shrine_dead_b` — 조건: `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) |
 | [주문 두루마리: 불타는 손길](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_burning_hands) | 물체·상자 `av_kobolds_crate` |
 | [주문 두루마리: 상처 치료](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_cure_wounds) | 물체·상자 `lost_pack`<br>물체·상자 `den_egg_cache` |
 | [주문 두루마리: 얼음 폭풍](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_ice_storm) | 시체 — 고블린 두목 `grushak` |
 | [중쇠뇌](../07_Item_and_Equipment_Database/basic_weapons_armor.md#heavy_crossbow) | 시체 — 왈패 `av_poachers_2` |
-| [짐승 송곳니](../07_Item_and_Equipment_Database/item_material.md#beast_fang) | 물체·상자 `av_boar_crate` ×2<br>시체 — 코볼트 전사 `av_kobolds_1`<br>시체 — 늑대 `farm_wolf_c`<br>시체 — 고블린 두목 `hollow_boss`<br>증원 시체 — 늑대(조우 `av_farm`)<br>증원 시체 — 고블린 전사(조우 `av_hollow`) 2명(총 ×2) |
-| [찢어진 현상 전단](../07_Item_and_Equipment_Database/item_material.md#torn_bounty) | 시체 — 산적 2명(총 ×2)<br>증원 시체 — 산적(조우 `av_tower`) |
-| [차](../07_Item_and_Equipment_Database/item_food.md#tea) | 증원 시체 — 산적(조우 `av_toll`) |
+| [짐승 송곳니](../07_Item_and_Equipment_Database/item_material.md#beast_fang) | 물체·상자 `av_boar_crate` ×2<br>시체 — 코볼트 전사 `av_kobolds_1`<br>시체 — 늑대 `farm_wolf_c`<br>시체 — 고블린 두목 `hollow_boss`<br>증원 시체 — 늑대(조우 `av_farm`)<br>증원 시체 — 고블린 검사(조우 `av_hollow`) 2명(총 ×2) |
+| [찢어진 현상 전단](../07_Item_and_Equipment_Database/item_material.md#torn_bounty) | 시체 — 산적 칼잡이 2명(총 ×2)<br>증원 시체 — 산적 칼잡이(조우 `av_tower`) |
+| [차](../07_Item_and_Equipment_Database/item_food.md#tea) | 증원 시체 — 산적 칼잡이(조우 `av_toll`) |
 | [창](../07_Item_and_Equipment_Database/basic_weapons_armor.md#spear) | 물체·상자 `av_bears_crate` |
-| [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) | 물체·상자 `av_nest_crate`<br>물체·상자 `wagon_chest`(잠김 DC 15)<br>물체·상자 `toll_chest`(잠김 DC 10)<br>물체·상자 `overlook_cache`<br>물체·상자 `undercroft_cache`<br>물체·상자 `den_egg_cache` ×2<br>물체·상자 `cellar_shelf`<br>물체·상자 `hawk_cache`<br>시체 — 산적 3명(총 ×3)<br>증원 시체 — 산적(조우 `av_toll`)<br>대화 [dying_merchant/tl_stay](../04_Dialogue_Database/dying_merchant.md#node-tl_stay) |
+| [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) | 물체·상자 `av_nest_crate`<br>물체·상자 `wagon_chest`(잠김 DC 15)<br>물체·상자 `toll_chest`(잠김 DC 10)<br>물체·상자 `overlook_cache`<br>물체·상자 `undercroft_cache`<br>물체·상자 `den_egg_cache` ×2<br>물체·상자 `cellar_shelf`<br>물체·상자 `hawk_cache`<br>시체 — 산적 칼잡이 3명(총 ×3)<br>증원 시체 — 산적 칼잡이(조우 `av_toll`)<br>대화 [dying_merchant/tl_stay](../04_Dialogue_Database/dying_merchant.md#node-tl_stay) |
 | [푸른곰팡이 치즈 조각](../07_Item_and_Equipment_Database/item_food.md#blue_cheese_wedge) | 품·시체 — 맨발의 농부 `felik` — 조건: 꺼짐(`bt_done`) |
-| [해바라기씨 빵](../07_Item_and_Equipment_Database/item_food.md#sunflower_seed_bun) | 시체 — 산적 `brek` |
+| [해바라기씨 빵](../07_Item_and_Equipment_Database/item_food.md#sunflower_seed_bun) | 시체 — 산적 칼잡이 `brek` |
 | [향 몇 자루](../07_Item_and_Equipment_Database/item_misc.md#incense_stick) | 시체 — 코볼트 전사 `av_kobolds_3` |
-| [홀씨 갓](../07_Item_and_Equipment_Database/item_material.md#spore_cap) | 시체 — 산적 `tower_bandit_a` |
+| [홀씨 갓](../07_Item_and_Equipment_Database/item_material.md#spore_cap) | 시체 — 산적 칼잡이 `tower_bandit_a` |
 | [횃불 밑동](../07_Item_and_Equipment_Database/item_misc.md#torch_stub) | 품·시체 — 맨발의 농부 `felik` — 조건: 꺼짐(`bt_done`) |
-| [흰 버섯](../07_Item_and_Equipment_Database/item_food.md#white_mushroom) | 시체 — 고블린 두목 `grushak`<br>시체 — 고블린 전사 `hollow_lookout`<br>시체 — 고블린 졸개 `road_gob_a` |
-| [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) | 시체 — 고블린 전사 `farm_settler_c` — 조건: `goblins_resettled`<br>시체 — 고블린 두목 `hollow_boss`<br>시체 — 고블린 졸개 `road_gob_c`<br>증원 시체 — 고블린 전사(조우 `av_hollow`) |
+| [흰 버섯](../07_Item_and_Equipment_Database/item_food.md#white_mushroom) | 시체 — 고블린 두목 `grushak`<br>시체 — 고블린 검사 `hollow_lookout`<br>시체 — 고블린 졸개 `road_gob_a` |
+| [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) | 시체 — 고블린 검사 `farm_settler_c` — 조건: `goblins_resettled`<br>시체 — 고블린 두목 `hollow_boss`<br>시체 — 고블린 졸개 `road_gob_c`<br>증원 시체 — 고블린 검사(조우 `av_hollow`) |
 
 ## 지나가며 들리는 말
 
 | 종류 | id | 조건 | 원문 |
 |---|---|---|---|
-| 마을 사람 말 | gossip_ashbrook_vale_1 | 조건 없음(항상) | 고블린 전사: 밀은 언제 익어?<br>고블린 전사: 해가 지면.<br>고블린 전사: …그럼 밀 말고. |
+| 마을 사람 말 | gossip_ashbrook_vale_1 | 조건 없음(항상) | 고블린 검사: 밀은 언제 익어?<br>고블린 검사: 해가 지면.<br>고블린 검사: …그럼 밀 말고. |
 | 동료끼리의 말 | banter_mourner | 조건 없음(항상) | 브루나 오스케: 너 지난번 그 과부 장례식에 있었지.<br>티스 마르로우: …조문객이었어요. 아주 진심인.<br>브루나 오스케: 부조는 얼마 했는데.<br>티스 마르로우: … |

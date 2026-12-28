@@ -182,7 +182,7 @@ flowchart TD
 
 `data/dialogues/vartan_steward.json:274` · 화자 집사 엠릭
 
-> 노인이 눈을 감습니다. 다 감는 데 숨 다섯 번이 걸립니다. 「[smile]…[slow]다행… 입니다.[/slow] 제가… 적은… 이름들이라.[/smile]」 노인은 가벼운 손짓으로 등을 내밉니다. 하지만 받아 들 당신에게 그 등은 가볍지 않을 겁니다.
+> 노인이 눈을 감습니다. 다 감는 데 숨 다섯 번이 걸립니다. 「[smile]…[slow]다행… 입니다.[/slow] 제가… 적은… 이름들이라.[/smile]」 노인은 가벼운 손짓으로 등을 내밉니다.
 
 도착 효과: 깃발 켬: [`vs_lied_to_steward`](../10_World_State_and_Flags/flags_stuv.md#vs_lied_to_steward)
 

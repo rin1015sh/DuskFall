@@ -245,11 +245,11 @@ ashbrook_vale,npc,winny_door,위니,commoner,45,83,빨간 문 집,`wn_walk` 그�
 ashbrook_vale,npc,winny,길 잃은 아이,commoner,66,88,,꺼짐(`wn_walk`) 그리고 꺼짐(`wn_alone`),sq_winny,data/maps/ashbrook_vale.json:682
 ashbrook_vale,npc,torvan,토르방 하르크,,79,125,골짜기 남쪽 길목,꺼짐(`torvan_recruited`) 그리고 꺼짐(`torvan_at_march`),recruit_torvan,data/maps/ashbrook_vale.json:701
 ashbrook_vale,npc,isern,이세른 몰라스,,75,90,,꺼짐(`isern_recruited`) 그리고 꺼짐(`isern_at_wagon`),recruit_isern,data/maps/ashbrook_vale.json:713
-ashbrook_vale,npc,hamon,산적,bandit,82,128,골짜기 남쪽 길목,,dying_merchant,data/maps/ashbrook_vale.json:735
-ashbrook_vale,npc,farm_settler_a,고블린 전사,goblin_warrior,22,112,불탄 농가,`goblins_resettled`,st_settler_a,data/maps/ashbrook_vale.json:737
-ashbrook_vale,npc,farm_settler_b,고블린 전사,goblin_warrior,24,114,불탄 농가,`goblins_resettled`,st_settler_b,data/maps/ashbrook_vale.json:738
-ashbrook_vale,npc,farm_settler_c,고블린 전사,goblin_warrior,36,110,불탄 농가,`goblins_resettled`,st_settler_c,data/maps/ashbrook_vale.json:739
-ashbrook_vale,npc,brek,산적,bandit,44,88,,,vartan_recruiter,data/maps/ashbrook_vale.json:749
+ashbrook_vale,npc,hamon,산적 칼잡이,bandit,82,128,골짜기 남쪽 길목,,dying_merchant,data/maps/ashbrook_vale.json:735
+ashbrook_vale,npc,farm_settler_a,고블린 검사,goblin_warrior,22,112,불탄 농가,`goblins_resettled`,st_settler_a,data/maps/ashbrook_vale.json:737
+ashbrook_vale,npc,farm_settler_b,고블린 검사,goblin_warrior,24,114,불탄 농가,`goblins_resettled`,st_settler_b,data/maps/ashbrook_vale.json:738
+ashbrook_vale,npc,farm_settler_c,고블린 검사,goblin_warrior,36,110,불탄 농가,`goblins_resettled`,st_settler_c,data/maps/ashbrook_vale.json:739
+ashbrook_vale,npc,brek,산적 칼잡이,bandit,44,88,,,vartan_recruiter,data/maps/ashbrook_vale.json:749
 ashbrook_vale,npc,tis,티스 마르로우,,76,75,다리 통행소,꺼짐(`tis_fled_toll`) 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`tis_at_march`),recruit_tis,data/maps/ashbrook_vale.json:751
 ashbrook_vale,npc,bruna,브루나 오스케,,64,112,길가 사당,꺼짐(`bruna_at_march`),recruit_bruna,data/maps/ashbrook_vale.json:762
 ashbrook_vale,enemy,av_hawks_3,붉은매,blood_hawk,116,46,매가 도는 바위,,,data/maps/ashbrook_vale.json:545
@@ -276,13 +276,13 @@ ashbrook_vale,enemy,road_gob_a,고블린 졸개,goblin_minion,75,121,골짜기 �
 ashbrook_vale,enemy,road_gob_b,고블린 졸개,goblin_minion,82,121,골짜기 남쪽 길목,,,data/maps/ashbrook_vale.json:733
 ashbrook_vale,enemy,road_gob_c,고블린 졸개,goblin_minion,85,122,골짜기 남쪽 길목,,,data/maps/ashbrook_vale.json:734
 ashbrook_vale,enemy,farm_wolf_c,늑대,wolf,25,107,불탄 농가,,,data/maps/ashbrook_vale.json:736
-ashbrook_vale,enemy,toll_boss,산적,bandit,73,72,다리 통행소,,bandit_toll,data/maps/ashbrook_vale.json:740
-ashbrook_vale,enemy,toll_bandit_a,산적,bandit,68,71,다리 통행소,,,data/maps/ashbrook_vale.json:741
+ashbrook_vale,enemy,toll_boss,산적 칼잡이,bandit,73,72,다리 통행소,,bandit_toll,data/maps/ashbrook_vale.json:740
+ashbrook_vale,enemy,toll_bandit_a,산적 칼잡이,bandit,68,71,다리 통행소,,,data/maps/ashbrook_vale.json:741
 ashbrook_vale,enemy,hollow_boss,고블린 두목,goblin_boss,30,41,고블린 움푹 땅,,greyear_hollow,data/maps/ashbrook_vale.json:742
-ashbrook_vale,enemy,hollow_goblin_a,고블린 전사,goblin_warrior,27,45,고블린 움푹 땅,,,data/maps/ashbrook_vale.json:743
-ashbrook_vale,enemy,hollow_lookout,고블린 전사,goblin_warrior,26,31,고블린 움푹 땅,,,data/maps/ashbrook_vale.json:744
+ashbrook_vale,enemy,hollow_goblin_a,고블린 검사,goblin_warrior,27,45,고블린 움푹 땅,,,data/maps/ashbrook_vale.json:743
+ashbrook_vale,enemy,hollow_lookout,고블린 검사,goblin_warrior,26,31,고블린 움푹 땅,,,data/maps/ashbrook_vale.json:744
 ashbrook_vale,enemy,tower_captain,산적 두목,bandit_captain,82,21,무너진 감시탑,,tower_captain,data/maps/ashbrook_vale.json:745
-ashbrook_vale,enemy,tower_bandit_a,산적,bandit,76,23,무너진 감시탑,,,data/maps/ashbrook_vale.json:746
+ashbrook_vale,enemy,tower_bandit_a,산적 칼잡이,bandit,76,23,무너진 감시탑,,,data/maps/ashbrook_vale.json:746
 ashbrook_vale,enemy,grove_spider_a,거대 거미,giant_spider,138,53,거미 숲,,,data/maps/ashbrook_vale.json:747
 ashbrook_vale,enemy,grove_spider_b,거대 거미,giant_spider,146,59,거미 숲,,,data/maps/ashbrook_vale.json:748
 ashbrook_vale,enemy,shrine_dead_a,일어선 피난민,zombie,75,105,길가 사당,`bruna_fight_together` 그리고 꺼짐(`bruna_recruited`),,data/maps/ashbrook_vale.json:773
@@ -1000,9 +1000,9 @@ forest_ford,enemy,fr_rats_3,불딱정벌레,giant_fire_beetle,39,36,쥐가 파�
 forest_ford,enemy,fr_rats_2,큰쥐,giant_rat,35,40,쥐가 파먹은 나무둥치,,,data/maps/forest_ford.json:55
 forest_ford,enemy,fr_rats_1,큰쥐,giant_rat,41,40,쥐가 파먹은 나무둥치,,,data/maps/forest_ford.json:56
 forest_ford,enemy,fr_rats_0,큰쥐,giant_rat,38,39,쥐가 파먹은 나무둥치,,,data/maps/forest_ford.json:57
-forest_ford,enemy,plateau_goblin_a,고블린 전사,goblin_warrior,49,10,여울 언덕,,,data/maps/forest_ford.json:62
+forest_ford,enemy,plateau_goblin_a,고블린 검사,goblin_warrior,49,10,여울 언덕,,,data/maps/forest_ford.json:62
 forest_ford,enemy,plateau_goblin_b,고블린 졸개,goblin_minion,51,12,여울 언덕,,,data/maps/forest_ford.json:63
-forest_ford,enemy,slope_goblin,고블린 전사,goblin_warrior,40,18,여울 언덕,,,data/maps/forest_ford.json:64
+forest_ford,enemy,slope_goblin,고블린 검사,goblin_warrior,40,18,여울 언덕,,,data/maps/forest_ford.json:64
 forest_ford,enemy,plateau_goblin_c,고블린 졸개,goblin_minion,50,9,여울 언덕,,,data/maps/forest_ford.json:65
 forest_ford,examine,fr_bank_sign,집게에 잘린 낚싯대,,50,49,게 구멍이 난 둑,,생존 DC 10,data/maps/forest_ford.json:2
 forest_ford,examine,fr_rats_sign,갉아 먹힌 배낭,,33,42,쥐가 파먹은 나무둥치,,생존 DC 10,data/maps/forest_ford.json:3
@@ -1231,11 +1231,11 @@ high_pass,object:상자·담긴 물건,hp_wolves_crate,crate.intact,,39,62,서�
 high_pass,object:상자·담긴 물건,hp_troll_crate,crate.intact,,60,57,고갯길 골짜기,,"안에 든 것: 금화 ×88, 반판금 갑옷 ×1, 꿀 햄 ×2, 대형 망치 ×1 / 내구 8 · AC 15",data/maps/high_pass.json:69
 high_pass,object:상자·담긴 물건,nook_cart_box,crate.intact,,59,39,염소길 턱,,"안에 든 것: 금화 ×46, 상급 치유 물약 ×1, 보급 꾸러미 ×2 / 내구 8 · AC 15",data/maps/high_pass.json:72
 high_pass,object:상자·담긴 물건(잠김),nest_chest,chest.locked,,18,25,둥지 바위,,"잠김 DC 15 / 안에 든 것: 금화 ×140, 최상급 치유 물약 ×1 / 내구 12 · AC 15",data/maps/high_pass.json:82
-hill_path,enemy,hill_archer_a,고블린 전사,goblin_warrior,8,3,바위 언덕,,,data/maps/hill_path.json:319
-hill_path,enemy,hill_archer_b,고블린 전사,goblin_warrior,18,3,바위 언덕,,,data/maps/hill_path.json:332
-hill_path,enemy,mound_goblin,고블린 전사,goblin_warrior,18,11,바위 언덕,,,data/maps/hill_path.json:345
+hill_path,enemy,hill_archer_a,고블린 검사,goblin_warrior,8,3,바위 언덕,,,data/maps/hill_path.json:319
+hill_path,enemy,hill_archer_b,고블린 검사,goblin_warrior,18,3,바위 언덕,,,data/maps/hill_path.json:332
+hill_path,enemy,mound_goblin,고블린 검사,goblin_warrior,18,11,바위 언덕,,,data/maps/hill_path.json:345
 hill_path,enemy,cave_guard,고블린 두목,goblin_boss,11,5,바위 언덕,,,data/maps/hill_path.json:358
-hill_path,enemy,path_goblin,고블린 전사,goblin_warrior,12,9,바위 언덕,,,data/maps/hill_path.json:371
+hill_path,enemy,path_goblin,고블린 검사,goblin_warrior,12,9,바위 언덕,,,data/maps/hill_path.json:371
 hill_path,examine,archer_perch,고지 사수 자리,,12,6,바위 언덕,,감지 DC 10,data/maps/hill_path.json:388
 hill_path,object:쏟아지는 통,oil_barrel,barrel.intact,,9,2,바위 언덕,,쏟아지는 표면: 기름 반경 1칸 / 내구 4 · AC 15,data/maps/hill_path.json:239
 hill_path,object:상자·담긴 물건(잠김),cave_chest,chest.locked,,11,4,바위 언덕,,"잠김 DC 15 / 안에 든 것: 금화 ×25, 치유 물약 ×1 / 내구 12 · AC 15",data/maps/hill_path.json:255
@@ -2032,9 +2032,9 @@ starwreck,object:장치,hour_bell,temple_bell.rope,,154,30,기운 갑판 > 기�
 starwreck,object:장치,hour_sail,winch.idle,,160,36,기운 갑판 > 기운 갑판,,쓸 수 있는 조건: 꺼짐(`sw_loop_broken`) / 작동 → 깃발 `sw_loop_broken` 켬(순서 3.0/4.0) / 내구 30 · AC 19,data/maps/starwreck.json:359
 starwreck,object:상자·담긴 물건(잠김),prow_chest,chest.locked,,14,23,부러진 뱃머리 > 부러진 뱃머리 > 파편밭,,"잠김 DC 15 / 안에 든 것: 금화 ×70, 상급 치유 물약 ×2, 별가루 ×2 / 내구 12 · AC 15",data/maps/starwreck.json:359
 starwreck,trap,wreck_coil,,,18,21,(이름 없는 구역 `debris_bridge`) > 파편밭,,find 15 disarm 16,data/maps/starwreck.json:362
-sunken_ruin,enemy,isle_goblin,고블린 전사,goblin_warrior,16,15,(이름 없는 구역 `gorge`),,,data/maps/sunken_ruin.json:641
-sunken_ruin,enemy,terrace_goblin,고블린 전사,goblin_warrior,9,11,(이름 없는 구역 `gorge`),,,data/maps/sunken_ruin.json:654
-sunken_ruin,enemy,gallery_goblin,고블린 전사,goblin_warrior,20,8,(이름 없는 구역 `gorge`),,,data/maps/sunken_ruin.json:667
+sunken_ruin,enemy,isle_goblin,고블린 검사,goblin_warrior,16,15,(이름 없는 구역 `gorge`),,,data/maps/sunken_ruin.json:641
+sunken_ruin,enemy,terrace_goblin,고블린 검사,goblin_warrior,9,11,(이름 없는 구역 `gorge`),,,data/maps/sunken_ruin.json:654
+sunken_ruin,enemy,gallery_goblin,고블린 검사,goblin_warrior,20,8,(이름 없는 구역 `gorge`),,,data/maps/sunken_ruin.json:667
 sunless_trial,npc,tl_reflection,거울 속의 나,mirror_self,39,36,거울 앞의 나 > 해 없는 시험,`tl_mirror_seen` 그리고 꺼짐(`tl_mirror_done`),trial_mirror,data/maps/sunless_trial.json:17
 sunless_trial,examine,tl_verse_1,서쪽 문의 글,,18,25,네 별의 방 > 해 없는 시험,,종교 DC 12,data/maps/sunless_trial.json:147
 sunless_trial,examine,tl_verse_2,동쪽 문의 글,,29,25,네 별의 방 > 해 없는 시험,,종교 DC 12,data/maps/sunless_trial.json:162

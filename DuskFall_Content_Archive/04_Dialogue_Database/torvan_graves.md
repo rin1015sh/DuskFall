@@ -32,7 +32,7 @@ flowchart TD
   n0["greet<br/>토르방이 삽을 땅에 꽂습니다. 흙더미가 …"]
   n1["dig<br/>둘이서 파니 금방입니다. 마지막 사람을 …<br/>⚑torvan_graves_done"]
   n2["ask<br/>「아직 하나 남았다고 했다.」 토르방이 …"]
-  n3(["ask_cold<br/>「너를 모르겠다.」 나쁜 말은 아닙니다.…<br/>⚑torvan_unsure"])
+  n3(["ask_cold<br/>「너를 모르겠다.」 목소리에 날은 서 있…<br/>⚑torvan_unsure"])
   class n3 fin
   n4["ask_warm<br/>토르방은 대답하기 전에 당신을 한참 봅니…"]
   n5(["join<br/>「…세어 보겠다.」 토르방이 절뚝이며 당…<br/>⚑torvan_recruited<br/>＋동료"])
@@ -127,7 +127,7 @@ flowchart TD
 
 `data/dialogues/torvan_graves.json:28` · 화자 토르방 하르크 · **대화 끝**
 
-> 「[stern]너를 모르겠다.[/stern]」 나쁜 말은 아닙니다. 정말로 모르겠다는 얼굴입니다. 「나는 한 번 안 묻고 따라갔다가 저 꼴을 봤다. 이번엔 보고 정한다. …바르탄 영지까지는 같은 길이다. 따로 간다.」
+> 「[stern]너를 모르겠다.[/stern]」 목소리에 날은 서 있지 않습니다. 「나는 한 번 안 묻고 따라갔다가 저 꼴을 봤다. 이번엔 보고 정한다. …바르탄 영지까지는 같은 길이다. 따로 간다.」
 
 도착 효과: 깃발 켬: [`torvan_unsure`](../10_World_State_and_Flags/flags_stuv.md#torvan_unsure)
 

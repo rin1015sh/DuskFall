@@ -242,7 +242,7 @@ flowchart TD
 
 `data/dialogues/sq_felik.json:24` · 화자 펠릭 · **대화 끝**
 
-> 농부가 장화를 끌어안고 고개를 숙입니다. 무슨 말을 하려다가 끝내 하지 못하고, 남쪽으로 절뚝이며 갑니다. 몇 걸음 만에 멈춰 서서 맨발로 땅을 한 번 문지릅니다. 부끄러워하는 것 같습니다.
+> 농부가 장화를 끌어안고 고개를 숙입니다. 무슨 말을 하려다가 끝내 하지 못하고, 남쪽으로 절뚝이며 갑니다. 몇 걸음 만에 멈춰 서서 맨발로 땅을 한 번 문지릅니다.
 
 도착 효과: 깃발 켬: [`bt_done`](../10_World_State_and_Flags/flags_abc.md#bt_done) / 깃발 켬: [`bt_let`](../10_World_State_and_Flags/flags_abc.md#bt_let) / 경험치 +50(맵별 배율 적용)
 

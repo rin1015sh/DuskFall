@@ -54,7 +54,7 @@
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/sq_duncan.md#node-greet) | 시작 | 젊은 일꾼이 짐짝에 기대앉아 있습니다. 당신이 인사를 하자, 대답이 돌아오기까지 세 번 숨 쉴 만큼 걸립니다. 「[slow]…어… 안녕… 하세요.[/slow] 미안해요. 어제 하루치를… 못 받아서… 느려요.」 | `leave`, `what`, `who` |
 | [what](../04_Dialogue_Database/sq_duncan.md#node-what) | `greet` 1번 | 「여기선… 품삯을 하루로… 줘요. 하루를 일하면… [b]모래 한 병[/b]. 그걸 안 마시면… 굳어요. 조금씩.」 그가 손가락을 구부려 보입니다. 다 구부리는 데 한참 걸립니다. 「병에 제 이름까지… 적혀 있었는데.」 | `who` |
-| [who](../04_Dialogue_Database/sq_duncan.md#node-who) | `greet` 2번; `what` 1번 | 「감독… [b]바스코[/b]. 장부에는 줬다고… 적혀 있대요.」 그가 웃으려고 하는데, 웃음이 도착하기 전에 다른 생각이 먼저 온 것 같습니다. 「형한테 가려고… 모으고 있었어요. 형이 칼레단에… [slow]하루만 벌고 온다고 했거든요.[/slow]」 | `bro`, `leave`, `ok` |
+| [who](../04_Dialogue_Database/sq_duncan.md#node-who) | `greet` 2번; `what` 1번 | 「감독… [b]바스코[/b]. 장부에는 줬다고… 적혀 있대요.」 그가 웃으려다 맙니다. 「형한테 가려고… 모으고 있었어요. 형이 칼레단에… [slow]하루만 벌고 온다고 했거든요.[/slow]」 | `bro`, `leave`, `ok` |
 | [bro](../04_Dialogue_Database/sq_duncan.md#node-bro) | `who` 2번; `again` 3번 | 「[b]코빈[/b]이요. 저보다 목소리가… 커요. 노래도… 하고.」 그가 천천히 숨을 들이쉽니다. 「혹시… 만나면요. 둔칸은… 아직 일하고 있다고… 전해 주세요.」 | `leave`, `ok` |
 | [ok](../04_Dialogue_Database/sq_duncan.md#node-ok) | `who` 1번; `bro` 1번 | 「[slow]…정말요?[/slow]」 당신이 돌아서서 다섯 걸음을 걷고 나서야 등 뒤에서 목소리가 들립니다. 「[smile]고맙습니다![/smile]」 | 끝 |
 | [again](../04_Dialogue_Database/sq_duncan.md#node-again) | 시작 | 둔칸의 눈이 천천히 당신을 찾아옵니다. 「[slow]…아. 오셨네요.[/slow]」 | `bro`, `leave`, `morning`, `paid` |

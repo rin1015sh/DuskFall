@@ -50,7 +50,7 @@
 | [greet](../04_Dialogue_Database/sq_vasco.md#node-greet) | 시작 | 감독이 책상 위에서 주사위를 굴리고 있습니다. 허리에는 [b]작은 모래병[/b] 하나가 매달려 있습니다. 병에 붙은 종이가 떨어지려고 하는군요. 「일자리? 하루 일하면 하루 준다. 밥은 네가 알아서 먹고.」 | `dice`, `dun`, `leave`, `name` |
 | [dun](../04_Dialogue_Database/sq_vasco.md#node-dun) | `greet` 1번; `name` 1번 | 「줬어. 장부에 있다.」 감독이 책상 위의 장부를 손바닥으로 덮습니다. 「못 받았다는 놈이 하루에 [b]둘[/b]씩은 있지.」 | `caught`, `deny`, `dice`, `give`, `leave` |
 | [name](../04_Dialogue_Database/sq_vasco.md#node-name) | `greet` 2번 | 감독이 병을 뒤집어 이름이 안 보이게 합니다. 「내 거야. [wary]이름이 비슷한 놈이 있는 거지.[/wary]」 종이에 적힌 이름은 '바스코'와는 조금도 비슷하지 않습니다. | `dice`, `dun`, `leave` |
-| [give](../04_Dialogue_Database/sq_vasco.md#node-give) | `dun` 2번 성공; `dun` 3번 성공; `dun` 6번 | 감독이 코로 숨을 길게 내쉬더니 병을 떼어 책상에 던집니다. 「가져가. [angry]다음부터는 제때 와서 받으라고 해.[/angry]」 제때 못 온 것은 굳었기 때문이라는 말은, 하지 않아도 알 것 같습니다. | 끝 |
+| [give](../04_Dialogue_Database/sq_vasco.md#node-give) | `dun` 2번 성공; `dun` 3번 성공; `dun` 6번 | 감독이 코로 숨을 길게 내쉬더니 병을 떼어 책상에 던집니다. 「가져가. [angry]다음부터는 제때 와서 받으라고 해.[/angry]」 | 끝 |
 | [caught](../04_Dialogue_Database/sq_vasco.md#node-caught) | `dun` 1번 | 바스코의 손이 장부 위에서 굳습니다. 모래가 모자라서 굳은 것은 아닙니다. 「[whisper]…얼마면 돼.[/whisper]」 | `all`, `bribe` |
 | [all](../04_Dialogue_Database/sq_vasco.md#node-all) | `caught` 1번 | 바스코가 책상 서랍을 엽니다. 작은 모래병 아홉 개가 굴러다닙니다. 전부 다른 이름입니다. 「[shake]내가 다 쓴 건 아니야. 반은 남아 있잖아.[/shake]」 그날 오후, 장터의 짐꾼 여덟이 갑자기 뛰어다니기 시작합니다. | 끝 |
 | [bribe](../04_Dialogue_Database/sq_vasco.md#node-bribe) | `caught` 2번 | 금화 마흔 닢과 모래병이 책상 위를 미끄러져 옵니다. 바스코는 벌써 장부의 그 쪽을 찢고 있습니다. | 끝 |

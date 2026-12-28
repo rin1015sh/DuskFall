@@ -132,7 +132,7 @@ flowchart TD
 
 `data/dialogues/camp_sayra_act1.json:15` · 화자 사이라 벨
 
-> 「일곱째 관문 마을. 열네 살까지. 그날 저녁에 빠져나왔어. 문 닫히기 [fade]직전에…[/fade] 다음에.」 사이라가 내려놓았던 활을 도로 집어 듭니다. 오늘은 여기까지인 것 같습니다.
+> 「일곱째 관문 마을. 열네 살까지. 그날 저녁에 빠져나왔어. 문 닫히기 [fade]직전에…[/fade] 다음에.」 사이라가 내려놓았던 활을 도로 집어 듭니다.
 
 도착 효과: 깃발 켬: [`sayra_told_origin`](../10_World_State_and_Flags/flags_stuv.md#sayra_told_origin)
 

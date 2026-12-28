@@ -60,7 +60,7 @@
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/recruit_leonic.md#node-greet) | `mark` 1번; `shadow` 2번; `kept` 1번; `camp` 1번; `ask` 2번; `rumor` 2번 | 한 아가씨가 당신의 손등을 보고 다가옵니다. 모자를 들어 인사하려다가, 뿔이 보일까 봐 얼른 도로 눌러씁니다. 「같은 걸 지니셨군요. 레오닉 바르탄이라고 합니다. 이 영지를 맡고 계신 분의… [whisper]둘째 딸이고요.[/whisper] 예의상 먼저 말씀드리자면, 후계자는 아닙니다.」<br>— `leonic_asked`일 때: 레오닉이 모자챙을 잡고 고개를 숙입니다. 「다시 뵙는군요. 캠프의 잠자리는 세 번 살폈습니다. 불편하신 분이 안 계시다고들 하시는데, [whisper]다들 저를 보시면 그렇게 대답하십니다.[/whisper]」<br>— 자동 판정 `leonic_shadow_lag`: 레오닉이 고개를 숙일 때 당신은 이상한 것을 봅니다. 발밑의 그림자가 반 박자 늦게 고개를 숙입니다. | `ask`, `camp`, `leave`, `ledger`, `mark`, `roll`, `shadow` |
 | [mark](../04_Dialogue_Database/recruit_leonic.md#node-mark) | `greet` 1번 | 레오닉이 장갑을 벗자 손등에 [gold]반원[/gold]이 드러납니다. 「어젯밤에 생겼습니다. 아버지께는 아직 말씀드리지 못했습니다. 말씀드리면 아마 걱정하실 테고, 걱정하시면 또 여러 가지를 살피셔야 할 테니까요. [whisper]…예. 걱정하시겠지요.[/whisper]」 | `greet` |
-| [shadow](../04_Dialogue_Database/recruit_leonic.md#node-shadow) | `greet` 2번 | 레오닉의 웃음이 그대로 굳습니다. 「[wary]빛 때문입니다. 이 지방의 빛은 어디서나 조금씩 이상하니까요.[/wary]」 모자를 고쳐 쓰는데, 시간을 벌려는 듯 손이 느립니다. 「[sad][tremble]…그렇다고 해 주시겠습니까.[/tremble] 부탁드립니다.[/sad]」 | `greet`, `kept` |
+| [shadow](../04_Dialogue_Database/recruit_leonic.md#node-shadow) | `greet` 2번 | 레오닉의 웃음이 그대로 굳습니다. 「[wary]빛 때문입니다. 이 지방의 빛은 어디서나 조금씩 이상하니까요.[/wary]」 모자를 고쳐 쓰는 손이 느립니다. 「[sad][tremble]…그렇다고 해 주시겠습니까.[/tremble] 부탁드립니다.[/sad]」 | `greet`, `kept` |
 | [kept](../04_Dialogue_Database/recruit_leonic.md#node-kept) | `shadow` 1번 | 레오닉은 대답하지 않고 모자를 벗어 들었다가, 뿔이 드러난 것을 뒤늦게 알고 도로 씁니다. 「…감사합니다. 저를 보신 분들은 대개 모자부터 말씀하십니다. 그림자를 먼저 보신 분은 처음입니다. [whisper]그리고 말씀하지 않겠다고 하신 분도요.[/whisper]」 | `greet` |
 | [camp](../04_Dialogue_Database/recruit_leonic.md#node-camp) | `greet` 3번 | 「[sad]잿개울 쪽에서 오신 분들입니다. 아버지께서 먹을 것과 잠자리를 내주고 계시지요. 엄격하다는 말씀은 많이 듣는 분입니다만, 그래도 이 영지를 지켜 내신 분입니다. 그건… 사실입니다.[/sad]」 | `greet` |
 | [ask](../04_Dialogue_Database/recruit_leonic.md#node-ask) | `greet` 4번 | 레오닉이 자기 말고 누가 또 있나 싶었는지 뒤를 돌아봅니다. 뒤에는 다른 사람이 없습니다. 「[surprise]저와 말씀입니까?[/surprise] …과분한 말씀입니다만, 사양하겠습니다. 캠프를 맡은 몸이고, 아버지께 여쭙지 않고 영지를 나선 적이 없습니다. 이 명단에 계신 분들이 모두 편히 쉬시는 것을 볼 때까지는요.」 그러면서 옆 탁자의 [b]명단[/b]을 반듯하게 맞춰 놓습니다. | `greet`, `rumor` |
@@ -95,7 +95,7 @@
 | [greet](../04_Dialogue_Database/bond_leonic_1.md#node-greet) | 시작 | 레오닉이 통나무에 손수건을 깔아 놓고 서 있습니다. 앉지는 않습니다. 「예의상 말씀드리자면, 이 자리는 비어 있습니다. [whisper]아까부터 비워 두었습니다.[/whisper]」 | `ask`, `off`, `pal`, `spark` |
 | [ask](../04_Dialogue_Database/bond_leonic_1.md#node-ask) | `greet` 1번 | 「그, 특정한 분을 염두에 둔 것은 아닙니다.」 모자챙이 점점 내려옵니다. 「늦게 주무시고, 남의 짐을 먼저 들어 주시고, 왼쪽 신발 끈이 자주 풀리시는… [whisper]일반적인 분입니다.[/whisper]」 | `off`, `pal`, `spark` |
 | [spark](../04_Dialogue_Database/bond_leonic_1.md#node-spark) | `greet` 2번; `ask` 1번 | 레오닉이 숨을 멈춥니다. 그러고는 귀족이 해서는 안 되는 일을 합니다. 무릎을 꿇고 끈을 묶습니다. 매듭이 지나치게 예쁩니다. 「[surprise]풀리지 않게 묶었습니다. 풀리시면… 다시 오십시오.[/surprise]」 반 박자 늦은 그림자가 그보다 먼저 고개를 끄덕입니다. | 끝 |
-| [pal](../04_Dialogue_Database/bond_leonic_1.md#node-pal) | `greet` 3번; `ask` 2번 | 레오닉이 맨 통나무에 앉습니다. 평생 처음인 것 같은 자세입니다. 「…딱딱하군요.」 잠깐 뒤에 그가 다시 말합니다. 「[smile]좋습니다. 딱딱해서요.[/smile]」 | 끝 |
+| [pal](../04_Dialogue_Database/bond_leonic_1.md#node-pal) | `greet` 3번; `ask` 2번 | 레오닉이 맨 통나무에 앉습니다. 등을 꼿꼿이 세우고 있습니다. 「…딱딱하군요.」 잠깐 뒤에 그가 다시 말합니다. 「[smile]좋습니다. 딱딱해서요.[/smile]」 | 끝 |
 | [off](../04_Dialogue_Database/bond_leonic_1.md#node-off) | `greet` 4번; `ask` 3번 | 「물론입니다. 서 계시는 것도 훌륭합니다.」 레오닉이 손수건을 네 번 접어 넣습니다. 그리고 옆에 같이 섭니다. | 끝 |
 
 ### 대화 bond_leonic_2

@@ -59,7 +59,7 @@
 | [greet](../04_Dialogue_Database/lg_dorna.md#node-greet) | 시작 | 의자에 묶인 서기가 당신의 발소리를 듣고 입을 엽니다. 눈은 뜨지도 않습니다. 「열두 번째 묻는 거라면 열두 번째 대답하지요. 베꼈습니다. [b]여덟 부.[/b] 잘 썼어요.」 | `free`, `verdict` |
 | [free](../04_Dialogue_Database/lg_dorna.md#node-free) | `greet` 1번 | 그제야 도르나가 눈을 뜹니다. 당신 얼굴을 보고, 그다음에는 손을 봅니다. 등불을 찾는 눈입니다. 「[surprise]…아. 그럼 이건 기록에 안 남겠네요.[/surprise]」 | `mold`, `verdict` |
 | [verdict](../04_Dialogue_Database/lg_dorna.md#node-verdict) | `greet` 2번; `free` 1번 | 「로엔 하스트 판사가 의식 전날 썼지요. 왕을 피고로 놓고. 원본은 간수장이 태우다 말았어요. 반쪽이 저 화로에 있을 겁니다. 나머지 반은 판사님 머릿속에 있고. 판사님은 물 감옥보다 더 아래 계십니다.」 | `mold` |
-| [mold](../04_Dialogue_Database/lg_dorna.md#node-mold) | `free` 2번; `verdict` 1번 | 「하나 더.」 도르나가 혀 밑에서 작은 밀랍 조각을 꺼냅니다. 말하는 내내 입에 물고 있던 겁니다. 「[proud]증거 보관실 아홉 자물쇠 가운데 [b]여덟째[/b]. 본을 떠 두었어요. 서기는 뭐든 베끼니까요.[/proud]」 | — |
+| [mold](../04_Dialogue_Database/lg_dorna.md#node-mold) | `free` 2번; `verdict` 1번 | 「하나 더.」 도르나가 혀 밑에서 작은 밀랍 조각을 꺼냅니다. 말하는 내내 입에 물고 있었습니다. 「[proud]증거 보관실 아홉 자물쇠 가운데 [b]여덟째[/b]. 본을 떠 두었어요. 서기는 뭐든 베끼니까요.[/proud]」 | — |
 | [again](../04_Dialogue_Database/lg_dorna.md#node-again) | 시작 | 「[tired]손목이 저려요. 그 말은 심문 기록에 꼭 적으라고 했는데 안 적더군요.[/tired]」 | — |
 
 ### 대화 lg_waiting

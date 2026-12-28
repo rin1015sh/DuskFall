@@ -95,35 +95,35 @@ gold,금화,ashbrook_vale,물체·상자 `hawk_cache`,22,True,,object:ashbrook_v
 gold,금화,ashbrook_vale,시체 — 코볼트 전사 `av_kobolds_0`,5,True,,spawn:ashbrook_vale/av_kobolds_0,data/maps/ashbrook_vale.json:562
 gold,금화,ashbrook_vale,시체 — 코볼트 전사 `av_kobolds_2`,8,True,,spawn:ashbrook_vale/av_kobolds_2,data/maps/ashbrook_vale.json:560
 gold,금화,ashbrook_vale,시체 — 코볼트 전사 `av_kobolds_3`,5,True,,spawn:ashbrook_vale/av_kobolds_3,data/maps/ashbrook_vale.json:559
-gold,금화,ashbrook_vale,시체 — 산적 `brek`,11,True,,spawn:ashbrook_vale/brek,data/maps/ashbrook_vale.json:749
-gold,금화,ashbrook_vale,시체 — 고블린 전사 `farm_settler_a`,9,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_a,data/maps/ashbrook_vale.json:737
-gold,금화,ashbrook_vale,시체 — 고블린 전사 `farm_settler_b`,2,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_b,data/maps/ashbrook_vale.json:738
-gold,금화,ashbrook_vale,시체 — 고블린 전사 `farm_settler_c`,8,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_c,data/maps/ashbrook_vale.json:739
+gold,금화,ashbrook_vale,시체 — 산적 칼잡이 `brek`,11,True,,spawn:ashbrook_vale/brek,data/maps/ashbrook_vale.json:749
+gold,금화,ashbrook_vale,시체 — 고블린 검사 `farm_settler_a`,9,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_a,data/maps/ashbrook_vale.json:737
+gold,금화,ashbrook_vale,시체 — 고블린 검사 `farm_settler_b`,2,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_b,data/maps/ashbrook_vale.json:738
+gold,금화,ashbrook_vale,시체 — 고블린 검사 `farm_settler_c`,8,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_c,data/maps/ashbrook_vale.json:739
 gold,금화,ashbrook_vale,품·시체 — 맨발의 농부 `felik`,14,True,꺼짐(`bt_done`),spawn:ashbrook_vale/felik,data/maps/ashbrook_vale.json:586
 gold,금화,ashbrook_vale,시체 — 고블린 두목 `grushak`,6,True,,spawn:ashbrook_vale/grushak,data/maps/ashbrook_vale.json:723
-gold,금화,ashbrook_vale,시체 — 산적 `hamon`,6,True,,spawn:ashbrook_vale/hamon,data/maps/ashbrook_vale.json:735
+gold,금화,ashbrook_vale,시체 — 산적 칼잡이 `hamon`,6,True,,spawn:ashbrook_vale/hamon,data/maps/ashbrook_vale.json:735
 gold,금화,ashbrook_vale,시체 — 고블린 두목 `hollow_boss`,7,True,,spawn:ashbrook_vale/hollow_boss,data/maps/ashbrook_vale.json:742
-gold,금화,ashbrook_vale,시체 — 고블린 전사 `hollow_goblin_a`,6,True,,spawn:ashbrook_vale/hollow_goblin_a,data/maps/ashbrook_vale.json:743
-gold,금화,ashbrook_vale,시체 — 고블린 전사 `hollow_lookout`,8,True,,spawn:ashbrook_vale/hollow_lookout,data/maps/ashbrook_vale.json:744
+gold,금화,ashbrook_vale,시체 — 고블린 검사 `hollow_goblin_a`,6,True,,spawn:ashbrook_vale/hollow_goblin_a,data/maps/ashbrook_vale.json:743
+gold,금화,ashbrook_vale,시체 — 고블린 검사 `hollow_lookout`,8,True,,spawn:ashbrook_vale/hollow_lookout,data/maps/ashbrook_vale.json:744
 gold,금화,ashbrook_vale,품·시체 — 숨어 있는 여자 `mariel_cellar`,11,True,`wn_met` 그리고 꺼짐(`wn_mother`) 그리고 꺼짐(`wn_done`) 그리고 꺼짐(`wn_alone`),spawn:ashbrook_vale/mariel_cellar,data/maps/ashbrook_vale.json:634
 gold,금화,ashbrook_vale,품·시체 — 마리엘 `mariel_home`,5,True,`wn_mother` 그리고 `wn_done`,spawn:ashbrook_vale/mariel_home,data/maps/ashbrook_vale.json:622
 gold,금화,ashbrook_vale,시체 — 꼬마 고블린 모기 `midge`,9,True,,spawn:ashbrook_vale/midge,data/maps/ashbrook_vale.json:575
 gold,금화,ashbrook_vale,시체 — 고블린 졸개 `road_gob_a`,4,True,,spawn:ashbrook_vale/road_gob_a,data/maps/ashbrook_vale.json:732
 gold,금화,ashbrook_vale,시체 — 고블린 졸개 `road_gob_b`,3,True,,spawn:ashbrook_vale/road_gob_b,data/maps/ashbrook_vale.json:733
 gold,금화,ashbrook_vale,시체 — 고블린 졸개 `road_gob_c`,8,True,,spawn:ashbrook_vale/road_gob_c,data/maps/ashbrook_vale.json:734
-gold,금화,ashbrook_vale,시체 — 산적 `toll_bandit_a`,9,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:741
-gold,금화,ashbrook_vale,시체 — 산적 `toll_boss`,12,True,,spawn:ashbrook_vale/toll_boss,data/maps/ashbrook_vale.json:740
-gold,금화,ashbrook_vale,시체 — 산적 `tower_bandit_a`,5,True,,spawn:ashbrook_vale/tower_bandit_a,data/maps/ashbrook_vale.json:746
+gold,금화,ashbrook_vale,시체 — 산적 칼잡이 `toll_bandit_a`,9,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:741
+gold,금화,ashbrook_vale,시체 — 산적 칼잡이 `toll_boss`,12,True,,spawn:ashbrook_vale/toll_boss,data/maps/ashbrook_vale.json:740
+gold,금화,ashbrook_vale,시체 — 산적 칼잡이 `tower_bandit_a`,5,True,,spawn:ashbrook_vale/tower_bandit_a,data/maps/ashbrook_vale.json:746
 gold,금화,ashbrook_vale,시체 — 산적 두목 `tower_captain`,18,True,,spawn:ashbrook_vale/tower_captain,data/maps/ashbrook_vale.json:745
 gold,금화,ashbrook_vale,품·시체 — 길 잃은 아이 `winny`,13,True,꺼짐(`wn_walk`) 그리고 꺼짐(`wn_alone`),spawn:ashbrook_vale/winny,data/maps/ashbrook_vale.json:682
 gold,금화,ashbrook_vale,품·시체 — 위니 `winny_door`,10,True,`wn_walk` 그리고 꺼짐(`wn_latched`) 그리고 꺼짐(`wn_shrine`),spawn:ashbrook_vale/winny_door,data/maps/ashbrook_vale.json:670
 gold,금화,ashbrook_vale,품·시체 — 위니 `winny_in`,5,True,`wn_latched`,spawn:ashbrook_vale/winny_in,data/maps/ashbrook_vale.json:658
 gold,금화,ashbrook_vale,품·시체 — 위니 `winny_shrine`,3,True,`wn_shrine`,spawn:ashbrook_vale/winny_shrine,data/maps/ashbrook_vale.json:646
-gold,금화,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),9,True,,encounter:av_hollow,data/content/encounters.json:18
-gold,금화,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),10,True,,encounter:av_toll,data/content/encounters.json:11
-gold,금화,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),15,True,,encounter:av_toll,data/content/encounters.json:11
-gold,금화,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),12,True,,encounter:av_toll,data/content/encounters.json:11
-gold,금화,ashbrook_vale,증원 시체 — 산적(조우 `av_tower`),14,True,,encounter:av_tower,data/content/encounters.json:25
+gold,금화,ashbrook_vale,증원 시체 — 고블린 검사(조우 `av_hollow`),9,True,,encounter:av_hollow,data/content/encounters.json:18
+gold,금화,ashbrook_vale,증원 시체 — 산적 칼잡이(조우 `av_toll`),10,True,,encounter:av_toll,data/content/encounters.json:11
+gold,금화,ashbrook_vale,증원 시체 — 산적 칼잡이(조우 `av_toll`),15,True,,encounter:av_toll,data/content/encounters.json:11
+gold,금화,ashbrook_vale,증원 시체 — 산적 칼잡이(조우 `av_toll`),12,True,,encounter:av_toll,data/content/encounters.json:11
+gold,금화,ashbrook_vale,증원 시체 — 산적 칼잡이(조우 `av_tower`),14,True,,encounter:av_tower,data/content/encounters.json:25
 gold,금화,calledan,물체·상자 `ca_clay_chest`(잠김 DC 20),250,True,,object:calledan/ca_clay_chest,data/maps/calledan.json:822
 gold,금화,calledan,물체·상자 `ca_forge_chest`(잠김 DC 20),260,True,,object:calledan/ca_forge_chest,data/maps/calledan.json:823
 gold,금화,calledan,물체·상자 `ca_knights_chest`(잠김 DC 20),230,True,,object:calledan/ca_knights_chest,data/maps/calledan.json:824
@@ -754,10 +754,10 @@ potion_of_healing,치유 물약,ashbrook_vale,물체·상자 `undercroft_cache`,
 potion_of_healing,치유 물약,ashbrook_vale,물체·상자 `den_egg_cache`,2,True,,object:ashbrook_vale/den_egg_cache,data/maps/ashbrook_vale.json:1040
 potion_of_healing,치유 물약,ashbrook_vale,물체·상자 `cellar_shelf`,1,True,,object:ashbrook_vale/cellar_shelf,data/maps/ashbrook_vale.json:1059
 potion_of_healing,치유 물약,ashbrook_vale,물체·상자 `hawk_cache`,1,True,,object:ashbrook_vale/hawk_cache,data/maps/ashbrook_vale.json:1060
-potion_of_healing,치유 물약,ashbrook_vale,시체 — 산적 `toll_bandit_a`,1,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:741
-potion_of_healing,치유 물약,ashbrook_vale,시체 — 산적 `toll_boss`,1,True,,spawn:ashbrook_vale/toll_boss,data/maps/ashbrook_vale.json:740
-potion_of_healing,치유 물약,ashbrook_vale,시체 — 산적 `tower_bandit_a`,1,True,,spawn:ashbrook_vale/tower_bandit_a,data/maps/ashbrook_vale.json:746
-potion_of_healing,치유 물약,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
+potion_of_healing,치유 물약,ashbrook_vale,시체 — 산적 칼잡이 `toll_bandit_a`,1,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:741
+potion_of_healing,치유 물약,ashbrook_vale,시체 — 산적 칼잡이 `toll_boss`,1,True,,spawn:ashbrook_vale/toll_boss,data/maps/ashbrook_vale.json:740
+potion_of_healing,치유 물약,ashbrook_vale,시체 — 산적 칼잡이 `tower_bandit_a`,1,True,,spawn:ashbrook_vale/tower_bandit_a,data/maps/ashbrook_vale.json:746
+potion_of_healing,치유 물약,ashbrook_vale,증원 시체 — 산적 칼잡이(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
 potion_of_healing,치유 물약,calledan,물체·상자 `ch_manor_box`(잠김 DC 15),1,True,,object:calledan/ch_manor_box,data/maps/calledan.json:11
 potion_of_healing,치유 물약,calledan,물체·상자 `ch_singer_case`(잠김 DC 10),1,True,,object:calledan/ch_singer_case,data/maps/calledan.json:11
 potion_of_healing,치유 물약,calledan,물체·상자 `ch_star_box`(잠김 DC 15),2,True,,object:calledan/ch_star_box,data/maps/calledan.json:11
@@ -1197,12 +1197,12 @@ split_pea_soup,완두콩 수프,house_of_evening,시체 — 원장 세레이 담
 split_pea_soup,완두콩 수프,lightless_gaol,시체 — 물 밑의 죄수 `water_0`,1,True,`lg_water_dry`,spawn:lightless_gaol/water_0,data/maps/lightless_gaol.json:362
 split_pea_soup,완두콩 수프,noonhold,시체 — 한낮의 파수 수사 `abbot_guard_1`,1,True,꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`),spawn:noonhold/abbot_guard_1,data/maps/noonhold.json:57
 split_pea_soup,완두콩 수프,tithe_cells,시체 — 수금꾼 `collector_a`,1,True,,spawn:tithe_cells/collector_a,data/maps/tithe_cells.json:35
-sunflower_seed_bun,해바라기씨 빵,ashbrook_vale,시체 — 산적 `brek`,1,True,,spawn:ashbrook_vale/brek,data/maps/ashbrook_vale.json:749
+sunflower_seed_bun,해바라기씨 빵,ashbrook_vale,시체 — 산적 칼잡이 `brek`,1,True,,spawn:ashbrook_vale/brek,data/maps/ashbrook_vale.json:749
 sunflower_seed_bun,해바라기씨 빵,calledan,시체 — 재망토 기사 `block_knight_2`,1,True,`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain`,spawn:calledan/block_knight_2,data/maps/calledan.json:195
 sunmelon_half,햇살 멜론 반쪽,noonhold,품·시체 — 원장 에드빈 `edwin_court`,1,True,`nh_mirrors_dark` 그리고 꺼짐(`dead_edwin_sorel`),spawn:noonhold/edwin_court,data/maps/noonhold.json:46
 sunmelon_half,햇살 멜론 반쪽,tithe_cells,시체 — 달려온 수금꾼 `chaser_c`,1,True,`tc_tis_joined`,spawn:tithe_cells/chaser_c,data/maps/tithe_cells.json:62
 sunmelon_half,햇살 멜론 반쪽,vartan_march,품·시체 — 묶인 피난민 `bound_refugee_9`,1,True,꺼짐(`act1_refugees_given`),spawn:vartan_march/bound_refugee_9,data/maps/vartan_march.json:432
-suspicious_meat,수상한 고기,ashbrook_vale,시체 — 고블린 전사 `farm_settler_c`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_c,data/maps/ashbrook_vale.json:739
+suspicious_meat,수상한 고기,ashbrook_vale,시체 — 고블린 검사 `farm_settler_c`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_c,data/maps/ashbrook_vale.json:739
 suspicious_meat,수상한 고기,seventh_gate,품·시체 — 카스 엘스 `kas`,1,True,꺼짐(`seventh_anchor_cut`),spawn:seventh_gate/kas,data/maps/seventh_gate.json:429
 vegetable_soup,채소 수프,amber_fields,품·시체 — 재망토 기사 `ashcloak_camp_3`,1,True,,spawn:amber_fields/ashcloak_camp_3,data/maps/amber_fields.json:980
 vegetable_soup,채소 수프,amber_fields,시체 — 재망토 복수조 `rr_ashcloak_0`,1,True,꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_ashcloak_0,data/maps/amber_fields.json:1313
@@ -1220,10 +1220,10 @@ white_bread,흰 빵,amber_fields,품·시체 — 피난민 `mill_refugee_0`,1,Tr
 white_bread,흰 빵,amber_fields,품·시체 — 미오의 어머니 `mio_mother`,1,True,`bell_3` 그리고 `act1_refugees_saved` 그리고 (`bruna_voice_answered` 또는 `bruna_voice_refused`),spawn:amber_fields/mio_mother,data/maps/amber_fields.json:1451
 white_bread,흰 빵,amber_fields,품·시체 — 치유사 오세 `ose`,1,True,`act1_refugees_saved`,spawn:amber_fields/ose,data/maps/amber_fields.json:850
 white_bread,흰 빵,amber_fields,품·시체 — 이웃 마타 `per_neighbor`,1,True,`met_rowena` 그리고 꺼짐(`per_in_camp`),spawn:amber_fields/per_neighbor,data/maps/amber_fields.json:906
-white_bread,흰 빵,ashbrook_vale,시체 — 고블린 전사 `farm_settler_c`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_c,data/maps/ashbrook_vale.json:739
+white_bread,흰 빵,ashbrook_vale,시체 — 고블린 검사 `farm_settler_c`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_c,data/maps/ashbrook_vale.json:739
 white_bread,흰 빵,ashbrook_vale,시체 — 고블린 두목 `hollow_boss`,1,True,,spawn:ashbrook_vale/hollow_boss,data/maps/ashbrook_vale.json:742
 white_bread,흰 빵,ashbrook_vale,시체 — 고블린 졸개 `road_gob_c`,1,True,,spawn:ashbrook_vale/road_gob_c,data/maps/ashbrook_vale.json:734
-white_bread,흰 빵,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
+white_bread,흰 빵,ashbrook_vale,증원 시체 — 고블린 검사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
 white_bread,흰 빵,calledan,물체·상자 `gate_crate`,4,True,,object:calledan/gate_crate,data/maps/calledan.json:1168
 white_bread,흰 빵,calledan,물체·상자 `inn_stores`,4,True,,object:calledan/inn_stores,data/maps/calledan.json:11
 white_bread,흰 빵,charcoal_wood,시체 — 바느질하는 고블린 니트 `cw_goblin_sew`,1,True,꺼짐(`cw_drove`),spawn:charcoal_wood/cw_goblin_sew,data/maps/charcoal_wood.json:215
@@ -1309,8 +1309,8 @@ dried_beef_sausage,말린 소고기 소시지,amber_fields,품·시체 — 고�
 dried_pork_sausage,말린 돼지고기 소시지,calledan,품·시체 — 심부름꾼 미로 `lg_face_miro`,1,True,`lg_home` 그리고 `lg_free_miro`,spawn:calledan/lg_face_miro,data/maps/calledan.json:510
 dried_rope_sausage,말린 줄 소시지,house_of_evening,품·시체 — 경비 수사 `cloister_brother_1`,1,True,,spawn:house_of_evening/cloister_brother_1,data/maps/house_of_evening.json:79
 dried_rope_sausage,말린 줄 소시지,vartan_march,품·시체 — 저녁의 집 수사 `tithe_monk_0`,1,True,꺼짐(`iren_withdrew`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`),spawn:vartan_march/tithe_monk_0,data/maps/vartan_march.json:282
-dried_sausage_links,말린 소시지 꿰미,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
-dried_sausage_links,말린 소시지 꿰미,ashbrook_vale,증원 시체 — 산적(조우 `av_tower`),1,True,,encounter:av_tower,data/content/encounters.json:25
+dried_sausage_links,말린 소시지 꿰미,ashbrook_vale,증원 시체 — 산적 칼잡이(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
+dried_sausage_links,말린 소시지 꿰미,ashbrook_vale,증원 시체 — 산적 칼잡이(조우 `av_tower`),1,True,,encounter:av_tower,data/content/encounters.json:25
 dried_sausage_links,말린 소시지 꿰미,ember_road,물체·상자 `wreck_spill`,1,True,,object:ember_road/wreck_spill,data/maps/ember_road.json:728
 dried_sausage_links,말린 소시지 꿰미,ember_road,품·시체 — 숯쟁이 메라 `kiln_wife`,1,True,,spawn:ember_road/kiln_wife,data/maps/ember_road.json:613
 dried_sausage_links,말린 소시지 꿰미,vartan_march,살펴보기 「마구간 건초」 성공,1,False,,examine:vartan_march/stable_hay,data/maps/vartan_march.json:562
@@ -1397,13 +1397,13 @@ spicy_pork_sausage,매운 돼지고기 소시지,noonhold,품·시체 — 견습
 spicy_sausage_links,매운 소시지 꿰미,amber_fields,증원 시체 — 사제 시종(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:92
 spicy_sausage_links,매운 소시지 꿰미,calledan,품·시체 — 페렌 `lc_feren`,1,True,,spawn:calledan/lc_feren,data/maps/calledan.json:11
 spicy_sausage_links,매운 소시지 꿰미,house_of_evening,품·시체 — 어린 수련자 `novice_0`,1,True,,spawn:house_of_evening/novice_0,data/maps/house_of_evening.json:163
-spilled_mashed_potatoes,엎지른 으깬 감자,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
+spilled_mashed_potatoes,엎지른 으깬 감자,ashbrook_vale,증원 시체 — 고블린 검사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
 stale_bread,딱딱해진 빵,noonhold,품·시체 — 문지기 수사 가브 `gav`,1,True,꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`),spawn:noonhold/gav,data/maps/noonhold.json:47
 succulent_pear,과즙 많은 배,calledan,시체 — 등을 든 사람 `march_5`,1,True,꺼짐(`fest_march_done`),spawn:calledan/march_5,data/maps/calledan.json:59
-sweet_potato,고구마,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
+sweet_potato,고구마,ashbrook_vale,증원 시체 — 고블린 검사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
 sweet_potato,고구마,calledan,시체 — 황혼 물든 마법사 `calm_mage_1`,1,True,`observatory_calmed`,spawn:calledan/calm_mage_1,data/maps/calledan.json:283
 sweet_potato,고구마,starwreck,품·시체 — 항해사 아인 `ain`,1,True,`sw_loop_broken` 그리고 꺼짐(`sw_ain_ashore`) 그리고 꺼짐(`dead_ain`),spawn:starwreck/ain,data/maps/starwreck.json:83
-tea,차,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
+tea,차,ashbrook_vale,증원 시체 — 산적 칼잡이(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
 tea,차,,상점 「물방앗간 보급」 재고,3,True,,shop:shop_mill,data/content/shops.json:169
 tomato,토마토,amber_fields,품·시체 — 재망토 정찰병 `crater_ally_0`,1,True,(`ashcloak_truce` 또는 `ashcloak_allied`),spawn:amber_fields/crater_ally_0,data/maps/amber_fields.json:1091
 tomato,토마토,camp_cave,시체 — 산적 두목 `camp_keeper`,1,True,,spawn:camp_cave/camp_keeper,data/maps/camp_cave.json:306
@@ -1441,7 +1441,7 @@ sunmelon_piece,햇살 멜론 조각,calledan,품·시체 — 미라 `gd_mira`,1,
 walnut,호두,amber_fields,품·시체 — 저녁의 집 수사 `house_monk_0`,1,True,`act1_refugees_given`,spawn:amber_fields/house_monk_0,data/maps/amber_fields.json:929
 hard_cheese_wedge,단단한 치즈 조각,lent_market,품·시체 — 위니 `winny_market`,1,True,`wn_done`,spawn:lent_market/winny_market,data/maps/lent_market.json:151
 white_mushroom,흰 버섯,ashbrook_vale,시체 — 고블린 두목 `grushak`,1,True,,spawn:ashbrook_vale/grushak,data/maps/ashbrook_vale.json:723
-white_mushroom,흰 버섯,ashbrook_vale,시체 — 고블린 전사 `hollow_lookout`,1,True,,spawn:ashbrook_vale/hollow_lookout,data/maps/ashbrook_vale.json:744
+white_mushroom,흰 버섯,ashbrook_vale,시체 — 고블린 검사 `hollow_lookout`,1,True,,spawn:ashbrook_vale/hollow_lookout,data/maps/ashbrook_vale.json:744
 white_mushroom,흰 버섯,ashbrook_vale,시체 — 고블린 졸개 `road_gob_a`,1,True,,spawn:ashbrook_vale/road_gob_a,data/maps/ashbrook_vale.json:732
 white_mushroom,흰 버섯,calledan,시체 — 마로크 엘스 `marok_square`,1,True,`ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`),spawn:calledan/marok_square,data/maps/calledan.json:67
 white_mushroom,흰 버섯,camp_city,시체 — 산적 두목 `camp_keeper`,1,True,,spawn:camp_city/camp_keeper,data/maps/camp_city.json:281
@@ -1455,7 +1455,7 @@ odd_leftovers,이상한 남은 음식,amber_fields,품·시체 — 재망토 정
 odd_leftovers,이상한 남은 음식,camp_march,시체 — 산적 두목 `camp_keeper`,1,True,,spawn:camp_march/camp_keeper,data/maps/camp_march.json:334
 odd_leftovers,이상한 남은 음식,greyear_warren,시체 — 잠든 채 걷는 핍 `pib`,1,True,꺼짐(`gw_kids_moved`) 그리고 꺼짐(`dead_pib`),spawn:greyear_warren/pib,data/maps/greyear_warren.json:55
 odd_leftovers,이상한 남은 음식,lent_market,시체 — 모래시계 조합 경비 `bout_second_1`,1,True,`lm_bout3` 그리고 꺼짐(`lm_bout3_won`),spawn:lent_market/bout_second_1,data/maps/lent_market.json:537
-raspberry,라즈베리,ashbrook_vale,시체 — 산적 `hamon`,1,True,,spawn:ashbrook_vale/hamon,data/maps/ashbrook_vale.json:735
+raspberry,라즈베리,ashbrook_vale,시체 — 산적 칼잡이 `hamon`,1,True,,spawn:ashbrook_vale/hamon,data/maps/ashbrook_vale.json:735
 raspberry,라즈베리,tithe_cells,시체 — 짐꾼 `carter`,1,True,,spawn:tithe_cells/carter,data/maps/tithe_cells.json:72
 amber_ale,호박빛 에일,ember_road,물체·상자 `er_fury_crate`,3,True,,object:ember_road/er_fury_crate,data/maps/ember_road.json:661
 barrel_aged_brandy,통숙성 브랜디,camp_ash,시체 — 산적 두목 `camp_keeper`,1,True,,spawn:camp_ash/camp_keeper,data/maps/camp_ash.json:314
@@ -1482,7 +1482,7 @@ stag_tonic,수사슴 토닉,lent_market,품·시체 — 조합 가게 점원 `st
 sweet_court_wine,궁정 스위트 와인,amber_fields,품·시체 — 고요골 사람 `stillvale_2`,1,True,,spawn:amber_fields/stillvale_2,data/maps/amber_fields.json:1153
 sweet_court_wine,궁정 스위트 와인,noonhold,품·시체 — 옛 원장 에드빈 `edwin`,1,True,꺼짐(`nh_edwin_free`) 그리고 꺼짐(`dead_edwin_sorel`),spawn:noonhold/edwin,data/maps/noonhold.json:44
 desert_sup,사막 술,calledan,품·시체 — 쉼터에서 깨어난 이 `procession_0`,1,True,`house_kept_freed`,spawn:calledan/procession_0,data/maps/calledan.json:398
-pink_fortune_wine,분홍 행운 와인,ashbrook_vale,시체 — 산적 `toll_boss`,1,True,,spawn:ashbrook_vale/toll_boss,data/maps/ashbrook_vale.json:740
+pink_fortune_wine,분홍 행운 와인,ashbrook_vale,시체 — 산적 칼잡이 `toll_boss`,1,True,,spawn:ashbrook_vale/toll_boss,data/maps/ashbrook_vale.json:740
 wine,와인,lent_market,물체·상자 `lm_gladiator_chest`(잠김 DC 15),2,True,,object:lent_market/lm_gladiator_chest,data/maps/lent_market.json:733
 elven_red,엘프 레드 와인,lent_market,품·시체 — 조합장 살로메 바인 `salome`,1,True,꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) 그리고 꺼짐(`lm_uprising`),spawn:lent_market/salome,data/maps/lent_market.json:238
 gnomish_blush,노움 로제,amber_fields,품·시체 — 재망토 복수조 `hunt_avenger_1`,1,True,`ashcloak_slain`,spawn:amber_fields/hunt_avenger_1,data/maps/amber_fields.json:1034
@@ -1851,7 +1851,7 @@ gamblers_ring,노름꾼의 반지,lent_market,이름 있는 전리품 — 조합
 ring_of_the_wavering_form,일렁이는 몸의 반지,amber_fields,이름 있는 전리품 — 와이번 `field_wyvern`,1,True,,spawn:amber_fields/field_wyvern,data/maps/amber_fields.json:1255
 vowkeeper_ring,맹세지기 반지,gnomon,이름 있는 전리품 — 저녁의 수사 `chapel_brother_0`,1,True,`bruna_voice_embraced`,spawn:gnomon/chapel_brother_0,data/maps/gnomon.json:650
 vowkeeper_ring,맹세지기 반지,vartan_swallowed,정해진 상자 `vs_cradle_box`,1,True,,object:vartan_swallowed/vs_cradle_box,data/content/loot_tables.json:1693
-wayfarers_ring,나그네의 반지,ashbrook_vale,이름 있는 전리품 — 산적 `toll_boss`,1,True,,spawn:ashbrook_vale/toll_boss,data/maps/ashbrook_vale.json:740
+wayfarers_ring,나그네의 반지,ashbrook_vale,이름 있는 전리품 — 산적 칼잡이 `toll_boss`,1,True,,spawn:ashbrook_vale/toll_boss,data/maps/ashbrook_vale.json:740
 hagglers_ring,흥정꾼의 반지,vartan_march,이름 있는 전리품 — 오드릭 바르탄 `odric`,1,True,꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`),spawn:vartan_march/odric,data/maps/vartan_march.json:254
 scholars_band,학자의 띠,calledan,물체·상자 `archive_strongbox`(잠김 DC 20),1,True,,object:calledan/archive_strongbox,data/maps/calledan.json:11
 ring_of_false_luster,거짓 광택의 반지,amber_fields,이름 있는 전리품 — 수금 수사 페넬 `fenel`,1,True,`act1_odric_blackmailed`,spawn:amber_fields/fenel,data/maps/amber_fields.json:1193
@@ -1953,8 +1953,8 @@ beast_fang,짐승 송곳니,ashbrook_vale,시체 — 코볼트 전사 `av_kobold
 beast_fang,짐승 송곳니,ashbrook_vale,시체 — 늑대 `farm_wolf_c`,1,True,,spawn:ashbrook_vale/farm_wolf_c,data/maps/ashbrook_vale.json:736
 beast_fang,짐승 송곳니,ashbrook_vale,시체 — 고블린 두목 `hollow_boss`,1,True,,spawn:ashbrook_vale/hollow_boss,data/maps/ashbrook_vale.json:742
 beast_fang,짐승 송곳니,ashbrook_vale,증원 시체 — 늑대(조우 `av_farm`),1,True,,encounter:av_farm,data/content/encounters.json:5
-beast_fang,짐승 송곳니,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
-beast_fang,짐승 송곳니,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
+beast_fang,짐승 송곳니,ashbrook_vale,증원 시체 — 고블린 검사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
+beast_fang,짐승 송곳니,ashbrook_vale,증원 시체 — 고블린 검사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
 beast_fang,짐승 송곳니,charcoal_wood,물체·상자 `cw_gnolls_crate`,2,True,,object:charcoal_wood/cw_gnolls_crate,data/maps/charcoal_wood.json:302
 beast_fang,짐승 송곳니,charcoal_wood,시체 — 놀 전사 `cw_gnolls_0`,1,True,,spawn:charcoal_wood/cw_gnolls_0,data/maps/charcoal_wood.json:23
 beast_fang,짐승 송곳니,charcoal_wood,시체 — 놀 전사 `cw_gnolls_1`,1,True,,spawn:charcoal_wood/cw_gnolls_1,data/maps/charcoal_wood.json:22
@@ -2054,14 +2054,14 @@ goblin_trinket,고블린 노리개,amber_fields,시체 — 미오 `mio`,1,True,`
 goblin_trinket,고블린 노리개,ashbrook_vale,시체 — 코볼트 전사 `av_kobolds_0`,1,True,,spawn:ashbrook_vale/av_kobolds_0,data/maps/ashbrook_vale.json:562
 goblin_trinket,고블린 노리개,ashbrook_vale,시체 — 코볼트 전사 `av_kobolds_2`,1,True,,spawn:ashbrook_vale/av_kobolds_2,data/maps/ashbrook_vale.json:560
 goblin_trinket,고블린 노리개,ashbrook_vale,시체 — 코볼트 전사 `av_kobolds_3`,1,True,,spawn:ashbrook_vale/av_kobolds_3,data/maps/ashbrook_vale.json:559
-goblin_trinket,고블린 노리개,ashbrook_vale,시체 — 고블린 전사 `farm_settler_b`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_b,data/maps/ashbrook_vale.json:738
-goblin_trinket,고블린 노리개,ashbrook_vale,시체 — 고블린 전사 `farm_settler_c`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_c,data/maps/ashbrook_vale.json:739
+goblin_trinket,고블린 노리개,ashbrook_vale,시체 — 고블린 검사 `farm_settler_b`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_b,data/maps/ashbrook_vale.json:738
+goblin_trinket,고블린 노리개,ashbrook_vale,시체 — 고블린 검사 `farm_settler_c`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_c,data/maps/ashbrook_vale.json:739
 goblin_trinket,고블린 노리개,ashbrook_vale,시체 — 고블린 두목 `grushak`,1,True,,spawn:ashbrook_vale/grushak,data/maps/ashbrook_vale.json:723
 goblin_trinket,고블린 노리개,ashbrook_vale,시체 — 고블린 두목 `hollow_boss`,1,True,,spawn:ashbrook_vale/hollow_boss,data/maps/ashbrook_vale.json:742
 goblin_trinket,고블린 노리개,ashbrook_vale,시체 — 고블린 졸개 `road_gob_a`,1,True,,spawn:ashbrook_vale/road_gob_a,data/maps/ashbrook_vale.json:732
 goblin_trinket,고블린 노리개,ashbrook_vale,시체 — 고블린 졸개 `road_gob_b`,1,True,,spawn:ashbrook_vale/road_gob_b,data/maps/ashbrook_vale.json:733
-goblin_trinket,고블린 노리개,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
-goblin_trinket,고블린 노리개,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
+goblin_trinket,고블린 노리개,ashbrook_vale,증원 시체 — 고블린 검사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
+goblin_trinket,고블린 노리개,ashbrook_vale,증원 시체 — 고블린 검사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
 goblin_trinket,고블린 노리개,charcoal_wood,시체 — 바느질하는 고블린 니트 `cw_goblin_sew`,1,True,꺼짐(`cw_drove`),spawn:charcoal_wood/cw_goblin_sew,data/maps/charcoal_wood.json:215
 goblin_trinket,고블린 노리개,frozen_ford,시체 — 고블린 아이 모그 `mog_rock`,1,True,꺼짐(`ff_mog_home`),spawn:frozen_ford/mog_rock,data/maps/frozen_ford.json:120
 goblin_trinket,고블린 노리개,frozen_ford,시체 — 모그 `mog_tent`,1,True,`ff_mog_home`,spawn:frozen_ford/mog_tent,data/maps/frozen_ford.json:143
@@ -2110,9 +2110,9 @@ knight_signet,기사의 인장 반지,amber_fields,증원 시체 — 재망토 �
 knight_signet,기사의 인장 반지,calledan,시체 — 재망토 기사 `block_knight_2`,1,True,`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain`,spawn:calledan/block_knight_2,data/maps/calledan.json:195
 knight_signet,기사의 인장 반지,charcoal_wood,시체 — 진영을 지키는 병사 `cw_guard_b`,1,True,꺼짐(`cw_drove`) 그리고 꺼짐(`cw_ogre_rampage`),spawn:charcoal_wood/cw_guard_b,data/maps/charcoal_wood.json:157
 knight_signet,기사의 인장 반지,charcoal_wood,증원 시체 — 홉고블린 전사(조우 `cw_camp`),1,True,,encounter:cw_camp,data/content/regions/charcoal_wood_encounters.json:5
-torn_bounty,찢어진 현상 전단,ashbrook_vale,시체 — 산적 `brek`,1,True,,spawn:ashbrook_vale/brek,data/maps/ashbrook_vale.json:749
-torn_bounty,찢어진 현상 전단,ashbrook_vale,시체 — 산적 `toll_bandit_a`,1,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:741
-torn_bounty,찢어진 현상 전단,ashbrook_vale,증원 시체 — 산적(조우 `av_tower`),1,True,,encounter:av_tower,data/content/encounters.json:25
+torn_bounty,찢어진 현상 전단,ashbrook_vale,시체 — 산적 칼잡이 `brek`,1,True,,spawn:ashbrook_vale/brek,data/maps/ashbrook_vale.json:749
+torn_bounty,찢어진 현상 전단,ashbrook_vale,시체 — 산적 칼잡이 `toll_bandit_a`,1,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:741
+torn_bounty,찢어진 현상 전단,ashbrook_vale,증원 시체 — 산적 칼잡이(조우 `av_tower`),1,True,,encounter:av_tower,data/content/encounters.json:25
 torn_bounty,찢어진 현상 전단,camp_ash,시체 — 산적 두목 `camp_keeper`,1,True,,spawn:camp_ash/camp_keeper,data/maps/camp_ash.json:314
 torn_bounty,찢어진 현상 전단,camp_march,시체 — 산적 두목 `camp_keeper`,1,True,,spawn:camp_march/camp_keeper,data/maps/camp_march.json:334
 torn_bounty,찢어진 현상 전단,camp_marsh,시체 — 산적 두목 `camp_keeper`,1,True,,spawn:camp_marsh/camp_keeper,data/maps/camp_marsh.json:309
@@ -2120,9 +2120,9 @@ torn_bounty,찢어진 현상 전단,tithe_cells,시체 — 짐꾼 `carter`,1,Tru
 torn_bounty,찢어진 현상 전단,tithe_cells,시체 — 달려온 수금꾼 `chaser_a`,1,True,,spawn:tithe_cells/chaser_a,data/maps/tithe_cells.json:44
 torn_bounty,찢어진 현상 전단,tithe_cells,시체 — 달려온 수금꾼 `chaser_c`,1,True,`tc_tis_joined`,spawn:tithe_cells/chaser_c,data/maps/tithe_cells.json:62
 torn_bounty,찢어진 현상 전단,tithe_cells,시체 — 젠트 `jent`,1,True,,spawn:tithe_cells/jent,data/maps/tithe_cells.json:133
-pawned_ring,저당 잡힌 반지,ashbrook_vale,시체 — 산적 `toll_bandit_a`,1,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:741
-pawned_ring,저당 잡힌 반지,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
-pawned_ring,저당 잡힌 반지,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
+pawned_ring,저당 잡힌 반지,ashbrook_vale,시체 — 산적 칼잡이 `toll_bandit_a`,1,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:741
+pawned_ring,저당 잡힌 반지,ashbrook_vale,증원 시체 — 산적 칼잡이(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
+pawned_ring,저당 잡힌 반지,ashbrook_vale,증원 시체 — 산적 칼잡이(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
 pawned_ring,저당 잡힌 반지,calledan,시체 — 빈집 도는 셉 `ch_looter`,1,True,꺼짐(`square_blocked`),spawn:calledan/ch_looter,data/maps/calledan.json:11
 pawned_ring,저당 잡힌 반지,calledan,시체 — 장터에서 온 빚꾼 `lm_debtor_gate`,1,True,`lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 (`act3_with_ashcloak` 또는 `act3_with_house` 또는 `act3_alone` 또는 `square_passed`),spawn:calledan/lm_debtor_gate,data/maps/calledan.json:471
 pawned_ring,저당 잡힌 반지,calledan,시체 — 장터에서 온 빚꾼 `lm_debtor_square`,1,True,`lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`),spawn:calledan/lm_debtor_square,data/maps/calledan.json:447
@@ -2439,7 +2439,7 @@ amber_petal,굳은 꽃잎,amber_fields,시체 — 늘어진 그림자 `lamp_shad
 amber_petal,굳은 꽃잎,amber_fields,증원 시체 — 호박 망령(조우 `af_crater`),1,True,,encounter:af_crater,data/content/encounters.json:72
 amber_petal,굳은 꽃잎,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:92
 amber_petal,굳은 꽃잎,amber_fields,증원 시체 — 사제 시종(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:92
-amber_petal,굳은 꽃잎,ashbrook_vale,증원 시체 — 산적(조우 `av_tower`),1,True,,encounter:av_tower,data/content/encounters.json:25
+amber_petal,굳은 꽃잎,ashbrook_vale,증원 시체 — 산적 칼잡이(조우 `av_tower`),1,True,,encounter:av_tower,data/content/encounters.json:25
 amber_petal,굳은 꽃잎,calledan,시체 — 늘어진 그림자 `gate_shade_2`,1,True,꺼짐(`gate_open`),spawn:calledan/gate_shade_2,data/maps/calledan.json:318
 amber_petal,굳은 꽃잎,calledan,시체 — 등을 든 사람 `march_3`,1,True,꺼짐(`fest_march_done`),spawn:calledan/march_3,data/maps/calledan.json:57
 amber_petal,굳은 꽃잎,calledan,시체 — 황혼 물든 마법사 `obs_mage_1`,2,True,꺼짐(`observatory_calmed`),spawn:calledan/obs_mage_1,data/maps/calledan.json:267
@@ -2577,7 +2577,7 @@ clear_spring,태엽 부스러기,vartan_march,시체 — 광신도 `vm_cult_3`,1
 clear_spring,태엽 부스러기,vartan_swallowed,시체 — 황혼 사냥개 `vs_hound_2`,1,True,,spawn:vartan_swallowed/vs_hound_2,data/maps/vartan_swallowed.json:36
 spore_cap,홀씨 갓,amber_fields,시체 — 늘어진 그림자 `lamp_shade_0`,1,True,,spawn:amber_fields/lamp_shade_0,data/maps/amber_fields.json:1256
 spore_cap,홀씨 갓,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:92
-spore_cap,홀씨 갓,ashbrook_vale,시체 — 산적 `tower_bandit_a`,1,True,,spawn:ashbrook_vale/tower_bandit_a,data/maps/ashbrook_vale.json:746
+spore_cap,홀씨 갓,ashbrook_vale,시체 — 산적 칼잡이 `tower_bandit_a`,1,True,,spawn:ashbrook_vale/tower_bandit_a,data/maps/ashbrook_vale.json:746
 spore_cap,홀씨 갓,calledan,시체 — 저녁의 집 수사 `block_priest_0`,1,True,`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed`,spawn:calledan/block_priest_0,data/maps/calledan.json:222
 spore_cap,홀씨 갓,calledan,시체 — 황혼 물든 마법사 `obs_mage_1`,1,True,꺼짐(`observatory_calmed`),spawn:calledan/obs_mage_1,data/maps/calledan.json:267
 spore_cap,홀씨 갓,calledan,시체 — 깊은 그림자 `west_shade_0`,1,True,,spawn:calledan/west_shade_0,data/maps/calledan.json:11
@@ -2607,9 +2607,9 @@ spore_cap,홀씨 갓,olune_sanctum,시체 — 깨어난 나무 `os_grove_1`,1,Tr
 spore_cap,홀씨 갓,olune_sanctum,시체 — 깨어난 나무 `os_grove_2`,1,True,,spawn:olune_sanctum/os_grove_2,data/maps/olune_sanctum.json:54
 spore_cap,홀씨 갓,olune_sanctum,시체 — 광전사 `os_oni_2`,1,True,,spawn:olune_sanctum/os_oni_2,data/maps/olune_sanctum.json:51
 spore_cap,홀씨 갓,olune_sanctum,증원 시체 — 호박 망령(조우 `os_bell_tower`),1,True,,encounter:os_bell_tower,data/content/encounters.json:142
-bone_whistle,뼈 호루라기,ashbrook_vale,시체 — 산적 `brek`,1,True,,spawn:ashbrook_vale/brek,data/maps/ashbrook_vale.json:749
-bone_whistle,뼈 호루라기,ashbrook_vale,시체 — 고블린 전사 `farm_settler_c`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_c,data/maps/ashbrook_vale.json:739
-bone_whistle,뼈 호루라기,ashbrook_vale,시체 — 고블린 전사 `hollow_lookout`,1,True,,spawn:ashbrook_vale/hollow_lookout,data/maps/ashbrook_vale.json:744
+bone_whistle,뼈 호루라기,ashbrook_vale,시체 — 산적 칼잡이 `brek`,1,True,,spawn:ashbrook_vale/brek,data/maps/ashbrook_vale.json:749
+bone_whistle,뼈 호루라기,ashbrook_vale,시체 — 고블린 검사 `farm_settler_c`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_c,data/maps/ashbrook_vale.json:739
+bone_whistle,뼈 호루라기,ashbrook_vale,시체 — 고블린 검사 `hollow_lookout`,1,True,,spawn:ashbrook_vale/hollow_lookout,data/maps/ashbrook_vale.json:744
 bone_whistle,뼈 호루라기,ashbrook_vale,시체 — 일어선 피난민 `shrine_dead_a`,1,True,`bruna_fight_together` 그리고 꺼짐(`bruna_recruited`),spawn:ashbrook_vale/shrine_dead_a,data/maps/ashbrook_vale.json:773
 bone_whistle,뼈 호루라기,ashbrook_vale,시체 — 산적 두목 `tower_captain`,1,True,,spawn:ashbrook_vale/tower_captain,data/maps/ashbrook_vale.json:745
 bone_whistle,뼈 호루라기,charcoal_wood,시체 — 통나무 끄는 오우거 `cw_ogre`,1,True,꺼짐(`cw_ogre_gone`) 그리고 꺼짐(`cw_ogre_ally`),spawn:charcoal_wood/cw_ogre,data/maps/charcoal_wood.json:190
@@ -2752,8 +2752,8 @@ rusty_nails,녹슨 못 한 줌,vartan_march,품·시체 — 영지 경비 `manor
 twine,노끈 타래,amber_fields,품·시체 — 재망토 기사 `ashcloak_camp_2`,1,True,,spawn:amber_fields/ashcloak_camp_2,data/maps/amber_fields.json:970
 twine,노끈 타래,amber_fields,시체 — 호박 망령 `field_wraith_b_0`,1,True,,spawn:amber_fields/field_wraith_b_0,data/maps/amber_fields.json:1251
 twine,노끈 타래,ashbrook_vale,품·시체 — 숨어 있는 여자 `mariel_cellar`,1,True,`wn_met` 그리고 꺼짐(`wn_mother`) 그리고 꺼짐(`wn_done`) 그리고 꺼짐(`wn_alone`),spawn:ashbrook_vale/mariel_cellar,data/maps/ashbrook_vale.json:634
-twine,노끈 타래,ashbrook_vale,시체 — 산적 `toll_bandit_a`,1,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:741
-twine,노끈 타래,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
+twine,노끈 타래,ashbrook_vale,시체 — 산적 칼잡이 `toll_bandit_a`,1,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:741
+twine,노끈 타래,ashbrook_vale,증원 시체 — 고블린 검사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
 twine,노끈 타래,calledan,품·시체 — 할다 `inn_halda`,1,True,`act1_refugees_saved`,spawn:calledan/inn_halda,data/maps/calledan.json:11
 twine,노끈 타래,calledan,품·시체 — 이름 없는 문지기 `lc_gatekeeper`,1,True,,spawn:calledan/lc_gatekeeper,data/maps/calledan.json:11
 twine,노끈 타래,calledan,시체 — 등을 든 사람 `march_4`,1,True,꺼짐(`fest_march_done`),spawn:calledan/march_4,data/maps/calledan.json:58
@@ -2807,7 +2807,7 @@ ink_pot,마른 잉크병,amber_fields,품·시체 — 고요골 사람 `stillval
 ink_pot,마른 잉크병,amber_fields,품·시체 — 고요골 사람 `stillvale_5`,1,True,,spawn:amber_fields/stillvale_5,data/maps/amber_fields.json:1183
 ink_pot,마른 잉크병,amber_fields,품·시체 — 치유사 유니 `yuni_mill`,1,True,`nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`),spawn:amber_fields/yuni_mill,data/maps/amber_fields.json:1438
 ink_pot,마른 잉크병,ashbrook_vale,시체 — 코볼트 전사 `av_kobolds_1`,1,True,,spawn:ashbrook_vale/av_kobolds_1,data/maps/ashbrook_vale.json:561
-ink_pot,마른 잉크병,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
+ink_pot,마른 잉크병,ashbrook_vale,증원 시체 — 산적 칼잡이(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
 ink_pot,마른 잉크병,calledan,시체 — 황혼 물든 마법사 `block_mage_1`,1,True,`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 꺼짐(`house_kept_freed`),spawn:calledan/block_mage_1,data/maps/calledan.json:249
 ink_pot,마른 잉크병,calledan,시체 — 원장 세레이 담 `block_serei`,1,True,`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` 그리고 꺼짐(`dead_serei`),spawn:calledan/block_serei,data/maps/calledan.json:213
 ink_pot,마른 잉크병,calledan,품·시체 — 판사 로엔 하스트 `lg_face_roen`,1,True,`lg_home` 그리고 `lg_judge_free`,spawn:calledan/lg_face_roen,data/maps/calledan.json:562
@@ -2827,8 +2827,8 @@ ink_pot,마른 잉크병,vartan_march,품·시체 — 묶인 피난민 `bound_re
 ink_pot,마른 잉크병,vartan_march,시체 — 광신도 `vm_cult_0`,1,True,,spawn:vartan_march/vm_cult_0,data/maps/vartan_march.json:35
 iron_scrap,쇳조각,ashbrook_vale,시체 — 척후 `av_poachers_0`,1,True,,spawn:ashbrook_vale/av_poachers_0,data/maps/ashbrook_vale.json:555
 iron_scrap,쇳조각,ashbrook_vale,품·시체 — 마리엘 `mariel_home`,1,True,`wn_mother` 그리고 `wn_done`,spawn:ashbrook_vale/mariel_home,data/maps/ashbrook_vale.json:622
-iron_scrap,쇳조각,ashbrook_vale,시체 — 산적 `tower_bandit_a`,1,True,,spawn:ashbrook_vale/tower_bandit_a,data/maps/ashbrook_vale.json:746
-iron_scrap,쇳조각,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
+iron_scrap,쇳조각,ashbrook_vale,시체 — 산적 칼잡이 `tower_bandit_a`,1,True,,spawn:ashbrook_vale/tower_bandit_a,data/maps/ashbrook_vale.json:746
+iron_scrap,쇳조각,ashbrook_vale,증원 시체 — 산적 칼잡이(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
 iron_scrap,쇳조각,calledan,시체 — 재망토 기사 `block_knight_3`,1,True,`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain`,spawn:calledan/block_knight_3,data/maps/calledan.json:204
 iron_scrap,쇳조각,calledan,시체 — 황혼 물든 마법사 `block_mage_0`,1,True,`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 꺼짐(`house_kept_freed`),spawn:calledan/block_mage_0,data/maps/calledan.json:240
 iron_scrap,쇳조각,calledan,품·시체 — 페렌 `lc_feren`,1,True,,spawn:calledan/lc_feren,data/maps/calledan.json:11
@@ -2853,7 +2853,7 @@ iron_scrap,쇳조각,tithe_cells,시체 — 달려온 수금꾼 `chaser_b`,1,Tru
 leather_belt,낡은 허리띠,amber_fields,품·시체 — 과부 이다 `ida`,1,True,`act1_refugees_saved`,spawn:amber_fields/ida,data/maps/amber_fields.json:862
 leather_belt,낡은 허리띠,amber_fields,시체 — 등불 끄던 이 `lamp_shade_2`,1,True,,spawn:amber_fields/lamp_shade_2,data/maps/amber_fields.json:1258
 leather_belt,낡은 허리띠,amber_fields,시체 — 저녁의 집 수사 `rr_house_3`,1,True,`house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`),spawn:amber_fields/rr_house_3,data/maps/amber_fields.json:1293
-leather_belt,낡은 허리띠,ashbrook_vale,시체 — 고블린 전사 `farm_settler_a`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_a,data/maps/ashbrook_vale.json:737
+leather_belt,낡은 허리띠,ashbrook_vale,시체 — 고블린 검사 `farm_settler_a`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_a,data/maps/ashbrook_vale.json:737
 leather_belt,낡은 허리띠,calledan,시체 — 경비병 `ca_knights_3`,1,True,,spawn:calledan/ca_knights_3,data/maps/calledan.json:42
 leather_belt,낡은 허리띠,calledan,시체 — 경비병 `ca_knights_5`,1,True,,spawn:calledan/ca_knights_5,data/maps/calledan.json:40
 leather_belt,낡은 허리띠,calledan,품·시체 — 등지기 베라 `lg_face_vera`,1,True,`lg_home` 그리고 `lg_free_vera` 그리고 꺼짐(`lg_fled`),spawn:calledan/lg_face_vera,data/maps/calledan.json:536
@@ -2902,9 +2902,9 @@ rusty_buckle,녹슨 고리쇠,old_observatory,시체 — 황혼 물든 마법사
 rusty_buckle,녹슨 고리쇠,tithe_cells,시체 — 하다 `hada`,1,True,,spawn:tithe_cells/hada,data/maps/tithe_cells.json:109
 rusty_buckle,녹슨 고리쇠,vartan_march,시체 — 늘어진 그림자 `vm_night_1`,1,True,`vm_night_raid`,spawn:vartan_march/vm_night_1,data/maps/vartan_march.json:102
 dog_eared_book,귀 접힌 책,amber_fields,시체 — 늘어진 그림자 `lamp_shade_1`,1,True,,spawn:amber_fields/lamp_shade_1,data/maps/amber_fields.json:1257
-dog_eared_book,귀 접힌 책,ashbrook_vale,시체 — 산적 `hamon`,1,True,,spawn:ashbrook_vale/hamon,data/maps/ashbrook_vale.json:735
+dog_eared_book,귀 접힌 책,ashbrook_vale,시체 — 산적 칼잡이 `hamon`,1,True,,spawn:ashbrook_vale/hamon,data/maps/ashbrook_vale.json:735
 dog_eared_book,귀 접힌 책,ashbrook_vale,시체 — 고블린 졸개 `road_gob_b`,1,True,,spawn:ashbrook_vale/road_gob_b,data/maps/ashbrook_vale.json:733
-dog_eared_book,귀 접힌 책,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
+dog_eared_book,귀 접힌 책,ashbrook_vale,증원 시체 — 산적 칼잡이(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
 dog_eared_book,귀 접힌 책,calledan,시체 — 다리야 `dariya_square`,1,True,`lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`),spawn:calledan/dariya_square,data/maps/calledan.json:434
 dog_eared_book,귀 접힌 책,calledan,품·시체 — 쉼터에서 깨어난 이 `procession_1`,1,True,`house_kept_freed`,spawn:calledan/procession_1,data/maps/calledan.json:410
 dog_eared_book,귀 접힌 책,calledan,품·시체 — 쉼터에서 깨어난 이 `procession_2`,1,True,`house_kept_freed`,spawn:calledan/procession_2,data/maps/calledan.json:422
@@ -3480,16 +3480,16 @@ light_crossbow,경쇠뇌,amber_fields,품·시체 — 저녁의 집 경비 `debt
 light_crossbow,경쇠뇌,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:92
 light_crossbow,경쇠뇌,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:92
 light_crossbow,경쇠뇌,amber_fields,증원 시체 — 영지 경비(조우 `af_debt`),1,True,,encounter:af_debt,data/content/encounters.json:92
-light_crossbow,경쇠뇌,ashbrook_vale,시체 — 산적 `brek`,1,True,,spawn:ashbrook_vale/brek,data/maps/ashbrook_vale.json:749
-light_crossbow,경쇠뇌,ashbrook_vale,시체 — 산적 `hamon`,1,True,,spawn:ashbrook_vale/hamon,data/maps/ashbrook_vale.json:735
-light_crossbow,경쇠뇌,ashbrook_vale,시체 — 산적 `toll_bandit_a`,1,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:741
-light_crossbow,경쇠뇌,ashbrook_vale,시체 — 산적 `toll_boss`,1,True,,spawn:ashbrook_vale/toll_boss,data/maps/ashbrook_vale.json:740
-light_crossbow,경쇠뇌,ashbrook_vale,시체 — 산적 `tower_bandit_a`,1,True,,spawn:ashbrook_vale/tower_bandit_a,data/maps/ashbrook_vale.json:746
+light_crossbow,경쇠뇌,ashbrook_vale,시체 — 산적 칼잡이 `brek`,1,True,,spawn:ashbrook_vale/brek,data/maps/ashbrook_vale.json:749
+light_crossbow,경쇠뇌,ashbrook_vale,시체 — 산적 칼잡이 `hamon`,1,True,,spawn:ashbrook_vale/hamon,data/maps/ashbrook_vale.json:735
+light_crossbow,경쇠뇌,ashbrook_vale,시체 — 산적 칼잡이 `toll_bandit_a`,1,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:741
+light_crossbow,경쇠뇌,ashbrook_vale,시체 — 산적 칼잡이 `toll_boss`,1,True,,spawn:ashbrook_vale/toll_boss,data/maps/ashbrook_vale.json:740
+light_crossbow,경쇠뇌,ashbrook_vale,시체 — 산적 칼잡이 `tower_bandit_a`,1,True,,spawn:ashbrook_vale/tower_bandit_a,data/maps/ashbrook_vale.json:746
 light_crossbow,경쇠뇌,ashbrook_vale,시체 — 산적 두목 `tower_captain`,1,True,,spawn:ashbrook_vale/tower_captain,data/maps/ashbrook_vale.json:745
-light_crossbow,경쇠뇌,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
-light_crossbow,경쇠뇌,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
-light_crossbow,경쇠뇌,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
-light_crossbow,경쇠뇌,ashbrook_vale,증원 시체 — 산적(조우 `av_tower`),1,True,,encounter:av_tower,data/content/encounters.json:25
+light_crossbow,경쇠뇌,ashbrook_vale,증원 시체 — 산적 칼잡이(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
+light_crossbow,경쇠뇌,ashbrook_vale,증원 시체 — 산적 칼잡이(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
+light_crossbow,경쇠뇌,ashbrook_vale,증원 시체 — 산적 칼잡이(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
+light_crossbow,경쇠뇌,ashbrook_vale,증원 시체 — 산적 칼잡이(조우 `av_tower`),1,True,,encounter:av_tower,data/content/encounters.json:25
 light_crossbow,경쇠뇌,calledan,시체 — 빈집 도는 셉 `ch_looter`,1,True,꺼짐(`square_blocked`),spawn:calledan/ch_looter,data/maps/calledan.json:11
 light_crossbow,경쇠뇌,calledan,품·시체 — 이름 없는 문지기 `lc_gatekeeper`,1,True,,spawn:calledan/lc_gatekeeper,data/maps/calledan.json:11
 light_crossbow,경쇠뇌,calledan,시체 — 오드릭 바르탄 `odric`,1,True,꺼짐(`dead_odric`),spawn:calledan/odric,data/maps/calledan.json:321
@@ -3545,17 +3545,17 @@ light_crossbow,경쇠뇌,vartan_march,증원 시체 — 영지 경비(조우 `vm
 light_crossbow,경쇠뇌,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:55
 light_crossbow,경쇠뇌,vartan_march,증원 시체 — 영지 경비(조우 `vm_manor`),1,True,,encounter:vm_manor,data/content/encounters.json:55
 light_crossbow,경쇠뇌,,상점 「캠프 보급관」 재고,1,True,,shop:camp_quartermaster,data/content/shops.json:5
-shortbow,단궁,ashbrook_vale,시체 — 고블린 전사 `farm_settler_a`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_a,data/maps/ashbrook_vale.json:737
-shortbow,단궁,ashbrook_vale,시체 — 고블린 전사 `farm_settler_b`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_b,data/maps/ashbrook_vale.json:738
-shortbow,단궁,ashbrook_vale,시체 — 고블린 전사 `farm_settler_c`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_c,data/maps/ashbrook_vale.json:739
+shortbow,단궁,ashbrook_vale,시체 — 고블린 검사 `farm_settler_a`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_a,data/maps/ashbrook_vale.json:737
+shortbow,단궁,ashbrook_vale,시체 — 고블린 검사 `farm_settler_b`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_b,data/maps/ashbrook_vale.json:738
+shortbow,단궁,ashbrook_vale,시체 — 고블린 검사 `farm_settler_c`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_c,data/maps/ashbrook_vale.json:739
 shortbow,단궁,ashbrook_vale,시체 — 고블린 두목 `grushak`,1,True,,spawn:ashbrook_vale/grushak,data/maps/ashbrook_vale.json:723
 shortbow,단궁,ashbrook_vale,시체 — 고블린 두목 `hollow_boss`,1,True,,spawn:ashbrook_vale/hollow_boss,data/maps/ashbrook_vale.json:742
-shortbow,단궁,ashbrook_vale,시체 — 고블린 전사 `hollow_goblin_a`,1,True,,spawn:ashbrook_vale/hollow_goblin_a,data/maps/ashbrook_vale.json:743
-shortbow,단궁,ashbrook_vale,시체 — 고블린 전사 `hollow_lookout`,1,True,,spawn:ashbrook_vale/hollow_lookout,data/maps/ashbrook_vale.json:744
+shortbow,단궁,ashbrook_vale,시체 — 고블린 검사 `hollow_goblin_a`,1,True,,spawn:ashbrook_vale/hollow_goblin_a,data/maps/ashbrook_vale.json:743
+shortbow,단궁,ashbrook_vale,시체 — 고블린 검사 `hollow_lookout`,1,True,,spawn:ashbrook_vale/hollow_lookout,data/maps/ashbrook_vale.json:744
 shortbow,단궁,ashbrook_vale,시체 — 일어선 피난민 `shrine_dead_b`,1,True,`bruna_fight_together` 그리고 꺼짐(`bruna_recruited`),spawn:ashbrook_vale/shrine_dead_b,data/maps/ashbrook_vale.json:782
 shortbow,단궁,ashbrook_vale,시체 — 일어선 피난민 `shrine_dead_e`,1,True,`bruna_fight_together` 그리고 꺼짐(`bruna_recruited`),spawn:ashbrook_vale/shrine_dead_e,data/maps/ashbrook_vale.json:809
-shortbow,단궁,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
-shortbow,단궁,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
+shortbow,단궁,ashbrook_vale,증원 시체 — 고블린 검사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
+shortbow,단궁,ashbrook_vale,증원 시체 — 고블린 검사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
 shortbow,단궁,ember_road,물체·상자 `er_harpies_crate`,1,True,,object:ember_road/er_harpies_crate,data/maps/ember_road.json:663
 shortbow,단궁,greyear_warren,시체 — 회색귀 두목 그루샥 `grushak`,1,True,`goblins_resettled` 그리고 꺼짐(`gw_grushak_guides`) 그리고 꺼짐(`dead_grushak`),spawn:greyear_warren/grushak,data/maps/greyear_warren.json:29
 shortbow,단궁,greyear_warren,시체 — 회색귀 두목 그루샥 `grushak_well`,1,True,`goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`),spawn:greyear_warren/grushak_well,data/maps/greyear_warren.json:42
@@ -3663,25 +3663,25 @@ morningstar,모닝스타,amber_fields,물체·상자 `af_basilisks_crate`,1,True
 morningstar,모닝스타,charcoal_wood,물체·상자 `cw_gnolls_crate`,1,True,,object:charcoal_wood/cw_gnolls_crate,data/maps/charcoal_wood.json:302
 morningstar,모닝스타,lent_market,시체 — 버그베어 추적자 `lm_gladiator_1`,1,True,,spawn:lent_market/lm_gladiator_1,data/maps/lent_market.json:27
 pike,장창,frozen_ford,물체·상자 `ff_water_crate`,1,True,,object:frozen_ford/ff_water_crate,data/maps/frozen_ford.json:409
-scimitar,시미터,ashbrook_vale,시체 — 산적 `brek`,1,True,,spawn:ashbrook_vale/brek,data/maps/ashbrook_vale.json:749
-scimitar,시미터,ashbrook_vale,시체 — 고블린 전사 `farm_settler_a`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_a,data/maps/ashbrook_vale.json:737
-scimitar,시미터,ashbrook_vale,시체 — 고블린 전사 `farm_settler_b`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_b,data/maps/ashbrook_vale.json:738
-scimitar,시미터,ashbrook_vale,시체 — 고블린 전사 `farm_settler_c`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_c,data/maps/ashbrook_vale.json:739
+scimitar,시미터,ashbrook_vale,시체 — 산적 칼잡이 `brek`,1,True,,spawn:ashbrook_vale/brek,data/maps/ashbrook_vale.json:749
+scimitar,시미터,ashbrook_vale,시체 — 고블린 검사 `farm_settler_a`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_a,data/maps/ashbrook_vale.json:737
+scimitar,시미터,ashbrook_vale,시체 — 고블린 검사 `farm_settler_b`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_b,data/maps/ashbrook_vale.json:738
+scimitar,시미터,ashbrook_vale,시체 — 고블린 검사 `farm_settler_c`,1,True,`goblins_resettled`,spawn:ashbrook_vale/farm_settler_c,data/maps/ashbrook_vale.json:739
 scimitar,시미터,ashbrook_vale,시체 — 고블린 두목 `grushak`,1,True,,spawn:ashbrook_vale/grushak,data/maps/ashbrook_vale.json:723
-scimitar,시미터,ashbrook_vale,시체 — 산적 `hamon`,1,True,,spawn:ashbrook_vale/hamon,data/maps/ashbrook_vale.json:735
+scimitar,시미터,ashbrook_vale,시체 — 산적 칼잡이 `hamon`,1,True,,spawn:ashbrook_vale/hamon,data/maps/ashbrook_vale.json:735
 scimitar,시미터,ashbrook_vale,시체 — 고블린 두목 `hollow_boss`,1,True,,spawn:ashbrook_vale/hollow_boss,data/maps/ashbrook_vale.json:742
-scimitar,시미터,ashbrook_vale,시체 — 고블린 전사 `hollow_goblin_a`,1,True,,spawn:ashbrook_vale/hollow_goblin_a,data/maps/ashbrook_vale.json:743
-scimitar,시미터,ashbrook_vale,시체 — 고블린 전사 `hollow_lookout`,1,True,,spawn:ashbrook_vale/hollow_lookout,data/maps/ashbrook_vale.json:744
-scimitar,시미터,ashbrook_vale,시체 — 산적 `toll_bandit_a`,1,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:741
-scimitar,시미터,ashbrook_vale,시체 — 산적 `toll_boss`,1,True,,spawn:ashbrook_vale/toll_boss,data/maps/ashbrook_vale.json:740
-scimitar,시미터,ashbrook_vale,시체 — 산적 `tower_bandit_a`,1,True,,spawn:ashbrook_vale/tower_bandit_a,data/maps/ashbrook_vale.json:746
+scimitar,시미터,ashbrook_vale,시체 — 고블린 검사 `hollow_goblin_a`,1,True,,spawn:ashbrook_vale/hollow_goblin_a,data/maps/ashbrook_vale.json:743
+scimitar,시미터,ashbrook_vale,시체 — 고블린 검사 `hollow_lookout`,1,True,,spawn:ashbrook_vale/hollow_lookout,data/maps/ashbrook_vale.json:744
+scimitar,시미터,ashbrook_vale,시체 — 산적 칼잡이 `toll_bandit_a`,1,True,,spawn:ashbrook_vale/toll_bandit_a,data/maps/ashbrook_vale.json:741
+scimitar,시미터,ashbrook_vale,시체 — 산적 칼잡이 `toll_boss`,1,True,,spawn:ashbrook_vale/toll_boss,data/maps/ashbrook_vale.json:740
+scimitar,시미터,ashbrook_vale,시체 — 산적 칼잡이 `tower_bandit_a`,1,True,,spawn:ashbrook_vale/tower_bandit_a,data/maps/ashbrook_vale.json:746
 scimitar,시미터,ashbrook_vale,시체 — 산적 두목 `tower_captain`,1,True,,spawn:ashbrook_vale/tower_captain,data/maps/ashbrook_vale.json:745
-scimitar,시미터,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
-scimitar,시미터,ashbrook_vale,증원 시체 — 고블린 전사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
-scimitar,시미터,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
-scimitar,시미터,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
-scimitar,시미터,ashbrook_vale,증원 시체 — 산적(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
-scimitar,시미터,ashbrook_vale,증원 시체 — 산적(조우 `av_tower`),1,True,,encounter:av_tower,data/content/encounters.json:25
+scimitar,시미터,ashbrook_vale,증원 시체 — 고블린 검사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
+scimitar,시미터,ashbrook_vale,증원 시체 — 고블린 검사(조우 `av_hollow`),1,True,,encounter:av_hollow,data/content/encounters.json:18
+scimitar,시미터,ashbrook_vale,증원 시체 — 산적 칼잡이(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
+scimitar,시미터,ashbrook_vale,증원 시체 — 산적 칼잡이(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
+scimitar,시미터,ashbrook_vale,증원 시체 — 산적 칼잡이(조우 `av_toll`),1,True,,encounter:av_toll,data/content/encounters.json:11
+scimitar,시미터,ashbrook_vale,증원 시체 — 산적 칼잡이(조우 `av_tower`),1,True,,encounter:av_tower,data/content/encounters.json:25
 scimitar,시미터,calledan,시체 — 빈집 도는 셉 `ch_looter`,1,True,꺼짐(`square_blocked`),spawn:calledan/ch_looter,data/maps/calledan.json:11
 scimitar,시미터,camp,시체 — 산적 두목 `camp_keeper`,1,True,,spawn:camp/camp_keeper,data/maps/camp.json:315
 scimitar,시미터,camp_amber,시체 — 산적 두목 `camp_keeper`,1,True,,spawn:camp_amber/camp_keeper,data/maps/camp_amber.json:320

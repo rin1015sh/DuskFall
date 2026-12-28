@@ -38,9 +38,9 @@
 | 코볼트 굴 앞 | 적: 코볼트 전사 ×4 | `av_kobolds` | — |
 | 불탄 농가 | 적: 늑대 ×2 · 증원 2번 | `av_farm` | alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
 | 골짜기 남쪽 길목 | 적: 고블린 두목 ×1, 고블린 졸개 ×3, 일어선 피난민 ×2 · 조건이 맞으면 아군 참전 | — | dead, fight, min_fight, side_fight, x_erase |
-| 다리 통행소 | 적: 산적 ×2 · 증원 3번 | `av_toll` | min_fight, side_fight |
-| 고블린 움푹 땅 | 적: 고블린 두목 ×1, 고블린 전사 ×2 · 증원 2번 | `av_hollow` | dead, fight, x_erase |
-| 무너진 감시탑 | 적: 산적 두목 ×1, 산적 ×1 · 증원 1번 | `av_tower` | dead, fight, x_erase |
+| 다리 통행소 | 적: 산적 칼잡이 ×2 · 증원 3번 | `av_toll` | min_fight, side_fight |
+| 고블린 움푹 땅 | 적: 고블린 두목 ×1, 고블린 검사 ×2 · 증원 2번 | `av_hollow` | dead, fight, x_erase |
+| 무너진 감시탑 | 적: 산적 두목 ×1, 산적 칼잡이 ×1 · 증원 1번 | `av_tower` | dead, fight, x_erase |
 | 거미 숲 | 적: 거대 거미 ×2 · 증원 2번 | `av_grove` | alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk |
 | 길가 사당 | 적: 일어선 피난민 ×6 · 조건이 맞으면 아군 참전 | — | dead, fight, min_fight, side_fight, x_erase |
 

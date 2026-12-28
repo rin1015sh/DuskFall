@@ -69,12 +69,12 @@
 | [torvan](../04_Dialogue_Database/marok_camp.md#node-torvan) | `greet` 4번 | 토르방: 「[stern]명령서. 당신 서명이었다.[/stern]」 마로크: 「일곱째 관문 경비병인가. …그날 안쪽에 내 아들이 있었다.」 토르방: 「[sad][b]딸이 있었다.[/b][/sad]」 마로크: 「문은.」 토르방: 「[stern]닫았다. 명령대로.[/stern]」 두 사람은 그 이상 아무것도 묻지 않습니다. | `greet` |
 | [truce](../04_Dialogue_Database/marok_camp.md#node-truce) | `greet` 6번 | 「사이라가 자네들 얘기를 했네. 말로 활을 내리게 했다고.」 마로크가 작은 함을 열어 보입니다. 안에 [gold]호박빛 조각[/gold] 하나가 들어 있습니다. 「셋째 닻이 끊어질 때 떨어진 해 조각이네. 멈춘 사람 [b]하나[/b]를 깨우지. 깨울 사람이 있으면 쓰게. 마지막 저녁엔 같이 서세. 수도에서.」 | `greet` |
 | [allied](../04_Dialogue_Database/marok_camp.md#node-allied) | `greet` 7번 성공 | 「물러선 놈들끼리라. …좋네. 수도에서 보세. 자네들 그 표식이 번지지 않는다면.」 | `greet` |
-| [wary](../04_Dialogue_Database/marok_camp.md#node-wary) | `greet` 7번 실패 | 「[stern]말은 잘하는군. 그날 물러선 게 뜻이었나, 겁이었나. 난 모른다. 모르는 놈하고는 등을 안 맞댄다.[/stern]」 마로크는 다시 지도로 눈을 돌립니다. 그 이야기는 끝났다는 뜻일 겁니다. | `greet` |
+| [wary](../04_Dialogue_Database/marok_camp.md#node-wary) | `greet` 7번 실패 | 「[stern]말은 잘하는군. 그날 물러선 게 뜻이었나, 겁이었나. 난 모른다. 모르는 놈하고는 등을 안 맞댄다.[/stern]」 마로크는 다시 지도로 눈을 돌립니다. | `greet` |
 | [leave](../04_Dialogue_Database/marok_camp.md#node-leave) | `greet` 9번 | 마로크는 벌써 지도에서 다음 돌을 옮기고 있습니다. 「해 조심하고.」 | 끝 |
 | [kas_cut](../04_Dialogue_Database/marok_camp.md#node-kas_cut) | `greet` 8번 | 마로크가 지도에서 돌 하나를 치우고, 그 빈자리를 손바닥으로 덮습니다. 「[sad]…고맙다. [slow]그 아이가, 무슨 말을 하던가.[/slow][/sad]」 | `kas_word` |
 | [kas_word](../04_Dialogue_Database/marok_camp.md#node-kas_word) | `kas_cut` 1번 | 마로크가 고개를 끄덕이려다 맙니다. 손바닥은 아직 지도 위 그 자리를 덮고 있습니다. 천막 밖에서 기사들이 하나씩 등을 돌려 섭니다. | `greet` |
 | [tl_wind](../04_Dialogue_Database/marok_camp.md#node-tl_wind) | `greet` 10번 | 마로크가 지도에서 눈을 떼고 당신 얼굴을 봅니다. 「스무 해 버릇이다. 젊은 놈들은 바람 때문인 줄 안다.」 그러고는 발치에 있던 화살통을 당신 쪽으로 밀어 줍니다. 「눈이 좋은 놈한테 주려고 남겨 둔 거다.」<br>— `ashcloak_allied`일 때: 마로크가 지도에서 눈을 떼고 당신 얼굴을 봅니다. 「스무 해 버릇일세. 젊은 놈들은 바람 때문인 줄 알지.」 그러고는 발치에 있던 화살통을 당신 쪽으로 밀어 줍니다. 「눈이 좋은 사람한테 주려고 남겨 둔 걸세. 가져가게.」 | `greet` |
-| [tl_muster](../04_Dialogue_Database/marok_camp.md#node-tl_muster) | `greet` 11번 | 당신의 말에 천막 밖의 기사 하나가 저도 모르게 발뒤꿈치를 붙입니다. 마로크가 코로 숨을 내쉽니다. 웃은 것 같기도 합니다. 「[smile]쉬어. …그 말 들은 지 오래됐군. 여기 놈들은 이제 신고도 안 해. 다들 죽을 날만 세니까.[/smile]」 | `greet` |
+| [tl_muster](../04_Dialogue_Database/marok_camp.md#node-tl_muster) | `greet` 11번 | 당신의 말에 천막 밖의 기사 하나가 저도 모르게 발뒤꿈치를 붙입니다. 마로크가 코로 숨을 내쉽니다. 「[smile]쉬어. …그 말 들은 지 오래됐군. 여기 놈들은 이제 신고도 안 해. 다들 죽을 날만 세니까.[/smile]」 | `greet` |
 | [tl_rite](../04_Dialogue_Database/marok_camp.md#node-tl_rite) | `vengeance` 3번 성공 | 당신은 사이라의 이름을 세 번 부릅니다. 세 번째에는 재망토 기사들이 함께 부릅니다. 칼자루를 쥐고 있던 마로크의 손이 스르르 미끄러져 내립니다. | `forgave` |
 
 ### 대화 st_marok_square

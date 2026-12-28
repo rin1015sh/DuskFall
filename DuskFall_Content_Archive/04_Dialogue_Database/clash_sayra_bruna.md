@@ -97,7 +97,7 @@ flowchart TD
 
 `data/dialogues/clash_sayra_bruna.json:98` · 화자 사이라와 브루나 · **대화 끝**
 
-> 사이라: 「[surprise][shake]그때면 늦—[/shake][/surprise]」 사이라는 말을 하다 말고 화살 하나를 부러뜨립니다. 아마 못 쓰는 화살이었을 겁니다. 그렇게 믿어 두는 편이 좋겠습니다.
+> 사이라: 「[surprise][shake]그때면 늦—[/shake][/surprise]」 사이라는 말을 하다 말고 화살 하나를 부러뜨립니다.
 
 도착 효과: 깃발 켬: [`clash_sayra_bruna_1`](../10_World_State_and_Flags/flags_abc.md#clash_sayra_bruna_1) / 깃발 켬: [`wait_clash_sayra_bruna`](../10_World_State_and_Flags/flags_wxyz.md#wait_clash_sayra_bruna)
 

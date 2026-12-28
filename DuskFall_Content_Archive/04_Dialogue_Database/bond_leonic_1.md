@@ -34,7 +34,7 @@ flowchart TD
   n1["ask<br/>「그, 특정한 분을 염두에 둔 것은 아닙…"]
   n2(["spark<br/>레오닉이 숨을 멈춥니다. 그러고는 귀족이…<br/>⚑bond_leonic_1<br/>⚑spark_leonic"])
   class n2 fin
-  n3(["pal<br/>레오닉이 맨 통나무에 앉습니다. 평생 처…<br/>⚑bond_leonic_1"])
+  n3(["pal<br/>레오닉이 맨 통나무에 앉습니다. 등을 꼿…<br/>⚑bond_leonic_1"])
   class n3 fin
   n4(["off<br/>「물론입니다. 서 계시는 것도 훌륭합니다…<br/>⚑bond_leonic_1"])
   class n4 fin
@@ -89,7 +89,7 @@ flowchart TD
 
 `data/dialogues/bond_leonic_1.json:14` · 화자 레오닉 · **대화 끝**
 
-> 레오닉이 맨 통나무에 앉습니다. 평생 처음인 것 같은 자세입니다. 「…딱딱하군요.」 잠깐 뒤에 그가 다시 말합니다. 「[smile]좋습니다. 딱딱해서요.[/smile]」
+> 레오닉이 맨 통나무에 앉습니다. 등을 꼿꼿이 세우고 있습니다. 「…딱딱하군요.」 잠깐 뒤에 그가 다시 말합니다. 「[smile]좋습니다. 딱딱해서요.[/smile]」
 
 도착 효과: 깃발 켬: [`bond_leonic_1`](../10_World_State_and_Flags/flags_abc.md#bond_leonic_1) / {"type": "favor", "who": "leonic", "add": 3, "ko": "{\"type\": \"favor\", \"who\": \"leonic\", \"add\": 3}"}
 

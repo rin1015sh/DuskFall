@@ -60,7 +60,7 @@ flowchart TD
   n16["after<br/>오데트가 의자에 기대어 당신에게 손을 흔…"]
   n17(["gave<br/>오데트는 오래 말이 없습니다. 「…웃던가…<br/>＋odette_ring<br/>⚑rw_know"])
   class n17 fin
-  n18(["shut<br/>오데트는 눈을 감고 있습니다. 자는 것 …"])
+  n18(["shut<br/>오데트는 눈을 감고 있습니다. 눈꺼풀이 …"])
   class n18 fin
   n19(["leave<br/>「천천히 다녀요. 장터에서 그런 말 하는…"])
   class n19 fin
@@ -284,7 +284,7 @@ flowchart TD
 
 `data/dialogues/sq_odette.json:28` · 화자 오데트 · **대화 끝**
 
-> 오데트는 눈을 감고 있습니다. 자는 것 같지는 않습니다.
+> 오데트는 눈을 감고 있습니다. 눈꺼풀이 이따금 움직입니다.
 
 ### node leave
 

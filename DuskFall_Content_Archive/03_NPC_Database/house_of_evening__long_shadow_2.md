@@ -43,7 +43,7 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/st_house_shadow_b.md#node-greet) | 시작 | 그림자가 문 앞에 서서 고개를 젓습니다. 막는 것인지 말리는 것인지 분명하지 않습니다. 「[wave]…들어가면… 나올 때… 나처럼…[/wave]」 | `q0` |
+| [greet](../04_Dialogue_Database/st_house_shadow_b.md#node-greet) | 시작 | 그림자가 문 앞에 서서 고개를 젓습니다. 「[wave]…들어가면… 나올 때… 나처럼…[/wave]」 | `q0` |
 | [q0](../04_Dialogue_Database/st_house_shadow_b.md#node-q0) | `greet` 1번 | 「[wave]…문지기.[/wave]」 이번에는 끊기지 않고 말합니다. 「[wave]교대가… 안 와.[/wave]」 | — |
 
 ## 출입 제한 구역의 경고(같은 세력 공용)

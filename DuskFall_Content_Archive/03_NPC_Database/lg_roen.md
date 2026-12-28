@@ -48,7 +48,7 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/lg_face_roen.md#node-greet) | 시작 | 판사가 분수 턱에 올라서서 판결문을 읽고, 산 사람들이 굳은 사람들 틈에 섞여 듣고 있습니다. 한 줄을 읽고 숨을 고른 다음 또 한 줄을 읽습니다. 그런데 줄과 줄 사이가 조금씩 길어지는 것 같습니다. 「[stern]열한 줄까지 왔소. 서른 줄이오. [slow]끝까지 갈 거요.[/slow][/stern]」 | `king` |
+| [greet](../04_Dialogue_Database/lg_face_roen.md#node-greet) | 시작 | 판사가 분수 턱에 올라서서 판결문을 읽고, 산 사람들이 굳은 사람들 틈에 섞여 듣고 있습니다. 한 줄을 읽고 숨을 고른 다음 또 한 줄을 읽습니다. 그런데 줄과 줄 사이가 조금씩 길어집니다. 「[stern]열한 줄까지 왔소. 서른 줄이오. [slow]끝까지 갈 거요.[/slow][/stern]」 | `king` |
 | [king](../04_Dialogue_Database/lg_face_roen.md#node-king) | `greet` 1번 | 「전할 것 없소. 탑까지 들릴 거요. 거기 있는 사람한테 하나만 물어 주시오. 물었느냐고.」 | 끝 |
 
 ### 대화 lg_roen
@@ -63,12 +63,12 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/lg_roen.md#node-greet) | 시작 | 방에 촛불이 하나 켜져 있습니다. 이 감옥에서 책을 읽으려고 켠 불은 이것뿐일 겁니다. 판사는 책에서 고개도 들지 않고 말합니다. 「앉으시오. 의자가 하나뿐이니 누가 앉을지는 그쪽에서 정하시고. 방청인은 오랜만이라.」 | `out`, `tl_ink`, `trial` |
+| [greet](../04_Dialogue_Database/lg_roen.md#node-greet) | 시작 | 방에 촛불이 하나 켜져 있습니다. 판사는 책에서 고개도 들지 않고 말합니다. 「앉으시오. 의자가 하나뿐이니 누가 앉을지는 그쪽에서 정하시고. 방청인은 오랜만이라.」 | `out`, `tl_ink`, `trial` |
 | [trial](../04_Dialogue_Database/lg_roen.md#node-trial) | `greet` 1번; `tl_ink` 1번 | 「[stern]피고 베스페론. 죄목은 하나였소. 백성의 끝을 세금으로 거두려 한 죄. 왕은 '내가 아니면 누가 갚느냐'고 물었지. 좋은 질문이오. 하지만 묻지 않고 거둔 순간, 그건 갚는 게 아니라 [b]빼앗는[/b] 거요. 의식 전날 그렇게 썼소. 그리고 여기.[/stern]」 | `out`, `rest` |
 | [rest](../04_Dialogue_Database/lg_roen.md#node-rest) | `trial` 1번; `out` 1번; `ask` 3번 | 판사가 손가락으로 제 이마를 톡톡 두드립니다. 「여기. 하지만 종이가 있어야 판결이오. 머릿속에 있으면 의견이고. [b]앞 반쪽[/b]이 있으면 뒤는 지금이라도 쓰겠소.」 | `ask`, `bye`, `write` |
 | [out](../04_Dialogue_Database/lg_roen.md#node-out) | `greet` 2번; `trial` 2번 | 판사가 책에서 눈을 떼고 당신의 대답을 기다립니다. 「나가서 무엇을 하라고? 나는 걷는 것보다 쓰는 것을 잘하오. 밖은 아직 저녁이라지. 나 같은 사람은 몇 걸음 못 가 느려질 거요. 그걸 감수할 만한 일이면 말해 보시오.」 | `ask`, `rest` |
 | [write](../04_Dialogue_Database/lg_roen.md#node-write) | `rest` 1번; `decline` 1번; `again` 1번 | 판사는 반쪽을 촛불에 비춰 보더니, 그을음도 털지 않고 끊긴 자리부터 이어서 씁니다. 그사이에 십오 년이 지났는데도 글씨가 똑같습니다. 「…이에 본 법정은 왕이 거둔 것을 돌려줄 것을 명한다. 또한 이 판결이 읽히기까지 [gold]모든 형을 멈춘다.[/gold] [slow]로엔 하스트.[/slow]」 | `ask`, `seal`, `stays` |
-| [seal](../04_Dialogue_Database/lg_roen.md#node-seal) | `write` 1번 | 판사가 인장을 받아 엄지로 자루를 쓸어 봅니다. 얼마나 자주 쥐었는지 손때로 반들반들합니다. 「…이것까지 압수했더군. 물건이 무슨 죄라고.」 그러고는 촛농을 떨어뜨리고 인장을 꾹 누릅니다. 이제는 누구도 이것을 의견이라고 부르지 못할 겁니다. | `stays` |
+| [seal](../04_Dialogue_Database/lg_roen.md#node-seal) | `write` 1번 | 판사가 인장을 받아 엄지로 자루를 쓸어 봅니다. 얼마나 자주 쥐었는지 손때로 반들반들합니다. 「…이것까지 압수했더군. 물건이 무슨 죄라고.」 그러고는 촛농을 떨어뜨리고 인장을 꾹 누릅니다. | `stays` |
 | [stays](../04_Dialogue_Database/lg_roen.md#node-stays) | `write` 2번; `seal` 1번 | 「형이 집행되기 전에 판사가 자리를 뜨면 도망이 되오. 나는 여기서 기다리겠소. 읽거든 [b]문을 두드리시오. 세 번이면[/b] 알아듣지.」 판사는 그 말을 하고 다시 책을 폅니다. 초는 아직 반 넘게 남아 있습니다. | — |
 | [ask](../04_Dialogue_Database/lg_roen.md#node-ask) | `rest` 2번; `out` 2번; `write` 3번; `again` 2번 | 사각거리던 펜 소리가 멎습니다. 「내가 느려지기 전에 끝까지 읽을 수 있겠소? 판결문은 [b]서른 줄[/b]이오.」 | `come`, `decline`, `rest` |
 | [decline](../04_Dialogue_Database/lg_roen.md#node-decline) | `ask` 2번 실패 | 「[stern]듣기 좋은 말이오. 듣기 좋은 말을 믿고 내려온 사람이 이 층에 여럿 있소.[/stern]」 판사는 고개를 젓고 종이를 앞으로 당겨 놓습니다. 「반쪽을 가져오시오. 쓰는 건 할 수 있으니.」 | `bye`, `write` |

@@ -62,11 +62,11 @@
 | [inform](../04_Dialogue_Database/lm_salome.md#node-inform) | `greet` 3번 | 살로메가 종이에 이름을 받아 적습니다. 「[b]트릭.[/b] 조합을 도운 사람에게는 문을 열어 둡니다. 위층도 아래층도 보고 가세요. 만지지는 말고.」 그러고는 금화 이백과 통행패를 당신 앞에 꺼내 놓습니다. | — |
 | [giveback](../04_Dialogue_Database/lm_salome.md#node-giveback) | `greet` 4번; `partner` 2번 | 살로메는 반지를 내려다보기만 하고 손을 대지 않습니다. 「이건 물건이 아니라 [b]사람[/b]입니다. 이 장터에 처음 걸어 들어온 이의 한 시간. 내가 직접 받았지요. 무섭지 않다고 하더군요.」 그러고는 반지 옆에 통행패와 금화 이백오십을 놓습니다. 「돌려준 사람은 당신이 처음입니다.」 | `bye` |
 | [truth](../04_Dialogue_Database/lm_salome.md#node-truth) | `greet` 2번 | 살로메는 부정하지 않습니다. 「[stern]굳은 사람은 아픈 줄 모릅니다. 산 사람은 알지요. [b]예순하나[/b]를 깎아서 [b]이백 명[/b]이 걷습니다. 셈을 다시 해 보시겠어요? 나는 매일 밤 하는데, 매번 같은 답이 나와요.[/stern]」 그러더니 서랍에서 인장 하나를 꺼내 당신 앞에 놓습니다. 「지분 이 할. 셈을 같이 할 사람이 필요했어요.」 | `asked`, `share`, `warned` |
-| [asked](../04_Dialogue_Database/lm_salome.md#node-asked) | `truth` 2번 | 내내 흔들리던 저울 바늘이 멎습니다. 「[sad][slow]…한 사람에게는요.[/slow][/sad]」 살로메는 더 말하지 않습니다. 당신은 책상 위 저울 접시에서 닳은 약혼반지 하나를 봅니다. 아무래도 추로 쓰고 있는 모양입니다. | `share`, `warned` |
+| [asked](../04_Dialogue_Database/lm_salome.md#node-asked) | `truth` 2번 | 내내 흔들리던 저울 바늘이 멎습니다. 「[sad][slow]…한 사람에게는요.[/slow][/sad]」 살로메는 더 말하지 않습니다. 당신은 책상 위 저울 접시에서 닳은 약혼반지 하나를 봅니다. 추 대신입니다. | `share`, `warned` |
 | [share](../04_Dialogue_Database/lm_salome.md#node-share) | `truth` 1번; `asked` 1번 | 인장을 받아 드니 차갑고, 보기보다 무겁습니다. 첫 몫이라며 금화 삼백도 함께 건네줍니다. 「좋습니다. 이제 [b]당신 셈[/b]이기도 해요. 체질장은 보지 않는 게 좋아요. 나도 안 갑니다.」 | — |
 | [warned](../04_Dialogue_Database/lm_salome.md#node-warned) | `truth` 3번; `asked` 2번 | 「장종은 장마당에 있습니다. 치면 다들 모이지요. 모인 사람들이 등 밑에 서 있다는 것만 기억하세요.」 | — |
 | [partner](../04_Dialogue_Database/lm_salome.md#node-partner) | 시작 | 살로메가 장부를 당신 쪽으로 돌려놓습니다. 「이번 달 셈입니다. 확인하시겠어요?」 훑어보니 숫자는 맞습니다. 이 사람의 숫자는 언제나 맞습니다. | `giveback`, `paid` |
-| [bye](../04_Dialogue_Database/lm_salome.md#node-bye) | `greet` 6번; `guild` 2번; `debt` 5번; `half` 2번; `nohalf` 2번; `giveback` 2번 | 살로메는 저울 접시에서 모래 한 알을 덜어 냅니다. 당신이 쓴 숨은 거기까지라는 뜻인 것 같습니다. | 끝 |
+| [bye](../04_Dialogue_Database/lm_salome.md#node-bye) | `greet` 6번; `guild` 2번; `debt` 5번; `half` 2번; `nohalf` 2번; `giveback` 2번 | 살로메는 저울 접시에서 모래 한 알을 덜어 냅니다. | 끝 |
 | [tl_seal](../04_Dialogue_Database/lm_salome.md#node-tl_seal) | `debt` 6번 성공 | 살로메가 저울대 밑을 엄지로 쓸어 봅니다. 검인이 있어야 할 자리인데, 매끈하기만 합니다. 「[surprise]…조합 규약 아홉째 줄. 그걸 읽은 사람이 아직 있군요.[/surprise]」 | `half` |
 | [tl_patron](../04_Dialogue_Database/lm_salome.md#node-tl_patron) | `greet` 7번 | 저울 바늘이 한 눈금 흔들리자, 살로메가 손끝으로 눌러 세웁니다. 「[wary]그쪽 조건이 낫군요. 계약을 아는 분이면 이것도 아시겠지요. 끝나는 날이 안 적힌 계약은 누구에게 좋은지.[/wary]」 | `greet` |
 

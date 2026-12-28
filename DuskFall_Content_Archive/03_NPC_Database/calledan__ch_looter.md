@@ -9,7 +9,7 @@
 | 소속(세력) | `folk` — 공동체 별난파 해변 |
 | 맵 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 | 처음 태도 | 중립 |
-| 전투 능력 | [산적](../08_Combat_and_Character_Database/monsters.md#bandit) 수치 |
+| 전투 능력 | [산적 칼잡이](../08_Combat_and_Character_Database/monsters.md#bandit) 수치 |
 | 대화 | 가능 |
 | 거래 | 없음 |
 | 죽을 수 있는가 | 생물로 배치되어 공격할 수 있다(중립이면 범죄로 처리 — `scripts/rules/law.gd`). 죽음을 기억하는 깃발은 없다. |

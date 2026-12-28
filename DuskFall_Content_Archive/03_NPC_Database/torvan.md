@@ -95,7 +95,7 @@
 | [caravan](../04_Dialogue_Database/recruit_torvan.md#node-caravan) | `greet` 1번; `talk` 1번 | 「열넷이었다. 지금은 나 하나. 하늘이 꿀렁했고, 다들 손을 쥐고 쓰러졌다. 그다음이 고블린. 서 있던 건 나뿐이었다. 호위는 나였고.」 | `talk` |
 | [cargo](../04_Dialogue_Database/recruit_torvan.md#node-cargo) | `talk` 2번 | 토르방이 당신 얼굴을 똑바로 봅니다. 「밀가루라고 했다.」 칼자루의 가죽끈을 풀었다가 다시 감습니다. 「…열일곱 자루. 가벼웠다. 한 번 물었다. [sad]한 번만 물었다.[/sad]」 | `cargo_hard`, `cargo_kind` |
 | [cargo_kind](../04_Dialogue_Database/recruit_torvan.md#node-cargo_kind) | `cargo` 1번 | 「[stern]그 말은 하지 마라.[/stern]」 화난 목소리는 아닙니다. 「편해진다. 편해지면 또 안 묻는다.」 | `talk` |
-| [cargo_hard](../04_Dialogue_Database/recruit_torvan.md#node-cargo_hard) | `cargo` 2번 | 「그래.」 토르방이 고개를 끄덕입니다. 변명을 기다렸다면 듣지 못할 겁니다. 「[b]그래야 했다.[/b]」 | `talk` |
+| [cargo_hard](../04_Dialogue_Database/recruit_torvan.md#node-cargo_hard) | `cargo` 2번 | 「그래.」 토르방이 고개를 끄덕입니다. 「[b]그래야 했다.[/b]」 | `talk` |
 | [freed](../04_Dialogue_Database/recruit_torvan.md#node-freed) | `talk` 3번 | 「…둘.」 토르방이 손가락 두 개를 폈다가, 그 손을 어디에 둘지 몰라 칼자루에 도로 얹습니다. 「그 무너지는 데서. 내가 실어 나른 걸 네가 꺼냈군.」 | `talk` |
 | [leg](../04_Dialogue_Database/recruit_torvan.md#node-leg) | `talk` 4번 성공 | 토르방은 이를 악물 뿐 막지는 않습니다. 새로 감은 천을 내려다보고, 발을 한 번 디뎌 봅니다. 「…낫군. 고맙단 말은 살아서 내려간 다음에 하지.」 | `talk` |
 | [leg_no](../04_Dialogue_Database/recruit_torvan.md#node-leg_no) | `talk` 4번 실패 | 당신이 천에 손을 대자 토르방이 그 손을 밀어냅니다. 「[stern]놔라. 그렇게 감으면 더 샌다.[/stern]」 | `talk` |
@@ -119,7 +119,7 @@
 | [greet](../04_Dialogue_Database/torvan_graves.md#node-greet) | `dig` 1번; `ask` 1번; `cargo` 1번; `freed` 1번; `horse` 1번; `leg` 1번 | 토르방이 삽을 땅에 꽂습니다. 흙더미가 나란히 늘어섰는데, 맨 끝 구덩이는 아직 비어 있습니다. 「열둘. 하나 남았다. …따라왔나.」<br>— `torvan_graves_done`일 때: 흙더미 열셋 앞에 토르방이 서 있습니다. 삽은 내려놓았는데, 떠나지는 않았습니다. 「…뭐.」 | `ask`, `ask_cold`, `ask_warm`, `cargo`, `dig`, `forced`, `forced_no`, `freed`, `horse`, `leave`, `leg` |
 | [dig](../04_Dialogue_Database/torvan_graves.md#node-dig) | `greet` 1번 | 둘이서 파니 금방입니다. 마지막 사람을 내리고 흙을 덮을 때까지 토르방은 한마디도 하지 않습니다. 삽을 털면서야 입을 엽니다. 「하몬 자리도 파 뒀다. 며칠 못 갈 거다. …너, 삽질은 못하는군.」 | `greet` |
 | [ask](../04_Dialogue_Database/torvan_graves.md#node-ask) | `greet` 2번 | 「아직 하나 남았다고 했다.」 토르방이 다시 삽을 듭니다. 「이걸 두고 가면, 나는 두 번 두고 간 놈이 된다.」 | `greet`, `leave` |
-| [ask_cold](../04_Dialogue_Database/torvan_graves.md#node-ask_cold) | `greet` 4번; `ask_warm` 3번 | 「[stern]너를 모르겠다.[/stern]」 나쁜 말은 아닙니다. 정말로 모르겠다는 얼굴입니다. 「나는 한 번 안 묻고 따라갔다가 저 꼴을 봤다. 이번엔 보고 정한다. …바르탄 영지까지는 같은 길이다. 따로 간다.」 | 끝 |
+| [ask_cold](../04_Dialogue_Database/torvan_graves.md#node-ask_cold) | `greet` 4번; `ask_warm` 3번 | 「[stern]너를 모르겠다.[/stern]」 목소리에 날은 서 있지 않습니다. 「나는 한 번 안 묻고 따라갔다가 저 꼴을 봤다. 이번엔 보고 정한다. …바르탄 영지까지는 같은 길이다. 따로 간다.」 | 끝 |
 | [ask_warm](../04_Dialogue_Database/torvan_graves.md#node-ask_warm) | `greet` 3번 | 토르방은 대답하기 전에 당신을 한참 봅니다. 길에서 만난 뒤로 당신이 한 일을 하나씩 되짚는 눈입니다. 그러고는 삽을 흙더미 옆에 눕히고 칼을 집습니다. 「조건이 있다. 무슨 짐인지 모르고는 안 나른다. 누굴 치는지 모르고는 안 친다. [b]묻는 말엔 대답해라.[/b]」 | `ask_cold`, `join`, `join_honest` |
 | [join](../04_Dialogue_Database/torvan_graves.md#node-join) | `ask_warm` 1번 | 「[smile]…세어 보겠다.[/smile]」 토르방이 절뚝이며 당신 왼쪽에 섭니다. 「왼쪽은 비워 둬라. 내 자리다.」 | 끝 |
 | [join_honest](../04_Dialogue_Database/torvan_graves.md#node-join_honest) | `ask_warm` 2번 | 「그게 낫군.」 토르방이 절뚝이며 당신 왼쪽에 섭니다. 「뭐든 대답한다는 놈이 밀가루라고 했었다.」 | 끝 |
@@ -140,7 +140,7 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/torvan_rine_alone.md#node-greet) | `no` 1번 | 토르방이 굳은 아이 앞에 앉아 있습니다. 당신이 온 것을 알 텐데도 돌아보지 않습니다. 「늦었군. 아니, 내가 일찍 온 거지. [slow]15년 늦게.[/slow]」 | `leave`, `no`, `shard` |
+| [greet](../04_Dialogue_Database/torvan_rine_alone.md#node-greet) | `no` 1번 | 토르방이 굳은 아이 앞에 앉아 있습니다. 돌아보지 않습니다. 「늦었군. 아니, 내가 일찍 온 거지. [slow]15년 늦게.[/slow]」 | `leave`, `no`, `shard` |
 | [no](../04_Dialogue_Database/torvan_rine_alone.md#node-no) | `greet` 2번 | 「난 한 번 문을 닫았다. 두 번은 안 한다고 했지. [b]너희는 했고.[/b]」 토르방은 그 말만 하고 다시 아이를 봅니다. 「[stern]가라.[/stern]」 | `greet` |
 | [shard](../04_Dialogue_Database/torvan_rine_alone.md#node-shard) | `greet` 1번 | [gold]새벽 조각[/gold]이 당신 손안에서 부서집니다. 거기서 나온 빛이 물처럼 흘러, 아이의 뻗은 손끝에서 팔로, 팔에서 뺨으로 번져 갑니다. 당신 손바닥에 남은 것은 재뿐입니다. | `woken` |
 | [woken](../04_Dialogue_Database/torvan_rine_alone.md#node-woken) | `shard` 1번 | 리네가 숨을 몰아쉬더니 앞에 있는 낯선 남자를 올려다봅니다. 리네: 「[wary]…아저씨 누구야?[/wary]」 토르방은 대답하지 않고 다리가 셋인 나무 말을 내밉니다. 아이가 그것을 받아 들자, 그제야 당신 쪽을 봅니다. 「…고맙다는 말은 안 하겠다. [b]너희한텐.[/b]」 | 끝 |
@@ -215,7 +215,7 @@
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/bond_torvan_3.md#node-greet) | 시작 | 토르방이 나무 말을 불빛에 비춰 보고 있습니다. 「애를 찾으면 끝날 줄 알았다. 다 끝나고 드러누울 줄 알았지.」 그가 말의 등을 엄지로 문지릅니다. 「거기서부터더군.」 | `off`, `pal` |
 | [pal](../04_Dialogue_Database/bond_torvan_3.md#node-pal) | `greet` 1번 | 「…안다. 그래서 너한테 말하는 거다.」 토르방이 옆에 놓인 그릇의 뚜껑을 엽니다. 당신 것과 그의 것, 두 개입니다. 「[smile]늦게 오는 놈이 하나 더 있으니 낫다.[/smile]」 | 끝 |
-| [off](../04_Dialogue_Database/bond_torvan_3.md#node-off) | `greet` 2번 | 토르방도 고개를 끄덕입니다. 말이 많지 않아서 좋다는 뜻인 것 같습니다. | 끝 |
+| [off](../04_Dialogue_Database/bond_torvan_3.md#node-off) | `greet` 2번 | 토르방도 고개를 끄덕입니다. | 끝 |
 | [love](../04_Dialogue_Database/bond_torvan_3.md#node-love) | 시작 | 토르방이 나무 말을 무릎에 놓고 있습니다. 「나한텐 애가 있다. 멈춰 있든 뛰어다니든, 그 애가 먼저다. 네가 어디로 가든 못 따라갈 수도 있다.」 그가 당신을 똑바로 봅니다. 「[drop]그래도 되나.[/drop] 대답은 천천히 해라. 난 기다리는 건 잘한다.」 | `good`, `over` |
 | [good](../04_Dialogue_Database/bond_torvan_3.md#node-good) | `love` 1번 | 토르방이 주머니에서 깎다 만 나무 하나를 더 꺼냅니다. 말이 아니라 사람입니다. 「말만 있으면 심심할 것 같아서. 애한테 줄 거다.」 그가 헛기침을 합니다. 「[smile][whisper]…닮게는 못 깎는다. 너인 건 알아라.[/whisper][/smile]」 | 끝 |
 | [over](../04_Dialogue_Database/bond_torvan_3.md#node-over) | `love` 2번 | 「맞는 말이다. 미안할 거 없다.」 토르방이 자리에서 일어나다가 멈춥니다. 「[sad]돌아눕는 버릇은… 고치는 데 좀 걸릴 거다.[/sad]」 그는 문 쪽으로 가서 앉습니다. | 끝 |
@@ -278,12 +278,12 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/clash_torvan_tis.md#node-greet) | 시작 | 토르방이 솥을 쾅 소리가 나게 내려놓습니다. 아무래도 단단히 화가 난 것 같습니다. 토르방: 「[angry]어제 그 사람한테 한 말. [b]거짓말[/b]이었지.[/angry]」 티스는 대수롭지 않다는 듯 동전을 튕깁니다. 티스: 「[grin]그 거짓말 덕에 아무도 안 죽었잖아요, 아저씨. 남는 장사 아니에요?[/grin]」 토르방은 웃지 않습니다. 토르방: 「[stern]나도 그런 말 들으면서 문을 닫았다. 열다섯 해 전에.[/stern]」 | `calmed`, `ignored`, `with_leaver`, `with_other` |
+| [greet](../04_Dialogue_Database/clash_torvan_tis.md#node-greet) | 시작 | 토르방이 솥을 쾅 소리가 나게 내려놓습니다. 토르방: 「[angry]어제 그 사람한테 한 말. [b]거짓말[/b]이었지.[/angry]」 티스는 대수롭지 않다는 듯 동전을 튕깁니다. 티스: 「[grin]그 거짓말 덕에 아무도 안 죽었잖아요, 아저씨. 남는 장사 아니에요?[/grin]」 토르방은 웃지 않습니다. 토르방: 「[stern]나도 그런 말 들으면서 문을 닫았다. 열다섯 해 전에.[/stern]」 | `calmed`, `ignored`, `with_leaver`, `with_other` |
 | [with_leaver](../04_Dialogue_Database/clash_torvan_tis.md#node-with_leaver) | `greet` 1번 | 토르방: 「…그래.」 토르방이 솥을 다시 불에 겁니다. 이번에는 큰 소리가 나지 않습니다. 토르방: 「짜면 말해라. 그것도 거짓말하지 말고.」 | 끝 |
 | [with_other](../04_Dialogue_Database/clash_torvan_tis.md#node-with_other) | `greet` 2번 | 토르방: 「[sad]…알았다.[/sad]」 토르방이 국자를 당신 쪽에 놓고 물러납니다. 티스는 동전을 손에 쥔 채 튕기지 않습니다. 편을 들어 줬는데도 이긴 사람의 얼굴이 아닙니다. | 끝 |
 | [ignored](../04_Dialogue_Database/clash_torvan_tis.md#node-ignored) | `greet` 3번 실패; `greet` 4번 | 토르방: 「걱정은 걱정이고. 거짓말은 거짓말이다.」 토르방이 먼저 일어나고, 티스는 어깨를 으쓱하더니 제 그릇을 챙깁니다. 결국 둘은 불의 양쪽 끝으로 가서 따로 앉습니다. | 끝 |
 | [calmed](../04_Dialogue_Database/clash_torvan_tis.md#node-calmed) | `greet` 3번 성공 | 먼저 그릇을 내민 쪽은 티스입니다. 티스: 「[smile]…아저씨 거짓말 못 하는 거, 그거 재능이에요. 비싼 재능. 부러워서 그래요, 됐죠?[/smile]」 토르방이 말없이 그 그릇에 국을 떠 줍니다. 토르방: 「[smile]…네 거짓말도 쓸 데가 있더라. 세 번에 한 번쯤.[/smile]」 | 끝 |
-| [again](../04_Dialogue_Database/clash_torvan_tis.md#node-again) | 시작 | 토르방: 「[angry]또다.[/angry]」 토르방은 이번에는 솥을 살살 내려놓고 목소리도 높이지 않습니다. 저번보다 더 화가 난 것이 분명합니다. 토르방: 「[stern]두 번은 참는다. 문지기는 두 번까지 부르거든. 누구냐, 하고. [slow]세 번째는 안 부른다.[/slow][/stern]」 | `calmed2`, `warned` |
+| [again](../04_Dialogue_Database/clash_torvan_tis.md#node-again) | 시작 | 토르방: 「[angry]또다.[/angry]」 토르방은 이번에는 솥을 살살 내려놓고 목소리도 높이지 않습니다. 토르방: 「[stern]두 번은 참는다. 문지기는 두 번까지 부르거든. 누구냐, 하고. [slow]세 번째는 안 부른다.[/slow][/stern]」 | `calmed2`, `warned` |
 | [calmed2](../04_Dialogue_Database/clash_torvan_tis.md#node-calmed2) | `again` 1번 | 토르방: 「[sad]편하지. 문 닫는 것도 편했다.[/sad]」 토르방이 당신의 어깨를 툭 한 번 칩니다. 토르방: 「됐다. 말했으면 됐어.」 | 끝 |
 | [warned](../04_Dialogue_Database/clash_torvan_tis.md#node-warned) | `again` 2번; `again` 3번 | 토르방은 짐의 끈을 확인하고, 같은 끈을 한 번 더 확인합니다. 토르방: 「[b]두 번[/b]이다.」 | 끝 |
 | [last](../04_Dialogue_Database/clash_torvan_tis.md#node-last) | 시작 | 토르방의 짐이 벌써 싸여 있습니다. 솥은 깨끗이 닦아서 엎어 놓았습니다. 토르방: 「[stern]셋째는 안 부른다고 했지.[/stern]」 불가에 있던 티스가 일어섭니다. 이번에는 티스도 웃지 않습니다. | `goes`, `stays` |
@@ -356,7 +356,7 @@
 | [rine_knows](../04_Dialogue_Database/torvan_rine.md#node-rine_knows) | `woken` 1번 성공 | 리네가 남자의 수염을 보다가, 손을 보고, 그 손에 들린 나무 말을 봅니다. 리네: 「[sad]…그거 내 거야. [tremble]다리 하나 없어.[/tremble][/sad]」 리네는 울음을 터뜨립니다. 그러면서도 토르방의 소매는 놓지 않습니다. | 끝 |
 | [rine_hides](../04_Dialogue_Database/torvan_rine.md#node-rine_hides) | `woken` 1번 실패 | 리네: 「[fear]아니야. 우리 아빠 수염 없어.[/fear]」 리네가 겁을 먹고 뒤로 물러섭니다. 토르방은 내밀던 손을 거둡니다. 「[sad]…괜찮다. [slow]괜찮아.[/slow] 아저씨가 아빠한테 데려다주마.[/sad]」 | 끝 |
 | [friend](../04_Dialogue_Database/torvan_rine.md#node-friend) | `woken` 2번 | 토르방이 입을 열었다가 그냥 닫고, 손으로 수염을 문지릅니다. 「…아빠 [slow]친구다.[/slow] 아빠한테 데려다주마.」 그 말을 믿었는지, 리네가 그 손을 잡습니다. | 끝 |
-| [left](../04_Dialogue_Database/torvan_rine.md#node-left) | `greet` 2번 | 토르방이 리네의 뻗은 손에 나무 말을 쥐여 줍니다. 굳은 손가락이 꼭 말을 쥐고 있는 것처럼 보입니다. 「다리 하나는 아직이다. …끝나면 마저 깎아 주마.」 토르방이 일어섭니다. 걸어 나가는 동안 한 번도 돌아보지 않습니다. | 끝 |
+| [left](../04_Dialogue_Database/torvan_rine.md#node-left) | `greet` 2번 | 토르방이 리네의 뻗은 손에 나무 말을 쥐여 줍니다. 굳은 손가락 사이에 말이 꼭 맞습니다. 「다리 하나는 아직이다. …끝나면 마저 깎아 주마.」 토르방이 일어섭니다. 걸어 나가는 동안 한 번도 돌아보지 않습니다. | 끝 |
 
 ## 다른 사람의 대화에서 하는 말
 

@@ -61,7 +61,7 @@
 | [loan](../04_Dialogue_Database/nl_belic.md#node-loan) | `greet` 3번; `again` 3번 | 「물론입니다.」 악마의 얼굴이 [grin]환해집니다.[/grin] 「이름 하나에 금화 오백 닢. 이자 없음. 만기는 다음 해가 뜰 때. 만기에 원금을 갚으시면 이름은 돌려 드립니다. 여기, 그리고 여기에 서명하십시오.」 | `leave`, `sign` |
 | [sign](../04_Dialogue_Database/nl_belic.md#node-sign) | `loan` 1번 | 펜이 종이를 긁는데, 글씨가 써지자마자 사라집니다. 돈은 진짜입니다. 동료가 당신을 부르려다 [drop]한 박자 멈춥니다.[/drop] 아주 잠깐이었습니다. 「…저기.」 | 끝 |
 | [again](../04_Dialogue_Database/nl_belic.md#node-again) | 시작 | 「다시 오셨군요. [tired]오늘도 어제입니다.[/tired]」 벨리크가 도장에 묻은 먼지를 불어 냅니다. | `leave`, `loan`, `repay`, `then`, `void`, `war` |
-| [repay](../04_Dialogue_Database/nl_belic.md#node-repay) | `again` 4번 | 「…만기 전에요?」 벨리크는 정말로 [surprise]놀란[/surprise] 듯합니다. 「그런 분은 처음입니다.」 종이 위에 당신의 이름이 천천히 돌아옵니다. 누군가 뒤에서 그 이름을 [smile]부릅니다.[/smile] | 끝 |
+| [repay](../04_Dialogue_Database/nl_belic.md#node-repay) | `again` 4번 | 「…만기 전에요?」 벨리크의 펜이 [surprise]멎습니다.[/surprise] 「그런 분은 처음입니다.」 종이 위에 당신의 이름이 천천히 돌아옵니다. 누군가 뒤에서 그 이름을 [smile]부릅니다.[/smile] | 끝 |
 | [robbed](../04_Dialogue_Database/nl_belic.md#node-robbed) | 시작 | 벨리크가 빈 병 하나를 거꾸로 들고 있습니다. 탁, 탁. 아무것도 나오지 않습니다. 「삼천 건입니다.」 목소리가 아주 정중합니다. 「삼천 건. [stern]전액, 일시불로 청구하겠습니다.[/stern]」 | `flee`, `war` |
 | [flee](../04_Dialogue_Database/nl_belic.md#node-flee) | `robbed` 2번 | 벨리크가 옆방의 문을 봅니다. 문틈에서 서리가 새어 나옵니다. 그가 안경을 챙기고, 도장을 챙기고, 화분을 챙깁니다. 「…저는 [whisper]휴가 중이었던 걸로[/whisper] 하겠습니다.」 유황 냄새만 남습니다. | 끝 |
 | [war](../04_Dialogue_Database/nl_belic.md#node-war) | `stop` 2번; `void` 3번; `again` 5번; `robbed` 1번 | 「서면으로 해 주시면 좋았을 텐데요.」 벨리크가 안경을 접어 안주머니에 넣습니다. | 끝 |

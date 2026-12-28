@@ -43,13 +43,13 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/beast_den_alpha.md#node-greet) | 시작 | 커다란 늑대가 돌처럼 굳은 새끼 앞에 엎드린 채 고개만 들어 당신을 봅니다. 새끼의 털은 한쪽만 닳아 있습니다. 어미의 혀가 닿는 쪽입니다. 굳은 뒤로도 내내 핥아 준 모양입니다. | `bite`, `heart`, `let`, `pup`, `told` |
+| [greet](../04_Dialogue_Database/beast_den_alpha.md#node-greet) | 시작 | 커다란 늑대가 돌처럼 굳은 새끼 앞에 엎드린 채 고개만 들어 당신을 봅니다. 새끼의 털은 한쪽만 닳아 있습니다. 어미의 혀가 닿는 쪽입니다. | `bite`, `heart`, `let`, `pup`, `told` |
 | [told](../04_Dialogue_Database/beast_den_alpha.md#node-told) | `greet` 1번 | 「[wary]찢긴 귀 냄새가 난다. 너한테서. 살았군. 셋도?[/wary]」 당신이 고개를 끄덕이자 큰 늑대가 길게 숨을 내쉽니다. 「가라. 굴은 지나가도 된다. 이 아이만 밟지 마라.」 | 끝 |
 | [pup](../04_Dialogue_Database/beast_den_alpha.md#node-pup) | `greet` 2번 | 「[sad]눈이 오기 전. 저녁이 굴 입구까지 왔다가 갔다. 이 아이만 꼬리가 밖에 있었다.[/sad]」 어미가 새끼의 배에 가만히 코끝을 댑니다. 「따뜻하다. 숨을 쉰다. [slow]내가 백 번 쉴 때 한 번.[/slow]」 | `bite`, `wait` |
 | [heart](../04_Dialogue_Database/beast_den_alpha.md#node-heart) | `greet` 4번 성공 | 손바닥을 대고 기다려도 아무것도 느껴지지 않습니다. 그런데 막 손을 떼려는 순간, 가슴 안쪽에서 톡 하고 한 번 뜁니다. 어미는 당신의 얼굴을 가만히 살핍니다. 그러고는 앞발을 끌어당겨 지나갈 자리를 내줍니다. | 끝 |
 | [wait](../04_Dialogue_Database/beast_den_alpha.md#node-wait) | `pup` 1번 | 「해가 지면.」 늑대는 그 말을 뼈다귀처럼 천천히 씹어 봅니다. 「기다린다. 기다리는 건 잘한다. 지나가라.」 | 끝 |
-| [let](../04_Dialogue_Database/beast_den_alpha.md#node-let) | `greet` 3번 성공 | 늑대는 당신 냄새를 한 번 맡더니 다시 새끼에게 고개를 묻습니다. 그러자 다른 늑대들도 벽 쪽으로 비켜섭니다. 굴 한가운데로 길이 났습니다. 지나가도 좋다는 뜻인 것 같습니다. | 끝 |
-| [bite](../04_Dialogue_Database/beast_den_alpha.md#node-bite) | `greet` 3번 실패; `greet` 4번 실패; `greet` 5번; `pup` 2번 | 어미가 새끼를 타 넘어 당신 앞을 막아섭니다. 짖지도 않고 으르렁대지도 않습니다. 어두운 벽 쪽에서 [red]눈[/red]이 하나씩 켜집니다. 굴에 있던 늑대가 모두 일어난 겁니다. | 끝 |
+| [let](../04_Dialogue_Database/beast_den_alpha.md#node-let) | `greet` 3번 성공 | 늑대는 당신 냄새를 한 번 맡더니 다시 새끼에게 고개를 묻습니다. 그러자 다른 늑대들도 벽 쪽으로 비켜섭니다. 굴 한가운데로 길이 났습니다. | 끝 |
+| [bite](../04_Dialogue_Database/beast_den_alpha.md#node-bite) | `greet` 3번 실패; `greet` 4번 실패; `greet` 5번; `pup` 2번 | 어미가 새끼를 타 넘어 당신 앞을 막아섭니다. 짖지도 않고 으르렁대지도 않습니다. 어두운 벽 쪽에서 [red]눈[/red]이 하나씩 켜집니다. 굴에 있던 늑대가 모두 일어섰습니다. | 끝 |
 
 ## voice.beast_farm_wolves
 
@@ -91,12 +91,12 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/beast_farm_wolves.md#node-greet) | 시작 | 늑대가 이빨을 드러내고 있지만 달려들지는 않습니다. 다른 한 마리는 무너진 헛간 앞에서 꼼짝도 하지 않습니다. 가만히 들어 보니 헛간 안에서 [whisper]아주 작은 소리[/whisper]가 납니다. 아무래도 무언가를 지키고 있는 것 같습니다. | `bite`, `fed`, `speech`, `trust` |
+| [greet](../04_Dialogue_Database/beast_farm_wolves.md#node-greet) | 시작 | 늑대가 이빨을 드러내고 있지만 달려들지는 않습니다. 다른 한 마리는 무너진 헛간 앞에서 꼼짝도 하지 않습니다. 가만히 들어 보니 헛간 안에서 [whisper]아주 작은 소리[/whisper]가 납니다. | `bite`, `fed`, `speech`, `trust` |
 | [speech](../04_Dialogue_Database/beast_farm_wolves.md#node-speech) | `greet` 1번 | 「[wary]동쪽 굴. 저녁이 왔다. 새끼 넷. 하나는 안 깼다. 셋을 물고 뛰었다. 저기.[/wary]」 늑대가 헛간을 돌아봤다가, 다시 당신 냄새를 맡습니다. 「[wary]너. 탄 냄새. 사람이 불을 들고 오면 문다. [drop]불을 들었나.[/drop][/wary]」 | `bite`, `fed`, `leave` |
-| [trust](../04_Dialogue_Database/beast_farm_wolves.md#node-trust) | `greet` 2번 성공 | 늑대가 먼저 고개를 돌립니다. 그러자 헛간에서 새끼 셋이 기어 나오고, 그중 한 마리는 당신 장화 끈을 물고 늘어집니다. 어미가 새끼를 하나씩 물어 북쪽으로 옮깁니다. 이제 싸울 일은 없겠습니다. | 끝 |
+| [trust](../04_Dialogue_Database/beast_farm_wolves.md#node-trust) | `greet` 2번 성공 | 늑대가 먼저 고개를 돌립니다. 그러자 헛간에서 새끼 셋이 기어 나오고, 그중 한 마리는 당신 장화 끈을 물고 늘어집니다. 어미가 새끼를 하나씩 물어 북쪽으로 옮깁니다. | 끝 |
 | [leave](../04_Dialogue_Database/beast_farm_wolves.md#node-leave) | `speech` 1번 | 「강. 물고기.」 늑대가 코로 새끼 셋을 깨워 데리고 나갑니다. 그러다 한 번 멈춰 서서 당신을 돌아봅니다. 「동쪽 굴에 가면, 안 깬 하나가 있다. 밟지 마라.」 | 끝 |
 | [fed](../04_Dialogue_Database/beast_farm_wolves.md#node-fed) | `greet` 3번; `speech` 2번 | 늑대는 햄 냄새를 맡더니 한 입도 먹지 않고 헛간 안으로 물고 들어갑니다. 곧 안에서 서로 먹겠다고 다투는 소리가 납니다. 이윽고 새끼 셋이 배가 동그래져서는 어미를 따라 북쪽으로 떠납니다. | 끝 |
-| [bite](../04_Dialogue_Database/beast_farm_wolves.md#node-bite) | `greet` 2번 실패; `greet` 4번; `speech` 3번 | 늑대의 귀가 뒤로 납작하게 눕습니다. 두 마리가 헛간을 등지고 나란히 섭니다. 헛간에서 나던 작은 소리도 뚝 그쳤습니다. 이제 한 발짝도 물러서지 않을 겁니다. | 끝 |
+| [bite](../04_Dialogue_Database/beast_farm_wolves.md#node-bite) | `greet` 2번 실패; `greet` 4번; `speech` 3번 | 늑대의 귀가 뒤로 납작하게 눕습니다. 두 마리가 헛간을 등지고 나란히 섭니다. 헛간에서 나던 작은 소리도 뚝 그쳤습니다. | 끝 |
 
 ## voice.beast_grove_spiders
 
@@ -379,7 +379,7 @@
 | [unmoved](../04_Dialogue_Database/law_confront.md#node-unmoved) | `greet` 4번 실패 | 「[tired]그 말, 오늘만 세 번째예요. 다들 먹일 입이 있더라고요. 벌금은 {fine}닢 그대로예요.[/tired]」 | `greet` |
 | [insulted](../04_Dialogue_Database/law_confront.md#node-insulted) | `greet` 5번 실패; `greet` 6번 실패 | 상대의 표정이 굳더니 수첩에 줄 하나를 더 긋습니다. 「[angry]그렇게 나올 줄은 몰랐네요. 벌금을 더 적을게요. 이제 {fine}닢이에요.[/angry]」 | `greet` |
 | [jail](../04_Dialogue_Database/law_confront.md#node-jail) | `greet` 7번; `poor` 1번 | 당신은 좁은 방에 갇힙니다. 있는 것이라고는 짚 한 단과 물그릇 하나뿐입니다. 밖에서는 누가 밤새 같은 노래를 자꾸 틀리게 부릅니다. 아침에 문이 열렸을 때 훔친 물건은 사라졌고, 당신은 잠도 별로 자지 못했습니다. | — |
-| [flee](../04_Dialogue_Database/law_confront.md#node-flee) | `greet` 8번; `poor` 2번 | 발소리가 당신을 따라오다가 점점 멀어집니다. 그래도 얼굴은 이미 봤을 겁니다. 한동안은 이 근처에서 눈에 띄지 않는 게 좋겠습니다. | — |
+| [flee](../04_Dialogue_Database/law_confront.md#node-flee) | `greet` 8번; `poor` 2번 | 발소리가 당신을 따라오다가 점점 멀어집니다. 그래도 얼굴은 이미 보였습니다. | — |
 | [fight](../04_Dialogue_Database/law_confront.md#node-fight) | `greet` 9번 | 상대의 목소리가 낮아지고, 외투 자락이 뒤로 젖혀집니다. 「[stern]겨우 이런 일로 칼을. …그래요. [drop]그럼.[/drop][/stern]」 | — |
 
 ## voice.pick_blackmail

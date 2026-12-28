@@ -51,7 +51,7 @@
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/nl_marthe.md#node-greet) | 시작 | 여자가 번호표를 두 손으로 쥐고 앉아 있습니다. 「사백열둘 번 부르면 저예요. …이름이 아니라 번호라서 [smile]안 헷갈리고 좋아요.[/smile]」 번호표는 하도 만져서 숫자가 다 지워졌습니다. | `leave`, `name`, `son` |
-| [name](../04_Dialogue_Database/nl_marthe.md#node-name) | `greet` 1번 | 여자가 입을 엽니다. 아무 소리도 나오지 않습니다. 입 모양은 분명히 무언가를 말했습니다. 「…[surprise]아.[/surprise] 이건 맡겼지, 참.」 그리고 아무렇지 않게 웃습니다. 「찾으면 알려 드릴게요.」 | `son` |
+| [name](../04_Dialogue_Database/nl_marthe.md#node-name) | `greet` 1번 | 여자가 입을 엽니다. 입은 움직이는데 아무 소리도 나오지 않습니다. 「…[surprise]아.[/surprise] 이건 맡겼지, 참.」 그리고 아무렇지 않게 웃습니다. 「찾으면 알려 드릴게요.」 | `son` |
 | [son](../04_Dialogue_Database/nl_marthe.md#node-son) | `greet` 2번; `name` 1번; `again` 1번 | 「아들이 위에 서 있어요. 광장에. 꽃을 들고.」 여자가 손으로 키를 재 보입니다. 「여기 이름을 맡기면, 다음에 해가 뜰 때 깨워 준대요. [slow]그런데 걔 이름이 뭐였더라.[/slow] 그것도 같이 맡겼나 봐요. 한 집이니까.」 | `promise`, `truth` |
 | [truth](../04_Dialogue_Database/nl_marthe.md#node-truth) | `son` 1번 | 여자는 한참 번호표를 봅니다. 「…그럼 저는 [drop]뭘 산 거죠?[/drop]」 옆자리의 누군가가 자기 번호표를 뒤집어 봅니다. 그 옆 사람도 뒤집어 봅니다. | `promise` |
 | [promise](../04_Dialogue_Database/nl_marthe.md#node-promise) | `son` 2번; `truth` 1번 | 「그럼 하나만 부탁할게요.」 여자가 당신의 소매를 잡습니다. 「찾으면, [slow]저를 한번 불러 줘요.[/slow] 아무도 안 불러 준 지 오래됐거든요.」 | 끝 |

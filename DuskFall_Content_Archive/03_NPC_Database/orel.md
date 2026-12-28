@@ -89,7 +89,7 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/house_outpost.md#node-greet) | `cure` 2번; `free` 1번; `what` 1번; `convoy` 1번; `rehearsed` 1번; `iren` 1번 | 「[smile]어서 오십시오. 지치셨지요. 저녁의 집은 누구도 서두르게 하지 않습니다. 차 한 잔 드릴까요?[/smile]」<br>— 자동 판정 `orel_rehearsed`: 수사는 천막 자락이 다 걷히기도 전에 '지치셨지요'라고 말했습니다. 눈도 당신이 아니라 찻잔에 가 있습니다. 아무래도 누가 들어오든 하는 말인 것 같습니다.<br>— 자동 판정 `saw_iren_pause`: 천막 입구에 선 기사가 숨이 멎은 것처럼 잠깐 굳었다가, 다시 숨을 쉽니다. | `convoy`, `cure`, `iren`, `leave`, `rehearsed`, `what` |
+| [greet](../04_Dialogue_Database/house_outpost.md#node-greet) | `cure` 2번; `free` 1번; `what` 1번; `convoy` 1번; `rehearsed` 1번; `iren` 1번 | 「[smile]어서 오십시오. 지치셨지요. 저녁의 집은 누구도 서두르게 하지 않습니다. 차 한 잔 드릴까요?[/smile]」<br>— 자동 판정 `orel_rehearsed`: 수사는 천막 자락이 다 걷히기도 전에 '지치셨지요'라고 말했습니다. 눈도 당신이 아니라 찻잔에 가 있습니다.<br>— 자동 판정 `saw_iren_pause`: 천막 입구에 선 기사가 숨이 멎은 것처럼 잠깐 굳었다가, 다시 숨을 쉽니다. | `convoy`, `cure`, `iren`, `leave`, `rehearsed`, `what` |
 | [cure](../04_Dialogue_Database/house_outpost.md#node-cure) | `greet` 1번 | 오렐이 당신 손등의 반원을 보더니 들고 있던 찻주전자를 내려놓습니다. 「[smile]물론입니다. 아, 축복받은 표식이군요. 이건 병이 아니라 부르심입니다. 본원에 가시면 원장님께서 그 짐을 내려 주실 겁니다. 경계 안, 사흘 걸음입니다. …원장님 말씀으로는요.[/smile]」 | `free`, `greet` |
 | [free](../04_Dialogue_Database/house_outpost.md#node-free) | `cure` 1번 | 「저녁은 값을 받지 않습니다. 다만, 음, 가시는 길에 함께 갈 분들이 있어요. 아픈 분들이요. 호위를 서 주시면 저희야 감사하지요.」 | `greet` |
 | [what](../04_Dialogue_Database/house_outpost.md#node-what) | `greet` 2번 | 「요양원입니다. 죽어 가는 분들을 저녁 안으로 모십니다. 시간이 멈추어 아프지 않습니다. 끝을 조금 미루는 것뿐입니다. 누구에게나 미룰 권리가 있습니다.」 오렐은 단숨에 거기까지 말하고 나서야 숨을 쉽니다. 「[smile]…저는 이 대목이 제일 좋아요.[/smile]」 | `greet` |
@@ -108,10 +108,10 @@
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/orel_letters.md#node-greet) | 시작 | 책상 위에 편지 다섯 통이 흰 끈으로 묶여 있습니다. 맨 위 편지의 글씨가 낯익습니다. 당신이 아는 [b]오렐 수사[/b]의 글씨입니다. | `leave`, `read`, `seen` |
-| [seen](../04_Dialogue_Database/orel_letters.md#node-seen) | `greet` 2번 실패 | 당신이 빼낸 끈이 책상을 스치며 작은 소리를 냅니다. 원장은 여전히 등을 돌리고 있는데, 아무래도 다 알고 있는 것 같습니다. 원장: 「[smile]그 아이 글씨가 참 예쁘지요? 나중에 보여 드릴게요. [slow]나중에요.[/slow][/smile]」 | 끝 |
+| [seen](../04_Dialogue_Database/orel_letters.md#node-seen) | `greet` 2번 실패 | 당신이 빼낸 끈이 책상을 스치며 작은 소리를 냅니다. 원장은 여전히 등을 돌리고 있습니다. 원장: 「[smile]그 아이 글씨가 참 예쁘지요? 나중에 보여 드릴게요. [slow]나중에요.[/slow][/smile]」 | 끝 |
 | [read](../04_Dialogue_Database/orel_letters.md#node-read) | `greet` 1번; `greet` 2번 성공 | 「원장님께. 반쪽 해를 지닌 분들은 오늘 양초 셋과 마른 빵을 사셨습니다. 한 분은 잠을 못 주무십니다. 서쪽으로 가신답니다. 친절한 분들입니다. 꼭 [b]쉬게 해[/b] 드렸으면 합니다.」 당신들 이야기입니다. 다섯 통에 모두 당신들이 산 물건과 한 말, 가는 길이 적혀 있습니다. 그리고 끝에는 매번 '친절한 분들입니다'라고 되어 있습니다. | `blot`, `leave_read`, `swapped`, `taken` |
-| [swapped](../04_Dialogue_Database/orel_letters.md#node-swapped) | `read` 1번 성공 | 당신은 다섯 통을 옆에 펴 놓고 한 획씩 따라 씁니다. 마지막 줄도 똑같이 '친절한 분들입니다'로 맺습니다. 거기서 획이 조금 떨렸지만 괜찮을 겁니다. 오렐의 글씨도 꼭 그 자리에서 떨리니까요. | 끝 |
-| [blot](../04_Dialogue_Database/orel_letters.md#node-blot) | `read` 1번 실패 | 잉크가 번져서 '친절한'이라는 글자가 뭉개집니다. 이래서는 누구도 속지 않을 겁니다. 당신은 여섯 번째 편지를 불쏘시개로 쓰고, 다섯 통은 도로 묶어 둡니다. | 끝 |
+| [swapped](../04_Dialogue_Database/orel_letters.md#node-swapped) | `read` 1번 성공 | 당신은 다섯 통을 옆에 펴 놓고 한 획씩 따라 씁니다. 마지막 줄도 똑같이 '친절한 분들입니다'로 맺습니다. 거기서 획이 조금 떨렸습니다. 오렐의 글씨도 꼭 그 자리에서 떨립니다. | 끝 |
+| [blot](../04_Dialogue_Database/orel_letters.md#node-blot) | `read` 1번 실패 | 잉크가 번져서 '친절한'이라는 글자가 뭉개집니다. 당신은 여섯 번째 편지를 불쏘시개로 쓰고, 다섯 통은 도로 묶어 둡니다. | 끝 |
 | [taken](../04_Dialogue_Database/orel_letters.md#node-taken) | `read` 2번 | 당신은 편지 다섯 통을 품에 넣습니다. 다 합쳐도 마른 빵 한 쪽보다 얇습니다. | 끝 |
 | [leave_read](../04_Dialogue_Database/orel_letters.md#node-leave_read) | `read` 3번 | 당신은 끈을 원래대로 묶어 놓습니다. 두 번 돌리고 매듭을 한 번 지으니, 손댄 티가 나지 않습니다. | 끝 |
 | [leave](../04_Dialogue_Database/orel_letters.md#node-leave) | `greet` 3번 | 당신은 편지 묶음을 그대로 둡니다. 끈은 여전히 단단히 묶여 있습니다. | 끝 |

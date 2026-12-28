@@ -1,6 +1,6 @@
 # 전체 색인
 
-게임 커밋 `be9883bc`의 데이터다.
+게임 커밋 `797bcde1`의 데이터다.
 
 ## 콘텐츠 수와 상태
 
@@ -12,7 +12,7 @@
 | [퀘스트](05_Quest_Database/README.md) | 69 | 69 | — | — | — | — |
 | [이벤트](06_Event_Database/README.md) | 1598 | 1582 | — | — | 16 | — |
 | [아이템](07_Item_and_Equipment_Database/README.md) | 1045 | 1044 | — | — | 1 | — |
-| [몬스터](08_Combat_and_Character_Database/monsters.md) | 239 | 234 | — | — | 5 | — |
+| [몬스터](08_Combat_and_Character_Database/monsters.md) | 247 | 239 | — | — | 8 | — |
 | [주문](08_Combat_and_Character_Database/README.md) | 311 | 208 | — | — | 103 | — |
 | [클래스 기능](08_Combat_and_Character_Database/README.md) | 375 | 375 | — | — | — | — |
 

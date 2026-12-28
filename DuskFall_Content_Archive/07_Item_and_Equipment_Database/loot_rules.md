@@ -118,7 +118,7 @@
 
 ### bandits
 
-몬스터 bandit, tithe_collector, bandit_captain, broker_trick, salvage_diver, lasko_dunn · 정체 — · 맵 — · `data/content/loot_tables.json:507`
+몬스터 bandit, bandit_crossbowman, tithe_collector, bandit_captain, broker_trick, salvage_diver, lasko_dunn · 정체 — · 맵 — · `data/content/loot_tables.json:507`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -282,7 +282,7 @@
 
 ### captains
 
-몬스터 bandit_captain, goblin_boss, ashcloak_veteran, hourglass_guard, sand_weigher · 정체 — · 맵 — · `data/content/loot_tables.json:559`
+몬스터 bandit_captain, goblin_boss, ashcloak_veteran, ashcloak_archer, hourglass_guard, hourglass_crossbowman, sand_weigher · 정체 — · 맵 — · `data/content/loot_tables.json:559`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -394,7 +394,7 @@
 
 ### soldiers
 
-몬스터 vartan_guard, ashcloak_knight, ashcloak_veteran, hobgoblin_warrior, sayra_bell, marok_els · 정체 — · 맵 — · `data/content/loot_tables.json:588`
+몬스터 vartan_guard, vartan_crossbowman, ashcloak_knight, ashcloak_veteran, ashcloak_archer, hobgoblin_warrior, hobgoblin_archer, sayra_bell, marok_els · 정체 — · 맵 — · `data/content/loot_tables.json:588`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -512,7 +512,7 @@
 
 ### vartan_pay
 
-몬스터 vartan_guard, odric_vartan · 정체 — · 맵 — · `data/content/loot_tables.json:632`
+몬스터 vartan_guard, vartan_crossbowman, odric_vartan · 정체 — · 맵 — · `data/content/loot_tables.json:632`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -844,7 +844,7 @@
 
 ### guild
 
-몬스터 hourglass_guard, sand_weigher, debtor_blade, pit_houndmaster, salome_vayne, hadan_slowblade · 정체 — · 맵 — · `data/content/loot_tables.json:743`
+몬스터 hourglass_guard, hourglass_crossbowman, sand_weigher, debtor_blade, pit_houndmaster, salome_vayne, hadan_slowblade · 정체 — · 맵 — · `data/content/loot_tables.json:743`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1037,7 +1037,7 @@
 
 ### goblins
 
-몬스터 goblin_minion, goblin_warrior, goblin_boss, kobold_warrior · 정체 — · 맵 — · `data/content/loot_tables.json:810`
+몬스터 goblin_minion, goblin_warrior, goblin_archer, goblin_boss, kobold_warrior, kobold_flinger · 정체 — · 맵 — · `data/content/loot_tables.json:810`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1997,7 +1997,7 @@
 
 ### guards
 
-사람 — · 세력 — · 몬스터 vartan_guard, ashcloak_veteran, hourglass_guard, sand_weigher · 들켰을 때 `report` · `data/content/pockets.json:145`
+사람 — · 세력 — · 몬스터 vartan_guard, vartan_crossbowman, ashcloak_veteran, ashcloak_archer, hourglass_guard, hourglass_crossbowman, sand_weigher · 들켰을 때 `report` · `data/content/pockets.json:145`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|

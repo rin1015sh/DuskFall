@@ -52,7 +52,7 @@
 | [paid](../04_Dialogue_Database/cw_jailer.md#node-paid) | `greet` 3번 | 버그베어가 금화를 깨물어 보고, 아주 큰 소리로 말합니다. 「[grin]나 잔다! 엄청 깊이![/grin]」 | 끝 |
 | [no](../04_Dialogue_Database/cw_jailer.md#node-no) | `greet` 1번 실패; `greet` 2번 실패 | 두 눈이 다 열립니다. 「…너 털이 없네.」 생각하는 데 시간이 조금 걸립니다. 「[shout]침입자다![/shout]」 | 끝 |
 | [back](../04_Dialogue_Database/cw_jailer.md#node-back) | `greet` 4번 | 「교대 아니면 말 걸지 마…」 눈이 다시 스르르 감깁니다. | 끝 |
-| [again](../04_Dialogue_Database/cw_jailer.md#node-again) | 시작 | 버그베어가 목도리를 덮고 자고 있습니다. 진짜로 자는지는 알 수 없습니다. | 끝 |
+| [again](../04_Dialogue_Database/cw_jailer.md#node-again) | 시작 | 버그베어가 목도리를 덮고 자고 있습니다. | 끝 |
 
 ## 출입 제한 구역의 경고(같은 세력 공용)
 

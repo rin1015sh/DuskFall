@@ -53,7 +53,7 @@ flowchart TD
 
 `data/dialogues/tis_last_night.json:21` · 화자 티스 마르로우
 
-> 커튼 너머 침상에서 페르가 얕게 숨을 쉬고 있습니다. 해가 지려 하자, 멈춰 있던 병도 다시 흐르기 시작한 겁니다. 페르: 「[fade]로웨나? 거기 있어?[/fade]」 티스는 대답하지 못합니다. 대신 당신의 소매 끝을 잡고 놓지 않습니다.
+> 커튼 너머 침상에서 페르가 얕게 숨을 쉬고 있습니다. 해가 지려 하자, 멈춰 있던 병도 다시 흐르기 시작합니다. 페르: 「[fade]로웨나? 거기 있어?[/fade]」 티스는 대답하지 못합니다. 대신 당신의 소매 끝을 잡고 놓지 않습니다.
 
 도착 효과: 깃발 켬: [`tis_last_night_seen`](../10_World_State_and_Flags/flags_stuv.md#tis_last_night_seen)
 

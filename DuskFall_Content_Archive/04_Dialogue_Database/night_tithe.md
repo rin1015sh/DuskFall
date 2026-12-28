@@ -246,7 +246,7 @@ flowchart TD
 
 `data/dialogues/night_tithe.json:19` · 화자 모닥불 · **대화 끝**
 
-> 당신은 자리에 눕습니다. 멀리서 수레바퀴 소리가 들리는 것 같습니다. 가만히 들으니 바람이군요.
+> 당신은 자리에 눕습니다. 멀리서 수레바퀴 소리가 들립니다. 가만히 들으니 바람이군요.
 
 도착 효과: 깃발 켬: [`night_tithe`](../10_World_State_and_Flags/flags_klmn.md#night_tithe)
 

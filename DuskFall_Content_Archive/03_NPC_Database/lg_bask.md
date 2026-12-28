@@ -70,8 +70,8 @@
 | [page](../04_Dialogue_Database/lg_bask.md#node-page) | `greet` 1번 | 바스크가 제 장갑을 내려다봅니다. 엄지 쪽이 까맣게 그을려 있습니다. 「불쏘시개로는 아까운 글씨였네. 그뿐이야.」 그뿐이라면서도 그을린 자리를 자꾸만 문지릅니다. | `fight`, `terms`, `turn` |
 | [turn](../04_Dialogue_Database/lg_bask.md#node-turn) | `terms` 3번 성공; `page` 1번 성공; `tl_relief` 1번 | 바스크는 등불을 가만히 들여다보다가 맨손바닥으로 덮어 버립니다. 살 타는 냄새가 나고 방이 캄캄해집니다. 등불만 보던 눈이 이제야 어둠 속을 봅니다. 「[slow]…교대다. 다들 등 내려라.[/slow]」 그 말에 아래층에서 쇠 부딪는 소리가 하나씩 멎어 갑니다. | — |
 | [sell](../04_Dialogue_Database/lg_bask.md#node-sell) | `terms` 1번 | 바스크가 반쪽짜리 판결문을 받아, 이번에는 끝까지 태웁니다. 책상 위에 재가 떨어지고 그 옆으로 돈주머니가 밀려옵니다. 「[tired]사람 여섯에 글 서른 줄이야. 잘 바꿨다고 생각하게. [slow]나는 스무 밤째 그러고 있네.[/slow][/tired]」 | — |
-| [sell_full](../04_Dialogue_Database/lg_bask.md#node-sell_full) | `terms` 2번 | 바스크는 판결문을 펴서 끝까지 다 읽고 나서야 불을 붙입니다. 「[slow]…모든 형을 멈춘다, 라.[/slow]」 종이가 다 타서 불이 꺼질 때까지 손을 치우지 않습니다. 분명 뜨거웠을 겁니다. 「[tired]염병. 안 읽을걸 그랬네.[/tired]」 | — |
-| [quiet](../04_Dialogue_Database/lg_bask.md#node-quiet) | 시작 | 방에는 여전히 등불이 하나 켜져 있습니다. 바스크는 발소리를 들었을 텐데도 당신 쪽을 보지 않습니다. 「못 봤네. 가게.」 | 끝 |
+| [sell_full](../04_Dialogue_Database/lg_bask.md#node-sell_full) | `terms` 2번 | 바스크는 판결문을 펴서 끝까지 다 읽고 나서야 불을 붙입니다. 「[slow]…모든 형을 멈춘다, 라.[/slow]」 종이가 다 타서 불이 꺼질 때까지 손을 치우지 않습니다. 「[tired]염병. 안 읽을걸 그랬네.[/tired]」 | — |
+| [quiet](../04_Dialogue_Database/lg_bask.md#node-quiet) | 시작 | 방에는 여전히 등불이 하나 켜져 있습니다. 바스크는 당신 쪽을 보지 않습니다. 「못 봤네. 가게.」 | 끝 |
 | [dark](../04_Dialogue_Database/lg_bask.md#node-dark) | 시작 | 바스크는 불 꺼진 등을 무릎에 올려놓고 어둠 속에 앉아 있습니다. 「이상하군. [slow]어두우니까 문이 보여.[/slow]」 | 끝 |
 | [fight](../04_Dialogue_Database/lg_bask.md#node-fight) | `greet` 4번; `terms` 3번 실패; `terms` 4번; `terms` 6번 실패; `page` 1번 실패 | 바스크가 큰 등을 들고 일어서자 방 안의 그림자가 모두 한쪽으로 쓰러집니다. 「말로 될 거였으면 스무 밤 전에 됐어, [shake]시발.[/shake] 하던 대로 하세.」 | 끝 |
 | [tl_relief](../04_Dialogue_Database/lg_bask.md#node-tl_relief) | `terms` 6번 성공 | 바스크가 벌떡 일어나 열쇠 꾸러미를 내밀다가, 반쯤에서 손을 멈춥니다. 「[sad][tremble]…그 말을 스무 밤을 기다렸네.[/tremble] 해 줄 놈이 안 와서 여기까지 온 거야.[/sad]」 이윽고 꾸러미가 짤랑 소리를 내며 책상 위에 놓입니다. | `turn` |

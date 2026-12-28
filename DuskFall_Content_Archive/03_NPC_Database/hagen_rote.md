@@ -56,12 +56,12 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/db_hagen.md#node-greet) | 시작 | 구덩이 바닥에 커다란 [gold]종[/gold]이 기울어져 있고, 물에 불은 노인이 두 손으로 추를 붙들고 당깁니다. 노인이 추를 놓칠 때마다 종이 웁니다. 뒤꿈치로 버틴 자리는 돌인데도 움푹 파였으니, 아주 오랫동안 이러고 있었던 게 분명합니다. 「[tired]…오다? 수문, 아직인가? 조금만. [slow]조금만 더 붙들어.[/slow][/tired]」 | `peace`, `pull`, `rage`, `tl_last_note` |
-| [pull](../04_Dialogue_Database/db_hagen.md#node-pull) | `greet` 5번 | 쇠는 얼음처럼 차갑습니다. 그래도 둘이 당기니 추가 한 뼘쯤 움직입니다. 노인이 고개를 돌려 당신의 얼굴을 보는데, 아무래도 기다리던 얼굴이 아닌 것 같습니다. 「[surprise]…그럼, 오다는? 물은? [fade]저 물은 누가—[/fade][/surprise]」 노인은 천장을 올려다봅니다. 전에는 물이 차 있던 자리입니다. | `peace`, `rage`, `tl_hold` |
+| [greet](../04_Dialogue_Database/db_hagen.md#node-greet) | 시작 | 구덩이 바닥에 커다란 [gold]종[/gold]이 기울어져 있고, 물에 불은 노인이 두 손으로 추를 붙들고 당깁니다. 노인이 추를 놓칠 때마다 종이 웁니다. 뒤꿈치로 버틴 자리는 돌인데도 움푹 파였습니다. 「[tired]…오다? 수문, 아직인가? 조금만. [slow]조금만 더 붙들어.[/slow][/tired]」 | `peace`, `pull`, `rage`, `tl_last_note` |
+| [pull](../04_Dialogue_Database/db_hagen.md#node-pull) | `greet` 5번 | 쇠는 얼음처럼 차갑습니다. 그래도 둘이 당기니 추가 한 뼘쯤 움직입니다. 노인이 고개를 돌려 당신의 얼굴을 봅니다. 기다리던 얼굴이 아닙니다. 「[surprise]…그럼, 오다는? 물은? [fade]저 물은 누가—[/fade][/surprise]」 노인은 천장을 올려다봅니다. 전에는 물이 차 있던 자리입니다. | `peace`, `rage`, `tl_hold` |
 | [peace](../04_Dialogue_Database/db_hagen.md#node-peace) | `greet` 1번; `greet` 2번 성공; `greet` 3번 성공; `greet` 4번 성공; `pull` 1번 성공; `tl_last_note` 1번 | 노인의 굽은 손가락이 하나씩 펴지더니, 마침내 손이 추에서 떨어집니다. 「…[slow]그럼 다 올라갔나.[/slow]」 노인은 대답을 기다리지 않습니다. 구덩이 안에 서 있던 이들이 차례로 바닥에 앉고, 하겐이 맨 마지막으로 앉습니다. 종에 등을 기댄 모습이, 꼭 하루 일을 마친 사람 같습니다. | — |
 | [rage](../04_Dialogue_Database/db_hagen.md#node-rage) | `greet` 2번 실패; `greet` 3번 실패; `greet` 4번 실패; `greet` 6번; `greet` 7번 실패; `pull` 1번 실패 | 「아니야. 수문은 아직 열려 있어. [shake]애들이 계단에 있다고![/shake] [shout]염병할, 아직 시간이 있어![/shout]」 추가 벽을 치자, 물 한 방울 없는 구덩이에 물소리가 차오릅니다. 망자들이 하나둘 고개를 듭니다. | 끝 |
-| [tl_last_note](../04_Dialogue_Database/db_hagen.md#node-tl_last_note) | `greet` 7번 성공 | 노인의 손이 당신의 음을 따라 천천히 내려옵니다. 평생 종을 만든 사람이니, 그것이 종이 멎을 때 나는 소리라는 걸 귀가 먼저 알아들었을 겁니다. 추는 저 혼자 한 번 흔들리지만, 이번에는 벽에 닿지 않습니다. | `peace` |
-| [tl_hold](../04_Dialogue_Database/db_hagen.md#node-tl_hold) | `pull` 3번 성공 | 쇠가 당신의 가슴을 밀어붙입니다. 버티면 또 밀고, 그래도 버티자 마침내 더는 밀지 않습니다. 종소리가 빠져나간 구덩이는 조용합니다. 노인이 당신의 어깨를 툭툭 두드려 줍니다. 일 잘하는 일꾼에게 하던 버릇인 모양입니다. | `peace` |
+| [tl_last_note](../04_Dialogue_Database/db_hagen.md#node-tl_last_note) | `greet` 7번 성공 | 노인의 손이 당신의 음을 따라 천천히 내려옵니다. 종이 멎을 때 나는 소리입니다. 추는 저 혼자 한 번 흔들리지만, 이번에는 벽에 닿지 않습니다. | `peace` |
+| [tl_hold](../04_Dialogue_Database/db_hagen.md#node-tl_hold) | `pull` 3번 성공 | 쇠가 당신의 가슴을 밀어붙입니다. 버티면 또 밀고, 그래도 버티자 마침내 더는 밀지 않습니다. 종소리가 빠져나간 구덩이는 조용합니다. 노인이 당신의 어깨를 툭툭 두드려 줍니다. | `peace` |
 
 ## 전투 중의 말
 

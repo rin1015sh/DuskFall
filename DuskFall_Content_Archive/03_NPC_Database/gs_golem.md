@@ -53,7 +53,7 @@
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/gs_golem.md#node-greet) | 시작 | 돌로 된 일꾼이 돌을 안고 서 있습니다. 눈빛이 당신을 향합니다. 「[slow]하나 더?[/slow]」 | `leave`, `order`, `who` |
-| [who](../04_Dialogue_Database/gs_golem.md#node-who) | `greet` 1번 | 「하나 더.」 골렘이 고개를 끄덕입니다. 그러고는 돌을 내려다봅니다. 품에 안은 돌에 작은 얼굴이 새겨져 있습니다. 심심했던 모양입니다. 「…하나 더.」 | `leave`, `order` |
+| [who](../04_Dialogue_Database/gs_golem.md#node-who) | `greet` 1번 | 「하나 더.」 골렘이 고개를 끄덕입니다. 그러고는 돌을 내려다봅니다. 품에 안은 돌에 작은 얼굴이 새겨져 있습니다. 「…하나 더.」 | `leave`, `order` |
 | [order](../04_Dialogue_Database/gs_golem.md#node-order) | `greet` 2번; `who` 1번; `top` 1번; `clear` 1번; `help` 1번 | 골렘이 돌을 내려놓고 귀가 있을 자리를 당신 쪽으로 기울입니다. 한 마디도 놓치지 않을 기세입니다. | `clear`, `help`, `leave`, `right`, `top` |
 | [top](../04_Dialogue_Database/gs_golem.md#node-top) | `order` 1번; `order` 5번 실패 | 골렘이 달려가 부서진 단 [b]맨 위[/b]에 돌을 올립니다. 돌은 삐뚤어진 자리에서 잠깐 버티다가 굴러떨어집니다. 골렘이 그것을 주워 옵니다. 「하나 더?」 | `leave`, `order` |
 | [clear](../04_Dialogue_Database/gs_golem.md#node-clear) | `order` 2번 | 골렘이 부서진 돌을 나릅니다. 깨진 기둥도, 금 간 기둥도 나릅니다. 그러고는 당신 앞에 서서, 당신 파티의 멍든 데를 유심히 봅니다. 「[whisper]하나 더…?[/whisper]」 | `leave`, `order` |
@@ -61,5 +61,5 @@
 | [right](../04_Dialogue_Database/gs_golem.md#node-right) | `order` 4번; `order` 5번 성공 | 골렘의 눈빛이 [b]환해집니다.[/b] 열다섯 해 동안 처음 들어 보는, 끝이 있는 명령입니다. | `laid`, `laid0` |
 | [laid0](../04_Dialogue_Database/gs_golem.md#node-laid0) | `right` 2번 | 첫 단. 둘째 단. 셋째 단. 돌이 반듯하게 물립니다. 그리고 큰 손 둘이 위에서 내려와 셋을 한꺼번에 밀어 버립니다. 골렘은 굴러온 돌을 내려다봅니다. 「…하나 더.」 | 끝 |
 | [laid](../04_Dialogue_Database/gs_golem.md#node-laid) | `right` 1번 | 첫 단. 둘째 단. 셋째 단. 골렘이 마지막 돌을 손바닥으로 두드려 앉힙니다. 아무것도 떨어지지 않습니다. 골렘은 빈 두 팔을 내려다보고, 위를 보고, 다시 팔을 봅니다. 「하나….」 그러고는 [b]처음 해 보는 말[/b]을 합니다. 「[proud]끝.[/proud]」 | 끝 |
-| [done](../04_Dialogue_Database/gs_golem.md#node-done) | 시작 | 골렘이 빈손으로 해를 보고 서 있습니다. 손을 어디에 두어야 할지 모르는 것 같습니다. 「[smile]끝.[/smile]」 | 끝 |
+| [done](../04_Dialogue_Database/gs_golem.md#node-done) | 시작 | 골렘이 빈손으로 해를 보고 서 있습니다. 「[smile]끝.[/smile]」 | 끝 |
 | [leave](../04_Dialogue_Database/gs_golem.md#node-leave) | `greet` 3번; `who` 2번; `order` 6번; `top` 2번; `clear` 2번; `help` 2번 | 「하나 더.」 골렘이 돌을 고쳐 안습니다. | 끝 |

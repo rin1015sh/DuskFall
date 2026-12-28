@@ -51,4 +51,4 @@
 | [hand](../04_Dialogue_Database/sq_winny.md#node-hand) | `again` 2번; `look` 2번 | 아이가 당신의 손가락 두 개를 꽉 쥐고 걷기 시작합니다. 갈림길마다 멈춰 서서 코를 킁킁거립니다. 「여기 아니야. …여기도 아니야. [smile]여기다![/smile] 물 냄새!」 아이가 끄는 쪽은 다리 서쪽의 개울가입니다. | 끝 |
 | [dog](../04_Dialogue_Database/sq_winny.md#node-dog) | `again` 3번; `look` 3번 | 아이가 벌떡 일어섭니다. 「[surprise]콩이 봤어?![/surprise]」 멀리서 개 한 마리가 짖자, 아이가 두 손을 모아 소리칩니다. 「[shout]콩이야아![/shout]」 짖는 소리가 두 배로 커집니다. 다리 서쪽, 개울가입니다. | 끝 |
 | [alone](../04_Dialogue_Database/sq_winny.md#node-alone) | `again` 5번; `look` 4번 | 아이는 당신의 얼굴을 한참 보다가 돌에서 내려옵니다. 「…응.」 그러고는 길을 따라 걸어갑니다. 갈림길에서 한 번 멈추고, 당신이 아는 한 틀린 쪽으로 갑니다. | 끝 |
-| [busy](../04_Dialogue_Database/sq_winny.md#node-busy) | `greet` 3번; `again` 6번; `look` 5번 | 「응. 나 [b]여기[/b] 있을게.」 아이가 돌을 손바닥으로 탁탁 두드립니다. 당신이 잊어버릴까 봐 그러는 것 같습니다. | 끝 |
+| [busy](../04_Dialogue_Database/sq_winny.md#node-busy) | `greet` 3번; `again` 6번; `look` 5번 | 「응. 나 [b]여기[/b] 있을게.」 아이가 돌을 손바닥으로 탁탁 두드립니다. | 끝 |

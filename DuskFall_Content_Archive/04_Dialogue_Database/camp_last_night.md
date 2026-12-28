@@ -586,7 +586,7 @@ flowchart TD
 
 `data/dialogues/camp_last_night.json:34` · 화자 마지막 야영
 
-> 레오닉이 멀쩡한 모자를 두 번이나 고쳐 씁니다. 칭찬을 들으면 어쩔 줄을 모르는 모양입니다. 레오닉: 「[surprise]아. 그. 예. …날씨가 참. 저녁이군요.[/surprise]」
+> 레오닉이 멀쩡한 모자를 두 번이나 고쳐 씁니다. 레오닉: 「[surprise]아. 그. 예. …날씨가 참. 저녁이군요.[/surprise]」
 
 도착 효과: 깃발 켬: [`night_leonic`](../10_World_State_and_Flags/flags_klmn.md#night_leonic)
 
@@ -790,7 +790,7 @@ flowchart TD
 
 `data/dialogues/camp_last_night.json:51` · 화자 마지막 야영
 
-> 오르소: 「거의. 끝 소절만 비워 놨어.」 그가 이번에는 천천히 말합니다. 겁을 먹지 않았거나, 겁먹은 채로도 괜찮은 것 같습니다. 「[smile]내일 끝나고 같이 채우자. 비워 둬야 [slow]돌아올 핑계[/slow]가 있지.[/smile]」
+> 오르소: 「거의. 끝 소절만 비워 놨어.」 그가 이번에는 천천히 말합니다. 「[smile]내일 끝나고 같이 채우자. 비워 둬야 [slow]돌아올 핑계[/slow]가 있지.[/smile]」
 
 도착 효과: 깃발 켬: [`night_orso`](../10_World_State_and_Flags/flags_klmn.md#night_orso) / 깃발 켬: [`vow_orso`](../10_World_State_and_Flags/flags_stuv.md#vow_orso) / {"type": "favor", "who": "orso", "add": 5, "ko": "{\"type\": \"favor\", \"who\": \"orso\", \"add\": 5}"}
 

@@ -55,5 +55,5 @@
 | [sold](../04_Dialogue_Database/sq_odette.md#node-sold) | `greet` 5번 | 오데트가 짧게 웃습니다. 「얼마 받았어요? [slow]…내가 산 값의 반도 안 되네.[/slow] 다음에는 나한테 먼저 와요. 더 쳐줄게.」 웃음이 가신 얼굴로 그녀는 가느다란 반지를 뽑아 줍니다. 「칼레단의 '마지막 잔'에 페렌이라는 사람이 있을 거예요. 이거나 돌려줘요.」 | 끝 |
 | [after](../04_Dialogue_Database/sq_odette.md#node-after) | 시작 | 오데트가 의자에 기대어 당신에게 손을 흔듭니다. 「아직 안 갔어요? [grin]그 사람은 기다리는 걸 잘해요. 나는 못하고.[/grin]」 | `gave`, `leave` |
 | [gave](../04_Dialogue_Database/sq_odette.md#node-gave) | `after` 1번 | 오데트는 오래 말이 없습니다. 「…웃던가요, 그 사람?」 당신이 그렇다고 하자, 그녀는 가느다란 반지를 뽑아 당신의 손에 올려놓습니다. 「[slow]그럼 됐어요.[/slow] 페렌한테는 이것만.」 | 끝 |
-| [shut](../04_Dialogue_Database/sq_odette.md#node-shut) | 시작 | 오데트는 눈을 감고 있습니다. 자는 것 같지는 않습니다. | 끝 |
+| [shut](../04_Dialogue_Database/sq_odette.md#node-shut) | 시작 | 오데트는 눈을 감고 있습니다. 눈꺼풀이 이따금 움직입니다. | 끝 |
 | [leave](../04_Dialogue_Database/sq_odette.md#node-leave) | `greet` 6번; `after` 2번 | 「[smile]천천히 다녀요.[/smile] 장터에서 그런 말 하는 사람은 나밖에 없을걸요.」 | 끝 |

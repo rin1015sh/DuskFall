@@ -61,8 +61,8 @@
 | [filed](../04_Dialogue_Database/lm_trick.md#node-filed) | `offer` 2번 | 손가락 위를 구르던 동전이 멈춥니다. 「[stern]…모르고 온 거야? 골목 깨진 등 밑을 봐. 나는 그걸 보고 나서 이 일을 시작했어. 그 전에는 그냥 도둑이었고.[/stern]」 | `bye` |
 | [again](../04_Dialogue_Database/lm_trick.md#node-again) | 시작 | 「[grin]빈손이네. 서두를 건 없어. 이 땅에서 제일 흔한 게 낮이니까.[/grin]」 | `bye`, `offer` |
 | [ring](../04_Dialogue_Database/lm_trick.md#node-ring) | 시작 | 트릭이 동전을 떨어뜨리고는 줍지도 않습니다. 반지 쪽으로 손을 내밀다가 도로 거둡니다. 「[surprise]…염병, 진짜 가져왔네. [slow]그거 우리 할머니 거야.[/slow] 처음 들어온 사람. 묻어 주려고. 믿든 안 믿든 사백은 사백이고.[/surprise]」 | `given`, `keep`, `true`, `unsure` |
-| [true](../04_Dialogue_Database/lm_trick.md#node-true) | `ring` 1번 성공 | 트릭은 반지를 보지 않으려고 애쓰고 있습니다. 값을 매기는 장사꾼이라면 오히려 뚫어져라 보았을 겁니다. | `gift`, `given`, `keep` |
-| [unsure](../04_Dialogue_Database/lm_trick.md#node-unsure) | `ring` 1번 실패 | 당신은 트릭의 표정을 읽지 못합니다. 손이 떨리는 것은 보이는데, 욕심 때문인지 다른 것 때문인지는 알 수 없습니다. | `given`, `keep` |
+| [true](../04_Dialogue_Database/lm_trick.md#node-true) | `ring` 1번 성공 | 트릭은 반지를 보지 않으려고 애쓰고 있습니다. | `gift`, `given`, `keep` |
+| [unsure](../04_Dialogue_Database/lm_trick.md#node-unsure) | `ring` 1번 실패 | 당신은 트릭의 표정을 읽지 못합니다. 손이 떨리고 있습니다. | `given`, `keep` |
 | [given](../04_Dialogue_Database/lm_trick.md#node-given) | `ring` 2번; `true` 2번; `unsure` 1번; `keep` 2번 | 돈주머니에는 정확히 사백이 들어 있습니다. 트릭은 세어 보라는 말도 하지 않습니다. 골목 벽에서 벽돌 하나를 빼내 그 안에 반지를 넣고는, 벽돌을 도로 끼워 막습니다. 「[sad]가게 하나 차릴까 했는데. 오늘은 그냥 쉬련다.[/sad]」 | — |
 | [gift](../04_Dialogue_Database/lm_trick.md#node-gift) | `true` 1번 | 트릭은 무슨 말을 하려다가 그만둡니다. 돈주머니 대신 허리띠에서 작은 병 셋을 풀어 당신에게 내밉니다. 「도둑 물건이지만 깨끗한 거야.」 그러고는 벽에서 벽돌 하나를 빼내 반지를 넣고, 다시 제자리에 끼워 놓습니다. | — |
 | [keep](../04_Dialogue_Database/lm_trick.md#node-keep) | `ring` 3번; `true` 3번; `unsure` 2번 | 벽에 기대 있던 칼잡이 둘이 몸을 일으킵니다. 트릭의 얼굴에서도 웃음기가 가셨습니다. 「[stern]그건 안 돼. 딴 건 다 돼도 [b]그건 안 돼.[/b][/stern]」 | `backed`, `fight`, `given` |

@@ -30,7 +30,7 @@
 
 `hill` · 구역 · `data/maps/hill_path.json:207`
 
-- 적: 고블린 전사 ×4; 고블린 두목 ×1
+- 적: 고블린 검사 ×4; 고블린 두목 ×1
 - 살펴볼 것: 고지 사수 자리(감지 DC 10)
 - 물체·장치: 쏟아지는 통 2개(`oil_barrel`, `puddle_barrel`); 상자·담긴 물건(잠김) 1개(`cave_chest`)
 
@@ -42,7 +42,7 @@
 
 | 자리 | 적 | 수 | 등장 조건 | 특징 | 원본 |
 |---|---|---|---|---|---|
-| 바위 언덕 | 고블린 전사 (`goblin_warrior`) | 4 | 항상 | — | `319` |
+| 바위 언덕 | 고블린 검사 (`goblin_warrior`) | 4 | 항상 | — | `319` |
 | 바위 언덕 | 고블린 두목 (`goblin_boss`) | 1 | 항상 | — | `358` |
 
 전투 구역을 정리하면 경험치와 「구역 정리」 기록이 남는 곳: 바위 언덕(`hill`)
@@ -83,17 +83,17 @@
 
 | 아이템 | 어디서 |
 |---|---|
-| [고블린 노리개](../07_Item_and_Equipment_Database/item_material.md#goblin_trinket) | 시체 — 고블린 전사 3명(총 ×3) |
-| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `cave_chest`(잠김 DC 15) ×25<br>시체 — 고블린 두목 `cave_guard` ×9<br>시체 — 고블린 전사 2명(총 ×12) |
+| [고블린 노리개](../07_Item_and_Equipment_Database/item_material.md#goblin_trinket) | 시체 — 고블린 검사 3명(총 ×3) |
+| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `cave_chest`(잠김 DC 15) ×25<br>시체 — 고블린 두목 `cave_guard` ×9<br>시체 — 고블린 검사 2명(총 ×12) |
 | [낡은 허리띠](../07_Item_and_Equipment_Database/item_misc.md#leather_belt) | 시체 — 고블린 두목 `cave_guard` |
-| [녹슨 못 한 줌](../07_Item_and_Equipment_Database/item_misc.md#rusty_nails) | 시체 — 고블린 전사 `hill_archer_b` |
-| [단궁](../07_Item_and_Equipment_Database/basic_weapons_armor.md#shortbow) | 시체 — 고블린 두목 `cave_guard`<br>시체 — 고블린 전사 4명(총 ×4) |
-| [단단한 치즈 조각](../07_Item_and_Equipment_Database/item_food.md#hard_cheese_wedge) | 시체 — 고블린 전사 `hill_archer_a` |
-| [라즈베리](../07_Item_and_Equipment_Database/item_food.md#raspberry) | 시체 — 고블린 전사 `mound_goblin` |
+| [녹슨 못 한 줌](../07_Item_and_Equipment_Database/item_misc.md#rusty_nails) | 시체 — 고블린 검사 `hill_archer_b` |
+| [단궁](../07_Item_and_Equipment_Database/basic_weapons_armor.md#shortbow) | 시체 — 고블린 두목 `cave_guard`<br>시체 — 고블린 검사 4명(총 ×4) |
+| [단단한 치즈 조각](../07_Item_and_Equipment_Database/item_food.md#hard_cheese_wedge) | 시체 — 고블린 검사 `hill_archer_a` |
+| [라즈베리](../07_Item_and_Equipment_Database/item_food.md#raspberry) | 시체 — 고블린 검사 `mound_goblin` |
 | [번개 저항의 영약](../07_Item_and_Equipment_Database/item_potion.md#elixir_of_lightning_resistance) | 시체 — 고블린 두목 `cave_guard` |
-| [뼈 호루라기](../07_Item_and_Equipment_Database/item_material.md#bone_whistle) | 시체 — 고블린 전사 `path_goblin` |
-| [시미터](../07_Item_and_Equipment_Database/basic_weapons_armor.md#scimitar) | 시체 — 고블린 두목 `cave_guard`<br>시체 — 고블린 전사 4명(총 ×4) |
-| [짐승 송곳니](../07_Item_and_Equipment_Database/item_material.md#beast_fang) | 시체 — 고블린 전사 `path_goblin` |
+| [뼈 호루라기](../07_Item_and_Equipment_Database/item_material.md#bone_whistle) | 시체 — 고블린 검사 `path_goblin` |
+| [시미터](../07_Item_and_Equipment_Database/basic_weapons_armor.md#scimitar) | 시체 — 고블린 두목 `cave_guard`<br>시체 — 고블린 검사 4명(총 ×4) |
+| [짐승 송곳니](../07_Item_and_Equipment_Database/item_material.md#beast_fang) | 시체 — 고블린 검사 `path_goblin` |
 | [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) | 물체·상자 `cave_chest`(잠김 DC 15) |
-| [향 몇 자루](../07_Item_and_Equipment_Database/item_misc.md#incense_stick) | 시체 — 고블린 전사 `path_goblin` |
-| [횃불 밑동](../07_Item_and_Equipment_Database/item_misc.md#torch_stub) | 시체 — 고블린 전사 `hill_archer_a` |
+| [향 몇 자루](../07_Item_and_Equipment_Database/item_misc.md#incense_stick) | 시체 — 고블린 검사 `path_goblin` |
+| [횃불 밑동](../07_Item_and_Equipment_Database/item_misc.md#torch_stub) | 시체 — 고블린 검사 `hill_archer_a` |

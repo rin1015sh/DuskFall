@@ -35,7 +35,7 @@ flowchart TD
   n0["greet<br/>토르방이 나무 말을 불빛에 비춰 보고 있…"]
   n1(["pal<br/>「…안다. 그래서 너한테 말하는 거다.」…<br/>⚑bond_torvan_3"])
   class n1 fin
-  n2(["off<br/>토르방도 고개를 끄덕입니다. 말이 많지 …<br/>⚑bond_torvan_3"])
+  n2(["off<br/>토르방도 고개를 끄덕입니다.<br/>⚑bond_torvan_3"])
   class n2 fin
   n3["love<br/>토르방이 나무 말을 무릎에 놓고 있습니다…"]
   n4(["good<br/>토르방이 주머니에서 깎다 만 나무 하나를…<br/>⚑bond_torvan_3<br/>⚑true_torvan"])
@@ -76,7 +76,7 @@ flowchart TD
 
 `data/dialogues/bond_torvan_3.json:14` · 화자 토르방 · **대화 끝**
 
-> 토르방도 고개를 끄덕입니다. 말이 많지 않아서 좋다는 뜻인 것 같습니다.
+> 토르방도 고개를 끄덕입니다.
 
 도착 효과: 깃발 켬: [`bond_torvan_3`](../10_World_State_and_Flags/flags_abc.md#bond_torvan_3)
 

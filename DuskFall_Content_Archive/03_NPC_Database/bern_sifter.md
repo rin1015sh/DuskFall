@@ -51,13 +51,13 @@
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/lm_bern.md#node-greet) | 시작 | 베른이 야적장 상자에 앉아 있습니다. 장갑 낀 두 손을 무릎에 올려놓았는데, 서로 닿지 않게 하려는 듯 멀찍이 벌려 두었습니다. 「[wary]창고 일꾼입니다. 별것 안 옮겨요.[/wary]」 | `bye`, `shut`, `told` |
-| [shut](../04_Dialogue_Database/lm_bern.md#node-shut) | `greet` 3번 실패 | 베른이 두 손을 얼른 겨드랑이에 넣어 감춥니다. 거친 손을 부끄러워하는 것치고는 너무 서두르는 것 같습니다. 「[wary]거칠어서요.[/wary]」 | `bye` |
+| [shut](../04_Dialogue_Database/lm_bern.md#node-shut) | `greet` 3번 실패 | 베른이 두 손을 얼른 겨드랑이에 넣어 감춥니다. 「[wary]거칠어서요.[/wary]」 | `bye` |
 | [told](../04_Dialogue_Database/lm_bern.md#node-told) | `greet` 1번; `greet` 2번; `greet` 3번 성공 | 베른은 대답을 미루다가, 제 장갑을 내려다보며 입을 엽니다. 「[sad]…지난달에 아는 손이 올라왔어요. 우리 동네 우편 마차 몰던 이. 손등에 덴 자국이 있어서 알았습니다. 상에 올라온 걸 보고도 줄을 들었어요. [slow]왼손부터 하는 게 규칙이라, 오른손은 아직 있습니다.[/slow][/sad]」 베른이 허리춤에서 열쇠를 꺼냅니다. 「[sad]문은 열어 두겠습니다. 가서 보세요. 저는 못 내려가요.[/sad]」 | `afraid`, `bye`, `witness` |
 | [witness](../04_Dialogue_Database/lm_bern.md#node-witness) | `told` 1번 성공; `told` 3번; `again` 1번 성공 | 베른이 장갑 낀 손을 내려다봅니다. 「[sad]벗어야겠지요. 보여 주려면.[/sad]」 장갑 손가락 끝을 하나씩 당겨 보더니, 마음을 정했는지 고개를 끄덕입니다. 「[stern]종을 치세요. [drop]가겠습니다.[/drop][/stern]」 | — |
 | [afraid](../04_Dialogue_Database/lm_bern.md#node-afraid) | `told` 1번 실패; `again` 1번 실패 | 「사람들이 제 손을 보면… [tremble]아니. 못 합니다.[/tremble] 문은 열어 뒀어요. 그건 할 수 있었습니다.」 | `bye` |
 | [again](../04_Dialogue_Database/lm_bern.md#node-again) | 시작 | 베른은 말하면서도 야적장 쪽으로는 눈을 돌리지 않습니다. 「[sad]문은 열려 있습니다.[/sad]」 | `afraid`, `witness` |
 | [signed](../04_Dialogue_Database/lm_bern.md#node-signed) | 시작 | 베른이 당신 목에 걸린 인장을 알아봅니다. 「[tired]…그렇군요.[/tired]」 더 묻지 않고 장갑을 도로 낍니다. 「[tired]내일도 내려가야겠네요.[/tired]」 | — |
-| [gloves](../04_Dialogue_Database/lm_bern.md#node-gloves) | 시작 | 베른이 오늘은 맨손입니다. 손금마다 호박빛 가루가 박혀 있는데, 씻는다고 빠질 것 같지 않습니다. 벗어 둔 장갑은 깨끗이 빨아 놓았습니다. 「이제 필요 없습니다. 저는 밀밭에 가 있으려고요. 세워 놓은 사람들 어깨에 먼지가 앉아서. 털어 줄 사람은 있어야지요.」 | — |
+| [gloves](../04_Dialogue_Database/lm_bern.md#node-gloves) | 시작 | 베른이 오늘은 맨손입니다. 손금마다 호박빛 가루가 박혀 있습니다. 벗어 둔 장갑은 깨끗이 빨아 놓았습니다. 「이제 필요 없습니다. 저는 밀밭에 가 있으려고요. 세워 놓은 사람들 어깨에 먼지가 앉아서. 털어 줄 사람은 있어야지요.」 | — |
 | [done](../04_Dialogue_Database/lm_bern.md#node-done) | 시작 | 베른은 밀밭에서 막 돌아왔습니다. 소매에 먼지가 잔뜩 묻어 있습니다. 「다 털었습니다. 내일이면 또 앉겠지요. 그럼 내일 또 갑니다.」 | — |
 | [bye](../04_Dialogue_Database/lm_bern.md#node-bye) | `greet` 4번; `shut` 1번; `told` 2번; `afraid` 1번 | 베른은 두 손이 서로 닿지 않게 벌린 채 그대로 앉아 있습니다. | 끝 |
 

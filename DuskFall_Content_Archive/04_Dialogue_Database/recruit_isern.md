@@ -116,7 +116,7 @@ flowchart TD
 
 자동 판정(숨은 굴림) 비전학 DC 13 성공 → 태그 [`inscription_dusk_rune`](../10_World_State_and_Flags/flags_ghij.md#inscription_dusk_rune), 덧붙는 글:
 
-> 비문 끝에 누가 나중에 덧새긴 문양이 있습니다. 반원 아래로 줄이 몇 개 뻗은 모양인데, 당신 손등의 [gold]낙인[/gold]과 닮았습니다.
+> 비문 끝에 누가 나중에 덧새긴 문양이 있습니다. 반원 아래로 줄이 몇 개 뻗었습니다. 당신 손등의 [gold]낙인[/gold]과 닮았습니다.
 
 도착 효과: 깃발 켬: [`isern_met`](../10_World_State_and_Flags/flags_ghij.md#isern_met)
 
@@ -267,7 +267,7 @@ flowchart TD
 
 `data/dialogues/recruit_isern.json:72` · 화자 이세른 몰라스
 
-> 이세른의 펜이 '안쪽'에서 멈춥니다. 「'닫는 손은 안쪽에 남는다.' …[slow]안쪽.[/slow]」 그 낱말을 적는데 글씨가 다른 줄보다 작습니다. 본인은 모르는 것 같습니다.
+> 이세른의 펜이 '안쪽'에서 멈춥니다. 「'닫는 손은 안쪽에 남는다.' …[slow]안쪽.[/slow]」 그 낱말을 적는데 글씨가 다른 줄보다 작습니다. 본인은 모릅니다.
 
 도착 효과: 깃발 켬: [`isern_got_bridge`](../10_World_State_and_Flags/flags_ghij.md#isern_got_bridge)
 

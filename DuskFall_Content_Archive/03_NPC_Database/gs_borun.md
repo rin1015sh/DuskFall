@@ -61,7 +61,7 @@
 | [belt](../04_Dialogue_Database/gs_borun.md#node-belt) | `wind` 3번; `golem` 1번; `pushed` 1번; `knew` 1번; `stopped` 2번 | 「내 허리띠를 쓰시오. 사람한테는 줄일 거요.」 거인이 허리띠를 풀어 벼랑 위로 휙 던집니다. 못에 [b]한 번에[/b] 걸립니다. 거인은 한 손으로 바지춤을 잡습니다. 「[whisper]너무 오래 걸리지는 마시오.[/whisper]」 | 끝 |
 | [pushed](../04_Dialogue_Database/gs_borun.md#node-pushed) | `wind` 2번 | 거인이 당신을 봅니다. 그리고 위를 봅니다. 「바람이 [slow]손이 있소?[/slow]」 그는 떨어진 돌에 자기 손을 대어 봅니다. 손자국이 조금 작습니다. 「…[drop]바람이라고 해 두겠소.[/drop]」 | `belt`, `knew` |
 | [knew](../04_Dialogue_Database/gs_borun.md#node-knew) | `pushed` 2번 | 「삼 년 전에 한 번, 비가 왔소. 해가 선 뒤로 처음으로.」 거인이 손바닥을 위로 폅니다. 「[slow]맨 위에만 왔소.[/slow] 가서 물어보면 가 버릴까 봐, 묻지 않았소.」 | `belt`, `leave` |
-| [again](../04_Dialogue_Database/gs_borun.md#node-again) | 시작 | 거인이 끌질을 멈추고 옆으로 비켜 앉습니다. 산이 비켜 앉는 것 같습니다. 「[slow]쉬었다 가시오.[/slow]」 | `graves`, `leave`, `needle`, `truth`, `why`, `wind`, `years` |
+| [again](../04_Dialogue_Database/gs_borun.md#node-again) | 시작 | 거인이 끌질을 멈추고 옆으로 비켜 앉습니다. 「[slow]쉬었다 가시오.[/slow]」 | `graves`, `leave`, `needle`, `truth`, `why`, `wind`, `years` |
 | [years](../04_Dialogue_Database/gs_borun.md#node-years) | `again` 5번 | 「알고 있소. 나도 세오. 돌장이가 수를 못 셀 것 같소?」 거인이 [smile]웃습니다.[/smile] 돌 굴러가는 소리가 납니다. 「위다한테는 말하지 마시오. [slow]날마다 '가까워졌다'고 해 주는데, 그 말이 좋소.[/slow]」 | `anyway`, `leave` |
 | [anyway](../04_Dialogue_Database/gs_borun.md#node-anyway) | `years` 1번 | 「앉아 있으면 [slow]기다리는 것[/slow]이고, 쌓고 있으면 [slow]가는 것[/slow]이오.」 끌이 다시 울립니다. | `leave` |
 | [needle](../04_Dialogue_Database/gs_borun.md#node-needle) | `again` 6번 | 거인이 손을 눈 위에 얹고 오래 봅니다. 「…그렇구나.」 그가 자기가 쌓은 계단을 내려다봅니다. 삼백마흔두 자를. 「[drop]그럼 옆으로 놓았어야 했소.[/drop]」 | `leave`, `stop` |

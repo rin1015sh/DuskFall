@@ -1345,7 +1345,7 @@
 - 설명: 자연 +1 / 생존 +1
 - 데이터 메모: 자연 +1, 생존 +1.
 - 값 40 gp · 무게 0.05 kg · 상점 무작위 진열에서 빠짐(unique)
-- 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 이름 있는 전리품 — 산적 `toll_boss`
+- 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 이름 있는 전리품 — 산적 칼잡이 `toll_boss`
 - 쓰는 곳: 장비하면 효과
 - 아이콘 `assets/icons/items.png#1129(x=432,y=1680,48px)` · 원본 `data/content/items.json:16115`
 

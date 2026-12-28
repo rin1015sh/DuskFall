@@ -149,7 +149,7 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/garden_vesperon.md#node-greet) | 시작 | 꿈에서 본 바로 그 정원입니다. 이번에는 꿈이 아닌데도 꽃잎이 정말로 공중에 떠 있습니다. 돌 의자 곁에 서 있던 노인이 돌아봅니다. 하얗게 센 머리 위에 가는 금관을 쓰고 있습니다. 「[smile]왔구나, 이번에는 네 발로 걸어서. 앉거라. 이제는 이름을 말해도 되겠지. [drop]베스페론이란다.[/drop] 에셀모어의 왕이었고, 아직도 그렇지.[/smile]」<br>— 자동 판정 `vesperon_sincere`: 왕은 말이 막히지도, 눈을 피하지도 않습니다. 거짓말을 하는 것 같지는 않습니다. 다만 당신 손등에 눈이 갈 때마다, 하려던 말을 한 번씩 삼킵니다. | `b_iren`, `b_isern`, `b_torvan`, `defied`, `hidden`, `why1`, `wick` |
+| [greet](../04_Dialogue_Database/garden_vesperon.md#node-greet) | 시작 | 꿈에서 본 바로 그 정원입니다. 이번에는 꿈이 아닌데도 꽃잎이 정말로 공중에 떠 있습니다. 돌 의자 곁에 서 있던 노인이 돌아봅니다. 하얗게 센 머리 위에 가는 금관을 쓰고 있습니다. 「[smile]왔구나, 이번에는 네 발로 걸어서. 앉거라. 이제는 이름을 말해도 되겠지. [drop]베스페론이란다.[/drop] 에셀모어의 왕이었고, 아직도 그렇지.[/smile]」<br>— 자동 판정 `vesperon_sincere`: 왕은 말이 막히지도, 눈을 피하지도 않습니다. 다만 당신 손등에 눈이 갈 때마다, 하려던 말을 한 번씩 삼킵니다. | `b_iren`, `b_isern`, `b_torvan`, `defied`, `hidden`, `why1`, `wick` |
 | [ask](../04_Dialogue_Database/garden_vesperon.md#node-ask) | `hidden` 1번; `wick` 1번; `b_torvan` 1번; `b_isern` 1번; `b_iren` 1번 | 노인은 돌 의자 등받이에 손을 얹고 당신을 기다립니다. 꽃잎은 여전히 떨어지지 않습니다. 「더 물어보렴. 여기서는 누구도 너를 재촉하지 않는단다.」 | `b_iren`, `b_isern`, `b_torvan`, `defied`, `hidden`, `leave_be`, `why1`, `wick` |
 | [leave_be](../04_Dialogue_Database/garden_vesperon.md#node-leave_be) | `ask` 8번 | 「그러려무나. 이 저녁은 어디로도 가지 않으니, 네가 언제 돌아오더라도 꼭 이대로 있을 게다.」 | 끝 |
 | [hidden](../04_Dialogue_Database/garden_vesperon.md#node-hidden) | `greet` 6번; `ask` 6번 | 노인이 웃습니다. 「[smile]늙은이는 늘 조금 남겨 둔다고 했지 않느냐. 내가 남겨 둔 것은, [gold]해를 잡는 손이 꼭 내 손이 아니어도 좋다[/gold]는 말의 뜻이란다. 그날이 오면 너도 알게 될 게다.[/smile]」 | `ask` |

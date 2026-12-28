@@ -50,7 +50,7 @@ flowchart TD
 
 `data/dialogues/sq_box_night.json:10` · 화자 봉한 상자
 
-> 당신은 새소리에 잠이 깹니다. 이 땅에는 아침이 오지 않은 지 오래인데, 분명 아침에 우는 새입니다. 소리는 배낭 속 봉한 상자에서 나고 있습니다.
+> 당신은 새소리에 잠이 깹니다. 이 땅에는 아침이 오지 않은 지 오래인데, 아침에 우는 새입니다. 소리는 배낭 속 봉한 상자에서 나고 있습니다.
 
 도착 효과: 깃발 켬: [`bx_night`](../10_World_State_and_Flags/flags_abc.md#bx_night)
 

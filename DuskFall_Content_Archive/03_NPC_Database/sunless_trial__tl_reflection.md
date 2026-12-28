@@ -56,7 +56,7 @@
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/trial_mirror.md#node-greet) | 시작 | 거울 앞에 당신이 서 있습니다. 같은 얼굴에 같은 상처까지 있습니다. 당신이 고개를 기울이자 그도 기울입니다. 딱 한 박자 늦게. | `blind`, `copy`, `fight`, `lay`, `leave`, `who` |
 | [who](../04_Dialogue_Database/trial_mirror.md#node-who) | `greet` 1번 | 「넌 누구야?」 당신의 목소리입니다. 대답을 기다리는 표정까지 같습니다. | `again`, `me`, `who2` |
-| [who2](../04_Dialogue_Database/trial_mirror.md#node-who2) | `who` 1번 | 「내가 먼저 물었어.」 [grin]둘 다 조금 웃었습니다.[/grin] 누가 먼저였는지는 모르겠습니다. | `again` |
+| [who2](../04_Dialogue_Database/trial_mirror.md#node-who2) | `who` 1번 | 「내가 먼저 물었어.」 [grin]둘 다 조금 웃었습니다.[/grin] | `again` |
 | [me](../04_Dialogue_Database/trial_mirror.md#node-me) | `who` 2번 | 그가 따라 하지 않습니다. 당신의 손을 봅니다. 무기를 쥔 손을. | `again` |
 | [copy](../04_Dialogue_Database/trial_mirror.md#node-copy) | `greet` 2번 성공 | 발을 구르면 발을 구르고, 주먹을 쥐면 주먹을 쥡니다. 당신이 하지 않은 일은 하나도 하지 않습니다. 그렇다면 [b]먼저 때릴 리도 없습니다.[/b] | `again` |
 | [blind](../04_Dialogue_Database/trial_mirror.md#node-blind) | `greet` 2번 실패 | 눈을 마주 보고 있으니 어지럽습니다. 누가 누구를 따라 하는지 헷갈리기 시작합니다. | `leave` |

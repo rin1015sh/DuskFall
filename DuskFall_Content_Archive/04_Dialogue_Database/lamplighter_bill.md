@@ -132,7 +132,7 @@ flowchart TD
 
 `data/dialogues/lamplighter_bill.json:209` · 화자 점등인 · **대화 끝**
 
-> 레오닉이 모자를 깊이 눌러쓰고 일행을 둘러봅니다. 입술이 조금씩 움직입니다. 아무래도 사람을 세고 있는 것 같습니다. 레오닉: 「[sad][slow]…하나와 이천.[/slow][/sad]」 레오닉의 손이 한 사람을 가리킵니다. 손은 떨리지 않습니다. 등불이 그쪽으로 기웁니다.
+> 레오닉이 모자를 깊이 눌러쓰고 일행을 둘러봅니다. 입술이 조금씩 움직입니다. 레오닉: 「[sad][slow]…하나와 이천.[/slow][/sad]」 레오닉의 손이 한 사람을 가리킵니다. 손은 떨리지 않습니다. 등불이 그쪽으로 기웁니다.
 
 도착 효과: 깃발 켬: [`leonic_paid_with_ally`](../10_World_State_and_Flags/flags_klmn.md#leonic_paid_with_ally) / 낙인 거래: `lend_ally`
 

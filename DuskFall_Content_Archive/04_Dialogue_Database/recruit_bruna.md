@@ -130,7 +130,7 @@ flowchart TD
 
 자동 판정(숨은 굴림) 통찰 DC 10 성공 → 태그 [`bruna_exhausted`](../10_World_State_and_Flags/flags_abc.md#bruna_exhausted), 덧붙는 글:
 
-> 브루나의 눈 밑이 삽으로 파낸 것처럼 꺼져 있습니다. 말하는 사이에도 두 번이나 선 채로 고개가 떨어집니다. 분명 며칠은 제대로 못 잤을 겁니다.
+> 브루나의 눈 밑이 삽으로 파낸 것처럼 꺼져 있습니다. 말하는 사이에도 두 번이나 선 채로 고개가 떨어집니다.
 
 도착 효과: 깃발 켬: [`bruna_met`](../10_World_State_and_Flags/flags_abc.md#bruna_met)
 

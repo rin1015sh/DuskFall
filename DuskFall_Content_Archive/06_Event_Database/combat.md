@@ -117,7 +117,7 @@
 `combat:ashbrook_vale/toll` · `data/maps/ashbrook_vale.json:863`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
-- 내용: 적: 산적 ×2 · 증원 3번
+- 내용: 적: 산적 칼잡이 ×2 · 증원 3번
 - 결과 깃발: `zone_cleared:toll`
 - 시뮬레이션에서 실제로 싸움: min_fight, side_fight
 - 뒤따르는 것: `zone_cleared:toll` → 퀘스트 [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md)
@@ -127,7 +127,7 @@
 `combat:ashbrook_vale/hollow` · `data/maps/ashbrook_vale.json:852`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
-- 내용: 적: 고블린 두목 ×1, 고블린 전사 ×2 · 증원 2번
+- 내용: 적: 고블린 두목 ×1, 고블린 검사 ×2 · 증원 2번
 - 결과 깃발: [`dead_hollow_boss`](../10_World_State_and_Flags/flags_def.md#dead_hollow_boss), [`spared_hollow_boss`](../10_World_State_and_Flags/flags_stuv.md#spared_hollow_boss), `zone_cleared:hollow`
 - 시뮬레이션에서 실제로 싸움: dead, fight, x_erase
 - 뒤따르는 것: [`dead_hollow_boss`](../10_World_State_and_Flags/flags_def.md#dead_hollow_boss) → 이름의 책 `hollow_boss`; [`spared_hollow_boss`](../10_World_State_and_Flags/flags_stuv.md#spared_hollow_boss) → 이름의 책 `hollow_boss`(막힘); `zone_cleared:hollow` → 퀘스트 [움푹 땅의 회색귀](../05_Quest_Database/ashbrook_hollow.md)
@@ -137,7 +137,7 @@
 `combat:ashbrook_vale/tower` · `data/maps/ashbrook_vale.json:852`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
-- 내용: 적: 산적 두목 ×1, 산적 ×1 · 증원 1번
+- 내용: 적: 산적 두목 ×1, 산적 칼잡이 ×1 · 증원 1번
 - 결과 깃발: [`dead_tower_captain`](../10_World_State_and_Flags/flags_def.md#dead_tower_captain), [`spared_tower_captain`](../10_World_State_and_Flags/flags_stuv.md#spared_tower_captain), `zone_cleared:tower`
 - 시뮬레이션에서 실제로 싸움: dead, fight, x_erase
 - 뒤따르는 것: [`dead_tower_captain`](../10_World_State_and_Flags/flags_def.md#dead_tower_captain) → 이름의 책 `tower_captain`; [`spared_tower_captain`](../10_World_State_and_Flags/flags_stuv.md#spared_tower_captain) → 이름의 책 `tower_captain`(막힘); `zone_cleared:tower` → 퀘스트 [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md)
@@ -166,7 +166,7 @@
 | 이름 있는 인물의 죽음 | 맨발의 농부을(를) 쓰러뜨린다 | 꺼짐(`bt_done`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_felik`, 켜짐 `spared_felik` | [`dead_felik`](../10_World_State_and_Flags/flags_def.md#dead_felik) → 퀘스트 [왼짝 장화](../05_Quest_Database/sq_left_boot.md) | `data/maps/ashbrook_vale.json:586` |
 | 이름 있는 인물의 죽음 | 토르방 하르크을(를) 쓰러뜨린다 | 꺼짐(`torvan_recruited`) 그리고 꺼짐(`torvan_at_march`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_torvan`, 켜짐 `spared_torvan` | [`dead_torvan`](../10_World_State_and_Flags/flags_def.md#dead_torvan) → [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)(`torvan`)(막힘) | `data/maps/ashbrook_vale.json:701` |
 | 이름 있는 인물의 죽음 | 이세른 몰라스을(를) 쓰러뜨린다 | 꺼짐(`isern_recruited`) 그리고 꺼짐(`isern_at_wagon`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_isern`, 켜짐 `spared_isern` | [`dead_isern`](../10_World_State_and_Flags/flags_def.md#dead_isern) → [언덕길](../02_World_and_Maps/ember_road.md)의 [이세른 몰라스](../03_NPC_Database/isern.md)(`isern`)(막힘) | `data/maps/ashbrook_vale.json:713` |
-| 이름 있는 인물의 죽음 | 산적을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_hamon`, 켜짐 `spared_hamon` | [`dead_hamon`](../10_World_State_and_Flags/flags_def.md#dead_hamon) → 이름의 책 `hamon`<br>[`spared_hamon`](../10_World_State_and_Flags/flags_stuv.md#spared_hamon) → 이름의 책 `hamon`(막힘) | `data/maps/ashbrook_vale.json:735` |
+| 이름 있는 인물의 죽음 | 산적 칼잡이을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_hamon`, 켜짐 `spared_hamon` | [`dead_hamon`](../10_World_State_and_Flags/flags_def.md#dead_hamon) → 이름의 책 `hamon`<br>[`spared_hamon`](../10_World_State_and_Flags/flags_stuv.md#spared_hamon) → 이름의 책 `hamon`(막힘) | `data/maps/ashbrook_vale.json:735` |
 | 이름 있는 인물의 죽음 | 티스 마르로우을(를) 쓰러뜨린다 | 꺼짐(`tis_fled_toll`) 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`tis_at_march`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_tis`, 켜짐 `spared_tis` | [`dead_tis`](../10_World_State_and_Flags/flags_def.md#dead_tis) → [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`)(막힘) | `data/maps/ashbrook_vale.json:751` |
 | 이름 있는 인물의 죽음 | 브루나 오스케을(를) 쓰러뜨린다 | 꺼짐(`bruna_at_march`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_bruna`, 켜짐 `spared_bruna` | [`dead_bruna`](../10_World_State_and_Flags/flags_def.md#dead_bruna) → [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)(`bruna`)(막힘) | `data/maps/ashbrook_vale.json:762` |
 | 적이 물러남 | 고블린 두목의 HP가 50% 이하가 되면 | — | 그만! 그만. 너희 안 맛있다. 간다. 애들아, 간다! | 켜짐 `grushak_ran` | [`grushak_ran`](../10_World_State_and_Flags/flags_ghij.md#grushak_ran) → 대화 [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md)(막힘); 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) | `data/maps/ashbrook_vale.json:723` |
@@ -1701,7 +1701,7 @@
 `combat:forest_ford/hill` · `data/maps/forest_ford.json:39`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
-- 내용: 적: 고블린 전사 ×2, 고블린 졸개 ×2
+- 내용: 적: 고블린 검사 ×2, 고블린 졸개 ×2
 - 결과 깃발: `zone_cleared:hill`
 - 시뮬레이션에서 실제로 싸움: 없음
 
@@ -1712,7 +1712,7 @@
 `combat:hill_path/hill` · `data/maps/hill_path.json:207`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
-- 내용: 적: 고블린 전사 ×4, 고블린 두목 ×1
+- 내용: 적: 고블린 검사 ×4, 고블린 두목 ×1
 - 결과 깃발: `zone_cleared:hill`
 - 시뮬레이션에서 실제로 싸움: 없음
 
@@ -1723,7 +1723,7 @@
 `combat:sunken_ruin/gorge` · `data/maps/sunken_ruin.json:601`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
-- 내용: 적: 고블린 전사 ×3
+- 내용: 적: 고블린 검사 ×3
 - 시뮬레이션에서 실제로 싸움: 없음
 
 ## 맵을 가리지 않음

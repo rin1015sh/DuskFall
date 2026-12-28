@@ -66,7 +66,7 @@ flowchart TD
 
 자동 판정(숨은 굴림) 통찰 DC 14 성공 → 태그 [`orel_rehearsed`](../10_World_State_and_Flags/flags_opqr.md#orel_rehearsed), 덧붙는 글:
 
-> 수사는 천막 자락이 다 걷히기도 전에 '지치셨지요'라고 말했습니다. 눈도 당신이 아니라 찻잔에 가 있습니다. 아무래도 누가 들어오든 하는 말인 것 같습니다.
+> 수사는 천막 자락이 다 걷히기도 전에 '지치셨지요'라고 말했습니다. 눈도 당신이 아니라 찻잔에 가 있습니다.
 
 자동 판정(숨은 굴림) 감지 DC 12 성공 → 태그 [`saw_iren_pause`](../10_World_State_and_Flags/flags_stuv.md#saw_iren_pause), 덧붙는 글:
 

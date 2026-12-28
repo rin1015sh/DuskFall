@@ -56,7 +56,7 @@ flowchart TD
   n9["hard<br/>눈을 먼저 피한 쪽은 오드릭입니다. 「……<br/>⚑odric_shaken"]
   n10["seventy<br/>「일흔을 데려간 사람들이군. 다른 길을 …<br/>⚑odric_met_3"]
   n11["up<br/>오드릭은 코웃음을 치려다가 그만둡니다. …<br/>⚑odric_waits"]
-  n12["page<br/>오드릭은 종이를 받지 않습니다. 하지만 …<br/>⚑odric_page_returned<br/>⚑odric_met_3"]
+  n12["page<br/>오드릭은 종이를 받지 않습니다. 눈이 자…<br/>⚑odric_page_returned<br/>⚑odric_met_3"]
   n13["page_rest<br/>「…내가 앉으라고 해도 안 앉던 사람이다…"]
   n14["page_lit<br/>오드릭이 눈을 감습니다. 「'다 나갔다'…"]
   n15["page_wife<br/>늘 셈만 하던 목소리가 갈라집니다. 「첫…<br/>⚑odric_heard_wife"]
@@ -237,7 +237,7 @@ flowchart TD
 
 `data/dialogues/calledan_odric.json:46` · 화자 오드릭 바르탄
 
-> 오드릭은 종이를 받지 않습니다. 하지만 눈은 벌써 자기 글씨를 알아본 것 같습니다. 「[surprise]…거기까지 다시 갔나. [fade]그럼 엠릭은.[/fade][/surprise]」
+> 오드릭은 종이를 받지 않습니다. 눈이 자기 글씨 위에서 멎습니다. 「[surprise]…거기까지 다시 갔나. [fade]그럼 엠릭은.[/fade][/surprise]」
 
 도착 효과: 깃발 켬: [`odric_page_returned`](../10_World_State_and_Flags/flags_opqr.md#odric_page_returned) / 깃발 켬: [`odric_met_3`](../10_World_State_and_Flags/flags_opqr.md#odric_met_3) / 경험치 +500(맵별 배율 적용)
 

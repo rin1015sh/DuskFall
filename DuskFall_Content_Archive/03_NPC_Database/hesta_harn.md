@@ -51,7 +51,7 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/nh_hesta.md#node-greet) | 시작 | 젊은 여자가 샌들을 깁고 있습니다. 한 켤레는 다 됐고, 다른 한 켤레에는 아직 끈이 없습니다. 「올라가요? 그럼 사람 하나만 찾아 줘요. [b]욜 하른.[/b] 엿새 전에 올라갔어요. 손등에 그 해가 있는데, 정오에 태우면 없어진대서. [shake]태우면요.[/shake] 그걸 또 믿고.」 바늘이 가죽을 푹 뚫습니다. 아무래도 가죽에 화풀이를 하는 것 같습니다. | `bye`, `down`, `mark`, `tl_strap` |
+| [greet](../04_Dialogue_Database/nh_hesta.md#node-greet) | 시작 | 젊은 여자가 샌들을 깁고 있습니다. 한 켤레는 다 됐고, 다른 한 켤레에는 아직 끈이 없습니다. 「올라가요? 그럼 사람 하나만 찾아 줘요. [b]욜 하른.[/b] 엿새 전에 올라갔어요. 손등에 그 해가 있는데, 정오에 태우면 없어진대서. [shake]태우면요.[/shake] 그걸 또 믿고.」 바늘이 가죽을 푹 뚫습니다. | `bye`, `down`, `mark`, `tl_strap` |
 | [down](../04_Dialogue_Database/nh_hesta.md#node-down) | `greet` 1번; `tl_strap` 1번 | 헤스타의 바늘이 멎습니다. 「노나 할머니는 다들 산 너머로 내려간대요. 나은 사람은 좋은 데로 간다고. 좋은 데 가는데 신발은 왜 두고 가요? [shake]말이 돼요, 그게?[/shake]」 | `bye` |
 | [mark](../04_Dialogue_Database/nh_hesta.md#node-mark) | `greet` 2번 | 헤스타가 당신의 손을 덥석 잡고 엄지로 표식을 문질러 봅니다. 물론 지워지지 않습니다. 「[sad]욜은 밤마다 이걸 씻었어요. 피가 나도록요. 나는 있어도 된다고, 입이 닳게 말했어요. 자기가 안 된대요. [shake]누구 맘대로.[/shake][/sad]」 | `bye` |
 | [again](../04_Dialogue_Database/nh_hesta.md#node-again) | 시작 | 끈 없는 샌들은 아직 그대로 놓여 있습니다. 헤스타가 당신을 올려다봅니다. 「[wary]…[tremble]있어요?[/tremble][/wary]」 | `alive`, `bye` |

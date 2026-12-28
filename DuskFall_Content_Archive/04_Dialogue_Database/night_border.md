@@ -90,7 +90,7 @@ flowchart TD
 
 조건부 대사 — [love: torvan]일 때 위 글 대신:
 
-> 토르방이 방패를 세워 당신 얼굴에 그늘을 만들어 줍니다. 토르방: 「자라. 해는 내가 막는다.」 팔이 저릴 텐데 아침까지 방패는 움직이지 않습니다.
+> 토르방이 방패를 세워 당신 얼굴에 그늘을 만들어 줍니다. 토르방: 「자라. 해는 내가 막는다.」 아침까지 방패는 움직이지 않습니다.
 
 조건부 대사 — 꺼짐([favor: torvan_0])일 때 위 글 대신:
 
@@ -134,7 +134,7 @@ flowchart TD
 
 조건부 대사 — 꺼짐([favor: isern_0])일 때 위 글 대신:
 
-> 이세른: 「거기 서 있으면 제 막대에 당신 그림자가 닿아요.」 비켜 달라는 말입니다. 필요한 것보다 조금 더 비켜 달라는 것 같습니다.
+> 이세른: 「거기 서 있으면 제 막대에 당신 그림자가 닿아요.」 비켜 달라는 말입니다.
 
 도착 효과: 깃발 켬: [`night_border_isern`](../10_World_State_and_Flags/flags_klmn.md#night_border_isern) / {"type": "favor", "who": "isern", "add": 1, "ko": "{\"type\": \"favor\", \"who\": \"isern\", \"add\": 1}"}
 
@@ -174,7 +174,7 @@ flowchart TD
 
 조건부 대사 — 꺼짐([favor: leonic_0])일 때 위 글 대신:
 
-> 레오닉은 모자를 깊이 눌러쓰고 있습니다. 얼굴이 반은 그늘입니다. 레오닉: 「피곤하실 텐데 쉬시지요.」 그늘 밖으로 나올 생각이 없는 것 같습니다.
+> 레오닉은 모자를 깊이 눌러쓰고 있습니다. 얼굴이 반은 그늘입니다. 레오닉: 「피곤하실 텐데 쉬시지요.」 그늘 밖으로는 나오지 않습니다.
 
 도착 효과: 깃발 켬: [`night_border_leonic`](../10_World_State_and_Flags/flags_klmn.md#night_border_leonic) / {"type": "favor", "who": "leonic", "add": 1, "ko": "{\"type\": \"favor\", \"who\": \"leonic\", \"add\": 1}"}
 
@@ -194,7 +194,7 @@ flowchart TD
 
 조건부 대사 — 꺼짐([favor: iren_0])일 때 위 글 대신:
 
-> 이렌은 해를 정면으로 보고 앉아 있습니다. 눈이 부실 텐데 당신 쪽으로는 고개를 돌리지 않습니다.
+> 이렌은 해를 정면으로 보고 앉아 있습니다. 당신 쪽으로는 고개를 돌리지 않습니다.
 
 도착 효과: 깃발 켬: [`night_border_iren`](../10_World_State_and_Flags/flags_klmn.md#night_border_iren) / {"type": "favor", "who": "iren", "add": 1, "ko": "{\"type\": \"favor\", \"who\": \"iren\", \"add\": 1}"}
 

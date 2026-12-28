@@ -60,7 +60,7 @@
 | [told](../04_Dialogue_Database/nh_monk.md#node-told) | `greet` 1번 성공; `greet` 2번 | 수사가 재 묻은 단추를 받아 듭니다. 처마에서 누구나 사는 나무 단추인데, 그의 옷에도 똑같은 것이 달려 있습니다. 그가 빗자루를 놓자 회중석에서 한 사람이 더 일어섭니다. 아무도 소리치지 않습니다. 그런데 위층에서 창을 내려놓는 소리가 하나씩, 하나씩 들려옵니다. | — |
 | [after](../04_Dialogue_Database/nh_monk.md#node-after) | 시작 | 「원장님은 아직 위에 계십니다. 우리는… 올라갈 수가 없어요. [tremble]올라가면 그분이 옳다고 할까 봐요.[/tremble]」 | — |
 | [dusk](../04_Dialogue_Database/nh_monk.md#node-dusk) | 시작 | 수사가 뜰 끝에 서서 하늘을 봅니다. 거울이 꺼지고 나니 하늘은 붉습니다. 「[surprise]저게 [gold]저녁[/gold]입니까?[/surprise]」 다 큰 어른이 꼭 아이처럼 묻습니다. 늘 가늘게 뜨고 있던 눈도 이제는 활짝 뜨여 있습니다. 「[smile]…생각보다 안 무섭네요.[/smile]」 | — |
-| [bright](../04_Dialogue_Database/nh_monk.md#node-bright) | 시작 | 수사의 눈가가 짓물렀습니다. 눈을 붙인 지 며칠은 된 것 같습니다. 「[tired]원장님께서 거울을 더 닦으라 하셨습니다. 밤에도요. [slow]밤이 없으니까요.[/slow][/tired]」 | — |
+| [bright](../04_Dialogue_Database/nh_monk.md#node-bright) | 시작 | 수사의 눈가가 짓물렀습니다. 「[tired]원장님께서 거울을 더 닦으라 하셨습니다. 밤에도요. [slow]밤이 없으니까요.[/slow][/tired]」 | — |
 
 ## 출입 제한 구역의 경고(같은 세력 공용)
 

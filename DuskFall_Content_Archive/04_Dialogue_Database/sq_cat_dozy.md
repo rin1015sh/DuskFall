@@ -109,7 +109,7 @@ flowchart TD
 
 `data/dialogues/sq_cat_dozy.json:14` · 화자 잠꾸러기 · **대화 끝**
 
-> 한참을 기다리자 고양이가 먼저 이마를 손등에 댑니다. 고르릉 소리는 나는데 눈은 감지 않습니다. 못 감는 것 같기도 합니다.
+> 한참을 기다리자 고양이가 먼저 이마를 손등에 댑니다. 고르릉 소리는 나는데 눈은 감지 않습니다.
 
 도착 효과: 깃발 켬: [`ct_dozy`](../10_World_State_and_Flags/flags_abc.md#ct_dozy)
 
@@ -129,7 +129,7 @@ flowchart TD
 
 `data/dialogues/sq_cat_dozy.json:17` · 화자 잠꾸러기 · **대화 끝**
 
-> 고양이가 배를 드러내고 깊이 잠들어 있습니다. 건드리면 안 될 것 같습니다.
+> 고양이가 배를 드러내고 깊이 잠들어 있습니다.
 
 ### node leave
 

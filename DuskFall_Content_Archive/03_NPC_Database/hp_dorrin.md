@@ -48,7 +48,7 @@
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/hp_dorrin.md#node-greet) | 시작 | 「발 조심해요. [grin]편지는 다시 쓰면 되지만 사람은 안 되니까.[/grin] 관문 마을 가는 길이면, 거긴 아무도 안 나와요. 열다섯 해째.」 | `bag`, `bye`, `letters` |
 | [letters](../04_Dialogue_Database/hp_dorrin.md#node-letters) | `greet` 1번 | 「관문 마을 앞으로 온 거예요. 찾으러 오는 사람이 없으니 쌓아 두죠. 버리라는 사람도 있었어요. [slow]근데 부치는 사람은 아직 부치거든요.[/slow]」 | `bag`, `bye` |
-| [bag](../04_Dialogue_Database/hp_dorrin.md#node-bag) | `greet` 2번; `letters` 1번 | 「올해 자루를 와이번이 채 갔어요. 돌다리 건너 저 바위에 둥지가 있어요. [worry]다리 위에서 날개 치면 피할 데가 없어요.[/worry] 굳이 거기로 갈 일 없으면 아래 염소길로 돌아가요.」 | `bye`, `promise` |
+| [bag](../04_Dialogue_Database/hp_dorrin.md#node-bag) | `greet` 2번; `letters` 1번 | 「올해 자루를 와이번이 채 갔어요. 돌다리 건너 저 바위에 둥지가 있어요. [wary]다리 위에서 날개 치면 피할 데가 없어요.[/wary] 굳이 거기로 갈 일 없으면 아래 염소길로 돌아가요.」 | `bye`, `promise` |
 | [promise](../04_Dialogue_Database/hp_dorrin.md#node-promise) | `bag` 1번 | 「정말요? …둥지에 가죽 자루가 있을 거예요. 갈색이고, 끈이 빨개요. [smile]내가 묶었어요.[/smile]」 | 끝 |
 | [kept](../04_Dialogue_Database/hp_dorrin.md#node-kept) | 시작 | 도린이 널빤지에 줄을 긋고 있습니다. 「열일곱째 칸이에요. [grin]미리 짜 두려고.[/grin]」 | `bye` |
 | [sent](../04_Dialogue_Database/hp_dorrin.md#node-sent) | 시작 | 「돌려보낸 편지 중에 한 통이 벌써 또 왔어요. 봉투에 「[slow]나도[/slow]」라고만 적혀 있네요.」 | `bye` |

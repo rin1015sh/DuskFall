@@ -48,7 +48,7 @@ flowchart TD
   n10(["sign<br/>펜이 종이를 긁는데, 글씨가 써지자마자 …<br/>금화+500<br/>⚑nl_signed"])
   class n10 fin
   n11["again<br/>「다시 오셨군요. 오늘도 어제입니다.」 …"]
-  n12(["repay<br/>「…만기 전에요?」 벨리크는 정말로 놀란…<br/>⚑nl_repaid"])
+  n12(["repay<br/>「…만기 전에요?」 벨리크의 펜이 멎습니…<br/>⚑nl_repaid"])
   class n12 fin
   n13["robbed<br/>벨리크가 빈 병 하나를 거꾸로 들고 있습…<br/>⚑nl_belic_met"]
   n14(["flee<br/>벨리크가 옆방의 문을 봅니다. 문틈에서 …<br/>⚑nl_evicted"])
@@ -231,7 +231,7 @@ flowchart TD
 
 `data/dialogues/nl_belic.json:22` · 화자 채권관 벨리크 · **대화 끝**
 
-> 「…만기 전에요?」 벨리크는 정말로 [surprise]놀란[/surprise] 듯합니다. 「그런 분은 처음입니다.」 종이 위에 당신의 이름이 천천히 돌아옵니다. 누군가 뒤에서 그 이름을 [smile]부릅니다.[/smile]
+> 「…만기 전에요?」 벨리크의 펜이 [surprise]멎습니다.[/surprise] 「그런 분은 처음입니다.」 종이 위에 당신의 이름이 천천히 돌아옵니다. 누군가 뒤에서 그 이름을 [smile]부릅니다.[/smile]
 
 도착 효과: 깃발 켬: [`nl_repaid`](../10_World_State_and_Flags/flags_klmn.md#nl_repaid) / {"type": "favor", "who": "iren", "add": 2, "ko": "{\"type\": \"favor\", \"who\": \"iren\", \"add\": 2}"} / {"type": "favor", "who": "bruna", "add": 2, "ko": "{\"type\": \"favor\", \"who\": \"bruna\", \"add\": 2}"}
 

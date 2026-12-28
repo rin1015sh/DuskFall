@@ -125,7 +125,7 @@
 | [insist](../04_Dialogue_Database/lamplighter_bill.md#node-insist) | `leonic` 2번 실패; `leonic` 3번 실패 | 「말씀이 유창하실수록 눈이 등을 피하시는군요. 눈 하나, 영원히. 그 밖의 것은 받지 않습니다.」 | `broken`, `paid` |
 | [broken](../04_Dialogue_Database/lamplighter_bill.md#node-broken) | `leonic` 1번; `insist` 1번 | 레오닉이 모자를 벗고 자기 그림자를 밟습니다. 천이 찢어지는 것 같은 소리가 납니다. 레오닉: 「[stern][drop]계약은 끝났습니다.[/drop] 예의상 드리는 말씀이 아닙니다.[/stern]」 등불이 흔들립니다. 「[stern]그럼 네 아버지 땅도 끝났다, 내 눈.[/stern]」 멀리 경계 쪽에서 빛의 벽이 한 걸음 내딛는 것이 보입니다. | 끝 |
 | [reneg](../04_Dialogue_Database/lamplighter_bill.md#node-reneg) | `leonic` 2번 성공; `leonic` 3번 성공 | 레오닉이 허리를 곧게 폅니다. 레오닉: 「[stern]그림자 하나의 눈을 드리겠습니다. 반쪽 해를 지닌 자의 그림자, [b]제 것입니다.[/b][/stern]」 점등인이 소리 없이 웃습니다. 「[smile]영리해졌구나. 받으마.[/smile]」 그러자 그림자가 땅에 납작하게 붙습니다. 레오닉이 걸음을 옮겨도 그림자의 모양은 바뀌지 않습니다. | 끝 |
-| [paid](../04_Dialogue_Database/lamplighter_bill.md#node-paid) | `leonic` 4번; `insist` 2번 | 레오닉이 모자를 깊이 눌러쓰고 일행을 둘러봅니다. 입술이 조금씩 움직입니다. 아무래도 사람을 세고 있는 것 같습니다. 레오닉: 「[sad][slow]…하나와 이천.[/slow][/sad]」 레오닉의 손이 한 사람을 가리킵니다. 손은 떨리지 않습니다. 등불이 그쪽으로 기웁니다. | 끝 |
+| [paid](../04_Dialogue_Database/lamplighter_bill.md#node-paid) | `leonic` 4번; `insist` 2번 | 레오닉이 모자를 깊이 눌러쓰고 일행을 둘러봅니다. 입술이 조금씩 움직입니다. 레오닉: 「[sad][slow]…하나와 이천.[/slow][/sad]」 레오닉의 손이 한 사람을 가리킵니다. 손은 떨리지 않습니다. 등불이 그쪽으로 기웁니다. | 끝 |
 
 ## 전투 중의 말
 

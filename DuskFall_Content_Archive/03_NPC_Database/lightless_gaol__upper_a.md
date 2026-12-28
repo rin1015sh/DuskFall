@@ -54,9 +54,9 @@
 | [orders](../04_Dialogue_Database/lg_turnkey.md#node-orders) | `greet` 3번 | 「등을 맡긴 분이 있다. 꺼지기 전에는 온다고 하셨다.」 간수는 거기서 말을 멈춥니다. 등불이 두 번 일렁이고 나서야 다음 말이 나옵니다. 「[sad][slow]…안 꺼지더군.[/slow][/sad]」 | `greet2` |
 | [greet2](../04_Dialogue_Database/lg_turnkey.md#node-greet2) | `orders` 1번 | 그 이름을 듣자 간수의 등불이 조금 흔들립니다. 「그 이름을 아는구나. 그럼 묻자. [slow]밖은 밤이 되었나?[/slow]」 | `caught`, `notyet`, `relief` |
 | [notyet](../04_Dialogue_Database/lg_turnkey.md#node-notyet) | `greet2` 1번 | 「[slow]그럼 계속 걸어야겠군.[/slow]」 간수는 등을 고쳐 들고 가던 길을 마저 갑니다. 발소리가 조금도 빨라지거나 느려지지 않습니다. | 끝 |
-| [hand](../04_Dialogue_Database/lg_turnkey.md#node-hand) | `greet` 2번 성공 | 등자루를 쥔 손가락은 그대로 굳어서 펴지지도 않을 것 같습니다. 등불이 깜박이면 걸음이 멎고, 불이 살아나면 다시 걷습니다. 가만히 보니 벽에 걸린 등에서 등으로만 다닙니다. [b]등이 꺼진 구석[/b]으로는 고개도 돌리지 않습니다. | `caught`, `relief` |
+| [hand](../04_Dialogue_Database/lg_turnkey.md#node-hand) | `greet` 2번 성공 | 등자루를 쥔 손가락은 쥔 모양 그대로 굳었습니다. 등불이 깜박이면 걸음이 멎고, 불이 살아나면 다시 걷습니다. 가만히 보니 벽에 걸린 등에서 등으로만 다닙니다. [b]등이 꺼진 구석[/b]으로는 고개도 돌리지 않습니다. | `caught`, `relief` |
 | [blank](../04_Dialogue_Database/lg_turnkey.md#node-blank) | `greet` 2번 실패 | 등불에 눈이 부셔서 손이 잘 보이지 않습니다. 그런데 간수는 똑같은 불빛을 코앞에서 받으면서도 눈 한 번 깜박이지 않습니다. | — |
-| [relief](../04_Dialogue_Database/lg_turnkey.md#node-relief) | `greet` 1번 성공; `greet` 6번; `greet2` 2번 성공; `hand` 1번 성공 | 「[slow]…교대.[/slow]」 간수는 그 말을 몇 번이고 입안에서 굴려 봅니다. 「[tired]십오 년 만이군. 스무 밤이었나.[/tired]」 그러고는 허리에서 표찰을 떼어 당신에게 건네줍니다. 이걸 달고 있으면 [b]다른 간수들도[/b] 당신을 돌아보지 않을 겁니다. | — |
+| [relief](../04_Dialogue_Database/lg_turnkey.md#node-relief) | `greet` 1번 성공; `greet` 6번; `greet2` 2번 성공; `hand` 1번 성공 | 「[slow]…교대.[/slow]」 간수는 그 말을 몇 번이고 입안에서 굴려 봅니다. 「[tired]십오 년 만이군. 스무 밤이었나.[/tired]」 그러고는 허리에서 표찰을 떼어 당신에게 건네줍니다. 이걸 달고 있으면 [b]다른 간수들도[/b] 당신을 돌아보지 않습니다. | — |
 | [caught](../04_Dialogue_Database/lg_turnkey.md#node-caught) | `greet` 1번 실패; `greet` 4번; `greet2` 2번 실패; `hand` 1번 실패 | 등불이 당신 눈높이까지 쑥 올라옵니다. 「얼굴이 없다. [b]표찰도 없다.[/b]」 그 말이 떨어지자마자 다른 등불들이 한꺼번에 이쪽으로 돌아섭니다. | 끝 |
 
 ## 출입 제한 구역의 경고(같은 세력 공용)

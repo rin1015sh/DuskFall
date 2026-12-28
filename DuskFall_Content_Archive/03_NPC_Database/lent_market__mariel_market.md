@@ -45,7 +45,7 @@
 | [grandpa](../04_Dialogue_Database/sq_winny_market.md#node-grandpa) | `both` 1번; `again` 1번; `shoes` 1번 | 「아버지가 칠했어요. 이름은 하슬로. 칼레단에 간판을 그리러 갔어요. 내가 위니만 할 때요. '돌아올 때 못 찾으면 안 되니까' 하면서 문을 저렇게 칠해 놓고 갔죠.」 마리엘이 웃다가 맙니다. 「[slow]그날이 해가 멈춘 날이에요.[/slow] 혹시 거기 가게 되면… 문은 아직 빨갛다고 전해 줘요.」 | `bye` |
 | [alone](../04_Dialogue_Database/sq_winny_market.md#node-alone) | 시작 | 여자 하나가 지나가는 사람마다 붙들고 묻고 있습니다. 옆에는 누런 개 한 마리뿐입니다. 「여섯 살이에요. 신발을 바꿔 신었어요. 다리 근처에서… 혹시 못 보셨어요?」 | `name`, `no`, `stone`, `truth` |
 | [alone_again](../04_Dialogue_Database/sq_winny_market.md#node-alone_again) | 시작 | 여자는 여전히 사람들 사이를 오가며 묻고 있습니다. 개가 당신을 알아보고 고개를 돌립니다. | 끝 |
-| [truth](../04_Dialogue_Database/sq_winny_market.md#node-truth) | `alone` 1번 | 여자는 아무 말도 하지 않습니다. 당신의 얼굴을 외우려는 듯 오래 봅니다. 「[slow]…어느 쪽으로 갔어요.[/slow]」 당신이 대답하자, 여자는 뛰기 시작합니다. 개가 그 뒤를 따릅니다. | 끝 |
+| [truth](../04_Dialogue_Database/sq_winny_market.md#node-truth) | `alone` 1번 | 여자는 아무 말도 하지 않습니다. 당신의 얼굴을 오래 봅니다. 「[slow]…어느 쪽으로 갔어요.[/slow]」 당신이 대답하자, 여자는 뛰기 시작합니다. 개가 그 뒤를 따릅니다. | 끝 |
 | [stone](../04_Dialogue_Database/sq_winny_market.md#node-stone) | `alone` 2번 | 여자가 당신의 팔을 움켜잡습니다. 「언제요? 언제요?!」 그러고는 손을 놓고, 바구니도 놓고, 골짜기 쪽으로 뜁니다. 개가 먼저 앞질러 갑니다. | 끝 |
 | [no](../04_Dialogue_Database/sq_winny_market.md#node-no) | `alone` 3번 | 「…그렇군요. 고맙습니다.」 여자는 벌써 다음 사람을 보고 있습니다. 개만 당신의 손을 킁킁거립니다. | 끝 |
 | [name](../04_Dialogue_Database/sq_winny_market.md#node-name) | `alone` 4번 | 「위니요. 문이 빨간 집이에요.」 여자가 손을 떨며 치맛자락을 문지릅니다. 「[sad]내가 뛰라고 했어요.[/sad]」 | 끝 |

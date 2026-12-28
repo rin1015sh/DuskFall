@@ -69,7 +69,7 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/recruit_bruna.md#node-greet) | `who` 1번; `graves` 2번; `sleep` 1번; `early` 2번 | 「[surprise]거기, 거기 멈춰요, 무덤 밟지 말고. …산 사람이네. 아이고, 다행이다. 오늘 밤엔 산 사람까지 묻을 힘은 없거든요.[/surprise]」<br>— 자동 판정 `knows_olune`: 당신은 사제복의 재 무늬를 알아봅니다. 해넘이의 여신 올루네를 섬기는 장례 사제입니다.<br>— 자동 판정 `bruna_exhausted`: 브루나의 눈 밑이 삽으로 파낸 것처럼 꺼져 있습니다. 말하는 사이에도 두 번이나 선 채로 고개가 떨어집니다. 분명 며칠은 제대로 못 잤을 겁니다. | `ask`, `early`, `graves`, `help`, `leave`, `mark`, `sleep`, `song_offer` |
+| [greet](../04_Dialogue_Database/recruit_bruna.md#node-greet) | `who` 1번; `graves` 2번; `sleep` 1번; `early` 2번 | 「[surprise]거기, 거기 멈춰요, 무덤 밟지 말고. …산 사람이네. 아이고, 다행이다. 오늘 밤엔 산 사람까지 묻을 힘은 없거든요.[/surprise]」<br>— 자동 판정 `knows_olune`: 당신은 사제복의 재 무늬를 알아봅니다. 해넘이의 여신 올루네를 섬기는 장례 사제입니다.<br>— 자동 판정 `bruna_exhausted`: 브루나의 눈 밑이 삽으로 파낸 것처럼 꺼져 있습니다. 말하는 사이에도 두 번이나 선 채로 고개가 떨어집니다. | `ask`, `early`, `graves`, `help`, `leave`, `mark`, `sleep`, `song_offer` |
 | [mark](../04_Dialogue_Database/recruit_bruna.md#node-mark) | `greet` 1번; `laid` 2번; `waiting` 5번 | 브루나가 흙 묻은 손으로 당신의 손을 잡고 이리저리 뒤집어 봅니다. 「[sad]…[gold]저녁 손자국[/gold]이네. 경계 쪽에서 가끔 이런 게 묻어 와요, 죽은 사람 몸에. 산 사람한테 생긴 건 못 봤는데. 나도 못 고쳐요. 미안해요.[/sad]」 그렇게 말하면서 브루나는 자기 소매를 손목까지 끌어내립니다.<br>— 자동 판정 `bruna_hides_mark`: 산 사람한테 생긴 건 못 봤다고 말하면서, 브루나는 제 손목부터 가렸습니다. | `hermark`, `who` |
 | [who](../04_Dialogue_Database/recruit_bruna.md#node-who) | `mark` 2번; `hermark` 1번 | 「경계 앞 바르탄 영지에 저녁의 집 사람들이 와 있대요. 거긴 뭐든 고친다고들, 아주 그냥 용하다고들 하더라고요. 이런 염—」 브루나는 무덤 쪽을 흘끗 보더니 얼른 입을 닦습니다. 「[surprise]아니, 죄송해요. 올루네께서 들으시면 혼나요.[/surprise]」 | `greet`, `help` |
 | [hermark](../04_Dialogue_Database/recruit_bruna.md#node-hermark) | `mark` 1번 | 「[sad]…있어요. 어젯밤에요. 웃기죠, 남의 손자국 닦아 주던 사람한테 이게 묻었으니. 여신께 여쭤는 봤는데, 대답이 없으시네. 요즘 좀 바쁘신가 봐요.[/sad]」 브루나는 웃어 보이려 하지만, 웃음이 끝까지 가지 못합니다. | `who` |
@@ -138,7 +138,7 @@
 | [greet](../04_Dialogue_Database/bond_bruna_1.md#node-greet) | 시작 | 브루나가 당신의 신발을 불가에 뒤집어 놓고 있습니다. 「[smile]젖었길래요. 산 사람 신발 말리는 거, 내가 제일 좋아하는 일이에요. 죽은 사람 신발은 안 마르거든.[/smile]」 | `ask`, `off`, `pal`, `spark` |
 | [ask](../04_Dialogue_Database/bond_bruna_1.md#node-ask) | `greet` 1번 | 브루나가 밑창을 두드려 봅니다. 「뒤축 안쪽이 닳았네. 뒤에 오는 사람 자꾸 돌아보는 걸음이에요, 이거. 오래 살겠다. [whisper]아니, 오래 살아요. 부탁이니까.[/whisper]」 | `off`, `pal`, `spark` |
 | [spark](../04_Dialogue_Database/bond_bruna_1.md#node-spark) | `greet` 2번; `ask` 1번 | 브루나가 신발을 떨어뜨립니다. 재가 풀썩 일어납니다. 「아, 이런 젠— 아니, 저, 그. [surprise]연기가 매워서요.[/surprise]」 바람은 반대쪽으로 불고 있습니다. 「…신발 한 짝은 내가 갖고 있을게요. 내일도 와서 찾아가요.」 | 끝 |
-| [pal](../04_Dialogue_Database/bond_bruna_1.md#node-pal) | `greet` 3번; `ask` 2번 | 「어머, 냄새나는데.」 그러면서 브루나는 벌써 한쪽을 벗었습니다. 둘은 맨발로 앉아 불을 쬡니다. 발가락을 쫙 펴니 하루가 끝난 것 같군요. | 끝 |
+| [pal](../04_Dialogue_Database/bond_bruna_1.md#node-pal) | `greet` 3번; `ask` 2번 | 「어머, 냄새나는데.」 그러면서 브루나는 벌써 한쪽을 벗었습니다. 둘은 맨발로 앉아 불을 쬡니다. 둘 다 발가락을 쫙 폅니다. | 끝 |
 | [off](../04_Dialogue_Database/bond_bruna_1.md#node-off) | `greet` 4번; `ask` 3번 | 「그래요, 그럼.」 브루나가 신발을 가지런히 돌려놓습니다. 발끝이 불 쪽을 향하게 놓는 것은 잊지 않습니다. | 끝 |
 
 ### 대화 bond_bruna_2

@@ -730,7 +730,7 @@
 
 - 설명: 야영 보급품 5
 - 값 5 gp · 무게 0.2 kg · 수치 camp_supplies=5
-- 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 산적 `brek`; [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 재망토 기사 `block_knight_2` — 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain` · 상점 무작위 진열 후보(처마 밑 보따리, 빚꾼들의 장, 물방앗간 보급)
+- 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 산적 칼잡이 `brek`; [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 재망토 기사 `block_knight_2` — 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain` · 상점 무작위 진열 후보(처마 밑 보따리, 빚꾼들의 장, 물방앗간 보급)
 - 쓰는 곳: 야영 보급 5
 - 아이콘 `assets/icons/items.png#1055(x=1488,y=1536,48px)` · 원본 `data/content/items.json:2081`
 
@@ -750,7 +750,7 @@
 
 - 설명: 야영 보급품 5
 - 값 5 gp · 무게 0.5 kg · 수치 camp_supplies=5
-- 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 고블린 전사 `farm_settler_c` — 조건: `goblins_resettled`; [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 품·시체 — 카스 엘스 `kas` — 조건: 꺼짐(`seventh_anchor_cut`) · 상점 무작위 진열 후보(처마 밑 보따리, 빚꾼들의 장, 물방앗간 보급)
+- 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 고블린 검사 `farm_settler_c` — 조건: `goblins_resettled`; [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 품·시체 — 카스 엘스 `kas` — 조건: 꺼짐(`seventh_anchor_cut`) · 상점 무작위 진열 후보(처마 밑 보따리, 빚꾼들의 장, 물방앗간 보급)
 - 쓰는 곳: 야영 보급 5
 - 아이콘 `assets/icons/items.png#1064(x=384,y=1584,48px)` · 원본 `data/content/items.json:2111`
 
@@ -781,7 +781,7 @@
 
 - 설명: 야영 보급품 5
 - 값 5 gp · 무게 0.3 kg · 수치 camp_supplies=5
-- 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 물체·상자 `stillvale_larder` ×3; [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 간장독 할머니 `denna_mill` — 조건: `act1_refugees_saved` 그리고 `cr_done`; [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 로완의 누이 리스 `lis_mill` — 조건: `act1_refugees_saved` 그리고 `wl_saved`; [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 피난민 `mill_refugee_0` — 조건: `act1_refugees_saved`; [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 미오의 어머니 `mio_mother` — 조건: `bell_3` 그리고 `act1_refugees_saved` 그리고 (`bruna_voice_answered` 또는 `bruna_voice_refused`); [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 치유사 오세 `ose` — 조건: `act1_refugees_saved`; [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 이웃 마타 `per_neighbor` — 조건: `met_rowena` 그리고 꺼짐(`per_in_camp`); [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 고블린 전사 `farm_settler_c` — 조건: `goblins_resettled`; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 고블린 두목 `hollow_boss`; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 고블린 졸개 `road_gob_c`; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 증원 시체 — 고블린 전사(조우 `av_hollow`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `gate_crate` ×4; [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `inn_stores` ×4; [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md): 시체 — 바느질하는 고블린 니트 `cw_goblin_sew` — 조건: 꺼짐(`cw_drove`); [종골](../02_World_and_Maps/drowned_bells.md): 물체·상자 `nave_crate` ×3; [종골](../02_World_and_Maps/drowned_bells.md): 품·시체 — 그물 깁는 사람 `folk_0` — 조건: 꺼짐(`db_bell_sold`); [종골](../02_World_and_Maps/drowned_bells.md): 품·시체 — 종지기 그렌 `gren`; [종골](../02_World_and_Maps/drowned_bells.md): 품·시체 — 촌장 오다 벨름 `oda` — 조건: 꺼짐(`db_oda_left`) 그리고 꺼짐(`dead_oda_belm`); [종골](../02_World_and_Maps/drowned_bells.md): 품·시체 — 뱃사공 핌 `pim_after` — 조건: (`db_bell_right` 또는 `db_bell_broken`) 그리고 꺼짐(`dead_pim`); [언덕길](../02_World_and_Maps/ember_road.md): 물체·상자 `wreck_spill` ×2; [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md): 시체 — 보모 할멈 뭅 `mup` — 조건: 꺼짐(`dead_ff_mup`); [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md): 물체·상자 `terrace_crate` ×2; [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md): 시체 — 잠든 채 걷는 핍 `pib` — 조건: 꺼짐(`gw_kids_moved`) 그리고 꺼짐(`dead_pib`); [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 병든 순례자 2명(총 ×2); [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 차례를 기다리는 소프 `pilgrim_2` — 조건: 꺼짐(`waiting_sent_home`); [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 차례를 기다리는 가렛 `pilgrim_3` — 조건: 꺼짐(`waiting_sent_home`); [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `lm_eatery_shelf` ×2; [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md): 물체·상자 `mess_crate` ×3; [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md): 시체 — 사슬잡이 간수 `chase_2` — 조건: `lg_gate_up` 그리고 꺼짐(`lg_dealt`) 그리고 꺼짐(`lg_held`) 그리고 꺼짐(`lg_fled`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 물체·상자 `eaves_crate` ×2; [한낮 수도원](../02_World_and_Maps/noonhold.md): 물체·상자 `nave_pantry` ×3; [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 사냥꾼 게르트 `gert` — 조건: 꺼짐(`nh_mirrors_bright`) 그리고 꺼짐(`dead_nh_gert`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 헤스타 하른 `hesta` — 조건: 꺼짐(`nh_hesta_lie`) 그리고 꺼짐(`dead_hesta_harn`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 처마지기 노나 `nona` — 조건: 꺼짐(`nh_mirrors_bright`) 그리고 꺼짐(`dead_nh_nona`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 욜 하른 `yol_eaves` — 조건: `nh_yol_free` 그리고 꺼짐(`dead_yol_harn`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 견습 수사 유니 `yuni_eaves` — 조건: `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`); [옛 천문관](../02_World_and_Maps/old_observatory.md): 물체·상자 `stacks_larder` ×3; [올루네 사원](../02_World_and_Maps/olune_sanctum.md): 물체·상자 `ringer_stores` ×4; [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 물체·상자 `baker_crate` ×4; [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 물체·상자 `tower_stores` ×2; [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 물체·상자 `nest_crate` ×2; [초소 지하 감방](../02_World_and_Maps/tithe_cells.md): 물체·상자 `guard_crate` ×2; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 품·시체 — 간장독 할머니 `denna`; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 품·시체 — 미오의 어머니 `mio_mother`; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 품·시체 — 오빈 `obin` — 조건: `tc_rebels_free`; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 품·시체 — 피난민 3명(총 ×3); [바르탄 영지](../02_World_and_Maps/vartan_march.md): 시체 — 고블린 졸개 `vm_deserters_1`; 대화 [house_cook/bread](../04_Dialogue_Database/house_cook.md#node-bread); 상점 「캠프 보급관」 재고 ×4; 상점 「물방앗간 보급」 재고 ×6; 상점 「느린 해 여관 물건」 재고 ×6; 상점 「레나의 베틀 가게」 재고 ×4; 상점 「조합 가게」 재고 ×4; 상점 「조합 가게(지분 가진 이)」 재고 ×4; 상점 「빚꾼들의 장」 재고 ×4; 상점 「처마 밑 보따리」 재고 ×4 · 상점 무작위 진열 후보(처마 밑 보따리, 빚꾼들의 장, 물방앗간 보급)
+- 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 물체·상자 `stillvale_larder` ×3; [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 간장독 할머니 `denna_mill` — 조건: `act1_refugees_saved` 그리고 `cr_done`; [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 로완의 누이 리스 `lis_mill` — 조건: `act1_refugees_saved` 그리고 `wl_saved`; [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 피난민 `mill_refugee_0` — 조건: `act1_refugees_saved`; [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 미오의 어머니 `mio_mother` — 조건: `bell_3` 그리고 `act1_refugees_saved` 그리고 (`bruna_voice_answered` 또는 `bruna_voice_refused`); [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 치유사 오세 `ose` — 조건: `act1_refugees_saved`; [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 이웃 마타 `per_neighbor` — 조건: `met_rowena` 그리고 꺼짐(`per_in_camp`); [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 고블린 검사 `farm_settler_c` — 조건: `goblins_resettled`; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 고블린 두목 `hollow_boss`; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 고블린 졸개 `road_gob_c`; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 증원 시체 — 고블린 검사(조우 `av_hollow`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `gate_crate` ×4; [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `inn_stores` ×4; [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md): 시체 — 바느질하는 고블린 니트 `cw_goblin_sew` — 조건: 꺼짐(`cw_drove`); [종골](../02_World_and_Maps/drowned_bells.md): 물체·상자 `nave_crate` ×3; [종골](../02_World_and_Maps/drowned_bells.md): 품·시체 — 그물 깁는 사람 `folk_0` — 조건: 꺼짐(`db_bell_sold`); [종골](../02_World_and_Maps/drowned_bells.md): 품·시체 — 종지기 그렌 `gren`; [종골](../02_World_and_Maps/drowned_bells.md): 품·시체 — 촌장 오다 벨름 `oda` — 조건: 꺼짐(`db_oda_left`) 그리고 꺼짐(`dead_oda_belm`); [종골](../02_World_and_Maps/drowned_bells.md): 품·시체 — 뱃사공 핌 `pim_after` — 조건: (`db_bell_right` 또는 `db_bell_broken`) 그리고 꺼짐(`dead_pim`); [언덕길](../02_World_and_Maps/ember_road.md): 물체·상자 `wreck_spill` ×2; [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md): 시체 — 보모 할멈 뭅 `mup` — 조건: 꺼짐(`dead_ff_mup`); [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md): 물체·상자 `terrace_crate` ×2; [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md): 시체 — 잠든 채 걷는 핍 `pib` — 조건: 꺼짐(`gw_kids_moved`) 그리고 꺼짐(`dead_pib`); [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 병든 순례자 2명(총 ×2); [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 차례를 기다리는 소프 `pilgrim_2` — 조건: 꺼짐(`waiting_sent_home`); [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 차례를 기다리는 가렛 `pilgrim_3` — 조건: 꺼짐(`waiting_sent_home`); [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `lm_eatery_shelf` ×2; [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md): 물체·상자 `mess_crate` ×3; [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md): 시체 — 사슬잡이 간수 `chase_2` — 조건: `lg_gate_up` 그리고 꺼짐(`lg_dealt`) 그리고 꺼짐(`lg_held`) 그리고 꺼짐(`lg_fled`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 물체·상자 `eaves_crate` ×2; [한낮 수도원](../02_World_and_Maps/noonhold.md): 물체·상자 `nave_pantry` ×3; [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 사냥꾼 게르트 `gert` — 조건: 꺼짐(`nh_mirrors_bright`) 그리고 꺼짐(`dead_nh_gert`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 헤스타 하른 `hesta` — 조건: 꺼짐(`nh_hesta_lie`) 그리고 꺼짐(`dead_hesta_harn`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 처마지기 노나 `nona` — 조건: 꺼짐(`nh_mirrors_bright`) 그리고 꺼짐(`dead_nh_nona`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 욜 하른 `yol_eaves` — 조건: `nh_yol_free` 그리고 꺼짐(`dead_yol_harn`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 견습 수사 유니 `yuni_eaves` — 조건: `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`); [옛 천문관](../02_World_and_Maps/old_observatory.md): 물체·상자 `stacks_larder` ×3; [올루네 사원](../02_World_and_Maps/olune_sanctum.md): 물체·상자 `ringer_stores` ×4; [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 물체·상자 `baker_crate` ×4; [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 물체·상자 `tower_stores` ×2; [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 물체·상자 `nest_crate` ×2; [초소 지하 감방](../02_World_and_Maps/tithe_cells.md): 물체·상자 `guard_crate` ×2; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 품·시체 — 간장독 할머니 `denna`; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 품·시체 — 미오의 어머니 `mio_mother`; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 품·시체 — 오빈 `obin` — 조건: `tc_rebels_free`; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 품·시체 — 피난민 3명(총 ×3); [바르탄 영지](../02_World_and_Maps/vartan_march.md): 시체 — 고블린 졸개 `vm_deserters_1`; 대화 [house_cook/bread](../04_Dialogue_Database/house_cook.md#node-bread); 상점 「캠프 보급관」 재고 ×4; 상점 「물방앗간 보급」 재고 ×6; 상점 「느린 해 여관 물건」 재고 ×6; 상점 「레나의 베틀 가게」 재고 ×4; 상점 「조합 가게」 재고 ×4; 상점 「조합 가게(지분 가진 이)」 재고 ×4; 상점 「빚꾼들의 장」 재고 ×4; 상점 「처마 밑 보따리」 재고 ×4 · 상점 무작위 진열 후보(처마 밑 보따리, 빚꾼들의 장, 물방앗간 보급)
 - 개발용 맵에만 있는 자리: forest_ford, sunken_ruin
 - 쓰는 곳: 야영 보급 5; 선택지 조건(지니고 있어야 보임) — 대화 [sq_well/down](../04_Dialogue_Database/sq_well.md#node-down) 선택지 3
 - 아이콘 `assets/icons/items.png#1136(x=768,y=1680,48px)` · 원본 `data/content/items.json:2156`
@@ -962,7 +962,7 @@
 
 - 설명: 야영 보급품 3
 - 값 3 gp · 무게 0.3 kg · 수치 camp_supplies=3
-- 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 증원 시체 — 산적(조우 `av_toll`); [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 증원 시체 — 산적(조우 `av_tower`); [언덕길](../02_World_and_Maps/ember_road.md): 물체·상자 `wreck_spill`; [언덕길](../02_World_and_Maps/ember_road.md): 품·시체 — 숯쟁이 메라 `kiln_wife`; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 살펴보기 「마구간 건초」 성공 · 상점 무작위 진열 후보(처마 밑 보따리, 빚꾼들의 장, 물방앗간 보급)
+- 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 증원 시체 — 산적 칼잡이(조우 `av_toll`); [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 증원 시체 — 산적 칼잡이(조우 `av_tower`); [언덕길](../02_World_and_Maps/ember_road.md): 물체·상자 `wreck_spill`; [언덕길](../02_World_and_Maps/ember_road.md): 품·시체 — 숯쟁이 메라 `kiln_wife`; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 살펴보기 「마구간 건초」 성공 · 상점 무작위 진열 후보(처마 밑 보따리, 빚꾼들의 장, 물방앗간 보급)
 - 쓰는 곳: 야영 보급 3
 - 아이콘 `assets/icons/items.png#336(x=768,y=480,48px)` · 원본 `data/content/items.json:2426`
 
@@ -1092,7 +1092,7 @@
 
 - 설명: 야영 보급품 3
 - 값 3 gp · 무게 0.3 kg · 수치 camp_supplies=3
-- 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 증원 시체 — 고블린 전사(조우 `av_hollow`) · 상점 무작위 진열 후보(처마 밑 보따리, 빚꾼들의 장, 물방앗간 보급)
+- 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 증원 시체 — 고블린 검사(조우 `av_hollow`) · 상점 무작위 진열 후보(처마 밑 보따리, 빚꾼들의 장, 물방앗간 보급)
 - 쓰는 곳: 야영 보급 3
 - 아이콘 `assets/icons/items.png#1009(x=816,y=1488,48px)` · 원본 `data/content/items.json:2621`
 
@@ -1122,7 +1122,7 @@
 
 - 설명: 야영 보급품 3
 - 값 3 gp · 무게 0.2 kg · 수치 camp_supplies=3
-- 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 증원 시체 — 고블린 전사(조우 `av_hollow`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 황혼 물든 마법사 `calm_mage_1` — 조건: `observatory_calmed`; [별배 무덤](../02_World_and_Maps/starwreck.md): 품·시체 — 항해사 아인 `ain` — 조건: `sw_loop_broken` 그리고 꺼짐(`sw_ain_ashore`) 그리고 꺼짐(`dead_ain`) · 상점 무작위 진열 후보(처마 밑 보따리, 빚꾼들의 장, 물방앗간 보급)
+- 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 증원 시체 — 고블린 검사(조우 `av_hollow`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 황혼 물든 마법사 `calm_mage_1` — 조건: `observatory_calmed`; [별배 무덤](../02_World_and_Maps/starwreck.md): 품·시체 — 항해사 아인 `ain` — 조건: `sw_loop_broken` 그리고 꺼짐(`sw_ain_ashore`) 그리고 꺼짐(`dead_ain`) · 상점 무작위 진열 후보(처마 밑 보따리, 빚꾼들의 장, 물방앗간 보급)
 - 쓰는 곳: 야영 보급 3
 - 아이콘 `assets/icons/items.png#1066(x=480,y=1584,48px)` · 원본 `data/content/items.json:2666`
 
@@ -1132,7 +1132,7 @@
 
 - 설명: 야영 보급품 3
 - 값 3 gp · 무게 0.3 kg · 수치 camp_supplies=3
-- 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 증원 시체 — 산적(조우 `av_toll`); 상점 「물방앗간 보급」 재고 ×3 · 상점 무작위 진열 후보(느린 해 여관 물건, 빚꾼들의 장, 물방앗간 보급)
+- 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 증원 시체 — 산적 칼잡이(조우 `av_toll`); 상점 「물방앗간 보급」 재고 ×3 · 상점 무작위 진열 후보(느린 해 여관 물건, 빚꾼들의 장, 물방앗간 보급)
 - 쓰는 곳: 야영 보급 3
 - 아이콘 `assets/icons/items.png#1071(x=720,y=1584,48px)` · 원본 `data/content/items.json:2681`
 
@@ -1333,7 +1333,7 @@
 
 - 설명: 야영 보급품 2
 - 값 2 gp · 무게 0.05 kg · 수치 camp_supplies=2
-- 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 고블린 두목 `grushak`; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 고블린 전사 `hollow_lookout`; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 고블린 졸개 `road_gob_a`; [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 마로크 엘스 `marok_square` — 조건: `ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`); [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md): 시체 — 산적 두목 `camp_keeper`; [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 모래시계 조합 경비 `hall_guard_0` — 조건: 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`); [하루장터](../02_World_and_Maps/lent_market.md): 시체 — 조합장 살로메 바인 `salome_sift` — 조건: `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 시체 — 재가 되라고 말하던 이 `gorge_ash_3` · 상점 무작위 진열 후보(처마 밑 보따리, 빚꾼들의 장, 물방앗간 보급)
+- 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 고블린 두목 `grushak`; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 고블린 검사 `hollow_lookout`; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 고블린 졸개 `road_gob_a`; [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 마로크 엘스 `marok_square` — 조건: `ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`); [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md): 시체 — 산적 두목 `camp_keeper`; [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 모래시계 조합 경비 `hall_guard_0` — 조건: 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`); [하루장터](../02_World_and_Maps/lent_market.md): 시체 — 조합장 살로메 바인 `salome_sift` — 조건: `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 시체 — 재가 되라고 말하던 이 `gorge_ash_3` · 상점 무작위 진열 후보(처마 밑 보따리, 빚꾼들의 장, 물방앗간 보급)
 - 쓰는 곳: 야영 보급 2
 - 아이콘 `assets/icons/items.png#1137(x=816,y=1680,48px)` · 원본 `data/content/items.json:2981`
 
@@ -1383,7 +1383,7 @@
 
 - 설명: 야영 보급품 1
 - 값 1 gp · 무게 0.05 kg · 수치 camp_supplies=1
-- 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 산적 `hamon`; [초소 지하 감방](../02_World_and_Maps/tithe_cells.md): 시체 — 짐꾼 `carter` · 상점 무작위 진열 후보(처마 밑 보따리, 빚꾼들의 장, 물방앗간 보급)
+- 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 산적 칼잡이 `hamon`; [초소 지하 감방](../02_World_and_Maps/tithe_cells.md): 시체 — 짐꾼 `carter` · 상점 무작위 진열 후보(처마 밑 보따리, 빚꾼들의 장, 물방앗간 보급)
 - 개발용 맵에만 있는 자리: hill_path
 - 쓰는 곳: 야영 보급 1
 - 아이콘 `assets/icons/items.png#731(x=1296,y=1056,48px)` · 원본 `data/content/items.json:3056`
@@ -1658,7 +1658,7 @@
 - 설명: 마시기(보너스 행동): 취함 / 야영 보급품 4
 - 데이터 메모: 술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.
 - 값 4 gp · 무게 0.75 kg · 수치 camp_supplies=4, drink_cost=bonus_action
-- 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 산적 `toll_boss` · 상점 무작위 진열 후보(느린 해 여관 물건, 빚꾼들의 장, 물방앗간 보급)
+- 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 산적 칼잡이 `toll_boss` · 상점 무작위 진열 후보(느린 해 여관 물건, 빚꾼들의 장, 물방앗간 보급)
 - 쓰는 곳: 마시기·던지기·쓰기; 야영 보급 4
 - 아이콘 `assets/icons/items.png#683(x=528,y=1008,48px)` · 원본 `data/content/items.json:3615`
 

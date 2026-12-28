@@ -53,7 +53,7 @@
 | [down](../04_Dialogue_Database/sw_madi.md#node-down) | `greet` 2번 | 「별벌레. 빛을 먹어. 물리면 네 이가 다 빛나. 쇠 인형도 둘 돌아다니는데, 그 망할 것들은 번개를 싫어해. 비 오는 날 하나가 벼락 맞고 반나절 누워 있었거든. 비 오는 날이 있던 시절 얘기야.」 | `greet` |
 | [heart](../04_Dialogue_Database/sw_madi.md#node-heart) | `greet` 3번 | 마디가 유리를 내려놓고 당신을 똑바로 봅니다. 「배 밑바닥에 있어. 푸른 거. 그거 한 조각이면 나는 여기를 뜬다. 깨서 가져와. [b]금화 사백.[/b]」 그러면서 자루 끈을 묶었다 풀었다 합니다. 「[wary]깨면 그 비명도 멎을 거야. 둘 다 좋은 일이지. 안 그래?[/wary]」 | `cost` |
 | [cost](../04_Dialogue_Database/sw_madi.md#node-cost) | `heart` 2번 | 「이미 떨어진 사람들이야.」 마디가 유리를 자루에 넣자 [whisper]짤그랑[/whisper] 하고 작은 소리가 납니다. 「…젠장, 나도 알아. [shake]한 시간마다 들으니까.[/shake] 그러니까 얼른 뜨고 싶다고.」 | — |
-| [sold](../04_Dialogue_Database/sw_madi.md#node-sold) | `greet` 4번; `waiting` 1번 | 마디가 두 손으로 조각을 받자 얼굴이 파랗게 물듭니다. 「[whisper]따뜻하네.[/whisper]」 한동안 들여다보더니 헝겊으로 싸고, 그 위에 한 번 더 쌉니다. 「[sad]…이런 줄 알았으면 이백만 줬을 텐데.[/sad]」 농담을 하려던 것 같은데, 입꼬리가 올라가다 맙니다. | — |
+| [sold](../04_Dialogue_Database/sw_madi.md#node-sold) | `greet` 4번; `waiting` 1번 | 마디가 두 손으로 조각을 받자 얼굴이 파랗게 물듭니다. 「[whisper]따뜻하네.[/whisper]」 한동안 들여다보더니 헝겊으로 싸고, 그 위에 한 번 더 쌉니다. 「[sad]…이런 줄 알았으면 이백만 줬을 텐데.[/sad]」 입꼬리가 올라가다 맙니다. | — |
 | [waiting](../04_Dialogue_Database/sw_madi.md#node-waiting) | 시작 | 마디가 당신 손부터 봅니다. 「[wary]가져왔어? 자루는 싸 놨어. 네 자루째야. 셋이면 될 줄 알았는데 짐이 자꾸 늘어.[/wary]」 | `greet`, `sold` |
 
 ## 길에서 나누는 말

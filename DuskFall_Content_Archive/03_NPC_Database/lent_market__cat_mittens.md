@@ -41,8 +41,8 @@
 | [talk](../04_Dialogue_Database/sq_cat_mittens.md#node-talk) | `greet` 1번 | 「나흘 못 잤다. 고양이가 나흘 못 자면 세상이 끝난 것이다.」 | `boss`, `pet` |
 | [boss](../04_Dialogue_Database/sq_cat_mittens.md#node-boss) | `talk` 1번 | 「후추한테 물어라. 지붕 위. 후추가 대장이다.」 | 끝 |
 | [fish](../04_Dialogue_Database/sq_cat_mittens.md#node-fish) | `greet` 2번 | 물고기가 사라지는 데에는 눈 한 번 깜빡할 시간이면 충분합니다. 고양이가 당신의 신발에 뺨을 한 번 문지르고, 지붕 쪽을 봅니다. | 끝 |
-| [pet](../04_Dialogue_Database/sq_cat_mittens.md#node-pet) | `greet` 3번 성공; `talk` 2번 | 한참을 기다리자 고양이가 먼저 이마를 손등에 댑니다. 고르릉 소리는 나는데 눈은 감지 않습니다. 못 감는 것 같기도 합니다. | 끝 |
+| [pet](../04_Dialogue_Database/sq_cat_mittens.md#node-pet) | `greet` 3번 성공; `talk` 2번 | 한참을 기다리자 고양이가 먼저 이마를 손등에 댑니다. 고르릉 소리는 나는데 눈은 감지 않습니다. | 끝 |
 | [no](../04_Dialogue_Database/sq_cat_mittens.md#node-no) | `greet` 3번 실패 | 고양이가 당신의 손을 봅니다. 그리고 당신을 봅니다. 그리고 다른 데를 봅니다. | 끝 |
 | [known](../04_Dialogue_Database/sq_cat_mittens.md#node-known) | 시작 | 고양이가 당신을 알아보고 꼬리 끝을 한 번 까딱합니다. 이 정도면 대단한 환영입니다. | 끝 |
-| [home](../04_Dialogue_Database/sq_cat_mittens.md#node-home) | 시작 | 고양이가 배를 드러내고 깊이 잠들어 있습니다. 건드리면 안 될 것 같습니다. | 끝 |
+| [home](../04_Dialogue_Database/sq_cat_mittens.md#node-home) | 시작 | 고양이가 배를 드러내고 깊이 잠들어 있습니다. | 끝 |
 | [leave](../04_Dialogue_Database/sq_cat_mittens.md#node-leave) | `greet` 4번 | 고양이는 당신이 가는 것도 지켜봅니다. 아주 피곤한 눈으로요. | 끝 |

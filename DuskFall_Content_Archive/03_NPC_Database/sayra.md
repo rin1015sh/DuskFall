@@ -183,7 +183,7 @@
 | [will_tell](../04_Dialogue_Database/camp_sayra_act1.md#node-will_tell) | `secret` 1번 성공 | 사이라가 닦던 활을 내려놓습니다. 「[stern]…경계 안에서 만나면, 말할게. 남한테 듣는 것보단… 응. [drop]내 입으로.[/drop][/stern]」 | `greet` |
 | [not_yet](../04_Dialogue_Database/camp_sayra_act1.md#node-not_yet) | `secret` 1번 실패 | 「맞는 말이야. 근데 넌 단장님이 활 드는 거 못 봤잖아. 표식 있는 사람한테. 난… 생각해 볼게.」 사이라는 다시 활을 닦기 시작합니다. | `greet` |
 | [kept](../04_Dialogue_Database/camp_sayra_act1.md#node-kept) | `secret` 2번 | 「[smile]고마워. 그런 말 처음 들어. 재망토에선 다들 맹세가 먼저라고… 됐어. 아무튼.[/smile]」 사이라가 왼손 장갑을 당겨 고쳐 낍니다. | `greet` |
-| [origin](../04_Dialogue_Database/camp_sayra_act1.md#node-origin) | `greet` 3번 | 「일곱째 관문 마을. 열네 살까지. 그날 저녁에 빠져나왔어. 문 닫히기 [fade]직전에…[/fade] 다음에.」 사이라가 내려놓았던 활을 도로 집어 듭니다. 오늘은 여기까지인 것 같습니다. | `greet` |
+| [origin](../04_Dialogue_Database/camp_sayra_act1.md#node-origin) | `greet` 3번 | 「일곱째 관문 마을. 열네 살까지. 그날 저녁에 빠져나왔어. 문 닫히기 [fade]직전에…[/fade] 다음에.」 사이라가 내려놓았던 활을 도로 집어 듭니다. | `greet` |
 | [torvan](../04_Dialogue_Database/camp_sayra_act1.md#node-torvan) | `greet` 4번 | 활을 닦던 천이 멎습니다. 사이라가 모닥불 건너, 열두 걸음쯤 떨어진 토르방의 얼굴을 뜯어봅니다. 「[surprise]…뭐? 그 문 닫던 사람, 나 얼굴 기억해. 근데… 아니야. 수염이 없었어. [whisper]아닐 거야.[/whisper][/surprise]」 | `greet` |
 | [daily](../04_Dialogue_Database/camp_sayra_act1.md#node-daily) | `greet` 5번 | 「닦고 있으면 말 안 걸거든, 다들. …너 빼고.」 | `greet` |
 | [leave](../04_Dialogue_Database/camp_sayra_act1.md#node-leave) | `greet` 6번 | 「자. 보초는 내가 서. 어차피 잠 없어.」 | 끝 |
@@ -249,7 +249,7 @@
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/clash_sayra_bruna.md#node-greet) | 시작 | 사이라는 화살을 세고, 브루나는 그 옆에서 삽날에 묻은 흙을 긁어내고 있습니다. 사이라: 「[stern]놓아준 게 몇이지. 그중 하나는 돌아와서 쏴. 내가 봤어, 그런 놈.[/stern]」 브루나: 「묻어 준 게 몇인지는 안 세요?」 그 말에 화살을 세던 사이라의 손이 멎습니다. 사이라: 「[sad]…세.[/sad]」 | `calmed`, `ignored`, `with_leaver`, `with_other` |
 | [with_leaver](../04_Dialogue_Database/clash_sayra_bruna.md#node-with_leaver) | `greet` 1번 | 사이라는 화살통을 내려놓지 않고 등에 멘 채로 앉습니다. 사이라: 「…보는 건 내가 해. 너는 자.」 | 끝 |
-| [with_other](../04_Dialogue_Database/clash_sayra_bruna.md#node-with_other) | `greet` 2번 | 사이라: 「[surprise][shake]그때면 늦—[/shake][/surprise]」 사이라는 말을 하다 말고 화살 하나를 부러뜨립니다. 아마 못 쓰는 화살이었을 겁니다. 그렇게 믿어 두는 편이 좋겠습니다. | 끝 |
+| [with_other](../04_Dialogue_Database/clash_sayra_bruna.md#node-with_other) | `greet` 2번 | 사이라: 「[surprise][shake]그때면 늦—[/shake][/surprise]」 사이라는 말을 하다 말고 화살 하나를 부러뜨립니다. | 끝 |
 | [ignored](../04_Dialogue_Database/clash_sayra_bruna.md#node-ignored) | `greet` 3번 실패; `greet` 4번 | 두 사람 다 더는 말이 없습니다. 삽날 긁는 소리와 화살 세는 소리만 들립니다. | 끝 |
 | [calmed](../04_Dialogue_Database/clash_sayra_bruna.md#node-calmed) | `greet` 3번 성공 | 브루나가 삽을 땅에 세우며 말합니다. 브루나: 「그럼 돌아오는 놈은 그쪽이 쏴요, 묻는 건 내가 할 테니까.」 사이라: 「…그거 좀 웃기네.」 웃기다면서 사이라는 웃지 않습니다. 하지만 화살 세던 손은 멈췄습니다. | 끝 |
 | [again](../04_Dialogue_Database/clash_sayra_bruna.md#node-again) | 시작 | 사이라가 장갑을 벗었다가 다시 낍니다. 사이라: 「[stern]또 놓아줬지. 재망토에선 세 번이면 망토 벗어. 한 번 벗어 봤어, 나. 두 번은 쉽더라. …[b]한 번 더 보면 갈게.[/b] 이번엔 말하고 가는 거야.[/stern]」 | `calmed2`, `warned` |

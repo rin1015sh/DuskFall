@@ -81,7 +81,7 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/abbess_serei.md#node-greet) | `believes` 1번; `cure` 2번; `called` 2번; `iren` 1번; `priest` 1번; `bruna` 1번 | 원장의 눈길이 당신의 손등에 잠깐 닿았다가, 먼지투성이 신발로 내려갑니다. 「[smile]오셨군요, 축복받은 분들. 오렐 수사가 편지를 보냈어요. 많이 걸으셨지요. 발은 안 아프세요? 이제 쉬셔도 돼요.[/smile]」<br>— 자동 판정 `serei_believes`: 원장은 말이 막히는 데가 없는데, 외운 말처럼 들리지도 않습니다. 무엇을 물어도 기쁘게 답하는 걸 보면, 아무래도 정말로 믿고 있는 것 같습니다. | `believes`, `bruna`, `cure`, `go_down`, `iren`, `leave`, `priest`, `tl_prayer` |
+| [greet](../04_Dialogue_Database/abbess_serei.md#node-greet) | `believes` 1번; `cure` 2번; `called` 2번; `iren` 1번; `priest` 1번; `bruna` 1번 | 원장의 눈길이 당신의 손등에 잠깐 닿았다가, 먼지투성이 신발로 내려갑니다. 「[smile]오셨군요, 축복받은 분들. 오렐 수사가 편지를 보냈어요. 많이 걸으셨지요. 발은 안 아프세요? 이제 쉬셔도 돼요.[/smile]」<br>— 자동 판정 `serei_believes`: 원장은 말이 막히는 데가 없는데, 외운 말처럼 들리지도 않습니다. 무엇을 물어도 기쁘게 답합니다. | `believes`, `bruna`, `cure`, `go_down`, `iren`, `leave`, `priest`, `tl_prayer` |
 | [believes](../04_Dialogue_Database/abbess_serei.md#node-believes) | `greet` 6번 | 원장은 촛대에 굳은 촛농을 손톱으로 천천히 떼어 내며 대답합니다. 「믿죠. 안 믿으면서 남의 이불을 덮어 줄 수 있나요? 당신은 무엇을 믿고 여기까지 걸어오셨어요?」 | `greet` |
 | [cure](../04_Dialogue_Database/abbess_serei.md#node-cure) | `greet` 1번 | 「[smile]많이 욱신거리죠? 그 표식을 쉬게 해 드리는 거예요. 지하 쉼터에서 눈을 감고 계시면, 왕께서 부르실 때까지 아프지 않게 기다리실 수 있어요.[/smile]」 | `called`, `greet` |
 | [called](../04_Dialogue_Database/abbess_serei.md#node-called) | `cure` 1번 | 「[smile]못 들으셨어요? 반쪽 해를 지닌 분들은 왕의 손님이에요. 마지막 저녁에 왕께서 지는 해를 붙잡으실 때, 그 손이 되어 주실 분들이요. 영광이지요. 저는 조금 부러운걸요.[/smile]」 | `go_down`, `greet` |
@@ -121,7 +121,7 @@
 | [greet](../04_Dialogue_Database/serei_olune.md#node-greet) | 시작 | 원장이 지성소 문 앞에 서 있습니다. 문고리에 손을 얹고도 밀지는 않습니다. 「[smile]잠깐 들렀어요. 금방 본원으로 돌아가야 해요. …저 종 보이세요? 스무 해를 닦았는데 저렇게 기울어 있네요. 손이 근질거려요.[/smile]」 | `bruna`, `door`, `leave` |
 | [bruna](../04_Dialogue_Database/serei_olune.md#node-bruna) | `greet` 1번 | 「[smile]들었지요, [fade]형제…[/fade][/smile]」 원장은 늘 부르던 호칭을 끝맺지 못합니다. 문고리를 쥐지 않은 손으로 브루나의 소매를 잡으면서도, 눈은 문에서 떼지 않습니다. 「[sad]나도 들었어, 브루나. [whisper]다정했지?[/whisper] 우리 여신님은 15년 동안 한마디도 안 하셨는데.[/sad]」 | `door`, `leave` |
 | [door](../04_Dialogue_Database/serei_olune.md#node-door) | `greet` 2번; `bruna` 1번 | 원장이 쥔 문고리에 땀자국이 나 있습니다. 「대답하실까 봐요. 안 하실까 봐 무섭던 때는 지났어요. [tremble]지금은 대답하실까 봐 무서워요.[/tremble] 그러면 제가 그분들을 왜 세워 뒀는지, 말씀드려야 하잖아요?」 | `leave` |
-| [leave](../04_Dialogue_Database/serei_olune.md#node-leave) | `greet` 3번; `bruna` 2번; `door` 1번 | 원장이 문에서 비켜섭니다. 어쩐지 조금 마음을 놓은 것처럼 보입니다. 「그러세요. …안부 좀 전해 주시겠어요? 종 닦던 세레이라고 하면 아실 거예요.」 | 끝 |
+| [leave](../04_Dialogue_Database/serei_olune.md#node-leave) | `greet` 3번; `bruna` 2번; `door` 1번 | 원장이 문에서 비켜섭니다. 원장의 어깨가 조금 내려갑니다. 「그러세요. …안부 좀 전해 주시겠어요? 종 닦던 세레이라고 하면 아실 거예요.」 | 끝 |
 | [after_rest](../04_Dialogue_Database/serei_olune.md#node-after_rest) | 시작 | 원장의 손이 이제 문고리에서 떨어져 있습니다. 「방금 울렸죠. 한 번. 스무 해를 닦은 종인데, 저런 소리였나요? …가 봐야겠어요. 우리 분들이 깨어 계실 때 뵙고 싶어졌어요.」 | 끝 |
 | [after_mantle](../04_Dialogue_Database/serei_olune.md#node-after_mantle) | 시작 | 원장이 브루나의 손등 위에 제 손을 가만히 겹칩니다. 「[smile]따뜻하네, 브루나. 대답해 주는 쪽이 됐구나. …그 자리, 나는 못 앉았을 거야. [slow]나라면 한 분도 못 보냈을 테니까.[/slow][/smile]」 | 끝 |
 | [after_given](../04_Dialogue_Database/serei_olune.md#node-after_given) | 시작 | 원장이 눈을 감고 귀를 기울입니다. 그런데 가만히 모은 손이 떨리고 있습니다. 「[sad]들리세요? 이제 어디서나 들려요. 크고, 다정하고. …[tremble]그런데 왜 종소리가 듣고 싶을까요?[/tremble][/sad]」 | 끝 |

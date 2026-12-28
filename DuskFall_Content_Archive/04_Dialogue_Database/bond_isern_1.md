@@ -89,11 +89,11 @@ flowchart TD
 
 `data/dialogues/bond_isern_1.json:13` · 화자 이세른 · **대화 끝**
 
-> 이세른이 수첩을 거꾸로 듭니다. 알아차리지 못한 것 같습니다. 「그, 그건 표본이 너무 작아요. 결론을 내기에는.」 그가 막대 셋에 동그라미를 칩니다. 「[whisper]관찰을… 계속하겠어요.[/whisper]」
+> 이세른이 수첩을 거꾸로 듭니다. 알아차리지 못합니다. 「그, 그건 표본이 너무 작아요. 결론을 내기에는.」 그가 막대 셋에 동그라미를 칩니다. 「[whisper]관찰을… 계속하겠어요.[/whisper]」
 
 조건부 대사 — `isern_memory_restored`일 때 위 글 대신:
 
-> 이세른이 수첩을 거꾸로 듭니다. 알아차리지 못한 것 같습니다. 「그, 그건 표본이 너무 작아. 결론을 내기엔.」 그가 막대 셋에 동그라미를 칩니다. 「[whisper]관찰은… 계속할게.[/whisper]」
+> 이세른이 수첩을 거꾸로 듭니다. 알아차리지 못합니다. 「그, 그건 표본이 너무 작아. 결론을 내기엔.」 그가 막대 셋에 동그라미를 칩니다. 「[whisper]관찰은… 계속할게.[/whisper]」
 
 도착 효과: 깃발 켬: [`bond_isern_1`](../10_World_State_and_Flags/flags_abc.md#bond_isern_1) / 깃발 켬: [`spark_isern`](../10_World_State_and_Flags/flags_stuv.md#spark_isern) / {"type": "favor", "who": "isern", "add": 4, "ko": "{\"type\": \"favor\", \"who\": \"isern\", \"add\": 4}"}
 

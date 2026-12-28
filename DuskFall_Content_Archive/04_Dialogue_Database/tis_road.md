@@ -89,7 +89,7 @@ flowchart TD
 
 `data/dialogues/tis_road.json:16` · 화자 티스 마르로우
 
-> 티스는 얼굴을 맡긴 채로 눈을 이리저리 굴립니다. 어디를 봐야 할지 모르는 것 같습니다. 「…아야. 이것도 달아 둬. 아, 진짜. 늘기만 하네.」
+> 티스는 얼굴을 맡긴 채로 눈을 이리저리 굴립니다. 「…아야. 이것도 달아 둬. 아, 진짜. 늘기만 하네.」
 
 도착 효과: 깃발 켬: [`tis_lip_done`](../10_World_State_and_Flags/flags_stuv.md#tis_lip_done) / 동료 관계(본 일의 표식): 자비(`mercy`)
 

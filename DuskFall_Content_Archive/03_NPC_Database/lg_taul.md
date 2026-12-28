@@ -48,7 +48,7 @@
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/lg_taul.md#node-greet) | 시작 | 밀어 보니 문은 잠겨 있지도 않았습니다. 안에는 덩치 큰 사람이 무릎을 꿇고 앉아 있고, 그 앞에 두건이 반듯하게 개켜져 있습니다. 「[stern]글을 못 읽나. 열지 말라고 새겼는데.[/stern]」 | `who`, `why` |
 | [who](../04_Dialogue_Database/lg_taul.md#node-who) | `greet` 2번 | 「왕의 형리. 마지막 형리. [b]서른한 명[/b]을 쳤다. 서른두 번째가 판사였지. 도끼를 들었다가 내려놓았다. 그래서 나도 판결을 받았다. 새벽에 사형. 그런데 [slow]새벽이 안 오더군.[/slow]」 남의 일처럼 말하면서 어깨를 으쓱합니다. | `why` |
-| [why](../04_Dialogue_Database/lg_taul.md#node-why) | `greet` 1번; `who` 1번 | 「[stern]명은 아직 살아 있다. 왕이 안 거뒀어. 이 문을 나가면 나는 [red]하던 일을 마치러[/red] 간다. 몸이 그렇게 돼 있다. 그래서 안 나간다.[/stern]」 옆에 놓인 도끼는 날에 먼지 하나 없습니다. 분명 지금도 날마다 닦고 있을 겁니다. | `left`, `oath`, `want`, `wild`, `wild_warn` |
+| [why](../04_Dialogue_Database/lg_taul.md#node-why) | `greet` 1번; `who` 1번 | 「[stern]명은 아직 살아 있다. 왕이 안 거뒀어. 이 문을 나가면 나는 [red]하던 일을 마치러[/red] 간다. 몸이 그렇게 돼 있다. 그래서 안 나간다.[/stern]」 옆에 놓인 도끼는 날에 먼지 하나 없습니다. | `left`, `oath`, `want`, `wild`, `wild_warn` |
 | [want](../04_Dialogue_Database/lg_taul.md#node-want) | `why` 4번 | 타울이 개켜 둔 두건을 당신 쪽으로 밉니다. 「판결대로. 깨끗하게. [slow]새벽은 더 못 기다린다.[/slow] 서른한 명한테 내가 해 준 만큼만.」 | `ended`, `left`, `oath`, `wild_warn` |
 | [wild_warn](../04_Dialogue_Database/lg_taul.md#node-wild_warn) | `why` 2번 실패; `want` 3번 실패 | 「[stern]말은 좋군. [slow]도끼는 귀가 없다.[/slow][/stern]」 말하는 사이에 한 손이 저절로 도낏자루를 찾아갑니다. 타울이 다른 손으로 얼른 그 손목을 붙잡습니다. 「문을 닫고 가라. 아니면 열어 두든지. 그건 네가 정해라.」 | `ended`, `left`, `wild` |
 | [oath](../04_Dialogue_Database/lg_taul.md#node-oath) | `why` 1번; `why` 2번 성공; `want` 2번; `want` 3번 성공; `again` 1번 | 타울이 그 말을 입속으로 따라 해 봅니다. 「[slow]모든 형을. 멈춘다.[/slow]」 형리에게 그 문장을 읽어 준 사람은 여태 없었습니다. 타울이 일어서자 천장이 갑자기 낮아 보입니다. 「[stern]…배수로라고 했지. 문 하나쯤은 막아 주마. [b]서른한 명 몫으로.[/b][/stern]」 | — |

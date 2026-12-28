@@ -89,7 +89,7 @@ flowchart TD
 
 `data/dialogues/bond_bruna_1.json:14` · 화자 브루나 · **대화 끝**
 
-> 「어머, 냄새나는데.」 그러면서 브루나는 벌써 한쪽을 벗었습니다. 둘은 맨발로 앉아 불을 쬡니다. 발가락을 쫙 펴니 하루가 끝난 것 같군요.
+> 「어머, 냄새나는데.」 그러면서 브루나는 벌써 한쪽을 벗었습니다. 둘은 맨발로 앉아 불을 쬡니다. 둘 다 발가락을 쫙 폅니다.
 
 도착 효과: 깃발 켬: [`bond_bruna_1`](../10_World_State_and_Flags/flags_abc.md#bond_bruna_1) / {"type": "favor", "who": "bruna", "add": 3, "ko": "{\"type\": \"favor\", \"who\": \"bruna\", \"add\": 3}"}
 

@@ -58,9 +58,9 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/nh_harun.md#node-greet) | 시작 | 방 한가운데로 빛이 쏟아지고, 돌판 앞에 선 사람이 당신을 보며 웃습니다. 눈 밑이 검은 것을 보니 오랫동안 못 잔 것이 분명합니다. 「[smile]왔군요. 겁먹지 말고, 손을 여기 올려 봐요. 왼손. 옳지. [b]이번에는[/b] 멈출 거예요. 이번에는 거울을 반 뼘 뒤로 물렸거든요.[/smile]」 | `back`, `count`, `deal`, `deal_yol`, `rage`, `tl_own_light`, `yield` |
+| [greet](../04_Dialogue_Database/nh_harun.md#node-greet) | 시작 | 방 한가운데로 빛이 쏟아지고, 돌판 앞에 선 사람이 당신을 보며 웃습니다. 눈 밑이 검습니다. 「[smile]왔군요. 겁먹지 말고, 손을 여기 올려 봐요. 왼손. 옳지. [b]이번에는[/b] 멈출 거예요. 이번에는 거울을 반 뼘 뒤로 물렸거든요.[/smile]」 | `back`, `count`, `deal`, `deal_yol`, `rage`, `tl_own_light`, `yield` |
 | [count](../04_Dialogue_Database/nh_harun.md#node-count) | `greet` 1번 | 하룬의 웃음이 얼굴에 그대로 굳어 버립니다. 「[sad]…세고 있었어요? 나도 세요. 자려고 누우면. [tremble]그런데 여기선 아무도 못 자요. 밝아서.[/tremble][/sad]」 | `back`, `rage`, `supper`, `tl_counting`, `yield` |
-| [supper](../04_Dialogue_Database/nh_harun.md#node-supper) | `count` 2번; `tl_counting` 1번 | 하룬이 손으로 돌판을 짚습니다. 그러지 않으면 서 있기 힘든 것 같습니다. 「[sad]내가 불렀어요. 들어오라고. [slow]저녁이라고.[/slow] 그 말만 안 했으면 아직 낮이었을 거예요. 아직 밭에 있을 거고요. [tremble]흙투성이로.[/tremble][/sad]」 | `rage`, `yield` |
+| [supper](../04_Dialogue_Database/nh_harun.md#node-supper) | `count` 2번; `tl_counting` 1번 | 하룬이 손으로 돌판을 짚습니다. 「[sad]내가 불렀어요. 들어오라고. [slow]저녁이라고.[/slow] 그 말만 안 했으면 아직 낮이었을 거예요. 아직 밭에 있을 거고요. [tremble]흙투성이로.[/tremble][/sad]」 | `rage`, `yield` |
 | [yield](../04_Dialogue_Database/nh_harun.md#node-yield) | `greet` 2번 성공; `greet` 3번 성공; `count` 1번 성공; `supper` 1번; `tl_own_light` 1번 | 하룬이 쥐고 있던 거울 끈을 놓습니다. 빛이 반 뼘쯤 비껴 나가 애꿎은 벽을 데웁니다. 그는 돌판 앞에 무릎을 꿇고, 타 버린 손자국 하나에 제 손을 맞춰 봅니다. 크기가 다르자, 그 옆의 것에도 맞춰 봅니다. | — |
 | [deal_yol](../04_Dialogue_Database/nh_harun.md#node-deal_yol) | `greet` 4번 | 하룬이 종을 한 번 치자, 욜이 신을 벗고 제 발로 걸어 올라옵니다. 그는 당신을 보고 고개를 숙입니다. 그러고는 거울 쪽으로 돌아섭니다. 당신은 약속대로 문 쪽을 보고 서 있습니다. [red]빛은 이번에도 표식에서 멈추지 않습니다.[/red] 등 뒤에서 하룬이 거울을 반 뼘 더 물리는 소리가 들립니다. 「[whisper]다음에는.[/whisper]」 | — |
 | [deal](../04_Dialogue_Database/nh_harun.md#node-deal) | `greet` 5번 | 하룬은 안을 보지도 않고 서랍을 통째로 빼서 내밉니다. 「[smile]값이라. 가져가요. 여기선 돈 쓸 저녁이 없으니까. 거울을 여섯 장 더 주문할 거예요. 산 아래까지 비치게. [slow]다들 무섭지 않게.[/slow][/smile]」 | — |
@@ -68,7 +68,7 @@
 | [back](../04_Dialogue_Database/nh_harun.md#node-back) | `greet` 7번; `count` 4번 | 「[smile]기다릴게요. 천천히 와요. 나는 여기 있을게요. [slow]늘 낮이니까.[/slow][/smile]」 | 끝 |
 | [after](../04_Dialogue_Database/nh_harun.md#node-after) | 시작 | 하룬은 거울을 닦고 있습니다. 그림자 하나 없이 환한 방인데, 이상하게도 그 사람만 흐릿해 보입니다. | — |
 | [tl_own_light](../04_Dialogue_Database/nh_harun.md#node-tl_own_light) | `greet` 8번 성공 | 하룬이 당신의 빛 위에 손을 올립니다. 데지 않습니다. 그는 제 손바닥을 뒤집어 보고, 돌판에 타 버린 손자국 스물두 개를 봅니다. 「[sad]…[slow]안 뜨거울 수도 있었군요.[/slow][/sad]」 | `yield` |
-| [tl_counting](../04_Dialogue_Database/nh_harun.md#node-tl_counting) | `count` 5번 | 하룬이 소리 없이 입술만 움직입니다. 이름을 하나씩 불러 보는 모양인데, 열일곱에서 멈춥니다. 「[sad]…다섯은 모르겠어요. 물어본 적이 없어요. [tremble]아이들이었는데.[/tremble][/sad]」 | `supper` |
+| [tl_counting](../04_Dialogue_Database/nh_harun.md#node-tl_counting) | `count` 5번 | 하룬이 소리 없이 입술만 움직입니다. 이름을 하나씩 짚다가 열일곱에서 멈춥니다. 「[sad]…다섯은 모르겠어요. 물어본 적이 없어요. [tremble]아이들이었는데.[/tremble][/sad]」 | `supper` |
 
 ## 전투 중의 말
 

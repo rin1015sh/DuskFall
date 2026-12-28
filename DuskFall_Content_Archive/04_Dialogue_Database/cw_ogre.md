@@ -96,7 +96,7 @@ flowchart TD
 
 `data/dialogues/cw_ogre.json:11` · 화자 통나무 끄는 오우거
 
-> 꾸러미가 포장째로 사라집니다. 뭉치가 손가락을 하나하나 핥고, 당신을 아주 오래 봅니다. 「[smile]너. 밥.[/smile]」 최고의 칭찬인 것 같습니다.
+> 꾸러미가 포장째로 사라집니다. 뭉치가 손가락을 하나하나 핥고, 당신을 아주 오래 봅니다. 「[smile]너. 밥.[/smile]」
 
 도착 효과: 깃발 켬: [`cw_ogre_fed`](../10_World_State_and_Flags/flags_abc.md#cw_ogre_fed)
 
@@ -162,7 +162,7 @@ flowchart TD
 
 `data/dialogues/cw_ogre.json:18` · 화자 통나무 끄는 오우거 · **대화 끝**
 
-> 뭉치가 솥을 안고 앉아 있습니다. 아이 둘이 무릎에 올라가 있습니다. 「뭉치 지킨다.」 [smile]솥을 말하는 것 같습니다.[/smile]
+> 뭉치가 솥을 안고 앉아 있습니다. 아이 둘이 무릎에 올라가 있습니다. 「뭉치 지킨다.」
 
 ### node fed
 

@@ -96,7 +96,7 @@ flowchart TD
 
 자동 판정(숨은 굴림) 통찰 DC 16 성공 → 태그 [`vesperon_sincere`](../10_World_State_and_Flags/flags_stuv.md#vesperon_sincere), 덧붙는 글:
 
-> 왕은 말이 막히지도, 눈을 피하지도 않습니다. 거짓말을 하는 것 같지는 않습니다. 다만 당신 손등에 눈이 갈 때마다, 하려던 말을 한 번씩 삼킵니다.
+> 왕은 말이 막히지도, 눈을 피하지도 않습니다. 다만 당신 손등에 눈이 갈 때마다, 하려던 말을 한 번씩 삼킵니다.
 
 도착 효과: 깃발 켬: [`vesperon_met`](../10_World_State_and_Flags/flags_stuv.md#vesperon_met)
 

@@ -91,7 +91,7 @@
 | [exposed](../04_Dialogue_Database/recruit_tis.md#node-exposed) | `caught` 4번 | 티스가 당신보다 더 크게 외칩니다. 「[surprise][shout]아이고 나리들![/shout] 이 사람들이 자루를 노린대요![/surprise]」 산적 하나가 자루를 들어 무게를 가늠해 보더니 침을 뱉습니다. 산적: 「[grin]야, 점쟁이. 느그 어미가 손버릇을 그렇게 가르치디?[/grin]」 그 말에 티스의 웃음이 뚝 끊깁니다. 산적들이 당신을 노려보는 사이, 티스는 다리 밑으로 사라지고 없습니다. | 끝 |
 | [mark](../04_Dialogue_Database/recruit_tis.md#node-mark) | `greet` 3번 | 티스가 얼른 장갑을 고쳐 낍니다. 「[surprise]이건 패션이야. 이번 철 유행. 다들 하나씩…[/surprise]」 점점 빨라지던 말이 툭 끊깁니다. 「[fear]…[b]너도?[/b][/fear]」 농담이 더 나오지 않습니다. 「그거 고치는 데 알면… 아니야. 됐어. 손님, 뒤에 줄 섰어.」 뒤에는 아무도 없습니다. | 끝 |
 | [leave](../04_Dialogue_Database/recruit_tis.md#node-leave) | `greet` 4번; `caught` 5번 | 「또 와. 다음엔 진짜로 봐 줄게. 아마. 요금은 진짜로 받고.」 | 끝 |
-| [tl_trade](../04_Dialogue_Database/recruit_tis.md#node-tl_trade) | `greet` 5번 | 티스의 웃음이 멎더니, 조금 있다가 다른 웃음이 나옵니다. 아까보다 조금 못생긴 웃음인데, 아마 이쪽이 진짜일 겁니다. 「…동업자네. 어디서 배웠어? 아니, 말하지 마. 나도 안 할 거니까.」 | `caught`, `greet` |
+| [tl_trade](../04_Dialogue_Database/recruit_tis.md#node-tl_trade) | `greet` 5번 | 티스의 웃음이 멎더니, 조금 있다가 다른 웃음이 나옵니다. 아까보다 조금 못생긴 웃음입니다. 「…동업자네. 어디서 배웠어? 아니, 말하지 마. 나도 안 할 거니까.」 | `caught`, `greet` |
 | [tl_stash](../04_Dialogue_Database/recruit_tis.md#node-tl_stash) | `greet` 6번 | 티스가 점괘 판 위에 슬그머니 팔꿈치를 올립니다. 너무 자연스러워서 오히려 수상합니다. 「[wary]무슨 소리야, 손님. …몇 살 때?[/wary]」 | `caught`, `greet` |
 | [owes](../04_Dialogue_Database/recruit_tis.md#node-owes) | 시작 | 「[whisper]아는 척하지 말라니까.[/whisper]」 티스가 입술을 거의 움직이지 않고 말합니다. 「[grin]오늘 운세! 볼일 끝난 손님은 갈 길을 간다![/grin]」 | 끝 |
 
@@ -105,7 +105,7 @@
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/tis_road.md#node-greet) | `lip` 1번; `gold` 1번 | 고갯길 긴 의자에 티스가 앉아 있습니다. 점괘 판은 없고, 입술이 터졌습니다. 「[grin]어머, 우연이네.[/grin]」 우연이 아니라는 것은 둘 다 압니다. 「나 잘렸어. 산적한테도 잘리더라. 자루가 문제가 아니래. [b]웃는 게 반 박자 늦대.[/b]」<br>— `tis_road_met`일 때: 티스가 의자에 다리를 뻗고 동전을 굴립니다. 「응. 아직 우연이야.」 | `debt`, `debt_cool`, `gold`, `leave`, `lip` |
-| [lip](../04_Dialogue_Database/tis_road.md#node-lip) | `greet` 1번 | 티스는 얼굴을 맡긴 채로 눈을 이리저리 굴립니다. 어디를 봐야 할지 모르는 것 같습니다. 「…아야. 이것도 달아 둬. 아, 진짜. 늘기만 하네.」 | `greet` |
+| [lip](../04_Dialogue_Database/tis_road.md#node-lip) | `greet` 1번 | 티스는 얼굴을 맡긴 채로 눈을 이리저리 굴립니다. 「…아야. 이것도 달아 둬. 아, 진짜. 늘기만 하네.」 | `greet` |
 | [gold](../04_Dialogue_Database/tis_road.md#node-gold) | `greet` 2번 | 「아.」 티스가 주머니를 뒤집습니다. 당신 금화가 고스란히 나옵니다. 한 닢도 안 썼습니다. 「[whisper]…쓰려고 했어. 진짜로. 근데 이게 안 써지더라.[/whisper]」 | `greet` |
 | [debt](../04_Dialogue_Database/tis_road.md#node-debt) | `greet` 3번 | 「아니.」 티스가 장갑 한 짝을 벗습니다. 손등에 반원이 있습니다. 「빚 갚으러 온 거면 쉬운데. [slow]이건 부탁이야.[/slow] 나 그거 할 줄 몰라. 어떻게 하는 거야? '주세요' 하면 되나?」 | `join`, `join_price`, `leave` |
 | [debt_cool](../04_Dialogue_Database/tis_road.md#node-debt_cool) | `greet` 4번 | 「응. 갚으러 왔어.」 티스가 무릎을 털고 일어나지만 가까이 오지는 않습니다. 「통행소 놈들이 그러더라. 언덕길에 [b]재 망토[/b]들이 깔렸다고. 낙인 있는 사람만 골라 잡는대. 자, 빚 끝.」 그러고는 당신을 재 보듯 봅니다. 「…같이 가잔 말은 안 할게. [whisper]당신 옆이 안전한지 아직 모르겠어.[/whisper]」 | `ahead`, `proof` |
@@ -225,7 +225,7 @@
 | [voiced](../04_Dialogue_Database/camp_tis_act1.md#node-voiced) | `greet` 3번 | 티스가 장갑 낀 손을 반대쪽 겨드랑이에 끼워 감춥니다. 말이 평소보다 빠릅니다. 「몰라. [tremble]모른다고.[/tremble] 나 바렌 씨 결혼식 안 갔어, 넘어진 것도 처음 들었어, 근데 그게 내 입에서 막 나오는데 어떡해. 사라진 사람들 목소리면… 그 사람들 아직 어딘가 있다는 거잖아. 좋은 소식이야, 그거? 난 모르겠어.」 | `greet` |
 | [told](../04_Dialogue_Database/camp_tis_act1.md#node-told) | `greet` 4번 | 「후련하긴. 단골을 하나 날렸는데. …근데 이상하게 가벼워.」 그렇게 말해 놓고 티스는 웃어 버립니다. 「[grin]이러다 정직해지면 어떡해. 굶어 죽어.[/grin]」 | `greet` |
 | [coerced](../04_Dialogue_Database/camp_tis_act1.md#node-coerced) | `greet` 5번 | 「[grin]어머, 사과? 협박범이 사과하는 건 처음 보네. 이건 값을 어떻게 매기나.[/grin]」 티스가 진짜인지 확인하듯 동전을 깨물어 봅니다. 「[smile]…받아 줄게. 이자 붙여서.[/smile]」 | `greet` |
-| [covered](../04_Dialogue_Database/camp_tis_act1.md#node-covered) | `greet` 6번 | 「아빠 약값. …농담이야.」 동전이 손가락 위를 두 번 더 구르는 동안 티스는 말이 없습니다. 아무래도 농담만은 아닌 것 같습니다. 「반은 진짜. 반값 할인.」 | `greet` |
+| [covered](../04_Dialogue_Database/camp_tis_act1.md#node-covered) | `greet` 6번 | 「아빠 약값. …농담이야.」 동전이 손가락 위를 두 번 더 구르는 동안 티스는 말이 없습니다. 「반은 진짜. 반값 할인.」 | `greet` |
 | [outconned](../04_Dialogue_Database/camp_tis_act1.md#node-outconned) | `greet` 7번 | 「[grin]형편없었지. 눈썹이 다 불던데. 근데 말이야, 거짓말 못하는 손님은 외상을 줘도 돼. 외상 주면 안 되는 건 잘하는 놈들이지. 나 같은.[/grin]」 | `greet` |
 | [daily](../04_Dialogue_Database/camp_tis_act1.md#node-daily) | `greet` 8번 | 「[grin]어디 보자아. 저녁. 내일도 저녁. 모레도 저녁. 점쟁이 하기 참 쉬운 동네야. 동전 한 닢.[/grin]」 | `greet` |
 | [leave](../04_Dialogue_Database/camp_tis_act1.md#node-leave) | `greet` 9번 | 「[grin]잘 자. 코 골면 흉내 낼 거야.[/grin]」 | 끝 |
@@ -282,7 +282,7 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/tis_last_night.md#node-greet) | 시작 | 커튼 너머 침상에서 페르가 얕게 숨을 쉬고 있습니다. 해가 지려 하자, 멈춰 있던 병도 다시 흐르기 시작한 겁니다. 페르: 「[fade]로웨나? 거기 있어?[/fade]」 티스는 대답하지 못합니다. 대신 당신의 소매 끝을 잡고 놓지 않습니다. | `curtain`, `lie`, `mother` |
+| [greet](../04_Dialogue_Database/tis_last_night.md#node-greet) | 시작 | 커튼 너머 침상에서 페르가 얕게 숨을 쉬고 있습니다. 해가 지려 하자, 멈춰 있던 병도 다시 흐르기 시작합니다. 페르: 「[fade]로웨나? 거기 있어?[/fade]」 티스는 대답하지 못합니다. 대신 당신의 소매 끝을 잡고 놓지 않습니다. | `curtain`, `lie`, `mother` |
 | [lie](../04_Dialogue_Database/tis_last_night.md#node-lie) | `greet` 1번; `greet` 2번 실패; `greet` 3번 실패 | 티스의 입이 '아빠' 하고 부르려는 모양으로 벌어졌다가 닫힙니다. 결국 커튼 뒤에서 나온 것은 엄마 목소리입니다. 「'[wave]나 여기 있어, 페르. 자.[/wave]'」 페르가 그 목소리를 듣고 웃습니다. 페르: 「[smile]…응. 거기 있구나. [fade]다행이다.[/fade][/smile]」 페르는 곧 잠이 듭니다. 아침이 오지 않는 밤 내내, 티스는 커튼 뒤에서 같은 말을 되풀이합니다. | 끝 |
 | [curtain](../04_Dialogue_Database/tis_last_night.md#node-curtain) | `greet` 2번 성공; `greet` 3번 성공 | 티스가 커튼을 걷습니다. 이번에는 제 목소리입니다. 「아빠. 나야. [drop]티스.[/drop]」 페르가 눈을 깜박이며 티스를 봅니다. 페르: 「[surprise]…티스? 많이 컸네. 엄마는?[/surprise]」 「[smile]엄마는… 잘 있어. 아빠, 나 이제 거짓말 안 해. 그래서 이 말만 할게. [slow]사랑해.[/slow] …까먹어도 돼. 또 말해 줄게.[/smile]」 페르는 웃으면서 잠이 듭니다. 티스는 커튼을 도로 치지 않습니다. | 끝 |
 | [mother](../04_Dialogue_Database/tis_last_night.md#node-mother) | `greet` 4번 | 로웨나가 천막 안으로 들어섭니다. 커튼 앞에서 잠깐 멈추더니, 제 손으로 걷습니다. 로웨나: 「[sad]페르. 나 왔어. 늦었지.[/sad]」 페르가 눈을 뜹니다. 페르: 「[smile]…로웨나. 목소리가 좀 변했네.[/smile]」 티스가 두 손으로 제 입을 틀어막습니다. 8년 동안 흉내 낸 목소리의 진짜 주인이 바로 앞에 있습니다. 막은 손 사이로 웃음이 새더니, 곧 울음이 따라 나옵니다. | 끝 |

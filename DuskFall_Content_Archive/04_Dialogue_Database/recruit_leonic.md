@@ -158,7 +158,7 @@ flowchart TD
 
 `data/dialogues/recruit_leonic.json:22` · 화자 레오닉 바르탄
 
-> 레오닉의 웃음이 그대로 굳습니다. 「[wary]빛 때문입니다. 이 지방의 빛은 어디서나 조금씩 이상하니까요.[/wary]」 모자를 고쳐 쓰는데, 시간을 벌려는 듯 손이 느립니다. 「[sad][tremble]…그렇다고 해 주시겠습니까.[/tremble] 부탁드립니다.[/sad]」
+> 레오닉의 웃음이 그대로 굳습니다. 「[wary]빛 때문입니다. 이 지방의 빛은 어디서나 조금씩 이상하니까요.[/wary]」 모자를 고쳐 쓰는 손이 느립니다. 「[sad][tremble]…그렇다고 해 주시겠습니까.[/tremble] 부탁드립니다.[/sad]」
 
 도착 효과: 깃발 켬: [`leonic_pact_glimpsed`](../10_World_State_and_Flags/flags_klmn.md#leonic_pact_glimpsed)
 

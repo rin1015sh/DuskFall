@@ -123,7 +123,7 @@ flowchart TD
 
 `data/dialogues/sq_vasco.json:13` · 화자 감독 바스코 · **대화 끝**
 
-> 감독이 코로 숨을 길게 내쉬더니 병을 떼어 책상에 던집니다. 「가져가. [angry]다음부터는 제때 와서 받으라고 해.[/angry]」 제때 못 온 것은 굳었기 때문이라는 말은, 하지 않아도 알 것 같습니다.
+> 감독이 코로 숨을 길게 내쉬더니 병을 떼어 책상에 던집니다. 「가져가. [angry]다음부터는 제때 와서 받으라고 해.[/angry]」
 
 도착 효과: 아이템 얻음: [이름이 적힌 하루](../07_Item_and_Equipment_Database/item_misc.md#wage_day) ×1 / 깃발 켬: [`dn_won`](../10_World_State_and_Flags/flags_def.md#dn_won) / 경험치 +40(맵별 배율 적용)
 
