@@ -2,7 +2,7 @@
  "schema": "dialogue_v1",
  "id": "recruit_isern",
  "note_ko": "[1-05] 국경 표석 앞의 이세른. '처음 보는 글자'라면서 막힘없이 읽음(숨은 과거의 첫 떡밥). 첫 대화로는 합류하지 않는다 — 떼어 간 석 줄(isern_line_shrine·farm·bridge)을 찾아다 주면 '다음 비문까지'. 지어내면 알아챈다(isern_lied). 마음이 상했으면 먼저 언덕길로(recruit_isern_wagon).",
- "speaker": {"ko": "이세른 몰라스", "en": "Isern Mollas"},
+ "speaker": {"ko": "이세른 몰라스", "en": "Isern Molas"},
  "attitude": "indifferent",
  "start": "greet",
  "starts": [{"requires": ["isern_met"], "node": "talk"}],
@@ -19,7 +19,8 @@
    {"text": {"ko": "비문 끝의 문양, 제 손에 있는 거랑 같아요.", "en": "That symbol at the end. It's the same as the one on my hand."}, "requires": ["inscription_dusk_rune", "!isern_shared_mark"], "goto": "rune"},
    {"favor": {"isern": 1}, "text": {"ko": "처음 보는 글자를 참 잘 읽으시네요.", "en": "You read very well, for someone who's never seen those letters."}, "requires": ["isern_knows_script"], "goto": "doubt"},
    {"text": {"ko": "같이 갈래요? 혼자 있기엔 위험한 데예요.", "en": "Come with us? This is no place to be alone."}, "requires": ["!isern_asked"], "goto": "offer"},
-   {"text": {"ko": "그림자째로 비켜 드릴게요.", "en": "I'll be going. And I'll take my shadow with me."}, "goto": "leave"}
+   {"text": {"ko": "그림자째로 비켜 드릴게요.", "en": "I'll be going. And I'll take my shadow with me."}, "goto": "leave"},
+   {"requires": ["ancient_text|any_creature", "!isern_corrected"], "text": {"ko": "셋째 줄은 '이경, 문 닫음. 이상 없음.'이에요. 순찰 기록이네요.", "en": "The third line says 'Second watch, gate shut, all quiet.' It's a patrol log."}, "goto": "impressed"}
   ]},
   {"id": "talk", "text": {"ko": "이세른이 펜을 든 채 고개만 돌립니다. 「네. 듣고 있어요. 정확히는, 절반쯤요.」", "en": "Isern turns her head without putting down the pen. \"Yes. I am listening. To be precise, about half listening.\""}, "options": [
    {"text": {"ko": "사당 문턱에 뒤집혀 깔려 있었어요. '저녁이 오면 문을 닫고.'", "en": "It was face down at the shrine's threshold. 'When evening comes, shut the gate.'"}, "requires": ["isern_asked", "isern_line_shrine", "!isern_got_shrine"], "goto": "got_shrine"},
@@ -33,7 +34,8 @@
    {"text": {"ko": "비문 끝의 문양, 제 손에 있는 거랑 같아요.", "en": "That symbol at the end. It's the same as the one on my hand."}, "requires": ["inscription_dusk_rune", "!isern_shared_mark"], "goto": "rune"},
    {"favor": {"isern": 1}, "text": {"ko": "처음 보는 글자를 참 잘 읽으시네요.", "en": "You read very well, for someone who's never seen those letters."}, "requires": ["isern_knows_script"], "goto": "doubt"},
    {"text": {"ko": "같이 갈래요? 혼자 있기엔 위험한 데예요.", "en": "Come with us? This is no place to be alone."}, "requires": ["!isern_asked"], "goto": "offer"},
-   {"text": {"ko": "그림자째로 비켜 드릴게요.", "en": "I'll be going. And I'll take my shadow with me."}, "goto": "leave"}
+   {"text": {"ko": "그림자째로 비켜 드릴게요.", "en": "I'll be going. And I'll take my shadow with me."}, "goto": "leave"},
+   {"requires": ["ancient_text|any_creature", "!isern_corrected"], "text": {"ko": "셋째 줄은 '이경, 문 닫음. 이상 없음.'이에요. 순찰 기록이네요.", "en": "The third line says 'Second watch, gate shut, all quiet.' It's a patrol log."}, "goto": "impressed"}
   ]},
   {"id": "reading", "text": {"ko": "「옛 변경 순찰대의 표석인데, 지워진 왕국의 글자인 데다 저도 처음 보는 서체라 어디까지나 짐작이에요. '해 기우는 쪽을 지켜라.' 거기까지는 남아 있어요. 그 아래 석 줄은 누가 [b]글자째 떼어 갔고요.[/b] 그 솜씨가 글씨보다 낫네요.」", "en": "\"A marker left by the old border patrol, in a lost kingdom's script and in a hand I have never seen, so this is strictly guesswork. 'Watch the leaning sun.' That much is left. Someone has cut out the three lines below it, [b]letters and all,[/b] with rather more skill than whoever carved them.\""}, "options": [
    {"text": {"ko": "그 석 줄, 어디로 갔을까요?", "en": "Where would three lines go?"}, "goto": "offer"},

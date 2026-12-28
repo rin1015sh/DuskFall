@@ -215,7 +215,8 @@
             "en": "Enough talk. If you're going to shoot, shoot."
           },
           "goto": "fight"
-        }
+        },
+        {"requires": ["suggested"], "text": {"ko": "활이 무겁죠. 내려도 돼요.", "en": "That bow's getting heavy. You can lower it."}, "goto": "truce"}
       ]
     },
     {

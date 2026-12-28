@@ -8,6 +8,7 @@
  "seed": 5219,
  "light": "bright",
  "zones": [
+  {"id": "gs_red_dragon", "points": [[46, 65], [59, 65], [59, 76], [46, 76]]},
   {"id": "stair_foot", "points": [[16, 63], [45, 63], [45, 78], [16, 78]]},
   {"id": "quarry", "points": [[3, 57], [16, 57], [16, 75], [3, 75]]},
   {"id": "nest", "points": [[16, 45], [45, 45], [45, 54], [16, 54]]},
@@ -16,6 +17,7 @@
   {"id": "stair_top", "points": [[18, 8], [43, 8], [43, 21], [18, 21]]}
  ],
  "spawns": [
+  {"id": "gs_red_dragon_0", "cell": [52, 70], "monster": "young_red_dragon", "faction": "gs_red_dragon", "facing": [-1, 0]},
   {"id": "fighter", "cell": [30, 74]},
   {"id": "rogue", "cell": [31, 74]},
   {"id": "cleric", "cell": [30, 75]},
@@ -140,6 +142,7 @@
   {"cell": [31, 77], "to": "amber_fields", "spawn": "stair_entry", "name": {"ko": "멈춘 들판으로", "en": "To the Amber Fields"}}
  ],
  "objects": [
+  {"id": "gs_red_dragon_chest", "cell": [54, 73], "material": "wood", "hp": 12, "ac": 15, "blocks_movement": true, "art": "chest.locked", "art_open": "chest.open", "lock": {"dc": 20, "key": "", "locked": true}, "loot": {"gold": 420, "plate_armor": 1, "spell_scroll_wall_of_fire": 1, "arrow_of_lightning": 3}},
   {"cell": [34, 69], "id": "wida_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"supply_pack": 2, "gold": 25}},
   {
    "cell": [31, 46],
@@ -175,6 +178,7 @@
   }
  ],
  "examines": [
+  {"id": "gs_red_dragon_sign", "cell": [48, 72], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "녹아 붙은 방패", "en": "Shields Melted Together"}, "success": {"text": {"ko": "거인의 방패 두 장이 한 덩어리로 녹아 붙었습니다. 사이에 손자국이 하나 끼어 있습니다.", "en": "Two giant shields have melted into one. There's a handprint caught between them."}}, "fail": {"text": {"ko": "시커멓게 탄 쇳덩이입니다. 아직 뜨거워 만질 수 없습니다.", "en": "A lump of blackened iron, still too hot to touch."}}},
   {
    "id": "step_marks",
    "cell": [24, 65],
@@ -307,6 +311,7 @@
   {"cell": [43, 40], "flags": ["impassable"]}
  ],
  "discoveries": [
+  {"zone": "gs_red_dragon", "size": "small", "name": {"ko": "그을린 비탈", "en": "The Scorched Slope"}},
   {"zone": "stair_foot", "size": "small", "name": {"ko": "계단 발치", "en": "The Foot of the Stair"}},
   {"zone": "quarry", "size": "small", "name": {"ko": "깎다 만 채석장", "en": "The Unfinished Quarry"}},
   {"zone": "nest", "size": "medium", "name": {"ko": "세 입의 둥지", "en": "Threemouth's Nest"}},
@@ -314,6 +319,7 @@
   {"zone": "stair_top", "size": "big", "name": {"ko": "마지막 단", "en": "The Last Step"}}
  ],
  "zone_rewards": [
+  {"zone": "gs_red_dragon", "step": "combat_close_major"},
   {"zone": "quarry", "step": "combat_close_booster"},
   {"zone": "nest", "step": "combat_close_main"},
   {"zone": "stair_four", "step": "combat_close_booster"},

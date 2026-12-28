@@ -8,6 +8,7 @@
  "seed": 2714,
  "light": "bright",
  "zones": [
+  {"id": "sw_earth", "points": [[48, 37], [61, 37], [61, 48], [48, 48]]},
   {"id": "first_camp", "points": [[106, 2], [132, 2], [132, 20], [106, 20]]},
   {"id": "wreck_camp", "points": [[24, 36], [45, 36], [45, 46], [24, 46]]},
   {"id": "wreck_field", "points": [[4, 11], [22, 11], [22, 34], [4, 34]]},
@@ -15,7 +16,8 @@
   {"id": "debris_bridge", "points": [[17, 21], [22, 21], [22, 35], [17, 35]]}
  ],
  "spawns": [
-  {"id": "osk", "cell": [28, 40], "monster": "commoner", "team": "neutral", "faction": "wreck_folk", "facing": [0, -1], "name": {"ko": "별 줍는 노인", "en": "The Old Star Picker"}, "dialogue": "sq_osk", "look": {"skin": "#c09070", "hair": "#d8d4cc", "tunic": "#4a5a5a", "weapon": ""}},
+  {"id": "sw_earth_0", "cell": [54, 42], "monster": "earth_elemental", "faction": "sw_earth", "facing": [-1, 0]},
+  {"id": "osk", "story_id": "osk", "cell": [28, 40], "monster": "commoner", "team": "neutral", "faction": "wreck_folk", "facing": [0, -1], "name": {"ko": "별 줍는 노인", "en": "The Old Star Picker"}, "dialogue": "sq_osk", "look": {"skin": "#c09070", "hair": "#d8d4cc", "tunic": "#4a5a5a", "weapon": ""}},
   {"id": "fighter", "cell": [30, 43]},
   {"id": "rogue", "cell": [31, 43]},
   {"id": "cleric", "cell": [30, 44]},
@@ -167,6 +169,7 @@
   {"cell": [31, 46], "to": "amber_fields", "spawn": "starwreck_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}}
  ],
  "objects": [
+  {"id": "sw_earth_crate", "cell": [56, 45], "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 90, "war_pick": 1, "arrow_of_piercing": 3}},
   {"id": "star_rivet_4", "cell": [28, 24], "material": "metal", "hp": 12, "ac": 13, "blocks_movement": false, "art": "crystal.blue_small", "loot": {"star_rivet": 1}},
   {"id": "star_rivet_3", "cell": [50, 27], "material": "metal", "hp": 12, "ac": 13, "blocks_movement": false, "art": "crystal.blue_small", "loot": {"star_rivet": 1}},
   {"id": "star_rivet_2", "cell": [36, 29], "material": "metal", "hp": 12, "ac": 13, "blocks_movement": false, "art": "crystal.blue_small", "loot": {"star_rivet": 1}},
@@ -200,6 +203,7 @@
   }
  ],
  "examines": [
+  {"id": "sw_earth_sign", "cell": [51, 44], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "밀려난 고랑", "en": "A Plowed-Up Track"}, "success": {"text": {"ko": "무언가 큰 것이 제자리에서 돌며 흙을 밀어냈습니다. 고랑은 떨어진 배 쪽으로 가다가 번번이 되돌아옵니다.", "en": "Something large has been turning on the spot, pushing the earth aside. The track heads for the fallen ship, and every time it comes back."}}, "fail": {"text": {"ko": "흙이 큰 고랑으로 패어 있습니다. 배가 떨어질 때 생긴 자국 같기도 합니다.", "en": "There's a wide furrow in the earth. It could be from when the ship came down."}}},
   {
    "id": "falling_light",
    "cell": [33, 38],
@@ -308,6 +312,7 @@
   {"cell": [126, 14], "flags": ["impassable"]}
  ],
  "discoveries": [
+  {"zone": "sw_earth", "size": "small", "name": {"ko": "돌이 돌아앉는 자리", "en": "Where the Stones Turn"}},
   {"zone": "first_camp", "size": "small", "name": {"ko": "분화구 아래", "en": "Beneath the Crater"}},
   {"zone": "wreck_camp", "size": "small", "name": {"ko": "벼랑 야영지", "en": "The Clifftop Camp"}},
   {"zone": "wreck_field", "size": "medium", "name": {"ko": "파편밭", "en": "The Wreck Field"}},
@@ -316,7 +321,9 @@
   {"zone": "ship_deck", "size": "small", "name": {"ko": "기운 갑판", "en": "The Tilted Deck"}},
   {"zone": "broken_prow", "size": "small", "name": {"ko": "부러진 뱃머리", "en": "The Broken Prow"}}
  ],
- "zone_rewards": [{"zone": "wreck_field", "step": "combat_close_booster"}, {"zone": "heart_hold", "step": "combat_close_main"}, {"zone": "ship_deck", "step": "combat_close_major"}],
+ "zone_rewards": [
+  {"zone": "sw_earth", "step": "combat_close_main"},
+  {"zone": "wreck_field", "step": "combat_close_booster"}, {"zone": "heart_hold", "step": "combat_close_main"}, {"zone": "ship_deck", "step": "combat_close_major"}],
  "links": [
   {"a": [40, 36], "b": [40, 31], "kind": "rope", "name": {"ko": "밧줄로 골짜기에 내려가기", "en": "Rope down into the ravine"}, "name_b": {"ko": "벼랑 위로 오르기", "en": "Climb to the clifftop"}},
   {"a": [19, 21], "b": [146, 33], "kind": "rope", "name": {"ko": "부러진 갑판으로 건너가기", "en": "Cross to the broken deck"}, "name_b": {"ko": "떠 있는 파편으로 건너가기", "en": "Cross to the floating wreckage"}},

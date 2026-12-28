@@ -742,6 +742,7 @@ func _page_background() -> void:
 	var bg := RulesDB.get_entry("background", str(model.spec["background"]))
 	_sub(UiText.name_of(bg["name"]))
 	_text(T("숙련 기술: ", "Skills: ") + ", ".join((bg.get("skills", []) as Array).map(_skill_name)), 13)
+	preload("res://scenes/ui/goal_rows.gd").creation_text(bg, _text)
 
 
 func _page_abilities() -> void:

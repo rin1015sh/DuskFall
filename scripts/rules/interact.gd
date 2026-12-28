@@ -468,6 +468,13 @@ static func examine_open(world: Dictionary, ex: Dictionary) -> bool:
 ## 보이는 굴림(2단계): DC와 보너스를 먼저 보여 주고, 굴리기 전 보조 주사위(Guidance 등), 실패하면 영감으로 재굴림.
 ## 능력 판정이라 자연 20 자동 성공·자연 1 자동 실패.
 static func visible_check(world: Dictionary, c: Node, ability: String, skill: String, dc: int, opts: Dictionary = {}) -> Dictionary:
+	var out := _roll_visible(world, c, ability, skill, dc, opts)
+	if out.get("success", false):
+		Goals.notice(world, "check", [skill])
+	return out
+
+
+static func _roll_visible(world: Dictionary, c: Node, ability: String, skill: String, dc: int, opts: Dictionary) -> Dictionary:
 	if opts.has("result"):
 		return opts["result"]  # 화면의 판정 창에서 이미 굴리고 고친 결과(판정 실패 창)
 	var assist := 0

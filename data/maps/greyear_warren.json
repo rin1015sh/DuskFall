@@ -8,6 +8,7 @@
  "seed": 2613,
  "light": "bright",
  "zones": [
+  {"id": "gw_green_dragon", "points": [[19, 21], [32, 21], [32, 32], [19, 32]]},
   {"id": "warren", "points": [[96, 2], [142, 2], [142, 36], [96, 36]]},
   {"id": "well_room", "points": [[155, 2], [181, 2], [181, 22], [155, 22]]},
   {"id": "vent_gallery", "points": [[194, 2], [240, 2], [240, 18], [194, 18]]},
@@ -17,6 +18,7 @@
   {"id": "vent_sink", "points": [[8, 18], [20, 18], [20, 32], [8, 32]]}
  ],
  "spawns": [
+  {"id": "gw_green_dragon_0", "cell": [25, 26], "monster": "young_green_dragon", "faction": "gw_green_dragon", "facing": [-1, 0]},
   {"id": "fighter", "cell": [47, 21]},
   {"id": "rogue", "cell": [48, 21]},
   {"id": "cleric", "cell": [47, 22]},
@@ -261,6 +263,7 @@
   {"cell": [50, 22], "to": "amber_fields", "spawn": "greyear_warren_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}}
  ],
  "objects": [
+  {"id": "gw_green_dragon_chest", "cell": [29, 25], "material": "wood", "hp": 12, "ac": 15, "blocks_movement": true, "art": "chest.locked", "art_open": "chest.open", "lock": {"dc": 15, "key": "", "locked": true}, "loot": {"gold": 240, "spell_scroll_stinking_cloud": 1, "glaive": 1, "elixir_of_radiant_resistance": 1}},
   {"id": "shortcut_boulder", "cell": [28, 33], "material": "stone", "hp": 60, "ac": 17, "blocks_movement": true, "art": "rock.large_a"},
   {
    "id": "shortcut_lever",
@@ -471,6 +474,7 @@
   {"cell": [41, 16], "id": "wood_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"supply_pack": 1, "gold": 22}}
  ],
  "examines": [
+  {"id": "gw_green_dragon_sign", "cell": [22, 27], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "줄지어 놓인 투구들", "en": "Helmets in a Row"}, "success": {"text": {"ko": "투구 아홉 개가 크기 순서대로 놓여 있습니다. 하나같이 깨끗합니다. 안쪽만 푸르게 삭았습니다.", "en": "Nine helmets, set out in order of size. Every one is polished. Only the insides have corroded green."}}, "fail": {"text": {"ko": "누가 투구를 모아 두었습니다. 코를 찌르는 냄새에 눈물이 나서 오래 볼 수 없습니다.", "en": "Someone collects helmets. The smell stings your eyes, and you can't look for long."}}},
   {
    "id": "warren_sign",
    "cell": [44, 19],
@@ -661,6 +665,7 @@
   {"cell": [322, 22], "flags": ["impassable"]}
  ],
  "discoveries": [
+  {"zone": "gw_green_dragon", "size": "small", "name": {"ko": "안개 드는 빈터", "en": "The Misted Clearing"}},
   {"zone": "warren", "size": "medium", "name": {"ko": "버섯밭 계단", "en": "The Mushroom Terraces"}},
   {"zone": "well_room", "size": "small", "name": {"ko": "우물방", "en": "The Well Room"}},
   {"zone": "vent_gallery", "size": "small", "name": {"ko": "숨구멍 갱도", "en": "The Breathing Gallery"}},
@@ -668,7 +673,9 @@
   {"zone": "mother_cap", "size": "medium", "name": {"ko": "어미버섯 굴", "en": "The Mother Cap's Hollow"}},
   {"zone": "cap_forest", "size": "small", "name": {"ko": "버섯 숲", "en": "The Mushroom Wood"}}
  ],
- "zone_rewards": [{"zone": "warren", "step": "combat_close_major"}, {"zone": "mother_cap", "step": "combat_close_main"}, {"zone": "cap_forest", "step": "combat_close_booster"}],
+ "zone_rewards": [
+  {"zone": "gw_green_dragon", "step": "combat_close_major"},
+  {"zone": "warren", "step": "combat_close_major"}, {"zone": "mother_cap", "step": "combat_close_main"}, {"zone": "cap_forest", "step": "combat_close_booster"}],
  "links": [
   {
    "a": [30, 11],

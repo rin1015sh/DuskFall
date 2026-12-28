@@ -542,6 +542,10 @@
   {"type": "flags", "note_ko": "벼랑 틈 자투리", "points": [[143, 71], [146, 71], [146, 72], [143, 72]], "flags": ["impassable"]}
  ],
  "spawns": [
+  {"id": "av_kobolds_3", "cell": [129, 120], "monster": "kobold_warrior", "faction": "av_kobolds", "facing": [-1, 0]},
+  {"id": "av_kobolds_2", "cell": [133, 117], "monster": "kobold_warrior", "faction": "av_kobolds", "facing": [-1, 0]},
+  {"id": "av_kobolds_1", "cell": [132, 119], "monster": "kobold_warrior", "faction": "av_kobolds", "facing": [-1, 0]},
+  {"id": "av_kobolds_0", "cell": [130, 118], "monster": "kobold_warrior", "faction": "av_kobolds", "facing": [-1, 0]},
   {
    "id": "magpie_mother",
    "cell": [9, 50],
@@ -565,7 +569,7 @@
    "look": {"body_mul": {"head_r": 1.3}, "weapon": ""}
   },
   {
-   "id": "felik",
+   "id": "felik", "story_id": "felik",
    "cell": [56, 101],
    "monster": "commoner",
    "team": "neutral",
@@ -699,7 +703,7 @@
    "dialogue": "recruit_isern",
    "story_id": "isern",
    "when": ["!isern_recruited", "!isern_at_wagon"],
-   "companion": {"class": "wizard", "name": {"ko": "이세른 몰라스", "en": "Isern Mollas"}}
+   "companion": {"class": "wizard", "name": {"ko": "이세른 몰라스", "en": "Isern Molas"}}
   },
   {
    "id": "grushak",
@@ -1446,6 +1450,7 @@
   }
  },
  "zones": [
+  {"id": "av_kobolds", "points": [[125, 113], [138, 113], [138, 124], [125, 124]]},
   {"id": "red_door", "points": [[42, 83], [50, 83], [50, 87], [42, 87]]},
   {"id": "south_road", "points": [[70, 114], [90, 114], [90, 134], [70, 134]]},
   {"id": "farm", "points": [[14, 92], [48, 92], [48, 120], [14, 120]]},
@@ -1457,6 +1462,7 @@
   {"id": "hawk_rock", "points": [[111, 8], [126, 8], [134, 15], [133, 25], [124, 29], [111, 28]]}
  ],
  "objects": [
+  {"id": "av_kobolds_crate", "cell": [134, 120], "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 18, "sickle": 1, "hide_armor": 1, "spell_scroll_burning_hands": 1}},
   {
    "cell": [84, 125],
    "id": "wagon_chest",
@@ -1717,6 +1723,7 @@
   }
  ],
  "examines": [
+  {"id": "av_kobolds_sign", "cell": [131, 121], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "파다 만 굴", "en": "A Hole Half Dug"}, "success": {"text": {"ko": "삽날 자국이 촘촘합니다. 굴은 세 뼘쯤 들어가다 바위에 막혔고, 바위 위에는 작은 손바닥들이 분풀이하듯 찍혀 있습니다.", "en": "The spade marks are close together. The hole goes in three spans and stops at rock, and the rock is covered in small, furious handprints."}}, "fail": {"text": {"ko": "삽이 아니라 손으로 판 데가 더 많습니다. 굴은 얼마 못 가 바위에 막혀 있습니다.", "en": "More of this was dug by hand than by spade. It doesn't get far before it hits rock."}}},
   {
    "id": "haslow_room",
    "cell": [48, 79],
@@ -2174,6 +2181,7 @@
   }
  ],
  "discoveries": [
+  {"zone": "av_kobolds", "size": "small", "name": {"ko": "코볼트 굴 앞", "en": "The Kobold Diggings"}},
   {"zone": "red_door", "size": "small", "name": {"ko": "빨간 문 집", "en": "The House with the Red Door"}},
   {"zone": "farm", "size": "small", "name": {"ko": "불탄 농가", "en": "Burnt Farmstead"}},
   {"zone": "toll", "size": "small", "name": {"ko": "다리 통행소", "en": "Bridge Tollpost"}},
@@ -2184,6 +2192,7 @@
   {"zone": "hawk_rock", "size": "small", "name": {"ko": "매바위 고원", "en": "Hawk Rock"}}
  ],
  "zone_rewards": [
+  {"zone": "av_kobolds", "step": "combat_close_booster"},
   {"zone": "south_road", "step": "combat_close_major"},
   {"zone": "farm", "step": "combat_close_major"},
   {"zone": "toll", "step": "combat_close_major"},

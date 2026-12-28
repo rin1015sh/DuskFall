@@ -765,6 +765,7 @@
   }
  ],
  "spawns": [
+  {"id": "af_ember_0", "cell": [96, 93], "monster": "fire_elemental", "faction": "af_ember", "facing": [-1, 0]},
   {
    "id": "lis_mill",
    "cell": [30, 111],
@@ -790,7 +791,7 @@
    "when": ["act1_refugees_saved", "wl_saved|wl_gone"]
   },
   {
-   "id": "denna_mill",
+   "id": "denna_mill", "story_id": "denna",
    "cell": [27, 112],
    "monster": "commoner",
    "team": "neutral",
@@ -2466,6 +2467,7 @@
   "void": {"hi": "#8a4a1e", "mid": "#4a2618", "lo": "#1a100e", "drift": 0.1, "cliff": 14, "mist": [-3.4, -6.0, -8.4, -10.6], "mist_col": "#7a4a24", "deep": "#4a2814"}
  },
  "zones": [
+  {"id": "af_ember", "points": [[90, 88], [103, 88], [103, 99], [90, 99]]},
   {"id": "entry", "points": [[4, 60], [20, 60], [20, 82], [4, 82]]},
   {"id": "mill", "points": [[10, 102], [42, 102], [42, 128], [10, 128]]},
   {"id": "house_chapter", "points": [[10, 34], [32, 34], [32, 52], [10, 52]]},
@@ -2528,6 +2530,7 @@
   {"id": "fire_mage", "cell": [120, 117], "look": {"skin": "#d0a888", "hair": "#c8c0b0", "tunic": "#6a3a3a"}, "facing": [1, 0], "pose": ["cast_point", 0.3]}
  ],
  "objects": [
+  {"id": "af_ember_crate", "cell": [100, 95], "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 70, "elixir_of_acid_resistance": 1, "arrow_of_elemental_slaying": 2}},
   {
    "id": "field_lamp_a",
    "cell": [129, 103],
@@ -2969,6 +2972,7 @@
   }
  ],
  "examines": [
+  {"id": "af_ember_sign", "cell": [93, 96], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "재가 된 허수아비", "en": "A Scarecrow of Ash"}, "success": {"text": {"ko": "허수아비가 선 채로 재가 되었습니다. 모자 챙까지 그대로인데, 손가락으로 건드리자 어깨부터 소리 없이 내려앉습니다.", "en": "The scarecrow burned standing up. Even the brim of its hat has kept its shape, until you touch it and it settles, shoulders first, without a sound."}}, "fail": {"text": {"ko": "밭 가운데 잿빛 허수아비가 서 있습니다. 손을 대자마자 가루가 됩니다.", "en": "A gray scarecrow stands in the field. It goes to powder the moment you touch it."}}},
   {
    "id": "hung_arrows",
    "cell": [125, 104],
@@ -3584,6 +3588,7 @@
   }
  ],
  "discoveries": [
+  {"zone": "af_ember", "size": "small", "name": {"ko": "타는 두렁", "en": "The Burning Furrow"}},
   {"zone": "entry", "size": "medium", "name": {"ko": "저녁 안으로", "en": "Into the Evening"}},
   {"zone": "mill", "size": "small", "name": {"ko": "버려진 물방앗간", "en": "The Abandoned Mill"}},
   {"zone": "house_chapter", "size": "small", "name": {"ko": "출장 수도원", "en": "The House Chapter"}},
@@ -3597,6 +3602,7 @@
   {"zone": "sun_rift", "size": "small", "name": {"ko": "해가 쪼갠 틈", "en": "The Sun-Split Rift"}}
  ],
  "zone_rewards": [
+  {"zone": "af_ember", "step": "combat_close_main"},
   {"zone": "crater", "step": "combat_close_major"},
   {"zone": "ashcloak_camp", "step": "combat_close_major"},
   {"zone": "ashcloak_hunt", "step": "combat_close_major"},

@@ -55,6 +55,7 @@ func _ready() -> void:
 	big_box.add_theme_constant_override("separation", 2)
 	big_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(big_box)
+	EventBus.on_goal.connect(_on_goal)
 	error_label = S.title("", 20)
 	error_label.anchor_left = 0.5
 	error_label.anchor_right = 0.5
@@ -202,6 +203,13 @@ func _big_line(text: String, n: int) -> String:
 
 
 ## 지금 보이는 굵은 글(시험용).
+## 배경 목표를 이룸(goals.gd)
+func _on_goal(owner_c: Object, title: Dictionary, points: int) -> void:
+	big("goal_" + str(title["ko"]), "%s · %s" % [owner_c.label(), UiText.name_of(title)], 0, S.GOLD_SOFT, 3.4)
+	if points > 0:
+		big("inspiration", UiText.t("inspiration_got"), points, S.GOLD, 3.4)
+
+
 func big_texts() -> Array:
 	var out: Array = []
 	for lb: Node in big_box.get_children():

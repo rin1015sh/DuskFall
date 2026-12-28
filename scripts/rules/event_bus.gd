@@ -93,6 +93,8 @@ signal on_long_rest()
 signal on_item_gained(creature: Object, item: String, count: int)
 ## 경험치를 받았다(Progression.award)
 signal on_xp_gained(amount: int, why: String)
+## 배경 목표를 이룸(goals.gd): 누구의, 목표 이름 {ko, en}, 받은 영감(0 = 가득이라 경험치)
+signal on_goal(owner: Object, title: Dictionary, points: int)
 ## 큰 지도 길잡이 지점을 찾았다(map_reveal.gd — 화면 알림)
 signal on_waypoint_found(map_id: String, waypoint_id: String)
 

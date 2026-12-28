@@ -614,7 +614,7 @@
      ],
      "spawns": [
       {
-       "id": "lc_selma",
+       "id": "lc_selma", "story_id": "selma",
        "cell": [8, 2],
        "monster": "commoner",
        "team": "neutral",
@@ -3258,6 +3258,7 @@
   }
  ],
  "zones": [
+  {"id": "ca_devil", "points": [[141, 23], [154, 23], [154, 34], [141, 34]]},
   {"id": "gate_yard", "points": [[19, 112], [39, 112], [39, 130], [19, 130]]},
   {"id": "festival_street", "points": [[22, 61], [39, 61], [39, 103], [22, 103]]},
   {"id": "orso_mother_spot", "points": [[32, 67], [37, 67], [37, 73], [32, 73]]},
@@ -3270,6 +3271,7 @@
   {"id": "lamp_front", "points": [[122, 58], [147, 58], [147, 81], [122, 81]]}
  ],
  "spawns": [
+  {"id": "ca_devil_0", "cell": [147, 28], "monster": "horned_devil", "faction": "ca_devil", "facing": [-1, 0]},
   {"id": "fighter", "cell": [30, 124]},
   {"id": "rogue", "cell": [31, 124]},
   {"id": "cleric", "cell": [30, 125]},
@@ -4045,6 +4047,7 @@
   {"cell": [105, 15], "to": "name_library", "spawn": "archive_entry", "name": {"ko": "서고 아래로 내려가기", "en": "Down below the archive"}}
  ],
  "objects": [
+  {"id": "ca_devil_chest", "cell": [150, 30], "material": "wood", "hp": 12, "ac": 15, "blocks_movement": true, "art": "chest.locked", "art_open": "chest.open", "lock": {"dc": 20, "key": "", "locked": true}, "loot": {"gold": 380, "spell_scroll_flame_strike": 1, "chain_mail": 1, "arrow_of_fiend_slaying": 3}},
   {
    "id": "fest_torch_a",
    "cell": [30, 66],
@@ -4418,6 +4421,7 @@
   {"id": "gaol_well", "cell": [12, 51], "material": "stone", "hp": 60, "ac": 17, "blocks_movement": true, "art": "well.plain"}
  ],
  "examines": [
+  {"id": "ca_devil_sign", "cell": [144, 30], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "서명 없는 계약서", "en": "An Unsigned Contract"}, "success": {"text": {"ko": "돌바닥에 양피지가 못 박혀 있습니다. 조건은 모두 적혀 있고 서명할 자리만 비었습니다. 그 밑으로 긁힌 손톱자국이 담까지 이어집니다.", "en": "A parchment nailed to the flagstones. The terms are all written in and only the signature is missing. Fingernail marks run from it all the way to the wall."}}, "fail": {"text": {"ko": "돌바닥에 양피지 한 장이 못 박혀 있습니다. 글씨가 자꾸 눈에서 미끄러집니다.", "en": "A sheet of parchment is nailed to the flagstones. Your eyes keep sliding off the writing."}}},
   {
    "id": "flower_girl_ex",
    "cell": [30, 104],
@@ -4853,6 +4857,7 @@
   {"cell": [35, 60], "flags": ["impassable"]}
  ],
  "discoveries": [
+  {"zone": "ca_devil", "size": "small", "name": {"ko": "등 꺼진 뒷마당", "en": "The Unlit Yard"}},
   {"zone": "last_cup", "size": "small", "name": {"ko": "술집 '마지막 잔'", "en": "The Last Cup"}},
   {"zone": "gate_yard", "size": "medium", "name": {"ko": "칼레단 성문 마당", "en": "Calledan Gate Yard"}},
   {"zone": "festival_street", "size": "medium", "name": {"ko": "축제 거리", "en": "The Festival Street"}},
@@ -4866,6 +4871,7 @@
   {"zone": "float_inside", "size": "small", "name": {"ko": "축제 수레 속", "en": "Inside the Festival Float"}}
  ],
  "zone_rewards": [
+  {"zone": "ca_devil", "step": "combat_close_major"},
   {"zone": "festival_street", "step": "combat_close_major"},
   {"zone": "observatory_quarter", "step": "combat_close_major"},
   {"zone": "west_tower", "step": "combat_close_major"},

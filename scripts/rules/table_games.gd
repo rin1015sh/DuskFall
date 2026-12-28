@@ -78,6 +78,7 @@ static func settle(world: Dictionary, g: Dictionary, who: Node) -> Dictionary:
 			flags[g["id"] + "_won"] = true
 			if s.has("prize") or s.has("flag"):
 				st["prizes"].append(str(g["stake"]))
+			load("res://scripts/rules/goals.gd").notice(world, "table", ["won"])
 			if s.has("prize"):
 				out["prize"] = s["prize"]
 				Interact.gain(world, s["prize"], 1, who)

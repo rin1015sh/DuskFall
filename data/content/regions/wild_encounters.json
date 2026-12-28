@@ -1,0 +1,78 @@
+{
+ "schema": "encounter_v1",
+ "note_ko": "들판의 싸움(tools/maps/wild_fights.py) — 증원 없이 한 번에 끝난다",
+ "encounters": [
+  {
+   "id": "av_kobolds",
+   "map": "ashbrook_vale",
+   "zone": "av_kobolds",
+   "source": "original"
+  },
+  {
+   "id": "cw_gnolls",
+   "map": "charcoal_wood",
+   "zone": "cw_gnolls",
+   "source": "original"
+  },
+  {
+   "id": "vm_cult",
+   "map": "vartan_march",
+   "zone": "vm_cult",
+   "source": "original"
+  },
+  {
+   "id": "af_ember",
+   "map": "amber_fields",
+   "zone": "af_ember",
+   "source": "original"
+  },
+  {
+   "id": "gw_green_dragon",
+   "map": "greyear_warren",
+   "zone": "gw_green_dragon",
+   "source": "original"
+  },
+  {
+   "id": "hp_troll",
+   "map": "high_pass",
+   "zone": "hp_troll",
+   "source": "original"
+  },
+  {
+   "id": "sw_earth",
+   "map": "starwreck",
+   "zone": "sw_earth",
+   "source": "original"
+  },
+  {
+   "id": "os_chimera",
+   "map": "olune_sanctum",
+   "zone": "os_chimera",
+   "source": "original"
+  },
+  {
+   "id": "ff_white_dragon",
+   "map": "frozen_ford",
+   "zone": "ff_white_dragon",
+   "source": "original"
+  },
+  {
+   "id": "ff_water",
+   "map": "frozen_ford",
+   "zone": "ff_water",
+   "source": "original"
+  },
+  {
+   "id": "gs_red_dragon",
+   "map": "giant_stair",
+   "zone": "gs_red_dragon",
+   "source": "original"
+  },
+  {
+   "id": "ca_devil",
+   "map": "calledan",
+   "zone": "ca_devil",
+   "source": "original"
+  }
+ ]
+}

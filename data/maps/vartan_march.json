@@ -517,6 +517,11 @@
   }
  ],
  "spawns": [
+  {"id": "vm_cult_4", "cell": [93, 67], "monster": "cultist_fanatic", "faction": "vm_cult", "facing": [-1, 0]},
+  {"id": "vm_cult_3", "cell": [95, 68], "monster": "cultist", "faction": "vm_cult", "facing": [-1, 0]},
+  {"id": "vm_cult_2", "cell": [93, 64], "monster": "cultist", "faction": "vm_cult", "facing": [-1, 0]},
+  {"id": "vm_cult_1", "cell": [94, 66], "monster": "cultist", "faction": "vm_cult", "facing": [-1, 0]},
+  {"id": "vm_cult_0", "cell": [92, 66], "monster": "cultist", "faction": "vm_cult", "facing": [-1, 0]},
   {
    "id": "rowan_boy",
    "cell": [50, 106],
@@ -530,7 +535,7 @@
    "when": ["wl_out"]
   },
   {
-   "id": "denna",
+   "id": "denna", "story_id": "denna",
    "cell": [48, 106],
    "monster": "commoner",
    "team": "neutral",
@@ -1498,6 +1503,7 @@
   "void": {"hi": "#6a5a3e", "mid": "#3a3428", "lo": "#15140f", "drift": 0.1, "cliff": 14, "mist": [-3.4, -6.0, -8.4, -10.6], "mist_col": "#6e664c", "deep": "#3a3426"}
  },
  "zones": [
+  {"id": "vm_cult", "points": [[87, 61], [100, 61], [100, 72], [87, 72]]},
   {"id": "old_well", "points": [[28, 104], [33, 104], [33, 108], [28, 108]]},
   {"id": "camp", "points": [[42, 80], [98, 80], [98, 120], [42, 120]]},
   {"id": "outpost", "points": [[14, 60], [34, 60], [34, 80], [14, 80]]},
@@ -1518,6 +1524,7 @@
   }
  ],
  "objects": [
+  {"id": "vm_cult_chest", "cell": [96, 65], "material": "wood", "hp": 12, "ac": 15, "blocks_movement": true, "art": "chest.locked", "art_open": "chest.open", "lock": {"dc": 15, "key": "", "locked": true}, "loot": {"gold": 60, "spell_scroll_inflict_wounds": 1, "spell_scroll_bane": 1, "spell_scroll_command": 1}},
   {"id": "singing_well", "cell": [30, 105], "material": "stone", "hp": 60, "ac": 13, "blocks_movement": true, "art": "well.plain"},
   {"id": "camp_crock", "cell": [57, 109], "material": "stone", "hp": 12, "ac": 13, "blocks_movement": true, "art": "storage_jar.jar", "loot": {"plain_crock": 1}},
   {"id": "denna_crock", "cell": [19, 121], "material": "stone", "hp": 12, "ac": 13, "blocks_movement": true, "art": "storage_jar.crock", "loot": {"soy_crock": 1}},
@@ -1730,6 +1737,7 @@
   }
  ],
  "examines": [
+  {"id": "vm_cult_sign", "cell": [90, 67], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "땅에 그은 원", "en": "A Circle Cut in the Turf"}, "success": {"text": {"ko": "뗏장을 걷어 원을 그렸습니다. 한가운데 말뚝에는 물방울무늬 손수건이 묶여 있습니다. 오래 묶어 둔 것은 아닙니다.", "en": "They've cut a circle out of the turf. A spotted handkerchief is tied to the stake in the middle. It hasn't been there long."}}, "fail": {"text": {"ko": "누가 풀밭을 둥글게 벗겨 놓았습니다. 발자국이 너무 많아 몇이 다녀갔는지는 모르겠습니다.", "en": "Someone has stripped a circle of grass. There are too many footprints to tell how many of them there were."}}},
   {
    "id": "tithe_ledger",
    "cell": [76, 25],
@@ -2026,6 +2034,7 @@
   }
  ],
  "discoveries": [
+  {"zone": "vm_cult", "size": "small", "name": {"ko": "저녁을 부르는 모임", "en": "The Dusk Callers"}},
   {"zone": "camp", "size": "medium", "name": {"ko": "피난민 캠프", "en": "The Refugee Camp"}},
   {"zone": "outpost", "size": "small", "name": {"ko": "저녁의 집 출장소", "en": "The House Outpost"}},
   {"zone": "manor", "size": "medium", "name": {"ko": "바르탄 장원", "en": "Vartan Manor"}},
@@ -2035,7 +2044,9 @@
   {"zone": "greenhouse", "size": "small", "name": {"ko": "유리 온실", "en": "The Glasshouse"}},
   {"zone": "mine_gallery", "size": "small", "name": {"ko": "무너진 갱도", "en": "The Ruined Galleries"}}
  ],
- "zone_rewards": [{"zone": "manor", "step": "combat_close_major"}, {"zone": "tithe_gate", "step": "combat_close_major"}, {"zone": "border_watch", "step": "combat_close_major"}],
+ "zone_rewards": [
+  {"zone": "vm_cult", "step": "combat_close_main"},
+  {"zone": "manor", "step": "combat_close_major"}, {"zone": "tithe_gate", "step": "combat_close_major"}, {"zone": "border_watch", "step": "combat_close_major"}],
  "area_level": 4,
  "flags": [
   {"cell": [42, 80], "flags": ["impassable"]},

@@ -2,7 +2,7 @@
  "schema": "dialogue_v1",
  "id": "recruit_isern_wagon",
  "note_ko": "[1-13] 불탄 마차의 이세른 — 1막의 마지막 기회. 궤짝의 계산서(wreck_calc_found)를 보여 주면 합류. 거짓말로 마음이 상했으면 사과나 약속이 필요하다. 표석에서 못 만났으면 stranger.",
- "speaker": {"ko": "이세른 몰라스", "en": "Isern Mollas"},
+ "speaker": {"ko": "이세른 몰라스", "en": "Isern Molas"},
  "attitude": "indifferent",
  "start": "greet",
  "starts": [{"requires": ["!isern_met"], "node": "stranger"}],

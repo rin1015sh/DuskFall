@@ -581,7 +581,7 @@
    "team": "neutral",
    "facing": [1, 0],
    "dialogue": "recruit_isern_wagon",
-   "companion": {"class": "wizard", "name": {"ko": "이세른 몰라스", "en": "Isern Mollas"}},
+   "companion": {"class": "wizard", "name": {"ko": "이세른 몰라스", "en": "Isern Molas"}},
    "when": ["!isern_recruited", "!dead_isern"]
   },
   {"id": "den_alpha", "cell": [12, 24], "monster": "dire_wolf", "facing": [0, 1], "faction": "den_wolves"},

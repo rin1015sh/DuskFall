@@ -77,6 +77,8 @@ func test_loot_bags() -> void:
 	for t: Dictionary in RulesDB.entries_ro("loot_table"):
 		for i: String in t.get("bag", []):
 			var cat := str(RulesDB.get_entry("item", i).get("category", ""))
+			if cat == "" and (RulesDB.has_entry("weapon", i) or RulesDB.has_entry("armor", i)):
+				cat = "arms"  # 병기 묶음(상점 선반 — 2026-12-28)
 			assert_true(cat != "" and cat != "magic", "%s: %s" % [t["id"], i])
 	for row: Array in [["bandit", "enemy"], ["commoner", "neutral"]]:
 		var some := 0

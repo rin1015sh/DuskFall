@@ -179,6 +179,7 @@ static func long_rest(world: Dictionary, party: Array, opts: Dictionary = {}) ->
 		_spend_supplies(world, Difficulty.supplies(world))
 	pass_time(world, -1)
 	load("res://scripts/rules/nonlethal.gd").wake_all(world)
+	load("res://scripts/rules/talk_tokens.gd").clear_spells(world)  # 매혹·변장·짐승의 말 등 주문이 연 대화
 	for f: String in world.get("flags", {}).keys():
 		if f.begins_with("wait_"):  # 하룻밤 뒤에 이어지는 이야기(동료의 갈등 등)
 			world["flags"].erase(f)

@@ -11,6 +11,7 @@ const Trials := preload("res://scripts/rules/trials.gd")
 const Legendary := preload("res://scripts/rules/legendary.gd")
 const Encounters := preload("res://scripts/rules/encounters.gd")
 const Retreat := preload("res://scripts/rules/retreat.gd")
+const Goals := preload("res://scripts/rules/goals.gd")
 const ZoneEscape := preload("res://scripts/rules/zone_escape.gd")
 const TimeLoop := preload("res://scripts/rules/time_loop.gd")
 const March := preload("res://scripts/rules/march.gd")
@@ -54,6 +55,8 @@ func setup(w: Dictionary) -> Node:
 		EventBus.on_damage_taken.connect(_on_damaged)
 	if not EventBus.on_hp_zero.is_connected(_on_hp_zero):
 		EventBus.on_hp_zero.connect(_on_hp_zero)
+		EventBus.on_heal.connect(_on_heal)
+		EventBus.on_save.connect(_on_save)
 	return self
 
 
@@ -69,6 +72,8 @@ func _notification(what: int) -> void:
 			EventBus.on_damage_taken.disconnect(_on_damaged)
 		if EventBus.on_hp_zero.is_connected(_on_hp_zero):
 			EventBus.on_hp_zero.disconnect(_on_hp_zero)
+			EventBus.on_heal.disconnect(_on_heal)
+			EventBus.on_save.disconnect(_on_save)
 
 
 ## 참가자에게 공격받거나 피해를 입은 구역 밖 생물은 다음 라운드에 합류한다
@@ -87,6 +92,16 @@ func _on_damaged(info: Dictionary) -> void:
 ## 0 HP: 물러나는 적은 죽지 않고 떠난다(스폰 retreat — retreat.gd)
 func _on_hp_zero(info: Dictionary) -> void:
 	Retreat.on_hp_zero(world, info)
+	Goals.on_hp_zero(world, info)
+
+
+func _on_heal(info: Dictionary) -> void:
+	if in_combat:
+		Goals.on_heal(world, info)
+
+
+func _on_save(res: Dictionary) -> void:
+	Goals.on_save(world, res)
 
 
 func _join_if_hit(attacker: Variant, target: Variant) -> void:
@@ -232,6 +247,8 @@ func end_combat(outcome: String = "victory") -> void:
 	mode = "realtime"
 	result = outcome
 	EventBus.realtime = world.get("explore") != null
+	if outcome == "victory":
+		Goals.on_victory(world, order)  # 일으키기 전에: 쓰러진 이가 없었는가
 	# 이기면 쓰러진 캐릭터는 안정 상태로 HP 1이 되어 일어난다(7단계 안정 상태·전투 밖 쓰러짐).
 	# 전멸이면 게임 오버라 일으키지 않는다.
 	for c: Node in order:

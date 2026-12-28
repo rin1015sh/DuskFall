@@ -1,6 +1,6 @@
 {
   "schema": "background_v1",
-  "note_ko": "룰북 6단계: BG3 배경 구성 12개(SRD 4개 + 자체 8개 — 2026-11-24). 기능 숙련 2(BG3 값, 범죄자는 기만·은신), 출신 재주 없음, 능력치 보너스는 자유 배분. 도구 숙련 삭제, 장비는 꾸러미 하나(엔진 미사용). 영감 목표 3개 — 대화·행동 태그(goals.gd).",
+  "note_ko": "룰북 6단계: BG3 배경 구성 12개(SRD 4개 + 자체 8개 — 2026-11-24). 기능 숙련 2(BG3 값, 범죄자는 기만·은신), 출신 재주 없음, 능력치 보너스는 자유 배분. 도구 숙련 삭제. 시작 장비·금화는 새 게임의 소지품에 들어간다(world_builder.gd). 영감 목표는 goal_info의 when이 켠다(goals.gd notice — 2026-12-28); when이 비면 엔진이 이름으로 부른다(pick_lock·steal_unseen).",
   "backgrounds": [
     {
       "id": "acolyte",
@@ -13,8 +13,8 @@
         "religion"
       ],
       "equipment": [
-        "holy_symbol",
-        "robe"
+        "potion_of_healing",
+        "holy_water"
       ],
       "gold": 8,
       "inspiration_goals": [
@@ -22,7 +22,42 @@
         "uphold_faith",
         "destroy_undead"
       ],
-      "source": "SRD 5.2.1"
+      "source": "SRD 5.2.1",
+      "goal_info": {
+        "show_mercy": {
+          "name": {
+            "ko": "자비를 베푼다",
+            "en": "Show mercy"
+          },
+          "when": {
+            "marks": [
+              "mercy"
+            ]
+          }
+        },
+        "uphold_faith": {
+          "name": {
+            "ko": "신앙의 지식으로 일을 푼다",
+            "en": "Settle something with your knowledge of the faith"
+          },
+          "when": {
+            "check": [
+              "religion"
+            ]
+          }
+        },
+        "destroy_undead": {
+          "name": {
+            "ko": "언데드를 쓰러뜨린다",
+            "en": "Destroy an undead"
+          },
+          "when": {
+            "slay": [
+              "undead"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "criminal",
@@ -44,7 +79,34 @@
         "steal_unseen",
         "lie_successfully"
       ],
-      "source": "SRD 5.2.1"
+      "source": "SRD 5.2.1",
+      "goal_info": {
+        "pick_lock": {
+          "name": {
+            "ko": "자물쇠를 딴다",
+            "en": "Pick a lock"
+          },
+          "when": {}
+        },
+        "steal_unseen": {
+          "name": {
+            "ko": "들키지 않고 훔친다",
+            "en": "Steal something unseen"
+          },
+          "when": {}
+        },
+        "lie_successfully": {
+          "name": {
+            "ko": "거짓말로 속여 넘긴다",
+            "en": "Get away with a lie"
+          },
+          "when": {
+            "check": [
+              "deception"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "sage",
@@ -58,7 +120,7 @@
       ],
       "equipment": [
         "quarterstaff",
-        "robe"
+        "spell_scroll_detect_thoughts"
       ],
       "gold": 8,
       "inspiration_goals": [
@@ -66,7 +128,46 @@
         "learn_secret",
         "identify_magic"
       ],
-      "source": "SRD 5.2.1"
+      "source": "SRD 5.2.1",
+      "goal_info": {
+        "decipher_text": {
+          "name": {
+            "ko": "옛 글이나 역사의 자취를 읽어 낸다",
+            "en": "Make sense of an old text or a trace of history"
+          },
+          "when": {
+            "check": [
+              "history"
+            ],
+            "needs": [
+              "ancient_text"
+            ]
+          }
+        },
+        "learn_secret": {
+          "name": {
+            "ko": "살펴보고 캐물어 숨은 사실을 알아낸다",
+            "en": "Work out something that was being hidden"
+          },
+          "when": {
+            "check": [
+              "investigation",
+              "insight"
+            ]
+          }
+        },
+        "identify_magic": {
+          "name": {
+            "ko": "마법의 정체를 알아본다",
+            "en": "Recognize a piece of magic"
+          },
+          "when": {
+            "check": [
+              "arcana"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "soldier",
@@ -89,7 +190,42 @@
         "intimidate_foe",
         "hold_the_line"
       ],
-      "source": "SRD 5.2.1"
+      "source": "SRD 5.2.1",
+      "goal_info": {
+        "protect_ally": {
+          "name": {
+            "ko": "싸움 중에 쓰러진 동료를 일으킨다",
+            "en": "Get a fallen ally back up in a fight"
+          },
+          "when": {
+            "raise": [
+              "ally"
+            ]
+          }
+        },
+        "intimidate_foe": {
+          "name": {
+            "ko": "위협해서 물러서게 한다",
+            "en": "Cow someone with a threat"
+          },
+          "when": {
+            "check": [
+              "intimidation"
+            ]
+          }
+        },
+        "hold_the_line": {
+          "name": {
+            "ko": "머릿수가 더 많은 적을 상대로 한 사람도 쓰러지지 않고 이긴다",
+            "en": "Beat a larger force without anyone on your side going down"
+          },
+          "when": {
+            "battle": [
+              "outnumbered"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "charlatan",
@@ -110,7 +246,45 @@
         "talk_out_of_trouble",
         "false_identity"
       ],
-      "source": "original"
+      "source": "original",
+      "goal_info": {
+        "con_a_mark": {
+          "name": {
+            "ko": "누군가를 속여 이득을 본다",
+            "en": "Con someone"
+          },
+          "when": {
+            "marks": [
+              "deceit"
+            ]
+          }
+        },
+        "talk_out_of_trouble": {
+          "name": {
+            "ko": "칼부림이 날 자리를 말로 넘긴다",
+            "en": "Talk your way out of a fight"
+          },
+          "when": {
+            "dodge": [
+              "fight"
+            ]
+          }
+        },
+        "false_identity": {
+          "name": {
+            "ko": "다른 사람 행세를 한다",
+            "en": "Pass yourself off as someone else"
+          },
+          "when": {
+            "needs": [
+              "disguised"
+            ],
+            "check": [
+              "deception"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "entertainer",
@@ -131,7 +305,43 @@
         "win_audience",
         "daring_stunt"
       ],
-      "source": "original"
+      "source": "original",
+      "goal_info": {
+        "perform_crowd": {
+          "name": {
+            "ko": "사람들 앞에서 공연해 갈채를 받는다",
+            "en": "Perform and be applauded"
+          },
+          "when": {
+            "check": [
+              "performance"
+            ]
+          }
+        },
+        "win_audience": {
+          "name": {
+            "ko": "놀이판에서 이긴다",
+            "en": "Win at a gaming table"
+          },
+          "when": {
+            "table": [
+              "won"
+            ]
+          }
+        },
+        "daring_stunt": {
+          "name": {
+            "ko": "몸을 던지는 재주를 보인다",
+            "en": "Pull off a daring stunt"
+          },
+          "when": {
+            "check": [
+              "athletics",
+              "acrobatics"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "village_champion",
@@ -153,7 +363,45 @@
         "stand_up_to_tyrant",
         "calm_beast"
       ],
-      "source": "original"
+      "source": "original",
+      "goal_info": {
+        "defend_commoners": {
+          "name": {
+            "ko": "힘없는 사람들을 위해 제 몫을 내놓는다",
+            "en": "Give something up for people who have no one else"
+          },
+          "when": {
+            "marks": [
+              "sacrifice"
+            ]
+          }
+        },
+        "stand_up_to_tyrant": {
+          "name": {
+            "ko": "힘으로 누르는 자에게 맞선다",
+            "en": "Stand up to someone who rules by force"
+          },
+          "when": {
+            "marks": [
+              "freedom"
+            ]
+          }
+        },
+        "calm_beast": {
+          "name": {
+            "ko": "짐승을 달랜다",
+            "en": "Calm an animal"
+          },
+          "when": {
+            "check": [
+              "animal_handling"
+            ],
+            "needs": [
+              "animals"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "guild_crafter",
@@ -174,7 +422,42 @@
         "appraise_goods",
         "honor_contract"
       ],
-      "source": "original"
+      "source": "original",
+      "goal_info": {
+        "strike_bargain": {
+          "name": {
+            "ko": "말로 좋은 조건을 끌어낸다",
+            "en": "Talk someone into better terms"
+          },
+          "when": {
+            "check": [
+              "persuasion"
+            ]
+          }
+        },
+        "appraise_goods": {
+          "name": {
+            "ko": "50골드 넘는 물건을 제값에 판다",
+            "en": "Sell something for 50 gold or more"
+          },
+          "when": {
+            "trade": [
+              "big_sale"
+            ]
+          }
+        },
+        "honor_contract": {
+          "name": {
+            "ko": "맡은 부탁을 끝까지 해낸다",
+            "en": "See a promised job through"
+          },
+          "when": {
+            "quest": [
+              "side"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "noble",
@@ -195,7 +478,46 @@
         "use_family_name",
         "show_noblesse"
       ],
-      "source": "original"
+      "source": "original",
+      "goal_info": {
+        "command_respect": {
+          "name": {
+            "ko": "말의 무게로 사람을 움직인다",
+            "en": "Move people by the weight of your word"
+          },
+          "when": {
+            "check": [
+              "persuasion",
+              "intimidation"
+            ]
+          }
+        },
+        "use_family_name": {
+          "name": {
+            "ko": "집안이나 옛 내력을 내세운다",
+            "en": "Put your family name or an old lineage to use"
+          },
+          "when": {
+            "needs": [
+              "background:noble"
+            ],
+            "check": [
+              "history"
+            ]
+          }
+        },
+        "show_noblesse": {
+          "name": {
+            "ko": "선뜻 돈을 내놓는다",
+            "en": "Open your purse for someone"
+          },
+          "when": {
+            "pays": [
+              "gold"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "outlander",
@@ -217,7 +539,46 @@
         "forage_wilds",
         "respect_nature"
       ],
-      "source": "original"
+      "source": "original",
+      "goal_info": {
+        "track_quarry": {
+          "name": {
+            "ko": "흔적을 읽고 뒤를 쫓는다",
+            "en": "Read a trail and follow it"
+          },
+          "when": {
+            "check": [
+              "survival"
+            ]
+          }
+        },
+        "forage_wilds": {
+          "name": {
+            "ko": "들에서 구한 재료로 약을 짓는다",
+            "en": "Brew something from what the wilds provide"
+          },
+          "when": {
+            "craft": [
+              "brew"
+            ]
+          }
+        },
+        "respect_nature": {
+          "name": {
+            "ko": "짐승이나 풀과 나무의 이치로 일을 푼다",
+            "en": "Solve something by knowing beasts and growing things"
+          },
+          "when": {
+            "check": [
+              "nature",
+              "animal_handling"
+            ],
+            "needs": [
+              "animals"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "urchin",
@@ -238,7 +599,44 @@
         "help_the_poor",
         "escape_pursuit"
       ],
-      "source": "original"
+      "source": "original",
+      "goal_info": {
+        "steal_unseen": {
+          "name": {
+            "ko": "들키지 않고 훔친다",
+            "en": "Steal something unseen"
+          },
+          "when": {}
+        },
+        "help_the_poor": {
+          "name": {
+            "ko": "가진 것을 나눠 준다",
+            "en": "Share what little you have"
+          },
+          "when": {
+            "pays": [
+              "gold"
+            ],
+            "marks": [
+              "sacrifice"
+            ]
+          }
+        },
+        "escape_pursuit": {
+          "name": {
+            "ko": "쫓기거나 막힌 자리에서 빠져나간다",
+            "en": "Slip away when someone is after you or in your way"
+          },
+          "when": {
+            "check": [
+              "stealth"
+            ],
+            "dodge": [
+              "fight"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "haunted",
@@ -260,7 +658,49 @@
         "save_a_victim",
         "resist_whispers"
       ],
-      "source": "original"
+      "source": "original",
+      "goal_info": {
+        "face_the_dark": {
+          "name": {
+            "ko": "어둠에서 온 것과 싸워 쓰러뜨린다",
+            "en": "Fight something out of the dark and put it down"
+          },
+          "when": {
+            "slay": [
+              "undead",
+              "aberration",
+              "fiend"
+            ]
+          }
+        },
+        "save_a_victim": {
+          "name": {
+            "ko": "다친 이나 약한 이를 살린다",
+            "en": "Save someone hurt or helpless"
+          },
+          "when": {
+            "marks": [
+              "mercy"
+            ],
+            "check": [
+              "medicine"
+            ]
+          }
+        },
+        "resist_whispers": {
+          "name": {
+            "ko": "마음을 파고드는 힘을 떨쳐 낸다",
+            "en": "Shake off something that reaches into your mind"
+          },
+          "when": {
+            "save": [
+              "wis",
+              "cha",
+              "int"
+            ]
+          }
+        }
+      }
     }
   ]
 }

@@ -8,11 +8,13 @@
  "seed": 3127,
  "light": "bright",
  "zones": [
+  {"id": "hp_troll", "points": [[52, 50], [65, 50], [65, 61], [52, 61]]},
   {"id": "way_house", "points": [[45, 12], [60, 11], [64, 18], [62, 26], [54, 28], [45, 26]]},
   {"id": "hp_nest", "points": [[14, 18], [24, 17], [31, 20], [33, 27], [26, 31], [16, 30], [12, 24]]},
   {"id": "goat_nook", "points": [[55, 37], [63, 36], [64, 44], [55, 44]]}
  ],
  "spawns": [
+  {"id": "hp_troll_0", "cell": [58, 55], "monster": "troll", "faction": "hp_troll", "facing": [-1, 0]},
   {"id": "fighter", "cell": [4, 12]},
   {"id": "rogue", "cell": [5, 12]},
   {"id": "cleric", "cell": [4, 13]},
@@ -56,6 +58,7 @@
   {"cell": [55, 70], "to": "seventh_gate", "spawn": "amber_entry", "name": {"ko": "일곱째 관문으로", "en": "To the Seventh Gate"}}
  ],
  "objects": [
+  {"id": "hp_troll_crate", "cell": [60, 57], "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 88, "maul": 1, "half_plate_armor": 1, "honeyed_ham": 2}},
   {
    "cell": [59, 39],
    "id": "nook_cart_box",
@@ -80,6 +83,7 @@
   }
  ],
  "examines": [
+  {"id": "hp_troll_sign", "cell": [55, 55], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "뼈로 괸 솥", "en": "A Pot Propped on Bones"}, "success": {"text": {"ko": "솥을 괸 것이 돌인 줄 알았는데 무릎뼈입니다. 국물 위에 우편낭 끈이 떠 있습니다.", "en": "You took the things propping up the pot for stones. They're kneecaps. The strap of a mail bag floats in the broth."}}, "fail": {"text": {"ko": "솥에서 김이 오릅니다. 무엇을 끓이는지는 알고 싶지 않습니다.", "en": "Steam comes off the pot. You'd rather not know what's in it."}}},
   {
    "id": "letter_wall",
    "cell": [56, 14],
@@ -151,11 +155,14 @@
   {"cell": [61, 41], "flags": ["impassable"]}
  ],
  "discoveries": [
+  {"zone": "hp_troll", "size": "small", "name": {"ko": "고갯길 골짜기", "en": "The Hollow Below the Pass"}},
   {"zone": "way_house", "size": "medium", "name": {"ko": "고개 쉼터", "en": "The Pass House"}},
   {"zone": "hp_nest", "size": "medium", "name": {"ko": "둥지 바위", "en": "Nest Rock"}},
   {"zone": "goat_nook", "size": "small", "name": {"ko": "염소길 턱", "en": "The Goat Shelf"}}
  ],
- "zone_rewards": [{"zone": "hp_nest", "step": "combat_close_main"}],
+ "zone_rewards": [
+  {"zone": "hp_troll", "step": "combat_close_main"},
+  {"zone": "hp_nest", "step": "combat_close_main"}],
  "art": {
   "look": "ink",
   "terrain": "ruin",

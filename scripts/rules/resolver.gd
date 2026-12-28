@@ -787,7 +787,7 @@ static func heal(target: Node, amount: int, source: Variant = null) -> int:
 		for a in target.active_conditions():
 			if a["def"].get("ends_on_heal", false):
 				target.remove_condition(str(a["id"]))  # 출혈·불구·다리 부상 등(BG3): 회복하면 풀린다
-	EventBus.on_heal.emit({"target": target, "amount": gained, "source": source})
+	EventBus.on_heal.emit({"target": target, "amount": gained, "source": source, "from_zero": before == 0})
 	if source is Node and source != target and gained > 0:
 		ItemTraits.fire("heal_other", source, {"foe": target})
 	return gained

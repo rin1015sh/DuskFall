@@ -21,7 +21,7 @@
  ],
  "spawns": [
   {
-   "id": "mila",
+   "id": "mila", "story_id": "mila",
    "cell": [42, 44],
    "monster": "commoner",
    "team": "neutral",
@@ -186,7 +186,7 @@
    "when": ["!lm_market_freed", "!lm_sand_burned", "!lm_uprising"]
   },
   {
-   "id": "duncan",
+   "id": "duncan", "story_id": "duncan",
    "cell": [33, 38],
    "monster": "commoner",
    "team": "neutral",

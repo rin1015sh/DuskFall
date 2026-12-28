@@ -178,7 +178,8 @@
             "!tl_short_said"
           ],
           "goto": "tl_short"
-        }
+        },
+        {"requires": ["charmed"], "text": {"ko": "신발은 봐주라. 친구잖아.", "en": "Let me keep the shoes. We're friends."}, "goto": "let_pass"}
       ]
     },
     {

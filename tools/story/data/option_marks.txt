@@ -176,7 +176,7 @@ torvan_bors: greet.0 torvan+1; torvan.2 torvan+1; order.0 h; order.1 torvan+1; c
 torvan_faces: greet.1 torvan-1
 torvan_gate: greet.1 f torvan+2; greet.2 m torvan+2; greet.3 torvan+2; greet.4 torvan+1
 torvan_graves: greet.0 torvan+3; greet.5 m; greet.6 h torvan+3; greet.7 m torvan+1; greet.8 c torvan-3; ask.1 torvan+1; ask_warm.0 h torvan+2; ask_warm.1 h torvan+2; ask_warm.2 torvan-1; cargo.0 torvan+1
-torvan_rine: greet.1 torvan+2; greet.3 f torvan+2; woken.0 torvan+1; woken.1 torvan+2
+torvan_rine: greet.0 torvan+2; greet.2 f torvan+2; woken.0 torvan+1; woken.1 torvan+2
 torvan_rine_alone: greet.0 torvan+3; greet.1 torvan+1; greet.2 torvan-2; no.0 torvan+1
 tower_captain: greet.0 d; greet.1 m; greet.3 c; greet.4 c; why.0 m; why.1 o; money.0 m; money.1 m; song.0 m
 vartan_recruiter: greet.3 h; tl_chains.0 h

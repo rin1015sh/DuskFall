@@ -166,6 +166,11 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 		# 클래스 시작 장비 중 들고 다니는 것(BG3 — 바바리안 손도끼 2·팔라딘 투창 2: 던지는 근접 무기는 원거리 칸이 아니라 소지품)
 		for it: String in RulesDB.get_entry("class", str(party[i].class_id)).get("starting_equipment", {}).get("pack", []):
 			inv[it] = int(inv.get(it, 0)) + 1
+		# 배경의 시작 장비·금화(룰북 6단계 배경 — 2026-12-28)
+		var bg := RulesDB.get_entry("background", str(party[i].background_id))
+		for it: String in bg.get("equipment", []):
+			inv[it] = int(inv.get(it, 0)) + 1
+		inv["gold"] += int(bg.get("gold", 0))
 	if RulesDB.get_entry("map", map_id).has("confiscate"):
 		load("res://scripts/rules/confiscate.gd").seize(world.merged({"party": party}), str(RulesDB.get_entry("map", map_id)["confiscate"]))
 	world["inspiration"] = 0

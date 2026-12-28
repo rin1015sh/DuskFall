@@ -54,7 +54,7 @@ def vale():
       who("mariel_home",(43,84),("마리엘","Mariel"),"sq_mariel",MARIEL,(1,0),["wn_mother","wn_done"],faction="red_door"),
       who("bean",(49,84),("콩이","Bean"),"sq_bean",BEAN,(1,0),["!wn_shrine"],"mastiff","red_door"),
       who("bean_shrine",(62,111),("콩이","Bean"),"sq_bean",BEAN,(1,0),["wn_shrine"],"mastiff","red_door"),
-      who("felik",(56,101),("맨발의 농부","A Barefoot Farmer"),"sq_felik",FELIK,(0,1),["!bt_done"],faction="farmer"),
+      who("felik",(56,101),("맨발의 농부","A Barefoot Farmer"),"sq_felik",FELIK,(0,1),["!bt_done"],faction="farmer",story_id="felik"),
       who("midge",(6,58),("꼬마 고블린 모기","Midge, a Goblin Child"),"sq_midge",{"body_mul":{"head_r":1.3},"weapon":""},(0,1),None,"goblin_minion","goblin_child"),
       who("magpie_mother",(9,50),("까치","A Magpie"),"sq_magpie",{"skin":"#20242c","skin2":"#e8e8e4","hair":"#2a4a6a"},(0,1),None,"owl","magpie")])
     add(m,"examines",[
@@ -73,7 +73,7 @@ def lent():
     m="lent_market"; calm=["!lm_market_freed","!lm_sand_burned","!lm_uprising"]
     add(m,"spawns",[
       who("odette",(23,38),("오데트","Odette"),"sq_odette",V("#e0c8b4","#e8e4dc","#5a4a6a"),(1,0),None,faction="lm_small"),
-      who("duncan",(33,38),("느린 일꾼","A Slow Laborer"),"sq_duncan",V("#c89a78","#6a3a1e","#7a6a4a"),(0,1),None,faction="lm_small"),
+      who("duncan",(33,38),("느린 일꾼","A Slow Laborer"),"sq_duncan",V("#c89a78","#6a3a1e","#7a6a4a"),(0,1),None,faction="lm_small",story_id="duncan"),
       who("vasco",(48,38),("감독 바스코","Vasco the Foreman"),"sq_vasco",V("#b88860","#2e241c","#6a3a2a"),(0,1),calm,faction="lm_guild"),
       who("peco",(29,46),("돌 놓는 페코","Peco the Stone Player"),"sq_peco",V("#c8a080","#d8d4c8","#4a5a4a"),(0,1),None,faction="lm_small"),
       who("mariel_market",(45,33),("마리엘","Mariel"),"sq_winny_market",MARIEL,(-1,0),["!wn_mother_left"],faction="red_door"),
@@ -92,7 +92,7 @@ def calledan():
         d["art"]["buildings"]=[b for b in d["art"]["buildings"] if b.get("note_ko")!="성문 옆 옷감집"]
         d["flags"]=[f for f in d["flags"] if f["cell"]!=[43,109]]
         open(p,"w").write(dump(d)+"\n")
-    lc=lambda i,x,y,ko,en,dlg,look,f:who(i,(x,y),(ko,en),dlg,look,f,None,faction="calledan_folk")
+    lc=lambda i,x,y,ko,en,dlg,look,f,**k:who(i,(x,y),(ko,en),dlg,look,f,None,faction="calledan_folk",**k)
     add(m,"houses",[{"id":"last_cup","note_ko":"술집 '마지막 잔' — 해가 멈춘 날 덧문을 닫아 둔 곳(작은 퀘스트 '마지막 손님')","at":[38,100],"base":2,"style":"manor","material":"wood","lit":True,
       "roof":{"type":"ew","key":"tile","rise":0.55,"chimneys":[[40.0,103.0]],"dormers":[42.4,46.2]},
       "storeys":[{"level":4,"wall_h":4.0,"name":T("술집 '마지막 잔'","The Last Cup"),
@@ -108,7 +108,7 @@ def calledan():
         ex("lc_sign",[5,5],"wis","perception",8,T("마르지 않은 간판","The Sign That Won't Dry"),
           T("간판에는 기울어진 잔 하나와 '마지막 잔'이라는 글자가 그려져 있습니다. 손을 대 보면 아직도 칠이 묻어납니다. 뒷면에는 작은 빨간 문이 연습 삼아 그려져 있습니다.","The sign shows a tilted cup and the words 'The Last Cup.' The paint still comes off on your finger. On the back there's a small red door, painted as if for practice."),
           T("기울어진 잔이 그려진 간판입니다. 손을 대 보면 아직도 칠이 묻어납니다.","It's a sign with a tilted cup on it. The paint still comes off on your finger."))],
-       "spawns":[lc("lc_selma",8,2,"눈먼 셀마","Blind Selma","sq_selma",V("#c8a080","#b8b0a4","#6a3a4a"),(0,1)),
+       "spawns":[lc("lc_selma",8,2,"눈먼 셀마","Blind Selma","sq_selma",V("#c8a080","#b8b0a4","#6a3a4a"),(0,1),story_id="selma"),
          lc("lc_haslow",3,5,"하슬로","Haslow","sq_haslow",V("#d8b090","#a8a09a","#4a5a6a",accent="#a8281c"),(-1,0)),
          lc("lc_feren",6,7,"페렌","Feren","sq_feren",V("#d0a080","#2a1e16","#2e4a6a"),(0,1)),
          lc("lc_corbin",2,7,"코빈","Corbin","sq_corbin",V("#c89a78","#6a3a1e","#7a5a2a"),(0,1)),
@@ -122,7 +122,7 @@ def thing(i,c,art,loot=None,**k): return {"id":i,"cell":list(c),"material":k.pop
 def march():
     m="vartan_march"; a="amber_fields"
     add(m,"spawns",[
-      who("denna",(48,106),("간장독 할머니","The Grandmother with No Crock"),"sq_denna",DENNA,(0,1),None,faction="refugees"),
+      who("denna",(48,106),("간장독 할머니","The Grandmother with No Crock"),"sq_denna",DENNA,(0,1),None,faction="refugees",story_id="denna"),
       who("rowan_boy",(50,106),("로완","Rowan"),"sq_rowan",ROWAN,(-1,0),["wl_out"],faction="refugees")])
     add(m,"objects",[
       thing("denna_cart",(17,120),"cart.broken",material="wood",hp=16),
@@ -131,7 +131,7 @@ def march():
       thing("singing_well",(30,105),"well.plain",hp=60)])
     add(m,"zones",[{"id":"old_well","points":rect(28,104,32,107)}])
     add(a,"spawns",[
-      who("denna_mill",(27,112),("간장독 할머니","The Grandmother with No Crock"),"sq_denna",DENNA,(0,1),["act1_refugees_saved","cr_done"],faction="refugees"),
+      who("denna_mill",(27,112),("간장독 할머니","The Grandmother with No Crock"),"sq_denna",DENNA,(0,1),["act1_refugees_saved","cr_done"],faction="refugees",story_id="denna"),
       who("rowan_mill",(29,111),("로완","Rowan"),"sq_rowan",ROWAN,(0,1),["act1_refugees_saved","wl_saved|wl_gone"],faction="refugees"),
       who("lis_mill",(30,111),("로완의 누이 리스","Lis, Rowan's Sister"),"sq_rowan",LIS,(-1,0),["act1_refugees_saved","wl_saved"],faction="refugees")])
 def cats():
@@ -142,14 +142,14 @@ def cats():
        ("dozy",(12,54),("잠꾸러기","Dozy"),fur("#a87a52","#dcc4a0","#7a5434")),("granny",(44,61),("할멈","Granny"),fur("#8a8478","#c4beb0","#6a6458"))]
     add(m,"spawns",[who("cat_"+i,c,n,"sq_cat_"+i,k,(0,1),["!ct_cruel"],"cat","lm_cats") for i,c,n,k in C]+[
       who("cat_pepper",(66,48),("후추","Pepper"),"sq_pepper",fur("#7a7e88","#b4b8c0","#5a5e68"),(0,1),None,"cat","lm_cats"),
-      who("mila",(42,44),("그릇 장수 밀라","Mila the Potter"),"sq_mila",V("#d0a080","#5a3a24","#8a5a4a"),(0,1),None,faction="lm_small")])
+      who("mila",(42,44),("그릇 장수 밀라","Mila the Potter"),"sq_mila",V("#d0a080","#5a3a24","#8a5a4a"),(0,1),None,faction="lm_small",story_id="mila")])
 def wreck():
     m="starwreck"
-    add(m,"spawns",[who("osk",(28,40),("별 줍는 노인","The Old Star Picker"),"sq_osk",V("#c09070","#d8d4cc","#4a5a5a"),(0,-1),None,faction="wreck_folk")])
+    add(m,"spawns",[who("osk",(28,40),("별 줍는 노인","The Old Star Picker"),"sq_osk",V("#c09070","#d8d4cc","#4a5a5a"),(0,-1),None,faction="wreck_folk",story_id="osk")])
     add(m,"objects",[thing("star_rivet_%d"%i,c,"crystal.blue_small",{"star_rivet":1},material="metal",block=False) for i,c in enumerate([(13,11),(8,19),(36,29),(50,27),(28,24)])])
 def bells():
     m="drowned_bells"
-    add(m,"spawns",[who("gren",(36,19),("종지기 그렌","Gren the Bell Ringer"),"sq_gren",V("#b88860","#c8c4bc","#3e5a6a"),(0,-1),None,faction="stilts")])
+    add(m,"spawns",[who("gren",(36,19),("종지기 그렌","Gren the Bell Ringer"),"sq_gren",V("#b88860","#c8c4bc","#3e5a6a"),(0,-1),None,faction="stilts",story_id="gren")])
     R4=[(33,"a",3,"다섯","five"),(35,"b",1,"두","two"),(37,"c",4,"일곱","seven"),(39,"d",2,"세","three")]
     add(m,"objects",[{"id":"supper_bell_"+i,"cell":[x,17],"material":"metal","hp":30,"ac":19,"blocks_movement":True,"art":"temple_bell.frame",
        "lever":{"on":False,"verb":T("종을 치기","Ring the bell"),"art_off":"temple_bell.frame","art_on":"temple_bell.frame",

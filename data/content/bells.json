@@ -134,6 +134,7 @@
       "en": "The knight at the Gate still holds the sun. The patrols have doubled, and no one asks why."
      },
      "when": [
+      "!seventh_anchor_cut",
       "seventh_anchor_kept"
      ]
     },
@@ -152,6 +153,7 @@
       "en": "Teven, who kept the first anchor, has packed. He left the door unlocked."
      },
      "when": [
+      "!seventh_anchor_cut",
       "seventh_anchor_kept",
       "!dead_teven",
       "knows_teven_why"

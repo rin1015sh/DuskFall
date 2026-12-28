@@ -141,6 +141,31 @@
                 }
               }
             }
+          },
+          "shelf": {
+            "$comment": "종마다 바뀌는 선반: 전리품 묶음(loot_tables bag)에서 count개. level = 이 레벨부터",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "bag",
+                "count"
+              ],
+              "properties": {
+                "bag": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "level": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
           }
         }
       }

@@ -18,7 +18,7 @@
  ],
  "spawns": [
   {
-   "id": "gren",
+   "id": "gren", "story_id": "gren",
    "cell": [36, 19],
    "monster": "commoner",
    "team": "neutral",

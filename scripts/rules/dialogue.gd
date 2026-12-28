@@ -69,8 +69,12 @@ static func start_node(w: Dictionary, d: Dictionary) -> String:
 
 
 func node() -> Dictionary:
+	return _node_by_id(node_id)
+
+
+func _node_by_id(id: String) -> Dictionary:
 	for n: Dictionary in data["nodes"]:
-		if n["id"] == node_id:
+		if n["id"] == id:
 			return n
 	return {}
 
@@ -240,6 +244,7 @@ func choose(index: int, opts: Dictionary = {}) -> Dictionary:
 		if not world.has("flags"):
 			world["flags"] = {}
 		world["flags"][_fail_key(index)] = true
+	Goals.on_choice(world, o, passed, _node_by_id(str(o.get("fail", ""))))
 	if next == "" or finished:
 		finished = true
 	else:
@@ -437,6 +442,8 @@ static func requires_met(w: Dictionary, tags: Array, who: Node = null) -> bool:
 
 
 static func _has_one(w: Dictionary, k: String) -> bool:
+	if TalkTokens.ON_TARGET.has(k):
+		return TalkTokens.tag_on(w, k)
 	if w.get("dialogue_tags", {}).has(k) or w.get("flags", {}).has(k):
 		return true
 	if k.ends_with("_in_party"):

@@ -69,6 +69,7 @@ static func build(c: Node, world: Dictionary = {}) -> Control:
 		b.tooltip_text = "%+d" % c.ability_mod(a)
 		ab.add_child(b)
 	v.add_child(ab)
+	preload("res://scenes/ui/goal_rows.gd").sheet_rows(v, c, world)
 	# 상태
 	v.add_child(Parts.SectionTitle.new(UiText.t("conditions"), 16))
 	var seen := {}

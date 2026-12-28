@@ -96,7 +96,9 @@ func test_shops_keep_to_their_trade() -> void:
 		var w := {"xp": 60000, "bell": b}
 		Shop.stock(w, "madi_glass")
 		for item: String in w["shop_magic"]["madi_glass"]["items"]:
-			assert_true(str(Shop.entry(item)["slot"]) in ["ring", "amulet"], item)
+			var e := Shop.entry(item)
+			if str(e["category"]) == "magic":  # 나머지는 선반(shelf — 묶음에서 고른 약병·정수·두루마리)
+				assert_true(str(e["slot"]) in ["ring", "amulet"], item)
 
 
 func test_dead_keeper_drops_three_wares() -> void:

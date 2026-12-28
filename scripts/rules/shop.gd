@@ -63,12 +63,21 @@ static func magic_rarities(world: Dictionary, shop_id: String) -> Array:
 	return out
 
 
+## 종마다 바뀌는 선반(2026-12-28): shelf = [{"bag": 묶음(loot_tables.json), "count": n, "level": 이 레벨부터}] — 음식·두루마리·병기처럼 종류가 많은 것
+static func open_shelves(world: Dictionary, shop_id: String) -> Array:
+	var lv := Progression.level_for(int(world.get("xp", 0)))
+	return RulesDB.get_entry("shop", shop_id).get("shelf", []).filter(func(r: Dictionary) -> bool: return lv >= int(r.get("level", 1)))
+
+
 static func _refresh_magic(world: Dictionary, shop_id: String) -> void:
 	var cfg: Dictionary = RulesDB.get_entry("shop", shop_id).get("magic", {})
-	if cfg.is_empty():
+	var shelves := open_shelves(world, shop_id)
+	if cfg.is_empty() and shelves.is_empty():
 		return
 	var rar := magic_rarities(world, shop_id)
 	var key := "%s|%d" % [",".join(rar), int(world.get("bell", 1))]
+	if not shelves.is_empty():
+		key += "|%d" % shelves.size()
 	if not world.has("shop_magic"):
 		world["shop_magic"] = {}
 	var cur: Dictionary = world["shop_magic"].get(shop_id, {})
@@ -81,7 +90,7 @@ static func _refresh_magic(world: Dictionary, shop_id: String) -> void:
 	var pool_top: Array = []
 	var pool_rest: Array = []
 	var top: String = str(rar[rar.size() - 1]) if not rar.is_empty() else ""
-	for e: Dictionary in RulesDB.entries("item"):
+	for e: Dictionary in RulesDB.entries("item") if not cfg.is_empty() else []:
 		if str(e.get("category", "")) != "magic" or float(e.get("price_gp", 0)) <= 0.0 or not str(e.get("rarity", "")) in rar:
 			continue
 		if e.get("unique", false):
@@ -101,6 +110,10 @@ static func _refresh_magic(world: Dictionary, shop_id: String) -> void:
 		while want > 0 and not bag.is_empty():
 			picks.append(bag.pop_at(rng.randi_range(0, bag.size() - 1)))
 			want -= 1
+	for row: Dictionary in shelves:
+		var bag: Array = RulesDB.get_entry("loot_table", str(row["bag"]))["bag"].filter(func(i: String) -> bool: return sellable(i) and not st.has(i))
+		for i in mini(int(row["count"]), bag.size()):
+			picks.append(bag.pop_at(rng.randi_range(0, bag.size() - 1)))
 	for item: String in picks:
 		st[item] = int(st.get(item, 0)) + 1
 	world["shop_magic"][shop_id] = {"key": key, "items": picks}
@@ -265,6 +278,8 @@ static func sell(world: Dictionary, shop_id: String, item: String, c: Node = nul
 		world["shop_gold"][shop_id] = has - price
 	var bb: Dictionary = world.get_or_add("shop_buyback", {}).get_or_add(shop_id, {}).get_or_add(item, {"count": 0})
 	bb.merge({"count": (int(bb["count"]) if int(bb.get("bell", 1)) == int(world.get("bell", 1)) else 0) + 1, "price": price, "bell": int(world.get("bell", 1))}, true)
+	if price >= Interact.Goals.BIG_SALE:
+		Interact.Goals.notice(world, "trade", ["big_sale"])
 	Interact.gain(world, "gold", price, c)  # 받은 금화 알림(감사 P3 — 화면 획득 알림)
 	stock(world, shop_id)
 	world["shop_stock"][shop_id][item] = int(world["shop_stock"][shop_id].get(item, 0)) + 1

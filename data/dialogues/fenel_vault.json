@@ -220,7 +220,8 @@
       "en": "Never mind. Sit down."
      },
      "goto": "greet"
-    }
+    },
+    {"requires": ["suggested"], "text": {"ko": "그 장부, 무겁죠. 잠깐 내려놔요.", "en": "That ledger's heavy, isn't it. Put it down a moment."}, "goto": "beaten"}
    ]
   },
   {

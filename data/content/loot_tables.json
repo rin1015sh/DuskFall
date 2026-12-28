@@ -2,6 +2,9 @@
  "schema": "loot_table_v1",
  "note_ko": "시체에서 나오는 것(loot.gd): tables는 정체(monsters·types)와 고장(regions)이 맞는 표를 모두 굴린다. 마법 장비는 표에 넣지 않는다(검사가 막는다) — placed가 정해진 이(on)·상자(at)에 한 번만 둔다. 굴림은 맵·이름으로 정한 시드라 불러와도 같다. 묶음(bag, 2026-12-26): 줄에 item 대신 pick을 쓰면 그 묶음에서 하나를 고르게 뽑는다(품 pockets.json도 같다).",
  "tables": [
+{"id": "bag_core", "source": "original", "rolls": [], "bag": ["ember_core", "water_core", "earth_core"]},
+{"id": "bag_arms_light", "source": "original", "rolls": [], "bag": ["sickle", "dart", "battleaxe", "flail", "rapier", "morningstar", "studded_leather_armor", "hide_armor", "ring_mail"]},
+{"id": "bag_arms_heavy", "source": "original", "rolls": [], "bag": ["glaive", "maul", "pike", "war_pick", "breastplate", "half_plate_armor", "chain_mail", "splint_armor", "plate_armor"]},
   {
    "id": "bag_junk",
    "source": "original",
@@ -427,6 +430,7 @@
     "spell_scroll_sundering_wave"
    ]
   },
+  {"id": "bag_scroll_4", "source": "original", "rolls": [], "bag": ["spell_scroll_chain_lightning", "spell_scroll_circle_of_death", "spell_scroll_disintegrate", "spell_scroll_flesh_to_stone", "spell_scroll_freezing_sphere", "spell_scroll_harm", "spell_scroll_heal", "spell_scroll_heroes_feast", "spell_scroll_irresistible_dance", "spell_scroll_sunbeam", "spell_scroll_twin_gate"]},
   {
    "id": "bag_vial",
    "source": "original",

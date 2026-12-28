@@ -229,6 +229,9 @@
 - **사건 장부** `deeds.gd`(동료의 표식 여덟·공동체의 마음·상대의 기억) · **법** `law.gd`(추궁·벌금·수배) · **소매치기** `pickpocket.gd`. 데이터 regard·crimes·communities·deeds·pockets.
 - **목격** `witness.gd`(2026-12-26): 탐험 중 적대 행동 → Actions.execute가 strike()를 불러 전투·들키지 않음을 가른다. 중립은 Resolver.provoke가 맞은 이만 돌리고 `world["struck"]`에 적는다(무리째는 turn_hostile). 메타 `slain`(몰래 죽은 시체)·`body_found`·`inquest`(살피는 이웃)·`strike_wait`(6초 한 번). 시체를 본 이웃의 추궁은 law.gd + 대화 law_body(crimes.json의 dialogue·lasting).
 - **전리품** `loot.gd` + loot_tables(묶음 `bag`, 줄의 `pick`)·loot_items, **상점** `shop.gd`(신뢰·선물·되사기·마법 진열).
+- **상점 선반** shops.json `shelf: [{bag, count, level}]`(2026-12-28): `Shop.open_shelves` — loot_tables의 묶음에서 골라 마법 진열과 함께 종마다 바뀐다.
+- **배경 목표** `goals.gd`(2026-12-28): 일어난 일은 `Goals.notice(world, 종류, 값들)`로 알리고, 맞는 목표는 backgrounds.json `goal_info.when`이 정한다. 이루면 `EventBus.on_goal`(notify_feed.gd). 화면 `scenes/ui/goal_rows.gd`.
+- **주문이 여는 선택지**: `requires`에 `charmed`·`suggested`·`disguised`·`ancient_text`·`truth`. 표 `tools/story/data/spell_options.json` → `python3 tools/story/spell_options.py`. 판정은 `TalkTokens.tag_on`.
 - **던지기** `throwing.gd`(행동 키 `throw:<x>_<y>`) · **비살상** `nonlethal.gd`(`options.nonlethal`, 메타 `spared`, 깃발 `spared_<이름>`).
 - **종** `bells.gd` + bells.json: `quests.apply_flags`가 맨 먼저 부른다. 깃발 `bell_<n>`이 켜지면 스폰 `when`·빛 대본·대화 조건이 저절로 따라온다. 새 종 뒤 변화는 새 코드 없이 데이터에 `bell_<n>`만 쓴다.
 - **일감표** `daily.gd` + chores.json·gossips.json: 탐험 틱에서 0.2초마다. 화면은 `scenes/battle/town_life.gd`(동작 `chore_*`는 `tools/base_motions.py`). 캡처 `--daily=1`.

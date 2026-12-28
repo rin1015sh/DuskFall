@@ -185,7 +185,7 @@ func test_shop_magic_by_progress() -> void:
 		return out
 	var rows: Array = Shop.stock(w, "camp_quartermaster")
 	var magic: Array = w["shop_magic"]["camp_quartermaster"]["items"]
-	assert_eq(magic.size(), 3, "보급관은 마법 물품 3칸")
+	assert_eq(magic.filter(func(i: String) -> bool: return str(Shop.entry(i).get("category", "")) == "magic").size(), 3, "보급관은 마법 물품 3칸")
 	for r: String in rar.call(rows):
 		assert_true(r in ["common", "uncommon"], "1레벨은 일반·고급만: " + r)
 	assert_false(rows.any(func(r: Dictionary) -> bool: return r.get("sold_back", false)), "진열품은 되사기 표시가 아니다")

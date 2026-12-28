@@ -8,6 +8,7 @@
  "seed": 3126,
  "light": "bright",
  "zones": [
+  {"id": "cw_gnolls", "points": [[4, 32], [17, 32], [17, 43], [4, 43]]},
   {"id": "coal_cellar", "points": [[104, 2], [130, 2], [130, 18], [104, 18]]},
   {"id": "kiln_yard", "points": [[17, 24], [44, 24], [44, 40], [17, 40]]},
   {"id": "war_camp", "points": [[9, 6], [28, 6], [28, 22], [9, 22]]},
@@ -16,6 +17,10 @@
   {"id": "west_ditch", "points": [[2, 8], [10, 8], [10, 48], [2, 48]]}
  ],
  "spawns": [
+  {"id": "cw_gnolls_3", "cell": [11, 35], "monster": "gnoll_warrior", "faction": "cw_gnolls", "facing": [-1, 0]},
+  {"id": "cw_gnolls_2", "cell": [9, 39], "monster": "gnoll_warrior", "faction": "cw_gnolls", "facing": [-1, 0]},
+  {"id": "cw_gnolls_1", "cell": [12, 38], "monster": "gnoll_warrior", "faction": "cw_gnolls", "facing": [-1, 0]},
+  {"id": "cw_gnolls_0", "cell": [10, 37], "monster": "gnoll_warrior", "faction": "cw_gnolls", "facing": [-1, 0]},
   {"id": "fighter", "cell": [29, 49]},
   {"id": "rogue", "cell": [30, 49]},
   {"id": "cleric", "cell": [29, 50]},
@@ -294,6 +299,7 @@
   {"cell": [31, 52], "to": "ember_road", "spawn": "charcoal_entry", "name": {"ko": "언덕길로", "en": "To the Hill Road"}}
  ],
  "objects": [
+  {"id": "cw_gnolls_crate", "cell": [13, 36], "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 34, "flail": 1, "morningstar": 1, "beast_fang": 2}},
   {
    "id": "kiln_a",
    "cell": [21, 29],
@@ -396,6 +402,7 @@
   {"id": "log_peg_b", "cell": [45, 17], "material": "wood", "hp": 5, "ac": 11, "blocks_movement": false, "art": "wood_post.braced", "on_break": [{"roll": "log_roll_b"}]}
  ],
  "examines": [
+  {"id": "cw_gnolls_sign", "cell": [10, 41], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "반쯤 먹힌 썰매 소", "en": "A Half-Eaten Sledge Ox"}, "success": {"text": {"ko": "멍에가 아직 목에 걸려 있습니다. 끌던 썰매에는 숯이 그대로 실려 있고, 고삐 끝은 잘린 것이 아니라 씹혀 있습니다.", "en": "The yoke is still round its neck. The sledge behind it is full of charcoal, and the reins haven't been cut. They've been chewed through."}}, "fail": {"text": {"ko": "썰매 앞에 소가 쓰러져 있습니다. 파리 떼 때문에 가까이 들여다볼 수가 없습니다.", "en": "An ox lies in front of a sledge. The flies won't let you get a close look."}}},
   {
    "id": "smoke_white",
    "cell": [21, 31],
@@ -604,13 +611,16 @@
   {"cell": [124, 13], "flags": ["impassable"]}
  ],
  "discoveries": [
+  {"zone": "cw_gnolls", "size": "small", "name": {"ko": "놀들의 먹이터", "en": "The Gnolls' Kill"}},
   {"zone": "coal_cellar", "size": "small", "name": {"ko": "숯광", "en": "The Coal Cellar"}},
   {"zone": "kiln_yard", "size": "medium", "name": {"ko": "숯마당", "en": "The Kiln Yard"}},
   {"zone": "war_camp", "size": "medium", "name": {"ko": "말뚝 진영", "en": "The Stake Camp"}},
   {"zone": "log_slope", "size": "small", "name": {"ko": "통나무 비탈", "en": "The Log Slope"}},
   {"zone": "worg_hollow", "size": "small", "name": {"ko": "늑대 웅덩이", "en": "The Worg Hollow"}}
  ],
- "zone_rewards": [{"zone": "kiln_yard", "step": "combat_close_booster"}, {"zone": "war_camp", "step": "combat_close_main"}, {"zone": "worg_hollow", "step": "combat_close_booster"}],
+ "zone_rewards": [
+  {"zone": "cw_gnolls", "step": "combat_close_main"},
+  {"zone": "kiln_yard", "step": "combat_close_booster"}, {"zone": "war_camp", "step": "combat_close_main"}, {"zone": "worg_hollow", "step": "combat_close_booster"}],
  "links": [
   {
    "a": [7, 12],

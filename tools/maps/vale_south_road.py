@@ -30,7 +30,7 @@ torvan={"id":"torvan","cell":[79,125],"team":"neutral","facing":[0,-1],"dialogue
  "posts":[{"cell":[85,104],"when":["torvan_met"],"facing":[0,-1],"dialogue":"torvan_graves"}],
  "companion":{"class":"fighter","name":T("토르방 하르크","Torvan Hark")}}
 isern={"id":"isern","cell":[75,90],"team":"neutral","facing":[1,0],"dialogue":"recruit_isern","story_id":"isern","when":["!isern_recruited","!isern_at_wagon"],
- "companion":{"class":"wizard","name":T("이세른 몰라스","Isern Mollas")}}
+ "companion":{"class":"wizard","name":T("이세른 몰라스","Isern Molas")}}
 gob=lambda i,c,f,**k:{"id":i,"cell":c,"monster":"goblin_warrior","facing":f,"faction":"road_goblins",**k}
 put_after('  {"id": "farm_wolf_a"',[torvan,isern,
  {"id":"grushak","cell":[78,120],"monster":"goblin_boss","facing":[0,1],"faction":"road_goblins","dialogue":"goblin_toll","story_id":"grushak"},

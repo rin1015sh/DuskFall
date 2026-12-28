@@ -21,7 +21,28 @@ const SKILLS := {"sleight_of_hand": "손재주", "persuasion": "설득", "intimi
 const TAG_NAMES := {"thoughts": {"ko": "생각 읽기", "en": "Read Thoughts"}, "animals": {"ko": "짐승의 말", "en": "Beast Speech"},
 	"corpse": {"ko": "죽은 자의 말", "en": "Speak with Dead"}, "charmed": {"ko": "매혹", "en": "Charm"},
 	"suggested": {"ko": "암시", "en": "Suggestion"}, "disguised": {"ko": "변장", "en": "Disguise"},
-	"ancient_text": {"ko": "언어 이해", "en": "Comprehend"}}
+	"ancient_text": {"ko": "언어 이해", "en": "Comprehend"}, "any_creature": {"ko": "방언", "en": "Tongues"},
+	"truth": {"ko": "진실의 지대", "en": "Zone of Truth"}}
+## 상대에게 건 주문: 표시만으로는 모자라고 지금 말하는 상대가 그 상태여야 한다(2026-12-28 — 한 번 걸면 누구에게나 통하던 것)
+const ON_TARGET := ["charmed", "suggested"]
+
+
+## 주문 표시 k가 지금 이 대화에서 먹히는가
+static func tag_on(w: Dictionary, k: String) -> bool:
+	if not w.get("dialogue_tags", {}).has(k):
+		return false
+	if not k in ON_TARGET:
+		return true
+	var g: Variant = w.get("grid")
+	if not g is Node or str(w.get("talking_to", "")) == "":
+		return false
+	return g.creatures().any(func(c: Node) -> bool: return str(c.name) == str(w["talking_to"]) and not c.dead and c.has_condition("charmed"))
+
+
+## 긴 휴식: 주문이 켠 대화 표시가 꺼진다(rest.gd)
+static func clear_spells(w: Dictionary) -> void:
+	for k: String in TAG_NAMES:
+		w.get("dialogue_tags", {}).erase(k)
 
 
 static func is_token(k: String) -> bool:
@@ -94,7 +115,7 @@ static func label(w: Dictionary, who: Node, requires: Array) -> Dictionary:
 		if t.begins_with("!"):
 			continue
 		for k: String in t.split("|"):
-			if TAG_NAMES.has(k) and w.get("dialogue_tags", {}).has(k):
+			if TAG_NAMES.has(k) and tag_on(w, k):
 				return TAG_NAMES[k]
 			if is_token(k) and met(w, who, k):
 				return _name(k, who)

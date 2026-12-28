@@ -8,6 +8,8 @@
  "seed": 4127,
  "light": "bright",
  "zones": [
+  {"id": "ff_water", "points": [[53, 47], [66, 47], [66, 58], [53, 58]]},
+  {"id": "ff_white_dragon", "points": [[51, 14], [64, 14], [64, 25], [51, 25]]},
   {"id": "under_ice", "points": [[110, 2], [148, 2], [148, 31], [110, 31]]},
   {"id": "worm_den", "points": [[134, 6], [148, 6], [148, 23], [134, 23]]},
   {"id": "landing", "points": [[25, 39], [45, 39], [45, 53], [25, 53]]},
@@ -17,6 +19,9 @@
   {"id": "dragon_rock", "points": [[3, 2], [24, 2], [24, 18], [3, 18]]}
  ],
  "spawns": [
+  {"id": "ff_water_1", "cell": [61, 49], "monster": "water_elemental", "faction": "ff_water", "facing": [-1, 0]},
+  {"id": "ff_water_0", "cell": [59, 52], "monster": "water_elemental", "faction": "ff_water", "facing": [-1, 0]},
+  {"id": "ff_white_dragon_0", "cell": [57, 19], "monster": "young_white_dragon", "faction": "ff_white_dragon", "facing": [-1, 0]},
   {"id": "fighter", "cell": [31, 55]},
   {"id": "rogue", "cell": [32, 55]},
   {"id": "cleric", "cell": [31, 56]},
@@ -394,6 +399,8 @@
   {"cell": [32, 58], "to": "amber_fields", "spawn": "frozen_entry", "name": {"ko": "멈춘 들판으로", "en": "To the Amber Fields"}}
  ],
  "objects": [
+  {"id": "ff_water_crate", "cell": [61, 54], "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 110, "pike": 1, "potion_of_superior_healing": 1}},
+  {"id": "ff_white_dragon_chest", "cell": [54, 21], "material": "wood", "hp": 12, "ac": 15, "blocks_movement": true, "art": "chest.locked", "art_open": "chest.open", "lock": {"dc": 15, "key": "", "locked": true}, "loot": {"gold": 210, "spell_scroll_sleet_storm": 1, "splint_armor": 1}},
   {
    "id": "brazier_low",
    "cell": [54, 33],
@@ -513,6 +520,8 @@
   {"cell": [118, 15], "id": "drowned_pack", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 45, "malice": 1, "potion_of_greater_healing": 1}}
  ],
  "examines": [
+  {"id": "ff_water_sign", "cell": [56, 54], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "젖은 눈", "en": "Wet Snow"}, "success": {"text": {"ko": "이 추위에 눈이 녹아 있습니다. 녹은 자리가 사람이 걷는 속도로 천천히 넓어집니다.", "en": "In this cold, the snow has melted here. The wet patch is spreading, about as fast as a person walks."}}, "fail": {"text": {"ko": "눈밭 한쪽이 젖어 있습니다. 밑에 따뜻한 샘이라도 있는 모양입니다.", "en": "One patch of the snow is wet. There may be a warm spring underneath."}}},
+  {"id": "ff_white_dragon_sign", "cell": [60, 22], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "얼음에 박힌 순록", "en": "A Reindeer in the Ice"}, "success": {"text": {"ko": "뛰던 모습 그대로 얼었습니다. 눈 속을 들여다보니 옆에 둘이 더 있습니다. 아껴 먹는 모양입니다.", "en": "It froze mid-leap. Look down through the snow and there are two more beside it. Something is saving them for later."}}, "fail": {"text": {"ko": "얼음 속에 뿔이 보입니다. 눈보라에 갇혀 얼어 죽은 순록이겠지요.", "en": "You can see antlers in the ice. A reindeer that got caught in a blizzard, probably."}}},
   {
    "id": "ferry_ice",
    "cell": [33, 33],
@@ -664,6 +673,8 @@
   {"cell": [143, 10], "flags": ["impassable"]}
  ],
  "discoveries": [
+  {"zone": "ff_water", "size": "small", "name": {"ko": "얼지 않는 웅덩이", "en": "The Pool That Won't Freeze"}},
+  {"zone": "ff_white_dragon", "size": "small", "name": {"ko": "눈 덮인 사냥터", "en": "The Snowbound Hunting Ground"}},
   {"zone": "under_ice", "size": "medium", "name": {"ko": "얼음 밑 굴", "en": "Under the Ice"}},
   {"zone": "landing", "size": "medium", "name": {"ko": "엘케의 나루터", "en": "Elke's Landing"}},
   {"zone": "goblin_tents", "size": "small", "name": {"ko": "마흔한 켤레의 천막", "en": "The Tents of Forty-One"}},
@@ -671,7 +682,10 @@
   {"zone": "giant_bank", "size": "small", "name": {"ko": "거인이 앉은 둑", "en": "Where the Giant Sits"}},
   {"zone": "dragon_rock", "size": "medium", "name": {"ko": "흰 이빨 바위", "en": "Whitefang Rock"}}
  ],
- "zone_rewards": [{"zone": "ice_field", "step": "combat_close_main"}, {"zone": "giant_bank", "step": "combat_close_booster"}, {"zone": "dragon_rock", "step": "combat_close_main"}],
+ "zone_rewards": [
+  {"zone": "ff_water", "step": "combat_close_main"},
+  {"zone": "ff_white_dragon", "step": "combat_close_major"},
+  {"zone": "ice_field", "step": "combat_close_main"}, {"zone": "giant_bank", "step": "combat_close_booster"}, {"zone": "dragon_rock", "step": "combat_close_main"}],
  "links": [
   {
    "a": [52, 14],

@@ -229,6 +229,16 @@ static func m_type(c: Node) -> String:
 	return str((m as Dictionary).get("creature_type", "")) if m is Dictionary else ""
 
 
+## 몬스터 망토 물들이기: 인형은 색을 디자인(design.c)에서 읽는다. 바탕 아이템의 문장은 뗀다(2026-12-28 — 모두 남색에 방패 문장이던 것)
+static func _dye(look: Dictionary, color: String) -> void:
+	look["color"] = color
+	if look.has("design"):
+		var ds: Dictionary = (look["design"] as Dictionary).duplicate(true)
+		(ds.get_or_add("c", {}) as Dictionary).merge({"main": color, "c2": "#" + Color(color).lightened(0.18).to_html(false)}, true)
+		ds["deco"] = "clasp"
+		look["design"] = ds
+
+
 static func monster_look(c: Node) -> Dictionary:
 	var d: Dictionary = c.get_meta("art", {}).get("doll", {})
 	var ranged := str(c.get_meta("doll_set", "melee")) == "ranged" and str(d.get("ranged", "")) != ""
@@ -250,7 +260,7 @@ static func monster_look(c: Node) -> Dictionary:
 		"set": "ranged" if ranged else "melee",
 	}
 	if d.has("cloak_color") and not out["cloak_look"].is_empty():
-		out["cloak_look"]["color"] = str(d["cloak_color"])
+		_dye(out["cloak_look"], str(d["cloak_color"]))
 	if d.has("head") and helm == "":  # 모자·두건·관(장비가 아닌 차림)
 		out["head_look"] = (d["head"] as Dictionary).duplicate(true)
 	if not is_beast(d) and Color(str(out["hair"])).a > 0.01:

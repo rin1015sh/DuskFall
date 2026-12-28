@@ -260,6 +260,8 @@ const TEXT := {
 	"level_up_done": {"ko": "레벨 업! %s Lv %d", "en": "Level up! %s Lv %d"},
 	"level_up_combat": {"ko": "전투 중에는 레벨 업할 수 없다", "en": "Can't level up during combat"},
 	"journal_updated": {"ko": "일지 갱신 — %s", "en": "Journal updated — %s"},
+	"inspiration_got": {"ko": "영감", "en": "Inspiration"},
+	"goals": {"ko": "이루고 싶은 것", "en": "Personal Goals"},
 	"inspiration_n": {"ko": "영감 %d", "en": "Inspiration %d"},
 	"lv": {"ko": "레벨", "en": " Lv"},
 	"res_action": {"ko": "행동", "en": "Action"},

@@ -54,4 +54,5 @@ static func make(world: Dictionary, id: String, c: Node) -> Dictionary:
 				else:
 					world["stash"].erase(m)
 	Interact.give(world, id, 1, c)
+	Interact.Goals.notice(world, "craft", ["brew"])
 	return {"ok": true, "item": id}

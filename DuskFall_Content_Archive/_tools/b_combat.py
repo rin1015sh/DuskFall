@@ -272,7 +272,10 @@ SYS = '''flowchart LR
 def goal_in_code(g):
     if not hasattr(goal_in_code, 't'):
         goal_in_code.t = '\n'.join(open(f, encoding='utf-8').read() for f in glob.glob(ROOT + '/scripts/**/*.gd', recursive=True) + glob.glob(ROOT + '/scenes/**/*.gd', recursive=True) + glob.glob(ROOT + '/data/dialogues/*.json'))
-    return '"%s"' % g in goal_in_code.t
+    import json
+    if not hasattr(goal_in_code, 'by'):
+        goal_in_code.by = {k for b in json.load(open(ROOT + '/data/content/backgrounds.json', encoding='utf-8'))['backgrounds'] for k, v in b.get('goal_info', {}).items() if v['when']}
+    return g in goal_in_code.by or '"%s"' % g in goal_in_code.t
 
 
 def systems(c, F):

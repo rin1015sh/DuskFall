@@ -64,7 +64,8 @@
             "en": "Drop the chalk. (Draw your weapon.)"
           },
           "goto": "refuse"
-        }
+        },
+        {"requires": ["ancient_text|any_creature"], "text": {"ko": "(벽의 옛 글을 소리 내어 끝까지 읽는다) …여기까지, 틀린 데가 없어요.", "en": "(Read the old script on the wall aloud, to the end) …All the way through. There's no mistake in it."}, "goto": "yield"}
       ]
     },
     {

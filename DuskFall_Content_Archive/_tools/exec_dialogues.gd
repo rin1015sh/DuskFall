@@ -221,7 +221,7 @@ func _run(m: String, id: String, sid: String) -> Dictionary:
 						who.inventory[e["item"]] = int(e.get("count", 1)) + 1
 				var before := _snap()
 				if roll > 0:
-					root.get_node("Dice").force([roll])
+					root.get_node("Dice").force([roll, roll])
 				var r: Dictionary = d.choose(i)
 				root.get_node("Dice").clear_forced()
 				rec["ok"] = r.get("ok", false)

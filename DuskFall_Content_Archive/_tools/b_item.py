@@ -77,6 +77,9 @@ def sources(c):
             for q in db.kind['item'].values():
                 if q['category'] == 'magic' and q.get('price_gp', 0) > 0 and q.get('rarity') == r and not q.get('unique') and ('slots' not in sh['magic'] or q.get('slot') in sh['magic']['slots']):
                     pool[q['id']].add(i)
+        for row in sh.get('shelf', []):  # 종마다 바뀌는 선반(shop.gd open_shelves): 전리품 묶음에서 몇 개
+            for x in db.kind['loot_table'][row['bag']]['bag']:
+                pool[x].add(i)
     return S, pool
 
 

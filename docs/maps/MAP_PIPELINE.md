@@ -53,6 +53,7 @@
 | 걸어서 닿는지·2×2 길 | 데이터 검증 `godot --headless --path . -s res://tools/validate_data.gd` (경고) — scripts/rules/map_check.gd |
 | 맵별 개편 도구(2026-12-24 — 다시 돌려도 같다) | `python3 tools/maps/<파일>.py` — ember_pass(언덕길 낭떠러지·좁은 길)·ashbrook_pass·amber_pass·vartan_pass(자연 지형 길 — 깎기 틀 crag.py)·high_pass(고갯길)·small_quests(작은 퀘스트의 사람·집)·isles(호박 정원)·olune_flood·calledan_city·evening_cliff·observatory_dome·seventh_wall·vartan_palace·amber_waves·ember_ridge·vale_first_dusk. 공용 base.py, 좌표 옮기기 mapshift.py |
 | `tools/map_atlas.gd` | 맵 전체를 실제 게임 화면으로 한 장에 찍는다(지붕 덮음·걷음, 지하·위층 따로). 아카이브 웹판 지도의 재료 — 실행법은 머리글 |
+| `python3 tools/maps/wild_fights.py` | 들판의 싸움 12곳을 맵 JSON에 얹는다(구역·적·상자·살펴보기). 생성기를 다시 돌렸으면 이것과 small_quests.py도 다시. 몇 번 돌려도 같다 |
 | `python3 tools/maps/way_out.py` | 빠지면 못 나오는 자리에 오르기 지점·막음을 붙인다 — 자리는 tests/test_no_trap.gd가 찾아 준다 |
 | 컷신·무너짐 캡처 | `--cutscene=<id> --cut_step=<n>`, 무너진 뒤 모습 `--collapse=<id>` |
 | 길이 몇 개인지(외길 찾기 — 2026-12-24) | `godot --headless --path . -s res://tools/map_routes.gd -- --map=<id>` 시작 → 구역마다 서로 떨어진 길 수와 길이. 숨은 문·레버로 여는 길은 세지 않는다 |

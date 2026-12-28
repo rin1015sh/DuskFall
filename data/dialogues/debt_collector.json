@@ -80,7 +80,8 @@
             "en": "Put the ledger down. You're not taking anyone."
           },
           "goto": "fight"
-        }
+        },
+        {"requires": ["suggested"], "text": {"ko": "서명한 사람 앞으로 달아 두는 게 장부가 깔끔하지 않겠어요?", "en": "Wouldn't the ledger be tidier with this under the name that signed it?"}, "goto": "odric"}
       ]
     },
     {

@@ -45,16 +45,6 @@
       },
       "options": [
         {
-          "text": {
-            "ko": "(등 뒤에서 마을 사람들이 숨을 몰아쉰다. 리네의 손끝이 움직인다)",
-            "en": "(Behind you the villagers gasp for breath. Rine's fingertips move)"
-          },
-          "requires": [
-            "seventh_anchor_cut"
-          ],
-          "goto": "woken"
-        },
-        {
           "favor": {"torvan": 2},
           "text": {
             "ko": "새벽 조각이 있어요. 지금 깨울 수 있어요.",
