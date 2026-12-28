@@ -62,6 +62,7 @@
     {"id": "vm_tithe", "map": "vartan_march", "zone": "tithe_gate", "source": "original",
       "spoils": [{"item": "gauntlets_of_creeping_shade", "on": "tithe_guard_0"}]
     },
+    {"id": "vm_camp_night", "map": "vartan_march", "zone": "camp_night", "source": "original"},
     {"id": "vm_border_watch", "map": "vartan_march", "zone": "border_watch", "elite": {"hp": 1.2, "dmg": 1.4, "hit": 1}, "source": "original",
       "waves": [
         {"foes": [{"cell": [145, 48], "monster": "amber_wraith"}, {"cell": [148, 48], "monster": "amber_wraith"}], "min": "normal", "round": 2, "sign": {"en": "Outside the post, empty reins are dragging closer", "ko": "초소 밖에서 빈 고삐 끄는 소리가 다가옵니다"}, "text": {"en": "Wraiths walk in from outside the post", "ko": "초소 밖에서 망령들이 걸어 들어옵니다"}},

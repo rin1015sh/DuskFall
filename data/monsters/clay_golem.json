@@ -1,0 +1,144 @@
+{
+  "schema": "monster_v1",
+  "id": "clay_golem",
+  "name": {
+    "ko": "진흙 골렘",
+    "en": "Clay Golem"
+  },
+  "size": "large",
+  "creature_type": "construct",
+  "cr": 9,
+  "xp": 5000,
+  "level": 10,
+  "xp_category": "elite",
+  "proficiency_bonus": 4,
+  "ac": 14,
+  "hp": 123,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 20,
+    "dex": 9,
+    "con": 18,
+    "int": 3,
+    "wis": 8,
+    "cha": 1
+  },
+  "saves": {
+    "str": 5,
+    "dex": -1,
+    "con": 4,
+    "int": -4,
+    "wis": -1,
+    "cha": -5
+  },
+  "resistances": [
+    "bludgeoning",
+    "piercing",
+    "slashing"
+  ],
+  "immunities": [
+    "acid",
+    "poison",
+    "psychic"
+  ],
+  "condition_immunities": [
+    "charmed",
+    "frightened",
+    "paralyzed",
+    "petrified",
+    "poisoned"
+  ],
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "slam",
+      "name": {
+        "ko": "후려치기",
+        "en": "Slam"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 9,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d10+5",
+          "damage_type": "bludgeoning"
+        }
+      ],
+      "on_hit": [
+        {
+          "type": "damage",
+          "dice": "1d12",
+          "damage_type": "acid",
+          "reduce_hp_max": true
+        }
+      ]
+    }
+  ],
+  "traits": [
+    {
+      "id": "magic_resistance",
+      "name": {
+        "ko": "마법 저항",
+        "en": "Magic Resistance"
+      }
+    },
+    {
+      "id": "acid_absorption",
+      "name": {
+        "ko": "산 흡수",
+        "en": "Acid Absorption"
+      }
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "slam"
+    ]
+  },
+  "push_immune": true,
+  "weight_kg": 1200,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#9a6a44",
+      "hair": "#00000000",
+      "anatomy": {
+        "skull": "block",
+        "feet": "block",
+        "hands": "fist",
+        "weight": "rigid",
+        "body": [
+          "blocks"
+        ],
+        "stance": {
+          "splay": 10,
+          "arms": 12
+        }
+      },
+      "bare": true,
+      "body_mul": {
+        "shoulder": 1.35,
+        "waist": 1.35,
+        "depth": 1.35,
+        "arm_r": 1.5,
+        "leg_r": 1.45
+      },
+      "skin_kind": "stone",
+      "eye_color": "#ffe080",
+      "eye_doll": {
+        "white": false
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "brute"
+  },
+  "source": "SRD 5.2.1"
+}

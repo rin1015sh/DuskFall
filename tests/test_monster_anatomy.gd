@@ -10,7 +10,7 @@ const Portrait := preload("res://scenes/ui/pixel_portrait.gd")
 const FEET := ["bare", "claw", "hoof", "bone", "block", "none", "paw"]
 const HANDS := ["claw", "fist", "bone"]
 const BODY := ["muscle", "belly", "spines", "mane", "fur", "feathers", "bones", "plates", "blocks", "rocks", "wraith", "wounds", "scales", "loin",
-	"ruff", "shag", "bristle", "scutes", "crest"]
+	"ruff", "shag", "bristle", "scutes", "crest", "stripes"]
 const WEIGHT := ["light", "heavy", "rigid", "float"]
 
 
@@ -45,6 +45,9 @@ func test_every_anatomy_value_is_known_and_builds_a_head() -> void:
 		for p: String in an.get("body", []):
 			assert_true(p in BODY, "%s 몸 부위 %s" % [e["id"], p])
 		var r := _rig(_look(e))
+		if str(e["art"]["doll"].get("body", "")) == "ooze":
+			assert_true(r.j["body"].find_children("*", "MeshInstance3D", true, false).size() >= 5, "%s 무른 몸" % e["id"])
+			continue  # 머리가 따로 없다
 		var parts: int = r.j["head"].find_children("*", "MeshInstance3D", true, false).size()
 		assert_true(parts >= 5, "%s 머리 부품 %d개(두개골 이름이 틀리면 0)" % [e["id"], parts])
 		if str(e["art"]["doll"].get("body", "")) != "vortex":

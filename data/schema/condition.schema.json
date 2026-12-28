@@ -632,6 +632,10 @@
           "type": "boolean",
           "description": "질병(신성한 손길: 치료·하급 회복이 푼다)"
         },
+        "escapable": {
+          "$comment": "속박이 아니어도 행동으로 떼어 낼 수 있다(escape_dc)",
+          "type": "boolean"
+        },
         "held_by_source": {
       "$comment": "건 이가 죽거나 놓으면 풀린다(monster_traits.gd release)",
       "type": "boolean"

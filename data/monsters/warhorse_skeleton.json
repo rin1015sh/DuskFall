@@ -1,0 +1,112 @@
+{
+  "schema": "monster_v1",
+  "id": "warhorse_skeleton",
+  "name": {
+    "ko": "해골 군마",
+    "en": "Warhorse Skeleton"
+  },
+  "size": "large",
+  "creature_type": "undead",
+  "cr": 0.5,
+  "xp": 100,
+  "level": 2,
+  "xp_category": "pack",
+  "proficiency_bonus": 2,
+  "ac": 13,
+  "hp": 22,
+  "speed_tiles": 12,
+  "abilities": {
+    "str": 18,
+    "dex": 12,
+    "con": 15,
+    "int": 2,
+    "wis": 8,
+    "cha": 5
+  },
+  "saves": {
+    "str": 4,
+    "dex": 1,
+    "con": 2,
+    "int": -4,
+    "wis": -1,
+    "cha": -3
+  },
+  "vulnerabilities": [
+    "bludgeoning"
+  ],
+  "immunities": [
+    "poison"
+  ],
+  "condition_immunities": [
+    "poisoned"
+  ],
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "hooves",
+      "name": {
+        "ko": "발굽",
+        "en": "Hooves"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 6,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d6+4",
+          "damage_type": "bludgeoning"
+        }
+      ],
+      "on_hit": [
+        {
+          "type": "apply_condition",
+          "id": "prone",
+          "charged_tiles": 4,
+          "max_size": "large"
+        }
+      ]
+    }
+  ],
+  "weight_kg": 200,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "body": "quad",
+      "skin": "#d0c6aa",
+      "skin2": "#8a8068",
+      "hair": "#4a4438",
+      "shape": {
+        "len": 22,
+        "girth": 4,
+        "leg": 15,
+        "leg_r": 1.1,
+        "neck": 9,
+        "neck_r": 1.6,
+        "neck_tilt": 38,
+        "head_r": 3.4,
+        "snout": 5,
+        "tail": 12,
+        "tail_r": 0.6
+      },
+      "skin_kind": "fur",
+      "eye_color": "#70d0ff",
+      "anatomy": {
+        "skull": "husk",
+        "feet": "hoof",
+        "tail": "brush",
+        "body": [
+          "bristle"
+        ]
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "brute"
+  },
+  "source": "SRD 5.2.1"
+}

@@ -8,6 +8,8 @@
  "seed": 2612,
  "light": "bright",
  "zones": [
+  {"id": "db_hag", "points": [[70, 21], [83, 21], [83, 32], [70, 32]]},
+  {"id": "db_toads", "points": [[64, 7], [77, 7], [77, 18], [64, 18]]},
   {"id": "bell_pit", "points": [[128, 2], [164, 2], [164, 32], [128, 32]]},
   {"id": "dam_foot", "points": [[63, 34], [84, 34], [84, 68], [63, 68]]},
   {"id": "stilts", "points": [[12, 14], [62, 12], [63, 26], [12, 26]]},
@@ -17,6 +19,13 @@
   {"id": "lower_town", "points": [[11, 28.5], [57, 28.5], [57, 64], [26, 66], [12, 60]]}
  ],
  "spawns": [
+  {"id": "db_hag_2", "cell": [79, 27], "monster": "crocodile", "faction": "db_hag", "facing": [-1, 0]},
+  {"id": "db_hag_1", "cell": [76, 26], "monster": "crocodile", "faction": "db_hag", "facing": [-1, 0]},
+  {"id": "db_hag_0", "cell": [73, 27], "monster": "green_hag", "faction": "db_hag", "facing": [-1, 0]},
+  {"id": "db_toads_3", "cell": [71, 9], "monster": "giant_venomous_snake", "faction": "db_toads", "facing": [-1, 0]},
+  {"id": "db_toads_2", "cell": [67, 13], "monster": "giant_venomous_snake", "faction": "db_toads", "facing": [-1, 0]},
+  {"id": "db_toads_1", "cell": [73, 12], "monster": "giant_toad", "faction": "db_toads", "facing": [-1, 0]},
+  {"id": "db_toads_0", "cell": [70, 11], "monster": "giant_toad", "faction": "db_toads", "facing": [-1, 0]},
   {
    "id": "gren", "story_id": "gren",
    "cell": [36, 19],
@@ -183,6 +192,8 @@
   {"cell": [82, 62], "to": "ashbrook_vale", "spawn": "drowned_bells_entry", "name": {"ko": "잿개울 골짜기로", "en": "To Ashbrook Vale"}}
  ],
  "objects": [
+  {"id": "db_hag_chest", "cell": [77, 29], "material": "wood", "hp": 12, "ac": 15, "blocks_movement": true, "art": "chest.locked", "art_open": "chest.open", "lock": {"dc": 15, "key": "", "locked": true}, "loot": {"gold": 66, "spell_scroll_bestow_curse": 1, "remedial_potion": 1}},
+  {"id": "db_toads_crate", "cell": [74, 15], "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 24, "serpent_fang_toxin": 1, "fish": 2}},
   {
    "id": "supper_bell_d",
    "cell": [39, 17],
@@ -367,6 +378,8 @@
   }
  ],
  "examines": [
+  {"id": "db_hag_sign", "cell": [72, 29], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "말뚝에 묶인 인형들", "en": "Dolls Tied to Stakes"}, "success": {"text": {"ko": "짚 인형마다 진짜 머리카락이 꿰매져 있습니다. 새것 하나는 아직 머리카락이 없습니다. 크기를 보니 아이 것입니다.", "en": "Each straw doll has real hair sewn on. The newest doesn't have any yet. By its size, it's meant to be a child."}}, "fail": {"text": {"ko": "짚으로 만든 인형입니다. 아이들 장난 같습니다.", "en": "Straw dolls. Something children made, perhaps."}}},
+  {"id": "db_toads_sign", "cell": [66, 15], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "토해 낸 장화", "en": "A Boot, Thrown Up"}, "success": {"text": {"ko": "장화 한 짝이 침에 절어 있습니다. 안쪽에 돈을 숨기는 사람이 있다는데, 이 사람은 양말을 숨겼습니다.", "en": "One boot, soaked in spit. Some people hide money in their boots. This one hid a spare sock."}}, "fail": {"text": {"ko": "미끈거리는 장화입니다.", "en": "A slimy boot."}}},
   {
    "id": "supper_bowl_d",
    "cell": [39, 17],
@@ -602,6 +615,8 @@
   {"cell": [158, 14], "flags": ["impassable"]}
  ],
  "discoveries": [
+  {"zone": "db_hag", "size": "small", "name": {"ko": "약초 할멈의 물가", "en": "The Herb-Wife's Shallows"}},
+  {"zone": "db_toads", "size": "small", "name": {"ko": "울음 많은 갈대밭", "en": "The Croaking Reeds"}},
   {"zone": "bell_pit", "size": "medium", "name": {"ko": "종 구덩이", "en": "The Bell Pit"}},
   {"zone": "dam_foot", "size": "small", "name": {"ko": "종골 둑", "en": "The Bellhollow Dam"}},
   {"zone": "stilts", "size": "small", "name": {"ko": "말뚝마을", "en": "The Stilt Village"}},
@@ -612,6 +627,8 @@
   {"zone": "founder_rooms", "size": "small", "name": {"ko": "종장이의 방", "en": "The Bellfounder's Rooms"}}
  ],
  "zone_rewards": [
+  {"zone": "db_hag", "step": "combat_close_main"},
+  {"zone": "db_toads", "step": "combat_close_booster"},
   {"zone": "bell_pit", "step": "combat_close_main"},
   {"zone": "salvage", "step": "combat_close_booster"},
   {"zone": "lower_town", "step": "combat_close_major"},

@@ -11,6 +11,7 @@ uniform vec3 pal_lab[128];
 uniform float dither = 0.06;  // 밝기 흔들림 폭(Oklab L)
 uniform ivec2 origin_px = ivec2(0);
 // 줄여 그리면 가는 먹선이 평균에 묻혀 흐려 보이므로 대비·채도를 조금 올린다
+uniform float user_gamma = 1.0;  // 설정의 화면 밝기(game_settings.gd gamma)
 uniform float exposure = 1.0;  // 노출(2026-12-22 — 밝은 맵도 가운데 밝기가 60/255라 형태가 묻혔다). 밝은 쪽은 어깨로 눌러 불·창이 안 날아간다
 uniform vec3 tint_hi = vec3(1.0);  // 구역 빛 대본(map_mood.gd): 밝은 쪽·어두운 쪽 색
 uniform vec3 tint_lo = vec3(1.0);
@@ -177,6 +178,9 @@ void fragment() {
 			}
 		}
 		c = pick;
+	}
+	if (user_gamma != 1.0) {
+		c = pow(clamp(c, 0.0, 1.0), vec3(user_gamma));
 	}
 	COLOR = vec4(c, 1.0);
 }

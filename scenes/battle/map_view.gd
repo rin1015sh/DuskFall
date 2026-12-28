@@ -844,7 +844,7 @@ func update_occlusion(actors: Array) -> void:
 			if p.position.z > ap.z + 0.1 and p.position.z - ap.z < 3.0 and absf(p.position.x - ap.x) < 1.2:
 				hide = true
 				break
-		var s: Variant = p.get_meta("sprite", null)
+		var s: Variant = p.get_meta("sprite") if p.has_meta("sprite") else null
 		if s is SpriteBase3D:
 			var sp := s as SpriteBase3D
 			var target := 0.35 if hide else 1.0

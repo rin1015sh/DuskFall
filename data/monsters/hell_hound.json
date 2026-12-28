@@ -1,0 +1,150 @@
+{
+  "schema": "monster_v1",
+  "id": "hell_hound",
+  "name": {
+    "ko": "지옥견",
+    "en": "Hell Hound"
+  },
+  "size": "medium",
+  "creature_type": "fiend",
+  "cr": 3,
+  "xp": 700,
+  "level": 5,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 15,
+  "hp": 58,
+  "speed_tiles": 10,
+  "abilities": {
+    "str": 17,
+    "dex": 12,
+    "con": 14,
+    "int": 6,
+    "wis": 13,
+    "cha": 6
+  },
+  "saves": {
+    "str": 3,
+    "dex": 1,
+    "con": 2,
+    "int": -2,
+    "wis": 1,
+    "cha": -2
+  },
+  "skills": {
+    "perception": 5
+  },
+  "immunities": [
+    "fire"
+  ],
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "bite",
+      "name": {
+        "ko": "물기",
+        "en": "Bite"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d8+3",
+          "damage_type": "piercing"
+        },
+        {
+          "dice": "1d6",
+          "damage_type": "fire"
+        }
+      ]
+    },
+    {
+      "id": "fire_breath",
+      "name": {
+        "ko": "화염 숨결",
+        "en": "Fire Breath"
+      },
+      "type": "save",
+      "ability": "dex",
+      "dc": 12,
+      "area": {
+        "shape": "cone",
+        "length_tiles": 3
+      },
+      "range_tiles": 3,
+      "fail": [
+        {
+          "type": "damage",
+          "dice": "5d6",
+          "damage_type": "fire"
+        }
+      ],
+      "success": [
+        {
+          "type": "damage",
+          "dice": "5d6",
+          "damage_type": "fire",
+          "scale": 0.5
+        }
+      ],
+      "recharge": "5-6"
+    }
+  ],
+  "traits": [
+    {
+      "id": "pack_tactics",
+      "name": {
+        "ko": "무리 전술",
+        "en": "Pack Tactics"
+      }
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "bite"
+    ]
+  },
+  "weight_kg": 80,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "body": "quad",
+      "skin": "#3a1c18",
+      "skin2": "#a83a1c",
+      "hair": "#ff7a28",
+      "shape": {
+        "len": 20,
+        "girth": 5,
+        "leg": 12,
+        "head_r": 4,
+        "snout": 4.8,
+        "tail": 11
+      },
+      "skin_kind": "fur",
+      "eye_color": "#ffb030",
+      "anatomy": {
+        "skull": "canine",
+        "feet": "claw",
+        "tail": "whip",
+        "body": [
+          "bristle"
+        ]
+      },
+      "extras": [
+        "ears_pointed",
+        "fangs"
+      ]
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "assassin"
+  },
+  "source": "SRD 5.2.1"
+}

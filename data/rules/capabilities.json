@@ -1904,9 +1904,9 @@
       "id": "chain_deepened",
       "name": {
         "ko": "깊어진 사슬",
-        "en": "chain_deepened"
+        "en": "Deepened Chain"
       },
-      "note_ko": "표시만",
+      "note_ko": "사역마(몬스터 familiar)가 공격 행동에 두 번 친다(effects/summon.gd bind)",
       "source": "original"
     },
     {

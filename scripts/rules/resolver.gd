@@ -600,8 +600,8 @@ static func apply_damage(target: Node, parts: Array, opts: Dictionary = {}) -> D
 	var total := 0
 	for t: String in raw.keys():
 		var v := int(modify_amount(target, raw[t], t, 1.0, true))
-		if t == "fire" and target.has_cap("fire_absorption"):
-			heal(target, int(raw[t]), "fire_absorption")  # 화염 흡수(강철 골렘): 화염 피해만큼 회복
+		if target.has_cap(t + "_absorption"):
+			heal(target, int(raw[t]), t + "_absorption")  # 흡수(강철 골렘 화염·진흙 골렘 산·살 골렘 번개): 그 피해만큼 회복
 			v = 0
 		var src: Variant = opts.get("attacker")
 		if src is Node and (t in adept_types(src) or t in src.get_meta("ignore_resistance", []) or t in opts.get("ignore_resistance", [])) and target.resists(t) and not target.immune_to(t) and not target.vulnerable_to(t):
@@ -1088,9 +1088,12 @@ static func start_turn(creature: Node, ctx: Dictionary = {}) -> void:
 				_die(creature, "재생하지 못하고 0 HP로 턴 시작")
 				return
 		elif creature.hp < creature.hp_max:
-			heal(creature, int(regen.get("amount", 15)), "regeneration")
+			var back := heal(creature, int(regen.get("amount", 15)), "regeneration")
 			if creature.get_meta("regen_down", false):
 				creature.set_meta("regen_down", false)
+				if back <= 0:
+					_die(creature, "재생하지 못하고 0 HP로 턴 시작")
+					return
 	for a in creature.active_conditions():
 		var parts: Array = []
 		for e: Dictionary in a["def"].get("hooks", {}).get("on_turn_start", []):

@@ -191,6 +191,23 @@
       "source": "original"
     },
     {
+      "id": "break_free",
+      "name": {
+        "ko": "빠져나오기",
+        "en": "Break Free"
+      },
+      "desc": {
+        "ko": "붙들리거나 묶이거나 삼켜졌을 때 몸을 빼낸다. 근력(운동)과 민첩(곡예) 가운데 나은 쪽으로 판정한다.",
+        "en": "Wrench free when grappled, webbed or swallowed. Roll Athletics or Acrobatics, whichever is better."
+      },
+      "cost": "action",
+      "target": "self",
+      "tab": "common",
+      "icon": "res://assets/statuses/snare.webp",
+      "explore": false,
+      "source": "original"
+    },
+    {
       "id": "stand_up",
       "name": {
         "ko": "일어서기",

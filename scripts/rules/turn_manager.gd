@@ -172,6 +172,7 @@ func _sort_order() -> void:
 ## extra: 구역 밖이어도 참가하는 생물(발견된 캐릭터, 구역 밖에서 적대 행동을 한 공격자 — 3단계 전투 시작·참가).
 func start_combat(zone_id: String, surprised: Array = [], extra: Array = []) -> void:
 	zone = zone_id
+	(world.get_or_add("zones_hot", {}) as Dictionary)[zone_id] = true  # 싸움이 난 구역(정리 보상 — Exploration.check_zone_rewards)
 	in_combat = true
 	_tick_queue.clear()  # 나눠 돌던 탐험 틱은 버림(전투가 턴을 새로 시작)
 	_tick_live = false
@@ -282,7 +283,15 @@ func check_end() -> bool:
 		return false
 	var party_alive := false
 	var foes_alive := false
+	var charred: Array = []
 	for c: Node in order:
+		if not c.dead and c.team == "enemy" and c.get_meta("regen_down", false):
+			# 0 HP로 누워 있지만 다시 일어날 것(트롤): 불·산을 맞았으면 끝, 아니면 아직 싸움이다
+			if c.get_meta("regen_blocked", false):
+				charred.append(c)
+			else:
+				foes_alive = true
+			continue
 		if c.dead or c.is_down():
 			continue
 		if c.team == "party":
@@ -305,6 +314,10 @@ func check_end() -> bool:
 		end_combat("defeat")
 		return true
 	if not foes_alive:
+		for c: Node in charred:
+			Resolver._die(c, "재생하지 못하고 0 HP")
+		if not in_combat:
+			return true  # 죽음이 전투를 이미 끝냈다
 		end_combat("victory")
 		return true
 	return false

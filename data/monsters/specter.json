@@ -1,0 +1,121 @@
+{
+  "schema": "monster_v1",
+  "id": "specter",
+  "name": {
+    "ko": "망령",
+    "en": "Specter"
+  },
+  "size": "medium",
+  "creature_type": "undead",
+  "cr": 1,
+  "xp": 200,
+  "level": 3,
+  "xp_category": "pack",
+  "proficiency_bonus": 2,
+  "ac": 12,
+  "hp": 22,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 1,
+    "dex": 14,
+    "con": 11,
+    "int": 10,
+    "wis": 10,
+    "cha": 11
+  },
+  "saves": {
+    "str": -5,
+    "dex": 2,
+    "con": 0,
+    "int": 0,
+    "wis": 0,
+    "cha": 0
+  },
+  "resistances": [
+    "acid",
+    "bludgeoning",
+    "cold",
+    "fire",
+    "lightning",
+    "piercing",
+    "slashing",
+    "thunder"
+  ],
+  "immunities": [
+    "necrotic",
+    "poison"
+  ],
+  "condition_immunities": [
+    "charmed",
+    "paralyzed",
+    "petrified",
+    "poisoned",
+    "prone",
+    "restrained",
+    "unconscious"
+  ],
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "fly_tiles": 10,
+  "hover": true,
+  "actions": [
+    {
+      "id": "life_drain",
+      "name": {
+        "ko": "생명 흡수",
+        "en": "Life Drain"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 4,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d6",
+          "damage_type": "necrotic"
+        }
+      ],
+      "on_hit": []
+    }
+  ],
+  "traits": [
+    {
+      "id": "sunlight_sensitivity",
+      "name": {
+        "ko": "햇빛 민감",
+        "en": "Sunlight Sensitivity"
+      }
+    }
+  ],
+  "weight_kg": 1,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#7aa89a",
+      "hair": "#00000000",
+      "anatomy": {
+        "skull": "shade",
+        "feet": "none",
+        "hands": "claw",
+        "weight": "float",
+        "body": [
+          "wraith"
+        ]
+      },
+      "tunic": "#4a6a62",
+      "eye_color": "#d8ffe0",
+      "arms_forward": true,
+      "eye_doll": {
+        "white": false
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "skirmisher"
+  },
+  "notes_ko": "최대 HP 감소는 뺐다(낮은 레벨 무리 — 와이트·악령만 남긴다).",
+  "source": "SRD 5.2.1"
+}

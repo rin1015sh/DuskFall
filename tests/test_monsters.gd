@@ -120,6 +120,26 @@ func test_troll_regeneration_and_fire() -> void:
 	assert_true(t.dead, "화염을 받으면 다음 턴 재생하지 못하고 0 HP → 죽음")
 
 
+## 마지막 하나가 누워 있어도 다시 일어날 것이면 전투가 끝나지 않는다. 불을 맞은 채 누우면 바로 끝난다(2026-12-28)
+func test_fight_goes_on_while_a_troll_can_rise() -> void:
+	var w := _world()
+	var t := _m("troll")
+	var pc := _pc("fighter", 5)
+	w["grid"].place(t, Vector2i(1, 1))
+	w["grid"].place(pc, Vector2i(4, 1))
+	w["party"] = [pc]
+	w["turns"].start_combat("", [], [t, pc])
+	assert_true(t in w["turns"].order and pc in w["turns"].order)
+	Resolver.apply_damage(t, [{"amount": 200, "damage_type": "slashing"}])
+	assert_false(w["turns"].check_end(), "살이 다시 붙는 동안은 싸움이 이어진다")
+	assert_true(w["turns"].in_combat)
+	Resolver.start_turn(t)
+	assert_eq(t.hp, 15)
+	Resolver.apply_damage(t, [{"amount": 200, "damage_type": "fire"}])
+	assert_true(w["turns"].check_end() or not w["turns"].in_combat, "불로 지지면 끝난다")
+	assert_true(t.dead, "마지막에 누운 채 남지 않는다")
+
+
 func test_spider_web_recharge_and_escape() -> void:
 	var w := _world()
 	var sp := _m("giant_spider")

@@ -10,6 +10,7 @@ signal load_snap(snap: Dictionary)
 const S := preload("res://scenes/ui/ui_style.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const SaveGame := preload("res://scripts/rules/save_game.gd")
+const Panels := preload("res://scenes/ui/menu_panels.gd")
 const WebIO := preload("res://scenes/ui/web_io.gd")
 
 const SLOT_NAMES := {"quick": {"ko": "빠른 저장", "en": "Quicksave"}, "auto": {"ko": "자동 저장", "en": "Autosave"},
@@ -18,6 +19,9 @@ const SLOT_NAMES := {"quick": {"ko": "빠른 저장", "en": "Quicksave"}, "auto"
 var can_save := true
 var _rows: VBoxContainer
 var _msg: Label
+var _opt: Button
+var _panel: Control
+var _box: Control
 var _confirm_delete := ""
 var _confirm_save := ""
 
@@ -36,6 +40,7 @@ func _ready() -> void:
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(center)
+	_box = center
 	var panel := PanelContainer.new()
 	panel.add_theme_stylebox_override("panel", S.panel())
 	panel.custom_minimum_size = Vector2(640, 0)
@@ -69,6 +74,11 @@ func _ready() -> void:
 	imp.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS  # 웹: 누를 때 준비 → 손 뗄 때 브라우저 파일 창(web_io.gd)
 	imp.pressed.connect(_import)
 	foot.add_child(imp)
+	_opt = Button.new()  # 게임 도중에도 소리·밝기·글자 크기를 바꾼다(2026-12-28)
+	_opt.text = UiText.t("menu_options")
+	_opt.custom_minimum_size = Vector2(96, 40)
+	_opt.pressed.connect(func() -> void: _open_panel(Panels.options(self, true)))
+	foot.add_child(_opt)
 	_msg = Label.new()
 	_msg.add_theme_color_override("font_color", S.TEXT_DIM)
 	_msg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -84,17 +94,40 @@ func _ready() -> void:
 	visible = false
 
 
-func open(saving_allowed: bool) -> void:
+func open(saving_allowed: bool, in_game: bool = false) -> void:
 	can_save = saving_allowed
 	_confirm_delete = ""
 	_confirm_save = ""
 	_msg.text = ""
+	_opt.visible = in_game
 	_fill()
 	visible = true
 
 
 func close() -> void:
+	_close_panel()
 	visible = false
+
+
+## 설정 패널(menu_panels.gd가 이 이름들로 부른다 — main_menu.gd와 같음)
+func _open_panel(p: Control) -> void:
+	_close_panel()
+	_panel = p
+	add_child(p)
+	p.anchor_left = 0.25  # 화면 가운데에(메인 메뉴에서는 오른쪽). 저장 목록은 그동안 숨긴다
+	p.anchor_right = 0.75
+	_box.visible = false
+
+
+func _close_panel() -> void:
+	if _panel != null and is_instance_valid(_panel):
+		_panel.queue_free()
+	_panel = null
+	_box.visible = true
+
+
+func refresh_texts() -> void:
+	pass
 
 
 func message(text: String) -> void:

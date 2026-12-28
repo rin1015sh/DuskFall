@@ -1,0 +1,116 @@
+{
+  "schema": "monster_v1",
+  "id": "giant_boar",
+  "name": {
+    "ko": "큰멧돼지",
+    "en": "Giant Boar"
+  },
+  "size": "large",
+  "creature_type": "beast",
+  "cr": 2,
+  "xp": 450,
+  "level": 4,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 13,
+  "hp": 42,
+  "speed_tiles": 8,
+  "abilities": {
+    "str": 17,
+    "dex": 10,
+    "con": 16,
+    "int": 2,
+    "wis": 7,
+    "cha": 5
+  },
+  "saves": {
+    "str": 5,
+    "dex": 0,
+    "con": 3,
+    "int": -4,
+    "wis": -2,
+    "cha": -3
+  },
+  "actions": [
+    {
+      "id": "gore",
+      "name": {
+        "ko": "들이받기",
+        "en": "Gore"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d6+3",
+          "damage_type": "piercing"
+        }
+      ],
+      "on_hit": [
+        {
+          "type": "damage",
+          "dice": "2d6",
+          "damage_type": "piercing",
+          "charged_tiles": 4
+        },
+        {
+          "type": "apply_condition",
+          "id": "prone",
+          "charged_tiles": 4,
+          "max_size": "large"
+        }
+      ]
+    }
+  ],
+  "traits": [
+    {
+      "id": "bloodied_frenzy",
+      "name": {
+        "ko": "피투성이 광란",
+        "en": "Bloodied Fury"
+      }
+    }
+  ],
+  "weight_kg": 320,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "body": "quad",
+      "skin": "#4a3a30",
+      "skin2": "#7a6252",
+      "hair": "#241c18",
+      "shape": {
+        "len": 22,
+        "girth": 7.4,
+        "leg": 8.5,
+        "leg_r": 1.9,
+        "head_r": 4.6,
+        "snout": 4,
+        "neck": 3,
+        "neck_tilt": 70,
+        "tail": 6
+      },
+      "skin_kind": "fur",
+      "eye_color": "#d04a2a",
+      "anatomy": {
+        "skull": "boar",
+        "feet": "hoof",
+        "tail": "tuft",
+        "body": [
+          "bristle"
+        ]
+      },
+      "extras": [
+        "tusks"
+      ]
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "brute"
+  },
+  "source": "SRD 5.2.1"
+}

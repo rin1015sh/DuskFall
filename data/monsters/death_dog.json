@@ -1,0 +1,127 @@
+{
+  "schema": "monster_v1",
+  "id": "death_dog",
+  "name": {
+    "ko": "쌍두견",
+    "en": "Death Dog"
+  },
+  "size": "medium",
+  "creature_type": "monstrosity",
+  "cr": 1,
+  "xp": 200,
+  "level": 3,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 12,
+  "hp": 39,
+  "speed_tiles": 8,
+  "abilities": {
+    "str": 15,
+    "dex": 14,
+    "con": 14,
+    "int": 3,
+    "wis": 13,
+    "cha": 6
+  },
+  "saves": {
+    "str": 2,
+    "dex": 2,
+    "con": 2,
+    "int": -4,
+    "wis": 1,
+    "cha": -2
+  },
+  "skills": {
+    "perception": 5,
+    "stealth": 4
+  },
+  "condition_immunities": [
+    "blinded",
+    "charmed",
+    "frightened",
+    "stunned",
+    "unconscious"
+  ],
+  "senses": {
+    "darkvision_tiles": 24
+  },
+  "actions": [
+    {
+      "id": "bite",
+      "name": {
+        "ko": "물기",
+        "en": "Bite"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 4,
+      "reach_tiles": 1,
+      "damage": [],
+      "on_hit": [
+        {
+          "type": "apply_condition",
+          "id": "poisoned",
+          "turns": 10,
+          "save": {
+            "ability": "con",
+            "dc": 12
+          }
+        }
+      ]
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "bite"
+    ]
+  },
+  "weight_kg": 60,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "body": "quad",
+      "skin": "#4a2a24",
+      "skin2": "#7a4a3a",
+      "hair": "#1e1412",
+      "shape": {
+        "len": 20,
+        "girth": 4.8,
+        "leg": 11,
+        "neck": 7,
+        "head_r": 3.7,
+        "snout": 4.6,
+        "tail": 11
+      },
+      "skin_kind": "fur",
+      "eye_color": "#ff4030",
+      "anatomy": {
+        "skull": "canine",
+        "feet": "claw",
+        "tail": "whip",
+        "body": [
+          "bristle"
+        ],
+        "side_heads": [
+          {
+            "skull": "canine",
+            "skin": "#4a2a24",
+            "skin2": "#7a4a3a",
+            "eye_color": "#ff4030",
+            "side": 1,
+            "size": 0.96
+          }
+        ]
+      },
+      "extras": [
+        "ears_pointed",
+        "fangs"
+      ]
+    }
+  },
+  "ai": {
+    "style": "melee"
+  },
+  "source": "SRD 5.2.1"
+}

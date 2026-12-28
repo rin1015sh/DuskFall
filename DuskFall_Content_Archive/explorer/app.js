@@ -20,7 +20,7 @@ const T = {
   opt: { ko: '선택지', title: x => plain(x.o.text), sub: x => `${x.d.title} · ${x.n.id}`, maps: x => x.d.maps, kinds: optKinds, status: x => x.o.status, text: x => x.o.cond + ' ' + x.fx, view: null },
   item: { ko: '아이템', title: x => ko(x.name), sub: x => `${x.category_ko} · ${x.rarity_ko || ''}`, maps: x => uniq(x.sources.map(s => s.map)), kind: x => x.category_ko, text: x => x.id, view: vItem },
   flag: { ko: '월드 상태', title: x => x.id, sub: x => x.category, maps: x => uniq(x.producers.flatMap(p => p.maps || [])), kind: x => x.category, text: x => '', view: vFlag },
-  mon: { ko: '몬스터', title: x => ko(x.name), sub: x => `레벨 ${x.level} · HP ${x.hp} · AC ${x.ac}`, maps: x => uniq(arr(x.placed).map(p => p.map || String(p).split('/')[0])), kind: x => x.creature_type, text: x => x.id, view: vGeneric },
+  mon: { ko: '몬스터', title: x => ko(x.name), sub: x => `레벨 ${x.level} · HP ${x.hp} · AC ${x.ac}`, maps: x => uniq(arr(x.placed).map(p => p.map || String(p).split('/')[0])), kind: x => TYPE[x.creature_type] || x.creature_type, text: x => x.id, view: (x, el) => vMon(x, el) },
   spell: { ko: '주문', title: x => ko(x.name), sub: x => x.level ? `${x.level}레벨` : '소마법', maps: () => [], kind: x => x.level ? `${x.level}레벨` : '소마법', text: x => x.id + ' ' + arr(x.classes).join(' '), view: vGeneric },
   cls: { ko: '클래스', title: x => ko(x.name), sub: x => x.id, maps: () => [], status: () => '', text: x => arr(x.features).map(f => ko(f.name)).join(' '), view: vGeneric },
   issue: { ko: '문제', title: x => `${x.id} ${x.title}`, sub: x => x.class_ko, maps: () => [], kind: x => x.class_ko, status: () => '', text: x => x.what + ' ' + x.where.join(' '), view: vIssue },
@@ -240,8 +240,7 @@ function vGeneric(x, el) {
   let h = head(t, x);
   if (t === 'cls') h += dl([['생명 주사위', 'd' + x.hit_die], ['원본', src(x.src || `data/classes/${x.id}.json`)], ['문서', WEB ? '' : `<a href="../08_Combat_and_Character_Database/classes/${x.id}.md">08_Combat_and_Character_Database/classes/${x.id}.md</a>`]]) + `<h2>기능</h2>${table(['레벨', '이름', '설명', '상태'], [...arr(x.features).map(f => [f.level, f, '']), ...arr(x.subclasses).flatMap(s => arr(s.features).map(f => [f.level, f, ko(s.name)]))].sort((a, b) => a[0] - b[0]).map(([l, f, s]) => [l, esc(ko(f.name)) + (s ? ` <span class="muted">${esc(s)}</span>` : ''), esc(ko(f.desc) || f.notes_ko || ''), badge(f.status || '')]))}`;
   else h += dl(Object.entries(x).filter(([k]) => !skip.has(k)).map(([k, v]) => [esc(k), show(v)]));
-  if (t === 'mon') h += `<h2>행동</h2>${table(['이름', '내용'], arr(x.data?.actions).map(a => [esc(ko(a.name) || a.id), `<code>${esc(JSON.stringify(a))}</code>`]))}`;
-  el.innerHTML = h + (t === 'mon' ? usedBy('monster', x.id) : '');
+  el.innerHTML = h;
 }
 
 // ---------- 화면 ----------
@@ -259,14 +258,14 @@ function list() {
   const cnt = g => { const c = new Map(); DB[t].forEach(x => g(x).forEach(v => v && c.set(v, (c.get(v) || 0) + 1))); return [...c].sort((a, b) => b[1] - a[1]); };
   const sel = (id, label, opts, v) => opts.length ? `<label><span class="vh">${label}</span><select id="${id}"><option value="">${label} 전체</option>${opts.map(([o, n]) => `<option value="${esc(o)}" ${o === v ? 'selected' : ''}>${esc(id === 'fm' ? MAPN[o] || o : o)} (${n})</option>`).join('')}</select></label>` : '';
   $('#list').innerHTML = `<div class="filters"><label><span class="vh">이 종류 안에서 찾기</span><input id="fq" type="search" placeholder="${T[t].ko} 안에서 찾기" value="${esc(f.q)}"></label>${sel('fs', '상태', cnt(x => [stat(t, x)]), f.s)}${sel('fk', '갈래', cnt(x => kindsOf(t, x)), f.k)}${sel('fm', '맵', cnt(x => arr(T[t].maps(x)).filter(m => MAPN[m])), f.m)}<span class="muted" id="cnt"></span></div><div class="items" id="items"></div>`;
-  const on = (id, k) => { const e = $('#' + id); if (e) e.addEventListener('input', () => { f[k] = e.value; shown = 200; rows(); }); };
+  const on = (id, k) => { const e = $('#' + id); if (e) e.addEventListener('input', () => { f[k] = e.value; shown = 200; rows(); if (t === 'mon' && !cur.id) $('#main').innerHTML = monGallery(filtered('mon')); }); };
   on('fq', 'q'); on('fs', 's'); on('fk', 'k'); on('fm', 'm'); rows();
 }
 const itemHref = (t, x) => t === 'opt' ? `${href('dlg', x.d.id)}/${encodeURIComponent(x.n.id)}` : href(t, x.id);
 function rows() {
   const t = cur.t, L = filtered(t);
   $('#cnt').textContent = `${L.length.toLocaleString()}개`;
-  $('#items').innerHTML = L.slice(0, shown).map(x => `<a href="${itemHref(t, x)}" class="${x.id === cur.id ? 'on' : ''}">${esc(cut(T[t].title(x), 90))}<small>${esc(T[t].sub(x))} ${stat(t, x) && stat(t, x) !== '구현 완료' ? badge(stat(t, x)) : ''}</small></a>`).join('') + (L.length > shown ? '<button id="more">더 보기</button>' : '') || '<p class="muted" style="padding:12px">맞는 것이 없습니다. 거르기를 풀어 보세요.</p>';
+  $('#items').innerHTML = L.slice(0, shown).map(x => `<a href="${itemHref(t, x)}" class="${x.id === cur.id ? 'on' : ''}${t === 'mon' ? ' pic' : ''}">${t === 'mon' ? monThumb(x.id) : ''}${esc(cut(T[t].title(x), 90))}<small>${esc(T[t].sub(x))} ${stat(t, x) && stat(t, x) !== '구현 완료' ? badge(stat(t, x)) : ''}</small></a>`).join('') + (L.length > shown ? '<button id="more">더 보기</button>' : '') || '<p class="muted" style="padding:12px">맞는 것이 없습니다. 거르기를 풀어 보세요.</p>';
   const m = $('#more'); if (m) m.onclick = () => { shown += 400; rows(); };
 }
 const galleryHead = () => `<h1>맵 전체 보기</h1><p>게임 화면을 그대로 이어 찍은 지도입니다. 하나를 누르면 확대하고 끌어 보며 인물, 출구, 상자 자리를 볼 수 있습니다.</p>`;
@@ -299,7 +298,7 @@ function route() {
   if (same && $('#items')) rows(); else list();
   const x = id && BY[t].get(id), el = $('#main');
   if (x && T[t].view) { T[t].view(x, el, sub); document.title = `${T[t].title(x)} · DuskFall 콘텐츠 탐색기`; if (moved) el.scrollTop = 0; const a = $('#items a.on'); if (a && moved) a.scrollIntoView({ block: 'nearest' }); }
-  else el.innerHTML = id ? `<h1>찾을 수 없습니다</h1><p><code>${esc(id)}</code>은(는) ${T[t].ko} 목록에 없습니다.</p>` : t === 'issue' ? `<h1>자동 검사</h1>${table(['검사', '본 수', '걸린 수', '걸린 것', '방법'], DB.auto.map(a => [esc(a.check), a.checked, a.found.length, a.found.slice(0, 12).map(rich).join('<br>') || '없음', esc(a.method)]))}` : `<h1>${T[t].ko} ${DB[t].length.toLocaleString()}개</h1><p>왼쪽 목록에서 하나를 고르세요.</p>`;
+  else el.innerHTML = id ? `<h1>찾을 수 없습니다</h1><p><code>${esc(id)}</code>은(는) ${T[t].ko} 목록에 없습니다.</p>` : t === 'mon' ? monGallery(filtered('mon')) : t === 'issue' ? `<h1>자동 검사</h1>${table(['검사', '본 수', '걸린 수', '걸린 것', '방법'], DB.auto.map(a => [esc(a.check), a.checked, a.found.length, a.found.slice(0, 12).map(rich).join('<br>') || '없음', esc(a.method)]))}` : `<h1>${T[t].ko} ${DB[t].length.toLocaleString()}개</h1><p>왼쪽 목록에서 하나를 고르세요.</p>`;
 }
 (async () => {
   const early = () => { // 웹판: 자료를 받는 동안에도 맵 그림은 바로 본다

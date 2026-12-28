@@ -11,7 +11,7 @@ ARC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SIN, COS, DOT, TILE, OVER = 0.7806247498, 0.625, 32, 2048, 1600
 Image.MAX_IMAGE_PIXELS = None
 
-HEAD = '''<meta name="claude:search" content="DuskFall 게임의 콘텐츠 탐색기. 맵 전체를 실제 게임 그림으로 확대해 보고, 인물·대화·퀘스트·아이템·주문·몬스터를 검색해 서로 오갈 수 있다. 게임 위키, 도감, 월드맵 뷰어.">
+HEAD = '''<meta name="claude:search" content="DuskFall 게임의 콘텐츠 탐색기. 맵 전체와 몬스터 외형을 실제 게임 그림으로 보고, 인물·대화·퀘스트·아이템·주문·몬스터를 검색해 서로 오갈 수 있다. 게임 위키, 도감, 월드맵 뷰어.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600&display=swap">'''
 
 
@@ -125,8 +125,9 @@ def atlas(shots, out):
 def main(shots, out):
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out + '/data')
-    for f in ('app.js', 'atlas.js', 'graph.js', 'style.css', 'index.html'):
+    for f in ('app.js', 'atlas.js', 'monsters.js', 'graph.js', 'style.css', 'index.html'):
         shutil.copy(ARC + '/explorer/' + f, out)
+    shutil.copytree(ARC + '/explorer/monsters', out + '/monsters', ignore=shutil.ignore_patterns('index.json'))
     h = open(out + '/index.html', encoding='utf-8').read()
     open(out + '/index.html', 'w', encoding='utf-8').write(h.replace('</title>', '</title>\n' + HEAD, 1))
     man = open(ARC + '/explorer/data/manifest.js', encoding='utf-8').read()

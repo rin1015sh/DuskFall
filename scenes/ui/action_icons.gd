@@ -19,7 +19,7 @@ static var FAM: Dictionary = FAM_BASE.merged(S.DAMAGE_COL).merged(S.SCHOOL_COL)
 const ACTIONS := {
 	"attack": ["sword", "common"], "ranged_attack": ["bow", "common"], "offhand_attack": ["dagger", "common"], "jump": ["jump", "common"],
 	"shove": ["shove", "common"], "throw": ["throw", "common"], "dash": ["chevrons", "common"], "disengage": ["shield", "common"],
-	"hide": ["eye_slash", "stealth"], "help": ["plus", "common"], "dip": ["drop", "common"], "stand_up": ["up_arrow", "common"],
+	"hide": ["eye_slash", "stealth"], "help": ["plus", "common"], "dip": ["drop", "common"], "stand_up": ["up_arrow", "common"], "break_free": ["up_arrow", "common"],
 	"switch_weapons": ["swap", "common"],
 	"cunning_dash": ["chevrons", "cunning"], "cunning_disengage": ["shield", "cunning"], "cunning_hide": ["eye_slash", "cunning"],
 	"sneak_melee": ["dagger_eye", "cunning"], "sneak_ranged": ["bow_eye", "cunning"],

@@ -361,7 +361,6 @@
             "gate_day",
             "lost_day",
             "camp_revive",
-            "leave_camp",
             "leave_party",
             "result_flags",
             "travel",

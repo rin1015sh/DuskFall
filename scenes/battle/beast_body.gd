@@ -8,6 +8,7 @@ extends RefCounted
 ## 치수는 보통 크기 도트(beast_rig.DEFAULTS·shape). 앞 = +z, 오른쪽 = -x.
 
 const MH := preload("res://scenes/battle/monster_head.gd")
+const More := preload("res://scenes/battle/beast_more.gd")  # 전갈·게·딱정벌레·박쥐·말벌·뱀·지네·무른 몸·두꺼비·수리
 enum K { SKIN, CLOTH, LEATHER, METAL, HAIR, WOOD, BLADE }
 const BONE := Color("#e4d8bc")
 
@@ -152,6 +153,12 @@ static func quad(r: Node3D) -> void:
 		for i in 9:
 			var f := float(i) / 8.0
 			_sp(r, body, hm if i % 2 == 0 else horn, Vector3(0, g * 0.85, lerpf(L * 0.42, -L * 0.48, f)), Vector3(0, 1, -0.45), g * 0.22, g * (0.55 + 0.7 * sin(f * PI)))
+	if _in(r, "stripes"):  # 등허리를 감는 줄무늬
+		for i in 6:
+			_b(r, body, hm, Vector3(0, g * 0.24, lerpf(L * 0.36, -L * 0.42, i / 5.0)), Vector3(g * (0.95 - i * 0.02), g * 0.9, L * 0.022))
+	if _in(r, "plates"):  # 겹쳐 덮은 등딱지(땅상어)
+		for i in 5:
+			_b(r, body, hm, Vector3(0, g * (0.42 + 0.12 * sin(i / 4.0 * PI)), lerpf(L * 0.4, -L * 0.4, i / 4.0)), Vector3(g * (0.98 - i * 0.04), g * 0.72, L * 0.13), Vector3(-16, 0, 0))
 	_tail(r, body, Vector3(0, g * 0.32, -L * 0.46), m, hm, horn)
 	if "wings" in r.look.get("extras", []):
 		var wc := Color(str(r.look.get("wing_color", skin.darkened(0.12).to_html())))
@@ -232,6 +239,8 @@ static func _side_heads(r: Node3D, neck: Node3D, nl: float, nr: float, tilt: flo
 		r.look = look
 		_head(r, hd, c2, sk)
 	r.look = keep
+	if "antlers" in r.look.get("extras", []):
+		More.antlers(r, r.j["head"], r._d("head_r", 4) * 1.12)
 
 
 ## 종류별 머리. head 관절 = 머리 가운데. MH 도우미는 바닥 기준(가운데가 hr)이라 받침 노드를 hr만큼 내린다.
@@ -258,6 +267,8 @@ static func _head(r: Node3D, joint: Node3D, cs: Array, sk: int) -> void:
 	if not r.look.has("eye_color"):  # 눈 색을 안 정한 짐승(곰·들소·멧돼지…): 어두운 갈색 눈
 		co["E"] = Color("#8a5a2a")
 	match str(_an(r).get("skull", "canine")):
+		"frog", "beak", "husk", "mammoth", "rhino":
+			More.head(r, h, hr, sn, m, dk, lt, hm, horn, skin)
 		"canine":
 			MH._e(r, h, hr, m, 0, 0.1, -0.1, 0.95, 0.86, 0.95)
 			MH._e(r, h, hr, m, 0, -0.1, 0.62 + sn * 0.3, 0.44, 0.38, 0.4 + sn * 0.5)
@@ -286,7 +297,7 @@ static func _head(r: Node3D, joint: Node3D, cs: Array, sk: int) -> void:
 					for i in 11:
 						var a := TAU * i / 11.0 + row * 0.28
 						MH._s(r, h, hr, hm if (i + row) % 2 == 0 else r._mat((cs[2] as Color).lightened(0.12), 0, K.HAIR), Vector3(sin(a) * 0.72, cos(a) * 0.66, 0.12 - row * 0.4), Vector3(sin(a), cos(a), -0.35 - row * 0.4), 0.4, 1.05 + row * 0.25)
-				for sx: float in [-1.0, 1.0]:
+				for sx: float in ([-1.0, 1.0] if _an(r).has("side_heads") else []):  # 염소·용이 섞인 키메라의 뿔
 					MH._horn(r, h, hr, horn, Vector3(sx * 0.42, 0.75, -0.1), Vector3(sx * 0.5, 0.9, -0.5), Vector3(0, -0.2, -0.3), 0.2, 0.45, 4)
 			MH._eyes(r, fh, hr, eye, 0.46, 0.14, 0.70, co)
 			MH._mouth(r, fh, hr, ["LL"], -0.26, 1.24 + sn * 0.4, co)
@@ -367,6 +378,9 @@ static func _head(r: Node3D, joint: Node3D, cs: Array, sk: int) -> void:
 
 
 static func spider(r: Node3D) -> void:
+	if More.skull(r) in More.ARTHROPODS:
+		More.arthropod(r)
+		return
 	var cs: Array = r._cols()
 	var m: Material = r._mat(cs[0], 0, K.HAIR)
 	var lt: Material = r._mat((cs[0] as Color).lightened(0.12), 0, K.HAIR)
@@ -417,6 +431,9 @@ static func spider(r: Node3D) -> void:
 
 
 static func bird(r: Node3D) -> void:
+	if More.skull(r) in More.FLYERS:
+		More.flyer(r)
+		return
 	var cs: Array = r._cols()
 	var m: Material = r._mat(cs[0], 0, K.HAIR)
 	var belly: Material = r._mat(cs[1], 0, K.HAIR)
@@ -536,6 +553,9 @@ static func vortex(r: Node3D) -> void:
 
 
 static func worm(r: Node3D) -> void:
+	if More.skull(r) in More.CRAWLERS:
+		More.crawler(r)
+		return
 	var cs: Array = r._cols()
 	var sk: int = r._skin_kind()
 	var m: Material = r._mat(cs[0], 0, sk)

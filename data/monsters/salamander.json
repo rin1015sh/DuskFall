@@ -1,0 +1,169 @@
+{
+  "schema": "monster_v1",
+  "id": "salamander",
+  "name": {
+    "ko": "샐러맨더",
+    "en": "Salamander"
+  },
+  "size": "large",
+  "creature_type": "elemental",
+  "cr": 5,
+  "xp": 1800,
+  "level": 7,
+  "xp_category": "elite",
+  "proficiency_bonus": 3,
+  "ac": 15,
+  "hp": 90,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 18,
+    "dex": 14,
+    "con": 15,
+    "int": 11,
+    "wis": 10,
+    "cha": 12
+  },
+  "saves": {
+    "str": 4,
+    "dex": 2,
+    "con": 2,
+    "int": 0,
+    "wis": 0,
+    "cha": 1
+  },
+  "vulnerabilities": [
+    "cold"
+  ],
+  "immunities": [
+    "fire"
+  ],
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "flame_spear",
+      "name": {
+        "ko": "불꽃 창",
+        "en": "Flame Spear"
+      },
+      "type": "attack",
+      "kind": "both",
+      "bonus": 7,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d8+4",
+          "damage_type": "piercing"
+        },
+        {
+          "dice": "2d6",
+          "damage_type": "fire"
+        }
+      ],
+      "range_tiles": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "constrict",
+      "name": {
+        "ko": "조이기",
+        "en": "Constrict"
+      },
+      "type": "save",
+      "ability": "str",
+      "dc": 15,
+      "range_tiles": 2,
+      "targets": 1,
+      "fail": [
+        {
+          "type": "damage",
+          "dice": "2d6+4",
+          "damage_type": "bludgeoning"
+        },
+        {
+          "type": "damage",
+          "dice": "2d6",
+          "damage_type": "fire"
+        },
+        {
+          "type": "apply_condition",
+          "id": "restrained",
+          "escape_dc": 14,
+          "grapple": true,
+          "max_size": "large"
+        }
+      ],
+      "replaces_attack": true,
+      "recharge": "5-6"
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "flame_spear",
+      "constrict"
+    ]
+  },
+  "auras": [
+    {
+      "name": {
+        "ko": "불꽃 오라",
+        "en": "Fire Aura"
+      },
+      "when": "turn_end",
+      "radius_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d6",
+          "damage_type": "fire"
+        }
+      ]
+    }
+  ],
+  "weight_kg": 180,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#b03a20",
+      "hair": "#ff9030",
+      "anatomy": {
+        "skull": "drake",
+        "feet": "none",
+        "hands": "claw",
+        "weight": "light",
+        "body": [
+          "wraith",
+          "scales",
+          "spines"
+        ],
+        "stance": {
+          "arms": 14,
+          "neck": 10
+        }
+      },
+      "tunic": "#7a2418",
+      "extras": [
+        "snout"
+      ],
+      "body_mul": {
+        "shoulder": 1.2,
+        "arm_r": 1.2
+      },
+      "horn_color": "#ffb040",
+      "weapon": "spear",
+      "eye_color": "#ffe060",
+      "eye_doll": {
+        "white": false
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "brute"
+  },
+  "source": "SRD 5.2.1"
+}

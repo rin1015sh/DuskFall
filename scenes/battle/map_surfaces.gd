@@ -121,7 +121,7 @@ func _refresh_surfaces(ch: Dictionary, lit: Dictionary, full: bool) -> void:
 		if cid != "" and posmod(c.x + c.y, 2) == 0:
 			var m: Node3D = Kit3D.make(mv.kit, "mist", CLOUD_ART.get(cid, "grey"))
 			m.position = V.pos(c, h) + Vector3(0, 0, 0.4)
-			var ms: Variant = m.get_meta("sprite", null)
+			var ms: Variant = m.get_meta("sprite") if m.has_meta("sprite") else null
 			if ms is SpriteBase3D:
 				(ms as SpriteBase3D).alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
 				(ms as SpriteBase3D).modulate = Color(tint.r, tint.g, tint.b, 0.85)

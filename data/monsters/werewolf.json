@@ -1,0 +1,136 @@
+{
+  "schema": "monster_v1",
+  "id": "werewolf",
+  "name": {
+    "ko": "늑대인간",
+    "en": "Werewolf"
+  },
+  "size": "medium",
+  "creature_type": "monstrosity",
+  "cr": 3,
+  "xp": 700,
+  "level": 5,
+  "xp_category": "elite",
+  "proficiency_bonus": 2,
+  "ac": 15,
+  "hp": 71,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 16,
+    "dex": 14,
+    "con": 14,
+    "int": 10,
+    "wis": 11,
+    "cha": 10
+  },
+  "saves": {
+    "str": 3,
+    "dex": 2,
+    "con": 2,
+    "int": 0,
+    "wis": 0,
+    "cha": 0
+  },
+  "skills": {
+    "perception": 4,
+    "stealth": 4
+  },
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "bite",
+      "name": {
+        "ko": "물기",
+        "en": "Bite"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": []
+    },
+    {
+      "id": "scratch",
+      "name": {
+        "ko": "할퀴기",
+        "en": "Scratch"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d6+3",
+          "damage_type": "slashing"
+        }
+      ]
+    }
+  ],
+  "traits": [
+    {
+      "id": "pack_tactics",
+      "name": {
+        "ko": "무리 전술",
+        "en": "Pack Tactics"
+      }
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "bite",
+      "scratch"
+    ]
+  },
+  "weight_kg": 110,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#4a4650",
+      "hair": "#2a2830",
+      "anatomy": {
+        "skull": "hyena",
+        "feet": "claw",
+        "hands": "claw",
+        "weight": "light",
+        "body": [
+          "mane",
+          "fur",
+          "muscle"
+        ],
+        "stance": {
+          "crouch": 22,
+          "splay": 8,
+          "arms": 14,
+          "neck": 18
+        }
+      },
+      "tunic": "#5a4638",
+      "extras": [
+        "snout",
+        "ears_pointed"
+      ],
+      "body_mul": {
+        "arm": 1.2,
+        "shoulder": 1.2
+      },
+      "snout_len": 1.9,
+      "skin_kind": "fur",
+      "hunch": 16,
+      "eye_color": "#ffd030",
+      "eye_doll": {
+        "white": false
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "assassin"
+  },
+  "notes_ko": "늘 반늑대 모습. 옮는 저주는 뺐다.",
+  "source": "SRD 5.2.1"
+}

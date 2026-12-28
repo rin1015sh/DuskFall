@@ -1,0 +1,125 @@
+{
+  "schema": "monster_v1",
+  "id": "manticore",
+  "name": {
+    "ko": "만티코어",
+    "en": "Manticore"
+  },
+  "size": "large",
+  "creature_type": "monstrosity",
+  "cr": 3,
+  "xp": 700,
+  "level": 5,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 14,
+  "hp": 68,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 17,
+    "dex": 16,
+    "con": 17,
+    "int": 7,
+    "wis": 12,
+    "cha": 8
+  },
+  "saves": {
+    "str": 3,
+    "dex": 3,
+    "con": 3,
+    "int": -2,
+    "wis": 1,
+    "cha": -1
+  },
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "fly_tiles": 10,
+  "actions": [
+    {
+      "id": "rend",
+      "name": {
+        "ko": "할퀴어 찢기",
+        "en": "Rend"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d8+3",
+          "damage_type": "slashing"
+        }
+      ]
+    },
+    {
+      "id": "tail_spike",
+      "name": {
+        "ko": "꼬리 가시",
+        "en": "Tail Spike"
+      },
+      "type": "attack",
+      "kind": "ranged",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d8+3",
+          "damage_type": "piercing"
+        }
+      ],
+      "range_tiles": [
+        12,
+        12
+      ]
+    }
+  ],
+  "multiattack": {
+    "count": 3,
+    "actions": [
+      "rend",
+      "tail_spike"
+    ]
+  },
+  "weight_kg": 450,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "body": "quad",
+      "skin": "#a06a44",
+      "skin2": "#c8a078",
+      "hair": "#4a241c",
+      "shape": {
+        "len": 23,
+        "girth": 5.8,
+        "leg": 11,
+        "head_r": 4.4,
+        "snout": 2.4,
+        "tail": 18,
+        "wing": 22
+      },
+      "skin_kind": "fur",
+      "eye_color": "#ff9030",
+      "anatomy": {
+        "skull": "lion",
+        "feet": "claw",
+        "tail": "spike",
+        "body": [
+          "ruff"
+        ]
+      },
+      "extras": [
+        "wings",
+        "fangs"
+      ],
+      "wing_color": "#5a2a24",
+      "horn_color": "#e0d0b0"
+    }
+  },
+  "ai": {
+    "style": "skirmisher"
+  },
+  "source": "SRD 5.2.1"
+}

@@ -68,6 +68,7 @@
       "horn_color": "#4a3e30"
     }
   },
+  "familiar": true,
   "source": "SRD 5.2.1",
   "senses": {
     "darkvision_tiles": 24

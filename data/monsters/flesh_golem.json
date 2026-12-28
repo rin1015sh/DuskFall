@@ -1,0 +1,153 @@
+{
+  "schema": "monster_v1",
+  "id": "flesh_golem",
+  "name": {
+    "ko": "살 골렘",
+    "en": "Flesh Golem"
+  },
+  "size": "medium",
+  "creature_type": "construct",
+  "cr": 5,
+  "xp": 1800,
+  "level": 7,
+  "xp_category": "elite",
+  "proficiency_bonus": 3,
+  "ac": 9,
+  "hp": 127,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 19,
+    "dex": 9,
+    "con": 18,
+    "int": 6,
+    "wis": 10,
+    "cha": 5
+  },
+  "saves": {
+    "str": 4,
+    "dex": -1,
+    "con": 4,
+    "int": -2,
+    "wis": 0,
+    "cha": -3
+  },
+  "immunities": [
+    "lightning",
+    "poison"
+  ],
+  "condition_immunities": [
+    "charmed",
+    "frightened",
+    "paralyzed",
+    "petrified",
+    "poisoned"
+  ],
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "slam",
+      "name": {
+        "ko": "후려치기",
+        "en": "Slam"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 7,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d8+4",
+          "damage_type": "bludgeoning"
+        },
+        {
+          "dice": "1d8",
+          "damage_type": "lightning"
+        }
+      ]
+    }
+  ],
+  "traits": [
+    {
+      "id": "magic_resistance",
+      "name": {
+        "ko": "마법 저항",
+        "en": "Magic Resistance"
+      }
+    },
+    {
+      "id": "lightning_absorption",
+      "name": {
+        "ko": "번개 흡수",
+        "en": "Lightning Absorption"
+      }
+    },
+    {
+      "id": "bloodied_frenzy",
+      "name": {
+        "ko": "피투성이 광란",
+        "en": "Bloodied Fury"
+      }
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "slam"
+    ]
+  },
+  "when_hurt": [
+    {
+      "types": [
+        "fire"
+      ],
+      "condition": {
+        "id": "weak_grip",
+        "turns": 1
+      }
+    }
+  ],
+  "weight_kg": 200,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#8a9a80",
+      "hair": "#1e1a18",
+      "anatomy": {
+        "skull": "corpse",
+        "feet": "bare",
+        "hands": "fist",
+        "weight": "heavy",
+        "body": [
+          "muscle",
+          "wounds"
+        ],
+        "stance": {
+          "splay": 10,
+          "arms": 14,
+          "neck": 8
+        }
+      },
+      "tunic": "#3a2e28",
+      "body_mul": {
+        "shoulder": 1.35,
+        "chest": 1.2,
+        "arm_r": 1.4,
+        "leg_r": 1.3
+      },
+      "eye_color": "#e0ff80",
+      "scale": 1.15,
+      "eye_doll": {
+        "white": false
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "brute"
+  },
+  "notes_ko": "광란(원문은 아무나 때린다)은 피투성이 광란(공격 유리)으로 옮겼다.",
+  "source": "SRD 5.2.1"
+}

@@ -1,0 +1,103 @@
+{
+  "schema": "monster_v1",
+  "id": "rust_monster",
+  "name": {
+    "ko": "녹먹이",
+    "en": "Rust Monster"
+  },
+  "size": "medium",
+  "creature_type": "monstrosity",
+  "cr": 0.5,
+  "xp": 100,
+  "level": 2,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 14,
+  "hp": 33,
+  "speed_tiles": 8,
+  "abilities": {
+    "str": 13,
+    "dex": 12,
+    "con": 13,
+    "int": 2,
+    "wis": 13,
+    "cha": 6
+  },
+  "saves": {
+    "str": 1,
+    "dex": 1,
+    "con": 1,
+    "int": -4,
+    "wis": 1,
+    "cha": -2
+  },
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "bite",
+      "name": {
+        "ko": "물기",
+        "en": "Bite"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 3,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d8+1",
+          "damage_type": "piercing"
+        }
+      ]
+    },
+    {
+      "id": "antennae",
+      "name": {
+        "ko": "더듬이",
+        "en": "Antennae"
+      },
+      "type": "save",
+      "ability": "dex",
+      "dc": 11,
+      "range_tiles": 1,
+      "targets": 1,
+      "fail": [
+        {
+          "type": "apply_condition",
+          "id": "rusted",
+          "turns": 10
+        }
+      ],
+      "recharge": "5-6"
+    }
+  ],
+  "weight_kg": 90,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "body": "spider",
+      "skin": "#9a5a2e",
+      "skin2": "#d89a58",
+      "hair": "#6a3820",
+      "shape": {
+        "girth": 5,
+        "leg": 7.5,
+        "leg_r": 1.2,
+        "head_r": 3.6
+      },
+      "anatomy": {
+        "skull": "beetle"
+      },
+      "eye_color": "#f0e0a0",
+      "horn_color": "#d8a070"
+    }
+  },
+  "ai": {
+    "style": "melee"
+  },
+  "notes_ko": "더듬이: 장비가 영구히 삭는 대신 '녹슮' 10턴(AC −1·무기 명중 −1).",
+  "source": "SRD 5.2.1"
+}

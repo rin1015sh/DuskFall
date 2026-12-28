@@ -1,0 +1,116 @@
+{
+  "schema": "monster_v1",
+  "id": "homunculus",
+  "name": {
+    "ko": "호문쿨루스",
+    "en": "Homunculus"
+  },
+  "size": "tiny",
+  "creature_type": "construct",
+  "cr": 0,
+  "xp": 10,
+  "level": 1,
+  "xp_category": "pack",
+  "proficiency_bonus": 2,
+  "ac": 13,
+  "hp": 4,
+  "speed_tiles": 4,
+  "abilities": {
+    "str": 4,
+    "dex": 15,
+    "con": 14,
+    "int": 10,
+    "wis": 10,
+    "cha": 7
+  },
+  "saves": {
+    "str": -3,
+    "dex": 2,
+    "con": 2,
+    "int": 0,
+    "wis": 2,
+    "cha": 0
+  },
+  "immunities": [
+    "poison"
+  ],
+  "condition_immunities": [
+    "charmed",
+    "poisoned"
+  ],
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "fly_tiles": 8,
+  "actions": [
+    {
+      "id": "bite",
+      "name": {
+        "ko": "물기",
+        "en": "Bite"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 4,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1",
+          "damage_type": "piercing"
+        }
+      ],
+      "on_hit": [
+        {
+          "type": "apply_condition",
+          "id": "poisoned",
+          "turns": 2,
+          "save": {
+            "ability": "con",
+            "dc": 12
+          }
+        }
+      ]
+    }
+  ],
+  "weight_kg": 2,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#8a6a54",
+      "hair": "#00000000",
+      "anatomy": {
+        "skull": "gaunt",
+        "feet": "claw",
+        "hands": "claw",
+        "weight": "light",
+        "body": [
+          "wounds"
+        ],
+        "stance": {
+          "crouch": 24,
+          "arms": 14,
+          "neck": 14
+        }
+      },
+      "bare": true,
+      "extras": [
+        "wings",
+        "fangs"
+      ],
+      "template": "small",
+      "wing_color": "#6a4a3c",
+      "wing_span": 16,
+      "eye_color": "#d8f060",
+      "hunch": 12,
+      "eye_doll": {
+        "white": false
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "skirmisher"
+  },
+  "source": "SRD 5.2.1"
+}

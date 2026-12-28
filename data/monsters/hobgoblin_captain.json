@@ -1,0 +1,144 @@
+{
+  "schema": "monster_v1",
+  "id": "hobgoblin_captain",
+  "name": {
+    "ko": "홉고블린 대장",
+    "en": "Hobgoblin Captain"
+  },
+  "size": "medium",
+  "creature_type": "fey",
+  "cr": 3,
+  "xp": 700,
+  "level": 5,
+  "xp_category": "elite",
+  "proficiency_bonus": 2,
+  "ac": 17,
+  "hp": 58,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 15,
+    "dex": 14,
+    "con": 14,
+    "int": 12,
+    "wis": 10,
+    "cha": 13
+  },
+  "saves": {
+    "str": 2,
+    "dex": 2,
+    "con": 2,
+    "int": 1,
+    "wis": 0,
+    "cha": 1
+  },
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "greatsword",
+      "name": {
+        "ko": "그레이트소드",
+        "en": "Greatsword"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 4,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d6+2",
+          "damage_type": "slashing"
+        },
+        {
+          "dice": "1d6",
+          "damage_type": "poison"
+        }
+      ]
+    },
+    {
+      "id": "longbow",
+      "name": {
+        "ko": "장궁",
+        "en": "Longbow"
+      },
+      "type": "attack",
+      "kind": "ranged",
+      "bonus": 4,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d8+2",
+          "damage_type": "piercing"
+        },
+        {
+          "dice": "2d4",
+          "damage_type": "poison"
+        }
+      ],
+      "range_tiles": [
+        12,
+        12
+      ]
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "greatsword",
+      "longbow"
+    ]
+  },
+  "bonus_actions": [
+    {
+      "id": "aura_of_authority",
+      "name": {
+        "ko": "호령",
+        "en": "Aura of Authority"
+      },
+      "kind": "bonus_action",
+      "recharge": "5-6",
+      "rally": {
+        "condition": "war_cry",
+        "turns": 1,
+        "radius_tiles": 2
+      }
+    }
+  ],
+  "weight_kg": 100,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#b0603a",
+      "hair": "#1e1614",
+      "tunic": "#7a201c",
+      "extras": [
+        "ears_pointed",
+        "tusks"
+      ],
+      "anatomy": {
+        "skull": "orc",
+        "stance": {
+          "splay": 6,
+          "arms": 6
+        }
+      },
+      "armor": "half_plate_armor",
+      "weapon": "greatsword",
+      "ranged": "longbow",
+      "cloak": "cloak_of_protection",
+      "cloak_color": "#5a1816",
+      "outfit_parts": [
+        "great_pauldrons"
+      ],
+      "accent": "#c09030",
+      "eye_color": "#ffb020"
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "support"
+  },
+  "source": "SRD 5.2.1"
+}

@@ -1,0 +1,121 @@
+{
+  "schema": "monster_v1",
+  "id": "giant_scorpion",
+  "name": {
+    "ko": "큰전갈",
+    "en": "Giant Scorpion"
+  },
+  "size": "large",
+  "creature_type": "beast",
+  "cr": 3,
+  "xp": 700,
+  "level": 5,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 15,
+  "hp": 52,
+  "speed_tiles": 8,
+  "abilities": {
+    "str": 16,
+    "dex": 13,
+    "con": 15,
+    "int": 1,
+    "wis": 9,
+    "cha": 3
+  },
+  "saves": {
+    "str": 3,
+    "dex": 1,
+    "con": 2,
+    "int": -5,
+    "wis": -1,
+    "cha": -4
+  },
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "claw",
+      "name": {
+        "ko": "할퀴기",
+        "en": "Claw"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d6+3",
+          "damage_type": "bludgeoning"
+        }
+      ],
+      "on_hit": [
+        {
+          "type": "apply_condition",
+          "id": "restrained",
+          "escape_dc": 13,
+          "grapple": true,
+          "max_size": "large"
+        }
+      ]
+    },
+    {
+      "id": "sting",
+      "name": {
+        "ko": "독침",
+        "en": "Sting"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d8+3",
+          "damage_type": "piercing"
+        },
+        {
+          "dice": "2d10",
+          "damage_type": "poison"
+        }
+      ]
+    }
+  ],
+  "multiattack": {
+    "count": 3,
+    "actions": [
+      "claw",
+      "claw",
+      "sting"
+    ]
+  },
+  "weight_kg": 300,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "body": "spider",
+      "skin": "#4a3428",
+      "skin2": "#8a6040",
+      "hair": "#2a1c18",
+      "shape": {
+        "girth": 5,
+        "leg": 8,
+        "leg_r": 1.1,
+        "head_r": 3
+      },
+      "anatomy": {
+        "skull": "scorpion"
+      },
+      "eye_color": "#e05a20",
+      "horn_color": "#1c1210"
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "brute"
+  },
+  "source": "SRD 5.2.1"
+}

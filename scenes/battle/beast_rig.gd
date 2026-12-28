@@ -2,6 +2,7 @@ extends "res://scenes/battle/doll_rig.gd"
 ## 짐승·괴물 인형(2026-12-05): 사람 인형(doll_rig)과 같은 창구·카메라·음영(doll.gdshader)·안쪽 선을 쓰고 몸 모양만 다르다.
 ## 모습 body(몬스터 데이터 art.doll):
 ##   quad   — 네발(늑대·곰·고양이·멧돼지·소·말), front_legs "legs"(기본)·"none"(와이번 — 날개가 앞다리)·"arms"(두 발 도마뱀 — 짧은 팔)
+##   ooze — 무른 몸(점액·젤라틴·궤짝·도깨비불·촉수 기둥, beast_more.gd)
 ##   spider — 거미(가슴·배 둘, 다리 여덟)   bird — 새(둥근 몸·날개·부리)   vortex — 정령 소용돌이 기둥   worm — 마디 긴 몸(다리 줄)
 ## 치수 shape(보통 크기 도트 — 몬스터 크기 배율은 actor_view가 곱한다): 몸 길이 len·굵기 girth·다리 leg·목 neck·머리 head_r·주둥이 snout·꼬리 tail 등.
 ## 부위 extras: ears_pointed·ears_round·mane·horns·horns_side·tusks·fangs·spines·wings·tail_tuft·beak·tufts·hump·eyes_glow·mandibles.
@@ -19,6 +20,7 @@ const DEFAULTS := {
 	"bird": {"len": 8.0, "girth": 4.0, "leg": 4.0, "leg_r": 0.6, "head_r": 3.2, "wing": 9.0, "tail": 5.0},
 	"vortex": {"len": 26.0, "girth": 9.5, "head_r": 4.5, "arm": 11.0, "arm_r": 2.0},
 	"worm": {"len": 40.0, "girth": 5.0, "seg": 8.0, "head_r": 5.5, "leg": 3.5, "lift": 8.0},
+	"ooze": {"len": 14.0, "girth": 10.0},
 }
 
 var body_kind := "quad"
@@ -116,6 +118,8 @@ func _build_body() -> void:
 			Body.vortex(self)
 		"worm":
 			Body.worm(self)
+		"ooze":
+			Body.More.ooze(self)
 		_:
 			Body.quad(self)
 
@@ -177,6 +181,9 @@ func pose(name: String, t: float) -> void:
 	if body_kind == "vortex":
 		_vortex_pose(u, nm, rx)
 		body.rotation = Vector3(deg_to_rad(-rx * 0.5), 0, deg_to_rad(roll))
+	elif body_kind == "ooze":
+		Body.More.ooze_pose(self, nm, u, head_x)
+		body.rotation = Vector3(deg_to_rad(rx), 0, deg_to_rad(roll))
 	elif body_kind == "worm":
 		_worm_pose(u, nm, head_x)
 		body.rotation.z = deg_to_rad(roll)
@@ -199,7 +206,7 @@ func _base_y() -> float:
 			return _d("leg", 8) * 0.7
 		"bird":
 			return _d("leg", 4) + _d("girth", 4) * 0.8
-		"vortex":
+		"vortex", "ooze":
 			return 0.0
 		"worm":
 			return _d("girth", 5)

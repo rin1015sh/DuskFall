@@ -1,0 +1,121 @@
+{
+  "schema": "monster_v1",
+  "id": "gladiator",
+  "name": {
+    "ko": "검투사",
+    "en": "Gladiator"
+  },
+  "size": "medium",
+  "creature_type": "humanoid",
+  "cr": 5,
+  "xp": 1800,
+  "level": 7,
+  "xp_category": "miniboss",
+  "proficiency_bonus": 3,
+  "ac": 16,
+  "hp": 112,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 18,
+    "dex": 15,
+    "con": 16,
+    "int": 10,
+    "wis": 12,
+    "cha": 15
+  },
+  "saves": {
+    "str": 7,
+    "dex": 5,
+    "con": 6,
+    "int": 0,
+    "wis": 4,
+    "cha": 2
+  },
+  "skills": {
+    "athletics": 10,
+    "performance": 5
+  },
+  "actions": [
+    {
+      "id": "spear",
+      "name": {
+        "ko": "창",
+        "en": "Spear"
+      },
+      "type": "attack",
+      "kind": "both",
+      "bonus": 7,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d6+4",
+          "damage_type": "piercing"
+        }
+      ],
+      "range_tiles": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "shield_bash",
+      "name": {
+        "ko": "방패 후려치기",
+        "en": "Shield Bash"
+      },
+      "type": "save",
+      "ability": "str",
+      "dc": 15,
+      "range_tiles": 1,
+      "targets": 1,
+      "fail": [
+        {
+          "type": "damage",
+          "dice": "2d4+4",
+          "damage_type": "bludgeoning"
+        },
+        {
+          "type": "apply_condition",
+          "id": "prone",
+          "max_size": "medium"
+        }
+      ],
+      "replaces_attack": true,
+      "recharge": "5-6"
+    }
+  ],
+  "multiattack": {
+    "count": 3,
+    "actions": [
+      "spear",
+      "shield_bash"
+    ]
+  },
+  "weight_kg": 95,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#8a6248",
+      "hair": "#1e1614",
+      "tunic": "#7a2a22",
+      "armor": "breastplate",
+      "weapon": "spear",
+      "offhand": "shield",
+      "helmet": "#a8803a",
+      "outfit_parts": [
+        "great_pauldrons"
+      ],
+      "accent": "#a8803a",
+      "body_mul": {
+        "arm_r": 1.2,
+        "shoulder": 1.1
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "brute"
+  },
+  "source": "SRD 5.2.1"
+}

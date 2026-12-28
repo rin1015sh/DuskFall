@@ -78,6 +78,8 @@ def put(m,key,rows,k="id"):
         i=body(s,key); assert i>=0,(m,key)
         e=close_of(s,i-1)
         inside="\n".join(l for l in s[i:e].split("\n") if not l.lstrip().startswith(head+","))
+        t=inside.rstrip()  # 마지막 줄을 갈아 끼웠으면 앞줄에 남은 쉼표를 뗀다
+        if t.endswith(","): inside=t[:-1]+"\n  "
         s=s[:i]+"\n  "+json.dumps(r,ensure_ascii=False)+("," if inside.strip() else "")+("" if inside.startswith("\n") else "\n  ")+inside+s[e:]
         assert any(x.get(k)==r[k] for x in json.loads(s)[key]),(m,key)
     open(p,"w").write(s)

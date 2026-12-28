@@ -1,0 +1,115 @@
+{
+  "schema": "monster_v1",
+  "id": "azer_sentinel",
+  "name": {
+    "ko": "아제르 파수병",
+    "en": "Azer Sentinel"
+  },
+  "size": "medium",
+  "creature_type": "elemental",
+  "cr": 2,
+  "xp": 450,
+  "level": 4,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 17,
+  "hp": 39,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 17,
+    "dex": 12,
+    "con": 15,
+    "int": 12,
+    "wis": 13,
+    "cha": 10
+  },
+  "saves": {
+    "str": 3,
+    "dex": 1,
+    "con": 4,
+    "int": 1,
+    "wis": 1,
+    "cha": 0
+  },
+  "immunities": [
+    "fire",
+    "poison"
+  ],
+  "condition_immunities": [
+    "poisoned"
+  ],
+  "actions": [
+    {
+      "id": "burning_hammer",
+      "name": {
+        "ko": "불타는 망치",
+        "en": "Burning Hammer"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d10+3",
+          "damage_type": "bludgeoning"
+        },
+        {
+          "dice": "1d6",
+          "damage_type": "fire"
+        }
+      ]
+    }
+  ],
+  "auras": [
+    {
+      "name": {
+        "ko": "불꽃 오라",
+        "en": "Fire Aura"
+      },
+      "when": "turn_end",
+      "radius_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d10",
+          "damage_type": "fire"
+        }
+      ]
+    }
+  ],
+  "weight_kg": 130,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#a8623a",
+      "hair": "#ff8a30",
+      "anatomy": {
+        "weight": "heavy"
+      },
+      "tunic": "#4a2a20",
+      "extras": [
+        "beard"
+      ],
+      "body_mul": {
+        "leg": 0.8,
+        "shoulder": 1.15,
+        "waist": 1.15
+      },
+      "armor": "chain_mail",
+      "weapon": "warhammer",
+      "offhand": "shield",
+      "skin_kind": "metal",
+      "eye_color": "#ffd060",
+      "helmet": "#a8602a",
+      "eye_doll": {
+        "white": false
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "defender"
+  },
+  "source": "SRD 5.2.1"
+}

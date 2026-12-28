@@ -260,7 +260,7 @@ static func _add_stand(sp: SpriteBase3D, no_line: bool, prio: int = 0, sway: flo
 
 ## 배경 판(2026-12-20 그래픽 재정립 D): 서 있는 판 재질을 flat_k가 든 사본으로(재질마다 한 벌) — 명암 폭 줄이기(prop.gdshader)
 static func flatten(holder: Node3D, k: float) -> void:
-	var s: Variant = holder.get_meta("sprite", null)
+	var s: Variant = holder.get_meta("sprite") if holder.has_meta("sprite") else null
 	if not (s is GeometryInstance3D):
 		return
 	var m := (s as GeometryInstance3D).material_override as ShaderMaterial
@@ -276,7 +276,7 @@ static func flatten(holder: Node3D, k: float) -> void:
 
 ## 빛 단계 어둠·색 입히기(그림 판에) — 맵 소품 투명도(meta "alpha", 2026-12-19)는 지킨다
 static func tint(holder: Node3D, col: Color) -> void:
-	var s: Variant = holder.get_meta("sprite", null)
+	var s: Variant = holder.get_meta("sprite") if holder.has_meta("sprite") else null
 	if s is SpriteBase3D:
 		col.a *= float(holder.get_meta("alpha", 1.0))
 		(s as SpriteBase3D).modulate = col

@@ -1,0 +1,127 @@
+{
+  "schema": "monster_v1",
+  "id": "gargoyle",
+  "name": {
+    "ko": "가고일",
+    "en": "Gargoyle"
+  },
+  "size": "medium",
+  "creature_type": "elemental",
+  "cr": 2,
+  "xp": 450,
+  "level": 4,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 15,
+  "hp": 67,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 15,
+    "dex": 11,
+    "con": 16,
+    "int": 6,
+    "wis": 11,
+    "cha": 7
+  },
+  "saves": {
+    "str": 2,
+    "dex": 0,
+    "con": 3,
+    "int": -2,
+    "wis": 0,
+    "cha": -2
+  },
+  "skills": {
+    "stealth": 4
+  },
+  "immunities": [
+    "poison"
+  ],
+  "condition_immunities": [
+    "petrified",
+    "poisoned"
+  ],
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "fly_tiles": 12,
+  "actions": [
+    {
+      "id": "claw",
+      "name": {
+        "ko": "할퀴기",
+        "en": "Claw"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 4,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d4+2",
+          "damage_type": "slashing"
+        }
+      ]
+    }
+  ],
+  "traits": [
+    {
+      "id": "flyby",
+      "name": {
+        "ko": "스쳐 날기",
+        "en": "Flyby"
+      }
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "claw"
+    ]
+  },
+  "weight_kg": 900,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#6e7076",
+      "hair": "#00000000",
+      "anatomy": {
+        "skull": "devil",
+        "feet": "claw",
+        "hands": "claw",
+        "horns": "up",
+        "tail": "spade",
+        "weight": "heavy",
+        "body": [
+          "muscle"
+        ],
+        "stance": {
+          "crouch": 24,
+          "splay": 12,
+          "arms": 14,
+          "neck": 14
+        }
+      },
+      "bare": true,
+      "extras": [
+        "wings",
+        "tail"
+      ],
+      "wing_color": "#54565c",
+      "wing_span": 22,
+      "horn_color": "#4a4c52",
+      "skin_kind": "stone",
+      "eye_color": "#ff8a40",
+      "hunch": 16,
+      "eye_doll": {
+        "white": false
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "brute"
+  },
+  "source": "SRD 5.2.1"
+}

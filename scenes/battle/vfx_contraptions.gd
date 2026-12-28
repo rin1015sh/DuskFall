@@ -80,7 +80,7 @@ static func _roll(fx: Node, mv: Node3D, ctx: Dictionary) -> void:
 		fx._play("hit_thunder", _ground(mv, cell), {"delay": t - STEP * 0.5, "scale": 0.55, "depth": true, "tint": Color(0.82, 0.72, 0.58, 0.85)})
 		if hits.has(cell):
 			fx._play("blunt", _ground(mv, cell) + Vector3(0, 0.6, 0), {"delay": t - STEP * 0.3})
-	var spr: SpriteBase3D = node.get_meta("sprite", null) as SpriteBase3D
+	var spr: SpriteBase3D = (node.get_meta("sprite") if node.has_meta("sprite") else null) as SpriteBase3D
 	var step := func(u: float) -> void:
 		if not is_instance_valid(node):
 			return

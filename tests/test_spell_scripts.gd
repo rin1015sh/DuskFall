@@ -1,6 +1,7 @@
 extends "res://tests/test_case.gd"
 ## 스크립트 주문 29종(구현 어려운 것 묶음 1): 소환·비행·부양·환영·정신 조작·감지·잠금·침묵·휴식 주문 등.
 
+const Combat := preload("res://scripts/rules/combat.gd")
 const Builder := preload("res://scripts/rules/character_builder.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
 const Actions := preload("res://scripts/rules/actions.gd")
@@ -90,6 +91,23 @@ func test_illusion_lures_and_blocks_sight() -> void:
 	w["grid"].place(e, Vector2i(6, 1))
 	_cast(w, wz, "minor_illusion", Vector2i(5, 2))
 	assert_eq(e.facing, Vector2i(-1, 1), "미끼 쪽을 돌아본다")
+
+
+## 깊어진 계약(사슬): 사역마가 공격 행동에 두 번 친다. 다른 사역마의 원본 수치는 그대로(2026-12-28)
+func test_deepened_chain_familiar_strikes_twice() -> void:
+	for deep: bool in [false, true]:
+		var w := make_world([".......", "......."])
+		var wz := _caster("wizard", ["find_familiar"])
+		if deep:
+			wz.caps.append("chain_deepened")
+		var e := _foe()
+		w["grid"].place(wz, Vector2i(0, 0))
+		w["grid"].place(e, Vector2i(3, 0))
+		var owl: Node = own(_cast(w, wz, "find_familiar", Vector2i(2, 0))["summon"])
+		owl.reset_turn()
+		assert_true(Combat.monster_action(w, owl, "talons", e)["ok"])
+		assert_eq(Combat.monster_action(w, owl, "talons", e)["ok"], deep, "두 번째 공격은 깊어진 계약에서만")
+	assert_false(RulesDB.get_entry("monster", "owl").has("multiattack"), "원본 데이터는 그대로")
 
 
 func test_summons() -> void:

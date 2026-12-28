@@ -1,0 +1,163 @@
+{
+  "schema": "monster_v1",
+  "id": "magma_mephit",
+  "name": {
+    "ko": "용암 메피트",
+    "en": "Magma Mephit"
+  },
+  "size": "small",
+  "creature_type": "elemental",
+  "cr": 0.5,
+  "xp": 100,
+  "level": 2,
+  "xp_category": "pack",
+  "proficiency_bonus": 2,
+  "ac": 11,
+  "hp": 18,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 8,
+    "dex": 12,
+    "con": 12,
+    "int": 7,
+    "wis": 10,
+    "cha": 10
+  },
+  "saves": {
+    "str": -1,
+    "dex": 1,
+    "con": 1,
+    "int": -2,
+    "wis": 0,
+    "cha": 0
+  },
+  "skills": {
+    "stealth": 3
+  },
+  "vulnerabilities": [
+    "cold"
+  ],
+  "immunities": [
+    "fire",
+    "poison"
+  ],
+  "condition_immunities": [
+    "poisoned"
+  ],
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "fly_tiles": 6,
+  "actions": [
+    {
+      "id": "claw",
+      "name": {
+        "ko": "할퀴기",
+        "en": "Claw"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 3,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d4+1",
+          "damage_type": "slashing"
+        },
+        {
+          "dice": "1d6",
+          "damage_type": "fire"
+        }
+      ]
+    },
+    {
+      "id": "fire_breath",
+      "name": {
+        "ko": "화염 숨결",
+        "en": "Fire Breath"
+      },
+      "type": "save",
+      "ability": "dex",
+      "dc": 11,
+      "area": {
+        "shape": "cone",
+        "length_tiles": 3
+      },
+      "range_tiles": 3,
+      "fail": [
+        {
+          "type": "damage",
+          "dice": "2d6",
+          "damage_type": "fire"
+        }
+      ],
+      "success": [
+        {
+          "type": "damage",
+          "dice": "2d6",
+          "damage_type": "fire",
+          "scale": 0.5
+        }
+      ],
+      "recharge": "6"
+    }
+  ],
+  "death_burst": {
+    "name": {
+      "ko": "죽음의 폭발",
+      "en": "Death Burst"
+    },
+    "radius_tiles": 1,
+    "ability": "dex",
+    "dc": 11,
+    "damage": [
+      {
+        "dice": "2d6",
+        "damage_type": "fire"
+      }
+    ]
+  },
+  "weight_kg": 15,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#5a2a20",
+      "hair": "#ff8a30",
+      "anatomy": {
+        "skull": "devil",
+        "feet": "claw",
+        "hands": "claw",
+        "horns": "up",
+        "tail": "spike",
+        "weight": "light",
+        "body": [
+          "spines"
+        ],
+        "stance": {
+          "crouch": 18,
+          "arms": 14,
+          "neck": 10
+        }
+      },
+      "bare": true,
+      "extras": [
+        "wings",
+        "tail"
+      ],
+      "template": "small",
+      "wing_color": "#ff6a20",
+      "wing_span": 18,
+      "horn_color": "#ff8a30",
+      "eye_color": "#ffe060",
+      "eye_doll": {
+        "white": false
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "skirmisher"
+  },
+  "source": "SRD 5.2.1"
+}

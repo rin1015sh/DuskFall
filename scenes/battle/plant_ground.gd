@@ -23,7 +23,7 @@ static func is_plant(id: String) -> bool:
 static func plants(mv: Node3D) -> Array[Node3D]:
 	var out: Array[Node3D] = []
 	for n: Node in mv.sorted.get_children():
-		if n is Node3D and n.has_meta("kit_id") and n.get_meta("sprite", null) is Sprite3D and is_plant(String(n.get_meta("kit_id"))):
+		if n is Node3D and n.has_meta("kit_id") and (n.get_meta("sprite") if n.has_meta("sprite") else null) is Sprite3D and is_plant(String(n.get_meta("kit_id"))):
 			out.append(n)
 	return out
 

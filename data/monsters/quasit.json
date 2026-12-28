@@ -1,0 +1,153 @@
+{
+  "schema": "monster_v1",
+  "id": "quasit",
+  "name": {
+    "ko": "쿼짓",
+    "en": "Quasit"
+  },
+  "size": "tiny",
+  "creature_type": "fiend",
+  "cr": 1,
+  "xp": 200,
+  "level": 3,
+  "xp_category": "pack",
+  "proficiency_bonus": 2,
+  "ac": 13,
+  "hp": 25,
+  "speed_tiles": 8,
+  "abilities": {
+    "str": 5,
+    "dex": 17,
+    "con": 10,
+    "int": 7,
+    "wis": 10,
+    "cha": 10
+  },
+  "saves": {
+    "str": -3,
+    "dex": 3,
+    "con": 0,
+    "int": -2,
+    "wis": 0,
+    "cha": 0
+  },
+  "skills": {
+    "stealth": 5
+  },
+  "resistances": [
+    "cold",
+    "fire",
+    "lightning"
+  ],
+  "immunities": [
+    "poison"
+  ],
+  "condition_immunities": [
+    "poisoned"
+  ],
+  "senses": {
+    "darkvision_tiles": 24
+  },
+  "actions": [
+    {
+      "id": "rend",
+      "name": {
+        "ko": "할퀴어 찢기",
+        "en": "Rend"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d4+3",
+          "damage_type": "slashing"
+        }
+      ],
+      "on_hit": [
+        {
+          "type": "apply_condition",
+          "id": "poisoned",
+          "turns": 1
+        }
+      ]
+    },
+    {
+      "id": "scare",
+      "name": {
+        "ko": "겁주기",
+        "en": "Scare"
+      },
+      "type": "save",
+      "ability": "wis",
+      "dc": 10,
+      "range_tiles": 4,
+      "targets": 1,
+      "fail": [
+        {
+          "type": "apply_condition",
+          "id": "frightened",
+          "turns": 10,
+          "repeat_save": {
+            "ability": "wis",
+            "dc": 10
+          }
+        }
+      ],
+      "recharge": "6"
+    }
+  ],
+  "traits": [
+    {
+      "id": "magic_resistance",
+      "name": {
+        "ko": "마법 저항",
+        "en": "Magic Resistance"
+      }
+    }
+  ],
+  "weight_kg": 6,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#5a7a3a",
+      "hair": "#00000000",
+      "anatomy": {
+        "skull": "devil",
+        "feet": "claw",
+        "hands": "claw",
+        "horns": "wide",
+        "tail": "spike",
+        "weight": "light",
+        "body": [
+          "spines"
+        ],
+        "stance": {
+          "crouch": 24,
+          "splay": 10,
+          "arms": 12,
+          "neck": 12
+        }
+      },
+      "bare": true,
+      "extras": [
+        "tail"
+      ],
+      "template": "small",
+      "horn_color": "#3a3a20",
+      "eye_color": "#ff5030",
+      "hunch": 14,
+      "eye_doll": {
+        "white": false
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "assassin"
+  },
+  "notes_ko": "모습 바꾸기·투명은 뺐다(겁주기 하루 1회 → 6턴마다).",
+  "source": "SRD 5.2.1"
+}

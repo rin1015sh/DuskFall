@@ -96,3 +96,53 @@ func test_manor_has_back_ways() -> void:
 	var manor: Dictionary = m["houses"].filter(func(h: Dictionary) -> bool: return h["id"] == "vartan_manor")[0]
 	assert_eq(manor["links"][0]["bar"]["flag"], "vm_vault_hatch")
 	assert_eq(manor["links"][0]["bar"]["end"], "a")
+
+
+## 하인 문(2026-12-28): 넬과 말이 통하면 문이 열리고, 앞치마를 두르면 장원 안에서 손님 취급을 받지 않는다
+func test_servant_lets_you_in() -> void:
+	var w := _built()
+	assert_eq(_by_id(w, "manor_nell").faction, "vartan_kitchen", "경비와 한패가 아니다")
+	var grid: Node = w["grid"]
+	assert_true(grid.object_at(Vector2i(50, 34))["lock"]["locked"], "평소에는 잠긴 문")
+	w["flags"] = {"vm_servant_let_in": true}
+	load("res://scripts/rules/quests.gd").apply_flags(w)
+	assert_false(grid.object_at(Vector2i(50, 34))["lock"]["locked"], "넬이 연 문")
+	assert_true("vm_apron" in w["private_zones"][0]["allow"])
+
+
+## 처음부터 중립만 선 구역은 도착하자마자 '정리'되지 않는다(2026-12-28 — 22개 구역이 싸우지도 않고 전투 경험치를 주던 버그)
+func test_neutral_zones_are_not_cleared_on_arrival() -> void:
+	var w := _built()
+	var ex: Node = own(load("res://scripts/rules/exploration.gd").new()).setup(w, w["party"])
+	var xp := int(w.get("xp", 0))
+	ex.check_zone_rewards()
+	assert_eq(w["zones_cleared"], {}, "아직 아무 일도 없었다")
+	assert_eq(int(w.get("xp", 0)), xp)
+	for c: Node in w["grid"].creatures():
+		if c.faction == "vartan_manor":
+			c.team = "enemy"
+			c.dead = true
+	ex.check_zone_rewards()
+	assert_true(w["zones_cleared"].has("manor"), "싸워서 비우면 정리")
+
+
+## 야영 밤 습격(2026-12-28): 영지에 온 뒤 긴 휴식에 한 번. 달려가면 그림자 넷이 서고, 물리치면 구한 것이 된다
+func test_camp_night_raid() -> void:
+	var Rest: Variant = load("res://scripts/rules/rest.gd")
+	var w := _built(_story({"cut_vartan_arrive": true, "dream1_seen": true}))
+	w["flags"] = {"cut_vartan_arrive": true, "dream1_seen": true}
+	assert_eq(Rest.rest_dialogue(w), "vm_camp_night")
+	assert_false("vm_night_0" in _names(w), "달려가기 전에는 없다")
+	for f: String in ["act1_refugees_saved", "act1_refugees_given", "vm_night_seen"]:
+		w["flags"][f] = true
+		assert_false(Rest.rest_dialogue(w) == "vm_camp_night", f)
+		w["flags"].erase(f)
+	var raid := _built(_story({"vm_night_raid": true}))
+	for i in 4:
+		var foe := _by_id(raid, "vm_night_%d" % i)
+		assert_true(foe != null and foe.team == "enemy", "그림자 %d" % i)
+		foe.dead = true
+	raid["flags"] = {"vm_night_raid": true}
+	var ex: Node = own(load("res://scripts/rules/exploration.gd").new()).setup(raid, raid["party"])
+	ex.check_zone_rewards()
+	assert_true(raid["flags"].has("vm_night_saved"), "물리치면 구한 밤")

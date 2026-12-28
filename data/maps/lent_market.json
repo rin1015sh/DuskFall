@@ -8,6 +8,8 @@
  "seed": 4406,
  "light": "bright",
  "zones": [
+  {"id": "lm_gladiator", "points": [[9, 5], [22, 5], [22, 16], [9, 16]]},
+  {"id": "lm_slops", "points": [[70, 4], [83, 4], [83, 15], [70, 15]]},
   {"id": "sift_hall", "points": [[128, 2], [168, 2], [168, 32], [128, 32]]},
   {"id": "wheat_road", "points": [[30, 1], [57, 1], [57, 15], [30, 15]]},
   {"id": "yard", "points": [[9, 17], [75, 17], [75, 25], [9, 25]]},
@@ -20,6 +22,13 @@
   {"id": "rooftops", "points": [[61, 46], [75, 46], [75, 51], [61, 51]]}
  ],
  "spawns": [
+  {"id": "lm_gladiator_3", "cell": [16, 7], "monster": "tough", "faction": "lm_gladiator", "facing": [-1, 0]},
+  {"id": "lm_gladiator_2", "cell": [12, 11], "monster": "tough", "faction": "lm_gladiator", "facing": [-1, 0]},
+  {"id": "lm_gladiator_1", "cell": [18, 11], "monster": "bugbear_stalker", "faction": "lm_gladiator", "facing": [-1, 0]},
+  {"id": "lm_gladiator_0", "cell": [15, 10], "monster": "gladiator", "faction": "lm_gladiator", "facing": [-1, 0]},
+  {"id": "lm_slops_2", "cell": [73, 10], "monster": "gray_ooze", "faction": "lm_slops", "facing": [-1, 0]},
+  {"id": "lm_slops_1", "cell": [79, 10], "monster": "gelatinous_cube", "faction": "lm_slops", "facing": [-1, 0]},
+  {"id": "lm_slops_0", "cell": [76, 8], "monster": "ochre_jelly", "faction": "lm_slops", "facing": [-1, 0]},
   {
    "id": "mila", "story_id": "mila",
    "cell": [42, 44],
@@ -721,6 +730,8 @@
   {"cell": [43, 1], "to": "amber_fields", "spawn": "lent_market_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}}
  ],
  "objects": [
+  {"id": "lm_gladiator_chest", "cell": [19, 13], "material": "wood", "hp": 12, "ac": 15, "blocks_movement": true, "art": "chest.locked", "art_open": "chest.open", "lock": {"dc": 15, "key": "", "locked": true}, "loot": {"gold": 125, "trident": 1, "breastplate": 1, "wine": 2}},
+  {"id": "lm_slops_crate", "cell": [77, 12], "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 88, "ochre_jelly_slime": 2, "potion_of_superior_healing": 1}},
   {"id": "peco_board", "cell": [29, 47], "material": "wood", "hp": 6, "ac": 12, "blocks_movement": true, "art": "barrel.intact"},
   {"id": "vasco_desk", "cell": [49, 38], "material": "wood", "hp": 10, "ac": 14, "blocks_movement": true, "art": "desk.cluttered", "owner": "lm_guild", "loot": {"foreman_ledger": 1, "gold": 12}},
   {
@@ -1012,6 +1023,8 @@
   }
  ],
  "examines": [
+  {"id": "lm_gladiator_sign", "cell": [11, 13], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "찢은 계약서", "en": "A Contract in Pieces"}, "success": {"text": {"ko": "조각을 맞춰 보니 「일곱 번 지기로 한다」까지 읽힙니다. 이름 자리에는 주먹으로 친 자국이 있습니다.", "en": "Put the pieces together and you can read as far as \"agrees to lose seven times.\" Someone has punched the place where the name goes."}}, "fail": {"text": {"ko": "찢긴 종이가 흩어져 있습니다.", "en": "Bits of torn paper."}}},
+  {"id": "lm_slops_sign", "cell": [72, 12], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "떠 있는 숟가락", "en": "A Floating Spoon"}, "success": {"text": {"ko": "숟가락이 허공에 떠 있습니다. 자세히 보니 떠 있는 게 아니라 무언가 속에 박혀 있습니다. 그 무언가가 이쪽으로 옵니다.", "en": "A spoon is floating in mid-air. Look closer: it isn't floating, it's stuck inside something. And the something is coming this way."}}, "fail": {"text": {"ko": "공중에 숟가락이 있습니다. 장터 마술인가 봅니다.", "en": "There's a spoon in the air. Some market trick, probably."}}},
   {
    "id": "gate_prices",
    "cell": [38, 18],
@@ -1215,6 +1228,8 @@
   {"cell": [158, 24], "flags": ["impassable"]}
  ],
  "discoveries": [
+  {"zone": "lm_gladiator", "size": "small", "name": {"ko": "투기장에서 쫓겨난 자들", "en": "Thrown Out of the Pit"}},
+  {"zone": "lm_slops", "size": "small", "name": {"ko": "장터 구정물 웅덩이", "en": "The Market Slops"}},
   {"zone": "wheat_road", "size": "small", "name": {"ko": "하루장터 북쪽 길", "en": "The North Road"}},
   {"zone": "yard", "size": "small", "name": {"ko": "북문 앞마당", "en": "The North Yard"}},
   {"zone": "plaza", "size": "medium", "name": {"ko": "하루장터", "en": "The Lent Market"}},
@@ -1226,6 +1241,8 @@
   {"zone": "hall_upper", "size": "small", "name": {"ko": "회관 문서고", "en": "The Hall Archive"}}
  ],
  "zone_rewards": [
+  {"zone": "lm_gladiator", "step": "combat_close_major"},
+  {"zone": "lm_slops", "step": "combat_close_main"},
   {"zone": "plaza", "step": "combat_close_major"},
   {"zone": "arena", "step": "combat_close_main"},
   {"zone": "sift_hall", "step": "combat_close_main"},

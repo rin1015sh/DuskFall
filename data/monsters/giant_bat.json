@@ -1,0 +1,93 @@
+{
+  "schema": "monster_v1",
+  "id": "giant_bat",
+  "name": {
+    "ko": "큰박쥐",
+    "en": "Giant Bat"
+  },
+  "size": "large",
+  "creature_type": "beast",
+  "cr": 0.25,
+  "xp": 50,
+  "level": 1,
+  "xp_category": "pack",
+  "proficiency_bonus": 2,
+  "ac": 13,
+  "hp": 22,
+  "speed_tiles": 2,
+  "abilities": {
+    "str": 15,
+    "dex": 16,
+    "con": 11,
+    "int": 2,
+    "wis": 12,
+    "cha": 6
+  },
+  "saves": {
+    "str": 2,
+    "dex": 3,
+    "con": 0,
+    "int": -4,
+    "wis": 1,
+    "cha": -2
+  },
+  "senses": {
+    "darkvision_tiles": 24
+  },
+  "fly_tiles": 12,
+  "actions": [
+    {
+      "id": "bite",
+      "name": {
+        "ko": "물기",
+        "en": "Bite"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d6+3",
+          "damage_type": "piercing"
+        }
+      ]
+    }
+  ],
+  "traits": [
+    {
+      "id": "flyby",
+      "name": {
+        "ko": "스쳐 날기",
+        "en": "Flyby"
+      }
+    }
+  ],
+  "weight_kg": 30,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "body": "bird",
+      "skin": "#3e3230",
+      "skin2": "#6e5648",
+      "hair": "#5a3e3c",
+      "shape": {
+        "len": 8,
+        "girth": 4,
+        "leg": 5,
+        "head_r": 3.4,
+        "wing": 21
+      },
+      "anatomy": {
+        "skull": "bat"
+      },
+      "eye_color": "#e8a030"
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "skirmisher"
+  },
+  "source": "SRD 5.2.1"
+}

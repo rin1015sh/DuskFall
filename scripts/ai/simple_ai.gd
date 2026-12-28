@@ -409,6 +409,7 @@ static func _melee_pick(world: Dictionary, m: Node, foe: Node, dist: int) -> Str
 				and absi(grid.elevation(m) - grid.elevation(foe)) <= 1:
 			cands.append(a["id"])
 		elif a["type"] == "save" and a.get("replaces_attack", false) and a["id"] in multi and int(m.cooldowns.get(a["id"], 0)) == 0 \
+				and (not a.get("needs_held", false) or MonsterTricks.holds(m, foe)) \
 				and dist <= maxi(int(a.get("range_tiles", 1)) if typeof(a.get("range_tiles", 1)) != TYPE_ARRAY else int(a["range_tiles"][0]), 1) \
 				and grid.can_see(m, foe) and _area_ok(world, m, a, foe):
 			cands.append(a["id"])

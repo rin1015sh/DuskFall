@@ -216,7 +216,7 @@ const MONSTER_PASS := ["body_mul", "eye_color", "eye_doll", "horn_color", "bare"
 
 ## 짐승·괴물 인형(beast_rig.gd)으로 그릴 모습인가: body가 아래 다섯 중 하나일 때만(모르는 값은 사람형 — 2026-12-23 버그: 생성한 캐릭터의
 ## 체형 body_m·body_f를 짐승으로 봤다)
-const BEAST_BODIES := ["quad", "spider", "bird", "vortex", "worm"]
+const BEAST_BODIES := ["quad", "spider", "bird", "vortex", "worm", "ooze"]
 
 
 static func is_beast(lk: Dictionary) -> bool:

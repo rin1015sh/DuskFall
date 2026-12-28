@@ -9,6 +9,8 @@
  "seed": 1207,
  "light": "bright",
  "zones": [
+  {"id": "nh_lions", "points": [[14, 80], [27, 80], [27, 91], [14, 91]]},
+  {"id": "nh_scorpion", "points": [[63, 71], [76, 71], [76, 82], [63, 82]]},
   {"id": "noon_vault", "points": [[124, 2], [150, 2], [150, 20], [124, 20]]},
   {"id": "pilgrim_eaves", "points": [[27, 62], [62, 64], [62, 79], [42, 81], [27, 79]]},
   {"id": "broken_stairs", "points": [[33, 49], [44, 49], [44, 60], [33, 60]]},
@@ -18,6 +20,13 @@
   {"id": "wyvern_nest", "points": [[57, 20], [78, 18], [79, 47], [59, 47]]}
  ],
  "spawns": [
+  {"id": "nh_lions_2", "cell": [17, 86], "monster": "lion", "faction": "nh_lions", "facing": [-1, 0]},
+  {"id": "nh_lions_1", "cell": [23, 87], "monster": "lion", "faction": "nh_lions", "facing": [-1, 0]},
+  {"id": "nh_lions_0", "cell": [20, 84], "monster": "lion", "faction": "nh_lions", "facing": [-1, 0]},
+  {"id": "nh_scorpion_3", "cell": [66, 77], "monster": "giant_lizard", "faction": "nh_scorpion", "facing": [-1, 0]},
+  {"id": "nh_scorpion_2", "cell": [72, 77], "monster": "giant_lizard", "faction": "nh_scorpion", "facing": [-1, 0]},
+  {"id": "nh_scorpion_1", "cell": [70, 73], "monster": "rust_monster", "faction": "nh_scorpion", "facing": [-1, 0]},
+  {"id": "nh_scorpion_0", "cell": [69, 76], "monster": "giant_scorpion", "faction": "nh_scorpion", "facing": [-1, 0]},
   {"id": "fighter", "cell": [39, 87]},
   {"id": "rogue", "cell": [40, 87]},
   {"id": "cleric", "cell": [39, 88]},
@@ -71,6 +80,8 @@
   {"cell": [41, 90], "to": "ember_road", "spawn": "noonhold_entry", "name": {"ko": "언덕길로", "en": "To the Hill Road"}}
  ],
  "objects": [
+  {"id": "nh_lions_crate", "cell": [21, 88], "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 49, "raw_steak": 2, "elixir_of_heroism": 1}},
+  {"id": "nh_scorpion_crate", "cell": [70, 79], "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 57, "antidote": 2, "quarterstaff": 1}},
   {"id": "mirror_rooster", "cell": [31, 44], "material": "metal", "hp": 30, "ac": 19, "blocks_movement": true, "art": "great_mirror.dormant", "lever": {"on": false, "verb": {"ko": "수탉 거울 돌리기", "en": "Turn the mirror of the rooster"}, "art_off": "great_mirror.dormant", "art_on": "great_mirror.active", "links": [{"sequence": "noon_mirrors", "step": 1, "of": 7, "flag": "nh_mirrors_aligned", "wrong": [{"surface": "fire", "cell": [40, 39], "radius": 1}], "note": {"ko": "일곱 빛이 바위틈 한 점에 모입니다. 안쪽에서 빗장이 녹아 떨어집니다", "en": "Seven beams meet at one point in the cleft. Inside, a bar melts and drops"}}], "once": true}},
   {"id": "mirror_dew", "cell": [49, 36], "material": "metal", "hp": 30, "ac": 19, "blocks_movement": true, "art": "great_mirror.dormant", "lever": {"on": false, "verb": {"ko": "이슬 거울 돌리기", "en": "Turn the mirror of the dew"}, "art_off": "great_mirror.dormant", "art_on": "great_mirror.active", "links": [{"sequence": "noon_mirrors", "step": 2, "of": 7, "flag": "nh_mirrors_aligned", "wrong": [{"surface": "fire", "cell": [40, 39], "radius": 1}], "note": {"ko": "일곱 빛이 바위틈 한 점에 모입니다. 안쪽에서 빗장이 녹아 떨어집니다", "en": "Seven beams meet at one point in the cleft. Inside, a bar melts and drops"}}], "once": true}},
   {"id": "mirror_plough", "cell": [31, 36], "material": "metal", "hp": 30, "ac": 19, "blocks_movement": true, "art": "great_mirror.dormant", "lever": {"on": false, "verb": {"ko": "쟁기 거울 돌리기", "en": "Turn the mirror of the plough"}, "art_off": "great_mirror.dormant", "art_on": "great_mirror.active", "links": [{"sequence": "noon_mirrors", "step": 3, "of": 7, "flag": "nh_mirrors_aligned", "wrong": [{"surface": "fire", "cell": [40, 39], "radius": 1}], "note": {"ko": "일곱 빛이 바위틈 한 점에 모입니다. 안쪽에서 빗장이 녹아 떨어집니다", "en": "Seven beams meet at one point in the cleft. Inside, a bar melts and drops"}}], "once": true}},
@@ -91,6 +102,8 @@
   {"cell": [59, 75], "id": "eaves_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"white_bread": 2, "gold": 8}}
  ],
  "examines": [
+  {"id": "nh_lions_sign", "cell": [15, 87], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "닳은 바위", "en": "A Worn Rock"}, "success": {"text": {"ko": "바위 윗면이 반들반들합니다. 오래 누워 있던 자리입니다. 옆에 순례자 지팡이가 이쑤시개처럼 씹혀 있습니다.", "en": "The top of the rock's been polished smooth by something that lies here a lot. A pilgrim's staff beside it has been chewed like a toothpick."}}, "fail": {"text": {"ko": "볕이 잘 드는 바위입니다.", "en": "A rock in a sunny spot."}}},
+  {"id": "nh_scorpion_sign", "cell": [64, 79], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "붉은 가루가 된 칼", "en": "A Sword Gone to Red Dust"}, "success": {"text": {"ko": "자루와 가죽끈은 멀쩡한데 날이 있던 자리에 붉은 가루만 칼 모양으로 남았습니다.", "en": "The grip and the leather are fine. Where the blade should be, there's just red dust in the shape of one."}}, "fail": {"text": {"ko": "칼자루 하나가 떨어져 있습니다.", "en": "A sword hilt lies on the ground."}}},
   {"id": "stair_shoes", "cell": [42, 61], "ability": "wis", "skill": "insight", "dc": 10, "name": {"ko": "계단에 놓인 신발", "en": "Shoes on the Stair"}, "success": {"text": {"ko": "계단 끝에 아이 신 한 켤레가 앞코를 아래로 두고 놓여 있습니다. 올라가던 아이가 벗었다면 반대로 놓였을 겁니다. 누군가 위에서 가지고 내려와, 돌아가라고 놓아 둔 겁니다.", "en": "A child's shoes stand at the edge of the stair with the toes pointing down. If the child had taken them off on the way up, they'd face the other way. Someone carried them down from above and put them here to say: go back."}, "unlock": ["nh_shoes_stair"]}, "fail": {"text": {"ko": "계단 끝에 아이 신 한 켤레가 가지런합니다. 벗어 던진 것이 아니라 누가 놓아 둔 모양새입니다. 그런데 신 주인은 보이지 않습니다.", "en": "A child's shoes sit side by side at the edge of the stair. Nobody kicked these off. They were placed here. But there's no child in sight."}, "unlock": ["nh_shoes_stair"]}},
   {"id": "mirror_verse", "cell": [40, 46], "ability": "int", "skill": "religion", "dc": 10, "name": {"ko": "뜰 어귀의 비문", "en": "The Verse at the Court Gate"}, "success": {"text": {"ko": "뜰 어귀의 비문은 해 뜰 때부터 정오까지의 하루를 읊고 있습니다. 「먼저 우는 것은 볏이 붉다. 그 눈물이 풀잎에서 마르면 쇠가 흙을 연다. 목마른 이들이 줄을 서고, 고양이가 뜨거워서 내려온다. 발이 저를 밟으면, 쇠가 열두 번 운다.」 거울 등에는 그림이 하나씩 새겨져 있습니다. 수탉, 이슬, 쟁기, 두레박, 기와, 그림자, 종입니다.", "en": "The verse at the mouth of the court tells a day, from dawn to noon. \"First cries the one with the red comb. When its tears have dried from the grass, iron opens the earth. The thirsty stand in line, and the cat comes down because it burns. When your feet stand upon yourself, iron cries twelve times.\" There's a picture carved on the back of each mirror: a rooster, dew, a plough, a well bucket, a roof tile, a shadow and a bell."}}, "fail": {"text": {"ko": "뜰 어귀에 비문이 있습니다. 「먼저 우는 것은 볏이 붉다. 그 눈물이 풀잎에서 마르면 쇠가 흙을 연다. 목마른 이들이 줄을 서고, 고양이가 뜨거워서 내려온다. 발이 저를 밟으면, 쇠가 열두 번 운다.」 거울 등마다 다른 그림이 새겨져 있는데, 비문과 무슨 사이인지는 모르겠습니다.", "en": "There's a verse at the mouth of the court. \"First cries the one with the red comb. When its tears have dried from the grass, iron opens the earth. The thirsty stand in line, and the cat comes down because it burns. When your feet stand upon yourself, iron cries twelve times.\" Each mirror has a different picture carved on its back, but you can't see what they have to do with the verse."}}},
   {"id": "gorge_ash", "cell": [15, 68], "ability": "int", "skill": "investigation", "dc": 11, "name": {"ko": "협곡에 쌓인 재", "en": "Ash in the Gorge"}, "success": {"text": {"ko": "불 피운 흔적도 없는 협곡 바닥에 재가 무릎까지 쌓여 있습니다. 모두 위쪽 바위 구멍에서 떨어진 겁니다. 사람 하나는 기어들 만한 구멍이고, 밧줄 고리도 아직 박혀 있습니다. 재를 헤치자 [red]허리띠 죔쇠[/red]가 나옵니다.", "en": "Ash lies knee-deep on the gorge floor, though no fire was ever lit here. It all fell from a hole in the rock above. The hole is wide enough to crawl through, and there's still a rope ring set beside it. You stir the ash and turn up [red]a belt buckle[/red]."}, "unlock": ["nh_ash_seen"]}, "fail": {"text": {"ko": "협곡 바닥에 재가 무릎까지 쌓였는데, 여기서 불을 피운 자국은 없습니다. 위쪽 바위에는 시커먼 구멍이 하나 보입니다.", "en": "The gorge floor is knee-deep in ash, but nothing was ever burned here. Up in the rock above, you can see a single black hole."}, "unlock": ["nh_ash_seen"]}},
@@ -163,6 +176,8 @@
   {"cell": [78, 60], "flags": ["impassable"]}
  ],
  "discoveries": [
+  {"zone": "nh_lions", "size": "small", "name": {"ko": "해바라기하는 짐승들", "en": "Beasts in the Sun"}},
+  {"zone": "nh_scorpion", "size": "small", "name": {"ko": "녹가루 쌓인 비탈", "en": "The Rust-Dusted Slope"}},
   {"zone": "noon_vault", "size": "small", "name": {"ko": "해가 세 든 방", "en": "The Room the Sun Rents"}},
   {"zone": "pilgrim_eaves", "size": "small", "name": {"ko": "순례자 처마", "en": "The Pilgrims' Eaves"}},
   {"zone": "broken_stairs", "size": "small", "name": {"ko": "무너진 아랫계단", "en": "The Broken Stair"}},
@@ -175,6 +190,8 @@
   {"zone": "ash_cellar", "size": "small", "name": {"ko": "재 창고", "en": "The Ash Cellar"}}
  ],
  "zone_rewards": [
+  {"zone": "nh_lions", "step": "combat_close_main"},
+  {"zone": "nh_scorpion", "step": "combat_close_main"},
   {"zone": "noon_vault", "step": "combat_close_booster"},
   {"zone": "broken_stairs", "step": "combat_close_booster"},
   {"zone": "dry_gorge", "step": "combat_close_booster"},

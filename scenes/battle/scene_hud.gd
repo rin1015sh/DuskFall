@@ -561,7 +561,7 @@ func _on_explore_button(id: String) -> void:
 		"save":
 			s.flow._save()
 		"load":
-			s.save_win.open(SaveGame.can_save(s.world))
+			s.save_win.open(SaveGame.can_save(s.world), true)
 
 
 ## 레벨 업 창(BG3식 — scenes/ui/level_up_window.gd: 직업·하위 직업·기능·재주·주문을 단계로 고르고 확정).

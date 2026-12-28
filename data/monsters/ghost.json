@@ -1,0 +1,145 @@
+{
+  "schema": "monster_v1",
+  "id": "ghost",
+  "name": {
+    "ko": "유령",
+    "en": "Ghost"
+  },
+  "size": "medium",
+  "creature_type": "undead",
+  "cr": 4,
+  "xp": 1100,
+  "level": 6,
+  "xp_category": "elite",
+  "proficiency_bonus": 2,
+  "ac": 11,
+  "hp": 45,
+  "speed_tiles": 1,
+  "abilities": {
+    "str": 7,
+    "dex": 13,
+    "con": 10,
+    "int": 10,
+    "wis": 12,
+    "cha": 17
+  },
+  "saves": {
+    "str": -2,
+    "dex": 1,
+    "con": 0,
+    "int": 0,
+    "wis": 1,
+    "cha": 3
+  },
+  "resistances": [
+    "acid",
+    "bludgeoning",
+    "cold",
+    "fire",
+    "lightning",
+    "piercing",
+    "slashing",
+    "thunder"
+  ],
+  "immunities": [
+    "necrotic",
+    "poison"
+  ],
+  "condition_immunities": [
+    "charmed",
+    "frightened",
+    "paralyzed",
+    "petrified",
+    "poisoned",
+    "prone",
+    "restrained"
+  ],
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "fly_tiles": 8,
+  "hover": true,
+  "actions": [
+    {
+      "id": "withering_touch",
+      "name": {
+        "ko": "시드는 손길",
+        "en": "Withering Touch"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "3d10+3",
+          "damage_type": "necrotic"
+        }
+      ]
+    },
+    {
+      "id": "horrific_visage",
+      "name": {
+        "ko": "끔찍한 얼굴",
+        "en": "Horrific Visage"
+      },
+      "type": "save",
+      "ability": "wis",
+      "dc": 13,
+      "area": {
+        "shape": "cone",
+        "length_tiles": 6
+      },
+      "range_tiles": 6,
+      "fail": [
+        {
+          "type": "damage",
+          "dice": "2d6+3",
+          "damage_type": "psychic"
+        },
+        {
+          "type": "apply_condition",
+          "id": "frightened",
+          "turns": 1
+        }
+      ],
+      "recharge": "6"
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "withering_touch"
+    ]
+  },
+  "weight_kg": 1,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#c8d8e0",
+      "hair": "#00000000",
+      "anatomy": {
+        "skull": "shade",
+        "feet": "none",
+        "hands": "claw",
+        "weight": "float",
+        "body": [
+          "wraith"
+        ]
+      },
+      "tunic": "#a8bcc8",
+      "eye_color": "#ffffff",
+      "arms_forward": true,
+      "eye_doll": {
+        "white": false
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "assassin"
+  },
+  "notes_ko": "빙의는 뺐다(플레이어 몸을 빼앗는 창구가 없다). 끔찍한 얼굴 60피트 → 6칸.",
+  "source": "SRD 5.2.1"
+}

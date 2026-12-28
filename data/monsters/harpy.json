@@ -1,0 +1,123 @@
+{
+  "schema": "monster_v1",
+  "id": "harpy",
+  "name": {
+    "ko": "하피",
+    "en": "Harpy"
+  },
+  "size": "medium",
+  "creature_type": "monstrosity",
+  "cr": 1,
+  "xp": 200,
+  "level": 3,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 11,
+  "hp": 38,
+  "speed_tiles": 4,
+  "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 12,
+    "int": 7,
+    "wis": 10,
+    "cha": 13
+  },
+  "saves": {
+    "str": 1,
+    "dex": 1,
+    "con": 1,
+    "int": -2,
+    "wis": 0,
+    "cha": 1
+  },
+  "fly_tiles": 8,
+  "actions": [
+    {
+      "id": "claw",
+      "name": {
+        "ko": "할퀴기",
+        "en": "Claw"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 3,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d4+1",
+          "damage_type": "slashing"
+        }
+      ]
+    },
+    {
+      "id": "luring_song",
+      "name": {
+        "ko": "홀리는 노래",
+        "en": "Luring Song"
+      },
+      "type": "save",
+      "ability": "wis",
+      "dc": 11,
+      "area": {
+        "shape": "sphere",
+        "radius_tiles": 8
+      },
+      "range_tiles": 0,
+      "fail": [
+        {
+          "type": "apply_condition",
+          "id": "lured",
+          "turns": 10,
+          "repeat_save": {
+            "ability": "wis",
+            "dc": 11
+          }
+        },
+        {
+          "type": "push",
+          "toward": true,
+          "tiles": 3
+        }
+      ],
+      "recharge": "6"
+    }
+  ],
+  "weight_kg": 45,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#c09a84",
+      "hair": "#5a4650",
+      "anatomy": {
+        "feet": "claw",
+        "hands": "claw",
+        "weight": "light",
+        "body": [
+          "feathers"
+        ],
+        "stance": {
+          "crouch": 16,
+          "arms": 18,
+          "neck": 10
+        }
+      },
+      "tunic": "#4a3a44",
+      "extras": [
+        "wings"
+      ],
+      "wing_color": "#5a4650",
+      "wing_span": 22,
+      "armor": "leather_armor",
+      "hair_style": "hair_long",
+      "eye_color": "#e0d040"
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "assassin"
+  },
+  "notes_ko": "홀리는 노래: 원문 300피트 → 8칸, 매 턴 끌려가는 대신 처음에 3칸 끌려온다.",
+  "source": "SRD 5.2.1"
+}

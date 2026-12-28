@@ -50,6 +50,8 @@ static func use(world: Dictionary, m: Node, phase: String, foe: Node) -> bool:
 
 
 static func _save(world: Dictionary, m: Node, b: Dictionary, foe: Node) -> bool:
+	if b.has("needs_condition") and not foe.has_condition(str(b["needs_condition"])):
+		return false  # 넘어진 상대만 짓밟는다(매머드)
 	var held: Array = b.get("fail", []).filter(func(e: Dictionary) -> bool: return e["type"] == "apply_condition")
 	if held.any(func(e: Dictionary) -> bool: return foe.has_condition(str(e["id"]))):
 		return false

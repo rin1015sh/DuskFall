@@ -85,7 +85,7 @@ static func _swarm(world: Dictionary, c: Node, t: Node) -> void:
 			if not Resolver.saving_throw(t, "con", dc, {"source": c})["success"]:
 				t.apply_condition("blinded", 1, c)
 				if mighty:
-					t.apply_condition("slowed", 1, c)
+					t.apply_condition("time_drag", 1, c)
 		"bees":
 			if not Resolver.saving_throw(t, "str", dc, {"source": c})["success"]:
 				load("res://scripts/rules/combat.gd")._push_up_to(world, c, t, 3)

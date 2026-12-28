@@ -1,0 +1,94 @@
+{
+  "schema": "monster_v1",
+  "id": "giant_wasp",
+  "name": {
+    "ko": "큰말벌",
+    "en": "Giant Wasp"
+  },
+  "size": "medium",
+  "creature_type": "beast",
+  "cr": 0.5,
+  "xp": 100,
+  "level": 2,
+  "xp_category": "pack",
+  "proficiency_bonus": 2,
+  "ac": 13,
+  "hp": 22,
+  "speed_tiles": 2,
+  "abilities": {
+    "str": 10,
+    "dex": 14,
+    "con": 10,
+    "int": 1,
+    "wis": 10,
+    "cha": 3
+  },
+  "saves": {
+    "str": 0,
+    "dex": 2,
+    "con": 0,
+    "int": -5,
+    "wis": 0,
+    "cha": -4
+  },
+  "fly_tiles": 10,
+  "actions": [
+    {
+      "id": "sting",
+      "name": {
+        "ko": "독침",
+        "en": "Sting"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 4,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d6+2",
+          "damage_type": "piercing"
+        },
+        {
+          "dice": "2d4",
+          "damage_type": "poison"
+        }
+      ]
+    }
+  ],
+  "traits": [
+    {
+      "id": "flyby",
+      "name": {
+        "ko": "스쳐 날기",
+        "en": "Flyby"
+      }
+    }
+  ],
+  "weight_kg": 25,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "body": "bird",
+      "skin": "#3a2a1c",
+      "skin2": "#d8a020",
+      "hair": "#d8d8c8",
+      "shape": {
+        "len": 8,
+        "girth": 3.6,
+        "leg": 5,
+        "head_r": 3,
+        "wing": 13
+      },
+      "anatomy": {
+        "skull": "wasp"
+      },
+      "eye_color": "#b03020"
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "skirmisher"
+  },
+  "source": "SRD 5.2.1"
+}

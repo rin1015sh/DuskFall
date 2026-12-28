@@ -11,6 +11,8 @@ static var music := 0.7   # 0~1(음악 버스)
 static var shake := 1.0   # 화면 흔들림 0(끔)·0.5·1
 static var text_speed := 0.5  # 글자 나오는 빠르기 0(느림)~1(한꺼번에)
 static var voice := 0.6       # 글자 소리 0(끔)~1
+static var brightness := 0.5   # 맵 화면 밝기 0(어둡게)·0.5(만든 그대로)·1(밝게)
+static var text_size := 0.0    # 읽는 글(대화·편지·일지·자막) 크기 0(보통)·0.5·1(크게)
 static var fullscreen := false
 static var _loaded := false
 
@@ -28,6 +30,8 @@ static func load_settings() -> void:
 	shake = clampf(float(cf.get_value("game", "shake", shake)), 0.0, 1.0)
 	text_speed = clampf(float(cf.get_value("game", "text_speed", text_speed)), 0.0, 1.0)
 	voice = clampf(float(cf.get_value("game", "voice", voice)), 0.0, 1.0)
+	brightness = clampf(float(cf.get_value("game", "brightness", brightness)), 0.0, 1.0)
+	text_size = clampf(float(cf.get_value("game", "text_size", text_size)), 0.0, 1.0)
 	fullscreen = bool(cf.get_value("game", "fullscreen", fullscreen))
 
 
@@ -39,6 +43,8 @@ static func save_settings() -> void:
 	cf.set_value("game", "shake", shake)
 	cf.set_value("game", "text_speed", text_speed)
 	cf.set_value("game", "voice", voice)
+	cf.set_value("game", "brightness", brightness)
+	cf.set_value("game", "text_size", text_size)
 	cf.set_value("game", "fullscreen", fullscreen)
 	cf.save(PATH)
 
@@ -46,6 +52,17 @@ static func save_settings() -> void:
 ## 글자 빠르기 배율: 0 → 0.5배, 0.5 → 1배, 1 직전 → 2.7배(1이면 한꺼번에)
 static func type_rate() -> float:
 	return lerpf(0.5, 1.0, text_speed * 2.0) if text_speed <= 0.5 else lerpf(1.0, 2.7, (text_speed - 0.5) * 2.0)
+
+
+## 밝기 → 셰이더의 감마(1 = 그대로, 작을수록 어두운 데가 살아난다)
+static func gamma() -> float:
+	return pow(2.0, (0.5 - brightness) * 1.2)
+
+
+## 읽는 글의 크기: 보통 1배 · 1.15배 · 1.3배
+static func reading_px(px: int) -> int:
+	load_settings()
+	return roundi(px * (1.0 + 0.3 * text_size))
 
 
 ## 지금 값을 게임에 적용(언어·소리·화면)

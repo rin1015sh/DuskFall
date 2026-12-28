@@ -6,6 +6,7 @@ extends Node
 
 const Dialogue := preload("res://scripts/rules/dialogue.gd")
 const ScreenLook := preload("res://scenes/battle/screen_look.gd")
+const Settings := preload("res://scenes/ui/game_settings.gd")
 const SEC := 2.5
 const AREA_SEC := 1.4
 
@@ -15,6 +16,7 @@ var pixel: Variant
 var instant := false  # 캡처: 바로 그 빛으로
 var focus: Callable = Callable()  # → 지금 보는 칸(Vector2i)
 var _base := 1.0
+var _gamma := 1.0
 var _sat := 1.0
 var _now := {"exposure": 1.0, "tint": Vector3.ONE, "shadow": Vector3.ONE, "sat": 1.0}
 var _picks := [-1, -1]
@@ -33,13 +35,22 @@ func setup(v: Node3D, w: Dictionary, px: Variant) -> void:
 		_base = float(p.get("exposure", 1.0))
 		_sat = float(p.get("saturation", 1.12))
 	refresh(true)
+	_brightness()
 
 
 func _process(delta: float) -> void:
 	_t += delta
 	if _t > 0.2:
 		_t = 0.0
+		_brightness()
 		refresh(false)
+
+
+## 설정의 화면 밝기(움직이는 동안에도 바로)
+func _brightness() -> void:
+	if pixel != null and pixel._post != null and not is_equal_approx(_gamma, Settings.gamma()):
+		_gamma = Settings.gamma()
+		(pixel._post as ShaderMaterial).set_shader_parameter("user_gamma", _gamma)
 
 
 func _cell() -> Vector2i:

@@ -37,7 +37,7 @@ const LIP := 1.35
 
 
 static func clear_front(mv, node: Node3D) -> void:
-	var sp: Variant = node.get_meta("sprite", null)
+	var sp: Variant = node.get_meta("sprite") if node.has_meta("sprite") else null
 	if not (sp is SpriteBase3D) or String(node.get_meta("kit_layer", "stand")) != "stand":
 		return
 	var s := sp as SpriteBase3D
@@ -244,8 +244,8 @@ static func _stub(m, n: Node3D, down: bool) -> void:
 		if not solid:
 			s.scale.y = V.UPRIGHT / n.scale.y * n.scale.x  # 부모 배율이 한 번 더 곱해진다
 		s.scale.x = 1.0
-		var tint: Variant = n.get_meta("sprite", null)
-		if tint is SpriteBase3D and s.get_meta("sprite", null) is SpriteBase3D:
+		var tint: Variant = n.get_meta("sprite") if n.has_meta("sprite") else null
+		if tint is SpriteBase3D and (s.get_meta("sprite") if s.has_meta("sprite") else null) is SpriteBase3D:
 			(s.get_meta("sprite") as SpriteBase3D).modulate = (tint as SpriteBase3D).modulate
 	_show(n, not down)
 	if st != null:

@@ -7,6 +7,7 @@ signal closed
 
 const S := preload("res://scenes/ui/ui_style.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
+const Settings := preload("res://scenes/ui/game_settings.gd")
 const PAPER := "res://assets/ui/letter/paper.webp"
 const INK := Color("2e2115")
 const INK_DIM := Color("6a4d2e")
@@ -91,8 +92,8 @@ func _line(bb: String, align: HorizontalAlignment, col: Color, px: int) -> void:
 	bold.variation_embolden = 0.8
 	l.add_theme_font_override("normal_font", S.title_font())
 	l.add_theme_font_override("bold_font", bold)
-	l.add_theme_font_size_override("normal_font_size", px)
-	l.add_theme_font_size_override("bold_font_size", px)
+	l.add_theme_font_size_override("normal_font_size", Settings.reading_px(px))
+	l.add_theme_font_size_override("bold_font_size", Settings.reading_px(px))
 	l.add_theme_color_override("default_color", col)
 	l.add_theme_constant_override("line_separation", 7)
 	l.text = bb

@@ -87,14 +87,17 @@ static func _label(text: String, size: int = 16, col: Color = S.TEXT) -> Label:
 
 
 # ── 설정: 언어·소리·화면·개발 ───────────────────────
-static func options(menu: Control) -> Control:
+## in_game = 게임 도중(저장 창에서): 언어·개발 맵은 메인 메뉴에서만 바꾼다
+static func options(menu: Control, in_game: bool = false) -> Control:
 	Settings.load_settings()
 	var fr := _frame(menu, "menu_options")
 	var body: VBoxContainer = fr[1]
-	body.add_child(_label(UiText.t("opt_lang"), 17, S.GOLD_SOFT))
 	var lrow := HBoxContainer.new()
 	lrow.add_theme_constant_override("separation", 8)
+	if not in_game:
+		body.add_child(_label(UiText.t("opt_lang"), 17, S.GOLD_SOFT))
 	body.add_child(lrow)
+	lrow.visible = not in_game
 	for pair: Array in [["ko", "한국어"], ["en", "English"]]:
 		var b := Button.new()
 		b.text = pair[1]
@@ -111,7 +114,7 @@ static func options(menu: Control) -> Control:
 			menu.refresh_texts()
 			menu._open_panel(options(menu)))
 		lrow.add_child(b)
-	var grid := GridContainer.new()  # 막대 다섯 — 두 줄로(작은 화면에서도 한눈에)
+	var grid := GridContainer.new()  # 막대 일곱 — 두 줄로(작은 화면에서도 한눈에)
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 36)
 	body.add_child(grid)
@@ -120,7 +123,9 @@ static func options(menu: Control) -> Control:
 			["opt_music", Settings.music, func(v: float) -> void: Settings.music = v, 5],
 			["opt_text_speed", Settings.text_speed, func(v: float) -> void: Settings.text_speed = v, 25],
 			["opt_voice", Settings.voice, func(v: float) -> void: Settings.voice = v, 5],
-			["opt_shake", Settings.shake, func(v: float) -> void: Settings.shake = v, 50]]:
+			["opt_shake", Settings.shake, func(v: float) -> void: Settings.shake = v, 50],
+			["opt_brightness", Settings.brightness, func(v: float) -> void: Settings.brightness = v, 10],
+			["opt_text_size", Settings.text_size, func(v: float) -> void: Settings.text_size = v, 50]]:
 		var cell := VBoxContainer.new()
 		cell.add_child(_label(UiText.t(row[0]), 16, S.GOLD_SOFT))
 		cell.add_child(_slider(row[1], row[2], row[3]))
@@ -140,6 +145,8 @@ static func options(menu: Control) -> Control:
 			Settings.apply()
 			Settings.save_settings())
 		body.add_child(fs)
+	if in_game:
+		return fr[0]
 	body.add_child(HSeparator.new())
 	body.add_child(_label(UiText.t("opt_dev"), 15, S.TEXT_DIM))
 	var dev := Button.new()

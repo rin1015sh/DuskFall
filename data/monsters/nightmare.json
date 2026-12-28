@@ -1,0 +1,99 @@
+{
+  "schema": "monster_v1",
+  "id": "nightmare",
+  "name": {
+    "ko": "나이트메어",
+    "en": "Nightmare"
+  },
+  "size": "large",
+  "creature_type": "fiend",
+  "cr": 3,
+  "xp": 700,
+  "level": 5,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 13,
+  "hp": 68,
+  "speed_tiles": 12,
+  "abilities": {
+    "str": 18,
+    "dex": 15,
+    "con": 16,
+    "int": 10,
+    "wis": 13,
+    "cha": 15
+  },
+  "saves": {
+    "str": 4,
+    "dex": 2,
+    "con": 3,
+    "int": 0,
+    "wis": 1,
+    "cha": 2
+  },
+  "immunities": [
+    "fire"
+  ],
+  "fly_tiles": 18,
+  "hover": true,
+  "actions": [
+    {
+      "id": "hooves",
+      "name": {
+        "ko": "발굽",
+        "en": "Hooves"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 6,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d8+4",
+          "damage_type": "bludgeoning"
+        },
+        {
+          "dice": "3d6",
+          "damage_type": "fire"
+        }
+      ]
+    }
+  ],
+  "weight_kg": 550,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "body": "quad",
+      "skin": "#1c181e",
+      "skin2": "#3a2a30",
+      "hair": "#ff7a28",
+      "shape": {
+        "len": 23,
+        "girth": 5.8,
+        "leg": 15,
+        "leg_r": 1.6,
+        "neck": 10,
+        "neck_tilt": 38,
+        "head_r": 3.6,
+        "snout": 4.8,
+        "tail": 14
+      },
+      "skin_kind": "fur",
+      "eye_color": "#ff5020",
+      "anatomy": {
+        "skull": "equine",
+        "feet": "hoof",
+        "tail": "brush",
+        "body": [
+          "bristle"
+        ]
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "brute"
+  },
+  "source": "SRD 5.2.1"
+}

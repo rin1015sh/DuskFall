@@ -10,7 +10,11 @@ def write(commit):
     for k, f in FILES.items():
         x = json.load(open(os.path.join(ARC, f), encoding='utf-8'))
         open(os.path.join(D, k + '.js'), 'w', encoding='utf-8').write('ARCHIVE.put(%s,%s);\n' % (json.dumps(k), json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('\u2028', ' ').replace('\u2029', ' ')))
-    open(os.path.join(D, 'manifest.js'), 'w', encoding='utf-8').write('const MANIFEST=%s;\n' % json.dumps(dict(files=FILES, date='게임 커밋 ' + commit), ensure_ascii=False))
+    a = os.path.join(ARC, 'explorer', 'monsters', 'index.json')  # b_monster_art.py가 적은 그림 크기
+    art = json.load(open(a)) if os.path.exists(a) else {}
+    cj = json.load(open(ROOT + '/data/rules/conditions.json', encoding='utf-8'))
+    cond = {x['id']: x['name']['ko'] for x in next(v for v in cj.values() if isinstance(v, list))}
+    open(os.path.join(D, 'manifest.js'), 'w', encoding='utf-8').write('const MANIFEST=%s;\n' % json.dumps(dict(files=FILES, date='게임 커밋 ' + commit, mon_art=art, cond=cond), ensure_ascii=False, separators=(',', ':')))
 
 
 if __name__ == '__main__':

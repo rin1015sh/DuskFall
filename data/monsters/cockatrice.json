@@ -1,0 +1,97 @@
+{
+  "schema": "monster_v1",
+  "id": "cockatrice",
+  "name": {
+    "ko": "코카트리스",
+    "en": "Cockatrice"
+  },
+  "size": "small",
+  "creature_type": "monstrosity",
+  "cr": 0.5,
+  "xp": 100,
+  "level": 2,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 11,
+  "hp": 22,
+  "speed_tiles": 4,
+  "abilities": {
+    "str": 6,
+    "dex": 12,
+    "con": 12,
+    "int": 2,
+    "wis": 13,
+    "cha": 5
+  },
+  "saves": {
+    "str": -2,
+    "dex": 1,
+    "con": 1,
+    "int": -4,
+    "wis": 1,
+    "cha": -3
+  },
+  "condition_immunities": [
+    "petrified"
+  ],
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "fly_tiles": 8,
+  "actions": [
+    {
+      "id": "petrifying_bite",
+      "name": {
+        "ko": "굳히는 부리",
+        "en": "Petrifying Bite"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 3,
+      "reach_tiles": 1,
+      "damage": [],
+      "on_hit": [
+        {
+          "type": "apply_condition",
+          "id": "stiffening",
+          "turns": 10,
+          "repeat_save": {
+            "ability": "con",
+            "dc": 11,
+            "on_fail_apply": "petrified"
+          },
+          "save": {
+            "ability": "con",
+            "dc": 11
+          }
+        }
+      ]
+    }
+  ],
+  "weight_kg": 4,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "body": "bird",
+      "skin": "#8a8a5a",
+      "skin2": "#c8c098",
+      "hair": "#5a5a38",
+      "shape": {
+        "len": 9,
+        "girth": 3.8,
+        "leg": 6,
+        "head_r": 2.8,
+        "wing": 9,
+        "tail": 11
+      },
+      "eye_color": "#70ff80",
+      "horn_color": "#c05030"
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "skirmisher"
+  },
+  "source": "SRD 5.2.1"
+}

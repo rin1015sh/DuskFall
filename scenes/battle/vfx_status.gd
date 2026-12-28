@@ -14,7 +14,8 @@ const FX := {
 	"wet": ["st_wet", false], "chilled": ["st_slowed", false], "frozen": ["st_glow_cold", false], "electrocuted": ["st_stunned", true],
 	"burning": ["st_burning", false], "acid": ["st_poisoned", false], "hobbled": ["st_slowed", false],
 	# 주문
-	"outlined": ["st_mark_holy", true], "slowed": ["st_slowed", true], "enfeebled": ["st_cursed", false], "sanctuary_ward": ["st_glow_holy", false],
+	"outlined": ["st_mark_holy", true], "slowed": ["st_slowed", true], "time_drag": ["st_slowed", true], "frost_stiff": ["st_glow_cold", false], "heavy_step": ["st_slowed", false], "miasma": ["st_poisoned", false], "war_cry": ["st_rage", false],
+	"stiffening": ["st_slowed", false], "bled_dry": ["st_bleeding", false], "lured": ["st_charmed", true], "engulfed": ["st_poisoned", false], "wracked": ["st_poisoned", false], "sapped_strength": ["st_cursed", false], "swallowed": ["st_poisoned", false], "whelmed": ["st_wet", false], "rotting_curse": ["st_cursed", true], "enfeebled": ["st_cursed", false], "sanctuary_ward": ["st_glow_holy", false],
 	"warded": ["st_glow_arcane", false], "protected_from_types": ["st_glow_arcane", false], "cursed": ["st_cursed", true],
 	"hunters_marked": ["st_mark", true], "ensnared": ["st_vines", false], "barkskin": ["st_glow_nature", false], "seared": ["st_burning", false],
 	"shining": ["st_glow_holy", false], "divine_favor": ["st_glow_holy", false], "heroism": ["st_glow_holy", false], "mocked": ["st_confused", true],
@@ -67,9 +68,9 @@ const QUIET := ["name_held", "vow_strike", "vow_shield", "vow_rise", "invisible"
 	"reactionless", "evasive_footwork", "spurred", "defensive_flourish", "frenzied_strain", "dirty_advantage", "shadow_stepped",
 	"life_of_the_party", "relentless_avenger", "vigilant",
 	"momentum", "gale_step", "mind_edge", "clockwork_linked", "giant_form", "arcane_battery", "life_essence", "force_rounds", "weapon_revealed",
-	"scarlet_1", "scarlet_2", "scarlet_3"]
+	"rusted", "scarlet_1", "scarlet_2", "scarlet_3"]
 ## 몸 색(곱하기): 얼음·돌·껍질·흐릿함
-const TINT := {"name_taken": Color(0.62, 0.66, 0.78, 0.5), "frozen": Color(0.7, 0.88, 1.15), "petrified": Color(0.62, 0.62, 0.64), "barkskin": Color(0.92, 0.82, 0.68),
+const TINT := {"name_taken": Color(0.62, 0.66, 0.78, 0.5), "frozen": Color(0.7, 0.88, 1.15), "petrified": Color(0.62, 0.62, 0.64), "stiffening": Color(0.8, 0.8, 0.82), "rusted": Color(1.0, 0.82, 0.68), "barkskin": Color(0.92, 0.82, 0.68),
 	"chilled": Color(0.88, 0.96, 1.08), "ethereal": Color(0.85, 0.9, 1.1, 0.5), "surge_blur": Color(1, 1, 1, 0.7)}
 
 

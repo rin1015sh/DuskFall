@@ -84,7 +84,7 @@ const ROLES := ["melee", "brute", "skirmisher", "assassin", "caster", "support",
 
 ## 역할: 데이터 ai.role. 옛 style(고블린 skirmisher)은 난이도의 roles가 켜졌을 때만 역할로 읽는다(2026-12-24 난이도 올리기 — 전에는 어려움만).
 static func role_of(c: Node, world: Dictionary = {}) -> String:
-	var m: Variant = c.get_meta("monster", null) if c.has_meta("monster") else null
+	var m: Variant = c.get_meta("monster") if c.has_meta("monster") else null
 	if not (m is Dictionary):
 		return "melee"
 	var ai: Dictionary = (m as Dictionary).get("ai", {})
@@ -193,10 +193,8 @@ const ESCAPE_MIN := 0.35
 
 
 static func should_escape(world: Dictionary, c: Node) -> bool:
-	if not c.has_condition("restrained"):
-		return false
-	var params: Dictionary = c.condition_instance("restrained").get("params", {})
-	if not params.has("escape_dc"):
+	var params: Dictionary = Combat.escapable_from(c).get("params", {})
+	if params.is_empty():
 		return false
 	var bonus := maxi(c.ability_mod("str") + int(c.skill_bonuses.get("athletics", 0)), c.ability_mod("dex") + int(c.skill_bonuses.get("acrobatics", 0)))
 	if clampf((21.0 + bonus - float(params["escape_dc"])) / 20.0, 0.0, 1.0) >= ESCAPE_MIN:

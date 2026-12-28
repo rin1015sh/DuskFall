@@ -1,0 +1,106 @@
+{
+  "schema": "monster_v1",
+  "id": "stirge",
+  "name": {
+    "ko": "피모기",
+    "en": "Stirge"
+  },
+  "size": "tiny",
+  "creature_type": "monstrosity",
+  "cr": 0.125,
+  "xp": 25,
+  "level": 1,
+  "xp_category": "pack",
+  "proficiency_bonus": 2,
+  "ac": 13,
+  "hp": 5,
+  "speed_tiles": 2,
+  "abilities": {
+    "str": 4,
+    "dex": 16,
+    "con": 11,
+    "int": 2,
+    "wis": 8,
+    "cha": 6
+  },
+  "saves": {
+    "str": -3,
+    "dex": 3,
+    "con": 0,
+    "int": -4,
+    "wis": -1,
+    "cha": -2
+  },
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "fly_tiles": 8,
+  "actions": [
+    {
+      "id": "proboscis",
+      "name": {
+        "ko": "주둥이 침",
+        "en": "Proboscis"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d6+3",
+          "damage_type": "piercing"
+        },
+        {
+          "dice": "2d4",
+          "damage_type": "necrotic"
+        }
+      ],
+      "not_while_holding": true,
+      "on_hit": [
+        {
+          "type": "apply_condition",
+          "id": "bled_dry",
+          "turns": 10,
+          "escape_dc": 10,
+          "exclude": {
+            "creature_type": [
+              "construct",
+              "elemental",
+              "plant",
+              "ooze",
+              "undead"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "weight_kg": 1,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "body": "bird",
+      "skin": "#7a3a30",
+      "skin2": "#c88070",
+      "hair": "#b89a8a",
+      "shape": {
+        "len": 7,
+        "girth": 3.4,
+        "leg": 5,
+        "head_r": 2.6,
+        "wing": 12
+      },
+      "anatomy": {
+        "skull": "stinger"
+      },
+      "eye_color": "#f0c030"
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "skirmisher"
+  },
+  "source": "SRD 5.2.1"
+}

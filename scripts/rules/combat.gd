@@ -261,6 +261,8 @@ static func situational(world: Dictionary, attacker: Node, target: Node, atk: Di
 	# 빛 민감(2026-12-18 — 황혼 그림자): 밝은 칸이면 공격 불리. 그림자 칸은 광원 빛이 닿아야만(2026-12-22 결정)
 	if attacker.has_cap("light_sensitivity") and load("res://scripts/rules/shadow.gd").frozen_at(grid, grid.cell_of(attacker)):
 		ctx["disadvantage"].append("빛 민감")
+	if attacker.has_cap("bloodied_frenzy") and attacker.hp * 2 <= attacker.hp_max:
+		ctx["advantage"].append("피투성이 광란")
 	load("res://scripts/rules/primal.gd").attack_context(world, attacker, target, atk, ctx)
 
 
@@ -990,15 +992,19 @@ static func monster_area_targets(world: Dictionary, m: Node, a: Dictionary, targ
 	return Area.creatures_in(grid, cells).filter(func(o: Node) -> bool: return o != m and not o.dead)
 
 
+## 행동으로 풀 수 있는 붙듦(속박·휘감김·삼켜짐·피 빨림 — escape_dc가 있는 것). 없으면 {}
+static func escapable_from(c: Node) -> Dictionary:
+	for cond: Dictionary in c.conditions:
+		var def := RulesDB.get_entry("condition", str(cond["id"]))
+		if (cond["id"] == "restrained" or "restrained" in def.get("includes", []) or def.get("escapable", false)) and cond.get("params", {}).has("escape_dc"):
+			return cond
+	return {}
+
+
 ## 속박에서 빠져나오기(행동): 근력(운동) 또는 민첩(곡예) 판정 vs 속박의 escape_dc(붙잡기 대체 — 룰북 6단계).
 static func escape(world: Dictionary, c: Node) -> Dictionary:
 	# 속박 또는 속박을 포함하는 상태(휘감김 등) 중 풀 수 있는 것(escape_dc)
-	var inst: Dictionary = {}
-	for cond in c.conditions:
-		var def := RulesDB.get_entry("condition", str(cond["id"]))
-		if (cond["id"] == "restrained" or "restrained" in def.get("includes", [])) and cond.get("params", {}).has("escape_dc"):
-			inst = cond
-			break
+	var inst := escapable_from(c)
 	if inst.is_empty():
 		return _fail("빠져나올 속박이 없다")
 	if not spend(c, "action"):

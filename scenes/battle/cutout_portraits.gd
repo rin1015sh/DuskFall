@@ -25,7 +25,7 @@ static func texture_for(c: Node) -> Texture2D:
 		tree.root.add_child.call_deferred(_holder)  # 장면 준비 중에도 붙일 수 있게 다음 프레임에
 	var holder: Node = _holder
 	for ch in holder.get_children():
-		if not is_instance_valid(ch.get_meta("creature", null)):
+		if not is_instance_valid((ch.get_meta("creature") if ch.has_meta("creature") else null)):
 			ch.queue_free()  # 사라진 생물의 그림은 치운다
 	var key := "c%d" % c.get_instance_id()
 	var vp: SubViewport = holder.get_node_or_null(key)

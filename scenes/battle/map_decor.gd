@@ -97,7 +97,7 @@ func _build_props() -> void:
 		if bool(mv.kit.info(p["id"]).get("meta", {}).get("walkable", false)):
 			# 밟고 지나가는 바닥 판(다리): 물 판(우선순위 1·바닥 + LIFT × 2)보다 위에
 			node.position.y += V.LIFT * 3.0
-			var bsp: Variant = node.get_meta("sprite", null)
+			var bsp: Variant = node.get_meta("sprite") if node.has_meta("sprite") else null
 			if bsp is SpriteBase3D:
 				(bsp as SpriteBase3D).render_priority = 3
 		mv._prop_cells[node] = cell
@@ -147,7 +147,7 @@ func _make_translucent(node: Node3D, a: float) -> void:
 	if bool(node.get_meta("solid", false)):
 		return  # 입체 소품은 제 재질이 점묘로 비친다(solid_props.gd fade)
 	node.set_meta("alpha", a)
-	var sp: Variant = node.get_meta("sprite", null)
+	var sp: Variant = node.get_meta("sprite") if node.has_meta("sprite") else null
 	if sp is SpriteBase3D:
 		(sp as SpriteBase3D).alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
 		(sp as SpriteBase3D).modulate.a = a
@@ -187,7 +187,7 @@ func blob_tex() -> Texture2D:
 
 ## 서 있는 소품 발밑 그림자(자연 지형): 그림 폭에 맞춘 부드러운 타원, 키가 클수록 햇빛 반대쪽으로 밀린다.
 func _blob_shadow(n: Node3D) -> void:
-	var sp: Variant = n.get_meta("sprite", null)
+	var sp: Variant = n.get_meta("sprite") if n.has_meta("sprite") else null
 	if not (sp is SpriteBase3D):
 		return
 	var size := Vector2(64, 64)

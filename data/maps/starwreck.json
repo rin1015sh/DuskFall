@@ -8,6 +8,9 @@
  "seed": 2714,
  "light": "bright",
  "zones": [
+  {"id": "sw_roper", "points": [[23, 13], [36, 13], [36, 24], [23, 24]]},
+  {"id": "sw_pudding", "points": [[46, 10], [59, 10], [59, 21], [46, 21]]},
+  {"id": "sw_xorn", "points": [[11, 37], [24, 37], [24, 48], [11, 48]]},
   {"id": "sw_earth", "points": [[48, 37], [61, 37], [61, 48], [48, 48]]},
   {"id": "first_camp", "points": [[106, 2], [132, 2], [132, 20], [106, 20]]},
   {"id": "wreck_camp", "points": [[24, 36], [45, 36], [45, 46], [24, 46]]},
@@ -16,6 +19,12 @@
   {"id": "debris_bridge", "points": [[17, 21], [22, 21], [22, 35], [17, 35]]}
  ],
  "spawns": [
+  {"id": "sw_roper_1", "cell": [32, 19], "monster": "rust_monster", "faction": "sw_roper", "facing": [-1, 0]},
+  {"id": "sw_roper_0", "cell": [29, 18], "monster": "roper", "faction": "sw_roper", "facing": [-1, 0], "ambush": true},
+  {"id": "sw_pudding_1", "cell": [55, 16], "monster": "black_pudding", "faction": "sw_pudding", "facing": [-1, 0]},
+  {"id": "sw_pudding_0", "cell": [52, 15], "monster": "black_pudding", "faction": "sw_pudding", "facing": [-1, 0]},
+  {"id": "sw_xorn_1", "cell": [20, 43], "monster": "rust_monster", "faction": "sw_xorn", "facing": [-1, 0]},
+  {"id": "sw_xorn_0", "cell": [17, 42], "monster": "xorn", "faction": "sw_xorn", "facing": [-1, 0]},
   {"id": "sw_earth_0", "cell": [54, 42], "monster": "earth_elemental", "faction": "sw_earth", "facing": [-1, 0]},
   {"id": "osk", "story_id": "osk", "cell": [28, 40], "monster": "commoner", "team": "neutral", "faction": "wreck_folk", "facing": [0, -1], "name": {"ko": "별 줍는 노인", "en": "The Old Star Picker"}, "dialogue": "sq_osk", "look": {"skin": "#c09070", "hair": "#d8d4cc", "tunic": "#4a5a5a", "weapon": ""}},
   {"id": "fighter", "cell": [30, 43]},
@@ -169,6 +178,9 @@
   {"cell": [31, 46], "to": "amber_fields", "spawn": "starwreck_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}}
  ],
  "objects": [
+  {"id": "sw_roper_crate", "cell": [33, 21], "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 142, "spell_scroll_dimension_door": 1, "smokepowder_bomb": 1}},
+  {"id": "sw_pudding_crate", "cell": [53, 18], "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 150, "acid_vial": 3, "elixir_of_acid_resistance": 2}},
+  {"id": "sw_xorn_crate", "cell": [21, 45], "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 40, "war_pick": 1, "potion_of_superior_healing": 1}},
   {"id": "sw_earth_crate", "cell": [56, 45], "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 90, "war_pick": 1, "arrow_of_piercing": 3}},
   {"id": "star_rivet_4", "cell": [28, 24], "material": "metal", "hp": 12, "ac": 13, "blocks_movement": false, "art": "crystal.blue_small", "loot": {"star_rivet": 1}},
   {"id": "star_rivet_3", "cell": [50, 27], "material": "metal", "hp": 12, "ac": 13, "blocks_movement": false, "art": "crystal.blue_small", "loot": {"star_rivet": 1}},
@@ -203,6 +215,9 @@
   }
  ],
  "examines": [
+  {"id": "sw_roper_sign", "cell": [25, 21], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "돌기둥 스케치", "en": "Sketches of a Pillar"}, "success": {"text": {"ko": "같은 돌기둥을 사흘 동안 그렸습니다. 날마다 조금씩 큽니다. 멀어서가 아니라 가까워져서 그렇습니다.", "en": "Someone drew the same pillar three days running. It's a little bigger each time. That's because it was a little nearer."}}, "fail": {"text": {"ko": "돌기둥을 그린 그림입니다.", "en": "Drawings of a stone pillar."}}},
+  {"id": "sw_pudding_sign", "cell": [48, 18], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "반쯤 녹은 닻", "en": "A Half-Melted Anchor"}, "success": {"text": {"ko": "별배의 닻입니다. 아래쪽 반이 없습니다. 끊긴 자리가 아직 부글거립니다.", "en": "The star-ship's anchor. The lower half is missing, and the edge is still bubbling."}}, "fail": {"text": {"ko": "검게 삭은 쇳덩이입니다.", "en": "A lump of blackened iron."}}},
+  {"id": "sw_xorn_sign", "cell": [13, 45], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "씹힌 돈주머니", "en": "A Chewed Purse"}, "success": {"text": {"ko": "주머니는 땅에 뱉어 놓고 동전만 골라 먹었습니다. 구리는 싫어하는지 다섯 닢이 그대로입니다.", "en": "It spat out the purse and ate the coins. It doesn't seem to like copper. There are five left."}}, "fail": {"text": {"ko": "해진 돈주머니입니다.", "en": "A worn-out purse."}}},
   {"id": "sw_earth_sign", "cell": [51, 44], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "밀려난 고랑", "en": "A Plowed-Up Track"}, "success": {"text": {"ko": "무언가 큰 것이 제자리에서 돌며 흙을 밀어냈습니다. 고랑은 떨어진 배 쪽으로 가다가 번번이 되돌아옵니다.", "en": "Something large has been turning on the spot, pushing the earth aside. The track heads for the fallen ship, and every time it comes back."}}, "fail": {"text": {"ko": "흙이 큰 고랑으로 패어 있습니다. 배가 떨어질 때 생긴 자국 같기도 합니다.", "en": "There's a wide furrow in the earth. It could be from when the ship came down."}}},
   {
    "id": "falling_light",
@@ -312,6 +327,9 @@
   {"cell": [126, 14], "flags": ["impassable"]}
  ],
  "discoveries": [
+  {"zone": "sw_roper", "size": "small", "name": {"ko": "따라 움직이는 돌기둥", "en": "The Pillar That Follows"}},
+  {"zone": "sw_pudding", "size": "small", "name": {"ko": "검게 녹은 갑판", "en": "The Blackened Deck"}},
+  {"zone": "sw_xorn", "size": "small", "name": {"ko": "동전 냄새를 맡는 돌", "en": "Stones That Smell Coin"}},
   {"zone": "sw_earth", "size": "small", "name": {"ko": "돌이 돌아앉는 자리", "en": "Where the Stones Turn"}},
   {"zone": "first_camp", "size": "small", "name": {"ko": "분화구 아래", "en": "Beneath the Crater"}},
   {"zone": "wreck_camp", "size": "small", "name": {"ko": "벼랑 야영지", "en": "The Clifftop Camp"}},
@@ -322,6 +340,9 @@
   {"zone": "broken_prow", "size": "small", "name": {"ko": "부러진 뱃머리", "en": "The Broken Prow"}}
  ],
  "zone_rewards": [
+  {"zone": "sw_roper", "step": "combat_close_major"},
+  {"zone": "sw_pudding", "step": "combat_close_major"},
+  {"zone": "sw_xorn", "step": "combat_close_major"},
   {"zone": "sw_earth", "step": "combat_close_main"},
   {"zone": "wreck_field", "step": "combat_close_booster"}, {"zone": "heart_hold", "step": "combat_close_main"}, {"zone": "ship_deck", "step": "combat_close_major"}],
  "links": [

@@ -1,0 +1,83 @@
+{
+  "schema": "monster_v1",
+  "id": "guard",
+  "name": {
+    "ko": "경비병",
+    "en": "Guard"
+  },
+  "size": "medium",
+  "creature_type": "humanoid",
+  "cr": 0.125,
+  "xp": 25,
+  "level": 1,
+  "xp_category": "pack",
+  "proficiency_bonus": 2,
+  "ac": 16,
+  "hp": 11,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 13,
+    "dex": 12,
+    "con": 12,
+    "int": 10,
+    "wis": 11,
+    "cha": 10
+  },
+  "saves": {
+    "str": 1,
+    "dex": 1,
+    "con": 1,
+    "int": 0,
+    "wis": 0,
+    "cha": 0
+  },
+  "skills": {
+    "perception": 2
+  },
+  "actions": [
+    {
+      "id": "spear",
+      "name": {
+        "ko": "창",
+        "en": "Spear"
+      },
+      "type": "attack",
+      "kind": "both",
+      "bonus": 3,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d6+1",
+          "damage_type": "piercing"
+        }
+      ],
+      "range_tiles": [
+        4,
+        4
+      ]
+    }
+  ],
+  "weight_kg": 78,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#b88c6c",
+      "hair": "#3a2a22",
+      "tunic": "#5a4a3a",
+      "armor": "chain_shirt",
+      "weapon": "spear",
+      "offhand": "shield",
+      "helmet": "#7a7e84",
+      "outfit_parts": [
+        "tabard"
+      ],
+      "accent": "#6a5a3a"
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "defender"
+  },
+  "source": "SRD 5.2.1"
+}

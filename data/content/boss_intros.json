@@ -298,6 +298,13 @@
     "en": "Youngest of the Blizzard"
    },
    "source": "original"
-  }
+  },
+  {"id": "assassin", "motion": "attack_thrust", "line": {"ko": "값을 먼저 받은 칼", "en": "The Knife Paid in Advance"}, "source": "original"},
+  {"id": "gladiator", "motion": "attack_chop", "line": {"ko": "일곱 번 지기로 했던 사람", "en": "The One Who Was Paid to Lose"}, "source": "original"},
+  {"id": "green_hag", "motion": "cast_hex", "line": {"ko": "머리카락을 꿰매는 손", "en": "The Hand That Sews with Hair"}, "source": "original"},
+  {"id": "hydra", "motion": "attack_bite", "line": {"ko": "다섯 개의 허기", "en": "Five Hungers"}, "source": "original"},
+  {"id": "medusa", "motion": "attack_thrust", "line": {"ko": "다들 끝내 눈을 뜨는 집", "en": "Where Everyone Looks in the End"}, "source": "original"},
+  {"id": "oni", "motion": "wa_g_menace", "line": {"ko": "작은 신발을 모으는 자", "en": "The Collector of Small Shoes"}, "source": "original"},
+  {"id": "treant", "motion": "attack_blunt", "line": {"ko": "도끼를 기억하는 숲", "en": "The Wood That Remembers Axes"}, "source": "original"}
  ]
 }

@@ -68,6 +68,12 @@ static func _creature(ctx: Dictionary, monster: String, flying: bool, at: Vector
 static func bind(w: Dictionary, m: Node, caster: Node) -> void:
 	var g: Node = w["grid"]
 	m.set_meta("summoner", caster)
+	if caster.has_cap("chain_deepened") and m.get_meta("monster", {}).get("familiar", false):
+		# 깊어진 계약(사슬, 5레벨): 사역마가 공격 행동에 두 번 친다. 원본 데이터는 여럿이 나눠 쓰므로 베껴서 고친다
+		var own: Dictionary = m.get_meta("monster").duplicate()
+		own["multiattack"] = {"count": 2, "actions": own["actions"].filter(func(a: Dictionary) -> bool: return a["type"] == "attack").map(func(a: Dictionary) -> String: return a["id"])}
+		m.set_meta("monster", own)
+		m.attacks_per_action = 2
 	w.get_or_add("summons", []).append(m)
 	w.get_or_add("on_long_rest", []).append(func() -> void:
 		if is_instance_valid(m) and g.has_creature(m):
@@ -80,7 +86,7 @@ static func _steed(ctx: Dictionary) -> Dictionary:
 	var caster: Node = ctx["self"]
 	var w: Dictionary = ctx["world"]
 	for old: Variant in w.get("summons", []):
-		if old is Node and is_instance_valid(old) and old.get_meta("summoner", null) == caster and str(old.get_meta("monster", {}).get("id", "")) == "otherworldly_steed" and not old.dead:
+		if old is Node and is_instance_valid(old) and (old.get_meta("summoner") if old.has_meta("summoner") else null) == caster and str(old.get_meta("monster", {}).get("id", "")) == "otherworldly_steed" and not old.dead:
 			U.grid(ctx).remove(old)
 			old.dead = true
 	var r := _creature(ctx, "otherworldly_steed", false)

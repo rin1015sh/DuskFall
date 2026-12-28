@@ -1,0 +1,144 @@
+{
+  "schema": "monster_v1",
+  "id": "mummy",
+  "name": {
+    "ko": "미라",
+    "en": "Mummy"
+  },
+  "size": "medium",
+  "creature_type": "undead",
+  "cr": 3,
+  "xp": 700,
+  "level": 5,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 11,
+  "hp": 58,
+  "speed_tiles": 4,
+  "abilities": {
+    "str": 16,
+    "dex": 8,
+    "con": 15,
+    "int": 6,
+    "wis": 12,
+    "cha": 12
+  },
+  "saves": {
+    "str": 3,
+    "dex": -1,
+    "con": 2,
+    "int": -2,
+    "wis": 3,
+    "cha": 1
+  },
+  "vulnerabilities": [
+    "fire"
+  ],
+  "immunities": [
+    "necrotic",
+    "poison"
+  ],
+  "condition_immunities": [
+    "charmed",
+    "frightened",
+    "paralyzed",
+    "poisoned"
+  ],
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "rotting_fist",
+      "name": {
+        "ko": "썩은 주먹",
+        "en": "Rotting Fist"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d10+3",
+          "damage_type": "bludgeoning"
+        },
+        {
+          "dice": "3d6",
+          "damage_type": "necrotic"
+        }
+      ],
+      "on_hit": [
+        {
+          "type": "apply_condition",
+          "id": "rotting_curse",
+          "turns": 10
+        }
+      ]
+    },
+    {
+      "id": "dreadful_glare",
+      "name": {
+        "ko": "소름 끼치는 눈빛",
+        "en": "Dreadful Glare"
+      },
+      "type": "save",
+      "ability": "wis",
+      "dc": 11,
+      "range_tiles": 12,
+      "targets": 1,
+      "fail": [
+        {
+          "type": "apply_condition",
+          "id": "frightened",
+          "turns": 1
+        }
+      ],
+      "recharge": "6"
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "rotting_fist"
+    ]
+  },
+  "weight_kg": 50,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#b8a888",
+      "hair": "#00000000",
+      "anatomy": {
+        "skull": "corpse",
+        "feet": "bare",
+        "hands": "claw",
+        "weight": "rigid",
+        "body": [
+          "wounds"
+        ],
+        "stance": {
+          "arms": 20,
+          "neck": 10
+        }
+      },
+      "tunic": "#a89878",
+      "arms_forward": true,
+      "outfit_parts": [
+        "shawl"
+      ],
+      "accent": "#8a7a5c",
+      "eye_color": "#ff9030",
+      "eye_doll": {
+        "white": false
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "brute"
+  },
+  "notes_ko": "썩는 저주는 10턴 동안 회복 불가(원문은 풀 때까지).",
+  "source": "SRD 5.2.1"
+}

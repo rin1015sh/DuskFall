@@ -1,0 +1,117 @@
+{
+  "schema": "monster_v1",
+  "id": "griffon",
+  "name": {
+    "ko": "그리폰",
+    "en": "Griffon"
+  },
+  "size": "large",
+  "creature_type": "monstrosity",
+  "cr": 2,
+  "xp": 450,
+  "level": 4,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 12,
+  "hp": 59,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 18,
+    "dex": 15,
+    "con": 16,
+    "int": 2,
+    "wis": 13,
+    "cha": 8
+  },
+  "saves": {
+    "str": 4,
+    "dex": 2,
+    "con": 3,
+    "int": -4,
+    "wis": 1,
+    "cha": -1
+  },
+  "skills": {
+    "perception": 5
+  },
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "fly_tiles": 16,
+  "actions": [
+    {
+      "id": "rend",
+      "name": {
+        "ko": "할퀴어 찢기",
+        "en": "Rend"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 6,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d8+4",
+          "damage_type": "piercing"
+        }
+      ],
+      "on_hit": [
+        {
+          "type": "apply_condition",
+          "id": "restrained",
+          "escape_dc": 14,
+          "grapple": true,
+          "max_size": "medium"
+        }
+      ]
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "rend"
+    ]
+  },
+  "weight_kg": 420,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "body": "quad",
+      "skin": "#a88050",
+      "skin2": "#d8c8a0",
+      "hair": "#e8e0cc",
+      "shape": {
+        "len": 22,
+        "girth": 5.6,
+        "leg": 11,
+        "neck": 7,
+        "neck_tilt": 40,
+        "head_r": 4.2,
+        "snout": 3,
+        "tail": 14,
+        "wing": 24
+      },
+      "skin_kind": "fur",
+      "eye_color": "#f0c030",
+      "anatomy": {
+        "skull": "beak",
+        "feet": "claw",
+        "tail": "tuft",
+        "body": [
+          "ruff"
+        ]
+      },
+      "extras": [
+        "wings"
+      ],
+      "horn_color": "#e0a830",
+      "wing_color": "#7a5a38"
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "skirmisher"
+  },
+  "source": "SRD 5.2.1"
+}

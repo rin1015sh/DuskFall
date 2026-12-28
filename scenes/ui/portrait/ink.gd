@@ -15,7 +15,9 @@ const INK := Color(0.04, 0.03, 0.05)
 
 ## 사람 얼굴이 아닌 머리(anatomy.skull → 부품). 나머지 해골 모양은 사람 얼굴에 부위를 얹는다(_face_skull)
 const HEADS := {"hyena": "hyena", "drake": "drake", "owl": "owl", "insect": "insect", "skull": "skull", "helm": "helm", "block": "block", "rock": "rock", "shaggy": "shaggy"}
-const QUADS := {"canine": "canine", "feline": "feline", "lion": "lion", "bear": "bear", "badger": "badger", "boar": "boar", "bovine": "bovine", "equine": "equine", "dragon": "dragon", "saurian": "saurian", "flame": "flame", "wave": "wave", "shade": "shade"}
+const QUADS := {"canine": "canine", "feline": "feline", "lion": "lion", "bear": "bear", "badger": "badger", "boar": "boar", "bovine": "bovine", "equine": "equine", "dragon": "dragon", "saurian": "saurian", "flame": "flame", "wave": "wave", "shade": "shade",
+	"beak": "raven", "snake": "snake", "frog": "frog", "bat": "bat", "stinger": "stinger", "wasp": "wasp", "beetle": "bug", "centipede": "bug", "scorpion": "bug", "crab": "crab", "mammoth": "mammoth", "rhino": "rhino", "husk": "husk",
+	"blob": "blob", "cube": "cube", "chest": "chest", "orb": "orb", "trunk": "trunk", "blade": "blade"}  # 뒤 두 줄 = 2026-12-28 새 몸 종류(beasts_more.py)
 const HATS := ["hat", "cavalier"]
 const LOW_EARS := ["", "circlet", "headband", "mask", "hat", "cavalier"]  # 뾰족 귀가 밖으로 나오는 머리 장비
 const TALL := {"hair_mohawk": 5, "hair_high_tail": 4, "hair_topknot": 5, "hair_afro": 4, "hair_messy": 3, "hair_twin_buns": 2}  # 위로 솟은 머리: 얼굴을 그만큼 내린다

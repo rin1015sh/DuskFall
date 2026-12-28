@@ -1,0 +1,181 @@
+{
+  "schema": "monster_v1",
+  "id": "ettercap",
+  "name": {
+    "ko": "거미사람",
+    "en": "Ettercap"
+  },
+  "size": "medium",
+  "creature_type": "monstrosity",
+  "cr": 2,
+  "xp": 450,
+  "level": 4,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 13,
+  "hp": 44,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 14,
+    "dex": 15,
+    "con": 13,
+    "int": 7,
+    "wis": 12,
+    "cha": 8
+  },
+  "saves": {
+    "str": 2,
+    "dex": 2,
+    "con": 1,
+    "int": -2,
+    "wis": 1,
+    "cha": -1
+  },
+  "skills": {
+    "perception": 3,
+    "stealth": 4,
+    "survival": 3
+  },
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "bite",
+      "name": {
+        "ko": "물기",
+        "en": "Bite"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 4,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d6+2",
+          "damage_type": "piercing"
+        },
+        {
+          "dice": "1d4",
+          "damage_type": "poison"
+        }
+      ],
+      "on_hit": [
+        {
+          "type": "apply_condition",
+          "id": "poisoned",
+          "turns": 1
+        }
+      ]
+    },
+    {
+      "id": "claw",
+      "name": {
+        "ko": "할퀴기",
+        "en": "Claw"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 4,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d4+2",
+          "damage_type": "slashing"
+        }
+      ]
+    },
+    {
+      "id": "web_strand",
+      "name": {
+        "ko": "거미줄",
+        "en": "Web Strand"
+      },
+      "type": "save",
+      "ability": "dex",
+      "dc": 12,
+      "range_tiles": 6,
+      "targets": 1,
+      "fail": [
+        {
+          "type": "apply_condition",
+          "id": "restrained",
+          "escape_dc": 12,
+          "max_size": "large"
+        }
+      ],
+      "recharge": "5-6"
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "bite",
+      "claw"
+    ]
+  },
+  "bonus_actions": [
+    {
+      "id": "reel",
+      "name": {
+        "ko": "거미줄 당기기",
+        "en": "Reel"
+      },
+      "kind": "bonus_action",
+      "type": "save",
+      "ability": "str",
+      "dc": 12,
+      "range_tiles": 6,
+      "needs_condition": "restrained",
+      "recharge": "5-6",
+      "fail": [
+        {
+          "type": "push",
+          "toward": true,
+          "tiles": 5
+        }
+      ]
+    }
+  ],
+  "weight_kg": 80,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#5a4668",
+      "hair": "#2e2436",
+      "anatomy": {
+        "skull": "insect",
+        "feet": "claw",
+        "hands": "claw",
+        "weight": "light",
+        "body": [
+          "belly",
+          "fur"
+        ],
+        "stance": {
+          "crouch": 24,
+          "splay": 10,
+          "arms": 14,
+          "neck": 20
+        }
+      },
+      "bare": true,
+      "body_mul": {
+        "arm": 1.25,
+        "waist": 1.25
+      },
+      "hunch": 24,
+      "eye_color": "#e0e040",
+      "eye_doll": {
+        "white": false
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "assassin"
+  },
+  "notes_ko": "거미줄 당기기: 원문은 내성 없이 끌려온다 → 근력 내성 DC 12.",
+  "source": "SRD 5.2.1"
+}

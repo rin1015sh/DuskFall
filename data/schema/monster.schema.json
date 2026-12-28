@@ -317,6 +317,10 @@
           "needs_held": {
             "$comment": "이 몬스터가 붙든 상대에게만(삼키기)",
             "type": "boolean"
+          },
+          "not_while_holding": {
+            "$comment": "몸으로 붙든 이가 있으면 쓰지 않는다(피 빠는 것)",
+            "type": "boolean"
           }
         }
       }
@@ -811,6 +815,7 @@
         }
       }
     },
+    "familiar": {"$comment": "사역마 — 깊어진 사슬 계약(chain_deepened)이면 한 번 더 공격한다", "type": "boolean"},
     "multiattack": {
       "type": "object",
       "required": [

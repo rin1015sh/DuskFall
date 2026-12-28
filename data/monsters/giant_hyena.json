@@ -1,0 +1,113 @@
+{
+  "schema": "monster_v1",
+  "id": "giant_hyena",
+  "name": {
+    "ko": "큰하이에나",
+    "en": "Giant Hyena"
+  },
+  "size": "large",
+  "creature_type": "beast",
+  "cr": 1,
+  "xp": 200,
+  "level": 3,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 12,
+  "hp": 45,
+  "speed_tiles": 10,
+  "abilities": {
+    "str": 16,
+    "dex": 14,
+    "con": 14,
+    "int": 2,
+    "wis": 12,
+    "cha": 7
+  },
+  "saves": {
+    "str": 3,
+    "dex": 2,
+    "con": 2,
+    "int": -4,
+    "wis": 1,
+    "cha": -2
+  },
+  "skills": {
+    "perception": 3
+  },
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "bite",
+      "name": {
+        "ko": "물기",
+        "en": "Bite"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d6+3",
+          "damage_type": "piercing"
+        }
+      ]
+    }
+  ],
+  "bonus_actions": [
+    {
+      "id": "rampage",
+      "name": {
+        "ko": "광폭",
+        "en": "Rampage"
+      },
+      "kind": "bonus_action",
+      "per_day": 1,
+      "rampage": {
+        "attack": "bite"
+      }
+    }
+  ],
+  "weight_kg": 160,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "body": "quad",
+      "skin": "#9a8258",
+      "skin2": "#c8b48a",
+      "hair": "#3a2c20",
+      "shape": {
+        "len": 20,
+        "girth": 5.6,
+        "leg": 11,
+        "neck": 7,
+        "neck_tilt": 40,
+        "head_r": 4.4,
+        "snout": 3.6,
+        "tail": 7
+      },
+      "skin_kind": "fur",
+      "eye_color": "#e08a20",
+      "anatomy": {
+        "skull": "canine",
+        "feet": "claw",
+        "tail": "tuft",
+        "body": [
+          "bristle",
+          "stripes"
+        ]
+      },
+      "extras": [
+        "ears_round",
+        "fangs"
+      ]
+    }
+  },
+  "ai": {
+    "style": "melee"
+  },
+  "source": "SRD 5.2.1"
+}

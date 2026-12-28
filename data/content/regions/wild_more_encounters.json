@@ -1,0 +1,360 @@
+{
+ "schema": "encounter_v1",
+ "note_ko": "들판의 싸움 둘째 묶음(tools/maps/wild_more.py) — 증원 없이 한 번에 끝난다",
+ "encounters": [
+  {
+   "id": "fr_rats",
+   "map": "forest_ford",
+   "zone": "fr_rats",
+   "source": "original"
+  },
+  {
+   "id": "fr_bank",
+   "map": "forest_ford",
+   "zone": "fr_bank",
+   "source": "original"
+  },
+  {
+   "id": "av_bears",
+   "map": "ashbrook_vale",
+   "zone": "av_bears",
+   "source": "original"
+  },
+  {
+   "id": "av_boar",
+   "map": "ashbrook_vale",
+   "zone": "av_boar",
+   "source": "original"
+  },
+  {
+   "id": "av_poachers",
+   "map": "ashbrook_vale",
+   "zone": "av_poachers",
+   "source": "original"
+  },
+  {
+   "id": "av_nest",
+   "map": "ashbrook_vale",
+   "zone": "av_nest",
+   "source": "original"
+  },
+  {
+   "id": "av_hawks",
+   "map": "ashbrook_vale",
+   "zone": "av_hawks",
+   "source": "original"
+  },
+  {
+   "id": "er_harpies",
+   "map": "ember_road",
+   "zone": "er_harpies",
+   "source": "original"
+  },
+  {
+   "id": "er_hounds",
+   "map": "ember_road",
+   "zone": "er_hounds",
+   "source": "original"
+  },
+  {
+   "id": "er_fury",
+   "map": "ember_road",
+   "zone": "er_fury",
+   "source": "original"
+  },
+  {
+   "id": "db_toads",
+   "map": "drowned_bells",
+   "zone": "db_toads",
+   "source": "original"
+  },
+  {
+   "id": "db_hag",
+   "map": "drowned_bells",
+   "zone": "db_hag",
+   "source": "original"
+  },
+  {
+   "id": "vm_ankheg",
+   "map": "vartan_march",
+   "zone": "vm_ankheg",
+   "source": "original"
+  },
+  {
+   "id": "vm_griffons",
+   "map": "vartan_march",
+   "zone": "vm_griffons",
+   "source": "original"
+  },
+  {
+   "id": "vm_wererats",
+   "map": "vartan_march",
+   "zone": "vm_wererats",
+   "source": "original"
+  },
+  {
+   "id": "vm_werewolf",
+   "map": "vartan_march",
+   "zone": "vm_werewolf",
+   "source": "original"
+  },
+  {
+   "id": "vm_graves",
+   "map": "vartan_march",
+   "zone": "vm_graves",
+   "source": "original"
+  },
+  {
+   "id": "vm_webs",
+   "map": "vartan_march",
+   "zone": "vm_webs",
+   "source": "original"
+  },
+  {
+   "id": "vm_deserters",
+   "map": "vartan_march",
+   "zone": "vm_deserters",
+   "source": "original"
+  },
+  {
+   "id": "nh_scorpion",
+   "map": "noonhold",
+   "zone": "nh_scorpion",
+   "source": "original"
+  },
+  {
+   "id": "nh_lions",
+   "map": "noonhold",
+   "zone": "nh_lions",
+   "source": "original"
+  },
+  {
+   "id": "af_basilisks",
+   "map": "amber_fields",
+   "zone": "af_basilisks",
+   "source": "original"
+  },
+  {
+   "id": "af_ring",
+   "map": "amber_fields",
+   "zone": "af_ring",
+   "source": "original"
+  },
+  {
+   "id": "af_giants",
+   "map": "amber_fields",
+   "zone": "af_giants",
+   "source": "original"
+  },
+  {
+   "id": "af_mammoth",
+   "map": "amber_fields",
+   "zone": "af_mammoth",
+   "source": "original"
+  },
+  {
+   "id": "af_circus",
+   "map": "amber_fields",
+   "zone": "af_circus",
+   "source": "original"
+  },
+  {
+   "id": "af_minotaurs",
+   "map": "amber_fields",
+   "zone": "af_minotaurs",
+   "source": "original"
+  },
+  {
+   "id": "af_medusa",
+   "map": "amber_fields",
+   "zone": "af_medusa",
+   "source": "original"
+  },
+  {
+   "id": "he_pilgrims",
+   "map": "house_of_evening",
+   "zone": "he_pilgrims",
+   "source": "original"
+  },
+  {
+   "id": "he_mound",
+   "map": "house_of_evening",
+   "zone": "he_mound",
+   "source": "original"
+  },
+  {
+   "id": "lm_slops",
+   "map": "lent_market",
+   "zone": "lm_slops",
+   "source": "original"
+  },
+  {
+   "id": "lm_gladiator",
+   "map": "lent_market",
+   "zone": "lm_gladiator",
+   "source": "original"
+  },
+  {
+   "id": "ob_mage",
+   "map": "old_observatory",
+   "zone": "ob_mage",
+   "source": "original"
+  },
+  {
+   "id": "ob_wind",
+   "map": "old_observatory",
+   "zone": "ob_wind",
+   "source": "original"
+  },
+  {
+   "id": "ob_phase",
+   "map": "old_observatory",
+   "zone": "ob_phase",
+   "source": "original"
+  },
+  {
+   "id": "ob_golem",
+   "map": "old_observatory",
+   "zone": "ob_golem",
+   "source": "original"
+  },
+  {
+   "id": "ob_gargoyles",
+   "map": "old_observatory",
+   "zone": "ob_gargoyles",
+   "source": "original"
+  },
+  {
+   "id": "sg_wraith",
+   "map": "seventh_gate",
+   "zone": "sg_wraith",
+   "source": "original"
+  },
+  {
+   "id": "sg_stable",
+   "map": "seventh_gate",
+   "zone": "sg_stable",
+   "source": "original"
+  },
+  {
+   "id": "sg_mimics",
+   "map": "seventh_gate",
+   "zone": "sg_mimics",
+   "source": "original"
+  },
+  {
+   "id": "sg_mummies",
+   "map": "seventh_gate",
+   "zone": "sg_mummies",
+   "source": "original"
+  },
+  {
+   "id": "sg_vampires",
+   "map": "seventh_gate",
+   "zone": "sg_vampires",
+   "source": "original"
+  },
+  {
+   "id": "hp_wolves",
+   "map": "high_pass",
+   "zone": "hp_wolves",
+   "source": "original"
+  },
+  {
+   "id": "hp_bulette",
+   "map": "high_pass",
+   "zone": "hp_bulette",
+   "source": "original"
+  },
+  {
+   "id": "ob_manticores",
+   "map": "old_observatory",
+   "zone": "ob_manticores",
+   "source": "original"
+  },
+  {
+   "id": "os_grove",
+   "map": "olune_sanctum",
+   "zone": "os_grove",
+   "source": "original"
+  },
+  {
+   "id": "os_oni",
+   "map": "olune_sanctum",
+   "zone": "os_oni",
+   "source": "original"
+  },
+  {
+   "id": "os_hydra",
+   "map": "olune_sanctum",
+   "zone": "os_hydra",
+   "source": "original"
+  },
+  {
+   "id": "sw_xorn",
+   "map": "starwreck",
+   "zone": "sw_xorn",
+   "source": "original"
+  },
+  {
+   "id": "sw_pudding",
+   "map": "starwreck",
+   "zone": "sw_pudding",
+   "source": "original"
+  },
+  {
+   "id": "sw_roper",
+   "map": "starwreck",
+   "zone": "sw_roper",
+   "source": "original"
+  },
+  {
+   "id": "ff_mephits",
+   "map": "frozen_ford",
+   "zone": "ff_mephits",
+   "source": "original"
+  },
+  {
+   "id": "vs_vrock",
+   "map": "vartan_swallowed",
+   "zone": "vs_vrock",
+   "source": "original"
+  },
+  {
+   "id": "vs_hounds",
+   "map": "vartan_swallowed",
+   "zone": "vs_hounds",
+   "source": "original"
+  },
+  {
+   "id": "vs_nightmares",
+   "map": "vartan_swallowed",
+   "zone": "vs_nightmares",
+   "source": "original"
+  },
+  {
+   "id": "vs_shadows",
+   "map": "vartan_swallowed",
+   "zone": "vs_shadows",
+   "source": "original"
+  },
+  {
+   "id": "ca_knights",
+   "map": "calledan",
+   "zone": "ca_knights",
+   "source": "original"
+  },
+  {
+   "id": "ca_forge",
+   "map": "calledan",
+   "zone": "ca_forge",
+   "source": "original"
+  },
+  {
+   "id": "ca_clay",
+   "map": "calledan",
+   "zone": "ca_clay",
+   "source": "original"
+  }
+ ]
+}

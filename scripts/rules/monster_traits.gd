@@ -7,6 +7,8 @@ extends RefCounted
 ##   when_hurt [{types, condition: {id, turns}}]: 그 종류의 피해를 받으면 상태가 걸린다.
 ##   when_condition [{id, damage: {dice, damage_type}}]: 그 상태가 걸리면 다친다(불의 정령과 물).
 ##   retaliate {dice, damage_type}: 근접으로 맞힌 이가 다친다(resolver_hit.gd).
+##   특성 id(caps): bloodied_frenzy HP 절반 이하면 공격 유리 · <피해 종류>_absorption 그 피해만큼 회복 · flyby 날고 있으면 기회 공격을 안 받는다
+##   행동 on_hit·fail 효과의 열쇠: charged_tiles 이만큼 달려왔을 때만 · repeat_save {ability, dc, on_fail_apply?} · heal_self 준 피해만큼 회복
 ##   swallow_release 한 번에 이만큼 다치면 삼킨 것을 뱉는다. 죽으면 붙든 것을 모두 놓는다(상태 정의 held_by_source).
 
 const Area := preload("res://scripts/rules/area.gd")
@@ -71,6 +73,8 @@ static func combat_end(order: Array) -> void:
 static func turn_start(world: Dictionary, c: Node) -> void:
 	if not data(c).is_empty():
 		take_off(c)
+		if c.has_cap("flyby") and c.has_condition("flying"):
+			c.turn["disengaged"] = true  # 날아서 치고 빠진다: 기회 공격을 안 받는다
 	for m: Node in world["grid"].creatures():
 		if m == c or m.dead or m.is_down() or not m.has_meta("monster") or not m.is_hostile_to(c) or m.is_incapacitated():
 			continue
@@ -148,6 +152,19 @@ static func after_condition(c: Node, id: String) -> void:
 		if str(w["id"]) == id and not c.dead:
 			var n: int = Dice.roll(str(w["damage"]["dice"]), id)["total"]
 			_r().apply_damage(c, [{"amount": n, "damage_type": str(w["damage"]["damage_type"])}])
+
+
+## 이번 턴에 이만큼 걸어와서 때리는가(돌진)
+static func charged(m: Node, tiles: int) -> bool:
+	return m.speed() - int(m.turn.get("movement", m.speed())) >= tiles
+
+
+## 몸으로 붙들어 둔 이가 있는가(행동 not_while_holding — 피를 빠는 동안은 다시 찌르지 않는다)
+static func holding(m: Node) -> bool:
+	var w := _world()
+	return not w.is_empty() and w["grid"].creatures().any(func(o: Node) -> bool:
+		return not o.dead and o.conditions.any(func(c: Dictionary) -> bool:
+			return is_same(c.get("source"), m) and RulesDB.get_entry("condition", str(c["id"])).get("held_by_source", false)))
 
 
 ## 붙들린 것을 놓는다(only가 비면 붙들어 두는 상태 모두 — held_by_source 표시가 있거나 몬스터가 건 속박)

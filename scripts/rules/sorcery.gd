@@ -68,7 +68,7 @@ static func surge(world: Dictionary, c: Node, forced: String = "") -> String:
 		"shield":
 			c.apply_condition("surge_shield", 1, c)
 		"slow":
-			c.apply_condition("slowed", 2, c)
+			c.apply_condition("time_drag", 2, c)
 		"teleport":
 			c.apply_condition("surge_teleport", 2, c)
 	return id

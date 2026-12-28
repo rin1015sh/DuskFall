@@ -1,0 +1,153 @@
+{
+  "schema": "monster_v1",
+  "id": "bulette",
+  "name": {
+    "ko": "땅상어",
+    "en": "Bulette"
+  },
+  "size": "large",
+  "creature_type": "monstrosity",
+  "cr": 5,
+  "xp": 1800,
+  "level": 7,
+  "xp_category": "elite",
+  "proficiency_bonus": 3,
+  "ac": 17,
+  "hp": 94,
+  "speed_tiles": 8,
+  "abilities": {
+    "str": 19,
+    "dex": 11,
+    "con": 21,
+    "int": 2,
+    "wis": 10,
+    "cha": 5
+  },
+  "saves": {
+    "str": 4,
+    "dex": 0,
+    "con": 5,
+    "int": -4,
+    "wis": 0,
+    "cha": -3
+  },
+  "skills": {
+    "perception": 6
+  },
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "bite",
+      "name": {
+        "ko": "물기",
+        "en": "Bite"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 7,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d12+4",
+          "damage_type": "piercing"
+        }
+      ]
+    },
+    {
+      "id": "deadly_leap",
+      "name": {
+        "ko": "덮쳐 내려찍기",
+        "en": "Deadly Leap"
+      },
+      "type": "save",
+      "ability": "dex",
+      "dc": 15,
+      "range_tiles": 3,
+      "targets": 1,
+      "fail": [
+        {
+          "type": "damage",
+          "dice": "3d12",
+          "damage_type": "bludgeoning"
+        },
+        {
+          "type": "apply_condition",
+          "id": "prone",
+          "max_size": "large"
+        }
+      ],
+      "success": [
+        {
+          "type": "damage",
+          "dice": "3d12",
+          "damage_type": "bludgeoning",
+          "scale": 0.5
+        }
+      ],
+      "area": {
+        "shape": "sphere",
+        "radius_tiles": 1
+      },
+      "recharge": "5-6"
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "bite"
+    ]
+  },
+  "bonus_actions": [
+    {
+      "id": "burrow",
+      "name": {
+        "ko": "땅속 헤엄",
+        "en": "Burrow"
+      },
+      "kind": "bonus_action",
+      "recharge": "5-6",
+      "tunnel_tiles": 8
+    }
+  ],
+  "weight_kg": 2400,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "body": "quad",
+      "skin": "#6a7280",
+      "skin2": "#a8a090",
+      "hair": "#4a505c",
+      "shape": {
+        "len": 24,
+        "girth": 9,
+        "leg": 7,
+        "leg_r": 2.6,
+        "neck": 3,
+        "neck_tilt": 80,
+        "head_r": 6.2,
+        "snout": 5.5,
+        "tail": 9,
+        "tail_r": 2.4
+      },
+      "skin_kind": "stone",
+      "eye_color": "#e8d040",
+      "anatomy": {
+        "skull": "saurian",
+        "feet": "claw",
+        "tail": "whip",
+        "body": [
+          "plates"
+        ]
+      },
+      "horn_color": "#c8c0b0"
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "brute"
+  },
+  "source": "SRD 5.2.1"
+}

@@ -10,6 +10,7 @@ const Quests := preload("res://scripts/rules/quests.gd")
 const Track := preload("res://scripts/rules/quest_track.gd")
 const Deeds := preload("res://scripts/rules/deeds.gd")
 const Tutor := preload("res://scripts/rules/tutor.gd")
+const Settings := preload("res://scenes/ui/game_settings.gd")
 const GROUPS := ["main", "companion", "place", "over"]
 const TOUCH := 44.0  # 손가락 크기
 
@@ -204,7 +205,7 @@ func _follow(q: Dictionary) -> void:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.add_theme_font_size_override("font_size", 14)
 		l.add_theme_color_override("font_color", S.GOLD_SOFT)
-		l.text = UiText.t("journal_nowhere") if at.is_empty() else UiText.t("journal_here") if at["map"] == str(_world.get("map_id", "")) \
+		l.text = UiText.t("journal_nowhere") if at.is_empty() else UiText.t("journal_camp") if at["map"] == Track.CAMP else UiText.t("journal_here") if at["map"] == str(_world.get("map_id", "")) \
 			else UiText.t("journal_there") % UiText.name_of(RulesDB.get_entry("map", at["map"]).get("name", {}))
 		row.add_child(l)
 	body.add_child(row)
@@ -272,7 +273,7 @@ func _line(text: String, col: Color, size: int = 14) -> void:
 	var l := Label.new()
 	l.text = text
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_font_size_override("font_size", Settings.reading_px(size))
 	l.add_theme_color_override("font_color", col)
 	body.add_child(l)
 

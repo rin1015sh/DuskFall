@@ -1,0 +1,133 @@
+{
+  "schema": "monster_v1",
+  "id": "green_hag",
+  "name": {
+    "ko": "녹색 마귀할멈",
+    "en": "Green Hag"
+  },
+  "size": "medium",
+  "creature_type": "fey",
+  "cr": 3,
+  "xp": 700,
+  "level": 5,
+  "xp_category": "miniboss",
+  "proficiency_bonus": 2,
+  "ac": 17,
+  "hp": 82,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 18,
+    "dex": 12,
+    "con": 16,
+    "int": 13,
+    "wis": 14,
+    "cha": 14
+  },
+  "saves": {
+    "str": 4,
+    "dex": 1,
+    "con": 3,
+    "int": 1,
+    "wis": 2,
+    "cha": 2
+  },
+  "skills": {
+    "arcana": 5,
+    "deception": 4,
+    "perception": 4,
+    "stealth": 3
+  },
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "claw",
+      "name": {
+        "ko": "할퀴기",
+        "en": "Claw"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 6,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d8+4",
+          "damage_type": "slashing"
+        },
+        {
+          "dice": "1d6",
+          "damage_type": "poison"
+        }
+      ]
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "claw"
+    ]
+  },
+  "spellcasting": {
+    "ability": "wis",
+    "dc": 12,
+    "attack": 4,
+    "uses": [
+      {
+        "id": "ray_of_sickness",
+        "per_day": 2,
+        "spells": [
+          "ray_of_sickness"
+        ]
+      },
+      {
+        "id": "invisibility",
+        "per_day": 1,
+        "spells": [
+          "invisibility"
+        ]
+      }
+    ]
+  },
+  "weight_kg": 65,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#6a8a4a",
+      "hair": "#3a4a2e",
+      "anatomy": {
+        "skull": "goblin",
+        "feet": "claw",
+        "hands": "claw",
+        "weight": "light",
+        "stance": {
+          "crouch": 16,
+          "arms": 12,
+          "neck": 20
+        }
+      },
+      "tunic": "#3a2e2a",
+      "body_mul": {
+        "arm": 1.2
+      },
+      "hunch": 22,
+      "hair_style": "hair_messy",
+      "outfit_parts": [
+        "shawl"
+      ],
+      "accent": "#4a3a2a",
+      "eye_color": "#ffb030",
+      "eye_doll": {
+        "white": false
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "assassin"
+  },
+  "notes_ko": "마귀할멈의 흉내·변장은 뺐다.",
+  "source": "SRD 5.2.1"
+}

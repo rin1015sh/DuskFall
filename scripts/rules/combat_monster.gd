@@ -23,6 +23,8 @@ static func _monster_effect(world: Dictionary, m: Node, t: Node, e: Dictionary) 
 	var ex: Dictionary = e.get("exclude", {})
 	if t.creature_type in ex.get("creature_type", []) or t.species_id in ex.get("species", []):
 		return
+	if e.has("charged_tiles") and not load("res://scripts/rules/monster_traits.gd").charged(m, int(e["charged_tiles"])):
+		return  # 달려와 들이받았을 때만(멧돼지·코뿔소)
 	if e.has("save"):
 		var s := Resolver.saving_throw(t, e["save"]["ability"], int(e["save"]["dc"]), {"source": m,
 			"against_conditions": [e.get("id", "")]})
@@ -35,6 +37,8 @@ static func _monster_effect(world: Dictionary, m: Node, t: Node, e: Dictionary) 
 				params["escape_dc"] = int(e["escape_dc"])
 			if e.get("grapple", false):
 				params["grapple"] = true  # 몸으로 붙든 것 — 붙든 이가 죽으면 풀린다(monster_traits.gd release)
+			if e.has("repeat_save"):
+				params["repeat_save"] = (e["repeat_save"] as Dictionary).duplicate()  # 턴 끝마다 다시 내성(on_fail_apply면 실패할 때 다음 상태로 — 굳어 감 → 석화)
 			if e.has("dice"):
 				params["dice"] = str(e["dice"])  # 턴 시작 피해가 상태 정의와 다를 때
 			t.apply_condition(e["id"], int(e.get("turns", -1)), m, params)
@@ -57,6 +61,8 @@ static func _monster_effect(world: Dictionary, m: Node, t: Node, e: Dictionary) 
 			var by: Variant = m.get_meta("summoner") if e.has("heal_summoner") and m.has_meta("summoner") else null
 			if by is Node and is_instance_valid(by):
 				Resolver.heal(by, int(int(out["total"]) * float(e["heal_summoner"])), m)  # 넋 삼키기: 부른 이가 피해의 절반만큼
+			if e.get("heal_self", false):
+				Resolver.heal(m, int(out["total"]), "life_steal")  # 피를 빨아 제 몸을 채운다
 			if e.get("reduce_hp_max", false) and int(out["total"]) > 0 and not t.dead:
 				t.hp_max = maxi(t.hp_max - int(out["total"]), 0)  # 생명 흡수: 최대 HP 감소(긴 휴식까지 — 7단계)
 				t.set_meta("hp_max_lost", int(t.get_meta("hp_max_lost", 0)) + int(out["total"]))

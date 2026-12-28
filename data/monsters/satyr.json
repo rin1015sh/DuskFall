@@ -1,0 +1,126 @@
+{
+  "schema": "monster_v1",
+  "id": "satyr",
+  "name": {
+    "ko": "사티로스",
+    "en": "Satyr"
+  },
+  "size": "medium",
+  "creature_type": "fey",
+  "cr": 0.5,
+  "xp": 100,
+  "level": 2,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 13,
+  "hp": 31,
+  "speed_tiles": 8,
+  "abilities": {
+    "str": 12,
+    "dex": 16,
+    "con": 11,
+    "int": 12,
+    "wis": 10,
+    "cha": 14
+  },
+  "saves": {
+    "str": 1,
+    "dex": 3,
+    "con": 0,
+    "int": 1,
+    "wis": 0,
+    "cha": 2
+  },
+  "skills": {
+    "perception": 2,
+    "performance": 6,
+    "stealth": 5
+  },
+  "actions": [
+    {
+      "id": "hooves",
+      "name": {
+        "ko": "발굽",
+        "en": "Hooves"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d4+3",
+          "damage_type": "bludgeoning"
+        }
+      ],
+      "on_hit": [
+        {
+          "type": "push",
+          "tiles": 2
+        }
+      ]
+    },
+    {
+      "id": "mockery",
+      "name": {
+        "ko": "비웃음",
+        "en": "Mockery"
+      },
+      "type": "save",
+      "ability": "wis",
+      "dc": 12,
+      "range_tiles": 12,
+      "targets": 1,
+      "fail": [
+        {
+          "type": "damage",
+          "dice": "1d6+2",
+          "damage_type": "psychic"
+        }
+      ],
+      "recharge": "5-6"
+    }
+  ],
+  "traits": [
+    {
+      "id": "magic_resistance",
+      "name": {
+        "ko": "마법 저항",
+        "en": "Magic Resistance"
+      }
+    }
+  ],
+  "weight_kg": 65,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#c0906a",
+      "hair": "#6a4026",
+      "tunic": "#5a6a3a",
+      "extras": [
+        "beard",
+        "ears_pointed",
+        "horns"
+      ],
+      "anatomy": {
+        "horns": "ram",
+        "feet": "hoof",
+        "body": [
+          "fur"
+        ],
+        "stance": {
+          "crouch": 16
+        }
+      },
+      "horn_color": "#a89070",
+      "hair_style": "hair_messy",
+      "eye_color": "#90b040"
+    }
+  },
+  "ai": {
+    "style": "skirmisher",
+    "role": "support"
+  },
+  "source": "SRD 5.2.1"
+}

@@ -1,0 +1,113 @@
+{
+  "schema": "monster_v1",
+  "id": "guard_captain",
+  "name": {
+    "ko": "경비대장",
+    "en": "Guard Captain"
+  },
+  "size": "medium",
+  "creature_type": "humanoid",
+  "cr": 4,
+  "xp": 1100,
+  "level": 6,
+  "xp_category": "elite",
+  "proficiency_bonus": 2,
+  "ac": 18,
+  "hp": 75,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 18,
+    "dex": 14,
+    "con": 16,
+    "int": 12,
+    "wis": 14,
+    "cha": 13
+  },
+  "saves": {
+    "str": 4,
+    "dex": 2,
+    "con": 3,
+    "int": 1,
+    "wis": 2,
+    "cha": 1
+  },
+  "skills": {
+    "athletics": 6,
+    "perception": 4
+  },
+  "actions": [
+    {
+      "id": "javelin",
+      "name": {
+        "ko": "투창",
+        "en": "Javelin"
+      },
+      "type": "attack",
+      "kind": "both",
+      "bonus": 6,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "3d6+4",
+          "damage_type": "piercing"
+        }
+      ],
+      "range_tiles": [
+        6,
+        6
+      ]
+    },
+    {
+      "id": "longsword",
+      "name": {
+        "ko": "롱소드",
+        "en": "Longsword"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 6,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d10+4",
+          "damage_type": "slashing"
+        }
+      ]
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "longsword",
+      "javelin"
+    ]
+  },
+  "weight_kg": 88,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#a87a5a",
+      "hair": "#2a1e1a",
+      "tunic": "#6a2a26",
+      "armor": "splint_armor",
+      "weapon": "longsword",
+      "offhand": "shield",
+      "ranged": "javelin",
+      "cloak": "cloak_of_protection",
+      "cloak_color": "#6a2420",
+      "extras": [
+        "beard"
+      ],
+      "outfit_parts": [
+        "great_pauldrons"
+      ],
+      "accent": "#a88a40"
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "defender"
+  },
+  "source": "SRD 5.2.1"
+}

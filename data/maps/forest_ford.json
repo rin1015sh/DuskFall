@@ -1,4 +1,10 @@
-{
+{"examines": [
+  {"id": "fr_bank_sign", "cell": [50, 49], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "집게에 잘린 낚싯대", "en": "A Fishing Rod, Snipped"}, "success": {"text": {"ko": "낚싯대가 가위로 자른 듯 끊겼습니다. 옆에 벗어 둔 장화가 가지런합니다. 맨발로 뛴 발자국은 숲까지 이어집니다.", "en": "The rod's cut clean through. A pair of boots stands neatly beside it, and bare footprints run all the way to the trees."}}, "fail": {"text": {"ko": "부러진 낚싯대입니다.", "en": "A broken fishing rod."}}},
+  {"id": "fr_rats_sign", "cell": [33, 42], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "갉아 먹힌 배낭", "en": "A Gnawed Pack"}, "success": {"text": {"ko": "끈부터 갉았습니다. 소금 친 가죽이 맛있었던 모양입니다. 불딱정벌레 껍질도 잇자국투성이입니다.", "en": "They started with the straps. Salted leather must taste good. The fire beetle shells are covered in tooth marks too."}}, "fail": {"text": {"ko": "낡은 배낭입니다. 쥐똥이 가득합니다.", "en": "An old pack, full of droppings."}}}
+  ], "objects": [
+  {"id": "fr_bank_crate", "cell": [58, 49], "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 11, "crab_claws": 2, "javelin": 2}},
+  {"id": "fr_rats_crate", "cell": [42, 42], "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 9, "potion_of_healing": 1}}
+  ], 
   "schema": "map_v2",
   "id": "forest_ford",
   "name": {"ko": "숲 여울", "en": "Forest Ford"},
@@ -27,11 +33,28 @@
       "width": 3, "material": "earth", "floor": "floor_dirt", "surface": ""},
     {"type": "path", "note_ko": "옛 담으로 가는 샛길", "points": [[28, 26], [22, 23], [15, 19]], "width": 2, "material": "earth", "floor": "floor_dirt", "surface": ""}
   ],
-  "zones": [{"id": "hill", "points": [[30, 2], [62, 2], [62, 26], [30, 24]]}],
-  "zone_rewards": [{"zone": "hill", "step": "combat_close_major"}],
+  "zones": [
+  {"id": "fr_bank", "points": [[48, 41], [61, 41], [61, 52], [48, 52]]},
+  {"id": "fr_rats", "points": [[32, 34], [45, 34], [45, 45], [32, 45]]},
+  {"id": "hill", "points": [[30, 2], [62, 2], [62, 26], [30, 24]]}],
+  "zone_rewards": [
+  {"zone": "fr_bank", "step": "combat_close_booster"},
+  {"zone": "fr_rats", "step": "combat_close_booster"},
+  {"zone": "hill", "step": "combat_close_major"}],
   "area_level": 1,
-  "discoveries": [{"zone": "hill", "size": "small", "name": {"ko": "여울 언덕", "en": "Ford Hill"}}],
+  "discoveries": [
+  {"zone": "fr_bank", "size": "small", "name": {"ko": "게 구멍이 난 둑", "en": "The Crab-Bored Bank"}},
+  {"zone": "fr_rats", "size": "small", "name": {"ko": "쥐가 파먹은 나무둥치", "en": "The Gnawed Stump"}},
+  {"zone": "hill", "size": "small", "name": {"ko": "여울 언덕", "en": "Ford Hill"}}],
   "spawns": [
+  {"id": "fr_bank_3", "cell": [54, 43], "monster": "stirge", "faction": "fr_bank", "facing": [-1, 0]},
+  {"id": "fr_bank_2", "cell": [51, 47], "monster": "stirge", "faction": "fr_bank", "facing": [-1, 0]},
+  {"id": "fr_bank_1", "cell": [57, 47], "monster": "giant_crab", "faction": "fr_bank", "facing": [-1, 0]},
+  {"id": "fr_bank_0", "cell": [54, 46], "monster": "giant_crab", "faction": "fr_bank", "facing": [-1, 0]},
+  {"id": "fr_rats_3", "cell": [39, 36], "monster": "giant_fire_beetle", "faction": "fr_rats", "facing": [-1, 0]},
+  {"id": "fr_rats_2", "cell": [35, 40], "monster": "giant_rat", "faction": "fr_rats", "facing": [-1, 0]},
+  {"id": "fr_rats_1", "cell": [41, 40], "monster": "giant_rat", "faction": "fr_rats", "facing": [-1, 0]},
+  {"id": "fr_rats_0", "cell": [38, 39], "monster": "giant_rat", "faction": "fr_rats", "facing": [-1, 0]},
     {"id": "fighter", "cell": [4, 47]},
     {"id": "rogue", "cell": [5, 47]},
     {"id": "cleric", "cell": [3, 47]},

@@ -315,7 +315,7 @@ func _build_canopy() -> void:
 	var hs := PackedByteArray()
 	hs.resize(acc.size())
 	for n in trees:
-		var sp: Variant = n.get_meta("sprite", null)
+		var sp: Variant = n.get_meta("sprite") if n.has_meta("sprite") else null
 		var wpx := 160.0
 		if sp is Sprite3D and (sp as Sprite3D).texture != null:
 			wpx = (sp as Sprite3D).texture.get_size().x

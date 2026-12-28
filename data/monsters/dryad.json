@@ -1,0 +1,128 @@
+{
+  "schema": "monster_v1",
+  "id": "dryad",
+  "name": {
+    "ko": "드라이어드",
+    "en": "Dryad"
+  },
+  "size": "medium",
+  "creature_type": "fey",
+  "cr": 1,
+  "xp": 200,
+  "level": 3,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 16,
+  "hp": 22,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 10,
+    "dex": 12,
+    "con": 11,
+    "int": 14,
+    "wis": 15,
+    "cha": 18
+  },
+  "saves": {
+    "str": 0,
+    "dex": 1,
+    "con": 0,
+    "int": 2,
+    "wis": 2,
+    "cha": 4
+  },
+  "skills": {
+    "perception": 4,
+    "stealth": 5
+  },
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "vine_lash",
+      "name": {
+        "ko": "덩굴 채찍",
+        "en": "Vine Lash"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 6,
+      "reach_tiles": 2,
+      "damage": [
+        {
+          "dice": "1d8+4",
+          "damage_type": "slashing"
+        }
+      ]
+    },
+    {
+      "id": "thorn_burst",
+      "name": {
+        "ko": "가시 터뜨리기",
+        "en": "Thorn Burst"
+      },
+      "type": "attack",
+      "kind": "ranged",
+      "bonus": 6,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d6+4",
+          "damage_type": "piercing"
+        }
+      ],
+      "range_tiles": [
+        12,
+        12
+      ]
+    }
+  ],
+  "traits": [
+    {
+      "id": "magic_resistance",
+      "name": {
+        "ko": "마법 저항",
+        "en": "Magic Resistance"
+      }
+    }
+  ],
+  "spellcasting": {
+    "ability": "cha",
+    "dc": 14,
+    "uses": [
+      {
+        "id": "entangle",
+        "per_day": 1,
+        "spells": [
+          "entangle"
+        ]
+      }
+    ]
+  },
+  "weight_kg": 45,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#8aa060",
+      "hair": "#c86a30",
+      "tunic": "#5a6a34",
+      "armor": "leather_armor",
+      "extras": [
+        "ears_pointed"
+      ],
+      "hair_style": "hair_long",
+      "outfit_parts": [
+        "shawl"
+      ],
+      "accent": "#a8642a",
+      "eye_color": "#ffd060"
+    }
+  },
+  "ai": {
+    "style": "skirmisher",
+    "role": "support"
+  },
+  "source": "SRD 5.2.1"
+}

@@ -1,0 +1,130 @@
+{
+  "schema": "monster_v1",
+  "id": "dretch",
+  "name": {
+    "ko": "드레치",
+    "en": "Dretch"
+  },
+  "size": "small",
+  "creature_type": "fiend",
+  "cr": 0.25,
+  "xp": 50,
+  "level": 1,
+  "xp_category": "pack",
+  "proficiency_bonus": 2,
+  "ac": 11,
+  "hp": 18,
+  "speed_tiles": 4,
+  "abilities": {
+    "str": 12,
+    "dex": 11,
+    "con": 12,
+    "int": 5,
+    "wis": 8,
+    "cha": 3
+  },
+  "saves": {
+    "str": 1,
+    "dex": 0,
+    "con": 1,
+    "int": -3,
+    "wis": -1,
+    "cha": -4
+  },
+  "resistances": [
+    "cold",
+    "fire",
+    "lightning"
+  ],
+  "immunities": [
+    "poison"
+  ],
+  "condition_immunities": [
+    "poisoned"
+  ],
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "rend",
+      "name": {
+        "ko": "할퀴어 찢기",
+        "en": "Rend"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 3,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d6+1",
+          "damage_type": "slashing"
+        }
+      ]
+    },
+    {
+      "id": "fetid_cloud",
+      "name": {
+        "ko": "악취 구름",
+        "en": "Fetid Cloud"
+      },
+      "type": "save",
+      "ability": "con",
+      "dc": 11,
+      "area": {
+        "shape": "sphere",
+        "radius_tiles": 2
+      },
+      "range_tiles": 0,
+      "fail": [
+        {
+          "type": "apply_condition",
+          "id": "poisoned",
+          "turns": 1
+        }
+      ],
+      "recharge": "6"
+    }
+  ],
+  "weight_kg": 60,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#8a7a5a",
+      "hair": "#00000000",
+      "anatomy": {
+        "skull": "troll",
+        "feet": "claw",
+        "hands": "claw",
+        "weight": "light",
+        "body": [
+          "belly",
+          "wounds"
+        ],
+        "stance": {
+          "crouch": 22,
+          "splay": 14,
+          "arms": 14,
+          "neck": 16
+        }
+      },
+      "bare": true,
+      "body_mul": {
+        "waist": 1.4,
+        "arm": 1.2
+      },
+      "template": "small",
+      "eye_color": "#e0c040",
+      "hunch": 16,
+      "eye_doll": {
+        "white": false
+      }
+    }
+  },
+  "ai": {
+    "style": "melee"
+  },
+  "source": "SRD 5.2.1"
+}

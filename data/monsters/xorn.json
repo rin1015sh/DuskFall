@@ -1,0 +1,146 @@
+{
+  "schema": "monster_v1",
+  "id": "xorn",
+  "name": {
+    "ko": "조른",
+    "en": "Xorn"
+  },
+  "size": "medium",
+  "creature_type": "elemental",
+  "cr": 5,
+  "xp": 1800,
+  "level": 7,
+  "xp_category": "elite",
+  "proficiency_bonus": 3,
+  "ac": 19,
+  "hp": 84,
+  "speed_tiles": 4,
+  "abilities": {
+    "str": 17,
+    "dex": 10,
+    "con": 22,
+    "int": 11,
+    "wis": 10,
+    "cha": 11
+  },
+  "saves": {
+    "str": 3,
+    "dex": 0,
+    "con": 6,
+    "int": 0,
+    "wis": 0,
+    "cha": 0
+  },
+  "skills": {
+    "perception": 6,
+    "stealth": 6
+  },
+  "immunities": [
+    "poison"
+  ],
+  "condition_immunities": [
+    "paralyzed",
+    "petrified",
+    "poisoned"
+  ],
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "bite",
+      "name": {
+        "ko": "물기",
+        "en": "Bite"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 6,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "4d6+3",
+          "damage_type": "piercing"
+        }
+      ]
+    },
+    {
+      "id": "claw",
+      "name": {
+        "ko": "할퀴기",
+        "en": "Claw"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 6,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d10+3",
+          "damage_type": "slashing"
+        }
+      ]
+    }
+  ],
+  "multiattack": {
+    "count": 4,
+    "actions": [
+      "bite",
+      "claw"
+    ]
+  },
+  "bonus_actions": [
+    {
+      "id": "earth_glide",
+      "name": {
+        "ko": "땅속 미끄러지기",
+        "en": "Earth Glide"
+      },
+      "kind": "bonus_action",
+      "tunnel_tiles": 8
+    }
+  ],
+  "weight_kg": 270,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#7a6a58",
+      "hair": "#00000000",
+      "anatomy": {
+        "skull": "rock",
+        "feet": "block",
+        "hands": "claw",
+        "weight": "heavy",
+        "body": [
+          "rocks",
+          "belly"
+        ],
+        "stance": {
+          "crouch": 10,
+          "splay": 18,
+          "arms": 26
+        }
+      },
+      "bare": true,
+      "body_mul": {
+        "leg": 0.65,
+        "leg_r": 1.4,
+        "waist": 1.6,
+        "depth": 1.5,
+        "head_r": 1.35,
+        "arm": 1.1
+      },
+      "skin_kind": "stone",
+      "eye_color": "#f0b040",
+      "eye_doll": {
+        "white": false
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "brute"
+  },
+  "source": "SRD 5.2.1"
+}

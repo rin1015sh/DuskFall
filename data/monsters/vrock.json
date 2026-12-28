@@ -1,0 +1,189 @@
+{
+  "schema": "monster_v1",
+  "id": "vrock",
+  "name": {
+    "ko": "브록",
+    "en": "Vrock"
+  },
+  "size": "large",
+  "creature_type": "fiend",
+  "cr": 6,
+  "xp": 2300,
+  "level": 8,
+  "xp_category": "elite",
+  "proficiency_bonus": 3,
+  "ac": 15,
+  "hp": 152,
+  "speed_tiles": 8,
+  "abilities": {
+    "str": 17,
+    "dex": 15,
+    "con": 18,
+    "int": 8,
+    "wis": 13,
+    "cha": 8
+  },
+  "saves": {
+    "str": 3,
+    "dex": 5,
+    "con": 4,
+    "int": -1,
+    "wis": 4,
+    "cha": 2
+  },
+  "resistances": [
+    "cold",
+    "fire",
+    "lightning"
+  ],
+  "immunities": [
+    "poison"
+  ],
+  "condition_immunities": [
+    "poisoned"
+  ],
+  "senses": {
+    "darkvision_tiles": 24
+  },
+  "fly_tiles": 12,
+  "actions": [
+    {
+      "id": "shred",
+      "name": {
+        "ko": "갈가리 찢기",
+        "en": "Shred"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 6,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d6+3",
+          "damage_type": "piercing"
+        },
+        {
+          "dice": "3d6",
+          "damage_type": "poison"
+        }
+      ]
+    },
+    {
+      "id": "spores",
+      "name": {
+        "ko": "독 포자",
+        "en": "Spores"
+      },
+      "type": "save",
+      "ability": "con",
+      "dc": 15,
+      "area": {
+        "shape": "sphere",
+        "radius_tiles": 4
+      },
+      "range_tiles": 0,
+      "fail": [
+        {
+          "type": "apply_condition",
+          "id": "wracked",
+          "turns": 10,
+          "repeat_save": {
+            "ability": "con",
+            "dc": 15
+          }
+        }
+      ],
+      "recharge": "6"
+    },
+    {
+      "id": "stunning_screech",
+      "name": {
+        "ko": "얼빠지는 비명",
+        "en": "Stunning Screech"
+      },
+      "type": "save",
+      "ability": "con",
+      "dc": 15,
+      "area": {
+        "shape": "sphere",
+        "radius_tiles": 4
+      },
+      "range_tiles": 0,
+      "fail": [
+        {
+          "type": "damage",
+          "dice": "3d6",
+          "damage_type": "thunder"
+        },
+        {
+          "type": "apply_condition",
+          "id": "stunned",
+          "turns": 1
+        }
+      ],
+      "recharge": "6"
+    }
+  ],
+  "traits": [
+    {
+      "id": "magic_resistance",
+      "name": {
+        "ko": "마법 저항",
+        "en": "Magic Resistance"
+      }
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "shred"
+    ]
+  },
+  "weight_kg": 300,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#7a6a62",
+      "hair": "#4a3c3a",
+      "anatomy": {
+        "skull": "owl",
+        "feet": "claw",
+        "hands": "claw",
+        "weight": "light",
+        "body": [
+          "feathers",
+          "muscle"
+        ],
+        "stance": {
+          "crouch": 18,
+          "splay": 8,
+          "arms": 16,
+          "neck": 22
+        }
+      },
+      "bare": true,
+      "extras": [
+        "wings",
+        "beak"
+      ],
+      "body_mul": {
+        "arm": 1.2,
+        "shoulder": 1.15
+      },
+      "wing_color": "#4a3a36",
+      "wing_span": 26,
+      "eye_color": "#ff4030",
+      "hunch": 18,
+      "eye_doll": {
+        "white": false
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "brute"
+  },
+  "notes_ko": "비명 하루 1회 → 6턴마다.",
+  "source": "SRD 5.2.1"
+}

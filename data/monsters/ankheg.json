@@ -1,0 +1,139 @@
+{
+  "schema": "monster_v1",
+  "id": "ankheg",
+  "name": {
+    "ko": "땅굴벌레",
+    "en": "Ankheg"
+  },
+  "size": "large",
+  "creature_type": "monstrosity",
+  "cr": 2,
+  "xp": 450,
+  "level": 4,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 14,
+  "hp": 45,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 17,
+    "dex": 11,
+    "con": 14,
+    "int": 1,
+    "wis": 13,
+    "cha": 6
+  },
+  "saves": {
+    "str": 3,
+    "dex": 0,
+    "con": 2,
+    "int": -5,
+    "wis": 1,
+    "cha": -2
+  },
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "bite",
+      "name": {
+        "ko": "물기",
+        "en": "Bite"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d6+3",
+          "damage_type": "slashing"
+        },
+        {
+          "dice": "1d6",
+          "damage_type": "acid"
+        }
+      ],
+      "on_hit": [
+        {
+          "type": "apply_condition",
+          "id": "restrained",
+          "escape_dc": 13,
+          "grapple": true,
+          "max_size": "large"
+        }
+      ]
+    },
+    {
+      "id": "acid_spray",
+      "name": {
+        "ko": "산 뿜기",
+        "en": "Acid Spray"
+      },
+      "type": "save",
+      "ability": "dex",
+      "dc": 12,
+      "area": {
+        "shape": "line",
+        "length_tiles": 6
+      },
+      "range_tiles": 6,
+      "fail": [
+        {
+          "type": "damage",
+          "dice": "4d6",
+          "damage_type": "acid"
+        }
+      ],
+      "success": [
+        {
+          "type": "damage",
+          "dice": "4d6",
+          "damage_type": "acid",
+          "scale": 0.5
+        }
+      ],
+      "recharge": "6"
+    }
+  ],
+  "bonus_actions": [
+    {
+      "id": "burrow",
+      "name": {
+        "ko": "땅굴 파기",
+        "en": "Burrow"
+      },
+      "kind": "bonus_action",
+      "recharge": "5-6",
+      "tunnel_tiles": 6
+    }
+  ],
+  "weight_kg": 350,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "body": "spider",
+      "skin": "#7a6a34",
+      "skin2": "#b0a060",
+      "hair": "#4a3e20",
+      "shape": {
+        "girth": 5.4,
+        "leg": 9.5,
+        "leg_r": 1.4,
+        "head_r": 4
+      },
+      "anatomy": {
+        "skull": "beetle"
+      },
+      "eye_color": "#30201a",
+      "horn_color": "#3a2a18"
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "assassin"
+  },
+  "source": "SRD 5.2.1"
+}

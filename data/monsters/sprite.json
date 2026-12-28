@@ -1,0 +1,112 @@
+{
+  "schema": "monster_v1",
+  "id": "sprite",
+  "name": {
+    "ko": "스프라이트",
+    "en": "Sprite"
+  },
+  "size": "tiny",
+  "creature_type": "fey",
+  "cr": 0.25,
+  "xp": 50,
+  "level": 1,
+  "xp_category": "pack",
+  "proficiency_bonus": 2,
+  "ac": 15,
+  "hp": 10,
+  "speed_tiles": 2,
+  "abilities": {
+    "str": 3,
+    "dex": 18,
+    "con": 10,
+    "int": 14,
+    "wis": 13,
+    "cha": 11
+  },
+  "saves": {
+    "str": -4,
+    "dex": 4,
+    "con": 0,
+    "int": 2,
+    "wis": 1,
+    "cha": 0
+  },
+  "skills": {
+    "perception": 3,
+    "stealth": 8
+  },
+  "fly_tiles": 8,
+  "actions": [
+    {
+      "id": "needle_sword",
+      "name": {
+        "ko": "바늘 검",
+        "en": "Needle Sword"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 6,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d4+4",
+          "damage_type": "piercing"
+        }
+      ]
+    },
+    {
+      "id": "enchanting_bow",
+      "name": {
+        "ko": "홀리는 활",
+        "en": "Enchanting Bow"
+      },
+      "type": "attack",
+      "kind": "ranged",
+      "bonus": 6,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1",
+          "damage_type": "piercing"
+        }
+      ],
+      "range_tiles": [
+        8,
+        8
+      ],
+      "on_hit": [
+        {
+          "type": "apply_condition",
+          "id": "charmed",
+          "turns": 1
+        }
+      ]
+    }
+  ],
+  "weight_kg": 1,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#c8d8a0",
+      "hair": "#e8c060",
+      "tunic": "#4a7a3a",
+      "template": "small",
+      "extras": [
+        "wings",
+        "ears_pointed"
+      ],
+      "wing_color": "#b8e8d8",
+      "wing_span": 17,
+      "weapon": "dagger",
+      "ranged": "shortbow",
+      "hair_style": "hair_bun",
+      "eye_color": "#60c0a0"
+    }
+  },
+  "ai": {
+    "style": "skirmisher",
+    "role": "assassin"
+  },
+  "source": "SRD 5.2.1"
+}

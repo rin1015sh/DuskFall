@@ -1,0 +1,127 @@
+{
+  "schema": "monster_v1",
+  "id": "shadow",
+  "name": {
+    "ko": "그림자",
+    "en": "Shadow"
+  },
+  "size": "medium",
+  "creature_type": "undead",
+  "cr": 0.5,
+  "xp": 100,
+  "level": 2,
+  "xp_category": "pack",
+  "proficiency_bonus": 2,
+  "ac": 12,
+  "hp": 27,
+  "speed_tiles": 8,
+  "abilities": {
+    "str": 6,
+    "dex": 14,
+    "con": 13,
+    "int": 6,
+    "wis": 10,
+    "cha": 8
+  },
+  "saves": {
+    "str": -2,
+    "dex": 2,
+    "con": 1,
+    "int": -2,
+    "wis": 0,
+    "cha": -1
+  },
+  "skills": {
+    "stealth": 6
+  },
+  "resistances": [
+    "acid",
+    "cold",
+    "fire",
+    "lightning",
+    "thunder"
+  ],
+  "vulnerabilities": [
+    "radiant"
+  ],
+  "immunities": [
+    "necrotic",
+    "poison"
+  ],
+  "condition_immunities": [
+    "frightened",
+    "paralyzed",
+    "petrified",
+    "poisoned",
+    "prone",
+    "restrained",
+    "unconscious"
+  ],
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "draining_swipe",
+      "name": {
+        "ko": "힘 앗는 손",
+        "en": "Draining Swipe"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 4,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d6+2",
+          "damage_type": "necrotic"
+        }
+      ],
+      "on_hit": [
+        {
+          "type": "apply_condition",
+          "id": "sapped_strength",
+          "turns": 3
+        }
+      ]
+    }
+  ],
+  "traits": [
+    {
+      "id": "sunlight_sensitivity",
+      "name": {
+        "ko": "햇빛 민감",
+        "en": "Sunlight Sensitivity"
+      }
+    }
+  ],
+  "weight_kg": 1,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#1a1624",
+      "hair": "#00000000",
+      "anatomy": {
+        "skull": "shade",
+        "feet": "none",
+        "hands": "claw",
+        "weight": "float",
+        "body": [
+          "wraith"
+        ]
+      },
+      "tunic": "#120f1a",
+      "eye_color": "#c8c0ff",
+      "eye_doll": {
+        "white": false
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "assassin"
+  },
+  "notes_ko": "근력 감소는 '힘이 빠져나감' 3턴(공격·근력 내성 불리)으로 옮겼다.",
+  "source": "SRD 5.2.1"
+}

@@ -73,3 +73,38 @@ func test_window_fits_and_fingers_fit() -> void:
 	for b: Node in j.side.get_children():
 		if b is Button:
 			assert_true(b.custom_minimum_size.y >= 44.0)
+
+
+## 모든 퀘스트 단계가 기다리는 깃발에는 켜지는 자리가 하나는 있다(2026-12-28 — 목록형 on_enter·깃발 대화·캠프·컷신·물러남까지 찾는다)
+func test_every_step_has_a_place() -> void:
+	Track._build()
+	var lost: Array = []
+	for q: Dictionary in RulesDB.entries_ro("quest"):
+		for st: Dictionary in q["steps"]:
+			var waits := {}
+			_waits(st["when"], waits)
+			for f: String in waits:
+				if not Track._index.has(f):
+					lost.append("%s/%s: %s" % [q["id"], st["id"], f])
+	assert_eq(lost, [], "목적지를 모르는 단계")
+
+
+func _waits(cond: Dictionary, out: Dictionary) -> void:
+	for k: String in ["flag", "tag"]:
+		if cond.has(k):
+			out[str(cond[k])] = true
+	for k: String in ["all", "any"]:
+		for c: Dictionary in cond.get(k, []):
+			_waits(c, out)
+
+
+func test_camp_story_points_to_camp() -> void:
+	var w := _world("ashbrook_vale")
+	var out: Array = []
+	Track._build()
+	for f: String in Track._index:
+		for p: Dictionary in Track._index[f]:
+			if p["kind"] == "camp":
+				out.append(f)
+	assert_true("dream1_seen" in out, "꿈은 캠프에서")
+	assert_eq(w["map_id"], "ashbrook_vale")

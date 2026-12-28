@@ -1,0 +1,85 @@
+{
+  "schema": "monster_v1",
+  "id": "giant_fire_beetle",
+  "name": {
+    "ko": "불딱정벌레",
+    "en": "Giant Fire Beetle"
+  },
+  "size": "small",
+  "creature_type": "beast",
+  "cr": 0,
+  "xp": 10,
+  "level": 1,
+  "xp_category": "pack",
+  "proficiency_bonus": 2,
+  "ac": 13,
+  "hp": 4,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 8,
+    "dex": 10,
+    "con": 12,
+    "int": 1,
+    "wis": 7,
+    "cha": 3
+  },
+  "saves": {
+    "str": -1,
+    "dex": 0,
+    "con": 1,
+    "int": -5,
+    "wis": -2,
+    "cha": -4
+  },
+  "resistances": [
+    "fire"
+  ],
+  "senses": {
+    "darkvision_tiles": 6
+  },
+  "actions": [
+    {
+      "id": "bite",
+      "name": {
+        "ko": "물기",
+        "en": "Bite"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 1,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1",
+          "damage_type": "fire"
+        }
+      ]
+    }
+  ],
+  "weight_kg": 12,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "body": "spider",
+      "skin": "#3a2420",
+      "skin2": "#8a4a2a",
+      "hair": "#241614",
+      "shape": {
+        "girth": 4.6,
+        "leg": 6.5,
+        "leg_r": 0.9,
+        "head_r": 2.8
+      },
+      "anatomy": {
+        "skull": "beetle"
+      },
+      "eye_color": "#f08030",
+      "glow": "#ffb040"
+    }
+  },
+  "ai": {
+    "style": "melee"
+  },
+  "source": "SRD 5.2.1"
+}

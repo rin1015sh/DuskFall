@@ -1,0 +1,127 @@
+{
+  "schema": "monster_v1",
+  "id": "giant_toad",
+  "name": {
+    "ko": "왕두꺼비",
+    "en": "Giant Toad"
+  },
+  "size": "large",
+  "creature_type": "beast",
+  "cr": 1,
+  "xp": 200,
+  "level": 3,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 11,
+  "hp": 39,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 15,
+    "dex": 13,
+    "con": 13,
+    "int": 2,
+    "wis": 10,
+    "cha": 3
+  },
+  "saves": {
+    "str": 2,
+    "dex": 1,
+    "con": 1,
+    "int": -4,
+    "wis": 0,
+    "cha": -4
+  },
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "bite",
+      "name": {
+        "ko": "물기",
+        "en": "Bite"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 4,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d6+2",
+          "damage_type": "piercing"
+        },
+        {
+          "dice": "2d4",
+          "damage_type": "poison"
+        }
+      ],
+      "on_hit": [
+        {
+          "type": "apply_condition",
+          "id": "restrained",
+          "escape_dc": 12,
+          "grapple": true,
+          "max_size": "medium"
+        }
+      ]
+    },
+    {
+      "id": "swallow",
+      "name": {
+        "ko": "삼키기",
+        "en": "Swallow"
+      },
+      "type": "save",
+      "ability": "str",
+      "dc": 12,
+      "range_tiles": 1,
+      "needs_held": true,
+      "fail": [
+        {
+          "type": "apply_condition",
+          "id": "swallowed",
+          "turns": -1,
+          "escape_dc": 12,
+          "dice": "3d6",
+          "max_size": "medium"
+        }
+      ]
+    }
+  ],
+  "swallow_release": 15,
+  "weight_kg": 220,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "body": "quad",
+      "skin": "#5c6a3a",
+      "skin2": "#b8b078",
+      "hair": "#3e4a28",
+      "shape": {
+        "len": 15,
+        "girth": 7.4,
+        "leg": 5.5,
+        "leg_r": 1.8,
+        "neck": 2,
+        "neck_tilt": 60,
+        "head_r": 5.4,
+        "snout": 2,
+        "tail": 0.1
+      },
+      "skin_kind": "leather",
+      "eye_color": "#e8b030",
+      "anatomy": {
+        "skull": "frog",
+        "feet": "claw",
+        "tail": "whip",
+        "body": []
+      }
+    }
+  },
+  "ai": {
+    "style": "melee"
+  },
+  "notes_ko": "삼키기는 원문에 내성이 없다 → 붙든 상대가 근력 내성 DC 12(물기 풀기와 같은 값). 한 번에 15 이상 다치면 뱉는다.",
+  "source": "SRD 5.2.1"
+}

@@ -2,6 +2,7 @@ extends RefCounted
 ## 대화창·판정 창(보이는 굴림)·조사·전리품·상점 창 열기.
 ## battle_scene.gd에서 떼어 냄(2026-12-12) — 씬 상태는 s(BattleScene)에 있다.
 
+const GameSettings := preload("res://scenes/ui/game_settings.gd")
 const PlateView := preload("res://scenes/ui/plate_view.gd")
 const V := preload("res://scenes/battle/view3d.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
@@ -123,6 +124,10 @@ func _draw_options() -> void:
 			b.pressed.connect(_choose_option.bind(o["index"]))
 			s.dlg_options.add_child(b)
 			n += 1
+	if GameSettings.text_size > 0.0:
+		for b: Node in s.dlg_options.get_children():
+			if b is Button:
+				b.add_theme_font_size_override("font_size", GameSettings.reading_px(b.get_theme_font_size("font_size")))
 	s.dlg_use_insp.text = UiText.t("use_inspiration") % int(s.world.get("inspiration", 0))
 	_fit_options.call_deferred()
 

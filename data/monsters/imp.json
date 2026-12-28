@@ -1,0 +1,141 @@
+{
+  "schema": "monster_v1",
+  "id": "imp",
+  "name": {
+    "ko": "임프",
+    "en": "Imp"
+  },
+  "size": "tiny",
+  "creature_type": "fiend",
+  "cr": 1,
+  "xp": 200,
+  "level": 3,
+  "xp_category": "pack",
+  "proficiency_bonus": 2,
+  "ac": 13,
+  "hp": 21,
+  "speed_tiles": 4,
+  "abilities": {
+    "str": 6,
+    "dex": 17,
+    "con": 13,
+    "int": 11,
+    "wis": 12,
+    "cha": 14
+  },
+  "saves": {
+    "str": -2,
+    "dex": 3,
+    "con": 1,
+    "int": 0,
+    "wis": 1,
+    "cha": 2
+  },
+  "skills": {
+    "deception": 4,
+    "insight": 3,
+    "stealth": 5
+  },
+  "resistances": [
+    "cold"
+  ],
+  "immunities": [
+    "fire",
+    "poison"
+  ],
+  "condition_immunities": [
+    "poisoned"
+  ],
+  "senses": {
+    "darkvision_tiles": 24
+  },
+  "fly_tiles": 8,
+  "actions": [
+    {
+      "id": "sting",
+      "name": {
+        "ko": "독침",
+        "en": "Sting"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d6+3",
+          "damage_type": "piercing"
+        },
+        {
+          "dice": "2d6",
+          "damage_type": "poison"
+        }
+      ]
+    }
+  ],
+  "traits": [
+    {
+      "id": "magic_resistance",
+      "name": {
+        "ko": "마법 저항",
+        "en": "Magic Resistance"
+      }
+    }
+  ],
+  "spellcasting": {
+    "ability": "cha",
+    "dc": 12,
+    "uses": [
+      {
+        "id": "invisibility",
+        "per_day": 1,
+        "spells": [
+          "invisibility"
+        ]
+      }
+    ]
+  },
+  "weight_kg": 8,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#a03a30",
+      "hair": "#00000000",
+      "anatomy": {
+        "skull": "devil",
+        "feet": "claw",
+        "hands": "claw",
+        "horns": "up",
+        "tail": "spike",
+        "weight": "light",
+        "body": [
+          "scales"
+        ],
+        "stance": {
+          "crouch": 14,
+          "arms": 10
+        }
+      },
+      "bare": true,
+      "extras": [
+        "wings",
+        "tail"
+      ],
+      "template": "small",
+      "wing_color": "#5a1c1c",
+      "wing_span": 18,
+      "horn_color": "#2a1a18",
+      "eye_color": "#ffd040",
+      "eye_doll": {
+        "white": false
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "assassin"
+  },
+  "notes_ko": "모습 바꾸기는 뺐다. 투명은 원문 무제한 → 하루 1회.",
+  "source": "SRD 5.2.1"
+}

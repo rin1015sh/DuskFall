@@ -14,8 +14,8 @@ const META := {
 	"rise": {"length": 0.5, "loop": false},
 }
 const ATTACK := {"canine": "bite", "badger": "bite", "saurian": "bite", "dragon": "snap", "feline": "pounce", "lion": "pounce", "bear": "swipe",
-	"boar": "gore", "bovine": "gore", "equine": "hooves", "spider": "fangs", "bird": "peck", "worm": "snap", "vortex": "reach"}
-const ALT := {"bite": "pounce", "snap": "swipe", "pounce": "swipe", "swipe": "bite", "gore": "hooves", "hooves": "gore", "fangs": "fangs", "peck": "peck", "reach": "reach"}
+	"boar": "gore", "bovine": "gore", "equine": "hooves", "spider": "fangs", "bird": "peck", "worm": "snap", "vortex": "reach", "ooze": "slam", "frog": "snap", "beak": "peck", "husk": "bite"}
+const ALT := {"bite": "pounce", "snap": "swipe", "pounce": "swipe", "swipe": "bite", "gore": "hooves", "hooves": "gore", "fangs": "fangs", "peck": "peck", "reach": "reach", "slam": "slam"}
 const HIT_AT := 0.26
 
 
@@ -139,6 +139,8 @@ static func _fallen(r: Node3D, o: Dictionary, k: float, base_y: float) -> void:
 				for i in 4:
 					r._rot("up_%s%d" % [side, i], 0, 0, sg * 26.0 * k)
 					r._rot("kn_%s%d" % [side, i], 0, 0, -sg * 44.0 * k)
+		"ooze":
+			o["squash"] = 0.6 * k
 		"vortex":
 			o["squash"] = 0.72 * k
 			o["head"] = 30.0 * k
@@ -279,6 +281,10 @@ static func _attack(r: Node3D, o: Dictionary, s: String, t: float, len: float, a
 					r._rot("up_%s%d" % [side, i], 0, 0, sg * (34.0 - i * 14.0) * k1 - sg * 10.0 * k2)
 					r._rot("yaw_%s%d" % [side, i], 0, -sg * (18.0 * k1 + 22.0 * k2))
 					r._rot("kn_%s%d" % [side, i], 0, 0, sg * 46.0 * k1)
+		"slam":  # 무른 몸: 웅크렸다가 앞으로 솟구쳐 덮친다
+			o["off"] = Vector3(0, 3.0 * bump(t, 0.1, 0.2, 0.3), -2.0 * k1 + 7.0 * k2) * amp
+			o["squash"] = 0.28 * k1 - 0.2 * bump(t, 0.12, 0.2, 0.3) + 0.22 * hold
+			o["rx"] = 12.0 * k2
 		"peck":
 			o["off"] = Vector3(0, 2.0 * k1 + 1.0 * k2, 5.0 * k2)
 			o["rx"] = -20.0 * k1 + 34.0 * k2

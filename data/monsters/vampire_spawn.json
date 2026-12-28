@@ -1,0 +1,142 @@
+{
+  "schema": "monster_v1",
+  "id": "vampire_spawn",
+  "name": {
+    "ko": "흡혈귀 수하",
+    "en": "Vampire Spawn"
+  },
+  "size": "medium",
+  "creature_type": "undead",
+  "cr": 5,
+  "xp": 1800,
+  "level": 7,
+  "xp_category": "elite",
+  "proficiency_bonus": 3,
+  "ac": 16,
+  "hp": 90,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 16,
+    "dex": 16,
+    "con": 16,
+    "int": 11,
+    "wis": 10,
+    "cha": 12
+  },
+  "saves": {
+    "str": 3,
+    "dex": 6,
+    "con": 3,
+    "int": 0,
+    "wis": 3,
+    "cha": 1
+  },
+  "skills": {
+    "perception": 3,
+    "stealth": 6
+  },
+  "resistances": [
+    "necrotic"
+  ],
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "claw",
+      "name": {
+        "ko": "할퀴기",
+        "en": "Claw"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 6,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d4+3",
+          "damage_type": "slashing"
+        }
+      ],
+      "on_hit": [
+        {
+          "type": "apply_condition",
+          "id": "restrained",
+          "escape_dc": 13,
+          "grapple": true,
+          "max_size": "medium"
+        }
+      ]
+    },
+    {
+      "id": "bite",
+      "name": {
+        "ko": "물기",
+        "en": "Bite"
+      },
+      "type": "save",
+      "ability": "con",
+      "dc": 14,
+      "range_tiles": 1,
+      "targets": 1,
+      "fail": [
+        {
+          "type": "damage",
+          "dice": "1d4+3",
+          "damage_type": "piercing"
+        },
+        {
+          "type": "damage",
+          "dice": "3d6",
+          "damage_type": "necrotic",
+          "heal_self": true,
+          "reduce_hp_max": true
+        }
+      ],
+      "needs_held": true,
+      "replaces_attack": true,
+      "recharge": "5-6"
+    }
+  ],
+  "multiattack": {
+    "count": 3,
+    "actions": [
+      "claw",
+      "bite"
+    ]
+  },
+  "weight_kg": 75,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#c8c0c4",
+      "hair": "#1a1418",
+      "anatomy": {
+        "hands": "claw",
+        "stance": {
+          "arms": 10,
+          "neck": 6
+        }
+      },
+      "tunic": "#4a1420",
+      "armor": "studded_leather_armor",
+      "cloak": "cloak_of_protection",
+      "cloak_color": "#2a0c14",
+      "hair_style": "hair_swept",
+      "eye_color": "#ff2030",
+      "outfit_parts": [
+        "high_collar"
+      ],
+      "accent": "#7a1424",
+      "eye_doll": {
+        "white": false
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "assassin"
+  },
+  "source": "SRD 5.2.1"
+}

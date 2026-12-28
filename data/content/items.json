@@ -21405,7 +21405,7 @@
             "do": [
               {
                 "type": "apply_condition",
-                "id": "slowed",
+                "id": "time_drag",
                 "turns": 2
               }
             ]

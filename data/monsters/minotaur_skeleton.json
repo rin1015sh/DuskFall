@@ -1,0 +1,142 @@
+{
+  "schema": "monster_v1",
+  "id": "minotaur_skeleton",
+  "name": {
+    "ko": "미노타우로스 해골",
+    "en": "Minotaur Skeleton"
+  },
+  "size": "large",
+  "creature_type": "undead",
+  "cr": 2,
+  "xp": 450,
+  "level": 4,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 12,
+  "hp": 45,
+  "speed_tiles": 8,
+  "abilities": {
+    "str": 18,
+    "dex": 11,
+    "con": 15,
+    "int": 6,
+    "wis": 8,
+    "cha": 5
+  },
+  "saves": {
+    "str": 4,
+    "dex": 0,
+    "con": 2,
+    "int": -2,
+    "wis": -1,
+    "cha": -3
+  },
+  "vulnerabilities": [
+    "bludgeoning"
+  ],
+  "immunities": [
+    "poison"
+  ],
+  "condition_immunities": [
+    "poisoned"
+  ],
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "gore",
+      "name": {
+        "ko": "들이받기",
+        "en": "Gore"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 6,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d6+4",
+          "damage_type": "piercing"
+        }
+      ],
+      "on_hit": [
+        {
+          "type": "damage",
+          "dice": "2d8",
+          "damage_type": "piercing",
+          "charged_tiles": 4
+        },
+        {
+          "type": "apply_condition",
+          "id": "prone",
+          "charged_tiles": 4,
+          "max_size": "large"
+        }
+      ]
+    },
+    {
+      "id": "slam",
+      "name": {
+        "ko": "후려치기",
+        "en": "Slam"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 6,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d10+4",
+          "damage_type": "bludgeoning"
+        }
+      ]
+    }
+  ],
+  "weight_kg": 160,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#d8ceb0",
+      "hair": "#00000000",
+      "anatomy": {
+        "skull": "skull",
+        "feet": "hoof",
+        "hands": "bone",
+        "horns": "wide",
+        "body": [
+          "bones"
+        ],
+        "stance": {
+          "crouch": 14,
+          "splay": 10,
+          "arms": 12,
+          "neck": 16
+        }
+      },
+      "bare": true,
+      "extras": [
+        "ribs"
+      ],
+      "body_mul": {
+        "shoulder": 1.3,
+        "arm_r": 0.8,
+        "leg_r": 0.8,
+        "waist": 0.8,
+        "chest": 1.2
+      },
+      "horn_color": "#a89878",
+      "eye_color": "#ff8030",
+      "weapon": "greataxe",
+      "eye_doll": {
+        "white": false
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "brute"
+  },
+  "source": "SRD 5.2.1"
+}

@@ -1,0 +1,230 @@
+{
+ "schema": "dialogue_v1",
+ "id": "vm_camp_night",
+ "note_ko": "[1-14] 이후 밤(선택): 긴 휴식 중 피난민 캠프 남쪽 끝에 그림자가 든다. 달려가면 vm_night_raid로 vartan_march의 camp_night 구역에 적이 선다. 브루나가 곁에 있으면 노래로 재운다(종교 DC 13).",
+ "on_long_rest": {
+  "requires": [
+   "!act1_refugees_saved",
+   "!act1_refugees_given",
+   "!act1_odric_blackmailed",
+   "!act2_started",
+   "!vm_night_seen",
+   "cut_vartan_arrive"
+  ],
+  "priority": 30
+ },
+ "speaker": {
+  "ko": "한밤",
+  "en": "Dead of Night"
+ },
+ "attitude": "indifferent",
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "아래 캠프에서 냄비 두드리는 소리가 납니다. 한 군데서 나던 것이 두 군데, 세 군데로 번집니다. 남쪽 끝 천막들의 불이 하나씩 꺼지고 있습니다. [whisper]바람은 불지 않습니다.[/whisper]",
+    "en": "Someone in the camp below is beating a pot. Then it's two pots, then three. Along the southern edge the tent fires are going out, one after another. [whisper]There is no wind.[/whisper]"
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "vm_night_seen"
+    }
+   ],
+   "options": [
+    {
+     "text": {
+      "ko": "일어나! 아래로 내려간다.",
+      "en": "Up! We're going down there."
+     },
+     "goto": "run"
+    },
+    {
+     "text": {
+      "ko": "브루나, 저게 뭔지 알겠어?",
+      "en": "Bruna, do you know what that is?"
+     },
+     "requires": [
+      "bruna_in_party"
+     ],
+     "goto": "bruna"
+    },
+    {
+     "text": {
+      "ko": "(불에 장작을 더 넣고 돌아눕는다)",
+      "en": "(Put another log on the fire and turn over)"
+     },
+     "goto": "stay"
+    }
+   ]
+  },
+  {
+   "id": "bruna",
+   "text": {
+    "ko": "브루나는 벌써 신발을 신고 있습니다. 「묻어 준 사람이 없는 것들이에요. 자기 자리를 찾는 거예요. 자장가를 불러 주면 눕기도 해요. 같이 불러 줄래요? [smile]음은 틀려도 돼요.[/smile]」",
+    "en": "Bruna already has her shoes on. \"They're the ones nobody buried. They're looking for their places. Sometimes they'll lie down if you sing to them. Will you sing with me? [smile]You can be out of tune.[/smile]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(브루나를 따라 부른다)",
+      "en": "(Sing along with Bruna)"
+     },
+     "check": {
+      "ability": "int",
+      "skill": "religion",
+      "dc": 13
+     },
+     "success": "sung",
+     "fail": "broken"
+    },
+    {
+     "text": {
+      "ko": "노래로 될 일이 아니야. 무기 들어.",
+      "en": "This won't be settled with a song. Get your weapons."
+     },
+     "goto": "run"
+    }
+   ]
+  },
+  {
+   "id": "sung",
+   "text": {
+    "ko": "캠프 끝에 서서 셋째 절까지 부르자 풀 위의 그림자들이 하나씩 짧아집니다. 마지막 하나는 천막 말뚝 옆에 오래 앉아 있다가 갑니다. 냄비를 든 아이가 묻습니다. 「갔어요?」 「잤어.」 브루나가 대답합니다.",
+    "en": "You stand at the edge of the camp and sing. By the third verse the shadows on the grass are shortening, one by one. The last sits a long while beside a tent peg before it goes. A child with a pot asks, \"Are they gone?\" \"Asleep,\" says Bruna."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "vm_night_sung"
+    },
+    {
+     "type": "xp",
+     "add": 150
+    },
+    {
+     "type": "standing",
+     "community": "pilgrims",
+     "add": 1,
+     "why": {
+      "ko": "밤에 캠프 끝에서 노래를 불러 주었다",
+      "en": "You sang at the edge of the camp in the night"
+     }
+    },
+    {
+     "type": "favor",
+     "who": "bruna",
+     "add": 3
+    }
+   ],
+   "options": [
+    {
+     "text": {
+      "ko": "(캠프로 돌아간다)",
+      "en": "(Go back to camp)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "broken",
+   "text": {
+    "ko": "둘째 절에서 가사가 엉킵니다. 풀 위의 그림자들이 노래를 듣다 말고 일제히 이쪽으로 고개를 돌립니다. 「[fear]괜찮아요, 괜찮아. …아니다, 안 괜찮네.[/fear]」",
+    "en": "You lose the words in the second verse. The shadows on the grass stop listening and turn their heads, all together. \"[fear]That's all right, that's all right. ...No. No, it isn't.[/fear]\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(무기를 뽑는다)",
+      "en": "(Draw your weapon)"
+     },
+     "effects": [
+      {
+       "type": "set_flag",
+       "flag": "vm_night_raid"
+      },
+      {
+       "type": "travel",
+       "to": "vartan_march",
+       "spawn": "night_entry"
+      },
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "run",
+   "text": {
+    "ko": "언덕을 다 내려오기도 전에 보입니다. 꺼진 모닥불 사이로 사람 키 두 배쯤 되는 그림자들이 서 있는데, 그림자를 드리운 사람은 없습니다.",
+    "en": "You see it before you're off the hill. Among the dead fires stand shadows twice the height of a man, and there are no men to cast them."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(불 꺼진 천막 쪽으로 달린다)",
+      "en": "(Run for the dark tents)"
+     },
+     "effects": [
+      {
+       "type": "set_flag",
+       "flag": "vm_night_raid"
+      },
+      {
+       "type": "travel",
+       "to": "vartan_march",
+       "spawn": "night_entry"
+      },
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stay",
+   "text": {
+    "ko": "냄비 소리는 한참 뒤에 그칩니다. 아침에 내려다보니 남쪽 끝 천막 두 채가 걷혀 있습니다. 바퀴 자국은 새로 나지 않았습니다.",
+    "en": "It's a long time before the pots stop. When you look down in the morning, two tents at the southern edge are gone. There are no new wheel ruts."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "vm_night_ignored"
+    },
+    {
+     "type": "standing",
+     "community": "pilgrims",
+     "add": -1,
+     "why": {
+      "ko": "냄비 소리를 듣고도 내려오지 않았다",
+      "en": "You heard the pots and didn't come down"
+     }
+    }
+   ],
+   "options": [
+    {
+     "text": {
+      "ko": "(짐을 챙긴다)",
+      "en": "(Pack up)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

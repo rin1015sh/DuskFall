@@ -1,0 +1,156 @@
+{
+  "schema": "monster_v1",
+  "id": "bugbear_stalker",
+  "name": {
+    "ko": "버그베어 추적자",
+    "en": "Bugbear Stalker"
+  },
+  "size": "medium",
+  "creature_type": "fey",
+  "cr": 3,
+  "xp": 700,
+  "level": 5,
+  "xp_category": "elite",
+  "proficiency_bonus": 2,
+  "ac": 15,
+  "hp": 65,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 17,
+    "dex": 14,
+    "con": 14,
+    "int": 11,
+    "wis": 12,
+    "cha": 11
+  },
+  "saves": {
+    "str": 3,
+    "dex": 2,
+    "con": 4,
+    "int": 0,
+    "wis": 3,
+    "cha": 0
+  },
+  "skills": {
+    "stealth": 6,
+    "survival": 3
+  },
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "javelin",
+      "name": {
+        "ko": "투창",
+        "en": "Javelin"
+      },
+      "type": "attack",
+      "kind": "both",
+      "bonus": 5,
+      "reach_tiles": 2,
+      "damage": [
+        {
+          "dice": "3d6+3",
+          "damage_type": "piercing"
+        }
+      ],
+      "range_tiles": [
+        6,
+        6
+      ]
+    },
+    {
+      "id": "morningstar",
+      "name": {
+        "ko": "모닝스타",
+        "en": "Morningstar"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 2,
+      "damage": [
+        {
+          "dice": "2d8+3",
+          "damage_type": "piercing"
+        }
+      ]
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "morningstar",
+      "javelin"
+    ]
+  },
+  "bonus_actions": [
+    {
+      "id": "quick_grapple",
+      "name": {
+        "ko": "재빨리 붙잡기",
+        "en": "Quick Grapple"
+      },
+      "kind": "bonus_action",
+      "type": "save",
+      "ability": "dex",
+      "dc": 13,
+      "range_tiles": 2,
+      "recharge": "5-6",
+      "fail": [
+        {
+          "type": "apply_condition",
+          "id": "restrained",
+          "escape_dc": 13,
+          "grapple": true,
+          "max_size": "medium"
+        }
+      ]
+    }
+  ],
+  "weight_kg": 145,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#6a4a30",
+      "hair": "#2e2018",
+      "tunic": "#3a3428",
+      "extras": [
+        "ears_big"
+      ],
+      "anatomy": {
+        "skull": "shaggy",
+        "feet": "claw",
+        "hands": "claw",
+        "body": [
+          "fur",
+          "mane"
+        ],
+        "stance": {
+          "crouch": 22,
+          "splay": 8,
+          "arms": 14,
+          "neck": 16
+        },
+        "weight": "heavy"
+      },
+      "body_mul": {
+        "arm": 1.35,
+        "shoulder": 1.2,
+        "arm_r": 1.25
+      },
+      "hunch": 16,
+      "armor": "studded_leather_armor",
+      "weapon": "morningstar",
+      "ranged": "javelin",
+      "eye_color": "#e8a020"
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "assassin"
+  },
+  "source": "SRD 5.2.1"
+}

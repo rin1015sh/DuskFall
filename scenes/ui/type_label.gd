@@ -22,16 +22,28 @@ var _debt := 0.0
 var _shown := 0
 var _from := 0  # 지금 줄이 시작하는 글자 번호
 var _voice: Node
+var _px := 14
+
+
+## 설정의 글자 크기(보일 때마다 다시 — 게임 도중에 바꿔도 다음 대화부터)
+func _size() -> void:
+	for k: String in ["normal", "bold", "italics", "bold_italics"]:
+		add_theme_font_size_override(k + "_font_size", Settings.reading_px(_px))
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_VISIBILITY_CHANGED and is_visible_in_tree():
+		_size()
 
 
 func _init(px := 14) -> void:
+	_px = px
 	_fonts()
 	add_theme_font_override("normal_font", load(S.FONT_BODY))
 	add_theme_font_override("bold_font", _bold)
 	add_theme_font_override("italics_font", _tale)  # 서술 줄은 [i]로 감싼다
 	add_theme_font_override("bold_italics_font", _tale_bold)
-	for k: String in ["normal", "bold", "italics", "bold_italics"]:
-		add_theme_font_size_override(k + "_font_size", px)
+	_size()
 	add_theme_constant_override("line_separation", 5)
 	bbcode_enabled = true
 	fit_content = true

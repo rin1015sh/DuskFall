@@ -1,0 +1,106 @@
+{
+  "schema": "monster_v1",
+  "id": "tough",
+  "name": {
+    "ko": "왈패",
+    "en": "Tough"
+  },
+  "size": "medium",
+  "creature_type": "humanoid",
+  "cr": 0.5,
+  "xp": 100,
+  "level": 2,
+  "xp_category": "pack",
+  "proficiency_bonus": 2,
+  "ac": 12,
+  "hp": 32,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 15,
+    "dex": 12,
+    "con": 14,
+    "int": 10,
+    "wis": 10,
+    "cha": 11
+  },
+  "saves": {
+    "str": 2,
+    "dex": 1,
+    "con": 2,
+    "int": 0,
+    "wis": 0,
+    "cha": 0
+  },
+  "actions": [
+    {
+      "id": "mace",
+      "name": {
+        "ko": "철퇴",
+        "en": "Mace"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 4,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d6+2",
+          "damage_type": "bludgeoning"
+        }
+      ]
+    },
+    {
+      "id": "heavy_crossbow",
+      "name": {
+        "ko": "중쇠뇌",
+        "en": "Heavy Crossbow"
+      },
+      "type": "attack",
+      "kind": "ranged",
+      "bonus": 3,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d10+1",
+          "damage_type": "piercing"
+        }
+      ],
+      "range_tiles": [
+        12,
+        12
+      ]
+    }
+  ],
+  "traits": [
+    {
+      "id": "pack_tactics",
+      "name": {
+        "ko": "무리 전술",
+        "en": "Pack Tactics"
+      }
+    }
+  ],
+  "weight_kg": 90,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#b08460",
+      "hair": "#4a3020",
+      "tunic": "#6a4a34",
+      "armor": "leather_armor",
+      "weapon": "mace",
+      "ranged": "heavy_crossbow",
+      "hair_style": "hair_short",
+      "eye_style": "eye_fierce",
+      "outfit_parts": [
+        "glove_left"
+      ],
+      "accent": "#4a2a22"
+    }
+  },
+  "ai": {
+    "style": "melee"
+  },
+  "source": "SRD 5.2.1"
+}

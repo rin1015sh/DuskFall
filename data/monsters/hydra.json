@@ -1,0 +1,163 @@
+{
+  "schema": "monster_v1",
+  "id": "hydra",
+  "name": {
+    "ko": "히드라",
+    "en": "Hydra"
+  },
+  "size": "huge",
+  "creature_type": "monstrosity",
+  "cr": 8,
+  "xp": 3900,
+  "level": 9,
+  "xp_category": "miniboss",
+  "proficiency_bonus": 3,
+  "ac": 15,
+  "hp": 184,
+  "speed_tiles": 8,
+  "abilities": {
+    "str": 20,
+    "dex": 12,
+    "con": 20,
+    "int": 2,
+    "wis": 10,
+    "cha": 7
+  },
+  "saves": {
+    "str": 5,
+    "dex": 1,
+    "con": 5,
+    "int": -4,
+    "wis": 0,
+    "cha": -2
+  },
+  "skills": {
+    "perception": 6
+  },
+  "condition_immunities": [
+    "blinded",
+    "charmed",
+    "frightened",
+    "stunned",
+    "unconscious"
+  ],
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "bite",
+      "name": {
+        "ko": "물기",
+        "en": "Bite"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 8,
+      "reach_tiles": 2,
+      "damage": [
+        {
+          "dice": "1d10+5",
+          "damage_type": "piercing"
+        }
+      ]
+    }
+  ],
+  "traits": [
+    {
+      "id": "regeneration",
+      "name": {
+        "ko": "머리가 다시 돋음",
+        "en": "Heads Regrow"
+      },
+      "amount": 20,
+      "stopped_by": [
+        "fire"
+      ],
+      "hook": "on_hp_zero",
+      "script": "regeneration"
+    }
+  ],
+  "multiattack": {
+    "count": 5,
+    "actions": [
+      "bite"
+    ]
+  },
+  "push_immune": true,
+  "weight_kg": 6000,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "body": "quad",
+      "skin": "#3e6a5a",
+      "skin2": "#a8b880",
+      "hair": "#8a4a34",
+      "shape": {
+        "len": 26,
+        "girth": 8.6,
+        "leg": 8,
+        "leg_r": 2.6,
+        "neck": 14,
+        "neck_r": 2.3,
+        "neck_tilt": 42,
+        "head_r": 3.8,
+        "snout": 5,
+        "tail": 20,
+        "tail_r": 2.6
+      },
+      "skin_kind": "leather",
+      "eye_color": "#f0d040",
+      "anatomy": {
+        "skull": "saurian",
+        "feet": "claw",
+        "tail": "spike",
+        "body": [
+          "scutes"
+        ],
+        "side_heads": [
+          {
+            "skull": "saurian",
+            "skin": "#48745e",
+            "skin2": "#a8b880",
+            "eye_color": "#f0d040",
+            "side": -0.55,
+            "size": 0.92
+          },
+          {
+            "skull": "saurian",
+            "skin": "#48745e",
+            "skin2": "#a8b880",
+            "eye_color": "#f0d040",
+            "side": 0.55,
+            "size": 0.92
+          },
+          {
+            "skull": "saurian",
+            "skin": "#365e50",
+            "skin2": "#a8b880",
+            "eye_color": "#f0d040",
+            "side": -1.15,
+            "size": 0.84
+          },
+          {
+            "skull": "saurian",
+            "skin": "#365e50",
+            "skin2": "#a8b880",
+            "eye_color": "#f0d040",
+            "side": 1.15,
+            "size": 0.84
+          }
+        ]
+      },
+      "horn_color": "#c8b888"
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "brute"
+  },
+  "notes_ko": "머리 다섯 = 물기 다섯 번. 머리가 잘리고 두 개씩 돋는 규칙은 턴 시작 HP 20 회복(불에 다치면 멈춤)으로 옮겼다.",
+  "source": "SRD 5.2.1"
+}

@@ -86,6 +86,8 @@ func test_detected_by_talker_opens_dialogue_not_combat() -> void:
 	# 평화 해결 → 세력 전원 중립, 구역 보상
 	w.erase("pending_dialogue")
 	w["zone_rewards"] = {"road": "combat_close_major"}
+	ex.check_zone_rewards()  # 아직 적이 막고 서 있다
+	assert_eq(int(w.get("xp", 0)), 0)
 	p.inventory["gold"] = 0
 	Dice.force([20, 20])  # 통찰 성공, 위협 성공
 	var d: RefCounted = Dialogue.start(w, "goblin_toll", p, boss)

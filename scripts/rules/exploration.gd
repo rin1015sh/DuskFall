@@ -572,6 +572,7 @@ func check_zone_rewards() -> void:
 	if not world.has("zones_cleared"):
 		world["zones_cleared"] = {}
 	var grid: Node = world["grid"]
+	var hot: Dictionary = world.get_or_add("zones_hot", {})  # 적이 선 적 있는 구역(전투 시작 때도 적는다 — TurnManager)
 	for z: String in rewards:
 		var mk: Dictionary = world.get("zone_marks", {}).get(z, {})
 		if world["zones_cleared"].has(z) or not load("res://scripts/rules/dialogue.gd").requires_met(world, mk.get("when", [])):
@@ -588,9 +589,11 @@ func check_zone_rewards() -> void:
 			if not inz or o.team == "party":
 				continue
 			any = true
-			if o.team == "enemy" and not o.dead:
-				hostile = true
-		if any and not hostile:
+			if o.team == "enemy":
+				hot[z] = true
+				if not o.dead:
+					hostile = true
+		if any and not hostile and hot.has(z):  # 처음부터 중립만 선 구역(장원 경비·시장)은 적이 된 적이 있어야 정리다
 			world["zones_cleared"][z] = true
 			if not world.has("quest_zones"):
 				world["quest_zones"] = {}

@@ -1,0 +1,184 @@
+{
+  "schema": "monster_v1",
+  "id": "oni",
+  "name": {
+    "ko": "오니",
+    "en": "Oni"
+  },
+  "size": "large",
+  "creature_type": "fiend",
+  "cr": 7,
+  "xp": 2900,
+  "level": 9,
+  "xp_category": "miniboss",
+  "proficiency_bonus": 3,
+  "ac": 17,
+  "hp": 119,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 19,
+    "dex": 11,
+    "con": 16,
+    "int": 14,
+    "wis": 12,
+    "cha": 15
+  },
+  "saves": {
+    "str": 4,
+    "dex": 3,
+    "con": 6,
+    "int": 2,
+    "wis": 4,
+    "cha": 5
+  },
+  "skills": {
+    "arcana": 5,
+    "deception": 8,
+    "perception": 4
+  },
+  "resistances": [
+    "cold"
+  ],
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "fly_tiles": 6,
+  "hover": true,
+  "actions": [
+    {
+      "id": "claw",
+      "name": {
+        "ko": "할퀴기",
+        "en": "Claw"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 7,
+      "reach_tiles": 2,
+      "damage": [
+        {
+          "dice": "1d12+4",
+          "damage_type": "slashing"
+        },
+        {
+          "dice": "2d8",
+          "damage_type": "necrotic"
+        }
+      ]
+    },
+    {
+      "id": "nightmare_ray",
+      "name": {
+        "ko": "악몽 광선",
+        "en": "Nightmare Ray"
+      },
+      "type": "attack",
+      "kind": "ranged",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d6+2",
+          "damage_type": "psychic"
+        }
+      ],
+      "range_tiles": [
+        12,
+        12
+      ],
+      "on_hit": [
+        {
+          "type": "apply_condition",
+          "id": "frightened",
+          "turns": 1
+        }
+      ]
+    }
+  ],
+  "traits": [
+    {
+      "id": "regeneration",
+      "name": {
+        "ko": "재생",
+        "en": "Regeneration"
+      },
+      "amount": 10,
+      "stopped_by": []
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "claw",
+      "nightmare_ray"
+    ]
+  },
+  "spellcasting": {
+    "ability": "cha",
+    "dc": 13,
+    "uses": [
+      {
+        "id": "sleep",
+        "per_day": 1,
+        "spells": [
+          "sleep"
+        ]
+      },
+      {
+        "id": "charm_person",
+        "per_day": 1,
+        "spells": [
+          "charm_person"
+        ]
+      }
+    ]
+  },
+  "weight_kg": 320,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#3a5a8a",
+      "hair": "#e8e0d8",
+      "anatomy": {
+        "skull": "devil",
+        "feet": "claw",
+        "hands": "claw",
+        "horns": "up",
+        "weight": "heavy",
+        "body": [
+          "muscle",
+          "loin"
+        ],
+        "stance": {
+          "splay": 10,
+          "arms": 12,
+          "neck": 6
+        }
+      },
+      "tunic": "#5a2a24",
+      "extras": [
+        "tusks"
+      ],
+      "body_mul": {
+        "shoulder": 1.25,
+        "arm_r": 1.2,
+        "leg_r": 1.15
+      },
+      "armor": "half_plate_armor",
+      "weapon": "glaive",
+      "horn_color": "#e8d8b0",
+      "hair_style": "hair_messy",
+      "eye_color": "#ffd040",
+      "eye_doll": {
+        "white": false
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "brute"
+  },
+  "notes_ko": "모습 바꾸기·투명은 뺐다.",
+  "source": "SRD 5.2.1"
+}

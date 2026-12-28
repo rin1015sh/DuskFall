@@ -1,0 +1,93 @@
+{
+  "schema": "monster_v1",
+  "id": "flying_sword",
+  "name": {
+    "ko": "나는 칼",
+    "en": "Flying Sword"
+  },
+  "size": "small",
+  "creature_type": "construct",
+  "cr": 0.25,
+  "xp": 50,
+  "level": 1,
+  "xp_category": "pack",
+  "proficiency_bonus": 2,
+  "ac": 17,
+  "hp": 14,
+  "speed_tiles": 1,
+  "abilities": {
+    "str": 12,
+    "dex": 15,
+    "con": 11,
+    "int": 1,
+    "wis": 5,
+    "cha": 1
+  },
+  "saves": {
+    "str": 1,
+    "dex": 4,
+    "con": 0,
+    "int": -5,
+    "wis": -3,
+    "cha": -5
+  },
+  "immunities": [
+    "poison",
+    "psychic"
+  ],
+  "condition_immunities": [
+    "charmed",
+    "frightened",
+    "paralyzed",
+    "petrified",
+    "poisoned"
+  ],
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "fly_tiles": 10,
+  "hover": true,
+  "actions": [
+    {
+      "id": "slash",
+      "name": {
+        "ko": "베기",
+        "en": "Slash"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 4,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d8+2",
+          "damage_type": "slashing"
+        }
+      ]
+    }
+  ],
+  "weight_kg": 4,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "body": "ooze",
+      "skin": "#b8c4d0",
+      "skin2": "#e8f0f8",
+      "hair": "#c09040",
+      "shape": {
+        "girth": 5.6,
+        "len": 34
+      },
+      "anatomy": {
+        "skull": "blade"
+      },
+      "eye_color": "#60d0ff"
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "skirmisher"
+  },
+  "source": "SRD 5.2.1"
+}

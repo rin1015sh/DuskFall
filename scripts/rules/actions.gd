@@ -142,6 +142,10 @@ static func list_for(world: Dictionary, c: Node, explore: bool = false) -> Dicti
 			if NameTheft.victim(world) != null and NameTheft.victim(world) != c:
 				out[d["tab"]].push_front(id)
 			continue
+		if id == "break_free":  # 붙들렸을 때만 맨 앞에
+			if not Combat.escapable_from(c).is_empty():
+				out[d["tab"]].push_front(id)
+			continue
 		if id == "throw":  # 던질 것마다 한 칸(throwing.gd). 없으면 흐린 던지기 하나
 			var near: Array = Throwing.things(world, c).map(func(t: Dictionary) -> String: return t["key"])
 			if not near.is_empty():
@@ -239,6 +243,9 @@ static func unavailable(world: Dictionary, c: Node, key: String, explore: bool =
 	match key:
 		"speak_name":
 			return NameTheft.why_not(world, c)
+		"break_free":
+			if Combat.escapable_from(c).is_empty():
+				return "붙들려 있지 않다"
 		"stand_up":
 			if not c.has_condition("prone"):
 				return "넘어지지 않았다"
@@ -639,6 +646,8 @@ static func _run(world: Dictionary, c: Node, key: String, cell: Vector2i, t: Nod
 			return Combat.help(world, c, t)
 		"dip":
 			return Combat.dip(world, c)
+		"break_free":
+			return Combat.escape(world, c)
 		"stand_up":
 			return Combat.stand_up(c)
 		"switch_weapons":

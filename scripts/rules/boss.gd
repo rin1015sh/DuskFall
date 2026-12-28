@@ -12,7 +12,7 @@ extends RefCounted
 
 const Area := preload("res://scripts/rules/area.gd")
 const Difficulty := preload("res://scripts/rules/difficulty.gd")
-const BINDS := ["prone", "restrained", "grappled", "frightened", "charmed", "blinded", "slowed", "ensnared", "hamstrung", "reeling", "dazed", "bleeding", "silenced", "baned", "stunned",
+const BINDS := ["prone", "restrained", "grappled", "frightened", "charmed", "blinded", "slowed", "time_drag", "ensnared", "hamstrung", "reeling", "dazed", "bleeding", "silenced", "baned", "stunned",
 	"paralyzed", "asleep", "hypnotized", "crippled", "off_balance", "radiating_orb", "laughing"]
 const WARD := "boss_ward"
 

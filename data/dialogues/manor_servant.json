@@ -1,0 +1,309 @@
+{
+ "schema": "dialogue_v1",
+ "id": "manor_servant",
+ "note_ko": "[1-17] 바르탄 장원 하인 문. 말이 통하면 vm_servant_let_in(맵 flag_effects가 servant_door를 연다), 자루를 날라 주면 vm_apron(장원 무단 침입 허락).",
+ "speaker": {
+  "ko": "넬",
+  "en": "Nell"
+ },
+ "attitude": "indifferent",
+ "start": "greet",
+ "starts": [
+  {
+   "requires": [
+    "vm_apron"
+   ],
+   "node": "apron_again"
+  },
+  {
+   "requires": [
+    "vm_servant_let_in"
+   ],
+   "node": "open_again"
+  },
+  {
+   "requires": [
+    "vm_servant_shut"
+   ],
+   "node": "shut"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "주방 하인이 밀가루 자루 셋을 문 앞에 쌓아 놓고 허리를 두드리고 있습니다. 「정문은 저쪽 돌아서요. 여긴 자루만 들어가는 문이에요.」",
+    "en": "A kitchen servant has stacked three flour sacks by the door and is rubbing the small of her back. \"Front gate's round that way. This door's for sacks.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "영주님이 부르셨어. 정문으로 오지 말라던데.",
+      "en": "His lordship sent for us. He said not to use the front."
+     },
+     "check": {
+      "ability": "cha",
+      "skill": "deception",
+      "dc": 15
+     },
+     "success": "let_in",
+     "fail": "no"
+    },
+    {
+     "text": {
+      "ko": "혼자 셋을 나르라고 했어? 우리가 들어 줄게.",
+      "en": "They've got you hauling three on your own? Let us."
+     },
+     "check": {
+      "ability": "str",
+      "skill": "athletics",
+      "dc": 10
+     },
+     "success": "carried",
+     "fail": "spilled"
+    },
+    {
+     "text": {
+      "ko": "이만한 밀가루면 아래 캠프가 이틀은 먹겠는데.",
+      "en": "That much flour would feed the camp below for two days."
+     },
+     "goto": "flour"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flour",
+   "text": {
+    "ko": "넬이 문 쪽을 한 번 돌아봅니다. 「사흘이에요. 제가 세어 봤어요. 위에서는 버리라고 하는 껍질도 제가 밤에 갖다 줘요. 들키면 저도 그 밧줄에 묶이겠죠.」",
+    "en": "Nell glances back at the door. \"Three days. I've worked it out. I take them the peelings at night too, the ones I'm told to throw away. If they catch me I'll be on that rope with the rest.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "밧줄에 묶인 사람들을 풀어 주려고 왔어. 안에 볼 게 있어.",
+      "en": "We're here to get those people off the rope. There's something inside we need to see."
+     },
+     "check": {
+      "ability": "cha",
+      "skill": "persuasion",
+      "dc": 10
+     },
+     "success": "let_in",
+     "fail": "no"
+    },
+    {
+     "text": {
+      "ko": "그럼 자루부터 나르자.",
+      "en": "Let's get these sacks in first, then."
+     },
+     "check": {
+      "ability": "str",
+      "skill": "athletics",
+      "dc": 10
+     },
+     "success": "carried",
+     "fail": "spilled"
+    },
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "let_in",
+   "text": {
+    "ko": "넬이 앞치마에서 열쇠를 꺼내 자물쇠를 풉니다. 「복도에서 누가 물으면 저는 못 본 거예요. 서고는 북쪽 끝 방이고요.」",
+    "en": "Nell takes a key from her apron and undoes the lock. \"If anyone asks you in the passage, I never saw you. The archive's the room at the north end.\""
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "vm_servant_let_in"
+    },
+    {
+     "type": "xp",
+     "add": 40
+    }
+   ],
+   "options": [
+    {
+     "text": {
+      "ko": "고마워.",
+      "en": "Thank you."
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "carried",
+   "text": {
+    "ko": "자루 셋이 한 번에 들립니다. 넬이 입을 벌리고 보다가, 문을 열고 못에 걸린 앞치마를 던져 줍니다. 「이거 둘러요. 자루 멘 사람 얼굴은 아무도 안 봐요. 제가 삼 년째 그래요.」",
+    "en": "All three sacks go up at once. Nell stares, then opens the door and throws you the aprons off the nail. \"Put these on. Nobody looks at the face of whoever's carrying the sack. Three years I've been here, and they never have.\""
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "vm_servant_let_in"
+    },
+    {
+     "type": "set_flag",
+     "flag": "vm_apron"
+    },
+    {
+     "type": "xp",
+     "add": 40
+    }
+   ],
+   "options": [
+    {
+     "text": {
+      "ko": "(앞치마를 두른다)",
+      "en": "(Tie on the aprons)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spilled",
+   "text": {
+    "ko": "자루 귀퉁이가 터져 밀가루가 바지로 쏟아집니다. 넬이 한숨을 쉬고 빗자루를 듭니다. 「마음은 받을게요. 문은 못 열어요. 이거 쓸어 담는 동안 누가 나오면 저 큰일 나요.」",
+    "en": "A corner of the sack splits and flour pours down your legs. Nell sighs and picks up a broom. \"I'll take the thought. I can't take you in. If someone comes out while I'm sweeping this up, I'm done for.\""
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "vm_servant_shut"
+    }
+   ],
+   "options": [
+    {
+     "text": {
+      "ko": "미안해.",
+      "en": "Sorry."
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "no",
+   "text": {
+    "ko": "「그런 손님이 오시면 부엌이 제일 먼저 알아요. 고기를 꺼내야 하니까.」 넬이 문에 등을 기댑니다.",
+    "en": "\"When he's expecting guests, the kitchen hears first. We have to get the meat out.\" Nell leans her back against the door."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "vm_servant_shut"
+    }
+   ],
+   "options": [
+    {
+     "text": {
+      "ko": "(물러난다)",
+      "en": "(Step back)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shut",
+   "text": {
+    "ko": "「저 아무 말도 안 할 테니까, 자물쇠에 무슨 일이 생겨도 저는 몰라요. 지금은 콩을 까야 해서요.」",
+    "en": "\"I won't say a word. And if something happens to that lock, I wouldn't know about it. I've beans to shell.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open_again",
+   "text": {
+    "ko": "「문 열려 있어요. 빨리요.」",
+    "en": "\"It's open. Quick, now.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(지나간다)",
+      "en": "(Move on)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "apron_again",
+   "text": {
+    "ko": "「앞치마 끈, 뒤에서 매야죠. 앞에서 매면 딱 봐도 손님이에요.」",
+    "en": "\"The strings go round the back. Tie them in front and anyone can see you're a guest.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(끈을 고쳐 맨다)",
+      "en": "(Retie the strings)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

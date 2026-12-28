@@ -55,7 +55,55 @@
      ]
     }
    ]
+  },
+  {
+   "id": "cellar",
+   "text": {
+    "ko": "「너 지하실 봤지? 냄새 난다, 너한테서. 버섯은 우리가 안 심었다. 혼자 왔다. 그래서 이름 지어 줬다. 농부 둘.」",
+    "en": "\"You saw the cellar, yes? Smell it on you. We did not plant the mushrooms. They came by themselves. So we named them. Farmer Two.\""
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "농부 하나는 누군데?",
+      "en": "Who's Farmer One?"
+     },
+     "effects": [
+      {
+       "type": "set_flag",
+       "flag": "settler_a_cellar"
+      },
+      {
+       "type": "end"
+      }
+     ]
+    },
+    {
+     "text": {
+      "ko": "(버섯 냄새를 털어 낸다)",
+      "en": "(Brush off the smell)"
+     },
+     "effects": [
+      {
+       "type": "set_flag",
+       "flag": "settler_a_cellar"
+      },
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
   }
  ],
- "source": "original"
+ "source": "original",
+ "starts": [
+  {
+   "requires": [
+    "farm_cellar_known",
+    "!settler_a_cellar"
+   ],
+   "node": "cellar"
+  }
+ ]
 }

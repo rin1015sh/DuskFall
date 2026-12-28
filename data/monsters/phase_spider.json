@@ -1,0 +1,102 @@
+{
+  "schema": "monster_v1",
+  "id": "phase_spider",
+  "name": {
+    "ko": "위상거미",
+    "en": "Phase Spider"
+  },
+  "size": "large",
+  "creature_type": "monstrosity",
+  "cr": 3,
+  "xp": 700,
+  "level": 5,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 14,
+  "hp": 45,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 15,
+    "dex": 16,
+    "con": 12,
+    "int": 6,
+    "wis": 10,
+    "cha": 6
+  },
+  "saves": {
+    "str": 2,
+    "dex": 3,
+    "con": 1,
+    "int": -2,
+    "wis": 0,
+    "cha": -2
+  },
+  "skills": {
+    "stealth": 7
+  },
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "bite",
+      "name": {
+        "ko": "물기",
+        "en": "Bite"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d10+3",
+          "damage_type": "piercing"
+        },
+        {
+          "dice": "2d8",
+          "damage_type": "poison"
+        }
+      ]
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "bite"
+    ]
+  },
+  "bonus_actions": [
+    {
+      "id": "ethereal_jaunt",
+      "name": {
+        "ko": "에테르 건너뛰기",
+        "en": "Ethereal Jaunt"
+      },
+      "kind": "bonus_action",
+      "teleport_tiles": 10
+    }
+  ],
+  "weight_kg": 280,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "body": "spider",
+      "skin": "#4a5a8a",
+      "skin2": "#c8d8ff",
+      "hair": "#38406a",
+      "shape": {
+        "girth": 5,
+        "leg": 9.5,
+        "abdomen": 7.5
+      },
+      "eye_color": "#a0f0ff"
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "assassin"
+  },
+  "source": "SRD 5.2.1"
+}

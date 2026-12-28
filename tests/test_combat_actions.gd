@@ -268,3 +268,41 @@ func test_hide_bg3_dim_vs_passive_perception() -> void:
 	Dice.force([pp - 3 + 1])  # 합계 = 수동 지각 + 1 → 성공(DC 15보다 낮아도)
 	r = Combat.hide(w, rogue)
 	assert_true(r["success"], "수동 지각을 넘으면 숨는다")
+
+
+## 2026-12-28: 붙들린 사람에게 '빠져나오기' 행동이 없어 죽을 때까지 묶여 있던 것
+func test_break_free_shows_only_when_held_and_frees() -> void:
+	var Actions: GDScript = load("res://scripts/rules/actions.gd")
+	var w := make_world(["....."])
+	var f := _fighter()
+	var g := _goblin()
+	w["grid"].place(f, Vector2i(0, 0))
+	w["grid"].place(g, Vector2i(1, 0))
+	f.reset_turn()
+	var all := func() -> Array:
+		var out: Array = []
+		for t: Array in Actions.list_for(w, f).values():
+			out.append_array(t)
+		return out
+	assert_false("break_free" in all.call(), "안 붙들렸으면 안 보인다")
+	f.apply_condition("restrained", -1, g, {"escape_dc": 5, "grapple": true})
+	assert_true("break_free" in all.call(), "붙들리면 보인다")
+	Dice.force([20])
+	assert_true(Actions.execute(w, f, "break_free", Vector2i(0, 0)).get("ok", false))
+	assert_false(f.has_condition("restrained"), "빠져나왔다")
+	assert_eq(int(f.turn["action"]), 0, "행동을 쓴다")
+
+
+## 표지뿐이던 '둔화'를 몬스터가 걸면 아무 일도 없었다 → 수치가 있는 '느려짐'
+func test_time_drag_has_numbers() -> void:
+	var f := _fighter()
+	var ac: int = f.ac() if f.has_method("ac") else 0
+	f.reset_turn()
+	var mv := int(f.turn["movement"])
+	f.apply_condition("time_drag", 1, null)
+	f.reset_turn()
+	assert_eq(int(f.turn["movement"]), mv - 3)
+	if ac > 0:
+		assert_eq(f.ac(), ac - 2)
+	for e: Dictionary in RulesDB.entries("monster"):
+		assert_false(JSON.stringify(e).contains("\"slowed\""), "%s: 표지뿐인 둔화" % e["id"])

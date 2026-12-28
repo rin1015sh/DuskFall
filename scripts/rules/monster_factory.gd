@@ -113,6 +113,8 @@ static func _spellcasting(c: Node, sc: Dictionary) -> void:
 
 static func actions(c: Node) -> Array:
 	var all: Array = c.get_meta("monster", {}).get("actions", []) if c.has_meta("monster") else []
+	if all.any(func(a: Dictionary) -> bool: return a.get("not_while_holding", false)) and load("res://scripts/rules/monster_traits.gd").holding(c):
+		all = all.filter(func(a: Dictionary) -> bool: return not a.get("not_while_holding", false))
 	if c.has_flag("disarmed"):
 		return all.filter(func(a: Dictionary) -> bool:  # 무기 놓침: 무기 이름의 공격은 못 쓴다
 			return not (a.get("type", "") == "attack" and RulesDB.has_entry("weapon", str(a["id"]))))

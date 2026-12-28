@@ -1,0 +1,163 @@
+{
+  "schema": "monster_v1",
+  "id": "shambling_mound",
+  "name": {
+    "ko": "썩은 덩굴무지",
+    "en": "Shambling Mound"
+  },
+  "size": "large",
+  "creature_type": "plant",
+  "cr": 5,
+  "xp": 1800,
+  "level": 7,
+  "xp_category": "elite",
+  "proficiency_bonus": 3,
+  "ac": 15,
+  "hp": 110,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 18,
+    "dex": 8,
+    "con": 16,
+    "int": 5,
+    "wis": 10,
+    "cha": 5
+  },
+  "saves": {
+    "str": 4,
+    "dex": -1,
+    "con": 3,
+    "int": -3,
+    "wis": 0,
+    "cha": -3
+  },
+  "skills": {
+    "stealth": 3
+  },
+  "resistances": [
+    "cold",
+    "fire"
+  ],
+  "immunities": [
+    "lightning"
+  ],
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "charged_tendril",
+      "name": {
+        "ko": "전기 덩굴",
+        "en": "Charged Tendril"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 7,
+      "reach_tiles": 2,
+      "damage": [
+        {
+          "dice": "1d6+4",
+          "damage_type": "bludgeoning"
+        },
+        {
+          "dice": "2d4",
+          "damage_type": "lightning"
+        }
+      ],
+      "on_hit": [
+        {
+          "type": "push",
+          "toward": true,
+          "tiles": 1
+        }
+      ]
+    },
+    {
+      "id": "engulf",
+      "name": {
+        "ko": "집어삼키기",
+        "en": "Engulf"
+      },
+      "type": "save",
+      "ability": "str",
+      "dc": 15,
+      "range_tiles": 1,
+      "targets": 1,
+      "fail": [
+        {
+          "type": "apply_condition",
+          "id": "engulfed",
+          "turns": -1,
+          "escape_dc": 14,
+          "dice": "3d6",
+          "max_size": "medium"
+        }
+      ],
+      "recharge": "5-6"
+    }
+  ],
+  "traits": [
+    {
+      "id": "lightning_absorption",
+      "name": {
+        "ko": "번개 흡수",
+        "en": "Lightning Absorption"
+      }
+    }
+  ],
+  "multiattack": {
+    "count": 3,
+    "actions": [
+      "charged_tendril"
+    ]
+  },
+  "weight_kg": 600,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#3e5230",
+      "hair": "#5a7a34",
+      "anatomy": {
+        "skull": "shaggy",
+        "feet": "block",
+        "hands": "fist",
+        "weight": "heavy",
+        "body": [
+          "fur",
+          "mane",
+          "belly",
+          "rocks"
+        ],
+        "stance": {
+          "crouch": 14,
+          "splay": 14,
+          "arms": 20,
+          "neck": 14
+        }
+      },
+      "bare": true,
+      "body_mul": {
+        "shoulder": 1.4,
+        "waist": 1.6,
+        "depth": 1.5,
+        "arm": 1.2,
+        "arm_r": 1.7,
+        "leg_r": 1.6,
+        "leg": 0.8
+      },
+      "skin_kind": "fur",
+      "eye_color": "#e8f070",
+      "eye_doll": {
+        "white": false
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "brute"
+  },
+  "notes_ko": "갇힌 이가 받는 피해는 번개 대신 산(같은 3d6).",
+  "source": "SRD 5.2.1"
+}

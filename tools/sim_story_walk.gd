@@ -326,7 +326,7 @@ func _fight() -> void:
 			if is_instance_valid(f) and f.team == "enemy" and not f.dead:
 				any = true
 				foes[str(f.name)] = str((f.get_meta("monster", {}) as Dictionary).get("id", f.class_id))
-				R["resolver"].apply_damage(f, [{"amount": 9999, "damage_type": "force"}], {"attacker": leader(), "in_combat": true})
+				R["resolver"].apply_damage(f, [{"amount": 9999, "damage_type": "fire" if f.feature_data.has("regeneration") else "force"}], {"attacker": leader(), "in_combat": true})  # 트롤은 불로
 				if not tm.in_combat:
 					break
 		if tm.in_combat:
@@ -472,9 +472,8 @@ func go(c: Vector2i, beside: bool = false, allow_travel: bool = false) -> bool:
 				_bring()
 			else:
 				var s: Vector2i = hop["stair"]
-				var st_at := _stand(s, false)
-				if st_at.x < 0:
-					st_at = _stand(s, true)
+				# 계단 칸이 건너편 높이에 있을 수 있다(울타리 틈) — 이쪽에서 걸어 닿을 때만 그 칸에, 아니면 곁에 선다
+				var st_at := s if _region_of(s) == int(hop["from"]) else _stand(s, true)
 				if not _step(st_at, allow_travel):
 					broke = true
 					break

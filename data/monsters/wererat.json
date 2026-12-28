@@ -1,0 +1,143 @@
+{
+  "schema": "monster_v1",
+  "id": "wererat",
+  "name": {
+    "ko": "쥐인간",
+    "en": "Wererat"
+  },
+  "size": "medium",
+  "creature_type": "monstrosity",
+  "cr": 2,
+  "xp": 450,
+  "level": 4,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 13,
+  "hp": 60,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 10,
+    "dex": 16,
+    "con": 12,
+    "int": 11,
+    "wis": 10,
+    "cha": 8
+  },
+  "saves": {
+    "str": 0,
+    "dex": 3,
+    "con": 1,
+    "int": 0,
+    "wis": 0,
+    "cha": -1
+  },
+  "skills": {
+    "perception": 4,
+    "stealth": 5
+  },
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "bite",
+      "name": {
+        "ko": "물기",
+        "en": "Bite"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": []
+    },
+    {
+      "id": "scratch",
+      "name": {
+        "ko": "할퀴기",
+        "en": "Scratch"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d6+3",
+          "damage_type": "slashing"
+        }
+      ]
+    },
+    {
+      "id": "hand_crossbow",
+      "name": {
+        "ko": "손쇠뇌",
+        "en": "Hand Crossbow"
+      },
+      "type": "attack",
+      "kind": "ranged",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d6+3",
+          "damage_type": "piercing"
+        }
+      ],
+      "range_tiles": [
+        6,
+        6
+      ]
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "bite",
+      "scratch",
+      "hand_crossbow"
+    ]
+  },
+  "weight_kg": 60,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#6a5a4c",
+      "hair": "#3a322c",
+      "anatomy": {
+        "skull": "hyena",
+        "feet": "claw",
+        "hands": "claw",
+        "weight": "light",
+        "stance": {
+          "crouch": 24,
+          "splay": 6,
+          "arms": 10,
+          "neck": 20
+        }
+      },
+      "tunic": "#4a4434",
+      "extras": [
+        "snout",
+        "ears_round",
+        "tail"
+      ],
+      "snout_len": 1.7,
+      "skin_kind": "fur",
+      "hunch": 22,
+      "armor": "leather_armor",
+      "ranged": "hand_crossbow",
+      "eye_color": "#ff5030",
+      "eye_doll": {
+        "white": false
+      }
+    }
+  },
+  "ai": {
+    "style": "skirmisher",
+    "role": "assassin"
+  },
+  "notes_ko": "늘 반쥐 모습. 옮는 저주는 뺐다.",
+  "source": "SRD 5.2.1"
+}

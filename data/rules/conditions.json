@@ -4919,6 +4919,7 @@
         "restrained",
         "incapacitated",
         "slowed",
+        "time_drag",
         "hamstrung"
       ],
       "notes_ko": "BG3: 남은 턴마다 이동 1칸(1.5m) 증가. 넘어지거나 묶이면 사라진다(최대 5는 자체 값).",
@@ -5704,6 +5705,15 @@
     {"id": "frost_stiff", "icon": "frost", "name": {"ko": "얼어 굳음", "en": "Frost-Stiffened"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 1, "modifiers": [{"type": "modify", "stat": "speed_tiles", "add": -4}], "notes_ko": "다음 턴 끝까지 이동 −4칸.", "source": "SRD 5.2.1"},
     {"id": "heavy_step", "icon": "mired", "name": {"ko": "발이 무거움", "en": "Heavy Step"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 1, "modifiers": [{"type": "modify", "stat": "speed_tiles", "add": -2}], "notes_ko": "다음 턴 끝까지 이동 −2칸.", "source": "SRD 5.2.1"},
     {"id": "miasma", "icon": "poison", "name": {"ko": "독한 안개", "en": "Miasma"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 1, "modifiers": [{"type": "modify", "stat": "ac", "add": -2}], "notes_ko": "다음 턴 끝까지 AC −2.", "source": "SRD 5.2.1"},
-    {"id": "war_cry", "icon": "rally", "name": {"ko": "함성", "en": "War Cry"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 1, "modifiers": [{"type": "advantage", "roll": "attack", "side": "self", "value": "advantage"}], "notes_ko": "다음 턴 끝까지 공격 굴림이 유리.", "source": "SRD 5.2.1"}
+    {"id": "war_cry", "icon": "rally", "name": {"ko": "함성", "en": "War Cry"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 1, "modifiers": [{"type": "advantage", "roll": "attack", "side": "self", "value": "advantage"}], "notes_ko": "다음 턴 끝까지 공격 굴림이 유리.", "source": "SRD 5.2.1"},
+    {"id": "time_drag", "icon": "lethargy", "name": {"ko": "느려짐", "en": "Dragged Down"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 1, "modifiers": [{"type": "modify", "stat": "speed_tiles", "add": -3}, {"type": "modify", "stat": "ac", "add": -2}, {"type": "modify", "stat": "no_reactions"}], "notes_ko": "이동 −3칸, AC −2, 반응 없음(느리게 주문과 같은 수치 — 주문이 아닌 감속).", "source": "SRD 5.2.1"},
+    {"id": "stiffening", "icon": "petrify", "name": {"ko": "굳어 감", "en": "Turning to Stone"}, "category": "combat", "stack": "keep_longest", "includes": ["restrained"], "notes_ko": "살갗이 돌로 굳기 시작한다. 턴 끝 건강 내성에 성공하면 풀리고, 실패하면 석화된다.", "source": "SRD 5.2.1"},
+    {"id": "bled_dry", "icon": "bleeding", "name": {"ko": "피를 빨림", "en": "Drained"}, "category": "combat", "stack": "keep_longest", "held_by_source": true, "escapable": true, "helpable": true, "hooks": {"on_turn_start": [{"type": "damage", "dice": "2d4", "damage_type": "necrotic"}]}, "notes_ko": "몸에 들러붙어 피를 빤다. 행동으로 떼어 내거나 곁에서 떼어 주거나 그것을 죽이면 풀린다.", "source": "SRD 5.2.1"},
+    {"id": "lured", "icon": "charm", "name": {"ko": "노래에 홀림", "en": "Lured"}, "category": "combat", "stack": "keep_longest", "includes": ["incapacitated"], "ends_on_damage": true, "held_by_source": true, "helpable": true, "notes_ko": "노래에 이끌려 아무것도 하지 못한다. 다치면 깨고, 턴 끝마다 지혜 내성을 다시 한다.", "source": "SRD 5.2.1"},
+    {"id": "engulfed", "icon": "snare", "name": {"ko": "몸속에 갇힘", "en": "Engulfed"}, "category": "combat", "stack": "keep_longest", "includes": ["restrained"], "held_by_source": true, "hooks": {"on_turn_start": [{"type": "damage", "dice": "3d6", "damage_type": "acid"}]}, "notes_ko": "무른 몸속에 갇혀 턴 시작마다 산 피해. 행동으로 빠져나온다.", "source": "SRD 5.2.1"},
+    {"id": "rusted", "icon": "acid_corrosion", "name": {"ko": "녹슮", "en": "Rusted"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 10, "modifiers": [{"type": "modify", "stat": "ac", "add": -1}, {"type": "modify", "stat": "weapon_attack", "add": -1}], "notes_ko": "갑옷과 무기가 삭았다. AC −1, 무기 명중 −1.", "source": "SRD 5.2.1"},
+    {"id": "wracked", "icon": "poison", "name": {"ko": "독기에 뒤틀림", "en": "Wracked"}, "category": "combat", "stack": "keep_longest", "also_applies": ["poisoned"], "hooks": {"on_turn_start": [{"type": "damage", "dice": "1d10", "damage_type": "poison"}]}, "notes_ko": "중독되고 턴 시작마다 독 피해. 턴 끝 건강 내성에 성공하면 풀린다.", "source": "SRD 5.2.1"},
+    {"id": "sapped_strength", "icon": "vitality_drain", "name": {"ko": "힘이 빠져나감", "en": "Sapped"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 3, "modifiers": [{"type": "advantage", "roll": "attack", "side": "self", "value": "disadvantage"}, {"type": "advantage", "roll": "save", "side": "self", "value": "disadvantage", "ability": ["str"]}], "notes_ko": "그림자가 힘을 훔쳐 갔다. 공격 굴림과 근력 내성이 불리.", "source": "SRD 5.2.1"},
+    {"id": "rotting_curse", "icon": "rot", "name": {"ko": "썩는 저주", "en": "Rotting Curse"}, "category": "combat", "stack": "keep_longest", "no_healing": true, "notes_ko": "HP를 회복하지 못한다.", "source": "SRD 5.2.1"}
   ]
 }

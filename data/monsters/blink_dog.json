@@ -1,0 +1,110 @@
+{
+  "schema": "monster_v1",
+  "id": "blink_dog",
+  "name": {
+    "ko": "깜빡개",
+    "en": "Blink Dog"
+  },
+  "size": "medium",
+  "creature_type": "fey",
+  "cr": 0.25,
+  "xp": 50,
+  "level": 1,
+  "xp_category": "pack",
+  "proficiency_bonus": 2,
+  "ac": 13,
+  "hp": 22,
+  "speed_tiles": 8,
+  "abilities": {
+    "str": 12,
+    "dex": 17,
+    "con": 12,
+    "int": 10,
+    "wis": 13,
+    "cha": 11
+  },
+  "saves": {
+    "str": 1,
+    "dex": 3,
+    "con": 1,
+    "int": 0,
+    "wis": 1,
+    "cha": 0
+  },
+  "skills": {
+    "perception": 5,
+    "stealth": 5
+  },
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "bite",
+      "name": {
+        "ko": "물기",
+        "en": "Bite"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d4+3",
+          "damage_type": "piercing"
+        }
+      ]
+    }
+  ],
+  "bonus_actions": [
+    {
+      "id": "teleport",
+      "name": {
+        "ko": "깜빡이기",
+        "en": "Teleport"
+      },
+      "kind": "bonus_action",
+      "recharge": "5-6",
+      "teleport_tiles": 8
+    }
+  ],
+  "weight_kg": 30,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "body": "quad",
+      "skin": "#c89a50",
+      "skin2": "#f0e0b8",
+      "hair": "#a07030",
+      "shape": {
+        "len": 19,
+        "girth": 4.6,
+        "leg": 11,
+        "head_r": 4.1,
+        "snout": 4,
+        "tail": 12,
+        "tail_tilt": -130
+      },
+      "skin_kind": "fur",
+      "eye_color": "#80e0ff",
+      "anatomy": {
+        "skull": "canine",
+        "feet": "claw",
+        "tail": "brush",
+        "body": [
+          "ruff"
+        ]
+      },
+      "extras": [
+        "ears_pointed"
+      ]
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "skirmisher"
+  },
+  "source": "SRD 5.2.1"
+}

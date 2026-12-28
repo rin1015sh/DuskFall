@@ -1,0 +1,147 @@
+{
+  "schema": "monster_v1",
+  "id": "winter_wolf",
+  "name": {
+    "ko": "겨울늑대",
+    "en": "Winter Wolf"
+  },
+  "size": "large",
+  "creature_type": "monstrosity",
+  "cr": 3,
+  "xp": 700,
+  "level": 5,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 13,
+  "hp": 75,
+  "speed_tiles": 10,
+  "abilities": {
+    "str": 18,
+    "dex": 13,
+    "con": 14,
+    "int": 7,
+    "wis": 12,
+    "cha": 8
+  },
+  "saves": {
+    "str": 4,
+    "dex": 1,
+    "con": 2,
+    "int": -2,
+    "wis": 1,
+    "cha": -1
+  },
+  "skills": {
+    "perception": 5,
+    "stealth": 5
+  },
+  "immunities": [
+    "cold"
+  ],
+  "actions": [
+    {
+      "id": "bite",
+      "name": {
+        "ko": "물기",
+        "en": "Bite"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 6,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d6+4",
+          "damage_type": "piercing"
+        }
+      ],
+      "on_hit": [
+        {
+          "type": "apply_condition",
+          "id": "prone",
+          "max_size": "large"
+        }
+      ]
+    },
+    {
+      "id": "cold_breath",
+      "name": {
+        "ko": "냉기 숨결",
+        "en": "Cold Breath"
+      },
+      "type": "save",
+      "ability": "con",
+      "dc": 12,
+      "area": {
+        "shape": "cone",
+        "length_tiles": 3
+      },
+      "range_tiles": 3,
+      "fail": [
+        {
+          "type": "damage",
+          "dice": "4d8",
+          "damage_type": "cold"
+        }
+      ],
+      "success": [
+        {
+          "type": "damage",
+          "dice": "4d8",
+          "damage_type": "cold",
+          "scale": 0.5
+        }
+      ],
+      "recharge": "5-6"
+    }
+  ],
+  "traits": [
+    {
+      "id": "pack_tactics",
+      "name": {
+        "ko": "무리 전술",
+        "en": "Pack Tactics"
+      }
+    }
+  ],
+  "weight_kg": 200,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "body": "quad",
+      "skin": "#dce4ec",
+      "skin2": "#f4f8fc",
+      "hair": "#a8bccc",
+      "shape": {
+        "len": 22,
+        "girth": 5.6,
+        "leg": 13,
+        "head_r": 4.5,
+        "snout": 4.8,
+        "tail": 13,
+        "tail_tilt": -120
+      },
+      "skin_kind": "fur",
+      "eye_color": "#60c8ff",
+      "anatomy": {
+        "skull": "canine",
+        "feet": "claw",
+        "tail": "brush",
+        "body": [
+          "ruff",
+          "bristle"
+        ]
+      },
+      "extras": [
+        "ears_pointed",
+        "fangs"
+      ]
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "assassin"
+  },
+  "source": "SRD 5.2.1"
+}

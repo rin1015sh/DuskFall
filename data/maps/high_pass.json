@@ -8,12 +8,18 @@
  "seed": 3127,
  "light": "bright",
  "zones": [
+  {"id": "hp_bulette", "points": [[35, 47], [48, 47], [48, 58], [35, 58]]},
+  {"id": "hp_wolves", "points": [[32, 60], [45, 60], [45, 71], [32, 71]]},
   {"id": "hp_troll", "points": [[52, 50], [65, 50], [65, 61], [52, 61]]},
   {"id": "way_house", "points": [[45, 12], [60, 11], [64, 18], [62, 26], [54, 28], [45, 26]]},
   {"id": "hp_nest", "points": [[14, 18], [24, 17], [31, 20], [33, 27], [26, 31], [16, 30], [12, 24]]},
   {"id": "goat_nook", "points": [[55, 37], [63, 36], [64, 44], [55, 44]]}
  ],
  "spawns": [
+  {"id": "hp_bulette_0", "cell": [41, 51], "monster": "bulette", "faction": "hp_bulette", "facing": [-1, 0]},
+  {"id": "hp_wolves_2", "cell": [42, 61], "monster": "winter_wolf", "faction": "hp_wolves", "facing": [-1, 0]},
+  {"id": "hp_wolves_1", "cell": [42, 63], "monster": "winter_wolf", "faction": "hp_wolves", "facing": [-1, 0]},
+  {"id": "hp_wolves_0", "cell": [40, 62], "monster": "winter_wolf", "faction": "hp_wolves", "facing": [-1, 0]},
   {"id": "hp_troll_0", "cell": [58, 55], "monster": "troll", "faction": "hp_troll", "facing": [-1, 0]},
   {"id": "fighter", "cell": [4, 12]},
   {"id": "rogue", "cell": [5, 12]},
@@ -58,6 +64,8 @@
   {"cell": [55, 70], "to": "seventh_gate", "spawn": "amber_entry", "name": {"ko": "일곱째 관문으로", "en": "To the Seventh Gate"}}
  ],
  "objects": [
+  {"id": "hp_bulette_crate", "cell": [45, 55], "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 126, "maul": 1, "potion_of_superior_healing": 1}},
+  {"id": "hp_wolves_crate", "cell": [39, 62], "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 122, "elixir_of_cold_resistance": 2, "beast_fang": 3}},
   {"id": "hp_troll_crate", "cell": [60, 57], "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 88, "maul": 1, "half_plate_armor": 1, "honeyed_ham": 2}},
   {
    "cell": [59, 39],
@@ -83,6 +91,8 @@
   }
  ],
  "examines": [
+  {"id": "hp_bulette_sign", "cell": [37, 55], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "반만 남은 노새 안장", "en": "Half a Mule Saddle"}, "success": {"text": {"ko": "안장이 반원 모양으로 잘렸습니다. 노새도 그랬을 겁니다. 흙은 물결처럼 밀려 있습니다.", "en": "Something bit the saddle off in a half circle. The mule too, no doubt. The soil's been pushed up in waves."}}, "fail": {"text": {"ko": "망가진 안장입니다.", "en": "A ruined saddle."}}},
+  {"id": "hp_wolves_sign", "cell": [39, 61], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "얼어붙은 모닥불", "en": "A Frozen Campfire"}, "success": {"text": {"ko": "불꽃 모양 그대로 얼었습니다. 만지니 손끝이 먼저 압니다. 이건 추위가 아니라 입김입니다.", "en": "The flames froze in shape. Your fingertips know it before you do: this wasn't the weather. It was breath."}}, "fail": {"text": {"ko": "꺼진 모닥불입니다.", "en": "A dead campfire."}}},
   {"id": "hp_troll_sign", "cell": [55, 55], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "뼈로 괸 솥", "en": "A Pot Propped on Bones"}, "success": {"text": {"ko": "솥을 괸 것이 돌인 줄 알았는데 무릎뼈입니다. 국물 위에 우편낭 끈이 떠 있습니다.", "en": "You took the things propping up the pot for stones. They're kneecaps. The strap of a mail bag floats in the broth."}}, "fail": {"text": {"ko": "솥에서 김이 오릅니다. 무엇을 끓이는지는 알고 싶지 않습니다.", "en": "Steam comes off the pot. You'd rather not know what's in it."}}},
   {
    "id": "letter_wall",
@@ -155,12 +165,16 @@
   {"cell": [61, 41], "flags": ["impassable"]}
  ],
  "discoveries": [
+  {"zone": "hp_bulette", "size": "small", "name": {"ko": "등지느러미가 지나간 땅", "en": "The Finned Ground"}},
+  {"zone": "hp_wolves", "size": "small", "name": {"ko": "서리가 앞서 가는 길", "en": "Where the Frost Goes First"}},
   {"zone": "hp_troll", "size": "small", "name": {"ko": "고갯길 골짜기", "en": "The Hollow Below the Pass"}},
   {"zone": "way_house", "size": "medium", "name": {"ko": "고개 쉼터", "en": "The Pass House"}},
   {"zone": "hp_nest", "size": "medium", "name": {"ko": "둥지 바위", "en": "Nest Rock"}},
   {"zone": "goat_nook", "size": "small", "name": {"ko": "염소길 턱", "en": "The Goat Shelf"}}
  ],
  "zone_rewards": [
+  {"zone": "hp_bulette", "step": "combat_close_major"},
+  {"zone": "hp_wolves", "step": "combat_close_major"},
   {"zone": "hp_troll", "step": "combat_close_main"},
   {"zone": "hp_nest", "step": "combat_close_main"}],
  "art": {"look": "ink", "terrain": "ruin", "ruin_walls": "rock", "ruin_walls_built": ["stone", "wood"], "wall": "stone", "wall_top": "a", "cliff": "cave", "cliff_rock": "cave", "climb_art": "ladder", "buildings": [], "water": {"col": "#5f8069", "deep": "#2a4540", "k": 0.8, "lift": 0.7}, "ruin_prop_gain": 0.85, "void": {"hi": "#8a5a34", "mid": "#4e3430", "lo": "#1c1518", "drift": 0.12, "cliff": 14, "mist": [-1.6, -4.4, -7.0, -9.4, -11.2], "mist_col": "#8a6a50", "deep": "#4a3430"}, "music": {"explore": "border"}, "air": {"motes": [["amber", 2], ["dust", 2]], "density": 1.0, "haze": 0.16, "mist_col": [0.9, 0.72, 0.5], "mist": [1.0, 1.4, 0.2, 0.02]}, "moods": [{"exposure": 1.0, "tint": [1.08, 0.98, 0.86], "shadow": [0.86, 0.8, 0.95]}], "props": [{"id": "cart", "v": "broken", "at": [60, 41]}, {"id": "signpost", "v": "leaning", "at": [9, 11]}, {"id": "wood_post", "v": "plain", "at": [46, 18]}, {"id": "firepit", "v": "embers", "at": [49, 23]}, {"id": "bookshelf", "v": "full", "at": [55, 13]}, {"id": "rock", "v": "medium_a", "at": [39, 49]}, {"id": "rock", "v": "mossy", "at": [57, 60]}, {"id": "rock", "v": "medium_a", "at": [15, 24]}, {"id": "stump", "v": "a", "at": [7, 17]}, {"id": "rock", "v": "medium_a", "at": [46, 59]}, {"id": "tent", "v": "hide", "at": [58, 17]}, {"id": "stump", "v": "a", "at": [50, 26]}, {"id": "bones", "v": "ribcage", "at": [22, 25]}, {"id": "bones", "v": "scatter_a", "at": [19, 28]}, {"id": "straw_pile", "v": "a", "at": [20, 26]}, {"id": "blanket", "v": "folded", "at": [50, 24]}], "ruin_build": [{"kind": "rock_arch", "x0": 31.0, "x1": 46.4, "z0": 22, "z1": 25, "deck": 9, "ends": [6, 6], "legs": [38.6], "foot": -14}], "ruin_under": {"32,22": [0, "dirt"], "33,22": [0, "dirt"], "34,22": [0, "dirt"], "35,22": [0, "dirt"], "36,22": [0, "dirt"], "37,22": [0, "dirt"], "38,22": [0, "dirt"], "39,22": [0, "dirt"], "40,22": [0, "dirt"], "41,22": [0, "dirt"], "42,22": [0, "dirt"], "43,22": [0, "dirt"], "44,22": [0, "dirt"], "32,23": [0, "dirt"], "33,23": [0, "dirt"], "34,23": [0, "dirt"], "35,23": [0, "dirt"], "36,23": [0, "dirt"], "37,23": [0, "dirt"], "38,23": [0, "dirt"], "39,23": [0, "dirt"], "40,23": [0, "dirt"], "41,23": [0, "dirt"], "42,23": [0, "dirt"], "43,23": [0, "dirt"], "44,23": [0, "dirt"], "33,24": [0, "dirt"], "34,24": [0, "dirt"], "35,24": [0, "dirt"], "36,24": [0, "dirt"], "37,24": [0, "dirt"], "38,24": [0, "dirt"], "39,24": [0, "dirt"], "40,24": [0, "dirt"], "41,24": [0, "dirt"], "42,24": [0, "dirt"], "43,24": [0, "dirt"], "44,24": [0, "dirt"]}, "skin": {"rock_top": {"tex": "strata", "tint": [1.12, 1.04, 0.94]}}},

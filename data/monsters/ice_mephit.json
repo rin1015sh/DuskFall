@@ -1,0 +1,177 @@
+{
+  "schema": "monster_v1",
+  "id": "ice_mephit",
+  "name": {
+    "ko": "얼음 메피트",
+    "en": "Ice Mephit"
+  },
+  "size": "small",
+  "creature_type": "elemental",
+  "cr": 0.5,
+  "xp": 100,
+  "level": 2,
+  "xp_category": "pack",
+  "proficiency_bonus": 2,
+  "ac": 11,
+  "hp": 21,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 7,
+    "dex": 13,
+    "con": 10,
+    "int": 9,
+    "wis": 11,
+    "cha": 12
+  },
+  "saves": {
+    "str": -2,
+    "dex": 1,
+    "con": 0,
+    "int": -1,
+    "wis": 0,
+    "cha": 1
+  },
+  "skills": {
+    "perception": 2,
+    "stealth": 3
+  },
+  "vulnerabilities": [
+    "fire"
+  ],
+  "immunities": [
+    "cold",
+    "poison"
+  ],
+  "condition_immunities": [
+    "poisoned"
+  ],
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "fly_tiles": 6,
+  "actions": [
+    {
+      "id": "claw",
+      "name": {
+        "ko": "할퀴기",
+        "en": "Claw"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 3,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d4+1",
+          "damage_type": "slashing"
+        },
+        {
+          "dice": "1d4",
+          "damage_type": "cold"
+        }
+      ]
+    },
+    {
+      "id": "frost_breath",
+      "name": {
+        "ko": "서리 숨결",
+        "en": "Frost Breath"
+      },
+      "type": "save",
+      "ability": "con",
+      "dc": 10,
+      "area": {
+        "shape": "cone",
+        "length_tiles": 3
+      },
+      "range_tiles": 3,
+      "fail": [
+        {
+          "type": "damage",
+          "dice": "3d4",
+          "damage_type": "cold"
+        }
+      ],
+      "success": [
+        {
+          "type": "damage",
+          "dice": "3d4",
+          "damage_type": "cold",
+          "scale": 0.5
+        }
+      ],
+      "recharge": "6"
+    }
+  ],
+  "spellcasting": {
+    "ability": "cha",
+    "dc": 10,
+    "uses": [
+      {
+        "id": "fog_cloud",
+        "per_day": 1,
+        "spells": [
+          "fog_cloud"
+        ]
+      }
+    ]
+  },
+  "death_burst": {
+    "name": {
+      "ko": "죽음의 폭발",
+      "en": "Death Burst"
+    },
+    "radius_tiles": 1,
+    "ability": "con",
+    "dc": 10,
+    "damage": [
+      {
+        "dice": "2d4",
+        "damage_type": "cold"
+      }
+    ]
+  },
+  "weight_kg": 15,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "skin": "#a8d0e4",
+      "hair": "#e8f8ff",
+      "anatomy": {
+        "skull": "devil",
+        "feet": "claw",
+        "hands": "claw",
+        "horns": "up",
+        "tail": "spike",
+        "weight": "light",
+        "body": [
+          "spines"
+        ],
+        "stance": {
+          "crouch": 18,
+          "arms": 14,
+          "neck": 10
+        }
+      },
+      "bare": true,
+      "extras": [
+        "wings",
+        "tail"
+      ],
+      "template": "small",
+      "wing_color": "#7aa8c0",
+      "wing_span": 18,
+      "horn_color": "#e8f8ff",
+      "eye_color": "#ffffff",
+      "eye_doll": {
+        "white": false
+      }
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "skirmisher"
+  },
+  "source": "SRD 5.2.1"
+}

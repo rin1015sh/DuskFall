@@ -1,0 +1,138 @@
+{
+  "schema": "monster_v1",
+  "id": "mammoth",
+  "name": {
+    "ko": "매머드",
+    "en": "Mammoth"
+  },
+  "size": "huge",
+  "creature_type": "beast",
+  "cr": 6,
+  "xp": 2300,
+  "level": 8,
+  "xp_category": "elite",
+  "proficiency_bonus": 3,
+  "ac": 13,
+  "hp": 126,
+  "speed_tiles": 10,
+  "abilities": {
+    "str": 24,
+    "dex": 9,
+    "con": 21,
+    "int": 3,
+    "wis": 11,
+    "cha": 6
+  },
+  "saves": {
+    "str": 10,
+    "dex": -1,
+    "con": 8,
+    "int": -4,
+    "wis": 0,
+    "cha": -2
+  },
+  "actions": [
+    {
+      "id": "gore",
+      "name": {
+        "ko": "들이받기",
+        "en": "Gore"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 10,
+      "reach_tiles": 2,
+      "damage": [
+        {
+          "dice": "2d10+7",
+          "damage_type": "piercing"
+        }
+      ],
+      "on_hit": [
+        {
+          "type": "apply_condition",
+          "id": "prone",
+          "charged_tiles": 4,
+          "max_size": "huge"
+        }
+      ]
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "gore"
+    ]
+  },
+  "bonus_actions": [
+    {
+      "id": "trample",
+      "name": {
+        "ko": "짓밟기",
+        "en": "Trample"
+      },
+      "kind": "bonus_action",
+      "type": "save",
+      "ability": "dex",
+      "dc": 18,
+      "range_tiles": 1,
+      "needs_condition": "prone",
+      "fail": [
+        {
+          "type": "damage",
+          "dice": "4d10+7",
+          "damage_type": "bludgeoning"
+        }
+      ],
+      "success": [
+        {
+          "type": "damage",
+          "dice": "4d10+7",
+          "damage_type": "bludgeoning",
+          "scale": 0.5
+        }
+      ]
+    }
+  ],
+  "push_immune": true,
+  "weight_kg": 6000,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "doll": {
+      "body": "quad",
+      "skin": "#5e4230",
+      "skin2": "#8a6a4e",
+      "hair": "#3a281c",
+      "shape": {
+        "len": 24,
+        "girth": 9.6,
+        "leg": 14,
+        "leg_r": 3.3,
+        "neck": 4,
+        "neck_tilt": 48,
+        "head_r": 6,
+        "snout": 2,
+        "tail": 8
+      },
+      "skin_kind": "fur",
+      "eye_color": "#c08030",
+      "anatomy": {
+        "skull": "mammoth",
+        "feet": "hoof",
+        "tail": "tuft",
+        "body": [
+          "shag"
+        ]
+      },
+      "extras": [
+        "hump"
+      ]
+    }
+  },
+  "ai": {
+    "style": "melee",
+    "role": "brute"
+  },
+  "source": "SRD 5.2.1"
+}
