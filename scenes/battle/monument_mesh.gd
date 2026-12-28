@@ -242,3 +242,94 @@ func ballista(d: Dictionary) -> void:
 	_tri("m", Vector3(1.9, 1.78, 0), Vector3(1.9, 1.62, 0.06), Vector3(2.2, 1.77, 0), Vector3(0, 0.5, 1), GOLD_L, GOLD_D, GOLD)
 	for i in 5:
 		bar(Vector3(-1.2 + 0.1 * i, 0.05, 1.1 + 0.06 * i), Vector3(0.6 + 0.1 * i, 0.07, 1.0 + 0.09 * i), 0.06, wd * 1.3)
+
+
+## 돌을 고리 모양으로 하나하나 놓는다(줄눈은 밑에 깐 어두운 판이 드러난 것). size = 돌 하나의 길이
+func stone_ring(q0: float, q1: float, y: float, size: float, col: Color, vary := 0.09, joint := 0.014) -> void:
+	var n := maxi(8, roundi(TAU * (q0 + q1) * 0.5 / size))
+	var off := _r.randf() * TAU / n
+	for i in n:
+		var k := _r.randf_range(1.0 - vary, 1.0 + vary)
+		var c := Color(col.r * k, col.g * k, col.b * k * _r.randf_range(0.95, 1.04))
+		var a := off + TAU * (i + _r.randf_range(-0.06, 0.06)) / n
+		var b := off + TAU * (i + 1 + _r.randf_range(-0.06, 0.06)) / n
+		var g0 := joint / q0
+		var g1 := joint / q1
+		var p := func(t: float, q: float) -> Vector3: return Vector3(sin(t) * q, y, -cos(t) * q)
+		_quad("m", p.call(a + g0, q0 + joint), p.call(b - g0, q0 + joint), p.call(b - g1, q1 - joint), p.call(a + g1, q1 - joint), Vector3.UP, [c * 0.95, c, c * 1.06, c * 1.02])
+
+
+## 축제 광장의 해시계 돌바닥: 가운데 해 무늬 → 잔돌 고리와 열두 갈래 → 시각을 새긴 푸른 띠 → 둘레돌. {"r": 바깥 반지름}
+func sun_plaza(d: Dictionary) -> void:
+	var r := float(d.get("r", 13.8))
+	var pale := Color(0.6, 0.57, 0.49)
+	var warm := Color(0.5, 0.45, 0.36)
+	var sand := Color(0.52, 0.44, 0.34)
+	var blue := Color(0.17, 0.23, 0.31)
+	var seam := Color(0.15, 0.145, 0.125)
+	inlay(0.0, r, 0.012, seam, 96)
+	var star := r * 0.44
+	var band := r * 0.88
+	# 해 무늬 밑의 잔돌
+	var q := 1.6
+	var fine := (star - 0.12 - q) / roundi((star - 0.12 - q) / 0.42)
+	while q < star - 0.2:
+		stone_ring(q, q + fine, 0.016, 0.46, pale * 0.96, 0.07, 0.012)
+		q += fine
+	for i in 16:  # 빛살: 반은 밝고 반은 어둡게(깎은 돌)
+		var a := TAU * i / 16.0
+		var big := i % 2 == 0
+		var u := Vector3(sin(a), 0, -cos(a))
+		var s := Vector3(cos(a), 0, sin(a))
+		var tip := u * (star - 0.35 if big else star * 0.74)
+		var hip := u * 2.1
+		var w := 0.62 if big else 0.4
+		var y := Vector3(0, 0.022 if big else 0.019, 0)
+		var c0 := blue * 1.25 if big else sand * 1.12
+		var c1 := blue * 0.78 if big else sand * 0.78
+		_tri("m", hip - s * (w + 0.06) + y, hip + s * (w + 0.06) + y, tip + u * 0.14 + y, Vector3.UP, seam, seam, seam)
+		y.y += 0.003
+		_tri("m", hip - s * w + y, hip + y, tip + y, Vector3.UP, c0, c0, c0 * 1.1)
+		_tri("m", hip + y, hip + s * w + y, tip + y, Vector3.UP, c1, c1, c1 * 1.1)
+	stone_ring(star - 0.12, star + 0.14, 0.018, 0.5, GOLD * 0.66, 0.07, 0.012)
+	stone_ring(star + 0.14, star + 0.8, 0.018, 0.95, blue, 0.14)
+	stone_ring(star + 0.8, star + 1.04, 0.018, 0.5, GOLD * 0.66, 0.07, 0.012)
+	# 잔돌 고리: 두 줄마다 조금씩 짙어져 안에서 밖으로 번진다
+	var q0 := star + 1.04
+	var rows := maxi(4, roundi((band - q0) / 0.52))
+	var step := (band - q0) / rows
+	for i in rows:
+		var t := float(i) / rows
+		stone_ring(q0 + step * i, q0 + step * (i + 1), 0.016, 0.62, (sand * 0.95 if i % 4 == 3 else pale.lerp(warm, t)), 0.11)
+	for i in 12:  # 열두 갈래: 긴 판돌 줄
+		var a := TAU * i / 12.0
+		var main := i % 3 == 0
+		var w := 0.95 if main else 0.27
+		ray(a, q0, band, w + 0.02, w + 0.02, 0.02, seam)
+		var n := roundi((band - q0) / (0.85 if main else 1.1))
+		for j in n:
+			var e0 := lerpf(q0, band, float(j) / n) + 0.012
+			var e1 := lerpf(q0, band, float(j + 1) / n) - 0.012
+			var c := pale * _r.randf_range(1.02, 1.2)
+			if main:
+				var cut := 0.0 if j % 2 else 0.32
+				var u := Vector3(sin(a), 0, -cos(a))
+				var s := Vector3(cos(a), 0, sin(a))
+				for h: Array in [[-w, cut - 0.012], [cut + 0.012, w]]:
+					c = pale * _r.randf_range(1.02, 1.2)
+					_quad1("m", u * e0 + s * float(h[0]) + Vector3(0, 0.024, 0), u * e0 + s * float(h[1]) + Vector3(0, 0.024, 0), u * e1 + s * float(h[1]) + Vector3(0, 0.024, 0), u * e1 + s * float(h[0]) + Vector3(0, 0.024, 0), Vector3.UP, c)
+			else:
+				ray(a, e0, e1, w, w, 0.024, c)
+	# 시각을 새긴 푸른 띠
+	stone_ring(band, band + 0.2, 0.026, 0.5, GOLD * 0.66, 0.07, 0.012)
+	stone_ring(band + 0.2, r - 0.66, 0.026, 1.05, blue, 0.14)
+	stone_ring(r - 0.66, r - 0.5, 0.026, 0.5, GOLD * 0.66, 0.07, 0.012)
+	stone_ring(r - 0.5, r, 0.026, 1.2, pale * 1.15, 0.08)
+	var mid := (band + r - 0.46) * 0.5
+	for i in 24:
+		var a := TAU * i / 24.0
+		var u := Vector3(sin(a), 0, -cos(a))
+		var s := Vector3(cos(a), 0, sin(a))
+		var c := u * mid + Vector3(0, 0.032, 0)
+		var k := 0.36 if i % 2 == 0 else 0.13
+		_quad1("m", c - u * k, c + s * k * 0.62, c + u * k, c - s * k * 0.62, Vector3.UP, GOLD * (1.0 if i % 2 == 0 else 0.8))
