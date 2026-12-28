@@ -8,15 +8,15 @@
 | 영어 설명 | There's a tavern whose shutters have been closed since the day the sun stopped. All four customers' cups are empty. |
 | 갈래 | 지역·곁가지 퀘스트 |
 | 상태 | **구현 완료** |
-| 시작하게 하는 인물 | [눈먼 셀마](../03_NPC_Database/calledan__lc_selma.md) |
-| 관련 인물 | [눈먼 셀마](../03_NPC_Database/calledan__lc_selma.md), [하슬로](../03_NPC_Database/calledan__lc_haslow.md), [페렌](../03_NPC_Database/calledan__lc_feren.md), [코빈](../03_NPC_Database/calledan__lc_corbin.md), [이름 없는 문지기](../03_NPC_Database/calledan__lc_gatekeeper.md) |
+| 시작하게 하는 인물 | [눈먼 셀마](../03_NPC_Database/selma.md) |
+| 관련 인물 | [눈먼 셀마](../03_NPC_Database/selma.md), [하슬로](../03_NPC_Database/calledan__lc_haslow.md), [페렌](../03_NPC_Database/calledan__lc_feren.md), [코빈](../03_NPC_Database/calledan__lc_corbin.md), [이름 없는 문지기](../03_NPC_Database/calledan__lc_gatekeeper.md) |
 | 맵 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 | 끝나는 단계 | `done` |
-| 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
+| 실패 단계 | `lost` |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
 | 완료 확인 | 시뮬레이션 길에서는 완료되지 않음(정적 분석만) |
-| 원본 | `data/content/quests.json:564` |
+| 원본 | `data/content/quests.json:567` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
 
@@ -57,6 +57,8 @@ flowchart TD
   p16["이름 없는 문지기<br/>대화 sq_gatekeeper/book<br/>여관 숙박부에 당신 이야기가 있어요."]:::src
   s_done(["완료<br/>셀마가 열다섯 해 만에 마감 종을 울렸다."]):::done
   p17["눈먼 셀마<br/>대화 sq_selma/toast<br/>(잔을 든다) 마지막 손님들을 위해."]:::src
+  s_lost(["실패<br/>셀마가 죽었다. 마감 종을 울릴 사람이 없다."]):::fail
+  p18["왕도 칼레단의 눈먼 셀마( lc_selma )<br/> lc_selma  죽음"]:::src
   z1["이어지는 퀘스트<br/>열어 보지 마시오"]:::next
   Q -.-> p10
   Q -.-> p11
@@ -66,6 +68,7 @@ flowchart TD
   Q -.-> p15
   Q -.-> p16
   Q -.-> p17
+  Q -.-> p18
   Q -.-> p2
   Q -.-> p3
   Q -.-> p4
@@ -85,6 +88,7 @@ flowchart TD
   p15 --> s_d
   p16 --> s_d
   p17 --> s_done
+  p18 --> s_lost
   p2 --> s_quest
   p3 --> s_a
   p4 --> s_a
@@ -195,6 +199,16 @@ flowchart TD
 
 - 대화 [sq_selma/toast](../04_Dialogue_Database/sq_selma.md#node-toast) 「(잔을 든다) 마지막 손님들을 위해.」 → [`lc_done`](../10_World_State_and_Flags/flags_klmn.md#lc_done) · `data/dialogues/sq_selma.json:22`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +300(맵별 배율 적용); 아이템 얻음: 만능 저항의 영약 ×1; 아이템 얻음: 잔혹함의 영약 ×1
+
+### lost — 실패
+
+일지 글: 셀마가 죽었다. 마감 종을 울릴 사람이 없다.
+
+영어: Selma is dead. No one is left to ring last orders.
+
+조건: 깃발 `dead_selma`
+
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [눈먼 셀마](../03_NPC_Database/selma.md)(`lc_selma`) (`lc_selma` 죽음) → [`dead_selma`](../10_World_State_and_Flags/flags_def.md#dead_selma) · `data/maps/calledan.json:617`
 
 ## 결과가 바꾸는 것
 

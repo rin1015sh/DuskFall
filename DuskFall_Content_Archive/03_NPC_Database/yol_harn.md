@@ -47,7 +47,7 @@
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/nh_yol.md#node-greet) | 시작 | 남자는 벽을 보고 앉아 있습니다. 문이 열렸는데도 돌아보지 않습니다. 얼마나 문질러 씻었는지 손등이 다 헐었습니다. 「난 갇힌 게 아니오. 차례를 받은 거요. 내일 정오라오. 여긴 늘 정오지만, [slow]내 정오는 내일이오.[/slow]」 | `hesta`, `leave`, `no`, `proof` |
 | [hesta](../04_Dialogue_Database/nh_yol.md#node-hesta) | `greet` 1번 | 그제야 욜이 고개를 돌립니다. 「…끈은 달았소?」 당신의 대답을 듣고 그가 일어서는데, 무릎이 한 번에 펴지지 않습니다. 「[sad]그 사람은 끈을 맨 나중에 달아. 내가 온 다음에 길이를 재려고. [tremble]화났겠군. 많이 났겠어.[/tremble][/sad]」 | — |
-| [proof](../04_Dialogue_Database/nh_yol.md#node-proof) | `greet` 2번; `greet` 3번 성공; `greet` 4번 | 욜이 헐어 버린 제 손등을 들여다봅니다. 「[sad]나 하나 타는 건 괜찮다고 믿었소. 이게 없어지기만 하면 되니까. 그런데 [slow]재는 그 사람이 받게 되겠군.[/slow] 그건… 생각을 안 했소.[/sad]」 그러고는 소매를 내려 표식을 덮습니다. 「내려가겠소.」 | — |
+| [proof](../04_Dialogue_Database/nh_yol.md#node-proof) | `greet` 2번; `greet` 3번 성공; `greet` 4번; `greet` 6번 | 욜이 헐어 버린 제 손등을 들여다봅니다. 「[sad]나 하나 타는 건 괜찮다고 믿었소. 이게 없어지기만 하면 되니까. 그런데 [slow]재는 그 사람이 받게 되겠군.[/slow] 그건… 생각을 안 했소.[/sad]」 그러고는 소매를 내려 표식을 덮습니다. 「내려가겠소.」 | — |
 | [no](../04_Dialogue_Database/nh_yol.md#node-no) | `greet` 3번 실패 | 「[stern]나와서 안 보이는 게 아니라, 나아서 간 거요. [slow]나을 사람은 의심하지 않소.[/slow] 그래서 낫는 거요.[/stern]」 그는 다시 벽을 보고 앉아, 헐어 버린 손등을 다른 손으로 덮습니다. | 끝 |
 | [leave](../04_Dialogue_Database/nh_yol.md#node-leave) | `greet` 5번 | 「[sad]고맙소. 말리지 않은 사람은 처음이오.[/sad]」 욜은 끝내 돌아보지 않습니다. 그런데 고맙다면서도 어깨는 축 내려앉습니다. | 끝 |
 | [home](../04_Dialogue_Database/nh_yol.md#node-home) | 시작 | 욜이 표식이 그대로 남은 손등을 펴 보입니다. 「[smile]손은 그대로요. 이 사람이 이쪽 손을 잡고 자오. 바꿔 달라고 했더니 싫다는구려.[/smile]」 | — |

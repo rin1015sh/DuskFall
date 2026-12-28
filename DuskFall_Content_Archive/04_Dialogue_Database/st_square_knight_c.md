@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/calledan__square_knight_2.md)에게 말 걸기(칸 64,73) | 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`) | `data/maps/calledan.json:3326` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/calledan__square_knight_2.md)에게 말 걸기(칸 64,73) | 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`) | `data/maps/calledan.json:3328` |
 
 ## 시작 노드
 

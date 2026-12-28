@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 76,81 | `lg_face_roen` | 중립 | `lg_home` 그리고 `lg_judge_free` | [lg_face_roen](../04_Dialogue_Database/lg_face_roen.md) | `data/maps/calledan.json:3788` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 76,81 | `lg_face_roen` | 중립 | `lg_home` 그리고 `lg_judge_free` | [lg_face_roen](../04_Dialogue_Database/lg_face_roen.md) | `data/maps/calledan.json:3790` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 판사의 독방 > 판사의 독방 | 130,9 | `roen` | 중립 | 꺼짐(`lg_judge_free`) 그리고 꺼짐(`dead_lg_roen`) | [lg_roen](../04_Dialogue_Database/lg_roen.md) | `data/maps/lightless_gaol.json:182` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 큰 배수로 | 52,10 | `roen_wait` | 중립 | `lg_judge_free` 그리고 꺼짐(`lg_gate_up`) 그리고 꺼짐(`dead_lg_roen`) | [lg_waiting](../04_Dialogue_Database/lg_waiting.md) | `data/maps/lightless_gaol.json:195` |
 

@@ -1936,7 +1936,7 @@
 | 확인할 월드 상태 | 조건: (`cw_free` 또는 `cw_deal` 또는 `cw_drove` 또는 `dead_cw_captain`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/charcoal_wood.json:261` |
+| 원본 | `data/maps/charcoal_wood.json:266` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [st_back_a](../04_Dialogue_Database/st_back_a.md) |
 
@@ -1955,7 +1955,7 @@
 | 확인할 월드 상태 | 조건: (`cw_free` 또는 `cw_deal` 또는 `cw_drove` 또는 `dead_cw_captain`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/charcoal_wood.json:281` |
+| 원본 | `data/maps/charcoal_wood.json:286` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [st_back_b](../04_Dialogue_Database/st_back_b.md) |
 
@@ -1974,7 +1974,7 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`cw_free`) 그리고 꺼짐(`cw_deal`) 그리고 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_cw_captain`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/charcoal_wood.json:223` |
+| 원본 | `data/maps/charcoal_wood.json:228` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [st_held_a](../04_Dialogue_Database/st_held_a.md) |
 
@@ -1993,7 +1993,7 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`cw_free`) 그리고 꺼짐(`cw_deal`) 그리고 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_cw_captain`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/charcoal_wood.json:243` |
+| 원본 | `data/maps/charcoal_wood.json:248` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [st_held_b](../04_Dialogue_Database/st_held_b.md) |
 
@@ -2202,7 +2202,7 @@
 | 확인할 월드 상태 | 조건: `act1_refugees_saved` 그리고 (`wl_saved` 또는 `wl_gone`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/amber_fields.json:781` |
+| 원본 | `data/maps/amber_fields.json:782` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
@@ -2216,12 +2216,12 @@
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --flags=act1_refugees_saved,cr_done --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`cr_done`을(를) 켜는 곳: 간장독 할머니 대화 `sq_denna/whole` 「(독을 자리에 내려놓는다)」 / 간장독 할머니 대화 `sq_denna/seed` 「이 독이면 될까요?」 |
-| 대화 선택지 | [호박 평원](../02_World_and_Maps/amber_fields.md)의 [간장독 할머니](../03_NPC_Database/amber_fields__denna_mill.md)(`denna_mill`) |
+| 대화 선택지 | [호박 평원](../02_World_and_Maps/amber_fields.md)의 [간장독 할머니](../03_NPC_Database/denna.md)(`denna_mill`) |
 | 예상 결과 | 조건이 다 맞으면 간장독 할머니이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
 | 확인할 월드 상태 | 조건: `act1_refugees_saved` 그리고 `cr_done` |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/amber_fields.json:793` |
+| 원본 | `data/maps/amber_fields.json:794` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
@@ -2240,7 +2240,7 @@
 | 확인할 월드 상태 | 조건: `act1_refugees_saved` 그리고 꺼짐(`bell_5`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/amber_fields.json:813` |
+| 원본 | `data/maps/amber_fields.json:814` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
@@ -2259,7 +2259,7 @@
 | 확인할 월드 상태 | 조건: `act1_refugees_saved` 그리고 `torvan_captain_spared` |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/amber_fields.json:849` |
+| 원본 | `data/maps/amber_fields.json:850` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
@@ -2278,7 +2278,7 @@
 | 확인할 월드 상태 | 조건: `act1_refugees_given` 그리고 꺼짐(`dead_orel`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/amber_fields.json:892` |
+| 원본 | `data/maps/amber_fields.json:893` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
@@ -2297,7 +2297,7 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`ashcloak_truce`) 그리고 꺼짐(`ashcloak_allied`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/amber_fields.json:1057` |
+| 원본 | `data/maps/amber_fields.json:1058` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
@@ -2316,7 +2316,7 @@
 | 확인할 월드 상태 | 조건: (`ashcloak_truce` 또는 `ashcloak_allied`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/amber_fields.json:1066` |
+| 원본 | `data/maps/amber_fields.json:1067` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
@@ -2335,7 +2335,7 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/amber_fields.json:1288` |
+| 원본 | `data/maps/amber_fields.json:1289` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
@@ -2354,7 +2354,7 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`house_kept_freed`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`ashcloak_slain`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/amber_fields.json:1350` |
+| 원본 | `data/maps/amber_fields.json:1351` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
@@ -2373,7 +2373,7 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`house_kept_freed`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_ashcloak_done`) 그리고 `ashcloak_slain` 그리고 (`seen_ashcloak_hunt` 또는 `marok_forgave`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/amber_fields.json:1379` |
+| 원본 | `data/maps/amber_fields.json:1380` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
@@ -2392,7 +2392,7 @@
 | 확인할 월드 상태 | 조건: `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/amber_fields.json:1413` |
+| 원본 | `data/maps/amber_fields.json:1414` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
@@ -2411,7 +2411,7 @@
 | 확인할 월드 상태 | 조건: `bell_3` 그리고 `act1_refugees_saved` 그리고 (`bruna_voice_answered` 또는 `bruna_voice_refused`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/amber_fields.json:1426` |
+| 원본 | `data/maps/amber_fields.json:1427` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
@@ -2430,7 +2430,7 @@
 | 확인할 월드 상태 | 조건: `wn_mother` 그리고 `wn_done` |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:604` |
+| 원본 | `data/maps/ashbrook_vale.json:608` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -2449,7 +2449,7 @@
 | 확인할 월드 상태 | 조건: `wn_met` 그리고 꺼짐(`wn_mother`) 그리고 꺼짐(`wn_done`) 그리고 꺼짐(`wn_alone`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:616` |
+| 원본 | `data/maps/ashbrook_vale.json:620` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -2468,7 +2468,7 @@
 | 확인할 월드 상태 | 조건: `wn_walk` 그리고 꺼짐(`wn_latched`) 그리고 꺼짐(`wn_shrine`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:652` |
+| 원본 | `data/maps/ashbrook_vale.json:656` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -2487,7 +2487,7 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`tis_fled_toll`) 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`tis_at_march`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:733` |
+| 원본 | `data/maps/ashbrook_vale.json:737` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -2506,7 +2506,7 @@
 | 확인할 월드 상태 | 조건: `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:755` |
+| 원본 | `data/maps/ashbrook_vale.json:759` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -2525,7 +2525,7 @@
 | 확인할 월드 상태 | 조건: `ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:3293` |
+| 원본 | `data/maps/calledan.json:3295` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2544,7 +2544,7 @@
 | 확인할 월드 상태 | 조건: (`house_protected` 또는 `house_seized`) 그리고 꺼짐(`dead_serei`) 그리고 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:3337` |
+| 원본 | `data/maps/calledan.json:3339` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2563,7 +2563,7 @@
 | 확인할 월드 상태 | 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` 그리고 꺼짐(`dead_serei`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:3439` |
+| 원본 | `data/maps/calledan.json:3441` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2582,7 +2582,7 @@
 | 확인할 월드 상태 | 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:3448` |
+| 원본 | `data/maps/calledan.json:3450` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2601,7 +2601,7 @@
 | 확인할 월드 상태 | 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 꺼짐(`house_kept_freed`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:3466` |
+| 원본 | `data/maps/calledan.json:3468` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2620,7 +2620,7 @@
 | 확인할 월드 상태 | 조건: `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:3660` |
+| 원본 | `data/maps/calledan.json:3662` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2639,7 +2639,7 @@
 | 확인할 월드 상태 | 조건: `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 (`act3_with_ashcloak` 또는 `act3_with_house` 또는 `act3_alone` 또는 `square_passed`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:3684` |
+| 원본 | `data/maps/calledan.json:3686` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2658,7 +2658,7 @@
 | 확인할 월드 상태 | 조건: `lg_home` 그리고 `lg_free_havel` 그리고 꺼짐(`dead_lg_havel`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:3710` |
+| 원본 | `data/maps/calledan.json:3712` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2677,7 +2677,7 @@
 | 확인할 월드 상태 | 조건: `lg_home` 그리고 `lg_judge_free` |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:3788` |
+| 원본 | `data/maps/calledan.json:3790` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2696,7 +2696,7 @@
 | 확인할 월드 상태 | 조건: `bell_5` 그리고 `act1_refugees_saved` 그리고 꺼짐(`dead_halda`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:3814` |
+| 원본 | `data/maps/calledan.json:3816` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2715,7 +2715,7 @@
 | 확인할 월드 상태 | 조건: (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:3826` |
+| 원본 | `data/maps/calledan.json:3828` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2734,7 +2734,7 @@
 | 확인할 월드 상태 | 조건: `db_oda_covered` 그리고 꺼짐(`renna_answered`) 그리고 꺼짐(`dead_renna`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:3838` |
+| 원본 | `data/maps/calledan.json:3840` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2848,7 +2848,7 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`cw_free`) 그리고 꺼짐(`cw_deal`) 그리고 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_rud`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/charcoal_wood.json:68` |
+| 원본 | `data/maps/charcoal_wood.json:73` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) |
 
@@ -2867,7 +2867,7 @@
 | 확인할 월드 상태 | 조건: (`cw_free` 또는 `cw_deal` 또는 `cw_drove` 또는 `dead_cw_captain`) 그리고 꺼짐(`dead_rud`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/charcoal_wood.json:81` |
+| 원본 | `data/maps/charcoal_wood.json:86` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) |
 
@@ -2886,7 +2886,7 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_cw_captain`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/charcoal_wood.json:118` |
+| 원본 | `data/maps/charcoal_wood.json:123` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) |
 
@@ -2905,7 +2905,7 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`cw_deal`) 그리고 꺼짐(`cw_drove`) 그리고 꺼짐(`cw_free`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/charcoal_wood.json:174` |
+| 원본 | `data/maps/charcoal_wood.json:179` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) |
 
@@ -3000,7 +3000,7 @@
 | 확인할 월드 상태 | 조건: (`cw_deal` 또는 `cw_drove`) 그리고 꺼짐(`dead_cw_captain`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/frozen_ford.json:179` |
+| 원본 | `data/maps/frozen_ford.json:184` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) |
 
@@ -3019,7 +3019,7 @@
 | 확인할 월드 상태 | 조건: `goblins_resettled` 그리고 꺼짐(`gw_grushak_guides`) 그리고 꺼짐(`dead_grushak`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/greyear_warren.json:27` |
+| 원본 | `data/maps/greyear_warren.json:29` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) |
 
@@ -3038,7 +3038,7 @@
 | 확인할 월드 상태 | 조건: `goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/greyear_warren.json:40` |
+| 원본 | `data/maps/greyear_warren.json:42` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) |
 
@@ -3304,7 +3304,7 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/vartan_march.json:605` |
+| 원본 | `data/maps/vartan_march.json:610` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -3323,7 +3323,7 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`torvan_recruited`) 그리고 꺼짐(`dead_torvan`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/vartan_march.json:637` |
+| 원본 | `data/maps/vartan_march.json:642` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -3342,7 +3342,7 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`bruna_recruited`) 그리고 꺼짐(`dead_bruna`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/vartan_march.json:646` |
+| 원본 | `data/maps/vartan_march.json:651` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -3361,7 +3361,7 @@
 | 확인할 월드 상태 | 조건: `act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) 그리고 꺼짐(`orso_came`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/vartan_march.json:690` |
+| 원본 | `data/maps/vartan_march.json:695` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -3380,7 +3380,7 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/vartan_march.json:749` |
+| 원본 | `data/maps/vartan_march.json:754` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -3399,6 +3399,6 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`iren_withdrew`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/vartan_march.json:760` |
+| 원본 | `data/maps/vartan_march.json:765` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |

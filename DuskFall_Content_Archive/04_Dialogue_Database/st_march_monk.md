@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [저녁의 집 수사](../03_NPC_Database/vartan_march__house_monk.md)에게 말 걸기(칸 28,73) | 조건 없음(항상) | `data/maps/vartan_march.json:674` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [저녁의 집 수사](../03_NPC_Database/vartan_march__house_monk.md)에게 말 걸기(칸 28,73) | 조건 없음(항상) | `data/maps/vartan_march.json:679` |
 
 ## 시작 노드
 

@@ -1,6 +1,6 @@
 # DuskFall 콘텐츠 아카이브
 
-게임을 켜지 않고 콘텐츠, 대화, 분기를 확인하기 위한 자료다. 아카이브를 만드는 도구는 게임 파일을 읽기만 한다. 감사에서 찾은 확실한 오류 8건은 2026-12-26에 게임에서 고쳤다(12절). 기준은 게임 커밋 `7cc2b90d`다.
+게임을 켜지 않고 콘텐츠, 대화, 분기를 확인하기 위한 자료다. 아카이브를 만드는 도구는 게임 파일을 읽기만 한다. 감사에서 찾은 확실한 오류 8건은 2026-12-26에 게임에서 고쳤다(12절). 기준은 게임 커밋 `08f443f6`다.
 
 ## 먼저 볼 것
 
@@ -14,15 +14,15 @@
 |---|---|---|
 | [01_Master_Index.md](01_Master_Index.md) | 전체 수와 상태, 맵·퀘스트 목록 | — |
 | [02 맵](02_World_and_Maps/README.md) | 맵 33개의 장소, 인물, 적, 물체, 배치도 | maps.json, CSV 3개 |
-| [03 인물](03_NPC_Database/README.md) | 인물 357명의 자리, 대사 전부, 죽었을 때의 변화 | npcs.json, CSV 2개 |
+| [03 인물](03_NPC_Database/README.md) | 인물 356명의 자리, 대사 전부, 죽었을 때의 변화 | npcs.json, CSV 2개 |
 | [04 대화](04_Dialogue_Database/README.md) | 대화 472개의 노드와 선택지 전문 | dialogues.json, CSV 2개 |
 | [05 퀘스트](05_Quest_Database/README.md) | 퀘스트 69개의 시작, 단계, 보상, 갈림길 | quests.json, CSV 2개 |
-| [06 이벤트](06_Event_Database/README.md) | 트리거, 컷신, 살펴보기, 장치, 에필로그 1423개 | events.json, CSV 2개 |
+| [06 이벤트](06_Event_Database/README.md) | 트리거, 컷신, 살펴보기, 장치, 에필로그 1456개 | events.json, CSV 2개 |
 | [07 아이템](07_Item_and_Equipment_Database/README.md) | 아이템 1,045개의 얻는 곳과 쓰는 곳 | items.json, shops.json, CSV |
 | [08 전투와 캐릭터](08_Combat_and_Character_Database/README.md) | 클래스, 주문, 몬스터, 상태, 규칙 장치 | JSON과 CSV |
 | [09 흐름도](09_Story_Flowcharts/README.md) | 본편, 맵별 갈림길, 결말, 동료 | story_edges.json |
-| [10 월드 상태](10_World_State_and_Flags/README.md) | 깃발 1,673개를 켜는 행동과 바뀌는 콘텐츠 | flags.json, flags.csv |
-| [11 플레이테스트](11_Playtest_Scenarios/README.md) | 시험 744개, 경로 16개, 시작용 저장 파일 | scenarios.json, scenarios.csv, saves.zip |
+| [10 월드 상태](10_World_State_and_Flags/README.md) | 깃발 1,699개를 켜는 행동과 바뀌는 콘텐츠 | flags.json, flags.csv |
+| [11 플레이테스트](11_Playtest_Scenarios/README.md) | 시험 752개, 경로 16개, 시작용 저장 파일 | scenarios.json, scenarios.csv, saves.zip |
 | [12 문제와 검증](12_Issues_and_Validation/README.md) | 오류와 누락, 기획만 있는 것, 검증 결과 | issues.json, issues.csv |
 | 13_Raw_Data | 엔진 덤프와 시뮬레이션 기록 | JSON |
 
@@ -43,7 +43,7 @@
 | 표시 | 뜻 |
 |---|---|
 | 정적 분석 | 데이터와 코드의 조건을 읽어 맞춰 본 것 |
-| 엔진 실행 | 선택지 4,323개를 게임의 대화 코드로 하나씩 실행한 것. 조건은 강제로 채웠다 |
+| 엔진 실행 | 선택지 4,350개를 게임의 대화 코드로 하나씩 실행한 것. 조건은 강제로 채웠다 |
 | 통주행 | 게임 코드로 처음부터 결말까지 간 16개 경로. 전투는 바로 이긴 것으로 넘겼다. 전체 노드 3,154개 가운데 1461개를 지나갔다 |
 
 ## 탐색기

@@ -7,8 +7,8 @@
 | 상태 | **구현 완료** |
 | 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 | 태도 | hostile |
-| 규모 | 노드 15 · 선택지 22(조건 7, 판정 6) · 끝 5 |
-| 실행 확인 | 엔진에서 선택지 22/22 실행, 줄거리 시뮬레이션이 노드 11/15 방문 |
+| 규모 | 노드 15 · 선택지 23(조건 8, 판정 6) · 끝 5 |
+| 실행 확인 | 엔진에서 선택지 23/23 실행, 줄거리 시뮬레이션이 노드 11/15 방문 |
 | 원본 | `data/dialogues/greyear_hollow.json` |
 | 기획 메모(원본 note_ko) | [1-11] 움푹 땅 회색귀 고블린 무리의 늙은 이야기꾼 니브. B1-2: 정착(goblins_resettled)·팔기(goblins_sold)·쫓기(goblins_scattered)·전투(goblins_slain). |
 
@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [이야기꾼 니브](../03_NPC_Database/hollow_boss.md)에게 말 걸기(칸 30,41) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:724` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [이야기꾼 니브](../03_NPC_Database/hollow_boss.md)에게 말 걸기(칸 30,41) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:728` |
 
 ## 시작 노드
 
@@ -73,6 +73,7 @@ flowchart TD
   n6 -->|"1. (다른 걸 묻는다)"| n0
   n6 -->|"🔒2. 성공: 문서로 써 줄게요. 빈 농가를 서…  역사 지능 DC 12 "| n14
   n6 -.->|"🔒2. 실패: 문서로 써 줄게요. 빈 농가를 서…"| n11
+  n6 -->|"🔒3. 종이에 써 둘게요. 니브 할매가 …"| n14
   n7 -->|"1. 성공: 사슬은 없어요. 일하면 밥이 나오…  기만 매력 DC 12 "| n8
   n7 -.->|"1. 실패: 사슬은 없어요. 일하면 밥이 나오…"| n11
   n7 -->|"2. …사실은 몰라요. 사슬이 있을지도…"| n9
@@ -174,21 +175,22 @@ flowchart TD
 |---|---|---|---|---|---|
 | 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `37` |
 | 2 | 문서로 써 줄게요. 빈 농가를 서른 해 빌린다고. 그런 법이 옛 골짜기에 있어요. | ([배경: noble] 또는 [배경: sage] 또는 [배경: acolyte]) 그리고 꺼짐(`tl_deed_said`)<br>🎲 역사(지능) DC 12 | 성공 → [tl_deed](#node-tl_deed)<br>실패 → [fight](#node-fight)<br>실패 대답: 니브는 당신이 쓰다 멈추고, 쓰다 멈추는 것을 끝까지 지켜봅니다. 「제가 쓰는 법을 저도 모르는구나. 키 큰 것 종이는 늘 고블린을 쫓아낼 때 나온다. [shake]할매를 속이려 들어?[/shake] 아기들, 뒤로 가서 눈 감아라. 이 할매도 칼을 든다.」 | 구현 완료 — 엔진 실행 | `38` |
+| 3 | 종이에 써 둘게요. 니브 할매가 갖고 있어요. | `charmed` 그리고 꺼짐(`tl_deed_said`) | → [tl_deed](#node-tl_deed) | 구현 완료 — 엔진 실행 | `39` |
 
 ### node sold_offer
 
-`data/dialogues/greyear_hollow.json:40` · 화자 이야기꾼 니브
+`data/dialogues/greyear_hollow.json:41` · 화자 이야기꾼 니브
 
 > 밥이라는 말에 뒤에 있던 새끼 하나가 벌떡 일어납니다. 니브가 그 어깨를 눌러 도로 앉힙니다. 「[wary]밥을? …사슬은 안 채우겠지? 대답해 봐라, 키 큰 것.[/wary]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 사슬은 없어요. 일하면 밥이 나오고요. | 🎲 기만(매력) DC 12 | 성공 → [sold](#node-sold)<br>실패 → [fight](#node-fight)<br>실패 대답: 니브가 당신의 눈을 빤히 들여다봅니다. 「[stern][slow]대답하기 전에 숨을 한 번 골랐다.[/slow] 사슬이 있구나. 우리 아기들 발목에 맞는 걸로. 아기들, 뒤로 가서 눈 감아라. [red]선 채로 굳어라, 키 큰 것.[/red][/stern]」 | 구현 완료 — 줄거리 시뮬레이션(x_rite) · 엔진 실행 | `41` |
-| 2 | …사실은 몰라요. 사슬이 있을지도 몰라요. | — | → [refuse_truth](#node-refuse_truth) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, x_erase) · 엔진 실행 | `42` |
+| 1 | 사슬은 없어요. 일하면 밥이 나오고요. | 🎲 기만(매력) DC 12 | 성공 → [sold](#node-sold)<br>실패 → [fight](#node-fight)<br>실패 대답: 니브가 당신의 눈을 빤히 들여다봅니다. 「[stern][slow]대답하기 전에 숨을 한 번 골랐다.[/slow] 사슬이 있구나. 우리 아기들 발목에 맞는 걸로. 아기들, 뒤로 가서 눈 감아라. [red]선 채로 굳어라, 키 큰 것.[/red][/stern]」 | 구현 완료 — 줄거리 시뮬레이션(x_rite) · 엔진 실행 | `42` |
+| 2 | …사실은 몰라요. 사슬이 있을지도 몰라요. | — | → [refuse_truth](#node-refuse_truth) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, x_erase) · 엔진 실행 | `43` |
 
 ### node sold
 
-`data/dialogues/greyear_hollow.json:44` · 화자 이야기꾼 니브 · **대화 끝**
+`data/dialogues/greyear_hollow.json:45` · 화자 이야기꾼 니브 · **대화 끝**
 
 > 「좋다. 아기들이 먹을 수 있다면.」 니브가 무리를 이끌고 동쪽 길로 떠납니다. 길 저편에서 감독관 브렉이 이쪽으로 손을 흔들고 있습니다.
 
@@ -196,17 +198,17 @@ flowchart TD
 
 ### node refuse_truth
 
-`data/dialogues/greyear_hollow.json:45` · 화자 이야기꾼 니브
+`data/dialogues/greyear_hollow.json:46` · 화자 이야기꾼 니브
 
 > 「정직하구나. 이야기에도 잘 안 나오는 놈이다. 그럼 안 간다.」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, x_erase) · 엔진 실행 | `46` |
+| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, x_erase) · 엔진 실행 | `47` |
 
 ### node scatter
 
-`data/dialogues/greyear_hollow.json:48` · 화자 이야기꾼 니브 · **대화 끝**
+`data/dialogues/greyear_hollow.json:49` · 화자 이야기꾼 니브 · **대화 끝**
 
 > 「일어나라, 아기들. 다 아는 이야기지.」 고블린들이 짐을 챙겨 능선 너머로 뿔뿔이 흩어집니다. 맨 뒤에 가던 니브가 당신을 돌아봅니다. 「[stern]발톱이 안으로 자라거라, 키 큰 것.[/stern]」
 
@@ -214,7 +216,7 @@ flowchart TD
 
 ### node fight
 
-`data/dialogues/greyear_hollow.json:49` · 화자 이야기꾼 니브 · **대화 끝**
+`data/dialogues/greyear_hollow.json:50` · 화자 이야기꾼 니브 · **대화 끝**
 
 > 「[stern]아기들, 뒤로 가서 눈 감아라. …그럼 이 할매도 칼을 든다. [red]선 채로 굳어라, 키 큰 것.[/red] [slow]천천히.[/slow][/stern]」
 
@@ -222,13 +224,13 @@ flowchart TD
 
 ### node settled
 
-`data/dialogues/greyear_hollow.json:50` · 화자 이야기꾼 니브 · **대화 끝**
+`data/dialogues/greyear_hollow.json:51` · 화자 이야기꾼 니브 · **대화 끝**
 
 > 니브는 아기들의 보따리를 묶느라 바쁩니다. 「갈 준비를 한다, 키 큰 것. 이야기는 다 했다.」
 
 ### node tl_spores
 
-`data/dialogues/greyear_hollow.json:51` · 화자 이야기꾼 니브
+`data/dialogues/greyear_hollow.json:52` · 화자 이야기꾼 니브
 
 > 니브는 항아리를 얼른 품에 끌어안았다가, 천천히 도로 내려놓습니다. 「[sad]…할매의 할매 버섯이다. 굴에서 이거 하나 들고 뛰었다. 저녁이 쫓아왔다. 해가 안 지는 저녁.[/sad]」 그러다 당신 손에 묻은 흙을 봅니다. 「[surprise]너, 키만 큰 게 아니구나.[/surprise]」
 
@@ -236,11 +238,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 그 저녁 얘기는 저도 알아야 해요. 그늘에 앉아도 될까요? | — | → [greet](#node-greet)<br>대답(도착 글 대신): 니브가 옆자리의 돌멩이를 치우고 바닥을 툭툭 두드립니다. 「[smile]앉아라. 항아리에 그림자 드리우게 이쪽으로. 키 큰 것도 쓸 데가 있구나. 자, 뭐가 궁금하냐?[/smile]」 | 구현 완료 — 엔진 실행 | `52` |
+| 1 | 그 저녁 얘기는 저도 알아야 해요. 그늘에 앉아도 될까요? | — | → [greet](#node-greet)<br>대답(도착 글 대신): 니브가 옆자리의 돌멩이를 치우고 바닥을 툭툭 두드립니다. 「[smile]앉아라. 항아리에 그림자 드리우게 이쪽으로. 키 큰 것도 쓸 데가 있구나. 자, 뭐가 궁금하냐?[/smile]」 | 구현 완료 — 엔진 실행 | `53` |
 
 ### node tl_deed
 
-`data/dialogues/greyear_hollow.json:54` · 화자 이야기꾼 니브
+`data/dialogues/greyear_hollow.json:55` · 화자 이야기꾼 니브
 
 > 니브는 종이를 거꾸로 들고 냄새를 맡더니, 한 귀퉁이를 씹어 보기까지 합니다. 「…글씨는 모른다. 그런데 이거 쓰는 동안 네 손이 안 떨렸다. 키 큰 것들은 거짓말을 쓸 때 손을 떤다.」
 
@@ -248,7 +250,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 그럼 여기, 할머니 손도장이요. 버섯 즙도 괜찮아요. | — | → [resettle](#node-resettle) | 구현 완료 — 엔진 실행 | `55` |
+| 1 | 그럼 여기, 할머니 손도장이요. 버섯 즙도 괜찮아요. | — | → [resettle](#node-resettle) | 구현 완료 — 엔진 실행 | `56` |
 
 ## 끝나는 길
 

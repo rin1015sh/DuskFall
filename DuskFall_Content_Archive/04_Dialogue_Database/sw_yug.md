@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [별배 무덤](../02_World_and_Maps/starwreck.md)의 [시계지기 유그](../03_NPC_Database/yug.md)에게 말 걸기(칸 35,39) | 꺼짐(`dead_yug`) | `data/maps/starwreck.json:25` |
+| [별배 무덤](../02_World_and_Maps/starwreck.md)의 [시계지기 유그](../03_NPC_Database/yug.md)에게 말 걸기(칸 35,39) | 꺼짐(`dead_yug`) | `data/maps/starwreck.json:27` |
 
 ## 시작 노드
 

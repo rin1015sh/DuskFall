@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [나루터의 엘케](../03_NPC_Database/ff_elke.md)에게 말 걸기(칸 33,41) | 꺼짐(`dead_ff_elke`) | `data/maps/frozen_ford.json:26` |
+| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [나루터의 엘케](../03_NPC_Database/ff_elke.md)에게 말 걸기(칸 33,41) | 꺼짐(`dead_ff_elke`) | `data/maps/frozen_ford.json:31` |
 
 ## 시작 노드
 

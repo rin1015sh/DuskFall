@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 다리 통행소 | 73,72 | `toll_boss` | 적 | 항상 | [bandit_toll](../04_Dialogue_Database/bandit_toll.md) | `data/maps/ashbrook_vale.json:722` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 다리 통행소 | 73,72 | `toll_boss` | 적 | 항상 | [bandit_toll](../04_Dialogue_Database/bandit_toll.md) | `data/maps/ashbrook_vale.json:726` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 
@@ -56,8 +56,8 @@
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/bandit_toll.md#node-greet) | 시작 | 「[grin][shout]어이, 거기 서.[/shout] 이 다리가 공짜로 보이냐? 혼자든 떼거리든 금화 마흔 닢. 깎아 달란 놈은 물에 던진다.[/grin]」<br>— 자동 판정 `fears_captain`: 산적은 말을 한마디 할 때마다 북쪽 언덕 위의 탑을 힐끔거립니다. 그러고 나면 목소리가 조금씩 더 커집니다. | `angry`, `fight`, `flee`, `let_pass`, `paid`, `scared_pass`, `tl_sack`, `tl_spear` |
-| [let_pass](../04_Dialogue_Database/bandit_toll.md#node-let_pass) | `greet` 1번 성공; `tl_spear` 1번; `tl_sack` 1번 | 「[wary]…쳇. 재수가 없으려니까. 지나가. 마음 바뀌기 전에 빨리.[/wary]」 | 끝 |
-| [scared_pass](../04_Dialogue_Database/bandit_toll.md#node-scared_pass) | `greet` 2번 성공 | 「[tremble]두, 두목이?[/tremble] 시발, 그걸 왜 이제 말해! 올라가, 얼른. …우리가 붙잡았단 말은 하지 말고. 어?」 | 끝 |
+| [let_pass](../04_Dialogue_Database/bandit_toll.md#node-let_pass) | `greet` 1번 성공; `greet` 8번; `tl_spear` 1번; `tl_sack` 1번 | 「[wary]…쳇. 재수가 없으려니까. 지나가. 마음 바뀌기 전에 빨리.[/wary]」 | 끝 |
+| [scared_pass](../04_Dialogue_Database/bandit_toll.md#node-scared_pass) | `greet` 2번 성공; `greet` 9번 | 「[tremble]두, 두목이?[/tremble] 시발, 그걸 왜 이제 말해! 올라가, 얼른. …우리가 붙잡았단 말은 하지 말고. 어?」 | 끝 |
 | [flee](../04_Dialogue_Database/bandit_toll.md#node-flee) | `greet` 3번 성공 | 산적 하나가 창을 내리자 나머지도 눈치를 보며 따라 내립니다. 다리로 가는 길이 열렸습니다. 「[wary]…두목한텐 아무도 안 지나갔다고 할 거야. 그러니까 너희도 닥치고 가.[/wary]」 | 끝 |
 | [paid](../04_Dialogue_Database/bandit_toll.md#node-paid) | `greet` 4번 | 「[proud]진작 그럴 것이지. 탑 근처엔 얼씬도 하지 마라. 거긴 돈으로도 안 돼.[/proud]」 | 끝 |
 | [angry](../04_Dialogue_Database/bandit_toll.md#node-angry) | `greet` 1번 실패; `greet` 2번 실패; `greet` 3번 실패; `greet` 7번 실패 | 「주둥이 놀리는 값은 따로 받아야겠네. [shout]개자식들, 주머니째 털어 버려![/shout]」 | 끝 |

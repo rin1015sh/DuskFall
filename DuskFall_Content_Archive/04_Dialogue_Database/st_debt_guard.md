@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [저녁의 집 경비](../03_NPC_Database/amber_fields__debt_2.md)에게 말 걸기(칸 46,87) | `act1_odric_blackmailed` | `data/maps/amber_fields.json:1202` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [저녁의 집 경비](../03_NPC_Database/amber_fields__debt_2.md)에게 말 걸기(칸 46,95) | `act1_odric_blackmailed` | `data/maps/amber_fields.json:1213` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [저녁의 집 경비](../03_NPC_Database/amber_fields__debt_2.md)에게 말 걸기(칸 46,87) | `act1_odric_blackmailed` | `data/maps/amber_fields.json:1203` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [저녁의 집 경비](../03_NPC_Database/amber_fields__debt_2.md)에게 말 걸기(칸 46,95) | `act1_odric_blackmailed` | `data/maps/amber_fields.json:1214` |
 
 ## 시작 노드
 

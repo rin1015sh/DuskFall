@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [하나 더](../03_NPC_Database/gs_golem.md)에게 말 걸기(칸 23,40) | 꺼짐(`gs_laid`) 그리고 꺼짐(`dead_gs_golem`) | `data/maps/giant_stair.json:96` |
-| [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [하나 더](../03_NPC_Database/gs_golem.md)에게 말 걸기(칸 37,30) | `gs_laid` 그리고 꺼짐(`dead_gs_golem`) | `data/maps/giant_stair.json:108` |
+| [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [하나 더](../03_NPC_Database/gs_golem.md)에게 말 걸기(칸 23,40) | 꺼짐(`gs_laid`) 그리고 꺼짐(`dead_gs_golem`) | `data/maps/giant_stair.json:98` |
+| [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [하나 더](../03_NPC_Database/gs_golem.md)에게 말 걸기(칸 37,30) | `gs_laid` 그리고 꺼짐(`dead_gs_golem`) | `data/maps/giant_stair.json:110` |
 
 ## 시작 노드
 

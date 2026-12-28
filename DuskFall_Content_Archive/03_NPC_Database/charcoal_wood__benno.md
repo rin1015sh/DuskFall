@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 숯마당 | 24,32 | `benno` | 중립 | 항상 | [cw_benno](../04_Dialogue_Database/cw_benno.md) | `data/maps/charcoal_wood.json:48` |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 숯마당 | 24,32 | `benno` | 중립 | 항상 | [cw_benno](../04_Dialogue_Database/cw_benno.md) | `data/maps/charcoal_wood.json:53` |
 
 겉모습: 인형 설정 `{"accent": "#3a302a", "body_type": "body_m", "hair": "#5a3a24", "hair_style": "hair_short_curly", "outfit_parts": ["rolled_sleeves", "suspenders"], "skin": "#c09070", "tunic": "#5a4a3a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

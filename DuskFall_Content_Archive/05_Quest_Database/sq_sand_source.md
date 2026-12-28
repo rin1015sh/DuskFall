@@ -130,7 +130,7 @@ flowchart TD
 
 **`lm_share`**
 
-- 대화 [lm_salome/share](../04_Dialogue_Database/lm_salome.md#node-share) 선택지 1 「(인장을 목에 건다)」 (조건 (`lm_nail` 또는 `lm_sift_seen` 또는 `lm_bern_told`) 그리고 꺼짐(`lm_share`)) · `data/dialogues/lm_salome.json:67`
+- 대화 [lm_salome/share](../04_Dialogue_Database/lm_salome.md#node-share) 선택지 1 「(인장을 목에 건다)」 (조건 (`lm_nail` 또는 `lm_sift_seen` 또는 `lm_bern_told`) 그리고 꺼짐(`lm_share`)) · `data/dialogues/lm_salome.json:68`
 
 ## 단계와 풀이 길
 
@@ -239,7 +239,7 @@ flowchart TD
 
 조건: 깃발 `lm_share`
 
-- 대화 [lm_salome/share](../04_Dialogue_Database/lm_salome.md#node-share) 선택지 1 「(인장을 목에 건다)」 (조건 (`lm_nail` 또는 `lm_sift_seen` 또는 `lm_bern_told`) 그리고 꺼짐(`lm_share`)) → [`lm_share`](../10_World_State_and_Flags/flags_klmn.md#lm_share) · `data/dialogues/lm_salome.json:67`
+- 대화 [lm_salome/share](../04_Dialogue_Database/lm_salome.md#node-share) 선택지 1 「(인장을 목에 건다)」 (조건 (`lm_nail` 또는 `lm_sift_seen` 또는 `lm_bern_told`) 그리고 꺼짐(`lm_share`)) → [`lm_share`](../10_World_State_and_Flags/flags_klmn.md#lm_share) · `data/dialogues/lm_salome.json:68`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +75(맵별 배율 적용); 금화 +300; 아이템 얻음: 모래시계 조합 인장 ×1
 
 ## 닫히는 조건

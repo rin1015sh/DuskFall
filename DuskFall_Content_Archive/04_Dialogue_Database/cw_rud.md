@@ -4,7 +4,7 @@
 |---|---|
 | 화자 | 마고의 남편 루드 / Rud, Mago's Husband |
 | 인물 | [마고의 남편 루드](../03_NPC_Database/rud.md) |
-| 상태 | **부분 구현** |
+| 상태 | **구현 완료** |
 | 맵 | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) |
 | 태도 | indifferent |
 | 규모 | 노드 8 · 선택지 9(조건 1, 판정 1) · 끝 4 |
@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [마고의 남편 루드](../03_NPC_Database/rud.md)에게 말 걸기(칸 111,9) | 꺼짐(`cw_free`) 그리고 꺼짐(`cw_deal`) 그리고 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_rud`) | `data/maps/charcoal_wood.json:68` |
-| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [마고의 남편 루드](../03_NPC_Database/rud.md)에게 말 걸기(칸 32,31) | (`cw_free` 또는 `cw_deal` 또는 `cw_drove` 또는 `dead_cw_captain`) 그리고 꺼짐(`dead_rud`) | `data/maps/charcoal_wood.json:81` |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [마고의 남편 루드](../03_NPC_Database/rud.md)에게 말 걸기(칸 111,9) | 꺼짐(`cw_free`) 그리고 꺼짐(`cw_deal`) 그리고 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_rud`) | `data/maps/charcoal_wood.json:73` |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [마고의 남편 루드](../03_NPC_Database/rud.md)에게 말 걸기(칸 32,31) | (`cw_free` 또는 `cw_deal` 또는 `cw_drove` 또는 `dead_cw_captain`) 그리고 꺼짐(`dead_rud`) | `data/maps/charcoal_wood.json:86` |
 
 ## 시작 노드
 
@@ -106,7 +106,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (흙을 천으로 받치며 한 명씩 내보낸다) | 🎲 은신(민첩) DC 13 | 성공 → [out](#node-out)<br>실패 → [wake](#node-wake) | 확인 필요 — 엔진 실행 | `13` |
+| 1 | (흙을 천으로 받치며 한 명씩 내보낸다) | 🎲 은신(민첩) DC 13 | 성공 → [out](#node-out)<br>실패 → [wake](#node-wake) | 구현 완료 — 엔진 실행 | `13` |
 | 2 | 간수는 이제 신경 쓰지 않아도 돼요. | `cw_jailer_gone` | → [out](#node-out) | 구현 완료 — 엔진 실행 | `13` |
 | 3 | 먼저 저놈부터 어떻게 해 볼게요. | — | → [wait](#node-wait) | 구현 완료 — 엔진 실행 | `13` |
 

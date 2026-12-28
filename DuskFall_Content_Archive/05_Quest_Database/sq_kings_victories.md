@@ -12,7 +12,7 @@
 | 관련 인물 | [기록관 에벤](../03_NPC_Database/ma_eben.md), [긴 겨울](../03_NPC_Database/ma_white.md), [늪의 어머니](../03_NPC_Database/ma_black.md), [거짓말하는 숲](../03_NPC_Database/ma_green.md), [모래 위의 천둥](../03_NPC_Database/ma_blue.md), [성을 먹은 불](../03_NPC_Database/ma_red.md), [재의 왕자](../03_NPC_Database/ma_balor.md), [계약을 쓴 자](../03_NPC_Database/ma_pit.md) |
 | 맵 | [기억의 투기장](../02_World_and_Maps/memory_arena.md) |
 | 끝나는 단계 | `wrote`, `left` |
-| 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
+| 실패 단계 | `lost` |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
 | 완료 확인 | 시뮬레이션 길에서는 완료되지 않음(정적 분석만) |
@@ -61,7 +61,10 @@ flowchart TD
   p15["기록관 에벤<br/>대화 ma_eben/wrote<br/>(적는다 — '그리고 날이 저물었다.')"]:::src
   s_left(["완료<br/>마지막 장을 비워 두기로 했다. 책은 펼쳐진 채로 남는다."]):::done
   p16["기록관 에벤<br/>대화 ma_eben/blank<br/>비워 둬요. 아직 안 끝났으니까."]:::src
+  s_lost(["실패<br/>에벤이 죽었다. 마지막 장은 비어 있다."]):::fail
+  p17["기억의 투기장의 기록관 에벤( ma_eben )<br/> ma_eben  죽음"]:::src
   Q -.-> p10
+  Q -.-> p17
   Q -.-> p2
   Q -.-> p3
   Q -.-> p4
@@ -80,6 +83,7 @@ flowchart TD
   p14 --> s_blank
   p15 --> s_wrote
   p16 --> s_left
+  p17 --> s_lost
   p2 --> s_fire
   p3 --> s_fire
   p4 --> s_white
@@ -238,6 +242,16 @@ flowchart TD
 - 대화 [ma_eben/blank](../04_Dialogue_Database/ma_eben.md#node-blank) 「비워 둬요. 아직 안 끝났으니까.」 (조건 `ma_won_8` 그리고 `ma_told_pit` 그리고 꺼짐(`ma_wrote`) 그리고 꺼짐(`ma_left_blank`)) → [`ma_left_blank`](../10_World_State_and_Flags/flags_klmn.md#ma_left_blank) · `data/dialogues/ma_eben.json:36`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +500(맵별 배율 적용); 금화 +1000
 
+### lost — 실패
+
+일지 글: 에벤이 죽었다. 마지막 장은 비어 있다.
+
+영어: Eben is dead. The last page stays blank.
+
+조건: 깃발 `dead_ma_eben`
+
+- [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`) (조건 (`dead_ma_fire_a` 또는 꺼짐(`ma_call_fire`)) 그리고 (`dead_ma_fire_b` 또는 꺼짐(`ma_call_fire`)) 그리고 (`dead_ma_white` 또는 꺼짐(`ma_call_white`)) 그리고 (`dead_ma_black` 또는 꺼짐(`ma_call_black`)) 그리고 (`dead_ma_green` 또는 꺼짐(`ma_call_green`)) 그리고 (`dead_ma_blue` 또는 꺼짐(`ma_call_blue`)) 그리고 (`dead_ma_red` 또는 꺼짐(`ma_call_red`)) 그리고 (`dead_ma_balor` 또는 꺼짐(`ma_call_balor`)) 그리고 (`dead_ma_pit` 또는 꺼짐(`ma_call_pit`)) 그리고 꺼짐(`ma_wrote`) 그리고 꺼짐(`dead_ma_eben`); `ma_eben` 죽음) → [`dead_ma_eben`](../10_World_State_and_Flags/flags_def.md#dead_ma_eben) · `data/maps/memory_arena.json:155`
+
 ## 닫히는 조건
 
 아래 깃발이 먼저 켜지면 이 길을 켜는 모든 곳이 닫힌다.
@@ -246,7 +260,7 @@ flowchart TD
 |---|---|
 | [`dead_ma_eben`](../10_World_State_and_Flags/flags_def.md#dead_ma_eben) | `ma_eben_met`, `ma_left_blank`, `ma_wrote` |
 | [`ma_left_blank`](../10_World_State_and_Flags/flags_klmn.md#ma_left_blank) | `ma_wrote` |
-| [`ma_wrote`](../10_World_State_and_Flags/flags_klmn.md#ma_wrote) | `ma_eben_met`, `ma_left_blank` |
+| [`ma_wrote`](../10_World_State_and_Flags/flags_klmn.md#ma_wrote) | `dead_ma_eben`, `ma_eben_met`, `ma_left_blank` |
 
 ## 결과가 바꾸는 것
 
@@ -358,3 +372,7 @@ flowchart TD
 - 대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 1 — 선택지 조건(꺼져 있어야 함)
 - 대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 1 — 선택지 조건(꺼져 있어야 함)
 - 에필로그 `byroads/ma_book_open` — 에필로그 장면
+
+**`dead_ma_eben`** (단계 lost)
+
+- [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`) — 인물·적 등장 조건(꺼져 있어야 함)

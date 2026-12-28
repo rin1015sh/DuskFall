@@ -28,8 +28,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 버려진 물방앗간 | 40,120 | `bors` | 중립 | `act1_refugees_saved` 그리고 `torvan_captain_spared` | [st_bors_mill](../04_Dialogue_Database/st_bors_mill.md) | `data/maps/amber_fields.json:849` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 49,101 | `bors` | 중립 | 꺼짐(`torvan_captain_killed`) | [torvan_bors](../04_Dialogue_Database/torvan_bors.md) | `data/maps/vartan_march.json:614` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 버려진 물방앗간 | 40,120 | `bors` | 중립 | `act1_refugees_saved` 그리고 `torvan_captain_spared` | [st_bors_mill](../04_Dialogue_Database/st_bors_mill.md) | `data/maps/amber_fields.json:850` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 49,101 | `bors` | 중립 | 꺼짐(`torvan_captain_killed`) | [torvan_bors](../04_Dialogue_Database/torvan_bors.md) | `data/maps/vartan_march.json:619` |
 
 **장면 인물로 놓인 자리**
 

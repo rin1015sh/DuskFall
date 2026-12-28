@@ -54,7 +54,7 @@
 | [greet](../04_Dialogue_Database/lm_salome.md#node-greet) | `guild` 1번; `tl_patron` 1번 | 살로메 바인이 저울 접시에 모래를 딱 한 알 얹습니다. 그 한 알에도 바늘이 움직입니다. 「한 알이 숨 한 번입니다. 당신은 지금 [b]내 숨[/b]을 쓰고 있어요. 용건은요?」 | `bye`, `debt`, `giveback`, `guild`, `inform`, `tl_patron`, `truth` |
 | [guild](../04_Dialogue_Database/lm_salome.md#node-guild) | `greet` 5번 | 「느려지는 사람에게 시간을 팝니다. 안 사면 느려지다 굳지요. 열다섯 해 동안 이 담장 안에서 굳은 사람은 열셋입니다. 담장 밖에서는 세지도 못했고요. 나쁜 장사라고 생각하면, 등이 없는 쪽으로 걸어 보세요.」 | `bye`, `greet` |
 | [debt](../04_Dialogue_Database/lm_salome.md#node-debt) | `greet` 1번 | 살로메는 손가락으로 저울 테두리를 천천히 돌리며 셈을 읊습니다. 「하루를 빌렸고, 하루에 하루씩 붙었습니다. 삼천 하루. 돈으로는 삼백으로 쳐 드리지요. 아니면 동생 쪽을 저희가 맡습니다.」 | `bye`, `half`, `loophole`, `nohalf`, `paid`, `sold`, `tl_seal` |
-| [half](../04_Dialogue_Database/lm_salome.md#node-half) | `debt` 3번 성공; `tl_seal` 1번 | 「…백오십. 내가 깎아 준 건 다섯 해 만입니다. 소문내지 마세요.」 | `bye`, `paid` |
+| [half](../04_Dialogue_Database/lm_salome.md#node-half) | `debt` 3번 성공; `debt` 7번; `tl_seal` 1번 | 「…백오십. 내가 깎아 준 건 다섯 해 만입니다. 소문내지 마세요.」 | `bye`, `paid` |
 | [nohalf](../04_Dialogue_Database/lm_salome.md#node-nohalf) | `debt` 3번 실패; `debt` 6번 실패 | 「[stern]이유는 다들 그럴듯합니다. 하지만 깎아 주면 다음 사람도 깎아 달라고 하지요. 그다음 사람은 그냥 달라고 하고요. 삼백입니다.[/stern]」 | `bye`, `paid` |
 | [paid](../04_Dialogue_Database/lm_salome.md#node-paid) | `debt` 1번; `half` 1번; `nohalf` 1번; `partner` 1번 | 살로메는 저울 바늘이 완전히 멎기를 기다렸다가 장부의 한 줄을 지웁니다. 「정산했습니다. 하나 충고하지요. 그 사람은 또 빌리러 옵니다. 다들 그래요.」 그러면서도 작은 모래등 하나를 당신 앞으로 밀어 놓습니다. 「이건 덤입니다. 동생 몫.」 | — |
 | [loophole](../04_Dialogue_Database/lm_salome.md#node-loophole) | `debt` 2번 | 살로메가 계약서를 두 번 읽습니다. 두 번째는 눈에 띄게 천천히 읽습니다. 「[wary][slow]…저물지 않았으니 갚을 날이 온 적이 없다.[/slow] 이자도 없다.[/wary]」 저울 바늘이 떨리는데, 자세히 보니 떨리는 것은 저울을 짚은 살로메의 손입니다. 「누구에게 보여 줬습니까? 아무에게도요? 다리야의 빚은 없던 일로 하지요. 조용히 하는 값으로.」 | — |

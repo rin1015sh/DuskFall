@@ -20,8 +20,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [거인의 돌계단](../02_World_and_Maps/giant_stair.md) | 거인의 일터 | 31,31 | `borun` | 중립 | 꺼짐(`gs_met`) 그리고 꺼짐(`dead_gs_borun`) | [gs_borun](../04_Dialogue_Database/gs_borun.md) | `data/maps/giant_stair.json:49` |
-| [거인의 돌계단](../02_World_and_Maps/giant_stair.md) | 마지막 단 | 27,13 | `borun_top` | 중립 | `gs_met` 그리고 꺼짐(`dead_gs_borun`) | [gs_borun](../04_Dialogue_Database/gs_borun.md) | `data/maps/giant_stair.json:61` |
+| [거인의 돌계단](../02_World_and_Maps/giant_stair.md) | 거인의 일터 | 31,31 | `borun` | 중립 | 꺼짐(`gs_met`) 그리고 꺼짐(`dead_gs_borun`) | [gs_borun](../04_Dialogue_Database/gs_borun.md) | `data/maps/giant_stair.json:51` |
+| [거인의 돌계단](../02_World_and_Maps/giant_stair.md) | 마지막 단 | 27,13 | `borun_top` | 중립 | `gs_met` 그리고 꺼짐(`dead_gs_borun`) | [gs_borun](../04_Dialogue_Database/gs_borun.md) | `data/maps/giant_stair.json:63` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/ancient_stone_giant.webp`
 

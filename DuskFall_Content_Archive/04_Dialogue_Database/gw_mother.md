@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [어미버섯](../03_NPC_Database/mother_cap.md)에게 말 걸기(칸 308,12) | 꺼짐(`gw_mother_asleep`) | `data/maps/greyear_warren.json:15` |
+| [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [어미버섯](../03_NPC_Database/mother_cap.md)에게 말 걸기(칸 308,12) | 꺼짐(`gw_mother_asleep`) | `data/maps/greyear_warren.json:16` |
 | 구역 진입: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 구역 「어미버섯 굴」(`mother_cap`) · 필요한 인물 `mother_cap` | 꺼짐(`gw_mother_asleep`) 그리고 꺼짐(`gw_mother_spared`) 그리고 꺼짐(`gw_mother_burned`) | `data/dialogues/gw_mother.json:9` |
 
 ## 시작 노드

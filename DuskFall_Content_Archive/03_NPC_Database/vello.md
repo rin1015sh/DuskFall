@@ -48,7 +48,7 @@
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/lm_vello.md#node-greet) | 시작 | 「다음 분. 한 시간은 은화 여덟, 하루는 금화 스물. 만지지 마시고, 숨은 옆으로 쉬세요. 저울이 흔들려요.」 | `nopass`, `pass`, `sd_ledger`, `sd_turnin`, `sell`, `up` |
 | [up](../04_Dialogue_Database/lm_vello.md#node-up) | `greet` 6번 | 「문서고요. 아래는 금고. 조합 사람만 다녀요. 금고는 모래시계 셋을 차례대로 뒤집어야 열리는데, 차례는 [b]위층 벽[/b]에 떡하니 걸려 있죠. 조합장님 신조라나. 아무도 안 읽어요.」 「[surprise][whisper]…방금 건 못 들은 걸로 해 주세요.[/whisper][/surprise]」 | — |
-| [pass](../04_Dialogue_Database/lm_vello.md#node-pass) | `greet` 1번 성공; `greet` 2번 성공 | 벨로가 소매로 추를 슬쩍 가리면서 통행패를 당신 쪽으로 밀어 줍니다. 「[wary]저는 점심 먹으러 간 겁니다. 이 땅에는 점심밖에 없으니까, 오래 걸려요.[/wary]」 | — |
+| [pass](../04_Dialogue_Database/lm_vello.md#node-pass) | `greet` 1번 성공; `greet` 2번 성공; `greet` 8번; `greet` 9번 | 벨로가 소매로 추를 슬쩍 가리면서 통행패를 당신 쪽으로 밀어 줍니다. 「[wary]저는 점심 먹으러 간 겁니다. 이 땅에는 점심밖에 없으니까, 오래 걸려요.[/wary]」 | — |
 | [nopass](../04_Dialogue_Database/lm_vello.md#node-nopass) | `greet` 1번 실패; `greet` 2번 실패 | 벨로가 저울 접시를 당신 쪽으로 밉니다. 뒤에 줄 선 사람들이 전부 당신을 쳐다봅니다. 「저울 핑계로 위층 가겠다는 분, 많이 뵀어요. 진짜 검사관은 열다섯 해 동안 한 번도 안 왔고요. 의심스러우면 올라가 보시든가요. …안 하세요? 다음 분.」 | 끝 |
 | [sell](../04_Dialogue_Database/lm_vello.md#node-sell) | `greet` 5번 | 벨로가 저울에서 눈을 떼고 당신 손의 굳은살을 봅니다. 허리의 칼도 봅니다. 「보통은 금화 스물이요. …일행까지 통째로면 [gold]삼백[/gold]. 오늘은 조합이 그런 손을 찾거든요.」 | `sell_sure`, `sell_what` |
 | [sell_what](../04_Dialogue_Database/lm_vello.md#node-sell_what) | `sell` 1번 | 「그건 산 쪽에서 정하죠. 파신 분은 모르시는 게 깔끔하고요. 눈 감았다 뜨면 내일이에요. 쉬신 건 아니니까 몸은 좀 무거우실 거고.」 | `sell_sure` |

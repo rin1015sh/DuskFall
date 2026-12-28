@@ -233,7 +233,7 @@
 | 퀘스트 | 여기서 진행되는 단계 |
 |---|---|
 | [이름 대부계](../05_Quest_Database/sq_name_loans.md) | 퀘스트 단계 belic, 퀘스트 단계 bribed (완료), 퀘스트 단계 clause, 퀘스트 단계 free_dead (완료), 퀘스트 단계 free_evicted (완료), 퀘스트 단계 free_stolen (완료), 퀘스트 단계 free_void (완료), 퀘스트 단계 gone, 퀘스트 단계 margin, 퀘스트 단계 marthe, 퀘스트 시작 |
-| [빈 이름표](../05_Quest_Database/sq_two_blanks.md) | 퀘스트 단계 met, 퀘스트 단계 named (완료), 퀘스트 단계 told, 퀘스트 단계 unnamed (완료), 퀘스트 시작 |
+| [빈 이름표](../05_Quest_Database/sq_two_blanks.md) | 퀘스트 단계 lost (실패), 퀘스트 단계 met, 퀘스트 단계 named (완료), 퀘스트 단계 told, 퀘스트 단계 unnamed (완료), 퀘스트 시작 |
 
 ## 찾을 수 있는 아이템
 

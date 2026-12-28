@@ -22,10 +22,10 @@
 
 | 나가는 곳 | 도착 | 도착 자리 | 조건 | 원본 |
 |---|---|---|---|---|
-| 해시계탑으로 [133, 57] | [해시계탑](../02_World_and_Maps/gnomon.md) | `gnomon_entry` | `gate_open` | `data/maps/calledan.json:4040` |
-| 해시계탑 지하로 [230, 133] | [해시계탑](../02_World_and_Maps/gnomon.md) | `sewer_entry` | (`greyear_tunnel_map` 또는 `sewer_way_found`) | `data/maps/calledan.json:4041` |
-| 마른 우물 속으로 [12, 52] | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | `well_entry` | 조건 없음(항상) | `data/maps/calledan.json:4043` |
-| 서고 아래로 내려가기 [105, 15] | [이름의 서고](../02_World_and_Maps/name_library.md) | `archive_entry` | 조건 없음(항상) | `data/maps/calledan.json:4045` |
+| 해시계탑으로 [133, 57] | [해시계탑](../02_World_and_Maps/gnomon.md) | `gnomon_entry` | `gate_open` | `data/maps/calledan.json:4042` |
+| 해시계탑 지하로 [230, 133] | [해시계탑](../02_World_and_Maps/gnomon.md) | `sewer_entry` | (`greyear_tunnel_map` 또는 `sewer_way_found`) | `data/maps/calledan.json:4043` |
+| 마른 우물 속으로 [12, 52] | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | `well_entry` | 조건 없음(항상) | `data/maps/calledan.json:4045` |
+| 서고 아래로 내려가기 [105, 15] | [이름의 서고](../02_World_and_Maps/name_library.md) | `archive_entry` | 조건 없음(항상) | `data/maps/calledan.json:4047` |
 
 | 들어오는 곳 | 이름 | 조건 |
 |---|---|---|
@@ -38,9 +38,18 @@
 
 ## 안의 장소
 
+### 등 꺼진 뒷마당
+
+`ca_devil` · 구역 · `data/maps/calledan.json:3261`
+
+- 적: 뿔 악마 ×1
+- 살펴볼 것: 서명 없는 계약서(생존 DC 10)
+- 물체·장치: 상자·담긴 물건(잠김) 1개(`ca_devil_chest`)
+- 사건: 조우 `ca_devil`
+
 ### 칼레단 성문 마당
 
-`gate_yard` · 구역 · 이동 지점 칼레단 성문 · `data/maps/calledan.json:3261`
+`gate_yard` · 구역 · 이동 지점 칼레단 성문 · `data/maps/calledan.json:3262`
 
 - 사람: [쉼터에서 깨어난 이](../03_NPC_Database/calledan__procession_0.md) 3명 (`house_kept_freed`); [미라](../03_NPC_Database/calledan__gd_mira.md) (`gd_out_mira`); [오스크의 손녀](../03_NPC_Database/calledan__gd_osk.md) (`gd_out_osk`); [테오](../03_NPC_Database/calledan__gd_teo.md) (`gd_out_teo`); [쉼터에서 깨어난 노인](../03_NPC_Database/calledan__inn_elder.md) (`house_kept_freed`)
 - 살펴볼 것: 축제 알림판(역사 DC 8)
@@ -48,7 +57,7 @@
 
 ### 축제 거리
 
-`festival_street` · 구역 · `data/maps/calledan.json:3262`
+`festival_street` · 구역 · `data/maps/calledan.json:3263`
 
 - 사람: [등을 든 사람](../03_NPC_Database/calledan__march_0.md) 3명 (꺼짐(`fest_march_done`)); [축제 종지기](../03_NPC_Database/_groups.md#calledanfest_wraith_2)
 - 적: 호박 망령 ×5
@@ -60,14 +69,14 @@
 
 ### (이름 없는 구역 orso_mother_spot)
 
-`orso_mother_spot` · 구역 · `data/maps/calledan.json:3263`
+`orso_mother_spot` · 구역 · `data/maps/calledan.json:3264`
 
 - 살펴볼 것: 흰 꽃을 든 하프오크 여인(통찰 DC 8)
 - 사건: 대화 [orso_mother](../04_Dialogue_Database/orso_mother.md)
 
 ### 축제 광장
 
-`square` · 구역 · 이동 지점 축제 광장 · `data/maps/calledan.json:3264`
+`square` · 구역 · 이동 지점 축제 광장 · `data/maps/calledan.json:3265`
 
 - 사람: [재망토 단장 마로크](../03_NPC_Database/marok.md) (`ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`)); [재망토 기사](../03_NPC_Database/calledan__square_knight_0.md) (꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`)); [재망토 기사](../03_NPC_Database/calledan__square_knight_1.md) (꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`)); [재망토 기사](../03_NPC_Database/calledan__square_knight_2.md) (꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`)); [원장 세레이](../03_NPC_Database/serei.md) 2명 (조건에 따라); [저녁의 집 수사](../03_NPC_Database/calledan__square_brother_0.md) (꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`)); [저녁의 집 수사](../03_NPC_Database/calledan__square_brother_1.md) (꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`) 그리고 꺼짐(`orel_letters_swapped`)); [천문원장 오스렐](../03_NPC_Database/osrel.md) (꺼짐(`dead_osrel`) 그리고 꺼짐(`square_blocked`)); [황혼 물든 마법사](../03_NPC_Database/calledan__square_mage_0.md) (꺼짐(`square_blocked`)); [황혼 물든 마법사](../03_NPC_Database/calledan__square_mage_1.md) (꺼짐(`square_blocked`)); [재망토 기사](../03_NPC_Database/_groups.md#calledanblock_knight_0) 4명 (`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain`); [저녁의 집 수사](../03_NPC_Database/_groups.md#calledanblock_priest_0) 2명 (`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed`); [황혼 물든 마법사](../03_NPC_Database/_groups.md#calledanblock_mage_0) 3명 (`square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 꺼짐(`house_kept_freed`)); [다리야](../03_NPC_Database/dariya.md) (`lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`)); [장터에서 온 빚꾼](../03_NPC_Database/calledan__lm_debtor_square.md) (`lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`)); [재망토 하벨](../03_NPC_Database/lg_havel.md) (`lg_home` 그리고 `lg_free_havel` 그리고 꺼짐(`dead_lg_havel`)); [노래꾼 시에나](../03_NPC_Database/lg_siena.md) (`lg_home` 그리고 `lg_free_siena`); [심부름꾼 미로](../03_NPC_Database/lg_miro.md) (`lg_home` 그리고 `lg_free_miro`); [서기 도르나](../03_NPC_Database/lg_dorna.md) (`lg_home` 그리고 `lg_free_dorna`); [등지기 베라](../03_NPC_Database/lg_vera.md) (`lg_home` 그리고 `lg_free_vera` 그리고 꺼짐(`lg_fled`)); [빵장수 파벨](../03_NPC_Database/lg_pavel.md) (`lg_home` 그리고 `lg_free_pavel` 그리고 `lg_pavel_turned`); [판사 로엔 하스트](../03_NPC_Database/lg_roen.md) (`lg_home` 그리고 `lg_judge_free`); [할다](../03_NPC_Database/halda.md) (`bell_5` 그리고 `act1_refugees_saved` 그리고 꺼짐(`dead_halda`)); [수금 수사 페넬](../03_NPC_Database/fenel.md) ((`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`))); [베 짜는 레나](../03_NPC_Database/renna.md) (`db_oda_covered` 그리고 꺼짐(`renna_answered`) 그리고 꺼짐(`dead_renna`)); [젊은 수사](../03_NPC_Database/calledan__house_asks.md) (`house_seized` 그리고 꺼짐(`house_orders_given`) 그리고 꺼짐(`square_blocked`))
 - 살펴볼 것: 멈춘 분수(감지 DC 8), 이름의 발코니(역사 DC 10)
@@ -75,7 +84,7 @@
 
 ### 천문원 구역
 
-`observatory_quarter` · 구역 · 이동 지점 천문원 · `data/maps/calledan.json:3265`
+`observatory_quarter` · 구역 · 이동 지점 천문원 · `data/maps/calledan.json:3266`
 
 - 사람: [황혼 물든 마법사](../03_NPC_Database/calledan__calm_mage_0.md) 3명 (`observatory_calmed`)
 - 적: 황혼 물든 마법사 ×5 (꺼짐(`observatory_calmed`))
@@ -85,14 +94,14 @@
 
 ### (이름 없는 구역 arrival_talk)
 
-`arrival_talk` · 구역 · `data/maps/calledan.json:3266`
+`arrival_talk` · 구역 · `data/maps/calledan.json:3267`
 
 - 사람: [쉼터에서 깨어난 이](../03_NPC_Database/calledan__procession_0.md) 2명 (`house_kept_freed`); [미라](../03_NPC_Database/calledan__gd_mira.md) (`gd_out_mira`)
 - 사건: 대화 [calledan_arrival](../04_Dialogue_Database/calledan_arrival.md)
 
 ### 해시계탑 정문 광장
 
-`gate_square` · 구역 · 이동 지점 해시계탑 정문 · `data/maps/calledan.json:3267`
+`gate_square` · 구역 · 이동 지점 해시계탑 정문 · `data/maps/calledan.json:3268`
 
 - 사람: [점등인 카일렌 모르](../03_NPC_Database/lamplighter.md); [긴 그림자](../03_NPC_Database/calledan__gate_shade_0.md) 2명 (꺼짐(`gate_open`)); [긴 그림자](../03_NPC_Database/calledan__gate_shade_2.md) 2명 (꺼짐(`gate_open`)); [오드릭 바르탄](../03_NPC_Database/odric.md) (꺼짐(`dead_odric`)); [저녁의 집 수사](../03_NPC_Database/calledan__gate_brother_0.md) (꺼짐(`act3_with_house`)); [저녁의 집 수사](../03_NPC_Database/calledan__gate_brother_1.md) (꺼짐(`act3_with_house`)); [재망토 기사](../03_NPC_Database/calledan__gate_knight_0.md) 4명 (`act3_with_ashcloak`); [다리야](../03_NPC_Database/dariya.md) (`lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 (`act3_with_ashcloak` 또는 `act3_with_house` 또는 `act3_alone` 또는 `square_passed`)); [장터에서 온 빚꾼](../03_NPC_Database/calledan__lm_debtor_square.md) (`lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 (`act3_with_ashcloak` 또는 `act3_with_house` 또는 `act3_alone` 또는 `square_passed`))
 - 살펴볼 것: 해시계탑 그림자(비전학 DC 12), 가장 큰 등(통찰 DC 12)
@@ -101,21 +110,21 @@
 
 ### 왕비의 뜰
 
-`queen_garden` · 구역 · `data/maps/calledan.json:3268`
+`queen_garden` · 구역 · `data/maps/calledan.json:3269`
 
 - 살펴볼 것: 왕비의 뜰(통찰 DC 8)
 - 물체·장치: 상자·담긴 물건(잠김) 1개(`garden_chest`)
 
 ### (이름 없는 구역 west_gate_tower_yard)
 
-`west_gate_tower_yard` · 구역 · `data/maps/calledan.json:3269`
+`west_gate_tower_yard` · 구역 · `data/maps/calledan.json:3270`
 
 - 살펴볼 것: 무너진 망루(감지 DC 5), 탑 마당의 마른 우물(감지 DC 12)
 - 사건: 대화 [lg_well](../04_Dialogue_Database/lg_well.md)
 
 ### (이름 없는 구역 lamp_front)
 
-`lamp_front` · 구역 · `data/maps/calledan.json:3270`
+`lamp_front` · 구역 · `data/maps/calledan.json:3271`
 
 - 사람: [점등인 카일렌 모르](../03_NPC_Database/lamplighter.md); [긴 그림자](../03_NPC_Database/calledan__gate_shade_0.md) 2명 (꺼짐(`gate_open`)); [긴 그림자](../03_NPC_Database/calledan__gate_shade_2.md) 2명 (꺼짐(`gate_open`)); [오드릭 바르탄](../03_NPC_Database/odric.md) (꺼짐(`dead_odric`)); [저녁의 집 수사](../03_NPC_Database/calledan__gate_brother_0.md) (꺼짐(`act3_with_house`)); [저녁의 집 수사](../03_NPC_Database/calledan__gate_brother_1.md) (꺼짐(`act3_with_house`)); [재망토 기사](../03_NPC_Database/calledan__gate_knight_0.md) 2명 (`act3_with_ashcloak`)
 - 살펴볼 것: 해시계탑 그림자(비전학 DC 12), 가장 큰 등(통찰 DC 12)
@@ -127,7 +136,7 @@
 
 도면 메모: 술집 '마지막 잔' — 해가 멈춘 날 덧문을 닫아 둔 곳(작은 퀘스트 '마지막 손님')
 
-- 사람: [눈먼 셀마](../03_NPC_Database/calledan__lc_selma.md); [하슬로](../03_NPC_Database/calledan__lc_haslow.md); [페렌](../03_NPC_Database/calledan__lc_feren.md); [코빈](../03_NPC_Database/calledan__lc_corbin.md); [이름 없는 문지기](../03_NPC_Database/calledan__lc_gatekeeper.md)
+- 사람: [눈먼 셀마](../03_NPC_Database/selma.md); [하슬로](../03_NPC_Database/calledan__lc_haslow.md); [페렌](../03_NPC_Database/calledan__lc_feren.md); [코빈](../03_NPC_Database/calledan__lc_corbin.md); [이름 없는 문지기](../03_NPC_Database/calledan__lc_gatekeeper.md)
 - 살펴볼 것: 닫힌 덧문(조사 DC 8), 마르지 않은 간판(감지 DC 8)
 
 ### (이름 없는 구역 inn_common)
@@ -506,60 +515,60 @@
 
 | 인물 | 자리 | 칸 | 세력 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|
-| [등을 든 사람](../03_NPC_Database/calledan__march_0.md) | 축제 거리 | 31,98 | last_march | 꺼짐(`fest_march_done`) | [st_last_march](../04_Dialogue_Database/st_last_march.md) | `3280` |
-| [등을 든 사람](../03_NPC_Database/calledan__march_0.md) | 축제 거리 | 31,100 | last_march | 꺼짐(`fest_march_done`) | [st_last_march](../04_Dialogue_Database/st_last_march.md) | `3281` |
-| [등을 든 사람](../03_NPC_Database/calledan__march_0.md) | 축제 거리 | 31,102 | last_march | 꺼짐(`fest_march_done`) | [st_last_march](../04_Dialogue_Database/st_last_march.md) | `3282` |
-| [등을 든 사람](../03_NPC_Database/calledan__march_0.md) | 구역 밖 | 30,104 | last_march | 꺼짐(`fest_march_done`) | [st_last_march](../04_Dialogue_Database/st_last_march.md) | `3283` |
-| [등을 든 사람](../03_NPC_Database/calledan__march_0.md) | 구역 밖 | 30,106 | last_march | 꺼짐(`fest_march_done`) | [st_last_march](../04_Dialogue_Database/st_last_march.md) | `3284` |
-| [등을 든 사람](../03_NPC_Database/calledan__march_0.md) | 구역 밖 | 30,108 | last_march | 꺼짐(`fest_march_done`) | [st_last_march](../04_Dialogue_Database/st_last_march.md) | `3285` |
-| [재망토 단장 마로크](../03_NPC_Database/marok.md) | 축제 광장 | 63,70 | ashcloak_square | `ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`) | [st_marok_square](../04_Dialogue_Database/st_marok_square.md) | `3293` |
-| [재망토 기사](../03_NPC_Database/calledan__square_knight_0.md) | 축제 광장 | 62,68 | ashcloak_square | 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`) | [st_square_knight_a](../04_Dialogue_Database/st_square_knight_a.md) | `3304` |
-| [재망토 기사](../03_NPC_Database/calledan__square_knight_1.md) | 축제 광장 | 62,72 | ashcloak_square | 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`) | [st_square_knight_b](../04_Dialogue_Database/st_square_knight_b.md) | `3315` |
-| [재망토 기사](../03_NPC_Database/calledan__square_knight_2.md) | 축제 광장 | 64,73 | ashcloak_square | 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`) | [st_square_knight_c](../04_Dialogue_Database/st_square_knight_c.md) | `3326` |
-| [원장 세레이](../03_NPC_Database/serei.md) | 축제 광장 | 88,68 | house_square | (`house_protected` 또는 `house_seized`) 그리고 꺼짐(`dead_serei`) 그리고 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`) | [st_serei_square](../04_Dialogue_Database/st_serei_square.md) | `3337` |
-| [저녁의 집 수사](../03_NPC_Database/calledan__square_brother_0.md) | 축제 광장 | 89,66 | house_square | 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`) | [st_square_brother_a](../04_Dialogue_Database/st_square_brother_a.md) | `3348` |
-| [저녁의 집 수사](../03_NPC_Database/calledan__square_brother_1.md) | 축제 광장 | 89,70 | house_square | 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`) 그리고 꺼짐(`orel_letters_swapped`) | [st_square_brother_b](../04_Dialogue_Database/st_square_brother_b.md) | `3359` |
-| [천문원장 오스렐](../03_NPC_Database/osrel.md) | 축제 광장 | 76,75 | mage_square | 꺼짐(`dead_osrel`) 그리고 꺼짐(`square_blocked`) | [st_osrel_square](../04_Dialogue_Database/st_osrel_square.md) | `3370` |
-| [황혼 물든 마법사](../03_NPC_Database/calledan__square_mage_0.md) | 축제 광장 | 72,77 | mage_square | 꺼짐(`square_blocked`) | [st_square_mage_a](../04_Dialogue_Database/st_square_mage_a.md) | `3381` |
-| [황혼 물든 마법사](../03_NPC_Database/calledan__square_mage_1.md) | 축제 광장 | 80,76 | mage_square | 꺼짐(`square_blocked`) | [st_square_mage_b](../04_Dialogue_Database/st_square_mage_b.md) | `3392` |
-| [황혼 물든 마법사](../03_NPC_Database/calledan__calm_mage_0.md) | 천문원 구역 | 107,30 | mage_calm | `observatory_calmed` | [calledan_calm_mage](../04_Dialogue_Database/calledan_calm_mage.md) | `3498` |
-| [황혼 물든 마법사](../03_NPC_Database/calledan__calm_mage_0.md) | 천문원 구역 | 117,31 | mage_calm | `observatory_calmed` | [calledan_calm_mage](../04_Dialogue_Database/calledan_calm_mage.md) | `3509` |
-| [황혼 물든 마법사](../03_NPC_Database/calledan__calm_mage_0.md) | 천문원 구역 | 110,38 | mage_calm | `observatory_calmed` | [calledan_calm_mage](../04_Dialogue_Database/calledan_calm_mage.md) | `3520` |
-| [점등인 카일렌 모르](../03_NPC_Database/lamplighter.md) | (이름 없는 구역 `lamp_front`) | 133,64 | gate_lamp | 항상 | [gnomon_gate](../04_Dialogue_Database/gnomon_gate.md) | `3531` |
-| [긴 그림자](../03_NPC_Database/calledan__gate_shade_0.md) | (이름 없는 구역 `lamp_front`) | 125,69 | gate_lamp | 꺼짐(`gate_open`) | [st_gate_shade](../04_Dialogue_Database/st_gate_shade.md) | `3542` |
-| [긴 그림자](../03_NPC_Database/calledan__gate_shade_0.md) | (이름 없는 구역 `lamp_front`) | 127,74 | gate_lamp | 꺼짐(`gate_open`) | [st_gate_shade](../04_Dialogue_Database/st_gate_shade.md) | `3543` |
-| [긴 그림자](../03_NPC_Database/calledan__gate_shade_2.md) | (이름 없는 구역 `lamp_front`) | 138,74 | gate_lamp | 꺼짐(`gate_open`) | [st_gate_shade_b](../04_Dialogue_Database/st_gate_shade_b.md) | `3544` |
-| [긴 그림자](../03_NPC_Database/calledan__gate_shade_2.md) | (이름 없는 구역 `lamp_front`) | 141,69 | gate_lamp | 꺼짐(`gate_open`) | [st_gate_shade_b](../04_Dialogue_Database/st_gate_shade_b.md) | `3545` |
-| [오드릭 바르탄](../03_NPC_Database/odric.md) | (이름 없는 구역 `lamp_front`) | 139,63 | vartan_gate | 꺼짐(`dead_odric`) | [calledan_odric](../04_Dialogue_Database/calledan_odric.md) | `3547` |
-| [저녁의 집 수사](../03_NPC_Database/calledan__gate_brother_0.md) | (이름 없는 구역 `lamp_front`) | 138,60 | house_gate | 꺼짐(`act3_with_house`) | [st_gate_brother_a](../04_Dialogue_Database/st_gate_brother_a.md) | `3558` |
-| [저녁의 집 수사](../03_NPC_Database/calledan__gate_brother_1.md) | (이름 없는 구역 `lamp_front`) | 140,60 | house_gate | 꺼짐(`act3_with_house`) | [st_gate_brother_b](../04_Dialogue_Database/st_gate_brother_b.md) | `3569` |
-| [재망토 기사](../03_NPC_Database/calledan__gate_knight_0.md) | (이름 없는 구역 `lamp_front`) | 122,64 | ashcloak_ally | `act3_with_ashcloak` | [calledan_ally_knight](../04_Dialogue_Database/calledan_ally_knight.md) | `3580` |
-| [재망토 기사](../03_NPC_Database/calledan__gate_knight_0.md) | (이름 없는 구역 `lamp_front`) | 122,68 | ashcloak_ally | `act3_with_ashcloak` | [calledan_ally_knight](../04_Dialogue_Database/calledan_ally_knight.md) | `3591` |
-| [재망토 기사](../03_NPC_Database/calledan__gate_knight_0.md) | 해시계탑 정문 광장 | 121,66 | ashcloak_ally | `act3_with_ashcloak` | [calledan_ally_knight](../04_Dialogue_Database/calledan_ally_knight.md) | `3602` |
-| [재망토 기사](../03_NPC_Database/calledan__gate_knight_0.md) | 해시계탑 정문 광장 | 120,69 | ashcloak_ally | `act3_with_ashcloak` | [calledan_ally_knight](../04_Dialogue_Database/calledan_ally_knight.md) | `3613` |
-| [쉼터에서 깨어난 이](../03_NPC_Database/calledan__procession_0.md) | (이름 없는 구역 `arrival_talk`) | 26,122 | calledan_folk | `house_kept_freed` | [calledan_awakened](../04_Dialogue_Database/calledan_awakened.md) | `3624` |
-| [쉼터에서 깨어난 이](../03_NPC_Database/calledan__procession_0.md) | 칼레단 성문 마당 | 27,124 | calledan_folk | `house_kept_freed` | [calledan_awakened](../04_Dialogue_Database/calledan_awakened.md) | `3636` |
-| [쉼터에서 깨어난 이](../03_NPC_Database/calledan__procession_0.md) | (이름 없는 구역 `arrival_talk`) | 25,120 | calledan_folk | `house_kept_freed` | [calledan_awakened](../04_Dialogue_Database/calledan_awakened.md) | `3648` |
-| [다리야](../03_NPC_Database/dariya.md) | 축제 광장 | 70,77 | lm_debtors | `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`) | [lm_dariya_calledan](../04_Dialogue_Database/lm_dariya_calledan.md) | `3660` |
-| [장터에서 온 빚꾼](../03_NPC_Database/calledan__lm_debtor_square.md) | 축제 광장 | 78,78 | lm_debtors | `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`) | [lm_dariya_calledan](../04_Dialogue_Database/lm_dariya_calledan.md) | `3673` |
-| [다리야](../03_NPC_Database/dariya.md) | 해시계탑 정문 광장 | 119,72 | lm_debtors | `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 (`act3_with_ashcloak` 또는 `act3_with_house` 또는 `act3_alone` 또는 `square_passed`) | [lm_dariya_calledan](../04_Dialogue_Database/lm_dariya_calledan.md) | `3684` |
-| [장터에서 온 빚꾼](../03_NPC_Database/calledan__lm_debtor_square.md) | 해시계탑 정문 광장 | 118,74 | lm_debtors | `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 (`act3_with_ashcloak` 또는 `act3_with_house` 또는 `act3_alone` 또는 `square_passed`) | [lm_dariya_calledan](../04_Dialogue_Database/lm_dariya_calledan.md) | `3697` |
-| [재망토 하벨](../03_NPC_Database/lg_havel.md) | 축제 광장 | 67,79 | lg_faces | `lg_home` 그리고 `lg_free_havel` 그리고 꺼짐(`dead_lg_havel`) | [lg_face_havel](../04_Dialogue_Database/lg_face_havel.md) | `3710` |
-| [노래꾼 시에나](../03_NPC_Database/lg_siena.md) | 축제 광장 | 72,81 | lg_faces | `lg_home` 그리고 `lg_free_siena` | [lg_face_siena](../04_Dialogue_Database/lg_face_siena.md) | `3723` |
-| [심부름꾼 미로](../03_NPC_Database/lg_miro.md) | 축제 광장 | 62,78 | lg_faces | `lg_home` 그리고 `lg_free_miro` | [lg_face_miro](../04_Dialogue_Database/lg_face_miro.md) | `3736` |
-| [서기 도르나](../03_NPC_Database/lg_dorna.md) | 축제 광장 | 87,80 | lg_faces | `lg_home` 그리고 `lg_free_dorna` | [lg_face_dorna](../04_Dialogue_Database/lg_face_dorna.md) | `3749` |
-| [등지기 베라](../03_NPC_Database/lg_vera.md) | 축제 광장 | 84,81 | lg_faces | `lg_home` 그리고 `lg_free_vera` 그리고 꺼짐(`lg_fled`) | [lg_face_vera](../04_Dialogue_Database/lg_face_vera.md) | `3762` |
-| [빵장수 파벨](../03_NPC_Database/lg_pavel.md) | 축제 광장 | 90,78 | lg_faces | `lg_home` 그리고 `lg_free_pavel` 그리고 `lg_pavel_turned` | [lg_face_pavel](../04_Dialogue_Database/lg_face_pavel.md) | `3775` |
-| [판사 로엔 하스트](../03_NPC_Database/lg_roen.md) | 축제 광장 | 76,81 | lg_faces | `lg_home` 그리고 `lg_judge_free` | [lg_face_roen](../04_Dialogue_Database/lg_face_roen.md) | `3788` |
-| [루카](../03_NPC_Database/fence_ruka.md) | 구역 밖 | 51,72 | calledan_folk | 항상 | [calledan_fence](../04_Dialogue_Database/calledan_fence.md) | `3801` |
-| [할다](../03_NPC_Database/halda.md) | 축제 광장 | 58,78 | refugees | `bell_5` 그리고 `act1_refugees_saved` 그리고 꺼짐(`dead_halda`) | [calledan_halda](../04_Dialogue_Database/calledan_halda.md) | `3814` |
-| [수금 수사 페넬](../03_NPC_Database/fenel.md) | 축제 광장 | 66,75 | house_debt | (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)) | [fenel_last](../04_Dialogue_Database/fenel_last.md) | `3826` |
-| [베 짜는 레나](../03_NPC_Database/renna.md) | 축제 광장 | 66,80 | folk | `db_oda_covered` 그리고 꺼짐(`renna_answered`) 그리고 꺼짐(`dead_renna`) | [calledan_renna](../04_Dialogue_Database/calledan_renna.md) | `3838` |
-| [젊은 수사](../03_NPC_Database/calledan__house_asks.md) | 축제 광장 | 92,74 | house_square | `house_seized` 그리고 꺼짐(`house_orders_given`) 그리고 꺼짐(`square_blocked`) | [calledan_house_asks](../04_Dialogue_Database/calledan_house_asks.md) | `3850` |
-| [미라](../03_NPC_Database/calledan__gd_mira.md) | (이름 없는 구역 `arrival_talk`) | 34,121 | gate_out | `gd_out_mira` | [gd_mira](../04_Dialogue_Database/gd_mira.md) | `3861` |
-| [오스크의 손녀](../03_NPC_Database/calledan__gd_osk.md) | 칼레단 성문 마당 | 22,125 | gate_out | `gd_out_osk` | [gd_osk](../04_Dialogue_Database/gd_osk.md) | `3862` |
-| [테오](../03_NPC_Database/calledan__gd_teo.md) | 칼레단 성문 마당 | 36,126 | gate_out | `gd_out_teo` | [gd_teo](../04_Dialogue_Database/gd_teo.md) | `3863` |
-| [눈먼 셀마](../03_NPC_Database/calledan__lc_selma.md) | 술집 '마지막 잔' | 46,102 | calledan_folk | 항상 | [sq_selma](../04_Dialogue_Database/sq_selma.md) | `617` |
+| [등을 든 사람](../03_NPC_Database/calledan__march_0.md) | 축제 거리 | 31,98 | last_march | 꺼짐(`fest_march_done`) | [st_last_march](../04_Dialogue_Database/st_last_march.md) | `3282` |
+| [등을 든 사람](../03_NPC_Database/calledan__march_0.md) | 축제 거리 | 31,100 | last_march | 꺼짐(`fest_march_done`) | [st_last_march](../04_Dialogue_Database/st_last_march.md) | `3283` |
+| [등을 든 사람](../03_NPC_Database/calledan__march_0.md) | 축제 거리 | 31,102 | last_march | 꺼짐(`fest_march_done`) | [st_last_march](../04_Dialogue_Database/st_last_march.md) | `3284` |
+| [등을 든 사람](../03_NPC_Database/calledan__march_0.md) | 구역 밖 | 30,104 | last_march | 꺼짐(`fest_march_done`) | [st_last_march](../04_Dialogue_Database/st_last_march.md) | `3285` |
+| [등을 든 사람](../03_NPC_Database/calledan__march_0.md) | 구역 밖 | 30,106 | last_march | 꺼짐(`fest_march_done`) | [st_last_march](../04_Dialogue_Database/st_last_march.md) | `3286` |
+| [등을 든 사람](../03_NPC_Database/calledan__march_0.md) | 구역 밖 | 30,108 | last_march | 꺼짐(`fest_march_done`) | [st_last_march](../04_Dialogue_Database/st_last_march.md) | `3287` |
+| [재망토 단장 마로크](../03_NPC_Database/marok.md) | 축제 광장 | 63,70 | ashcloak_square | `ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`) | [st_marok_square](../04_Dialogue_Database/st_marok_square.md) | `3295` |
+| [재망토 기사](../03_NPC_Database/calledan__square_knight_0.md) | 축제 광장 | 62,68 | ashcloak_square | 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`) | [st_square_knight_a](../04_Dialogue_Database/st_square_knight_a.md) | `3306` |
+| [재망토 기사](../03_NPC_Database/calledan__square_knight_1.md) | 축제 광장 | 62,72 | ashcloak_square | 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`) | [st_square_knight_b](../04_Dialogue_Database/st_square_knight_b.md) | `3317` |
+| [재망토 기사](../03_NPC_Database/calledan__square_knight_2.md) | 축제 광장 | 64,73 | ashcloak_square | 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`) | [st_square_knight_c](../04_Dialogue_Database/st_square_knight_c.md) | `3328` |
+| [원장 세레이](../03_NPC_Database/serei.md) | 축제 광장 | 88,68 | house_square | (`house_protected` 또는 `house_seized`) 그리고 꺼짐(`dead_serei`) 그리고 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`) | [st_serei_square](../04_Dialogue_Database/st_serei_square.md) | `3339` |
+| [저녁의 집 수사](../03_NPC_Database/calledan__square_brother_0.md) | 축제 광장 | 89,66 | house_square | 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`) | [st_square_brother_a](../04_Dialogue_Database/st_square_brother_a.md) | `3350` |
+| [저녁의 집 수사](../03_NPC_Database/calledan__square_brother_1.md) | 축제 광장 | 89,70 | house_square | 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`) 그리고 꺼짐(`orel_letters_swapped`) | [st_square_brother_b](../04_Dialogue_Database/st_square_brother_b.md) | `3361` |
+| [천문원장 오스렐](../03_NPC_Database/osrel.md) | 축제 광장 | 76,75 | mage_square | 꺼짐(`dead_osrel`) 그리고 꺼짐(`square_blocked`) | [st_osrel_square](../04_Dialogue_Database/st_osrel_square.md) | `3372` |
+| [황혼 물든 마법사](../03_NPC_Database/calledan__square_mage_0.md) | 축제 광장 | 72,77 | mage_square | 꺼짐(`square_blocked`) | [st_square_mage_a](../04_Dialogue_Database/st_square_mage_a.md) | `3383` |
+| [황혼 물든 마법사](../03_NPC_Database/calledan__square_mage_1.md) | 축제 광장 | 80,76 | mage_square | 꺼짐(`square_blocked`) | [st_square_mage_b](../04_Dialogue_Database/st_square_mage_b.md) | `3394` |
+| [황혼 물든 마법사](../03_NPC_Database/calledan__calm_mage_0.md) | 천문원 구역 | 107,30 | mage_calm | `observatory_calmed` | [calledan_calm_mage](../04_Dialogue_Database/calledan_calm_mage.md) | `3500` |
+| [황혼 물든 마법사](../03_NPC_Database/calledan__calm_mage_0.md) | 천문원 구역 | 117,31 | mage_calm | `observatory_calmed` | [calledan_calm_mage](../04_Dialogue_Database/calledan_calm_mage.md) | `3511` |
+| [황혼 물든 마법사](../03_NPC_Database/calledan__calm_mage_0.md) | 천문원 구역 | 110,38 | mage_calm | `observatory_calmed` | [calledan_calm_mage](../04_Dialogue_Database/calledan_calm_mage.md) | `3522` |
+| [점등인 카일렌 모르](../03_NPC_Database/lamplighter.md) | (이름 없는 구역 `lamp_front`) | 133,64 | gate_lamp | 항상 | [gnomon_gate](../04_Dialogue_Database/gnomon_gate.md) | `3533` |
+| [긴 그림자](../03_NPC_Database/calledan__gate_shade_0.md) | (이름 없는 구역 `lamp_front`) | 125,69 | gate_lamp | 꺼짐(`gate_open`) | [st_gate_shade](../04_Dialogue_Database/st_gate_shade.md) | `3544` |
+| [긴 그림자](../03_NPC_Database/calledan__gate_shade_0.md) | (이름 없는 구역 `lamp_front`) | 127,74 | gate_lamp | 꺼짐(`gate_open`) | [st_gate_shade](../04_Dialogue_Database/st_gate_shade.md) | `3545` |
+| [긴 그림자](../03_NPC_Database/calledan__gate_shade_2.md) | (이름 없는 구역 `lamp_front`) | 138,74 | gate_lamp | 꺼짐(`gate_open`) | [st_gate_shade_b](../04_Dialogue_Database/st_gate_shade_b.md) | `3546` |
+| [긴 그림자](../03_NPC_Database/calledan__gate_shade_2.md) | (이름 없는 구역 `lamp_front`) | 141,69 | gate_lamp | 꺼짐(`gate_open`) | [st_gate_shade_b](../04_Dialogue_Database/st_gate_shade_b.md) | `3547` |
+| [오드릭 바르탄](../03_NPC_Database/odric.md) | (이름 없는 구역 `lamp_front`) | 139,63 | vartan_gate | 꺼짐(`dead_odric`) | [calledan_odric](../04_Dialogue_Database/calledan_odric.md) | `3549` |
+| [저녁의 집 수사](../03_NPC_Database/calledan__gate_brother_0.md) | (이름 없는 구역 `lamp_front`) | 138,60 | house_gate | 꺼짐(`act3_with_house`) | [st_gate_brother_a](../04_Dialogue_Database/st_gate_brother_a.md) | `3560` |
+| [저녁의 집 수사](../03_NPC_Database/calledan__gate_brother_1.md) | (이름 없는 구역 `lamp_front`) | 140,60 | house_gate | 꺼짐(`act3_with_house`) | [st_gate_brother_b](../04_Dialogue_Database/st_gate_brother_b.md) | `3571` |
+| [재망토 기사](../03_NPC_Database/calledan__gate_knight_0.md) | (이름 없는 구역 `lamp_front`) | 122,64 | ashcloak_ally | `act3_with_ashcloak` | [calledan_ally_knight](../04_Dialogue_Database/calledan_ally_knight.md) | `3582` |
+| [재망토 기사](../03_NPC_Database/calledan__gate_knight_0.md) | (이름 없는 구역 `lamp_front`) | 122,68 | ashcloak_ally | `act3_with_ashcloak` | [calledan_ally_knight](../04_Dialogue_Database/calledan_ally_knight.md) | `3593` |
+| [재망토 기사](../03_NPC_Database/calledan__gate_knight_0.md) | 해시계탑 정문 광장 | 121,66 | ashcloak_ally | `act3_with_ashcloak` | [calledan_ally_knight](../04_Dialogue_Database/calledan_ally_knight.md) | `3604` |
+| [재망토 기사](../03_NPC_Database/calledan__gate_knight_0.md) | 해시계탑 정문 광장 | 120,69 | ashcloak_ally | `act3_with_ashcloak` | [calledan_ally_knight](../04_Dialogue_Database/calledan_ally_knight.md) | `3615` |
+| [쉼터에서 깨어난 이](../03_NPC_Database/calledan__procession_0.md) | (이름 없는 구역 `arrival_talk`) | 26,122 | calledan_folk | `house_kept_freed` | [calledan_awakened](../04_Dialogue_Database/calledan_awakened.md) | `3626` |
+| [쉼터에서 깨어난 이](../03_NPC_Database/calledan__procession_0.md) | 칼레단 성문 마당 | 27,124 | calledan_folk | `house_kept_freed` | [calledan_awakened](../04_Dialogue_Database/calledan_awakened.md) | `3638` |
+| [쉼터에서 깨어난 이](../03_NPC_Database/calledan__procession_0.md) | (이름 없는 구역 `arrival_talk`) | 25,120 | calledan_folk | `house_kept_freed` | [calledan_awakened](../04_Dialogue_Database/calledan_awakened.md) | `3650` |
+| [다리야](../03_NPC_Database/dariya.md) | 축제 광장 | 70,77 | lm_debtors | `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`) | [lm_dariya_calledan](../04_Dialogue_Database/lm_dariya_calledan.md) | `3662` |
+| [장터에서 온 빚꾼](../03_NPC_Database/calledan__lm_debtor_square.md) | 축제 광장 | 78,78 | lm_debtors | `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`) | [lm_dariya_calledan](../04_Dialogue_Database/lm_dariya_calledan.md) | `3675` |
+| [다리야](../03_NPC_Database/dariya.md) | 해시계탑 정문 광장 | 119,72 | lm_debtors | `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 (`act3_with_ashcloak` 또는 `act3_with_house` 또는 `act3_alone` 또는 `square_passed`) | [lm_dariya_calledan](../04_Dialogue_Database/lm_dariya_calledan.md) | `3686` |
+| [장터에서 온 빚꾼](../03_NPC_Database/calledan__lm_debtor_square.md) | 해시계탑 정문 광장 | 118,74 | lm_debtors | `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 (`act3_with_ashcloak` 또는 `act3_with_house` 또는 `act3_alone` 또는 `square_passed`) | [lm_dariya_calledan](../04_Dialogue_Database/lm_dariya_calledan.md) | `3699` |
+| [재망토 하벨](../03_NPC_Database/lg_havel.md) | 축제 광장 | 67,79 | lg_faces | `lg_home` 그리고 `lg_free_havel` 그리고 꺼짐(`dead_lg_havel`) | [lg_face_havel](../04_Dialogue_Database/lg_face_havel.md) | `3712` |
+| [노래꾼 시에나](../03_NPC_Database/lg_siena.md) | 축제 광장 | 72,81 | lg_faces | `lg_home` 그리고 `lg_free_siena` | [lg_face_siena](../04_Dialogue_Database/lg_face_siena.md) | `3725` |
+| [심부름꾼 미로](../03_NPC_Database/lg_miro.md) | 축제 광장 | 62,78 | lg_faces | `lg_home` 그리고 `lg_free_miro` | [lg_face_miro](../04_Dialogue_Database/lg_face_miro.md) | `3738` |
+| [서기 도르나](../03_NPC_Database/lg_dorna.md) | 축제 광장 | 87,80 | lg_faces | `lg_home` 그리고 `lg_free_dorna` | [lg_face_dorna](../04_Dialogue_Database/lg_face_dorna.md) | `3751` |
+| [등지기 베라](../03_NPC_Database/lg_vera.md) | 축제 광장 | 84,81 | lg_faces | `lg_home` 그리고 `lg_free_vera` 그리고 꺼짐(`lg_fled`) | [lg_face_vera](../04_Dialogue_Database/lg_face_vera.md) | `3764` |
+| [빵장수 파벨](../03_NPC_Database/lg_pavel.md) | 축제 광장 | 90,78 | lg_faces | `lg_home` 그리고 `lg_free_pavel` 그리고 `lg_pavel_turned` | [lg_face_pavel](../04_Dialogue_Database/lg_face_pavel.md) | `3777` |
+| [판사 로엔 하스트](../03_NPC_Database/lg_roen.md) | 축제 광장 | 76,81 | lg_faces | `lg_home` 그리고 `lg_judge_free` | [lg_face_roen](../04_Dialogue_Database/lg_face_roen.md) | `3790` |
+| [루카](../03_NPC_Database/fence_ruka.md) | 구역 밖 | 51,72 | calledan_folk | 항상 | [calledan_fence](../04_Dialogue_Database/calledan_fence.md) | `3803` |
+| [할다](../03_NPC_Database/halda.md) | 축제 광장 | 58,78 | refugees | `bell_5` 그리고 `act1_refugees_saved` 그리고 꺼짐(`dead_halda`) | [calledan_halda](../04_Dialogue_Database/calledan_halda.md) | `3816` |
+| [수금 수사 페넬](../03_NPC_Database/fenel.md) | 축제 광장 | 66,75 | house_debt | (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)) | [fenel_last](../04_Dialogue_Database/fenel_last.md) | `3828` |
+| [베 짜는 레나](../03_NPC_Database/renna.md) | 축제 광장 | 66,80 | folk | `db_oda_covered` 그리고 꺼짐(`renna_answered`) 그리고 꺼짐(`dead_renna`) | [calledan_renna](../04_Dialogue_Database/calledan_renna.md) | `3840` |
+| [젊은 수사](../03_NPC_Database/calledan__house_asks.md) | 축제 광장 | 92,74 | house_square | `house_seized` 그리고 꺼짐(`house_orders_given`) 그리고 꺼짐(`square_blocked`) | [calledan_house_asks](../04_Dialogue_Database/calledan_house_asks.md) | `3852` |
+| [미라](../03_NPC_Database/calledan__gd_mira.md) | (이름 없는 구역 `arrival_talk`) | 34,121 | gate_out | `gd_out_mira` | [gd_mira](../04_Dialogue_Database/gd_mira.md) | `3863` |
+| [오스크의 손녀](../03_NPC_Database/calledan__gd_osk.md) | 칼레단 성문 마당 | 22,125 | gate_out | `gd_out_osk` | [gd_osk](../04_Dialogue_Database/gd_osk.md) | `3864` |
+| [테오](../03_NPC_Database/calledan__gd_teo.md) | 칼레단 성문 마당 | 36,126 | gate_out | `gd_out_teo` | [gd_teo](../04_Dialogue_Database/gd_teo.md) | `3865` |
+| [눈먼 셀마](../03_NPC_Database/selma.md) | 술집 '마지막 잔' | 46,102 | calledan_folk | 항상 | [sq_selma](../04_Dialogue_Database/sq_selma.md) | `617` |
 | [하슬로](../03_NPC_Database/calledan__lc_haslow.md) | 술집 '마지막 잔' | 41,105 | calledan_folk | 항상 | [sq_haslow](../04_Dialogue_Database/sq_haslow.md) | `628` |
 | [페렌](../03_NPC_Database/calledan__lc_feren.md) | 술집 '마지막 잔' | 44,107 | calledan_folk | 항상 | [sq_feren](../04_Dialogue_Database/sq_feren.md) | `639` |
 | [코빈](../03_NPC_Database/calledan__lc_corbin.md) | 술집 '마지막 잔' | 40,107 | calledan_folk | 항상 | [sq_corbin](../04_Dialogue_Database/sq_corbin.md) | `650` |
@@ -701,13 +710,14 @@
 
 | 자리 | 적 | 수 | 등장 조건 | 특징 | 원본 |
 |---|---|---|---|---|---|
-| 축제 거리 | 호박 망령 (`amber_wraith`) | 5 | 항상 | — | `3286` |
-| 축제 거리 | [축제 종지기](../03_NPC_Database/_groups.md#calledanfest_wraith_2) (`bell_crier`) | 1 | 항상 | — | `3288` |
-| 축제 광장 | [재망토 기사](../03_NPC_Database/_groups.md#calledanblock_knight_0) (`ashcloak_veteran`) | 4 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain` | — | `3403` |
-| 축제 광장 | [원장 세레이](../03_NPC_Database/serei.md) (`serei_dahm`) | 1 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` 그리고 꺼짐(`dead_serei`) | — | `3439` |
-| 축제 광장 | [저녁의 집 수사](../03_NPC_Database/_groups.md#calledanblock_priest_0) (`priest`) | 2 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` | — | `3448` |
-| 축제 광장 | [황혼 물든 마법사](../03_NPC_Database/_groups.md#calledanblock_mage_0) (`dusk_mage`) | 3 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 꺼짐(`house_kept_freed`) | — | `3466` |
-| 천문원 구역 | 황혼 물든 마법사 (`dusk_mage`) | 5 | 꺼짐(`observatory_calmed`) | — | `3492` |
+| 등 꺼진 뒷마당 | 뿔 악마 (`horned_devil`) | 1 | 항상 | — | `3274` |
+| 축제 거리 | 호박 망령 (`amber_wraith`) | 5 | 항상 | — | `3288` |
+| 축제 거리 | [축제 종지기](../03_NPC_Database/_groups.md#calledanfest_wraith_2) (`bell_crier`) | 1 | 항상 | — | `3290` |
+| 축제 광장 | [재망토 기사](../03_NPC_Database/_groups.md#calledanblock_knight_0) (`ashcloak_veteran`) | 4 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain` | — | `3405` |
+| 축제 광장 | [원장 세레이](../03_NPC_Database/serei.md) (`serei_dahm`) | 1 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` 그리고 꺼짐(`dead_serei`) | — | `3441` |
+| 축제 광장 | [저녁의 집 수사](../03_NPC_Database/_groups.md#calledanblock_priest_0) (`priest`) | 2 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` | — | `3450` |
+| 축제 광장 | [황혼 물든 마법사](../03_NPC_Database/_groups.md#calledanblock_mage_0) (`dusk_mage`) | 3 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 꺼짐(`house_kept_freed`) | — | `3468` |
+| 천문원 구역 | 황혼 물든 마법사 (`dusk_mage`) | 5 | 꺼짐(`observatory_calmed`) | — | `3494` |
 | (이름 없는 구역 `west_tower`) | 깊은 그림자 (`deep_shadow`) | 5 | 항상 | — | `1014` |
 | 칼레단 하수로 | 거대 거미 (`giant_spider`) | 4 | 항상 | — | `1517` |
 | 칼레단 하수로 | 깊은 그림자 (`deep_shadow`) | 3 | 항상 | — | `1521` |
@@ -750,81 +760,89 @@
 - 3라운드 증원(난이도 hard 이상, `lamplighter`가 살아 있으면): 깊은 그림자 ×1 — 예고 「점등인이 등을 하나씩 끕니다. 점등인을 쓰러뜨리지 않으면 꺼진 등 밑에서 그림자가 옵니다」 → 「마지막 등이 꺼집니다」
 - 전리품: [접힌 걸음 장화](../07_Item_and_Equipment_Database/magic_accessories.md#boots_of_the_folded_step) — `lamplighter`가 지님
 
-전투 구역을 정리하면 경험치와 「구역 정리」 기록이 남는 곳: 축제 거리(`festival_street`), 천문원 구역(`observatory_quarter`), 서쪽 망루(`west_tower`), 칼레단 하수로(`sewer`), 해시계탑 정문 광장(`gate_square`)
+**ca_devil** 구역 「등 꺼진 뒷마당」 `data/content/regions/wild_encounters.json:71`
+
+
+전투 구역을 정리하면 경험치와 「구역 정리」 기록이 남는 곳: 등 꺼진 뒷마당(`ca_devil`), 축제 거리(`festival_street`), 천문원 구역(`observatory_quarter`), 서쪽 망루(`west_tower`), 칼레단 하수로(`sewer`), 해시계탑 정문 광장(`gate_square`)
 
 ## 살펴보기
 
-**꽃 파는 소녀** `flower_girl_ex` — 통찰 DC 8 · 칸 30,104 · 구역 밖 · `data/maps/calledan.json:4422`
+**서명 없는 계약서** `ca_devil_sign` — 생존 DC 10 · 칸 144,30 · 등 꺼진 뒷마당 · `data/maps/calledan.json:4424`
+
+- 성공: 돌바닥에 양피지가 못 박혀 있습니다. 조건은 모두 적혀 있고 서명할 자리만 비었습니다. 그 밑으로 긁힌 손톱자국이 담까지 이어집니다.
+- 실패: 돌바닥에 양피지 한 장이 못 박혀 있습니다. 글씨가 자꾸 눈에서 미끄러집니다.
+
+**꽃 파는 소녀** `flower_girl_ex` — 통찰 DC 8 · 칸 30,104 · 구역 밖 · `data/maps/calledan.json:4426`
 
 - 성공: 열일곱쯤 된 소녀의 바구니에 흰 꽃이 가득합니다. 올루네의 꽃입니다. 장례 축제에서는 죽은 이의 이름을 부르며 이 꽃을 던지지요.
 - 실패: 소녀가 흰 꽃이 가득한 바구니를 들고 있습니다. 누군가에게 건네려던 것인지, 꽃 한 송이가 아직 손끝을 떠나지 못했습니다.
 
-**잔을 든 남자** `drunk_ex` — 통찰 DC 8 · 칸 35,88 · 축제 거리 · `data/maps/calledan.json:4442`
+**잔을 든 남자** `drunk_ex` — 통찰 DC 8 · 칸 35,88 · 축제 거리 · `data/maps/calledan.json:4446`
 
 - 성공: 남자가 잔을 들어 올렸고, 술은 넘치다 멈췄습니다. 입은 누군가의 이름을 외치고 있습니다. 웃는 얼굴인데 눈가가 젖어 있습니다.
 - 실패: 남자가 잔을 높이 들고 있습니다. 건배를 하는 것 같은데, 마주 잔을 든 사람이 보이지 않습니다.
 
-**아이를 데려온 아버지** `father_ex` — 통찰 DC 8 · 칸 36,75 · 축제 거리 · `data/maps/calledan.json:4457`
+**아이를 데려온 아버지** `father_ex` — 통찰 DC 8 · 칸 36,75 · 축제 거리 · `data/maps/calledan.json:4461`
 
 - 성공: 아이는 동쪽을 가리키고 있고, 그 손끝에는 해시계탑 아래 발코니가 있습니다. 왕이 이름을 읽던 자리입니다. 아버지는 아이가 아니라 그 발코니를 보고 있군요.
 - 실패: 아이가 탑 쪽을 가리키고, 아버지는 막 고개를 끄덕이려던 참입니다. 그런데 아버지의 눈은 딴 데 가 있습니다.
 
-**늙은 여인** `old_woman_ex` — 통찰 DC 8 · 칸 31,87 · 축제 거리 · `data/maps/calledan.json:4474`
+**늙은 여인** `old_woman_ex` — 통찰 DC 8 · 칸 31,87 · 축제 거리 · `data/maps/calledan.json:4478`
 
 - 성공: 늙은 여인이 손에 쪽지를 쥐고 있습니다. 「올해는 내 이름도 읽히겠지. 그 양반 목소리로 듣고 싶었는데.」
 - 실패: 늙은 여인이 쪽지를 꼭 쥐고 있습니다. 당신이 고개를 숙여 보아도 글씨는 손가락에 가려 보이지 않습니다.
 
-**흰 꽃을 든 하프오크 여인** `orso_mother_ex` — 통찰 DC 8 · 칸 35,70 · (이름 없는 구역 `orso_mother_spot`) · 조건 꺼짐([동행: orso]) · `data/maps/calledan.json:4486`
+**흰 꽃을 든 하프오크 여인** `orso_mother_ex` — 통찰 DC 8 · 칸 35,70 · (이름 없는 구역 `orso_mother_spot`) · 조건 꺼짐([동행: orso]) · `data/maps/calledan.json:4490`
 
 - 성공: 늙은 하프오크 여인이 막 흰 꽃을 던지려 하고 있습니다. 다른 손에는 쪽지가 있습니다. 「오르소. 올해 이름 읽기 끝나면 술집에 가 볼게.」
 - 실패: 늙은 하프오크 여인이 흰 꽃을 들고 있습니다. 다른 손은 소매에 반쯤 가렸는데, 거기서 종이 귀퉁이가 조금 나와 있습니다.
 
-**닫힌 성문** `shut_gate` — 감지 DC 5 · 칸 30,130 · 구역 밖 · `data/maps/calledan.json:4507`
+**닫힌 성문** `shut_gate` — 감지 DC 5 · 칸 30,130 · 구역 밖 · `data/maps/calledan.json:4511`
 
 - 성공: 당신의 등 뒤에서 성문이 닫혔고, 바깥 들판의 바람 소리도 끊겼습니다. 문틈으로 드는 빛은 움직이지 않습니다.
 - 실패: 성문이 닫혀 있습니다. 당신이 들어올 때는 분명 열려 있었는데, 문 닫히는 소리를 들은 사람이 없습니다.
 
-**축제 알림판** `feast_board` — 역사 DC 8 · 칸 34,113 · 칼레단 성문 마당 · `data/maps/calledan.json:4522`
+**축제 알림판** `feast_board` — 역사 DC 8 · 칸 34,113 · 칼레단 성문 마당 · `data/maps/calledan.json:4526`
 
 - 성공: 알림판에 축제 안내가 붙어 있습니다. 「큰 해넘이제. 저녁 종 일곱 번에 이름 읽기 시작. 꽃은 한 사람에 한 송이. 술은 왕실이 낸다. 우는 이를 놀리지 말 것.」 맨 아래 한 줄은 새로 쓴 글씨입니다. 「올해는 종이 울리지 않을 수 있음.」
 - 실패: 축제 알림판에서 술과 꽃 이야기가 먼저 눈에 들어옵니다. 맨 아래 줄은 잉크 빛이 다른데, 하필 꽃잎이 붙어 글자를 가렸습니다.
 
-**멈춘 분수** `fountain_ex` — 감지 DC 8 · 칸 77,67 · 축제 광장 · `data/maps/calledan.json:4542`
+**멈춘 분수** `fountain_ex` — 감지 DC 8 · 칸 77,67 · 축제 광장 · `data/maps/calledan.json:4546`
 
 - 성공: 분수의 물줄기가 공중에 멈춰 있고, 물방울 하나하나에 해가 들어 있습니다. 바닥에는 접은 종이가 가득합니다. 하나를 펴 봅니다. 이름이 적혀 있습니다.
 - 실패: 분수가 뿜던 모습 그대로 멎어 있고, 물방울마다 눈이 부십니다. 바닥에 뭔가 가득한데, 동전치고는 색이 너무 허옇습니다.
 
-**이름의 발코니** `balcony_ex` — 역사 DC 10 · 칸 76,49 · 축제 광장 · `data/maps/calledan.json:4562`
+**이름의 발코니** `balcony_ex` — 역사 DC 10 · 칸 76,49 · 축제 광장 · `data/maps/calledan.json:4566`
 
 - 성공: 왕이 140년 동안 이름을 읽던 자리입니다. 난간 가운데가 손 모양으로 닳았는데, 오른손 자리가 더 깊습니다. 왼손에는 늘 책을 들고 있었기 때문이겠지요.
 - 실패: 왕이 이름을 읽던 발코니입니다. 난간 가운데가 움푹 닳아 있는데, 왜 거기만 그런지는 모르겠습니다.
 
-**해시계탑 그림자** `sun_dial_ex` — 비전학 DC 12 · 칸 126,67 · (이름 없는 구역 `lamp_front`) · `data/maps/calledan.json:4579`
+**해시계탑 그림자** `sun_dial_ex` — 비전학 DC 12 · 칸 126,67 · (이름 없는 구역 `lamp_front`) · `data/maps/calledan.json:4583`
 
 - 성공: 바닥에 눈금이 열두 개 있고, 탑 그림자는 마지막 눈금 바로 앞에서 멈춰 있습니다. 그 자리의 돌은 검고 차갑습니다. 15년 동안 한 번도 해를 보지 못한 돌입니다.
 - 실패: 바닥에 시각을 나타내는 눈금이 있습니다. 탑 그림자는 마지막 눈금 바로 앞에 멈춰서 더 나아가지 않습니다.
 
-**왕비의 뜰** `queen_stone` — 통찰 DC 8 · 칸 125,122 · 왕비의 뜰 · `data/maps/calledan.json:4599`
+**왕비의 뜰** `queen_stone` — 통찰 DC 8 · 칸 125,122 · 왕비의 뜰 · `data/maps/calledan.json:4603`
 
 - 성공: 흰 꽃밭 한가운데 「리세아」라고 새긴 낮은 비석이 있습니다. 이름 아래로 해마다 하나씩 그은 금이 백서른아홉 개입니다. 그 옆에 하나를 더 긋다 만 자국이 있네요.
 - 실패: 흰 꽃밭 한가운데 「리세아」라고 새긴 낮은 비석이 있습니다. 이름 아래로 잔금이 줄지어 있는데, 장식은 아닌 것 같습니다.
 
-**무너진 망루** `tower_shut` — 감지 DC 5 · 칸 16,50 · (이름 없는 구역 `west_gate_tower_yard`) · 조건 `seventh_anchor_cut` · `data/maps/calledan.json:4619`
+**무너진 망루** `tower_shut` — 감지 DC 5 · 칸 16,50 · (이름 없는 구역 `west_gate_tower_yard`) · 조건 `seventh_anchor_cut` · `data/maps/calledan.json:4623`
 
 - 성공: 망루 꼭대기에 빛이 없는 것을 보니 첫째 닻은 이미 무너졌습니다. 안쪽 계단이 내려앉으면서 문도 돌에 막혀 버렸습니다.
 - 실패: 망루 문이 열리지 않습니다. 당신이 밀면 안에서 돌 구르는 소리가 납니다. 올려다보니 꼭대기가 전보다 어둡군요.
 
-**가장 큰 등** `great_lamp_ex` — 통찰 DC 12 · 칸 136,63 · (이름 없는 구역 `lamp_front`) · `data/maps/calledan.json:4640`
+**가장 큰 등** `great_lamp_ex` — 통찰 DC 12 · 칸 136,63 · (이름 없는 구역 `lamp_front`) · `data/maps/calledan.json:4644`
 
 - 성공: 받침에 「서른일곱」이라고 새겨져 있고, 광장의 다른 등에도 서른부터 서른여섯까지 번호가 있습니다. 다른 등의 심지는 새것 그대로입니다. 켜진 것은 이 등뿐이고, 나머지는 켤 사람을 기다리는 중입니다.
 - 실패: 이 등의 받침에는 「서른일곱」이라고 새겨져 있습니다. 광장의 다른 등은 모두 꺼져 있는데, 왜 이것만 켜 두었는지는 모르겠습니다.
 
-**탑 마당의 마른 우물** `gaol_well_look` — 감지 DC 12 · 칸 11,51 · (이름 없는 구역 `west_gate_tower_yard`) · `data/maps/calledan.json:4660`
+**탑 마당의 마른 우물** `gaol_well_look` — 감지 DC 12 · 칸 11,51 · (이름 없는 구역 `west_gate_tower_yard`) · `data/maps/calledan.json:4664`
 
 - 성공: 두레박은 없고 새 밧줄만 매여 있는데, 매듭을 우물 안쪽에서 지었습니다. 귀를 대자 멀리서 두드리는 소리가 [b]세 번, 쉬고, 세 번[/b] 납니다. 물소리는 아닙니다. — 켜지는 태그 [`lg_knock`](../10_World_State_and_Flags/flags_klmn.md#lg_knock)
 - 실패: 두레박도 없이 밧줄만 걸린 마른 우물입니다. 당신이 귀를 기울이자 뭔가 들리다가 맙니다. 바람은 아니었던 것 같습니다.
 
-**열린 지하 계단** `library_stair_look` — 감지 DC 12 · 칸 107,14 · 왕립 서고 · `data/maps/calledan.json:4681`
+**열린 지하 계단** `library_stair_look` — 감지 DC 12 · 칸 107,14 · 왕립 서고 · `data/maps/calledan.json:4685`
 
 - 성공: 계단에 발자국이 많습니다. 내려간 것은 [b]수백 쌍[/b], 올라온 것도 수백 쌍입니다. 그런데 올라온 발자국은 하나같이 계단 맨 위에서 한참 서성였습니다. 어디로 가야 하는지 잊은 사람들처럼. — 켜지는 태그 [`nl_track_seen`](../10_World_State_and_Flags/flags_klmn.md#nl_track_seen)
 - 실패: 계단에 발자국이 많습니다. 아래에서 책장 넘기는 소리와, 동전 세는 소리가 납니다.
@@ -1008,27 +1026,28 @@
 
 | id | 종류 | 자리 | 칸 | 내용 | 원본 |
 |---|---|---|---|---|---|
-| `fest_torch_a` | 장치 | 축제 거리 | 30,66 | 판정 손재주 DC 10<br>작동 → 빛 fest_torch_a<br>내구 20 · AC 19 | `4049` |
-| `fest_torch_b` | 장치 | 축제 거리 | 27,75 | 판정 손재주 DC 10<br>작동 → 빛 fest_torch_b<br>내구 20 · AC 19 | `4067` |
-| `fest_torch_c` | 장치 | 축제 거리 | 30,84 | 판정 손재주 DC 10<br>작동 → 빛 fest_torch_c<br>내구 20 · AC 19 | `4085` |
-| `fest_torch_d` | 장치 | 축제 거리 | 27,93 | 판정 손재주 DC 10<br>작동 → 빛 fest_torch_d<br>내구 20 · AC 19 | `4103` |
-| `gate_lamp_a` | 장치 | 해시계탑 정문 광장 | 118,63 | 판정 손재주 DC 12<br>작동 → 빛 gate_lamp_a<br>작동 → vanish long_shadow<br>작동 → 깃발 `lamplighter_remembers` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → note {"en": "The Lamplighter lowers his lamp", "ko": "점등인이 등을 내려놓았습니다"} · 세력 진정 gate_lamp · 조건 `lamplighter_remembers`<br>작동 → 깃발 `gate_open` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → 깃발 `ca_lit_a` 켬<br>내구 20 · AC 19 | `4121` |
-| `gate_lamp_b` | 장치 | 해시계탑 정문 광장 | 117,74 | 판정 손재주 DC 12<br>작동 → 빛 gate_lamp_b<br>작동 → vanish long_shadow<br>작동 → 깃발 `lamplighter_remembers` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → note {"en": "The Lamplighter lowers his lamp", "ko": "점등인이 등을 내려놓았습니다"} · 세력 진정 gate_lamp · 조건 `lamplighter_remembers`<br>작동 → 깃발 `gate_open` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → 깃발 `ca_lit_b` 켬<br>내구 20 · AC 19 | `4146` |
-| `gate_lamp_c` | 장치 | 해시계탑 정문 광장 | 119,85 | 판정 손재주 DC 12<br>작동 → 빛 gate_lamp_c<br>작동 → vanish long_shadow<br>작동 → 깃발 `lamplighter_remembers` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → note {"en": "The Lamplighter lowers his lamp", "ko": "점등인이 등을 내려놓았습니다"} · 세력 진정 gate_lamp · 조건 `lamplighter_remembers`<br>작동 → 깃발 `gate_open` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → 깃발 `ca_lit_c` 켬<br>내구 20 · AC 19 | `4171` |
-| `gate_lamp_d` | 장치 | 해시계탑 정문 광장 | 128,88 | 판정 손재주 DC 12<br>작동 → 빛 gate_lamp_d<br>작동 → vanish long_shadow<br>작동 → 깃발 `lamplighter_remembers` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → note {"en": "The Lamplighter lowers his lamp", "ko": "점등인이 등을 내려놓았습니다"} · 세력 진정 gate_lamp · 조건 `lamplighter_remembers`<br>작동 → 깃발 `gate_open` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → 깃발 `ca_lit_d` 켬<br>내구 20 · AC 19 | `4196` |
-| `gate_lamp_e` | 장치 | 해시계탑 정문 광장 | 139,88 | 판정 손재주 DC 12<br>작동 → 빛 gate_lamp_e<br>작동 → vanish long_shadow<br>작동 → 깃발 `lamplighter_remembers` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → note {"en": "The Lamplighter lowers his lamp", "ko": "점등인이 등을 내려놓았습니다"} · 세력 진정 gate_lamp · 조건 `lamplighter_remembers`<br>작동 → 깃발 `gate_open` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → 깃발 `ca_lit_e` 켬<br>내구 20 · AC 19 | `4221` |
-| `gate_lamp_f` | 장치 | 해시계탑 정문 광장 | 148,82 | 판정 손재주 DC 12<br>작동 → 빛 gate_lamp_f<br>작동 → vanish long_shadow<br>작동 → 깃발 `lamplighter_remembers` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → note {"en": "The Lamplighter lowers his lamp", "ko": "점등인이 등을 내려놓았습니다"} · 세력 진정 gate_lamp · 조건 `lamplighter_remembers`<br>작동 → 깃발 `gate_open` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → 깃발 `ca_lit_f` 켬<br>내구 20 · AC 19 | `4246` |
-| `gate_lamp_g` | 장치 | 해시계탑 정문 광장 | 148,66 | 판정 손재주 DC 12<br>작동 → 빛 gate_lamp_g<br>작동 → vanish long_shadow<br>작동 → 깃발 `lamplighter_remembers` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → note {"en": "The Lamplighter lowers his lamp", "ko": "점등인이 등을 내려놓았습니다"} · 세력 진정 gate_lamp · 조건 `lamplighter_remembers`<br>작동 → 깃발 `gate_open` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → 깃발 `ca_lit_g` 켬<br>내구 20 · AC 19 | `4271` |
-| `obs_board_a` | 장치 | 천문원 구역 | 106,29 | 쓸 수 있는 조건: [동행: isern] 그리고 `isern_memory_restored`<br>판정 비전학 DC 16<br>작동 → note {"en": "stops repeating the spell and turns away", "ko": "같은 주문을 멈추고 돌아섰습니다"} · vanish dusk_mage<br>내구 12 · AC 12 | `4296` |
-| `obs_board_b` | 장치 | 천문원 구역 | 119,29 | 쓸 수 있는 조건: [동행: isern] 그리고 `isern_memory_restored`<br>판정 비전학 DC 16<br>작동 → note {"en": "stops repeating the spell and turns away", "ko": "같은 주문을 멈추고 돌아섰습니다"} · vanish dusk_mage<br>내구 12 · AC 12 | `4315` |
-| `obs_board_c` | 장치 | 천문원 구역 | 112,36 | 쓸 수 있는 조건: [동행: isern] 그리고 `isern_memory_restored`<br>판정 비전학 DC 16<br>작동 → note {"en": "stops repeating the spell and turns away", "ko": "같은 주문을 멈추고 돌아섰습니다"} · vanish dusk_mage<br>내구 12 · AC 12 | `4334` |
-| `obs_board_d` | 장치 | 천문원 구역 | 107,39 | 쓸 수 있는 조건: [동행: isern] 그리고 `isern_memory_restored`<br>판정 비전학 DC 16<br>작동 → note {"en": "stops repeating the spell and turns away", "ko": "같은 주문을 멈추고 돌아섰습니다"} · vanish dusk_mage<br>내구 12 · AC 12 | `4353` |
-| `obs_board_e` | 장치 | 천문원 구역 | 118,39 | 쓸 수 있는 조건: [동행: isern] 그리고 `isern_memory_restored`<br>판정 비전학 DC 16<br>작동 → note {"en": "stops repeating the spell and turns away", "ko": "같은 주문을 멈추고 돌아섰습니다"} · vanish dusk_mage<br>내구 12 · AC 12 | `4372` |
-| `gate_crate` | 상자·담긴 물건 | 칼레단 성문 마당 | 21,122 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×14, [빨간 사과](../07_Item_and_Equipment_Database/item_food.md#red_apple) ×5, [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) ×4<br>내구 8 · AC 15 | `4390` |
-| `alley_crate` | 상자·담긴 물건 | 구역 밖 | 52,83 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×38, [기름병](../07_Item_and_Equipment_Database/item_gear.md#oil_flask) ×2, [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×1<br>내구 8 · AC 15 | `4391` |
-| `alley_chest` | 상자·담긴 물건(잠김) | 구역 밖 | 52,70 | 잠김 DC 15<br>안에 든 것: [여러 표적 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_many_targets) ×4, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×165, [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) ×1<br>정해진 전리품: [은빛 혀의 모자](../07_Item_and_Equipment_Database/magic_accessories.md#silver_tongue_hat)<br>내구 12 · AC 15 | `4394` |
-| `garden_chest` | 상자·담긴 물건(잠김) | 왕비의 뜰 | 104,125 | 잠김 DC 15<br>안에 든 것: [영웅의 영약](../07_Item_and_Equipment_Database/item_potion.md#elixir_of_heroism) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×150, [주문 두루마리: 소생](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_revivify) ×1<br>정해진 전리품: [엮인 비전의 로브](../07_Item_and_Equipment_Database/magic_armor.md#robe_of_woven_arcana)<br>내구 12 · AC 15 | `4406` |
-| `gate_plaza_crate` | 상자·담긴 물건 | 해시계탑 정문 광장 | 151,90 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×80, [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) ×2<br>내구 8 · AC 15 | `4416` |
+| `ca_devil_chest` | 상자·담긴 물건(잠김) | 등 꺼진 뒷마당 | 150,30 | 잠김 DC 20<br>안에 든 것: [악마 처치 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_fiend_slaying) ×3, [사슬 갑옷](../07_Item_and_Equipment_Database/basic_weapons_armor.md#chain_mail) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×380, [주문 두루마리: 화염 일격](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_flame_strike) ×1<br>내구 12 · AC 15 | `4050` |
+| `fest_torch_a` | 장치 | 축제 거리 | 30,66 | 판정 손재주 DC 10<br>작동 → 빛 fest_torch_a<br>내구 20 · AC 19 | `4052` |
+| `fest_torch_b` | 장치 | 축제 거리 | 27,75 | 판정 손재주 DC 10<br>작동 → 빛 fest_torch_b<br>내구 20 · AC 19 | `4070` |
+| `fest_torch_c` | 장치 | 축제 거리 | 30,84 | 판정 손재주 DC 10<br>작동 → 빛 fest_torch_c<br>내구 20 · AC 19 | `4088` |
+| `fest_torch_d` | 장치 | 축제 거리 | 27,93 | 판정 손재주 DC 10<br>작동 → 빛 fest_torch_d<br>내구 20 · AC 19 | `4106` |
+| `gate_lamp_a` | 장치 | 해시계탑 정문 광장 | 118,63 | 판정 손재주 DC 12<br>작동 → 빛 gate_lamp_a<br>작동 → vanish long_shadow<br>작동 → 깃발 `lamplighter_remembers` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → note {"en": "The Lamplighter lowers his lamp", "ko": "점등인이 등을 내려놓았습니다"} · 세력 진정 gate_lamp · 조건 `lamplighter_remembers`<br>작동 → 깃발 `gate_open` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → 깃발 `ca_lit_a` 켬<br>내구 20 · AC 19 | `4124` |
+| `gate_lamp_b` | 장치 | 해시계탑 정문 광장 | 117,74 | 판정 손재주 DC 12<br>작동 → 빛 gate_lamp_b<br>작동 → vanish long_shadow<br>작동 → 깃발 `lamplighter_remembers` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → note {"en": "The Lamplighter lowers his lamp", "ko": "점등인이 등을 내려놓았습니다"} · 세력 진정 gate_lamp · 조건 `lamplighter_remembers`<br>작동 → 깃발 `gate_open` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → 깃발 `ca_lit_b` 켬<br>내구 20 · AC 19 | `4149` |
+| `gate_lamp_c` | 장치 | 해시계탑 정문 광장 | 119,85 | 판정 손재주 DC 12<br>작동 → 빛 gate_lamp_c<br>작동 → vanish long_shadow<br>작동 → 깃발 `lamplighter_remembers` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → note {"en": "The Lamplighter lowers his lamp", "ko": "점등인이 등을 내려놓았습니다"} · 세력 진정 gate_lamp · 조건 `lamplighter_remembers`<br>작동 → 깃발 `gate_open` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → 깃발 `ca_lit_c` 켬<br>내구 20 · AC 19 | `4174` |
+| `gate_lamp_d` | 장치 | 해시계탑 정문 광장 | 128,88 | 판정 손재주 DC 12<br>작동 → 빛 gate_lamp_d<br>작동 → vanish long_shadow<br>작동 → 깃발 `lamplighter_remembers` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → note {"en": "The Lamplighter lowers his lamp", "ko": "점등인이 등을 내려놓았습니다"} · 세력 진정 gate_lamp · 조건 `lamplighter_remembers`<br>작동 → 깃발 `gate_open` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → 깃발 `ca_lit_d` 켬<br>내구 20 · AC 19 | `4199` |
+| `gate_lamp_e` | 장치 | 해시계탑 정문 광장 | 139,88 | 판정 손재주 DC 12<br>작동 → 빛 gate_lamp_e<br>작동 → vanish long_shadow<br>작동 → 깃발 `lamplighter_remembers` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → note {"en": "The Lamplighter lowers his lamp", "ko": "점등인이 등을 내려놓았습니다"} · 세력 진정 gate_lamp · 조건 `lamplighter_remembers`<br>작동 → 깃발 `gate_open` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → 깃발 `ca_lit_e` 켬<br>내구 20 · AC 19 | `4224` |
+| `gate_lamp_f` | 장치 | 해시계탑 정문 광장 | 148,82 | 판정 손재주 DC 12<br>작동 → 빛 gate_lamp_f<br>작동 → vanish long_shadow<br>작동 → 깃발 `lamplighter_remembers` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → note {"en": "The Lamplighter lowers his lamp", "ko": "점등인이 등을 내려놓았습니다"} · 세력 진정 gate_lamp · 조건 `lamplighter_remembers`<br>작동 → 깃발 `gate_open` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → 깃발 `ca_lit_f` 켬<br>내구 20 · AC 19 | `4249` |
+| `gate_lamp_g` | 장치 | 해시계탑 정문 광장 | 148,66 | 판정 손재주 DC 12<br>작동 → 빛 gate_lamp_g<br>작동 → vanish long_shadow<br>작동 → 깃발 `lamplighter_remembers` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → note {"en": "The Lamplighter lowers his lamp", "ko": "점등인이 등을 내려놓았습니다"} · 세력 진정 gate_lamp · 조건 `lamplighter_remembers`<br>작동 → 깃발 `gate_open` 켬(gate_lamps 7.0개를 모두 하면)<br>작동 → 깃발 `ca_lit_g` 켬<br>내구 20 · AC 19 | `4274` |
+| `obs_board_a` | 장치 | 천문원 구역 | 106,29 | 쓸 수 있는 조건: [동행: isern] 그리고 `isern_memory_restored`<br>판정 비전학 DC 16<br>작동 → note {"en": "stops repeating the spell and turns away", "ko": "같은 주문을 멈추고 돌아섰습니다"} · vanish dusk_mage<br>내구 12 · AC 12 | `4299` |
+| `obs_board_b` | 장치 | 천문원 구역 | 119,29 | 쓸 수 있는 조건: [동행: isern] 그리고 `isern_memory_restored`<br>판정 비전학 DC 16<br>작동 → note {"en": "stops repeating the spell and turns away", "ko": "같은 주문을 멈추고 돌아섰습니다"} · vanish dusk_mage<br>내구 12 · AC 12 | `4318` |
+| `obs_board_c` | 장치 | 천문원 구역 | 112,36 | 쓸 수 있는 조건: [동행: isern] 그리고 `isern_memory_restored`<br>판정 비전학 DC 16<br>작동 → note {"en": "stops repeating the spell and turns away", "ko": "같은 주문을 멈추고 돌아섰습니다"} · vanish dusk_mage<br>내구 12 · AC 12 | `4337` |
+| `obs_board_d` | 장치 | 천문원 구역 | 107,39 | 쓸 수 있는 조건: [동행: isern] 그리고 `isern_memory_restored`<br>판정 비전학 DC 16<br>작동 → note {"en": "stops repeating the spell and turns away", "ko": "같은 주문을 멈추고 돌아섰습니다"} · vanish dusk_mage<br>내구 12 · AC 12 | `4356` |
+| `obs_board_e` | 장치 | 천문원 구역 | 118,39 | 쓸 수 있는 조건: [동행: isern] 그리고 `isern_memory_restored`<br>판정 비전학 DC 16<br>작동 → note {"en": "stops repeating the spell and turns away", "ko": "같은 주문을 멈추고 돌아섰습니다"} · vanish dusk_mage<br>내구 12 · AC 12 | `4375` |
+| `gate_crate` | 상자·담긴 물건 | 칼레단 성문 마당 | 21,122 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×14, [빨간 사과](../07_Item_and_Equipment_Database/item_food.md#red_apple) ×5, [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) ×4<br>내구 8 · AC 15 | `4393` |
+| `alley_crate` | 상자·담긴 물건 | 구역 밖 | 52,83 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×38, [기름병](../07_Item_and_Equipment_Database/item_gear.md#oil_flask) ×2, [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×1<br>내구 8 · AC 15 | `4394` |
+| `alley_chest` | 상자·담긴 물건(잠김) | 구역 밖 | 52,70 | 잠김 DC 15<br>안에 든 것: [여러 표적 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_many_targets) ×4, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×165, [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) ×1<br>정해진 전리품: [은빛 혀의 모자](../07_Item_and_Equipment_Database/magic_accessories.md#silver_tongue_hat)<br>내구 12 · AC 15 | `4397` |
+| `garden_chest` | 상자·담긴 물건(잠김) | 왕비의 뜰 | 104,125 | 잠김 DC 15<br>안에 든 것: [영웅의 영약](../07_Item_and_Equipment_Database/item_potion.md#elixir_of_heroism) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×150, [주문 두루마리: 소생](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_revivify) ×1<br>정해진 전리품: [엮인 비전의 로브](../07_Item_and_Equipment_Database/magic_armor.md#robe_of_woven_arcana)<br>내구 12 · AC 15 | `4409` |
+| `gate_plaza_crate` | 상자·담긴 물건 | 해시계탑 정문 광장 | 151,90 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×80, [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) ×2<br>내구 8 · AC 15 | `4419` |
 | `inn_stores` | 상자·담긴 물건 | 여관 '느린 해' | 22,108 | 안에 든 것: [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) ×3, [보급 꾸러미](../07_Item_and_Equipment_Database/item_food.md#supply_pack) ×1, [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) ×4<br>내구 8 · AC 15 | `733` |
 | `inn_guest_chest` | 상자·담긴 물건(잠김) | 여관 2층 | 217,10 | 잠김 DC 15<br>안에 든 것: [경계의 영약](../07_Item_and_Equipment_Database/item_potion.md#elixir_of_vigilance) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×120, [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) ×1<br>내구 12 · AC 15 | `867` |
 | `west_stores` | 상자·담긴 물건 | (이름 없는 구역 `tower_foot`) | 11,44 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×26, [기름병](../07_Item_and_Equipment_Database/item_gear.md#oil_flask) ×3, [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×1<br>내구 8 · AC 15 | `911` |
@@ -1100,14 +1119,14 @@
 
 | 언제 | 무엇 | 내용 | 원본 |
 |---|---|---|---|
-| 깃발이 켜지면 [`march_lamp_1`](../10_World_State_and_Flags/flags_klmn.md#march_lamp_1) | 장치 | {"link": {"do": "on", "light": "march_lamp_1"}} | `data/maps/calledan.json:4024` |
-| 깃발이 켜지면 [`march_lamp_2`](../10_World_State_and_Flags/flags_klmn.md#march_lamp_2) | 장치 | {"link": {"do": "on", "light": "march_lamp_2"}} | `data/maps/calledan.json:4025` |
-| 깃발이 켜지면 [`march_lamp_3`](../10_World_State_and_Flags/flags_klmn.md#march_lamp_3) | 장치 | {"link": {"do": "on", "light": "march_lamp_3"}} | `data/maps/calledan.json:4026` |
-| 깃발이 켜지면 [`march_lamp_4`](../10_World_State_and_Flags/flags_klmn.md#march_lamp_4) | 장치 | {"link": {"do": "on", "light": "march_lamp_4"}} | `data/maps/calledan.json:4027` |
-| 깃발이 켜지면 [`march_lamp_5`](../10_World_State_and_Flags/flags_klmn.md#march_lamp_5) | 장치 | {"link": {"do": "on", "light": "march_lamp_5"}} | `data/maps/calledan.json:4028` |
-| 깃발이 켜지면 [`march_lamp_6`](../10_World_State_and_Flags/flags_klmn.md#march_lamp_6) | 장치 | {"link": {"do": "on", "light": "march_lamp_6"}} | `data/maps/calledan.json:4029` |
-| 깃발이 켜지면 [`seventh_anchor_kept`](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_kept) | break | {"object": "tower_rubble"} | `data/maps/calledan.json:4030` |
-| 깃발이 켜지면 [`sewer_way_found`](../10_World_State_and_Flags/flags_stuv.md#sewer_way_found) | 지도 표시 | 해시계탑 지하 {"cell": [229.0, 134.0]} | `data/maps/calledan.json:4031` |
+| 깃발이 켜지면 [`march_lamp_1`](../10_World_State_and_Flags/flags_klmn.md#march_lamp_1) | 장치 | {"link": {"do": "on", "light": "march_lamp_1"}} | `data/maps/calledan.json:4026` |
+| 깃발이 켜지면 [`march_lamp_2`](../10_World_State_and_Flags/flags_klmn.md#march_lamp_2) | 장치 | {"link": {"do": "on", "light": "march_lamp_2"}} | `data/maps/calledan.json:4027` |
+| 깃발이 켜지면 [`march_lamp_3`](../10_World_State_and_Flags/flags_klmn.md#march_lamp_3) | 장치 | {"link": {"do": "on", "light": "march_lamp_3"}} | `data/maps/calledan.json:4028` |
+| 깃발이 켜지면 [`march_lamp_4`](../10_World_State_and_Flags/flags_klmn.md#march_lamp_4) | 장치 | {"link": {"do": "on", "light": "march_lamp_4"}} | `data/maps/calledan.json:4029` |
+| 깃발이 켜지면 [`march_lamp_5`](../10_World_State_and_Flags/flags_klmn.md#march_lamp_5) | 장치 | {"link": {"do": "on", "light": "march_lamp_5"}} | `data/maps/calledan.json:4030` |
+| 깃발이 켜지면 [`march_lamp_6`](../10_World_State_and_Flags/flags_klmn.md#march_lamp_6) | 장치 | {"link": {"do": "on", "light": "march_lamp_6"}} | `data/maps/calledan.json:4031` |
+| 깃발이 켜지면 [`seventh_anchor_kept`](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_kept) | break | {"object": "tower_rubble"} | `data/maps/calledan.json:4032` |
+| 깃발이 켜지면 [`sewer_way_found`](../10_World_State_and_Flags/flags_stuv.md#sewer_way_found) | 지도 표시 | 해시계탑 지하 {"cell": [229.0, 134.0]} | `data/maps/calledan.json:4033` |
 
 화면이 바뀌는 것(규칙에는 영향 없음):
 
@@ -1283,9 +1302,9 @@
 | [서쪽 망루의 닻](../05_Quest_Database/sq_first_anchor.md) | 퀘스트 단계 cut (완료), 퀘스트 단계 end_kept (완료), 퀘스트 단계 end_teven_dead (완료), 퀘스트 단계 why, 퀘스트 시작 |
 | [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) | 퀘스트 단계 home_none (완료), 퀘스트 단계 home_one (완료), 퀘스트 단계 home_six (완료), 퀘스트 단계 home_three (완료), 퀘스트 단계 home_vera (완료), 퀘스트 단계 listen, 퀘스트 시작 |
 | [왕을 재판한 사람](../05_Quest_Database/sq_judge.md) | 퀘스트 단계 end_walks (완료), 퀘스트 단계 end_written (완료) |
-| [마지막 손님](../05_Quest_Database/sq_last_cup.md) | 퀘스트 단계 a, 퀘스트 단계 b, 퀘스트 단계 c, 퀘스트 단계 d, 퀘스트 단계 done (완료), 퀘스트 단계 met, 퀘스트 단계 quest, 퀘스트 시작 |
+| [마지막 손님](../05_Quest_Database/sq_last_cup.md) | 퀘스트 단계 a, 퀘스트 단계 b, 퀘스트 단계 c, 퀘스트 단계 d, 퀘스트 단계 done (완료), 퀘스트 단계 lost (실패), 퀘스트 단계 met, 퀘스트 단계 quest, 퀘스트 시작 |
 | [마지막 형](../05_Quest_Database/sq_last_sentence.md) | 퀘스트 단계 end_left (완료), 퀘스트 단계 end_loose (완료), 퀘스트 단계 end_oath (완료) |
-| [등을 켜 둔 집](../05_Quest_Database/sq_swallowed_vartan.md) | 퀘스트 단계 returned (완료) |
+| [등을 켜 둔 집](../05_Quest_Database/sq_swallowed_vartan.md) | 퀘스트 단계 lost (실패), 퀘스트 단계 returned (완료) |
 
 ## 찾을 수 있는 아이템
 
@@ -1302,7 +1321,7 @@
 | [과즙 많은 배](../07_Item_and_Equipment_Database/item_food.md#succulent_pear) | 시체 — 등을 든 사람 `march_5` — 조건: 꺼짐(`fest_march_done`) |
 | [굳은 꽃잎](../07_Item_and_Equipment_Database/item_material.md#amber_petal) | 시체 — 늘어진 그림자 `gate_shade_2` — 조건: 꺼짐(`gate_open`)<br>시체 — 등을 든 사람 `march_3` — 조건: 꺼짐(`fest_march_done`)<br>시체 — 황혼 물든 마법사 `obs_mage_1` ×2 — 조건: 꺼짐(`observatory_calmed`) |
 | [귀 접힌 책](../07_Item_and_Equipment_Database/item_misc.md#dog_eared_book) | 시체 — 다리야 `dariya_square` — 조건: `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`)<br>품·시체 — 쉼터에서 깨어난 이 2명(총 ×2) |
-| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `gate_crate` ×14<br>물체·상자 `alley_crate` ×38<br>물체·상자 `alley_chest`(잠김 DC 15) ×165<br>물체·상자 `garden_chest`(잠김 DC 15) ×150<br>물체·상자 `gate_plaza_crate` ×80<br>물체·상자 `inn_guest_chest`(잠김 DC 15) ×120<br>물체·상자 `west_stores` ×26<br>물체·상자 `teven_chest`(잠김 DC 15) ×210<br>물체·상자 `archive_strongbox`(잠김 DC 20) ×240<br>물체·상자 `librarian_chest`(잠김 DC 15) ×130<br>물체·상자 `water_stores` ×31<br>물체·상자 `sewer_pack` ×64<br>물체·상자 `float_chest`(잠김 DC 15) ×130<br>물체·상자 `roof_chest`(잠김 DC 20) ×220<br>물체·상자 `ch_weaver_chest`(잠김 DC 10) ×22<br>물체·상자 `ch_manor_box`(잠김 DC 15) ×64<br>물체·상자 `ch_carpenter_box` ×12<br>물체·상자 `ch_barber_till` ×31<br>물체·상자 `ch_singer_case`(잠김 DC 10) ×45<br>물체·상자 `ch_gran_jar` ×9<br>물체·상자 `ch_clerk_box`(잠김 DC 15) ×58<br>물체·상자 `ch_dowry`(잠김 DC 15) ×90<br>물체·상자 `ch_palace_coffer`(잠김 DC 20) ×160<br>물체·상자 `ch_tax_box`(잠김 DC 20) ×120<br>물체·상자 `ch_court_shelf`(잠김 DC 15) ×70<br>물체·상자 `ch_star_box`(잠김 DC 15) ×55<br>물체·상자 `ch_vestry`(잠김 DC 10) ×24<br>물체·상자 `ch_printer_till`(잠김 DC 10) ×38<br>물체·상자 `ch_tavern_till`(잠김 DC 10) ×52<br>물체·상자 `ch_washer_box` ×14<br>물체·상자 `ch_armorer_chest`(잠김 DC 20) ×30<br>시체 — 재망토 기사 4명(총 ×68)<br>시체 — 황혼 물든 마법사 10명(총 ×164)<br>시체 — 저녁의 집 수사 2명(총 ×13)<br>시체 — 원장 세레이 담 2명(총 ×18)<br>시체 — 빈집 도는 셉 `ch_looter` ×16 — 조건: 꺼짐(`square_blocked`)<br>품·시체 — 이름을 적는 도렌 `ch_namer` ×7<br>품·시체 — 문 닫아 주는 앤 `ch_porter` ×14<br>품·시체 — 돌아온 아들 하인 `ch_returned_son` ×8<br>품·시체 — 루카 `fence_ruka` ×4<br>품·시체 — 수금 수사 페넬 `fenel_last` ×10 — 조건: (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`))<br>품·시체 — 저녁의 집 수사 4명(총 ×43)<br>품·시체 — 재망토 기사 7명(총 ×136)<br>품·시체 — 미라 `gd_mira` ×10 — 조건: `gd_out_mira`<br>품·시체 — 오스크의 손녀 `gd_osk` ×12 — 조건: `gd_out_osk`<br>품·시체 — 테오 `gd_teo` ×7 — 조건: `gd_out_teo`<br>품·시체 — 할다 2명(총 ×19)<br>품·시체 — 젊은 수사 `house_asks` ×13 — 조건: `house_seized` 그리고 꺼짐(`house_orders_given`) 그리고 꺼짐(`square_blocked`)<br>품·시체 — 쉼터에서 깨어난 노인 `inn_elder` ×5 — 조건: `house_kept_freed`<br>품·시체 — 늦게 온 상인 `inn_keeper_other` ×9 — 조건: 꺼짐(`act1_refugees_saved`) 그리고 `dead_orel`<br>품·시체 — 오렐 수사 `inn_orel` ×9 — 조건: 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`dead_orel`)<br>품·시체 — 코빈 `lc_corbin` ×7<br>품·시체 — 페렌 `lc_feren` ×4<br>품·시체 — 이름 없는 문지기 `lc_gatekeeper` ×18<br>품·시체 — 하슬로 `lc_haslow` ×8<br>품·시체 — 눈먼 셀마 `lc_selma` ×10<br>품·시체 — 서기 도르나 `lg_face_dorna` ×9 — 조건: `lg_home` 그리고 `lg_free_dorna`<br>품·시체 — 재망토 하벨 `lg_face_havel` ×11 — 조건: `lg_home` 그리고 `lg_free_havel` 그리고 꺼짐(`dead_lg_havel`)<br>품·시체 — 심부름꾼 미로 `lg_face_miro` ×7 — 조건: `lg_home` 그리고 `lg_free_miro`<br>품·시체 — 빵장수 파벨 `lg_face_pavel` ×5 — 조건: `lg_home` 그리고 `lg_free_pavel` 그리고 `lg_pavel_turned`<br>품·시체 — 판사 로엔 하스트 `lg_face_roen` ×13 — 조건: `lg_home` 그리고 `lg_judge_free`<br>품·시체 — 노래꾼 시에나 `lg_face_siena` ×13 — 조건: `lg_home` 그리고 `lg_free_siena`<br>품·시체 — 등지기 베라 `lg_face_vera` ×10 — 조건: `lg_home` 그리고 `lg_free_vera` 그리고 꺼짐(`lg_fled`)<br>시체 — 장터에서 온 빚꾼 2명(총 ×52)<br>시체 — 마로크 엘스 `marok_square` ×13 — 조건: `ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`)<br>시체 — 부원장 오스렐 `osrel_square` ×14 — 조건: 꺼짐(`dead_osrel`) 그리고 꺼짐(`square_blocked`)<br>품·시체 — 쉼터에서 깨어난 이 3명(총 ×39)<br>품·시체 — 베 짜는 레나 `renna_asks` ×6 — 조건: `db_oda_covered` 그리고 꺼짐(`renna_answered`) 그리고 꺼짐(`dead_renna`)<br>품·시체 — 테반 루크 `teven` ×14 — 조건: 꺼짐(`first_anchor_cut`) 그리고 꺼짐(`seventh_anchor_cut`)<br>증원 시체 — 황혼 물든 마법사(조우 `ca_observatory`) 3명(총 ×40)<br>증원 시체 — 재망토 고참 기사(조우 `ca_square`) 3명(총 ×36)<br>증원 시체 — 사제(조우 `ca_square`) ×4<br>증원 시체 — 사제 시종(조우 `ca_square`) 2명(총 ×16) |
+| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `ca_devil_chest`(잠김 DC 20) ×380<br>물체·상자 `gate_crate` ×14<br>물체·상자 `alley_crate` ×38<br>물체·상자 `alley_chest`(잠김 DC 15) ×165<br>물체·상자 `garden_chest`(잠김 DC 15) ×150<br>물체·상자 `gate_plaza_crate` ×80<br>물체·상자 `inn_guest_chest`(잠김 DC 15) ×120<br>물체·상자 `west_stores` ×26<br>물체·상자 `teven_chest`(잠김 DC 15) ×210<br>물체·상자 `archive_strongbox`(잠김 DC 20) ×240<br>물체·상자 `librarian_chest`(잠김 DC 15) ×130<br>물체·상자 `water_stores` ×31<br>물체·상자 `sewer_pack` ×64<br>물체·상자 `float_chest`(잠김 DC 15) ×130<br>물체·상자 `roof_chest`(잠김 DC 20) ×220<br>물체·상자 `ch_weaver_chest`(잠김 DC 10) ×22<br>물체·상자 `ch_manor_box`(잠김 DC 15) ×64<br>물체·상자 `ch_carpenter_box` ×12<br>물체·상자 `ch_barber_till` ×31<br>물체·상자 `ch_singer_case`(잠김 DC 10) ×45<br>물체·상자 `ch_gran_jar` ×9<br>물체·상자 `ch_clerk_box`(잠김 DC 15) ×58<br>물체·상자 `ch_dowry`(잠김 DC 15) ×90<br>물체·상자 `ch_palace_coffer`(잠김 DC 20) ×160<br>물체·상자 `ch_tax_box`(잠김 DC 20) ×120<br>물체·상자 `ch_court_shelf`(잠김 DC 15) ×70<br>물체·상자 `ch_star_box`(잠김 DC 15) ×55<br>물체·상자 `ch_vestry`(잠김 DC 10) ×24<br>물체·상자 `ch_printer_till`(잠김 DC 10) ×38<br>물체·상자 `ch_tavern_till`(잠김 DC 10) ×52<br>물체·상자 `ch_washer_box` ×14<br>물체·상자 `ch_armorer_chest`(잠김 DC 20) ×30<br>시체 — 재망토 기사 4명(총 ×68)<br>시체 — 황혼 물든 마법사 10명(총 ×164)<br>시체 — 저녁의 집 수사 2명(총 ×13)<br>시체 — 원장 세레이 담 2명(총 ×18)<br>시체 — 빈집 도는 셉 `ch_looter` ×16 — 조건: 꺼짐(`square_blocked`)<br>품·시체 — 이름을 적는 도렌 `ch_namer` ×7<br>품·시체 — 문 닫아 주는 앤 `ch_porter` ×14<br>품·시체 — 돌아온 아들 하인 `ch_returned_son` ×8<br>품·시체 — 루카 `fence_ruka` ×4<br>품·시체 — 수금 수사 페넬 `fenel_last` ×10 — 조건: (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`))<br>품·시체 — 저녁의 집 수사 4명(총 ×43)<br>품·시체 — 재망토 기사 7명(총 ×136)<br>품·시체 — 미라 `gd_mira` ×10 — 조건: `gd_out_mira`<br>품·시체 — 오스크의 손녀 `gd_osk` ×12 — 조건: `gd_out_osk`<br>품·시체 — 테오 `gd_teo` ×7 — 조건: `gd_out_teo`<br>품·시체 — 할다 2명(총 ×19)<br>품·시체 — 젊은 수사 `house_asks` ×13 — 조건: `house_seized` 그리고 꺼짐(`house_orders_given`) 그리고 꺼짐(`square_blocked`)<br>품·시체 — 쉼터에서 깨어난 노인 `inn_elder` ×5 — 조건: `house_kept_freed`<br>품·시체 — 늦게 온 상인 `inn_keeper_other` ×9 — 조건: 꺼짐(`act1_refugees_saved`) 그리고 `dead_orel`<br>품·시체 — 오렐 수사 `inn_orel` ×9 — 조건: 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`dead_orel`)<br>품·시체 — 코빈 `lc_corbin` ×7<br>품·시체 — 페렌 `lc_feren` ×4<br>품·시체 — 이름 없는 문지기 `lc_gatekeeper` ×18<br>품·시체 — 하슬로 `lc_haslow` ×8<br>품·시체 — 눈먼 셀마 `lc_selma` ×10<br>품·시체 — 서기 도르나 `lg_face_dorna` ×9 — 조건: `lg_home` 그리고 `lg_free_dorna`<br>품·시체 — 재망토 하벨 `lg_face_havel` ×11 — 조건: `lg_home` 그리고 `lg_free_havel` 그리고 꺼짐(`dead_lg_havel`)<br>품·시체 — 심부름꾼 미로 `lg_face_miro` ×7 — 조건: `lg_home` 그리고 `lg_free_miro`<br>품·시체 — 빵장수 파벨 `lg_face_pavel` ×5 — 조건: `lg_home` 그리고 `lg_free_pavel` 그리고 `lg_pavel_turned`<br>품·시체 — 판사 로엔 하스트 `lg_face_roen` ×13 — 조건: `lg_home` 그리고 `lg_judge_free`<br>품·시체 — 노래꾼 시에나 `lg_face_siena` ×13 — 조건: `lg_home` 그리고 `lg_free_siena`<br>품·시체 — 등지기 베라 `lg_face_vera` ×10 — 조건: `lg_home` 그리고 `lg_free_vera` 그리고 꺼짐(`lg_fled`)<br>시체 — 장터에서 온 빚꾼 2명(총 ×52)<br>시체 — 마로크 엘스 `marok_square` ×13 — 조건: `ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`)<br>시체 — 부원장 오스렐 `osrel_square` ×14 — 조건: 꺼짐(`dead_osrel`) 그리고 꺼짐(`square_blocked`)<br>품·시체 — 쉼터에서 깨어난 이 3명(총 ×39)<br>품·시체 — 베 짜는 레나 `renna_asks` ×6 — 조건: `db_oda_covered` 그리고 꺼짐(`renna_answered`) 그리고 꺼짐(`dead_renna`)<br>품·시체 — 테반 루크 `teven` ×14 — 조건: 꺼짐(`first_anchor_cut`) 그리고 꺼짐(`seventh_anchor_cut`)<br>증원 시체 — 황혼 물든 마법사(조우 `ca_observatory`) 3명(총 ×40)<br>증원 시체 — 재망토 고참 기사(조우 `ca_square`) 3명(총 ×36)<br>증원 시체 — 사제(조우 `ca_square`) ×4<br>증원 시체 — 사제 시종(조우 `ca_square`) 2명(총 ×16) |
 | [기도 패](../07_Item_and_Equipment_Database/item_material.md#prayer_tag) | 시체 — 원장 세레이 담 `block_serei` — 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` 그리고 꺼짐(`dead_serei`)<br>증원 시체 — 사제(조우 `ca_square`) |
 | [기름병](../07_Item_and_Equipment_Database/item_gear.md#oil_flask) | 물체·상자 `alley_crate` ×2<br>물체·상자 `west_stores` ×3<br>물체·상자 `water_stores` ×4 |
 | [기사의 인장 반지](../07_Item_and_Equipment_Database/item_material.md#knight_signet) | 시체 — 재망토 기사 `block_knight_2` — 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain` |
@@ -1340,6 +1359,7 @@
 | [부장 은화](../07_Item_and_Equipment_Database/item_material.md#grave_silver) | 시체 — 호박 망령 `fest_wraith_0`<br>시체 — 축제 종지기 `fest_wraith_2`<br>시체 — 늘어진 그림자 2명(총 ×3)<br>시체 — 깊은 그림자 3명(총 ×4)<br>증원 시체 — 깊은 그림자(조우 `ca_west_tower`) 2명(총 ×2)<br>증원 시체 — 깊은 그림자(조우 `gt_lamplighter`) ×2 |
 | [빨간 사과](../07_Item_and_Equipment_Database/item_food.md#red_apple) | 물체·상자 `gate_crate` ×5<br>품·시체 — 문 닫아 주는 앤 `ch_porter`<br>품·시체 — 미라 `gd_mira` — 조건: `gd_out_mira`<br>품·시체 — 할다 `halda` ×2 — 조건: `bell_5` 그리고 `act1_refugees_saved` 그리고 꺼짐(`dead_halda`)<br>품·시체 — 늦게 온 상인 `inn_keeper_other` — 조건: 꺼짐(`act1_refugees_saved`) 그리고 `dead_orel`<br>품·시체 — 페렌 `lc_feren`<br>품·시체 — 눈먼 셀마 `lc_selma`<br>품·시체 — 판사 로엔 하스트 `lg_face_roen` — 조건: `lg_home` 그리고 `lg_judge_free`<br>품·시체 — 노래꾼 시에나 `lg_face_siena` — 조건: `lg_home` 그리고 `lg_free_siena`<br>품·시체 — 등지기 베라 `lg_face_vera` — 조건: `lg_home` 그리고 `lg_free_vera` 그리고 꺼짐(`lg_fled`)<br>품·시체 — 쉼터에서 깨어난 이 2명(총 ×2) |
 | [사막 술](../07_Item_and_Equipment_Database/item_food.md#desert_sup) | 품·시체 — 쉼터에서 깨어난 이 `procession_0` — 조건: `house_kept_freed` |
+| [사슬 갑옷](../07_Item_and_Equipment_Database/basic_weapons_armor.md#chain_mail) | 물체·상자 `ca_devil_chest`(잠김 DC 20) |
 | [산딸기 타르트](../07_Item_and_Equipment_Database/item_food.md#berry_tart) | 물체·상자 `ch_bakery_shelf` |
 | [삶은 감자](../07_Item_and_Equipment_Database/item_food.md#boiled_potato) | 품·시체 — 재망토 기사 `square_knight_0` — 조건: 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`) |
 | [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) | 물체·상자 `alley_crate`<br>물체·상자 `west_stores`<br>물체·상자 `float_chest`(잠김 DC 15) ×2<br>물체·상자 `ch_palace_coffer`(잠김 DC 20)<br>물체·상자 `ch_apoth_drawer`(잠김 DC 15)<br>대화 [gd_teo/torvan2](../04_Dialogue_Database/gd_teo.md#node-torvan2) |
@@ -1354,7 +1374,7 @@
 | [숫돌](../07_Item_and_Equipment_Database/item_misc.md#whetstone) | 시체 — 황혼 물든 마법사 2명(총 ×2)<br>품·시체 — 재망토 기사 `gate_knight_2` — 조건: `act3_with_ashcloak`<br>시체 — 등을 든 사람 `march_5` — 조건: 꺼짐(`fest_march_done`)<br>증원 시체 — 사제(조우 `ca_square`) |
 | [시미터](../07_Item_and_Equipment_Database/basic_weapons_armor.md#scimitar) | 시체 — 빈집 도는 셉 `ch_looter` — 조건: 꺼짐(`square_blocked`) |
 | [시큼한 빵](../07_Item_and_Equipment_Database/item_food.md#sourdough_bread) | 물체·상자 `ch_supper_shelf` ×2 |
-| [악마 처치 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_fiend_slaying) | 시체 — 재망토 기사 `block_knight_3` — 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain` |
+| [악마 처치 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_fiend_slaying) | 물체·상자 `ca_devil_chest`(잠김 DC 20) ×3<br>시체 — 재망토 기사 `block_knight_3` — 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain` |
 | [양 다리](../07_Item_and_Equipment_Database/item_food.md#leg_of_mutton) | 품·시체 — 돌아온 아들 하인 `ch_returned_son` |
 | [양파](../07_Item_and_Equipment_Database/item_food.md#onion) | 증원 시체 — 재망토 고참 기사(조우 `ca_square`) |
 | [어둠 조각](../07_Item_and_Equipment_Database/item_material.md#dusk_shard) | 시체 — 호박 망령 `fest_wraith_0`<br>시체 — 늘어진 그림자 `gate_shade_3` — 조건: 꺼짐(`gate_open`)<br>시체 — 깊은 그림자 3명(총 ×3)<br>증원 시체 — 깊은 그림자(조우 `ca_sewer`)<br>증원 시체 — 깊은 그림자(조우 `ca_west_tower`) |
@@ -1394,6 +1414,7 @@
 | [주문 두루마리: 추방](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_banishment) | 물체·상자 `archive_strongbox`(잠김 DC 20) |
 | [주문 두루마리: 축복](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_bless) | 시체 — 황혼 물든 마법사 `calm_mage_0` — 조건: `observatory_calmed` |
 | [주문 두루마리: 햇빛](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_daylight) | 물체·상자 `sewer_pack` |
+| [주문 두루마리: 화염 일격](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_flame_strike) | 물체·상자 `ca_devil_chest`(잠김 DC 20) |
 | [주문 두루마리: 화염구](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_fireball) | 물체·상자 `archive_strongbox`(잠김 DC 20) ×2 |
 | [주문 엮기 두건](../07_Item_and_Equipment_Database/magic_accessories.md#hood_of_spellweaving) | 이름 있는 전리품 — 황혼 물든 마법사 `obs_mage_0` — 조건: 꺼짐(`observatory_calmed`) |
 | [주문서 낱장](../07_Item_and_Equipment_Database/item_material.md#loose_pages) | 시체 — 황혼 물든 마법사 8명(총 ×8)<br>증원 시체 — 황혼 물든 마법사(조우 `ca_observatory`) 2명(총 ×2) |
@@ -1416,7 +1437,7 @@
 | [해독제](../07_Item_and_Equipment_Database/item_potion.md#antidote) | 물체·상자 `water_stores` ×2<br>증원 시체 — 재망토 고참 기사(조우 `ca_square`) |
 | [해물 부야베스](../07_Item_and_Equipment_Database/item_food.md#seafood_bouillabaisse) | 시체 — 재망토 기사 `block_knight_0` — 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain` |
 | [해바라기씨 빵](../07_Item_and_Equipment_Database/item_food.md#sunflower_seed_bun) | 시체 — 재망토 기사 `block_knight_2` — 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain` |
-| [해시계 조각](../07_Item_and_Equipment_Database/item_material.md#sundial_splinter) | 시체 — 호박 망령 2명(총 ×2)<br>시체 — 축제 종지기 `fest_wraith_2`<br>시체 — 황혼 물든 마법사 2명(총 ×2)<br>시체 — 오드릭 바르탄 `odric` — 조건: 꺼짐(`dead_odric`)<br>시체 — 깊은 그림자 `sewer_shade_1`<br>증원 시체 — 황혼 물든 마법사(조우 `ca_observatory`)<br>증원 시체 — 깊은 그림자(조우 `ca_west_tower`) 2명(총 ×2)<br>증원 시체 — 깊은 그림자(조우 `gt_lamplighter`) 2명(총 ×2) |
+| [해시계 조각](../07_Item_and_Equipment_Database/item_material.md#sundial_splinter) | 시체 — 뿔 악마 `ca_devil_0`<br>시체 — 호박 망령 2명(총 ×2)<br>시체 — 축제 종지기 `fest_wraith_2`<br>시체 — 황혼 물든 마법사 2명(총 ×2)<br>시체 — 오드릭 바르탄 `odric` — 조건: 꺼짐(`dead_odric`)<br>시체 — 깊은 그림자 `sewer_shade_1`<br>증원 시체 — 황혼 물든 마법사(조우 `ca_observatory`)<br>증원 시체 — 깊은 그림자(조우 `ca_west_tower`) 2명(총 ×2)<br>증원 시체 — 깊은 그림자(조우 `gt_lamplighter`) 2명(총 ×2) |
 | [햇살 멜론 조각](../07_Item_and_Equipment_Database/item_food.md#sunmelon_piece) | 품·시체 — 미라 `gd_mira` — 조건: `gd_out_mira` |
 | [햇살 빠에야](../07_Item_and_Equipment_Database/item_food.md#sunlit_paella) | 시체 — 재망토 기사 `block_knight_2` — 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain` |
 | [향 몇 자루](../07_Item_and_Equipment_Database/item_misc.md#incense_stick) | 시체 — 저녁의 집 수사 `block_priest_1` — 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed`<br>시체 — 황혼 물든 마법사 `square_mage_1` — 조건: 꺼짐(`square_blocked`) |

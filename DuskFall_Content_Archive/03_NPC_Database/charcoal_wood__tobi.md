@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 숯마당 | 39,31 | `tobi` | 중립 | `cw_kiln_cold` 그리고 꺼짐(`cw_tobi_home`) | [cw_tobi](../04_Dialogue_Database/cw_tobi.md) | `data/maps/charcoal_wood.json:94` |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 숯마당 | 39,31 | `tobi` | 중립 | `cw_kiln_cold` 그리고 꺼짐(`cw_tobi_home`) | [cw_tobi](../04_Dialogue_Database/cw_tobi.md) | `data/maps/charcoal_wood.json:99` |
 
 겉모습: 인형 설정 `{"body_mul": {"head_r": 1.1}, "hair": "#3a2a1e", "hair_style": "hair_bob", "skin": "#c09070", "tunic": "#3e5a7a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

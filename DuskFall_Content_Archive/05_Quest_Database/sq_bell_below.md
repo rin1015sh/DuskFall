@@ -10,9 +10,9 @@
 | 상태 | **구현 완료** |
 | 시작하게 하는 인물 | [그물 깁는 사람](../03_NPC_Database/drowned_bells__folk_0.md), [늙은 어부](../03_NPC_Database/drowned_bells__folk_1.md), [촌장 오다 벨름](../03_NPC_Database/oda_belm.md), [뱃사공 핌](../03_NPC_Database/pim.md), [젖은 종지기](../03_NPC_Database/_voices.md#voicedead_wet_walker) |
 | 관련 인물 | [그물 깁는 사람](../03_NPC_Database/drowned_bells__folk_0.md), [늙은 어부](../03_NPC_Database/drowned_bells__folk_1.md), [촌장 오다 벨름](../03_NPC_Database/oda_belm.md), [뱃사공 핌](../03_NPC_Database/pim.md), [물에 묻힌 종장이 하겐](../03_NPC_Database/hagen_rote.md) |
-| 맵 | [종골](../02_World_and_Maps/drowned_bells.md) |
+| 맵 | [종골](../02_World_and_Maps/drowned_bells.md), [하루장터](../02_World_and_Maps/lent_market.md) |
 | 끝나는 단계 | `right`, `broken`, `sold` |
-| 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
+| 실패 단계 | `lost` |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
 | 완료 확인 | 줄거리 시뮬레이션 side, side_fight에서 완료 깃발이 켜짐 |
@@ -68,6 +68,11 @@ flowchart TD
   p21["뱃사공 핌<br/>대화 db_pim_bell/broken 1번<br/>(종추를 집어 든다)"]:::src
   s_sold(["완료<br/>종을 인양꾼에게 넘겼다. 말뚝마을은 비었다."]):::done
   p22["뱃사공 핌<br/>대화 db_pim_bell/sell 1번<br/>(돈을 받는다)"]:::src
+  s_lost(["실패<br/>핌이 죽었다. 물 밑의 종을 어떻게 할지 정할 사람이 없다."]):::fail
+  p23["종골의 뱃사공 핌( pim )<br/> pim  죽음"]:::src
+  p24["종골의 뱃사공 핌( pim_pit )<br/> pim_pit  죽음"]:::src
+  p25["종골의 뱃사공 핌( pim_after )<br/> pim_after  죽음"]:::src
+  p26["하루장터의 뱃사공 핌( pim_runner )<br/> pim_runner  죽음"]:::src
   z1["이어지는 퀘스트<br/>건져 올린 몫"]:::next
   Q -.-> p10
   Q -.-> p11
@@ -79,6 +84,8 @@ flowchart TD
   Q -.-> p17
   Q -.-> p18
   Q -.-> p19
+  Q -.-> p23
+  Q -.-> p26
   Q -.-> p7
   Q -.-> p8
   Q -.-> p9
@@ -103,6 +110,10 @@ flowchart TD
   p20 --> s_right
   p21 --> s_broken
   p22 --> s_sold
+  p23 --> s_lost
+  p24 --> s_lost
+  p25 --> s_lost
+  p26 --> s_lost
   p3 --> Q
   p3 --> s_heard
   p4 --> Q
@@ -112,10 +123,13 @@ flowchart TD
   p7 --> s_rope
   p8 --> s_rope
   p9 --> s_rope
+  s_broken -. "db_bell_broken" .-> p25
   s_dry ==> z1
   s_fought -. "db_hagen_done" .-> p20
   s_fought -. "db_hagen_done" .-> p21
   s_fought -. "db_hagen_done" .-> p22
+  s_fought -. "db_hagen_done" .-> p24
+  s_right -. "db_bell_right" .-> p25
 ```
 
 ## 시작 조건
@@ -134,7 +148,7 @@ flowchart TD
 
 **(맵 방문 `drowned_bells` 그리고 `db_met_oda`)**
 
-- 대화 [db_oda/bye](../04_Dialogue_Database/db_oda.md#node-bye) 「다녀올게요.」 · `data/dialogues/db_oda.json:55`
+- 대화 [db_oda/bye](../04_Dialogue_Database/db_oda.md#node-bye) 「다녀올게요.」 · `data/dialogues/db_oda.json:56`
 
 ## 단계와 풀이 길
 
@@ -277,6 +291,19 @@ flowchart TD
 - 대화 [db_pim_bell/sell](../04_Dialogue_Database/db_pim_bell.md#node-sell) 선택지 1 「(돈을 받는다)」 (조건 (`db_salvage_deal` 또는 `db_salvage_bought` 또는 `db_salvage_cowed`)) → [`db_bell_sold`](../10_World_State_and_Flags/flags_def.md#db_bell_sold) · `data/dialogues/db_pim_bell.json:13`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +75(맵별 배율 적용); 금화 +260; 아이템 얻음: 종 가루 ×3
 
+### lost — 실패
+
+일지 글: 핌이 죽었다. 물 밑의 종을 어떻게 할지 정할 사람이 없다.
+
+영어: Pim is dead. No one is left to settle what becomes of the bell.
+
+조건: 깃발 `dead_pim`
+
+- [종골](../02_World_and_Maps/drowned_bells.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim`) (조건 꺼짐(`db_hagen_done`) 그리고 꺼짐(`dead_pim`); `pim` 죽음) → [`dead_pim`](../10_World_State_and_Flags/flags_def.md#dead_pim) · `data/maps/drowned_bells.json:67`
+- [종골](../02_World_and_Maps/drowned_bells.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim_pit`) (조건 `db_hagen_done` 그리고 꺼짐(`db_bell_right`) 그리고 꺼짐(`db_bell_broken`) 그리고 꺼짐(`db_bell_sold`) 그리고 꺼짐(`dead_pim`); `pim_pit` 죽음) → [`dead_pim`](../10_World_State_and_Flags/flags_def.md#dead_pim) · `data/maps/drowned_bells.json:80`
+- [종골](../02_World_and_Maps/drowned_bells.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim_after`) (조건 (`db_bell_right` 또는 `db_bell_broken`) 그리고 꺼짐(`dead_pim`); `pim_after` 죽음) → [`dead_pim`](../10_World_State_and_Flags/flags_def.md#dead_pim) · `data/maps/drowned_bells.json:93`
+- [하루장터](../02_World_and_Maps/lent_market.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim_runner`) (조건 `db_pim_leaves` 그리고 꺼짐(`dead_pim`); `pim_runner` 죽음) → [`dead_pim`](../10_World_State_and_Flags/flags_def.md#dead_pim) · `data/maps/lent_market.json:341`
+
 ## 닫히는 조건
 
 아래 깃발이 먼저 켜지면 이 길을 켜는 모든 곳이 닫힌다.
@@ -383,6 +410,14 @@ flowchart TD
 - [종골](../02_World_and_Maps/drowned_bells.md)의 [그물 깁는 사람](../03_NPC_Database/drowned_bells__folk_0.md)(`folk_0`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [종골](../02_World_and_Maps/drowned_bells.md)의 [늙은 어부](../03_NPC_Database/drowned_bells__folk_1.md)(`folk_1`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 사건 장부 `d_db_bell_sold` — 사건 장부
+
+**`dead_pim`** (단계 lost)
+
+- [종골](../02_World_and_Maps/drowned_bells.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [종골](../02_World_and_Maps/drowned_bells.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim_pit`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [종골](../02_World_and_Maps/drowned_bells.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim_after`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [하루장터](../02_World_and_Maps/lent_market.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim_runner`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 이름의 책 `pim` — 이름의 책에 적힘
 
 ## 다른 퀘스트와의 관계
 

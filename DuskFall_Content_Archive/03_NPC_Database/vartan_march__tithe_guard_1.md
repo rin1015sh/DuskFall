@@ -20,8 +20,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | (이름 없는 구역 `tithe_gate`) | 105,98 | `tithe_guard_1` | 중립 | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | [st_tithe_guard_b](../04_Dialogue_Database/st_tithe_guard_b.md) | `data/maps/vartan_march.json:781` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | (이름 없는 구역 `tithe_gate`) | 111,100 | `tithe_guard_3` | 중립 | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | [st_tithe_guard_b](../04_Dialogue_Database/st_tithe_guard_b.md) | `data/maps/vartan_march.json:801` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | (이름 없는 구역 `tithe_gate`) | 105,98 | `tithe_guard_1` | 중립 | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | [st_tithe_guard_b](../04_Dialogue_Database/st_tithe_guard_b.md) | `data/maps/vartan_march.json:786` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | (이름 없는 구역 `tithe_gate`) | 111,100 | `tithe_guard_3` | 중립 | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | [st_tithe_guard_b](../04_Dialogue_Database/st_tithe_guard_b.md) | `data/maps/vartan_march.json:806` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/steel_hill_guard.webp`
 

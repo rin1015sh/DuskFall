@@ -7,8 +7,8 @@
 | 상태 | **구현 완료** |
 | 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [시험 동굴](../02_World_and_Maps/test_arena.md) |
 | 태도 | hostile |
-| 규모 | 노드 17 · 선택지 21(조건 6, 판정 4) · 끝 9 |
-| 실행 확인 | 엔진에서 선택지 21/21 실행, 줄거리 시뮬레이션이 노드 6/17 방문 |
+| 규모 | 노드 17 · 선택지 22(조건 7, 판정 4) · 끝 9 |
+| 실행 확인 | 엔진에서 선택지 22/22 실행, 줄거리 시뮬레이션이 노드 6/17 방문 |
 | 원본 | `data/dialogues/goblin_toll.json` |
 | 기획 메모(원본 note_ko) | [1-02] 남쪽 길을 막은 회색귀 고블린 선발대 두목 그루샥. 통행세 → 굶주림 → 식량 약속 평화 해결. 마차 궤짝의 식량은 잠겨 있고 토르방이 막고 섰다(2026-12-26 무너진 초소에서 옮김). |
 
@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)에게 말 걸기(칸 78,120) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:705` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)에게 말 걸기(칸 78,120) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:709` |
 | [시험 동굴](../02_World_and_Maps/test_arena.md)의 [goblin_a](../03_NPC_Database/test_arena__goblin_a.md)에게 말 걸기(칸 12,3) | 조건 없음(항상) | `data/maps/test_arena.json:204` |
 | [시험 동굴](../02_World_and_Maps/test_arena.md) 주인 있는 상자 `chest`를 건드림 | 조건 없음(항상) | `data/maps/test_arena.json:154` |
 
@@ -72,6 +72,7 @@ flowchart TD
   n0 -.->|"🔒8. 실패: (통행세 상자를 한 팔로 들어 올…"| n10
   n0 -->|"🔒9. 저 돌무더기, 새로 쌓은 거네. …"| n14
   n0 -->|"🔒10. 나도 키 큰 것들 사이에서 살아.…"| n15
+  n0 -->|"🔒11. 신발은 봐주라. 친구잖아."| n6
   n1 -->|"1. 저녁이 먹었다니?"| n2
   n1 -->|"2. (다른 걸 묻는다)"| n0
   n2 -->|"1. (다른 걸 묻는다)"| n0
@@ -117,31 +118,32 @@ flowchart TD
 | 8 | (통행세 상자를 한 팔로 들어 올린다) 이거 몇이서 날랐어? | ([직업: barbarian] 또는 [종족: half_orc] 또는 [종족: dragonborn]) 그리고 꺼짐(`tl_lift_said`)<br>🎲 운동(근력) DC 12 | 성공 → [tl_lift](#node-tl_lift)<br>실패 → [angry](#node-angry)<br>실패 대답: 상자가 무릎까지 올라왔다가 손에서 미끄러져 쿵 떨어집니다. 고블린 하나가 킥킥 웃고, 그루샥의 귀가 쫑긋 섭니다. 「못 든다! 우리는 셋이서 들었다. 우리가 세다! [shout]쳐라![/shout]」 | 구현 완료 — 엔진 실행 | `137` |
 | 9 | 저 돌무더기, 새로 쌓은 거네. 이름을 알려 주면 내가 불러 줄게. | ([직업: cleric] 또는 [직업: paladin] 또는 [배경: acolyte]) 그리고 꺼짐(`tl_grave_said`) | → [tl_grave](#node-tl_grave) | 구현 완료 — 엔진 실행 | `158` |
 | 10 | 나도 키 큰 것들 사이에서 살아. 하루 종일 무릎만 보면서. | ([종족: gnome] 또는 [종족: halfling] 또는 [종족: dwarf]) 그리고 꺼짐(`tl_short_said`) | → [tl_short](#node-tl_short) | 구현 완료 — 엔진 실행 | `170` |
+| 11 | 신발은 봐주라. 친구잖아. | `charmed` | → [let_pass](#node-let_pass) | 구현 완료 — 엔진 실행 | `182` |
 
 ### node origin
 
-`data/dialogues/goblin_toll.json:184` · 화자 고블린 두목 그루샥
+`data/dialogues/goblin_toll.json:185` · 화자 고블린 두목 그루샥
 
 > 「[sad]해 지는 쪽. 거기 우리 굴이 있었다. 회색귀 굴. 저녁이 와서 먹었다. 굴도, 버섯밭도, 할매 동생도. 그래서 걸었다. 여기까지.[/sad]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 저녁이 먹었다니? | — | → [origin2](#node-origin2) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, x_erase) · 엔진 실행 | `191` |
-| 2 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `198` |
+| 1 | 저녁이 먹었다니? | — | → [origin2](#node-origin2) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, x_erase) · 엔진 실행 | `192` |
+| 2 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `199` |
 
 ### node origin2
 
-`data/dialogues/goblin_toll.json:207` · 화자 고블린 두목 그루샥
+`data/dialogues/goblin_toll.json:208` · 화자 고블린 두목 그루샥
 
 > 「해 안 지는 저녁. 들어가면 안 나온다. 서서 굳는다. 니브 할매가 그랬다. 할매는 서쪽 움푹 땅에 있다. 나머지 애들이랑.」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, x_erase) · 엔진 실행 | `214` |
+| 1 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, x_erase) · 엔진 실행 | `215` |
 
 ### node hungry
 
-`data/dialogues/goblin_toll.json:223` · 화자 고블린 두목 그루샥
+`data/dialogues/goblin_toll.json:224` · 화자 고블린 두목 그루샥
 
 > 「[sad][shake]…배고픈 게 죄냐.[/shake] 저 마차 궤짝에 먹을 거 있다. 냄새 난다. 안 열린다. 그리고 칼 든 놈이 앞에 섰다. 절뚝이는데 안 넘어진다. 넷이서 못 이긴다.[/sad]」
 
@@ -149,13 +151,13 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 상자를 열면 반은 너희 거야. 대신 길을 비켜. | 🎲 설득(매력) DC 10 | 성공 → [deal](#node-deal)<br>실패 → [angry](#node-angry)<br>실패 대답: 「반 준다는 말, 키 큰 것들 다 한다. 상자 열면 다 들고 간다. [shake]말은 못 먹는다.[/shake] 네 짐은 먹는다. [shout]쳐라![/shout]」 | 구현 완료 — 엔진 실행 | `236` |
-| 2 | 내 식량 나눠 줄게. 지금, 여기서. | — | → [fed](#node-fed) | 구현 완료 — 줄거리 시뮬레이션(alt, black, king, leave, min, seat, side, solo, talk, x_rite, x_walk) · 엔진 실행 | `254` |
-| 3 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, x_erase) · 엔진 실행 | `262` |
+| 1 | 상자를 열면 반은 너희 거야. 대신 길을 비켜. | 🎲 설득(매력) DC 10 | 성공 → [deal](#node-deal)<br>실패 → [angry](#node-angry)<br>실패 대답: 「반 준다는 말, 키 큰 것들 다 한다. 상자 열면 다 들고 간다. [shake]말은 못 먹는다.[/shake] 네 짐은 먹는다. [shout]쳐라![/shout]」 | 구현 완료 — 엔진 실행 | `237` |
+| 2 | 내 식량 나눠 줄게. 지금, 여기서. | — | → [fed](#node-fed) | 구현 완료 — 줄거리 시뮬레이션(alt, black, king, leave, min, seat, side, solo, talk, x_rite, x_walk) · 엔진 실행 | `255` |
+| 3 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 줄거리 시뮬레이션(dead, fight, x_erase) · 엔진 실행 | `263` |
 
 ### node deal
 
-`data/dialogues/goblin_toll.json:271` · 화자 고블린 두목 그루샥 · **대화 끝**
+`data/dialogues/goblin_toll.json:272` · 화자 고블린 두목 그루샥 · **대화 끝**
 
 > 「[surprise]반? 진짜 반? …약속이다, 키 큰 것. 약속 깨면 우리가 네 신발을 먹는다.[/surprise]」
 
@@ -163,7 +165,7 @@ flowchart TD
 
 ### node fed
 
-`data/dialogues/goblin_toll.json:292` · 화자 고블린 두목 그루샥 · **대화 끝**
+`data/dialogues/goblin_toll.json:293` · 화자 고블린 두목 그루샥 · **대화 끝**
 
 > 고블린들이 두 손으로 빵을 받아 듭니다. 그중 한 마리가 울음을 터뜨리자 그루샥이 녀석의 뒤통수를 때립니다. 「울지 마, 멍청아. …지나가라. 서쪽 움푹 땅에 가면 할매한테 그루샥이 보냈다고 해. 그럼 안 찌른다. 아마.」
 
@@ -171,7 +173,7 @@ flowchart TD
 
 ### node let_pass
 
-`data/dialogues/goblin_toll.json:317` · 화자 고블린 두목 그루샥 · **대화 끝**
+`data/dialogues/goblin_toll.json:318` · 화자 고블린 두목 그루샥 · **대화 끝**
 
 > 「…좋다. 오늘만이다. 내일 오면 또 받는다.」
 
@@ -179,7 +181,7 @@ flowchart TD
 
 ### node flee
 
-`data/dialogues/goblin_toll.json:334` · 화자 고블린 두목 그루샥 · **대화 끝**
+`data/dialogues/goblin_toll.json:335` · 화자 고블린 두목 그루샥 · **대화 끝**
 
 > 고블린들이 슬금슬금 물러납니다. 그런데 한 놈이 동쪽 덤불을 힐끔 돌아보다가 그루샥에게 발등을 밟힙니다. 「[wary]안 봤다. 아무것도 안 봤다. 가라.[/wary]」
 
@@ -187,7 +189,7 @@ flowchart TD
 
 ### node secret
 
-`data/dialogues/goblin_toll.json:355` · 화자 고블린 두목 그루샥
+`data/dialogues/goblin_toll.json:356` · 화자 고블린 두목 그루샥
 
 > 고블린의 머릿속을 들여다보니 온통 한 가지 생각뿐입니다. 「[whisper]배고프다. 배고프다.[/whisper] 마차 궤짝에 먹을 거. 냄새가 난다. 안 열린다. [whisper]배고프다.[/whisper]」
 
@@ -195,11 +197,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (머릿속에서 빠져나온다) | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `368` |
+| 1 | (머릿속에서 빠져나온다) | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `369` |
 
 ### node paid
 
-`data/dialogues/goblin_toll.json:378` · 화자 고블린 두목 그루샥 · **대화 끝**
+`data/dialogues/goblin_toll.json:379` · 화자 고블린 두목 그루샥 · **대화 끝**
 
 > 「[grin]히히. 진짜 금이다. 지나가라. 신발은 봐준다.[/grin]」
 
@@ -207,7 +209,7 @@ flowchart TD
 
 ### node angry
 
-`data/dialogues/goblin_toll.json:399` · 화자 고블린 두목 그루샥 · **대화 끝**
+`data/dialogues/goblin_toll.json:400` · 화자 고블린 두목 그루샥 · **대화 끝**
 
 > 「말 많다! 말은 못 먹는다! [shout]쳐라![/shout]」
 
@@ -215,7 +217,7 @@ flowchart TD
 
 ### node fight
 
-`data/dialogues/goblin_toll.json:412` · 화자 고블린 두목 그루샥 · **대화 끝**
+`data/dialogues/goblin_toll.json:413` · 화자 고블린 두목 그루샥 · **대화 끝**
 
 > 「[grin]좋다! 이긴 쪽이 진 쪽 짐 다 먹는다![/grin]」
 
@@ -223,13 +225,13 @@ flowchart TD
 
 ### node settled
 
-`data/dialogues/goblin_toll.json:425` · 화자 고블린 두목 그루샥 · **대화 끝**
+`data/dialogues/goblin_toll.json:426` · 화자 고블린 두목 그루샥 · **대화 끝**
 
 > 「지나가라니까. 두 번 말하면 배고프다.」
 
 ### node tl_lift
 
-`data/dialogues/goblin_toll.json:433` · 화자 고블린 두목 그루샥
+`data/dialogues/goblin_toll.json:434` · 화자 고블린 두목 그루샥
 
 > 고블린 셋이 상자를 봤다가 당신 팔을 봤다가 합니다. 그루샥은 침을 꿀꺽 삼킵니다. 「[surprise]…셋이서. 쉬면서.[/surprise]」
 
@@ -237,11 +239,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (상자를 내려놓는다) 그럼 비켜 줄 거지? | — | → [flee](#node-flee) | 구현 완료 — 엔진 실행 | `446` |
+| 1 | (상자를 내려놓는다) 그럼 비켜 줄 거지? | — | → [flee](#node-flee) | 구현 완료 — 엔진 실행 | `447` |
 
 ### node tl_grave
 
-`data/dialogues/goblin_toll.json:455` · 화자 고블린 두목 그루샥
+`data/dialogues/goblin_toll.json:456` · 화자 고블린 두목 그루샥
 
 > 그루샥이 들고 있던 활을 내립니다. 「피크. 빵 제일 작은 거 먹던 놈.」 당신이 돌무더기 앞에서 그 이름을 불러 주자, 고블린들이 하나둘 귀를 접습니다. 「[sad][slow]…그놈 배고파서 죽었다.[/slow] 우리도 배고프다.[/sad]」
 
@@ -249,11 +251,11 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 그래서 길을 막은 거야? 먹을 게 없어서? | — | → [hungry](#node-hungry) | 구현 완료 — 엔진 실행 | `468` |
+| 1 | 그래서 길을 막은 거야? 먹을 게 없어서? | — | → [hungry](#node-hungry) | 구현 완료 — 엔진 실행 | `469` |
 
 ### node tl_short
 
-`data/dialogues/goblin_toll.json:477` · 화자 고블린 두목 그루샥
+`data/dialogues/goblin_toll.json:478` · 화자 고블린 두목 그루샥
 
 > 그루샥이 당신을 위아래로 훑어봅니다. 그러더니 손가락을 꼽아 셈을 하는데, 두 번이나 틀립니다. 「[wary]…너도냐. 목 아프지. 반값. 키 작은 값. 열 닢.[/wary]」
 
@@ -261,12 +263,12 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (금화를 꺼낸다) | 금화 10 필요 | → [tl_short_paid](#node-tl_short_paid) | 구현 완료 — 엔진 실행 | `490` |
-| 2 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `499` |
+| 1 | (금화를 꺼낸다) | 금화 10 필요 | → [tl_short_paid](#node-tl_short_paid) | 구현 완료 — 엔진 실행 | `491` |
+| 2 | (다른 걸 묻는다) | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `500` |
 
 ### node tl_short_paid
 
-`data/dialogues/goblin_toll.json:508` · 화자 고블린 두목 그루샥 · **대화 끝**
+`data/dialogues/goblin_toll.json:509` · 화자 고블린 두목 그루샥 · **대화 끝**
 
 > 「[grin]히히. 키 작은 것끼리는 속이는 거 아니다. 한 닢은 도로 가져가라.[/grin]」
 

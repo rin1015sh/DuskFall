@@ -8,15 +8,15 @@
 | 영어 설명 | A deaf bell ringer wants to know whether he's ringing the supper bells right. |
 | 갈래 | 지역·곁가지 퀘스트 |
 | 상태 | **구현 완료** |
-| 시작하게 하는 인물 | [종지기 그렌](../03_NPC_Database/drowned_bells__gren.md) |
-| 관련 인물 | [종지기 그렌](../03_NPC_Database/drowned_bells__gren.md) |
+| 시작하게 하는 인물 | [종지기 그렌](../03_NPC_Database/gren.md) |
+| 관련 인물 | [종지기 그렌](../03_NPC_Database/gren.md) |
 | 맵 | [종골](../02_World_and_Maps/drowned_bells.md) |
 | 끝나는 단계 | `done` |
-| 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
+| 실패 단계 | `lost` |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
 | 완료 확인 | 시뮬레이션 길에서는 완료되지 않음(정적 분석만) |
-| 원본 | `data/content/quests.json:570` |
+| 원본 | `data/content/quests.json:577` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
 
@@ -43,11 +43,14 @@ flowchart TD
   p6["종골 물체·장치  supper_bell_a <br/>장치 작동(순서 3.0/4.0번째)"]:::src
   s_done(["완료<br/>종지기는 이제 물결을 보며 종을 친다."]):::done
   p7["종지기 그렌<br/>대화 sq_gren/gift<br/>다들 듣고 있어요."]:::src
+  s_lost(["실패<br/>그렌이 죽었다. 저녁 종은 울리지 않는다."]):::fail
+  p8["종골의 종지기 그렌( gren )<br/> gren  죽음"]:::src
   Q -.-> p3
   Q -.-> p4
   Q -.-> p5
   Q -.-> p6
   Q -.-> p7
+  Q -.-> p8
   p1 --> Q
   p1 --> s_ask
   p1 --> s_hint
@@ -58,6 +61,7 @@ flowchart TD
   p5 --> s_right
   p6 --> s_right
   p7 --> s_done
+  p8 --> s_lost
 ```
 
 ## 시작 조건
@@ -114,6 +118,16 @@ flowchart TD
 
 - 대화 [sq_gren/gift](../04_Dialogue_Database/sq_gren.md#node-gift) 「다들 듣고 있어요.」 → [`qb_done`](../10_World_State_and_Flags/flags_opqr.md#qb_done) · `data/dialogues/sq_gren.json:19`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +150(맵별 배율 적용); 공동체 평판 +3: 물말뚝 마을 — 저녁 종을 바로잡았다; 금화 +30; 아이템 얻음: 충격 수류탄 ×1
+
+### lost — 실패
+
+일지 글: 그렌이 죽었다. 저녁 종은 울리지 않는다.
+
+영어: Gren is dead. The supper bells don't ring.
+
+조건: 깃발 `dead_gren`
+
+- [종골](../02_World_and_Maps/drowned_bells.md)의 [종지기 그렌](../03_NPC_Database/gren.md)(`gren`) (`gren` 죽음) → [`dead_gren`](../10_World_State_and_Flags/flags_def.md#dead_gren) · `data/maps/drowned_bells.json:21`
 
 ## 결과가 바꾸는 것
 

@@ -20,8 +20,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 길가 사당 | 62,111 | `bean_shrine` | 중립 | `wn_shrine` | [sq_bean](../04_Dialogue_Database/sq_bean.md) | `data/maps/ashbrook_vale.json:580` |
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 빨간 문 집 | 49,84 | `bean` | 중립 | 꺼짐(`wn_shrine`) | [sq_bean](../04_Dialogue_Database/sq_bean.md) | `data/maps/ashbrook_vale.json:592` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 길가 사당 | 62,111 | `bean_shrine` | 중립 | `wn_shrine` | [sq_bean](../04_Dialogue_Database/sq_bean.md) | `data/maps/ashbrook_vale.json:584` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 빨간 문 집 | 49,84 | `bean` | 중립 | 꺼짐(`wn_shrine`) | [sq_bean](../04_Dialogue_Database/sq_bean.md) | `data/maps/ashbrook_vale.json:596` |
 
 겉모습: 인형 설정 `{"hair": "#8a6428", "skin": "#c89a4a", "skin2": "#ecd8a8"}` · 그림 `res://assets/actors/monsters/frost_wolf.webp`
 

@@ -8,15 +8,15 @@
 | 영어 설명 | A crock of soy sauce was left behind on the road. It's sixty years old. |
 | 갈래 | 지역·곁가지 퀘스트 |
 | 상태 | **구현 완료** |
-| 시작하게 하는 인물 | [간장독 할머니](../03_NPC_Database/amber_fields__denna_mill.md), [간장독 할머니](../03_NPC_Database/vartan_march__denna.md) |
-| 관련 인물 | [간장독 할머니](../03_NPC_Database/amber_fields__denna_mill.md), [간장독 할머니](../03_NPC_Database/vartan_march__denna.md) |
+| 시작하게 하는 인물 | [간장독 할머니](../03_NPC_Database/denna.md) |
+| 관련 인물 | [간장독 할머니](../03_NPC_Database/denna.md) |
 | 맵 | [호박 평원](../02_World_and_Maps/amber_fields.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 | 끝나는 단계 | `done` |
-| 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
+| 실패 단계 | `lost` |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
 | 완료 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk에서 완료 깃발이 켜짐 |
-| 원본 | `data/content/quests.json:566` |
+| 원본 | `data/content/quests.json:570` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
 
@@ -42,11 +42,15 @@ flowchart TD
   p5["간장독 할머니<br/>대화 sq_denna/mended<br/>(깨진 독을 이어 붙여 내놓는다) 한 번 깨…"]:::src
   p6["간장독 할머니<br/>대화 sq_denna/swap_ok<br/>여기요. 그 독이에요. (다른 독을 내민다)<br/>판정 기만(매력) DC 13 성공"]:::src
   m_cr_done["그 밖의 1곳"]:::src
+  s_lost(["실패<br/>할머니가 죽었다. 예순 해 된 간장을 이을 사람이 없다."]):::fail
+  p7["호박 평원의 간장독 할머니( denna_mill )<br/> denna_mill  죽음"]:::src
+  p8["바르탄 영지의 간장독 할머니( denna )<br/> denna  죽음"]:::src
   Q -.-> p2
   Q -.-> p3
   Q -.-> p4
   Q -.-> p5
   Q -.-> p6
+  Q -.-> p8
   m_cr_done --> s_done
   p1 --> Q
   p1 --> s_ask
@@ -55,6 +59,9 @@ flowchart TD
   p4 --> s_done
   p5 --> s_done
   p6 --> s_done
+  p7 --> s_lost
+  p8 --> s_lost
+  s_done -. "cr_done" .-> p7
 ```
 
 ## 시작 조건
@@ -102,6 +109,17 @@ flowchart TD
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +150(맵별 배율 적용); 경험치 +60(맵별 배율 적용); 공동체 평판 +2: 순례자들 — 깨뜨린 독을 고쳐다 줬다; 공동체 평판 +2: 순례자들 — 깨뜨린 독을 숨기지 않았다; 공동체 평판 +2: 순례자들 — 할머니의 간장독을 날라 줬다; 아이템 얻음: 무거운 보급 꾸러미 ×1; 아이템 얻음: 보급 꾸러미 ×1; 아이템 얻음: 예순 해 된 간장 한 병 ×1
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
+### lost — 실패
+
+일지 글: 할머니가 죽었다. 예순 해 된 간장을 이을 사람이 없다.
+
+영어: Grandmother is dead. No one is left to keep the sixty-year-old soy going.
+
+조건: 깃발 `dead_denna`
+
+- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [간장독 할머니](../03_NPC_Database/denna.md)(`denna_mill`) (조건 `act1_refugees_saved` 그리고 `cr_done`; `denna_mill` 죽음) → [`dead_denna`](../10_World_State_and_Flags/flags_def.md#dead_denna) · `data/maps/amber_fields.json:794`
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [간장독 할머니](../03_NPC_Database/denna.md)(`denna`) (`denna` 죽음) → [`dead_denna`](../10_World_State_and_Flags/flags_def.md#dead_denna) · `data/maps/vartan_march.json:538`
+
 ## 닫히는 조건
 
 아래 깃발이 먼저 켜지면 이 길을 켜는 모든 곳이 닫힌다.
@@ -124,4 +142,4 @@ flowchart TD
 - 대화 [sq_well/down](../04_Dialogue_Database/sq_well.md#node-down) 선택지 2 — 선택지 조건(꺼져 있어야 함)
 - 대화 [sq_well/fedgreet](../04_Dialogue_Database/sq_well.md#node-fedgreet) 선택지 1 — 선택지 조건
 - 대화 [sq_well/fedgreet](../04_Dialogue_Database/sq_well.md#node-fedgreet) 선택지 2 — 선택지 조건(꺼져 있어야 함)
-- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [간장독 할머니](../03_NPC_Database/amber_fields__denna_mill.md)(`denna_mill`) — 인물·적 등장 조건
+- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [간장독 할머니](../03_NPC_Database/denna.md)(`denna_mill`) — 인물·적 등장 조건

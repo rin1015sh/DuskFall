@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 기사](../03_NPC_Database/amber_fields__ashcloak_camp_2.md)에게 말 걸기(칸 78,24) | 조건 없음(항상) | `data/maps/amber_fields.json:945` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 기사](../03_NPC_Database/amber_fields__ashcloak_camp_2.md)에게 말 걸기(칸 78,24) | 조건 없음(항상) | `data/maps/amber_fields.json:946` |
 
 ## 시작 노드
 

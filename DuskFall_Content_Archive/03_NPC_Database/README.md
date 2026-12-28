@@ -1,6 +1,6 @@
 # 인물 데이터베이스
 
-인물 324명(동료 8명 포함), 무리·이름 없는 인물 묶음 21개(47명), 사물·짐승·공용 화자 12개.
+인물 323명(동료 8명 포함), 무리·이름 없는 인물 묶음 21개(47명), 사물·짐승·공용 화자 12개.
 
 파일: [npcs.json](npcs.json) · [npcs.csv](npcs.csv) · [npc_lines.csv](npc_lines.csv) · [무리](_groups.md) · [사물·짐승·공용 화자](_voices.md)
 
@@ -25,7 +25,7 @@
 |---|---|---|---|---|---|---|---|---|
 | [로완의 누이 리스](../03_NPC_Database/amber_fields__lis_mill.md) | `refugees` | [호박 평원](../02_World_and_Maps/amber_fields.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 1 | 11 | — | 중립 | — | 구현 완료 |
 | [로완](../03_NPC_Database/amber_fields__rowan_mill.md) | `refugees` | [호박 평원](../02_World_and_Maps/amber_fields.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 1 | 11 | — | 중립 | — | 구현 완료 |
-| [간장독 할머니](../03_NPC_Database/amber_fields__denna_mill.md) | `refugees` | [호박 평원](../02_World_and_Maps/amber_fields.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 1 | 23 | [할머니의 간장독](../05_Quest_Database/sq_soy_crock.md), [우는 우물](../05_Quest_Database/sq_weeping_well.md) | 중립 | — | 부분 구현 |
+| [간장독 할머니](../03_NPC_Database/denna.md) | `refugees` | [호박 평원](../02_World_and_Maps/amber_fields.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 1 | 23 | [할머니의 간장독](../05_Quest_Database/sq_soy_crock.md), [우는 우물](../05_Quest_Database/sq_weeping_well.md) | 중립 | — | 부분 구현 |
 | [할다](../03_NPC_Database/halda.md) | `refugees`, `calledan_folk` | [호박 평원](../02_World_and_Maps/amber_fields.md), [왕도 칼레단](../02_World_and_Maps/calledan.md) | 3 | 17 | — | 중립 | 있음 | 구현 완료 |
 | [치유사 오세](../03_NPC_Database/ose.md) | `refugees` | [호박 평원](../02_World_and_Maps/amber_fields.md) | 1 | 5 | — | 중립 | 있음 | 구현 완료 |
 | [과부 이다](../03_NPC_Database/ida.md) | `refugees` | [호박 평원](../02_World_and_Maps/amber_fields.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 2 | 10 | [마지막 인사](../05_Quest_Database/cq_tis.md) | 중립 | — | 구현 완료 |
@@ -72,7 +72,7 @@
 | [스승의 석상](../03_NPC_Database/keeper_teacher.md) | `garden_keepers` | [호박 정원](../02_World_and_Maps/amber_garden.md) | 0 | 0 | — | 적 | — | 구현 완료 |
 | [까치](../03_NPC_Database/ashbrook_vale__magpie_mother.md) | `magpie` | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 1 | 6 | [왼짝 장화](../05_Quest_Database/sq_left_boot.md) | 중립 | — | 구현 완료 |
 | [꼬마 고블린 모기](../03_NPC_Database/ashbrook_vale__midge.md) | `goblin_child` | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 1 | 16 | [왼짝 장화](../05_Quest_Database/sq_left_boot.md) | 중립 | — | 구현 완료 |
-| [맨발의 농부](../03_NPC_Database/ashbrook_vale__felik.md) | `farmer` | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 1 | 17 | [왼짝 장화](../05_Quest_Database/sq_left_boot.md) | 중립 | — | 구현 완료 |
+| [맨발의 농부](../03_NPC_Database/felik.md) | `farmer` | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 1 | 17 | [왼짝 장화](../05_Quest_Database/sq_left_boot.md) | 중립 | — | 구현 완료 |
 | [콩이](../03_NPC_Database/ashbrook_vale__bean_shrine.md) | `red_door` | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 6 | [집이 어느 쪽이야](../05_Quest_Database/sq_red_door.md) | 중립 | — | 구현 완료 |
 | [마리엘](../03_NPC_Database/ashbrook_vale__mariel_home.md) | `red_door` | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 1 | 4 | [집이 어느 쪽이야](../05_Quest_Database/sq_red_door.md) | 중립 | — | 구현 완료 |
 | [숨어 있는 여자](../03_NPC_Database/ashbrook_vale__mariel_cellar.md) | `red_door` | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 1 | 4 | [집이 어느 쪽이야](../05_Quest_Database/sq_red_door.md) | 중립 | — | 구현 완료 |
@@ -121,7 +121,7 @@
 | [미라](../03_NPC_Database/calledan__gd_mira.md) | `gate_out` | [왕도 칼레단](../02_World_and_Maps/calledan.md) | 1 | 4 | — | 중립 | — | 구현 완료 |
 | [오스크의 손녀](../03_NPC_Database/calledan__gd_osk.md) | `gate_out` | [왕도 칼레단](../02_World_and_Maps/calledan.md) | 1 | 4 | — | 중립 | — | 구현 완료 |
 | [테오](../03_NPC_Database/calledan__gd_teo.md) | `gate_out` | [왕도 칼레단](../02_World_and_Maps/calledan.md) | 1 | 5 | — | 중립 | — | 구현 완료 |
-| [눈먼 셀마](../03_NPC_Database/calledan__lc_selma.md) | `calledan_folk` | [왕도 칼레단](../02_World_and_Maps/calledan.md) | 1 | 14 | [마지막 손님](../05_Quest_Database/sq_last_cup.md) | 중립 | — | 구현 완료 |
+| [눈먼 셀마](../03_NPC_Database/selma.md) | `calledan_folk` | [왕도 칼레단](../02_World_and_Maps/calledan.md) | 1 | 14 | [마지막 손님](../05_Quest_Database/sq_last_cup.md) | 중립 | — | 구현 완료 |
 | [하슬로](../03_NPC_Database/calledan__lc_haslow.md) | `calledan_folk` | [왕도 칼레단](../02_World_and_Maps/calledan.md) | 1 | 12 | [마지막 손님](../05_Quest_Database/sq_last_cup.md) | 중립 | — | 구현 완료 |
 | [페렌](../03_NPC_Database/calledan__lc_feren.md) | `calledan_folk` | [왕도 칼레단](../02_World_and_Maps/calledan.md) | 1 | 15 | [열어 보지 마시오](../05_Quest_Database/sq_do_not_open.md), [마지막 손님](../05_Quest_Database/sq_last_cup.md) | 중립 | — | 구현 완료 |
 | [코빈](../03_NPC_Database/calledan__lc_corbin.md) | `calledan_folk` | [왕도 칼레단](../02_World_and_Maps/calledan.md) | 1 | 11 | [마지막 손님](../05_Quest_Database/sq_last_cup.md) | 중립 | — | 구현 완료 |
@@ -137,7 +137,7 @@
 | [캠프지기 우르사](../03_NPC_Database/camp__camp_keeper.md) | — | [캠프](../02_World_and_Maps/camp.md) | 1 | 5 | — | 중립 | 있음 | 구현 완료 |
 | [숯막 주인 마고](../03_NPC_Database/cw_mago.md) | `cw_burners` | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 1 | 21 | [검은손의 겨울](../05_Quest_Database/sq_charcoal.md) | 중립 | — | 구현 완료 |
 | [숯쟁이 벤노](../03_NPC_Database/charcoal_wood__benno.md) | `cw_burners` | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 1 | 7 | — | 중립 | — | 구현 완료 |
-| [마고의 남편 루드](../03_NPC_Database/rud.md) | `cw_burners` | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 1 | 8 | [검은손의 겨울](../05_Quest_Database/sq_charcoal.md) | 중립 | — | 부분 구현 |
+| [마고의 남편 루드](../03_NPC_Database/rud.md) | `cw_burners` | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 1 | 8 | [검은손의 겨울](../05_Quest_Database/sq_charcoal.md) | 중립 | — | 구현 완료 |
 | [가마 속의 아이 토비](../03_NPC_Database/charcoal_wood__tobi.md) | `cw_burners` | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 1 | 6 | [검은손의 겨울](../05_Quest_Database/sq_charcoal.md) | 중립 | — | 구현 완료 |
 | [토비](../03_NPC_Database/charcoal_wood__tobi_home.md) | `cw_burners` | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 1 | 6 | [검은손의 겨울](../05_Quest_Database/sq_charcoal.md) | 중립 | — | 구현 완료 |
 | [카락 검은손](../03_NPC_Database/cw_captain.md) | `cw_band`, `ff_kids` | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md), [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) | 2 | 19 | [검은손의 겨울](../05_Quest_Database/sq_charcoal.md) | 중립 | — | 구현 완료 |
@@ -149,7 +149,7 @@
 | [통나무 끄는 오우거](../03_NPC_Database/charcoal_wood__cw_ogre.md) | `cw_ogre` | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 1 | 11 | — | 중립 | — | 구현 완료 |
 | [뭉치](../03_NPC_Database/charcoal_wood__cw_ogre_friend.md) | `cw_burners` | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 1 | 11 | — | 중립 | — | 구현 완료 |
 | [바느질하는 고블린 니트](../03_NPC_Database/charcoal_wood__cw_goblin_sew.md) | `cw_band` | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 1 | 4 | [검은손의 겨울](../05_Quest_Database/sq_charcoal.md) | 중립 | — | 구현 완료 |
-| [종지기 그렌](../03_NPC_Database/drowned_bells__gren.md) | `stilts` | [종골](../02_World_and_Maps/drowned_bells.md) | 1 | 12 | [조용한 종](../05_Quest_Database/sq_quiet_bells.md) | 중립 | — | 구현 완료 |
+| [종지기 그렌](../03_NPC_Database/gren.md) | `stilts` | [종골](../02_World_and_Maps/drowned_bells.md) | 1 | 12 | [조용한 종](../05_Quest_Database/sq_quiet_bells.md) | 중립 | — | 구현 완료 |
 | [촌장 오다 벨름](../03_NPC_Database/oda_belm.md) | `stilts` | [종골](../02_World_and_Maps/drowned_bells.md) | 1 | 13 | [물 밑의 종](../05_Quest_Database/sq_bell_below.md), [건져 올린 몫](../05_Quest_Database/sq_salvage.md), [수문을 닫은 손](../05_Quest_Database/sq_who_closed.md) | 중립 | — | 구현 완료 |
 | [뱃사공 핌](../03_NPC_Database/pim.md) | `stilts`, `lm_folk` | [종골](../02_World_and_Maps/drowned_bells.md), [하루장터](../02_World_and_Maps/lent_market.md) | 4 | 19 | [물 밑의 종](../05_Quest_Database/sq_bell_below.md), [건져 올린 몫](../05_Quest_Database/sq_salvage.md), [모래의 출처](../05_Quest_Database/sq_sand_source.md) | 중립 | 있음 | 구현 완료 |
 | [그물 깁는 사람](../03_NPC_Database/drowned_bells__folk_0.md) | `stilts` | [종골](../02_World_and_Maps/drowned_bells.md) | 1 | 4 | [물 밑의 종](../05_Quest_Database/sq_bell_below.md) | 중립 | — | 구현 완료 |
@@ -206,7 +206,7 @@
 | [병든 순례자](../03_NPC_Database/house_of_evening__pilgrim_5.md) | `pilgrims` | [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 1 | 2 | — | 중립 | — | 구현 완료 |
 | [경비 수사](../03_NPC_Database/house_of_evening__praying_warden_0.md) | `house` | [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 1 | 2 | — | 중립 | — | 구현 완료 |
 | [경비 수사](../03_NPC_Database/house_of_evening__praying_warden_1.md) | `house` | [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 1 | 2 | — | 중립 | — | 구현 완료 |
-| [그릇 장수 밀라](../03_NPC_Database/lent_market__mila.md) | `lm_small` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 16 | [고양이 회의](../05_Quest_Database/sq_cat_council.md) | 중립 | — | 구현 완료 |
+| [그릇 장수 밀라](../03_NPC_Database/mila.md) | `lm_small` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 16 | [고양이 회의](../05_Quest_Database/sq_cat_council.md) | 중립 | — | 구현 완료 |
 | [후추](../03_NPC_Database/lent_market__cat_pepper.md) | `lm_cats` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 10 | [고양이 회의](../05_Quest_Database/sq_cat_council.md) | 중립 | — | 구현 완료 |
 | [할멈](../03_NPC_Database/lent_market__cat_granny.md) | `lm_cats` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 9 | [고양이 회의](../05_Quest_Database/sq_cat_council.md) | 중립 | — | 구현 완료 |
 | [잠꾸러기](../03_NPC_Database/lent_market__cat_dozy.md) | `lm_cats` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 9 | [고양이 회의](../05_Quest_Database/sq_cat_council.md) | 중립 | — | 구현 완료 |
@@ -220,7 +220,7 @@
 | [마리엘](../03_NPC_Database/lent_market__mariel_market.md) | `red_door` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 11 | — | 중립 | — | 구현 완료 |
 | [돌 놓는 페코](../03_NPC_Database/lent_market__peco.md) | `lm_small` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 4 | — | 중립 | — | 구현 완료 |
 | [감독 바스코](../03_NPC_Database/lent_market__vasco.md) | `lm_guild` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 12 | [받지 못한 품삯](../05_Quest_Database/sq_wages.md) | 중립 | — | 구현 완료 |
-| [느린 일꾼](../03_NPC_Database/lent_market__duncan.md) | `lm_small` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 11 | [받지 못한 품삯](../05_Quest_Database/sq_wages.md) | 중립 | — | 구현 완료 |
+| [느린 일꾼](../03_NPC_Database/duncan.md) | `lm_small` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 11 | [받지 못한 품삯](../05_Quest_Database/sq_wages.md) | 중립 | — | 구현 완료 |
 | [오데트](../03_NPC_Database/lent_market__odette.md) | `lm_small` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 20 | [열어 보지 마시오](../05_Quest_Database/sq_do_not_open.md) | 중립 | — | 구현 완료 |
 | [저울지기 벨로](../03_NPC_Database/vello.md) | `lm_guild` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 9 | [팔아 버린 하루](../05_Quest_Database/sq_sold_day.md), [시간 금고](../05_Quest_Database/sq_vault.md) | 중립 | 있음 | 구현 완료 |
 | [조합장 살로메 바인](../03_NPC_Database/salome.md) | `lm_guild` | [하루장터](../02_World_and_Maps/lent_market.md) | 1 | 18 | [빌린 하루](../05_Quest_Database/sq_borrowed_day.md), [모래의 출처](../05_Quest_Database/sq_sand_source.md), [시간 금고](../05_Quest_Database/sq_vault.md) | 중립 | — | 구현 완료 |
@@ -290,7 +290,7 @@
 | [벼랑의 푸른 어미](../03_NPC_Database/noonhold__wyvern_mother.md) | `nh_wyvern` | [한낮 수도원](../02_World_and_Maps/noonhold.md) | 1 | 4 | [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) | 적 | — | 구현 완료 |
 | [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md) | `gate_village` | [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | 2 | 7 | — | 중립 | — | 구현 완료 |
 | [카스 엘스](../03_NPC_Database/kas.md) | — | [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | 1 | 5 | [반해 낙인](../05_Quest_Database/mq_halfsun.md), [일곱 닻](../05_Quest_Database/mq_seven_anchors.md), [서쪽 망루의 닻](../05_Quest_Database/sq_first_anchor.md) | 중립 | — | 구현 완료 |
-| [별 줍는 노인](../03_NPC_Database/starwreck__osk.md) | `wreck_folk` | [별배 무덤](../02_World_and_Maps/starwreck.md) | 1 | 17 | [별 줍는 사람](../05_Quest_Database/sq_star_picker.md) | 중립 | — | 구현 완료 |
+| [별 줍는 노인](../03_NPC_Database/osk.md) | `wreck_folk` | [별배 무덤](../02_World_and_Maps/starwreck.md) | 1 | 17 | [별 줍는 사람](../05_Quest_Database/sq_star_picker.md) | 중립 | — | 구현 완료 |
 | [시계지기 유그](../03_NPC_Database/yug.md) | `folk` | [별배 무덤](../02_World_and_Maps/starwreck.md) | 1 | 9 | [스무 해째 추락](../05_Quest_Database/sq_long_fall.md) | 중립 | — | 구현 완료 |
 | [유리 줍는 마디](../03_NPC_Database/madi.md) | `folk` | [별배 무덤](../02_World_and_Maps/starwreck.md) | 1 | 5 | — | 중립 | 있음 | 구현 완료 |
 | [항해사 아인](../03_NPC_Database/ain.md) | `folk` | [별배 무덤](../02_World_and_Maps/starwreck.md) | 2 | 15 | [마지막 항해사](../05_Quest_Database/sq_navigator.md) | 중립 | — | 구현 완료 |
@@ -306,7 +306,6 @@
 | [들보에 깔린 남자](../03_NPC_Database/tc_corin.md) | `tc_prisoners` | [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) | 1 | 6 | [밀가루 열일곱 자루](../05_Quest_Database/mq_cells.md) | 중립 | — | 구현 완료 |
 | [돌을 파내는 아이](../03_NPC_Database/tithe_cells__bessa.md) | `tc_prisoners` | [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) | 1 | 6 | [밀가루 열일곱 자루](../05_Quest_Database/mq_cells.md) | 중립 | — | 구현 완료 |
 | [로완](../03_NPC_Database/vartan_march__rowan_boy.md) | `refugees` | [호박 평원](../02_World_and_Maps/amber_fields.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 1 | 11 | — | 중립 | — | 구현 완료 |
-| [간장독 할머니](../03_NPC_Database/vartan_march__denna.md) | `refugees` | [호박 평원](../02_World_and_Maps/amber_fields.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 1 | 23 | [할머니의 간장독](../05_Quest_Database/sq_soy_crock.md), [우는 우물](../05_Quest_Database/sq_weeping_well.md) | 중립 | — | 부분 구현 |
 | [하다](../03_NPC_Database/vartan_march__hada.md) | `refugees` | [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 1 | 8 | — | 중립 | — | 구현 완료 |
 | [오빈](../03_NPC_Database/vartan_march__obin.md) | `refugees` | [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 1 | 2 | — | 중립 | — | 구현 완료 |
 | [젠트](../03_NPC_Database/vartan_march__jent.md) | `refugees` | [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 1 | 2 | — | 중립 | — | 구현 완료 |

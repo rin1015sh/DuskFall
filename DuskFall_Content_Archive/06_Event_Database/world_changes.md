@@ -13,24 +13,24 @@
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 맵 변화 | 깃발 `knows_wagon_chest`이(가) 켜지면 | `knows_wagon_chest` | 지도 표시 「식량 궤짝(잠김)」 | — | — | `data/maps/ashbrook_vale.json:819` |
-| 맵 변화 | 깃발 `wagon_latch_known`이(가) 켜지면 | `wagon_latch_known` | 자물쇠 열림 wagon_chest | — | — | `data/maps/ashbrook_vale.json:820` |
-| 맵 변화 | 깃발 `knows_brush_goblin`이(가) 켜지면 | `knows_brush_goblin` | 지도 표시 「덤불에 숨은 고블린」 | — | — | `data/maps/ashbrook_vale.json:821` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `torvan_met` | 이야기 장면 `refugee_grave` 칸 [83, 102] | — | — | `data/maps/ashbrook_vale.json:842` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `torvan_graves_done` | 이야기 장면 `refugee_grave` 칸 [86, 102] | — | — | `data/maps/ashbrook_vale.json:843` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [75, 105] | — | — | `data/maps/ashbrook_vale.json:844` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [75, 105] | — | — | `data/maps/ashbrook_vale.json:845` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [78, 104] | — | — | `data/maps/ashbrook_vale.json:846` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [78, 104] | — | — | `data/maps/ashbrook_vale.json:847` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [81, 106] | — | — | `data/maps/ashbrook_vale.json:848` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [81, 106] | — | — | `data/maps/ashbrook_vale.json:849` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [75, 114] | — | — | `data/maps/ashbrook_vale.json:850` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [75, 114] | — | — | `data/maps/ashbrook_vale.json:851` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [78, 115] | — | — | `data/maps/ashbrook_vale.json:852` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [78, 115] | — | — | `data/maps/ashbrook_vale.json:853` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [81, 113] | — | — | `data/maps/ashbrook_vale.json:854` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [81, 113] | — | — | `data/maps/ashbrook_vale.json:855` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `goblins_resettled` | 이야기 장면 `settled_in` 칸 [19, 116] | — | — | `data/maps/ashbrook_vale.json:863` |
+| 맵 변화 | 깃발 `knows_wagon_chest`이(가) 켜지면 | `knows_wagon_chest` | 지도 표시 「식량 궤짝(잠김)」 | — | — | `data/maps/ashbrook_vale.json:823` |
+| 맵 변화 | 깃발 `wagon_latch_known`이(가) 켜지면 | `wagon_latch_known` | 자물쇠 열림 wagon_chest | — | — | `data/maps/ashbrook_vale.json:824` |
+| 맵 변화 | 깃발 `knows_brush_goblin`이(가) 켜지면 | `knows_brush_goblin` | 지도 표시 「덤불에 숨은 고블린」 | — | — | `data/maps/ashbrook_vale.json:825` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `torvan_met` | 이야기 장면 `refugee_grave` 칸 [83, 102] | — | — | `data/maps/ashbrook_vale.json:846` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `torvan_graves_done` | 이야기 장면 `refugee_grave` 칸 [86, 102] | — | — | `data/maps/ashbrook_vale.json:847` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [75, 105] | — | — | `data/maps/ashbrook_vale.json:848` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [75, 105] | — | — | `data/maps/ashbrook_vale.json:849` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [78, 104] | — | — | `data/maps/ashbrook_vale.json:850` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [78, 104] | — | — | `data/maps/ashbrook_vale.json:851` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [81, 106] | — | — | `data/maps/ashbrook_vale.json:852` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [81, 106] | — | — | `data/maps/ashbrook_vale.json:853` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [75, 114] | — | — | `data/maps/ashbrook_vale.json:854` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [75, 114] | — | — | `data/maps/ashbrook_vale.json:855` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [78, 115] | — | — | `data/maps/ashbrook_vale.json:856` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [78, 115] | — | — | `data/maps/ashbrook_vale.json:857` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [81, 113] | — | — | `data/maps/ashbrook_vale.json:858` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [81, 113] | — | — | `data/maps/ashbrook_vale.json:859` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `goblins_resettled` | 이야기 장면 `settled_in` 칸 [19, 116] | — | — | `data/maps/ashbrook_vale.json:867` |
 
 ## 언덕길
 
@@ -45,21 +45,21 @@
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 맵 변화 | 깃발 `act1_odric_blackmailed`이(가) 켜지면 | `act1_odric_blackmailed` | 자물쇠 열림 cellar_door; 지도 표시 「서고 열쇠 — 지하 창고」 | — | — | `data/maps/vartan_march.json:1515` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `act1_odric_blackmailed` | 이야기 장면 `tithe_taken` 칸 [72, 31] | — | — | `data/maps/vartan_march.json:971` |
-| 출입 제한 구역 침입 | 허락 없이 들어가 들킨다 | — | 경고 「거기 서! 장원은 손님 아니면 못 들어온다. 당장 나가.」 뒤 유예 기본, 계속 있으면 범죄 | — | — | `data/maps/vartan_march.json:1513` |
+| 맵 변화 | 깃발 `act1_odric_blackmailed`이(가) 켜지면 | `act1_odric_blackmailed` | 자물쇠 열림 cellar_door; 지도 표시 「서고 열쇠 — 지하 창고」 | — | — | `data/maps/vartan_march.json:1521` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `act1_odric_blackmailed` | 이야기 장면 `tithe_taken` 칸 [72, 31] | — | — | `data/maps/vartan_march.json:976` |
+| 출입 제한 구역 침입 | 허락 없이 들어가 들킨다 | — | 경고 「거기 서! 장원은 손님 아니면 못 들어온다. 당장 나가.」 뒤 유예 기본, 계속 있으면 범죄 | — | — | `data/maps/vartan_march.json:1519` |
 
 ## 호박 평원
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 맵 변화 | 깃발 `dream3_seen`이(가) 켜지면 | `dream3_seen` | 지도 표시 「꽃잎이 떠 있는 곳」 | — | — | `data/maps/amber_fields.json:1494` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_3` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/amber_fields.json:2456` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_4` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/amber_fields.json:2457` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_5` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/amber_fields.json:2458` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `dream3_seen` | 이야기 장면 `still_petals` 칸 [154, 95] — 호박 정원으로 드는 자리(2026-12-24) | — | — | `data/maps/amber_fields.json:1895` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `act1_refugees_saved` | 이야기 장면 `settled_in` 칸 [23, 106] | — | — | `data/maps/amber_fields.json:1898` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`act1_refugees_saved`) | 이야기 장면 `family_fled` 칸 [23, 106] | — | — | `data/maps/amber_fields.json:1899` |
+| 맵 변화 | 깃발 `dream3_seen`이(가) 켜지면 | `dream3_seen` | 지도 표시 「꽃잎이 떠 있는 곳」 | — | — | `data/maps/amber_fields.json:1495` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_3` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/amber_fields.json:2457` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_4` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/amber_fields.json:2458` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_5` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/amber_fields.json:2459` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `dream3_seen` | 이야기 장면 `still_petals` 칸 [154, 95] — 호박 정원으로 드는 자리(2026-12-24) | — | — | `data/maps/amber_fields.json:1896` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `act1_refugees_saved` | 이야기 장면 `settled_in` 칸 [23, 106] | — | — | `data/maps/amber_fields.json:1899` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`act1_refugees_saved`) | 이야기 장면 `family_fled` 칸 [23, 106] | — | — | `data/maps/amber_fields.json:1900` |
 
 ## 저녁의 집 본원
 
@@ -130,10 +130,10 @@
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 맵 변화 | 조건 `os_bell_w` | — | 물이 빠짐 서쪽 정원 — 서쪽 종 | — | — | `data/maps/olune_sanctum.json:1272` |
-| 맵 변화 | 조건 `os_bell_e` | — | 물이 빠짐 동쪽 정원 — 동쪽 종 | — | — | `data/maps/olune_sanctum.json:1626` |
-| 맵 변화 | 조건 `os_bell_n` | — | 물이 빠짐 납골당 안쪽 방 — 북쪽 종 | — | — | `data/maps/olune_sanctum.json:1950` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | (`bruna_goddess_released` 또는 `olune_released`) | 맵 전체의 빛·색이 바뀜, 소리 `far_bell` | — | — | `data/maps/olune_sanctum.json:1100` |
+| 맵 변화 | 조건 `os_bell_w` | — | 물이 빠짐 서쪽 정원 — 서쪽 종 | — | — | `data/maps/olune_sanctum.json:1279` |
+| 맵 변화 | 조건 `os_bell_e` | — | 물이 빠짐 동쪽 정원 — 동쪽 종 | — | — | `data/maps/olune_sanctum.json:1633` |
+| 맵 변화 | 조건 `os_bell_n` | — | 물이 빠짐 납골당 안쪽 방 — 북쪽 종 | — | — | `data/maps/olune_sanctum.json:1957` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | (`bruna_goddess_released` 또는 `olune_released`) | 맵 전체의 빛·색이 바뀜, 소리 `far_bell` | — | — | `data/maps/olune_sanctum.json:1107` |
 | 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`os_bell_w`) | 배경 `lantern`(lantern) — 이 나타남 | — | — | `data/maps/olune_sanctum.json:3` |
 | 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`os_bell_w`) | 배경 `lantern`(lantern) — 이 나타남 | — | — | `data/maps/olune_sanctum.json:3` |
 | 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`os_bell_w`) | 배경 `lantern`(lantern) — 이 나타남 | — | — | `data/maps/olune_sanctum.json:3` |
@@ -168,30 +168,30 @@
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 맵 변화 | 깃발 `march_lamp_1`이(가) 켜지면 | `march_lamp_1` | 장치 {"do": "on", "light": "march_lamp_1"} | — | — | `data/maps/calledan.json:4024` |
-| 맵 변화 | 깃발 `march_lamp_2`이(가) 켜지면 | `march_lamp_2` | 장치 {"do": "on", "light": "march_lamp_2"} | — | — | `data/maps/calledan.json:4025` |
-| 맵 변화 | 깃발 `march_lamp_3`이(가) 켜지면 | `march_lamp_3` | 장치 {"do": "on", "light": "march_lamp_3"} | — | — | `data/maps/calledan.json:4026` |
-| 맵 변화 | 깃발 `march_lamp_4`이(가) 켜지면 | `march_lamp_4` | 장치 {"do": "on", "light": "march_lamp_4"} | — | — | `data/maps/calledan.json:4027` |
-| 맵 변화 | 깃발 `march_lamp_5`이(가) 켜지면 | `march_lamp_5` | 장치 {"do": "on", "light": "march_lamp_5"} | — | — | `data/maps/calledan.json:4028` |
-| 맵 변화 | 깃발 `march_lamp_6`이(가) 켜지면 | `march_lamp_6` | 장치 {"do": "on", "light": "march_lamp_6"} | — | — | `data/maps/calledan.json:4029` |
-| 맵 변화 | 깃발 `seventh_anchor_kept`이(가) 켜지면 | `seventh_anchor_kept` | 물체 부서짐 tower_rubble | — | — | `data/maps/calledan.json:4030` |
-| 맵 변화 | 깃발 `sewer_way_found`이(가) 켜지면 | `sewer_way_found` | 지도 표시 「해시계탑 지하」 | — | — | `data/maps/calledan.json:4031` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_6` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4903` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | (`act3_alone` 또는 `act3_with_ashcloak` 또는 `act3_with_house`) | 맵 전체의 빛·색이 바뀜, 소리 `far_bell` | — | — | `data/maps/calledan.json:4904` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `march_lamp_1` | 칸 [58, 49, 37, 33]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4905` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `march_lamp_2` | 칸 [58, 49, 37, 33]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4905` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `march_lamp_3` | 칸 [58, 49, 37, 33]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4905` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `march_lamp_4` | 칸 [58, 49, 37, 33]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4905` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `march_lamp_5` | 칸 [58, 49, 37, 33]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4905` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `march_lamp_6` | 칸 [58, 49, 37, 33]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4905` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_a` | 칸 [113, 57, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4909` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_b` | 칸 [113, 66, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4910` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_c` | 칸 [113, 77, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4911` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_d` | 칸 [120, 80, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4912` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_e` | 칸 [131, 80, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4913` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_f` | 칸 [140, 74, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4914` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_g` | 칸 [140, 58, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4915` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `gate_open` | 칸 [113, 57, 41, 37]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4916` |
+| 맵 변화 | 깃발 `march_lamp_1`이(가) 켜지면 | `march_lamp_1` | 장치 {"do": "on", "light": "march_lamp_1"} | — | — | `data/maps/calledan.json:4026` |
+| 맵 변화 | 깃발 `march_lamp_2`이(가) 켜지면 | `march_lamp_2` | 장치 {"do": "on", "light": "march_lamp_2"} | — | — | `data/maps/calledan.json:4027` |
+| 맵 변화 | 깃발 `march_lamp_3`이(가) 켜지면 | `march_lamp_3` | 장치 {"do": "on", "light": "march_lamp_3"} | — | — | `data/maps/calledan.json:4028` |
+| 맵 변화 | 깃발 `march_lamp_4`이(가) 켜지면 | `march_lamp_4` | 장치 {"do": "on", "light": "march_lamp_4"} | — | — | `data/maps/calledan.json:4029` |
+| 맵 변화 | 깃발 `march_lamp_5`이(가) 켜지면 | `march_lamp_5` | 장치 {"do": "on", "light": "march_lamp_5"} | — | — | `data/maps/calledan.json:4030` |
+| 맵 변화 | 깃발 `march_lamp_6`이(가) 켜지면 | `march_lamp_6` | 장치 {"do": "on", "light": "march_lamp_6"} | — | — | `data/maps/calledan.json:4031` |
+| 맵 변화 | 깃발 `seventh_anchor_kept`이(가) 켜지면 | `seventh_anchor_kept` | 물체 부서짐 tower_rubble | — | — | `data/maps/calledan.json:4032` |
+| 맵 변화 | 깃발 `sewer_way_found`이(가) 켜지면 | `sewer_way_found` | 지도 표시 「해시계탑 지하」 | — | — | `data/maps/calledan.json:4033` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_6` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4909` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | (`act3_alone` 또는 `act3_with_ashcloak` 또는 `act3_with_house`) | 맵 전체의 빛·색이 바뀜, 소리 `far_bell` | — | — | `data/maps/calledan.json:4910` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `march_lamp_1` | 칸 [58, 49, 37, 33]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4911` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `march_lamp_2` | 칸 [58, 49, 37, 33]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4911` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `march_lamp_3` | 칸 [58, 49, 37, 33]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4911` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `march_lamp_4` | 칸 [58, 49, 37, 33]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4911` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `march_lamp_5` | 칸 [58, 49, 37, 33]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4911` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `march_lamp_6` | 칸 [58, 49, 37, 33]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4911` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_a` | 칸 [113, 57, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4915` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_b` | 칸 [113, 66, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4916` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_c` | 칸 [113, 77, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4917` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_d` | 칸 [120, 80, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4918` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_e` | 칸 [131, 80, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4919` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_f` | 칸 [140, 74, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4920` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_g` | 칸 [140, 58, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4921` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `gate_open` | 칸 [113, 57, 41, 37]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4922` |
 
 ## 종골
 
@@ -243,17 +243,17 @@
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 맵 변화 | 깃발 `gw_shortcut_open`이(가) 켜지면 | `gw_shortcut_open` | 물체 부서짐 shortcut_boulder | — | — | `data/maps/greyear_warren.json:759` |
-| 맵 변화 | 깃발 `gw_heard_mother`이(가) 켜지면 | `gw_heard_mother` | 지도 표시 「어미버섯」 | — | — | `data/maps/greyear_warren.json:760` |
-| 맵 변화 | 깃발 `gw_know_kids`이(가) 켜지면 | `gw_know_kids` | 지도 표시 「굳은 새끼들」 | — | — | `data/maps/greyear_warren.json:761` |
+| 맵 변화 | 깃발 `gw_shortcut_open`이(가) 켜지면 | `gw_shortcut_open` | 물체 부서짐 shortcut_boulder | — | — | `data/maps/greyear_warren.json:766` |
+| 맵 변화 | 깃발 `gw_heard_mother`이(가) 켜지면 | `gw_heard_mother` | 지도 표시 「어미버섯」 | — | — | `data/maps/greyear_warren.json:767` |
+| 맵 변화 | 깃발 `gw_know_kids`이(가) 켜지면 | `gw_know_kids` | 지도 표시 「굳은 새끼들」 | — | — | `data/maps/greyear_warren.json:768` |
 
 ## 별배 무덤
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 맵 변화 | 깃발 `sw_loop_broken`이(가) 켜지면 | `sw_loop_broken` | 지도 표시 「항해사 아인」 | — | — | `data/maps/starwreck.json:331` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `sw_line_lit` | 배경 `star_line`(shaft) — 이 나타남 | — | — | `data/maps/starwreck.json:328` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`sw_heart_broken`) 그리고 꺼짐(`sw_signal_off`) | 배경 `heart_beam`(shaft) 건물 `starship` — 이 나타남 | — | — | `data/maps/starwreck.json:577` |
+| 맵 변화 | 깃발 `sw_loop_broken`이(가) 켜지면 | `sw_loop_broken` | 지도 표시 「항해사 아인」 | — | — | `data/maps/starwreck.json:338` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `sw_line_lit` | 배경 `star_line`(shaft) — 이 나타남 | — | — | `data/maps/starwreck.json:335` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`sw_heart_broken`) 그리고 꺼짐(`sw_signal_off`) | 배경 `heart_beam`(shaft) 건물 `starship` — 이 나타남 | — | — | `data/maps/starwreck.json:584` |
 
 ## 빛 없는 옥
 
@@ -277,27 +277,27 @@
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 출입 제한 구역 침입 | 허락 없이 들어가 들킨다 | — | 경고 「거기 서. 대장이 부르지 않은 사람은 울타리 안에 못 들어간다.」 뒤 유예 기본, 계속 있으면 범죄 | — | — | `data/maps/charcoal_wood.json:646` |
+| 출입 제한 구역 침입 | 허락 없이 들어가 들킨다 | — | 경고 「거기 서. 대장이 부르지 않은 사람은 울타리 안에 못 들어간다.」 뒤 유예 기본, 계속 있으면 범죄 | — | — | `data/maps/charcoal_wood.json:656` |
 
 ## 얼어붙은 여울
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 맵 변화 | 조건 꺼짐(`ff_thaw`) | — | 물이 빠짐 river | — | — | `data/maps/frozen_ford.json:687` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`ff_thaw`) | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/frozen_ford.json:777` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `ff_thaw` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/frozen_ford.json:778` |
+| 맵 변화 | 조건 꺼짐(`ff_thaw`) | — | 물이 빠짐 river | — | — | `data/maps/frozen_ford.json:701` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`ff_thaw`) | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/frozen_ford.json:791` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `ff_thaw` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/frozen_ford.json:792` |
 
 ## 거인의 돌계단
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 맵 변화 | 조건 `gs_laid` | — | 물이 빠짐 last_three | — | — | `data/maps/giant_stair.json:339` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`gs_laid`) | 이야기 장면 `fallen_step` 칸 [28, 26] — 밀려 떨어진 단 | — | — | `data/maps/giant_stair.json:357` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`gs_laid`) | 이야기 장면 `fallen_step` 칸 [31, 25] — 밀려 떨어진 단 | — | — | `data/maps/giant_stair.json:358` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`gs_laid`) | 이야기 장면 `fallen_step` 칸 [29, 23] — 밀려 떨어진 단 | — | — | `data/maps/giant_stair.json:359` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`gs_laid`) | 이야기 장면 `fallen_step` 칸 [32, 22] — 밀려 떨어진 단 | — | — | `data/maps/giant_stair.json:360` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`gs_laid`) | 이야기 장면 `fallen_step` 칸 [27, 21] — 밀려 떨어진 단 | — | — | `data/maps/giant_stair.json:361` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `gs_met` | 이야기 장면 `sat_together` 칸 [31, 13] — 둘이 앉은 자리 | — | — | `data/maps/giant_stair.json:362` |
+| 맵 변화 | 조건 `gs_laid` | — | 물이 빠짐 last_three | — | — | `data/maps/giant_stair.json:345` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`gs_laid`) | 이야기 장면 `fallen_step` 칸 [28, 26] — 밀려 떨어진 단 | — | — | `data/maps/giant_stair.json:363` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`gs_laid`) | 이야기 장면 `fallen_step` 칸 [31, 25] — 밀려 떨어진 단 | — | — | `data/maps/giant_stair.json:364` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`gs_laid`) | 이야기 장면 `fallen_step` 칸 [29, 23] — 밀려 떨어진 단 | — | — | `data/maps/giant_stair.json:365` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`gs_laid`) | 이야기 장면 `fallen_step` 칸 [32, 22] — 밀려 떨어진 단 | — | — | `data/maps/giant_stair.json:366` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`gs_laid`) | 이야기 장면 `fallen_step` 칸 [27, 21] — 밀려 떨어진 단 | — | — | `data/maps/giant_stair.json:367` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `gs_met` | 이야기 장면 `sat_together` 칸 [31, 13] — 둘이 앉은 자리 | — | — | `data/maps/giant_stair.json:368` |
 
 ## 해 없는 시험
 
@@ -367,10 +367,10 @@
 | 일곱 번의 종 | 게임 시작 | — | 게임이 시작되는 밤 — 셋째 닻이 끊어졌다 · 소식:  | 켜짐 `bell_1` | — | `data/content/bells.json:5` |
 | 일곱 번의 종 | 조건이 맞은 뒤 맵을 옮기거나 깃발이 바뀔 때 | `act2_started` | 경계를 넘음 · 소식: 헌납 행렬에서 빠져나온 피난민들이 호박 평원의 낡은 방앗간에 자리를 잡았다. 바퀴는 안 돌지만 지붕은 있다고, 다들 같은 말을 한다.(`act1_refugees_saved`) / 바르탄에서 다음 행렬의 명단을 적기 시작했다. 이번에는 빈칸부터 만들어 두었다.(`act1_refugees_given`) / 오드릭 바르탄이 장부를 태웠다. 재를 센 사람이 있다고 한다.(`act1_odric_blackmailed`) / 옛 농가에 굴뚝 연기가 난다. 회색귀들이 빵 굽는 법을 두고 싸운다.(`goblins_resettled`) / 잿개울 언덕의 굴이 비었다. 지나는 사람마다 돌을 하나씩 얹어, 입구가 무덤처럼 보인다.((`goblins_sold` 또는 `goblins_slain`)) | 켜짐 `bell_2` | — | `data/content/bells.json:13` |
 | 일곱 번의 종 | 조건이 맞은 뒤 맵을 옮기거나 깃발이 바뀔 때 | (`house_truth_seen` 또는 `house_protected` 또는 `house_seized` 또는 `house_kept_freed`) | 저녁의 집을 떠남 · 소식: 저녁의 집에서 풀려난 이들이 줄지어 동쪽으로 걷는다. 맨 앞의 사람은 자기 이름을 계속 중얼거린다.(`house_kept_freed`) / 저녁의 집 굴뚝에서 다시 연기가 난다. 오늘은 순례자를 받지 않는다고 써 붙였다. 내일은 받는다고.(`house_protected`) / 재망토들이 저녁의 집 지붕에 깃발을 꽂았다. 부엌에서는 아직 같은 수프를 끓인다.(`house_seized`) / 고요골이 한 줄 더 굳었다. 어제 말하던 사람이 말하던 입 모양 그대로다. | 켜짐 `bell_3` | [`bell_3`](../10_World_State_and_Flags/flags_abc.md#bell_3) → [호박 평원](../02_World_and_Maps/amber_fields.md)의 [미오의 어머니](../03_NPC_Database/mio_mother.md)(`mio_mother`); [호박 평원](../02_World_and_Maps/amber_fields.md)의 [미오](../03_NPC_Database/mio.md)(`mio`); [호박 평원](../02_World_and_Maps/amber_fields.md) 화면 `mood0`; [종골](../02_World_and_Maps/drowned_bells.md) 화면 `mood0` 등 6곳 | `data/content/bells.json:69` |
-| 일곱 번의 종 | 조건이 맞은 뒤 맵을 옮기거나 깃발이 바뀔 때 | (`seventh_anchor_cut` 또는 `seventh_anchor_kept`) | 관문의 닻 · 소식: 일곱째 관문에서 사람들이 깨어났다. 첫날 한 일은 밀린 빨래를 걷는 것이었다.(`seventh_anchor_cut`) / 관문의 기사는 아직 해를 붙들고 있다. 순찰이 두 배로 늘었고, 아무도 까닭을 묻지 않는다.(`seventh_anchor_kept`) / 해가 손가락 한 마디 내려앉았다. 호박 평원의 그림자가 도랑 하나를 더 건넜다.(`seventh_anchor_cut`) / 첫 닻을 지키던 테반이 짐을 쌌다. 문은 잠그지 않았다.(`seventh_anchor_kept` 그리고 꺼짐(`dead_teven`) 그리고 `knows_teven_why`) | 켜짐 `bell_4` | [`bell_4`](../10_World_State_and_Flags/flags_abc.md#bell_4) → 대화 [gw_pib_after/greet](../04_Dialogue_Database/gw_pib_after.md#node-greet) 선택지 2; [호박 평원](../02_World_and_Maps/amber_fields.md) 화면 `mood1`; [종골](../02_World_and_Maps/drowned_bells.md) 화면 `mood1`; [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 화면 `mood0` 등 5곳 | `data/content/bells.json:114` |
-| 일곱 번의 종 | 조건이 맞은 뒤 맵을 옮기거나 깃발이 바뀔 때 | (`bruna_goddess_released` 또는 `bruna_mantle_taken` 또는 `bruna_voice_embraced` 또는 `olune_released` 또는 `olune_given_to_king` 또는 `act3_started`) | 올루네의 결말 · 소식: 바르탄이 경계에 먹혔다. 영지의 깃발은 펄럭이던 모양대로 멈췄다. 빠져나온 이들은 칼레단 쪽으로 걷는다. / 신전마다 종이 저절로 한 번 울렸다. 어디서는 누가 처음으로 죽었고, 식구들은 울면서 고마워했다.((`bruna_goddess_released` 또는 `olune_released`)) / 올루네의 신상들이 눈을 감았다. 깎은 사람들은 원래 뜨고 있었다고 한다.((`olune_given_to_king` 또는 `bruna_voice_embraced`)) / 길에서 죽어 가던 사람들이 같은 꿈을 꾸었다. 브루나라는 사람이 손을 잡고 있었다고 한다.(`bruna_mantle_taken`) | 켜짐 `bell_5` | [`bell_5`](../10_World_State_and_Flags/flags_abc.md#bell_5) → 대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md); 대화 [ose_healer/greet](../04_Dialogue_Database/ose_healer.md#node-greet) 선택지 2; [호박 평원](../02_World_and_Maps/amber_fields.md)의 [할다](../03_NPC_Database/halda.md)(`halda`)(막힘); [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 경계가 서 있던 자리 `border_gone` 등 12곳 | `data/content/bells.json:163` |
-| 일곱 번의 종 | 조건이 맞은 뒤 맵을 옮기거나 깃발이 바뀔 때 | `last_night_seen` | 마지막 야영 · 소식: 하루장터가 문을 닫았다. 빚꾼들이 마지막 모래를 나눠 갖고, 아무도 더 달라고 하지 않았다.(`lm_market_freed`) / 하루장터가 하루를 통째로 문 닫았다. 저울을 광장으로 옮긴다고 한다.(꺼짐(`lm_market_freed`)) / 칼레단 광장에 사람이 찬다. 서로 어디서 왔는지는 묻는데, 얼마나 있을 건지는 묻지 않는다. / 종골의 물이 빠진 자리에 누가 보리를 뿌렸다. 싹이 나려면 해가 져야 한다는 것을 아는 사람이다.((`db_bell_right` 또는 `db_bell_broken`)) | 켜짐 `bell_6` | [`bell_6`](../10_World_State_and_Flags/flags_abc.md#bell_6) → [왕도 칼레단](../02_World_and_Maps/calledan.md) 화면 `mood0` | `data/content/bells.json:207` |
-| 일곱 번의 종 | 조건이 맞은 뒤 맵을 옮기거나 깃발이 바뀔 때 | (`act3_vesperon_fell` 또는 `act3_vesperon_yielded` 또는 `act3_sided_with_vesperon` 또는 `act3_claimed_seat` 또는 `act3_walked_away`) | 해시계탑 꼭대기 · 소식:  | 켜짐 `bell_7` | — | `data/content/bells.json:251` |
+| 일곱 번의 종 | 조건이 맞은 뒤 맵을 옮기거나 깃발이 바뀔 때 | (`seventh_anchor_cut` 또는 `seventh_anchor_kept`) | 관문의 닻 · 소식: 일곱째 관문에서 사람들이 깨어났다. 첫날 한 일은 밀린 빨래를 걷는 것이었다.(`seventh_anchor_cut`) / 관문의 기사는 아직 해를 붙들고 있다. 순찰이 두 배로 늘었고, 아무도 까닭을 묻지 않는다.(꺼짐(`seventh_anchor_cut`) 그리고 `seventh_anchor_kept`) / 해가 손가락 한 마디 내려앉았다. 호박 평원의 그림자가 도랑 하나를 더 건넜다.(`seventh_anchor_cut`) / 첫 닻을 지키던 테반이 짐을 쌌다. 문은 잠그지 않았다.(꺼짐(`seventh_anchor_cut`) 그리고 `seventh_anchor_kept` 그리고 꺼짐(`dead_teven`) 그리고 `knows_teven_why`) | 켜짐 `bell_4` | [`bell_4`](../10_World_State_and_Flags/flags_abc.md#bell_4) → 대화 [gw_pib_after/greet](../04_Dialogue_Database/gw_pib_after.md#node-greet) 선택지 2; [호박 평원](../02_World_and_Maps/amber_fields.md) 화면 `mood1`; [종골](../02_World_and_Maps/drowned_bells.md) 화면 `mood1`; [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 화면 `mood0` 등 5곳 | `data/content/bells.json:114` |
+| 일곱 번의 종 | 조건이 맞은 뒤 맵을 옮기거나 깃발이 바뀔 때 | (`bruna_goddess_released` 또는 `bruna_mantle_taken` 또는 `bruna_voice_embraced` 또는 `olune_released` 또는 `olune_given_to_king` 또는 `act3_started`) | 올루네의 결말 · 소식: 바르탄이 경계에 먹혔다. 영지의 깃발은 펄럭이던 모양대로 멈췄다. 빠져나온 이들은 칼레단 쪽으로 걷는다. / 신전마다 종이 저절로 한 번 울렸다. 어디서는 누가 처음으로 죽었고, 식구들은 울면서 고마워했다.((`bruna_goddess_released` 또는 `olune_released`)) / 올루네의 신상들이 눈을 감았다. 깎은 사람들은 원래 뜨고 있었다고 한다.((`olune_given_to_king` 또는 `bruna_voice_embraced`)) / 길에서 죽어 가던 사람들이 같은 꿈을 꾸었다. 브루나라는 사람이 손을 잡고 있었다고 한다.(`bruna_mantle_taken`) | 켜짐 `bell_5` | [`bell_5`](../10_World_State_and_Flags/flags_abc.md#bell_5) → 대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md); 대화 [ose_healer/greet](../04_Dialogue_Database/ose_healer.md#node-greet) 선택지 2; [호박 평원](../02_World_and_Maps/amber_fields.md)의 [할다](../03_NPC_Database/halda.md)(`halda`)(막힘); [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 경계가 서 있던 자리 `border_gone` 등 12곳 | `data/content/bells.json:165` |
+| 일곱 번의 종 | 조건이 맞은 뒤 맵을 옮기거나 깃발이 바뀔 때 | `last_night_seen` | 마지막 야영 · 소식: 하루장터가 문을 닫았다. 빚꾼들이 마지막 모래를 나눠 갖고, 아무도 더 달라고 하지 않았다.(`lm_market_freed`) / 하루장터가 하루를 통째로 문 닫았다. 저울을 광장으로 옮긴다고 한다.(꺼짐(`lm_market_freed`)) / 칼레단 광장에 사람이 찬다. 서로 어디서 왔는지는 묻는데, 얼마나 있을 건지는 묻지 않는다. / 종골의 물이 빠진 자리에 누가 보리를 뿌렸다. 싹이 나려면 해가 져야 한다는 것을 아는 사람이다.((`db_bell_right` 또는 `db_bell_broken`)) | 켜짐 `bell_6` | [`bell_6`](../10_World_State_and_Flags/flags_abc.md#bell_6) → [왕도 칼레단](../02_World_and_Maps/calledan.md) 화면 `mood0` | `data/content/bells.json:209` |
+| 일곱 번의 종 | 조건이 맞은 뒤 맵을 옮기거나 깃발이 바뀔 때 | (`act3_vesperon_fell` 또는 `act3_vesperon_yielded` 또는 `act3_sided_with_vesperon` 또는 `act3_claimed_seat` 또는 `act3_walked_away`) | 해시계탑 꼭대기 · 소식:  | 켜짐 `bell_7` | — | `data/content/bells.json:253` |
 | 낙인의 힘을 얻음 | 깃발이 켜지면 | `mark_spread_1` | 멈춘 숨 — 긴 휴식마다 한 번, 쓰러질 피해를 받아도 HP 1로 버틴다. 정원의 노인이 그 싸움을 안다. | — | — | `data/content/brand_powers.json:5` |
 | 낙인의 힘을 얻음 | 깃발이 켜지면 | `mark_spread_2` | 저녁 걸음 — 보너스 행동. 짧은 휴식마다 한 번, 6칸 안의 밝지 않은 빈 칸으로 순간 이동한다. | — | — | `data/content/brand_powers.json:9` |
 | 낙인의 힘을 얻음 | 깃발이 켜지면 | `mark_spread_3` | 호박 시선 — 보너스 행동. 긴 휴식마다 한 번, 12칸 안 적의 다음 한 턴을 빼앗는다(지혜 내성). | — | — | `data/content/brand_powers.json:13` |

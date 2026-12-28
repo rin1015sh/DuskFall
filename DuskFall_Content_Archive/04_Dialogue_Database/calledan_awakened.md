@@ -16,9 +16,9 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [쉼터에서 깨어난 이](../03_NPC_Database/calledan__procession_0.md)에게 말 걸기(칸 26,122) | `house_kept_freed` | `data/maps/calledan.json:3624` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [쉼터에서 깨어난 이](../03_NPC_Database/calledan__procession_0.md)에게 말 걸기(칸 27,124) | `house_kept_freed` | `data/maps/calledan.json:3636` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [쉼터에서 깨어난 이](../03_NPC_Database/calledan__procession_0.md)에게 말 걸기(칸 25,120) | `house_kept_freed` | `data/maps/calledan.json:3648` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [쉼터에서 깨어난 이](../03_NPC_Database/calledan__procession_0.md)에게 말 걸기(칸 26,122) | `house_kept_freed` | `data/maps/calledan.json:3626` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [쉼터에서 깨어난 이](../03_NPC_Database/calledan__procession_0.md)에게 말 걸기(칸 27,124) | `house_kept_freed` | `data/maps/calledan.json:3638` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [쉼터에서 깨어난 이](../03_NPC_Database/calledan__procession_0.md)에게 말 걸기(칸 25,120) | `house_kept_freed` | `data/maps/calledan.json:3650` |
 | [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [쉼터에서 깨어난 노인](../03_NPC_Database/calledan__inn_elder.md)에게 말 걸기(칸 19,113) | `house_kept_freed` | `data/maps/calledan.json:794` |
 
 ## 시작 노드

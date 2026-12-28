@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [보룬](../03_NPC_Database/gs_borun.md)에게 말 걸기(칸 31,31) | 꺼짐(`gs_met`) 그리고 꺼짐(`dead_gs_borun`) | `data/maps/giant_stair.json:49` |
-| [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [보룬](../03_NPC_Database/gs_borun.md)에게 말 걸기(칸 27,13) | `gs_met` 그리고 꺼짐(`dead_gs_borun`) | `data/maps/giant_stair.json:61` |
+| [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [보룬](../03_NPC_Database/gs_borun.md)에게 말 걸기(칸 31,31) | 꺼짐(`gs_met`) 그리고 꺼짐(`dead_gs_borun`) | `data/maps/giant_stair.json:51` |
+| [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [보룬](../03_NPC_Database/gs_borun.md)에게 말 걸기(칸 27,13) | `gs_met` 그리고 꺼짐(`dead_gs_borun`) | `data/maps/giant_stair.json:63` |
 
 ## 시작 노드
 

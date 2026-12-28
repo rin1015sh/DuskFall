@@ -13,7 +13,7 @@
 | 대화 | 가능 |
 | 거래 | 없음 |
 | 죽을 수 있는가 | 생물로 배치되어 공격할 수 있다(중립이면 범죄로 처리 — `scripts/rules/law.gd`). 죽으면 [`dead_nl_cornel`](../10_World_State_and_Flags/flags_def.md#dead_nl_cornel)이(가) 켜진다. |
-| 관련 퀘스트 | [빈 이름표](../05_Quest_Database/sq_two_blanks.md)(퀘스트 단계 met, 퀘스트 단계 named (완료), 퀘스트 단계 told, 퀘스트 단계 unnamed (완료), 퀘스트 시작) |
+| 관련 퀘스트 | [빈 이름표](../05_Quest_Database/sq_two_blanks.md)(퀘스트 단계 lost (실패), 퀘스트 단계 met, 퀘스트 단계 named (완료), 퀘스트 단계 told, 퀘스트 단계 unnamed (완료), 퀘스트 시작) |
 | 실행 확인 | 줄거리 시뮬레이션 side, side_fight |
 
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
@@ -36,7 +36,7 @@
 
 | 깃발 | 바뀌는 콘텐츠 |
 |---|---|
-| [`dead_nl_cornel`](../10_World_State_and_Flags/flags_def.md#dead_nl_cornel) | [이름의 서고](../02_World_and_Maps/name_library.md)의 [이름 없는 남자](../03_NPC_Database/nl_cornel.md)(`nl_cornel`) — 인물·적 등장 조건(꺼져 있어야 함)<br>에필로그 `byroads/nl_verdict` — 에필로그 장면(꺼져 있어야 함) |
+| [`dead_nl_cornel`](../10_World_State_and_Flags/flags_def.md#dead_nl_cornel) | [이름의 서고](../02_World_and_Maps/name_library.md)의 [이름 없는 남자](../03_NPC_Database/nl_cornel.md)(`nl_cornel`) — 인물·적 등장 조건(꺼져 있어야 함)<br>퀘스트 [빈 이름표](../05_Quest_Database/sq_two_blanks.md) — 퀘스트 단계 lost (실패)<br>에필로그 `byroads/nl_verdict` — 에필로그 장면(꺼져 있어야 함) |
 
 ## 상황별 대사 전문
 

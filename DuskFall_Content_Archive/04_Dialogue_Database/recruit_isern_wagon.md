@@ -2,7 +2,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 화자 | 이세른 몰라스 / Isern Mollas |
+| 화자 | 이세른 몰라스 / Isern Molas |
 | 인물 | [이세른 몰라스](../03_NPC_Database/isern.md) |
 | 상태 | **구현 완료** |
 | 맵 | [언덕길](../02_World_and_Maps/ember_road.md) |

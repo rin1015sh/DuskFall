@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [가마 속의 아이 토비](../03_NPC_Database/charcoal_wood__tobi.md)에게 말 걸기(칸 39,31) | `cw_kiln_cold` 그리고 꺼짐(`cw_tobi_home`) | `data/maps/charcoal_wood.json:94` |
-| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [토비](../03_NPC_Database/charcoal_wood__tobi_home.md)에게 말 걸기(칸 29,31) | `cw_tobi_home` | `data/maps/charcoal_wood.json:106` |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [가마 속의 아이 토비](../03_NPC_Database/charcoal_wood__tobi.md)에게 말 걸기(칸 39,31) | `cw_kiln_cold` 그리고 꺼짐(`cw_tobi_home`) | `data/maps/charcoal_wood.json:99` |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [토비](../03_NPC_Database/charcoal_wood__tobi_home.md)에게 말 걸기(칸 29,31) | `cw_tobi_home` | `data/maps/charcoal_wood.json:111` |
 
 ## 시작 노드
 

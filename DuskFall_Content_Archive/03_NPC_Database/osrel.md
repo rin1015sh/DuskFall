@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 76,75 | `osrel_square` | 중립 | 꺼짐(`dead_osrel`) 그리고 꺼짐(`square_blocked`) | [st_osrel_square](../04_Dialogue_Database/st_osrel_square.md) | `data/maps/calledan.json:3370` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 76,75 | `osrel_square` | 중립 | 꺼짐(`dead_osrel`) 그리고 꺼짐(`square_blocked`) | [st_osrel_square](../04_Dialogue_Database/st_osrel_square.md) | `data/maps/calledan.json:3372` |
 | [옛 천문관](../02_World_and_Maps/old_observatory.md) | (이름 없는 구역 `calc_room`) > 계산실 | 134,4 | `osrel` | 적 | 항상 | — | `data/maps/old_observatory.json:431` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/grave_keeper.webp`
@@ -71,7 +71,7 @@
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/osrel.md#node-greet) | 시작 | 벽을 긁던 분필 소리가 멎습니다. 벽을 보고 있던 엘프가 천천히 돌아섭니다. 얼마나 썼는지 손끝이 온통 하얗습니다. 「[surprise]…이세른? 계산이 틀렸어. [tremble]틀렸다고.[/tremble] 15년째 다시 하고 있는데, 답이 같아.[/surprise]」 | `refuse`, `yield` |
-| [yield](../04_Dialogue_Database/osrel.md#node-yield) | `greet` 1번 성공; `greet` 2번 성공 | 이세른: 「오스렐. 네 셈은 맞았어. [slow]틀린 건 그걸 자랑스러워한 나야.[/slow]」 오스렐이 분필을 떨어뜨리고 소리 없이 웁니다. 다른 마법사들의 손도 하나둘 멎습니다. 「[tired]…그럼 이제, [whisper]그만 써도 되나.[/whisper][/tired]」 그러고는 벽에서 물러나 바닥에 주저앉습니다. | 끝 |
+| [yield](../04_Dialogue_Database/osrel.md#node-yield) | `greet` 1번 성공; `greet` 2번 성공; `greet` 4번 | 이세른: 「오스렐. 네 셈은 맞았어. [slow]틀린 건 그걸 자랑스러워한 나야.[/slow]」 오스렐이 분필을 떨어뜨리고 소리 없이 웁니다. 다른 마법사들의 손도 하나둘 멎습니다. 「[tired]…그럼 이제, [whisper]그만 써도 되나.[/whisper][/tired]」 그러고는 벽에서 물러나 바닥에 주저앉습니다. | 끝 |
 | [refuse](../04_Dialogue_Database/osrel.md#node-refuse) | `greet` 1번 실패; `greet` 2번 실패; `greet` 3번 | 「[angry]아니야. [tremble]아니야![/tremble] 넌 이세른이 아니야. 이세른이라면 틀렸다고 했을 거야.[/angry]」 벽의 숫자들이 황혼빛으로 타오릅니다. 「[shout]지우지 마! 거의 다 됐어![/shout]」 | 끝 |
 
 ## 다른 사람의 대화에서 하는 말

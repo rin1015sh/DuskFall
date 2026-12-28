@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) 그 자리의 사람에게 말 걸기(칸 33,33) | (`cw_free` 또는 `cw_deal` 또는 `cw_drove` 또는 `dead_cw_captain`) | `data/maps/charcoal_wood.json:261` |
-| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) 그 자리의 사람에게 말 걸기(칸 34,32) | (`cw_free` 또는 `cw_deal` 또는 `cw_drove` 또는 `dead_cw_captain`) | `data/maps/charcoal_wood.json:271` |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) 그 자리의 사람에게 말 걸기(칸 33,33) | (`cw_free` 또는 `cw_deal` 또는 `cw_drove` 또는 `dead_cw_captain`) | `data/maps/charcoal_wood.json:266` |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) 그 자리의 사람에게 말 걸기(칸 34,32) | (`cw_free` 또는 `cw_deal` 또는 `cw_drove` 또는 `dead_cw_captain`) | `data/maps/charcoal_wood.json:276` |
 
 ## 시작 노드
 

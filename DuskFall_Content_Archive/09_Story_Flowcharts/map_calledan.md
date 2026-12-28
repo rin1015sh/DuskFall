@@ -2,7 +2,7 @@
 
 [왕도 칼레단](../02_World_and_Maps/calledan.md)에서 켜지는 깃발 가운데 퀘스트나 에필로그가 읽는 것만 그렸다. 마름모는 대화, 노란 칸은 깃발, 초록은 퀘스트 완료·실패, 보라는 에필로그 장면, 점선은 조건이다. 화살표 글은 고르는 말이다.
 
-화살표 글은 그 결과로 가는 가장 짧은 길에서 마지막으로 고르는 말과 그 길의 마지막 판정이다. 다른 길은 대화 문서에 있다. 화살표 139개의 근거 줄은 [story_edges.json](story_edges.json)에 있다.
+화살표 글은 그 결과로 가는 가장 짧은 길에서 마지막으로 고르는 말과 그 길의 마지막 판정이다. 다른 길은 대화 문서에 있다. 화살표 143개의 근거 줄은 [story_edges.json](story_edges.json)에 있다.
 
 ```mermaid
 flowchart LR
@@ -65,64 +65,68 @@ flowchart LR
   n50(["lc_done"]):::flag
   n51(["lc_met"]):::flag
   n52(["observatory_calmed"]):::flag
-  n53["왕도 칼레단의 다리야( dariya_square )<br/> dariya_square  죽음"]:::fight
-  n54(["dead_dariya"]):::flag
-  n55["왕도 칼레단의 다리야( dariya_gate )<br/> dariya_gate  죽음"]:::fight
-  n56(["빌린 하루<br/>시작"]):::quest
-  n57["왕도 칼레단의 테반 루크( teven )<br/> teven  죽음"]:::fight
-  n58(["dead_teven"]):::flag
-  n59(["lamplighter_yielded"]):::flag
-  n60(["knows_teven_why"]):::flag
-  n61(["first_anchor_kept"]):::flag
-  n62(["leonic_kept_tithe"]):::flag
-  n63(["에필로그<br/>leonic/leonic_5"]):::epi
-  n64(["에필로그<br/>leonic/leonic_6"]):::epi
-  n65(["lc_quest"]):::flag
-  n66{"자동 장면<br/>lg_well"}:::dlg
-  n67(["lg_knock"]):::flag
-  n68["왕도 칼레단 살펴보기 탑 마당의 마른 우물  gaol_well…<br/>살펴보기 성공"]:::dlg
-  n69{"수금 수사 페넬<br/>fenel_last"}:::dlg
-  n70(["fenel_mother_woke"]):::flag
-  n71(["에필로그<br/>byroads/fenel_mother"]):::epi
-  n72(["fenel_named"]):::flag
-  n73(["에필로그<br/>byroads/fenel_name"]):::epi
-  n74{"오렐 수사<br/>calledan_inn_orel"}:::dlg
-  n75(["orel_turned"]):::flag
-  n76(["에필로그<br/>byroads/orel_beds"]):::epi
-  n77(["greyear_tunnel_map<br/>회색귀 옛 굴에서"]):::flag
-  n78(["act1_refugees_given<br/>바르탄 영지에서"]):::flag
-  n79(["act1_refugees_saved<br/>바르탄 영지에서"]):::flag
-  n80(["act1_odric_blackmailed<br/>바르탄 영지에서"]):::flag
-  n81(["vartan_last_page<br/>바르탄, 먹힌 뒤에서"]):::flag
-  n82(["vs_lamp_carried<br/>바르탄, 먹힌 뒤에서"]):::flag
-  n83(["vartan_mother_letter<br/>바르탄, 먹힌 뒤에서"]):::flag
-  n84(["house_protected<br/>저녁의 집 본원에서"]):::flag
-  n85(["house_seized<br/>저녁의 집 본원에서"]):::flag
-  n86(["isern_memory_restored<br/>옛 천문관에서"]):::flag
-  n87(["ashcloak_allied<br/>호박 평원에서"]):::flag
-  n88(["seventh_anchor_cut<br/>일곱째 관문에서"]):::flag
-  n89(["lg_gate_up<br/>빛 없는 옥에서"]):::flag
-  n90(["lg_fled<br/>빛 없는 옥에서"]):::flag
-  n91(["lg_free_vera<br/>빛 없는 옥에서"]):::flag
-  n92(["lg_saved_3<br/>빛 없는 옥에서"]):::flag
-  n93(["lg_saved_6<br/>빛 없는 옥에서"]):::flag
-  n94(["lg_saved_1<br/>빛 없는 옥에서"]):::flag
-  n95(["dn_bro<br/>하루장터에서"]):::flag
-  n96(["dn_done<br/>하루장터에서"]):::flag
-  n97(["rw_sent<br/>하루장터에서"]):::flag
-  n98(["rw_own<br/>하루장터에서"]):::flag
-  n99(["rw_met<br/>하루장터에서"]):::flag
-  n100(["rw_told<br/>하루장터에서"]):::flag
-  n101(["wn_grandpa<br/>하루장터에서"]):::flag
-  n102(["wn_home<br/>잿개울 골짜기에서"]):::flag
-  n103(["wn_done<br/>잿개울 골짜기에서"]):::flag
-  n104(["house_kept_freed<br/>저녁의 집 본원에서"]):::flag
-  n105(["fenel_shared<br/>빛 없는 옥에서"]):::flag
-  n106(["fenel_beaten<br/>빛 없는 옥에서"]):::flag
-  n107(["fenel_seeks_self<br/>하루장터에서"]):::flag
-  n108(["tis_mother_exposed<br/>호박 평원에서"]):::flag
-  n109(["goblins_resettled<br/>잿개울 골짜기에서"]):::flag
-  n110(["orel_letters_read<br/>저녁의 집 본원에서"]):::flag
+  n53["왕도 칼레단의 오드릭 바르탄( odric )<br/> odric  죽음"]:::fight
+  n54(["dead_odric"]):::flag
+  n55["왕도 칼레단의 다리야( dariya_square )<br/> dariya_square  죽음"]:::fight
+  n56(["dead_dariya"]):::flag
+  n57["왕도 칼레단의 다리야( dariya_gate )<br/> dariya_gate  죽음"]:::fight
+  n58(["빌린 하루<br/>시작"]):::quest
+  n59["왕도 칼레단의 눈먼 셀마( lc_selma )<br/> lc_selma  죽음"]:::fight
+  n60(["dead_selma"]):::flag
+  n61["왕도 칼레단의 테반 루크( teven )<br/> teven  죽음"]:::fight
+  n62(["dead_teven"]):::flag
+  n63(["lamplighter_yielded"]):::flag
+  n64(["knows_teven_why"]):::flag
+  n65(["first_anchor_kept"]):::flag
+  n66(["leonic_kept_tithe"]):::flag
+  n67(["에필로그<br/>leonic/leonic_5"]):::epi
+  n68(["에필로그<br/>leonic/leonic_6"]):::epi
+  n69(["lc_quest"]):::flag
+  n70{"자동 장면<br/>lg_well"}:::dlg
+  n71(["lg_knock"]):::flag
+  n72["왕도 칼레단 살펴보기 탑 마당의 마른 우물  gaol_well…<br/>살펴보기 성공"]:::dlg
+  n73{"수금 수사 페넬<br/>fenel_last"}:::dlg
+  n74(["fenel_mother_woke"]):::flag
+  n75(["에필로그<br/>byroads/fenel_mother"]):::epi
+  n76(["fenel_named"]):::flag
+  n77(["에필로그<br/>byroads/fenel_name"]):::epi
+  n78{"오렐 수사<br/>calledan_inn_orel"}:::dlg
+  n79(["orel_turned"]):::flag
+  n80(["에필로그<br/>byroads/orel_beds"]):::epi
+  n81(["greyear_tunnel_map<br/>회색귀 옛 굴에서"]):::flag
+  n82(["act1_refugees_given<br/>바르탄 영지에서"]):::flag
+  n83(["act1_refugees_saved<br/>바르탄 영지에서"]):::flag
+  n84(["act1_odric_blackmailed<br/>바르탄 영지에서"]):::flag
+  n85(["vartan_last_page<br/>바르탄, 먹힌 뒤에서"]):::flag
+  n86(["vs_lamp_carried<br/>바르탄, 먹힌 뒤에서"]):::flag
+  n87(["vartan_mother_letter<br/>바르탄, 먹힌 뒤에서"]):::flag
+  n88(["house_protected<br/>저녁의 집 본원에서"]):::flag
+  n89(["house_seized<br/>저녁의 집 본원에서"]):::flag
+  n90(["isern_memory_restored<br/>옛 천문관에서"]):::flag
+  n91(["ashcloak_allied<br/>호박 평원에서"]):::flag
+  n92(["seventh_anchor_cut<br/>일곱째 관문에서"]):::flag
+  n93(["lg_gate_up<br/>빛 없는 옥에서"]):::flag
+  n94(["lg_fled<br/>빛 없는 옥에서"]):::flag
+  n95(["lg_free_vera<br/>빛 없는 옥에서"]):::flag
+  n96(["lg_saved_3<br/>빛 없는 옥에서"]):::flag
+  n97(["lg_saved_6<br/>빛 없는 옥에서"]):::flag
+  n98(["lg_saved_1<br/>빛 없는 옥에서"]):::flag
+  n99(["dn_bro<br/>하루장터에서"]):::flag
+  n100(["dn_done<br/>하루장터에서"]):::flag
+  n101(["rw_sent<br/>하루장터에서"]):::flag
+  n102(["rw_own<br/>하루장터에서"]):::flag
+  n103(["rw_met<br/>하루장터에서"]):::flag
+  n104(["rw_told<br/>하루장터에서"]):::flag
+  n105(["wn_grandpa<br/>하루장터에서"]):::flag
+  n106(["wn_home<br/>잿개울 골짜기에서"]):::flag
+  n107(["wn_done<br/>잿개울 골짜기에서"]):::flag
+  n108(["house_kept_freed<br/>저녁의 집 본원에서"]):::flag
+  n109(["fenel_shared<br/>빛 없는 옥에서"]):::flag
+  n110(["fenel_beaten<br/>빛 없는 옥에서"]):::flag
+  n111(["fenel_seeks_self<br/>하루장터에서"]):::flag
+  n112(["tis_mother_exposed<br/>호박 평원에서"]):::flag
+  n113(["goblins_resettled<br/>잿개울 골짜기에서"]):::flag
+  n114(["orel_letters_read<br/>저녁의 집 본원에서"]):::flag
   n0 --> n1
   n1 --> n2
   n3 --> n4
@@ -201,67 +205,71 @@ flowchart LR
   n15 -->|"이세른, 저 마법사들 중에 오스렐이 …"| n52
   n52 --> n17
   n53 --> n54
-  n55 --> n54
-  n54 --> n56
-  n57 --> n58
-  n58 --> n38
-  n7 -->|"카일렌 모르. 궁정 점등관. 해 질 … 판정 설득(매력) DC 20"| n59
-  n59 --> n17
-  n36 -->|"장의사는 아니에요. 왜 이 자리에 자…"| n60
-  n60 --> n38
-  n36 -->|"줄자는 다음에요. 조금만 더 붙들고 …"| n61
-  n61 --> n38
-  n7 -->|"레오닉, 아버지가 하던 대로 해요. …"| n62
-  n62 --> n9
-  n62 --> n63
-  n62 --> n64
-  n49 -->|"저 손님들은 누구라고 했죠?"| n65
-  n65 --> n41
-  n66 -->|"(밧줄을 살핀다)"| n67
-  n68 --> n67
-  n67 --> n31
-  n69 -->|"첫 줄 사람들, 깨어났어요. 장부엔 …"| n70
-  n70 --> n71
-  n69 -->|"첫 줄 사람들, 깨어났어요. 장부엔 …"| n72
-  n69 -->|"그 줄에 이름을 적어요. 당신 손으로…"| n72
-  n72 --> n73
-  n74 -->|"그럼 한 통만 더 써 줘요. '아무 …"| n75
-  n74 -->|"우리가 쉬기를 바랐죠. 진심으로. 판정 통찰(지혜) DC 12"| n75
-  n75 --> n76
-  n77 -.->|"조건"| n7
-  n78 -.->|"조건"| n12
-  n79 -.->|"조건"| n12
-  n80 -.->|"조건"| n12
-  n81 -.->|"조건"| n12
+  n54 --> n14
+  n55 --> n56
+  n57 --> n56
+  n56 --> n58
+  n59 --> n60
+  n60 --> n41
+  n61 --> n62
+  n62 --> n38
+  n7 -->|"카일렌 모르. 궁정 점등관. 해 질 … 판정 설득(매력) DC 20"| n63
+  n63 --> n17
+  n36 -->|"장의사는 아니에요. 왜 이 자리에 자…"| n64
+  n64 --> n38
+  n36 -->|"줄자는 다음에요. 조금만 더 붙들고 …"| n65
+  n65 --> n38
+  n7 -->|"레오닉, 아버지가 하던 대로 해요. …"| n66
+  n66 --> n9
+  n66 --> n67
+  n66 --> n68
+  n49 -->|"저 손님들은 누구라고 했죠?"| n69
+  n69 --> n41
+  n70 -->|"(밧줄을 살핀다)"| n71
+  n72 --> n71
+  n71 --> n31
+  n73 -->|"첫 줄 사람들, 깨어났어요. 장부엔 …"| n74
+  n74 --> n75
+  n73 -->|"첫 줄 사람들, 깨어났어요. 장부엔 …"| n76
+  n73 -->|"그 줄에 이름을 적어요. 당신 손으로…"| n76
+  n76 --> n77
+  n78 -->|"그럼 한 통만 더 써 줘요. '아무 …"| n79
+  n78 -->|"우리가 쉬기를 바랐죠. 진심으로. 판정 통찰(지혜) DC 12"| n79
+  n79 --> n80
+  n81 -.->|"조건"| n7
   n82 -.->|"조건"| n12
   n83 -.->|"조건"| n12
-  n84 -.->|"조건"| n15
-  n85 -.->|"조건"| n15
-  n86 -.->|"조건"| n15
-  n87 -.->|"조건"| n15
+  n84 -.->|"조건"| n12
+  n85 -.->|"조건"| n12
+  n86 -.->|"조건"| n12
+  n87 -.->|"조건"| n12
   n88 -.->|"조건"| n15
-  n89 -.->|"조건"| n29
-  n90 -.->|"조건"| n29
-  n91 -.->|"조건"| n29
-  n92 -.->|"조건"| n29
+  n89 -.->|"조건"| n15
+  n90 -.->|"조건"| n15
+  n91 -.->|"조건"| n15
+  n92 -.->|"조건"| n15
   n93 -.->|"조건"| n29
   n94 -.->|"조건"| n29
-  n95 -.->|"조건"| n39
-  n96 -.->|"조건"| n39
-  n97 -.->|"조건"| n42
-  n98 -.->|"조건"| n42
-  n99 -.->|"조건"| n42
-  n100 -.->|"조건"| n42
-  n101 -.->|"조건"| n47
-  n102 -.->|"조건"| n47
-  n103 -.->|"조건"| n47
-  n104 -.->|"조건"| n69
-  n105 -.->|"조건"| n69
-  n106 -.->|"조건"| n69
-  n107 -.->|"조건"| n69
-  n108 -.->|"조건"| n74
-  n109 -.->|"조건"| n74
-  n110 -.->|"조건"| n74
+  n95 -.->|"조건"| n29
+  n96 -.->|"조건"| n29
+  n97 -.->|"조건"| n29
+  n98 -.->|"조건"| n29
+  n99 -.->|"조건"| n39
+  n100 -.->|"조건"| n39
+  n101 -.->|"조건"| n42
+  n102 -.->|"조건"| n42
+  n103 -.->|"조건"| n42
+  n104 -.->|"조건"| n42
+  n105 -.->|"조건"| n47
+  n106 -.->|"조건"| n47
+  n107 -.->|"조건"| n47
+  n108 -.->|"조건"| n73
+  n109 -.->|"조건"| n73
+  n110 -.->|"조건"| n73
+  n111 -.->|"조건"| n73
+  n112 -.->|"조건"| n78
+  n113 -.->|"조건"| n78
+  n114 -.->|"조건"| n78
 ```
 
 ## 이 그림의 대화

@@ -16,7 +16,7 @@
 **단검** / Dagger — simple_melee · 구현 완료
 
 - 값 16 gp · 무게 0.45 kg · 수치 damage=1d4, damage_type=piercing, properties=["finesse", "light", "thrown"], range_tiles=[12, 12]
-- 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 시체 — 미오 `mio` — 조건: `bell_3` 그리고 `act1_refugees_saved` 그리고 (`bruna_voice_answered` 또는 `bruna_voice_refused`); [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 꼬마 고블린 모기 `midge`; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 고블린 졸개 3명(총 ×3); [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md): 시체 — 바느질하는 고블린 니트 `cw_goblin_sew` — 조건: 꺼짐(`cw_drove`); [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md): 시체 — 고블린 아이 모그 `mog_rock` — 조건: 꺼짐(`ff_mog_home`); [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md): 시체 — 모그 `mog_tent` — 조건: `ff_mog_home`; [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md): 시체 — 보모 할멈 뭅 `mup` — 조건: 꺼짐(`dead_ff_mup`); [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md): 시체 — 잠든 채 걷는 핍 `pib` — 조건: 꺼짐(`gw_kids_moved`) 그리고 꺼짐(`dead_pib`); [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md): 시체 — 핍 `pib_well` — 조건: `gw_kids_moved` 그리고 꺼짐(`dead_pib`); [바르탄 영지](../02_World_and_Maps/vartan_march.md): 시체 — 사슬에 묶인 회색귀 3명(총 ×3); 상점 「캠프 보급관」 재고; 시작 장비(워락)
+- 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 시체 — 미오 `mio` — 조건: `bell_3` 그리고 `act1_refugees_saved` 그리고 (`bruna_voice_answered` 또는 `bruna_voice_refused`); [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 코볼트 전사 4명(총 ×4); [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 꼬마 고블린 모기 `midge`; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 고블린 졸개 3명(총 ×3); [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md): 시체 — 바느질하는 고블린 니트 `cw_goblin_sew` — 조건: 꺼짐(`cw_drove`); [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md): 시체 — 고블린 아이 모그 `mog_rock` — 조건: 꺼짐(`ff_mog_home`); [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md): 시체 — 모그 `mog_tent` — 조건: `ff_mog_home`; [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md): 시체 — 보모 할멈 뭅 `mup` — 조건: 꺼짐(`dead_ff_mup`); [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md): 시체 — 잠든 채 걷는 핍 `pib` — 조건: 꺼짐(`gw_kids_moved`) 그리고 꺼짐(`dead_pib`); [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md): 시체 — 핍 `pib_well` — 조건: `gw_kids_moved` 그리고 꺼짐(`dead_pib`); [바르탄 영지](../02_World_and_Maps/vartan_march.md): 시체 — 사슬에 묶인 회색귀 3명(총 ×3); 상점 「캠프 보급관」 재고; 시작 장비(워락)
 - 개발용 맵에만 있는 자리: forest_ford
 - 쓰는 곳: 장비하면 효과
 - 아이콘 `assets/icons/items.png#4(x=192,y=0,48px)` · 원본 `data/content/weapons.json:22`
@@ -77,10 +77,10 @@
 
 ### sickle
 
-**낫** / Sickle — simple_melee · 사용되지 않음
+**낫** / Sickle — simple_melee · 구현 완료
 
 - 값 10 gp · 무게 0.91 kg · 수치 damage=1d4, damage_type=slashing, properties=["light"]
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `av_kobolds_crate` · 상점 무작위 진열 후보(빚꾼들의 장, 레나의 베틀 가게)
 - 쓰는 곳: 장비하면 효과
 - 아이콘 `assets/icons/items.png#29(x=1392,y=0,48px)` · 원본 `data/content/weapons.json:160`
 
@@ -95,10 +95,10 @@
 
 ### dart
 
-**다트** / Dart — simple_ranged · 사용되지 않음
+**다트** / Dart — simple_ranged · 구현 완료
 
 - 값 0.05 gp · 무게 0.11 kg · 수치 damage=1d4, damage_type=piercing, properties=["finesse", "thrown"], range_tiles=[12, 12]
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(빚꾼들의 장, 레나의 베틀 가게)
 - 쓰는 곳: 장비하면 효과
 - 아이콘 `assets/icons/items.png#5(x=240,y=0,48px)` · 원본 `data/content/weapons.json:200`
 
@@ -132,28 +132,28 @@
 
 ### battleaxe
 
-**전투도끼** / Battleaxe — martial_melee · 사용되지 않음
+**전투도끼** / Battleaxe — martial_melee · 구현 완료
 
 - 값 50 gp · 무게 1.81 kg · 수치 damage=1d8, damage_type=slashing, properties=["versatile"], versatile_damage=1d10
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(빚꾼들의 장, 레나의 베틀 가게)
 - 쓰는 곳: 장비하면 효과
 - 아이콘 `assets/icons/items.png#0(x=0,y=0,48px)` · 원본 `data/content/weapons.json:291`
 
 ### flail
 
-**도리깨** / Flail — martial_melee · 사용되지 않음
+**도리깨** / Flail — martial_melee · 구현 완료
 
 - 값 50 gp · 무게 0.91 kg · 수치 damage=1d8, damage_type=bludgeoning
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md): 물체·상자 `cw_gnolls_crate` · 상점 무작위 진열 후보(빚꾼들의 장, 레나의 베틀 가게)
 - 쓰는 곳: 장비하면 효과
 - 아이콘 `assets/icons/items.png#6(x=288,y=0,48px)` · 원본 `data/content/weapons.json:309`
 
 ### glaive
 
-**글레이브** / Glaive — martial_melee · 사용되지 않음
+**글레이브** / Glaive — martial_melee · 구현 완료
 
 - 값 65 gp · 무게 2.72 kg · 수치 damage=1d10, damage_type=slashing, properties=["heavy", "reach", "two_handed"]
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md): 물체·상자 `gw_green_dragon_chest`(잠김 DC 15) · 상점 무작위 진열 후보(느린 해 여관 물건, 빚꾼들의 장, 조합 가게, 조합 가게(지분 가진 이))
 - 쓰는 곳: 장비하면 효과
 - 아이콘 `assets/icons/items.png#7(x=336,y=0,48px)` · 원본 `data/content/weapons.json:324`
 
@@ -195,37 +195,37 @@
 
 ### maul
 
-**대형 망치** / Maul — martial_melee · 사용되지 않음
+**대형 망치** / Maul — martial_melee · 구현 완료
 
 - 값 30 gp · 무게 4.54 kg · 수치 damage=2d6, damage_type=bludgeoning, properties=["heavy", "two_handed"]
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: [고갯길](../02_World_and_Maps/high_pass.md): 물체·상자 `hp_troll_crate` · 상점 무작위 진열 후보(느린 해 여관 물건, 빚꾼들의 장, 조합 가게, 조합 가게(지분 가진 이))
 - 쓰는 곳: 장비하면 효과
 - 아이콘 `assets/icons/items.png#21(x=1008,y=0,48px)` · 원본 `data/content/weapons.json:416`
 
 ### morningstar
 
-**모닝스타** / Morningstar — martial_melee · 사용되지 않음
+**모닝스타** / Morningstar — martial_melee · 구현 완료
 
 - 값 50 gp · 무게 1.81 kg · 수치 damage=1d8, damage_type=piercing
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md): 물체·상자 `cw_gnolls_crate` · 상점 무작위 진열 후보(빚꾼들의 장, 레나의 베틀 가게)
 - 쓰는 곳: 장비하면 효과
 - 아이콘 `assets/icons/items.png#22(x=1056,y=0,48px)` · 원본 `data/content/weapons.json:434`
 
 ### pike
 
-**장창** / Pike — martial_melee · 사용되지 않음
+**장창** / Pike — martial_melee · 구현 완료
 
 - 값 20 gp · 무게 8.16 kg · 수치 damage=1d10, damage_type=piercing, properties=["heavy", "reach", "two_handed"]
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md): 물체·상자 `ff_water_crate` · 상점 무작위 진열 후보(느린 해 여관 물건, 빚꾼들의 장, 조합 가게, 조합 가게(지분 가진 이))
 - 쓰는 곳: 장비하면 효과
 - 아이콘 `assets/icons/items.png#23(x=1104,y=0,48px)` · 원본 `data/content/weapons.json:449`
 
 ### rapier
 
-**레이피어** / Rapier — martial_melee · 사용되지 않음
+**레이피어** / Rapier — martial_melee · 구현 완료
 
 - 값 65 gp · 무게 0.91 kg · 수치 damage=1d8, damage_type=piercing, properties=["finesse"]
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(빚꾼들의 장, 레나의 베틀 가게)
 - 쓰는 곳: 장비하면 효과
 - 아이콘 `assets/icons/items.png#25(x=1200,y=0,48px)` · 원본 `data/content/weapons.json:468`
 
@@ -268,10 +268,10 @@
 
 ### war_pick
 
-**전쟁 곡괭이** / War Pick — martial_melee · 사용되지 않음
+**전쟁 곡괭이** / War Pick — martial_melee · 구현 완료
 
 - 값 50 gp · 무게 0.91 kg · 수치 damage=1d8, damage_type=piercing
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: [별배 무덤](../02_World_and_Maps/starwreck.md): 물체·상자 `sw_earth_crate` · 상점 무작위 진열 후보(느린 해 여관 물건, 빚꾼들의 장, 조합 가게, 조합 가게(지분 가진 이))
 - 쓰는 곳: 장비하면 효과
 - 아이콘 `assets/icons/items.png#33(x=48,y=48,48px)` · 원본 `data/content/weapons.json:562`
 
@@ -340,19 +340,19 @@
 
 ### studded_leather_armor
 
-**징 박은 가죽 갑옷** / Studded Leather Armor — light · 사용되지 않음
+**징 박은 가죽 갑옷** / Studded Leather Armor — light · 구현 완료
 
 - 값 100 gp · 무게 5.9 kg · 수치 ac_base=12
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(빚꾼들의 장, 레나의 베틀 가게)
 - 쓰는 곳: 장비하면 효과
 - 아이콘 `assets/icons/items.png#47(x=720,y=48,48px)` · 원본 `data/content/armor.json:45`
 
 ### hide_armor
 
-**생가죽 갑옷** / Hide Armor — medium · 사용되지 않음
+**생가죽 갑옷** / Hide Armor — medium · 구현 완료
 
 - 값 60 gp · 무게 5.4 kg · 수치 ac_base=12, dex_cap=2
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `av_kobolds_crate` · 상점 무작위 진열 후보(빚꾼들의 장, 레나의 베틀 가게)
 - 쓰는 곳: 장비하면 효과
 - 아이콘 `assets/icons/items.png#39(x=336,y=48,48px)` · 원본 `data/content/armor.json:65`
 
@@ -376,55 +376,55 @@
 
 ### breastplate
 
-**흉갑** / Breastplate — medium · 사용되지 않음
+**흉갑** / Breastplate — medium · 구현 완료
 
 - 값 100 gp · 무게 9 kg · 수치 ac_base=14, dex_cap=2
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: [올루네 사원](../02_World_and_Maps/olune_sanctum.md): 물체·상자 `os_chimera_chest`(잠김 DC 15) · 상점 무작위 진열 후보(느린 해 여관 물건, 빚꾼들의 장, 조합 가게, 조합 가게(지분 가진 이))
 - 쓰는 곳: 장비하면 효과
 - 아이콘 `assets/icons/items.png#35(x=144,y=48,48px)` · 원본 `data/content/armor.json:125`
 
 ### half_plate_armor
 
-**반판금 갑옷** / Half Plate Armor — medium · 사용되지 않음
+**반판금 갑옷** / Half Plate Armor — medium · 구현 완료
 
 - 값 180 gp · 무게 12 kg · 수치 ac_base=15, dex_cap=2, stealth_disadvantage=true
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: [고갯길](../02_World_and_Maps/high_pass.md): 물체·상자 `hp_troll_crate` · 상점 무작위 진열 후보(느린 해 여관 물건, 빚꾼들의 장, 조합 가게, 조합 가게(지분 가진 이))
 - 쓰는 곳: 장비하면 효과
 - 아이콘 `assets/icons/items.png#38(x=288,y=48,48px)` · 원본 `data/content/armor.json:145`
 
 ### ring_mail
 
-**고리 갑옷** / Ring Mail — heavy · 사용되지 않음
+**고리 갑옷** / Ring Mail — heavy · 구현 완료
 
 - 값 100 gp · 무게 17 kg · 수치 ac_base=14, stealth_disadvantage=true
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(빚꾼들의 장, 레나의 베틀 가게)
 - 쓰는 곳: 장비하면 효과
 - 아이콘 `assets/icons/items.png#43(x=528,y=48,48px)` · 원본 `data/content/armor.json:165`
 
 ### chain_mail
 
-**사슬 갑옷** / Chain Mail — heavy · 사용되지 않음
+**사슬 갑옷** / Chain Mail — heavy · 구현 완료
 
 - 값 130 gp · 무게 18 kg · 수치 ac_base=16, stealth_disadvantage=true
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `ca_devil_chest`(잠김 DC 20) · 상점 무작위 진열 후보(느린 해 여관 물건, 빚꾼들의 장, 조합 가게, 조합 가게(지분 가진 이))
 - 쓰는 곳: 장비하면 효과
 - 아이콘 `assets/icons/items.png#36(x=192,y=48,48px)` · 원본 `data/content/armor.json:185`
 
 ### splint_armor
 
-**부목 갑옷** / Splint Armor — heavy · 사용되지 않음
+**부목 갑옷** / Splint Armor — heavy · 구현 완료
 
 - 값 240 gp · 무게 19 kg · 수치 ac_base=17, stealth_disadvantage=true
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md): 물체·상자 `ff_white_dragon_chest`(잠김 DC 15) · 상점 무작위 진열 후보(느린 해 여관 물건, 빚꾼들의 장, 조합 가게, 조합 가게(지분 가진 이))
 - 쓰는 곳: 장비하면 효과
 - 아이콘 `assets/icons/items.png#46(x=672,y=48,48px)` · 원본 `data/content/armor.json:205`
 
 ### plate_armor
 
-**판금 갑옷** / Plate Armor — heavy · 사용되지 않음
+**판금 갑옷** / Plate Armor — heavy · 구현 완료
 
 - 값 400 gp · 무게 20 kg · 수치 ac_base=18, stealth_disadvantage=true
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: [거인의 돌계단](../02_World_and_Maps/giant_stair.md): 물체·상자 `gs_red_dragon_chest`(잠김 DC 20) · 상점 무작위 진열 후보(느린 해 여관 물건, 빚꾼들의 장, 조합 가게, 조합 가게(지분 가진 이))
 - 쓰는 곳: 장비하면 효과
 - 아이콘 `assets/icons/items.png#42(x=480,y=48,48px)` · 원본 `data/content/armor.json:225`
 

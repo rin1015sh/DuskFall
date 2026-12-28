@@ -27,9 +27,9 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 골짜기 남쪽 길목 | 79,125 | `torvan` | 동료 | 꺼짐(`torvan_recruited`) 그리고 꺼짐(`torvan_at_march`) | [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) | `data/maps/ashbrook_vale.json:683` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 골짜기 남쪽 길목 | 79,125 | `torvan` | 동료 | 꺼짐(`torvan_recruited`) 그리고 꺼짐(`torvan_at_march`) | [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) | `data/maps/ashbrook_vale.json:687` |
 | [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | (이름 없는 구역 `rine_spot`) > 일곱째 관문 광장 | 41,58 | `torvan_waiting` | 동료 | `torvan_left` 그리고 꺼짐(`torvan_daughter_woken`) 그리고 꺼짐(`seventh_anchor_cut`) | [torvan_rine_alone](../04_Dialogue_Database/torvan_rine_alone.md) | `data/maps/seventh_gate.json:915` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 86,105 | `torvan` | 동료 | 꺼짐(`torvan_recruited`) 그리고 꺼짐(`dead_torvan`) | [recruit_torvan_march](../04_Dialogue_Database/recruit_torvan_march.md) | `data/maps/vartan_march.json:637` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 86,105 | `torvan` | 동료 | 꺼짐(`torvan_recruited`) 그리고 꺼짐(`dead_torvan`) | [recruit_torvan_march](../04_Dialogue_Database/recruit_torvan_march.md) | `data/maps/vartan_march.json:642` |
 
 **이야기에 따라 옮겨 서는 자리**(파티가 보지 않을 때 옮긴다)
 
@@ -348,15 +348,15 @@
 
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
-| [greet](../04_Dialogue_Database/torvan_rine.md#node-greet) | `torvan_decides` 1번 | 관문 안쪽에 다섯 살쯤 된 아이가 서 있습니다. 문을 향해 손을 뻗은 채 [gold]호박빛[/gold]으로 굳었고, 바람에 날리던 머리끈도 그대로 멈춰 있습니다. 토르방이 그 앞에 무릎을 꿇습니다. 「[sad]…문이 닫히는 게 보였을 거다. 내가 보였을 거고. [slow]아빠가 문을 닫는 게.[/slow][/sad]」 | `left`, `shard`, `torvan_decides`, `woken` |
+| [greet](../04_Dialogue_Database/torvan_rine.md#node-greet) | `torvan_decides` 1번 | 관문 안쪽에 다섯 살쯤 된 아이가 서 있습니다. 문을 향해 손을 뻗은 채 [gold]호박빛[/gold]으로 굳었고, 바람에 날리던 머리끈도 그대로 멈춰 있습니다. 토르방이 그 앞에 무릎을 꿇습니다. 「[sad]…문이 닫히는 게 보였을 거다. 내가 보였을 거고. [slow]아빠가 문을 닫는 게.[/slow][/sad]」 | `left`, `shard`, `torvan_decides` |
 | [greet_cut](../04_Dialogue_Database/torvan_rine.md#node-greet_cut) | 시작 | 광장 전체가 다시 숨을 쉬기 시작합니다. 누군가는 울고, 누군가는 그 자리에 주저앉습니다. 관문 앞의 아이는 15년 전에 내딛던 걸음을 마저 내딛다가 휘청거립니다. 당신이 돌아보니 토르방은 벌써 뛰고 있습니다. | `woken` |
-| [shard](../04_Dialogue_Database/torvan_rine.md#node-shard) | `greet` 2번 | [gold]새벽 조각[/gold]이 당신 손안에서 부서집니다. 거기서 나온 빛이 물처럼 흘러, 아이의 뻗은 손끝에서 팔로, 팔에서 뺨으로 번져 갑니다. 당신 손바닥에 남은 것은 재뿐입니다. | `woken` |
-| [torvan_decides](../04_Dialogue_Database/torvan_rine.md#node-torvan_decides) | `greet` 4번 | 「[sad]…못 정하겠다. 깨우면 그 애는 서른일곱 살 먹은 낯선 놈이랑 산다. 기다리면 언젠가 해가 지고, 늙은 아빠를 만난다.[/sad]」 토르방이 손을 폈다가 쥡니다. 그래도 손은 계속 떨립니다. 「[sad]네가 정해라. [tremble]이번 한 번만.[/tremble][/sad]」 | `greet` |
-| [woken](../04_Dialogue_Database/torvan_rine.md#node-woken) | `greet` 1번; `greet_cut` 1번; `shard` 1번 | 리네가 숨을 몰아쉬면서 뻗다 만 손을 마저 뻗습니다. 문은 이미 열려 있습니다. 그리고 리네는 앞에 있는 낯선 남자를 올려다봅니다. 리네: 「…아저씨 누구야? [tremble]우리 아빠는?[/tremble] 우리 아빠 수염 없어.」 | `friend`, `rine_hides`, `rine_knows` |
+| [shard](../04_Dialogue_Database/torvan_rine.md#node-shard) | `greet` 1번 | [gold]새벽 조각[/gold]이 당신 손안에서 부서집니다. 거기서 나온 빛이 물처럼 흘러, 아이의 뻗은 손끝에서 팔로, 팔에서 뺨으로 번져 갑니다. 당신 손바닥에 남은 것은 재뿐입니다. | `woken` |
+| [torvan_decides](../04_Dialogue_Database/torvan_rine.md#node-torvan_decides) | `greet` 3번 | 「[sad]…못 정하겠다. 깨우면 그 애는 서른일곱 살 먹은 낯선 놈이랑 산다. 기다리면 언젠가 해가 지고, 늙은 아빠를 만난다.[/sad]」 토르방이 손을 폈다가 쥡니다. 그래도 손은 계속 떨립니다. 「[sad]네가 정해라. [tremble]이번 한 번만.[/tremble][/sad]」 | `greet` |
+| [woken](../04_Dialogue_Database/torvan_rine.md#node-woken) | `greet_cut` 1번; `shard` 1번 | 리네가 숨을 몰아쉬면서 뻗다 만 손을 마저 뻗습니다. 문은 이미 열려 있습니다. 그리고 리네는 앞에 있는 낯선 남자를 올려다봅니다. 리네: 「…아저씨 누구야? [tremble]우리 아빠는?[/tremble] 우리 아빠 수염 없어.」 | `friend`, `rine_hides`, `rine_knows` |
 | [rine_knows](../04_Dialogue_Database/torvan_rine.md#node-rine_knows) | `woken` 1번 성공 | 리네가 남자의 수염을 보다가, 손을 보고, 그 손에 들린 나무 말을 봅니다. 리네: 「[sad]…그거 내 거야. [tremble]다리 하나 없어.[/tremble][/sad]」 리네는 울음을 터뜨립니다. 그러면서도 토르방의 소매는 놓지 않습니다. | 끝 |
 | [rine_hides](../04_Dialogue_Database/torvan_rine.md#node-rine_hides) | `woken` 1번 실패 | 리네: 「[fear]아니야. 우리 아빠 수염 없어.[/fear]」 리네가 겁을 먹고 뒤로 물러섭니다. 토르방은 내밀던 손을 거둡니다. 「[sad]…괜찮다. [slow]괜찮아.[/slow] 아저씨가 아빠한테 데려다주마.[/sad]」 | 끝 |
 | [friend](../04_Dialogue_Database/torvan_rine.md#node-friend) | `woken` 2번 | 토르방이 입을 열었다가 그냥 닫고, 손으로 수염을 문지릅니다. 「…아빠 [slow]친구다.[/slow] 아빠한테 데려다주마.」 그 말을 믿었는지, 리네가 그 손을 잡습니다. | 끝 |
-| [left](../04_Dialogue_Database/torvan_rine.md#node-left) | `greet` 3번 | 토르방이 리네의 뻗은 손에 나무 말을 쥐여 줍니다. 굳은 손가락이 꼭 말을 쥐고 있는 것처럼 보입니다. 「다리 하나는 아직이다. …끝나면 마저 깎아 주마.」 토르방이 일어섭니다. 걸어 나가는 동안 한 번도 돌아보지 않습니다. | 끝 |
+| [left](../04_Dialogue_Database/torvan_rine.md#node-left) | `greet` 2번 | 토르방이 리네의 뻗은 손에 나무 말을 쥐여 줍니다. 굳은 손가락이 꼭 말을 쥐고 있는 것처럼 보입니다. 「다리 하나는 아직이다. …끝나면 마저 깎아 주마.」 토르방이 일어섭니다. 걸어 나가는 동안 한 번도 돌아보지 않습니다. | 끝 |
 
 ## 다른 사람의 대화에서 하는 말
 

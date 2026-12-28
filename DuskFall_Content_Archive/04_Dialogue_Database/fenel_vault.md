@@ -7,8 +7,8 @@
 | 상태 | **구현 완료** |
 | 맵 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 | 태도 | friendly |
-| 규모 | 노드 10 · 선택지 13(조건 1, 판정 3) · 끝 5 |
-| 실행 확인 | 엔진에서 선택지 13/13 실행, 줄거리 시뮬레이션이 노드 0/10 방문 |
+| 규모 | 노드 10 · 선택지 14(조건 2, 판정 3) · 끝 5 |
+| 실행 확인 | 엔진에서 선택지 14/14 실행, 줄거리 시뮬레이션이 노드 0/10 방문 |
 | 원본 | `data/dialogues/fenel_vault.json` |
 | 기획 메모(원본 note_ko) | 빛 없는 옥 증거 보관실의 페넬(기획서 6-6 두 번째) — 압수 장부에서 자기 이름을 찾는다. fenel_shared(정보 교환) · fenel_beaten(앞지르기) · fenel_left |
 
@@ -60,6 +60,7 @@ flowchart TD
   n6 -->|"2. 성공: 간수가 올라와요. 장부를 안고 있…  기만 매력 DC 14 "| n7
   n6 -.->|"2. 실패: 간수가 올라와요. 장부를 안고 있…"| n8
   n6 -->|"3. 됐어요. 앉아요."| n0
+  n6 -->|"🔒4. 그 장부, 무겁죠. 잠깐 내려놔요…"| n7
   classDef fight fill:#7a2f2f,color:#fff
   classDef fin fill:#2f4f3f,color:#fff
   classDef dead fill:#555,color:#ddd,stroke-dasharray:4
@@ -140,10 +141,11 @@ flowchart TD
 | 1 | (문을 먼저 막는다) | 🎲 운동(근력) DC 13 | 성공 → [beaten](#node-beaten)<br>실패 → [slip](#node-slip) | 구현 완료 — 엔진 실행 | `188` |
 | 2 | 간수가 올라와요. 장부를 안고 있으면 볼만하겠네요. | 🎲 기만(매력) DC 14 | 성공 → [beaten](#node-beaten)<br>실패 → [slip](#node-slip)<br>실패 대답: 「[proud]간수들은 스무 밤째 같은 길로만 걸어요. 이 시각에 이 계단은 비어 있고요. 적어 뒀거든요.[/proud]」 말이 끝났을 때 페넬은 벌써 당신 옆을 지나 문밖에 있습니다. 장부도 함께 사라졌고, 계단에서 목소리만 올라옵니다. 「[grin]거짓 기재는 수고비에서 뺄게요![/grin]」 | 구현 완료 — 엔진 실행 | `202` |
 | 3 | 됐어요. 앉아요. | — | → [greet](#node-greet)<br>대답(도착 글 대신): 「네.」 페넬은 정말로 도로 앉습니다. 안고 있던 장부를 무릎에 펴고 읽던 줄을 금방 찾아냅니다. 그래도 문 쪽으로 난 길은 비워 두고 앉았습니다. 「수고비는 그대로 달아 둘게요.」 | 구현 완료 — 엔진 실행 | `216` |
+| 4 | 그 장부, 무겁죠. 잠깐 내려놔요. | `suggested` | → [beaten](#node-beaten) | 구현 완료 — 엔진 실행 | `224` |
 
 ### node beaten
 
-`data/dialogues/fenel_vault.json:226` · 화자 수금 수사 페넬 · **대화 끝**
+`data/dialogues/fenel_vault.json:227` · 화자 수금 수사 페넬 · **대화 끝**
 
 > 페넬이 장부를 선반에 내려놓더니, 그 와중에도 모서리를 반듯하게 맞춥니다. 「[tired]…일 대 영으로 적어 둘게요. 다음 장에서 봬요.[/tired]」
 
@@ -151,7 +153,7 @@ flowchart TD
 
 ### node slip
 
-`data/dialogues/fenel_vault.json:248` · 화자 수금 수사 페넬 · **대화 끝**
+`data/dialogues/fenel_vault.json:249` · 화자 수금 수사 페넬 · **대화 끝**
 
 > 막아섰다고 생각한 순간, 페넬이 당신 겨드랑이 밑으로 쏙 빠져나갑니다. 장부도 함께 사라졌고, 계단에서 목소리만 올라옵니다. 「[grin]수고비는 두 배로 달아 뒀어요![/grin]」
 
@@ -159,7 +161,7 @@ flowchart TD
 
 ### node leave
 
-`data/dialogues/fenel_vault.json:266` · 화자 수금 수사 페넬 · **대화 끝**
+`data/dialogues/fenel_vault.json:267` · 화자 수금 수사 페넬 · **대화 끝**
 
 > 등 뒤에서 장부 넘기는 소리가 고르게 이어집니다.
 

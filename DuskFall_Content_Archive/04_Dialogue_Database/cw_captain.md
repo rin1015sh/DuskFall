@@ -7,8 +7,8 @@
 | 상태 | **구현 완료** |
 | 맵 | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) |
 | 태도 | indifferent |
-| 규모 | 노드 14 · 선택지 28(조건 4, 판정 4) · 끝 5 |
-| 실행 확인 | 엔진에서 선택지 28/28 실행, 줄거리 시뮬레이션이 노드 7/14 방문 |
+| 규모 | 노드 14 · 선택지 29(조건 5, 판정 4) · 끝 5 |
+| 실행 확인 | 엔진에서 선택지 29/29 실행, 줄거리 시뮬레이션이 노드 7/14 방문 |
 | 원본 | `data/dialogues/cw_captain.json` |
 | 기획 메모(원본 note_ko) | 숯굽는 숲 우두머리 — 얼어붙은 여울의 아이들에게 보낼 숯이 필요하다. 흥정·위협·싸움. |
 
@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)에게 말 걸기(칸 15,13) | 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_cw_captain`) | `data/maps/charcoal_wood.json:118` |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)에게 말 걸기(칸 15,13) | 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_cw_captain`) | `data/maps/charcoal_wood.json:123` |
 
 ## 시작 노드
 
@@ -82,6 +82,7 @@ flowchart TD
   n8 -.->|"1. 실패: 네 편 오우거도 배가 고프던데."| n11
   n8 -->|"2. 거기가 어딘데?"| n3
   n8 -->|"3. (무기를 뽑는다)"| n11
+  n8 -->|"🔒4. 사흘 뒤 일은 사흘 뒤에 생각해.…"| n10
   classDef fight fill:#7a2f2f,color:#fff
   classDef fin fill:#2f4f3f,color:#fff
   classDef dead fill:#555,color:#ddd,stroke-dasharray:4
@@ -199,6 +200,7 @@ flowchart TD
 | 1 | 네 편 오우거도 배가 고프던데. | 🎲 위협(매력) DC 15 | 성공 → [drove](#node-drove)<br>실패 → [war](#node-war) | 구현 완료 — 엔진 실행 | `18` |
 | 2 | 거기가 어딘데? | — | → [truth](#node-truth) | 구현 완료 — 엔진 실행 | `18` |
 | 3 | (무기를 뽑는다) | — | → [war](#node-war) | 구현 완료 — 엔진 실행 | `18` |
+| 4 | 사흘 뒤 일은 사흘 뒤에 생각해. 지금은 짐을 싸고. | `suggested` | → [drove](#node-drove) | 구현 완료 — 엔진 실행 | `18` |
 
 ### node deal
 

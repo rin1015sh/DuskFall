@@ -58,7 +58,7 @@
 
 `plaza` · 구역 · 이동 지점 장마당, 빚꾼 여인숙 · `data/maps/lent_market.json:14`
 
-- 사람: [그릇 장수 밀라](../03_NPC_Database/lent_market__mila.md); [세모](../03_NPC_Database/lent_market__cat_patch.md) (꺼짐(`ct_cruel`)); [반장갑](../03_NPC_Database/lent_market__cat_mittens.md) (꺼짐(`ct_cruel`)); [버터](../03_NPC_Database/lent_market__cat_butter.md) (꺼짐(`ct_cruel`)); [콩이](../03_NPC_Database/lent_market__bean_market.md) (꺼짐(`wn_mother_left`)); [위니](../03_NPC_Database/lent_market__winny_market.md) (`wn_done`); [마리엘](../03_NPC_Database/lent_market__mariel_market.md) (꺼짐(`wn_mother_left`)); [돌 놓는 페코](../03_NPC_Database/lent_market__peco.md); [감독 바스코](../03_NPC_Database/lent_market__vasco.md) (꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) 그리고 꺼짐(`lm_uprising`)); [느린 일꾼](../03_NPC_Database/lent_market__duncan.md); [오데트](../03_NPC_Database/lent_market__odette.md); [다리야](../03_NPC_Database/dariya.md) (꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`)); [유스](../03_NPC_Database/yus.md) (`lm_dariya_free` 그리고 꺼짐(`lm_sand_burned`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_yus`)); [여인숙 주인 오르벤](../03_NPC_Database/orven.md); [뱃사공 핌](../03_NPC_Database/pim.md) (`db_pim_leaves` 그리고 꺼짐(`dead_pim`)); [밀을 파는 사람](../03_NPC_Database/lent_market__folk_0.md) ((`lm_market_freed` 또는 꺼짐(`lm_uprising`))); [하루를 사는 노인](../03_NPC_Database/lent_market__folk_1.md) ((`lm_market_freed` 또는 꺼짐(`lm_uprising`))); [짐꾼](../03_NPC_Database/lent_market__folk_2.md) ((`lm_market_freed` 또는 꺼짐(`lm_uprising`))); [조합 가게 점원](../03_NPC_Database/lent_market__stall_guild.md) (꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) 그리고 꺼짐(`lm_uprising`)); [빚꾼 장사꾼](../03_NPC_Database/lent_market__stall_folk.md) (`lm_market_freed`); [일어선 빚꾼](../03_NPC_Database/lent_market__riser_0.md) 3명 (`lm_crowd_won`); [우편꾼 델](../03_NPC_Database/lent_market__gd_dell.md) (`gd_out_dell`); [산파 넬라](../03_NPC_Database/lent_market__gd_nella.md) (`gd_out_nella`); [하를](../03_NPC_Database/lent_market__sd_harl.md) (`sd_sold`); [밥집 주인](../03_NPC_Database/lent_market__sd_ama.md) (`sd_sold`); [보미](../03_NPC_Database/lent_market__sd_bomi.md) (`sd_sold`); [저울추 깎는 놀](../03_NPC_Database/lent_market__lm_weigher.md); [등잔 가게 미라](../03_NPC_Database/lent_market__lm_lamplighter.md); [늙은 시계공 하르](../03_NPC_Database/lent_market__lm_clockmaker.md); [밥집 도나](../03_NPC_Database/lent_market__lm_cook.md)
+- 사람: [그릇 장수 밀라](../03_NPC_Database/mila.md); [세모](../03_NPC_Database/lent_market__cat_patch.md) (꺼짐(`ct_cruel`)); [반장갑](../03_NPC_Database/lent_market__cat_mittens.md) (꺼짐(`ct_cruel`)); [버터](../03_NPC_Database/lent_market__cat_butter.md) (꺼짐(`ct_cruel`)); [콩이](../03_NPC_Database/lent_market__bean_market.md) (꺼짐(`wn_mother_left`)); [위니](../03_NPC_Database/lent_market__winny_market.md) (`wn_done`); [마리엘](../03_NPC_Database/lent_market__mariel_market.md) (꺼짐(`wn_mother_left`)); [돌 놓는 페코](../03_NPC_Database/lent_market__peco.md); [감독 바스코](../03_NPC_Database/lent_market__vasco.md) (꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) 그리고 꺼짐(`lm_uprising`)); [느린 일꾼](../03_NPC_Database/duncan.md); [오데트](../03_NPC_Database/lent_market__odette.md); [다리야](../03_NPC_Database/dariya.md) (꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`)); [유스](../03_NPC_Database/yus.md) (`lm_dariya_free` 그리고 꺼짐(`lm_sand_burned`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_yus`)); [여인숙 주인 오르벤](../03_NPC_Database/orven.md); [뱃사공 핌](../03_NPC_Database/pim.md) (`db_pim_leaves` 그리고 꺼짐(`dead_pim`)); [밀을 파는 사람](../03_NPC_Database/lent_market__folk_0.md) ((`lm_market_freed` 또는 꺼짐(`lm_uprising`))); [하루를 사는 노인](../03_NPC_Database/lent_market__folk_1.md) ((`lm_market_freed` 또는 꺼짐(`lm_uprising`))); [짐꾼](../03_NPC_Database/lent_market__folk_2.md) ((`lm_market_freed` 또는 꺼짐(`lm_uprising`))); [조합 가게 점원](../03_NPC_Database/lent_market__stall_guild.md) (꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) 그리고 꺼짐(`lm_uprising`)); [빚꾼 장사꾼](../03_NPC_Database/lent_market__stall_folk.md) (`lm_market_freed`); [일어선 빚꾼](../03_NPC_Database/lent_market__riser_0.md) 3명 (`lm_crowd_won`); [우편꾼 델](../03_NPC_Database/lent_market__gd_dell.md) (`gd_out_dell`); [산파 넬라](../03_NPC_Database/lent_market__gd_nella.md) (`gd_out_nella`); [하를](../03_NPC_Database/lent_market__sd_harl.md) (`sd_sold`); [밥집 주인](../03_NPC_Database/lent_market__sd_ama.md) (`sd_sold`); [보미](../03_NPC_Database/lent_market__sd_bomi.md) (`sd_sold`); [저울추 깎는 놀](../03_NPC_Database/lent_market__lm_weigher.md); [등잔 가게 미라](../03_NPC_Database/lent_market__lm_lamplighter.md); [늙은 시계공 하르](../03_NPC_Database/lent_market__lm_clockmaker.md); [밥집 도나](../03_NPC_Database/lent_market__lm_cook.md)
 - 적: 조합장 살로메 바인 ×1 (`lm_uprising` 그리고 꺼짐(`lm_market_freed`)); 모래시계 조합 경비 ×4 (`lm_uprising` 그리고 꺼짐(`lm_market_freed`)); 모래 재는 이 ×1 (`lm_uprising` 그리고 꺼짐(`lm_market_freed`))
 - 살펴볼 것: 추 한 벌(조사 DC 10), 벽에 걸린 시계들(감지 DC 10)
 - 물체·장치: 상자·담긴 물건 3개(`vasco_desk`, `lm_lamp_crate`, `lm_eatery_shelf`); 쏟아지는 통 4개(`lamp_plaza_a`, `lamp_plaza_b`, `lamp_plaza_c`, `lamp_plaza_d`); 장치 1개(`market_bell`)
@@ -256,7 +256,7 @@
 
 | 인물 | 자리 | 칸 | 세력 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|
-| [그릇 장수 밀라](../03_NPC_Database/lent_market__mila.md) | 하루장터 | 42,44 | lm_small | 항상 | [sq_mila](../04_Dialogue_Database/sq_mila.md) | `24` |
+| [그릇 장수 밀라](../03_NPC_Database/mila.md) | 하루장터 | 42,44 | lm_small | 항상 | [sq_mila](../04_Dialogue_Database/sq_mila.md) | `24` |
 | [후추](../03_NPC_Database/lent_market__cat_pepper.md) | 지붕길 | 66,48 | lm_cats | 항상 | [sq_pepper](../04_Dialogue_Database/sq_pepper.md) | `35` |
 | [할멈](../03_NPC_Database/lent_market__cat_granny.md) | 등 꺼진 골목 | 44,61 | lm_cats | 꺼짐(`ct_cruel`) | [sq_cat_granny](../04_Dialogue_Database/sq_cat_granny.md) | `46` |
 | [잠꾸러기](../03_NPC_Database/lent_market__cat_dozy.md) | 모래 투기장 | 12,54 | lm_cats | 꺼짐(`ct_cruel`) | [sq_cat_dozy](../04_Dialogue_Database/sq_cat_dozy.md) | `58` |
@@ -270,7 +270,7 @@
 | [마리엘](../03_NPC_Database/lent_market__mariel_market.md) | 하루장터 | 45,33 | red_door | 꺼짐(`wn_mother_left`) | [sq_winny_market](../04_Dialogue_Database/sq_winny_market.md) | `154` |
 | [돌 놓는 페코](../03_NPC_Database/lent_market__peco.md) | 하루장터 | 29,46 | lm_small | 항상 | [sq_peco](../04_Dialogue_Database/sq_peco.md) | `166` |
 | [감독 바스코](../03_NPC_Database/lent_market__vasco.md) | 하루장터 | 48,38 | lm_guild | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) 그리고 꺼짐(`lm_uprising`) | [sq_vasco](../04_Dialogue_Database/sq_vasco.md) | `177` |
-| [느린 일꾼](../03_NPC_Database/lent_market__duncan.md) | 하루장터 | 33,38 | lm_small | 항상 | [sq_duncan](../04_Dialogue_Database/sq_duncan.md) | `189` |
+| [느린 일꾼](../03_NPC_Database/duncan.md) | 하루장터 | 33,38 | lm_small | 항상 | [sq_duncan](../04_Dialogue_Database/sq_duncan.md) | `189` |
 | [오데트](../03_NPC_Database/lent_market__odette.md) | 하루장터 | 23,38 | lm_small | 항상 | [sq_odette](../04_Dialogue_Database/sq_odette.md) | `200` |
 | [저울지기 벨로](../03_NPC_Database/vello.md) | (이름 없는 구역 `hall_floor`) | 61,35 | lm_guild | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) | [lm_vello](../04_Dialogue_Database/lm_vello.md) | `216` |
 | [조합장 살로메 바인](../03_NPC_Database/salome.md) | (이름 없는 구역 `hall_floor`) | 67,30 | lm_guild | 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) 그리고 꺼짐(`lm_uprising`) | [lm_salome](../04_Dialogue_Database/lm_salome.md) | `229` |
@@ -663,14 +663,15 @@
 
 | 퀘스트 | 여기서 진행되는 단계 |
 |---|---|
+| [물 밑의 종](../05_Quest_Database/sq_bell_below.md) | 퀘스트 단계 lost (실패) |
 | [빌린 하루](../05_Quest_Database/sq_borrowed_day.md) | 퀘스트 단계 carry, 퀘스트 단계 dead_dariya (실패), 퀘스트 단계 ledger, 퀘스트 단계 loop, 퀘스트 단계 loophole (완료), 퀘스트 단계 lost (완료), 퀘스트 단계 met, 퀘스트 단계 paid (완료), 퀘스트 단계 stolen (완료), 퀘스트 단계 voided (완료), 퀘스트 단계 won (완료), 퀘스트 시작 |
-| [고양이 회의](../05_Quest_Database/sq_cat_council.md) | 퀘스트 단계 ask, 퀘스트 단계 done (완료), 퀘스트 단계 roof, 퀘스트 단계 truth, 퀘스트 시작 |
+| [고양이 회의](../05_Quest_Database/sq_cat_council.md) | 퀘스트 단계 ask, 퀘스트 단계 done (완료), 퀘스트 단계 lost (실패), 퀘스트 단계 roof, 퀘스트 단계 truth, 퀘스트 시작 |
 | [열어 보지 마시오](../05_Quest_Database/sq_do_not_open.md) | 퀘스트 단계 sent, 퀘스트 단계 shut (실패), 퀘스트 단계 sold |
 | [집이 어느 쪽이야](../05_Quest_Database/sq_red_door.md) | 퀘스트 단계 clue, 퀘스트 단계 dog, 퀘스트 시작 |
 | [모래의 출처](../05_Quest_Database/sq_sand_source.md) | 퀘스트 단계 bern, 퀘스트 단계 burned (완료), 퀘스트 단계 carts, 퀘스트 단계 crowd, 퀘스트 단계 exposed (완료), 퀘스트 단계 nail, 퀘스트 단계 seen, 퀘스트 단계 share (완료), 퀘스트 단계 witness, 퀘스트 시작 |
 | [팔아 버린 하루](../05_Quest_Database/sq_sold_day.md) | 퀘스트 단계 ama, 퀘스트 단계 bomi, 퀘스트 단계 bottle, 퀘스트 단계 guild (완료), 퀘스트 단계 harl, 퀘스트 단계 harl_end (완료), 퀘스트 단계 kaya (완료), 퀘스트 단계 vello, 퀘스트 단계 wake, 퀘스트 시작 |
 | [시간 금고](../05_Quest_Database/sq_vault.md) | 퀘스트 단계 alarm, 퀘스트 단계 golem, 퀘스트 단계 gone (완료), 퀘스트 단계 kept (완료), 퀘스트 단계 open, 퀘스트 단계 returned (완료), 퀘스트 단계 ring, 퀘스트 단계 sold (완료), 퀘스트 단계 ways, 퀘스트 시작 |
-| [받지 못한 품삯](../05_Quest_Database/sq_wages.md) | 퀘스트 단계 ask, 퀘스트 단계 done (완료), 퀘스트 단계 won, 퀘스트 시작 |
+| [받지 못한 품삯](../05_Quest_Database/sq_wages.md) | 퀘스트 단계 ask, 퀘스트 단계 done (완료), 퀘스트 단계 lost (실패), 퀘스트 단계 won, 퀘스트 시작 |
 
 ## 찾을 수 있는 아이템
 

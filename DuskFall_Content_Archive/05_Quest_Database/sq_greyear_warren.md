@@ -98,7 +98,7 @@ flowchart TD
 
 **대화 태그 `gw_prints`**
 
-- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 작은 발자국 `small_prints` (살펴보기 성공) · `data/maps/amber_fields.json:3445`
+- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 작은 발자국 `small_prints` (살펴보기 성공) · `data/maps/amber_fields.json:3449`
 
 ## 단계와 풀이 길
 
@@ -113,7 +113,7 @@ flowchart TD
 - 대화 [gw_grushak/way](../04_Dialogue_Database/gw_grushak.md#node-way) 선택지 1 「앞장서 줘.」 → [`gw_grushak_guides`](../10_World_State_and_Flags/flags_ghij.md#gw_grushak_guides) · `data/dialogues/gw_grushak.json:11`
 - 대화 [gw_grushak/way](../04_Dialogue_Database/gw_grushak.md#node-way) 선택지 2 「우리는 정면으로 갈게. 너는 우물방에서 기다려.」 → [`gw_grushak_guides`](../10_World_State_and_Flags/flags_ghij.md#gw_grushak_guides) · `data/dialogues/gw_grushak.json:11`
 - 대화 [gw_grushak/way](../04_Dialogue_Database/gw_grushak.md#node-way) 선택지 1 「앞장서 줘.」 → [`gw_shortcut_open`](../10_World_State_and_Flags/flags_ghij.md#gw_shortcut_open) · `data/dialogues/gw_grushak.json:11`
-- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 물체·장치 `shortcut_lever` (조건 꺼짐(`gw_shortcut_open`); 장치 작동) → [`gw_shortcut_open`](../10_World_State_and_Flags/flags_ghij.md#gw_shortcut_open) · `data/maps/greyear_warren.json:266`
+- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 물체·장치 `shortcut_lever` (조건 꺼짐(`gw_shortcut_open`); 장치 작동) → [`gw_shortcut_open`](../10_World_State_and_Flags/flags_ghij.md#gw_shortcut_open) · `data/maps/greyear_warren.json:269`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ### grushak_waits
@@ -136,7 +136,7 @@ flowchart TD
 
 조건: 대화 태그 `gw_starved`
 
-- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 굶어 쓰러진 자리 `starved_camp` (조건 (`goblins_scattered` 또는 `goblins_slain`); 살펴보기 성공) → [`gw_starved`](../10_World_State_and_Flags/flags_ghij.md#gw_starved) · `data/maps/greyear_warren.json:506`
+- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 굶어 쓰러진 자리 `starved_camp` (조건 (`goblins_scattered` 또는 `goblins_slain`); 살펴보기 성공) → [`gw_starved`](../10_World_State_and_Flags/flags_ghij.md#gw_starved) · `data/maps/greyear_warren.json:510`
 
 ### frozen
 
@@ -157,7 +157,7 @@ flowchart TD
 
 조건: 대화 태그 `gw_brother_seen`
 
-- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 우물가의 늙은 고블린 `frozen_brother` (살펴보기 성공) → [`gw_brother_seen`](../10_World_State_and_Flags/flags_ghij.md#gw_brother_seen) · `data/maps/greyear_warren.json:545`
+- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 우물가의 늙은 고블린 `frozen_brother` (살펴보기 성공) → [`gw_brother_seen`](../10_World_State_and_Flags/flags_ghij.md#gw_brother_seen) · `data/maps/greyear_warren.json:549`
 
 ### map
 
@@ -168,8 +168,8 @@ flowchart TD
 조건: 깃발 `greyear_tunnel_map`
 
 - 대화 [gw_grushak_well/map](../04_Dialogue_Database/gw_grushak_well.md#node-map) 선택지 1 「(지도를 받는다)」 (조건 꺼짐(`greyear_tunnel_map`)) → [`greyear_tunnel_map`](../10_World_State_and_Flags/flags_ghij.md#greyear_tunnel_map) · `data/dialogues/gw_grushak_well.json:13`
-- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 벽의 손톱 글씨 `niv_claw` (살펴보기 성공) → [`greyear_tunnel_map`](../10_World_State_and_Flags/flags_ghij.md#greyear_tunnel_map) · `data/maps/greyear_warren.json:523`
-- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 벽의 손톱 글씨 `niv_claw` (살펴보기 실패) → [`greyear_tunnel_map`](../10_World_State_and_Flags/flags_ghij.md#greyear_tunnel_map) · `data/maps/greyear_warren.json:523`
+- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 벽의 손톱 글씨 `niv_claw` (살펴보기 성공) → [`greyear_tunnel_map`](../10_World_State_and_Flags/flags_ghij.md#greyear_tunnel_map) · `data/maps/greyear_warren.json:527`
+- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 벽의 손톱 글씨 `niv_claw` (살펴보기 실패) → [`greyear_tunnel_map`](../10_World_State_and_Flags/flags_ghij.md#greyear_tunnel_map) · `data/maps/greyear_warren.json:527`
 
 ### end_resettled — 완료
 
@@ -190,7 +190,7 @@ flowchart TD
 
 조건: 구역 정리 `warren`
 
-- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 구역 버섯밭 계단 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:warren` · `data/maps/greyear_warren.json:11`
+- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 구역 버섯밭 계단 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:warren` · `data/maps/greyear_warren.json:12`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 구역 정리 경험치
 
 ### end_sold — 완료
@@ -201,7 +201,7 @@ flowchart TD
 
 조건: 대화 태그 `gw_claw_read`
 
-- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 벽의 손톱 글씨 `niv_claw` (살펴보기 성공) → [`gw_claw_read`](../10_World_State_and_Flags/flags_ghij.md#gw_claw_read) · `data/maps/greyear_warren.json:523`
+- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 벽의 손톱 글씨 `niv_claw` (살펴보기 성공) → [`gw_claw_read`](../10_World_State_and_Flags/flags_ghij.md#gw_claw_read) · `data/maps/greyear_warren.json:527`
 
 ## 닫히는 조건
 

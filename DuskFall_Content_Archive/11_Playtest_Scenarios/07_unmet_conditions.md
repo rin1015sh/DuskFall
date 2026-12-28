@@ -1,18 +1,18 @@
 # 조건을 채우지 못했을 때
 
-시험 49개.
+시험 50개.
 
-## UC-001 호박 평원: 조건이 없으면 보이지 않아야 할 말 34개
+## UC-001 호박 평원: 조건이 없으면 보이지 않아야 할 말 35개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-001 |
-| 목적 | 호박 평원: 조건이 없으면 보이지 않아야 할 말 34개 |
+| 목적 | 호박 평원: 조건이 없으면 보이지 않아야 할 말 35개 |
 | 시작 조건 | 호박 평원. 깃발을 켜지 않은 상태 |
 | 빠른 시작 | `godot --path . -- --map=amber_fields --level=6 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 기본 파티(파이터, 로그) |
 | 행동 | 아래 대화를 열어 그 말이 보이지 않는지 본다. 이야기 순서를 거스르지 않고 확인하려면 새 게임에서 그 맵에 처음 닿았을 때 본다. |
-| 대화 선택지 | [af_mio](../04_Dialogue_Database/af_mio.md)/greet 1번 「[브루나] (브루나가 이마에 손등을 댄다)」: [동행: bruna] 그리고 꺼짐(`mio_met`)<br>[af_mio](../04_Dialogue_Database/af_mio.md)/greet 3번 「종 치는 법은 배웠어?」: `mio_met` 그리고 꺼짐(`mio_keeps_bell`)<br>[ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md)/greet 1번 「(손등을 들어 보인다)」: `ashcloak_fled` 그리고 꺼짐(`mark_spread_2`)<br>[ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md)/greet 2번 「(소매를 내려 손등을 가린다)」: `ashcloak_fled` 그리고 `mark_spread_2`<br>[ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md)/greet 3번 「(망토들의 얼굴을 살핀다)」: `ashcloak_slain`<br>[calledan_threshold](../04_Dialogue_Database/calledan_threshold.md)/greet 1번 「넘는다. 저녁 들판에는 다시 못 온다.」: `knows_wick`<br>[debt_collector](../04_Dialogue_Database/debt_collector.md)/greet 3번 「[오르소] 이 사람으로 하죠. 오르소요. 반쪽 해도 있어요.」: [동행: orso]<br>[lamplighter_bells](../04_Dialogue_Database/lamplighter_bells.md)/greet 4번 「[레오닉] (모자를 쥔 레오닉 곁에 선다)」: [동행: leonic]<br>[lamplighter_bells](../04_Dialogue_Database/lamplighter_bells.md)/deal 1번 「손등에 든 저녁을 빼 주세요. 값은… 우리 중 다른 사람 눈…」: `brand_used` 그리고 꺼짐(`eye_lent`)<br>[lamplighter_bells](../04_Dialogue_Database/lamplighter_bells.md)/deal 2번 「손등에 든 저녁을 빼 주세요. 눈은 내 걸로 가져가요.」: `brand_used` 그리고 꺼짐(`eye_lent`)<br>[lamplighter_bells](../04_Dialogue_Database/lamplighter_bells.md)/deal 3번 「[레오닉] 레오닉이 진 빚은 내가 질게요. 그 사람 눈은 돌…」: `leonic_paid_with_ally` 그리고 `eye_lent` 그리고 꺼짐(`leonic_debt_taken`)<br>[lamplighter_bells](../04_Dialogue_Database/lamplighter_bells.md)/deal 4번 「이름의 책을 읽었어요. 우리 쪽에서 죽은 사람도 되돌릴 수 …」: `read_book_of_names` 그리고 꺼짐(`name_erased`)<br>[marok_camp](../04_Dialogue_Database/marok_camp.md)/greet 1번 「사이라 일로 왔어요. 언덕길에서… 우리가 죽였어요.」: `ashcloak_slain`<br>[marok_camp](../04_Dialogue_Database/marok_camp.md)/greet 4번 「(토르방이 앞으로 나선다)」: [동행: torvan] 그리고 `knows_marok_order`<br>[marok_camp](../04_Dialogue_Database/marok_camp.md)/greet 5번 「(사이라가 앞으로 나선다)」: [동행: sayra] 그리고 꺼짐(`sayra_marok_accepts`) 그리고 꺼짐(`sayra_exiled`)<br>[marok_camp](../04_Dialogue_Database/marok_camp.md)/greet 6번 「사이라가 그랬어요. 경계 안에서 당신을 찾으라고.」: `ashcloak_truce` 그리고 꺼짐(`ashcloak_allied`)<br>[marok_camp](../04_Dialogue_Database/marok_camp.md)/greet 7번 「언덕길에선 서로 물러섰잖아요. 이번엔 같은 쪽에 서요.」: `ashcloak_fled` 그리고 꺼짐(`ashcloak_allied`)<br>[marok_camp](../04_Dialogue_Database/marok_camp.md)/greet 8번 「관문 탑에 올라갔다 왔어요. 카스를 끊었어요.」: `seventh_anchor_cut`<br>[marok_camp](../04_Dialogue_Database/marok_camp.md)/greet 10번 「천막 입구를 다 동쪽으로 냈네요. 잠깐 자다가도 보이게.」: ([직업: ranger] 또는 [배경: outlander] 또는 [숙련: survival]) 그리고 꺼짐(`tl_wind_said`)<br>[marok_camp](../04_Dialogue_Database/marok_camp.md)/greet 11번 「단장. 신고합니다.」: ([직업: fighter] 또는 [직업: paladin] 또는 [배경: soldier]) 그리고 꺼짐(`tl_muster_said`)<br>[marok_camp](../04_Dialogue_Database/marok_camp.md)/sayra 1번 「숨기려면 숨길 수 있었어요. 제 발로 와서 당신한테 제일 먼…」: `sayra_will_tell`<br>[marok_camp](../04_Dialogue_Database/marok_camp.md)/vengeance 3번 「여기서 그 이름을 부르게 해 주세요. 그다음엔 베셔도 돼요.」: ([직업: cleric] 또는 [직업: paladin] 또는 [직업: druid] 또는 [배경: acolyte]) 그리고 꺼짐(`tl_rite_said`)<br>[orso_toll](../04_Dialogue_Database/orso_toll.md)/greet 1번 「(오르소가 숨을 멈춘다)」: [동행: orso]<br>[ose_healer](../04_Dialogue_Database/ose_healer.md)/greet 2번 「할다가 안 보이네요.」: `bell_5` 그리고 꺼짐(`dead_halda`)<br>[ose_healer](../04_Dialogue_Database/ose_healer.md)/greet 3번 「할다의 가게는요?」: `dead_halda`<br>[per_arrives](../04_Dialogue_Database/per_arrives.md)/greet 1번 「[티스] (티스가 달려간다)」: [동행: tis]<br>[sq_denna](../04_Dialogue_Database/sq_denna.md)/wait 1번 「(독을 자리에 내려놓는다)」: [소지품: soy_crock]<br>[sq_denna](../04_Dialogue_Database/sq_denna.md)/wait 2번 「깨졌어요. 제 잘못이에요. 이만큼 남았어요.」: [소지품: soy_dregs] 그리고 꺼짐([소지품: soy_crock])<br>[sq_denna](../04_Dialogue_Database/sq_denna.md)/wait 3번 「(깨진 독을 이어 붙여 내놓는다) 한 번 깨졌었어요.」: [주문 보유: mending] 그리고 [소지품: soy_dregs] 그리고 꺼짐([소지품: soy_crock])<br>[sq_denna](../04_Dialogue_Database/sq_denna.md)/wait 4번 「여기요. 그 독이에요. (다른 독을 내민다)」: [소지품: plain_crock] 그리고 꺼짐([소지품: soy_crock])<br>[sq_denna](../04_Dialogue_Database/sq_denna.md)/honest 1번 「이 독이면 될까요?」: [소지품: plain_crock]<br>[sq_denna](../04_Dialogue_Database/sq_denna.md)/swap_no 1번 「깨졌어요. 이만큼 남았어요.」: [소지품: soy_dregs]<br>[sq_denna](../04_Dialogue_Database/sq_denna.md)/after 2번 「이 아이를 좀 맡아 주시겠어요?」: `wl_out` 그리고 꺼짐(`wl_saved`)<br>[tis_rowena](../04_Dialogue_Database/tis_rowena.md)/greet 1번 「[티스] (티스가 앞으로 나선다)」: [동행: tis] |
+| 대화 선택지 | [af_mio](../04_Dialogue_Database/af_mio.md)/greet 1번 「[브루나] (브루나가 이마에 손등을 댄다)」: [동행: bruna] 그리고 꺼짐(`mio_met`)<br>[af_mio](../04_Dialogue_Database/af_mio.md)/greet 3번 「종 치는 법은 배웠어?」: `mio_met` 그리고 꺼짐(`mio_keeps_bell`)<br>[ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md)/greet 1번 「(손등을 들어 보인다)」: `ashcloak_fled` 그리고 꺼짐(`mark_spread_2`)<br>[ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md)/greet 2번 「(소매를 내려 손등을 가린다)」: `ashcloak_fled` 그리고 `mark_spread_2`<br>[ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md)/greet 3번 「(망토들의 얼굴을 살핀다)」: `ashcloak_slain`<br>[calledan_threshold](../04_Dialogue_Database/calledan_threshold.md)/greet 1번 「넘는다. 저녁 들판에는 다시 못 온다.」: `knows_wick`<br>[debt_collector](../04_Dialogue_Database/debt_collector.md)/greet 3번 「[오르소] 이 사람으로 하죠. 오르소요. 반쪽 해도 있어요.」: [동행: orso]<br>[debt_collector](../04_Dialogue_Database/debt_collector.md)/greet 5번 「서명한 사람 앞으로 달아 두는 게 장부가 깔끔하지 않겠어요?」: `suggested`<br>[lamplighter_bells](../04_Dialogue_Database/lamplighter_bells.md)/greet 4번 「[레오닉] (모자를 쥔 레오닉 곁에 선다)」: [동행: leonic]<br>[lamplighter_bells](../04_Dialogue_Database/lamplighter_bells.md)/deal 1번 「손등에 든 저녁을 빼 주세요. 값은… 우리 중 다른 사람 눈…」: `brand_used` 그리고 꺼짐(`eye_lent`)<br>[lamplighter_bells](../04_Dialogue_Database/lamplighter_bells.md)/deal 2번 「손등에 든 저녁을 빼 주세요. 눈은 내 걸로 가져가요.」: `brand_used` 그리고 꺼짐(`eye_lent`)<br>[lamplighter_bells](../04_Dialogue_Database/lamplighter_bells.md)/deal 3번 「[레오닉] 레오닉이 진 빚은 내가 질게요. 그 사람 눈은 돌…」: `leonic_paid_with_ally` 그리고 `eye_lent` 그리고 꺼짐(`leonic_debt_taken`)<br>[lamplighter_bells](../04_Dialogue_Database/lamplighter_bells.md)/deal 4번 「이름의 책을 읽었어요. 우리 쪽에서 죽은 사람도 되돌릴 수 …」: `read_book_of_names` 그리고 꺼짐(`name_erased`)<br>[marok_camp](../04_Dialogue_Database/marok_camp.md)/greet 1번 「사이라 일로 왔어요. 언덕길에서… 우리가 죽였어요.」: `ashcloak_slain`<br>[marok_camp](../04_Dialogue_Database/marok_camp.md)/greet 4번 「(토르방이 앞으로 나선다)」: [동행: torvan] 그리고 `knows_marok_order`<br>[marok_camp](../04_Dialogue_Database/marok_camp.md)/greet 5번 「(사이라가 앞으로 나선다)」: [동행: sayra] 그리고 꺼짐(`sayra_marok_accepts`) 그리고 꺼짐(`sayra_exiled`)<br>[marok_camp](../04_Dialogue_Database/marok_camp.md)/greet 6번 「사이라가 그랬어요. 경계 안에서 당신을 찾으라고.」: `ashcloak_truce` 그리고 꺼짐(`ashcloak_allied`)<br>[marok_camp](../04_Dialogue_Database/marok_camp.md)/greet 7번 「언덕길에선 서로 물러섰잖아요. 이번엔 같은 쪽에 서요.」: `ashcloak_fled` 그리고 꺼짐(`ashcloak_allied`)<br>[marok_camp](../04_Dialogue_Database/marok_camp.md)/greet 8번 「관문 탑에 올라갔다 왔어요. 카스를 끊었어요.」: `seventh_anchor_cut`<br>[marok_camp](../04_Dialogue_Database/marok_camp.md)/greet 10번 「천막 입구를 다 동쪽으로 냈네요. 잠깐 자다가도 보이게.」: ([직업: ranger] 또는 [배경: outlander] 또는 [숙련: survival]) 그리고 꺼짐(`tl_wind_said`)<br>[marok_camp](../04_Dialogue_Database/marok_camp.md)/greet 11번 「단장. 신고합니다.」: ([직업: fighter] 또는 [직업: paladin] 또는 [배경: soldier]) 그리고 꺼짐(`tl_muster_said`)<br>[marok_camp](../04_Dialogue_Database/marok_camp.md)/sayra 1번 「숨기려면 숨길 수 있었어요. 제 발로 와서 당신한테 제일 먼…」: `sayra_will_tell`<br>[marok_camp](../04_Dialogue_Database/marok_camp.md)/vengeance 3번 「여기서 그 이름을 부르게 해 주세요. 그다음엔 베셔도 돼요.」: ([직업: cleric] 또는 [직업: paladin] 또는 [직업: druid] 또는 [배경: acolyte]) 그리고 꺼짐(`tl_rite_said`)<br>[orso_toll](../04_Dialogue_Database/orso_toll.md)/greet 1번 「(오르소가 숨을 멈춘다)」: [동행: orso]<br>[ose_healer](../04_Dialogue_Database/ose_healer.md)/greet 2번 「할다가 안 보이네요.」: `bell_5` 그리고 꺼짐(`dead_halda`)<br>[ose_healer](../04_Dialogue_Database/ose_healer.md)/greet 3번 「할다의 가게는요?」: `dead_halda`<br>[per_arrives](../04_Dialogue_Database/per_arrives.md)/greet 1번 「[티스] (티스가 달려간다)」: [동행: tis]<br>[sq_denna](../04_Dialogue_Database/sq_denna.md)/wait 1번 「(독을 자리에 내려놓는다)」: [소지품: soy_crock]<br>[sq_denna](../04_Dialogue_Database/sq_denna.md)/wait 2번 「깨졌어요. 제 잘못이에요. 이만큼 남았어요.」: [소지품: soy_dregs] 그리고 꺼짐([소지품: soy_crock])<br>[sq_denna](../04_Dialogue_Database/sq_denna.md)/wait 3번 「(깨진 독을 이어 붙여 내놓는다) 한 번 깨졌었어요.」: [주문 보유: mending] 그리고 [소지품: soy_dregs] 그리고 꺼짐([소지품: soy_crock])<br>[sq_denna](../04_Dialogue_Database/sq_denna.md)/wait 4번 「여기요. 그 독이에요. (다른 독을 내민다)」: [소지품: plain_crock] 그리고 꺼짐([소지품: soy_crock])<br>[sq_denna](../04_Dialogue_Database/sq_denna.md)/honest 1번 「이 독이면 될까요?」: [소지품: plain_crock]<br>[sq_denna](../04_Dialogue_Database/sq_denna.md)/swap_no 1번 「깨졌어요. 이만큼 남았어요.」: [소지품: soy_dregs]<br>[sq_denna](../04_Dialogue_Database/sq_denna.md)/after 2번 「이 아이를 좀 맡아 주시겠어요?」: `wl_out` 그리고 꺼짐(`wl_saved`)<br>[tis_rowena](../04_Dialogue_Database/tis_rowena.md)/greet 1번 「[티스] (티스가 앞으로 나선다)」: [동행: tis] |
 | 예상 결과 | 조건을 채우지 않으면 목록에 나오지 않는다. 회색으로도 보이지 않는다<br>조건을 채우면 나온다 |
 | 확인할 월드 상태 | 바뀌는 깃발 없음 |
 | 후속 콘텐츠 | 없음 |
@@ -36,7 +36,7 @@
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/amber_fields.json:2623` |
+| 원본 | `data/maps/amber_fields.json:2626` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
@@ -59,17 +59,17 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [호박 정원](../02_World_and_Maps/amber_garden.md) |
 
-## UC-004 잿개울 골짜기: 조건이 없으면 보이지 않아야 할 말 90개
+## UC-004 잿개울 골짜기: 조건이 없으면 보이지 않아야 할 말 97개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-004 |
-| 목적 | 잿개울 골짜기: 조건이 없으면 보이지 않아야 할 말 90개 |
+| 목적 | 잿개울 골짜기: 조건이 없으면 보이지 않아야 할 말 97개 |
 | 시작 조건 | 잿개울 골짜기. 깃발을 켜지 않은 상태 |
 | 빠른 시작 | `godot --path . -- --map=ashbrook_vale --level=2 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 기본 파티(파이터, 로그) |
 | 행동 | 아래 대화를 열어 그 말이 보이지 않는지 본다. 이야기 순서를 거스르지 않고 확인하려면 새 게임에서 그 맵에 처음 닿았을 때 본다. |
-| 대화 선택지 | [bandit_toll](../04_Dialogue_Database/bandit_toll.md)/greet 2번 「탑의 두목이 우리를 불렀어. 늦으면 네 탓이라고 전할게.」: `fears_captain`<br>[bandit_toll](../04_Dialogue_Database/bandit_toll.md)/greet 3번 「탑 위 두목한테 맞는 게 무섭지? 두목은 저 위에 있고, 우…」: `fears_captain`<br>[bandit_toll](../04_Dialogue_Database/bandit_toll.md)/greet 6번 「창을 거꾸로 쥐었네. 수비대에서 며칠 있었어?」: ([직업: fighter] 또는 [배경: soldier]) 그리고 꺼짐(`tl_spear_said`)<br>[bandit_toll](../04_Dialogue_Database/bandit_toll.md)/greet 7번 「자루 셋 중에 하나가 가볍네. 두목이 세 보면 누가 맞을까?」: ([직업: rogue] 또는 [배경: criminal] 또는 [배경: urchin]) 그리고 꺼짐(`tl_sack_said`)<br>[beast_farm_wolves](../04_Dialogue_Database/beast_farm_wolves.md)/greet 1번 「왜 여기 있어? 여긴 불 냄새가 나는데.」: `animals`<br>[beast_farm_wolves](../04_Dialogue_Database/beast_farm_wolves.md)/greet 3번 「(햄을 꺼내 던져 준다)」: [소지품: honeyed_ham]<br>[beast_farm_wolves](../04_Dialogue_Database/beast_farm_wolves.md)/speech 2번 「(가진 햄을 내려놓는다)」: [소지품: honeyed_ham]<br>[beast_grove_spiders](../04_Dialogue_Database/beast_grove_spiders.md)/greet 3번 「(가진 햄을 실 위에 올려놓는다)」: [소지품: honeyed_ham]<br>[dying_merchant](../04_Dialogue_Database/dying_merchant.md)/greet 2번 「당신 마차에 창살이 달려 있네요. 나도 저기 실려 왔어요.」: `tc_prisoner` 그리고 꺼짐(`tc_wagon_said`)<br>[dying_merchant](../04_Dialogue_Database/dying_merchant.md)/greet 5번 「끝까지 여기 있을게요. 이름이 뭐예요?」: ([직업: cleric] 또는 [직업: paladin] 또는 [숙련: medicine]) 그리고 꺼짐(`tl_stay_said`)<br>[goblin_toll](../04_Dialogue_Database/goblin_toll.md)/greet 2번 「덤불에 숨은 놈까지 다 해도 몇 안 되잖아. 비켜.」: `goblin_bluffing`<br>[goblin_toll](../04_Dialogue_Database/goblin_toll.md)/greet 3번 「너희, 며칠 굶었지?」: `goblin_starving`<br>[goblin_toll](../04_Dialogue_Database/goblin_toll.md)/greet 4번 「(속마음 읽기) 네가 정말 원하는 게 뭐지?」: `thoughts`<br>[goblin_toll](../04_Dialogue_Database/goblin_toll.md)/greet 8번 「(통행세 상자를 한 팔로 들어 올린다) 이거 몇이서 날랐어?」: ([직업: barbarian] 또는 [종족: half_orc] 또는 [종족: dragonborn]) 그리고 꺼짐(`tl_lift_said`)<br>[goblin_toll](../04_Dialogue_Database/goblin_toll.md)/greet 9번 「저 돌무더기, 새로 쌓은 거네. 이름을 알려 주면 내가 불러…」: ([직업: cleric] 또는 [직업: paladin] 또는 [배경: acolyte]) 그리고 꺼짐(`tl_grave_said`)<br>[goblin_toll](../04_Dialogue_Database/goblin_toll.md)/greet 10번 「나도 키 큰 것들 사이에서 살아. 하루 종일 무릎만 보면서.」: ([종족: gnome] 또는 [종족: halfling] 또는 [종족: dwarf]) 그리고 꺼짐(`tl_short_said`)<br>[greyear_hollow](../04_Dialogue_Database/greyear_hollow.md)/greet 1번 「그루샥이 보냈어요. 먹을 걸 나누기로 했거든요.」: `goblins_fed_watch`<br>[greyear_hollow](../04_Dialogue_Database/greyear_hollow.md)/greet 3번 「버섯굴의 회색귀 부족이군요. 동쪽 국경 너머의.」: `greyear_origin_known`<br>[greyear_hollow](../04_Dialogue_Database/greyear_hollow.md)/greet 4번 「싸울 수 있는 건 몇 안 되네요. 우리도 싸울 생각 없어요.」: `hollow_hungry`<br>[greyear_hollow](../04_Dialogue_Database/greyear_hollow.md)/greet 6번 「농가에 지하실이 있어요. 해도 안 들고 축축하고, 버섯한텐 …」: `greyear_story_heard`<br>[greyear_hollow](../04_Dialogue_Database/greyear_hollow.md)/greet 7번 「바르탄 영주가 일꾼을 구한대요. 밥은 준다던데요.」: `vartan_recruiter_met`<br>[greyear_hollow](../04_Dialogue_Database/greyear_hollow.md)/greet 10번 「그 항아리, 종균이죠? 흙을 말리면 안 돼요. 그늘에 두고 …」: ([직업: druid] 또는 [직업: ranger] 또는 [숙련: nature]) 그리고 꺼짐(`tl_spores_said`)<br>[greyear_hollow](../04_Dialogue_Database/greyear_hollow.md)/refuse 2번 「문서로 써 줄게요. 빈 농가를 서른 해 빌린다고. 그런 법이…」: ([배경: noble] 또는 [배경: sage] 또는 [배경: acolyte]) 그리고 꺼짐(`tl_deed_said`)<br>[recruit_bruna](../04_Dialogue_Database/recruit_bruna.md)/greet 3번 「올루네의 사제시죠? 그 노래, 저도 같이 부를게요.」: `knows_olune` 그리고 꺼짐(`bruna_fight_together`)<br>[recruit_bruna](../04_Dialogue_Database/recruit_bruna.md)/greet 4번 「다 눕혔어요. 이제 삽 내려놔도 돼요.」: `bruna_graves_laid`<br>[recruit_bruna](../04_Dialogue_Database/recruit_bruna.md)/greet 6번 「좀 자야겠어요. 무덤 주인들보다 안색이 나빠요.」: `bruna_exhausted`<br>[recruit_bruna](../04_Dialogue_Database/recruit_bruna.md)/mark 1번 「방금 소매 내렸죠. 거기도 있는 거예요?」: `bruna_hides_mark`<br>[recruit_bruna](../04_Dialogue_Database/recruit_bruna.md)/ask 3번 「이름은 벌써 봤어요. 여섯 다.」: `bruna_names_found` 그리고 꺼짐([마음이 상함(호감 0 미만): bruna]) 그리고 꺼짐(`bruna_names_given`)<br>[recruit_bruna](../04_Dialogue_Database/recruit_bruna.md)/terms 1번 「이름은 벌써 봤어요. 여섯 다.」: `bruna_names_found` 그리고 꺼짐([마음이 상함(호감 0 미만): bruna]) 그리고 꺼짐(`bruna_names_given`)<br>[recruit_bruna](../04_Dialogue_Database/recruit_bruna.md)/terms 2번 「아랫마을 농가에 그런 할머니가 있어요.」: `goblins_resettled` 그리고 꺼짐([마음이 상함(호감 0 미만): bruna]) 그리고 꺼짐(`bruna_names_given`)<br>[recruit_bruna](../04_Dialogue_Database/recruit_bruna.md)/waiting 1번 「이제 갈 수 있겠어요?」: (`bruna_names_given` 또는 `bruna_graves_minded`) 그리고 꺼짐([마음이 상함(호감 0 미만): bruna])<br>[recruit_bruna](../04_Dialogue_Database/recruit_bruna.md)/waiting 2번 「이름을 찾았어요. 다리 통행세 판에 적혀 있었어요. 여섯 다.」: `bruna_names_found` 그리고 꺼짐([마음이 상함(호감 0 미만): bruna]) 그리고 꺼짐(`bruna_names_given`) 그리고 꺼짐(`bruna_graves_minded`)<br>[recruit_bruna](../04_Dialogue_Database/recruit_bruna.md)/waiting 3번 「이름을 찾았어요. 다리 통행세 판에 적혀 있었어요. 여섯 다.」: `bruna_names_found` 그리고 [마음이 상함(호감 0 미만): bruna] 그리고 꺼짐(`bruna_names_given`)<br>[recruit_bruna](../04_Dialogue_Database/recruit_bruna.md)/waiting 4번 「농가에 고블린 할머니가 들어왔어요. 무덤을 봐 줄 수 있대요.」: `goblins_resettled` 그리고 꺼짐([마음이 상함(호감 0 미만): bruna]) 그리고 꺼짐(`bruna_names_given`) 그리고 꺼짐(`bruna_graves_minded`)<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/greet 1번 「사당 문턱에 뒤집혀 깔려 있었어요. '저녁이 오면 문을 닫고…」: `isern_asked` 그리고 `isern_line_shrine` 그리고 꺼짐(`isern_got_shrine`)<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/greet 2번 「농가 울타리를 괴고 있었어요. '종이 울리면 열어라.'」: `isern_asked` 그리고 `isern_line_farm` 그리고 꺼짐(`isern_got_farm`)<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/greet 3번 「다리 옆에서 빨랫돌로 쓰고 있던데요. '닫는 손은 안쪽에 남…」: `isern_asked` 그리고 `isern_line_bridge` 그리고 꺼짐(`isern_got_bridge`)<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/greet 4번 「세 줄이 다 모였어요. 이제 뭐라고 읽혀요?」: `isern_got_shrine` 그리고 `isern_got_farm` 그리고 `isern_got_bridge` 그리고 꺼짐([마음이 상함(호감 0 미만): isern])<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/greet 5번 「세 줄이 다 모였어요. 이제 뭐라고 읽혀요?」: `isern_got_shrine` 그리고 `isern_got_farm` 그리고 `isern_got_bridge` 그리고 [마음이 상함(호감 0 미만): isern]<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/greet 6번 「나머지는 이렇게 적혀 있었어요. (지어낸다)」: `isern_asked` 그리고 꺼짐(`isern_lied`) 그리고 모두 꺼짐(`isern_got_shrine` 또는 `isern_got_farm`) 그리고 꺼짐(`isern_got_bridge`)<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/greet 9번 「비문 끝의 문양, 제 손에 있는 거랑 같아요.」: `inscription_dusk_rune` 그리고 꺼짐(`isern_shared_mark`)<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/greet 10번 「처음 보는 글자를 참 잘 읽으시네요.」: `isern_knows_script`<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/talk 1번 「사당 문턱에 뒤집혀 깔려 있었어요. '저녁이 오면 문을 닫고…」: `isern_asked` 그리고 `isern_line_shrine` 그리고 꺼짐(`isern_got_shrine`)<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/talk 2번 「농가 울타리를 괴고 있었어요. '종이 울리면 열어라.'」: `isern_asked` 그리고 `isern_line_farm` 그리고 꺼짐(`isern_got_farm`)<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/talk 3번 「다리 옆에서 빨랫돌로 쓰고 있던데요. '닫는 손은 안쪽에 남…」: `isern_asked` 그리고 `isern_line_bridge` 그리고 꺼짐(`isern_got_bridge`)<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/talk 4번 「세 줄이 다 모였어요. 이제 뭐라고 읽혀요?」: `isern_got_shrine` 그리고 `isern_got_farm` 그리고 `isern_got_bridge` 그리고 꺼짐([마음이 상함(호감 0 미만): isern])<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/talk 5번 「세 줄이 다 모였어요. 이제 뭐라고 읽혀요?」: `isern_got_shrine` 그리고 `isern_got_farm` 그리고 `isern_got_bridge` 그리고 [마음이 상함(호감 0 미만): isern]<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/talk 6번 「나머지는 이렇게 적혀 있었어요. (지어낸다)」: `isern_asked` 그리고 꺼짐(`isern_lied`) 그리고 모두 꺼짐(`isern_got_shrine` 또는 `isern_got_farm`) 그리고 꺼짐(`isern_got_bridge`)<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/talk 9번 「비문 끝의 문양, 제 손에 있는 거랑 같아요.」: `inscription_dusk_rune` 그리고 꺼짐(`isern_shared_mark`)<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/talk 10번 「처음 보는 글자를 참 잘 읽으시네요.」: `isern_knows_script`<br>[recruit_tis](../04_Dialogue_Database/recruit_tis.md)/tc_again 1번 「내 금화부터 내놔.」: `tc_tis_gold` 그리고 꺼짐(`tc_gold_back`)<br>[recruit_tis](../04_Dialogue_Database/recruit_tis.md)/greet 2번 「손금 보는 손 말고, 자루에 들어가 있는 손 얘기 좀 하자.」: `tis_not_bandit` 그리고 꺼짐(`tis_owes`)<br>[recruit_tis](../04_Dialogue_Database/recruit_tis.md)/greet 3번 「네 장갑 밑에도 있네. 이 표식.」: `tis_glove_mark` 그리고 꺼짐(`tis_owes`)<br>[recruit_tis](../04_Dialogue_Database/recruit_tis.md)/greet 5번 「마지막 음을 반 박자 끌었네. 좋은 손님은 거기서 지갑을 열…」: ([직업: bard] 또는 [배경: entertainer] 또는 [배경: charlatan]) 그리고 꺼짐(`tl_trade_said`)<br>[recruit_tis](../04_Dialogue_Database/recruit_tis.md)/greet 6번 「점괘 판 밑에 동전 숨겼지? 나도 거기 숨겼어.」: ([배경: urchin] 또는 [직업: rogue]) 그리고 꺼짐(`tl_stash_said`)<br>[recruit_torvan](../04_Dialogue_Database/recruit_torvan.md)/talk 2번 「창살 달린 마차요. 저, 거기 실려 왔어요.」: `tc_prisoner` 그리고 꺼짐(`torvan_knows_cargo`)<br>[recruit_torvan](../04_Dialogue_Database/recruit_torvan.md)/talk 3번 「지하에 있던 사람을 둘 꺼냈어요. 살아 있어요.」: `tc_freed_corin` 그리고 `torvan_knows_cargo` 그리고 꺼짐(`torvan_told_freed`)<br>[recruit_torvan](../04_Dialogue_Database/recruit_torvan.md)/talk 4번 「그 다리로는 얼마 못 가요. 천부터 다시 감죠.」: `torvan_leg_hurt` 그리고 꺼짐(`torvan_leg_tended`)<br>[recruit_torvan](../04_Dialogue_Database/recruit_torvan.md)/talk 5번 「왜 제 손을 봐요? 당신도 있는 거죠, 이 표식.」: `torvan_sees_mark`<br>[recruit_torvan](../04_Dialogue_Database/recruit_torvan.md)/talk 6번 「이거, 행렬 짐에서 나왔어요. (나무 말 인형)」: `found_wooden_horse` 그리고 꺼짐(`torvan_horse_returned`)<br>[sq_bean](../04_Dialogue_Database/sq_bean.md)/bark 2번 「너, 누굴 기다리는 거야?」: [주문 보유: speak_with_animals]<br>[sq_bean](../04_Dialogue_Database/sq_bean.md)/bark 3번 「(먹을 것을 하나 던져 준다)」: [소지품: dried_beef_sausage]<br>[sq_bean](../04_Dialogue_Database/sq_bean.md)/glad 1번 「너, 누굴 기다리는 거야?」: [주문 보유: speak_with_animals]<br>[sq_felik](../04_Dialogue_Database/sq_felik.md)/again 1번 「(그 앞에서 장화의 뒤축을 비틀어 본다)」: [소지품: left_boot]<br>[sq_felik](../04_Dialogue_Database/sq_felik.md)/again 2번 「(장화를 돌려준다) 여기, 찾았어요.」: [소지품: left_boot]<br>[sq_felik](../04_Dialogue_Database/sq_felik.md)/again 3번 「그 장화, 당신 거 맞아요?」: (`bt_doubt` 또는 `bt_kid`)<br>[sq_felik](../04_Dialogue_Database/sq_felik.md)/again 4번 「장화는 내가 신기로 했어요.」: [소지품: left_boot]<br>[sq_felik](../04_Dialogue_Database/sq_felik.md)/lie 1번 「반지는 농가에 묻어 줘요. 장화는 가져가고.」: [소지품: left_boot]<br>[sq_felik](../04_Dialogue_Database/sq_felik.md)/lie 2번 「(장화를 통째로 준다) 못 들은 걸로 하죠.」: [소지품: left_boot]<br>[sq_felik](../04_Dialogue_Database/sq_felik.md)/lie 3번 「도둑질은 도둑질이에요. 둘 다 내가 갖죠.」: [소지품: left_boot]<br>[sq_magpie](../04_Dialogue_Database/sq_magpie.md)/peck 1번 「(새끼를 빈자리에 내려놓는다)」: [소지품: magpie_chick]<br>[sq_magpie](../04_Dialogue_Database/sq_magpie.md)/peck 2번 「하나 떨어뜨렸죠? 고블린 아이가 데리고 있어요.」: [주문 보유: speak_with_animals] 그리고 꺼짐(`bt_nest`)<br>[sq_mariel](../04_Dialogue_Database/sq_mariel.md)/hide 1번 「위니가 집에서 기다려요. 콩이랑 같이요.」: `wn_home`<br>[sq_midge](../04_Dialogue_Database/sq_midge.md)/again 1번 「새끼를 둥지에 올려 줬어.」: `bt_nest`<br>[sq_midge](../04_Dialogue_Database/sq_midge.md)/again 3번 「(먹을 것을 내민다) 바꿀래?」: [소지품: dried_beef_sausage]<br>[sq_winny](../04_Dialogue_Database/sq_winny.md)/again 3번 「콩이가 길을 안대. 저 녀석을 따라가자.」: `wn_dog`<br>[sq_winny](../04_Dialogue_Database/sq_winny.md)/look 3번 「콩이가 길을 안대. 저 녀석을 따라가자.」: `wn_dog`<br>[sq_winny_home](../04_Dialogue_Database/sq_winny_home.md)/wait 1번 「엄마는 농가 지하실에 계셔. 곧 오실 거야.」: `wn_mother`<br>[tis_road](../04_Dialogue_Database/tis_road.md)/greet 2번 「내 금화는 아직 안 돌려줬는데.」: `tc_tis_gold` 그리고 꺼짐(`tc_gold_back`)<br>[tis_road](../04_Dialogue_Database/tis_road.md)/greet 3번 「빚 갚으러 온 거야?」: [마음이 기욺(호감 +2 이상): tis]<br>[tis_road](../04_Dialogue_Database/tis_road.md)/debt_cool 1번 「통행소에서 네 이름, 한 번도 안 불었어.」: `tis_covered`<br>[torvan_graves](../04_Dialogue_Database/torvan_graves.md)/greet 3번 「같이 가자는 말, 아직 유효해요.」: `torvan_graves_done` 그리고 [마음이 기욺(호감 +2 이상): torvan]<br>[torvan_graves](../04_Dialogue_Database/torvan_graves.md)/greet 4번 「같이 가자는 말, 아직 유효해요.」: `torvan_graves_done` 그리고 꺼짐([마음이 기욺(호감 +2 이상): torvan])<br>[torvan_graves](../04_Dialogue_Database/torvan_graves.md)/greet 5번 「창살 달린 마차요. 저, 거기 실려 왔어요.」: `tc_prisoner` 그리고 꺼짐(`torvan_knows_cargo`)<br>[torvan_graves](../04_Dialogue_Database/torvan_graves.md)/greet 6번 「지하에 있던 사람을 둘 꺼냈어요. 살아 있어요.」: `tc_freed_corin` 그리고 `torvan_knows_cargo` 그리고 꺼짐(`torvan_told_freed`)<br>[torvan_graves](../04_Dialogue_Database/torvan_graves.md)/greet 7번 「이거, 행렬 짐에서 나왔어요. (나무 말 인형)」: `found_wooden_horse` 그리고 꺼짐(`torvan_horse_returned`)<br>[tower_captain](../04_Dialogue_Database/tower_captain.md)/greet 1번 「당신이 불렀다고 했더니 비켜 주던데요.」: `tower_bluff`<br>[tower_captain](../04_Dialogue_Database/tower_captain.md)/greet 2번 「(옛 순찰 노래의 첫 줄을 흥얼거린다) 일곱째 순찰, 해 기…」: (`captain_was_guard` 또는 [직업: bard] 또는 [배경: soldier])<br>[tower_captain](../04_Dialogue_Database/tower_captain.md)/why 1번 「해산하세요. 여태 그 말을 해 준 사람이 없었다면, 제가 할…」: ([직업: fighter] 또는 [직업: paladin] 또는 [배경: soldier] 또는 [배경: noble])<br>[vartan_recruiter](../04_Dialogue_Database/vartan_recruiter.md)/greet 4번 「'상관없다'는 말, 저도 여러 번 들어 봤어요. 그다음엔 늘…」: ([종족: half_orc] 또는 [종족: tiefling] 또는 [종족: drow] 또는 [종족: dwarf]) 그리고 꺼짐(`tl_chains_said`) |
+| 대화 선택지 | [bandit_toll](../04_Dialogue_Database/bandit_toll.md)/greet 2번 「탑의 두목이 우리를 불렀어. 늦으면 네 탓이라고 전할게.」: `fears_captain`<br>[bandit_toll](../04_Dialogue_Database/bandit_toll.md)/greet 3번 「탑 위 두목한테 맞는 게 무섭지? 두목은 저 위에 있고, 우…」: `fears_captain`<br>[bandit_toll](../04_Dialogue_Database/bandit_toll.md)/greet 6번 「창을 거꾸로 쥐었네. 수비대에서 며칠 있었어?」: ([직업: fighter] 또는 [배경: soldier]) 그리고 꺼짐(`tl_spear_said`)<br>[bandit_toll](../04_Dialogue_Database/bandit_toll.md)/greet 7번 「자루 셋 중에 하나가 가볍네. 두목이 세 보면 누가 맞을까?」: ([직업: rogue] 또는 [배경: criminal] 또는 [배경: urchin]) 그리고 꺼짐(`tl_sack_said`)<br>[bandit_toll](../04_Dialogue_Database/bandit_toll.md)/greet 8번 「나야, 나. 우리한테까지 다리값을 받을 거야?」: `charmed`<br>[bandit_toll](../04_Dialogue_Database/bandit_toll.md)/greet 9번 「(탑 패거리의 얼굴로) 두목이 찾아. 누가 다리에서 놀고 있…」: `disguised`<br>[beast_farm_wolves](../04_Dialogue_Database/beast_farm_wolves.md)/greet 1번 「왜 여기 있어? 여긴 불 냄새가 나는데.」: `animals`<br>[beast_farm_wolves](../04_Dialogue_Database/beast_farm_wolves.md)/greet 3번 「(햄을 꺼내 던져 준다)」: [소지품: honeyed_ham]<br>[beast_farm_wolves](../04_Dialogue_Database/beast_farm_wolves.md)/speech 2번 「(가진 햄을 내려놓는다)」: [소지품: honeyed_ham]<br>[beast_grove_spiders](../04_Dialogue_Database/beast_grove_spiders.md)/greet 3번 「(가진 햄을 실 위에 올려놓는다)」: [소지품: honeyed_ham]<br>[dying_merchant](../04_Dialogue_Database/dying_merchant.md)/greet 2번 「당신 마차에 창살이 달려 있네요. 나도 저기 실려 왔어요.」: `tc_prisoner` 그리고 꺼짐(`tc_wagon_said`)<br>[dying_merchant](../04_Dialogue_Database/dying_merchant.md)/greet 5번 「끝까지 여기 있을게요. 이름이 뭐예요?」: ([직업: cleric] 또는 [직업: paladin] 또는 [숙련: medicine]) 그리고 꺼짐(`tl_stay_said`)<br>[goblin_toll](../04_Dialogue_Database/goblin_toll.md)/greet 2번 「덤불에 숨은 놈까지 다 해도 몇 안 되잖아. 비켜.」: `goblin_bluffing`<br>[goblin_toll](../04_Dialogue_Database/goblin_toll.md)/greet 3번 「너희, 며칠 굶었지?」: `goblin_starving`<br>[goblin_toll](../04_Dialogue_Database/goblin_toll.md)/greet 4번 「(속마음 읽기) 네가 정말 원하는 게 뭐지?」: `thoughts`<br>[goblin_toll](../04_Dialogue_Database/goblin_toll.md)/greet 8번 「(통행세 상자를 한 팔로 들어 올린다) 이거 몇이서 날랐어?」: ([직업: barbarian] 또는 [종족: half_orc] 또는 [종족: dragonborn]) 그리고 꺼짐(`tl_lift_said`)<br>[goblin_toll](../04_Dialogue_Database/goblin_toll.md)/greet 9번 「저 돌무더기, 새로 쌓은 거네. 이름을 알려 주면 내가 불러…」: ([직업: cleric] 또는 [직업: paladin] 또는 [배경: acolyte]) 그리고 꺼짐(`tl_grave_said`)<br>[goblin_toll](../04_Dialogue_Database/goblin_toll.md)/greet 10번 「나도 키 큰 것들 사이에서 살아. 하루 종일 무릎만 보면서.」: ([종족: gnome] 또는 [종족: halfling] 또는 [종족: dwarf]) 그리고 꺼짐(`tl_short_said`)<br>[goblin_toll](../04_Dialogue_Database/goblin_toll.md)/greet 11번 「신발은 봐주라. 친구잖아.」: `charmed`<br>[greyear_hollow](../04_Dialogue_Database/greyear_hollow.md)/greet 1번 「그루샥이 보냈어요. 먹을 걸 나누기로 했거든요.」: `goblins_fed_watch`<br>[greyear_hollow](../04_Dialogue_Database/greyear_hollow.md)/greet 3번 「버섯굴의 회색귀 부족이군요. 동쪽 국경 너머의.」: `greyear_origin_known`<br>[greyear_hollow](../04_Dialogue_Database/greyear_hollow.md)/greet 4번 「싸울 수 있는 건 몇 안 되네요. 우리도 싸울 생각 없어요.」: `hollow_hungry`<br>[greyear_hollow](../04_Dialogue_Database/greyear_hollow.md)/greet 6번 「농가에 지하실이 있어요. 해도 안 들고 축축하고, 버섯한텐 …」: `greyear_story_heard`<br>[greyear_hollow](../04_Dialogue_Database/greyear_hollow.md)/greet 7번 「바르탄 영주가 일꾼을 구한대요. 밥은 준다던데요.」: `vartan_recruiter_met`<br>[greyear_hollow](../04_Dialogue_Database/greyear_hollow.md)/greet 10번 「그 항아리, 종균이죠? 흙을 말리면 안 돼요. 그늘에 두고 …」: ([직업: druid] 또는 [직업: ranger] 또는 [숙련: nature]) 그리고 꺼짐(`tl_spores_said`)<br>[greyear_hollow](../04_Dialogue_Database/greyear_hollow.md)/refuse 2번 「문서로 써 줄게요. 빈 농가를 서른 해 빌린다고. 그런 법이…」: ([배경: noble] 또는 [배경: sage] 또는 [배경: acolyte]) 그리고 꺼짐(`tl_deed_said`)<br>[greyear_hollow](../04_Dialogue_Database/greyear_hollow.md)/refuse 3번 「종이에 써 둘게요. 니브 할매가 갖고 있어요.」: `charmed` 그리고 꺼짐(`tl_deed_said`)<br>[recruit_bruna](../04_Dialogue_Database/recruit_bruna.md)/greet 3번 「올루네의 사제시죠? 그 노래, 저도 같이 부를게요.」: `knows_olune` 그리고 꺼짐(`bruna_fight_together`)<br>[recruit_bruna](../04_Dialogue_Database/recruit_bruna.md)/greet 4번 「다 눕혔어요. 이제 삽 내려놔도 돼요.」: `bruna_graves_laid`<br>[recruit_bruna](../04_Dialogue_Database/recruit_bruna.md)/greet 6번 「좀 자야겠어요. 무덤 주인들보다 안색이 나빠요.」: `bruna_exhausted`<br>[recruit_bruna](../04_Dialogue_Database/recruit_bruna.md)/mark 1번 「방금 소매 내렸죠. 거기도 있는 거예요?」: `bruna_hides_mark`<br>[recruit_bruna](../04_Dialogue_Database/recruit_bruna.md)/ask 3번 「이름은 벌써 봤어요. 여섯 다.」: `bruna_names_found` 그리고 꺼짐([마음이 상함(호감 0 미만): bruna]) 그리고 꺼짐(`bruna_names_given`)<br>[recruit_bruna](../04_Dialogue_Database/recruit_bruna.md)/terms 1번 「이름은 벌써 봤어요. 여섯 다.」: `bruna_names_found` 그리고 꺼짐([마음이 상함(호감 0 미만): bruna]) 그리고 꺼짐(`bruna_names_given`)<br>[recruit_bruna](../04_Dialogue_Database/recruit_bruna.md)/terms 2번 「아랫마을 농가에 그런 할머니가 있어요.」: `goblins_resettled` 그리고 꺼짐([마음이 상함(호감 0 미만): bruna]) 그리고 꺼짐(`bruna_names_given`)<br>[recruit_bruna](../04_Dialogue_Database/recruit_bruna.md)/waiting 1번 「이제 갈 수 있겠어요?」: (`bruna_names_given` 또는 `bruna_graves_minded`) 그리고 꺼짐([마음이 상함(호감 0 미만): bruna])<br>[recruit_bruna](../04_Dialogue_Database/recruit_bruna.md)/waiting 2번 「이름을 찾았어요. 다리 통행세 판에 적혀 있었어요. 여섯 다.」: `bruna_names_found` 그리고 꺼짐([마음이 상함(호감 0 미만): bruna]) 그리고 꺼짐(`bruna_names_given`) 그리고 꺼짐(`bruna_graves_minded`)<br>[recruit_bruna](../04_Dialogue_Database/recruit_bruna.md)/waiting 3번 「이름을 찾았어요. 다리 통행세 판에 적혀 있었어요. 여섯 다.」: `bruna_names_found` 그리고 [마음이 상함(호감 0 미만): bruna] 그리고 꺼짐(`bruna_names_given`)<br>[recruit_bruna](../04_Dialogue_Database/recruit_bruna.md)/waiting 4번 「농가에 고블린 할머니가 들어왔어요. 무덤을 봐 줄 수 있대요.」: `goblins_resettled` 그리고 꺼짐([마음이 상함(호감 0 미만): bruna]) 그리고 꺼짐(`bruna_names_given`) 그리고 꺼짐(`bruna_graves_minded`)<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/greet 1번 「사당 문턱에 뒤집혀 깔려 있었어요. '저녁이 오면 문을 닫고…」: `isern_asked` 그리고 `isern_line_shrine` 그리고 꺼짐(`isern_got_shrine`)<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/greet 2번 「농가 울타리를 괴고 있었어요. '종이 울리면 열어라.'」: `isern_asked` 그리고 `isern_line_farm` 그리고 꺼짐(`isern_got_farm`)<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/greet 3번 「다리 옆에서 빨랫돌로 쓰고 있던데요. '닫는 손은 안쪽에 남…」: `isern_asked` 그리고 `isern_line_bridge` 그리고 꺼짐(`isern_got_bridge`)<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/greet 4번 「세 줄이 다 모였어요. 이제 뭐라고 읽혀요?」: `isern_got_shrine` 그리고 `isern_got_farm` 그리고 `isern_got_bridge` 그리고 꺼짐([마음이 상함(호감 0 미만): isern])<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/greet 5번 「세 줄이 다 모였어요. 이제 뭐라고 읽혀요?」: `isern_got_shrine` 그리고 `isern_got_farm` 그리고 `isern_got_bridge` 그리고 [마음이 상함(호감 0 미만): isern]<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/greet 6번 「나머지는 이렇게 적혀 있었어요. (지어낸다)」: `isern_asked` 그리고 꺼짐(`isern_lied`) 그리고 모두 꺼짐(`isern_got_shrine` 또는 `isern_got_farm`) 그리고 꺼짐(`isern_got_bridge`)<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/greet 9번 「비문 끝의 문양, 제 손에 있는 거랑 같아요.」: `inscription_dusk_rune` 그리고 꺼짐(`isern_shared_mark`)<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/greet 10번 「처음 보는 글자를 참 잘 읽으시네요.」: `isern_knows_script`<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/greet 13번 「셋째 줄은 '이경, 문 닫음. 이상 없음.'이에요. 순찰 기…」: (`ancient_text` 또는 `any_creature`) 그리고 꺼짐(`isern_corrected`)<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/talk 1번 「사당 문턱에 뒤집혀 깔려 있었어요. '저녁이 오면 문을 닫고…」: `isern_asked` 그리고 `isern_line_shrine` 그리고 꺼짐(`isern_got_shrine`)<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/talk 2번 「농가 울타리를 괴고 있었어요. '종이 울리면 열어라.'」: `isern_asked` 그리고 `isern_line_farm` 그리고 꺼짐(`isern_got_farm`)<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/talk 3번 「다리 옆에서 빨랫돌로 쓰고 있던데요. '닫는 손은 안쪽에 남…」: `isern_asked` 그리고 `isern_line_bridge` 그리고 꺼짐(`isern_got_bridge`)<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/talk 4번 「세 줄이 다 모였어요. 이제 뭐라고 읽혀요?」: `isern_got_shrine` 그리고 `isern_got_farm` 그리고 `isern_got_bridge` 그리고 꺼짐([마음이 상함(호감 0 미만): isern])<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/talk 5번 「세 줄이 다 모였어요. 이제 뭐라고 읽혀요?」: `isern_got_shrine` 그리고 `isern_got_farm` 그리고 `isern_got_bridge` 그리고 [마음이 상함(호감 0 미만): isern]<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/talk 6번 「나머지는 이렇게 적혀 있었어요. (지어낸다)」: `isern_asked` 그리고 꺼짐(`isern_lied`) 그리고 모두 꺼짐(`isern_got_shrine` 또는 `isern_got_farm`) 그리고 꺼짐(`isern_got_bridge`)<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/talk 9번 「비문 끝의 문양, 제 손에 있는 거랑 같아요.」: `inscription_dusk_rune` 그리고 꺼짐(`isern_shared_mark`)<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/talk 10번 「처음 보는 글자를 참 잘 읽으시네요.」: `isern_knows_script`<br>[recruit_isern](../04_Dialogue_Database/recruit_isern.md)/talk 13번 「셋째 줄은 '이경, 문 닫음. 이상 없음.'이에요. 순찰 기…」: (`ancient_text` 또는 `any_creature`) 그리고 꺼짐(`isern_corrected`)<br>[recruit_tis](../04_Dialogue_Database/recruit_tis.md)/tc_again 1번 「내 금화부터 내놔.」: `tc_tis_gold` 그리고 꺼짐(`tc_gold_back`)<br>[recruit_tis](../04_Dialogue_Database/recruit_tis.md)/greet 2번 「손금 보는 손 말고, 자루에 들어가 있는 손 얘기 좀 하자.」: `tis_not_bandit` 그리고 꺼짐(`tis_owes`)<br>[recruit_tis](../04_Dialogue_Database/recruit_tis.md)/greet 3번 「네 장갑 밑에도 있네. 이 표식.」: `tis_glove_mark` 그리고 꺼짐(`tis_owes`)<br>[recruit_tis](../04_Dialogue_Database/recruit_tis.md)/greet 5번 「마지막 음을 반 박자 끌었네. 좋은 손님은 거기서 지갑을 열…」: ([직업: bard] 또는 [배경: entertainer] 또는 [배경: charlatan]) 그리고 꺼짐(`tl_trade_said`)<br>[recruit_tis](../04_Dialogue_Database/recruit_tis.md)/greet 6번 「점괘 판 밑에 동전 숨겼지? 나도 거기 숨겼어.」: ([배경: urchin] 또는 [직업: rogue]) 그리고 꺼짐(`tl_stash_said`)<br>[recruit_torvan](../04_Dialogue_Database/recruit_torvan.md)/talk 2번 「창살 달린 마차요. 저, 거기 실려 왔어요.」: `tc_prisoner` 그리고 꺼짐(`torvan_knows_cargo`)<br>[recruit_torvan](../04_Dialogue_Database/recruit_torvan.md)/talk 3번 「지하에 있던 사람을 둘 꺼냈어요. 살아 있어요.」: `tc_freed_corin` 그리고 `torvan_knows_cargo` 그리고 꺼짐(`torvan_told_freed`)<br>[recruit_torvan](../04_Dialogue_Database/recruit_torvan.md)/talk 4번 「그 다리로는 얼마 못 가요. 천부터 다시 감죠.」: `torvan_leg_hurt` 그리고 꺼짐(`torvan_leg_tended`)<br>[recruit_torvan](../04_Dialogue_Database/recruit_torvan.md)/talk 5번 「왜 제 손을 봐요? 당신도 있는 거죠, 이 표식.」: `torvan_sees_mark`<br>[recruit_torvan](../04_Dialogue_Database/recruit_torvan.md)/talk 6번 「이거, 행렬 짐에서 나왔어요. (나무 말 인형)」: `found_wooden_horse` 그리고 꺼짐(`torvan_horse_returned`)<br>[sq_bean](../04_Dialogue_Database/sq_bean.md)/bark 2번 「너, 누굴 기다리는 거야?」: [주문 보유: speak_with_animals]<br>[sq_bean](../04_Dialogue_Database/sq_bean.md)/bark 3번 「(먹을 것을 하나 던져 준다)」: [소지품: dried_beef_sausage]<br>[sq_bean](../04_Dialogue_Database/sq_bean.md)/glad 1번 「너, 누굴 기다리는 거야?」: [주문 보유: speak_with_animals]<br>[sq_felik](../04_Dialogue_Database/sq_felik.md)/again 1번 「(그 앞에서 장화의 뒤축을 비틀어 본다)」: [소지품: left_boot]<br>[sq_felik](../04_Dialogue_Database/sq_felik.md)/again 2번 「(장화를 돌려준다) 여기, 찾았어요.」: [소지품: left_boot]<br>[sq_felik](../04_Dialogue_Database/sq_felik.md)/again 3번 「그 장화, 당신 거 맞아요?」: (`bt_doubt` 또는 `bt_kid`)<br>[sq_felik](../04_Dialogue_Database/sq_felik.md)/again 4번 「장화는 내가 신기로 했어요.」: [소지품: left_boot]<br>[sq_felik](../04_Dialogue_Database/sq_felik.md)/lie 1번 「반지는 농가에 묻어 줘요. 장화는 가져가고.」: [소지품: left_boot]<br>[sq_felik](../04_Dialogue_Database/sq_felik.md)/lie 2번 「(장화를 통째로 준다) 못 들은 걸로 하죠.」: [소지품: left_boot]<br>[sq_felik](../04_Dialogue_Database/sq_felik.md)/lie 3번 「도둑질은 도둑질이에요. 둘 다 내가 갖죠.」: [소지품: left_boot]<br>[sq_magpie](../04_Dialogue_Database/sq_magpie.md)/peck 1번 「(새끼를 빈자리에 내려놓는다)」: [소지품: magpie_chick]<br>[sq_magpie](../04_Dialogue_Database/sq_magpie.md)/peck 2번 「하나 떨어뜨렸죠? 고블린 아이가 데리고 있어요.」: [주문 보유: speak_with_animals] 그리고 꺼짐(`bt_nest`)<br>[sq_mariel](../04_Dialogue_Database/sq_mariel.md)/hide 1번 「위니가 집에서 기다려요. 콩이랑 같이요.」: `wn_home`<br>[sq_midge](../04_Dialogue_Database/sq_midge.md)/again 1번 「새끼를 둥지에 올려 줬어.」: `bt_nest`<br>[sq_midge](../04_Dialogue_Database/sq_midge.md)/again 3번 「(먹을 것을 내민다) 바꿀래?」: [소지품: dried_beef_sausage]<br>[sq_winny](../04_Dialogue_Database/sq_winny.md)/again 3번 「콩이가 길을 안대. 저 녀석을 따라가자.」: `wn_dog`<br>[sq_winny](../04_Dialogue_Database/sq_winny.md)/look 3번 「콩이가 길을 안대. 저 녀석을 따라가자.」: `wn_dog`<br>[sq_winny_home](../04_Dialogue_Database/sq_winny_home.md)/wait 1번 「엄마는 농가 지하실에 계셔. 곧 오실 거야.」: `wn_mother`<br>[tis_road](../04_Dialogue_Database/tis_road.md)/greet 2번 「내 금화는 아직 안 돌려줬는데.」: `tc_tis_gold` 그리고 꺼짐(`tc_gold_back`)<br>[tis_road](../04_Dialogue_Database/tis_road.md)/greet 3번 「빚 갚으러 온 거야?」: [마음이 기욺(호감 +2 이상): tis]<br>[tis_road](../04_Dialogue_Database/tis_road.md)/debt_cool 1번 「통행소에서 네 이름, 한 번도 안 불었어.」: `tis_covered`<br>[torvan_graves](../04_Dialogue_Database/torvan_graves.md)/greet 3번 「같이 가자는 말, 아직 유효해요.」: `torvan_graves_done` 그리고 [마음이 기욺(호감 +2 이상): torvan]<br>[torvan_graves](../04_Dialogue_Database/torvan_graves.md)/greet 4번 「같이 가자는 말, 아직 유효해요.」: `torvan_graves_done` 그리고 꺼짐([마음이 기욺(호감 +2 이상): torvan])<br>[torvan_graves](../04_Dialogue_Database/torvan_graves.md)/greet 5번 「창살 달린 마차요. 저, 거기 실려 왔어요.」: `tc_prisoner` 그리고 꺼짐(`torvan_knows_cargo`)<br>[torvan_graves](../04_Dialogue_Database/torvan_graves.md)/greet 6번 「지하에 있던 사람을 둘 꺼냈어요. 살아 있어요.」: `tc_freed_corin` 그리고 `torvan_knows_cargo` 그리고 꺼짐(`torvan_told_freed`)<br>[torvan_graves](../04_Dialogue_Database/torvan_graves.md)/greet 7번 「이거, 행렬 짐에서 나왔어요. (나무 말 인형)」: `found_wooden_horse` 그리고 꺼짐(`torvan_horse_returned`)<br>[tower_captain](../04_Dialogue_Database/tower_captain.md)/greet 1번 「당신이 불렀다고 했더니 비켜 주던데요.」: `tower_bluff`<br>[tower_captain](../04_Dialogue_Database/tower_captain.md)/greet 2번 「(옛 순찰 노래의 첫 줄을 흥얼거린다) 일곱째 순찰, 해 기…」: (`captain_was_guard` 또는 [직업: bard] 또는 [배경: soldier])<br>[tower_captain](../04_Dialogue_Database/tower_captain.md)/greet 6번 「애들 데리고 내려가요. 여기서 죽을 나이들이 아니잖아요.」: `charmed`<br>[tower_captain](../04_Dialogue_Database/tower_captain.md)/why 1번 「해산하세요. 여태 그 말을 해 준 사람이 없었다면, 제가 할…」: ([직업: fighter] 또는 [직업: paladin] 또는 [배경: soldier] 또는 [배경: noble])<br>[vartan_recruiter](../04_Dialogue_Database/vartan_recruiter.md)/greet 4번 「'상관없다'는 말, 저도 여러 번 들어 봤어요. 그다음엔 늘…」: ([종족: half_orc] 또는 [종족: tiefling] 또는 [종족: drow] 또는 [종족: dwarf]) 그리고 꺼짐(`tl_chains_said`) |
 | 예상 결과 | 조건을 채우지 않으면 목록에 나오지 않는다. 회색으로도 보이지 않는다<br>조건을 채우면 나온다 |
 | 확인할 월드 상태 | 바뀌는 깃발 없음 |
 | 후속 콘텐츠 | 없음 |
@@ -93,7 +93,7 @@
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:1462` |
+| 원본 | `data/maps/ashbrook_vale.json:1468` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -116,22 +116,22 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## UC-007 왕도 칼레단: 잠긴 물건 22개
+## UC-007 왕도 칼레단: 잠긴 물건 23개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-007 |
-| 목적 | 왕도 칼레단: 잠긴 물건 22개 |
+| 목적 | 왕도 칼레단: 잠긴 물건 23개 |
 | 시작 조건 | 왕도 칼레단 |
 | 빠른 시작 | `godot --path . -- --map=calledan --level=10 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 열쇠 없이 |
-| 행동 | `alley_chest` 칸 52,70: DC 15.0<br>`garden_chest` 칸 104,125: DC 15.0<br>`inn_guest_chest` 칸 217,10: DC 15.0<br>`teven_chest` 칸 205,56: DC 15.0<br>`archive_strongbox` 칸 106,14: DC 20.0<br>`librarian_chest` 칸 219,107: DC 15.0<br>`float_chest` 칸 252,4: DC 15.0<br>`roof_chest` 칸 278,27: DC 20.0<br>`ch_weaver_chest` 칸 11,124: DC 10.0<br>`ch_manor_box` 칸 19,68: DC 15.0<br>`ch_singer_case` 칸 42,82: DC 10.0<br>`ch_clerk_box` 칸 37,42: DC 15.0<br>`ch_dowry` 칸 46,42: DC 15.0<br>`ch_palace_coffer` 칸 86,36: DC 20.0<br>`ch_tax_box` 칸 72,16: DC 20.0<br>`ch_court_shelf` 칸 82,16: DC 15.0<br>`ch_star_box` 칸 135,14: DC 15.0<br>`ch_vestry` 칸 149,14: DC 10.0<br>`ch_apoth_drawer` 칸 101,52: DC 15.0<br>`ch_printer_till` 칸 107,80: DC 10.0<br>`ch_tavern_till` 칸 86,114: DC 10.0<br>`ch_armorer_chest` 칸 138,99: DC 20.0 |
+| 행동 | `ca_devil_chest` 칸 150,30: DC 20.0<br>`alley_chest` 칸 52,70: DC 15.0<br>`garden_chest` 칸 104,125: DC 15.0<br>`inn_guest_chest` 칸 217,10: DC 15.0<br>`teven_chest` 칸 205,56: DC 15.0<br>`archive_strongbox` 칸 106,14: DC 20.0<br>`librarian_chest` 칸 219,107: DC 15.0<br>`float_chest` 칸 252,4: DC 15.0<br>`roof_chest` 칸 278,27: DC 20.0<br>`ch_weaver_chest` 칸 11,124: DC 10.0<br>`ch_manor_box` 칸 19,68: DC 15.0<br>`ch_singer_case` 칸 42,82: DC 10.0<br>`ch_clerk_box` 칸 37,42: DC 15.0<br>`ch_dowry` 칸 46,42: DC 15.0<br>`ch_palace_coffer` 칸 86,36: DC 20.0<br>`ch_tax_box` 칸 72,16: DC 20.0<br>`ch_court_shelf` 칸 82,16: DC 15.0<br>`ch_star_box` 칸 135,14: DC 15.0<br>`ch_vestry` 칸 149,14: DC 10.0<br>`ch_apoth_drawer` 칸 101,52: DC 15.0<br>`ch_printer_till` 칸 107,80: DC 10.0<br>`ch_tavern_till` 칸 86,114: DC 10.0<br>`ch_armorer_chest` 칸 138,99: DC 20.0 |
 | 대화 선택지 | 없음 |
 | 예상 결과 | 열쇠가 없으면 자물쇠 따기 판정을 한다<br>실패하면 열리지 않는다 |
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/calledan.json:4394` |
+| 원본 | `data/maps/calledan.json:4050` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -154,17 +154,17 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [캠프](../02_World_and_Maps/camp.md) |
 
-## UC-009 숯굽는 숲: 조건이 없으면 보이지 않아야 할 말 12개
+## UC-009 숯굽는 숲: 조건이 없으면 보이지 않아야 할 말 14개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-009 |
-| 목적 | 숯굽는 숲: 조건이 없으면 보이지 않아야 할 말 12개 |
+| 목적 | 숯굽는 숲: 조건이 없으면 보이지 않아야 할 말 14개 |
 | 시작 조건 | 숯굽는 숲. 깃발을 켜지 않은 상태 |
 | 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 기본 파티(파이터, 로그) |
 | 행동 | 아래 대화를 열어 그 말이 보이지 않는지 본다. 이야기 순서를 거스르지 않고 확인하려면 새 게임에서 그 맵에 처음 닿았을 때 본다. |
-| 대화 선택지 | [cw_captain](../04_Dialogue_Database/cw_captain.md)/greet 3번 「썰매에서 장갑을 봤어. 마흔 켤레.」: `cw_mittens`<br>[cw_captain](../04_Dialogue_Database/cw_captain.md)/greet 4번 「숯광이 비었을 텐데. 내려가 봤나?」: `cw_free`<br>[cw_captain](../04_Dialogue_Database/cw_captain.md)/bargain 2번 「(벙어리장갑의 엄지 하나를 풀어 준다)」: `cw_hands`<br>[cw_captain](../04_Dialogue_Database/cw_captain.md)/doubt 2번 「숯광은 벌써 비었어. 셈을 다시 해.」: `cw_free`<br>[cw_gate](../04_Dialogue_Database/cw_gate.md)/greet 2번 「북쪽 겨울 이야기를 하러 왔어.」: `cw_mittens`<br>[cw_mago](../04_Dialogue_Database/cw_mago.md)/slain 1번 「북쪽에 저들의 아이들이 있어요. 벙어리장갑을 봤어요.」: `cw_mittens`<br>[cw_ogre](../04_Dialogue_Database/cw_ogre.md)/greet 1번 「(보급품 한 꾸러미를 통째로 내민다)」: [소지품: supply_pack]<br>[cw_ogre](../04_Dialogue_Database/cw_ogre.md)/why 1번 「(보급품 한 꾸러미를 내민다)」: [소지품: supply_pack]<br>[cw_ogre](../04_Dialogue_Database/cw_ogre.md)/free 2번 「저 아래 사람들 좀 지켜 줄래? 거기 밥 있어.」: `cw_ogre_fed`<br>[cw_rud](../04_Dialogue_Database/cw_rud.md)/how 2번 「간수는 이제 신경 쓰지 않아도 돼요.」: `cw_jailer_gone`<br>[cw_tobi](../04_Dialogue_Database/cw_tobi.md)/greet 1번 「벤노가 빵 말고 다른 것도 전해 달래. 이제 나와도 된다고.」: `cw_tobi_known`<br>[cw_tobi](../04_Dialogue_Database/cw_tobi.md)/greet 3번 「고블린은 다 갔어.」: (`cw_drove` 또는 `dead_cw_captain`) |
+| 대화 선택지 | [cw_captain](../04_Dialogue_Database/cw_captain.md)/greet 3번 「썰매에서 장갑을 봤어. 마흔 켤레.」: `cw_mittens`<br>[cw_captain](../04_Dialogue_Database/cw_captain.md)/greet 4번 「숯광이 비었을 텐데. 내려가 봤나?」: `cw_free`<br>[cw_captain](../04_Dialogue_Database/cw_captain.md)/bargain 2번 「(벙어리장갑의 엄지 하나를 풀어 준다)」: `cw_hands`<br>[cw_captain](../04_Dialogue_Database/cw_captain.md)/doubt 2번 「숯광은 벌써 비었어. 셈을 다시 해.」: `cw_free`<br>[cw_captain](../04_Dialogue_Database/cw_captain.md)/threat 4번 「사흘 뒤 일은 사흘 뒤에 생각해. 지금은 짐을 싸고.」: `suggested`<br>[cw_gate](../04_Dialogue_Database/cw_gate.md)/greet 2번 「북쪽 겨울 이야기를 하러 왔어.」: `cw_mittens`<br>[cw_jailer](../04_Dialogue_Database/cw_jailer.md)/greet 5번 「(병사의 얼굴로 하품을 한다) 교대. 올라가.」: `disguised`<br>[cw_mago](../04_Dialogue_Database/cw_mago.md)/slain 1번 「북쪽에 저들의 아이들이 있어요. 벙어리장갑을 봤어요.」: `cw_mittens`<br>[cw_ogre](../04_Dialogue_Database/cw_ogre.md)/greet 1번 「(보급품 한 꾸러미를 통째로 내민다)」: [소지품: supply_pack]<br>[cw_ogre](../04_Dialogue_Database/cw_ogre.md)/why 1번 「(보급품 한 꾸러미를 내민다)」: [소지품: supply_pack]<br>[cw_ogre](../04_Dialogue_Database/cw_ogre.md)/free 2번 「저 아래 사람들 좀 지켜 줄래? 거기 밥 있어.」: `cw_ogre_fed`<br>[cw_rud](../04_Dialogue_Database/cw_rud.md)/how 2번 「간수는 이제 신경 쓰지 않아도 돼요.」: `cw_jailer_gone`<br>[cw_tobi](../04_Dialogue_Database/cw_tobi.md)/greet 1번 「벤노가 빵 말고 다른 것도 전해 달래. 이제 나와도 된다고.」: `cw_tobi_known`<br>[cw_tobi](../04_Dialogue_Database/cw_tobi.md)/greet 3번 「고블린은 다 갔어.」: (`cw_drove` 또는 `dead_cw_captain`) |
 | 예상 결과 | 조건을 채우지 않으면 목록에 나오지 않는다. 회색으로도 보이지 않는다<br>조건을 채우면 나온다 |
 | 확인할 월드 상태 | 바뀌는 깃발 없음 |
 | 후속 콘텐츠 | 없음 |
@@ -188,21 +188,21 @@
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/charcoal_wood.json:362` |
+| 원본 | `data/maps/charcoal_wood.json:368` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) |
 
-## UC-011 종골: 조건이 없으면 보이지 않아야 할 말 17개
+## UC-011 종골: 조건이 없으면 보이지 않아야 할 말 19개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-011 |
-| 목적 | 종골: 조건이 없으면 보이지 않아야 할 말 17개 |
+| 목적 | 종골: 조건이 없으면 보이지 않아야 할 말 19개 |
 | 시작 조건 | 종골. 깃발을 켜지 않은 상태 |
 | 빠른 시작 | `godot --path . -- --map=drowned_bells --level=3 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 기본 파티(파이터, 로그) |
 | 행동 | 아래 대화를 열어 그 말이 보이지 않는지 본다. 이야기 순서를 거스르지 않고 확인하려면 새 게임에서 그 맵에 처음 닿았을 때 본다. |
-| 대화 선택지 | [db_hagen](../04_Dialogue_Database/db_hagen.md)/greet 1번 「오다가 마을 사람들 앞에서 말했어요. 수문을 닫은 건 자기라…」: `db_oda_confessed`<br>[db_hagen](../04_Dialogue_Database/db_hagen.md)/greet 2번 「(편지를 읽어 준다) 답장이 왔어요. '미안해요.'」: `db_letter` 그리고 꺼짐(`db_oda_confessed`)<br>[db_hagen](../04_Dialogue_Database/db_hagen.md)/greet 4번 「위에 백서른 명이 살아 있어요. 당신이 벌어 준 시간으로요.」: `db_doorways`<br>[db_hagen](../04_Dialogue_Database/db_hagen.md)/greet 7번 「(종소리를 입으로 받는다. 한 음 낮게, 길게. 끝나는 소리…」: ([직업: bard] 또는 [배경: entertainer] 또는 [숙련: performance]) 그리고 꺼짐(`tl_last_note_said`)<br>[db_hagen](../04_Dialogue_Database/db_hagen.md)/pull 3번 「(추를 두 팔로 안아 버틴다)」: ([직업: barbarian] 또는 [직업: monk] 또는 [종족: half_orc] 또는 [종족: dragonborn]) 그리고 꺼짐(`tl_hold_said`)<br>[db_lasko](../04_Dialogue_Database/db_lasko.md)/greet 3번 「당신 아버지, 아무것도 안 훔쳤어. 여기 적혀 있어.」: (`db_ledger` 또는 `db_letter`)<br>[db_lasko](../04_Dialogue_Database/db_lasko.md)/again 1번 「아버지 일로 왔어. 당신이 직접 읽어. 안 훔쳤다고 적혀 있…」: (`db_ledger` 또는 `db_letter`)<br>[db_lasko](../04_Dialogue_Database/db_lasko.md)/when 2번 「도둑 아니었어. 여기, 읽어 봐.」: (`db_ledger` 또는 `db_letter`)<br>[db_lasko](../04_Dialogue_Database/db_lasko.md)/after 1번 「당신 아버지 일이야. (글을 보여 준다)」: (`db_ledger` 또는 `db_letter`) 그리고 꺼짐(`db_lasko_cleared`)<br>[db_oda](../04_Dialogue_Database/db_oda.md)/greet 4번 「(적힌 글을 내민다) 이 글씨, 누구 건지 아시죠?」: (`db_ledger` 또는 `db_letter`) 그리고 꺼짐(`db_oda_done`)<br>[db_oda](../04_Dialogue_Database/db_oda.md)/greet 6번 「저도 마을에서 고맙다는 말깨나 들어 봤어요. 듣기 싫은 것도…」: ([배경: village_champion] 또는 [배경: haunted] 또는 [직업: bard]) 그리고 꺼짐(`tl_hero_said`)<br>[db_oda](../04_Dialogue_Database/db_oda.md)/again 2번 「이것 좀 보세요. 아는 글씨죠?」: (`db_ledger` 또는 `db_letter`) 그리고 꺼짐(`db_oda_done`)<br>[db_oda](../04_Dialogue_Database/db_oda.md)/quiet 1번 「조용해졌으니 물을게요. 이 글씨, 아시죠?」: (`db_ledger` 또는 `db_letter`) 그리고 꺼짐(`db_oda_done`)<br>[db_pim](../04_Dialogue_Database/db_pim.md)/greet 2번 「레나 아주머니 가게는?」: `dead_renna`<br>[db_pim_bell](../04_Dialogue_Database/db_pim_bell.md)/greet 3번 「(라스코에게 넘긴다. 청동값은 제대로 받는다)」: (`db_salvage_deal` 또는 `db_salvage_bought` 또는 `db_salvage_cowed`)<br>[db_renna](../04_Dialogue_Database/db_renna.md)/greet 3번 「(문패를 건넨다) 종탑에 있던 거예요.」: `db_nameplates` 그리고 꺼짐(`db_plates_given`)<br>[db_renna](../04_Dialogue_Database/db_renna.md)/calm 2번 「(문패를 건넨다) 이거, 주인이 있을 것 같아서요.」: `db_nameplates` 그리고 꺼짐(`db_plates_given`) |
+| 대화 선택지 | [db_hagen](../04_Dialogue_Database/db_hagen.md)/greet 1번 「오다가 마을 사람들 앞에서 말했어요. 수문을 닫은 건 자기라…」: `db_oda_confessed`<br>[db_hagen](../04_Dialogue_Database/db_hagen.md)/greet 2번 「(편지를 읽어 준다) 답장이 왔어요. '미안해요.'」: `db_letter` 그리고 꺼짐(`db_oda_confessed`)<br>[db_hagen](../04_Dialogue_Database/db_hagen.md)/greet 4번 「위에 백서른 명이 살아 있어요. 당신이 벌어 준 시간으로요.」: `db_doorways`<br>[db_hagen](../04_Dialogue_Database/db_hagen.md)/greet 7번 「(종소리를 입으로 받는다. 한 음 낮게, 길게. 끝나는 소리…」: ([직업: bard] 또는 [배경: entertainer] 또는 [숙련: performance]) 그리고 꺼짐(`tl_last_note_said`)<br>[db_hagen](../04_Dialogue_Database/db_hagen.md)/pull 3번 「(추를 두 팔로 안아 버틴다)」: ([직업: barbarian] 또는 [직업: monk] 또는 [종족: half_orc] 또는 [종족: dragonborn]) 그리고 꺼짐(`tl_hold_said`)<br>[db_lasko](../04_Dialogue_Database/db_lasko.md)/greet 3번 「당신 아버지, 아무것도 안 훔쳤어. 여기 적혀 있어.」: (`db_ledger` 또는 `db_letter`)<br>[db_lasko](../04_Dialogue_Database/db_lasko.md)/greet 8번 「라스코, 물 밑 일은 같이 하자. 몫은 셋으로 나누고.」: `charmed`<br>[db_lasko](../04_Dialogue_Database/db_lasko.md)/again 1번 「아버지 일로 왔어. 당신이 직접 읽어. 안 훔쳤다고 적혀 있…」: (`db_ledger` 또는 `db_letter`)<br>[db_lasko](../04_Dialogue_Database/db_lasko.md)/when 2번 「도둑 아니었어. 여기, 읽어 봐.」: (`db_ledger` 또는 `db_letter`)<br>[db_lasko](../04_Dialogue_Database/db_lasko.md)/after 1번 「당신 아버지 일이야. (글을 보여 준다)」: (`db_ledger` 또는 `db_letter`) 그리고 꺼짐(`db_lasko_cleared`)<br>[db_oda](../04_Dialogue_Database/db_oda.md)/greet 4번 「(적힌 글을 내민다) 이 글씨, 누구 건지 아시죠?」: (`db_ledger` 또는 `db_letter`) 그리고 꺼짐(`db_oda_done`)<br>[db_oda](../04_Dialogue_Database/db_oda.md)/greet 6번 「저도 마을에서 고맙다는 말깨나 들어 봤어요. 듣기 싫은 것도…」: ([배경: village_champion] 또는 [배경: haunted] 또는 [직업: bard]) 그리고 꺼짐(`tl_hero_said`)<br>[db_oda](../04_Dialogue_Database/db_oda.md)/again 2번 「이것 좀 보세요. 아는 글씨죠?」: (`db_ledger` 또는 `db_letter`) 그리고 꺼짐(`db_oda_done`)<br>[db_oda](../04_Dialogue_Database/db_oda.md)/truth 5번 「여기서는 거짓말이 안 나와요. 그러니까 이 자리에서, 다들 …」: `truth`<br>[db_oda](../04_Dialogue_Database/db_oda.md)/quiet 1번 「조용해졌으니 물을게요. 이 글씨, 아시죠?」: (`db_ledger` 또는 `db_letter`) 그리고 꺼짐(`db_oda_done`)<br>[db_pim](../04_Dialogue_Database/db_pim.md)/greet 2번 「레나 아주머니 가게는?」: `dead_renna`<br>[db_pim_bell](../04_Dialogue_Database/db_pim_bell.md)/greet 3번 「(라스코에게 넘긴다. 청동값은 제대로 받는다)」: (`db_salvage_deal` 또는 `db_salvage_bought` 또는 `db_salvage_cowed`)<br>[db_renna](../04_Dialogue_Database/db_renna.md)/greet 3번 「(문패를 건넨다) 종탑에 있던 거예요.」: `db_nameplates` 그리고 꺼짐(`db_plates_given`)<br>[db_renna](../04_Dialogue_Database/db_renna.md)/calm 2번 「(문패를 건넨다) 이거, 주인이 있을 것 같아서요.」: `db_nameplates` 그리고 꺼짐(`db_plates_given`) |
 | 예상 결과 | 조건을 채우지 않으면 목록에 나오지 않는다. 회색으로도 보이지 않는다<br>조건을 채우면 나온다 |
 | 확인할 월드 상태 | 바뀌는 깃발 없음 |
 | 후속 콘텐츠 | 없음 |
@@ -230,17 +230,17 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [종골](../02_World_and_Maps/drowned_bells.md) |
 
-## UC-013 언덕길: 조건이 없으면 보이지 않아야 할 말 13개
+## UC-013 언덕길: 조건이 없으면 보이지 않아야 할 말 14개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-013 |
-| 목적 | 언덕길: 조건이 없으면 보이지 않아야 할 말 13개 |
+| 목적 | 언덕길: 조건이 없으면 보이지 않아야 할 말 14개 |
 | 시작 조건 | 언덕길. 깃발을 켜지 않은 상태 |
 | 빠른 시작 | `godot --path . -- --map=ember_road --level=3 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 기본 파티(파이터, 로그) |
 | 행동 | 아래 대화를 열어 그 말이 보이지 않는지 본다. 이야기 순서를 거스르지 않고 확인하려면 새 게임에서 그 맵에 처음 닿았을 때 본다. |
-| 대화 선택지 | [ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md)/greet 1번 「메라가 안부 전하래요. 죽 남았다고.」: `kiln_message`<br>[ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md)/greet 3번 「재로 물들인 망토면… 에셀모어 기사들이죠?」: `ashcloak_heraldry`<br>[ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md)/greet 4번 「[토르방] 그 망토. 일곱째 관문에서 봤다.」: [동행: torvan]<br>[ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md)/vesperon 1번 「이세른, 괜찮아요? 펜 떨어뜨렸어요.」: [동행: isern]<br>[ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md)/decide 2번 「당신도 쏘기 싫잖아요. 활 내리고 다른 길을 같이 찾아요.」: `ashcloak_reluctant`<br>[ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md)/decide 3번 「저는 이 힘을 안 썼어요. 쓰라고 부를 때도요. 앞으로도 안…」: `mark_refused_1`<br>[beast_den_alpha](../04_Dialogue_Database/beast_den_alpha.md)/greet 1번 「골짜기의 늑대가 말했어. 여기 안 깬 아이가 있다고.」: `den_pup_known`<br>[beast_den_alpha](../04_Dialogue_Database/beast_den_alpha.md)/greet 2번 「그 아이, 언제부터 이랬어?」: `animals`<br>[recruit_isern_wagon](../04_Dialogue_Database/recruit_isern_wagon.md)/greet 1번 「이 계산서도 거기서 나온 거예요?」: `wreck_calc_found`<br>[recruit_isern_wagon](../04_Dialogue_Database/recruit_isern_wagon.md)/stranger 1번 「이 계산서도 거기서 나온 거예요?」: `wreck_calc_found`<br>[recruit_isern_wagon](../04_Dialogue_Database/recruit_isern_wagon.md)/calc 2번 「표석에서 지어낸 말, 미안했어요. 같이 가요.」: [마음이 상함(호감 0 미만): isern] 그리고 `isern_lied`<br>[recruit_isern_wagon](../04_Dialogue_Database/recruit_isern_wagon.md)/calc 3번 「같이 가요. 못 믿겠으면 내 말은 다 받아 적어요.」: [마음이 상함(호감 0 미만): isern] 그리고 꺼짐(`isern_lied`)<br>[sq_rund](../04_Dialogue_Database/sq_rund.md)/ask 3번 「(치유 물약을 건넨다)」: [소지품: potion_of_healing] |
+| 대화 선택지 | [ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md)/greet 1번 「메라가 안부 전하래요. 죽 남았다고.」: `kiln_message`<br>[ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md)/greet 3번 「재로 물들인 망토면… 에셀모어 기사들이죠?」: `ashcloak_heraldry`<br>[ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md)/greet 4번 「[토르방] 그 망토. 일곱째 관문에서 봤다.」: [동행: torvan]<br>[ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md)/vesperon 1번 「이세른, 괜찮아요? 펜 떨어뜨렸어요.」: [동행: isern]<br>[ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md)/decide 2번 「당신도 쏘기 싫잖아요. 활 내리고 다른 길을 같이 찾아요.」: `ashcloak_reluctant`<br>[ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md)/decide 3번 「저는 이 힘을 안 썼어요. 쓰라고 부를 때도요. 앞으로도 안…」: `mark_refused_1`<br>[ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md)/decide 6번 「활이 무겁죠. 내려도 돼요.」: `suggested`<br>[beast_den_alpha](../04_Dialogue_Database/beast_den_alpha.md)/greet 1번 「골짜기의 늑대가 말했어. 여기 안 깬 아이가 있다고.」: `den_pup_known`<br>[beast_den_alpha](../04_Dialogue_Database/beast_den_alpha.md)/greet 2번 「그 아이, 언제부터 이랬어?」: `animals`<br>[recruit_isern_wagon](../04_Dialogue_Database/recruit_isern_wagon.md)/greet 1번 「이 계산서도 거기서 나온 거예요?」: `wreck_calc_found`<br>[recruit_isern_wagon](../04_Dialogue_Database/recruit_isern_wagon.md)/stranger 1번 「이 계산서도 거기서 나온 거예요?」: `wreck_calc_found`<br>[recruit_isern_wagon](../04_Dialogue_Database/recruit_isern_wagon.md)/calc 2번 「표석에서 지어낸 말, 미안했어요. 같이 가요.」: [마음이 상함(호감 0 미만): isern] 그리고 `isern_lied`<br>[recruit_isern_wagon](../04_Dialogue_Database/recruit_isern_wagon.md)/calc 3번 「같이 가요. 못 믿겠으면 내 말은 다 받아 적어요.」: [마음이 상함(호감 0 미만): isern] 그리고 꺼짐(`isern_lied`)<br>[sq_rund](../04_Dialogue_Database/sq_rund.md)/ask 3번 「(치유 물약을 건넨다)」: [소지품: potion_of_healing] |
 | 예상 결과 | 조건을 채우지 않으면 목록에 나오지 않는다. 회색으로도 보이지 않는다<br>조건을 채우면 나온다 |
 | 확인할 월드 상태 | 바뀌는 깃발 없음 |
 | 후속 콘텐츠 | 없음 |
@@ -287,22 +287,22 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) |
 
-## UC-016 얼어붙은 여울: 잠긴 물건 1개
+## UC-016 얼어붙은 여울: 잠긴 물건 2개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-016 |
-| 목적 | 얼어붙은 여울: 잠긴 물건 1개 |
+| 목적 | 얼어붙은 여울: 잠긴 물건 2개 |
 | 시작 조건 | 얼어붙은 여울 |
 | 빠른 시작 | `godot --path . -- --map=frozen_ford --level=8 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 열쇠 없이 |
-| 행동 | `hoard_chest` 칸 6,5: DC 20.0 |
+| 행동 | `ff_white_dragon_chest` 칸 54,21: DC 15.0<br>`hoard_chest` 칸 6,5: DC 20.0 |
 | 대화 선택지 | 없음 |
 | 예상 결과 | 열쇠가 없으면 자물쇠 따기 판정을 한다<br>실패하면 열리지 않는다 |
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/frozen_ford.json:502` |
+| 원본 | `data/maps/frozen_ford.json:403` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) |
 
@@ -325,22 +325,22 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [거인의 돌계단](../02_World_and_Maps/giant_stair.md) |
 
-## UC-018 거인의 돌계단: 잠긴 물건 1개
+## UC-018 거인의 돌계단: 잠긴 물건 2개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-018 |
-| 목적 | 거인의 돌계단: 잠긴 물건 1개 |
+| 목적 | 거인의 돌계단: 잠긴 물건 2개 |
 | 시작 조건 | 거인의 돌계단 |
 | 빠른 시작 | `godot --path . -- --map=giant_stair --level=9 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 열쇠 없이 |
-| 행동 | `nest_hoard` 칸 31,46: DC 20.0 |
+| 행동 | `gs_red_dragon_chest` 칸 54,73: DC 20.0<br>`nest_hoard` 칸 31,46: DC 20.0 |
 | 대화 선택지 | 없음 |
 | 예상 결과 | 열쇠가 없으면 자물쇠 따기 판정을 한다<br>실패하면 열리지 않는다 |
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/giant_stair.json:146` |
+| 원본 | `data/maps/giant_stair.json:145` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [거인의 돌계단](../02_World_and_Maps/giant_stair.md) |
 
@@ -401,22 +401,22 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) |
 
-## UC-022 회색귀 옛 굴: 잠긴 물건 3개
+## UC-022 회색귀 옛 굴: 잠긴 물건 4개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-022 |
-| 목적 | 회색귀 옛 굴: 잠긴 물건 3개 |
+| 목적 | 회색귀 옛 굴: 잠긴 물건 4개 |
 | 시작 조건 | 회색귀 옛 굴 |
 | 빠른 시작 | `godot --path . -- --map=greyear_warren --level=7 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 열쇠 없이 |
-| 행동 | `terrace_chest` 칸 136,4: DC 15.0<br>`gallery_chest` 칸 236,7: DC 10.0<br>`well_box` 칸 173,16: DC 15.0 |
+| 행동 | `gw_green_dragon_chest` 칸 29,25: DC 15.0<br>`terrace_chest` 칸 136,4: DC 15.0<br>`gallery_chest` 칸 236,7: DC 10.0<br>`well_box` 칸 173,16: DC 15.0 |
 | 대화 선택지 | 없음 |
 | 예상 결과 | 열쇠가 없으면 자물쇠 따기 판정을 한다<br>실패하면 열리지 않는다 |
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/greyear_warren.json:436` |
+| 원본 | `data/maps/greyear_warren.json:266` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) |
 
@@ -435,7 +435,7 @@
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/high_pass.json:71` |
+| 원본 | `data/maps/high_pass.json:74` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [고갯길](../02_World_and_Maps/high_pass.md) |
 
@@ -477,17 +477,17 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 
-## UC-026 하루장터: 조건이 없으면 보이지 않아야 할 말 57개
+## UC-026 하루장터: 조건이 없으면 보이지 않아야 할 말 63개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-026 |
-| 목적 | 하루장터: 조건이 없으면 보이지 않아야 할 말 57개 |
+| 목적 | 하루장터: 조건이 없으면 보이지 않아야 할 말 63개 |
 | 시작 조건 | 하루장터. 깃발을 켜지 않은 상태 |
 | 빠른 시작 | `godot --path . -- --map=lent_market --level=6 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 기본 파티(파이터, 로그) |
 | 행동 | 아래 대화를 열어 그 말이 보이지 않는지 본다. 이야기 순서를 거스르지 않고 확인하려면 새 게임에서 그 맵에 처음 닿았을 때 본다. |
-| 대화 선택지 | [lm_berge](../04_Dialogue_Database/lm_berge.md)/prize 4번 「다리야의 빚이요. 아무거나라고 했잖아요.」: `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`lm_market_freed`)<br>[lm_bern](../04_Dialogue_Database/lm_bern.md)/greet 1번 「(손톱을 보인다) 이런 걸 옮기시죠.」: `lm_nail`<br>[lm_bern](../04_Dialogue_Database/lm_bern.md)/greet 2번 「체질장에 다녀왔어요. 상을 봤고요.」: `lm_sift_seen`<br>[lm_dariya](../04_Dialogue_Database/lm_dariya.md)/debt 3번 「모래를 뭘로 만드는지 알아요. 손 놓고, 앉아서 들어요.」: (`lm_nail` 또는 `lm_sift_seen` 또는 `lm_bern_told`)<br>[lm_dariya](../04_Dialogue_Database/lm_dariya.md)/again 1번 「(빚 장부를 건넨다)」: `lm_ledger` 그리고 꺼짐(`lm_dariya_free`)<br>[lm_rally_talk](../04_Dialogue_Database/lm_rally_talk.md)/start 1번 「(베른이 앞으로 나온다)」: `lm_bern_witness` 그리고 꺼짐(`dead_bern_sifter`)<br>[lm_rally_talk](../04_Dialogue_Database/lm_rally_talk.md)/start 2번 「체질장에 상이 열두 개 있어요. 셋은 비어 있고요. 다음은 …」: `lm_sift_seen`<br>[lm_rally_talk](../04_Dialogue_Database/lm_rally_talk.md)/start 3번 「(손톱을 들어 보인다) 이게 모래에서 나왔어요. 사람 손톱이…」: `lm_nail`<br>[lm_rally_talk](../04_Dialogue_Database/lm_rally_talk.md)/crowd 1번 「계약서를 읽을게요. '그 하루가 저물 때' 갚는다. 저문 날…」: `lm_loophole`<br>[lm_rally_talk](../04_Dialogue_Database/lm_rally_talk.md)/crowd 2번 「빚 장부는 여기 있어요. 조합이 받을 건 이제 하나도 없고요.」: `lm_ledger`<br>[lm_salome](../04_Dialogue_Database/lm_salome.md)/greet 1번 「다리야의 빚 얘기를 하러 왔어요.」: `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`)<br>[lm_salome](../04_Dialogue_Database/lm_salome.md)/greet 2번 「모래가 어디서 나는지 알아요.」: (`lm_nail` 또는 `lm_sift_seen` 또는 `lm_bern_told`) 그리고 꺼짐(`lm_share`)<br>[lm_salome](../04_Dialogue_Database/lm_salome.md)/greet 3번 「누가 금고를 노리고 있어요. 거간꾼 트릭이요.」: `lm_heist_known` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_kept`) 그리고 꺼짐(`lm_heist_sold`) 그리고 꺼짐(`lm_first_hour`)<br>[lm_salome](../04_Dialogue_Database/lm_salome.md)/greet 4번 「(첫 시간 반지를 내려놓는다)」: `lm_first_hour` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_sold`)<br>[lm_salome](../04_Dialogue_Database/lm_salome.md)/greet 7번 「숨으로 셈하시는 분은 처음이 아니에요. 제 쪽은 이자를 꿈으…」: [직업: warlock] 그리고 꺼짐(`tl_patron_said`)<br>[lm_salome](../04_Dialogue_Database/lm_salome.md)/debt 2번 「계약서에는 '그 하루가 저물 때'라고 적혀 있던데요.」: `lm_loophole`<br>[lm_salome](../04_Dialogue_Database/lm_salome.md)/debt 6번 「그 저울, 검인이 열다섯 해째 없네요. 검인 없는 저울로 단…」: ([직업: rogue] 또는 [배경: guild_crafter] 또는 [배경: criminal]) 그리고 꺼짐(`tl_seal_said`)<br>[lm_salome](../04_Dialogue_Database/lm_salome.md)/partner 1번 「다리야의 빚, 지워 주세요. 제 지분에서요.」: `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`)<br>[lm_salome](../04_Dialogue_Database/lm_salome.md)/partner 2번 「(첫 시간 반지를 내려놓는다)」: `lm_first_hour` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_sold`)<br>[lm_stall](../04_Dialogue_Database/lm_stall.md)/a 2번 「이 상자, 얼마 쳐줘요?」: [소지품: sealed_box]<br>[lm_stall](../04_Dialogue_Database/lm_stall.md)/p 2번 「이 상자, 얼마 쳐줘요?」: [소지품: sealed_box]<br>[lm_vello](../04_Dialogue_Database/lm_vello.md)/greet 3번 「(카야의 모래병을 올려놓는다)」: 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_uprising`) 그리고 꺼짐(`lm_sand_burned`) 그리고 `sd_bottle` 그리고 꺼짐(`sd_done`)<br>[lm_vello](../04_Dialogue_Database/lm_vello.md)/greet 4번 「어제 제가 뭘 했어요?」: 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_uprising`) 그리고 꺼짐(`lm_sand_burned`) 그리고 `sd_sold`<br>[sd_harl](../04_Dialogue_Database/sd_harl.md)/after 2번 「(카야의 모래병을 준다)」: `sd_bottle` 그리고 꺼짐(`sd_done`)<br>[sd_wall](../04_Dialogue_Database/sd_wall.md)/wall 1번 「하를이 두 병, 우르사와 덴이 한 병씩. 장부에는 세 병. …」: `sd_c_vello` 그리고 `sd_c_harl` 그리고 `sd_c_ama`<br>[sq_cat_butter](../04_Dialogue_Database/sq_cat_butter.md)/greet 1번 「왜 집에 안 가?」: ([주문 보유: speak_with_animals] 또는 `animals`)<br>[sq_cat_butter](../04_Dialogue_Database/sq_cat_butter.md)/greet 2번 「(물고기를 하나 내민다)」: [소지품: fish]<br>[sq_cat_dozy](../04_Dialogue_Database/sq_cat_dozy.md)/greet 1번 「왜 집에 안 가?」: ([주문 보유: speak_with_animals] 또는 `animals`)<br>[sq_cat_dozy](../04_Dialogue_Database/sq_cat_dozy.md)/greet 2번 「(물고기를 하나 내민다)」: [소지품: fish]<br>[sq_cat_granny](../04_Dialogue_Database/sq_cat_granny.md)/greet 1번 「왜 집에 안 가?」: ([주문 보유: speak_with_animals] 또는 `animals`)<br>[sq_cat_granny](../04_Dialogue_Database/sq_cat_granny.md)/greet 2번 「(물고기를 하나 내민다)」: [소지품: fish]<br>[sq_cat_mittens](../04_Dialogue_Database/sq_cat_mittens.md)/greet 1번 「왜 집에 안 가?」: ([주문 보유: speak_with_animals] 또는 `animals`)<br>[sq_cat_mittens](../04_Dialogue_Database/sq_cat_mittens.md)/greet 2번 「(물고기를 하나 내민다)」: [소지품: fish]<br>[sq_cat_patch](../04_Dialogue_Database/sq_cat_patch.md)/greet 1번 「왜 집에 안 가?」: ([주문 보유: speak_with_animals] 또는 `animals`)<br>[sq_cat_patch](../04_Dialogue_Database/sq_cat_patch.md)/greet 2번 「(물고기를 하나 내민다)」: [소지품: fish]<br>[sq_cat_soot](../04_Dialogue_Database/sq_cat_soot.md)/greet 1번 「왜 집에 안 가?」: ([주문 보유: speak_with_animals] 또는 `animals`)<br>[sq_cat_soot](../04_Dialogue_Database/sq_cat_soot.md)/greet 2번 「(물고기를 하나 내민다)」: [소지품: fish]<br>[sq_duncan](../04_Dialogue_Database/sq_duncan.md)/again 1번 「(모래병을 건넨다) 당신 하루예요.」: [소지품: wage_day]<br>[sq_duncan](../04_Dialogue_Database/sq_duncan.md)/again 2번 「(봉한 상자를 건넨다) 당신 하루가 이 안에 섞여 있어요.」: [소지품: sealed_box] 그리고 `rw_choice`<br>[sq_mila](../04_Dialogue_Database/sq_mila.md)/wait 1번 「고양이들 낮잠을 팔았죠?」: `ct_truth`<br>[sq_odette](../04_Dialogue_Database/sq_odette.md)/greet 1번 「(봉한 상자를 건넨다) 전령 룬드가 보냈어요.」: [소지품: sealed_box]<br>[sq_odette](../04_Dialogue_Database/sq_odette.md)/greet 2번 「(빈 상자를 건넨다) …열어 봤어요.」: [소지품: empty_box]<br>[sq_odette](../04_Dialogue_Database/sq_odette.md)/greet 3번 「(빈 상자를 건넨다) 받을 때부터 비어 있었어요.」: [소지품: empty_box]<br>[sq_odette](../04_Dialogue_Database/sq_odette.md)/greet 4번 「상자는 길에서 잃어버렸어요.」: `bx_sold`<br>[sq_odette](../04_Dialogue_Database/sq_odette.md)/greet 5번 「상자는 팔았어요. 조합에.」: `bx_sold`<br>[sq_odette](../04_Dialogue_Database/sq_odette.md)/sealed 1번 「안에 아침이 들었죠.」: `bx_heard`<br>[sq_odette](../04_Dialogue_Database/sq_odette.md)/ask 3번 「이걸 만든 하루들은 누구 거였는데요?」: `dn_asked`<br>[sq_odette](../04_Dialogue_Database/sq_odette.md)/after 1번 「상자는 둔칸에게 줬어요. 품삯을 못 받은 사람이에요.」: `dn_box` 그리고 꺼짐(`rw_know`)<br>[sq_pepper](../04_Dialogue_Database/sq_pepper.md)/greet 1번 「네가 대장이야?」: ([주문 보유: speak_with_animals] 또는 `animals`)<br>[sq_pepper](../04_Dialogue_Database/sq_pepper.md)/greet 2번 「(고양이처럼 둥글게 앉는다)」: `ct_soot` 그리고 `ct_butter` 그리고 `ct_mittens` 그리고 `ct_patch` 그리고 `ct_dozy` 그리고 `ct_granny`<br>[sq_pepper](../04_Dialogue_Database/sq_pepper.md)/greet 3번 「(물고기를 내민다)」: [소지품: fish]<br>[sq_vasco](../04_Dialogue_Database/sq_vasco.md)/greet 1번 「둔칸이라는 일꾼이 하루치를 못 받았다던데요.」: `dn_asked`<br>[sq_vasco](../04_Dialogue_Database/sq_vasco.md)/dun 1번 「장부에 적힌 서명이 전부 같은 글씨던데요.」: [소지품: foreman_ledger]<br>[sq_vasco](../04_Dialogue_Database/sq_vasco.md)/name 1번 「'둔칸'이라고 적혀 있는데요.」: `dn_met`<br>[sq_winny_market](../04_Dialogue_Database/sq_winny_market.md)/alone 1번 「봤어요. 혼자 가라고 했어요.」: `wn_alone`<br>[sq_winny_market](../04_Dialogue_Database/sq_winny_market.md)/alone 2번 「다리 옆 돌 위에 앉아 있었어요.」: 꺼짐(`wn_alone`) 그리고 `wn_met`<br>[sq_winny_market](../04_Dialogue_Database/sq_winny_market.md)/alone 3번 「아니요, 못 봤어요.」: `wn_met` |
+| 대화 선택지 | [lm_berge](../04_Dialogue_Database/lm_berge.md)/prize 4번 「다리야의 빚이요. 아무거나라고 했잖아요.」: `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`lm_market_freed`)<br>[lm_bern](../04_Dialogue_Database/lm_bern.md)/greet 1번 「(손톱을 보인다) 이런 걸 옮기시죠.」: `lm_nail`<br>[lm_bern](../04_Dialogue_Database/lm_bern.md)/greet 2번 「체질장에 다녀왔어요. 상을 봤고요.」: `lm_sift_seen`<br>[lm_bern](../04_Dialogue_Database/lm_bern.md)/told 3번 「베른, 혼자 말하라는 게 아니에요. 내가 옆에 서 있을게요.」: `charmed`<br>[lm_dariya](../04_Dialogue_Database/lm_dariya.md)/debt 3번 「모래를 뭘로 만드는지 알아요. 손 놓고, 앉아서 들어요.」: (`lm_nail` 또는 `lm_sift_seen` 또는 `lm_bern_told`)<br>[lm_dariya](../04_Dialogue_Database/lm_dariya.md)/again 1번 「(빚 장부를 건넨다)」: `lm_ledger` 그리고 꺼짐(`lm_dariya_free`)<br>[lm_rally_talk](../04_Dialogue_Database/lm_rally_talk.md)/start 1번 「(베른이 앞으로 나온다)」: `lm_bern_witness` 그리고 꺼짐(`dead_bern_sifter`)<br>[lm_rally_talk](../04_Dialogue_Database/lm_rally_talk.md)/start 2번 「체질장에 상이 열두 개 있어요. 셋은 비어 있고요. 다음은 …」: `lm_sift_seen`<br>[lm_rally_talk](../04_Dialogue_Database/lm_rally_talk.md)/start 3번 「(손톱을 들어 보인다) 이게 모래에서 나왔어요. 사람 손톱이…」: `lm_nail`<br>[lm_rally_talk](../04_Dialogue_Database/lm_rally_talk.md)/crowd 1번 「계약서를 읽을게요. '그 하루가 저물 때' 갚는다. 저문 날…」: `lm_loophole`<br>[lm_rally_talk](../04_Dialogue_Database/lm_rally_talk.md)/crowd 2번 「빚 장부는 여기 있어요. 조합이 받을 건 이제 하나도 없고요.」: `lm_ledger`<br>[lm_salome](../04_Dialogue_Database/lm_salome.md)/greet 1번 「다리야의 빚 얘기를 하러 왔어요.」: `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`)<br>[lm_salome](../04_Dialogue_Database/lm_salome.md)/greet 2번 「모래가 어디서 나는지 알아요.」: (`lm_nail` 또는 `lm_sift_seen` 또는 `lm_bern_told`) 그리고 꺼짐(`lm_share`)<br>[lm_salome](../04_Dialogue_Database/lm_salome.md)/greet 3번 「누가 금고를 노리고 있어요. 거간꾼 트릭이요.」: `lm_heist_known` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_kept`) 그리고 꺼짐(`lm_heist_sold`) 그리고 꺼짐(`lm_first_hour`)<br>[lm_salome](../04_Dialogue_Database/lm_salome.md)/greet 4번 「(첫 시간 반지를 내려놓는다)」: `lm_first_hour` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_sold`)<br>[lm_salome](../04_Dialogue_Database/lm_salome.md)/greet 7번 「숨으로 셈하시는 분은 처음이 아니에요. 제 쪽은 이자를 꿈으…」: [직업: warlock] 그리고 꺼짐(`tl_patron_said`)<br>[lm_salome](../04_Dialogue_Database/lm_salome.md)/debt 2번 「계약서에는 '그 하루가 저물 때'라고 적혀 있던데요.」: `lm_loophole`<br>[lm_salome](../04_Dialogue_Database/lm_salome.md)/debt 6번 「그 저울, 검인이 열다섯 해째 없네요. 검인 없는 저울로 단…」: ([직업: rogue] 또는 [배경: guild_crafter] 또는 [배경: criminal]) 그리고 꺼짐(`tl_seal_said`)<br>[lm_salome](../04_Dialogue_Database/lm_salome.md)/debt 7번 「받을 수 있는 만큼만 받아요. 절반.」: `suggested`<br>[lm_salome](../04_Dialogue_Database/lm_salome.md)/partner 1번 「다리야의 빚, 지워 주세요. 제 지분에서요.」: `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`)<br>[lm_salome](../04_Dialogue_Database/lm_salome.md)/partner 2번 「(첫 시간 반지를 내려놓는다)」: `lm_first_hour` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_sold`)<br>[lm_stall](../04_Dialogue_Database/lm_stall.md)/a 2번 「이 상자, 얼마 쳐줘요?」: [소지품: sealed_box]<br>[lm_stall](../04_Dialogue_Database/lm_stall.md)/p 2번 「이 상자, 얼마 쳐줘요?」: [소지품: sealed_box]<br>[lm_trick](../04_Dialogue_Database/lm_trick.md)/keep 4번 「반지 하나에 칼까지 뽑을 일은 아니잖아. 넣어 둬.」: `suggested`<br>[lm_vello](../04_Dialogue_Database/lm_vello.md)/greet 3번 「(카야의 모래병을 올려놓는다)」: 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_uprising`) 그리고 꺼짐(`lm_sand_burned`) 그리고 `sd_bottle` 그리고 꺼짐(`sd_done`)<br>[lm_vello](../04_Dialogue_Database/lm_vello.md)/greet 4번 「어제 제가 뭘 했어요?」: 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_uprising`) 그리고 꺼짐(`lm_sand_burned`) 그리고 `sd_sold`<br>[lm_vello](../04_Dialogue_Database/lm_vello.md)/greet 8번 「(조합 옷깃을 세운다) 위에서 저울을 보러 왔네. 자네 것부…」: `disguised` 그리고 꺼짐(`lm_hall_pass`)<br>[lm_vello](../04_Dialogue_Database/lm_vello.md)/greet 9번 「점심때 됐죠? 다녀와요. 자리는 봐 줄게요.」: `charmed` 그리고 꺼짐(`lm_hall_pass`)<br>[sd_harl](../04_Dialogue_Database/sd_harl.md)/after 2번 「(카야의 모래병을 준다)」: `sd_bottle` 그리고 꺼짐(`sd_done`)<br>[sd_wall](../04_Dialogue_Database/sd_wall.md)/wall 1번 「하를이 두 병, 우르사와 덴이 한 병씩. 장부에는 세 병. …」: `sd_c_vello` 그리고 `sd_c_harl` 그리고 `sd_c_ama`<br>[sq_cat_butter](../04_Dialogue_Database/sq_cat_butter.md)/greet 1번 「왜 집에 안 가?」: ([주문 보유: speak_with_animals] 또는 `animals`)<br>[sq_cat_butter](../04_Dialogue_Database/sq_cat_butter.md)/greet 2번 「(물고기를 하나 내민다)」: [소지품: fish]<br>[sq_cat_dozy](../04_Dialogue_Database/sq_cat_dozy.md)/greet 1번 「왜 집에 안 가?」: ([주문 보유: speak_with_animals] 또는 `animals`)<br>[sq_cat_dozy](../04_Dialogue_Database/sq_cat_dozy.md)/greet 2번 「(물고기를 하나 내민다)」: [소지품: fish]<br>[sq_cat_granny](../04_Dialogue_Database/sq_cat_granny.md)/greet 1번 「왜 집에 안 가?」: ([주문 보유: speak_with_animals] 또는 `animals`)<br>[sq_cat_granny](../04_Dialogue_Database/sq_cat_granny.md)/greet 2번 「(물고기를 하나 내민다)」: [소지품: fish]<br>[sq_cat_mittens](../04_Dialogue_Database/sq_cat_mittens.md)/greet 1번 「왜 집에 안 가?」: ([주문 보유: speak_with_animals] 또는 `animals`)<br>[sq_cat_mittens](../04_Dialogue_Database/sq_cat_mittens.md)/greet 2번 「(물고기를 하나 내민다)」: [소지품: fish]<br>[sq_cat_patch](../04_Dialogue_Database/sq_cat_patch.md)/greet 1번 「왜 집에 안 가?」: ([주문 보유: speak_with_animals] 또는 `animals`)<br>[sq_cat_patch](../04_Dialogue_Database/sq_cat_patch.md)/greet 2번 「(물고기를 하나 내민다)」: [소지품: fish]<br>[sq_cat_soot](../04_Dialogue_Database/sq_cat_soot.md)/greet 1번 「왜 집에 안 가?」: ([주문 보유: speak_with_animals] 또는 `animals`)<br>[sq_cat_soot](../04_Dialogue_Database/sq_cat_soot.md)/greet 2번 「(물고기를 하나 내민다)」: [소지품: fish]<br>[sq_duncan](../04_Dialogue_Database/sq_duncan.md)/again 1번 「(모래병을 건넨다) 당신 하루예요.」: [소지품: wage_day]<br>[sq_duncan](../04_Dialogue_Database/sq_duncan.md)/again 2번 「(봉한 상자를 건넨다) 당신 하루가 이 안에 섞여 있어요.」: [소지품: sealed_box] 그리고 `rw_choice`<br>[sq_mila](../04_Dialogue_Database/sq_mila.md)/wait 1번 「고양이들 낮잠을 팔았죠?」: `ct_truth`<br>[sq_odette](../04_Dialogue_Database/sq_odette.md)/greet 1번 「(봉한 상자를 건넨다) 전령 룬드가 보냈어요.」: [소지품: sealed_box]<br>[sq_odette](../04_Dialogue_Database/sq_odette.md)/greet 2번 「(빈 상자를 건넨다) …열어 봤어요.」: [소지품: empty_box]<br>[sq_odette](../04_Dialogue_Database/sq_odette.md)/greet 3번 「(빈 상자를 건넨다) 받을 때부터 비어 있었어요.」: [소지품: empty_box]<br>[sq_odette](../04_Dialogue_Database/sq_odette.md)/greet 4번 「상자는 길에서 잃어버렸어요.」: `bx_sold`<br>[sq_odette](../04_Dialogue_Database/sq_odette.md)/greet 5번 「상자는 팔았어요. 조합에.」: `bx_sold`<br>[sq_odette](../04_Dialogue_Database/sq_odette.md)/sealed 1번 「안에 아침이 들었죠.」: `bx_heard`<br>[sq_odette](../04_Dialogue_Database/sq_odette.md)/ask 3번 「이걸 만든 하루들은 누구 거였는데요?」: `dn_asked`<br>[sq_odette](../04_Dialogue_Database/sq_odette.md)/after 1번 「상자는 둔칸에게 줬어요. 품삯을 못 받은 사람이에요.」: `dn_box` 그리고 꺼짐(`rw_know`)<br>[sq_pepper](../04_Dialogue_Database/sq_pepper.md)/greet 1번 「네가 대장이야?」: ([주문 보유: speak_with_animals] 또는 `animals`)<br>[sq_pepper](../04_Dialogue_Database/sq_pepper.md)/greet 2번 「(고양이처럼 둥글게 앉는다)」: `ct_soot` 그리고 `ct_butter` 그리고 `ct_mittens` 그리고 `ct_patch` 그리고 `ct_dozy` 그리고 `ct_granny`<br>[sq_pepper](../04_Dialogue_Database/sq_pepper.md)/greet 3번 「(물고기를 내민다)」: [소지품: fish]<br>[sq_vasco](../04_Dialogue_Database/sq_vasco.md)/greet 1번 「둔칸이라는 일꾼이 하루치를 못 받았다던데요.」: `dn_asked`<br>[sq_vasco](../04_Dialogue_Database/sq_vasco.md)/dun 1번 「장부에 적힌 서명이 전부 같은 글씨던데요.」: [소지품: foreman_ledger]<br>[sq_vasco](../04_Dialogue_Database/sq_vasco.md)/dun 6번 「우리 얼굴 봐서 하루만 돌려줘요. 하루잖아요.」: `charmed`<br>[sq_vasco](../04_Dialogue_Database/sq_vasco.md)/name 1번 「'둔칸'이라고 적혀 있는데요.」: `dn_met`<br>[sq_winny_market](../04_Dialogue_Database/sq_winny_market.md)/alone 1번 「봤어요. 혼자 가라고 했어요.」: `wn_alone`<br>[sq_winny_market](../04_Dialogue_Database/sq_winny_market.md)/alone 2번 「다리 옆 돌 위에 앉아 있었어요.」: 꺼짐(`wn_alone`) 그리고 `wn_met`<br>[sq_winny_market](../04_Dialogue_Database/sq_winny_market.md)/alone 3번 「아니요, 못 봤어요.」: `wn_met` |
 | 예상 결과 | 조건을 채우지 않으면 목록에 나오지 않는다. 회색으로도 보이지 않는다<br>조건을 채우면 나온다 |
 | 확인할 월드 상태 | 바뀌는 깃발 없음 |
 | 후속 콘텐츠 | 없음 |
@@ -515,17 +515,17 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [하루장터](../02_World_and_Maps/lent_market.md) |
 
-## UC-028 빛 없는 옥: 조건이 없으면 보이지 않아야 할 말 20개
+## UC-028 빛 없는 옥: 조건이 없으면 보이지 않아야 할 말 22개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-028 |
-| 목적 | 빛 없는 옥: 조건이 없으면 보이지 않아야 할 말 20개 |
+| 목적 | 빛 없는 옥: 조건이 없으면 보이지 않아야 할 말 22개 |
 | 시작 조건 | 빛 없는 옥. 깃발을 켜지 않은 상태 |
 | 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 기본 파티(파이터, 로그) |
 | 행동 | 아래 대화를 열어 그 말이 보이지 않는지 본다. 이야기 순서를 거스르지 않고 확인하려면 새 게임에서 그 맵에 처음 닿았을 때 본다. |
-| 대화 선택지 | [fenel_vault](../04_Dialogue_Database/fenel_vault.md)/greet 2번 「장터 금고에서 쪽지를 봤어요. 뒷면까지요.」: `fenel_seeks_self`<br>[lg_bask](../04_Dialogue_Database/lg_bask.md)/greet 1번 「(앉는다) 화로에서 종이를 도로 꺼낸 거, 당신이지.」: `lg_half`<br>[lg_bask](../04_Dialogue_Database/lg_bask.md)/greet 3번 「(표찰을 보인다) 순찰이다.」: `lg_pass`<br>[lg_bask](../04_Dialogue_Database/lg_bask.md)/terms 1번 「(타다 만 반쪽을 꺼낸다) 반쪽이라도 오백이지? 가져가.」: `lg_half` 그리고 꺼짐(`lg_verdict`) 그리고 꺼짐(`lg_judge_free`)<br>[lg_bask](../04_Dialogue_Database/lg_bask.md)/terms 2번 「(완성된 판결문을 꺼낸다) 끝까지 다 쓰인 거야. 오백 내놔.」: `lg_verdict` 그리고 꺼짐(`lg_judge_free`)<br>[lg_bask](../04_Dialogue_Database/lg_bask.md)/terms 3번 「왕의 명령서를 읽었어. '죽이면 그 말이 옳은 것이 된다.'…」: `lg_royal_order`<br>[lg_bask](../04_Dialogue_Database/lg_bask.md)/terms 6번 「교대 신고. 인원 여섯, 이상 없음. 밤번 인수합니다.」: ([직업: fighter] 또는 [직업: paladin] 또는 [배경: soldier]) 그리고 꺼짐(`tl_relief_said`)<br>[lg_bask](../04_Dialogue_Database/lg_bask.md)/page 1번 「왕의 명령서도 봤어. '죽이면 그 말이 옳은 것이 된다.' …」: `lg_royal_order`<br>[lg_pavel](../04_Dialogue_Database/lg_pavel.md)/greet 3번 「명부에 당신 이름만 잉크 색이 다르던데요.」: `lg_pavel_ink`<br>[lg_pavel](../04_Dialogue_Database/lg_pavel.md)/again 2번 「명부에 당신 이름만 잉크 색이 다르더군요.」: `lg_pavel_ink` 그리고 꺼짐(`lg_pavel_known`)<br>[lg_roen](../04_Dialogue_Database/lg_roen.md)/greet 3번 「서른 줄이면 종이 석 장에 잉크 반 병이에요. 나머지 반 병…」: ([직업: wizard] 또는 [직업: bard] 또는 [배경: sage]) 그리고 꺼짐(`tl_ink_said`)<br>[lg_roen](../04_Dialogue_Database/lg_roen.md)/rest 1번 「(타다 만 반쪽을 내민다) 이거 말씀이죠?」: `lg_half`<br>[lg_roen](../04_Dialogue_Database/lg_roen.md)/write 1번 「(보관실에서 가져온 인장을 건넨다)」: `lg_seal`<br>[lg_roen](../04_Dialogue_Database/lg_roen.md)/write 3번 「그걸 직접 읽어 주세요. 광장에서.」: `lg_half`<br>[lg_roen](../04_Dialogue_Database/lg_roen.md)/ask 1번 「도르나가 위에 있어요. 판사님이 멈추면 그다음 줄부터 읽을 …」: (`lg_free_dorna` 또는 `lg_met_dorna`)<br>[lg_roen](../04_Dialogue_Database/lg_roen.md)/decline 1번 「(타다 만 반쪽을 내민다)」: `lg_half`<br>[lg_roen](../04_Dialogue_Database/lg_roen.md)/again 1번 「(그을린 반쪽을 촛불 옆에 내려놓는다)」: `lg_half`<br>[lg_taul](../04_Dialogue_Database/lg_taul.md)/why 1번 「판결문에 적혀 있어요. '이에 모든 형을 멈춘다.'」: (`lg_verdict` 또는 `lg_judge_free` 또는 `lg_roen_stay`)<br>[lg_taul](../04_Dialogue_Database/lg_taul.md)/want 2번 「그 판결은 멈췄어요. 여기 적혀 있어요. '이에 모든 형을 …」: (`lg_verdict` 또는 `lg_judge_free` 또는 `lg_roen_stay`)<br>[lg_taul](../04_Dialogue_Database/lg_taul.md)/again 1번 「판사가 썼어요. '이에 모든 형을 멈춘다.'」: (`lg_verdict` 또는 `lg_judge_free` 또는 `lg_roen_stay`) |
+| 대화 선택지 | [fenel_vault](../04_Dialogue_Database/fenel_vault.md)/greet 2번 「장터 금고에서 쪽지를 봤어요. 뒷면까지요.」: `fenel_seeks_self`<br>[fenel_vault](../04_Dialogue_Database/fenel_vault.md)/race 4번 「그 장부, 무겁죠. 잠깐 내려놔요.」: `suggested`<br>[lg_bask](../04_Dialogue_Database/lg_bask.md)/greet 1번 「(앉는다) 화로에서 종이를 도로 꺼낸 거, 당신이지.」: `lg_half`<br>[lg_bask](../04_Dialogue_Database/lg_bask.md)/greet 3번 「(표찰을 보인다) 순찰이다.」: `lg_pass`<br>[lg_bask](../04_Dialogue_Database/lg_bask.md)/terms 1번 「(타다 만 반쪽을 꺼낸다) 반쪽이라도 오백이지? 가져가.」: `lg_half` 그리고 꺼짐(`lg_verdict`) 그리고 꺼짐(`lg_judge_free`)<br>[lg_bask](../04_Dialogue_Database/lg_bask.md)/terms 2번 「(완성된 판결문을 꺼낸다) 끝까지 다 쓰인 거야. 오백 내놔.」: `lg_verdict` 그리고 꺼짐(`lg_judge_free`)<br>[lg_bask](../04_Dialogue_Database/lg_bask.md)/terms 3번 「왕의 명령서를 읽었어. '죽이면 그 말이 옳은 것이 된다.'…」: `lg_royal_order`<br>[lg_bask](../04_Dialogue_Database/lg_bask.md)/terms 6번 「교대 신고. 인원 여섯, 이상 없음. 밤번 인수합니다.」: ([직업: fighter] 또는 [직업: paladin] 또는 [배경: soldier]) 그리고 꺼짐(`tl_relief_said`)<br>[lg_bask](../04_Dialogue_Database/lg_bask.md)/page 1번 「왕의 명령서도 봤어. '죽이면 그 말이 옳은 것이 된다.' …」: `lg_royal_order`<br>[lg_pavel](../04_Dialogue_Database/lg_pavel.md)/greet 3번 「명부에 당신 이름만 잉크 색이 다르던데요.」: `lg_pavel_ink`<br>[lg_pavel](../04_Dialogue_Database/lg_pavel.md)/again 2번 「명부에 당신 이름만 잉크 색이 다르더군요.」: `lg_pavel_ink` 그리고 꺼짐(`lg_pavel_known`)<br>[lg_roen](../04_Dialogue_Database/lg_roen.md)/greet 3번 「서른 줄이면 종이 석 장에 잉크 반 병이에요. 나머지 반 병…」: ([직업: wizard] 또는 [직업: bard] 또는 [배경: sage]) 그리고 꺼짐(`tl_ink_said`)<br>[lg_roen](../04_Dialogue_Database/lg_roen.md)/rest 1번 「(타다 만 반쪽을 내민다) 이거 말씀이죠?」: `lg_half`<br>[lg_roen](../04_Dialogue_Database/lg_roen.md)/write 1번 「(보관실에서 가져온 인장을 건넨다)」: `lg_seal`<br>[lg_roen](../04_Dialogue_Database/lg_roen.md)/write 3번 「그걸 직접 읽어 주세요. 광장에서.」: `lg_half`<br>[lg_roen](../04_Dialogue_Database/lg_roen.md)/ask 1번 「도르나가 위에 있어요. 판사님이 멈추면 그다음 줄부터 읽을 …」: (`lg_free_dorna` 또는 `lg_met_dorna`)<br>[lg_roen](../04_Dialogue_Database/lg_roen.md)/decline 1번 「(타다 만 반쪽을 내민다)」: `lg_half`<br>[lg_roen](../04_Dialogue_Database/lg_roen.md)/again 1번 「(그을린 반쪽을 촛불 옆에 내려놓는다)」: `lg_half`<br>[lg_taul](../04_Dialogue_Database/lg_taul.md)/why 1번 「판결문에 적혀 있어요. '이에 모든 형을 멈춘다.'」: (`lg_verdict` 또는 `lg_judge_free` 또는 `lg_roen_stay`)<br>[lg_taul](../04_Dialogue_Database/lg_taul.md)/want 2번 「그 판결은 멈췄어요. 여기 적혀 있어요. '이에 모든 형을 …」: (`lg_verdict` 또는 `lg_judge_free` 또는 `lg_roen_stay`)<br>[lg_taul](../04_Dialogue_Database/lg_taul.md)/again 1번 「판사가 썼어요. '이에 모든 형을 멈춘다.'」: (`lg_verdict` 또는 `lg_judge_free` 또는 `lg_roen_stay`)<br>[lg_turnkey](../04_Dialogue_Database/lg_turnkey.md)/greet 6번 「(간수의 얼굴로 등을 들어 보인다) 교대.」: `disguised` |
 | 예상 결과 | 조건을 채우지 않으면 목록에 나오지 않는다. 회색으로도 보이지 않는다<br>조건을 채우면 나온다 |
 | 확인할 월드 상태 | 바뀌는 깃발 없음 |
 | 후속 콘텐츠 | 없음 |
@@ -610,17 +610,17 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [이름의 서고](../02_World_and_Maps/name_library.md) |
 
-## UC-033 한낮 수도원: 조건이 없으면 보이지 않아야 할 말 22개
+## UC-033 한낮 수도원: 조건이 없으면 보이지 않아야 할 말 25개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-033 |
-| 목적 | 한낮 수도원: 조건이 없으면 보이지 않아야 할 말 22개 |
+| 목적 | 한낮 수도원: 조건이 없으면 보이지 않아야 할 말 25개 |
 | 시작 조건 | 한낮 수도원. 깃발을 켜지 않은 상태 |
 | 빠른 시작 | `godot --path . -- --map=noonhold --level=4 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 기본 파티(파이터, 로그) |
 | 행동 | 아래 대화를 열어 그 말이 보이지 않는지 본다. 이야기 순서를 거스르지 않고 확인하려면 새 게임에서 그 맵에 처음 닿았을 때 본다. |
-| 대화 선택지 | [nh_gav](../04_Dialogue_Database/nh_gav.md)/greet 3번 「계단에 신발 놓은 사람, 누군지 아시죠?」: `nh_shoes_stair`<br>[nh_gert](../04_Dialogue_Database/nh_gert.md)/before 1번 「둥지에 알이 없어요. 샌들 자국이 있었고요.」: `nh_egg_stolen`<br>[nh_gert](../04_Dialogue_Database/nh_gert.md)/again 1번 「둥지에 가 봤어요. 알이 없고, 샌들 자국이 있던데요.」: `nh_egg_stolen` 그리고 꺼짐(`nh_egg_known`)<br>[nh_harun](../04_Dialogue_Database/nh_harun.md)/greet 2번 「돌판에 탄 손이 스물둘이에요. 나간 사람은 없고요. 그만하세…」: `nh_altar_hands` 그리고 `nh_register`<br>[nh_harun](../04_Dialogue_Database/nh_harun.md)/greet 3번 「아래 수사들이 창을 내려놨어요. 이제 다들 알아요.」: `nh_monks_told`<br>[nh_harun](../04_Dialogue_Database/nh_harun.md)/greet 4번 「욜 하른을 부르세요. 우린 문 쪽을 보고 있을게요.」: 꺼짐(`nh_yol_free`) 그리고 `nh_yol_met`<br>[nh_harun](../04_Dialogue_Database/nh_harun.md)/greet 5번 「수도원 일엔 참견 안 할게요. 대신 값은 쳐 주셔야죠.」: `nh_yol_free`<br>[nh_harun](../04_Dialogue_Database/nh_harun.md)/greet 8번 「(손바닥에 작은 빛을 켠다. 뜨겁지 않은 빛이다) 빛이 꼭 …」: ([직업: sorcerer] 또는 [종족: astran] 또는 [직업: paladin]) 그리고 꺼짐(`tl_own_light_said`)<br>[nh_harun](../04_Dialogue_Database/nh_harun.md)/count 1번 「그만둬도 돼요. 지금 끈만 놓으면 돼요.」: (`nh_altar_hands` 또는 `nh_register` 또는 `nh_monks_told`)<br>[nh_harun](../04_Dialogue_Database/nh_harun.md)/count 2번 「아이들이 저녁을 못 먹었죠.」: `nh_edwin_free`<br>[nh_harun](../04_Dialogue_Database/nh_harun.md)/count 5번 「세면 더 못 자요. 저도 해 봤어요. 이름으로 불러 봐요.」: ([직업: monk] 또는 [배경: haunted]) 그리고 꺼짐(`tl_counting_said`)<br>[nh_hesta](../04_Dialogue_Database/nh_hesta.md)/greet 4번 「끈이 모자라면 두 가닥을 엇갈려 꿰 봐요. 하나로도 버텨요.」: ([배경: guild_crafter] 또는 [배경: village_champion] 또는 [종족: gnome]) 그리고 꺼짐(`tl_strap_said`)<br>[nh_hesta](../04_Dialogue_Database/nh_hesta.md)/again 1번 「참회방에 있어요. 살아 있고요.」: `nh_yol_met` 그리고 꺼짐(`nh_yol_free`)<br>[nh_monk](../04_Dialogue_Database/nh_monk.md)/greet 1번 「명부에 나간 날이 하나도 없던데요. 재 속에는 단추가 있었고…」: `nh_register` 그리고 `nh_ash_seen`<br>[nh_monk](../04_Dialogue_Database/nh_monk.md)/greet 2번 「(재 속의 단추를 손에 쥐여 준다)」: `nh_register` 그리고 `nh_ash_seen` 그리고 `nh_altar_hands`<br>[nh_wyvern](../04_Dialogue_Database/nh_wyvern.md)/greet 1번 「(알을 꺼내 바닥에 내려놓고 물러선다)」: `nh_has_egg`<br>[nh_wyvern](../04_Dialogue_Database/nh_wyvern.md)/greet 2번 「(알을 앞으로 든 채 눈을 맞추지 않는다)」: `nh_has_egg` 그리고 `nh_egg_known`<br>[nh_yol](../04_Dialogue_Database/nh_yol.md)/greet 1번 「헤스타가 샌들을 깁고 있어요. 두 켤레요.」: `nh_hesta_met`<br>[nh_yol](../04_Dialogue_Database/nh_yol.md)/greet 2번 「명부에 나간 사람이 없어요. 재 속엔 단추가 있었고요.」: `nh_register` 그리고 `nh_ash_seen`<br>[nh_yol](../04_Dialogue_Database/nh_yol.md)/greet 4번 「원장은 이제 없어요. 차례도 없고요.」: `nh_harun_down`<br>[nh_yuni](../04_Dialogue_Database/nh_yuni.md)/eaves 2번 「노나 할머니 보따리는?」: `dead_nh_nona`<br>[nh_yuni](../04_Dialogue_Database/nh_yuni.md)/eaves2 2번 「노나 할머니 보따리는?」: `dead_nh_nona` |
+| 대화 선택지 | [nh_gav](../04_Dialogue_Database/nh_gav.md)/greet 3번 「계단에 신발 놓은 사람, 누군지 아시죠?」: `nh_shoes_stair`<br>[nh_gav](../04_Dialogue_Database/nh_gav.md)/greet 7번 「가브, 우리 사이에 창은 좀 치우죠.」: `charmed`<br>[nh_gav](../04_Dialogue_Database/nh_gav.md)/greet 8번 「(수사의 얼굴로 고개를 숙인다) 원장님이 부르셨소.」: `disguised`<br>[nh_gert](../04_Dialogue_Database/nh_gert.md)/before 1번 「둥지에 알이 없어요. 샌들 자국이 있었고요.」: `nh_egg_stolen`<br>[nh_gert](../04_Dialogue_Database/nh_gert.md)/again 1번 「둥지에 가 봤어요. 알이 없고, 샌들 자국이 있던데요.」: `nh_egg_stolen` 그리고 꺼짐(`nh_egg_known`)<br>[nh_harun](../04_Dialogue_Database/nh_harun.md)/greet 2번 「돌판에 탄 손이 스물둘이에요. 나간 사람은 없고요. 그만하세…」: `nh_altar_hands` 그리고 `nh_register`<br>[nh_harun](../04_Dialogue_Database/nh_harun.md)/greet 3번 「아래 수사들이 창을 내려놨어요. 이제 다들 알아요.」: `nh_monks_told`<br>[nh_harun](../04_Dialogue_Database/nh_harun.md)/greet 4번 「욜 하른을 부르세요. 우린 문 쪽을 보고 있을게요.」: 꺼짐(`nh_yol_free`) 그리고 `nh_yol_met`<br>[nh_harun](../04_Dialogue_Database/nh_harun.md)/greet 5번 「수도원 일엔 참견 안 할게요. 대신 값은 쳐 주셔야죠.」: `nh_yol_free`<br>[nh_harun](../04_Dialogue_Database/nh_harun.md)/greet 8번 「(손바닥에 작은 빛을 켠다. 뜨겁지 않은 빛이다) 빛이 꼭 …」: ([직업: sorcerer] 또는 [종족: astran] 또는 [직업: paladin]) 그리고 꺼짐(`tl_own_light_said`)<br>[nh_harun](../04_Dialogue_Database/nh_harun.md)/count 1번 「그만둬도 돼요. 지금 끈만 놓으면 돼요.」: (`nh_altar_hands` 또는 `nh_register` 또는 `nh_monks_told`)<br>[nh_harun](../04_Dialogue_Database/nh_harun.md)/count 2번 「아이들이 저녁을 못 먹었죠.」: `nh_edwin_free`<br>[nh_harun](../04_Dialogue_Database/nh_harun.md)/count 5번 「세면 더 못 자요. 저도 해 봤어요. 이름으로 불러 봐요.」: ([직업: monk] 또는 [배경: haunted]) 그리고 꺼짐(`tl_counting_said`)<br>[nh_hesta](../04_Dialogue_Database/nh_hesta.md)/greet 4번 「끈이 모자라면 두 가닥을 엇갈려 꿰 봐요. 하나로도 버텨요.」: ([배경: guild_crafter] 또는 [배경: village_champion] 또는 [종족: gnome]) 그리고 꺼짐(`tl_strap_said`)<br>[nh_hesta](../04_Dialogue_Database/nh_hesta.md)/again 1번 「참회방에 있어요. 살아 있고요.」: `nh_yol_met` 그리고 꺼짐(`nh_yol_free`)<br>[nh_monk](../04_Dialogue_Database/nh_monk.md)/greet 1번 「명부에 나간 날이 하나도 없던데요. 재 속에는 단추가 있었고…」: `nh_register` 그리고 `nh_ash_seen`<br>[nh_monk](../04_Dialogue_Database/nh_monk.md)/greet 2번 「(재 속의 단추를 손에 쥐여 준다)」: `nh_register` 그리고 `nh_ash_seen` 그리고 `nh_altar_hands`<br>[nh_wyvern](../04_Dialogue_Database/nh_wyvern.md)/greet 1번 「(알을 꺼내 바닥에 내려놓고 물러선다)」: `nh_has_egg`<br>[nh_wyvern](../04_Dialogue_Database/nh_wyvern.md)/greet 2번 「(알을 앞으로 든 채 눈을 맞추지 않는다)」: `nh_has_egg` 그리고 `nh_egg_known`<br>[nh_yol](../04_Dialogue_Database/nh_yol.md)/greet 1번 「헤스타가 샌들을 깁고 있어요. 두 켤레요.」: `nh_hesta_met`<br>[nh_yol](../04_Dialogue_Database/nh_yol.md)/greet 2번 「명부에 나간 사람이 없어요. 재 속엔 단추가 있었고요.」: `nh_register` 그리고 `nh_ash_seen`<br>[nh_yol](../04_Dialogue_Database/nh_yol.md)/greet 4번 「원장은 이제 없어요. 차례도 없고요.」: `nh_harun_down`<br>[nh_yol](../04_Dialogue_Database/nh_yol.md)/greet 6번 「욜, 일어나요. 내려가서 헤스타한테 얼굴부터 보여 줘요.」: `suggested`<br>[nh_yuni](../04_Dialogue_Database/nh_yuni.md)/eaves 2번 「노나 할머니 보따리는?」: `dead_nh_nona`<br>[nh_yuni](../04_Dialogue_Database/nh_yuni.md)/eaves2 2번 「노나 할머니 보따리는?」: `dead_nh_nona` |
 | 예상 결과 | 조건을 채우지 않으면 목록에 나오지 않는다. 회색으로도 보이지 않는다<br>조건을 채우면 나온다 |
 | 확인할 월드 상태 | 바뀌는 깃발 없음 |
 | 후속 콘텐츠 | 없음 |
@@ -648,11 +648,30 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
-## UC-035 옛 천문관: 잠긴 물건 5개
+## UC-035 옛 천문관: 조건이 없으면 보이지 않아야 할 말 1개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-035 |
+| 목적 | 옛 천문관: 조건이 없으면 보이지 않아야 할 말 1개 |
+| 시작 조건 | 옛 천문관. 깃발을 켜지 않은 상태 |
+| 빠른 시작 | `godot --path . -- --map=old_observatory --level=8 --create=0 --debug=1` |
+| 필요한 캐릭터·아이템 | 기본 파티(파이터, 로그) |
+| 행동 | 아래 대화를 열어 그 말이 보이지 않는지 본다. 이야기 순서를 거스르지 않고 확인하려면 새 게임에서 그 맵에 처음 닿았을 때 본다. |
+| 대화 선택지 | [osrel](../04_Dialogue_Database/osrel.md)/greet 4번 「(벽의 옛 글을 소리 내어 끝까지 읽는다) …여기까지, 틀린…」: (`ancient_text` 또는 `any_creature`) |
+| 예상 결과 | 조건을 채우지 않으면 목록에 나오지 않는다. 회색으로도 보이지 않는다<br>조건을 채우면 나온다 |
+| 확인할 월드 상태 | 바뀌는 깃발 없음 |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | 선택지의 `requires`를 본다 |
+| 원본 | `data/dialogues` |
+| 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
+| 관련 문서 | [옛 천문관](../02_World_and_Maps/old_observatory.md) |
+
+## UC-036 옛 천문관: 잠긴 물건 5개
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | UC-036 |
 | 목적 | 옛 천문관: 잠긴 물건 5개 |
 | 시작 조건 | 옛 천문관 |
 | 빠른 시작 | `godot --path . -- --map=old_observatory --level=8 --create=0 --debug=1` |
@@ -667,11 +686,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [옛 천문관](../02_World_and_Maps/old_observatory.md) |
 
-## UC-036 올루네 사원: 조건이 없으면 보이지 않아야 할 말 7개
+## UC-037 올루네 사원: 조건이 없으면 보이지 않아야 할 말 7개
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | UC-036 |
+| 테스트 ID | UC-037 |
 | 목적 | 올루네 사원: 조건이 없으면 보이지 않아야 할 말 7개 |
 | 시작 조건 | 올루네 사원. 깃발을 켜지 않은 상태 |
 | 빠른 시작 | `godot --path . -- --map=olune_sanctum --level=9 --create=0 --debug=1` |
@@ -686,36 +705,36 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [올루네 사원](../02_World_and_Maps/olune_sanctum.md) |
 
-## UC-037 올루네 사원: 잠긴 물건 2개
+## UC-038 올루네 사원: 잠긴 물건 3개
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | UC-037 |
-| 목적 | 올루네 사원: 잠긴 물건 2개 |
+| 테스트 ID | UC-038 |
+| 목적 | 올루네 사원: 잠긴 물건 3개 |
 | 시작 조건 | 올루네 사원 |
 | 빠른 시작 | `godot --path . -- --map=olune_sanctum --level=9 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 열쇠 없이 |
-| 행동 | `crypt_chest` 칸 142,15: DC 15.0<br>`chapel_chest` 칸 160,27: DC 15.0 |
+| 행동 | `os_chimera_chest` 칸 76,53: DC 15.0<br>`crypt_chest` 칸 142,15: DC 15.0<br>`chapel_chest` 칸 160,27: DC 15.0 |
 | 대화 선택지 | 없음 |
 | 예상 결과 | 열쇠가 없으면 자물쇠 따기 판정을 한다<br>실패하면 열리지 않는다 |
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/olune_sanctum.json:427` |
+| 원본 | `data/maps/olune_sanctum.json:900` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [올루네 사원](../02_World_and_Maps/olune_sanctum.md) |
 
-## UC-038 일곱째 관문: 조건이 없으면 보이지 않아야 할 말 5개
+## UC-039 일곱째 관문: 조건이 없으면 보이지 않아야 할 말 4개
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | UC-038 |
-| 목적 | 일곱째 관문: 조건이 없으면 보이지 않아야 할 말 5개 |
+| 테스트 ID | UC-039 |
+| 목적 | 일곱째 관문: 조건이 없으면 보이지 않아야 할 말 4개 |
 | 시작 조건 | 일곱째 관문. 깃발을 켜지 않은 상태 |
 | 빠른 시작 | `godot --path . -- --map=seventh_gate --level=8 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 기본 파티(파이터, 로그) |
 | 행동 | 아래 대화를 열어 그 말이 보이지 않는지 본다. 이야기 순서를 거스르지 않고 확인하려면 새 게임에서 그 맵에 처음 닿았을 때 본다. |
-| 대화 선택지 | [sayra_gate](../04_Dialogue_Database/sayra_gate.md)/know 1번 「(토르방이 사이라를 본다)」: [동행: torvan]<br>[seventh_anchor](../04_Dialogue_Database/seventh_anchor.md)/greet 1번 「마로크가 보냈어요. 당신을 끊어 달라고.」: (`marok_asked_cut` 또는 `knows_marok_order`)<br>[torvan_rine](../04_Dialogue_Database/torvan_rine.md)/greet 1번 「(등 뒤에서 마을 사람들이 숨을 몰아쉰다. 리네의 손끝이 움…」: `seventh_anchor_cut`<br>[torvan_rine](../04_Dialogue_Database/torvan_rine.md)/greet 2번 「새벽 조각이 있어요. 지금 깨울 수 있어요.」: `has_dawn_shard`<br>[torvan_rine_alone](../04_Dialogue_Database/torvan_rine_alone.md)/greet 1번 「새벽 조각을 가져왔어요. 이거면 깨울 수 있어요.」: `has_dawn_shard` |
+| 대화 선택지 | [sayra_gate](../04_Dialogue_Database/sayra_gate.md)/know 1번 「(토르방이 사이라를 본다)」: [동행: torvan]<br>[seventh_anchor](../04_Dialogue_Database/seventh_anchor.md)/greet 1번 「마로크가 보냈어요. 당신을 끊어 달라고.」: (`marok_asked_cut` 또는 `knows_marok_order`)<br>[torvan_rine](../04_Dialogue_Database/torvan_rine.md)/greet 1번 「새벽 조각이 있어요. 지금 깨울 수 있어요.」: `has_dawn_shard`<br>[torvan_rine_alone](../04_Dialogue_Database/torvan_rine_alone.md)/greet 1번 「새벽 조각을 가져왔어요. 이거면 깨울 수 있어요.」: `has_dawn_shard` |
 | 예상 결과 | 조건을 채우지 않으면 목록에 나오지 않는다. 회색으로도 보이지 않는다<br>조건을 채우면 나온다 |
 | 확인할 월드 상태 | 바뀌는 깃발 없음 |
 | 후속 콘텐츠 | 없음 |
@@ -724,11 +743,11 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [일곱째 관문](../02_World_and_Maps/seventh_gate.md) |
 
-## UC-039 일곱째 관문: 잠긴 물건 2개
+## UC-040 일곱째 관문: 잠긴 물건 2개
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | UC-039 |
+| 테스트 ID | UC-040 |
 | 목적 | 일곱째 관문: 잠긴 물건 2개 |
 | 시작 조건 | 일곱째 관문 |
 | 빠른 시작 | `godot --path . -- --map=seventh_gate --level=8 --create=0 --debug=1` |
@@ -743,11 +762,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [일곱째 관문](../02_World_and_Maps/seventh_gate.md) |
 
-## UC-040 별배 무덤: 조건이 없으면 보이지 않아야 할 말 12개
+## UC-041 별배 무덤: 조건이 없으면 보이지 않아야 할 말 12개
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | UC-040 |
+| 테스트 ID | UC-041 |
 | 목적 | 별배 무덤: 조건이 없으면 보이지 않아야 할 말 12개 |
 | 시작 조건 | 별배 무덤. 깃발을 켜지 않은 상태 |
 | 빠른 시작 | `godot --path . -- --map=starwreck --level=7 --create=0 --debug=1` |
@@ -762,11 +781,11 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [별배 무덤](../02_World_and_Maps/starwreck.md) |
 
-## UC-041 별배 무덤: 잠긴 물건 5개
+## UC-042 별배 무덤: 잠긴 물건 5개
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | UC-041 |
+| 테스트 ID | UC-042 |
 | 목적 | 별배 무덤: 잠긴 물건 5개 |
 | 시작 조건 | 별배 무덤 |
 | 빠른 시작 | `godot --path . -- --map=starwreck --level=7 --create=0 --debug=1` |
@@ -777,15 +796,15 @@
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/starwreck.json:178` |
+| 원본 | `data/maps/starwreck.json:181` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [별배 무덤](../02_World_and_Maps/starwreck.md) |
 
-## UC-042 해 없는 시험: 조건이 없으면 보이지 않아야 할 말 2개
+## UC-043 해 없는 시험: 조건이 없으면 보이지 않아야 할 말 2개
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | UC-042 |
+| 테스트 ID | UC-043 |
 | 목적 | 해 없는 시험: 조건이 없으면 보이지 않아야 할 말 2개 |
 | 시작 조건 | 해 없는 시험. 깃발을 켜지 않은 상태 |
 | 빠른 시작 | `godot --path . -- --map=sunless_trial --level=6 --create=0 --debug=1` |
@@ -800,11 +819,11 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [해 없는 시험](../02_World_and_Maps/sunless_trial.md) |
 
-## UC-043 해 없는 시험: 잠긴 물건 3개
+## UC-044 해 없는 시험: 잠긴 물건 3개
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | UC-043 |
+| 테스트 ID | UC-044 |
 | 목적 | 해 없는 시험: 잠긴 물건 3개 |
 | 시작 조건 | 해 없는 시험 |
 | 빠른 시작 | `godot --path . -- --map=sunless_trial --level=6 --create=0 --debug=1` |
@@ -819,17 +838,17 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [해 없는 시험](../02_World_and_Maps/sunless_trial.md) |
 
-## UC-044 초소 지하 감방: 조건이 없으면 보이지 않아야 할 말 17개
+## UC-045 초소 지하 감방: 조건이 없으면 보이지 않아야 할 말 18개
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | UC-044 |
-| 목적 | 초소 지하 감방: 조건이 없으면 보이지 않아야 할 말 17개 |
+| 테스트 ID | UC-045 |
+| 목적 | 초소 지하 감방: 조건이 없으면 보이지 않아야 할 말 18개 |
 | 시작 조건 | 초소 지하 감방. 깃발을 켜지 않은 상태 |
 | 빠른 시작 | `godot --path . -- --map=tithe_cells --level=1 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 기본 파티(파이터, 로그) |
 | 행동 | 아래 대화를 열어 그 말이 보이지 않는지 본다. 이야기 순서를 거스르지 않고 확인하려면 새 게임에서 그 맵에 처음 닿았을 때 본다. |
-| 대화 선택지 | [tc_odile](../04_Dialogue_Database/tc_odile.md)/greet 4번 「같이 나가요. 지금이면 나갈 수 있어요.」: 꺼짐(`tc_od_come`) 그리고 `tc_od_gone`<br>[tc_odile](../04_Dialogue_Database/tc_odile.md)/again 4번 「같이 나가요. 지금이면 나갈 수 있어요.」: 꺼짐(`tc_od_come`) 그리고 `tc_od_gone`<br>[tc_odile](../04_Dialogue_Database/tc_odile.md)/who 4번 「같이 나가요. 지금이면 나갈 수 있어요.」: 꺼짐(`tc_od_come`) 그리고 `tc_od_gone`<br>[tc_odile](../04_Dialogue_Database/tc_odile.md)/rest 4번 「같이 나가요. 지금이면 나갈 수 있어요.」: 꺼짐(`tc_od_come`) 그리고 `tc_od_gone`<br>[tc_odile](../04_Dialogue_Database/tc_odile.md)/gone 4번 「같이 나가요. 지금이면 나갈 수 있어요.」: 꺼짐(`tc_od_come`) 그리고 `tc_od_gone`<br>[tc_odile](../04_Dialogue_Database/tc_odile.md)/come 4번 「같이 나가요. 지금이면 나갈 수 있어요.」: 꺼짐(`tc_od_come`) 그리고 `tc_od_gone`<br>[tc_revolt](../04_Dialogue_Database/tc_revolt.md)/won 1번 「장부는 저 위 방에 있어요. 이름이 다 적혀 있을 거예요.」: `tc_ledger`<br>[tc_tis](../04_Dialogue_Database/tc_tis.md)/greet 6번 「간수가 하나라며. 나를 미끼로 쓸 생각이지?」: `tc_asked_quake` 그리고 꺼짐(`tc_bait_said`)<br>[tc_tis](../04_Dialogue_Database/tc_tis.md)/again 6번 「간수가 하나라며. 나를 미끼로 쓸 생각이지?」: `tc_asked_quake` 그리고 꺼짐(`tc_bait_said`)<br>[tc_tis](../04_Dialogue_Database/tc_tis.md)/where 6번 「간수가 하나라며. 나를 미끼로 쓸 생각이지?」: `tc_asked_quake` 그리고 꺼짐(`tc_bait_said`)<br>[tc_tis](../04_Dialogue_Database/tc_tis.md)/quake 6번 「간수가 하나라며. 나를 미끼로 쓸 생각이지?」: `tc_asked_quake` 그리고 꺼짐(`tc_bait_said`)<br>[tc_tis](../04_Dialogue_Database/tc_tis.md)/bait 6번 「간수가 하나라며. 나를 미끼로 쓸 생각이지?」: `tc_asked_quake` 그리고 꺼짐(`tc_bait_said`)<br>[tc_tis](../04_Dialogue_Database/tc_tis.md)/no_bait 6번 「간수가 하나라며. 나를 미끼로 쓸 생각이지?」: `tc_asked_quake` 그리고 꺼짐(`tc_bait_said`)<br>[tc_tis](../04_Dialogue_Database/tc_tis.md)/tools 6번 「간수가 하나라며. 나를 미끼로 쓸 생각이지?」: `tc_asked_quake` 그리고 꺼짐(`tc_bait_said`)<br>[tc_tis](../04_Dialogue_Database/tc_tis.md)/hint 6번 「간수가 하나라며. 나를 미끼로 쓸 생각이지?」: `tc_asked_quake` 그리고 꺼짐(`tc_bait_said`)<br>[tc_trapped](../04_Dialogue_Database/tc_trapped.md)/greet 3번 「티스, 반대쪽 좀 잡아.」: [동행: tis]<br>[tc_trapped](../04_Dialogue_Database/tc_trapped.md)/slips 1번 「티스, 반대쪽 좀 잡아.」: [동행: tis] |
+| 대화 선택지 | [tc_gaoler](../04_Dialogue_Database/tc_gaoler.md)/greet 6번 「(조끼 단추를 만지작거린다) 다음 차례야. 열쇠 줘.」: `disguised`<br>[tc_odile](../04_Dialogue_Database/tc_odile.md)/greet 4번 「같이 나가요. 지금이면 나갈 수 있어요.」: 꺼짐(`tc_od_come`) 그리고 `tc_od_gone`<br>[tc_odile](../04_Dialogue_Database/tc_odile.md)/again 4번 「같이 나가요. 지금이면 나갈 수 있어요.」: 꺼짐(`tc_od_come`) 그리고 `tc_od_gone`<br>[tc_odile](../04_Dialogue_Database/tc_odile.md)/who 4번 「같이 나가요. 지금이면 나갈 수 있어요.」: 꺼짐(`tc_od_come`) 그리고 `tc_od_gone`<br>[tc_odile](../04_Dialogue_Database/tc_odile.md)/rest 4번 「같이 나가요. 지금이면 나갈 수 있어요.」: 꺼짐(`tc_od_come`) 그리고 `tc_od_gone`<br>[tc_odile](../04_Dialogue_Database/tc_odile.md)/gone 4번 「같이 나가요. 지금이면 나갈 수 있어요.」: 꺼짐(`tc_od_come`) 그리고 `tc_od_gone`<br>[tc_odile](../04_Dialogue_Database/tc_odile.md)/come 4번 「같이 나가요. 지금이면 나갈 수 있어요.」: 꺼짐(`tc_od_come`) 그리고 `tc_od_gone`<br>[tc_revolt](../04_Dialogue_Database/tc_revolt.md)/won 1번 「장부는 저 위 방에 있어요. 이름이 다 적혀 있을 거예요.」: `tc_ledger`<br>[tc_tis](../04_Dialogue_Database/tc_tis.md)/greet 6번 「간수가 하나라며. 나를 미끼로 쓸 생각이지?」: `tc_asked_quake` 그리고 꺼짐(`tc_bait_said`)<br>[tc_tis](../04_Dialogue_Database/tc_tis.md)/again 6번 「간수가 하나라며. 나를 미끼로 쓸 생각이지?」: `tc_asked_quake` 그리고 꺼짐(`tc_bait_said`)<br>[tc_tis](../04_Dialogue_Database/tc_tis.md)/where 6번 「간수가 하나라며. 나를 미끼로 쓸 생각이지?」: `tc_asked_quake` 그리고 꺼짐(`tc_bait_said`)<br>[tc_tis](../04_Dialogue_Database/tc_tis.md)/quake 6번 「간수가 하나라며. 나를 미끼로 쓸 생각이지?」: `tc_asked_quake` 그리고 꺼짐(`tc_bait_said`)<br>[tc_tis](../04_Dialogue_Database/tc_tis.md)/bait 6번 「간수가 하나라며. 나를 미끼로 쓸 생각이지?」: `tc_asked_quake` 그리고 꺼짐(`tc_bait_said`)<br>[tc_tis](../04_Dialogue_Database/tc_tis.md)/no_bait 6번 「간수가 하나라며. 나를 미끼로 쓸 생각이지?」: `tc_asked_quake` 그리고 꺼짐(`tc_bait_said`)<br>[tc_tis](../04_Dialogue_Database/tc_tis.md)/tools 6번 「간수가 하나라며. 나를 미끼로 쓸 생각이지?」: `tc_asked_quake` 그리고 꺼짐(`tc_bait_said`)<br>[tc_tis](../04_Dialogue_Database/tc_tis.md)/hint 6번 「간수가 하나라며. 나를 미끼로 쓸 생각이지?」: `tc_asked_quake` 그리고 꺼짐(`tc_bait_said`)<br>[tc_trapped](../04_Dialogue_Database/tc_trapped.md)/greet 3번 「티스, 반대쪽 좀 잡아.」: [동행: tis]<br>[tc_trapped](../04_Dialogue_Database/tc_trapped.md)/slips 1번 「티스, 반대쪽 좀 잡아.」: [동행: tis] |
 | 예상 결과 | 조건을 채우지 않으면 목록에 나오지 않는다. 회색으로도 보이지 않는다<br>조건을 채우면 나온다 |
 | 확인할 월드 상태 | 바뀌는 깃발 없음 |
 | 후속 콘텐츠 | 없음 |
@@ -838,11 +857,11 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) |
 
-## UC-045 초소 지하 감방: 잠긴 물건 2개
+## UC-046 초소 지하 감방: 잠긴 물건 2개
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | UC-045 |
+| 테스트 ID | UC-046 |
 | 목적 | 초소 지하 감방: 잠긴 물건 2개 |
 | 시작 조건 | 초소 지하 감방 |
 | 빠른 시작 | `godot --path . -- --map=tithe_cells --level=1 --create=0 --debug=1` |
@@ -857,17 +876,17 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) |
 
-## UC-046 바르탄 영지: 조건이 없으면 보이지 않아야 할 말 40개
+## UC-047 바르탄 영지: 조건이 없으면 보이지 않아야 할 말 42개
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | UC-046 |
-| 목적 | 바르탄 영지: 조건이 없으면 보이지 않아야 할 말 40개 |
+| 테스트 ID | UC-047 |
+| 목적 | 바르탄 영지: 조건이 없으면 보이지 않아야 할 말 42개 |
 | 시작 조건 | 바르탄 영지. 깃발을 켜지 않은 상태 |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 기본 파티(파이터, 로그) |
 | 행동 | 아래 대화를 열어 그 말이 보이지 않는지 본다. 이야기 순서를 거스르지 않고 확인하려면 새 게임에서 그 맵에 처음 닿았을 때 본다. |
-| 대화 선택지 | [border_threshold](../04_Dialogue_Database/border_threshold.md)/greet 1번 「[토르방] (벽 앞에 멈춰 선 토르방 곁으로 간다)」: [동행: torvan]<br>[bruna_mio](../04_Dialogue_Database/bruna_mio.md)/greet 1번 「[브루나] (브루나가 아이 이마에 손을 얹는다)」: [동행: bruna]<br>[house_outpost](../04_Dialogue_Database/house_outpost.md)/greet 4번 「그 말, 몇 번이나 해 봤어요?」: `orel_rehearsed`<br>[house_outpost](../04_Dialogue_Database/house_outpost.md)/greet 5번 「입구의 기사는 누구예요?」: `saw_iren_pause`<br>[orso_relics](../04_Dialogue_Database/orso_relics.md)/greet 1번 「[티스] (티스가 상자 하나의 이름표를 본다)」: [동행: tis]<br>[recruit_bruna_camp](../04_Dialogue_Database/recruit_bruna_camp.md)/greet 2번 「사당의 여섯 사람, 이름을 찾았어요.」: `bruna_names_found` 그리고 `bruna_asked` 그리고 꺼짐(`bruna_names_given`) 그리고 꺼짐([마음이 상함(호감 0 미만): bruna])<br>[recruit_bruna_camp](../04_Dialogue_Database/recruit_bruna_camp.md)/sung 2번 「맞아요. 내가 했어요. 변명은 안 할게요.」: [마음이 상함(호감 0 미만): bruna]<br>[recruit_bruna_camp](../04_Dialogue_Database/recruit_bruna_camp.md)/sung 3번 「다 사정이 있었어요.」: [마음이 상함(호감 0 미만): bruna]<br>[recruit_leonic](../04_Dialogue_Database/recruit_leonic.md)/greet 2번 「그림자가 늦게 움직이네요. 당신 것만.」: `leonic_shadow_lag`<br>[recruit_leonic](../04_Dialogue_Database/recruit_leonic.md)/greet 5번 「피난민 명단에 점이 찍힌 이름이 있어요. 세어 보니 일흔이에…」: `camp_roll_seen`<br>[recruit_leonic](../04_Dialogue_Database/recruit_leonic.md)/greet 6번 「당신 아버지 장부예요. 읽어 볼래요?」: `tithe_ledger_found`<br>[recruit_leonic](../04_Dialogue_Database/recruit_leonic.md)/roll 1번 「직접 확인해 봐요. 아무한테도 말 안 할 테니까.」: `leonic_secret_kept` 그리고 꺼짐([마음이 상함(호감 0 미만): leonic])<br>[recruit_leonic](../04_Dialogue_Database/recruit_leonic.md)/ledger 2번 「이제 어떻게 할래요?」: (`act1_refugees_saved` 또는 `act1_refugees_given` 또는 `act1_odric_blackmailed`) 그리고 꺼짐([마음이 상함(호감 0 미만): leonic])<br>[recruit_leonic](../04_Dialogue_Database/recruit_leonic.md)/ledger 3번 「이걸 왜 우리가 갖고 있는지는 안 물어봐요?」: [마음이 상함(호감 0 미만): leonic]<br>[recruit_leonic](../04_Dialogue_Database/recruit_leonic.md)/after_stood 2번 「같이 가요.」: [마음이 상함(호감 0 미만): leonic]<br>[recruit_leonic](../04_Dialogue_Database/recruit_leonic.md)/after_saved 1번 「그림자 얘기는 내가 했어요. 줄을 풀려고요. 미안해요.」: `leonic_secret_told`<br>[recruit_leonic](../04_Dialogue_Database/recruit_leonic.md)/after_saved 2번 「장부예요. 11년 치가 다 적혀 있어요.」: `tithe_ledger_found` 그리고 꺼짐(`leonic_read_ledger`)<br>[recruit_leonic](../04_Dialogue_Database/recruit_leonic.md)/after_saved 4번 「당신 아버지가 해마다 보낸 거예요. 이제 어떻게 할래요?」: 꺼짐(`leonic_secret_told`) 그리고 [마음이 상함(호감 0 미만): leonic]<br>[recruit_leonic](../04_Dialogue_Database/recruit_leonic.md)/after_given 1번 「장부예요. 11년 치가 다 적혀 있어요.」: `tithe_ledger_found` 그리고 꺼짐(`leonic_read_ledger`)<br>[recruit_orso](../04_Dialogue_Database/recruit_orso.md)/greet 4번 「농담 그만하고, 마지막으로 먹은 게 언제야?」: `orso_scared`<br>[recruit_torvan_march](../04_Dialogue_Database/recruit_torvan_march.md)/greet 2번 「내가 한 일은 들었겠죠. 변명은 안 해요.」: [마음이 상함(호감 0 미만): torvan]<br>[recruit_torvan_march](../04_Dialogue_Database/recruit_torvan_march.md)/greet 3번 「같이 가요. 이번에는 대답을 들려줄게요.」: [마음이 상함(호감 0 미만): torvan]<br>[recruit_torvan_march](../04_Dialogue_Database/recruit_torvan_march.md)/stranger 1번 「그중 하나가 나예요.」: `tc_prisoner`<br>[sq_well](../04_Dialogue_Database/sq_well.md)/greet 4번 「(그 노래, 뒤 소절을 알고 있다. 이어 부른다)」: ([직업: bard] 또는 [동행: bruna])<br>[sq_well](../04_Dialogue_Database/sq_well.md)/down 1번 「나와. 숨을 곳을 알아.」: `cr_done` 그리고 꺼짐(`cr_lie`)<br>[sq_well](../04_Dialogue_Database/sq_well.md)/down 3번 「(빵과 마른 담요를 준다) 조금만 더 버텨.」: ([소지품: white_bread] 또는 [소지품: supply_pack])<br>[sq_well](../04_Dialogue_Database/sq_well.md)/fedgreet 1번 「이제 나와. 숨을 곳을 알아.」: `cr_done` 그리고 꺼짐(`cr_lie`)<br>[tis_ida](../04_Dialogue_Database/tis_ida.md)/greet 1번 「[티스] (티스의 손이 굳는다)」: [동행: tis]<br>[tis_ida](../04_Dialogue_Database/tis_ida.md)/tis 2번 「이다 씨. 그 목소리가 누구 건지, 이미 알고 계셨죠?」: `ida_knows`<br>[tithe_night](../04_Dialogue_Database/tithe_night.md)/greet 2번 「환자를 묶어서 보내는 요양원은 처음 보네요.」: `odric_lying`<br>[tithe_night](../04_Dialogue_Database/tithe_night.md)/greet 3번 「4년째 일흔둘, 5년째 예순여덟. 올해 일흔은 잿개울 사람들…」: `tithe_ledger_found`<br>[tithe_night](../04_Dialogue_Database/tithe_night.md)/greet 4번 「[레오닉] (레오닉이 앞으로 나선다)」: [동행: leonic]<br>[tithe_night](../04_Dialogue_Database/tithe_night.md)/greet 5번 「(줄 뒤에서 큰 모자를 쓴 사람이 걸어온다)」: 꺼짐([동행: leonic]) 그리고 `leonic_asked` 그리고 꺼짐([마음이 상함(호감 0 미만): leonic]) 그리고 꺼짐(`leonic_recruited`)<br>[tithe_night](../04_Dialogue_Database/tithe_night.md)/decide 2번 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」: `tithe_ledger_found`<br>[tithe_night](../04_Dialogue_Database/tithe_night.md)/decide 4번 「따님 그림자가 반 박자 늦더라고요. 이 사람들 앞에서 이유를…」: `leonic_pact_glimpsed` 그리고 꺼짐([동행: leonic]) 그리고 꺼짐(`leonic_recruited`)<br>[tithe_night](../04_Dialogue_Database/tithe_night.md)/decide 6번 「셈을 하셨다니 하나만 물을게요. 저 줄에 선 사람, 이름 하…」: ([직업: paladin] 또는 [직업: cleric] 또는 [배경: noble]) 그리고 꺼짐(`tl_names_said`)<br>[tithe_night](../04_Dialogue_Database/tithe_night.md)/decide 7번 「저도 서명한 적 있어요. 적힌 값이 다인 계약은 없더라고요.…」: [직업: warlock] 그리고 꺼짐(`tl_signed_said`)<br>[tithe_night](../04_Dialogue_Database/tithe_night.md)/decide 8번 「그럼 셈이 틀렸어요. 마흔 해 뒤엔 이 땅에 보낼 사람이 없…」: `odric_doubts` 그리고 꺼짐(`tl_sum_said`)<br>[torvan_bors](../04_Dialogue_Database/torvan_bors.md)/greet 1번 「[토르방] (토르방이 앞으로 나선다)」: [동행: torvan]<br>[torvan_bors](../04_Dialogue_Database/torvan_bors.md)/order 1번 「[토르방] 재망토라면 우리도 만났어요. 언덕길에서.」: `torvan_knew_ashcloak` |
+| 대화 선택지 | [border_threshold](../04_Dialogue_Database/border_threshold.md)/greet 1번 「[토르방] (벽 앞에 멈춰 선 토르방 곁으로 간다)」: [동행: torvan]<br>[bruna_mio](../04_Dialogue_Database/bruna_mio.md)/greet 1번 「[브루나] (브루나가 아이 이마에 손을 얹는다)」: [동행: bruna]<br>[house_outpost](../04_Dialogue_Database/house_outpost.md)/greet 4번 「그 말, 몇 번이나 해 봤어요?」: `orel_rehearsed`<br>[house_outpost](../04_Dialogue_Database/house_outpost.md)/greet 5번 「입구의 기사는 누구예요?」: `saw_iren_pause`<br>[orso_relics](../04_Dialogue_Database/orso_relics.md)/greet 1번 「[티스] (티스가 상자 하나의 이름표를 본다)」: [동행: tis]<br>[recruit_bruna_camp](../04_Dialogue_Database/recruit_bruna_camp.md)/greet 2번 「사당의 여섯 사람, 이름을 찾았어요.」: `bruna_names_found` 그리고 `bruna_asked` 그리고 꺼짐(`bruna_names_given`) 그리고 꺼짐([마음이 상함(호감 0 미만): bruna])<br>[recruit_bruna_camp](../04_Dialogue_Database/recruit_bruna_camp.md)/sung 2번 「맞아요. 내가 했어요. 변명은 안 할게요.」: [마음이 상함(호감 0 미만): bruna]<br>[recruit_bruna_camp](../04_Dialogue_Database/recruit_bruna_camp.md)/sung 3번 「다 사정이 있었어요.」: [마음이 상함(호감 0 미만): bruna]<br>[recruit_leonic](../04_Dialogue_Database/recruit_leonic.md)/greet 2번 「그림자가 늦게 움직이네요. 당신 것만.」: `leonic_shadow_lag`<br>[recruit_leonic](../04_Dialogue_Database/recruit_leonic.md)/greet 5번 「피난민 명단에 점이 찍힌 이름이 있어요. 세어 보니 일흔이에…」: `camp_roll_seen`<br>[recruit_leonic](../04_Dialogue_Database/recruit_leonic.md)/greet 6번 「당신 아버지 장부예요. 읽어 볼래요?」: `tithe_ledger_found`<br>[recruit_leonic](../04_Dialogue_Database/recruit_leonic.md)/roll 1번 「직접 확인해 봐요. 아무한테도 말 안 할 테니까.」: `leonic_secret_kept` 그리고 꺼짐([마음이 상함(호감 0 미만): leonic])<br>[recruit_leonic](../04_Dialogue_Database/recruit_leonic.md)/ledger 2번 「이제 어떻게 할래요?」: (`act1_refugees_saved` 또는 `act1_refugees_given` 또는 `act1_odric_blackmailed`) 그리고 꺼짐([마음이 상함(호감 0 미만): leonic])<br>[recruit_leonic](../04_Dialogue_Database/recruit_leonic.md)/ledger 3번 「이걸 왜 우리가 갖고 있는지는 안 물어봐요?」: [마음이 상함(호감 0 미만): leonic]<br>[recruit_leonic](../04_Dialogue_Database/recruit_leonic.md)/after_stood 2번 「같이 가요.」: [마음이 상함(호감 0 미만): leonic]<br>[recruit_leonic](../04_Dialogue_Database/recruit_leonic.md)/after_saved 1번 「그림자 얘기는 내가 했어요. 줄을 풀려고요. 미안해요.」: `leonic_secret_told`<br>[recruit_leonic](../04_Dialogue_Database/recruit_leonic.md)/after_saved 2번 「장부예요. 11년 치가 다 적혀 있어요.」: `tithe_ledger_found` 그리고 꺼짐(`leonic_read_ledger`)<br>[recruit_leonic](../04_Dialogue_Database/recruit_leonic.md)/after_saved 4번 「당신 아버지가 해마다 보낸 거예요. 이제 어떻게 할래요?」: 꺼짐(`leonic_secret_told`) 그리고 [마음이 상함(호감 0 미만): leonic]<br>[recruit_leonic](../04_Dialogue_Database/recruit_leonic.md)/after_given 1번 「장부예요. 11년 치가 다 적혀 있어요.」: `tithe_ledger_found` 그리고 꺼짐(`leonic_read_ledger`)<br>[recruit_orso](../04_Dialogue_Database/recruit_orso.md)/greet 4번 「농담 그만하고, 마지막으로 먹은 게 언제야?」: `orso_scared`<br>[recruit_torvan_march](../04_Dialogue_Database/recruit_torvan_march.md)/greet 2번 「내가 한 일은 들었겠죠. 변명은 안 해요.」: [마음이 상함(호감 0 미만): torvan]<br>[recruit_torvan_march](../04_Dialogue_Database/recruit_torvan_march.md)/greet 3번 「같이 가요. 이번에는 대답을 들려줄게요.」: [마음이 상함(호감 0 미만): torvan]<br>[recruit_torvan_march](../04_Dialogue_Database/recruit_torvan_march.md)/stranger 1번 「그중 하나가 나예요.」: `tc_prisoner`<br>[sq_well](../04_Dialogue_Database/sq_well.md)/greet 4번 「(그 노래, 뒤 소절을 알고 있다. 이어 부른다)」: ([직업: bard] 또는 [동행: bruna])<br>[sq_well](../04_Dialogue_Database/sq_well.md)/down 1번 「나와. 숨을 곳을 알아.」: `cr_done` 그리고 꺼짐(`cr_lie`)<br>[sq_well](../04_Dialogue_Database/sq_well.md)/down 3번 「(빵과 마른 담요를 준다) 조금만 더 버텨.」: ([소지품: white_bread] 또는 [소지품: supply_pack])<br>[sq_well](../04_Dialogue_Database/sq_well.md)/fedgreet 1번 「이제 나와. 숨을 곳을 알아.」: `cr_done` 그리고 꺼짐(`cr_lie`)<br>[tis_ida](../04_Dialogue_Database/tis_ida.md)/greet 1번 「[티스] (티스의 손이 굳는다)」: [동행: tis]<br>[tis_ida](../04_Dialogue_Database/tis_ida.md)/tis 2번 「이다 씨. 그 목소리가 누구 건지, 이미 알고 계셨죠?」: `ida_knows`<br>[tithe_night](../04_Dialogue_Database/tithe_night.md)/greet 2번 「환자를 묶어서 보내는 요양원은 처음 보네요.」: `odric_lying`<br>[tithe_night](../04_Dialogue_Database/tithe_night.md)/greet 3번 「4년째 일흔둘, 5년째 예순여덟. 올해 일흔은 잿개울 사람들…」: `tithe_ledger_found`<br>[tithe_night](../04_Dialogue_Database/tithe_night.md)/greet 4번 「[레오닉] (레오닉이 앞으로 나선다)」: [동행: leonic]<br>[tithe_night](../04_Dialogue_Database/tithe_night.md)/greet 5번 「(줄 뒤에서 큰 모자를 쓴 사람이 걸어온다)」: 꺼짐([동행: leonic]) 그리고 `leonic_asked` 그리고 꺼짐([마음이 상함(호감 0 미만): leonic]) 그리고 꺼짐(`leonic_recruited`)<br>[tithe_night](../04_Dialogue_Database/tithe_night.md)/leonic 3번 「오드릭, 우리 얼굴을 봐서라도 레오닉 말을 끝까지 들어 줘요.」: `charmed`<br>[tithe_night](../04_Dialogue_Database/tithe_night.md)/decide 2번 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」: `tithe_ledger_found`<br>[tithe_night](../04_Dialogue_Database/tithe_night.md)/decide 4번 「따님 그림자가 반 박자 늦더라고요. 이 사람들 앞에서 이유를…」: `leonic_pact_glimpsed` 그리고 꺼짐([동행: leonic]) 그리고 꺼짐(`leonic_recruited`)<br>[tithe_night](../04_Dialogue_Database/tithe_night.md)/decide 6번 「셈을 하셨다니 하나만 물을게요. 저 줄에 선 사람, 이름 하…」: ([직업: paladin] 또는 [직업: cleric] 또는 [배경: noble]) 그리고 꺼짐(`tl_names_said`)<br>[tithe_night](../04_Dialogue_Database/tithe_night.md)/decide 7번 「저도 서명한 적 있어요. 적힌 값이 다인 계약은 없더라고요.…」: [직업: warlock] 그리고 꺼짐(`tl_signed_said`)<br>[tithe_night](../04_Dialogue_Database/tithe_night.md)/decide 8번 「그럼 셈이 틀렸어요. 마흔 해 뒤엔 이 땅에 보낼 사람이 없…」: `odric_doubts` 그리고 꺼짐(`tl_sum_said`)<br>[tithe_night](../04_Dialogue_Database/tithe_night.md)/decide 9번 「일 년만 기다려요. 일 년이면 다른 길이 나와요.」: `suggested`<br>[torvan_bors](../04_Dialogue_Database/torvan_bors.md)/greet 1번 「[토르방] (토르방이 앞으로 나선다)」: [동행: torvan]<br>[torvan_bors](../04_Dialogue_Database/torvan_bors.md)/order 1번 「[토르방] 재망토라면 우리도 만났어요. 언덕길에서.」: `torvan_knew_ashcloak` |
 | 예상 결과 | 조건을 채우지 않으면 목록에 나오지 않는다. 회색으로도 보이지 않는다<br>조건을 채우면 나온다 |
 | 확인할 월드 상태 | 바뀌는 깃발 없음 |
 | 후속 콘텐츠 | 없음 |
@@ -876,16 +895,16 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
-## UC-047 바르탄 영지: 잠긴 물건 6개
+## UC-048 바르탄 영지: 잠긴 물건 7개
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | UC-047 |
-| 목적 | 바르탄 영지: 잠긴 물건 6개 |
+| 테스트 ID | UC-048 |
+| 목적 | 바르탄 영지: 잠긴 물건 7개 |
 | 시작 조건 | 바르탄 영지 |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 열쇠 없이 |
-| 행동 | `servant_door` 칸 50,34: DC 15.0<br>`cellar_door` 칸 61,29: DC 25.0<br>`relic_chest` 칸 62,27: DC 20.0<br>`manor_strongbox` 칸 77,31: DC 15.0<br>`gallery_chest` 칸 218,14: DC 15.0<br>`east_wing_chest` 칸 266,86: DC 15.0 |
+| 행동 | `vm_cult_chest` 칸 96,65: DC 15.0<br>`servant_door` 칸 50,34: DC 15.0<br>`cellar_door` 칸 61,29: DC 25.0<br>`relic_chest` 칸 62,27: DC 20.0<br>`manor_strongbox` 칸 77,31: DC 15.0<br>`gallery_chest` 칸 218,14: DC 15.0<br>`east_wing_chest` 칸 266,86: DC 15.0 |
 | 대화 선택지 | 없음 |
 | 예상 결과 | 열쇠가 없으면 자물쇠 따기 판정을 한다<br>실패하면 열리지 않는다 |
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
@@ -895,11 +914,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
-## UC-048 바르탄, 먹힌 뒤: 조건이 없으면 보이지 않아야 할 말 5개
+## UC-049 바르탄, 먹힌 뒤: 조건이 없으면 보이지 않아야 할 말 5개
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | UC-048 |
+| 테스트 ID | UC-049 |
 | 목적 | 바르탄, 먹힌 뒤: 조건이 없으면 보이지 않아야 할 말 5개 |
 | 시작 조건 | 바르탄, 먹힌 뒤. 깃발을 켜지 않은 상태 |
 | 빠른 시작 | `godot --path . -- --map=vartan_swallowed --level=6 --create=0 --debug=1` |
@@ -914,11 +933,11 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) |
 
-## UC-049 바르탄, 먹힌 뒤: 잠긴 물건 1개
+## UC-050 바르탄, 먹힌 뒤: 잠긴 물건 1개
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | UC-049 |
+| 테스트 ID | UC-050 |
 | 목적 | 바르탄, 먹힌 뒤: 잠긴 물건 1개 |
 | 시작 조건 | 바르탄, 먹힌 뒤 |
 | 빠른 시작 | `godot --path . -- --map=vartan_swallowed --level=6 --create=0 --debug=1` |

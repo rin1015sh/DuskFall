@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [별배 무덤](../02_World_and_Maps/starwreck.md)의 [항해사 아인](../03_NPC_Database/ain.md)에게 말 걸기(칸 37,41) | `sw_ain_ashore` 그리고 꺼짐(`dead_ain`) | `data/maps/starwreck.json:96` |
+| [별배 무덤](../02_World_and_Maps/starwreck.md)의 [항해사 아인](../03_NPC_Database/ain.md)에게 말 걸기(칸 37,41) | `sw_ain_ashore` 그리고 꺼짐(`dead_ain`) | `data/maps/starwreck.json:98` |
 
 ## 시작 노드
 

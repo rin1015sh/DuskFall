@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [까치](../03_NPC_Database/ashbrook_vale__magpie_mother.md)에게 말 걸기(칸 9,50) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:546` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [까치](../03_NPC_Database/ashbrook_vale__magpie_mother.md)에게 말 걸기(칸 9,50) | 조건 없음(항상) | `data/maps/ashbrook_vale.json:550` |
 
 ## 시작 노드
 

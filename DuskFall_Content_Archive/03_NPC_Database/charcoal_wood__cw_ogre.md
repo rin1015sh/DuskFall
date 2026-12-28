@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 통나무 비탈 | 44,12 | `cw_ogre` | 중립 | 꺼짐(`cw_ogre_gone`) 그리고 꺼짐(`cw_ogre_ally`) | [cw_ogre](../04_Dialogue_Database/cw_ogre.md) | `data/maps/charcoal_wood.json:185` |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 통나무 비탈 | 44,12 | `cw_ogre` | 중립 | 꺼짐(`cw_ogre_gone`) 그리고 꺼짐(`cw_ogre_ally`) | [cw_ogre](../04_Dialogue_Database/cw_ogre.md) | `data/maps/charcoal_wood.json:190` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/half_troll.webp`
 

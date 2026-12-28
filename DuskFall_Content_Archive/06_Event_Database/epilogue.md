@@ -27,7 +27,7 @@
 | 장면 | 조건 | 원문 | 배경 |
 |---|---|---|---|
 | `gate_village` | (깃발 `act3_sun_set_free` 그리고 깃발 `seventh_anchor_cut`) | 일곱째 관문 마을은 다른 곳보다 먼저 깨어나 있었습니다. 해가 지던 밤, 마을 사람들은 관문을 활짝 열고 등을 켰습니다. 카스 엘스는 관문 탑 아래에 묻혔습니다. 마로크는 매일 그 앞까지 갔다가 돌아오곤 했는데, 이제는 [slow]돌아오지 않고 거기 머뭅니다.[/slow] | gate |
-| `gate_evening` | (깃발 `act3_rite_rewritten` 그리고 깃발 `seventh_anchor_kept`) | 카스 엘스는 저녁 하나를 받았습니다. 그는 아버지와 함께 탑 꼭대기에서 해가 지는 것을 보았습니다. 마로크는 한마디도 하지 않았습니다. [slow]카스도 그랬습니다.[/slow] | gate |
+| `gate_evening` | (깃발 `act3_rite_rewritten` 그리고 깃발 `seventh_anchor_kept` 그리고 아님 깃발 `seventh_anchor_cut`) | 카스 엘스는 저녁 하나를 받았습니다. 그는 아버지와 함께 탑 꼭대기에서 해가 지는 것을 보았습니다. 마로크는 한마디도 하지 않았습니다. [slow]카스도 그랬습니다.[/slow] | gate |
 | `sanctuary` | (깃발 `house_kept_freed` 그리고 (깃발 `act3_sun_set_free` 또는 깃발 `act3_rite_rewritten`)) | 저녁의 집 쉼터에서 깨어난 사람들은 대부분 그해 겨울을 넘기지 못했습니다. 그래도 그 겨울만큼은 자기 손으로 살았습니다. 세레이 담은 그 사람들의 장례를 하나도 빠짐없이 직접 치렀습니다. 그때마다 [gold]종[/gold]을 쳤습니다. | graves |
 | `house_grows` | (깃발 `house_protected` 그리고 깃발 `world_endless`) | 저녁의 집은 세상에서 가장 큰 교단이 되었습니다. 이제 쉼터는 필요 없습니다. [slow]세상 전체가 쉼터가 되었으니까요.[/slow] | rows |
 | `greyears` | 깃발 `goblins_resettled` | 잿개울의 불탄 농가는 회색귀 마을이 되었습니다. 그 집 지하실에서 기른 버섯은 변경 최고라는 소리를 듣습니다. 니브 할매는 지금도 키 큰 것들에게 저주를 퍼붓는데, 듣다 보면 참 다정합니다. | village |

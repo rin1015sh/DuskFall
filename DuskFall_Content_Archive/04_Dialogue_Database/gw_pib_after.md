@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [잠든 채 걷는 핍](../03_NPC_Database/pib.md)에게 말 걸기(칸 163,11) | `gw_kids_moved` 그리고 꺼짐(`dead_pib`) | `data/maps/greyear_warren.json:66` |
+| [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [잠든 채 걷는 핍](../03_NPC_Database/pib.md)에게 말 걸기(칸 163,11) | `gw_kids_moved` 그리고 꺼짐(`dead_pib`) | `data/maps/greyear_warren.json:68` |
 
 ## 시작 노드
 

@@ -58,7 +58,7 @@ flowchart TD
 
 **`act1_odric_blackmailed`**
 
-- 대화 [tithe_night/blackmail](../04_Dialogue_Database/tithe_night.md#node-blackmail) 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」 (조건 `tithe_ledger_found`; 위협(매력) DC 14 성공) · `data/dialogues/tithe_night.json:60`
+- 대화 [tithe_night/blackmail](../04_Dialogue_Database/tithe_night.md#node-blackmail) 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」 (조건 `tithe_ledger_found`; 위협(매력) DC 14 성공) · `data/dialogues/tithe_night.json:62`
 
 ## 단계와 풀이 길
 
@@ -70,7 +70,7 @@ flowchart TD
 
 조건: 깃발 `debt_shifted_to_odric`
 
-- 대화 [debt_collector/odric](../04_Dialogue_Database/debt_collector.md#node-odric) 「빚은 영주가 졌잖아요. 서명한 사람한테 가서 받아요.」 (설득(매력) DC 16 성공) → [`debt_shifted_to_odric`](../10_World_State_and_Flags/flags_def.md#debt_shifted_to_odric) · `data/dialogues/debt_collector.json:93`
+- 대화 [debt_collector/odric](../04_Dialogue_Database/debt_collector.md#node-odric) 「빚은 영주가 졌잖아요. 서명한 사람한테 가서 받아요.」 (설득(매력) DC 16 성공) → [`debt_shifted_to_odric`](../10_World_State_and_Flags/flags_def.md#debt_shifted_to_odric) · `data/dialogues/debt_collector.json:94`
 - 시뮬레이션에서 켜짐: black
 
 ### forged — 완료
@@ -81,7 +81,7 @@ flowchart TD
 
 조건: 깃발 `debt_forged`
 
-- 대화 [debt_collector/forged](../04_Dialogue_Database/debt_collector.md#node-forged) 「여기 영수증이에요. 영주가 벌써 치렀어요.」 (기만(매력) DC 15 성공) → [`debt_forged`](../10_World_State_and_Flags/flags_def.md#debt_forged) · `data/dialogues/debt_collector.json:110`
+- 대화 [debt_collector/forged](../04_Dialogue_Database/debt_collector.md#node-forged) 「여기 영수증이에요. 영주가 벌써 치렀어요.」 (기만(매력) DC 15 성공) → [`debt_forged`](../10_World_State_and_Flags/flags_def.md#debt_forged) · `data/dialogues/debt_collector.json:111`
 
 ### orso — 완료
 
@@ -91,7 +91,7 @@ flowchart TD
 
 조건: 깃발 `orso_given_to_house`
 
-- 대화 [debt_collector/give_orso](../04_Dialogue_Database/debt_collector.md#node-give_orso) 「[오르소] 이 사람으로 하죠. 오르소요. 반쪽 해도 있어요.」 (조건 [동행: orso]) → [`orso_given_to_house`](../10_World_State_and_Flags/flags_opqr.md#orso_given_to_house) · `data/dialogues/debt_collector.json:127`
+- 대화 [debt_collector/give_orso](../04_Dialogue_Database/debt_collector.md#node-give_orso) 「[오르소] 이 사람으로 하죠. 오르소요. 반쪽 해도 있어요.」 (조건 [동행: orso]) → [`orso_given_to_house`](../10_World_State_and_Flags/flags_opqr.md#orso_given_to_house) · `data/dialogues/debt_collector.json:128`
 
 ### fought — 완료
 
@@ -101,7 +101,7 @@ flowchart TD
 
 조건: 구역 정리 `debt_ambush`
 
-- [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 debt_ambush (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:debt_ambush` · `data/maps/amber_fields.json:2476`
+- [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 debt_ambush (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:debt_ambush` · `data/maps/amber_fields.json:2478`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 구역 정리 경험치
 
 ## 닫히는 조건

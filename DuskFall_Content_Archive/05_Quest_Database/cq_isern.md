@@ -104,7 +104,7 @@ flowchart TD
 
 **`isern_recruited`**
 
-- 대화 [recruit_isern/whole](../04_Dialogue_Database/recruit_isern.md#node-whole) 「세 줄이 다 모였어요. 이제 뭐라고 읽혀요?」 (조건 `isern_got_shrine` 그리고 `isern_got_farm` 그리고 `isern_got_bridge` 그리고 꺼짐([마음이 상함(호감 0 미만): isern])) · `data/dialogues/recruit_isern.json:80`
+- 대화 [recruit_isern/whole](../04_Dialogue_Database/recruit_isern.md#node-whole) 「세 줄이 다 모였어요. 이제 뭐라고 읽혀요?」 (조건 `isern_got_shrine` 그리고 `isern_got_farm` 그리고 `isern_got_bridge` 그리고 꺼짐([마음이 상함(호감 0 미만): isern])) · `data/dialogues/recruit_isern.json:82`
 - 대화 [recruit_isern_wagon/join](../04_Dialogue_Database/recruit_isern_wagon.md#node-join) 「같은 방향이네요. 우연히.」 (조건 `wreck_calc_found` 그리고 꺼짐([마음이 상함(호감 0 미만): isern])) · `data/dialogues/recruit_isern_wagon.json:29`
 - 대화 [recruit_isern_wagon/join_cold](../04_Dialogue_Database/recruit_isern_wagon.md#node-join_cold) 「표석에서 지어낸 말, 미안했어요. 같이 가요.」 (조건 `wreck_calc_found` 그리고 [마음이 상함(호감 0 미만): isern] 그리고 `isern_lied`) · `data/dialogues/recruit_isern_wagon.json:30`
 

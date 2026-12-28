@@ -2,7 +2,7 @@
 
 [하루장터](../02_World_and_Maps/lent_market.md)에서 켜지는 깃발 가운데 퀘스트나 에필로그가 읽는 것만 그렸다. 마름모는 대화, 노란 칸은 깃발, 초록은 퀘스트 완료·실패, 보라는 에필로그 장면, 점선은 조건이다. 화살표 글은 고르는 말이다.
 
-화살표 글은 그 결과로 가는 가장 짧은 길에서 마지막으로 고르는 말과 그 길의 마지막 판정이다. 다른 길은 대화 문서에 있다. 화살표 171개의 근거 줄은 [story_edges.json](story_edges.json)에 있다.
+화살표 글은 그 결과로 가는 가장 짧은 길에서 마지막으로 고르는 말과 그 길의 마지막 판정이다. 다른 길은 대화 문서에 있다. 화살표 177개의 근거 줄은 [story_edges.json](story_edges.json)에 있다.
 
 ```mermaid
 flowchart LR
@@ -82,37 +82,44 @@ flowchart LR
   n67(["dn_won"]):::flag
   n68["하루장터의 다리야( dariya )<br/> dariya  죽음"]:::fight
   n69(["dead_dariya"]):::flag
-  n70(["lm_trick_gone"]):::flag
-  n71["하루장터의 거간꾼 트릭( trick )<br/> trick  죽음(death_flags…"]:::fight
-  n72["하루장터 물체·장치  glass_black <br/>장치 작동 — 순서 틀림"]:::dlg
-  n73(["lm_alarm"]):::flag
-  n74["하루장터 물체·장치  glass_red <br/>장치 작동 — 순서 틀림"]:::dlg
-  n75["하루장터 물체·장치  glass_white <br/>장치 작동 — 순서 틀림"]:::dlg
-  n76["하루장터의 저울 골렘( vault_golem )<br/> vault_golem  죽음(death…"]:::fight
-  n77(["lm_golem_down"]):::flag
-  n78(["lm_crowd_won"]):::flag
-  n79(["lm_vault_open"]):::flag
-  n80{"버터<br/>sq_cat_butter"}:::dlg
-  n81(["ct_roof"]):::flag
-  n82{"잠꾸러기<br/>sq_cat_dozy"}:::dlg
-  n83{"할멈<br/>sq_cat_granny"}:::dlg
-  n84{"반장갑<br/>sq_cat_mittens"}:::dlg
-  n85{"세모<br/>sq_cat_patch"}:::dlg
-  n86{"까망이<br/>sq_cat_soot"}:::dlg
-  n87{"다리야<br/>lm_arrive"}:::dlg
-  n88(["lm_seen_carry"]):::flag
-  n89{"여인숙 주인 오르벤<br/>lm_orven"}:::dlg
-  n90(["lm_dariya_paid"]):::flag
-  n91(["lm_dariya_loophole"]):::flag
-  n92(["lm_dariya_stolen"]):::flag
-  n93{"투기장 주인 베르게<br/>lm_berge"}:::dlg
-  n94(["lm_dariya_won"]):::flag
-  n95(["lm_dariya_voided"]):::flag
-  n96{"뱃사공 핌<br/>lm_pim"}:::dlg
-  n97(["lm_pim_told"]):::flag
-  n98{"자동 장면<br/>sd_wake"}:::dlg
-  n99(["sd_note"]):::flag
-  n100(["bx_heard<br/>언덕길에서"]):::flag
+  n70["하루장터의 뱃사공 핌( pim_runner )<br/> pim_runner  죽음"]:::fight
+  n71(["dead_pim"]):::flag
+  n72(["물 밑의 종<br/>시작"]):::quest
+  n73["하루장터의 그릇 장수 밀라( mila )<br/> mila  죽음"]:::fight
+  n74(["dead_mila"]):::flag
+  n75["하루장터의 느린 일꾼( duncan )<br/> duncan  죽음"]:::fight
+  n76(["dead_duncan"]):::flag
+  n77(["lm_trick_gone"]):::flag
+  n78["하루장터의 거간꾼 트릭( trick )<br/> trick  죽음(death_flags…"]:::fight
+  n79["하루장터 물체·장치  glass_black <br/>장치 작동 — 순서 틀림"]:::dlg
+  n80(["lm_alarm"]):::flag
+  n81["하루장터 물체·장치  glass_red <br/>장치 작동 — 순서 틀림"]:::dlg
+  n82["하루장터 물체·장치  glass_white <br/>장치 작동 — 순서 틀림"]:::dlg
+  n83["하루장터의 저울 골렘( vault_golem )<br/> vault_golem  죽음(death…"]:::fight
+  n84(["lm_golem_down"]):::flag
+  n85(["lm_crowd_won"]):::flag
+  n86(["lm_vault_open"]):::flag
+  n87{"버터<br/>sq_cat_butter"}:::dlg
+  n88(["ct_roof"]):::flag
+  n89{"잠꾸러기<br/>sq_cat_dozy"}:::dlg
+  n90{"할멈<br/>sq_cat_granny"}:::dlg
+  n91{"반장갑<br/>sq_cat_mittens"}:::dlg
+  n92{"세모<br/>sq_cat_patch"}:::dlg
+  n93{"까망이<br/>sq_cat_soot"}:::dlg
+  n94{"다리야<br/>lm_arrive"}:::dlg
+  n95(["lm_seen_carry"]):::flag
+  n96{"여인숙 주인 오르벤<br/>lm_orven"}:::dlg
+  n97(["lm_dariya_paid"]):::flag
+  n98(["lm_dariya_loophole"]):::flag
+  n99(["lm_dariya_stolen"]):::flag
+  n100{"투기장 주인 베르게<br/>lm_berge"}:::dlg
+  n101(["lm_dariya_won"]):::flag
+  n102(["lm_dariya_voided"]):::flag
+  n103{"뱃사공 핌<br/>lm_pim"}:::dlg
+  n104(["lm_pim_told"]):::flag
+  n105{"자동 장면<br/>sd_wake"}:::dlg
+  n106(["sd_note"]):::flag
+  n107(["bx_heard<br/>언덕길에서"]):::flag
   n0 -->|"(보낸다) 판정 설득(매력) DC 12"| n1
   n2 --> n1
   n3 --> n1
@@ -237,53 +244,59 @@ flowchart LR
   n67 --> n52
   n68 --> n69
   n69 --> n11
-  n12 -->|"(받는다)"| n70
-  n71 --> n70
-  n70 --> n4
-  n72 --> n73
-  n74 --> n73
-  n75 --> n73
-  n73 --> n4
-  n76 --> n77
+  n70 --> n71
+  n71 --> n72
+  n73 --> n74
+  n74 --> n58
+  n75 --> n76
+  n76 --> n52
+  n12 -->|"(받는다)"| n77
+  n78 --> n77
   n77 --> n4
-  n0 -->|"체질장에 상이 열두 개 있어요. 셋은… 판정 설득(매력) DC 12"| n78
-  n78 --> n5
-  n72 --> n79
-  n74 --> n79
-  n75 --> n79
-  n79 --> n4
-  n80 -->|"누가 그랬는데?"| n81
-  n80 -->|"(물고기를 하나 내민다)"| n81
-  n82 -->|"누가 그랬는데?"| n81
-  n82 -->|"(물고기를 하나 내민다)"| n81
-  n83 -->|"누가 그랬는데?"| n81
-  n83 -->|"(물고기를 하나 내민다)"| n81
-  n84 -->|"누가 그랬는데?"| n81
-  n84 -->|"(물고기를 하나 내민다)"| n81
-  n85 -->|"누가 그랬는데?"| n81
-  n85 -->|"(물고기를 하나 내민다)"| n81
-  n86 -->|"누가 그랬는데?"| n81
-  n86 -->|"(물고기를 하나 내민다)"| n81
-  n81 --> n58
-  n87 -->|"(여인숙을 눈여겨봐 둔다)"| n88
-  n89 -->|"제가 들여다볼게요."| n88
-  n88 --> n11
-  n12 -->|"(등을 받아 다리야에게 보낸다)"| n90
-  n90 --> n11
-  n12 -->|"(받아들인다)"| n91
-  n12 -->|"조용히 있겠다고는 안 했어요."| n91
-  n91 --> n11
-  n9 -->|"(빚 장부를 건넨다)"| n92
-  n92 --> n11
-  n93 -->|"관중석이 다 들었어요. 딴말하기 없기…"| n94
-  n94 --> n11
-  n9 --> n95
+  n79 --> n80
+  n81 --> n80
+  n82 --> n80
+  n80 --> n4
+  n83 --> n84
+  n84 --> n4
+  n0 -->|"체질장에 상이 열두 개 있어요. 셋은… 판정 설득(매력) DC 12"| n85
+  n85 --> n5
+  n79 --> n86
+  n81 --> n86
+  n82 --> n86
+  n86 --> n4
+  n87 -->|"누가 그랬는데?"| n88
+  n87 -->|"(물고기를 하나 내민다)"| n88
+  n89 -->|"누가 그랬는데?"| n88
+  n89 -->|"(물고기를 하나 내민다)"| n88
+  n90 -->|"누가 그랬는데?"| n88
+  n90 -->|"(물고기를 하나 내민다)"| n88
+  n91 -->|"누가 그랬는데?"| n88
+  n91 -->|"(물고기를 하나 내민다)"| n88
+  n92 -->|"누가 그랬는데?"| n88
+  n92 -->|"(물고기를 하나 내민다)"| n88
+  n93 -->|"누가 그랬는데?"| n88
+  n93 -->|"(물고기를 하나 내민다)"| n88
+  n88 --> n58
+  n94 -->|"(여인숙을 눈여겨봐 둔다)"| n95
+  n96 -->|"제가 들여다볼게요."| n95
   n95 --> n11
-  n96 -->|"잘 셌어."| n97
-  n97 --> n5
-  n98 -->|"(쪽지를 접어 넣는다)"| n99
-  n99 --> n38
-  n100 -.->|"조건"| n53
+  n12 -->|"(등을 받아 다리야에게 보낸다)"| n97
+  n97 --> n11
+  n12 -->|"(받아들인다)"| n98
+  n12 -->|"조용히 있겠다고는 안 했어요."| n98
+  n98 --> n11
+  n9 -->|"(빚 장부를 건넨다)"| n99
+  n99 --> n11
+  n100 -->|"관중석이 다 들었어요. 딴말하기 없기…"| n101
+  n101 --> n11
+  n9 --> n102
+  n102 --> n11
+  n103 -->|"잘 셌어."| n104
+  n104 --> n5
+  n105 -->|"(쪽지를 접어 넣는다)"| n106
+  n106 --> n38
+  n107 -.->|"조건"| n53
 ```
 
 ## 이 그림의 대화

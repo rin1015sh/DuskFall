@@ -20,8 +20,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `lamp_front`) > 해시계탑 정문 광장 | 125,69 | `gate_shade_0` | 중립 | 꺼짐(`gate_open`) | [st_gate_shade](../04_Dialogue_Database/st_gate_shade.md) | `data/maps/calledan.json:3542` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `lamp_front`) > 해시계탑 정문 광장 | 127,74 | `gate_shade_1` | 중립 | 꺼짐(`gate_open`) | [st_gate_shade](../04_Dialogue_Database/st_gate_shade.md) | `data/maps/calledan.json:3543` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `lamp_front`) > 해시계탑 정문 광장 | 125,69 | `gate_shade_0` | 중립 | 꺼짐(`gate_open`) | [st_gate_shade](../04_Dialogue_Database/st_gate_shade.md) | `data/maps/calledan.json:3544` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `lamp_front`) > 해시계탑 정문 광장 | 127,74 | `gate_shade_1` | 중립 | 꺼짐(`gate_open`) | [st_gate_shade](../04_Dialogue_Database/st_gate_shade.md) | `data/maps/calledan.json:3545` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/ghoul.webp`
 

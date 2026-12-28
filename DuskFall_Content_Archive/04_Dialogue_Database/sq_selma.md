@@ -3,7 +3,7 @@
 | 항목 | 내용 |
 |---|---|
 | 화자 | 눈먼 셀마 / Blind Selma |
-| 인물 | [눈먼 셀마](../03_NPC_Database/calledan__lc_selma.md) |
+| 인물 | [눈먼 셀마](../03_NPC_Database/selma.md) |
 | 상태 | **구현 완료** |
 | 맵 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 | 태도 | friendly |
@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [눈먼 셀마](../03_NPC_Database/calledan__lc_selma.md)에게 말 걸기(칸 46,102) | 조건 없음(항상) | `data/maps/calledan.json:617` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [눈먼 셀마](../03_NPC_Database/selma.md)에게 말 걸기(칸 46,102) | 조건 없음(항상) | `data/maps/calledan.json:617` |
 
 ## 시작 노드
 

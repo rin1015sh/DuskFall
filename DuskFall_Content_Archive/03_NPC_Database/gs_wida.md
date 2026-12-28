@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [거인의 돌계단](../02_World_and_Maps/giant_stair.md) | 계단 발치 | 33,71 | `wida` | 중립 | 꺼짐(`dead_gs_wida`) | [gs_wida](../04_Dialogue_Database/gs_wida.md) | `data/maps/giant_stair.json:26` |
+| [거인의 돌계단](../02_World_and_Maps/giant_stair.md) | 계단 발치 | 33,71 | `wida` | 중립 | 꺼짐(`dead_gs_wida`) | [gs_wida](../04_Dialogue_Database/gs_wida.md) | `data/maps/giant_stair.json:28` |
 
 겉모습: 인형 설정 `{"accent": "#c09a4a", "accent2": "#3a3630", "body_type": "body_f", "hair": "#5a4030", "hair_style": "hair_bun", "outfit_parts": ["belt", "rolled_sleeves", "satchel"], "skin": "#b07a58", "tunic": "#6a6a4a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

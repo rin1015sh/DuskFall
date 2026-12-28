@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | — | 51,72 | `fence_ruka` | 중립 | 항상 | [calledan_fence](../04_Dialogue_Database/calledan_fence.md) | `data/maps/calledan.json:3801` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | — | 51,72 | `fence_ruka` | 중립 | 항상 | [calledan_fence](../04_Dialogue_Database/calledan_fence.md) | `data/maps/calledan.json:3803` |
 
 겉모습: 인형 설정 `{"accent": "#8a6a3a", "hair": "#1e1a1c", "hair_style": "hair_short", "outfit_parts": ["shawl"], "skin": "#a87850", "tunic": "#3a3440"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

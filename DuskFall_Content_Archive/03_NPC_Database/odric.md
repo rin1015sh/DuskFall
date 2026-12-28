@@ -13,7 +13,7 @@
 | 대화 | 가능 |
 | 거래 | 없음 |
 | 죽을 수 있는가 | 생물로 배치되어 공격할 수 있다(중립이면 범죄로 처리 — `scripts/rules/law.gd`). 죽으면 [`dead_odric`](../10_World_State_and_Flags/flags_def.md#dead_odric)이(가) 켜진다. |
-| 관련 퀘스트 | [등불 값](../05_Quest_Database/cq_leonic.md)(퀘스트 단계 defied, 퀘스트 단계 stood); [점 찍힌 이름](../05_Quest_Database/leonic_roll.md)(퀘스트 단계 told); [경계를 넘어](../05_Quest_Database/mq_crossing.md)(퀘스트 시작); [바르탄의 헌납](../05_Quest_Database/mq_vartan_tithe.md)(퀘스트 단계 blackmail (완료), 퀘스트 단계 given (완료), 퀘스트 단계 saved (완료)); [미뤄진 헌납](../05_Quest_Database/sq_deferred_tithe.md)(퀘스트 시작); [등을 켜 둔 집](../05_Quest_Database/sq_swallowed_vartan.md)(퀘스트 단계 returned (완료)) |
+| 관련 퀘스트 | [등불 값](../05_Quest_Database/cq_leonic.md)(퀘스트 단계 defied, 퀘스트 단계 stood); [점 찍힌 이름](../05_Quest_Database/leonic_roll.md)(퀘스트 단계 told); [경계를 넘어](../05_Quest_Database/mq_crossing.md)(퀘스트 시작); [바르탄의 헌납](../05_Quest_Database/mq_vartan_tithe.md)(퀘스트 단계 blackmail (완료), 퀘스트 단계 given (완료), 퀘스트 단계 saved (완료)); [미뤄진 헌납](../05_Quest_Database/sq_deferred_tithe.md)(퀘스트 시작); [등을 켜 둔 집](../05_Quest_Database/sq_swallowed_vartan.md)(퀘스트 단계 lost (실패), 퀘스트 단계 returned (완료)) |
 | 실행 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk |
 
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
@@ -28,8 +28,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `lamp_front`) > 해시계탑 정문 광장 | 139,63 | `odric` | 중립 | 꺼짐(`dead_odric`) | [calledan_odric](../04_Dialogue_Database/calledan_odric.md) | `data/maps/calledan.json:3547` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | (이름 없는 구역 `tithe_gate`) | 108,94 | `odric` | 중립 | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | [tithe_night](../04_Dialogue_Database/tithe_night.md) | `data/maps/vartan_march.json:732` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `lamp_front`) > 해시계탑 정문 광장 | 139,63 | `odric` | 중립 | 꺼짐(`dead_odric`) | [calledan_odric](../04_Dialogue_Database/calledan_odric.md) | `data/maps/calledan.json:3549` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | (이름 없는 구역 `tithe_gate`) | 108,94 | `odric` | 중립 | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | [tithe_night](../04_Dialogue_Database/tithe_night.md) | `data/maps/vartan_march.json:737` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_archer.webp`
 
@@ -37,7 +37,7 @@
 
 | 깃발 | 바뀌는 콘텐츠 |
 |---|---|
-| [`dead_odric`](../10_World_State_and_Flags/flags_def.md#dead_odric) | [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) — 인물·적 등장 조건(꺼져 있어야 함)<br>이름의 책 `odric` — 이름의 책에 적힘 |
+| [`dead_odric`](../10_World_State_and_Flags/flags_def.md#dead_odric) | [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) — 인물·적 등장 조건(꺼져 있어야 함)<br>퀘스트 [등을 켜 둔 집](../05_Quest_Database/sq_swallowed_vartan.md) — 퀘스트 단계 lost (실패)<br>이름의 책 `odric` — 이름의 책에 적힘 |
 | [`spared_odric`](../10_World_State_and_Flags/flags_stuv.md#spared_odric) | 이름의 책 `odric` — 이름의 책에 적힘(꺼져 있어야 함) |
 
 **관계·상태 변화**
@@ -102,13 +102,13 @@
 | [ledger](../04_Dialogue_Database/tithe_night.md#node-ledger) | `greet` 3번 | 오드릭의 목소리가 뚝 낮아집니다. 「[angry]…훔쳐 봤군. 숫자가 정확한 걸 보니 다 읽었고. 사람들 앞에서도 읽겠소? 그러면 내 영지는 내일 불타오. [slow]불타고 나면, 저녁이 오고.[/slow][/angry]」 | `decide` |
 | [leonic](../04_Dialogue_Database/tithe_night.md#node-leonic) | `greet` 4번 | 레오닉이 줄과 영주 사이로 나섭니다. 레오닉: 「[sad]아버지. 해마다 이분들을, [tremble]아버지께서 보내신 것이었습니까.[/tremble][/sad]」 오드릭은 딸 쪽을 보지도 않습니다. 「[stern]들어가 있어라, 레오닉. 어른의 일이다.[/stern]」 레오닉: 「[stern]저는 스물셋입니다, 아버지.[/stern]」 | `decide`, `leonic_defy`, `leonic_stays` |
 | [leonic_comes](../04_Dialogue_Database/tithe_night.md#node-leonic_comes) | `greet` 5번 | 레오닉입니다. 명단을 손에 쥔 채 줄 옆을 걸어오며, 한 사람 한 사람의 얼굴을 봅니다. 레오닉: 「[sad]점이 찍힌 분들이, 모두 여기 계시는군요. 아버지. 해마다 이분들을, [tremble]아버지께서 보내신 것이었습니까.[/tremble][/sad]」 오드릭은 딸 쪽을 보지도 않습니다. 「[stern]들어가 있어라, 레오닉. 어른의 일이다.[/stern]」 레오닉: 「[stern]저는 스물셋입니다, 아버지.[/stern]」 | `decide`, `leonic_defy`, `leonic_stays` |
-| [leonic_defy](../04_Dialogue_Database/tithe_night.md#node-leonic_defy) | `leonic` 1번 성공; `leonic_comes` 1번 성공 | 레오닉이 모자를 벗습니다. 숨겨 온 뿔이 드러나자 경비병 몇이 눈을 피합니다. 레오닉: 「[stern]경비대. [drop]줄을 푸십시오.[/drop][/stern]」 늘 붙이던 완곡한 말이 이번에는 하나도 없습니다. 오드릭의 손이 허공에서 멎습니다. 「[surprise]…네가. [shake]네가 나를.[/shake] …풀어 줘라. 일 년 안에 경계가 오면, 그건 네 몫으로 적겠다, 레오닉.[/surprise]」 | 끝 |
+| [leonic_defy](../04_Dialogue_Database/tithe_night.md#node-leonic_defy) | `leonic` 1번 성공; `leonic` 3번; `leonic_comes` 1번 성공 | 레오닉이 모자를 벗습니다. 숨겨 온 뿔이 드러나자 경비병 몇이 눈을 피합니다. 레오닉: 「[stern]경비대. [drop]줄을 푸십시오.[/drop][/stern]」 늘 붙이던 완곡한 말이 이번에는 하나도 없습니다. 오드릭의 손이 허공에서 멎습니다. 「[surprise]…네가. [shake]네가 나를.[/shake] …풀어 줘라. 일 년 안에 경계가 오면, 그건 네 몫으로 적겠다, 레오닉.[/surprise]」 | 끝 |
 | [leonic_stays](../04_Dialogue_Database/tithe_night.md#node-leonic_stays) | `leonic` 2번; `leonic_comes` 2번 | 레오닉: 「…예. 그렇겠지요. [fade]아버지는 영지를 지켜 내신 분이니까요.[/fade]」 레오닉이 모자를 더 깊이 눌러씁니다. 저렇게 챙을 내리면 줄 선 사람들은 보이지 않을 겁니다. | `decide` |
 | [decide](../04_Dialogue_Database/tithe_night.md#node-decide) | `want` 1번; `bound` 1번; `ledger` 1번; `leonic` 1번 실패; `leonic_comes` 1번 실패; `leonic_stays` 1번 | 「그래서, 어쩌겠소. 길을 비키면 못 본 것으로 하고, 손을 보태면 값을 치르겠소. 그 밖의 칸은 내 장부에 없소.」 | `blackmail`, `fight`, `help`, `stand_down`, `tl_names`, `tl_signed`, `tl_sum`, `told_shadow` |
 | [told_shadow](../04_Dialogue_Database/tithe_night.md#node-told_shadow) | `decide` 4번 | 오드릭의 손에서 장갑 한 짝이 떨어집니다. 줍지 않습니다. 「[fear]…그 이야기는 하지 마시오.[/fear]」 목소리가 갈라집니다. 경비병들이 서로를 봅니다. 몇은 이미 들었습니다. 「[slow]그 애 이야기는. …원하는 것이 이 줄이오? 이 줄이면 되오?[/slow]」 | `decide`, `stand_down` |
 | [help](../04_Dialogue_Database/tithe_night.md#node-help) | `greet` 6번; `decide` 3번; `decide` 6번 실패; `decide` 8번 실패 | 「이름은 이렌 경이 알고, 셈은 내가 하오. 당신들에게 사려는 건 발이오. 호송대와 함께 경계까지 가 주면 금화 이백, 그리고 이 영지의 친구라는 이름을 드리겠소.」 | `decide`, `given` |
 | [given](../04_Dialogue_Database/tithe_night.md#node-given) | `help` 1번 | 줄이 움직이기 시작합니다. 한 여자가 지나가면서 당신의 얼굴을 빤히 봅니다. 외워 두려는 것 같습니다. 그러고는 앞을 봅니다. | 끝 |
-| [stand_down](../04_Dialogue_Database/tithe_night.md#node-stand_down) | `decide` 1번 성공; `told_shadow` 1번; `tl_names` 1번; `tl_sum` 1번 | 오드릭은 줄 선 사람들을 입속으로 세어 나가다가 그만둡니다. 「[stern]…일 년이오. 일 년 안에 다른 길을 가져오시오. 못 가져오면, 그때는 [drop]당신들이 이 줄 맨 앞에 서는 거요.[/drop][/stern]」 | 끝 |
+| [stand_down](../04_Dialogue_Database/tithe_night.md#node-stand_down) | `decide` 1번 성공; `decide` 9번; `told_shadow` 1번; `tl_names` 1번; `tl_sum` 1번 | 오드릭은 줄 선 사람들을 입속으로 세어 나가다가 그만둡니다. 「[stern]…일 년이오. 일 년 안에 다른 길을 가져오시오. 못 가져오면, 그때는 [drop]당신들이 이 줄 맨 앞에 서는 거요.[/drop][/stern]」 | 끝 |
 | [blackmail](../04_Dialogue_Database/tithe_night.md#node-blackmail) | `decide` 2번 성공 | 오드릭의 얼굴이 하얗게 질립니다. 「…[tremble]무엇을 원하시오.[/tremble]」 당신의 요구를 다 듣고 나서야 그는 다시 셈을 하기 시작합니다. 「[tired]좋소. 올해 헌납은 없소. 금화 삼백과 서고 열쇠를 드리겠소. 대신 당신은 그 장부를 잊으시오. 일 년이오. 그 뒤의 일은 나도 모르오.[/tired]」 | 끝 |
 | [fight](../04_Dialogue_Database/tithe_night.md#node-fight) | `greet` 7번; `decide` 1번 실패; `decide` 2번 실패; `decide` 5번 | 「[stern]일 년 치를 여기서 잃을 수는 없소. [b]경비대![/b][/stern]」 오드릭이 뒤로 물러서며 덧붙입니다. 「줄은 다치지 않게 하시오. 일흔에서 하나라도 축나면 셈이 어긋나오.」 | 끝 |
 | [tl_names](../04_Dialogue_Database/tithe_night.md#node-tl_names) | `decide` 6번 성공 | 오드릭은 입을 열었다가, 한마디도 못 하고 다뭅니다. 그때 줄 끝에서 한 여자가 제 이름을 말합니다. 그 옆 사람도 제 이름을 말합니다. 이름이 줄을 따라 하나씩 앞으로 올라오는 동안, 영주는 한 번도 말을 끊지 못합니다. | `stand_down` |
@@ -119,7 +119,7 @@
 
 | 언제 | 원문 | 원본 |
 |---|---|---|
-| HP 25% 이하에서 물러날 때(바르탄 영지) | …그만. 데려가라. 일 년이다. 일 년 뒤엔 너희 몫이다. | `data/maps/vartan_march.json:732` |
+| HP 25% 이하에서 물러날 때(바르탄 영지) | …그만. 데려가라. 일 년이다. 일 년 뒤엔 너희 몫이다. | `data/maps/vartan_march.json:737` |
 
 ## 이름의 책에 적히는 줄(죽으면)
 

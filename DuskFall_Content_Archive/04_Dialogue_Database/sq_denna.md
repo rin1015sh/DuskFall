@@ -3,7 +3,7 @@
 | 항목 | 내용 |
 |---|---|
 | 화자 | 간장독 할머니 / The Grandmother with No Crock |
-| 인물 | [간장독 할머니](../03_NPC_Database/amber_fields__denna_mill.md), [간장독 할머니](../03_NPC_Database/vartan_march__denna.md) |
+| 인물 | [간장독 할머니](../03_NPC_Database/denna.md) |
 | 상태 | **부분 구현** |
 | 맵 | [호박 평원](../02_World_and_Maps/amber_fields.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 | 태도 | friendly |
@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [간장독 할머니](../03_NPC_Database/amber_fields__denna_mill.md)에게 말 걸기(칸 27,112) | `act1_refugees_saved` 그리고 `cr_done` | `data/maps/amber_fields.json:793` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [간장독 할머니](../03_NPC_Database/vartan_march__denna.md)에게 말 걸기(칸 48,106) | 조건 없음(항상) | `data/maps/vartan_march.json:533` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [간장독 할머니](../03_NPC_Database/denna.md)에게 말 걸기(칸 27,112) | `act1_refugees_saved` 그리고 `cr_done` | `data/maps/amber_fields.json:794` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [간장독 할머니](../03_NPC_Database/denna.md)에게 말 걸기(칸 48,106) | 조건 없음(항상) | `data/maps/vartan_march.json:538` |
 
 ## 시작 노드
 
@@ -344,7 +344,7 @@ flowchart TD
 | 켜지는 깃발·태그 | 그 뒤 영향받는 콘텐츠 |
 |---|---|
 | [`cr_asked`](../10_World_State_and_Flags/flags_abc.md#cr_asked) | 퀘스트 [할머니의 간장독](../05_Quest_Database/sq_soy_crock.md) — 퀘스트 시작<br>퀘스트 [할머니의 간장독](../05_Quest_Database/sq_soy_crock.md) — 퀘스트 단계 ask |
-| [`cr_done`](../10_World_State_and_Flags/flags_abc.md#cr_done) | 대화 [sq_well/down](../04_Dialogue_Database/sq_well.md#node-down) 선택지 1 — 선택지 조건<br>대화 [sq_well/down](../04_Dialogue_Database/sq_well.md#node-down) 선택지 2 — 선택지 조건(꺼져 있어야 함)<br>대화 [sq_well/fedgreet](../04_Dialogue_Database/sq_well.md#node-fedgreet) 선택지 1 — 선택지 조건<br>대화 [sq_well/fedgreet](../04_Dialogue_Database/sq_well.md#node-fedgreet) 선택지 2 — 선택지 조건(꺼져 있어야 함)<br>[호박 평원](../02_World_and_Maps/amber_fields.md)의 [간장독 할머니](../03_NPC_Database/amber_fields__denna_mill.md)(`denna_mill`) — 인물·적 등장 조건<br>퀘스트 [할머니의 간장독](../05_Quest_Database/sq_soy_crock.md) — 퀘스트 단계 done (완료) |
+| [`cr_done`](../10_World_State_and_Flags/flags_abc.md#cr_done) | 대화 [sq_well/down](../04_Dialogue_Database/sq_well.md#node-down) 선택지 1 — 선택지 조건<br>대화 [sq_well/down](../04_Dialogue_Database/sq_well.md#node-down) 선택지 2 — 선택지 조건(꺼져 있어야 함)<br>대화 [sq_well/fedgreet](../04_Dialogue_Database/sq_well.md#node-fedgreet) 선택지 1 — 선택지 조건<br>대화 [sq_well/fedgreet](../04_Dialogue_Database/sq_well.md#node-fedgreet) 선택지 2 — 선택지 조건(꺼져 있어야 함)<br>[호박 평원](../02_World_and_Maps/amber_fields.md)의 [간장독 할머니](../03_NPC_Database/denna.md)(`denna_mill`) — 인물·적 등장 조건<br>퀘스트 [할머니의 간장독](../05_Quest_Database/sq_soy_crock.md) — 퀘스트 단계 done (완료) |
 | [`cr_whole`](../10_World_State_and_Flags/flags_abc.md#cr_whole) | ⚠ 쓰는 곳 없음 |
 | [`cr_seek`](../10_World_State_and_Flags/flags_abc.md#cr_seek) | 퀘스트 [할머니의 간장독](../05_Quest_Database/sq_soy_crock.md) — 퀘스트 단계 seek |
 | [`cr_seed`](../10_World_State_and_Flags/flags_abc.md#cr_seed) | ⚠ 쓰는 곳 없음 |

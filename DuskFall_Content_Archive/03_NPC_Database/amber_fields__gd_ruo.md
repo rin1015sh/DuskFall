@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | — | 151,134 | `gd_ruo` | 중립 | `gd_out_ruo` | [gd_ruo](../04_Dialogue_Database/gd_ruo.md) | `data/maps/amber_fields.json:1466` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | — | 151,134 | `gd_ruo` | 중립 | `gd_out_ruo` | [gd_ruo](../04_Dialogue_Database/gd_ruo.md) | `data/maps/amber_fields.json:1467` |
 
 겉모습: 인형 설정 `{"hair": "#3a2a1e", "hair_style": "hair_messy", "skin": "#d0a888", "tunic": "#5a6a50", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [거인의 돌계단](../02_World_and_Maps/giant_stair.md) | 세 입의 둥지 | 29,49 | `three_mouths` | 중립 | 꺼짐(`dead_gs_three`) | [gs_chimera](../04_Dialogue_Database/gs_chimera.md) | `data/maps/giant_stair.json:120` |
+| [거인의 돌계단](../02_World_and_Maps/giant_stair.md) | 세 입의 둥지 | 29,49 | `three_mouths` | 중립 | 꺼짐(`dead_gs_three`) | [gs_chimera](../04_Dialogue_Database/gs_chimera.md) | `data/maps/giant_stair.json:122` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/chimera_wolf.webp`
 

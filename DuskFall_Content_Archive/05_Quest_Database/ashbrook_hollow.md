@@ -82,8 +82,8 @@ flowchart TD
 
 **`goblins_fed_watch`**
 
-- 대화 [goblin_toll/deal](../04_Dialogue_Database/goblin_toll.md#node-deal) 「상자를 열면 반은 너희 거야. 대신 길을 비켜.」 (조건 `goblin_starving`; 설득(매력) DC 10 성공) · `data/dialogues/goblin_toll.json:282`
-- 대화 [goblin_toll/fed](../04_Dialogue_Database/goblin_toll.md#node-fed) 「내 식량 나눠 줄게. 지금, 여기서.」 (조건 `goblin_starving`) · `data/dialogues/goblin_toll.json:303`
+- 대화 [goblin_toll/deal](../04_Dialogue_Database/goblin_toll.md#node-deal) 「상자를 열면 반은 너희 거야. 대신 길을 비켜.」 (조건 `goblin_starving`; 설득(매력) DC 10 성공) · `data/dialogues/goblin_toll.json:283`
+- 대화 [goblin_toll/fed](../04_Dialogue_Database/goblin_toll.md#node-fed) 「내 식량 나눠 줄게. 지금, 여기서.」 (조건 `goblin_starving`) · `data/dialogues/goblin_toll.json:304`
 
 ## 단계와 풀이 길
 
@@ -96,7 +96,7 @@ flowchart TD
 조건: 깃발 `greyear_story_heard`
 
 - 대화 [greyear_hollow/why](../04_Dialogue_Database/greyear_hollow.md#node-why) 「왜 여기 숨어 있어요?」 → [`greyear_story_heard`](../10_World_State_and_Flags/flags_ghij.md#greyear_story_heard) · `data/dialogues/greyear_hollow.json:22`
-- 대화 [greyear_hollow/tl_spores](../04_Dialogue_Database/greyear_hollow.md#node-tl_spores) 「그 항아리, 종균이죠? 흙을 말리면 안 돼요. 그늘에 두고 물을 하루 두 번.」 (조건 ([직업: druid] 또는 [직업: ranger] 또는 [숙련: nature]) 그리고 꺼짐(`tl_spores_said`)) → [`greyear_story_heard`](../10_World_State_and_Flags/flags_ghij.md#greyear_story_heard) · `data/dialogues/greyear_hollow.json:51`
+- 대화 [greyear_hollow/tl_spores](../04_Dialogue_Database/greyear_hollow.md#node-tl_spores) 「그 항아리, 종균이죠? 흙을 말리면 안 돼요. 그늘에 두고 물을 하루 두 번.」 (조건 ([직업: druid] 또는 [직업: ranger] 또는 [숙련: nature]) 그리고 꺼짐(`tl_spores_said`)) → [`greyear_story_heard`](../10_World_State_and_Flags/flags_ghij.md#greyear_story_heard) · `data/dialogues/greyear_hollow.json:52`
 - 시뮬레이션에서 켜짐: dead, fight, x_erase
 
 ### buyer
@@ -131,7 +131,7 @@ flowchart TD
 
 조건: 깃발 `goblins_sold`
 
-- 대화 [greyear_hollow/sold](../04_Dialogue_Database/greyear_hollow.md#node-sold) 「사슬은 없어요. 일하면 밥이 나오고요.」 (조건 `vartan_recruiter_met`; 기만(매력) DC 12 성공) → [`goblins_sold`](../10_World_State_and_Flags/flags_ghij.md#goblins_sold) · `data/dialogues/greyear_hollow.json:44`
+- 대화 [greyear_hollow/sold](../04_Dialogue_Database/greyear_hollow.md#node-sold) 「사슬은 없어요. 일하면 밥이 나오고요.」 (조건 `vartan_recruiter_met`; 기만(매력) DC 12 성공) → [`goblins_sold`](../10_World_State_and_Flags/flags_ghij.md#goblins_sold) · `data/dialogues/greyear_hollow.json:45`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 금화 +60
 - 시뮬레이션에서 켜짐: x_rite
 
@@ -143,7 +143,7 @@ flowchart TD
 
 조건: 깃발 `goblins_scattered`
 
-- 대화 [greyear_hollow/scatter](../04_Dialogue_Database/greyear_hollow.md#node-scatter) 「이 골짜기에서 나가. 지금 당장.」 (위협(매력) DC 14 성공) → [`goblins_scattered`](../10_World_State_and_Flags/flags_ghij.md#goblins_scattered) · `data/dialogues/greyear_hollow.json:48`
+- 대화 [greyear_hollow/scatter](../04_Dialogue_Database/greyear_hollow.md#node-scatter) 「이 골짜기에서 나가. 지금 당장.」 (위협(매력) DC 14 성공) → [`goblins_scattered`](../10_World_State_and_Flags/flags_ghij.md#goblins_scattered) · `data/dialogues/greyear_hollow.json:49`
 - 시뮬레이션에서 켜짐: x_walk
 
 ### slain
@@ -154,7 +154,7 @@ flowchart TD
 
 조건: 깃발 `goblins_slain`
 
-- 대화 [greyear_hollow/fight](../04_Dialogue_Database/greyear_hollow.md#node-fight) 「이 골짜기에서 나가. 지금 당장.」 (위협(매력) DC 14 실패; 그 인물(대화 상대)이 죽으면) → [`goblins_slain`](../10_World_State_and_Flags/flags_ghij.md#goblins_slain) · `data/dialogues/greyear_hollow.json:49`
+- 대화 [greyear_hollow/fight](../04_Dialogue_Database/greyear_hollow.md#node-fight) 「이 골짜기에서 나가. 지금 당장.」 (위협(매력) DC 14 실패; 그 인물(대화 상대)이 죽으면) → [`goblins_slain`](../10_World_State_and_Flags/flags_ghij.md#goblins_slain) · `data/dialogues/greyear_hollow.json:50`
 - 시뮬레이션에서 켜짐: dead, fight, x_erase
 
 ### cleared — 완료
@@ -165,7 +165,7 @@ flowchart TD
 
 조건: 구역 정리 `hollow`
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 고블린 움푹 땅 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:hollow` · `data/maps/ashbrook_vale.json:1419`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 고블린 움푹 땅 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:hollow` · `data/maps/ashbrook_vale.json:1423`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 구역 정리 경험치
 
 ## 결과가 바꾸는 것

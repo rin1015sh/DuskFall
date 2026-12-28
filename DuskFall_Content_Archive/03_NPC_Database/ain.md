@@ -25,8 +25,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [별배 무덤](../02_World_and_Maps/starwreck.md) | 기운 갑판 > 기운 갑판 | 169,33 | `ain` | 중립 | `sw_loop_broken` 그리고 꺼짐(`sw_ain_ashore`) 그리고 꺼짐(`dead_ain`) | [sw_ain](../04_Dialogue_Database/sw_ain.md) | `data/maps/starwreck.json:72` |
-| [별배 무덤](../02_World_and_Maps/starwreck.md) | 벼랑 야영지 | 37,41 | `ain_camp` | 중립 | `sw_ain_ashore` 그리고 꺼짐(`dead_ain`) | [sw_ain_camp](../04_Dialogue_Database/sw_ain_camp.md) | `data/maps/starwreck.json:96` |
+| [별배 무덤](../02_World_and_Maps/starwreck.md) | 기운 갑판 > 기운 갑판 | 169,33 | `ain` | 중립 | `sw_loop_broken` 그리고 꺼짐(`sw_ain_ashore`) 그리고 꺼짐(`dead_ain`) | [sw_ain](../04_Dialogue_Database/sw_ain.md) | `data/maps/starwreck.json:74` |
+| [별배 무덤](../02_World_and_Maps/starwreck.md) | 벼랑 야영지 | 37,41 | `ain_camp` | 중립 | `sw_ain_ashore` 그리고 꺼짐(`dead_ain`) | [sw_ain_camp](../04_Dialogue_Database/sw_ain_camp.md) | `data/maps/starwreck.json:98` |
 
 겉모습: 인형 설정 `{"accent": "#8aa8d8", "accent2": "#c8c0e0", "armor": "sunwarmed_robe", "body_type": "body_f", "hair": "#e8e0f0", "hair_style": "hair_long", "outfit_parts": ["cape_collar", "sash", "coat"], "skin": "#9ab0a8", "tunic": "#2e3a5e", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

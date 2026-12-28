@@ -1871,7 +1871,7 @@ cutscene:olune_goddess,olune_watching,scenery:olune_sanctum/mover21_olune_open,�
 cutscene:olune_goddess,olune_watching,scenery:olune_sanctum/mover22_olune_after,움직이는 배경이 나타남,False
 cutscene:olune_goddess,olune_watching,cutscene:olune_rest,컷신 조건,False
 examine:amber_fields/fallen_sunshard,has_dawn_shard,dialogue:dream_garden_3,긴 휴식 장면 조건,False
-examine:amber_fields/fallen_sunshard,has_dawn_shard,option:torvan_rine/greet/1,선택지 조건,False
+examine:amber_fields/fallen_sunshard,has_dawn_shard,option:torvan_rine/greet/0,선택지 조건,False
 examine:amber_fields/fallen_sunshard,has_dawn_shard,option:torvan_rine_alone/greet/0,선택지 조건,False
 examine:amber_fields/fallen_sunshard,has_dawn_shard,quest:sq_dawn_shard,퀘스트 시작,False
 examine:amber_fields/fallen_sunshard,has_dawn_shard,quest:sq_dawn_shard,퀘스트 단계 marok,False
@@ -1912,6 +1912,7 @@ combat:amber_fields/royal_road,rr_house_done,spawn:amber_fields/rr_hound_2,인�
 combat:amber_fields/royal_road,rr_house_done,spawn:amber_fields/rr_hound_late_0,인물·적 등장 조건,True
 combat:amber_fields/royal_road,rr_house_done,spawn:amber_fields/rr_hound_late_1,인물·적 등장 조건,True
 combat:amber_fields/royal_road,rr_house_done,spawn:amber_fields/rr_hound_late_2,인물·적 등장 조건,True
+death:amber_fields/denna_mill,dead_denna,quest:sq_soy_crock,퀘스트 단계 lost (실패),False
 death:amber_fields/halda,dead_halda,option:ose_healer/greet/1,선택지 조건,True
 death:amber_fields/halda,dead_halda,option:ose_healer/greet/2,선택지 조건,False
 death:amber_fields/halda,dead_halda,spawn:calledan/halda,인물·적 등장 조건,True
@@ -2079,6 +2080,7 @@ combat:ashbrook_vale/tower,dead_tower_captain,name_line:tower_captain,이름의 
 combat:ashbrook_vale/tower,spared_tower_captain,name_line:tower_captain,이름의 책에 적힘,True
 combat:ashbrook_vale/tower,zone_cleared:tower,quest:ashbrook_toll,퀘스트 단계 tower (완료),False
 combat:ashbrook_vale/grove,zone_cleared:grove,quest:ashbrook_beasts,퀘스트 단계 grove (완료),False
+death:ashbrook_vale/felik,dead_felik,quest:sq_left_boot,퀘스트 단계 lost (실패),False
 death:ashbrook_vale/torvan,dead_torvan,spawn:vartan_march/torvan,인물·적 등장 조건,True
 death:ashbrook_vale/isern,dead_isern,spawn:ember_road/isern,인물·적 등장 조건,True
 death:ashbrook_vale/hamon,dead_hamon,name_line:hamon,이름의 책에 적힘,False
@@ -2352,6 +2354,7 @@ death:calledan/lamplighter,gate_open,transition:calledan/gnomon,맵 이동 칸 �
 death:calledan/lamplighter,gate_open,scenery:calledan/mood20,빛과 색이 바뀜,False
 death:calledan/lamplighter,gate_open,cutscene:calledan_gate,컷신 조건,True
 death:calledan/lamplighter,spared_lamplighter,name_line:lamplighter,이름의 책에 적힘,True
+death:calledan/odric,dead_odric,quest:sq_swallowed_vartan,퀘스트 단계 lost (실패),False
 death:calledan/odric,dead_odric,name_line:odric,이름의 책에 적힘,False
 death:calledan/odric,spared_odric,name_line:odric,이름의 책에 적힘,True
 death:calledan/dariya_square,dead_dariya,spawn:calledan/lm_debtor_square,인물·적 등장 조건,True
@@ -2416,6 +2419,7 @@ death:calledan/fenel_last,spared_fenel,name_line:fenel,이름의 책에 적힘,T
 death:calledan/renna_asks,dead_renna,option:db_pim/greet/1,선택지 조건,False
 death:calledan/renna_asks,dead_renna,name_line:renna,이름의 책에 적힘,False
 death:calledan/renna_asks,spared_renna,name_line:renna,이름의 책에 적힘,True
+death:calledan/lc_selma,dead_selma,quest:sq_last_cup,퀘스트 단계 lost (실패),False
 death:calledan/inn_halda,dead_halda,option:ose_healer/greet/1,선택지 조건,True
 death:calledan/inn_halda,dead_halda,option:ose_healer/greet/2,선택지 조건,False
 death:calledan/inn_halda,dead_halda,spawn:calledan/halda,인물·적 등장 조건,True
@@ -2561,6 +2565,7 @@ combat:drowned_bells/bell_pit,db_hagen_done,gossip:gossip_drowned_bells_10,마�
 combat:drowned_bells/bell_pit,db_hagen_done,gossip:gossip_drowned_bells_11,마을 사람 말,False
 combat:drowned_bells/bell_pit,dead_hagen_rote,name_line:hagen_rote,이름의 책에 적힘,False
 combat:drowned_bells/bell_pit,spared_hagen_rote,name_line:hagen_rote,이름의 책에 적힘,True
+death:drowned_bells/gren,dead_gren,quest:sq_quiet_bells,퀘스트 단계 lost (실패),False
 death:drowned_bells/oda,dead_oda_belm,quest:sq_who_closed,퀘스트 단계 dead_oda (실패),False
 death:drowned_bells/oda,dead_oda_belm,name_line:oda_belm,이름의 책에 적힘,False
 death:drowned_bells/oda,spared_oda_belm,name_line:oda_belm,이름의 책에 적힘,True
@@ -2571,16 +2576,19 @@ death:drowned_bells/renna,spared_renna,name_line:renna,이름의 책에 적힘,T
 death:drowned_bells/pim,dead_pim,spawn:drowned_bells/pim_pit,인물·적 등장 조건,True
 death:drowned_bells/pim,dead_pim,spawn:drowned_bells/pim_after,인물·적 등장 조건,True
 death:drowned_bells/pim,dead_pim,spawn:lent_market/pim_runner,인물·적 등장 조건,True
+death:drowned_bells/pim,dead_pim,quest:sq_bell_below,퀘스트 단계 lost (실패),False
 death:drowned_bells/pim,dead_pim,name_line:pim,이름의 책에 적힘,False
 death:drowned_bells/pim,spared_pim,name_line:pim,이름의 책에 적힘,True
 death:drowned_bells/pim_pit,dead_pim,spawn:drowned_bells/pim,인물·적 등장 조건,True
 death:drowned_bells/pim_pit,dead_pim,spawn:drowned_bells/pim_after,인물·적 등장 조건,True
 death:drowned_bells/pim_pit,dead_pim,spawn:lent_market/pim_runner,인물·적 등장 조건,True
+death:drowned_bells/pim_pit,dead_pim,quest:sq_bell_below,퀘스트 단계 lost (실패),False
 death:drowned_bells/pim_pit,dead_pim,name_line:pim,이름의 책에 적힘,False
 death:drowned_bells/pim_pit,spared_pim,name_line:pim,이름의 책에 적힘,True
 death:drowned_bells/pim_after,dead_pim,spawn:drowned_bells/pim,인물·적 등장 조건,True
 death:drowned_bells/pim_after,dead_pim,spawn:drowned_bells/pim_pit,인물·적 등장 조건,True
 death:drowned_bells/pim_after,dead_pim,spawn:lent_market/pim_runner,인물·적 등장 조건,True
+death:drowned_bells/pim_after,dead_pim,quest:sq_bell_below,퀘스트 단계 lost (실패),False
 death:drowned_bells/pim_after,dead_pim,name_line:pim,이름의 책에 적힘,False
 death:drowned_bells/pim_after,spared_pim,name_line:pim,이름의 책에 적힘,True
 death:drowned_bells/lasko,db_handle,dialogue:db_lasko,시작 노드 갈림(after),False
@@ -3188,6 +3196,8 @@ combat:lent_market/sift_hall,lm_market_freed,bell:bell_6,종소식 조건,True
 combat:lent_market/sift_hall,lm_market_freed,deed:d_lm_market_freed,사건 장부,False
 combat:lent_market/sift_hall,lm_market_freed,gossip:gossip_lent_market_12,마을 사람 말,True
 combat:lent_market/sift_hall,lm_market_freed,gossip:gossip_lent_market_13,마을 사람 말,False
+death:lent_market/mila,dead_mila,quest:sq_cat_council,퀘스트 단계 lost (실패),False
+death:lent_market/duncan,dead_duncan,quest:sq_wages,퀘스트 단계 lost (실패),False
 death:lent_market/vello,dead_vello,name_line:vello,이름의 책에 적힘,False
 death:lent_market/vello,spared_vello,name_line:vello,이름의 책에 적힘,True
 death:lent_market/salome,dead_salome,name_line:salome,이름의 책에 적힘,False
@@ -3218,6 +3228,7 @@ death:lent_market/berge,spared_berge,name_line:berge,이름의 책에 적힘,Tru
 death:lent_market/pim_runner,dead_pim,spawn:drowned_bells/pim,인물·적 등장 조건,True
 death:lent_market/pim_runner,dead_pim,spawn:drowned_bells/pim_pit,인물·적 등장 조건,True
 death:lent_market/pim_runner,dead_pim,spawn:drowned_bells/pim_after,인물·적 등장 조건,True
+death:lent_market/pim_runner,dead_pim,quest:sq_bell_below,퀘스트 단계 lost (실패),False
 death:lent_market/pim_runner,dead_pim,name_line:pim,이름의 책에 적힘,False
 death:lent_market/pim_runner,spared_pim,name_line:pim,이름의 책에 적힘,True
 death:lent_market/vault_golem,lm_golem_down,spawn:lent_market/vault_glass_0,인물·적 등장 조건,True
@@ -3894,6 +3905,7 @@ combat:memory_arena/ma_sand,dead_ma_white,flood:memory_arena/ma_ice_0,물이 빠
 combat:memory_arena/ma_sand,dead_ma_white,flood:memory_arena/ma_ice_1,물이 빠지는 조건,False
 combat:memory_arena/ma_sand,dead_ma_white,flood:memory_arena/ma_ice_2,물이 빠지는 조건,False
 combat:memory_arena/ma_sand,dead_ma_white,quest:sq_kings_victories,퀘스트 단계 white,False
+death:memory_arena/ma_eben,dead_ma_eben,quest:sq_kings_victories,퀘스트 단계 lost (실패),False
 death:memory_arena/ma_fire_a,dead_ma_fire_a,spawn:memory_arena/ma_eben,인물·적 등장 조건,False
 death:memory_arena/ma_fire_a,dead_ma_fire_a,flag_effect:memory_arena/dead_ma_fire_a,맵 변화: link,False
 death:memory_arena/ma_fire_b,dead_ma_fire_b,spawn:memory_arena/ma_eben,인물·적 등장 조건,False
@@ -4006,6 +4018,7 @@ death:name_library/nl_marthe,dead_nl_marthe,spawn:name_library/nl_marthe_named,�
 death:name_library/nl_marthe,dead_nl_marthe,epilogue:byroads/nl_supper,에필로그 장면,True
 death:name_library/nl_marthe_named,dead_nl_marthe,spawn:name_library/nl_marthe,인물·적 등장 조건,True
 death:name_library/nl_marthe_named,dead_nl_marthe,epilogue:byroads/nl_supper,에필로그 장면,True
+death:name_library/nl_cornel,dead_nl_cornel,quest:sq_two_blanks,퀘스트 단계 lost (실패),False
 death:name_library/nl_cornel,dead_nl_cornel,epilogue:byroads/nl_verdict,에필로그 장면,True
 examine:noonhold/stair_shoes,nh_shoes_stair,option:nh_gav/greet/2,선택지 조건,False
 examine:noonhold/stair_shoes,nh_shoes_stair,quest:sq_pilgrims,퀘스트 시작,False
@@ -4251,7 +4264,6 @@ death:seventh_gate/kas,seventh_anchor_cut,dialogue:sky_sinks,구역 진입 대�
 death:seventh_gate/kas,seventh_anchor_cut,dialogue:torvan_faces,구역 진입 대화 조건,True
 death:seventh_gate/kas,seventh_anchor_cut,dialogue:torvan_rine,구역 진입 대화 조건,False
 death:seventh_gate/kas,seventh_anchor_cut,dialogue:torvan_rine,시작 노드 갈림(greet_cut),False
-death:seventh_gate/kas,seventh_anchor_cut,option:torvan_rine/greet/0,선택지 조건,False
 death:seventh_gate/kas,seventh_anchor_cut,spawn:calledan/teven,인물·적 등장 조건,True
 death:seventh_gate/kas,seventh_anchor_cut,figure:calledan/teven_beam,굳은 사람·장면 인물 등장 조건,True
 death:seventh_gate/kas,seventh_anchor_cut,examine:calledan/tower_shut,살펴보기 조건,False
@@ -4312,10 +4324,13 @@ death:seventh_gate/kas,seventh_anchor_cut,scenery:seventh_gate/mover14_heap_b,�
 death:seventh_gate/kas,seventh_anchor_cut,cutscene:seventh_falls,컷신 조건,False
 death:seventh_gate/kas,seventh_anchor_cut,cutscene:seventh_rine,컷신 조건,True
 death:seventh_gate/kas,seventh_anchor_cut,quest:mq_seven_anchors,퀘스트 단계 cut,False
+death:seventh_gate/kas,seventh_anchor_cut,quest:mq_seven_anchors,퀘스트 단계 kept,True
 death:seventh_gate/kas,seventh_anchor_cut,quest:mq_seven_anchors,퀘스트 단계 end_cut (완료),False
 death:seventh_gate/kas,seventh_anchor_cut,epilogue:regions/gate_village,에필로그 장면,False
+death:seventh_gate/kas,seventh_anchor_cut,epilogue:regions/gate_evening,에필로그 장면,True
 death:seventh_gate/kas,seventh_anchor_cut,bell:bell_4,종이 울리는 조건,False
 death:seventh_gate/kas,seventh_anchor_cut,bell:bell_4,종소식 조건,False
+death:seventh_gate/kas,seventh_anchor_cut,bell:bell_4,종소식 조건,True
 death:seventh_gate/kas,seventh_anchor_cut,deed:d_seventh_anchor_cut,사건 장부,False
 death:seventh_gate/kas,spared_kas,name_line:kas,이름의 책에 적힘,True
 examine:starwreck/falling_light,sw_fall_seen,quest:sq_long_fall,퀘스트 시작,False
@@ -4440,6 +4455,7 @@ object:starwreck/hour_sail,sw_loop_broken,quest:sq_long_fall,퀘스트 단계 la
 object:starwreck/hour_sail,sw_loop_broken,quest:sq_navigator,퀘스트 시작,False
 combat:starwreck/heart_hold,sw_warden_down,option:sw_ain/choice/3,선택지 조건,True
 combat:starwreck/heart_hold,sw_warden_down,dialogue:sw_warden,구역 진입 대화 조건,True
+death:starwreck/osk,dead_osk,quest:sq_star_picker,퀘스트 단계 lost (실패),False
 death:starwreck/yug,dead_yug,name_line:yug,이름의 책에 적힘,False
 death:starwreck/yug,spared_yug,name_line:yug,이름의 책에 적힘,True
 death:starwreck/madi,dead_madi,name_line:madi,이름의 책에 적힘,False
@@ -4542,6 +4558,7 @@ examine:vartan_march/tithe_ledger_leonic,tithe_ledger_found,quest:mq_vartan_tith
 examine:vartan_march/camp_roll,camp_roll_seen,option:recruit_leonic/greet/4,선택지 조건,False
 examine:vartan_march/camp_roll,camp_roll_seen,quest:leonic_roll,퀘스트 단계 roll,False
 "link:vartan_march/266,37-58,22",vm_vault_hatch,"link:vartan_swallowed/266,37-58,22",지름길 열림,False
+death:vartan_march/denna,dead_denna,quest:sq_soy_crock,퀘스트 단계 lost (실패),False
 death:vartan_march/ida,dead_ida,name_line:ida,이름의 책에 적힘,False
 death:vartan_march/ida,spared_ida,name_line:ida,이름의 책에 적힘,True
 death:vartan_march/bors,dead_bors,quest:cq_torvan,퀘스트 단계 bors_dead,False
@@ -4612,6 +4629,7 @@ retreat:vartan_march/odric,act1_refugees_saved,bell:bell_2,종소식 조건,Fals
 retreat:vartan_march/odric,act1_refugees_saved,deed:d_act1_refugees_saved,사건 장부,False
 retreat:vartan_march/odric,act1_refugees_saved,gossip:gossip_vartan_march_2,마을 사람 말,True
 death:vartan_march/odric,dead_odric,spawn:calledan/odric,인물·적 등장 조건,True
+death:vartan_march/odric,dead_odric,quest:sq_swallowed_vartan,퀘스트 단계 lost (실패),False
 death:vartan_march/odric,dead_odric,name_line:odric,이름의 책에 적힘,False
 death:vartan_march/odric,spared_odric,name_line:odric,이름의 책에 적힘,True
 examine:vartan_swallowed/vs_page_given,vartan_last_page,option:calledan_odric/greet/0,선택지 조건,False
@@ -4675,6 +4693,8 @@ item_use:lg_bask/sell_full/0/roens_verdict,lg_sold,quest:sq_judge,퀘스트 단�
 item_use:lg_bask/sell_full/0/roens_verdict,lg_sold,deed:d_lg_sold,사건 장부,False
 item_use:lm_salome/giveback/0/first_hour,lm_hall_pass,option:lm_vello/greet/0,선택지 조건,True
 item_use:lm_salome/giveback/0/first_hour,lm_hall_pass,option:lm_vello/greet/1,선택지 조건,True
+item_use:lm_salome/giveback/0/first_hour,lm_hall_pass,option:lm_vello/greet/7,선택지 조건,True
+item_use:lm_salome/giveback/0/first_hour,lm_hall_pass,option:lm_vello/greet/8,선택지 조건,True
 item_use:lm_salome/giveback/0/first_hour,lm_hall_pass,private:lent_market/hall_upper,출입 허락 조건,False
 item_use:lm_salome/giveback/0/first_hour,lm_hall_pass,private:lent_market/vault_front,출입 허락 조건,False
 item_use:lm_salome/giveback/0/first_hour,lm_hall_pass,private:lent_market/hall_vault,출입 허락 조건,False

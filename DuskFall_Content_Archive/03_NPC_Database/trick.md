@@ -66,7 +66,7 @@
 | [given](../04_Dialogue_Database/lm_trick.md#node-given) | `ring` 2번; `true` 2번; `unsure` 1번; `keep` 2번 | 돈주머니에는 정확히 사백이 들어 있습니다. 트릭은 세어 보라는 말도 하지 않습니다. 골목 벽에서 벽돌 하나를 빼내 그 안에 반지를 넣고는, 벽돌을 도로 끼워 막습니다. 「[sad]가게 하나 차릴까 했는데. 오늘은 그냥 쉬련다.[/sad]」 | — |
 | [gift](../04_Dialogue_Database/lm_trick.md#node-gift) | `true` 1번 | 트릭은 무슨 말을 하려다가 그만둡니다. 돈주머니 대신 허리띠에서 작은 병 셋을 풀어 당신에게 내밉니다. 「도둑 물건이지만 깨끗한 거야.」 그러고는 벽에서 벽돌 하나를 빼내 반지를 넣고, 다시 제자리에 끼워 놓습니다. | — |
 | [keep](../04_Dialogue_Database/lm_trick.md#node-keep) | `ring` 3번; `true` 3번; `unsure` 2번 | 벽에 기대 있던 칼잡이 둘이 몸을 일으킵니다. 트릭의 얼굴에서도 웃음기가 가셨습니다. 「[stern]그건 안 돼. 딴 건 다 돼도 [b]그건 안 돼.[/b][/stern]」 | `backed`, `fight`, `given` |
-| [backed](../04_Dialogue_Database/lm_trick.md#node-backed) | `keep` 1번 성공 | 트릭이 한 손을 들자 칼잡이들이 칼을 내립니다. 「[stern]끼고 다녀. 대신 낄 때마다 생각해. [slow]누구 한 시간인지.[/slow][/stern]」 | — |
+| [backed](../04_Dialogue_Database/lm_trick.md#node-backed) | `keep` 1번 성공; `keep` 4번 | 트릭이 한 손을 들자 칼잡이들이 칼을 내립니다. 「[stern]끼고 다녀. 대신 낄 때마다 생각해. [slow]누구 한 시간인지.[/slow][/stern]」 | — |
 | [fight](../04_Dialogue_Database/lm_trick.md#node-fight) | `keep` 1번 실패; `keep` 3번 | 트릭이 칼을 뽑아 듭니다. 「[angry]그건 못 들고 나가. [whisper]할머니, 미안. 좀 시끄러울 거야.[/whisper][/angry]」 말이 끝나기도 전에 칼이 당신에게 날아듭니다. | 끝 |
 | [kept](../04_Dialogue_Database/lm_trick.md#node-kept) | 시작 | 트릭은 당신 손에 끼워진 반지를 보더니 고개를 돌려 버립니다. 「[fade]…잘 맞네.[/fade]」 | — |
 | [bye](../04_Dialogue_Database/lm_trick.md#node-bye) | `greet` 2번; `offer` 1번; `filed` 1번; `filed` 2번; `again` 2번 | 트릭은 다시 손가락 위로 동전을 굴리기 시작합니다. | 끝 |

@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [하다](../03_NPC_Database/vartan_march__hada.md)에게 말 걸기(칸 68,95) | `tc_rebels_free` | `data/maps/vartan_march.json:544` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [하다](../03_NPC_Database/vartan_march__hada.md)에게 말 걸기(칸 68,95) | `tc_rebels_free` | `data/maps/vartan_march.json:549` |
 
 ## 시작 노드
 

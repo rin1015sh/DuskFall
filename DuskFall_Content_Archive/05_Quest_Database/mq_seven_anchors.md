@@ -48,6 +48,7 @@ flowchart TD
   p8["일곱째 관문의 카스 엘스( kas )<br/> kas  죽음(death_flags)"]:::src
   s_kept["카스를 끊지 않았다. 그는 계속 해를 붙들고 있다."]
   p9["카스 엘스<br/>대화 seventh_anchor/kept<br/>아직은 못 끊어요. 더 버텨 줘요."]:::src
+  n_seventh_anchor_cut{{"seventh_anchor_cut 꺼져 있음"}}
   s_hastens["끊으면 해넘이가 빨라진다 — 베스페론이 기다리는 날이."]
   p10["카스 엘스<br/>대화 seventh_anchor/father<br/>마로크가 보냈어요. 당신을 끊어 달라고."]:::src
   s_maren["셋째 닻은 이세른의 동반자 마렌이었다."]
@@ -69,6 +70,7 @@ flowchart TD
   m_knows_seven_anchors --> s_list
   m_knows_seven_anchors --> s_list_read
   ms_knows_seven_anchors --> Q
+  n_seventh_anchor_cut --> s_kept
   p1 --> Q
   p1 --> s_list
   p1 --> s_list_read
@@ -190,10 +192,11 @@ flowchart TD
 
 영어: We didn't cut Kas. He goes on holding the sun.
 
-조건: 깃발 `seventh_anchor_kept`
+조건: (깃발 `seventh_anchor_kept` 그리고 아님 깃발 `seventh_anchor_cut`)
 
 - 대화 [seventh_anchor/kept](../04_Dialogue_Database/seventh_anchor.md#node-kept) 「아직은 못 끊어요. 더 버텨 줘요.」 → [`seventh_anchor_kept`](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_kept) · `data/dialogues/seventh_anchor.json:118`
 - 시뮬레이션에서 켜짐: x_rite
+- `seventh_anchor_cut`이(가) 꺼져 있어야 한다
 
 ### hastens
 
@@ -285,7 +288,6 @@ flowchart TD
 - 대화 [torvan_faces](../04_Dialogue_Database/torvan_faces.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 대화 [torvan_rine](../04_Dialogue_Database/torvan_rine.md) — 구역 진입 대화 조건
 - 대화 [torvan_rine](../04_Dialogue_Database/torvan_rine.md) — 시작 노드 갈림(greet_cut)
-- 대화 [torvan_rine/greet](../04_Dialogue_Database/torvan_rine.md#node-greet) 선택지 1 — 선택지 조건
 - [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [테반 루크](../03_NPC_Database/teven.md)(`teven`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `teven_beam` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
 - [왕도 칼레단](../02_World_and_Maps/calledan.md) 살펴보기 무너진 망루 `tower_shut` — 살펴보기 조건
@@ -315,7 +317,8 @@ flowchart TD
 - [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `sleeper_0` — 굳은 사람·장면 인물 등장 조건
 - [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `sleeper_1` — 굳은 사람·장면 인물 등장 조건
 - [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `sleeper_2` — 굳은 사람·장면 인물 등장 조건
-- 그 밖에 35곳 — [`seventh_anchor_cut`](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_cut)
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `gd_still_mira` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 그 밖에 36곳 — [`seventh_anchor_cut`](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_cut)
 
 **`seventh_anchor_kept`** (단계 kept)
 
@@ -325,6 +328,50 @@ flowchart TD
 - 종 `bell_4` — 종이 울리는 조건
 - 종 `bell_4` — 종소식 조건
 - 사건 장부 `d_seventh_anchor_kept` — 사건 장부
+
+**`seventh_anchor_cut`** (단계 kept)
+
+- 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 2 — 선택지 조건
+- 대화 [gd_ruo](../04_Dialogue_Database/gd_ruo.md) — 시작 노드 갈림(open)
+- 대화 [hp_dorrin](../04_Dialogue_Database/hp_dorrin.md) — 시작 노드 갈림(awake)
+- 대화 [marok_camp/greet](../04_Dialogue_Database/marok_camp.md#node-greet) 선택지 8 — 선택지 조건
+- 대화 [sayra_gate](../04_Dialogue_Database/sayra_gate.md) — 시작 노드 갈림(greet_empty)
+- 대화 [sky_sinks](../04_Dialogue_Database/sky_sinks.md) — 구역 진입 대화 조건
+- 대화 [torvan_faces](../04_Dialogue_Database/torvan_faces.md) — 구역 진입 대화 조건(꺼져 있어야 함)
+- 대화 [torvan_rine](../04_Dialogue_Database/torvan_rine.md) — 구역 진입 대화 조건
+- 대화 [torvan_rine](../04_Dialogue_Database/torvan_rine.md) — 시작 노드 갈림(greet_cut)
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [테반 루크](../03_NPC_Database/teven.md)(`teven`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `teven_beam` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- [왕도 칼레단](../02_World_and_Maps/calledan.md) 살펴보기 무너진 망루 `tower_shut` — 살펴보기 조건
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 호박 망령(`square_wraith_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 호박 망령(`square_wraith_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 호박 망령(`square_wraith_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 호박 망령(`square_wraith_3`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [성문 밑에서 굶던 이](../03_NPC_Database/_groups.md#seventh_gatesquare_wraith_4)(`square_wraith_4`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md)(`awake_0`) — 인물·적 등장 조건
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md)(`awake_1`) — 인물·적 등장 조건
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md)(`awake_2`) — 인물·적 등장 조건
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md)(`awake_3`) — 인물·적 등장 조건
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)(`torvan_waiting`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [카스 엘스](../03_NPC_Database/kas.md)(`kas`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `rine` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `rine_awake` — 굳은 사람·장면 인물 등장 조건
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `runner_0` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `runner_1` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `runner_2` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `runner_3` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `mother` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `carter` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `baker` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `clothseller` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `guard_w` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `guard_e` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `sleeper_0` — 굳은 사람·장면 인물 등장 조건
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `sleeper_1` — 굳은 사람·장면 인물 등장 조건
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `sleeper_2` — 굳은 사람·장면 인물 등장 조건
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `gd_still_mira` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 그 밖에 36곳 — [`seventh_anchor_cut`](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_cut)
 
 **`knows_cut_hastens`** (단계 hastens)
 
@@ -386,7 +433,6 @@ flowchart TD
 - 대화 [torvan_faces](../04_Dialogue_Database/torvan_faces.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 대화 [torvan_rine](../04_Dialogue_Database/torvan_rine.md) — 구역 진입 대화 조건
 - 대화 [torvan_rine](../04_Dialogue_Database/torvan_rine.md) — 시작 노드 갈림(greet_cut)
-- 대화 [torvan_rine/greet](../04_Dialogue_Database/torvan_rine.md#node-greet) 선택지 1 — 선택지 조건
 - [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [테반 루크](../03_NPC_Database/teven.md)(`teven`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `teven_beam` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
 - [왕도 칼레단](../02_World_and_Maps/calledan.md) 살펴보기 무너진 망루 `tower_shut` — 살펴보기 조건
@@ -416,7 +462,8 @@ flowchart TD
 - [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `sleeper_0` — 굳은 사람·장면 인물 등장 조건
 - [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `sleeper_1` — 굳은 사람·장면 인물 등장 조건
 - [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `sleeper_2` — 굳은 사람·장면 인물 등장 조건
-- 그 밖에 35곳 — [`seventh_anchor_cut`](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_cut)
+- [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `gd_still_mira` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 그 밖에 36곳 — [`seventh_anchor_cut`](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_cut)
 
 **`act3_started`** (단계 end_left)
 

@@ -20,11 +20,11 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `ashcloak_hunt`) | 38,20 | `hunt_avenger_0` | 중립 | `ashcloak_slain` | [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md) | `data/maps/amber_fields.json:998` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `ashcloak_hunt`) | 42,19 | `hunt_avenger_1` | 중립 | `ashcloak_slain` | [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md) | `data/maps/amber_fields.json:1009` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `ashcloak_hunt`) | 40,14 | `hunt_avenger_2` | 중립 | `ashcloak_slain` | [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md) | `data/maps/amber_fields.json:1020` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `ashcloak_hunt`) | 42,10 | `hunt_avenger_3` | 중립 | `ashcloak_slain` | [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md) | `data/maps/amber_fields.json:1031` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `ashcloak_hunt`) | 37,12 | `hunt_avenger_4` | 중립 | `ashcloak_slain` | [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md) | `data/maps/amber_fields.json:1042` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `ashcloak_hunt`) | 38,20 | `hunt_avenger_0` | 중립 | `ashcloak_slain` | [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md) | `data/maps/amber_fields.json:999` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `ashcloak_hunt`) | 42,19 | `hunt_avenger_1` | 중립 | `ashcloak_slain` | [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md) | `data/maps/amber_fields.json:1010` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `ashcloak_hunt`) | 40,14 | `hunt_avenger_2` | 중립 | `ashcloak_slain` | [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md) | `data/maps/amber_fields.json:1021` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `ashcloak_hunt`) | 42,10 | `hunt_avenger_3` | 중립 | `ashcloak_slain` | [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md) | `data/maps/amber_fields.json:1032` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `ashcloak_hunt`) | 37,12 | `hunt_avenger_4` | 중립 | `ashcloak_slain` | [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md) | `data/maps/amber_fields.json:1043` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_archer.webp`
 

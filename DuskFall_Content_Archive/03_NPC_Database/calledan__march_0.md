@@ -20,12 +20,12 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 거리 | 31,98 | `march_0` | 중립 | 꺼짐(`fest_march_done`) | [st_last_march](../04_Dialogue_Database/st_last_march.md) | `data/maps/calledan.json:3280` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 거리 | 31,100 | `march_1` | 중립 | 꺼짐(`fest_march_done`) | [st_last_march](../04_Dialogue_Database/st_last_march.md) | `data/maps/calledan.json:3281` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 거리 | 31,102 | `march_2` | 중립 | 꺼짐(`fest_march_done`) | [st_last_march](../04_Dialogue_Database/st_last_march.md) | `data/maps/calledan.json:3282` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | — | 30,104 | `march_3` | 중립 | 꺼짐(`fest_march_done`) | [st_last_march](../04_Dialogue_Database/st_last_march.md) | `data/maps/calledan.json:3283` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | — | 30,106 | `march_4` | 중립 | 꺼짐(`fest_march_done`) | [st_last_march](../04_Dialogue_Database/st_last_march.md) | `data/maps/calledan.json:3284` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | — | 30,108 | `march_5` | 중립 | 꺼짐(`fest_march_done`) | [st_last_march](../04_Dialogue_Database/st_last_march.md) | `data/maps/calledan.json:3285` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 거리 | 31,98 | `march_0` | 중립 | 꺼짐(`fest_march_done`) | [st_last_march](../04_Dialogue_Database/st_last_march.md) | `data/maps/calledan.json:3282` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 거리 | 31,100 | `march_1` | 중립 | 꺼짐(`fest_march_done`) | [st_last_march](../04_Dialogue_Database/st_last_march.md) | `data/maps/calledan.json:3283` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 거리 | 31,102 | `march_2` | 중립 | 꺼짐(`fest_march_done`) | [st_last_march](../04_Dialogue_Database/st_last_march.md) | `data/maps/calledan.json:3284` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | — | 30,104 | `march_3` | 중립 | 꺼짐(`fest_march_done`) | [st_last_march](../04_Dialogue_Database/st_last_march.md) | `data/maps/calledan.json:3285` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | — | 30,106 | `march_4` | 중립 | 꺼짐(`fest_march_done`) | [st_last_march](../04_Dialogue_Database/st_last_march.md) | `data/maps/calledan.json:3286` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | — | 30,108 | `march_5` | 중립 | 꺼짐(`fest_march_done`) | [st_last_march](../04_Dialogue_Database/st_last_march.md) | `data/maps/calledan.json:3287` |
 
 겉모습: 인형 설정 `{"hair": "#d8d4c8", "outfit_parts": ["shawl"], "skin": "#d8b090", "tunic": "#2e2a34", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

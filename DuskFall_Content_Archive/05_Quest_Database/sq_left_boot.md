@@ -8,15 +8,15 @@
 | 영어 설명 | A barefoot farmer is looking for his left boot. He says a magpie took it. |
 | 갈래 | 지역·곁가지 퀘스트 |
 | 상태 | **구현 완료** |
-| 시작하게 하는 인물 | [맨발의 농부](../03_NPC_Database/ashbrook_vale__felik.md), [꼬마 고블린 모기](../03_NPC_Database/ashbrook_vale__midge.md) |
-| 관련 인물 | [맨발의 농부](../03_NPC_Database/ashbrook_vale__felik.md), [꼬마 고블린 모기](../03_NPC_Database/ashbrook_vale__midge.md), [까치](../03_NPC_Database/ashbrook_vale__magpie_mother.md) |
+| 시작하게 하는 인물 | [맨발의 농부](../03_NPC_Database/felik.md), [꼬마 고블린 모기](../03_NPC_Database/ashbrook_vale__midge.md) |
+| 관련 인물 | [맨발의 농부](../03_NPC_Database/felik.md), [꼬마 고블린 모기](../03_NPC_Database/ashbrook_vale__midge.md), [까치](../03_NPC_Database/ashbrook_vale__magpie_mother.md) |
 | 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 | 끝나는 단계 | `buried`, `done` |
-| 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
+| 실패 단계 | `lost` |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
 | 완료 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk에서 완료 깃발이 켜짐 |
-| 원본 | `data/content/quests.json:561` |
+| 원본 | `data/content/quests.json:562` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
 
@@ -56,12 +56,15 @@ flowchart TD
   p13["맨발의 농부<br/>대화 sq_felik/back<br/>(장화를 돌려준다) 여기, 찾았어요."]:::src
   p14["맨발의 농부<br/>대화 sq_felik/pity<br/>이유는 안 물을게요. 잘 가요."]:::src
   m_bt_done["그 밖의 2곳"]:::src
+  s_lost(["실패<br/>펠릭이 죽었다. 장화는 이제 임자가 없다."]):::fail
+  p15["잿개울 골짜기의 맨발의 농부( felik )<br/> felik  죽음"]:::src
   Q -. "bt_kid" .-> p12
   Q -. "bt_kid" .-> p9
   Q -.-> p10
   Q -.-> p11
   Q -.-> p13
   Q -.-> p14
+  Q -.-> p15
   Q -.-> p3
   Q -.-> p4
   Q -.-> p6
@@ -78,6 +81,7 @@ flowchart TD
   p12 --> s_done
   p13 --> s_done
   p14 --> s_done
+  p15 --> s_lost
   p2 --> Q
   p2 --> s_kid
   p3 --> s_doubt
@@ -205,13 +209,23 @@ flowchart TD
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +40(맵별 배율 적용); 경험치 +50(맵별 배율 적용); 경험치 +75(맵별 배율 적용); 금화 +5; 아이템 얻음: 농가 안주인의 은반지 ×1
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
+### lost — 실패
+
+일지 글: 펠릭이 죽었다. 장화는 이제 임자가 없다.
+
+영어: Felik is dead. The boot has no owner now.
+
+조건: 깃발 `dead_felik`
+
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [맨발의 농부](../03_NPC_Database/felik.md)(`felik`) (조건 꺼짐(`bt_done`); `felik` 죽음) → [`dead_felik`](../10_World_State_and_Flags/flags_def.md#dead_felik) · `data/maps/ashbrook_vale.json:572`
+
 ## 닫히는 조건
 
 아래 깃발이 먼저 켜지면 이 길을 켜는 모든 곳이 닫힌다.
 
 | 먼저 켜지면 | 더는 켤 수 없는 것 |
 |---|---|
-| [`bt_done`](../10_World_State_and_Flags/flags_abc.md#bt_done) | `bt_buried`, `bt_doubt`, `bt_met`, `bt_truth` |
+| [`bt_done`](../10_World_State_and_Flags/flags_abc.md#bt_done) | `bt_buried`, `bt_doubt`, `bt_met`, `bt_truth`, `dead_felik` |
 
 ## 결과가 바꾸는 것
 
@@ -246,4 +260,4 @@ flowchart TD
 
 **`bt_done`** (단계 done)
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [맨발의 농부](../03_NPC_Database/ashbrook_vale__felik.md)(`felik`) — 인물·적 등장 조건(꺼져 있어야 함)
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [맨발의 농부](../03_NPC_Database/felik.md)(`felik`) — 인물·적 등장 조건(꺼져 있어야 함)

@@ -7,8 +7,8 @@
 | 상태 | **구현 완료** |
 | 맵 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 | 태도 | indifferent |
-| 규모 | 노드 6 · 선택지 4(조건 1, 판정 2) · 끝 5 |
-| 실행 확인 | 엔진에서 선택지 4/4 실행, 줄거리 시뮬레이션이 노드 3/6 방문 |
+| 규모 | 노드 6 · 선택지 5(조건 2, 판정 2) · 끝 5 |
+| 실행 확인 | 엔진에서 선택지 5/5 실행, 줄거리 시뮬레이션이 노드 3/6 방문 |
 | 원본 | `data/dialogues/debt_collector.json` |
 | 기획 메모(원본 note_ko) | [2-S02] 기회주의 루트 — 저녁의 집 수금 수사 페넬이 '미뤄진 헌납'을 받으러 옴. 영주에게 돌리기·위조 영수증·오르소를 넘기기(orso_given_to_house)·전투. |
 
@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)에게 말 걸기(칸 48,90) | `act1_odric_blackmailed` | `data/maps/amber_fields.json:1168` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)에게 말 걸기(칸 48,90) | `act1_odric_blackmailed` | `data/maps/amber_fields.json:1169` |
 | 구역 진입: [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 「debt_ambush」(`debt_ambush`) · 필요한 인물 `fenel` | `act1_odric_blackmailed` | `data/dialogues/debt_collector.json:9` |
 
 ## 시작 노드
@@ -49,6 +49,7 @@ flowchart TD
   n0 -.->|"2. 실패: 여기 영수증이에요. 영주가 벌써 …"| n4
   n0 -->|"🔒3.  오르소  이 사람으로 하죠. 오…"| n3
   n0 -->|"4. 장부 내려놔. 한 명도 못 데려가…"| n4
+  n0 -->|"🔒5. 서명한 사람 앞으로 달아 두는 게…"| n1
   classDef fight fill:#7a2f2f,color:#fff
   classDef fin fill:#2f4f3f,color:#fff
   classDef dead fill:#555,color:#ddd,stroke-dasharray:4
@@ -68,10 +69,11 @@ flowchart TD
 | 2 | 여기 영수증이에요. 영주가 벌써 치렀어요. | 🎲 기만(매력) DC 15 | 성공 → [forged](#node-forged)<br>실패 → [fight](#node-fight)<br>실패 대답: 페넬은 영수증을 끝까지 읽더니 반듯하게 접어 당신에게 돌려줍니다. 「잘 쓰셨네요. 그런데 영수증은 저희가 드리는 거예요. 저는 이걸 써 드린 적이 없고요. '징수 곤란.' [slow]이제 저녁이 직접 받으러 와요.[/slow]」 | 구현 완료 — 엔진 실행 | `50` |
 | 3 | [오르소] 이 사람으로 하죠. 오르소요. 반쪽 해도 있어요. | [동행: orso] | → [give_orso](#node-give_orso) | 구현 완료 — 엔진 실행 | `64` |
 | 4 | 장부 내려놔. 한 명도 못 데려가. | — | → [fight](#node-fight) | 구현 완료 — 엔진 실행 | `76` |
+| 5 | 서명한 사람 앞으로 달아 두는 게 장부가 깔끔하지 않겠어요? | `suggested` | → [odric](#node-odric) | 구현 완료 — 줄거리 시뮬레이션(black)* · 엔진 실행 | `84` |
 
 ### node odric
 
-`data/dialogues/debt_collector.json:86` · 화자 수금 수사 페넬 · **대화 끝**
+`data/dialogues/debt_collector.json:87` · 화자 수금 수사 페넬 · **대화 끝**
 
 > 「…맞는 말씀이네요. 서명은 영주님 것이니까요.」 페넬이 장부에서 한 줄을 긋고, 다른 쪽에 그대로 옮겨 적습니다. 「영주님 앞으로 일흔 명분, 이월. 다음 헌납을 서두르셔야겠어요.」
 
@@ -79,7 +81,7 @@ flowchart TD
 
 ### node forged
 
-`data/dialogues/debt_collector.json:103` · 화자 수금 수사 페넬 · **대화 끝**
+`data/dialogues/debt_collector.json:104` · 화자 수금 수사 페넬 · **대화 끝**
 
 > 페넬이 영수증을 등불에 비춰 봅니다. 그러고는 뒤집어서 한 번 더 비춰 봅니다. 「[wary]…서명이 조금 떨렸네요. 연세가 있으시니까요. 좋아요. 받은 걸로 적을게요.[/wary]」
 
@@ -87,7 +89,7 @@ flowchart TD
 
 ### node give_orso
 
-`data/dialogues/debt_collector.json:120` · 화자 수금 수사 페넬 · **대화 끝**
+`data/dialogues/debt_collector.json:121` · 화자 수금 수사 페넬 · **대화 끝**
 
 > 오르소의 얼굴에서 웃음이 굳습니다. 오르소: 「[surprise]…뭐? 하. 그래, 거래지. 나라도 그랬을 거야. [fade]아마.[/fade][/surprise]」 페넬은 그사이 벌써 적고 있습니다. 「낙인 있는 분, 한 분. 일흔 명분 완납.」 오르소가 메고 있던 류트를 당신에게 건넵니다. 오르소: 「[sad]이건 팔지 마. [slow]반음 낮은 줄 하나는 원래 그런 거야.[/slow][/sad]」
 
@@ -95,7 +97,7 @@ flowchart TD
 
 ### node fight
 
-`data/dialogues/debt_collector.json:141` · 화자 수금 수사 페넬 · **대화 끝**
+`data/dialogues/debt_collector.json:142` · 화자 수금 수사 페넬 · **대화 끝**
 
 > 페넬은 읽던 쪽에 끈을 끼우고 조용히 장부를 덮습니다. 「[stern]'징수 곤란.' 이렇게 적으면 다음 칸은 제 소관이 아니에요. [slow]저녁이 직접 받으러 오거든요.[/slow][/stern]」
 
@@ -103,7 +105,7 @@ flowchart TD
 
 ### node settled
 
-`data/dialogues/debt_collector.json:154` · 화자 수금 수사 페넬 · **대화 끝**
+`data/dialogues/debt_collector.json:155` · 화자 수금 수사 페넬 · **대화 끝**
 
 > 「장부는 닫았어요. 저녁은 기다린답니다. 좋은 저녁 되세요.」
 

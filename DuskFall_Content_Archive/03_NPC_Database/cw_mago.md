@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 숯마당 | 30,30 | `mago` | 중립 | 꺼짐(`dead_cw_mago`) | [cw_mago](../04_Dialogue_Database/cw_mago.md) | `data/maps/charcoal_wood.json:25` |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 숯마당 | 30,30 | `mago` | 중립 | 꺼짐(`dead_cw_mago`) | [cw_mago](../04_Dialogue_Database/cw_mago.md) | `data/maps/charcoal_wood.json:30` |
 
 겉모습: 인형 설정 `{"accent": "#3a302a", "accent2": "#2a2422", "body_type": "body_f", "hair": "#8a8278", "hair_style": "hair_bun", "outfit_parts": ["apron", "rolled_sleeves", "belt"], "skin": "#b88868", "tunic": "#4a3a34", "weapon": "handaxe"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

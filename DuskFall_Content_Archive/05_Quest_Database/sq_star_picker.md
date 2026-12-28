@@ -8,15 +8,15 @@
 | 영어 설명 | The old man who built the starship is looking for the five star-iron rivets that held her side together. |
 | 갈래 | 지역·곁가지 퀘스트 |
 | 상태 | **구현 완료** |
-| 시작하게 하는 인물 | [별 줍는 노인](../03_NPC_Database/starwreck__osk.md) |
-| 관련 인물 | [별 줍는 노인](../03_NPC_Database/starwreck__osk.md) |
+| 시작하게 하는 인물 | [별 줍는 노인](../03_NPC_Database/osk.md) |
+| 관련 인물 | [별 줍는 노인](../03_NPC_Database/osk.md) |
 | 맵 | [별배 무덤](../02_World_and_Maps/starwreck.md) |
 | 끝나는 단계 | `done` |
-| 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
+| 실패 단계 | `lost` |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
 | 완료 확인 | 줄거리 시뮬레이션 side, side_fight에서 완료 깃발이 켜짐 |
-| 원본 | `data/content/quests.json:569` |
+| 원본 | `data/content/quests.json:575` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
 
@@ -39,16 +39,20 @@ flowchart TD
   p3["별 줍는 노인<br/>대화 sq_osk/proof<br/>하나가 빠졌어요. 하지만 넷이 먼저 부러졌어…<br/>판정 조사(지능) DC 13 성공"]:::src
   p4["별 줍는 노인<br/>대화 sq_osk/lie<br/>다섯 다 부러졌어요. 하늘이 그런 거예요.<br/>판정 기만(매력) DC 12 성공"]:::src
   p5["별 줍는 노인<br/>대화 sq_osk/keep<br/>(못을 도로 쥔다) 이건 내가 가질게요."]:::src
+  s_lost(["실패<br/>노인이 죽었다. 못이 부러졌는지 빠졌는지 물을 사람이 없다."]):::fail
+  p6["별배 무덤의 별 줍는 노인( osk )<br/> osk  죽음"]:::src
   Q -.-> p2
   Q -.-> p3
   Q -.-> p4
   Q -.-> p5
+  Q -.-> p6
   p1 --> Q
   p1 --> s_ask
   p2 --> s_done
   p3 --> s_done
   p4 --> s_done
   p5 --> s_done
+  p6 --> s_lost
 ```
 
 ## 시작 조건
@@ -84,6 +88,16 @@ flowchart TD
 - 대화 [sq_osk/keep](../04_Dialogue_Database/sq_osk.md#node-keep) 「(못을 도로 쥔다) 이건 내가 가질게요.」 (조건 [소지품: star_rivet*5]) → [`st_done`](../10_World_State_and_Flags/flags_stuv.md#st_done) · `data/dialogues/sq_osk.json:23`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +400(맵별 배율 적용); 경험치 +500(맵별 배율 적용); 아이템 얻음: 구름 거인 힘의 영약 ×1; 아이템 얻음: 연기 화약 화살 ×3
 - 시뮬레이션에서 켜짐: side, side_fight
+
+### lost — 실패
+
+일지 글: 노인이 죽었다. 못이 부러졌는지 빠졌는지 물을 사람이 없다.
+
+영어: The old man is dead. No one is left to ask whether the rivets snapped or pulled out.
+
+조건: 깃발 `dead_osk`
+
+- [별배 무덤](../02_World_and_Maps/starwreck.md)의 [별 줍는 노인](../03_NPC_Database/osk.md)(`osk`) (`osk` 죽음) → [`dead_osk`](../10_World_State_and_Flags/flags_def.md#dead_osk) · `data/maps/starwreck.json:20`
 
 ## 결과가 바꾸는 것
 

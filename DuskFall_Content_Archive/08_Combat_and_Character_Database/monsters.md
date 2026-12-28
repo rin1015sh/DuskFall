@@ -26,7 +26,7 @@
 | [버섯 걸음이](#cap_walker) | 5 | combatant | 62 | 13 | 9 | 구현 완료 |
 | [고양이](#cat) | 1 | zero | 2 | 12 | 7 | 구현 완료 |
 | [동굴 들소](#cave_aurochs) | 3 | zero | 23 | 11 | 0 | 구현 완료 |
-| [키메라](#chimera) | 8 | combatant | 114 | 14 | 0 | 사용되지 않음 |
+| [키메라](#chimera) | 8 | combatant | 114 | 14 | 1 | 구현 완료 |
 | [평민](#commoner) | 1 | civilian | 4 | 10 | 195 | 구현 완료 |
 | [곰 동료](#companion_bear) | 2 | zero | 19 | 11 | 0 | 구현 완료 |
 | [멧돼지 동료](#companion_boar) | 2 | zero | 11 | 11 | 0 | 구현 완료 |
@@ -36,8 +36,8 @@
 | [계약을 쓴 자](#contract_writer) | 12 | boss | 310 | 21 | 1 | 구현 완료 |
 | [궁정 마법사](#court_mage) | 9 | combatant | 78 | 14 | 4 | 구현 완료 |
 | [볏 도마뱀](#crested_saurian) | 4 | zero | 74 | 13 | 0 | 구현 완료 |
-| [광신도](#cultist) | 1 | combatant | 9 | 12 | 0 | 사용되지 않음 |
-| [광신도 지도자](#cultist_fanatic) | 4 | combatant | 44 | 13 | 1 | 구현 완료 |
+| [광신도](#cultist) | 1 | combatant | 9 | 12 | 4 | 구현 완료 |
+| [광신도 지도자](#cultist_fanatic) | 4 | combatant | 44 | 13 | 2 | 구현 완료 |
 | [다리야](#dariya_blade) | 7 | elite | 78 | 16 | 2 | 구현 완료 |
 | [일어선 빚꾼](#debtor_blade) | 3 | combatant | 32 | 13 | 5 | 구현 완료 |
 | [깊은 그림자](#deep_shadow) | 6 | combatant | 60 | 14 | 18 | 구현 완료 |
@@ -45,11 +45,11 @@
 | [물에 묻힌 사람](#drowned_villager) | 2 | combatant | 19 | 10 | 13 | 구현 완료 |
 | [황혼 사냥개](#dusk_hound) | 5 | combatant | 58 | 15 | 10 | 구현 완료 |
 | [황혼 물든 마법사](#dusk_mage) | 5 | combatant | 55 | 13 | 27 | 구현 완료 |
-| [흙 정령](#earth_elemental) | 7 | combatant | 147 | 17 | 0 | 구현 완료 |
+| [흙 정령](#earth_elemental) | 7 | combatant | 147 | 17 | 1 | 구현 완료 |
 | [선장 오르마](#echo_captain) | 7 | combatant | 140 | 16 | 1 | 구현 완료 |
 | [되풀이하는 포수](#echo_gunner) | 5 | combatant | 44 | 14 | 3 | 구현 완료 |
 | [되풀이하는 선원](#echo_sailor) | 5 | combatant | 52 | 15 | 3 | 구현 완료 |
-| [불 정령](#fire_elemental) | 7 | combatant | 93 | 13 | 0 | 구현 완료 |
+| [불 정령](#fire_elemental) | 7 | combatant | 93 | 13 | 1 | 구현 완료 |
 | [불의 거인](#fire_giant) | 10 | combatant | 162 | 18 | 2 | 구현 완료 |
 | [서리 거인](#frost_giant) | 9 | combatant | 149 | 15 | 2 | 구현 완료 |
 | [정원 수호자](#garden_keeper) | 8 | combatant | 50 | 14 | 6 | 구현 완료 |
@@ -57,7 +57,7 @@
 | [거대 오소리](#giant_badger) | 1 | zero | 13 | 13 | 0 | 구현 완료 |
 | [거대 거미](#giant_spider) | 3 | combatant | 26 | 14 | 9 | 구현 완료 |
 | [유리 사냥개](#glass_hound) | 3 | combatant | 22 | 13 | 10 | 구현 완료 |
-| [놀 전사](#gnoll_warrior) | 2 | combatant | 27 | 15 | 0 | 사용되지 않음 |
+| [놀 전사](#gnoll_warrior) | 2 | combatant | 27 | 15 | 4 | 구현 완료 |
 | [고블린 두목](#goblin_boss) | 3 | elite | 21 | 17 | 4 | 구현 완료 |
 | [고블린 졸개](#goblin_minion) | 1 | pack | 7 | 12 | 14 | 구현 완료 |
 | [고블린 전사](#goblin_warrior) | 1 | combatant | 10 | 15 | 7 | 구현 완료 |
@@ -67,7 +67,7 @@
 | [별심장 파수](#heart_warden) | 10 | miniboss | 190 | 17 | 1 | 구현 완료 |
 | [저녁의 대사제 브루나](#high_priest_bruna) | 12 | boss | 120 | 17 | 1 | 구현 완료 |
 | [홉고블린 전사](#hobgoblin_warrior) | 2 | combatant | 11 | 18 | 4 | 구현 완료 |
-| [뿔 악마](#horned_devil) | 11 | combatant | 199 | 18 | 0 | 사용되지 않음 |
+| [뿔 악마](#horned_devil) | 11 | combatant | 199 | 18 | 1 | 구현 완료 |
 | [불길한 징조의 사냥개](#hound_of_ill_omen) | 3 | zero | 22 | 14 | 0 | 구현 완료 |
 | [모래시계 조합 경비](#hourglass_guard) | 3 | combatant | 30 | 15 | 18 | 구현 완료 |
 | [얼음 악마](#ice_devil) | 12 | combatant | 228 | 18 | 1 | 구현 완료 |
@@ -76,7 +76,7 @@
 | [흰 이빨 이스킬](#iskil) | 8 | miniboss | 210 | 17 | 1 | 구현 완료 |
 | [카락 검은손](#karak_blackhand) | 5 | miniboss | 58 | 17 | 2 | 구현 완료 |
 | [왕의 시종 골렘](#king_golem) | 10 | combatant | 130 | 17 | 1 | 구현 완료 |
-| [코볼트 전사](#kobold_warrior) | 1 | combatant | 7 | 14 | 0 | 사용되지 않음 |
+| [코볼트 전사](#kobold_warrior) | 1 | combatant | 7 | 14 | 4 | 구현 완료 |
 | [점등인 카일렌 모르](#lamplighter) | 12 | boss | 138 | 16 | 1 | 구현 완료 |
 | [등을 든 사람](#lantern_bearer) | 1 | civilian | 60 | 12 | 6 | 구현 완료 |
 | [인양꾼 라스코 둔](#lasko_dunn) | 4 | elite | 42 | 14 | 1 | 구현 완료 |
@@ -124,19 +124,19 @@
 | [세 입](#three_mouths) | 10 | miniboss | 220 | 16 | 1 | 구현 완료 |
 | [수금꾼](#tithe_collector) | 1 | combatant | 8 | 11 | 11 | 구현 완료 |
 | [허수아비](#training_dummy) | 1 | zero | 999 | 10 | 0 | 사용되지 않음 |
-| [트롤](#troll) | 7 | combatant | 94 | 15 | 0 | 사용되지 않음 |
+| [트롤](#troll) | 7 | combatant | 94 | 15 | 1 | 구현 완료 |
 | [못 갚은 것](#unpaid) | 9 | elite | 92 | 15 | 5 | 구현 완료 |
 | [영지 경비](#vartan_guard) | 1 | combatant | 16 | 14 | 20 | 구현 완료 |
 | [베스페론](#vesperon) | 12 | boss | 210 | 17 | 1 | 구현 완료 |
 | [굴에 돌아온 망령](#warren_shade) | 4 | elite | 45 | 12 | 4 | 구현 완료 |
-| [물 정령](#water_elemental) | 7 | combatant | 114 | 14 | 0 | 구현 완료 |
+| [물 정령](#water_elemental) | 7 | combatant | 114 | 14 | 2 | 구현 완료 |
 | [와이트](#wight) | 5 | combatant | 82 | 14 | 1 | 구현 완료 |
 | [늑대](#wolf) | 1 | pack | 11 | 12 | 9 | 구현 완료 |
 | [워그](#worg) | 2 | combatant | 26 | 13 | 3 | 구현 완료 |
 | [와이번](#wyvern) | 8 | combatant | 127 | 14 | 3 | 구현 완료 |
-| [젊은 녹룡](#young_green_dragon) | 9 | miniboss | 136 | 18 | 0 | 사용되지 않음 |
-| [젊은 적룡](#young_red_dragon) | 10 | miniboss | 178 | 18 | 0 | 사용되지 않음 |
-| [젊은 백룡](#young_white_dragon) | 8 | miniboss | 123 | 17 | 0 | 사용되지 않음 |
+| [젊은 녹룡](#young_green_dragon) | 9 | miniboss | 136 | 18 | 1 | 구현 완료 |
+| [젊은 적룡](#young_red_dragon) | 10 | miniboss | 178 | 18 | 1 | 구현 완료 |
+| [젊은 백룡](#young_white_dragon) | 8 | miniboss | 123 | 17 | 1 | 구현 완료 |
 | [좀비](#zombie) | 1 | combatant | 15 | 8 | 4 | 구현 완료 |
 
 ## abbot_harun
@@ -483,7 +483,7 @@
 
 ## chimera
 
-**키메라** (Chimera) · 큼 괴수 · 레벨 8 · 도전 지수 6 · 경험치 분류 combatant · `data/monsters/chimera.json:1` · 사용되지 않음
+**키메라** (Chimera) · 큼 괴수 · 레벨 8 · 도전 지수 6 · 경험치 분류 combatant · `data/monsters/chimera.json:1` · 구현 완료
 
 - HP 114 · AC 14 · 이동 6칸 · 무게 500kg · 시야 8칸 · {"darkvision_tiles": 12}
 - 능력치 근력 19 민첩 11 건강 19 지능 3 지혜 14 매력 10 · 내성 근력 +4 민첩 +0 건강 +4 지능 -4 지혜 +2 매력 +0
@@ -495,7 +495,7 @@
 - 연속 공격 `{"count": 3, "actions": ["ram", "bite", "claw"]}`
 - 행동 방식: `{"style": "melee", "role": "brute"}`
 - 원본 메모: 비행 생략. 물기는 유리하면 4d6+4(extra_if_advantage). 화염 숨결은 손톱 대신이 아니라 따로(재충전 5~6 → 3턴).
-- 나오는 곳: 배치 없음
+- 나오는 곳: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) ×1
 
 ## commoner
 
@@ -615,14 +615,14 @@
 
 ## cultist
 
-**광신도** (Cultist) · 보통 인간형 · 레벨 1 · 도전 지수 0.125 · 경험치 분류 combatant · `data/monsters/cultist.json:1` · 사용되지 않음
+**광신도** (Cultist) · 보통 인간형 · 레벨 1 · 도전 지수 0.125 · 경험치 분류 combatant · `data/monsters/cultist.json:1` · 구현 완료
 
 - HP 9 · AC 12 · 이동 6칸 · 무게 65kg · 시야 8칸
 - 능력치 근력 11 민첩 12 건강 10 지능 10 지혜 11 매력 10 · 내성 근력 +0 민첩 +1 건강 +0 지능 +0 지혜 +2 매력 +0
 - 기술: 기만 +2, 종교 +2
 - 행동: **의식 낫** — 근접 공격 명중 +3, 사거리 1칸, 1d4+1 참격 + 1 사령
 - 행동 방식: `{"style": "melee"}`
-- 나오는 곳: 배치 없음
+- 나오는 곳: [바르탄 영지](../02_World_and_Maps/vartan_march.md) ×4
 
 ## cultist_fanatic
 
@@ -634,7 +634,7 @@
 - 행동: **계약의 칼** — 근접 공격 명중 +4, 사거리 1칸, 1d8+2 참격 + 2d6 사령
 - 주문: `{"ability": "wis", "dc": 12, "attack": 4, "at_will": ["light", "thaumaturgy"], "uses": [{"id": "hold_person", "per_day": 1, "spells": ["hold_person"]}, {"id": "command", "per_day": 2, "spells": ["command"]}, {"id": "spiritual_weapon", "per_day": 2, "spells": ["spiritual_weapon"], "cost": "bonus_action"}]}`
 - 행동 방식: `{"role": "caster"}`
-- 나오는 곳: [한낮 수도원](../02_World_and_Maps/noonhold.md) ×1
+- 나오는 곳: [한낮 수도원](../02_World_and_Maps/noonhold.md) ×1, [바르탄 영지](../02_World_and_Maps/vartan_march.md) ×1
 
 ## dariya_blade
 
@@ -752,7 +752,7 @@
 - 연속 공격 `{"count": 2, "actions": ["slam", "rock_launch"]}`
 - 행동 방식: `{"style": "melee", "role": "brute"}`
 - 원본 메모: 땅 미끄러지기(굴착)·공성 괴물은 장치가 없어 생략. 탈진 면역은 탈진이 없어 생략. 달 회합 10레벨 형태.
-- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `data/classes/druid.json`
+- 나오는 곳: [별배 무덤](../02_World_and_Maps/starwreck.md) ×1 · 주문·기능·코드가 만듦: `data/classes/druid.json`
 
 ## echo_captain
 
@@ -812,7 +812,7 @@
 - 연속 공격 `{"count": 2, "actions": ["burn"]}`
 - 행동 방식: `{"style": "melee"}`
 - 원본 메모: 불의 오라·불의 몸·빛·물 약점은 1차 생략(불사르기는 연소). 달 회합 10레벨 형태.
-- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `data/classes/druid.json`
+- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×1 · 주문·기능·코드가 만듦: `data/classes/druid.json`
 
 ## fire_giant
 
@@ -914,7 +914,7 @@
 
 ## gnoll_warrior
 
-**놀 전사** (Gnoll Warrior) · 보통 악마 · 레벨 2 · 도전 지수 0.5 · 경험치 분류 combatant · `data/monsters/gnoll_warrior.json:1` · 사용되지 않음
+**놀 전사** (Gnoll Warrior) · 보통 악마 · 레벨 2 · 도전 지수 0.5 · 경험치 분류 combatant · `data/monsters/gnoll_warrior.json:1` · 구현 완료
 
 - HP 27 · AC 15 · 이동 6칸 · 무게 90kg · 시야 8칸 · {"darkvision_tiles": 12}
 - 능력치 근력 14 민첩 12 건강 11 지능 6 지혜 10 매력 7 · 내성 근력 +2 민첩 +1 건강 +0 지능 -2 지혜 +0 매력 -2
@@ -922,7 +922,7 @@
 - 행동: **뼈 활** — 원거리 공격 명중 +3, 사거리 12칸, 1d10+1 관통
 - 행동 방식: `{"style": "melee", "role": "skirmisher"}`
 - 원본 메모: 광폭(Rampage, 1/일)은 1차 제외 — 보너스 행동 이동+공격 연쇄는 AI 작업에서.
-- 나오는 곳: 배치 없음
+- 나오는 곳: [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) ×4
 
 ## goblin_boss
 
@@ -1074,7 +1074,7 @@
 
 ## horned_devil
 
-**뿔 악마** (Horned Devil) · 큼 악마 · 레벨 11 · 도전 지수 11 · 경험치 분류 combatant · `data/monsters/horned_devil.json:1` · 사용되지 않음
+**뿔 악마** (Horned Devil) · 큼 악마 · 레벨 11 · 도전 지수 11 · 경험치 분류 combatant · `data/monsters/horned_devil.json:1` · 구현 완료
 
 - HP 199 · AC 18 · 이동 6칸 · 무게 600kg · 시야 8칸 · {"darkvision_tiles": 30}
 - 능력치 근력 22 민첩 17 건강 21 지능 12 지혜 16 매력 18 · 내성 근력 +10 민첩 +7 건강 +5 지능 +1 지혜 +7 매력 +8
@@ -1088,7 +1088,7 @@
 - 특성: 마법 저항 — `{}`
 - 행동 방식: `{"style": "melee"}`
 - 원본 메모: 비행·악마의 부활(지옥에서 되살아남)은 1차 생략. 지옥의 상처: 턴 시작마다 3d6(회복으로 닫는 규칙은 생략, 10턴). 그림은 임시.
-- 나오는 곳: 배치 없음
+- 나오는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md) ×1
 
 ## hound_of_ill_omen
 
@@ -1223,7 +1223,7 @@
 
 ## kobold_warrior
 
-**코볼트 전사** (Kobold Warrior) · 작음 용 · 레벨 1 · 도전 지수 0.125 · 경험치 분류 combatant · `data/monsters/kobold_warrior.json:1` · 사용되지 않음
+**코볼트 전사** (Kobold Warrior) · 작음 용 · 레벨 1 · 도전 지수 0.125 · 경험치 분류 combatant · `data/monsters/kobold_warrior.json:1` · 구현 완료
 
 - HP 7 · AC 14 · 이동 6칸 · 무게 15kg · 시야 8칸 · {"darkvision_tiles": 12}
 - 능력치 근력 7 민첩 15 건강 9 지능 8 지혜 7 매력 8 · 내성 근력 -2 민첩 +2 건강 -1 지능 -1 지혜 -2 매력 -1
@@ -1231,7 +1231,7 @@
 - 특성: 무리 전술 — `{}`
 - 특성: 햇빛 민감 — `{}`
 - 행동 방식: `{"style": "melee", "role": "skirmisher"}`
-- 나오는 곳: 배치 없음
+- 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×4
 
 ## lamplighter
 
@@ -1956,7 +1956,7 @@
 
 ## troll
 
-**트롤** (Troll) · 큼 거인 · 레벨 7 · 도전 지수 5 · 경험치 분류 combatant · `data/monsters/troll.json:1` · 사용되지 않음
+**트롤** (Troll) · 큼 거인 · 레벨 7 · 도전 지수 5 · 경험치 분류 combatant · `data/monsters/troll.json:1` · 구현 완료
 
 - HP 94 · AC 15 · 이동 6칸 · 무게 250kg · 시야 8칸 · {"darkvision_tiles": 12}
 - 능력치 근력 18 민첩 13 건강 20 지능 7 지혜 9 매력 7 · 내성 근력 +4 민첩 +1 건강 +5 지능 -2 지혜 -1 매력 -2
@@ -1967,7 +1967,7 @@
 - 특성: 재생 — `{"hook": "on_hp_zero", "script": "regeneration", "amount": 15, "stopped_by": ["acid", "fire"]}`
 - 행동 방식: `{"style": "melee", "role": "brute"}`
 - 원본 메모: 끔찍한 사지(Loathsome Limbs)는 1차 제외(탈진 삭제 — 룰북 4단계).
-- 나오는 곳: 배치 없음
+- 나오는 곳: [고갯길](../02_World_and_Maps/high_pass.md) ×1
 
 ## unpaid
 
@@ -2048,7 +2048,7 @@
 - 연속 공격 `{"count": 2, "actions": ["slam"]}`
 - 행동 방식: `{"style": "melee"}`
 - 원본 메모: 휘감기(재충전 4~6)·얼어붙음·물의 몸은 1차 생략. 달 회합 10레벨 형태.
-- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `data/classes/druid.json`
+- 나오는 곳: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) ×2 · 주문·기능·코드가 만듦: `data/classes/druid.json`
 
 ## wight
 
@@ -2107,7 +2107,7 @@
 
 ## young_green_dragon
 
-**젊은 녹룡** (Young Green Dragon) · 큼 용 · 레벨 9 · 도전 지수 8 · 경험치 분류 miniboss · `data/monsters/young_green_dragon.json:1` · 사용되지 않음
+**젊은 녹룡** (Young Green Dragon) · 큼 용 · 레벨 9 · 도전 지수 8 · 경험치 분류 miniboss · `data/monsters/young_green_dragon.json:1` · 구현 완료
 
 - HP 136 · AC 18 · 이동 8칸 · 무게 900kg · 시야 8칸 · {"darkvision_tiles": 24}
 - 능력치 근력 19 민첩 12 건강 17 지능 16 지혜 13 매력 15 · 내성 근력 +4 민첩 +4 건강 +3 지능 +3 지혜 +4 매력 +2
@@ -2119,11 +2119,11 @@
 - 연속 공격 `{"count": 3, "actions": ["rend"]}`
 - 행동 방식: `{"style": "melee"}`
 - 원본 메모: 비행·수영 생략. 그림은 임시.
-- 나오는 곳: 배치 없음
+- 나오는 곳: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) ×1
 
 ## young_red_dragon
 
-**젊은 적룡** (Young Red Dragon) · 큼 용 · 레벨 10 · 도전 지수 10 · 경험치 분류 miniboss · `data/monsters/young_red_dragon.json:1` · 사용되지 않음
+**젊은 적룡** (Young Red Dragon) · 큼 용 · 레벨 10 · 도전 지수 10 · 경험치 분류 miniboss · `data/monsters/young_red_dragon.json:1` · 구현 완료
 
 - HP 178 · AC 18 · 이동 8칸 · 무게 1000kg · 시야 8칸 · {"darkvision_tiles": 24}
 - 능력치 근력 23 민첩 10 건강 21 지능 14 지혜 11 매력 19 · 내성 근력 +6 민첩 +4 건강 +5 지능 +2 지혜 +4 매력 +4
@@ -2134,11 +2134,11 @@
 - 연속 공격 `{"count": 3, "actions": ["rend"]}`
 - 행동 방식: `{"style": "melee"}`
 - 원본 메모: 비행·등반 생략. 그림은 임시.
-- 나오는 곳: 배치 없음
+- 나오는 곳: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) ×1
 
 ## young_white_dragon
 
-**젊은 백룡** (Young White Dragon) · 큼 용 · 레벨 8 · 도전 지수 6 · 경험치 분류 miniboss · `data/monsters/young_white_dragon.json:1` · 사용되지 않음
+**젊은 백룡** (Young White Dragon) · 큼 용 · 레벨 8 · 도전 지수 6 · 경험치 분류 miniboss · `data/monsters/young_white_dragon.json:1` · 구현 완료
 
 - HP 123 · AC 17 · 이동 8칸 · 무게 900kg · 시야 8칸 · {"darkvision_tiles": 24}
 - 능력치 근력 18 민첩 10 건강 18 지능 6 지혜 11 매력 12 · 내성 근력 +4 민첩 +3 건강 +4 지능 -2 지혜 +3 매력 +1
@@ -2149,7 +2149,7 @@
 - 연속 공격 `{"count": 3, "actions": ["rend"]}`
 - 행동 방식: `{"style": "melee"}`
 - 원본 메모: 비행·굴착·수영·얼음 걷기 생략. 그림은 임시.
-- 나오는 곳: 배치 없음
+- 나오는 곳: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) ×1
 
 ## zombie
 

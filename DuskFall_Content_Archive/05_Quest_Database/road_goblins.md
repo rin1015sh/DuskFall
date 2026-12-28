@@ -97,34 +97,34 @@ flowchart TD
 
 **`goblin_toll_passed`**
 
-- 대화 [goblin_toll/deal](../04_Dialogue_Database/goblin_toll.md#node-deal) 「상자를 열면 반은 너희 거야. 대신 길을 비켜.」 (조건 `goblin_starving`; 설득(매력) DC 10 성공) · `data/dialogues/goblin_toll.json:278`
-- 대화 [goblin_toll/fed](../04_Dialogue_Database/goblin_toll.md#node-fed) 「내 식량 나눠 줄게. 지금, 여기서.」 (조건 `goblin_starving`) · `data/dialogues/goblin_toll.json:299`
-- 대화 [goblin_toll/let_pass](../04_Dialogue_Database/goblin_toll.md#node-let_pass) 「우리끼리 싸워 봐야 둘 다 손해야. 그냥 보내 줘.」 (설득(매력) DC 20(기본 15, 태도 hostile 보정) 성공) · `data/dialogues/goblin_toll.json:324`
-- 대화 [goblin_toll/flee](../04_Dialogue_Database/goblin_toll.md#node-flee) 「덤불에 숨은 놈까지 다 해도 몇 안 되잖아. 비켜.」 (조건 `goblin_bluffing`; 위협(매력) DC 12 성공) · `data/dialogues/goblin_toll.json:341`
-- 대화 [goblin_toll/paid](../04_Dialogue_Database/goblin_toll.md#node-paid) 「자, 20닢. 세어 봐. (금화 20닢)」 (금화 20 지불) · `data/dialogues/goblin_toll.json:389`
-- 대화 [goblin_toll/tl_short_paid](../04_Dialogue_Database/goblin_toll.md#node-tl_short_paid) 「(금화를 꺼낸다)」 (조건 ([종족: gnome] 또는 [종족: halfling] 또는 [종족: dwarf]) 그리고 꺼짐(`tl_short_said`); 금화 10 지불) · `data/dialogues/goblin_toll.json:519`
+- 대화 [goblin_toll/deal](../04_Dialogue_Database/goblin_toll.md#node-deal) 「상자를 열면 반은 너희 거야. 대신 길을 비켜.」 (조건 `goblin_starving`; 설득(매력) DC 10 성공) · `data/dialogues/goblin_toll.json:279`
+- 대화 [goblin_toll/fed](../04_Dialogue_Database/goblin_toll.md#node-fed) 「내 식량 나눠 줄게. 지금, 여기서.」 (조건 `goblin_starving`) · `data/dialogues/goblin_toll.json:300`
+- 대화 [goblin_toll/let_pass](../04_Dialogue_Database/goblin_toll.md#node-let_pass) 「우리끼리 싸워 봐야 둘 다 손해야. 그냥 보내 줘.」 (설득(매력) DC 20(기본 15, 태도 hostile 보정) 성공) · `data/dialogues/goblin_toll.json:325`
+- 대화 [goblin_toll/flee](../04_Dialogue_Database/goblin_toll.md#node-flee) 「덤불에 숨은 놈까지 다 해도 몇 안 되잖아. 비켜.」 (조건 `goblin_bluffing`; 위협(매력) DC 12 성공) · `data/dialogues/goblin_toll.json:342`
+- 대화 [goblin_toll/paid](../04_Dialogue_Database/goblin_toll.md#node-paid) 「자, 20닢. 세어 봐. (금화 20닢)」 (금화 20 지불) · `data/dialogues/goblin_toll.json:390`
+- 대화 [goblin_toll/tl_short_paid](../04_Dialogue_Database/goblin_toll.md#node-tl_short_paid) 「(금화를 꺼낸다)」 (조건 ([종족: gnome] 또는 [종족: halfling] 또는 [종족: dwarf]) 그리고 꺼짐(`tl_short_said`); 금화 10 지불) · `data/dialogues/goblin_toll.json:520`
 
 **`knows_wagon_chest`**
 
 - 대화 [dead_caravan/a2](../04_Dialogue_Database/dead_caravan.md#node-a2) 「어디 숨겨 둔 게 있어요?」 (조건 꺼짐(`dead_caravan_q2`)) · `data/dialogues/dead_caravan.json:22`
 - 대화 [dying_merchant/wound](../04_Dialogue_Database/dying_merchant.md#node-wound) 「정신 차려요. 손 치워 봐요, 상처 좀 볼게요.」 · `data/dialogues/dying_merchant.json:134`
-- 대화 [goblin_toll/hungry](../04_Dialogue_Database/goblin_toll.md#node-hungry) 「너희, 며칠 굶었지?」 (조건 `goblin_starving`) · `data/dialogues/goblin_toll.json:230`
-- 대화 [goblin_toll/secret](../04_Dialogue_Database/goblin_toll.md#node-secret) 「(속마음 읽기) 네가 정말 원하는 게 뭐지?」 (조건 `thoughts`) · `data/dialogues/goblin_toll.json:362`
+- 대화 [goblin_toll/hungry](../04_Dialogue_Database/goblin_toll.md#node-hungry) 「너희, 며칠 굶었지?」 (조건 `goblin_starving`) · `data/dialogues/goblin_toll.json:231`
+- 대화 [goblin_toll/secret](../04_Dialogue_Database/goblin_toll.md#node-secret) 「(속마음 읽기) 네가 정말 원하는 게 뭐지?」 (조건 `thoughts`) · `data/dialogues/goblin_toll.json:363`
 
 **`knows_brush_goblin`**
 
-- 대화 [goblin_toll/flee](../04_Dialogue_Database/goblin_toll.md#node-flee) 「덤불에 숨은 놈까지 다 해도 몇 안 되잖아. 비켜.」 (조건 `goblin_bluffing`; 위협(매력) DC 12 성공) · `data/dialogues/goblin_toll.json:345`
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 발자국 `road_tracks` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1817`
+- 대화 [goblin_toll/flee](../04_Dialogue_Database/goblin_toll.md#node-flee) 「덤불에 숨은 놈까지 다 해도 몇 안 되잖아. 비켜.」 (조건 `goblin_bluffing`; 위협(매력) DC 12 성공) · `data/dialogues/goblin_toll.json:346`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 발자국 `road_tracks` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1824`
 
 **`dead_grushak`**
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) (`grushak` 죽음) · `data/maps/ashbrook_vale.json:705`
-- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) (조건 `goblins_resettled` 그리고 꺼짐(`gw_grushak_guides`) 그리고 꺼짐(`dead_grushak`); `grushak` 죽음) · `data/maps/greyear_warren.json:27`
-- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak_well`) (조건 `goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`); `grushak_well` 죽음) · `data/maps/greyear_warren.json:40`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) (`grushak` 죽음) · `data/maps/ashbrook_vale.json:709`
+- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) (조건 `goblins_resettled` 그리고 꺼짐(`gw_grushak_guides`) 그리고 꺼짐(`dead_grushak`); `grushak` 죽음) · `data/maps/greyear_warren.json:29`
+- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak_well`) (조건 `goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`); `grushak_well` 죽음) · `data/maps/greyear_warren.json:42`
 
 **`grushak_ran`**
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) (`grushak` 물러남(HP 50%)) · `data/maps/ashbrook_vale.json:705`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) (`grushak` 물러남(HP 50%)) · `data/maps/ashbrook_vale.json:709`
 
 ## 단계와 풀이 길
 
@@ -136,12 +136,12 @@ flowchart TD
 
 조건: 깃발 `goblin_toll_passed`
 
-- 대화 [goblin_toll/deal](../04_Dialogue_Database/goblin_toll.md#node-deal) 「상자를 열면 반은 너희 거야. 대신 길을 비켜.」 (조건 `goblin_starving`; 설득(매력) DC 10 성공) → [`goblin_toll_passed`](../10_World_State_and_Flags/flags_ghij.md#goblin_toll_passed) · `data/dialogues/goblin_toll.json:278`
-- 대화 [goblin_toll/fed](../04_Dialogue_Database/goblin_toll.md#node-fed) 「내 식량 나눠 줄게. 지금, 여기서.」 (조건 `goblin_starving`) → [`goblin_toll_passed`](../10_World_State_and_Flags/flags_ghij.md#goblin_toll_passed) · `data/dialogues/goblin_toll.json:299`
-- 대화 [goblin_toll/let_pass](../04_Dialogue_Database/goblin_toll.md#node-let_pass) 「우리끼리 싸워 봐야 둘 다 손해야. 그냥 보내 줘.」 (설득(매력) DC 20(기본 15, 태도 hostile 보정) 성공) → [`goblin_toll_passed`](../10_World_State_and_Flags/flags_ghij.md#goblin_toll_passed) · `data/dialogues/goblin_toll.json:324`
-- 대화 [goblin_toll/flee](../04_Dialogue_Database/goblin_toll.md#node-flee) 「덤불에 숨은 놈까지 다 해도 몇 안 되잖아. 비켜.」 (조건 `goblin_bluffing`; 위협(매력) DC 12 성공) → [`goblin_toll_passed`](../10_World_State_and_Flags/flags_ghij.md#goblin_toll_passed) · `data/dialogues/goblin_toll.json:341`
-- 대화 [goblin_toll/paid](../04_Dialogue_Database/goblin_toll.md#node-paid) 「자, 20닢. 세어 봐. (금화 20닢)」 (금화 20 지불) → [`goblin_toll_passed`](../10_World_State_and_Flags/flags_ghij.md#goblin_toll_passed) · `data/dialogues/goblin_toll.json:389`
-- 대화 [goblin_toll/tl_short_paid](../04_Dialogue_Database/goblin_toll.md#node-tl_short_paid) 「(금화를 꺼낸다)」 (조건 ([종족: gnome] 또는 [종족: halfling] 또는 [종족: dwarf]) 그리고 꺼짐(`tl_short_said`); 금화 10 지불) → [`goblin_toll_passed`](../10_World_State_and_Flags/flags_ghij.md#goblin_toll_passed) · `data/dialogues/goblin_toll.json:519`
+- 대화 [goblin_toll/deal](../04_Dialogue_Database/goblin_toll.md#node-deal) 「상자를 열면 반은 너희 거야. 대신 길을 비켜.」 (조건 `goblin_starving`; 설득(매력) DC 10 성공) → [`goblin_toll_passed`](../10_World_State_and_Flags/flags_ghij.md#goblin_toll_passed) · `data/dialogues/goblin_toll.json:279`
+- 대화 [goblin_toll/fed](../04_Dialogue_Database/goblin_toll.md#node-fed) 「내 식량 나눠 줄게. 지금, 여기서.」 (조건 `goblin_starving`) → [`goblin_toll_passed`](../10_World_State_and_Flags/flags_ghij.md#goblin_toll_passed) · `data/dialogues/goblin_toll.json:300`
+- 대화 [goblin_toll/let_pass](../04_Dialogue_Database/goblin_toll.md#node-let_pass) 「우리끼리 싸워 봐야 둘 다 손해야. 그냥 보내 줘.」 (설득(매력) DC 20(기본 15, 태도 hostile 보정) 성공) → [`goblin_toll_passed`](../10_World_State_and_Flags/flags_ghij.md#goblin_toll_passed) · `data/dialogues/goblin_toll.json:325`
+- 대화 [goblin_toll/flee](../04_Dialogue_Database/goblin_toll.md#node-flee) 「덤불에 숨은 놈까지 다 해도 몇 안 되잖아. 비켜.」 (조건 `goblin_bluffing`; 위협(매력) DC 12 성공) → [`goblin_toll_passed`](../10_World_State_and_Flags/flags_ghij.md#goblin_toll_passed) · `data/dialogues/goblin_toll.json:342`
+- 대화 [goblin_toll/paid](../04_Dialogue_Database/goblin_toll.md#node-paid) 「자, 20닢. 세어 봐. (금화 20닢)」 (금화 20 지불) → [`goblin_toll_passed`](../10_World_State_and_Flags/flags_ghij.md#goblin_toll_passed) · `data/dialogues/goblin_toll.json:390`
+- 대화 [goblin_toll/tl_short_paid](../04_Dialogue_Database/goblin_toll.md#node-tl_short_paid) 「(금화를 꺼낸다)」 (조건 ([종족: gnome] 또는 [종족: halfling] 또는 [종족: dwarf]) 그리고 꺼짐(`tl_short_said`); 금화 10 지불) → [`goblin_toll_passed`](../10_World_State_and_Flags/flags_ghij.md#goblin_toll_passed) · `data/dialogues/goblin_toll.json:520`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +50(맵별 배율 적용); 금화 -20; 금화 -9
 - 시뮬레이션에서 켜짐: alt, black, king, leave, min, seat, side, solo, talk, x_rite, x_walk
 
@@ -153,8 +153,8 @@ flowchart TD
 
 조건: 깃발 `goblins_fed_watch`
 
-- 대화 [goblin_toll/deal](../04_Dialogue_Database/goblin_toll.md#node-deal) 「상자를 열면 반은 너희 거야. 대신 길을 비켜.」 (조건 `goblin_starving`; 설득(매력) DC 10 성공) → [`goblins_fed_watch`](../10_World_State_and_Flags/flags_ghij.md#goblins_fed_watch) · `data/dialogues/goblin_toll.json:282`
-- 대화 [goblin_toll/fed](../04_Dialogue_Database/goblin_toll.md#node-fed) 「내 식량 나눠 줄게. 지금, 여기서.」 (조건 `goblin_starving`) → [`goblins_fed_watch`](../10_World_State_and_Flags/flags_ghij.md#goblins_fed_watch) · `data/dialogues/goblin_toll.json:303`
+- 대화 [goblin_toll/deal](../04_Dialogue_Database/goblin_toll.md#node-deal) 「상자를 열면 반은 너희 거야. 대신 길을 비켜.」 (조건 `goblin_starving`; 설득(매력) DC 10 성공) → [`goblins_fed_watch`](../10_World_State_and_Flags/flags_ghij.md#goblins_fed_watch) · `data/dialogues/goblin_toll.json:283`
+- 대화 [goblin_toll/fed](../04_Dialogue_Database/goblin_toll.md#node-fed) 「내 식량 나눠 줄게. 지금, 여기서.」 (조건 `goblin_starving`) → [`goblins_fed_watch`](../10_World_State_and_Flags/flags_ghij.md#goblins_fed_watch) · `data/dialogues/goblin_toll.json:304`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +50(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: alt, black, king, leave, min, seat, side, solo, talk, x_rite, x_walk
 
@@ -168,8 +168,8 @@ flowchart TD
 
 - 대화 [dead_caravan/a2](../04_Dialogue_Database/dead_caravan.md#node-a2) 「어디 숨겨 둔 게 있어요?」 (조건 꺼짐(`dead_caravan_q2`)) → [`knows_wagon_chest`](../10_World_State_and_Flags/flags_klmn.md#knows_wagon_chest) · `data/dialogues/dead_caravan.json:22`
 - 대화 [dying_merchant/wound](../04_Dialogue_Database/dying_merchant.md#node-wound) 「정신 차려요. 손 치워 봐요, 상처 좀 볼게요.」 → [`knows_wagon_chest`](../10_World_State_and_Flags/flags_klmn.md#knows_wagon_chest) · `data/dialogues/dying_merchant.json:134`
-- 대화 [goblin_toll/hungry](../04_Dialogue_Database/goblin_toll.md#node-hungry) 「너희, 며칠 굶었지?」 (조건 `goblin_starving`) → [`knows_wagon_chest`](../10_World_State_and_Flags/flags_klmn.md#knows_wagon_chest) · `data/dialogues/goblin_toll.json:230`
-- 대화 [goblin_toll/secret](../04_Dialogue_Database/goblin_toll.md#node-secret) 「(속마음 읽기) 네가 정말 원하는 게 뭐지?」 (조건 `thoughts`) → [`knows_wagon_chest`](../10_World_State_and_Flags/flags_klmn.md#knows_wagon_chest) · `data/dialogues/goblin_toll.json:362`
+- 대화 [goblin_toll/hungry](../04_Dialogue_Database/goblin_toll.md#node-hungry) 「너희, 며칠 굶었지?」 (조건 `goblin_starving`) → [`knows_wagon_chest`](../10_World_State_and_Flags/flags_klmn.md#knows_wagon_chest) · `data/dialogues/goblin_toll.json:231`
+- 대화 [goblin_toll/secret](../04_Dialogue_Database/goblin_toll.md#node-secret) 「(속마음 읽기) 네가 정말 원하는 게 뭐지?」 (조건 `thoughts`) → [`knows_wagon_chest`](../10_World_State_and_Flags/flags_klmn.md#knows_wagon_chest) · `data/dialogues/goblin_toll.json:363`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, seat, side, solo, talk, x_erase, x_rite, x_walk
 
 ### ledge
@@ -180,8 +180,8 @@ flowchart TD
 
 조건: 깃발 `knows_brush_goblin`
 
-- 대화 [goblin_toll/flee](../04_Dialogue_Database/goblin_toll.md#node-flee) 「덤불에 숨은 놈까지 다 해도 몇 안 되잖아. 비켜.」 (조건 `goblin_bluffing`; 위협(매력) DC 12 성공) → [`knows_brush_goblin`](../10_World_State_and_Flags/flags_klmn.md#knows_brush_goblin) · `data/dialogues/goblin_toll.json:345`
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 발자국 `road_tracks` (살펴보기 성공) → [`knows_brush_goblin`](../10_World_State_and_Flags/flags_klmn.md#knows_brush_goblin) · `data/maps/ashbrook_vale.json:1817`
+- 대화 [goblin_toll/flee](../04_Dialogue_Database/goblin_toll.md#node-flee) 「덤불에 숨은 놈까지 다 해도 몇 안 되잖아. 비켜.」 (조건 `goblin_bluffing`; 위협(매력) DC 12 성공) → [`knows_brush_goblin`](../10_World_State_and_Flags/flags_klmn.md#knows_brush_goblin) · `data/dialogues/goblin_toll.json:346`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 발자국 `road_tracks` (살펴보기 성공) → [`knows_brush_goblin`](../10_World_State_and_Flags/flags_klmn.md#knows_brush_goblin) · `data/maps/ashbrook_vale.json:1824`
 
 ### peace — 완료
 
@@ -191,8 +191,8 @@ flowchart TD
 
 조건: (깃발 `goblins_fed_watch` 그리고 아님 깃발 `dead_grushak`)
 
-- 대화 [goblin_toll/deal](../04_Dialogue_Database/goblin_toll.md#node-deal) 「상자를 열면 반은 너희 거야. 대신 길을 비켜.」 (조건 `goblin_starving`; 설득(매력) DC 10 성공) → [`goblins_fed_watch`](../10_World_State_and_Flags/flags_ghij.md#goblins_fed_watch) · `data/dialogues/goblin_toll.json:282`
-- 대화 [goblin_toll/fed](../04_Dialogue_Database/goblin_toll.md#node-fed) 「내 식량 나눠 줄게. 지금, 여기서.」 (조건 `goblin_starving`) → [`goblins_fed_watch`](../10_World_State_and_Flags/flags_ghij.md#goblins_fed_watch) · `data/dialogues/goblin_toll.json:303`
+- 대화 [goblin_toll/deal](../04_Dialogue_Database/goblin_toll.md#node-deal) 「상자를 열면 반은 너희 거야. 대신 길을 비켜.」 (조건 `goblin_starving`; 설득(매력) DC 10 성공) → [`goblins_fed_watch`](../10_World_State_and_Flags/flags_ghij.md#goblins_fed_watch) · `data/dialogues/goblin_toll.json:283`
+- 대화 [goblin_toll/fed](../04_Dialogue_Database/goblin_toll.md#node-fed) 「내 식량 나눠 줄게. 지금, 여기서.」 (조건 `goblin_starving`) → [`goblins_fed_watch`](../10_World_State_and_Flags/flags_ghij.md#goblins_fed_watch) · `data/dialogues/goblin_toll.json:304`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +50(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: alt, black, king, leave, min, seat, side, solo, talk, x_rite, x_walk
 - `dead_grushak`이(가) 꺼져 있어야 한다
@@ -205,7 +205,7 @@ flowchart TD
 
 조건: (구역 정리 `south_road` 그리고 아님 깃발 `goblins_fed_watch`)
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 south_road (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:south_road` · `data/maps/ashbrook_vale.json:1450`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 south_road (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:south_road` · `data/maps/ashbrook_vale.json:1455`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 구역 정리 경험치
 - `goblins_fed_watch`이(가) 꺼져 있어야 한다
 

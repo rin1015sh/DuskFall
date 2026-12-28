@@ -3,7 +3,7 @@
 | 항목 | 내용 |
 |---|---|
 | 화자 | 펠릭 / Felik |
-| 인물 | [맨발의 농부](../03_NPC_Database/ashbrook_vale__felik.md) |
+| 인물 | [맨발의 농부](../03_NPC_Database/felik.md) |
 | 상태 | **구현 완료** |
 | 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 | 태도 | indifferent |
@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [맨발의 농부](../03_NPC_Database/ashbrook_vale__felik.md)에게 말 걸기(칸 56,101) | 꺼짐(`bt_done`) | `data/maps/ashbrook_vale.json:568` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [맨발의 농부](../03_NPC_Database/felik.md)에게 말 걸기(칸 56,101) | 꺼짐(`bt_done`) | `data/maps/ashbrook_vale.json:572` |
 
 ## 시작 노드
 
@@ -281,7 +281,7 @@ flowchart TD
 |---|---|
 | [`bt_met`](../10_World_State_and_Flags/flags_abc.md#bt_met) | [하루장터](../02_World_and_Maps/lent_market.md)의 [펠릭](../03_NPC_Database/lent_market__felik_market.md)(`felik_market`) — 인물·적 등장 조건<br>퀘스트 [왼짝 장화](../05_Quest_Database/sq_left_boot.md) — 퀘스트 시작<br>퀘스트 [왼짝 장화](../05_Quest_Database/sq_left_boot.md) — 퀘스트 단계 ask |
 | [`bt_doubt`](../10_World_State_and_Flags/flags_abc.md#bt_doubt) | 퀘스트 [왼짝 장화](../05_Quest_Database/sq_left_boot.md) — 퀘스트 단계 doubt |
-| [`bt_done`](../10_World_State_and_Flags/flags_abc.md#bt_done) | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [맨발의 농부](../03_NPC_Database/ashbrook_vale__felik.md)(`felik`) — 인물·적 등장 조건(꺼져 있어야 함)<br>퀘스트 [왼짝 장화](../05_Quest_Database/sq_left_boot.md) — 퀘스트 단계 done (완료) |
+| [`bt_done`](../10_World_State_and_Flags/flags_abc.md#bt_done) | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [맨발의 농부](../03_NPC_Database/felik.md)(`felik`) — 인물·적 등장 조건(꺼져 있어야 함)<br>퀘스트 [왼짝 장화](../05_Quest_Database/sq_left_boot.md) — 퀘스트 단계 done (완료) |
 | [`bt_fooled`](../10_World_State_and_Flags/flags_abc.md#bt_fooled) | 대화 [sq_felik_market](../04_Dialogue_Database/sq_felik_market.md) — 시작 노드 갈림(let) |
 | [`bt_truth`](../10_World_State_and_Flags/flags_abc.md#bt_truth) | 퀘스트 [왼짝 장화](../05_Quest_Database/sq_left_boot.md) — 퀘스트 단계 truth |
 | [`bt_buried`](../10_World_State_and_Flags/flags_abc.md#bt_buried) | 대화 [sq_felik_market](../04_Dialogue_Database/sq_felik_market.md) — 시작 노드 갈림(buried)<br>퀘스트 [왼짝 장화](../05_Quest_Database/sq_left_boot.md) — 퀘스트 단계 buried (완료) |

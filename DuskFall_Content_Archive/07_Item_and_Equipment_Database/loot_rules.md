@@ -4,93 +4,121 @@
 
 ## 전리품 표
 
-### bag_junk
+### bag_core
 
 몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:5`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
 
+### bag_arms_light
+
+몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:6`
+
+| 아이템 | 확률 | 수량 |
+|---|---|---|
+
+### bag_arms_heavy
+
+몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:7`
+
+| 아이템 | 확률 | 수량 |
+|---|---|---|
+
+### bag_junk
+
+몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:8`
+
+| 아이템 | 확률 | 수량 |
+|---|---|---|
+
 ### bag_kit
 
-몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:28`
+몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:31`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
 
 ### bag_snack
 
-몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:44`
+몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:47`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
 
 ### bag_drink
 
-몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:134`
+몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:137`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
 
 ### bag_meal
 
-몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:179`
+몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:182`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
 
 ### bag_reagent
 
-몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:243`
+몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:246`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
 
 ### bag_scroll_1
 
-몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:257`
+몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:260`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
 
 ### bag_scroll_2
 
-몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:316`
+몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:319`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
 
 ### bag_scroll_3
 
-몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:397`
+몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:400`
+
+| 아이템 | 확률 | 수량 |
+|---|---|---|
+
+### bag_scroll_4
+
+몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:433`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
 
 ### bag_vial
 
-몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:430`
+몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:434`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
 
 ### bag_arrow
 
-몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:458`
+몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:462`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
 
 ### bag_trick
 
-몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:480`
+몬스터 — · 정체 — · 맵 — · `data/content/loot_tables.json:484`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
 
 ### bandits
 
-몬스터 bandit, tithe_collector, bandit_captain, broker_trick, salvage_diver, lasko_dunn · 정체 — · 맵 — · `data/content/loot_tables.json:503`
+몬스터 bandit, tithe_collector, bandit_captain, broker_trick, salvage_diver, lasko_dunn · 정체 — · 맵 — · `data/content/loot_tables.json:507`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -254,7 +282,7 @@
 
 ### captains
 
-몬스터 bandit_captain, goblin_boss, ashcloak_veteran, hourglass_guard, sand_weigher · 정체 — · 맵 — · `data/content/loot_tables.json:555`
+몬스터 bandit_captain, goblin_boss, ashcloak_veteran, hourglass_guard, sand_weigher · 정체 — · 맵 — · `data/content/loot_tables.json:559`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -366,7 +394,7 @@
 
 ### soldiers
 
-몬스터 vartan_guard, ashcloak_knight, ashcloak_veteran, hobgoblin_warrior, sayra_bell, marok_els · 정체 — · 맵 — · `data/content/loot_tables.json:584`
+몬스터 vartan_guard, ashcloak_knight, ashcloak_veteran, hobgoblin_warrior, sayra_bell, marok_els · 정체 — · 맵 — · `data/content/loot_tables.json:588`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -484,7 +512,7 @@
 
 ### vartan_pay
 
-몬스터 vartan_guard, odric_vartan · 정체 — · 맵 — · `data/content/loot_tables.json:628`
+몬스터 vartan_guard, odric_vartan · 정체 — · 맵 — · `data/content/loot_tables.json:632`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -492,7 +520,7 @@
 
 ### clergy
 
-몬스터 priest, priest_acolyte, noon_acolyte, noon_warden, abbot_harun, serei_dahm, cultist, cultist_fanatic · 정체 — · 맵 — · `data/content/loot_tables.json:642`
+몬스터 priest, priest_acolyte, noon_acolyte, noon_warden, abbot_harun, serei_dahm, cultist, cultist_fanatic · 정체 — · 맵 — · `data/content/loot_tables.json:646`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -645,7 +673,7 @@
 
 ### mages
 
-몬스터 dusk_mage, court_mage, osrel · 정체 — · 맵 — · `data/content/loot_tables.json:688`
+몬스터 dusk_mage, court_mage, osrel · 정체 — · 맵 — · `data/content/loot_tables.json:692`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -816,7 +844,7 @@
 
 ### guild
 
-몬스터 hourglass_guard, sand_weigher, debtor_blade, pit_houndmaster, salome_vayne, hadan_slowblade · 정체 — · 맵 — · `data/content/loot_tables.json:739`
+몬스터 hourglass_guard, sand_weigher, debtor_blade, pit_houndmaster, salome_vayne, hadan_slowblade · 정체 — · 맵 — · `data/content/loot_tables.json:743`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -901,7 +929,7 @@
 
 ### poor
 
-몬스터 commoner · 정체 — · 맵 — · `data/content/loot_tables.json:779`
+몬스터 commoner · 정체 — · 맵 — · `data/content/loot_tables.json:783`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1009,7 +1037,7 @@
 
 ### goblins
 
-몬스터 goblin_minion, goblin_warrior, goblin_boss, kobold_warrior · 정체 — · 맵 — · `data/content/loot_tables.json:806`
+몬스터 goblin_minion, goblin_warrior, goblin_boss, kobold_warrior · 정체 — · 맵 — · `data/content/loot_tables.json:810`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1119,7 +1147,7 @@
 
 ### wolves
 
-몬스터 wolf, dire_wolf, worg, companion_wolf · 정체 — · 맵 — · `data/content/loot_tables.json:844`
+몬스터 wolf, dire_wolf, worg, companion_wolf · 정체 — · 맵 — · `data/content/loot_tables.json:848`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1128,7 +1156,7 @@
 
 ### spiders
 
-몬스터 giant_spider · 정체 — · 맵 — · `data/content/loot_tables.json:864`
+몬스터 giant_spider · 정체 — · 맵 — · `data/content/loot_tables.json:868`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1137,7 +1165,7 @@
 
 ### beasts
 
-몬스터 brown_bear, cave_aurochs, giant_badger, panther, saber_toothed_tiger, crested_saurian, owlbear · 정체 — · 맵 — · `data/content/loot_tables.json:881`
+몬스터 brown_bear, cave_aurochs, giant_badger, panther, saber_toothed_tiger, crested_saurian, owlbear · 정체 — · 맵 — · `data/content/loot_tables.json:885`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1147,7 +1175,7 @@
 
 ### dragons
 
-몬스터 wyvern, noonhold_wyvern, young_white_dragon, young_green_dragon, young_red_dragon · 정체 — · 맵 — · `data/content/loot_tables.json:908`
+몬스터 wyvern, noonhold_wyvern, young_white_dragon, young_green_dragon, young_red_dragon · 정체 — · 맵 — · `data/content/loot_tables.json:912`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1183,7 +1211,7 @@
 
 ### undead
 
-몬스터 — · 정체 undead · 맵 — · `data/content/loot_tables.json:939`
+몬스터 — · 정체 undead · 맵 — · `data/content/loot_tables.json:943`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1208,7 +1236,7 @@
 
 ### shades
 
-몬스터 long_shadow, deep_shadow, amber_wraith, warren_shade, dusk_hound · 정체 — · 맵 — · `data/content/loot_tables.json:962`
+몬스터 long_shadow, deep_shadow, amber_wraith, warren_shade, dusk_hound · 정체 — · 맵 — · `data/content/loot_tables.json:966`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1223,7 +1251,7 @@
 
 ### gaolers
 
-몬스터 lg_turnkey, lg_chainman, lg_drowned_convict, lg_bask · 정체 — · 맵 — · `data/content/loot_tables.json:983`
+몬스터 lg_turnkey, lg_chainman, lg_drowned_convict, lg_bask · 정체 — · 맵 — · `data/content/loot_tables.json:987`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1353,7 +1381,7 @@
 
 ### elementals
 
-몬스터 fire_elemental · 정체 — · 맵 — · `data/content/loot_tables.json:1013`
+몬스터 fire_elemental · 정체 — · 맵 — · `data/content/loot_tables.json:1017`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1361,7 +1389,7 @@
 
 ### water
 
-몬스터 water_elemental · 정체 — · 맵 — · `data/content/loot_tables.json:1026`
+몬스터 water_elemental · 정체 — · 맵 — · `data/content/loot_tables.json:1030`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1369,7 +1397,7 @@
 
 ### earth
 
-몬스터 earth_elemental · 정체 — · 맵 — · `data/content/loot_tables.json:1039`
+몬스터 earth_elemental · 정체 — · 맵 — · `data/content/loot_tables.json:1043`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1377,7 +1405,7 @@
 
 ### constructs
 
-몬스터 — · 정체 construct · 맵 — · `data/content/loot_tables.json:1052`
+몬스터 — · 정체 construct · 맵 — · `data/content/loot_tables.json:1056`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1386,7 +1414,7 @@
 
 ### fungi
 
-몬스터 — · 정체 plant · 맵 — · `data/content/loot_tables.json:1069`
+몬스터 — · 정체 plant · 맵 — · `data/content/loot_tables.json:1073`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1394,7 +1422,7 @@
 
 ### hounds
 
-몬스터 glass_hound, star_mite · 정체 — · 맵 — · `data/content/loot_tables.json:1084`
+몬스터 glass_hound, star_mite · 정체 — · 맵 — · `data/content/loot_tables.json:1088`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1402,7 +1430,7 @@
 
 ### ogres
 
-몬스터 ogre, troll, gnoll_warrior, bugbear_warrior · 정체 — · 맵 — · `data/content/loot_tables.json:1098`
+몬스터 ogre, troll, gnoll_warrior, bugbear_warrior · 정체 — · 맵 — · `data/content/loot_tables.json:1102`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1485,7 +1513,7 @@
 
 ### region_hills
 
-몬스터 — · 정체 — · 맵 ashbrook_vale, ember_road, hill_path · `data/content/loot_tables.json:1132`
+몬스터 — · 정체 — · 맵 ashbrook_vale, ember_road, hill_path · `data/content/loot_tables.json:1136`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1493,7 +1521,7 @@
 
 ### region_march
 
-몬스터 — · 정체 — · 맵 vartan_march · `data/content/loot_tables.json:1147`
+몬스터 — · 정체 — · 맵 vartan_march · `data/content/loot_tables.json:1151`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1501,7 +1529,7 @@
 
 ### region_amber
 
-몬스터 — · 정체 — · 맵 amber_fields, amber_garden, seventh_gate, olune_sanctum, house_of_evening · `data/content/loot_tables.json:1160`
+몬스터 — · 정체 — · 맵 amber_fields, amber_garden, seventh_gate, olune_sanctum, house_of_evening · `data/content/loot_tables.json:1164`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1509,7 +1537,7 @@
 
 ### region_bells
 
-몬스터 — · 정체 — · 맵 drowned_bells · `data/content/loot_tables.json:1177`
+몬스터 — · 정체 — · 맵 drowned_bells · `data/content/loot_tables.json:1181`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1517,7 +1545,7 @@
 
 ### region_noon
 
-몬스터 — · 정체 — · 맵 noonhold · `data/content/loot_tables.json:1190`
+몬스터 — · 정체 — · 맵 noonhold · `data/content/loot_tables.json:1194`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1525,7 +1553,7 @@
 
 ### region_stars
 
-몬스터 — · 정체 — · 맵 starwreck, old_observatory · `data/content/loot_tables.json:1203`
+몬스터 — · 정체 — · 맵 starwreck, old_observatory · `data/content/loot_tables.json:1207`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1533,7 +1561,7 @@
 
 ### region_lent
 
-몬스터 — · 정체 — · 맵 lent_market · `data/content/loot_tables.json:1217`
+몬스터 — · 정체 — · 맵 lent_market · `data/content/loot_tables.json:1221`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1541,7 +1569,7 @@
 
 ### region_gaol
 
-몬스터 — · 정체 — · 맵 lightless_gaol · `data/content/loot_tables.json:1230`
+몬스터 — · 정체 — · 맵 lightless_gaol · `data/content/loot_tables.json:1234`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1549,7 +1577,7 @@
 
 ### region_warren
 
-몬스터 — · 정체 — · 맵 greyear_warren · `data/content/loot_tables.json:1243`
+몬스터 — · 정체 — · 맵 greyear_warren · `data/content/loot_tables.json:1247`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1557,7 +1585,7 @@
 
 ### region_king
 
-몬스터 — · 정체 — · 맵 calledan, gnomon · `data/content/loot_tables.json:1256`
+몬스터 — · 정체 — · 맵 calledan, gnomon · `data/content/loot_tables.json:1260`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|
@@ -1565,7 +1593,7 @@
 
 ### humanoids
 
-몬스터 — · 정체 humanoid · 맵 — · `data/content/loot_tables.json:1270`
+몬스터 — · 정체 humanoid · 맵 — · `data/content/loot_tables.json:1274`
 
 | 아이템 | 확률 | 수량 |
 |---|---|---|

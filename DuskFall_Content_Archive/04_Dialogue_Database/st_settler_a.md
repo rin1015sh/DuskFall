@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [밭에 사는 회색귀](../03_NPC_Database/ashbrook_vale__farm_settler_a.md)에게 말 걸기(칸 22,112) | `goblins_resettled` | `data/maps/ashbrook_vale.json:719` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [밭에 사는 회색귀](../03_NPC_Database/ashbrook_vale__farm_settler_a.md)에게 말 걸기(칸 22,112) | `goblins_resettled` | `data/maps/ashbrook_vale.json:723` |
 
 ## 시작 노드
 

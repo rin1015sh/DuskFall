@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 71,95 | `obin` | 중립 | `tc_rebels_free` | [st_obin_march](../04_Dialogue_Database/st_obin_march.md) | `data/maps/vartan_march.json:556` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 71,95 | `obin` | 중립 | `tc_rebels_free` | [st_obin_march](../04_Dialogue_Database/st_obin_march.md) | `data/maps/vartan_march.json:561` |
 
 겉모습: 인형 설정 `{"accent": "#7a7a4a", "hair": "#c8c0b0", "outfit_parts": ["scarf"], "skin": "#d8b090", "tunic": "#6a5a6a", "weapon": "club"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

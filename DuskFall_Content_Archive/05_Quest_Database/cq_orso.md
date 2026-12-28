@@ -163,7 +163,7 @@ flowchart TD
 
 조건: 깃발 `orso_given_to_house`
 
-- 대화 [debt_collector/give_orso](../04_Dialogue_Database/debt_collector.md#node-give_orso) 「[오르소] 이 사람으로 하죠. 오르소요. 반쪽 해도 있어요.」 (조건 [동행: orso]) → [`orso_given_to_house`](../10_World_State_and_Flags/flags_opqr.md#orso_given_to_house) · `data/dialogues/debt_collector.json:127`
+- 대화 [debt_collector/give_orso](../04_Dialogue_Database/debt_collector.md#node-give_orso) 「[오르소] 이 사람으로 하죠. 오르소요. 반쪽 해도 있어요.」 (조건 [동행: orso]) → [`orso_given_to_house`](../10_World_State_and_Flags/flags_opqr.md#orso_given_to_house) · `data/dialogues/debt_collector.json:128`
 
 ### confessed
 

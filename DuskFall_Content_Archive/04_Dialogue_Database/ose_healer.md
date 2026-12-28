@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [치유사 오세](../03_NPC_Database/ose.md)에게 말 걸기(칸 36,119) | `act1_refugees_saved` | `data/maps/amber_fields.json:825` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [치유사 오세](../03_NPC_Database/ose.md)에게 말 걸기(칸 36,119) | `act1_refugees_saved` | `data/maps/amber_fields.json:826` |
 
 ## 시작 노드
 

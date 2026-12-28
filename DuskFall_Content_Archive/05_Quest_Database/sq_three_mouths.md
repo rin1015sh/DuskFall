@@ -107,7 +107,7 @@ flowchart TD
 
 조건: 깃발 `dead_gs_three`
 
-- [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [세 입](../03_NPC_Database/gs_three.md)(`three_mouths`) (조건 꺼짐(`dead_gs_three`); `three_mouths` 죽음) → [`dead_gs_three`](../10_World_State_and_Flags/flags_def.md#dead_gs_three) · `data/maps/giant_stair.json:120`
+- [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [세 입](../03_NPC_Database/gs_three.md)(`three_mouths`) (조건 꺼짐(`dead_gs_three`); `three_mouths` 죽음) → [`dead_gs_three`](../10_World_State_and_Flags/flags_def.md#dead_gs_three) · `data/maps/giant_stair.json:122`
 - 시뮬레이션에서 켜짐: side_fight
 
 ## 닫히는 조건

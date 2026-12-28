@@ -20,10 +20,10 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `lamp_front`) > 해시계탑 정문 광장 | 122,64 | `gate_knight_0` | 중립 | `act3_with_ashcloak` | [calledan_ally_knight](../04_Dialogue_Database/calledan_ally_knight.md) | `data/maps/calledan.json:3580` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `lamp_front`) > 해시계탑 정문 광장 | 122,68 | `gate_knight_1` | 중립 | `act3_with_ashcloak` | [calledan_ally_knight](../04_Dialogue_Database/calledan_ally_knight.md) | `data/maps/calledan.json:3591` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 해시계탑 정문 광장 | 121,66 | `gate_knight_2` | 중립 | `act3_with_ashcloak` | [calledan_ally_knight](../04_Dialogue_Database/calledan_ally_knight.md) | `data/maps/calledan.json:3602` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 해시계탑 정문 광장 | 120,69 | `gate_knight_3` | 중립 | `act3_with_ashcloak` | [calledan_ally_knight](../04_Dialogue_Database/calledan_ally_knight.md) | `data/maps/calledan.json:3613` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `lamp_front`) > 해시계탑 정문 광장 | 122,64 | `gate_knight_0` | 중립 | `act3_with_ashcloak` | [calledan_ally_knight](../04_Dialogue_Database/calledan_ally_knight.md) | `data/maps/calledan.json:3582` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `lamp_front`) > 해시계탑 정문 광장 | 122,68 | `gate_knight_1` | 중립 | `act3_with_ashcloak` | [calledan_ally_knight](../04_Dialogue_Database/calledan_ally_knight.md) | `data/maps/calledan.json:3593` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 해시계탑 정문 광장 | 121,66 | `gate_knight_2` | 중립 | `act3_with_ashcloak` | [calledan_ally_knight](../04_Dialogue_Database/calledan_ally_knight.md) | `data/maps/calledan.json:3604` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 해시계탑 정문 광장 | 120,69 | `gate_knight_3` | 중립 | `act3_with_ashcloak` | [calledan_ally_knight](../04_Dialogue_Database/calledan_ally_knight.md) | `data/maps/calledan.json:3615` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_archer.webp`
 

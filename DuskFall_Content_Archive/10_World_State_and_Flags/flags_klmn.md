@@ -64,8 +64,8 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [goblin_toll/flee](../04_Dialogue_Database/goblin_toll.md#node-flee) 「덤불에 숨은 놈까지 다 해도 몇 안 되잖아. 비켜.」 (조건 `goblin_bluffing`; 위협(매력) DC 12 성공) · `data/dialogues/goblin_toll.json:345`
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 발자국 `road_tracks` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1817`
+- 켬: 대화 [goblin_toll/flee](../04_Dialogue_Database/goblin_toll.md#node-flee) 「덤불에 숨은 놈까지 다 해도 몇 안 되잖아. 비켜.」 (조건 `goblin_bluffing`; 위협(매력) DC 12 성공) · `data/dialogues/goblin_toll.json:346`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 발자국 `road_tracks` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1824`
 - 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 맵 변화 `knows_brush_goblin` — 맵 변화: mark
 - 바꿈: 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 시작
 - 바꿈: 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 단계 ledge
@@ -87,7 +87,7 @@
 
 - 켬: 대화 [recruit_bruna/mark](../04_Dialogue_Database/recruit_bruna.md#node-mark) 「치유사를 찾고 있었어요. 이 손등의 낙인 때문에.」 (조건 꺼짐(`knows_dusk_handprint`)) · `data/dialogues/recruit_bruna.json:20`
 - 켬: 대화 [recruit_bruna_camp/mark](../04_Dialogue_Database/recruit_bruna_camp.md#node-mark) 「치유사를 찾고 있어요. 이 손등의 낙인 때문에.」 (조건 꺼짐(`knows_dusk_handprint`)) · `data/dialogues/recruit_bruna_camp.json:19`
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 장례 기록장 `shrine_register` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1968`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 장례 기록장 `shrine_register` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1975`
 - 바꿈: 대화 [recruit_bruna/laid](../04_Dialogue_Database/recruit_bruna.md#node-laid) 선택지 2 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [recruit_bruna/waiting](../04_Dialogue_Database/recruit_bruna.md#node-waiting) 선택지 5 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [recruit_bruna_camp/greet](../04_Dialogue_Database/recruit_bruna_camp.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
@@ -181,8 +181,8 @@
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
 - 켬: 대화 [ashcloak_ambush/why](../04_Dialogue_Database/ashcloak_ambush.md#node-why) 「왜 우릴 죽이려는 거예요? 우린 이게 뭔지도 몰라요.」 · `data/dialogues/ashcloak_ambush.json:72`
-- 켬: 대화 [ashcloak_ambush/withdraw](../04_Dialogue_Database/ashcloak_ambush.md#node-withdraw) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 성공) · `data/dialogues/ashcloak_ambush.json:253`
-- 켬: 대화 [ashcloak_ambush/fight](../04_Dialogue_Database/ashcloak_ambush.md#node-fight) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 실패) · `data/dialogues/ashcloak_ambush.json:277`
+- 켬: 대화 [ashcloak_ambush/withdraw](../04_Dialogue_Database/ashcloak_ambush.md#node-withdraw) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 성공) · `data/dialogues/ashcloak_ambush.json:254`
+- 켬: 대화 [ashcloak_ambush/fight](../04_Dialogue_Database/ashcloak_ambush.md#node-fight) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 실패) · `data/dialogues/ashcloak_ambush.json:278`
 - 켬: [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 재망토 가방 `ashcloak_orders` (살펴보기 성공) · `data/maps/ember_road.json:1037`
 - 바꿈: 대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 5 — 선택지 조건
 - 바꿈: 퀘스트 [반해 낙인](../05_Quest_Database/mq_halfsun.md) — 퀘스트 단계 name
@@ -195,8 +195,8 @@
 
 - 켬: 대화 [dead_caravan/a2](../04_Dialogue_Database/dead_caravan.md#node-a2) 「어디 숨겨 둔 게 있어요?」 (조건 꺼짐(`dead_caravan_q2`)) · `data/dialogues/dead_caravan.json:22`
 - 켬: 대화 [dying_merchant/wound](../04_Dialogue_Database/dying_merchant.md#node-wound) 「정신 차려요. 손 치워 봐요, 상처 좀 볼게요.」 · `data/dialogues/dying_merchant.json:134`
-- 켬: 대화 [goblin_toll/hungry](../04_Dialogue_Database/goblin_toll.md#node-hungry) 「너희, 며칠 굶었지?」 (조건 `goblin_starving`) · `data/dialogues/goblin_toll.json:230`
-- 켬: 대화 [goblin_toll/secret](../04_Dialogue_Database/goblin_toll.md#node-secret) 「(속마음 읽기) 네가 정말 원하는 게 뭐지?」 (조건 `thoughts`) · `data/dialogues/goblin_toll.json:362`
+- 켬: 대화 [goblin_toll/hungry](../04_Dialogue_Database/goblin_toll.md#node-hungry) 「너희, 며칠 굶었지?」 (조건 `goblin_starving`) · `data/dialogues/goblin_toll.json:231`
+- 켬: 대화 [goblin_toll/secret](../04_Dialogue_Database/goblin_toll.md#node-secret) 「(속마음 읽기) 네가 정말 원하는 게 뭐지?」 (조건 `thoughts`) · `data/dialogues/goblin_toll.json:363`
 - 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 맵 변화 `knows_wagon_chest` — 맵 변화: mark
 - 바꿈: 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 시작
 - 바꿈: 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 단계 chest
@@ -217,13 +217,13 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_a` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4121`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_b` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4146`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_c` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4171`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_d` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4196`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_e` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4221`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_f` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4246`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_g` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4271`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_a` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4124`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_b` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4149`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_c` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4174`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_d` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4199`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_e` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4224`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_f` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4249`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_g` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4274`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_0` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_1` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_2` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
@@ -424,7 +424,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [tithe_night/leonic_defy](../04_Dialogue_Database/tithe_night.md#node-leonic_defy) 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 (조건 [동행: leonic]; 설득(매력) DC 12 성공) · `data/dialogues/tithe_night.json:36`
+- 켬: 대화 [tithe_night/leonic_defy](../04_Dialogue_Database/tithe_night.md#node-leonic_defy) 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 (조건 [동행: leonic]; 설득(매력) DC 12 성공) · `data/dialogues/tithe_night.json:37`
 - 바꿈: 대화 [camp_leonic_act1/greet](../04_Dialogue_Database/camp_leonic_act1.md#node-greet) 선택지 2 — 선택지 조건
 - 바꿈: 대화 [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) — 시작 노드 갈림(after_defied)
 - 바꿈: 퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 defied
@@ -615,7 +615,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: x_rite
 
-- 켬: 대화 [tithe_night/told_shadow](../04_Dialogue_Database/tithe_night.md#node-told_shadow) 「따님 그림자가 반 박자 늦더라고요. 이 사람들 앞에서 이유를 말해 볼까요?」 (조건 `leonic_pact_glimpsed` 그리고 꺼짐([동행: leonic]) 그리고 꺼짐(`leonic_recruited`)) · `data/dialogues/tithe_night.json:50`
+- 켬: 대화 [tithe_night/told_shadow](../04_Dialogue_Database/tithe_night.md#node-told_shadow) 「따님 그림자가 반 박자 늦더라고요. 이 사람들 앞에서 이유를 말해 볼까요?」 (조건 `leonic_pact_glimpsed` 그리고 꺼짐([동행: leonic]) 그리고 꺼짐(`leonic_recruited`)) · `data/dialogues/tithe_night.json:52`
 - 바꿈: 대화 [recruit_leonic/after_saved](../04_Dialogue_Database/recruit_leonic.md#node-after_saved) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [recruit_leonic/after_saved](../04_Dialogue_Database/recruit_leonic.md#node-after_saved) 선택지 3 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [recruit_leonic/after_saved](../04_Dialogue_Database/recruit_leonic.md#node-after_saved) 선택지 4 — 선택지 조건(꺼져 있어야 함)
@@ -632,7 +632,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [tithe_night/leonic_stays](../04_Dialogue_Database/tithe_night.md#node-leonic_stays) 「레오닉, 아버지 말씀대로 해요. 이천 명이 걸렸어요.」 (조건 [동행: leonic]) · `data/dialogues/tithe_night.json:37`
+- 켬: 대화 [tithe_night/leonic_stays](../04_Dialogue_Database/tithe_night.md#node-leonic_stays) 「레오닉, 아버지 말씀대로 해요. 이천 명이 걸렸어요.」 (조건 [동행: leonic]) · `data/dialogues/tithe_night.json:38`
 - 바꿈: 대화 [camp_leonic_act1/greet](../04_Dialogue_Database/camp_leonic_act1.md#node-greet) 선택지 3 — 선택지 조건
 - 바꿈: 대화 [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) — 시작 노드 갈림(after_stood)
 - 바꿈: 퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 stood
@@ -944,7 +944,7 @@
 
 - 켬: 대화 [lg_well/answer](../04_Dialogue_Database/lg_well.md#node-answer) 선택지 1 「(밧줄을 살핀다)」 · `data/dialogues/lg_well.json:12`
 - 켬: 대화 [lg_well/listen](../04_Dialogue_Database/lg_well.md#node-listen) 선택지 1 「(밧줄을 살핀다)」 · `data/dialogues/lg_well.json:13`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 살펴보기 탑 마당의 마른 우물 `gaol_well_look` (살펴보기 성공) · `data/maps/calledan.json:4660`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 살펴보기 탑 마당의 마른 우물 `gaol_well_look` (살펴보기 성공) · `data/maps/calledan.json:4664`
 - 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 시작
 - 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 listen
 
@@ -1489,9 +1489,9 @@
 - 켬: 대화 [lm_berge/debt](../04_Dialogue_Database/lm_berge.md#node-debt) 선택지 1 「관중석이 다 들었어요. 딴말하기 없기예요.」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`lm_market_freed`)) · `data/dialogues/lm_berge.json:18`
 - 켬: 대화 [lm_dariya/burn](../04_Dialogue_Database/lm_dariya.md#node-burn) 「(빚 장부를 건넨다)」 (조건 `lm_ledger` 그리고 꺼짐(`lm_dariya_free`)) · `data/dialogues/lm_dariya.json:17`
 - 켬: 대화 [lm_dariya/void](../04_Dialogue_Database/lm_dariya.md#node-void) · `data/dialogues/lm_dariya.json:18`
-- 켬: 대화 [lm_salome/paid](../04_Dialogue_Database/lm_salome.md#node-paid) 선택지 1 「(등을 받아 다리야에게 보낸다)」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`)) · `data/dialogues/lm_salome.json:41`
-- 켬: 대화 [lm_salome/loophole](../04_Dialogue_Database/lm_salome.md#node-loophole) 선택지 1 「(받아들인다)」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 `lm_loophole`) · `data/dialogues/lm_salome.json:44`
-- 켬: 대화 [lm_salome/loophole](../04_Dialogue_Database/lm_salome.md#node-loophole) 선택지 2 「조용히 있겠다고는 안 했어요.」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 `lm_loophole`) · `data/dialogues/lm_salome.json:45`
+- 켬: 대화 [lm_salome/paid](../04_Dialogue_Database/lm_salome.md#node-paid) 선택지 1 「(등을 받아 다리야에게 보낸다)」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`)) · `data/dialogues/lm_salome.json:42`
+- 켬: 대화 [lm_salome/loophole](../04_Dialogue_Database/lm_salome.md#node-loophole) 선택지 1 「(받아들인다)」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 `lm_loophole`) · `data/dialogues/lm_salome.json:45`
+- 켬: 대화 [lm_salome/loophole](../04_Dialogue_Database/lm_salome.md#node-loophole) 선택지 2 「조용히 있겠다고는 안 했어요.」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 `lm_loophole`) · `data/dialogues/lm_salome.json:46`
 - 바꿈: 대화 [lm_berge/prize](../04_Dialogue_Database/lm_berge.md#node-prize) 선택지 4 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [lm_dariya](../04_Dialogue_Database/lm_dariya.md) — 시작 노드 갈림(thanks)
 - 바꿈: 대화 [lm_dariya](../04_Dialogue_Database/lm_dariya.md) — 시작 노드 갈림(still)
@@ -1514,15 +1514,15 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [lm_salome/loophole](../04_Dialogue_Database/lm_salome.md#node-loophole) 선택지 1 「(받아들인다)」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 `lm_loophole`) · `data/dialogues/lm_salome.json:44`
-- 켬: 대화 [lm_salome/loophole](../04_Dialogue_Database/lm_salome.md#node-loophole) 선택지 2 「조용히 있겠다고는 안 했어요.」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 `lm_loophole`) · `data/dialogues/lm_salome.json:45`
+- 켬: 대화 [lm_salome/loophole](../04_Dialogue_Database/lm_salome.md#node-loophole) 선택지 1 「(받아들인다)」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 `lm_loophole`) · `data/dialogues/lm_salome.json:45`
+- 켬: 대화 [lm_salome/loophole](../04_Dialogue_Database/lm_salome.md#node-loophole) 선택지 2 「조용히 있겠다고는 안 했어요.」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 `lm_loophole`) · `data/dialogues/lm_salome.json:46`
 - 바꿈: 퀘스트 [빌린 하루](../05_Quest_Database/sq_borrowed_day.md) — 퀘스트 단계 loophole (완료)
 
 ## lm_dariya_lost
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [lm_salome/sold](../04_Dialogue_Database/lm_salome.md#node-sold) 선택지 1 「(금화를 챙긴다)」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`)) · `data/dialogues/lm_salome.json:48`
+- 켬: 대화 [lm_salome/sold](../04_Dialogue_Database/lm_salome.md#node-sold) 선택지 1 「(금화를 챙긴다)」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`)) · `data/dialogues/lm_salome.json:49`
 - 바꿈: 대화 [lm_berge/prize](../04_Dialogue_Database/lm_berge.md#node-prize) 선택지 4 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [lm_orven](../04_Dialogue_Database/lm_orven.md) — 시작 노드 갈림(lost)
 - 바꿈: 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
@@ -1561,7 +1561,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [lm_salome/paid](../04_Dialogue_Database/lm_salome.md#node-paid) 선택지 1 「(등을 받아 다리야에게 보낸다)」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`)) · `data/dialogues/lm_salome.json:41`
+- 켬: 대화 [lm_salome/paid](../04_Dialogue_Database/lm_salome.md#node-paid) 선택지 1 「(등을 받아 다리야에게 보낸다)」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`)) · `data/dialogues/lm_salome.json:42`
 - 바꿈: 퀘스트 [빌린 하루](../05_Quest_Database/sq_borrowed_day.md) — 퀘스트 단계 paid (완료)
 - 바꿈: 사건 장부 `d_lm_dariya_paid` — 사건 장부
 
@@ -1640,19 +1640,21 @@
 
 이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [lm_salome/half](../04_Dialogue_Database/lm_salome.md#node-half) 「삼백은 아무도 못 갚아요. 못 받을 삼백보다 받을 백오십이 낫죠.」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`); 설득(매력) DC 15 성공) · `data/dialogues/lm_salome.json:32`
+- 켬: 대화 [lm_salome/half](../04_Dialogue_Database/lm_salome.md#node-half) 「삼백은 아무도 못 갚아요. 못 받을 삼백보다 받을 백오십이 낫죠.」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`); 설득(매력) DC 15 성공) · `data/dialogues/lm_salome.json:33`
 - 바꾸는 것 없음
 
 ## lm_hall_pass
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [lm_salome/inform](../04_Dialogue_Database/lm_salome.md#node-inform) 선택지 1 「(받는다)」 (조건 `lm_heist_known` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_kept`) 그리고 꺼짐(`lm_heist_sold`) 그리고 꺼짐(`lm_first_hour`)) · `data/dialogues/lm_salome.json:51`
-- 켬: 대화 [lm_salome/giveback](../04_Dialogue_Database/lm_salome.md#node-giveback) 선택지 1 「(받는다)」 (조건 `lm_first_hour` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_sold`)) · `data/dialogues/lm_salome.json:54`
-- 켬: 대화 [lm_salome/share](../04_Dialogue_Database/lm_salome.md#node-share) 선택지 1 「(인장을 목에 건다)」 (조건 (`lm_nail` 또는 `lm_sift_seen` 또는 `lm_bern_told`) 그리고 꺼짐(`lm_share`)) · `data/dialogues/lm_salome.json:67`
+- 켬: 대화 [lm_salome/inform](../04_Dialogue_Database/lm_salome.md#node-inform) 선택지 1 「(받는다)」 (조건 `lm_heist_known` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_kept`) 그리고 꺼짐(`lm_heist_sold`) 그리고 꺼짐(`lm_first_hour`)) · `data/dialogues/lm_salome.json:52`
+- 켬: 대화 [lm_salome/giveback](../04_Dialogue_Database/lm_salome.md#node-giveback) 선택지 1 「(받는다)」 (조건 `lm_first_hour` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_sold`)) · `data/dialogues/lm_salome.json:55`
+- 켬: 대화 [lm_salome/share](../04_Dialogue_Database/lm_salome.md#node-share) 선택지 1 「(인장을 목에 건다)」 (조건 (`lm_nail` 또는 `lm_sift_seen` 또는 `lm_bern_told`) 그리고 꺼짐(`lm_share`)) · `data/dialogues/lm_salome.json:68`
 - 켬: 대화 [lm_vello/pass](../04_Dialogue_Database/lm_vello.md#node-pass) 선택지 1 「(통행패를 챙긴다)」 (조건 꺼짐(`lm_hall_pass`); 기만(매력) DC 14 성공) · `data/dialogues/lm_vello.json:11`
 - 바꿈: 대화 [lm_vello/greet](../04_Dialogue_Database/lm_vello.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [lm_vello/greet](../04_Dialogue_Database/lm_vello.md#node-greet) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_vello/greet](../04_Dialogue_Database/lm_vello.md#node-greet) 선택지 8 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_vello/greet](../04_Dialogue_Database/lm_vello.md#node-greet) 선택지 9 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 출입 제한 구역 `hall_upper` — 출입 허락 조건
 - 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 출입 제한 구역 `vault_front` — 출입 허락 조건
 - 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 출입 제한 구역 `hall_vault` — 출입 허락 조건
@@ -1661,7 +1663,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 모래가 묻은 이정표 `lent_market_sign` (살펴보기 성공) · `data/maps/amber_fields.json:3487`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 모래가 묻은 이정표 `lent_market_sign` (살펴보기 성공) · `data/maps/amber_fields.json:3491`
 - 바꾸는 것 없음
 
 ## lm_heist_gift
@@ -1715,8 +1717,8 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [lm_salome/inform](../04_Dialogue_Database/lm_salome.md#node-inform) 선택지 1 「(받는다)」 (조건 `lm_heist_known` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_kept`) 그리고 꺼짐(`lm_heist_sold`) 그리고 꺼짐(`lm_first_hour`)) · `data/dialogues/lm_salome.json:51`
-- 켬: 대화 [lm_salome/giveback](../04_Dialogue_Database/lm_salome.md#node-giveback) 선택지 1 「(받는다)」 (조건 `lm_first_hour` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_sold`)) · `data/dialogues/lm_salome.json:54`
+- 켬: 대화 [lm_salome/inform](../04_Dialogue_Database/lm_salome.md#node-inform) 선택지 1 「(받는다)」 (조건 `lm_heist_known` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_kept`) 그리고 꺼짐(`lm_heist_sold`) 그리고 꺼짐(`lm_first_hour`)) · `data/dialogues/lm_salome.json:52`
+- 켬: 대화 [lm_salome/giveback](../04_Dialogue_Database/lm_salome.md#node-giveback) 선택지 1 「(받는다)」 (조건 `lm_first_hour` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_sold`)) · `data/dialogues/lm_salome.json:55`
 - 바꿈: 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 4 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [lm_salome/partner](../04_Dialogue_Database/lm_salome.md#node-partner) 선택지 2 — 선택지 조건(꺼져 있어야 함)
@@ -1968,8 +1970,8 @@
 
 이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [lm_salome/loophole](../04_Dialogue_Database/lm_salome.md#node-loophole) 선택지 2 「조용히 있겠다고는 안 했어요.」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 `lm_loophole`) · `data/dialogues/lm_salome.json:45`
-- 켬: 대화 [lm_salome/warned](../04_Dialogue_Database/lm_salome.md#node-warned) 선택지 1 「(돌아선다)」 (조건 (`lm_nail` 또는 `lm_sift_seen` 또는 `lm_bern_told`) 그리고 꺼짐(`lm_share`)) · `data/dialogues/lm_salome.json:70`
+- 켬: 대화 [lm_salome/loophole](../04_Dialogue_Database/lm_salome.md#node-loophole) 선택지 2 「조용히 있겠다고는 안 했어요.」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 `lm_loophole`) · `data/dialogues/lm_salome.json:46`
+- 켬: 대화 [lm_salome/warned](../04_Dialogue_Database/lm_salome.md#node-warned) 선택지 1 「(돌아선다)」 (조건 (`lm_nail` 또는 `lm_sift_seen` 또는 `lm_bern_told`) 그리고 꺼짐(`lm_share`)) · `data/dialogues/lm_salome.json:71`
 - 바꾸는 것 없음
 
 ## lm_sand_burned
@@ -2030,7 +2032,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [lm_salome/share](../04_Dialogue_Database/lm_salome.md#node-share) 선택지 1 「(인장을 목에 건다)」 (조건 (`lm_nail` 또는 `lm_sift_seen` 또는 `lm_bern_told`) 그리고 꺼짐(`lm_share`)) · `data/dialogues/lm_salome.json:67`
+- 켬: 대화 [lm_salome/share](../04_Dialogue_Database/lm_salome.md#node-share) 선택지 1 「(인장을 목에 건다)」 (조건 (`lm_nail` 또는 `lm_sift_seen` 또는 `lm_bern_told`) 그리고 꺼짐(`lm_share`)) · `data/dialogues/lm_salome.json:68`
 - 바꿈: 대화 [lm_bern](../04_Dialogue_Database/lm_bern.md) — 시작 노드 갈림(signed)
 - 바꿈: 대화 [lm_bern/again](../04_Dialogue_Database/lm_bern.md#node-again) 선택지 1 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [lm_folk_0](../04_Dialogue_Database/lm_folk_0.md) — 시작 노드 갈림(share)
@@ -2078,8 +2080,8 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [lm_salome/inform](../04_Dialogue_Database/lm_salome.md#node-inform) 선택지 1 「(받는다)」 (조건 `lm_heist_known` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_kept`) 그리고 꺼짐(`lm_heist_sold`) 그리고 꺼짐(`lm_first_hour`)) · `data/dialogues/lm_salome.json:51`
-- 켬: 대화 [lm_salome/giveback](../04_Dialogue_Database/lm_salome.md#node-giveback) 선택지 1 「(받는다)」 (조건 `lm_first_hour` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_sold`)) · `data/dialogues/lm_salome.json:54`
+- 켬: 대화 [lm_salome/inform](../04_Dialogue_Database/lm_salome.md#node-inform) 선택지 1 「(받는다)」 (조건 `lm_heist_known` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_kept`) 그리고 꺼짐(`lm_heist_sold`) 그리고 꺼짐(`lm_first_hour`)) · `data/dialogues/lm_salome.json:52`
+- 켬: 대화 [lm_salome/giveback](../04_Dialogue_Database/lm_salome.md#node-giveback) 선택지 1 「(받는다)」 (조건 `lm_first_hour` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_sold`)) · `data/dialogues/lm_salome.json:55`
 - 켬: [하루장터](../02_World_and_Maps/lent_market.md)의 [거간꾼 트릭](../03_NPC_Database/trick.md)(`trick`) (조건 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`); `trick` 죽음(death_flags)) · `data/maps/lent_market.json:280`
 - 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [거간꾼 트릭](../03_NPC_Database/trick.md)(`trick`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [트릭의 칼잡이](../03_NPC_Database/lent_market__trick_knife_0.md)(`trick_knife_0`) — 인물·적 등장 조건(꺼져 있어야 함)
@@ -3672,7 +3674,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 살펴보기 열린 지하 계단 `library_stair_look` (살펴보기 성공) · `data/maps/calledan.json:4681`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 살펴보기 열린 지하 계단 `library_stair_look` (살펴보기 성공) · `data/maps/calledan.json:4685`
 - 바꾸는 것 없음
 
 ## nl_void

@@ -7,8 +7,8 @@
 | 상태 | **구현 완료** |
 | 맵 | [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 | 태도 | indifferent |
-| 규모 | 노드 6 · 선택지 8(조건 3, 판정 1) · 끝 2 |
-| 실행 확인 | 엔진에서 선택지 8/8 실행, 줄거리 시뮬레이션이 노드 3/6 방문 |
+| 규모 | 노드 6 · 선택지 9(조건 4, 판정 1) · 끝 2 |
+| 실행 확인 | 엔진에서 선택지 9/9 실행, 줄거리 시뮬레이션이 노드 3/6 방문 |
 | 원본 | `data/dialogues/nh_yol.json` |
 | 기획 메모(원본 note_ko) | 스스로 타러 온 사람. 헤스타의 샌들, 증거, 설득 가운데 하나로 마음을 돌린다. 하룬과 손잡으면 정오에 든다(nh_yol_burned). |
 
@@ -46,6 +46,7 @@ flowchart TD
   n0 -.->|"3. 실패: 거기서 나온 사람은 하나도 없어요…"| n3
   n0 -->|"🔒4. 원장은 이제 없어요. 차례도 없고…"| n2
   n0 -->|"5. 타고 싶으면 타세요. 안 말려요."| n4
+  n0 -->|"🔒6. 욜, 일어나요. 내려가서 헤스타한…"| n2
   classDef fight fill:#7a2f2f,color:#fff
   classDef fin fill:#2f4f3f,color:#fff
   classDef dead fill:#555,color:#ddd,stroke-dasharray:4
@@ -66,6 +67,7 @@ flowchart TD
 | 3 | 거기서 나온 사람은 하나도 없어요. 같이 내려가요. | 🎲 설득(매력) DC 13 | 성공 → [proof](#node-proof)<br>실패 → [no](#node-no) | 구현 완료 — 엔진 실행 | `10` |
 | 4 | 원장은 이제 없어요. 차례도 없고요. | `nh_harun_down` | → [proof](#node-proof)<br>대답(도착 글 대신): 욜이 천천히 당신을 돌아봅니다. 「[surprise]…그럼 내 정오는 안 오는 거요?[/surprise]」 그는 헐어 버린 손등을 한참 들여다보다가 소매를 내립니다. 「[tired][slow]이대로 사는 수밖에 없겠군.[/slow] 그 사람은 늘 그러라고 했는데. …내려가겠소.[/tired]」 | 구현 완료 — 엔진 실행 | `10` |
 | 5 | 타고 싶으면 타세요. 안 말려요. | — | → [leave](#node-leave) | 구현 완료 — 엔진 실행 | `10` |
+| 6 | 욜, 일어나요. 내려가서 헤스타한테 얼굴부터 보여 줘요. | `suggested` | → [proof](#node-proof) | 구현 완료 — 엔진 실행 | `10` |
 
 ### node hesta
 

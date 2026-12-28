@@ -169,7 +169,7 @@ flowchart TD
 
 조건: 깃발 `lm_dariya_paid`
 
-- 대화 [lm_salome/paid](../04_Dialogue_Database/lm_salome.md#node-paid) 선택지 1 「(등을 받아 다리야에게 보낸다)」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`)) → [`lm_dariya_paid`](../10_World_State_and_Flags/flags_klmn.md#lm_dariya_paid) · `data/dialogues/lm_salome.json:41`
+- 대화 [lm_salome/paid](../04_Dialogue_Database/lm_salome.md#node-paid) 선택지 1 「(등을 받아 다리야에게 보낸다)」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`)) → [`lm_dariya_paid`](../10_World_State_and_Flags/flags_klmn.md#lm_dariya_paid) · `data/dialogues/lm_salome.json:42`
 
 ### loophole — 완료
 
@@ -179,8 +179,8 @@ flowchart TD
 
 조건: 깃발 `lm_dariya_loophole`
 
-- 대화 [lm_salome/loophole](../04_Dialogue_Database/lm_salome.md#node-loophole) 선택지 1 「(받아들인다)」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 `lm_loophole`) → [`lm_dariya_loophole`](../10_World_State_and_Flags/flags_klmn.md#lm_dariya_loophole) · `data/dialogues/lm_salome.json:44`
-- 대화 [lm_salome/loophole](../04_Dialogue_Database/lm_salome.md#node-loophole) 선택지 2 「조용히 있겠다고는 안 했어요.」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 `lm_loophole`) → [`lm_dariya_loophole`](../10_World_State_and_Flags/flags_klmn.md#lm_dariya_loophole) · `data/dialogues/lm_salome.json:45`
+- 대화 [lm_salome/loophole](../04_Dialogue_Database/lm_salome.md#node-loophole) 선택지 1 「(받아들인다)」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 `lm_loophole`) → [`lm_dariya_loophole`](../10_World_State_and_Flags/flags_klmn.md#lm_dariya_loophole) · `data/dialogues/lm_salome.json:45`
+- 대화 [lm_salome/loophole](../04_Dialogue_Database/lm_salome.md#node-loophole) 선택지 2 「조용히 있겠다고는 안 했어요.」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 `lm_loophole`) → [`lm_dariya_loophole`](../10_World_State_and_Flags/flags_klmn.md#lm_dariya_loophole) · `data/dialogues/lm_salome.json:46`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +40(맵별 배율 적용)
 
 ### stolen — 완료
@@ -223,7 +223,7 @@ flowchart TD
 
 조건: 깃발 `lm_dariya_lost`
 
-- 대화 [lm_salome/sold](../04_Dialogue_Database/lm_salome.md#node-sold) 선택지 1 「(금화를 챙긴다)」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`)) → [`lm_dariya_lost`](../10_World_State_and_Flags/flags_klmn.md#lm_dariya_lost) · `data/dialogues/lm_salome.json:48`
+- 대화 [lm_salome/sold](../04_Dialogue_Database/lm_salome.md#node-sold) 선택지 1 「(금화를 챙긴다)」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`)) → [`lm_dariya_lost`](../10_World_State_and_Flags/flags_klmn.md#lm_dariya_lost) · `data/dialogues/lm_salome.json:49`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 금화 +150
 
 ### dead_dariya — 실패
@@ -234,8 +234,8 @@ flowchart TD
 
 조건: 깃발 `dead_dariya`
 
-- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya_square`) (조건 `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`); `dariya_square` 죽음) → [`dead_dariya`](../10_World_State_and_Flags/flags_def.md#dead_dariya) · `data/maps/calledan.json:3660`
-- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya_gate`) (조건 `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 (`act3_with_ashcloak` 또는 `act3_with_house` 또는 `act3_alone` 또는 `square_passed`); `dariya_gate` 죽음) → [`dead_dariya`](../10_World_State_and_Flags/flags_def.md#dead_dariya) · `data/maps/calledan.json:3684`
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya_square`) (조건 `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`); `dariya_square` 죽음) → [`dead_dariya`](../10_World_State_and_Flags/flags_def.md#dead_dariya) · `data/maps/calledan.json:3662`
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya_gate`) (조건 `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 (`act3_with_ashcloak` 또는 `act3_with_house` 또는 `act3_alone` 또는 `square_passed`); `dariya_gate` 죽음) → [`dead_dariya`](../10_World_State_and_Flags/flags_def.md#dead_dariya) · `data/maps/calledan.json:3686`
 - [하루장터](../02_World_and_Maps/lent_market.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya`) (조건 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`); `dariya` 죽음) → [`dead_dariya`](../10_World_State_and_Flags/flags_def.md#dead_dariya) · `data/maps/lent_market.json:242`
 
 ## 닫히는 조건

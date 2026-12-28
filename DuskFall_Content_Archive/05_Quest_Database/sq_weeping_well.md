@@ -9,14 +9,14 @@
 | 갈래 | 지역·곁가지 퀘스트 |
 | 상태 | **구현 완료** |
 | 시작하게 하는 인물 | 인물이 아닌 사건·살펴보기로 시작 |
-| 관련 인물 | [간장독 할머니](../03_NPC_Database/amber_fields__denna_mill.md), [간장독 할머니](../03_NPC_Database/vartan_march__denna.md) |
+| 관련 인물 | [간장독 할머니](../03_NPC_Database/denna.md) |
 | 맵 | [바르탄 영지](../02_World_and_Maps/vartan_march.md), [호박 평원](../02_World_and_Maps/amber_fields.md) |
 | 끝나는 단계 | `done` |
 | 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
 | 완료 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk에서 완료 깃발이 켜짐 |
-| 원본 | `data/content/quests.json:567` |
+| 원본 | `data/content/quests.json:572` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
 

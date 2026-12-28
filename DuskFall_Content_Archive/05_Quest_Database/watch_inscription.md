@@ -92,7 +92,7 @@ flowchart TD
 
 **대화 태그 `border_stone_read`**
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 국경 표석 `border_stone` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1833`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 국경 표석 `border_stone` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1840`
 
 ## 단계와 풀이 길
 
@@ -124,7 +124,7 @@ flowchart TD
 
 조건: 깃발 `isern_asked`
 
-- 대화 [recruit_isern/offer](../04_Dialogue_Database/recruit_isern.md#node-offer) 「같이 갈래요? 혼자 있기엔 위험한 데예요.」 (조건 꺼짐(`isern_asked`)) → [`isern_asked`](../10_World_State_and_Flags/flags_ghij.md#isern_asked) · `data/dialogues/recruit_isern.json:57`
+- 대화 [recruit_isern/offer](../04_Dialogue_Database/recruit_isern.md#node-offer) 「같이 갈래요? 혼자 있기엔 위험한 데예요.」 (조건 꺼짐(`isern_asked`)) → [`isern_asked`](../10_World_State_and_Flags/flags_ghij.md#isern_asked) · `data/dialogues/recruit_isern.json:59`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
 ### line_shrine
@@ -135,7 +135,7 @@ flowchart TD
 
 조건: 대화 태그 `isern_line_shrine`
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 글자가 있는 디딤돌 `isern_line_a` (살펴보기 성공) → [`isern_line_shrine`](../10_World_State_and_Flags/flags_ghij.md#isern_line_shrine) · `data/maps/ashbrook_vale.json:1854`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 글자가 있는 디딤돌 `isern_line_a` (살펴보기 성공) → [`isern_line_shrine`](../10_World_State_and_Flags/flags_ghij.md#isern_line_shrine) · `data/maps/ashbrook_vale.json:1861`
 
 ### line_farm
 
@@ -145,7 +145,7 @@ flowchart TD
 
 조건: 대화 태그 `isern_line_farm`
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 농가 울타리의 고임돌 `isern_line_b` (살펴보기 성공) → [`isern_line_farm`](../10_World_State_and_Flags/flags_ghij.md#isern_line_farm) · `data/maps/ashbrook_vale.json:1868`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 농가 울타리의 고임돌 `isern_line_b` (살펴보기 성공) → [`isern_line_farm`](../10_World_State_and_Flags/flags_ghij.md#isern_line_farm) · `data/maps/ashbrook_vale.json:1875`
 
 ### line_bridge
 
@@ -155,7 +155,7 @@ flowchart TD
 
 조건: 대화 태그 `isern_line_bridge`
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 다리 옆 빨랫돌 `isern_line_c` (살펴보기 성공) → [`isern_line_bridge`](../10_World_State_and_Flags/flags_ghij.md#isern_line_bridge) · `data/maps/ashbrook_vale.json:1882`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 다리 옆 빨랫돌 `isern_line_c` (살펴보기 성공) → [`isern_line_bridge`](../10_World_State_and_Flags/flags_ghij.md#isern_line_bridge) · `data/maps/ashbrook_vale.json:1889`
 
 ### done — 완료
 
@@ -165,8 +165,8 @@ flowchart TD
 
 조건: 깃발 `isern_lines_done`
 
-- 대화 [recruit_isern/whole](../04_Dialogue_Database/recruit_isern.md#node-whole) 「세 줄이 다 모였어요. 이제 뭐라고 읽혀요?」 (조건 `isern_got_shrine` 그리고 `isern_got_farm` 그리고 `isern_got_bridge` 그리고 꺼짐([마음이 상함(호감 0 미만): isern])) → [`isern_lines_done`](../10_World_State_and_Flags/flags_ghij.md#isern_lines_done) · `data/dialogues/recruit_isern.json:80`
-- 대화 [recruit_isern/whole_cold](../04_Dialogue_Database/recruit_isern.md#node-whole_cold) 「세 줄이 다 모였어요. 이제 뭐라고 읽혀요?」 (조건 `isern_got_shrine` 그리고 `isern_got_farm` 그리고 `isern_got_bridge` 그리고 [마음이 상함(호감 0 미만): isern]) → [`isern_lines_done`](../10_World_State_and_Flags/flags_ghij.md#isern_lines_done) · `data/dialogues/recruit_isern.json:81`
+- 대화 [recruit_isern/whole](../04_Dialogue_Database/recruit_isern.md#node-whole) 「세 줄이 다 모였어요. 이제 뭐라고 읽혀요?」 (조건 `isern_got_shrine` 그리고 `isern_got_farm` 그리고 `isern_got_bridge` 그리고 꺼짐([마음이 상함(호감 0 미만): isern])) → [`isern_lines_done`](../10_World_State_and_Flags/flags_ghij.md#isern_lines_done) · `data/dialogues/recruit_isern.json:82`
+- 대화 [recruit_isern/whole_cold](../04_Dialogue_Database/recruit_isern.md#node-whole_cold) 「세 줄이 다 모였어요. 이제 뭐라고 읽혀요?」 (조건 `isern_got_shrine` 그리고 `isern_got_farm` 그리고 `isern_got_bridge` 그리고 [마음이 상함(호감 0 미만): isern]) → [`isern_lines_done`](../10_World_State_and_Flags/flags_ghij.md#isern_lines_done) · `data/dialogues/recruit_isern.json:83`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +50(맵별 배율 적용); 동료 영입: 이세른 몰라스
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
@@ -178,7 +178,7 @@ flowchart TD
 
 조건: (깃발 `isern_recruited` 그리고 아님 깃발 `isern_lines_done`)
 
-- 대화 [recruit_isern/whole](../04_Dialogue_Database/recruit_isern.md#node-whole) 「세 줄이 다 모였어요. 이제 뭐라고 읽혀요?」 (조건 `isern_got_shrine` 그리고 `isern_got_farm` 그리고 `isern_got_bridge` 그리고 꺼짐([마음이 상함(호감 0 미만): isern])) → [`isern_recruited`](../10_World_State_and_Flags/flags_ghij.md#isern_recruited) · `data/dialogues/recruit_isern.json:80`
+- 대화 [recruit_isern/whole](../04_Dialogue_Database/recruit_isern.md#node-whole) 「세 줄이 다 모였어요. 이제 뭐라고 읽혀요?」 (조건 `isern_got_shrine` 그리고 `isern_got_farm` 그리고 `isern_got_bridge` 그리고 꺼짐([마음이 상함(호감 0 미만): isern])) → [`isern_recruited`](../10_World_State_and_Flags/flags_ghij.md#isern_recruited) · `data/dialogues/recruit_isern.json:82`
 - 대화 [recruit_isern_wagon/join](../04_Dialogue_Database/recruit_isern_wagon.md#node-join) 「같은 방향이네요. 우연히.」 (조건 `wreck_calc_found` 그리고 꺼짐([마음이 상함(호감 0 미만): isern])) → [`isern_recruited`](../10_World_State_and_Flags/flags_ghij.md#isern_recruited) · `data/dialogues/recruit_isern_wagon.json:29`
 - 대화 [recruit_isern_wagon/join_cold](../04_Dialogue_Database/recruit_isern_wagon.md#node-join_cold) 「표석에서 지어낸 말, 미안했어요. 같이 가요.」 (조건 `wreck_calc_found` 그리고 [마음이 상함(호감 0 미만): isern] 그리고 `isern_lied`) → [`isern_recruited`](../10_World_State_and_Flags/flags_ghij.md#isern_recruited) · `data/dialogues/recruit_isern_wagon.json:30`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +50(맵별 배율 적용); 동료 관계(본 일의 표식): 정직(`honesty`); 동료 영입: 이세른 몰라스

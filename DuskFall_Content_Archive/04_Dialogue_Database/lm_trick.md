@@ -7,8 +7,8 @@
 | 상태 | **구현 완료** |
 | 맵 | [하루장터](../02_World_and_Maps/lent_market.md) |
 | 태도 | indifferent |
-| 규모 | 노드 14 · 선택지 23(조건 0, 판정 2) · 끝 2 |
-| 실행 확인 | 엔진에서 선택지 23/23 실행, 줄거리 시뮬레이션이 노드 6/14 방문 |
+| 규모 | 노드 14 · 선택지 24(조건 1, 판정 2) · 끝 2 |
+| 실행 확인 | 엔진에서 선택지 24/24 실행, 줄거리 시뮬레이션이 노드 6/14 방문 |
 | 원본 | `data/dialogues/lm_trick.json` |
 | 기획 메모(원본 note_ko) | 8 시간 금고의 의뢰인. 반지: 건넴(returned — 값 400 또는 물약)·가짐(kept — 위협 또는 싸움)·조합에 돌려줌(sold, 살로메). |
 
@@ -72,6 +72,7 @@ flowchart TD
   n9 -.->|"1. 실패: 조합이 이 골목을 알면 곤란할 텐…"| n11
   n9 -->|"2. (반지를 건넨다)"| n7
   n9 -->|"3. (무기를 뽑는다)"| n11
+  n9 -->|"🔒4. 반지 하나에 칼까지 뽑을 일은 아…"| n10
   classDef fight fill:#7a2f2f,color:#fff
   classDef fin fill:#2f4f3f,color:#fff
   classDef dead fill:#555,color:#ddd,stroke-dasharray:4
@@ -189,6 +190,7 @@ flowchart TD
 | 1 | 조합이 이 골목을 알면 곤란할 텐데. 칼 내려. | 🎲 위협(매력) DC 15 | 성공 → [backed](#node-backed)<br>실패 → [fight](#node-fight)<br>실패 대답: 칼잡이들이 트릭의 눈치를 살피지만, 트릭은 오히려 칼을 뽑아 듭니다. 「[angry]일러. 골목이야 또 구하면 돼. 근데 그건 못 들고 나가. [whisper]할머니, 미안. 좀 시끄러울 거야.[/whisper][/angry]」 말이 끝나기도 전에 칼이 당신에게 날아듭니다. | 구현 완료 — 엔진 실행 | `20` |
 | 2 | (반지를 건넨다) | — | → [given](#node-given) | 구현 완료 — 엔진 실행 | `20` |
 | 3 | (무기를 뽑는다) | — | → [fight](#node-fight) | 구현 완료 — 엔진 실행 | `20` |
+| 4 | 반지 하나에 칼까지 뽑을 일은 아니잖아. 넣어 둬. | `suggested` | → [backed](#node-backed) | 구현 완료 — 엔진 실행 | `20` |
 
 ### node backed
 

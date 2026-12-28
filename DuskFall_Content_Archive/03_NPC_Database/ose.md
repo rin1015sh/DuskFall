@@ -26,7 +26,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 버려진 물방앗간 | 36,119 | `ose` | 중립 | `act1_refugees_saved` | [ose_healer](../04_Dialogue_Database/ose_healer.md) | `data/maps/amber_fields.json:825` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 버려진 물방앗간 | 36,119 | `ose` | 중립 | `act1_refugees_saved` | [ose_healer](../04_Dialogue_Database/ose_healer.md) | `data/maps/amber_fields.json:826` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/coffin_bearer.webp`
 

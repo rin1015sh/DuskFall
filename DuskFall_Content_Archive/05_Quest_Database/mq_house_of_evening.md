@@ -270,11 +270,11 @@ flowchart TD
 
 조건: 깃발 `dead_serei`
 
-- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_square`) (조건 (`house_protected` 또는 `house_seized`) 그리고 꺼짐(`dead_serei`) 그리고 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`); `serei_square` 죽음) → [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) · `data/maps/calledan.json:3337`
-- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`block_serei`) (조건 `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` 그리고 꺼짐(`dead_serei`); `block_serei` 죽음) → [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) · `data/maps/calledan.json:3439`
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_square`) (조건 (`house_protected` 또는 `house_seized`) 그리고 꺼짐(`dead_serei`) 그리고 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`); `serei_square` 죽음) → [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) · `data/maps/calledan.json:3339`
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`block_serei`) (조건 `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` 그리고 꺼짐(`dead_serei`); `block_serei` 죽음) → [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) · `data/maps/calledan.json:3441`
 - [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei`) (조건 꺼짐(`serei_went_down`) 그리고 꺼짐(`dead_serei`); `serei` 죽음) → [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) · `data/maps/house_of_evening.json:461`
 - [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_below`) (조건 `serei_went_down` 그리고 꺼짐(`dead_serei`); `serei_below` 죽음) → [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) · `data/maps/house_of_evening.json:472`
-- [올루네 사원](../02_World_and_Maps/olune_sanctum.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei`) (조건 `serei_met_bruna` 그리고 꺼짐(`dead_serei`); `serei` 죽음) → [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) · `data/maps/olune_sanctum.json:821`
+- [올루네 사원](../02_World_and_Maps/olune_sanctum.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei`) (조건 `serei_met_bruna` 그리고 꺼짐(`dead_serei`); `serei` 죽음) → [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) · `data/maps/olune_sanctum.json:823`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, leave, solo, talk, x_erase
 
 ## 닫히는 조건

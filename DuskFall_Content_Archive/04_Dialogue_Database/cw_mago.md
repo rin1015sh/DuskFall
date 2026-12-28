@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [숯막 주인 마고](../03_NPC_Database/cw_mago.md)에게 말 걸기(칸 30,30) | 꺼짐(`dead_cw_mago`) | `data/maps/charcoal_wood.json:25` |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [숯막 주인 마고](../03_NPC_Database/cw_mago.md)에게 말 걸기(칸 30,30) | 꺼짐(`dead_cw_mago`) | `data/maps/charcoal_wood.json:30` |
 
 ## 시작 노드
 

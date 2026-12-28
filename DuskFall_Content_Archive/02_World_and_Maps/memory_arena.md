@@ -203,7 +203,7 @@
 
 | 퀘스트 | 여기서 진행되는 단계 |
 |---|---|
-| [왕이 이긴 싸움들](../05_Quest_Database/sq_kings_victories.md) | 퀘스트 단계 balor, 퀘스트 단계 black, 퀘스트 단계 blank, 퀘스트 단계 blue, 퀘스트 단계 fire, 퀘스트 단계 green, 퀘스트 단계 left (완료), 퀘스트 단계 met, 퀘스트 단계 pit, 퀘스트 단계 red, 퀘스트 단계 white, 퀘스트 단계 wrote (완료), 퀘스트 시작 |
+| [왕이 이긴 싸움들](../05_Quest_Database/sq_kings_victories.md) | 퀘스트 단계 balor, 퀘스트 단계 black, 퀘스트 단계 blank, 퀘스트 단계 blue, 퀘스트 단계 fire, 퀘스트 단계 green, 퀘스트 단계 left (완료), 퀘스트 단계 lost (실패), 퀘스트 단계 met, 퀘스트 단계 pit, 퀘스트 단계 red, 퀘스트 단계 white, 퀘스트 단계 wrote (완료), 퀘스트 시작 |
 
 ## 찾을 수 있는 아이템
 

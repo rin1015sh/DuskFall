@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [측량사 위다](../03_NPC_Database/gs_wida.md)에게 말 걸기(칸 33,71) | 꺼짐(`dead_gs_wida`) | `data/maps/giant_stair.json:26` |
+| [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [측량사 위다](../03_NPC_Database/gs_wida.md)에게 말 걸기(칸 33,71) | 꺼짐(`dead_gs_wida`) | `data/maps/giant_stair.json:28` |
 
 ## 시작 노드
 

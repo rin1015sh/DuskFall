@@ -1,6 +1,6 @@
 # 대화 데이터베이스
 
-대화 472개, 노드 3154개, 선택지 4323개(조건 1018, 판정 281), 끝 노드 1182개. 대사는 원본 그대로이며 `[shout]` 같은 표시도 원본의 연출 표시다. 영어 원문은 `dialogues.json`·CSV·탐색기에 있다.
+대화 472개, 노드 3154개, 선택지 4350개(조건 1045, 판정 281), 끝 노드 1182개. 대사는 원본 그대로이며 `[shout]` 같은 표시도 원본의 연출 표시다. 영어 원문은 `dialogues.json`·CSV·탐색기에 있다.
 
 파일: [dialogues.json](dialogues.json) · [dialogue_nodes.csv](dialogue_nodes.csv) · [dialogue_options.csv](dialogue_options.csv)
 
@@ -19,7 +19,7 @@
 | [af_mio](../04_Dialogue_Database/af_mio.md) | 미오 | [미오의 어머니](../03_NPC_Database/mio_mother.md), [미오](../03_NPC_Database/mio.md) | 7 | 8 | 0 | 3 | 구현 완료 |
 | [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md) | 재망토 정찰대 | [재망토 정찰대](../03_NPC_Database/amber_fields__hunt_scout_0.md), [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md) | 4 | 3 | 0 | 3 | 구현 완료 |
 | [calledan_threshold](../04_Dialogue_Database/calledan_threshold.md) | 칼레단 성문 | — | 4 | 3 | 0 | 3 | 구현 완료 |
-| [debt_collector](../04_Dialogue_Database/debt_collector.md) | 수금 수사 페넬 | [수금 수사 페넬](../03_NPC_Database/fenel.md) | 6 | 4 | 2 | 5 | 구현 완료 |
+| [debt_collector](../04_Dialogue_Database/debt_collector.md) | 수금 수사 페넬 | [수금 수사 페넬](../03_NPC_Database/fenel.md) | 6 | 5 | 2 | 5 | 구현 완료 |
 | [gd_jon](../04_Dialogue_Database/gd_jon.md) | 대장장이 욘 | [대장장이 욘](../03_NPC_Database/amber_fields__gd_jon.md) | 5 | 4 | 0 | 3 | 구현 완료 |
 | [gd_ruo](../04_Dialogue_Database/gd_ruo.md) | 루오 | [루오](../03_NPC_Database/amber_fields__gd_ruo.md) | 5 | 3 | 0 | 3 | 구현 완료 |
 | [halda_mill](../04_Dialogue_Database/halda_mill.md) | 할다 | [할다](../03_NPC_Database/halda.md) | 4 | 4 | 0 | 2 | 구현 완료 |
@@ -30,7 +30,7 @@
 | [orso_toll](../04_Dialogue_Database/orso_toll.md) | 페란 | [페란](../03_NPC_Database/feran.md) | 8 | 6 | 1 | 5 | 구현 완료 |
 | [ose_healer](../04_Dialogue_Database/ose_healer.md) | 치유사 오세 | [치유사 오세](../03_NPC_Database/ose.md) | 5 | 4 | 0 | 4 | 구현 완료 |
 | [per_arrives](../04_Dialogue_Database/per_arrives.md) | 이웃 마타 | [이웃 마타](../03_NPC_Database/per_neighbor.md) | 3 | 2 | 0 | 2 | 구현 완료 |
-| [sq_denna](../04_Dialogue_Database/sq_denna.md) | 간장독 할머니 | [간장독 할머니](../03_NPC_Database/amber_fields__denna_mill.md), [간장독 할머니](../03_NPC_Database/vartan_march__denna.md) | 23 | 27 | 1 | 12 | 부분 구현 |
+| [sq_denna](../04_Dialogue_Database/sq_denna.md) | 간장독 할머니 | [간장독 할머니](../03_NPC_Database/denna.md) | 23 | 27 | 1 | 12 | 부분 구현 |
 | [sq_rowan](../04_Dialogue_Database/sq_rowan.md) | 로완 | [로완의 누이 리스](../03_NPC_Database/amber_fields__lis_mill.md), [로완](../03_NPC_Database/amber_fields__rowan_mill.md), [로완](../03_NPC_Database/vartan_march__rowan_boy.md) | 11 | 9 | 0 | 6 | 구현 완료 |
 | [st_bors_mill](../04_Dialogue_Database/st_bors_mill.md) | 보르스 데일 | [보르스 데일](../03_NPC_Database/bors.md) | 3 | 7 | 0 | 0 | 구현 완료 |
 | [st_camp_knight_0](../04_Dialogue_Database/st_camp_knight_0.md) | 재망토 기사 | [재망토 기사](../03_NPC_Database/amber_fields__ashcloak_camp_0.md) | 2 | 3 | 0 | 0 | 구현 완료 |
@@ -63,20 +63,20 @@
 
 | 대화 | 화자 | 인물 | 노드 | 선택지 | 판정 | 끝 | 상태 |
 |---|---|---|---|---|---|---|---|
-| [bandit_toll](../04_Dialogue_Database/bandit_toll.md) | 통행소 산적 | [통행소 산적](../03_NPC_Database/ashbrook_vale__toll_boss.md) | 10 | 9 | 4 | 7 | 구현 완료 |
+| [bandit_toll](../04_Dialogue_Database/bandit_toll.md) | 통행소 산적 | [통행소 산적](../03_NPC_Database/ashbrook_vale__toll_boss.md) | 10 | 11 | 4 | 7 | 구현 완료 |
 | [beast_farm_wolves](../04_Dialogue_Database/beast_farm_wolves.md) | 귀가 찢긴 늑대 | [귀가 찢긴 늑대](../03_NPC_Database/_voices.md#voicebeast_farm_wolves) | 6 | 7 | 1 | 4 | 구현 완료 |
 | [beast_grove_spiders](../04_Dialogue_Database/beast_grove_spiders.md) | 알을 품은 거미 | [알을 품은 거미](../03_NPC_Database/_voices.md#voicebeast_grove_spiders) | 5 | 6 | 1 | 3 | 구현 완료 |
 | [dead_caravan](../04_Dialogue_Database/dead_caravan.md) | 죽은 마부 | [죽은 마부](../03_NPC_Database/_voices.md#voicedead_caravan) | 5 | 7 | 0 | 1 | 구현 완료 |
 | [dead_trapper](../04_Dialogue_Database/dead_trapper.md) | 거미줄에 싸인 덫꾼 | [거미줄에 싸인 덫꾼](../03_NPC_Database/_voices.md#voicedead_trapper) | 5 | 7 | 0 | 1 | 구현 완료 |
 | [dying_merchant](../04_Dialogue_Database/dying_merchant.md) | 쓰러진 상인 하몬 | [쓰러진 상인 하몬](../03_NPC_Database/hamon.md) | 7 | 11 | 0 | 1 | 구현 완료 |
-| [goblin_toll](../04_Dialogue_Database/goblin_toll.md) | 고블린 두목 그루샥 | [회색귀 두목 그루샥](../03_NPC_Database/grushak.md), [goblin_a](../03_NPC_Database/test_arena__goblin_a.md) | 17 | 21 | 4 | 9 | 구현 완료 |
-| [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md) | 이야기꾼 니브 | [이야기꾼 니브](../03_NPC_Database/hollow_boss.md) | 15 | 22 | 6 | 5 | 구현 완료 |
+| [goblin_toll](../04_Dialogue_Database/goblin_toll.md) | 고블린 두목 그루샥 | [회색귀 두목 그루샥](../03_NPC_Database/grushak.md), [goblin_a](../03_NPC_Database/test_arena__goblin_a.md) | 17 | 22 | 4 | 9 | 구현 완료 |
+| [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md) | 이야기꾼 니브 | [이야기꾼 니브](../03_NPC_Database/hollow_boss.md) | 15 | 23 | 6 | 5 | 구현 완료 |
 | [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) | 브루나 오스케 | [브루나 오스케](../03_NPC_Database/bruna.md) | 22 | 45 | 3 | 6 | 구현 완료 |
-| [recruit_isern](../04_Dialogue_Database/recruit_isern.md) | 이세른 몰라스 | [이세른 몰라스](../03_NPC_Database/isern.md) | 17 | 42 | 2 | 3 | 구현 완료 |
+| [recruit_isern](../04_Dialogue_Database/recruit_isern.md) | 이세른 몰라스 | [이세른 몰라스](../03_NPC_Database/isern.md) | 17 | 44 | 2 | 3 | 구현 완료 |
 | [recruit_tis](../04_Dialogue_Database/recruit_tis.md) | 점쟁이 티스 | [티스 마르로우](../03_NPC_Database/tis.md) | 18 | 25 | 2 | 9 | 구현 완료 |
 | [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) | 토르방 하르크 | [토르방 하르크](../03_NPC_Database/torvan.md) | 20 | 29 | 2 | 5 | 구현 완료 |
 | [sq_bean](../04_Dialogue_Database/sq_bean.md) | 콩이 | [콩이](../03_NPC_Database/ashbrook_vale__bean_shrine.md), [콩이](../03_NPC_Database/lent_market__bean_market.md) | 6 | 6 | 1 | 4 | 구현 완료 |
-| [sq_felik](../04_Dialogue_Database/sq_felik.md) | 펠릭 | [맨발의 농부](../03_NPC_Database/ashbrook_vale__felik.md) | 17 | 24 | 2 | 8 | 구현 완료 |
+| [sq_felik](../04_Dialogue_Database/sq_felik.md) | 펠릭 | [맨발의 농부](../03_NPC_Database/felik.md) | 17 | 24 | 2 | 8 | 구현 완료 |
 | [sq_magpie](../04_Dialogue_Database/sq_magpie.md) | 까치 | [까치](../03_NPC_Database/ashbrook_vale__magpie_mother.md) | 6 | 5 | 0 | 4 | 구현 완료 |
 | [sq_mariel](../04_Dialogue_Database/sq_mariel.md) | 마리엘 | [마리엘](../03_NPC_Database/ashbrook_vale__mariel_home.md), [숨어 있는 여자](../03_NPC_Database/ashbrook_vale__mariel_cellar.md) | 4 | 4 | 0 | 2 | 구현 완료 |
 | [sq_midge](../04_Dialogue_Database/sq_midge.md) | 꼬마 고블린 모기 | [꼬마 고블린 모기](../03_NPC_Database/ashbrook_vale__midge.md) | 16 | 23 | 3 | 9 | 구현 완료 |
@@ -87,7 +87,7 @@
 | [st_settler_c](../04_Dialogue_Database/st_settler_c.md) | 밭에 사는 회색귀 | [밭에 사는 회색귀](../03_NPC_Database/ashbrook_vale__farm_settler_c.md) | 2 | 3 | 0 | 0 | 구현 완료 |
 | [tis_road](../04_Dialogue_Database/tis_road.md) | 티스 마르로우 | [티스 마르로우](../03_NPC_Database/tis.md) | 10 | 14 | 1 | 4 | 구현 완료 |
 | [torvan_graves](../04_Dialogue_Database/torvan_graves.md) | 토르방 하르크 | [토르방 하르크](../03_NPC_Database/torvan.md) | 14 | 20 | 1 | 6 | 구현 완료 |
-| [tower_captain](../04_Dialogue_Database/tower_captain.md) | 두목 하르트 벤 | [두목 하르트 벤](../03_NPC_Database/tower_captain.md) | 10 | 17 | 3 | 4 | 구현 완료 |
+| [tower_captain](../04_Dialogue_Database/tower_captain.md) | 두목 하르트 벤 | [두목 하르트 벤](../03_NPC_Database/tower_captain.md) | 10 | 18 | 3 | 4 | 구현 완료 |
 | [vartan_recruiter](../04_Dialogue_Database/vartan_recruiter.md) | 감독관 브렉 | [감독관 브렉](../03_NPC_Database/ashbrook_vale__brek.md) | 5 | 7 | 0 | 1 | 구현 완료 |
 
 ## 왕도 칼레단
@@ -98,7 +98,7 @@
 | [calledan_arrival](../04_Dialogue_Database/calledan_arrival.md) | 칼레단 성문 마당 | — | 2 | 1 | 0 | 1 | 구현 완료 |
 | [calledan_awakened](../04_Dialogue_Database/calledan_awakened.md) | 쉼터에서 깨어난 이 | [쉼터에서 깨어난 이](../03_NPC_Database/calledan__procession_0.md), [쉼터에서 깨어난 노인](../03_NPC_Database/calledan__inn_elder.md) | 3 | 2 | 0 | 2 | 구현 완료 |
 | [calledan_calm_mage](../04_Dialogue_Database/calledan_calm_mage.md) | 황혼 물든 마법사 | [황혼 물든 마법사](../03_NPC_Database/calledan__calm_mage_0.md) | 1 | 0 | 0 | 1 | 구현 완료 |
-| [calledan_factions](../04_Dialogue_Database/calledan_factions.md) | 축제 광장 | — | 12 | 11 | 2 | 10 | 부분 구현 |
+| [calledan_factions](../04_Dialogue_Database/calledan_factions.md) | 축제 광장 | — | 12 | 11 | 2 | 10 | 구현 완료 |
 | [calledan_fence](../04_Dialogue_Database/calledan_fence.md) | 이름 없는 가게의 루카 | [루카](../03_NPC_Database/fence_ruka.md) | 8 | 9 | 0 | 4 | 구현 완료 |
 | [calledan_halda](../04_Dialogue_Database/calledan_halda.md) | 할다 | [할다](../03_NPC_Database/halda.md) | 6 | 9 | 0 | 1 | 구현 완료 |
 | [calledan_house_asks](../04_Dialogue_Database/calledan_house_asks.md) | 젊은 수사 | [젊은 수사](../03_NPC_Database/calledan__house_asks.md) | 4 | 3 | 0 | 3 | 구현 완료 |
@@ -128,7 +128,7 @@
 | [sq_feren](../04_Dialogue_Database/sq_feren.md) | 페렌 | [페렌](../03_NPC_Database/calledan__lc_feren.md) | 15 | 16 | 2 | 10 | 구현 완료 |
 | [sq_gatekeeper](../04_Dialogue_Database/sq_gatekeeper.md) | 이름 없는 문지기 | [이름 없는 문지기](../03_NPC_Database/calledan__lc_gatekeeper.md) | 8 | 12 | 0 | 4 | 구현 완료 |
 | [sq_haslow](../04_Dialogue_Database/sq_haslow.md) | 하슬로 | [하슬로](../03_NPC_Database/calledan__lc_haslow.md) | 12 | 16 | 2 | 7 | 구현 완료 |
-| [sq_selma](../04_Dialogue_Database/sq_selma.md) | 눈먼 셀마 | [눈먼 셀마](../03_NPC_Database/calledan__lc_selma.md) | 14 | 21 | 0 | 4 | 구현 완료 |
+| [sq_selma](../04_Dialogue_Database/sq_selma.md) | 눈먼 셀마 | [눈먼 셀마](../03_NPC_Database/selma.md) | 14 | 21 | 0 | 4 | 구현 완료 |
 | [st_bound_land_a](../04_Dialogue_Database/st_bound_land_a.md) | 바르탄 사람 | — | 2 | 3 | 0 | 0 | 구현 완료 |
 | [st_bound_land_b](../04_Dialogue_Database/st_bound_land_b.md) | 바르탄 사람 | — | 2 | 3 | 0 | 0 | 구현 완료 |
 | [st_bound_land_c](../04_Dialogue_Database/st_bound_land_c.md) | 바르탄 사람 | — | 2 | 3 | 0 | 0 | 구현 완료 |
@@ -169,13 +169,13 @@
 | 대화 | 화자 | 인물 | 노드 | 선택지 | 판정 | 끝 | 상태 |
 |---|---|---|---|---|---|---|---|
 | [cw_benno](../04_Dialogue_Database/cw_benno.md) | 숯쟁이 벤노 | [숯쟁이 벤노](../03_NPC_Database/charcoal_wood__benno.md) | 7 | 8 | 0 | 3 | 구현 완료 |
-| [cw_captain](../04_Dialogue_Database/cw_captain.md) | 카락 검은손 | [카락 검은손](../03_NPC_Database/cw_captain.md) | 14 | 28 | 4 | 5 | 구현 완료 |
+| [cw_captain](../04_Dialogue_Database/cw_captain.md) | 카락 검은손 | [카락 검은손](../03_NPC_Database/cw_captain.md) | 14 | 29 | 4 | 5 | 구현 완료 |
 | [cw_gate](../04_Dialogue_Database/cw_gate.md) | 문지기 우그 | [문지기 우그](../03_NPC_Database/charcoal_wood__cw_gate.md) | 9 | 7 | 0 | 7 | 구현 완료 |
 | [cw_guard](../04_Dialogue_Database/cw_guard.md) | 홉고블린 병사 | [숯을 세는 병사](../03_NPC_Database/charcoal_wood__cw_guard_a.md), [진영을 지키는 병사](../03_NPC_Database/charcoal_wood__cw_guard_b.md), [숯마당 병사](../03_NPC_Database/charcoal_wood__cw_yard_guard.md) | 5 | 4 | 0 | 3 | 구현 완료 |
-| [cw_jailer](../04_Dialogue_Database/cw_jailer.md) | 조는 간수 보름 | [조는 간수 보름](../03_NPC_Database/charcoal_wood__cw_jailer.md) | 7 | 4 | 2 | 6 | 구현 완료 |
+| [cw_jailer](../04_Dialogue_Database/cw_jailer.md) | 조는 간수 보름 | [조는 간수 보름](../03_NPC_Database/charcoal_wood__cw_jailer.md) | 7 | 5 | 2 | 6 | 구현 완료 |
 | [cw_mago](../04_Dialogue_Database/cw_mago.md) | 숯막 주인 마고 | [숯막 주인 마고](../03_NPC_Database/cw_mago.md) | 21 | 28 | 0 | 6 | 구현 완료 |
 | [cw_ogre](../04_Dialogue_Database/cw_ogre.md) | 통나무 끄는 오우거 | [통나무 끄는 오우거](../03_NPC_Database/charcoal_wood__cw_ogre.md), [뭉치](../03_NPC_Database/charcoal_wood__cw_ogre_friend.md) | 11 | 15 | 5 | 6 | 구현 완료 |
-| [cw_rud](../04_Dialogue_Database/cw_rud.md) | 마고의 남편 루드 | [마고의 남편 루드](../03_NPC_Database/rud.md) | 8 | 9 | 1 | 4 | 부분 구현 |
+| [cw_rud](../04_Dialogue_Database/cw_rud.md) | 마고의 남편 루드 | [마고의 남편 루드](../03_NPC_Database/rud.md) | 8 | 9 | 1 | 4 | 구현 완료 |
 | [cw_sewer](../04_Dialogue_Database/cw_sewer.md) | 바느질하는 고블린 니트 | [바느질하는 고블린 니트](../03_NPC_Database/charcoal_wood__cw_goblin_sew.md) | 4 | 4 | 0 | 2 | 구현 완료 |
 | [cw_tobi](../04_Dialogue_Database/cw_tobi.md) | 가마 속의 아이 토비 | [가마 속의 아이 토비](../03_NPC_Database/charcoal_wood__tobi.md), [토비](../03_NPC_Database/charcoal_wood__tobi_home.md) | 6 | 7 | 1 | 4 | 구현 완료 |
 | [st_back_a](../04_Dialogue_Database/st_back_a.md) | 숯골 사람 | — | 2 | 3 | 0 | 0 | 구현 완료 |
@@ -191,14 +191,14 @@
 | [db_diver](../04_Dialogue_Database/db_diver.md) | 인양꾼 | [인양꾼](../03_NPC_Database/drowned_bells__diver_0.md) | 2 | 2 | 0 | 0 | 구현 완료 |
 | [db_folk](../04_Dialogue_Database/db_folk.md) | 종골 사람 | [그물 깁는 사람](../03_NPC_Database/drowned_bells__folk_0.md), [늙은 어부](../03_NPC_Database/drowned_bells__folk_1.md) | 4 | 5 | 0 | 0 | 구현 완료 |
 | [db_hagen](../04_Dialogue_Database/db_hagen.md) | 물에 묻힌 종장이 하겐 | [물에 묻힌 종장이 하겐](../03_NPC_Database/hagen_rote.md) | 6 | 13 | 6 | 1 | 구현 완료 |
-| [db_lasko](../04_Dialogue_Database/db_lasko.md) | 인양꾼 라스코 둔 | [인양꾼 라스코 둔](../03_NPC_Database/lasko_dunn.md) | 14 | 22 | 3 | 4 | 구현 완료 |
-| [db_oda](../04_Dialogue_Database/db_oda.md) | 촌장 오다 벨름 | [촌장 오다 벨름](../03_NPC_Database/oda_belm.md) | 13 | 27 | 2 | 1 | 구현 완료 |
+| [db_lasko](../04_Dialogue_Database/db_lasko.md) | 인양꾼 라스코 둔 | [인양꾼 라스코 둔](../03_NPC_Database/lasko_dunn.md) | 14 | 23 | 3 | 4 | 구현 완료 |
+| [db_oda](../04_Dialogue_Database/db_oda.md) | 촌장 오다 벨름 | [촌장 오다 벨름](../03_NPC_Database/oda_belm.md) | 13 | 28 | 2 | 1 | 구현 완료 |
 | [db_pim](../04_Dialogue_Database/db_pim.md) | 뱃사공 핌 | [뱃사공 핌](../03_NPC_Database/pim.md) | 7 | 13 | 0 | 2 | 구현 완료 |
 | [db_pim_after](../04_Dialogue_Database/db_pim_after.md) | 뱃사공 핌 | [뱃사공 핌](../03_NPC_Database/pim.md) | 2 | 3 | 0 | 0 | 구현 완료 |
 | [db_pim_bell](../04_Dialogue_Database/db_pim_bell.md) | 뱃사공 핌 | [뱃사공 핌](../03_NPC_Database/pim.md) | 4 | 7 | 0 | 0 | 구현 완료 |
 | [db_renna](../04_Dialogue_Database/db_renna.md) | 베 짜는 레나 | [베 짜는 레나](../03_NPC_Database/renna.md) | 7 | 11 | 0 | 2 | 구현 완료 |
 | [dead_wet_walker](../04_Dialogue_Database/dead_wet_walker.md) | 젖은 종지기 | [젖은 종지기](../03_NPC_Database/_voices.md#voicedead_wet_walker) | 5 | 7 | 0 | 1 | 구현 완료 |
-| [sq_gren](../04_Dialogue_Database/sq_gren.md) | 종지기 그렌 | [종지기 그렌](../03_NPC_Database/drowned_bells__gren.md) | 12 | 12 | 1 | 6 | 구현 완료 |
+| [sq_gren](../04_Dialogue_Database/sq_gren.md) | 종지기 그렌 | [종지기 그렌](../03_NPC_Database/gren.md) | 12 | 12 | 1 | 6 | 구현 완료 |
 | [st_mud_digger](../04_Dialogue_Database/st_mud_digger.md) | 진흙 파는 토비 | [진흙 파는 토비](../03_NPC_Database/drowned_bells__db_mud_digger.md) | 2 | 3 | 0 | 0 | 구현 완료 |
 | [st_net_widow](../04_Dialogue_Database/st_net_widow.md) | 그물 집 사브 | [그물 집 사브](../03_NPC_Database/drowned_bells__db_net_widow.md) | 2 | 3 | 0 | 0 | 구현 완료 |
 
@@ -206,7 +206,7 @@
 
 | 대화 | 화자 | 인물 | 노드 | 선택지 | 판정 | 끝 | 상태 |
 |---|---|---|---|---|---|---|---|
-| [ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md) | 재망토 부관 사이라 | [사이라 벨](../03_NPC_Database/sayra.md) | 12 | 20 | 6 | 4 | 구현 완료 |
+| [ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md) | 재망토 부관 사이라 | [사이라 벨](../03_NPC_Database/sayra.md) | 12 | 21 | 6 | 4 | 구현 완료 |
 | [beast_den_alpha](../04_Dialogue_Database/beast_den_alpha.md) | 굴의 어미 | [굴의 어미](../03_NPC_Database/_voices.md#voicebeast_den_alpha) | 7 | 7 | 2 | 5 | 구현 완료 |
 | [dead_courier_talk](../04_Dialogue_Database/dead_courier_talk.md) | 엎어진 전령 | [엎어진 전령](../03_NPC_Database/_voices.md#voicedead_courier_talk) | 5 | 7 | 0 | 1 | 구현 완료 |
 | [kiln_couple](../04_Dialogue_Database/kiln_couple.md) | 숯쟁이 부부 | [숯쟁이 도반](../03_NPC_Database/ember_road__kiln_man.md), [숯쟁이 메라](../03_NPC_Database/ember_road__kiln_wife.md) | 10 | 14 | 1 | 3 | 구현 완료 |
@@ -314,7 +314,7 @@
 | [lm_after](../04_Dialogue_Database/lm_after.md) | 하루장터 | — | 3 | 3 | 0 | 0 | 구현 완료 |
 | [lm_arrive](../04_Dialogue_Database/lm_arrive.md) | 하루장터 | [다리야](../03_NPC_Database/dariya.md) | 2 | 2 | 0 | 0 | 구현 완료 |
 | [lm_berge](../04_Dialogue_Database/lm_berge.md) | 투기장 주인 베르게 | [투기장 주인 베르게](../03_NPC_Database/berge.md) | 12 | 18 | 0 | 2 | 구현 완료 |
-| [lm_bern](../04_Dialogue_Database/lm_bern.md) | 체질꾼 베른 | [체질꾼 베른](../03_NPC_Database/bern_sifter.md) | 10 | 14 | 3 | 1 | 구현 완료 |
+| [lm_bern](../04_Dialogue_Database/lm_bern.md) | 체질꾼 베른 | [체질꾼 베른](../03_NPC_Database/bern_sifter.md) | 10 | 15 | 3 | 1 | 구현 완료 |
 | [lm_dariya](../04_Dialogue_Database/lm_dariya.md) | 빚꾼 다리야 | [다리야](../03_NPC_Database/dariya.md) | 12 | 17 | 1 | 1 | 구현 완료 |
 | [lm_folk_0](../04_Dialogue_Database/lm_folk_0.md) | 밀을 파는 사람 | [밀을 파는 사람](../03_NPC_Database/lent_market__folk_0.md) | 4 | 0 | 0 | 4 | 구현 완료 |
 | [lm_folk_1](../04_Dialogue_Database/lm_folk_1.md) | 하루를 사는 노인 | [하루를 사는 노인](../03_NPC_Database/lent_market__folk_1.md) | 4 | 0 | 0 | 4 | 구현 완료 |
@@ -327,11 +327,11 @@
 | [lm_rally_talk](../04_Dialogue_Database/lm_rally_talk.md) | 장종 | — | 7 | 12 | 4 | 2 | 구현 완료 |
 | [lm_ring_talk](../04_Dialogue_Database/lm_ring_talk.md) | 받침의 반지 | — | 1 | 1 | 0 | 0 | 구현 완료 |
 | [lm_riser](../04_Dialogue_Database/lm_riser.md) | 일어선 빚꾼 | [일어선 빚꾼](../03_NPC_Database/lent_market__riser_0.md) | 2 | 0 | 0 | 2 | 구현 완료 |
-| [lm_salome](../04_Dialogue_Database/lm_salome.md) | 조합장 살로메 바인 | [조합장 살로메 바인](../03_NPC_Database/salome.md) | 18 | 38 | 2 | 1 | 구현 완료 |
+| [lm_salome](../04_Dialogue_Database/lm_salome.md) | 조합장 살로메 바인 | [조합장 살로메 바인](../03_NPC_Database/salome.md) | 18 | 39 | 2 | 1 | 구현 완료 |
 | [lm_stall](../04_Dialogue_Database/lm_stall.md) | 조합 가게 점원 | [조합 가게 점원](../03_NPC_Database/lent_market__stall_guild.md) | 4 | 8 | 0 | 1 | 구현 완료 |
 | [lm_stall_folk](../04_Dialogue_Database/lm_stall_folk.md) | 빚꾼 장사꾼 | [빚꾼 장사꾼](../03_NPC_Database/lent_market__stall_folk.md) | 1 | 2 | 0 | 0 | 구현 완료 |
-| [lm_trick](../04_Dialogue_Database/lm_trick.md) | 거간꾼 트릭 | [거간꾼 트릭](../03_NPC_Database/trick.md) | 14 | 23 | 2 | 2 | 구현 완료 |
-| [lm_vello](../04_Dialogue_Database/lm_vello.md) | 저울지기 벨로 | [저울지기 벨로](../03_NPC_Database/vello.md) | 9 | 16 | 2 | 3 | 구현 완료 |
+| [lm_trick](../04_Dialogue_Database/lm_trick.md) | 거간꾼 트릭 | [거간꾼 트릭](../03_NPC_Database/trick.md) | 14 | 24 | 2 | 2 | 구현 완료 |
+| [lm_vello](../04_Dialogue_Database/lm_vello.md) | 저울지기 벨로 | [저울지기 벨로](../03_NPC_Database/vello.md) | 9 | 18 | 2 | 3 | 구현 완료 |
 | [lm_yus](../04_Dialogue_Database/lm_yus.md) | 유스 | [유스](../03_NPC_Database/yus.md) | 2 | 3 | 0 | 0 | 구현 완료 |
 | [sd_ama](../04_Dialogue_Database/sd_ama.md) | 밥집 주인 | [밥집 주인](../03_NPC_Database/lent_market__sd_ama.md) | 3 | 2 | 0 | 2 | 구현 완료 |
 | [sd_bomi](../04_Dialogue_Database/sd_bomi.md) | 보미 | [보미](../03_NPC_Database/lent_market__sd_bomi.md) | 7 | 3 | 0 | 5 | 구현 완료 |
@@ -344,13 +344,13 @@
 | [sq_cat_mittens](../04_Dialogue_Database/sq_cat_mittens.md) | 반장갑 | [반장갑](../03_NPC_Database/lent_market__cat_mittens.md) | 9 | 6 | 1 | 7 | 구현 완료 |
 | [sq_cat_patch](../04_Dialogue_Database/sq_cat_patch.md) | 세모 | [세모](../03_NPC_Database/lent_market__cat_patch.md) | 9 | 6 | 1 | 7 | 구현 완료 |
 | [sq_cat_soot](../04_Dialogue_Database/sq_cat_soot.md) | 까망이 | [까망이](../03_NPC_Database/lent_market__cat_soot.md) | 9 | 6 | 1 | 7 | 구현 완료 |
-| [sq_duncan](../04_Dialogue_Database/sq_duncan.md) | 둔칸 | [느린 일꾼](../03_NPC_Database/lent_market__duncan.md) | 11 | 13 | 0 | 6 | 구현 완료 |
+| [sq_duncan](../04_Dialogue_Database/sq_duncan.md) | 둔칸 | [느린 일꾼](../03_NPC_Database/duncan.md) | 11 | 13 | 0 | 6 | 구현 완료 |
 | [sq_felik_market](../04_Dialogue_Database/sq_felik_market.md) | 펠릭 | [펠릭](../03_NPC_Database/lent_market__felik_market.md) | 4 | 0 | 0 | 4 | 구현 완료 |
-| [sq_mila](../04_Dialogue_Database/sq_mila.md) | 그릇 장수 밀라 | [그릇 장수 밀라](../03_NPC_Database/lent_market__mila.md) | 16 | 17 | 2 | 9 | 구현 완료 |
+| [sq_mila](../04_Dialogue_Database/sq_mila.md) | 그릇 장수 밀라 | [그릇 장수 밀라](../03_NPC_Database/mila.md) | 16 | 17 | 2 | 9 | 구현 완료 |
 | [sq_odette](../04_Dialogue_Database/sq_odette.md) | 오데트 | [오데트](../03_NPC_Database/lent_market__odette.md) | 20 | 24 | 0 | 11 | 구현 완료 |
 | [sq_peco](../04_Dialogue_Database/sq_peco.md) | 돌 놓는 페코 | [돌 놓는 페코](../03_NPC_Database/lent_market__peco.md) | 4 | 5 | 0 | 2 | 구현 완료 |
 | [sq_pepper](../04_Dialogue_Database/sq_pepper.md) | 후추 | [후추](../03_NPC_Database/lent_market__cat_pepper.md) | 10 | 9 | 0 | 5 | 구현 완료 |
-| [sq_vasco](../04_Dialogue_Database/sq_vasco.md) | 감독 바스코 | [감독 바스코](../03_NPC_Database/lent_market__vasco.md) | 12 | 18 | 2 | 6 | 구현 완료 |
+| [sq_vasco](../04_Dialogue_Database/sq_vasco.md) | 감독 바스코 | [감독 바스코](../03_NPC_Database/lent_market__vasco.md) | 12 | 19 | 2 | 6 | 구현 완료 |
 | [sq_winny_market](../04_Dialogue_Database/sq_winny_market.md) | 마리엘 | [위니](../03_NPC_Database/lent_market__winny_market.md), [마리엘](../03_NPC_Database/lent_market__mariel_market.md) | 11 | 12 | 0 | 6 | 구현 완료 |
 | [st_clockmaker](../04_Dialogue_Database/st_clockmaker.md) | 늙은 시계공 하르 | [늙은 시계공 하르](../03_NPC_Database/lent_market__lm_clockmaker.md) | 2 | 3 | 0 | 0 | 구현 완료 |
 | [st_lamplighter](../04_Dialogue_Database/st_lamplighter.md) | 등잔 가게 미라 | [등잔 가게 미라](../03_NPC_Database/lent_market__lm_lamplighter.md) | 2 | 3 | 0 | 0 | 구현 완료 |
@@ -369,7 +369,7 @@
 | 대화 | 화자 | 인물 | 노드 | 선택지 | 판정 | 끝 | 상태 |
 |---|---|---|---|---|---|---|---|
 | [dead_gaol_eight](../04_Dialogue_Database/dead_gaol_eight.md) | 여덟 사람의 뼈 | [여덟 사람의 뼈](../03_NPC_Database/_voices.md#voicedead_gaol_eight) | 5 | 7 | 0 | 1 | 구현 완료 |
-| [fenel_vault](../04_Dialogue_Database/fenel_vault.md) | 수금 수사 페넬 | [수금 수사 페넬](../03_NPC_Database/fenel.md) | 10 | 13 | 3 | 5 | 구현 완료 |
+| [fenel_vault](../04_Dialogue_Database/fenel_vault.md) | 수금 수사 페넬 | [수금 수사 페넬](../03_NPC_Database/fenel.md) | 10 | 14 | 3 | 5 | 구현 완료 |
 | [lg_bask](../04_Dialogue_Database/lg_bask.md) | 간수장 바스크 | [간수장 바스크](../03_NPC_Database/lg_bask.md) | 11 | 19 | 3 | 3 | 구현 완료 |
 | [lg_descend](../04_Dialogue_Database/lg_descend.md) | 우물 바닥 | — | 2 | 2 | 0 | 0 | 구현 완료 |
 | [lg_dorna](../04_Dialogue_Database/lg_dorna.md) | 서기 도르나 | [서기 도르나](../03_NPC_Database/lg_dorna.md) | 5 | 7 | 0 | 0 | 구현 완료 |
@@ -380,7 +380,7 @@
 | [lg_siena](../04_Dialogue_Database/lg_siena.md) | 노래꾼 시에나 | [노래꾼 시에나](../03_NPC_Database/lg_siena.md) | 4 | 5 | 0 | 0 | 구현 완료 |
 | [lg_taul](../04_Dialogue_Database/lg_taul.md) | 형리 타울 | [형리 타울](../03_NPC_Database/lg_taul.md) | 10 | 23 | 2 | 0 | 구현 완료 |
 | [lg_taul_oath](../04_Dialogue_Database/lg_taul_oath.md) | 형리 타울 | [형리 타울](../03_NPC_Database/lg_taul.md) | 1 | 1 | 0 | 0 | 구현 완료 |
-| [lg_turnkey](../04_Dialogue_Database/lg_turnkey.md) | 등불 간수 | [등불 간수](../03_NPC_Database/lightless_gaol__yard_a.md), [사슬잡이 간수](../03_NPC_Database/lightless_gaol__yard_c.md), [등불 간수](../03_NPC_Database/lightless_gaol__block_a.md), [사슬잡이 간수](../03_NPC_Database/lightless_gaol__post_b.md), [등불 간수](../03_NPC_Database/lightless_gaol__upper_a.md) | 8 | 13 | 4 | 2 | 구현 완료 |
+| [lg_turnkey](../04_Dialogue_Database/lg_turnkey.md) | 등불 간수 | [등불 간수](../03_NPC_Database/lightless_gaol__yard_a.md), [사슬잡이 간수](../03_NPC_Database/lightless_gaol__yard_c.md), [등불 간수](../03_NPC_Database/lightless_gaol__block_a.md), [사슬잡이 간수](../03_NPC_Database/lightless_gaol__post_b.md), [등불 간수](../03_NPC_Database/lightless_gaol__upper_a.md) | 8 | 14 | 4 | 2 | 구현 완료 |
 | [lg_vera](../04_Dialogue_Database/lg_vera.md) | 등지기 베라 | [등지기 베라](../03_NPC_Database/lg_vera.md) | 5 | 6 | 0 | 0 | 구현 완료 |
 | [lg_waiting](../04_Dialogue_Database/lg_waiting.md) | 배수로에 모인 사람들 | [재망토 하벨](../03_NPC_Database/lg_havel.md), [노래꾼 시에나](../03_NPC_Database/lg_siena.md), [심부름꾼 미로](../03_NPC_Database/lg_miro.md), [서기 도르나](../03_NPC_Database/lg_dorna.md), [등지기 베라](../03_NPC_Database/lg_vera.md), [빵장수 파벨](../03_NPC_Database/lg_pavel.md), [판사 로엔 하스트](../03_NPC_Database/lg_roen.md) | 2 | 3 | 0 | 0 | 구현 완료 |
 
@@ -411,14 +411,14 @@
 | [nh_edwin](../04_Dialogue_Database/nh_edwin.md) | 옛 원장 에드빈 | [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md) | 4 | 6 | 0 | 0 | 구현 완료 |
 | [nh_edwin_after](../04_Dialogue_Database/nh_edwin_after.md) | 원장 에드빈 | [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md) | 2 | 2 | 0 | 0 | 구현 완료 |
 | [nh_edwin_noon](../04_Dialogue_Database/nh_edwin_noon.md) | 옛 원장 에드빈 | [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md) | 3 | 5 | 0 | 0 | 구현 완료 |
-| [nh_gav](../04_Dialogue_Database/nh_gav.md) | 문지기 수사 가브 | [문지기 수사 가브](../03_NPC_Database/gav.md) | 8 | 13 | 2 | 2 | 구현 완료 |
+| [nh_gav](../04_Dialogue_Database/nh_gav.md) | 문지기 수사 가브 | [문지기 수사 가브](../03_NPC_Database/gav.md) | 8 | 15 | 2 | 2 | 구현 완료 |
 | [nh_gert](../04_Dialogue_Database/nh_gert.md) | 사냥꾼 게르트 | [사냥꾼 게르트](../03_NPC_Database/nh_gert.md) | 9 | 14 | 0 | 1 | 구현 완료 |
 | [nh_harun](../04_Dialogue_Database/nh_harun.md) | 원장 하룬 벨 | [원장 하룬 벨](../03_NPC_Database/harun_vell.md) | 11 | 21 | 4 | 2 | 구현 완료 |
 | [nh_hesta](../04_Dialogue_Database/nh_hesta.md) | 헤스타 하른 | [헤스타 하른](../03_NPC_Database/hesta_harn.md) | 14 | 18 | 1 | 1 | 구현 완료 |
 | [nh_monk](../04_Dialogue_Database/nh_monk.md) | 한낮의 수사 | [한낮의 파수 수사](../03_NPC_Database/noonhold__gate_warden_0.md), [한낮의 수사](../03_NPC_Database/noonhold__gate_warden_3.md), [한낮의 수사](../03_NPC_Database/noonhold__nave_monk_0.md), [숙사 지기 수사](../03_NPC_Database/noonhold__dorm_monk.md), [저녁을 보는 수사](../03_NPC_Database/noonhold__dusk_monk_0.md) | 7 | 9 | 1 | 1 | 구현 완료 |
 | [nh_nona](../04_Dialogue_Database/nh_nona.md) | 처마지기 노나 | [처마지기 노나](../03_NPC_Database/nh_nona.md) | 8 | 15 | 0 | 1 | 구현 완료 |
 | [nh_wyvern](../04_Dialogue_Database/nh_wyvern.md) | 벼랑의 푸른 어미 | [벼랑의 푸른 어미](../03_NPC_Database/noonhold__wyvern_mother.md) | 4 | 4 | 1 | 2 | 구현 완료 |
-| [nh_yol](../04_Dialogue_Database/nh_yol.md) | 욜 하른 | [욜 하른](../03_NPC_Database/yol_harn.md) | 6 | 8 | 1 | 2 | 구현 완료 |
+| [nh_yol](../04_Dialogue_Database/nh_yol.md) | 욜 하른 | [욜 하른](../03_NPC_Database/yol_harn.md) | 6 | 9 | 1 | 2 | 구현 완료 |
 | [nh_yuni](../04_Dialogue_Database/nh_yuni.md) | 견습 수사 유니 | [치유사 유니](../03_NPC_Database/nh_yuni.md) | 9 | 12 | 0 | 2 | 구현 완료 |
 | [st_abbot_guard_a](../04_Dialogue_Database/st_abbot_guard_a.md) | 원장의 호위 수사 | [원장의 호위 수사](../03_NPC_Database/noonhold__abbot_guard_0.md) | 2 | 3 | 0 | 0 | 구현 완료 |
 | [st_abbot_guard_b](../04_Dialogue_Database/st_abbot_guard_b.md) | 원장의 호위 수사 | [원장의 호위 수사](../03_NPC_Database/noonhold__abbot_guard_1.md) | 2 | 3 | 0 | 0 | 구현 완료 |
@@ -430,7 +430,7 @@
 |---|---|---|---|---|---|---|---|
 | [isern_letter](../04_Dialogue_Database/isern_letter.md) | 이세른 몰라스 | [이세른 몰라스](../03_NPC_Database/isern.md) | 5 | 5 | 1 | 3 | 구현 완료 |
 | [isern_observatory_door](../04_Dialogue_Database/isern_observatory_door.md) | 이세른 몰라스 | [이세른 몰라스](../03_NPC_Database/isern.md) | 1 | 0 | 0 | 1 | 구현 완료 |
-| [osrel](../04_Dialogue_Database/osrel.md) | 부원장 오스렐 | [천문원장 오스렐](../03_NPC_Database/osrel.md) | 3 | 3 | 2 | 2 | 구현 완료 |
+| [osrel](../04_Dialogue_Database/osrel.md) | 부원장 오스렐 | [천문원장 오스렐](../03_NPC_Database/osrel.md) | 3 | 4 | 2 | 2 | 구현 완료 |
 
 ## 올루네 사원
 
@@ -451,14 +451,14 @@
 | [sky_sinks](../04_Dialogue_Database/sky_sinks.md) | 관문 마을 사람 | [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md) | 4 | 4 | 0 | 2 | 구현 완료 |
 | [st_rine_awake](../04_Dialogue_Database/st_rine_awake.md) | 리네 | — | 2 | 3 | 0 | 0 | 구현 완료 |
 | [torvan_faces](../04_Dialogue_Database/torvan_faces.md) | 토르방 하르크 | [토르방 하르크](../03_NPC_Database/torvan.md) | 5 | 8 | 0 | 1 | 구현 완료 |
-| [torvan_rine](../04_Dialogue_Database/torvan_rine.md) | 토르방 하르크 | [토르방 하르크](../03_NPC_Database/torvan.md) | 9 | 9 | 1 | 4 | 부분 구현 |
+| [torvan_rine](../04_Dialogue_Database/torvan_rine.md) | 토르방 하르크 | [토르방 하르크](../03_NPC_Database/torvan.md) | 9 | 8 | 1 | 4 | 구현 완료 |
 | [torvan_rine_alone](../04_Dialogue_Database/torvan_rine_alone.md) | 토르방 하르크 | [토르방 하르크](../03_NPC_Database/torvan.md) | 5 | 5 | 0 | 2 | 구현 완료 |
 
 ## 별배 무덤
 
 | 대화 | 화자 | 인물 | 노드 | 선택지 | 판정 | 끝 | 상태 |
 |---|---|---|---|---|---|---|---|
-| [sq_osk](../04_Dialogue_Database/sq_osk.md) | 별 줍는 노인 | [별 줍는 노인](../03_NPC_Database/starwreck__osk.md) | 17 | 17 | 2 | 9 | 구현 완료 |
+| [sq_osk](../04_Dialogue_Database/sq_osk.md) | 별 줍는 노인 | [별 줍는 노인](../03_NPC_Database/osk.md) | 17 | 17 | 2 | 9 | 구현 완료 |
 | [sw_ain](../04_Dialogue_Database/sw_ain.md) | 항해사 아인 | [항해사 아인](../03_NPC_Database/ain.md) | 12 | 19 | 0 | 0 | 구현 완료 |
 | [sw_ain_camp](../04_Dialogue_Database/sw_ain_camp.md) | 항해사 아인 | [항해사 아인](../03_NPC_Database/ain.md) | 3 | 5 | 0 | 0 | 구현 완료 |
 | [sw_captain](../04_Dialogue_Database/sw_captain.md) | 선장 오르마 | [선장 오르마](../03_NPC_Database/starwreck__echo_0.md) | 7 | 10 | 2 | 1 | 구현 완료 |
@@ -477,7 +477,7 @@
 
 | 대화 | 화자 | 인물 | 노드 | 선택지 | 판정 | 끝 | 상태 |
 |---|---|---|---|---|---|---|---|
-| [tc_gaoler](../04_Dialogue_Database/tc_gaoler.md) | 졸린 간수 | [졸린 간수](../03_NPC_Database/tithe_cells__gaoler.md) | 7 | 8 | 2 | 5 | 구현 완료 |
+| [tc_gaoler](../04_Dialogue_Database/tc_gaoler.md) | 졸린 간수 | [졸린 간수](../03_NPC_Database/tithe_cells__gaoler.md) | 7 | 9 | 2 | 5 | 구현 완료 |
 | [tc_odile](../04_Dialogue_Database/tc_odile.md) | 오딜 | [오딜](../03_NPC_Database/tithe_cells__odile.md) | 8 | 30 | 0 | 2 | 부분 구현 |
 | [tc_revolt](../04_Dialogue_Database/tc_revolt.md) | 하다 | [하다](../03_NPC_Database/tithe_cells__hada.md), [오빈](../03_NPC_Database/tithe_cells__obin.md), [젠트](../03_NPC_Database/tithe_cells__jent.md) | 12 | 23 | 5 | 6 | 부분 구현 |
 | [tc_tis](../04_Dialogue_Database/tc_tis.md) | 옆방의 하플링 | [티스 마르로우](../03_NPC_Database/tis.md) | 10 | 56 | 8 | 2 | 부분 구현 |
@@ -531,7 +531,7 @@
 | [st_tithe_guard_b](../04_Dialogue_Database/st_tithe_guard_b.md) | 바르탄 병사 | [바르탄 병사](../03_NPC_Database/vartan_march__tithe_guard_1.md) | 2 | 3 | 0 | 0 | 구현 완료 |
 | [st_tithe_monk](../04_Dialogue_Database/st_tithe_monk.md) | 저녁의 집 수사 | [저녁의 집 수사](../03_NPC_Database/vartan_march__tithe_monk_0.md) | 2 | 3 | 0 | 0 | 구현 완료 |
 | [tis_ida](../04_Dialogue_Database/tis_ida.md) | 과부 이다 | [과부 이다](../03_NPC_Database/ida.md) | 8 | 5 | 0 | 6 | 구현 완료 |
-| [tithe_night](../04_Dialogue_Database/tithe_night.md) | 오드릭 바르탄 | [오드릭 바르탄](../03_NPC_Database/odric.md) | 18 | 30 | 6 | 5 | 구현 완료 |
+| [tithe_night](../04_Dialogue_Database/tithe_night.md) | 오드릭 바르탄 | [오드릭 바르탄](../03_NPC_Database/odric.md) | 18 | 32 | 6 | 5 | 구현 완료 |
 | [torvan_bors](../04_Dialogue_Database/torvan_bors.md) | 보르스 데일 | [보르스 데일](../03_NPC_Database/bors.md) | 12 | 12 | 1 | 6 | 구현 완료 |
 
 ## 바르탄, 먹힌 뒤

@@ -238,8 +238,8 @@ flowchart TD
 
 조건: 깃발 `lm_heist_sold`
 
-- 대화 [lm_salome/inform](../04_Dialogue_Database/lm_salome.md#node-inform) 선택지 1 「(받는다)」 (조건 `lm_heist_known` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_kept`) 그리고 꺼짐(`lm_heist_sold`) 그리고 꺼짐(`lm_first_hour`)) → [`lm_heist_sold`](../10_World_State_and_Flags/flags_klmn.md#lm_heist_sold) · `data/dialogues/lm_salome.json:51`
-- 대화 [lm_salome/giveback](../04_Dialogue_Database/lm_salome.md#node-giveback) 선택지 1 「(받는다)」 (조건 `lm_first_hour` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_sold`)) → [`lm_heist_sold`](../10_World_State_and_Flags/flags_klmn.md#lm_heist_sold) · `data/dialogues/lm_salome.json:54`
+- 대화 [lm_salome/inform](../04_Dialogue_Database/lm_salome.md#node-inform) 선택지 1 「(받는다)」 (조건 `lm_heist_known` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_kept`) 그리고 꺼짐(`lm_heist_sold`) 그리고 꺼짐(`lm_first_hour`)) → [`lm_heist_sold`](../10_World_State_and_Flags/flags_klmn.md#lm_heist_sold) · `data/dialogues/lm_salome.json:52`
+- 대화 [lm_salome/giveback](../04_Dialogue_Database/lm_salome.md#node-giveback) 선택지 1 「(받는다)」 (조건 `lm_first_hour` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_sold`)) → [`lm_heist_sold`](../10_World_State_and_Flags/flags_klmn.md#lm_heist_sold) · `data/dialogues/lm_salome.json:55`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +40(맵별 배율 적용); 금화 +200; 금화 +250
 
 ### gone — 완료
@@ -259,8 +259,8 @@ flowchart TD
 - 시뮬레이션에서 켜짐: side, side_fight
 - [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `first_hour_stand` (장치 작동) → [`lm_first_hour`](../10_World_State_and_Flags/flags_klmn.md#lm_first_hour) · `data/maps/lent_market.json:1874`
 - 시뮬레이션에서 켜짐: side, side_fight
-- 대화 [lm_salome/inform](../04_Dialogue_Database/lm_salome.md#node-inform) 선택지 1 「(받는다)」 (조건 `lm_heist_known` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_kept`) 그리고 꺼짐(`lm_heist_sold`) 그리고 꺼짐(`lm_first_hour`)) → [`lm_trick_gone`](../10_World_State_and_Flags/flags_klmn.md#lm_trick_gone) · `data/dialogues/lm_salome.json:51`
-- 대화 [lm_salome/giveback](../04_Dialogue_Database/lm_salome.md#node-giveback) 선택지 1 「(받는다)」 (조건 `lm_first_hour` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_sold`)) → [`lm_trick_gone`](../10_World_State_and_Flags/flags_klmn.md#lm_trick_gone) · `data/dialogues/lm_salome.json:54`
+- 대화 [lm_salome/inform](../04_Dialogue_Database/lm_salome.md#node-inform) 선택지 1 「(받는다)」 (조건 `lm_heist_known` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_kept`) 그리고 꺼짐(`lm_heist_sold`) 그리고 꺼짐(`lm_first_hour`)) → [`lm_trick_gone`](../10_World_State_and_Flags/flags_klmn.md#lm_trick_gone) · `data/dialogues/lm_salome.json:52`
+- 대화 [lm_salome/giveback](../04_Dialogue_Database/lm_salome.md#node-giveback) 선택지 1 「(받는다)」 (조건 `lm_first_hour` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_sold`)) → [`lm_trick_gone`](../10_World_State_and_Flags/flags_klmn.md#lm_trick_gone) · `data/dialogues/lm_salome.json:55`
 - [하루장터](../02_World_and_Maps/lent_market.md)의 [거간꾼 트릭](../03_NPC_Database/trick.md)(`trick`) (조건 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`); `trick` 죽음(death_flags)) → [`lm_trick_gone`](../10_World_State_and_Flags/flags_klmn.md#lm_trick_gone) · `data/maps/lent_market.json:280`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +40(맵별 배율 적용); 금화 +200; 금화 +250
 

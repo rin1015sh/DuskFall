@@ -51,7 +51,7 @@
 
 `stilts` · 구역 · 이동 지점 말뚝마을 · `data/maps/drowned_bells.json:13`
 
-- 사람: [종지기 그렌](../03_NPC_Database/drowned_bells__gren.md); [촌장 오다 벨름](../03_NPC_Database/oda_belm.md) (꺼짐(`db_oda_left`) 그리고 꺼짐(`dead_oda_belm`)); [베 짜는 레나](../03_NPC_Database/renna.md) (꺼짐(`db_bell_sold`)); [뱃사공 핌](../03_NPC_Database/pim.md) 2명 (조건에 따라); [그물 깁는 사람](../03_NPC_Database/drowned_bells__folk_0.md) (꺼짐(`db_bell_sold`)); [늙은 어부](../03_NPC_Database/drowned_bells__folk_1.md) (꺼짐(`db_bell_sold`)); [그물 집 사브](../03_NPC_Database/drowned_bells__db_net_widow.md)
+- 사람: [종지기 그렌](../03_NPC_Database/gren.md); [촌장 오다 벨름](../03_NPC_Database/oda_belm.md) (꺼짐(`db_oda_left`) 그리고 꺼짐(`dead_oda_belm`)); [베 짜는 레나](../03_NPC_Database/renna.md) (꺼짐(`db_bell_sold`)); [뱃사공 핌](../03_NPC_Database/pim.md) 2명 (조건에 따라); [그물 깁는 사람](../03_NPC_Database/drowned_bells__folk_0.md) (꺼짐(`db_bell_sold`)); [늙은 어부](../03_NPC_Database/drowned_bells__folk_1.md) (꺼짐(`db_bell_sold`)); [그물 집 사브](../03_NPC_Database/drowned_bells__db_net_widow.md)
 - 살펴볼 것: 종 앞의 물그릇(감지 DC 5), 종 앞의 물그릇(감지 DC 5), 종 앞의 물그릇(감지 DC 5), 종 앞의 물그릇(감지 DC 5), 마을 공고문(역사 DC 8), 짜다 만 천(감지 DC 10), 벽의 그물(손재주 DC 10)
 - 물체·장치: 장치 4개(`supper_bell_d`, `supper_bell_c`, `supper_bell_b`, `supper_bell_a`); 상자·담긴 물건 1개(`db_renna_basket`)
 - 사건: 대화 [db_arrive](../04_Dialogue_Database/db_arrive.md)
@@ -262,7 +262,7 @@
 
 | 인물 | 자리 | 칸 | 세력 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|
-| [종지기 그렌](../03_NPC_Database/drowned_bells__gren.md) | 말뚝마을 | 36,19 | stilts | 항상 | [sq_gren](../04_Dialogue_Database/sq_gren.md) | `21` |
+| [종지기 그렌](../03_NPC_Database/gren.md) | 말뚝마을 | 36,19 | stilts | 항상 | [sq_gren](../04_Dialogue_Database/sq_gren.md) | `21` |
 | [촌장 오다 벨름](../03_NPC_Database/oda_belm.md) | 말뚝마을 | 31,19 | stilts | 꺼짐(`db_oda_left`) 그리고 꺼짐(`dead_oda_belm`) | [db_oda](../04_Dialogue_Database/db_oda.md) | `40` |
 | [베 짜는 레나](../03_NPC_Database/renna.md) | 말뚝마을 | 48,18 | stilts | 꺼짐(`db_bell_sold`) | [db_renna](../04_Dialogue_Database/db_renna.md) | `53` |
 | [뱃사공 핌](../03_NPC_Database/pim.md) | 말뚝마을 | 24,25 | stilts | 꺼짐(`db_hagen_done`) 그리고 꺼짐(`dead_pim`) | [db_pim](../04_Dialogue_Database/db_pim.md) | `67` |
@@ -562,8 +562,8 @@
 
 | 퀘스트 | 여기서 진행되는 단계 |
 |---|---|
-| [물 밑의 종](../05_Quest_Database/sq_bell_below.md) | 퀘스트 단계 broken (완료), 퀘스트 단계 dry, 퀘스트 단계 fought, 퀘스트 단계 heard, 퀘스트 단계 held, 퀘스트 단계 order, 퀘스트 단계 pit, 퀘스트 단계 rests, 퀘스트 단계 right (완료), 퀘스트 단계 rope, 퀘스트 단계 sold (완료), 퀘스트 시작 |
-| [조용한 종](../05_Quest_Database/sq_quiet_bells.md) | 퀘스트 단계 ask, 퀘스트 단계 done (완료), 퀘스트 단계 hint, 퀘스트 단계 right, 퀘스트 시작 |
+| [물 밑의 종](../05_Quest_Database/sq_bell_below.md) | 퀘스트 단계 broken (완료), 퀘스트 단계 dry, 퀘스트 단계 fought, 퀘스트 단계 heard, 퀘스트 단계 held, 퀘스트 단계 lost (실패), 퀘스트 단계 order, 퀘스트 단계 pit, 퀘스트 단계 rests, 퀘스트 단계 right (완료), 퀘스트 단계 rope, 퀘스트 단계 sold (완료), 퀘스트 시작 |
+| [조용한 종](../05_Quest_Database/sq_quiet_bells.md) | 퀘스트 단계 ask, 퀘스트 단계 done (완료), 퀘스트 단계 hint, 퀘스트 단계 lost (실패), 퀘스트 단계 right, 퀘스트 시작 |
 | [건져 올린 몫](../05_Quest_Database/sq_salvage.md) | 퀘스트 단계 cleared (완료), 퀘스트 단계 dead (완료), 퀘스트 단계 dealt (완료), 퀘스트 단계 done (완료), 퀘스트 단계 dunn, 퀘스트 단계 fought, 퀘스트 단계 handle, 퀘스트 시작 |
 | [수문을 닫은 손](../05_Quest_Database/sq_who_closed.md) | 퀘스트 단계 confessed (완료), 퀘스트 단계 covered (완료), 퀘스트 단계 dead_oda (실패), 퀘스트 단계 exposed (완료), 퀘스트 단계 hands, 퀘스트 단계 lantern, 퀘스트 단계 ledger, 퀘스트 단계 letter, 퀘스트 시작 |
 

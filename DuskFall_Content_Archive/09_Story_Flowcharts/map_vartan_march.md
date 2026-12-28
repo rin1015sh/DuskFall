@@ -2,7 +2,7 @@
 
 [바르탄 영지](../02_World_and_Maps/vartan_march.md)에서 켜지는 깃발 가운데 퀘스트나 에필로그가 읽는 것만 그렸다. 마름모는 대화, 노란 칸은 깃발, 초록은 퀘스트 완료·실패, 보라는 에필로그 장면, 점선은 조건이다. 화살표 글은 고르는 말이다.
 
-화살표 글은 그 결과로 가는 가장 짧은 길에서 마지막으로 고르는 말과 그 길의 마지막 판정이다. 다른 길은 대화 문서에 있다. 화살표 147개의 근거 줄은 [story_edges.json](story_edges.json)에 있다.
+화살표 글은 그 결과로 가는 가장 짧은 길에서 마지막으로 고르는 말과 그 길의 마지막 판정이다. 다른 길은 대화 문서에 있다. 화살표 151개의 근거 줄은 [story_edges.json](story_edges.json)에 있다.
 
 ```mermaid
 flowchart LR
@@ -85,35 +85,39 @@ flowchart LR
   n70(["leonic_pact_glimpsed"]):::flag
   n71(["torvan_captain_spared"]):::flag
   n72(["torvan_captain_given"]):::flag
-  n73["바르탄 영지의 보르스 데일( bors )<br/> bors  죽음"]:::fight
-  n74(["dead_bors"]):::flag
-  n75(["torvan_recruited"]):::flag
-  n76(["에필로그<br/>torvan"]):::epi
-  n77{"티스 마르로우<br/>recruit_tis_camp"}:::dlg
-  n78(["tis_recruited"]):::flag
-  n79(["다리 통행소의 산적<br/>시작"]):::quest
-  n80(["에필로그<br/>tis"]):::epi
-  n81(["bruna_at_march"]):::flag
-  n82(["bruna_recruited"]):::flag
-  n83(["에필로그<br/>bruna"]):::epi
-  n84(["torvan_captain_killed"]):::flag
-  n85(["heard_house_rumor"]):::flag
-  n86(["heard_lord_sends"]):::flag
-  n87(["met_iren"]):::flag
-  n88(["bruna_camp_funeral"]):::flag
-  n89(["iren_told_illness"]):::flag
-  n90{"오르소 케인<br/>recruit_orso"}:::dlg
-  n91(["knows_relic_trade"]):::flag
-  n92(["orso_left_relics"]):::flag
-  n93["바르탄 영지 구역 바르탄 장원<br/>구역의 적을 모두 처리(쓰러뜨리거나 평화…"]:::dlg
-  n94(["zone_cleared:manor"]):::flag
-  n95(["등을 켜 둔 집<br/>시작"]):::quest
-  n96(["wl_taken"]):::flag
-  n97(["torvan_knew_ashcloak<br/>언덕길에서"]):::flag
-  n98(["bruna_asked<br/>잿개울 골짜기에서"]):::flag
-  n99(["bruna_names_found<br/>잿개울 골짜기에서"]):::flag
-  n100(["tc_prisoner<br/>초소 지하 감방에서"]):::flag
-  n101(["tis_coerced<br/>잿개울 골짜기에서"]):::flag
+  n73["바르탄 영지의 간장독 할머니( denna )<br/> denna  죽음"]:::fight
+  n74(["dead_denna"]):::flag
+  n75(["할머니의 간장독<br/>시작"]):::quest
+  n76["바르탄 영지의 보르스 데일( bors )<br/> bors  죽음"]:::fight
+  n77(["dead_bors"]):::flag
+  n78(["torvan_recruited"]):::flag
+  n79(["에필로그<br/>torvan"]):::epi
+  n80{"티스 마르로우<br/>recruit_tis_camp"}:::dlg
+  n81(["tis_recruited"]):::flag
+  n82(["다리 통행소의 산적<br/>시작"]):::quest
+  n83(["에필로그<br/>tis"]):::epi
+  n84(["bruna_at_march"]):::flag
+  n85(["bruna_recruited"]):::flag
+  n86(["에필로그<br/>bruna"]):::epi
+  n87(["dead_odric"]):::flag
+  n88(["등을 켜 둔 집<br/>시작"]):::quest
+  n89(["torvan_captain_killed"]):::flag
+  n90(["heard_house_rumor"]):::flag
+  n91(["heard_lord_sends"]):::flag
+  n92(["met_iren"]):::flag
+  n93(["bruna_camp_funeral"]):::flag
+  n94(["iren_told_illness"]):::flag
+  n95{"오르소 케인<br/>recruit_orso"}:::dlg
+  n96(["knows_relic_trade"]):::flag
+  n97(["orso_left_relics"]):::flag
+  n98["바르탄 영지 구역 바르탄 장원<br/>구역의 적을 모두 처리(쓰러뜨리거나 평화…"]:::dlg
+  n99(["zone_cleared:manor"]):::flag
+  n100(["wl_taken"]):::flag
+  n101(["torvan_knew_ashcloak<br/>언덕길에서"]):::flag
+  n102(["bruna_asked<br/>잿개울 골짜기에서"]):::flag
+  n103(["bruna_names_found<br/>잿개울 골짜기에서"]):::flag
+  n104(["tc_prisoner<br/>초소 지하 감방에서"]):::flag
+  n105(["tis_coerced<br/>잿개울 골짜기에서"]):::flag
   n0 -->|"이 낙인을 고칠 수 있다던데요."| n1
   n1 --> n2
   n1 --> n3
@@ -216,51 +220,55 @@ flowchart LR
   n40 -->|"저녁의 집에 가겠다는 사람이에요. 그…"| n72
   n72 --> n42
   n73 --> n74
-  n74 --> n42
-  n63 -->|"밀가루가 아니라는 거, 우리 둘은 알…"| n75
-  n63 -->|"그거면 돼요."| n75
-  n75 --> n65
-  n75 --> n42
-  n75 --> n76
-  n77 -->|"그 솥, 다 저으면 같이 가자."| n78
+  n74 --> n75
+  n76 --> n77
+  n77 --> n42
+  n63 -->|"밀가루가 아니라는 거, 우리 둘은 알…"| n78
+  n63 -->|"그거면 돼요."| n78
+  n78 --> n65
+  n78 --> n42
   n78 --> n79
-  n78 --> n36
-  n78 --> n80
-  n49 --> n81
-  n81 --> n54
-  n49 -->|"맞아요. 내가 했어요. 변명은 안 할…"| n82
-  n49 -->|"이제 같이 가요."| n82
-  n82 --> n52
-  n82 --> n54
-  n82 --> n26
-  n82 --> n83
-  n40 -->|"저 입으로 문을 닫으라고 했어요. 갚…"| n84
-  n84 --> n42
-  n49 -->|"치유사를 찾고 있어요. 이 손등의 낙…"| n85
-  n85 --> n2
-  n85 --> n3
-  n0 -->|"경계 안으로 사람을 데려간다면서요."| n86
-  n86 --> n3
-  n86 --> n6
-  n0 -->|"입구의 기사는 누구예요?"| n87
-  n87 --> n3
-  n49 -->|"(끊기는 자리를 이어 부른다)"| n88
-  n88 --> n52
-  n38 -->|"다정한 사람이 왜 이런 줄 앞에 서 …"| n89
-  n89 --> n10
-  n90 -->|"뭘 했길래 갇혔어?"| n91
-  n91 --> n22
-  n20 -->|"손대지 말자. 이름표가 붙어 있잖아."| n92
-  n92 --> n22
-  n93 --> n94
-  n94 --> n95
-  n43 -->|"(발자국을 살핀다)"| n96
-  n96 --> n45
-  n97 -.->|"조건"| n40
-  n98 -.->|"조건"| n49
-  n99 -.->|"조건"| n49
-  n100 -.->|"조건"| n63
-  n101 -.->|"조건"| n77
+  n80 -->|"그 솥, 다 저으면 같이 가자."| n81
+  n81 --> n82
+  n81 --> n36
+  n81 --> n83
+  n49 --> n84
+  n84 --> n54
+  n49 -->|"맞아요. 내가 했어요. 변명은 안 할…"| n85
+  n49 -->|"이제 같이 가요."| n85
+  n85 --> n52
+  n85 --> n54
+  n85 --> n26
+  n85 --> n86
+  n14 --> n87
+  n87 --> n88
+  n40 -->|"저 입으로 문을 닫으라고 했어요. 갚…"| n89
+  n89 --> n42
+  n49 -->|"치유사를 찾고 있어요. 이 손등의 낙…"| n90
+  n90 --> n2
+  n90 --> n3
+  n0 -->|"경계 안으로 사람을 데려간다면서요."| n91
+  n91 --> n3
+  n91 --> n6
+  n0 -->|"입구의 기사는 누구예요?"| n92
+  n92 --> n3
+  n49 -->|"(끊기는 자리를 이어 부른다)"| n93
+  n93 --> n52
+  n38 -->|"다정한 사람이 왜 이런 줄 앞에 서 …"| n94
+  n94 --> n10
+  n95 -->|"뭘 했길래 갇혔어?"| n96
+  n96 --> n22
+  n20 -->|"손대지 말자. 이름표가 붙어 있잖아."| n97
+  n97 --> n22
+  n98 --> n99
+  n99 --> n88
+  n43 -->|"(발자국을 살핀다)"| n100
+  n100 --> n45
+  n101 -.->|"조건"| n40
+  n102 -.->|"조건"| n49
+  n103 -.->|"조건"| n49
+  n104 -.->|"조건"| n63
+  n105 -.->|"조건"| n80
 ```
 
 ## 이 그림의 대화

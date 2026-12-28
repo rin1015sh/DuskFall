@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [흰 이빨 이스킬](../03_NPC_Database/iskil.md)에게 말 걸기(칸 9,7) | 꺼짐(`dead_iskil`) | `data/maps/frozen_ford.json:97` |
+| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [흰 이빨 이스킬](../03_NPC_Database/iskil.md)에게 말 걸기(칸 9,7) | 꺼짐(`dead_iskil`) | `data/maps/frozen_ford.json:102` |
 
 ## 시작 노드
 

@@ -4,7 +4,7 @@
 |---|---|
 | 게임 화면 이름 | 마고의 남편 루드 |
 | 영어 이름 | Rud, Mago's Husband |
-| 상태 | **부분 구현** |
+| 상태 | **구현 완료** |
 | 한 사람으로 묶은 근거 | story_id |
 | 소속(세력) | `cw_burners` |
 | 맵 | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) |
@@ -28,8 +28,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 숯광 > 숯광 | 111,9 | `rud` | 중립 | 꺼짐(`cw_free`) 그리고 꺼짐(`cw_deal`) 그리고 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_rud`) | [cw_rud](../04_Dialogue_Database/cw_rud.md) | `data/maps/charcoal_wood.json:68` |
-| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 숯마당 | 32,31 | `rud_yard` | 중립 | (`cw_free` 또는 `cw_deal` 또는 `cw_drove` 또는 `dead_cw_captain`) 그리고 꺼짐(`dead_rud`) | [cw_rud](../04_Dialogue_Database/cw_rud.md) | `data/maps/charcoal_wood.json:81` |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 숯광 > 숯광 | 111,9 | `rud` | 중립 | 꺼짐(`cw_free`) 그리고 꺼짐(`cw_deal`) 그리고 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_rud`) | [cw_rud](../04_Dialogue_Database/cw_rud.md) | `data/maps/charcoal_wood.json:73` |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 숯마당 | 32,31 | `rud_yard` | 중립 | (`cw_free` 또는 `cw_deal` 또는 `cw_drove` 또는 `dead_cw_captain`) 그리고 꺼짐(`dead_rud`) | [cw_rud](../04_Dialogue_Database/cw_rud.md) | `data/maps/charcoal_wood.json:86` |
 
 겉모습: 인형 설정 `{"accent": "#7a4a3a", "beard": "beard_full", "body_type": "body_m", "hair": "#4a4038", "hair_style": "hair_short", "outfit_parts": ["scarf"], "skin": "#b08060", "tunic": "#6a5a48", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

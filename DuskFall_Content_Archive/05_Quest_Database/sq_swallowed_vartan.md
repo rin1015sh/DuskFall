@@ -12,7 +12,7 @@
 | 관련 인물 | [집사 엠릭](../03_NPC_Database/vartan_swallowed__emric.md), [오드릭 바르탄](../03_NPC_Database/odric.md) |
 | 맵 | [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md), [호박 평원](../02_World_and_Maps/amber_fields.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 | 끝나는 단계 | `returned` |
-| 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
+| 실패 단계 | `lost` |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
 | 완료 확인 | 시뮬레이션 길에서는 완료되지 않음(정적 분석만) |
@@ -52,9 +52,14 @@ flowchart TD
   m_vartan_last_page["그 밖의 2곳"]:::src
   s_returned(["완료<br/>마지막 장을 오드릭에게 돌려주었다. 그는 뒷면에 사슬에 묶인 …"]):::done
   p13["오드릭 바르탄<br/>대화 calledan_odric/page<br/>(장부의 마지막 장을 내민다)"]:::src
+  s_lost(["실패<br/>오드릭이 죽었다. 장부의 마지막 장을 받을 사람이 없다."]):::fail
+  p14["왕도 칼레단의 오드릭 바르탄( odric )<br/> odric  죽음"]:::src
+  p15["바르탄 영지의 오드릭 바르탄( odric )<br/> odric  죽음"]:::src
   Q -.-> p10
   Q -.-> p11
   Q -.-> p12
+  Q -.-> p14
+  Q -.-> p15
   Q -.-> p4
   Q -.-> p5
   Q -.-> p6
@@ -68,6 +73,8 @@ flowchart TD
   p11 --> s_page
   p12 --> s_page
   p13 --> s_returned
+  p14 --> s_lost
+  p15 --> s_lost
   p2 --> Q
   p3 --> Q
   p4 --> s_lamp
@@ -87,7 +94,7 @@ flowchart TD
 
 **(`bell_5` 그리고 맵 방문 `amber_fields`)**
 
-- 종 `bell_5` (조건 (`bruna_goddess_released` 또는 `bruna_mantle_taken` 또는 `bruna_voice_embraced` 또는 `olune_released` 또는 `olune_given_to_king` 또는 `act3_started`); 종 5번째) · `data/content/bells.json:163`
+- 종 `bell_5` (조건 (`bruna_goddess_released` 또는 `bruna_mantle_taken` 또는 `bruna_voice_embraced` 또는 `olune_released` 또는 `olune_given_to_king` 또는 `act3_started`); 종 5번째) · `data/content/bells.json:165`
 
 **(`bell_5` 그리고 맵 방문 `amber_fields`)**
 
@@ -114,7 +121,7 @@ flowchart TD
 
 조건: (구역 정리 `manor` 그리고 아님 깃발 `vs_lamp_carried`)
 
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md) 구역 바르탄 장원 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:manor` · `data/maps/vartan_march.json:1504`
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md) 구역 바르탄 장원 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:manor` · `data/maps/vartan_march.json:1510`
 - [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 구역 등을 켜 둔 장원 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:manor` · `data/maps/vartan_swallowed.json:925`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 구역 정리 경험치
 - `vs_lamp_carried`이(가) 꺼져 있어야 한다
@@ -155,6 +162,17 @@ flowchart TD
 
 - 대화 [calledan_odric/page](../04_Dialogue_Database/calledan_odric.md#node-page) 「(장부의 마지막 장을 내민다)」 (조건 `vartan_last_page` 그리고 꺼짐(`odric_page_returned`)) → [`odric_page_returned`](../10_World_State_and_Flags/flags_opqr.md#odric_page_returned) · `data/dialogues/calledan_odric.json:46`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +500(맵별 배율 적용)
+
+### lost — 실패
+
+일지 글: 오드릭이 죽었다. 장부의 마지막 장을 받을 사람이 없다.
+
+영어: Odric is dead. There's no one left to take the last page.
+
+조건: 깃발 `dead_odric`
+
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) (조건 꺼짐(`dead_odric`); `odric` 죽음) → [`dead_odric`](../10_World_State_and_Flags/flags_def.md#dead_odric) · `data/maps/calledan.json:3549`
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) (조건 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`); `odric` 죽음) → [`dead_odric`](../10_World_State_and_Flags/flags_def.md#dead_odric) · `data/maps/vartan_march.json:737`
 
 ## 닫히는 조건
 
@@ -213,3 +231,8 @@ flowchart TD
 **`odric_page_returned`** (단계 returned)
 
 - 대화 [calledan_odric/greet](../04_Dialogue_Database/calledan_odric.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+
+**`dead_odric`** (단계 lost)
+
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 이름의 책 `odric` — 이름의 책에 적힘

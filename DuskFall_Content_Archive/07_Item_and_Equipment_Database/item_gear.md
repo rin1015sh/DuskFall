@@ -9,7 +9,7 @@
 - 설명: 던지기: 반경 1칸, 민첩 내성 DC 13 실패 시 2d6 산 피해, 산 표면
 - 데이터 메모: BG3: 공격 하나 대신 던진다(던지기 거리). 반경 1칸(2m) 민첩 내성 DC 13 실패 시 2d6 산, 산 표면.
 - 값 16 gp · 무게 0.45 kg
-- 얻는 곳: 상점 「캠프 보급관」 재고 ×2; 연금술: 독샘 ×2, 마법사의 잉크 ×1
+- 얻는 곳: 상점 「캠프 보급관」 재고 ×2; 연금술: 독샘 ×2, 마법사의 잉크 ×1 · 상점 무작위 진열 후보(이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#49(x=816,y=48,48px)` · 원본 `data/content/items.json:489`
 
@@ -20,7 +20,7 @@
 - 설명: 던지기: 반경 2칸: 연소 3턴, 화염 표면
 - 데이터 메모: BG3: 공격 하나 대신 던진다(던지기 거리). 반경 2칸(3m) 연소 3턴 + 불 표면.
 - 값 13 gp · 무게 0.45 kg
-- 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `hollow_stash`; [언덕길](../02_World_and_Maps/ember_road.md): 살펴보기 「돌무더기 밑」 성공; [언덕길](../02_World_and_Maps/ember_road.md): 살펴보기 「돌무더기 밑」 성공; [하루장터](../02_World_and_Maps/lent_market.md): 시체 — 모래시계 조합 경비 `rise_guard_1` — 조건: `lm_uprising` 그리고 꺼짐(`lm_market_freed`); [하루장터](../02_World_and_Maps/lent_market.md): 증원 시체 — 모래시계 조합 경비(조우 `lm_hall`); [초소 지하 감방](../02_World_and_Maps/tithe_cells.md): 시체 — 수금꾼 `collector_a`; 상점 「캠프 보급관」 재고 ×2; 연금술: 꺼지지 않는 불씨 ×1, 고블린 노리개 ×2
+- 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `hollow_stash`; [언덕길](../02_World_and_Maps/ember_road.md): 살펴보기 「돌무더기 밑」 성공; [언덕길](../02_World_and_Maps/ember_road.md): 살펴보기 「돌무더기 밑」 성공; [하루장터](../02_World_and_Maps/lent_market.md): 시체 — 모래시계 조합 경비 `rise_guard_1` — 조건: `lm_uprising` 그리고 꺼짐(`lm_market_freed`); [하루장터](../02_World_and_Maps/lent_market.md): 증원 시체 — 모래시계 조합 경비(조우 `lm_hall`); [초소 지하 감방](../02_World_and_Maps/tithe_cells.md): 시체 — 수금꾼 `collector_a`; 상점 「캠프 보급관」 재고 ×2; 연금술: 꺼지지 않는 불씨 ×1, 고블린 노리개 ×2 · 상점 무작위 진열 후보(이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#54(x=1056,y=48,48px)` · 원본 `data/content/items.json:519`
 
@@ -31,7 +31,7 @@
 - 설명: 던지기: 반경 1칸, 민첩 내성 DC 13 실패 시 3d6 광휘 피해, 물 표면
 - 데이터 메모: BG3: 공격 하나 대신 던진다(던지기 거리). 반경 1칸(2m) 악마·언데드 민첩 내성 DC 13 — 3d6 광휘(성공 절반), 물 표면.
 - 값 20 gp · 무게 0.45 kg
-- 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 저녁의 집 수사 2명(총 ×2); [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 수금 수사 페넬 `fenel` — 조건: `act1_odric_blackmailed`; [호박 평원](../02_World_and_Maps/amber_fields.md): 시체 — 저녁의 집 수사 `rr_house_3` — 조건: `house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `ch_vestry`(잠김 DC 10) ×2; [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 저녁의 집 수사 `block_priest_0` — 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed`; [왕도 칼레단](../02_World_and_Maps/calledan.md): 품·시체 — 수금 수사 페넬 `fenel_last` — 조건: (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)); [왕도 칼레단](../02_World_and_Maps/calledan.md): 품·시체 — 저녁의 집 수사 2명(총 ×2); [종골](../02_World_and_Maps/drowned_bells.md): 물체·상자 `nave_crate`; [해시계탑](../02_World_and_Maps/gnomon.md): 물체·상자 `chapel_crate` ×2; [해시계탑](../02_World_and_Maps/gnomon.md): 품·시체 — 저녁의 수사 3명(총 ×3); [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 경비 수사 2명(총 ×2); [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 저녁의 집 수사 `shelter_brother_3`; [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `sift_chest`(잠김 DC 15); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md): 물체·상자 `store_chest`(잠김 DC 15) ×2; [한낮 수도원](../02_World_and_Maps/noonhold.md): 물체·상자 `nave_pantry`; [한낮 수도원](../02_World_and_Maps/noonhold.md): 시체 — 한낮의 파수 수사 `abbot_guard_0` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 숙사 지기 수사 `dorm_monk` — 조건: 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`nh_monks_told`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 저녁을 보는 수사 2명(총 ×2); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 한낮의 파수 수사 `gate_warden_2` — 조건: 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 한낮의 수사 `nave_monk_0` — 조건: 꺼짐(`nh_mirror_broken`); 상점 「캠프 보급관」 재고; 상점 「물방앗간 보급」 재고 ×2; 상점 「레나의 베틀 가게」 재고; 연금술: 흐르는 물방울 ×2, 기도 패 ×1
+- 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 저녁의 집 수사 2명(총 ×2); [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 수금 수사 페넬 `fenel` — 조건: `act1_odric_blackmailed`; [호박 평원](../02_World_and_Maps/amber_fields.md): 시체 — 저녁의 집 수사 `rr_house_3` — 조건: `house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `ch_vestry`(잠김 DC 10) ×2; [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 저녁의 집 수사 `block_priest_0` — 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed`; [왕도 칼레단](../02_World_and_Maps/calledan.md): 품·시체 — 수금 수사 페넬 `fenel_last` — 조건: (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)); [왕도 칼레단](../02_World_and_Maps/calledan.md): 품·시체 — 저녁의 집 수사 2명(총 ×2); [종골](../02_World_and_Maps/drowned_bells.md): 물체·상자 `nave_crate`; [해시계탑](../02_World_and_Maps/gnomon.md): 물체·상자 `chapel_crate` ×2; [해시계탑](../02_World_and_Maps/gnomon.md): 품·시체 — 저녁의 수사 3명(총 ×3); [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 경비 수사 2명(총 ×2); [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 저녁의 집 수사 `shelter_brother_3`; [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `sift_chest`(잠김 DC 15); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md): 물체·상자 `store_chest`(잠김 DC 15) ×2; [한낮 수도원](../02_World_and_Maps/noonhold.md): 물체·상자 `nave_pantry`; [한낮 수도원](../02_World_and_Maps/noonhold.md): 시체 — 한낮의 파수 수사 `abbot_guard_0` — 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 숙사 지기 수사 `dorm_monk` — 조건: 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`nh_monks_told`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 저녁을 보는 수사 2명(총 ×2); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 한낮의 파수 수사 `gate_warden_2` — 조건: 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`); [한낮 수도원](../02_World_and_Maps/noonhold.md): 품·시체 — 한낮의 수사 `nave_monk_0` — 조건: 꺼짐(`nh_mirror_broken`); 상점 「캠프 보급관」 재고; 상점 「물방앗간 보급」 재고 ×2; 상점 「레나의 베틀 가게」 재고; 연금술: 흐르는 물방울 ×2, 기도 패 ×1 · 상점 무작위 진열 후보(이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#441(x=1200,y=624,48px)` · 원본 `data/content/items.json:547`
 
@@ -42,7 +42,7 @@
 - 설명: 던지기: 반경 2칸, 기름 표면
 - 데이터 메모: BG3: 공격 하나 대신 던진다(던지기 거리). 반경 2칸(3m) 기름 표면(불이 붙는다).
 - 값 7 gp · 무게 0.45 kg
-- 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 물체·상자 `river_crate`; [호박 평원](../02_World_and_Maps/amber_fields.md): 시체 — 재망토 정찰병 `crater_scout_0` — 조건: 꺼짐(`ashcloak_truce`) 그리고 꺼짐(`ashcloak_allied`); [호박 평원](../02_World_and_Maps/amber_fields.md): 시체 — 재망토 복수조 `rr_ashcloak_3` — 조건: 꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `alley_crate` ×2; [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `west_stores` ×3; [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `water_stores` ×4; [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md): 물체·상자 `slope_crate` ×2; [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md): 시체 — 숯을 세는 병사 `cw_guard_a` — 조건: 꺼짐(`cw_drove`); [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `lm_lamp_crate` ×2; [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md): 물체·상자 `store_crate` ×2; [한낮 수도원](../02_World_and_Maps/noonhold.md): 물체·상자 `gorge_crate`; [옛 천문관](../02_World_and_Maps/old_observatory.md): 물체·상자 `stacks_larder`; [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 물체·상자 `tower_stores` ×2; [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 물체·상자 `wall_chest`(잠김 DC 15); [별배 무덤](../02_World_and_Maps/starwreck.md): 품·시체 — 유리 줍는 마디 `madi` — 조건: 꺼짐(`dead_madi`); [초소 지하 감방](../02_World_and_Maps/tithe_cells.md): 물체·상자 `oil_crate` ×2; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 물체·상자 `gallery_crate` ×2; 상점 「캠프 보급관」 재고 ×3; 상점 「물방앗간 보급」 재고 ×3; 상점 「느린 해 여관 물건」 재고 ×4; 상점 「레나의 베틀 가게」 재고 ×2; 상점 「처마 밑 보따리」 재고 ×2; 상점 「마디의 유리 자루」 재고 ×3
+- 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 물체·상자 `river_crate`; [호박 평원](../02_World_and_Maps/amber_fields.md): 시체 — 재망토 정찰병 `crater_scout_0` — 조건: 꺼짐(`ashcloak_truce`) 그리고 꺼짐(`ashcloak_allied`); [호박 평원](../02_World_and_Maps/amber_fields.md): 시체 — 재망토 복수조 `rr_ashcloak_3` — 조건: 꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`); [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `alley_crate` ×2; [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `west_stores` ×3; [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `water_stores` ×4; [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md): 물체·상자 `slope_crate` ×2; [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md): 시체 — 숯을 세는 병사 `cw_guard_a` — 조건: 꺼짐(`cw_drove`); [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `lm_lamp_crate` ×2; [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md): 물체·상자 `store_crate` ×2; [한낮 수도원](../02_World_and_Maps/noonhold.md): 물체·상자 `gorge_crate`; [옛 천문관](../02_World_and_Maps/old_observatory.md): 물체·상자 `stacks_larder`; [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 물체·상자 `tower_stores` ×2; [일곱째 관문](../02_World_and_Maps/seventh_gate.md): 물체·상자 `wall_chest`(잠김 DC 15); [별배 무덤](../02_World_and_Maps/starwreck.md): 품·시체 — 유리 줍는 마디 `madi` — 조건: 꺼짐(`dead_madi`); [초소 지하 감방](../02_World_and_Maps/tithe_cells.md): 물체·상자 `oil_crate` ×2; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 물체·상자 `gallery_crate` ×2; 상점 「캠프 보급관」 재고 ×3; 상점 「물방앗간 보급」 재고 ×3; 상점 「느린 해 여관 물건」 재고 ×4; 상점 「레나의 베틀 가게」 재고 ×2; 상점 「처마 밑 보따리」 재고 ×2; 상점 「마디의 유리 자루」 재고 ×3 · 상점 무작위 진열 후보(이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#559(x=720,y=816,48px)` · 원본 `data/content/items.json:589`
 
@@ -53,7 +53,7 @@
 - 설명: 던지기: 반경 4칸, 건강 내성 DC 16 실패 시 실명 10턴
 - 데이터 메모: BG3(bg3.wiki Grenades): 공격 하나 대신 던진다. 반경 4칸(6m) 건강 내성 DC 16 실패 시 실명 10턴. 값은 추정.
 - 값 30 gp · 무게 0.5 kg
-- 얻는 곳: 연금술: 한낮 유리 ×5, 태엽 부스러기 ×2
+- 얻는 곳: 연금술: 한낮 유리 ×5, 태엽 부스러기 ×2 · 상점 무작위 진열 후보(이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#292(x=192,y=432,48px)` · 원본 `data/content/items.json:4825`
 
@@ -64,18 +64,18 @@
 - 설명: 던지기: 반경 2칸, 민첩 내성 DC 12 실패 시 넘어짐 1턴, 미끄러운 기름 표면
 - 데이터 메모: BG3(bg3.wiki Grenades): 공격 하나 대신 던진다. 반경 2칸(3m) 기름때 표면, 민첩 내성 DC 12 실패 시 넘어짐. 값은 추정.
 - 값 15 gp · 무게 0.5 kg
-- 얻는 곳: [하루장터](../02_World_and_Maps/lent_market.md): 시체 — 모래시계 조합 경비 `rise_guard_3` — 조건: `lm_uprising` 그리고 꺼짐(`lm_market_freed`)
+- 얻는 곳: [하루장터](../02_World_and_Maps/lent_market.md): 시체 — 모래시계 조합 경비 `rise_guard_3` — 조건: `lm_uprising` 그리고 꺼짐(`lm_market_freed`) · 상점 무작위 진열 후보(이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#383(x=1488,y=528,48px)` · 원본 `data/content/items.json:4854`
 
 ### ochre_jelly_slime
 
-**황토 젤리 점액** / Ochre Jelly Slime — 일반 · 사용되지 않음
+**황토 젤리 점액** / Ochre Jelly Slime — 일반 · 구현 완료
 
 - 설명: 던지기: 반경 1칸: 1d4+2 화염 피해, 연소 5턴
 - 데이터 메모: BG3(bg3.wiki Grenades): 공격 하나 대신 던진다. 반경 1칸 1d4+2 화염 + 연소 5턴(내성 없음). 값은 추정.
 - 값 10 gp · 무게 0.5 kg
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#556(x=576,y=816,48px)` · 원본 `data/content/items.json:4883`
 
@@ -86,7 +86,7 @@
 - 설명: 던지기: 반경 3칸, 민첩 내성 DC 12 실패 시 3d4+9 역장 피해
 - 데이터 메모: BG3(bg3.wiki Grenades): 공격 하나 대신 던진다. 반경 3칸(4m) 3d4+9 역장, 민첩 내성 DC 12 성공 절반. 값은 추정.
 - 값 30 gp · 무게 0.5 kg
-- 얻는 곳: [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 거간꾼 트릭 `trick` — 조건: 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`); [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 트릭의 칼잡이 2명(총 ×2); [하루장터](../02_World_and_Maps/lent_market.md): 증원 시체 — 모래시계 조합 경비(조우 `lm_plaza`); 상점 「캠프 보급관」 재고; 상점 「이름 없는 가게」 재고 ×2; 연금술: 꺼지지 않는 불씨 ×3, 병사의 허리띠 고리 ×2
+- 얻는 곳: [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 거간꾼 트릭 `trick` — 조건: 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`); [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 트릭의 칼잡이 2명(총 ×2); [하루장터](../02_World_and_Maps/lent_market.md): 증원 시체 — 모래시계 조합 경비(조우 `lm_plaza`); 상점 「캠프 보급관」 재고; 상점 「이름 없는 가게」 재고 ×2; 연금술: 꺼지지 않는 불씨 ×3, 병사의 허리띠 고리 ×2 · 상점 무작위 진열 후보(이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#717(x=624,y=1056,48px)` · 원본 `data/content/items.json:4915`
 
@@ -97,7 +97,7 @@
 - 설명: 던지기: 반경 3칸: 1 관통 피해, 출혈 1턴
 - 데이터 메모: BG3(bg3.wiki Grenades): 공격 하나 대신 던진다. 반경 3칸(4m) 관통 1 + 출혈 1턴. 값은 추정.
 - 값 20 gp · 무게 0.5 kg
-- 얻는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 장터에서 온 빚꾼 `lm_debtor_square` — 조건: `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`)
+- 얻는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 장터에서 온 빚꾼 `lm_debtor_square` — 조건: `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`) · 상점 무작위 진열 후보(이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#907(x=528,y=1344,48px)` · 원본 `data/content/items.json:4952`
 
@@ -108,7 +108,7 @@
 - 설명: 던지기: 반경 2칸, 거미줄 표면
 - 데이터 메모: BG3(bg3.wiki Grenades): 공격 하나 대신 던진다. 반경 2칸(3m) 거미줄 표면. 값은 추정.
 - 값 20 gp · 무게 0.5 kg
-- 얻는 곳: [하루장터](../02_World_and_Maps/lent_market.md): 시체 — 모래 재는 이 `rise_guard_2` — 조건: `lm_uprising` 그리고 꺼짐(`lm_market_freed`); [하루장터](../02_World_and_Maps/lent_market.md): 시체 — 모래시계 조합 경비 `rise_guard_4` — 조건: `lm_uprising` 그리고 꺼짐(`lm_market_freed`); 연금술: 거미줄 타래 ×5, 태엽 부스러기 ×1
+- 얻는 곳: [하루장터](../02_World_and_Maps/lent_market.md): 시체 — 모래 재는 이 `rise_guard_2` — 조건: `lm_uprising` 그리고 꺼짐(`lm_market_freed`); [하루장터](../02_World_and_Maps/lent_market.md): 시체 — 모래시계 조합 경비 `rise_guard_4` — 조건: `lm_uprising` 그리고 꺼짐(`lm_market_freed`); 연금술: 거미줄 타래 ×5, 태엽 부스러기 ×1 · 상점 무작위 진열 후보(이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#1031(x=336,y=1536,48px)` · 원본 `data/content/items.json:4984`
 
@@ -130,7 +130,7 @@
 - 설명: 던지기: 반경 2칸, 건강 내성 DC 11 실패 시 1d4+1 독 피해, 중독 1턴
 - 데이터 메모: BG3(bg3.wiki Grenades): 공격 하나 대신 던진다. 반경 2칸(3m) 1d4+1 독, 건강 내성 DC 11 실패 시 중독 1턴(독 구름은 뺌). 값은 추정.
 - 값 15 gp · 무게 0.5 kg
-- 얻는 곳: 연금술: 홀씨 갓 ×2, 뼈 호루라기 ×2
+- 얻는 곳: 연금술: 홀씨 갓 ×2, 뼈 호루라기 ×2 · 상점 무작위 진열 후보(이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#593(x=816,y=864,48px)` · 원본 `data/content/items.json:5042`
 
@@ -141,7 +141,7 @@
 - 설명: 화살: 반경 1칸, 민첩 내성 DC 13 실패 시 2d4 산 피해, 산 표면
 - 데이터 메모: BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 대상 칸 반경 1칸 2d4 산(민첩 내성 무효) + 산 표면.
 - 값 10 gp · 무게 0.05 kg
-- 얻는 곳: [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md): 시체 — 진영을 지키는 병사 `cw_guard_b` — 조건: 꺼짐(`cw_drove`) 그리고 꺼짐(`cw_ogre_rampage`)
+- 얻는 곳: [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md): 시체 — 진영을 지키는 병사 `cw_guard_b` — 조건: 꺼짐(`cw_drove`) 그리고 꺼짐(`cw_ogre_rampage`) · 상점 무작위 진열 후보(캠프 보급관, 이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#66(x=96,y=96,48px)` · 원본 `data/content/items.json:5083`
 
@@ -152,7 +152,7 @@
 - 설명: 화살: 반경 1칸, 민첩 내성 DC 13 실패 시 2d4 화염 피해, 화염 표면
 - 데이터 메모: BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 반경 1칸 2d4 화염(민첩 내성 무효) + 불 표면 2턴.
 - 값 10 gp · 무게 0.05 kg
-- 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 물체·상자 `ashcloak_armory` ×4; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `undercroft_cache` ×3; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `den_egg_cache` ×4; [언덕길](../02_World_and_Maps/ember_road.md): 물체·상자 `ledge_lookout_kit` ×3; 대화 [marok_camp/tl_wind](../04_Dialogue_Database/marok_camp.md#node-tl_wind) ×4; 상점 「캠프 보급관」 재고 ×5
+- 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 물체·상자 `ashcloak_armory` ×4; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `undercroft_cache` ×3; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `den_egg_cache` ×4; [언덕길](../02_World_and_Maps/ember_road.md): 물체·상자 `ledge_lookout_kit` ×3; 대화 [marok_camp/tl_wind](../04_Dialogue_Database/marok_camp.md#node-tl_wind) ×4; 상점 「캠프 보급관」 재고 ×5 · 상점 무작위 진열 후보(캠프 보급관, 이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#74(x=480,y=96,48px)` · 원본 `data/content/items.json:5114`
 
@@ -163,18 +163,18 @@
 - 설명: 화살: 반경 1칸, 민첩 내성 DC 13 실패 시 2d4 냉기 피해, 얼음 표면
 - 데이터 메모: BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 반경 1칸 2d4 냉기(민첩 내성 무효) + 얼음 표면 2턴.
 - 값 10 gp · 무게 0.05 kg
-- 얻는 곳: [바르탄 영지](../02_World_and_Maps/vartan_march.md): 물체·상자 `watch_pack` ×4; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 증원 시체 — 영지 경비(조우 `vm_manor`); 상점 「캠프 보급관」 재고 ×5
+- 얻는 곳: [바르탄 영지](../02_World_and_Maps/vartan_march.md): 물체·상자 `watch_pack` ×4; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 증원 시체 — 영지 경비(조우 `vm_manor`); 상점 「캠프 보급관」 재고 ×5 · 상점 무작위 진열 후보(캠프 보급관, 이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#76(x=576,y=96,48px)` · 원본 `data/content/items.json:5146`
 
 ### arrow_of_lightning
 
-**번개 줄기** / Arrow of Lightning — 일반 · 사용되지 않음
+**번개 줄기** / Arrow of Lightning — 일반 · 구현 완료
 
 - 설명: 화살: 반경 1칸, 민첩 내성 DC 13 실패 시 2d4 번개 피해
 - 데이터 메모: BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 반경 1칸 2d4 번개(민첩 내성 무효).
 - 값 10 gp · 무게 0.05 kg
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: [거인의 돌계단](../02_World_and_Maps/giant_stair.md): 물체·상자 `gs_red_dragon_chest`(잠김 DC 20) ×3 · 상점 무작위 진열 후보(캠프 보급관, 이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#77(x=624,y=96,48px)` · 원본 `data/content/items.json:5178`
 
@@ -185,18 +185,18 @@
 - 설명: 화살: 반경 2칸
 - 데이터 메모: BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 반경 2칸(3m) 마법 어둠 3턴.
 - 값 20 gp · 무게 0.05 kg
-- 얻는 곳: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md): 물체·상자 `ledge_crate` ×3
+- 얻는 곳: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md): 물체·상자 `ledge_crate` ×3 · 상점 무작위 진열 후보(캠프 보급관, 이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#70(x=288,y=96,48px)` · 원본 `data/content/items.json:5208`
 
 ### arrow_of_roaring_thunder
 
-**울리는 천둥 화살** / Arrow of Roaring Thunder — 고급 · 사용되지 않음
+**울리는 천둥 화살** / Arrow of Roaring Thunder — 고급 · 구현 완료
 
 - 설명: 화살: 반경 1칸
 - 데이터 메모: BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 반경 1칸 생물 근력 내성 실패 시 3칸 밀려남.
 - 값 20 gp · 무게 0.05 kg
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#81(x=816,y=96,48px)` · 원본 `data/content/items.json:5232`
 
@@ -224,34 +224,34 @@
 
 ### arrow_of_sorrow
 
-**비탄의 화살** / Arrow of Sorrow — 고급 · 사용되지 않음
+**비탄의 화살** / Arrow of Sorrow — 고급 · 구현 완료
 
 - 설명: 화살: 1d4 사령 피해 추가; 회복 막힘 1턴
 - 데이터 메모: BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 명중 +1d4 사령, 1턴 회복 불가.
 - 값 20 gp · 무게 0.05 kg
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#82(x=864,y=96,48px)` · 원본 `data/content/items.json:5302`
 
 ### arrow_of_piercing
 
-**꿰뚫는 화살** / Arrow of Piercing — 일반 · 사용되지 않음
+**꿰뚫는 화살** / Arrow of Piercing — 일반 · 구현 완료
 
 - 설명: 화살: 대상 뒤 한 줄로 꿰뚫는다
 - 데이터 메모: BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 명중하면 대상 바로 뒤 생물에게 무기 피해 절반.
 - 값 10 gp · 무게 0.05 kg
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: [별배 무덤](../02_World_and_Maps/starwreck.md): 물체·상자 `sw_earth_crate` ×3 · 상점 무작위 진열 후보(캠프 보급관, 이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#80(x=768,y=96,48px)` · 원본 `data/content/items.json:5333`
 
 ### barbed_arrow
 
-**미늘 화살** / Barbed Arrow — 일반 · 사용되지 않음
+**미늘 화살** / Barbed Arrow — 일반 · 구현 완료
 
 - 설명: 화살: 출혈 1턴
 - 데이터 메모: BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 명중하면 출혈.
 - 값 10 gp · 무게 0.05 kg
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#91(x=1296,y=96,48px)` · 원본 `data/content/items.json:5355`
 
@@ -279,23 +279,23 @@
 
 ### arrow_of_beast_slaying
 
-**야수 처치 화살** / Arrow of Beast Slaying — 고급 · 사용되지 않음
+**야수 처치 화살** / Arrow of Beast Slaying — 고급 · 구현 완료
 
 - 설명: 화살: 짐승에게 치명타 피해
 - 데이터 메모: BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 야수에 명중하면 무기 피해 주사위 한 번 더(BG3 무기 피해 2배).
 - 값 20 gp · 무게 0.05 kg
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: [올루네 사원](../02_World_and_Maps/olune_sanctum.md): 물체·상자 `os_chimera_chest`(잠김 DC 15) ×3 · 상점 무작위 진열 후보(캠프 보급관, 이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#68(x=192,y=96,48px)` · 원본 `data/content/items.json:5451`
 
 ### arrow_of_construct_slaying
 
-**구조물 처치 화살** / Arrow of Construct Slaying — 고급 · 사용되지 않음
+**구조물 처치 화살** / Arrow of Construct Slaying — 고급 · 구현 완료
 
 - 설명: 화살: 구조체에게 치명타 피해
 - 데이터 메모: BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 구조물에 명중하면 무기 피해 주사위 한 번 더(BG3 무기 피해 2배).
 - 값 10 gp · 무게 0.05 kg
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: 정해진 곳 없음 · 상점 무작위 진열 후보(캠프 보급관, 이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#69(x=240,y=96,48px)` · 원본 `data/content/items.json:5473`
 
@@ -312,12 +312,12 @@
 
 ### arrow_of_elemental_slaying
 
-**원소 처치 화살** / Arrow of Elemental Slaying — 고급 · 사용되지 않음
+**원소 처치 화살** / Arrow of Elemental Slaying — 고급 · 구현 완료
 
 - 설명: 화살: 정령에게 치명타 피해
 - 데이터 메모: BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 원소에 명중하면 무기 피해 주사위 한 번 더(BG3 무기 피해 2배).
 - 값 20 gp · 무게 0.05 kg
-- 얻는 곳: 정해진 곳 없음 ⚠
+- 얻는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md): 물체·상자 `af_ember_crate` ×2 · 상점 무작위 진열 후보(캠프 보급관, 이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#72(x=384,y=96,48px)` · 원본 `data/content/items.json:5517`
 
@@ -328,7 +328,7 @@
 - 설명: 화살: 악마에게 치명타 피해
 - 데이터 메모: BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 악마에 명중하면 무기 피해 주사위 한 번 더(BG3 무기 피해 2배).
 - 값 20 gp · 무게 0.05 kg
-- 얻는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 재망토 기사 `block_knight_3` — 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain`; [초소 지하 감방](../02_World_and_Maps/tithe_cells.md): 시체 — 수금꾼 조장 `foreman`
+- 얻는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md): 물체·상자 `ca_devil_chest`(잠김 DC 20) ×3; [왕도 칼레단](../02_World_and_Maps/calledan.md): 시체 — 재망토 기사 `block_knight_3` — 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain`; [초소 지하 감방](../02_World_and_Maps/tithe_cells.md): 시체 — 수금꾼 조장 `foreman` · 상점 무작위 진열 후보(캠프 보급관, 이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#73(x=432,y=96,48px)` · 원본 `data/content/items.json:5539`
 
@@ -350,7 +350,7 @@
 - 설명: 화살: 괴물에게 치명타 피해
 - 데이터 메모: BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 괴물에 명중하면 무기 피해 주사위 한 번 더(BG3 무기 피해 2배).
 - 값 20 gp · 무게 0.05 kg
-- 얻는 곳: [초소 지하 감방](../02_World_and_Maps/tithe_cells.md): 시체 — 수금꾼 `collector_b` — 조건: `tc_tis_joined`
+- 얻는 곳: [초소 지하 감방](../02_World_and_Maps/tithe_cells.md): 시체 — 수금꾼 `collector_b` — 조건: `tc_tis_joined` · 상점 무작위 진열 후보(캠프 보급관, 이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#79(x=720,y=96,48px)` · 원본 `data/content/items.json:5583`
 
@@ -361,7 +361,7 @@
 - 설명: 화살: 언데드에게 치명타 피해
 - 데이터 메모: BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 언데드에 명중하면 무기 피해 주사위 한 번 더(BG3 무기 피해 2배).
 - 값 20 gp · 무게 0.05 kg
-- 얻는 곳: 상점 「느린 해 여관 물건」 재고 ×4
+- 얻는 곳: 상점 「느린 해 여관 물건」 재고 ×4 · 상점 무작위 진열 후보(캠프 보급관, 이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#83(x=912,y=96,48px)` · 원본 `data/content/items.json:5605`
 
@@ -372,7 +372,7 @@
 - 설명: 무기에 바르기(보너스 행동): 명중하면 기본 독 바름, 10턴
 - 데이터 메모: BG3(bg3.wiki Coatings): 보너스 행동으로 무기에 발라 10턴. 코팅은 하나만. 명중 시 건강 DC 11 실패 중독.
 - 값 20 gp · 무게 0.2 kg
-- 얻는 곳: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 정원지기 수사 `gardener`; [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 짐꾼 `folk_2` — 조건: (`lm_market_freed` 또는 꺼짐(`lm_uprising`)); 상점 「캠프 보급관」 재고 ×2; 상점 「저녁의 집 물품」 재고 ×3; 연금술: 독샘 ×3, 짐승 송곳니 ×1
+- 얻는 곳: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md): 품·시체 — 정원지기 수사 `gardener`; [하루장터](../02_World_and_Maps/lent_market.md): 품·시체 — 짐꾼 `folk_2` — 조건: (`lm_market_freed` 또는 꺼짐(`lm_uprising`)); 상점 「캠프 보급관」 재고 ×2; 상점 「저녁의 집 물품」 재고 ×3; 연금술: 독샘 ×3, 짐승 송곳니 ×1 · 상점 무작위 진열 후보(이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기; 품에서 훔치면 쪽지 글이 나옴 — pocket `odd_gardener`
 - 아이콘 `assets/icons/items.png#94(x=1440,y=96,48px)` · 원본 `data/content/items.json:5627`
 
@@ -394,7 +394,7 @@
 - 설명: 무기에 바르기(보너스 행동): 명중하면 어둠 엘프 독 바름, 10턴
 - 데이터 메모: BG3(bg3.wiki Coatings): 보너스 행동으로 무기에 발라 10턴. 코팅은 하나만. 명중 시 건강 DC 13 실패 중독·잠듦 3턴.
 - 값 30 gp · 무게 0.2 kg
-- 얻는 곳: [하루장터](../02_World_and_Maps/lent_market.md): 시체 — 모래시계 조합 경비 `bout_second_1` — 조건: `lm_bout3` 그리고 꺼짐(`lm_bout3_won`); 상점 「저녁의 집 물품」 재고; 상점 「이름 없는 가게」 재고 ×2; 연금술: 어둠 조각 ×4, 독샘 ×1
+- 얻는 곳: [하루장터](../02_World_and_Maps/lent_market.md): 시체 — 모래시계 조합 경비 `bout_second_1` — 조건: `lm_bout3` 그리고 꺼짐(`lm_bout3_won`); 상점 「저녁의 집 물품」 재고; 상점 「이름 없는 가게」 재고 ×2; 연금술: 어둠 조각 ×4, 독샘 ×1 · 상점 무작위 진열 후보(이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#209(x=816,y=288,48px)` · 원본 `data/content/items.json:5669`
 
@@ -438,7 +438,7 @@
 - 설명: 무기에 바르기(보너스 행동): 명중하면 간단한 독소 바름, 10턴
 - 데이터 메모: BG3(bg3.wiki Coatings): 보너스 행동으로 무기에 발라 10턴. 코팅은 하나만. 명중 시 건강 DC 11 실패 다음 턴 1d4 독.
 - 값 25 gp · 무게 0.2 kg
-- 얻는 곳: 연금술: 독샘 ×4, 수의 조각 ×1
+- 얻는 곳: 연금술: 독샘 ×4, 수의 조각 ×1 · 상점 무작위 진열 후보(이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#711(x=336,y=1056,48px)` · 원본 `data/content/items.json:5753`
 
@@ -471,7 +471,7 @@
 - 설명: 무기에 바르기(보너스 행동): 명중하면 정확의 기름 바름, 10턴
 - 데이터 메모: BG3(bg3.wiki Coatings): 보너스 행동으로 무기에 발라 10턴. 코팅은 하나만. 무기 명중 +2.
 - 값 20 gp · 무게 0.1 kg
-- 얻는 곳: [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `roof_chest`(잠김 DC 15); 연금술: 마법사의 잉크 ×2, 한낮 유리 ×3
+- 얻는 곳: [하루장터](../02_World_and_Maps/lent_market.md): 물체·상자 `roof_chest`(잠김 DC 15); 연금술: 마법사의 잉크 ×2, 한낮 유리 ×3 · 상점 무작위 진열 후보(이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#560(x=768,y=816,48px)` · 원본 `data/content/items.json:5816`
 
@@ -482,7 +482,7 @@
 - 설명: 무기에 바르기(보너스 행동): 명중하면 묽은 예리함의 기름 바름, 10턴
 - 데이터 메모: BG3(bg3.wiki Coatings): 보너스 행동으로 무기에 발라 10턴. 코팅은 하나만. 무기 명중·피해 +1.
 - 값 25 gp · 무게 0.1 kg
-- 얻는 곳: 연금술: 별쇠 부스러기 ×3, 인형의 쇳조각 ×2
+- 얻는 곳: 연금술: 별쇠 부스러기 ×3, 인형의 쇳조각 ×2 · 상점 무작위 진열 후보(이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#225(x=48,y=336,48px)` · 원본 `data/content/items.json:5837`
 

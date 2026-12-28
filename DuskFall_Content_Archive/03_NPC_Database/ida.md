@@ -28,8 +28,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 버려진 물방앗간 | 16,116 | `ida` | 중립 | `act1_refugees_saved` | [st_ida_mill](../04_Dialogue_Database/st_ida_mill.md) | `data/maps/amber_fields.json:837` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 58,104 | `ida` | 중립 | 항상 | [tis_ida](../04_Dialogue_Database/tis_ida.md) | `data/maps/vartan_march.json:594` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 버려진 물방앗간 | 16,116 | `ida` | 중립 | `act1_refugees_saved` | [st_ida_mill](../04_Dialogue_Database/st_ida_mill.md) | `data/maps/amber_fields.json:838` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 58,104 | `ida` | 중립 | 항상 | [tis_ida](../04_Dialogue_Database/tis_ida.md) | `data/maps/vartan_march.json:599` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

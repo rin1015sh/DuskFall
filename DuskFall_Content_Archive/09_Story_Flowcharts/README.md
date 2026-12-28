@@ -14,28 +14,28 @@
 | 맵 | 칸 | 화살표 |
 |---|---|---|
 | [초소 지하 감방](map_tithe_cells.md) | 10 | 13 |
-| [잿개울 골짜기](map_ashbrook_vale.md) | 141 | 230 |
+| [잿개울 골짜기](map_ashbrook_vale.md) | 143 | 232 |
 | [언덕길](map_ember_road.md) | 30 | 33 |
-| [바르탄 영지](map_vartan_march.md) | 102 | 147 |
-| [호박 평원](map_amber_fields.md) | 74 | 91 |
+| [바르탄 영지](map_vartan_march.md) | 106 | 151 |
+| [호박 평원](map_amber_fields.md) | 76 | 93 |
 | [저녁의 집 본원](map_house_of_evening.md) | 31 | 42 |
 | [옛 천문관](map_old_observatory.md) | 13 | 15 |
 | [일곱째 관문](map_seventh_gate.md) | 30 | 43 |
 | [올루네 사원](map_olune_sanctum.md) | 18 | 18 |
 | [호박 정원](map_amber_garden.md) | 10 | 15 |
-| [왕도 칼레단](map_calledan.md) | 111 | 139 |
+| [왕도 칼레단](map_calledan.md) | 115 | 143 |
 | [해시계탑](map_gnomon.md) | 72 | 108 |
 
 ## 곁가지 지역
 
 | 맵 | 칸 | 화살표 |
 |---|---|---|
-| [종골](map_drowned_bells.md) | 68 | 105 |
+| [종골](map_drowned_bells.md) | 74 | 111 |
 | [회색귀 옛 굴](map_greyear_warren.md) | 38 | 56 |
-| [하루장터](map_lent_market.md) | 101 | 171 |
+| [하루장터](map_lent_market.md) | 108 | 177 |
 | [빛 없는 옥](map_lightless_gaol.md) | 47 | 73 |
 | [한낮 수도원](map_noonhold.md) | 59 | 91 |
-| [별배 무덤](map_starwreck.md) | 39 | 51 |
+| [별배 무덤](map_starwreck.md) | 41 | 53 |
 | [바르탄, 먹힌 뒤](map_vartan_swallowed.md) | 14 | 13 |
 
 ## 동료
@@ -90,20 +90,20 @@
 | [멈춘 숨](../05_Quest_Database/cq_iren.md) | 14 | 4 |
 | [놓은 손](../05_Quest_Database/cq_sayra.md) | 18 | 5 |
 | [입장료](../05_Quest_Database/cq_orso.md) | 12 | 4 |
-| [등을 켜 둔 집](../05_Quest_Database/sq_swallowed_vartan.md) | 5 | 1 |
+| [등을 켜 둔 집](../05_Quest_Database/sq_swallowed_vartan.md) | 6 | 1 |
 | [집이 어느 쪽이야](../05_Quest_Database/sq_red_door.md) | 10 | 3 |
-| [왼짝 장화](../05_Quest_Database/sq_left_boot.md) | 8 | 2 |
+| [왼짝 장화](../05_Quest_Database/sq_left_boot.md) | 9 | 2 |
 | [열어 보지 마시오](../05_Quest_Database/sq_do_not_open.md) | 7 | 1 |
-| [받지 못한 품삯](../05_Quest_Database/sq_wages.md) | 3 | 1 |
-| [마지막 손님](../05_Quest_Database/sq_last_cup.md) | 7 | 1 |
+| [받지 못한 품삯](../05_Quest_Database/sq_wages.md) | 4 | 1 |
+| [마지막 손님](../05_Quest_Database/sq_last_cup.md) | 8 | 1 |
 | [해 없는 시험](../05_Quest_Database/sq_sunless_trial.md) | 8 | 1 |
-| [할머니의 간장독](../05_Quest_Database/sq_soy_crock.md) | 3 | 1 |
+| [할머니의 간장독](../05_Quest_Database/sq_soy_crock.md) | 4 | 1 |
 | [우는 우물](../05_Quest_Database/sq_weeping_well.md) | 6 | 1 |
-| [고양이 회의](../05_Quest_Database/sq_cat_council.md) | 4 | 1 |
-| [별 줍는 사람](../05_Quest_Database/sq_star_picker.md) | 2 | 1 |
-| [조용한 종](../05_Quest_Database/sq_quiet_bells.md) | 4 | 1 |
+| [고양이 회의](../05_Quest_Database/sq_cat_council.md) | 5 | 1 |
+| [별 줍는 사람](../05_Quest_Database/sq_star_picker.md) | 3 | 1 |
+| [조용한 종](../05_Quest_Database/sq_quiet_bells.md) | 5 | 1 |
 | [검은손의 겨울](../05_Quest_Database/sq_charcoal.md) | 11 | 3 |
-| [물 밑의 종](../05_Quest_Database/sq_bell_below.md) | 11 | 3 |
+| [물 밑의 종](../05_Quest_Database/sq_bell_below.md) | 12 | 3 |
 | [수문을 닫은 손](../05_Quest_Database/sq_who_closed.md) | 8 | 3 |
 | [건져 올린 몫](../05_Quest_Database/sq_salvage.md) | 7 | 4 |
 | [겨울의 한 시각](../05_Quest_Database/sq_frozen_hour.md) | 10 | 2 |
@@ -120,9 +120,9 @@
 | [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) | 11 | 5 |
 | [왕을 재판한 사람](../05_Quest_Database/sq_judge.md) | 7 | 3 |
 | [마지막 형](../05_Quest_Database/sq_last_sentence.md) | 8 | 5 |
-| [왕이 이긴 싸움들](../05_Quest_Database/sq_kings_victories.md) | 12 | 2 |
+| [왕이 이긴 싸움들](../05_Quest_Database/sq_kings_victories.md) | 13 | 2 |
 | [이름 대부계](../05_Quest_Database/sq_name_loans.md) | 10 | 5 |
-| [빈 이름표](../05_Quest_Database/sq_two_blanks.md) | 4 | 2 |
+| [빈 이름표](../05_Quest_Database/sq_two_blanks.md) | 5 | 2 |
 | [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) | 12 | 3 |
 | [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) | 8 | 3 |
 | [두 원장](../05_Quest_Database/sq_two_abbots.md) | 8 | 3 |
@@ -136,8 +136,7 @@
 | [goblin_a](../03_NPC_Database/test_arena__goblin_a.md) | [goblin_toll](../04_Dialogue_Database/goblin_toll.md#분기-흐름도) |
 | [가마 속의 아이 토비](../03_NPC_Database/charcoal_wood__tobi.md) | [cw_tobi](../04_Dialogue_Database/cw_tobi.md#분기-흐름도) |
 | [간수장 바스크](../03_NPC_Database/lg_bask.md) | [lg_bask](../04_Dialogue_Database/lg_bask.md#분기-흐름도) |
-| [간장독 할머니](../03_NPC_Database/amber_fields__denna_mill.md) | [sq_denna](../04_Dialogue_Database/sq_denna.md#분기-흐름도) |
-| [간장독 할머니](../03_NPC_Database/vartan_march__denna.md) | [sq_denna](../04_Dialogue_Database/sq_denna.md#분기-흐름도) |
+| [간장독 할머니](../03_NPC_Database/denna.md) | [sq_denna](../04_Dialogue_Database/sq_denna.md#분기-흐름도) |
 | [감독 바스코](../03_NPC_Database/lent_market__vasco.md) | [sq_vasco](../04_Dialogue_Database/sq_vasco.md#분기-흐름도) |
 | [감독관 브렉](../03_NPC_Database/ashbrook_vale__brek.md) | [vartan_recruiter](../04_Dialogue_Database/vartan_recruiter.md#분기-흐름도) |
 | [감사관 시세라](../03_NPC_Database/nl_sissera.md) | [nl_sissera](../04_Dialogue_Database/nl_sissera.md#분기-흐름도) |
@@ -158,7 +157,7 @@
 | [고요골 사람](../03_NPC_Database/amber_fields__stillvale_5.md) | [st_stillvale_5](../04_Dialogue_Database/st_stillvale_5.md#분기-흐름도) |
 | [과부 이다](../03_NPC_Database/ida.md) | [st_ida_mill](../04_Dialogue_Database/st_ida_mill.md#분기-흐름도), [tis_ida](../04_Dialogue_Database/tis_ida.md#분기-흐름도) |
 | [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md) | [gate_villager](../04_Dialogue_Database/gate_villager.md#분기-흐름도), [sky_sinks](../04_Dialogue_Database/sky_sinks.md#분기-흐름도) |
-| [그릇 장수 밀라](../03_NPC_Database/lent_market__mila.md) | [sq_mila](../04_Dialogue_Database/sq_mila.md#분기-흐름도) |
+| [그릇 장수 밀라](../03_NPC_Database/mila.md) | [sq_mila](../04_Dialogue_Database/sq_mila.md#분기-흐름도) |
 | [그물 깁는 사람](../03_NPC_Database/drowned_bells__folk_0.md) | [db_folk](../04_Dialogue_Database/db_folk.md#분기-흐름도) |
 | [그물 집 사브](../03_NPC_Database/drowned_bells__db_net_widow.md) | [st_net_widow](../04_Dialogue_Database/st_net_widow.md#분기-흐름도) |
 | [기록관 에벤](../03_NPC_Database/ma_eben.md) | [ma_eben](../04_Dialogue_Database/ma_eben.md#분기-흐름도) |
@@ -173,8 +172,8 @@
 | [나루터의 엘케](../03_NPC_Database/ff_elke.md) | [ff_elke](../04_Dialogue_Database/ff_elke.md#분기-흐름도) |
 | [낮에 자는 로브](../03_NPC_Database/lent_market__lm_shift_day.md) | [st_shift_day](../04_Dialogue_Database/st_shift_day.md#분기-흐름도) |
 | [노래꾼 시에나](../03_NPC_Database/lg_siena.md) | [lg_face_siena](../04_Dialogue_Database/lg_face_siena.md#분기-흐름도), [lg_siena](../04_Dialogue_Database/lg_siena.md#분기-흐름도), [lg_waiting](../04_Dialogue_Database/lg_waiting.md#분기-흐름도) |
-| [눈먼 셀마](../03_NPC_Database/calledan__lc_selma.md) | [sq_selma](../04_Dialogue_Database/sq_selma.md#분기-흐름도) |
-| [느린 일꾼](../03_NPC_Database/lent_market__duncan.md) | [sq_duncan](../04_Dialogue_Database/sq_duncan.md#분기-흐름도) |
+| [눈먼 셀마](../03_NPC_Database/selma.md) | [sq_selma](../04_Dialogue_Database/sq_selma.md#분기-흐름도) |
+| [느린 일꾼](../03_NPC_Database/duncan.md) | [sq_duncan](../04_Dialogue_Database/sq_duncan.md#분기-흐름도) |
 | [늙은 시계공 하르](../03_NPC_Database/lent_market__lm_clockmaker.md) | [st_clockmaker](../04_Dialogue_Database/st_clockmaker.md#분기-흐름도) |
 | [늙은 어부](../03_NPC_Database/drowned_bells__folk_1.md) | [db_folk](../04_Dialogue_Database/db_folk.md#분기-흐름도) |
 | [늦게 온 상인](../03_NPC_Database/calledan__inn_keeper_other.md) | [calledan_inn_merchant](../04_Dialogue_Database/calledan_inn_merchant.md#분기-흐름도) |
@@ -204,7 +203,7 @@
 | [마렌](../03_NPC_Database/maren.md) | [isern_maren](../04_Dialogue_Database/isern_maren.md#분기-흐름도) |
 | [마리엘](../03_NPC_Database/ashbrook_vale__mariel_home.md) | [sq_mariel](../04_Dialogue_Database/sq_mariel.md#분기-흐름도) |
 | [마리엘](../03_NPC_Database/lent_market__mariel_market.md) | [sq_winny_market](../04_Dialogue_Database/sq_winny_market.md#분기-흐름도) |
-| [맨발의 농부](../03_NPC_Database/ashbrook_vale__felik.md) | [sq_felik](../04_Dialogue_Database/sq_felik.md#분기-흐름도) |
+| [맨발의 농부](../03_NPC_Database/felik.md) | [sq_felik](../04_Dialogue_Database/sq_felik.md#분기-흐름도) |
 | [모그](../03_NPC_Database/frozen_ford__mog_tent.md) | [ff_mog](../04_Dialogue_Database/ff_mog.md#분기-흐름도) |
 | [모래 재는 이](../03_NPC_Database/lent_market__hall_guard_1.md) | [lm_guard](../04_Dialogue_Database/lm_guard.md#분기-흐름도) |
 | [모래시계 조합 경비](../03_NPC_Database/lent_market__gate_guard_0.md) | [lm_guard](../04_Dialogue_Database/lm_guard.md#분기-흐름도) |
@@ -246,7 +245,7 @@
 | [베스나](../03_NPC_Database/gs_vesna.md) | [gs_vesna](../04_Dialogue_Database/gs_vesna.md#분기-흐름도) |
 | [베스페론](../03_NPC_Database/vesperon.md) | [dream_garden_1](../04_Dialogue_Database/dream_garden_1.md#분기-흐름도), [dream_garden_3](../04_Dialogue_Database/dream_garden_3.md#분기-흐름도), [dream_garden_4](../04_Dialogue_Database/dream_garden_4.md#분기-흐름도), [garden_vesperon](../04_Dialogue_Database/garden_vesperon.md#분기-흐름도), [spare_anchor](../04_Dialogue_Database/spare_anchor.md#분기-흐름도), [vesperon_last](../04_Dialogue_Database/vesperon_last.md#분기-흐름도) |
 | [벼랑의 푸른 어미](../03_NPC_Database/noonhold__wyvern_mother.md) | [nh_wyvern](../04_Dialogue_Database/nh_wyvern.md#분기-흐름도) |
-| [별 줍는 노인](../03_NPC_Database/starwreck__osk.md) | [sq_osk](../04_Dialogue_Database/sq_osk.md#분기-흐름도) |
+| [별 줍는 노인](../03_NPC_Database/osk.md) | [sq_osk](../04_Dialogue_Database/sq_osk.md#분기-흐름도) |
 | [별심장 파수](../03_NPC_Database/heart_warden.md) | [sw_warden](../04_Dialogue_Database/sw_warden.md#분기-흐름도) |
 | [병든 순례자](../03_NPC_Database/house_of_evening__pilgrim_0.md) | [st_pilgrim_a](../04_Dialogue_Database/st_pilgrim_a.md#분기-흐름도) |
 | [병든 순례자](../03_NPC_Database/house_of_evening__pilgrim_1.md) | [st_pilgrim_b](../04_Dialogue_Database/st_pilgrim_b.md#분기-흐름도) |
@@ -370,7 +369,7 @@
 | [조합 가게 점원](../03_NPC_Database/lent_market__stall_guild.md) | [lm_stall](../04_Dialogue_Database/lm_stall.md#분기-흐름도) |
 | [조합장 살로메 바인](../03_NPC_Database/salome.md) | [lm_salome](../04_Dialogue_Database/lm_salome.md#분기-흐름도) |
 | [졸린 간수](../03_NPC_Database/tithe_cells__gaoler.md) | [tc_gaoler](../04_Dialogue_Database/tc_gaoler.md#분기-흐름도) |
-| [종지기 그렌](../03_NPC_Database/drowned_bells__gren.md) | [sq_gren](../04_Dialogue_Database/sq_gren.md#분기-흐름도) |
+| [종지기 그렌](../03_NPC_Database/gren.md) | [sq_gren](../04_Dialogue_Database/sq_gren.md#분기-흐름도) |
 | [줄 선 여행자](../03_NPC_Database/lent_market__folk_3.md) | [lm_folk_3](../04_Dialogue_Database/lm_folk_3.md#분기-흐름도) |
 | [진영을 지키는 병사](../03_NPC_Database/charcoal_wood__cw_guard_b.md) | [cw_guard](../04_Dialogue_Database/cw_guard.md#분기-흐름도) |
 | [진흙 파는 토비](../03_NPC_Database/drowned_bells__db_mud_digger.md) | [st_mud_digger](../04_Dialogue_Database/st_mud_digger.md#분기-흐름도) |

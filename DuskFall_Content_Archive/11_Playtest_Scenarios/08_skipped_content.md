@@ -93,7 +93,7 @@
 | 확인할 월드 상태 | `bell_5` 켜짐 |
 | 후속 콘텐츠 | [`bell_5`](../10_World_State_and_Flags/flags_abc.md#bell_5) |
 | 실패 시 확인할 사항 | 각 자리의 `when`을 본다 |
-| 원본 | `data/content/bells.json:163` |
+| 원본 | `data/content/bells.json:165` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [`bell_5`](../10_World_State_and_Flags/flags_abc.md#bell_5) |
 
@@ -112,7 +112,7 @@
 | 확인할 월드 상태 | `bell_6` 켜짐 |
 | 후속 콘텐츠 | [`bell_6`](../10_World_State_and_Flags/flags_abc.md#bell_6) |
 | 실패 시 확인할 사항 | 각 자리의 `when`을 본다 |
-| 원본 | `data/content/bells.json:207` |
+| 원본 | `data/content/bells.json:209` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [`bell_6`](../10_World_State_and_Flags/flags_abc.md#bell_6) |
 
@@ -260,7 +260,7 @@
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 칼레단부터 결말까지 간다. 최소 경로 [min](routes/min.md)이 같은 조건이다. |
 | 대화 선택지 | 없음 |
-| 예상 결과 | 본편이 막히지 않는다<br>끝나지 않은 채 남는 퀘스트: [열어 보지 마시오](../05_Quest_Database/sq_do_not_open.md), [받지 못한 품삯](../05_Quest_Database/sq_wages.md), [고양이 회의](../05_Quest_Database/sq_cat_council.md), [빌린 하루](../05_Quest_Database/sq_borrowed_day.md), [시간 금고](../05_Quest_Database/sq_vault.md), [모래의 출처](../05_Quest_Database/sq_sand_source.md), [팔아 버린 하루](../05_Quest_Database/sq_sold_day.md) |
+| 예상 결과 | 본편이 막히지 않는다<br>끝나지 않은 채 남는 퀘스트: [열어 보지 마시오](../05_Quest_Database/sq_do_not_open.md), [받지 못한 품삯](../05_Quest_Database/sq_wages.md), [고양이 회의](../05_Quest_Database/sq_cat_council.md), [물 밑의 종](../05_Quest_Database/sq_bell_below.md), [빌린 하루](../05_Quest_Database/sq_borrowed_day.md), [시간 금고](../05_Quest_Database/sq_vault.md), [모래의 출처](../05_Quest_Database/sq_sand_source.md), [팔아 버린 하루](../05_Quest_Database/sq_sold_day.md) |
 | 확인할 월드 상태 | 다른 맵이 읽는 깃발 가운데 꺼진 채 남는 것: `fenel_trail_1`, `fenel_seeks_self`, `lm_pit_one`, `lm_pit_two`, `lm_pit_three`, `lm_pit_champion`, `lm_dariya_free`, `lm_bern_told`, `lm_bern_witness`, `lm_gloves_given`, `lm_dariya_met`, `lm_day_repaid`, `lm_orven_fed`, `lm_salome_left` 외 64개 |
 | 후속 콘텐츠 | 에필로그에 이 지역 장면이 나오지 않는다 |
 | 실패 시 확인할 사항 | 칼레단과 해시계탑의 조건을 본다 |

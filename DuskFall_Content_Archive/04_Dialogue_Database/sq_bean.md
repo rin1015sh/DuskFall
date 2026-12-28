@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [콩이](../03_NPC_Database/ashbrook_vale__bean_shrine.md)에게 말 걸기(칸 62,111) | `wn_shrine` | `data/maps/ashbrook_vale.json:580` |
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [콩이](../03_NPC_Database/ashbrook_vale__bean_shrine.md)에게 말 걸기(칸 49,84) | 꺼짐(`wn_shrine`) | `data/maps/ashbrook_vale.json:592` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [콩이](../03_NPC_Database/ashbrook_vale__bean_shrine.md)에게 말 걸기(칸 62,111) | `wn_shrine` | `data/maps/ashbrook_vale.json:584` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [콩이](../03_NPC_Database/ashbrook_vale__bean_shrine.md)에게 말 걸기(칸 49,84) | 꺼짐(`wn_shrine`) | `data/maps/ashbrook_vale.json:596` |
 | [하루장터](../02_World_and_Maps/lent_market.md)의 [콩이](../03_NPC_Database/lent_market__bean_market.md)에게 말 걸기(칸 46,34) | 꺼짐(`wn_mother_left`) | `data/maps/lent_market.json:130` |
 
 ## 시작 노드

@@ -84,7 +84,7 @@ flowchart TD
 
 조건: 깃발 `camp_roll_seen`
 
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 피난민 명단 `camp_roll` (살펴보기 성공) → [`camp_roll_seen`](../10_World_State_and_Flags/flags_abc.md#camp_roll_seen) · `data/maps/vartan_march.json:1973`
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 피난민 명단 `camp_roll` (살펴보기 성공) → [`camp_roll_seen`](../10_World_State_and_Flags/flags_abc.md#camp_roll_seen) · `data/maps/vartan_march.json:1981`
 
 ### secret
 
@@ -118,7 +118,7 @@ flowchart TD
 
 조건: 깃발 `leonic_secret_told`
 
-- 대화 [tithe_night/told_shadow](../04_Dialogue_Database/tithe_night.md#node-told_shadow) 「따님 그림자가 반 박자 늦더라고요. 이 사람들 앞에서 이유를 말해 볼까요?」 (조건 `leonic_pact_glimpsed` 그리고 꺼짐([동행: leonic]) 그리고 꺼짐(`leonic_recruited`)) → [`leonic_secret_told`](../10_World_State_and_Flags/flags_klmn.md#leonic_secret_told) · `data/dialogues/tithe_night.json:50`
+- 대화 [tithe_night/told_shadow](../04_Dialogue_Database/tithe_night.md#node-told_shadow) 「따님 그림자가 반 박자 늦더라고요. 이 사람들 앞에서 이유를 말해 볼까요?」 (조건 `leonic_pact_glimpsed` 그리고 꺼짐([동행: leonic]) 그리고 꺼짐(`leonic_recruited`)) → [`leonic_secret_told`](../10_World_State_and_Flags/flags_klmn.md#leonic_secret_told) · `data/dialogues/tithe_night.json:52`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 동료 관계(본 일의 표식): 기만(`deceit`)
 - 시뮬레이션에서 켜짐: x_rite
 

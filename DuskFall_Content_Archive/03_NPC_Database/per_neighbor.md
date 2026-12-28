@@ -27,7 +27,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 버려진 물방앗간 | 33,122 | `per_neighbor` | 중립 | `met_rowena` 그리고 꺼짐(`per_in_camp`) | [per_arrives](../04_Dialogue_Database/per_arrives.md) | `data/maps/amber_fields.json:881` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 버려진 물방앗간 | 33,122 | `per_neighbor` | 중립 | `met_rowena` 그리고 꺼짐(`per_in_camp`) | [per_arrives](../04_Dialogue_Database/per_arrives.md) | `data/maps/amber_fields.json:882` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

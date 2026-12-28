@@ -17,7 +17,7 @@
 | 확인할 월드 상태 | `act1_refugees_saved` 켜짐 |
 | 후속 콘텐츠 | 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 긴 휴식 장면 조건<br>대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 캠프 대화 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 긴 휴식 장면 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 캠프 대화 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 긴 휴식 장면 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 캠프 대화 조건<br>그 밖의 49곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | tithe_night 조건과 leonic_defy 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:732`<br>`data/dialogues/tithe_night.json:36` |
+| 원본 | `data/maps/vartan_march.json:737`<br>`data/dialogues/tithe_night.json:37` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [tithe_night](../04_Dialogue_Database/tithe_night.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -36,7 +36,7 @@
 | 확인할 월드 상태 | `act1_refugees_saved` 켜짐 |
 | 후속 콘텐츠 | 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 긴 휴식 장면 조건<br>대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 캠프 대화 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 긴 휴식 장면 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 캠프 대화 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 긴 휴식 장면 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 캠프 대화 조건<br>그 밖의 49곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | tithe_night 조건과 stand_down 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:732`<br>`data/dialogues/tithe_night.json:59` |
+| 원본 | `data/maps/vartan_march.json:737`<br>`data/dialogues/tithe_night.json:61` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [tithe_night](../04_Dialogue_Database/tithe_night.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -55,7 +55,7 @@
 | 확인할 월드 상태 | `act1_refugees_saved` 켜짐 |
 | 후속 콘텐츠 | 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 긴 휴식 장면 조건<br>대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 캠프 대화 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 긴 휴식 장면 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 캠프 대화 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 긴 휴식 장면 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 캠프 대화 조건<br>그 밖의 49곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | tithe_night 조건과 fight 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:732`<br>`data/dialogues/tithe_night.json:61` |
+| 원본 | `data/maps/vartan_march.json:737`<br>`data/dialogues/tithe_night.json:63` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [tithe_night](../04_Dialogue_Database/tithe_night.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -74,7 +74,7 @@
 | 확인할 월드 상태 | `act1_refugees_given` 켜짐 |
 | 후속 콘텐츠 | 대화 [abbess_serei/shelter](../04_Dialogue_Database/abbess_serei.md#node-shelter) 선택지 2 — 선택지 조건<br>대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 긴 휴식 장면 조건<br>대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 캠프 대화 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 긴 휴식 장면 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 캠프 대화 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 긴 휴식 장면 조건<br>그 밖의 59곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | tithe_night 조건과 given 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:732`<br>`data/dialogues/tithe_night.json:58` |
+| 원본 | `data/maps/vartan_march.json:737`<br>`data/dialogues/tithe_night.json:60` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [tithe_night](../04_Dialogue_Database/tithe_night.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -93,7 +93,7 @@
 | 확인할 월드 상태 | `act1_odric_blackmailed` 켜짐 |
 | 후속 콘텐츠 | 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 긴 휴식 장면 조건<br>대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 캠프 대화 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 긴 휴식 장면 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 캠프 대화 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 긴 휴식 장면 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 캠프 대화 조건<br>그 밖의 51곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | tithe_night 조건과 blackmail 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:732`<br>`data/dialogues/tithe_night.json:60` |
+| 원본 | `data/maps/vartan_march.json:737`<br>`data/dialogues/tithe_night.json:62` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [tithe_night](../04_Dialogue_Database/tithe_night.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -112,7 +112,7 @@
 | 확인할 월드 상태 | `goblins_resettled` 켜짐 |
 | 후속 콘텐츠 | 대화 [calledan_inn_halda/greet](../04_Dialogue_Database/calledan_inn_halda.md#node-greet) 선택지 4 — 선택지 조건<br>대화 [calledan_inn_merchant/greet](../04_Dialogue_Database/calledan_inn_merchant.md#node-greet) 선택지 4 — 선택지 조건<br>대화 [calledan_inn_orel/greet](../04_Dialogue_Database/calledan_inn_orel.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md) — 시작 노드 갈림(settled)<br>대화 [recruit_bruna/terms](../04_Dialogue_Database/recruit_bruna.md#node-terms) 선택지 2 — 선택지 조건<br>대화 [recruit_bruna/waiting](../04_Dialogue_Database/recruit_bruna.md#node-waiting) 선택지 4 — 선택지 조건<br>그 밖의 9곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | greyear_hollow 조건과 resettle 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:724`<br>`data/dialogues/greyear_hollow.json:35` |
+| 원본 | `data/maps/ashbrook_vale.json:728`<br>`data/dialogues/greyear_hollow.json:35` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -131,7 +131,7 @@
 | 확인할 월드 상태 | `goblins_sold` 켜짐 |
 | 후속 콘텐츠 | 대화 [abbess_serei/shelter](../04_Dialogue_Database/abbess_serei.md#node-shelter) 선택지 3 — 선택지 조건<br>대화 [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md) — 시작 노드 갈림(settled)<br>[저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 살펴보기 줄 끝의 작은 형체들 `greyears_frozen` — 살펴보기 조건<br>[바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [사슬에 묶인 회색귀](../03_NPC_Database/vartan_march__chained_greyear_0.md)(`chained_greyear_0`) — 인물·적 등장 조건<br>[바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [사슬에 묶인 회색귀](../03_NPC_Database/vartan_march__chained_greyear_1.md)(`chained_greyear_1`) — 인물·적 등장 조건<br>[바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [사슬에 묶인 회색귀](../03_NPC_Database/vartan_march__chained_greyear_2.md)(`chained_greyear_2`) — 인물·적 등장 조건<br>그 밖의 4곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | greyear_hollow 조건과 sold 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:724`<br>`data/dialogues/greyear_hollow.json:44` |
+| 원본 | `data/maps/ashbrook_vale.json:728`<br>`data/dialogues/greyear_hollow.json:45` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -150,7 +150,7 @@
 | 확인할 월드 상태 | `goblins_scattered` 켜짐 |
 | 후속 콘텐츠 | 대화 [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md) — 시작 노드 갈림(settled)<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_0`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_1`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_2`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_3`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 굶어 쓰러진 자리 `starved_camp` — 살펴보기 조건<br>그 밖의 1곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | greyear_hollow 조건과 scatter 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:724`<br>`data/dialogues/greyear_hollow.json:48` |
+| 원본 | `data/maps/ashbrook_vale.json:728`<br>`data/dialogues/greyear_hollow.json:49` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -169,7 +169,7 @@
 | 확인할 월드 상태 | `goblins_slain` 켜짐 |
 | 후속 콘텐츠 | [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_0`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_1`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_2`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_3`) — 인물·적 등장 조건<br>[회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 굶어 쓰러진 자리 `starved_camp` — 살펴보기 조건<br>종 `bell_2` — 종소식 조건 |
 | 실패 시 확인할 사항 | greyear_hollow 조건과 fight 노드의 효과를 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:724`<br>`data/dialogues/greyear_hollow.json:49` |
+| 원본 | `data/maps/ashbrook_vale.json:728`<br>`data/dialogues/greyear_hollow.json:50` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -188,7 +188,7 @@
 | 확인할 월드 상태 | `ashcloak_truce` 켜짐 |
 | 후속 콘텐츠 | 대화 [ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md) — 시작 노드 갈림(settled)<br>대화 [eve_of_border/greet](../04_Dialogue_Database/eve_of_border.md#node-greet) 선택지 1 — 선택지 조건<br>대화 [kiln_couple](../04_Dialogue_Database/kiln_couple.md) — 시작 노드 갈림(after_truce)<br>대화 [marok_camp/greet](../04_Dialogue_Database/marok_camp.md#node-greet) 선택지 6 — 선택지 조건<br>꺼짐: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/_groups.md#amber_fieldscrater_scout_0)(`crater_scout_0`) — 인물·적 등장 조건<br>[호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/amber_fields__crater_ally_0.md)(`crater_ally_0`) — 인물·적 등장 조건<br>그 밖의 4곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | ashcloak_ambush 조건과 truce 노드의 효과를 본다 |
-| 원본 | `data/maps/ember_road.json:562`<br>`data/dialogues/ashcloak_ambush.json:221` |
+| 원본 | `data/maps/ember_road.json:562`<br>`data/dialogues/ashcloak_ambush.json:222` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md), [언덕길](../02_World_and_Maps/ember_road.md) |
 
@@ -207,7 +207,7 @@
 | 확인할 월드 상태 | `ashcloak_fled` 켜짐 |
 | 후속 콘텐츠 | 대화 [ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md) — 시작 노드 갈림(settled)<br>대화 [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md) — 구역 진입 대화 조건<br>대화 [ashcloak_hunt/greet](../04_Dialogue_Database/ashcloak_hunt.md#node-greet) 선택지 1 — 선택지 조건<br>대화 [ashcloak_hunt/greet](../04_Dialogue_Database/ashcloak_hunt.md#node-greet) 선택지 2 — 선택지 조건<br>대화 [marok_camp/greet](../04_Dialogue_Database/marok_camp.md#node-greet) 선택지 7 — 선택지 조건<br>[호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰대](../03_NPC_Database/amber_fields__hunt_scout_0.md)(`hunt_scout_0`) — 인물·적 등장 조건<br>그 밖의 2곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | ashcloak_ambush 조건과 withdraw 노드의 효과를 본다 |
-| 원본 | `data/maps/ember_road.json:562`<br>`data/dialogues/ashcloak_ambush.json:242` |
+| 원본 | `data/maps/ember_road.json:562`<br>`data/dialogues/ashcloak_ambush.json:243` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md), [언덕길](../02_World_and_Maps/ember_road.md) |
 
@@ -226,7 +226,7 @@
 | 확인할 월드 상태 | `ashcloak_slain` 켜짐 |
 | 후속 콘텐츠 | 대화 [ashcloak_hunt](../04_Dialogue_Database/ashcloak_hunt.md) — 구역 진입 대화 조건<br>대화 [ashcloak_hunt/greet](../04_Dialogue_Database/ashcloak_hunt.md#node-greet) 선택지 3 — 선택지 조건<br>대화 [kiln_couple](../04_Dialogue_Database/kiln_couple.md) — 시작 노드 갈림(after_slain)<br>대화 [marok_camp/greet](../04_Dialogue_Database/marok_camp.md#node-greet) 선택지 1 — 선택지 조건<br>[호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md)(`hunt_avenger_0`) — 인물·적 등장 조건<br>[호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md)(`hunt_avenger_1`) — 인물·적 등장 조건<br>그 밖의 26곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | ashcloak_ambush 조건과 fight 노드의 효과를 본다 |
-| 원본 | `data/maps/ember_road.json:562`<br>`data/dialogues/ashcloak_ambush.json:263` |
+| 원본 | `data/maps/ember_road.json:562`<br>`data/dialogues/ashcloak_ambush.json:264` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md), [언덕길](../02_World_and_Maps/ember_road.md) |
 
@@ -357,7 +357,7 @@
 | 대화 선택지 | greet → 3번 「끊을게요. 전할 말 있어요?」 |
 | 예상 결과 | cut 노드에 닿는다: 「「고맙습니다. 아버지께… 아니, 됐습니다. [slow]말 안 해도 아실 겁니다.[/slow]」 빛줄기가 끊어집니다. 하늘이 손가락 한 마디만큼 」 |
 | 확인할 월드 상태 | `seventh_anchor_cut` 켜짐 |
-| 후속 콘텐츠 | 꺼짐: 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 1 — 선택지 조건<br>대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 2 — 선택지 조건<br>대화 [gd_ruo](../04_Dialogue_Database/gd_ruo.md) — 시작 노드 갈림(open)<br>대화 [hp_dorrin](../04_Dialogue_Database/hp_dorrin.md) — 시작 노드 갈림(awake)<br>대화 [marok_camp/greet](../04_Dialogue_Database/marok_camp.md#node-greet) 선택지 8 — 선택지 조건<br>대화 [sayra_gate](../04_Dialogue_Database/sayra_gate.md) — 시작 노드 갈림(greet_empty)<br>그 밖의 69곳은 깃발 문서에 있다 |
+| 후속 콘텐츠 | 꺼짐: 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 1 — 선택지 조건<br>대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 2 — 선택지 조건<br>대화 [gd_ruo](../04_Dialogue_Database/gd_ruo.md) — 시작 노드 갈림(open)<br>대화 [hp_dorrin](../04_Dialogue_Database/hp_dorrin.md) — 시작 노드 갈림(awake)<br>대화 [marok_camp/greet](../04_Dialogue_Database/marok_camp.md#node-greet) 선택지 8 — 선택지 조건<br>대화 [sayra_gate](../04_Dialogue_Database/sayra_gate.md) — 시작 노드 갈림(greet_empty)<br>그 밖의 70곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | seventh_anchor 조건과 cut 노드의 효과를 본다 |
 | 원본 | `data/maps/seventh_gate.json:429`<br>`data/dialogues/seventh_anchor.json:89` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |

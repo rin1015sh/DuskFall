@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [베스나](../03_NPC_Database/gs_vesna.md)에게 말 걸기(칸 31,12) | 꺼짐(`dead_gs_vesna`) | `data/maps/giant_stair.json:73` |
+| [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [베스나](../03_NPC_Database/gs_vesna.md)에게 말 걸기(칸 31,12) | 꺼짐(`dead_gs_vesna`) | `data/maps/giant_stair.json:75` |
 
 ## 시작 노드
 

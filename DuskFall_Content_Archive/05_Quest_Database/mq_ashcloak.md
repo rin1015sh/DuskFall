@@ -127,8 +127,8 @@ flowchart TD
 **`knows_vesperon_name`**
 
 - 대화 [ashcloak_ambush/why](../04_Dialogue_Database/ashcloak_ambush.md#node-why) 「왜 우릴 죽이려는 거예요? 우린 이게 뭔지도 몰라요.」 · `data/dialogues/ashcloak_ambush.json:72`
-- 대화 [ashcloak_ambush/withdraw](../04_Dialogue_Database/ashcloak_ambush.md#node-withdraw) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 성공) · `data/dialogues/ashcloak_ambush.json:253`
-- 대화 [ashcloak_ambush/fight](../04_Dialogue_Database/ashcloak_ambush.md#node-fight) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 실패) · `data/dialogues/ashcloak_ambush.json:277`
+- 대화 [ashcloak_ambush/withdraw](../04_Dialogue_Database/ashcloak_ambush.md#node-withdraw) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 성공) · `data/dialogues/ashcloak_ambush.json:254`
+- 대화 [ashcloak_ambush/fight](../04_Dialogue_Database/ashcloak_ambush.md#node-fight) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 실패) · `data/dialogues/ashcloak_ambush.json:278`
 - [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 재망토 가방 `ashcloak_orders` (살펴보기 성공) · `data/maps/ember_road.json:1037`
 
 **맵 방문 `ember_road`**
@@ -146,8 +146,8 @@ flowchart TD
 조건: 깃발 `knows_vesperon_name`
 
 - 대화 [ashcloak_ambush/why](../04_Dialogue_Database/ashcloak_ambush.md#node-why) 「왜 우릴 죽이려는 거예요? 우린 이게 뭔지도 몰라요.」 → [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name) · `data/dialogues/ashcloak_ambush.json:72`
-- 대화 [ashcloak_ambush/withdraw](../04_Dialogue_Database/ashcloak_ambush.md#node-withdraw) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 성공) → [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name) · `data/dialogues/ashcloak_ambush.json:253`
-- 대화 [ashcloak_ambush/fight](../04_Dialogue_Database/ashcloak_ambush.md#node-fight) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 실패) → [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name) · `data/dialogues/ashcloak_ambush.json:277`
+- 대화 [ashcloak_ambush/withdraw](../04_Dialogue_Database/ashcloak_ambush.md#node-withdraw) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 성공) → [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name) · `data/dialogues/ashcloak_ambush.json:254`
+- 대화 [ashcloak_ambush/fight](../04_Dialogue_Database/ashcloak_ambush.md#node-fight) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 실패) → [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name) · `data/dialogues/ashcloak_ambush.json:278`
 - [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 재망토 가방 `ashcloak_orders` (살펴보기 성공) → [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name) · `data/maps/ember_road.json:1037`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
@@ -159,7 +159,7 @@ flowchart TD
 
 조건: 깃발 `ashcloak_truce`
 
-- 대화 [ashcloak_ambush/truce](../04_Dialogue_Database/ashcloak_ambush.md#node-truce) 「죽 식기 전에 같이 내려가요.」 (조건 `kiln_message`; 설득(매력) DC 10 성공) → [`ashcloak_truce`](../10_World_State_and_Flags/flags_abc.md#ashcloak_truce) · `data/dialogues/ashcloak_ambush.json:228`
+- 대화 [ashcloak_ambush/truce](../04_Dialogue_Database/ashcloak_ambush.md#node-truce) 「죽 식기 전에 같이 내려가요.」 (조건 `kiln_message`; 설득(매력) DC 10 성공) → [`ashcloak_truce`](../10_World_State_and_Flags/flags_abc.md#ashcloak_truce) · `data/dialogues/ashcloak_ambush.json:229`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +150(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: alt, black, king, leave, min, seat, side, solo, talk, x_rite, x_walk
 
@@ -171,7 +171,7 @@ flowchart TD
 
 조건: 깃발 `ashcloak_fled`
 
-- 대화 [ashcloak_ambush/withdraw](../04_Dialogue_Database/ashcloak_ambush.md#node-withdraw) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 성공) → [`ashcloak_fled`](../10_World_State_and_Flags/flags_abc.md#ashcloak_fled) · `data/dialogues/ashcloak_ambush.json:249`
+- 대화 [ashcloak_ambush/withdraw](../04_Dialogue_Database/ashcloak_ambush.md#node-withdraw) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 성공) → [`ashcloak_fled`](../10_World_State_and_Flags/flags_abc.md#ashcloak_fled) · `data/dialogues/ashcloak_ambush.json:250`
 - [언덕길](../02_World_and_Maps/ember_road.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) (`sayra` 물러남(HP 50%)) → [`ashcloak_fled`](../10_World_State_and_Flags/flags_abc.md#ashcloak_fled) · `data/maps/ember_road.json:562`
 - 시뮬레이션에서 켜짐: dead, fight, min_fight, side_fight, x_erase
 
@@ -183,7 +183,7 @@ flowchart TD
 
 조건: 깃발 `ashcloak_slain`
 
-- 대화 [ashcloak_ambush/fight](../04_Dialogue_Database/ashcloak_ambush.md#node-fight) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 실패; 그 인물(대화 상대)이 죽으면) → [`ashcloak_slain`](../10_World_State_and_Flags/flags_abc.md#ashcloak_slain) · `data/dialogues/ashcloak_ambush.json:270`
+- 대화 [ashcloak_ambush/fight](../04_Dialogue_Database/ashcloak_ambush.md#node-fight) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 실패; 그 인물(대화 상대)이 죽으면) → [`ashcloak_slain`](../10_World_State_and_Flags/flags_abc.md#ashcloak_slain) · `data/dialogues/ashcloak_ambush.json:271`
 
 ### forgave
 
@@ -265,8 +265,8 @@ flowchart TD
 
 조건: 깃발 `dead_marok`
 
-- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 단장 마로크](../03_NPC_Database/marok.md)(`marok`) (`marok` 죽음) → [`dead_marok`](../10_World_State_and_Flags/flags_def.md#dead_marok) · `data/maps/amber_fields.json:923`
-- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 단장 마로크](../03_NPC_Database/marok.md)(`marok_square`) (조건 `ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`); `marok_square` 죽음) → [`dead_marok`](../10_World_State_and_Flags/flags_def.md#dead_marok) · `data/maps/calledan.json:3293`
+- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 단장 마로크](../03_NPC_Database/marok.md)(`marok`) (`marok` 죽음) → [`dead_marok`](../10_World_State_and_Flags/flags_def.md#dead_marok) · `data/maps/amber_fields.json:924`
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 단장 마로크](../03_NPC_Database/marok.md)(`marok_square`) (조건 `ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`); `marok_square` 죽음) → [`dead_marok`](../10_World_State_and_Flags/flags_def.md#dead_marok) · `data/maps/calledan.json:3295`
 
 ## 결과가 바꾸는 것
 

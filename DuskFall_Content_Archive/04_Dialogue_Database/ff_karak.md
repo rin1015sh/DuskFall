@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)에게 말 걸기(칸 20,44) | (`cw_deal` 또는 `cw_drove`) 그리고 꺼짐(`dead_cw_captain`) | `data/maps/frozen_ford.json:179` |
+| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)에게 말 걸기(칸 20,44) | (`cw_deal` 또는 `cw_drove`) 그리고 꺼짐(`dead_cw_captain`) | `data/maps/frozen_ford.json:184` |
 
 ## 시작 노드
 

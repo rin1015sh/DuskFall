@@ -27,7 +27,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 무너진 감시탑 | 82,21 | `tower_captain` | 적 | 항상 | [tower_captain](../04_Dialogue_Database/tower_captain.md) | `data/maps/ashbrook_vale.json:727` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 무너진 감시탑 | 82,21 | `tower_captain` | 적 | 항상 | [tower_captain](../04_Dialogue_Database/tower_captain.md) | `data/maps/ashbrook_vale.json:731` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_archer.webp`
 
@@ -66,7 +66,7 @@
 | [song](../04_Dialogue_Database/tower_captain.md#node-song) | `greet` 2번 | 칼 가는 소리가 뚝 멎습니다. 그가 쉰 목소리로 둘째 줄을 이어 부르고, 탑 위의 부하가 셋째 줄을 받습니다. 음은 하나도 맞지 않습니다. 「[sad][wave]…저녁이 오면 문을 닫고. 종이 울리면.[/wave][/sad]」 노래는 거기서 끊깁니다. 아직 [b]끝줄[/b]이 남았는데, 아무래도 당신이 부르기를 기다리는 것 같습니다. | `greet`, `stand_down` |
 | [stand_down](../04_Dialogue_Database/tower_captain.md#node-stand_down) | `why` 1번; `why` 2번 성공; `money` 2번 성공; `song` 1번 | 그가 일어서서 옷깃을 여밉니다. 단추가 두 개 떨어지고 없습니다. 「[stern]일곱째 초소, [drop]해산.[/drop][/stern]」 그런데 누구도 움직이지 않습니다. 「[sad]…해산이라니까, 이 새끼들아. [tremble]집에 가라고.[/tremble][/sad]」 갈라진 목소리로 그렇게 말하고, 그는 검을 칼집째 당신에게 내밉니다. 「관물이다. 반납할 데가 없으니 네가 받아.」 | 끝 |
 | [paid](../04_Dialogue_Database/tower_captain.md#node-paid) | `money` 1번 | 그는 돈을 세지도 않고 자루 하나에 쓸어 넣어 묶습니다. 「여섯 집에 열 닢씩. 됐군. …탑은 비울 테니 석상이나 잘 봐 줘. 머리는 [b]우물[/b]에 있다.」 | 끝 |
-| [leave_cold](../04_Dialogue_Database/tower_captain.md#node-leave_cold) | `greet` 4번 성공 | 그가 부하들을 돌아봅니다. 하나는 많아야 열아홉쯤 되어 보입니다. 「[tired]…셈은 됐다. 너희가 이겼어. 이 새끼들 등은 찌르지 마라. [slow]아직 수염도 안 난 놈이야.[/slow][/tired]」 그들은 북쪽 비탈로 내려갑니다. 맨 뒤에 가던 그가 숫돌을 풀숲에 던져 버립니다. | 끝 |
+| [leave_cold](../04_Dialogue_Database/tower_captain.md#node-leave_cold) | `greet` 4번 성공; `greet` 6번 | 그가 부하들을 돌아봅니다. 하나는 많아야 열아홉쯤 되어 보입니다. 「[tired]…셈은 됐다. 너희가 이겼어. 이 새끼들 등은 찌르지 마라. [slow]아직 수염도 안 난 놈이야.[/slow][/tired]」 그들은 북쪽 비탈로 내려갑니다. 맨 뒤에 가던 그가 숫돌을 풀숲에 던져 버립니다. | 끝 |
 | [fight](../04_Dialogue_Database/tower_captain.md#node-fight) | `greet` 4번 실패; `greet` 5번; `money` 2번 실패 | 「[stern]그래. 말은 다 했다.[/stern]」 그가 숫돌을 내려놓습니다. 이상할 만큼 조심스러운 손길입니다. 「스무 해 지킨 자리야, 시발. 내주고 싶으면 진작 내줬지. …[shout]다들 일어나! 근무다![/shout]」 | 끝 |
 
 ## 이름의 책에 적히는 줄(죽으면)

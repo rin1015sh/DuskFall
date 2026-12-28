@@ -26,8 +26,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) | 새끼방 > 새끼방 | 262,14 | `pib` | 중립 | 꺼짐(`gw_kids_moved`) 그리고 꺼짐(`dead_pib`) | [gw_pib](../04_Dialogue_Database/gw_pib.md) | `data/maps/greyear_warren.json:53` |
-| [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) | 우물방 > 우물방 | 163,11 | `pib_well` | 중립 | `gw_kids_moved` 그리고 꺼짐(`dead_pib`) | [gw_pib_after](../04_Dialogue_Database/gw_pib_after.md) | `data/maps/greyear_warren.json:66` |
+| [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) | 새끼방 > 새끼방 | 262,14 | `pib` | 중립 | 꺼짐(`gw_kids_moved`) 그리고 꺼짐(`dead_pib`) | [gw_pib](../04_Dialogue_Database/gw_pib.md) | `data/maps/greyear_warren.json:55` |
+| [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) | 우물방 > 우물방 | 163,11 | `pib_well` | 중립 | `gw_kids_moved` 그리고 꺼짐(`dead_pib`) | [gw_pib_after](../04_Dialogue_Database/gw_pib_after.md) | `data/maps/greyear_warren.json:68` |
 
 겉모습: 인형 설정 `{"anatomy": {"feet": "bare", "hands": "claw", "skull": "goblin"}, "extras": ["ears_big"], "hair": "#8a7a5a", "skin": "#7a8a5a", "tunic": "#7a6a8a"}` · 그림 `res://assets/actors/monsters/goblin.webp`
 

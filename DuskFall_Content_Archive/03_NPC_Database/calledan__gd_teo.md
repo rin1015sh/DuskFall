@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 칼레단 성문 마당 | 36,126 | `gd_teo` | 중립 | `gd_out_teo` | [gd_teo](../04_Dialogue_Database/gd_teo.md) | `data/maps/calledan.json:3863` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 칼레단 성문 마당 | 36,126 | `gd_teo` | 중립 | `gd_out_teo` | [gd_teo](../04_Dialogue_Database/gd_teo.md) | `data/maps/calledan.json:3865` |
 
 겉모습: 인형 설정 `{"beard": "beard_short", "hair": "#a09a90", "hair_style": "hair_short", "skin": "#c09070", "tunic": "#4a3a34", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

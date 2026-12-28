@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [세 입](../03_NPC_Database/gs_three.md)에게 말 걸기(칸 29,49) | 꺼짐(`dead_gs_three`) | `data/maps/giant_stair.json:120` |
+| [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [세 입](../03_NPC_Database/gs_three.md)에게 말 걸기(칸 29,49) | 꺼짐(`dead_gs_three`) | `data/maps/giant_stair.json:122` |
 
 ## 시작 노드
 

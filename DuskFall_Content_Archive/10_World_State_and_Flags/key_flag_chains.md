@@ -1169,7 +1169,7 @@ flowchart LR
 
 ### seventh_anchor_cut
 
-[깃발 문서](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_cut) · 켜는 곳 2 · 바꾸는 곳 31 · 막는 곳 46
+[깃발 문서](../10_World_State_and_Flags/flags_stuv.md#seventh_anchor_cut) · 켜는 곳 2 · 바꾸는 곳 30 · 막는 곳 49
 
 ```mermaid
 flowchart LR
@@ -1215,11 +1215,11 @@ flowchart LR
   x16 ==> x18
   x19["torvan_daughter_woken"]:::flag
   x16 ==> x19
-  x20["대화 torvan_rine/greet 선택지 1"]
-  x1 --> x20
-  x21["왕도 칼레단의 테반 루크( teven )"]:::neg
+  x20["왕도 칼레단의 테반 루크( teven )"]:::neg
+  x1 -. "막음" .-> x20
+  x21["왕도 칼레단 장면 인물  teven_beam "]:::neg
   x1 -. "막음" .-> x21
-  x22["그 밖의 65곳"]
+  x22["그 밖의 67곳"]
   x1 --> x22
   x8 --> x7
   x23["퀘스트 늦은 편지"]

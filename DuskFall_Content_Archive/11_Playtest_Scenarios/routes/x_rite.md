@@ -608,7 +608,7 @@
 ### 일곱째 관문
 
 - [torvan_faces](../../04_Dialogue_Database/torvan_faces.md): 1번 「아는 사람들이군요. 그럼 어떻게 해요?」 → 1번 「그날 문 앞에는 누가 있었어요?」
-- [torvan_rine](../../04_Dialogue_Database/torvan_rine.md): 2번 「새벽 조각이 있어요. 지금 깨울 수 있어요.」 → 1번 「(숨을 죽인다)」 → 1번 「리네, 이 아저씨가 네 아빠야.」 [설득(매력) DC 15 성공] ⇒ `torvan_daughter_woken`, `rine_knows_father`
+- [torvan_rine](../../04_Dialogue_Database/torvan_rine.md): 1번 「새벽 조각이 있어요. 지금 깨울 수 있어요.」 → 1번 「(숨을 죽인다)」 → 1번 「리네, 이 아저씨가 네 아빠야.」 [설득(매력) DC 15 성공] ⇒ `torvan_daughter_woken`, `rine_knows_father`
 - [seventh_anchor](../../04_Dialogue_Database/seventh_anchor.md): 4번 「아직은 못 끊어요. 더 버텨 줘요.」 ⇒ `knows_cut_hastens`, `seventh_anchor_kept`
 - [seventh_anchor](../../04_Dialogue_Database/seventh_anchor.md): 4번 「아직은 못 끊어요. 더 버텨 줘요.」 ⇒ `knows_cut_hastens`, `seventh_anchor_kept`
 

@@ -187,7 +187,7 @@ flowchart TD
 
 - 대화 [lg_well/answer](../04_Dialogue_Database/lg_well.md#node-answer) 선택지 1 「(밧줄을 살핀다)」 · `data/dialogues/lg_well.json:12`
 - 대화 [lg_well/listen](../04_Dialogue_Database/lg_well.md#node-listen) 선택지 1 「(밧줄을 살핀다)」 · `data/dialogues/lg_well.json:13`
-- [왕도 칼레단](../02_World_and_Maps/calledan.md) 살펴보기 탑 마당의 마른 우물 `gaol_well_look` (살펴보기 성공) · `data/maps/calledan.json:4660`
+- [왕도 칼레단](../02_World_and_Maps/calledan.md) 살펴보기 탑 마당의 마른 우물 `gaol_well_look` (살펴보기 성공) · `data/maps/calledan.json:4664`
 
 **`lg_rule`**
 
@@ -214,7 +214,7 @@ flowchart TD
 - 맵 [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) (맵 방문) → `map:lightless_gaol` · `data/maps/lightless_gaol.json:1`
 - 대화 [lg_well/answer](../04_Dialogue_Database/lg_well.md#node-answer) 선택지 1 「(밧줄을 살핀다)」 → [`lg_knock`](../10_World_State_and_Flags/flags_klmn.md#lg_knock) · `data/dialogues/lg_well.json:12`
 - 대화 [lg_well/listen](../04_Dialogue_Database/lg_well.md#node-listen) 선택지 1 「(밧줄을 살핀다)」 → [`lg_knock`](../10_World_State_and_Flags/flags_klmn.md#lg_knock) · `data/dialogues/lg_well.json:13`
-- [왕도 칼레단](../02_World_and_Maps/calledan.md) 살펴보기 탑 마당의 마른 우물 `gaol_well_look` (살펴보기 성공) → [`lg_knock`](../10_World_State_and_Flags/flags_klmn.md#lg_knock) · `data/maps/calledan.json:4660`
+- [왕도 칼레단](../02_World_and_Maps/calledan.md) 살펴보기 탑 마당의 마른 우물 `gaol_well_look` (살펴보기 성공) → [`lg_knock`](../10_World_State_and_Flags/flags_klmn.md#lg_knock) · `data/maps/calledan.json:4664`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
 ### rule

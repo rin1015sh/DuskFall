@@ -26,8 +26,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `debt_ambush`) | 48,90 | `fenel` | 중립 | `act1_odric_blackmailed` | [debt_collector](../04_Dialogue_Database/debt_collector.md) | `data/maps/amber_fields.json:1168` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 66,75 | `fenel_last` | 중립 | (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)) | [fenel_last](../04_Dialogue_Database/fenel_last.md) | `data/maps/calledan.json:3826` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `debt_ambush`) | 48,90 | `fenel` | 중립 | `act1_odric_blackmailed` | [debt_collector](../04_Dialogue_Database/debt_collector.md) | `data/maps/amber_fields.json:1169` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 66,75 | `fenel_last` | 중립 | (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)) | [fenel_last](../04_Dialogue_Database/fenel_last.md) | `data/maps/calledan.json:3828` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 왕의 압수품 > 물 감옥 | 199,5 | `fenel_vault` | 중립 | 꺼짐(`fenel_vault_done`) 그리고 꺼짐(`lg_gate_up`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)) | [fenel_vault](../04_Dialogue_Database/fenel_vault.md) | `data/maps/lightless_gaol.json:406` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/dried_pilgrim.webp`
@@ -63,7 +63,7 @@
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/debt_collector.md#node-greet) | 시작 | 「[smile]바르탄 영주님이 올해 헌납을 미루셨지요. 여러분 덕분에요. 저녁은 기다리지만 장부는 기다리지 않아요. 비어 있는 게 일흔 명분인데, 반쪽 해를 지닌 분이면 한 분으로도 남아요. 어느 분으로 적을까요?[/smile]」 | `fight`, `forged`, `give_orso`, `odric` |
-| [odric](../04_Dialogue_Database/debt_collector.md#node-odric) | `greet` 1번 성공 | 「…맞는 말씀이네요. 서명은 영주님 것이니까요.」 페넬이 장부에서 한 줄을 긋고, 다른 쪽에 그대로 옮겨 적습니다. 「영주님 앞으로 일흔 명분, 이월. 다음 헌납을 서두르셔야겠어요.」 | 끝 |
+| [odric](../04_Dialogue_Database/debt_collector.md#node-odric) | `greet` 1번 성공; `greet` 5번 | 「…맞는 말씀이네요. 서명은 영주님 것이니까요.」 페넬이 장부에서 한 줄을 긋고, 다른 쪽에 그대로 옮겨 적습니다. 「영주님 앞으로 일흔 명분, 이월. 다음 헌납을 서두르셔야겠어요.」 | 끝 |
 | [forged](../04_Dialogue_Database/debt_collector.md#node-forged) | `greet` 2번 성공 | 페넬이 영수증을 등불에 비춰 봅니다. 그러고는 뒤집어서 한 번 더 비춰 봅니다. 「[wary]…서명이 조금 떨렸네요. 연세가 있으시니까요. 좋아요. 받은 걸로 적을게요.[/wary]」 | 끝 |
 | [give_orso](../04_Dialogue_Database/debt_collector.md#node-give_orso) | `greet` 3번 | 오르소의 얼굴에서 웃음이 굳습니다. 오르소: 「[surprise]…뭐? 하. 그래, 거래지. 나라도 그랬을 거야. [fade]아마.[/fade][/surprise]」 페넬은 그사이 벌써 적고 있습니다. 「낙인 있는 분, 한 분. 일흔 명분 완납.」 오르소가 메고 있던 류트를 당신에게 건넵니다. 오르소: 「[sad]이건 팔지 마. [slow]반음 낮은 줄 하나는 원래 그런 거야.[/slow][/sad]」 | 끝 |
 | [fight](../04_Dialogue_Database/debt_collector.md#node-fight) | `greet` 1번 실패; `greet` 2번 실패; `greet` 4번 | 페넬은 읽던 쪽에 끈을 끼우고 조용히 장부를 덮습니다. 「[stern]'징수 곤란.' 이렇게 적으면 다음 칸은 제 소관이 아니에요. [slow]저녁이 직접 받으러 오거든요.[/slow][/stern]」 | 끝 |
@@ -104,7 +104,7 @@
 | [found](../04_Dialogue_Database/fenel_vault.md#node-found) | `self` 2번 성공 | 페넬이 당신 손가락이 짚은 자리를 들여다봅니다. 「[surprise]…원장님 글씨네요. 십구 년 전. '아이 하나. [slow]셈에 넣지 말 것.[/slow]'[/surprise]」 페넬은 장부를 덮었다가 다시 펴 보고, 또 덮습니다. 「칼레단으로 가야겠어요. 원본은 거기 있으니까.」 | 끝 |
 | [miss](../04_Dialogue_Database/fenel_vault.md#node-miss) | `self` 2번 실패 | 페넬이 번진 자리를 압지로 꾹 누릅니다. 「그건 제가 방금 묻힌 잉크예요. …그래도 읽으려고는 하셨네요. 보통은 두께만 보고 가시는데.」 | `greet` |
 | [race](../04_Dialogue_Database/fenel_vault.md#node-race) | `greet` 3번 | 페넬이 장부를 품에 꼭 안고 일어섭니다. 「[wary]싫은데요.[/wary]」 그러면서 문까지 깔린 바닥 돌을 눈으로 하나씩 짚어 갑니다. | `beaten`, `greet`, `slip` |
-| [beaten](../04_Dialogue_Database/fenel_vault.md#node-beaten) | `race` 1번 성공; `race` 2번 성공 | 페넬이 장부를 선반에 내려놓더니, 그 와중에도 모서리를 반듯하게 맞춥니다. 「[tired]…일 대 영으로 적어 둘게요. 다음 장에서 봬요.[/tired]」 | 끝 |
+| [beaten](../04_Dialogue_Database/fenel_vault.md#node-beaten) | `race` 1번 성공; `race` 2번 성공; `race` 4번 | 페넬이 장부를 선반에 내려놓더니, 그 와중에도 모서리를 반듯하게 맞춥니다. 「[tired]…일 대 영으로 적어 둘게요. 다음 장에서 봬요.[/tired]」 | 끝 |
 | [slip](../04_Dialogue_Database/fenel_vault.md#node-slip) | `race` 1번 실패; `race` 2번 실패 | 막아섰다고 생각한 순간, 페넬이 당신 겨드랑이 밑으로 쏙 빠져나갑니다. 장부도 함께 사라졌고, 계단에서 목소리만 올라옵니다. 「[grin]수고비는 두 배로 달아 뒀어요![/grin]」 | 끝 |
 | [leave](../04_Dialogue_Database/fenel_vault.md#node-leave) | `greet` 4번 | 등 뒤에서 장부 넘기는 소리가 고르게 이어집니다. | 끝 |
 

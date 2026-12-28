@@ -91,7 +91,7 @@ flowchart TD
 
 조건: 깃발 `bruna_names_found`
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 통행세 판 `toll_board` (살펴보기 성공) → [`bruna_names_found`](../10_World_State_and_Flags/flags_abc.md#bruna_names_found) · `data/maps/ashbrook_vale.json:2022`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 통행세 판 `toll_board` (살펴보기 성공) → [`bruna_names_found`](../10_World_State_and_Flags/flags_abc.md#bruna_names_found) · `data/maps/ashbrook_vale.json:2029`
 
 ### named
 

@@ -27,9 +27,9 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 골짜기 남쪽 길목 | 78,120 | `grushak` | 적 | 항상 | [goblin_toll](../04_Dialogue_Database/goblin_toll.md) | `data/maps/ashbrook_vale.json:705` |
-| [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) | 버섯 숲 | 34,18 | `grushak` | 중립 | `goblins_resettled` 그리고 꺼짐(`gw_grushak_guides`) 그리고 꺼짐(`dead_grushak`) | [gw_grushak](../04_Dialogue_Database/gw_grushak.md) | `data/maps/greyear_warren.json:27` |
-| [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) | 우물방 > 우물방 | 170,12 | `grushak_well` | 중립 | `goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`) | [gw_grushak_well](../04_Dialogue_Database/gw_grushak_well.md) | `data/maps/greyear_warren.json:40` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 골짜기 남쪽 길목 | 78,120 | `grushak` | 적 | 항상 | [goblin_toll](../04_Dialogue_Database/goblin_toll.md) | `data/maps/ashbrook_vale.json:709` |
+| [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) | 버섯 숲 | 34,18 | `grushak` | 중립 | `goblins_resettled` 그리고 꺼짐(`gw_grushak_guides`) 그리고 꺼짐(`dead_grushak`) | [gw_grushak](../04_Dialogue_Database/gw_grushak.md) | `data/maps/greyear_warren.json:29` |
+| [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) | 우물방 > 우물방 | 170,12 | `grushak_well` | 중립 | `goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`) | [gw_grushak_well](../04_Dialogue_Database/gw_grushak_well.md) | `data/maps/greyear_warren.json:42` |
 
 겉모습: 인형 설정 `{"accent": "#8a5a3a", "anatomy": {"feet": "bare", "hands": "claw", "skull": "goblin"}, "extras": ["ears_big"], "hair": "#4a4238", "outfit_parts": ["scarf"], "skin": "#7a8a5a", "tunic": "#5a4a34"}` · 그림 `res://assets/actors/monsters/goblin_trap_king.webp`
 
@@ -73,7 +73,7 @@
 | [hungry](../04_Dialogue_Database/goblin_toll.md#node-hungry) | `greet` 3번; `tl_grave` 1번 | 「[sad][shake]…배고픈 게 죄냐.[/shake] 저 마차 궤짝에 먹을 거 있다. 냄새 난다. 안 열린다. 그리고 칼 든 놈이 앞에 섰다. 절뚝이는데 안 넘어진다. 넷이서 못 이긴다.[/sad]」 | `angry`, `deal`, `fed`, `greet` |
 | [deal](../04_Dialogue_Database/goblin_toll.md#node-deal) | `hungry` 1번 성공 | 「[surprise]반? 진짜 반? …약속이다, 키 큰 것. 약속 깨면 우리가 네 신발을 먹는다.[/surprise]」 | 끝 |
 | [fed](../04_Dialogue_Database/goblin_toll.md#node-fed) | `hungry` 2번 | 고블린들이 두 손으로 빵을 받아 듭니다. 그중 한 마리가 울음을 터뜨리자 그루샥이 녀석의 뒤통수를 때립니다. 「울지 마, 멍청아. …지나가라. 서쪽 움푹 땅에 가면 할매한테 그루샥이 보냈다고 해. 그럼 안 찌른다. 아마.」 | 끝 |
-| [let_pass](../04_Dialogue_Database/goblin_toll.md#node-let_pass) | `greet` 1번 성공 | 「…좋다. 오늘만이다. 내일 오면 또 받는다.」 | 끝 |
+| [let_pass](../04_Dialogue_Database/goblin_toll.md#node-let_pass) | `greet` 1번 성공; `greet` 11번 | 「…좋다. 오늘만이다. 내일 오면 또 받는다.」 | 끝 |
 | [flee](../04_Dialogue_Database/goblin_toll.md#node-flee) | `greet` 2번 성공; `tl_lift` 1번 | 고블린들이 슬금슬금 물러납니다. 그런데 한 놈이 동쪽 덤불을 힐끔 돌아보다가 그루샥에게 발등을 밟힙니다. 「[wary]안 봤다. 아무것도 안 봤다. 가라.[/wary]」 | 끝 |
 | [secret](../04_Dialogue_Database/goblin_toll.md#node-secret) | `greet` 4번 | 고블린의 머릿속을 들여다보니 온통 한 가지 생각뿐입니다. 「[whisper]배고프다. 배고프다.[/whisper] 마차 궤짝에 먹을 거. 냄새가 난다. 안 열린다. [whisper]배고프다.[/whisper]」 | `greet` |
 | [paid](../04_Dialogue_Database/goblin_toll.md#node-paid) | `greet` 6번 | 「[grin]히히. 진짜 금이다. 지나가라. 신발은 봐준다.[/grin]」 | 끝 |
@@ -121,7 +121,7 @@
 
 | 언제 | 원문 | 원본 |
 |---|---|---|
-| HP 50% 이하에서 물러날 때(잿개울 골짜기) | 그만! 그만. 너희 안 맛있다. 간다. 애들아, 간다! | `data/maps/ashbrook_vale.json:705` |
+| HP 50% 이하에서 물러날 때(잿개울 골짜기) | 그만! 그만. 너희 안 맛있다. 간다. 애들아, 간다! | `data/maps/ashbrook_vale.json:709` |
 
 ## 이름의 책에 적히는 줄(죽으면)
 

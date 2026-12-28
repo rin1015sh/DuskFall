@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 버려진 물방앗간 | 23,114 | `mio` | 중립 | `bell_3` 그리고 `act1_refugees_saved` 그리고 (`bruna_voice_answered` 또는 `bruna_voice_refused`) | [af_mio](../04_Dialogue_Database/af_mio.md) | `data/maps/amber_fields.json:1438` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 버려진 물방앗간 | 23,114 | `mio` | 중립 | `bell_3` 그리고 `act1_refugees_saved` 그리고 (`bruna_voice_answered` 또는 `bruna_voice_refused`) | [af_mio](../04_Dialogue_Database/af_mio.md) | `data/maps/amber_fields.json:1439` |
 
 겉모습: 인형 설정 `{"anatomy": {"feet": "bare", "hands": "human", "skull": "human"}, "extras": [], "hair": "#4a3020", "hair_style": "hair_short", "skin": "#d8a880", "tunic": "#8a6a4a"}` · 그림 `res://assets/actors/monsters/goblin.webp`
 

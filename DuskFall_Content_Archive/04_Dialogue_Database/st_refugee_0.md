@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [피난민](../03_NPC_Database/vartan_march__refugee_0.md)에게 말 걸기(칸 66,92) | 조건 없음(항상) | `data/maps/vartan_march.json:654` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [피난민](../03_NPC_Database/vartan_march__refugee_0.md)에게 말 걸기(칸 66,92) | 조건 없음(항상) | `data/maps/vartan_march.json:659` |
 
 ## 시작 노드
 

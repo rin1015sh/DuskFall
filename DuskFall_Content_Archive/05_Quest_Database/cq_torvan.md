@@ -176,8 +176,8 @@ flowchart TD
 
 조건: (깃발 `dead_bors` 그리고 아님 깃발 `torvan_captain_killed`)
 
-- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [보르스 데일](../03_NPC_Database/bors.md)(`bors`) (조건 `act1_refugees_saved` 그리고 `torvan_captain_spared`; `bors` 죽음) → [`dead_bors`](../10_World_State_and_Flags/flags_def.md#dead_bors) · `data/maps/amber_fields.json:849`
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [보르스 데일](../03_NPC_Database/bors.md)(`bors`) (조건 꺼짐(`torvan_captain_killed`); `bors` 죽음) → [`dead_bors`](../10_World_State_and_Flags/flags_def.md#dead_bors) · `data/maps/vartan_march.json:614`
+- [호박 평원](../02_World_and_Maps/amber_fields.md)의 [보르스 데일](../03_NPC_Database/bors.md)(`bors`) (조건 `act1_refugees_saved` 그리고 `torvan_captain_spared`; `bors` 죽음) → [`dead_bors`](../10_World_State_and_Flags/flags_def.md#dead_bors) · `data/maps/amber_fields.json:850`
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [보르스 데일](../03_NPC_Database/bors.md)(`bors`) (조건 꺼짐(`torvan_captain_killed`); `bors` 죽음) → [`dead_bors`](../10_World_State_and_Flags/flags_def.md#dead_bors) · `data/maps/vartan_march.json:619`
 - `torvan_captain_killed`이(가) 꺼져 있어야 한다
 
 ### spared
@@ -223,7 +223,7 @@ flowchart TD
 
 조건: 깃발 `torvan_daughter_woken`
 
-- 대화 [torvan_rine/woken](../04_Dialogue_Database/torvan_rine.md#node-woken) 「(뒤따라 뛴다)」 → [`torvan_daughter_woken`](../10_World_State_and_Flags/flags_stuv.md#torvan_daughter_woken) · `data/dialogues/torvan_rine.json:147`
+- 대화 [torvan_rine/woken](../04_Dialogue_Database/torvan_rine.md#node-woken) 「(뒤따라 뛴다)」 → [`torvan_daughter_woken`](../10_World_State_and_Flags/flags_stuv.md#torvan_daughter_woken) · `data/dialogues/torvan_rine.json:137`
 - 대화 [torvan_rine_alone/woken](../04_Dialogue_Database/torvan_rine_alone.md#node-woken) 「(숨을 죽인다)」 (조건 `has_dawn_shard`) → [`torvan_daughter_woken`](../10_World_State_and_Flags/flags_stuv.md#torvan_daughter_woken) · `data/dialogues/torvan_rine_alone.json:95`
 - 시뮬레이션에서 켜짐: fight, king, leave, seat, talk, x_erase, x_rite
 
@@ -235,7 +235,7 @@ flowchart TD
 
 조건: 깃발 `rine_knows_father`
 
-- 대화 [torvan_rine/rine_knows](../04_Dialogue_Database/torvan_rine.md#node-rine_knows) 「리네, 이 아저씨가 네 아빠야.」 (설득(매력) DC 15 성공) → [`rine_knows_father`](../10_World_State_and_Flags/flags_opqr.md#rine_knows_father) · `data/dialogues/torvan_rine.json:184`
+- 대화 [torvan_rine/rine_knows](../04_Dialogue_Database/torvan_rine.md#node-rine_knows) 「리네, 이 아저씨가 네 아빠야.」 (설득(매력) DC 15 성공) → [`rine_knows_father`](../10_World_State_and_Flags/flags_opqr.md#rine_knows_father) · `data/dialogues/torvan_rine.json:174`
 - 시뮬레이션에서 켜짐: fight, king, seat, talk, x_erase, x_rite
 
 ### accepts
@@ -257,7 +257,7 @@ flowchart TD
 
 조건: 깃발 `torvan_daughter_left`
 
-- 대화 [torvan_rine/left](../04_Dialogue_Database/torvan_rine.md#node-left) 「지금은 두고, 해가 질 때까지 기다려요.」 → [`torvan_daughter_left`](../10_World_State_and_Flags/flags_stuv.md#torvan_daughter_left) · `data/dialogues/torvan_rine.json:214`
+- 대화 [torvan_rine/left](../04_Dialogue_Database/torvan_rine.md#node-left) 「지금은 두고, 해가 질 때까지 기다려요.」 → [`torvan_daughter_left`](../10_World_State_and_Flags/flags_stuv.md#torvan_daughter_left) · `data/dialogues/torvan_rine.json:204`
 
 ### horse
 

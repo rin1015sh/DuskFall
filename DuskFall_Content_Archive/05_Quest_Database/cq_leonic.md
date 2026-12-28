@@ -120,7 +120,7 @@ flowchart TD
 
 조건: 깃발 `leonic_defied_father`
 
-- 대화 [tithe_night/leonic_defy](../04_Dialogue_Database/tithe_night.md#node-leonic_defy) 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 (조건 [동행: leonic]; 설득(매력) DC 12 성공) → [`leonic_defied_father`](../10_World_State_and_Flags/flags_klmn.md#leonic_defied_father) · `data/dialogues/tithe_night.json:36`
+- 대화 [tithe_night/leonic_defy](../04_Dialogue_Database/tithe_night.md#node-leonic_defy) 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 (조건 [동행: leonic]; 설득(매력) DC 12 성공) → [`leonic_defied_father`](../10_World_State_and_Flags/flags_klmn.md#leonic_defied_father) · `data/dialogues/tithe_night.json:37`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +250(맵별 배율 적용)
 
 ### stood
@@ -131,7 +131,7 @@ flowchart TD
 
 조건: 깃발 `leonic_stood_by_father`
 
-- 대화 [tithe_night/leonic_stays](../04_Dialogue_Database/tithe_night.md#node-leonic_stays) 「레오닉, 아버지 말씀대로 해요. 이천 명이 걸렸어요.」 (조건 [동행: leonic]) → [`leonic_stood_by_father`](../10_World_State_and_Flags/flags_klmn.md#leonic_stood_by_father) · `data/dialogues/tithe_night.json:37`
+- 대화 [tithe_night/leonic_stays](../04_Dialogue_Database/tithe_night.md#node-leonic_stays) 「레오닉, 아버지 말씀대로 해요. 이천 명이 걸렸어요.」 (조건 [동행: leonic]) → [`leonic_stood_by_father`](../10_World_State_and_Flags/flags_klmn.md#leonic_stood_by_father) · `data/dialogues/tithe_night.json:38`
 
 ### doubts
 

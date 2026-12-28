@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [거인의 돌계단](../02_World_and_Maps/giant_stair.md) | 마지막 단 | 31,12 | `vesna` | 중립 | 꺼짐(`dead_gs_vesna`) | [gs_vesna](../04_Dialogue_Database/gs_vesna.md) | `data/maps/giant_stair.json:73` |
+| [거인의 돌계단](../02_World_and_Maps/giant_stair.md) | 마지막 단 | 31,12 | `vesna` | 중립 | 꺼짐(`dead_gs_vesna`) | [gs_vesna](../04_Dialogue_Database/gs_vesna.md) | `data/maps/giant_stair.json:75` |
 
 겉모습: 인형 설정 `{"anatomy": {"skull": "giant", "weight": "heavy"}, "armor": "breastplate", "body_mul": {"head_r": 0.85, "leg": 1.08, "shoulder": 1.05}, "body_type": "body_f", "hair": "#d8e0e8", "hair_style": "hair_long", "skin": "#7a9aa8", "tunic": "#2e4a5a", "weapon": ""}` · 그림 `res://assets/actors/monsters/sand_colossus.webp`
 

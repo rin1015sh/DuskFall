@@ -91,14 +91,14 @@
 - 켬: 대화 [gnomon_gate/house_door](../04_Dialogue_Database/gnomon_gate.md#node-house_door) 「(함께 온 수사들에게 고갯짓한다) 저녁의 집이 왔어요. 문을 열어 주세요.」 (조건 `act3_with_house`) · `data/dialogues/gnomon_gate.json:103`
 - 켬: 대화 [gnomon_gate/lamp_down](../04_Dialogue_Database/gnomon_gate.md#node-lamp_down) 「카일렌 모르. 궁정 점등관. 해 질 녘마다 궁의 등을 켜던 사람. 그게 당신이죠.」 (설득(매력) DC 20 성공) · `data/dialogues/gnomon_gate.json:120`
 - 켬: 대화 [gnomon_gate/night_paid](../04_Dialogue_Database/gnomon_gate.md#node-night_paid) 「(하룻밤을 내준다) 어차피 잠도 안 올 거예요.」 · `data/dialogues/gnomon_gate.json:192`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [점등인 카일렌 모르](../03_NPC_Database/lamplighter.md)(`lamplighter`) (`lamplighter` 죽음(death_flags)) · `data/maps/calledan.json:3531`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_a` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4121`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_b` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4146`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_c` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4171`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_d` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4196`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_e` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4221`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_f` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4246`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_g` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4271`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [점등인 카일렌 모르](../03_NPC_Database/lamplighter.md)(`lamplighter`) (`lamplighter` 죽음(death_flags)) · `data/maps/calledan.json:3533`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_a` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4124`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_b` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4149`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_c` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4174`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_d` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4199`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_e` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4224`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_f` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4249`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_g` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4274`
 - 바꿈: 대화 [gnomon_gate](../04_Dialogue_Database/gnomon_gate.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 바꿈: 대화 [gnomon_gate](../04_Dialogue_Database/gnomon_gate.md) — 시작 노드 갈림(settled)
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [긴 그림자](../03_NPC_Database/calledan__gate_shade_0.md)(`gate_shade_0`) — 인물·적 등장 조건(꺼져 있어야 함)
@@ -214,12 +214,12 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, king, leave, min, seat, side, solo, talk, x_rite, x_walk
 
-- 켬: 대화 [goblin_toll/deal](../04_Dialogue_Database/goblin_toll.md#node-deal) 「상자를 열면 반은 너희 거야. 대신 길을 비켜.」 (조건 `goblin_starving`; 설득(매력) DC 10 성공) · `data/dialogues/goblin_toll.json:278`
-- 켬: 대화 [goblin_toll/fed](../04_Dialogue_Database/goblin_toll.md#node-fed) 「내 식량 나눠 줄게. 지금, 여기서.」 (조건 `goblin_starving`) · `data/dialogues/goblin_toll.json:299`
-- 켬: 대화 [goblin_toll/let_pass](../04_Dialogue_Database/goblin_toll.md#node-let_pass) 「우리끼리 싸워 봐야 둘 다 손해야. 그냥 보내 줘.」 (설득(매력) DC 20(기본 15, 태도 hostile 보정) 성공) · `data/dialogues/goblin_toll.json:324`
-- 켬: 대화 [goblin_toll/flee](../04_Dialogue_Database/goblin_toll.md#node-flee) 「덤불에 숨은 놈까지 다 해도 몇 안 되잖아. 비켜.」 (조건 `goblin_bluffing`; 위협(매력) DC 12 성공) · `data/dialogues/goblin_toll.json:341`
-- 켬: 대화 [goblin_toll/paid](../04_Dialogue_Database/goblin_toll.md#node-paid) 「자, 20닢. 세어 봐. (금화 20닢)」 (금화 20 지불) · `data/dialogues/goblin_toll.json:389`
-- 켬: 대화 [goblin_toll/tl_short_paid](../04_Dialogue_Database/goblin_toll.md#node-tl_short_paid) 「(금화를 꺼낸다)」 (조건 ([종족: gnome] 또는 [종족: halfling] 또는 [종족: dwarf]) 그리고 꺼짐(`tl_short_said`); 금화 10 지불) · `data/dialogues/goblin_toll.json:519`
+- 켬: 대화 [goblin_toll/deal](../04_Dialogue_Database/goblin_toll.md#node-deal) 「상자를 열면 반은 너희 거야. 대신 길을 비켜.」 (조건 `goblin_starving`; 설득(매력) DC 10 성공) · `data/dialogues/goblin_toll.json:279`
+- 켬: 대화 [goblin_toll/fed](../04_Dialogue_Database/goblin_toll.md#node-fed) 「내 식량 나눠 줄게. 지금, 여기서.」 (조건 `goblin_starving`) · `data/dialogues/goblin_toll.json:300`
+- 켬: 대화 [goblin_toll/let_pass](../04_Dialogue_Database/goblin_toll.md#node-let_pass) 「우리끼리 싸워 봐야 둘 다 손해야. 그냥 보내 줘.」 (설득(매력) DC 20(기본 15, 태도 hostile 보정) 성공) · `data/dialogues/goblin_toll.json:325`
+- 켬: 대화 [goblin_toll/flee](../04_Dialogue_Database/goblin_toll.md#node-flee) 「덤불에 숨은 놈까지 다 해도 몇 안 되잖아. 비켜.」 (조건 `goblin_bluffing`; 위협(매력) DC 12 성공) · `data/dialogues/goblin_toll.json:342`
+- 켬: 대화 [goblin_toll/paid](../04_Dialogue_Database/goblin_toll.md#node-paid) 「자, 20닢. 세어 봐. (금화 20닢)」 (금화 20 지불) · `data/dialogues/goblin_toll.json:390`
+- 켬: 대화 [goblin_toll/tl_short_paid](../04_Dialogue_Database/goblin_toll.md#node-tl_short_paid) 「(금화를 꺼낸다)」 (조건 ([종족: gnome] 또는 [종족: halfling] 또는 [종족: dwarf]) 그리고 꺼짐(`tl_short_said`); 금화 10 지불) · `data/dialogues/goblin_toll.json:520`
 - 바꿈: 대화 [goblin_toll](../04_Dialogue_Database/goblin_toll.md) — 시작 노드 갈림(settled)
 - 바꿈: 대화 [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) — 시작 노드 갈림(standoff)(꺼져 있어야 함)
 - 바꿈: 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 시작
@@ -229,8 +229,8 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, king, leave, min, seat, side, solo, talk, x_rite, x_walk
 
-- 켬: 대화 [goblin_toll/deal](../04_Dialogue_Database/goblin_toll.md#node-deal) 「상자를 열면 반은 너희 거야. 대신 길을 비켜.」 (조건 `goblin_starving`; 설득(매력) DC 10 성공) · `data/dialogues/goblin_toll.json:282`
-- 켬: 대화 [goblin_toll/fed](../04_Dialogue_Database/goblin_toll.md#node-fed) 「내 식량 나눠 줄게. 지금, 여기서.」 (조건 `goblin_starving`) · `data/dialogues/goblin_toll.json:303`
+- 켬: 대화 [goblin_toll/deal](../04_Dialogue_Database/goblin_toll.md#node-deal) 「상자를 열면 반은 너희 거야. 대신 길을 비켜.」 (조건 `goblin_starving`; 설득(매력) DC 10 성공) · `data/dialogues/goblin_toll.json:283`
+- 켬: 대화 [goblin_toll/fed](../04_Dialogue_Database/goblin_toll.md#node-fed) 「내 식량 나눠 줄게. 지금, 여기서.」 (조건 `goblin_starving`) · `data/dialogues/goblin_toll.json:304`
 - 바꿈: 대화 [greyear_hollow/greet](../04_Dialogue_Database/greyear_hollow.md#node-greet) 선택지 1 — 선택지 조건
 - 바꿈: 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 단계 fed
 - 바꿈: 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 단계 peace (완료)
@@ -264,7 +264,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: x_walk
 
-- 켬: 대화 [greyear_hollow/scatter](../04_Dialogue_Database/greyear_hollow.md#node-scatter) 「이 골짜기에서 나가. 지금 당장.」 (위협(매력) DC 14 성공) · `data/dialogues/greyear_hollow.json:48`
+- 켬: 대화 [greyear_hollow/scatter](../04_Dialogue_Database/greyear_hollow.md#node-scatter) 「이 골짜기에서 나가. 지금 당장.」 (위협(매력) DC 14 성공) · `data/dialogues/greyear_hollow.json:49`
 - 바꿈: 대화 [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md) — 시작 노드 갈림(settled)
 - 바꿈: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_0`) — 인물·적 등장 조건
 - 바꿈: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_1`) — 인물·적 등장 조건
@@ -278,7 +278,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: dead, fight, x_erase
 
-- 켬: 대화 [greyear_hollow/fight](../04_Dialogue_Database/greyear_hollow.md#node-fight) 「이 골짜기에서 나가. 지금 당장.」 (위협(매력) DC 14 실패; 그 인물(대화 상대)이 죽으면) · `data/dialogues/greyear_hollow.json:49`
+- 켬: 대화 [greyear_hollow/fight](../04_Dialogue_Database/greyear_hollow.md#node-fight) 「이 골짜기에서 나가. 지금 당장.」 (위협(매력) DC 14 실패; 그 인물(대화 상대)이 죽으면) · `data/dialogues/greyear_hollow.json:50`
 - 바꿈: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_0`) — 인물·적 등장 조건
 - 바꿈: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_1`) — 인물·적 등장 조건
 - 바꿈: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 굴에 돌아온 망령(`shade_2`) — 인물·적 등장 조건
@@ -291,7 +291,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: x_rite
 
-- 켬: 대화 [greyear_hollow/sold](../04_Dialogue_Database/greyear_hollow.md#node-sold) 「사슬은 없어요. 일하면 밥이 나오고요.」 (조건 `vartan_recruiter_met`; 기만(매력) DC 12 성공) · `data/dialogues/greyear_hollow.json:44`
+- 켬: 대화 [greyear_hollow/sold](../04_Dialogue_Database/greyear_hollow.md#node-sold) 「사슬은 없어요. 일하면 밥이 나오고요.」 (조건 `vartan_recruiter_met`; 기만(매력) DC 12 성공) · `data/dialogues/greyear_hollow.json:45`
 - 바꿈: 대화 [abbess_serei/shelter](../04_Dialogue_Database/abbess_serei.md#node-shelter) 선택지 3 — 선택지 조건
 - 바꿈: 대화 [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md) — 시작 노드 갈림(settled)
 - 바꿈: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 살펴보기 줄 끝의 작은 형체들 `greyears_frozen` — 살펴보기 조건
@@ -316,7 +316,7 @@
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: dead, fight, x_erase
 
 - 켬: 대화 [greyear_hollow/why](../04_Dialogue_Database/greyear_hollow.md#node-why) 「왜 여기 숨어 있어요?」 · `data/dialogues/greyear_hollow.json:22`
-- 켬: 대화 [greyear_hollow/tl_spores](../04_Dialogue_Database/greyear_hollow.md#node-tl_spores) 「그 항아리, 종균이죠? 흙을 말리면 안 돼요. 그늘에 두고 물을 하루 두 번.」 (조건 ([직업: druid] 또는 [직업: ranger] 또는 [숙련: nature]) 그리고 꺼짐(`tl_spores_said`)) · `data/dialogues/greyear_hollow.json:51`
+- 켬: 대화 [greyear_hollow/tl_spores](../04_Dialogue_Database/greyear_hollow.md#node-tl_spores) 「그 항아리, 종균이죠? 흙을 말리면 안 돼요. 그늘에 두고 물을 하루 두 번.」 (조건 ([직업: druid] 또는 [직업: ranger] 또는 [숙련: nature]) 그리고 꺼짐(`tl_spores_said`)) · `data/dialogues/greyear_hollow.json:52`
 - 바꿈: 대화 [greyear_hollow/greet](../04_Dialogue_Database/greyear_hollow.md#node-greet) 선택지 6 — 선택지 조건
 - 바꿈: 퀘스트 [움푹 땅의 회색귀](../05_Quest_Database/ashbrook_hollow.md) — 퀘스트 단계 story
 
@@ -325,8 +325,8 @@
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
 - 켬: 대화 [gw_grushak_well/map](../04_Dialogue_Database/gw_grushak_well.md#node-map) 선택지 1 「(지도를 받는다)」 (조건 꺼짐(`greyear_tunnel_map`)) · `data/dialogues/gw_grushak_well.json:13`
-- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 벽의 손톱 글씨 `niv_claw` (살펴보기 성공) · `data/maps/greyear_warren.json:523`
-- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 벽의 손톱 글씨 `niv_claw` (살펴보기 실패) · `data/maps/greyear_warren.json:523`
+- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 벽의 손톱 글씨 `niv_claw` (살펴보기 성공) · `data/maps/greyear_warren.json:527`
+- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 벽의 손톱 글씨 `niv_claw` (살펴보기 실패) · `data/maps/greyear_warren.json:527`
 - 바꿈: 대화 [gnomon_gate/greet](../04_Dialogue_Database/gnomon_gate.md#node-greet) 선택지 8 — 선택지 조건
 - 바꿈: 대화 [gw_grushak_well/greet](../04_Dialogue_Database/gw_grushak_well.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 맵 이동 → 해시계탑 — 맵 이동 칸 조건
@@ -345,7 +345,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: dead, fight, min_fight, side_fight, x_erase
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) (`grushak` 물러남(HP 50%)) · `data/maps/ashbrook_vale.json:705`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) (`grushak` 물러남(HP 50%)) · `data/maps/ashbrook_vale.json:709`
 - 바꿈: 대화 [recruit_torvan](../04_Dialogue_Database/recruit_torvan.md) — 시작 노드 갈림(standoff)(꺼져 있어야 함)
 - 바꿈: 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 시작
 
@@ -391,7 +391,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 살펴보기 이름이 있는 단 `grave_step` (살펴보기 성공) · `data/maps/giant_stair.json:195`
+- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 살펴보기 이름이 있는 단 `grave_step` (살펴보기 성공) · `data/maps/giant_stair.json:199`
 - 바꿈: 대화 [gs_borun/golem](../04_Dialogue_Database/gs_borun.md#node-golem) 선택지 2 — 선택지 조건
 - 바꿈: 대화 [gs_borun/again](../04_Dialogue_Database/gs_borun.md#node-again) 선택지 4 — 선택지 조건
 
@@ -467,7 +467,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 살펴보기 해의 발치 `sun_shadow` (살펴보기 성공) · `data/maps/giant_stair.json:229`
+- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 살펴보기 해의 발치 `sun_shadow` (살펴보기 성공) · `data/maps/giant_stair.json:233`
 - 바꿈: 대화 [gs_borun/again](../04_Dialogue_Database/gs_borun.md#node-again) 선택지 6 — 선택지 조건
 
 ## gs_nest_ok
@@ -526,7 +526,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 살펴보기 단에 새긴 끌 자국 `step_marks` (살펴보기 성공) · `data/maps/giant_stair.json:179`
+- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 살펴보기 단에 새긴 끌 자국 `step_marks` (살펴보기 성공) · `data/maps/giant_stair.json:183`
 - 바꿈: 대화 [gs_golem/order](../04_Dialogue_Database/gs_golem.md#node-order) 선택지 4 — 선택지 조건
 - 바꿈: 대화 [gs_golem/order](../04_Dialogue_Database/gs_golem.md#node-order) 선택지 5 — 선택지 조건(꺼져 있어야 함)
 
@@ -534,7 +534,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 살펴보기 떨어진 세 단 `pushed_steps` (살펴보기 성공) · `data/maps/giant_stair.json:211`
+- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 살펴보기 떨어진 세 단 `pushed_steps` (살펴보기 성공) · `data/maps/giant_stair.json:215`
 - 바꿈: 대화 [gs_borun/wind](../04_Dialogue_Database/gs_borun.md#node-wind) 선택지 2 — 선택지 조건
 - 바꿈: 대화 [gs_vesna/down](../04_Dialogue_Database/gs_vesna.md#node-down) 선택지 2 — 선택지 조건
 - 바꿈: 대화 [gs_vesna/again](../04_Dialogue_Database/gs_vesna.md#node-again) 선택지 2 — 선택지 조건
@@ -546,8 +546,8 @@
 
 - 켬: 대화 [gs_borun/belt](../04_Dialogue_Database/gs_borun.md#node-belt) 「벼랑으로 올라가 보고 싶어요. 줄이 있을까요?」 (조건 꺼짐(`gs_rope`)) · `data/dialogues/gs_borun.json:19`
 - 켬: 대화 [gs_chimera/pass](../04_Dialogue_Database/gs_chimera.md#node-pass) 「그럼 표결합시다.」 (조건 `gs_vote_lion` 그리고 `gs_vote_goat`) · `data/dialogues/gs_chimera.json:22`
-- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [세 입](../03_NPC_Database/gs_three.md)(`three_mouths`) (조건 꺼짐(`dead_gs_three`); `three_mouths` 죽음(death_flags)) · `data/maps/giant_stair.json:120`
-- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 지름길 `42.0,22.0-40.0,18.0` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/giant_stair.json:332`
+- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [세 입](../03_NPC_Database/gs_three.md)(`three_mouths`) (조건 꺼짐(`dead_gs_three`); `three_mouths` 죽음(death_flags)) · `data/maps/giant_stair.json:122`
+- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 지름길 `42.0,22.0-40.0,18.0` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/giant_stair.json:338`
 - 바꿈: 대화 [gs_borun/wind](../04_Dialogue_Database/gs_borun.md#node-wind) 선택지 3 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [gs_borun/golem](../04_Dialogue_Database/gs_borun.md#node-golem) 선택지 1 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [gs_borun/pushed](../04_Dialogue_Database/gs_borun.md#node-pushed) 선택지 1 — 선택지 조건(꺼져 있어야 함)
@@ -585,7 +585,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 살펴보기 위다의 셈 `wida_sums` (살펴보기 성공) · `data/maps/giant_stair.json:245`
+- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 살펴보기 위다의 셈 `wida_sums` (살펴보기 성공) · `data/maps/giant_stair.json:249`
 - 바꿈: 대화 [gs_borun/again](../04_Dialogue_Database/gs_borun.md#node-again) 선택지 5 — 선택지 조건
 
 ## gs_sums_told
@@ -608,7 +608,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 파인 길 `drag_road` (살펴보기 성공) · `data/maps/amber_fields.json:3550`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 파인 길 `drag_road` (살펴보기 성공) · `data/maps/amber_fields.json:3554`
 - 바꾸는 것 없음
 
 ## gs_trident
@@ -769,7 +769,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 우물가의 늙은 고블린 `frozen_brother` (살펴보기 성공) · `data/maps/greyear_warren.json:545`
+- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 우물가의 늙은 고블린 `frozen_brother` (살펴보기 성공) · `data/maps/greyear_warren.json:549`
 - 바꿈: 퀘스트 [회색귀의 옛 굴](../05_Quest_Database/sq_greyear_warren.md) — 퀘스트 단계 brother
 
 ## gw_brother_told
@@ -784,7 +784,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 벽의 손톱 글씨 `niv_claw` (살펴보기 성공) · `data/maps/greyear_warren.json:523`
+- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 벽의 손톱 글씨 `niv_claw` (살펴보기 성공) · `data/maps/greyear_warren.json:527`
 - 바꿈: 퀘스트 [회색귀의 옛 굴](../05_Quest_Database/sq_greyear_warren.md) — 퀘스트 단계 end_sold (완료)
 
 ## gw_dreams_running_out
@@ -870,8 +870,8 @@
 - 켬: 대화 [gw_pib/greet](../04_Dialogue_Database/gw_pib.md#node-greet) 선택지 4 「아니야. 더 자.」 · `data/dialogues/gw_pib.json:9`
 - 켬: 대화 [gw_pib/mama](../04_Dialogue_Database/gw_pib.md#node-mama) 선택지 1 「꿈이 다 없어지면 어떻게 되니?」 · `data/dialogues/gw_pib.json:10`
 - 켬: 대화 [gw_pib/talk](../04_Dialogue_Database/gw_pib.md#node-talk) 선택지 2 「그럼 나머지 반도 좀 자.」 · `data/dialogues/gw_pib.json:12`
-- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 닳지 않은 새끼들 `unworn_kids` (살펴보기 성공) · `data/maps/greyear_warren.json:561`
-- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 닳지 않은 새끼들 `unworn_kids` (살펴보기 실패) · `data/maps/greyear_warren.json:561`
+- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 닳지 않은 새끼들 `unworn_kids` (살펴보기 성공) · `data/maps/greyear_warren.json:565`
+- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 닳지 않은 새끼들 `unworn_kids` (살펴보기 실패) · `data/maps/greyear_warren.json:565`
 - 바꿈: 대화 [gw_grushak_well/greet](../04_Dialogue_Database/gw_grushak_well.md#node-greet) 선택지 2 — 선택지 조건
 - 바꿈: 대화 [gw_grushak_well/greet2](../04_Dialogue_Database/gw_grushak_well.md#node-greet2) 선택지 1 — 선택지 조건
 - 바꿈: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 맵 변화 `gw_know_kids` — 맵 변화: mark
@@ -896,7 +896,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [어미버섯](../03_NPC_Database/mother_cap.md)(`mother_cap`) (조건 꺼짐(`gw_mother_asleep`); `mother_cap` 죽음(death_flags)) · `data/maps/greyear_warren.json:15`
+- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [어미버섯](../03_NPC_Database/mother_cap.md)(`mother_cap`) (조건 꺼짐(`gw_mother_asleep`); `mother_cap` 죽음(death_flags)) · `data/maps/greyear_warren.json:16`
 - 바꿈: 대화 [gw_grushak_well](../04_Dialogue_Database/gw_grushak_well.md) — 시작 노드 갈림(done)
 - 바꿈: 대화 [gw_mother](../04_Dialogue_Database/gw_mother.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 바꿈: 퀘스트 [어미버섯](../05_Quest_Database/sq_mother_cap.md) — 퀘스트 시작
@@ -924,7 +924,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 작은 발자국 `small_prints` (살펴보기 성공) · `data/maps/amber_fields.json:3445`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 작은 발자국 `small_prints` (살펴보기 성공) · `data/maps/amber_fields.json:3449`
 - 바꿈: 퀘스트 [회색귀의 옛 굴](../05_Quest_Database/sq_greyear_warren.md) — 퀘스트 시작
 
 ## gw_pup_has_your_name
@@ -946,9 +946,9 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
-- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 물체·장치 `root_knot_a` (장치 작동(gw_knots 3개 모두)) · `data/maps/greyear_warren.json:285`
-- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 물체·장치 `root_knot_b` (장치 작동(gw_knots 3개 모두)) · `data/maps/greyear_warren.json:303`
-- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 물체·장치 `root_knot_c` (장치 작동(gw_knots 3개 모두)) · `data/maps/greyear_warren.json:321`
+- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 물체·장치 `root_knot_a` (장치 작동(gw_knots 3개 모두)) · `data/maps/greyear_warren.json:288`
+- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 물체·장치 `root_knot_b` (장치 작동(gw_knots 3개 모두)) · `data/maps/greyear_warren.json:306`
+- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 물체·장치 `root_knot_c` (장치 작동(gw_knots 3개 모두)) · `data/maps/greyear_warren.json:324`
 - 바꿈: 대화 [gw_grushak_well/carry](../04_Dialogue_Database/gw_grushak_well.md#node-carry) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [gw_pib/greet](../04_Dialogue_Database/gw_pib.md#node-greet) 선택지 3 — 선택지 조건
 - 바꿈: 퀘스트 [어미버섯](../05_Quest_Database/sq_mother_cap.md) — 퀘스트 단계 roots
@@ -958,7 +958,7 @@
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [gw_grushak/way](../04_Dialogue_Database/gw_grushak.md#node-way) 선택지 1 「앞장서 줘.」 · `data/dialogues/gw_grushak.json:11`
-- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 물체·장치 `shortcut_lever` (조건 꺼짐(`gw_shortcut_open`); 장치 작동) · `data/maps/greyear_warren.json:266`
+- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 물체·장치 `shortcut_lever` (조건 꺼짐(`gw_shortcut_open`); 장치 작동) · `data/maps/greyear_warren.json:269`
 - 바꿈: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 물체·장치 `shortcut_lever` — 장치 사용 조건(꺼져 있어야 함)
 - 바꿈: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 맵 변화 `gw_shortcut_open` — 맵 변화: break
 - 바꿈: 퀘스트 [회색귀의 옛 굴](../05_Quest_Database/sq_greyear_warren.md) — 퀘스트 단계 resettled
@@ -968,14 +968,14 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 굶어 쓰러진 자리 `starved_camp` (조건 (`goblins_scattered` 또는 `goblins_slain`); 살펴보기 성공) · `data/maps/greyear_warren.json:506`
+- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 굶어 쓰러진 자리 `starved_camp` (조건 (`goblins_scattered` 또는 `goblins_slain`); 살펴보기 성공) · `data/maps/greyear_warren.json:510`
 - 바꿈: 퀘스트 [회색귀의 옛 굴](../05_Quest_Database/sq_greyear_warren.md) — 퀘스트 단계 starved
 
 ## gw_vent_rhythm
 
 대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 숨 쉬는 구멍 `vent_hole` (살펴보기 성공) · `data/maps/greyear_warren.json:490`
+- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 숨 쉬는 구멍 `vent_hole` (살펴보기 성공) · `data/maps/greyear_warren.json:494`
 - 바꾸는 것 없음
 
 ## hada_met
@@ -1013,9 +1013,9 @@
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, king, leave, seat, solo, talk, x_rite, x_walk
 
 - 켬: 대화 [marok_camp/truce](../04_Dialogue_Database/marok_camp.md#node-truce) 「사이라가 그랬어요. 경계 안에서 당신을 찾으라고.」 (조건 `ashcloak_truce` 그리고 꺼짐(`ashcloak_allied`)) · `data/dialogues/marok_camp.json:52`
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 유리 흙 `fallen_sunshard` (살펴보기 성공) · `data/maps/amber_fields.json:3112`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 유리 흙 `fallen_sunshard` (살펴보기 성공) · `data/maps/amber_fields.json:3116`
 - 바꿈: 대화 [dream_garden_3](../04_Dialogue_Database/dream_garden_3.md) — 긴 휴식 장면 조건
-- 바꿈: 대화 [torvan_rine/greet](../04_Dialogue_Database/torvan_rine.md#node-greet) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [torvan_rine/greet](../04_Dialogue_Database/torvan_rine.md#node-greet) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [torvan_rine_alone/greet](../04_Dialogue_Database/torvan_rine_alone.md#node-greet) 선택지 1 — 선택지 조건
 - 바꿈: 퀘스트 [새벽 조각](../05_Quest_Database/sq_dawn_shard.md) — 퀘스트 시작
 - 바꿈: 퀘스트 [새벽 조각](../05_Quest_Database/sq_dawn_shard.md) — 퀘스트 단계 marok
@@ -1041,7 +1041,7 @@
 
 - 켬: 대화 [dying_merchant/wound](../04_Dialogue_Database/dying_merchant.md#node-wound) 「정신 차려요. 손 치워 봐요, 상처 좀 볼게요.」 · `data/dialogues/dying_merchant.json:126`
 - 켬: 대화 [dying_merchant/mark](../04_Dialogue_Database/dying_merchant.md#node-mark) 「이거 뭐예요? 우리 손등에 있는 거.」 · `data/dialogues/dying_merchant.json:148`
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 마차에 꽂힌 쪽지 `hamon_note` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1768`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 마차에 꽂힌 쪽지 `hamon_note` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1775`
 - 바꿈: 퀘스트 [반해 낙인](../05_Quest_Database/mq_halfsun.md) — 퀘스트 단계 healer_hint
 - 바꿈: 퀘스트 [잿개울의 치유사](../05_Quest_Database/mq_healer.md) — 퀘스트 시작
 - 바꿈: 퀘스트 [잿개울의 치유사](../05_Quest_Database/mq_healer.md) — 퀘스트 단계 go
@@ -1272,8 +1272,8 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [고갯길](../02_World_and_Maps/high_pass.md) 살펴보기 찢어진 우편 자루 `mail_bag` (살펴보기 성공) · `data/maps/high_pass.json:99`
-- 켬: [고갯길](../02_World_and_Maps/high_pass.md) 살펴보기 찢어진 우편 자루 `mail_bag` (살펴보기 실패) · `data/maps/high_pass.json:99`
+- 켬: [고갯길](../02_World_and_Maps/high_pass.md) 살펴보기 찢어진 우편 자루 `mail_bag` (살펴보기 성공) · `data/maps/high_pass.json:103`
+- 켬: [고갯길](../02_World_and_Maps/high_pass.md) 살펴보기 찢어진 우편 자루 `mail_bag` (살펴보기 실패) · `data/maps/high_pass.json:103`
 - 바꿈: 대화 [hp_dorrin](../04_Dialogue_Database/hp_dorrin.md) — 시작 노드 갈림(found)
 - 바꿈: 대화 [hp_dorrin](../04_Dialogue_Database/hp_dorrin.md) — 시작 노드 갈림(wait)(꺼져 있어야 함)
 - 바꿈: 퀘스트 [늦은 편지](../05_Quest_Database/sq_late_mail.md) — 퀘스트 단계 got
@@ -1387,7 +1387,7 @@
 
 이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) (조건 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`); `iren` 물러남(HP 15%)) · `data/maps/vartan_march.json:749`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) (조건 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`); `iren` 물러남(HP 15%)) · `data/maps/vartan_march.json:754`
 - 바꾸는 것 없음
 
 ## iren_fought_last
@@ -1556,7 +1556,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: 대화 [recruit_isern/offer](../04_Dialogue_Database/recruit_isern.md#node-offer) 「같이 갈래요? 혼자 있기엔 위험한 데예요.」 (조건 꺼짐(`isern_asked`)) · `data/dialogues/recruit_isern.json:57`
+- 켬: 대화 [recruit_isern/offer](../04_Dialogue_Database/recruit_isern.md#node-offer) 「같이 갈래요? 혼자 있기엔 위험한 데예요.」 (조건 꺼짐(`isern_asked`)) · `data/dialogues/recruit_isern.json:59`
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 2 — 선택지 조건
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 3 — 선택지 조건
@@ -1588,10 +1588,12 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [recruit_isern/impressed](../04_Dialogue_Database/recruit_isern.md#node-impressed) 「그 셋째 줄, 경고문이 아니라 순찰 기록이에요.」 (조건 꺼짐(`isern_corrected`); 역사(지능) DC 14 성공) · `data/dialogues/recruit_isern.json:42`
+- 켬: 대화 [recruit_isern/impressed](../04_Dialogue_Database/recruit_isern.md#node-impressed) 「그 셋째 줄, 경고문이 아니라 순찰 기록이에요.」 (조건 꺼짐(`isern_corrected`); 역사(지능) DC 14 성공) · `data/dialogues/recruit_isern.json:44`
 - 바꿈: 대화 [camp_isern_act1/greet](../04_Dialogue_Database/camp_isern_act1.md#node-greet) 선택지 4 — 선택지 조건
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 8 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 13 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [recruit_isern/talk](../04_Dialogue_Database/recruit_isern.md#node-talk) 선택지 8 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [recruit_isern/talk](../04_Dialogue_Database/recruit_isern.md#node-talk) 선택지 13 — 선택지 조건(꺼져 있어야 함)
 
 ## isern_fled_with_maren
 
@@ -1614,7 +1616,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: 대화 [recruit_isern/got_bridge](../04_Dialogue_Database/recruit_isern.md#node-got_bridge) 「다리 옆에서 빨랫돌로 쓰고 있던데요. '닫는 손은 안쪽에 남는다.'」 (조건 `isern_asked` 그리고 `isern_line_bridge` 그리고 꺼짐(`isern_got_bridge`)) · `data/dialogues/recruit_isern.json:70`
+- 켬: 대화 [recruit_isern/got_bridge](../04_Dialogue_Database/recruit_isern.md#node-got_bridge) 「다리 옆에서 빨랫돌로 쓰고 있던데요. '닫는 손은 안쪽에 남는다.'」 (조건 `isern_asked` 그리고 `isern_line_bridge` 그리고 꺼짐(`isern_got_bridge`)) · `data/dialogues/recruit_isern.json:72`
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 4 — 선택지 조건
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 5 — 선택지 조건
@@ -1628,7 +1630,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: 대화 [recruit_isern/got_farm](../04_Dialogue_Database/recruit_isern.md#node-got_farm) 「농가 울타리를 괴고 있었어요. '종이 울리면 열어라.'」 (조건 `isern_asked` 그리고 `isern_line_farm` 그리고 꺼짐(`isern_got_farm`)) · `data/dialogues/recruit_isern.json:67`
+- 켬: 대화 [recruit_isern/got_farm](../04_Dialogue_Database/recruit_isern.md#node-got_farm) 「농가 울타리를 괴고 있었어요. '종이 울리면 열어라.'」 (조건 `isern_asked` 그리고 `isern_line_farm` 그리고 꺼짐(`isern_got_farm`)) · `data/dialogues/recruit_isern.json:69`
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 2 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 4 — 선택지 조건
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 5 — 선택지 조건
@@ -1642,7 +1644,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: 대화 [recruit_isern/got_shrine](../04_Dialogue_Database/recruit_isern.md#node-got_shrine) 「사당 문턱에 뒤집혀 깔려 있었어요. '저녁이 오면 문을 닫고.'」 (조건 `isern_asked` 그리고 `isern_line_shrine` 그리고 꺼짐(`isern_got_shrine`)) · `data/dialogues/recruit_isern.json:64`
+- 켬: 대화 [recruit_isern/got_shrine](../04_Dialogue_Database/recruit_isern.md#node-got_shrine) 「사당 문턱에 뒤집혀 깔려 있었어요. '저녁이 오면 문을 닫고.'」 (조건 `isern_asked` 그리고 `isern_line_shrine` 그리고 꺼짐(`isern_got_shrine`)) · `data/dialogues/recruit_isern.json:66`
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 4 — 선택지 조건
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 5 — 선택지 조건
@@ -1699,7 +1701,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [recruit_isern/lied](../04_Dialogue_Database/recruit_isern.md#node-lied) 「나머지는 이렇게 적혀 있었어요. (지어낸다)」 (조건 `isern_asked` 그리고 꺼짐(`isern_lied`) 그리고 모두 꺼짐(`isern_got_shrine` 또는 `isern_got_farm`) 그리고 꺼짐(`isern_got_bridge`)) · `data/dialogues/recruit_isern.json:73`
+- 켬: 대화 [recruit_isern/lied](../04_Dialogue_Database/recruit_isern.md#node-lied) 「나머지는 이렇게 적혀 있었어요. (지어낸다)」 (조건 `isern_asked` 그리고 꺼짐(`isern_lied`) 그리고 모두 꺼짐(`isern_got_shrine` 또는 `isern_got_farm`) 그리고 꺼짐(`isern_got_bridge`)) · `data/dialogues/recruit_isern.json:75`
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 6 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [recruit_isern/talk](../04_Dialogue_Database/recruit_isern.md#node-talk) 선택지 6 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [recruit_isern_wagon/calc](../04_Dialogue_Database/recruit_isern_wagon.md#node-calc) 선택지 2 — 선택지 조건
@@ -1709,7 +1711,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 다리 옆 빨랫돌 `isern_line_c` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1882`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 다리 옆 빨랫돌 `isern_line_c` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1889`
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 3 — 선택지 조건
 - 바꿈: 대화 [recruit_isern/talk](../04_Dialogue_Database/recruit_isern.md#node-talk) 선택지 3 — 선택지 조건
 - 바꿈: 퀘스트 [떼어 간 석 줄](../05_Quest_Database/watch_inscription.md) — 퀘스트 단계 line_bridge
@@ -1718,7 +1720,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 농가 울타리의 고임돌 `isern_line_b` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1868`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 농가 울타리의 고임돌 `isern_line_b` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1875`
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 2 — 선택지 조건
 - 바꿈: 대화 [recruit_isern/talk](../04_Dialogue_Database/recruit_isern.md#node-talk) 선택지 2 — 선택지 조건
 - 바꿈: 퀘스트 [떼어 간 석 줄](../05_Quest_Database/watch_inscription.md) — 퀘스트 단계 line_farm
@@ -1727,7 +1729,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 글자가 있는 디딤돌 `isern_line_a` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1854`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 글자가 있는 디딤돌 `isern_line_a` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1861`
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [recruit_isern/talk](../04_Dialogue_Database/recruit_isern.md#node-talk) 선택지 1 — 선택지 조건
 - 바꿈: 퀘스트 [떼어 간 석 줄](../05_Quest_Database/watch_inscription.md) — 퀘스트 단계 line_shrine
@@ -1736,8 +1738,8 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
-- 켬: 대화 [recruit_isern/whole](../04_Dialogue_Database/recruit_isern.md#node-whole) 「세 줄이 다 모였어요. 이제 뭐라고 읽혀요?」 (조건 `isern_got_shrine` 그리고 `isern_got_farm` 그리고 `isern_got_bridge` 그리고 꺼짐([마음이 상함(호감 0 미만): isern])) · `data/dialogues/recruit_isern.json:80`
-- 켬: 대화 [recruit_isern/whole_cold](../04_Dialogue_Database/recruit_isern.md#node-whole_cold) 「세 줄이 다 모였어요. 이제 뭐라고 읽혀요?」 (조건 `isern_got_shrine` 그리고 `isern_got_farm` 그리고 `isern_got_bridge` 그리고 [마음이 상함(호감 0 미만): isern]) · `data/dialogues/recruit_isern.json:81`
+- 켬: 대화 [recruit_isern/whole](../04_Dialogue_Database/recruit_isern.md#node-whole) 「세 줄이 다 모였어요. 이제 뭐라고 읽혀요?」 (조건 `isern_got_shrine` 그리고 `isern_got_farm` 그리고 `isern_got_bridge` 그리고 꺼짐([마음이 상함(호감 0 미만): isern])) · `data/dialogues/recruit_isern.json:82`
+- 켬: 대화 [recruit_isern/whole_cold](../04_Dialogue_Database/recruit_isern.md#node-whole_cold) 「세 줄이 다 모였어요. 이제 뭐라고 읽혀요?」 (조건 `isern_got_shrine` 그리고 `isern_got_farm` 그리고 `isern_got_bridge` 그리고 [마음이 상함(호감 0 미만): isern]) · `data/dialogues/recruit_isern.json:83`
 - 바꿈: 퀘스트 [떼어 간 석 줄](../05_Quest_Database/watch_inscription.md) — 퀘스트 단계 done (완료)
 - 바꿈: 퀘스트 [떼어 간 석 줄](../05_Quest_Database/watch_inscription.md) — 퀘스트 단계 wagon (완료)(꺼져 있어야 함)
 
@@ -1828,7 +1830,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
 
-- 켬: 대화 [recruit_isern/whole](../04_Dialogue_Database/recruit_isern.md#node-whole) 「세 줄이 다 모였어요. 이제 뭐라고 읽혀요?」 (조건 `isern_got_shrine` 그리고 `isern_got_farm` 그리고 `isern_got_bridge` 그리고 꺼짐([마음이 상함(호감 0 미만): isern])) · `data/dialogues/recruit_isern.json:80`
+- 켬: 대화 [recruit_isern/whole](../04_Dialogue_Database/recruit_isern.md#node-whole) 「세 줄이 다 모였어요. 이제 뭐라고 읽혀요?」 (조건 `isern_got_shrine` 그리고 `isern_got_farm` 그리고 `isern_got_bridge` 그리고 꺼짐([마음이 상함(호감 0 미만): isern])) · `data/dialogues/recruit_isern.json:82`
 - 켬: 대화 [recruit_isern_wagon/join](../04_Dialogue_Database/recruit_isern_wagon.md#node-join) 「같은 방향이네요. 우연히.」 (조건 `wreck_calc_found` 그리고 꺼짐([마음이 상함(호감 0 미만): isern])) · `data/dialogues/recruit_isern_wagon.json:29`
 - 켬: 대화 [recruit_isern_wagon/join_cold](../04_Dialogue_Database/recruit_isern_wagon.md#node-join_cold) 「표석에서 지어낸 말, 미안했어요. 같이 가요.」 (조건 `wreck_calc_found` 그리고 [마음이 상함(호감 0 미만): isern] 그리고 `isern_lied`) · `data/dialogues/recruit_isern_wagon.json:30`
 - 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [이세른 몰라스](../03_NPC_Database/isern.md)(`isern`) — 인물·적 등장 조건(꺼져 있어야 함)
@@ -1850,7 +1852,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: 대화 [recruit_isern/rune](../04_Dialogue_Database/recruit_isern.md#node-rune) 「비문 끝의 문양, 제 손에 있는 거랑 같아요.」 (조건 `inscription_dusk_rune` 그리고 꺼짐(`isern_shared_mark`)) · `data/dialogues/recruit_isern.json:50`
+- 켬: 대화 [recruit_isern/rune](../04_Dialogue_Database/recruit_isern.md#node-rune) 「비문 끝의 문양, 제 손에 있는 거랑 같아요.」 (조건 `inscription_dusk_rune` 그리고 꺼짐(`isern_shared_mark`)) · `data/dialogues/recruit_isern.json:52`
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 9 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [recruit_isern/talk](../04_Dialogue_Database/recruit_isern.md#node-talk) 선택지 9 — 선택지 조건(꺼져 있어야 함)
 

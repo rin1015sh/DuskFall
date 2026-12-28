@@ -7,8 +7,8 @@
 | 상태 | **구현 완료** |
 | 맵 | [언덕길](../02_World_and_Maps/ember_road.md) |
 | 태도 | hostile |
-| 규모 | 노드 12 · 선택지 20(조건 6, 판정 6) · 끝 4 |
-| 실행 확인 | 엔진에서 선택지 20/20 실행, 줄거리 시뮬레이션이 노드 8/12 방문 |
+| 규모 | 노드 12 · 선택지 21(조건 7, 판정 6) · 끝 4 |
+| 실행 확인 | 엔진에서 선택지 21/21 실행, 줄거리 시뮬레이션이 노드 8/12 방문 |
 | 원본 | `data/dialogues/ashcloak_ambush.json` |
 | 기획 메모(원본 note_ko) | [1-12] 언덕길 매복. 재망토 부관 사이라 벨. 베스페론의 이름이 처음 나옴(knows_vesperon_name). B1-3: 휴전·물러남·전투. |
 
@@ -71,6 +71,7 @@ flowchart TD
   n6 -->|"4. 성공: 활 내려. 지금.  위협 매력 DC 16 "| n8
   n6 -.->|"4. 실패: 활 내려. 지금."| n9
   n6 -->|"5. 말은 됐어. 쏠 거면 쏴."| n9
+  n6 -->|"🔒6. 활이 무겁죠. 내려도 돼요."| n7
   n11 -->|"1. 성공: 죽 식기 전에 같이 내려가요.  설득 매력 DC 10 "| n7
   n11 -.->|"1. 실패: 죽 식기 전에 같이 내려가요."| n6
   n11 -->|"2. 죽 나눠 먹을 사이인데, 왜 쏘려…"| n3
@@ -177,10 +178,11 @@ flowchart TD
 | 3 | 저는 이 힘을 안 썼어요. 쓰라고 부를 때도요. 앞으로도 안 써요. | `mark_refused_1`<br>🎲 설득(매력) DC 12 | 성공 → [truce](#node-truce)<br>실패 → [fight](#node-fight)<br>실패 대답: 사이라가 당신의 손등을 봅니다. 눈을 떼지 못합니다. 「[sad]지금은 그렇겠지. 네가 거짓말한다는 게 아니야. 근데 그게 계속 부르면? 나는… 됐어. 베스페론한테 넘기느니 여기서 끝내. 셋 세면 쏜다. [drop]하나.[/drop][/sad]」 | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, min, seat, side, solo, talk, x_rite, x_walk)* · 엔진 실행 | `180` |
 | 4 | 활 내려. 지금. | 🎲 위협(매력) DC 16 | 성공 → [withdraw](#node-withdraw)<br>실패 → [fight](#node-fight)<br>실패 대답: 아무도 활을 내리지 않습니다. 사이라의 손도 이제 떨리지 않습니다. 「[stern]명령은 단장님만 해. 너 말고. …베스페론한테 넘기느니 여기서 끝내. 셋 세면 쏜다. [drop]하나.[/drop][/stern]」 | 구현 완료 — 줄거리 시뮬레이션(dead, fight)* · 엔진 실행 | `197` |
 | 5 | 말은 됐어. 쏠 거면 쏴. | — | → [fight](#node-fight) | 구현 완료 — 줄거리 시뮬레이션(dead, fight)* · 엔진 실행 | `211` |
+| 6 | 활이 무겁죠. 내려도 돼요. | `suggested` | → [truce](#node-truce) | 구현 완료 — 줄거리 시뮬레이션(alt, black, king, leave, min, seat, side, solo, talk, x_rite, x_walk)* · 엔진 실행 | `219` |
 
 ### node truce
 
-`data/dialogues/ashcloak_ambush.json:221` · 화자 재망토 부관 사이라 · **대화 끝**
+`data/dialogues/ashcloak_ambush.json:222` · 화자 재망토 부관 사이라 · **대화 끝**
 
 > 사이라가 제일 먼저 시위를 풉니다. 「[tired]…내려. 다들 내려.[/tired]」 그 말에 바위 위 여기저기서 참았던 숨을 내쉽니다. 「[stern]오늘은 안 쏴. 근데 그게 번지는 거 보이면, 다음엔 말 안 걸어. 단장님한테 너희 얘기 해 둘게. 마로크 엘스. 경계 안에서 만나게 될 거야. 아마.[/stern]」
 
@@ -188,7 +190,7 @@ flowchart TD
 
 ### node withdraw
 
-`data/dialogues/ashcloak_ambush.json:242` · 화자 재망토 부관 사이라 · **대화 끝**
+`data/dialogues/ashcloak_ambush.json:243` · 화자 재망토 부관 사이라 · **대화 끝**
 
 > 기사 하나가 먼저 활을 내립니다. 사이라가 그쪽을 노려보지만 말리지는 않습니다. 「[stern]…내려. 다 내려. 착각하지 마. 너희가 센 게 아니라 우리가 지친 거야. 그 손, [gold]베스페론[/gold]이 고른 손이야. 안 끝났어.[/stern]」
 
@@ -196,7 +198,7 @@ flowchart TD
 
 ### node fight
 
-`data/dialogues/ashcloak_ambush.json:263` · 화자 재망토 부관 사이라 · **대화 끝**
+`data/dialogues/ashcloak_ambush.json:264` · 화자 재망토 부관 사이라 · **대화 끝**
 
 > 시위가 끝까지 당겨집니다. 사이라의 손이 내내 떨리고 있었는데, 이제 떨리지 않습니다. 「[angry]빌어먹을. …베스페론한테 넘기느니 여기서 끝내. 셋 세면 쏜다. [drop]하나.[/drop][/angry]」
 
@@ -204,20 +206,20 @@ flowchart TD
 
 ### node settled
 
-`data/dialogues/ashcloak_ambush.json:287` · 화자 재망토 부관 사이라 · **대화 끝**
+`data/dialogues/ashcloak_ambush.json:288` · 화자 재망토 부관 사이라 · **대화 끝**
 
 > 「[stern]얘기 끝났잖아. 가. 활 다시 올라가기 전에.[/stern]」
 
 ### node mera
 
-`data/dialogues/ashcloak_ambush.json:295` · 화자 재망토 부관 사이라
+`data/dialogues/ashcloak_ambush.json:296` · 화자 재망토 부관 사이라
 
 > 활시위가 천천히 풀립니다. 바위 위에서 누군가 웃음을 참는 소리도 들립니다. 「…그 아주머니는 아무한테나 물을 줘.」 사이라가 숨을 길게 내쉽니다. 「아니, 아무한테나는 아니지. 사람은 볼 줄 아니까. …말해 봐. 짧게.」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 죽 식기 전에 같이 내려가요. | 🎲 설득(매력) DC 10 | 성공 → [truce](#node-truce)<br>실패 → [decide](#node-decide)<br>실패 대답: 사이라가 언덕 아래를 한번 내려다봅니다. 그러고는 고개를 젓습니다. 「[sad]그러고 싶은데. …네 손등 봤잖아. 못 본 척하고 옆에 앉아서 죽을 어떻게 먹어. 할 말 더 있으면 지금 해. 없으면… 빨리 끝낼게.[/sad]」 | 구현 완료 — 엔진 실행 | `295` |
-| 2 | 죽 나눠 먹을 사이인데, 왜 쏘려는 거예요? | — | → [why](#node-why) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_rite, x_walk) · 엔진 실행 | `295` |
+| 1 | 죽 식기 전에 같이 내려가요. | 🎲 설득(매력) DC 10 | 성공 → [truce](#node-truce)<br>실패 → [decide](#node-decide)<br>실패 대답: 사이라가 언덕 아래를 한번 내려다봅니다. 그러고는 고개를 젓습니다. 「[sad]그러고 싶은데. …네 손등 봤잖아. 못 본 척하고 옆에 앉아서 죽을 어떻게 먹어. 할 말 더 있으면 지금 해. 없으면… 빨리 끝낼게.[/sad]」 | 구현 완료 — 엔진 실행 | `296` |
+| 2 | 죽 나눠 먹을 사이인데, 왜 쏘려는 거예요? | — | → [why](#node-why) | 구현 완료 — 줄거리 시뮬레이션(alt, black, dead, fight, king, leave, seat, solo, talk, x_rite, x_walk) · 엔진 실행 | `296` |
 
 ## 끝나는 길
 

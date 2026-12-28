@@ -102,10 +102,10 @@ flowchart TD
 
 **`bandit_toll_passed`**
 
-- 대화 [bandit_toll/let_pass](../04_Dialogue_Database/bandit_toll.md#node-let_pass) 「물이 이렇게 얕은데 다리값을 내라고? 하류로 돌아가면 한 푼도 못 받을 텐데.」 (설득(매력) DC 15 성공) · `data/dialogues/bandit_toll.json:19`
-- 대화 [bandit_toll/scared_pass](../04_Dialogue_Database/bandit_toll.md#node-scared_pass) 「탑의 두목이 우리를 불렀어. 늦으면 네 탓이라고 전할게.」 (조건 `fears_captain`; 기만(매력) DC 12 성공) · `data/dialogues/bandit_toll.json:20`
-- 대화 [bandit_toll/flee](../04_Dialogue_Database/bandit_toll.md#node-flee) 「탑 위 두목한테 맞는 게 무섭지? 두목은 저 위에 있고, 우리는 여기 있어.」 (조건 `fears_captain`; 위협(매력) DC 12 성공) · `data/dialogues/bandit_toll.json:21`
-- 대화 [bandit_toll/paid](../04_Dialogue_Database/bandit_toll.md#node-paid) 「자, 받아. (금화 40닢)」 (금화 40 지불) · `data/dialogues/bandit_toll.json:22`
+- 대화 [bandit_toll/let_pass](../04_Dialogue_Database/bandit_toll.md#node-let_pass) 「물이 이렇게 얕은데 다리값을 내라고? 하류로 돌아가면 한 푼도 못 받을 텐데.」 (설득(매력) DC 15 성공) · `data/dialogues/bandit_toll.json:21`
+- 대화 [bandit_toll/scared_pass](../04_Dialogue_Database/bandit_toll.md#node-scared_pass) 「탑의 두목이 우리를 불렀어. 늦으면 네 탓이라고 전할게.」 (조건 `fears_captain`; 기만(매력) DC 12 성공) · `data/dialogues/bandit_toll.json:22`
+- 대화 [bandit_toll/flee](../04_Dialogue_Database/bandit_toll.md#node-flee) 「탑 위 두목한테 맞는 게 무섭지? 두목은 저 위에 있고, 우리는 여기 있어.」 (조건 `fears_captain`; 위협(매력) DC 12 성공) · `data/dialogues/bandit_toll.json:23`
+- 대화 [bandit_toll/paid](../04_Dialogue_Database/bandit_toll.md#node-paid) 「자, 받아. (금화 40닢)」 (금화 40 지불) · `data/dialogues/bandit_toll.json:24`
 
 ## 단계와 풀이 길
 
@@ -117,10 +117,10 @@ flowchart TD
 
 조건: 깃발 `bandit_toll_passed`
 
-- 대화 [bandit_toll/let_pass](../04_Dialogue_Database/bandit_toll.md#node-let_pass) 「물이 이렇게 얕은데 다리값을 내라고? 하류로 돌아가면 한 푼도 못 받을 텐데.」 (설득(매력) DC 15 성공) → [`bandit_toll_passed`](../10_World_State_and_Flags/flags_abc.md#bandit_toll_passed) · `data/dialogues/bandit_toll.json:19`
-- 대화 [bandit_toll/scared_pass](../04_Dialogue_Database/bandit_toll.md#node-scared_pass) 「탑의 두목이 우리를 불렀어. 늦으면 네 탓이라고 전할게.」 (조건 `fears_captain`; 기만(매력) DC 12 성공) → [`bandit_toll_passed`](../10_World_State_and_Flags/flags_abc.md#bandit_toll_passed) · `data/dialogues/bandit_toll.json:20`
-- 대화 [bandit_toll/flee](../04_Dialogue_Database/bandit_toll.md#node-flee) 「탑 위 두목한테 맞는 게 무섭지? 두목은 저 위에 있고, 우리는 여기 있어.」 (조건 `fears_captain`; 위협(매력) DC 12 성공) → [`bandit_toll_passed`](../10_World_State_and_Flags/flags_abc.md#bandit_toll_passed) · `data/dialogues/bandit_toll.json:21`
-- 대화 [bandit_toll/paid](../04_Dialogue_Database/bandit_toll.md#node-paid) 「자, 받아. (금화 40닢)」 (금화 40 지불) → [`bandit_toll_passed`](../10_World_State_and_Flags/flags_abc.md#bandit_toll_passed) · `data/dialogues/bandit_toll.json:22`
+- 대화 [bandit_toll/let_pass](../04_Dialogue_Database/bandit_toll.md#node-let_pass) 「물이 이렇게 얕은데 다리값을 내라고? 하류로 돌아가면 한 푼도 못 받을 텐데.」 (설득(매력) DC 15 성공) → [`bandit_toll_passed`](../10_World_State_and_Flags/flags_abc.md#bandit_toll_passed) · `data/dialogues/bandit_toll.json:21`
+- 대화 [bandit_toll/scared_pass](../04_Dialogue_Database/bandit_toll.md#node-scared_pass) 「탑의 두목이 우리를 불렀어. 늦으면 네 탓이라고 전할게.」 (조건 `fears_captain`; 기만(매력) DC 12 성공) → [`bandit_toll_passed`](../10_World_State_and_Flags/flags_abc.md#bandit_toll_passed) · `data/dialogues/bandit_toll.json:22`
+- 대화 [bandit_toll/flee](../04_Dialogue_Database/bandit_toll.md#node-flee) 「탑 위 두목한테 맞는 게 무섭지? 두목은 저 위에 있고, 우리는 여기 있어.」 (조건 `fears_captain`; 위협(매력) DC 12 성공) → [`bandit_toll_passed`](../10_World_State_and_Flags/flags_abc.md#bandit_toll_passed) · `data/dialogues/bandit_toll.json:23`
+- 대화 [bandit_toll/paid](../04_Dialogue_Database/bandit_toll.md#node-paid) 「자, 받아. (금화 40닢)」 (금화 40 지불) → [`bandit_toll_passed`](../10_World_State_and_Flags/flags_abc.md#bandit_toll_passed) · `data/dialogues/bandit_toll.json:24`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 금화 -40
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, seat, side, solo, talk, x_erase, x_rite, x_walk
 
@@ -169,7 +169,7 @@ flowchart TD
 
 조건: 깃발 `tower_bluff`
 
-- 대화 [bandit_toll/scared_pass](../04_Dialogue_Database/bandit_toll.md#node-scared_pass) 「탑의 두목이 우리를 불렀어. 늦으면 네 탓이라고 전할게.」 (조건 `fears_captain`; 기만(매력) DC 12 성공) → [`tower_bluff`](../10_World_State_and_Flags/flags_stuv.md#tower_bluff) · `data/dialogues/bandit_toll.json:20`
+- 대화 [bandit_toll/scared_pass](../04_Dialogue_Database/bandit_toll.md#node-scared_pass) 「탑의 두목이 우리를 불렀어. 늦으면 네 탓이라고 전할게.」 (조건 `fears_captain`; 기만(매력) DC 12 성공) → [`tower_bluff`](../10_World_State_and_Flags/flags_stuv.md#tower_bluff) · `data/dialogues/bandit_toll.json:22`
 - 시뮬레이션에서 켜짐: min, side
 
 ### toll_cleared
@@ -180,7 +180,7 @@ flowchart TD
 
 조건: 구역 정리 `toll`
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 다리 통행소 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:toll` · `data/maps/ashbrook_vale.json:1452`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 다리 통행소 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:toll` · `data/maps/ashbrook_vale.json:1457`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 구역 정리 경험치
 
 ### tower_dismissed
@@ -191,7 +191,7 @@ flowchart TD
 
 조건: 깃발 `tower_stood_down`
 
-- 대화 [tower_captain/stand_down](../04_Dialogue_Database/tower_captain.md#node-stand_down) 「종이 울리면 문을 열어라.」 (조건 (`captain_was_guard` 또는 [직업: bard] 또는 [배경: soldier])) → [`tower_stood_down`](../10_World_State_and_Flags/flags_stuv.md#tower_stood_down) · `data/dialogues/tower_captain.json:38`
+- 대화 [tower_captain/stand_down](../04_Dialogue_Database/tower_captain.md#node-stand_down) 「종이 울리면 문을 열어라.」 (조건 (`captain_was_guard` 또는 [직업: bard] 또는 [배경: soldier])) → [`tower_stood_down`](../10_World_State_and_Flags/flags_stuv.md#tower_stood_down) · `data/dialogues/tower_captain.json:39`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 아이템 얻음: 롱소드 +1 ×1
 - 시뮬레이션에서 켜짐: alt, black, king, leave, seat, solo, talk, x_rite, x_walk
 
@@ -203,7 +203,7 @@ flowchart TD
 
 조건: 깃발 `tower_paid_off`
 
-- 대화 [tower_captain/paid](../04_Dialogue_Database/tower_captain.md#node-paid) 「(금화 60닢을 내려놓는다) 이걸로 끝내요.」 (금화 60 지불) → [`tower_paid_off`](../10_World_State_and_Flags/flags_stuv.md#tower_paid_off) · `data/dialogues/tower_captain.json:39`
+- 대화 [tower_captain/paid](../04_Dialogue_Database/tower_captain.md#node-paid) 「(금화 60닢을 내려놓는다) 이걸로 끝내요.」 (금화 60 지불) → [`tower_paid_off`](../10_World_State_and_Flags/flags_stuv.md#tower_paid_off) · `data/dialogues/tower_captain.json:40`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +50(맵별 배율 적용); 금화 -60
 
 ### tower_ran
@@ -214,7 +214,7 @@ flowchart TD
 
 조건: 깃발 `tower_driven_off`
 
-- 대화 [tower_captain/leave_cold](../04_Dialogue_Database/tower_captain.md#node-leave_cold) 「부하가 둘 남았네. 셈해 봐.」 (위협(매력) DC 15 성공) → [`tower_driven_off`](../10_World_State_and_Flags/flags_stuv.md#tower_driven_off) · `data/dialogues/tower_captain.json:40`
+- 대화 [tower_captain/leave_cold](../04_Dialogue_Database/tower_captain.md#node-leave_cold) 「부하가 둘 남았네. 셈해 봐.」 (위협(매력) DC 15 성공) → [`tower_driven_off`](../10_World_State_and_Flags/flags_stuv.md#tower_driven_off) · `data/dialogues/tower_captain.json:41`
 
 ### tower — 완료
 
@@ -224,7 +224,7 @@ flowchart TD
 
 조건: 구역 정리 `tower`
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 무너진 감시탑 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:tower` · `data/maps/ashbrook_vale.json:1422`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 무너진 감시탑 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:tower` · `data/maps/ashbrook_vale.json:1426`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 구역 정리 경험치
 
 ## 닫히는 조건

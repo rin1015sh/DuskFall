@@ -70,12 +70,12 @@ flowchart TD
 **`has_dawn_shard`**
 
 - 대화 [marok_camp/truce](../04_Dialogue_Database/marok_camp.md#node-truce) 「사이라가 그랬어요. 경계 안에서 당신을 찾으라고.」 (조건 `ashcloak_truce` 그리고 꺼짐(`ashcloak_allied`)) · `data/dialogues/marok_camp.json:52`
-- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 유리 흙 `fallen_sunshard` (살펴보기 성공) · `data/maps/amber_fields.json:3112`
+- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 유리 흙 `fallen_sunshard` (살펴보기 성공) · `data/maps/amber_fields.json:3116`
 
 **대화 태그 `has_dawn_shard`**
 
 - 대화 [marok_camp/truce](../04_Dialogue_Database/marok_camp.md#node-truce) 「사이라가 그랬어요. 경계 안에서 당신을 찾으라고.」 (조건 `ashcloak_truce` 그리고 꺼짐(`ashcloak_allied`)) · `data/dialogues/marok_camp.json:52`
-- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 유리 흙 `fallen_sunshard` (살펴보기 성공) · `data/maps/amber_fields.json:3112`
+- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 유리 흙 `fallen_sunshard` (살펴보기 성공) · `data/maps/amber_fields.json:3116`
 
 ## 단계와 풀이 길
 
@@ -88,7 +88,7 @@ flowchart TD
 조건: 깃발 `has_dawn_shard`
 
 - 대화 [marok_camp/truce](../04_Dialogue_Database/marok_camp.md#node-truce) 「사이라가 그랬어요. 경계 안에서 당신을 찾으라고.」 (조건 `ashcloak_truce` 그리고 꺼짐(`ashcloak_allied`)) → [`has_dawn_shard`](../10_World_State_and_Flags/flags_ghij.md#has_dawn_shard) · `data/dialogues/marok_camp.json:52`
-- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 유리 흙 `fallen_sunshard` (살펴보기 성공) → [`has_dawn_shard`](../10_World_State_and_Flags/flags_ghij.md#has_dawn_shard) · `data/maps/amber_fields.json:3112`
+- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 유리 흙 `fallen_sunshard` (살펴보기 성공) → [`has_dawn_shard`](../10_World_State_and_Flags/flags_ghij.md#has_dawn_shard) · `data/maps/amber_fields.json:3116`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 아이템 얻음: 새벽 조각; 아이템 얻음: 새벽 조각 ×1
 - 시뮬레이션에서 켜짐: alt, black, king, leave, seat, solo, talk, x_rite, x_walk
 
@@ -101,7 +101,7 @@ flowchart TD
 조건: 대화 태그 `has_dawn_shard`
 
 - 대화 [marok_camp/truce](../04_Dialogue_Database/marok_camp.md#node-truce) 「사이라가 그랬어요. 경계 안에서 당신을 찾으라고.」 (조건 `ashcloak_truce` 그리고 꺼짐(`ashcloak_allied`)) → [`has_dawn_shard`](../10_World_State_and_Flags/flags_ghij.md#has_dawn_shard) · `data/dialogues/marok_camp.json:52`
-- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 유리 흙 `fallen_sunshard` (살펴보기 성공) → [`has_dawn_shard`](../10_World_State_and_Flags/flags_ghij.md#has_dawn_shard) · `data/maps/amber_fields.json:3112`
+- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 유리 흙 `fallen_sunshard` (살펴보기 성공) → [`has_dawn_shard`](../10_World_State_and_Flags/flags_ghij.md#has_dawn_shard) · `data/maps/amber_fields.json:3116`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 아이템 얻음: 새벽 조각; 아이템 얻음: 새벽 조각 ×1
 - 시뮬레이션에서 켜짐: alt, black, king, leave, seat, solo, talk, x_rite, x_walk
 
@@ -113,7 +113,7 @@ flowchart TD
 
 조건: 깃발 `torvan_daughter_woken`
 
-- 대화 [torvan_rine/woken](../04_Dialogue_Database/torvan_rine.md#node-woken) 「(뒤따라 뛴다)」 → [`torvan_daughter_woken`](../10_World_State_and_Flags/flags_stuv.md#torvan_daughter_woken) · `data/dialogues/torvan_rine.json:147`
+- 대화 [torvan_rine/woken](../04_Dialogue_Database/torvan_rine.md#node-woken) 「(뒤따라 뛴다)」 → [`torvan_daughter_woken`](../10_World_State_and_Flags/flags_stuv.md#torvan_daughter_woken) · `data/dialogues/torvan_rine.json:137`
 - 대화 [torvan_rine_alone/woken](../04_Dialogue_Database/torvan_rine_alone.md#node-woken) 「(숨을 죽인다)」 (조건 `has_dawn_shard`) → [`torvan_daughter_woken`](../10_World_State_and_Flags/flags_stuv.md#torvan_daughter_woken) · `data/dialogues/torvan_rine_alone.json:95`
 - 시뮬레이션에서 켜짐: fight, king, leave, seat, talk, x_erase, x_rite
 
@@ -133,13 +133,13 @@ flowchart TD
 **`has_dawn_shard`** (단계 marok)
 
 - 대화 [dream_garden_3](../04_Dialogue_Database/dream_garden_3.md) — 긴 휴식 장면 조건
-- 대화 [torvan_rine/greet](../04_Dialogue_Database/torvan_rine.md#node-greet) 선택지 2 — 선택지 조건
+- 대화 [torvan_rine/greet](../04_Dialogue_Database/torvan_rine.md#node-greet) 선택지 1 — 선택지 조건
 - 대화 [torvan_rine_alone/greet](../04_Dialogue_Database/torvan_rine_alone.md#node-greet) 선택지 1 — 선택지 조건
 
 **`has_dawn_shard`** (단계 crater)
 
 - 대화 [dream_garden_3](../04_Dialogue_Database/dream_garden_3.md) — 긴 휴식 장면 조건
-- 대화 [torvan_rine/greet](../04_Dialogue_Database/torvan_rine.md#node-greet) 선택지 2 — 선택지 조건
+- 대화 [torvan_rine/greet](../04_Dialogue_Database/torvan_rine.md#node-greet) 선택지 1 — 선택지 조건
 - 대화 [torvan_rine_alone/greet](../04_Dialogue_Database/torvan_rine_alone.md#node-greet) 선택지 1 — 선택지 조건
 
 **`torvan_daughter_woken`** (단계 used)

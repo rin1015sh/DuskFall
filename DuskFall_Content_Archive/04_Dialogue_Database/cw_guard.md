@@ -16,9 +16,9 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [숯을 세는 병사](../03_NPC_Database/charcoal_wood__cw_guard_a.md)에게 말 걸기(칸 18,12) | 꺼짐(`cw_drove`) | `data/maps/charcoal_wood.json:141` |
-| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [진영을 지키는 병사](../03_NPC_Database/charcoal_wood__cw_guard_b.md)에게 말 걸기(칸 22,14) | 꺼짐(`cw_drove`) 그리고 꺼짐(`cw_ogre_rampage`) | `data/maps/charcoal_wood.json:152` |
-| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [숯마당 병사](../03_NPC_Database/charcoal_wood__cw_yard_guard.md)에게 말 걸기(칸 36,33) | 꺼짐(`cw_deal`) 그리고 꺼짐(`cw_drove`) | `data/maps/charcoal_wood.json:163` |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [숯을 세는 병사](../03_NPC_Database/charcoal_wood__cw_guard_a.md)에게 말 걸기(칸 18,12) | 꺼짐(`cw_drove`) | `data/maps/charcoal_wood.json:146` |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [진영을 지키는 병사](../03_NPC_Database/charcoal_wood__cw_guard_b.md)에게 말 걸기(칸 22,14) | 꺼짐(`cw_drove`) 그리고 꺼짐(`cw_ogre_rampage`) | `data/maps/charcoal_wood.json:157` |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [숯마당 병사](../03_NPC_Database/charcoal_wood__cw_yard_guard.md)에게 말 걸기(칸 36,33) | 꺼짐(`cw_deal`) 그리고 꺼짐(`cw_drove`) | `data/maps/charcoal_wood.json:168` |
 
 ## 시작 노드
 

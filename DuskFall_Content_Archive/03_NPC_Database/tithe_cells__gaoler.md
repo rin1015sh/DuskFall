@@ -47,7 +47,7 @@
 | [unsure](../04_Dialogue_Database/tc_gaoler.md#node-unsure) | `greet` 1번 실패; `greet` 2번 실패 | 간수가 눈을 비빕니다. 「…교대면 모자를 써야지. 너 모자 어쨌어.」 그러다 당신의 맨발을 봅니다. 아직 고함을 지르지는 않습니다. | `dice`, `fight`, `sky` |
 | [dice](../04_Dialogue_Database/tc_gaoler.md#node-dice) | `greet` 3번; `unsure` 2번 | 간수의 눈이 번쩍 뜨입니다. 「[grin]…주사위?[/grin] 야간조는 셋인데 둘은 내기를 안 해. 사흘을 혼자 굴렸다고.」 간수는 열쇠 꾸러미를 무릎에 올려놓습니다. 「한 판만이야. 스물하나 넘으면 지는 거 알지?」 | 끝 |
 | [sky](../04_Dialogue_Database/tc_gaoler.md#node-sky) | `unsure` 1번 | 「…하늘이 흔들렸어?」 간수가 몸을 조금 일으킵니다. 「난 또 내가 취한 줄 알았네. [tired]그럼 진짜로 흔들린 거였구나.[/tired]」 간수는 한참 천장을 보더니, 더 생각하기 싫다는 듯 도로 눈을 감습니다. 열쇠는 여전히 허리춤에 있습니다. | 끝 |
-| [fooled](../04_Dialogue_Database/tc_gaoler.md#node-fooled) | `greet` 1번 성공 | 「드디어.」 간수가 하품을 하며 [gold]열쇠 꾸러미[/gold]를 던져 줍니다. 「열일곱 번째는 아직 자. 하플링은 시끄러우니까 대꾸하지 마. 나는 짚단 창고에 가서 잘란다. [wary]깨우지 마.[/wary]」 간수는 정말로 자러 갑니다. | 끝 |
+| [fooled](../04_Dialogue_Database/tc_gaoler.md#node-fooled) | `greet` 1번 성공; `greet` 6번 | 「드디어.」 간수가 하품을 하며 [gold]열쇠 꾸러미[/gold]를 던져 줍니다. 「열일곱 번째는 아직 자. 하플링은 시끄러우니까 대꾸하지 마. 나는 짚단 창고에 가서 잘란다. [wary]깨우지 마.[/wary]」 간수는 정말로 자러 갑니다. | 끝 |
 | [asleep](../04_Dialogue_Database/tc_gaoler.md#node-asleep) | `greet` 2번 성공; `greet` 5번 | 간수가 입맛을 다시고 도로 고개를 떨굽니다. 코 고는 소리가 납니다. 열쇠 꾸러미는 여전히 허리춤에서 흔들리고 있습니다. | 끝 |
 | [fight](../04_Dialogue_Database/tc_gaoler.md#node-fight) | `greet` 4번; `unsure` 3번 | 간수가 의자째 뒤로 넘어지며 몽둥이를 더듬습니다. 「[shout]자루가, 자루가 걸어 나왔다![/shout]」 | 끝 |
 

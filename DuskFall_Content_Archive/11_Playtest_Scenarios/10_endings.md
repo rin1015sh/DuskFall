@@ -175,7 +175,7 @@
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 장면마다 `--flags=`에 그 조건의 깃발을 더해 연다. |
 | 대화 선택지 | 없음 |
-| 예상 결과 | `gate_village`: (깃발 `act3_sun_set_free` 그리고 깃발 `seventh_anchor_cut`)<br>`gate_evening`: (깃발 `act3_rite_rewritten` 그리고 깃발 `seventh_anchor_kept`)<br>`sanctuary`: (깃발 `house_kept_freed` 그리고 (깃발 `act3_sun_set_free` 또는 깃발 `act3_rite_rewritten`))<br>`house_grows`: (깃발 `house_protected` 그리고 깃발 `world_endless`)<br>`greyears`: 깃발 `goblins_resettled`<br>`greyears_wake`: (깃발 `goblins_sold` 그리고 깃발 `act3_sun_set_free`)<br>`den_pup`: (깃발 `den_pup_promise` 그리고 (깃발 `act3_sun_set_free` 또는 깃발 `act3_rite_rewritten`))<br>`seventh_post`: (깃발 `tower_stood_down` 그리고 아님 깃발 `world_endless`)<br>`ashcloaks`: (깃발 `ashcloak_allied` 그리고 (깃발 `act3_sun_set_free` 또는 깃발 `act3_rite_rewritten`))<br>`mill`: (깃발 `act1_refugees_saved` 그리고 깃발 `world_sun_set`) |
+| 예상 결과 | `gate_village`: (깃발 `act3_sun_set_free` 그리고 깃발 `seventh_anchor_cut`)<br>`gate_evening`: (깃발 `act3_rite_rewritten` 그리고 깃발 `seventh_anchor_kept` 그리고 아님 깃발 `seventh_anchor_cut`)<br>`sanctuary`: (깃발 `house_kept_freed` 그리고 (깃발 `act3_sun_set_free` 또는 깃발 `act3_rite_rewritten`))<br>`house_grows`: (깃발 `house_protected` 그리고 깃발 `world_endless`)<br>`greyears`: 깃발 `goblins_resettled`<br>`greyears_wake`: (깃발 `goblins_sold` 그리고 깃발 `act3_sun_set_free`)<br>`den_pup`: (깃발 `den_pup_promise` 그리고 (깃발 `act3_sun_set_free` 또는 깃발 `act3_rite_rewritten`))<br>`seventh_post`: (깃발 `tower_stood_down` 그리고 아님 깃발 `world_endless`)<br>`ashcloaks`: (깃발 `ashcloak_allied` 그리고 (깃발 `act3_sun_set_free` 또는 깃발 `act3_rite_rewritten`))<br>`mill`: (깃발 `act1_refugees_saved` 그리고 깃발 `world_sun_set`) |
 | 확인할 월드 상태 | 조건 표와 같은 장면이 나온다. 맞는 것을 모두, 많아야 4장 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/epilogue.gd`의 고르는 차례를 본다 |

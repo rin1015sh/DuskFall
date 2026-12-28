@@ -12,7 +12,7 @@
 | 관련 인물 | [이름 없는 남자](../03_NPC_Database/nl_cornel.md) |
 | 맵 | [이름의 서고](../02_World_and_Maps/name_library.md) |
 | 끝나는 단계 | `named`, `unnamed` |
-| 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
+| 실패 단계 | `lost` |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
 | 완료 확인 | 줄거리 시뮬레이션 side, side_fight에서 완료 깃발이 켜짐 |
@@ -41,9 +41,12 @@ flowchart TD
   p4["이름 없는 남자<br/>대화 nl_cornel/take<br/>그 이름으로 할 일이 남았어요."]:::src
   s_unnamed(["완료<br/>남자는 이름 없이 떠나기로 했다."]):::done
   p5["이름 없는 남자<br/>대화 nl_cornel/free<br/>두고 가도 돼요."]:::src
+  s_lost(["실패<br/>남자가 죽었다. 이름표는 빈 채로 남았다."]):::fail
+  p6["이름의 서고의 이름 없는 남자( nl_cornel )<br/> nl_cornel  죽음"]:::src
   Q -.-> p3
   Q -.-> p4
   Q -.-> p5
+  Q -.-> p6
   p1 --> Q
   p1 --> s_met
   p2 --> Q
@@ -51,6 +54,7 @@ flowchart TD
   p3 --> s_told
   p4 --> s_named
   p5 --> s_unnamed
+  p6 --> s_lost
 ```
 
 ## 시작 조건
@@ -108,6 +112,16 @@ flowchart TD
 - 대화 [nl_cornel/free](../04_Dialogue_Database/nl_cornel.md#node-free) 「두고 가도 돼요.」 → [`nl_cornel_free`](../10_World_State_and_Flags/flags_klmn.md#nl_cornel_free) · `data/dialogues/nl_cornel.json:19`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +75(맵별 배율 적용)
 
+### lost — 실패
+
+일지 글: 남자가 죽었다. 이름표는 빈 채로 남았다.
+
+영어: The man is dead. His label stays blank.
+
+조건: 깃발 `dead_nl_cornel`
+
+- [이름의 서고](../02_World_and_Maps/name_library.md)의 [이름 없는 남자](../03_NPC_Database/nl_cornel.md)(`nl_cornel`) (조건 꺼짐(`dead_nl_cornel`); `nl_cornel` 죽음) → [`dead_nl_cornel`](../10_World_State_and_Flags/flags_def.md#dead_nl_cornel) · `data/maps/name_library.json:21`
+
 ## 닫히는 조건
 
 아래 깃발이 먼저 켜지면 이 길을 켜는 모든 곳이 닫힌다.
@@ -134,3 +148,8 @@ flowchart TD
 **`nl_cornel_free`** (단계 unnamed)
 
 - 대화 [nl_cornel](../04_Dialogue_Database/nl_cornel.md) — 시작 노드 갈림(free2)
+
+**`dead_nl_cornel`** (단계 lost)
+
+- [이름의 서고](../02_World_and_Maps/name_library.md)의 [이름 없는 남자](../03_NPC_Database/nl_cornel.md)(`nl_cornel`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 에필로그 `byroads/nl_verdict` — 에필로그 장면(꺼져 있어야 함)

@@ -117,7 +117,7 @@ flowchart TD
 
 조건: 대화 태그 `ff_order`
 
-- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) 살펴보기 나루터 말뚝의 눈금 `ford_notches` (살펴보기 성공) → [`ff_order`](../10_World_State_and_Flags/flags_def.md#ff_order) · `data/maps/frozen_ford.json:532`
+- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) 살펴보기 나루터 말뚝의 눈금 `ford_notches` (살펴보기 성공) → [`ff_order`](../10_World_State_and_Flags/flags_def.md#ff_order) · `data/maps/frozen_ford.json:541`
 
 ### fuel
 
@@ -150,7 +150,7 @@ flowchart TD
 
 조건: 대화 태그 `ff_worm_seen`
 
-- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) 살펴보기 녹아내리는 벽 `worm_glow` (살펴보기 성공) → [`ff_worm_seen`](../10_World_State_and_Flags/flags_def.md#ff_worm_seen) · `data/maps/frozen_ford.json:600`
+- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) 살펴보기 녹아내리는 벽 `worm_glow` (살펴보기 성공) → [`ff_worm_seen`](../10_World_State_and_Flags/flags_def.md#ff_worm_seen) · `data/maps/frozen_ford.json:609`
 
 ### worm_dead
 
@@ -160,7 +160,7 @@ flowchart TD
 
 조건: 깃발 `ff_worm_dead`
 
-- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [레모라즈](../03_NPC_Database/ff_worm.md)(`ff_worm`) (조건 꺼짐(`ff_thaw`); `ff_worm` 죽음(death_flags)) → [`ff_worm_dead`](../10_World_State_and_Flags/flags_def.md#ff_worm_dead) · `data/maps/frozen_ford.json:193`
+- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [레모라즈](../03_NPC_Database/ff_worm.md)(`ff_worm`) (조건 꺼짐(`ff_thaw`); `ff_worm` 죽음(death_flags)) → [`ff_worm_dead`](../10_World_State_and_Flags/flags_def.md#ff_worm_dead) · `data/maps/frozen_ford.json:198`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ### lit
@@ -171,9 +171,9 @@ flowchart TD
 
 조건: 깃발 `ff_lit`
 
-- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) 물체·장치 `brazier_low` (조건 `ff_fuel` 그리고 (`ff_hruna_yes` 또는 `dead_ff_hruna`); 장치 작동(순서 1.0/3.0번째)) → [`ff_lit`](../10_World_State_and_Flags/flags_def.md#ff_lit) · `data/maps/frozen_ford.json:398`
-- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) 물체·장치 `brazier_mid` (조건 `ff_fuel` 그리고 (`ff_hruna_yes` 또는 `dead_ff_hruna`); 장치 작동(순서 2.0/3.0번째)) → [`ff_lit`](../10_World_State_and_Flags/flags_def.md#ff_lit) · `data/maps/frozen_ford.json:432`
-- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) 물체·장치 `brazier_up` (조건 `ff_fuel` 그리고 (`ff_hruna_yes` 또는 `dead_ff_hruna`); 장치 작동(순서 3.0/3.0번째)) → [`ff_lit`](../10_World_State_and_Flags/flags_def.md#ff_lit) · `data/maps/frozen_ford.json:466`
+- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) 물체·장치 `brazier_low` (조건 `ff_fuel` 그리고 (`ff_hruna_yes` 또는 `dead_ff_hruna`); 장치 작동(순서 1.0/3.0번째)) → [`ff_lit`](../10_World_State_and_Flags/flags_def.md#ff_lit) · `data/maps/frozen_ford.json:405`
+- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) 물체·장치 `brazier_mid` (조건 `ff_fuel` 그리고 (`ff_hruna_yes` 또는 `dead_ff_hruna`); 장치 작동(순서 2.0/3.0번째)) → [`ff_lit`](../10_World_State_and_Flags/flags_def.md#ff_lit) · `data/maps/frozen_ford.json:439`
+- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) 물체·장치 `brazier_up` (조건 `ff_fuel` 그리고 (`ff_hruna_yes` 또는 `dead_ff_hruna`); 장치 작동(순서 3.0/3.0번째)) → [`ff_lit`](../10_World_State_and_Flags/flags_def.md#ff_lit) · `data/maps/frozen_ford.json:473`
 
 ### thaw — 완료
 
@@ -205,7 +205,7 @@ flowchart TD
 
 조건: (깃발 `dead_ff_elke` 그리고 아님 깃발 `ff_thaw`)
 
-- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [나루터의 엘케](../03_NPC_Database/ff_elke.md)(`elke`) (조건 꺼짐(`dead_ff_elke`); `elke` 죽음) → [`dead_ff_elke`](../10_World_State_and_Flags/flags_def.md#dead_ff_elke) · `data/maps/frozen_ford.json:26`
+- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [나루터의 엘케](../03_NPC_Database/ff_elke.md)(`elke`) (조건 꺼짐(`dead_ff_elke`); `elke` 죽음) → [`dead_ff_elke`](../10_World_State_and_Flags/flags_def.md#dead_ff_elke) · `data/maps/frozen_ford.json:31`
 - `ff_thaw`이(가) 꺼져 있어야 한다
 
 ## 닫히는 조건

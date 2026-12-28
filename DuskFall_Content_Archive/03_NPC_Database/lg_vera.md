@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 84,81 | `lg_face_vera` | 중립 | `lg_home` 그리고 `lg_free_vera` 그리고 꺼짐(`lg_fled`) | [lg_face_vera](../04_Dialogue_Database/lg_face_vera.md) | `data/maps/calledan.json:3762` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 84,81 | `lg_face_vera` | 중립 | `lg_home` 그리고 `lg_free_vera` 그리고 꺼짐(`lg_fled`) | [lg_face_vera](../04_Dialogue_Database/lg_face_vera.md) | `data/maps/calledan.json:3764` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 물 감옥 > 물 감옥 | 202,13 | `vera` | 중립 | 꺼짐(`lg_free_vera`) 그리고 `lg_water_dry` 그리고 꺼짐(`dead_lg_vera`) | [lg_vera](../04_Dialogue_Database/lg_vera.md) | `data/maps/lightless_gaol.json:143` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 큰 배수로 | 54,10 | `vera_wait` | 중립 | `lg_free_vera` 그리고 꺼짐(`lg_gate_up`) 그리고 꺼짐(`dead_lg_vera`) | [lg_waiting](../04_Dialogue_Database/lg_waiting.md) | `data/maps/lightless_gaol.json:156` |
 

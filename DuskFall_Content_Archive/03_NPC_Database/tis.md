@@ -27,9 +27,9 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 다리 통행소 | 76,75 | `tis` | 동료 | 꺼짐(`tis_fled_toll`) 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`tis_at_march`) | [recruit_tis](../04_Dialogue_Database/recruit_tis.md) | `data/maps/ashbrook_vale.json:733` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 다리 통행소 | 76,75 | `tis` | 동료 | 꺼짐(`tis_fled_toll`) 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`tis_at_march`) | [recruit_tis](../04_Dialogue_Database/recruit_tis.md) | `data/maps/ashbrook_vale.json:737` |
 | [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) | (이름 없는 구역 `cell_row`) > 초소 지하 | 9,4 | `tis` | 동료 | 항상 | [tc_tis](../04_Dialogue_Database/tc_tis.md) | `data/maps/tithe_cells.json:14` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 59,105 | `tis` | 동료 | 꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`) | [recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md) | `data/maps/vartan_march.json:605` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 59,105 | `tis` | 동료 | 꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`) | [recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md) | `data/maps/vartan_march.json:610` |
 
 **이야기에 따라 옮겨 서는 자리**(파티가 보지 않을 때 옮긴다)
 

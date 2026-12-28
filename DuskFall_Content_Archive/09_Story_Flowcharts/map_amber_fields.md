@@ -2,7 +2,7 @@
 
 [호박 평원](../02_World_and_Maps/amber_fields.md)에서 켜지는 깃발 가운데 퀘스트나 에필로그가 읽는 것만 그렸다. 마름모는 대화, 노란 칸은 깃발, 초록은 퀘스트 완료·실패, 보라는 에필로그 장면, 점선은 조건이다. 화살표 글은 고르는 말이다.
 
-화살표 글은 그 결과로 가는 가장 짧은 길에서 마지막으로 고르는 말과 그 길의 마지막 판정이다. 다른 길은 대화 문서에 있다. 화살표 91개의 근거 줄은 [story_edges.json](story_edges.json)에 있다.
+화살표 글은 그 결과로 가는 가장 짧은 길에서 마지막으로 고르는 말과 그 길의 마지막 판정이다. 다른 길은 대화 문서에 있다. 화살표 93개의 근거 줄은 [story_edges.json](story_edges.json)에 있다.
 
 ```mermaid
 flowchart LR
@@ -64,28 +64,30 @@ flowchart LR
   n49(["cr_done"]):::flag
   n50(["할머니의 간장독<br/>시작"]):::quest
   n51(["cr_asked"]):::flag
-  n52["호박 평원의 보르스 데일( bors )<br/> bors  죽음"]:::fight
-  n53(["dead_bors"]):::flag
-  n54(["일곱째 관문<br/>시작"]):::quest
-  n55(["marok_forgave"]):::flag
-  n56(["knows_seven_bells"]):::flag
-  n57["호박 평원 구역 debt_ambush<br/>구역의 적을 모두 처리(쓰러뜨리거나 평화…"]:::dlg
-  n58(["zone_cleared:debt_ambush"]):::flag
-  n59(["cr_seek"]):::flag
-  n60["호박 평원 살펴보기 작은 발자국  small_prints <br/>살펴보기 성공"]:::dlg
-  n61(["gw_prints"]):::flag
-  n62(["회색귀의 옛 굴<br/>시작"]):::quest
-  n63["호박 평원 살펴보기 북쪽의 불빛  far_fall <br/>살펴보기 성공"]:::dlg
-  n64(["sw_fall_seen"]):::flag
-  n65(["스무 해째 추락<br/>시작"]):::quest
-  n66(["ashcloak_truce<br/>언덕길에서"]):::flag
-  n67(["ashcloak_fled<br/>언덕길에서"]):::flag
-  n68(["ashcloak_slain<br/>언덕길에서"]):::flag
-  n69(["seventh_anchor_cut<br/>일곱째 관문에서"]):::flag
-  n70(["knows_marok_order<br/>바르탄 영지에서"]):::flag
-  n71(["read_book_of_names<br/>왕도 칼레단에서"]):::flag
-  n72(["act1_odric_blackmailed<br/>바르탄 영지에서"]):::flag
-  n73(["wl_out<br/>바르탄 영지에서"]):::flag
+  n52["호박 평원의 간장독 할머니( denna_mill )<br/> denna_mill  죽음"]:::fight
+  n53(["dead_denna"]):::flag
+  n54["호박 평원의 보르스 데일( bors )<br/> bors  죽음"]:::fight
+  n55(["dead_bors"]):::flag
+  n56(["일곱째 관문<br/>시작"]):::quest
+  n57(["marok_forgave"]):::flag
+  n58(["knows_seven_bells"]):::flag
+  n59["호박 평원 구역 debt_ambush<br/>구역의 적을 모두 처리(쓰러뜨리거나 평화…"]:::dlg
+  n60(["zone_cleared:debt_ambush"]):::flag
+  n61(["cr_seek"]):::flag
+  n62["호박 평원 살펴보기 작은 발자국  small_prints <br/>살펴보기 성공"]:::dlg
+  n63(["gw_prints"]):::flag
+  n64(["회색귀의 옛 굴<br/>시작"]):::quest
+  n65["호박 평원 살펴보기 북쪽의 불빛  far_fall <br/>살펴보기 성공"]:::dlg
+  n66(["sw_fall_seen"]):::flag
+  n67(["스무 해째 추락<br/>시작"]):::quest
+  n68(["ashcloak_truce<br/>언덕길에서"]):::flag
+  n69(["ashcloak_fled<br/>언덕길에서"]):::flag
+  n70(["ashcloak_slain<br/>언덕길에서"]):::flag
+  n71(["seventh_anchor_cut<br/>일곱째 관문에서"]):::flag
+  n72(["knows_marok_order<br/>바르탄 영지에서"]):::flag
+  n73(["read_book_of_names<br/>왕도 칼레단에서"]):::flag
+  n74(["act1_odric_blackmailed<br/>바르탄 영지에서"]):::flag
+  n75(["wl_out<br/>바르탄 영지에서"]):::flag
   n0 -->|"미오가 하면 되겠네요. 끝까지 손을 …"| n1
   n1 --> n2
   n3 -->|"사실대로 말해, 오르소."| n4
@@ -155,28 +157,30 @@ flowchart LR
   n45 -->|"제가 가져올게요."| n51
   n51 --> n50
   n52 --> n53
-  n53 --> n54
-  n9 -->|"사이라가 먼저 겨눴어요. 그래도, 미… 판정 설득(매력) DC 20"| n55
-  n55 --> n22
-  n33 --> n56
-  n56 --> n28
-  n56 --> n30
-  n57 --> n58
-  n58 --> n37
-  n45 -->|"(캠프에서 빈 독을 찾아본다)"| n59
-  n59 --> n50
-  n60 --> n61
-  n61 --> n62
+  n53 --> n50
+  n54 --> n55
+  n55 --> n56
+  n9 -->|"사이라가 먼저 겨눴어요. 그래도, 미… 판정 설득(매력) DC 20"| n57
+  n57 --> n22
+  n33 --> n58
+  n58 --> n28
+  n58 --> n30
+  n59 --> n60
+  n60 --> n37
+  n45 -->|"(캠프에서 빈 독을 찾아본다)"| n61
+  n61 --> n50
+  n62 --> n63
   n63 --> n64
-  n64 --> n65
-  n66 -.->|"조건"| n9
-  n67 -.->|"조건"| n9
+  n65 --> n66
+  n66 --> n67
   n68 -.->|"조건"| n9
   n69 -.->|"조건"| n9
   n70 -.->|"조건"| n9
-  n71 -.->|"조건"| n33
-  n72 -.->|"조건"| n35
-  n73 -.->|"조건"| n45
+  n71 -.->|"조건"| n9
+  n72 -.->|"조건"| n9
+  n73 -.->|"조건"| n33
+  n74 -.->|"조건"| n35
+  n75 -.->|"조건"| n45
 ```
 
 ## 이 그림의 대화

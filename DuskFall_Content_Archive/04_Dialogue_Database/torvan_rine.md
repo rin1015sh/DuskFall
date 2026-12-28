@@ -4,11 +4,11 @@
 |---|---|
 | 화자 | 토르방 하르크 / Torvan Hark |
 | 인물 | [토르방 하르크](../03_NPC_Database/torvan.md) |
-| 상태 | **부분 구현** |
+| 상태 | **구현 완료** |
 | 맵 | [일곱째 관문](../02_World_and_Maps/seventh_gate.md) |
 | 태도 | friendly |
-| 규모 | 노드 9 · 선택지 9(조건 2, 판정 1) · 끝 4 |
-| 실행 확인 | 엔진에서 선택지 9/9 실행, 줄거리 시뮬레이션이 노드 4/9 방문 |
+| 규모 | 노드 9 · 선택지 8(조건 1, 판정 1) · 끝 4 |
+| 실행 확인 | 엔진에서 선택지 8/8 실행, 줄거리 시뮬레이션이 노드 4/9 방문 |
 | 원본 | `data/dialogues/torvan_rine.json` |
 | 기획 메모(원본 note_ko) | [C-토르방-2] 일곱째 관문 광장. 굳은 리네. 새벽 조각으로 깨우기(조각은 사라진다 — torvan_daughter_woken) / 끝까지 기다리기(torvan_daughter_left). 닻을 끊었으면 마을 전체가 깨어나 greet_cut에서 시작([2-13] 4) — 기다리기로 했던 뒤에도 한 번 더 열린다. |
 
@@ -23,7 +23,7 @@
 
 | 순서 | 조건(먼저 맞는 것) | 시작 노드 | 원본 |
 |---|---|---|---|
-| 1 | `seventh_anchor_cut` | [greet_cut](#node-greet_cut) | `data/dialogues/torvan_rine.json:223` |
+| 1 | `seventh_anchor_cut` | [greet_cut](#node-greet_cut) | `data/dialogues/torvan_rine.json:213` |
 | 기본 | 위 조건이 모두 맞지 않을 때 | [greet](#node-greet) | `data/dialogues/torvan_rine.json` |
 
 ## 분기 흐름도
@@ -45,10 +45,9 @@ flowchart TD
   class n7 fin
   n8(["left<br/>토르방이 리네의 뻗은 손에 나무 말을 쥐…<br/>⚑torvan_daughter_left"])
   class n8 fin
-  n0 -.->|"🔒1. (등 뒤에서 마을 사람들이 숨을 …"| n4
-  n0 -->|"🔒2. 새벽 조각이 있어요. 지금 깨울 …"| n2
-  n0 -->|"3. 지금은 두고, 해가 질 때까지 기…"| n8
-  n0 -->|"4. 토르방, 당신 딸이에요. 당신이 …"| n3
+  n0 -->|"🔒1. 새벽 조각이 있어요. 지금 깨울 …"| n2
+  n0 -->|"2. 지금은 두고, 해가 질 때까지 기…"| n8
+  n0 -->|"3. 토르방, 당신 딸이에요. 당신이 …"| n3
   n1 -->|"1. (뒤따라 뛴다)"| n4
   n2 -->|"1. (숨을 죽인다)"| n4
   n3 -->|"1. (다시 리네를 본다)"| n0
@@ -70,24 +69,23 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (등 뒤에서 마을 사람들이 숨을 몰아쉰다. 리네의 손끝이 움직인다) | `seventh_anchor_cut` | → [woken](#node-woken) | 사용되지 않음 — 엔진 실행 | `47` |
-| 2 | 새벽 조각이 있어요. 지금 깨울 수 있어요. | `has_dawn_shard` | → [shard](#node-shard) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `57` |
-| 3 | 지금은 두고, 해가 질 때까지 기다려요. | — | → [left](#node-left) | 구현 완료 — 엔진 실행 | `68` |
-| 4 | 토르방, 당신 딸이에요. 당신이 정해요. | — | → [torvan_decides](#node-torvan_decides) | 구현 완료 — 엔진 실행 | `75` |
+| 1 | 새벽 조각이 있어요. 지금 깨울 수 있어요. | `has_dawn_shard` | → [shard](#node-shard) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `47` |
+| 2 | 지금은 두고, 해가 질 때까지 기다려요. | — | → [left](#node-left) | 구현 완료 — 엔진 실행 | `58` |
+| 3 | 토르방, 당신 딸이에요. 당신이 정해요. | — | → [torvan_decides](#node-torvan_decides) | 구현 완료 — 엔진 실행 | `65` |
 
 ### node greet_cut
 
-`data/dialogues/torvan_rine.json:86` · 화자 토르방 하르크
+`data/dialogues/torvan_rine.json:76` · 화자 토르방 하르크
 
 > 광장 전체가 다시 숨을 쉬기 시작합니다. 누군가는 울고, 누군가는 그 자리에 주저앉습니다. 관문 앞의 아이는 15년 전에 내딛던 걸음을 마저 내딛다가 휘청거립니다. 당신이 돌아보니 토르방은 벌써 뛰고 있습니다.
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (뒤따라 뛴다) | — | → [woken](#node-woken) | 구현 완료 — 엔진 실행 | `93` |
+| 1 | (뒤따라 뛴다) | — | → [woken](#node-woken) | 구현 완료 — 엔진 실행 | `83` |
 
 ### node shard
 
-`data/dialogues/torvan_rine.json:102` · 화자 토르방 하르크
+`data/dialogues/torvan_rine.json:92` · 화자 토르방 하르크
 
 > [gold]새벽 조각[/gold]이 당신 손안에서 부서집니다. 거기서 나온 빛이 물처럼 흘러, 아이의 뻗은 손끝에서 팔로, 팔에서 뺨으로 번져 갑니다. 당신 손바닥에 남은 것은 재뿐입니다.
 
@@ -95,21 +93,21 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (숨을 죽인다) | — | → [woken](#node-woken) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `115` |
+| 1 | (숨을 죽인다) | — | → [woken](#node-woken) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `105` |
 
 ### node torvan_decides
 
-`data/dialogues/torvan_rine.json:124` · 화자 토르방 하르크
+`data/dialogues/torvan_rine.json:114` · 화자 토르방 하르크
 
 > 「[sad]…못 정하겠다. 깨우면 그 애는 서른일곱 살 먹은 낯선 놈이랑 산다. 기다리면 언젠가 해가 지고, 늙은 아빠를 만난다.[/sad]」 토르방이 손을 폈다가 쥡니다. 그래도 손은 계속 떨립니다. 「[sad]네가 정해라. [tremble]이번 한 번만.[/tremble][/sad]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (다시 리네를 본다) | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `131` |
+| 1 | (다시 리네를 본다) | — | → [greet](#node-greet) | 구현 완료 — 엔진 실행 | `121` |
 
 ### node woken
 
-`data/dialogues/torvan_rine.json:140` · 화자 토르방 하르크
+`data/dialogues/torvan_rine.json:130` · 화자 토르방 하르크
 
 > 리네가 숨을 몰아쉬면서 뻗다 만 손을 마저 뻗습니다. 문은 이미 열려 있습니다. 그리고 리네는 앞에 있는 낯선 남자를 올려다봅니다. 리네: 「…아저씨 누구야? [tremble]우리 아빠는?[/tremble] 우리 아빠 수염 없어.」
 
@@ -117,12 +115,12 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 리네, 이 아저씨가 네 아빠야. | 🎲 설득(매력) DC 15 | 성공 → [rine_knows](#node-rine_knows)<br>실패 → [rine_hides](#node-rine_hides) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `153` |
-| 2 | (끼어들지 않는다. 토르방이 대답하게 둔다) | — | → [friend](#node-friend) | 구현 완료 — 엔진 실행 | `167` |
+| 1 | 리네, 이 아저씨가 네 아빠야. | 🎲 설득(매력) DC 15 | 성공 → [rine_knows](#node-rine_knows)<br>실패 → [rine_hides](#node-rine_hides) | 구현 완료 — 줄거리 시뮬레이션(fight, king, seat, talk, x_erase, x_rite) · 엔진 실행 | `143` |
+| 2 | (끼어들지 않는다. 토르방이 대답하게 둔다) | — | → [friend](#node-friend) | 구현 완료 — 엔진 실행 | `157` |
 
 ### node rine_knows
 
-`data/dialogues/torvan_rine.json:177` · 화자 토르방 하르크 · **대화 끝**
+`data/dialogues/torvan_rine.json:167` · 화자 토르방 하르크 · **대화 끝**
 
 > 리네가 남자의 수염을 보다가, 손을 보고, 그 손에 들린 나무 말을 봅니다. 리네: 「[sad]…그거 내 거야. [tremble]다리 하나 없어.[/tremble][/sad]」 리네는 울음을 터뜨립니다. 그러면서도 토르방의 소매는 놓지 않습니다.
 
@@ -130,19 +128,19 @@ flowchart TD
 
 ### node rine_hides
 
-`data/dialogues/torvan_rine.json:191` · 화자 토르방 하르크 · **대화 끝**
+`data/dialogues/torvan_rine.json:181` · 화자 토르방 하르크 · **대화 끝**
 
 > 리네: 「[fear]아니야. 우리 아빠 수염 없어.[/fear]」 리네가 겁을 먹고 뒤로 물러섭니다. 토르방은 내밀던 손을 거둡니다. 「[sad]…괜찮다. [slow]괜찮아.[/slow] 아저씨가 아빠한테 데려다주마.[/sad]」
 
 ### node friend
 
-`data/dialogues/torvan_rine.json:199` · 화자 토르방 하르크 · **대화 끝**
+`data/dialogues/torvan_rine.json:189` · 화자 토르방 하르크 · **대화 끝**
 
 > 토르방이 입을 열었다가 그냥 닫고, 손으로 수염을 문지릅니다. 「…아빠 [slow]친구다.[/slow] 아빠한테 데려다주마.」 그 말을 믿었는지, 리네가 그 손을 잡습니다.
 
 ### node left
 
-`data/dialogues/torvan_rine.json:207` · 화자 토르방 하르크 · **대화 끝**
+`data/dialogues/torvan_rine.json:197` · 화자 토르방 하르크 · **대화 끝**
 
 > 토르방이 리네의 뻗은 손에 나무 말을 쥐여 줍니다. 굳은 손가락이 꼭 말을 쥐고 있는 것처럼 보입니다. 「다리 하나는 아직이다. …끝나면 마저 깎아 주마.」 토르방이 일어섭니다. 걸어 나가는 동안 한 번도 돌아보지 않습니다.
 

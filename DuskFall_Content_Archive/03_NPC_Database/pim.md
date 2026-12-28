@@ -13,7 +13,7 @@
 | 대화 | 가능 |
 | 거래 | [레나의 베틀 가게](../07_Item_and_Equipment_Database/shops.md) |
 | 죽을 수 있는가 | 생물로 배치되어 공격할 수 있다(중립이면 범죄로 처리 — `scripts/rules/law.gd`). 죽으면 [`dead_pim`](../10_World_State_and_Flags/flags_def.md#dead_pim)이(가) 켜진다. |
-| 관련 퀘스트 | [물 밑의 종](../05_Quest_Database/sq_bell_below.md)(퀘스트 단계 broken (완료), 퀘스트 단계 heard, 퀘스트 단계 right (완료), 퀘스트 단계 rope, 퀘스트 단계 sold (완료), 퀘스트 시작); [건져 올린 몫](../05_Quest_Database/sq_salvage.md)(퀘스트 시작); [모래의 출처](../05_Quest_Database/sq_sand_source.md)(퀘스트 단계 carts, 퀘스트 시작) |
+| 관련 퀘스트 | [물 밑의 종](../05_Quest_Database/sq_bell_below.md)(퀘스트 단계 broken (완료), 퀘스트 단계 heard, 퀘스트 단계 lost (실패), 퀘스트 단계 right (완료), 퀘스트 단계 rope, 퀘스트 단계 sold (완료), 퀘스트 시작); [건져 올린 몫](../05_Quest_Database/sq_salvage.md)(퀘스트 시작); [모래의 출처](../05_Quest_Database/sq_sand_source.md)(퀘스트 단계 carts, 퀘스트 시작) |
 | 실행 확인 | 줄거리 시뮬레이션 side, side_fight |
 
 **기획 문서의 설정** (구현과 다를 수 있다 — 원문 인용)
@@ -35,7 +35,7 @@
 
 | 깃발 | 바뀌는 콘텐츠 |
 |---|---|
-| [`dead_pim`](../10_World_State_and_Flags/flags_def.md#dead_pim) | [종골](../02_World_and_Maps/drowned_bells.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[종골](../02_World_and_Maps/drowned_bells.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim_pit`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[종골](../02_World_and_Maps/drowned_bells.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim_after`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[하루장터](../02_World_and_Maps/lent_market.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim_runner`) — 인물·적 등장 조건(꺼져 있어야 함)<br>이름의 책 `pim` — 이름의 책에 적힘 |
+| [`dead_pim`](../10_World_State_and_Flags/flags_def.md#dead_pim) | [종골](../02_World_and_Maps/drowned_bells.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[종골](../02_World_and_Maps/drowned_bells.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim_pit`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[종골](../02_World_and_Maps/drowned_bells.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim_after`) — 인물·적 등장 조건(꺼져 있어야 함)<br>[하루장터](../02_World_and_Maps/lent_market.md)의 [뱃사공 핌](../03_NPC_Database/pim.md)(`pim_runner`) — 인물·적 등장 조건(꺼져 있어야 함)<br>퀘스트 [물 밑의 종](../05_Quest_Database/sq_bell_below.md) — 퀘스트 단계 lost (실패)<br>이름의 책 `pim` — 이름의 책에 적힘 |
 | [`spared_pim`](../10_World_State_and_Flags/flags_stuv.md#spared_pim) | 이름의 책 `pim` — 이름의 책에 적힘(꺼져 있어야 함) |
 
 ## 상황별 대사 전문

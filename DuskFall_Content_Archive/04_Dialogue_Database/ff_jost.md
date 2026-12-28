@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [뱃사공 요스트](../03_NPC_Database/ff_jost.md)에게 말 걸기(칸 34,42) | `ff_thaw` 그리고 꺼짐(`dead_ff_jost`) | `data/maps/frozen_ford.json:51` |
+| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [뱃사공 요스트](../03_NPC_Database/ff_jost.md)에게 말 걸기(칸 34,42) | `ff_thaw` 그리고 꺼짐(`dead_ff_jost`) | `data/maps/frozen_ford.json:56` |
 
 ## 시작 노드
 

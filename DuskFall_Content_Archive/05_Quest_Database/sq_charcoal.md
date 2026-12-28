@@ -144,8 +144,8 @@ flowchart TD
 
 **`dead_cw_captain`**
 
-- [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)(`cw_captain`) (조건 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_cw_captain`); `cw_captain` 죽음) · `data/maps/charcoal_wood.json:118`
-- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)(`karak_ford`) (조건 (`cw_deal` 또는 `cw_drove`) 그리고 꺼짐(`dead_cw_captain`); `karak_ford` 죽음) · `data/maps/frozen_ford.json:179`
+- [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)(`cw_captain`) (조건 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_cw_captain`); `cw_captain` 죽음) · `data/maps/charcoal_wood.json:123`
+- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)(`karak_ford`) (조건 (`cw_deal` 또는 `cw_drove`) 그리고 꺼짐(`dead_cw_captain`); `karak_ford` 죽음) · `data/maps/frozen_ford.json:184`
 
 ## 단계와 풀이 길
 
@@ -180,7 +180,7 @@ flowchart TD
 
 - 대화 [cw_captain/truth](../04_Dialogue_Database/cw_captain.md#node-truth) 「썰매에서 장갑을 봤어. 마흔 켤레.」 (조건 `cw_mittens`) → [`cw_mittens`](../10_World_State_and_Flags/flags_abc.md#cw_mittens) · `data/dialogues/cw_captain.json:13`
 - 대화 [cw_sewer/who](../04_Dialogue_Database/cw_sewer.md#node-who) 「누구 건데?」 → [`cw_mittens`](../10_World_State_and_Flags/flags_abc.md#cw_mittens) · `data/dialogues/cw_sewer.json:10`
-- [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) 살펴보기 숯을 실은 썰매 `sled_mittens` (살펴보기 성공) → [`cw_mittens`](../10_World_State_and_Flags/flags_abc.md#cw_mittens) · `data/maps/charcoal_wood.json:457`
+- [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) 살펴보기 숯을 실은 썰매 `sled_mittens` (살펴보기 성공) → [`cw_mittens`](../10_World_State_and_Flags/flags_abc.md#cw_mittens) · `data/maps/charcoal_wood.json:464`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ### freed
@@ -205,8 +205,8 @@ flowchart TD
 
 조건: 깃발 `dead_cw_captain`
 
-- [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)(`cw_captain`) (조건 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_cw_captain`); `cw_captain` 죽음) → [`dead_cw_captain`](../10_World_State_and_Flags/flags_def.md#dead_cw_captain) · `data/maps/charcoal_wood.json:118`
-- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)(`karak_ford`) (조건 (`cw_deal` 또는 `cw_drove`) 그리고 꺼짐(`dead_cw_captain`); `karak_ford` 죽음) → [`dead_cw_captain`](../10_World_State_and_Flags/flags_def.md#dead_cw_captain) · `data/maps/frozen_ford.json:179`
+- [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)(`cw_captain`) (조건 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_cw_captain`); `cw_captain` 죽음) → [`dead_cw_captain`](../10_World_State_and_Flags/flags_def.md#dead_cw_captain) · `data/maps/charcoal_wood.json:123`
+- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)(`karak_ford`) (조건 (`cw_deal` 또는 `cw_drove`) 그리고 꺼짐(`dead_cw_captain`); `karak_ford` 죽음) → [`dead_cw_captain`](../10_World_State_and_Flags/flags_def.md#dead_cw_captain) · `data/maps/frozen_ford.json:184`
 - 시뮬레이션에서 켜짐: side_fight
 
 ### drove
@@ -275,8 +275,8 @@ flowchart TD
 - 대화 [cw_mago/end_deal](../04_Dialogue_Database/cw_mago.md#node-end_deal) 「값은 제대로 쳐 받으세요.」 → [`cw_done`](../10_World_State_and_Flags/flags_abc.md#cw_done) · `data/dialogues/cw_mago.json:27`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +75(맵별 배율 적용); 금화 +45; 금화 +60; 아이템 얻음: 상급 치유 물약 ×1; 아이템 얻음: 상급 치유 물약 ×2
 - 시뮬레이션에서 켜짐: side, side_fight
-- [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)(`cw_captain`) (조건 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_cw_captain`); `cw_captain` 죽음) → [`dead_cw_captain`](../10_World_State_and_Flags/flags_def.md#dead_cw_captain) · `data/maps/charcoal_wood.json:118`
-- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)(`karak_ford`) (조건 (`cw_deal` 또는 `cw_drove`) 그리고 꺼짐(`dead_cw_captain`); `karak_ford` 죽음) → [`dead_cw_captain`](../10_World_State_and_Flags/flags_def.md#dead_cw_captain) · `data/maps/frozen_ford.json:179`
+- [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)(`cw_captain`) (조건 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_cw_captain`); `cw_captain` 죽음) → [`dead_cw_captain`](../10_World_State_and_Flags/flags_def.md#dead_cw_captain) · `data/maps/charcoal_wood.json:123`
+- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)(`karak_ford`) (조건 (`cw_deal` 또는 `cw_drove`) 그리고 꺼짐(`dead_cw_captain`); `karak_ford` 죽음) → [`dead_cw_captain`](../10_World_State_and_Flags/flags_def.md#dead_cw_captain) · `data/maps/frozen_ford.json:184`
 - 시뮬레이션에서 켜짐: side_fight
 - `cw_deal`이(가) 꺼져 있어야 한다
 - `cw_drove`이(가) 꺼져 있어야 한다
@@ -289,7 +289,7 @@ flowchart TD
 
 조건: 깃발 `dead_cw_mago`
 
-- [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [숯막 주인 마고](../03_NPC_Database/cw_mago.md)(`mago`) (조건 꺼짐(`dead_cw_mago`); `mago` 죽음) → [`dead_cw_mago`](../10_World_State_and_Flags/flags_def.md#dead_cw_mago) · `data/maps/charcoal_wood.json:25`
+- [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [숯막 주인 마고](../03_NPC_Database/cw_mago.md)(`mago`) (조건 꺼짐(`dead_cw_mago`); `mago` 죽음) → [`dead_cw_mago`](../10_World_State_and_Flags/flags_def.md#dead_cw_mago) · `data/maps/charcoal_wood.json:30`
 
 ## 닫히는 조건
 

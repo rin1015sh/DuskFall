@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 숯광 > 숯광 | 121,11 | `cw_jailer` | 중립 | 꺼짐(`cw_deal`) 그리고 꺼짐(`cw_drove`) 그리고 꺼짐(`cw_free`) | [cw_jailer](../04_Dialogue_Database/cw_jailer.md) | `data/maps/charcoal_wood.json:174` |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 숯광 > 숯광 | 121,11 | `cw_jailer` | 중립 | 꺼짐(`cw_deal`) 그리고 꺼짐(`cw_drove`) 그리고 꺼짐(`cw_free`) | [cw_jailer](../04_Dialogue_Database/cw_jailer.md) | `data/maps/charcoal_wood.json:179` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/orc_warrior.webp`
 
@@ -47,7 +47,7 @@
 | 노드 | 오는 길(노드와 선택지) | 대사·지문 원문 | 다음 |
 |---|---|---|---|
 | [greet](../04_Dialogue_Database/cw_jailer.md#node-greet) | 시작 | 버그베어가 벽에 기대 꾸벅꾸벅 졸고 있습니다. 무릎 위에 뜨다 만 목도리가 있습니다. 당신의 발소리에 한쪽 눈이 반쯤 열립니다. 「…교대야?」 | `back`, `no`, `paid`, `sleep`, `up` |
-| [up](../04_Dialogue_Database/cw_jailer.md#node-up) | `greet` 1번 성공 | 「[tired]으응… 고마워.[/tired] 추워, 여기.」 버그베어가 목도리를 끌며 뚜껑 쪽으로 올라갑니다. 한 번도 돌아보지 않습니다. | 끝 |
+| [up](../04_Dialogue_Database/cw_jailer.md#node-up) | `greet` 1번 성공; `greet` 5번 | 「[tired]으응… 고마워.[/tired] 추워, 여기.」 버그베어가 목도리를 끌며 뚜껑 쪽으로 올라갑니다. 한 번도 돌아보지 않습니다. | 끝 |
 | [sleep](../04_Dialogue_Database/cw_jailer.md#node-sleep) | `greet` 2번 성공 | 눈이 다시 감깁니다. 코 고는 소리가 동굴만큼 깊어집니다. | 끝 |
 | [paid](../04_Dialogue_Database/cw_jailer.md#node-paid) | `greet` 3번 | 버그베어가 금화를 깨물어 보고, 아주 큰 소리로 말합니다. 「[grin]나 잔다! 엄청 깊이![/grin]」 | 끝 |
 | [no](../04_Dialogue_Database/cw_jailer.md#node-no) | `greet` 1번 실패; `greet` 2번 실패 | 두 눈이 다 열립니다. 「…너 털이 없네.」 생각하는 데 시간이 조금 걸립니다. 「[shout]침입자다![/shout]」 | 끝 |

@@ -20,8 +20,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 떨어진 해 구덩이 | 100,30 | `crater_ally_0` | 중립 | (`ashcloak_truce` 또는 `ashcloak_allied`) | [st_crater_ally](../04_Dialogue_Database/st_crater_ally.md) | `data/maps/amber_fields.json:1066` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 떨어진 해 구덩이 | 108,28 | `crater_ally_1` | 중립 | (`ashcloak_truce` 또는 `ashcloak_allied`) | [st_crater_ally](../04_Dialogue_Database/st_crater_ally.md) | `data/maps/amber_fields.json:1086` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 떨어진 해 구덩이 | 100,30 | `crater_ally_0` | 중립 | (`ashcloak_truce` 또는 `ashcloak_allied`) | [st_crater_ally](../04_Dialogue_Database/st_crater_ally.md) | `data/maps/amber_fields.json:1067` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 떨어진 해 구덩이 | 108,28 | `crater_ally_1` | 중립 | (`ashcloak_truce` 또는 `ashcloak_allied`) | [st_crater_ally](../04_Dialogue_Database/st_crater_ally.md) | `data/maps/amber_fields.json:1087` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_archer.webp`
 

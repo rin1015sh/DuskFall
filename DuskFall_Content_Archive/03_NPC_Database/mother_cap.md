@@ -27,7 +27,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) | 어미버섯 굴 > 어미버섯 굴 | 308,12 | `mother_cap` | 적 | 꺼짐(`gw_mother_asleep`) | [gw_mother](../04_Dialogue_Database/gw_mother.md) | `data/maps/greyear_warren.json:15` |
+| [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) | 어미버섯 굴 > 어미버섯 굴 | 308,12 | `mother_cap` | 적 | 꺼짐(`gw_mother_asleep`) | [gw_mother](../04_Dialogue_Database/gw_mother.md) | `data/maps/greyear_warren.json:16` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/half_troll.webp`
 

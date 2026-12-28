@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [별배 무덤](../02_World_and_Maps/starwreck.md)의 [유리 줍는 마디](../03_NPC_Database/madi.md)에게 말 걸기(칸 29,38) | 꺼짐(`dead_madi`) | `data/maps/starwreck.json:49` |
+| [별배 무덤](../02_World_and_Maps/starwreck.md)의 [유리 줍는 마디](../03_NPC_Database/madi.md)에게 말 걸기(칸 29,38) | 꺼짐(`dead_madi`) | `data/maps/starwreck.json:51` |
 
 ## 시작 노드
 

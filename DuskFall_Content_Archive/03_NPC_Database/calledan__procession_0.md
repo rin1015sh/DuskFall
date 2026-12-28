@@ -20,9 +20,9 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `arrival_talk`) > 칼레단 성문 마당 | 26,122 | `procession_0` | 중립 | `house_kept_freed` | [calledan_awakened](../04_Dialogue_Database/calledan_awakened.md) | `data/maps/calledan.json:3624` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 칼레단 성문 마당 | 27,124 | `procession_1` | 중립 | `house_kept_freed` | [calledan_awakened](../04_Dialogue_Database/calledan_awakened.md) | `data/maps/calledan.json:3636` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `arrival_talk`) > 칼레단 성문 마당 | 25,120 | `procession_2` | 중립 | `house_kept_freed` | [calledan_awakened](../04_Dialogue_Database/calledan_awakened.md) | `data/maps/calledan.json:3648` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `arrival_talk`) > 칼레단 성문 마당 | 26,122 | `procession_0` | 중립 | `house_kept_freed` | [calledan_awakened](../04_Dialogue_Database/calledan_awakened.md) | `data/maps/calledan.json:3626` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 칼레단 성문 마당 | 27,124 | `procession_1` | 중립 | `house_kept_freed` | [calledan_awakened](../04_Dialogue_Database/calledan_awakened.md) | `data/maps/calledan.json:3638` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `arrival_talk`) > 칼레단 성문 마당 | 25,120 | `procession_2` | 중립 | `house_kept_freed` | [calledan_awakened](../04_Dialogue_Database/calledan_awakened.md) | `data/maps/calledan.json:3650` |
 
 겉모습: 인형 설정 `{"hair": "#8a8074", "skin": "#d8b090", "tunic": "#8a8478", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

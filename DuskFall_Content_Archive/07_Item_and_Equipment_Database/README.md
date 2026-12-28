@@ -9,17 +9,17 @@
 | 묶음 | 개수 | 정해진 곳에서 얻음 | 상점 무작위로만 | 얻는 길 없음 |
 |---|---|---|---|---|
 | [화폐](item_currency.md) | 1 | 1 | 0 | 0 |
-| [물약](item_potion.md) | 32 | 29 | 0 | 3 |
+| [물약](item_potion.md) | 32 | 31 | 1 | 0 |
 | [도구](item_tool.md) | 2 | 2 | 0 | 0 |
-| [주문 두루마리](item_scroll.md) | 163 | 49 | 0 | 114 |
+| [주문 두루마리](item_scroll.md) | 163 | 59 | 104 | 0 |
 | [마법 무기](magic_weapons.md) | 229 | 41 | 188 | 0 |
 | [마법 갑옷·방패](magic_armor.md) | 96 | 18 | 78 | 0 |
 | [마법 장신구(머리·망토·장갑·장화·목걸이·반지)](magic_accessories.md) | 177 | 90 | 87 | 0 |
-| [도구·잡화](item_gear.md) | 50 | 41 | 0 | 9 |
-| [음식(야영 보급품)](item_food.md) | 183 | 132 | 0 | 51 |
+| [도구·잡화](item_gear.md) | 50 | 45 | 5 | 0 |
+| [음식(야영 보급품)](item_food.md) | 183 | 132 | 51 | 0 |
 | [이야기 물건](item_misc.md) | 31 | 30 | 0 | 1 |
-| [연금술 재료](item_material.md) | 33 | 30 | 0 | 3 |
-| [기본 무기·갑옷](basic_weapons_armor.md) | 48 | 30 | 0 | 18 |
+| [연금술 재료](item_material.md) | 33 | 33 | 0 | 0 |
+| [기본 무기·갑옷](basic_weapons_armor.md) | 48 | 43 | 5 | 0 |
 
 ## 이야기·퀘스트와 이어진 아이템
 
@@ -30,7 +30,7 @@
 | [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) | [호박 평원](../02_World_and_Maps/amber_fields.md): 물체·상자 `stillvale_larder` ×2; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `wagon_chest`(잠김 DC 15) ×4; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `farm_crate` ×2; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `hollow_stash` ×2; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `lost_pack` ×2; [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `overlook_cache` ×2 | 선택지 조건(지니고 있어야 보임) — 대화 [beast_farm_wolves/greet](../04_Dialogue_Database/beast_farm_wolves.md#node-greet) 선택지 3; 선택하면 건넴 — 대화 [beast_farm_wolves/greet](../04_Dialogue_Database/beast_farm_wolves.md#node-greet) 선택지 3; 선택지 조건(지니고 있어야 보임) — 대화 [beast_farm_wolves/speech](../04_Dialogue_Database/beast_farm_wolves.md#node-speech) 선택지 2; 선택하면 건넴 — 대화 [beast_farm_wolves/speech](../04_Dialogue_Database/beast_farm_wolves.md#node-speech) 선택지 2; 선택지 조건(지니고 있어야 보임) — 대화 [beast_grove_spiders/greet](../04_Dialogue_Database/beast_grove_spiders.md#node-greet) 선택지 3; 선택하면 건넴 — 대화 [beast_grove_spiders/greet](../04_Dialogue_Database/beast_grove_spiders.md#node-greet) 선택지 3 |
 | [양배추](../07_Item_and_Equipment_Database/item_food.md#cabbage) | — | 선택지 조건(지니고 있어야 보임) — 대화 [gs_chimera/goat](../04_Dialogue_Database/gs_chimera.md#node-goat) 선택지 1; 선택하면 건넴 — 대화 [gs_chimera/goat](../04_Dialogue_Database/gs_chimera.md#node-goat) 선택지 1 |
 | [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) | [호박 평원](../02_World_and_Maps/amber_fields.md): 물체·상자 `stillvale_larder` ×3; [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 간장독 할머니 `denna_mill` — 조건: `act1_refugees_saved` 그리고 `cr_done`; [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 로완의 누이 리스 `lis_mill` — 조건: `act1_refugees_saved` 그리고 `wl_saved`; [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 피난민 `mill_refugee_0` — 조건: `act1_refugees_saved`; [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 미오의 어머니 `mio_mother` — 조건: `bell_3` 그리고 `act1_refugees_saved` 그리고 (`bruna_voice_answered` 또는 `bruna_voice_refused`); [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 치유사 오세 `ose` — 조건: `act1_refugees_saved` | 선택지 조건(지니고 있어야 보임) — 대화 [sq_well/down](../04_Dialogue_Database/sq_well.md#node-down) 선택지 3 |
-| [물고기](../07_Item_and_Equipment_Database/item_food.md#fish) | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 산적 두목 `tower_captain`; [왕도 칼레단](../02_World_and_Maps/calledan.md): 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` — 조건: `house_kept_freed` | 선택지 조건(지니고 있어야 보임) — 대화 [sq_cat_butter/greet](../04_Dialogue_Database/sq_cat_butter.md#node-greet) 선택지 2; 대화에서 건넴(노드 `sq_cat_butter/fish`) — 대화 [sq_cat_butter/fish](../04_Dialogue_Database/sq_cat_butter.md#node-fish); 선택지 조건(지니고 있어야 보임) — 대화 [sq_cat_dozy/greet](../04_Dialogue_Database/sq_cat_dozy.md#node-greet) 선택지 2; 대화에서 건넴(노드 `sq_cat_dozy/fish`) — 대화 [sq_cat_dozy/fish](../04_Dialogue_Database/sq_cat_dozy.md#node-fish); 선택지 조건(지니고 있어야 보임) — 대화 [sq_cat_granny/greet](../04_Dialogue_Database/sq_cat_granny.md#node-greet) 선택지 2; 대화에서 건넴(노드 `sq_cat_granny/fish`) — 대화 [sq_cat_granny/fish](../04_Dialogue_Database/sq_cat_granny.md#node-fish); 선택지 조건(지니고 있어야 보임) — 대화 [sq_cat_mittens/greet](../04_Dialogue_Database/sq_cat_mittens.md#node-greet) 선택지 2; 대화에서 건넴(노드 `sq_cat_mittens/fish`) — 대화 [sq_cat_mittens/fish](../04_Dialogue_Database/sq_cat_mittens.md#node-fish); 선택지 조건(지니고 있어야 보임) — 대화 [sq_cat_patch/greet](../04_Dialogue_Database/sq_cat_patch.md#node-greet) 선택지 2; 대화에서 건넴(노드 `sq_cat_patch/fish`) — 대화 [sq_cat_patch/fish](../04_Dialogue_Database/sq_cat_patch.md#node-fish); 선택지 조건(지니고 있어야 보임) — 대화 [sq_cat_soot/greet](../04_Dialogue_Database/sq_cat_soot.md#node-greet) 선택지 2; 대화에서 건넴(노드 `sq_cat_soot/fish`) — 대화 [sq_cat_soot/fish](../04_Dialogue_Database/sq_cat_soot.md#node-fish); 선택지 조건(지니고 있어야 보임) — 대화 [sq_pepper/greet](../04_Dialogue_Database/sq_pepper.md#node-greet) 선택지 3; 대화에서 건넴(노드 `sq_pepper/proud`) — 대화 [sq_pepper/proud](../04_Dialogue_Database/sq_pepper.md#node-proud) |
+| [물고기](../07_Item_and_Equipment_Database/item_food.md#fish) | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 시체 — 산적 두목 `tower_captain`; [왕도 칼레단](../02_World_and_Maps/calledan.md): 품·시체 — 쉼터에서 깨어난 노인 `inn_elder` — 조건: `house_kept_freed`; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 시체 — 광신도 `vm_cult_3` | 선택지 조건(지니고 있어야 보임) — 대화 [sq_cat_butter/greet](../04_Dialogue_Database/sq_cat_butter.md#node-greet) 선택지 2; 대화에서 건넴(노드 `sq_cat_butter/fish`) — 대화 [sq_cat_butter/fish](../04_Dialogue_Database/sq_cat_butter.md#node-fish); 선택지 조건(지니고 있어야 보임) — 대화 [sq_cat_dozy/greet](../04_Dialogue_Database/sq_cat_dozy.md#node-greet) 선택지 2; 대화에서 건넴(노드 `sq_cat_dozy/fish`) — 대화 [sq_cat_dozy/fish](../04_Dialogue_Database/sq_cat_dozy.md#node-fish); 선택지 조건(지니고 있어야 보임) — 대화 [sq_cat_granny/greet](../04_Dialogue_Database/sq_cat_granny.md#node-greet) 선택지 2; 대화에서 건넴(노드 `sq_cat_granny/fish`) — 대화 [sq_cat_granny/fish](../04_Dialogue_Database/sq_cat_granny.md#node-fish); 선택지 조건(지니고 있어야 보임) — 대화 [sq_cat_mittens/greet](../04_Dialogue_Database/sq_cat_mittens.md#node-greet) 선택지 2; 대화에서 건넴(노드 `sq_cat_mittens/fish`) — 대화 [sq_cat_mittens/fish](../04_Dialogue_Database/sq_cat_mittens.md#node-fish); 선택지 조건(지니고 있어야 보임) — 대화 [sq_cat_patch/greet](../04_Dialogue_Database/sq_cat_patch.md#node-greet) 선택지 2; 대화에서 건넴(노드 `sq_cat_patch/fish`) — 대화 [sq_cat_patch/fish](../04_Dialogue_Database/sq_cat_patch.md#node-fish); 선택지 조건(지니고 있어야 보임) — 대화 [sq_cat_soot/greet](../04_Dialogue_Database/sq_cat_soot.md#node-greet) 선택지 2; 대화에서 건넴(노드 `sq_cat_soot/fish`) — 대화 [sq_cat_soot/fish](../04_Dialogue_Database/sq_cat_soot.md#node-fish); 선택지 조건(지니고 있어야 보임) — 대화 [sq_pepper/greet](../04_Dialogue_Database/sq_pepper.md#node-greet) 선택지 3; 대화에서 건넴(노드 `sq_pepper/proud`) — 대화 [sq_pepper/proud](../04_Dialogue_Database/sq_pepper.md#node-proud) |
 | [말린 소고기 소시지](../07_Item_and_Equipment_Database/item_food.md#dried_beef_sausage) | [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 고요골 사람 `stillvale_2` | 선택지 조건(지니고 있어야 보임) — 대화 [sq_bean/bark](../04_Dialogue_Database/sq_bean.md#node-bark) 선택지 3; 선택하면 건넴 — 대화 [sq_bean/bark](../04_Dialogue_Database/sq_bean.md#node-bark) 선택지 3; 선택지 조건(지니고 있어야 보임) — 대화 [sq_midge/again](../04_Dialogue_Database/sq_midge.md#node-again) 선택지 3; 선택하면 건넴 — 대화 [sq_midge/again](../04_Dialogue_Database/sq_midge.md#node-again) 선택지 3 |
 | [빨간 사과](../07_Item_and_Equipment_Database/item_food.md#red_apple) | [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 대장장이 욘 `gd_jon` — 조건: `gd_out_jon`; [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 할다 `halda` ×2 — 조건: `act1_refugees_saved` 그리고 꺼짐(`bell_5`); [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 고요골 사람 2명(총 ×2); [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 치유사 유니 `yuni_mill` — 조건: `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`); [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 품·시체 — 숨어 있는 여자 `mariel_cellar` — 조건: `wn_met` 그리고 꺼짐(`wn_mother`) 그리고 꺼짐(`wn_done`) 그리고 꺼짐(`wn_alone`); [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 품·시체 — 마리엘 `mariel_home` — 조건: `wn_mother` 그리고 `wn_done` | 선택지 조건(지니고 있어야 보임) — 대화 [gs_chimera/goat](../04_Dialogue_Database/gs_chimera.md#node-goat) 선택지 2; 선택하면 건넴 — 대화 [gs_chimera/goat](../04_Dialogue_Database/gs_chimera.md#node-goat) 선택지 2; 품에서 훔치면 쪽지 글이 나옴 — pocket `halda` |
 | [수면 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_sleep) | [호박 평원](../02_World_and_Maps/amber_fields.md): 물체·상자 `house_offering_box`(잠김 DC 15) ×2; [호박 평원](../02_World_and_Maps/amber_fields.md): 품·시체 — 오렐 수사 `orel` — 조건: `act1_refugees_given` 그리고 꺼짐(`dead_orel`); [바르탄 영지](../02_World_and_Maps/vartan_march.md): 품·시체 — 오렐 수사 `orel`; 상점 「저녁의 집 물품」 재고 ×3; 연금술: 흘린 한 시간 ×3, 저녁 향 ×3 | 품에서 훔치면 쪽지 글이 나옴 — pocket `orel` |
@@ -192,202 +192,4 @@
 
 | 아이템 | 종류 | 등급 | 값 |
 |---|---|---|---|
-| [사프란 쌀 스튜](../07_Item_and_Equipment_Database/item_food.md#saffron_rice_stew) | 음식(야영 보급) | 일반 | 20 |
-| [소고기 통구이](../07_Item_and_Equipment_Database/item_food.md#roast_beef_joint) | 음식(야영 보급) | 일반 | 20 |
-| [항구식 으깬 요리](../07_Item_and_Equipment_Database/item_food.md#harbor_mash) | 음식(야영 보급) | 일반 | 15 |
-| [항구식 해물 스튜](../07_Item_and_Equipment_Database/item_food.md#harbor_seafood_stew) | 음식(야영 보급) | 일반 | 15 |
-| [든든한 저녁상](../07_Item_and_Equipment_Database/item_food.md#hearty_dinner) | 음식(야영 보급) | 일반 | 15 |
-| [돼지고기 구이](../07_Item_and_Equipment_Database/item_food.md#roast_pork) | 음식(야영 보급) | 일반 | 15 |
-| [칠면조 구이](../07_Item_and_Equipment_Database/item_food.md#roast_turkey) | 음식(야영 보급) | 일반 | 15 |
-| [선지 소시지 접시](../07_Item_and_Equipment_Database/item_food.md#black_pudding_platter) | 음식(야영 보급) | 일반 | 12 |
-| [얼룩 호박](../07_Item_and_Equipment_Database/item_food.md#carnival_squash) | 음식(야영 보급) | 일반 | 12 |
-| [큰 물고기](../07_Item_and_Equipment_Database/item_food.md#large_fish) | 음식(야영 보급) | 일반 | 10 |
-| [향긋한 버섯 스튜](../07_Item_and_Equipment_Database/item_food.md#fragrant_fungus_stew) | 음식(야영 보급) | 일반 | 10 |
-| [가마우지 구이](../07_Item_and_Equipment_Database/item_food.md#grilled_cormorant) | 음식(야영 보급) | 일반 | 10 |
-| [감자 스콘 접시](../07_Item_and_Equipment_Database/item_food.md#potato_scone_platter) | 음식(야영 보급) | 일반 | 10 |
-| [생 스테이크](../07_Item_and_Equipment_Database/item_food.md#raw_steak) | 음식(야영 보급) | 일반 | 10 |
-| [햇살 멜론](../07_Item_and_Equipment_Database/item_food.md#sunmelon) | 음식(야영 보급) | 일반 | 10 |
-| [염소고기](../07_Item_and_Equipment_Database/item_food.md#chevon) | 음식(야영 보급) | 일반 | 8 |
-| [스테이크 구이](../07_Item_and_Equipment_Database/item_food.md#grilled_steak) | 음식(야영 보급) | 일반 | 8 |
-| [양배추](../07_Item_and_Equipment_Database/item_food.md#cabbage) | 음식(야영 보급) | 일반 | 7 |
-| [바닷가 해물 수프](../07_Item_and_Equipment_Database/item_food.md#coastal_seafood_soup) | 음식(야영 보급) | 일반 | 7 |
-| [애호박](../07_Item_and_Equipment_Database/item_food.md#courgette) | 음식(야영 보급) | 일반 | 7 |
-| [양상추](../07_Item_and_Equipment_Database/item_food.md#head_of_lettuce) | 음식(야영 보급) | 일반 | 7 |
-| [탁한 스튜](../07_Item_and_Equipment_Database/item_food.md#murky_stew) | 음식(야영 보급) | 일반 | 7 |
-| [북부식 스튜](../07_Item_and_Equipment_Database/item_food.md#northern_stew) | 음식(야영 보급) | 일반 | 7 |
-| [매운 새우 수프](../07_Item_and_Equipment_Database/item_food.md#spicy_shrimp_soup) | 음식(야영 보급) | 일반 | 7 |
-| [당밀 타르트](../07_Item_and_Equipment_Database/item_food.md#treacle_tart) | 음식(야영 보급) | 일반 | 7 |
-| [채소 맑은국](../07_Item_and_Equipment_Database/item_food.md#vegetable_broth) | 음식(야영 보급) | 일반 | 7 |
-| [통닭](../07_Item_and_Equipment_Database/item_food.md#whole_chicken) | 음식(야영 보급) | 일반 | 6 |
-| [푸른곰팡이 치즈 덩이](../07_Item_and_Equipment_Database/item_food.md#blue_cheese_wheel) | 음식(야영 보급) | 일반 | 5 |
-| [과일 죽](../07_Item_and_Equipment_Database/item_food.md#fruit_porridge) | 음식(야영 보급) | 일반 | 5 |
-| [벌집 꿀](../07_Item_and_Equipment_Database/item_food.md#honeycomb) | 음식(야영 보급) | 일반 | 5 |
-| [양파 수프](../07_Item_and_Equipment_Database/item_food.md#onion_soup) | 음식(야영 보급) | 일반 | 5 |
-| [감자 죽](../07_Item_and_Equipment_Database/item_food.md#potato_porridge) | 음식(야영 보급) | 일반 | 5 |
-| [불맛 닭고기 소시지](../07_Item_and_Equipment_Database/item_food.md#fire_spiced_chicken_sausages) | 음식(야영 보급) | 일반 | 3 |
-| [감자](../07_Item_and_Equipment_Database/item_food.md#potato) | 음식(야영 보급) | 일반 | 3 |
-| [푸른갓 버섯](../07_Item_and_Equipment_Database/item_food.md#bluecap) | 음식(야영 보급) | 일반 | 2 |
-| [고추냉이](../07_Item_and_Equipment_Database/item_food.md#horseradish) | 음식(야영 보급) | 일반 | 2 |
-| [먹다 남은 사과](../07_Item_and_Equipment_Database/item_food.md#half_eaten_apple) | 음식(야영 보급) | 일반 | 1 |
-| [상한 당밀 타르트](../07_Item_and_Equipment_Database/item_food.md#spoiled_treacle_tart) | 음식(야영 보급) | 일반 | 1 |
-| [드라이 화이트 와인](../07_Item_and_Equipment_Database/item_food.md#dry_white_wine) | 음식(야영 보급) | 일반 | 6 |
-| [호박빛 에일](../07_Item_and_Equipment_Database/item_food.md#amber_ale) | 음식(야영 보급) | 일반 | 6 |
-| [항구 레드 와인](../07_Item_and_Equipment_Database/item_food.md#harbor_red_wine) | 음식(야영 보급) | 일반 | 6 |
-| [한낮 리큐어](../07_Item_and_Equipment_Database/item_food.md#noon_liqueur) | 음식(야영 보급) | 일반 | 6 |
-| [아이스 와인](../07_Item_and_Equipment_Database/item_food.md#ice_wine) | 음식(야영 보급) | 일반 | 6 |
-| [뱃사람 위스키](../07_Item_and_Equipment_Database/item_food.md#sailors_whiskey) | 음식(야영 보급) | 일반 | 6 |
-| [빈티지 진판델](../07_Item_and_Equipment_Database/item_food.md#vintage_zinfandel) | 음식(야영 보급) | 일반 | 6 |
-| [용 볼빛 로제](../07_Item_and_Equipment_Database/item_food.md#dragon_blush_wine) | 음식(야영 보급) | 일반 | 6 |
-| [디저트 와인](../07_Item_and_Equipment_Database/item_food.md#dessert_wine) | 음식(야영 보급) | 일반 | 4 |
-| [와인](../07_Item_and_Equipment_Database/item_food.md#wine) | 음식(야영 보급) | 일반 | 4 |
-| [황혼 와인](../07_Item_and_Equipment_Database/item_food.md#dusk_wine) | 음식(야영 보급) | 일반 | 1 |
-| [늪지 와인](../07_Item_and_Equipment_Database/item_food.md#marsh_wine) | 음식(야영 보급) | 일반 | 1 |
-| [싸구려 진판델](../07_Item_and_Equipment_Database/item_food.md#cheap_zinfandel) | 음식(야영 보급) | 일반 | 1 |
-| [치료 물약](../07_Item_and_Equipment_Database/item_potion.md#remedial_potion) | 물약 | 고급 | 25 |
-| [산 저항의 영약](../07_Item_and_Equipment_Database/item_potion.md#elixir_of_acid_resistance) | 물약 | 일반 | 10 |
-| [광휘 저항의 영약](../07_Item_and_Equipment_Database/item_potion.md#elixir_of_radiant_resistance) | 물약 | 일반 | 10 |
-| [황토 젤리 점액](../07_Item_and_Equipment_Database/item_gear.md#ochre_jelly_slime) | 도구·잡화 | 일반 | 10 |
-| [번개 줄기](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_lightning) | 도구·잡화 | 일반 | 10 |
-| [울리는 천둥 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_roaring_thunder) | 도구·잡화 | 고급 | 20 |
-| [비탄의 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_sorrow) | 도구·잡화 | 고급 | 20 |
-| [꿰뚫는 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_piercing) | 도구·잡화 | 일반 | 10 |
-| [미늘 화살](../07_Item_and_Equipment_Database/item_gear.md#barbed_arrow) | 도구·잡화 | 일반 | 10 |
-| [야수 처치 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_beast_slaying) | 도구·잡화 | 고급 | 20 |
-| [구조물 처치 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_construct_slaying) | 도구·잡화 | 고급 | 10 |
-| [원소 처치 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_elemental_slaying) | 도구·잡화 | 고급 | 20 |
-| [주문 두루마리: 산성 화살](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_acid_arrow) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 원조](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_aid) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 망자 조종](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_animate_dead) | 주문 두루마리 | 고급 | 140 |
-| [주문 두루마리: 비전 자물쇠](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_arcane_lock) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 액운](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_bane) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 희망의 등불](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_beacon_of_hope) | 주문 두루마리 | 고급 | 140 |
-| [주문 두루마리: 실명/난청](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_blindness_deafness) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 점멸](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_blink) | 주문 두루마리 | 고급 | 140 |
-| [주문 두루마리: 흐릿함](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_blur) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 불타는 손길](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_burning_hands) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 감정 진정](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_calm_emotions) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 인간형 매혹](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_charm_person) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 오색 보주](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_chromatic_orb) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 색채 분사](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_color_spray) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 명령](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_command) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 주문 방해](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_counterspell) | 주문 두루마리 | 고급 | 140 |
-| [주문 두루마리: 물 생성 또는 제거](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_create_or_destroy_water) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 암흑](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_darkness) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 암시야](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_darkvision) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 생각 탐지](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_detect_thoughts) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 변장](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_disguise_self) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 능력 강화](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_enhance_ability) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 확대/축소](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_enlarge_reduce) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 신속 후퇴](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_expeditious_retreat) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 거짓 목숨](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_false_life) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 공포](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_fear) | 주문 두루마리 | 고급 | 140 |
-| [주문 두루마리: 깃털 낙하](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_feather_fall) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 소환수 찾기](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_find_familiar) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 화염 구체](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_flaming_sphere) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 안개 구름](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_fog_cloud) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 결계 문양](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_glyph_of_warding) | 주문 두루마리 | 고급 | 140 |
-| [주문 두루마리: 기름칠](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_grease) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 유도 화살](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_guiding_bolt) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 돌풍](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_gust_of_wind) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 가속](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_haste) | 주문 두루마리 | 고급 | 140 |
-| [주문 두루마리: 치유의 단어](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_healing_word) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 지옥의 질책](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_hellish_rebuke) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 끔찍한 웃음](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_hideous_laughter) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 인간형 포박](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_hold_person) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 얼음 칼](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_ice_knife) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 상처 유발](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_inflict_wounds) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 투명화](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_invisibility) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 개방](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_knock) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 번개 줄기](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_lightning_bolt) | 주문 두루마리 | 고급 | 140 |
-| [주문 두루마리: 활보](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_longstrider) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 마법사 갑옷](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_mage_armor) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 마법 무기](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_magic_weapon) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 다중 치유의 단어](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_mass_healing_word) | 주문 두루마리 | 고급 | 140 |
-| [주문 두루마리: 거울 분신](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_mirror_image) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 신출귀몰](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_pass_without_trace) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 치유의 기도](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_prayer_of_healing) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 에너지 보호](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_protection_from_energy) | 주문 두루마리 | 고급 | 140 |
-| [주문 두루마리: 선악 보호](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_protection_from_evil_and_good) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 약화 광선](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_ray_of_enfeeblement) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 저주 해제](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_remove_curse) | 주문 두루마리 | 고급 | 140 |
-| [주문 두루마리: 작열 광선](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_scorching_ray) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 투명체 감지](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_see_invisibility) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 산산조각](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_shatter) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 신앙의 방패](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_shield_of_faith) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 진눈깨비 폭풍](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_sleet_storm) | 주문 두루마리 | 고급 | 140 |
-| [주문 두루마리: 감속](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_slow) | 주문 두루마리 | 고급 | 140 |
-| [주문 두루마리: 동물과 대화](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_speak_with_animals) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 망자와 대화](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_speak_with_dead) | 주문 두루마리 | 고급 | 140 |
-| [주문 두루마리: 영혼 수호자](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_spirit_guardians) | 주문 두루마리 | 고급 | 140 |
-| [주문 두루마리: 영적 무기](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_spiritual_weapon) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 악취 구름](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_stinking_cloud) | 주문 두루마리 | 고급 | 140 |
-| [주문 두루마리: 천둥파](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_thunderwave) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 흡혈의 손길](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_vampiric_touch) | 주문 두루마리 | 고급 | 140 |
-| [주문 두루마리: 수호의 결속](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_warding_bond) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 거미줄](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_web) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 사냥꾼의 표식](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_hunters_mark) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 맛있는 열매](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_goodberry) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 가시밭](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_spike_growth) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 신성한 강타](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_divine_smite) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 작열의 강타](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_searing_smite) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 불협화음의 속삭임](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_dissonant_whispers) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 저주](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_hex) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 검은 촉수](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_black_tentacles) | 주문 두루마리 | 희귀 | 200 |
-| [주문 두루마리: 죽음 방비](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_death_ward) | 주문 두루마리 | 희귀 | 200 |
-| [주문 두루마리: 화염 방패](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_fire_shield) | 주문 두루마리 | 희귀 | 200 |
-| [주문 두루마리: 자유 이동](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_freedom_of_movement) | 주문 두루마리 | 희귀 | 200 |
-| [주문 두루마리: 환영 살해자](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_phantasmal_killer) | 주문 두루마리 | 희귀 | 200 |
-| [주문 두루마리: 바위 피부](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_stoneskin) | 주문 두루마리 | 희귀 | 200 |
-| [주문 두루마리: 화염 벽](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_wall_of_fire) | 주문 두루마리 | 희귀 | 200 |
-| [주문 두루마리: 숲 정령 소환](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_conjure_woodland_beings) | 주문 두루마리 | 희귀 | 200 |
-| [주문 두루마리: 죽음의 구름](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_cloudkill) | 주문 두루마리 | 희귀 | 290 |
-| [주문 두루마리: 선악 해제](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_dispel_evil_and_good) | 주문 두루마리 | 희귀 | 290 |
-| [주문 두루마리: 화염 일격](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_flame_strike) | 주문 두루마리 | 희귀 | 290 |
-| [주문 두루마리: 괴물 포박](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_hold_monster) | 주문 두루마리 | 희귀 | 290 |
-| [주문 두루마리: 곤충 떼](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_insect_plague) | 주문 두루마리 | 희귀 | 290 |
-| [주문 두루마리: 다중 상처 치료](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_mass_cure_wounds) | 주문 두루마리 | 희귀 | 290 |
-| [주문 두루마리: 서리 갑주](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_rime_mantle) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 결투 강요](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_binding_challenge) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 분노 일격](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_wrath_strike) | 주문 두루마리 | 일반 | 50 |
-| [주문 두루마리: 광휘 낙인](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_radiant_brand) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 칼날 회오리](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_whirling_blades) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 광기의 관](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_maddening_crown) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 매료](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_enthrall) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 화염 검](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_flame_blade) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 금속 가열](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_heat_metal) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 달빛](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_moonbeam) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 환영력](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_phantasmal_force) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 그늘 칼날](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_gloom_blade) | 주문 두루마리 | 고급 | 80 |
-| [주문 두루마리: 섬광 일격](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_glare_strike) | 주문 두루마리 | 고급 | 140 |
-| [주문 두루마리: 낙뢰 소환](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_call_lightning) | 주문 두루마리 | 고급 | 140 |
-| [주문 두루마리: 강철 세례](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_steel_barrage) | 주문 두루마리 | 고급 | 140 |
-| [주문 두루마리: 열성의 망토](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_zealots_mantle) | 주문 두루마리 | 고급 | 140 |
-| [주문 두루마리: 죽은 듯한 잠](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_deathly_repose) | 주문 두루마리 | 고급 | 140 |
-| [주문 두루마리: 허공의 굶주림](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_void_hunger) | 주문 두루마리 | 고급 | 140 |
-| [주문 두루마리: 폭풍 화살](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_storm_arrow) | 주문 두루마리 | 고급 | 140 |
-| [주문 두루마리: 식물 성장](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_plant_growth) | 주문 두루마리 | 고급 | 140 |
-| [주문 두루마리: 휘감는 덩굴](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_strangling_vine) | 주문 두루마리 | 희귀 | 200 |
-| [주문 두루마리: 정신 충격 일격](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_mind_jolt_strike) | 주문 두루마리 | 희귀 | 200 |
-| [주문 두루마리: 추방 일격](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_exile_strike) | 주문 두루마리 | 희귀 | 290 |
 | [간장 한 국자](../07_Item_and_Equipment_Database/item_misc.md#soy_dregs) | 이야기 물건 | 일반 | 0 |
-| [꺼지지 않는 불씨](../07_Item_and_Equipment_Database/item_material.md#ember_core) | 연금술 재료 | 일반 | 9 |
-| [흐르는 물방울](../07_Item_and_Equipment_Database/item_material.md#water_core) | 연금술 재료 | 일반 | 9 |
-| [두근거리는 돌](../07_Item_and_Equipment_Database/item_material.md#earth_core) | 연금술 재료 | 일반 | 9 |
-| [낫](../07_Item_and_Equipment_Database/basic_weapons_armor.md#sickle) | simple_melee | — | 10 |
-| [다트](../07_Item_and_Equipment_Database/basic_weapons_armor.md#dart) | simple_ranged | — | 0.05 |
-| [전투도끼](../07_Item_and_Equipment_Database/basic_weapons_armor.md#battleaxe) | martial_melee | — | 50 |
-| [도리깨](../07_Item_and_Equipment_Database/basic_weapons_armor.md#flail) | martial_melee | — | 50 |
-| [글레이브](../07_Item_and_Equipment_Database/basic_weapons_armor.md#glaive) | martial_melee | — | 65 |
-| [대형 망치](../07_Item_and_Equipment_Database/basic_weapons_armor.md#maul) | martial_melee | — | 30 |
-| [모닝스타](../07_Item_and_Equipment_Database/basic_weapons_armor.md#morningstar) | martial_melee | — | 50 |
-| [장창](../07_Item_and_Equipment_Database/basic_weapons_armor.md#pike) | martial_melee | — | 20 |
-| [레이피어](../07_Item_and_Equipment_Database/basic_weapons_armor.md#rapier) | martial_melee | — | 65 |
-| [전쟁 곡괭이](../07_Item_and_Equipment_Database/basic_weapons_armor.md#war_pick) | martial_melee | — | 50 |
-| [징 박은 가죽 갑옷](../07_Item_and_Equipment_Database/basic_weapons_armor.md#studded_leather_armor) | light | — | 100 |
-| [생가죽 갑옷](../07_Item_and_Equipment_Database/basic_weapons_armor.md#hide_armor) | medium | — | 60 |
-| [흉갑](../07_Item_and_Equipment_Database/basic_weapons_armor.md#breastplate) | medium | — | 100 |
-| [반판금 갑옷](../07_Item_and_Equipment_Database/basic_weapons_armor.md#half_plate_armor) | medium | — | 180 |
-| [고리 갑옷](../07_Item_and_Equipment_Database/basic_weapons_armor.md#ring_mail) | heavy | — | 100 |
-| [사슬 갑옷](../07_Item_and_Equipment_Database/basic_weapons_armor.md#chain_mail) | heavy | — | 130 |
-| [부목 갑옷](../07_Item_and_Equipment_Database/basic_weapons_armor.md#splint_armor) | heavy | — | 240 |
-| [판금 갑옷](../07_Item_and_Equipment_Database/basic_weapons_armor.md#plate_armor) | heavy | — | 400 |

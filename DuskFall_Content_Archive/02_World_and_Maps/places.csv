@@ -1,32 +1,33 @@
 ﻿map,place,kind,name,name_from,cells,npcs,enemies,examines,objects,traps,secrets,events,source
-amber_fields,entry,zone,저녁 안으로,발견 이름,352,,,border_gone,,,,,data/maps/amber_fields.json:2469
-amber_fields,mill,house,물방앗간,집 도면 메모,99,lis_mill rowan_mill denna_mill halda ose ida bors mill_refugee_0 mill_refugee_1 per_neighbor yuni_mill mio_mother mio,,mill_wheel,mill_door mill_sluice mill_hoist mill_water,,,,data/maps/amber_fields.json:1480
-amber_fields,house_chapter,house,출장 수도원 예배당,집 도면 메모,104,orel house_monk_0 house_monk_1,,chapter_register,house_offering_box chapter_oil,,,,data/maps/amber_fields.json:1834
-amber_fields,ashcloak_camp,zone,재망토 야영지,발견 이름,1374,marok ashcloak_camp_0 ashcloak_camp_1 ashcloak_camp_2 ashcloak_camp_3,,oil_chute_look crater_lip_look camp_boats,ashcloak_oil_a ashcloak_oil_b ashcloak_chest ashcloak_keg_a ashcloak_keg_b oil_chute ashcloak_armory,,,encounter:af_ashcloak_camp,data/maps/amber_fields.json:2472
-amber_fields,ashcloak_hunt,zone,,,320,hunt_scout_0 hunt_scout_1 hunt_scout_2 hunt_avenger_0 hunt_avenger_1 hunt_avenger_2 hunt_avenger_3 hunt_avenger_4,,canyon_rocks canyon_boulders_look,canyon_boulder_w canyon_wedge_w canyon_boulder_e canyon_wedge_e,,,dialogue:ashcloak_hunt encounter:af_ashcloak_hunt,data/maps/amber_fields.json:2473
-amber_fields,crater,zone,떨어진 해 구덩이,발견 이름,1242,crater_scout_0 crater_ally_0 crater_scout_1 crater_ally_1,crater_wraith_0 crater_wraith_1 crater_wraith_2 crater_wraith_3,fallen_sunshard crater_lip_look,sun_shard_0 sun_shard_1 sun_shard_2 sun_shard_3,crater_ember,,cutscene:fields_crater encounter:af_crater,data/maps/amber_fields.json:2474
-amber_fields,stillvale,zone,고요골,발견 이름,1176,rowena stillvale_0 stillvale_1 stillvale_2 stillvale_3 stillvale_4 stillvale_5,,stillvale_rules stillvale_floor_look stillvale_table drag_road,stillvale_larder stillvale_cellar_box stillvale_rain_0 stillvale_rain_1 stillvale_rain_2,,,,data/maps/amber_fields.json:1484
-amber_fields,debt_ambush,zone,,,288,fenel debt_0 debt_1 debt_2 debt_3,,,debt_cart_box,,,dialogue:debt_collector encounter:af_debt,data/maps/amber_fields.json:2476
-amber_fields,field_wraiths_a,zone,,,624,field_wraith_a_2,field_wraith_a_0 field_wraith_a_1,garden_petals,,,,,data/maps/amber_fields.json:2477
-amber_fields,field_wraiths_b,zone,,,1050,,field_wraith_b_0 field_wraith_b_1 field_wraith_b_2 field_wraith_b_3 field_wyvern,hung_arrows,field_lamp_a field_lamp_b field_lamp_c,field_noon_plate,,encounter:af_wraiths_b,data/maps/amber_fields.json:2478
-amber_fields,lamps,zone,꺼진 등불 길,발견 이름,272,lamp_shade_2,lamp_shade_0 lamp_shade_1 lamp_shade_3,bent_lamp,dead_lamp_0 dead_lamp_1 dead_lamp_2 dead_lamp_3 dead_lamp_4,,,encounter:af_lamps,data/maps/amber_fields.json:2479
-amber_fields,feran,zone,,,49,feran,,feran_wife,,,,dialogue:orso_toll,data/maps/amber_fields.json:1236
-amber_fields,royal_road,zone,멈춘 축제 행렬,발견 이름,304,rr_house_0 rr_house_3 rr_house_4 rr_ashcloak_0 rr_ashcloak_1 rr_ashcloak_2 rr_ashcloak_3 rr_ashcloak_4 rr_ashcloak_5 rr_hound_0 rr_hound_late_0,rr_house_1 rr_house_2 rr_hound_1 rr_hound_2 rr_hound_late_1 rr_hound_late_2,festival_cart,royal_lamp_0 royal_lamp_1 royal_lamp_2,,,encounter:af_royal_road,data/maps/amber_fields.json:2481
-amber_fields,hill,zone,점등인의 언덕,발견 이름,120,,,,,,,dialogue:lamplighter_bells,data/maps/amber_fields.json:2482
-amber_fields,calledan_gate,zone,,,32,,,,,,,dialogue:calledan_threshold,data/maps/amber_fields.json:2483
-amber_fields,river_under,floor,굳은 강 밑,층 이름,1700,,,river_ceiling river_bed_note,river_chest river_crate,,,,data/maps/amber_fields.json:2484
-amber_fields,sun_rift,zone,해가 쪼갠 틈,발견 이름,392,,,rift_edge,,,,,data/maps/amber_fields.json:2485
+amber_fields,af_ember,zone,타는 두렁,발견 이름,143,,af_ember_0,af_ember_sign,af_ember_crate,,,encounter:af_ember,data/maps/amber_fields.json:2470
+amber_fields,entry,zone,저녁 안으로,발견 이름,352,,,border_gone,,,,,data/maps/amber_fields.json:2471
+amber_fields,mill,house,물방앗간,집 도면 메모,99,lis_mill rowan_mill denna_mill halda ose ida bors mill_refugee_0 mill_refugee_1 per_neighbor yuni_mill mio_mother mio,,mill_wheel,mill_door mill_sluice mill_hoist mill_water,,,,data/maps/amber_fields.json:1481
+amber_fields,house_chapter,house,출장 수도원 예배당,집 도면 메모,104,orel house_monk_0 house_monk_1,,chapter_register,house_offering_box chapter_oil,,,,data/maps/amber_fields.json:1835
+amber_fields,ashcloak_camp,zone,재망토 야영지,발견 이름,1374,marok ashcloak_camp_0 ashcloak_camp_1 ashcloak_camp_2 ashcloak_camp_3,,oil_chute_look crater_lip_look camp_boats,ashcloak_oil_a ashcloak_oil_b ashcloak_chest ashcloak_keg_a ashcloak_keg_b oil_chute ashcloak_armory,,,encounter:af_ashcloak_camp,data/maps/amber_fields.json:2474
+amber_fields,ashcloak_hunt,zone,,,320,hunt_scout_0 hunt_scout_1 hunt_scout_2 hunt_avenger_0 hunt_avenger_1 hunt_avenger_2 hunt_avenger_3 hunt_avenger_4,,canyon_rocks canyon_boulders_look,canyon_boulder_w canyon_wedge_w canyon_boulder_e canyon_wedge_e,,,dialogue:ashcloak_hunt encounter:af_ashcloak_hunt,data/maps/amber_fields.json:2475
+amber_fields,crater,zone,떨어진 해 구덩이,발견 이름,1242,crater_scout_0 crater_ally_0 crater_scout_1 crater_ally_1,crater_wraith_0 crater_wraith_1 crater_wraith_2 crater_wraith_3,fallen_sunshard crater_lip_look,sun_shard_0 sun_shard_1 sun_shard_2 sun_shard_3,crater_ember,,cutscene:fields_crater encounter:af_crater,data/maps/amber_fields.json:2476
+amber_fields,stillvale,zone,고요골,발견 이름,1176,rowena stillvale_0 stillvale_1 stillvale_2 stillvale_3 stillvale_4 stillvale_5,,stillvale_rules stillvale_floor_look stillvale_table drag_road,stillvale_larder stillvale_cellar_box stillvale_rain_0 stillvale_rain_1 stillvale_rain_2,,,,data/maps/amber_fields.json:1485
+amber_fields,debt_ambush,zone,,,288,fenel debt_0 debt_1 debt_2 debt_3,,,debt_cart_box,,,dialogue:debt_collector encounter:af_debt,data/maps/amber_fields.json:2478
+amber_fields,field_wraiths_a,zone,,,624,field_wraith_a_2,field_wraith_a_0 field_wraith_a_1,garden_petals,,,,,data/maps/amber_fields.json:2479
+amber_fields,field_wraiths_b,zone,,,1050,,field_wraith_b_0 field_wraith_b_1 field_wraith_b_2 field_wraith_b_3 field_wyvern,hung_arrows,field_lamp_a field_lamp_b field_lamp_c,field_noon_plate,,encounter:af_wraiths_b,data/maps/amber_fields.json:2480
+amber_fields,lamps,zone,꺼진 등불 길,발견 이름,272,lamp_shade_2,lamp_shade_0 lamp_shade_1 lamp_shade_3,bent_lamp,dead_lamp_0 dead_lamp_1 dead_lamp_2 dead_lamp_3 dead_lamp_4,,,encounter:af_lamps,data/maps/amber_fields.json:2481
+amber_fields,feran,zone,,,49,feran,,feran_wife,,,,dialogue:orso_toll,data/maps/amber_fields.json:1237
+amber_fields,royal_road,zone,멈춘 축제 행렬,발견 이름,304,rr_house_0 rr_house_3 rr_house_4 rr_ashcloak_0 rr_ashcloak_1 rr_ashcloak_2 rr_ashcloak_3 rr_ashcloak_4 rr_ashcloak_5 rr_hound_0 rr_hound_late_0,rr_house_1 rr_house_2 rr_hound_1 rr_hound_2 rr_hound_late_1 rr_hound_late_2,festival_cart,royal_lamp_0 royal_lamp_1 royal_lamp_2,,,encounter:af_royal_road,data/maps/amber_fields.json:2483
+amber_fields,hill,zone,점등인의 언덕,발견 이름,120,,,,,,,dialogue:lamplighter_bells,data/maps/amber_fields.json:2484
+amber_fields,calledan_gate,zone,,,32,,,,,,,dialogue:calledan_threshold,data/maps/amber_fields.json:2485
+amber_fields,river_under,floor,굳은 강 밑,층 이름,1700,,,river_ceiling river_bed_note,river_chest river_crate,,,,data/maps/amber_fields.json:2486
+amber_fields,sun_rift,zone,해가 쪼갠 틈,발견 이름,392,,,rift_edge,,,,,data/maps/amber_fields.json:2487
 amber_fields,stillvale_long_f2,floor,고요골 집 2층,층 이름,90,,,,,,,,data/maps/amber_fields.json:1
 amber_fields,mill_f2,floor,물방앗간 2층,층 이름,99,,,,,,,,data/maps/amber_fields.json:1
 amber_fields,stillvale_tile_f2,floor,붉은 기와집 2층,층 이름,70,,,,,,,,data/maps/amber_fields.json:1
 amber_fields,stillvale_low_cellar,floor,저장고,층 이름,64,,,,,,,,data/maps/amber_fields.json:1
 amber_fields,house_chapter_f2,floor,종탑 다락,층 이름,104,,,,,,,,data/maps/amber_fields.json:1
-amber_fields,stillvale_long,house,고요골 집,집 도면 메모,90,,,stillvale_table,,,,,data/maps/amber_fields.json:1534
-amber_fields,stillvale_loft_a,house,고요골 집,집 도면 메모,72,,,,stillvale_rain_0,,,,data/maps/amber_fields.json:1644
-amber_fields,stillvale_tile,house,고요골 집,집 도면 메모,70,,,,,,,,data/maps/amber_fields.json:1677
-amber_fields,stillvale_gable,house,고요골 집,집 도면 메모,70,,,,,,,,data/maps/amber_fields.json:1726
-amber_fields,stillvale_rotten,house,고요골 집,집 도면 메모,70,,,stillvale_floor_look,stillvale_larder stillvale_cellar_box,,,,data/maps/amber_fields.json:1757
-amber_fields,stillvale_low,house,고요골 집,집 도면 메모,64,,,,,,,,data/maps/amber_fields.json:1785
+amber_fields,stillvale_long,house,고요골 집,집 도면 메모,90,,,stillvale_table,,,,,data/maps/amber_fields.json:1535
+amber_fields,stillvale_loft_a,house,고요골 집,집 도면 메모,72,,,,stillvale_rain_0,,,,data/maps/amber_fields.json:1645
+amber_fields,stillvale_tile,house,고요골 집,집 도면 메모,70,,,,,,,,data/maps/amber_fields.json:1678
+amber_fields,stillvale_gable,house,고요골 집,집 도면 메모,70,,,,,,,,data/maps/amber_fields.json:1727
+amber_fields,stillvale_rotten,house,고요골 집,집 도면 메모,70,,,stillvale_floor_look,stillvale_larder stillvale_cellar_box,,,,data/maps/amber_fields.json:1758
+amber_fields,stillvale_low,house,고요골 집,집 도면 메모,64,,,,,,,,data/maps/amber_fields.json:1786
 amber_fields,_outside,outside,구역 밖,,0,gd_jon gd_ruo,,moment_harvester moment_postman moment_lovers moment_child moment_priest moment_soldier frozen_letter wave_look small_prints far_fall lent_market_sign frozen_track,,,,,
 amber_garden,garden,zone,호박 정원,발견 이름,812,keeper_lisea keeper_first keeper_second keeper_third keeper_grandson keeper_teacher,,base_lisea base_first base_second base_third base_grandson base_teacher still_petal still_pond stone_chair fallen_wall arbor_vines,arbor_chest,,,encounter:ag_keepers,data/maps/amber_garden.json:188
 amber_garden,chair,zone,,,49,,,stone_chair,,,,dialogue:garden_vesperon,data/maps/amber_garden.json:189
@@ -35,29 +36,31 @@ amber_garden,memory_table,zone,멈춘 저녁상,발견 이름,180,,,supper_table
 amber_garden,memory_cradle,zone,흔들리지 않는 요람,발견 이름,169,,,still_cradle,,,,,data/maps/amber_garden.json:192
 amber_garden,memory_throne,zone,이름을 읽던 자리,발견 이름,208,,,name_rolls,,,,,data/maps/amber_garden.json:193
 amber_garden,memory_last,zone,그가 보여 주지 않은 방,발견 이름,121,,,last_bed,last_room_box,,,,data/maps/amber_garden.json:194
-ashbrook_vale,red_door,zone,빨간 문 집,발견 이름,32,bean mariel_home winny_door,,red_door_look,,,,dialogue:sq_winny_home,data/maps/ashbrook_vale.json:1449
-ashbrook_vale,south_road,zone,골짜기 남쪽 길목,이동 지점,400,torvan grushak hamon shrine_dead_d shrine_dead_e,road_gob_a road_gob_b road_gob_c,hamon_note caravan_wreck caravan_packs road_tracks,wagon_chest oil_barrel,,,,data/maps/ashbrook_vale.json:1450
-ashbrook_vale,farm,zone,불탄 농가,발견 이름,952,farm_settler_a farm_settler_b farm_settler_c,farm_wolf_a farm_wolf_c,farm_ashes farm_cellar,farm_crate oil_barrel farm_water_a farm_water_b farm_hayhoist,,,encounter:av_farm,data/maps/ashbrook_vale.json:1421
-ashbrook_vale,toll,zone,다리 통행소,발견 이름,952,toll_boss tis,toll_bandit_a,toll_board toll_loot,toll_chest oil_barrel toll_gate_load toll_keg toll_water,,,encounter:av_toll,data/maps/ashbrook_vale.json:1452
-ashbrook_vale,hollow,zone,고블린 움푹 땅,발견 이름,1406,hollow_boss,hollow_goblin_a hollow_lookout,hollow_boulder_look rib_hall_look,hollow_stash oil_barrel hollow_boulder hollow_wedge hollow_keg hollow_rocknet,,,cutscene:vale_hollow encounter:av_hollow,data/maps/ashbrook_vale.json:1419
-ashbrook_vale,tower,zone,무너진 감시탑,발견 이름,1445,tower_captain,tower_bandit_a,tower_statue tower_undercroft_look,tower_chest tower_boulder tower_wedge undercroft_cache,,,encounter:av_tower,data/maps/ashbrook_vale.json:1422
-ashbrook_vale,grove,zone,거미 숲,발견 이름,773,,grove_spider_a grove_spider_b,dusk_wolf_corpse trapper_mark,lost_pack grove_cocoon_a grove_cocoon_b trapper_oil,grove_snare trapper_trap_a trapper_trap_b,,encounter:av_grove,data/maps/ashbrook_vale.json:1420
-ashbrook_vale,shrine,zone,길가 사당,발견 이름,600,bean_shrine winny_shrine bruna shrine_dead_a shrine_dead_b shrine_dead_c shrine_dead_d shrine_dead_e shrine_dead_f,,isern_line_a shrine_register,shrine_lamp_a shrine_lamp_b shrine_lamp_c,,,,data/maps/ashbrook_vale.json:1456
-ashbrook_vale,hawk_rock,zone,매바위 고원,발견 이름,422,,,hawk_cairn,hawk_cache,,,,data/maps/ashbrook_vale.json:1457
-ashbrook_vale,spider_den,floor,거미 굴,층 이름,1428,,,den_victim,den_egg_cache den_cocoon,den_web_snare,,,data/maps/ashbrook_vale.json:2357
-ashbrook_vale,farm_cellar,floor,농가 지하실,층 이름,308,mariel_cellar,,cellar_mushrooms,cellar_shelf,,,,data/maps/ashbrook_vale.json:1929
+ashbrook_vale,av_kobolds,zone,코볼트 굴 앞,발견 이름,143,,av_kobolds_3 av_kobolds_2 av_kobolds_1 av_kobolds_0,av_kobolds_sign,av_kobolds_crate,,,encounter:av_kobolds,data/maps/ashbrook_vale.json:1453
+ashbrook_vale,red_door,zone,빨간 문 집,발견 이름,32,bean mariel_home winny_door,,red_door_look,,,,dialogue:sq_winny_home,data/maps/ashbrook_vale.json:1454
+ashbrook_vale,south_road,zone,골짜기 남쪽 길목,이동 지점,400,torvan grushak hamon shrine_dead_d shrine_dead_e,road_gob_a road_gob_b road_gob_c,hamon_note caravan_wreck caravan_packs road_tracks,wagon_chest oil_barrel,,,,data/maps/ashbrook_vale.json:1455
+ashbrook_vale,farm,zone,불탄 농가,발견 이름,952,farm_settler_a farm_settler_b farm_settler_c,farm_wolf_a farm_wolf_c,farm_ashes farm_cellar,farm_crate oil_barrel farm_water_a farm_water_b farm_hayhoist,,,encounter:av_farm,data/maps/ashbrook_vale.json:1425
+ashbrook_vale,toll,zone,다리 통행소,발견 이름,952,toll_boss tis,toll_bandit_a,toll_board toll_loot,toll_chest oil_barrel toll_gate_load toll_keg toll_water,,,encounter:av_toll,data/maps/ashbrook_vale.json:1457
+ashbrook_vale,hollow,zone,고블린 움푹 땅,발견 이름,1406,hollow_boss,hollow_goblin_a hollow_lookout,hollow_boulder_look rib_hall_look,hollow_stash oil_barrel hollow_boulder hollow_wedge hollow_keg hollow_rocknet,,,cutscene:vale_hollow encounter:av_hollow,data/maps/ashbrook_vale.json:1423
+ashbrook_vale,tower,zone,무너진 감시탑,발견 이름,1445,tower_captain,tower_bandit_a,tower_statue tower_undercroft_look,tower_chest tower_boulder tower_wedge undercroft_cache,,,encounter:av_tower,data/maps/ashbrook_vale.json:1426
+ashbrook_vale,grove,zone,거미 숲,발견 이름,773,,grove_spider_a grove_spider_b,dusk_wolf_corpse trapper_mark,lost_pack grove_cocoon_a grove_cocoon_b trapper_oil,grove_snare trapper_trap_a trapper_trap_b,,encounter:av_grove,data/maps/ashbrook_vale.json:1424
+ashbrook_vale,shrine,zone,길가 사당,발견 이름,600,bean_shrine winny_shrine bruna shrine_dead_a shrine_dead_b shrine_dead_c shrine_dead_d shrine_dead_e shrine_dead_f,,isern_line_a shrine_register,shrine_lamp_a shrine_lamp_b shrine_lamp_c,,,,data/maps/ashbrook_vale.json:1461
+ashbrook_vale,hawk_rock,zone,매바위 고원,발견 이름,422,,,hawk_cairn,hawk_cache,,,,data/maps/ashbrook_vale.json:1462
+ashbrook_vale,spider_den,floor,거미 굴,층 이름,1428,,,den_victim,den_egg_cache den_cocoon,den_web_snare,,,data/maps/ashbrook_vale.json:2366
+ashbrook_vale,farm_cellar,floor,농가 지하실,층 이름,308,mariel_cellar,,cellar_mushrooms,cellar_shelf,,,,data/maps/ashbrook_vale.json:1936
 ashbrook_vale,red_door_house,house,위니의 집,집 도면 메모,60,winny_in,,haslow_room,,,,,data/maps/ashbrook_vale.json:4
 ashbrook_vale,_outside,outside,구역 밖,,0,magpie_mother midge felik winny isern brek,,bean_barking border_stone isern_line_b isern_line_c bellhollow_sign,overlook_cache,switchback_rockfall,,,
-calledan,gate_yard,zone,칼레단 성문 마당,발견 이름,360,procession_0 procession_1 procession_2 gd_mira gd_osk gd_teo inn_elder,,feast_board,gate_crate,,,,data/maps/calledan.json:3261
-calledan,festival_street,zone,축제 거리,발견 이름,714,march_0 march_1 march_2 fest_wraith_2,fest_wraith_0 fest_wraith_1 fest_wraith_3 fest_wraith_4 fest_wraith_5,drunk_ex father_ex old_woman_ex orso_mother_ex,fest_torch_a fest_torch_b fest_torch_c fest_torch_d,festival_powder,,encounter:ca_festival,data/maps/calledan.json:3262
-calledan,orso_mother_spot,zone,,,30,,,orso_mother_ex,,,,dialogue:orso_mother,data/maps/calledan.json:3263
-calledan,square,zone,축제 광장,발견 이름,1221,marok_square square_knight_0 square_knight_1 square_knight_2 serei_square square_brother_0 square_brother_1 osrel_square square_mage_0 square_mage_1 block_knight_0 block_knight_1 block_knight_2 block_knight_3 block_serei block_priest_0 block_priest_1 block_mage_0 block_mage_1 block_mage_2 dariya_square lm_debtor_square lg_face_havel lg_face_siena lg_face_miro lg_face_dorna lg_face_vera lg_face_pavel lg_face_roen halda fenel_last renna_asks house_asks,,fountain_ex balcony_ex,,,,dialogue:calledan_factions encounter:ca_square,data/maps/calledan.json:3264
-calledan,observatory_quarter,zone,천문원 구역,발견 이름,486,calm_mage_0 calm_mage_1 calm_mage_2,obs_mage_0 obs_mage_1 obs_mage_2 obs_mage_3 obs_mage_4,,obs_board_a obs_board_b obs_board_c obs_board_d obs_board_e,quarter_ward,,encounter:ca_observatory,data/maps/calledan.json:3265
-calledan,arrival_talk,zone,,,98,procession_0 procession_2 gd_mira,,,,,,dialogue:calledan_arrival,data/maps/calledan.json:3266
-calledan,gate_square,zone,해시계탑 정문 광장,발견 이름,1440,lamplighter gate_shade_0 gate_shade_1 gate_shade_2 gate_shade_3 odric gate_brother_0 gate_brother_1 gate_knight_0 gate_knight_1 gate_knight_2 gate_knight_3 dariya_gate lm_debtor_gate,,sun_dial_ex great_lamp_ex,gate_lamp_a gate_lamp_b gate_lamp_c gate_lamp_d gate_lamp_e gate_lamp_f gate_lamp_g gate_plaza_crate,,,cutscene:calledan_gate encounter:gt_lamplighter,data/maps/calledan.json:3267
-calledan,queen_garden,zone,왕비의 뜰,발견 이름,931,,,queen_stone,garden_chest,,,,data/maps/calledan.json:3268
-calledan,west_gate_tower_yard,zone,,,204,,,tower_shut gaol_well_look,,,,dialogue:lg_well,data/maps/calledan.json:3269
-calledan,lamp_front,zone,,,575,lamplighter gate_shade_0 gate_shade_1 gate_shade_2 gate_shade_3 odric gate_brother_0 gate_brother_1 gate_knight_0 gate_knight_1,,sun_dial_ex great_lamp_ex,,,,dialogue:gnomon_gate,data/maps/calledan.json:3270
+calledan,ca_devil,zone,등 꺼진 뒷마당,발견 이름,143,,ca_devil_0,ca_devil_sign,ca_devil_chest,,,encounter:ca_devil,data/maps/calledan.json:3261
+calledan,gate_yard,zone,칼레단 성문 마당,발견 이름,360,procession_0 procession_1 procession_2 gd_mira gd_osk gd_teo inn_elder,,feast_board,gate_crate,,,,data/maps/calledan.json:3262
+calledan,festival_street,zone,축제 거리,발견 이름,714,march_0 march_1 march_2 fest_wraith_2,fest_wraith_0 fest_wraith_1 fest_wraith_3 fest_wraith_4 fest_wraith_5,drunk_ex father_ex old_woman_ex orso_mother_ex,fest_torch_a fest_torch_b fest_torch_c fest_torch_d,festival_powder,,encounter:ca_festival,data/maps/calledan.json:3263
+calledan,orso_mother_spot,zone,,,30,,,orso_mother_ex,,,,dialogue:orso_mother,data/maps/calledan.json:3264
+calledan,square,zone,축제 광장,발견 이름,1221,marok_square square_knight_0 square_knight_1 square_knight_2 serei_square square_brother_0 square_brother_1 osrel_square square_mage_0 square_mage_1 block_knight_0 block_knight_1 block_knight_2 block_knight_3 block_serei block_priest_0 block_priest_1 block_mage_0 block_mage_1 block_mage_2 dariya_square lm_debtor_square lg_face_havel lg_face_siena lg_face_miro lg_face_dorna lg_face_vera lg_face_pavel lg_face_roen halda fenel_last renna_asks house_asks,,fountain_ex balcony_ex,,,,dialogue:calledan_factions encounter:ca_square,data/maps/calledan.json:3265
+calledan,observatory_quarter,zone,천문원 구역,발견 이름,486,calm_mage_0 calm_mage_1 calm_mage_2,obs_mage_0 obs_mage_1 obs_mage_2 obs_mage_3 obs_mage_4,,obs_board_a obs_board_b obs_board_c obs_board_d obs_board_e,quarter_ward,,encounter:ca_observatory,data/maps/calledan.json:3266
+calledan,arrival_talk,zone,,,98,procession_0 procession_2 gd_mira,,,,,,dialogue:calledan_arrival,data/maps/calledan.json:3267
+calledan,gate_square,zone,해시계탑 정문 광장,발견 이름,1440,lamplighter gate_shade_0 gate_shade_1 gate_shade_2 gate_shade_3 odric gate_brother_0 gate_brother_1 gate_knight_0 gate_knight_1 gate_knight_2 gate_knight_3 dariya_gate lm_debtor_gate,,sun_dial_ex great_lamp_ex,gate_lamp_a gate_lamp_b gate_lamp_c gate_lamp_d gate_lamp_e gate_lamp_f gate_lamp_g gate_plaza_crate,,,cutscene:calledan_gate encounter:gt_lamplighter,data/maps/calledan.json:3268
+calledan,queen_garden,zone,왕비의 뜰,발견 이름,931,,,queen_stone,garden_chest,,,,data/maps/calledan.json:3269
+calledan,west_gate_tower_yard,zone,,,204,,,tower_shut gaol_well_look,,,,dialogue:lg_well,data/maps/calledan.json:3270
+calledan,lamp_front,zone,,,575,lamplighter gate_shade_0 gate_shade_1 gate_shade_2 gate_shade_3 odric gate_brother_0 gate_brother_1 gate_knight_0 gate_knight_1,,sun_dial_ex great_lamp_ex,,,,dialogue:gnomon_gate,data/maps/calledan.json:3271
 calledan,last_cup,house,술집 '마지막 잔',집 도면 메모,120,lc_selma lc_haslow lc_feren lc_corbin lc_gatekeeper,,lc_shutters lc_sign,,,,,data/maps/calledan.json:536
 calledan,inn_common,zone,,,52,inn_halda inn_orel inn_keeper_other inn_elder,,inn_ledger,,,,,data/maps/calledan.json:702
 calledan,tower_foot,zone,,,99,,,west_watch_log,west_stores,,,,data/maps/calledan.json:897
@@ -102,12 +105,13 @@ calledan,ch_yard2,house,뜰 옆 집 2,집 도면 메모,104,,,ch_blade,ch_armore
 calledan,ch_yard3,house,뜰 옆 집 3,집 도면 메모,72,ch_porter,,ch_porter_list,ch_porter_crate,,,,data/maps/calledan.json:3197
 calledan,_outside,outside,구역 밖,,0,march_3 march_4 march_5 fence_ruka,,flower_girl_ex shut_gate,alley_crate alley_chest,,,,
 camp,_outside,outside,구역 밖,,0,rine camp_keeper sayra iren orso,,,,,,,
-charcoal_wood,coal_cellar,floor,숯광,층 이름,416,rud cw_jailer,,,,,,,data/maps/charcoal_wood.json:11
-charcoal_wood,kiln_yard,zone,숯마당,발견 이름,432,mago benno rud_yard tobi tobi_home cw_yard_guard cw_ogre_friend,,smoke_white smoke_blue smoke_yellow smoke_none,kiln_a kiln_b kiln_c kiln_d,,,encounter:cw_yard,data/maps/charcoal_wood.json:12
-charcoal_wood,war_camp,zone,말뚝 진영,발견 이름,304,cw_captain cw_guard_a cw_guard_b cw_goblin_sew,,sled_mittens,captain_chest camp_stores,,,encounter:cw_camp,data/maps/charcoal_wood.json:13
-charcoal_wood,log_slope,zone,통나무 비탈,발견 이름,391,cw_ogre,,,slope_crate log_roll_a log_roll_b log_peg_a log_peg_b,,,,data/maps/charcoal_wood.json:14
-charcoal_wood,worg_hollow,zone,늑대 웅덩이,발견 이름,206,,cw_worg_0 cw_worg_1 cw_worg_2,,,,,encounter:cw_hollow,data/maps/charcoal_wood.json:15
-charcoal_wood,west_ditch,zone,,,320,,,ditch_dirt,ditch_bag,,,,data/maps/charcoal_wood.json:16
+charcoal_wood,cw_gnolls,zone,놀들의 먹이터,발견 이름,143,,cw_gnolls_3 cw_gnolls_2 cw_gnolls_1 cw_gnolls_0,cw_gnolls_sign,cw_gnolls_crate ditch_bag,,,encounter:cw_gnolls,data/maps/charcoal_wood.json:11
+charcoal_wood,coal_cellar,floor,숯광,층 이름,416,rud cw_jailer,,,,,,,data/maps/charcoal_wood.json:12
+charcoal_wood,kiln_yard,zone,숯마당,발견 이름,432,mago benno rud_yard tobi tobi_home cw_yard_guard cw_ogre_friend,,smoke_white smoke_blue smoke_yellow smoke_none,kiln_a kiln_b kiln_c kiln_d,,,encounter:cw_yard,data/maps/charcoal_wood.json:13
+charcoal_wood,war_camp,zone,말뚝 진영,발견 이름,304,cw_captain cw_guard_a cw_guard_b cw_goblin_sew,,sled_mittens,captain_chest camp_stores,,,encounter:cw_camp,data/maps/charcoal_wood.json:14
+charcoal_wood,log_slope,zone,통나무 비탈,발견 이름,391,cw_ogre,,,slope_crate log_roll_a log_roll_b log_peg_a log_peg_b,,,,data/maps/charcoal_wood.json:15
+charcoal_wood,worg_hollow,zone,늑대 웅덩이,발견 이름,206,,cw_worg_0 cw_worg_1 cw_worg_2,,,,,encounter:cw_hollow,data/maps/charcoal_wood.json:16
+charcoal_wood,west_ditch,zone,,,320,,cw_gnolls_2,ditch_dirt,ditch_bag,,,,data/maps/charcoal_wood.json:17
 charcoal_wood,_outside,outside,구역 밖,,0,cw_gate,,worg_tracks,,,,,
 drowned_bells,bell_pit,floor,종 구덩이,층 이름,1080,pim_pit hagen_rote,pit_drowned_a pit_drowned_b pit_crier,,knell_a knell_b knell_c,,,dialogue:db_hagen encounter:db_pit,data/maps/drowned_bells.json:11
 drowned_bells,dam_foot,zone,종골 둑,발견 이름,714,,,wet_walker,,,,,data/maps/drowned_bells.json:12
@@ -144,21 +148,24 @@ ember_road,wolf_tunnel,floor,재가 스민 굴,층 이름,748,,,burrow_marks,bur
 ember_road,stone_span,zone,외딴 바위 섬,발견 이름,235,,,stack_tower_marks,stack_crate,,,,data/maps/ember_road.json:879
 ember_road,_outside,outside,구역 밖,,0,rund isern kiln_man kiln_wife,,ambush_tracks dead_courier roadside_shrine noon_milestone span_ruts,ridge_cache wayside_supplies wayside_water,road_trip_a den_trap_a,,,
 forest_ford,hill,zone,여울 언덕,발견 이름,736,,plateau_goblin_a plateau_goblin_b slope_goblin plateau_goblin_c,,,,,,data/maps/forest_ford.json:30
-frozen_ford,under_ice,floor,얼음 밑 굴,층 이름,1102,ff_worm,,worm_glow,drowned_pack,,,,data/maps/frozen_ford.json:11
-frozen_ford,worm_den,zone,,,238,ff_worm,,,,,,encounter:ff_worm,data/maps/frozen_ford.json:12
-frozen_ford,landing,zone,엘케의 나루터,발견 이름,280,elke jost,,ford_notches ch_elke_mittens,landing_crate,,,,data/maps/frozen_ford.json:13
-frozen_ford,goblin_tents,zone,마흔한 켤레의 천막,발견 이름,216,mog_tent mup karak_ford,,,,,,,data/maps/frozen_ford.json:14
-frozen_ford,ice_field,zone,멈춘 강,발견 이름,726,,ff_shade_0 ff_shade_1 ff_shade_2,ferry_ice,brazier_low brazier_mid brazier_up,,,encounter:ff_ice,data/maps/frozen_ford.json:15
-frozen_ford,giant_bank,zone,거인이 앉은 둑,발견 이름,285,ff_hruna ff_orm,,hand_in_ice,,,,encounter:ff_giant,data/maps/frozen_ford.json:16
-frozen_ford,dragon_rock,zone,흰 이빨 바위,발견 이름,336,iskil mog_rock,,claw_tally,hoard_chest hoard_bag,,,encounter:ff_dragon,data/maps/frozen_ford.json:17
-frozen_ford,ff_h_elke,house,엘케의 집,집 도면 메모,48,,,ch_elke_mittens,,,,,data/maps/frozen_ford.json:1052
+frozen_ford,ff_water,zone,얼지 않는 웅덩이,발견 이름,143,,ff_water_1 ff_water_0,ff_water_sign,ff_water_crate,,,encounter:ff_water,data/maps/frozen_ford.json:11
+frozen_ford,ff_white_dragon,zone,눈 덮인 사냥터,발견 이름,143,,ff_white_dragon_0,ff_white_dragon_sign,ff_white_dragon_chest,,,encounter:ff_white_dragon,data/maps/frozen_ford.json:12
+frozen_ford,under_ice,floor,얼음 밑 굴,층 이름,1102,ff_worm,,worm_glow,drowned_pack,,,,data/maps/frozen_ford.json:13
+frozen_ford,worm_den,zone,,,238,ff_worm,,,,,,encounter:ff_worm,data/maps/frozen_ford.json:14
+frozen_ford,landing,zone,엘케의 나루터,발견 이름,280,elke jost,,ford_notches ch_elke_mittens,landing_crate,,,,data/maps/frozen_ford.json:15
+frozen_ford,goblin_tents,zone,마흔한 켤레의 천막,발견 이름,216,mog_tent mup karak_ford,,,,,,,data/maps/frozen_ford.json:16
+frozen_ford,ice_field,zone,멈춘 강,발견 이름,726,,ff_shade_0 ff_shade_1 ff_shade_2,ferry_ice,brazier_low brazier_mid brazier_up,,,encounter:ff_ice,data/maps/frozen_ford.json:17
+frozen_ford,giant_bank,zone,거인이 앉은 둑,발견 이름,285,ff_hruna ff_orm,,hand_in_ice,,,,encounter:ff_giant,data/maps/frozen_ford.json:18
+frozen_ford,dragon_rock,zone,흰 이빨 바위,발견 이름,336,iskil mog_rock,,claw_tally,hoard_chest hoard_bag,,,encounter:ff_dragon,data/maps/frozen_ford.json:19
+frozen_ford,ff_h_elke,house,엘케의 집,집 도면 메모,48,,,ch_elke_mittens,,,,,data/maps/frozen_ford.json:1066
 frozen_ford,_outside,outside,구역 밖,,0,,,small_boots,,,,,
-giant_stair,stair_foot,zone,계단 발치,발견 이름,435,wida,,step_marks wida_sums,wida_crate,,,,data/maps/giant_stair.json:11
-giant_stair,quarry,zone,깎다 만 채석장,발견 이름,234,,gs_half_0 gs_half_1 gs_half_2,,quarry_box,,,encounter:gs_quarry,data/maps/giant_stair.json:12
-giant_stair,nest,zone,세 입의 둥지,발견 이름,261,three_mouths,,,nest_hoard,,,encounter:gs_nest,data/maps/giant_stair.json:13
-giant_stair,stair_three,zone,,,261,one_more,,grave_step,,,,,data/maps/giant_stair.json:14
-giant_stair,stair_four,zone,거인의 일터,발견 이름,435,borun one_more_top,,pushed_steps,,,,encounter:gs_work,data/maps/giant_stair.json:15
-giant_stair,stair_top,zone,마지막 단,발견 이름,325,borun_top vesna,,sun_shadow,top_bundle,,,encounter:gs_top,data/maps/giant_stair.json:16
+giant_stair,gs_red_dragon,zone,그을린 비탈,발견 이름,143,,gs_red_dragon_0,gs_red_dragon_sign,gs_red_dragon_chest,,,encounter:gs_red_dragon,data/maps/giant_stair.json:11
+giant_stair,stair_foot,zone,계단 발치,발견 이름,435,wida,,step_marks wida_sums,wida_crate,,,,data/maps/giant_stair.json:12
+giant_stair,quarry,zone,깎다 만 채석장,발견 이름,234,,gs_half_0 gs_half_1 gs_half_2,,quarry_box,,,encounter:gs_quarry,data/maps/giant_stair.json:13
+giant_stair,nest,zone,세 입의 둥지,발견 이름,261,three_mouths,,,nest_hoard,,,encounter:gs_nest,data/maps/giant_stair.json:14
+giant_stair,stair_three,zone,,,261,one_more,,grave_step,,,,,data/maps/giant_stair.json:15
+giant_stair,stair_four,zone,거인의 일터,발견 이름,435,borun one_more_top,,pushed_steps,,,,encounter:gs_work,data/maps/giant_stair.json:16
+giant_stair,stair_top,zone,마지막 단,발견 이름,325,borun_top vesna,,sun_shadow,top_bundle,,,encounter:gs_top,data/maps/giant_stair.json:17
 gnomon,gnomon_yard,zone,해시계탑 앞뜰,발견 이름,690,,,,,,,,data/maps/gnomon.json:1388
 gnomon,hall,zone,,,345,,hall_wraith_0 hall_wraith_1 hall_wraith_2 hall_wraith_3,hall_king,hall_shutter_a hall_shutter_b hall_shutter_c hall_shutter_d,,,cutscene:gnomon_hall encounter:gn_floor1,data/maps/gnomon.json:101
 gnomon,gallery,zone,,,345,,court_mage_0 court_mage_1 court_mage_2 king_golem,gallery_painting,,,,encounter:gn_floor2,data/maps/gnomon.json:292
@@ -179,16 +186,18 @@ gnomon,gnomon_tower_cellar,floor,해시계탑 지하,층 이름,529,,,cellar_bed
 gnomon,scaffold_f2,floor,바깥 비계 — 아래 발판,층 이름,110,,,,,,,,data/maps/gnomon.json:1
 gnomon,scaffold_f3,floor,바깥 비계 — 위 발판,층 이름,110,,,scaffold_ex,,,,,data/maps/gnomon.json:1
 gnomon,gnomon_tower,house,해시계탑,집 도면 메모,437,,hall_wraith_0 hall_wraith_1 hall_wraith_2 hall_wraith_3,hall_king hall_roster,hall_shutter_a hall_shutter_b hall_shutter_c hall_shutter_d guard_crate,,,,data/maps/gnomon.json:35
-greyear_warren,warren,floor,버섯밭 계단,층 이름,1564,,terrace_0 terrace_1 terrace_2 terrace_3 shade_0 shade_1 shade_2 shade_3,,gas_a gas_b gas_c terrace_chest terrace_crate,,,encounter:gw_warren,data/maps/greyear_warren.json:11
-greyear_warren,well_room,floor,우물방,층 이름,520,grushak_well pib_well,,niv_claw frozen_brother,well_box,,,,data/maps/greyear_warren.json:12
-greyear_warren,vent_gallery,floor,숨구멍 갱도,층 이름,736,,,,gallery_chest,puff_a puff_b puff_c puff_d puff_e,,,data/maps/greyear_warren.json:13
-greyear_warren,nursery,floor,새끼방,층 이름,432,pib,,unworn_kids,root_knot_a root_knot_b root_knot_c,,,,data/maps/greyear_warren.json:14
-greyear_warren,mother_cap,floor,어미버섯 굴,층 이름,1216,mother_cap,mother_guard_0 mother_guard_1,,mother_root_a mother_root_b gas_d gas_e gas_f,,,dialogue:gw_mother encounter:gw_mother,data/maps/greyear_warren.json:15
-greyear_warren,cap_forest,zone,버섯 숲,발견 이름,575,grushak,wood_0 wood_1 wood_2,warren_sign starved_camp,shortcut_lever wood_crate,,,,data/maps/greyear_warren.json:16
-greyear_warren,vent_sink,zone,,,168,,,vent_hole,,,,,data/maps/greyear_warren.json:17
-high_pass,way_house,zone,고개 쉼터,발견 이름,273,dorrin,,letter_wall,,,,,data/maps/high_pass.json:11
-high_pass,hp_nest,zone,둥지 바위,발견 이름,224,,nest_wyvern_0 nest_wyvern_1,mail_bag,nest_chest,,,encounter:hp_nest,data/maps/high_pass.json:12
-high_pass,goat_nook,zone,염소길 턱,발견 이름,64,,,,nook_cart_box,,,,data/maps/high_pass.json:13
+greyear_warren,gw_green_dragon,zone,안개 드는 빈터,발견 이름,143,,gw_green_dragon_0,gw_green_dragon_sign starved_camp,gw_green_dragon_chest,,,encounter:gw_green_dragon,data/maps/greyear_warren.json:11
+greyear_warren,warren,floor,버섯밭 계단,층 이름,1564,,terrace_0 terrace_1 terrace_2 terrace_3 shade_0 shade_1 shade_2 shade_3,,gas_a gas_b gas_c terrace_chest terrace_crate,,,encounter:gw_warren,data/maps/greyear_warren.json:12
+greyear_warren,well_room,floor,우물방,층 이름,520,grushak_well pib_well,,niv_claw frozen_brother,well_box,,,,data/maps/greyear_warren.json:13
+greyear_warren,vent_gallery,floor,숨구멍 갱도,층 이름,736,,,,gallery_chest,puff_a puff_b puff_c puff_d puff_e,,,data/maps/greyear_warren.json:14
+greyear_warren,nursery,floor,새끼방,층 이름,432,pib,,unworn_kids,root_knot_a root_knot_b root_knot_c,,,,data/maps/greyear_warren.json:15
+greyear_warren,mother_cap,floor,어미버섯 굴,층 이름,1216,mother_cap,mother_guard_0 mother_guard_1,,mother_root_a mother_root_b gas_d gas_e gas_f,,,dialogue:gw_mother encounter:gw_mother,data/maps/greyear_warren.json:16
+greyear_warren,cap_forest,zone,버섯 숲,발견 이름,575,grushak,gw_green_dragon_0 wood_0 wood_1 wood_2,gw_green_dragon_sign warren_sign starved_camp,gw_green_dragon_chest shortcut_lever wood_crate,,,,data/maps/greyear_warren.json:17
+greyear_warren,vent_sink,zone,,,168,,,vent_hole,,,,,data/maps/greyear_warren.json:18
+high_pass,hp_troll,zone,고갯길 골짜기,발견 이름,143,,hp_troll_0,hp_troll_sign,hp_troll_crate,,,encounter:hp_troll,data/maps/high_pass.json:11
+high_pass,way_house,zone,고개 쉼터,발견 이름,273,dorrin,,letter_wall,,,,,data/maps/high_pass.json:12
+high_pass,hp_nest,zone,둥지 바위,발견 이름,224,,nest_wyvern_0 nest_wyvern_1,mail_bag,nest_chest,,,encounter:hp_nest,data/maps/high_pass.json:13
+high_pass,goat_nook,zone,염소길 턱,발견 이름,64,,,,nook_cart_box,,,,data/maps/high_pass.json:14
 high_pass,_outside,outside,구역 밖,,0,,,pass_marks,,,,,
 hill_path,hill,zone,바위 언덕,발견 이름,308,,hill_archer_a hill_archer_b mound_goblin cave_guard path_goblin,archer_perch,oil_barrel cave_chest puddle_barrel,,,,data/maps/hill_path.json:207
 house_of_evening,pilgrim_field,zone,순례자 들,발견 이름,800,pilgrim_0 pilgrim_1 pilgrim_2 pilgrim_3 pilgrim_4 pilgrim_5,,pilgrim_cots,pilgrim_supplies,,,,data/maps/house_of_evening.json:700
@@ -296,9 +305,10 @@ old_observatory,observatory_f2,floor,계산실,층 이름,621,osrel,calc_mage_0 
 old_observatory,observatory_f3,floor,관측대,층 이름,621,,,observatory_sun ring_chart,ring_crank_a ring_crank_b sun_lens ring_chest,,,,data/maps/old_observatory.json:1
 old_observatory,dome_walk_f2,floor,돔 바깥길,층 이름,621,,,dome_view,dome_chest,,,,data/maps/old_observatory.json:1
 old_observatory,observatory,house,옛 천문관,집 도면 메모,537,,stacks_mage_0 stacks_mage_1 stacks_mage_2,anchor_roster anchor_roster_isern,observatory_door stacks_oil_a stacks_oil_b stacks_chest stacks_larder,,,,data/maps/old_observatory.json:153
-olune_sanctum,garden,zone,장례 정원,발견 이름,1083,,,empty_graves still_water,,,,,data/maps/olune_sanctum.json:805
-olune_sanctum,cloister_gate,zone,,,45,,,,,,,dialogue:cloister_song,data/maps/olune_sanctum.json:806
-olune_sanctum,cloister,zone,,,540,court_priest_0 court_priest_1 court_priest_2 court_priest_3 court_priest_4 court_priest_5,,fallen_bell,court_bell_w court_bell_n court_bell_e,cloister_chime,,encounter:os_cloister,data/maps/olune_sanctum.json:807
+olune_sanctum,os_chimera,zone,담 밖의 풀밭,발견 이름,143,,os_chimera_0,os_chimera_sign,os_chimera_chest,,,encounter:os_chimera,data/maps/olune_sanctum.json:805
+olune_sanctum,garden,zone,장례 정원,발견 이름,1083,,,empty_graves still_water,,,,,data/maps/olune_sanctum.json:806
+olune_sanctum,cloister_gate,zone,,,45,,,,,,,dialogue:cloister_song,data/maps/olune_sanctum.json:807
+olune_sanctum,cloister,zone,,,540,court_priest_0 court_priest_1 court_priest_2 court_priest_3 court_priest_4 court_priest_5,,fallen_bell,court_bell_w court_bell_n court_bell_e,cloister_chime,,encounter:os_cloister,data/maps/olune_sanctum.json:808
 olune_sanctum,sanctum,house,지성소,집 도면 메모,357,,,vespers_book,vestry_stores,,,cutscene:olune_goddess,data/maps/olune_sanctum.json:234
 olune_sanctum,sanctum_heart,zone,,,54,,,,,,,dialogue:olune_last,data/maps/olune_sanctum.json:267
 olune_sanctum,trial_stair,zone,,,40,,,,,,,dialogue:trial_stair,data/maps/olune_sanctum.json:398
@@ -340,19 +350,20 @@ seventh_gate,weaver_house,house,베 짜는 집,집 도면 메모,70,,,,,,,,data/
 seventh_gate,hark_house,house,하르크네,집 도면 메모,60,,,hark_doorpost hark_whittling,hark_chest,,,,data/maps/seventh_gate.json:582
 seventh_gate,bell_house,house,벨네,집 도면 메모,54,,,bell_bow,,,,,data/maps/seventh_gate.json:650
 seventh_gate,_outside,outside,구역 밖,,0,,,bors_frozen empty_bottles festival_board,baker_crate,,,,
-starwreck,first_camp,floor,분화구 아래,층 이름,468,,,eleven_stones,camp_cache,,,,data/maps/starwreck.json:11
-starwreck,wreck_camp,zone,벼랑 야영지,발견 이름,210,osk yug madi ain_camp,,falling_light,camp_crate,,,,data/maps/starwreck.json:12
-starwreck,wreck_field,zone,파편밭,발견 이름,414,,mite_0 mite_1 mite_2 sentry_a,figurehead,star_rivet_1 star_rivet_0 field_crate bridge_pack prow_chest,wreck_coil,,,data/maps/starwreck.json:13
-starwreck,wreck_field_east,zone,갈라진 선체,이동 지점,196,,mite_3 mite_4 sentry_b,crash_scar,star_rivet_2,,,,data/maps/starwreck.json:14
-starwreck,debris_bridge,zone,,,70,,,,bridge_pack,wreck_coil,,,data/maps/starwreck.json:15
-starwreck,heart_hold,zone,별심장 방,발견 이름,297,heart_warden,,heart_look,star_rivet_4 starheart ward_pylon_a ward_pylon_b hold_locker,,,dialogue:sw_warden encounter:sw_heart,data/maps/starwreck.json:314
-starwreck,ship_cabins,zone,기운 선실,발견 이름,297,,,ship_log crew_rules star_math,hour_table hour_heart loop_cut captain_chest,,,,data/maps/starwreck.json:315
-starwreck,ship_deck,zone,기운 갑판,발견 이름,297,ain echo_0,echo_1 echo_2 echo_3 echo_4,lost_three,hour_bell hour_sail,,,dialogue:sw_captain encounter:sw_deck,data/maps/starwreck.json:316
-starwreck,broken_prow,zone,부러진 뱃머리,발견 이름,63,,mite_0 mite_2,figurehead,prow_chest,,,,data/maps/starwreck.json:317
+starwreck,sw_earth,zone,돌이 돌아앉는 자리,발견 이름,143,,sw_earth_0,sw_earth_sign,sw_earth_crate,,,encounter:sw_earth,data/maps/starwreck.json:11
+starwreck,first_camp,floor,분화구 아래,층 이름,468,,,eleven_stones,camp_cache,,,,data/maps/starwreck.json:12
+starwreck,wreck_camp,zone,벼랑 야영지,발견 이름,210,osk yug madi ain_camp,,falling_light,camp_crate,,,,data/maps/starwreck.json:13
+starwreck,wreck_field,zone,파편밭,발견 이름,414,,mite_0 mite_1 mite_2 sentry_a,figurehead,star_rivet_1 star_rivet_0 field_crate bridge_pack prow_chest,wreck_coil,,,data/maps/starwreck.json:14
+starwreck,wreck_field_east,zone,갈라진 선체,이동 지점,196,,mite_3 mite_4 sentry_b,crash_scar,star_rivet_2,,,,data/maps/starwreck.json:15
+starwreck,debris_bridge,zone,,,70,,,,bridge_pack,wreck_coil,,,data/maps/starwreck.json:16
+starwreck,heart_hold,zone,별심장 방,발견 이름,297,heart_warden,,heart_look,star_rivet_4 starheart ward_pylon_a ward_pylon_b hold_locker,,,dialogue:sw_warden encounter:sw_heart,data/maps/starwreck.json:319
+starwreck,ship_cabins,zone,기운 선실,발견 이름,297,,,ship_log crew_rules star_math,hour_table hour_heart loop_cut captain_chest,,,,data/maps/starwreck.json:320
+starwreck,ship_deck,zone,기운 갑판,발견 이름,297,ain echo_0,echo_1 echo_2 echo_3 echo_4,lost_three,hour_bell hour_sail,,,dialogue:sw_captain encounter:sw_deck,data/maps/starwreck.json:321
+starwreck,broken_prow,zone,부러진 뱃머리,발견 이름,63,,mite_0 mite_2,figurehead,prow_chest,,,,data/maps/starwreck.json:322
 starwreck,starship_f2,floor,기운 선실,층 이름,377,,,ship_log crew_rules star_math,hour_table hour_heart loop_cut captain_chest,,,,data/maps/starwreck.json:1
 starwreck,starship_f3,floor,기운 갑판,층 이름,377,ain echo_0,echo_1 echo_2 echo_3 echo_4,lost_three,hour_bell hour_sail,,,,data/maps/starwreck.json:1
-starwreck,starship,house,별배,집 도면 메모,349,heart_warden,,heart_look,star_rivet_4 starheart ward_pylon_a ward_pylon_b hold_locker,,,,data/maps/starwreck.json:523
-starwreck,prow,house,부러진 뱃머리,집 도면 메모,76,,mite_0 mite_2,figurehead,prow_chest,,,,data/maps/starwreck.json:941
+starwreck,starship,house,별배,집 도면 메모,349,heart_warden,,heart_look,star_rivet_4 starheart ward_pylon_a ward_pylon_b hold_locker,,,,data/maps/starwreck.json:530
+starwreck,prow,house,부러진 뱃머리,집 도면 메모,76,,mite_0 mite_2,figurehead,prow_chest,,,,data/maps/starwreck.json:948
 starwreck,_outside,outside,구역 밖,,0,,,,star_rivet_3,,,,
 sunken_ruin,gorge,zone,,,768,,isle_goblin terrace_goblin gallery_goblin,,,,,,data/maps/sunken_ruin.json:601
 sunless_trial,tl_entry,zone,시험의 들머리,이동 지점,110,,,tl_verse_3 tl_verse_4,,,,,data/maps/sunless_trial.json:451
@@ -374,24 +385,25 @@ tithe_cells,oil_store,zone,기름 창고,발견 이름,304,carter foreman lookou
 tithe_cells,fallen_way,zone,무너진 통로,발견 이름,144,corin bessa,,,,,,,data/maps/tithe_cells.json:193
 tithe_cells,way_out,zone,,,72,,,,,,,dialogue:tc_tis_exit,data/maps/tithe_cells.json:446
 tithe_cells,cells,house,초소 지하,집 도면 메모,1522,tis gaoler collector_a chaser_a chaser_b chaser_c carter foreman lookout collector_b hada obin jent odile corin bessa,,cell_tally sack_ledger bed_chart oil_look,cell_a cell_b cell_c belongings_door guard_door ledger_door hall_door bed_door oil_door way_door loose_bar belongings_chest guard_crate bed_cupboard oil_crate oil_a oil_b oil_c lamp_oil_a lamp_oil_b loft_steps,,,,data/maps/tithe_cells.json:277
-vartan_march,old_well,zone,,,20,,,,,,,dialogue:sq_well,data/maps/vartan_march.json:1501
-vartan_march,camp,zone,피난민 캠프,발견 이름,2240,rowan_boy denna hada obin jent leonic ida tis bors mio_mother torvan bruna refugee_0 refugee_1 refugee_2 refugee_3 refugee_4 refugee_5 refugee_6 refugee_7,,camp_drawings camp_roll,camp_crock ration_sacks cistern_tap camp_water_a camp_water_b camp_medicine,,,,data/maps/vartan_march.json:1502
-vartan_march,outpost,zone,저녁의 집 출장소,발견 이름,400,orel house_monk,,,,,,,data/maps/vartan_march.json:949
-vartan_march,manor,zone,바르탄 장원,발견 이름,1050,manor_guard_2 manor_guard_3 manor_guard_4 manor_guard_5 orso,,tithe_ledger tithe_ledger_leonic stable_hay lord_portrait west_empty east_tags,manor_door cellar_door relic_chest manor_strongbox hall_chandelier kitchen_oil_a kitchen_oil_b manor_linen east_wing_chest,,,encounter:vm_manor,data/maps/vartan_march.json:1504
-vartan_march,relic_vault,zone,,,6,,,,,,,dialogue:orso_relics,data/maps/vartan_march.json:1505
-vartan_march,mine,zone,바르탄 광산,발견 이름,196,chained_greyear_0 chained_greyear_1 chained_greyear_2,,chained_greyears mine_tally,mine_keg_0 mine_keg_1 mine_keg_2 mine_bucket,,,,data/maps/vartan_march.json:1506
-vartan_march,tithe_gate,zone,,,600,odric iren tithe_monk_0 tithe_guard_0 tithe_guard_1 tithe_guard_2 tithe_guard_3 bound_refugee_0 bound_refugee_1 bound_refugee_2 bound_refugee_3 bound_refugee_4 bound_refugee_5 bound_refugee_6 bound_refugee_7 bound_refugee_8 bound_refugee_9 bound_refugee_10 bound_refugee_11,,rope_north rope_middle rope_south gate_boulders_look,tithe_oil_a tithe_oil_b tithe_oil_c gate_boulder_s gate_wedge_s,gate_trip_a gate_trip_b,,dialogue:tithe_night cutscene:vartan_tithe encounter:vm_tithe,data/maps/vartan_march.json:1507
-vartan_march,border_watch,zone,버려진 초소,발견 이름,288,amber_wraith_2,amber_wraith_0 amber_wraith_1,watch_log watch_lamp_note,watch_lamp_lever watch_locker watch_pack,,,encounter:vm_border_watch,data/maps/vartan_march.json:1508
-vartan_march,border,zone,황혼 경계,발견 이름,1233,,,border_stone,,,,dialogue:border_threshold dialogue:iren_convoy cutscene:vartan_border,data/maps/vartan_march.json:1509
-vartan_march,mine_gallery,floor,바르탄 갱도,층 이름,1176,,,gallery_wall,gallery_crate gallery_chest,,,,data/maps/vartan_march.json:1510
-vartan_march,greenhouse,zone,유리 온실,발견 이름,108,,,glass_bill,,,,,data/maps/vartan_march.json:1511
+vartan_march,vm_cult,zone,저녁을 부르는 모임,발견 이름,143,,vm_cult_4 vm_cult_3 vm_cult_2 vm_cult_1 vm_cult_0,vm_cult_sign,vm_cult_chest,,,encounter:vm_cult,data/maps/vartan_march.json:1506
+vartan_march,old_well,zone,,,20,,,,,,,dialogue:sq_well,data/maps/vartan_march.json:1507
+vartan_march,camp,zone,피난민 캠프,발견 이름,2240,rowan_boy denna hada obin jent leonic ida tis bors mio_mother torvan bruna refugee_0 refugee_1 refugee_2 refugee_3 refugee_4 refugee_5 refugee_6 refugee_7,,camp_drawings camp_roll,camp_crock ration_sacks cistern_tap camp_water_a camp_water_b camp_medicine,,,,data/maps/vartan_march.json:1508
+vartan_march,outpost,zone,저녁의 집 출장소,발견 이름,400,orel house_monk,,,,,,,data/maps/vartan_march.json:954
+vartan_march,manor,zone,바르탄 장원,발견 이름,1050,manor_guard_2 manor_guard_3 manor_guard_4 manor_guard_5 orso,,tithe_ledger tithe_ledger_leonic stable_hay lord_portrait west_empty east_tags,manor_door cellar_door relic_chest manor_strongbox hall_chandelier kitchen_oil_a kitchen_oil_b manor_linen east_wing_chest,,,encounter:vm_manor,data/maps/vartan_march.json:1510
+vartan_march,relic_vault,zone,,,6,,,,,,,dialogue:orso_relics,data/maps/vartan_march.json:1511
+vartan_march,mine,zone,바르탄 광산,발견 이름,196,chained_greyear_0 chained_greyear_1 chained_greyear_2,,chained_greyears mine_tally,mine_keg_0 mine_keg_1 mine_keg_2 mine_bucket,,,,data/maps/vartan_march.json:1512
+vartan_march,tithe_gate,zone,,,600,odric iren tithe_monk_0 tithe_guard_0 tithe_guard_1 tithe_guard_2 tithe_guard_3 bound_refugee_0 bound_refugee_1 bound_refugee_2 bound_refugee_3 bound_refugee_4 bound_refugee_5 bound_refugee_6 bound_refugee_7 bound_refugee_8 bound_refugee_9 bound_refugee_10 bound_refugee_11,,rope_north rope_middle rope_south gate_boulders_look,tithe_oil_a tithe_oil_b tithe_oil_c gate_boulder_s gate_wedge_s,gate_trip_a gate_trip_b,,dialogue:tithe_night cutscene:vartan_tithe encounter:vm_tithe,data/maps/vartan_march.json:1513
+vartan_march,border_watch,zone,버려진 초소,발견 이름,288,amber_wraith_2,amber_wraith_0 amber_wraith_1,watch_log watch_lamp_note,watch_lamp_lever watch_locker watch_pack,,,encounter:vm_border_watch,data/maps/vartan_march.json:1514
+vartan_march,border,zone,황혼 경계,발견 이름,1233,,,border_stone,,,,dialogue:border_threshold dialogue:iren_convoy cutscene:vartan_border,data/maps/vartan_march.json:1515
+vartan_march,mine_gallery,floor,바르탄 갱도,층 이름,1176,,,gallery_wall,gallery_crate gallery_chest,,,,data/maps/vartan_march.json:1516
+vartan_march,greenhouse,zone,유리 온실,발견 이름,108,,,glass_bill,,,,,data/maps/vartan_march.json:1517
 vartan_march,vartan_manor_f2,floor,장원 2층,층 이름,425,,,,,,manor_hidden_room,,data/maps/vartan_march.json:1
 vartan_march,vartan_manor_cellar,floor,장원 지하,층 이름,425,,,,,,,,data/maps/vartan_march.json:1
 vartan_march,manor_west_f2,floor,서쪽 날개 2층,층 이름,49,,,west_empty,,,,,data/maps/vartan_march.json:1
 vartan_march,manor_east_f2,floor,동쪽 날개 2층,층 이름,49,,,,east_wing_chest,,,,data/maps/vartan_march.json:1
-vartan_march,vartan_manor,house,바르탄 장원 본채,집 도면 메모,425,manor_guard_5 orso,,tithe_ledger tithe_ledger_leonic lord_portrait,manor_door cellar_door relic_chest manor_strongbox hall_chandelier kitchen_oil_a kitchen_oil_b manor_linen,,,,data/maps/vartan_march.json:2343
-vartan_march,manor_west,house,서쪽 날개,집 도면 메모,49,,,,,,,,data/maps/vartan_march.json:2592
-vartan_march,manor_east,house,동쪽 날개,집 도면 메모,49,,,east_tags,,,,,data/maps/vartan_march.json:2649
+vartan_march,vartan_manor,house,바르탄 장원 본채,집 도면 메모,425,manor_guard_5 orso,,tithe_ledger tithe_ledger_leonic lord_portrait,manor_door cellar_door relic_chest manor_strongbox hall_chandelier kitchen_oil_a kitchen_oil_b manor_linen,,,,data/maps/vartan_march.json:2354
+vartan_march,manor_west,house,서쪽 날개,집 도면 메모,49,,,,,,,,data/maps/vartan_march.json:2603
+vartan_march,manor_east,house,동쪽 날개,집 도면 메모,49,,,east_tags,,,,,data/maps/vartan_march.json:2660
 vartan_march,_outside,outside,구역 밖,,0,manor_guard_0 manor_guard_1,,,denna_crock servant_door gate_boulder_n gate_wedge_n,,,,
 vartan_swallowed,camp,zone,멈춘 캠프,발견 이름,2240,,,vs_camp_saved vs_camp_given vs_camp_home,vs_camp_box,,,,data/maps/vartan_swallowed.json:924
 vartan_swallowed,manor,zone,등을 켜 둔 장원,발견 이름,1050,emric,vs_wraith_0 vs_wraith_1 vs_wraith_2 vs_wraith_3 vs_wraith_4 vs_shadow,vs_page_given vs_page_home vs_page_saved vs_portrait vs_flame vs_cradle,manor_door hall_chandelier vs_hall_lever,,,,data/maps/vartan_swallowed.json:925

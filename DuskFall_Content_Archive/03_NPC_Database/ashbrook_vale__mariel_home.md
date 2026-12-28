@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 빨간 문 집 | 43,84 | `mariel_home` | 중립 | `wn_mother` 그리고 `wn_done` | [sq_mariel](../04_Dialogue_Database/sq_mariel.md) | `data/maps/ashbrook_vale.json:604` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 빨간 문 집 | 43,84 | `mariel_home` | 중립 | `wn_mother` 그리고 `wn_done` | [sq_mariel](../04_Dialogue_Database/sq_mariel.md) | `data/maps/ashbrook_vale.json:608` |
 
 겉모습: 인형 설정 `{"hair": "#8a4a26", "skin": "#d8a888", "tunic": "#5a6a4a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

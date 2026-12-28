@@ -3,7 +3,7 @@
 | 항목 | 내용 |
 |---|---|
 | 화자 | 별 줍는 노인 / The Old Star Picker |
-| 인물 | [별 줍는 노인](../03_NPC_Database/starwreck__osk.md) |
+| 인물 | [별 줍는 노인](../03_NPC_Database/osk.md) |
 | 상태 | **구현 완료** |
 | 맵 | [별배 무덤](../02_World_and_Maps/starwreck.md) |
 | 태도 | indifferent |
@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [별배 무덤](../02_World_and_Maps/starwreck.md)의 [별 줍는 노인](../03_NPC_Database/starwreck__osk.md)에게 말 걸기(칸 28,40) | 조건 없음(항상) | `data/maps/starwreck.json:18` |
+| [별배 무덤](../02_World_and_Maps/starwreck.md)의 [별 줍는 노인](../03_NPC_Database/osk.md)에게 말 걸기(칸 28,40) | 조건 없음(항상) | `data/maps/starwreck.json:20` |
 
 ## 시작 노드
 

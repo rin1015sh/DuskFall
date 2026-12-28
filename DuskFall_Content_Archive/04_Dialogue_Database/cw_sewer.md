@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [바느질하는 고블린 니트](../03_NPC_Database/charcoal_wood__cw_goblin_sew.md)에게 말 걸기(칸 21,9) | 꺼짐(`cw_drove`) | `data/maps/charcoal_wood.json:210` |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [바느질하는 고블린 니트](../03_NPC_Database/charcoal_wood__cw_goblin_sew.md)에게 말 걸기(칸 21,9) | 꺼짐(`cw_drove`) | `data/maps/charcoal_wood.json:215` |
 
 ## 시작 노드
 

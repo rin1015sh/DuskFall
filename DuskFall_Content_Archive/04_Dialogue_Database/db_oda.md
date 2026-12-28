@@ -7,8 +7,8 @@
 | 상태 | **구현 완료** |
 | 맵 | [종골](../02_World_and_Maps/drowned_bells.md) |
 | 태도 | indifferent |
-| 규모 | 노드 13 · 선택지 27(조건 5, 판정 2) · 끝 1 |
-| 실행 확인 | 엔진에서 선택지 27/27 실행, 줄거리 시뮬레이션이 노드 6/13 방문 |
+| 규모 | 노드 13 · 선택지 28(조건 6, 판정 2) · 끝 1 |
+| 실행 확인 | 엔진에서 선택지 28/28 실행, 줄거리 시뮬레이션이 노드 6/13 방문 |
 | 원본 | `data/dialogues/db_oda.json` |
 | 기획 메모(원본 note_ko) | 종골 촌장. 수문을 닫은 사람 — 셋 중 하나(자백·폭로·덮음). 표정이 아니라 손으로 드러난다. |
 
@@ -67,6 +67,7 @@ flowchart TD
   n5 -->|"2. 당신이 정할 일이 아니에요. 내가…"| n8
   n5 -->|"3. 덮어 두죠. 마을이 겨우 서 있잖…"| n9
   n5 -->|"4. …생각할 시간이 필요해요. 다시 …"| n11
+  n5 -->|"🔒5. 여기서는 거짓말이 안 나와요. 그…"| n6
   n7 -->|"1. 그럼 내가 할게요. 지금 바로."| n8
   n7 -->|"2. …알겠어요. 저도 못 본 걸로 하…"| n9
   n7 -->|"3. (지금은 물러난다)"| n11
@@ -150,63 +151,64 @@ flowchart TD
 | 2 | 당신이 정할 일이 아니에요. 내가 말할게요. 오늘, 다 모아 놓고. | — | → [expose](#node-expose) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `37` |
 | 3 | 덮어 두죠. 마을이 겨우 서 있잖아요. | — | → [cover](#node-cover) | 구현 완료 — 엔진 실행 | `38` |
 | 4 | …생각할 시간이 필요해요. 다시 올게요. | — | → [bye](#node-bye) | 구현 완료 — 엔진 실행 | `39` |
+| 5 | 여기서는 거짓말이 안 나와요. 그러니까 이 자리에서, 다들 듣는 데서 말해요. | `truth` | → [confess](#node-confess) | 구현 완료 — 엔진 실행 | `40` |
 
 ### node confess
 
-`data/dialogues/db_oda.json:41` · 화자 촌장 오다 벨름
+`data/dialogues/db_oda.json:42` · 화자 촌장 오다 벨름
 
 > 오다가 벽의 공고문을 떼어, 뒤집어 놓고 씁니다. '바엘 둔은 아무것도 훔치지 않았다.' '수문은 내가 닫았다.' 등 뒤에서 누군가의 울음이 터집니다. 마을 사람: 「네 손을 잡고 울었어! [shout]시발, 해마다 그 손을 잡고![/shout]」 돌 하나가 벽을 치고, 다음 돌은 오다의 이마를 칩니다. 오다는 피를 닦지 않습니다. 누가 주저앉아 악을 쓰는데, 이번에는 수가 아니라 [b]이름[/b]을 부릅니다. 또 다른 누가 등불을 들고 와서, 오다가 쓴 글씨를 비춰 줍니다.
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 하겐한테도 전할게요. | — | 깃발 켬: [`db_oda_done`](../10_World_State_and_Flags/flags_def.md#db_oda_done) / 깃발 켬: [`db_oda_confessed`](../10_World_State_and_Flags/flags_def.md#db_oda_confessed) / 경험치 +60(맵별 배율 적용) / 아이템 얻음: [둑지기 장화](../07_Item_and_Equipment_Database/magic_accessories.md#dam_keepers_boots) ×1 / 대화 끝 | 구현 완료 — 엔진 실행 | `42` |
+| 1 | 하겐한테도 전할게요. | — | 깃발 켬: [`db_oda_done`](../10_World_State_and_Flags/flags_def.md#db_oda_done) / 깃발 켬: [`db_oda_confessed`](../10_World_State_and_Flags/flags_def.md#db_oda_confessed) / 경험치 +60(맵별 배율 적용) / 아이템 얻음: [둑지기 장화](../07_Item_and_Equipment_Database/magic_accessories.md#dam_keepers_boots) ×1 / 대화 끝 | 구현 완료 — 엔진 실행 | `43` |
 
 ### node refuse
 
-`data/dialogues/db_oda.json:44` · 화자 촌장 오다 벨름
+`data/dialogues/db_oda.json:45` · 화자 촌장 오다 벨름
 
 > 오다가 고개를 젓습니다. 「내 입으로요. 그럼 저 백서른 명은 십오 년 동안 뭘 믿고 산 게 돼요? …말할 거면 당신들이 해요. [tremble]나는 저 얼굴들을 보고는 못 해요.[/tremble]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 그럼 내가 할게요. 지금 바로. | — | → [expose](#node-expose) | 구현 완료 — 엔진 실행 | `44` |
-| 2 | …알겠어요. 저도 못 본 걸로 하죠. | — | → [cover](#node-cover) | 구현 완료 — 엔진 실행 | `44` |
-| 3 | (지금은 물러난다) | — | → [bye](#node-bye) | 구현 완료 — 엔진 실행 | `44` |
+| 1 | 그럼 내가 할게요. 지금 바로. | — | → [expose](#node-expose) | 구현 완료 — 엔진 실행 | `45` |
+| 2 | …알겠어요. 저도 못 본 걸로 하죠. | — | → [cover](#node-cover) | 구현 완료 — 엔진 실행 | `45` |
+| 3 | (지금은 물러난다) | — | → [bye](#node-bye) | 구현 완료 — 엔진 실행 | `45` |
 
 ### node expose
 
-`data/dialogues/db_oda.json:45` · 화자 촌장 오다 벨름
+`data/dialogues/db_oda.json:46` · 화자 촌장 오다 벨름
 
 > 사람들이 물가에 모입니다. 장부 한 줄을 다 읽는 데는 숨 한 번이면 충분합니다. 신발 한 짝이 날아옵니다. 마을 사람: 「네가 닫았어? 네가? [shout]대답을 해, 이 개자식아![/shout]」 오다는 변명하지 않습니다. 집에 들어가 등불을 끄고, 작은 보퉁이 하나만 들고 나옵니다. 사람들이 갈라져 길을 내주지만, 울음소리는 큰길까지 오다를 따라갑니다.
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (떠나는 뒷모습을 본다) | — | 깃발 켬: [`db_oda_done`](../10_World_State_and_Flags/flags_def.md#db_oda_done) / 깃발 켬: [`db_oda_exposed`](../10_World_State_and_Flags/flags_def.md#db_oda_exposed) / 깃발 켬: [`db_oda_left`](../10_World_State_and_Flags/flags_def.md#db_oda_left) / 경험치 +60(맵별 배율 적용) / 대화 끝 | 구현 완료 — 엔진 실행 | `46` |
+| 1 | (떠나는 뒷모습을 본다) | — | 깃발 켬: [`db_oda_done`](../10_World_State_and_Flags/flags_def.md#db_oda_done) / 깃발 켬: [`db_oda_exposed`](../10_World_State_and_Flags/flags_def.md#db_oda_exposed) / 깃발 켬: [`db_oda_left`](../10_World_State_and_Flags/flags_def.md#db_oda_left) / 경험치 +60(맵별 배율 적용) / 대화 끝 | 구현 완료 — 엔진 실행 | `47` |
 
 ### node cover
 
-`data/dialogues/db_oda.json:48` · 화자 촌장 오다 벨름
+`data/dialogues/db_oda.json:49` · 화자 촌장 오다 벨름
 
 > 「…고맙다고는 안 할게요.」 오다가 신발장에서 장화 한 켤레와 돈주머니를 꺼내 당신 앞에 놓습니다. 「[sad]둑지기가 신던 거예요. …[slow]내가 신던 거요.[/slow][/sad]」 그날 밤에도 마을 사람들은 여느 때처럼 쉰둘을 셉니다.
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (받는다) | — | 깃발 켬: [`db_oda_done`](../10_World_State_and_Flags/flags_def.md#db_oda_done) / 깃발 켬: [`db_oda_covered`](../10_World_State_and_Flags/flags_def.md#db_oda_covered) / 아이템 얻음: [둑지기 장화](../07_Item_and_Equipment_Database/magic_accessories.md#dam_keepers_boots) ×1 / 금화 +90 / 경험치 +60(맵별 배율 적용) / 대화 끝 | 구현 완료 — 엔진 실행 | `49` |
+| 1 | (받는다) | — | 깃발 켬: [`db_oda_done`](../10_World_State_and_Flags/flags_def.md#db_oda_done) / 깃발 켬: [`db_oda_covered`](../10_World_State_and_Flags/flags_def.md#db_oda_covered) / 아이템 얻음: [둑지기 장화](../07_Item_and_Equipment_Database/magic_accessories.md#dam_keepers_boots) ×1 / 금화 +90 / 경험치 +60(맵별 배율 적용) / 대화 끝 | 구현 완료 — 엔진 실행 | `50` |
 
 ### node quiet
 
-`data/dialogues/db_oda.json:51` · 화자 촌장 오다 벨름
+`data/dialogues/db_oda.json:52` · 화자 촌장 오다 벨름
 
 > 종이 멎은 뒤로 오다는 둑에 올라가지 않습니다. 「[tired]조용하네요. 종이 울 때는 [slow]그 소리만 들으면 됐는데.[/slow][/tired]」
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | 조용해졌으니 물을게요. 이 글씨, 아시죠? | (`db_ledger` 또는 `db_letter`) 그리고 꺼짐(`db_oda_done`) | → [truth](#node-truth) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `52` |
-| 2 | (말없이 곁에 서 있는다) | — | 대화 끝 | 구현 완료 — 엔진 실행 | `53` |
+| 1 | 조용해졌으니 물을게요. 이 글씨, 아시죠? | (`db_ledger` 또는 `db_letter`) 그리고 꺼짐(`db_oda_done`) | → [truth](#node-truth) | 구현 완료 — 줄거리 시뮬레이션(side, side_fight) · 엔진 실행 | `53` |
+| 2 | (말없이 곁에 서 있는다) | — | 대화 끝 | 구현 완료 — 엔진 실행 | `54` |
 
 ### node bye
 
-`data/dialogues/db_oda.json:55` · 화자 촌장 오다 벨름 · **대화 끝**
+`data/dialogues/db_oda.json:56` · 화자 촌장 오다 벨름 · **대화 끝**
 
 > 오다는 다시 물 쪽으로 돌아섭니다. 소리는 나지 않지만 입술이 움직입니다. 수를 세고 있는 것 같습니다.
 
@@ -214,7 +216,7 @@ flowchart TD
 
 ### node tl_hero
 
-`data/dialogues/db_oda.json:56` · 화자 촌장 오다 벨름
+`data/dialogues/db_oda.json:57` · 화자 촌장 오다 벨름
 
 > 당신의 말에 오다의 손이 멎습니다. 「[sad]…네. 해마다 그날이면 문 앞에 빵을 두고 가요. 덕분에 살았다고. [tremble]한 번도 못 먹었어요.[/tremble] 새들이 먹었지.[/sad]」
 
@@ -222,7 +224,7 @@ flowchart TD
 
 | # | 선택지(원문) | 조건·판정 | 결과와 다음 | 상태 | 줄 |
 |---|---|---|---|---|---|
-| 1 | (다시 움직이기 시작한 손을 본다) | — | → [hands](#node-hands) | 구현 완료 — 엔진 실행 | `57` |
+| 1 | (다시 움직이기 시작한 손을 본다) | — | → [hands](#node-hands) | 구현 완료 — 엔진 실행 | `58` |
 
 ## 끝나는 길
 

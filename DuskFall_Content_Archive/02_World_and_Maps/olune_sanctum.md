@@ -22,8 +22,8 @@
 
 | 나가는 곳 | 도착 | 도착 자리 | 조건 | 원본 |
 |---|---|---|---|---|
-| 호박 평원으로 [39, 78] | [호박 평원](../02_World_and_Maps/amber_fields.md) | `temple_entry` | 조건 없음(항상) | `data/maps/olune_sanctum.json:892` |
-| 우는 석상 뒤 계단으로 내려가기 [133, 3] | [해 없는 시험](../02_World_and_Maps/sunless_trial.md) | `crypt_entry` | 조건 없음(항상) | `data/maps/olune_sanctum.json:895` |
+| 호박 평원으로 [39, 78] | [호박 평원](../02_World_and_Maps/amber_fields.md) | `temple_entry` | 조건 없음(항상) | `data/maps/olune_sanctum.json:894` |
+| 우는 석상 뒤 계단으로 내려가기 [133, 3] | [해 없는 시험](../02_World_and_Maps/sunless_trial.md) | `crypt_entry` | 조건 없음(항상) | `data/maps/olune_sanctum.json:897` |
 
 | 들어오는 곳 | 이름 | 조건 |
 |---|---|---|
@@ -32,22 +32,31 @@
 
 ## 안의 장소
 
+### 담 밖의 풀밭
+
+`os_chimera` · 구역 · `data/maps/olune_sanctum.json:805`
+
+- 적: 키메라 ×1
+- 살펴볼 것: 세 갈래로 물린 자국(생존 DC 10)
+- 물체·장치: 상자·담긴 물건(잠김) 1개(`os_chimera_chest`)
+- 사건: 조우 `os_chimera`
+
 ### 장례 정원
 
-`garden` · 구역 · 이동 지점 사원 들머리, 회랑 남문 · `data/maps/olune_sanctum.json:805`
+`garden` · 구역 · 이동 지점 사원 들머리, 회랑 남문 · `data/maps/olune_sanctum.json:806`
 
 - 살펴볼 것: 빈 무덤들(감지 DC 10), 잠긴 무덤(감지 DC 10)
 - 드나드는 길: 묘당 계단으로 납골당에 내려가기; 물 빠진 계단으로 내려가기
 
 ### (이름 없는 구역 cloister_gate)
 
-`cloister_gate` · 구역 · `data/maps/olune_sanctum.json:806`
+`cloister_gate` · 구역 · `data/maps/olune_sanctum.json:807`
 
 - 사건: 대화 [cloister_song](../04_Dialogue_Database/cloister_song.md)
 
 ### (이름 없는 구역 cloister)
 
-`cloister` · 구역 · `data/maps/olune_sanctum.json:807`
+`cloister` · 구역 · `data/maps/olune_sanctum.json:808`
 
 - 사람: [일어선 사제](../03_NPC_Database/_groups.md#olune_sanctumcourt_priest_0) 6명 (꺼짐(`os_priests_rest`))
 - 살펴볼 것: 떨어진 종(종교 DC 10)
@@ -178,7 +187,7 @@
 
 | 인물 | 자리 | 칸 | 세력 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|
-| [원장 세레이](../03_NPC_Database/serei.md) | 구역 밖 | 43,28 | house | `serei_met_bruna` 그리고 꺼짐(`dead_serei`) | [serei_olune](../04_Dialogue_Database/serei_olune.md) | `821` |
+| [원장 세레이](../03_NPC_Database/serei.md) | 구역 밖 | 43,28 | house | `serei_met_bruna` 그리고 꺼짐(`dead_serei`) | [serei_olune](../04_Dialogue_Database/serei_olune.md) | `823` |
 
 ### 굳은 사람·장면 인물(그림. 대화가 달린 사람은 말을 걸 수 있다)
 
@@ -196,7 +205,8 @@
 
 | 자리 | 적 | 수 | 등장 조건 | 특징 | 원본 |
 |---|---|---|---|---|---|
-| (이름 없는 구역 `cloister`) | [일어선 사제](../03_NPC_Database/_groups.md#olune_sanctumcourt_priest_0) (`amber_wraith`) | 6 | 꺼짐(`os_priests_rest`) | — | `815` |
+| 담 밖의 풀밭 | 키메라 (`chimera`) | 1 | 항상 | — | `811` |
+| (이름 없는 구역 `cloister`) | [일어선 사제](../03_NPC_Database/_groups.md#olune_sanctumcourt_priest_0) (`amber_wraith`) | 6 | 꺼짐(`os_priests_rest`) | — | `817` |
 | 종루 | 종 지기 (`bell_keeper`) | 1 | 항상 | — | `642` |
 | 종루 | [일어선 사제](../03_NPC_Database/_groups.md#olune_sanctumbelfry_priest_0) (`amber_wraith`) | 3 | 항상 | — | `644` |
 
@@ -214,21 +224,29 @@
 - 3라운드 증원(난이도 normal 이상, `bell_keeper`가 살아 있으면): 호박 망령 ×2 — 예고 「종지기가 종줄을 잡습니다. 종지기를 쓰러뜨리지 않으면 종이 사제들을 부릅니다」 → 「종소리를 듣고 사제들이 일어섭니다」
 - 4라운드 증원(난이도 hard 이상, `bell_keeper`가 살아 있으면): 호박 망령 ×2 — 예고 「종지기가 종줄을 잡습니다. 종지기를 쓰러뜨리지 않으면 종이 사제들을 부릅니다」 → 「종이 다시 울립니다. 사제가 둘 더 옵니다」
 
-전투 구역을 정리하면 경험치와 「구역 정리」 기록이 남는 곳: (이름 없는 구역 `cloister`)(`cloister`), 종탑(`bell_tower`)
+**os_chimera** 구역 「담 밖의 풀밭」 `data/content/regions/wild_encounters.json:47`
+
+
+전투 구역을 정리하면 경험치와 「구역 정리」 기록이 남는 곳: 담 밖의 풀밭(`os_chimera`), (이름 없는 구역 `cloister`)(`cloister`), 종탑(`bell_tower`)
 
 ## 살펴보기
 
-**빈 무덤들** `empty_graves` — 감지 DC 10 · 칸 37,66 · 장례 정원 · `data/maps/olune_sanctum.json:955`
+**세 갈래로 물린 자국** `os_chimera_sign` — 생존 DC 10 · 칸 71,52 · 담 밖의 풀밭 · `data/maps/olune_sanctum.json:957`
+
+- 성공: 암염소 한 마리에 물린 자국이 셋입니다. 서로 먼저 먹겠다고 다툰 모양인데, 발자국은 한 마리 것입니다.
+- 실패: 암염소가 물려 죽었습니다. 늑대 짓이라기에는 자국이 너무 큽니다.
+
+**빈 무덤들** `empty_graves` — 감지 DC 10 · 칸 37,66 · 장례 정원 · `data/maps/olune_sanctum.json:959`
 
 - 성공: 정원의 무덤이 모두 열려 있는데, 흙이 바깥쪽으로 밀려나 있습니다. 누가 판 것이 아니라 [b]안에서 걸어 나온[/b] 겁니다. 발자국은 전부 북쪽 회랑으로 갑니다.
 - 실패: 무덤이 하나같이 비었습니다. 둔덕 모양이 삽으로 판 것과는 다른데, 바닥이 어지러워 그다음은 알아볼 수가 없습니다.
 
-**떨어진 종** `fallen_bell` — 종교 DC 10 · 칸 31,46 · (이름 없는 구역 `cloister`) · `data/maps/olune_sanctum.json:970`
+**떨어진 종** `fallen_bell` — 종교 DC 10 · 칸 31,46 · (이름 없는 구역 `cloister`) · `data/maps/olune_sanctum.json:974`
 
 - 성공: 종루의 종 일곱 가운데 셋이 안뜰로 떨어졌습니다. 종에는 지평선에 반쯤 걸린 해와 '하루 닫음'이라는 글이 새겨져 있습니다. 금이 가지 않아 바로 세우면 울릴 겁니다. 저 사제들이 평생 하루를 끝내던 소리입니다.
 - 실패: 종루에서 떨어진 큰 종입니다. 기울어 있을 뿐, 어디 깨진 데는 없습니다.
 
-**잠긴 무덤** `still_water` — 감지 DC 10 · 칸 38,62 · 장례 정원 · `data/maps/olune_sanctum.json:985`
+**잠긴 무덤** `still_water` — 감지 DC 10 · 칸 38,62 · 장례 정원 · `data/maps/olune_sanctum.json:989`
 
 - 성공: 물은 발목이 아니라 허리까지 옵니다. 비석 끝만 줄지어 나와 있고, 그 사이로 장례 등이 떠다닙니다. 고인 물인데도 종이 울려야 할 시각마다 아주 작게 떨립니다. 종을 바로 세우면 이 물도 갈 곳을 찾을지 모릅니다.
 - 실패: 물 위로 비석 끝만 나와 있고, 떠다니던 등이 거기에 부딪힙니다. 분명 고인 물인데 수면이 이따금 저 혼자 떨립니다.
@@ -262,9 +280,10 @@
 
 | id | 종류 | 자리 | 칸 | 내용 | 원본 |
 |---|---|---|---|---|---|
-| `court_bell_w` | 장치 | (이름 없는 구역 `cloister`) | 31,45 | 판정 운동 DC 14<br>작동 → note {"en": "lay down at the sound of the bell", "ko": "종소리에 누웠습니다"} · vanish amber_wraith<br>작동 → 깃발 `os_bell_w` 켬<br>내구 30 · AC 19 | `899` |
-| `court_bell_n` | 장치 | (이름 없는 구역 `cloister`) | 38,35 | 판정 운동 DC 14<br>작동 → note {"en": "lay down at the sound of the bell", "ko": "종소리에 누웠습니다"} · vanish amber_wraith<br>작동 → 깃발 `os_bell_n` 켬<br>내구 30 · AC 19 | `917` |
-| `court_bell_e` | 장치 | (이름 없는 구역 `cloister`) | 48,51 | 판정 운동 DC 14<br>작동 → note {"en": "lay down at the sound of the bell", "ko": "종소리에 누웠습니다"} · vanish amber_wraith<br>작동 → 깃발 `os_bell_e` 켬<br>내구 30 · AC 19 | `935` |
+| `os_chimera_chest` | 상자·담긴 물건(잠김) | 담 밖의 풀밭 | 76,53 | 잠김 DC 15<br>안에 든 것: [야수 처치 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_beast_slaying) ×3, [흉갑](../07_Item_and_Equipment_Database/basic_weapons_armor.md#breastplate) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×120, [주문 두루마리: 공포](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_fear) ×1<br>내구 12 · AC 15 | `900` |
+| `court_bell_w` | 장치 | (이름 없는 구역 `cloister`) | 31,45 | 판정 운동 DC 14<br>작동 → note {"en": "lay down at the sound of the bell", "ko": "종소리에 누웠습니다"} · vanish amber_wraith<br>작동 → 깃발 `os_bell_w` 켬<br>내구 30 · AC 19 | `902` |
+| `court_bell_n` | 장치 | (이름 없는 구역 `cloister`) | 38,35 | 판정 운동 DC 14<br>작동 → note {"en": "lay down at the sound of the bell", "ko": "종소리에 누웠습니다"} · vanish amber_wraith<br>작동 → 깃발 `os_bell_n` 켬<br>내구 30 · AC 19 | `920` |
+| `court_bell_e` | 장치 | (이름 없는 구역 `cloister`) | 48,51 | 판정 운동 DC 14<br>작동 → note {"en": "lay down at the sound of the bell", "ko": "종소리에 누웠습니다"} · vanish amber_wraith<br>작동 → 깃발 `os_bell_e` 켬<br>내구 30 · AC 19 | `938` |
 | `vestry_stores` | 상자·담긴 물건 | 지성소 | 48,15 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×35, [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×1, [보급 꾸러미](../07_Item_and_Equipment_Database/item_food.md#supply_pack) ×1<br>내구 8 · AC 15 | `300` |
 | `crypt_chest` | 상자·담긴 물건(잠김) | 납골당 | 142,15 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×140, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×2, [주문 두루마리: 하급 회복](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_lesser_restoration) ×1<br>정해진 전리품: [독실한 펜던트](../07_Item_and_Equipment_Database/magic_accessories.md#pious_pendant)<br>내구 12 · AC 15 | `427` |
 | `ringer_stores` | 상자·담긴 물건 | (이름 없는 구역 `ringer_room`) | 125,62 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×22, [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) ×2, [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) ×4<br>내구 8 · AC 15 | `587` |
@@ -293,9 +312,9 @@
 
 | 언제 | 무엇 | 내용 | 원본 |
 |---|---|---|---|
-| 물이 빠짐 `os_bell_w` | 물 | {"note": "서쪽 정원 — 서쪽 종"} | `data/maps/olune_sanctum.json:1272` |
-| 물이 빠짐 `os_bell_e` | 물 | {"note": "동쪽 정원 — 동쪽 종"} | `data/maps/olune_sanctum.json:1626` |
-| 물이 빠짐 `os_bell_n` | 물 | {"note": "납골당 안쪽 방 — 북쪽 종"} | `data/maps/olune_sanctum.json:1950` |
+| 물이 빠짐 `os_bell_w` | 물 | {"note": "서쪽 정원 — 서쪽 종"} | `data/maps/olune_sanctum.json:1279` |
+| 물이 빠짐 `os_bell_e` | 물 | {"note": "동쪽 정원 — 동쪽 종"} | `data/maps/olune_sanctum.json:1633` |
+| 물이 빠짐 `os_bell_n` | 물 | {"note": "납골당 안쪽 방 — 북쪽 종"} | `data/maps/olune_sanctum.json:1957` |
 
 화면이 바뀌는 것(규칙에는 영향 없음):
 
@@ -372,7 +391,7 @@
 | [가장자리를 깎은 은화](../07_Item_and_Equipment_Database/item_misc.md#clipped_coin) | 시체 — 일어선 사제 `court_priest_3` — 조건: 꺼짐(`os_priests_rest`) |
 | [굳은 꽃잎](../07_Item_and_Equipment_Database/item_material.md#amber_petal) | 시체 — 일어선 사제 2명(총 ×2)<br>증원 시체 — 호박 망령(조우 `os_bell_tower`)<br>증원 시체 — 호박 망령(조우 `os_cloister`) |
 | [귀 접힌 책](../07_Item_and_Equipment_Database/item_misc.md#dog_eared_book) | 시체 — 원장 세레이 담 `serei` — 조건: `serei_met_bruna` 그리고 꺼짐(`dead_serei`) |
-| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `vestry_stores` ×35<br>물체·상자 `crypt_chest`(잠김 DC 15) ×140<br>물체·상자 `ringer_stores` ×22<br>물체·상자 `ringer_chest` ×90<br>물체·상자 `chapel_chest`(잠김 DC 15) ×160<br>시체 — 원장 세레이 담 `serei` ×9 — 조건: `serei_met_bruna` 그리고 꺼짐(`dead_serei`) |
+| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `os_chimera_chest`(잠김 DC 15) ×120<br>물체·상자 `vestry_stores` ×35<br>물체·상자 `crypt_chest`(잠김 DC 15) ×140<br>물체·상자 `ringer_stores` ×22<br>물체·상자 `ringer_chest` ×90<br>물체·상자 `chapel_chest`(잠김 DC 15) ×160<br>시체 — 원장 세레이 담 `serei` ×9 — 조건: `serei_met_bruna` 그리고 꺼짐(`dead_serei`) |
 | [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) | 물체·상자 `ringer_stores` ×2 |
 | [노래꾼의 목걸이](../07_Item_and_Equipment_Database/magic_accessories.md#songweaver_amulet) | 정해진 상자 `ringer_chest` |
 | [달빛 밤의 창](../07_Item_and_Equipment_Database/magic_weapons.md#moonlit_night_spear) | 정해진 상자 `chapel_chest` |
@@ -387,13 +406,16 @@
 | [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) | 물체·상자 `vestry_stores` |
 | [수의 조각](../07_Item_and_Equipment_Database/item_material.md#shroud_scrap) | 시체 — 일어선 사제 6명(총 ×6)<br>증원 시체 — 호박 망령(조우 `os_bell_tower`) 2명(총 ×2)<br>증원 시체 — 호박 망령(조우 `os_cloister`) |
 | [숫돌](../07_Item_and_Equipment_Database/item_misc.md#whetstone) | 시체 — 일어선 사제 2명(총 ×2) |
+| [야수 처치 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_beast_slaying) | 물체·상자 `os_chimera_chest`(잠김 DC 15) ×3 |
 | [어둠 조각](../07_Item_and_Equipment_Database/item_material.md#dusk_shard) | 시체 — 일어선 사제 3명(총 ×3)<br>증원 시체 — 호박 망령(조우 `os_bell_tower`)<br>증원 시체 — 호박 망령(조우 `os_cloister`) 2명(총 ×2) |
 | [올루네의 작은 종](../07_Item_and_Equipment_Database/magic_accessories.md#olunes_little_bell) | 물체·상자 `ringer_chest` |
 | [저녁 향](../07_Item_and_Equipment_Database/item_material.md#evening_incense) | 시체 — 원장 세레이 담 `serei` — 조건: `serei_met_bruna` 그리고 꺼짐(`dead_serei`) |
 | [젖은 종 부스러기](../07_Item_and_Equipment_Database/item_material.md#bell_chip) | 함정 `cloister_chime` 해체(DC 15) ×3 |
+| [주문 두루마리: 공포](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_fear) | 물체·상자 `os_chimera_chest`(잠김 DC 15) |
 | [주문 두루마리: 하급 회복](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_lesser_restoration) | 물체·상자 `crypt_chest`(잠김 DC 15) |
 | [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) | 물체·상자 `chapel_chest`(잠김 DC 15) |
 | [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) | 물체·상자 `crypt_chest`(잠김 DC 15) ×2 |
 | [타다 남은 초](../07_Item_and_Equipment_Database/item_misc.md#candle_stub) | 증원 시체 — 호박 망령(조우 `os_cloister`) |
 | [홀씨 갓](../07_Item_and_Equipment_Database/item_material.md#spore_cap) | 증원 시체 — 호박 망령(조우 `os_bell_tower`) |
+| [흉갑](../07_Item_and_Equipment_Database/basic_weapons_armor.md#breastplate) | 물체·상자 `os_chimera_chest`(잠김 DC 15) |
 | [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) | 물체·상자 `ringer_stores` ×4 |

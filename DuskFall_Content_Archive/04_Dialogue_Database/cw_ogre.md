@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [통나무 끄는 오우거](../03_NPC_Database/charcoal_wood__cw_ogre.md)에게 말 걸기(칸 44,12) | 꺼짐(`cw_ogre_gone`) 그리고 꺼짐(`cw_ogre_ally`) | `data/maps/charcoal_wood.json:185` |
-| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [뭉치](../03_NPC_Database/charcoal_wood__cw_ogre_friend.md)에게 말 걸기(칸 34,35) | `cw_ogre_ally` | `data/maps/charcoal_wood.json:196` |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [통나무 끄는 오우거](../03_NPC_Database/charcoal_wood__cw_ogre.md)에게 말 걸기(칸 44,12) | 꺼짐(`cw_ogre_gone`) 그리고 꺼짐(`cw_ogre_ally`) | `data/maps/charcoal_wood.json:190` |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [뭉치](../03_NPC_Database/charcoal_wood__cw_ogre_friend.md)에게 말 걸기(칸 34,35) | `cw_ogre_ally` | `data/maps/charcoal_wood.json:201` |
 
 ## 시작 노드
 

@@ -26,7 +26,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 불탄 농가 | 36,110 | `farm_settler_c` | 중립 | `goblins_resettled` | [st_settler_c](../04_Dialogue_Database/st_settler_c.md) | `data/maps/ashbrook_vale.json:721` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 불탄 농가 | 36,110 | `farm_settler_c` | 중립 | `goblins_resettled` | [st_settler_c](../04_Dialogue_Database/st_settler_c.md) | `data/maps/ashbrook_vale.json:725` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/goblin_swordsman.webp`
 

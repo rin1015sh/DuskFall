@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [흐루나의 남편 오름](../03_NPC_Database/frozen_ford__ff_orm.md)에게 말 걸기(칸 42,16) | `ff_thaw` | `data/maps/frozen_ford.json:86` |
+| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [흐루나의 남편 오름](../03_NPC_Database/frozen_ford__ff_orm.md)에게 말 걸기(칸 42,16) | `ff_thaw` | `data/maps/frozen_ford.json:91` |
 
 ## 시작 노드
 

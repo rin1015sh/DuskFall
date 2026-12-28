@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) | 엘케의 나루터 | 33,41 | `elke` | 중립 | 꺼짐(`dead_ff_elke`) | [ff_elke](../04_Dialogue_Database/ff_elke.md) | `data/maps/frozen_ford.json:26` |
+| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) | 엘케의 나루터 | 33,41 | `elke` | 중립 | 꺼짐(`dead_ff_elke`) | [ff_elke](../04_Dialogue_Database/ff_elke.md) | `data/maps/frozen_ford.json:31` |
 
 겉모습: 인형 설정 `{"accent": "#a04a3a", "accent2": "#2e3640", "body_type": "body_f", "cloak": "cloak_of_protection", "cloak_color": "#5a4a3a", "hair": "#9a8a78", "hair_style": "hair_braid", "outfit_parts": ["scarf", "belt"], "skin": "#c89878", "tunic": "#4a5a6a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

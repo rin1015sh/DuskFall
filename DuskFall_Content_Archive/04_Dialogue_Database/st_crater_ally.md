@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/amber_fields__crater_ally_0.md)에게 말 걸기(칸 100,30) | (`ashcloak_truce` 또는 `ashcloak_allied`) | `data/maps/amber_fields.json:1066` |
-| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/amber_fields__crater_ally_0.md)에게 말 걸기(칸 108,28) | (`ashcloak_truce` 또는 `ashcloak_allied`) | `data/maps/amber_fields.json:1086` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/amber_fields__crater_ally_0.md)에게 말 걸기(칸 100,30) | (`ashcloak_truce` 또는 `ashcloak_allied`) | `data/maps/amber_fields.json:1067` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/amber_fields__crater_ally_0.md)에게 말 걸기(칸 108,28) | (`ashcloak_truce` 또는 `ashcloak_allied`) | `data/maps/amber_fields.json:1087` |
 
 ## 시작 노드
 

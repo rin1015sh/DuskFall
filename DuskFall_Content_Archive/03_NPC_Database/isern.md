@@ -3,7 +3,7 @@
 | 항목 | 내용 |
 |---|---|
 | 게임 화면 이름 | 이세른 몰라스 |
-| 영어 이름 | Isern Mollas |
+| 영어 이름 | Isern Molas |
 | 상태 | **부분 구현** |
 | 한 사람으로 묶은 근거 | 동료 이름 |
 | 소속(세력) | — |
@@ -27,7 +27,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | — | 75,90 | `isern` | 동료 | 꺼짐(`isern_recruited`) 그리고 꺼짐(`isern_at_wagon`) | [recruit_isern](../04_Dialogue_Database/recruit_isern.md) | `data/maps/ashbrook_vale.json:695` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | — | 75,90 | `isern` | 동료 | 꺼짐(`isern_recruited`) 그리고 꺼짐(`isern_at_wagon`) | [recruit_isern](../04_Dialogue_Database/recruit_isern.md) | `data/maps/ashbrook_vale.json:699` |
 | [언덕길](../02_World_and_Maps/ember_road.md) | — | 58,28 | `isern` | 동료 | 꺼짐(`isern_recruited`) 그리고 꺼짐(`dead_isern`) | [recruit_isern_wagon](../04_Dialogue_Database/recruit_isern_wagon.md) | `data/maps/ember_road.json:579` |
 
 겉모습: 몬스터·클래스 기본 인형
@@ -66,7 +66,7 @@
 | [greet](../04_Dialogue_Database/recruit_isern.md#node-greet) | 시작 | 「그림자 좀 치워 줄래요? 글자가 안 보여서요. …고마워요. 아니, 정확히는 아직 고맙지 않네요. 아직도 거기 서 있으니까요.」<br>— 자동 판정 `isern_knows_script`: 이세른은 처음 보는 글자라고 했습니다. 그런데 읽는 것을 보니, 손가락이 늘 다음 글자에 먼저 가서 기다립니다.<br>— 자동 판정 `inscription_dusk_rune`: 비문 끝에 누가 나중에 덧새긴 문양이 있습니다. 반원 아래로 줄이 몇 개 뻗은 모양인데, 당신 손등의 [gold]낙인[/gold]과 닮았습니다. | `corrected_back`, `doubt`, `got_bridge`, `got_farm`, `got_shrine`, `impressed`, `leave`, `lied`, `offer`, `reading`, `rune`, `whole`, `whole_cold` |
 | [talk](../04_Dialogue_Database/recruit_isern.md#node-talk) | `reading` 2번; `impressed` 2번; `rune` 2번; `doubt` 1번; `terms` 1번; `got_shrine` 1번 | 이세른이 펜을 든 채 고개만 돌립니다. 「네. 듣고 있어요. 정확히는, 절반쯤요.」 | `corrected_back`, `doubt`, `got_bridge`, `got_farm`, `got_shrine`, `impressed`, `leave`, `lied`, `offer`, `reading`, `rune`, `whole`, `whole_cold` |
 | [reading](../04_Dialogue_Database/recruit_isern.md#node-reading) | `greet` 7번; `talk` 7번 | 「옛 변경 순찰대의 표석인데, 지워진 왕국의 글자인 데다 저도 처음 보는 서체라 어디까지나 짐작이에요. '해 기우는 쪽을 지켜라.' 거기까지는 남아 있어요. 그 아래 석 줄은 누가 [b]글자째 떼어 갔고요.[/b] 그 솜씨가 글씨보다 낫네요.」 | `offer`, `talk` |
-| [impressed](../04_Dialogue_Database/recruit_isern.md#node-impressed) | `greet` 8번 성공; `talk` 8번 성공 | 이세른이 셋째 줄을 다시 들여다보더니, 제가 써 둔 것 위에 펜으로 줄을 하나 긋습니다. 「…순찰 기록이 맞아요. 제가 틀렸고요.」 그리고 다시 한 번, 이번에는 당신에게 들으라는 듯이 말합니다. 「제가 틀렸어요. 이 말을 하게 만든 사람은 올해 들어 당신이 처음이에요.」 | `offer`, `talk` |
+| [impressed](../04_Dialogue_Database/recruit_isern.md#node-impressed) | `greet` 8번 성공; `greet` 13번; `talk` 8번 성공; `talk` 13번 | 이세른이 셋째 줄을 다시 들여다보더니, 제가 써 둔 것 위에 펜으로 줄을 하나 긋습니다. 「…순찰 기록이 맞아요. 제가 틀렸고요.」 그리고 다시 한 번, 이번에는 당신에게 들으라는 듯이 말합니다. 「제가 틀렸어요. 이 말을 하게 만든 사람은 올해 들어 당신이 처음이에요.」 | `offer`, `talk` |
 | [corrected_back](../04_Dialogue_Database/recruit_isern.md#node-corrected_back) | `greet` 8번 실패; `talk` 8번 실패 | 「[proud]틀렸어요. 아, 기분 나빠하지는 마요. 틀리는 것은 배움의 첫 단계이고, 보통은 거기서 그만두지만 않으면 돼요. 두 번째 단계는 제 말을 듣는 것이고요.[/proud]」 | `leave`, `offer` |
 | [rune](../04_Dialogue_Database/recruit_isern.md#node-rune) | `greet` 9번; `talk` 9번 | 쉬지 않고 움직이던 이세른의 펜이 멈춥니다. 소매를 걷어 보이는데, 거기에도 잿빛 반원이 있습니다. 「…저도 있어요. 며칠 전에 생겼고요. 표본이 둘이면 비교는 할 수 있어요. 결론은 못 내지만요.」 소매를 도로 내리는 손이 조금 빠릅니다. | `offer`, `talk` |
 | [doubt](../04_Dialogue_Database/recruit_isern.md#node-doubt) | `greet` 10번; `talk` 10번 | 「[wary]…짐작이 좋은 편이에요.[/wary]」 대답은 태연한데 펜을 쥔 손에는 힘이 들어가 있습니다. 「[wary]변경을 오래 떠돌다 보면 낯선 글자도 낯이 익는 법이고, 그건 특별히 이상한 일이 아니에요. 전혀요.[/wary]」 | `talk` |

@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [숯쟁이 벤노](../03_NPC_Database/charcoal_wood__benno.md)에게 말 걸기(칸 24,32) | 조건 없음(항상) | `data/maps/charcoal_wood.json:48` |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [숯쟁이 벤노](../03_NPC_Database/charcoal_wood__benno.md)에게 말 걸기(칸 24,32) | 조건 없음(항상) | `data/maps/charcoal_wood.json:53` |
 
 ## 시작 노드
 

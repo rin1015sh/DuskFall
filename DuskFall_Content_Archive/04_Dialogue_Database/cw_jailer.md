@@ -7,8 +7,8 @@
 | 상태 | **구현 완료** |
 | 맵 | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) |
 | 태도 | indifferent |
-| 규모 | 노드 7 · 선택지 4(조건 0, 판정 2) · 끝 6 |
-| 실행 확인 | 엔진에서 선택지 4/4 실행, 줄거리 시뮬레이션이 노드 2/7 방문 |
+| 규모 | 노드 7 · 선택지 5(조건 1, 판정 2) · 끝 6 |
+| 실행 확인 | 엔진에서 선택지 5/5 실행, 줄거리 시뮬레이션이 노드 2/7 방문 |
 | 원본 | `data/dialogues/cw_jailer.json` |
 | 기획 메모(원본 note_ko) | 숯굽는 숲 숯광 — 조는 버그베어. 재우거나, 매수하거나, 겁주거나. |
 
@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [조는 간수 보름](../03_NPC_Database/charcoal_wood__cw_jailer.md)에게 말 걸기(칸 121,11) | 꺼짐(`cw_deal`) 그리고 꺼짐(`cw_drove`) 그리고 꺼짐(`cw_free`) | `data/maps/charcoal_wood.json:174` |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [조는 간수 보름](../03_NPC_Database/charcoal_wood__cw_jailer.md)에게 말 걸기(칸 121,11) | 꺼짐(`cw_deal`) 그리고 꺼짐(`cw_drove`) 그리고 꺼짐(`cw_free`) | `data/maps/charcoal_wood.json:179` |
 
 ## 시작 노드
 
@@ -50,6 +50,7 @@ flowchart TD
   n0 -.->|"2. 실패: (자장가처럼 낮게 흥얼거린다)"| n4
   n0 -->|"3. (금화 열 닢을 쥐여 준다) 아무…"| n3
   n0 -->|"4. (물러난다)"| n5
+  n0 -->|"🔒5. (병사의 얼굴로 하품을 한다) 교…"| n1
   classDef fight fill:#7a2f2f,color:#fff
   classDef fin fill:#2f4f3f,color:#fff
   classDef dead fill:#555,color:#ddd,stroke-dasharray:4
@@ -69,6 +70,7 @@ flowchart TD
 | 2 | (자장가처럼 낮게 흥얼거린다) | 🎲 공연(매력) DC 10 | 성공 → [sleep](#node-sleep)<br>실패 → [no](#node-no) | 구현 완료 — 줄거리 시뮬레이션(side_fight)* · 엔진 실행 | `10` |
 | 3 | (금화 열 닢을 쥐여 준다) 아무도 못 본 거야. | 금화 10 필요 | → [paid](#node-paid)<br>금화 -10 | 구현 완료 — 엔진 실행 | `10` |
 | 4 | (물러난다) | — | → [back](#node-back) | 구현 완료 — 엔진 실행 | `10` |
+| 5 | (병사의 얼굴로 하품을 한다) 교대. 올라가. | `disguised` | → [up](#node-up) | 구현 완료 — 엔진 실행 | `10` |
 
 ### node up
 

@@ -28,8 +28,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | 재망토 야영지 | 82,13 | `marok` | 중립 | 항상 | [marok_camp](../04_Dialogue_Database/marok_camp.md) | `data/maps/amber_fields.json:923` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 63,70 | `marok_square` | 중립 | `ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`) | [st_marok_square](../04_Dialogue_Database/st_marok_square.md) | `data/maps/calledan.json:3293` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | 재망토 야영지 | 82,13 | `marok` | 중립 | 항상 | [marok_camp](../04_Dialogue_Database/marok_camp.md) | `data/maps/amber_fields.json:924` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 63,70 | `marok_square` | 중립 | `ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`) | [st_marok_square](../04_Dialogue_Database/st_marok_square.md) | `data/maps/calledan.json:3295` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_archer.webp`
 

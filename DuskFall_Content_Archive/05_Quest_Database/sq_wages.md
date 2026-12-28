@@ -8,15 +8,15 @@
 | 영어 설명 | Duncan, a laborer at Lent Market, was never paid for a day's work. Here, wages are paid in days. |
 | 갈래 | 지역·곁가지 퀘스트 |
 | 상태 | **구현 완료** |
-| 시작하게 하는 인물 | [느린 일꾼](../03_NPC_Database/lent_market__duncan.md) |
-| 관련 인물 | [느린 일꾼](../03_NPC_Database/lent_market__duncan.md), [감독 바스코](../03_NPC_Database/lent_market__vasco.md) |
+| 시작하게 하는 인물 | [느린 일꾼](../03_NPC_Database/duncan.md) |
+| 관련 인물 | [느린 일꾼](../03_NPC_Database/duncan.md), [감독 바스코](../03_NPC_Database/lent_market__vasco.md) |
 | 맵 | [하루장터](../02_World_and_Maps/lent_market.md) |
 | 끝나는 단계 | `done` |
-| 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
+| 실패 단계 | `lost` |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
 | 완료 확인 | 줄거리 시뮬레이션 side, side_fight에서 완료 깃발이 켜짐 |
-| 원본 | `data/content/quests.json:563` |
+| 원본 | `data/content/quests.json:565` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
 
@@ -43,12 +43,15 @@ flowchart TD
   p6["느린 일꾼<br/>대화 sq_duncan/paid<br/>(모래병을 건넨다) 당신 하루예요."]:::src
   p7["느린 일꾼<br/>대화 sq_duncan/morning<br/>(봉한 상자를 건넨다) 당신 하루가 이 안에…"]:::src
   p8["느린 일꾼<br/>대화 sq_duncan/freed"]:::src
+  s_lost(["실패<br/>둔칸이 죽었다. 그의 하루는 끝내 돌려주지 못했다."]):::fail
+  p9["하루장터의 느린 일꾼( duncan )<br/> duncan  죽음"]:::src
   Q -. "dn_asked" .-> p3
   Q -. "dn_asked" .-> p4
   Q -. "dn_asked" .-> p5
   Q -.-> p6
   Q -.-> p7
   Q -.-> p8
+  Q -.-> p9
   p1 --> Q
   p1 --> s_ask
   p2 --> Q
@@ -59,6 +62,7 @@ flowchart TD
   p6 --> s_done
   p7 --> s_done
   p8 --> s_done
+  p9 --> s_lost
 ```
 
 ## 시작 조건
@@ -107,6 +111,16 @@ flowchart TD
 - 대화 [sq_duncan/freed](../04_Dialogue_Database/sq_duncan.md#node-freed) → [`dn_done`](../10_World_State_and_Flags/flags_def.md#dn_done) · `data/dialogues/sq_duncan.json:19`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +100(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: side, side_fight
+
+### lost — 실패
+
+일지 글: 둔칸이 죽었다. 그의 하루는 끝내 돌려주지 못했다.
+
+영어: Duncan is dead. He never got his day back.
+
+조건: 깃발 `dead_duncan`
+
+- [하루장터](../02_World_and_Maps/lent_market.md)의 [느린 일꾼](../03_NPC_Database/duncan.md)(`duncan`) (`duncan` 죽음) → [`dead_duncan`](../10_World_State_and_Flags/flags_def.md#dead_duncan) · `data/maps/lent_market.json:189`
 
 ## 닫히는 조건
 

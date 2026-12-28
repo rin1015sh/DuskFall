@@ -20,8 +20,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 말뚝 진영 | 15,13 | `cw_captain` | 중립 | 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_cw_captain`) | [cw_captain](../04_Dialogue_Database/cw_captain.md) | `data/maps/charcoal_wood.json:118` |
-| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) | 마흔한 켤레의 천막 | 20,44 | `karak_ford` | 중립 | (`cw_deal` 또는 `cw_drove`) 그리고 꺼짐(`dead_cw_captain`) | [ff_karak](../04_Dialogue_Database/ff_karak.md) | `data/maps/frozen_ford.json:179` |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) | 말뚝 진영 | 15,13 | `cw_captain` | 중립 | 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_cw_captain`) | [cw_captain](../04_Dialogue_Database/cw_captain.md) | `data/maps/charcoal_wood.json:123` |
+| [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) | 마흔한 켤레의 천막 | 20,44 | `karak_ford` | 중립 | (`cw_deal` 또는 `cw_drove`) 그리고 꺼짐(`dead_cw_captain`) | [ff_karak](../04_Dialogue_Database/ff_karak.md) | `data/maps/frozen_ford.json:184` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/hobgoblin.webp`
 
@@ -59,7 +59,7 @@
 | [empty](../04_Dialogue_Database/cw_captain.md#node-empty) | `greet` 4번 | 카락이 아무 말도 하지 않습니다. 병사 하나가 뛰어 내려갔다가, 고개를 젓고 올라옵니다. 「[slow]…다친 놈은 없었나.[/slow]」 이상한 질문입니다. | `drove`, `truth`, `war` |
 | [threat](../04_Dialogue_Database/cw_captain.md#node-threat) | `greet` 5번; `why` 2번 | 「[grin]끝이라고.[/grin]」 카락이 웃지 않고 말합니다. 「우리는 끝에서 왔다.」 | `drove`, `truth`, `war` |
 | [deal](../04_Dialogue_Database/cw_captain.md#node-deal) | `bargain` 1번 성공; `bargain` 2번; `doubt` 1번; `doubt` 2번 | 카락이 새까만 손을 내밉니다. 잡고 나니 [smile]당신 손도 새까맣습니다.[/smile] 「한 썰매에 은화 마흔. 이틀 굽고 하루 쉬고. [slow]숯광은 숯만 넣는 데다.[/slow]」 병사가 뚜껑을 열러 뛰어갑니다. | 끝 |
-| [drove](../04_Dialogue_Database/cw_captain.md#node-drove) | `doubt` 3번 성공; `empty` 3번 성공; `threat` 1번 성공 | 카락이 주위를 봅니다. 남은 병사를 세는 눈입니다. 「…반.」 그가 일어섭니다. 「반이면 사흘이다. [slow]사흘 뒤 일은 사흘 뒤에.[/slow]」 진영이 소리 없이 짐을 싸기 시작합니다. | 끝 |
+| [drove](../04_Dialogue_Database/cw_captain.md#node-drove) | `doubt` 3번 성공; `empty` 3번 성공; `threat` 1번 성공; `threat` 4번 | 카락이 주위를 봅니다. 남은 병사를 세는 눈입니다. 「…반.」 그가 일어섭니다. 「반이면 사흘이다. [slow]사흘 뒤 일은 사흘 뒤에.[/slow]」 진영이 소리 없이 짐을 싸기 시작합니다. | 끝 |
 | [war](../04_Dialogue_Database/cw_captain.md#node-war) | `truth` 3번; `bargain` 3번; `doubt` 3번 실패; `empty` 2번; `empty` 3번 실패; `threat` 1번 실패 | 「[drop]그래. 그럼 셈은 이걸로 하지.[/drop]」 도끼날이 불에서 나옵니다. | 끝 |
 | [leave](../04_Dialogue_Database/cw_captain.md#node-leave) | `greet` 6번; `doubt` 4번 | 「문은 들어온 데로.」 등 뒤에서 털실 굴러가는 소리가 납니다. | 끝 |
 | [after](../04_Dialogue_Database/cw_captain.md#node-after) | 시작 | 「마고라는 여자.」 카락이 불을 봅니다. 「한 자루에 두 푼을 더 부르더군. [slow]줬다.[/slow]」 벙어리장갑은 이제 [smile]엄지가 하나입니다.[/smile] | 끝 |

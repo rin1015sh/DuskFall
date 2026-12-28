@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [별배 무덤](../02_World_and_Maps/starwreck.md) | 기운 갑판 > 기운 갑판 | 158,33 | `echo_0` | 적 | 꺼짐(`sw_loop_broken`) | [sw_captain](../04_Dialogue_Database/sw_captain.md) | `data/maps/starwreck.json:126` |
+| [별배 무덤](../02_World_and_Maps/starwreck.md) | 기운 갑판 > 기운 갑판 | 158,33 | `echo_0` | 적 | 꺼짐(`sw_loop_broken`) | [sw_captain](../04_Dialogue_Database/sw_captain.md) | `data/maps/starwreck.json:128` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_archer.webp`
 

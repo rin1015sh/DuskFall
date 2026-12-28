@@ -16,7 +16,7 @@
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
 | 완료 확인 | 줄거리 시뮬레이션 side, side_fight에서 완료 깃발이 켜짐 |
-| 원본 | `data/content/regions/drowned_bells_quests.json:6` |
+| 원본 | `data/content/regions/drowned_bells_quests.json:7` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
 
@@ -104,9 +104,9 @@ flowchart TD
 
 **`db_oda_done`**
 
-- 대화 [db_oda/confess](../04_Dialogue_Database/db_oda.md#node-confess) 선택지 1 「하겐한테도 전할게요.」 (조건 (`db_ledger` 또는 `db_letter`) 그리고 꺼짐(`db_oda_done`); 설득(매력) DC 13 성공) · `data/dialogues/db_oda.json:42`
-- 대화 [db_oda/expose](../04_Dialogue_Database/db_oda.md#node-expose) 선택지 1 「(떠나는 뒷모습을 본다)」 (조건 (`db_ledger` 또는 `db_letter`) 그리고 꺼짐(`db_oda_done`)) · `data/dialogues/db_oda.json:46`
-- 대화 [db_oda/cover](../04_Dialogue_Database/db_oda.md#node-cover) 선택지 1 「(받는다)」 (조건 (`db_ledger` 또는 `db_letter`) 그리고 꺼짐(`db_oda_done`)) · `data/dialogues/db_oda.json:49`
+- 대화 [db_oda/confess](../04_Dialogue_Database/db_oda.md#node-confess) 선택지 1 「하겐한테도 전할게요.」 (조건 (`db_ledger` 또는 `db_letter`) 그리고 꺼짐(`db_oda_done`); 설득(매력) DC 13 성공) · `data/dialogues/db_oda.json:43`
+- 대화 [db_oda/expose](../04_Dialogue_Database/db_oda.md#node-expose) 선택지 1 「(떠나는 뒷모습을 본다)」 (조건 (`db_ledger` 또는 `db_letter`) 그리고 꺼짐(`db_oda_done`)) · `data/dialogues/db_oda.json:47`
+- 대화 [db_oda/cover](../04_Dialogue_Database/db_oda.md#node-cover) 선택지 1 「(받는다)」 (조건 (`db_ledger` 또는 `db_letter`) 그리고 꺼짐(`db_oda_done`)) · `data/dialogues/db_oda.json:50`
 
 ## 단계와 풀이 길
 
@@ -162,7 +162,7 @@ flowchart TD
 
 조건: 깃발 `db_oda_confessed`
 
-- 대화 [db_oda/confess](../04_Dialogue_Database/db_oda.md#node-confess) 선택지 1 「하겐한테도 전할게요.」 (조건 (`db_ledger` 또는 `db_letter`) 그리고 꺼짐(`db_oda_done`); 설득(매력) DC 13 성공) → [`db_oda_confessed`](../10_World_State_and_Flags/flags_def.md#db_oda_confessed) · `data/dialogues/db_oda.json:42`
+- 대화 [db_oda/confess](../04_Dialogue_Database/db_oda.md#node-confess) 선택지 1 「하겐한테도 전할게요.」 (조건 (`db_ledger` 또는 `db_letter`) 그리고 꺼짐(`db_oda_done`); 설득(매력) DC 13 성공) → [`db_oda_confessed`](../10_World_State_and_Flags/flags_def.md#db_oda_confessed) · `data/dialogues/db_oda.json:43`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +60(맵별 배율 적용); 아이템 얻음: 둑지기 장화 ×1
 
 ### exposed — 완료
@@ -173,7 +173,7 @@ flowchart TD
 
 조건: 깃발 `db_oda_exposed`
 
-- 대화 [db_oda/expose](../04_Dialogue_Database/db_oda.md#node-expose) 선택지 1 「(떠나는 뒷모습을 본다)」 (조건 (`db_ledger` 또는 `db_letter`) 그리고 꺼짐(`db_oda_done`)) → [`db_oda_exposed`](../10_World_State_and_Flags/flags_def.md#db_oda_exposed) · `data/dialogues/db_oda.json:46`
+- 대화 [db_oda/expose](../04_Dialogue_Database/db_oda.md#node-expose) 선택지 1 「(떠나는 뒷모습을 본다)」 (조건 (`db_ledger` 또는 `db_letter`) 그리고 꺼짐(`db_oda_done`)) → [`db_oda_exposed`](../10_World_State_and_Flags/flags_def.md#db_oda_exposed) · `data/dialogues/db_oda.json:47`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +60(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: side, side_fight
 
@@ -185,7 +185,7 @@ flowchart TD
 
 조건: 깃발 `db_oda_covered`
 
-- 대화 [db_oda/cover](../04_Dialogue_Database/db_oda.md#node-cover) 선택지 1 「(받는다)」 (조건 (`db_ledger` 또는 `db_letter`) 그리고 꺼짐(`db_oda_done`)) → [`db_oda_covered`](../10_World_State_and_Flags/flags_def.md#db_oda_covered) · `data/dialogues/db_oda.json:49`
+- 대화 [db_oda/cover](../04_Dialogue_Database/db_oda.md#node-cover) 선택지 1 「(받는다)」 (조건 (`db_ledger` 또는 `db_letter`) 그리고 꺼짐(`db_oda_done`)) → [`db_oda_covered`](../10_World_State_and_Flags/flags_def.md#db_oda_covered) · `data/dialogues/db_oda.json:50`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +60(맵별 배율 적용); 금화 +90; 아이템 얻음: 둑지기 장화 ×1
 
 ### dead_oda — 실패

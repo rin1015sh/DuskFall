@@ -60,7 +60,7 @@
 | [mark](../04_Dialogue_Database/nh_gav.md#node-mark) | `greet` 1번 | 손등의 표식을 보자 가브가 창끝을 내립니다. 「잘 오셨소. 원장님은 꼭대기에 계시오. 신은 벗고, 이름은 명부에. 아프냐고 다들 묻는데, 금방이오. [slow]다들 금방이었소.[/slow]」 | `cured` |
 | [cured](../04_Dialogue_Database/nh_gav.md#node-cured) | `mark` 1번 | 「[wary]묻기를, 표식은 남는가. 답하기를, [slow]하나도 남지 않았다.[/slow][/wary]」 그렇게 외우면서도 가브의 눈은 계단 아래로 가 있습니다. 신발들이 놓여 있는 쪽입니다. | — |
 | [shoes](../04_Dialogue_Database/nh_gav.md#node-shoes) | `greet` 3번 | 가브가 창을 고쳐 쥡니다. 「[wary]견습 유니요. 참회방에 있소.[/wary]」 그다음은 외워 둔 말이 없는지 더듬거립니다. 「[sad]…치우라고 하셨소. 그 신들. [tremble]나는, 안 치웠소.[/tremble][/sad]」 | `pass` |
-| [pass](../04_Dialogue_Database/nh_gav.md#node-pass) | `greet` 2번 성공; `greet` 4번 성공; `shoes` 1번 | 가브가 옆으로 한 걸음 비켜서서 길을 내줍니다. 「[wary]본당까지요. 숙사는 안 되오. …묻지 마시오. 그건 답을 못 배웠소.[/wary]」 | — |
+| [pass](../04_Dialogue_Database/nh_gav.md#node-pass) | `greet` 2번 성공; `greet` 4번 성공; `greet` 7번; `greet` 8번; `shoes` 1번 | 가브가 옆으로 한 걸음 비켜서서 길을 내줍니다. 「[wary]본당까지요. 숙사는 안 되오. …묻지 마시오. 그건 답을 못 배웠소.[/wary]」 | — |
 | [stay](../04_Dialogue_Database/nh_gav.md#node-stay) | `greet` 2번 실패 | 창이 내려와 길을 가로로 막습니다. 「[stern]볼일이 있으면 부르심을 받소. 원장님은 아무도 부르신 적이 없소.[/stern]」 | 끝 |
 | [fight](../04_Dialogue_Database/nh_gav.md#node-fight) | `greet` 4번 실패; `greet` 5번 | 「묻기를, 한낮을 더럽히는 자를 [shout]어찌하는가![/shout]」 이번에는 답을 외우지 않습니다. 대신 그의 창끝에 [gold]빛[/gold]이 고이기 시작합니다. | 끝 |
 | [again](../04_Dialogue_Database/nh_gav.md#node-again) | 시작 | 가브는 계단 아래를 내려다보고 있습니다. 창을 쥔 손을 보니 샌들 끈 한 가닥이 감겨 있습니다. | — |

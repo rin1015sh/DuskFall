@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [사슬에 묶인 회색귀](../03_NPC_Database/vartan_march__chained_greyear_1.md)에게 말 걸기(칸 100,21) | `goblins_sold` | `data/maps/vartan_march.json:710` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [사슬에 묶인 회색귀](../03_NPC_Database/vartan_march__chained_greyear_1.md)에게 말 걸기(칸 100,21) | `goblins_sold` | `data/maps/vartan_march.json:715` |
 
 ## 시작 노드
 

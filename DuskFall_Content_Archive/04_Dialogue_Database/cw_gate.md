@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [문지기 우그](../03_NPC_Database/charcoal_wood__cw_gate.md)에게 말 걸기(칸 19,22) | 꺼짐(`cw_drove`) | `data/maps/charcoal_wood.json:130` |
+| [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [문지기 우그](../03_NPC_Database/charcoal_wood__cw_gate.md)에게 말 걸기(칸 19,22) | 꺼짐(`cw_drove`) | `data/maps/charcoal_wood.json:135` |
 
 ## 시작 노드
 

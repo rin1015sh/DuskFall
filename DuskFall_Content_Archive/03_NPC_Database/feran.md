@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `feran`) | 129,63 | `feran` | 중립 | 항상 | [orso_toll](../04_Dialogue_Database/orso_toll.md) | `data/maps/amber_fields.json:1236` |
+| [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `feran`) | 129,63 | `feran` | 중립 | 항상 | [orso_toll](../04_Dialogue_Database/orso_toll.md) | `data/maps/amber_fields.json:1237` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

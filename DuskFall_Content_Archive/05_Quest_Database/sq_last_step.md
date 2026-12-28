@@ -131,7 +131,7 @@ flowchart TD
 
 조건: 대화 태그 `gs_pushed`
 
-- [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 살펴보기 떨어진 세 단 `pushed_steps` (살펴보기 성공) → [`gs_pushed`](../10_World_State_and_Flags/flags_ghij.md#gs_pushed) · `data/maps/giant_stair.json:211`
+- [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 살펴보기 떨어진 세 단 `pushed_steps` (살펴보기 성공) → [`gs_pushed`](../10_World_State_and_Flags/flags_ghij.md#gs_pushed) · `data/maps/giant_stair.json:215`
 
 ### rope
 
@@ -143,8 +143,8 @@ flowchart TD
 
 - 대화 [gs_borun/belt](../04_Dialogue_Database/gs_borun.md#node-belt) 「벼랑으로 올라가 보고 싶어요. 줄이 있을까요?」 (조건 꺼짐(`gs_rope`)) → [`gs_rope`](../10_World_State_and_Flags/flags_ghij.md#gs_rope) · `data/dialogues/gs_borun.json:19`
 - 대화 [gs_chimera/pass](../04_Dialogue_Database/gs_chimera.md#node-pass) 「그럼 표결합시다.」 (조건 `gs_vote_lion` 그리고 `gs_vote_goat`) → [`gs_rope`](../10_World_State_and_Flags/flags_ghij.md#gs_rope) · `data/dialogues/gs_chimera.json:22`
-- [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [세 입](../03_NPC_Database/gs_three.md)(`three_mouths`) (조건 꺼짐(`dead_gs_three`); `three_mouths` 죽음(death_flags)) → [`gs_rope`](../10_World_State_and_Flags/flags_ghij.md#gs_rope) · `data/maps/giant_stair.json:120`
-- [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 지름길 `42.0,22.0-40.0,18.0` (빗장·밧줄을 풂(a쪽 끝에서)) → [`gs_rope`](../10_World_State_and_Flags/flags_ghij.md#gs_rope) · `data/maps/giant_stair.json:332`
+- [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [세 입](../03_NPC_Database/gs_three.md)(`three_mouths`) (조건 꺼짐(`dead_gs_three`); `three_mouths` 죽음(death_flags)) → [`gs_rope`](../10_World_State_and_Flags/flags_ghij.md#gs_rope) · `data/maps/giant_stair.json:122`
+- [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 지름길 `42.0,22.0-40.0,18.0` (빗장·밧줄을 풂(a쪽 끝에서)) → [`gs_rope`](../10_World_State_and_Flags/flags_ghij.md#gs_rope) · `data/maps/giant_stair.json:338`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +200(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: side, side_fight
 
@@ -209,7 +209,7 @@ flowchart TD
 - 대화 [gs_borun/up_alone](../04_Dialogue_Database/gs_borun.md#node-up_alone) → [`gs_met`](../10_World_State_and_Flags/flags_ghij.md#gs_met) · `data/dialogues/gs_borun.json:33`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +250(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: side, side_fight
-- [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [베스나](../03_NPC_Database/gs_vesna.md)(`vesna`) (조건 꺼짐(`dead_gs_vesna`); `vesna` 죽음) → [`dead_gs_vesna`](../10_World_State_and_Flags/flags_def.md#dead_gs_vesna) · `data/maps/giant_stair.json:73`
+- [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [베스나](../03_NPC_Database/gs_vesna.md)(`vesna`) (조건 꺼짐(`dead_gs_vesna`); `vesna` 죽음) → [`dead_gs_vesna`](../10_World_State_and_Flags/flags_def.md#dead_gs_vesna) · `data/maps/giant_stair.json:75`
 
 ### stopped — 완료
 
@@ -230,8 +230,8 @@ flowchart TD
 
 조건: 깃발 `dead_gs_borun`
 
-- [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [보룬](../03_NPC_Database/gs_borun.md)(`borun`) (조건 꺼짐(`gs_met`) 그리고 꺼짐(`dead_gs_borun`); `borun` 죽음) → [`dead_gs_borun`](../10_World_State_and_Flags/flags_def.md#dead_gs_borun) · `data/maps/giant_stair.json:49`
-- [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [보룬](../03_NPC_Database/gs_borun.md)(`borun_top`) (조건 `gs_met` 그리고 꺼짐(`dead_gs_borun`); `borun_top` 죽음) → [`dead_gs_borun`](../10_World_State_and_Flags/flags_def.md#dead_gs_borun) · `data/maps/giant_stair.json:61`
+- [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [보룬](../03_NPC_Database/gs_borun.md)(`borun`) (조건 꺼짐(`gs_met`) 그리고 꺼짐(`dead_gs_borun`); `borun` 죽음) → [`dead_gs_borun`](../10_World_State_and_Flags/flags_def.md#dead_gs_borun) · `data/maps/giant_stair.json:51`
+- [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [보룬](../03_NPC_Database/gs_borun.md)(`borun_top`) (조건 `gs_met` 그리고 꺼짐(`dead_gs_borun`); `borun_top` 죽음) → [`dead_gs_borun`](../10_World_State_and_Flags/flags_def.md#dead_gs_borun) · `data/maps/giant_stair.json:63`
 
 ## 닫히는 조건
 

@@ -109,8 +109,8 @@ flowchart TD
 - 대화 [gw_pib/greet](../04_Dialogue_Database/gw_pib.md#node-greet) 선택지 4 「아니야. 더 자.」 · `data/dialogues/gw_pib.json:9`
 - 대화 [gw_pib/mama](../04_Dialogue_Database/gw_pib.md#node-mama) 선택지 1 「꿈이 다 없어지면 어떻게 되니?」 · `data/dialogues/gw_pib.json:10`
 - 대화 [gw_pib/talk](../04_Dialogue_Database/gw_pib.md#node-talk) 선택지 2 「그럼 나머지 반도 좀 자.」 · `data/dialogues/gw_pib.json:12`
-- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 닳지 않은 새끼들 `unworn_kids` (살펴보기 성공) · `data/maps/greyear_warren.json:561`
-- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 닳지 않은 새끼들 `unworn_kids` (살펴보기 실패) · `data/maps/greyear_warren.json:561`
+- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 닳지 않은 새끼들 `unworn_kids` (살펴보기 성공) · `data/maps/greyear_warren.json:565`
+- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 닳지 않은 새끼들 `unworn_kids` (살펴보기 실패) · `data/maps/greyear_warren.json:565`
 
 **`gw_know_kids`**
 
@@ -121,8 +121,8 @@ flowchart TD
 - 대화 [gw_pib/greet](../04_Dialogue_Database/gw_pib.md#node-greet) 선택지 4 「아니야. 더 자.」 · `data/dialogues/gw_pib.json:9`
 - 대화 [gw_pib/mama](../04_Dialogue_Database/gw_pib.md#node-mama) 선택지 1 「꿈이 다 없어지면 어떻게 되니?」 · `data/dialogues/gw_pib.json:10`
 - 대화 [gw_pib/talk](../04_Dialogue_Database/gw_pib.md#node-talk) 선택지 2 「그럼 나머지 반도 좀 자.」 · `data/dialogues/gw_pib.json:12`
-- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 닳지 않은 새끼들 `unworn_kids` (살펴보기 성공) · `data/maps/greyear_warren.json:561`
-- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 닳지 않은 새끼들 `unworn_kids` (살펴보기 실패) · `data/maps/greyear_warren.json:561`
+- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 닳지 않은 새끼들 `unworn_kids` (살펴보기 성공) · `data/maps/greyear_warren.json:565`
+- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 닳지 않은 새끼들 `unworn_kids` (살펴보기 실패) · `data/maps/greyear_warren.json:565`
 
 **`gw_heard_mother`**
 
@@ -135,7 +135,7 @@ flowchart TD
 
 **`gw_mother_burned`**
 
-- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [어미버섯](../03_NPC_Database/mother_cap.md)(`mother_cap`) (조건 꺼짐(`gw_mother_asleep`); `mother_cap` 죽음(death_flags)) · `data/maps/greyear_warren.json:15`
+- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [어미버섯](../03_NPC_Database/mother_cap.md)(`mother_cap`) (조건 꺼짐(`gw_mother_asleep`); `mother_cap` 죽음(death_flags)) · `data/maps/greyear_warren.json:16`
 
 **`gw_mother_asleep`**
 
@@ -162,8 +162,8 @@ flowchart TD
 - 대화 [gw_pib/greet](../04_Dialogue_Database/gw_pib.md#node-greet) 선택지 4 「아니야. 더 자.」 → [`gw_know_kids`](../10_World_State_and_Flags/flags_ghij.md#gw_know_kids) · `data/dialogues/gw_pib.json:9`
 - 대화 [gw_pib/mama](../04_Dialogue_Database/gw_pib.md#node-mama) 선택지 1 「꿈이 다 없어지면 어떻게 되니?」 → [`gw_know_kids`](../10_World_State_and_Flags/flags_ghij.md#gw_know_kids) · `data/dialogues/gw_pib.json:10`
 - 대화 [gw_pib/talk](../04_Dialogue_Database/gw_pib.md#node-talk) 선택지 2 「그럼 나머지 반도 좀 자.」 → [`gw_know_kids`](../10_World_State_and_Flags/flags_ghij.md#gw_know_kids) · `data/dialogues/gw_pib.json:12`
-- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 닳지 않은 새끼들 `unworn_kids` (살펴보기 성공) → [`gw_know_kids`](../10_World_State_and_Flags/flags_ghij.md#gw_know_kids) · `data/maps/greyear_warren.json:561`
-- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 닳지 않은 새끼들 `unworn_kids` (살펴보기 실패) → [`gw_know_kids`](../10_World_State_and_Flags/flags_ghij.md#gw_know_kids) · `data/maps/greyear_warren.json:561`
+- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 닳지 않은 새끼들 `unworn_kids` (살펴보기 성공) → [`gw_know_kids`](../10_World_State_and_Flags/flags_ghij.md#gw_know_kids) · `data/maps/greyear_warren.json:565`
+- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 살펴보기 닳지 않은 새끼들 `unworn_kids` (살펴보기 실패) → [`gw_know_kids`](../10_World_State_and_Flags/flags_ghij.md#gw_know_kids) · `data/maps/greyear_warren.json:565`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ### three
@@ -186,9 +186,9 @@ flowchart TD
 
 조건: 깃발 `gw_roots_cut`
 
-- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 물체·장치 `root_knot_a` (장치 작동(gw_knots 3개 모두)) → [`gw_roots_cut`](../10_World_State_and_Flags/flags_ghij.md#gw_roots_cut) · `data/maps/greyear_warren.json:285`
-- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 물체·장치 `root_knot_b` (장치 작동(gw_knots 3개 모두)) → [`gw_roots_cut`](../10_World_State_and_Flags/flags_ghij.md#gw_roots_cut) · `data/maps/greyear_warren.json:303`
-- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 물체·장치 `root_knot_c` (장치 작동(gw_knots 3개 모두)) → [`gw_roots_cut`](../10_World_State_and_Flags/flags_ghij.md#gw_roots_cut) · `data/maps/greyear_warren.json:321`
+- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 물체·장치 `root_knot_a` (장치 작동(gw_knots 3개 모두)) → [`gw_roots_cut`](../10_World_State_and_Flags/flags_ghij.md#gw_roots_cut) · `data/maps/greyear_warren.json:288`
+- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 물체·장치 `root_knot_b` (장치 작동(gw_knots 3개 모두)) → [`gw_roots_cut`](../10_World_State_and_Flags/flags_ghij.md#gw_roots_cut) · `data/maps/greyear_warren.json:306`
+- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) 물체·장치 `root_knot_c` (장치 작동(gw_knots 3개 모두)) → [`gw_roots_cut`](../10_World_State_and_Flags/flags_ghij.md#gw_roots_cut) · `data/maps/greyear_warren.json:324`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ### moved
@@ -234,7 +234,7 @@ flowchart TD
 
 조건: (깃발 `gw_mother_burned` 그리고 깃발 `gw_kids_moved`)
 
-- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [어미버섯](../03_NPC_Database/mother_cap.md)(`mother_cap`) (조건 꺼짐(`gw_mother_asleep`); `mother_cap` 죽음(death_flags)) → [`gw_mother_burned`](../10_World_State_and_Flags/flags_ghij.md#gw_mother_burned) · `data/maps/greyear_warren.json:15`
+- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [어미버섯](../03_NPC_Database/mother_cap.md)(`mother_cap`) (조건 꺼짐(`gw_mother_asleep`); `mother_cap` 죽음(death_flags)) → [`gw_mother_burned`](../10_World_State_and_Flags/flags_ghij.md#gw_mother_burned) · `data/maps/greyear_warren.json:16`
 - 대화 [gw_grushak_well/moved](../04_Dialogue_Database/gw_grushak_well.md#node-moved) 선택지 1 「(장갑을 받는다)」 (조건 `gw_know_kids` 그리고 꺼짐(`gw_kids_moved`) 그리고 `gw_roots_cut`) → [`gw_kids_moved`](../10_World_State_and_Flags/flags_ghij.md#gw_kids_moved) · `data/dialogues/gw_grushak_well.json:16`
 - 대화 [gw_pib/carry](../04_Dialogue_Database/gw_pib.md#node-carry) 선택지 1 「(우물방에 줄을 세워 눕힌다)」 (조건 `gw_roots_cut`) → [`gw_kids_moved`](../10_World_State_and_Flags/flags_ghij.md#gw_kids_moved) · `data/dialogues/gw_pib.json:13`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +120(맵별 배율 적용); 아이템 얻음: 그루샥의 악수 ×1; 아이템 얻음: 상급 치유 물약 ×1
@@ -247,7 +247,7 @@ flowchart TD
 
 조건: (깃발 `gw_mother_burned` 그리고 아님 깃발 `gw_kids_moved`)
 
-- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [어미버섯](../03_NPC_Database/mother_cap.md)(`mother_cap`) (조건 꺼짐(`gw_mother_asleep`); `mother_cap` 죽음(death_flags)) → [`gw_mother_burned`](../10_World_State_and_Flags/flags_ghij.md#gw_mother_burned) · `data/maps/greyear_warren.json:15`
+- [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [어미버섯](../03_NPC_Database/mother_cap.md)(`mother_cap`) (조건 꺼짐(`gw_mother_asleep`); `mother_cap` 죽음(death_flags)) → [`gw_mother_burned`](../10_World_State_and_Flags/flags_ghij.md#gw_mother_burned) · `data/maps/greyear_warren.json:16`
 - `gw_kids_moved`이(가) 꺼져 있어야 한다
 
 ## 닫히는 조건

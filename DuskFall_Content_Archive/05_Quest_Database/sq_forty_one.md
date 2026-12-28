@@ -73,7 +73,7 @@ flowchart TD
 
 **대화 태그 `ff_mog_trail`**
 
-- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) 살펴보기 눈 위의 작은 발자국 `small_boots` (살펴보기 성공) · `data/maps/frozen_ford.json:584`
+- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) 살펴보기 눈 위의 작은 발자국 `small_boots` (살펴보기 성공) · `data/maps/frozen_ford.json:593`
 
 **`ff_mog_met`**
 
@@ -100,7 +100,7 @@ flowchart TD
 
 조건: 대화 태그 `ff_mog_trail`
 
-- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) 살펴보기 눈 위의 작은 발자국 `small_boots` (살펴보기 성공) → [`ff_mog_trail`](../10_World_State_and_Flags/flags_def.md#ff_mog_trail) · `data/maps/frozen_ford.json:584`
+- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) 살펴보기 눈 위의 작은 발자국 `small_boots` (살펴보기 성공) → [`ff_mog_trail`](../10_World_State_and_Flags/flags_def.md#ff_mog_trail) · `data/maps/frozen_ford.json:593`
 
 ### met
 
@@ -141,7 +141,7 @@ flowchart TD
 - 대화 [ff_mog/home](../04_Dialogue_Database/ff_mog.md#node-home) 「(함께 눈을 감겨 준다)」 → [`ff_mog_home`](../10_World_State_and_Flags/flags_def.md#ff_mog_home) · `data/dialogues/ff_mog.json:15`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +125(맵별 배율 적용); 경험치 +60(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: side, side_fight
-- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [흰 이빨 이스킬](../03_NPC_Database/iskil.md)(`iskil`) (조건 꺼짐(`dead_iskil`); `iskil` 죽음) → [`dead_iskil`](../10_World_State_and_Flags/flags_def.md#dead_iskil) · `data/maps/frozen_ford.json:97`
+- [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [흰 이빨 이스킬](../03_NPC_Database/iskil.md)(`iskil`) (조건 꺼짐(`dead_iskil`); `iskil` 죽음) → [`dead_iskil`](../10_World_State_and_Flags/flags_def.md#dead_iskil) · `data/maps/frozen_ford.json:102`
 
 ## 닫히는 조건
 

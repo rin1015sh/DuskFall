@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 고블린 움푹 땅 | 30,41 | `hollow_boss` | 적 | 항상 | [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md) | `data/maps/ashbrook_vale.json:724` |
+| [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 고블린 움푹 땅 | 30,41 | `hollow_boss` | 적 | 항상 | [greyear_hollow](../04_Dialogue_Database/greyear_hollow.md) | `data/maps/ashbrook_vale.json:728` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/goblin_trap_king.webp`
 
@@ -70,7 +70,7 @@
 | [fight](../04_Dialogue_Database/greyear_hollow.md#node-fight) | `greet` 8번 실패; `greet` 9번; `refuse` 2번 실패; `sold_offer` 1번 실패 | 「[stern]아기들, 뒤로 가서 눈 감아라. …그럼 이 할매도 칼을 든다. [red]선 채로 굳어라, 키 큰 것.[/red] [slow]천천히.[/slow][/stern]」 | 끝 |
 | [settled](../04_Dialogue_Database/greyear_hollow.md#node-settled) | 시작 | 니브는 아기들의 보따리를 묶느라 바쁩니다. 「갈 준비를 한다, 키 큰 것. 이야기는 다 했다.」 | 끝 |
 | [tl_spores](../04_Dialogue_Database/greyear_hollow.md#node-tl_spores) | `greet` 10번 | 니브는 항아리를 얼른 품에 끌어안았다가, 천천히 도로 내려놓습니다. 「[sad]…할매의 할매 버섯이다. 굴에서 이거 하나 들고 뛰었다. 저녁이 쫓아왔다. 해가 안 지는 저녁.[/sad]」 그러다 당신 손에 묻은 흙을 봅니다. 「[surprise]너, 키만 큰 게 아니구나.[/surprise]」 | `greet` |
-| [tl_deed](../04_Dialogue_Database/greyear_hollow.md#node-tl_deed) | `refuse` 2번 성공 | 니브는 종이를 거꾸로 들고 냄새를 맡더니, 한 귀퉁이를 씹어 보기까지 합니다. 「…글씨는 모른다. 그런데 이거 쓰는 동안 네 손이 안 떨렸다. 키 큰 것들은 거짓말을 쓸 때 손을 떤다.」 | `resettle` |
+| [tl_deed](../04_Dialogue_Database/greyear_hollow.md#node-tl_deed) | `refuse` 2번 성공; `refuse` 3번 | 니브는 종이를 거꾸로 들고 냄새를 맡더니, 한 귀퉁이를 씹어 보기까지 합니다. 「…글씨는 모른다. 그런데 이거 쓰는 동안 네 손이 안 떨렸다. 키 큰 것들은 거짓말을 쓸 때 손을 떤다.」 | `resettle` |
 
 ## 이름의 책에 적히는 줄(죽으면)
 

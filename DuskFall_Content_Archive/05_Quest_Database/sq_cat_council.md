@@ -8,15 +8,15 @@
 | 영어 설명 | Seven cats vanished overnight from a pottery stall in Lent Market. |
 | 갈래 | 지역·곁가지 퀘스트 |
 | 상태 | **구현 완료** |
-| 시작하게 하는 인물 | [그릇 장수 밀라](../03_NPC_Database/lent_market__mila.md), [후추](../03_NPC_Database/lent_market__cat_pepper.md) |
-| 관련 인물 | [그릇 장수 밀라](../03_NPC_Database/lent_market__mila.md), [후추](../03_NPC_Database/lent_market__cat_pepper.md), [버터](../03_NPC_Database/lent_market__cat_butter.md), [잠꾸러기](../03_NPC_Database/lent_market__cat_dozy.md), [할멈](../03_NPC_Database/lent_market__cat_granny.md), [반장갑](../03_NPC_Database/lent_market__cat_mittens.md), [세모](../03_NPC_Database/lent_market__cat_patch.md), [까망이](../03_NPC_Database/lent_market__cat_soot.md) |
+| 시작하게 하는 인물 | [그릇 장수 밀라](../03_NPC_Database/mila.md), [후추](../03_NPC_Database/lent_market__cat_pepper.md) |
+| 관련 인물 | [그릇 장수 밀라](../03_NPC_Database/mila.md), [후추](../03_NPC_Database/lent_market__cat_pepper.md), [버터](../03_NPC_Database/lent_market__cat_butter.md), [잠꾸러기](../03_NPC_Database/lent_market__cat_dozy.md), [할멈](../03_NPC_Database/lent_market__cat_granny.md), [반장갑](../03_NPC_Database/lent_market__cat_mittens.md), [세모](../03_NPC_Database/lent_market__cat_patch.md), [까망이](../03_NPC_Database/lent_market__cat_soot.md) |
 | 맵 | [하루장터](../02_World_and_Maps/lent_market.md) |
 | 끝나는 단계 | `done` |
-| 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
+| 실패 단계 | `lost` |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
 | 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
 | 완료 확인 | 줄거리 시뮬레이션 side, side_fight에서 완료 깃발이 켜짐 |
-| 원본 | `data/content/quests.json:568` |
+| 원본 | `data/content/quests.json:573` |
 
 일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
 
@@ -48,10 +48,13 @@ flowchart TD
   p9["그릇 장수 밀라<br/>대화 sq_mila/void<br/>체질꾼이 고양이한테서 산 거면, 계약서는 누…<br/>판정 역사(지능) DC 14 성공"]:::src
   p10["그릇 장수 밀라<br/>대화 sq_mila/sorry<br/>고양이들한테 직접 사과해요."]:::src
   p11["그릇 장수 밀라<br/>대화 sq_mila/cruel<br/>앞으로도 필요하면 조금씩 팔아요. 들키지만 …"]:::src
+  s_lost(["실패<br/>밀라가 죽었다. 고양이들은 그릇 가게로 돌아오지 않는다."]):::fail
+  p12["하루장터의 그릇 장수 밀라( mila )<br/> mila  죽음"]:::src
   Q -. "ct_truth" .-> p10
   Q -. "ct_truth" .-> p11
   Q -. "ct_truth" .-> p8
   Q -. "ct_truth" .-> p9
+  Q -.-> p12
   Q -.-> p4
   Q -.-> p5
   Q -.-> p6
@@ -61,6 +64,7 @@ flowchart TD
   p1 --> s_ask
   p10 --> s_done
   p11 --> s_done
+  p12 --> s_lost
   p2 --> Q
   p2 --> s_truth
   p3 --> Q
@@ -144,6 +148,16 @@ flowchart TD
 - 대화 [sq_mila/cruel](../04_Dialogue_Database/sq_mila.md#node-cruel) 「앞으로도 필요하면 조금씩 팔아요. 들키지만 말고.」 (조건 `ct_truth`) → [`ct_done`](../10_World_State_and_Flags/flags_abc.md#ct_done) · `data/dialogues/sq_mila.json:21`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +200(맵별 배율 적용); 경험치 +250(맵별 배율 적용); 경험치 +300(맵별 배율 적용); 공동체 평판 -1: 하루장터 — 체질꾼에게서 고양이 낮잠을 되샀다; 금화 +20; 아이템 얻음: 삶은 눈자루 ×1; 아이템 얻음: 정신 저항의 영약 ×1
 - 시뮬레이션에서 켜짐: side, side_fight
+
+### lost — 실패
+
+일지 글: 밀라가 죽었다. 고양이들은 그릇 가게로 돌아오지 않는다.
+
+영어: Mila is dead. The cats won't come back to the pottery stall.
+
+조건: 깃발 `dead_mila`
+
+- [하루장터](../02_World_and_Maps/lent_market.md)의 [그릇 장수 밀라](../03_NPC_Database/mila.md)(`mila`) (`mila` 죽음) → [`dead_mila`](../10_World_State_and_Flags/flags_def.md#dead_mila) · `data/maps/lent_market.json:24`
 
 ## 닫히는 조건
 

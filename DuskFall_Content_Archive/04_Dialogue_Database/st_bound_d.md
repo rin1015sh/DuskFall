@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_3.md)에게 말 걸기(칸 121,90) | 꺼짐(`act1_refugees_given`) | `data/maps/vartan_march.json:844` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_3.md)에게 말 걸기(칸 121,100) | 꺼짐(`act1_refugees_given`) | `data/maps/vartan_march.json:921` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_3.md)에게 말 걸기(칸 121,90) | 꺼짐(`act1_refugees_given`) | `data/maps/vartan_march.json:849` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_3.md)에게 말 걸기(칸 121,100) | 꺼짐(`act1_refugees_given`) | `data/maps/vartan_march.json:926` |
 
 ## 시작 노드
 

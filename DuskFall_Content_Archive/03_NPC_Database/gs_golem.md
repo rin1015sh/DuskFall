@@ -28,8 +28,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [거인의 돌계단](../02_World_and_Maps/giant_stair.md) | (이름 없는 구역 `stair_three`) | 23,40 | `one_more` | 중립 | 꺼짐(`gs_laid`) 그리고 꺼짐(`dead_gs_golem`) | [gs_golem](../04_Dialogue_Database/gs_golem.md) | `data/maps/giant_stair.json:96` |
-| [거인의 돌계단](../02_World_and_Maps/giant_stair.md) | 거인의 일터 | 37,30 | `one_more_top` | 중립 | `gs_laid` 그리고 꺼짐(`dead_gs_golem`) | [gs_golem](../04_Dialogue_Database/gs_golem.md) | `data/maps/giant_stair.json:108` |
+| [거인의 돌계단](../02_World_and_Maps/giant_stair.md) | (이름 없는 구역 `stair_three`) | 23,40 | `one_more` | 중립 | 꺼짐(`gs_laid`) 그리고 꺼짐(`dead_gs_golem`) | [gs_golem](../04_Dialogue_Database/gs_golem.md) | `data/maps/giant_stair.json:98` |
+| [거인의 돌계단](../02_World_and_Maps/giant_stair.md) | 거인의 일터 | 37,30 | `one_more_top` | 중립 | `gs_laid` 그리고 꺼짐(`dead_gs_golem`) | [gs_golem](../04_Dialogue_Database/gs_golem.md) | `data/maps/giant_stair.json:110` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/stone_golem.webp`
 

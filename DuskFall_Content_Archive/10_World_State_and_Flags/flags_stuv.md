@@ -1,6 +1,6 @@
 # 깃발 — STUV
 
-463개
+470개
 
 ## sandbox_plate
 
@@ -13,7 +13,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 늑대 시체 `dusk_wolf_corpse` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1947`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 늑대 시체 `dusk_wolf_corpse` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1954`
 - 바꿈: 퀘스트 [잿개울 골짜기의 짐승들](../05_Quest_Database/ashbrook_beasts.md) — 퀘스트 단계 dusk_wolf
 
 ## saw_iren_pause
@@ -740,7 +740,6 @@
 - 바꿈: 대화 [torvan_faces](../04_Dialogue_Database/torvan_faces.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 바꿈: 대화 [torvan_rine](../04_Dialogue_Database/torvan_rine.md) — 구역 진입 대화 조건
 - 바꿈: 대화 [torvan_rine](../04_Dialogue_Database/torvan_rine.md) — 시작 노드 갈림(greet_cut)
-- 바꿈: 대화 [torvan_rine/greet](../04_Dialogue_Database/torvan_rine.md#node-greet) 선택지 1 — 선택지 조건
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [테반 루크](../03_NPC_Database/teven.md)(`teven`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `teven_beam` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 살펴보기 무너진 망루 `tower_shut` — 살펴보기 조건
@@ -802,10 +801,13 @@
 - 바꿈: 컷신 `seventh_falls`([일곱째 관문](../02_World_and_Maps/seventh_gate.md)) — 컷신 조건
 - 바꿈: 컷신 `seventh_rine`([일곱째 관문](../02_World_and_Maps/seventh_gate.md)) — 컷신 조건(꺼져 있어야 함)
 - 바꿈: 퀘스트 [일곱 닻](../05_Quest_Database/mq_seven_anchors.md) — 퀘스트 단계 cut
+- 바꿈: 퀘스트 [일곱 닻](../05_Quest_Database/mq_seven_anchors.md) — 퀘스트 단계 kept(꺼져 있어야 함)
 - 바꿈: 퀘스트 [일곱 닻](../05_Quest_Database/mq_seven_anchors.md) — 퀘스트 단계 end_cut (완료)
 - 바꿈: 에필로그 `regions/gate_village` — 에필로그 장면
+- 바꿈: 에필로그 `regions/gate_evening` — 에필로그 장면(꺼져 있어야 함)
 - 바꿈: 종 `bell_4` — 종이 울리는 조건
 - 바꿈: 종 `bell_4` — 종소식 조건
+- 바꿈: 종 `bell_4` — 종소식 조건(꺼져 있어야 함)
 - 바꿈: 사건 장부 `d_seventh_anchor_cut` — 사건 장부
 
 ## seventh_anchor_kept
@@ -865,8 +867,8 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md)의 [항해사 아인](../03_NPC_Database/ain.md)(`ain`) (조건 `sw_loop_broken` 그리고 꺼짐(`sw_ain_ashore`) 그리고 꺼짐(`dead_ain`); `ain` 비살상으로 쓰러뜨림) · `data/maps/starwreck.json:72`
-- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md)의 [항해사 아인](../03_NPC_Database/ain.md)(`ain_camp`) (조건 `sw_ain_ashore` 그리고 꺼짐(`dead_ain`); `ain_camp` 비살상으로 쓰러뜨림) · `data/maps/starwreck.json:96`
+- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md)의 [항해사 아인](../03_NPC_Database/ain.md)(`ain`) (조건 `sw_loop_broken` 그리고 꺼짐(`sw_ain_ashore`) 그리고 꺼짐(`dead_ain`); `ain` 비살상으로 쓰러뜨림) · `data/maps/starwreck.json:74`
+- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md)의 [항해사 아인](../03_NPC_Database/ain.md)(`ain_camp`) (조건 `sw_ain_ashore` 그리고 꺼짐(`dead_ain`); `ain_camp` 비살상으로 쓰러뜨림) · `data/maps/starwreck.json:98`
 - 바꿈: 이름의 책 `ain` — 이름의 책에 적힘(꺼져 있어야 함)
 
 ## spared_berge
@@ -887,15 +889,15 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [보르스 데일](../03_NPC_Database/bors.md)(`bors`) (조건 `act1_refugees_saved` 그리고 `torvan_captain_spared`; `bors` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:849`
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [보르스 데일](../03_NPC_Database/bors.md)(`bors`) (조건 꺼짐(`torvan_captain_killed`); `bors` 비살상으로 쓰러뜨림) · `data/maps/vartan_march.json:614`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [보르스 데일](../03_NPC_Database/bors.md)(`bors`) (조건 `act1_refugees_saved` 그리고 `torvan_captain_spared`; `bors` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:850`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [보르스 데일](../03_NPC_Database/bors.md)(`bors`) (조건 꺼짐(`torvan_captain_killed`); `bors` 비살상으로 쓰러뜨림) · `data/maps/vartan_march.json:619`
 - 바꿈: 이름의 책 `bors` — 이름의 책에 적힘(꺼져 있어야 함)
 
 ## spared_bruna
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)(`bruna`) (조건 꺼짐(`bruna_at_march`); `bruna` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:744`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)(`bruna`) (조건 꺼짐(`bruna_at_march`); `bruna` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:748`
 - 바꾸는 것 없음
 
 ## spared_bruna_foe
@@ -909,25 +911,40 @@
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)(`cw_captain`) (조건 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_cw_captain`); `cw_captain` 비살상으로 쓰러뜨림) · `data/maps/charcoal_wood.json:118`
-- 켬: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)(`karak_ford`) (조건 (`cw_deal` 또는 `cw_drove`) 그리고 꺼짐(`dead_cw_captain`); `karak_ford` 비살상으로 쓰러뜨림) · `data/maps/frozen_ford.json:179`
+- 켬: [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)(`cw_captain`) (조건 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_cw_captain`); `cw_captain` 비살상으로 쓰러뜨림) · `data/maps/charcoal_wood.json:123`
+- 켬: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [카락 검은손](../03_NPC_Database/cw_captain.md)(`karak_ford`) (조건 (`cw_deal` 또는 `cw_drove`) 그리고 꺼짐(`dead_cw_captain`); `karak_ford` 비살상으로 쓰러뜨림) · `data/maps/frozen_ford.json:184`
 - 바꾸는 것 없음
 
 ## spared_cw_mago
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [숯막 주인 마고](../03_NPC_Database/cw_mago.md)(`mago`) (조건 꺼짐(`dead_cw_mago`); `mago` 비살상으로 쓰러뜨림) · `data/maps/charcoal_wood.json:25`
+- 켬: [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [숯막 주인 마고](../03_NPC_Database/cw_mago.md)(`mago`) (조건 꺼짐(`dead_cw_mago`); `mago` 비살상으로 쓰러뜨림) · `data/maps/charcoal_wood.json:30`
 - 바꾸는 것 없음
 
 ## spared_dariya
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya_square`) (조건 `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`); `dariya_square` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3660`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya_gate`) (조건 `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 (`act3_with_ashcloak` 또는 `act3_with_house` 또는 `act3_alone` 또는 `square_passed`); `dariya_gate` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3684`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya_square`) (조건 `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`); `dariya_square` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3662`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya_gate`) (조건 `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 (`act3_with_ashcloak` 또는 `act3_with_house` 또는 `act3_alone` 또는 `square_passed`); `dariya_gate` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3686`
 - 켬: [하루장터](../02_World_and_Maps/lent_market.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya`) (조건 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`); `dariya` 비살상으로 쓰러뜨림) · `data/maps/lent_market.json:242`
 - 바꿈: 이름의 책 `dariya` — 이름의 책에 적힘(꺼져 있어야 함)
+
+## spared_denna
+
+인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [간장독 할머니](../03_NPC_Database/denna.md)(`denna_mill`) (조건 `act1_refugees_saved` 그리고 `cr_done`; `denna_mill` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:794`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [간장독 할머니](../03_NPC_Database/denna.md)(`denna`) (`denna` 비살상으로 쓰러뜨림) · `data/maps/vartan_march.json:538`
+- 바꾸는 것 없음
+
+## spared_duncan
+
+인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md)의 [느린 일꾼](../03_NPC_Database/duncan.md)(`duncan`) (`duncan` 비살상으로 쓰러뜨림) · `data/maps/lent_market.json:189`
+- 바꾸는 것 없음
 
 ## spared_edwin_sorel
 
@@ -938,19 +955,26 @@
 - 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin_court`) (조건 `nh_mirrors_dark` 그리고 꺼짐(`dead_edwin_sorel`); `edwin_court` 비살상으로 쓰러뜨림) · `data/maps/noonhold.json:169`
 - 바꿈: 이름의 책 `edwin_sorel` — 이름의 책에 적힘(꺼져 있어야 함)
 
+## spared_felik
+
+인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [맨발의 농부](../03_NPC_Database/felik.md)(`felik`) (조건 꺼짐(`bt_done`); `felik` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:572`
+- 바꾸는 것 없음
+
 ## spared_fence_ruka
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [루카](../03_NPC_Database/fence_ruka.md)(`fence_ruka`) (`fence_ruka` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3801`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [루카](../03_NPC_Database/fence_ruka.md)(`fence_ruka`) (`fence_ruka` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3803`
 - 바꿈: 이름의 책 `fence_ruka` — 이름의 책에 적힘(꺼져 있어야 함)
 
 ## spared_fenel
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel`) (조건 `act1_odric_blackmailed`; `fenel` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:1168`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_last`) (조건 (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)); `fenel_last` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3826`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel`) (조건 `act1_odric_blackmailed`; `fenel` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:1169`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_last`) (조건 (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)); `fenel_last` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3828`
 - 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_vault`) (조건 꺼짐(`fenel_vault_done`) 그리고 꺼짐(`lg_gate_up`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)); `fenel_vault` 비살상으로 쓰러뜨림) · `data/maps/lightless_gaol.json:406`
 - 바꿈: 대화 [fenel_last/greet](../04_Dialogue_Database/fenel_last.md#node-greet) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [fenel_note](../04_Dialogue_Database/fenel_note.md) — 자리 대화 조건
@@ -962,42 +986,42 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [페란](../03_NPC_Database/feran.md)(`feran`) (`feran` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:1236`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [페란](../03_NPC_Database/feran.md)(`feran`) (`feran` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:1237`
 - 바꿈: 이름의 책 `feran` — 이름의 책에 적힘(꺼져 있어야 함)
 
 ## spared_ff_elke
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [나루터의 엘케](../03_NPC_Database/ff_elke.md)(`elke`) (조건 꺼짐(`dead_ff_elke`); `elke` 비살상으로 쓰러뜨림) · `data/maps/frozen_ford.json:26`
+- 켬: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [나루터의 엘케](../03_NPC_Database/ff_elke.md)(`elke`) (조건 꺼짐(`dead_ff_elke`); `elke` 비살상으로 쓰러뜨림) · `data/maps/frozen_ford.json:31`
 - 바꾸는 것 없음
 
 ## spared_ff_hruna
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [서리 거인 흐루나](../03_NPC_Database/ff_hruna.md)(`ff_hruna`) (조건 꺼짐(`dead_ff_hruna`); `ff_hruna` 비살상으로 쓰러뜨림) · `data/maps/frozen_ford.json:74`
+- 켬: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [서리 거인 흐루나](../03_NPC_Database/ff_hruna.md)(`ff_hruna`) (조건 꺼짐(`dead_ff_hruna`); `ff_hruna` 비살상으로 쓰러뜨림) · `data/maps/frozen_ford.json:79`
 - 바꾸는 것 없음
 
 ## spared_ff_jost
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [뱃사공 요스트](../03_NPC_Database/ff_jost.md)(`jost`) (조건 `ff_thaw` 그리고 꺼짐(`dead_ff_jost`); `jost` 비살상으로 쓰러뜨림) · `data/maps/frozen_ford.json:51`
+- 켬: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [뱃사공 요스트](../03_NPC_Database/ff_jost.md)(`jost`) (조건 `ff_thaw` 그리고 꺼짐(`dead_ff_jost`); `jost` 비살상으로 쓰러뜨림) · `data/maps/frozen_ford.json:56`
 - 바꾸는 것 없음
 
 ## spared_ff_mup
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [보모 할멈 뭅](../03_NPC_Database/ff_mup.md)(`mup`) (조건 꺼짐(`dead_ff_mup`); `mup` 비살상으로 쓰러뜨림) · `data/maps/frozen_ford.json:155`
+- 켬: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [보모 할멈 뭅](../03_NPC_Database/ff_mup.md)(`mup`) (조건 꺼짐(`dead_ff_mup`); `mup` 비살상으로 쓰러뜨림) · `data/maps/frozen_ford.json:160`
 - 바꾸는 것 없음
 
 ## spared_ff_worm
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [레모라즈](../03_NPC_Database/ff_worm.md)(`ff_worm`) (조건 꺼짐(`ff_thaw`); `ff_worm` 비살상으로 쓰러뜨림) · `data/maps/frozen_ford.json:193`
+- 켬: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [레모라즈](../03_NPC_Database/ff_worm.md)(`ff_worm`) (조건 꺼짐(`ff_thaw`); `ff_worm` 비살상으로 쓰러뜨림) · `data/maps/frozen_ford.json:198`
 - 바꾸는 것 없음
 
 ## spared_gav
@@ -1007,50 +1031,57 @@
 - 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [문지기 수사 가브](../03_NPC_Database/gav.md)(`gav`) (조건 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`); `gav` 비살상으로 쓰러뜨림) · `data/maps/noonhold.json:181`
 - 바꿈: 이름의 책 `gav` — 이름의 책에 적힘(꺼져 있어야 함)
 
+## spared_gren
+
+인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [종골](../02_World_and_Maps/drowned_bells.md)의 [종지기 그렌](../03_NPC_Database/gren.md)(`gren`) (`gren` 비살상으로 쓰러뜨림) · `data/maps/drowned_bells.json:21`
+- 바꾸는 것 없음
+
 ## spared_grushak
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) (`grushak` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:705`
-- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) (조건 `goblins_resettled` 그리고 꺼짐(`gw_grushak_guides`) 그리고 꺼짐(`dead_grushak`); `grushak` 비살상으로 쓰러뜨림) · `data/maps/greyear_warren.json:27`
-- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak_well`) (조건 `goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`); `grushak_well` 비살상으로 쓰러뜨림) · `data/maps/greyear_warren.json:40`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) (`grushak` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:709`
+- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak`) (조건 `goblins_resettled` 그리고 꺼짐(`gw_grushak_guides`) 그리고 꺼짐(`dead_grushak`); `grushak` 비살상으로 쓰러뜨림) · `data/maps/greyear_warren.json:29`
+- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [회색귀 두목 그루샥](../03_NPC_Database/grushak.md)(`grushak_well`) (조건 `goblins_resettled` 그리고 `gw_grushak_guides` 그리고 꺼짐(`dead_grushak`); `grushak_well` 비살상으로 쓰러뜨림) · `data/maps/greyear_warren.json:42`
 - 바꿈: 이름의 책 `grushak` — 이름의 책에 적힘(꺼져 있어야 함)
 
 ## spared_gs_borun
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [보룬](../03_NPC_Database/gs_borun.md)(`borun`) (조건 꺼짐(`gs_met`) 그리고 꺼짐(`dead_gs_borun`); `borun` 비살상으로 쓰러뜨림) · `data/maps/giant_stair.json:49`
-- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [보룬](../03_NPC_Database/gs_borun.md)(`borun_top`) (조건 `gs_met` 그리고 꺼짐(`dead_gs_borun`); `borun_top` 비살상으로 쓰러뜨림) · `data/maps/giant_stair.json:61`
+- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [보룬](../03_NPC_Database/gs_borun.md)(`borun`) (조건 꺼짐(`gs_met`) 그리고 꺼짐(`dead_gs_borun`); `borun` 비살상으로 쓰러뜨림) · `data/maps/giant_stair.json:51`
+- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [보룬](../03_NPC_Database/gs_borun.md)(`borun_top`) (조건 `gs_met` 그리고 꺼짐(`dead_gs_borun`); `borun_top` 비살상으로 쓰러뜨림) · `data/maps/giant_stair.json:63`
 - 바꾸는 것 없음
 
 ## spared_gs_golem
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [하나 더](../03_NPC_Database/gs_golem.md)(`one_more`) (조건 꺼짐(`gs_laid`) 그리고 꺼짐(`dead_gs_golem`); `one_more` 비살상으로 쓰러뜨림) · `data/maps/giant_stair.json:96`
-- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [하나 더](../03_NPC_Database/gs_golem.md)(`one_more_top`) (조건 `gs_laid` 그리고 꺼짐(`dead_gs_golem`); `one_more_top` 비살상으로 쓰러뜨림) · `data/maps/giant_stair.json:108`
+- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [하나 더](../03_NPC_Database/gs_golem.md)(`one_more`) (조건 꺼짐(`gs_laid`) 그리고 꺼짐(`dead_gs_golem`); `one_more` 비살상으로 쓰러뜨림) · `data/maps/giant_stair.json:98`
+- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [하나 더](../03_NPC_Database/gs_golem.md)(`one_more_top`) (조건 `gs_laid` 그리고 꺼짐(`dead_gs_golem`); `one_more_top` 비살상으로 쓰러뜨림) · `data/maps/giant_stair.json:110`
 - 바꾸는 것 없음
 
 ## spared_gs_three
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [세 입](../03_NPC_Database/gs_three.md)(`three_mouths`) (조건 꺼짐(`dead_gs_three`); `three_mouths` 비살상으로 쓰러뜨림) · `data/maps/giant_stair.json:120`
+- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [세 입](../03_NPC_Database/gs_three.md)(`three_mouths`) (조건 꺼짐(`dead_gs_three`); `three_mouths` 비살상으로 쓰러뜨림) · `data/maps/giant_stair.json:122`
 - 바꾸는 것 없음
 
 ## spared_gs_vesna
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [베스나](../03_NPC_Database/gs_vesna.md)(`vesna`) (조건 꺼짐(`dead_gs_vesna`); `vesna` 비살상으로 쓰러뜨림) · `data/maps/giant_stair.json:73`
+- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [베스나](../03_NPC_Database/gs_vesna.md)(`vesna`) (조건 꺼짐(`dead_gs_vesna`); `vesna` 비살상으로 쓰러뜨림) · `data/maps/giant_stair.json:75`
 - 바꾸는 것 없음
 
 ## spared_gs_wida
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [측량사 위다](../03_NPC_Database/gs_wida.md)(`wida`) (조건 꺼짐(`dead_gs_wida`); `wida` 비살상으로 쓰러뜨림) · `data/maps/giant_stair.json:26`
+- 켬: [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [측량사 위다](../03_NPC_Database/gs_wida.md)(`wida`) (조건 꺼짐(`dead_gs_wida`); `wida` 비살상으로 쓰러뜨림) · `data/maps/giant_stair.json:28`
 - 바꾸는 것 없음
 
 ## spared_hagen_rote
@@ -1064,8 +1095,8 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [할다](../03_NPC_Database/halda.md)(`halda`) (조건 `act1_refugees_saved` 그리고 꺼짐(`bell_5`); `halda` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:813`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [할다](../03_NPC_Database/halda.md)(`halda`) (조건 `bell_5` 그리고 `act1_refugees_saved` 그리고 꺼짐(`dead_halda`); `halda` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3814`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [할다](../03_NPC_Database/halda.md)(`halda`) (조건 `act1_refugees_saved` 그리고 꺼짐(`bell_5`); `halda` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:814`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [할다](../03_NPC_Database/halda.md)(`halda`) (조건 `bell_5` 그리고 `act1_refugees_saved` 그리고 꺼짐(`dead_halda`); `halda` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3816`
 - 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [할다](../03_NPC_Database/halda.md)(`inn_halda`) (조건 `act1_refugees_saved`; `inn_halda` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:759`
 - 바꿈: 이름의 책 `halda` — 이름의 책에 적힘(꺼져 있어야 함)
 
@@ -1073,7 +1104,7 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [쓰러진 상인 하몬](../03_NPC_Database/hamon.md)(`hamon`) (`hamon` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:717`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [쓰러진 상인 하몬](../03_NPC_Database/hamon.md)(`hamon`) (`hamon` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:721`
 - 바꿈: 이름의 책 `hamon` — 이름의 책에 적힘(꺼져 있어야 함)
 
 ## spared_harun_vell
@@ -1087,7 +1118,7 @@
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md)의 [별심장 파수](../03_NPC_Database/heart_warden.md)(`heart_warden`) (`heart_warden` 비살상으로 쓰러뜨림) · `data/maps/starwreck.json:131`
+- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md)의 [별심장 파수](../03_NPC_Database/heart_warden.md)(`heart_warden`) (`heart_warden` 비살상으로 쓰러뜨림) · `data/maps/starwreck.json:133`
 - 바꾸는 것 없음
 
 ## spared_hesta_harn
@@ -1101,22 +1132,22 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [이야기꾼 니브](../03_NPC_Database/hollow_boss.md)(`hollow_boss`) (`hollow_boss` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:724`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [이야기꾼 니브](../03_NPC_Database/hollow_boss.md)(`hollow_boss`) (`hollow_boss` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:728`
 - 바꿈: 이름의 책 `hollow_boss` — 이름의 책에 적힘(꺼져 있어야 함)
 
 ## spared_hp_dorrin
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [고갯길](../02_World_and_Maps/high_pass.md)의 [우편지기 도린](../03_NPC_Database/hp_dorrin.md)(`dorrin`) (조건 꺼짐(`dead_hp_dorrin`); `dorrin` 비살상으로 쓰러뜨림) · `data/maps/high_pass.json:23`
+- 켬: [고갯길](../02_World_and_Maps/high_pass.md)의 [우편지기 도린](../03_NPC_Database/hp_dorrin.md)(`dorrin`) (조건 꺼짐(`dead_hp_dorrin`); `dorrin` 비살상으로 쓰러뜨림) · `data/maps/high_pass.json:25`
 - 바꾸는 것 없음
 
 ## spared_ida
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [과부 이다](../03_NPC_Database/ida.md)(`ida`) (조건 `act1_refugees_saved`; `ida` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:837`
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [과부 이다](../03_NPC_Database/ida.md)(`ida`) (`ida` 비살상으로 쓰러뜨림) · `data/maps/vartan_march.json:594`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [과부 이다](../03_NPC_Database/ida.md)(`ida`) (조건 `act1_refugees_saved`; `ida` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:838`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [과부 이다](../03_NPC_Database/ida.md)(`ida`) (`ida` 비살상으로 쓰러뜨림) · `data/maps/vartan_march.json:599`
 - 바꿈: 이름의 책 `ida` — 이름의 책에 적힘(꺼져 있어야 함)
 
 ## spared_iren
@@ -1130,14 +1161,14 @@
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [이세른 몰라스](../03_NPC_Database/isern.md)(`isern`) (조건 꺼짐(`isern_recruited`) 그리고 꺼짐(`isern_at_wagon`); `isern` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:695`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [이세른 몰라스](../03_NPC_Database/isern.md)(`isern`) (조건 꺼짐(`isern_recruited`) 그리고 꺼짐(`isern_at_wagon`); `isern` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:699`
 - 바꾸는 것 없음
 
 ## spared_iskil
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [흰 이빨 이스킬](../03_NPC_Database/iskil.md)(`iskil`) (조건 꺼짐(`dead_iskil`); `iskil` 비살상으로 쓰러뜨림) · `data/maps/frozen_ford.json:97`
+- 켬: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md)의 [흰 이빨 이스킬](../03_NPC_Database/iskil.md)(`iskil`) (조건 꺼짐(`dead_iskil`); `iskil` 비살상으로 쓰러뜨림) · `data/maps/frozen_ford.json:102`
 - 바꾸는 것 없음
 
 ## spared_kas
@@ -1193,7 +1224,7 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [점등인 카일렌 모르](../03_NPC_Database/lamplighter.md)(`lamplighter`) (`lamplighter` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3531`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [점등인 카일렌 모르](../03_NPC_Database/lamplighter.md)(`lamplighter`) (`lamplighter` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3533`
 - 바꿈: 이름의 책 `lamplighter` — 이름의 책에 적힘(꺼져 있어야 함)
 
 ## spared_lasko_dunn
@@ -1215,7 +1246,7 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [서기 도르나](../03_NPC_Database/lg_dorna.md)(`lg_face_dorna`) (조건 `lg_home` 그리고 `lg_free_dorna`; `lg_face_dorna` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3749`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [서기 도르나](../03_NPC_Database/lg_dorna.md)(`lg_face_dorna`) (조건 `lg_home` 그리고 `lg_free_dorna`; `lg_face_dorna` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3751`
 - 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [서기 도르나](../03_NPC_Database/lg_dorna.md)(`dorna`) (조건 꺼짐(`lg_free_dorna`) 그리고 꺼짐(`dead_lg_dorna`); `dorna` 비살상으로 쓰러뜨림) · `data/maps/lightless_gaol.json:117`
 - 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [서기 도르나](../03_NPC_Database/lg_dorna.md)(`dorna_wait`) (조건 `lg_free_dorna` 그리고 꺼짐(`lg_gate_up`) 그리고 꺼짐(`dead_lg_dorna`); `dorna_wait` 비살상으로 쓰러뜨림) · `data/maps/lightless_gaol.json:130`
 - 바꿈: 이름의 책 `lg_dorna` — 이름의 책에 적힘(꺼져 있어야 함)
@@ -1224,7 +1255,7 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 하벨](../03_NPC_Database/lg_havel.md)(`lg_face_havel`) (조건 `lg_home` 그리고 `lg_free_havel` 그리고 꺼짐(`dead_lg_havel`); `lg_face_havel` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3710`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 하벨](../03_NPC_Database/lg_havel.md)(`lg_face_havel`) (조건 `lg_home` 그리고 `lg_free_havel` 그리고 꺼짐(`dead_lg_havel`); `lg_face_havel` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3712`
 - 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [재망토 하벨](../03_NPC_Database/lg_havel.md)(`havel`) (조건 꺼짐(`lg_free_havel`) 그리고 꺼짐(`dead_lg_havel`); `havel` 비살상으로 쓰러뜨림) · `data/maps/lightless_gaol.json:26`
 - 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [재망토 하벨](../03_NPC_Database/lg_havel.md)(`havel_wait`) (조건 `lg_free_havel` 그리고 꺼짐(`lg_held`) 그리고 꺼짐(`lg_fled`) 그리고 꺼짐(`dead_lg_havel`); `havel_wait` 비살상으로 쓰러뜨림) · `data/maps/lightless_gaol.json:169`
 - 바꿈: 이름의 책 `lg_havel` — 이름의 책에 적힘(꺼져 있어야 함)
@@ -1233,7 +1264,7 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [심부름꾼 미로](../03_NPC_Database/lg_miro.md)(`lg_face_miro`) (조건 `lg_home` 그리고 `lg_free_miro`; `lg_face_miro` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3736`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [심부름꾼 미로](../03_NPC_Database/lg_miro.md)(`lg_face_miro`) (조건 `lg_home` 그리고 `lg_free_miro`; `lg_face_miro` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3738`
 - 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [심부름꾼 미로](../03_NPC_Database/lg_miro.md)(`miro`) (조건 꺼짐(`lg_free_miro`) 그리고 꺼짐(`dead_lg_miro`); `miro` 비살상으로 쓰러뜨림) · `data/maps/lightless_gaol.json:91`
 - 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [심부름꾼 미로](../03_NPC_Database/lg_miro.md)(`miro_wait`) (조건 `lg_free_miro` 그리고 꺼짐(`lg_gate_up`) 그리고 꺼짐(`dead_lg_miro`); `miro_wait` 비살상으로 쓰러뜨림) · `data/maps/lightless_gaol.json:104`
 - 바꿈: 이름의 책 `lg_miro` — 이름의 책에 적힘(꺼져 있어야 함)
@@ -1242,7 +1273,7 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)(`lg_face_pavel`) (조건 `lg_home` 그리고 `lg_free_pavel` 그리고 `lg_pavel_turned`; `lg_face_pavel` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3775`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)(`lg_face_pavel`) (조건 `lg_home` 그리고 `lg_free_pavel` 그리고 `lg_pavel_turned`; `lg_face_pavel` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3777`
 - 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)(`pavel`) (조건 꺼짐(`lg_free_pavel`) 그리고 꺼짐(`lg_riot`) 그리고 꺼짐(`dead_lg_pavel`); `pavel` 비살상으로 쓰러뜨림) · `data/maps/lightless_gaol.json:65`
 - 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)(`pavel_wait`) (조건 `lg_free_pavel` 그리고 꺼짐(`lg_gate_up`) 그리고 꺼짐(`dead_lg_pavel`); `pavel_wait` 비살상으로 쓰러뜨림) · `data/maps/lightless_gaol.json:78`
 - 바꿈: 이름의 책 `lg_pavel` — 이름의 책에 적힘(꺼져 있어야 함)
@@ -1251,7 +1282,7 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [판사 로엔 하스트](../03_NPC_Database/lg_roen.md)(`lg_face_roen`) (조건 `lg_home` 그리고 `lg_judge_free`; `lg_face_roen` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3788`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [판사 로엔 하스트](../03_NPC_Database/lg_roen.md)(`lg_face_roen`) (조건 `lg_home` 그리고 `lg_judge_free`; `lg_face_roen` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3790`
 - 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [판사 로엔 하스트](../03_NPC_Database/lg_roen.md)(`roen`) (조건 꺼짐(`lg_judge_free`) 그리고 꺼짐(`dead_lg_roen`); `roen` 비살상으로 쓰러뜨림) · `data/maps/lightless_gaol.json:182`
 - 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [판사 로엔 하스트](../03_NPC_Database/lg_roen.md)(`roen_wait`) (조건 `lg_judge_free` 그리고 꺼짐(`lg_gate_up`) 그리고 꺼짐(`dead_lg_roen`); `roen_wait` 비살상으로 쓰러뜨림) · `data/maps/lightless_gaol.json:195`
 - 바꿈: 이름의 책 `lg_roen` — 이름의 책에 적힘(꺼져 있어야 함)
@@ -1260,7 +1291,7 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [노래꾼 시에나](../03_NPC_Database/lg_siena.md)(`lg_face_siena`) (조건 `lg_home` 그리고 `lg_free_siena`; `lg_face_siena` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3723`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [노래꾼 시에나](../03_NPC_Database/lg_siena.md)(`lg_face_siena`) (조건 `lg_home` 그리고 `lg_free_siena`; `lg_face_siena` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3725`
 - 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [노래꾼 시에나](../03_NPC_Database/lg_siena.md)(`siena`) (조건 꺼짐(`lg_free_siena`) 그리고 꺼짐(`lg_riot`) 그리고 꺼짐(`dead_lg_siena`); `siena` 비살상으로 쓰러뜨림) · `data/maps/lightless_gaol.json:39`
 - 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [노래꾼 시에나](../03_NPC_Database/lg_siena.md)(`siena_wait`) (조건 `lg_free_siena` 그리고 꺼짐(`lg_gate_up`) 그리고 꺼짐(`dead_lg_siena`); `siena_wait` 비살상으로 쓰러뜨림) · `data/maps/lightless_gaol.json:52`
 - 바꿈: 이름의 책 `lg_siena` — 이름의 책에 적힘(꺼져 있어야 함)
@@ -1278,7 +1309,7 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [등지기 베라](../03_NPC_Database/lg_vera.md)(`lg_face_vera`) (조건 `lg_home` 그리고 `lg_free_vera` 그리고 꺼짐(`lg_fled`); `lg_face_vera` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3762`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [등지기 베라](../03_NPC_Database/lg_vera.md)(`lg_face_vera`) (조건 `lg_home` 그리고 `lg_free_vera` 그리고 꺼짐(`lg_fled`); `lg_face_vera` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3764`
 - 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등지기 베라](../03_NPC_Database/lg_vera.md)(`vera`) (조건 꺼짐(`lg_free_vera`) 그리고 `lg_water_dry` 그리고 꺼짐(`dead_lg_vera`); `vera` 비살상으로 쓰러뜨림) · `data/maps/lightless_gaol.json:143`
 - 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등지기 베라](../03_NPC_Database/lg_vera.md)(`vera_wait`) (조건 `lg_free_vera` 그리고 꺼짐(`lg_gate_up`) 그리고 꺼짐(`dead_lg_vera`); `vera_wait` 비살상으로 쓰러뜨림) · `data/maps/lightless_gaol.json:156`
 - 바꿈: 이름의 책 `lg_vera` — 이름의 책에 적힘(꺼져 있어야 함)
@@ -1357,7 +1388,7 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md)의 [유리 줍는 마디](../03_NPC_Database/madi.md)(`madi`) (조건 꺼짐(`dead_madi`); `madi` 비살상으로 쓰러뜨림) · `data/maps/starwreck.json:49`
+- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md)의 [유리 줍는 마디](../03_NPC_Database/madi.md)(`madi`) (조건 꺼짐(`dead_madi`); `madi` 비살상으로 쓰러뜨림) · `data/maps/starwreck.json:51`
 - 바꿈: 이름의 책 `madi` — 이름의 책에 적힘(꺼져 있어야 함)
 
 ## spared_maren
@@ -1371,30 +1402,37 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 단장 마로크](../03_NPC_Database/marok.md)(`marok`) (`marok` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:923`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 단장 마로크](../03_NPC_Database/marok.md)(`marok_square`) (조건 `ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`); `marok_square` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3293`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 단장 마로크](../03_NPC_Database/marok.md)(`marok`) (`marok` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:924`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 단장 마로크](../03_NPC_Database/marok.md)(`marok_square`) (조건 `ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`); `marok_square` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3295`
 - 바꿈: 이름의 책 `marok` — 이름의 책에 적힘(꺼져 있어야 함)
+
+## spared_mila
+
+인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md)의 [그릇 장수 밀라](../03_NPC_Database/mila.md)(`mila`) (`mila` 비살상으로 쓰러뜨림) · `data/maps/lent_market.json:24`
+- 바꾸는 것 없음
 
 ## spared_mio
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [미오](../03_NPC_Database/mio.md)(`mio`) (조건 `bell_3` 그리고 `act1_refugees_saved` 그리고 (`bruna_voice_answered` 또는 `bruna_voice_refused`); `mio` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:1438`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [미오](../03_NPC_Database/mio.md)(`mio`) (조건 `bell_3` 그리고 `act1_refugees_saved` 그리고 (`bruna_voice_answered` 또는 `bruna_voice_refused`); `mio` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:1439`
 - 바꿈: 이름의 책 `mio` — 이름의 책에 적힘(꺼져 있어야 함)
 
 ## spared_mio_mother
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [미오의 어머니](../03_NPC_Database/mio_mother.md)(`mio_mother`) (조건 `bell_3` 그리고 `act1_refugees_saved` 그리고 (`bruna_voice_answered` 또는 `bruna_voice_refused`); `mio_mother` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:1426`
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [미오의 어머니](../03_NPC_Database/mio_mother.md)(`mio_mother`) (`mio_mother` 비살상으로 쓰러뜨림) · `data/maps/vartan_march.json:626`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [미오의 어머니](../03_NPC_Database/mio_mother.md)(`mio_mother`) (조건 `bell_3` 그리고 `act1_refugees_saved` 그리고 (`bruna_voice_answered` 또는 `bruna_voice_refused`); `mio_mother` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:1427`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [미오의 어머니](../03_NPC_Database/mio_mother.md)(`mio_mother`) (`mio_mother` 비살상으로 쓰러뜨림) · `data/maps/vartan_march.json:631`
 - 바꿈: 이름의 책 `mio_mother` — 이름의 책에 적힘(꺼져 있어야 함)
 
 ## spared_mother_cap
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [어미버섯](../03_NPC_Database/mother_cap.md)(`mother_cap`) (조건 꺼짐(`gw_mother_asleep`); `mother_cap` 비살상으로 쓰러뜨림) · `data/maps/greyear_warren.json:15`
+- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [어미버섯](../03_NPC_Database/mother_cap.md)(`mother_cap`) (조건 꺼짐(`gw_mother_asleep`); `mother_cap` 비살상으로 쓰러뜨림) · `data/maps/greyear_warren.json:16`
 - 바꿈: 이름의 책 `mother_cap` — 이름의 책에 적힘(꺼져 있어야 함)
 
 ## spared_nh_gert
@@ -1417,7 +1455,7 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [치유사 유니](../03_NPC_Database/nh_yuni.md)(`yuni_mill`) (조건 `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`); `yuni_mill` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:1413`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [치유사 유니](../03_NPC_Database/nh_yuni.md)(`yuni_mill`) (조건 `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`); `yuni_mill` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:1414`
 - 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [치유사 유니](../03_NPC_Database/nh_yuni.md)(`yuni_eaves`) (조건 `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`); `yuni_eaves` 비살상으로 쓰러뜨림) · `data/maps/noonhold.json:104`
 - 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [치유사 유니](../03_NPC_Database/nh_yuni.md)(`yuni_cell`) (조건 꺼짐(`nh_yuni_free`) 그리고 꺼짐(`dead_nh_yuni`); `yuni_cell` 비살상으로 쓰러뜨림) · `data/maps/noonhold.json:117`
 - 바꿈: 이름의 책 `nh_yuni` — 이름의 책에 적힘(꺼져 있어야 함)
@@ -1469,17 +1507,17 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) (조건 꺼짐(`dead_odric`); `odric` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3547`
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) (조건 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`); `odric` 비살상으로 쓰러뜨림) · `data/maps/vartan_march.json:732`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) (조건 꺼짐(`dead_odric`); `odric` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3549`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) (조건 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`); `odric` 비살상으로 쓰러뜨림) · `data/maps/vartan_march.json:737`
 - 바꿈: 이름의 책 `odric` — 이름의 책에 적힘(꺼져 있어야 함)
 
 ## spared_orel
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [오렐 수사](../03_NPC_Database/orel.md)(`orel`) (조건 `act1_refugees_given` 그리고 꺼짐(`dead_orel`); `orel` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:892`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [오렐 수사](../03_NPC_Database/orel.md)(`orel`) (조건 `act1_refugees_given` 그리고 꺼짐(`dead_orel`); `orel` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:893`
 - 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오렐 수사](../03_NPC_Database/orel.md)(`inn_orel`) (조건 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`dead_orel`); `inn_orel` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:771`
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오렐 수사](../03_NPC_Database/orel.md)(`orel`) (`orel` 비살상으로 쓰러뜨림) · `data/maps/vartan_march.json:663`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오렐 수사](../03_NPC_Database/orel.md)(`orel`) (`orel` 비살상으로 쓰러뜨림) · `data/maps/vartan_march.json:668`
 - 바꿈: 이름의 책 `orel` — 이름의 책에 적힘(꺼져 있어야 함)
 
 ## spared_orven
@@ -1493,14 +1531,21 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [치유사 오세](../03_NPC_Database/ose.md)(`ose`) (조건 `act1_refugees_saved`; `ose` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:825`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [치유사 오세](../03_NPC_Database/ose.md)(`ose`) (조건 `act1_refugees_saved`; `ose` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:826`
 - 바꿈: 이름의 책 `ose` — 이름의 책에 적힘(꺼져 있어야 함)
+
+## spared_osk
+
+인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md)의 [별 줍는 노인](../03_NPC_Database/osk.md)(`osk`) (`osk` 비살상으로 쓰러뜨림) · `data/maps/starwreck.json:20`
+- 바꾸는 것 없음
 
 ## spared_osrel
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [천문원장 오스렐](../03_NPC_Database/osrel.md)(`osrel_square`) (조건 꺼짐(`dead_osrel`) 그리고 꺼짐(`square_blocked`); `osrel_square` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3370`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [천문원장 오스렐](../03_NPC_Database/osrel.md)(`osrel_square`) (조건 꺼짐(`dead_osrel`) 그리고 꺼짐(`square_blocked`); `osrel_square` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3372`
 - 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md)의 [천문원장 오스렐](../03_NPC_Database/osrel.md)(`osrel`) (`osrel` 비살상으로 쓰러뜨림) · `data/maps/old_observatory.json:431`
 - 바꿈: 이름의 책 `osrel` — 이름의 책에 적힘(꺼져 있어야 함)
 
@@ -1508,15 +1553,15 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [이웃 마타](../03_NPC_Database/per_neighbor.md)(`per_neighbor`) (조건 `met_rowena` 그리고 꺼짐(`per_in_camp`); `per_neighbor` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:881`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [이웃 마타](../03_NPC_Database/per_neighbor.md)(`per_neighbor`) (조건 `met_rowena` 그리고 꺼짐(`per_in_camp`); `per_neighbor` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:882`
 - 바꿈: 이름의 책 `per_neighbor` — 이름의 책에 적힘(꺼져 있어야 함)
 
 ## spared_pib
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [잠든 채 걷는 핍](../03_NPC_Database/pib.md)(`pib`) (조건 꺼짐(`gw_kids_moved`) 그리고 꺼짐(`dead_pib`); `pib` 비살상으로 쓰러뜨림) · `data/maps/greyear_warren.json:53`
-- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [잠든 채 걷는 핍](../03_NPC_Database/pib.md)(`pib_well`) (조건 `gw_kids_moved` 그리고 꺼짐(`dead_pib`); `pib_well` 비살상으로 쓰러뜨림) · `data/maps/greyear_warren.json:66`
+- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [잠든 채 걷는 핍](../03_NPC_Database/pib.md)(`pib`) (조건 꺼짐(`gw_kids_moved`) 그리고 꺼짐(`dead_pib`); `pib` 비살상으로 쓰러뜨림) · `data/maps/greyear_warren.json:55`
+- 켬: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md)의 [잠든 채 걷는 핍](../03_NPC_Database/pib.md)(`pib_well`) (조건 `gw_kids_moved` 그리고 꺼짐(`dead_pib`); `pib_well` 비살상으로 쓰러뜨림) · `data/maps/greyear_warren.json:68`
 - 바꿈: 이름의 책 `pib` — 이름의 책에 적힘(꺼져 있어야 함)
 
 ## spared_pim
@@ -1533,7 +1578,7 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [베 짜는 레나](../03_NPC_Database/renna.md)(`renna_asks`) (조건 `db_oda_covered` 그리고 꺼짐(`renna_answered`) 그리고 꺼짐(`dead_renna`); `renna_asks` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3838`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [베 짜는 레나](../03_NPC_Database/renna.md)(`renna_asks`) (조건 `db_oda_covered` 그리고 꺼짐(`renna_answered`) 그리고 꺼짐(`dead_renna`); `renna_asks` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3840`
 - 켬: [종골](../02_World_and_Maps/drowned_bells.md)의 [베 짜는 레나](../03_NPC_Database/renna.md)(`renna`) (조건 꺼짐(`db_bell_sold`); `renna` 비살상으로 쓰러뜨림) · `data/maps/drowned_bells.json:53`
 - 바꿈: 이름의 책 `renna` — 이름의 책에 적힘(꺼져 있어야 함)
 
@@ -1541,43 +1586,43 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [로웨나 마르로우](../03_NPC_Database/rowena.md)(`rowena`) (`rowena` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:1097`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [로웨나 마르로우](../03_NPC_Database/rowena.md)(`rowena`) (`rowena` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:1098`
 - 바꿈: 이름의 책 `rowena` — 이름의 책에 적힘(꺼져 있어야 함)
 
 ## spared_rr_ashcloak_0
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/rr_ashcloak_0.md)(`rr_ashcloak_0`) (조건 꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`); `rr_ashcloak_0` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:1288`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/rr_ashcloak_0.md)(`rr_ashcloak_0`) (조건 꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`); `rr_ashcloak_0` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:1289`
 - 바꾸는 것 없음
 
 ## spared_rr_hound_0
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [황혼 사냥개](../03_NPC_Database/rr_hound_0.md)(`rr_hound_0`) (조건 꺼짐(`house_kept_freed`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`ashcloak_slain`); `rr_hound_0` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:1350`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [황혼 사냥개](../03_NPC_Database/rr_hound_0.md)(`rr_hound_0`) (조건 꺼짐(`house_kept_freed`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`ashcloak_slain`); `rr_hound_0` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:1351`
 - 바꾸는 것 없음
 
 ## spared_rr_hound_late_0
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [황혼 사냥개](../03_NPC_Database/rr_hound_late_0.md)(`rr_hound_late_0`) (조건 꺼짐(`house_kept_freed`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_ashcloak_done`) 그리고 `ashcloak_slain` 그리고 (`seen_ashcloak_hunt` 또는 `marok_forgave`); `rr_hound_late_0` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:1379`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [황혼 사냥개](../03_NPC_Database/rr_hound_late_0.md)(`rr_hound_late_0`) (조건 꺼짐(`house_kept_freed`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_ashcloak_done`) 그리고 `ashcloak_slain` 그리고 (`seen_ashcloak_hunt` 또는 `marok_forgave`); `rr_hound_late_0` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:1380`
 - 바꾸는 것 없음
 
 ## spared_rr_house_0
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [황혼 물든 마법사](../03_NPC_Database/rr_house_0.md)(`rr_house_0`) (조건 `house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`); `rr_house_0` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:1247`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [황혼 물든 마법사](../03_NPC_Database/rr_house_0.md)(`rr_house_0`) (조건 `house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`); `rr_house_0` 비살상으로 쓰러뜨림) · `data/maps/amber_fields.json:1248`
 - 바꾸는 것 없음
 
 ## spared_rud
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [마고의 남편 루드](../03_NPC_Database/rud.md)(`rud`) (조건 꺼짐(`cw_free`) 그리고 꺼짐(`cw_deal`) 그리고 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_rud`); `rud` 비살상으로 쓰러뜨림) · `data/maps/charcoal_wood.json:68`
-- 켬: [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [마고의 남편 루드](../03_NPC_Database/rud.md)(`rud_yard`) (조건 (`cw_free` 또는 `cw_deal` 또는 `cw_drove` 또는 `dead_cw_captain`) 그리고 꺼짐(`dead_rud`); `rud_yard` 비살상으로 쓰러뜨림) · `data/maps/charcoal_wood.json:81`
+- 켬: [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [마고의 남편 루드](../03_NPC_Database/rud.md)(`rud`) (조건 꺼짐(`cw_free`) 그리고 꺼짐(`cw_deal`) 그리고 꺼짐(`cw_drove`) 그리고 꺼짐(`dead_rud`); `rud` 비살상으로 쓰러뜨림) · `data/maps/charcoal_wood.json:73`
+- 켬: [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md)의 [마고의 남편 루드](../03_NPC_Database/rud.md)(`rud_yard`) (조건 (`cw_free` 또는 `cw_deal` 또는 `cw_drove` 또는 `dead_cw_captain`) 그리고 꺼짐(`dead_rud`); `rud_yard` 비살상으로 쓰러뜨림) · `data/maps/charcoal_wood.json:86`
 - 바꾸는 것 없음
 
 ## spared_salome
@@ -1594,15 +1639,22 @@
 - 켬: [해시계탑](../02_World_and_Maps/gnomon.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra_foe`) (조건 `sayra_fought_last`; `sayra_foe` 비살상으로 쓰러뜨림) · `data/maps/gnomon.json:1233`
 - 바꾸는 것 없음
 
+## spared_selma
+
+인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [눈먼 셀마](../03_NPC_Database/selma.md)(`lc_selma`) (`lc_selma` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:617`
+- 바꾸는 것 없음
+
 ## spared_serei
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_square`) (조건 (`house_protected` 또는 `house_seized`) 그리고 꺼짐(`dead_serei`) 그리고 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`); `serei_square` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3337`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`block_serei`) (조건 `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` 그리고 꺼짐(`dead_serei`); `block_serei` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3439`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_square`) (조건 (`house_protected` 또는 `house_seized`) 그리고 꺼짐(`dead_serei`) 그리고 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`); `serei_square` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3339`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`block_serei`) (조건 `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` 그리고 꺼짐(`dead_serei`); `block_serei` 비살상으로 쓰러뜨림) · `data/maps/calledan.json:3441`
 - 켬: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei`) (조건 꺼짐(`serei_went_down`) 그리고 꺼짐(`dead_serei`); `serei` 비살상으로 쓰러뜨림) · `data/maps/house_of_evening.json:461`
 - 켬: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_below`) (조건 `serei_went_down` 그리고 꺼짐(`dead_serei`); `serei_below` 비살상으로 쓰러뜨림) · `data/maps/house_of_evening.json:472`
-- 켬: [올루네 사원](../02_World_and_Maps/olune_sanctum.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei`) (조건 `serei_met_bruna` 그리고 꺼짐(`dead_serei`); `serei` 비살상으로 쓰러뜨림) · `data/maps/olune_sanctum.json:821`
+- 켬: [올루네 사원](../02_World_and_Maps/olune_sanctum.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei`) (조건 `serei_met_bruna` 그리고 꺼짐(`dead_serei`); `serei` 비살상으로 쓰러뜨림) · `data/maps/olune_sanctum.json:823`
 - 바꿈: 이름의 책 `serei` — 이름의 책에 적힘(꺼져 있어야 함)
 
 ## spared_tc_corin
@@ -1623,7 +1675,7 @@
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`) (조건 꺼짐(`tis_fled_toll`) 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`tis_at_march`); `tis` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:733`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`) (조건 꺼짐(`tis_fled_toll`) 그리고 꺼짐(`tis_recruited`) 그리고 꺼짐(`tis_at_march`); `tis` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:737`
 - 켬: [초소 지하 감방](../02_World_and_Maps/tithe_cells.md)의 [티스 마르로우](../03_NPC_Database/tis.md)(`tis`) (`tis` 비살상으로 쓰러뜨림) · `data/maps/tithe_cells.json:14`
 - 바꾸는 것 없음
 
@@ -1631,14 +1683,14 @@
 
 인물의 생사 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)(`torvan`) (조건 꺼짐(`torvan_recruited`) 그리고 꺼짐(`torvan_at_march`); `torvan` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:683`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)(`torvan`) (조건 꺼짐(`torvan_recruited`) 그리고 꺼짐(`torvan_at_march`); `torvan` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:687`
 - 바꾸는 것 없음
 
 ## spared_tower_captain
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [두목 하르트 벤](../03_NPC_Database/tower_captain.md)(`tower_captain`) (`tower_captain` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:727`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md)의 [두목 하르트 벤](../03_NPC_Database/tower_captain.md)(`tower_captain`) (`tower_captain` 비살상으로 쓰러뜨림) · `data/maps/ashbrook_vale.json:731`
 - 바꿈: 이름의 책 `tower_captain` — 이름의 책에 적힘(꺼져 있어야 함)
 
 ## spared_trick
@@ -1674,7 +1726,7 @@
 
 인물의 생사 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md)의 [시계지기 유그](../03_NPC_Database/yug.md)(`yug`) (조건 꺼짐(`dead_yug`); `yug` 비살상으로 쓰러뜨림) · `data/maps/starwreck.json:25`
+- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md)의 [시계지기 유그](../03_NPC_Database/yug.md)(`yug`) (조건 꺼짐(`dead_yug`); `yug` 비살상으로 쓰러뜨림) · `data/maps/starwreck.json:27`
 - 바꿈: 이름의 책 `yug` — 이름의 책에 적힘(꺼져 있어야 함)
 
 ## spared_yus
@@ -1776,7 +1828,7 @@
 
 - 켬: 대화 [calledan_factions/slipped](../04_Dialogue_Database/calledan_factions.md#node-slipped) 「(세 무리가 서로 노려보는 틈으로 빠져나간다)」 (은신(민첩) DC 15 성공) · `data/dialogues/calledan_factions.json:234`
 - 켬: 대화 [calledan_factions/climbed](../04_Dialogue_Database/calledan_factions.md#node-climbed) 「(이름의 발코니로 기어올라 지붕 쪽으로 넘어간다)」 (운동(근력) DC 14 성공) · `data/dialogues/calledan_factions.json:248`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 빠져나가기 `square` (전투 구역을 빠져나감) · `data/maps/calledan.json:4022`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 빠져나가기 `square` (전투 구역을 빠져나감) · `data/maps/calledan.json:4024`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/_groups.md#calledanblock_knight_0)(`block_knight_0`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/_groups.md#calledanblock_knight_0)(`block_knight_1`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 기사](../03_NPC_Database/_groups.md#calledanblock_knight_0)(`block_knight_2`) — 인물·적 등장 조건(꺼져 있어야 함)
@@ -1843,10 +1895,17 @@
 
 ## suggested
 
-대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
 - 켬: 코드 `suggested` (주문 효과) · `scripts/rules/effects/suggestion.gd:28`
-- 바꾸는 것 없음
+- 바꿈: 대화 [ashcloak_ambush/decide](../04_Dialogue_Database/ashcloak_ambush.md#node-decide) 선택지 6 — 선택지 조건
+- 바꿈: 대화 [cw_captain/threat](../04_Dialogue_Database/cw_captain.md#node-threat) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [debt_collector/greet](../04_Dialogue_Database/debt_collector.md#node-greet) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [fenel_vault/race](../04_Dialogue_Database/fenel_vault.md#node-race) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [lm_salome/debt](../04_Dialogue_Database/lm_salome.md#node-debt) 선택지 7 — 선택지 조건
+- 바꿈: 대화 [lm_trick/keep](../04_Dialogue_Database/lm_trick.md#node-keep) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [nh_yol/greet](../04_Dialogue_Database/nh_yol.md#node-greet) 선택지 6 — 선택지 조건
+- 바꿈: 대화 [tithe_night/decide](../04_Dialogue_Database/tithe_night.md#node-decide) 선택지 9 — 선택지 조건
 
 ## sw_aboard
 
@@ -1878,7 +1937,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 그을린 골 `crash_scar` (살펴보기 성공) · `data/maps/starwreck.json:241`
+- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 그을린 골 `crash_scar` (살펴보기 성공) · `data/maps/starwreck.json:245`
 - 바꾸는 것 없음
 
 ## sw_asked_by_yug
@@ -1892,8 +1951,8 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 북쪽의 불빛 `far_fall` (살펴보기 성공) · `data/maps/amber_fields.json:3466`
-- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 떨어지는 불빛 `falling_light` (살펴보기 성공) · `data/maps/starwreck.json:204`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 북쪽의 불빛 `far_fall` (살펴보기 성공) · `data/maps/amber_fields.json:3470`
+- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 떨어지는 불빛 `falling_light` (살펴보기 성공) · `data/maps/starwreck.json:208`
 - 바꿈: 퀘스트 [스무 해째 추락](../05_Quest_Database/sq_long_fall.md) — 퀘스트 시작
 
 ## sw_heard_ship
@@ -1909,7 +1968,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `starheart` (물체 부숨) · `data/maps/starwreck.json:582`
+- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `starheart` (물체 부숨) · `data/maps/starwreck.json:589`
 - 바꿈: 대화 [sw_ain/choice](../04_Dialogue_Database/sw_ain.md#node-choice) 선택지 1 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [sw_ain/choice](../04_Dialogue_Database/sw_ain.md#node-choice) 선택지 3 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [sw_madi/greet](../04_Dialogue_Database/sw_madi.md#node-greet) 선택지 4 — 선택지 조건
@@ -1921,7 +1980,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 별심장 `heart_look` (살펴보기 성공) · `data/maps/starwreck.json:643`
+- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 별심장 `heart_look` (살펴보기 성공) · `data/maps/starwreck.json:650`
 - 바꿈: 대화 [sw_madi/greet](../04_Dialogue_Database/sw_madi.md#node-greet) 선택지 3 — 선택지 조건
 
 ## sw_iren_met_ain
@@ -1954,19 +2013,19 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 항해 일지 `ship_log` (살펴보기 성공) · `data/maps/starwreck.json:796`
+- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 항해 일지 `ship_log` (살펴보기 성공) · `data/maps/starwreck.json:803`
 - 바꿈: 퀘스트 [스무 해째 추락](../05_Quest_Database/sq_long_fall.md) — 퀘스트 단계 log
 
 ## sw_loop_broken
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
-- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `starheart` (물체 부숨) · `data/maps/starwreck.json:582`
-- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_table` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 1.0/4.0번째)) · `data/maps/starwreck.json:721`
-- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_heart` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 4.0/4.0번째)) · `data/maps/starwreck.json:738`
-- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `loop_cut` (조건 `sw_loop_math` 그리고 꺼짐(`sw_loop_broken`); 장치 작동) · `data/maps/starwreck.json:764`
-- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_bell` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 2.0/4.0번째)) · `data/maps/starwreck.json:884`
-- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_sail` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 3.0/4.0번째)) · `data/maps/starwreck.json:901`
+- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `starheart` (물체 부숨) · `data/maps/starwreck.json:589`
+- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_table` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 1.0/4.0번째)) · `data/maps/starwreck.json:728`
+- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_heart` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 4.0/4.0번째)) · `data/maps/starwreck.json:745`
+- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `loop_cut` (조건 `sw_loop_math` 그리고 꺼짐(`sw_loop_broken`); 장치 작동) · `data/maps/starwreck.json:771`
+- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_bell` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 2.0/4.0번째)) · `data/maps/starwreck.json:891`
+- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_sail` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 3.0/4.0번째)) · `data/maps/starwreck.json:908`
 - 바꿈: 대화 [sw_captain](../04_Dialogue_Database/sw_captain.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 바꿈: 대화 [sw_yug](../04_Dialogue_Database/sw_yug.md) — 시작 노드 갈림(quiet)
 - 바꿈: [별배 무덤](../02_World_and_Maps/starwreck.md)의 [항해사 아인](../03_NPC_Database/ain.md)(`ain`) — 인물·적 등장 조건
@@ -1990,7 +2049,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 별판의 셈 `star_math` (살펴보기 성공) · `data/maps/starwreck.json:838`
+- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 별판의 셈 `star_math` (살펴보기 성공) · `data/maps/starwreck.json:845`
 - 바꿈: [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `loop_cut` — 장치 사용 조건
 - 바꿈: 퀘스트 [스무 해째 추락](../05_Quest_Database/sq_long_fall.md) — 퀘스트 단계 math
 
@@ -2013,7 +2072,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 복도의 당직 수칙 `crew_rules` (살펴보기 성공) · `data/maps/starwreck.json:817`
+- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 복도의 당직 수칙 `crew_rules` (살펴보기 성공) · `data/maps/starwreck.json:824`
 - 바꿈: 대화 [sw_captain](../04_Dialogue_Database/sw_captain.md) — 대화 뒤 한마디 조건(sayra)
 - 바꿈: 대화 [sw_captain/greet](../04_Dialogue_Database/sw_captain.md#node-greet) 선택지 1 — 선택지 조건
 - 바꿈: 퀘스트 [스무 해째 추락](../05_Quest_Database/sq_long_fall.md) — 퀘스트 단계 order
@@ -2038,7 +2097,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 돌무더기 여덟 `eleven_stones` (살펴보기 성공) · `data/maps/starwreck.json:225`
+- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md) 살펴보기 돌무더기 여덟 `eleven_stones` (살펴보기 성공) · `data/maps/starwreck.json:229`
 - 바꿈: 대화 [sw_ain/years](../04_Dialogue_Database/sw_ain.md#node-years) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [sw_ain_camp/greet](../04_Dialogue_Database/sw_ain_camp.md#node-greet) 선택지 2 — 선택지 조건
 - 바꿈: 퀘스트 [마지막 항해사](../05_Quest_Database/sq_navigator.md) — 퀘스트 단계 survivors
@@ -2055,7 +2114,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side_fight
 
-- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md)의 [별심장 파수](../03_NPC_Database/heart_warden.md)(`heart_warden`) (`heart_warden` 죽음(death_flags)) · `data/maps/starwreck.json:131`
+- 켬: [별배 무덤](../02_World_and_Maps/starwreck.md)의 [별심장 파수](../03_NPC_Database/heart_warden.md)(`heart_warden`) (`heart_warden` 죽음(death_flags)) · `data/maps/starwreck.json:133`
 - 바꿈: 대화 [sw_ain/choice](../04_Dialogue_Database/sw_ain.md#node-choice) 선택지 4 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [sw_warden](../04_Dialogue_Database/sw_warden.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 
@@ -2799,9 +2858,9 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 영주의 장부 `tithe_ledger` (살펴보기 성공) · `data/maps/vartan_march.json:1734`
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 맨 아래 서랍 `tithe_ledger_leonic` (조건 [동행: leonic] 그리고 꺼짐(`tithe_ledger_found`); 살펴보기 성공) · `data/maps/vartan_march.json:1755`
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 맨 아래 서랍 `tithe_ledger_leonic` (조건 [동행: leonic] 그리고 꺼짐(`tithe_ledger_found`); 살펴보기 실패) · `data/maps/vartan_march.json:1755`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 영주의 장부 `tithe_ledger` (살펴보기 성공) · `data/maps/vartan_march.json:1742`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 맨 아래 서랍 `tithe_ledger_leonic` (조건 [동행: leonic] 그리고 꺼짐(`tithe_ledger_found`); 살펴보기 성공) · `data/maps/vartan_march.json:1763`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 맨 아래 서랍 `tithe_ledger_leonic` (조건 [동행: leonic] 그리고 꺼짐(`tithe_ledger_found`); 살펴보기 실패) · `data/maps/vartan_march.json:1763`
 - 바꿈: 대화 [camp_leonic_act1/greet](../04_Dialogue_Database/camp_leonic_act1.md#node-greet) 선택지 4 — 선택지 조건
 - 바꿈: 대화 [recruit_leonic/greet](../04_Dialogue_Database/recruit_leonic.md#node-greet) 선택지 6 — 선택지 조건
 - 바꿈: 대화 [recruit_leonic/after_saved](../04_Dialogue_Database/recruit_leonic.md#node-after_saved) 선택지 2 — 선택지 조건
@@ -2850,14 +2909,15 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [greyear_hollow/tl_deed](../04_Dialogue_Database/greyear_hollow.md#node-tl_deed) 「문서로 써 줄게요. 빈 농가를 서른 해 빌린다고. 그런 법이 옛 골짜기에 있어요.」 (조건 ([배경: noble] 또는 [배경: sage] 또는 [배경: acolyte]) 그리고 꺼짐(`tl_deed_said`); 설득(매력) DC 15 실패; 역사(지능) DC 12 성공) · `data/dialogues/greyear_hollow.json:54`
+- 켬: 대화 [greyear_hollow/tl_deed](../04_Dialogue_Database/greyear_hollow.md#node-tl_deed) 「문서로 써 줄게요. 빈 농가를 서른 해 빌린다고. 그런 법이 옛 골짜기에 있어요.」 (조건 ([배경: noble] 또는 [배경: sage] 또는 [배경: acolyte]) 그리고 꺼짐(`tl_deed_said`); 설득(매력) DC 15 실패; 역사(지능) DC 12 성공) · `data/dialogues/greyear_hollow.json:55`
 - 바꿈: 대화 [greyear_hollow/refuse](../04_Dialogue_Database/greyear_hollow.md#node-refuse) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [greyear_hollow/refuse](../04_Dialogue_Database/greyear_hollow.md#node-refuse) 선택지 3 — 선택지 조건(꺼져 있어야 함)
 
 ## tl_grave_said
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [goblin_toll/tl_grave](../04_Dialogue_Database/goblin_toll.md#node-tl_grave) 「저 돌무더기, 새로 쌓은 거네. 이름을 알려 주면 내가 불러 줄게.」 (조건 ([직업: cleric] 또는 [직업: paladin] 또는 [배경: acolyte]) 그리고 꺼짐(`tl_grave_said`)) · `data/dialogues/goblin_toll.json:462`
+- 켬: 대화 [goblin_toll/tl_grave](../04_Dialogue_Database/goblin_toll.md#node-tl_grave) 「저 돌무더기, 새로 쌓은 거네. 이름을 알려 주면 내가 불러 줄게.」 (조건 ([직업: cleric] 또는 [직업: paladin] 또는 [배경: acolyte]) 그리고 꺼짐(`tl_grave_said`)) · `data/dialogues/goblin_toll.json:463`
 - 바꿈: 대화 [goblin_toll/greet](../04_Dialogue_Database/goblin_toll.md#node-greet) 선택지 9 — 선택지 조건(꺼져 있어야 함)
 
 ## tl_heavy
@@ -2872,7 +2932,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [db_oda/tl_hero](../04_Dialogue_Database/db_oda.md#node-tl_hero) 「저도 마을에서 고맙다는 말깨나 들어 봤어요. 듣기 싫은 것도 있었고요.」 (조건 ([배경: village_champion] 또는 [배경: haunted] 또는 [직업: bard]) 그리고 꺼짐(`tl_hero_said`)) · `data/dialogues/db_oda.json:56`
+- 켬: 대화 [db_oda/tl_hero](../04_Dialogue_Database/db_oda.md#node-tl_hero) 「저도 마을에서 고맙다는 말깨나 들어 봤어요. 듣기 싫은 것도 있었고요.」 (조건 ([배경: village_champion] 또는 [배경: haunted] 또는 [직업: bard]) 그리고 꺼짐(`tl_hero_said`)) · `data/dialogues/db_oda.json:57`
 - 바꿈: 대화 [db_oda/greet](../04_Dialogue_Database/db_oda.md#node-greet) 선택지 6 — 선택지 조건(꺼져 있어야 함)
 
 ## tl_hold_said
@@ -2924,7 +2984,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [goblin_toll/tl_lift](../04_Dialogue_Database/goblin_toll.md#node-tl_lift) 「(통행세 상자를 한 팔로 들어 올린다) 이거 몇이서 날랐어?」 (조건 ([직업: barbarian] 또는 [종족: half_orc] 또는 [종족: dragonborn]) 그리고 꺼짐(`tl_lift_said`); 운동(근력) DC 12 성공) · `data/dialogues/goblin_toll.json:440`
+- 켬: 대화 [goblin_toll/tl_lift](../04_Dialogue_Database/goblin_toll.md#node-tl_lift) 「(통행세 상자를 한 팔로 들어 올린다) 이거 몇이서 날랐어?」 (조건 ([직업: barbarian] 또는 [종족: half_orc] 또는 [종족: dragonborn]) 그리고 꺼짐(`tl_lift_said`); 운동(근력) DC 12 성공) · `data/dialogues/goblin_toll.json:441`
 - 바꿈: 대화 [goblin_toll/greet](../04_Dialogue_Database/goblin_toll.md#node-greet) 선택지 8 — 선택지 조건(꺼져 있어야 함)
 
 ## tl_mirror_done
@@ -2979,7 +3039,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [tithe_night/tl_names](../04_Dialogue_Database/tithe_night.md#node-tl_names) 「셈을 하셨다니 하나만 물을게요. 저 줄에 선 사람, 이름 하나만 대 보세요.」 (조건 ([직업: paladin] 또는 [직업: cleric] 또는 [배경: noble]) 그리고 꺼짐(`tl_names_said`); 종교(지능) DC 14 성공) · `data/dialogues/tithe_night.json:62`
+- 켬: 대화 [tithe_night/tl_names](../04_Dialogue_Database/tithe_night.md#node-tl_names) 「셈을 하셨다니 하나만 물을게요. 저 줄에 선 사람, 이름 하나만 대 보세요.」 (조건 ([직업: paladin] 또는 [직업: cleric] 또는 [배경: noble]) 그리고 꺼짐(`tl_names_said`); 종교(지능) DC 14 성공) · `data/dialogues/tithe_night.json:64`
 - 바꿈: 대화 [tithe_night/decide](../04_Dialogue_Database/tithe_night.md#node-decide) 선택지 6 — 선택지 조건(꺼져 있어야 함)
 
 ## tl_open
@@ -3004,7 +3064,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [lm_salome/tl_patron](../04_Dialogue_Database/lm_salome.md#node-tl_patron) 「숨으로 셈하시는 분은 처음이 아니에요. 제 쪽은 이자를 꿈으로 받거든요.」 (조건 [직업: warlock] 그리고 꺼짐(`tl_patron_said`)) · `data/dialogues/lm_salome.json:81`
+- 켬: 대화 [lm_salome/tl_patron](../04_Dialogue_Database/lm_salome.md#node-tl_patron) 「숨으로 셈하시는 분은 처음이 아니에요. 제 쪽은 이자를 꿈으로 받거든요.」 (조건 [직업: warlock] 그리고 꺼짐(`tl_patron_said`)) · `data/dialogues/lm_salome.json:82`
 - 바꿈: 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 7 — 선택지 조건(꺼져 있어야 함)
 
 ## tl_prayer_said
@@ -3060,14 +3120,14 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [bandit_toll/tl_sack](../04_Dialogue_Database/bandit_toll.md#node-tl_sack) 「자루 셋 중에 하나가 가볍네. 두목이 세 보면 누가 맞을까?」 (조건 ([직업: rogue] 또는 [배경: criminal] 또는 [배경: urchin]) 그리고 꺼짐(`tl_sack_said`); 조사(지능) DC 12 성공) · `data/dialogues/bandit_toll.json:29`
+- 켬: 대화 [bandit_toll/tl_sack](../04_Dialogue_Database/bandit_toll.md#node-tl_sack) 「자루 셋 중에 하나가 가볍네. 두목이 세 보면 누가 맞을까?」 (조건 ([직업: rogue] 또는 [배경: criminal] 또는 [배경: urchin]) 그리고 꺼짐(`tl_sack_said`); 조사(지능) DC 12 성공) · `data/dialogues/bandit_toll.json:31`
 - 바꿈: 대화 [bandit_toll/greet](../04_Dialogue_Database/bandit_toll.md#node-greet) 선택지 7 — 선택지 조건(꺼져 있어야 함)
 
 ## tl_seal_said
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [lm_salome/tl_seal](../04_Dialogue_Database/lm_salome.md#node-tl_seal) 「그 저울, 검인이 열다섯 해째 없네요. 검인 없는 저울로 단 빚은 반이 원칙이에요.」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 ([직업: rogue] 또는 [배경: guild_crafter] 또는 [배경: criminal]) 그리고 꺼짐(`tl_seal_said`); 조사(지능) DC 13 성공) · `data/dialogues/lm_salome.json:78`
+- 켬: 대화 [lm_salome/tl_seal](../04_Dialogue_Database/lm_salome.md#node-tl_seal) 「그 저울, 검인이 열다섯 해째 없네요. 검인 없는 저울로 단 빚은 반이 원칙이에요.」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 ([직업: rogue] 또는 [배경: guild_crafter] 또는 [배경: criminal]) 그리고 꺼짐(`tl_seal_said`); 조사(지능) DC 13 성공) · `data/dialogues/lm_salome.json:79`
 - 바꿈: 대화 [lm_salome/debt](../04_Dialogue_Database/lm_salome.md#node-debt) 선택지 6 — 선택지 조건(꺼져 있어야 함)
 
 ## tl_seed_said
@@ -3103,28 +3163,28 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [goblin_toll/tl_short](../04_Dialogue_Database/goblin_toll.md#node-tl_short) 「나도 키 큰 것들 사이에서 살아. 하루 종일 무릎만 보면서.」 (조건 ([종족: gnome] 또는 [종족: halfling] 또는 [종족: dwarf]) 그리고 꺼짐(`tl_short_said`)) · `data/dialogues/goblin_toll.json:484`
+- 켬: 대화 [goblin_toll/tl_short](../04_Dialogue_Database/goblin_toll.md#node-tl_short) 「나도 키 큰 것들 사이에서 살아. 하루 종일 무릎만 보면서.」 (조건 ([종족: gnome] 또는 [종족: halfling] 또는 [종족: dwarf]) 그리고 꺼짐(`tl_short_said`)) · `data/dialogues/goblin_toll.json:485`
 - 바꿈: 대화 [goblin_toll/greet](../04_Dialogue_Database/goblin_toll.md#node-greet) 선택지 10 — 선택지 조건(꺼져 있어야 함)
 
 ## tl_signed_said
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [tithe_night/tl_signed](../04_Dialogue_Database/tithe_night.md#node-tl_signed) 「저도 서명한 적 있어요. 적힌 값이 다인 계약은 없더라고요. 뒷면은 읽어 봤어요?」 (조건 [직업: warlock] 그리고 꺼짐(`tl_signed_said`)) · `data/dialogues/tithe_night.json:65`
+- 켬: 대화 [tithe_night/tl_signed](../04_Dialogue_Database/tithe_night.md#node-tl_signed) 「저도 서명한 적 있어요. 적힌 값이 다인 계약은 없더라고요. 뒷면은 읽어 봤어요?」 (조건 [직업: warlock] 그리고 꺼짐(`tl_signed_said`)) · `data/dialogues/tithe_night.json:67`
 - 바꿈: 대화 [tithe_night/decide](../04_Dialogue_Database/tithe_night.md#node-decide) 선택지 7 — 선택지 조건(꺼져 있어야 함)
 
 ## tl_spear_said
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: 대화 [bandit_toll/tl_spear](../04_Dialogue_Database/bandit_toll.md#node-tl_spear) 「창을 거꾸로 쥐었네. 수비대에서 며칠 있었어?」 (조건 ([직업: fighter] 또는 [배경: soldier]) 그리고 꺼짐(`tl_spear_said`)) · `data/dialogues/bandit_toll.json:26`
+- 켬: 대화 [bandit_toll/tl_spear](../04_Dialogue_Database/bandit_toll.md#node-tl_spear) 「창을 거꾸로 쥐었네. 수비대에서 며칠 있었어?」 (조건 ([직업: fighter] 또는 [배경: soldier]) 그리고 꺼짐(`tl_spear_said`)) · `data/dialogues/bandit_toll.json:28`
 - 바꿈: 대화 [bandit_toll/greet](../04_Dialogue_Database/bandit_toll.md#node-greet) 선택지 6 — 선택지 조건(꺼져 있어야 함)
 
 ## tl_spores_said
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [greyear_hollow/tl_spores](../04_Dialogue_Database/greyear_hollow.md#node-tl_spores) 「그 항아리, 종균이죠? 흙을 말리면 안 돼요. 그늘에 두고 물을 하루 두 번.」 (조건 ([직업: druid] 또는 [직업: ranger] 또는 [숙련: nature]) 그리고 꺼짐(`tl_spores_said`)) · `data/dialogues/greyear_hollow.json:51`
+- 켬: 대화 [greyear_hollow/tl_spores](../04_Dialogue_Database/greyear_hollow.md#node-tl_spores) 「그 항아리, 종균이죠? 흙을 말리면 안 돼요. 그늘에 두고 물을 하루 두 번.」 (조건 ([직업: druid] 또는 [직업: ranger] 또는 [숙련: nature]) 그리고 꺼짐(`tl_spores_said`)) · `data/dialogues/greyear_hollow.json:52`
 - 바꿈: 대화 [greyear_hollow/greet](../04_Dialogue_Database/greyear_hollow.md#node-greet) 선택지 10 — 선택지 조건(꺼져 있어야 함)
 
 ## tl_star
@@ -3174,7 +3234,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [tithe_night/tl_sum](../04_Dialogue_Database/tithe_night.md#node-tl_sum) 「그럼 셈이 틀렸어요. 마흔 해 뒤엔 이 땅에 보낼 사람이 없어요.」 (조건 `odric_doubts` 그리고 꺼짐(`tl_sum_said`); 역사(지능) DC 12 성공) · `data/dialogues/tithe_night.json:68`
+- 켬: 대화 [tithe_night/tl_sum](../04_Dialogue_Database/tithe_night.md#node-tl_sum) 「그럼 셈이 틀렸어요. 마흔 해 뒤엔 이 땅에 보낼 사람이 없어요.」 (조건 `odric_doubts` 그리고 꺼짐(`tl_sum_said`); 역사(지능) DC 12 성공) · `data/dialogues/tithe_night.json:70`
 - 바꿈: 대화 [tithe_night/decide](../04_Dialogue_Database/tithe_night.md#node-decide) 선택지 8 — 선택지 조건(꺼져 있어야 함)
 
 ## tl_taste_said
@@ -3286,7 +3346,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [torvan_rine/left](../04_Dialogue_Database/torvan_rine.md#node-left) 「지금은 두고, 해가 질 때까지 기다려요.」 · `data/dialogues/torvan_rine.json:214`
+- 켬: 대화 [torvan_rine/left](../04_Dialogue_Database/torvan_rine.md#node-left) 「지금은 두고, 해가 질 때까지 기다려요.」 · `data/dialogues/torvan_rine.json:204`
 - 바꿈: 대화 [bond_torvan_3](../04_Dialogue_Database/bond_torvan_3.md) — 긴 휴식 장면 조건
 - 바꿈: 대화 [bond_torvan_3](../04_Dialogue_Database/bond_torvan_3.md) — 캠프 대화 조건
 - 바꿈: 대화 [camp_torvan_act2/greet](../04_Dialogue_Database/camp_torvan_act2.md#node-greet) 선택지 3 — 선택지 조건
@@ -3302,7 +3362,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: fight, king, leave, seat, talk, x_erase, x_rite
 
-- 켬: 대화 [torvan_rine/woken](../04_Dialogue_Database/torvan_rine.md#node-woken) 「(뒤따라 뛴다)」 · `data/dialogues/torvan_rine.json:147`
+- 켬: 대화 [torvan_rine/woken](../04_Dialogue_Database/torvan_rine.md#node-woken) 「(뒤따라 뛴다)」 · `data/dialogues/torvan_rine.json:137`
 - 켬: 대화 [torvan_rine_alone/woken](../04_Dialogue_Database/torvan_rine_alone.md#node-woken) 「(숨을 죽인다)」 (조건 `has_dawn_shard`) · `data/dialogues/torvan_rine_alone.json:95`
 - 바꿈: 대화 [bond_torvan_3](../04_Dialogue_Database/bond_torvan_3.md) — 긴 휴식 장면 조건
 - 바꿈: 대화 [bond_torvan_3](../04_Dialogue_Database/bond_torvan_3.md) — 캠프 대화 조건
@@ -3531,7 +3591,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: min, side
 
-- 켬: 대화 [bandit_toll/scared_pass](../04_Dialogue_Database/bandit_toll.md#node-scared_pass) 「탑의 두목이 우리를 불렀어. 늦으면 네 탓이라고 전할게.」 (조건 `fears_captain`; 기만(매력) DC 12 성공) · `data/dialogues/bandit_toll.json:20`
+- 켬: 대화 [bandit_toll/scared_pass](../04_Dialogue_Database/bandit_toll.md#node-scared_pass) 「탑의 두목이 우리를 불렀어. 늦으면 네 탓이라고 전할게.」 (조건 `fears_captain`; 기만(매력) DC 12 성공) · `data/dialogues/bandit_toll.json:22`
 - 바꿈: 대화 [tower_captain/greet](../04_Dialogue_Database/tower_captain.md#node-greet) 선택지 1 — 선택지 조건
 - 바꿈: 퀘스트 [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md) — 퀘스트 단계 bluff
 
@@ -3539,7 +3599,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [tower_captain/leave_cold](../04_Dialogue_Database/tower_captain.md#node-leave_cold) 「부하가 둘 남았네. 셈해 봐.」 (위협(매력) DC 15 성공) · `data/dialogues/tower_captain.json:40`
+- 켬: 대화 [tower_captain/leave_cold](../04_Dialogue_Database/tower_captain.md#node-leave_cold) 「부하가 둘 남았네. 셈해 봐.」 (위협(매력) DC 15 성공) · `data/dialogues/tower_captain.json:41`
 - 바꿈: 퀘스트 [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md) — 퀘스트 단계 tower_ran
 - 바꿈: 사건 장부 `d_tower_driven_off` — 사건 장부
 
@@ -3547,7 +3607,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 대화 [tower_captain/paid](../04_Dialogue_Database/tower_captain.md#node-paid) 「(금화 60닢을 내려놓는다) 이걸로 끝내요.」 (금화 60 지불) · `data/dialogues/tower_captain.json:39`
+- 켬: 대화 [tower_captain/paid](../04_Dialogue_Database/tower_captain.md#node-paid) 「(금화 60닢을 내려놓는다) 이걸로 끝내요.」 (금화 60 지불) · `data/dialogues/tower_captain.json:40`
 - 바꿈: 퀘스트 [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md) — 퀘스트 단계 tower_paid
 - 바꿈: 사건 장부 `d_tower_paid_off` — 사건 장부
 
@@ -3555,7 +3615,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, king, leave, seat, solo, talk, x_rite, x_walk
 
-- 켬: 대화 [tower_captain/stand_down](../04_Dialogue_Database/tower_captain.md#node-stand_down) 「종이 울리면 문을 열어라.」 (조건 (`captain_was_guard` 또는 [직업: bard] 또는 [배경: soldier])) · `data/dialogues/tower_captain.json:38`
+- 켬: 대화 [tower_captain/stand_down](../04_Dialogue_Database/tower_captain.md#node-stand_down) 「종이 울리면 문을 열어라.」 (조건 (`captain_was_guard` 또는 [직업: bard] 또는 [배경: soldier])) · `data/dialogues/tower_captain.json:39`
 - 바꿈: 퀘스트 [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md) — 퀘스트 단계 tower_dismissed
 - 바꿈: 에필로그 `regions/seventh_post` — 에필로그 장면
 - 바꿈: 사건 장부 `d_tower_stood_down` — 사건 장부
@@ -3618,10 +3678,10 @@
 
 ## truth
 
-대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
 - 켬: 주문 `zone_of_truth` (주문 `zone_of_truth`(진실의 지대)) · `data/content/spells.json:8399`
-- 바꾸는 것 없음
+- 바꿈: 대화 [db_oda/truth](../04_Dialogue_Database/db_oda.md#node-truth) 선택지 5 — 선택지 조건
 
 ## vale_wolves_spared
 
@@ -3829,7 +3889,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 지름길 `266,37-58,22` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/vartan_march.json:2587`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 지름길 `266,37-58,22` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/vartan_march.json:2598`
 - 켬: [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 지름길 `266,37-58,22` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/vartan_swallowed.json:1580`
 - 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 지름길 `266,37-58,22` — 지름길 열림
 - 바꿈: [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 지름길 `266,37-58,22` — 지름길 열림

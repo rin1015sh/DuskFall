@@ -85,8 +85,8 @@ flowchart TD
 
 조건: 대화 태그 `hp_bag`
 
-- [고갯길](../02_World_and_Maps/high_pass.md) 살펴보기 찢어진 우편 자루 `mail_bag` (살펴보기 성공) → [`hp_bag`](../10_World_State_and_Flags/flags_ghij.md#hp_bag) · `data/maps/high_pass.json:99`
-- [고갯길](../02_World_and_Maps/high_pass.md) 살펴보기 찢어진 우편 자루 `mail_bag` (살펴보기 실패) → [`hp_bag`](../10_World_State_and_Flags/flags_ghij.md#hp_bag) · `data/maps/high_pass.json:99`
+- [고갯길](../02_World_and_Maps/high_pass.md) 살펴보기 찢어진 우편 자루 `mail_bag` (살펴보기 성공) → [`hp_bag`](../10_World_State_and_Flags/flags_ghij.md#hp_bag) · `data/maps/high_pass.json:103`
+- [고갯길](../02_World_and_Maps/high_pass.md) 살펴보기 찢어진 우편 자루 `mail_bag` (살펴보기 실패) → [`hp_bag`](../10_World_State_and_Flags/flags_ghij.md#hp_bag) · `data/maps/high_pass.json:103`
 
 ### done — 완료
 
@@ -119,7 +119,7 @@ flowchart TD
 
 조건: (깃발 `dead_hp_dorrin` 그리고 아님 깃발 `hp_bag_back`)
 
-- [고갯길](../02_World_and_Maps/high_pass.md)의 [우편지기 도린](../03_NPC_Database/hp_dorrin.md)(`dorrin`) (조건 꺼짐(`dead_hp_dorrin`); `dorrin` 죽음) → [`dead_hp_dorrin`](../10_World_State_and_Flags/flags_def.md#dead_hp_dorrin) · `data/maps/high_pass.json:23`
+- [고갯길](../02_World_and_Maps/high_pass.md)의 [우편지기 도린](../03_NPC_Database/hp_dorrin.md)(`dorrin`) (조건 꺼짐(`dead_hp_dorrin`); `dorrin` 죽음) → [`dead_hp_dorrin`](../10_World_State_and_Flags/flags_def.md#dead_hp_dorrin) · `data/maps/high_pass.json:25`
 - `hp_bag_back`이(가) 꺼져 있어야 한다
 
 ## 닫히는 조건
