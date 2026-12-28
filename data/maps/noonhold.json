@@ -836,7 +836,7 @@
   {"flag": "nh_hesta_met", "effects": [{"type": "mark", "cell": [40, 22], "text": {"ko": "욜이 올라간 본당", "en": "The hall where Yol went"}}]},
   {"flag": "nh_bait_known", "effects": [{"type": "mark", "object": "bait_stake", "text": {"ko": "게르트의 미끼 말뚝", "en": "Gert's bait stake"}}]}
  ],
- "art": {
+ "art": {"wear": "noon", "skin": {"flag": "sunflag", "cobble": "sunflag", "paver": "sunflag"}, 
   "look": "ink",
   "terrain": "ruin",
   "ruin_walls": "rock",

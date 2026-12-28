@@ -186,7 +186,7 @@
   {"zone": "nl_vault", "size": "medium", "name": {"ko": "이름장", "en": "The Name Vault"}}
  ],
  "zone_rewards": [{"zone": "nl_stacks", "step": "combat_close_booster"}, {"zone": "nl_office", "step": "combat_close_main"}, {"zone": "nl_audit", "step": "combat_close_booster"}],
- "art": {
+ "art": {"skin": {"flag": "lozenge"}, 
   "look": "ink",
   "terrain": "ruin",
   "ruin_walls": "rock",

@@ -16,14 +16,18 @@ const Meadow := preload("res://scenes/battle/map_meadow.gd")
 const Blend := preload("res://scenes/battle/terrain_blend.gd")  # 재질이 바뀌는 자리
 const WallRelief := preload("res://scenes/battle/wall_relief.gd")  # 돌담 버팀 기둥·갓
 const Cave := preload("res://scenes/battle/map_cave.gd")  # 동굴 구역(맵 art.caves)
+const Apron := preload("res://scenes/battle/surround_apron.gd")
+const RoundWall := preload("res://scenes/battle/round_wall.gd")
 const Ramparts := preload("res://scenes/battle/ramparts.gd")
 const TEX_DIR := "res://assets/ruin_tex/"
 static var tex_dir := ""  # 화면 마감이 정한 재질 폴더(screen_look tex_dir — 없는 그림은 TEX_DIR)
 const S := 3
 const OUT_DROP := 4.0
 const TOP_KEYS: Array[String] = ["grass", "grass_dry", "dirt", "cobble", "flag", "moss", "rock_top", "sand", "floorboard", "paver", "mosaic", "furrow", "gravel_road"]
-const BUILD_KEYS: Array[String] = ["plaster", "plaster_in", "planks", "timber", "brick", "sandstone", "whitestone", "thatch", "shingle", "slate", "tile", "glass", "glass_lit"]  # 건물 층(map_buildings — tools/art/make_building_textures.py)
-const ROOF_KEYS: Array[String] = ["thatch", "shingle", "slate", "tile"]  # 그물 UV로 까는 지붕
+const BUILD_KEYS: Array[String] = ["plaster", "plaster_in", "planks", "timber", "brick", "sandstone", "whitestone", "thatch", "shingle", "slate", "tile", "glass", "glass_lit",
+	"fieldstone", "logwall", "greenbrick", "gilt", "scale", "verdigris"]  # 건물 층(map_buildings — tools/art/make_building_textures.py)
+const INK_ONLY := ["fieldstone", "logwall", "greenbrick", "gilt", "scale", "verdigris"]  # 먹선 화풍에만 있는 재질(tools/art/make_ink_skins.py)
+const ROOF_KEYS: Array[String] = ["thatch", "shingle", "slate", "tile", "gilt", "scale", "verdigris"]  # 그물 UV로 까는 지붕
 const FLOOR_KEYS := {"ground_grass": "grass", "ground_meadow": "grass", "ground_thicket": "grass", "ground_hardpan": "grass_dry",
 	"floor_dirt": "dirt", "ground_mud": "dirt", "ground_ash": "dirt", "floor_cobble": "cobble", "floor_flag": "flag", "floor_brick": "paver",
 	"floor_old": "flag", "room_wood": "floorboard", "ground_rock": "rock_top", "floor_wet": "moss", "ground_sand": "sand",
@@ -42,6 +46,8 @@ var _cliff_rows: Array = []
 var _floor_over: Dictionary = {}
 var _out_h := -OUT_DROP
 var _key_memo := {}
+var _art_round: Variant = false
+var rim := {}  # 땅으로 그리는 테두리 벽 칸(surround_apron.gd)
 var _under := {}  # 칸 → [그림 높이, 재질 키]
 ## 벽을 바위 덩이로(맵 art.ruin_walls = "rock" — 2026-12-20 사용자: 1칸 벽은 인위적): 벽 칸이 쌓은 돌 상자 대신 쪼개진 바위 언덕.
 ## 열린 땅에서 멀수록 높고(덩이 가운데가 솟음) 칸마다 조금씩 다르다. 맨 아래 줄(화면 앞)은 낮게 — 안을 가리지 않게.
@@ -64,6 +70,7 @@ func _init(host) -> void:
 	for s: Array in art.get("ruin_stairs", []):
 		_stairs[Vector2i(int(s[0]), int(s[1]))] = LOW_DIR.get(String(s[2]), Vector2i(0, 1))
 	_cliff_rows = art.get("ruin_cliff", [])
+	_art_round = art.get("round_walls", false)
 	_floor_over = art.get("ruin_floor", {})
 	rock_walls = String(art.get("ruin_walls", "")) == "rock"
 	if rock_walls:
@@ -82,6 +89,7 @@ func _init(host) -> void:
 	if art.has("void"):
 		_void = VoidSky.cells(mv._table)
 		_edge_dist()
+	Apron.fill_rim(self)
 	var lo := 999
 	for c: Vector2i in grid.all_cells():
 		lo = mini(lo, grid.height(c))
@@ -95,18 +103,24 @@ static func mat_keys() -> Array[String]:
 		out.append(k)
 		out.append(k + "_blend")
 	out.append_array(["rock", "masonry", "ashlar", "block_top", "ivy", "carved", "void", "bark", "leaves_red", "leaves_green", "leaves_dark", "fern", "iron"])
-	out.append_array(BUILD_KEYS)
+	out.append_array(BUILD_KEYS.filter(func(k: String) -> bool: return tex_dir != "" or not k in INK_ONLY))
 	if tex_dir != "":
 		out.append_array(["dress", "wallart", "paper"])  # 건물 덧붙이·실내 벽 장식(building_dress·building_inner — 먹선 화풍만)
 	return out
 
 
 ## 재질 키 → 셰이더 재질(map_view가 한 번 만들어 rt_<키>로 둔다)
-static func make_mat(key: String, shader: Shader) -> ShaderMaterial:
+## skin = 맵 `art.skin` {재질 키: 갈아 끼울 그림 이름 | {"tex", "tint": [r, g, b]}} — 칸 데이터·경계 규칙은 그대로, 그림만 지역마다 다르게(2026-12-28)
+static func make_mat(key: String, shader: Shader, skin := {}) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = shader
 	var base := key.trim_suffix("_blend")
-	var path := tex_dir + base + ".png"
+	var sk: Variant = skin.get(base)
+	var look: String = base if sk == null or tex_dir == "" else (sk as String if sk is String else String((sk as Dictionary).get("tex", base)))
+	if sk is Dictionary and (sk as Dictionary).has("tint"):
+		var tn: Array = sk["tint"]
+		m.set_shader_parameter("skin_tint", Vector3(float(tn[0]), float(tn[1]), float(tn[2])))
+	var path := tex_dir + look + ".png"
 	var tex: Texture2D = load(path if tex_dir != "" and ResourceLoader.exists(path) else TEX_DIR + base + ".png")
 	m.set_shader_parameter("tex", tex)
 	m.set_shader_parameter("tex_units", maxf(1.0, tex.get_width() / 32.0))  # 32도트 = 1칸(바닥 256 = 8칸, 2026-12-19)
@@ -114,8 +128,8 @@ static func make_mat(key: String, shader: Shader) -> ShaderMaterial:
 	m.set_shader_parameter("tuft_edge", tex_dir != "" and base in ["dirt", "gravel_road", "sand", "ash", "furrow"])
 	if key.ends_with("_blend") and Blend.STONES.has(base) and tex_dir != "":
 		m.set_shader_parameter("stone_cut", true)
-		m.set_shader_parameter("stone_tex", load(tex_dir + base + "_id.png"))
-		m.set_shader_parameter("stone_keep", Vector2(0.02, 0.3) if base == "cobble" else Vector2(0.06, 0.24))
+		m.set_shader_parameter("stone_tex", load(tex_dir + look + "_id.png"))
+		m.set_shader_parameter("stone_keep", Vector2(0.02, 0.3) if look in ["cobble", "herring", "mosaic"] else Vector2(0.06, 0.24))
 	m.set_shader_parameter("uv_mode", 1 if base in CARD_KEYS or base in ROOF_KEYS else 0)
 	if base == "glass_lit":
 		m.set_shader_parameter("sun_k", 0.0)
@@ -311,13 +325,34 @@ func _varied(c: Vector2i, k: String) -> String:
 
 
 func cliff_kind(c: Vector2i) -> String:
-	if _stairs.has(c) or (grid.in_bounds(c) and grid.has_flag(c, "wall")):
+	if _stairs.has(c) or (grid.in_bounds(c) and grid.has_flag(c, "wall") and not _under.has(c)):
 		return "n" if not _stairs.has(c) and is_rock(c) else "m"
 	if c.y >= 0 and c.y < _cliff_rows.size():
 		var row := String(_cliff_rows[c.y])
 		if c.x >= 0 and c.x < row.length():
 			return row[c.x]
 	return "m" if top_key(c) in BUILT else "n"
+
+
+## 둥근 돌단(맵 art.round_walls = true 또는 [[x0, y0, x1, y1]...] — 2026-12-28 사용자: 투기장 단이 너무 각지다): 쌓은 돌도 편 경계선을 따라 휜다
+func round_at(c: Vector2i) -> bool:
+	var rw: Variant = _art_round
+	if rw is bool:
+		return rw
+	for r: Variant in rw:
+		if r is Dictionary:  # {"oval": [가운데 x, y, 반지름 x, y]} — "y1": 이 줄 위쪽만} 이 타원에 걸친 칸
+			var o: Array = r["oval"]
+			var d := (Vector2(c) + Vector2(0.5, 0.5) - Vector2(float(o[0]), float(o[1]))) / Vector2(float(o[2]), float(o[3]))
+			if c.y < int(r.get("y1", 9999)) and absf(d.length() - 1.0) * minf(float(o[2]), float(o[3])) < 1.6:
+				return true
+		elif c.x >= int(r[0]) and c.y >= int(r[1]) and c.x <= int(r[2]) and c.y <= int(r[3]):
+			return true
+	return false
+
+
+## 둥근 돌단의 타원들(없으면 빈 배열) — 경계점을 그 위로 붙인다(ruin_contour)
+func ovals() -> Array:
+	return (_art_round as Array).filter(func(r: Variant) -> bool: return r is Dictionary).map(func(r: Dictionary) -> Array: return (r["oval"] as Array) + [float(r.get("y1", 9999))]) if _art_round is Array else []
 
 
 func _skip(c: Vector2i) -> bool:
@@ -660,6 +695,9 @@ func _rock(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: flo
 ## 단은 세계 높이 0.5 격자, 돌 경계는 세계 위치 수열(단마다 엇갈림) — 한 돌이 칸 경계를 넘으면 두 조각이 틈 없이 이어진다.
 ## 틈 = 진짜 돌 경계만, 가로 1도트(1/32)·세로 1줄(1/20). 돌 겉은 줄눈 없는 ashlar(겉 그림 줄눈이 상자 틈과 어긋나 두 겹 선이었다).
 func _masonry(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: float, o: Vector2i) -> void:
+	if round_at(c):
+		RoundWall.face(self, c, c0, c1, n, y0, y1)
+		return
 	var rnd := RandomNumberGenerator.new()
 	rnd.seed = hash(Vector3i(c.x, c.y, o.x * 5 + o.y))
 	_quad1("masonry", Vector3(c0.x, y0, c0.z), Vector3(c1.x, y0, c1.z), Vector3(c1.x, y1, c1.z), Vector3(c0.x, y1, c0.z), n, Color(0.56, 0.57, 0.58))  # 뒤판 = 줄눈: 돌보다 한 단계만 어둡게(2026-12-20 — 0.3은 검은 실선)
@@ -695,6 +733,9 @@ func _masonry(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: 
 ## 돌바닥 턱의 갓돌(세계 위치 수열 — 칸 경계에서 끊기지 않음). 북쪽 변도 두른다: 면은 안 보여도 돌바닥이 일자로 잘려 보였다(2026-12-24)
 func _curb(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: float) -> void:
 	if _stairs.has(c) or y1 - y0 < 0.9 or not grid.in_bounds(c) or grid.has_flag(c, "wall"):
+		return
+	if round_at(c):
+		RoundWall.curb(self, c0, c1, n, y1)
 		return
 	var along := (c1 - c0).normalized()
 	var s0 := c0.dot(along)

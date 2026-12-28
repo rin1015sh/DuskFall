@@ -1090,7 +1090,7 @@
  "zone_rewards": [
   {"zone": "os_chimera", "step": "combat_close_main"},
   {"zone": "cloister", "step": "combat_close_major"}, {"zone": "bell_tower", "step": "combat_close_booster"}],
- "art": {
+ "art": {"wear": "tide", "skin": {"cobble": "marble", "flag": "marble"}, 
   "music": {"explore": "border"},
   "look": "ink",
   "terrain": "ruin",

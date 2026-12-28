@@ -1318,7 +1318,7 @@
    ]
   }
  ],
- "art": {
+ "art": {"wear": "bazaar", "skin": {"flag": "herring", "paver": "herring"}, 
   "look": "ink",
   "terrain": "ruin",
   "ruin_walls": "rock",

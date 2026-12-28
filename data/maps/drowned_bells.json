@@ -657,7 +657,7 @@
   {"flag": "db_salvage_known", "effects": [{"type": "mark", "spawn": "lasko", "text": {"ko": "수문 손잡이를 가져간 인양꾼", "en": "The salvager who took the crank"}}]},
   {"flag": "db_pit_dry", "effects": [{"type": "mark", "cell": [24, 60], "text": {"ko": "드러난 종 구덩이", "en": "The bell pit, laid bare"}}]}
  ],
- "art": {
+ "art": {"wear": "marsh", "skin": {"flag": {"tex": "longslab", "tint": [0.8, 0.92, 0.92]}}, 
   "look": "ink",
   "terrain": "ruin",
   "ruin_walls": "rock",

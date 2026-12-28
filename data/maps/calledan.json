@@ -4878,7 +4878,7 @@
   {"zone": "sewer", "step": "combat_close_major"},
   {"zone": "gate_square", "step": "combat_close_major"}
  ],
- "art": {
+ "art": {"wear": "royal", "skin": {"flag": "marble", "cobble": "longslab", "masonry": {"tex": "whitestone", "tint": [0.94, 0.9, 0.82]}, "paver": "mosaic"}, 
   "music": {"explore": "calledan"},
   "look": "ink",
   "terrain": "ruin",

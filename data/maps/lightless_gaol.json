@@ -837,7 +837,7 @@
   },
   {"flag": "lg_drain_known", "effects": [{"type": "mark", "object": "storm_winch", "text": {"ko": "배수로 수문 감개", "en": "The storm gate winch"}}]}
  ],
- "art": {
+ "art": {"skin": {"flag": "greenbrick"}, 
   "look": "ink",
   "terrain": "ruin",
   "ruin_walls": "rock",

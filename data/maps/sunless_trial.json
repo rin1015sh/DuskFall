@@ -274,7 +274,7 @@
   },
   {"flag": "tl_pressed", "effects": [{"type": "link", "link": {"door": [8, 33], "do": "open"}}]}
  ],
- "art": {
+ "art": {"skin": {"flag": {"tex": "longslab", "tint": [0.74, 0.76, 0.9]}}, 
   "look": "ink",
   "terrain": "ruin",
   "ruin_walls": "rock",

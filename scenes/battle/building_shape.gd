@@ -413,7 +413,7 @@ static func _cone(m, b: Dictionary, r: Dictionary, y: float) -> void:
 	for p in o:
 		rad = maxf(rad, p.distance_to(mid))
 	var h := rad * float(r.get("rise", 1.1))
-	var key := String(r.get("key", "slate"))
+	var key := String(b.get("wear", {}).get("roof", r.get("key", "slate")))
 	var tiers := maxi(2, roundi(rad / 0.9))
 	var n := o.size()
 	var ln := 0.0

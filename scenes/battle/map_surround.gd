@@ -4,6 +4,8 @@ extends RefCounted
 
 const TerrainRuin := preload("res://scenes/battle/terrain_ruin.gd")
 const Cave := preload("res://scenes/battle/map_cave.gd")
+const Apron := preload("res://scenes/battle/surround_apron.gd")
+const VoidSky := preload("res://scenes/battle/void_sky.gd")
 const V := preload("res://scenes/battle/view3d.gd")
 const DungeonKit := preload("res://scenes/kit/dungeon_kit.gd")
 const Kit3D := preload("res://scenes/kit/kit3d.gd")
@@ -17,8 +19,8 @@ const SURROUND_BIOMES := {
 		"low": [["bush", 4, ["a", "b", "wide"]], ["boulder_mossy", 2, ["a", "b"]], ["stump", 0.8, ["mossy", "a"]], ["log", 0.8, ["mossy", "a"]]],
 		"far": [["tree_broadleaf", 4, ["a", "b", "c", "young"]], ["tree_pine", 2, ["a", "b", "young"]], ["bush", 3, ["a", "b", "wide"]], ["boulder_mossy", 0.7, ["a", "b"]], ["stump", 0.4, ["mossy"]]]},
 	"rocky": {"floor": "ground_rock", "patch": "ground_hardpan",
-		"wall": [["column_natural", 3, ["a", "b"]], ["boulder_mossy", 4, ["a", "b"]], ["tree_pine", 0.8, ["a", "b"]]],
-		"low": [["boulder_mossy", 3, ["a", "b"]], ["rubble", 2, null], ["rock", 2, null]],
+		"wall": [["tree_pine", 4, ["a", "b", "young"]], ["bush", 3, ["a", "b", "wide"]], ["boulder_mossy", 1.6, ["a", "b"]], ["rock", 2, null]],
+		"low": [["bush", 3, ["a", "b", "wide"]], ["rock", 2, null], ["boulder_mossy", 0.8, ["a", "b"]], ["rubble", 1, null]], "density": 0.6,
 		"far": [["boulder_mossy", 2, ["a", "b"]], ["rock", 3, null], ["rubble", 2, null], ["tree_pine", 0.8, ["a", "b"]]]},
 	# 동굴(어두운 맵, 바위·맨땅 바닥): 돌기둥·석순·수정으로 막고, 너머는 석순·버섯·뼈
 	"cave": {"floor": "ground_rock", "patch": "ground_hardpan",
@@ -52,6 +54,7 @@ const SurroundVoid := preload("res://scenes/battle/surround_void.gd")
 const WallStyles := preload("res://scenes/battle/wall_styles.gd")
 
 var mv: MapView3D
+var _apron: RefCounted = null  # 유적 지형의 이음 땅(surround_apron.gd)
 var _gap: RefCounted = null  # 가장자리가 허공이면 둘레도 허공(surround_void.gd)
 var _outer := {}  # 솟는 바깥 벽 칸(모양 mix — 북쪽 끝까지 벽만 있고 남쪽이 바닥인 칸): 처음 쓸 때 채움
 var _outer_ready := false
@@ -96,6 +99,16 @@ func _build_surround() -> void:
 				continue
 			mv._veil[c] = true
 		mv._play = Rect2(Vector2(wrr.position) + Vector2.ONE, Vector2(wrr.size) - Vector2(2, 2))
+	var keep := func(c: Vector2i) -> bool:
+		return wr.size() != 4 or Rect2i(int(wr[0]), int(wr[1]), int(wr[2]), int(wr[3])).grow(w).has_point(c)
+	if mv.ruin_t != null and Apron.opens(mv):
+		mv._play = Rect2(VoidSky.rect(mv))
+		var ap := Apron.new(mv, _gap, String(TerrainRuin.FLOOR_KEYS.get(floor_id, "grass")), String(TerrainRuin.FLOOR_KEYS.get(patch_id, "dirt")))
+		ap.build(w, keep)
+		_apron = ap
+		_gap.cliffs(w, _edge_height)
+		_plant_band(biome, biome_id, w, keep)
+		return
 	# 칸 데이터: 맵 칸은 맵 바닥 그대로(경계에서 이어 섞이게), 둘레 칸은 둘레 바닥 + 얼룩
 	var org := Vector2i(-w, -w)
 	var tw: int = mv.grid.size.x + 2 * w
@@ -158,6 +171,11 @@ func _build_surround() -> void:
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mv.add_child(mi)
 	_gap.cliffs(w, _edge_height)
+	_plant_band(biome, biome_id, w, keep)
+
+
+## 둘레 나무·바위: 가장자리 띠(경계에서 SURROUND_BAND칸)는 빽빽하게, 그 너머는 드문드문
+func _plant_band(biome: Dictionary, biome_id: String, w: int, keep: Callable) -> void:
 	# 막는 띠(경계에서 SURROUND_BAND칸) → 그 너머 드문 나무·바위
 	var dens := float(biome.get("density", 1.0))
 	var dk: RefCounted = DungeonKit.open(DECOR_KIT)
@@ -166,7 +184,7 @@ func _build_surround() -> void:
 			var c := Vector2i(x, y)
 			if mv.grid.in_bounds(c) and not mv._veil.has(c) or _gap.has(c):
 				continue
-			if wr.size() == 4 and not Rect2i(int(wr[0]), int(wr[1]), int(wr[2]), int(wr[3])).grow(w).has_point(c):
+			if not keep.call(c):
 				continue  # 떼어 둔 층 구역 옆에는 심지 않는다(나무가 위층 방을 덮는다)
 			var pt := Vector2(c) + Vector2(mv._rand(c, Vector2i(1, 1), 61), mv._rand(c, Vector2i(2, 2), 67)) * 0.8 + Vector2(0.1, 0.1)
 			var d := MapView3D._out_dist(pt, mv._play)
@@ -182,7 +200,7 @@ func _build_surround() -> void:
 			elif r < 0.13 * dens:
 				list = "low" if south and d < 7.0 else "far"
 			if list != "":
-				var row := MapView3D._pick_row(biome[list], mv._rand(c, Vector2i(4, 4), 73))
+				var row := MapView3D._pick_row(_here(biome, pt)[list], mv._rand(c, Vector2i(4, 4), 73))
 				var id := String(row[0])
 				var vs: PackedStringArray = mv.kit.variants(id)
 				if row.size() > 2 and row[2] is Array:
@@ -191,6 +209,8 @@ func _build_surround() -> void:
 					var v := vs[int(mv._rand(c, Vector2i(5, 5), 79) * vs.size()) % vs.size()]
 					var node: Node3D = Kit3D.make(mv.kit, id, v, {"flip": mv._rand(c, Vector2i(6, 6), 83) < 0.5})
 					node.position = Vector3(pt.x, _edge_height(pt), pt.y)
+					if id.begins_with("boulder") or id.begins_with("rock"):
+						node.scale *= 0.65 + 0.6 * mv._rand(c, Vector2i(7, 3), 113)
 					Kit3D.tint(node, tint)
 					Kit3D.flatten(node, SURROUND_FLAT)
 					mv.sorted.add_child(node)
@@ -205,6 +225,13 @@ func _build_surround() -> void:
 				var q := Vector2(c) + Vector2(mv._rand(c, Vector2i(8, j), 97), mv._rand(c, Vector2i(9, j), 101))
 				var tv2 := vs2[int(mv._rand(c, Vector2i(10, j), 103) * vs2.size()) % vs2.size()]
 				mv.decor_b._decor(dk, "tuft", tv2, mv._rand(c, Vector2i(11, j), 107) < 0.5, Vector3(q.x, _edge_height(q), q.y), tint)
+
+
+## 이음 땅 맵: 발밑 땅에 맞는 풍경(풀·흙이면 숲, 바위면 돌산) — 맵이 둘레를 정해 두었으면 그대로
+func _here(biome: Dictionary, pt: Vector2) -> Dictionary:
+	if _apron == null or mv.art().get("surround") is Dictionary:
+		return biome
+	return SURROUND_BIOMES["rocky" if _apron.key(pt) in ["rock_top", "moss", "cave"] else "forest"]
 
 
 ## 바깥 본 지역 칸인가(world_rect — 없으면 맵 전체). 떼어 둔 층·그 사이 빈 곳은 둘레 풍경을 고를 때 세지 않는다.
@@ -491,6 +518,8 @@ func _build_ruin_decor(mul: float = 1.0, wild: bool = true) -> void:
 
 ## 맵 밖 점의 바닥 높이: 가장 가까운 놀이 영역 점(자연 지형은 그려진 바닥, 벽 칸은 벽이 서는 바닥)
 func _edge_height(pt: Vector2) -> float:
+	if _apron != null:
+		return _apron.height(pt)
 	var q := Vector2(clampf(pt.x, mv._play.position.x + 0.02, mv._play.end.x - 0.02), clampf(pt.y, mv._play.position.y + 0.02, mv._play.end.y - 0.02))
 	if mv.natural != null:
 		return mv.ground_at(q)

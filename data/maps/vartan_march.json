@@ -962,7 +962,7 @@
   {"cell": [1, 135], "to": "ember_road", "spawn": "vartan_entry", "name": {"ko": "언덕길로", "en": "To the Hill Road"}}
  ],
  "source": "original",
- "art": {
+ "art": {"wear": "debt", "skin": {"flag": "lozenge", "paver": "herring"}, 
   "look": "ink",
   "ruin_walls": "rock",
   "ruin_walls_built": ["stone", "wood"],

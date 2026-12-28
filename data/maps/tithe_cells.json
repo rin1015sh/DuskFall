@@ -197,7 +197,7 @@
  "private_zones": [{"zone": "cell_row", "faction": "tc_gaol", "allow": ["tc_gaoler_ok"], "grace": 2, "warn": {"ko": "어… 어? 야, 너 어떻게 나왔어. 들어가. 얼른 들어가!", "en": "Huh? Hey, how'd you get out? Get back in there. Now!"}}],
  "allies": [{"zone": "oil_store", "faction": "tc_rebels", "when": ["tc_revolt"]}],
  "flag_effects": [{"flag": "tc_cell_open", "effects": [{"type": "unlock", "object": "cell_a"}, {"type": "mark", "object": "cell_a", "text": {"ko": "열린 감방 문", "en": "The open cell door"}}]}],
- "art": {
+ "art": {"skin": {"flag": {"tex": "greenbrick", "tint": [1.25, 1.12, 1.0]}}, 
   "look": "ink",
   "terrain": "ruin",
   "ruin_walls": "rock",

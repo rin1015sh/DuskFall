@@ -7,7 +7,9 @@ extends RefCounted
 ## 그림 전용 — 처음 지을 때 한 번 재고 굳힌다(칸이 바뀌어도 점 자리는 그대로라 덩어리 사이 틈이 없다).
 
 const Blend := preload("res://scenes/battle/terrain_blend.gd")
+const VoidSky := preload("res://scenes/battle/void_sky.gd")
 const PASSES := 10     # 펴기
+const SNAP := 0.95      # 타원에 붙이는 거리(칸)
 const BACK := 7        # 넓은 줄어듦 되돌리기(작을수록 둔덕 크기를 더 지키고 계단이 더 남는다)
 const NORMAL_PASSES := 4
 const WAVE := 0.09      # 긴 물결 크기(칸)
@@ -17,6 +19,8 @@ const DIRS := [Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1)]
 var s := 3
 var w := 0  # 격자점 가로 수
 var h := 0
+var ovals: Array = []
+var rim := Rect2i()  # 본 지역 네모
 var _d := PackedVector2Array()  # 경계점 어긋남(그 밖 0)
 var _on := PackedByteArray()    # 1 = 경계점
 var _n := {}                    # 점 번호 → 절벽 바깥 법선(Vector2, 높은 쪽 → 낮은 쪽)
@@ -25,6 +29,8 @@ var _n := {}                    # 점 번호 → 절벽 바깥 법선(Vector2, �
 ## t = terrain_ruin(floor_h·top_key·cliff_kind·is_stair)
 func _init(t: RefCounted, grid: Node, sub: int) -> void:
 	s = sub
+	rim = VoidSky.rect(t.mv)
+	ovals = t.ovals()
 	var gw: int = grid.size.x
 	var gh: int = grid.size.y
 	w = gw * s + 1
@@ -47,7 +53,7 @@ func _init(t: RefCounted, grid: Node, sub: int) -> void:
 			if not ids.has(k):
 				ids[k] = ids.size()
 			key[i] = ids[k]
-			stiff[i] = 1 if t.is_stair(c) else (2 if t.cliff_kind(c) == "m" else 0)
+			stiff[i] = 1 if t.is_stair(c) else (2 if t.cliff_kind(c) == "m" and not t.round_at(c) else 0)
 	# 점마다 이어진 방향(비트) — 절벽 선·재질 선 따로
 	var cliff := PackedByteArray()
 	var soft := PackedByteArray()
@@ -113,6 +119,11 @@ func _init(t: RefCounted, grid: Node, sub: int) -> void:
 		_n = nxt
 
 
+## 본 지역(world_rect) 가장자리 — 둘레 이음 땅과 맞닿으니 움직이지 않는다
+func _on_rim(x: int, y: int) -> bool:
+	return rim.size != Vector2i.ZERO and (x == rim.position.x * s or x == rim.end.x * s or y == rim.position.y * s or y == rim.end.y * s)
+
+
 func _pos(i: int) -> Vector2:
 	return Vector2(i % w, i / w) / float(s) + _d[i]
 
@@ -127,7 +138,7 @@ func _relax(pts: PackedInt32Array, cliff: PackedByteArray, soft: PackedByteArray
 	for i in pts:
 		var x := i % w
 		var y := i / w
-		if fixed[i] == 1 or x == 0 or y == 0 or x == w - 1 or y == h - 1:
+		if fixed[i] == 1 or x == 0 or y == 0 or x == w - 1 or y == h - 1 or _on_rim(x, y):
 			continue
 		var bits := cliff[i] if cliff[i] != 0 else soft[i]  # 절벽 점은 절벽 선만 따른다(길 경계가 당기지 않게)
 		var sum := Vector2.ZERO
@@ -156,6 +167,17 @@ func _relax(pts: PackedInt32Array, cliff: PackedByteArray, soft: PackedByteArray
 		var p := Vector2(i % w, i / w) / float(s)
 		var d := one[i] - low[i] + Vector2(nx.get_noise_2dv(p), nz.get_noise_2dv(p)) * WAVE * 2.0
 		_d[i] = d.limit_length(MAX_D)
+		var best := SNAP
+		for o: Array in ovals:  # 둥근 돌단: 가장 가까운 타원 위로
+			var cen := Vector2(float(o[0]), float(o[1]))
+			var rad := Vector2(float(o[2]), float(o[3]))
+			var u := (p - cen) / rad
+			if u.length() < 0.2 or p.y > float(o[4]) - 0.05:
+				continue
+			var q := cen + u.normalized() * rad
+			if p.distance_to(q) < best:
+				best = p.distance_to(q)
+				_d[i] = q - p
 
 
 ## 이웃 가운데로 passes번(lat = 이웃 격자 자리 평균 — 0이면 값만 고르게)

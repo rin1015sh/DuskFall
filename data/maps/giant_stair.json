@@ -344,7 +344,7 @@
  ],
  "floods": [{"id": "last_three", "dry": ["gs_laid"], "points": [[26, 21], [35, 21], [35, 27], [26, 27]], "surface": "none"}],
  "movers": [{"kind": "scaffold", "cell": [19.5, 24], "w": 3, "d": 2, "tiers": [1.6, 3.2]}, {"kind": "banner", "cell": [16.6, 34.5], "w": 0.7, "len": 2.0, "col": "#8a5a3a", "y": 4}],
- "art": {
+ "art": {"skin": {"flag": {"tex": "longslab", "tint": [0.95, 0.96, 0.92]}}, 
   "look": "ink",
   "terrain": "ruin",
   "ruin_walls": "rock",

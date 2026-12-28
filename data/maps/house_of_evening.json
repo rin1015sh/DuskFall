@@ -707,7 +707,7 @@
   {"cell": [158, 129], "to": "amber_fields", "spawn": "house_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}}
  ],
  "source": "original",
- "art": {
+ "art": {"wear": "evening", "skin": {"flag": "marble", "cobble": "longslab", "paver": "mosaic"}, 
   "music": {"explore": "border"},
   "look": "ink",
   "clean_walls": [[37, 57, 125, 120], [43, 9, 122, 54]],

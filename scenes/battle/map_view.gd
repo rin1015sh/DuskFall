@@ -250,7 +250,7 @@ func build(g: Node, sorted_layer: Node3D, map_data: Dictionary = {}) -> void:
 	elif String(art().get("terrain", "block")) == "ruin":
 		ruin_t = TerrainRuin.new(self)
 		for k: String in TerrainRuin.mat_keys():
-			_mats["rt_" + k] = TerrainRuin.make_mat(k, RUIN_SHADER)
+			_mats["rt_" + k] = TerrainRuin.make_mat(k, RUIN_SHADER, art().get("skin", {}))
 			if art().get("limewash", {}).has(k):
 				var lw: Array = art()["limewash"][k]
 				_mats["rt_" + k].set_shader_parameter("limewash", Vector4(lw[0], lw[1], lw[2], lw[3]))

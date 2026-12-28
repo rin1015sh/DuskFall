@@ -1224,7 +1224,7 @@
   {"zone": "wall_passage", "size": "small", "name": {"ko": "벽 속 통로", "en": "The Passage in the Wall"}}
  ],
  "zone_rewards": [{"zone": "square", "step": "combat_close_major"}, {"zone": "tower_stair", "step": "combat_close_major"}],
- "art": {
+ "art": {"wear": "gate", "skin": {"flag": "longslab"}, 
   "music": {"explore": "border"},
   "look": "ink",
   "terrain": "ruin",

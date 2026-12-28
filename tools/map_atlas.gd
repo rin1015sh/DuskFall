@@ -1,6 +1,6 @@
 extends SceneTree
 ## 맵 전체를 실제 게임 그림으로 한 장에 찍는다(아카이브 웹 뷰어용 — DuskFall_Content_Archive/_tools/build_web.py가 이 결과를 조각낸다).
-## 실행: xvfb-run -a godot --path . --rendering-driver opengl3 -s res://tools/map_atlas.gd -- --map=<id> --cam=0,0 --zoom=0.5 --shot=- --frames=999999999 --atlas=<폴더> [--roofs=open|closed] [--only=main|<층 id>]
+## 실행: xvfb-run -a godot --path . --rendering-driver opengl3 --fixed-fps 60 -s res://tools/map_atlas.gd -- --map=<id> --cam=0,0 --zoom=0.5 --shot=- --frames=999999999 --atlas=<폴더> [--roofs=open|closed] [--only=main|<층 id>]
 ## 그림 1도트 = 1화소(1칸 = 가로 32·세로 25화소, 높이 1단계 = 위로 20화소). 결과: <폴더>/<맵>__<구역>.png + .json(왼쪽 위 도트, 칸 구역).
 const DOT := 32.0
 var s: Node
@@ -28,6 +28,7 @@ func _run() -> void:
 	Floors = load("res://scripts/rules/floor_links.gd")
 	var sky: Shader = load("res://scenes/battle/void_sky.gdshader")  # 밑하늘은 카메라를 따라 밀린다 — 조각끼리 이어지게 한 자리에 붙인다
 	sky.code = sky.code.replace("INV_VIEW_MATRIX[3].xyz", "vec3(40.0, 60.0, 40.0)")
+	RenderingServer.render_loop_enabled = false  # 맵을 부르고 자리 잡는 동안은 그리지 않는다(빠르게). --fixed-fps 60과 함께 쓴다. GPU 입자를 쓰게 되면 뺄 것
 	change_scene_to_file("res://scenes/battle/battle_scene.tscn")
 	await _wait(3)
 	for i in 2000:
@@ -39,6 +40,8 @@ func _run() -> void:
 	if args.has("camp"):  # 캠프는 시작 자리가 없어 캠프로 갈 수 있는 맵에서 들어간다: --map=ember_road --camp
 		await _wait(60)
 		args["map"] = str(s.world["map_id"])
+	RenderingServer.render_loop_enabled = true
+	await _wait(3)
 	DirAccess.make_dir_recursive_absolute(args["atlas"])
 	for m: ShaderMaterial in s.pixel._light_mats:
 		m.set_shader_parameter("vignette", 0.0)  # 화면 가장자리 어둠이 조각마다 찍히지 않게

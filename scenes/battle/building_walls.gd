@@ -279,6 +279,7 @@ static func _y(m, b: Dictionary, c: Vector2i) -> float:
 
 
 static func build(m, b: Dictionary, i: int) -> void:
+	m._tint = b.get("tint", {})
 	var rc: Rect2i = b["rect"]
 	m._grp = "inner"
 	if b.has("outline") and _only.is_empty():

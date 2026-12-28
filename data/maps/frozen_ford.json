@@ -762,7 +762,7 @@
    ]
   }
  ],
- "art": {
+ "art": {"wear": "snow", 
   "look": "ink",
   "terrain": "ruin",
   "ruin_walls": "rock",

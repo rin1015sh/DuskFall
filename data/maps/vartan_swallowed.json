@@ -376,7 +376,7 @@
   {"cell": [153, 93], "to": "amber_fields", "spawn": "vartan_after_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}}
  ],
  "source": "original",
- "art": {
+ "art": {"wear": "debt", "skin": {"flag": "lozenge", "paver": "herring"}, 
   "look": "ink",
   "ruin_walls": "rock",
   "ruin_walls_built": ["stone", "wood"],

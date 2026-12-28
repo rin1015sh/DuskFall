@@ -129,14 +129,14 @@ func _build_shadows(org: Vector2, iw: int, ih: int) -> Image:
 	# 자연 지형은 땅이 제 그림자를 그물에 부드럽게 굽는다(terrain_natural) — 여기서는 벽만 그림자를 드리운다
 	# (칸 정수 높이로 재면 완만한 비탈의 1단계 턱마다 네모난 그늘 띠가 생긴다)
 	for c: Vector2i in mv.grid.all_cells():
-		var wall: bool = mv.grid.has_flag(c, "wall")
+		var wall: bool = mv.grid.has_flag(c, "wall") and not (mv.ruin_t != null and mv.ruin_t.rim.has(c))  # 테두리 벽 줄은 땅으로 그린다(surround_apron)
 		# 유적 지형도 같다 — 칸 높이로 잰 그늘은 칸 모양 계단이 보인다(절벽 면은 ruin_terrain 셰이더가 면 방향으로 그늘진다)
 		if mv._veil.has(c) or ((mv.natural != null or mv.ruin_t != null) and not wall):
 			tops[mv._ci(c)] = -INF
 		else:
 			tops[mv._ci(c)] = mv.surround_b._vis_top(c) if wall else float(mv.grid.height(c))
 	for c: Vector2i in mv.grid.all_cells():
-		if mv.grid.has_flag(c, "wall") or mv._veil.has(c) or (mv.bld_b != null and mv.bld_b.roofed(c)):
+		if (mv.grid.has_flag(c, "wall") and not (mv.ruin_t != null and mv.ruin_t.rim.has(c))) or mv._veil.has(c) or (mv.bld_b != null and mv.bld_b.roofed(c)):
 			continue  # 지붕 있는 방 안은 해 그림자 없음(걷었을 때 벽 그늘이 방을 덮지 않게)
 		var h := float(mv.grid.height(c))
 		# 해 쪽 6칸 안에 더 높은 칸이 없으면 건너뛴다(낮은 해 — 그림자가 길다)

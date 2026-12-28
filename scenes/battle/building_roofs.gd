@@ -4,6 +4,7 @@ extends RefCounted
 
 const V := preload("res://scenes/battle/view3d.gd")
 const TerrainRuin := preload("res://scenes/battle/terrain_ruin.gd")
+const Wear := preload("res://scenes/battle/building_wear.gd")
 const Dress := preload("res://scenes/battle/building_dress.gd")
 const Dome := preload("res://scenes/battle/building_dome.gd")
 const GRID := 0.5   # 물매 그물 간격(칸) — 처짐·구멍이 이 단위
@@ -25,7 +26,7 @@ func _init(host, building: Dictionary) -> void:
 	b = building
 	r = b["data"]["roof"]
 	st = b["style"]
-	key = String(r.get("key", "shingle"))
+	key = String(building.get("wear", {}).get("roof", r.get("key", "shingle")))
 	pitch = float(r.get("rise", 0.6))
 	eave = float(r.get("eave", 0.28))
 	sag = float(r.get("sag", 0.16 if key == "thatch" else (0.08 if key == "shingle" else 0.0)))
@@ -63,6 +64,7 @@ func build_box(x0: float, x1: float, z0: float, z1: float, y: float) -> void:
 	if r.has("belfry"):
 		load("res://scenes/battle/building_belfry.gd").build(m, r["belfry"], x0, x1, z1, y)
 	Dress.ivy(m, b, y, eave)
+	Wear.crown(m, st, b.get("wear", {}), r, x0, x1, z0, z1, y, pitch)
 
 
 func _flat_top(x0: float, x1: float, z0: float, z1: float, y: float) -> void:
@@ -259,7 +261,7 @@ func _rake(x: float, zr: float, yr: float, run: float) -> void:
 func _ridge(along_x: bool, o: Vector3, ln: float) -> void:
 	var n := maxi(2, ceili(ln / GRID))
 	var hw := 0.24 if key == "thatch" else 0.15
-	var k := "timber" if key in ["shingle", "thatch"] else ("block_top" if key == "slate" else "brick")
+	var k := "timber" if key in ["shingle", "thatch"] else ("brick" if key == "tile" else "block_top")
 	for i in n:
 		var a := ln * i / n
 		var a1 := ln * (i + 1) / n

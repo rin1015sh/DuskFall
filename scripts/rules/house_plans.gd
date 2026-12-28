@@ -125,7 +125,7 @@ static func _open_house(m: Dictionary, art: Dictionary, h: Dictionary) -> void:
 		var at: Vector2i = lv["at"]
 		var b := {"note_ko": "%s %d층" % [String(h.get("note_ko", h["id"])), k + 1], "rect": [at.x, at.y, at.x + rc.size.x - 1, at.y + rc.size.y - 1],
 			"style": h.get("style", "cottage"), "house": h["id"], "storey": k, "base": int(lv["base"])}
-		for key: String in ["lit", "floor"]:
+		for key: String in ["lit", "floor", "wear", "wear_pick"]:
 			if h.has(key):
 				b[key] = h[key]
 			if s.has(key):

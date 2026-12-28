@@ -36,7 +36,8 @@ uniform float vignette = 0.22;
 // 곱하기 판이라 밝게는 못 하니 그늘 자리만 어둡고 차갑게. 0이면 끔(어둠 맵·실내).
 uniform float patch_k = 0.0;
 uniform float patch_scale = 18.0;  // 덩어리 크기(칸)
-uniform float glow_gain = 0.42;
+uniform float glow_gain = 0.2;  // 2026-12-28: 0.42는 바닥 무늬를 지웠다
+uniform float lamp_tint = 0.6;
 // 높이 색(자연 지형, 2026-12-19): (가장 낮은 바닥, 가장 높은 바닥, 세기) — 낮은 곳일수록 서늘하고 어둡게(골짜기 그늘·안개). 곱하기 판이라 어둡게만.
 uniform vec3 elev = vec3(0.0);
 uniform vec3 elev_col = vec3(0.34, 0.28, 0.14);  // 낮은 곳 어둠 빼는 양(밝기 × 세기) — 유적 화풍은 더 깊게(screen_look)
@@ -257,6 +258,9 @@ void fragment() {
 			outc = tint * mix(shade, vec3(1.0), sh);
 			// 광원을 등진 면은 어둡게 — 광원 빛이 닿는 곳만(기본 빛이 밝은 맵에선 약하게)
 			outc *= mix(1.0, dmul, dk * smoothstep(0.02, 0.25, i) * (1.0 - 0.7 * inf.b));
+			if (i > 0.005) {  // 등불 색은 재질에 곱해 물들인다(2026-12-28) — 더하기만 하면 그림이 하얗게 날아가 형태가 사라졌다
+				outc *= mix(vec3(1.0), g / i, lamp_tint * smoothstep(0.0, 0.7, i) * (1.0 - 0.6 * inf.b));
+			}
 			if (ao_k > 0.0) {
 				// 바닥(위를 보는 면)에만 — 세운 그림(천막·인형 판)이 제 몸을 가리지 않게
 				// (세운 그림은 카메라를 보고 서 있어 노멀 y ≈ 0.78 — 바닥은 0.9 넘는 면만)
@@ -290,7 +294,7 @@ void fragment() {
 			}
 			if (i > 0.005) {
 				float fl = 1.0 + 0.08 * sin(TIME * 7.3 + p.x * 2.1) * sin(TIME * 4.1 + p.y * 1.7);  // 일렁임
-				float e = smoothstep(0.0, 0.8, i * fl);  // 매끄럽게 사라짐(전: 3단계 띠)
+				float e = i * fl / (i * fl + 0.6);  // 가운데로 갈수록 천천히 밝아진다(전: 0.8에서 꽉 차 하얀 원반)
 				float dir = mix(1.0, dadd, dk);  // 광원을 보는 면은 더 밝게, 등진 면은 덜
 				// 맵 기본 빛(광원 뺀)이 밝은 곳에서는 약하게, 어두운 곳일수록 빛 웅덩이가 산다
 				outc += g / i * e * dir * glow_gain * (1.0 - 0.75 * inf.b);

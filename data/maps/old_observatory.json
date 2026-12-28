@@ -862,7 +862,7 @@
   {"zone": "dome_walk", "size": "small", "name": {"ko": "돔 바깥길", "en": "The Dome Walk"}}
  ],
  "zone_rewards": [{"zone": "stacks", "step": "combat_close_major"}, {"zone": "calc_room", "step": "combat_close_major"}],
- "art": {
+ "art": {"skin": {"flag": "hexa", "paver": "hexa"}, 
   "music": {"explore": "border"},
   "look": "ink",
   "terrain": "ruin",

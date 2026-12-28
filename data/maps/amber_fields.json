@@ -1886,7 +1886,7 @@
    ]
   }
  ],
- "art": {
+ "art": {"wear": "amber", 
   "music": {"explore": "border"},
   "look": "ink",
   "ruin_walls": "rock",

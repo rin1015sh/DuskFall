@@ -1424,7 +1424,7 @@
   {"cell": [38, 40], "flags": ["impassable"]},
   {"cell": [40, 41], "flags": ["impassable"]}
  ],
- "art": {
+ "art": {"wear": "gnomon", "skin": {"flag": "longslab", "paver": "marble", "masonry": {"tex": "whitestone", "tint": [0.9, 0.82, 0.7]}}, 
   "music": {"explore": "calledan"},
   "look": "ink",
   "terrain": "ruin",

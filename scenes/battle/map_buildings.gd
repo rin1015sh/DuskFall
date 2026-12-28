@@ -15,6 +15,7 @@ const Roofs := preload("res://scenes/battle/building_roofs.gd")
 const Floors := preload("res://scenes/battle/building_floors.gd")
 const Inner := preload("res://scenes/battle/building_inner.gd")
 const Walls := preload("res://scenes/battle/building_walls.gd")
+const Wear := preload("res://scenes/battle/building_wear.gd")  # 지역 옷
 const Shape := preload("res://scenes/battle/building_shape.gd")  # 둥근 탑·여덟모·ㄷ자(2026-12-24)
 const PropOrder := preload("res://scenes/battle/prop_order.gd")
 const HT := 0.27        # 벽 반 두께(칸) — 규칙은 한 칸 전부 막힘
@@ -44,6 +45,9 @@ var warp: Shape.Bend = null  # 켜져 있으면 곧은 벽 좌표를 이 둘레�
 var _wall_vis := {}  # 칸 → 고르기 광선용 벽 높이(view3d.cell_top)
 
 
+var _tint := {}  # 짓는 집의 옷 색(building_wear.gd)
+
+
 func _init(host) -> void:
 	mv = host
 	grid = mv.grid
@@ -54,8 +58,10 @@ func _init(host) -> void:
 	for d: Dictionary in mv.art().get("buildings", []):
 		var r: Array = d["rect"]
 		var b := {"data": d, "rect": Rect2i(int(r[0]), int(r[1]), int(r[2]) - int(r[0]) + 1, int(r[3]) - int(r[1]) + 1),
-			"style": Style.get_style(String(d.get("style", "cottage"))), "style_ref": Style, "fade": 1.0, "hold": 0.0, "open": false, "nodes": {}, "mats": []}
+			"style": Style.get_style(String(d.get("style", "cottage"))), "wear": Wear.pick(mv.art(), d), "style_ref": Style, "fade": 1.0, "hold": 0.0, "open": false, "nodes": {}, "mats": []}
 		var i := list.size()
+		b["style"] = Wear.dressed(b["style"], b["wear"])
+		b["tint"] = Wear.tints(b["style"], b["wear"])
 		list.append(b)
 		var rc: Rect2i = b["rect"]
 		b["eave_y"] = V.wall_base(grid, Vector2i(rc.position.x, rc.end.y - 1)) + float(b["style"]["h"]) if d.has("roof") else INF
@@ -210,6 +216,10 @@ func is_front(b: Dictionary, c: Vector2i) -> bool:
 
 
 func _tri(key: String, a: Vector3, b: Vector3, c: Vector3, hint: Vector3, ca: Color, cb: Color, cc: Color, ua := Vector2.ZERO, ub := Vector2.ZERO, uc := Vector2.ZERO) -> void:
+	if _tint.has(key):
+		ca = _tinted(key, ca)
+		cb = _tinted(key, cb)
+		cc = _tinted(key, cc)
 	if warp != null:
 		hint = warp.dir((a.x + b.x + c.x) / 3.0, hint)
 		ca = _dim(ca, warp.shade(a.x))
@@ -219,6 +229,12 @@ func _tri(key: String, a: Vector3, b: Vector3, c: Vector3, hint: Vector3, ca: Co
 		b = warp.put(b)
 		c = warp.put(c)
 	super._tri(key, a, b, c, hint, ca, cb, cc, ua, ub, uc)
+
+
+## 지역 옷의 색(building_wear.tints): 재질 키 → 색
+func _tinted(key: String, c: Color) -> Color:
+	var t: Color = _tint[key]
+	return Color(c.r * t.r, c.g * t.g, c.b * t.b, c.a)
 
 
 static func _dim(c: Color, k: float) -> Color:
@@ -290,6 +306,7 @@ func _build_one(i: int, parent: Node3D) -> void:
 	var b := list[i]
 	var rc: Rect2i = b["rect"]
 	b["front_y"] = rc.end.y - 1
+	_tint = b["tint"]
 	_grp = "base"
 	var inside := _indoor(b)
 	var shaped := b.has("outline")
