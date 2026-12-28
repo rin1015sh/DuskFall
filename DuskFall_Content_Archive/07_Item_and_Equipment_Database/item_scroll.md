@@ -151,7 +151,7 @@
 - 데이터 메모: SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).
 - 값 50 gp · 무게 0.0 kg · 수치 save_dc=13, attack_bonus=5
 - 얻는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md): 물체·상자 `av_kobolds_crate` · 상점 무작위 진열 후보(캠프 보급관, 처마 밑 보따리)
-- 쓰는 곳: 주문 시전: 불타는 손길길
+- 쓰는 곳: 주문 시전: 불타는 손길
 - 아이콘 `assets/icons/items.png#852(x=960,y=1248,48px)` · 원본 `data/content/items.json:6056`
 
 ### spell_scroll_calm_emotions

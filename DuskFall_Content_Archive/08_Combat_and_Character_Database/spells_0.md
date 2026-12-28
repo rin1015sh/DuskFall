@@ -21,7 +21,7 @@
 | 서리 광선 (`ray_of_frost`)<br>Ray of Frost | 방출 | 위저드, 소서러, `elf_high`, `half_elf_high` | 행동 | 12칸 | — | 즉시 | 명중 굴림 / 명중: 피해 1d8 냉기; modify stat=speed_tiles, add=-2, until=start_of_caster_next_turn; apply_condition id=chilled | `{"cantrip_scaling": {"5": "2d8", "10": "3d8"}}` | — | 구현 완료 |
 | 저항 (`resistance`)<br>Resistance | 방호 | 클레릭, 드루이드 | 행동 | 접촉 | — | 10턴 · 집중 | apply: modify stat=saving_throw, add=1d4 | — | BG3: 모든 내성 굴림 +1d4, 집중 10턴 | 구현 완료 |
 | 신성한 불길 (`sacred_flame`)<br>Sacred Flame | 방출 | 클레릭 | 행동 | 12칸 | — | 즉시 | 민첩 내성 / 실패: 피해 1d8 광휘 | `{"cantrip_scaling": {"5": "2d8", "10": "3d8"}}` | — | 구현 완료 |
-| 전격의 손아귀 (`shocking_grasp`)<br>Shocking Grasp | 방출 | 위저드, 소서러, `elf_high`, `half_elf_high` | 행동 | 접촉 | — | 즉시 | 명중 굴림 / 명중: 피해 1d8 번개 | `{"cantrip_scaling": {"5": "2d8", "10": "3d8"}}` | — | 구현 완료 |
+| 전격의 손아귀 (`shocking_grasp`)<br>Shocking Grasp | 방출 | 위저드, 소서러, `elf_high`, `half_elf_high` | 행동 | 접촉 | — | 즉시 | 명중 굴림 / 명중: 피해 1d8 번개; apply_condition id=reactionless, turns=1 | `{"cantrip_scaling": {"5": "2d8", "10": "3d8"}}` | BG3: 맞은 대상은 1턴 반응 불가 | 구현 완료 |
 | 빈사 안정 (`spare_the_dying`)<br>Spare the Dying | 사령 | 클레릭, 드루이드 | 행동 | 3칸 | — | 즉시 | 스크립트 `scripts/rules/effects/revive_at_range.gd` | — | 3칸 밖에서 쓰는 돕기: 쓰러진 아군을 HP 1로 일으킴(7단계) | 사용되지 않음 |
 | 기적술 (`thaumaturgy`)<br>Thaumaturgy | 변환 | 클레릭, `tiefling`, `tiefling_warlord` | 행동 | 6칸 | — | 10턴 | apply: advantage roll=ability_check, side=self, value=advantage, context=dialogue / 스크립트 `scripts/rules/effects/cosmetic_plus.gd` | — | 대화에서 위협 판정 유리(BG3식, 확신 낮음) | 구현 완료 |
 | 진실의 일격 (`true_strike`)<br>True Strike | 점술 | 위저드, 바드, 소서러, 워락, `elf_high`, `half_elf_high` | 행동 | 12칸 | — | 2턴 · 집중 | 스크립트 `scripts/rules/effects/true_strike.gd` | — | BG3: 대상 하나에게 하는 다음 공격 굴림 1회 유리, 집중 2턴 | 구현 완료 |

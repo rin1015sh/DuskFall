@@ -194,7 +194,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 주문 `augury` (주문 `augury`(점복)) · `data/content/spells.json:409`
+- 켬: 주문 `augury` (주문 `augury`(점복)) · `data/content/spells.json:429`
 - 바꾸는 것 없음
 
 ## orel_faced

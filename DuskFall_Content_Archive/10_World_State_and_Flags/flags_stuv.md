@@ -2623,7 +2623,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 주문 `detect_thoughts` (주문 `detect_thoughts`(생각 탐지)) · `data/content/spells.json:2128`
+- 켬: 주문 `detect_thoughts` (주문 `detect_thoughts`(생각 탐지)) · `data/content/spells.json:2306`
 - 바꿈: 대화 [goblin_toll/greet](../04_Dialogue_Database/goblin_toll.md#node-greet) 선택지 4 — 선택지 조건
 
 ## tis_at_march
@@ -3723,7 +3723,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 주문 `zone_of_truth` (주문 `zone_of_truth`(진실의 지대)) · `data/content/spells.json:8399`
+- 켬: 주문 `zone_of_truth` (주문 `zone_of_truth`(진실의 지대)) · `data/content/spells.json:8895`
 - 바꿈: 대화 [db_oda/truth](../04_Dialogue_Database/db_oda.md#node-truth) 선택지 5 — 선택지 조건
 
 ## vale_wolves_spared

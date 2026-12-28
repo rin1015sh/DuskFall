@@ -20,10 +20,10 @@
 | 각성 (`awaken`)<br>Awaken | 변환 | 바드, 드루이드 | explore · 탐험 전용 | 접촉 | — | 즉시 | — | — | 서술형 — 1차 제외 | 사용되지 않음 |
 | 교감 (`commune`)<br>Commune | 점술 | 클레릭 | explore · 의식 · 탐험 전용 | 자신 | — | 10턴 | — | — | 서술형 — 1차 제외 | 사용되지 않음 |
 | 자연과의 교감 (`commune_with_nature`)<br>Commune with Nature | 점술 | 드루이드, 레인저 | explore · 의식 · 탐험 전용 | 자신 | — | 즉시 | — | — | 서술형 — 1차 제외 | 사용되지 않음 |
-| 정령 소환 (`conjure_elemental`)<br>Conjure Elemental | 소환 | 드루이드, 위저드 | 행동 | 12칸 | — | 100턴 · 집중 | — | — | 소환 장치가 필요해 1차 제외 | 사용되지 않음 |
+| 정령 소환 (`conjure_elemental`)<br>Conjure Elemental | 소환 | 드루이드, 위저드 | 행동 | 12칸 | — | 긴 휴식까지 | 스크립트 `scripts/rules/effects/summon.gd` | — | BG3 구조: 정령 하나, 긴 휴식까지. 6레벨 슬롯의 상급 정령은 생략 | 구현 완료 |
 | 다른 세계와 접촉 (`contact_other_plane`)<br>Contact Other Plane | 점술 | 워락, 위저드 | explore · 의식 · 탐험 전용 | 자신 | — | 10턴 | — | — | 서술형 — 대화 분기와 함께 다음에 | 사용되지 않음 |
 | 창조 (`creation`)<br>Creation | 환영 | 소서러, 위저드 | explore · 탐험 전용 | 6칸 | — | 즉시 | — | — | 서술형 — 1차 제외 | 사용되지 않음 |
-| 인간형 지배 (`dominate_person`)<br>Dominate Person | 환혹 | 바드, 소서러, 위저드 | 행동 | 12칸 | — | 10턴 · 집중 | — | — | 편 바꾸기(지배) 장치가 필요해 1차 제외 — 다음 단계 | 사용되지 않음 |
+| 인간형 지배 (`dominate_person`)<br>Dominate Person | 환혹 | 바드, 소서러, 위저드 | 행동 | 12칸 | — | 10턴 · 집중 | 지혜 내성 / 스크립트 `scripts/rules/effects/dominate.gd` | — | BG3 수치: 인간형 지혜 내성 실패 → 집중 10턴 내 편, 피해를 받을 때마다 다시 내성 | 구현 완료 |
 | 꿈 (`dream`)<br>Dream | 환영 | 바드, 워락, 위저드 | explore · 탐험 전용 | 자신 | — | 긴 휴식까지 | — | — | 서술형 — 1차 제외 | 사용되지 않음 |
 | 속박의 명령 (`geas`)<br>Geas | 환혹 | 바드, 클레릭, 드루이드, 팔라딘, 위저드 | explore · 탐험 전용 | 12칸 | — | 긴 휴식까지 | — | — | 서술형 — 1차 제외 | 사용되지 않음 |
 | 축성 (`hallow`)<br>Hallow | 방호 | 클레릭 | explore · 탐험 전용 | 접촉 | — | 긴 휴식까지 | — | — | 서술형 — 1차 제외 | 사용되지 않음 |
@@ -31,10 +31,10 @@
 | 속임수 분신 (`mislead`)<br>Mislead | 환영 | 바드, 워락, 위저드 | 행동 | 자신 | — | 긴 휴식까지 · 집중 | — | — | 분신 장치가 필요해 1차 제외 | 사용되지 않음 |
 | 기억 조작 (`modify_memory`)<br>Modify Memory | 환혹 | 바드, 위저드 | 행동 | 6칸 | — | 10턴 · 집중 | — | — | 서술형 — 1차 제외 | 사용되지 않음 |
 | 벽 통과 (`passwall`)<br>Passwall | 변환 | 위저드 | 행동 | 6칸 | — | 긴 휴식까지 | — | — | 지형 편집 — 1차 제외 | 사용되지 않음 |
-| 이차원인 속박 (`planar_binding`)<br>Planar Binding | 방호 | 바드, 클레릭, 드루이드, 워락, 위저드 | explore · 탐험 전용 | 12칸 | — | 긴 휴식까지 | — | — | 서술형 — 1차 제외 | 사용되지 않음 |
+| 이차원인 속박 (`planar_binding`)<br>Planar Binding | 방호 | 바드, 클레릭, 드루이드, 워락, 위저드 | explore · 탐험 전용 | 12칸 | — | 10턴 · 집중 | 지혜 내성 / 스크립트 `scripts/rules/effects/dominate.gd` | — | BG3 수치: 천상체·정령·요정·악마 지혜 내성 실패 → 집중 10턴 내 편 | 구현 완료 |
 | 환생 (`reincarnate`)<br>Reincarnate | 사령 | 드루이드 | explore · 탐험 전용 | 접촉 | — | 즉시 | — | — | 서술형 — 1차 제외 | 사용되지 않음 |
 | 원격 투시 (`scrying`)<br>Scrying | 점술 | 바드, 클레릭, 드루이드, 워락, 위저드 | explore · 탐험 전용 | 자신 | — | 100턴 · 집중 | — | — | 서술형 — 1차 제외 | 사용되지 않음 |
-| 외견 (`seeming`)<br>Seeming | 환영 | 바드, 소서러, 위저드 | 행동 | 6칸 | — | 긴 휴식까지 | — | — | 서술형 — 1차 제외 | 사용되지 않음 |
+| 외견 (`seeming`)<br>Seeming | 환영 | 바드, 소서러, 위저드 | 행동 | 자신 | — | 긴 휴식까지 | 스크립트 `scripts/rules/effects/disguise.gd` | — | BG3 구조: 일행 변장, 긴 휴식까지 | 구현 완료 |
 | 용 소환 (`summon_dragon`)<br>Summon Dragon | 소환 | 위저드 | 행동 | 12칸 | — | 긴 휴식까지 · 집중 | — | — | 소환 능력치 블록이 필요해 1차 제외 — 몬스터 단계에서 | 사용되지 않음 |
 | 염력 (`telekinesis`)<br>Telekinesis | 변환 | 소서러, 위저드 | 행동 | 12칸 | — | 10턴 · 집중 | 스크립트 `scripts/rules/effects/telekinesis.gd` | — | BG3 수치: 물체나 생물을 집어 12칸 안 다른 칸으로 던진다(집을 것 → 던질 자리). 적은 근력 내성에 성공하면 버틴다. 집중하는 10턴 동안 행동으로 다시 쓴다(슬롯 없음). | 구현 완료 |
 | 정신 유대 (`telepathic_bond`)<br>Telepathic Bond | 점술 | 바드, 위저드 | 행동 · 의식 | 6칸 | — | 긴 휴식까지 | — | — | 서술형 — 1차 제외 | 사용되지 않음 |

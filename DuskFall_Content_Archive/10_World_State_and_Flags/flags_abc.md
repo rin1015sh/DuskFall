@@ -565,7 +565,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 주문 `comprehend_languages` (주문 `comprehend_languages`(언어 이해)) · `data/content/spells.json:1440`
+- 켬: 주문 `comprehend_languages` (주문 `comprehend_languages`(언어 이해)) · `data/content/spells.json:1590`
 - 바꿈: 대화 [osrel/greet](../04_Dialogue_Database/osrel.md#node-greet) 선택지 4 — 선택지 조건
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 13 — 선택지 조건
 - 바꿈: 대화 [recruit_isern/talk](../04_Dialogue_Database/recruit_isern.md#node-talk) 선택지 13 — 선택지 조건
@@ -574,7 +574,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 주문 `speak_with_animals` (주문 `speak_with_animals`(동물과 대화)) · `data/content/spells.json:7402`
+- 켬: 주문 `speak_with_animals` (주문 `speak_with_animals`(동물과 대화)) · `data/content/spells.json:7854`
 - 바꿈: 대화 [beast_den_alpha](../04_Dialogue_Database/beast_den_alpha.md) — 자리 대화 조건
 - 바꿈: 대화 [beast_den_alpha/greet](../04_Dialogue_Database/beast_den_alpha.md#node-greet) 선택지 2 — 선택지 조건
 - 바꿈: 대화 [beast_farm_wolves](../04_Dialogue_Database/beast_farm_wolves.md) — 자리 대화 조건
@@ -592,7 +592,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 주문 `tongues` (주문 `tongues`(방언)) · `data/content/spells.json:7994`
+- 켬: 주문 `tongues` (주문 `tongues`(방언)) · `data/content/spells.json:8474`
 - 바꿈: 대화 [osrel/greet](../04_Dialogue_Database/osrel.md#node-greet) 선택지 4 — 선택지 조건
 - 바꿈: 대화 [recruit_isern/greet](../04_Dialogue_Database/recruit_isern.md#node-greet) 선택지 13 — 선택지 조건
 - 바꿈: 대화 [recruit_isern/talk](../04_Dialogue_Database/recruit_isern.md#node-talk) 선택지 13 — 선택지 조건
@@ -1879,7 +1879,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: 주문 `speak_with_dead` (주문 `speak_with_dead`(망자와 대화)) · `data/content/spells.json:7455`
+- 켬: 주문 `speak_with_dead` (주문 `speak_with_dead`(망자와 대화)) · `data/content/spells.json:7911`
 - 바꿈: 대화 [dead_caravan](../04_Dialogue_Database/dead_caravan.md) — 자리 대화 조건
 - 바꿈: 대화 [dead_courier_talk](../04_Dialogue_Database/dead_courier_talk.md) — 자리 대화 조건
 - 바꿈: 대화 [dead_gaol_eight](../04_Dialogue_Database/dead_gaol_eight.md) — 자리 대화 조건

@@ -365,7 +365,7 @@
 - 행동: **회오리** — `{"type": "save", "ability": "str", "dc": 13, "range_tiles": 1, "targets": 1, "fail": [{"type": "damage", "dice": "4d10+2", "damage_type": "thunder"}, {"type": "push", "tiles": 4}, {"type": "apply_condition", "id": "prone", "max_size": "medium"}], "success": [{"type": "damage", "dice": "4d10+2", "damage_type": "thunder", "scale": 0.5}], "recharge": "5-6"}`
 - 연속 공격 `{"count": 2, "actions": ["thunderous_slam"]}`
 - 행동 방식: `{"style": "melee", "role": "skirmisher"}`
-- 나오는 곳: [옛 천문관](../02_World_and_Maps/old_observatory.md) ×1
+- 나오는 곳: [옛 천문관](../02_World_and_Maps/old_observatory.md) ×1 · 주문·기능·코드가 만듦: `data/content/spells.json`
 
 ## amber_wraith
 
@@ -501,7 +501,7 @@
 - 상태 면역: 중독
 - 행동: **불타는 망치** — 근접 공격 명중 +5, 사거리 1칸, 1d10+3 타격 + 1d6 화염
 - 행동 방식: `{"style": "melee", "role": "defender"}`
-- 나오는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md) ×2
+- 나오는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md) ×2 · 주문·기능·코드가 만듦: `data/content/spells.json`
 
 ## balor
 
@@ -798,7 +798,7 @@
 - 행동: **할퀴기** — 근접 공격 명중 +4, 사거리 1칸, 1 참격
 - 행동 방식: `{"style": "melee", "role": "assassin"}`
 - 원본 메모: SRD 고양이(BG3 야생 형상 고양이 HP 2 — 정찰용). 그림 체형은 작음.
-- 나오는 곳: [하루장터](../02_World_and_Maps/lent_market.md) ×7(중립) · 주문·기능·코드가 만듦: `data/classes/druid.json`
+- 나오는 곳: [하루장터](../02_World_and_Maps/lent_market.md) ×7(중립) · 주문·기능·코드가 만듦: `scripts/rules/effects/polymorph.gd`, `data/classes/druid.json`
 
 ## cave_aurochs
 
@@ -1162,7 +1162,7 @@
 - 보너스 행동: **땅 미끄러지기** — `{"kind": "bonus_action", "tunnel_tiles": 6, "recharge": "5-6"}`
 - 행동 방식: `{"style": "melee", "role": "brute"}`
 - 원본 메모: 땅 미끄러지기: 붙은 적이 없으면 땅속으로 여섯 칸 안 가장 여린 적 곁에 솟는다(보너스 행동, 3턴마다). 공성 괴물은 장치가 없어 뺐다. 달 회합 10레벨 형태.
-- 나오는 곳: [별배 무덤](../02_World_and_Maps/starwreck.md) ×1 · 주문·기능·코드가 만듦: `data/classes/druid.json`
+- 나오는 곳: [별배 무덤](../02_World_and_Maps/starwreck.md) ×1 · 주문·기능·코드가 만듦: `data/content/spells.json`, `data/classes/druid.json`
 
 ## echo_captain
 
@@ -1253,7 +1253,7 @@
 - 연속 공격 `{"count": 2, "actions": ["burn"]}`
 - 행동 방식: `{"style": "melee"}`
 - 원본 메모: 불의 오라(턴 끝 2칸 1d10 화염, 불이 붙는다). 물에 젖으면 1d6 냉기로 다친다. 불의 몸(틈새 지나기)은 뺐다. 달 회합 10레벨 형태.
-- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×1 · 주문·기능·코드가 만듦: `data/classes/druid.json`
+- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×1 · 주문·기능·코드가 만듦: `data/content/spells.json`, `data/classes/druid.json`
 
 ## fire_giant
 
@@ -2034,7 +2034,7 @@
 - 행동: **서리 숨결** — `{"type": "save", "ability": "con", "dc": 10, "area": {"shape": "cone", "length_tiles": 3}, "range_tiles": 3, "fail": [{"type": "damage", "dice": "3d4", "damage_type": "cold"}], "success": [{"type": "damage", "dice": "3d4", "damage_type": "cold", "scale": 0.5}], "recharge": "6"}`
 - 주문: `{"ability": "cha", "dc": 10, "uses": [{"id": "fog_cloud", "per_day": 1, "spells": ["fog_cloud"]}]}`
 - 행동 방식: `{"style": "melee", "role": "skirmisher"}`
-- 나오는 곳: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) ×3
+- 나오는 곳: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) ×3 · 주문·기능·코드가 만듦: `data/content/spells.json`
 
 ## imp
 
@@ -2364,7 +2364,7 @@
 - 행동: **할퀴기** — 근접 공격 명중 +3, 사거리 1칸, 1d4+1 참격 + 1d6 화염
 - 행동: **화염 숨결** — `{"type": "save", "ability": "dex", "dc": 11, "area": {"shape": "cone", "length_tiles": 3}, "range_tiles": 3, "fail": [{"type": "damage", "dice": "2d6", "damage_type": "fire"}], "success": [{"type": "damage", "dice": "2d6", "damage_type": "fire", "scale": 0.5}], "recharge": "6"}`
 - 행동 방식: `{"style": "melee", "role": "skirmisher"}`
-- 나오는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md) ×2
+- 나오는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md) ×2 · 주문·기능·코드가 만듦: `data/content/spells.json`
 
 ## magmin
 
@@ -2534,7 +2534,7 @@
 - 연속 공격 `{"count": 2, "actions": ["rotting_fist"]}`
 - 행동 방식: `{"style": "melee", "role": "brute"}`
 - 원본 메모: 썩는 저주는 10턴 동안 회복 불가(원문은 풀 때까지).
-- 나오는 곳: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) ×1
+- 나오는 곳: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) ×1 · 주문·기능·코드가 만듦: `scripts/rules/effects/summon.gd`
 
 ## nightmare
 
@@ -3473,7 +3473,7 @@
 - 연속 공격 `{"count": 2, "actions": ["slam"]}`
 - 행동 방식: `{"style": "melee"}`
 - 원본 메모: 휘감기(재충전 4~6 → 3턴): 물속에 가둔다 — 묶이고 턴 시작마다 2d8. 냉기 피해를 받으면 다음 턴 끝까지 네 칸 느려진다. 물의 몸(틈새 지나기)은 뺐다. 달 회합 10레벨 형태.
-- 나오는 곳: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) ×2 · 주문·기능·코드가 만듦: `data/classes/druid.json`
+- 나오는 곳: [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) ×2 · 주문·기능·코드가 만듦: `data/content/spells.json`, `data/classes/druid.json`
 
 ## wererat
 

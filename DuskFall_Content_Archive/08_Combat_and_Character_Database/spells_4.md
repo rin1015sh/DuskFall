@@ -22,20 +22,20 @@
 | 숲 정령 소환 (`conjure_woodland_beings`)<br>Conjure Woodland Beings | 소환 | 드루이드, 레인저 | 행동 | 자신 | 둘레 2칸 | 100턴 · 집중 | 지혜 내성 / 실패: 피해 5d8 역장 / 성공: 피해 5d8 역장 ×0.5 / 스크립트 `scripts/rules/effects/aura_emanation.gd` | `{"per_slot_level": {"dice_add": "1d8"}}` | 따라다니는 2칸 발산: 적이 들어오거나 턴을 끝내면 지혜 내성 5d8 역장(턴당 1회). 보너스 행동 이탈은 생략 | 구현 완료 |
 | 비전의 눈 (`arcane_eye`)<br>Arcane Eye | 점술 | 위저드 | 행동 | 6칸 | — | 긴 휴식까지 · 집중 | — | — | 정찰 장치가 필요해 1차 제외 | 사용되지 않음 |
 | 강압 (`compulsion`)<br>Compulsion | 환혹 | 바드 | 행동 | 6칸 | — | 10턴 · 집중 | — | — | 강제 이동 장치가 필요해 1차 제외 | 사용되지 않음 |
-| 혼란 (`confusion`)<br>Confusion | 환혹 | 바드, 드루이드, 소서러, 위저드 | 행동 | 12칸 | — | 10턴 · 집중 | — | — | 행동 표(무작위 행동) 장치가 필요해 1차 제외 — 다음 단계 | 사용되지 않음 |
-| 하급 정령 소환 (`conjure_minor_elementals`)<br>Conjure Minor Elementals | 소환 | 드루이드, 위저드 | 행동 | 자신 | — | 100턴 · 집중 | — | — | 범위 안 대상 공격 추가 피해 장치가 필요해 1차 제외 | 사용되지 않음 |
+| 혼란 (`confusion`)<br>Confusion | 환혹 | 바드, 드루이드, 소서러, 위저드 | 행동 | 12칸 | 원 4칸 | 3턴 · 집중 | 지혜 내성 / 실패: apply_condition id=confused | — | BG3 수치: 반경 4칸(6m) 적 지혜 내성 실패 → 집중 3턴, 턴마다 d20 10 이하면 턴을 잃고 아니면 아무나 공격. 다시 내성은 턴 끝(원작은 턴 시작) | 구현 완료 |
+| 하급 정령 소환 (`conjure_minor_elementals`)<br>Conjure Minor Elementals | 소환 | 드루이드, 위저드 | 행동 | 12칸 | — | 긴 휴식까지 | 스크립트 `scripts/rules/effects/summon.gd` | — | BG3 구조: 메핏 둘 또는 아제르 하나, 긴 휴식까지. 진흙 메핏 대신 용암 메핏 | 구현 완료 |
 | 물 조종 (`control_water`)<br>Control Water | 변환 | 클레릭, 드루이드, 위저드 | 행동 | 12칸 | — | 100턴 · 집중 | — | — | 서술형 — 1차 제외 | 사용되지 않음 |
 | 예언 (`divination`)<br>Divination | 점술 | 클레릭, 드루이드, 위저드 | 행동 · 의식 | 자신 | — | 즉시 | — | — | 서술형 — 1차 제외 | 사용되지 않음 |
-| 야수 지배 (`dominate_beast`)<br>Dominate Beast | 환혹 | 드루이드, 레인저, 소서러 | 행동 | 12칸 | — | 10턴 · 집중 | — | — | 편 바꾸기(지배) 장치가 필요해 1차 제외 — 다음 단계 | 사용되지 않음 |
+| 야수 지배 (`dominate_beast`)<br>Dominate Beast | 환혹 | 드루이드, 레인저, 소서러 | 행동 | 12칸 | — | 10턴 · 집중 | 지혜 내성 / 스크립트 `scripts/rules/effects/dominate.gd` | — | BG3 수치: 야수 지혜 내성 실패 → 집중 10턴 내 편, 피해를 받을 때마다 다시 내성 | 구현 완료 |
 | 제작 (`fabricate`)<br>Fabricate | 변환 | 위저드 | explore · 탐험 전용 | 12칸 | — | 즉시 | — | — | 서술형 — 1차 제외 | 사용되지 않음 |
 | 충직한 사냥개 (`faithful_hound`)<br>Faithful Hound | 소환 | 위저드 | 행동 | 6칸 | — | 긴 휴식까지 | — | — | 경비 개체가 필요해 1차 제외 | 사용되지 않음 |
 | 거대 곤충 (`giant_insect`)<br>Giant Insect | 소환 | 드루이드 | 행동 | 12칸 | — | 100턴 · 집중 | — | — | 소환 능력치 블록이 필요해 1차 제외 — 몬스터 단계에서 | 사용되지 않음 |
-| 믿음의 수호자 (`guardian_of_faith`)<br>Guardian of Faith | 소환 | 클레릭 | 행동 | 6칸 | — | 긴 휴식까지 | — | — | 고정 수호 개체가 필요해 1차 제외 — 다음 단계 | 사용되지 않음 |
+| 믿음의 수호자 (`guardian_of_faith`)<br>Guardian of Faith | 소환 | 클레릭 | 행동 | 6칸 | — | 10턴 | 민첩 내성 / 스크립트 `scripts/rules/effects/faith_guardian.gd` | — | BG3 수치: 6칸(9m) 안에 세움, 10턴, 둘레 2칸 적 민첩 내성 광휘 20(성공 절반), 합 60이면 사라짐 | 구현 완료 |
 | 환각 지형 (`hallucinatory_terrain`)<br>Hallucinatory Terrain | 환영 | 바드, 드루이드, 워락, 위저드 | explore · 탐험 전용 | 12칸 | — | 긴 휴식까지 | — | — | 서술형 — 1차 제외 | 사용되지 않음 |
 | 생물 위치 파악 (`locate_creature`)<br>Locate Creature | 점술 | 바드, 클레릭, 드루이드, 팔라딘, 레인저, 위저드 | 행동 | 자신 | — | 긴 휴식까지 · 집중 | — | — | 서술형 — 1차 제외 | 사용되지 않음 |
-| 변신 (`polymorph`)<br>Polymorph | 변환 | 바드, 드루이드, 소서러, 위저드 | 행동 | 12칸 | — | 긴 휴식까지 · 집중 | — | — | 적을 짐승으로 바꾸려면 몬스터 행동 교체 장치가 필요해 1차 제외 — 다음 단계 | 사용되지 않음 |
+| 변신 (`polymorph`)<br>Polymorph | 변환 | 바드, 드루이드, 소서러, 위저드 | 행동 | 12칸 | — | 5턴 · 집중 | 지혜 내성 / 스크립트 `scripts/rules/effects/polymorph.gd` | — | BG3 수치: 지혜 내성 실패 → 집중 5턴 해롭지 않은 짐승. 짐승 HP 0이면 원래 모습·원래 HP. 큰 생물(2×2 이상)은 생략 | 구현 완료 |
 | 개인 성소 (`private_sanctum`)<br>Private Sanctum | 방호 | 위저드 | explore · 탐험 전용 | 12칸 | — | 긴 휴식까지 | — | — | 서술형 — 1차 제외 | 사용되지 않음 |
-| 탄력 구체 (`resilient_sphere`)<br>Resilient Sphere | 방호 | 위저드 | 행동 | 6칸 | — | 10턴 · 집중 | — | — | 가두기 장치가 필요해 1차 제외 | 사용되지 않음 |
+| 탄력 구체 (`resilient_sphere`)<br>Resilient Sphere | 방호 | 위저드 | 행동 | 6칸 | — | 3턴 · 집중 | 민첩 내성 / 스크립트 `scripts/rules/effects/force_sphere.gd` | — | BG3 수치: 6칸(9m), 집중 3턴, 적은 민첩 내성. 안팎으로 아무것도 통하지 않는다. 구체 안에서 걷기는 생략 | 구현 완료 |
 | 비밀 상자 (`secret_chest`)<br>Secret Chest | 소환 | 위저드 | 행동 | 접촉 | — | 긴 휴식까지 | — | — | 서술형 — 1차 제외 | 사용되지 않음 |
 | 돌 빚기 (`stone_shape`)<br>Stone Shape | 변환 | 클레릭, 드루이드, 위저드 | 행동 | 접촉 | — | 즉시 | — | — | 지형 편집 — 1차 제외 | 사용되지 않음 |
 | 휘감는 덩굴 (`strangling_vine`)<br>Strangling Vine | 소환 | 드루이드 | 보너스 행동 | 6칸 | — | 10턴 · 집중 | 민첩 내성 / 스크립트 `scripts/rules/effects/strangling_vine.gd` | — | BG3 수치: 덩굴(집중 10턴) — 6칸 안 적 민첩 내성 실패면 4칸 끌어옴, 다시 쓰기 보너스 행동 | 구현 완료 |

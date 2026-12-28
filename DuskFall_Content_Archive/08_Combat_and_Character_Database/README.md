@@ -5,10 +5,10 @@
 | [클래스](#클래스) | 12 | 기능 375개(구현 완료 375) |
 | [종족·배경](species_backgrounds.md) | 11·12 | 혈통 28개 |
 | [재주와 선택지](feats_options.md) | 56 | 클래스 선택지 81개 |
-| 주문 [소마법](spells_0.md) [1](spells_1.md) [2](spells_2.md) [3](spells_3.md) [4](spells_4.md) [5](spells_5.md) [6](spells_6.md) | 310 | 구현 완료 191, 사용되지 않음 119 |
+| 주문 [소마법](spells_0.md) [1](spells_1.md) [2](spells_2.md) [3](spells_3.md) [4](spells_4.md) [5](spells_5.md) [6](spells_6.md) | 311 | 구현 완료 208, 사용되지 않음 103 |
 | [몬스터](monsters.md) | 239 | 구현 완료 234, 사용되지 않음 5 |
 | [행동](actions.md) | 145 | 공통 35, 무기 110 |
-| [상태](conditions.md) | 263 | 쓰는 곳 없음 0 |
+| [상태](conditions.md) | 268 | 쓰는 곳 없음 0 |
 | [표면](surfaces.md) | 25 | 원소 반응 25 |
 | [조우](encounters.md) | 150 | 증원·정예·전리품 |
 | [규칙과 성장](systems.md) | — | 경험치·휴식·난이도·범죄·평판·낙인·종 |

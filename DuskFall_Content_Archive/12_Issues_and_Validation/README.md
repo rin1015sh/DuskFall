@@ -377,7 +377,7 @@
 - 확인 방법: 정적 분석
 - 관련: [숲 여울](../02_World_and_Maps/forest_ford.md), [바위 언덕길](../02_World_and_Maps/hill_path.md), [가라앉은 성소 협곡](../02_World_and_Maps/sunken_ruin.md)
 
-### D-06 게임에서 빠진 주문 119개
+### D-06 게임에서 빠진 주문 103개
 
 주문 데이터에 `excluded_v1`, `excluded_not_bg3`, `candidate_exclusion`으로 표시되어 배우거나 쓸 수 없다.
 

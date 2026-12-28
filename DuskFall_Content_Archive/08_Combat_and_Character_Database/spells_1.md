@@ -1,14 +1,15 @@
 # 1레벨 주문
 
-63개. 「사용되지 않음」은 데이터에는 있지만 `game_status`가 included가 아니라 게임에서 고르거나 쓸 수 없는 주문이다(`scripts/rules/spellcasting.gd:452`).
+64개. 「사용되지 않음」은 데이터에는 있지만 `game_status`가 included가 아니라 게임에서 고르거나 쓸 수 없는 주문이다(`scripts/rules/spellcasting.gd:452`).
 
 | 주문 | 학파 | 배우는 곳 | 시전 | 사거리 | 범위 | 지속 | 효과 | 높은 슬롯 | 게임 메모 | 상태 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 경보 (`alarm`)<br>Alarm | 방호 | 위저드 | explore · 의식 · 탐험 전용 | 6칸 | 정사각 4칸 | 긴 휴식까지 | — | — | 1차 제외(캠프 기습 없음, 7단계) | 사용되지 않음 |
 | 액운 (`bane`)<br>Bane | 환혹 | 클레릭, 바드, 워락 | 행동 | 6칸 | — | 10턴 · 집중 | 매력 내성 / 실패: modify stat=attack_roll, add=-1d4; modify stat=saving_throw, add=-1d4 | `{"per_slot_level": {"extra_targets": 1}}` | — | 구현 완료 |
 | 축복 (`bless`)<br>Bless | 환혹 | 클레릭, 팔라딘 | 행동 | 6칸 | — | 10턴 · 집중 | apply: modify stat=attack_roll, add=1d4; modify stat=saving_throw, add=1d4 | `{"per_slot_level": {"extra_targets": 1}}` | 재료 5gp | 구현 완료 |
-| 불타는 손길길 (`burning_hands`)<br>Burning Hands | 방출 | 위저드, 소서러, `tiefling_arcane` | 행동 | 자신 | 원뿔 3칸 | 즉시 | 민첩 내성 / 실패: 피해 3d6 화염 / 성공: 피해 3d6 화염 ×0.5 | `{"per_slot_level": {"dice_add": "1d6"}}` | 표면 반응(4단계) | 구현 완료 |
+| 불타는 손길 (`burning_hands`)<br>Burning Hands | 방출 | 위저드, 소서러, `tiefling_arcane` | 행동 | 자신 | 원뿔 3칸 | 즉시 | 민첩 내성 / 실패: 피해 3d6 화염 / 성공: 피해 3d6 화염 ×0.5 | `{"per_slot_level": {"dice_add": "1d6"}}` | 표면 반응(4단계) | 구현 완료 |
 | 인간형 매혹 (`charm_person`)<br>Charm Person | 환혹 | 위저드, 바드, 소서러, 워락, 드루이드 | 행동 | 12칸 | — | 10턴 | 지혜 내성 / 실패: apply_condition id=charmed / 스크립트 `scripts/rules/effects/charm.gd` | `{"per_slot_level": {"extra_targets": 1}}` | 매혹 + 대화 분기, 피해를 받으면 해제 | 구현 완료 |
+| 동물 친화 (`animal_friendship`)<br>Animal Friendship | 환혹 | 바드, 드루이드, 레인저 | 행동 | 12칸 | — | 10턴 | 지혜 내성 / 실패: apply_condition id=charmed / 스크립트 `scripts/rules/effects/charm.gd` | `{"per_slot_level": {"extra_targets": 1}}` | BG3 수치: 야수(지능 3 이하) 지혜 내성 실패 → 10턴 매혹, 피해를 받으면 해제 | 구현 완료 |
 | 오색 보주 (`chromatic_orb`)<br>Chromatic Orb | 방출 | 위저드, 소서러 | 행동 | 12칸 | — | 즉시 | 명중 굴림 / 스크립트 `scripts/rules/effects/damage_type_choice.gd` | `{"per_slot_level": {"dice_add": "1d8"}}` | BG3: 피해 유형 선택 — 천둥 3d8, 산·냉기·화염·번개·독 2d8. 맞으면 대상 자리에 그 원소 표면. | 구현 완료 |
 | 색채 분사 (`color_spray`)<br>Color Spray | 환영 | 위저드, 바드, 소서러 | 행동 | 자신 | 원뿔 3칸 | 1턴 | 스크립트 `scripts/rules/effects/hp_pool.gd` | `{"per_slot_level": {"en": "The hit point total increases by 11 for each spell slot level above 1.", "script": true}}` | BG3: 원뿔 3칸 안 현재 HP 합 33(상위 슬롯마다 +11)까지 낮은 순으로 실명 1턴, 내성 없음 | 구현 완료 |
 | 명령 (`command`)<br>Command | 환혹 | 클레릭, 팔라딘, 바드 | 행동 | 12칸 | — | 즉시 | 지혜 내성 / 실패: apply_condition id=prone / 스크립트 `scripts/rules/effects/command_choice.gd` | `{"per_slot_level": {"extra_targets": 1}}` | 원문 명령 5종(다가와·떨궈·도망쳐·엎드려·멈춰)을 선택지로 | 구현 완료 |
