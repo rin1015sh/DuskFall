@@ -4,7 +4,7 @@ python3 tools/art/make_building_textures.py [--out assets/ruin_tex] [--sheet <�
 
 벽 재질: plaster(회벽) plaster_in(안벽) planks(세로 널) timber(들보) brick(벽돌) sandstone(누런 다듬은 돌) whitestone(흰 돌)
 지붕(그물 UV — 가로 = 처마 방향, 세로 = 물매 방향): thatch(초가) shingle(너와) slate(돌기와) tile(붉은 기와)
-바닥: floorboard(마루) paver(네모 포석) furrow(밭고랑) gravel_road(다진 자갈길) mosaic(무늬 바닥)
+바닥: floorboard(마루) paver(네모 포석) furrow(밭고랑) gravel_road(다진 자갈길)
 """
 import os
 import sys
@@ -166,20 +166,10 @@ def block_wall(p, seed, rh, wlo, whi):
     return paint(lv, p)
 
 
-def paver(p, seed, mosaic=False):
-    """네모 포석(가로 1칸·세로 1칸 = 32 × 25.6줄 — 10줄로 감김): 모서리 닳음, 무늬 바닥이면 마름모·두 색."""
+def paver(p, seed):
+    """네모 포석(가로 1칸·세로 1칸 = 32 × 25.6줄 — 10줄로 감김): 모서리 닳음."""
     rows = np.floor(yy / 25.6).astype(int)
     ry = yy - np.floor(rows * 25.6).astype(int)
-    if mosaic:
-        cx, cy = (xx % 64) - 31.5, ((yy % 51.2) - 25.6) * 1.25
-        d = np.abs(cx) + np.abs(cy)
-        ring = np.maximum(np.abs(cx), np.abs(cy))
-        lv = np.where(d < 9, 5, np.where(d < 11, 0, np.where(d < 24, 3, np.where(d < 26, 0, np.where(ring > 30, 0, 4)))))
-        w = blobs(seed, 4, (0.24,)) == 0
-        lv = np.where(w & (lv > 1), lv - 1, lv)
-        n = fbm(40, seed + 2, 1) > 0.9
-        lv = np.where(n & (lv > 0), 1, lv)
-        return paint(lv, p)
     sid = rows * 8 + (xx + (rows % 2) * 16) % N // 32
     lx = (xx + (rows % 2) * 16) % 32
     joint = (ry == 0) | (lx == 0)
@@ -262,7 +252,6 @@ def main():
         "tile": courses(pal("#36201b", "#4d2e26", "#663d31", "#77493a", "#865543", "#95634f"), 301, 9, 7, 9, 0, 0.2),
         "floorboard": boards(pal("#2f261c", "#41352a", "#554536", "#604f3d", "#6b5945", "#786550"), 311, 6, 8, 110, False),
         "paver": paver(pal("#454a47", "#555b56", "#626862", "#6d736c", "#767c74", "#81877e", "#8c9288"), 321),
-        "mosaic": paver(pal("#4c504e", "#61645e", "#5b6563", "#66716e", "#7b7b6e", "#8c7b5b"), 331, True),
         "furrow": furrow(pal("#3a2f24", "#443829", "#54452f", "#604f37", "#6d5b41", "#5c5a2e", "#7d7840"), 341),
         "gravel_road": gravel(pal("#433a2e", "#574b3b", "#615443", "#6a5d4a", "#716756", "#7e7462"), 351),
         "glass": glass(False),

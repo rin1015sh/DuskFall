@@ -907,7 +907,7 @@
   {"zone": "memory_last", "size": "small", "name": {"ko": "그가 보여 주지 않은 방", "en": "The Room He Did Not Show"}}
  ],
  "zone_rewards": [{"zone": "garden", "step": "combat_close_booster"}],
- "art": {"skin": {"flag": "marble", "cobble": "mosaic"}, 
+ "art": {"skin": {"flag": "marble", "cobble": {"tex": "hexa", "tint": [1.16, 1.0, 0.8]}}, 
   "music": {"explore": "border"},
   "look": "ink",
   "terrain": "ruin",

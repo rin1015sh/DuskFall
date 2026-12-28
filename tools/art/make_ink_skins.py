@@ -4,7 +4,7 @@ python3 tools/art/make_ink_skins.py [--sheet <미리보기.png>] [--only 이름,
 
 바닥 — 맵 `art.skin {"flag": "marble"}`이 있던 바닥 재질의 그림만 갈아 끼운다(칸 데이터·경계 규칙은 그대로, <이름>_id.png 같이):
   marble 큰 흰 대리석(왕도·성소) · lozenge 흑백 마름모(궁전) · herring 오늬무늬 벽돌(마을 광장) · hexa 육각 타일(천문관·계산의 방)
-  longslab 긴 판돌(수도원 회랑) · sunflag 달군 모래돌(한낮 수도원) · ruinslab 이끼 낀 큰 판(폐허) · mosaic 잔돌 무늬
+  longslab 긴 판돌(수도원 회랑) · sunflag 달군 모래돌(한낮 수도원) · ruinslab 이끼 낀 큰 판(폐허)
 바위 윗면 — caveroof 굴 바깥 검은 바위 · strata 층진 바위 · scree 잔돌 너덜 (맵 skin {"rock_top": …})
 벽 — fieldstone 굴림돌 담 · logwall 통나무 벽 · greenbrick 젖은 하수도 벽돌
 지붕 — gilt 금기와 · verdigris 푸른 녹 동판 · scale 물고기 비늘 기와
@@ -82,15 +82,11 @@ def s_hexa():
     return split(sid, 0.3, 1261)
 
 
-def s_mosaic():
-    return T.stones(1500, 1271, sy=SY)[0]
-
-
 def s_greenbrick():
     return T.rows(1311, 7, 14, 18, 0)[0]
 
 
-FLOORS = {"marble": s_marble, "longslab": s_longslab, "sunflag": s_sunflag, "ruinslab": s_ruinslab, "lozenge": s_lozenge, "herring": s_herring, "hexa": s_hexa, "mosaic": s_mosaic, "greenbrick": s_greenbrick}
+FLOORS = {"marble": s_marble, "longslab": s_longslab, "sunflag": s_sunflag, "ruinslab": s_ruinslab, "lozenge": s_lozenge, "herring": s_herring, "hexa": s_hexa, "greenbrick": s_greenbrick}
 
 
 def veins(lv, seed, n=26):
@@ -149,22 +145,6 @@ def hexa():
     lv = T.slab(s, T.edges(s), 1262, alt=(3, 4, 4, 5))
     star = np.random.default_rng(1263).random(int(s.max()) + 1)[s] < 0.14  # 드문 놋빛 타일
     return np.where(star[..., None], T.E.paint(lv, pal("#33281a", "#5a4526", "#775c30", "#8f713d", "#a5864b", "#b89a5e", "#cab077", "#dcc594")), T.E.paint(lv, BLUE))
-
-
-def mosaic():
-    s = s_mosaic()
-    lv = T.slab(s, T.edges(s), 1272, joint_w=0.8, alt=(3, 4, 5, 4))
-    # 잔돌로 놓은 고리와 별살
-    cx, cy = (xx % 128) - 64, ((yy % 128) - 64) / 0.78
-    r = np.hypot(cx, cy)
-    a = (np.arctan2(cy, cx) / (2 * np.pi) * 8) % 1.0
-    g = np.where((r > 56) & (r < 66) | (r < 10), 1, np.where((r < 48) & (np.abs(a - 0.5) < 0.24 * (1 - r / 52)), 2, 0))
-    k = int(s.max()) + 1
-    cnt = np.stack([np.bincount(s.ravel(), (g == q).ravel(), k) for q in range(3)])
-    g = np.argmax(cnt, 0)[s]
-    out = T.E.paint(lv, IVORY)
-    out = np.where((g == 1)[..., None], T.E.paint(lv, BLUE), out)
-    return np.where((g == 2)[..., None], T.E.paint(lv, CLAY), out)
 
 
 # ── 벽 ────────────────────────────────────────────

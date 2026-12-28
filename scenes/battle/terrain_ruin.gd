@@ -25,7 +25,7 @@ const TEX_DIR := "res://assets/ruin_tex/"
 static var tex_dir := ""  # 화면 마감이 정한 재질 폴더(screen_look tex_dir — 없는 그림은 TEX_DIR)
 const S := 3
 const OUT_DROP := 4.0
-const TOP_KEYS: Array[String] = ["grass", "grass_dry", "dirt", "cobble", "flag", "moss", "rock_top", "sand", "floorboard", "paver", "mosaic", "furrow", "gravel_road"]
+const TOP_KEYS: Array[String] = ["grass", "grass_dry", "dirt", "cobble", "flag", "moss", "rock_top", "sand", "floorboard", "paver", "furrow", "gravel_road"]
 const BUILD_KEYS: Array[String] = ["plaster", "plaster_in", "planks", "timber", "brick", "sandstone", "whitestone", "thatch", "shingle", "slate", "tile", "glass", "glass_lit",
 	"fieldstone", "logwall", "greenbrick", "gilt", "scale", "verdigris"]  # 건물 층(map_buildings — tools/art/make_building_textures.py)
 const INK_ONLY := ["fieldstone", "logwall", "greenbrick", "gilt", "scale", "verdigris"]  # 먹선 화풍에만 있는 재질(tools/art/make_ink_skins.py)
@@ -34,7 +34,7 @@ const FLOOR_KEYS := {"ground_grass": "grass", "ground_meadow": "grass", "ground_
 	"floor_dirt": "dirt", "ground_mud": "dirt", "ground_ash": "dirt", "floor_cobble": "cobble", "floor_flag": "flag", "floor_brick": "paver",
 	"floor_old": "flag", "room_wood": "floorboard", "ground_rock": "rock_top", "floor_wet": "moss", "ground_sand": "sand",
 	"street_gravel": "gravel_road", "ground_forest": "moss", "ground_redsoil": "dirt", "ground_snow": "snow", "ground_ice": "ice", "floor_stained": "flag", "floor_cracked": "flag", "cave_roof": "caveroof"}
-const BUILT := ["flag", "cobble", "paver", "mosaic", "floorboard"]
+const BUILT := ["flag", "cobble", "paver", "floorboard"]
 const CARD_KEYS := ["ivy", "leaves_red", "leaves_green", "leaves_dark", "fern", "dress", "wallart"]  # 그림 UV 판(잎·담쟁이)
 const LOW_DIR := {"^": Vector2i(0, 1), "v": Vector2i(0, -1), "<": Vector2i(1, 0), ">": Vector2i(-1, 0)}
 
@@ -133,7 +133,7 @@ static func make_mat(key: String, shader: Shader, skin := {}) -> ShaderMaterial:
 	if key.ends_with("_blend") and Blend.STONES.has(base) and tex_dir != "":
 		m.set_shader_parameter("stone_cut", true)
 		m.set_shader_parameter("stone_tex", load(tex_dir + look + "_id.png"))
-		m.set_shader_parameter("stone_keep", Vector2(0.02, 0.3) if look in ["cobble", "herring", "mosaic"] else Vector2(0.06, 0.24))
+		m.set_shader_parameter("stone_keep", Vector2(0.02, 0.3) if look in ["cobble", "herring"] else Vector2(0.06, 0.24))
 	m.set_shader_parameter("uv_mode", 1 if base in CARD_KEYS or base in ROOF_KEYS else 0)
 	if base == "glass_lit":
 		m.set_shader_parameter("sun_k", 0.0)
