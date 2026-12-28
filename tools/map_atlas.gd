@@ -53,8 +53,17 @@ func _run() -> void:
 		var q := str(args["rect"]).split(",")
 		areas = [{"id": str(args.get("as", "cut")), "rect": Rect2i(int(q[0]), int(q[1]), int(q[2]), int(q[3]))}]
 		args.erase("only")
+	var roofs0: String = s.map_view.bld_b.forced if s.map_view.bld_b != null else ""
 	for a: Dictionary in areas:
 		if not args.has("only") or str(args["only"]) == a["id"] or str(args["only"]) == "floors" and a["id"] != "main":
+			if s.map_view.bld_b != null:  # 지붕 위 길(roof_of)은 밑의 집 지붕이 닫혀 있어야 게임과 같다
+				var on_roof: bool = (s.map_view.map.get("art", {}).get("decks", []) as Array).any(func(d: Dictionary) -> bool: return d.has("roof_of") and (a["rect"] as Rect2i).intersects(Rect2i(int(d["rect"][0]), int(d["rect"][1]), int(d["rect"][2]), int(d["rect"][3]))))
+				var want := "closed" if on_roof else roofs0
+				if s.map_view.bld_b.forced != want:
+					s.map_view.bld_b.forced = want
+					Engine.time_scale = 1.0
+					await _wait(40)
+					Engine.time_scale = 0.00001
 			await _area(a)
 	quit()
 

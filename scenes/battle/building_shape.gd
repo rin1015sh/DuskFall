@@ -340,6 +340,8 @@ static func _roof(m, b: Dictionary) -> void:
 				m.Roofs.new(m, b2).build_box(o.x + float(q[0]), o.x + float(q[2]), o.y + float(q[1]), o.y + float(q[3]), y)
 		"deck":
 			_deck(m, b, r, y)
+		"none":  # 그림은 movers가(별배 갑판)
+			pass
 		_:
 			_flat(m, b, y)
 	if r.has("dome"):

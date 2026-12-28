@@ -11,6 +11,7 @@ extends RefCounted
 ##      "zones": [{"id", "rect": [x, y, 너비, 높이]}] — 도면 안 네모를 구역으로(방 하나가 전투 구역·진입 대화 구역 — 층마다 다르게, 2026-12-23)
 ##      "open"·"deck": 벽 없는 층(비계·옥상), "collapses"·"arena": 무너지는 바닥·보스 싸움터 장치(도면 안 칸)}
 ##      "flags": [{"rect": [x, y, 너비, 높이], "flags": ["shadow"]}] — 칸 플래그(그늘진 계단 — 관문 탑)
+##      "surfaces": [{"rect", "surface"}] — 도면 안 물길 등 · "style": 이 층만 다른 양식(수레 속 = shed, 하수로 = sewer)
 ##      장치 연결 {"surface", "cell", "storey": k} — cell이 이 집 k층(0 = 1층, −1 = 지하) 도면 안 칸(천문관 렌즈 → 아래층 계산실)}
 ## 집의 "outer": [[바닥 높이, 그림 벽 높이]…] — 겉모습 층수를 도면 층수와 다르게(위층은 잠긴 살림집, 2026-12-27)
 ## 글자: B 책장(막고 시야도 끊는다 — 그림은 props) · # 벽 · . 바닥 · d 방문 자리 · 0~9 바닥보다 그만큼 높은 칸(복층 — 1은 오르는 계단) · U 위층 계단 · N 아래층 계단(위층의 U와 짝, 차례대로)
@@ -124,7 +125,7 @@ static func _open_house(m: Dictionary, art: Dictionary, h: Dictionary) -> void:
 		var s: Dictionary = lv["storey"]
 		var at: Vector2i = lv["at"]
 		var b := {"note_ko": "%s %d층" % [String(h.get("note_ko", h["id"])), k + 1], "rect": [at.x, at.y, at.x + rc.size.x - 1, at.y + rc.size.y - 1],
-			"style": h.get("style", "cottage"), "house": h["id"], "storey": k, "base": int(lv["base"])}
+			"style": s.get("style", h.get("style", "cottage")), "styled": s.has("style"), "house": h["id"], "storey": k, "base": int(lv["base"])}
 		for key: String in ["lit", "floor", "wear", "wear_pick"]:
 			if h.has(key):
 				b[key] = h[key]
@@ -291,6 +292,12 @@ static func apply_cells(t: Dictionary, map: Dictionary) -> void:
 						if String(rows[c.y])[c.x] != "#":
 							for f: String in fr["flags"]:
 								MS.set_flag(t, MS.idx(t, at + c), f)
+			for sr: Dictionary in s.get("surfaces", []):  # 물길 등: [{"rect", "surface"}]
+				for y in int(sr["rect"][3]):
+					for x in int(sr["rect"][2]):
+						var c := Vector2i(int(sr["rect"][0]) + x, int(sr["rect"][1]) + y)
+						if not String(rows[c.y])[c.x] in "#BO":
+							(t["surface"] as Dictionary)[MS.idx(t, at + c)] = String(sr["surface"])
 			for p: Array in s.get("props", []):
 				if not String(p[0]) in WALK_PROPS and not "walk" in p.slice(4):
 					for c: Vector2i in footprint(p):

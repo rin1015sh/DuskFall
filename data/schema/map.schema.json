@@ -117,6 +117,7 @@
                 "heights": {
                   "type": "object"
                 },
+                "surfaces": {"type": "array", "items": {"type": "object", "required": ["rect", "surface"], "properties": {"rect": {"type": "array"}, "surface": {"type": "string"}}}}, "style": {"type": "string"},
                 "name": {
                   "type": "object",
                   "required": [
@@ -205,6 +206,7 @@
               "heights": {
                 "type": "object"
               },
+              "surfaces": {"type": "array", "items": {"type": "object", "required": ["rect", "surface"], "properties": {"rect": {"type": "array"}, "surface": {"type": "string"}}}}, "style": {"type": "string"},
               "name": {
                 "type": "object",
                 "required": [

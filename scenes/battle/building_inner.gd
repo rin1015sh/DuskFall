@@ -46,10 +46,15 @@ static func busy(m, b: Dictionary) -> Dictionary:
 	return out
 
 
+## 땅속 층(제 양식을 적은 층은 그 양식대로)
+static func _dug(b: Dictionary) -> bool:
+	return int(b["data"].get("storey", 0)) < 0 and not bool(b["data"].get("styled", false))
+
+
 static func wall(m, b: Dictionary, x0: float, x1: float, y0: float, y1: float, z: float, row: int) -> void:
 	var st: Dictionary = b["style"]
-	var cellar := int(b["data"].get("storey", 0)) < 0
-	var kind := "cellar" if cellar else String(b["data"].get("style", "cottage"))
+	var cellar := _dug(b)
+	var kind := "cellar" if cellar or String(b["data"].get("style", "")) == "sewer" else String(b["data"].get("style", "cottage"))
 	var trim: String = "timber" if kind in ["manor", "cellar"] else String(st["trim"])
 	var w := x1 - x0
 	var h := y1 - y0
@@ -136,8 +141,8 @@ static func _skin(m, b: Dictionary, kind: String, key: String, zone: int, x0: fl
 ## 문 위 인방: 옆 벽과 같은 바탕·돌림 + 문틀 도리
 static func lintel(m, b: Dictionary, x0: float, x1: float, y0: float, y1: float, z: float, row: int) -> void:
 	var st: Dictionary = b["style"]
-	var cellar := int(b["data"].get("storey", 0)) < 0
-	var kind := "cellar" if cellar else String(b["data"].get("style", "cottage"))
+	var cellar := _dug(b)
+	var kind := "cellar" if cellar or String(b["data"].get("style", "")) == "sewer" else String(b["data"].get("style", "cottage"))
 	var trim: String = "timber" if kind in ["manor", "cellar"] else String(st["trim"])
 	var zone := int(b.get("zone", {}).get(Vector2i(floori((x0 + x1) * 0.5), row + 1), 0))
 	_skin(m, b, kind, "masonry" if cellar else String(st["inner"]), zone, x0, x1, y0, y1, z, 0.9)

@@ -238,53 +238,54 @@ func _p_constellation(p: Dictionary) -> void:
 		last = c
 
 
-## 성벽 면에 매달린 집 {x, z(벽면), y(바닥), w, "h", "d", "roof": 지붕 재질 색, "key", "lit"} — 버팀목 위에 얹힌 회벽 방, 남쪽 박공
+## 성벽 앞에 기둥으로 받친 집 {x, z(벽면), y(바닥), w, "h", "d", "ground": 기둥이 딛는 땅 높이, "key", "lit"} — 외쪽 지붕이 벽에 기댄다(2026-12-29 — 벽에 박힌 박공을 고침)
 func _p_hanger(p: Dictionary) -> void:
 	var x := float(p["x"])
 	var z := float(p["z"])
 	var y := float(p["y"])
 	var w := float(p["w"]) * 0.5
-	var h := float(p.get("h", 1.9))
+	var h := float(p.get("h", 1.7))
 	var d := float(p.get("d", 1.5))
+	var ground := float(p.get("ground", 2.0))
 	var wood := Color(0.62, 0.52, 0.44)
 	var wall: Color = [Color(0.95, 0.88, 0.74), Color(0.86, 0.74, 0.62), Color(0.78, 0.82, 0.78)][absi(roundi(x)) % 3]
-	var rc: Color = {"shingle": Color(0.72, 0.5, 0.4), "tile": Color(0.98, 0.46, 0.36), "slate": Color(0.5, 0.62, 0.78), "thatch": Color(1.0, 0.86, 0.56)}[p.get("key", "shingle")]
-	_box("planks", Vector3(x, y - 0.08, z + d * 0.5), Vector3(w + 0.12, 0.09, d * 0.5 + 0.1), Basis(), wood, "planks")
-	_box("plaster", Vector3(x, y + h * 0.5, z + d * 0.5), Vector3(w, h * 0.5, d * 0.5), Basis(), wall, "plaster")
+	var rc: Color = {"shingle": Color(0.72, 0.5, 0.4), "tile": Color(0.8, 0.5, 0.42), "slate": Color(0.5, 0.62, 0.78), "thatch": Color(1.0, 0.86, 0.56)}[p.get("key", "shingle")]
 	var f := z + d + 0.02
+	_box("planks", Vector3(x, y - 0.1, z + d * 0.5 + 0.1), Vector3(w + 0.22, 0.1, d * 0.5 + 0.2), Basis(), wood, "planks")
+	_box("plaster", Vector3(x, y + h * 0.5, z + d * 0.5), Vector3(w, h * 0.5, d * 0.5), Basis(), wall, "plaster")
 	var n := maxi(1, roundi(w * 2.0 / 1.3))
-	for i in n + 1:  # 뼈대
-		_box("planks", Vector3(lerpf(x - w, x + w, float(i) / n), y + h * 0.5, f), Vector3(0.07, h * 0.5, 0.05), Basis(), wood * 0.8, "planks")
-	for k: float in [0.04, 0.5, 0.97]:
+	for i in n + 1:  # 뼈대와 땅까지 내려온 기둥·가새
+		var bx := lerpf(x - w, x + w, float(i) / n)
+		_box("planks", Vector3(bx, y + h * 0.5, f), Vector3(0.07, h * 0.5, 0.05), Basis(), wood * 0.8, "planks")
+		_box("planks", Vector3(bx, (y - 0.2 + ground) * 0.5, z + d), Vector3(0.1, (y - 0.2 - ground) * 0.5, 0.1), Basis(), wood * 0.75, "planks")
+		_box("block_top", Vector3(bx, ground + 0.08, z + d), Vector3(0.18, 0.1, 0.18), Basis(), Color(0.8, 0.8, 0.8), "block_top")
+		if i < n:
+			var nx := lerpf(x - w, x + w, (i + 1.0) / n)
+			var a := Vector3(bx if i % 2 == 0 else nx, ground + 0.3, z + d)
+			var b := Vector3(nx if i % 2 == 0 else bx, y - 0.25, z + d)
+			_box("planks", (a + b) * 0.5, Vector3(0.05, 0.05, a.distance_to(b) * 0.5), Basis.looking_at((b - a).normalized(), Vector3.BACK), wood * 0.62, "planks")
+	for k: float in [0.04, 0.45, 0.97]:
 		_box("planks", Vector3(x, y + h * k, f), Vector3(w, 0.06, 0.05), Basis(), wood * 0.8, "planks")
-	for i in n:  # 창
-		var c := Vector3(lerpf(x - w, x + w, (i + 0.5) / n), y + h * 0.73, f + 0.02)
+	for i in n:  # 창과 덧문
+		var c := Vector3(lerpf(x - w, x + w, (i + 0.5) / n), y + h * 0.7, f + 0.02)
 		_box("planks", c, Vector3(0.27, 0.27, 0.03), Basis(), wood * 0.7, "planks")
 		var gk := "glass_lit" if bool(p.get("lit", false)) and i % 2 == 0 else "glass"
 		_box(gk, c + Vector3(0, 0, 0.03), Vector3(0.2, 0.2, 0.01), Basis(), Color.WHITE, gk)
-	for i in n + 1:  # 버팀목
-		var bx := lerpf(x - w + 0.1, x + w - 0.1, float(i) / n)
-		var a := Vector3(bx, y - 0.16, z + d)
-		var b := Vector3(bx, y - 1.5, z + 0.06)
-		var m := (a + b) * 0.5
-		_box("planks", m, Vector3(0.08, 0.08, a.distance_to(b) * 0.5), Basis.looking_at((b - a).normalized(), Vector3.UP), wood * 0.72, "planks")
-	# 지붕: 남쪽 박공 — 두 비탈과 앞 세모
-	var rise := w * 0.85
-	var e := 0.28
-	var top0 := Vector3(x, y + h + rise, z - 0.1)
-	var top1 := Vector3(x, y + h + rise, f + e)
-	for s: float in [-1.0, 1.0]:
-		var lo0 := Vector3(x + s * (w + e), y + h - e * 0.8, z - 0.1)
-		var lo1 := Vector3(x + s * (w + e), y + h - e * 0.8, f + e)
-		var tone := 1.15 if s < 0.0 else 0.95
-		for k in 5:  # 너와 줄: 줄마다 밝기가 조금씩 다르고 아래 끝이 들린다
-			var t0 := k / 5.0
-			var t1 := (k + 1) / 5.0
-			var up := Vector3(0, 0.05, 0)
-			var c := rc * tone * (0.86 + 0.07 * ((k * 3 + absi(roundi(x))) % 4))
-			c.a = 1.0
-			_quad1("planks", lo0.lerp(top0, t0) + up, lo1.lerp(top1, t0) + up, lo1.lerp(top1, t1), lo0.lerp(top0, t1), Vector3(s * 0.25, 0.95, 0.2), c)
-			_quad1("planks", lo0.lerp(top0, t0) - up, lo1.lerp(top1, t0) - up, lo1.lerp(top1, t0) + up, lo0.lerp(top0, t0) + up, Vector3(s, 0.1, 0), rc * tone * 0.4)
-		_quad1("planks", lo1, top1, top1 - Vector3(0, 0.2, 0), lo1 - Vector3(0, 0.2, 0), Vector3(0, 0, 1), wood)
-	_tri("plaster", Vector3(x - w, y + h, f), Vector3(x + w, y + h, f), Vector3(x, y + h + rise, f), Vector3(0, 0, 1), wall, wall, wall * 0.9)
-	_box("planks", Vector3(x, y + h + rise * 0.4, f + 0.03), Vector3(0.06, rise * 0.4, 0.03), Basis(), wood * 0.8, "planks")
+	# 외쪽 지붕: 벽에서 남쪽 처마로 내려온다 — 너와 다섯 줄
+	var hi := y + h + 0.42 + d * 0.32
+	var ro := w + 0.26
+	for k in 5:
+		var t0 := k / 5.0
+		var t1 := (k + 1) / 5.0
+		var z0 := lerpf(z - 0.02, f + 0.34, t0)
+		var z1 := lerpf(z - 0.02, f + 0.34, t1) + 0.05
+		var y0 := lerpf(hi, y + h - 0.06, t0)
+		var y1 := lerpf(hi, y + h - 0.06, t1) + 0.05
+		var c := rc * (0.9 + 0.07 * ((k * 3 + absi(roundi(x))) % 4))
+		c.a = 1.0
+		_quad1("planks", Vector3(x - ro, y0, z0), Vector3(x + ro, y0, z0), Vector3(x + ro, y1, z1), Vector3(x - ro, y1, z1), Vector3(0, 0.9, 0.4), c)
+		_quad1("planks", Vector3(x - ro, y1, z1), Vector3(x + ro, y1, z1), Vector3(x + ro, y1 - 0.12, z1), Vector3(x - ro, y1 - 0.12, z1), Vector3(0, 0, 1), rc * 0.45)
+	_box("block_top", Vector3(x, hi + 0.03, z + 0.06), Vector3(ro, 0.07, 0.09), Basis(), Color(0.75, 0.75, 0.75), "block_top")  # 벽에 물린 물끊기
+	for s: float in [-1.0, 1.0]:  # 옆 세모 벽
+		_tri("plaster", Vector3(x + s * w, y + h, z), Vector3(x + s * w, y + h, f), Vector3(x + s * w, hi - 0.1, z), Vector3(s, 0, 0), wall, wall, wall * 0.9)
+	_box("masonry", Vector3(x + w * 0.55, hi + 0.18, z + d * 0.34), Vector3(0.16, 0.42, 0.16), Basis(), Color(0.8, 0.8, 0.8), "block_top")  # 굴뚝

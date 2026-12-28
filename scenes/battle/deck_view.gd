@@ -95,6 +95,8 @@ func _build(e: Dictionary) -> void:
 	var kind := str(e["d"].get("kind", "planks"))
 	if kind == "dial":
 		_dial(e)
+	elif kind == "none":
+		pass  # 그림은 movers가(별배 갑판)
 	elif kind != "planks":
 		_piece(e, kind)
 	else:
