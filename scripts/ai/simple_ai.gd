@@ -13,6 +13,7 @@ const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
 
 
 const Tactics := preload("res://scripts/ai/tactics.gd")
+const MonsterTricks := preload("res://scripts/ai/monster_tricks.gd")
 const ZoneEscape := preload("res://scripts/rules/zone_escape.gd")
 const FloorLinks := preload("res://scripts/rules/floor_links.gd")
 
@@ -305,7 +306,8 @@ static func monster_turn(world: Dictionary, m: Node) -> void:
 		var did := false
 		# 재충전 능력(내성 행동) 먼저
 		for a: Dictionary in MF.actions(m):
-			if a["type"] == "save" and int(m.cooldowns.get(a["id"], 0)) == 0 and not a.get("replaces_attack", false) and not a.get("steals_name", false):
+			if a["type"] == "save" and int(m.cooldowns.get(a["id"], 0)) == 0 and not a.get("replaces_attack", false) and not a.get("steals_name", false) \
+					and (not a.get("needs_held", false) or MonsterTricks.holds(m, foe)):
 				var rng: Variant = a.get("range_tiles", 1)
 				var base_rng: int = mini(int(rng) if typeof(rng) != TYPE_ARRAY else int(rng[0]), 12)  # 사거리 상한 12칸(BG3 18m)
 				if CombatMonster.from_self(a):
@@ -492,6 +494,8 @@ static func _monster_bonus(world: Dictionary, m: Node, phase: String = "end") ->
 	var grid: Node = world["grid"]
 	var foe := _nearest_foe(world, m)
 	if foe == null:
+		return
+	if MonsterTricks.use(world, m, phase, Tactics.pick_target(world, m) if phase == "start" else foe):
 		return
 	for b: Dictionary in m.get_meta("monster", {}).get("bonus_actions", []):
 		if phase == "start" and str(b.get("move", "")) == "half_toward_enemy" and grid.distance_between(m, foe) > 1:

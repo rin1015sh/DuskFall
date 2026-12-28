@@ -4,6 +4,7 @@ extends Node
 ## 순서가 이어진 아군(party)은 공유 턴으로 묶여 원하는 순서로 행동한다.
 ## 턴은 바깥(화면·AI·테스트)이 end_turn으로 끝낸다.
 
+const MonsterTraits := preload("res://scripts/rules/monster_traits.gd")
 const Boss := preload("res://scripts/rules/boss.gd")
 const Arena := preload("res://scripts/rules/arena.gd")
 const CaveIn := preload("res://scripts/rules/cave_in.gd")
@@ -198,6 +199,7 @@ func start_combat(zone_id: String, surprised: Array = [], extra: Array = []) -> 
 	Encounters.combat_start(world)  # 난이도 수치·증원 예고
 	HoldOut.combat_start(world)  # 버티기 알림
 	load("res://scripts/rules/vows.gd").combat_start(world, order)  # 마지막 밤의 약속
+	MonsterTraits.combat_start(order)
 	EventBus.on_combat_start.emit()
 	for c: Node in order:
 		load("res://scripts/rules/item_traits.gd").fire("combat_start", c)
@@ -268,6 +270,7 @@ func end_combat(outcome: String = "victory") -> void:
 	load("res://scripts/rules/name_theft.gd").finish(world)
 	if outcome == "victory" and world.has("xp"):
 		load("res://scripts/rules/progression.gd").award_defeated(world, order)
+	MonsterTraits.combat_end(order)
 	order.clear()
 	groups.clear()
 	EventBus.on_round_end.emit()
@@ -425,12 +428,15 @@ func begin_turn(c: Node) -> void:
 	load("res://scripts/rules/item_traits.gd").on_turn_start(c)
 	if mode == "combat":
 		load("res://scripts/rules/name_theft.gd").turn_start(world, c)  # 이름을 부르는 왕
+		MonsterTraits.turn_start(world, c)  # 다시 떠오르기·공포 오라
 		Boss.turn_start(world, c)  # 예고 공격이 떨어지고 새로 예고한다
 
 
 ## 턴 끝(3단계 턴 순서 4): 턴 종료 효과 → 상태 지속시간 감소. 기습은 첫 턴이 끝나면 풀린다.
 func end_turn(c: Node) -> void:
 	EventBus.on_turn_end.emit(c)
+	if in_combat and c.has_meta("monster"):
+		MonsterTraits.turn_end(world, c)  # 불꽃 오라
 	load("res://scripts/rules/item_traits.gd").fire("turn_end", c)
 	# 분노(원문): 이번 턴에 적을 공격·내성 강요·분노 연장을 하지 않았거나 무력화면 끝난다
 	if c.has_condition("raging") and ((not c.turn.get("rage_kept", false) and not c.has_meta("rage_damaged")) or c.is_incapacitated()):

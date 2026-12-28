@@ -137,7 +137,7 @@ func _pose_key(name: String, t: float) -> String:
 	var length := float(a["length"])
 	var tt := fmod(t, length) if a["loop"] else minf(t, length)
 	var b := _Dots.beat(tt / length) if nm == "idle" and body_kind != "vortex" else int(floorf(tt * BEAST_FPS + 0.0001))
-	return "%s|%d|%d|%.2f" % [nm, b, facing, turn_off()]
+	return "%s|%d|%d|%.2f|%d" % [nm, b, facing, turn_off(), Aloft.beat(t) if aloft else -1]
 
 
 func pose(name: String, t: float) -> void:
@@ -186,6 +186,8 @@ func pose(name: String, t: float) -> void:
 			j["head"].rotation = _rest.get("head", Vector3.ZERO) + Vector3(deg_to_rad(head_x), 0, 0)
 	if nm == "idle" and body_kind != "vortex":  # 소용돌이 정령은 몸 자체가 도는 기둥이라 그대로 돈다
 		_Dots.beast_idle(self, u0)
+	if aloft:
+		Aloft.pose(self, nm, t)
 	Face.place(self, nm)
 	if batch != null:
 		batch.sync()

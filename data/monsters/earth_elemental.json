@@ -117,7 +117,6 @@
       }
     }
   },
-  "source": "SRD 5.2.1",
   "push_immune": false,
   "senses": {
     "darkvision_tiles": 12,
@@ -146,5 +145,18 @@
     "style": "melee",
     "role": "brute"
   },
-  "notes_ko": "땅 미끄러지기(굴착)·공성 괴물은 장치가 없어 생략. 탈진 면역은 탈진이 없어 생략. 달 회합 10레벨 형태."
+  "bonus_actions": [
+    {
+      "id": "earth_glide",
+      "name": {
+        "ko": "땅 미끄러지기",
+        "en": "Earth Glide"
+      },
+      "kind": "bonus_action",
+      "tunnel_tiles": 6,
+      "recharge": "5-6"
+    }
+  ],
+  "notes_ko": "땅 미끄러지기: 붙은 적이 없으면 땅속으로 여섯 칸 안 가장 여린 적 곁에 솟는다(보너스 행동, 3턴마다). 공성 괴물은 장치가 없어 뺐다. 달 회합 10레벨 형태.",
+  "source": "SRD 5.2.1"
 }

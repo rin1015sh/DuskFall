@@ -72,7 +72,6 @@
       }
     }
   },
-  "source": "SRD 5.2.1",
   "senses": {
     "darkvision_tiles": 12
   },
@@ -102,5 +101,37 @@
   "ai": {
     "style": "melee"
   },
-  "notes_ko": "불의 오라·불의 몸·빛·물 약점은 1차 생략(불사르기는 연소). 달 회합 10레벨 형태."
+  "auras": [
+    {
+      "name": {
+        "ko": "불의 오라",
+        "en": "Fire Aura"
+      },
+      "when": "turn_end",
+      "radius_tiles": 2,
+      "damage": [
+        {
+          "dice": "1d10",
+          "damage_type": "fire"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "burning",
+          "turns": 2
+        }
+      ]
+    }
+  ],
+  "when_condition": [
+    {
+      "id": "wet",
+      "damage": {
+        "dice": "1d6",
+        "damage_type": "cold"
+      }
+    }
+  ],
+  "notes_ko": "불의 오라(턴 끝 2칸 1d10 화염, 불이 붙는다). 물에 젖으면 1d6 냉기로 다친다. 불의 몸(틈새 지나기)은 뺐다. 달 회합 10레벨 형태.",
+  "source": "SRD 5.2.1"
 }

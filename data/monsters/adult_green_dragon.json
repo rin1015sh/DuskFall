@@ -126,7 +126,6 @@
       }
     }
   },
-  "source": "SRD 5.2.1",
   "ai": {
     "style": "melee"
   },
@@ -162,5 +161,69 @@
       "uses": 3
     }
   ],
-  "notes_ko": "전설적 저항 3회. 주문 시전·전설적 행동·비행·수영은 1차 생략. 그림은 임시."
+  "fly_tiles": 16,
+  "legendary": {
+    "count": 3,
+    "moves": [
+      {
+        "id": "noxious_miasma",
+        "name": {
+          "ko": "독한 안개",
+          "en": "Noxious Miasma"
+        },
+        "type": "save",
+        "ability": "con",
+        "dc": 17,
+        "range_tiles": 12,
+        "area": {
+          "shape": "sphere",
+          "radius_tiles": 4
+        },
+        "fail": [
+          {
+            "type": "damage",
+            "dice": "2d6",
+            "damage_type": "poison"
+          },
+          {
+            "type": "apply_condition",
+            "id": "miasma",
+            "turns": 1
+          }
+        ]
+      },
+      {
+        "id": "mind_invasion",
+        "name": {
+          "ko": "정신 침범",
+          "en": "Mind Invasion"
+        },
+        "type": "save",
+        "ability": "wis",
+        "dc": 17,
+        "range_tiles": 12,
+        "fail": [
+          {
+            "type": "damage",
+            "dice": "4d8",
+            "damage_type": "psychic"
+          }
+        ],
+        "success": [
+          {
+            "type": "damage",
+            "dice": "4d8",
+            "damage_type": "psychic",
+            "scale": 0.5
+          }
+        ]
+      }
+    ],
+    "actions": [
+      "rend"
+    ],
+    "move": true
+  },
+  "notes_ko": "전설적 저항 3회, 전설적 행동 3(BG3 명예 모드처럼 다른 이의 턴 끝에). 싸움이 시작되면 떠오르고, 넘어지거나 묶이면 떨어진다. 정신 가시는 전설적 행동(정신 침범)으로만. 독 안개는 AC −2까지. 수영은 뺐다.",
+  "source": "SRD 5.2.1"
 }

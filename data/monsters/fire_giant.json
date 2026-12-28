@@ -124,7 +124,6 @@
       }
     }
   },
-  "source": "SRD 5.2.1",
   "ai": {
     "style": "melee"
   },
@@ -143,5 +142,6 @@
     "perception": 6
   },
   "push_immune": true,
-  "notes_ko": "망치 던지기: 3칸 밀고 다음 공격 불리. 그림은 임시."
+  "notes_ko": "망치 던지기: 세 칸 밀고 다음 공격 불리.",
+  "source": "SRD 5.2.1"
 }

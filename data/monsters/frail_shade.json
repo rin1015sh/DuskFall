@@ -87,7 +87,6 @@
       }
     }
   },
-  "source": "original",
   "senses": {
     "darkvision_tiles": 12
   },
@@ -110,5 +109,8 @@
     "style": "melee"
   },
   "push_immune": true,
-  "notes_ko": "주술 칼날의 망령(BG3 수치): 움직이지 못하고 12칸 안을 노린다. 피해에 부른 이의 매력, 임시 HP는 부른 이 레벨 절반. BG3의 비마법 물리 저항과 '뒤에 있다' 반응은 뺐다."
+  "hover": true,
+  "fly_tiles": 1,
+  "notes_ko": "주술 칼날의 망령(BG3 수치): 움직이지 못하고 12칸 안을 노린다. 피해에 부른 이의 매력, 임시 HP는 부른 이 레벨 절반. BG3의 비마법 물리 저항과 '뒤에 있다' 반응은 뺐다.",
+  "source": "original"
 }

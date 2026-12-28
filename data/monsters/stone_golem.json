@@ -116,7 +116,6 @@
       }
     }
   },
-  "source": "SRD 5.2.1",
   "ai": {
     "style": "melee",
     "role": "brute"
@@ -152,5 +151,28 @@
       }
     }
   ],
-  "notes_ko": "마법 저항: 주문 내성 유리. 감속 주문(보너스 행동)은 1차 생략."
+  "bonus_actions": [
+    {
+      "id": "slow",
+      "name": {
+        "ko": "감속",
+        "en": "Slow"
+      },
+      "kind": "bonus_action",
+      "type": "save",
+      "ability": "wis",
+      "dc": 17,
+      "range_tiles": 8,
+      "recharge": "5-6",
+      "fail": [
+        {
+          "type": "apply_condition",
+          "id": "slowed",
+          "turns": 3
+        }
+      ]
+    }
+  ],
+  "notes_ko": "마법 저항: 주문 내성 유리. 감속(재충전 5~6 → 3턴)은 보너스 행동, 한 명에게.",
+  "source": "SRD 5.2.1"
 }

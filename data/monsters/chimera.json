@@ -159,7 +159,25 @@
       "wing_color": "#6a4a32",
       "horn_color": "#d8cbb0",
       "anatomy": {
-        "skull": "lion", "side_heads": [{"skull": "bovine", "skin": "#d8d0c0", "skin2": "#f0e8d8", "horn_color": "#6a5a44", "eye_color": "#d8b040", "side": -1}, {"skull": "dragon", "skin": "#a03a28", "skin2": "#d88a50", "horn_color": "#3a2a24", "eye_color": "#f0c030", "side": 1}],
+        "skull": "lion",
+        "side_heads": [
+          {
+            "skull": "bovine",
+            "skin": "#d8d0c0",
+            "skin2": "#f0e8d8",
+            "horn_color": "#6a5a44",
+            "eye_color": "#d8b040",
+            "side": -1
+          },
+          {
+            "skull": "dragon",
+            "skin": "#a03a28",
+            "skin2": "#d88a50",
+            "horn_color": "#3a2a24",
+            "eye_color": "#f0c030",
+            "side": 1
+          }
+        ],
         "feet": "claw",
         "tail": "tuft",
         "body": [
@@ -168,7 +186,6 @@
       }
     }
   },
-  "source": "SRD 5.2.1",
   "ai": {
     "style": "melee",
     "role": "brute"
@@ -187,5 +204,7 @@
   "skills": {
     "perception": 8
   },
-  "notes_ko": "비행 생략. 물기는 유리하면 4d6+4(extra_if_advantage). 화염 숨결은 손톱 대신이 아니라 따로(재충전 5~6 → 3턴)."
+  "fly_tiles": 12,
+  "notes_ko": "싸움이 시작되면 떠오른다. 물기는 유리하면 4d6+4(extra_if_advantage). 화염 숨결은 손톱 대신이 아니라 따로(재충전 5~6 → 3턴).",
+  "source": "SRD 5.2.1"
 }

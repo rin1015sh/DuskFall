@@ -644,6 +644,7 @@ func _place_sprite() -> void:
 	_body.position.y = float(int(creature.altitude))
 	if _cutout:
 		_rig.set_facing(facing)
+		_rig.aloft = int(creature.altitude) > 0
 		if Motion.lying(_rig) or _rig.anim in ["rise", "jump"]:
 			pass
 		elif is_moving():

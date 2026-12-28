@@ -33,6 +33,10 @@ static func _monster_effect(world: Dictionary, m: Node, t: Node, e: Dictionary) 
 			var params := {}
 			if e.has("escape_dc"):
 				params["escape_dc"] = int(e["escape_dc"])
+			if e.get("grapple", false):
+				params["grapple"] = true  # 몸으로 붙든 것 — 붙든 이가 죽으면 풀린다(monster_traits.gd release)
+			if e.has("dice"):
+				params["dice"] = str(e["dice"])  # 턴 시작 피해가 상태 정의와 다를 때
 			t.apply_condition(e["id"], int(e.get("turns", -1)), m, params)
 		"advantage":
 			var mod := {"effect": {"type": "advantage", "roll": e["roll"], "side": e["side"], "value": e["value"]}, "source": m.name}

@@ -9,6 +9,7 @@ extends Node3D
 ## 망토, 장갑·건틀릿·팔찌, 장화, 무기(오른손 — 활은 왼손)·방패(왼팔). 안 입은 곳은 맨몸.
 ## 컷아웃 뼈대(cutout_rig.gd)와 같은 창구: apply_look·set_facing·play·anim·dot·canvas_px·height_px·foot_px.
 
+const Aloft := preload("res://scenes/battle/aloft.gd")
 const Cutout := preload("res://scripts/rules/cutout.gd")
 const SHADER := preload("res://scenes/battle/doll.gdshader")
 const SHADER_CLASSIC := preload("res://scenes/battle/doll_classic.gdshader")  # 2026-12-23 전의 4단 음영 — classic_tone(--doll_tone=classic)으로 되돌려 견줌
@@ -525,6 +526,7 @@ func has_anim(name: String) -> bool:
 ## 자세가 지난번과 같으면 관절을 건드리지 않고, 다르면 인형 창을 한 번 다시 그리게 한다(렉 줄이기 2026-11-29 —
 ## 동작은 fps 박자·step으로 끊기니 창을 매 프레임 그릴 필요가 없다).
 var _pose_sig := ""
+var aloft := false  # 떠 있다(actor_view — 날갯짓, aloft.gd)
 
 
 func _pose_key(name: String, t: float) -> String:
@@ -551,7 +553,7 @@ func _pose_key(name: String, t: float) -> String:
 		# 15박자로 끊는다(도트 그림이라 그 사이 움직임은 1도트 안). 서 있기는 interp step이라 위에서 끝난다
 		# 0.15: 넷째 박자 경계(0.267초)를 타격 순간(Vfx.SWING_HIT 0.26초) 바로 앞으로 당겨 맞는 그 프레임에 무기가 닿아 있다
 		q = "f%d" % int(floorf(tt * 15.0 + 0.15))
-	return "%s|%s|%s|%.4f|%d|%.2f" % [nm, q, str(t >= length), _yaw(name, t), facing, _blend_u()]
+	return "%s|%s|%s|%.4f|%d|%.2f|%d" % [nm, q, str(t >= length), _yaw(name, t), facing, _blend_u(), Aloft.beat(t) if aloft else -1]
 
 
 ## 화면 밖·안 보이는 캐릭터는 자세를 바꾸지 않고 창도 다시 그리지 않는다(렉 줄이기 3차 — actor_view가 매 프레임 정함).
@@ -622,6 +624,8 @@ func pose(name: String, t: float) -> void:
 		if id.ends_with("_dot"):
 			var px := _sample3(keys[id], tt, true)
 			_Dots.shift(self, id.trim_suffix("_dot"), Vector2(px.x, px.y))
+	if aloft:
+		Aloft.pose(self, name, t)
 	_apply_blend()
 	_Trail.apply(self, name, t)
 	Cloth.apply(self, name, tt, length)

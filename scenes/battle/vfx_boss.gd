@@ -26,6 +26,13 @@ static func on_event(fx: Node, scene: Node, ctx: Dictionary) -> void:
 			if m is Node and scene.views.has(m):
 				fx.area_burst(fam, fx._foot(m), 1.6)
 			fx.shake(0.12)
+		"aura":  # 몬스터 오라에 닿은 칸마다(monster_traits.gd)
+			for c: Vector2i in ctx["cells"]:
+				fx._play("hit_fire" if type == "fire" else "hit_thunder", Contraptions._ground(scene.map_view, c), {"scale": 0.6, "depth": true})
+		"tunnel":  # 땅속으로 파고들어 솟는다
+			fx.shake(0.22)
+			for c: Vector2i in ctx["cells"]:
+				fx.area_burst("thunder", Contraptions._ground(scene.map_view, c), 1.2)
 		"omen":
 			fx.shake(0.1)
 			for c: Vector2i in thin(ctx["cells"], 12):

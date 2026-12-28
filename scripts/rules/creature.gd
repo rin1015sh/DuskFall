@@ -229,6 +229,8 @@ func speed() -> int:
 	if has_flag("speed_zero"):
 		return 0
 	var value := speed_tiles
+	if has_meta("monster"):
+		value = maxi(value, load("res://scripts/rules/monster_traits.gd").fly_speed(self))  # 나는 중이면 비행 속도
 	var mult := 1.0
 	for m in modifier_entries():
 		var e: Dictionary = m["effect"]

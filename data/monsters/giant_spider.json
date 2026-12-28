@@ -91,7 +91,6 @@
       }
     }
   },
-  "source": "SRD 5.2.1",
   "senses": {
     "darkvision_tiles": 12
   },
@@ -99,9 +98,10 @@
     "perception": 2,
     "stealth": 4
   },
-  "notes_ko": "거미줄 속박: 원문은 거미줄(AC 10, HP 5)을 부숴야 풀림 → 1차는 근력 판정 DC 12로 빠져나오기(속박 풀기 행동).",
   "ai": {
     "style": "melee",
     "role": "assassin"
-  }
+  },
+  "notes_ko": "거미줄 속박: 원문은 거미줄(AC 10, HP 5)을 부숴야 풀린다 → 근력·민첩 판정 DC 12로 빠져나온다(속박 풀기 행동).",
+  "source": "SRD 5.2.1"
 }

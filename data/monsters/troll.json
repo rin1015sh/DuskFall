@@ -93,7 +93,6 @@
       }
     }
   },
-  "source": "SRD 5.2.1",
   "senses": {
     "darkvision_tiles": 12
   },
@@ -133,9 +132,10 @@
       "rend"
     ]
   },
-  "notes_ko": "끔찍한 사지(Loathsome Limbs)는 1차 제외(탈진 삭제 — 룰북 4단계).",
   "ai": {
     "style": "melee",
     "role": "brute"
-  }
+  },
+  "notes_ko": "재생(산·화염에 막힘). 끔찍한 사지는 탈진과 함께 뺐다(룰북 4단계).",
+  "source": "SRD 5.2.1"
 }

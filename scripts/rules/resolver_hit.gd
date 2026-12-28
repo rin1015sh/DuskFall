@@ -13,6 +13,9 @@ static func _retaliate(attacker: Node, target: Node, atk: Dictionary, res: Dicti
 	if attacker == target:
 		return
 	var melee := str(atk.get("kind", "")) == "melee" and int(res.get("distance", 1)) <= 1
+	var body: Dictionary = target.get_meta("monster", {}).get("retaliate", {}) if target.has_meta("monster") else {}
+	if melee and not body.is_empty():  # 몸이 뜨겁거나 가시 돋친 몬스터
+		Resolver.apply_damage(attacker, [{"amount": Dice.roll(str(body["dice"]), target.label())["total"], "damage_type": str(body["damage_type"])}], {"attacker": target})
 	for a in target.active_conditions():
 		var r: Dictionary = a["def"].get("retaliate", {})
 		if r.is_empty() or not (melee or r.get("any_range", false)):

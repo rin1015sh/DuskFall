@@ -55,6 +55,40 @@
           "max_size": "medium"
         }
       ]
+    },
+    {
+      "id": "whelm",
+      "name": {
+        "ko": "휘감기",
+        "en": "Whelm"
+      },
+      "type": "save",
+      "ability": "str",
+      "dc": 15,
+      "range_tiles": 1,
+      "recharge": "5-6",
+      "fail": [
+        {
+          "type": "damage",
+          "dice": "4d8+4",
+          "damage_type": "bludgeoning"
+        },
+        {
+          "type": "apply_condition",
+          "id": "whelmed",
+          "turns": -1,
+          "escape_dc": 14,
+          "max_size": "large"
+        }
+      ],
+      "success": [
+        {
+          "type": "damage",
+          "dice": "4d8+4",
+          "damage_type": "bludgeoning",
+          "scale": 0.5
+        }
+      ]
     }
   ],
   "weight_kg": 500,
@@ -73,7 +107,6 @@
       }
     }
   },
-  "source": "SRD 5.2.1",
   "senses": {
     "darkvision_tiles": 12
   },
@@ -101,5 +134,17 @@
   "ai": {
     "style": "melee"
   },
-  "notes_ko": "휘감기(재충전 4~6)·얼어붙음·물의 몸은 1차 생략. 달 회합 10레벨 형태."
+  "when_hurt": [
+    {
+      "types": [
+        "cold"
+      ],
+      "condition": {
+        "id": "frost_stiff",
+        "turns": 1
+      }
+    }
+  ],
+  "notes_ko": "휘감기(재충전 4~6 → 3턴): 물속에 가둔다 — 묶이고 턴 시작마다 2d8. 냉기 피해를 받으면 다음 턴 끝까지 네 칸 느려진다. 물의 몸(틈새 지나기)은 뺐다. 달 회합 10레벨 형태.",
+  "source": "SRD 5.2.1"
 }

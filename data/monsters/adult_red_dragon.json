@@ -126,7 +126,6 @@
       }
     }
   },
-  "source": "SRD 5.2.1",
   "ai": {
     "style": "melee"
   },
@@ -159,5 +158,82 @@
       "uses": 3
     }
   ],
-  "notes_ko": "전설적 저항 3회. 주문 시전·전설적 행동·비행·등반은 1차 생략. 그림은 임시."
+  "fly_tiles": 16,
+  "legendary": {
+    "count": 3,
+    "moves": [
+      {
+        "id": "commanding_presence",
+        "name": {
+          "ko": "굴복시키는 위세",
+          "en": "Commanding Presence"
+        },
+        "type": "save",
+        "ability": "wis",
+        "dc": 20,
+        "range_tiles": 12,
+        "fail": [
+          {
+            "type": "apply_condition",
+            "id": "prone",
+            "turns": -1
+          }
+        ]
+      },
+      {
+        "id": "fiery_rays",
+        "name": {
+          "ko": "불꽃 광선",
+          "en": "Fiery Rays"
+        },
+        "type": "save",
+        "ability": "dex",
+        "dc": 20,
+        "range_tiles": 12,
+        "fail": [
+          {
+            "type": "damage",
+            "dice": "6d6",
+            "damage_type": "fire"
+          }
+        ],
+        "success": [
+          {
+            "type": "damage",
+            "dice": "6d6",
+            "damage_type": "fire",
+            "scale": 0.5
+          }
+        ]
+      }
+    ],
+    "actions": [
+      "rend"
+    ],
+    "move": true
+  },
+  "spellcasting": {
+    "ability": "cha",
+    "dc": 20,
+    "attack": 12,
+    "at_will": [],
+    "uses": [
+      {
+        "id": "scorching_ray",
+        "per_day": 3,
+        "spells": [
+          "scorching_ray"
+        ]
+      },
+      {
+        "id": "fireball",
+        "per_day": 1,
+        "spells": [
+          "fireball"
+        ]
+      }
+    ]
+  },
+  "notes_ko": "전설적 저항 3회, 전설적 행동 3(BG3 명예 모드처럼 다른 이의 턴 끝에). 싸움이 시작되면 떠오르고, 넘어지거나 묶이면 떨어진다. 작열하는 광선(원문 무제한 → 하루 3회)·화염구 1회. 불꽃 광선은 전설적 내성 한 수로 바꿨다. 등반은 비행으로 대신.",
+  "source": "SRD 5.2.1"
 }

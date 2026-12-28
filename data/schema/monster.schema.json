@@ -313,6 +313,10 @@
           "area": {
             "$comment": "범위 내성 행동 {shape: cone·line·sphere, length_tiles·radius_tiles·width_tiles}(용의 숨결)",
             "type": "object"
+          },
+          "needs_held": {
+            "$comment": "이 몬스터가 붙든 상대에게만(삼키기)",
+            "type": "boolean"
           }
         }
       }
@@ -350,6 +354,166 @@
         },
         "move": {
           "type": "boolean"
+        },
+        "moves": {
+          "$comment": "본 턴에는 쓰지 않는 내성 한 수(행동 정의와 같은 모양) — 라운드마다 하나씩",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "type"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "name": {
+                "type": "object",
+                "required": [
+                  "ko",
+                  "en"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "ko": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "en": {
+                    "type": "string"
+                  }
+                }
+              },
+              "type": {
+                "enum": [
+                  "attack",
+                  "save"
+                ]
+              },
+              "kind": {
+                "enum": [
+                  "melee",
+                  "ranged",
+                  "both"
+                ]
+              },
+              "bonus": {
+                "type": "integer"
+              },
+              "reach_tiles": {
+                "type": "integer"
+              },
+              "range_tiles": {
+                "type": [
+                  "array",
+                  "integer"
+                ]
+              },
+              "damage": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "dice",
+                    "damage_type"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "dice": {
+                      "type": "string",
+                      "pattern": "^-?([0-9]+d[0-9]+([+-][0-9]+)?|[0-9]+)$"
+                    },
+                    "damage_type": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "extra_if_advantage": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "dice",
+                    "damage_type"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "dice": {
+                      "type": "string",
+                      "pattern": "^-?([0-9]+d[0-9]+([+-][0-9]+)?|[0-9]+)$"
+                    },
+                    "damage_type": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "on_hit": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "type"
+                  ]
+                }
+              },
+              "ability": {
+                "enum": [
+                  "str",
+                  "dex",
+                  "con",
+                  "int",
+                  "wis",
+                  "cha"
+                ]
+              },
+              "dc": {
+                "type": "integer"
+              },
+              "targets": {
+                "type": "integer"
+              },
+              "fail": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "type"
+                  ]
+                }
+              },
+              "success": {
+                "type": "array"
+              },
+              "steals_name": {
+                "$comment": "실패한 파티원의 이름을 빼앗는다(scripts/rules/name_theft.gd)",
+                "type": "boolean"
+              },
+              "recharge": {
+                "enum": [
+                  "5-6",
+                  "6"
+                ]
+              },
+              "replaces_attack": {
+                "type": "boolean"
+              },
+              "area": {
+                "$comment": "범위 내성 행동 {shape: cone·line·sphere, length_tiles·radius_tiles·width_tiles}(용의 숨결)",
+                "type": "object"
+              },
+              "needs_held": {
+                "type": "boolean"
+              }
+            }
+          }
         }
       }
     },
@@ -764,6 +928,281 @@
         "SRD 5.2.1",
         "original"
       ]
+    },
+    "fly_tiles": {
+      "$comment": "비행 속도(칸) — 싸움이 시작되면 떠오른다(scripts/rules/monster_traits.gd)",
+      "type": "integer",
+      "minimum": 1
+    },
+    "hover": {
+      "$comment": "늘 떠 있다",
+      "type": "boolean"
+    },
+    "auras": {
+      "$comment": "몸 둘레에 늘 퍼지는 것(monster_traits.gd)",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "when",
+          "radius_tiles"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "object",
+            "required": [
+              "ko",
+              "en"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "ko": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "en": {
+                "type": "string"
+              }
+            }
+          },
+          "when": {
+            "enum": [
+              "turn_end",
+              "foe_turn_start"
+            ]
+          },
+          "radius_tiles": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "damage": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "dice",
+                "damage_type"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "dice": {
+                  "type": "string",
+                  "pattern": "^[0-9]+d[0-9]+([+-][0-9]+)?$"
+                },
+                "damage_type": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "save": {
+            "type": "object"
+          },
+          "half": {
+            "type": "boolean"
+          },
+          "once": {
+            "type": "boolean"
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "turns": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "death_burst": {
+      "$comment": "죽을 때 터진다(monster_traits.gd)",
+      "type": "object",
+      "required": [
+        "name",
+        "radius_tiles",
+        "ability",
+        "dc",
+        "damage"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "object",
+          "required": [
+            "ko",
+            "en"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "ko": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "en": {
+              "type": "string"
+            }
+          }
+        },
+        "radius_tiles": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ability": {
+          "type": "string"
+        },
+        "dc": {
+          "type": "integer"
+        },
+        "damage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "dice",
+              "damage_type"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "dice": {
+                "type": "string",
+                "pattern": "^[0-9]+d[0-9]+([+-][0-9]+)?$"
+              },
+              "damage_type": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "turns": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "surface": {
+          "type": "object"
+        }
+      }
+    },
+    "when_hurt": {
+      "$comment": "그 종류의 피해를 받으면 걸리는 상태",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "types",
+          "condition"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "condition": {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "turns": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "when_condition": {
+      "$comment": "그 상태가 걸리면 받는 피해",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "damage"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "damage": {
+            "type": "object",
+            "required": [
+              "dice",
+              "damage_type"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "dice": {
+                "type": "string",
+                "pattern": "^[0-9]+d[0-9]+([+-][0-9]+)?$"
+              },
+              "damage_type": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "retaliate": {
+      "type": "object",
+      "required": [
+        "dice",
+        "damage_type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "dice": {
+          "type": "string",
+          "pattern": "^[0-9]+d[0-9]+([+-][0-9]+)?$"
+        },
+        "damage_type": {
+          "type": "string"
+        }
+      },
+      "$comment": "근접으로 맞힌 이가 받는 피해"
+    },
+    "swallow_release": {
+      "$comment": "한 번에 이만큼 다치면 삼킨 것을 뱉는다",
+      "type": "integer"
     }
   }
 }

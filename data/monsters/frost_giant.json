@@ -76,6 +76,13 @@
       "range_tiles": [
         12,
         12
+      ],
+      "on_hit": [
+        {
+          "type": "apply_condition",
+          "id": "heavy_step",
+          "turns": 1
+        }
       ]
     }
   ],
@@ -115,7 +122,6 @@
       }
     }
   },
-  "source": "SRD 5.2.1",
   "ai": {
     "style": "melee"
   },
@@ -134,5 +140,22 @@
     "perception": 3
   },
   "push_immune": true,
-  "notes_ko": "대궁 속도 감소·함성(보너스 행동 임시 HP)은 1차 생략. 그림은 임시."
+  "bonus_actions": [
+    {
+      "id": "war_cry",
+      "name": {
+        "ko": "함성",
+        "en": "War Cry"
+      },
+      "kind": "bonus_action",
+      "recharge": "5-6",
+      "rally": {
+        "temp_hp": 16,
+        "condition": "war_cry",
+        "turns": 1
+      }
+    }
+  ],
+  "notes_ko": "함성(재충전 5~6 → 3턴): 보너스 행동으로 임시 HP 16과 공격 유리. 대궁은 다음 턴 끝까지 두 칸 느리게 한다.",
+  "source": "SRD 5.2.1"
 }

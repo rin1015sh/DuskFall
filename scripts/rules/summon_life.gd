@@ -69,6 +69,7 @@ static func use_up(world: Dictionary, corpse: Node) -> void:
 
 
 static func after_death(t: Node, opts: Dictionary) -> void:
+	load("res://scripts/rules/monster_traits.gd").after_death(t)  # 죽음의 폭발·붙든 것 놓기
 	var rq: Node = EventBus.reaction_queue
 	if rq == null or not is_instance_valid(rq) or not rq.world.has("grid") or not rq.world["grid"].has_creature(t):
 		return

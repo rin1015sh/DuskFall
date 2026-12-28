@@ -126,7 +126,6 @@
       }
     }
   },
-  "source": "SRD 5.2.1",
   "ai": {
     "style": "melee"
   },
@@ -149,5 +148,7 @@
     "perception": 7,
     "stealth": 4
   },
-  "notes_ko": "비행·수영 생략. 그림은 임시."
+  "fly_tiles": 16,
+  "notes_ko": "싸움이 시작되면 떠오르고, 넘어지거나 묶이면 떨어진다. 수영은 뺐다.",
+  "source": "SRD 5.2.1"
 }

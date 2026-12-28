@@ -1,7 +1,8 @@
 extends RefCounted
 ## 전설적 행동(2026-12-24 — SRD 5.2.1 Legendary Actions를 BG3 명예 모드처럼 우두머리에게): 다른 이의 턴이 끝난 직후 우두머리가 한 수 더 둔다.
 ##   왜: 혼자인 우두머리는 네 사람의 턴 사이에 한 번만 움직여 두어 라운드 만에 잡혔다(사람 모형 승률 100%, 남은 HP 80~100%).
-##   몬스터 데이터 "legendary": {"count": 라운드마다 최대, "actions": [행동 id — 앞에서부터 쓸 수 있는 것], "move": 닿는 적이 없으면 속도 절반만큼 다가선다}. 실제 횟수 = min(count, 난이도 legendary).
+##   몬스터 데이터 "legendary": {"count": 라운드마다 최대, "actions": [행동 id — 앞에서부터 쓸 수 있는 것], "move": 닿는 적이 없으면 속도 절반만큼 다가선다,
+##   "moves": [내성 행동 정의 — 본 턴에는 쓰지 않는다. 라운드마다 하나씩 먼저 쓴다]}. 실제 횟수 = min(count, 난이도 legendary).
 ##   한 턴에 한 번, 행동·반응을 쓰지 않는다. 행동 불능이면 못 쓴다. 재충전 행동은 쓰지 않는다(본 턴의 몫).
 
 const Difficulty := preload("res://scripts/rules/difficulty.gd")
@@ -37,6 +38,18 @@ static func _act(world: Dictionary, m: Node) -> Dictionary:
 	var foe: Node = load("res://scripts/ai/tactics.gd").pick_target(world, m)
 	if foe == null:
 		return {}
+	for mv: Dictionary in m.get_meta("monster")["legendary"].get("moves", []):  # 내성 한 수(위압·날갯짓·벌레 떼): 라운드마다 한 번
+		var key := "leg_" + str(mv["id"])
+		if int(m.cooldowns.get(key, 0)) > 0 or not load("res://scripts/ai/simple_ai.gd")._area_ok(world, m, mv, foe):
+			continue
+		var held: Array = mv.get("fail", []).filter(func(e: Dictionary) -> bool: return e["type"] == "apply_condition")
+		if not held.is_empty() and held.all(func(e: Dictionary) -> bool: return foe.has_condition(str(e["id"]))):
+			continue
+		var rs: Dictionary = CombatMonster._monster_save_action(world, m, mv, foe)
+		if rs.get("ok", false):
+			m.cooldowns[key] = 1
+			Dice.log_text("%s — 전설적 행동(%s)" % [m.label(), mv["name"]["ko"]])
+			return rs
 	for id: String in m.get_meta("monster")["legendary"]["actions"]:
 		var a: Dictionary = MF.action(m, id)
 		if a.is_empty() or a.has("recharge") or a["type"] != "attack":

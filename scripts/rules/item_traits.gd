@@ -624,6 +624,7 @@ static func _drain(c: Node, cond: Dictionary, key: String) -> void:
 static func after_damage(target: Node, by_type: Dictionary, total: int, opts: Dictionary) -> void:
 	if total <= 0:
 		return
+	load("res://scripts/rules/monster_traits.gd").after_damage(target, by_type, total, opts)
 	for cond: Dictionary in target.conditions.duplicate():
 		_drain(target, cond, "drain_on_damage")
 	var src: Variant = opts.get("attacker")
@@ -690,6 +691,8 @@ static func tweak_damage(c: Node, w: Dictionary, mod: int) -> int:
 
 ## 상태를 걸었을 때: 건 쪽(inflicted)·걸린 쪽(got_condition) 발동.
 static func after_condition(c: Node, id: String, source: Variant) -> void:
+	if c.has_meta("monster"):
+		load("res://scripts/rules/monster_traits.gd").after_condition(c, id)
 	fire("got_condition", c, {"conds": [id], "foe": source if source is Node else null})
 	if source is Node and source != c:
 		fire("inflicted", source, {"conds": [id], "foe": c, "magic": source.has_meta("casting_spell"),

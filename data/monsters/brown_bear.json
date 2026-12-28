@@ -108,7 +108,6 @@
       }
     }
   },
-  "source": "SRD 5.2.1",
   "senses": {
     "darkvision_tiles": 12
   },
@@ -126,5 +125,6 @@
     "style": "melee",
     "role": "brute"
   },
-  "notes_ko": "등반 속도 30피트는 등반 칸 규칙(climber)이 아니라 생략. 달 회합 야생 형상 형태."
+  "notes_ko": "등반 속도 30피트는 형태의 등반 능력으로 다루지 않는다. 달 회합 야생 형상 형태.",
+  "source": "SRD 5.2.1"
 }

@@ -84,6 +84,43 @@
           "damage_type": "cold"
         }
       ]
+    },
+    {
+      "id": "ice_wall",
+      "name": {
+        "ko": "솟는 얼음 벽",
+        "en": "Ice Wall"
+      },
+      "type": "save",
+      "ability": "dex",
+      "dc": 17,
+      "range_tiles": 12,
+      "recharge": "6",
+      "area": {
+        "shape": "line",
+        "length_tiles": 12,
+        "width_tiles": 2
+      },
+      "fail": [
+        {
+          "type": "damage",
+          "dice": "14d6",
+          "damage_type": "cold"
+        },
+        {
+          "type": "apply_condition",
+          "id": "frost_stiff",
+          "turns": 1
+        }
+      ],
+      "success": [
+        {
+          "type": "damage",
+          "dice": "14d6",
+          "damage_type": "cold",
+          "scale": 0.5
+        }
+      ]
     }
   ],
   "weight_kg": 500,
@@ -130,7 +167,6 @@
       }
     }
   },
-  "source": "SRD 5.2.1",
   "ai": {
     "style": "melee"
   },
@@ -164,5 +200,6 @@
       }
     }
   ],
-  "notes_ko": "얼음 창 명중: 다음 턴 하나만(현혹 — 이동·보너스 행동 막음). 빗나가도 주는 냉기·얼음 벽은 1차 생략. 그림은 임시."
+  "notes_ko": "얼음 창 명중: 다음 턴 하나만(현혹 — 이동·보너스 행동 막음). 얼음 벽(8레벨판)은 벽 대신 여섯 칸 줄로 솟는 얼음 가시로 옮겼다(재충전 6).",
+  "source": "SRD 5.2.1"
 }

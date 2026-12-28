@@ -126,7 +126,6 @@
       }
     }
   },
-  "source": "SRD 5.2.1",
   "ai": {
     "style": "melee"
   },
@@ -159,5 +158,61 @@
       "uses": 3
     }
   ],
-  "notes_ko": "전설적 저항 3회. 주문 시전·전설적 행동·비행·굴착은 1차 생략. 그림은 임시."
+  "fly_tiles": 16,
+  "legendary": {
+    "count": 3,
+    "moves": [
+      {
+        "id": "sonic_boom",
+        "name": {
+          "ko": "음파 폭발",
+          "en": "Sonic Boom"
+        },
+        "type": "save",
+        "ability": "con",
+        "dc": 18,
+        "range_tiles": 12,
+        "area": {
+          "shape": "sphere",
+          "radius_tiles": 2
+        },
+        "fail": [
+          {
+            "type": "damage",
+            "dice": "3d8",
+            "damage_type": "thunder"
+          }
+        ],
+        "success": [
+          {
+            "type": "damage",
+            "dice": "3d8",
+            "damage_type": "thunder",
+            "scale": 0.5
+          }
+        ]
+      }
+    ],
+    "actions": [
+      "rend"
+    ],
+    "move": true
+  },
+  "spellcasting": {
+    "ability": "cha",
+    "dc": 18,
+    "attack": 10,
+    "at_will": [],
+    "uses": [
+      {
+        "id": "shatter",
+        "per_day": 3,
+        "spells": [
+          "shatter"
+        ]
+      }
+    ]
+  },
+  "notes_ko": "전설적 저항 3회, 전설적 행동 3(BG3 명예 모드처럼 다른 이의 턴 끝에). 싸움이 시작되면 떠오르고, 넘어지거나 묶이면 떨어진다. 파쇄(원문 무제한 → 하루 3회). 음파 폭발 = 전설적 파쇄. 은신 비행(투명)과 굴착은 뺐다.",
+  "source": "SRD 5.2.1"
 }

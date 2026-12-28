@@ -2164,7 +2164,7 @@
       "source": "SRD 5.2.1"
     },
     {
-      "id": "infernal_wound",
+      "id": "infernal_wound", "ends_on_heal": true,
       "icon": "bleeding",
       "name": {
         "ko": "지옥의 상처",
@@ -2181,7 +2181,7 @@
           }
         ]
       },
-      "notes_ko": "뿔 악마 꼬리: 턴 시작마다 3d6(원문은 HP 손실·회복으로 닫힘 — 1차는 10턴).",
+      "notes_ko": "뿔 악마 꼬리: 턴 시작마다 3d6(회복하면 닫힌다, 길어도 10턴).",
       "source": "SRD 5.2.1"
     },
     {
@@ -2203,7 +2203,7 @@
       "source": "SRD 5.2.1"
     },
     {
-      "id": "pit_fiend_poison",
+      "id": "pit_fiend_poison", "no_healing": true,
       "icon": "poison",
       "name": {
         "ko": "구덩이 악마의 독",
@@ -5698,6 +5698,12 @@
       "stack": "keep_longest",
       "notes_ko": "이 상태로 죽으면 곰팡이 좀비를 부른 이의 새끼 좀비로 일어난다(summon_life.gd).",
       "source": "original"
-    }
+    },
+    {"id": "swallowed", "icon": "f3_disoriented", "name": {"ko": "삼켜짐", "en": "Swallowed"}, "category": "combat", "stack": "keep_longest", "includes": ["restrained", "blinded"], "held_by_source": true, "hooks": {"on_turn_start": [{"type": "damage", "dice": "6d6", "damage_type": "acid"}]}, "notes_ko": "큰 괴물의 뱃속: 묶이고 눈이 먼 채 턴 시작마다 산 피해. 빠져나오거나 괴물이 한 번에 크게 다치거나 죽으면 풀린다.", "source": "SRD 5.2.1"},
+    {"id": "whelmed", "icon": "snare", "name": {"ko": "물에 갇힘", "en": "Whelmed"}, "category": "combat", "stack": "keep_longest", "includes": ["restrained"], "held_by_source": true, "hooks": {"on_turn_start": [{"type": "damage", "dice": "2d8", "damage_type": "bludgeoning"}]}, "notes_ko": "물의 정령 휘감기: 묶이고 턴 시작마다 2d8. 행동으로 빠져나온다.", "source": "SRD 5.2.1"},
+    {"id": "frost_stiff", "icon": "frost", "name": {"ko": "얼어 굳음", "en": "Frost-Stiffened"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 1, "modifiers": [{"type": "modify", "stat": "speed_tiles", "add": -4}], "notes_ko": "다음 턴 끝까지 이동 −4칸.", "source": "SRD 5.2.1"},
+    {"id": "heavy_step", "icon": "mired", "name": {"ko": "발이 무거움", "en": "Heavy Step"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 1, "modifiers": [{"type": "modify", "stat": "speed_tiles", "add": -2}], "notes_ko": "다음 턴 끝까지 이동 −2칸.", "source": "SRD 5.2.1"},
+    {"id": "miasma", "icon": "poison", "name": {"ko": "독한 안개", "en": "Miasma"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 1, "modifiers": [{"type": "modify", "stat": "ac", "add": -2}], "notes_ko": "다음 턴 끝까지 AC −2.", "source": "SRD 5.2.1"},
+    {"id": "war_cry", "icon": "rally", "name": {"ko": "함성", "en": "War Cry"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 1, "modifiers": [{"type": "advantage", "roll": "attack", "side": "self", "value": "advantage"}], "notes_ko": "다음 턴 끝까지 공격 굴림이 유리.", "source": "SRD 5.2.1"}
   ]
 }

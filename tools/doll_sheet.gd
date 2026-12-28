@@ -127,6 +127,7 @@ func _run() -> void:
 					preload("res://scenes/battle/doll_tools.gd").show(d, anims[ai].trim_prefix("chore_"))
 				var length := float(d.anims().get(anims[ai], {}).get("length", 0.8))
 				d.anim = anims[ai]
+				d.aloft = _arg("aloft", "0") == "1"  # --aloft=1: 떠 있는 자세
 				d.pose(anims[ai], float(times[i]) if not times.is_empty() else length * float(i) / float(nf))
 				vps.append([vp, ai, f, i])
 				dolls.append(d)

@@ -53,7 +53,8 @@
           "type": "apply_condition",
           "id": "restrained",
           "max_size": "medium",
-          "escape_dc": 12
+          "escape_dc": 12,
+          "grapple": true
         }
       ]
     },

@@ -126,7 +126,6 @@
       }
     }
   },
-  "source": "SRD 5.2.1",
   "ai": {
     "style": "melee"
   },
@@ -159,5 +158,71 @@
       "uses": 3
     }
   ],
-  "notes_ko": "전설적 저항 3회. 주문 시전·전설적 행동·비행·수영은 1차 생략. 그림은 임시."
+  "fly_tiles": 16,
+  "legendary": {
+    "count": 3,
+    "moves": [
+      {
+        "id": "cloud_of_insects",
+        "name": {
+          "ko": "벌레 떼",
+          "en": "Cloud of Insects"
+        },
+        "type": "save",
+        "ability": "dex",
+        "dc": 17,
+        "range_tiles": 12,
+        "fail": [
+          {
+            "type": "damage",
+            "dice": "4d10",
+            "damage_type": "poison"
+          }
+        ]
+      },
+      {
+        "id": "frightful_presence",
+        "name": {
+          "ko": "두려운 위용",
+          "en": "Frightful Presence"
+        },
+        "type": "save",
+        "ability": "wis",
+        "dc": 17,
+        "range_tiles": 6,
+        "area": {
+          "shape": "cone",
+          "length_tiles": 6
+        },
+        "fail": [
+          {
+            "type": "apply_condition",
+            "id": "frightened",
+            "turns": 2
+          }
+        ]
+      }
+    ],
+    "actions": [
+      "rend"
+    ],
+    "move": true
+  },
+  "spellcasting": {
+    "ability": "cha",
+    "dc": 17,
+    "attack": 9,
+    "at_will": [],
+    "uses": [
+      {
+        "id": "acid_arrow",
+        "per_day": 3,
+        "spells": [
+          "acid_arrow"
+        ]
+      }
+    ]
+  },
+  "notes_ko": "전설적 저항 3회, 전설적 행동 3(BG3 명예 모드처럼 다른 이의 턴 끝에). 싸움이 시작되면 떠오르고, 넘어지거나 묶이면 떨어진다. 산성 화살(원문 무제한 → 하루 3회). 덮치기 = 전설적 이동 + 할퀴기. 수영은 뺐다.",
+  "source": "SRD 5.2.1"
 }
