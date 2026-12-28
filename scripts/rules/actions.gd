@@ -933,9 +933,19 @@ static func _entity_action(world: Dictionary, c: Node, kind: String, cell: Vecto
 			e["cell"] = cell
 			for tr: Dictionary in world.get("traps", []):
 				if tr["state"] == "armed" and tr.get("found", false) and Vector2i(int(tr["cell"][0]), int(tr["cell"][1])) == cell:
+					_show_hand(c, e)
 					Interact.trigger(world, tr)
 					return {"ok": true, "triggered": true}
 			if not grid.object_at(cell).get("loot", {}).is_empty():
-				return Interact.take_loot(world, c, cell)
+				return Interact.take_loot(world, c, cell, "", _show_hand(c, e))
 			return {"ok": true}
 	return {"ok": false}
+
+
+## 보이지 않던 손이 무언가 건드리면 드러난다(짧은 휴식까지). 건드리기 전에 안 보였으면 true — 이번 짓은 아무도 못 본다.
+static func _show_hand(c: Node, e: Dictionary) -> bool:
+	var was: bool = e.get("unseen", false)
+	if was:
+		e["unseen"] = false
+		c.set_meta("hand_seen", true)
+	return was

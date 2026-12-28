@@ -192,6 +192,18 @@
       "max": "proficiency_bonus",
       "recharge": "long",
       "subclass": "stars"
+    },
+    {
+      "id": "fungal_infestation",
+      "name": {
+        "ko": "곰팡이 감염",
+        "en": "Fungal Infestation"
+      },
+      "max": {
+        "6": 4
+      },
+      "recharge": "long",
+      "subclass": "spores"
     }
   ],
   "features": [
@@ -682,8 +694,11 @@
             "en": "Fungal Infestation"
           },
           "level": 6,
-          "status": "deferred",
-          "notes_ko": "BG3: 반응으로 시체를 곰팡이 좀비로 — 시체·소환 장치가 생기면 넣는다.",
+          "kind": "reaction",
+          "trigger": "enemy_dies_nearby",
+          "range_tiles": 2,
+          "resource": "fungal_infestation",
+          "notes_ko": "BG3: 반응 + 전용 충전(긴 휴식에 4회), 2칸 안에서 적 짐승·인간형이 죽으면 곰팡이 좀비로 일으킨다(긴 휴식까지, 내 편). 좀비가 문 자국(곰팡이 물림)을 단 채 죽은 적은 새끼 좀비가 된다(HP 10, 열 턴).",
           "source": "original"
         },
         {

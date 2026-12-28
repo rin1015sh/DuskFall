@@ -25,5 +25,6 @@ func apply(ctx: Dictionary) -> Dictionary:
 	c.spend_resource("sorcery_points", 3)
 	r["summon"].temp_hp = c.feature_level("hound_of_ill_omen") / 2
 	r["summon"].set_meta("summon_until", "turns")
+	r["summon"].set_meta("summon_turns", 10)
 	t.apply_condition("ill_omen", 10, c)
 	return {"ok": true, "summon": r["summon"]}

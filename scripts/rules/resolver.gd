@@ -739,6 +739,8 @@ static func _hp_zero(target: Node, remainder: int, opts: Dictionary, out: Dictio
 		out["dropped"] = true
 		Dice.log_text("%s 쓰러짐%s" % [target.label(), "(안정)" if target.stable else ""])
 	out["died"] = target.dead
+	if target.dead:
+		load("res://scripts/rules/summon_life.gd").after_death(target, opts)  # 시체에서 일어나는 것(망령·곰팡이 좀비)
 
 
 ## 0 HP에서 피해: 사망 내성 실패 1회, 치명타면 2회. 최대 HP 이상이면 사망. 안정 상태는 풀린다.

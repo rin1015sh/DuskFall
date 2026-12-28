@@ -109,3 +109,5 @@ static func revert(c: Node) -> void:
 	c.remove_meta("wild_shape_saved")
 	c.remove_condition("wild_shaped")
 	Dice.log_text("%s: 원래 모습으로" % c.label())
+	if c.has_meta("shape_spell") and int(c.concentration.get("instance", -1)) == int(c.get_meta("shape_spell")):
+		c.break_concentration("원래 모습으로")  # 주문으로 바꾼 모습(bird_form.gd)

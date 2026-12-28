@@ -195,7 +195,7 @@ func _setup_cutout(c: Node) -> void:
 	add_child(_cut_vp)
 	var Rig := preload("res://scenes/battle/cutout_rig.gd")
 	var Doll := preload("res://scenes/battle/doll_rig.gd")
-	_hk = CUT_K * float(SIZE_K.get(c.size, 1.0)) * float((c.get_meta("art", {}) as Dictionary).get("doll", {}).get("scale", 1.0))  # scale = 아이(스폰 look, 그림만)
+	_hk = CUT_K * float(SIZE_K.get(c.size, 1.0)) * float(Cutout.art_of(c).get("doll", {}).get("scale", 1.0))  # scale = 아이(스폰 look, 그림만)
 	if Rig.pixel and Doll.enabled:
 		# 간이 3D 인형: 자기 세계의 3D를 도트 해상도 창에 찍는다(위에서 본 입체·4방향)
 		_rig = (preload("res://scenes/battle/beast_rig.gd") if Cutout.is_beast(lk) else Doll).new()  # 짐승·괴물 몸(2026-12-05)
@@ -215,6 +215,7 @@ func _setup_cutout(c: Node) -> void:
 		_rig.smooth = true
 	_rig.anim_t = float(absi(hash(str(c.name))) % 32) * 0.1  # 여럿이 한 박자로 숨 쉬지 않게
 	_look_k = look_key(c)
+	_shaped = c.has_meta("beast_form")
 	_cut_vp.size = _rig.canvas_px()
 	sprite.texture = _cut_vp.get_texture()
 	_cutout = true
@@ -226,6 +227,10 @@ func _setup_cutout(c: Node) -> void:
 
 
 func _exit_tree() -> void:
+	_unhook()
+
+
+func _unhook() -> void:
 	for pair: Array in [[EventBus.on_after_attack_roll, _on_attack_anim], [EventBus.on_spell_cast, _on_cast_anim], [EventBus.on_damage_taken, _on_hit_anim],
 			[EventBus.on_weapon_action, _on_weapon_action]]:
 		if (pair[0] as Signal).is_connected(pair[1]):
@@ -556,6 +561,9 @@ var _look_wait := false
 
 func _change_look() -> void:
 	var lk := preload("res://scripts/rules/cutout.gd").look(creature)
+	if creature.has_meta("beast_form") != _shaped:
+		_reshape()
+		return
 	var swap: bool = _on_screen() and _rig.anim == "idle" and _has_anim("equip") and lk.get("weapon", {}) != _rig.look.get("weapon", {})
 	if not swap or creature.has_meta("monster"):
 		_look_wait = false
@@ -564,6 +572,18 @@ func _change_look() -> void:
 	_look_wait = true
 	_rig.play("equip")
 	get_tree().create_timer(Motion.EQUIP_SWAP).timeout.connect(_flush_look)
+
+
+## 변신·되돌아옴: 사람 인형과 짐승 인형은 뼈대가 다르다 — 인형을 통째로 새로 짓는다
+var _shaped := false
+
+
+func _reshape() -> void:
+	_look_wait = false
+	_unhook()
+	_cut_vp.queue_free()
+	_setup_cutout(creature)
+	preload("res://scenes/kit/kit3d.gd").setup_sprite(sprite, _k / V.T)
 
 
 func _flush_look() -> void:
@@ -579,7 +599,7 @@ var _look_k := -1
 static func look_key(c: Node) -> int:
 	if c.has_meta("monster"):
 		return hash(["m", c.get_meta("monster"), c.get_meta("doll_set", "melee"), (c.get_meta("art", {}) as Dictionary).size()])
-	return hash([c.equipment, c.active_set, c.weapon_sets, c.species_id, c.class_id, preload("res://scripts/rules/cutout.gd").appearance_of(c), c.get_meta("shield", false)])
+	return hash([c.equipment, c.active_set, c.weapon_sets, c.species_id, c.class_id, preload("res://scripts/rules/cutout.gd").appearance_of(c), c.get_meta("shield", false), c.get_meta("beast_form", "")])
 
 
 ## 불러오기 등으로 칸이 순간 바뀌었을 때 걷지 않고 바로 놓는다.

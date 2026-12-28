@@ -3,6 +3,7 @@ extends RefCounted
 ## BG3의 두 단계(재료 → 추출물 → 물약)를 한 단계로 줄였다. 어디서나, 전투 밖에서만. 시간은 들지 않는다.
 ## 제조법은 그 재료 하나라도 손에 넣어 본 적이 있으면 안다(world.brewed = 본 재료들). 재료는 파티 모두의 소지품에서, 캠프에서는 보관함에서도 쓴다.
 
+const DOUBLE_DC := 15  # 능력 태그 double_brew: 의학 판정
 const Interact := preload("res://scripts/rules/interact.gd")
 
 
@@ -53,6 +54,9 @@ static func make(world: Dictionary, id: String, c: Node) -> Dictionary:
 					world["stash"][m] = left
 				else:
 					world["stash"].erase(m)
-	Interact.give(world, id, 1, c)
+	var n := 1
+	if c != null and c.has_cap("double_brew") and load("res://scripts/rules/resolver.gd").ability_check(c, "wis", DOUBLE_DC, {"skill": "medicine"})["success"]:
+		n = 2  # 실험적 연금술(BG3): 의학 판정에 성공하면 두 개
+	Interact.give(world, id, n, c)
 	Interact.Goals.notice(world, "craft", ["brew"])
-	return {"ok": true, "item": id}
+	return {"ok": true, "item": id, "count": n}

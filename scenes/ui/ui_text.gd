@@ -165,6 +165,7 @@ const TEXT := {
 	"pick_do_dc": {"ko": "훔친다 (난이도 %d, %d%%)", "en": "Take it (DC %d, %d%%)"},
 	"craft_open": {"ko": "재료 섞기", "en": "Alchemy"},
 	"craft_title": {"ko": "연금술", "en": "Alchemy"},
+	"craft_double": {"ko": "솜씨가 좋았다. 두 병이 나왔다.", "en": "Clean work. It came to two."},
 	"craft_hint": {"ko": "판정 없이 만든다. 손에 넣어 본 재료의 제조법만 보인다.", "en": "No roll needed. You know a recipe once you've held one of its ingredients."},
 	"craft_do": {"ko": "만들기", "en": "Make"},
 	"craft_lack": {"ko": "재료가 모자란다", "en": "Not enough ingredients"},

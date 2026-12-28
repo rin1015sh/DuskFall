@@ -26,7 +26,7 @@ const FX := {
 	"healing_radiance": ["st_glow_holy", false], "natures_wrath": ["st_vines", false], "abjured": ["st_fear", true], "countercharm": ["st_glow_arcane", false],
 	"inquisitors_might": ["st_glow_lightning", false], "vow_of_enmity": ["st_mark", true], "righteous_clarity": ["st_glow_holy", false],
 	"champion_challenged": ["st_mark_holy", true], "spiteful_suffering": ["st_cursed", true], "tides_of_chaos": ["st_glow_arcane", false],
-	"surge_blur": ["st_glow_arcane", false], "surge_shield": ["st_glow_arcane", false], "ill_omen": ["st_fear", true], "hexblades_curse": ["st_cursed", true],
+	"surge_blur": ["st_glow_arcane", false], "surge_shield": ["st_glow_arcane", false], "ill_omen": ["st_fear", true], "crawling_gnaw": ["st_poisoned", false], "hexblades_curse": ["st_cursed", true],
 	"divine_sense_active": ["st_glow_holy", false], "branded": ["st_mark_holy", true], "jolted": ["st_confused", true], "rime_mantle": ["st_glow_cold", false],
 	"challenged_duel": ["st_mark", true], "maddened": ["st_confused", true], "enthralled": ["st_charmed", true], "phantasm": ["st_fear", true],
 	"zealous": ["st_glow_fire", false], "thunder_echo": ["st_glow_lightning", false], "heated": ["st_glow_fire", false], "asleep": ["st_sleep", true],

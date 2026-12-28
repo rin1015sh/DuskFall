@@ -322,8 +322,10 @@
             "en": "Sleight Hand"
           },
           "level": 3,
-          "status": "deferred",
-          "notes_ko": "BG3: 마법사의 손이 보이지 않고 오래 간다 — 손 투명은 표시 장치가 없어 1차 보류.",
+          "caps": [
+            "lasting_hand"
+          ],
+          "notes_ko": "BG3: 마법사의 손이 긴 휴식까지 남고, 무언가 건드리기 전에는 보이지 않는다 — 그 첫 손질은 아무도 못 본다(주인 있는 상자도). 드러난 손은 짧은 휴식 뒤에 다시 보이지 않는다.",
           "source": "original"
         },
         {
@@ -382,8 +384,15 @@
             "en": "False Identity"
           },
           "level": 9,
-          "status": "deferred",
-          "notes_ko": "BG3: 모습을 바꾼 새 신분(긴 휴식까지) — 겉모습만 바뀌어 대화 장치가 생기면 넣는다.",
+          "kind": "action",
+          "script": "ki_spell",
+          "spell": "disguise_self",
+          "ability": "int",
+          "target": "self",
+          "icon": "statuses/invisible.webp",
+          "glyph": "mask",
+          "explore": true,
+          "notes_ko": "BG3: 행동, 긴 휴식까지 다른 사람 행세를 한다. 변장 주문과 같은 효과(대화 표시 변장, 도둑질을 들켜도 누군지 모른다) — 슬롯 없이 몇 번이고.",
           "source": "original"
         }
       ]

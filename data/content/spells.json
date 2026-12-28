@@ -16699,6 +16699,47 @@
         "family": "conjuration"
       },
       "script": "twin_gate"
+    },
+    {
+      "id": "bird_form",
+      "name": {
+        "ko": "새 모습",
+        "en": "Bird Form"
+      },
+      "level": 4,
+      "school": "transmutation",
+      "classes": [],
+      "granted_by": [],
+      "cast": {
+        "cost": "action",
+        "ritual": false,
+        "explore_only": false
+      },
+      "range": {
+        "type": "self"
+      },
+      "area": null,
+      "duration": {
+        "type": "turns",
+        "turns": 5
+      },
+      "concentration": true,
+      "components": {
+        "verbal": true,
+        "somatic": true,
+        "material_cost_gp": 0,
+        "consumed": false
+      },
+      "effects": {},
+      "script": "bird_form",
+      "game_status": "included",
+      "notes_ko": "변환술 10레벨 기능이 슬롯 없이 쓴다(BG3): 어치로 변신, 집중 5턴, 비행. 주문 목록에는 없다.",
+      "review": false,
+      "source": "original",
+      "icon": {
+        "glyph": "wing",
+        "family": "transmutation"
+      }
     }
   ]
 }

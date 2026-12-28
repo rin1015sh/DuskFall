@@ -7,6 +7,7 @@ const Alchemy := preload("res://scripts/rules/alchemy.gd")
 
 var sheet: Control
 var picked := ""
+var made := 0  # 방금 나온 개수(둘이면 한마디)
 
 
 static func ready_for(world: Dictionary) -> bool:
@@ -140,6 +141,8 @@ func _detail(world: Dictionary, list: Array) -> Control:
 	var gap := Control.new()
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(gap)
+	if made > 1:
+		v.add_child(_line(UiText.t("craft_double"), S.GOLD, 14))
 	v.add_child(_line(UiText.t("craft_hint"), S.TEXT_DIM, 12))
 	return v
 
@@ -147,6 +150,7 @@ func _detail(world: Dictionary, list: Array) -> Control:
 func _make() -> void:
 	var r := Alchemy.make(sheet.world, picked, sheet.creature)
 	Sfx.play("drink" if r["ok"] else "ui_denied")
+	made = int(r.get("count", 0))
 	_build()
 
 

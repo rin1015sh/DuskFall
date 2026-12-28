@@ -1403,8 +1403,10 @@
             "en": "Accursed Spectre"
           },
           "level": 6,
-          "status": "deferred",
-          "notes_ko": "BG3: 인간형을 죽이면 망령으로 부림. [보류] 소환 몬스터 장치 다음에.",
+          "kind": "reaction",
+          "trigger": "cursed_slain",
+          "range_tiles": 12,
+          "notes_ko": "BG3: 내 저주가 걸린 생물을 나 또는 12칸 안 아군이 죽이면 반응으로 망령을 세운다(열 턴, 스스로 싸움, 움직이지 못함). 크기에 따라 여린·매인·묵은 망령, 임시 HP 레벨 절반, 피해 + 매력. 구조물·정령·점액·식물·언데드에게서는 일어나지 않는다.",
           "source": "original"
         },
         {

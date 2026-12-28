@@ -1,0 +1,134 @@
+{
+  "schema": "monster_v1",
+  "id": "elder_shade",
+  "name": {
+    "ko": "묵은 망령",
+    "en": "Elder Shade"
+  },
+  "size": "tiny",
+  "creature_type": "undead",
+  "cr": 0,
+  "xp": 0,
+  "level": 6,
+  "xp_category": "zero",
+  "proficiency_bonus": 3,
+  "ac": 12,
+  "hp": 48,
+  "speed_tiles": 0,
+  "abilities": {
+    "str": 16,
+    "dex": 14,
+    "con": 11,
+    "int": 10,
+    "wis": 10,
+    "cha": 11
+  },
+  "saves": {
+    "str": 3,
+    "dex": 2,
+    "con": 0,
+    "int": 0,
+    "wis": 0,
+    "cha": 0
+  },
+  "actions": [
+    {
+      "id": "devour_soul",
+      "name": {
+        "ko": "넋 삼키기",
+        "en": "Devour Soul"
+      },
+      "type": "save",
+      "ability": "con",
+      "dc": 11,
+      "range_tiles": 12,
+      "targets": 1,
+      "fail": [
+        {
+          "type": "damage",
+          "dice": "2d6",
+          "damage_type": "necrotic",
+          "heal_summoner": 0.5
+        }
+      ]
+    },
+    {
+      "id": "seize_soul",
+      "name": {
+        "ko": "넋 붙들기",
+        "en": "Seize Soul"
+      },
+      "type": "save",
+      "ability": "con",
+      "dc": 11,
+      "range_tiles": 12,
+      "targets": 1,
+      "fail": [
+        {
+          "type": "damage",
+          "dice": "1d6",
+          "damage_type": "necrotic"
+        },
+        {
+          "type": "push",
+          "tiles": 6,
+          "toward": true
+        }
+      ]
+    }
+  ],
+  "weight_kg": 1,
+  "sight_cone_tiles": 12,
+  "art": {
+    "image": "res://assets/actors/monsters/wraith.webp",
+    "doll": {
+      "skin": "#5e549c",
+      "hair": "#00000000",
+      "tunic": "#3a3550",
+      "eye_color": "#d8c8ff",
+      "eye_doll": {
+        "white": false
+      },
+      "hunch": 12,
+      "arms_forward": true,
+      "scale": 2.4,
+      "body_mul": {
+        "arm": 1.15,
+        "waist": 0.8
+      },
+      "anatomy": {
+        "skull": "shade",
+        "hands": "claw",
+        "feet": "none",
+        "body": [
+          "wraith"
+        ],
+        "weight": "float"
+      }
+    }
+  },
+  "source": "original",
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "resistances": [
+    "acid",
+    "thunder",
+    "fire",
+    "lightning"
+  ],
+  "immunities": [
+    "necrotic",
+    "cold",
+    "poison"
+  ],
+  "condition_immunities": [
+    "poisoned",
+    "prone"
+  ],
+  "ai": {
+    "style": "melee"
+  },
+  "push_immune": true,
+  "notes_ko": "주술 칼날의 망령(BG3 수치): 움직이지 못하고 12칸 안을 노린다. 피해에 부른 이의 매력, 임시 HP는 부른 이 레벨 절반. BG3의 비마법 물리 저항과 '뒤에 있다' 반응은 뺐다."
+}

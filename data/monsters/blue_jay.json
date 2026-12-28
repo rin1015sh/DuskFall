@@ -1,0 +1,80 @@
+{
+  "schema": "monster_v1",
+  "id": "blue_jay",
+  "name": {
+    "ko": "어치",
+    "en": "Jay"
+  },
+  "size": "tiny",
+  "creature_type": "beast",
+  "cr": 0,
+  "xp": 0,
+  "level": 1,
+  "xp_category": "zero",
+  "proficiency_bonus": 2,
+  "ac": 12,
+  "hp": 5,
+  "speed_tiles": 12,
+  "abilities": {
+    "str": 2,
+    "dex": 15,
+    "con": 8,
+    "int": 2,
+    "wis": 12,
+    "cha": 7
+  },
+  "saves": {
+    "str": -4,
+    "dex": 2,
+    "con": -1,
+    "int": -4,
+    "wis": 1,
+    "cha": -2
+  },
+  "actions": [
+    {
+      "id": "beak",
+      "name": {
+        "ko": "부리 쪼기",
+        "en": "Beak"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 4,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1",
+          "damage_type": "piercing"
+        }
+      ]
+    }
+  ],
+  "weight_kg": 1,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정.",
+  "sight_cone_tiles": 8,
+  "art": {
+    "image": "res://assets/actors/monsters/carrion_crow.webp",
+    "doll": {
+      "body": "bird",
+      "skin": "#4a78b8",
+      "skin2": "#d8dce4",
+      "hair": "#2c4c86",
+      "horn_color": "#2a2a30",
+      "shape": {
+        "len": 8,
+        "head_r": 2.8,
+        "tail": 7
+      },
+      "extras": [
+        "tufts"
+      ],
+      "scale": 2.4
+    }
+  },
+  "source": "original",
+  "ai": {
+    "style": "melee"
+  },
+  "notes_ko": "변환술 셰이프 체인저의 새 모습(BG3 수치): HP 5, AC 12, 비행. 적으로는 나오지 않는다."
+}

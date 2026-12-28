@@ -67,6 +67,7 @@ static func short_rest(world: Dictionary, party: Array) -> Dictionary:
 		if c.dead:
 			continue
 		_heal_to(c, c.hp_max if c.has_cap("short_rest_full_heal") else mini(c.hp_max, c.hp + c.hp_max / 2))  # 불굴: 전부
+		c.remove_meta("hand_seen")  # 마법사의 손이 다시 보이지 않는다(짧은 휴식)
 		SpellPrep.open_window(c, "short")  # 주문 암기(능력 태그 prepare_swap_short_rest): 1개 교체
 		for id: String in c.get_meta("spent_innate", {}).keys():
 			if str(c.get_meta("spent_innate")[id][1]) == "short":

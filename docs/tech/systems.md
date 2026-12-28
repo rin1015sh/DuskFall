@@ -231,6 +231,8 @@
 - **전리품** `loot.gd` + loot_tables(묶음 `bag`, 줄의 `pick`)·loot_items, **상점** `shop.gd`(신뢰·선물·되사기·마법 진열).
 - **상점 선반** shops.json `shelf: [{bag, count, level}]`(2026-12-28): `Shop.open_shelves` — loot_tables의 묶음에서 골라 마법 진열과 함께 종마다 바뀐다.
 - **배경 목표** `goals.gd`(2026-12-28): 일어난 일은 `Goals.notice(world, 종류, 값들)`로 알리고, 맞는 목표는 backgrounds.json `goal_info.when`이 정한다. 이루면 `EventBus.on_goal`(notify_feed.gd). 화면 `scenes/ui/goal_rows.gd`.
+- **소환수의 수명·일어나는 시체** `summon_life.gd`(2026-12-28): 생물 메타 `summon_turns`(제 턴 끝마다 −1, 없으면 긴 휴식까지). 죽은 뒤 Resolver._hp_zero가 `after_death`를 부르고, 반응 기능 데이터의 `trigger`(`enemy_dies_nearby`·`cursed_slain`)·`range_tiles`·`resource`로 누가 일으키는지 고른다. 시체를 쓰면 `use_up`(기록 → 지닌 것은 바닥 → 맵에서 빼고 `mark_gone`). 슬롯 없이 주문을 쓰는 기능은 `script: ki_spell` + `spell`.
+- **변신 그림** `cutout.gd art_of`(2026-12-28): 메타 `beast_form`이면 그 몬스터의 인형·초상. `actor_view.gd _reshape`가 사람·짐승 뼈대를 통째로 갈아 끼운다.
 - **주문이 여는 선택지**: `requires`에 `charmed`·`suggested`·`disguised`·`ancient_text`·`truth`. 표 `tools/story/data/spell_options.json` → `python3 tools/story/spell_options.py`. 판정은 `TalkTokens.tag_on`.
 - **던지기** `throwing.gd`(행동 키 `throw:<x>_<y>`) · **비살상** `nonlethal.gd`(`options.nonlethal`, 메타 `spared`, 깃발 `spared_<이름>`).
 - **종** `bells.gd` + bells.json: `quests.apply_flags`가 맨 먼저 부른다. 깃발 `bell_<n>`이 켜지면 스폰 `when`·빛 대본·대화 조건이 저절로 따라온다. 새 종 뒤 변화는 새 코드 없이 데이터에 `bell_<n>`만 쓴다.

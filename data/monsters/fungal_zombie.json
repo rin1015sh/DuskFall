@@ -1,0 +1,123 @@
+{
+  "schema": "monster_v1",
+  "id": "fungal_zombie",
+  "name": {
+    "ko": "곰팡이 좀비",
+    "en": "Fungal Zombie"
+  },
+  "size": "medium",
+  "creature_type": "undead",
+  "cr": 0,
+  "xp": 0,
+  "level": 3,
+  "xp_category": "zero",
+  "proficiency_bonus": 2,
+  "ac": 8,
+  "hp": 9,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 16,
+    "dex": 6,
+    "con": 16,
+    "int": 3,
+    "wis": 6,
+    "cha": 5
+  },
+  "saves": {
+    "str": 3,
+    "dex": -2,
+    "con": 3,
+    "int": -4,
+    "wis": -2,
+    "cha": -3
+  },
+  "actions": [
+    {
+      "id": "slam",
+      "name": {
+        "ko": "후려치기",
+        "en": "Slam"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d6+3",
+          "damage_type": "bludgeoning"
+        }
+      ],
+      "on_hit": [
+        {
+          "type": "apply_condition",
+          "id": "crawling_gnaw",
+          "turns": 10,
+          "exclude": {
+            "creature_type": [
+              "construct",
+              "elemental",
+              "ooze",
+              "plant",
+              "undead"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "weight_kg": 70,
+  "sight_cone_tiles": 8,
+  "art": {
+    "image": "res://assets/actors/monsters/deadman.webp",
+    "doll": {
+      "skin": "#7d8a5a",
+      "hair": "#3a3a30",
+      "tunic": "#4c4a30",
+      "eye_color": "#d8e8a0",
+      "eye_doll": {
+        "white": false
+      },
+      "hunch": 15,
+      "arms_forward": true,
+      "anatomy": {
+        "skull": "corpse",
+        "feet": "bare",
+        "body": [
+          "wounds"
+        ],
+        "stance": {
+          "crouch": 8,
+          "splay": 5,
+          "neck": 10
+        }
+      }
+    }
+  },
+  "source": "original",
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "immunities": [
+    "poison"
+  ],
+  "condition_immunities": [
+    "poisoned"
+  ],
+  "traits": [
+    {
+      "id": "undead_fortitude",
+      "name": {
+        "ko": "언데드의 끈기",
+        "en": "Undead Fortitude"
+      },
+      "hook": "on_hp_zero",
+      "script": "undead_fortitude"
+    }
+  ],
+  "ai": {
+    "style": "melee",
+    "role": "brute"
+  },
+  "notes_ko": "포자의 회합이 일으키는 좀비(BG3 수치): HP 9, 후려치기 2d6+3, 맞은 생물에 곰팡이 물림(10턴) — 그대로 죽으면 새끼 좀비."
+}

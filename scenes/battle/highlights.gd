@@ -279,7 +279,9 @@ func _entities(g: Node) -> void:
 		var cell: Vector2i = e["cell"]
 		var col: Color = COL.get(e["kind"], Color.WHITE)
 		var r := 26.0 if e["kind"] in ["silence", "tiny_hut"] else 13.0
-		_disc(Vector2(cell) + Vector2(0.5, 0.5), r / V.T, Color(col, 0.35), col)
+		if e.get("unseen", false):
+			col = Color(col, 0.6)  # 보이지 않는 손: 윤곽만 흐리게(나만 안다)
+		_disc(Vector2(cell) + Vector2(0.5, 0.5), r / V.T, Color(col, 0.35 * col.a), col)
 
 func _explore_marks(g: Node) -> void:
 	var sneaking := false

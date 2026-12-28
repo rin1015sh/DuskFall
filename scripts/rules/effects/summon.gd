@@ -1,8 +1,9 @@
 extends "res://scripts/rules/effect_script.gd"
-## 소환 주문: Find Familiar(올빼미 사역마, 긴 휴식까지), Find Steed(이계의 탈것, 긴 휴식까지 — 올라타기 없음), Animate Dead(쓰러진 휴머노이드 시체 → 좀비, 없으면 해골, 긴 휴식까지), Spiritual Weapon(떠 있는 무기 — 시전 때 1d8+주문 수정치 역장 근접 주문 공격, 이후 보너스 행동으로 4칸 움직여 다시), Flaming Sphere(불구체 — 1칸 안에서 턴을 마치면 민첩 내성 2d6, 보너스 행동으로 6칸 굴림, 지나간 가연성 칸 점화), Mage Hand(유령 손 — 6칸 안 상자 열기·함정 미리 발동). 소환 생물은 시전자 편, AI가 움직인다.
+## 소환 주문: Find Familiar(올빼미 사역마, 긴 휴식까지), Find Steed(이계의 탈것, 긴 휴식까지 — 올라타기 없음), Animate Dead(쓰러진 휴머노이드 시체 → 좀비, 없으면 해골, 슬롯 5부터 구울, 긴 휴식까지), Spiritual Weapon(떠 있는 무기 — 시전 때 1d8+주문 수정치 역장 근접 주문 공격, 이후 보너스 행동으로 4칸 움직여 다시), Flaming Sphere(불구체 — 1칸 안에서 턴을 마치면 민첩 내성 2d6, 보너스 행동으로 6칸 굴림, 지나간 가연성 칸 점화), Mage Hand(유령 손 — 6칸 안 상자 열기·함정 미리 발동). 소환 생물은 시전자 편, AI가 움직인다.
 
 const U := preload("res://scripts/rules/spell_util.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
+const Life := preload("res://scripts/rules/summon_life.gd")
 
 
 func is_implemented() -> bool:
@@ -23,8 +24,7 @@ func apply(ctx: Dictionary) -> Dictionary:
 		"flaming_sphere":
 			return _flaming_sphere(ctx)
 		"mage_hand":
-			U.entity(ctx, "mage_hand", U.aim_cell(ctx))
-			return {"ok": true}
+			return _mage_hand(ctx)
 	return {"ok": false, "reason": "모르는 소환"}
 
 
@@ -99,14 +99,63 @@ static func _steed(ctx: Dictionary) -> Dictionary:
 	return r
 
 
+## 망자 조종(BG3): 슬롯 3 하나, 4 셋, 5 구울 하나, 6 구울 셋. 능력 태그 undead_thralls면 하나 더.
+## 겨눈 인간형 시체는 좀비로, 모자라면 두 칸 안의 다른 시체, 그래도 모자라면 해골. 다시 쓰면 앞서 일으킨 것들은 무너진다.
 static func _animate(ctx: Dictionary) -> Dictionary:
 	var g := U.grid(ctx)
-	var corpse: Node = g.corpse_at(U.aim_cell(ctx))
-	if corpse != null and corpse.dead and corpse.creature_type == "humanoid":
-		var at: Vector2i = g.cell_of(corpse)
-		g.remove(corpse)
-		return _creature(ctx, "zombie", false, at)
-	return _creature(ctx, "skeleton", false)
+	var c: Node = ctx["self"]
+	var w: Dictionary = ctx["world"]
+	var slot := int(ctx.get("slot", 3))
+	var n := 3 if slot == 4 or slot >= 6 else 1
+	if c.has_cap("undead_thralls"):
+		n += 1
+	Life.dismiss(w, c, func(o: Node) -> bool: return o.has_meta("animated"))
+	var aim := U.aim_cell(ctx)
+	var bodies: Array = g.creatures().filter(func(o: Node) -> bool:
+		return o.dead and o.creature_type == "humanoid" and o.team != "party" and g.distance(g.cell_of(o), aim) <= 2)
+	bodies.sort_custom(func(a: Node, b: Node) -> bool: return g.distance(g.cell_of(a), aim) < g.distance(g.cell_of(b), aim))
+	var r := {}
+	for i in n:
+		var at := aim
+		var corpse: Node = bodies[i] if i < bodies.size() else null
+		if corpse != null:
+			at = g.cell_of(corpse)
+			Life.use_up(w, corpse)
+		var one := _creature(ctx, "ghoul" if slot >= 5 else ("zombie" if corpse != null else "skeleton"), false, at if corpse != null and g.creature_at(at) == null else Vector2i(-1, -1))
+		if r.is_empty():
+			r = one
+		if not one.get("ok", false):
+			break
+		var m: Node = one["summon"]
+		m.set_meta("animated", true)
+		if c.has_cap("undead_thralls"):  # 언데드 노예: HP + 위저드 레벨, 피해 + 숙련
+			m.hp_max += c.feature_level("undead_thralls")
+			m.hp = m.hp_max
+			m.set_meta("bonus_damage", c.proficiency_bonus)
+	return r
+
+
+## 마법사의 손: 열 턴(시전자 턴 끝에 센다). 능력 태그 lasting_hand면 긴 휴식까지, 무언가 건드리기 전에는 보이지 않는다. 하나만.
+static func _mage_hand(ctx: Dictionary) -> Dictionary:
+	var c: Node = ctx["self"]
+	var inst: Dictionary = ctx["instance"]
+	var Sp: Variant = load("res://scripts/rules/spellcasting.gd")
+	for id: Variant in Sp.instances.keys():
+		var old: Dictionary = Sp.instances.get(id, {})
+		if not old.is_empty() and id != inst["id"] and is_same(old["caster"], c) and str(old.get("entity", {}).get("kind", "")) == "mage_hand":
+			Sp.end_instance(id)
+	U.entity(ctx, "mage_hand", U.aim_cell(ctx))["unseen"] = c.has_cap("lasting_hand") and not c.has_meta("hand_seen")
+	if c.has_cap("lasting_hand"):
+		ctx["world"].get_or_add("on_long_rest", []).append(func() -> void: Sp.end_instance(inst["id"]))
+		return {"ok": true}
+	var left := {"n": 10}
+	inst["auras"].append({"on_turn_end": func(_w: Dictionary, who: Node) -> void:
+		if who != c:
+			return
+		left["n"] -= 1
+		if left["n"] <= 0:
+			Sp.end_instance(inst["id"])})
+	return {"ok": true}
 
 
 static func _spiritual_weapon(ctx: Dictionary) -> Dictionary:

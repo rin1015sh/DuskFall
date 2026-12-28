@@ -17,6 +17,7 @@ const TimeLoop := preload("res://scripts/rules/time_loop.gd")
 const March := preload("res://scripts/rules/march.gd")
 const HoldOut := preload("res://scripts/rules/hold_out.gd")
 const SpellPrep := preload("res://scripts/rules/spell_prep.gd")
+const SummonLife := preload("res://scripts/rules/summon_life.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
 ## 이니셔티브 주사위(BG3: d4 + 민첩 — 룰북 3단계)
 const INITIATIVE_DIE := 4
@@ -461,6 +462,7 @@ func end_turn(c: Node) -> void:
 					other.extra_modifiers.erase(m)
 	load("res://scripts/rules/spellcasting.gd").on_turn_end(world, c)
 	_done[c] = true
+	SummonLife.on_turn_end(world, c)
 	if not in_combat:
 		return
 	if mode == "combat" and (check_end() or ZoneEscape.check(world)):
@@ -563,6 +565,7 @@ func tick_step(n: int) -> bool:
 		begin_turn(c)
 		EventBus.on_turn_end.emit(c)
 		c.tick_conditions()
+		SummonLife.on_turn_end(world, c)
 		n -= 1
 	if not _tick_queue.is_empty():
 		return false

@@ -7,7 +7,7 @@ extends RefCounted
 ## 소환수는 맵을 옮기면 따라오지 않는다 — 떠난 맵의 상태(full = false)에는 적지 않는다.
 
 const NUMBERS := ["ac_base", "proficiency_bonus", "attacks_per_action", "altitude"]
-const METAS := ["summon_until", "ranger_companion", "bonus_damage", "home_zone", "monster_spell_dc", "monster_spell_attack"]
+const METAS := ["summon_until", "summon_turns", "animated", "ranger_companion", "bonus_damage", "home_zone", "monster_spell_dc", "monster_spell_attack"]
 
 
 ## 다시 지을 수 없는 생물이면 적을 것, 아니면 {}

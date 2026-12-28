@@ -285,6 +285,18 @@
       },
       "recharge": "long",
       "subclass": "bladesinger"
+    },
+    {
+      "id": "shapechanger",
+      "name": {
+        "ko": "셰이프 체인저",
+        "en": "Shapechanger"
+      },
+      "max": {
+        "10": 1
+      },
+      "recharge": "short",
+      "subclass": "transmuter"
     }
   ],
   "features": [
@@ -799,8 +811,10 @@
             "en": "Undead Thralls"
           },
           "level": 6,
-          "status": "deferred",
-          "notes_ko": "BG3: 시체 되살리기 항상 준비. 추가 언데드·강화는 소환 장치가 생기면.",
+          "caps": [
+            "undead_thralls"
+          ],
+          "notes_ko": "BG3: 망자 조종 항상 준비. 한 구 더 일으키고, 일으킨 언데드의 HP + 위저드 레벨, 피해 + 숙련.",
           "source": "original"
         },
         {
@@ -855,8 +869,10 @@
             "en": "Experimental Alchemy"
           },
           "level": 2,
-          "status": "deferred",
-          "notes_ko": "BG3: 연금술로 두 개 — 연금술 장치가 없어 보류.",
+          "caps": [
+            "double_brew"
+          ],
+          "notes_ko": "BG3: 연금술로 만들 때 의학 판정 DC 15에 성공하면 두 개가 나온다(만드는 창을 연 사람이 굴린다).",
           "source": "original"
         },
         {
@@ -933,8 +949,16 @@
             "en": "Shapechanger"
           },
           "level": 10,
-          "status": "deferred",
-          "notes_ko": "BG3: 날 수 있는 새로 변신 — 비행 장치가 없어 보류.",
+          "kind": "action",
+          "script": "ki_spell",
+          "spell": "bird_form",
+          "ability": "int",
+          "resource": "shapechanger",
+          "target": "self",
+          "icon": "statuses/buff.webp",
+          "glyph": "wing",
+          "explore": true,
+          "notes_ko": "BG3: 행동, 슬롯 없이 어치로 변신(집중 5턴, HP 5·AC 12, 비행 12칸). 형태 HP가 다하면 원래 모습·원래 HP로. BG3 문서에 횟수가 없어 짧은 휴식 1회(원작 규칙).",
           "source": "original"
         }
       ]

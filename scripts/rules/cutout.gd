@@ -116,6 +116,8 @@ static func look(c: Node) -> Dictionary:
 		return look(c.get_meta("look_of"))  # 거울 속의 나(story_spawns.gd)
 	if c.has_meta("monster"):
 		return monster_look(c)
+	if c.has_meta("beast_form"):  # 변신 중(야생 형상·새 모습): 그 짐승의 인형
+		return monster_look(c)
 	return look_with(c, c.equipment)
 
 
@@ -239,8 +241,13 @@ static func _dye(look: Dictionary, color: String) -> void:
 		look["design"] = ds
 
 
+## 그림 데이터: 변신 중이면 그 짐승의 것
+static func art_of(c: Node) -> Dictionary:
+	return RulesDB.get_entry("monster", str(c.get_meta("beast_form"))).get("art", {}) if c.has_meta("beast_form") else c.get_meta("art", {})
+
+
 static func monster_look(c: Node) -> Dictionary:
-	var d: Dictionary = c.get_meta("art", {}).get("doll", {})
+	var d: Dictionary = art_of(c).get("doll", {})
 	var ranged := str(c.get_meta("doll_set", "melee")) == "ranged" and str(d.get("ranged", "")) != ""
 	var helm := str(d.get("helmet", ""))
 	var out := {

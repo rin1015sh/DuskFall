@@ -117,15 +117,19 @@ static func send_to_stash(world: Dictionary, c: Node, item: String, n: int = 1) 
 static func drop_on_ground(world: Dictionary, c: Node, item: String, n: int = 1) -> bool:
 	if not world.has("grid") or n <= 0 or not take(world, item, n, c):
 		return false
+	drop_pile(world, world["grid"].cell_of(c), item, n)
+	update_load(c)
+	load("res://scripts/rules/plates.gd").update(world)  # 무거운 물건을 압력판에 내려놓으면 눌린다(BG3)
+	return true
+
+
+static func drop_pile(world: Dictionary, cell: Vector2i, item: String, n: int) -> void:
 	var grid: Node = world["grid"]
-	var at: Vector2i = load("res://scripts/rules/combat.gd").drop_item(grid, grid.cell_of(c), item)
+	var at: Vector2i = load("res://scripts/rules/combat.gd").drop_item(grid, cell, item)
 	if n > 1:
 		var pile: Dictionary = grid.object_at(at).duplicate(true)
 		pile["loot"][item] = int(pile["loot"].get(item, 0)) + n - 1
 		grid.place_object(at, pile)
-	update_load(c)
-	load("res://scripts/rules/plates.gd").update(world)  # 무거운 물건을 압력판에 내려놓으면 눌린다(BG3)
-	return true
 
 
 ## 보관함에서 꺼내기(캠프에서만).
@@ -309,7 +313,7 @@ static func open_lock(world: Dictionary, c: Node, cell: Vector2i, opts: Dictiona
 ## (어둠이 아닌 곳에서) 가져가면 들킨다. 들키면 world["pending_dialogue"]에 소유자 대화를 남긴다(5단계 결정 3).
 ## 물체: {"loot": {아이템: 개수}, "owner": 세력, "owner_dialogue": 대화 ID}
 ## only = 아이템 하나만(전리품 창에서 한 칸 누름), 빈 값이면 전부.
-static func take_loot(world: Dictionary, c: Node, cell: Vector2i, only: String = "") -> Dictionary:
+static func take_loot(world: Dictionary, c: Node, cell: Vector2i, only: String = "", unseen: bool = false) -> Dictionary:  # unseen: 보이지 않는 손이 집는다
 	var grid: Node = world["grid"]
 	var obj: Dictionary = grid.object_at(cell)
 	if obj.get("loot", {}).is_empty():
@@ -318,7 +322,7 @@ static func take_loot(world: Dictionary, c: Node, cell: Vector2i, only: String =
 		return {"ok": false, "reason": "잠겨 있다"}
 	var witness: Node = null
 	var owner: String = obj.get("owner", "")
-	if owner != "":
+	if owner != "" and not unseen:
 		for o: Node in grid.creatures():
 			if o == c or o.dead or o.is_incapacitated() or o.faction != owner:
 				continue

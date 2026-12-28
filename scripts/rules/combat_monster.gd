@@ -42,10 +42,17 @@ static func _monster_effect(world: Dictionary, m: Node, t: Node, e: Dictionary) 
 				mod["until_turn_start_of"] = m
 			t.extra_modifiers.append(mod)
 		"push":
-			Combat._push_up_to(world, m, t, int(e.get("tiles", 1)))  # 망치 던지기 등
+			if e.get("toward", false):
+				if not t.has_cap("push_immune"):
+					preload("res://scripts/rules/spell_util.gd").pull({"world": world, "self": m}, t, world["grid"].cell_of(m), int(e.get("tiles", 1)))  # 끌어당기기
+			else:
+				Combat._push_up_to(world, m, t, int(e.get("tiles", 1)))  # 망치 던지기 등
 		"damage":
 			var r := Dice.roll(e["dice"], "몬스터 효과")
 			var out := Resolver.apply_damage(t, [{"amount": r["total"], "damage_type": e["damage_type"]}], {"attacker": m})
+			var by: Variant = m.get_meta("summoner") if e.has("heal_summoner") and m.has_meta("summoner") else null
+			if by is Node and is_instance_valid(by):
+				Resolver.heal(by, int(int(out["total"]) * float(e["heal_summoner"])), m)  # 넋 삼키기: 부른 이가 피해의 절반만큼
 			if e.get("reduce_hp_max", false) and int(out["total"]) > 0 and not t.dead:
 				t.hp_max = maxi(t.hp_max - int(out["total"]), 0)  # 생명 흡수: 최대 HP 감소(긴 휴식까지 — 7단계)
 				t.set_meta("hp_max_lost", int(t.get_meta("hp_max_lost", 0)) + int(out["total"]))

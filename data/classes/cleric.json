@@ -601,8 +601,16 @@
             "en": "Read Thoughts"
           },
           "level": 6,
-          "status": "deferred",
-          "notes_ko": "BG3: 대화 중 생각 읽기 — 대화 장치가 생기면 넣는다.",
+          "kind": "action",
+          "resource": "channel_divinity",
+          "script": "ki_spell",
+          "spell": "detect_thoughts",
+          "ability": "wis",
+          "target": "self",
+          "icon": "statuses/riddle_empowered.webp",
+          "glyph": "spiral",
+          "explore": true,
+          "notes_ko": "BG3: 행동 + 신성한 권능 1회, 집중, 긴 휴식까지. 생각 탐지와 같은 효과 — 말하는 상대의 속마음을 읽는 말이 열린다.",
           "source": "original"
         },
         {

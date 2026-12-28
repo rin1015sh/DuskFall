@@ -41,7 +41,7 @@ const GLYPH_THEME := {
 	"burst": "burst", "waves": "burst", "eye": "sense", "eye_slash": "shadow", "mask": "shadow",
 	"fist": "strike", "axe": "strike", "sweep": "strike", "shove": "strike", "throw": "strike", "bow": "strike",
 	"arrow": "bolt", "bolt": "bolt", "flame": "weapon", "sword": "weapon", "leaf": "nature", "vine": "nature", "cloud": "nature",
-	"note": "song", "paw": "poof", "run": "move", "wind": "move", "swap": "move",
+	"note": "song", "paw": "poof", "run": "move", "wind": "move", "wing": "poof", "swap": "move",
 	"rune": "arcane", "sparkle": "arcane", "star": "arcane", "book": "arcane", "spiral": "charm", "shield": "guard",
 	"skull": "fear", "skull_rays": "turn", "sun": "sun", "surge": "surge", "target": "mark", "voice": "shout",
 }

@@ -1998,6 +1998,33 @@
       },
       "note_ko": "낙하 피해를 받지 않는다(physics — 장비)",
       "source": "original"
+    },
+    {
+      "id": "lasting_hand",
+      "name": {
+        "ko": "남는 손",
+        "en": "Lasting Hand"
+      },
+      "note_ko": "마법사의 손이 긴 휴식까지 남고, 건드리기 전에는 보이지 않는다(effects/summon.gd _mage_hand, actions.gd _show_hand)",
+      "source": "original"
+    },
+    {
+      "id": "undead_thralls",
+      "name": {
+        "ko": "언데드 노예",
+        "en": "Undead Thralls"
+      },
+      "note_ko": "망자 조종이 하나 더 일으키고 HP + 기능 레벨·피해 + 숙련(effects/summon.gd _animate)",
+      "source": "original"
+    },
+    {
+      "id": "double_brew",
+      "name": {
+        "ko": "두 병 나오기",
+        "en": "Double Brew"
+      },
+      "note_ko": "연금술로 만들 때 의학 판정 DC 15에 성공하면 두 개(alchemy.gd make)",
+      "source": "original"
     }
   ]
 }

@@ -7,17 +7,17 @@
 | 종류 | 수 |
 | --- | --- |
 | class | 12 |
-| spell | 309 |
+| spell | 310 |
 | weapon | 35 |
 | armor | 13 |
-| item | 1062 |
+| item | 1142 |
 | feat | 56 |
 | species | 39 |
 | background | 12 |
-| monster | 122 |
-| capability | 213 |
+| monster | 139 |
+| capability | 225 |
 | terrain_preset | 11 |
-| map | 25 |
+| map | 33 |
 
 ## 클래스 기능
 
@@ -125,7 +125,7 @@
 | 6 | 피할 수 없는 파괴 (inescapable_destruction) | death | 부여 ignore_resistance |  |
 | 6 | 벼락 일격 (thunderbolt_strike) | tempest | 태그 thunderbolt_strike |  |
 | 6 | 원소 감퇴 (dampen_elements) | nature | 반응 |  |
-| 6 | 생각 읽기 (read_thoughts) | knowledge |  | 보류(deferred) |
+| 6 | 생각 읽기 (read_thoughts) | knowledge | 스크립트 ki_spell |  |
 | 6 | 개선된 방호의 불길 (improved_warding_flare) | light | 반응 |  |
 | 6 | 축복받은 치유자 (blessed_healer) | life | 태그 blessed_healer |  |
 | 8 | 신성한 일격 (divine_strike_tempest) | tempest | 부여 weapon_hit_bonus |  |
@@ -158,7 +158,7 @@
 | 5 | 야생의 일격 (wild_strike) |  | 태그 wild_strike |  |
 | 6 | 우주의 징조: 불운 (cosmic_omen_woe) | stars | 반응 |  |
 | 6 | 우주의 징조: 행운 (cosmic_omen_weal) | stars | 태그 cosmic_omen; 반응 |  |
-| 6 | 곰팡이 감염 (fungal_infestation) | spores |  | 보류(deferred) |
+| 6 | 곰팡이 감염 (fungal_infestation) | spores | 반응 |  |
 | 6 | 원초적 일격 (primal_strike) | moon | 태그 primal_strike |  |
 | 6 | 대지 걸음 (lands_stride) | land | 태그 ignore_difficult_terrain |  |
 | 10 | 분산 포자 (spreading_spores) | spores | 스크립트 spreading_spores |  |
@@ -341,7 +341,7 @@
 | 3 | 화려한 발놀림 (fancy_footwork) | swashbuckler | 태그 no_oa_from_melee_target |  |
 | 3 | 암살 (assassinate) | assassin | 태그 assassinate |  |
 | 3 | 재빠른 손놀림 (assassins_alacrity) | assassin | 처리: 탐험 중 공격은 행동 비용이 없어(탐험 규칙) 전투 시작 때 행동·보너스 행동이 그대로 있다 |  |
-| 3 | 마법사의 손 손재주 (mage_hand_legerdemain) | arcane_trickster |  | 보류(deferred) |
+| 3 | 마법사의 손 손재주 (mage_hand_legerdemain) | arcane_trickster | 태그 lasting_hand |  |
 | 3 | 주문 시전(비전 괴도) (at_spellcasting) | arcane_trickster | 처리: 생성기 — 하위 클래스 spellcasting(1/3 시전자, 위저드 목록, 지능, 명세 subclass_spells) |  |
 | 3 | 2층 작업 (second_story_work) | thief | 태그 fall_resistance, climber |  |
 | 3 | 빠른 손 (fast_hands) | thief | 태그 extra_bonus_action |  |
@@ -351,7 +351,7 @@
 | 7 | 회피 (evasion) |  | 태그 evasion |  |
 | 9 | 최상급 은신 (supreme_sneak) | thief | 스크립트 supreme_sneak |  |
 | 9 | 마법 매복 (magical_ambush) | arcane_trickster | 태그 magical_ambush |  |
-| 9 | 위장 신분 (infiltration_expertise) | assassin |  | 보류(deferred) |
+| 9 | 위장 신분 (infiltration_expertise) | assassin | 스크립트 ki_spell |  |
 | 9 | 허세 (panache) | swashbuckler | 스크립트 panache |  |
 | 11 | 믿음직한 재능 (reliable_talent) |  | 태그 reliable_talent |  |
 
@@ -403,7 +403,7 @@
 | 3 | 계약의 은혜 (pact_boon) |  | 고르기(option) |  |
 | 5 | 깊어진 계약 (deepened_pact) |  | 고르기(option) |  |
 | 5 | 섬뜩한 영창(5레벨) (eldritch_invocations_5) |  | 고르기(option) |  |
-| 6 | 저주받은 망령 (accursed_spectre) | hexblade |  | 보류(deferred) |
+| 6 | 저주받은 망령 (accursed_spectre) | hexblade | 반응 |  |
 | 6 | 어둠의 자의 행운 (dark_ones_own_luck) | fiend | 스크립트 dark_ones_own_luck |  |
 | 6 | 안개 탈출 (misty_escape) | archfey | 태그 misty_escape; 반응 |  |
 | 6 | 엔트로피 결계 (entropic_ward) | great_old_one | 반응 |  |
@@ -424,7 +424,7 @@
 | 1 | 비전 회복 (arcane_recovery) |  | 스크립트 arcane_recovery |  |
 | 2 | 칼날노래 (bladesong) | bladesinger | 스크립트 bladesong |  |
 | 2 | 전쟁과 노래의 수련 (training_in_war_and_song) | bladesinger | 부여 armor_training, skills, weapon_training |  |
-| 2 | 실험적 연금술 (experimental_alchemy) | transmuter |  | 보류(deferred) |
+| 2 | 실험적 연금술 (experimental_alchemy) | transmuter | 태그 double_brew |  |
 | 2 | 변환술 학자 (transmuter_savant) | transmuter | 부여 scribe_discount |  |
 | 2 | 암울한 수확 (grim_harvest) | necromancer | 태그 grim_harvest |  |
 | 2 | 사령술 학자 (necromancer_savant) | necromancer | 부여 scribe_discount |  |
@@ -442,14 +442,14 @@
 | 2 | 비전 방호 (arcane_ward) | abjurer | 태그 arcane_ward |  |
 | 6 | 결계 투영 (projected_ward) | abjurer | 반응 |  |
 | 6 | 변환술사의 돌 (transmuters_stone) | transmuter | 스크립트 transmuters_stone; 설정 |  |
-| 6 | 언데드 노예 (undead_thralls) | necromancer |  | 보류(deferred) |
+| 6 | 언데드 노예 (undead_thralls) | necromancer | 태그 undead_thralls |  |
 | 6 | 투명화 확인 (reveal_invisible) | illusionist | 스크립트 reveal_invisible |  |
 | 6 | 선한 자리바꿈 (benign_transposition) | conjurer | 스크립트 benign_transposition |  |
 | 6 | 강력한 소마법 (potent_cantrip) | evoker | 태그 cantrip_half_on_save |  |
 | 6 | 추가 공격(칼날 노래) (bladesinger_extra_attack) | bladesinger | 태그 extra_attack; 부여 attacks_per_action |  |
 | 6 | 본능적 매혹 (instinctive_charm) | enchanter | 반응 |  |
 | 6 | 숙련된 예언 (expert_divination) | diviner | 태그 expert_divination |  |
-| 10 | 셰이프 체인저 (shapechanger) | transmuter |  | 보류(deferred) |
+| 10 | 셰이프 체인저 (shapechanger) | transmuter | 스크립트 ki_spell |  |
 | 10 | 방어의 노래 (song_of_defence) | bladesinger | 반응 |  |
 | 10 | 향상된 방호 (improved_abjuration) | abjurer | 태그 improved_abjuration |  |
 | 10 | 죽음 귀속 (inured_to_undeath) | necromancer | 부여 resistances |  |
@@ -461,21 +461,22 @@
 
 ## 주문
 
-- 상태: included 189, excluded_v1 80, candidate_exclusion 6, excluded_not_bg3 34
-- 포함 주문 레벨별: 2레벨 42, 0레벨 26, 3레벨 32, 1레벨 52, 4레벨 15, 6레벨 11, 5레벨 11
-- 스크립트 주문 109개, 그중 포함인데 미구현: 없음
+- 상태: included 191, excluded_v1 79, candidate_exclusion 6, excluded_not_bg3 34
+- 포함 주문 레벨별: 2레벨 42, 0레벨 26, 3레벨 32, 1레벨 52, 4레벨 16, 6레벨 11, 5레벨 12
+- 스크립트 주문 111개, 그중 포함인데 미구현: 없음
 - 아이콘(icon) 없는 포함 주문(학파 색 별로 표시): 없음
 - 클래스 주문 목록: wizard 191, sorcerer 128, cleric 94, ranger 44, paladin 42, bard 109, druid 102, warlock 70
 
 ## 아이템
 
-- 분류: magic 501, gear 50, food 182, potion 32, corpse 128, misc 3, currency 1, scroll 163, tool 2
+- 분류: magic 502, gear 50, food 183, material 33, potion 32, misc 31, corpse 145, currency 1, scroll 163, tool 2
 - 동작하는 분류: potion(마시기·먹이기·던지기), scroll(두루마리 읽기), food(캠프 보급품), tool(자물쇠·함정). **magic(장착 효과)은 아직 동작 없음** — 장비 칸 설계가 먼저 필요
 
 ## 능력 태그 사용
 
 | 태그 | 이름 | 쓰는 곳 |
 | --- | --- | --- |
+| acid_walker | 산성 걸음 | (몬스터 특성 또는 아직 없음) |
 | agonizing_blast | 고통의 화살 | (몬스터 특성 또는 아직 없음) |
 | arcane_ward | 비전 방호 | wizard |
 | armor_ac_plus_1 | 방어 | 재주 defense |
@@ -539,6 +540,7 @@
 | disc_sweeping_cinder_strike | 휩쓰는 재의 일격 | (몬스터 특성 또는 아직 없음) |
 | disc_touch_of_the_storm | 폭풍의 손길 | (몬스터 특성 또는 아직 없음) |
 | disc_water_whip | 물 채찍 | (몬스터 특성 또는 아직 없음) |
+| double_brew | 두 병 나오기 | wizard |
 | draconic_acid | 용의 혈통 acid | (몬스터 특성 또는 아직 없음) |
 | draconic_cold | 용의 혈통 cold | (몬스터 특성 또는 아직 없음) |
 | draconic_fire | 용의 혈통 fire | (몬스터 특성 또는 아직 없음) |
@@ -559,11 +561,14 @@
 | extra_attack | 추가 공격 | barbarian, bard, bard, fighter, fighter, monk, paladin, ranger, wizard |
 | extra_bonus_action | 추가 보너스 행동 | rogue |
 | extra_damage_wounded | 거상 학살자 | (몬스터 특성 또는 아직 없음) |
+| extra_dart | 화살 하나 더 | (몬스터 특성 또는 아직 없음) |
+| fall_immune | 깃털 낙하 | (몬스터 특성 또는 아직 없음) |
 | fall_resistance | 낙하 저항 | rogue |
 | fast_movement | 빠른 움직임 | barbarian |
 | focused_conjuration | 집중된 소환 | wizard |
 | free_cast_class_spell | 신성한 개입 | cleric |
 | frenzy | 광란 | barbarian |
+| full_dex_armor | 평갑 민첩 전부 | (몬스터 특성 또는 아직 없음) |
 | giant_killer | 거인 사냥꾼 | (몬스터 특성 또는 아직 없음) |
 | giants_rage | 거인의 분노 | barbarian |
 | grim_harvest | 암울한 수확 | wizard |
@@ -587,6 +592,7 @@
 | jump_dex | 민첩 도약 | (몬스터 특성 또는 아직 없음) |
 | jump_half_more | 도약 +50% | (몬스터 특성 또는 아직 없음) |
 | jump_plus_1 | 도약 +1칸 | fighter, fighter, monk, monk, monk, monk |
+| lasting_hand | 남는 손 | rogue |
 | life_of_the_party | 연회의 주인공 | monk |
 | lifedrinker | 생명을 마시는 자 | (몬스터 특성 또는 아직 없음) |
 | light_bound | 빛에 묶임 | (몬스터 특성 또는 아직 없음) |
@@ -611,6 +617,7 @@
 | metamagic_twinned | 이중 주문 | (몬스터 특성 또는 아직 없음) |
 | mighty_swarm | 강력한 무리 | ranger |
 | mindless_rage | 무의식적 격노 | barbarian |
+| mirrored | 거울에 비친 몸 | (몬스터 특성 또는 아직 없음) |
 | misty_escape | 안개 탈출 | warlock |
 | mortal_reminder | 필멸의 상기 | warlock |
 | multiattack_defense | 다중 공격 방어 | (몬스터 특성 또는 아직 없음) |
@@ -628,6 +635,7 @@
 | prepare_swap_short_rest | 주문 암기 | (몬스터 특성 또는 아직 없음) |
 | primal_strike | 원초적 일격 | druid |
 | push_immune | 밀리지 않음 | (몬스터 특성 또는 아직 없음) |
+| quiet_armor | 소리 없는 갑옷 | (몬스터 특성 또는 아직 없음) |
 | rakish_sneak | 대담한 급소 | rogue |
 | ranged_weapon_attack_bonus | 궁술 | 재주 archery |
 | reaper | 수확자 | cleric |
@@ -653,6 +661,7 @@
 | sorcery_incarnate | 마법의 화신 | (몬스터 특성 또는 아직 없음) |
 | spell_crit_minus_1 | 주문 치명타 범위 | (몬스터 특성 또는 아직 없음) |
 | spell_heal_bonus | 생명의 사도 | cleric |
+| spell_point_blank | 맞붙은 시전 | (몬스터 특성 또는 아직 없음) |
 | split_enchantment | 분할 환혹술 | wizard |
 | ss_all_in | 조준 | (몬스터 특성 또는 아직 없음) |
 | ss_low_ground | 낮은 곳 사격 | (몬스터 특성 또는 아직 없음) |
@@ -664,6 +673,7 @@
 | storms_fury | 폭풍의 분노 | sorcerer |
 | stunning_strike | 충격의 일격 | monk |
 | sunlight_sensitivity | 햇빛 민감 | (몬스터 특성 또는 아직 없음) |
+| sure_footed | 미끄러지지 않는 걸음 | (몬스터 특성 또는 아직 없음) |
 | surprise_immune | 기습 면역 | (몬스터 특성 또는 아직 없음) |
 | swarm_bees | 벌 군단 | (몬스터 특성 또는 아직 없음) |
 | swarm_jellyfish | 해파리 구름 | (몬스터 특성 또는 아직 없음) |
@@ -682,7 +692,9 @@
 | unarmored_defense_wis | 맨몸 방어(지혜) | monk |
 | unarmored_movement | 맨몸 이동 | monk |
 | uncanny_metabolism | 신비한 대사 | (몬스터 특성 또는 아직 없음) |
+| undead_thralls | 언데드 노예 | wizard |
 | unstable_backlash | 불안정한 반동 | barbarian |
+| vine_walker | 덩굴 걸음 | (몬스터 특성 또는 아직 없음) |
 | war_caster_oa | 주문 기회 공격 | (몬스터 특성 또는 아직 없음) |
 | war_magic | 전쟁 마법 | fighter |
 | war_priest | 전쟁 사제 | cleric |

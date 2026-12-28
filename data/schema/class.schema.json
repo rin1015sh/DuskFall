@@ -666,7 +666,9 @@
             "song_of_defence",
             "halo_of_spores",
             "self_missed_melee",
-            "ally_damaged_adjacent"
+            "ally_damaged_adjacent",
+            "enemy_dies_nearby",
+            "cursed_slain"
           ]
         },
         "range_tiles": {
