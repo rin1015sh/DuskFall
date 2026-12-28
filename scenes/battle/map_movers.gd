@@ -3,6 +3,7 @@ extends Node3D
 ##   pendulum 진자 {len, r, amp(도), sec} · gear 톱니 {r, teeth, rpm, face, col} · chain 오르내리는 사슬 {len, speed, sz} · bell 종 {r, h, amp} · orrery 하늘 모형 {r, rpm}
 ##   lantern 떠 있는 등 {n, w, h, sz, col, still} · banner 천 {w, len, col, wind} · wheel 물레 {r, rpm} · shaft 빛기둥 {top, lean, w0, w1, col[4]} · isle 떠 있는 땅 {r, col, bob}
 ##   scaffold 비계 {w, d, tiers} · halo 후광 {r, col[4]} · numbers 떠도는 숫자 {n, w, h} · custom {file, fn} 그물 파일의 함수 하나(goddess_mesh 등 큰 볼거리)
+##   grand {fn, …} 붙박이 큰 구조물(grand_mesh.gd) · gear "mount": "wall" | "floor" | "hang" 축받이 {arm} · orrery "base": 돌 받침 반지름
 ## "follow": 시험의 방 등불 id(trials.gd) — 그 등불 자리를 따라간다
 ## "facade": 집 id = 그 집 바깥벽에 걸린 것(안을 볼 때 감춘다)
 ## 규칙은 모른다. 카메라 둘레 것만 초당 12번 움직인다. 컷신이 tell(id, 값)로 속도·모습을 바꾼다("speed" 0 = 멈춤, "show", "amount").
@@ -12,6 +13,9 @@ const Meshes := preload("res://scenes/battle/mover_meshes.gd")
 const Dialogue := preload("res://scripts/rules/dialogue.gd")
 const Trials := preload("res://scripts/rules/trials.gd")
 const BODY := preload("res://scenes/battle/mover.gdshader")
+const INK := preload("res://scenes/battle/mover_ink.gdshader")
+const Grand := preload("res://scenes/battle/arch_mesh.gd")  # grand_mesh(큰 구조물) + 입체 소품 + 큰 건축
+const INK_KINDS := {"pendulum": 1, "gear": 1, "chain": 1, "bell": 1, "orrery": 1, "wheel": 1, "scaffold": 1, "isle": 1, "grand": 1}  # 먹선을 두르는 종류
 const GLOW := preload("res://scenes/battle/mover_glow.gdshader")
 const FPS := 12.0
 const NEAR := 26.0
@@ -22,6 +26,7 @@ var world: Dictionary
 var focus: Callable
 var _list: Array = []  # {"d", "root", "parts": [Node3D], "t", "speed", "sig"}
 var _body: ShaderMaterial
+var _ink: ShaderMaterial
 var _t := 0.0
 var _tick := -1
 var _sig := -1
@@ -33,6 +38,8 @@ func setup(v: Node3D, w: Dictionary) -> void:
 	name = "map_movers"
 	_body = ShaderMaterial.new()
 	_body.shader = BODY
+	_ink = ShaderMaterial.new()
+	_ink.shader = INK
 	for d: Dictionary in v.map.get("movers", []):
 		_list.append({"d": d, "root": null, "parts": [], "speed": float(d.get("speed", 1.0)), "t": float(hash(d["cell"]) % 100) * 0.1, "show": bool(d.get("show", true))})
 	_sync()
@@ -40,6 +47,9 @@ func setup(v: Node3D, w: Dictionary) -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	for e: Dictionary in _list:
+		if e["d"].has("facade") and e["root"] != null:
+			(e["root"] as Node3D).visible = _facade_seen(str(e["d"]["facade"]), (e["root"] as Node3D).position.y + float(e["d"].get("cy", 0.0)))
 	if int(_t * FPS) == _tick:
 		return
 	var dt := (int(_t * FPS) - _tick) / FPS if _tick >= 0 else 0.0
@@ -53,8 +63,6 @@ func _process(delta: float) -> void:
 		var r: Node3D = e["root"]
 		if absf(r.position.x - f.x) > NEAR or absf(r.position.z - f.z) > NEAR + 10.0:
 			continue
-		if e["d"].has("facade"):
-			r.visible = _facade_seen(str(e["d"]["facade"]))
 		e["t"] += dt * float(e["speed"])
 		if e["d"].has("follow"):
 			_follow(e)
@@ -71,12 +79,17 @@ func _follow(e: Dictionary) -> void:
 		e["root"].position.z = at.y + c.z
 
 
-## 바깥벽에 걸린 것: 지붕을 걷었거나 그 집 위층을 볼 때는 감춘다
-func _facade_seen(house: String) -> bool:
+## 바깥벽·지붕에 붙은 것(y = 가운데 높이): 지붕을 걷었으면 감춘다. 그 집 위층을 볼 때는 보고 있는 층 바닥보다 낮은 것만 보인다
+func _facade_seen(house: String, y: float) -> bool:
 	var bb: Variant = view.bld_b
 	if bb == null or not bb.houses.has(house):
 		return true
-	return not bool(bb.list[bb.houses[house]]["open"]) and str((bb.view as Dictionary).get("house", "")) != house
+	var b: Dictionary = bb.list[bb.houses[house]]
+	if str((bb.view as Dictionary).get("house", "")) == house:
+		var k := int(bb.view.get("storey", 0))
+		var outer: Array = b["data"].get("outer", [])
+		return k > 0 and k < outer.size() and y <= float(outer[k][0]) or k >= outer.size() and k > 0 and y < float(outer[-1][0]) + float(outer[-1][1])
+	return not bool(b["open"])
 
 
 ## 깃발에 맞는 것만 둔다
@@ -165,7 +178,13 @@ func _node(m: Meshes, e: Dictionary, parent: Node3D) -> Node3D:
 			e["glow"].append(g)
 			mi.material_override = g
 		else:
-			mi.material_override = _body
+			mi.material_override = _body if k == "m" or not view._mats.has("rt_" + k) else view._mats["rt_" + k]  # 그 밖의 키 = 지형 재질(붙박이만 — 무늬가 세계 자리에 붙는다)
+			if INK_KINDS.has(str(e["d"]["kind"])) and bool(e["d"].get("ink", true)):
+				var ln := MeshInstance3D.new()
+				ln.mesh = mi.mesh
+				ln.material_override = _ink
+				ln.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				out.add_child(ln)
 		out.add_child(mi)
 	return out
 
@@ -186,19 +205,28 @@ func _build(e: Dictionary) -> void:
 		big.call(str(d["fn"]), d)
 		e["parts"].append(_node(big, e, root))
 		return
-	var m := Meshes.new()
 	var parts: Array = e["parts"]
+	if str(d["kind"]) == "grand":  # 붙박이 큰 구조물(grand_mesh.gd 함수 이름 = fn)
+		var gm := Grand.new()
+		gm.theme = str(view.art().get("wear", ""))
+		gm.seed_v = hash(d["cell"]) % 97
+		gm.call(str(d["fn"]), d)
+		_node(gm, e, root)
+		return
+	var m := Grand.new()
 	match str(d["kind"]):
 		"pendulum":
 			var ln := float(d.get("len", 6.0))
 			var r := float(d.get("r", 0.9))
-			m.bar(Vector3(0, -ln, 0), Vector3.ZERO, 0.06, Meshes.BRASS_D)
-			m.disc(Vector3(0, -ln, 0.05), r, 0.12, Meshes.BRASS)
-			m.disc(Vector3(0, -ln, 0.18), r * 0.42, 0.05, Meshes.BRASS * 1.25)
+			m.pendulum(ln, r)
 			parts.append(_node(m, e, root))
 		"gear":
-			m.gear(float(d.get("r", 1.5)), int(d.get("teeth", 12)), float(d.get("th", 0.14)), color(d.get("col"), Meshes.BRASS), bool(d.get("face", false)))
+			var gc := color(d.get("col"), Meshes.BRASS)
+			m.wheelwork(float(d.get("r", 1.5)), int(d.get("teeth", 12)), float(d.get("th", 0.14)), gc, bool(d.get("face", false)), bool(d.get("open", false)))
 			parts.append(_node(m, e, root))
+			if d.has("mount"):  # 축받이 — 톱니가 어디에 물려 있는지 보이게
+				m.mount(d, gc)
+				_node(m, e, root)
 		"chain":
 			var n := ceili(float(d.get("len", 6.0)) / (0.27 * float(d.get("sz", 1.0)))) + 1
 			for i in n:
@@ -260,17 +288,12 @@ func _build(e: Dictionary) -> void:
 			push_warning("map_movers: 모르는 종류 " + str(d["kind"]))
 
 
-## 하늘 모형: 기운 고리 셋 + 가운데 해 + 도는 별 셋
+## 하늘 모형: 붙박이 받침(지평 고리·자오 고리·다리) + 도는 고리 셋 + 가운데 해
 func _orrery(m: Meshes, e: Dictionary, root: Node3D, r: float) -> void:
-	m.ball(Vector3.ZERO, r * 0.16, Color(1.3, 0.95, 0.45))
-	m.halo(Vector3.ZERO, r * 0.6, Color(1.0, 0.75, 0.35, 0.28))
-	m.bar(Vector3(0, -r * 0.9, 0), Vector3(0, -r * 0.16, 0), 0.07, Meshes.BRASS_D)
+	m.orrery_base(r, float(e["d"].get("y", 3.0)), float(e["d"].get("base", 0.0)))
 	_node(m, e, root)
 	for i in 3:
-		var q: float = r * [1.0, 0.72, 0.44][i]
-		var tilt := Basis(Vector3(0, 0, 1), [0.18, -0.3, 0.42][i])
-		m.ring(Vector3.ZERO, q, r * 0.05, 0.04, [Meshes.BRASS, Meshes.COPPER_G, Meshes.BRASS * 1.1][i], tilt)
-		m.ball(tilt * Vector3(q, 0, 0), r * [0.1, 0.075, 0.05][i], [Color(0.55, 0.62, 0.72), Color(0.75, 0.5, 0.35), Color(0.85, 0.82, 0.7)][i])
+		m.orrery_ring(i, r)
 		e["parts"].append(_node(m, e, root))
 
 

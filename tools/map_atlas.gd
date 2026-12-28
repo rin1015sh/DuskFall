@@ -49,6 +49,10 @@ func _run() -> void:
 	var areas := [{"id": "main", "rect": Floors.view_rect(s.world, Vector2i(-1, -1))}]
 	for f: Dictionary in s.world.get("floors", []):
 		areas.append({"id": str(f["id"]), "rect": Floors.rect_of(f), "name": f.get("name", {}), "over": f.get("over", {})})
+	if args.has("rect"):  # 한 자리만 빨리: --rect=x,y,너비,깊이 [--as=이름]
+		var q := str(args["rect"]).split(",")
+		areas = [{"id": str(args.get("as", "cut")), "rect": Rect2i(int(q[0]), int(q[1]), int(q[2]), int(q[3]))}]
+		args.erase("only")
 	for a: Dictionary in areas:
 		if not args.has("only") or str(args["only"]) == a["id"] or str(args["only"]) == "floors" and a["id"] != "main":
 			await _area(a)
@@ -67,6 +71,11 @@ func _area(a: Dictionary) -> void:
 			top = minf(top, y * V.SIN_P - V.cell_top(g, c) * V.COS_P)
 			low = minf(low, float(g.height(c)))
 	bottom -= low * V.COS_P
+	for d: Dictionary in s.world.get("map", {}).get("movers", s.map_view.map.get("movers", [])):  # 구역 위로 솟은 큰 구조물의 머리가 잘리지 않게
+		var c := Vector2i(floori(float(d["cell"][0]) + 0.5), floori(float(d["cell"][1]) + 0.5))
+		if a["id"] == "main" and r.has_point(c) and d.has("h"):
+			var h: float = float((d["h"] as Array).max()) if d["h"] is Array else float(d["h"])
+			top = minf(top, (c.y + 0.5) * V.SIN_P - (g.height(c) + float(d.get("y", 0.0)) + h + 1.6) * V.COS_P)
 	var o := Vector2i(r.position.x * 32, floori((top - 0.3) * DOT))
 	var full := Image.create(r.size.x * 32, ceili(bottom * DOT) - o.y, false, Image.FORMAT_RGB8)
 	var focus := r.get_center()

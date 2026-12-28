@@ -16,6 +16,7 @@ const Meadow := preload("res://scenes/battle/map_meadow.gd")
 const Blend := preload("res://scenes/battle/terrain_blend.gd")  # 재질이 바뀌는 자리
 const WallRelief := preload("res://scenes/battle/wall_relief.gd")  # 돌담 버팀 기둥·갓
 const Cave := preload("res://scenes/battle/map_cave.gd")  # 동굴 구역(맵 art.caves)
+const SoftBank := preload("res://scenes/battle/soft_bank.gd")  # 한 단 흙둔덕
 const Apron := preload("res://scenes/battle/surround_apron.gd")
 const RoundWall := preload("res://scenes/battle/round_wall.gd")
 const Ramparts := preload("res://scenes/battle/ramparts.gd")
@@ -47,6 +48,7 @@ var _floor_over: Dictionary = {}
 var _out_h := -OUT_DROP
 var _key_memo := {}
 var _art_round: Variant = false
+var soft_banks := true
 var rim := {}  # 땅으로 그리는 테두리 벽 칸(surround_apron.gd)
 var _under := {}  # 칸 → [그림 높이, 재질 키]
 ## 벽을 바위 덩이로(맵 art.ruin_walls = "rock" — 2026-12-20 사용자: 1칸 벽은 인위적): 벽 칸이 쌓은 돌 상자 대신 쪼개진 바위 언덕.
@@ -71,6 +73,7 @@ func _init(host) -> void:
 		_stairs[Vector2i(int(s[0]), int(s[1]))] = LOW_DIR.get(String(s[2]), Vector2i(0, 1))
 	_cliff_rows = art.get("ruin_cliff", [])
 	_art_round = art.get("round_walls", false)
+	soft_banks = bool(art.get("banks", true))
 	_floor_over = art.get("ruin_floor", {})
 	rock_walls = String(art.get("ruin_walls", "")) == "rock"
 	if rock_walls:
@@ -557,6 +560,10 @@ func _faces(c: Vector2i) -> void:
 		var c0 := Vector3(c.x + (e[1] as Vector2).x, 0, c.y + (e[1] as Vector2).y)
 		var c1 := Vector3(c.x + (e[2] as Vector2).x, 0, c.y + (e[2] as Vector2).y)
 		var built := cliff_kind(c) == "m" and not is_void(n)
+		if not built and SoftBank.fits(self, c, n, nh, top):
+			if o != Vector2i(0, -1):
+				SoftBank.build(self, c, c0, c1, e[3], nh, top)
+			continue
 		if not built and not _stairs.has(c):
 			_rim(c, c0, c1, e[3], top)
 		if o == Vector2i(0, -1) and grid.in_bounds(n):

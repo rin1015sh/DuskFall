@@ -22,7 +22,7 @@
       ["dish_hutch", "full", 1, 1],
       ["water_bucket", "full", 1, 4],
       ["coat_pegs", "hats", 4, 1, "walk"],
-      ["bed", "made", 7, 1],
+      ["bed", "made", 7, 1, {"size": [1, 2], "style": "plain"}],
       ["nightstand", "candle", 8, 1],
       ["crate", "open", 8, 4],
       ["painting", "landscape", 6, 1]

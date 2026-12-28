@@ -351,7 +351,7 @@ static func _roof(m, b: Dictionary) -> void:
 ## 옥상: 판석 + 내민 돌림띠 + 둘레 성가퀴
 static func _flat(m, b: Dictionary, y: float) -> void:
 	var o: PackedVector2Array = inset(b["outline"], -0.2)
-	fan(m, "paver", o, y + 0.2, Color(0.72, 0.72, 0.72))
+	fan(m, String(m.mv.art().get("roof_floor", "paver")), o, y + 0.2, Color(0.72, 0.72, 0.72))
 	for cv: Bend in b["fronts"]:
 		m.warp = cv
 		m.panel("block_top", 0.0, cv.length, y, y + 0.2, 0.0, 0.2, Color(1.05, 1.05, 1.03))

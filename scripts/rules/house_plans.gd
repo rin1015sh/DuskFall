@@ -201,7 +201,7 @@ static func _open_house(m: Dictionary, art: Dictionary, h: Dictionary) -> void:
 		for key: String in LOCAL_LISTS:
 			for o: Dictionary in s.get(key, []):
 				var q: Dictionary = o.duplicate(true)
-				q["cell"] = [at.x + int(o["cell"][0]), at.y + int(o["cell"][1])]
+				q["cell"] = [at.x + (float(o["cell"][0]) if key == "movers" else int(o["cell"][0])), at.y + (float(o["cell"][1]) if key == "movers" else int(o["cell"][1]))]  # 볼거리는 칸 사이에도 선다
 				for link: Dictionary in q.get("lever", {}).get("links", []):
 					if link.has("storey"):  # 다른 층의 도면 안 칸 → 맵 칸
 						for to: Dictionary in lvs:
@@ -293,7 +293,21 @@ static func apply_cells(t: Dictionary, map: Dictionary) -> void:
 								MS.set_flag(t, MS.idx(t, at + c), f)
 			for p: Array in s.get("props", []):
 				if not String(p[0]) in WALK_PROPS and not "walk" in p.slice(4):
-					MS.set_flag(t, MS.idx(t, at + Vector2i(int(p[2]), int(p[3]))), "impassable")
+					for c: Vector2i in footprint(p):
+						MS.set_flag(t, MS.idx(t, at + c), "impassable")
+
+
+## 소품이 차지하는 칸(도면 안): 데이터 {"size": [가로, 세로]}면 북서 칸부터 그만큼(큰 침대), 아니면 한 칸
+static func footprint(p: Array) -> Array:
+	var sz := [1, 1]
+	for e: Variant in p.slice(4):
+		if e is Dictionary and (e as Dictionary).has("size"):
+			sz = e["size"]
+	var out := []
+	for y in int(sz[1]):
+		for x in int(sz[0]):
+			out.append(Vector2i(int(p[2]) + x, int(p[3]) + y))
+	return out
 
 
 ## 본 지역 크기로 구운 칸 표를 넓힌다(오른쪽에 위층 구역 자리 — 빈 곳은 막고 시야도 끊는다). 본 지역 칸은 그대로다.

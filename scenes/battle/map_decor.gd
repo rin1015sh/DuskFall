@@ -77,8 +77,9 @@ func _build_props() -> void:
 			continue  # 마루 깐 방 안에는 잔풀·자갈이 없다
 		if meadow != null and meadow.swap(p, cell):
 			continue
-		var node: Node3D = Kit3D.make(mv.kit, p["id"], p.get("v", ""), {"flip": p.get("flip", false), "up": p.get("up", 0.0), "scale": float(p.get("scale", 1.0)) * (mv.bld_b.fit_scale(String(p["id"]), String(p.get("v", "")), cell) if mv.bld_b != null else 1.0)})
-		var mv_by: Vector3 = moved.get(i, Vector3.ZERO)
+		var solid := Kit3D.Solid.has(String(p["id"]))
+		var node: Node3D = Kit3D.make(mv.kit, p["id"], p.get("v", ""), (p.duplicate() if solid else {}).merged({"seed": hash(cell)})) if solid else Kit3D.make(mv.kit, p["id"], p.get("v", ""), {"flip": p.get("flip", false), "up": p.get("up", 0.0), "scale": float(p.get("scale", 1.0)) * (mv.bld_b.fit_scale(String(p["id"]), String(p.get("v", "")), cell) if mv.bld_b != null else 1.0)})
+		var mv_by: Vector3 = Vector3.ZERO if solid else moved.get(i, Vector3.ZERO)
 		node.position = mv._prop_pos(cell, float(p.get("dx", 0.0)) + mv_by.x, float(p.get("dy", 0.0)) + mv_by.y)
 		node.position.y += mv_by.z
 		if mv_by.z != 0.0 and node.has_node("CastShadow"):
@@ -101,6 +102,7 @@ func _build_props() -> void:
 		_add_prop_at(cell, node)
 		if String(node.get_meta("kit_layer", "stand")) == "stand" and (String(p["id"]).begins_with("tree") or p["id"] in ["tent", "pillar", "gibbet", "statue"]):
 			mv._tall_props.append(node)
+	Kit3D.Solid.merge(mv._prop_cells.keys(), mv.sorted)
 	mv._prof("props")
 	if MapView3D.art_dots > 0.0 and not (mv.art().get("scatter", true) is bool and not bool(mv.art().get("scatter", true))):
 		_build_scatter()

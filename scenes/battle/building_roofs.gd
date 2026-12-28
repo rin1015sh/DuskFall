@@ -75,7 +75,7 @@ func _flat_top(x0: float, x1: float, z0: float, z1: float, y: float) -> void:
 	var n := maxi(2, roundi((x1 - x0) / 0.7))
 	for i in n:  # 돌림띠를 받치는 까치발 돌
 		m._box("block_top", Vector3(lerpf(x0, x1, (i + 0.5) / n), y - 0.1, z1 + 0.09), Vector3(0.1, 0.1, 0.1), Basis(), Color(0.86, 0.86, 0.86), "block_top")
-	m._quad1("paver", Vector3(cx - hw, y + 0.2, z0 - o), Vector3(cx + hw, y + 0.2, z0 - o), Vector3(cx + hw, y + 0.2, z1 + o), Vector3(cx - hw, y + 0.2, z1 + o), Vector3.UP, Color(0.7, 0.7, 0.7))
+	m._quad1(String(m.mv.art().get("roof_floor", "paver")), Vector3(cx - hw, y + 0.2, z0 - o), Vector3(cx + hw, y + 0.2, z0 - o), Vector3(cx + hw, y + 0.2, z1 + o), Vector3(cx - hw, y + 0.2, z1 + o), Vector3.UP, Color(0.7, 0.7, 0.7))
 	var tooth := func(x: float, z: float, ex: float, ez: float) -> void:
 		m._box("masonry", Vector3(x, y + 0.5, z), Vector3(ex, 0.3, ez), Basis(), Color.WHITE, "block_top")
 	for z: float in [z0 - o + 0.13, z1 + o - 0.13]:

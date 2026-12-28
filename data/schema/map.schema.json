@@ -2007,7 +2007,7 @@
           "plain": {"type": "boolean"},
           "towers": {"type": "array", "items": {"type": "object", "required": ["at"], "additionalProperties": false, "properties": {
             "at": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}, "kind": {"enum": ["round", "square"]}, "r": {"type": "number"},
-            "h": {"type": "number"}, "roof": {"type": "string"}, "rise": {"type": "number"}, "turn": {"type": "number"}}}},
+            "h": {"type": "number"}, "roof": {"type": "string"}, "rise": {"type": "number"}, "tint": {"type": "array", "items": {"type": "number"}}, "turn": {"type": "number"}}}},
           "stairs": {"type": "array", "items": {"type": "object", "required": ["at"], "additionalProperties": false, "properties": {
             "at": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}, "len": {"type": "number"}, "up": {"type": "number"}}}},
           "rows": {"$comment": "mask 글자 그림", "type": "array", "items": {"type": "string"}},

@@ -17,6 +17,7 @@ const FALL_SEC := 1.5
 var view: Node3D
 var world: Dictionary
 var _body: ShaderMaterial
+var _ink := ShaderMaterial.new()
 var _decks: Array = []
 var _glow_mat: ShaderMaterial
 var _t := 0.0
@@ -36,6 +37,7 @@ func setup(v: Node3D, w: Dictionary) -> void:
 	name = "deck_view"
 	_body = ShaderMaterial.new()
 	_body.shader = BODY
+	_ink.shader = preload("res://scenes/battle/mover_ink.gdshader")
 	for d: Dictionary in v.art().get("decks", []):
 		var e := {"d": d, "segs": [], "nodes": []}
 		_decks.append(e)
@@ -75,6 +77,12 @@ func _put(m: Meshes, e: Dictionary) -> Node3D:
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.material_override = _body if k == "m" else _glow() if k == "glow" else view._mats["rt_" + k]
 		out.add_child(mi)
+		if k == "m" and str(e["d"].get("kind", "planks")) == "planks":  # 난간·받침 기둥의 먹선
+			var ln := MeshInstance3D.new()
+			ln.mesh = mi.mesh
+			ln.material_override = _ink
+			ln.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			out.add_child(ln)
 	e["nodes"].append(out)
 	return out
 
@@ -136,10 +144,13 @@ func _boards(e: Dictionary, at: Vector2i, legs: float) -> void:
 				continue
 			var p := Vector3(at.x + x, y, at.y + r)
 			var bad := rot.has(c)
-			for j in 4:
-				var k := (0.86 + 0.09 * float((x * 5 + r * 3 + j * 7) % 4)) * (0.62 if bad else 1.0) * float(d.get("tone", 1.0))
-				var gap := 0.05 * float((x + j) % 3) if bad else 0.0
-				m.box(p + Vector3(0.5, -0.05 - gap, (j + 0.5) / 4.0), Vector3(0.5 + 0.03 * ((j + x) % 2) - gap, 0.05, 0.115 - gap * 0.4), Meshes.WOOD * k)
+			var tone := (0.55 if bad else 1.0) * float(d.get("tone", 1.0)) * 1.45 * (0.94 + 0.06 * float((x * 5 + r * 3) % 3))
+			if bad:  # 썩은 널: 벌어지고 처진 조각
+				for j in 4:
+					var gap := 0.05 * float((x + j) % 3)
+					m._box("floorboard", p + Vector3(0.5, -0.06 - gap, (j + 0.5) / 4.0), Vector3(0.49 - gap, 0.05, 0.1 - gap * 0.4), Basis(), Color(tone, tone, tone), "floorboard")
+			else:
+				m._box("floorboard", p + Vector3(0.5, -0.06, 0.5), Vector3(0.5, 0.06, 0.5), Basis(), Color(tone, tone, tone), "floorboard")
 			m.box(p + Vector3(0.5, -0.17, 0.5), Vector3(0.06, 0.07, 0.5), Meshes.WOOD_D)
 			var front: bool = not solid.call(c + Vector2i.DOWN)
 			if front:  # 앞 가장자리: 가로대·받침 기둥·가새

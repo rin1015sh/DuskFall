@@ -10,6 +10,10 @@
  "layers": [
   {"type": "fill", "material": "stone", "floor": "floor_flag", "height": 2},
   {"type": "region", "note_ko": "바깥", "points": [[0, 0], [56, 0], [56, 11], [0, 11]], "height": 2, "wobble": 0, "material": "grass", "floor": "ground_grass", "edge": "none"},
+  {"type": "region", "note_ko": "바깥 뜰(서)", "points": [[0, 0], [13, 0], [13, 62], [0, 62]], "height": 2, "wobble": 0.0, "material": "grass", "floor": "ground_grass", "edge": "none"},
+  {"type": "region", "note_ko": "바깥 뜰(동)", "points": [[43, 0], [56, 0], [56, 62], [43, 62]], "height": 2, "wobble": 0.0, "material": "grass", "floor": "ground_grass", "edge": "none"},
+  {"type": "region", "note_ko": "바깥 뜰(남)", "points": [[0, 55], [56, 55], [56, 62], [0, 62]], "height": 2, "wobble": 0.0, "material": "grass", "floor": "ground_grass", "edge": "none"},
+  {"type": "region", "note_ko": "큰길", "points": [[24, 55], [30, 55], [31, 62], [23, 62]], "height": 2, "wobble": 0.4, "material": "stone", "floor": "floor_brick", "edge": "none"},
   {"type": "wall", "note_ko": "앞뜰 담", "points": [[26, 55], [12, 55], [12, 12], [43, 12], [43, 55], [28, 55]], "thick": 1, "material": "stone"},
   {"type": "wall", "note_ko": "맵 테두리", "points": [[0, 0], [55, 0], [55, 61], [0, 61], [0, 0]]},
   {
@@ -28,7 +32,9 @@
   {"type": "flags", "note_ko": "탑 밖", "points": [[44, 0], [56, 0], [56, 62], [44, 62]], "flags": ["impassable"]},
   {"type": "flags", "note_ko": "탑 밖", "points": [[0, 0], [56, 0], [56, 31], [0, 31]], "flags": ["impassable"]},
   {"type": "flags", "note_ko": "탑 밖", "points": [[0, 56], [56, 56], [56, 62], [0, 62]], "flags": ["impassable"]},
-  {"type": "flags", "note_ko": "탑에서는 긴 휴식을 못 한다", "points": [[0, 0], [56, 0], [56, 62], [0, 62]], "flags": ["no_camp"]}
+  {"type": "flags", "note_ko": "탑에서는 긴 휴식을 못 한다", "points": [[0, 0], [56, 0], [56, 62], [0, 62]], "flags": ["no_camp"]},
+  {"type": "flags", "note_ko": "왕의 거상", "points": [[20, 41], [23, 41], [23, 43], [20, 43]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "왕의 거상", "points": [[32, 41], [35, 41], [35, 43], [32, 43]], "flags": ["impassable"]}
  ],
  "houses": [
   {
@@ -92,24 +98,25 @@
      "mood": {"exposure": 0.96, "tint": [1.0, 0.97, 1.03], "shadow": [0.82, 0.86, 1.12], "sat": 1.0},
      "well": {"at": [11.5, 11.5], "r": 2.2, "depth": 3.0, "glow": [0.35, 0.4, 0.6]},
      "movers": [
-      {"id": "pendulum", "kind": "pendulum", "cell": [11, 11], "y": 8.2, "len": 7.6, "r": 1.15, "amp": 11, "sec": 6.0},
+      {"id": "pendulum", "kind": "pendulum", "cell": [11, 11], "y": 8.2, "len": 7.1, "r": 1.6, "amp": 6, "sec": 6.0},
       {"kind": "banner", "cell": [9.5, 1.2], "y": 4.4, "w": 0.8, "len": 2.6},
       {"kind": "banner", "cell": [12.6, 1.2], "y": 4.4, "w": 0.8, "len": 2.6},
       {"kind": "shaft", "cell": [6, 10], "top": 7.0, "lean": -4.0, "lean_z": -2.0, "w0": 0.9, "w1": 2.6, "col": [0.62, 0.68, 1.0, 0.2]},
-      {"kind": "shaft", "cell": [17, 14], "top": 7.0, "lean": -4.0, "lean_z": -2.0, "w0": 0.9, "w1": 2.6, "col": [0.85, 0.72, 0.9, 0.18]}
+      {"kind": "shaft", "cell": [17, 14], "top": 7.0, "lean": -4.0, "lean_z": -2.0, "w0": 0.9, "w1": 2.6, "col": [0.85, 0.72, 0.9, 0.18]},
+  {"kind": "grand", "fn": "dial_floor", "cell": [11, 11], "r0": 2.7, "r1": 8.4},
+  {"kind": "grand", "fn": "colossus", "cell": [11, 1.55], "h": 4.6},
+  {"kind": "grand", "fn": "columns", "cell": [11, 15], "at": [[-5, -6], [5, -6], [-5, 0], [5, 0]], "h": 4.2, "r": 0.46}
      ],
      "zones": [{"id": "hall", "rect": [1, 7, 21, 15]}, {"id": "hall", "rect": [9, 1, 5, 6]}],
-     "flags": [{"rect": [1, 1, 21, 21], "flags": ["no_camp"]}, {"rect": [1, 7, 4, 8], "flags": ["shadow"]}, {"rect": [18, 7, 4, 8], "flags": ["shadow"]}, {"rect": [9, 1, 5, 5], "flags": ["shadow"]}],
+     "flags": [{"rect": [1, 1, 21, 21], "flags": ["no_camp"]}, {"rect": [1, 7, 4, 8], "flags": ["shadow"]}, {"rect": [18, 7, 4, 8], "flags": ["shadow"]}, {"rect": [9, 1, 5, 5], "flags": ["shadow"]},
+  {"rect": [9, 1, 5, 2], "flags": ["impassable"]},
+  {"rect": [6, 9, 1, 1], "flags": ["impassable"]},
+  {"rect": [16, 9, 1, 1], "flags": ["impassable"]},
+  {"rect": [6, 15, 1, 1], "flags": ["impassable"]},
+  {"rect": [16, 15, 1, 1], "flags": ["impassable"]}],
      "props": [
-      ["statue_robed", "intact", 11, 2],
       ["candelabra", "unlit", 9, 3],
       ["candelabra", "unlit", 13, 3],
-      ["temple_column", "fluted", 6, 9],
-      ["temple_column", "fluted", 16, 9],
-      ["temple_column", "fluted", 6, 15],
-      ["temple_column", "fluted", 16, 15],
-      ["carpet", "red", 11, 20, "walk"],
-      ["carpet", "red", 11, 17, "walk"],
       ["armor_stand", "armor", 3, 8],
       ["armor_stand", "fallen", 19, 8],
       ["armor_stand", "armor", 4, 17],
@@ -283,22 +290,24 @@
      "mood": {"exposure": 1.02, "tint": [1.04, 1.02, 0.96], "shadow": [0.95, 0.96, 1.06], "sat": 1.0},
      "well": {"at": [11.5, 11.5], "r": 2.2, "depth": 6.0, "glow": [0.5, 0.5, 0.6]},
      "movers": [
-      {"id": "pendulum", "kind": "pendulum", "cell": [11, 11], "y": 8.6, "len": 12.0, "r": 1.15, "amp": 7, "sec": 6.0},
-      {"kind": "gear", "cell": [11, 1], "y": 3.0, "r": 1.5, "teeth": 14, "rpm": 1.5, "face": true},
-      {"kind": "gear", "cell": [13, 1], "y": 3.9, "r": 0.9, "teeth": 9, "rpm": -2.4, "face": true, "col": "copper"},
+      {"id": "pendulum", "kind": "pendulum", "cell": [11, 11], "y": 8.6, "len": 12.0, "r": 1.6, "amp": 4, "sec": 6.0},
       {"kind": "shaft", "cell": [5, 10], "top": 7.0, "lean": -4.0, "lean_z": -2.0, "w0": 0.9, "w1": 2.6, "col": [1.0, 0.92, 0.7, 0.2]},
-      {"kind": "shaft", "cell": [16, 16], "top": 7.0, "lean": -4.0, "lean_z": -2.0, "w0": 0.9, "w1": 2.6, "col": [1.0, 0.92, 0.7, 0.18]}
+      {"kind": "shaft", "cell": [16, 16], "top": 7.0, "lean": -4.0, "lean_z": -2.0, "w0": 0.9, "w1": 2.6, "col": [1.0, 0.92, 0.7, 0.18]},
+  {"kind": "grand", "fn": "clock_wall", "cell": [11, 1.0], "r": 1.6, "cy": 2.15},
+  {"kind": "gear", "cell": [2.6, 6.75], "y": 1.9, "r": 1.25, "teeth": 14, "rpm": 1.5, "face": true, "mount": "wall", "arm": 0.25},
+  {"kind": "gear", "cell": [4.35, 6.8], "y": 2.75, "r": 0.75, "teeth": 9, "rpm": -2.4, "face": true, "col": "copper", "mount": "wall", "arm": 0.3},
+  {"kind": "gear", "cell": [19.4, 6.75], "y": 1.9, "r": 1.25, "teeth": 14, "rpm": -1.5, "face": true, "mount": "wall", "arm": 0.25},
+  {"kind": "gear", "cell": [17.65, 6.8], "y": 2.75, "r": 0.75, "teeth": 9, "rpm": 2.4, "face": true, "col": "copper", "mount": "wall", "arm": 0.3},
+  {"kind": "grand", "fn": "round_rug", "cell": [11, 11], "r0": 2.75, "r1": 5.2, "col": "#27427a"},
+  {"kind": "grand", "fn": "columns", "cell": [11, 15], "at": [[-5, -6], [5, -6], [-5, 0], [5, 0]], "h": 4.2, "r": 0.42, "key": "marble"}
      ],
      "zones": [{"id": "gallery", "rect": [1, 7, 21, 15]}, {"id": "gallery", "rect": [9, 1, 5, 6]}],
-     "flags": [{"rect": [1, 1, 21, 21], "flags": ["no_camp"]}],
+     "flags": [{"rect": [1, 1, 21, 21], "flags": ["no_camp"]},
+  {"rect": [6, 9, 1, 1], "flags": ["impassable"]},
+  {"rect": [16, 9, 1, 1], "flags": ["impassable"]},
+  {"rect": [6, 15, 1, 1], "flags": ["impassable"]},
+  {"rect": [16, 15, 1, 1], "flags": ["impassable"]}],
      "props": [
-      ["carpet", "blue", 11, 16, "walk"],
-      ["carpet", "blue", 11, 19, "walk"],
-      ["temple_column", "clustered", 6, 9],
-      ["temple_column", "clustered", 16, 9],
-      ["temple_column", "clustered", 6, 15],
-      ["temple_column", "clustered", 16, 15],
-      ["painting", "landscape", 9, 1, "walk"],
       ["display_cabinet", "curios", 2, 11],
       ["display_cabinet", "curios", 20, 11],
       ["bookshelf", "full", 4, 17],
@@ -306,7 +315,8 @@
       ["candelabra", "lit", 9, 3],
       ["candelabra", "lit", 13, 3],
       ["bench", "base", 15, 5],
-      ["desk", "intact", 4, 4]
+      ["desk", "intact", 4, 4],
+  ["painting", "landscape", 9, 1, "walk"]
      ],
      "light_sources": [
       {"id": "gal_a", "cell": [9, 3], "bright": 3, "dim": 3},
@@ -415,34 +425,40 @@
      "mood": {"exposure": 1.12, "tint": [1.03, 1.03, 1.0], "shadow": [1.02, 1.02, 1.04], "sat": 1.0},
      "well": {"at": [11.5, 11.5], "r": 2.2, "depth": 9.0, "glow": [0.6, 0.6, 0.65]},
      "movers": [
-      {"id": "pendulum", "kind": "pendulum", "cell": [11, 11], "y": 8.8, "len": 16.0, "r": 1.15, "amp": 5, "sec": 6.0},
+      {"id": "pendulum", "kind": "pendulum", "cell": [11, 11], "y": 8.8, "len": 16.0, "r": 1.6, "amp": 3, "sec": 6.0},
       {"kind": "shaft", "cell": [9, 9], "top": 7.0, "lean": 0.0, "lean_z": -2.0, "w0": 0.9, "w1": 2.6, "col": [1.0, 0.98, 0.88, 0.24]},
       {"kind": "shaft", "cell": [13, 15], "top": 7.0, "lean": 0.0, "lean_z": -2.0, "w0": 0.9, "w1": 2.6, "col": [1.0, 0.98, 0.88, 0.22]},
-      {"kind": "numbers", "cell": [4, 18], "n": 5, "w": 2, "h": 2.2}
+      {"kind": "numbers", "cell": [4, 18], "n": 5, "w": 2, "h": 2.2},
+  {"kind": "grand", "fn": "throne", "cell": [11, 1.6], "k": 1.0},
+  {"kind": "grand", "fn": "royal_bed", "cell": [15.5, 1.55], "w": 1.9, "l": 2.7, "quilt": "#7a1420", "cloth": "#2a3a70", "h": 2.7},
+  {"kind": "grand", "fn": "hearth", "cell": [19.5, 7.85], "w": 2.3},
+  {"kind": "grand", "fn": "tapestry", "cell": [7.4, 6.55], "w": 1.2, "h": 2.5, "top": 3.2, "col": "#6d1220"},
+  {"kind": "grand", "fn": "tapestry", "cell": [15, 7.55], "w": 1.6, "h": 2.5, "top": 3.2, "col": "#20356e"},
+  {"kind": "grand", "fn": "round_rug", "cell": [11, 11], "r0": 2.75, "r1": 5.4, "col": "#7a1420"},
+  {"kind": "grand", "fn": "columns", "cell": [11, 15], "at": [[-5, -6], [6, -5]], "h": 4.2, "r": 0.42, "key": "marble"}
      ],
      "zones": [{"id": "kings_rooms", "rect": [1, 1, 21, 21]}],
-     "flags": [{"rect": [1, 1, 21, 21], "flags": ["no_camp"]}],
+     "flags": [{"rect": [1, 1, 21, 21], "flags": ["no_camp"]},
+  {"rect": [15, 2, 2, 2], "flags": ["impassable"]},
+  {"rect": [9, 1, 5, 2], "flags": ["impassable"]},
+  {"rect": [6, 9, 1, 1], "flags": ["impassable"]},
+  {"rect": [17, 10, 1, 1], "flags": ["impassable"]},
+  {"rect": [19, 8, 2, 1], "flags": ["impassable"]}],
      "props": [
-      ["bed", "made", 16, 2],
-      ["nightstand", "candle", 15, 2],
-      ["carpet", "red", 17, 5, "walk"],
       ["dresser", "closed", 18, 4],
       ["desk", "cluttered", 5, 17],
       ["chair", "n", 5, 18],
       ["bookshelf_tall", "half", 1, 14],
       ["bookshelf_tall", "full_b", 2, 14],
       ["armchair", "w", 6, 14],
-      ["bed", "bare", 17, 18],
-      ["bed", "bare", 19, 17],
+      ["bed", "bare", 17, 18, {"size": [2, 1], "dir": "e", "style": "plain"}],
+      ["bed", "bare", 19, 16, {"size": [2, 1], "dir": "e", "style": "cot"}],
       ["crate", "intact", 16, 14],
       ["carpet", "worn", 17, 16, "walk"],
-      ["carpet", "blue", 11, 17, "walk"],
-      ["carpet", "blue", 11, 4, "walk"],
       ["candelabra", "lit", 10, 2],
       ["candelabra", "lit", 13, 2],
-      ["temple_column", "fluted", 6, 9],
-      ["temple_column", "fluted", 17, 10],
-      ["nightstand", "candle", 1, 10]
+      ["nightstand", "candle", 1, 10],
+  ["nightstand", "candle", 17, 3]
      ],
      "light_sources": [
       {"id": "kr_a", "cell": [17, 4], "bright": 3, "dim": 2},
@@ -563,28 +579,30 @@
      "mood": {"exposure": 1.04, "tint": [1.1, 1.0, 0.84], "shadow": [0.94, 0.92, 1.04], "sat": 1.0},
      "well": {"at": [11.5, 11.5], "r": 2.2, "depth": 9.0, "glow": [0.6, 0.52, 0.45]},
      "movers": [
-      {"id": "pendulum", "kind": "pendulum", "cell": [11, 11], "y": 9.0, "len": 18.0, "r": 1.15, "amp": 3.5, "sec": 6.0},
-      {"kind": "gear", "cell": [9, 10], "y": 5.4, "r": 2.0, "teeth": 18, "rpm": 1.0},
-      {"kind": "gear", "cell": [13, 12], "y": 5.9, "r": 1.4, "teeth": 12, "rpm": -1.5, "col": "copper"},
+      {"id": "pendulum", "kind": "pendulum", "cell": [11, 11], "y": 9.0, "len": 18.0, "r": 1.6, "amp": 2.5, "sec": 6.0},
       {"id": "lift_chain", "kind": "chain", "cell": [15, 11], "len": 7.0, "run": 0.0},
       {"kind": "shaft", "cell": [11, 6], "top": 7.0, "lean": 0.0, "lean_z": -2.0, "w0": 0.9, "w1": 2.6, "col": [1.0, 0.78, 0.42, 0.26]},
       {"kind": "shaft", "cell": [7, 9], "top": 7.0, "lean": 3.0, "lean_z": -2.0, "w0": 0.9, "w1": 2.6, "col": [1.0, 0.8, 0.5, 0.18]},
-      {"kind": "shaft", "cell": [17, 9], "top": 7.0, "lean": -3.0, "lean_z": -2.0, "w0": 0.9, "w1": 2.6, "col": [1.0, 0.8, 0.5, 0.18]}
+      {"kind": "shaft", "cell": [17, 9], "top": 7.0, "lean": -3.0, "lean_z": -2.0, "w0": 0.9, "w1": 2.6, "col": [1.0, 0.8, 0.5, 0.18]},
+  {"kind": "grand", "fn": "rose", "cell": [11, 1.0], "r": 1.55, "cy": 2.0},
+  {"kind": "grand", "fn": "empty_belfry", "cell": [14.5, 2], "w": 3.0, "h": 3.5},
+  {"kind": "grand", "fn": "columns", "cell": [11, 15], "at": [[-4, -9], [5, -9]], "h": 4.2, "r": 0.46},
+  {"kind": "gear", "cell": [11, 11], "y": 0.07, "r": 3.5, "teeth": 30, "rpm": 0.5, "th": 0.05, "open": true}
      ],
      "zones": [{"id": "chapel", "rect": [5, 1, 17, 12]}, {"id": "chapel", "rect": [8, 13, 7, 9]}],
-     "flags": [{"rect": [1, 1, 21, 21], "flags": ["no_camp"]}],
+     "flags": [{"rect": [1, 1, 21, 21], "flags": ["no_camp"]},
+  {"rect": [13, 2, 1, 1], "flags": ["impassable"]},
+  {"rect": [16, 2, 1, 1], "flags": ["impassable"]},
+  {"rect": [7, 6, 1, 1], "flags": ["impassable"]},
+  {"rect": [16, 6, 1, 1], "flags": ["impassable"]}],
      "props": [
       ["shrine_altar", "plain", 11, 3],
-      ["temple_bell", "frame", 13, 2],
-      ["rose_window", "glowing", 11, 1, "walk"],
       ["pew", "facing_n", 8, 15],
       ["pew", "facing_n", 13, 15],
       ["pew", "facing_n", 8, 18],
       ["pew", "facing_n", 13, 18],
       ["carpet", "blue", 11, 5, "walk"],
       ["carpet", "blue", 11, 16, "walk"],
-      ["temple_column", "fluted", 7, 6],
-      ["temple_column", "fluted", 16, 6],
       ["candelabra", "unlit", 9, 2],
       ["candelabra", "lit", 14, 3],
       ["statue_robed", "weeping", 7, 3],
@@ -696,10 +714,15 @@
       {"kind": "shaft", "cell": [15, 8], "top": 7.0, "lean": 0.0, "lean_z": -2.0, "w0": 0.9, "w1": 2.6, "col": [1.0, 0.66, 0.3, 0.34], "id": "anchor_light"},
       {"kind": "shaft", "cell": [9, 16], "top": 7.0, "lean": 0.0, "lean_z": -2.0, "w0": 0.9, "w1": 2.6, "col": [1.0, 0.66, 0.3, 0.34], "id": "anchor_light"},
       {"kind": "shaft", "cell": [16, 14], "top": 7.0, "lean": 0.0, "lean_z": -2.0, "w0": 0.9, "w1": 2.6, "col": [1.0, 0.66, 0.3, 0.34], "id": "anchor_light"},
-      {"kind": "gear", "cell": [11, 11], "y": 5.6, "r": 3.4, "teeth": 28, "rpm": 0.6}
+  {"kind": "gear", "cell": [11, 11], "y": 0.06, "r": 3.8, "teeth": 32, "rpm": 0.6, "th": 0.05, "open": true},
+  {"kind": "gear", "cell": [14.65, 14.65], "y": 0.06, "r": 1.65, "teeth": 14, "rpm": -1.4, "th": 0.05, "col": "copper"},
+  {"kind": "gear", "cell": [14.65, 7.35], "y": 0.06, "r": 1.65, "teeth": 14, "rpm": -1.4, "th": 0.05, "col": "copper"},
+  {"kind": "grand", "fn": "dial_floor", "cell": [11, 11], "r0": 4.0, "r1": 9.6, "hours": 24, "dim": 0.8},
+  {"kind": "grand", "fn": "columns", "cell": [11, 15], "at": [[8, -5]], "h": 4.2, "r": 0.46}
      ],
      "zones": [{"id": "anchor_chamber", "rect": [5, 7, 16, 13]}],
-     "flags": [{"rect": [1, 1, 21, 21], "flags": ["no_camp"]}],
+     "flags": [{"rect": [1, 1, 21, 21], "flags": ["no_camp"]},
+  {"rect": [19, 10, 1, 1], "flags": ["impassable"]}],
      "secrets": [{"id": "servant_door_up", "cell": [4, 10], "dc_find": 15, "door": true}],
      "hidden": [{"by": [4, 10], "rect": [1, 7, 3, 6]}],
      "props": [
@@ -708,9 +731,8 @@
       ["glow_rune", "b_blue", 11, 14, "walk"],
       ["pillar_white", "glowing", 6, 5],
       ["pillar_white", "glowing", 12, 3],
-      ["pillar_white", "cracked", 19, 10],
-      ["pillar_white", "broken", 12, 19],
-      ["rubble", "small", 13, 18, "walk"]
+      ["rubble", "small", 13, 18, "walk"],
+  ["pillar_white", "broken", 12, 19]
      ],
      "light_sources": [
       {"id": "an_0", "cell": [7, 8], "bright": 3, "dim": 2},
@@ -783,12 +805,14 @@
      ],
      "mood": {"exposure": 0.94, "tint": [1.16, 0.84, 0.7], "shadow": [0.84, 0.72, 1.0], "sat": 1.0},
      "movers": [
-      {"id": "orrery", "kind": "orrery", "cell": [11, 11], "y": 3.0, "r": 3.2, "rpm": 1.2},
       {"kind": "numbers", "cell": [11, 14], "n": 16, "w": 13, "h": 3.6},
-      {"kind": "numbers", "cell": [11, 4], "n": 6, "w": 5, "h": 3.6}
+      {"kind": "numbers", "cell": [11, 4], "n": 6, "w": 5, "h": 3.6},
+  {"id": "orrery", "kind": "orrery", "cell": [11, 11], "y": 3.5, "r": 3.2, "rpm": 1.2, "base": 1.6},
+  {"kind": "grand", "fn": "dial_floor", "cell": [11, 11], "r0": 4.4, "r1": 8.6, "hours": 24, "dim": 0.8}
      ],
      "zones": [{"id": "calc_chamber", "rect": [3, 7, 17, 13]}, {"id": "last_stair", "rect": [3, 2, 5, 4]}],
-     "flags": [{"rect": [1, 1, 21, 21], "flags": ["no_camp"]}],
+     "flags": [{"rect": [1, 1, 21, 21], "flags": ["no_camp"]},
+  {"rect": [10, 10, 3, 3], "flags": ["impassable"]}],
      "props": [
       ["wall_rune", "off_b", 9, 1, "walk"],
       ["wall_rune", "blue", 11, 1, "walk"],
@@ -797,7 +821,6 @@
       ["info_board", "wood", 13, 3],
       ["desk", "cluttered", 11, 16],
       ["chair", "n", 11, 17],
-      ["scrolls", "open", 8, 13, "walk"],
       ["papers", "a", 13, 8, "walk"],
       ["papers", "b", 7, 10, "walk"],
       ["papers", "a", 16, 14, "walk"],
@@ -806,7 +829,8 @@
       ["lectern", "open", 18, 9],
       ["great_mirror", "dormant", 19, 14],
       ["candelabra", "lit", 7, 8],
-      ["candelabra", "lit", 15, 8]
+      ["candelabra", "lit", 15, 8],
+  ["scrolls", "open", 7, 14, "walk"]
      ],
      "light_sources": [
       {"id": "ca_a", "cell": [7, 8], "bright": 3, "dim": 3},
@@ -1266,10 +1290,10 @@
     ],
     "mood": {"exposure": 0.84, "tint": [0.86, 0.9, 1.08], "shadow": [0.7, 0.76, 1.12], "sat": 1.0},
     "movers": [
-     {"id": "pendulum", "kind": "pendulum", "cell": [11, 11], "y": 9.0, "len": 7.9, "r": 1.15, "amp": 14, "sec": 6.0},
+     {"id": "pendulum", "kind": "pendulum", "cell": [11, 11], "y": 9.0, "len": 6.7, "r": 1.6, "amp": 9, "sec": 6.0},
      {"id": "lift_chain", "kind": "chain", "cell": [15, 11], "len": 7.0, "run": 0.0},
      {"kind": "shaft", "cell": [11, 11], "top": 7.0, "w0": 3.6, "w1": 4.4, "col": [0.55, 0.6, 0.85, 0.16]},
-     {"kind": "gear", "cell": [18, 2], "y": 1.6, "r": 1.5, "teeth": 13, "rpm": 1.5, "face": true, "col": "iron"}
+     {"kind": "gear", "cell": [19.6, 13.7], "y": 1.8, "r": 1.1, "teeth": 13, "rpm": 1.5, "face": true, "col": "iron", "mount": "wall", "arm": 0.3}
     ],
     "zones": [{"id": "gnomon_cellar", "rect": [1, 1, 21, 21]}],
     "flags": [{"rect": [1, 1, 21, 21], "flags": ["no_camp"]}],
@@ -1382,8 +1406,12 @@
  "movers": [
   {"kind": "banner", "cell": [22.6, 36.6], "y": 9.0, "w": 1.3, "len": 4.5, "facade": "gnomon_tower"},
   {"kind": "banner", "cell": [31.4, 36.6], "y": 9.0, "w": 1.3, "len": 4.5, "facade": "gnomon_tower"},
-  {"kind": "gear", "cell": [27, 37.0], "y": 13.0, "r": 2.3, "teeth": 20, "rpm": 0.8, "face": true, "facade": "gnomon_tower"},
-  {"id": "yard_beam", "kind": "shaft", "cell": [27, 53], "top": 16.0, "lean": 0.0, "w0": 1.2, "w1": 4.0, "col": [1.0, 0.7, 0.36, 0.22]}
+  {"id": "yard_beam", "kind": "shaft", "cell": [27, 53], "top": 16.0, "lean": 0.0, "w0": 1.2, "w1": 4.0, "col": [1.0, 0.7, 0.36, 0.22]},
+  {"kind": "grand", "fn": "clock_wall", "cell": [27, 36.35], "r": 3.0, "cy": 3.6, "at_hour": 7.0, "y": 9.0, "facade": "gnomon_tower"},
+  {"kind": "grand", "fn": "roof_dial", "cell": [27, 25], "r": 9.4, "y": 19.45, "facade": "gnomon_tower"},
+  {"kind": "grand", "fn": "colossus", "cell": [21, 42], "h": 5.6},
+  {"kind": "grand", "fn": "colossus", "cell": [33, 42], "h": 5.6},
+  {"kind": "grand", "fn": "dial_floor", "cell": [27, 47], "r0": 1.3, "r1": 4.1, "hours": 24}
  ],
  "zones": [{"id": "gnomon_yard", "points": [[13, 32], [43, 32], [43, 55], [13, 55]]}],
  "spawns": [
@@ -1438,8 +1466,6 @@
   "air": {"motes": [["amber", 4], ["petal", 2]], "density": 1.2, "haze": 0.12, "mist_col": [1.0, 0.66, 0.3], "mist": [0.8, 1.0, 0.14, 0.0]},
   "sky": [{"rect": [172, 37, 23, 23], "at": [16, 14], "h": 20, "sun": [0, 9.5], "sun_r": 5.0, "horizon": 7.4}],
   "props": [
-   {"id": "statue", "v": "intact", "at": [21, 42]},
-   {"id": "statue", "v": "intact", "at": [33, 42]},
    {"id": "tree_broadleaf", "v": "autumn", "at": [16, 46]},
    {"id": "tree_broadleaf", "v": "autumn", "at": [39, 47]},
    {"id": "tree_broadleaf", "v": "autumn", "at": [15, 39]},
@@ -1450,7 +1476,31 @@
    {"id": "planter", "v": "flowers", "at": [23, 38]},
    {"id": "planter", "v": "flowers", "at": [31, 39]},
    {"id": "crate", "v": "stack", "at": [38, 40]},
-   {"id": "barrel", "v": "intact", "at": [40, 41]}
+   {"id": "barrel", "v": "intact", "at": [40, 41]},
+  {"id": "tree_broadleaf", "v": "b", "at": [3, 16]},
+  {"id": "tree_broadleaf", "v": "autumn", "at": [8, 20]},
+  {"id": "tree_broadleaf", "v": "c", "at": [5, 27]},
+  {"id": "tree_broadleaf", "v": "autumn", "at": [3, 34]},
+  {"id": "tree_broadleaf", "v": "c", "at": [8, 39]},
+  {"id": "tree_broadleaf", "v": "autumn", "at": [4, 46]},
+  {"id": "tree_broadleaf", "v": "a", "at": [7, 53]},
+  {"id": "tree_broadleaf", "v": "autumn", "at": [3, 58]},
+  {"id": "tree_broadleaf", "v": "c", "at": [12, 59]},
+  {"id": "tree_broadleaf", "v": "autumn", "at": [18, 58]},
+  {"id": "tree_broadleaf", "v": "c", "at": [36, 59]},
+  {"id": "tree_broadleaf", "v": "autumn", "at": [42, 58]},
+  {"id": "tree_broadleaf", "v": "c", "at": [48, 59]},
+  {"id": "tree_broadleaf", "v": "autumn", "at": [52, 55]},
+  {"id": "tree_broadleaf", "v": "a", "at": [47, 49]},
+  {"id": "tree_broadleaf", "v": "autumn", "at": [52, 43]},
+  {"id": "tree_broadleaf", "v": "c", "at": [47, 36]},
+  {"id": "tree_broadleaf", "v": "autumn", "at": [51, 30]},
+  {"id": "tree_broadleaf", "v": "b", "at": [47, 23]},
+  {"id": "tree_broadleaf", "v": "autumn", "at": [52, 17]},
+  {"id": "tree_broadleaf", "v": "b", "at": [20, 5]},
+  {"id": "tree_broadleaf", "v": "autumn", "at": [33, 4]},
+  {"id": "tree_broadleaf", "v": "a", "at": [44, 7]},
+  {"id": "tree_broadleaf", "v": "autumn", "at": [10, 6]}
   ]
  },
  "source": "original"

@@ -571,7 +571,7 @@
      "zones": [{"id": "ringer_room", "rect": [1, 1, 11, 10]}],
      "flags": [{"rect": [0, 0, 13, 12], "flags": ["no_camp"]}],
      "props": [
-      ["bed", "made", 8, 1],
+      ["bed", "made", 8, 1, {"size": [1, 2], "style": "straw"}],
       ["nightstand", "candle", 10, 1],
       ["dresser", "open", 11, 1],
       ["table", "round", 9, 6],

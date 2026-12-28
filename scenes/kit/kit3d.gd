@@ -4,6 +4,7 @@ extends RefCounted
 ## 서 있는 판은 세로를 View3D.UPRIGHT배 늘려(부모 노드 scale) 화면 크기가 옛 2D 그림과 같다.
 ## 노드 안 좌표: 그림 1px = 1/px 유닛(가로·화면 세로 모두).
 
+const Solid := preload("res://scenes/kit/solid_props.gd")  # 그물로 세우는 소품
 const V := preload("res://scenes/battle/view3d.gd")
 const TerrainNatural := preload("res://scenes/battle/terrain_natural.gd")  # 해 방향(SUN)
 const PROP_SHADER := preload("res://scenes/kit/prop.gdshader")
@@ -39,6 +40,8 @@ static var wind := true
 
 
 static func make(kit: RefCounted, id: String, variant: String = "", opts: Dictionary = {}) -> Node3D:
+	if Solid.has(id):
+		return Solid.make(id, variant, opts)
 	var holder := Node3D.new()
 	holder.name = id
 	var a: Dictionary = kit.info(id)

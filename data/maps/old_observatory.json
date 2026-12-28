@@ -465,7 +465,7 @@
       ["bookshelf", "empty", 23, 8],
       ["scrolls", "case", 17, 8],
       ["storage_jar", "group", 16, 13],
-      ["bed", "messy", 24, 11],
+      ["bed", "messy", 21, 8, {"size": [2, 3], "style": "panel"}],
       ["lantern", "lit", 18, 10, "walk"],
       ["desk", "intact", 12, 17],
       ["armchair", "s", 12, 16],

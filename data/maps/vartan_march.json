@@ -2461,7 +2461,7 @@
       ["books", "stack", 1, 2],
       ["bookshelf", "half", 6, 1],
       ["desk", "intact", 8, 1],
-      ["bed", "made", 6, 4],
+      ["bed", "made", 6, 4, {"size": [1, 2], "style": "posts"}],
       ["nightstand", "candle", 7, 4],
       ["carpet", "red", 5, 5],
       ["dresser", "closed", 1, 4],
@@ -2484,7 +2484,7 @@
       ["painting", "landscape", 19, 9],
       ["bench", "base", 8, 9],
       ["potted_plant", "fern", 23, 10],
-      ["bed", "made", 2, 12],
+      ["bed", "made", 2, 12, {"size": [1, 2], "style": "panel"}],
       ["nightstand", "candle", 3, 12],
       ["weapon_rack", "half", 6, 12],
       ["armor_stand", "empty", 1, 15],
@@ -2695,7 +2695,7 @@
      "wall_h": 3.6,
      "name": {"ko": "동쪽 날개 2층", "en": "East Wing, Upper Floor"},
      "rows": ["#######", "#....N#", "#.....#", "###d###", "#.....#", "#.....#", "#######"],
-     "props": [["dust", "c", 2, 2, "walk"], ["cobweb", "corner_r", 4, 4, "walk"], ["bed", "messy", 1, 4]],
+     "props": [["dust", "c", 2, 2, "walk"], ["cobweb", "corner_r", 4, 4, "walk"], ["bed", "messy", 1, 4, {"size": [1, 2], "style": "panel"}]],
      "objects": [
       {
        "cell": [5, 5],

@@ -12,6 +12,7 @@ const DARK := Color(0.78, 0.78, 0.8)
 var mv: Node
 var rnd := RandomNumberGenerator.new()
 var _root: Node3D
+var deck := "paver"  # 성벽 길·옥상 바닥 재질(맵 art.roof_floor)
 
 
 
@@ -28,6 +29,7 @@ static func fill_under(t, map: Dictionary) -> void:
 
 func _init(view: Node) -> void:
 	mv = view
+	deck = String(view.art().get("roof_floor", "paver"))
 
 
 func build(parent: Node3D) -> void:
@@ -142,7 +144,7 @@ func _piece(l: Dictionary, nrm: Vector2, ln: float, t0: float, t1: float) -> voi
 		_strip("shade", t0, t1, hh + 0.01 * s, y1 - 0.44, hh + 0.01 * s, y1 - 0.95, o, Color(0.02, 0.02, 0.06, 0.42), Color(0.02, 0.02, 0.06, 0.0))
 		_strip("shade", t0, t1, hh + 0.24 * s, y + 0.03, hh + 1.0 * s, y + 0.03, up, Color(0.02, 0.02, 0.06, 0.45), Color(0.02, 0.02, 0.06, 0.0))
 	# 순찰로
-	_strip("paver", t0, t1, -half, y1, half, y1, up, Color(0.82, 0.82, 0.84), Color(0.66, 0.66, 0.7))
+	_strip(deck, t0, t1, -half, y1, half, y1, up, Color(0.82, 0.82, 0.84), Color(0.66, 0.66, 0.7))
 	# 바깥 성가퀴 아랫벽 · 안쪽 난간
 	for q: Array in [[half + 0.13, half - 0.21, PAR], [-half - 0.13, -half + 0.12, 0.2]]:
 		var oa: float = q[0]
@@ -261,7 +263,7 @@ func _tower(l: Dictionary, t: Dictionary) -> void:
 	var ri := ro - 0.34
 	if roof == "":
 		for i in n:  # 옥상 바닥
-			_tri("paver", o + Vector3.UP * top, rim.call(ri, i) + Vector3.UP * top, rim.call(ri, i + 1) + Vector3.UP * top, Vector3.UP, Color(0.8, 0.8, 0.82), Color(0.62, 0.62, 0.66), Color(0.62, 0.62, 0.66))
+			_tri(deck, o + Vector3.UP * top, rim.call(ri, i) + Vector3.UP * top, rim.call(ri, i + 1) + Vector3.UP * top, Vector3.UP, Color(0.8, 0.8, 0.82), Color(0.62, 0.62, 0.66), Color(0.62, 0.62, 0.66))
 		for i in n:  # 난간 안쪽 면
 			var a: Vector3 = rim.call(ri, i)
 			var b: Vector3 = rim.call(ri, i + 1)
@@ -286,7 +288,7 @@ func _tower(l: Dictionary, t: Dictionary) -> void:
 		for s: Array in spots:
 			_merlon((s[0] as Vector3) + Vector3.UP * (top + PAR), Basis(Vector3.UP, s[1]), 1.0)
 	else:
-		_cap(o, rim, n, ro, top + PAR, float(t.get("rise", 1.25)), roof)
+		_cap(o, rim, n, ro, top + PAR, float(t.get("rise", 1.25)), roof, t.get("tint", [1, 1, 1]))
 	# 살받이 틈: 앞쪽 세 줄
 	for q: Array in [[0.0, 0.42], [-0.85, 0.62], [0.85, 0.62], [0.0, 0.76]]:
 		var a := float(q[0]) + (0.0 if round_t else -ang)
@@ -303,7 +305,7 @@ func _tower(l: Dictionary, t: Dictionary) -> void:
 
 
 ## 고깔 지붕
-func _cap(o: Vector3, rim: Callable, n: int, r: float, y: float, rise: float, key: String) -> void:
+func _cap(o: Vector3, rim: Callable, n: int, r: float, y: float, rise: float, key: String, tint := [1, 1, 1]) -> void:
 	var h := r * rise
 	var tiers := maxi(3, roundi(r / 0.6))
 	var ln := 0.0
@@ -319,8 +321,9 @@ func _cap(o: Vector3, rim: Callable, n: int, r: float, y: float, rise: float, ke
 			var ya := y - 0.12 + h * pow(t0, 1.15) + (0.08 if j > 0 else 0.0)
 			var yb := y - 0.12 + h * pow(t1, 1.15)
 			var v := [o + a * (1.0 - t0) + Vector3.UP * ya, o + b * (1.0 - t0) + Vector3.UP * ya, o + b * (1.0 - t1) + Vector3.UP * yb, o + a * (1.0 - t1) + Vector3.UP * yb]
-			var c0 := Color(k, k, k) * (0.84 + 0.2 * t0)
-			var c1 := Color(k, k, k) * (0.98 + 0.2 * t1)
+			var hue := Color(k * float(tint[0]), k * float(tint[1]), k * float(tint[2]))
+			var c0 := hue * (0.84 + 0.2 * t0)
+			var c1 := hue * (0.98 + 0.2 * t1)
 			c0.a = 1.0
 			c1.a = 1.0
 			var uv := func(q: int) -> Vector2: return Vector2((ln + (seg if q in [1, 2] else 0.0)) * 32.0, -(v[q] as Vector3).y * 20.0 + (v[q] as Vector3).z * 25.0) / 256.0

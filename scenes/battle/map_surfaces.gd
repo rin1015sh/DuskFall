@@ -138,6 +138,8 @@ func _refresh_surfaces(ch: Dictionary, lit: Dictionary, full: bool) -> void:
 			var prop_up := PropOrder.wedge(obj)
 			if prop_up:
 				fit["scale"] = PropOrder.WEDGE_K
+			if Kit3D.Solid.has(ref.get_slice(".", 0)):
+				fit = solid_fit(c, obj, h)
 			var on: Node3D = Kit3D.make(mv.kit, ref.get_slice(".", 0), ref.get_slice(".", 1), fit)
 			on.position = V.pos(c, h) + Vector3(PropOrder.WEDGE_X if prop_up else 0.0, 0, 0.3)
 			on.position.y = mv.ground_at(Vector2(on.position.x, on.position.z))
@@ -339,3 +341,26 @@ func _build_refl_doubles(refl_cells: Dictionary) -> void:
 		sp.layers = PixelView.MAIN_ONLY_LAYER
 		mv.sorted.add_child(d)
 		mv._refl_nodes.append(d)
+
+
+## 입체 소품(solid_props)으로 세울 물체의 opts: 자리 난수 + 문이면 벽 방향·틈 너비·틈 높이, 양옆이 창살이면 창살문
+func solid_fit(c: Vector2i, obj: Dictionary, h: float) -> Dictionary:
+	var out := {"seed": hash(c)}
+	out.merge(obj.get("art_opts", {}))
+	if not obj.has("door"):
+		return out
+	var solid := func(q: Vector2i) -> bool: return mv.grid.in_bounds(q) and mv.grid.has_flag(q, "wall")
+	var ns: bool = solid.call(c + Vector2i.UP) and solid.call(c + Vector2i.DOWN) and not (solid.call(c + Vector2i.LEFT) and solid.call(c + Vector2i.RIGHT))
+	out["axis"] = "z" if ns else "x"
+	var side := c + (Vector2i.UP if ns else Vector2i.LEFT)
+	var own: bool = mv.bld_b != null and mv.bld_b.owns(side)
+	out["gap"] = 1.46 if own else 1.0
+	out["open"] = bool((obj["door"] as Dictionary).get("open", false))
+	var top: float = mv.surround_b.door_gap_top(c)
+	out["h"] = clampf(top - h, 1.6, 2.4) if top > 0.0 else 2.1
+	for d: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+		if (mv._props_at.get(c + d, []) as Array).any(func(n: Variant) -> bool: return is_instance_valid(n) and String((n as Node).get_meta("kit_id", "")) == "bars"):
+			out["style"] = "bars"
+			out["gap"] = 1.0
+			out["axis"] = "z" if d.x == 0 else "x"
+	return out
