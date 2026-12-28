@@ -44,7 +44,7 @@ func test_replaces_attack_save_used() -> void:
 
 func test_ranged_monster_keeps_distance() -> void:
 	var w := make_world(["..............."])
-	var b := _spawn("bandit")
+	var b := _spawn("bandit_crossbowman")
 	var p := _target()
 	w["grid"].place(b, Vector2i(0, 0))
 	w["grid"].place(p, Vector2i(8, 0))
@@ -55,7 +55,7 @@ func test_ranged_monster_keeps_distance() -> void:
 
 func test_nimble_archer_steps_back_and_shoots() -> void:
 	var w := make_world(["...............", "...............", "..............."])
-	var g := _spawn("goblin_warrior")
+	var g := _spawn("goblin_archer")
 	var p := _target()
 	w["grid"].place(g, Vector2i(5, 1))
 	w["grid"].place(p, Vector2i(6, 1))
@@ -74,9 +74,9 @@ func test_role_from_data() -> void:
 	const Tactics := preload("res://scripts/ai/tactics.gd")
 	assert_eq(Tactics.role_of(_spawn("troll")), "brute")
 	assert_eq(Tactics.role_of(_spawn("wolf")), "assassin")
-	assert_eq(Tactics.role_of(_spawn("goblin_warrior")), "skirmisher", "보통부터 옛 style을 역할로(2026-12-24)")
-	assert_eq(Tactics.role_of(_spawn("goblin_warrior"), {"options": {"difficulty": "story"}}), "melee", "이야기 난이도는 기본")
-	assert_eq(Tactics.role_of(_spawn("goblin_warrior"), {"options": {"difficulty": "hard"}}), "skirmisher", "어려움이면 옛 style을 역할로")
+	assert_eq(Tactics.role_of(_spawn("scout")), "skirmisher", "보통부터 옛 style을 역할로(2026-12-24)")
+	assert_eq(Tactics.role_of(_spawn("scout"), {"options": {"difficulty": "story"}}), "melee", "이야기 난이도는 기본")
+	assert_eq(Tactics.role_of(_spawn("scout"), {"options": {"difficulty": "hard"}}), "skirmisher", "어려움이면 옛 style을 역할로")
 	assert_eq(Tactics.role_of(_spawn("troll"), {"options": {"difficulty": "hard"}}), "brute", "role이 있으면 그대로")
 	assert_eq(Tactics.role_of(_target()), "melee", "몬스터가 아니면 기본")
 	assert_false(Tactics.intelligence_ok(_spawn("wolf")), "지능 3")

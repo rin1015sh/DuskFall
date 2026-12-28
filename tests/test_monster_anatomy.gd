@@ -50,7 +50,7 @@ func test_every_anatomy_value_is_known_and_builds_a_head() -> void:
 			continue  # 머리가 따로 없다
 		var parts: int = r.j["head"].find_children("*", "MeshInstance3D", true, false).size()
 		assert_true(parts >= 5, "%s 머리 부품 %d개(두개골 이름이 틀리면 0)" % [e["id"], parts])
-		if str(e["art"]["doll"].get("body", "")) != "vortex":
+		if not str(e["art"]["doll"].get("body", "")) in ["vortex", "dragon"]:  # 용의 눈은 도트가 아니라 빛나는 부품
 			assert_false(r.face.is_empty(), "%s 얼굴 도트(눈)" % e["id"])
 
 

@@ -226,10 +226,11 @@ func _build() -> void:
 	cam.keep_aspect = Camera3D.KEEP_HEIGHT
 	cam.size = float(vp.y)
 	cam.near = 1.0
-	cam.far = 400.0
+	var away := maxf(150.0, 95.0 * k)  # 아주 큰 몸(용)이 카메라 앞에서 잘리지 않게
+	cam.far = away + 250.0
 	var up := Vector3(0, cos(p), -sin(p))
 	var back := Vector3(0, sin(p), cos(p))
-	cam.transform = Transform3D(Basis(Vector3.RIGHT, -p), up * (float(vp.y) * 0.5 - foot_px()) + back * 150.0)
+	cam.transform = Transform3D(Basis(Vector3.RIGHT, -p), up * (float(vp.y) * 0.5 - foot_px()) + back * away)
 	add_child(cam)
 	var q := QuadMesh.new()
 	q.size = Vector2(2, 2)

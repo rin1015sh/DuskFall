@@ -1,0 +1,158 @@
+{
+  "schema": "monster_v1",
+  "id": "goblin_archer",
+  "name": {
+    "ko": "고블린 궁수",
+    "en": "Goblin Archer"
+  },
+  "size": "small",
+  "creature_type": "fey",
+  "cr": 0.25,
+  "xp": 50,
+  "level": 1,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 13,
+  "hp": 10,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 8,
+    "dex": 15,
+    "con": 10,
+    "int": 10,
+    "wis": 8,
+    "cha": 8
+  },
+  "saves": {
+    "str": -1,
+    "dex": 2,
+    "con": 0,
+    "int": 0,
+    "wis": -1,
+    "cha": -1
+  },
+  "actions": [
+    {
+      "id": "dagger",
+      "name": {
+        "ko": "단검",
+        "en": "Dagger"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 4,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d4+2",
+          "damage_type": "piercing"
+        }
+      ]
+    },
+    {
+      "id": "shortbow",
+      "name": {
+        "ko": "단궁",
+        "en": "Shortbow"
+      },
+      "type": "attack",
+      "kind": "ranged",
+      "bonus": 4,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d6+2",
+          "damage_type": "piercing"
+        }
+      ],
+      "range_tiles": [
+        12,
+        12
+      ],
+      "extra_if_advantage": [
+        {
+          "dice": "1d4",
+          "damage_type": "piercing"
+        }
+      ]
+    }
+  ],
+  "weight_kg": 20,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "image": "res://assets/actors/monsters/goblin_swordsman.webp",
+    "doll": {
+      "template": "small",
+      "skin": "#7a8a4a",
+      "hair": "#00000000",
+      "extras": [
+        "ears_big"
+      ],
+      "body_mul": {
+        "head_r": 1.22
+      },
+      "eye_color": "#d8b030",
+      "tunic": "#3e4a34",
+      "armor": "leather_armor",
+      "weapon": "shortbow",
+      "ranged": "shortbow",
+      "hunch": 8,
+      "anatomy": {
+        "skull": "goblin",
+        "feet": "bare",
+        "stance": {
+          "crouch": 18,
+          "splay": 8,
+          "arms": 8,
+          "neck": 12
+        },
+        "weight": "light"
+      },
+      "head": {
+        "shape": "hood",
+        "color": "#4a4030"
+      }
+    }
+  },
+  "source": "original",
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "skills": {
+    "stealth": 4
+  },
+  "bonus_actions": [
+    {
+      "id": "nimble_escape",
+      "name": {
+        "ko": "날렵한 탈출",
+        "en": "Nimble Escape"
+      },
+      "kind": "bonus_action",
+      "options": [
+        "disengage",
+        "hide"
+      ]
+    }
+  ],
+  "ai": {
+    "style": "skirmisher",
+    "role": "archer"
+  },
+  "kin": "goblin_warrior",
+  "pack": [
+    {
+      "item": "arrow_of_fire",
+      "chance": 0.4,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "barbed_arrow",
+      "chance": 0.4,
+      "min": 1,
+      "max": 1
+    }
+  ]
+}

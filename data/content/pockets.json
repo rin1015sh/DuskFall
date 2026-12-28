@@ -146,9 +146,9 @@
    "id": "guards",
    "temper": "report",
    "monsters": [
-    "vartan_guard",
-    "ashcloak_veteran",
-    "hourglass_guard",
+    "vartan_guard", "vartan_crossbowman",
+    "ashcloak_veteran", "ashcloak_archer",
+    "hourglass_guard", "hourglass_crossbowman",
     "sand_weigher"
    ],
    "items": [

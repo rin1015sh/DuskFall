@@ -49,7 +49,8 @@ func play(b: Node) -> void:
 		_tw.parallel().tween_property(bar, "custom_minimum_size:y", _h() * BAR, GO * 0.8).set_trans(Tween.TRANS_SINE)
 	_tw.tween_callback(func() -> void:
 		if s.views.has(b) and s.views[b].has_rig():
-			s.views[b].play_motion(str(d.get("motion", "attack_bite")))
+			var mo := str(d.get("motion", "attack_bite"))
+			s.views[b].play_motion({"dragon": "breath"}.get(str((s.views[b]._rig as Node).get("body_kind")), mo))  # 용은 포효
 		s.vfx.shake(0.16))
 	_tw.tween_property(layer.get_node("name"), "modulate:a", 1.0, 0.25)
 	_tw.tween_interval(STAY)

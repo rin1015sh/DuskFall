@@ -130,5 +130,13 @@
   "ai": {
     "style": "melee",
     "role": "assassin"
-  }
+  },
+  "pack": [
+    {
+      "item": "acid_vial",
+      "chance": 0.4,
+      "min": 1,
+      "max": 1
+    }
+  ]
 }

@@ -203,10 +203,10 @@
    "dialogue": "st_march_monk"
   },
   {"id": "manor_guard_0", "cell": [65, 48], "monster": "vartan_guard", "team": "neutral", "faction": "vartan_manor", "facing": [0, 1], "dialogue": "st_manor_guard_0"},
-  {"id": "manor_guard_1", "cell": [71, 48], "monster": "vartan_guard", "team": "neutral", "faction": "vartan_manor", "facing": [0, 1], "dialogue": "st_manor_guard_1"},
+  {"id": "manor_guard_1", "cell": [71, 48], "monster": "vartan_crossbowman", "team": "neutral", "faction": "vartan_manor", "facing": [0, 1], "dialogue": "st_manor_guard_1"},
   {"id": "manor_guard_2", "cell": [53, 42], "monster": "vartan_guard", "team": "neutral", "faction": "vartan_manor", "facing": [1, 0], "dialogue": "st_manor_guard_2"},
   {"id": "manor_guard_3", "cell": [84, 30], "monster": "vartan_guard", "team": "neutral", "faction": "vartan_manor", "facing": [-1, 0], "dialogue": "st_manor_guard_3"},
-  {"id": "manor_guard_4", "cell": [76, 18], "monster": "vartan_guard", "team": "neutral", "faction": "vartan_manor", "facing": [1, 0], "dialogue": "st_manor_guard_4"},
+  {"id": "manor_guard_4", "cell": [76, 18], "monster": "vartan_crossbowman", "team": "neutral", "faction": "vartan_manor", "facing": [1, 0], "dialogue": "st_manor_guard_4"},
   {"id": "manor_guard_5", "cell": [64, 34], "monster": "vartan_guard", "team": "neutral", "faction": "vartan_manor", "facing": [0, -1], "dialogue": "st_manor_guard_5"},
   {
    "id": "orso",
@@ -302,7 +302,7 @@
   {
    "id": "tithe_guard_1",
    "cell": [105, 98],
-   "monster": "vartan_guard",
+   "monster": "vartan_crossbowman",
    "team": "neutral",
    "faction": "vartan",
    "facing": [-1, 0],
@@ -322,7 +322,7 @@
   {
    "id": "tithe_guard_3",
    "cell": [111, 100],
-   "monster": "vartan_guard",
+   "monster": "vartan_crossbowman",
    "team": "neutral",
    "faction": "vartan",
    "facing": [-1, 0],

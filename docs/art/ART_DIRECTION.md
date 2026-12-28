@@ -122,6 +122,7 @@
 | 키트 그림 도트 변환 | assets/dungeon_kit/*.webp → assets/pixel_kit | `python3 tools/pixelize_kit.py [시트]` 후 `godot --headless --path . --import` (가는 풀잎 BLADE_LIFT·어두운 나무 TREE_LIFT·나무 잎 다시 찍기 LEAF_C는 그림별 처리) | 키트 원본을 고치거나 더할 때 |
 | 얼굴 초상(사람·몬스터 전부) | tools/art/portrait_ink/*.py → assets/portrait/parts.png·parts.json(부품 653개, 96×112도트 기준) | `python3 tools/art/portrait_ink/bake.py` 후 `godot --headless --path . --import`. 확인 `godot --headless --path . -s res://tools/portrait_sheet.gd -- --out=<png> --rows=people,class,species,hair,beard,mood,monster --ids=all`, 장비 `--rows=gear --ids=<갑옷·목걸이>` | 머리·수염·눈·갑옷 무늬·모자·몬스터 머리를 더하거나 고칠 때(docs/tech/doll.md 초상) |
 | 몬스터 외형 모음(콘텐츠 아카이브) | 인형 data/monsters art.doll → 네 자세 그림 | `xvfb-run -a godot --path . --rendering-driver opengl3 res://tools/monster_shots.tscn -- --out=<폴더> [--ids=a,b]` → `python3 -B DuskFall_Content_Archive/_tools/b_monster_art.py <폴더>`. 새 짐승 몸은 scenes/battle/beast_more.gd, 초상은 tools/art/portrait_ink/beasts_more.py |
+| 용 초상 | monster_shots → assets/portrait/form | `xvfb-run -a godot --path . --rendering-driver opengl3 res://tools/monster_shots.tscn -- --portrait=$PWD/assets/portrait/form --k=3` 후 `--import` | 그 몸을 고쳤을 때 |
 | 편지 양피지 | tools/art/letter_paper.py → assets/ui/letter/paper.webp(700×860) | `python3 tools/art/letter_paper.py` 후 `--import` | 편지 배경을 고칠 때(위아래 말린 자리는 letter_view.gd patch_margin과 맞춘다) |
 | 바닥 장식(풀·꽃·돌멩이·잎·폐허 윗돌) | 코드로 그림 → assets/pixel_decor | `python3 tools/make_decor.py` | 바닥 그림 색이 바뀌거나 장식 추가 |
 | 벽 갓돌(윗면 판석·앞 턱 띠, 돌·이끼, 솟은 벽 윗면 어둠) | 코드로 그림 → assets/pixel_decor/wall_cap.png | `python3 tools/make_wall_cap.py` 뒤 `godot --headless --path . --import` | 벽 윗면 색·판석 모양을 바꿀 때 |
@@ -179,6 +180,7 @@
 
 | 날짜 | 결정 | 이유 |
 | --- | --- | --- |
+| 2026-12-28 | **용은 화면을 채운다**: 이어진 목·꼬리와 막 날개, 성룡 4×4칸·젊은 용 3×3칸. 다른 우두머리는 사람 모습 그대로 둔다(큰 형태를 만들어 보았으나 사용자 결정으로 넣지 않았다) | 사용자: 용이 장난감 같다 → "용만 하고 보스급은 건들지 마" |
 | 2026-12-28 | **스킬 아이콘 = 어두운 칸에 빛나는 문양**, 색 = 피해 종류·계열, 형태 = 하는 일, 작은 문양으로 갈래 구별. 스킬마다 그림이 다르다(tests/test_skill_ui.gd) | 사용자: 직관적이지 않고 분별이 안 된다, BG3 같은 색과 형태로. 그림은 베끼지 않고 관례만 |
 | 2026-12-28 | **큰 광장의 바닥은 무늬 하나로 읽히게**: 작은 원이 되풀이되는 무늬 바닥(옛 mosaic)은 게임에서 뺐다(다시 만들지 않는다). 호박 정원은 호박색 돌이 박힌 육각 포석(hexa). 가운데를 도는 큰 무늬는 `grand` `sun_plaza`처럼 돌을 고리로 놓고 바깥은 한 재질로 | 사용자: 칼레단 축제 광장의 가운데 타일과 둥근 조약돌이 어울리지 않는다, 원형 조약돌 타일을 게임에서 빼 달라 |
 | 2026-12-28 | **스테이지는 멀리서 봐도 구별돼야 한다**: 맵마다 `art.wear`(옷)·`art.skin`(돌결 재질과 색)·한 가지 큰 구조물(`movers` grand)을 갖는다. 바닥 재질 하나를 여러 맵에 그대로 쓰지 않는다 — 갈라진 암석(scree)은 돌밭·눈 벼랑에만 | 사용자: 도시와 스테이지가 다 똑같다, 갈라진 암석을 너무 많이 쓴다 |

@@ -48,31 +48,6 @@
           "damage_type": "slashing"
         }
       ]
-    },
-    {
-      "id": "longbow",
-      "name": {
-        "ko": "장궁",
-        "en": "Longbow"
-      },
-      "type": "attack",
-      "kind": "ranged",
-      "bonus": 3,
-      "reach_tiles": 1,
-      "damage": [
-        {
-          "dice": "1d8+1",
-          "damage_type": "piercing"
-        },
-        {
-          "dice": "3d4",
-          "damage_type": "poison"
-        }
-      ],
-      "range_tiles": [
-        12,
-        12
-      ]
     }
   ],
   "weight_kg": 80,
@@ -91,7 +66,6 @@
       "armor": "chain_mail",
       "helmet": "#5a5a60",
       "weapon": "longsword",
-      "ranged": "longbow",
       "offhand": "shield",
       "anatomy": {
         "skull": "orc",
@@ -118,5 +92,13 @@
   "ai": {
     "style": "melee",
     "role": "defender"
-  }
+  },
+  "pack": [
+    {
+      "item": "potion_of_healing",
+      "chance": 0.3,
+      "min": 1,
+      "max": 1
+    }
+  ]
 }

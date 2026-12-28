@@ -1,0 +1,139 @@
+{
+  "schema": "monster_v1",
+  "id": "hobgoblin_archer",
+  "name": {
+    "ko": "홉고블린 궁수",
+    "en": "Hobgoblin Archer"
+  },
+  "size": "medium",
+  "creature_type": "fey",
+  "cr": 0.5,
+  "xp": 100,
+  "level": 2,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 14,
+  "hp": 11,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 13,
+    "dex": 12,
+    "con": 12,
+    "int": 10,
+    "wis": 10,
+    "cha": 9
+  },
+  "saves": {
+    "str": 1,
+    "dex": 1,
+    "con": 1,
+    "int": 0,
+    "wis": 0,
+    "cha": -1
+  },
+  "actions": [
+    {
+      "id": "dagger",
+      "name": {
+        "ko": "단검",
+        "en": "Dagger"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 3,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d4+1",
+          "damage_type": "piercing"
+        }
+      ]
+    },
+    {
+      "id": "longbow",
+      "name": {
+        "ko": "장궁",
+        "en": "Longbow"
+      },
+      "type": "attack",
+      "kind": "ranged",
+      "bonus": 3,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d8+1",
+          "damage_type": "piercing"
+        },
+        {
+          "dice": "3d4",
+          "damage_type": "poison"
+        }
+      ],
+      "range_tiles": [
+        12,
+        12
+      ]
+    }
+  ],
+  "weight_kg": 80,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "image": "res://assets/actors/monsters/hobgoblin.webp",
+    "doll": {
+      "skin": "#b06a40",
+      "hair": "#2a1e1a",
+      "extras": [
+        "ears_pointed"
+      ],
+      "eye_color": "#e0a020",
+      "tunic": "#6a2a24",
+      "armor": "studded_leather_armor",
+      "weapon": "longbow",
+      "ranged": "longbow",
+      "anatomy": {
+        "skull": "orc",
+        "stance": {
+          "splay": 6,
+          "arms": 4
+        }
+      },
+      "head": {
+        "shape": "hood",
+        "color": "#5a2620"
+      }
+    }
+  },
+  "source": "original",
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "traits": [
+    {
+      "id": "pack_tactics",
+      "name": {
+        "ko": "무리 전술",
+        "en": "Pack Tactics"
+      }
+    }
+  ],
+  "ai": {
+    "style": "skirmisher",
+    "role": "archer"
+  },
+  "kin": "hobgoblin_warrior",
+  "pack": [
+    {
+      "item": "arrow_of_piercing",
+      "chance": 0.6,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "smokepowder_arrow",
+      "chance": 0.3,
+      "min": 1,
+      "max": 1
+    }
+  ]
+}

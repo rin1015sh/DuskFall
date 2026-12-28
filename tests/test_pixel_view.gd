@@ -216,7 +216,7 @@ func test_cutout_pixel_rig() -> void:
 
 ## 몬스터 도트 그림: 그림 쓰는 몬스터마다 변환본이 있고 키 = 84 × 크기 배율(지형 도트보다 2배 촘촘).
 func test_pixel_actor_art() -> void:
-	var size_k := {"tiny": 0.5, "small": 0.8, "medium": 1.0, "large": 1.7, "huge": 2.4}
+	var size_k := {"tiny": 0.5, "small": 0.8, "medium": 1.0, "large": 1.7, "huge": 2.4, "gargantuan": 2.4}  # 용은 인형으로 서고 이 그림은 시체 아이콘에만 쓴다
 	var want := {}
 	for f: String in DirAccess.get_files_at("res://data/monsters"):
 		if not f.ends_with(".json"):

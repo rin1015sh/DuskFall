@@ -5,7 +5,7 @@
     "ko": "성룡 백룡",
     "en": "Adult White Dragon"
   },
-  "size": "huge",
+  "size": "gargantuan",
   "creature_type": "dragon",
   "cr": 13,
   "xp": 10000,
@@ -91,39 +91,36 @@
   "art": {
     "image": "res://assets/actors/monsters/frost_wolf.webp",
     "doll": {
-      "body": "quad",
-      "skin": "#c8d0d8",
-      "skin2": "#e8e8e0",
-      "hair": "#c8d0d8",
+      "scale": 1.0,
+      "template": "medium",
+      "body": "dragon",
+      "skin": "#c3d2dc",
+      "skin2": "#eef2ee",
+      "hair": "#8fb0c8",
+      "horn_color": "#dff2fa",
+      "wing_color": "#a9c4d6",
+      "eye_color": "#7fe0ff",
       "extras": [
-        "wings",
-        "horns",
-        "spines",
-        "fangs"
+        "wings"
       ],
       "shape": {
-        "len": 22,
-        "girth": 5.5,
-        "leg": 10,
-        "neck": 11,
-        "neck_tilt": 45,
-        "head_r": 4.2,
-        "snout": 5.5,
-        "tail": 20,
-        "tail_tilt": -105,
-        "wing": 24
+        "len": 30,
+        "girth": 8.8,
+        "leg": 11.5,
+        "neck": 21.6,
+        "head_r": 5.86,
+        "snout": 8.96,
+        "tail": 36,
+        "wing": 38,
+        "rise": 8
       },
-      "horn_color": "#8aa0b8",
-      "eye_color": "#60c0ff",
-      "skin_kind": "leather",
       "anatomy": {
-        "skull": "dragon",
-        "feet": "claw",
-        "tail": "spade",
-        "body": [
-          "scutes"
-        ]
-      }
+        "horns": "crown",
+        "ridge": "ice",
+        "tail": "ice",
+        "tatter": 0.2
+      },
+      "portrait": "adult_white_dragon"
     }
   },
   "ai": {

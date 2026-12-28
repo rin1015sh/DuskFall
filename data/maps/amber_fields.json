@@ -959,7 +959,7 @@
   {
    "id": "ashcloak_camp_1",
    "cell": [90, 14],
-   "monster": "ashcloak_veteran",
+   "monster": "ashcloak_archer",
    "team": "neutral",
    "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"},
    "faction": "ashcloak",
@@ -1000,7 +1000,7 @@
   {
    "id": "hunt_scout_1",
    "cell": [43, 16],
-   "monster": "ashcloak_veteran",
+   "monster": "ashcloak_archer",
    "team": "neutral",
    "name": {"ko": "재망토 정찰대", "en": "Ashcloak Scout"},
    "faction": "ashcloak_hunt",
@@ -1033,7 +1033,7 @@
   {
    "id": "hunt_avenger_1",
    "cell": [42, 19],
-   "monster": "ashcloak_veteran",
+   "monster": "ashcloak_archer",
    "team": "neutral",
    "name": {"ko": "재망토 복수조", "en": "Ashcloak Avenger"},
    "faction": "ashcloak_hunt",
@@ -1055,7 +1055,7 @@
   {
    "id": "hunt_avenger_3",
    "cell": [42, 10],
-   "monster": "ashcloak_veteran",
+   "monster": "ashcloak_archer",
    "team": "neutral",
    "name": {"ko": "재망토 복수조", "en": "Ashcloak Avenger"},
    "faction": "ashcloak_hunt",
@@ -1101,7 +1101,7 @@
   {
    "id": "crater_scout_1",
    "cell": [108, 28],
-   "monster": "ashcloak_veteran",
+   "monster": "ashcloak_archer",
    "faction": "ashcloak_scouts",
    "facing": [0, 1],
    "name": {"ko": "재망토 정찰병", "en": "Ashcloak Scout"},
@@ -1110,7 +1110,7 @@
   {
    "id": "crater_ally_1",
    "cell": [108, 28],
-   "monster": "ashcloak_veteran",
+   "monster": "ashcloak_archer",
    "team": "neutral",
    "name": {"ko": "재망토 정찰병", "en": "Ashcloak Scout"},
    "faction": "ashcloak_allies",
@@ -1324,7 +1324,7 @@
   {
    "id": "rr_ashcloak_1",
    "cell": [135, 80],
-   "monster": "ashcloak_veteran",
+   "monster": "ashcloak_archer",
    "faction": "ashcloak_hunt",
    "facing": [-1, 0],
    "ambush": true,
@@ -1354,7 +1354,7 @@
   {
    "id": "rr_ashcloak_4",
    "cell": [130, 80],
-   "monster": "ashcloak_veteran",
+   "monster": "ashcloak_archer",
    "faction": "ashcloak_hunt",
    "facing": [-1, 0],
    "ambush": true,

@@ -139,5 +139,13 @@
     "role": "assassin"
   },
   "notes_ko": "늘 반쥐 모습. 옮는 저주는 뺐다.",
-  "source": "SRD 5.2.1"
+  "source": "SRD 5.2.1",
+  "pack": [
+    {
+      "item": "basic_poison",
+      "chance": 0.6,
+      "min": 1,
+      "max": 1
+    }
+  ]
 }

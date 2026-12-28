@@ -167,7 +167,7 @@
   {
    "id": "cw_yard_guard",
    "cell": [36, 33],
-   "monster": "hobgoblin_warrior",
+   "monster": "hobgoblin_archer",
    "team": "neutral",
    "faction": "cw_band",
    "facing": [-1, 0],

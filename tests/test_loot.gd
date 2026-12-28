@@ -51,7 +51,7 @@ func test_pick_up_corpse() -> void:
 ## 적 시체의 장비(BG3): 몬스터는 무기 행동(시미터·단궁 등)이 소지품에 있고, 사람 적은 착용 장비를 시체에서 가져간다.
 func test_corpse_drops_gear() -> void:
 	var MonsterFactory := preload("res://scripts/rules/monster_factory.gd")
-	var gob: Node = own(MonsterFactory.spawn("goblin_warrior"))
+	var gob: Node = own(MonsterFactory.spawn("goblin_boss"))
 	assert_true(gob.inventory.has("scimitar") and gob.inventory.has("shortbow"), "고블린 무기 %s" % gob.inventory)
 	var w := make_world(["...", "..."])
 	var g: Node = w["grid"]

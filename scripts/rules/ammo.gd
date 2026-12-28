@@ -30,6 +30,18 @@ static func shoot(world: Dictionary, c: Node, item_id: String, t: Node) -> Dicti
 		return {"ok": false, "reason": "생물을 골라야 한다"}
 	if c.active_set != "ranged":
 		Combat.switch_weapon_set(c)
+	return _loose(world, c, item, ar, t, w, func() -> Dictionary: return Combat.attack(world, c, t))
+
+
+## 몬스터가 제 원거리 행동 a로 특수 화살을 쏜다(ai/satchel.gd) — 화살 효과는 파티와 같다
+static func shoot_as_monster(world: Dictionary, m: Node, item_id: String, t: Node, a: Dictionary) -> Dictionary:
+	var item := RulesDB.get_entry("item", item_id)
+	var d: Dictionary = a["damage"][0]
+	return _loose(world, m, item, item["use"]["arrow"], t, {"damage": str(d["dice"]), "damage_type": str(d["damage_type"])},
+		func() -> Dictionary: return Combat.monster_action(world, m, str(a["id"]), t, "ranged"))
+
+
+static func _loose(world: Dictionary, c: Node, item: Dictionary, ar: Dictionary, t: Node, w: Dictionary, attack: Callable) -> Dictionary:
 	var extra: Array = []
 	for e: Dictionary in ar.get("hit", []):
 		if str(e["type"]) == "damage":
@@ -39,12 +51,12 @@ static func shoot(world: Dictionary, c: Node, item_id: String, t: Node) -> Dicti
 	var grid: Node = world["grid"]
 	var center: Vector2i = grid.cell_of(t)
 	c.set_meta("arrow_hit", extra)
-	var res := Combat.attack(world, c, t)
+	var res: Dictionary = attack.call()
 	c.remove_meta("arrow_hit")
 	if not res.get("ok", true):
 		return res
 	res["ok"] = true
-	Interact.take(world, item_id, 1, c)
+	Interact.take(world, str(item["id"]), 1, c)
 	Dice.log_text("%s: %s" % [c.label(), item["name"]["ko"]])
 	if res.get("hit", false):
 		for e: Dictionary in ar.get("hit", []):

@@ -185,7 +185,7 @@
   {
    "id": "block_knight_1",
    "cell": [82, 66],
-   "monster": "ashcloak_veteran",
+   "monster": "ashcloak_archer",
    "faction": "square_foes",
    "facing": [0, 1],
    "when": ["square_blocked", "!square_passed", "ashcloak_slain"],
@@ -203,7 +203,7 @@
   {
    "id": "block_knight_3",
    "cell": [80, 72],
-   "monster": "ashcloak_veteran",
+   "monster": "ashcloak_archer",
    "faction": "square_foes",
    "facing": [0, 1],
    "when": ["square_blocked", "!square_passed", "ashcloak_slain"],
@@ -375,7 +375,7 @@
   {
    "id": "gate_knight_2",
    "cell": [121, 66],
-   "monster": "ashcloak_veteran",
+   "monster": "ashcloak_archer",
    "team": "neutral",
    "faction": "ashcloak_ally",
    "facing": [1, 0],

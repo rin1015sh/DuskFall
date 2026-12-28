@@ -118,3 +118,7 @@
 - 모든 몬스터를 네 방향으로 한 번에 보려면 `res://tools/monster_shots.tscn`(실행법은 ART_DIRECTION 3절 표).
 - 클래스 연출(2026-12-28): 캐릭터 생성 직업 단계에서 `scenes/ui/class_show.gd`가 클래스 데이터 `show`(anim·tool·weapon·secs·fx)를 차례로 재생하고 6초마다 되풀이한다. 새 클래스에도 꼭 넣는다(tests/test_skill_ui.gd).
 - 숨기(2026-12-28): `sneak`(걸음)·`sneak_idle`(멈춤)은 tools/base_motions.py가 만든다. 허리를 조금만 숙인다.
+
+## 용 (2026-12-28)
+- `loft.gd`: 등뼈 곡선을 따라 단면을 이어 하나로 된 살을 만든다. `dragon_body.gd`가 이것으로 목·몸통·꼬리·날개막을 짓고, `beast_rig.gd`가 움직인다.
+- 크기 = `actor_view.SIZE_K × art.doll.scale`. 초상은 `art.doll.portrait` → `assets/portrait/form/<id>.png`(`ink.gd`). 큰 몸이 설 자리는 `tests/test_big_bodies.gd`가 본다.

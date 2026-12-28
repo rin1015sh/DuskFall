@@ -534,7 +534,7 @@
    "retreat": {"at_hp": 0.25, "with_faction": true, "set": ["lm_bout3_won"], "line": {"ko": "…거기까지. 십오 년 만에 제때 맞았군.", "en": "...That's enough. First time in fifteen years a blow has landed on time."}}
   },
   {"id": "bout_second_0", "cell": [22, 63], "monster": "hourglass_guard", "faction": "lm_bout_three", "facing": [0, -1], "when": ["lm_bout3", "!lm_bout3_won"]},
-  {"id": "bout_second_1", "cell": [30, 63], "monster": "hourglass_guard", "faction": "lm_bout_three", "facing": [0, -1], "when": ["lm_bout3", "!lm_bout3_won"]},
+  {"id": "bout_second_1", "cell": [30, 63], "monster": "hourglass_crossbowman", "faction": "lm_bout_three", "facing": [0, -1], "when": ["lm_bout3", "!lm_bout3_won"]},
   {"id": "bout_second_2", "cell": [26, 65], "monster": "sand_weigher", "faction": "lm_bout_three", "facing": [0, -1], "when": ["lm_bout3", "!lm_bout3_won"]},
   {
    "id": "salome_plaza",
@@ -553,10 +553,10 @@
    }
   },
   {"id": "rise_guard_0", "cell": [33, 33], "monster": "hourglass_guard", "faction": "lm_uprising", "facing": [0, 1], "when": ["lm_uprising", "!lm_market_freed"]},
-  {"id": "rise_guard_1", "cell": [40, 34], "monster": "hourglass_guard", "faction": "lm_uprising", "facing": [0, 1], "when": ["lm_uprising", "!lm_market_freed"]},
+  {"id": "rise_guard_1", "cell": [40, 34], "monster": "hourglass_crossbowman", "faction": "lm_uprising", "facing": [0, 1], "when": ["lm_uprising", "!lm_market_freed"]},
   {"id": "rise_guard_2", "cell": [37, 30], "monster": "sand_weigher", "faction": "lm_uprising", "facing": [0, 1], "when": ["lm_uprising", "!lm_market_freed"]},
   {"id": "rise_guard_3", "cell": [42, 33], "monster": "hourglass_guard", "faction": "lm_uprising", "facing": [0, 1], "when": ["lm_uprising", "!lm_market_freed"]},
-  {"id": "rise_guard_4", "cell": [49, 36], "monster": "hourglass_guard", "faction": "lm_uprising", "facing": [0, 1], "when": ["lm_uprising", "!lm_market_freed"]},
+  {"id": "rise_guard_4", "cell": [49, 36], "monster": "hourglass_crossbowman", "faction": "lm_uprising", "facing": [0, 1], "when": ["lm_uprising", "!lm_market_freed"]},
   {
    "id": "salome_sift",
    "cell": [163, 17],
@@ -574,7 +574,7 @@
    }
   },
   {"id": "sift_guard_0", "cell": [162, 14], "monster": "hourglass_guard", "faction": "lm_sift_foes", "facing": [-1, 0], "when": ["lm_sand_burned", "!lm_market_freed"]},
-  {"id": "sift_guard_1", "cell": [162, 19], "monster": "hourglass_guard", "faction": "lm_sift_foes", "facing": [-1, 0], "when": ["lm_sand_burned", "!lm_market_freed"]},
+  {"id": "sift_guard_1", "cell": [162, 19], "monster": "hourglass_crossbowman", "faction": "lm_sift_foes", "facing": [-1, 0], "when": ["lm_sand_burned", "!lm_market_freed"]},
   {"id": "sift_guard_2", "cell": [150, 9], "monster": "sand_weigher", "faction": "lm_sift_foes", "facing": [-1, 0], "when": ["lm_sand_burned", "!lm_market_freed"]},
   {"id": "sift_guard_3", "cell": [134, 15], "monster": "hourglass_guard", "faction": "lm_sift_foes", "facing": [-1, 0], "when": ["lm_sand_burned", "!lm_market_freed"]},
   {

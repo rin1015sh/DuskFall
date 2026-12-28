@@ -17,7 +17,7 @@
   {"id": "stair_top", "points": [[18, 8], [43, 8], [43, 21], [18, 21]]}
  ],
  "spawns": [
-  {"id": "gs_red_dragon_0", "cell": [52, 70], "monster": "young_red_dragon", "faction": "gs_red_dragon", "facing": [-1, 0]},
+  {"id": "gs_red_dragon_0", "cell": [50, 66], "monster": "young_red_dragon", "faction": "gs_red_dragon", "facing": [-1, 0]},
   {"id": "fighter", "cell": [30, 74]},
   {"id": "rogue", "cell": [31, 74]},
   {"id": "cleric", "cell": [30, 75]},

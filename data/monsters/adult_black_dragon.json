@@ -5,7 +5,7 @@
     "ko": "성룡 흑룡",
     "en": "Adult Black Dragon"
   },
-  "size": "huge",
+  "size": "gargantuan",
   "creature_type": "dragon",
   "cr": 14,
   "xp": 11500,
@@ -91,39 +91,38 @@
   "art": {
     "image": "res://assets/actors/monsters/mire_shade.webp",
     "doll": {
-      "body": "quad",
-      "skin": "#2e2e36",
-      "skin2": "#5a5a4a",
-      "hair": "#2e2e36",
+      "scale": 1.0,
+      "template": "medium",
+      "body": "dragon",
+      "skin": "#34323a",
+      "skin2": "#77706a",
+      "hair": "#1e1c22",
+      "horn_color": "#b8ac94",
+      "wing_color": "#4a4048",
+      "eye_color": "#9cf03a",
       "extras": [
-        "wings",
-        "horns",
-        "spines",
-        "fangs"
+        "wings"
       ],
       "shape": {
-        "len": 22,
-        "girth": 5.5,
-        "leg": 10,
-        "neck": 11,
-        "neck_tilt": 45,
-        "head_r": 4.2,
-        "snout": 5.5,
-        "tail": 20,
-        "tail_tilt": -105,
-        "wing": 24
+        "len": 34,
+        "girth": 7.0,
+        "leg": 12,
+        "neck": 30.2,
+        "head_r": 5.61,
+        "snout": 11.76,
+        "tail": 48,
+        "wing": 45,
+        "rise": 4,
+        "low": 14
       },
-      "horn_color": "#d8cbb0",
-      "eye_color": "#c0e040",
-      "skin_kind": "leather",
       "anatomy": {
-        "skull": "dragon",
-        "feet": "claw",
-        "tail": "spade",
-        "body": [
-          "scutes"
-        ]
-      }
+        "horns": "hook",
+        "ridge": "spike",
+        "tail": "whip",
+        "tatter": 0.7,
+        "gaunt": true
+      },
+      "portrait": "adult_black_dragon"
     }
   },
   "ai": {

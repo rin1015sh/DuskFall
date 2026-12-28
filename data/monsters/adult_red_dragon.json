@@ -5,7 +5,7 @@
     "ko": "성룡 적룡",
     "en": "Adult Red Dragon"
   },
-  "size": "huge",
+  "size": "gargantuan",
   "creature_type": "dragon",
   "cr": 17,
   "xp": 18000,
@@ -91,39 +91,35 @@
   "art": {
     "image": "res://assets/actors/monsters/katumba.webp",
     "doll": {
-      "body": "quad",
-      "skin": "#8a2e22",
-      "skin2": "#c8a060",
-      "hair": "#8a2e22",
+      "scale": 1.0,
+      "template": "medium",
+      "body": "dragon",
+      "skin": "#a02c22",
+      "skin2": "#d9a05a",
+      "hair": "#5e1614",
+      "horn_color": "#2c2220",
+      "wing_color": "#8a2a1c",
+      "eye_color": "#ffd23a",
       "extras": [
-        "wings",
-        "horns",
-        "spines",
-        "fangs"
+        "wings"
       ],
       "shape": {
-        "len": 22,
-        "girth": 5.5,
-        "leg": 10,
-        "neck": 11,
-        "neck_tilt": 45,
-        "head_r": 4.2,
-        "snout": 5.5,
-        "tail": 20,
-        "tail_tilt": -105,
-        "wing": 24
+        "len": 34,
+        "girth": 8.6,
+        "leg": 13,
+        "neck": 27.0,
+        "head_r": 6.34,
+        "snout": 10.64,
+        "tail": 44,
+        "wing": 44,
+        "rise": 12
       },
-      "horn_color": "#d8cbb0",
-      "eye_color": "#ffb020",
-      "skin_kind": "leather",
       "anatomy": {
-        "skull": "dragon",
-        "feet": "claw",
-        "tail": "spade",
-        "body": [
-          "scutes"
-        ]
-      }
+        "horns": "swept",
+        "ridge": "blade",
+        "tail": "spade"
+      },
+      "portrait": "adult_red_dragon"
     }
   },
   "ai": {

@@ -548,7 +548,7 @@
     }
    ],
    "monsters": [
-    "bandit",
+    "bandit", "bandit_crossbowman",
     "tithe_collector",
     "bandit_captain",
     "broker_trick",
@@ -580,8 +580,8 @@
    "monsters": [
     "bandit_captain",
     "goblin_boss",
-    "ashcloak_veteran",
-    "hourglass_guard",
+    "ashcloak_veteran", "ashcloak_archer",
+    "hourglass_guard", "hourglass_crossbowman",
     "sand_weigher"
    ]
   },
@@ -621,10 +621,10 @@
     }
    ],
    "monsters": [
-    "vartan_guard",
+    "vartan_guard", "vartan_crossbowman",
     "ashcloak_knight",
-    "ashcloak_veteran",
-    "hobgoblin_warrior",
+    "ashcloak_veteran", "ashcloak_archer",
+    "hobgoblin_warrior", "hobgoblin_archer",
     "sayra_bell",
     "marok_els"
    ]
@@ -639,7 +639,7 @@
     }
    ],
    "monsters": [
-    "vartan_guard",
+    "vartan_guard", "vartan_crossbowman",
     "odric_vartan"
    ]
   },
@@ -772,7 +772,7 @@
     }
    ],
    "monsters": [
-    "hourglass_guard",
+    "hourglass_guard", "hourglass_crossbowman",
     "sand_weigher",
     "debtor_blade",
     "pit_houndmaster",
@@ -840,9 +840,9 @@
    ],
    "monsters": [
     "goblin_minion",
-    "goblin_warrior",
+    "goblin_warrior", "goblin_archer",
     "goblin_boss",
-    "kobold_warrior"
+    "kobold_warrior", "kobold_flinger"
    ]
   },
   {

@@ -1,0 +1,136 @@
+{
+  "schema": "monster_v1",
+  "id": "ashcloak_archer",
+  "name": {
+    "ko": "재망토 궁수",
+    "en": "Ashcloak Archer"
+  },
+  "notes_ko": "자체 몬스터(황혼낙하 2막 재망토 기사). 바탕 SRD 노련한 전사(Warrior Veteran) — 장궁 화살에 재(화염 1d6). 시뮬(2026-12-18)로 CR 3(HP 65·AC 17) → CR 2(HP 45·AC 16·대검 2d6+2): 다섯이 6레벨 파티를 58%로 이겨서. 1막판 ashcloak_knight의 2막판.",
+  "size": "medium",
+  "creature_type": "humanoid",
+  "cr": 2,
+  "xp": 450,
+  "level": 4,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 15,
+  "hp": 45,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 16,
+    "dex": 13,
+    "con": 14,
+    "int": 10,
+    "wis": 11,
+    "cha": 10
+  },
+  "saves": {
+    "str": 3,
+    "dex": 1,
+    "con": 2,
+    "int": 0,
+    "wis": 0,
+    "cha": 0
+  },
+  "skills": {
+    "athletics": 5,
+    "perception": 2
+  },
+  "actions": [
+    {
+      "id": "dagger",
+      "name": {
+        "ko": "단검",
+        "en": "Dagger"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d4+3",
+          "damage_type": "piercing"
+        }
+      ]
+    },
+    {
+      "id": "longbow",
+      "name": {
+        "ko": "장궁",
+        "en": "Longbow"
+      },
+      "type": "attack",
+      "kind": "ranged",
+      "bonus": 3,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d8+1",
+          "damage_type": "piercing"
+        },
+        {
+          "dice": "1d6",
+          "damage_type": "fire"
+        }
+      ],
+      "range_tiles": [
+        12,
+        12
+      ]
+    }
+  ],
+  "weight_kg": 75,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "image": "res://assets/actors/monsters/raider_archer.webp",
+    "doll": {
+      "skin": "#c09070",
+      "hair": "#4a4440",
+      "tunic": "#4a4644",
+      "armor": "studded_leather_armor",
+      "cloak": "cloak_of_protection",
+      "cloak_color": "#6a6460",
+      "weapon": "longbow",
+      "ranged": "longbow",
+      "head": {
+        "shape": "hood",
+        "color": "#5c5650"
+      }
+    }
+  },
+  "source": "original",
+  "ai": {
+    "style": "skirmisher",
+    "role": "archer"
+  },
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "dagger",
+      "longbow"
+    ]
+  },
+  "kin": "ashcloak_veteran",
+  "pack": [
+    {
+      "item": "arrow_of_roaring_thunder",
+      "chance": 0.35,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "arrow_of_arcane_interference",
+      "chance": 0.4,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "potion_of_healing",
+      "chance": 0.3,
+      "min": 1,
+      "max": 1
+    }
+  ]
+}

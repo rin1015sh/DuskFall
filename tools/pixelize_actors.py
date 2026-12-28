@@ -17,7 +17,7 @@ import pixelize_kit as pk  # 같은 폴더의 키트 변환 도구(쿠와하라�
 ROOT = pk.ROOT
 DST = os.path.join(ROOT, "assets", "pixel_actors")
 DOT_BODY = 84.0  # BODY_PX 84 — 몬스터는 지형 도트보다 2배 촘촘하게(그림 1화소 = 지형 도트 절반 = 확대 1에서 화면 1px)
-SIZE_K = {"tiny": 0.5, "small": 0.8, "medium": 1.0, "large": 1.7, "huge": 2.4}
+SIZE_K = {"tiny": 0.5, "small": 0.8, "medium": 1.0, "large": 1.7, "huge": 2.4, "gargantuan": 2.4}
 COLORS = 28
 
 

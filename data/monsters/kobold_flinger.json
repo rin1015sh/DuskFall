@@ -1,0 +1,137 @@
+{
+  "schema": "monster_v1",
+  "id": "kobold_flinger",
+  "name": {
+    "ko": "코볼트 병 던지기꾼",
+    "en": "Kobold Flask-Flinger"
+  },
+  "size": "small",
+  "creature_type": "dragon",
+  "cr": 0.125,
+  "xp": 25,
+  "level": 1,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 14,
+  "hp": 7,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 7,
+    "dex": 15,
+    "con": 9,
+    "int": 8,
+    "wis": 7,
+    "cha": 8
+  },
+  "saves": {
+    "str": -2,
+    "dex": 2,
+    "con": -1,
+    "int": -1,
+    "wis": -2,
+    "cha": -1
+  },
+  "actions": [
+    {
+      "id": "dagger",
+      "name": {
+        "ko": "단검",
+        "en": "Dagger"
+      },
+      "type": "attack",
+      "kind": "both",
+      "bonus": 4,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d4+2",
+          "damage_type": "piercing"
+        }
+      ],
+      "range_tiles": [
+        4,
+        4
+      ]
+    }
+  ],
+  "weight_kg": 15,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "image": "res://assets/actors/monsters/kobold.webp",
+    "doll": {
+      "template": "small",
+      "skin": "#9a5a3a",
+      "hair": "#00000000",
+      "extras": [
+        "snout",
+        "horns",
+        "tail"
+      ],
+      "horn_color": "#d8cbb0",
+      "eye_color": "#e8c040",
+      "tunic": "#7a4a24",
+      "weapon": "dagger",
+      "snout_len": 1.7,
+      "hunch": 14,
+      "anatomy": {
+        "skull": "drake",
+        "feet": "claw",
+        "hands": "claw",
+        "body": [
+          "spines"
+        ],
+        "stance": {
+          "crouch": 24,
+          "splay": 6,
+          "arms": 8,
+          "neck": 16
+        },
+        "tail": "spike",
+        "weight": "light"
+      },
+      "head": {
+        "shape": "hood",
+        "color": "#5a3a20"
+      }
+    }
+  },
+  "source": "original",
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "traits": [
+    {
+      "id": "pack_tactics",
+      "name": {
+        "ko": "무리 전술",
+        "en": "Pack Tactics"
+      }
+    },
+    {
+      "id": "sunlight_sensitivity",
+      "name": {
+        "ko": "햇빛 민감",
+        "en": "Sunlight Sensitivity"
+      }
+    }
+  ],
+  "ai": {
+    "style": "skirmisher",
+    "role": "archer"
+  },
+  "kin": "kobold_warrior",
+  "pack": [
+    {
+      "item": "alchemists_fire",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "acid_vial",
+      "chance": 0.6,
+      "min": 1,
+      "max": 1
+    }
+  ]
+}

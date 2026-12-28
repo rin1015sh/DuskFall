@@ -2,8 +2,8 @@
   "schema": "monster_v1",
   "id": "goblin_warrior",
   "name": {
-    "ko": "고블린 전사",
-    "en": "Goblin Warrior"
+    "ko": "고블린 검사",
+    "en": "Goblin Swordsman"
   },
   "size": "small",
   "creature_type": "fey",
@@ -54,33 +54,6 @@
           "damage_type": "slashing"
         }
       ]
-    },
-    {
-      "id": "shortbow",
-      "name": {
-        "ko": "단궁",
-        "en": "Shortbow"
-      },
-      "type": "attack",
-      "kind": "ranged",
-      "bonus": 4,
-      "reach_tiles": 1,
-      "damage": [
-        {
-          "dice": "1d6+2",
-          "damage_type": "piercing"
-        }
-      ],
-      "range_tiles": [
-        12,
-        12
-      ],
-      "extra_if_advantage": [
-        {
-          "dice": "1d4",
-          "damage_type": "piercing"
-        }
-      ]
     }
   ],
   "weight_kg": 20,
@@ -102,7 +75,6 @@
       "tunic": "#4e4a30",
       "armor": "leather_armor",
       "weapon": "scimitar",
-      "ranged": "shortbow",
       "offhand": "shield",
       "hunch": 8,
       "anatomy": {
@@ -140,6 +112,15 @@
     }
   ],
   "ai": {
-    "style": "skirmisher"
-  }
+    "style": "melee",
+    "role": "melee"
+  },
+  "pack": [
+    {
+      "item": "potion_of_healing",
+      "chance": 0.15,
+      "min": 1,
+      "max": 1
+    }
+  ]
 }

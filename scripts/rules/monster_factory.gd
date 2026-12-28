@@ -65,7 +65,7 @@ static func spawn(id: String, team: String = "enemy") -> Node:
 	c.weapon_sets = {"melee": {"main": "", "off": ""}, "ranged": {"main": ""}}
 	c.known_reactions = ["opportunity_attack"]
 	c.sight_tiles = int(m.get("sight_cone_tiles", 8))
-	c.faction = id
+	c.faction = str(m.get("kin", id))  # 검사·궁수로 나뉜 무리는 한패다(kin)
 	_spellcasting(c, m.get("spellcasting", {}))
 	c.reset_turn()
 	return c

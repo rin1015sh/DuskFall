@@ -108,8 +108,13 @@
       "cloak": "cloak_of_protection",
       "cloak_color": "#2e1c32",
       "weapon": "conjured_gloom_blade",
-      "head": {"shape": "hood", "color": "#2a1830"},
-      "outfit_parts": ["shawl"],
+      "head": {
+        "shape": "hood",
+        "color": "#2a1830"
+      },
+      "outfit_parts": [
+        "shawl"
+      ],
       "accent": "#2e1c32",
       "accent2": "#8a4ab0"
     }
@@ -117,5 +122,19 @@
   "ai": {
     "role": "caster"
   },
-  "source": "SRD 5.2.1"
+  "source": "SRD 5.2.1",
+  "pack": [
+    {
+      "item": "poisonous_slime_bomb",
+      "chance": 0.4,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "potion_of_healing",
+      "chance": 0.4,
+      "min": 1,
+      "max": 1
+    }
+  ]
 }

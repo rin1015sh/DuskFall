@@ -117,5 +117,12 @@
     "style": "melee",
     "role": "brute"
   },
-  "source": "SRD 5.2.1"
+  "source": "SRD 5.2.1",
+  "pack": [
+    {
+      "item": "potion_of_greater_healing",
+      "min": 1,
+      "max": 1
+    }
+  ]
 }

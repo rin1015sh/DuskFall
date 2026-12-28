@@ -56,7 +56,7 @@ func test_look_follows_species_and_equipment() -> void:
 
 ## 사람형 몬스터(art.doll)는 플레이어와 같은 인형으로 — 데이터가 체형·피부·무기를 정하고, 원거리 공격 때 원거리 무기로 바꿔 든다(2026-12-05)
 func test_monster_doll_look() -> void:
-	var data := RulesDB.get_entry("monster", "goblin_warrior")
+	var data := RulesDB.get_entry("monster", "goblin_boss")
 	var m := make_creature({"team": "enemy"})
 	m.set_meta("monster", data)
 	m.set_meta("art", data["art"])

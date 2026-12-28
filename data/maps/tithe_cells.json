@@ -89,7 +89,7 @@
   {
    "id": "lookout",
    "cell": [25, 26],
-   "monster": "bandit",
+   "monster": "bandit_crossbowman",
    "faction": "tc_oil",
    "facing": [1, 0],
    "name": {"ko": "다락의 쇠뇌잡이", "en": "Loft Crossbowman"},

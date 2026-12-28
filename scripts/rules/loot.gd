@@ -35,6 +35,11 @@ static func roll(map_id: String, c: Node) -> void:
 		Pickpocket.pockets(c)  # 산 사람의 품과 죽은 뒤의 품이 같다
 		return
 	var rng := RandomNumberGenerator.new()
+	if mon is Dictionary and mon.has("pack"):  # 싸울 때 쓰는 것(ai/satchel.gd) — 표와 따로 굴려 옛 전리품이 바뀌지 않는다
+		rng.seed = hash("pack|%s|%s" % [map_id, c.name])
+		for r: Dictionary in mon["pack"]:
+			if rng.randf() < float(r.get("chance", 1.0)):
+				_add(c.inventory, item_of(r, rng), rng.randi_range(int(r.get("min", 1)), int(r.get("max", r.get("min", 1)))))
 	rng.seed = hash("loot|%s|%s" % [map_id, c.name])
 	for t: Dictionary in RulesDB.entries_ro("loot_table"):
 		if not t.has("rolls") or not fits(t, mid, c.creature_type, map_id):

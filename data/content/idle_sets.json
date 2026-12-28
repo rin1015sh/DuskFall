@@ -110,7 +110,7 @@
   {
    "id": "gate_guards",
    "note_ko": "문·담을 지키는 병사",
-   "monsters": ["vartan_guard", "hourglass_guard", "noon_warden", "lg_turnkey", "lg_chainman", "hobgoblin_warrior", "bugbear_warrior"],
+   "monsters": ["vartan_guard", "vartan_crossbowman", "hourglass_guard", "hourglass_crossbowman", "noon_warden", "lg_turnkey", "lg_chainman", "hobgoblin_warrior", "hobgoblin_archer", "bugbear_warrior"],
    "acts": ["salute", "look", "thrust", "hone", "cross", "yawn"],
    "source": "original"
   },
@@ -145,14 +145,14 @@
   {
    "id": "knights",
    "note_ko": "기사·무사",
-   "monsters": ["ashcloak_veteran", "dariya_blade", "debtor_blade", "noble", "bandit_captain"],
+   "monsters": ["ashcloak_veteran", "ashcloak_archer", "dariya_blade", "debtor_blade", "noble", "bandit_captain"],
    "acts": ["spar", "thrust", "pushup", "squat", "hone", "cross", "drink", "salute"],
    "source": "original"
   },
   {
    "id": "rough_folk",
    "note_ko": "거친 사람·고블린",
-   "monsters": ["bandit", "goblin_minion", "goblin_warrior", "goblin_boss", "tithe_collector"],
+   "monsters": ["bandit", "bandit_crossbowman", "goblin_minion", "goblin_warrior", "goblin_archer", "goblin_boss", "tithe_collector"],
    "acts": ["drink", "cards", "eat", "scratch", "hone", "jacks"],
    "source": "original"
   },

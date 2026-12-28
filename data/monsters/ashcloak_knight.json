@@ -95,5 +95,18 @@
   "source": "original",
   "ai": {
     "style": "skirmisher"
-  }
+  },
+  "pack": [
+    {
+      "item": "potion_of_healing",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "oil_of_accuracy",
+      "chance": 0.4,
+      "min": 1,
+      "max": 1
+    }
+  ]
 }

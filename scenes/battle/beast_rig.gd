@@ -11,6 +11,7 @@ extends "res://scenes/battle/doll_rig.gd"
 const Body := preload("res://scenes/battle/beast_body.gd")  # 몸·머리 모양(종류별)
 const BEAST_FPS := 12.0
 const BEAST_CANVAS := Vector2(128, 104)
+const Dragon := preload("res://scenes/battle/dragon_body.gd")  # 용(2026-12-28)
 const Moves := preload("res://scenes/battle/beast_moves.gd")  # 동작(종류별 공격·피격·쓰러짐)
 const ANIM_META := Moves.META
 const DEFAULTS := {
@@ -21,6 +22,7 @@ const DEFAULTS := {
 	"vortex": {"len": 26.0, "girth": 9.5, "head_r": 4.5, "arm": 11.0, "arm_r": 2.0},
 	"worm": {"len": 40.0, "girth": 5.0, "seg": 8.0, "head_r": 5.5, "leg": 3.5, "lift": 8.0},
 	"ooze": {"len": 14.0, "girth": 10.0},
+	"dragon": {"len": 32.0, "girth": 7.5, "leg": 13.0, "neck": 26.0, "head_r": 4.6, "snout": 9.0, "tail": 42.0, "wing": 40.0, "rise": 9.0},
 }
 
 var body_kind := "quad"
@@ -28,9 +30,18 @@ var _top := 30.0
 var _swings := 0
 
 
+func _canvas() -> Vector2:
+	return Dragon.canvas(self) if body_kind == "dragon" else BEAST_CANVAS
+
+
 func canvas_px() -> Vector2i:
 	var k := _k()
-	return Vector2i(int(ceil(BEAST_CANVAS.x * k * 0.5)) * 2, int(ceil(BEAST_CANVAS.y * k)))
+	var c := _canvas()
+	return Vector2i(int(ceil(c.x * k * 0.5)) * 2, int(ceil(c.y * k)))
+
+
+func foot_px() -> float:
+	return roundf((58.0 if body_kind == "dragon" else FOOT) * _k())
 
 
 func height_px() -> float:
@@ -41,8 +52,13 @@ func anims() -> Dictionary:
 	return ANIM_META
 
 
+## 용은 똑바로 앞·뒤를 보면 긴 몸이 한 점에 겹친다 — 조금 틀어 목과 꼬리를 보인다
+func _yaw(name: String, t: float) -> float:
+	return super(name, t) + (0.5 if body_kind == "dragon" and facing in [0, 3] else 0.0)
+
+
 func has_anim(name: String) -> bool:
-	if name == "run" and not body_kind in ["quad", "spider"]:
+	if name == "run" and not body_kind in ["quad", "spider", "dragon"]:
 		return false
 	return ANIM_META.has(_anim_name(name))
 
@@ -120,6 +136,8 @@ func _build_body() -> void:
 			Body.worm(self)
 		"ooze":
 			Body.More.ooze(self)
+		"dragon":
+			Dragon.build(self)
 		_:
 			Body.quad(self)
 
@@ -191,6 +209,8 @@ func pose(name: String, t: float) -> void:
 		body.rotation = _rest.get("body", Vector3.ZERO) + Vector3(deg_to_rad(rx), 0, deg_to_rad(roll))
 		if j.has("head"):
 			j["head"].rotation = _rest.get("head", Vector3.ZERO) + Vector3(deg_to_rad(head_x), 0, 0)
+	if body_kind == "dragon":
+		Dragon.pose(self, nm, u, aloft)
 	if nm == "idle" and body_kind != "vortex":  # 소용돌이 정령은 몸 자체가 도는 기둥이라 그대로 돈다
 		_Dots.beast_idle(self, u0)
 	if aloft:

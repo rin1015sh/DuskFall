@@ -320,3 +320,9 @@
 - 구역 정리: `world.zones_hot`(적이 선 적 있는 구역)에 있어야 `check_zone_rewards`가 정리로 친다.
 - 합류: `progression.recruit`가 `story_spawns.stand_again`을 불러 깃발 때문에 치워진 동료를 제자리에 세운다. 합류 대화를 더하면 tests/test_story_spawns.gd가 저절로 본다.
 - 일지 따라가기(`quest_track.gd`): 단계의 깃발을 켜는 곳을 대화(on_enter·on_flags·posts)·캠프·컷신·구역·버티기·물러남까지 거슬러 찾는다. 새 퀘스트 단계에 자리가 없으면 tests/test_quest_track.gd가 막는다.
+
+## 적의 가방과 쏘는 이 (2026-12-28 — 결정 rules/changes/3)
+- 데이터 `pack: [{item, chance, min, max}]`(몬스터) → `loot.gd roll`이 맵에 놓을 때 이름 시드로 굴려 소지품에 넣는다(전리품 표와 시드가 따로). `MonsterFactory.spawn`만으로는 비어 있다.
+- `scripts/ai/satchel.gd`: 턴 시작에 `open`(가속 물약 → 독 → 투척병), 원거리 공격 직전에 `shoot`(특수 화살 — `Ammo.shoot_as_monster`). 새 소모품은 `use.throw`·`use.coat`·`use.arrow`만 있으면 저절로 쓴다. 치유 물약은 `tactics.gd _drink`.
+- `ai.role: "archer"` + `scripts/ai/archer.gd keep_away`: 쏜 뒤 남은 이동력으로 물러난다(시야·사거리 유지, 붙잡혔으면 안 움직임).
+- `kin`: 갈라진 잡몹의 원본 id — 세력 기본값. 이름을 적는 목록(pockets·idle_sets·loot_tables)에는 새 id도 함께 적는다.

@@ -310,6 +310,13 @@ static func creature_of(lk: Dictionary) -> String:
 
 ## 모습 → 96×112 그림. m = 표정(pixel_portrait.MOODS 한 줄)
 static func paint(lk: Dictionary, seed: int, m: Dictionary) -> Image:
+	var baked := "res://assets/portrait/form/%s.png" % lk.get("portrait", "")
+	if ResourceLoader.exists(baked):  # 용: 게임 인형의 얼굴을 찍어 둔 것(tools/monster_shots.gd --portrait)
+		var pic: Image = (load(baked) as Texture2D).get_image()
+		if pic.is_compressed():
+			pic.decompress()
+		pic.convert(Image.FORMAT_RGBA8)
+		return pic
 	var cv: RefCounted = new()
 	var ex: Array = lk.get("extras", [])
 	var sk := str((lk.get("anatomy", {}) as Dictionary).get("skull", ""))

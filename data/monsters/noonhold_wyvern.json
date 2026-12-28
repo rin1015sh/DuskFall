@@ -111,38 +111,36 @@
   "art": {
     "image": "res://assets/actors/monsters/canyon_bat.webp",
     "doll": {
-      "body": "quad",
-      "front_legs": "none",
+      "scale": 1.15,
+      "template": "medium",
+      "body": "dragon",
       "skin": "#4a6a8a",
-      "skin2": "#a8b8b0",
+      "skin2": "#c8b880",
       "hair": "#2e4660",
+      "horn_color": "#d8d0b8",
+      "wing_color": "#c89a4a",
+      "eye_color": "#f0c040",
       "extras": [
-        "wings",
-        "spines",
-        "fangs"
+        "wings"
       ],
       "shape": {
-        "len": 24,
-        "girth": 6,
-        "leg": 13,
-        "neck": 14,
-        "neck_tilt": 55,
+        "len": 22,
+        "girth": 5.6,
+        "leg": 14,
+        "neck": 20,
         "head_r": 4.8,
-        "snout": 6.6,
-        "tail": 25,
-        "wing": 32
+        "snout": 8,
+        "tail": 38,
+        "wing": 42,
+        "rise": 18
       },
-      "horn_color": "#d8d0b8",
-      "eye_color": "#f0c040",
-      "skin_kind": "leather",
       "anatomy": {
-        "skull": "dragon",
-        "feet": "claw",
-        "tail": "spike",
-        "body": [
-          "scutes"
-        ]
-      }
+        "horns": "nose",
+        "ridge": "blade",
+        "tail": "spade",
+        "front": "none"
+      },
+      "portrait": "noonhold_wyvern"
     }
   },
   "ai": {

@@ -90,8 +90,20 @@
       "ranged": "light_crossbow",
       "hair_style": "hair_messy",
       "eye_style": "eye_fierce",
-      "face_marks": [{"x": -0.5, "y": 0.0, "rows": ["R", "R"], "color": "#8a4038"}],
-      "outfit_parts": ["muffler"],
+      "face_marks": [
+        {
+          "x": -0.5,
+          "y": 0.0,
+          "rows": [
+            "R",
+            "R"
+          ],
+          "color": "#8a4038"
+        }
+      ],
+      "outfit_parts": [
+        "muffler"
+      ],
       "accent": "#8a2e22"
     }
   },
@@ -109,5 +121,24 @@
   },
   "ai": {
     "style": "skirmisher"
-  }
+  },
+  "pack": [
+    {
+      "item": "potion_of_healing",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "simple_toxin",
+      "chance": 0.6,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "grease_bottle",
+      "chance": 0.5,
+      "min": 1,
+      "max": 1
+    }
+  ]
 }

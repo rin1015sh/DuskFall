@@ -201,6 +201,7 @@ func start_combat(zone_id: String, surprised: Array = [], extra: Array = []) -> 
 	HoldOut.combat_start(world)  # 버티기 알림
 	load("res://scripts/rules/vows.gd").combat_start(world, order)  # 마지막 밤의 약속
 	MonsterTraits.combat_start(order)
+	world.erase("throws")  # 투척병 한 라운드 하나(ai/satchel.gd)
 	EventBus.on_combat_start.emit()
 	for c: Node in order:
 		load("res://scripts/rules/item_traits.gd").fire("combat_start", c)

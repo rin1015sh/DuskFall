@@ -48,27 +48,6 @@
           "damage_type": "piercing"
         }
       ]
-    },
-    {
-      "id": "shortbow",
-      "name": {
-        "ko": "단궁",
-        "en": "Shortbow"
-      },
-      "type": "attack",
-      "kind": "ranged",
-      "bonus": 5,
-      "reach_tiles": 1,
-      "damage": [
-        {
-          "dice": "1d6+3",
-          "damage_type": "piercing"
-        }
-      ],
-      "range_tiles": [
-        12,
-        12
-      ]
     }
   ],
   "weight_kg": 30,
@@ -98,7 +77,6 @@
         "white": false
       },
       "weapon": "shortsword",
-      "ranged": "shortbow",
       "anatomy": {
         "skull": "skull",
         "feet": "bone",

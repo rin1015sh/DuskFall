@@ -79,7 +79,7 @@ static func pinned_by(world: Dictionary, c: Node) -> Array:
 #   support 지원: 아군을 위협하는 적(아군 옆에 붙은 적 −2), 집중 −3
 #   defender 방어: 아군 옆에 붙은 적(붙은 아군마다 −3), 거리×1.2
 # 지능 4 이하(짐승 등)는 집중을 알아보지 못하고(집중 가중치 없음) 몰아치기를 덜 한다(HP 비율 가중치 절반).
-const ROLES := ["melee", "brute", "skirmisher", "assassin", "caster", "support", "defender"]
+const ROLES := ["melee", "brute", "skirmisher", "assassin", "caster", "support", "defender", "archer"]
 
 
 ## 역할: 데이터 ai.role. 옛 style(고블린 skirmisher)은 난이도의 roles가 켜졌을 때만 역할로 읽는다(2026-12-24 난이도 올리기 — 전에는 어려움만).
@@ -148,6 +148,8 @@ static func role_score(world: Dictionary, c: Node, o: Node, role: String, smart:
 			return dist * 0.5 + 6.0 * hw * hpf - 2.0 * conc + 0.3 * (o.ac() - 12) - (2.0 if caster else 0.0)
 		"caster":
 			return dist * 0.7 + 3.0 * hw * hpf - 4.0 * conc - _foes_near(grid, c, o, 2)
+		"archer":  # 가까운 쪽보다 무른 쪽·주문 쓰는 쪽, 제 편이 붙들고 있는 쪽
+			return dist * 0.4 + 4.0 * hw * hpf - 2.0 * conc + 0.3 * (o.ac() - 12) - (2.0 if caster else 0.0) - 0.5 * _allies_engaged(grid, c, o)
 		"support":
 			return dist * 0.8 + 3.0 * hw * hpf - 3.0 * conc - 2.0 * _allies_engaged(grid, c, o)
 		"defender":
@@ -212,7 +214,7 @@ static func _foe_in_reach(world: Dictionary, c: Node) -> Node:
 
 ## 물약은 편을 가리지 않는다(2026-12-25, 기획서 B9): 적도 제 가방에 물약이 있으면 마신다. 머리가 나쁜 짐승은 가방이 없다.
 static func _drink(world: Dictionary, c: Node) -> bool:
-	if float(c.hp) / maxf(c.hp_max, 1) > 0.3 or int(c.turn.get("bonus", 0)) <= 0:
+	if float(c.hp) / maxf(c.hp_max, 1) > (0.5 if c.has_meta("monster") else 0.3) or int(c.turn.get("bonus", 0)) <= 0:
 		return false
 	for item: String in ["potion_of_healing", "potion_of_greater_healing", "potion_of_superior_healing"]:
 		if Interact.count(world, item, c) > 0:

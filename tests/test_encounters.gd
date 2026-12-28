@@ -256,7 +256,7 @@ func test_archer_moves_to_a_shooting_spot_when_no_path() -> void:
 	for y in 7:
 		g.set_height(Vector2i(16, y), 9)  # 넘을 수 없는 벼랑 띠
 	var MF := preload("res://scripts/rules/monster_factory.gd")
-	var foe: Node = MF.spawn("ashcloak_veteran", "enemy")
+	var foe: Node = MF.spawn("ashcloak_archer", "enemy")
 	var melee: Node = MF.spawn("dire_wolf", "enemy")
 	var pc: Node = MF.spawn("vartan_guard", "party")
 	_nodes.append_array([foe, melee, pc])

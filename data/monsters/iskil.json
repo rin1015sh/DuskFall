@@ -5,7 +5,7 @@
     "ko": "흰 이빨 이스킬",
     "en": "Iskil Whitefang"
   },
-  "size": "large",
+  "size": "huge",
   "creature_type": "dragon",
   "cr": 8,
   "xp": 2900,
@@ -90,39 +90,38 @@
   "art": {
     "image": "res://assets/actors/monsters/frost_wolf.webp",
     "doll": {
-      "body": "quad",
-      "skin": "#c8d0d8",
-      "skin2": "#e8e8e0",
-      "hair": "#c8d0d8",
+      "scale": 1.05,
+      "template": "medium",
+      "body": "dragon",
+      "skin": "#aebfc9",
+      "skin2": "#dfe6e4",
+      "hair": "#6f93ad",
+      "horn_color": "#c7dde6",
+      "wing_color": "#8fa9ba",
+      "eye_color": "#5fd0ff",
       "extras": [
-        "wings",
-        "horns",
-        "spines",
-        "fangs"
+        "wings"
       ],
       "shape": {
-        "len": 22,
-        "girth": 5.5,
-        "leg": 10,
-        "neck": 11,
-        "neck_tilt": 45,
-        "head_r": 4.2,
-        "snout": 5.5,
-        "tail": 20,
-        "tail_tilt": -105,
-        "wing": 24
+        "len": 30,
+        "girth": 6.2,
+        "leg": 14,
+        "neck": 29.2,
+        "head_r": 6.34,
+        "snout": 10.64,
+        "tail": 40,
+        "wing": 44,
+        "rise": 6,
+        "low": 10
       },
-      "horn_color": "#8aa0b8",
-      "eye_color": "#60c0ff",
-      "skin_kind": "leather",
       "anatomy": {
-        "skull": "dragon",
-        "feet": "claw",
-        "tail": "spade",
-        "body": [
-          "scutes"
-        ]
-      }
+        "horns": "stub",
+        "ridge": "ice",
+        "tail": "ice",
+        "tatter": 1.0,
+        "gaunt": true
+      },
+      "portrait": "iskil"
     }
   },
   "ai": {

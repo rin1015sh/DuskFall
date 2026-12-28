@@ -12,6 +12,8 @@ const DiceExpr := preload("res://scripts/rules/dice_expr.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
 
 
+const Archer := preload("res://scripts/ai/archer.gd")
+const Satchel := preload("res://scripts/ai/satchel.gd")
 const Tactics := preload("res://scripts/ai/tactics.gd")
 const MonsterTricks := preload("res://scripts/ai/monster_tricks.gd")
 const ZoneEscape := preload("res://scripts/rules/zone_escape.gd")
@@ -299,6 +301,7 @@ static func monster_turn(world: Dictionary, m: Node) -> void:
 	_monster_bonus(world, m, "start")
 	Boss.blink_spell(world, m, Tactics.pick_target(world, m))
 	_monster_spells(world, m)
+	Satchel.open(world, m, Tactics.pick_target(world, m))
 	_skirmish_back(world, m)
 	var guard := 0
 	while guard < 8 and not m.dead and not m.is_down():
@@ -336,7 +339,10 @@ static func monster_turn(world: Dictionary, m: Node) -> void:
 						use = "ranged"
 						break
 		if best != "":
-			if not Combat.monster_action(world, m, best, foe, use).get("ok", false):
+			var shot := Satchel.shoot(world, m, MF.action(m, best), foe) if use == "ranged" else {}
+			if shot.is_empty():
+				shot = Combat.monster_action(world, m, best, foe, use)
+			if not shot.get("ok", false):
 				break
 			Tactics.mark_focus(world, m, foe)
 			var used: Array = m.turn.get("ai_multi_used", [])
@@ -345,14 +351,17 @@ static func monster_turn(world: Dictionary, m: Node) -> void:
 			if use == "ranged":
 				m.turn["ai_ranged_used"] = true
 			continue
-		# 행동을 아직 안 썼으면 다가간다
+		# 행동을 아직 안 썼으면 다가간다. 쏠 것이 없는 이는 닿지 않으면 질주한다(활을 내려놓은 검사들 — 2026-12-28)
 		if not _approach(world, m, foe):
-			break
+			if m.turn.get("dashed", false) or ShootSpot.reach_of(m) > 1 or grid.distance_between(m, foe) <= MF.melee_reach(m) \
+					or not Tactics.intelligence_ok(m) or not Combat.dash(m).get("ok", false):
+				break
 	var f := _nearest_foe(world, m)
 	# 원거리형(원거리 공격을 쓸 수 있는 몬스터)은 쏜 뒤 적에게 붙지 않고 거리를 지킨다(BG3 — 2026-12-05)
 	if f != null and not m.dead and grid.distance_between(m, f) > 1 and int(m.turn.get("movement", 0)) > 0 \
 			and not m.turn.get("ai_ranged_used", false):
 		_approach(world, m, f)
+	Archer.keep_away(world, m, _danger_map(grid, m))
 	_monster_bonus(world, m)
 
 

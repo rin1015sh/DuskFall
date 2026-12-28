@@ -55,7 +55,8 @@
         "small",
         "medium",
         "large",
-        "huge"
+        "huge",
+        "gargantuan"
       ]
     },
     "creature_type": {
@@ -815,7 +816,10 @@
         }
       }
     },
-    "familiar": {"$comment": "사역마 — 깊어진 사슬 계약(chain_deepened)이면 한 번 더 공격한다", "type": "boolean"},
+    "familiar": {
+      "$comment": "사역마 — 깊어진 사슬 계약(chain_deepened)이면 한 번 더 공격한다",
+      "type": "boolean"
+    },
     "multiattack": {
       "type": "object",
       "required": [
@@ -917,7 +921,8 @@
             "assassin",
             "caster",
             "support",
-            "defender"
+            "defender",
+            "archer"
           ]
         }
       }
@@ -1208,6 +1213,37 @@
     "swallow_release": {
       "$comment": "한 번에 이만큼 다치면 삼킨 것을 뱉는다",
       "type": "integer"
+    },
+    "kin": {
+      "type": "string",
+      "$comment": "같은 무리의 원래 id(검사·궁수로 나뉜 잡몹) — 세력 기본값"
+    },
+    "pack": {
+      "type": "array",
+      "$comment": "싸울 때 쓰는 가방(ai/satchel.gd) — 맵에 놓일 때 굴린다(loot.gd). 안 쓰면 시체에 남는다",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "item"
+        ],
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "chance": {
+            "type": "number"
+          },
+          "min": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "max": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
     }
   }
 }

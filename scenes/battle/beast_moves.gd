@@ -21,6 +21,8 @@ const HIT_AT := 0.26
 
 static func style(r: Node3D) -> String:
 	var kind: String = r.body_kind
+	if kind == "dragon":
+		return "snap"
 	if kind == "quad":
 		kind = str((r.look.get("anatomy", {}) as Dictionary).get("skull", "canine"))
 	return ATTACK.get(kind, "bite")

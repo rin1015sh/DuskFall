@@ -48,27 +48,6 @@
           "damage_type": "piercing"
         }
       ]
-    },
-    {
-      "id": "light_crossbow",
-      "name": {
-        "ko": "경쇠뇌",
-        "en": "Light Crossbow"
-      },
-      "type": "attack",
-      "kind": "ranged",
-      "bonus": 3,
-      "reach_tiles": 1,
-      "damage": [
-        {
-          "dice": "1d8+1",
-          "damage_type": "piercing"
-        }
-      ],
-      "range_tiles": [
-        12,
-        12
-      ]
     }
   ],
   "weight_kg": 70,
@@ -82,18 +61,31 @@
       "tunic": "#6a2a24",
       "armor": "chain_shirt",
       "weapon": "spear",
-      "ranged": "light_crossbow",
-      "head": {"shape": "helmet", "color": "#6a6460"},
-      "outfit_parts": ["tabard"],
+      "head": {
+        "shape": "helmet",
+        "color": "#6a6460"
+      },
+      "outfit_parts": [
+        "tabard"
+      ],
       "accent": "#c9a24a"
     }
   },
   "source": "original",
   "ai": {
-    "style": "skirmisher"
+    "style": "melee",
+    "role": "melee"
   },
   "skills": {
     "perception": 2
   },
-  "notes_ko": "자체 몬스터(황혼낙하 1막 바르탄 영지 경비). 바탕 SRD 산적(Bandit) + 사슬 셔츠(AC 14)·창 — CR 1/4(SRD 경비 Guard 수준). 영지 무단 침입 보초."
+  "notes_ko": "자체 몬스터(황혼낙하 1막 바르탄 영지 경비). 바탕 SRD 산적(Bandit) + 사슬 셔츠(AC 14)·창 — CR 1/4(SRD 경비 Guard 수준). 영지 무단 침입 보초.",
+  "pack": [
+    {
+      "item": "potion_of_healing",
+      "chance": 0.25,
+      "min": 1,
+      "max": 1
+    }
+  ]
 }

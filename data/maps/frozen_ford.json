@@ -27,7 +27,7 @@
   {"id": "ff_mephits_0", "cell": [31, 6], "monster": "ice_mephit", "faction": "ff_mephits", "facing": [-1, 0]},
   {"id": "ff_water_1", "cell": [61, 49], "monster": "water_elemental", "faction": "ff_water", "facing": [-1, 0]},
   {"id": "ff_water_0", "cell": [59, 52], "monster": "water_elemental", "faction": "ff_water", "facing": [-1, 0]},
-  {"id": "ff_white_dragon_0", "cell": [57, 19], "monster": "young_white_dragon", "faction": "ff_white_dragon", "facing": [-1, 0]},
+  {"id": "ff_white_dragon_0", "cell": [56, 23], "monster": "young_white_dragon", "faction": "ff_white_dragon", "facing": [-1, 0]},
   {"id": "fighter", "cell": [31, 55]},
   {"id": "rogue", "cell": [32, 55]},
   {"id": "cleric", "cell": [31, 56]},

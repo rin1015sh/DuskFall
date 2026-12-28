@@ -143,6 +143,18 @@ func test_legendary_moves() -> void:
 
 
 ## 모든 몬스터: 둘과 붙여 세 턴을 스스로 둔다 — 멈추거나 오류가 나지 않는다. 데이터가 가리키는 상태·행동이 있다.
+func _hurts_someone(id: String) -> bool:
+	var f := _fight(id, Vector2i(6, 6), 2)
+	for i in 3:
+		if f["m"].dead:
+			break
+		f["m"].reset_turn()
+		Traits.turn_start(f["w"], f["m"])
+		SimpleAI.take_turn(f["w"], f["m"])
+		Traits.turn_end(f["w"], f["m"])
+	return f["w"]["grid"].creatures().any(func(o: Node) -> bool: return o.team == "party" and (o.hp < 300 or not o.conditions.is_empty()))
+
+
 func test_every_monster_can_fight() -> void:
 	var idle: Array = []
 	for id: String in RulesDB.ids("monster"):
@@ -156,16 +168,10 @@ func test_every_monster_can_fight() -> void:
 		for au: Dictionary in d.get("auras", []):
 			for c: Dictionary in au.get("conditions", []):
 				assert_true(RulesDB.has_entry("condition", str(c["id"])), "%s 오라 상태" % id)
-		var f := _fight(id, Vector2i(6, 6), 2)
-		for i in 3:
-			if f["m"].dead:
-				break
-			f["m"].reset_turn()
-			Traits.turn_start(f["w"], f["m"])
-			SimpleAI.take_turn(f["w"], f["m"])
-			Traits.turn_end(f["w"], f["m"])
-		var hurt: bool = f["w"]["grid"].creatures().any(func(o: Node) -> bool: return o.team == "party" and (o.hp < o.hp_max or not o.conditions.is_empty()))
-		if not hurt and str(d["xp_category"]) not in ["zero", "civilian"]:
+		var hurt := false
+		for go in 4:  # 세 턴을 내리 빗나가는 운은 다시 싸워 거른다 — 정말 못 싸우는 몬스터만 남는다
+			hurt = hurt or _hurts_someone(id)
+		if not hurt and not d["actions"].is_empty() and str(d["xp_category"]) not in ["zero", "civilian"]:  # 공격 없는 이(거울)는 받은 만큼 돌려줄 뿐
 			idle.append(id)
-	assert_true(idle.size() <= 6, "세 턴 동안 아무도 건드리지 못한 몬스터: %s" % str(idle))
+	assert_true(idle.is_empty(), "네 번 싸워도 아무도 건드리지 못한 몬스터: %s" % str(idle))
 	print("   손을 못 댄 몬스터: ", idle)

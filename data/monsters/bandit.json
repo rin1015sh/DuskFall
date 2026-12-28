@@ -2,8 +2,8 @@
   "schema": "monster_v1",
   "id": "bandit",
   "name": {
-    "ko": "산적",
-    "en": "Bandit"
+    "ko": "산적 칼잡이",
+    "en": "Bandit Cutthroat"
   },
   "size": "medium",
   "creature_type": "humanoid",
@@ -48,27 +48,6 @@
           "damage_type": "slashing"
         }
       ]
-    },
-    {
-      "id": "light_crossbow",
-      "name": {
-        "ko": "경쇠뇌",
-        "en": "Light Crossbow"
-      },
-      "type": "attack",
-      "kind": "ranged",
-      "bonus": 3,
-      "reach_tiles": 1,
-      "damage": [
-        {
-          "dice": "1d8+1",
-          "damage_type": "piercing"
-        }
-      ],
-      "range_tiles": [
-        12,
-        12
-      ]
     }
   ],
   "weight_kg": 70,
@@ -81,12 +60,20 @@
       "hair": "#3a2a1e",
       "tunic": "#5a4a3a",
       "armor": "leather_armor",
-      "weapon": "scimitar",
-      "ranged": "light_crossbow"
+      "weapon": "scimitar"
     }
   },
   "source": "SRD 5.2.1",
   "ai": {
-    "style": "skirmisher"
-  }
+    "style": "melee",
+    "role": "melee"
+  },
+  "pack": [
+    {
+      "item": "potion_of_healing",
+      "chance": 0.3,
+      "min": 1,
+      "max": 1
+    }
+  ]
 }
