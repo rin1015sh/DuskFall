@@ -218,6 +218,13 @@ func big_texts() -> Array:
 	return out
 
 
+## 떠 있는 굵은 글을 바로 지운다(전체 화면 창을 열 때).
+func hush() -> void:
+	for lb: Node in big_box.get_children():
+		lb.queue_free()
+	_big.clear()
+
+
 ## 실패 이유(가운데, 단축 막대 위).
 func error(text: String) -> void:
 	if text == "":

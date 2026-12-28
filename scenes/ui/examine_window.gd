@@ -10,6 +10,7 @@ var creature: Node
 
 
 func _ready() -> void:
+	set_meta("inspect_card", true)  # 살펴보기 단추 자리
 	add_theme_stylebox_override("panel", S.panel(16, S.BRONZE, S.BG_DEEP, 2))
 	anchor_left = 0.5
 	anchor_right = 0.5

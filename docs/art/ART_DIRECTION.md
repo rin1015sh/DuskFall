@@ -131,6 +131,7 @@
 | 붉게 물든 활엽수(tree_russet) | 기존 활엽수 원본 → assets/dungeon_kit/flora_red.webp | `python3 tools/art/make_russet_trees.py && python3 tools/pixelize_kit.py flora_red` | 활엽수 원본을 고칠 때 |
 | 나무 잎 샘플 3종(기존 키트 나무, 기법 비교 — 게임에 아직 안 씀) | assets/dungeon_kit/flora.webp → docs/art/samples/tree_leaf_still.png·tree_leaf_anim.gif | `python3 tools/tree_leaf_samples.py docs/art/samples` | 나무 잎 기법 고를 때 |
 | 해질녘 팔레트 견본 | assets/pixel/dusk_palette.json → docs/art/palette_dusk.png | `python3 tools/palette_sheet.py` | 팔레트를 고칠 때 |
+| 스킬 아이콘(행동·주문·기능·재주·선택지) | 문양 `tools/art/skill_icons/motifs.py` + 한 줄 조리법 `recipes.txt` | `python3 tools/art/skill_icons/bake.py` 뒤 `godot --headless --path . --import` | assets/icons/skills.png·skills.json |
 | 아이콘 시트 | 코드 → docs/screens/icon_sheet.png | `godot --path . -s res://tools/icon_sheet.gd` | 아이콘 확인 |
 | 캐릭터 전후 시트 | 인형 → png | `xvfb-run -a godot --path . --rendering-driver opengl3 res://tools/char_sheet.tscn -- --preset=classes --out=<png>` (preset: classes·species·faces·people·beasts·cast·motion) | 캐릭터 그림·동작을 바꾼 뒤 |
 | 사람형 기본 동작 | `tools/base_motions.py` → data/rules/body_templates.json | `python3 tools/base_motions.py` | 달리기·공격·시전·피격·쓰러짐·상태 자세를 고칠 때(json을 손으로 고치지 않는다) |
@@ -178,6 +179,7 @@
 
 | 날짜 | 결정 | 이유 |
 | --- | --- | --- |
+| 2026-12-28 | **스킬 아이콘 = 어두운 칸에 빛나는 문양**, 색 = 피해 종류·계열, 형태 = 하는 일, 작은 문양으로 갈래 구별. 스킬마다 그림이 다르다(tests/test_skill_ui.gd) | 사용자: 직관적이지 않고 분별이 안 된다, BG3 같은 색과 형태로. 그림은 베끼지 않고 관례만 |
 | 2026-12-28 | **큰 광장의 바닥은 무늬 하나로 읽히게**: 작은 원이 되풀이되는 무늬 바닥(옛 mosaic)은 게임에서 뺐다(다시 만들지 않는다). 호박 정원은 호박색 돌이 박힌 육각 포석(hexa). 가운데를 도는 큰 무늬는 `grand` `sun_plaza`처럼 돌을 고리로 놓고 바깥은 한 재질로 | 사용자: 칼레단 축제 광장의 가운데 타일과 둥근 조약돌이 어울리지 않는다, 원형 조약돌 타일을 게임에서 빼 달라 |
 | 2026-12-28 | **스테이지는 멀리서 봐도 구별돼야 한다**: 맵마다 `art.wear`(옷)·`art.skin`(돌결 재질과 색)·한 가지 큰 구조물(`movers` grand)을 갖는다. 바닥 재질 하나를 여러 맵에 그대로 쓰지 않는다 — 갈라진 암석(scree)은 돌밭·눈 벼랑에만 | 사용자: 도시와 스테이지가 다 똑같다, 갈라진 암석을 너무 많이 쓴다 |
 | 2026-12-28 | **자주 보는 세간은 그물로 세운다**(침대·책장·거울·종·문·창살·무덤·계단·나무 밑동 — scenes/kit/solid_props.gd). 같은 물건도 자리와 지역에 따라 크기·꼴·천 색이 다르다. 캐릭터 인형은 그대로 | 사용자: 에셋이 평면적이고 방마다 인상이 같다 |

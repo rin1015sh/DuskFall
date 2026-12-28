@@ -143,6 +143,10 @@
     },
     {
       "id": "monks_focus",
+      "desc": {
+        "ko": "몸속의 기를 다스린다. 연타, 회피, 도약에 기를 쓰고, 짧은 휴식에 모두 돌아온다.",
+        "en": "Master the ki within you. Spend it on flurries, dodges and leaps. It all returns on a short rest."
+      },
       "name": {
         "ko": "몽크의 기",
         "en": "Monk's Focus"
@@ -276,6 +280,10 @@
     },
     {
       "id": "extra_attack",
+      "desc": {
+        "ko": "공격 행동 한 번에 무기를 두 번 휘두른다.",
+        "en": "Attack twice when you take the Attack action."
+      },
       "name": {
         "ko": "추가 공격",
         "en": "Extra Attack"
@@ -326,6 +334,10 @@
     },
     {
       "id": "empowered_strikes",
+      "desc": {
+        "ko": "맨손이 마법 무기처럼 통한다. 비마법 무기를 견디는 적도 다친다.",
+        "en": "Your bare hands count as magical, hurting foes that shrug off mundane weapons."
+      },
       "name": {
         "ko": "기로 강화한 공격",
         "en": "Ki-Empowered Strikes"
@@ -1032,7 +1044,7 @@
         {
           "id": "sphere_of_elemental_balance",
           "name": {
-            "ko": "원소 균형의 구체체",
+            "ko": "원소 균형의 구체",
             "en": "Sphere of Elemental Balance"
           },
           "level": 3,
@@ -1502,6 +1514,12 @@
     ]
   },
   "glyph": "hand",
+  "show": [
+    {"anim": "attack_unarmed", "weapon": "unarmed", "secs": 0.5, "fx": [{"id": "hit", "at": "front", "t": 0.18}]},
+    {"anim": "attack_kick", "weapon": "unarmed", "secs": 0.62, "fx": [{"id": "blunt", "at": "front", "t": 0.24}]},
+    {"anim": "attack_unarmed", "weapon": "unarmed", "secs": 0.56, "fx": [{"id": "hit_thunder", "at": "front", "t": 0.18, "scale": 1.2}]},
+    {"anim": "chore_pray", "weapon": "unarmed", "secs": 1.4, "fx": [{"id": "st_glow_cold", "at": "foot", "secs": 1.4, "back": true}]}
+  ],
   "summary": {
     "ko": "몸을 단련해 맨손으로 싸우는 수도자. 빠르고 기(氣)를 다룬다.",
     "en": "A disciplined martial artist who strikes fast with fists and focus."

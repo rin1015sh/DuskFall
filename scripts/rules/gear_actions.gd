@@ -44,7 +44,9 @@ static func preview(world: Dictionary, c: Node, key: String, wa: Dictionary, cel
 	var g: Node = world["grid"]
 	var to := str(wa.get("to", "foe"))
 	var n := int(to.get_slice(":", 1)) if ":" in to else 0
-	if n > 0:
+	if to.begins_with("line:"):
+		load("res://scripts/rules/strike_area.gd").add_preview(world, c, key, wa, cell, "-", out)
+	elif n > 0:
 		var mid: Vector2i = cell if to.contains("near_foe") else g.cell_of(c)
 		out["area"] = load("res://scripts/rules/area.gd").circle(g, mid, n)  # 어디까지 닿는지 칸으로
 	for e: Dictionary in wa.get("do", []):

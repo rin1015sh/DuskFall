@@ -24,6 +24,7 @@ var _row: HBoxContainer
 
 
 func _ready() -> void:
+	set_meta("inspect_card", true)  # 살펴보기 단추 자리
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
 

@@ -7,7 +7,7 @@
 | 종류 | 수 |
 | --- | --- |
 | class | 12 |
-| spell | 310 |
+| spell | 311 |
 | weapon | 35 |
 | armor | 13 |
 | item | 1242 |
@@ -210,7 +210,7 @@
 | 3 | 그림자 기술: 침묵 (shadow_arts_silence) | shadow | 스크립트 ki_spell |  |
 | 3 | 폭풍의 손길 (touch_of_the_storm) | four_elements | 스크립트 ki_spell |  |
 | 3 | 휩쓰는 재의 일격 (sweeping_cinder_strike) | four_elements | 스크립트 ki_spell |  |
-| 3 | 원소 균형의 구체체 (sphere_of_elemental_balance) | four_elements | 스크립트 ki_spell |  |
+| 3 | 원소 균형의 구체 (sphere_of_elemental_balance) | four_elements | 스크립트 ki_spell |  |
 | 3 | 원소의 제자 (elemental_disciplines) | four_elements | 고르기(option) |  |
 | 3 | 불과 물의 조화 (harmony_of_fire_and_water) | four_elements | 스크립트 harmony_of_fire_and_water |  |
 | 3 | 강풍 영혼의 돌진 (rush_of_the_gale_spirits) | four_elements | 스크립트 ki_spell |  |
@@ -461,11 +461,11 @@
 
 ## 주문
 
-- 상태: included 191, excluded_v1 79, candidate_exclusion 6, excluded_not_bg3 34
-- 포함 주문 레벨별: 2레벨 42, 0레벨 26, 3레벨 32, 1레벨 52, 4레벨 16, 6레벨 11, 5레벨 12
-- 스크립트 주문 111개, 그중 포함인데 미구현: 없음
+- 상태: included 208, excluded_v1 63, candidate_exclusion 6, excluded_not_bg3 34
+- 포함 주문 레벨별: 2레벨 42, 0레벨 26, 1레벨 53, 3레벨 32, 4레벨 22, 6레벨 17, 5레벨 16
+- 스크립트 주문 127개, 그중 포함인데 미구현: 없음
 - 아이콘(icon) 없는 포함 주문(학파 색 별로 표시): 없음
-- 클래스 주문 목록: wizard 191, sorcerer 128, cleric 94, ranger 44, paladin 42, bard 109, druid 102, warlock 70
+- 클래스 주문 목록: wizard 191, sorcerer 128, cleric 94, ranger 45, paladin 42, bard 110, druid 103, warlock 70
 
 ## 아이템
 

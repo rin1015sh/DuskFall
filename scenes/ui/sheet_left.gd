@@ -8,6 +8,7 @@ const S := preload("res://scenes/ui/ui_style.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const Parts := preload("res://scenes/ui/ornate_parts.gd")
 const CrestIcon := preload("res://scenes/ui/crest_icon.gd")
+const InfoCard := preload("res://scenes/ui/info_card.gd")
 const ActionIcons := preload("res://scenes/ui/action_icons.gd")
 const TermText := preload("res://scenes/ui/term_text.gd")
 const Glossary := preload("res://scenes/ui/glossary.gd")
@@ -107,7 +108,9 @@ static func build(c: Node, world: Dictionary = {}) -> Control:
 		var fd: Dictionary = c.feature_data[fid]
 		var ic: Control = ActionIcons.new()
 		ic.kind = "feature:" + fid
-		v.add_child(_row(ic, UiText.name_of(fd.get("name", {"ko": fid, "en": fid})), "", Glossary.plain(UiText.name_of(fd.get("desc", {"ko": "", "en": ""})))))
+		var row := _row(ic, UiText.name_of(fd.get("name", {"ko": fid, "en": fid})), "", Glossary.plain(UiText.name_of(fd.get("desc", {"ko": "", "en": ""}))))
+		InfoCard.clickable(row, row, world, c, "feature:" + fid)  # 누르면 설명 카드
+		v.add_child(row)
 	return panel
 
 

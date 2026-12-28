@@ -201,6 +201,10 @@
   "features": [
     {
       "id": "font_of_magic",
+      "desc": {
+        "ko": "마법 점수를 다룬다. 슬롯과 점수를 서로 바꾸고, 주문을 비트는 데 쓴다.",
+        "en": "Command sorcery points. Trade them for slots and back, or spend them to twist your spells."
+      },
       "name": {
         "ko": "마법의 샘",
         "en": "Font of Magic"
@@ -1066,6 +1070,10 @@
   "source": "SRD 5.2.1",
   "multiclass": {},
   "glyph": "swirl",
+  "show": [
+    {"anim": "cast_raise", "secs": 1.0, "fx": [{"id": "st_burning", "at": "foot", "t": 0.15, "secs": 1.0, "back": true, "scale": 0.8}]},
+    {"anim": "cast_sweep", "secs": 1.3, "fx": [{"id": "area_fire", "at": "front", "t": 0.3, "scale": 0.45}]}
+  ],
   "summary": {
     "ko": "핏속에 마법을 타고난 술사. 주문을 비틀어 다르게 쓴다.",
     "en": "A caster born with magic in the blood, bending spells to their will."

@@ -102,19 +102,22 @@ func _on_action(key: String) -> void:
 		s._cancel_mode()  # 고른 칸을 다시 누르면 취소(터치에 Esc가 없다)
 		return
 	if s.exploring and key == "hide":  # 탐험 중 공용 행동 '숨기' = 은신 켜고 끄기(2026-12-12 — 눈 버튼 대신)
-		s._toggle_sneak(); return
+		s._toggle_sneak()
+		s.hud.peek(key)
+		return
 	var why := Actions.unavailable(s.world, s.selected, key, s.exploring)
 	if why != "":
 		# 못 쓰는 행동: 들어가지 않고 거부음 + 이유(검토 2026-12-06 — 전엔 모드에 들어가 아무 일도 없었다)
 		Sfx.play("ui_denied")
 		s.notify.error(why)
 		s.hotbar.shake(key)
+		s.hud.peek(key)  # 못 쓰는 스킬도 설명은 보인다(이유와 함께)
 		return
 	if key == "speak_name":
 		_speak_name()
 		return
 	var d := Actions.def_of(key)
-	if d.get("target", "self") == "self":
+	if d.get("target", "self") == "self" and not d.get("whirlwind", false):  # 소용돌이 공격은 닿는 칸을 보고 확정한다
 		if (s.touch_ui or not SpellVariants.of(key.trim_prefix("spell:")).is_empty()) and s.armed_self != key:
 			# 터치·갈래를 고르는 주문(화염 방패): 첫 누르기 = 고르고 설명 카드, 같은 칸 다시 누르기 = 실행
 			s._cancel_mode()
@@ -124,6 +127,7 @@ func _on_action(key: String) -> void:
 			return
 		s.armed_self = ""
 		_act_execute(key, s.world["grid"].cell_of(s.selected))
+		s.hud.peek(key)
 		return
 	s.armed_self = ""
 	s.mode = "act:" + key

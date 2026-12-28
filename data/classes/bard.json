@@ -246,6 +246,10 @@
     },
     {
       "id": "jack_of_all_trades",
+      "desc": {
+        "ko": "숙련하지 않은 능력 판정에도 숙련 보너스의 절반을 더한다.",
+        "en": "Add half your proficiency bonus to ability checks you are not proficient in."
+      },
       "name": {
         "ko": "팔방미인",
         "en": "Jack of All Trades"
@@ -727,6 +731,9 @@
   },
   "always_prepared": {},
   "glyph": "voice",
+  "show": [
+    {"anim": "chore_lute", "tool": "lute", "secs": 3.2, "fx": [{"id": "charm", "at": "head", "t": 0.3}, {"id": "motes_thunder", "at": "hand", "t": 0.9}, {"id": "charm", "at": "front", "t": 1.5}, {"id": "motes_arcane", "at": "head", "t": 2.1}]}
+  ],
   "summary": {
     "ko": "노래와 이야기로 마법을 엮는 재주꾼. 동료를 돕고 적을 흔든다.",
     "en": "A performer who weaves magic through song, aiding allies and unsettling foes."

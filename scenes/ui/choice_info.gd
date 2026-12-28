@@ -4,6 +4,7 @@ extends RefCounted
 ## 없으면 choice_grants의 caps → 그 cap을 요구하는 기능(requires_cap — 몽크 원소 수련 등) → capabilities.json 이름 순으로 찾는다.
 ## 설명 끝에는 choice_grants에서 만든 한 줄(항상 준비 주문·자유 시전·저항·숙련·암시야)을 붙인다. 표현 계층(규칙은 모른다).
 
+const ActionIcons := preload("res://scenes/ui/action_icons.gd")
 const NoteText := preload("res://scripts/rules/note_text.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const Glossary := preload("res://scenes/ui/glossary.gd")
@@ -105,7 +106,7 @@ static func info(kind: String, fid: String, oid: String) -> Dictionary:
 		"feat":
 			var f := RulesDB.get_entry("feat", oid)
 			return {"name": UiText.name_of(f.get("name", {"ko": oid, "en": oid})), "kind": fname if fname != "" else _t("재주", "Feat"),
-				"desc": UiText.name_of(f.get("desc", {"ko": "", "en": ""})), "icon": "glyph:%s:%s" % [str(f.get("glyph", "shield")), col], "action": ""}
+				"desc": UiText.name_of(f.get("desc", {"ko": "", "en": ""})), "icon": "feat:" + oid if ActionIcons.cell_of("feat:" + oid) >= 0 else "glyph:%s:%s" % [str(f.get("glyph", "shield")), col], "action": ""}
 		"spell_pick":
 			var sp := RulesDB.get_entry("spell", oid)
 			var lv := int(sp.get("level", 0))
@@ -162,7 +163,12 @@ static func info(kind: String, fid: String, oid: String) -> Dictionary:
 	var lines := grant_lines(g)
 	if not lines.is_empty():
 		desc = (desc + "\n" if desc != "" else "") + "\n".join(lines)
-	return {"name": name, "kind": fname, "desc": desc, "icon": "glyph:%s:%s" % [glyph, col], "action": action, "found": found}
+	var ik := "glyph:%s:%s" % [glyph, col]
+	if not e.is_empty() and ActionIcons.cell_of("option:%s:%s" % [e["group"], e["option"]]) >= 0:
+		ik = "option:%s:%s" % [e["group"], e["option"]]
+	elif action != "" and ActionIcons.cell_of(action) >= 0:
+		ik = action
+	return {"name": name, "kind": fname, "desc": desc, "icon": ik, "action": action, "found": found}
 
 
 ## 데이터에서 이름을 찾았나(테스트 — 마지막 수단 이름이 아닌가)

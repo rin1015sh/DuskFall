@@ -206,6 +206,10 @@
     },
     {
       "id": "channel_oath",
+      "desc": {
+        "ko": "맹세의 힘을 불러낸다. 맹세마다 쓰임이 다르고, 짧은 휴식에 돌아온다.",
+        "en": "Call on the power of your oath. Each oath uses it differently. Returns on a short rest."
+      },
       "name": {
         "ko": "맹세의 권능",
         "en": "Channel Oath"
@@ -254,6 +258,10 @@
     },
     {
       "id": "paladins_smite",
+      "desc": {
+        "ko": "신성한 강타를 언제나 쓸 수 있다. 주문 슬롯을 태워 무기에 광휘를 싣는다.",
+        "en": "Divine Smite is always ready. Burn a spell slot to load your weapon with radiance."
+      },
       "name": {
         "ko": "팔라딘의 강타",
         "en": "Paladin's Smite"
@@ -275,6 +283,10 @@
     },
     {
       "id": "extra_attack",
+      "desc": {
+        "ko": "공격 행동 한 번에 무기를 두 번 휘두른다.",
+        "en": "Attack twice when you take the Attack action."
+      },
       "name": {
         "ko": "추가 공격",
         "en": "Extra Attack"
@@ -981,6 +993,10 @@
     ]
   },
   "glyph": "shield",
+  "show": [
+    {"anim": "wa_set_stance", "secs": 1.0, "fx": [{"id": "st_glow_holy", "at": "foot", "t": 0.1, "secs": 2.2, "back": true}]},
+    {"anim": "attack_blunt", "secs": 1.1, "fx": [{"id": "hit_radiant", "at": "front", "t": 0.26, "scale": 1.3}, {"id": "area_radiant", "at": "front", "t": 0.28, "scale": 0.6}]}
+  ],
   "summary": {
     "ko": "맹세로 힘을 얻는 성기사. 무기에 신성한 강타를 싣고 동료를 지킨다.",
     "en": "A holy knight bound by an oath, smiting foes and shielding allies."

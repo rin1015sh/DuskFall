@@ -926,40 +926,7 @@ func _select(c: Node) -> void:
 
 ## 지금 고른 행동의 사거리(칸, 사거리 테두리용 — 0이면 그리지 않음): 원거리 공격·급소(원거리)·무기·물건 던지기·사거리 주문.
 func _mode_range() -> int:
-	var c := selected
-	if c == null:
-		return 0
-	var key := mode.trim_prefix("act:")
-	if key == "ranged_attack" or key == "sneak_ranged":
-		var wid: String = c.weapon_sets.get("ranged", {}).get("main", "")
-		if wid == "":
-			return 0
-		var w := Combat.weapon_data(wid)
-		if not Combat.is_ranged_weapon(w) and "thrown" in w.get("properties", []):
-			return Physics.throw_range_tiles(c, float(w.get("weight_kg", 1.0)))
-		var atk := Combat.build_weapon_attack(c, wid, {})
-		return int((atk.get("range_tiles", [0, 0]) as Array)[-1])
-	if key.begins_with("throw_weapon:"):
-		return Physics.throw_range_tiles(c, float(Combat.weapon_data(key.get_slice(":", 1)).get("weight_kg", 1.0)))
-	if key.begins_with("throw_item:") or key.begins_with("throw_potion:"):
-		return Combat.gear_throw_range(c, RulesDB.get_entry("item", key.get_slice(":", 1)))
-	if key.get_slice(":", 0) == "throw":
-		return Actions.Throwing.range_of(world, c, key)
-	var sid := ""
-	if key.begins_with("spell:"):
-		sid = key.trim_prefix("spell:")
-	elif mode.begins_with("spell:"):
-		sid = mode.trim_prefix("spell:")
-	if sid != "":
-		var sp := RulesDB.get_entry("spell", sid)
-		return Spellcasting.range_tiles(sp) if not sp.is_empty() else 0
-	if key.begins_with("wa_"):
-		var wa := RulesDB.get_entry("weapon_action", key)
-		if str(wa.get("weapon_kind", "")) == "ranged" or str(wa.get("group", "")) == "arcane_shot" or wa.get("weapons", []).any(func(x: String) -> bool: return Combat.is_ranged_weapon(Combat.weapon_data(x))):
-			var rw: String = c.weapon_sets.get("ranged", {}).get("main", "")
-			if rw != "":
-				return int((Combat.build_weapon_attack(c, rw, {}).get("range_tiles", [0, 0]) as Array)[-1])
-	return 0
+	return preload("res://scenes/battle/aim_range.gd").of(world, selected, mode)
 
 
 ## 얻은 아이템 → 오른쪽 알림 + 소리(같은 프레임에 여럿이면 한 번 — 금화·희귀 구별).

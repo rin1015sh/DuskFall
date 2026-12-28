@@ -490,6 +490,16 @@
             }
           }
         },
+        "desc": {
+          "$comment": "화면에 보일 설명(없으면 notes_ko를 다듬어 — note_text.gd)",
+          "type": "object",
+          "required": ["ko", "en"]
+        },
+        "target_types": {
+          "$comment": "이 종류의 생물만(매혹·지배 스크립트)",
+          "type": "array",
+          "items": {"type": "string"}
+        },
         "targets_max": {
           "type": "integer",
           "minimum": 1

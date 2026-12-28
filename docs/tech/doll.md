@@ -116,3 +116,5 @@
 
 - 새 몸 모형은 `scenes/battle/beast_more.gd`(멧돼지·사슴·코끼리·코뿔소·하마·게·전갈·지네·악어·히드라·젤라틴 큐브·미믹·촉수 뿌리·박쥐·나는 검 등), 움직임은 `beast_moves.gd`. 고르는 이름은 데이터 `art.doll.anatomy`.
 - 모든 몬스터를 네 방향으로 한 번에 보려면 `res://tools/monster_shots.tscn`(실행법은 ART_DIRECTION 3절 표).
+- 클래스 연출(2026-12-28): 캐릭터 생성 직업 단계에서 `scenes/ui/class_show.gd`가 클래스 데이터 `show`(anim·tool·weapon·secs·fx)를 차례로 재생하고 6초마다 되풀이한다. 새 클래스에도 꼭 넣는다(tests/test_skill_ui.gd).
+- 숨기(2026-12-28): `sneak`(걸음)·`sneak_idle`(멈춤)은 tools/base_motions.py가 만든다. 허리를 조금만 숙인다.

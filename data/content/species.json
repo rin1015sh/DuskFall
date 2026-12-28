@@ -40,6 +40,10 @@
         },
         {
           "id": "human_versatility",
+          "desc": {
+            "ko": "기능 하나를 더 익히고, 짐을 4분의 1 더 진다.",
+            "en": "You know one extra skill and carry a quarter more weight."
+          },
           "name": {
             "ko": "인간의 다재다능",
             "en": "Human Versatility"

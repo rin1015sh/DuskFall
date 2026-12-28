@@ -205,6 +205,10 @@
   "features": [
     {
       "id": "pact_magic",
+      "desc": {
+        "ko": "후원자가 준 슬롯은 적지만 언제나 가장 센 레벨이고, 짧은 휴식에 모두 돌아온다.",
+        "en": "Your patron grants few slots, but always at your highest level, and all return on a short rest."
+      },
       "name": {
         "ko": "계약 마법",
         "en": "Pact Magic"
@@ -215,6 +219,10 @@
     },
     {
       "id": "eldritch_invocations_2",
+      "desc": {
+        "ko": "후원자에게 배운 비밀을 고른다. 한번 익히면 늘 몸에 배어 있다.",
+        "en": "Choose secrets taught by your patron. Once learned, they stay with you."
+      },
       "name": {
         "ko": "섬뜩한 영창(2레벨)",
         "en": "Eldritch Invocations (Lv2)"
@@ -392,6 +400,10 @@
     },
     {
       "id": "eldritch_invocations_5",
+      "desc": {
+        "ko": "후원자에게 배운 비밀을 고른다. 한번 익히면 늘 몸에 배어 있다.",
+        "en": "Choose secrets taught by your patron. Once learned, they stay with you."
+      },
       "name": {
         "ko": "섬뜩한 영창(5레벨)",
         "en": "Eldritch Invocations (Lv5)"
@@ -552,6 +564,10 @@
     },
     {
       "id": "eldritch_invocations_7",
+      "desc": {
+        "ko": "후원자에게 배운 비밀을 고른다. 한번 익히면 늘 몸에 배어 있다.",
+        "en": "Choose secrets taught by your patron. Once learned, they stay with you."
+      },
       "name": {
         "ko": "섬뜩한 영창(7레벨)",
         "en": "Eldritch Invocations (Lv7)"
@@ -675,6 +691,10 @@
     },
     {
       "id": "eldritch_invocations_9",
+      "desc": {
+        "ko": "후원자에게 배운 비밀을 고른다. 한번 익히면 늘 몸에 배어 있다.",
+        "en": "Choose secrets taught by your patron. Once learned, they stay with you."
+      },
       "name": {
         "ko": "섬뜩한 영창(9레벨)",
         "en": "Eldritch Invocations (Lv9)"
@@ -814,6 +834,10 @@
     },
     {
       "id": "eldritch_invocations_12",
+      "desc": {
+        "ko": "후원자에게 배운 비밀을 고른다. 한번 익히면 늘 몸에 배어 있다.",
+        "en": "Choose secrets taught by your patron. Once learned, they stay with you."
+      },
       "name": {
         "ko": "섬뜩한 영창(12레벨)",
         "en": "Eldritch Invocations (Lv12)"
@@ -1527,6 +1551,10 @@
     ]
   },
   "glyph": "eye",
+  "show": [
+    {"anim": "cast_hex", "secs": 1.0, "fx": [{"id": "st_glow_shadow", "at": "foot", "secs": 2.2, "back": true}, {"id": "st_mark_hex", "at": "head", "t": 0.2, "secs": 1.6}]},
+    {"anim": "cast_point", "secs": 1.2, "fx": [{"id": "motes_necrotic", "at": "hand"}, {"id": "hex", "at": "front", "t": 0.3, "scale": 1.2}]}
+  ],
   "summary": {
     "ko": "이계의 후원자와 계약한 술사. 적은 슬롯을 짧은 휴식마다 되찾는다.",
     "en": "A caster bound to an otherworldly patron, recovering power on short rests."

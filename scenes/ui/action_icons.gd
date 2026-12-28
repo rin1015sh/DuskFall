@@ -1,8 +1,9 @@
 extends Control
-## 행동·주문 아이콘(표현 계층): 검은 바탕 위에 빛나는 두꺼운 붓획 문양(BG3 주문 아이콘 화풍 참고, 문양은 자체).
-## 색은 계열별로 통일한다 — 공용 행동 호박, 교활한 행동 보라, 무기 액션 은청, 물약 다홍, 클래스 기능은 클래스 데이터 color(문양은 기능 glyph),
-## 주문은 피해 종류 색(불·냉기·번개·산·독·사령·광휘·역장·정신·천둥·물리), 피해가 없으면 회복 초록 또는 학파 색.
-## kind = 행동 키(attack, wa_sweep(문양은 무기 액션 데이터 glyph), feature:second_wind, spell:fireball, drink:potion_of_healing ...).
+## 행동·주문·기능 아이콘(표현 계층). 그림은 구운 그림판 한 장(assets/icons/skills.png + skills.json — tools/art/skill_icons/bake.py):
+##   스킬마다 '큰 문양 + 작은 문양 + 속성 색' 하나씩(tools/art/skill_icons/recipes.txt). 색 = 피해 종류·학파·클래스, 큰 문양 = 무엇을 하나.
+##   그림판에 없는 스킬·"glyph:<문양>:<#색>"은 같은 그림판의 흰 문양 원판(m:<문양>)에 계열 색을 입힌다.
+## 아래 붓획 문양(_motif)은 클래스 인장(crest_icon.gd)이 전용 문장이 없을 때만 쓴다.
+## kind = 행동 키(attack, wa_sweep, feature:second_wind, spell:fireball, drink:potion_of_healing ...).
 
 const S := preload("res://scenes/ui/ui_style.gd")
 
@@ -45,6 +46,82 @@ var dim := false
 var _c := Vector2.ZERO
 var _k := 1.0
 var _col := Color.WHITE
+
+
+# ---------- 구운 그림판(2026-12-28) ----------
+const SHEET := "res://assets/icons/skills.png"
+const SHEET_JSON := "res://assets/icons/skills.json"
+## 데이터의 옛 문양 이름 → 그림판 문양
+const ALIAS := {"sweep": "arcslash", "topple": "faller", "hamstring": "boot", "pommel": "stars", "surge": "bolt2", "breath": "wind", "crosshair": "target",
+	"skull_rays": "skull_rays", "heart_plus": "heart_beat", "heal_cross": "cross", "up_arrows": "ups", "down_arrows": "downs", "swirl": "vortex",
+	"voice_slash": "lips_x", "mend": "cycle", "resize": "bigsmall", "spike": "thorn", "darts": "rays3", "rays": "rays3", "flame_cone": "flamefan",
+	"shard": "icicle", "spore": "spores", "run": "runner", "up_arrow": "up", "flask_hand": "flask", "flask_arc": "flask", "jump": "jumper",
+	"dagger_eye": "dagger", "bow_eye": "bow"}
+static var _sheet := {}  # skills.json
+static var _tex: Texture2D
+var _box: StyleBoxFlat
+
+
+static func _load_sheet() -> void:
+	if _sheet.is_empty():
+		_sheet = JSON.parse_string(FileAccess.get_file_as_string(SHEET_JSON))
+		_tex = load(SHEET)
+
+
+## 그림판에서 이 스킬의 칸 번호(없으면 -1)
+static func cell_of(key: String) -> int:
+	_load_sheet()
+	var at: Dictionary = _sheet["at"]
+	if at.has(key):
+		return int(at[key])
+	var base := key.get_slice(":", 0)  # drink:<물약> → drink
+	return int(at[base]) if base != key and base != "glyph" and at.has(base) else -1
+
+
+static func glyph_cell(glyph: String) -> int:
+	_load_sheet()
+	return int(_sheet["at"].get("m:" + str(ALIAS.get(glyph, glyph)), _sheet["at"]["m:sparkle"]))
+
+
+static func _region(i: int) -> Rect2:
+	var c := float(_sheet["cell"])
+	return Rect2(i % int(_sheet["cols"]) * c, i / int(_sheet["cols"]) * c, c, c)
+
+
+## 스킬의 대표 색(설명 카드 테두리 등)
+static func color_of(key: String) -> Color:
+	_load_sheet()
+	var col: Dictionary = _sheet["color"]
+	var k := key if col.has(key) else key.get_slice(":", 0)
+	return Color(str(col[k])) if col.has(k) else spec(key)[1]
+
+
+## 그림 조각(다른 화면 — 설명 카드의 흐린 큰 그림)
+static func texture_of(key: String) -> AtlasTexture:
+	var i := cell_of(key)
+	var a := AtlasTexture.new()
+	a.region = _region(i if i >= 0 else glyph_cell(str(spec(key)[0])))
+	a.atlas = _tex
+	return a
+
+
+func _draw_sheet() -> void:
+	var d := minf(size.x, size.y)
+	var r := Rect2((size - Vector2(d, d)) / 2.0, Vector2(d, d))
+	var i := cell_of(kind)
+	var tint := Color.WHITE
+	if i < 0:
+		var sp := spec(kind)
+		i = glyph_cell(str(sp[0]))
+		tint = (sp[1] as Color).lerp(Color.WHITE, 0.12)
+		if _box == null:
+			_box = StyleBoxFlat.new()
+		_box.bg_color = Color(0.03, 0.03, 0.04).lerp(sp[1], 0.14)
+		_box.set_corner_radius_all(int(d * 0.14))
+		draw_style_box(_box, r.grow(-d * 0.045))
+	if dim:
+		tint *= Color(0.42, 0.42, 0.46, 0.7)
+	draw_texture_rect_region(_tex, r, _region(i), tint)
 
 
 static func has_icon(_key: String) -> bool:
@@ -130,7 +207,20 @@ func _request_bake(key: String) -> void:
 	RenderingServer.frame_post_draw.connect(st["fn"])
 
 
+func _init() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+
+
 func _draw() -> void:
+	_draw_sheet()
+	_c = size / 2.0
+	_k = minf(size.x, size.y) / 40.0
+	_col = Color(1, 1, 1, 0.45 if dim else 1.0)
+	_shape_mark(shape_of(kind))
+
+
+## 붓획으로(인장이 이어 쓴다)
+func _draw_strokes() -> void:
 	if bake and not baking and size.x >= 1.0 and DisplayServer.get_name() != "headless" and is_inside_tree():
 		var key := _bake_key()
 		if _baked.has(key):
@@ -152,7 +242,6 @@ func _draw() -> void:
 	draw_circle(_c, 19.5 * _k, Color(0.02, 0.02, 0.025))
 	draw_circle(_c, 15.0 * _k, Color(_col, 0.07))
 	_motif(sp[0])
-	_shape_mark(shape_of(kind))
 
 
 ## 주문 범위 모양(2026-12-25 C12): 같은 문양을 쓰는 주문(불꽃 7종 등)을 모양으로 가른다 — 원·원뿔·선·네모. 단일 대상은 없음

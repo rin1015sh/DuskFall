@@ -34,6 +34,10 @@ const LevelArrow := preload("res://scenes/battle/level_arrow.gd")
 
 var s: BattleScene
 var narration: NarrationBox
+var info_ghost: Control  # 설명 카드 오른쪽 위 흐린 큰 그림
+var _peek := ""
+var _peek_who: Node
+var _peek_n := 0
 
 
 func _init(scene: BattleScene) -> void:
@@ -43,8 +47,15 @@ func _init(scene: BattleScene) -> void:
 func _build_info_card(parent: Control) -> void:
 	s.info_card = PanelContainer.new()
 	s.info_card.add_theme_stylebox_override("panel", S.panel(12, S.BRONZE, S.BG, 2))
-	s.info_card.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	# 왼쪽 아래(단축 막대 위) — 가운데 두면 근접 범위·둘레 칸을 가린다(2026-12-28)
+	s.info_card.anchor_top = 1.0
+	s.info_card.anchor_bottom = 1.0
+	s.info_card.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	s.info_card.offset_left = 8
+	s.info_card.offset_bottom = -160
 	s.info_card.custom_minimum_size = Vector2(380, 0)
+	s.info_card.clip_contents = true
+	s.info_card.set_meta("inspect_card", true)  # 살펴보기 단추 자리
 	s.info_card.visible = false
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
@@ -53,8 +64,13 @@ func _build_info_card(parent: Control) -> void:
 	col.add_theme_constant_override("separation", 2)
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(col)
+	var head := HBoxContainer.new()
+	col.add_child(head)
 	s.info_title = S.title("", 18)
-	col.add_child(s.info_title)
+	s.info_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(s.info_title)
+	info_ghost = preload("res://scenes/ui/skill_ghost.gd").make("", 128.0)
+	head.add_child(info_ghost)
 	s.info_body = load("res://scenes/ui/term_text.gd").make("", 13, S.TEXT, 360)
 	col.add_child(s.info_body)
 	s.info_hint = Label.new()
@@ -66,9 +82,27 @@ func _build_info_card(parent: Control) -> void:
 	x.focus_mode = Control.FOCUS_NONE
 	x.custom_minimum_size = Vector2(40, 40)
 	x.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	x.pressed.connect(s._cancel_mode)
+	x.pressed.connect(func() -> void:
+		peek("")
+		s._cancel_mode())
 	row.add_child(x)
 	parent.add_child(s.info_card)
+
+
+## 대상을 고르지 않는 스킬(바로 쓰임·켜고 끄기·지금 못 씀)을 눌렀을 때: 설명 카드를 잠깐 보인다(""이면 닫기).
+func peek(key: String) -> void:
+	_peek = key
+	_peek_who = s.selected
+	_peek_n += 1
+	_update_info_card()
+	if key == "":
+		return
+	var n := _peek_n
+	await s.get_tree().create_timer(5.0).timeout
+	while n == _peek_n and s.info_card.visible and (s.info_card.get_global_rect().has_point(s.info_card.get_global_mouse_position()) or TermInspect.active):
+		await s.get_tree().create_timer(1.0).timeout  # 읽는 중이면 기다린다
+	if n == _peek_n:
+		peek("")
 
 
 ## 고른 행동이 있으면 설명 카드를 채워 보인다(대상 고르는 동안 계속).
@@ -76,11 +110,15 @@ func _update_info_card() -> void:
 	if s.info_card == null:
 		return
 	var key: String = s.hotbar.selected_key if s.hotbar != null else ""
+	var peeking := key == "" and _peek != "" and _peek_who == s.selected
+	if peeking:
+		key = _peek
 	if key == "" or s.selected == null:
 		s.info_card.visible = false
 		return
 	var i := ActionInfo.describe(s.world, s.selected, key, s.exploring)
 	s.info_title.text = i["title"]
+	info_ghost.key = key
 	var lines: PackedStringArray = [i["meta"]]
 	for k: String in ["dice", "desc"]:
 		if i[k] != "":
@@ -88,8 +126,12 @@ func _update_info_card() -> void:
 	if i["why"] != "":
 		lines.append("— " + i["why"])
 	s.info_body.show_text("\n".join(lines))
+	s.info_hint.visible = not peeking
 	s.info_hint.text = UiText.t("info_tap_again") if s.armed_self == key else UiText.t("info_pick_target")
 	s.info_card.visible = true
+	s.info_card.reset_size()  # 짧은 글로 바뀌면 높이도 줄인다(아래 변은 그대로)
+	s.info_card.offset_bottom = -160
+	s.info_card.offset_top = -160 - s.info_card.size.y
 
 
 func _build_ui() -> void:
@@ -180,7 +222,7 @@ func _build_ui() -> void:
 	bottom.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	bottom.offset_bottom = -6
 	root.add_child(bottom)
-	_build_info_card(bottom)
+	_build_info_card(root)
 	s.status_label = Label.new()
 	s.status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	s.status_label.add_theme_font_size_override("font_size", 13)
@@ -578,6 +620,7 @@ func _open_level_up(_at := Vector2(-1, -1)) -> void:
 	s.sheet.visible = false
 	s.spellbook.visible = false
 	s.level_win.open(s.world, s.selected)
+	s.notify.hush()  # 굵은 알림("경험치·레벨 업 가능")이 창 뒤로 비쳐 글이 깨져 보였다(2026-12-28)
 
 
 ## 레벨을 올렸다: 소리 + 굵은 글 "레벨 업! 이름 Lv N".

@@ -15,20 +15,18 @@ func _initialize() -> void:
 	bg.size = Vector2(1280, 860)
 	root.add_child(bg)
 	var Icons: Variant = load("res://scenes/ui/action_icons.gd")
-	var keys: Array = Icons.ACTIONS.keys()
-	for sid: String in root.get_node("RulesDB").ids("spell"):
-		if root.get_node("RulesDB").get_entry("spell", sid).has("icon"):
-			keys.append("spell:" + sid)  # 주문 데이터 icon
+	Icons._load_sheet()
+	var keys: Array = Icons._sheet["at"].keys()  # 구운 그림판에 있는 스킬 전부(tools/art/skill_icons)
 	var x := 0
 	var y := 0
 	for k: String in keys:
 		var ic: Control = Icons.new()
 		ic.kind = k
-		ic.position = Vector2(10 + x * 50, 10 + y * 50)
-		ic.size = Vector2(46, 46)
+		ic.position = Vector2(10 + x * 36, 10 + y * 32)
+		ic.size = Vector2(31, 31)
 		root.add_child(ic)
 		x += 1
-		if x >= 25:
+		if x >= 35:
 			x = 0
 			y += 1
 

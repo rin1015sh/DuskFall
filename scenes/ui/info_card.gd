@@ -1,10 +1,10 @@
 extends RefCounted
 ## 설명 카드(2026-12-18 — 사용자 '레벨 업에서 스킬 아이콘을 누르면 전투 화면의 설명 창'): 전투 화면 '고른 행동 설명 카드'(scene_hud.info_card)와
-## 같은 꼴 — 아이콘 · 제목 · 비용/사거리 한 줄 · 주사위 · 설명(용어 링크 TermText, 살펴보기 T). 창 안 설명 칸(fill)과 누르면 뜨는 작은 창(popup)에 쓴다.
+## 같은 꼴 — 제목 · 비용/사거리 한 줄 · 주사위 · 설명(용어 링크 TermText, 살펴보기 T). 창 안 설명 칸(fill)과 누르면 뜨는 작은 창(popup)에 쓴다.
 
 const S := preload("res://scenes/ui/ui_style.gd")
 const ActionInfo := preload("res://scenes/ui/action_info.gd")
-const ActionIcons := preload("res://scenes/ui/action_icons.gd")
+const SkillGhost := preload("res://scenes/ui/skill_ghost.gd")
 const TermText := preload("res://scenes/ui/term_text.gd")
 
 const POPUP_META := "info_card_popup"
@@ -23,12 +23,6 @@ static func fill(box: VBoxContainer, d: Dictionary, width := 300.0) -> void:
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 10)
 	box.add_child(head)
-	if str(d.get("icon", "")) != "":
-		var ic: Control = ActionIcons.new()
-		ic.kind = str(d["icon"])
-		ic.custom_minimum_size = Vector2(52, 52)
-		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		head.add_child(ic)
 	var tv := VBoxContainer.new()
 	tv.add_theme_constant_override("separation", 0)
 	tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -45,6 +39,8 @@ static func fill(box: VBoxContainer, d: Dictionary, width := 300.0) -> void:
 			l.add_theme_font_size_override("font_size", 12)
 			l.add_theme_color_override("font_color", S.TEXT_DIM)
 			tv.add_child(l)
+	if str(d.get("icon", "")) != "":
+		head.add_child(SkillGhost.make(str(d["icon"])))  # 오른쪽 위 큰 그림(살짝 흐리게, 글 뒤)
 	box.add_child(HSeparator.new())
 	var lines: PackedStringArray = []
 	for k: String in ["dice", "desc"]:
@@ -53,6 +49,50 @@ static func fill(box: VBoxContainer, d: Dictionary, width := 300.0) -> void:
 	if str(d.get("why", "")) != "":
 		lines.append("— " + str(d["why"]))
 	box.add_child(TermText.make("\n".join(lines), 14, S.TEXT, width))
+
+
+## 창 안에 떠 있는 설명 카드(가림막 없음 — 주문서처럼 칸을 잇달아 누르는 곳). host가 닫히면 함께 사라지고, 다시 부르면 바뀐다.
+static func side_card(host: Control, d: Dictionary, width := 300.0) -> PanelContainer:
+	var old: Node = host.get_node_or_null("SideCard")
+	if old != null:
+		host.remove_child(old)
+		old.queue_free()
+	if d.is_empty():
+		return null
+	var card := _card_box(d, width)
+	card.name = "SideCard"
+	card.top_level = true
+	card.z_index = 5
+	host.add_child(card)
+	var hr := host.get_global_rect()
+	var wr: WeakRef = weakref(card)
+	var place := func() -> void:
+		var k: PanelContainer = wr.get_ref()
+		if k == null:
+			return
+		k.reset_size()
+		var vs := k.get_viewport_rect().size
+		var x := hr.end.x + 10.0
+		if x + k.size.x > vs.x - 8:
+			x = hr.position.x - k.size.x - 10.0 if hr.position.x - k.size.x - 10.0 >= 8.0 else vs.x - k.size.x - 8.0
+		k.position = Vector2(x, clampf(hr.position.y + 40.0, 34.0, maxf(34.0, vs.y - k.size.y - 8.0)))
+	place.call()
+	place.call_deferred()
+	return card
+
+
+static func _card_box(d: Dictionary, width: float) -> PanelContainer:
+	var card := PanelContainer.new()
+	card.theme = S.theme()
+	card.clip_contents = true  # 큰 그림이 틀 밖으로 나가지 않게
+	card.add_theme_stylebox_override("panel", S.panel(12, S.BRONZE, S.BG, 2))
+	card.mouse_filter = Control.MOUSE_FILTER_STOP
+	card.set_meta("inspect_card", true)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 4)
+	card.add_child(v)
+	fill(v, d, width)
+	return card
 
 
 ## 누르면 뜨는 작은 설명 창(마우스 곁). 밖을 누르면 닫힌다. 같은 host에는 하나만.
@@ -69,14 +109,7 @@ static func popup(host: Control, d: Dictionary) -> PanelContainer:
 		if ev is InputEventMouseButton and ev.pressed:
 			close_popup(host))
 	layer.add_child(catcher)
-	var card := PanelContainer.new()
-	card.theme = S.theme()
-	card.add_theme_stylebox_override("panel", S.panel(12, S.BRONZE, S.BG, 2))
-	card.mouse_filter = Control.MOUSE_FILTER_STOP
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 4)
-	card.add_child(v)
-	fill(v, d, 320.0)
+	var card := _card_box(d, 320.0)
 	layer.add_child(card)
 	var at := host.get_viewport().get_mouse_position() + Vector2(16, 12)
 	var wr: WeakRef = weakref(card)
@@ -96,7 +129,7 @@ static func _place(card: PanelContainer, at: Vector2) -> void:
 	var p := at
 	if p.x + card.size.x > vs.x - 8:
 		p.x = maxf(8, at.x - card.size.x - 32)
-	p.y = clampf(p.y, 8, maxf(8, vs.y - card.size.y - 8))
+	p.y = clampf(p.y, 30, maxf(30, vs.y - card.size.y - 8))  # 위 30: 살펴보기 단추 자리
 	card.position = p
 
 

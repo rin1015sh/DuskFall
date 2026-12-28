@@ -25,7 +25,40 @@ func apply(ctx: Dictionary) -> Dictionary:
 			return _flaming_sphere(ctx)
 		"mage_hand":
 			return _mage_hand(ctx)
+		"conjure_minor_elementals", "conjure_elemental":
+			return _chosen(ctx, 2 if sid == "conjure_minor_elementals" else 1)
+		"create_undead":
+			return _raise_corpse(ctx, "mummy")
 	return {"ok": false, "reason": "모르는 소환"}
+
+
+## 고른 갈래(variants 항목 id = 몬스터 id)를 부른다. 메핏은 둘, 나머지는 하나. 다시 부르면 앞서 부른 것은 돌아간다.
+static func _chosen(ctx: Dictionary, most: int) -> Dictionary:
+	var c: Node = ctx["self"]
+	var sid: String = ctx["spell"]["id"]
+	var opts: Dictionary = load("res://scripts/rules/spell_variants.gd").with(c, sid, ctx.get("opts", {}))
+	var monster := str(opts.get("choice", ctx["spell"]["variants"]["options"][0]["id"]))
+	Life.dismiss(ctx["world"], c, func(o: Node) -> bool: return str(o.get_meta("conjured_by", "")) == sid)
+	var r := {}
+	for i in (most if monster.ends_with("mephit") else 1):
+		var one := _creature(ctx, monster, false)
+		if one.get("ok", false):
+			one["summon"].set_meta("conjured_by", sid)
+		if r.is_empty():
+			r = one
+	return r
+
+
+## 겨눈 자리 두 칸 안의 인간형 시체를 일으킨다(시체가 있어야 한다).
+static func _raise_corpse(ctx: Dictionary, monster: String) -> Dictionary:
+	var g := U.grid(ctx)
+	var aim := U.aim_cell(ctx)
+	for o: Node in g.creatures().duplicate():
+		if o.dead and o.creature_type == "humanoid" and o.team != "party" and g.distance(g.cell_of(o), aim) <= 2:
+			var at: Vector2i = g.cell_of(o)
+			Life.use_up(ctx["world"], o)
+			return _creature(ctx, monster, false, at if g.creature_at(at) == null else Vector2i(-1, -1))
+	return {"ok": false, "reason": "인간형 시체가 없다"}
 
 
 static func _free_cell_near(g: Node, cell: Vector2i) -> Vector2i:

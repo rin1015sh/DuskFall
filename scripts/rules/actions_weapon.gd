@@ -2,6 +2,7 @@ extends RefCounted
 ## 무기 액션 실행(룰북 6단계 무기 마스터리·BG3 무기 액션) — 특수 공격·돌진·자루 치기·보너스 무기 공격·상태 조건.
 ## actions.gd에서 떼어 냄(2026-12-12) — 정적 함수 묶음, 나머지는 Actions.
 
+const StrikeArea := preload("res://scripts/rules/strike_area.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
 const Physics := preload("res://scripts/rules/physics.gd")
@@ -95,26 +96,18 @@ static func _weapon_action(world: Dictionary, c: Node, key: String, t: Node) -> 
 		atk["half_damage"] = true
 	atk["name"] = str(wa.get("name", {}).get("ko", wa["id"]))
 	atk["weapon_action"] = key  # 화면: 무기 액션 동작(actor_view)
+	# 휩쓸기: 대상 곁(1칸)이면서 내 도달 안, 대상 쪽에 있는 적 최대 (cleave_targets - 1)명 — 미리보기와 같은 칸(strike_area.gd)
+	var extra: Array = StrikeArea.of(world, c, key, wa, grid.cell_of(t)).get("foes", []).filter(func(o: Node) -> bool: return o != t)
 	var res := Combat._do_attack(world, c, t, atk)
 	if not res.get("ok", true):
 		return res
 	c.spend_resource(key)  # 빗나가도 쓴 것(BG3)
 	_wa_condition(c, key, t, res)
-	# 휩쓸기: 대상 곁(1칸)이면서 내 도달 안, 대상 쪽에 있는 적 최대 (cleave_targets - 1)명
 	if int(wa.get("cleave_targets", 0)) > 1:
-		var extra: Array = []
-		var me: Vector2i = grid.cell_of(c)
-		var dir: Vector2i = grid.cell_of(t) - me
-		for o: Node in grid.creatures():
-			if extra.size() >= int(wa["cleave_targets"]) - 1:
-				break
-			if o == t or o == c or o.dead or not c.is_hostile_to(o):
-				continue
-			var v: Vector2i = grid.cell_of(o) - me
-			if grid.distance_between(o, t) <= 1 and grid.distance_between(c, o) <= Combat.reach_of(c) and v.x * dir.x + v.y * dir.y >= 0:
-				extra.append(o)
 		res["cleave"] = []
 		for o: Node in extra:
+			if o.dead:
+				continue
 			var atk2 := atk.duplicate(true)
 			res["cleave"].append(Combat._do_attack(world, c, o, atk2))
 	if world.get("turns") != null:
@@ -233,38 +226,20 @@ static func _special_attack(world: Dictionary, c: Node, key: String, wa: Diction
 			if not wa.get("keep_weapon_damage", false):
 				atk["damage"] = [{"dice": die, "damage_type": atk["damage"][0]["damage_type"]}]
 				atk["flat_damage"] = 0
-			var me: Vector2i = grid.cell_of(c)
-			var dir: Vector2i = grid.cell_of(t) - me
 			out["sweep"] = []
-			var maxn := int(wa.get("max_targets", 99))
 			var any_hit := false
-			for o: Node in [t] + grid.creatures().duplicate():
-				if out["sweep"].size() >= maxn:
-					break
-				if o.dead or o == c or not c.is_hostile_to(o) or grid.distance_between(c, o) > Combat.reach_of(c) or (o != t and out.has("_t_" + str(o.get_instance_id()))):
+			for o: Node in StrikeArea.of(world, c, key, wa, grid.cell_of(t))["foes"]:
+				if o.dead:
 					continue
-				var v: Vector2i = grid.cell_of(o) - me
-				if (o == t or wa.get("around", false) or v.x * dir.x + v.y * dir.y > 0) and not out.has("_t_" + str(o.get_instance_id())):
-					out["_t_" + str(o.get_instance_id())] = true
-					var rr := Combat._do_attack(world, c, o, atk.duplicate(true))
-					any_hit = any_hit or rr.get("hit", false)
-					out["sweep"].append(rr)
+				var rr := Combat._do_attack(world, c, o, atk.duplicate(true))
+				any_hit = any_hit or rr.get("hit", false)
+				out["sweep"].append(rr)
 			if str(wa.get("consume", "always")) == "always" or any_hit:
 				c.spend_resource(res_id)
 		"line":
 			# 관통 화살: 곧게 line_tiles 선 위 모두 민첩 내성 — 무기 피해, 실패하면 추가 피해(명중 굴림 없음)
 			c.spend_resource(res_id)
-			var from: Vector2i = grid.cell_of(c)
-			var step := Vector2i(signi(grid.cell_of(t).x - from.x), signi(grid.cell_of(t).y - from.y))
-			var hit_list: Array = []
-			var cur := from
-			for i in int(wa.get("line_tiles", 7)):
-				cur += step
-				if not grid.in_bounds(cur) or grid.has_flag(cur, "wall"):
-					break
-				var o: Node = grid.creature_at(cur)
-				if o != null and o != c and not o in hit_list:
-					hit_list.append(o)
+			var hit_list: Array = StrikeArea.of(world, c, key, wa, grid.cell_of(t))["foes"]
 			out["line"] = []
 			for o: Node in hit_list:
 				var sv := Resolver.saving_throw(o, str(wa["save"]), Actions.weapon_action_dc(c, key), {"source": c, "weapon_action": true})

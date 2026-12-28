@@ -3,6 +3,7 @@ extends CanvasLayer
 ## 켜져 있으면 설명 창의 밑줄 친 말(TermText 링크)을 눌러 뜻 풀이 카드를 띄우고, 카드 속 말도 다시 눌러 한 겹 더 연다.
 ## 카드 밖을 누르면 카드만 닫히고, T·Esc·단추로 모드를 끈다. 표현 계층(규칙 엔진은 모른다).
 ## 2026-12-18 사용자: 단추는 화면 위 가운데가 아니라 보이는 설명 카드(가장 최근에 그려진 링크 글의 틀) 위에 작게 붙는다.
+## 2026-12-28 사용자: 화면 위에 붙박이로 남지 않는다 — "inspect_card" 표를 단 작은 설명 카드가 보일 때만 그 위에 뜨고, 카드가 닫히면 꺼진다.
 ## 모든 화면·창에서: 마우스를 올린 칸의 툴팁에서 T를 누르면(또는 살펴보기 중 툴팁 있는 칸을 누르면 — 아이패드) 그 설명을 링크 카드로 고정한다.
 
 const S := preload("res://scenes/ui/ui_style.gd")
@@ -15,6 +16,7 @@ var active := false
 var _texts: Array = []  # 등록된 링크 글(약한 참조)
 var _cards: Array[PanelContainer] = []
 var _button: Button
+var _on_ms := 0
 
 
 func _ready() -> void:
@@ -51,18 +53,17 @@ func _process(_d: float) -> void:
 		var n: Node = w.get_ref()
 		if n != null:
 			keep.append(w)
-			if n.is_inside_tree() and (n as CanvasItem).is_visible_in_tree() and not _in_card(n):
+			if n.is_inside_tree() and (n as CanvasItem).is_visible_in_tree() and not _in_card(n) and _on_card(n):
 				anchor = n as Control
 	_texts = keep
-	_button.visible = anchor != null or active
-	if not _button.visible:
+	_button.visible = anchor != null
+	if anchor == null:
+		if active and _cards.is_empty() and Time.get_ticks_msec() - _on_ms > 400:
+			set_active(false)  # 설명 카드가 모두 닫히면 살펴보기도 끝(화면 위에 단추만 남지 않게 — 2026-12-28)
 		return
 	var bs := _button.get_combined_minimum_size()
 	_button.size = bs
 	var vs := get_viewport().get_visible_rect().size
-	if anchor == null:
-		_button.position = Vector2((vs.x - bs.x) / 2.0, 4)  # 켜 둔 채 카드가 사라졌을 때(끄기 단추로)
-		return
 	var r := card_rect(anchor)
 	# 설명 카드 오른쪽 위 테두리에 얹는다(위가 화면 밖이면 카드 안쪽 위)
 	var at := Vector2(r.end.x - bs.x - 14, r.position.y - bs.y + 3)
@@ -71,11 +72,20 @@ func _process(_d: float) -> void:
 	_button.position = Vector2(clampf(at.x, 4, vs.x - bs.x - 4), at.y)
 
 
+## 작은 설명 카드 안의 글인가(긴 창 본문 — 일지·레벨 업 쪽 글에는 단추를 띄우지 않는다. 거기서는 T 키)
+static func _on_card(n: Node) -> bool:
+	while n != null:
+		if n.has_meta("inspect_card"):
+			return true
+		n = n.get_parent()
+	return false
+
+
 ## 링크 글을 담은 카드(가장 가까운 PanelContainer — 없으면 글 자체)의 화면 사각형
 static func card_rect(t: Control) -> Rect2:
 	var n: Node = t.get_parent()
 	while n != null:
-		if n is PanelContainer:
+		if n is PanelContainer or n.has_meta("inspect_card"):
 			return (n as Control).get_global_rect()
 		n = n.get_parent()
 	return t.get_global_rect()
@@ -91,6 +101,7 @@ func set_active(on: bool) -> void:
 	if active == on:
 		return
 	active = on
+	_on_ms = Time.get_ticks_msec()
 	if not on:
 		close_all()
 	_button.set_pressed_no_signal(on)

@@ -62,6 +62,17 @@ static func on_end(ctx: Dictionary, f: Callable) -> void:
 		inst["on_end"] = f
 
 
+## 주문을 제때 끝낸다: 집중 주문이면 집중을 풀어서(집중 표시가 남지 않게), 아니면 바로.
+static func finish(id: int, why: String = "") -> void:
+	var inst: Dictionary = _sp().instances.get(id, {})
+	if inst.is_empty():
+		return
+	var c: Node = inst["caster"]
+	if is_instance_valid(c) and int(c.concentration.get("instance", -1)) == id:
+		c.break_concentration(why)
+	_sp().end_instance(id)
+
+
 ## 이 생물이 피해를 받으면 주문을 끝낸다(Charm Person·Suggestion·Calm Emotions — 원문 '피해를 받으면')
 static func end_when_damaged(ctx: Dictionary, t: Node) -> void:
 	var id: int = ctx["instance"]["id"]

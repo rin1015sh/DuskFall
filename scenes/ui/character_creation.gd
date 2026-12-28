@@ -16,6 +16,9 @@ const Appearance := preload("res://scripts/rules/appearance.gd")
 const Cutout := preload("res://scripts/rules/cutout.gd")
 const Doll := preload("res://scenes/battle/doll_rig.gd")
 const Portrait := preload("res://scenes/ui/pixel_portrait.gd")
+const InfoCard := preload("res://scenes/ui/info_card.gd")
+const SkillChips := preload("res://scenes/ui/skill_chips.gd")
+const ClassShow := preload("res://scenes/ui/class_show.gd")
 const ActionIcons := preload("res://scenes/ui/action_icons.gd")
 const CrestIcon := preload("res://scenes/ui/crest_icon.gd")
 
@@ -55,6 +58,7 @@ var _right_box: VBoxContainer
 var _doll: Node3D
 var _doll_vp: SubViewport
 var _doll_rect: TextureRect
+var _show: RefCounted  # 클래스 시연(class_show.gd)
 var _next_btn: Button
 var _prev_btn: Button
 var _look: Dictionary = {}
@@ -135,8 +139,10 @@ static func _demo_into(model: RefCounted) -> void:
 
 
 func _process(_delta: float) -> void:
+	if _show != null:
+		_show.tick(_delta)
 	_frames += 1
-	if _args.has("shot") and _frames == 24:
+	if _args.has("shot") and _frames == int(_args.get("frames", "24")):
 		get_viewport().get_texture().get_image().save_png(_args["shot"])
 		get_tree().quit()
 
@@ -235,6 +241,8 @@ func _build_frame() -> void:
 		b.tooltip_text = T("돌려 보기", "Rotate")
 		b.custom_minimum_size = Vector2(44, 32)
 		b.pressed.connect(func() -> void:
+			if _show != null:
+				_show.stop()
 			_facing_i = posmod(_facing_i + d, FACING_ORDER.size())
 			_doll.set_facing(FACING_ORDER[_facing_i]))
 		turn.add_child(b)
@@ -353,6 +361,8 @@ func _step_done(s: String) -> bool:
 
 func _goto(s: String) -> void:
 	step = s
+	if s != "class" and _show != null:
+		_show.stop()
 	visited[s] = true
 	_refresh()
 
@@ -403,12 +413,18 @@ func _refresh() -> void:
 	_panel_title.text = _tn(STEP_NAMES[step])
 	call("_page_" + step)
 	_build_right()
-	_doll.apply_look(_look)
+	if _show == null or not _show.playing():
+		_doll.apply_look(_look)
+		_doll.set_facing(FACING_ORDER[_facing_i])
 	_doll_vp.size = _doll.canvas_px()
-	_doll.set_facing(FACING_ORDER[_facing_i])
 	var stage: Control = _doll_rect.get_parent()
 	_place_doll(stage)
 	var last := st.find(step) == st.size() - 1
+	if step == "class":  # 고른 클래스다운 동작과 효과(class_show.gd)
+		if _show == null:
+			_show = ClassShow.new(self)
+		if _show.class_id != str(model.spec["class"]):
+			_show.start.call_deferred(str(model.spec["class"]))
 	_next_btn.text = T("완료 ✓", "Finish ✓") if last else T("진행 ▶", "Continue ▶")
 	_prev_btn.disabled = st.find(step) == 0
 
@@ -436,7 +452,7 @@ func _update_info() -> void:
 	_look = Cutout.look(c)
 	var feats: Array = []
 	for fid: String in c.feature_data:
-		feats.append(UiText.name_of(c.feature_data[fid].get("name", {"ko": fid, "en": fid})))
+		feats.append("feature:" + fid)
 	_info = {"hp": c.hp_max, "ac": c.ac(), "speed": c.speed_tiles, "darkvision": c.darkvision_tiles, "abilities": c.abilities.duplicate(),
 		"spells": c.spells.duplicate(), "features": feats, "errors": r.get("errors", [])}
 	c.free()
@@ -581,14 +597,6 @@ func _skill_name(s: String) -> String:
 	return _tn(SKILL_NAMES[s]) if SKILL_NAMES.has(s) else s
 
 
-func _feature_names(e: Dictionary) -> String:
-	var names: Array = []
-	for f: Dictionary in e.get("features", []):
-		if int(f.get("level", 1)) <= 1:
-			names.append(UiText.name_of(f.get("name", {"ko": str(f["id"]), "en": str(f["id"])})))
-	return " · ".join(names)
-
-
 # ---------- 단계별 창 ----------
 
 func _page_origin() -> void:
@@ -620,10 +628,10 @@ func _page_species() -> void:
 	_text(T("크기 %s · 속도 %d칸 · 암시야 %d칸", "Size %s · Speed %d tiles · Darkvision %d tiles") % [
 		{"medium": T("보통", "Medium"), "small": T("작음", "Small")}.get(str(sp.get("size", "medium")), str(sp.get("size", ""))),
 		int(sp.get("speed_tiles", 6)), int(sp.get("darkvision_tiles", 0))], 12, S.TEXT_DIM)
-	var fn := _feature_names(sp)
-	if fn != "":
+	var fk := SkillChips.feature_keys(sp)
+	if not fk.is_empty():
 		_sub(T("종족 특성", "Racial Traits"))
-		_text(fn, 12)
+		_panel_body.add_child(SkillChips.row(self, fk, true))
 
 
 func _page_lineage() -> void:
@@ -640,9 +648,9 @@ func _page_lineage() -> void:
 		var le := RulesDB.get_entry("species", str(model.spec.get("lineage", "")))
 		if not le.is_empty():
 			_sub(UiText.name_of(le["name"]))
-			var fn := _feature_names(le)
-			if fn != "":
-				_text(fn, 12)
+			var fk := SkillChips.feature_keys(le)
+			if not fk.is_empty():
+				_panel_body.add_child(SkillChips.row(self, fk, true))
 	for f: Dictionary in model.species_choices():
 		var fid := str(f["id"])
 		if not model.spec.has(fid):
@@ -684,10 +692,10 @@ func _page_class() -> void:
 	var prim: Array = (cls.get("primary", []) as Array).map(func(a: String) -> String: return _tn(ABIL[a]) if ABIL.has(a) else a)
 	var saves: Array = (cls.get("saves", []) as Array).map(func(a: String) -> String: return _tn(ABIL[a]) if ABIL.has(a) else a)
 	_text(T("생명 주사위 d%d · 주 능력 %s · 내성 %s", "Hit die d%d · Primary %s · Saves %s") % [int(cls.get("hit_die", 8)), ", ".join(prim), ", ".join(saves)], 12, S.TEXT_DIM)
-	var fn := _feature_names(cls)
-	if fn != "":
+	var fk := SkillChips.feature_keys(cls)
+	if not fk.is_empty():
 		_sub(T("직업 특성", "Class Features"))
-		_text(fn, 12)
+		_panel_body.add_child(SkillChips.row(self, fk, true))
 
 
 func _page_subclass() -> void:
@@ -707,9 +715,9 @@ func _page_subclass() -> void:
 		for sc: Dictionary in subs:
 			if str(sc["id"]) == str(model.spec["subclass"]):
 				_sub(UiText.name_of(sc["name"]))
-				var fn := _feature_names(sc)
-				if fn != "":
-					_text(fn, 12)
+				var fk := SkillChips.feature_keys(sc)
+				if not fk.is_empty():
+					_panel_body.add_child(SkillChips.row(self, fk, true))
 	for f: Dictionary in model.class_choices():
 		var cfid := str(f["id"])
 		if not str(model.spec.get(cfid, "")) in f["choices"]:
@@ -866,7 +874,7 @@ func _page_spells() -> void:
 	for sp: String in _info.get("spells", []):
 		var e := RulesDB.get_entry("spell", sp)
 		var lv := int(e.get("level", 0))
-		g.add_child(_card(_glyph_icon("spell:" + sp), UiText.name_of(e.get("name", {"ko": sp, "en": sp})), false, func() -> void: pass, 66.0,
+		g.add_child(_card(_glyph_icon("spell:" + sp), UiText.name_of(e.get("name", {"ko": sp, "en": sp})), false, func() -> void: InfoCard.popup(self, InfoCard.from_action({}, null, "spell:" + sp)), 66.0,
 			"%s — %s" % [UiText.name_of(e.get("name", {"ko": sp, "en": sp})), T("소마법", "Cantrip") if lv == 0 else T("%d레벨", "Level %d") % lv]))
 
 
@@ -1013,16 +1021,7 @@ func _build_right() -> void:
 	var spells: Array = _info.get("spells", [])
 	if not spells.is_empty():
 		_right_box.add_child(S.section(T("주문", "Spells"), 14))
-		var sg := HFlowContainer.new()
-		sg.add_theme_constant_override("h_separation", 3)
-		sg.add_theme_constant_override("v_separation", 3)
-		_right_box.add_child(sg)
-		for sp: String in spells.slice(0, 12):
-			var ic := _glyph_icon("spell:" + sp)
-			ic.custom_minimum_size = Vector2(34, 34)
-			ic.mouse_filter = Control.MOUSE_FILTER_STOP
-			ic.tooltip_text = UiText.name_of(RulesDB.get_entry("spell", sp).get("name", {"ko": sp, "en": sp}))
-			sg.add_child(ic)
+		_right_box.add_child(SkillChips.row(self, spells.slice(0, 12).map(func(sp: String) -> String: return "spell:" + sp)))
 	_right_box.add_child(S.section(T("숙련", "Proficiencies"), 14))
 	var skills: Array = (RulesDB.get_entry("background", str(model.spec["background"])).get("skills", []) as Array).duplicate()
 	skills.append_array(model.spec["skills"])
@@ -1042,10 +1041,4 @@ func _build_right() -> void:
 	var feats: Array = _info.get("features", [])
 	if not feats.is_empty():
 		_right_box.add_child(S.section(T("특성", "Features"), 14))
-		var fl := Label.new()
-		fl.text = " · ".join(feats.slice(0, 14))
-		fl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		fl.custom_minimum_size = Vector2(260, 0)
-		fl.add_theme_font_size_override("font_size", 12)
-		fl.add_theme_color_override("font_color", S.TEXT_DIM)
-		_right_box.add_child(fl)
+		_right_box.add_child(SkillChips.row(self, feats.slice(0, 14)))

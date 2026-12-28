@@ -1196,8 +1196,8 @@
         "en": "Deepened Pact: Chain"
       },
       "desc": {
-        "ko": "사역마가 더 강해진다(표시만 — 사역마 추가 공격은 아직).",
-        "en": "Your familiar grows stronger (display only — familiar extra attack not yet implemented)."
+        "ko": "사역마가 한 턴에 두 번 공격한다.",
+        "en": "Your familiar attacks twice on its turn."
       },
       "glyph": "chains",
       "source": "original"

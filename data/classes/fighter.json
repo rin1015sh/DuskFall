@@ -169,6 +169,10 @@
     },
     {
       "id": "extra_attack",
+      "desc": {
+        "ko": "공격 행동 한 번에 무기를 두 번 휘두른다.",
+        "en": "Attack twice when you take the Attack action."
+      },
       "name": {
         "ko": "추가 공격",
         "en": "Extra Attack"
@@ -398,6 +402,10 @@
         },
         {
           "id": "curving_shot",
+          "desc": {
+            "ko": "원거리 공격이 빗나가면 보너스 행동으로 화살의 방향을 틀어 가까운 다른 적을 맞힌다.",
+            "en": "When a ranged attack misses, bend it toward another nearby foe as a bonus action."
+          },
           "name": {
             "ko": "휘는 화살",
             "en": "Curving Shot"
@@ -629,6 +637,11 @@
     ]
   },
   "glyph": "sword",
+  "show": [
+    {"anim": "attack_slash", "fx": [{"id": "slash", "at": "front", "t": 0.24}]},
+    {"anim": "attack_slash_b", "fx": [{"id": "slash", "at": "front", "t": 0.2}]},
+    {"anim": "attack_thrust", "secs": 0.8, "fx": [{"id": "thrust", "at": "front", "t": 0.24}, {"id": "hit", "at": "front", "t": 0.3}]}
+  ],
   "summary": {
     "ko": "무기와 갑옷을 가장 잘 다루는 전투 전문가. 한 차례에 더 많이 움직인다.",
     "en": "A master of weapons and armour who presses on when others falter."

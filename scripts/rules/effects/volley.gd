@@ -1,6 +1,7 @@
 extends "res://scripts/rules/effect_script.gd"
 ## 일제 사격(사냥꾼 11레벨, BG3): 행동, 원거리 무기 사거리 안 칸 — 그 칸 2칸(3m) 안 아군 아닌 생물마다 원거리 무기 공격(따로 굴림).
 ## 소용돌이 공격(whirlwind 기능 값): 1칸 안 적마다 근접 무기 공격.
+const StrikeArea := preload("res://scripts/rules/strike_area.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
 
 
@@ -25,14 +26,7 @@ func apply(ctx: Dictionary) -> Dictionary:
 			return {"ok": false, "reason": "칸을 골라야 한다"}
 	if c.active_set != set_name:
 		Combat.switch_weapon_set(c)
-	var foes: Array = []
-	for o: Node in grid.creatures():
-		if o == c or o.dead:
-			continue
-		if whirl and o.is_hostile_to(c) and grid.distance_between(c, o) <= 1:
-			foes.append(o)
-		elif not whirl and o.is_hostile_to(c) and grid.distance(center, grid.cell_of(o)) <= 2:
-			foes.append(o)
+	var foes: Array = StrikeArea._burst(grid, c, center, 1 if whirl else 2, whirl)["foes"]
 	if foes.is_empty():
 		return {"ok": false, "reason": "대상이 없다"}
 	var hits := 0

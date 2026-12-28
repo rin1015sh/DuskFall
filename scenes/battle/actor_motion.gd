@@ -8,7 +8,7 @@ const GAITS := ["walk", "run", "sneak", "walk_carry"]
 const RUN_FROM := 3.0  # 이 빠르기(칸/초, 보통 체형)부터 달린다
 const WALK_BELOW := 2.4
 ## 맞을 때 끊어도 되는 동작(공격·시전 중에는 피격 동작으로 끊지 않는다)
-const CALM := ["idle", "walk", "run", "sneak", "stop", "weary", "stunned", "frightened"]
+const CALM := ["idle", "walk", "run", "sneak", "sneak_idle", "stop", "weary", "stunned", "frightened"]
 ## 피해 종류 → 피격 몸짓
 const HIT_BY_TYPE := {"lightning": "hit_shock", "fire": "hit_burn", "cold": "hit_chill", "poison": "hit_retch", "acid": "hit_burn", "necrotic": "hit_retch",
 	"psychic": "hit_mind", "thunder": "hit_heavy", "force": "hit_heavy"}
@@ -35,7 +35,7 @@ static func lying(rig: Node) -> bool:
 # ---------- 이동 ----------
 
 ## 한 걸음 고리(length)에 나아가는 거리(칸, 보통 체형) — 디딘 발이 지나가는 거리에서 셈. 다리 길이·생물 크기에 비례
-const STRIDE := {"walk": 1.27, "run": 2.57, "sneak": 1.35, "walk_carry": 1.27}
+const STRIDE := {"walk": 1.27, "run": 2.57, "sneak": 1.1, "walk_carry": 1.27}
 
 
 static func leg_scale(rig: Node) -> float:

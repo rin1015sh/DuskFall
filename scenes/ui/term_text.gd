@@ -19,19 +19,16 @@ static func make(t: String = "", size: int = 14, col: Color = Color(0, 0, 0, 0),
 	return r
 
 
-## 글이 아닌 것(상태 칩·주문 칸): 살펴보기 모드에서 누르면 그 키의 풀이를 연다(모드가 아니면 원래 동작).
+## 글이 아닌 것(상태 칩): 누르면 바로 그 키의 풀이를 연다(단추면 살펴보기 모드에서만 — 원래 동작이 있으니).
 static func attach(ctl: Control, key: String) -> void:
 	ctl.gui_input.connect(func(ev: InputEvent) -> void:
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 			var ti: Node = inspector()
-			if ti != null and ti.active:
+			if ti != null and (ti.active or not ctl is BaseButton):
 				ti.open(key, null)
 				ctl.accept_event())
 	if ctl.mouse_filter == Control.MOUSE_FILTER_IGNORE:
 		ctl.mouse_filter = Control.MOUSE_FILTER_PASS
-	var ti2: Node = inspector()
-	if ti2 != null:
-		ti2.register(ctl)
 
 
 func _init() -> void:

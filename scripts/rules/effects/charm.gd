@@ -11,8 +11,9 @@ func is_implemented() -> bool:
 
 func apply(ctx: Dictionary) -> Dictionary:
 	var t := U.target(ctx)
-	if t == null or t.creature_type != "humanoid":
-		return {"ok": false, "reason": "휴머노이드만"}
+	var types: Array = ctx["spell"].get("target_types", ["humanoid"])  # 인간형 매혹·동물 친화
+	if t == null or not str(t.creature_type) in types or ("beast" in types and int(t.abilities.get("int", 10)) > 3):
+		return {"ok": false, "reason": "매혹할 수 없는 대상"}
 	var fighting: bool = ctx["world"].get("turns") != null and ctx["world"]["turns"].in_combat
 	var s := Resolver.saving_throw(t, "wis", U.dc(ctx), {"advantage": ["싸우는 중"] if fighting else []})
 	if s["success"]:

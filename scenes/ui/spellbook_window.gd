@@ -5,6 +5,7 @@ extends Control
 
 const S := preload("res://scenes/ui/ui_style.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
+const InfoCard := preload("res://scenes/ui/info_card.gd")
 const ActionIcons := preload("res://scenes/ui/action_icons.gd")
 const SpellPrep := preload("res://scripts/rules/spell_prep.gd")
 
@@ -94,6 +95,7 @@ func show_for(w: Dictionary, c: Node) -> void:
 	creature = c
 	_rebuild()
 	visible = c != null
+	InfoCard.side_card(self, {})
 
 
 func _rebuild(note: String = "") -> void:
@@ -209,7 +211,7 @@ func _slot(sid: String, toggles: bool, cid: String = "", prepared: Array = []) -
 	if bool(sp.get("cast", {}).get("ritual", false)):
 		tip += " · " + UiText.t("ritual")
 	p.tooltip_text = tip
-	load("res://scenes/ui/term_text.gd").attach(p, "spell:" + sid)  # 살펴보기: 누르면 주문 풀이
+	p.pressed.connect(func() -> void: InfoCard.side_card(self, InfoCard.from_action(world, c, "spell:" + sid)))  # 창 옆 설명 카드
 	# 즐겨찾기 별(오른쪽 위 작은 단추 — 터치도 된다): 단축 막대에서 맨 앞, 주문서 '즐겨찾기' 거르기
 	var star := Button.new()
 	var fav_on: bool = sid in Actions.favorites(c)

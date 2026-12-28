@@ -74,11 +74,13 @@ static func _make(r: Node, p: Node3D, id: String) -> void:
 		"cards":
 			for i in 3:
 				r._box(p, Vector3(1.8, 0.4, 2.8), r._mat(Color("#e8dcc0"), 0, Rig.K.CLOTH), Vector3(-1.4 + i * 1.4, -0.6, 1.8), Vector3(0, -16.0 + i * 16.0, 0))
-		"lute":
-			r._ball(p, 4.2, wood, Vector3(-3.0, -3.0, 0.6), Vector3(1.15, 0.9, 0.5))
-			r._ball(p, 1.1, dark, Vector3(-2.6, -2.8, 2.6), Vector3(1, 1, 0.5))
-			r._box(p, Vector3(10.0, 1.3, 1.0), dark, Vector3(5.6, 0.6, 1.0), Vector3(0, 0, 22))
-			r._box(p, Vector3(2.0, 1.8, 1.4), wood, Vector3(10.4, 2.6, 0.6), Vector3(0, 0, 22))
+		"lute":  # 몸통은 배 앞, 목은 왼손 위로 — 두 팔에 가리지 않게 앞으로 내고 크게(2026-12-28)
+			var pale: Material = r._mat(Color("#c08a4a"), 0, Rig.K.WOOD)
+			r._ball(p, 6.4, wood, Vector3(-4.0, -4.5, 2.6), Vector3(1.2, 1.0, 0.45))
+			r._ball(p, 5.6, pale, Vector3(-4.0, -4.5, 3.6), Vector3(1.2, 1.0, 0.4))
+			r._ball(p, 1.7, dark, Vector3(-2.6, -3.9, 5.8), Vector3(1, 1, 0.4))
+			r._box(p, Vector3(13.0, 1.8, 1.4), dark, Vector3(7.4, 0.9, 4.4), Vector3(0, 0, 26))
+			r._box(p, Vector3(3.0, 2.8, 1.8), wood, Vector3(14.0, 4.2, 4.0), Vector3(0, 0, 26))
 		"crate":
 			r._box(p, Vector3(11.0, 8.4, 7.6), wood, Vector3(0, -1.6, 2.2))
 			for y: float in [-5.2, 2.0]:

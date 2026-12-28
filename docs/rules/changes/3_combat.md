@@ -517,3 +517,8 @@ AI도 층 연결(계단·사다리·동굴 입구)을 써서 다른 층의 상�
 - **새 상태**: 녹슮·느려짐·몸속에 갇힘·물에 갇힘·굳어 감·피를 빨림·노래에 홀림·독기에 뒤틀림·힘이 빠져나감·썩는 저주 — `data/rules/conditions.json`. '둔화'는 주문의 것이라 이동만 줄이는 것은 `time_drag`로 갈랐다
 - 이유: 사용자 요청 "아직 구현 안 된 것들이랑 버그 수정", "몬스터 수가 139면 적지 않나". 수치는 SRD 5.2.1. 석화 10턴과 히드라의 머리는 **자체 결정**
 - 반영: `scripts/rules/{combat_monster,monster_traits,monster_tricks,monster_factory}.gd`, `tests/test_monsters.gd`·`test_combat_actions.gd`
+
+### 2026-12-28 · 관련 단계 3 (여럿을 치는 무기 행동의 범위)
+- 휩쓸기·소용돌이·관통·일제 사격·직선 장비 동작은 미리보기에서 칸과 맞는 대상 수를 보인다. 칠한 칸 = 맞는 칸(같은 함수)
+- 소용돌이 공격도 누르자마자 쓰지 않고 미리보기 → 확정을 거친다
+- 이유: 사용자 요청 "근접 범위 공격도 공격범위 사거리 뜨는지 확인". 반영: `scripts/rules/strike_area.gd`, `scenes/battle/aim_range.gd`, `tests/test_strike_area.gd`

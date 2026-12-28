@@ -131,3 +131,7 @@
 
 - `scenes/ui/game_settings.gd`: `brightness`(0.5 = 만든 그대로) → `gamma()`가 pixel_post 셰이더 `user_gamma`로(맵 화면만, UI는 그대로). `text_size`(0~1) → `reading_px()`가 대화·편지·일지·자막 글자를 1.3배까지.
 - 게임 도중에는 저장 창 아래 '설정'으로 연다(`save_window.open(…, in_game=true)`). 패널은 메인 메뉴와 같은 `menu_panels.options`이고, 열려 있는 동안 저장 목록은 숨긴다. 시험 tests/test_game_settings.gd.
+- 스킬 아이콘·설명 카드(2026-12-28): 그림은 `scenes/ui/action_icons.gd`가 구운 그림판(assets/icons/skills.png)에서 키로 찾는다(`spell:`·`feature:`·`feat:`·`option:<묶음>:<값>`·행동 id). 새 스킬 = recipes.txt 한 줄 뒤 다시 굽기.
+  누르면 설명: `InfoCard.clickable(칸, host, world, c, 키)`(뜬 카드)·`side_card`(창 옆 카드), 생물이 없는 화면은 world {}·c null. 아이콘 줄은 `scenes/ui/skill_chips.gd`. 전투·탐험 카드는 scene_hud `peek(키)`(대상을 고르지 않는 스킬은 5초), 자리는 왼쪽 아래. 오른쪽 위 흐린 큰 그림은 `skill_ghost.gd`.
+  살펴보기 단추는 메타 `inspect_card`를 단 카드가 보일 때만 그 위에 뜬다 — 새 카드를 만들면 이 메타를 단다.
+- 범위·사거리 표시(2026-12-28): 무기로 여럿을 치는 행동의 칸은 `scripts/rules/strike_area.gd`(미리보기 = 실행), 사거리 둘레는 `scenes/battle/aim_range.gd`.

@@ -522,7 +522,7 @@ func sync() -> void:
 		elif not lying and Motion.lying(_rig):
 			_rig.play("rise")
 		if not held:  # 상태 자세(넘어짐·기절·공포·지침 — 한 번 동작이 끝나면 이 자세로 돌아간다)
-			var rest := pose_name if pose_name != "" and _has_anim(pose_name) else "idle"
+			var rest := pose_name if pose_name != "" and _has_anim(pose_name) else ("sneak_idle" if creature.sneaking and _has_anim("sneak_idle") else "idle")  # 숨어 멈추면 몸을 낮춘 채
 			if rest != _rig.rest_anim:
 				var was: String = _rig.rest_anim
 				_rig.rest_anim = rest
@@ -651,7 +651,7 @@ func _place_sprite() -> void:
 			_rig.play(Motion.gait_name(self))
 		elif _rig.anim in Motion.GAITS:
 			_move_speed = 0.0
-			_rig.play("stop" if _rig.anim == "run" and _has_anim("stop") else "idle")
+			_rig.play("stop" if _rig.anim == "run" and _has_anim("stop") else str(_rig.rest_anim if "rest_anim" in _rig else "idle"))
 	elif _sheet:
 		var col: int = WALK_CYCLE[int(_walk_t * WALK_FPS) % WALK_CYCLE.size()] if is_moving() else 2
 		sprite.region_rect = Rect2(Vector2(FRAME.x * col, FRAME.y * preload("res://scenes/battle/facing8.gd").to4(facing)), Vector2(FRAME))

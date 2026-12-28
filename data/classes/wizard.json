@@ -1154,6 +1154,10 @@
   "source": "SRD 5.2.1",
   "multiclass": {},
   "glyph": "book",
+  "show": [
+    {"anim": "cast_ward", "secs": 1.1, "fx": [{"id": "shield", "at": "foot", "t": 0.2, "secs": 1.0}, {"id": "motes_arcane", "at": "chest", "t": 0.1}]},
+    {"anim": "cast_point", "secs": 1.3, "fx": [{"id": "st_glow_arcane", "at": "foot", "secs": 1.2, "back": true}, {"id": "area_arcane", "at": "front", "t": 0.3, "scale": 0.45}]}
+  ],
   "summary": {
     "ko": "책으로 마법을 공부하는 학자. 가장 많은 주문을 익힌다.",
     "en": "A scholar of arcane lore with the widest choice of spells."

@@ -28,6 +28,12 @@ static func take_turn(world: Dictionary, c: Node) -> void:
 static func _take_turn(world: Dictionary, c: Node) -> void:
 	if c.dead or c.is_down() or c.has_flag("cannot_act") or c.get_meta("yielding", false):
 		return  # yielding: 무기를 내리고 물러날 차례를 기다린다(retreat.gd)
+	if c.has_condition("confused"):  # 혼란: 절반은 멍하니 턴을 보내고, 절반은 가장 가까운 아무나 친다
+		if Dice.die(20) > 10:
+			_maddened_turn(world, c)
+		else:
+			Dice.log_text("%s: 멍하니 서 있다" % c.label())
+		return
 	if c.has_condition("maddened"):
 		_maddened_turn(world, c)
 		return

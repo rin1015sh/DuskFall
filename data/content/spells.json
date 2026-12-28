@@ -9,6 +9,10 @@
         "ko": "산성 화살",
         "en": "Acid Arrow"
       },
+      "desc": {
+        "ko": "초록빛 산 화살을 쏘아 한 명을 녹인다.",
+        "en": "Loose an arrow of green acid that eats into one target."
+      },
       "level": 2,
       "school": "evocation",
       "classes": [
@@ -66,6 +70,10 @@
       "name": {
         "ko": "산성 거품",
         "en": "Acid Splash"
+      },
+      "desc": {
+        "ko": "산 방울을 터뜨려 붙어 선 적들까지 함께 태운다.",
+        "en": "Burst a bubble of acid that burns everyone standing close together."
       },
       "level": 0,
       "school": "evocation",
@@ -135,6 +143,10 @@
       "name": {
         "ko": "지원",
         "en": "Aid"
+      },
+      "desc": {
+        "ko": "곁의 아군을 북돋운다. 긴 휴식까지 최대 HP가 오르고 그만큼 회복한다.",
+        "en": "Steel your nearby allies. Their hit point maximum rises until a long rest, and they heal by the same amount."
       },
       "level": 2,
       "school": "abjuration",
@@ -283,6 +295,10 @@
         "ko": "망자 조종",
         "en": "Animate Dead"
       },
+      "desc": {
+        "ko": "시체를 좀비로 일으킨다. 시체가 없으면 해골이 나온다. 긴 휴식까지 곁에서 싸운다.",
+        "en": "Raise a corpse as a zombie, or a skeleton if none is near. It fights for you until a long rest."
+      },
       "level": 3,
       "school": "necromancy",
       "classes": [
@@ -332,6 +348,10 @@
       "name": {
         "ko": "비전 자물쇠",
         "en": "Arcane Lock"
+      },
+      "desc": {
+        "ko": "문이나 상자를 마법으로 잠근다. 따기가 훨씬 어려워진다.",
+        "en": "Seal a door or chest with magic, making it far harder to pick."
       },
       "level": 2,
       "school": "abjuration",
@@ -462,6 +482,10 @@
         "ko": "액운",
         "en": "Bane"
       },
+      "desc": {
+        "ko": "적들의 손을 떨리게 한다. 공격과 내성 굴림에서 1d4를 뺀다.",
+        "en": "Your foes falter. They subtract 1d4 from attack rolls and saving throws."
+      },
       "level": 1,
       "school": "enchantment",
       "classes": [
@@ -530,6 +554,10 @@
         "ko": "희망의 등불",
         "en": "Beacon of Hope"
       },
+      "desc": {
+        "ko": "아군에게 희망을 불어넣는다. 받는 회복이 언제나 가장 큰 값이 되고 지혜 내성과 죽음 내성이 유리해진다.",
+        "en": "Fill your allies with hope. Healing they receive is always maximised, and they gain advantage on Wisdom and death saves."
+      },
       "level": 3,
       "school": "abjuration",
       "classes": [
@@ -571,6 +599,10 @@
       "name": {
         "ko": "저주 부여",
         "en": "Bestow Curse"
+      },
+      "desc": {
+        "ko": "닿은 상대에게 저주를 하나 골라 건다. 능력을 꺾거나, 손을 멎게 하거나, 때릴 때마다 더 아프게 한다.",
+        "en": "Lay a curse of your choice on a creature you touch: weaken an ability, stay its hand, or make your blows bite deeper."
       },
       "level": 3,
       "school": "necromancy",
@@ -666,6 +698,10 @@
         "ko": "축복",
         "en": "Bless"
       },
+      "desc": {
+        "ko": "아군들이 공격과 내성 굴림에 1d4를 더한다.",
+        "en": "Your allies add 1d4 to attack rolls and saving throws."
+      },
       "level": 1,
       "school": "enchantment",
       "classes": [
@@ -728,6 +764,10 @@
       "name": {
         "ko": "실명/난청",
         "en": "Blindness/Deafness"
+      },
+      "desc": {
+        "ko": "한 명의 눈을 멀게 한다. 보지 못하는 동안 빗맞히고 쉽게 맞는다.",
+        "en": "Strike a creature blind. It misses more and is easier to hit."
       },
       "level": 2,
       "school": "transmutation",
@@ -793,6 +833,10 @@
         "ko": "점멸",
         "en": "Blink"
       },
+      "desc": {
+        "ko": "턴이 끝날 때마다 다른 차원으로 사라질 수 있다. 사라진 동안에는 아무도 건드리지 못한다.",
+        "en": "At the end of each turn you may slip into another plane, where nothing can touch you."
+      },
       "level": 3,
       "school": "transmutation",
       "classes": [
@@ -836,6 +880,10 @@
       "name": {
         "ko": "잔상",
         "en": "Blur"
+      },
+      "desc": {
+        "ko": "몸이 흐릿하게 번져 보인다. 나를 노리는 공격이 불리해진다.",
+        "en": "Your outline smears and wavers. Attacks against you have disadvantage."
       },
       "level": 2,
       "school": "illusion",
@@ -885,8 +933,12 @@
     {
       "id": "burning_hands",
       "name": {
-        "ko": "불타는 손길길",
+        "ko": "불타는 손길",
         "en": "Burning Hands"
+      },
+      "desc": {
+        "ko": "두 손에서 불길을 부채꼴로 뿜는다. 기름과 마른 풀에 불이 붙는다.",
+        "en": "A sheet of flame fans from your hands, igniting oil and dry brush."
       },
       "level": 1,
       "school": "evocation",
@@ -967,6 +1019,10 @@
         "ko": "평정심",
         "en": "Calm Emotions"
       },
+      "desc": {
+        "ko": "끓어오른 마음을 가라앉힌다. 공포와 매혹이 풀리고, 적의를 잠시 거둔다.",
+        "en": "Quiet raging hearts. Fear and charm fade, and hostility cools for a while."
+      },
       "level": 2,
       "school": "enchantment",
       "classes": [
@@ -1021,6 +1077,10 @@
       "name": {
         "ko": "인간형 매혹",
         "en": "Charm Person"
+      },
+      "desc": {
+        "ko": "인간형 하나가 나를 벗으로 여긴다. 나를 공격하지 못하며, 다치면 정신을 차린다.",
+        "en": "A humanoid takes you for a friend and cannot attack you. Harm breaks the spell."
       },
       "level": 1,
       "school": "enchantment",
@@ -1080,13 +1140,91 @@
       "icon": {
         "glyph": "heart",
         "family": "enchantment"
-      }
+      },
+      "target_types": [
+        "humanoid"
+      ]
+    },
+    {
+      "id": "animal_friendship",
+      "name": {
+        "ko": "동물 친화",
+        "en": "Animal Friendship"
+      },
+      "desc": {
+        "ko": "짐승 하나를 달랜다. 나와 일행을 해치지 않으며, 다치게 하면 풀린다.",
+        "en": "Soothe a beast so it means you no harm. Hurting it ends the spell."
+      },
+      "level": 1,
+      "school": "enchantment",
+      "classes": [
+        "bard",
+        "druid",
+        "ranger"
+      ],
+      "granted_by": [],
+      "cast": {
+        "cost": "action",
+        "ritual": false,
+        "explore_only": false
+      },
+      "range": {
+        "type": "tiles",
+        "tiles": 12
+      },
+      "area": null,
+      "duration": {
+        "type": "turns",
+        "turns": 10
+      },
+      "concentration": false,
+      "components": {
+        "verbal": true,
+        "somatic": true,
+        "material_cost_gp": 0,
+        "consumed": false
+      },
+      "effects": {
+        "check": {
+          "type": "save",
+          "ability": "wis",
+          "dc": "spell"
+        },
+        "fail": [
+          {
+            "type": "apply_condition",
+            "id": "charmed"
+          }
+        ],
+        "success": []
+      },
+      "script": "charm",
+      "upcast": {
+        "per_slot_level": {
+          "extra_targets": 1
+        }
+      },
+      "game_status": "included",
+      "notes_ko": "BG3 수치: 야수(지능 3 이하) 지혜 내성 실패 → 10턴 매혹, 피해를 받으면 해제",
+      "review": false,
+      "source": "SRD 5.2.1",
+      "icon": {
+        "glyph": "paw",
+        "family": "nature"
+      },
+      "target_types": [
+        "beast"
+      ]
     },
     {
       "id": "chill_touch",
       "name": {
         "ko": "냉기의 손길",
         "en": "Chill Touch"
+      },
+      "desc": {
+        "ko": "무덤처럼 찬 손이 멀리서 움켜쥔다. 맞은 상대는 한 턴 동안 회복하지 못한다.",
+        "en": "A grave-cold hand grips from afar. The target cannot regain hit points for a turn."
       },
       "level": 0,
       "school": "necromancy",
@@ -1157,6 +1295,10 @@
       "name": {
         "ko": "오색 보주",
         "en": "Chromatic Orb"
+      },
+      "desc": {
+        "ko": "화염, 냉기, 번개, 산성, 독, 천둥 가운데 고른 원소를 구슬로 던진다. 맞은 자리에 그 원소가 남기도 한다.",
+        "en": "Hurl a sphere of fire, cold, lightning, acid, poison or thunder. It may leave its element behind where it lands."
       },
       "level": 1,
       "school": "evocation",
@@ -1300,6 +1442,10 @@
         "ko": "색채 분사",
         "en": "Color Spray"
       },
+      "desc": {
+        "ko": "눈부신 색을 쏟아 HP가 낮은 적부터 눈을 멀게 한다. 내성을 굴리지 않는다.",
+        "en": "Spill dazzling colour that blinds the weakest foes first, with no saving throw."
+      },
       "level": 1,
       "school": "illusion",
       "classes": [
@@ -1359,6 +1505,10 @@
       "name": {
         "ko": "명령",
         "en": "Command"
+      },
+      "desc": {
+        "ko": "한마디로 명령한다. 엎드리게 하거나 그 자리에 멈춰 세운다.",
+        "en": "Speak a single word: the target drops to the ground or stops where it stands."
       },
       "level": 1,
       "school": "enchantment",
@@ -1546,6 +1696,10 @@
         "ko": "주문 방해",
         "en": "Counterspell"
       },
+      "desc": {
+        "ko": "누군가 주문을 욀 때 반응으로 끊는다. 더 높은 주문은 판정에 성공해야 끊긴다.",
+        "en": "React to a spell being cast and break it. Stronger spells require a check."
+      },
       "level": 3,
       "school": "abjuration",
       "classes": [
@@ -1643,6 +1797,10 @@
         "ko": "물 생성 또는 제거",
         "en": "Create or Destroy Water"
       },
+      "desc": {
+        "ko": "물을 쏟아 불을 끄거나, 고인 물을 없앤다. 젖은 자리에는 번개와 냉기가 더 잘 듣는다.",
+        "en": "Pour out water to douse fire, or dry it up. Lightning and cold bite harder where it is wet."
+      },
       "level": 1,
       "school": "transmutation",
       "classes": [
@@ -1703,6 +1861,10 @@
         "ko": "상처 치료",
         "en": "Cure Wounds"
       },
+      "desc": {
+        "ko": "손을 얹어 상처를 아물게 한다.",
+        "en": "Lay a hand on a wound and close it."
+      },
       "level": 1,
       "school": "abjuration",
       "classes": [
@@ -1761,6 +1923,10 @@
         "ko": "춤추는 빛",
         "en": "Dancing Lights"
       },
+      "desc": {
+        "ko": "작은 빛 네 개를 띄워 어둠을 밝힌다.",
+        "en": "Set four small lights drifting to push back the dark."
+      },
       "level": 0,
       "school": "illusion",
       "classes": [
@@ -1818,6 +1984,10 @@
       "name": {
         "ko": "어둠",
         "en": "Darkness"
+      },
+      "desc": {
+        "ko": "아무도 꿰뚫어 보지 못하는 어둠을 편다. 어둠 너머로는 쏠 수도 없다.",
+        "en": "Spread a darkness no eye can pierce. Nothing can be aimed through it."
       },
       "level": 2,
       "school": "evocation",
@@ -1879,6 +2049,10 @@
         "ko": "암시야",
         "en": "Darkvision"
       },
+      "desc": {
+        "ko": "만진 생물이 긴 휴식까지 어둠 속을 본다.",
+        "en": "A creature you touch can see in the dark until a long rest."
+      },
       "level": 2,
       "school": "transmutation",
       "classes": [
@@ -1930,6 +2104,10 @@
       "name": {
         "ko": "햇빛",
         "en": "Daylight"
+      },
+      "desc": {
+        "ko": "한낮 같은 빛을 띄운다. 마법으로 만든 어둠도 걷힌다.",
+        "en": "Raise a light like high noon that scatters even magical darkness."
       },
       "level": 3,
       "school": "evocation",
@@ -2131,6 +2309,10 @@
         "ko": "생각 탐지",
         "en": "Detect Thoughts"
       },
+      "desc": {
+        "ko": "상대의 속마음을 엿듣는다. 대화에서 숨긴 생각을 짚을 수 있다.",
+        "en": "Listen in on a mind. You can call out hidden thoughts in conversation."
+      },
       "level": 2,
       "school": "divination",
       "classes": [
@@ -2185,6 +2367,10 @@
       "name": {
         "ko": "변장",
         "en": "Disguise Self"
+      },
+      "desc": {
+        "ko": "다른 사람의 모습으로 꾸민다. 도둑질을 들켜도 누구인지 알아보지 못한다.",
+        "en": "Wear another face. Even if a theft is seen, no one knows it was you."
       },
       "level": 1,
       "school": "illusion",
@@ -2437,6 +2623,10 @@
         "ko": "능력 강화",
         "en": "Enhance Ability"
       },
+      "desc": {
+        "ko": "고른 능력 하나의 판정이 유리해진다.",
+        "en": "The creature has advantage on checks with one ability you choose."
+      },
       "level": 2,
       "school": "transmutation",
       "classes": [
@@ -2544,6 +2734,10 @@
         "ko": "확대/축소",
         "en": "Enlarge/Reduce"
       },
+      "desc": {
+        "ko": "몸집을 키우거나 줄인다. 커지면 무기가 묵직해지고, 작아지면 힘이 빠진다.",
+        "en": "Make a creature larger or smaller. Bigger hits harder; smaller hits softer."
+      },
       "level": 2,
       "school": "transmutation",
       "classes": [
@@ -2625,6 +2819,10 @@
         "ko": "신속 후퇴",
         "en": "Expeditious Retreat"
       },
+      "desc": {
+        "ko": "발걸음이 가벼워져 질주를 보너스 행동으로 할 수 있다.",
+        "en": "Your feet quicken. You can dash as a bonus action."
+      },
       "level": 1,
       "school": "transmutation",
       "classes": [
@@ -2675,6 +2873,10 @@
       "name": {
         "ko": "요정불",
         "en": "Faerie Fire"
+      },
+      "desc": {
+        "ko": "빛나는 윤곽을 입힌다. 숨거나 투명해질 수 없고, 맞히기 쉬워진다.",
+        "en": "Outline creatures in light. They cannot hide or stay invisible, and attacks against them have advantage."
       },
       "level": 1,
       "school": "evocation",
@@ -2739,6 +2941,10 @@
         "ko": "거짓 목숨",
         "en": "False Life"
       },
+      "desc": {
+        "ko": "거짓 생기를 둘러 임시 HP를 얻는다.",
+        "en": "Wrap yourself in borrowed vitality and gain temporary hit points."
+      },
       "level": 1,
       "school": "necromancy",
       "classes": [
@@ -2793,6 +2999,10 @@
       "name": {
         "ko": "공포",
         "en": "Fear"
+      },
+      "desc": {
+        "ko": "가장 두려운 것을 보여 준다. 적들이 쥔 것을 떨구고 얼어붙는다.",
+        "en": "Show foes what they dread most. They drop what they hold and freeze in terror."
       },
       "level": 3,
       "school": "illusion",
@@ -2856,6 +3066,10 @@
         "ko": "깃털 낙하",
         "en": "Feather Fall"
       },
+      "desc": {
+        "ko": "곁의 아군이 깃털처럼 내려앉는다. 떨어져도 다치지 않는다.",
+        "en": "Your companions drift down like feathers and take no falling damage."
+      },
       "level": 1,
       "school": "transmutation",
       "classes": [
@@ -2912,6 +3126,10 @@
       "name": {
         "ko": "소환수 찾기",
         "en": "Find Familiar"
+      },
+      "desc": {
+        "ko": "작은 영을 불러 사역마로 삼는다. 앞서 살피고 싸움을 돕는다.",
+        "en": "Call a small spirit as a familiar to scout ahead and help in a fight."
       },
       "level": 1,
       "school": "conjuration",
@@ -3001,6 +3219,10 @@
         "ko": "화염살",
         "en": "Fire Bolt"
       },
+      "desc": {
+        "ko": "불덩이 하나를 던진다. 타는 물건에 불이 붙는다.",
+        "en": "Hurl a mote of fire. It sets flammable things alight."
+      },
       "level": 0,
       "school": "evocation",
       "classes": [
@@ -3069,6 +3291,10 @@
       "name": {
         "ko": "화염구",
         "en": "Fireball"
+      },
+      "desc": {
+        "ko": "멀리 던진 불씨가 크게 터진다. 범위 안의 모두를 태운다.",
+        "en": "A distant spark blooms into an explosion that burns everyone inside."
       },
       "level": 3,
       "school": "evocation",
@@ -3151,6 +3377,10 @@
       "name": {
         "ko": "화염 구체",
         "en": "Flaming Sphere"
+      },
+      "desc": {
+        "ko": "불덩이를 불러 굴린다. 닿은 적을 태우고 지나간 자리에 불을 옮긴다.",
+        "en": "Summon a ball of fire to roll at your foes. It scorches them and sets its path alight."
       },
       "level": 2,
       "school": "conjuration",
@@ -3262,6 +3492,10 @@
         "ko": "비행",
         "en": "Fly"
       },
+      "desc": {
+        "ko": "만진 생물이 하늘을 난다. 벼랑과 물 위를 그대로 건넌다.",
+        "en": "A creature you touch takes to the air, crossing cliffs and water freely."
+      },
       "level": 3,
       "school": "transmutation",
       "classes": [
@@ -3311,6 +3545,10 @@
       "name": {
         "ko": "안개 구름",
         "en": "Fog Cloud"
+      },
+      "desc": {
+        "ko": "짙은 안개를 깔아 안팎의 시야를 가린다.",
+        "en": "Lay down thick fog that hides everything within and beyond it."
       },
       "level": 1,
       "school": "conjuration",
@@ -3463,6 +3701,10 @@
         "ko": "결계 문양",
         "en": "Glyph of Warding"
       },
+      "desc": {
+        "ko": "바닥에 문양을 새겨 둔다. 적이 밟으면 터진다.",
+        "en": "Inscribe a glyph on the ground. It erupts when an enemy steps on it."
+      },
       "level": 3,
       "school": "abjuration",
       "classes": [
@@ -3522,6 +3764,10 @@
       "name": {
         "ko": "기름칠",
         "en": "Grease"
+      },
+      "desc": {
+        "ko": "바닥을 미끄러운 기름으로 덮는다. 발이 미끄러져 넘어지고, 불이 붙기도 한다.",
+        "en": "Slick the ground with grease. Creatures slip and fall, and it can catch fire."
       },
       "level": 1,
       "school": "conjuration",
@@ -3590,6 +3836,10 @@
         "ko": "인도",
         "en": "Guidance"
       },
+      "desc": {
+        "ko": "이끄는 손길이 함께한다. 능력 판정에 1d4를 더한다.",
+        "en": "A guiding touch. The creature adds 1d4 to ability checks."
+      },
       "level": 0,
       "school": "divination",
       "classes": [
@@ -3640,6 +3890,10 @@
       "name": {
         "ko": "유도 화살",
         "en": "Guiding Bolt"
+      },
+      "desc": {
+        "ko": "빛의 창을 쏜다. 맞은 적이 희미하게 빛나 다음 공격이 유리해진다.",
+        "en": "Cast a lance of light. The target glimmers, giving the next attack against it advantage."
       },
       "level": 1,
       "school": "evocation",
@@ -3709,6 +3963,10 @@
         "ko": "돌풍",
         "en": "Gust of Wind"
       },
+      "desc": {
+        "ko": "센 바람으로 앞줄의 모두를 밀어낸다. 안개와 불길도 흩어진다.",
+        "en": "A strong wind shoves back everyone in a line and scatters fog and flame."
+      },
       "level": 2,
       "school": "evocation",
       "classes": [
@@ -3767,6 +4025,10 @@
         "ko": "가속",
         "en": "Haste"
       },
+      "desc": {
+        "ko": "한 명의 시간을 재촉한다. 더 빨리, 더 많이 움직이지만 주문이 풀리면 한 턴 동안 지쳐 쓰러진다.",
+        "en": "Hurry one creature along. It moves faster and acts more, but when the spell ends it loses a turn to exhaustion."
+      },
       "level": 3,
       "school": "transmutation",
       "classes": [
@@ -3818,6 +4080,10 @@
       "name": {
         "ko": "치유의 단어",
         "en": "Healing Word"
+      },
+      "desc": {
+        "ko": "멀리서 건넨 한마디로 상처를 추스른다. 보너스 행동으로 쓴다.",
+        "en": "Mend a wound from afar with a word, as a bonus action."
       },
       "level": 1,
       "school": "abjuration",
@@ -3875,6 +4141,10 @@
       "name": {
         "ko": "지옥의 질책",
         "en": "Hellish Rebuke"
+      },
+      "desc": {
+        "ko": "나를 다치게 한 상대를 반응으로 불길에 휩싼다.",
+        "en": "React to being hurt by wrapping your attacker in hellfire."
       },
       "level": 1,
       "school": "evocation",
@@ -3948,6 +4218,10 @@
         "ko": "끔찍한 웃음",
         "en": "Hideous Laughter"
       },
+      "desc": {
+        "ko": "참을 수 없는 웃음이 터져 바닥을 구른다. 그동안 아무것도 하지 못한다.",
+        "en": "The target collapses in helpless laughter and can do nothing else."
+      },
       "level": 1,
       "school": "enchantment",
       "classes": [
@@ -4018,6 +4292,10 @@
         "ko": "인간형 포박",
         "en": "Hold Person"
       },
+      "desc": {
+        "ko": "인간형 하나를 꼼짝 못 하게 붙든다. 바로 옆에서 때리면 치명타가 된다.",
+        "en": "Lock a humanoid in place. Melee hits against it are critical."
+      },
       "level": 2,
       "school": "enchantment",
       "classes": [
@@ -4086,6 +4364,10 @@
         "ko": "최면 문양",
         "en": "Hypnotic Pattern"
       },
+      "desc": {
+        "ko": "일렁이는 무늬가 적들의 넋을 빼놓는다. 맞거나 밀리면 깨어난다.",
+        "en": "A shifting pattern leaves foes entranced until struck or shoved awake."
+      },
       "level": 3,
       "school": "illusion",
       "classes": [
@@ -4153,6 +4435,10 @@
       "name": {
         "ko": "얼음 칼",
         "en": "Ice Knife"
+      },
+      "desc": {
+        "ko": "얼음 조각이 한 명에게 꽂힌 뒤 터져 둘레까지 얼린다.",
+        "en": "A shard of ice strikes one target, then bursts and chills those around it."
       },
       "level": 1,
       "school": "conjuration",
@@ -4300,6 +4586,10 @@
         "ko": "상처 유발",
         "en": "Inflict Wounds"
       },
+      "desc": {
+        "ko": "손끝으로 살을 썩힌다. 닿아야 하지만 한 방이 무겁다.",
+        "en": "Rot flesh with a touch. You must be close, but it hits hard."
+      },
       "level": 1,
       "school": "necromancy",
       "classes": [
@@ -4356,6 +4646,10 @@
       "name": {
         "ko": "투명화",
         "en": "Invisibility"
+      },
+      "desc": {
+        "ko": "만진 생물이 보이지 않게 된다. 공격하거나 주문을 쓰면 풀린다.",
+        "en": "A creature you touch vanishes from sight until it attacks or casts."
       },
       "level": 2,
       "school": "illusion",
@@ -4418,6 +4712,10 @@
         "ko": "도약",
         "en": "Jump"
       },
+      "desc": {
+        "ko": "한 번에 여섯 칸까지 뛰어넘는다.",
+        "en": "The creature can leap six tiles in a single bound."
+      },
       "level": 1,
       "school": "transmutation",
       "classes": [
@@ -4478,6 +4776,10 @@
         "ko": "노크",
         "en": "Knock"
       },
+      "desc": {
+        "ko": "잠긴 것을 단번에 연다. 큰 소리가 나 주위가 돌아본다.",
+        "en": "Open any lock at once, with a bang that turns heads nearby."
+      },
       "level": 2,
       "school": "transmutation",
       "classes": [
@@ -4522,6 +4824,10 @@
       "name": {
         "ko": "하급 회복",
         "en": "Lesser Restoration"
+      },
+      "desc": {
+        "ko": "독이나 눈멂 같은 상태를 하나 씻어 낸다.",
+        "en": "Cleanse one affliction, such as poison or blindness."
       },
       "level": 2,
       "school": "abjuration",
@@ -4619,6 +4925,10 @@
         "ko": "빛",
         "en": "Light"
       },
+      "desc": {
+        "ko": "만진 물건이 횃불처럼 빛난다.",
+        "en": "An object you touch shines like a torch."
+      },
       "level": 0,
       "school": "evocation",
       "classes": [
@@ -4673,6 +4983,10 @@
       "name": {
         "ko": "번개 줄기",
         "en": "Lightning Bolt"
+      },
+      "desc": {
+        "ko": "긴 번개가 일직선을 꿰뚫는다. 물에 닿으면 물 전체로 번진다.",
+        "en": "A long bolt tears through everything in a line. If it touches water, the whole pool carries it."
       },
       "level": 3,
       "school": "evocation",
@@ -4800,6 +5114,10 @@
         "ko": "활보",
         "en": "Longstrider"
       },
+      "desc": {
+        "ko": "긴 휴식까지 두 칸을 더 걷는다.",
+        "en": "The creature moves two tiles farther until a long rest."
+      },
       "level": 1,
       "school": "transmutation",
       "classes": [
@@ -4859,6 +5177,10 @@
         "ko": "마법사 갑옷",
         "en": "Mage Armor"
       },
+      "desc": {
+        "ko": "보이지 않는 힘이 갑옷을 대신한다. 갑옷을 입지 않은 이의 방어도가 13 + 민첩이 된다.",
+        "en": "Unseen force stands in for armour. An unarmoured creature's AC becomes 13 + Dexterity."
+      },
       "level": 1,
       "school": "abjuration",
       "classes": [
@@ -4909,6 +5231,10 @@
       "name": {
         "ko": "마법사의 손",
         "en": "Mage Hand"
+      },
+      "desc": {
+        "ko": "떠다니는 손을 불러 멀리 있는 물건을 집거나 지렛대를 당긴다.",
+        "en": "Call a floating hand to fetch things or pull levers from a distance."
       },
       "level": 0,
       "school": "conjuration",
@@ -5013,6 +5339,10 @@
         "ko": "마력탄",
         "en": "Magic Missile"
       },
+      "desc": {
+        "ko": "반드시 맞는 빛 화살 셋을 쏜다. 나누어 쏘아도 된다.",
+        "en": "Fire three darts of light that never miss. Split them as you like."
+      },
       "level": 1,
       "school": "evocation",
       "classes": [
@@ -5109,6 +5439,10 @@
       "name": {
         "ko": "마법 무기",
         "en": "Magic Weapon"
+      },
+      "desc": {
+        "ko": "만진 무기가 마법을 띤다. 명중과 피해가 1 오른다.",
+        "en": "A weapon you touch becomes magical, with +1 to hit and damage."
       },
       "level": 2,
       "school": "transmutation",
@@ -5223,6 +5557,10 @@
       "name": {
         "ko": "다중 치유의 단어",
         "en": "Mass Healing Word"
+      },
+      "desc": {
+        "ko": "곁의 아군 모두에게 짧은 치유의 말을 건넨다. 보너스 행동으로 쓴다.",
+        "en": "Speak a brief healing word to all nearby allies, as a bonus action."
       },
       "level": 3,
       "school": "abjuration",
@@ -5494,6 +5832,10 @@
         "ko": "하급 환영",
         "en": "Minor Illusion"
       },
+      "desc": {
+        "ko": "작은 환영을 세워 적의 눈길을 끈다.",
+        "en": "Set up a small illusion that draws your enemies' gaze."
+      },
       "level": 0,
       "school": "illusion",
       "classes": [
@@ -5548,6 +5890,10 @@
         "ko": "거울 분신",
         "en": "Mirror Image"
       },
+      "desc": {
+        "ko": "나와 똑같은 허상이 함께 움직인다. 공격이 허상으로 빗나간다.",
+        "en": "Duplicates move with you, and attacks strike them instead."
+      },
       "level": 2,
       "school": "illusion",
       "classes": [
@@ -5599,6 +5945,10 @@
       "name": {
         "ko": "안개 걸음",
         "en": "Misty Step"
+      },
+      "desc": {
+        "ko": "은빛 안개에 싸여 보이는 곳으로 건너뛴다. 보너스 행동으로 쓴다.",
+        "en": "Step through silver mist to a place you can see, as a bonus action."
       },
       "level": 2,
       "school": "conjuration",
@@ -5691,6 +6041,10 @@
       "name": {
         "ko": "신출귀몰",
         "en": "Pass without Trace"
+      },
+      "desc": {
+        "ko": "발소리와 자취가 사라진다. 곁의 아군까지 은신에 10을 더한다.",
+        "en": "Footsteps and tracks fade. You and nearby allies add 10 to Stealth."
       },
       "level": 2,
       "school": "abjuration",
@@ -5787,6 +6141,10 @@
         "ko": "독 분사",
         "en": "Poison Spray"
       },
+      "desc": {
+        "ko": "바로 앞의 적에게 독한 기운을 뿜는다. 버티면 피해가 없다.",
+        "en": "Puff noxious gas at a foe right before you. A successful save avoids it entirely."
+      },
       "level": 0,
       "school": "necromancy",
       "classes": [
@@ -5854,6 +6212,10 @@
       "name": {
         "ko": "치유의 기도",
         "en": "Prayer of Healing"
+      },
+      "desc": {
+        "ko": "기도로 둘레의 아군을 함께 치료한다.",
+        "en": "Pray, and mend all allies around you."
       },
       "level": 2,
       "school": "abjuration",
@@ -5964,6 +6326,10 @@
         "ko": "에너지 보호",
         "en": "Protection from Energy"
       },
+      "desc": {
+        "ko": "화염, 냉기, 번개, 산성, 천둥 가운데 고른 피해를 절반만 받는다.",
+        "en": "The creature takes half damage from fire, cold, lightning, acid or thunder, as you choose."
+      },
       "level": 3,
       "school": "abjuration",
       "classes": [
@@ -6056,6 +6422,10 @@
         "ko": "선악 보호",
         "en": "Protection from Evil and Good"
       },
+      "desc": {
+        "ko": "이계의 것들과 언데드로부터 한 명을 지킨다. 그들의 공격이 불리하고, 홀리거나 겁주지 못한다.",
+        "en": "Shield one creature from otherworldly beings and undead. Their attacks have disadvantage, and they cannot charm or frighten it."
+      },
       "level": 1,
       "school": "abjuration",
       "classes": [
@@ -6101,6 +6471,10 @@
       "name": {
         "ko": "독 보호",
         "en": "Protection from Poison"
+      },
+      "desc": {
+        "ko": "독을 씻어 내고 긴 휴식까지 독 피해를 절반만 받게 한다.",
+        "en": "Purge poison and halve poison damage until a long rest."
       },
       "level": 2,
       "school": "abjuration",
@@ -6201,6 +6575,10 @@
         "ko": "약화 광선",
         "en": "Ray of Enfeeblement"
       },
+      "desc": {
+        "ko": "검은 광선이 힘을 앗아 간다. 무기로 주는 피해가 줄어든다.",
+        "en": "A black ray saps strength, weakening the target's weapon damage."
+      },
       "level": 2,
       "school": "necromancy",
       "classes": [
@@ -6251,6 +6629,10 @@
       "name": {
         "ko": "서리 광선",
         "en": "Ray of Frost"
+      },
+      "desc": {
+        "ko": "푸른 냉기로 적을 때려 한 턴 동안 두 칸 덜 움직이게 한다.",
+        "en": "Strike with blue frost. The target moves two tiles less for a turn."
       },
       "level": 0,
       "school": "evocation",
@@ -6325,6 +6707,10 @@
         "ko": "독 광선",
         "en": "Ray of Sickness"
       },
+      "desc": {
+        "ko": "역겨운 녹색 광선이 적을 중독시킨다.",
+        "en": "A sickly green ray leaves the target poisoned."
+      },
       "level": 1,
       "school": "necromancy",
       "classes": [
@@ -6388,6 +6774,10 @@
         "ko": "저주 해제",
         "en": "Remove Curse"
       },
+      "desc": {
+        "ko": "닿은 이에게 걸린 저주를 푼다.",
+        "en": "Lift the curses on a creature you touch."
+      },
       "level": 3,
       "school": "abjuration",
       "classes": [
@@ -6430,6 +6820,10 @@
       "name": {
         "ko": "저항",
         "en": "Resistance"
+      },
+      "desc": {
+        "ko": "만진 생물이 내성 굴림에 1d4를 더한다.",
+        "en": "The creature adds 1d4 to saving throws."
       },
       "level": 0,
       "school": "abjuration",
@@ -6481,6 +6875,10 @@
       "name": {
         "ko": "생환",
         "en": "Revivify"
+      },
+      "desc": {
+        "ko": "갓 숨을 거둔 동료를 되살린다. 시간이 오래 지나면 늦는다.",
+        "en": "Bring back a companion who has only just died. Too long, and it is too late."
       },
       "level": 3,
       "school": "necromancy",
@@ -6564,6 +6962,10 @@
         "ko": "신성한 불길",
         "en": "Sacred Flame"
       },
+      "desc": {
+        "ko": "하늘에서 빛이 내리꽂힌다. 엄폐물 뒤에 숨어도 소용없다.",
+        "en": "Radiance falls from above. Cover offers no protection."
+      },
       "level": 0,
       "school": "evocation",
       "classes": [
@@ -6625,6 +7027,10 @@
         "ko": "성역",
         "en": "Sanctuary"
       },
+      "desc": {
+        "ko": "한 명을 성역으로 감싼다. 그 이가 공격하기 전까지 적이 함부로 노리지 못한다.",
+        "en": "Ward a creature so foes cannot target it, until it attacks."
+      },
       "level": 1,
       "school": "abjuration",
       "classes": [
@@ -6674,6 +7080,10 @@
       "name": {
         "ko": "작열 광선",
         "en": "Scorching Ray"
+      },
+      "desc": {
+        "ko": "불의 광선 셋을 쏜다. 여럿에게 나누어 쏘아도 된다.",
+        "en": "Fire three rays of flame, at one target or several."
       },
       "level": 2,
       "school": "evocation",
@@ -6737,6 +7147,10 @@
       "name": {
         "ko": "투명체 감지",
         "en": "See Invisibility"
+      },
+      "desc": {
+        "ko": "보이지 않는 것이 눈에 들어온다.",
+        "en": "You see what is invisible."
       },
       "level": 2,
       "school": "divination",
@@ -6828,6 +7242,10 @@
         "ko": "파쇄",
         "en": "Shatter"
       },
+      "desc": {
+        "ko": "찢어지는 소리가 터진다. 유리와 돌도 깨진다.",
+        "en": "A shrieking blast that cracks even glass and stone."
+      },
       "level": 2,
       "school": "evocation",
       "classes": [
@@ -6902,6 +7320,10 @@
         "ko": "방어막",
         "en": "Shield"
       },
+      "desc": {
+        "ko": "공격에 맞는 순간 반응으로 방벽을 세운다. 다음 턴까지 방어도가 5 오른다.",
+        "en": "React to a hit with a wall of force. Your AC rises by 5 until your next turn."
+      },
       "level": 1,
       "school": "abjuration",
       "classes": [
@@ -6956,6 +7378,10 @@
         "ko": "신앙의 방패",
         "en": "Shield of Faith"
       },
+      "desc": {
+        "ko": "빛의 방패가 한 명을 감싸 방어도를 2 올린다.",
+        "en": "A shield of light raises one creature's AC by 2."
+      },
       "level": 1,
       "school": "abjuration",
       "classes": [
@@ -7007,6 +7433,10 @@
         "ko": "전격의 손아귀",
         "en": "Shocking Grasp"
       },
+      "desc": {
+        "ko": "손끝에서 번개가 튄다. 맞은 적은 반응하지 못해 그대로 물러설 수 있다.",
+        "en": "Lightning jumps from your hand. The target cannot react, so you can slip away."
+      },
       "level": 0,
       "school": "evocation",
       "classes": [
@@ -7046,6 +7476,11 @@
             "type": "damage",
             "dice": "1d8",
             "damage_type": "lightning"
+          },
+          {
+            "type": "apply_condition",
+            "id": "reactionless",
+            "turns": 1
           }
         ]
       },
@@ -7061,13 +7496,18 @@
       "icon": {
         "glyph": "bolt",
         "family": "lightning"
-      }
+      },
+      "notes_ko": "BG3: 맞은 대상은 1턴 반응 불가"
     },
     {
       "id": "silence",
       "name": {
         "ko": "침묵",
         "en": "Silence"
+      },
+      "desc": {
+        "ko": "아무 소리도 나지 않는 자리를 만든다. 안에서는 말이 필요한 주문을 쓸 수 없다.",
+        "en": "Create a place without sound. Spells that need a voice cannot be cast inside."
       },
       "level": 2,
       "school": "illusion",
@@ -7173,6 +7613,10 @@
         "ko": "수면",
         "en": "Sleep"
       },
+      "desc": {
+        "ko": "HP가 낮은 적부터 잠에 빠뜨린다. 내성을 굴리지 않지만, 맞으면 깬다.",
+        "en": "Send the weakest foes to sleep with no saving throw. Damage wakes them."
+      },
       "level": 1,
       "school": "enchantment",
       "classes": [
@@ -7231,6 +7675,10 @@
       "name": {
         "ko": "진눈깨비 폭풍",
         "en": "Sleet Storm"
+      },
+      "desc": {
+        "ko": "얼음비를 퍼부어 바닥을 얼린다. 미끄러져 넘어지고 앞이 보이지 않는다.",
+        "en": "Freezing rain ices the ground. Creatures slip, and sight is lost."
       },
       "level": 3,
       "school": "conjuration",
@@ -7306,6 +7754,10 @@
       "name": {
         "ko": "둔화",
         "en": "Slow"
+      },
+      "desc": {
+        "ko": "적 여섯까지 시간을 늦춘다. 걸음과 손이 둔해진다.",
+        "en": "Slow time for up to six foes, dulling their steps and their hands."
       },
       "level": 3,
       "school": "transmutation",
@@ -7405,6 +7857,10 @@
         "ko": "동물과 대화",
         "en": "Speak with Animals"
       },
+      "desc": {
+        "ko": "동물의 말을 알아듣고 말을 건다.",
+        "en": "Understand animals and speak with them."
+      },
       "level": 1,
       "school": "divination",
       "classes": [
@@ -7457,6 +7913,10 @@
       "name": {
         "ko": "망자와 대화",
         "en": "Speak with Dead"
+      },
+      "desc": {
+        "ko": "시체에게 물을 수 있다. 생전에 알던 것만 답한다.",
+        "en": "Question a corpse. It answers only what it knew in life."
       },
       "level": 3,
       "school": "necromancy",
@@ -7558,6 +8018,10 @@
         "ko": "영혼 수호자",
         "en": "Spirit Guardians"
       },
+      "desc": {
+        "ko": "나를 도는 영들이 다가오는 적을 태운다. 나와 함께 움직인다.",
+        "en": "Spirits circle you and sear any foe who comes close. They move with you."
+      },
       "level": 3,
       "school": "conjuration",
       "classes": [
@@ -7631,6 +8095,10 @@
         "ko": "영적 무기",
         "en": "Spiritual Weapon"
       },
+      "desc": {
+        "ko": "빛나는 무기를 불러 스스로 싸우게 한다.",
+        "en": "Summon a gleaming weapon that fights on its own."
+      },
       "level": 2,
       "school": "evocation",
       "classes": [
@@ -7685,6 +8153,10 @@
       "name": {
         "ko": "악취 구름",
         "en": "Stinking Cloud"
+      },
+      "desc": {
+        "ko": "구역질 나는 연기를 깐다. 안에 든 자는 중독되고 앞을 보지 못한다.",
+        "en": "Spread nauseating smoke that poisons and blinds those inside."
       },
       "level": 3,
       "school": "conjuration",
@@ -7813,6 +8285,10 @@
         "ko": "기적술",
         "en": "Thaumaturgy"
       },
+      "desc": {
+        "ko": "목소리가 우레처럼 울린다. 위협 판정이 유리해진다.",
+        "en": "Your voice booms like thunder, giving advantage on Intimidation."
+      },
       "level": 0,
       "school": "transmutation",
       "classes": [
@@ -7872,6 +8348,10 @@
       "name": {
         "ko": "천둥파",
         "en": "Thunderwave"
+      },
+      "desc": {
+        "ko": "사방으로 충격을 터뜨려 가까운 적을 멀리 날린다.",
+        "en": "Blast out a shockwave that throws nearby foes far back."
       },
       "level": 1,
       "school": "evocation",
@@ -8049,6 +8529,10 @@
         "ko": "진실의 일격",
         "en": "True Strike"
       },
+      "desc": {
+        "ko": "상대의 빈틈을 읽는다. 다음 공격이 유리해진다.",
+        "en": "Read an opening. Your next attack against the target has advantage."
+      },
       "level": 0,
       "school": "divination",
       "classes": [
@@ -8139,6 +8623,10 @@
         "ko": "흡혈의 손길",
         "en": "Vampiric Touch"
       },
+      "desc": {
+        "ko": "닿은 상대의 생명을 빨아들여 준 피해의 절반만큼 회복한다.",
+        "en": "Drink life through your touch and heal for half the damage dealt."
+      },
       "level": 3,
       "school": "necromancy",
       "classes": [
@@ -8199,6 +8687,10 @@
       "name": {
         "ko": "수호의 결속",
         "en": "Warding Bond"
+      },
+      "desc": {
+        "ko": "한 명과 생명을 잇는다. 그 이는 더 단단해지고, 받은 피해를 나도 함께 받는다.",
+        "en": "Bind your life to another. They grow tougher, and you share every wound."
       },
       "level": 2,
       "school": "abjuration",
@@ -8334,6 +8826,10 @@
       "name": {
         "ko": "거미줄",
         "en": "Web"
+      },
+      "desc": {
+        "ko": "끈끈한 거미줄을 친다. 걸린 자는 묶이고, 불이 닿으면 타 버린다.",
+        "en": "Fill an area with sticky webs that bind creatures and burn when lit."
       },
       "level": 2,
       "school": "conjuration",
@@ -8473,6 +8969,10 @@
         "ko": "사냥꾼의 표식",
         "en": "Hunter's Mark"
       },
+      "desc": {
+        "ko": "사냥감을 정한다. 맞힐 때마다 1d6 피해를 더하고, 쓰러지면 표식이 다음 적으로 옮아간다.",
+        "en": "Mark your quarry. Each hit deals 1d6 more, and the mark moves on when it falls."
+      },
       "level": 1,
       "school": "divination",
       "classes": [
@@ -8525,6 +9025,10 @@
       "name": {
         "ko": "속박의 일격",
         "en": "Ensnaring Strike"
+      },
+      "desc": {
+        "ko": "무기에 가시덩굴을 감아 때린다. 맞은 적이 덩굴에 묶인다.",
+        "en": "Strike with thorned vines that wrap around the target."
       },
       "level": 1,
       "school": "conjuration",
@@ -8579,6 +9083,10 @@
       "name": {
         "ko": "휘감기",
         "en": "Entangle"
+      },
+      "desc": {
+        "ko": "땅에서 덩굴이 솟아 발목을 붙든다.",
+        "en": "Vines burst from the ground and seize whoever stands there."
       },
       "level": 1,
       "school": "conjuration",
@@ -8648,6 +9156,10 @@
         "ko": "맛있는 열매",
         "en": "Goodberry"
       },
+      "desc": {
+        "ko": "작은 열매 열 개를 만든다. 하나 먹으면 HP를 1 회복한다.",
+        "en": "Conjure ten small berries. Eating one restores 1 hit point."
+      },
       "level": 1,
       "school": "conjuration",
       "classes": [
@@ -8695,6 +9207,10 @@
       "name": {
         "ko": "나무껍질 피부",
         "en": "Barkskin"
+      },
+      "desc": {
+        "ko": "살갗이 나무껍질처럼 굳는다. 방어도가 17 밑으로 내려가지 않는다.",
+        "en": "Skin hardens like bark. AC cannot fall below 17."
       },
       "level": 2,
       "school": "transmutation",
@@ -8748,6 +9264,10 @@
       "name": {
         "ko": "가시밭",
         "en": "Spike Growth"
+      },
+      "desc": {
+        "ko": "바닥에 가시를 깐다. 밟고 움직이는 만큼 찔린다.",
+        "en": "Sow the ground with spikes. Every step through them draws blood."
       },
       "level": 2,
       "school": "transmutation",
@@ -8804,6 +9324,10 @@
         "ko": "신성한 강타",
         "en": "Divine Smite"
       },
+      "desc": {
+        "ko": "무기에 신성한 빛을 실어 내려친다. 악마와 언데드에게 더 아프다.",
+        "en": "Strike with holy light. It hurts fiends and undead even more."
+      },
       "level": 1,
       "school": "evocation",
       "classes": [
@@ -8858,6 +9382,10 @@
       "name": {
         "ko": "작열의 강타",
         "en": "Searing Smite"
+      },
+      "desc": {
+        "ko": "불타는 무기로 때려 적의 몸에 불을 붙인다.",
+        "en": "Strike with a burning weapon and set the target alight."
       },
       "level": 1,
       "school": "evocation",
@@ -8967,6 +9495,10 @@
         "ko": "신의 은총",
         "en": "Divine Favor"
       },
+      "desc": {
+        "ko": "무기에 축복을 받아 맞힐 때마다 광휘 1d4를 더한다.",
+        "en": "Your weapon is blessed, adding 1d4 radiant to each hit."
+      },
       "level": 1,
       "school": "transmutation",
       "classes": [
@@ -9018,6 +9550,10 @@
       "name": {
         "ko": "영웅심",
         "en": "Heroism"
+      },
+      "desc": {
+        "ko": "두려움을 잊는다. 턴마다 임시 HP가 차오른다.",
+        "en": "The creature forgets fear and gains temporary hit points each turn."
       },
       "level": 1,
       "school": "enchantment",
@@ -9072,6 +9608,10 @@
       "name": {
         "ko": "신랄한 조롱",
         "en": "Vicious Mockery"
+      },
+      "desc": {
+        "ko": "급소를 찌르는 말로 마음을 할퀸다. 다음 공격이 불리해진다.",
+        "en": "Cut deep with words. The target's next attack has disadvantage."
       },
       "level": 0,
       "school": "enchantment",
@@ -9139,6 +9679,10 @@
       "name": {
         "ko": "불협화음의 속삭임",
         "en": "Dissonant Whispers"
+      },
+      "desc": {
+        "ko": "귓속을 후비는 불협화음으로 정신을 찢는다.",
+        "en": "A discordant whisper tears at the mind."
       },
       "level": 1,
       "school": "enchantment",
@@ -9269,6 +9813,10 @@
         "ko": "섬뜩한 파동",
         "en": "Eldritch Blast"
       },
+      "desc": {
+        "ko": "섬뜩한 힘을 광선으로 쏜다. 레벨이 오르면 광선이 늘어난다.",
+        "en": "Fire a beam of eerie force. You gain more beams as you level."
+      },
       "level": 0,
       "school": "evocation",
       "classes": [
@@ -9324,6 +9872,10 @@
         "ko": "주술",
         "en": "Hex"
       },
+      "desc": {
+        "ko": "한 명을 주술로 옭아맨다. 맞힐 때마다 사령 1d6을 더하고, 쓰러지면 다음 적으로 옮아간다.",
+        "en": "Hex a creature. Each hit deals 1d6 more necrotic, and the hex moves on when it falls."
+      },
       "level": 1,
       "school": "enchantment",
       "classes": [
@@ -9378,6 +9930,10 @@
       "name": {
         "ko": "불꽃 생성",
         "en": "Produce Flame"
+      },
+      "desc": {
+        "ko": "손바닥에 피운 불을 던진다.",
+        "en": "Throw a flame kindled in your palm."
       },
       "level": 0,
       "school": "conjuration",
@@ -9579,6 +10135,10 @@
         "ko": "추방",
         "en": "Banishment"
       },
+      "desc": {
+        "ko": "한 명을 다른 차원으로 쫓아낸다. 돌아올 때까지 서로 건드리지 못한다.",
+        "en": "Cast a creature out to another plane. Until it returns, neither side can touch the other."
+      },
       "targets_max": 1,
       "upcast": {
         "per_slot_level": {
@@ -9657,6 +10217,10 @@
         "ko": "검은 촉수",
         "en": "Black Tentacles"
       },
+      "desc": {
+        "ko": "검은 촉수가 땅을 뒤덮어 적을 으깨고 붙든다.",
+        "en": "Black tentacles writhe from the ground, crushing and holding foes."
+      },
       "notes_ko": "4×4칸, 근력 내성 실패 3d6 타격 + 속박(행동으로 판정해 풀기). 땅은 덩굴 표면(어려운 지형). 들어오는 생물 재굴림은 표면 규칙으로",
       "icon": {
         "glyph": "chains",
@@ -9722,6 +10286,10 @@
       "name": {
         "ko": "역병",
         "en": "Blight"
+      },
+      "desc": {
+        "ko": "한 명에게서 물기를 말려 버린다.",
+        "en": "Wither one creature, draining the moisture from its body."
       },
       "targets_max": 1,
       "upcast": {
@@ -9844,6 +10412,10 @@
         "ko": "죽음 방비",
         "en": "Death Ward"
       },
+      "desc": {
+        "ko": "한 번은 죽음을 비켜 간다. 쓰러질 피해를 받아도 HP 1로 버틴다.",
+        "en": "Cheat death once. The creature stays at 1 hit point instead of falling."
+      },
       "targets_max": 1,
       "notes_ko": "처음 0 HP가 될 때 1 HP로 남고 끝난다(긴 휴식까지)",
       "icon": {
@@ -9897,6 +10469,10 @@
       "name": {
         "ko": "차원문",
         "en": "Dimension Door"
+      },
+      "desc": {
+        "ko": "아주 먼 곳으로 단숨에 건너간다. 보이지 않는 곳도 고를 수 있다.",
+        "en": "Cross a great distance in an instant, even to a place you cannot see."
       },
       "notes_ko": "100칸 안 빈 칸으로 순간 이동(보이지 않아도 됨). 함께 가는 생물·막힌 칸 피해는 생략",
       "icon": {
@@ -9962,6 +10538,10 @@
         "ko": "화염 방패",
         "en": "Fire Shield"
       },
+      "desc": {
+        "ko": "몸에 불길이나 냉기를 두른다. 반대쪽 피해를 절반만 받고, 가까이서 때린 적이 되레 다친다.",
+        "en": "Wreathe yourself in fire or frost. You resist the opposite element, and foes who strike you up close are hurt."
+      },
       "script": "fire_shield",
       "notes_ko": "선택: 따뜻한 방패(냉기 저항, 근접 명중한 1칸 안 공격자 2d8 화염)·차가운 방패(화염 저항, 2d8 냉기). 빛은 생략",
       "icon": {
@@ -10013,6 +10593,10 @@
       "name": {
         "ko": "자유 이동",
         "en": "Freedom of Movement"
+      },
+      "desc": {
+        "ko": "묶이거나 마비되지 않는다. 걸려 있던 것도 풀린다.",
+        "en": "The creature cannot be restrained or paralysed, and existing bonds fall away."
       },
       "targets_max": 1,
       "upcast": {
@@ -10070,6 +10654,10 @@
       "name": {
         "ko": "상급 투명",
         "en": "Greater Invisibility"
+      },
+      "desc": {
+        "ko": "공격하고 주문을 써도 풀리지 않는 투명함을 두른다.",
+        "en": "Become invisible even while attacking and casting."
       },
       "targets_max": 1,
       "notes_ko": "공격·시전해도 풀리지 않는 투명 10턴",
@@ -10156,6 +10744,10 @@
         "ko": "얼음 폭풍",
         "en": "Ice Storm"
       },
+      "desc": {
+        "ko": "주먹만 한 우박을 쏟아부어 넓은 곳을 때리고 얼린다.",
+        "en": "Pelt a wide area with fist-sized hail that batters and chills."
+      },
       "tiles": [
         {
           "type": "tile_damage",
@@ -10236,6 +10828,10 @@
         "ko": "환영 살해자",
         "en": "Phantasmal Killer"
       },
+      "desc": {
+        "ko": "가장 깊은 악몽이 눈앞에 선다. 깨어날 때까지 턴마다 정신이 무너진다.",
+        "en": "A creature's worst nightmare stands before it, breaking its mind each turn until it wakes."
+      },
       "targets_max": 1,
       "repeat_save": true,
       "upcast": {
@@ -10298,6 +10894,10 @@
       "name": {
         "ko": "바위 피부",
         "en": "Stoneskin"
+      },
+      "desc": {
+        "ko": "살갗이 돌처럼 굳는다. 베기, 찌르기, 때리기 피해를 절반만 받는다.",
+        "en": "Skin turns hard as stone, halving slashing, piercing and bludgeoning damage."
       },
       "targets_max": 1,
       "notes_ko": "타격·관통·참격 저항(집중, 긴 휴식까지). 100gp 다이아몬드 가루 소모",
@@ -10460,6 +11060,10 @@
         "ko": "화염 벽",
         "en": "Wall of Fire"
       },
+      "desc": {
+        "ko": "불기둥을 세운다. 안에 있던 자를 태우고, 불은 주문이 끝날 때까지 남는다.",
+        "en": "Raise pillars of fire that burn those inside and keep blazing until the spell ends."
+      },
       "tiles": [
         {
           "type": "tile_damage",
@@ -10538,6 +11142,10 @@
       "name": {
         "ko": "숲 정령 소환",
         "en": "Conjure Woodland Beings"
+      },
+      "desc": {
+        "ko": "숲의 정령들이 둘레를 맴돈다. 다가온 적을 때리며 나를 따라다닌다.",
+        "en": "Woodland spirits swirl around you, striking foes who come near and following as you move."
       },
       "script": "aura_emanation",
       "upcast": {
@@ -10620,6 +11228,10 @@
         "ko": "죽음 구름",
         "en": "Cloudkill"
       },
+      "desc": {
+        "ko": "독 안개를 깐다. 들어가거나 머무는 적의 폐를 녹인다.",
+        "en": "Release a killing fog that ravages the lungs of any foe who enters or lingers."
+      },
       "script": "aura_emanation",
       "upcast": {
         "per_slot_level": {
@@ -10696,6 +11308,10 @@
       "name": {
         "ko": "냉기 분사",
         "en": "Cone of Cold"
+      },
+      "desc": {
+        "ko": "살을 에는 냉기를 부채꼴로 길게 뿜는다.",
+        "en": "Exhale a long cone of bitter cold."
       },
       "tiles": [
         {
@@ -10796,6 +11412,10 @@
         "ko": "감염",
         "en": "Contagion"
       },
+      "desc": {
+        "ko": "닿은 적에게 병을 옮긴다. 세 번 버티지 못하면 고른 병이 자리 잡는다.",
+        "en": "Infect a foe with your touch. If it fails three saves, the disease you chose takes hold."
+      },
       "targets_max": 1,
       "notes_ko": "BG3: 근접 주문 공격 → 전염 중독(공격·판정 불리), 턴 끝 건강 내성 3번 성공이면 낫고 3번 실패면 고른 질병(오물 열병·살 썩음·점액 파멸·발작·정신의 불·실명병 — 기본 실명병). 질병은 하급 회복으로 푼다.",
       "icon": {
@@ -10856,6 +11476,10 @@
       "name": {
         "ko": "선악 해제",
         "en": "Dispel Evil and Good"
+      },
+      "desc": {
+        "ko": "이계의 것들과 언데드가 나를 똑바로 노리지 못한다.",
+        "en": "Otherworldly beings and undead struggle to strike you."
       },
       "notes_ko": "천상체·정령·요정·악마·언데드의 공격 불리. 매혹 해제·되돌려 보내기는 생략",
       "icon": {
@@ -10935,6 +11559,10 @@
         "ko": "화염 일격",
         "en": "Flame Strike"
       },
+      "desc": {
+        "ko": "하늘에서 불기둥이 떨어진다. 절반은 불, 절반은 광휘다.",
+        "en": "A column of divine fire crashes down, half flame and half radiance."
+      },
       "tiles": [
         {
           "type": "tile_damage",
@@ -10989,6 +11617,10 @@
       "name": {
         "ko": "상급 회복",
         "en": "Greater Restoration"
+      },
+      "desc": {
+        "ko": "매혹, 석화, 저주 가운데 하나를 끝낸다.",
+        "en": "End a charm, petrification, or curse."
       },
       "script": "cleanse",
       "targets_max": 1,
@@ -11050,6 +11682,10 @@
       "name": {
         "ko": "괴물 포박",
         "en": "Hold Monster"
+      },
+      "desc": {
+        "ko": "어떤 생물이든 꼼짝 못 하게 붙든다. 바로 옆에서 때리면 치명타가 된다.",
+        "en": "Lock any creature in place. Melee hits against it are critical."
       },
       "targets_max": 1,
       "repeat_save": true,
@@ -11128,6 +11764,10 @@
         "ko": "곤충 떼",
         "en": "Insect Plague"
       },
+      "desc": {
+        "ko": "물어뜯는 벌레 떼를 풀어놓는다. 들어가거나 머무는 적이 다친다.",
+        "en": "Loose a swarm of biting insects on any foe who enters or stays."
+      },
       "script": "aura_emanation",
       "upcast": {
         "per_slot_level": {
@@ -11189,6 +11829,10 @@
       "name": {
         "ko": "다중 상처 치료",
         "en": "Mass Cure Wounds"
+      },
+      "desc": {
+        "ko": "빛의 물결로 아군 여섯까지 상처를 아물게 한다.",
+        "en": "A wave of light heals up to six allies."
       },
       "area_targets": "allies",
       "targets_max": 6,
@@ -11344,10 +11988,14 @@
         "type": "tiles",
         "tiles": 12
       },
-      "area": null,
+      "area": {
+        "shape": "sphere",
+        "radius_tiles": 4,
+        "mask": "circle"
+      },
       "duration": {
         "type": "turns",
-        "turns": 10
+        "turns": 3
       },
       "concentration": true,
       "components": {
@@ -11356,15 +12004,37 @@
         "material_cost_gp": 0,
         "consumed": false
       },
-      "effects": {},
-      "game_status": "excluded_v1",
+      "effects": {
+        "check": {
+          "type": "save",
+          "ability": "wis",
+          "dc": "spell"
+        },
+        "fail": [
+          {
+            "type": "apply_condition",
+            "id": "confused"
+          }
+        ],
+        "success": []
+      },
+      "game_status": "included",
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
         "ko": "혼란",
         "en": "Confusion"
       },
-      "notes_ko": "행동 표(무작위 행동) 장치가 필요해 1차 제외 — 다음 단계"
+      "desc": {
+        "ko": "적들의 정신을 헝클어 놓는다. 멍하니 턴을 흘려보내거나 아무에게나 덤빈다.",
+        "en": "Scramble your foes' minds. They stand dazed or lash out at anyone near."
+      },
+      "notes_ko": "BG3 수치: 반경 4칸(6m) 적 지혜 내성 실패 → 집중 3턴, 턴마다 d20 10 이하면 턴을 잃고 아니면 아무나 공격. 다시 내성은 턴 끝(원작은 턴 시작)",
+      "repeat_save": true,
+      "icon": {
+        "glyph": "spiral",
+        "family": "enchantment"
+      }
     },
     {
       "id": "conjure_minor_elementals",
@@ -11381,14 +12051,14 @@
         "explore_only": false
       },
       "range": {
-        "type": "self"
+        "type": "tiles",
+        "tiles": 12
       },
       "area": null,
       "duration": {
-        "type": "turns",
-        "turns": 100
+        "type": "until_long_rest"
       },
-      "concentration": true,
+      "concentration": false,
       "components": {
         "verbal": true,
         "somatic": true,
@@ -11396,14 +12066,49 @@
         "consumed": false
       },
       "effects": {},
-      "game_status": "excluded_v1",
+      "game_status": "included",
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
         "ko": "하급 정령 소환",
         "en": "Conjure Minor Elementals"
       },
-      "notes_ko": "범위 안 대상 공격 추가 피해 장치가 필요해 1차 제외"
+      "desc": {
+        "ko": "작은 정령을 불러 함께 싸우게 한다. 메핏 둘이나 불의 파수꾼 하나를 고른다.",
+        "en": "Call lesser elementals to fight for you: two mephits or one fiery sentinel."
+      },
+      "notes_ko": "BG3 구조: 메핏 둘 또는 아제르 하나, 긴 휴식까지. 진흙 메핏 대신 용암 메핏",
+      "script": "summon",
+      "variants": {
+        "key": "choice",
+        "options": [
+          {
+            "id": "ice_mephit",
+            "name": {
+              "ko": "얼음 메핏 둘",
+              "en": "Two Ice Mephits"
+            }
+          },
+          {
+            "id": "magma_mephit",
+            "name": {
+              "ko": "용암 메핏 둘",
+              "en": "Two Magma Mephits"
+            }
+          },
+          {
+            "id": "azer_sentinel",
+            "name": {
+              "ko": "아제르 파수병",
+              "en": "Azer Sentinel"
+            }
+          }
+        ]
+      },
+      "icon": {
+        "glyph": "flame",
+        "family": "conjuration"
+      }
     },
     {
       "id": "control_water",
@@ -11516,15 +12221,33 @@
         "material_cost_gp": 0,
         "consumed": false
       },
-      "effects": {},
-      "game_status": "excluded_v1",
+      "effects": {
+        "check": {
+          "type": "save",
+          "ability": "wis",
+          "dc": "spell"
+        }
+      },
+      "game_status": "included",
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
         "ko": "야수 지배",
         "en": "Dominate Beast"
       },
-      "notes_ko": "편 바꾸기(지배) 장치가 필요해 1차 제외 — 다음 단계"
+      "desc": {
+        "ko": "짐승 하나를 내 뜻대로 싸우게 한다. 다칠 때마다 벗어나려 버둥댄다.",
+        "en": "Bend a beast to your will. Each wound gives it another chance to break free."
+      },
+      "notes_ko": "BG3 수치: 야수 지혜 내성 실패 → 집중 10턴 내 편, 피해를 받을 때마다 다시 내성",
+      "script": "dominate",
+      "target_types": [
+        "beast"
+      ],
+      "icon": {
+        "glyph": "paw",
+        "family": "enchantment"
+      }
     },
     {
       "id": "fabricate",
@@ -11660,7 +12383,8 @@
       },
       "area": null,
       "duration": {
-        "type": "until_long_rest"
+        "type": "turns",
+        "turns": 10
       },
       "concentration": false,
       "components": {
@@ -11669,15 +12393,30 @@
         "material_cost_gp": 0,
         "consumed": false
       },
-      "effects": {},
-      "game_status": "excluded_v1",
+      "effects": {
+        "check": {
+          "type": "save",
+          "ability": "dex",
+          "dc": "spell"
+        }
+      },
+      "game_status": "included",
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
         "ko": "믿음의 수호자",
         "en": "Guardian of Faith"
       },
-      "notes_ko": "고정 수호 개체가 필요해 1차 제외 — 다음 단계"
+      "desc": {
+        "ko": "빛나는 수호자를 세운다. 가까이 온 적을 치고, 60만큼 피해를 주면 사라진다.",
+        "en": "Post a shining guardian. It strikes foes who come near and fades after dealing 60 damage."
+      },
+      "notes_ko": "BG3 수치: 6칸(9m) 안에 세움, 10턴, 둘레 2칸 적 민첩 내성 광휘 20(성공 절반), 합 60이면 사라짐",
+      "script": "faith_guardian",
+      "icon": {
+        "glyph": "sword",
+        "family": "radiant"
+      }
     },
     {
       "id": "hallucinatory_terrain",
@@ -11784,7 +12523,8 @@
       },
       "area": null,
       "duration": {
-        "type": "until_long_rest"
+        "type": "turns",
+        "turns": 5
       },
       "concentration": true,
       "components": {
@@ -11793,15 +12533,30 @@
         "material_cost_gp": 0,
         "consumed": false
       },
-      "effects": {},
-      "game_status": "excluded_v1",
+      "effects": {
+        "check": {
+          "type": "save",
+          "ability": "wis",
+          "dc": "spell"
+        }
+      },
+      "game_status": "included",
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
         "ko": "변신",
         "en": "Polymorph"
       },
-      "notes_ko": "적을 짐승으로 바꾸려면 몬스터 행동 교체 장치가 필요해 1차 제외 — 다음 단계"
+      "desc": {
+        "ko": "한 명을 고양이로 바꾼다. 고양이가 쓰러지면 원래 모습과 원래 HP로 돌아온다.",
+        "en": "Turn a creature into a cat. If the cat falls, it returns to its own form and hit points."
+      },
+      "notes_ko": "BG3 수치: 지혜 내성 실패 → 집중 5턴 해롭지 않은 짐승. 짐승 HP 0이면 원래 모습·원래 HP. 큰 생물(2×2 이상)은 생략",
+      "script": "polymorph",
+      "icon": {
+        "glyph": "paw",
+        "family": "transmutation"
+      }
     },
     {
       "id": "private_sanctum",
@@ -11861,7 +12616,7 @@
       "area": null,
       "duration": {
         "type": "turns",
-        "turns": 10
+        "turns": 3
       },
       "concentration": true,
       "components": {
@@ -11870,15 +12625,30 @@
         "material_cost_gp": 0,
         "consumed": false
       },
-      "effects": {},
-      "game_status": "excluded_v1",
+      "effects": {
+        "check": {
+          "type": "save",
+          "ability": "dex",
+          "dc": "spell"
+        }
+      },
+      "game_status": "included",
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
         "ko": "탄력 구체",
         "en": "Resilient Sphere"
       },
-      "notes_ko": "가두기 장치가 필요해 1차 제외"
+      "desc": {
+        "ko": "한 명을 투명한 구체에 가둔다. 안에서도 밖에서도 서로 해칠 수 없다.",
+        "en": "Seal a creature in a clear sphere. Nothing inside or out can harm the other."
+      },
+      "notes_ko": "BG3 수치: 6칸(9m), 집중 3턴, 적은 민첩 내성. 안팎으로 아무것도 통하지 않는다. 구체 안에서 걷기는 생략",
+      "script": "force_sphere",
+      "icon": {
+        "glyph": "shield",
+        "family": "force"
+      }
     },
     {
       "id": "secret_chest",
@@ -12208,10 +12978,9 @@
       },
       "area": null,
       "duration": {
-        "type": "turns",
-        "turns": 100
+        "type": "until_long_rest"
       },
-      "concentration": true,
+      "concentration": false,
       "components": {
         "verbal": true,
         "somatic": true,
@@ -12219,14 +12988,56 @@
         "consumed": false
       },
       "effects": {},
-      "game_status": "excluded_v1",
+      "game_status": "included",
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
         "ko": "정령 소환",
         "en": "Conjure Elemental"
       },
-      "notes_ko": "소환 장치가 필요해 1차 제외"
+      "desc": {
+        "ko": "불, 물, 바람, 흙 가운데 고른 정령을 불러낸다. 긴 휴식까지 곁에서 싸운다.",
+        "en": "Summon an elemental of fire, water, air or earth. It fights for you until a long rest."
+      },
+      "notes_ko": "BG3 구조: 정령 하나, 긴 휴식까지. 6레벨 슬롯의 상급 정령은 생략",
+      "script": "summon",
+      "variants": {
+        "key": "choice",
+        "options": [
+          {
+            "id": "fire_elemental",
+            "name": {
+              "ko": "불의 정령",
+              "en": "Fire Elemental"
+            }
+          },
+          {
+            "id": "water_elemental",
+            "name": {
+              "ko": "물의 정령",
+              "en": "Water Elemental"
+            }
+          },
+          {
+            "id": "air_elemental",
+            "name": {
+              "ko": "바람의 정령",
+              "en": "Air Elemental"
+            }
+          },
+          {
+            "id": "earth_elemental",
+            "name": {
+              "ko": "흙의 정령",
+              "en": "Earth Elemental"
+            }
+          }
+        ]
+      },
+      "icon": {
+        "glyph": "flame",
+        "family": "conjuration"
+      }
     },
     {
       "id": "contact_other_plane",
@@ -12337,15 +13148,33 @@
         "material_cost_gp": 0,
         "consumed": false
       },
-      "effects": {},
-      "game_status": "excluded_v1",
+      "effects": {
+        "check": {
+          "type": "save",
+          "ability": "wis",
+          "dc": "spell"
+        }
+      },
+      "game_status": "included",
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
         "ko": "인간형 지배",
         "en": "Dominate Person"
       },
-      "notes_ko": "편 바꾸기(지배) 장치가 필요해 1차 제외 — 다음 단계"
+      "desc": {
+        "ko": "인간형 하나를 내 뜻대로 싸우게 한다. 다칠 때마다 벗어나려 버둥댄다.",
+        "en": "Bend a humanoid to your will. Each wound gives it another chance to break free."
+      },
+      "notes_ko": "BG3 수치: 인간형 지혜 내성 실패 → 집중 10턴 내 편, 피해를 받을 때마다 다시 내성",
+      "script": "dominate",
+      "target_types": [
+        "humanoid"
+      ],
+      "icon": {
+        "glyph": "eye",
+        "family": "enchantment"
+      }
     },
     {
       "id": "dream",
@@ -12644,24 +13473,46 @@
       },
       "area": null,
       "duration": {
-        "type": "until_long_rest"
+        "type": "turns",
+        "turns": 10
       },
-      "concentration": false,
+      "concentration": true,
       "components": {
         "verbal": true,
         "somatic": true,
         "material_cost_gp": 1000,
         "consumed": true
       },
-      "effects": {},
-      "game_status": "excluded_v1",
+      "effects": {
+        "check": {
+          "type": "save",
+          "ability": "wis",
+          "dc": "spell"
+        }
+      },
+      "game_status": "included",
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
         "ko": "이차원인 속박",
         "en": "Planar Binding"
       },
-      "notes_ko": "서술형 — 1차 제외"
+      "desc": {
+        "ko": "천상체, 정령, 요정, 악마 하나를 붙들어 내 편으로 싸우게 한다.",
+        "en": "Bind a celestial, elemental, fey or fiend and make it fight for you."
+      },
+      "notes_ko": "BG3 수치: 천상체·정령·요정·악마 지혜 내성 실패 → 집중 10턴 내 편",
+      "script": "dominate",
+      "target_types": [
+        "celestial",
+        "elemental",
+        "fey",
+        "fiend"
+      ],
+      "icon": {
+        "glyph": "chains",
+        "family": "abjuration"
+      }
     },
     {
       "id": "reincarnate",
@@ -12758,8 +13609,7 @@
         "explore_only": false
       },
       "range": {
-        "type": "tiles",
-        "tiles": 6
+        "type": "self"
       },
       "area": null,
       "duration": {
@@ -12773,14 +13623,23 @@
         "consumed": false
       },
       "effects": {},
-      "game_status": "excluded_v1",
+      "game_status": "included",
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
         "ko": "외견",
         "en": "Seeming"
       },
-      "notes_ko": "서술형 — 1차 제외"
+      "desc": {
+        "ko": "일행 모두에게 다른 얼굴을 입힌다. 긴 휴식까지 아무도 알아보지 못한다.",
+        "en": "Give your whole party new faces. No one recognises you until a long rest."
+      },
+      "notes_ko": "BG3 구조: 일행 변장, 긴 휴식까지",
+      "script": "disguise",
+      "icon": {
+        "glyph": "mask",
+        "family": "illusion"
+      }
     },
     {
       "id": "summon_dragon",
@@ -12857,6 +13716,10 @@
       "name": {
         "ko": "염력",
         "en": "Telekinesis"
+      },
+      "desc": {
+        "ko": "생각만으로 물건이나 생물을 집어 던진다. 집중하는 동안 되풀이할 수 있다.",
+        "en": "Lift and hurl objects or creatures by thought. Repeat it while you concentrate."
       },
       "notes_ko": "BG3 수치: 물체나 생물을 집어 12칸 안 다른 칸으로 던진다(집을 것 → 던질 자리). 적은 근력 내성에 성공하면 버틴다. 집중하는 10턴 동안 행동으로 다시 쓴다(슬롯 없음).",
       "icon": {
@@ -13127,6 +13990,10 @@
         "ko": "연쇄 번개",
         "en": "Chain Lightning"
       },
+      "desc": {
+        "ko": "번개가 한 명을 때린 뒤 가까운 적 셋에게 튄다.",
+        "en": "Lightning strikes one target, then leaps to three more nearby."
+      },
       "script": "chain",
       "targets_max": 1,
       "notes_ko": "첫 대상 + 6칸 안 다른 적 최대 3(올린 슬롯마다 +1) 자동",
@@ -13198,6 +14065,10 @@
         "ko": "죽음의 원",
         "en": "Circle of Death"
       },
+      "desc": {
+        "ko": "죽음의 기운이 아주 넓게 번진다.",
+        "en": "A ripple of death spreads over a vast area."
+      },
       "upcast": {
         "per_slot_level": {
           "dice_add": "2d6"
@@ -13258,6 +14129,10 @@
       "name": {
         "ko": "분해",
         "en": "Disintegrate"
+      },
+      "desc": {
+        "ko": "초록 광선에 맞아 쓰러지면 재만 남는다. 피하면 피해가 없다.",
+        "en": "A thin green ray. Those it kills crumble to dust; those who dodge are unharmed."
       },
       "targets_max": 1,
       "upcast": {
@@ -13322,6 +14197,10 @@
       "name": {
         "ko": "육신 석화",
         "en": "Flesh to Stone"
+      },
+      "desc": {
+        "ko": "몸이 굳기 시작해 그 자리에 묶인다.",
+        "en": "The target's body begins to stiffen, holding it in place."
       },
       "targets_max": 1,
       "repeat_save": true,
@@ -13392,6 +14271,10 @@
       "name": {
         "ko": "얼어붙는 구체",
         "en": "Freezing Sphere"
+      },
+      "desc": {
+        "ko": "차가운 구슬이 터져 아주 넓은 곳을 얼린다.",
+        "en": "A frigid globe bursts and freezes an enormous area."
       },
       "tiles": [
         {
@@ -13467,6 +14350,10 @@
         "ko": "해악",
         "en": "Harm"
       },
+      "desc": {
+        "ko": "몸속에 병을 풀어 크게 무너뜨린다.",
+        "en": "Unleash a virulent sickness that devastates one creature."
+      },
       "targets_max": 1,
       "notes_ko": "최대 HP 감소는 생략",
       "icon": {
@@ -13525,6 +14412,10 @@
       "name": {
         "ko": "치유",
         "en": "Heal"
+      },
+      "desc": {
+        "ko": "한 번에 70을 회복시키고 눈멂과 독을 걷어 낸다.",
+        "en": "Restore 70 hit points at once and end blindness and poison."
       },
       "targets_max": 1,
       "notes_ko": "70 회복 + 실명·중독 해제(상위 슬롯 +10은 생략)",
@@ -13590,6 +14481,10 @@
         "ko": "영웅의 연회",
         "en": "Heroes' Feast"
       },
+      "desc": {
+        "ko": "성대한 상을 차린다. 함께 먹은 이는 긴 휴식까지 더 튼튼하고, 독과 공포를 모른다.",
+        "en": "Lay out a great feast. Those who share it are hardier until a long rest and immune to poison and fear."
+      },
       "area_targets": "allies",
       "targets_max": 12,
       "notes_ko": "탐험 전용. 6칸 안 아군 최대 12명: 긴 휴식까지 최대 HP +11(원문 2d10 — 평균), 독·공포 면역, 독 저항",
@@ -13648,6 +14543,10 @@
       "name": {
         "ko": "참을 수 없는 춤",
         "en": "Irresistible Dance"
+      },
+      "desc": {
+        "ko": "억지로 춤을 추게 한다. 제자리에서 버둥대며 쉽게 맞는다.",
+        "en": "Force a creature to dance on the spot, clumsy and easy to hit."
       },
       "targets_max": 1,
       "repeat_save": true,
@@ -13725,6 +14624,10 @@
         "ko": "햇살",
         "en": "Sunbeam"
       },
+      "desc": {
+        "ko": "눈부신 햇살로 한 줄을 가른다. 맞은 적은 잠깐 눈이 먼다.",
+        "en": "Cut a line with blazing sunlight that briefly blinds those it hits."
+      },
       "notes_ko": "12칸 선, 실패 시 실명 1턴. 매 턴 다시 쏘기는 생략(집중 없이 한 번)",
       "icon": {
         "glyph": "sun",
@@ -13748,10 +14651,14 @@
         "type": "tiles",
         "tiles": 12
       },
-      "area": null,
+      "area": {
+        "shape": "cylinder",
+        "radius_tiles": 2,
+        "mask": "circle"
+      },
       "duration": {
         "type": "turns",
-        "turns": 100
+        "turns": 10
       },
       "concentration": true,
       "components": {
@@ -13760,15 +14667,45 @@
         "material_cost_gp": 0,
         "consumed": false
       },
-      "effects": {},
-      "game_status": "excluded_v1",
+      "effects": {
+        "check": {
+          "type": "save",
+          "ability": "dex",
+          "dc": "spell"
+        },
+        "fail": [
+          {
+            "type": "damage",
+            "dice": "6d10",
+            "damage_type": "slashing"
+          }
+        ],
+        "success": [
+          {
+            "type": "damage",
+            "dice": "6d10",
+            "damage_type": "slashing",
+            "scale": 0.5
+          }
+        ]
+      },
+      "game_status": "included",
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
         "ko": "검 방벽",
         "en": "Blade Barrier"
       },
-      "notes_ko": "벽 생성 장치가 필요해 1차 제외 — 다음 단계"
+      "desc": {
+        "ko": "빙빙 도는 칼날로 한 곳을 막는다. 들어가거나 머무는 적을 난도질한다.",
+        "en": "Bar the way with whirling blades that shred any foe who enters or stays."
+      },
+      "notes_ko": "BG3 구조: 민첩 내성 6d10 참격(성공 절반). 줄 대신 반지름 2칸(화염 벽과 같은 방식)",
+      "script": "aura_emanation",
+      "icon": {
+        "glyph": "sword",
+        "family": "force"
+      }
     },
     {
       "id": "conjure_fey",
@@ -13867,7 +14804,7 @@
       },
       "area": null,
       "duration": {
-        "type": "instant"
+        "type": "until_long_rest"
       },
       "concentration": false,
       "components": {
@@ -13877,14 +14814,23 @@
         "consumed": false
       },
       "effects": {},
-      "game_status": "excluded_v1",
+      "game_status": "included",
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
         "ko": "언데드 생성",
         "en": "Create Undead"
       },
-      "notes_ko": "소환 능력치 블록이 필요해 1차 제외"
+      "desc": {
+        "ko": "시체 하나를 미라로 일으킨다. 긴 휴식까지 곁에서 싸운다.",
+        "en": "Raise a corpse as a mummy that fights for you until a long rest."
+      },
+      "notes_ko": "BG3 구조: 인간형 시체 하나 → 미라, 긴 휴식까지. 시체가 있어야 한다",
+      "script": "summon",
+      "icon": {
+        "glyph": "skull",
+        "family": "necrotic"
+      }
     },
     {
       "id": "eyebite",
@@ -13903,7 +14849,8 @@
         "explore_only": false
       },
       "range": {
-        "type": "self"
+        "type": "tiles",
+        "tiles": 12
       },
       "area": null,
       "duration": {
@@ -13917,15 +14864,60 @@
         "material_cost_gp": 0,
         "consumed": false
       },
-      "effects": {},
-      "game_status": "excluded_v1",
+      "effects": {
+        "check": {
+          "type": "save",
+          "ability": "wis",
+          "dc": "spell"
+        }
+      },
+      "game_status": "included",
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
         "ko": "깨무는 눈길",
         "en": "Eyebite"
       },
-      "notes_ko": "매 턴 고르는 효과 장치가 필요해 1차 제외"
+      "desc": {
+        "ko": "검게 물든 눈으로 노려본다. 재우거나, 겁주거나, 병들게 한다. 집중하는 동안 턴마다 다시 쓸 수 있다.",
+        "en": "Glare with blackened eyes to put a foe to sleep, terrify it, or sicken it. Use it again each turn while you concentrate."
+      },
+      "notes_ko": "BG3 수치: 지혜 내성 실패 → 잠듦·공포·중독 가운데 고른 것, 집중 10턴 동안 다시 쓰기(행동, 슬롯 없음)",
+      "script": "eyebite",
+      "recast": {
+        "cost": "action",
+        "en": "Glare at another creature without a spell slot."
+      },
+      "variants": {
+        "key": "choice",
+        "options": [
+          {
+            "id": "asleep",
+            "name": {
+              "ko": "잠",
+              "en": "Asleep"
+            }
+          },
+          {
+            "id": "panicked",
+            "name": {
+              "ko": "공황",
+              "en": "Panicked"
+            }
+          },
+          {
+            "id": "sickened",
+            "name": {
+              "ko": "구역질",
+              "en": "Sickened"
+            }
+          }
+        ]
+      },
+      "icon": {
+        "glyph": "eye",
+        "family": "necrotic"
+      }
     },
     {
       "id": "find_the_path",
@@ -14018,12 +15010,17 @@
         "explore_only": false
       },
       "range": {
-        "type": "self"
+        "type": "tiles",
+        "tiles": 2
       },
-      "area": null,
+      "area": {
+        "shape": "sphere",
+        "radius_tiles": 2,
+        "mask": "circle"
+      },
       "duration": {
         "type": "turns",
-        "turns": 10
+        "turns": 3
       },
       "concentration": true,
       "components": {
@@ -14033,14 +15030,23 @@
         "consumed": false
       },
       "effects": {},
-      "game_status": "excluded_v1",
+      "game_status": "included",
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
         "ko": "무적의 구체",
         "en": "Globe of Invulnerability"
       },
-      "notes_ko": "주문 차단 구역 장치가 필요해 1차 제외"
+      "desc": {
+        "ko": "둥근 막을 친다. 안에 있는 동안은 누구도 다치지 않는다.",
+        "en": "Raise a dome. No one inside it can be harmed."
+      },
+      "notes_ko": "BG3 수치: 반경 2칸(3m), 집중 3턴, 안의 생물은 모든 피해 면역",
+      "script": "globe",
+      "icon": {
+        "glyph": "shield",
+        "family": "abjuration"
+      }
     },
     {
       "id": "guards_and_wards",
@@ -14408,10 +15414,14 @@
         "type": "tiles",
         "tiles": 12
       },
-      "area": null,
+      "area": {
+        "shape": "cylinder",
+        "radius_tiles": 2,
+        "mask": "circle"
+      },
       "duration": {
         "type": "turns",
-        "turns": 100
+        "turns": 10
       },
       "concentration": true,
       "components": {
@@ -14420,15 +15430,51 @@
         "material_cost_gp": 0,
         "consumed": false
       },
-      "effects": {},
-      "game_status": "excluded_v1",
+      "effects": {
+        "check": {
+          "type": "save",
+          "ability": "dex",
+          "dc": "spell"
+        },
+        "fail": [
+          {
+            "type": "damage",
+            "dice": "10d6",
+            "damage_type": "cold"
+          }
+        ],
+        "success": [
+          {
+            "type": "damage",
+            "dice": "10d6",
+            "damage_type": "cold",
+            "scale": 0.5
+          }
+        ],
+        "apply": [
+          {
+            "type": "create_surface",
+            "id": "ice"
+          }
+        ]
+      },
+      "game_status": "included",
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
         "ko": "얼음의 벽",
         "en": "Wall of Ice"
       },
-      "notes_ko": "벽 생성 장치가 필요해 1차 제외 — 다음 단계"
+      "desc": {
+        "ko": "얼음 기둥을 세운다. 둘레를 얼리고, 들어가거나 머무는 적이 다친다.",
+        "en": "Raise pillars of ice that freeze the ground and wound foes who enter or stay."
+      },
+      "notes_ko": "BG3 수치: 민첩 내성 10d6 냉기(성공 절반) + 얼음 표면. 줄 대신 반지름 2칸, 길을 막지는 않는다",
+      "script": "aura_emanation",
+      "icon": {
+        "glyph": "snowflake",
+        "family": "cold"
+      }
     },
     {
       "id": "wall_of_thorns",
@@ -14447,7 +15493,11 @@
         "type": "tiles",
         "tiles": 12
       },
-      "area": null,
+      "area": {
+        "shape": "cylinder",
+        "radius_tiles": 2,
+        "mask": "circle"
+      },
       "duration": {
         "type": "turns",
         "turns": 100
@@ -14459,15 +15509,51 @@
         "material_cost_gp": 0,
         "consumed": false
       },
-      "effects": {},
-      "game_status": "excluded_v1",
+      "effects": {
+        "check": {
+          "type": "save",
+          "ability": "dex",
+          "dc": "spell"
+        },
+        "fail": [
+          {
+            "type": "damage",
+            "dice": "7d8",
+            "damage_type": "piercing"
+          }
+        ],
+        "success": [
+          {
+            "type": "damage",
+            "dice": "7d8",
+            "damage_type": "piercing",
+            "scale": 0.5
+          }
+        ],
+        "apply": [
+          {
+            "type": "create_surface",
+            "id": "vines"
+          }
+        ]
+      },
+      "game_status": "included",
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
         "ko": "가시의 벽",
         "en": "Wall of Thorns"
       },
-      "notes_ko": "벽 생성 장치가 필요해 1차 제외 — 다음 단계"
+      "desc": {
+        "ko": "억센 가시덤불을 키운다. 헤치고 지나거나 머무는 적을 찢는다.",
+        "en": "Grow a wall of iron-hard briars that tears at foes who push through or stay."
+      },
+      "notes_ko": "BG3 수치: 민첩 내성 7d8 관통(성공 절반) + 덩굴 표면(어려운 지형). 줄 대신 반지름 2칸",
+      "script": "aura_emanation",
+      "icon": {
+        "glyph": "leaf",
+        "family": "poison"
+      }
     },
     {
       "id": "wind_walk",
@@ -14551,6 +15637,10 @@
         "ko": "칼날 장막",
         "en": "Parry Veil"
       },
+      "desc": {
+        "ko": "둘레에 막을 긋는다. 다음 턴까지 무기 피해를 절반만 받는다.",
+        "en": "Trace a ward in the air. Until your next turn you take half damage from weapons."
+      },
       "level": 0,
       "school": "abjuration",
       "classes": [
@@ -14609,6 +15699,10 @@
         "ko": "호감의 미소",
         "en": "Winning Smile"
       },
+      "desc": {
+        "ko": "미소에 마법을 싣는다. 매력 판정이 유리해진다.",
+        "en": "Put a little magic in your smile, for advantage on Charisma checks."
+      },
       "level": 0,
       "school": "enchantment",
       "classes": [
@@ -14666,6 +15760,10 @@
         "ko": "마법 곤봉",
         "en": "Shillelagh"
       },
+      "desc": {
+        "ko": "곤봉이나 육척봉에 자연의 힘을 싣는다. 힘 대신 주문 능력으로 휘두른다.",
+        "en": "Fill a club or quarterstaff with nature's power and swing it with your spellcasting ability."
+      },
       "level": 0,
       "school": "transmutation",
       "classes": [
@@ -14708,6 +15806,10 @@
       "name": {
         "ko": "가시덩굴 채찍",
         "en": "Bramble Lash"
+      },
+      "desc": {
+        "ko": "가시덩굴을 뻗어 때리고, 맞은 적을 끌어당긴다.",
+        "en": "Lash out with a thorned vine and drag the target closer."
       },
       "level": 0,
       "school": "transmutation",
@@ -14757,6 +15859,10 @@
       "name": {
         "ko": "조종",
         "en": "Death Knell"
+      },
+      "desc": {
+        "ko": "한 명에게만 들리는 종을 울린다. 이미 다친 자에게 더 아프다.",
+        "en": "Toll a bell only one creature hears. It hurts the wounded more."
       },
       "level": 0,
       "school": "necromancy",
@@ -14809,6 +15915,10 @@
         "ko": "우레 칼날",
         "en": "Thunder Edge"
       },
+      "desc": {
+        "ko": "무기에 울림을 가둔다. 맞은 적이 움직이면 천둥이 터진다.",
+        "en": "Trap thunder in your blade. If the target moves after being hit, it booms."
+      },
       "level": 0,
       "school": "evocation",
       "classes": [
@@ -14854,6 +15964,10 @@
         "ko": "잉걸 칼날",
         "en": "Ember Edge"
       },
+      "desc": {
+        "ko": "불붙은 칼로 벤다. 불꽃이 곁의 다른 적에게 튄다.",
+        "en": "Cut with a burning blade. Flame leaps to another foe nearby."
+      },
       "level": 0,
       "school": "evocation",
       "classes": [
@@ -14897,6 +16011,10 @@
       "name": {
         "ko": "번개 올가미",
         "en": "Storm Tether"
+      },
+      "desc": {
+        "ko": "번개 밧줄로 적을 옆까지 끌어와 지진다.",
+        "en": "Haul a foe to your side with a rope of lightning and shock it."
       },
       "level": 0,
       "school": "evocation",
@@ -14949,6 +16067,10 @@
         "ko": "서리 갑주",
         "en": "Rime Mantle"
       },
+      "desc": {
+        "ko": "서리를 갑옷처럼 두른다. 임시 HP가 남은 동안 가까이서 때린 적이 언다.",
+        "en": "Wear frost like armour. While the temporary hit points last, melee attackers are chilled."
+      },
       "level": 1,
       "school": "abjuration",
       "classes": [
@@ -14996,6 +16118,10 @@
       "name": {
         "ko": "그늘의 손아귀",
         "en": "Umbral Grasp"
+      },
+      "desc": {
+        "ko": "그림자 손이 둘레의 모두를 할퀸다. 맞은 자는 반응하지 못한다.",
+        "en": "Shadowy hands rake everyone around you and rob them of reactions."
       },
       "level": 1,
       "school": "conjuration",
@@ -15073,6 +16199,10 @@
         "ko": "결투 강요",
         "en": "Binding Challenge"
       },
+      "desc": {
+        "ko": "결투를 건다. 나 말고 다른 이를 노리면 공격이 불리해진다.",
+        "en": "Force a duel. The target has disadvantage when attacking anyone but you."
+      },
       "level": 1,
       "school": "enchantment",
       "classes": [
@@ -15129,6 +16259,10 @@
         "ko": "가시 세례",
         "en": "Thorn Volley"
       },
+      "desc": {
+        "ko": "화살이 꽂힌 자리에서 가시가 터진다. 빗나가도 터진다.",
+        "en": "Thorns burst where your arrow lands, hit or miss."
+      },
       "level": 1,
       "school": "conjuration",
       "classes": [
@@ -15183,6 +16317,10 @@
         "ko": "천둥 일격",
         "en": "Thunderclap Strike"
       },
+      "desc": {
+        "ko": "천둥을 실어 때린다. 맞은 적이 밀려나 넘어진다.",
+        "en": "Strike with thunder, knocking the target back and down."
+      },
       "level": 1,
       "school": "evocation",
       "classes": [
@@ -15232,6 +16370,10 @@
       "name": {
         "ko": "번개 사슬",
         "en": "Arc Tether"
+      },
+      "desc": {
+        "ko": "한 명과 번개로 이어진다. 집중하는 동안 다시 지질 수 있다.",
+        "en": "Link to a creature with lightning and shock it again while you concentrate."
       },
       "level": 1,
       "school": "evocation",
@@ -15293,6 +16435,10 @@
         "ko": "분노 일격",
         "en": "Wrath Strike"
       },
+      "desc": {
+        "ko": "분노를 실어 때린다. 맞은 적이 겁에 질린다.",
+        "en": "Strike with fury that fills the target with fear."
+      },
       "level": 1,
       "school": "evocation",
       "classes": [
@@ -15343,6 +16489,10 @@
         "ko": "광휘 낙인",
         "en": "Radiant Brand"
       },
+      "desc": {
+        "ko": "빛의 낙인을 찍는다. 찍힌 적은 모습을 감추지 못한다.",
+        "en": "Sear a brand of light into the target, so it cannot turn invisible."
+      },
       "level": 2,
       "school": "evocation",
       "classes": [
@@ -15392,6 +16542,10 @@
       "name": {
         "ko": "칼날 회오리",
         "en": "Whirling Blades"
+      },
+      "desc": {
+        "ko": "허공에 칼날을 돌린다. 들어가거나 머무는 적이 베인다.",
+        "en": "Set blades spinning in the air to cut any foe who enters or stays."
       },
       "level": 2,
       "school": "conjuration",
@@ -15457,6 +16611,10 @@
         "ko": "광기의 관",
         "en": "Maddening Crown"
       },
+      "desc": {
+        "ko": "비틀린 관을 씌운다. 가장 가까운 이를 아군이든 적이든 공격한다.",
+        "en": "Place a twisted crown on a humanoid. It attacks whoever is nearest, friend or foe."
+      },
       "level": 2,
       "school": "enchantment",
       "classes": [
@@ -15517,6 +16675,10 @@
         "ko": "미혹",
         "en": "Enthrall"
       },
+      "desc": {
+        "ko": "이야기로 눈과 귀를 붙든다. 주위를 제대로 살피지 못한다.",
+        "en": "Hold a creature rapt with your words, so it barely notices its surroundings."
+      },
       "level": 2,
       "school": "enchantment",
       "classes": [
@@ -15574,6 +16736,10 @@
         "ko": "화염 검",
         "en": "Flame Blade"
       },
+      "desc": {
+        "ko": "손에 불꽃 칼을 쥔다. 열 턴 동안 무기로 쓴다.",
+        "en": "A blade of fire forms in your hand and serves as a weapon for ten turns."
+      },
       "level": 2,
       "school": "evocation",
       "classes": [
@@ -15622,6 +16788,10 @@
       "name": {
         "ko": "금속 가열",
         "en": "Heat Metal"
+      },
+      "desc": {
+        "ko": "적이 쥔 쇠를 벌겋게 달군다. 무기를 놓치거나 고통에 떤다. 집중하는 동안 다시 달굴 수 있다.",
+        "en": "Heat a foe's metal until it glows. It drops its weapon or fights through pain. Repeat while you concentrate."
       },
       "level": 2,
       "school": "transmutation",
@@ -15682,6 +16852,10 @@
       "name": {
         "ko": "달빛 광선",
         "en": "Moonbeam"
+      },
+      "desc": {
+        "ko": "창백한 달빛 기둥을 세운다. 들어가거나 머무는 적을 태운다.",
+        "en": "Raise a pale pillar of moonlight that burns foes who enter or stay."
       },
       "level": 2,
       "school": "evocation",
@@ -15757,6 +16931,10 @@
         "ko": "환영력",
         "en": "Phantasmal Force"
       },
+      "desc": {
+        "ko": "머릿속에 거짓 위협을 심는다. 있지도 않은 것에 턴마다 다친다.",
+        "en": "Plant a false threat in the mind. It wounds the target every turn, though nothing is there."
+      },
       "level": 2,
       "school": "illusion",
       "classes": [
@@ -15815,6 +16993,10 @@
         "ko": "그늘 칼날",
         "en": "Gloom Blade"
       },
+      "desc": {
+        "ko": "그늘을 뭉쳐 소검을 만든다. 정신을 벤다.",
+        "en": "Shape gloom into a shortsword that cuts the mind."
+      },
       "level": 2,
       "school": "illusion",
       "classes": [
@@ -15866,6 +17048,10 @@
         "ko": "섬광 일격",
         "en": "Glare Strike"
       },
+      "desc": {
+        "ko": "눈부신 빛을 실어 때린다. 맞은 적의 눈이 먼다.",
+        "en": "Strike with blinding light that takes the target's sight."
+      },
       "level": 3,
       "school": "evocation",
       "classes": [
@@ -15915,6 +17101,10 @@
       "name": {
         "ko": "낙뢰 소환",
         "en": "Call Lightning"
+      },
+      "desc": {
+        "ko": "먹구름을 부르고 벼락을 내린다. 집중하는 동안 턴마다 다시 내릴 수 있다.",
+        "en": "Gather a storm cloud and call down lightning. Call it again each turn while you concentrate."
       },
       "level": 3,
       "school": "conjuration",
@@ -15994,6 +17184,10 @@
         "ko": "강철 세례",
         "en": "Steel Barrage"
       },
+      "desc": {
+        "ko": "쥔 무기를 수십 개로 불려 부채꼴로 퍼붓는다.",
+        "en": "Multiply your weapon into dozens and send them out in a cone."
+      },
       "level": 3,
       "school": "conjuration",
       "classes": [
@@ -16044,6 +17238,10 @@
       "name": {
         "ko": "열성의 망토",
         "en": "Zealot's Mantle"
+      },
+      "desc": {
+        "ko": "둘레의 아군에게 성스러운 열기를 입힌다. 맞힐 때마다 광휘 1d4를 더한다.",
+        "en": "Wrap nearby allies in holy fervour, adding 1d4 radiant to their hits."
       },
       "level": 3,
       "school": "evocation",
@@ -16098,6 +17296,10 @@
       "name": {
         "ko": "원소 무기화",
         "en": "Elemental Edge"
+      },
+      "desc": {
+        "ko": "무기에 고른 원소를 입힌다. 더 잘 맞고 원소 피해를 더한다.",
+        "en": "Coat a weapon in an element of your choice. It strikes truer and deals extra damage."
       },
       "level": 3,
       "school": "transmutation",
@@ -16189,6 +17391,10 @@
         "ko": "죽은 듯한 잠",
         "en": "Deathly Repose"
       },
+      "desc": {
+        "ko": "죽은 듯이 잠재운다. 정신 피해 말고는 절반만 받고 독에 걸리지 않는다.",
+        "en": "Send an ally into a deathlike sleep. It halves all but psychic damage and wards off poison."
+      },
       "level": 3,
       "school": "necromancy",
       "classes": [
@@ -16240,6 +17446,10 @@
       "name": {
         "ko": "허공의 굶주림",
         "en": "Void Hunger"
+      },
+      "desc": {
+        "ko": "굶주린 어둠을 연다. 안에 든 적을 냉기로 얼리고 산으로 녹인다.",
+        "en": "Open a hungry darkness that freezes and dissolves foes inside."
       },
       "level": 3,
       "school": "conjuration",
@@ -16314,6 +17524,10 @@
         "ko": "폭풍 화살",
         "en": "Storm Arrow"
       },
+      "desc": {
+        "ko": "화살이 번개로 바뀌어 꽂히고, 둘레로 튄다. 빗나가도 절반은 다친다.",
+        "en": "Your arrow becomes lightning and arcs outward. Even a miss deals half."
+      },
       "level": 3,
       "school": "transmutation",
       "classes": [
@@ -16367,6 +17581,10 @@
       "name": {
         "ko": "식물 성장",
         "en": "Plant Growth"
+      },
+      "desc": {
+        "ko": "풀과 덤불을 무성하게 키운다. 지나려면 네 배로 힘이 든다.",
+        "en": "Make grass and brush grow wild. Crossing it takes four times the effort."
       },
       "level": 3,
       "school": "transmutation",
@@ -16424,6 +17642,10 @@
         "ko": "휘감는 덩굴",
         "en": "Strangling Vine"
       },
+      "desc": {
+        "ko": "땅에서 덩굴을 불러 적을 잡아당긴다. 집중하는 동안 보너스 행동으로 다시 당긴다.",
+        "en": "Call a vine that yanks foes toward it. Pull again as a bonus action while you concentrate."
+      },
       "level": 4,
       "school": "conjuration",
       "classes": [
@@ -16478,6 +17700,10 @@
         "ko": "정신 충격 일격",
         "en": "Mind-Jolt Strike"
       },
+      "desc": {
+        "ko": "정신을 뒤흔드는 일격. 맞은 적이 잠시 비틀거리며 제대로 싸우지 못한다.",
+        "en": "A blow that rattles the mind, leaving the target reeling for a turn."
+      },
       "level": 4,
       "school": "enchantment",
       "classes": [
@@ -16528,6 +17754,10 @@
         "ko": "추방 일격",
         "en": "Exile Strike"
       },
+      "desc": {
+        "ko": "역장을 실어 때린다. HP가 50 이하로 떨어진 적은 다른 차원으로 쫓겨난다.",
+        "en": "Strike with raw force. A foe left at 50 hit points or fewer is banished."
+      },
       "level": 5,
       "school": "abjuration",
       "classes": [
@@ -16577,6 +17807,10 @@
       "name": {
         "ko": "분쇄의 파동",
         "en": "Sundering Wave"
+      },
+      "desc": {
+        "ko": "땅을 내리쳐 둘레의 적만 천둥과 광휘로 쓸어 넘어뜨린다.",
+        "en": "Slam the ground, sweeping only your foes with thunder and radiance and knocking them down."
       },
       "level": 5,
       "school": "evocation",
@@ -16660,6 +17894,10 @@
         "ko": "쌍둥이 관문",
         "en": "Twin Gate"
       },
+      "desc": {
+        "ko": "이어진 관문 둘을 세운다. 누구든 한쪽으로 들어가면 다른 쪽으로 나온다.",
+        "en": "Raise two linked gates. Anyone who enters one steps out of the other."
+      },
       "level": 6,
       "school": "conjuration",
       "classes": [
@@ -16705,6 +17943,10 @@
       "name": {
         "ko": "새 모습",
         "en": "Bird Form"
+      },
+      "desc": {
+        "ko": "작은 새로 변해 날아오른다.",
+        "en": "Turn into a small bird and take flight."
       },
       "level": 4,
       "school": "transmutation",

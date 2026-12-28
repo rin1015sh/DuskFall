@@ -368,6 +368,9 @@
             "deferred"
           ]
         },
+        "desc": {
+          "type": "object"
+        },
         "notes_ko": {
           "type": "string"
         },

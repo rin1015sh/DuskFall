@@ -280,6 +280,10 @@
     },
     {
       "id": "extra_attack",
+      "desc": {
+        "ko": "공격 행동 한 번에 무기를 두 번 휘두른다.",
+        "en": "Attack twice when you take the Attack action."
+      },
       "name": {
         "ko": "추가 공격",
         "en": "Extra Attack"
@@ -1053,6 +1057,10 @@
     }
   },
   "glyph": "bow",
+  "show": [
+    {"anim": "attack_ranged", "weapon": "longbow", "secs": 0.95, "fx": [{"id": "st_mark", "at": "head", "secs": 1.0}]},
+    {"anim": "attack_ranged", "weapon": "longbow", "secs": 1.0, "fx": [{"id": "st_glow_nature", "at": "foot", "secs": 1.0, "back": true}]}
+  ],
   "summary": {
     "ko": "황야를 누비는 사냥꾼. 활과 짐승, 자연 주문으로 적을 쫓는다.",
     "en": "A hunter of the wilds who tracks prey with bow and nature magic."

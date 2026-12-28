@@ -216,7 +216,7 @@ func _range_ring(g: Node) -> void:
 	if who == null:
 		return
 	var n: int = scene._mode_range()
-	if n <= 1:
+	if n < 1:
 		return
 	var sz: int = g.size_of(who)
 	var half := Vector2.ONE * float(sz) * 0.5
@@ -270,7 +270,7 @@ func _disc_flat(center: Vector2, r: float, fill: Color) -> void:
 ## 탐험 표시: 은신 중이면 파티가 보는 적의 시야 원뿔(칸 빛 단계별 색 — 5단계), 찾은 함정(붉게), 살펴볼 것(노랗게).
 ## 주문이 남긴 존재(Spiritual Weapon·Flaming Sphere·Mage Hand·환영·침묵·오두막)
 func _entities(g: Node) -> void:
-	const COL := {"spiritual_weapon": Color(0.75, 0.8, 1.0), "flaming_sphere": Color(1.0, 0.5, 0.15), "mage_hand": Color(0.6, 0.9, 0.8),
+	const COL := {"spiritual_weapon": Color(0.75, 0.8, 1.0), "flaming_sphere": Color(1.0, 0.5, 0.15), "mage_hand": Color(0.6, 0.9, 0.8), "guardian": Color(1.0, 0.88, 0.5),
 		"illusion": Color(0.75, 0.6, 1.0), "silence": Color(0.6, 0.6, 0.7), "tiny_hut": Color(0.9, 0.8, 0.5)}
 	for inst: Dictionary in preload("res://scripts/rules/spellcasting.gd").instances.values():
 		var e: Dictionary = inst.get("entity", {})

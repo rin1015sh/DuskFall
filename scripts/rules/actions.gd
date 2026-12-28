@@ -55,7 +55,7 @@ static func defs() -> Dictionary:
 static func def_of(key: String) -> Dictionary:
 	if key.begins_with("spell:"):
 		var sp := RulesDB.get_entry("spell", key.trim_prefix("spell:"))
-		return {"id": key, "name": sp.get("name", {}), "desc": {"ko": NoteText.clean(str(sp.get("notes_ko", ""))), "en": ""},
+		return {"id": key, "name": sp.get("name", {}), "desc": sp.get("desc", {"ko": NoteText.clean(str(sp.get("notes_ko", ""))), "en": ""}),
 			"cost": Spellcasting._cost(sp) if not sp.is_empty() else "action", "target": "cell", "tab": "spells", "spell": sp}
 	if key.begins_with("feature:"):
 		var fid := key.trim_prefix("feature:")
@@ -64,7 +64,8 @@ static func def_of(key: String) -> Dictionary:
 			"cost": COST_NAME.get(str(f.get("kind", "free")), "free"), "target": str(f.get("target", "self")), "tab": "class",
 			"icon": "res://assets/" + str(f.get("icon", "statuses/buff.webp")), "explore": bool(f.get("explore", false)),
 			"resource": f.get("resource", ""), "requires_condition": f.get("requires_condition", []), "requires_cap": f.get("requires_cap", ""),
-			"resource_amount": int(f.get("resource_amount", 1))}
+			"resource_amount": int(f.get("resource_amount", 1)), "script": str(f.get("script", "")), "whirlwind": bool(f.get("whirlwind", false)),
+			"range_tiles": int(f.get("range_tiles", 0))}
 	if key.begins_with("entity:"):
 		var kind := key.trim_prefix("entity:")
 		return ENTITY_ACTIONS.get(kind, {}).duplicate(true)
@@ -369,13 +370,19 @@ static func preview(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 	var out := {"valid": true, "lines": []}
 	if t != null:
 		out["lines"].append_array(Resolver.lore_lines(c, t))  # 사냥꾼의 지식: 표식한 대상의 저항·면역·취약
+	var area := {}  # 여럿을 치는 무기 행동: 대상이 없어도 휘두를 쪽을 보여 준다(strike_area.gd)
+	if key.begins_with("wa_") and str(d.get("kind", "")) != "gear" or str(d.get("script", "")) == "volley":
+		var sw := ActionsWeapon.StrikeArea.of(world, c, key, d, cell)
+		if not sw.is_empty():
+			area = {"area": sw["cells"], "shape": sw["shape"]}
+			out.merge(area)
 	match d.get("target", "self"):
 		"enemy":
 			if t == null and key in ["attack", "ranged_attack"] and not grid.object_at(cell).is_empty():
 				var obj: Dictionary = grid.object_at(cell)
 				return {"valid": key != "ranged_attack" or grid.has_line_of_sight(grid.cell_of(c), cell), "object": true, "lines": ["%s 공격(AC %d, HP %d)" % [obj.get("id", "물체"), int(obj.get("ac", 10)), int(obj.get("hp", 1))]]}  # 벽 너머 물체는 못 쏜다
 			if t == null or t == c or t.dead:
-				return {"valid": false, "lines": ["대상을 골라야 한다"]}  # BG3: 아군·중립도 노릴 수 있다(미리보기에 경고)
+				return {"valid": false, "lines": ["대상을 골라야 한다"]}.merged(area)  # BG3: 아군·중립도 노릴 수 있다(미리보기에 경고)
 			var warn := friendly_fire_warning(c, t)
 			if warn != "":
 				out["warning"] = warn
@@ -485,12 +492,19 @@ static func preview(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 				var wid := _wa_weapon(c, key)
 				var p := Combat.preview_attack(world, c, t, {"weapon": wid})
 				if not p.get("valid", false):
-					return {"valid": false, "lines": [p.get("reason", "")]}
+					return {"valid": false, "lines": [p.get("reason", "")]}.merged(area)
 				out["lines"].append("명중 %d%%" % roundi(p["hit_chance"] * 100))
+				ActionsWeapon.StrikeArea.add_preview(world, c, key, wa, cell, wid, out)
 				out["chance"] = p["hit_chance"]
 				out.merge(roll_chips(p), true)
 				if wa.has("save"):
 					out["lines"].append("%s 내성 DC %d" % [str(wa["save"]).to_upper(), weapon_action_dc(c, wid)])
+			elif str(d.get("script", "")) == "volley":
+				var swing: Dictionary = ActionsWeapon.StrikeArea.of(world, c, key, d, cell)
+				ActionsWeapon.StrikeArea.add_preview(world, c, key, d, cell, str(c.weapon_sets.get("melee" if d.get("whirlwind", false) else "ranged", {}).get("main", "")), out)
+				if (swing["foes"] as Array).is_empty():
+					out["valid"] = false
+					out["lines"] = ["맞을 적이 없다"]
 			elif key.begins_with("spell:"):
 				var p := Spellcasting.preview(world, c, key.trim_prefix("spell:"), cell)
 				out["valid"] = p["valid"]

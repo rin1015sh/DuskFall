@@ -159,7 +159,7 @@ static func entry(key: String) -> Dictionary:
 				desc = UiText.name_of(d.get("desc", {}))
 			"spell":  # 주문 notes_ko는 작업 메모라 쓰지 않고 행동 설명(레벨·사거리·집중·내성·주사위)
 				var i: Dictionary = load("res://scenes/ui/action_info.gd").describe({}, null, "spell:" + id, false)
-				desc = "\n".join([i["meta"], i["dice"]].filter(func(s: String) -> bool: return s != ""))
+				desc = "\n".join([i["meta"], i["dice"], i["desc"]].filter(func(s: String) -> bool: return s != ""))
 			"surface":
 				desc = preload("res://scripts/rules/note_text.gd").clean(str(d.get("notes_ko", ""))) if UiText.lang == "ko" else ""
 	return {"title": UiText.name_of(_name_dict(key)), "kind": _t(KIND_NAMES.get(kind, ["", ""])[0], KIND_NAMES.get(kind, ["", ""])[1]), "desc": desc}

@@ -249,6 +249,10 @@
     },
     {
       "id": "revert_wild_shape",
+      "desc": {
+        "ko": "짐승의 모습을 벗고 원래 몸으로 돌아온다.",
+        "en": "Shed your beast shape and return to your own body."
+      },
       "fx": {
         "theme": "poof"
       },
@@ -983,6 +987,10 @@
     ]
   },
   "glyph": "leaf",
+  "show": [
+    {"anim": "cast_slam", "secs": 1.1, "fx": [{"id": "st_vines", "at": "foot", "t": 0.45, "secs": 2.4}, {"id": "motes_poison", "at": "chest", "t": 0.4}]},
+    {"anim": "cast_raise", "secs": 1.2, "fx": [{"id": "st_glow_nature", "at": "foot", "secs": 1.2, "back": true}, {"id": "motes_poison", "at": "head", "t": 0.3}]}
+  ],
   "summary": {
     "ko": "자연의 힘을 부르는 수호자. 짐승으로 변하고 땅의 주문을 쓴다.",
     "en": "A guardian of nature who takes beast shapes and calls on the wild."

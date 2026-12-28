@@ -65,6 +65,10 @@
   "features": [
     {
       "id": "expertise",
+      "desc": {
+        "ko": "숙련한 기능 둘을 고른다. 그 판정에는 숙련 보너스를 두 배로 더한다.",
+        "en": "Choose two skills you know. Your proficiency bonus is doubled for them."
+      },
       "name": {
         "ko": "전문화",
         "en": "Expertise"
@@ -179,6 +183,10 @@
     },
     {
       "id": "reliable_talent",
+      "desc": {
+        "ko": "숙련한 기능은 실수하지 않는다. d20이 10보다 낮게 나와도 10으로 친다.",
+        "en": "You do not slip up at what you know. Any d20 below 10 counts as 10 on skills you are proficient in."
+      },
       "name": {
         "ko": "믿음직한 재능",
         "en": "Reliable Talent"
@@ -554,6 +562,11 @@
     }
   },
   "glyph": "dagger_eye",
+  "show": [
+    {"anim": "sneak", "secs": 1.5, "fx": [{"id": "st_glow_shadow", "at": "foot", "secs": 1.5, "back": true}]},
+    {"anim": "attack_stab", "secs": 0.55, "fx": [{"id": "thrust", "at": "front", "t": 0.16}]},
+    {"anim": "attack_slash_b", "secs": 0.8, "fx": [{"id": "slash", "at": "front", "t": 0.2}, {"id": "crit", "at": "front", "t": 0.24}]}
+  ],
   "summary": {
     "ko": "그림자 속의 솜씨꾼. 급소를 노리고 자물쇠·함정을 다룬다.",
     "en": "A cunning expert who strikes weak spots and handles locks and traps."

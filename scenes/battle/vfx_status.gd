@@ -7,7 +7,7 @@ extends RefCounted
 
 const FX := {
 	# SRD 기본 상태
-	"blinded": ["st_blind", true], "charmed": ["st_charmed", true], "frightened": ["st_fear", true], "incapacitated": ["st_stunned", true],
+	"blinded": ["st_blind", true], "charmed": ["st_charmed", true], "dominated": ["st_charmed", true], "confused": ["st_confused", true], "force_sphere": ["st_glow_arcane", false], "globe_warded": ["st_glow_arcane", false], "frightened": ["st_fear", true], "incapacitated": ["st_stunned", true],
 	"paralyzed": ["st_stunned", true], "poisoned": ["st_poisoned", false], "restrained": ["st_bind", false], "stunned": ["st_stunned", true],
 	"unconscious": ["st_sleep", true],
 	# 환경
@@ -62,7 +62,7 @@ const ELEMENT_GLOW := {"fire": "st_glow_fire", "cold": "st_glow_cold", "lightnin
 const READY_WORDS := {"searing": "st_glow_fire", "thunderclap": "st_glow_lightning", "wrath": "st_glow_lightning", "mind": "st_glow_arcane",
 	"exile": "st_glow_arcane", "ensnaring": "st_glow_nature"}
 ## 일부러 고리 효과가 없는 상태(장부·자세·무기 코팅·다른 그림이 맡음 — 투명은 반투명 몸, 엎드림은 눕는 자세, 날기는 높이)
-const QUIET := ["name_held", "vow_strike", "vow_shield", "vow_rise", "invisible", "prone", "petrified", "coated_weapon", "flying", "levitating", "ethereal", "spider_climbing", "water_walking",
+const QUIET := ["polymorphed", "name_held", "vow_strike", "vow_shield", "vow_rise", "invisible", "prone", "petrified", "coated_weapon", "flying", "levitating", "ethereal", "spider_climbing", "water_walking",
 	"water_breathing", "divine_sensed", "banished", "feasted", "surge_teleport", "vow_of_enmity_self", "feigning_death",
 	"surprised", "winded", "weak_grip", "disarmed", "armor_unproficient", "encumbered", "heavily_encumbered", "wild_shaped", "heroic_inspiration",
 	"reactionless", "evasive_footwork", "spurred", "defensive_flourish", "frenzied_strain", "dirty_advantage", "shadow_stepped",

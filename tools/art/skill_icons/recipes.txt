@@ -1,0 +1,914 @@
+# 키  계열  조리법 — 스킬 하나에 한 줄(draw.py 머리글의 꼴). 새 스킬을 넣으면 여기에 한 줄 더하고 bake.py를 돌린다.
+[spell]
+acid_arrow acid arrow drops
+acid_splash acid splash
+aid heal shields plus*.7
+animate_dead necrotic risen skull
+arcane_lock arcane lock rune
+bane curse person downs
+beacon_of_hope holy lantern cross@0,5*.4:heal
+bestow_curse curse hand skull:necrotic
+bless holy hands_pray ups
+blindness_deafness shadow eye_slash ear:gray
+blink arcane person sparkle@-15,-14*.5 sparkle@16,12*.5
+blur illusion person*.95 fog@0,14*.7
+burning_hands fire hand flamefan@0,-15*.6
+calm_emotions divine heart waves:ward
+charm_person charm person heart
+chill_touch necrotic bonehand snowflake:cold
+chromatic_orb force orb prism:gold flame@-15,14*.4:fire
+color_spray illusion rainbow eye_slash
+command holy command
+counterspell arcane counter wand*.6
+create_or_destroy_water cold drop rain
+cure_wounds heal hand cross@0,8*.5:holy
+dancing_lights radiant lights
+darkness shadow darkorb
+darkvision shadow eye moon
+daylight radiant sun
+detect_thoughts psychic mind eye
+disguise_self illusion mask swap
+enhance_ability ward person up
+enlarge_reduce arcane bigsmall
+expeditious_retreat air speedrun
+faerie_fire charm orbs*1.08:illusion person@0,1*.7
+false_life necrotic heart shield:steel
+fear psychic scream
+feather_fall air feather faller
+find_familiar arcane cat circle8
+fire_bolt fire comet
+fireball fire fireball
+flaming_sphere fire orb flame@0,-2*.8 footsteps:time
+fly air wings
+fog_cloud air fog
+glyph_of_warding arcane rune impact:fire
+grease earth puddle faller
+guidance holy handup star
+guiding_bolt radiant comet target
+gust_of_wind air gust
+haste gold runner chevrons
+healing_word heal voice plus*.7
+hellish_rebuke fire horned flame@15,14*.5
+hideous_laughter charm laugh
+hold_person psychic person chain_x@0,2*.72:steel
+hypnotic_pattern illusion spiral eye@0,0*.55
+ice_knife cold dagger snowflake
+inflict_wounds necrotic hand blood@0,8*.5:blood
+invisibility illusion eye_slash cloak:shadow
+jump air jumper
+knock gold unlock key
+lesser_restoration heal flask cross@0,8*.4:holy
+light radiant candle sunburst@0,-14*.5
+lightning_bolt lightning boltline
+longstrider nature boot chevrons
+mage_armor ward armor sparkle:arcane
+mage_hand arcane glove sparkle
+magic_missile force rays3
+magic_weapon arcane sword sparkle@12,-12*.6
+mass_healing_word heal voice people@14,12*.56
+minor_illusion illusion cat*.9 fog@0,16*.6
+mirror_image illusion people mirror
+misty_step arcane footsteps cloud@0,14*.6:air
+pass_without_trace nature footsteps eye_slash:shadow
+poison_spray poison spray
+prayer_of_healing heal hands_pray plus*.8
+protection_from_energy ward shield flame@-10,-4*.36:fire snowflake@11,-4*.32:cold bolt@0,14*.34:lightning
+protection_from_evil_and_good holy shield horned@0,-1*.5:blood
+protection_from_poison ward shield drop@0,0*.48:poison
+ray_of_enfeeblement necrotic comet downs
+ray_of_frost cold comet snowflake
+ray_of_sickness poison comet skull
+remove_curse holy brokenchain skull:curse
+resistance ward shieldhollow
+revivify heal heart_beat sunburst:holy
+sacred_flame radiant flamepillar
+sanctuary holy bubble
+scorching_ray fire rays3 flame
+see_invisibility divine eye person@0,0*.4:shadow
+shatter thunder crack
+shield ward shield
+shield_of_faith holy shield cross@0,-1*.36:divine
+shocking_grasp lightning claw_hand bolt@0,-4*.6
+silence shadow silence
+sleep charm zzz
+sleet_storm cold rain snowflake
+slow time runner hourglass
+speak_with_animals nature paw speech
+speak_with_dead necrotic skull speech
+spirit_guardians holy orbs*1.08 angel@0,0*.6
+spiritual_weapon force swordup wings@0,-8*.7:holy
+stinking_cloud poison cloud skull@0,3*.42
+thaumaturgy holy voice bell
+thunderwave thunder sonic
+true_strike divine target sword@0,0*.62:steel
+vampiric_touch blood fangs heart
+warding_bond holy people chains@0,16*.42:gold
+web white web spider:shadow
+hunters_mark nature target paw@0,0*.4:blood
+ensnaring_strike nature vines arrow
+entangle nature vines person
+goodberry nature berries
+barkskin earth bark shield:nature
+spike_growth nature thorns
+divine_smite radiant sword sunburst@11,-11*.75
+searing_smite fire sword flame@10,-12*.7
+divine_favor radiant sword cross@15,14*.4:holy
+heroism gold crown heart@0,8*.5:charm
+vicious_mockery psychic mouth bolt@0,6*.5
+dissonant_whispers psychic ear notes
+eldritch_blast force hand comet@8,-10*.7
+hex curse circle8 skull@0,0*.45
+produce_flame fire hand flame@0,-14*.6
+banishment holy portal person@0,2*.55:shadow
+black_tentacles shadow tentacle
+blight necrotic leaf skull
+death_ward holy tomb shield:ward
+dimension_door arcane door sparkle
+fire_shield fire shield flame@0,0*.62
+freedom_of_movement divine brokenchain runner
+greater_invisibility illusion cloak eye_slash@0,-4*.6 star:gold
+ice_storm cold icestorm
+phantasmal_killer psychic scythe mind
+stoneskin earth person rock
+wall_of_fire fire flamewall
+conjure_woodland_beings nature tree person
+cloudkill poison fumes skull@0,4*.6
+cone_of_cold cold icecone
+contagion poison hand spores
+dispel_evil_and_good holy horned:blood counter@0,0*1:holy
+flame_strike fire flamepillar sun@0,-22*.36:radiant
+greater_restoration heal flask sunburst@0,8*.5:holy
+hold_monster psychic dragon chain_x@0,2*.72:steel
+insect_plague poison swarm
+mass_cure_wounds heal hand people@0,14*.62
+telekinesis arcane hand rock@0,-16*.45:earth
+chain_lightning lightning boltchain
+circle_of_death necrotic orbs*1.08 skull@0,0*.6
+disintegrate acid comet@0,0 rock@13,13*.45:gray
+flesh_to_stone earth hand rock@0,10*.55:gray
+freezing_sphere cold orb snowflake@0,0*.6
+harm necrotic heart_broken
+heal heal cross
+heroes_feast gold feast
+irresistible_dance charm dancer notes
+sunbeam radiant sunbeam
+parry_veil ward swords shieldhollow@0,0*1.05
+winning_smile charm smile
+shillelagh nature wood sparkle
+bramble_lash nature whip thorn@-13,12*.55
+death_knell necrotic bell skull@0,0*.36
+thunder_edge thunder sword sonic
+ember_edge fire sword comet@-13,-13*.5
+storm_tether lightning whip bolt
+rime_mantle cold armor icicles@0,12*.6
+umbral_grasp shadow tentacle claw_hand@0,8*.5:necrotic
+binding_challenge gold swords chains@0,14*.5
+thorn_volley nature arrowrain thornburst
+thunderclap_strike thunder sword shockwave@8,-12*.6
+arc_tether lightning person whip@8,0*.7
+wrath_strike psychic sword scream
+radiant_brand radiant sword eye
+whirling_blades steel knives
+maddening_crown psychic crown_mad
+enthrall charm speech eye@0,-5*.62
+flame_blade fire swordup flame@0,12*.6
+heat_metal fire armor anvil
+moonbeam divine moonbeam
+phantasmal_force psychic mindburst
+gloom_blade shadow sword eclipse:curse
+glare_strike radiant sword eye_slash:holy
+call_lightning lightning stormcloud
+steel_barrage steel arrowrain
+zealots_mantle radiant cloak sword
+elemental_edge gold sword flame@-14,-12*.42:fire bolt@14,14*.42:lightning
+deathly_repose necrotic tomb zzz
+void_hunger shadow vortex tentacle@0,0*.6:curse
+storm_arrow lightning arrow bolt@-12,-12*.6
+plant_growth nature leaves up
+strangling_vine nature vines grab@0,4*.6
+mind_jolt_strike psychic sword mindburst
+exile_strike holy sword portal
+sundering_wave thunder shockwave
+twin_gate arcane portals
+bird_form air eagle
+animal_friendship nature paw heart
+gaseous_form air ghost cloud
+confusion psychic mindspiral
+conjure_minor_elementals arcane circle8 flame@-9,3*.42:fire snowflake@11,3*.36:cold
+dominate_beast nature paw crown
+guardian_of_faith holy angel swordup
+resilient_sphere force bubble shield
+polymorph arcane cat cycle@0,0*1.1
+conjure_elemental fire circle8 tornado:air
+dominate_person psychic puppet
+planar_binding arcane horned chains@0,14*.62
+seeming illusion masks
+wall_of_stone earth wall
+blade_barrier steel knives wall@0,18*.5
+create_undead necrotic risen crown
+eyebite necrotic eye_rays
+globe_of_invulnerability ward dome
+planar_ally holy portal angel@0,2*.62
+wall_of_ice cold wall icicles@0,-14*.66
+wall_of_thorns nature thorns wall@0,19*.55
+wind_walk air footsteps wind@8,-6*.7
+sinew_burst necrotic grab blood
+raise_dead heal tomb sunburst:holy
+dispel_magic arcane counter sparkle
+detect_magic divine eye sparkle
+suggestion charm speech spiral@0,-5*.45
+[action]
+attack common sword
+ranged_attack common bow
+offhand_attack common daggers
+jump common jumper
+shove common shove
+throw common hand rock@0,-17*.45:gray
+dash common speedrun
+disengage common runner shield
+hide gray eye_slash
+help common help
+dip common dagger drop@14,12*.55
+stand_up common kneel up
+break_free common brokenchain
+switch_weapons common sword cycle@0,0*1.1
+cunning_dash cunning speedrun
+cunning_disengage cunning runner shield
+cunning_hide cunning eye_slash
+sneak_melee cunning dagger eye
+sneak_ranged cunning bow eye
+drink item flask mouth
+feed item flask hand
+throw_potion item flask impact
+shoot_arrow item bow star:gold
+coat item sword drops
+read_scroll item scroll sparkle
+eat item feast
+use item glove
+speak_name charm speech scroll@13,13*.5
+throw_item item hand flask@0,-17*.5
+throw_weapon common hand dagger@0,-17*.55
+spread_item item hand drops@0,-15*.55
+bonus_weapon_attack common sword sword~55
+haft_strike common staff impact@0,-12*.6
+charger_attack common horned sword@12,12*.5
+charger_shove common horned shove@12,12*.5
+war_magic_attack arcane sword@-4,4 sparkle@12,-12*.6
+war_priest_attack holy mace sun@12,-12*.55
+entity:spiritual_weapon force swordup wings@0,-8*.7:holy
+entity:flaming_sphere fire orb flame@0,-2*.8
+entity:mage_hand arcane glove sparkle
+[wa]
+a_banishing arcane arrow portal
+a_beguiling charm arrow heart
+a_bursting force arrow impact
+a_enfeebling necrotic arrow skull
+a_grasping nature arrow vines
+a_piercing steel arrow shield_slash
+a_seeking divine arrow target
+a_shadow shadow arrow eye_slash
+charging_thrust steel thrust runner
+crippling_cut steel dagger boot
+crushing_blow steel hammer faller
+d_flick cunning dagger glove
+d_mockery cunning laugh sword
+d_sand earth hand eye_slash:gray
+f_defensive bard sword shield
+f_mobile bard sword runner
+f_slashing bard slashes
+feint steel sword balance
+follow_through steel hammer counter
+g_arcane_battery arcane staff sparkle
+g_arcane_rounds arcane bow2 sparkle
+g_balanced_strike steel sword yin
+g_blade_shriek thunder sword scream
+g_blade_song gold sword notes
+g_blinding_beam radiant sunbeam eye_slash
+g_blinding_shot steel arrow eye_slash
+g_blood_boil blood drop flame@0,6*.5:fire
+g_bull_rush barbarian horned runner
+g_celestial_haste holy wingboot
+g_celestial_shot radiant arrow sunburst
+g_clockwork_link time gear bolt@0,0*.6:lightning
+g_commanders_strike gold flag sword
+g_corrosive_strike acid sword drops
+g_counter_palm monk hand swap
+g_cutting_wind air slashes wind
+g_dark_curse curse sword drops
+g_dark_mantle shadow cloak star:curse
+g_dark_pact blood horned scroll
+g_death_howl necrotic scream sonic
+g_draw_focus monk lungs
+g_duel_call gold glove swords
+g_duel_riposte necrotic swords skull
+g_dusk_veil shadow shield moon
+g_ember_glare fire eye flame
+g_ember_guard fire shieldhollow flame
+g_evening_dark shadow eclipse
+g_favour_cold cold ringfx snowflake
+g_favour_fire fire ringfx flame
+g_favour_lightning lightning ringfx bolt
+g_flare radiant torch sunburst@0,-14*.6
+g_giant_form earth person mountain
+g_guard_trade steel shield sword
+g_gut blood claws blood
+g_haft_blow steel staff impact
+g_holy_bolt holy mace sunburst
+g_hurl_shoe common boot gust
+g_incense gold candle fumes@8,-8*.6:air
+g_invigorate heal sword heart
+g_lash common whip
+g_lunar_bulwark divine shield moon@0,0*.55
+g_menace blood sword horned
+g_mirror_shell ward mirror shield
+g_moon_motes divine moon sparkle
+g_poison_mist poison fog
+g_rebuke gold shield bolt
+g_reel_in steel chains magnet
+g_rough_leap earth jumper rock
+g_scarlet_feast blood feast fangs
+g_shadow_noose shadow grab chains
+g_shield_bash steel shieldbash
+g_shoving_shot steel arrow shove
+g_spore_burst poison spores
+g_storm_call lightning stormcloud horn
+g_storm_rush lightning runner bolt
+g_tendon_cut blood dagger boot
+g_traitors_recovery blood heart cycle
+g_true_riposte holy swords star
+g_unseen_grip arcane grab eye_slash
+g_wake_focus monk eye sunburst
+g_web_shot white web arrow
+g_whirlwind air whirl sword
+gather_strength barbarian muscle up
+hamstring steel arrow boot
+impale steel spear blood:blood
+knock_aside steel swords down
+m_commanders_strike fighter flag speech
+m_disarming_attack fighter sword down
+m_distracting_strike fighter sword eye
+m_evasive_footwork fighter footsteps shield
+m_feinting_attack fighter sword mask
+m_goading_attack fighter sword speech
+m_manoeuvring_attack fighter sword chevrons
+m_menacing_attack fighter sword skull
+m_precision_attack fighter sword target
+m_pushing_attack fighter sword shove
+m_rally fighter flag heart
+m_riposte fighter swords swap
+m_sweeping_attack fighter arcslash sword
+m_trip_attack fighter sword faller
+piercing_bolt steel crossbow arrow
+pommel steel swordup stars
+rending_cut blood slashes blood
+ringing_blow steel mace stars
+running_shot steel bow runner
+set_stance steel shield footsteps
+steady_aim steel bow target
+sternum_strike steel mace lungs
+sweep steel arcslash
+topple steel staff faller
+wrist_strike steel mace glove
+[feature]
+rage barbarian scream flame@0,-20*.5:fire
+unarmored_defense barbarian muscle shield
+danger_sense barbarian ear impact
+reckless_attack barbarian axe skull
+extra_attack fighter swords
+fast_movement barbarian boot chevrons
+feral_instinct barbarian wolf bolt
+brutal_critical barbarian axe impact:blood
+relentless_rage barbarian heart flame
+frenzy barbarian axes blood
+frenzied_strike barbarian axe slashes
+enraged_throw barbarian grab impact
+mindless_rage barbarian mind counter
+intimidating_presence barbarian scream
+maintain_intimidation barbarian scream cycle
+wildheart_speech barbarian paw speech
+bestial_heart barbarian heart paw@0,-1*.55
+unrelenting_ferocity barbarian bear heart
+primal_dash barbarian eagle runner
+diving_strike barbarian eagle down
+primal_stampede barbarian elk runner
+tigers_bloodlust barbarian tiger blood
+inciting_howl barbarian howl
+animal_aspect barbarian paw claws
+animal_aspect_10 barbarian paw cycle@0,0*1.1
+lands_stride_wildheart barbarian boot leaf
+wild_magic_rage barbarian scream dice
+wild_bolt_of_light radiant comet dice
+wild_intangible_spirit illusion ghost dice
+wild_teleport arcane portal dice
+magic_awareness barbarian eye sparkle
+bolstering_magic_boon barbarian dice up
+bolstering_magic_slot1 barbarian gem star
+bolstering_magic_slot2 barbarian gem stars
+bolstering_magic_slot3 barbarian gem sunburst
+unstable_backlash barbarian impact dice
+giants_rage barbarian bigsmall flame
+vapraks_greed barbarian grab bigsmall
+giant_thaumaturgy barbarian mountain bell
+boot_of_the_giants barbarian kick
+elemental_cleaver barbarian axe flame:fire bolt@-14,-14*.42:lightning
+mighty_impel barbarian grab chevrons
+bardic_inspiration bard note dice
+bard_expertise bard star5 mask
+jack_of_all_trades bard cards
+song_of_rest bard lute zzz
+font_of_inspiration bard notes cycle
+expertise_10 bard star5 crown
+countercharm bard note shield
+magical_secrets bard book_star note
+bonus_proficiencies_lore bard book star5
+cutting_words bard speech dagger
+magical_discoveries bard book eye
+valour_training bard shield note
+combat_inspiration bard swords note
+valour_extra_attack bard swords
+swords_training bard sword note
+swords_fighting_style bard sword star5
+blade_flourish bard slashes sword
+swords_extra_attack bard daggers note
+mantle_of_inspiration bard cloak note
+mantle_of_majesty bard cloak crown
+majesty_command bard command crown
+channel_divinity cleric handup sunburst@0,-12*.7
+turn_undead cleric sunburst skull@0,0*.6:necrotic
+destroy_undead cleric skull impact
+divine_intervention cleric halo grab
+disciple_of_life heal book cross
+preserve_life heal hands_pray people
+blessed_healer heal person cross
+divine_strike_life heal mace cross
+warding_flare radiant shield sunburst
+radiance_of_the_dawn radiant dawn
+improved_warding_flare radiant shields sunburst
+potent_spellcasting_light radiant comet up
+blessings_of_knowledge cleric book eye
+knowledge_of_the_ages cleric hourglass book
+read_thoughts cleric mind speech
+potent_spellcasting_knowledge cleric comet book
+acolyte_of_nature nature hands_pray leaf
+charm_animals_and_plants nature leaf heart
+dampen_elements nature shield flame@-9,-2*.4:fire snowflake@10,-2*.36:cold
+divine_strike_nature nature mace leaf
+wrath_of_the_storm lightning stormcloud shield
+destructive_wrath thunder impact bolt@0,0*.7:lightning
+thunderbolt_strike lightning bolt shove
+divine_strike_tempest lightning mace bolt
+blessing_of_the_trickster cunning mask hand
+invoke_duplicity illusion people
+cloak_of_shadows shadow cloak
+divine_strike_trickery poison mace mask
+war_priest cleric swords cross
+guided_strike cleric sword target
+war_gods_blessing cleric helm up
+divine_strike_war cleric mace
+reaper necrotic scythe people
+touch_of_death necrotic hand skull
+inescapable_destruction necrotic skull target
+divine_strike_death necrotic mace skull
+wild_shape druid bear cycle@0,0*1.1
+revert_wild_shape druid person cycle@0,0*1.1
+wild_strike druid claws
+improved_wild_strike druid claws up
+natural_recovery druid leaf cycle@0,0*1.1
+land_cantrip druid mountain sparkle
+circle_land_spells druid tree book
+lands_stride druid boot leaf
+natures_ward druid shield leaf@0,0*.55
+combat_wild_shape druid bear claws
+lunar_mend divine moon plus:heal
+primal_strike druid paw sparkle
+halo_of_spores druid spores
+symbiotic_entity druid person mushroom
+fungal_infestation druid risen mushroom
+spreading_spores druid spores chevrons
+star_map divine constellation
+starry_form divine constellation person@0,1*.7
+luminous_arrow divine arrow star
+dazzling_breath divine dragon star
+cosmic_omen_weal divine clover star
+cosmic_omen_woe curse skull star
+twinkling_constellations divine constellation up
+fighting_style fighter helm swords
+second_wind fighter heart wind
+action_surge fighter chevrons bolt
+indomitable fighter pillar heart
+two_extra_attacks fighter swords plus
+improved_critical fighter sword impact
+remarkable_athlete fighter runner star5
+additional_fighting_style fighter helm plus
+combat_superiority fighter dice sword
+manoeuvres fighter flag swords
+arcane_archer_lore arcane book arrow
+arcane_shot arcane bow sparkle
+curving_shot arcane arrow cycle
+magic_arrow arcane arrow sparkle
+ek_spellcasting fighter helm sparkle
+weapon_bond fighter sword chains
+war_magic fighter sword wand
+eldritch_strike fighter sword circle8
+martial_arts monk punch
+martial_arts_strike monk fist plus
+monks_focus monk yin
+flurry_of_blows monk fist@-9,-7*.72 fist@11,9*.72
+patient_defense monk hands_pray shield
+step_of_the_wind monk runner wind
+step_of_the_wind_disengage monk wind shield
+unarmored_movement monk footsteps chevrons
+deflect_missiles monk hand arrow
+slow_fall monk feather down
+stunning_strike monk fist stars
+empowered_strikes monk fist sparkle
+evasion cunning jumper impact:fire
+stillness_of_mind monk mind heart
+advanced_unarmoured_movement monk footsteps waves:cold
+purity_of_body monk person counter:poison
+open_hand_technique monk hand
+manifestation monk fist sunburst
+wholeness_of_body monk person heart@0,-2*.5:heal
+ki_resonation_punch monk fist sonic
+ki_resonation_punch_bonus monk punch sonic
+ki_resonation_blast monk shockwave fist
+tranquillity monk bubble yin
+shadow_arts_illusion illusion cat*.9 moon
+shadow_arts_hide shadow shadowman eye_slash
+shadow_arts_darkness shadow darkorb fist
+shadow_arts_darkvision shadow eye fist
+shadow_arts_pass_without_trace shadow footsteps moon
+shadow_arts_silence shadow silence fist
+shadow_cloak shadow cloak fist
+shadow_step shadow portal footsteps
+shadow_strike shadow fist moon
+elemental_disciplines monk yin flame:fire snowflake:cold
+harmony_of_fire_and_water monk cycle flame@-9,0*.42:fire drop@10,0*.4:cold
+improved_elemental_casting monk yin up
+blade_of_rime cold swordup fist
+chill_of_the_mountain cold mountain fist
+fangs_of_the_fire_snake fire snake fist
+fist_of_four_thunders thunder fist sonic
+fist_of_unbroken_air air fist gust
+rush_of_the_gale_spirits air tornado fist
+sphere_of_elemental_balance gold orbs fist
+sweeping_cinder_strike fire flamefan fist
+touch_of_the_storm lightning hand bolt
+water_whip cold whip drop
+clench_of_the_north_wind cold grab snowflake
+embrace_of_the_inferno fire rays3 fist
+gong_of_the_summit thunder gong
+flames_of_the_phoenix fire phoenix
+mist_stance air cloud fist
+ride_the_wind air wings fist
+cheeky_tipple gold mug
+drunken_performance gold dancer mug
+drunken_technique gold faller mug
+intoxicating_strike gold fist mug
+intoxicating_strike_bonus gold punch mug
+life_of_the_party gold people mug
+leap_to_your_feet gold kneel up mug@-15,-14*.4
+redirect_attack gold swap mug
+sobering_realisation cold drop fist
+drunkards_luck gold mug clover
+lay_on_hands heal hand heart@0,8*.5:holy
+lay_on_hands_cure heal hand counter:poison
+channel_oath paladin handup sword
+divine_sense paladin eye sunburst
+paladins_smite radiant sword sunburst@11,-11*.75
+divine_health paladin person shield
+aura_of_protection paladin orbs*1.08 shield@0,0*.6
+aura_of_courage paladin orbs*1.08 heart@0,0*.6
+radiant_strikes radiant swordup sunburst
+oath_spells_devotion paladin book heart
+holy_rebuke holy shield impact
+sacred_weapon holy swordup sun@0,-10*.6
+turn_the_unholy holy horned:blood sunburst
+aura_of_devotion holy orbs*1.08 hands_pray@0,0*.6
+oath_spells_ancients nature book leaf
+healing_radiance heal sun plus@0,0*.9
+natures_wrath nature vines chains
+turn_the_faithless nature horned:blood leaf
+aura_of_warding nature orbs*1.08 shieldhollow@0,0*.6
+oath_spells_vengeance blood book sword
+inquisitors_might blood eye swordup
+abjure_enemy blood person chains
+vow_of_enmity blood target skull
+relentless_avenger blood runner sword
+oath_spells_crown gold book crown
+righteous_clarity gold crown eye
+champion_challenge gold crown swords
+turn_the_tide gold waves crown
+divine_allegiance gold shields crown
+oath_spells_oathbreaker curse book_skull
+spiteful_suffering curse heart_broken chains
+control_undead curse skull puppet
+dreadful_aspect curse horned
+aura_of_hate curse orbs*1.08 skull@0,0*.6
+favoured_enemy ranger target wolf
+natural_explorer ranger compass
+favoured_enemy_6 ranger target horned
+natural_explorer_6 ranger compass mountain
+favoured_enemy_10 ranger target dragon
+natural_explorer_10 ranger compass tree
+hide_in_plain_sight ranger leaves eye_slash
+hunters_prey ranger paw arrow
+defensive_tactics ranger shield paw
+volley ranger arrowrain
+whirlwind_attack ranger whirl
+rangers_companion ranger wolf
+companions_bond ranger wolf heart
+exceptional_training ranger wolf up
+bestial_fury ranger wolf claws
+umbral_shroud shadow cloak moon
+superior_darkvision shadow eyes moon
+dread_ambusher shadow shadowman sword
+iron_mind steel mind shield
+stalkers_flurry shadow daggers eye
+gathered_swarm ranger swarm
+writhing_tide ranger swarm up
+mighty_swarm ranger swarm chevrons
+expertise rogue star5 glove
+sneak_attack rogue dagger impact
+cunning_action rogue mask bolt
+uncanny_dodge rogue jumper shield
+expertise_6 rogue star5 key
+reliable_talent rogue dice up
+fast_hands rogue glove chevrons
+second_story_work rogue wall runner
+supreme_sneak rogue footsteps cloak
+at_spellcasting rogue mask sparkle
+mage_hand_legerdemain rogue glove key
+magical_ambush rogue shadowman sparkle
+assassins_alacrity rogue daggers bolt
+assassinate rogue dagger skull
+infiltration_expertise rogue masks
+fancy_footwork rogue boots2
+rakish_audacity rogue dancer sword
+dirty_tricks rogue smokebomb
+panache rogue smile sword
+font_of_magic sorcerer gem cycle@0,0*1.15
+convert_slot sorcerer gem down
+create_slot sorcerer gem up
+metamagic sorcerer vortex sparkle
+metamagic_10 sorcerer vortex stars
+draconic_resilience sorcerer armor dragon
+draconic_ancestry sorcerer dragon
+elemental_affinity sorcerer dragon flame:fire
+draconic_wings sorcerer dragonwing
+wild_magic_surge sorcerer dice sparkle
+tides_of_chaos sorcerer dice waves
+surge_teleport_action sorcerer portal dice
+bend_luck sorcerer dice2
+controlled_chaos sorcerer dice shield
+tempestuous_magic air wind sparkle
+tempestuous_flight air wings bolt
+heart_of_the_storm lightning heart bolt@0,0*.65
+storms_fury lightning tornado bolt
+eyes_of_the_dark shadow eye
+strength_of_the_grave shadow tomb heart
+eyes_darkness shadow darkorb eye
+hound_of_ill_omen shadow wolf
+shadow_walk shadow portal shadowman
+pact_magic warlock circle8 eye@0,0*.6
+eldritch_invocations_2 warlock eye rune
+one_with_shadows_action shadow shadowman
+pact_boon warlock hand scroll
+eldritch_invocations_5 warlock eye rune@15,14*.5 star@-15,-15*.4
+deepened_pact warlock scroll horned
+eldritch_invocations_7 warlock eye rune@15,14*.5 stars@-15,-15*.5
+eldritch_invocations_9 warlock eye rune@15,14*.5 sunburst@-15,-15*.4
+mystic_arcanum_6 warlock book_star eye
+eldritch_invocations_12 warlock eye rune@15,14*.5 crown@-15,-15*.42
+dark_ones_blessing blood horned heart
+fiend_spells fire book horned
+dark_ones_own_luck blood dice horned
+fiendish_resilience blood shield horned
+archfey_spells charm book flower
+fey_presence charm flower eye
+misty_escape air portal cloud
+beguiling_defences charm shield flower
+goo_spells psychic book tentacle
+mortal_reminder psychic scream tentacle
+entropic_ward psychic shield vortex
+thought_shield psychic mind shield
+hexblade_spells curse book sword
+hex_warrior curse sword circle8
+bind_hexed_weapon curse sword chains
+hexblades_curse curse skull sword
+accursed_spectre curse ghost sword
+armour_of_hexes curse armor circle8
+ritual_adept wizard circle8 candle
+arcane_recovery wizard book cycle
+abjurer_savant ward book shield
+arcane_ward ward dome sparkle
+projected_ward ward dome swap
+improved_abjuration ward shield up
+conjurer_savant gold book portal
+minor_conjuration cold circle8 drop@0,0*.6
+benign_transposition gold people swap
+focused_conjuration gold circle8 mind
+diviner_savant divine book eye
+portent divine orb eye@0,0*.6
+expert_divination divine orb up
+third_eye divine person eye@0,-17*.55
+enchanter_savant charm book heart
+hypnotic_gaze charm eye spiral@0,0*.45
+instinctive_charm charm heart swap
+split_enchantment charm hearts2
+evoker_savant fire book flame
+sculpt_spells fire fireball person@0,0*.55:ward
+potent_cantrip fire comet up
+empowered_evocation fire fireball up
+illusionist_savant illusion book mask
+improved_minor_illusion illusion cat*.9 notes
+reveal_invisible illusion eye person
+illusory_self illusion mirror person
+necromancer_savant necrotic book skull
+grim_harvest necrotic scythe heart
+undead_thralls necrotic risen people
+inured_to_undeath necrotic heart skull@0,-2*.45
+transmuter_savant earth book cycle
+experimental_alchemy earth flask gear
+transmuters_stone earth gem sparkle
+shapechanger earth raven cycle@0,0*1.1
+training_in_war_and_song wizard sword notes
+bladesong wizard dancer sword
+bladesinger_extra_attack wizard swords notes
+song_of_defence wizard shield notes
+civil_militia steel spear shield
+human_versatility common person star5
+keen_senses divine eye ear
+elven_weapon_training nature bow leaf
+drow_weapon_training shadow crossbow moon
+fey_ancestry charm flower mind
+menacing blood scream fangs
+relentless_endurance blood heart_beat
+savage_attacks blood axe blood
+halfling_luck gold clover
+brave gold heart shield
+dwarven_combat_training steel axe hammer@12,12*.5
+dwarven_resilience poison shield skull
+gnome_cunning arcane mind gear
+hellish_resistance fire shield horned
+astral_knowledge arcane book stars
+martial_prodigy steel swords star5
+breath_weapon_black acid dragon@-7,-6*.8 splash@11,11*.62
+breath_weapon_blue lightning dragon@-7,-6*.8 bolt@11,11*.62
+breath_weapon_brass fire dragon@-7,-6*.8 flame@11,11*.62
+breath_weapon_bronze lightning dragon@-7,-6*.8 boltline@11,11*.62
+breath_weapon_copper acid dragon@-7,-6*.8 drops@11,11*.62
+breath_weapon_gold fire dragon@-7,-6*.8 flamepillar@11,11*.62
+breath_weapon_green poison dragon@-7,-6*.8 fumes@11,11*.62
+breath_weapon_red fire dragon@-7,-6*.8 flamefan@11,11*.62
+breath_weapon_silver cold dragon@-7,-6*.8 snowflake@11,11*.62
+breath_weapon_white cold dragon@-7,-6*.8 icecone@11,11*.62
+gray_dwarf_resilience gray mind shield@12,12*.5
+dwarven_toughness blood heart hammer@12,12*.5
+dwarven_armour_training steel armor hammer@12,12*.5
+high_elf_cantrip arcane ear sparkle@12,-12*.6
+wood_elf_stealth nature leaf footsteps@11,12*.55
+stone_camouflage earth rock eye_slash@11,12*.55
+artificers_lore gold gear book@12,12*.5
+wood_half_elf_stealth nature leaves footsteps@11,12*.55
+stoutheart_resilience poison heart shield@12,12*.5
+naturally_stealthy gray footsteps cloak@11,-10*.55
+[feat]
+ability_score_improvement gold muscle up@13,-12*.5
+actor charm masks star@13,-13*.45
+alert gold eye bell@12,12*.5
+archery ranger bow target@12,12*.5
+athlete common jumper muscle@12,13*.45
+charger barbarian runner spear@6,10*.6
+crossbow_expert steel crossbow star@13,-13*.45
+defense steel armor shield@12,12*.5
+defensive_duellist steel dagger shield@11,12*.55
+dual_wielder steel swords up@14,-14*.4
+dueling fighter sword glove@12,12*.5
+dungeon_delver gold torch trap@12,12*.5
+durable heal heart campfire@11,12*.5
+great_weapon_fighting steel axe dice@12,12*.5
+great_weapon_master barbarian axe impact@12,-12*.55
+heavily_armoured steel helm armor@12,12*.55
+heavy_armour_master gold helm star@13,-13*.45
+lightly_armoured common armor feather@12,12*.55
+lucky gold clover dice2@12,12*.5
+mage_slayer curse sword chain_x@12,12*.5
+magic_initiate_bard bard book lute@12,12*.6
+magic_initiate_cleric cleric book sun@12,12*.55
+magic_initiate_druid druid book leaf@12,12*.55
+magic_initiate_sorcerer sorcerer book flame@12,12*.55
+magic_initiate_warlock warlock book eye@12,12*.55
+magic_initiate_wizard wizard book star@12,12*.55
+martial_adept fighter sword dice@12,12*.5
+medium_armour_master steel armor footsteps@12,12*.5
+mobile common boots2 wind@11,-12*.55
+moderately_armoured common armor shields@12,12*.5
+performer bard lute notes@12,-12*.6
+polearm_master steel spear arcslash@4,-6*.7
+protection paladin shield people@12,12*.5
+resilient_cha charm smile shield@12,12*.5
+resilient_con heal heart_beat shield@12,12*.5
+resilient_dex cunning runner shield@12,12*.5
+resilient_int arcane mind shield@12,12*.5
+resilient_str barbarian muscle shield@12,12*.5
+resilient_wis nature eye shield@12,12*.5
+ritual_caster arcane book circle8@11,12*.6
+savage_attacker blood claws dice2@12,12*.5
+sentinel steel spear eye@12,12*.5
+sharpshooter ranger target arrow@0,0*.8
+shield_master paladin shield star@0,-1*.45:gold
+skilled gold gear star5@12,-12*.5
+spell_sniper arcane target sparkle@0,0*.55
+tavern_brawler common fist mug@12,12*.55
+tough blood heart plus@12,-12*.45
+two_weapon_fighting fighter daggers slashes@0,0*.6
+war_caster arcane sword wand@8,8*.7
+weapon_master gold swords mace@0,8*.55
+elemental_adept_acid acid drop infinity@10,13*.55
+elemental_adept_cold cold snowflake infinity@10,13*.55
+elemental_adept_fire fire flame infinity@10,13*.55
+elemental_adept_lightning lightning bolt infinity@10,13*.55
+elemental_adept_thunder thunder sonic infinity@10,13*.55
+[option]
+bestial_heart:bear barbarian bear
+bestial_heart:eagle barbarian eagle
+bestial_heart:elk barbarian elk
+bestial_heart:tiger barbarian tiger
+bestial_heart:wolf barbarian wolf
+animal_aspect:bear earth bear muscle@12,12*.5
+animal_aspect:chimpanzee earth ape
+animal_aspect:crocodile earth croc
+animal_aspect:eagle earth eagle eye@12,12*.5
+animal_aspect:elk earth elk boot@12,12*.5
+animal_aspect:honey_badger earth claws skull@12,12*.5
+animal_aspect:stallion earth horse
+animal_aspect:tiger earth tiger blood@12,12*.5
+animal_aspect:wolf earth wolf footsteps@12,12*.5
+animal_aspect:wolverine earth claws thorn@12,12*.5
+circle_land_spells:arctic cold snowflake mountain@0,14*.55
+circle_land_spells:coast lightning waves
+circle_land_spells:desert gold sun rock@0,15*.45
+circle_land_spells:forest nature tree
+circle_land_spells:grassland nature wind leaf@12,12*.5
+circle_land_spells:mountain earth mountain
+circle_land_spells:swamp poison mushroom drops@12,12*.5
+circle_land_spells:underdark shadow web spider@0,2*.55
+favoured_enemy:bounty_hunter ranger chains scroll@12,12*.5
+favoured_enemy:keeper_of_the_veil ward dome star@0,2*.5
+favoured_enemy:mage_breaker curse wand chain_x@12,12*.5
+favoured_enemy:ranger_knight ranger helm swords@0,13*.5
+favoured_enemy:sanctified_stalker holy sun footsteps@12,12*.5
+natural_explorer:beast_tamer nature paw heart@12,-12*.45
+natural_explorer:urban_tracker common key gate@12,12*.5
+natural_explorer:wasteland_cold cold snowflake shield@12,12*.5
+natural_explorer:wasteland_fire fire flame shield@12,12*.5
+natural_explorer:wasteland_poison poison drop shield@12,12*.5
+hunters_prey:colossus_slayer steel sword mountain@0,14*.5
+hunters_prey:giant_killer steel counter bigsmall@11,12*.55
+hunters_prey:horde_breaker steel slashes people@12,12*.5
+defensive_tactics:escape_the_horde ranger runner people@12,12*.45
+defensive_tactics:steel_will ranger mind helm@12,12*.5
+defensive_tactics:multiattack_defense ranger shield slashes@11,-11*.55
+gathered_swarm:jellyfish lightning jelly
+gathered_swarm:moths psychic moth
+gathered_swarm:bees gold swarm
+metamagic:twinned sorcerer swap
+metamagic:quickened sorcerer chevrons
+metamagic:distant sorcerer arrow compass@12,12*.5
+metamagic:heightened sorcerer ups
+metamagic:extended sorcerer hourglass
+metamagic:careful sorcerer shield people@12,12*.45
+metamagic:subtle sorcerer silence
+eldritch_invocations:agonizing_blast warlock rays3 skull@-10,11*.5
+eldritch_invocations:repelling_blast warlock rays3 shove@-10,11*.5
+eldritch_invocations:armor_of_shadows shadow armor
+eldritch_invocations:devils_sight fire eye horned@12,12*.5
+eldritch_invocations:fiendish_vigor blood heart horned@12,12*.5
+eldritch_invocations:otherworldly_leap warlock jumper star@12,-12*.45
+eldritch_invocations:mask_of_many_faces illusion masks
+eldritch_invocations:beast_speech nature speech paw@0,-2*.45
+eldritch_invocations:beguiling_influence charm smile heart@12,-12*.45
+eldritch_invocations:one_with_shadows shadow shadowman
+eldritch_invocations:thief_of_five_fates curse star5 downs@12,12*.5
+eldritch_invocations:sign_of_ill_omen curse eye skull@12,12*.5
+eldritch_invocations:mire_the_mind psychic mind hourglass@12,12*.5
+eldritch_invocations:book_of_ancient_secrets warlock book_skull
+eldritch_invocations:whispers_of_the_grave necrotic tomb speech@12,-11*.5
+eldritch_invocations:lifedrinker blood sword drop@12,-10*.55
+pact_boon:blade warlock swordup
+pact_boon:chain warlock chains
+pact_boon:tome warlock book
+deepened_pact:blade warlock swords
+deepened_pact:chain warlock chains bat@12,-12*.6
+deepened_pact:tome warlock book star5@12,-12*.5
+draconic_ancestry:black acid dragonwing@-4,-3*.85 drop@11,11*.6
+draconic_ancestry:blue lightning dragonwing@-4,-3*.85 bolt@11,11*.6
+draconic_ancestry:brass fire dragonwing@-4,-3*.85 flame@11,11*.6
+draconic_ancestry:bronze lightning dragonwing@-4,-3*.85 boltline@11,11*.6
+draconic_ancestry:copper acid dragonwing@-4,-3*.85 drops@11,11*.6
+draconic_ancestry:gold fire dragonwing@-4,-3*.85 sun@11,11*.6
+draconic_ancestry:green poison dragonwing@-4,-3*.85 fumes@11,11*.6
+draconic_ancestry:red fire dragonwing@-4,-3*.85 flamefan@11,11*.6
+draconic_ancestry:silver cold dragonwing@-4,-3*.85 snowflake@11,11*.6
+draconic_ancestry:white cold dragonwing@-4,-3*.85 icicle@11,11*.6

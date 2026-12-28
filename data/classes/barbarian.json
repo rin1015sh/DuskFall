@@ -196,6 +196,10 @@
     },
     {
       "id": "extra_attack",
+      "desc": {
+        "ko": "공격 행동 한 번에 무기를 두 번 휘두른다.",
+        "en": "Attack twice when you take the Attack action."
+      },
       "name": {
         "ko": "추가 공격",
         "en": "Extra Attack"
@@ -480,6 +484,10 @@
         },
         {
           "id": "diving_strike",
+          "desc": {
+            "ko": "독수리의 심장으로 격노한 동안, 아래쪽 적에게 뛰어내려 무기로 친다. 맞으면 넘어진다.",
+            "en": "While raging with the eagle's heart, leap down on a foe below and strike. A hit knocks it prone."
+          },
           "name": {
             "ko": "급강하 일격",
             "en": "Diving Strike"
@@ -1142,6 +1150,10 @@
     ]
   },
   "glyph": "surge",
+  "show": [
+    {"anim": "wa_gather_strength", "secs": 1.2, "fx": [{"id": "st_rage", "at": "foot", "t": 0.2, "secs": 2.6, "back": true}]},
+    {"anim": "attack_chop", "fx": [{"id": "slash", "at": "front", "t": 0.24, "scale": 1.2}, {"id": "blunt", "at": "front", "t": 0.3}]}
+  ],
   "summary": {
     "ko": "분노로 싸우는 원초의 전사. 체력이 높고 받는 물리 피해를 줄인다.",
     "en": "A primal warrior who fights in a rage, tough and hard to hurt."

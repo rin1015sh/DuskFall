@@ -1287,6 +1287,37 @@
     "summary": {
       "type": "object"
     },
+    "show": {
+      "$comment": "캐릭터 생성에서 이 클래스를 고르면 인형이 차례로 보이는 동작과 효과(scenes/ui/class_show.gd — 표현만)",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["anim"],
+        "properties": {
+          "anim": {"type": "string"},
+          "tool": {"type": "string"},
+          "weapon": {"type": "string"},
+          "secs": {"type": "number", "minimum": 0},
+          "fx": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id"],
+              "properties": {
+                "id": {"type": "string"},
+                "at": {"enum": ["foot", "chest", "hand", "front", "head"]},
+                "t": {"type": "number", "minimum": 0},
+                "scale": {"type": "number", "minimum": 0},
+                "secs": {"type": "number", "minimum": 0},
+                "back": {"type": "boolean"}
+              }
+            }
+          }
+        }
+      }
+    },
     "outfit": {
       "type": "object",
       "additionalProperties": false,

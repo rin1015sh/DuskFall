@@ -202,6 +202,10 @@
   "features": [
     {
       "id": "channel_divinity",
+      "desc": {
+        "ko": "신의 힘을 직접 끌어온다. 언데드를 쫓고 영역의 권능을 쓴다. 짧은 휴식에 돌아온다.",
+        "en": "Channel divine power to turn undead and fuel your domain. Returns on a short rest."
+      },
       "name": {
         "ko": "신성한 권능",
         "en": "Channel Divinity"
@@ -1324,6 +1328,10 @@
     ]
   },
   "glyph": "sun",
+  "show": [
+    {"anim": "cast_raise", "secs": 1.1, "fx": [{"id": "st_glow_holy", "at": "foot", "t": 0.1, "secs": 2.4, "back": true}, {"id": "motes_radiant", "at": "chest", "t": 0.3}]},
+    {"anim": "cast_ward", "secs": 1.3, "fx": [{"id": "heal", "at": "chest", "t": 0.2}, {"id": "area_radiant", "at": "foot", "t": 0.3, "back": true, "scale": 0.7}]}
+  ],
   "summary": {
     "ko": "신의 힘을 빌려 쓰는 사제. 치유와 보호, 신성한 주문을 다룬다.",
     "en": "A priest who channels divine power to heal, protect and smite."

@@ -86,7 +86,7 @@ func _set_class(cid: String) -> void:
 
 func _build_frame() -> void:
 	var bg := ColorRect.new()
-	bg.color = Color(0.06, 0.05, 0.07, 0.86)
+	bg.color = Color(0.06, 0.05, 0.07, 1.0)  # 뒤 화면 글이 비치지 않게
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	var glow := TextureRect.new()
@@ -159,6 +159,7 @@ func _build_frame() -> void:
 	_panel_body.add_theme_constant_override("separation", 10)
 	scroll.add_child(_panel_body)
 	_detail = PanelContainer.new()
+	_detail.set_meta("inspect_card", true)
 	_detail.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_detail.add_theme_stylebox_override("panel", S.panel(16))
 	var dscroll := ScrollContainer.new()

@@ -5714,6 +5714,95 @@
     {"id": "rusted", "icon": "acid_corrosion", "name": {"ko": "녹슮", "en": "Rusted"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 10, "modifiers": [{"type": "modify", "stat": "ac", "add": -1}, {"type": "modify", "stat": "weapon_attack", "add": -1}], "notes_ko": "갑옷과 무기가 삭았다. AC −1, 무기 명중 −1.", "source": "SRD 5.2.1"},
     {"id": "wracked", "icon": "poison", "name": {"ko": "독기에 뒤틀림", "en": "Wracked"}, "category": "combat", "stack": "keep_longest", "also_applies": ["poisoned"], "hooks": {"on_turn_start": [{"type": "damage", "dice": "1d10", "damage_type": "poison"}]}, "notes_ko": "중독되고 턴 시작마다 독 피해. 턴 끝 건강 내성에 성공하면 풀린다.", "source": "SRD 5.2.1"},
     {"id": "sapped_strength", "icon": "vitality_drain", "name": {"ko": "힘이 빠져나감", "en": "Sapped"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 3, "modifiers": [{"type": "advantage", "roll": "attack", "side": "self", "value": "disadvantage"}, {"type": "advantage", "roll": "save", "side": "self", "value": "disadvantage", "ability": ["str"]}], "notes_ko": "그림자가 힘을 훔쳐 갔다. 공격 굴림과 근력 내성이 불리.", "source": "SRD 5.2.1"},
-    {"id": "rotting_curse", "icon": "rot", "name": {"ko": "썩는 저주", "en": "Rotting Curse"}, "category": "combat", "stack": "keep_longest", "no_healing": true, "notes_ko": "HP를 회복하지 못한다.", "source": "SRD 5.2.1"}
+    {"id": "rotting_curse", "icon": "rot", "name": {"ko": "썩는 저주", "en": "Rotting Curse"}, "category": "combat", "stack": "keep_longest", "no_healing": true, "notes_ko": "HP를 회복하지 못한다.", "source": "SRD 5.2.1"},
+    {
+      "id": "dominated",
+      "icon": "charm",
+      "name": {
+        "ko": "지배됨",
+        "en": "Dominated"
+      },
+      "category": "spell",
+      "stack": "keep_longest",
+      "notes_ko": "지배한 자의 편으로 싸운다. 피해를 받을 때마다 다시 지혜 내성, 성공하면 풀린다.",
+      "source": "SRD 5.2.1"
+    },
+    {
+      "id": "confused",
+      "icon": "confusion",
+      "name": {
+        "ko": "혼란",
+        "en": "Confused"
+      },
+      "category": "spell",
+      "stack": "keep_longest",
+      "notes_ko": "턴마다 멍하니 서 있거나 가까운 아무나 공격한다. 턴 끝 지혜 내성.",
+      "source": "SRD 5.2.1"
+    },
+    {
+      "id": "polymorphed",
+      "icon": "f3_hallucination",
+      "name": {
+        "ko": "변신당함",
+        "en": "Polymorphed"
+      },
+      "category": "spell",
+      "stack": "keep_longest",
+      "flags": {
+        "incapacitated": true,
+        "cannot_speak": true
+      },
+      "notes_ko": "작은 짐승이 되어 아무것도 하지 못한다. 짐승 HP가 0이 되면 원래 모습으로 돌아온다.",
+      "source": "SRD 5.2.1"
+    },
+    {
+      "id": "globe_warded",
+      "icon": "covered",
+      "name": {
+        "ko": "무적의 구체",
+        "en": "Globe of Invulnerability"
+      },
+      "category": "spell",
+      "stack": "keep_longest",
+      "modifiers": [
+        {
+          "type": "modify",
+          "stat": "damage_immunity",
+          "damage_types": [
+            "acid",
+            "bludgeoning",
+            "cold",
+            "fire",
+            "force",
+            "lightning",
+            "necrotic",
+            "piercing",
+            "poison",
+            "psychic",
+            "radiant",
+            "slashing",
+            "thunder"
+          ]
+        }
+      ],
+      "notes_ko": "구체 안에 있는 동안 어떤 피해도 받지 않는다.",
+      "source": "SRD 5.2.1"
+    },
+    {
+      "id": "force_sphere",
+      "icon": "seal",
+      "name": {
+        "ko": "탄력 구체",
+        "en": "Resilient Sphere"
+      },
+      "category": "spell",
+      "stack": "keep_longest",
+      "flags": {
+        "incapacitated": true,
+        "ethereal": true
+      },
+      "notes_ko": "구체에 갇혀 서로 해칠 수 없다.",
+      "source": "SRD 5.2.1"
+    }
   ]
 }
