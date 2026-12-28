@@ -522,8 +522,8 @@
    "name": {"ko": "우물 벽의 자국", "en": "Marks on the Well Wall"},
    "success": {
     "text": {
-     "ko": "벽을 따라 손바닥으로 두드린 자국이 번들거립니다. 세 번 두드리고, 쉬고, 다시 세 번입니다. 누군가 소리가 위로 닿으라고 여기까지 나왔다가 도로 들어갔습니다. 분명 돌아가야만 할 까닭이 있었을 겁니다.",
-     "en": "Palms have worn the wall to a shine, knocking three times, pausing, then three times more. Someone came this far out so the sound would carry up, and then went back in. They must have had a reason to go back."
+     "ko": "벽을 따라 손바닥으로 두드린 자국이 번들거립니다. 세 번 두드리고, 쉬고, 다시 세 번입니다. 누군가 소리가 위로 닿으라고 여기까지 나왔다가 도로 들어갔습니다.",
+     "en": "Palms have worn the wall to a shine, knocking three times, pausing, then three times more. Someone came this far out so the sound would carry up, and then went back in."
     },
     "unlock": ["lg_knock_marks"]
    },
@@ -554,8 +554,8 @@
    "name": {"ko": "수문 앞의 뼈", "en": "Bones at the Gate"},
    "success": {
     "text": {
-     "ko": "여덟 사람이 수문까지 와서 죽었습니다. 손가락뼈가 쇠살 사이로 나가 있습니다. 감개는 물 건너에 있어서 누군가 남아 감아야 문이 열립니다. 아무도 남겠다고 하지 않았거나, 모두가 남겠다고 했을 겁니다.",
-     "en": "Eight people got as far as the gate and died here, with their finger bones through the bars. The winch is across the water, so someone has to stay behind and turn it. Either none of them would stay, or every one of them offered to."
+     "ko": "여덟 사람이 수문까지 와서 죽었습니다. 손가락뼈가 쇠살 사이로 나가 있습니다. 감개는 물 건너에 있어서 누군가 남아 감아야 문이 열립니다.",
+     "en": "Eight people got as far as the gate and died here, with their finger bones through the bars. The winch is across the water, so someone has to stay behind and turn it."
     },
     "unlock": ["lg_drain_known"]
    },

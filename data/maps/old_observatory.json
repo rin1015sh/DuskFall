@@ -74,7 +74,7 @@
  ],
  "examines": [
   {"id": "ob_manticores_sign", "cell": [53, 57], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "고슴도치가 된 허수아비", "en": "A Scarecrow Like a Hedgehog"}, "success": {"text": {"ko": "누가 방패를 든 허수아비를 세워 두었습니다. 가시가 마흔 개쯤 박혔습니다. 꾀는 좋았는데 본인은 밖에 있었습니다.", "en": "Somebody put up a scarecrow with a shield, and it took forty spines or so. It was a good idea. He was standing next to it."}}, "fail": {"text": {"ko": "가시투성이 허수아비입니다.", "en": "A scarecrow full of spines."}}},
-  {"id": "ob_gargoyles_sign", "cell": [56, 17], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "빈 받침대 셋", "en": "Three Empty Plinths"}, "success": {"text": {"ko": "받침대에 이끼가 없습니다. 석상이 방금까지 앉아 있었다는 뜻입니다.", "en": "There's no moss on them. Whatever sat here only just got up."}}, "fail": {"text": {"ko": "석상이 없는 받침대입니다.", "en": "Plinths with no statues."}}},
+  {"id": "ob_gargoyles_sign", "cell": [56, 17], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "빈 받침대 셋", "en": "Three Empty Plinths"}, "success": {"text": {"ko": "받침대에 이끼가 없습니다.", "en": "There's no moss on them."}}, "fail": {"text": {"ko": "석상이 없는 받침대입니다.", "en": "Plinths with no statues."}}},
   {"id": "ob_golem_sign", "cell": [57, 39], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "이름표 여섯 장", "en": "Six Name Tags"}, "success": {"text": {"ko": "팔, 다리, 몸통, 머리. 부위마다 이름이 다릅니다. 여섯째 장에는 「나」라고만 적혀 있는데 글씨가 서툽니다.", "en": "Arms, legs, body, head. A different name for each. The sixth tag just says \"me,\" in clumsy letters."}}, "fail": {"text": {"ko": "낡은 이름표들입니다.", "en": "Some old name tags."}}},
   {"id": "ob_phase_sign", "cell": [21, 39], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "한가운데가 없는 거미줄", "en": "A Web with No Middle"}, "success": {"text": {"ko": "거미줄이 허공에서 끊겼다가 두 걸음 뒤에서 이어집니다. 사이의 두 걸음은 다른 곳에 있습니다.", "en": "The threads stop in mid-air and pick up again two steps farther on. The two steps between are somewhere else."}}, "fail": {"text": {"ko": "끊어진 거미줄입니다.", "en": "A broken web."}}},
   {"id": "ob_wind_sign", "cell": [68, 17], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "부러진 풍향계", "en": "A Broken Weather Vane"}, "success": {"text": {"ko": "화살이 한 방향을 가리키다 멈춘 게 아니라 사방으로 감겨 있습니다. 바람이 안쪽에서 나가려고 했습니다.", "en": "The arrow didn't stop pointing one way. It's been twisted in every direction. The wind was trying to get out."}}, "fail": {"text": {"ko": "망가진 풍향계입니다.", "en": "A ruined weather vane."}}},
@@ -92,7 +92,7 @@
      "en": "Seven stones stand in a ring, each carved with a point on the sun's path. But all seven are set to the same hour of the same day. It's [gold]the sunset of the Great Sunset Festival[/gold]."
     }
    },
-   "fail": {"text": {"ko": "둥글게 선 돌들은 해가 가는 길을 재던 것 같은데, 눈금이 다 닳았습니다. 돌끼리 서로 무언가를 맞춰 보고 있는 것처럼도 보입니다.", "en": "These standing stones must have measured the sun's path once, but the marks have worn away. They almost look as if they were checking something against one another."}}
+   "fail": {"text": {"ko": "둥글게 선 돌들은 해가 가는 길을 재던 것 같은데, 눈금이 다 닳았습니다.", "en": "These standing stones must have measured the sun's path once, but the marks have worn away."}}
   },
   {
    "id": "student_camp",

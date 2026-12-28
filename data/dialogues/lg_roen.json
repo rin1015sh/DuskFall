@@ -8,7 +8,7 @@
   "starts": [{"requires": ["lg_sold"], "node": "sold"}, {"requires": ["lg_roen_stay"], "node": "waiting"}, {"requires": ["lg_met_roen"], "node": "again"}],
   "after": [{"who": "iren", "text": {"ko": "묻지 않고 거두면 빼앗는 거라고 하시네요. …저도, 물은 적이 없어요.", "en": "Collecting without asking is taking, the judge says. ...I never asked, either."}}],
   "nodes": [
-    {"id": "greet", "text": {"ko": "방에 촛불이 하나 켜져 있습니다. 이 감옥에서 책을 읽으려고 켠 불은 이것뿐일 겁니다. 판사는 책에서 고개도 들지 않고 말합니다. 「앉으시오. 의자가 하나뿐이니 누가 앉을지는 그쪽에서 정하시고. 방청인은 오랜만이라.」", "en": "There's a candle burning in the room. It must be the only light in this whole gaol that anyone lit to read by. The judge speaks without looking up from the book. \"Do sit. There's one chair, so you'll have to settle among yourselves who gets it. I haven't had an audience in some time.\""}, "options": [
+    {"id": "greet", "text": {"ko": "방에 촛불이 하나 켜져 있습니다. 판사는 책에서 고개도 들지 않고 말합니다. 「앉으시오. 의자가 하나뿐이니 누가 앉을지는 그쪽에서 정하시고. 방청인은 오랜만이라.」", "en": "There's a candle burning in the room. The judge speaks without looking up from the book. \"Do sit. There's one chair, so you'll have to settle among yourselves who gets it. I haven't had an audience in some time.\""}, "options": [
       {"text": {"ko": "왕을 재판하셨다면서요.", "en": "They say you put the king on trial."}, "goto": "trial"},
       {"marks": ["freedom"], "text": {"ko": "모시러 왔어요.", "en": "We've come to take you out."}, "goto": "out"},
       {"text": {"ko": "서른 줄이면 종이 석 장에 잉크 반 병이에요. 나머지 반 병은 어디에 쓰셨어요?", "en": "Thirty lines is three sheets and half a bottle of ink. Where did the other half go?"}, "requires": ["class:wizard|class:bard|background:sage", "!tl_ink_said"], "goto": "tl_ink"}
@@ -31,7 +31,7 @@
       {"text": {"ko": "(판결문을 받는다) 같이 가요.", "en": "(Take it) Come with us."}, "goto": "stays"},
       {"marks": ["order"], "text": {"ko": "그걸 직접 읽어 주세요. 광장에서.", "en": "Then read it yourself. In the square."}, "requires": ["lg_half"], "goto": "ask"}
     ]},
-    {"id": "seal", "text": {"ko": "판사가 인장을 받아 엄지로 자루를 쓸어 봅니다. 얼마나 자주 쥐었는지 손때로 반들반들합니다. 「…이것까지 압수했더군. 물건이 무슨 죄라고.」 그러고는 촛농을 떨어뜨리고 인장을 꾹 누릅니다. 이제는 누구도 이것을 의견이라고 부르지 못할 겁니다.", "en": "The judge takes the seal and runs a thumb along the handle. It has been held so often that it's worn quite smooth. \"...They seized even this. As if a thing could be guilty.\" Then the judge lets a little wax fall and presses the seal down hard. Nobody will be able to call this an opinion now."}, "options": [
+    {"id": "seal", "text": {"ko": "판사가 인장을 받아 엄지로 자루를 쓸어 봅니다. 얼마나 자주 쥐었는지 손때로 반들반들합니다. 「…이것까지 압수했더군. 물건이 무슨 죄라고.」 그러고는 촛농을 떨어뜨리고 인장을 꾹 누릅니다.", "en": "The judge takes the seal and runs a thumb along the handle. It has been held so often that it's worn quite smooth. \"...They seized even this. As if a thing could be guilty.\" Then the judge lets a little wax fall and presses the seal down hard."}, "options": [
       {"text": {"ko": "(봉인된 판결문을 받는다) 이제 같이 가요.", "en": "(Take the sealed verdict) Now come with us."}, "goto": "stays", "effects": [{"type": "set_flag", "flag": "lg_verdict_sealed"}]}
     ]},
     {"id": "stays", "text": {"ko": "「형이 집행되기 전에 판사가 자리를 뜨면 도망이 되오. 나는 여기서 기다리겠소. 읽거든 [b]문을 두드리시오. 세 번이면[/b] 알아듣지.」 판사는 그 말을 하고 다시 책을 폅니다. 초는 아직 반 넘게 남아 있습니다.", "en": "\"If a judge leaves before the sentence is carried out, that's flight. I'll wait here. When you've read it, [b]knock. Three times[/b] will do.\" With that, the judge opens the book again. There's still more than half the candle left."}, "options": [

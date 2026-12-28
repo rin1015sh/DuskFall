@@ -368,8 +368,8 @@ func _done() -> void:
 	var res: Dictionary = ctx["result"]
 	var ok: bool = res["success"]
 	var nat := int(res["natural"])
-	total.text = UiText.t("roll_nat20") if nat == 20 else UiText.t("roll_nat1") if nat == 1 and not ok else UiText.t("roll_total") % int(res["total"])
-	verdict.text = UiText.t("success" if ok else "failure")
+	total.text = UiText.t("roll_total") % int(res["total"])
+	verdict.text = UiText.t("roll_nat20" if nat == 20 and ok else "roll_nat1" if nat == 1 and not ok else "success" if ok else "failure")
 	verdict.add_theme_color_override("font_color", Color(1.0, 0.82, 0.42) if nat == 20 else GOOD if ok else S.WARN)
 	frame.glow(Color(0.95, 0.72, 0.3) if nat == 20 else Color(0.3, 0.72, 0.38) if ok else Color(0.78, 0.18, 0.12))
 	if not instant:

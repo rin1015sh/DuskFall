@@ -55,7 +55,7 @@
     {"id": "allied", "text": {"ko": "「물러선 놈들끼리라. …좋네. 수도에서 보세. 자네들 그 표식이 번지지 않는다면.」", "en": "\"Two sides that backed down. ...All right, friends. We'll meet in the capital. If those marks of yours don't spread.\""}, "effects": [{"type": "set_flag", "flag": "ashcloak_allied"}], "options": [
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
     ]},
-    {"id": "wary", "text": {"ko": "「[stern]말은 잘하는군. 그날 물러선 게 뜻이었나, 겁이었나. 난 모른다. 모르는 놈하고는 등을 안 맞댄다.[/stern]」 마로크는 다시 지도로 눈을 돌립니다. 그 이야기는 끝났다는 뜻일 겁니다.", "en": "\"[stern]You talk well. Did you back off that day because you meant to, or because you were scared? I don't know. I don't go back to back with someone I don't know.[/stern]\" Marok turns his eyes back to the map. As far as he's concerned, that's the end of it."}, "options": [
+    {"id": "wary", "text": {"ko": "「[stern]말은 잘하는군. 그날 물러선 게 뜻이었나, 겁이었나. 난 모른다. 모르는 놈하고는 등을 안 맞댄다.[/stern]」 마로크는 다시 지도로 눈을 돌립니다.", "en": "\"[stern]You talk well. Did you back off that day because you meant to, or because you were scared? I don't know. I don't go back to back with someone I don't know.[/stern]\" Marok turns his eyes back to the map."}, "options": [
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
     ]},
     {"id": "leave", "text": {"ko": "마로크는 벌써 지도에서 다음 돌을 옮기고 있습니다. 「해 조심하고.」", "en": "Marok is already moving the next stone on his map. \"Mind the sun.\""}, "end": true},

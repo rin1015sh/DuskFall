@@ -484,8 +484,8 @@
     {
       "id": "tl_trade",
       "text": {
-        "ko": "티스의 웃음이 멎더니, 조금 있다가 다른 웃음이 나옵니다. 아까보다 조금 못생긴 웃음인데, 아마 이쪽이 진짜일 겁니다. 「…동업자네. 어디서 배웠어? 아니, 말하지 마. 나도 안 할 거니까.」",
-        "en": "Tis's smile stops, and after a moment a different one comes out. It's slightly uglier than the last, so this is probably the real one. \"...You're in the trade. Where'd you learn? No, don't tell me. I'm not telling you either.\""
+        "ko": "티스의 웃음이 멎더니, 조금 있다가 다른 웃음이 나옵니다. 아까보다 조금 못생긴 웃음입니다. 「…동업자네. 어디서 배웠어? 아니, 말하지 마. 나도 안 할 거니까.」",
+        "en": "Tis's smile stops, and after a moment a different one comes out. It's slightly uglier than the last. \"...You're in the trade. Where'd you learn? No, don't tell me. I'm not telling you either.\""
       },
       "effects": [
         {

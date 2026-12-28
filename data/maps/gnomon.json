@@ -243,7 +243,7 @@
        "dc": 8,
        "name": {"ko": "경비 근무표", "en": "The Guard Roster"},
        "success": {
-        "text": {"ko": "마지막 해넘이제 날의 경비 근무표입니다. 저녁 교대 칸에 이름이 넷 있습니다. 저녁이 오지 않았으니, 그 넷은 아직도 교대하지 못한 겁니다.", "en": "This is the guard roster for the day of the last Great Sunset. There are four names down for the evening shift. The evening never came, so those four still haven't been relieved."}
+        "text": {"ko": "마지막 해넘이제 날의 경비 근무표입니다. 저녁 교대 칸에 이름이 넷 있습니다.", "en": "This is the guard roster for the day of the last Great Sunset. There are four names down for the evening shift."}
        },
        "fail": {
         "text": {"ko": "경비 근무표에 이름과 시각이 빽빽합니다. 어느 줄에선가 자꾸 눈이 걸리는데, 무엇이 이상한지는 짚어 내지 못하겠습니다.", "en": "The guard roster is crammed with names and hours. Your eye keeps catching on one of the lines, but you can't put your finger on what's wrong with it."}

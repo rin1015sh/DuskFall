@@ -13,7 +13,7 @@
    {"text": {"ko": "빚 갚으러 온 거야?", "en": "Here to pay your debt?"}, "requires": ["!warm:tis"], "goto": "debt_cool"},
    {"favor": {"tis": -1}, "text": {"ko": "(손만 흔들어 주고 지나간다)", "en": "(Wave and walk on)"}, "goto": "leave"}
   ]},
-  {"id": "lip", "text": {"ko": "티스는 얼굴을 맡긴 채로 눈을 이리저리 굴립니다. 어디를 봐야 할지 모르는 것 같습니다. 「…아야. 이것도 달아 둬. 아, 진짜. 늘기만 하네.」", "en": "Tis lets you see to it, her eyes wandering all over the place. She doesn't seem to know where to look. \"...Ow. Put that on the bill too. Oh, honestly. It just keeps going up.\""}, "effects": [{"type": "set_flag", "flag": "tis_lip_done"}, {"type": "regard", "marks": ["mercy"], "who": "tis"}], "options": [
+  {"id": "lip", "text": {"ko": "티스는 얼굴을 맡긴 채로 눈을 이리저리 굴립니다. 「…아야. 이것도 달아 둬. 아, 진짜. 늘기만 하네.」", "en": "Tis lets you see to it, her eyes wandering all over the place. \"...Ow. Put that on the bill too. Oh, honestly. It just keeps going up.\""}, "effects": [{"type": "set_flag", "flag": "tis_lip_done"}, {"type": "regard", "marks": ["mercy"], "who": "tis"}], "options": [
    {"text": {"ko": "(다른 이야기를 꺼낸다)", "en": "(Bring up something else)"}, "goto": "greet"}
   ]},
   {"id": "gold", "text": {"ko": "「아.」 티스가 주머니를 뒤집습니다. 당신 금화가 고스란히 나옵니다. 한 닢도 안 썼습니다. 「[whisper]…쓰려고 했어. 진짜로. 근데 이게 안 써지더라.[/whisper]」", "en": "\"Ah.\" Tis turns out her pocket. Your gold comes out, every last coin. She hasn't spent any of it. \"[whisper]...I meant to. Really. It just wouldn't spend.[/whisper]\""}, "effects": [{"type": "set_flag", "flag": "tc_gold_back"}, {"type": "gold", "add": 15}], "options": [

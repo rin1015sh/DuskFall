@@ -274,8 +274,8 @@
   {
    "id": "lied",
    "text": {
-    "ko": "노인이 눈을 감습니다. 다 감는 데 숨 다섯 번이 걸립니다. 「[smile]…[slow]다행… 입니다.[/slow] 제가… 적은… 이름들이라.[/smile]」 노인은 가벼운 손짓으로 등을 내밉니다. 하지만 받아 들 당신에게 그 등은 가볍지 않을 겁니다.",
-    "en": "The old man closes his eyes, and it takes him five breaths to do it. \"[smile]...[slow]Thank... goodness.[/slow] I... wrote those... names.[/smile]\" He holds out the lamp, and his hand looks light. The lamp won't be, not for you."
+    "ko": "노인이 눈을 감습니다. 다 감는 데 숨 다섯 번이 걸립니다. 「[smile]…[slow]다행… 입니다.[/slow] 제가… 적은… 이름들이라.[/smile]」 노인은 가벼운 손짓으로 등을 내밉니다.",
+    "en": "The old man closes his eyes, and it takes him five breaths to do it. \"[smile]...[slow]Thank... goodness.[/slow] I... wrote those... names.[/smile]\" He holds out the lamp, and his hand looks light."
    },
    "effects": [
     {

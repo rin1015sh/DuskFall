@@ -754,7 +754,7 @@
        "name": {"ko": "차려 둔 저녁", "en": "A Supper Laid Out"},
        "success": {
         "text": {
-         "ko": "집마다 문이 열려 있고 상이 차려져 있는데, 수저가 꼭 하나씩 모자랍니다. 아직 안 온 사람이 있는 것이 아닙니다. 누군가 먼저 뛰어나간 겁니다.",
+         "ko": "집마다 문이 열려 있고 상이 차려져 있는데, 수저가 꼭 하나씩 모자랍니다. 아직 안 온 사람이 있는 것이 아닙니다. 누군가 먼저 뛰어나갔습니다.",
          "en": "Every door is open and every table is laid, and each one is exactly one spoon short. It isn't that somebody hadn't come home yet. Somebody ran out first."
         }
        },

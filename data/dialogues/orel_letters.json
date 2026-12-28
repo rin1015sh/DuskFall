@@ -59,8 +59,8 @@
   {
    "id": "seen",
    "text": {
-    "ko": "당신이 빼낸 끈이 책상을 스치며 작은 소리를 냅니다. 원장은 여전히 등을 돌리고 있는데, 아무래도 다 알고 있는 것 같습니다. 원장: 「[smile]그 아이 글씨가 참 예쁘지요? 나중에 보여 드릴게요. [slow]나중에요.[/slow][/smile]」",
-    "en": "The string brushes the desk as you pull, and makes a small sound. The Abbess still has her back to you, but you have the feeling she knows exactly what you're doing. Abbess: \"[smile]He has a lovely hand, that boy, hasn't he? I'll show you later. [slow]Later.[/slow][/smile]\""
+    "ko": "당신이 빼낸 끈이 책상을 스치며 작은 소리를 냅니다. 원장은 여전히 등을 돌리고 있습니다. 원장: 「[smile]그 아이 글씨가 참 예쁘지요? 나중에 보여 드릴게요. [slow]나중에요.[/slow][/smile]」",
+    "en": "The string brushes the desk as you pull, and makes a small sound. The Abbess still has her back to you. Abbess: \"[smile]He has a lovely hand, that boy, hasn't he? I'll show you later. [slow]Later.[/slow][/smile]\""
    },
    "end": true
   },
@@ -112,8 +112,8 @@
   {
    "id": "swapped",
    "text": {
-    "ko": "당신은 다섯 통을 옆에 펴 놓고 한 획씩 따라 씁니다. 마지막 줄도 똑같이 '친절한 분들입니다'로 맺습니다. 거기서 획이 조금 떨렸지만 괜찮을 겁니다. 오렐의 글씨도 꼭 그 자리에서 떨리니까요.",
-    "en": "You spread the five out beside you and copy stroke by stroke. You give it the same last line, 'they are kind people'. The pen shakes a little there, but that should be all right. Orel's shakes in exactly the same place."
+    "ko": "당신은 다섯 통을 옆에 펴 놓고 한 획씩 따라 씁니다. 마지막 줄도 똑같이 '친절한 분들입니다'로 맺습니다. 거기서 획이 조금 떨렸습니다. 오렐의 글씨도 꼭 그 자리에서 떨립니다.",
+    "en": "You spread the five out beside you and copy stroke by stroke. You give it the same last line, 'they are kind people'. The pen shakes a little there. Orel's shakes in exactly the same place."
    },
    "effects": [
     {
@@ -130,8 +130,8 @@
   {
    "id": "blot",
    "text": {
-    "ko": "잉크가 번져서 '친절한'이라는 글자가 뭉개집니다. 이래서는 누구도 속지 않을 겁니다. 당신은 여섯 번째 편지를 불쏘시개로 쓰고, 다섯 통은 도로 묶어 둡니다.",
-    "en": "The ink runs, and the word 'kind' turns into a smear. This won't fool anybody. You feed the sixth letter to the fire and tie the other five up again."
+    "ko": "잉크가 번져서 '친절한'이라는 글자가 뭉개집니다. 당신은 여섯 번째 편지를 불쏘시개로 쓰고, 다섯 통은 도로 묶어 둡니다.",
+    "en": "The ink runs, and the word 'kind' turns into a smear. You feed the sixth letter to the fire and tie the other five up again."
    },
    "end": true
   },

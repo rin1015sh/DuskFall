@@ -450,8 +450,8 @@
    "name": {"ko": "길 위의 시체", "en": "The Body on the Road"},
    "success": {
     "text": {
-     "ko": "물속에 오래 있던 몸인데 발바닥에 흙이 묻어 있습니다. 그러니까 죽은 뒤에 걸어온 겁니다. 손이 아직 줄을 당기는 모양인 것을 보니 종지기였겠네요.",
-     "en": "This body was in the water a long time, and yet there's dirt on the soles of its feet. In other words, it walked here after it died. The hands are still curled as if around a rope, so this must have been a bell-ringer."
+     "ko": "물속에 오래 있던 몸인데 발바닥에 흙이 묻어 있습니다. 손이 아직 줄을 당기는 모양인 것을 보니 종지기였겠네요.",
+     "en": "This body was in the water a long time, and yet there's dirt on the soles of its feet. The hands are still curled as if around a rope, so this must have been a bell-ringer."
     },
     "unlock": ["db_heard_bell"]
    },
@@ -1031,8 +1031,8 @@
        "name": {"ko": "문패 더미", "en": "The Heap of Nameplates"},
        "success": {
         "text": {
-         "ko": "물이 차오르는 동안 마을 사람들이 집마다 문패를 떼어 여기에 모아 두었습니다. 도망칠 시간에 이름을 옮긴 겁니다. 모두 쉰두 장이고, 맨 위는 「로트 — 하겐, 미레」입니다.",
-         "en": "While the water was rising, the villagers took down the nameplate from every house and brought them here. They could have spent that time running, and they carried names instead. There are fifty-two, and the top one reads \"Rote. Hagen, Mire.\""
+         "ko": "물이 차오르는 동안 마을 사람들이 집마다 문패를 떼어 여기에 모아 두었습니다. 모두 쉰두 장이고, 맨 위는 「로트 — 하겐, 미레」입니다.",
+         "en": "While the water was rising, the villagers took down the nameplate from every house and brought them here. There are fifty-two, and the top one reads \"Rote. Hagen, Mire.\""
         },
         "unlock": ["db_nameplates"]
        },

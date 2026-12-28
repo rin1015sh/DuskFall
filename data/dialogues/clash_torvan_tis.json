@@ -38,8 +38,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "토르방이 솥을 쾅 소리가 나게 내려놓습니다. 아무래도 단단히 화가 난 것 같습니다. 토르방: 「[angry]어제 그 사람한테 한 말. [b]거짓말[/b]이었지.[/angry]」 티스는 대수롭지 않다는 듯 동전을 튕깁니다. 티스: 「[grin]그 거짓말 덕에 아무도 안 죽었잖아요, 아저씨. 남는 장사 아니에요?[/grin]」 토르방은 웃지 않습니다. 토르방: 「[stern]나도 그런 말 들으면서 문을 닫았다. 열다섯 해 전에.[/stern]」",
-    "en": "Torvan bangs the pot down hard. He's properly angry, by the look of it. Torvan: \"[angry]What we told that man yesterday. It was a [b]lie.[/b][/angry]\" Tis flips her coin as if it were nothing much. Tis: \"[grin]And nobody died of it, mister. I'd call that a profit, wouldn't you?[/grin]\" Torvan doesn't smile. Torvan: \"[stern]That's the kind of thing they told me while I was shutting a gate. Fifteen years ago.[/stern]\""
+    "ko": "토르방이 솥을 쾅 소리가 나게 내려놓습니다. 토르방: 「[angry]어제 그 사람한테 한 말. [b]거짓말[/b]이었지.[/angry]」 티스는 대수롭지 않다는 듯 동전을 튕깁니다. 티스: 「[grin]그 거짓말 덕에 아무도 안 죽었잖아요, 아저씨. 남는 장사 아니에요?[/grin]」 토르방은 웃지 않습니다. 토르방: 「[stern]나도 그런 말 들으면서 문을 닫았다. 열다섯 해 전에.[/stern]」",
+    "en": "Torvan bangs the pot down hard. Torvan: \"[angry]What we told that man yesterday. It was a [b]lie.[/b][/angry]\" Tis flips her coin as if it were nothing much. Tis: \"[grin]And nobody died of it, mister. I'd call that a profit, wouldn't you?[/grin]\" Torvan doesn't smile. Torvan: \"[stern]That's the kind of thing they told me while I was shutting a gate. Fifteen years ago.[/stern]\""
    },
    "options": [
     {
@@ -152,8 +152,8 @@
   {
    "id": "again",
    "text": {
-    "ko": "토르방: 「[angry]또다.[/angry]」 토르방은 이번에는 솥을 살살 내려놓고 목소리도 높이지 않습니다. 저번보다 더 화가 난 것이 분명합니다. 토르방: 「[stern]두 번은 참는다. 문지기는 두 번까지 부르거든. 누구냐, 하고. [slow]세 번째는 안 부른다.[/slow][/stern]」",
-    "en": "Torvan: \"[angry]Again.[/angry]\" This time Torvan sets the pot down gently, and he doesn't raise his voice. That can only mean he's angrier than before. Torvan: \"[stern]I'll take it twice. A gatekeeper calls out twice. 'Who goes there.' [slow]There isn't a third.[/slow][/stern]\""
+    "ko": "토르방: 「[angry]또다.[/angry]」 토르방은 이번에는 솥을 살살 내려놓고 목소리도 높이지 않습니다. 토르방: 「[stern]두 번은 참는다. 문지기는 두 번까지 부르거든. 누구냐, 하고. [slow]세 번째는 안 부른다.[/slow][/stern]」",
+    "en": "Torvan: \"[angry]Again.[/angry]\" This time Torvan sets the pot down gently, and he doesn't raise his voice. Torvan: \"[stern]I'll take it twice. A gatekeeper calls out twice. 'Who goes there.' [slow]There isn't a third.[/slow][/stern]\""
    },
    "options": [
     {

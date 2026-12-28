@@ -795,7 +795,7 @@
  "examines": [
   {"id": "er_fury_sign", "cell": [7, 60], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "통행세 표", "en": "The Toll Board"}, "success": {"text": {"ko": "「사람 은화 하나. 말 은화 둘. 웃으면 은화 셋.」 마지막 줄은 다른 글씨로, 세게 눌러 썼습니다.", "en": "\"One silver a head. Two for a horse. Three if you laugh.\" The last line is in a different hand, pressed hard into the wood."}}, "fail": {"text": {"ko": "판자에 숫자가 적혀 있습니다.", "en": "A board with some numbers on it."}}},
   {"id": "er_hounds_sign", "cell": [43, 20], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "두 번 물린 뼈", "en": "A Bone Bitten Twice"}, "success": {"text": {"ko": "양쪽 끝을 한꺼번에 문 자국입니다. 개 두 마리가 다툰 자국인데, 발자국은 네 개씩만 찍혔습니다.", "en": "Both ends were bitten at once, as if two dogs had fought over it. But there's only one set of paws."}}, "fail": {"text": {"ko": "씹다 만 뼈입니다.", "en": "A half-chewed bone."}}},
-  {"id": "er_harpies_sign", "cell": [39, 72], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "밀랍 한 덩이", "en": "A Lump of Wax"}, "success": {"text": {"ko": "귀 모양이 찍힌 밀랍입니다. 한 짝뿐입니다. 다른 한 짝은 못 찾았던 모양입니다.", "en": "Wax with the shape of an ear pressed into it. Only one. Whoever it was never found the other."}}, "fail": {"text": {"ko": "더러운 밀랍 덩어리입니다.", "en": "A dirty lump of wax."}}},
+  {"id": "er_harpies_sign", "cell": [39, 72], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "밀랍 한 덩이", "en": "A Lump of Wax"}, "success": {"text": {"ko": "귀 모양이 찍힌 밀랍입니다. 한 짝뿐입니다.", "en": "Wax with the shape of an ear pressed into it. Only one."}}, "fail": {"text": {"ko": "더러운 밀랍 덩어리입니다.", "en": "A dirty lump of wax."}}},
   {
    "id": "wreck_chest",
    "cell": [71, 24],

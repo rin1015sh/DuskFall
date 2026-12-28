@@ -107,10 +107,10 @@
     "memory_arena"
    ],
    "lines": [
-    {"ko": "주먹을 쥐고 응원하던 사람입니다. 목에 핏줄까지 섰습니다. 누구를 응원했는지는 표에 적혀 있을 겁니다.", "en": "Fist up, cheering. Even the veins in the neck stand out. The betting slip would tell you for whom."},
+    {"ko": "주먹을 쥐고 응원하던 사람입니다. 목에 핏줄까지 섰습니다.", "en": "Fist up, cheering. Even the veins in the neck stand out."},
     {"ko": "이 구경꾼은 모래판이 아니라 옆자리 사람을 보고 있습니다.", "en": "This one isn't watching the sand. This one is watching the person in the next seat."},
     {"ko": "땅콩 껍질을 까던 손이 멎어 있습니다. 껍질은 반쯤 벌어졌습니다.", "en": "The hands stopped partway through shelling a peanut. The shell is half open."},
-    {"ko": "다들 일어선 가운데 혼자 앉아 있습니다. 앞사람 등에 가려서 아무것도 보이지 않았을 겁니다.", "en": "Everyone else is on their feet, and this one is sitting. With that back in the way, there can't have been much to see."}
+    {"ko": "다들 일어선 가운데 혼자 앉아 있습니다. 앞에는 남의 등뿐입니다.", "en": "Everyone else is on their feet, and this one is sitting. There is only somebody's back in front."}
    ],
    "source": "original"
   },
@@ -128,7 +128,7 @@
     {"ko": "귀를 가까이 대 보았습니다. 숨소리는 없고, 아주 낮게 웅 하는 소리만 납니다.", "en": "You put your ear close. There's no breath, only a very low hum."},
     {"ko": "모자가 바람에 막 벗겨졌습니다. 모자와 머리 사이에 손바닥만 한 틈이 있습니다.", "en": "The wind has just taken the hat. There's a gap about a palm wide between hat and head."},
     {"ko": "입가에 설탕 가루가 묻어 있습니다. 닦아 주고 싶은데 손이 미끄러집니다.", "en": "There's powdered sugar at the corner of the mouth. You'd like to wipe it off, but your hand slides away."},
-    {"ko": "누군가를 부르던 입입니다. 두 글자짜리 이름이었을 것 같습니다.", "en": "The mouth is calling someone. A short name, you'd guess."},
+    {"ko": "누군가를 부르던 입입니다.", "en": "The mouth is calling someone."},
     {"ko": "품에 꽃다발을 숨기고 있습니다. 줄 사람은 등을 돌리고 서 있습니다. 아직 모릅니다.", "en": "There's a bouquet hidden in the coat. The one it's meant for is standing with their back turned and still doesn't know."},
     {"ko": "한쪽 신발 끈이 풀려 있습니다. 열다섯 해째 넘어지기 직전입니다.", "en": "One bootlace is undone. They've been about to trip for fifteen years."}
    ],

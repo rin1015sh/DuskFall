@@ -13,7 +13,7 @@
     {"id": "paid", "text": {"ko": "버그베어가 금화를 깨물어 보고, 아주 큰 소리로 말합니다. 「[grin]나 잔다! 엄청 깊이![/grin]」", "en": "The bugbear bites a coin, then says, very loudly, \"[grin]I'm asleep! Really, really asleep!\"[/grin]"}, "effects": [{"type": "set_flag", "flag": "cw_jailer_asleep"}, {"type": "set_flag", "flag": "cw_jailer_gone"}], "end": true},
     {"id": "no", "text": {"ko": "두 눈이 다 열립니다. 「…너 털이 없네.」 생각하는 데 시간이 조금 걸립니다. 「[shout]침입자다![/shout]」", "en": "Both eyes open. \"...You've got no fur.\" It takes him a moment. \"[shout]Intruder!\"[/shout]"}, "effects": [{"type": "hostile"}], "end": true},
     {"id": "back", "text": {"ko": "「교대 아니면 말 걸지 마…」 눈이 다시 스르르 감깁니다.", "en": "\"If it's not my shift, don't wake me...\" His eye slides shut again."}, "end": true},
-    {"id": "again", "text": {"ko": "버그베어가 목도리를 덮고 자고 있습니다. 진짜로 자는지는 알 수 없습니다.", "en": "The bugbear is asleep under his scarf. Whether he's really asleep, you can't tell."}, "end": true}
+    {"id": "again", "text": {"ko": "버그베어가 목도리를 덮고 자고 있습니다.", "en": "The bugbear is asleep under his scarf."}, "end": true}
   ],
   "source": "original"
 }

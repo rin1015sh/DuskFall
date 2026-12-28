@@ -60,7 +60,7 @@
       {"text": {"ko": "예순하나한테는 물어봤어요?", "en": "Did you ask the sixty-one?"}, "goto": "asked"},
       {"marks": ["honesty"], "text": {"ko": "그 셈, 장마당에서 다 같이 해 보죠.", "en": "Let's do that sum in the square, with everyone."}, "goto": "warned"}
     ]},
-    {"id": "asked", "text": {"ko": "내내 흔들리던 저울 바늘이 멎습니다. 「[sad][slow]…한 사람에게는요.[/slow][/sad]」 살로메는 더 말하지 않습니다. 당신은 책상 위 저울 접시에서 닳은 약혼반지 하나를 봅니다. 아무래도 추로 쓰고 있는 모양입니다.", "en": "The needle of the scale, never quite at rest until now, goes still. \"[sad][slow]...One of them.[/slow][/sad]\" Salome says no more. On the pan of the desk scale you notice a worn betrothal ring. It seems to be serving as a weight."}, "options": [
+    {"id": "asked", "text": {"ko": "내내 흔들리던 저울 바늘이 멎습니다. 「[sad][slow]…한 사람에게는요.[/slow][/sad]」 살로메는 더 말하지 않습니다. 당신은 책상 위 저울 접시에서 닳은 약혼반지 하나를 봅니다. 추 대신입니다.", "en": "The needle of the scale, never quite at rest until now, goes still. \"[sad][slow]...One of them.[/slow][/sad]\" Salome says no more. On the pan of the desk scale you notice a worn betrothal ring. It's there for a weight."}, "options": [
       {"marks": ["greed", "deceit"], "text": {"ko": "(인장을 받는다)", "en": "(Take the seal)"}, "goto": "share"},
       {"marks": ["honesty"], "text": {"ko": "나머지 예순 명 얘기는 장마당에서 할게요.", "en": "I'll tell the market about the other sixty."}, "goto": "warned"}
     ]},
@@ -75,7 +75,7 @@
       {"marks": ["honesty"], "text": {"ko": "(첫 시간 반지를 내려놓는다)", "en": "(Set the First Hour on the desk)"}, "requires": ["lm_first_hour", "!lm_heist_returned", "!lm_heist_sold"], "goto": "giveback"},
       {"marks": ["deceit"], "text": {"ko": "(장부를 덮는다)", "en": "(Close the ledger)"}, "effects": [{"type": "end"}]}
     ]},
-    {"id": "bye", "text": {"ko": "살로메는 저울 접시에서 모래 한 알을 덜어 냅니다. 당신이 쓴 숨은 거기까지라는 뜻인 것 같습니다.", "en": "Salome takes one grain of sand off the scale. It seems you have used up all the breath you're going to get."}, "end": true},
+    {"id": "bye", "text": {"ko": "살로메는 저울 접시에서 모래 한 알을 덜어 냅니다.", "en": "Salome takes one grain of sand off the scale."}, "end": true},
     {"id": "tl_seal", "text": {"ko": "살로메가 저울대 밑을 엄지로 쓸어 봅니다. 검인이 있어야 할 자리인데, 매끈하기만 합니다. 「[surprise]…조합 규약 아홉째 줄. 그걸 읽은 사람이 아직 있군요.[/surprise]」", "en": "Salome runs a thumb along the underside of the beam. There ought to be an inspection seal there, but it's perfectly smooth. \"[surprise]...Ninth line of the guild bylaws. So somebody still reads them.[/surprise]\""}, "effects": [{"type": "set_flag", "flag": "tl_seal_said"}], "options": [
       {"text": {"ko": "읽었으니까, 반이요.", "en": "I read them. So, half."}, "goto": "half"}
     ]},

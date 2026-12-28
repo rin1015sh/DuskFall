@@ -2431,11 +2431,11 @@
   }
  ],
  "examines": [
-  {"id": "af_medusa_sign", "cell": [14, 97], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "얼굴을 가린 석상", "en": "A Statue Covering Its Face"}, "success": {"text": {"ko": "구혼자였던 모양입니다. 한 손에는 돌 꽃다발, 다른 손은 눈을 가렸는데 손가락 사이가 벌어져 있습니다.", "en": "He must have come courting. He has a stone bouquet in one hand. The other's over his eyes, but he left a gap between his fingers."}}, "fail": {"text": {"ko": "눈을 가린 사람 석상입니다.", "en": "A statue of a man covering his eyes."}}},
+  {"id": "af_medusa_sign", "cell": [14, 97], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "얼굴을 가린 석상", "en": "A Statue Covering Its Face"}, "success": {"text": {"ko": "한 손에는 돌 꽃다발, 다른 손은 눈을 가렸는데 손가락 사이가 벌어져 있습니다.", "en": "He has a stone bouquet in one hand. The other's over his eyes, but he left a gap between his fingers."}}, "fail": {"text": {"ko": "눈을 가린 사람 석상입니다.", "en": "A statue of a man covering his eyes."}}},
   {"id": "af_minotaurs_sign", "cell": [44, 59], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "벽에 매단 실타래", "en": "A Ball of Thread"}, "success": {"text": {"ko": "돌담 모퉁이마다 실이 묶여 있습니다. 실은 스무 걸음을 가다가 씹힌 자국으로 끝납니다.", "en": "The thread's been tied at every corner. It goes on for twenty paces and ends in tooth marks."}}, "fail": {"text": {"ko": "누가 흘린 실타래입니다.", "en": "Someone dropped a ball of thread."}}},
   {"id": "af_circus_sign", "cell": [28, 80], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "찢긴 벽보", "en": "A Torn Poster"}, "success": {"text": {"ko": "「단장 모로코의 순한 짐승들! 아이는 반값!」 순한 짐승이라는 글자 위에 발톱 자국이 세 줄 있습니다.", "en": "\"Ringmaster Moroko's GENTLE BEASTS! Children half price!\" There are three claw marks across the word GENTLE."}}, "fail": {"text": {"ko": "울긋불긋한 벽보입니다.", "en": "A brightly colored poster."}}},
   {"id": "af_mammoth_sign", "cell": [44, 45], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "뽑힌 말뚝과 사슬", "en": "A Stake and Chain, Pulled Up"}, "success": {"text": {"ko": "사슬 고리가 어른 팔뚝만 합니다. 누가 여기까지 끌고 왔는지, 끌고 온 사람이 어디 있는지는 발밑을 보면 압니다.", "en": "Each link is as thick as your arm. Someone dragged it all this way. Look down, and you'll see where that someone is now."}}, "fail": {"text": {"ko": "굵은 사슬입니다.", "en": "A heavy chain."}}},
-  {"id": "af_giants_sign", "cell": [58, 52], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "눌린 오두막", "en": "A Flattened Hut"}, "success": {"text": {"ko": "지붕이 엉덩이 모양으로 꺼졌습니다. 주인은 창으로 빠져나온 것 같습니다. 창틀에 옷 조각이 걸려 있습니다.", "en": "The roof's caved in, in the shape of somebody's backside. The owner seems to have got out by the window. There's a scrap of shirt on the frame."}}, "fail": {"text": {"ko": "무너진 오두막 터입니다.", "en": "The remains of a hut."}}},
+  {"id": "af_giants_sign", "cell": [58, 52], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "눌린 오두막", "en": "A Flattened Hut"}, "success": {"text": {"ko": "지붕이 엉덩이 모양으로 꺼졌습니다. 창틀에 옷 조각이 걸려 있습니다.", "en": "The roof's caved in, in the shape of somebody's backside. There's a scrap of shirt on the frame."}}, "fail": {"text": {"ko": "무너진 오두막 터입니다.", "en": "The remains of a hut."}}},
   {"id": "af_ring_sign", "cell": [79, 56], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "밟혀 누운 풀", "en": "Grass Trodden in a Ring"}, "success": {"text": {"ko": "발굽, 맨발, 개 발자국이 둥글게 이어집니다. 사람 구두 자국도 하나 있는데, 이것만 한 번도 멈추지 않았습니다.", "en": "Hooves, bare feet and paws, going round and round. One set of tracks is a man's shoes. His are the only ones that never stop."}}, "fail": {"text": {"ko": "풀이 둥글게 눌려 있습니다.", "en": "The grass is flattened in a circle."}}},
   {"id": "af_basilisks_sign", "cell": [105, 126], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "돌이 된 양", "en": "A Sheep of Stone"}, "success": {"text": {"ko": "털 한 올까지 돌입니다. 앞에 놓인 풀은 싱싱합니다. 돌이 된 지 하루도 안 됐습니다.", "en": "It's stone down to the last curl of wool. The grass in front of it is still fresh. This happened less than a day ago."}}, "fail": {"text": {"ko": "양 모양 돌조각입니다. 솜씨가 좋습니다.", "en": "A carving of a sheep. Whoever made it was good."}}},
   {"id": "af_ember_sign", "cell": [93, 96], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "재가 된 허수아비", "en": "A Scarecrow of Ash"}, "success": {"text": {"ko": "허수아비가 선 채로 재가 되었습니다. 모자 챙까지 그대로인데, 손가락으로 건드리자 어깨부터 소리 없이 내려앉습니다.", "en": "The scarecrow burned standing up. Even the brim of its hat has kept its shape, until you touch it and it settles, shoulders first, without a sound."}}, "fail": {"text": {"ko": "밭 가운데 잿빛 허수아비가 서 있습니다. 손을 대자마자 가루가 됩니다.", "en": "A gray scarecrow stands in the field. It goes to powder the moment you touch it."}}},
@@ -2483,8 +2483,8 @@
    "name": {"ko": "추수꾼", "en": "The Harvester"},
    "success": {
     "text": {
-     "ko": "추수꾼이 마지막 이삭 한 줌을 앞에 두고 낫을 들어 올린 채 멈춰 있습니다. 베어 놓은 단은 벌써 다 묶었고, 겉옷은 돌담에 개켜 두었습니다. 분명 이것만 베고 집에 갈 참이었을 겁니다.",
-     "en": "The harvester has stopped with his scythe raised over the last handful of grain. The cut sheaves are already bound, and his coat lies folded on the wall. He must have been about to finish this and go home."
+     "ko": "추수꾼이 마지막 이삭 한 줌을 앞에 두고 낫을 들어 올린 채 멈춰 있습니다. 베어 놓은 단은 벌써 다 묶었고, 겉옷은 돌담에 개켜 두었습니다.",
+     "en": "The harvester has stopped with his scythe raised over the last handful of grain. The cut sheaves are already bound, and his coat lies folded on the wall."
     }
    },
    "fail": {
@@ -2523,7 +2523,7 @@
    "name": {"ko": "연인 둘", "en": "Two Lovers"},
    "success": {"text": {"ko": "두 사람은 막 입을 맞추려던 참입니다. 그대로 15년째, 아직도 막 맞추려던 참입니다.", "en": "These two are just about to kiss. Fifteen years have gone by, and they are still just about to."}},
    "fail": {
-    "text": {"ko": "두 사람이 손바닥 하나 들어갈까 말까 하게 바짝 마주 서 있습니다. 어쩌면 다투던 중인지도 모르겠습니다.", "en": "Two people stand face to face with barely a palm's width between them. For all you can tell, they might be quarrelling."}
+    "text": {"ko": "두 사람이 손바닥 하나 들어갈까 말까 하게 바짝 마주 서 있습니다.", "en": "Two people stand face to face with barely a palm's width between them."}
    }
   },
   {
@@ -2785,8 +2785,8 @@
    "name": {"ko": "굳은 여인", "en": "The Frozen Woman"},
    "success": {
     "text": {
-     "ko": "여인의 맨손가락에 반지 자국만 희게 남아 있습니다. 온몸이 굳었는데 그 손만 따뜻합니다. 누군가 아주 오랫동안 이 손을 감싸 쥐고 있었던 게 분명합니다.",
-     "en": "There's a pale band on the woman's bare finger where a ring used to sit. All of her is frozen, but that one hand is warm. Someone must have been holding it for a very long time."
+     "ko": "여인의 맨손가락에 반지 자국만 희게 남아 있습니다. 온몸이 굳었는데 그 손만 따뜻합니다.",
+     "en": "There's a pale band on the woman's bare finger where a ring used to sit. All of her is frozen, but that one hand is warm."
     }
    },
    "fail": {
@@ -2845,8 +2845,8 @@
    "name": {"ko": "강의 배", "en": "The Belly of the River"},
    "success": {
     "text": {
-     "ko": "당신의 머리 위로 강이 지나가고, 물고기 한 마리의 그림자가 지느러미를 편 채 걸려 있습니다. 손을 뻗어 만져 보아도 손끝이 젖지 않습니다. 저 물은 떨어질 순간을 아직 만나지 못한 겁니다.",
-     "en": "There's a river over your head, and the shadow of a fish hangs in it with its fins spread. You reach up and touch the water, and your fingers come away dry. It simply hasn't arrived yet at the moment when it falls."
+     "ko": "당신의 머리 위로 강이 지나가고, 물고기 한 마리의 그림자가 지느러미를 편 채 걸려 있습니다. 손을 뻗어 만져 보아도 손끝이 젖지 않습니다.",
+     "en": "There's a river over your head, and the shadow of a fish hangs in it with its fins spread. You reach up and touch the water, and your fingers come away dry."
     }
    },
    "fail": {

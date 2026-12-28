@@ -596,8 +596,8 @@
    "name": {"ko": "첫째의 석상", "en": "The Eldest's Statue"},
    "success": {
     "text": {
-     "ko": "받침에 「첫째. 걸음이 빨랐다.」라고 새겨져 있습니다. 석상은 한 발을 막 내디딘 모습인데, 발치의 풀이 눌려 있지 않습니다. 저 발은 끝내 땅을 디디지 못한 겁니다.",
-     "en": "The base reads \"My first. A quick walker.\" The statue is caught with one foot stepping forward, but the grass under it isn't pressed down. That foot never did reach the ground."
+     "ko": "받침에 「첫째. 걸음이 빨랐다.」라고 새겨져 있습니다. 석상은 한 발을 막 내디딘 모습인데, 발치의 풀이 눌려 있지 않습니다.",
+     "en": "The base reads \"My first. A quick walker.\" The statue is caught with one foot stepping forward, but the grass under it isn't pressed down."
     }
    },
    "fail": {
@@ -705,8 +705,8 @@
    "name": {"ko": "굳은 연못", "en": "The Stopped Pond"},
    "success": {
     "text": {
-     "ko": "둥근 물결이 굳어 있고 한가운데가 움푹합니다. 누가 돌을 던져 물에 빠진 바로 그 순간이군요. 던진 사람은 물결이 물가에 닿는 것을 보지 못했을 겁니다.",
-     "en": "The ripples have set in rings around a hollow in the middle. Someone threw a stone in, and this is the very instant it hit. Whoever it was can't have seen the ripples reach the bank."
+     "ko": "둥근 물결이 굳어 있고 한가운데가 움푹합니다. 누가 돌을 던져 물에 빠진 바로 그 순간이군요.",
+     "en": "The ripples have set in rings around a hollow in the middle. Someone threw a stone in, and this is the very instant it hit."
     }
    },
    "fail": {"text": {"ko": "연못의 물결이 둥글게 굳어 있습니다. 당신이 손등으로 두드려 보니 돌처럼 단단합니다.", "en": "The ripples on the pond have set in rings. You knock on them, and they're as hard as stone."}}
@@ -724,7 +724,7 @@
      "en": "Only the left arm of the stone chair is worn. Whoever sat here always leaned on that hand to get up. Fine scratches run down the back in groups of five, and when you count them they come to a hundred and forty."
     }
    },
-   "fail": {"text": {"ko": "돌 의자의 등받이 뒤에 잔금이 빼곡합니다. 누군가 여기 앉아 무언가를 센 모양인데, 무엇을 셌는지는 모르겠습니다.", "en": "The back of the stone chair is crowded with fine scratches. Someone sat here and kept count of something, but you can't tell what."}}
+   "fail": {"text": {"ko": "돌 의자의 등받이 뒤에 잔금이 빼곡합니다. 누군가 여기 앉아 무언가를 셌습니다.", "en": "The back of the stone chair is crowded with fine scratches. Someone sat here and kept count of something."}}
   },
   {
    "id": "fallen_wall",
@@ -769,7 +769,7 @@
      "en": "The steam has stopped where it was rising from the soup. There are seven chairs, and six stand straight while one lies on its side."
     }
    },
-   "fail": {"text": {"ko": "저녁이 차려져 있고 김은 멎어 있습니다. 식구가 많은 집이었던 것 같습니다. 그런데 의자 하나에 자꾸 눈이 갑니다.", "en": "Supper is on the table, with the steam standing still above it. It looks like it was a large family. Your eye keeps going back to one of the chairs, though."}}
+   "fail": {"text": {"ko": "저녁이 차려져 있고 김은 멎어 있습니다. 의자가 여럿입니다. 그런데 의자 하나에 자꾸 눈이 갑니다.", "en": "Supper is on the table, with the steam standing still above it. There are a good many chairs. Your eye keeps going back to one of the chairs, though."}}
   },
   {
    "id": "still_cradle",

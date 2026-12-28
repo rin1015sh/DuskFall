@@ -107,8 +107,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "원장이 문에서 비켜섭니다. 어쩐지 조금 마음을 놓은 것처럼 보입니다. 「그러세요. …안부 좀 전해 주시겠어요? 종 닦던 세레이라고 하면 아실 거예요.」",
-        "en": "The Abbess steps aside from the door. She looks, somehow, a little relieved. \"Please do. ...Would you give her my regards? Say it's Serei, who polished the bells. She'll know.\""
+        "ko": "원장이 문에서 비켜섭니다. 원장의 어깨가 조금 내려갑니다. 「그러세요. …안부 좀 전해 주시겠어요? 종 닦던 세레이라고 하면 아실 거예요.」",
+        "en": "The Abbess steps aside from the door. Her shoulders come down a little. \"Please do. ...Would you give her my regards? Say it's Serei, who polished the bells. She'll know.\""
       },
       "end": true
     },

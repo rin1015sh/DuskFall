@@ -91,7 +91,7 @@
   }
  ],
  "examines": [
-  {"id": "hp_bulette_sign", "cell": [37, 55], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "반만 남은 노새 안장", "en": "Half a Mule Saddle"}, "success": {"text": {"ko": "안장이 반원 모양으로 잘렸습니다. 노새도 그랬을 겁니다. 흙은 물결처럼 밀려 있습니다.", "en": "Something bit the saddle off in a half circle. The mule too, no doubt. The soil's been pushed up in waves."}}, "fail": {"text": {"ko": "망가진 안장입니다.", "en": "A ruined saddle."}}},
+  {"id": "hp_bulette_sign", "cell": [37, 55], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "반만 남은 노새 안장", "en": "Half a Mule Saddle"}, "success": {"text": {"ko": "안장이 반원 모양으로 잘렸습니다. 흙은 물결처럼 밀려 있습니다.", "en": "Something bit the saddle off in a half circle. The soil's been pushed up in waves."}}, "fail": {"text": {"ko": "망가진 안장입니다.", "en": "A ruined saddle."}}},
   {"id": "hp_wolves_sign", "cell": [39, 61], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "얼어붙은 모닥불", "en": "A Frozen Campfire"}, "success": {"text": {"ko": "불꽃 모양 그대로 얼었습니다. 만지니 손끝이 먼저 압니다. 이건 추위가 아니라 입김입니다.", "en": "The flames froze in shape. Your fingertips know it before you do: this wasn't the weather. It was breath."}}, "fail": {"text": {"ko": "꺼진 모닥불입니다.", "en": "A dead campfire."}}},
   {"id": "hp_troll_sign", "cell": [55, 55], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "뼈로 괸 솥", "en": "A Pot Propped on Bones"}, "success": {"text": {"ko": "솥을 괸 것이 돌인 줄 알았는데 무릎뼈입니다. 국물 위에 우편낭 끈이 떠 있습니다.", "en": "You took the things propping up the pot for stones. They're kneecaps. The strap of a mail bag floats in the broth."}}, "fail": {"text": {"ko": "솥에서 김이 오릅니다. 무엇을 끓이는지는 알고 싶지 않습니다.", "en": "Steam comes off the pot. You'd rather not know what's in it."}}},
   {
@@ -125,8 +125,8 @@
    },
    "fail": {
     "text": {
-     "ko": "둥지 짚 밑에서 갈색 자루를 끌어냅니다. 발톱에 한쪽이 터졌습니다. 몇 통은 벌써 바람에 날아간 것 같습니다.",
-     "en": "You drag a brown sack out from under the nest straw. The claws have split one side, and a few letters must have blown away already."
+     "ko": "둥지 짚 밑에서 갈색 자루를 끌어냅니다. 발톱에 한쪽이 터졌습니다.",
+     "en": "You drag a brown sack out from under the nest straw. The claws have split one side."
     },
     "unlock": ["hp_bag"]
    }

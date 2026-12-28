@@ -1134,7 +1134,7 @@
   }
  ],
  "examines": [
-  {"id": "av_hawks_sign", "cell": [111, 52], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "반짝이는 것들", "en": "Shiny Things"}, "success": {"text": {"ko": "단추, 숟가락, 유리알. 새들이 물어다 모은 것입니다. 결혼반지도 하나 있는데, 손가락뼈에 끼워져 있습니다.", "en": "Buttons, a spoon, glass beads. The birds collect them. There's a wedding ring too, still on the finger bone."}}, "fail": {"text": {"ko": "새똥으로 하얗게 된 바위입니다.", "en": "A rock, white with bird droppings."}}},
+  {"id": "av_hawks_sign", "cell": [111, 52], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "반짝이는 것들", "en": "Shiny Things"}, "success": {"text": {"ko": "단추, 숟가락, 유리알. 새들이 물어다 모았습니다. 결혼반지도 하나 있는데, 손가락뼈에 끼워져 있습니다.", "en": "Buttons, a spoon, glass beads. The birds collect them. There's a wedding ring too, still on the finger bone."}}, "fail": {"text": {"ko": "새똥으로 하얗게 된 바위입니다.", "en": "A rock, white with bird droppings."}}},
   {"id": "av_nest_sign", "cell": [82, 96], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "종이 같은 둥지", "en": "A Nest Like Paper"}, "success": {"text": {"ko": "말벌이 씹어 만든 종이에 글자가 남아 있습니다. 누군가의 일기장을 씹어 지은 집입니다. 「…오늘도 답장이 없…」", "en": "The wasps chewed up paper to build this, and you can still read some of it. It was somebody's diary. \"...no letter again tod...\""}}, "fail": {"text": {"ko": "커다란 말벌 집입니다. 가까이 가고 싶지 않습니다.", "en": "A huge wasp nest. You'd rather not get close."}}},
   {"id": "av_poachers_sign", "cell": [112, 93], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "걸어 둔 가죽들", "en": "Hides Hung to Dry"}, "success": {"text": {"ko": "늑대 가죽 사이에 개 목줄이 하나 걸려 있습니다. 이름표에 「누룽지」라고 새겨져 있습니다.", "en": "Among the wolf hides hangs a dog's collar. The tag says 'Biscuit.'"}}, "fail": {"text": {"ko": "가죽 여러 장이 마르고 있습니다.", "en": "Several hides, drying."}}},
   {"id": "av_boar_sign", "cell": [139, 30], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "껍질이 벗겨진 떡갈나무", "en": "An Oak Rubbed Bare"}, "success": {"text": {"ko": "허리 높이까지 껍질이 없습니다. 멧돼지가 등을 비빈 자리입니다. 부러진 사냥창 날 하나가 나무에 박힌 채 녹슬었습니다.", "en": "The bark's gone to the height of your waist, where a boar scratches its back. A broken spearhead has rusted into the trunk."}}, "fail": {"text": {"ko": "껍질이 벗겨진 나무입니다.", "en": "A tree with its bark rubbed off."}}},
@@ -1169,7 +1169,7 @@
     }
    },
    "fail": {
-    "text": {"ko": "문을 빨갛게 칠해 놓았습니다. 여러 번 덧칠한 것 같습니다. 이 근처에서 이렇게 눈에 띄는 것은 이 문뿐입니다.", "en": "Someone has painted the door red. It looks like more than one coat. Nothing else around here stands out like this."}
+    "text": {"ko": "문을 빨갛게 칠해 놓았습니다. 여러 번 덧칠했습니다. 이 근처에서 이렇게 눈에 띄는 것은 이 문뿐입니다.", "en": "Someone has painted the door red. It has had more than one coat. Nothing else around here stands out like this."}
    }
   },
   {

@@ -40,7 +40,7 @@
   {"id": "cargo_kind", "text": {"ko": "「[stern]그 말은 하지 마라.[/stern]」 화난 목소리는 아닙니다. 「편해진다. 편해지면 또 안 묻는다.」", "en": "\"[stern]Don't say that.[/stern]\" He doesn't sound angry. \"It makes it easier. And if it's easier, I won't ask next time either.\""}, "options": [
    {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "talk"}
   ]},
-  {"id": "cargo_hard", "text": {"ko": "「그래.」 토르방이 고개를 끄덕입니다. 변명을 기다렸다면 듣지 못할 겁니다. 「[b]그래야 했다.[/b]」", "en": "\"Aye.\" Torvan nods. If you were waiting for an excuse, you won't get one. \"[b]I should have.[/b]\""}, "effects": [{"type": "regard", "marks": ["honesty"], "who": "torvan"}], "options": [
+  {"id": "cargo_hard", "text": {"ko": "「그래.」 토르방이 고개를 끄덕입니다. 「[b]그래야 했다.[/b]」", "en": "\"Aye.\" Torvan nods. \"[b]I should have.[/b]\""}, "effects": [{"type": "regard", "marks": ["honesty"], "who": "torvan"}], "options": [
    {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "talk"}
   ]},
   {"id": "freed", "text": {"ko": "「…둘.」 토르방이 손가락 두 개를 폈다가, 그 손을 어디에 둘지 몰라 칼자루에 도로 얹습니다. 「그 무너지는 데서. 내가 실어 나른 걸 네가 꺼냈군.」", "en": "\"...Two.\" Torvan holds up two fingers, then can't think what to do with the hand and puts it back on his sword. \"Out of that, while it was coming down. I carried them in, and you carried them out.\""}, "effects": [{"type": "set_flag", "flag": "torvan_told_freed"}, {"type": "regard", "marks": ["mercy"], "who": "torvan"}], "options": [
