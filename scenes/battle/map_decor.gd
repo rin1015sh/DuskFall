@@ -75,6 +75,8 @@ func _build_props() -> void:
 			continue  # 디테일 위계: 걷는 넓은 바닥 가운데 바닥 디테일은 솎는다
 		if mv.bld_b != null and String(p["id"]) in GROUND_DETAIL + ["road_patch"] and mv.bld_b.floor_key(cell) != "":
 			continue  # 마루 깐 방 안에는 잔풀·자갈이 없다
+		if bool(p.get("scatter", false)) and mv._floor_id(cell) == "cave_roof":
+			continue  # 검게 덮은 굴 지붕 위에 떠 있지 않게
 		if meadow != null and meadow.swap(p, cell):
 			continue
 		var solid := Kit3D.Solid.has(String(p["id"]))
@@ -142,6 +144,8 @@ func _build_props() -> void:
 ## 흐린 것(0.75 미만)은 드리운 그림자도 뺀다. 빛 단계 색(Kit3D.tint)은 meta "alpha"를 곱해 지킨다.
 func _make_translucent(node: Node3D, a: float) -> void:
 	a = clampf(a, 0.1, 1.0)
+	if bool(node.get_meta("solid", false)):
+		return  # 입체 소품은 제 재질이 점묘로 비친다(solid_props.gd fade)
 	node.set_meta("alpha", a)
 	var sp: Variant = node.get_meta("sprite", null)
 	if sp is SpriteBase3D:

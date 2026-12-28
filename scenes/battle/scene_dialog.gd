@@ -204,6 +204,16 @@ func _choose_option(index: int) -> void:
 func _finish_choice(index: int, opts: Dictionary) -> void:
 	TalkPose.play(s.views.get(s.dlg.speaker), "say_b" if index % 2 else "say_a")
 	var r: Dictionary = s.dlg.choose(index, opts)
+	if r.get("party_changed", false):  # 캠프에서 들어오거나 남았다(camp_party.gd)
+		s.party = s.world["party"]
+		s.explore.party = s.party.duplicate()
+		if not s.explore.leader in s.party:
+			s.explore.leader = s.party[0]
+		if not s.selected in s.party:
+			s.selected = s.explore.leader
+		if not r.get("entered", false):
+			_close_dialogue()
+			return
 	if r.get("swapped", false):
 		# 파티 교대(캠프 대기 동료와의 대화): 말한 사람은 캠프로, 들어온 동료를 고른다
 		var other: Node = s.dlg.npc

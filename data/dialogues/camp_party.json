@@ -1,0 +1,142 @@
+{
+ "schema": "dialogue_v1",
+ "id": "camp_party",
+ "note_ko": "캠프에서 동료를 파티에 들이거나(join_) 남겨 둘 때(rest_)의 대답 — camp_party.gd가 노드를 고른다.",
+ "speaker": {
+  "ko": "동료",
+  "en": "Companion"
+ },
+ "attitude": "friendly",
+ "start": "join_torvan",
+ "source": "original",
+ "nodes": [
+  {
+   "id": "join_torvan",
+   "text": {
+    "ko": "토르방이 칼을 차고 먼저 일어섭니다. 「가지.」",
+    "en": "Torvan buckles on his sword and is up before you are. \"Let's go.\""
+   },
+   "end": true
+  },
+  {
+   "id": "rest_torvan",
+   "text": {
+    "ko": "「그래. 불은 내가 보지.」 토르방은 숫돌을 다시 무릎에 올립니다.",
+    "en": "\"Right. I'll mind the fire.\" Torvan sets the whetstone back on his knee."
+   },
+   "end": true
+  },
+  {
+   "id": "join_isern",
+   "text": {
+    "ko": "「삼 분만 주세요. 정확히는 사 분이요. 잉크병 마개가 어디 있는지 모르겠거든요.」",
+    "en": "\"Give me three minutes. Four, to be precise; I can't find the stopper for my ink.\""
+   },
+   "end": true
+  },
+  {
+   "id": "rest_isern",
+   "text": {
+    "ko": "「좋아요. 밀린 계산이 열한 쪽인데, 돌아오시면 아홉 쪽쯤 남아 있을 거예요.」",
+    "en": "\"Very well. I'm eleven pages behind on my sums. By the time you're back it ought to be nine.\""
+   },
+   "end": true
+  },
+  {
+   "id": "join_tis",
+   "text": {
+    "ko": "「[grin]일당은? …농담이야. 간다, 가.[/grin]」 동전이 소매 속으로 사라집니다.",
+    "en": "\"[grin]What's the day rate? ...Joking. I'm coming, I'm coming.[/grin]\" The coin vanishes up her sleeve."
+   },
+   "end": true
+  },
+  {
+   "id": "rest_tis",
+   "text": {
+    "ko": "「유급 휴가지? 대답 없으면 그런 줄 안다.」",
+    "en": "\"That's paid leave, right? No answer means yes.\""
+   },
+   "end": true
+  },
+  {
+   "id": "join_bruna",
+   "text": {
+    "ko": "「잠깐, 신발 좀 신고요. 이런 염— 아니, 양말 한 짝 어디 갔어. 됐어요, 가요.」",
+    "en": "\"Hang on, boots. Son of a — no, where's my other sock? Never mind. Let's go.\""
+   },
+   "end": true
+  },
+  {
+   "id": "rest_bruna",
+   "text": {
+    "ko": "「나야 좋죠. 냄비 옆자리는 내 거예요, 아무도 앉지 말라고 해요.」",
+    "en": "\"Suits me. The spot by the pot's mine, though. Tell the others.\""
+   },
+   "end": true
+  },
+  {
+   "id": "join_leonic",
+   "text": {
+    "ko": "「예, 함께 가겠습니다.」 레오닉이 모자를 집었다가, 잠시 보고는 짐 위에 도로 놓습니다.",
+    "en": "\"Yes. I'll come with you.\" Leonic picks up the hat, looks at it for a moment, and puts it back down on her pack."
+   },
+   "end": true
+  },
+  {
+   "id": "rest_leonic",
+   "text": {
+    "ko": "「알겠습니다. 다들 돌아오실 때까지 깨어 있겠습니다. 정말로 졸지 않겠습니다.」",
+    "en": "\"Understood. I'll stay awake until everyone is back. I really won't nod off.\""
+   },
+   "end": true
+  },
+  {
+   "id": "join_iren",
+   "text": {
+    "ko": "「갈게요. 담요만 개어 놓고요.」",
+    "en": "\"I'm coming. Just let me fold the blanket.\""
+   },
+   "end": true
+  },
+  {
+   "id": "rest_iren",
+   "text": {
+    "ko": "「네. 숨 좀 돌리고 있을게요. …진짜로요, 이번엔.」",
+    "en": "\"All right. I'll get my breath back. ...And I mean it, this time.\""
+   },
+   "end": true
+  },
+  {
+   "id": "join_sayra",
+   "text": {
+    "ko": "사이라가 화살을 손끝으로 셉니다. 「스물둘. 됐어, 가자.」",
+    "en": "Sayra counts her arrows with a fingertip. \"Twenty-two. Good. Let's go.\""
+   },
+   "end": true
+  },
+  {
+   "id": "rest_sayra",
+   "text": {
+    "ko": "「알았어. 망은 내가 볼게. …다치지 마.」",
+    "en": "\"Okay. I'll keep watch. ...Don't get hurt.\""
+   },
+   "end": true
+  },
+  {
+   "id": "join_orso",
+   "text": {
+    "ko": "「[grin]드디어 순회공연이군! 짐은 각자 드는 걸로 하고.[/grin]」",
+    "en": "\"[grin]On tour at last! Everyone carries their own bags, mind.[/grin]\""
+   },
+   "end": true
+  },
+  {
+   "id": "rest_orso",
+   "text": {
+    "ko": "「나 빼고 재미 보면 외상으로 달아 둔다. 이자 붙어.」",
+    "en": "\"If you have any fun without me, it goes on your tab. With interest.\""
+   },
+   "end": true
+  }
+ ]
+}

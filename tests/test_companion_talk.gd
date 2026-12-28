@@ -1,6 +1,7 @@
 extends "res://tests/test_case.gd"
 ## 동료에게 말 걸기(2026-12-15): 캠프에서만, 막·플래그에 맞는 대화(companion_talk 데이터), 캠프 대기 동료와는 대화 안에서 교대.
 
+const CampParty := preload("res://scripts/rules/camp_party.gd")
 const CompanionTalk := preload("res://scripts/rules/companion_talk.gd")
 const Dialogue := preload("res://scripts/rules/dialogue.gd")
 
@@ -57,20 +58,53 @@ func test_every_companion_has_act1_talk() -> void:
 		assert_eq(CompanionTalk.talk_id(w, w["party"][0], w["party"][1]), "camp_%s_act1" % n)
 
 
-func test_roster_swap_option() -> void:
+func _wait(w: Dictionary, n: String, at := Vector2i(5, 0)) -> Node:
+	var b := make_creature({"team": "party"})
+	b.name = n
+	w["grid"].place(b, at)
+	w["roster"] = [b]
+	return b
+
+
+func _rows(d: RefCounted) -> Array:
+	return d.options().filter(func(o: Dictionary) -> bool: return o["kind"] == "swap")
+
+
+## 빈자리가 있으면 그냥 들어오고, 파티 동료는 캠프에 남긴다. 둘 다 제 말로 대답한다
+func test_join_and_rest() -> void:
 	var w := _camp(["hero", "torvan"])
 	var hero: Node = w["party"][0]
-	var b := make_creature({"team": "party"})
-	b.name = "bruna"
-	w["grid"].place(b, Vector2i(5, 0))
-	w["roster"] = [b]
+	var b := _wait(w, "bruna")
 	var d: RefCounted = Dialogue.start(w, CompanionTalk.talk_id(w, hero, b), hero, b)
-	var swap: Array = d.options().filter(func(o: Dictionary) -> bool: return o["kind"] == "swap")
-	assert_eq(swap.size(), 1, "대기 동료 첫 노드에 교대 선택지")
-	var r: Dictionary = d.choose(Dialogue.SWAP_INDEX)
-	assert_true(r.get("swapped", false))
-	assert_true(d.finished)
-	assert_true(b in w["party"] and hero in w["roster"], "자리를 바꾼다")
-	# 파티에 있는 동료와는 교대 선택지가 없다
-	var d2: RefCounted = Dialogue.start(w, CompanionTalk.talk_id(w, b, w["party"][1]), b, w["party"][1])
-	assert_eq(d2.options().filter(func(o: Dictionary) -> bool: return o["kind"] == "swap").size(), 0)
+	assert_eq(_rows(d).map(func(o: Dictionary) -> int: return o["index"]), [CampParty.JOIN])
+	var r: Dictionary = d.choose(CampParty.JOIN)
+	assert_true(r.get("party_changed", false) and r["entered"] and d.finished)
+	assert_true(b in w["party"] and hero in w["party"] and not b in w["roster"], "셋이 된다")
+	assert_true(str(d.text()["ko"]) != "", "대답이 있다")
+	var d2: RefCounted = Dialogue.start(w, CompanionTalk.talk_id(w, hero, b), hero, b)
+	assert_eq(_rows(d2).map(func(o: Dictionary) -> int: return o["index"]), [CampParty.REST])
+	d2.choose(CampParty.REST)
+	assert_true(b in w["roster"] and not b in w["party"], "캠프에 남는다")
+
+
+## 네 명이면 남을 동료를 고른다(내 캐릭터는 고를 수 없다)
+func test_trade_when_full() -> void:
+	var w := _camp(["hero", "torvan", "isern", "tis"])
+	var hero: Node = w["party"][0]
+	var b := _wait(w, "bruna", Vector2i(6, 1))
+	var d: RefCounted = Dialogue.start(w, CompanionTalk.talk_id(w, hero, b), hero, b)
+	assert_eq(_rows(d).size(), 3, "동료 셋 가운데 한 사람")
+	var t: Node = w["party"][2]
+	d.choose(CampParty.TRADE + 2)
+	assert_true(b in w["party"] and t in w["roster"] and hero in w["party"])
+	assert_eq(w["party"].size(), 4)
+
+
+func test_every_companion_answers() -> void:
+	var ids: Array = RulesDB.get_entry("dialogue", CampParty.TALK)["nodes"].map(func(n: Dictionary) -> String: return n["id"])
+	for n: String in ["torvan", "isern", "tis", "bruna", "leonic", "iren", "sayra", "orso"]:
+		assert_true("join_" + n in ids and "rest_" + n in ids, n)
+		for flags: Dictionary in [{}, {"act2_started": true}, {"act2_started": true, "act3_started": true}]:
+			var w := _camp(["hero", n])
+			w["flags"] = flags.duplicate()
+			assert_true(CompanionTalk.talk_id(w, w["party"][0], w["party"][1]) != "", "%s: 어느 막에서나 말을 걸 수 있다 %s" % [n, flags])

@@ -43,6 +43,9 @@ static func build(mv: Node3D) -> void:
 		var s: Array = cfg["sun"]
 		m.set_shader_parameter("sun", Vector2(float(s[0]), float(s[1])))
 		m.set_shader_parameter("sun_r", float(s[2]))
+	var wr := rect(mv)
+	if wr.end.x + 24 < mv.grid.size.x and not mv.art().has("sky"):
+		m.set_shader_parameter("night_x", float(wr.end.x) + 22.0)
 	var n := MeshInstance3D.new()
 	n.name = "void_sky"
 	n.mesh = q

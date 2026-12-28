@@ -14,6 +14,7 @@ static func apply(snap: Dictionary) -> Dictionary:
 			for item: String in GONE_ITEMS:
 				e["inventory"].erase(item)
 	snap = load("res://scripts/rules/save_names.gd").apply(snap)  # "@Node@…"로 깨진 이름
+	_old_camp(snap)
 	for old: String in GONE:
 		var g: Dictionary = GONE[old]
 		var w: Dictionary = snap["world"]
@@ -33,6 +34,29 @@ static func apply(snap: Dictionary) -> Dictionary:
 		if snap.get("meta", {}).get("map_id", "") == old:
 			snap["meta"]["map_id"] = g["to"]
 	return snap
+
+
+## 넓어진 캠프(2026-12-29 — 12×9 → 50×38): 옛 캠프의 자리·불빛은 버린다. 캠프 안에서 저장했으면 불가로 옮긴다.
+static func _old_camp(snap: Dictionary) -> void:
+	var w: Dictionary = snap["world"]
+	var states: Dictionary = w.get("map_states", {})
+	if states.has("camp") and _small_camp(states["camp"]):
+		states.erase("camp")
+		w.get("explored", {}).erase("camp")
+	if str(w.get("map_id", "")) != "camp" or not _small_camp(snap):
+		return
+	for e: Variant in snap["creatures"].values():
+		if e is Dictionary and e.get("cell") is Array:
+			e["cell"] = [18 + int(e["cell"][0]), 19 + int(e["cell"][1])]
+	snap.erase("light_sources")
+	snap.erase("surfaces")
+	w.get("explored", {}).erase("camp")
+	snap["objects"] = []
+
+
+static func _small_camp(snap: Dictionary) -> bool:
+	var on: Array = snap.get("creatures", {}).values().filter(func(e: Variant) -> bool: return e is Dictionary and e.get("cell") is Array)
+	return not on.is_empty() and on.all(func(e: Dictionary) -> bool: return int(e["cell"][0]) < 12 and int(e["cell"][1]) < 9)
 
 
 ## 새 맵의 상태(전에 가 봤으면 그때 것, 아니면 갓 지은 것)에 파티와 들고 다니는 값을 얹는다.

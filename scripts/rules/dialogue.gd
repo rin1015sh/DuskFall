@@ -17,6 +17,7 @@ const Bells := preload("res://scripts/rules/bells.gd")
 const Law := preload("res://scripts/rules/law.gd")
 const Deeds := preload("res://scripts/rules/deeds.gd")
 const Favor := preload("res://scripts/rules/favor.gd")
+const CampParty := preload("res://scripts/rules/camp_party.gd")
 const CheckHelp := preload("res://scripts/rules/check_help.gd")
 
 const ATTITUDE_DC := {"friendly": -5, "indifferent": 0, "hostile": 5}
@@ -123,6 +124,8 @@ func options() -> Array:
 	out = out.filter(func(r: Dictionary) -> bool: return r.has("tag")) + out.filter(func(r: Dictionary) -> bool: return not r.has("tag"))
 	if _table() != "":
 		out.append({"index": TABLE_INDEX, "kind": "goto", "text": {"ko": "한 판 둘래?", "en": "Fancy a game?"}})
+	if _camp_talk():
+		out.append_array(CampParty.rows(world, npc, speaker))
 	if _can_swap():
 		out.append({"index": SWAP_INDEX, "kind": "swap", "text": {
 			"ko": "(파티 교대) 같이 가자. %s은(는) 캠프에서 쉰다." % speaker.label(),
@@ -176,15 +179,21 @@ func _table() -> String:
 	return load("res://scripts/rules/table_games.gd").of_companion(str(npc.name))
 
 
-## 캠프 대기 동료와 첫 노드에서만: 말하는 사람과 자리를 바꾼다(Progression.swap).
+func _camp_talk() -> bool:
+	return npc != null and node_id == first_node and world.get("at_camp", false) and data.has("companion_talk")
+
+
+## 캠프 대기 동료와 첫 노드에서만(파티에 남길 동료가 없을 때): 말하는 사람과 자리를 바꾼다(Progression.swap).
 func _can_swap() -> bool:
+	if _camp_talk() and not CampParty.rows(world, npc, speaker).is_empty():
+		return false  # 빈자리로 들어오거나 남을 동료를 고른다
 	return npc != null and node_id == first_node and world.get("at_camp", false) \
 		and npc in world.get("roster", []) and speaker in world.get("party", [])
 
 
 ## 선택지의 능력 판정({ability, skill, dc}, 없으면 빈 사전) — 화면이 판정 창을 먼저 띄울 때 쓴다.
 func option_check(index: int) -> Dictionary:
-	if index in [SWAP_INDEX, TABLE_INDEX]:
+	if index in [SWAP_INDEX, TABLE_INDEX] or CampParty.owns(index):
 		return {}
 	var o: Dictionary = node()["options"][index]
 	if not o.has("check"):
@@ -209,6 +218,16 @@ func choose(index: int, opts: Dictionary = {}) -> Dictionary:
 		world["pending_ui"] = {"table": _table()}
 		finished = true
 		return {"ok": true}
+	if CampParty.owns(index):
+		var line := CampParty.act(world, npc, speaker, index) if _camp_talk() else ""
+		if line == "":
+			return {"ok": false, "reason": "고를 수 없다"}
+		data = RulesDB.get_entry("dialogue", CampParty.TALK).merged({"speaker": data["speaker"]}, true)
+		var said := not _node_by_id(line).is_empty()
+		finished = true
+		if said:
+			_enter(line)
+		return {"ok": true, "party_changed": true, "entered": said}
 	if index == SWAP_INDEX:
 		if not _can_swap() or not Progression.swap(world, speaker, npc):
 			return {"ok": false, "reason": "고를 수 없다"}

@@ -104,6 +104,7 @@ func test_fast_travel_to_other_map_waypoint() -> void:
 	var camp := Travel.enter("camp", party, carry, "wp:camp_fire")
 	_own_all(camp)
 	var g: Node = camp["world"]["grid"]
-	assert_true(g.distance(g.cell_of(party[0]), Vector2i(5, 7)) <= 1, "길잡이 지점 자리에 내린다")
+	var at: Array = RulesDB.get_entry("map", "camp")["waypoints"][0]["cell"]
+	assert_true(g.distance(g.cell_of(party[0]), Vector2i(int(at[0]), int(at[1]))) <= 1, "길잡이 지점 자리에 내린다")
 	assert_true(MapReveal.found(camp["world"], "camp", "camp_fire"), "찾은 기록이 맵을 넘어간다")
 	load("res://scripts/rules/spellcasting.gd").instances.clear()

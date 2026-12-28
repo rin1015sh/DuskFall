@@ -488,7 +488,7 @@ func _build_ruin_decor(mul: float = 1.0, wild: bool = true) -> void:
 	for c: Vector2i in mv.grid.all_cells():
 		if sky.any(func(q: Vector2i) -> bool: return c.x >= q.x and c.x < q.y):  # 하늘에 뜬 층 둘레에는 풀·뿌리가 떠 있을 곳이 없다
 			continue
-		if not mv.grid.has_flag(c, "wall") or mv._veil.has(c) or (mv.bld_b != null and mv.bld_b.owns(c)) or clean.any(func(r: Rect2i) -> bool: return r.has_point(c)) or Cave.at(mv, c + Vector2i.DOWN) \
+		if not mv.grid.has_flag(c, "wall") or mv._veil.has(c) or (mv.bld_b != null and mv.bld_b.owns(c)) or clean.any(func(r: Rect2i) -> bool: return r.has_point(c)) or Cave.at(mv, c + Vector2i.DOWN) or mv._floor_id(c) == "cave_roof" \
 				or mv.ruin_t != null and mv.ruin_t._under.has(c):  # 성벽(ramparts.gd)은 제 꾸밈이 있다
 			continue
 		var south := c + Vector2i.DOWN

@@ -349,7 +349,7 @@ func solid_fit(c: Vector2i, obj: Dictionary, h: float) -> Dictionary:
 	out.merge(obj.get("art_opts", {}))
 	if not obj.has("door"):
 		return out
-	var solid := func(q: Vector2i) -> bool: return mv.grid.in_bounds(q) and mv.grid.has_flag(q, "wall")
+	var solid := func(q: Vector2i) -> bool: return mv.grid.in_bounds(q) and (mv.grid.has_flag(q, "wall") or mv.grid.has_flag(q, "impassable") and mv.grid.has_flag(q, "blocks_sight"))  # 굴 바위도 벽
 	var ns: bool = solid.call(c + Vector2i.UP) and solid.call(c + Vector2i.DOWN) and not (solid.call(c + Vector2i.LEFT) and solid.call(c + Vector2i.RIGHT))
 	out["axis"] = "z" if ns else "x"
 	var side := c + (Vector2i.UP if ns else Vector2i.LEFT)

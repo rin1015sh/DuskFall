@@ -73,7 +73,10 @@ static func enter(map_id: String, party: Array, carry: Dictionary, spawn: String
 		if c.dead and not c in party:
 			continue
 		# 이동 칸 위에는 세우지 않는다(2026-12-24 — 캠프에서 쉬는 동료 넷이 떠나는 칸 둘을 막아 나갈 수 없었다)
-		var cell := _free_near(grid, at, placed + exits)
+		var spot: Dictionary = RulesDB.get_entry("map", map_id).get("camp_spots", {}).get(str(c.name), {}) if not c in party else {}  # 쉬는 동료는 제 천막 앞에
+		var cell := _free_near(grid, Vector2i(int(spot["cell"][0]), int(spot["cell"][1])) if not spot.is_empty() else at, placed + exits)
+		if not spot.is_empty():
+			c.facing = Vector2i(int(spot["facing"][0]), int(spot["facing"][1]))
 		placed.append(cell)
 		c.altitude = 0
 		c.awareness.clear()
@@ -85,6 +88,12 @@ static func enter(map_id: String, party: Array, carry: Dictionary, spawn: String
 	b["party"] = party
 	b["foes"] = b["foes"]
 	return b
+
+
+## 이 맵에서 가는 캠프(지형마다 다르다 — 맵 데이터 camp_map)
+static func camp_of(map_id: String) -> String:
+	var m := str(RulesDB.get_entry("map", map_id).get("camp_map", "camp"))
+	return m if RulesDB.has_entry("map", m) else "camp"
 
 
 static func _free_near(grid: Node, at: Vector2i, taken: Array) -> Vector2i:

@@ -1875,6 +1875,8 @@
         }
       }
     },
+    "camp_map": {"$comment": "여기서 캠프로 가면 어느 캠프 맵인가(없으면 camp — tools/maps/camps.py)", "type": "string", "pattern": "^camp[a-z_]*$"},
+    "camp_spots": {"$comment": "캠프에서 쉬는 동료의 제 자리(스폰 id → 칸·보는 쪽)", "type": "object", "additionalProperties": {"type": "object", "required": ["cell", "facing"], "additionalProperties": false, "properties": {"cell": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer"}}, "facing": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer"}}}}},
     "camp": {
       "type": "boolean"
     },

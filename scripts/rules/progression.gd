@@ -338,6 +338,43 @@ static func recruit(world: Dictionary, c: Node) -> String:
 	return "camp"
 
 
+## 캠프에서 쉬는 동료가 빈자리에 들어온다.
+static func join_from_camp(world: Dictionary, c: Node) -> bool:
+	var party: Array = world.get("party", [])
+	if not world.get("at_camp", false) or party.size() >= PARTY_MAX or not c in world.get("roster", []):
+		return false
+	world["roster"].erase(c)
+	party.append(c)
+	_sync_explore(world, c)
+	Dice.log_text("%s가 파티에 합류했다" % c.label())
+	return true
+
+
+## 캠프에 남아 쉰다. 마지막 한 사람은 남을 수 없다.
+static func send_to_camp(world: Dictionary, c: Node) -> bool:
+	var party: Array = world.get("party", [])
+	if not world.get("at_camp", false) or party.size() <= 1 or not c in party:
+		return false
+	party.erase(c)
+	if not world.has("roster"):
+		world["roster"] = []
+	world["roster"].append(c)
+	_sync_explore(world, null)
+	Dice.log_text("%s가 캠프에 남는다" % c.label())
+	return true
+
+
+static func _sync_explore(world: Dictionary, came: Node) -> void:
+	if world.get("explore") == null:
+		return
+	var ex: Node = world["explore"]
+	ex.party = world["party"].duplicate()
+	if came != null:
+		ex.linked[came] = true
+	if not ex.leader in ex.party:
+		ex.leader = ex.party[0]
+
+
 ## 캠프에서 활성 파티 교체(캠프에서만 — world["at_camp"]).
 static func swap(world: Dictionary, out_c: Node, in_c: Node) -> bool:
 	if not world.get("at_camp", false):

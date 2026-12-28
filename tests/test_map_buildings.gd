@@ -96,12 +96,14 @@ func test_roof_opens() -> void:
 
 ## 모든 양식이 그려지고, 양식이 쓰는 재질 그림이 다 있다.
 func test_styles_and_textures() -> void:
-	var keys := TerrainRuin.mat_keys()
+	var keys := TerrainRuin.mat_keys() + TerrainRuin.INK_ONLY  # 먹선 화풍에만 있는 재질까지
 	for id: String in Style.STYLES:
 		var st: Dictionary = Style.STYLES[id]
 		for k: String in ["wall", "inner", "trim", "cap", "plinth", "gable", "floor"]:
 			if String(st.get(k, "")) != "":
 				assert_true(keys.has(String(st[k])), "%s.%s 재질 %s" % [id, k, st[k]])
+		if [st["wall"], st["inner"], st["gable"]].any(func(k: Variant) -> bool: return String(k) in TerrainRuin.INK_ONLY):
+			continue  # 그림은 먹선 맵에서만 — 아래 갈래는 맵 시험이 본다
 		var gv := _view(id)
 		assert_true(gv[1].bld_b.list[0]["mats"].size() > 0, "%s 그림" % id)
 

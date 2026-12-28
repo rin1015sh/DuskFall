@@ -5,6 +5,7 @@ python3 tools/art/make_ink_skins.py [--sheet <미리보기.png>] [--only 이름,
 바닥 — 맵 `art.skin {"flag": "marble"}`이 있던 바닥 재질의 그림만 갈아 끼운다(칸 데이터·경계 규칙은 그대로, <이름>_id.png 같이):
   marble 큰 흰 대리석(왕도·성소) · lozenge 흑백 마름모(궁전) · herring 오늬무늬 벽돌(마을 광장) · hexa 육각 타일(천문관·계산의 방)
   longslab 긴 판돌(수도원 회랑) · sunflag 달군 모래돌(한낮 수도원) · ruinslab 이끼 낀 큰 판(폐허) · mosaic 잔돌 무늬
+바위 윗면 — caveroof 굴 바깥 검은 바위 · strata 층진 바위 · scree 잔돌 너덜 (맵 skin {"rock_top": …})
 벽 — fieldstone 굴림돌 담 · logwall 통나무 벽 · greenbrick 젖은 하수도 벽돌
 지붕 — gilt 금기와 · verdigris 푸른 녹 동판 · scale 물고기 비늘 기와
 """
@@ -256,7 +257,50 @@ def verdigris():
     return T.E.paint(lv, pal("#1f332e", "#2f4d45", "#3f655a", "#50796c", "#638c7d", "#7a9f8e", "#95b3a1", "#b2c7b5"))
 
 
-ALL = list(FLOORS) + ["fieldstone", "logwall", "gilt", "scale", "verdigris"]
+# ── 바위 윗면(2026-12-29 — 갈라진 암석판이 거의 모든 맵의 산등성이·굴에 깔려 있었다) ──────────
+def caveroof():
+    """굴 바깥 바위 덩이: 거의 검은 바위 — 눈이 굴 방으로만 간다"""
+    m = warp(fbm(6, 1401), 1402, 10.0)
+    f = warp(fbm(34, 1403), 1404, 3.0)
+    lv = 2 + (m > 0.6).astype(int) - (m < 0.36).astype(int) + (f > 0.76).astype(int) - (f < 0.24).astype(int)
+    pts, rng = T.points(1405, 16, 12)
+    for x, y in pts:  # 짧은 빗금(먹선)
+        if rng.random() < 0.5:
+            for t in range(int(rng.integers(3, 8))):
+                lv[(y + t // 2) % N, (x + t) % N] = max(0, lv[(y + t // 2) % N, (x + t) % N] - 1)
+    return T.E.paint(np.clip(lv, 0, 5), pal("#0b0c0f", "#101216", "#15181d", "#1b1f25", "#22272e", "#2a3038"))
+
+
+def strata():
+    """층진 바위: 비바람에 깎인 가로 결 — 계단처럼 어긋난 얇은 켜"""
+    w = warp(fbm(5, 1411), 1412, 6.0) * 46 + warp(fbm(18, 1413), 1414, 3.0) * 7
+    v = (yy + w) / 11.0
+    k = np.floor(v).astype(int)
+    q = v - k
+    rng = np.random.default_rng(1415)
+    tone = rng.choice([3, 4, 4, 5, 3], 512)[k % 512]
+    lv = tone + (q < 0.16).astype(int) * 1 - (q > 0.72).astype(int) - (q > 0.88).astype(int) * 2
+    gap = fbm(12, 1416) > 0.6
+    lv = np.where(gap & (q > 0.72), tone, lv)
+    grit = fbm(70, 1417, 1)
+    lv = lv + (grit > 0.8).astype(int) - (grit < 0.17).astype(int)
+    return T.grow(T.E.paint(np.clip(lv, 0, 7), pal("#26241f", "#3a372f", "#4c483d", "#5e594b", "#6f6959", "#817a68", "#948c78", "#a89f89")), 1418, 0.66, T.GREEN)
+
+
+def scree():
+    """너덜: 굴러 내린 잔돌 — 크고 작은 돌이 겹친다"""
+    s, _ = T.stones(520, 1421, sy=SY)
+    lv = T.slab(s, T.edges(s), 1422, joint_w=0.9, alt=(3, 4, 5, 4, 2, 5))
+    big, _ = T.stones(90, 1423, sy=SY)
+    pick = np.random.default_rng(1424).random(int(big.max()) + 1)[big] < 0.34
+    lv = np.where(pick, T.slab(big, T.edges(big), 1425, joint_w=1.2, alt=(4, 5, 4, 3)), lv)
+    dirt = warp(fbm(8, 1426), 1427, 5.0) > 0.62
+    out = T.E.paint(lv, pal("#24221e", "#3b3832", "#504c43", "#656055", "#797366", "#8d8778", "#a29b8a", "#b8b09e"))
+    return np.where(dirt[..., None], T.E.paint(T.dirt_map(1428, 0.5, 20), pal("#2c251b", "#3f3527", "#514533", "#61533d", "#706047", "#806e52", "#6a5b44", "#3f3527")), out)
+
+
+ROCKS = ["caveroof", "strata", "scree"]
+ALL = list(FLOORS) + ROCKS + ["fieldstone", "logwall", "gilt", "scale", "verdigris"]
 
 
 def ids():

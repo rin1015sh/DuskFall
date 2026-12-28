@@ -1,6 +1,6 @@
 {
  "schema": "map_v1",
- "id": "sunken_ruin",
+ "camp_map": "camp_marsh", "id": "sunken_ruin",
  "name": {
   "ko": "가라앉은 성소 협곡",
   "en": "Sunken Sanctum Gorge"

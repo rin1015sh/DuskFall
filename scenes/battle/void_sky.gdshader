@@ -9,6 +9,8 @@ uniform float drift = 0.0;     // 구름이 흐르는 빠르기(멈춘 저녁 = 
 uniform vec2 sun = vec2(0.0, 0.0);  // 발밑 해 자리(세계 칸)
 uniform float sun_r = 0.0;
 
+uniform float night_x = 1e6;     // 이 가로 자리부터는 굴·지하 구역 — 하늘이 비치지 않는다(2026-12-29)
+
 varying vec3 wpos;
 
 float hash(vec2 p) {
@@ -51,6 +53,9 @@ void fragment() {
 		if (q < sun_r) {
 			c = mix(vec3(1.0, 0.86, 0.56), hi, step(sun_r * 0.86, q));
 		}
+	}
+	if (wpos.x > night_x) {
+		c = vec3(0.004, 0.004, 0.006);
 	}
 	ALBEDO = c;
 	ALPHA = 1.0;  // 빛 판(124·125) 뒤에 그린다 — 땅 그림자가 하늘에 지지 않고 제 밝기 그대로

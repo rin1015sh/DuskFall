@@ -1,6 +1,6 @@
 {
  "schema": "map_v2",
- "id": "amber_garden",
+ "camp_map": "camp_amber", "id": "amber_garden",
  "name": {"ko": "호박 정원", "en": "The Amber Garden"},
  "note_ko": "황혼낙하 2막 8절 [2-15](40×40) — 호박 평원 동쪽 끝, 셋째 꿈(dream3_seen) 뒤에만 열린다. 남쪽 정원 문 → 가운데 돌 의자의 베스페론(figures, garden_vesperon) → 북쪽 덩굴 시렁 단(높이 +2). 석상 여섯 = 왕이 이름을 부르는 죽은 이들(왕비·첫째·둘째·셋째·손자·스승). 끝까지 듣기·소원 거래는 싸움 없음, 거부하면 석상(garden_keeper)이 깨어난다: 정면 / 시렁 단 위 / 꽃잎이 멈춘 자리(표면 slow_time) / 정원 문·무너진 담으로 빠져나가기(escapes — 석상은 정원을 떠나지 않는다). JSON이 원본.",
  "area_level": 8,

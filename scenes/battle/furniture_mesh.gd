@@ -384,22 +384,30 @@ func bell3(at: Transform3D, r: float, h: float, col: Color, old := 0.4) -> void:
 
 
 func _mound(r: float, h: float, col: Color, at := Vector3.ZERO) -> void:
-	var n := 22
+	var n := 40
 	var nz := []
+	for i in n:  # 느린 물결 셋 — 빠른 물결 하나면 별 모양이 된다
+		var w := TAU * i / n
+		nz.append(1.0 + 0.09 * sin(w * 2.0 + seed_v) + 0.07 * sin(w * 3.0 + seed_v * 1.7) + 0.04 * sin(w * 7.0 + seed_v * 0.6) + _r.randf_range(-0.02, 0.02))
+	var prof := [[0.0, 1.0], [0.3, 0.97], [0.52, 0.82], [0.72, 0.52], [0.88, 0.2], [1.05, -0.03]]
 	for i in n:
-		nz.append(_r.randf_range(0.82, 1.18))
-	for i in n:
+		var j := (i + 1) % n
 		var a := TAU * i / n
 		var b := TAU * (i + 1) / n
-		var j := (i + 1) % n
-		var prev := [[0.0, 1.0], [0.45, 0.9], [0.75, 0.45], [1.0, -0.02]]
-		for q in 3:
-			var p0 := at + Vector3(cos(a) * r * prev[q][0] * nz[i], h * prev[q][1], sin(a) * r * prev[q][0] * nz[i])
-			var p1 := at + Vector3(cos(b) * r * prev[q][0] * nz[j], h * prev[q][1], sin(b) * r * prev[q][0] * nz[j])
-			var p2 := at + Vector3(cos(b) * r * prev[q + 1][0] * nz[j], h * prev[q + 1][1], sin(b) * r * prev[q + 1][0] * nz[j])
-			var p3 := at + Vector3(cos(a) * r * prev[q + 1][0] * nz[i], h * prev[q + 1][1], sin(a) * r * prev[q + 1][0] * nz[i])
-			var lit := (0.95 + 0.25 * sin(a + PI - 0.9)) * (1.0 - 0.13 * q)
-			_quad1("m", p0, p1, p2, p3, Vector3(cos(a), 1.2, sin(a)), col * lit)
+		for q in prof.size() - 1:
+			var ps := []
+			var cs := []
+			for e: Array in [[a, nz[i], q], [b, nz[j], q], [b, nz[j], q + 1], [a, nz[i], q + 1]]:
+				var pr: Array = prof[e[2]]
+				ps.append(at + Vector3(cos(e[0]) * r * pr[0] * e[1], h * pr[1], sin(e[0]) * r * pr[0] * e[1]))
+				var up: float = 1.0 - absf(float(pr[0])) * 0.35  # 꼭짓점마다 다른 밝기 → 각진 면이 부드럽게 이어진다
+				cs.append(col * (0.75 + 0.55 * up - 0.24 * cos(e[0]) * pr[0]))
+			_quad("m", ps[0], ps[1], ps[2], ps[3], Vector3(cos(a), 1.6, sin(a)), cs)
+	for i in 9:  # 흙덩이·돌
+		var a := _r.randf() * TAU
+		var q := _r.randf_range(0.55, 1.05)
+		var y := h * lerpf(0.75, 0.0, clampf((q - 0.55) / 0.45, 0.0, 1.0))
+		ball_sq(at + Vector3(cos(a) * r * q, y, sin(a) * r * q), Vector3(0.09, 0.06, 0.08) * _r.randf_range(0.6, 1.5), (col * 1.25 if i % 3 else Color(0.32, 0.32, 0.3)))
 
 
 ## leaning 땅에 반쯤 묻힌 큰 종(흙더미·금 간 자리·이끼) · hung_l·hung_r 틀에 매여 흔들리는 종. opts "r": 반지름
@@ -407,7 +415,7 @@ func great_bell(v: String, o: Dictionary) -> void:
 	_begin(o)
 	var r := float(o.get("r", 0.72))
 	if v == "leaning":
-		var soil: Color = _c(o.get("soil"), Color(0.16, 0.12, 0.08))
+		var soil: Color = _c(o.get("soil"), Color(0.27, 0.21, 0.15) if o.get("rubble", false) else Color(0.16, 0.12, 0.08))
 		_mound(r * 1.75, r * 0.34, soil)
 		var b := Basis(Vector3(0, 0, 1), -0.42) * Basis(Vector3(1, 0, 0), 0.34)
 		bell3(Transform3D(b, Vector3(-0.12 * r, -0.18 * r, -0.1)), r, r * 1.75, BELL, 0.55)
@@ -802,6 +810,13 @@ func door(v: String, o: Dictionary) -> void:
 	if String(o.get("axis", "x")) == "z":
 		xf = xf * Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3.ZERO)
 	var open := bool(o.get("open", false)) or v.begins_with("open")
+	if bool(o.get("stub", false)):  # 벽을 걷어 보는 중: 잘린 문설주와 문짝 밑동
+		var sc := IRON if String(o.get("style", "")) == "bars" else Color(0.3, 0.18, 0.09)
+		for s: float in [-1.0, 1.0]:
+			box(Vector3(s * (g - 0.06), h * 0.5, 0), Vector3(0.07, h * 0.5, 0.2), sc * 0.72)
+		if not open:
+			box(Vector3(0, h * 0.5, 0.02), Vector3(g - 0.14, h * 0.5, 0.06), sc)
+		return
 	if String(o.get("style", "")) == "bars":
 		o["open"] = open
 		if g > 0.55:

@@ -141,7 +141,7 @@ func _go_camp() -> void:
 		s._notify({"ok": false, "reason": why})
 		return
 	s.world["return_to"] = {"map": s.world["map_id"], "cell": [s.world["grid"].cell_of(s.selected).x, s.world["grid"].cell_of(s.selected).y]}
-	s.call_deferred("_travel", "camp", "camp_entry")
+	s.call_deferred("_travel", Travel.camp_of(str(s.world["map_id"])), "camp_entry")
 
 
 func _begin_battle() -> void:

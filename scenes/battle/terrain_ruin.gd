@@ -17,6 +17,7 @@ const Blend := preload("res://scenes/battle/terrain_blend.gd")  # 재질이 바�
 const WallRelief := preload("res://scenes/battle/wall_relief.gd")  # 돌담 버팀 기둥·갓
 const Cave := preload("res://scenes/battle/map_cave.gd")  # 동굴 구역(맵 art.caves)
 const SoftBank := preload("res://scenes/battle/soft_bank.gd")  # 한 단 흙둔덕
+const HangingRock := preload("res://scenes/battle/hanging_rock.gd")
 const Apron := preload("res://scenes/battle/surround_apron.gd")
 const RoundWall := preload("res://scenes/battle/round_wall.gd")
 const Ramparts := preload("res://scenes/battle/ramparts.gd")
@@ -32,7 +33,7 @@ const ROOF_KEYS: Array[String] = ["thatch", "shingle", "slate", "tile", "gilt", 
 const FLOOR_KEYS := {"ground_grass": "grass", "ground_meadow": "grass", "ground_thicket": "grass", "ground_hardpan": "grass_dry",
 	"floor_dirt": "dirt", "ground_mud": "dirt", "ground_ash": "dirt", "floor_cobble": "cobble", "floor_flag": "flag", "floor_brick": "paver",
 	"floor_old": "flag", "room_wood": "floorboard", "ground_rock": "rock_top", "floor_wet": "moss", "ground_sand": "sand",
-	"street_gravel": "gravel_road", "ground_forest": "moss", "ground_redsoil": "dirt", "ground_snow": "snow", "ground_ice": "ice", "floor_stained": "flag", "floor_cracked": "flag"}
+	"street_gravel": "gravel_road", "ground_forest": "moss", "ground_redsoil": "dirt", "ground_snow": "snow", "ground_ice": "ice", "floor_stained": "flag", "floor_cracked": "flag", "cave_roof": "caveroof"}
 const BUILT := ["flag", "cobble", "paver", "mosaic", "floorboard"]
 const CARD_KEYS := ["ivy", "leaves_red", "leaves_green", "leaves_dark", "fern", "dress", "wallart"]  # 그림 UV 판(잎·담쟁이)
 const LOW_DIR := {"^": Vector2i(0, 1), "v": Vector2i(0, -1), "<": Vector2i(1, 0), ">": Vector2i(-1, 0)}
@@ -102,7 +103,7 @@ func _init(host) -> void:
 ## 재질 키 목록(맵이 만들 재질) — 윗면·섞임판·절벽·계단·담쟁이
 static func mat_keys() -> Array[String]:
 	var out: Array[String] = []
-	for k: String in TOP_KEYS + (["cave", "snow", "ice"] if tex_dir != "" else []):
+	for k: String in TOP_KEYS + (["cave", "caveroof", "snow", "ice"] if tex_dir != "" else []):
 		out.append(k)
 		out.append(k + "_blend")
 	out.append_array(["rock", "masonry", "ashlar", "block_top", "ivy", "carved", "void", "bark", "leaves_red", "leaves_green", "leaves_dark", "fern", "iron"])
@@ -214,17 +215,6 @@ func hang(c: Vector2i) -> float:
 	return 0.75 + 0.62 * float(mini(d, 8)) * lerpf(0.7, 1.25, _smooth3(c)) + _h01(c.x, c.y, 5) * 0.7
 
 
-## 밑으로 뻗은 바위 이
-func _fangs(c: Vector2i, c0: Vector3, c1: Vector3, y: float) -> void:
-	var pid := Vector2(float(posmod(roundi(y * 4.0) * 7 + 3, 997)), 0.0)
-	var a := disp(c0 + Vector3(0, y, 0))
-	var b := disp(c1 + Vector3(0, y, 0))
-	var k := _h01(c.x, c.y, 31)
-	var tip := a.lerp(b, 0.3 + 0.4 * k) - Vector3(0, 0.35 + 0.9 * _h01(c.x, c.y, 32), 0)
-	var dk := Color.WHITE.darkened(0.3)
-	_tri("rock", a, b, tip, Vector3(0, 0, 1), dk, dk, Color.WHITE.darkened(0.55), pid, pid, pid)
-
-
 func _rock_dist() -> void:
 	var q: Array[Vector2i] = []
 	for c: Vector2i in grid.all_cells():
@@ -293,7 +283,7 @@ func top_key(c: Vector2i) -> String:
 	elif mv.bld_b != null and mv.bld_b.floor_key(c) != "":
 		k = mv.bld_b.floor_key(c)
 	elif grid.has_flag(c, "wall") and Cave.at(mv, c):
-		k = "rock_top"  # 굴 안 바위 기둥 위에는 이끼·풀이 없다
+		k = "caveroof" if tex_dir != "" else "rock_top"  # 굴 안 바위 기둥 위에는 이끼·풀이 없다
 	elif grid.has_flag(c, "wall"):
 		k = "moss" if is_rock(c) and int(_rock_d[c]) >= 2 else "rock_top"
 		if is_rock(c) and c.y == grid.size.y - 1 and mv.art().get("surround", true):
@@ -305,7 +295,9 @@ func top_key(c: Vector2i) -> String:
 		k = String(_floor_over.get(fid, FLOOR_KEYS.get(fid, "")))
 		if k == "":
 			k = "grass" if fid.contains("grass") or fid.contains("meadow") else ("dirt" if fid.contains("dirt") or fid.contains("mud") else "flag")
-		k = "cave" if Cave.at(mv, c) and not k in BUILT and k != "ice" else _varied(c, k)
+		if k == "caveroof" and tex_dir == "":
+			k = "rock_top"
+		k = "cave" if Cave.at(mv, c) and not k in BUILT and not k in ["ice", "caveroof"] else _varied(c, k)
 	_key_memo[c] = k
 	return k
 
@@ -575,7 +567,7 @@ func _faces(c: Vector2i) -> void:
 		else:
 			_rock(c, c0, c1, e[3], nh, top, o)
 		if is_void(n) and o == Vector2i(0, 1) and _cliff <= 0.0:
-			_fangs(c, c0, c1, nh)
+			HangingRock.hang(self, c, nh)
 
 
 ## 절벽 윗 모서리 빛 테(2026-12-22 — 동·서·북으로 낮아지는 변은 옆면이 안 보여 땅 그림이 어긋난 것처럼 보였다): 가장자리 안쪽 2도트를 밝게

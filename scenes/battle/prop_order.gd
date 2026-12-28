@@ -20,6 +20,7 @@ const MOVES_X := [0, 10, -10, 20, -20, 28, -28]
 const MOVES_Y := [0, 12, -12, 22, -22]
 const STUB := 0.14      # 사라진 벽의 문 밑동 높이(높이 단계)
 
+const GRAVE := Rect2(-22, -52, 44, 58)
 static var _rects := {}
 static var version := 0  # 물체 그림이 다시 만들어질 때마다 +1(map_surfaces) — 감추기를 다시 고른다
 
@@ -58,7 +59,7 @@ static func clear_front(mv, node: Node3D) -> void:
 static func body(kit: RefCounted, id: String, v: String, flip := false) -> Rect2:
 	var r: Variant = rects().get("%s.%s" % [id, kit._variant_name(id, v)], null)
 	if r == null:
-		return Rect2()
+		return GRAVE if id == "grave" else Rect2()  # 입체로만 있는 비석(furniture_mesh)
 	var x0 := float(r[0])
 	var x1 := float(r[2])
 	return Rect2(-x1 if flip else x0, float(r[1]), x1 - x0, float(r[3]) - float(r[1]))
@@ -233,12 +234,15 @@ static func _door_down(m, b: Dictionary, i: int, c: Vector2i) -> bool:
 static func _stub(m, n: Node3D, down: bool) -> void:
 	var st: Node3D = n.get_node_or_null("Stub")
 	if down and st == null:
-		var s := Kit3D.make(m.mv.kit, String(n.get_meta("kit_id")), String(n.get_meta("kit_variant")), {"clip_up": STUB * V.STEP_PX})
+		var solid := bool(n.get_meta("solid", false))
+		var s := Kit3D.make(m.mv.kit, String(n.get_meta("kit_id")), String(n.get_meta("kit_variant")),
+			(n.get_meta("solid_opts", {}) as Dictionary).merged({"stub": true, "h": 0.32}, true) if solid else {"clip_up": STUB * V.STEP_PX})
 		st = Node3D.new()
 		st.name = "Stub"
 		n.add_child(st)
 		st.add_child(s)
-		s.scale.y = V.UPRIGHT / n.scale.y * n.scale.x  # 부모 배율이 한 번 더 곱해진다
+		if not solid:
+			s.scale.y = V.UPRIGHT / n.scale.y * n.scale.x  # 부모 배율이 한 번 더 곱해진다
 		s.scale.x = 1.0
 		var tint: Variant = n.get_meta("sprite", null)
 		if tint is SpriteBase3D and s.get_meta("sprite", null) is SpriteBase3D:
