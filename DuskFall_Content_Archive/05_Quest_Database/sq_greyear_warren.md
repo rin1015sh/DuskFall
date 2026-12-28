@@ -98,7 +98,7 @@ flowchart TD
 
 **대화 태그 `gw_prints`**
 
-- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 작은 발자국 `small_prints` (살펴보기 성공) · `data/maps/amber_fields.json:3449`
+- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 작은 발자국 `small_prints` (살펴보기 성공) · `data/maps/amber_fields.json:2870`
 
 ## 단계와 풀이 길
 
@@ -147,7 +147,7 @@ flowchart TD
 조건: 깃발 `found_greyears_frozen`
 
 - 대화 [abbess_serei/goblins_line](../04_Dialogue_Database/abbess_serei.md#node-goblins_line) 「(줄 끝의 작은 형체들을 본다)」 (조건 `goblins_sold`) → [`found_greyears_frozen`](../10_World_State_and_Flags/flags_def.md#found_greyears_frozen) · `data/dialogues/abbess_serei.json:47`
-- [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 살펴보기 줄 끝의 작은 형체들 `greyears_frozen` (조건 `goblins_sold`; 살펴보기 성공) → [`found_greyears_frozen`](../10_World_State_and_Flags/flags_def.md#found_greyears_frozen) · `data/maps/house_of_evening.json:1726`
+- [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 살펴보기 줄 끝의 작은 형체들 `greyears_frozen` (조건 `goblins_sold`; 살펴보기 성공) → [`found_greyears_frozen`](../10_World_State_and_Flags/flags_def.md#found_greyears_frozen) · `data/maps/house_of_evening.json:513`
 
 ### brother
 

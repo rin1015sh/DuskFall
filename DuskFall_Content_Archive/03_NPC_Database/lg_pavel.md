@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 90,78 | `lg_face_pavel` | 중립 | `lg_home` 그리고 `lg_free_pavel` 그리고 `lg_pavel_turned` | [lg_face_pavel](../04_Dialogue_Database/lg_face_pavel.md) | `data/maps/calledan.json:3777` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 90,78 | `lg_face_pavel` | 중립 | `lg_home` 그리고 `lg_free_pavel` 그리고 `lg_pavel_turned` | [lg_face_pavel](../04_Dialogue_Database/lg_face_pavel.md) | `data/maps/calledan.json:529` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 첫째 옥 > 옥사 | 36,6 | `pavel` | 중립 | 꺼짐(`lg_free_pavel`) 그리고 꺼짐(`lg_riot`) 그리고 꺼짐(`dead_lg_pavel`) | [lg_pavel](../04_Dialogue_Database/lg_pavel.md) | `data/maps/lightless_gaol.json:65` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 큰 배수로 | 54,12 | `pavel_wait` | 중립 | `lg_free_pavel` 그리고 꺼짐(`lg_gate_up`) 그리고 꺼짐(`dead_lg_pavel`) | [lg_waiting](../04_Dialogue_Database/lg_waiting.md) | `data/maps/lightless_gaol.json:78` |
 

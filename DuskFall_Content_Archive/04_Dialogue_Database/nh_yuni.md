@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [치유사 유니](../03_NPC_Database/nh_yuni.md)에게 말 걸기(칸 35,70) | `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`) | `data/maps/noonhold.json:104` |
-| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [치유사 유니](../03_NPC_Database/nh_yuni.md)에게 말 걸기(칸 180,8) | 꺼짐(`nh_yuni_free`) 그리고 꺼짐(`dead_nh_yuni`) | `data/maps/noonhold.json:117` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [치유사 유니](../03_NPC_Database/nh_yuni.md)에게 말 걸기(칸 35,70) | `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`) | `data/maps/noonhold.json:32` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [치유사 유니](../03_NPC_Database/nh_yuni.md)에게 말 걸기(칸 180,8) | 꺼짐(`nh_yuni_free`) 그리고 꺼짐(`dead_nh_yuni`) | `data/maps/noonhold.json:33` |
 
 ## 시작 노드
 

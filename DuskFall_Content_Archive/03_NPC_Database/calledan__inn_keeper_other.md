@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `inn_common`) > 여관 '느린 해' | 13,112 | `inn_keeper_other` | 중립 | 꺼짐(`act1_refugees_saved`) 그리고 `dead_orel` | [calledan_inn_merchant](../04_Dialogue_Database/calledan_inn_merchant.md) | `data/maps/calledan.json:783` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `inn_common`) > 여관 '느린 해' | 13,112 | `inn_keeper_other` | 중립 | 꺼짐(`act1_refugees_saved`) 그리고 `dead_orel` | [calledan_inn_merchant](../04_Dialogue_Database/calledan_inn_merchant.md) | `data/maps/calledan.json:11` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

@@ -1,6 +1,6 @@
 # 대화 데이터베이스
 
-대화 472개, 노드 3154개, 선택지 4350개(조건 1045, 판정 281), 끝 노드 1182개. 대사는 원본 그대로이며 `[shout]` 같은 표시도 원본의 연출 표시다. 영어 원문은 `dialogues.json`·CSV·탐색기에 있다.
+대화 473개, 노드 3170개, 선택지 4350개(조건 1045, 판정 281), 끝 노드 1198개. 대사는 원본 그대로이며 `[shout]` 같은 표시도 원본의 연출 표시다. 영어 원문은 `dialogues.json`·CSV·탐색기에 있다.
 
 파일: [dialogues.json](dialogues.json) · [dialogue_nodes.csv](dialogue_nodes.csv) · [dialogue_options.csv](dialogue_options.csv)
 
@@ -154,7 +154,7 @@
 | [st_square_mage_a](../04_Dialogue_Database/st_square_mage_a.md) | 황혼 물든 마법사 | [황혼 물든 마법사](../03_NPC_Database/calledan__square_mage_0.md) | 2 | 3 | 0 | 0 | 구현 완료 |
 | [st_square_mage_b](../04_Dialogue_Database/st_square_mage_b.md) | 황혼 물든 마법사 | [황혼 물든 마법사](../03_NPC_Database/calledan__square_mage_1.md) | 2 | 3 | 0 | 0 | 구현 완료 |
 
-## 캠프
+## 숲속 캠프
 
 | 대화 | 화자 | 인물 | 노드 | 선택지 | 판정 | 끝 | 상태 |
 |---|---|---|---|---|---|---|---|
@@ -162,7 +162,7 @@
 | [recruit_iren_camp](../04_Dialogue_Database/recruit_iren_camp.md) | 이렌 콜 | [이렌 콜](../03_NPC_Database/iren.md) | 9 | 15 | 0 | 5 | 구현 완료 |
 | [recruit_orso_camp](../04_Dialogue_Database/recruit_orso_camp.md) | 오르소 케인 | [오르소 케인](../03_NPC_Database/orso.md) | 10 | 15 | 0 | 4 | 구현 완료 |
 | [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) | 사이라 벨 | [사이라 벨](../03_NPC_Database/sayra.md) | 14 | 21 | 0 | 5 | 구현 완료 |
-| [rine_camp](../04_Dialogue_Database/rine_camp.md) | 리네 | [리네](../03_NPC_Database/rine.md) | 5 | 4 | 0 | 3 | 구현 완료 |
+| [rine_camp](../04_Dialogue_Database/rine_camp.md) | 리네 | [리네](../03_NPC_Database/rine_child.md) | 5 | 4 | 0 | 3 | 구현 완료 |
 
 ## 숯굽는 숲
 
@@ -586,6 +586,7 @@
 | [camp_orso_act1](../04_Dialogue_Database/camp_orso_act1.md) | 오르소 케인 | [오르소 케인](../03_NPC_Database/orso.md) | 10 | 14 | 0 | 3 | 구현 완료 |
 | [camp_orso_act2](../04_Dialogue_Database/camp_orso_act2.md) | 오르소 케인 | [오르소 케인](../03_NPC_Database/orso.md) | 10 | 14 | 0 | 3 | 구현 완료 |
 | [camp_orso_act3](../04_Dialogue_Database/camp_orso_act3.md) | 오르소 케인 | [오르소 케인](../03_NPC_Database/orso.md) | 8 | 10 | 0 | 3 | 구현 완료 |
+| [camp_party](../04_Dialogue_Database/camp_party.md) | 동료 | — | 16 | 0 | 0 | 16 | 구현 완료 |
 | [camp_sayra_act1](../04_Dialogue_Database/camp_sayra_act1.md) | 사이라 벨 | [사이라 벨](../03_NPC_Database/sayra.md) | 12 | 16 | 1 | 3 | 구현 완료 |
 | [camp_sayra_act2](../04_Dialogue_Database/camp_sayra_act2.md) | 사이라 벨 | [사이라 벨](../03_NPC_Database/sayra.md) | 11 | 16 | 0 | 3 | 구현 완료 |
 | [camp_sayra_act3](../04_Dialogue_Database/camp_sayra_act3.md) | 사이라 벨 | [사이라 벨](../03_NPC_Database/sayra.md) | 12 | 14 | 0 | 5 | 구현 완료 |

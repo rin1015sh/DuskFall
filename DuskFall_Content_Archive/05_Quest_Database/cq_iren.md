@@ -10,7 +10,7 @@
 | 상태 | **구현 완료** |
 | 시작하게 하는 인물 | [이렌 콜](../03_NPC_Database/iren.md) |
 | 관련 인물 | [이렌 콜](../03_NPC_Database/iren.md), [베스페론](../03_NPC_Database/vesperon.md) |
-| 맵 | [캠프](../02_World_and_Maps/camp.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md), [해시계탑](../02_World_and_Maps/gnomon.md) |
+| 맵 | [숲속 캠프](../02_World_and_Maps/camp.md), [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md), [재 들판 캠프](../02_World_and_Maps/camp_ash.md), [바위 밑 캠프](../02_World_and_Maps/camp_cave.md), [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md), [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md), [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md), [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md), [눈막이 캠프](../02_World_and_Maps/camp_snow.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md), [해시계탑](../02_World_and_Maps/gnomon.md) |
 | 끝나는 단계 | `end`, `king`, `begged`, `end_iren_made_anchor` |
 | 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
@@ -294,7 +294,15 @@ flowchart TD
 - 대화 [iren_convoy](../04_Dialogue_Database/iren_convoy.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 대화 [iren_hospice/truth](../04_Dialogue_Database/iren_hospice.md#node-truth) 선택지 3 — 선택지 조건
 - 대화 [iren_last/greet](../04_Dialogue_Database/iren_last.md#node-greet) 선택지 3 — 선택지 조건
-- [캠프](../02_World_and_Maps/camp.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건
+- [숲속 캠프](../02_World_and_Maps/camp.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건
+- [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건
+- [재 들판 캠프](../02_World_and_Maps/camp_ash.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건
+- [바위 밑 캠프](../02_World_and_Maps/camp_cave.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건
+- [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건
+- [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건
+- [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건
+- [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건
+- [눈막이 캠프](../02_World_and_Maps/camp_snow.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건
 - [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 에필로그 `iren/iren_6_haskin` — 에필로그 장면
 
@@ -303,7 +311,15 @@ flowchart TD
 - 대화 [abbess_serei/given_line](../04_Dialogue_Database/abbess_serei.md#node-given_line) — 조건부 대사
 - 대화 [iren_convoy](../04_Dialogue_Database/iren_convoy.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 대화 [recruit_iren_camp/greet](../04_Dialogue_Database/recruit_iren_camp.md#node-greet) — 조건부 대사
-- [캠프](../02_World_and_Maps/camp.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건
+- [숲속 캠프](../02_World_and_Maps/camp.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건
+- [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건
+- [재 들판 캠프](../02_World_and_Maps/camp_ash.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건
+- [바위 밑 캠프](../02_World_and_Maps/camp_cave.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건
+- [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건
+- [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건
+- [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건
+- [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건
+- [눈막이 캠프](../02_World_and_Maps/camp_snow.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건
 - [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건(꺼져 있어야 함)
 
 **`iren_faith_kept`** (단계 faith)

@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)에게 말 걸기(칸 40,30) | `nh_mirrors_dark` 그리고 꺼짐(`dead_edwin_sorel`) | `data/maps/noonhold.json:169` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)에게 말 걸기(칸 40,30) | `nh_mirrors_dark` 그리고 꺼짐(`dead_edwin_sorel`) | `data/maps/noonhold.json:37` |
 
 ## 시작 노드
 

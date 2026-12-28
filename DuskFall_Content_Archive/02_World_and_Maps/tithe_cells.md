@@ -86,13 +86,13 @@
 
 ### (이름 없는 구역 way_out)
 
-`way_out` · 구역 · `data/maps/tithe_cells.json:446`
+`way_out` · 구역 · `data/maps/tithe_cells.json:373`
 
 - 사건: 대화 [tc_tis_exit](../04_Dialogue_Database/tc_tis_exit.md)
 
 ### 초소 지하
 
-`cells` · 건물 1층 · `data/maps/tithe_cells.json:277`
+`cells` · 건물 1층 · `data/maps/tithe_cells.json:204`
 
 도면 메모: 초소 지하 — 감방 셋·복도·압수품 창고·초소·장부방·긴 복도·의무실·기름 창고·무너진 통로
 
@@ -129,22 +129,22 @@
 
 ## 살펴보기
 
-**옆 감방의 벽** `cell_tally` — 조사 DC 10 · 칸 15,3 · (이름 없는 구역 `cell_row`) · `data/maps/tithe_cells.json:599`
+**옆 감방의 벽** `cell_tally` — 조사 DC 10 · 칸 15,3 · (이름 없는 구역 `cell_row`) · `data/maps/tithe_cells.json:526`
 
 - 성공: 벽에 숫자가 새겨져 있습니다. 열넷까지 있고, 옆마다 다른 사람의 글씨로 이름이 붙어 있습니다. 열다섯째부터는 아직 비어 있습니다. — 켜지는 태그 [`tc_names`](../10_World_State_and_Flags/flags_stuv.md#tc_names)
 - 실패: 벽에 숫자와 이름이 빼곡합니다. 너무 어두워서 다 읽을 수는 없지만, 글씨가 전부 다릅니다. — 켜지는 태그 [`tc_names`](../10_World_State_and_Flags/flags_stuv.md#tc_names)
 
-**펼쳐진 장부** `sack_ledger` — 조사 DC 12 · 칸 42,4 · 장부방 · `data/maps/tithe_cells.json:618`
+**펼쳐진 장부** `sack_ledger` — 조사 DC 12 · 칸 42,4 · 장부방 · `data/maps/tithe_cells.json:545`
 
 - 성공: 「밀가루 열일곱 자루. 북쪽 길, 밤에만. 자루가 말을 하거든 재갈을 물릴 것.」 자루마다 키와 나이가 적혀 있습니다. 열일곱째 자루는 당신입니다. 맨 밑에는 밀 이삭 셋을 묶은 도장이 찍혀 있습니다. — 켜지는 태그 [`tc_ledger`](../10_World_State_and_Flags/flags_stuv.md#tc_ledger)
 - 실패: 「밀가루 열일곱 자루. 북쪽 길, 밤에만.」 그런데 자루마다 키와 나이가 적혀 있습니다. 맨 밑에는 밀 이삭 도장이 있습니다. — 켜지는 태그 [`tc_ledger`](../10_World_State_and_Flags/flags_stuv.md#tc_ledger)
 
-**침대 옆의 석판** `bed_chart` — 의학 DC 10 · 칸 54,6 · 의무실 · `data/maps/tithe_cells.json:640`
+**침대 옆의 석판** `bed_chart` — 의학 DC 10 · 칸 54,6 · 의무실 · `data/maps/tithe_cells.json:567`
 
 - 성공: 환자마다 이름 대신 번호가 있고, 옆에 「걸을 수 있음」이라고만 적혀 있습니다. 다 나았는지는 적지 않습니다.
 - 실패: 환자마다 번호가 있고 같은 말이 적혀 있습니다. 「걸을 수 있음.」
 
-**기름 냄새** `oil_look` — 감지 DC 10 · 칸 48,22 · 기름 창고 · `data/maps/tithe_cells.json:655`
+**기름 냄새** `oil_look` — 감지 DC 10 · 칸 48,22 · 기름 창고 · `data/maps/tithe_cells.json:582`
 
 - 성공: 통 셋이 새고 있고, 바로 옆 바닥에 등잔이 놓여 있습니다. 저 등잔이 깨지면 이 방 한가운데가 불바다가 됩니다. 누가 그 옆에 서 있을 때면 더 좋겠습니다. — 켜지는 태그 [`tc_oil`](../10_World_State_and_Flags/flags_stuv.md#tc_oil)
 - 실패: 기름 냄새가 코를 찌릅니다. 불은 조심하는 편이 좋겠습니다.
@@ -153,27 +153,27 @@
 
 | id | 종류 | 자리 | 칸 | 내용 | 원본 |
 |---|---|---|---|---|---|
-| `cell_a` | 문(잠김) | (이름 없는 구역 `cell_row`) | 4,6 | 잠김 DC 10, 열쇠 `tc_ring`<br>내구 18 · AC 15 | `467` |
-| `cell_b` | 문 | (이름 없는 구역 `cell_row`) | 10,6 | 내구 18 · AC 15 | `478` |
-| `cell_c` | 문 | (이름 없는 구역 `cell_row`) | 16,6 | 내구 18 · AC 15 | `488` |
-| `belongings_door` | 문(잠김) | 초소 지하 | 6,10 | 잠김 DC 10, 열쇠 `tc_ring`<br>내구 18 · AC 15 | `498` |
-| `guard_door` | 문 | 초소 지하 | 26,8 | 내구 18 · AC 15 | `509` |
-| `ledger_door` | 문 | 초소 지하 | 39,7 | 내구 18 · AC 15 | `519` |
-| `hall_door` | 문 | 초소 지하 | 33,14 | 내구 18 · AC 15 | `529` |
-| `bed_door` | 문 | 초소 지하 | 53,14 | 내구 18 · AC 15 | `539` |
-| `oil_door` | 문 | 초소 지하 | 56,19 | 내구 18 · AC 15 | `549` |
-| `way_door` | 문 | 초소 지하 | 20,25 | 내구 18 · AC 15 | `559` |
-| `loose_bar` | 장치 | (이름 없는 구역 `cell_row`) | 3,6 | 판정 운동 DC 10<br>작동 → 깃발 `tc_cell_open` 켬 · note {"en": "The bars bend, and the latch comes out with them", "ko": "창살이 휘면서 문의 걸쇠까지 빠집니다"}<br>내구 30 · AC 19 | `569` |
-| `belongings_chest` | 상자·담긴 물건 | 압수품 창고 | 8,11 | 안에 든 것: [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>내구 12 · AC 15 | `586` |
-| `guard_crate` | 상자·담긴 물건 | 수금꾼의 방 | 37,12 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×12, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1, [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) ×2<br>내구 8 · AC 15 | `587` |
-| `bed_cupboard` | 상자·담긴 물건 | 의무실 | 50,2 | 안에 든 것: [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1, [보급 꾸러미](../07_Item_and_Equipment_Database/item_food.md#supply_pack) ×1<br>내구 8 · AC 15 | `588` |
-| `oil_crate` | 상자·담긴 물건 | 기름 창고 | 49,27 | 안에 든 것: [기름병](../07_Item_and_Equipment_Database/item_gear.md#oil_flask) ×2, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>내구 8 · AC 15 | `589` |
-| `oil_a` | 쏟아지는 통 | 기름 창고 | 35,23 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 12 | `590` |
-| `oil_b` | 쏟아지는 통 | 기름 창고 | 33,25 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 12 | `591` |
-| `oil_c` | 쏟아지는 통 | 기름 창고 | 28,22 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 12 | `592` |
-| `lamp_oil_a` | 쏟아지는 통 | 기름 창고 | 36,25 | 쏟아지는 표면: 화염 반경 1칸<br>내구 3 · AC 12 | `593` |
-| `lamp_oil_b` | 쏟아지는 통 | 기름 창고 | 29,23 | 쏟아지는 표면: 화염 반경 1칸<br>내구 3 · AC 12 | `594` |
-| `loft_steps` | 상자·담긴 물건 | 기름 창고 | 44,20 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×9, [투창](../07_Item_and_Equipment_Database/basic_weapons_armor.md#javelin) ×2<br>내구 8 · AC 15 | `595` |
+| `cell_a` | 문(잠김) | (이름 없는 구역 `cell_row`) | 4,6 | 잠김 DC 10, 열쇠 `tc_ring`<br>내구 18 · AC 15 | `394` |
+| `cell_b` | 문 | (이름 없는 구역 `cell_row`) | 10,6 | 내구 18 · AC 15 | `405` |
+| `cell_c` | 문 | (이름 없는 구역 `cell_row`) | 16,6 | 내구 18 · AC 15 | `415` |
+| `belongings_door` | 문(잠김) | 초소 지하 | 6,10 | 잠김 DC 10, 열쇠 `tc_ring`<br>내구 18 · AC 15 | `425` |
+| `guard_door` | 문 | 초소 지하 | 26,8 | 내구 18 · AC 15 | `436` |
+| `ledger_door` | 문 | 초소 지하 | 39,7 | 내구 18 · AC 15 | `446` |
+| `hall_door` | 문 | 초소 지하 | 33,14 | 내구 18 · AC 15 | `456` |
+| `bed_door` | 문 | 초소 지하 | 53,14 | 내구 18 · AC 15 | `466` |
+| `oil_door` | 문 | 초소 지하 | 56,19 | 내구 18 · AC 15 | `476` |
+| `way_door` | 문 | 초소 지하 | 20,25 | 내구 18 · AC 15 | `486` |
+| `loose_bar` | 장치 | (이름 없는 구역 `cell_row`) | 3,6 | 판정 운동 DC 10<br>작동 → 깃발 `tc_cell_open` 켬 · note {"en": "The bars bend, and the latch comes out with them", "ko": "창살이 휘면서 문의 걸쇠까지 빠집니다"}<br>내구 30 · AC 19 | `496` |
+| `belongings_chest` | 상자·담긴 물건 | 압수품 창고 | 8,11 | 안에 든 것: [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>내구 12 · AC 15 | `513` |
+| `guard_crate` | 상자·담긴 물건 | 수금꾼의 방 | 37,12 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×12, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1, [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) ×2<br>내구 8 · AC 15 | `514` |
+| `bed_cupboard` | 상자·담긴 물건 | 의무실 | 50,2 | 안에 든 것: [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1, [보급 꾸러미](../07_Item_and_Equipment_Database/item_food.md#supply_pack) ×1<br>내구 8 · AC 15 | `515` |
+| `oil_crate` | 상자·담긴 물건 | 기름 창고 | 49,27 | 안에 든 것: [기름병](../07_Item_and_Equipment_Database/item_gear.md#oil_flask) ×2, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>내구 8 · AC 15 | `516` |
+| `oil_a` | 쏟아지는 통 | 기름 창고 | 35,23 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 12 | `517` |
+| `oil_b` | 쏟아지는 통 | 기름 창고 | 33,25 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 12 | `518` |
+| `oil_c` | 쏟아지는 통 | 기름 창고 | 28,22 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 12 | `519` |
+| `lamp_oil_a` | 쏟아지는 통 | 기름 창고 | 36,25 | 쏟아지는 표면: 화염 반경 1칸<br>내구 3 · AC 12 | `520` |
+| `lamp_oil_b` | 쏟아지는 통 | 기름 창고 | 29,23 | 쏟아지는 표면: 화염 반경 1칸<br>내구 3 · AC 12 | `521` |
+| `loft_steps` | 상자·담긴 물건 | 기름 창고 | 44,20 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×9, [투창](../07_Item_and_Equipment_Database/basic_weapons_armor.md#javelin) ×2<br>내구 8 · AC 15 | `522` |
 
 ## 숨은 것과 함정
 

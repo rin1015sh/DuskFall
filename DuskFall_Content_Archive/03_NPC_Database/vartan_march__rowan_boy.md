@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 50,106 | `rowan_boy` | 중립 | `wl_out` | [sq_rowan](../04_Dialogue_Database/sq_rowan.md) | `data/maps/vartan_march.json:526` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 50,106 | `rowan_boy` | 중립 | `wl_out` | [sq_rowan](../04_Dialogue_Database/sq_rowan.md) | `data/maps/vartan_march.json:17` |
 
 겉모습: 인형 설정 `{"body_mul": {"head_r": 1.08}, "hair": "#6a4a2a", "skin": "#d8b090", "tunic": "#5a6a7a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

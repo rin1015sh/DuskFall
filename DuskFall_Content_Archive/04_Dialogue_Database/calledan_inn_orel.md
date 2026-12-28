@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오렐 수사](../03_NPC_Database/orel.md)에게 말 걸기(칸 13,112) | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`dead_orel`) | `data/maps/calledan.json:771` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오렐 수사](../03_NPC_Database/orel.md)에게 말 걸기(칸 13,112) | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`dead_orel`) | `data/maps/calledan.json:11` |
 
 ## 시작 노드
 

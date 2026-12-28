@@ -208,7 +208,7 @@ flowchart TD
 
 조건: 깃발 `dead_selma`
 
-- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [눈먼 셀마](../03_NPC_Database/selma.md)(`lc_selma`) (`lc_selma` 죽음) → [`dead_selma`](../10_World_State_and_Flags/flags_def.md#dead_selma) · `data/maps/calledan.json:617`
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [눈먼 셀마](../03_NPC_Database/selma.md)(`lc_selma`) (`lc_selma` 죽음) → [`dead_selma`](../10_World_State_and_Flags/flags_def.md#dead_selma) · `data/maps/calledan.json:11`
 
 ## 결과가 바꾸는 것
 

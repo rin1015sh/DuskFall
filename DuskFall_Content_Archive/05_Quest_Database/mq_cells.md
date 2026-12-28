@@ -119,8 +119,8 @@ flowchart TD
 
 조건: 대화 태그 `tc_ledger`
 
-- [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) 살펴보기 펼쳐진 장부 `sack_ledger` (살펴보기 성공) → [`tc_ledger`](../10_World_State_and_Flags/flags_stuv.md#tc_ledger) · `data/maps/tithe_cells.json:618`
-- [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) 살펴보기 펼쳐진 장부 `sack_ledger` (살펴보기 실패) → [`tc_ledger`](../10_World_State_and_Flags/flags_stuv.md#tc_ledger) · `data/maps/tithe_cells.json:618`
+- [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) 살펴보기 펼쳐진 장부 `sack_ledger` (살펴보기 성공) → [`tc_ledger`](../10_World_State_and_Flags/flags_stuv.md#tc_ledger) · `data/maps/tithe_cells.json:545`
+- [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) 살펴보기 펼쳐진 장부 `sack_ledger` (살펴보기 실패) → [`tc_ledger`](../10_World_State_and_Flags/flags_stuv.md#tc_ledger) · `data/maps/tithe_cells.json:545`
 
 ### revolt
 

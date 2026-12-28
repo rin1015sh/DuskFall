@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [해시계탑](../02_World_and_Maps/gnomon.md)의 [베스페론](../03_NPC_Database/vesperon.md)에게 말 걸기(칸 183,43) | 조건 없음(항상) | `data/maps/gnomon.json:1221` |
+| [해시계탑](../02_World_and_Maps/gnomon.md)의 [베스페론](../03_NPC_Database/vesperon.md)에게 말 걸기(칸 183,43) | 조건 없음(항상) | `data/maps/gnomon.json:1245` |
 | 구역 진입: [해시계탑](../02_World_and_Maps/gnomon.md) 구역 「gnomon_top」(`gnomon_top`) · 필요한 인물 `vesperon` · 조건이 맞는 동안 되풀이 | 꺼짐(`vesperon_fight`) 그리고 꺼짐(`act3_vesperon_fell`) 그리고 꺼짐(`act3_vesperon_yielded`) 그리고 꺼짐(`act3_sided_with_vesperon`) 그리고 꺼짐(`act3_claimed_seat`) | `data/dialogues/vesperon_last.json:5` |
 
 ## 시작 노드

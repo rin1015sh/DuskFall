@@ -296,11 +296,11 @@ flowchart TD
 
 - 대화 [vesperon_last/fight](../04_Dialogue_Database/vesperon_last.md#node-fight) 「더 들을 말 없어. (칼을 뽑는다)」 (그 인물(대화 상대)이 쓰러지거나 물러나면) → [`act3_vesperon_fell`](../10_World_State_and_Flags/flags_abc.md#act3_vesperon_fell) · `data/dialogues/vesperon_last.json:153`
 - 대화 [vesperon_last/shaken](../04_Dialogue_Database/vesperon_last.md#node-shaken) 「(왜 끝나야 하는지, 그 답만 닿았다. 칼을 뽑는다)」 (조건 `vesperon_heard_out` 그리고 `torvan_daughter_woken` 그리고 `king_q1` 그리고 꺼짐(`king_q2`) 그리고 꺼짐(`king_q3`); 설득(매력) DC 20 실패; 설득(매력) DC 20 실패; 그 인물(대화 상대)이 쓰러지거나 물러나면) → [`act3_vesperon_fell`](../10_World_State_and_Flags/flags_abc.md#act3_vesperon_fell) · `data/dialogues/vesperon_last.json:177`
-- [해시계탑](../02_World_and_Maps/gnomon.md)의 [베스페론](../03_NPC_Database/vesperon.md)(`vesperon`) (`vesperon` 죽음(death_flags)) → [`act3_vesperon_fell`](../10_World_State_and_Flags/flags_abc.md#act3_vesperon_fell) · `data/maps/gnomon.json:1221`
-- [해시계탑](../02_World_and_Maps/gnomon.md) 물체·장치 `mirror_a` (조건 `vesperon_fight`; 장치 작동(top_mirrors 4개 모두)) → [`act3_vesperon_fell`](../10_World_State_and_Flags/flags_abc.md#act3_vesperon_fell) · `data/maps/gnomon.json:1081`
-- [해시계탑](../02_World_and_Maps/gnomon.md) 물체·장치 `mirror_b` (조건 `vesperon_fight`; 장치 작동(top_mirrors 4개 모두)) → [`act3_vesperon_fell`](../10_World_State_and_Flags/flags_abc.md#act3_vesperon_fell) · `data/maps/gnomon.json:1105`
-- [해시계탑](../02_World_and_Maps/gnomon.md) 물체·장치 `mirror_c` (조건 `vesperon_fight`; 장치 작동(top_mirrors 4개 모두)) → [`act3_vesperon_fell`](../10_World_State_and_Flags/flags_abc.md#act3_vesperon_fell) · `data/maps/gnomon.json:1129`
-- [해시계탑](../02_World_and_Maps/gnomon.md) 물체·장치 `mirror_d` (조건 `vesperon_fight`; 장치 작동(top_mirrors 4개 모두)) → [`act3_vesperon_fell`](../10_World_State_and_Flags/flags_abc.md#act3_vesperon_fell) · `data/maps/gnomon.json:1153`
+- [해시계탑](../02_World_and_Maps/gnomon.md)의 [베스페론](../03_NPC_Database/vesperon.md)(`vesperon`) (`vesperon` 죽음(death_flags)) → [`act3_vesperon_fell`](../10_World_State_and_Flags/flags_abc.md#act3_vesperon_fell) · `data/maps/gnomon.json:1245`
+- [해시계탑](../02_World_and_Maps/gnomon.md) 물체·장치 `mirror_a` (조건 `vesperon_fight`; 장치 작동(top_mirrors 4개 모두)) → [`act3_vesperon_fell`](../10_World_State_and_Flags/flags_abc.md#act3_vesperon_fell) · `data/maps/gnomon.json:1105`
+- [해시계탑](../02_World_and_Maps/gnomon.md) 물체·장치 `mirror_b` (조건 `vesperon_fight`; 장치 작동(top_mirrors 4개 모두)) → [`act3_vesperon_fell`](../10_World_State_and_Flags/flags_abc.md#act3_vesperon_fell) · `data/maps/gnomon.json:1129`
+- [해시계탑](../02_World_and_Maps/gnomon.md) 물체·장치 `mirror_c` (조건 `vesperon_fight`; 장치 작동(top_mirrors 4개 모두)) → [`act3_vesperon_fell`](../10_World_State_and_Flags/flags_abc.md#act3_vesperon_fell) · `data/maps/gnomon.json:1153`
+- [해시계탑](../02_World_and_Maps/gnomon.md) 물체·장치 `mirror_d` (조건 `vesperon_fight`; 장치 작동(top_mirrors 4개 모두)) → [`act3_vesperon_fell`](../10_World_State_and_Flags/flags_abc.md#act3_vesperon_fell) · `data/maps/gnomon.json:1177`
 - 시뮬레이션에서 켜짐: dead, fight, leave, min_fight, side_fight
 
 ### sided

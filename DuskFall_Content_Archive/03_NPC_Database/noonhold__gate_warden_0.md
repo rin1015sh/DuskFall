@@ -20,9 +20,9 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 무너진 아랫계단 | 35,50 | `gate_warden_0` | 중립 | 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) | [nh_monk](../04_Dialogue_Database/nh_monk.md) | `data/maps/noonhold.json:183` |
-| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 무너진 아랫계단 | 41,50 | `gate_warden_1` | 중립 | 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) | [nh_monk](../04_Dialogue_Database/nh_monk.md) | `data/maps/noonhold.json:193` |
-| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 거울 뜰 | 36,48 | `gate_warden_2` | 중립 | 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) | [nh_monk](../04_Dialogue_Database/nh_monk.md) | `data/maps/noonhold.json:203` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 무너진 아랫계단 | 35,50 | `gate_warden_0` | 중립 | 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) | [nh_monk](../04_Dialogue_Database/nh_monk.md) | `data/maps/noonhold.json:39` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 무너진 아랫계단 | 41,50 | `gate_warden_1` | 중립 | 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) | [nh_monk](../04_Dialogue_Database/nh_monk.md) | `data/maps/noonhold.json:40` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 거울 뜰 | 36,48 | `gate_warden_2` | 중립 | 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) | [nh_monk](../04_Dialogue_Database/nh_monk.md) | `data/maps/noonhold.json:41` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/coffin_bearer.webp`
 

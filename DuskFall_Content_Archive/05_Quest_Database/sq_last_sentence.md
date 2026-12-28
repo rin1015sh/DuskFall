@@ -104,8 +104,8 @@ flowchart TD
 
 **`lg_last_words`**
 
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 문에 새긴 글 `last_door_words` (살펴보기 성공) · `data/maps/lightless_gaol.json:1920`
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 문에 새긴 글 `last_door_words` (살펴보기 실패) · `data/maps/lightless_gaol.json:1920`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 문에 새긴 글 `last_door_words` (살펴보기 성공) · `data/maps/lightless_gaol.json:1850`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 문에 새긴 글 `last_door_words` (살펴보기 실패) · `data/maps/lightless_gaol.json:1850`
 
 **`lg_met_taul`**
 
@@ -124,8 +124,8 @@ flowchart TD
 
 조건: (깃발 `lg_last_words` 또는 깃발 `lg_met_taul`)
 
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 문에 새긴 글 `last_door_words` (살펴보기 성공) → [`lg_last_words`](../10_World_State_and_Flags/flags_klmn.md#lg_last_words) · `data/maps/lightless_gaol.json:1920`
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 문에 새긴 글 `last_door_words` (살펴보기 실패) → [`lg_last_words`](../10_World_State_and_Flags/flags_klmn.md#lg_last_words) · `data/maps/lightless_gaol.json:1920`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 문에 새긴 글 `last_door_words` (살펴보기 성공) → [`lg_last_words`](../10_World_State_and_Flags/flags_klmn.md#lg_last_words) · `data/maps/lightless_gaol.json:1850`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 문에 새긴 글 `last_door_words` (살펴보기 실패) → [`lg_last_words`](../10_World_State_and_Flags/flags_klmn.md#lg_last_words) · `data/maps/lightless_gaol.json:1850`
 - 대화 [lg_taul/oath](../04_Dialogue_Database/lg_taul.md#node-oath) 선택지 1 「거기서 봐요.」 (조건 (`lg_verdict` 또는 `lg_judge_free` 또는 `lg_roen_stay`)) → [`lg_met_taul`](../10_World_State_and_Flags/flags_klmn.md#lg_met_taul) · `data/dialogues/lg_taul.json:16`
 - 대화 [lg_taul/wild](../04_Dialogue_Database/lg_taul.md#node-wild) 선택지 1 「(빈 방을 본다)」 → [`lg_met_taul`](../10_World_State_and_Flags/flags_klmn.md#lg_met_taul) · `data/dialogues/lg_taul.json:17`
 - 대화 [lg_taul/ended](../04_Dialogue_Database/lg_taul.md#node-ended) 선택지 1 「(두건을 챙긴다)」 → [`lg_met_taul`](../10_World_State_and_Flags/flags_klmn.md#lg_met_taul) · `data/dialogues/lg_taul.json:18`

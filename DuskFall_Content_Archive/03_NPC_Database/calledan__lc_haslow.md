@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 술집 '마지막 잔' > 술집 '마지막 잔' | 41,105 | `lc_haslow` | 중립 | 항상 | [sq_haslow](../04_Dialogue_Database/sq_haslow.md) | `data/maps/calledan.json:628` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 술집 '마지막 잔' > 술집 '마지막 잔' | 41,105 | `lc_haslow` | 중립 | 항상 | [sq_haslow](../04_Dialogue_Database/sq_haslow.md) | `data/maps/calledan.json:11` |
 
 겉모습: 인형 설정 `{"accent": "#a8281c", "hair": "#a8a09a", "skin": "#d8b090", "tunic": "#4a5a6a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

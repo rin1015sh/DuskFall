@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) 그 자리의 사람에게 말 걸기(칸 142,62) | 꺼짐(`leonic_opened_land`) 그리고 꺼짐(`lamplighter_remembers`) | `data/maps/calledan.json:3935` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) 그 자리의 사람에게 말 걸기(칸 144,64) | 꺼짐(`leonic_opened_land`) 그리고 꺼짐(`lamplighter_remembers`) | `data/maps/calledan.json:3985` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) 그 자리의 사람에게 말 걸기(칸 142,62) | 꺼짐(`leonic_opened_land`) 그리고 꺼짐(`lamplighter_remembers`) | `data/maps/calledan.json:687` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) 그 자리의 사람에게 말 걸기(칸 144,64) | 꺼짐(`leonic_opened_land`) 그리고 꺼짐(`lamplighter_remembers`) | `data/maps/calledan.json:737` |
 
 ## 시작 노드
 

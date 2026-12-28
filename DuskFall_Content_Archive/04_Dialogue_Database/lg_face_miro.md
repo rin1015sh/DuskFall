@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [심부름꾼 미로](../03_NPC_Database/lg_miro.md)에게 말 걸기(칸 62,78) | `lg_home` 그리고 `lg_free_miro` | `data/maps/calledan.json:3738` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [심부름꾼 미로](../03_NPC_Database/lg_miro.md)에게 말 걸기(칸 62,78) | `lg_home` 그리고 `lg_free_miro` | `data/maps/calledan.json:490` |
 
 ## 시작 노드
 

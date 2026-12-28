@@ -56,7 +56,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [해시계탑](../02_World_and_Maps/gnomon.md) 살펴보기 굳은 시종장 `chamberlain_ex` (살펴보기 성공) · `data/maps/gnomon.json:342`
+- 켬: [해시계탑](../02_World_and_Maps/gnomon.md) 살펴보기 굳은 시종장 `chamberlain_ex` (살펴보기 성공) · `data/maps/gnomon.json:352`
 - 바꿈: [해시계탑](../02_World_and_Maps/gnomon.md)의 왕의 시종 골렘(`king_golem`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [해시계탑](../02_World_and_Maps/gnomon.md) 장면 인물 `golem_rest` — 굳은 사람·장면 인물 등장 조건
 
@@ -65,7 +65,7 @@
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
 - 켬: 대화 [goblin_toll/flee](../04_Dialogue_Database/goblin_toll.md#node-flee) 「덤불에 숨은 놈까지 다 해도 몇 안 되잖아. 비켜.」 (조건 `goblin_bluffing`; 위협(매력) DC 12 성공) · `data/dialogues/goblin_toll.json:346`
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 발자국 `road_tracks` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1824`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 발자국 `road_tracks` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1211`
 - 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 맵 변화 `knows_brush_goblin` — 맵 변화: mark
 - 바꿈: 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 시작
 - 바꿈: 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 단계 ledge
@@ -87,7 +87,7 @@
 
 - 켬: 대화 [recruit_bruna/mark](../04_Dialogue_Database/recruit_bruna.md#node-mark) 「치유사를 찾고 있었어요. 이 손등의 낙인 때문에.」 (조건 꺼짐(`knows_dusk_handprint`)) · `data/dialogues/recruit_bruna.json:20`
 - 켬: 대화 [recruit_bruna_camp/mark](../04_Dialogue_Database/recruit_bruna_camp.md#node-mark) 「치유사를 찾고 있어요. 이 손등의 낙인 때문에.」 (조건 꺼짐(`knows_dusk_handprint`)) · `data/dialogues/recruit_bruna_camp.json:19`
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 장례 기록장 `shrine_register` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1975`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 장례 기록장 `shrine_register` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1362`
 - 바꿈: 대화 [recruit_bruna/laid](../04_Dialogue_Database/recruit_bruna.md#node-laid) 선택지 2 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [recruit_bruna/waiting](../04_Dialogue_Database/recruit_bruna.md#node-waiting) 선택지 5 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [recruit_bruna_camp/greet](../04_Dialogue_Database/recruit_bruna_camp.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
@@ -128,9 +128,9 @@
 
 - 켬: 대화 [marok_camp/anchors](../04_Dialogue_Database/marok_camp.md#node-anchors) 「닻이 뭐예요?」 · `data/dialogues/marok_camp.json:42`
 - 켬: 대화 [marok_camp/son](../04_Dialogue_Database/marok_camp.md#node-son) 「일곱째 관문에도 닻이 있어요?」 · `data/dialogues/marok_camp.json:46`
-- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster` (조건 꺼짐([동행: isern]); 살펴보기 성공) · `data/maps/old_observatory.json:221`
-- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster_isern` (조건 [동행: isern]; 살펴보기 성공) · `data/maps/old_observatory.json:238`
-- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster_isern` (조건 [동행: isern]; 살펴보기 실패) · `data/maps/old_observatory.json:238`
+- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster` (조건 꺼짐([동행: isern]); 살펴보기 성공) · `data/maps/old_observatory.json:11`
+- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster_isern` (조건 [동행: isern]; 살펴보기 성공) · `data/maps/old_observatory.json:11`
+- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster_isern` (조건 [동행: isern]; 살펴보기 실패) · `data/maps/old_observatory.json:11`
 - 바꿈: 대화 [dream_garden_3](../04_Dialogue_Database/dream_garden_3.md) — 긴 휴식 장면 조건
 - 바꿈: 퀘스트 [반해 낙인](../05_Quest_Database/mq_halfsun.md) — 퀘스트 단계 anchors
 - 바꿈: 퀘스트 [일곱 닻](../05_Quest_Database/mq_seven_anchors.md) — 퀘스트 시작
@@ -152,9 +152,9 @@
 
 - 켬: 대화 [olune_last/cost](../04_Dialogue_Database/olune_last.md#node-cost) 「이대로 해가 지면 어떻게 돼요?」 · `data/dialogues/olune_last.json:32`
 - 켬: 대화 [vesperon_last/talk](../04_Dialogue_Database/vesperon_last.md#node-talk) 「정원에서 당신 말을 끝까지 들었어요. 이번엔 당신 차례예요.」 (조건 `vesperon_heard_out`) · `data/dialogues/vesperon_last.json:108`
-- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 오스렐의 계산 `osrel_calc` (조건 꺼짐(`isern_memory_restored`); 살펴보기 성공) · `data/maps/old_observatory.json:390`
-- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 오스렐의 계산 `osrel_calc_isern` (조건 `isern_memory_restored`; 살펴보기 성공) · `data/maps/old_observatory.json:407`
-- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 오스렐의 계산 `osrel_calc_isern` (조건 `isern_memory_restored`; 살펴보기 실패) · `data/maps/old_observatory.json:407`
+- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 오스렐의 계산 `osrel_calc` (조건 꺼짐(`isern_memory_restored`); 살펴보기 성공) · `data/maps/old_observatory.json:11`
+- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 오스렐의 계산 `osrel_calc_isern` (조건 `isern_memory_restored`; 살펴보기 성공) · `data/maps/old_observatory.json:11`
+- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 오스렐의 계산 `osrel_calc_isern` (조건 `isern_memory_restored`; 살펴보기 실패) · `data/maps/old_observatory.json:11`
 - 바꿈: 퀘스트 [반해 낙인](../05_Quest_Database/mq_halfsun.md) — 퀘스트 단계 cost
 
 ## knows_teven_why
@@ -183,7 +183,7 @@
 - 켬: 대화 [ashcloak_ambush/why](../04_Dialogue_Database/ashcloak_ambush.md#node-why) 「왜 우릴 죽이려는 거예요? 우린 이게 뭔지도 몰라요.」 · `data/dialogues/ashcloak_ambush.json:72`
 - 켬: 대화 [ashcloak_ambush/withdraw](../04_Dialogue_Database/ashcloak_ambush.md#node-withdraw) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 성공) · `data/dialogues/ashcloak_ambush.json:254`
 - 켬: 대화 [ashcloak_ambush/fight](../04_Dialogue_Database/ashcloak_ambush.md#node-fight) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 실패) · `data/dialogues/ashcloak_ambush.json:278`
-- 켬: [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 재망토 가방 `ashcloak_orders` (살펴보기 성공) · `data/maps/ember_road.json:1037`
+- 켬: [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 재망토 가방 `ashcloak_orders` (살펴보기 성공) · `data/maps/ember_road.json:804`
 - 바꿈: 대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 5 — 선택지 조건
 - 바꿈: 퀘스트 [반해 낙인](../05_Quest_Database/mq_halfsun.md) — 퀘스트 단계 name
 - 바꿈: 퀘스트 [재 망토](../05_Quest_Database/mq_ashcloak.md) — 퀘스트 시작
@@ -217,13 +217,13 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_a` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4124`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_b` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4149`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_c` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4174`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_d` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4199`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_e` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4224`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_f` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4249`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_g` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:4274`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_a` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:876`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_b` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:901`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_c` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:926`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_d` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:951`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_e` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:976`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_f` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:1001`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_g` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:1026`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_0` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_1` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_2` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
@@ -306,7 +306,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 살펴보기 숙박부 `inn_ledger` (살펴보기 성공) · `data/maps/calledan.json:736`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 살펴보기 숙박부 `inn_ledger` (살펴보기 성공) · `data/maps/calledan.json:11`
 - 바꿈: 대화 [sq_gatekeeper/name](../04_Dialogue_Database/sq_gatekeeper.md#node-name) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [sq_gatekeeper/closed](../04_Dialogue_Database/sq_gatekeeper.md#node-closed) 선택지 3 — 선택지 조건
 
@@ -729,7 +729,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_dorna` (조건 `lg_met_dorna`; 장치 작동) · `data/maps/lightless_gaol.json:1489`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_dorna` (조건 `lg_met_dorna`; 장치 작동) · `data/maps/lightless_gaol.json:1419`
 - 바꿈: 대화 [lg_roen/ask](../04_Dialogue_Database/lg_roen.md#node-ask) 선택지 1 — 선택지 조건
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [서기 도르나](../03_NPC_Database/lg_dorna.md)(`lg_face_dorna`) — 인물·적 등장 조건
 - 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [서기 도르나](../03_NPC_Database/lg_dorna.md)(`dorna`) — 인물·적 등장 조건(꺼져 있어야 함)
@@ -739,7 +739,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_havel` (조건 `lg_met_havel`; 장치 작동) · `data/maps/lightless_gaol.json:1203`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_havel` (조건 `lg_met_havel`; 장치 작동) · `data/maps/lightless_gaol.json:1133`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 하벨](../03_NPC_Database/lg_havel.md)(`lg_face_havel`) — 인물·적 등장 조건
 - 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [재망토 하벨](../03_NPC_Database/lg_havel.md)(`havel`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [재망토 하벨](../03_NPC_Database/lg_havel.md)(`havel_wait`) — 인물·적 등장 조건
@@ -749,7 +749,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_miro` (조건 `lg_met_miro`; 장치 작동) · `data/maps/lightless_gaol.json:1272`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_miro` (조건 `lg_met_miro`; 장치 작동) · `data/maps/lightless_gaol.json:1202`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [심부름꾼 미로](../03_NPC_Database/lg_miro.md)(`lg_face_miro`) — 인물·적 등장 조건
 - 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [심부름꾼 미로](../03_NPC_Database/lg_miro.md)(`miro`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [심부름꾼 미로](../03_NPC_Database/lg_miro.md)(`miro_wait`) — 인물·적 등장 조건
@@ -758,7 +758,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_pavel` (조건 `lg_met_pavel` 그리고 꺼짐(`lg_riot`); 장치 작동) · `data/maps/lightless_gaol.json:1249`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_pavel` (조건 `lg_met_pavel` 그리고 꺼짐(`lg_riot`); 장치 작동) · `data/maps/lightless_gaol.json:1179`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)(`lg_face_pavel`) — 인물·적 등장 조건
 - 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)(`pavel`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)(`pavel_wait`) — 인물·적 등장 조건
@@ -770,7 +770,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_siena` (조건 `lg_met_siena` 그리고 꺼짐(`lg_riot`); 장치 작동) · `data/maps/lightless_gaol.json:1226`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_siena` (조건 `lg_met_siena` 그리고 꺼짐(`lg_riot`); 장치 작동) · `data/maps/lightless_gaol.json:1156`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [노래꾼 시에나](../03_NPC_Database/lg_siena.md)(`lg_face_siena`) — 인물·적 등장 조건
 - 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [노래꾼 시에나](../03_NPC_Database/lg_siena.md)(`siena`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [노래꾼 시에나](../03_NPC_Database/lg_siena.md)(`siena_wait`) — 인물·적 등장 조건
@@ -780,7 +780,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_vera` (조건 `lg_met_vera`; 장치 작동) · `data/maps/lightless_gaol.json:1874`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_vera` (조건 `lg_met_vera`; 장치 작동) · `data/maps/lightless_gaol.json:1804`
 - 바꿈: 대화 [lg_after](../04_Dialogue_Database/lg_after.md) — 시작 노드 갈림(vera)
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [등지기 베라](../03_NPC_Database/lg_vera.md)(`lg_face_vera`) — 인물·적 등장 조건
 - 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등지기 베라](../03_NPC_Database/lg_vera.md)(`vera`) — 인물·적 등장 조건(꺼져 있어야 함)
@@ -834,8 +834,8 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 심문실 화로 `ash_brazier` (살펴보기 성공) · `data/maps/lightless_gaol.json:1527`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 심문실 화로 `ash_brazier` (살펴보기 실패) · `data/maps/lightless_gaol.json:1527`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 심문실 화로 `ash_brazier` (살펴보기 성공) · `data/maps/lightless_gaol.json:1457`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 심문실 화로 `ash_brazier` (살펴보기 실패) · `data/maps/lightless_gaol.json:1457`
 - 바꿈: 대화 [lg_bask/greet](../04_Dialogue_Database/lg_bask.md#node-greet) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [lg_bask/terms](../04_Dialogue_Database/lg_bask.md#node-terms) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [lg_roen/rest](../04_Dialogue_Database/lg_roen.md#node-rest) 선택지 1 — 선택지 조건
@@ -935,7 +935,7 @@
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
 - 켬: 대화 [lg_bask/turn](../04_Dialogue_Database/lg_bask.md#node-turn) 선택지 1 「손, 물에 담가. …고마워.」 (조건 `lg_half` 그리고 `lg_royal_order`; 설득(매력) DC 14 성공) · `data/dialogues/lg_bask.json:35`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 간수장의 서랍 `warden_desk` (살펴보기 성공) · `data/maps/lightless_gaol.json:1549`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 간수장의 서랍 `warden_desk` (살펴보기 성공) · `data/maps/lightless_gaol.json:1479`
 - 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_7` — 장치 사용 조건
 
 ## lg_knock
@@ -944,7 +944,7 @@
 
 - 켬: 대화 [lg_well/answer](../04_Dialogue_Database/lg_well.md#node-answer) 선택지 1 「(밧줄을 살핀다)」 · `data/dialogues/lg_well.json:12`
 - 켬: 대화 [lg_well/listen](../04_Dialogue_Database/lg_well.md#node-listen) 선택지 1 「(밧줄을 살핀다)」 · `data/dialogues/lg_well.json:13`
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 살펴보기 탑 마당의 마른 우물 `gaol_well_look` (살펴보기 성공) · `data/maps/calledan.json:4664`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 살펴보기 탑 마당의 마른 우물 `gaol_well_look` (살펴보기 성공) · `data/maps/calledan.json:1416`
 - 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 시작
 - 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 listen
 
@@ -966,8 +966,8 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 문에 새긴 글 `last_door_words` (살펴보기 성공) · `data/maps/lightless_gaol.json:1920`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 문에 새긴 글 `last_door_words` (살펴보기 실패) · `data/maps/lightless_gaol.json:1920`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 문에 새긴 글 `last_door_words` (살펴보기 성공) · `data/maps/lightless_gaol.json:1850`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 문에 새긴 글 `last_door_words` (살펴보기 실패) · `data/maps/lightless_gaol.json:1850`
 - 바꿈: 퀘스트 [마지막 형](../05_Quest_Database/sq_last_sentence.md) — 퀘스트 시작
 - 바꿈: 퀘스트 [마지막 형](../05_Quest_Database/sq_last_sentence.md) — 퀘스트 단계 door
 
@@ -1061,7 +1061,7 @@
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
 - 켬: 대화 [lg_miro/why](../04_Dialogue_Database/lg_miro.md#node-why) 선택지 1 「빵장수면, 파벨?」 · `data/dialogues/lg_miro.json:12`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 죄수 명부 `gaol_register` (살펴보기 성공) · `data/maps/lightless_gaol.json:1335`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 죄수 명부 `gaol_register` (살펴보기 성공) · `data/maps/lightless_gaol.json:1265`
 - 바꿈: 대화 [lg_pavel/greet](../04_Dialogue_Database/lg_pavel.md#node-greet) 선택지 3 — 선택지 조건
 - 바꿈: 대화 [lg_pavel/again](../04_Dialogue_Database/lg_pavel.md#node-again) 선택지 2 — 선택지 조건
 
@@ -1101,8 +1101,8 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 죄수 명부 `gaol_register` (살펴보기 성공) · `data/maps/lightless_gaol.json:1335`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 죄수 명부 `gaol_register` (살펴보기 실패) · `data/maps/lightless_gaol.json:1335`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 죄수 명부 `gaol_register` (살펴보기 성공) · `data/maps/lightless_gaol.json:1265`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 죄수 명부 `gaol_register` (살펴보기 실패) · `data/maps/lightless_gaol.json:1265`
 - 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 맵 변화 `lg_register` — 맵 변화: mark
 - 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 six
 
@@ -1110,7 +1110,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `master_bar` (장치 작동) · `data/maps/lightless_gaol.json:1296`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `master_bar` (장치 작동) · `data/maps/lightless_gaol.json:1226`
 - 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [노래꾼 시에나](../03_NPC_Database/lg_siena.md)(`siena`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)(`pavel`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등불 간수](../03_NPC_Database/lightless_gaol__block_a.md)(`block_a`) — 인물·적 등장 조건(꺼져 있어야 함)
@@ -1142,8 +1142,8 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 간수장의 서랍 `warden_desk` (살펴보기 성공) · `data/maps/lightless_gaol.json:1549`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 간수장의 서랍 `warden_desk` (살펴보기 실패) · `data/maps/lightless_gaol.json:1549`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 간수장의 서랍 `warden_desk` (살펴보기 성공) · `data/maps/lightless_gaol.json:1479`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 간수장의 서랍 `warden_desk` (살펴보기 실패) · `data/maps/lightless_gaol.json:1479`
 - 바꿈: 대화 [lg_bask/terms](../04_Dialogue_Database/lg_bask.md#node-terms) 선택지 3 — 선택지 조건
 - 바꿈: 대화 [lg_bask/page](../04_Dialogue_Database/lg_bask.md#node-page) 선택지 1 — 선택지 조건
 
@@ -1159,12 +1159,12 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_havel` (조건 `lg_met_havel`; 장치 작동(lg_saved 1개 모두)) · `data/maps/lightless_gaol.json:1203`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_siena` (조건 `lg_met_siena` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 1개 모두)) · `data/maps/lightless_gaol.json:1226`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_pavel` (조건 `lg_met_pavel` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 1개 모두)) · `data/maps/lightless_gaol.json:1249`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_miro` (조건 `lg_met_miro`; 장치 작동(lg_saved 1개 모두)) · `data/maps/lightless_gaol.json:1272`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_dorna` (조건 `lg_met_dorna`; 장치 작동(lg_saved 1개 모두)) · `data/maps/lightless_gaol.json:1489`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_vera` (조건 `lg_met_vera`; 장치 작동(lg_saved 1개 모두)) · `data/maps/lightless_gaol.json:1874`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_havel` (조건 `lg_met_havel`; 장치 작동(lg_saved 1개 모두)) · `data/maps/lightless_gaol.json:1133`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_siena` (조건 `lg_met_siena` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 1개 모두)) · `data/maps/lightless_gaol.json:1156`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_pavel` (조건 `lg_met_pavel` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 1개 모두)) · `data/maps/lightless_gaol.json:1179`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_miro` (조건 `lg_met_miro`; 장치 작동(lg_saved 1개 모두)) · `data/maps/lightless_gaol.json:1202`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_dorna` (조건 `lg_met_dorna`; 장치 작동(lg_saved 1개 모두)) · `data/maps/lightless_gaol.json:1419`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_vera` (조건 `lg_met_vera`; 장치 작동(lg_saved 1개 모두)) · `data/maps/lightless_gaol.json:1804`
 - 바꿈: 대화 [lg_after](../04_Dialogue_Database/lg_after.md) — 시작 노드 갈림(one)
 - 바꿈: 대화 [lg_after](../04_Dialogue_Database/lg_after.md) — 시작 노드 갈림(none)(꺼져 있어야 함)
 - 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `storm_winch` — 장치 사용 조건
@@ -1176,12 +1176,12 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_havel` (조건 `lg_met_havel`; 장치 작동(lg_saved 3개 모두)) · `data/maps/lightless_gaol.json:1203`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_siena` (조건 `lg_met_siena` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 3개 모두)) · `data/maps/lightless_gaol.json:1226`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_pavel` (조건 `lg_met_pavel` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 3개 모두)) · `data/maps/lightless_gaol.json:1249`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_miro` (조건 `lg_met_miro`; 장치 작동(lg_saved 3개 모두)) · `data/maps/lightless_gaol.json:1272`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_dorna` (조건 `lg_met_dorna`; 장치 작동(lg_saved 3개 모두)) · `data/maps/lightless_gaol.json:1489`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_vera` (조건 `lg_met_vera`; 장치 작동(lg_saved 3개 모두)) · `data/maps/lightless_gaol.json:1874`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_havel` (조건 `lg_met_havel`; 장치 작동(lg_saved 3개 모두)) · `data/maps/lightless_gaol.json:1133`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_siena` (조건 `lg_met_siena` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 3개 모두)) · `data/maps/lightless_gaol.json:1156`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_pavel` (조건 `lg_met_pavel` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 3개 모두)) · `data/maps/lightless_gaol.json:1179`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_miro` (조건 `lg_met_miro`; 장치 작동(lg_saved 3개 모두)) · `data/maps/lightless_gaol.json:1202`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_dorna` (조건 `lg_met_dorna`; 장치 작동(lg_saved 3개 모두)) · `data/maps/lightless_gaol.json:1419`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_vera` (조건 `lg_met_vera`; 장치 작동(lg_saved 3개 모두)) · `data/maps/lightless_gaol.json:1804`
 - 바꿈: 대화 [lg_after](../04_Dialogue_Database/lg_after.md) — 시작 노드 갈림(vera)
 - 바꿈: 대화 [lg_after](../04_Dialogue_Database/lg_after.md) — 시작 노드 갈림(three)
 - 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 home_three (완료)
@@ -1192,12 +1192,12 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_havel` (조건 `lg_met_havel`; 장치 작동(lg_saved 6개 모두)) · `data/maps/lightless_gaol.json:1203`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_siena` (조건 `lg_met_siena` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 6개 모두)) · `data/maps/lightless_gaol.json:1226`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_pavel` (조건 `lg_met_pavel` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 6개 모두)) · `data/maps/lightless_gaol.json:1249`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_miro` (조건 `lg_met_miro`; 장치 작동(lg_saved 6개 모두)) · `data/maps/lightless_gaol.json:1272`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_dorna` (조건 `lg_met_dorna`; 장치 작동(lg_saved 6개 모두)) · `data/maps/lightless_gaol.json:1489`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_vera` (조건 `lg_met_vera`; 장치 작동(lg_saved 6개 모두)) · `data/maps/lightless_gaol.json:1874`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_havel` (조건 `lg_met_havel`; 장치 작동(lg_saved 6개 모두)) · `data/maps/lightless_gaol.json:1133`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_siena` (조건 `lg_met_siena` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 6개 모두)) · `data/maps/lightless_gaol.json:1156`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_pavel` (조건 `lg_met_pavel` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 6개 모두)) · `data/maps/lightless_gaol.json:1179`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_miro` (조건 `lg_met_miro`; 장치 작동(lg_saved 6개 모두)) · `data/maps/lightless_gaol.json:1202`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_dorna` (조건 `lg_met_dorna`; 장치 작동(lg_saved 6개 모두)) · `data/maps/lightless_gaol.json:1419`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_vera` (조건 `lg_met_vera`; 장치 작동(lg_saved 6개 모두)) · `data/maps/lightless_gaol.json:1804`
 - 바꿈: 대화 [lg_after](../04_Dialogue_Database/lg_after.md) — 시작 노드 갈림(six)
 - 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 home_six (완료)
 - 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 home_three (완료)(꺼져 있어야 함)
@@ -1206,8 +1206,8 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 압수품 선반 `seal_press` (살펴보기 성공) · `data/maps/lightless_gaol.json:1901`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 압수품 선반 `seal_press` (살펴보기 실패) · `data/maps/lightless_gaol.json:1901`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 압수품 선반 `seal_press` (살펴보기 성공) · `data/maps/lightless_gaol.json:1831`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 압수품 선반 `seal_press` (살펴보기 실패) · `data/maps/lightless_gaol.json:1831`
 - 바꿈: 대화 [lg_roen/write](../04_Dialogue_Database/lg_roen.md#node-write) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [nl_cornel/what2](../04_Dialogue_Database/nl_cornel.md#node-what2) 선택지 1 — 선택지 조건
 
@@ -1215,8 +1215,8 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 빈 감방의 벽 `cell_tally` (살펴보기 성공) · `data/maps/lightless_gaol.json:1354`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 빈 감방의 벽 `cell_tally` (살펴보기 실패) · `data/maps/lightless_gaol.json:1354`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 빈 감방의 벽 `cell_tally` (살펴보기 성공) · `data/maps/lightless_gaol.json:1284`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 빈 감방의 벽 `cell_tally` (살펴보기 실패) · `data/maps/lightless_gaol.json:1284`
 - 바꾸는 것 없음
 
 ## lg_sold
@@ -1294,15 +1294,15 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_1` (장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1683`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_2` (장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1701`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_3` (장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1719`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_4` (장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1737`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_5` (장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1755`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_6` (장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1773`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_7` (조건 `lg_key_seven`; 장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1791`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_8` (조건 `lg_wax_mold`; 장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1809`
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_9` (조건 `lg_taul_wire`; 장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1827`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_1` (장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1613`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_2` (장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1631`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_3` (장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1649`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_4` (장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1667`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_5` (장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1685`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_6` (장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1703`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_7` (조건 `lg_key_seven`; 장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1721`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_8` (조건 `lg_wax_mold`; 장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1739`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_9` (조건 `lg_taul_wire`; 장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1757`
 - 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 맵 변화 `lg_vault_open` — 맵 변화: unlock
 
 ## lg_vera_stayed
@@ -1342,7 +1342,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
-- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `water_valve` (장치 작동) · `data/maps/lightless_gaol.json:1857`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `water_valve` (장치 작동) · `data/maps/lightless_gaol.json:1787`
 - 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등지기 베라](../03_NPC_Database/lg_vera.md)(`vera`) — 인물·적 등장 조건
 - 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 물 밑의 죄수(`water_0`) — 인물·적 등장 조건
 - 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 물 밑의 죄수(`water_1`) — 인물·적 등장 조건
@@ -1370,9 +1370,9 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
-- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_black` (조건 꺼짐(`lm_vault_open`); 장치 작동 — 순서 틀림) · `data/maps/lent_market.json:1785`
-- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_red` (조건 꺼짐(`lm_vault_open`); 장치 작동 — 순서 틀림) · `data/maps/lent_market.json:1811`
-- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_white` (조건 꺼짐(`lm_vault_open`); 장치 작동 — 순서 틀림) · `data/maps/lent_market.json:1837`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_black` (조건 꺼짐(`lm_vault_open`); 장치 작동 — 순서 틀림) · `data/maps/lent_market.json:1678`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_red` (조건 꺼짐(`lm_vault_open`); 장치 작동 — 순서 틀림) · `data/maps/lent_market.json:1704`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_white` (조건 꺼짐(`lm_vault_open`); 장치 작동 — 순서 틀림) · `data/maps/lent_market.json:1730`
 - 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 저울 골렘(`vault_golem`) — 인물·적 등장 조건
 - 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 유리 사냥개(`vault_glass_0`) — 인물·적 등장 조건
 - 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 유리 사냥개(`vault_glass_1`) — 인물·적 등장 조건
@@ -1607,7 +1607,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
-- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `first_hour_stand` (장치 작동) · `data/maps/lent_market.json:1874`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `first_hour_stand` (장치 작동) · `data/maps/lent_market.json:1767`
 - 바꿈: 대화 [lm_ring_talk](../04_Dialogue_Database/lm_ring_talk.md) — 이어지는 장면 조건
 - 바꿈: 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 4 — 선택지 조건
@@ -1663,7 +1663,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 모래가 묻은 이정표 `lent_market_sign` (살펴보기 성공) · `data/maps/amber_fields.json:3491`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 모래가 묻은 이정표 `lent_market_sign` (살펴보기 성공) · `data/maps/amber_fields.json:2912`
 - 바꾸는 것 없음
 
 ## lm_heist_gift
@@ -1730,8 +1730,8 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 빚 장부 `debt_ledger` (살펴보기 성공) · `data/maps/lent_market.json:1905`
-- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 빚 장부 `debt_ledger` (살펴보기 실패) · `data/maps/lent_market.json:1905`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 빚 장부 `debt_ledger` (살펴보기 성공) · `data/maps/lent_market.json:1798`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 빚 장부 `debt_ledger` (살펴보기 실패) · `data/maps/lent_market.json:1798`
 - 바꿈: 대화 [lm_dariya/again](../04_Dialogue_Database/lm_dariya.md#node-again) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [lm_rally_talk/crowd](../04_Dialogue_Database/lm_rally_talk.md#node-crowd) 선택지 2 — 선택지 조건
 - 바꿈: 퀘스트 [빌린 하루](../05_Quest_Database/sq_borrowed_day.md) — 퀘스트 시작
@@ -1741,7 +1741,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 빌린 하루의 계약서 `lent_contract` (살펴보기 성공) · `data/maps/lent_market.json:1694`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 빌린 하루의 계약서 `lent_contract` (살펴보기 성공) · `data/maps/lent_market.json:1587`
 - 바꿈: 대화 [lm_rally_talk/crowd](../04_Dialogue_Database/lm_rally_talk.md#node-crowd) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [lm_salome/debt](../04_Dialogue_Database/lm_salome.md#node-debt) 선택지 2 — 선택지 조건
 - 바꿈: 퀘스트 [빌린 하루](../05_Quest_Database/sq_borrowed_day.md) — 퀘스트 단계 loop
@@ -2119,9 +2119,9 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_black` (조건 꺼짐(`lm_vault_open`); 장치 작동(순서 2.0/3.0번째)) · `data/maps/lent_market.json:1785`
-- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_red` (조건 꺼짐(`lm_vault_open`); 장치 작동(순서 3.0/3.0번째)) · `data/maps/lent_market.json:1811`
-- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_white` (조건 꺼짐(`lm_vault_open`); 장치 작동(순서 1.0/3.0번째)) · `data/maps/lent_market.json:1837`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_black` (조건 꺼짐(`lm_vault_open`); 장치 작동(순서 2.0/3.0번째)) · `data/maps/lent_market.json:1678`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_red` (조건 꺼짐(`lm_vault_open`); 장치 작동(순서 3.0/3.0번째)) · `data/maps/lent_market.json:1704`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_white` (조건 꺼짐(`lm_vault_open`); 장치 작동(순서 1.0/3.0번째)) · `data/maps/lent_market.json:1730`
 - 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_black` — 장치 사용 조건(꺼져 있어야 함)
 - 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_red` — 장치 사용 조건(꺼져 있어야 함)
 - 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_white` — 장치 사용 조건(꺼져 있어야 함)
@@ -2294,8 +2294,8 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_fire_a` (조건 `dead_ma_fire_a`; 맵 변화 연결(ma_brothers 2개 모두)) · `data/maps/memory_arena.json:577`
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_fire_b` (조건 `dead_ma_fire_b`; 맵 변화 연결(ma_brothers 2개 모두)) · `data/maps/memory_arena.json:578`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_fire_a` (조건 `dead_ma_fire_a`; 맵 변화 연결(ma_brothers 2개 모두)) · `data/maps/memory_arena.json:123`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_fire_b` (조건 `dead_ma_fire_b`; 맵 변화 연결(ma_brothers 2개 모두)) · `data/maps/memory_arena.json:124`
 - 바꿈: 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 2 — 선택지 조건
 - 바꿈: 대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 2 — 선택지 조건
 - 바꿈: 대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 2 — 선택지 조건
@@ -2407,14 +2407,14 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_white` (조건 `dead_ma_white`; 맵 변화 연결(ma_pages 3개 모두)) · `data/maps/memory_arena.json:521`
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_black` (조건 `dead_ma_black`; 맵 변화 연결(ma_pages 3개 모두)) · `data/maps/memory_arena.json:529`
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_green` (조건 `dead_ma_green`; 맵 변화 연결(ma_pages 3개 모두)) · `data/maps/memory_arena.json:537`
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_blue` (조건 `dead_ma_blue`; 맵 변화 연결(ma_pages 3개 모두)) · `data/maps/memory_arena.json:545`
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_red` (조건 `dead_ma_red`; 맵 변화 연결(ma_pages 3개 모두)) · `data/maps/memory_arena.json:553`
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_balor` (조건 `dead_ma_balor`; 맵 변화 연결(ma_pages 3개 모두)) · `data/maps/memory_arena.json:561`
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_pit` (조건 `dead_ma_pit`; 맵 변화 연결(ma_pages 3개 모두)) · `data/maps/memory_arena.json:569`
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `ma_fire_done` (조건 `ma_fire_done`; 맵 변화 연결(ma_pages 3개 모두)) · `data/maps/memory_arena.json:579`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_white` (조건 `dead_ma_white`; 맵 변화 연결(ma_pages 3개 모두)) · `data/maps/memory_arena.json:116`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_black` (조건 `dead_ma_black`; 맵 변화 연결(ma_pages 3개 모두)) · `data/maps/memory_arena.json:117`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_green` (조건 `dead_ma_green`; 맵 변화 연결(ma_pages 3개 모두)) · `data/maps/memory_arena.json:118`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_blue` (조건 `dead_ma_blue`; 맵 변화 연결(ma_pages 3개 모두)) · `data/maps/memory_arena.json:119`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_red` (조건 `dead_ma_red`; 맵 변화 연결(ma_pages 3개 모두)) · `data/maps/memory_arena.json:120`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_balor` (조건 `dead_ma_balor`; 맵 변화 연결(ma_pages 3개 모두)) · `data/maps/memory_arena.json:121`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_pit` (조건 `dead_ma_pit`; 맵 변화 연결(ma_pages 3개 모두)) · `data/maps/memory_arena.json:122`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `ma_fire_done` (조건 `ma_fire_done`; 맵 변화 연결(ma_pages 3개 모두)) · `data/maps/memory_arena.json:125`
 - 바꿈: 대화 [ma_eben/pick](../04_Dialogue_Database/ma_eben.md#node-pick) 선택지 5 — 선택지 조건
 - 바꿈: 대화 [ma_eben/pick](../04_Dialogue_Database/ma_eben.md#node-pick) 선택지 6 — 선택지 조건
 
@@ -2422,14 +2422,14 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_white` (조건 `dead_ma_white`; 맵 변화 연결(ma_pages 5개 모두)) · `data/maps/memory_arena.json:521`
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_black` (조건 `dead_ma_black`; 맵 변화 연결(ma_pages 5개 모두)) · `data/maps/memory_arena.json:529`
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_green` (조건 `dead_ma_green`; 맵 변화 연결(ma_pages 5개 모두)) · `data/maps/memory_arena.json:537`
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_blue` (조건 `dead_ma_blue`; 맵 변화 연결(ma_pages 5개 모두)) · `data/maps/memory_arena.json:545`
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_red` (조건 `dead_ma_red`; 맵 변화 연결(ma_pages 5개 모두)) · `data/maps/memory_arena.json:553`
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_balor` (조건 `dead_ma_balor`; 맵 변화 연결(ma_pages 5개 모두)) · `data/maps/memory_arena.json:561`
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_pit` (조건 `dead_ma_pit`; 맵 변화 연결(ma_pages 5개 모두)) · `data/maps/memory_arena.json:569`
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `ma_fire_done` (조건 `ma_fire_done`; 맵 변화 연결(ma_pages 5개 모두)) · `data/maps/memory_arena.json:579`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_white` (조건 `dead_ma_white`; 맵 변화 연결(ma_pages 5개 모두)) · `data/maps/memory_arena.json:116`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_black` (조건 `dead_ma_black`; 맵 변화 연결(ma_pages 5개 모두)) · `data/maps/memory_arena.json:117`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_green` (조건 `dead_ma_green`; 맵 변화 연결(ma_pages 5개 모두)) · `data/maps/memory_arena.json:118`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_blue` (조건 `dead_ma_blue`; 맵 변화 연결(ma_pages 5개 모두)) · `data/maps/memory_arena.json:119`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_red` (조건 `dead_ma_red`; 맵 변화 연결(ma_pages 5개 모두)) · `data/maps/memory_arena.json:120`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_balor` (조건 `dead_ma_balor`; 맵 변화 연결(ma_pages 5개 모두)) · `data/maps/memory_arena.json:121`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_pit` (조건 `dead_ma_pit`; 맵 변화 연결(ma_pages 5개 모두)) · `data/maps/memory_arena.json:122`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `ma_fire_done` (조건 `ma_fire_done`; 맵 변화 연결(ma_pages 5개 모두)) · `data/maps/memory_arena.json:125`
 - 바꿈: 대화 [ma_eben/pick](../04_Dialogue_Database/ma_eben.md#node-pick) 선택지 7 — 선택지 조건
 - 바꿈: 대화 [ma_eben/pick](../04_Dialogue_Database/ma_eben.md#node-pick) 선택지 8 — 선택지 조건
 
@@ -2437,14 +2437,14 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_white` (조건 `dead_ma_white`; 맵 변화 연결(ma_pages 8개 모두)) · `data/maps/memory_arena.json:521`
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_black` (조건 `dead_ma_black`; 맵 변화 연결(ma_pages 8개 모두)) · `data/maps/memory_arena.json:529`
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_green` (조건 `dead_ma_green`; 맵 변화 연결(ma_pages 8개 모두)) · `data/maps/memory_arena.json:537`
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_blue` (조건 `dead_ma_blue`; 맵 변화 연결(ma_pages 8개 모두)) · `data/maps/memory_arena.json:545`
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_red` (조건 `dead_ma_red`; 맵 변화 연결(ma_pages 8개 모두)) · `data/maps/memory_arena.json:553`
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_balor` (조건 `dead_ma_balor`; 맵 변화 연결(ma_pages 8개 모두)) · `data/maps/memory_arena.json:561`
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_pit` (조건 `dead_ma_pit`; 맵 변화 연결(ma_pages 8개 모두)) · `data/maps/memory_arena.json:569`
-- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `ma_fire_done` (조건 `ma_fire_done`; 맵 변화 연결(ma_pages 8개 모두)) · `data/maps/memory_arena.json:579`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_white` (조건 `dead_ma_white`; 맵 변화 연결(ma_pages 8개 모두)) · `data/maps/memory_arena.json:116`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_black` (조건 `dead_ma_black`; 맵 변화 연결(ma_pages 8개 모두)) · `data/maps/memory_arena.json:117`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_green` (조건 `dead_ma_green`; 맵 변화 연결(ma_pages 8개 모두)) · `data/maps/memory_arena.json:118`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_blue` (조건 `dead_ma_blue`; 맵 변화 연결(ma_pages 8개 모두)) · `data/maps/memory_arena.json:119`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_red` (조건 `dead_ma_red`; 맵 변화 연결(ma_pages 8개 모두)) · `data/maps/memory_arena.json:120`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_balor` (조건 `dead_ma_balor`; 맵 변화 연결(ma_pages 8개 모두)) · `data/maps/memory_arena.json:121`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_pit` (조건 `dead_ma_pit`; 맵 변화 연결(ma_pages 8개 모두)) · `data/maps/memory_arena.json:122`
+- 켬: [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `ma_fire_done` (조건 `ma_fire_done`; 맵 변화 연결(ma_pages 8개 모두)) · `data/maps/memory_arena.json:125`
 - 바꿈: 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 10 — 선택지 조건(꺼져 있어야 함)
 - 바꿈: 대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 1 — 선택지 조건
@@ -2695,8 +2695,8 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 정오의 단 `noon_altar` (살펴보기 성공) · `data/maps/noonhold.json:1449`
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 정오의 단 `noon_altar` (살펴보기 실패) · `data/maps/noonhold.json:1449`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 정오의 단 `noon_altar` (살펴보기 성공) · `data/maps/noonhold.json:541`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 정오의 단 `noon_altar` (살펴보기 실패) · `data/maps/noonhold.json:541`
 - 바꿈: 대화 [nh_harun/greet](../04_Dialogue_Database/nh_harun.md#node-greet) 선택지 2 — 선택지 조건
 - 바꿈: 대화 [nh_harun/count](../04_Dialogue_Database/nh_harun.md#node-count) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [nh_monk/greet](../04_Dialogue_Database/nh_monk.md#node-greet) 선택지 2 — 선택지 조건
@@ -2705,10 +2705,10 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 협곡에 쌓인 재 `gorge_ash` (살펴보기 성공) · `data/maps/noonhold.json:627`
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 협곡에 쌓인 재 `gorge_ash` (살펴보기 실패) · `data/maps/noonhold.json:627`
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 재 더미 `ash_heap` (살펴보기 성공) · `data/maps/noonhold.json:1561`
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 재 더미 `ash_heap` (살펴보기 실패) · `data/maps/noonhold.json:1561`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 협곡에 쌓인 재 `gorge_ash` (살펴보기 성공) · `data/maps/noonhold.json:96`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 협곡에 쌓인 재 `gorge_ash` (살펴보기 실패) · `data/maps/noonhold.json:96`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 재 더미 `ash_heap` (살펴보기 성공) · `data/maps/noonhold.json:543`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 재 더미 `ash_heap` (살펴보기 실패) · `data/maps/noonhold.json:543`
 - 바꿈: 대화 [nh_monk/greet](../04_Dialogue_Database/nh_monk.md#node-greet) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [nh_monk/greet](../04_Dialogue_Database/nh_monk.md#node-greet) 선택지 2 — 선택지 조건
 - 바꿈: 대화 [nh_yol/greet](../04_Dialogue_Database/nh_yol.md#node-greet) 선택지 2 — 선택지 조건
@@ -2729,7 +2729,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `bait_stake` (조건 `nh_bait_known` 그리고 꺼짐(`nh_wyvern_slain`) 그리고 꺼짐(`nh_wyvern_left`); 장치 작동) · `data/maps/noonhold.json:534`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `bait_stake` (조건 `nh_bait_known` 그리고 꺼짐(`nh_wyvern_slain`) 그리고 꺼짐(`nh_wyvern_left`); 장치 작동) · `data/maps/noonhold.json:83`
 - 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [벼랑의 푸른 어미](../03_NPC_Database/noonhold__wyvern_mother.md)(`wyvern_mother`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 벼랑의 푸른 어미(`wyvern_baited`) — 인물·적 등장 조건
 - 바꿈: 퀘스트 [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) — 퀘스트 단계 lured
@@ -2740,10 +2740,10 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 피 묻은 벼랑길 `blood_steps` (살펴보기 성공) · `data/maps/noonhold.json:643`
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 피 묻은 벼랑길 `blood_steps` (살펴보기 실패) · `data/maps/noonhold.json:643`
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 부러진 활 `broken_bow` (살펴보기 성공) · `data/maps/noonhold.json:659`
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 부러진 활 `broken_bow` (살펴보기 실패) · `data/maps/noonhold.json:659`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 피 묻은 벼랑길 `blood_steps` (살펴보기 성공) · `data/maps/noonhold.json:97`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 피 묻은 벼랑길 `blood_steps` (살펴보기 실패) · `data/maps/noonhold.json:97`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 부러진 활 `broken_bow` (살펴보기 성공) · `data/maps/noonhold.json:98`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 부러진 활 `broken_bow` (살펴보기 실패) · `data/maps/noonhold.json:98`
 - 바꿈: 퀘스트 [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) — 퀘스트 시작
 - 바꿈: 퀘스트 [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) — 퀘스트 단계 trail
 
@@ -2782,8 +2782,8 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 빈 둥지 `nest_scrape` (살펴보기 성공) · `data/maps/noonhold.json:675`
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 빈 둥지 `nest_scrape` (살펴보기 실패) · `data/maps/noonhold.json:675`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 빈 둥지 `nest_scrape` (살펴보기 성공) · `data/maps/noonhold.json:99`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 빈 둥지 `nest_scrape` (살펴보기 실패) · `data/maps/noonhold.json:99`
 - 바꿈: 대화 [nh_gert/before](../04_Dialogue_Database/nh_gert.md#node-before) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [nh_gert/again](../04_Dialogue_Database/nh_gert.md#node-again) 선택지 1 — 선택지 조건
 - 바꿈: 퀘스트 [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) — 퀘스트 시작
@@ -2796,7 +2796,7 @@
 - 켬: 대화 [nh_gav/mark](../04_Dialogue_Database/nh_gav.md#node-mark) 선택지 2 「(안으로 든다)」 · `data/dialogues/nh_gav.json:12`
 - 켬: 대화 [nh_gav/cured](../04_Dialogue_Database/nh_gav.md#node-cured) 선택지 1 「(안으로 든다)」 · `data/dialogues/nh_gav.json:13`
 - 켬: 대화 [nh_gav/pass](../04_Dialogue_Database/nh_gav.md#node-pass) 선택지 1 「(지나간다)」 (설득(매력) DC 13 성공) · `data/dialogues/nh_gav.json:15`
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [문지기 수사 가브](../03_NPC_Database/gav.md)(`gav`) (조건 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`); `gav` 죽음(death_flags)) · `data/maps/noonhold.json:181`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [문지기 수사 가브](../03_NPC_Database/gav.md)(`gav`) (조건 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`); `gav` 죽음(death_flags)) · `data/maps/noonhold.json:38`
 - 바꿈: 대화 [nh_gav](../04_Dialogue_Database/nh_gav.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 바꿈: 대화 [nh_gav](../04_Dialogue_Database/nh_gav.md) — 시작 노드 갈림(again)
 
@@ -2821,7 +2821,7 @@
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
 - 켬: 대화 [nh_harun/yield](../04_Dialogue_Database/nh_harun.md#node-yield) 선택지 1 「(일으켜 세워 데리고 나간다)」 (조건 `nh_altar_hands` 그리고 `nh_register`; 설득(매력) DC 14 성공) · `data/dialogues/nh_harun.json:34`
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장 하룬 벨](../03_NPC_Database/harun_vell.md)(`abbot_harun`) (조건 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`); `abbot_harun` 죽음(death_flags)) · `data/maps/noonhold.json:259`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장 하룬 벨](../03_NPC_Database/harun_vell.md)(`abbot_harun`) (조건 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`); `abbot_harun` 죽음(death_flags)) · `data/maps/noonhold.json:46`
 - 바꿈: 대화 [nh_harun](../04_Dialogue_Database/nh_harun.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 바꿈: 대화 [nh_harun](../04_Dialogue_Database/nh_harun.md) — 대화 뒤 한마디 조건(iren)
 - 바꿈: 대화 [nh_yol/greet](../04_Dialogue_Database/nh_yol.md#node-greet) 선택지 4 — 선택지 조건
@@ -2855,7 +2855,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side_fight
 
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장 하룬 벨](../03_NPC_Database/harun_vell.md)(`abbot_harun`) (조건 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`); `abbot_harun` 죽음(death_flags)) · `data/maps/noonhold.json:259`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장 하룬 벨](../03_NPC_Database/harun_vell.md)(`abbot_harun`) (조건 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`); `abbot_harun` 죽음(death_flags)) · `data/maps/noonhold.json:46`
 - 바꿈: 대화 [nh_edwin_after](../04_Dialogue_Database/nh_edwin_after.md) — 시작 노드 갈림(b)
 - 바꿈: 퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md) — 퀘스트 단계 slain
 
@@ -2871,7 +2871,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `egg_cradle` (장치 작동) · `data/maps/noonhold.json:1283`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `egg_cradle` (장치 작동) · `data/maps/noonhold.json:495`
 - 바꿈: 대화 [nh_wyvern/greet](../04_Dialogue_Database/nh_wyvern.md#node-greet) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [nh_wyvern/greet](../04_Dialogue_Database/nh_wyvern.md#node-greet) 선택지 2 — 선택지 조건
 - 바꿈: 퀘스트 [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) — 퀘스트 시작
@@ -2881,7 +2881,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 해를 새긴 이정표 `noon_milestone` (살펴보기 성공) · `data/maps/ember_road.json:1226`
+- 켬: [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 해를 새긴 이정표 `noon_milestone` (살펴보기 성공) · `data/maps/ember_road.json:993`
 - 바꿈: 퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 시작
 
 ## nh_hesta_lie
@@ -2931,7 +2931,7 @@
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
 - 켬: 대화 [nh_edwin_noon/smash](../04_Dialogue_Database/nh_edwin_noon.md#node-smash) 선택지 1 「(조각 하나를 집는다)」 · `data/dialogues/nh_edwin_noon.json:12`
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `noon_great_mirror` (조건 `nh_harun_down` 그리고 `dead_edwin_sorel` 그리고 꺼짐(`nh_mirrors_dark`); 장치 작동) · `data/maps/noonhold.json:1429`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `noon_great_mirror` (조건 `nh_harun_down` 그리고 `dead_edwin_sorel` 그리고 꺼짐(`nh_mirrors_dark`); 장치 작동) · `data/maps/noonhold.json:539`
 - 바꿈: 대화 [nh_monk](../04_Dialogue_Database/nh_monk.md) — 시작 노드 갈림(dusk)
 - 바꿈: 대화 [nh_nona](../04_Dialogue_Database/nh_nona.md) — 시작 노드 갈림(dark)
 - 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [사냥꾼 게르트](../03_NPC_Database/nh_gert.md)(`gert_back`) — 인물·적 등장 조건
@@ -2957,13 +2957,13 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `mirror_rooster` (장치 작동(순서 1.0/7.0번째)) · `data/maps/noonhold.json:330`
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `mirror_dew` (장치 작동(순서 2.0/7.0번째)) · `data/maps/noonhold.json:356`
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `mirror_plough` (장치 작동(순서 3.0/7.0번째)) · `data/maps/noonhold.json:382`
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `mirror_well` (장치 작동(순서 4.0/7.0번째)) · `data/maps/noonhold.json:408`
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `mirror_roof` (장치 작동(순서 5.0/7.0번째)) · `data/maps/noonhold.json:434`
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `mirror_shade` (장치 작동(순서 6.0/7.0번째)) · `data/maps/noonhold.json:460`
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `mirror_bell` (장치 작동(순서 7.0/7.0번째)) · `data/maps/noonhold.json:486`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `mirror_rooster` (장치 작동(순서 1.0/7.0번째)) · `data/maps/noonhold.json:74`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `mirror_dew` (장치 작동(순서 2.0/7.0번째)) · `data/maps/noonhold.json:75`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `mirror_plough` (장치 작동(순서 3.0/7.0번째)) · `data/maps/noonhold.json:76`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `mirror_well` (장치 작동(순서 4.0/7.0번째)) · `data/maps/noonhold.json:77`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `mirror_roof` (장치 작동(순서 5.0/7.0번째)) · `data/maps/noonhold.json:78`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `mirror_shade` (장치 작동(순서 6.0/7.0번째)) · `data/maps/noonhold.json:79`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `mirror_bell` (장치 작동(순서 7.0/7.0번째)) · `data/maps/noonhold.json:80`
 - 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md) 맵 변화 `nh_mirrors_aligned` — 맵 변화: unlock
 
 ## nh_mirrors_bright
@@ -3027,7 +3027,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 강론대의 두루마리 `nave_sermon` (살펴보기 성공) · `data/maps/noonhold.json:1202`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 강론대의 두루마리 `nave_sermon` (살펴보기 성공) · `data/maps/noonhold.json:448`
 - 바꿈: 퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md) — 퀘스트 시작
 - 바꿈: 퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md) — 퀘스트 단계 sermon
 
@@ -3035,8 +3035,8 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 순례 명부 `pilgrim_register` (살펴보기 성공) · `data/maps/noonhold.json:1303`
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 순례 명부 `pilgrim_register` (살펴보기 실패) · `data/maps/noonhold.json:1303`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 순례 명부 `pilgrim_register` (살펴보기 성공) · `data/maps/noonhold.json:498`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 순례 명부 `pilgrim_register` (살펴보기 실패) · `data/maps/noonhold.json:498`
 - 바꿈: 대화 [nh_harun/greet](../04_Dialogue_Database/nh_harun.md#node-greet) 선택지 2 — 선택지 조건
 - 바꿈: 대화 [nh_harun/count](../04_Dialogue_Database/nh_harun.md#node-count) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [nh_monk/greet](../04_Dialogue_Database/nh_monk.md#node-greet) 선택지 1 — 선택지 조건
@@ -3049,16 +3049,16 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 신발 선반 `shoe_shelf` (살펴보기 성공) · `data/maps/noonhold.json:1325`
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 신발 선반 `shoe_shelf` (살펴보기 실패) · `data/maps/noonhold.json:1325`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 신발 선반 `shoe_shelf` (살펴보기 성공) · `data/maps/noonhold.json:499`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 신발 선반 `shoe_shelf` (살펴보기 실패) · `data/maps/noonhold.json:499`
 - 바꾸는 것 없음
 
 ## nh_shoes_stair
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 계단에 놓인 신발 `stair_shoes` (살펴보기 성공) · `data/maps/noonhold.json:591`
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 계단에 놓인 신발 `stair_shoes` (살펴보기 실패) · `data/maps/noonhold.json:591`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 계단에 놓인 신발 `stair_shoes` (살펴보기 성공) · `data/maps/noonhold.json:94`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 계단에 놓인 신발 `stair_shoes` (살펴보기 실패) · `data/maps/noonhold.json:94`
 - 바꿈: 대화 [nh_gav/greet](../04_Dialogue_Database/nh_gav.md#node-greet) 선택지 3 — 선택지 조건
 - 바꿈: 퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 시작
 - 바꿈: 퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 단계 shoes
@@ -3081,8 +3081,8 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
 
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [벼랑의 푸른 어미](../03_NPC_Database/noonhold__wyvern_mother.md)(`wyvern_mother`) (조건 꺼짐(`nh_bait_set`) 그리고 꺼짐(`nh_wyvern_left`); `wyvern_mother` 죽음(death_flags)) · `data/maps/noonhold.json:306`
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 벼랑의 푸른 어미(`wyvern_baited`) (조건 `nh_bait_set` 그리고 꺼짐(`nh_wyvern_left`); `wyvern_baited` 죽음(death_flags)) · `data/maps/noonhold.json:315`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [벼랑의 푸른 어미](../03_NPC_Database/noonhold__wyvern_mother.md)(`wyvern_mother`) (조건 꺼짐(`nh_bait_set`) 그리고 꺼짐(`nh_wyvern_left`); `wyvern_mother` 죽음(death_flags)) · `data/maps/noonhold.json:59`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 벼랑의 푸른 어미(`wyvern_baited`) (조건 `nh_bait_set` 그리고 꺼짐(`nh_wyvern_left`); `wyvern_baited` 죽음(death_flags)) · `data/maps/noonhold.json:60`
 - 바꿈: 대화 [nh_gert](../04_Dialogue_Database/nh_gert.md) — 시작 노드 갈림(slain)
 - 바꿈: 대화 [nh_wyvern](../04_Dialogue_Database/nh_wyvern.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `bait_stake` — 장치 사용 조건(꺼져 있어야 함)
@@ -3674,7 +3674,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 살펴보기 열린 지하 계단 `library_stair_look` (살펴보기 성공) · `data/maps/calledan.json:4685`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 살펴보기 열린 지하 계단 `library_stair_look` (살펴보기 성공) · `data/maps/calledan.json:1437`
 - 바꾸는 것 없음
 
 ## nl_void

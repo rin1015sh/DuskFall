@@ -92,6 +92,16 @@ keys={}; rows=[[' ']*W for _ in range(H)]; A='ABCDEFGHIJKLMNOPQRSTUWXYZabcdefghi
 for (x,y) in V: rows[y][x]='v'
 for (x,y),h in hm.items():
     k=(h,fl[(x,y)]); keys.setdefault(k,A[len(keys)]); rows[y][x]=keys[k]
+# 북동 용암 골의 양쪽 턱: 곧은 변을 바위 코로 깨뜨린다(2026-12-28)
+def juts(rows):
+    for y,(w,e) in enumerate([(0,0),(0,1),(1,2),(2,3),(2,3),(1,2),(0,1),(1,0),(2,0),(3,1),(2,2),(1,3),(1,2),(0,1),(0,0)]):
+        r=list(rows[y]); xs=[x for x in range(82,110) if r[x]=='v']
+        if not xs: continue
+        a,b=min(x for x in xs if x>=84),max(xs)
+        for k in range(w): r[a+k]=r[a-1]
+        for k in range(e): r[b-k]=r[b+1]
+        rows[y]=r if isinstance(rows[y],list) else ''.join(r)
+juts(rows)
 leg={"v":{"material":"stone","floor":"void","height":0,"clear":True,"flags":["impassable"]}}
 for (h,f),k in keys.items(): leg[k]={"material":MAT[f],"floor":f,"height":h,"clear":True,**({"flags":["wall"],"floor":"ground_rock"} if f=='peak' else {})}
 mask={"type":"mask","note_ko":TAG+" 낭떠러지·벼랑길·돌다리·칼날 능선·바위 비탈(tools/maps/ember_pass.py가 만든다)","rows":[''.join(r) for r in rows],"legend":leg}

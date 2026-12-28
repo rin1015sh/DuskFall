@@ -127,8 +127,8 @@ flowchart TD
 
 조건: 깃발 `ma_fire_done`
 
-- [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_fire_a` (조건 `dead_ma_fire_a`; 맵 변화 연결(ma_brothers 2개 모두)) → [`ma_fire_done`](../10_World_State_and_Flags/flags_klmn.md#ma_fire_done) · `data/maps/memory_arena.json:577`
-- [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_fire_b` (조건 `dead_ma_fire_b`; 맵 변화 연결(ma_brothers 2개 모두)) → [`ma_fire_done`](../10_World_State_and_Flags/flags_klmn.md#ma_fire_done) · `data/maps/memory_arena.json:578`
+- [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_fire_a` (조건 `dead_ma_fire_a`; 맵 변화 연결(ma_brothers 2개 모두)) → [`ma_fire_done`](../10_World_State_and_Flags/flags_klmn.md#ma_fire_done) · `data/maps/memory_arena.json:123`
+- [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_fire_b` (조건 `dead_ma_fire_b`; 맵 변화 연결(ma_brothers 2개 모두)) → [`ma_fire_done`](../10_World_State_and_Flags/flags_klmn.md#ma_fire_done) · `data/maps/memory_arena.json:124`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ### white
@@ -139,7 +139,7 @@ flowchart TD
 
 조건: 깃발 `dead_ma_white`
 
-- [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [긴 겨울](../03_NPC_Database/ma_white.md)(`ma_white`) (조건 `ma_call_white` 그리고 꺼짐(`dead_ma_white`); `ma_white` 죽음) → [`dead_ma_white`](../10_World_State_and_Flags/flags_def.md#dead_ma_white) · `data/maps/memory_arena.json:85`
+- [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [긴 겨울](../03_NPC_Database/ma_white.md)(`ma_white`) (조건 `ma_call_white` 그리고 꺼짐(`dead_ma_white`); `ma_white` 죽음) → [`dead_ma_white`](../10_World_State_and_Flags/flags_def.md#dead_ma_white) · `data/maps/memory_arena.json:23`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ### black
@@ -150,7 +150,7 @@ flowchart TD
 
 조건: 깃발 `dead_ma_black`
 
-- [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [늪의 어머니](../03_NPC_Database/ma_black.md)(`ma_black`) (조건 `ma_call_black` 그리고 꺼짐(`dead_ma_black`); `ma_black` 죽음) → [`dead_ma_black`](../10_World_State_and_Flags/flags_def.md#dead_ma_black) · `data/maps/memory_arena.json:95`
+- [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [늪의 어머니](../03_NPC_Database/ma_black.md)(`ma_black`) (조건 `ma_call_black` 그리고 꺼짐(`dead_ma_black`); `ma_black` 죽음) → [`dead_ma_black`](../10_World_State_and_Flags/flags_def.md#dead_ma_black) · `data/maps/memory_arena.json:24`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ### green
@@ -161,7 +161,7 @@ flowchart TD
 
 조건: 깃발 `dead_ma_green`
 
-- [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [거짓말하는 숲](../03_NPC_Database/ma_green.md)(`ma_green`) (조건 `ma_call_green` 그리고 꺼짐(`dead_ma_green`); `ma_green` 죽음) → [`dead_ma_green`](../10_World_State_and_Flags/flags_def.md#dead_ma_green) · `data/maps/memory_arena.json:105`
+- [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [거짓말하는 숲](../03_NPC_Database/ma_green.md)(`ma_green`) (조건 `ma_call_green` 그리고 꺼짐(`dead_ma_green`); `ma_green` 죽음) → [`dead_ma_green`](../10_World_State_and_Flags/flags_def.md#dead_ma_green) · `data/maps/memory_arena.json:25`
 
 ### blue
 
@@ -171,7 +171,7 @@ flowchart TD
 
 조건: 깃발 `dead_ma_blue`
 
-- [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [모래 위의 천둥](../03_NPC_Database/ma_blue.md)(`ma_blue`) (조건 `ma_call_blue` 그리고 꺼짐(`dead_ma_blue`); `ma_blue` 죽음) → [`dead_ma_blue`](../10_World_State_and_Flags/flags_def.md#dead_ma_blue) · `data/maps/memory_arena.json:115`
+- [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [모래 위의 천둥](../03_NPC_Database/ma_blue.md)(`ma_blue`) (조건 `ma_call_blue` 그리고 꺼짐(`dead_ma_blue`); `ma_blue` 죽음) → [`dead_ma_blue`](../10_World_State_and_Flags/flags_def.md#dead_ma_blue) · `data/maps/memory_arena.json:26`
 
 ### red
 
@@ -181,7 +181,7 @@ flowchart TD
 
 조건: 깃발 `dead_ma_red`
 
-- [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [성을 먹은 불](../03_NPC_Database/ma_red.md)(`ma_red`) (조건 `ma_call_red` 그리고 꺼짐(`dead_ma_red`); `ma_red` 죽음) → [`dead_ma_red`](../10_World_State_and_Flags/flags_def.md#dead_ma_red) · `data/maps/memory_arena.json:125`
+- [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [성을 먹은 불](../03_NPC_Database/ma_red.md)(`ma_red`) (조건 `ma_call_red` 그리고 꺼짐(`dead_ma_red`); `ma_red` 죽음) → [`dead_ma_red`](../10_World_State_and_Flags/flags_def.md#dead_ma_red) · `data/maps/memory_arena.json:27`
 
 ### balor
 
@@ -191,7 +191,7 @@ flowchart TD
 
 조건: 깃발 `dead_ma_balor`
 
-- [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [재의 왕자](../03_NPC_Database/ma_balor.md)(`ma_balor`) (조건 `ma_call_balor` 그리고 꺼짐(`dead_ma_balor`); `ma_balor` 죽음) → [`dead_ma_balor`](../10_World_State_and_Flags/flags_def.md#dead_ma_balor) · `data/maps/memory_arena.json:135`
+- [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [재의 왕자](../03_NPC_Database/ma_balor.md)(`ma_balor`) (조건 `ma_call_balor` 그리고 꺼짐(`dead_ma_balor`); `ma_balor` 죽음) → [`dead_ma_balor`](../10_World_State_and_Flags/flags_def.md#dead_ma_balor) · `data/maps/memory_arena.json:28`
 
 ### pit
 
@@ -201,7 +201,7 @@ flowchart TD
 
 조건: 깃발 `dead_ma_pit`
 
-- [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [계약을 쓴 자](../03_NPC_Database/ma_pit.md)(`ma_pit`) (조건 `ma_call_pit` 그리고 꺼짐(`dead_ma_pit`); `ma_pit` 죽음) → [`dead_ma_pit`](../10_World_State_and_Flags/flags_def.md#dead_ma_pit) · `data/maps/memory_arena.json:145`
+- [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [계약을 쓴 자](../03_NPC_Database/ma_pit.md)(`ma_pit`) (조건 `ma_call_pit` 그리고 꺼짐(`dead_ma_pit`); `ma_pit` 죽음) → [`dead_ma_pit`](../10_World_State_and_Flags/flags_def.md#dead_ma_pit) · `data/maps/memory_arena.json:29`
 
 ### blank
 
@@ -211,14 +211,14 @@ flowchart TD
 
 조건: 깃발 `ma_won_8`
 
-- [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_white` (조건 `dead_ma_white`; 맵 변화 연결(ma_pages 8개 모두)) → [`ma_won_8`](../10_World_State_and_Flags/flags_klmn.md#ma_won_8) · `data/maps/memory_arena.json:521`
-- [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_black` (조건 `dead_ma_black`; 맵 변화 연결(ma_pages 8개 모두)) → [`ma_won_8`](../10_World_State_and_Flags/flags_klmn.md#ma_won_8) · `data/maps/memory_arena.json:529`
-- [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_green` (조건 `dead_ma_green`; 맵 변화 연결(ma_pages 8개 모두)) → [`ma_won_8`](../10_World_State_and_Flags/flags_klmn.md#ma_won_8) · `data/maps/memory_arena.json:537`
-- [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_blue` (조건 `dead_ma_blue`; 맵 변화 연결(ma_pages 8개 모두)) → [`ma_won_8`](../10_World_State_and_Flags/flags_klmn.md#ma_won_8) · `data/maps/memory_arena.json:545`
-- [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_red` (조건 `dead_ma_red`; 맵 변화 연결(ma_pages 8개 모두)) → [`ma_won_8`](../10_World_State_and_Flags/flags_klmn.md#ma_won_8) · `data/maps/memory_arena.json:553`
-- [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_balor` (조건 `dead_ma_balor`; 맵 변화 연결(ma_pages 8개 모두)) → [`ma_won_8`](../10_World_State_and_Flags/flags_klmn.md#ma_won_8) · `data/maps/memory_arena.json:561`
-- [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_pit` (조건 `dead_ma_pit`; 맵 변화 연결(ma_pages 8개 모두)) → [`ma_won_8`](../10_World_State_and_Flags/flags_klmn.md#ma_won_8) · `data/maps/memory_arena.json:569`
-- [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `ma_fire_done` (조건 `ma_fire_done`; 맵 변화 연결(ma_pages 8개 모두)) → [`ma_won_8`](../10_World_State_and_Flags/flags_klmn.md#ma_won_8) · `data/maps/memory_arena.json:579`
+- [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_white` (조건 `dead_ma_white`; 맵 변화 연결(ma_pages 8개 모두)) → [`ma_won_8`](../10_World_State_and_Flags/flags_klmn.md#ma_won_8) · `data/maps/memory_arena.json:116`
+- [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_black` (조건 `dead_ma_black`; 맵 변화 연결(ma_pages 8개 모두)) → [`ma_won_8`](../10_World_State_and_Flags/flags_klmn.md#ma_won_8) · `data/maps/memory_arena.json:117`
+- [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_green` (조건 `dead_ma_green`; 맵 변화 연결(ma_pages 8개 모두)) → [`ma_won_8`](../10_World_State_and_Flags/flags_klmn.md#ma_won_8) · `data/maps/memory_arena.json:118`
+- [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_blue` (조건 `dead_ma_blue`; 맵 변화 연결(ma_pages 8개 모두)) → [`ma_won_8`](../10_World_State_and_Flags/flags_klmn.md#ma_won_8) · `data/maps/memory_arena.json:119`
+- [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_red` (조건 `dead_ma_red`; 맵 변화 연결(ma_pages 8개 모두)) → [`ma_won_8`](../10_World_State_and_Flags/flags_klmn.md#ma_won_8) · `data/maps/memory_arena.json:120`
+- [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_balor` (조건 `dead_ma_balor`; 맵 변화 연결(ma_pages 8개 모두)) → [`ma_won_8`](../10_World_State_and_Flags/flags_klmn.md#ma_won_8) · `data/maps/memory_arena.json:121`
+- [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_pit` (조건 `dead_ma_pit`; 맵 변화 연결(ma_pages 8개 모두)) → [`ma_won_8`](../10_World_State_and_Flags/flags_klmn.md#ma_won_8) · `data/maps/memory_arena.json:122`
+- [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `ma_fire_done` (조건 `ma_fire_done`; 맵 변화 연결(ma_pages 8개 모두)) → [`ma_won_8`](../10_World_State_and_Flags/flags_klmn.md#ma_won_8) · `data/maps/memory_arena.json:125`
 
 ### wrote — 완료
 
@@ -250,7 +250,7 @@ flowchart TD
 
 조건: 깃발 `dead_ma_eben`
 
-- [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`) (조건 (`dead_ma_fire_a` 또는 꺼짐(`ma_call_fire`)) 그리고 (`dead_ma_fire_b` 또는 꺼짐(`ma_call_fire`)) 그리고 (`dead_ma_white` 또는 꺼짐(`ma_call_white`)) 그리고 (`dead_ma_black` 또는 꺼짐(`ma_call_black`)) 그리고 (`dead_ma_green` 또는 꺼짐(`ma_call_green`)) 그리고 (`dead_ma_blue` 또는 꺼짐(`ma_call_blue`)) 그리고 (`dead_ma_red` 또는 꺼짐(`ma_call_red`)) 그리고 (`dead_ma_balor` 또는 꺼짐(`ma_call_balor`)) 그리고 (`dead_ma_pit` 또는 꺼짐(`ma_call_pit`)) 그리고 꺼짐(`ma_wrote`) 그리고 꺼짐(`dead_ma_eben`); `ma_eben` 죽음) → [`dead_ma_eben`](../10_World_State_and_Flags/flags_def.md#dead_ma_eben) · `data/maps/memory_arena.json:155`
+- [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`) (조건 (`dead_ma_fire_a` 또는 꺼짐(`ma_call_fire`)) 그리고 (`dead_ma_fire_b` 또는 꺼짐(`ma_call_fire`)) 그리고 (`dead_ma_white` 또는 꺼짐(`ma_call_white`)) 그리고 (`dead_ma_black` 또는 꺼짐(`ma_call_black`)) 그리고 (`dead_ma_green` 또는 꺼짐(`ma_call_green`)) 그리고 (`dead_ma_blue` 또는 꺼짐(`ma_call_blue`)) 그리고 (`dead_ma_red` 또는 꺼짐(`ma_call_red`)) 그리고 (`dead_ma_balor` 또는 꺼짐(`ma_call_balor`)) 그리고 (`dead_ma_pit` 또는 꺼짐(`ma_call_pit`)) 그리고 꺼짐(`ma_wrote`) 그리고 꺼짐(`dead_ma_eben`); `ma_eben` 죽음) → [`dead_ma_eben`](../10_World_State_and_Flags/flags_def.md#dead_ma_eben) · `data/maps/memory_arena.json:30`
 
 ## 닫히는 조건
 

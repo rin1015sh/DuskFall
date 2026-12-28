@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [해시계탑](../02_World_and_Maps/gnomon.md)의 [마렌](../03_NPC_Database/maren.md)에게 말 걸기(칸 183,15) | 꺼짐(`maren_freed`) | `data/maps/gnomon.json:837` |
+| [해시계탑](../02_World_and_Maps/gnomon.md)의 [마렌](../03_NPC_Database/maren.md)에게 말 걸기(칸 183,15) | 꺼짐(`maren_freed`) | `data/maps/gnomon.json:861` |
 | 구역 진입: [해시계탑](../02_World_and_Maps/gnomon.md) 구역 「계산의 방」(`calc_chamber`) · 필요한 인물 `maren` | 꺼짐(`isern_reversed_calc`) 그리고 꺼짐(`isern_took_heir`) 그리고 꺼짐(`isern_fled_with_maren`) | `data/dialogues/isern_maren.json:5` |
 
 ## 시작 노드

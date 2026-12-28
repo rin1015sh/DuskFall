@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 68,95 | `hada` | 중립 | `tc_rebels_free` | [hada_march](../04_Dialogue_Database/hada_march.md) | `data/maps/vartan_march.json:549` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 68,95 | `hada` | 중립 | `tc_rebels_free` | [hada_march](../04_Dialogue_Database/hada_march.md) | `data/maps/vartan_march.json:40` |
 
 겉모습: 인형 설정 `{"accent": "#8a4a30", "hair": "#2e241c", "hair_style": "hair_bun", "outfit_parts": ["shawl"], "skin": "#a87850", "tunic": "#5a5048", "weapon": "club"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

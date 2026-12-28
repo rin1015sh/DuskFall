@@ -82,12 +82,12 @@ flowchart TD
 
 **`sw_loop_broken`**
 
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `starheart` (물체 부숨) · `data/maps/starwreck.json:589`
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_table` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 1.0/4.0번째)) · `data/maps/starwreck.json:728`
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_heart` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 4.0/4.0번째)) · `data/maps/starwreck.json:745`
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `loop_cut` (조건 `sw_loop_math` 그리고 꺼짐(`sw_loop_broken`); 장치 작동) · `data/maps/starwreck.json:771`
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_bell` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 2.0/4.0번째)) · `data/maps/starwreck.json:891`
-- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_sail` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 3.0/4.0번째)) · `data/maps/starwreck.json:908`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `starheart` (물체 부숨) · `data/maps/starwreck.json:338`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_table` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 1.0/4.0번째)) · `data/maps/starwreck.json:338`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_heart` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 4.0/4.0번째)) · `data/maps/starwreck.json:338`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `loop_cut` (조건 `sw_loop_math` 그리고 꺼짐(`sw_loop_broken`); 장치 작동) · `data/maps/starwreck.json:338`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_bell` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 2.0/4.0번째)) · `data/maps/starwreck.json:338`
+- [별배 무덤](../02_World_and_Maps/starwreck.md) 물체·장치 `hour_sail` (조건 꺼짐(`sw_loop_broken`); 장치 작동(순서 3.0/4.0번째)) · `data/maps/starwreck.json:338`
 
 ## 단계와 풀이 길
 

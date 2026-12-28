@@ -111,7 +111,7 @@
 - [recruit_isern](../../04_Dialogue_Database/recruit_isern.md): 7번 「뭘 그렇게 읽고 있어요?」 → 1번 「그 석 줄, 어디로 갔을까요?」 → 1번 「찾으면 같이 가 주는 거예요?」 → 1번 「(다른 걸 묻는다)」 → 10번 「처음 보는 글자를 참 잘 읽으시네요.」 → 1번 「(다른 걸 묻는다)」 → 12번 「그림자째로 비켜 드릴게요.」 ⇒ `isern_asked`
 - [recruit_bruna](../../04_Dialogue_Database/recruit_bruna.md): 1번 「치유사를 찾고 있어요. 이 손등의 낙인 때문에.」 → 1번 「방금 소매 내렸죠. 거기도 있는 거예요?」 → 1번 「사제도 못 고치면, 누구한테 가야 해요?」 → 2번 「거긴 나중에요. 당신은 오늘 밤이 급해 보여요.」 → 3번 「무덤 일은 무덤지기가 알아서 해요.」 ⇒ `bruna_met`, `knows_dusk_handprint`, `heard_house_rumor`
 
-### 캠프
+### 숲속 캠프
 
 - [dream_garden_1](../../04_Dialogue_Database/dream_garden_1.md): 1번 「여기가 어디예요?」 → 1번 「(다른 걸 묻는다)」 → 2번 「날 기다린 것처럼 말하네요. 누구세요?」 → 1번 「(다른 걸 묻는다)」 → 3번 「내 손에 이거, 당신이 한 거예요?」 → 3번 「공짜로 주는 것치고는 너무 다정한데요. 대가는요?」 → 1번 「(그래도 손을 잡는다)」 ⇒ `mark_spread_1`, `dream1_seen`
 
@@ -129,7 +129,7 @@
 - [kiln_couple](../../04_Dialogue_Database/kiln_couple.md): 1번 「손등을 보고도 주네요.」 → 1번 「…그럼 염치없이 한 잔만 더요.」 → 2번 「이 앞길은 어때요? 조심할 거라도 있어요?」 → 1번 「바위 위에 누가 있군요.」 → 1번 「우리한테 왜 알려 줘요? 그 애들도 손님인데.」 → 1번 「그 바위, 얼마나 단단해요?」 → 2번 「못 들은 걸로 할게요.」 ⇒ `ember_warned`, `kiln_message`
 - [recruit_isern_wagon](../../04_Dialogue_Database/recruit_isern_wagon.md): 1번 「이 계산서도 거기서 나온 거예요?」 → 4번 「혼자 가세요.」 ⇒ `isern_at_wagon`
 
-### 캠프
+### 숲속 캠프
 
 - [sq_box_night](../../04_Dialogue_Database/sq_box_night.md): 1번 「(상자를 연다)」 ⇒ `bx_night`, `bx_opened`
 
@@ -241,7 +241,7 @@
 - [st_manor_guard_3](../../04_Dialogue_Database/st_manor_guard_3.md): 1번 「뭐가 올까 봐요?」
 - [st_manor_guard_4](../../04_Dialogue_Database/st_manor_guard_4.md): 1번 「그럼 투구는요?」
 
-### 캠프
+### 숲속 캠프
 
 - [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」 ⇒ `sayra_met`
 - [eve_of_border](../../04_Dialogue_Database/eve_of_border.md): 1번 「(사이라의 전령이 두고 간 편지를 편다)」 → 1번 「(눈을 감는다)」 ⇒ `act1_seven_truth`, `dream2_seen`
@@ -296,7 +296,7 @@
 - [st_stillvale_3](../../04_Dialogue_Database/st_stillvale_3.md): 1번 「그럼 왜 물고 있어요?」
 - [st_stillvale_4](../../04_Dialogue_Database/st_stillvale_4.md): 1번 「겨울이 안 오면요?」
 
-### 캠프
+### 숲속 캠프
 
 - [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」 ⇒ `sayra_met`
 - [dream_garden_3](../../04_Dialogue_Database/dream_garden_3.md): 1번 「거기까지 걸어가면 뭐가 있는데요?」 → 1번 「다 말해 준다고는 안 하네요.」 → 2번 「들고 있던 꽃은 어쨌어요?」 → 1번 「(노인의 빈손에서 눈을 뗀다)」 → 4번 「(손등이 따끔거린다) 또 뭘 주려는 거예요?」 → 1번 「(손을 잡는다)」 ⇒ `dream3_seen`, `mark_spread_2`
@@ -365,7 +365,7 @@
 - [house_cook](../../04_Dialogue_Database/house_cook.md): 듣기만 한다
 - [st_pilgrim_d](../../04_Dialogue_Database/st_pilgrim_d.md): 1번 「(웃는다)」
 
-### 캠프
+### 숲속 캠프
 
 - [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」 ⇒ `sayra_met`
 
@@ -395,7 +395,7 @@
 - [st_camp_knight_1](../../04_Dialogue_Database/st_camp_knight_1.md): 1번 「(칼날을 들여다본다) 잘 갈렸네.」
 - [st_camp_knight_0](../../04_Dialogue_Database/st_camp_knight_0.md): 1번 「쏴 본 적 있어?」
 
-### 캠프
+### 숲속 캠프
 
 - [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」 ⇒ `sayra_met`
 
@@ -412,7 +412,7 @@
 - [hp_dorrin](../../04_Dialogue_Database/hp_dorrin.md): 1번 「계속 쌓아 둬요. 찾으러 올 거예요.」 → 1번 「발 조심하세요.」 ⇒ `hp_bag_back`, `hp_kept`
 - [hp_dorrin](../../04_Dialogue_Database/hp_dorrin.md): 1번 「튼튼하게 짜요.」
 
-### 캠프
+### 숲속 캠프
 
 - [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」 ⇒ `sayra_met`
 
@@ -425,7 +425,7 @@
 - [gate_villager](../../04_Dialogue_Database/gate_villager.md): 1번 「이제 어디로 갈 거예요?」
 - [gate_villager](../../04_Dialogue_Database/gate_villager.md): 1번 「이제 어디로 갈 거예요?」
 
-### 캠프
+### 숲속 캠프
 
 - [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」 ⇒ `sayra_met`
 
@@ -438,7 +438,7 @@
 - [olune_last](../../04_Dialogue_Database/olune_last.md): 2번 「왜 아직 못 떠나셨어요?」 → 1번 「사제들한테 대답한 그 목소리는요?」 → 4번 「이대로 해가 지면 어떻게 돼요?」 → 1번 「절반이나요.」 → 5번 「내가 손을 잡을게요. 이제 쉬세요.」 ⇒ `knows_vesperon_goal`, `knows_sunset_cost`, `olune_released`
 - [trial_stair](../../04_Dialogue_Database/trial_stair.md): 1번 「(글자를 손으로 짚어 본다)」 ⇒ `tl_told`
 
-### 캠프
+### 숲속 캠프
 
 - [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」 ⇒ `sayra_met`
 
@@ -446,7 +446,7 @@
 
 - [garden_vesperon](../../04_Dialogue_Database/garden_vesperon.md): 1번 「왜 해를 멈췄어요?」 → 1번 「(말없이 다음 말을 기다린다)」 → 1번 「(끝까지 듣는다)」 → 1번 「기억은 해 둘게요. 약속은 아니에요.」 ⇒ `vesperon_met`, `knows_vesperon_goal`, `vesperon_heard_out`
 
-### 캠프
+### 숲속 캠프
 
 - [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」 ⇒ `sayra_met`
 
@@ -497,7 +497,7 @@
 - [gnomon_gate](../../04_Dialogue_Database/gnomon_gate.md): 듣기만 한다
 - [st_namer](../../04_Dialogue_Database/st_namer.md): 1번 「왜 적고 있어요?」 → 1번 「본인 이름도 적었어요?」
 
-### 캠프
+### 숲속 캠프
 
 - [recruit_sayra](../../04_Dialogue_Database/recruit_sayra.md): 4번 「재망토랑 불 나눠 쬘 생각 없어. 가.」 ⇒ `sayra_met`
 - [dream_garden_4](../../04_Dialogue_Database/dream_garden_4.md): 1번 「이번엔 무슨 선물인데요?」 → 1번 「(손을 잡는다)」 ⇒ `dream4_seen`, `mark_spread_3`

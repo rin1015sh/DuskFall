@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `arrival_talk`) > 칼레단 성문 마당 | 34,121 | `gd_mira` | 중립 | `gd_out_mira` | [gd_mira](../04_Dialogue_Database/gd_mira.md) | `data/maps/calledan.json:3863` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `arrival_talk`) > 칼레단 성문 마당 | 34,121 | `gd_mira` | 중립 | `gd_out_mira` | [gd_mira](../04_Dialogue_Database/gd_mira.md) | `data/maps/calledan.json:615` |
 
 겉모습: 인형 설정 `{"hair": "#6a5a50", "hair_style": "hair_bun", "skin": "#d8b090", "tunic": "#5a5a6a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

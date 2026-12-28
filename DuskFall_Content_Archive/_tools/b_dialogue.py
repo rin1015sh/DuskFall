@@ -28,6 +28,8 @@ def triggers(c, i):
         out.append(dict(type='code', what='호감도가 바닥나거나 돌아설 때', requires=[], src='scripts/rules/favor.gd'))
     if any(g['after'] == i for g in R.GATE_DAYS):
         out.append(dict(type='code', what='「문을 닫은 날」을 마친 뒤', requires=['gate_day_done'], src='data/content/gate_days.json'))
+    if i == 'camp_party':
+        out.append(dict(type='code', what='캠프에서 동료를 들이거나 쉬게 할 때(동료마다 join_·rest_ 노드 하나)', requires=[], src='scripts/rules/camp_party.gd'))
     if i in ('law_confront', 'law_body'):
         out.append(dict(type='code', what='범죄가 들켜 추궁받을 때', requires=[], src='scripts/rules/law.gd'))
     if i.startswith('pick_'):

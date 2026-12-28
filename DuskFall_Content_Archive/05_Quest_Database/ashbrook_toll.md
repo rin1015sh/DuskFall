@@ -180,7 +180,7 @@ flowchart TD
 
 조건: 구역 정리 `toll`
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 다리 통행소 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:toll` · `data/maps/ashbrook_vale.json:1457`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 다리 통행소 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:toll` · `data/maps/ashbrook_vale.json:844`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 구역 정리 경험치
 
 ### tower_dismissed
@@ -224,7 +224,7 @@ flowchart TD
 
 조건: 구역 정리 `tower`
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 무너진 감시탑 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:tower` · `data/maps/ashbrook_vale.json:1426`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 무너진 감시탑 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:tower` · `data/maps/ashbrook_vale.json:838`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 구역 정리 경험치
 
 ## 닫히는 조건

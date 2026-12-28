@@ -114,7 +114,7 @@ flowchart TD
 **`knows_brush_goblin`**
 
 - 대화 [goblin_toll/flee](../04_Dialogue_Database/goblin_toll.md#node-flee) 「덤불에 숨은 놈까지 다 해도 몇 안 되잖아. 비켜.」 (조건 `goblin_bluffing`; 위협(매력) DC 12 성공) · `data/dialogues/goblin_toll.json:346`
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 발자국 `road_tracks` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1824`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 발자국 `road_tracks` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1211`
 
 **`dead_grushak`**
 
@@ -181,7 +181,7 @@ flowchart TD
 조건: 깃발 `knows_brush_goblin`
 
 - 대화 [goblin_toll/flee](../04_Dialogue_Database/goblin_toll.md#node-flee) 「덤불에 숨은 놈까지 다 해도 몇 안 되잖아. 비켜.」 (조건 `goblin_bluffing`; 위협(매력) DC 12 성공) → [`knows_brush_goblin`](../10_World_State_and_Flags/flags_klmn.md#knows_brush_goblin) · `data/dialogues/goblin_toll.json:346`
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 발자국 `road_tracks` (살펴보기 성공) → [`knows_brush_goblin`](../10_World_State_and_Flags/flags_klmn.md#knows_brush_goblin) · `data/maps/ashbrook_vale.json:1824`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 발자국 `road_tracks` (살펴보기 성공) → [`knows_brush_goblin`](../10_World_State_and_Flags/flags_klmn.md#knows_brush_goblin) · `data/maps/ashbrook_vale.json:1211`
 
 ### peace — 완료
 
@@ -205,7 +205,7 @@ flowchart TD
 
 조건: (구역 정리 `south_road` 그리고 아님 깃발 `goblins_fed_watch`)
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 south_road (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:south_road` · `data/maps/ashbrook_vale.json:1455`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 south_road (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) → `zone_cleared:south_road` · `data/maps/ashbrook_vale.json:842`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 구역 정리 경험치
 - `goblins_fed_watch`이(가) 꺼져 있어야 한다
 

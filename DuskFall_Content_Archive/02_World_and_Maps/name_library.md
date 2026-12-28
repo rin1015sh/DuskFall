@@ -89,7 +89,7 @@
 
 ### 이름의 서고
 
-`library` · 건물 1층 · 이동 지점 이름의 서고 대출대 · `data/maps/name_library.json:286`
+`library` · 건물 1층 · 이동 지점 이름의 서고 대출대 · `data/maps/name_library.json:193`
 
 도면 메모: 이름의 서고 — 대출대·열람실·기다리는 방·되돌아온 책·대부계·감사관의 방·이름장
 

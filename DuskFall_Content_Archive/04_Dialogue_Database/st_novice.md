@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [어린 수련자](../03_NPC_Database/house_of_evening__novice_0.md)에게 말 걸기(칸 71,70) | 조건 없음(항상) | `data/maps/house_of_evening.json:601` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [어린 수련자](../03_NPC_Database/house_of_evening__novice_0.md)에게 말 걸기(칸 71,70) | 조건 없음(항상) | `data/maps/house_of_evening.json:157` |
 
 ## 시작 노드
 

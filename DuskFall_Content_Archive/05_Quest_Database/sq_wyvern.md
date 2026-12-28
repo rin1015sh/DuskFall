@@ -94,15 +94,15 @@ flowchart TD
 
 **대화 태그 `nh_blood_seen`**
 
-- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 피 묻은 벼랑길 `blood_steps` (살펴보기 성공) · `data/maps/noonhold.json:643`
-- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 피 묻은 벼랑길 `blood_steps` (살펴보기 실패) · `data/maps/noonhold.json:643`
-- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 부러진 활 `broken_bow` (살펴보기 성공) · `data/maps/noonhold.json:659`
-- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 부러진 활 `broken_bow` (살펴보기 실패) · `data/maps/noonhold.json:659`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 피 묻은 벼랑길 `blood_steps` (살펴보기 성공) · `data/maps/noonhold.json:97`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 피 묻은 벼랑길 `blood_steps` (살펴보기 실패) · `data/maps/noonhold.json:97`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 부러진 활 `broken_bow` (살펴보기 성공) · `data/maps/noonhold.json:98`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 부러진 활 `broken_bow` (살펴보기 실패) · `data/maps/noonhold.json:98`
 
 **대화 태그 `nh_egg_stolen`**
 
-- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 빈 둥지 `nest_scrape` (살펴보기 성공) · `data/maps/noonhold.json:675`
-- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 빈 둥지 `nest_scrape` (살펴보기 실패) · `data/maps/noonhold.json:675`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 빈 둥지 `nest_scrape` (살펴보기 성공) · `data/maps/noonhold.json:99`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 빈 둥지 `nest_scrape` (살펴보기 실패) · `data/maps/noonhold.json:99`
 
 **`nh_bait_known`**
 
@@ -110,12 +110,12 @@ flowchart TD
 
 **`nh_has_egg`**
 
-- [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `egg_cradle` (장치 작동) · `data/maps/noonhold.json:1283`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `egg_cradle` (장치 작동) · `data/maps/noonhold.json:495`
 
 **`nh_wyvern_slain`**
 
-- [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [벼랑의 푸른 어미](../03_NPC_Database/noonhold__wyvern_mother.md)(`wyvern_mother`) (조건 꺼짐(`nh_bait_set`) 그리고 꺼짐(`nh_wyvern_left`); `wyvern_mother` 죽음(death_flags)) · `data/maps/noonhold.json:306`
-- [한낮 수도원](../02_World_and_Maps/noonhold.md)의 벼랑의 푸른 어미(`wyvern_baited`) (조건 `nh_bait_set` 그리고 꺼짐(`nh_wyvern_left`); `wyvern_baited` 죽음(death_flags)) · `data/maps/noonhold.json:315`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [벼랑의 푸른 어미](../03_NPC_Database/noonhold__wyvern_mother.md)(`wyvern_mother`) (조건 꺼짐(`nh_bait_set`) 그리고 꺼짐(`nh_wyvern_left`); `wyvern_mother` 죽음(death_flags)) · `data/maps/noonhold.json:59`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md)의 벼랑의 푸른 어미(`wyvern_baited`) (조건 `nh_bait_set` 그리고 꺼짐(`nh_wyvern_left`); `wyvern_baited` 죽음(death_flags)) · `data/maps/noonhold.json:60`
 
 ## 단계와 풀이 길
 
@@ -127,10 +127,10 @@ flowchart TD
 
 조건: 대화 태그 `nh_blood_seen`
 
-- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 피 묻은 벼랑길 `blood_steps` (살펴보기 성공) → [`nh_blood_seen`](../10_World_State_and_Flags/flags_klmn.md#nh_blood_seen) · `data/maps/noonhold.json:643`
-- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 피 묻은 벼랑길 `blood_steps` (살펴보기 실패) → [`nh_blood_seen`](../10_World_State_and_Flags/flags_klmn.md#nh_blood_seen) · `data/maps/noonhold.json:643`
-- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 부러진 활 `broken_bow` (살펴보기 성공) → [`nh_blood_seen`](../10_World_State_and_Flags/flags_klmn.md#nh_blood_seen) · `data/maps/noonhold.json:659`
-- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 부러진 활 `broken_bow` (살펴보기 실패) → [`nh_blood_seen`](../10_World_State_and_Flags/flags_klmn.md#nh_blood_seen) · `data/maps/noonhold.json:659`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 피 묻은 벼랑길 `blood_steps` (살펴보기 성공) → [`nh_blood_seen`](../10_World_State_and_Flags/flags_klmn.md#nh_blood_seen) · `data/maps/noonhold.json:97`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 피 묻은 벼랑길 `blood_steps` (살펴보기 실패) → [`nh_blood_seen`](../10_World_State_and_Flags/flags_klmn.md#nh_blood_seen) · `data/maps/noonhold.json:97`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 부러진 활 `broken_bow` (살펴보기 성공) → [`nh_blood_seen`](../10_World_State_and_Flags/flags_klmn.md#nh_blood_seen) · `data/maps/noonhold.json:98`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 부러진 활 `broken_bow` (살펴보기 실패) → [`nh_blood_seen`](../10_World_State_and_Flags/flags_klmn.md#nh_blood_seen) · `data/maps/noonhold.json:98`
 
 ### bait
 
@@ -151,8 +151,8 @@ flowchart TD
 
 조건: 대화 태그 `nh_egg_stolen`
 
-- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 빈 둥지 `nest_scrape` (살펴보기 성공) → [`nh_egg_stolen`](../10_World_State_and_Flags/flags_klmn.md#nh_egg_stolen) · `data/maps/noonhold.json:675`
-- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 빈 둥지 `nest_scrape` (살펴보기 실패) → [`nh_egg_stolen`](../10_World_State_and_Flags/flags_klmn.md#nh_egg_stolen) · `data/maps/noonhold.json:675`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 빈 둥지 `nest_scrape` (살펴보기 성공) → [`nh_egg_stolen`](../10_World_State_and_Flags/flags_klmn.md#nh_egg_stolen) · `data/maps/noonhold.json:99`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 빈 둥지 `nest_scrape` (살펴보기 실패) → [`nh_egg_stolen`](../10_World_State_and_Flags/flags_klmn.md#nh_egg_stolen) · `data/maps/noonhold.json:99`
 
 ### egg
 
@@ -162,7 +162,7 @@ flowchart TD
 
 조건: 깃발 `nh_has_egg`
 
-- [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `egg_cradle` (장치 작동) → [`nh_has_egg`](../10_World_State_and_Flags/flags_klmn.md#nh_has_egg) · `data/maps/noonhold.json:1283`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `egg_cradle` (장치 작동) → [`nh_has_egg`](../10_World_State_and_Flags/flags_klmn.md#nh_has_egg) · `data/maps/noonhold.json:495`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ### lured
@@ -173,7 +173,7 @@ flowchart TD
 
 조건: 깃발 `nh_bait_set`
 
-- [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `bait_stake` (조건 `nh_bait_known` 그리고 꺼짐(`nh_wyvern_slain`) 그리고 꺼짐(`nh_wyvern_left`); 장치 작동) → [`nh_bait_set`](../10_World_State_and_Flags/flags_klmn.md#nh_bait_set) · `data/maps/noonhold.json:534`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `bait_stake` (조건 `nh_bait_known` 그리고 꺼짐(`nh_wyvern_slain`) 그리고 꺼짐(`nh_wyvern_left`); 장치 작동) → [`nh_bait_set`](../10_World_State_and_Flags/flags_klmn.md#nh_bait_set) · `data/maps/noonhold.json:83`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ### slain_nest — 완료
@@ -184,8 +184,8 @@ flowchart TD
 
 조건: (깃발 `nh_wyvern_slain` 그리고 아님 깃발 `nh_bait_set`)
 
-- [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [벼랑의 푸른 어미](../03_NPC_Database/noonhold__wyvern_mother.md)(`wyvern_mother`) (조건 꺼짐(`nh_bait_set`) 그리고 꺼짐(`nh_wyvern_left`); `wyvern_mother` 죽음(death_flags)) → [`nh_wyvern_slain`](../10_World_State_and_Flags/flags_klmn.md#nh_wyvern_slain) · `data/maps/noonhold.json:306`
-- [한낮 수도원](../02_World_and_Maps/noonhold.md)의 벼랑의 푸른 어미(`wyvern_baited`) (조건 `nh_bait_set` 그리고 꺼짐(`nh_wyvern_left`); `wyvern_baited` 죽음(death_flags)) → [`nh_wyvern_slain`](../10_World_State_and_Flags/flags_klmn.md#nh_wyvern_slain) · `data/maps/noonhold.json:315`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [벼랑의 푸른 어미](../03_NPC_Database/noonhold__wyvern_mother.md)(`wyvern_mother`) (조건 꺼짐(`nh_bait_set`) 그리고 꺼짐(`nh_wyvern_left`); `wyvern_mother` 죽음(death_flags)) → [`nh_wyvern_slain`](../10_World_State_and_Flags/flags_klmn.md#nh_wyvern_slain) · `data/maps/noonhold.json:59`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md)의 벼랑의 푸른 어미(`wyvern_baited`) (조건 `nh_bait_set` 그리고 꺼짐(`nh_wyvern_left`); `wyvern_baited` 죽음(death_flags)) → [`nh_wyvern_slain`](../10_World_State_and_Flags/flags_klmn.md#nh_wyvern_slain) · `data/maps/noonhold.json:60`
 - 시뮬레이션에서 켜짐: side, side_fight
 - `nh_bait_set`이(가) 꺼져 있어야 한다
 
@@ -197,10 +197,10 @@ flowchart TD
 
 조건: (깃발 `nh_wyvern_slain` 그리고 깃발 `nh_bait_set`)
 
-- [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [벼랑의 푸른 어미](../03_NPC_Database/noonhold__wyvern_mother.md)(`wyvern_mother`) (조건 꺼짐(`nh_bait_set`) 그리고 꺼짐(`nh_wyvern_left`); `wyvern_mother` 죽음(death_flags)) → [`nh_wyvern_slain`](../10_World_State_and_Flags/flags_klmn.md#nh_wyvern_slain) · `data/maps/noonhold.json:306`
-- [한낮 수도원](../02_World_and_Maps/noonhold.md)의 벼랑의 푸른 어미(`wyvern_baited`) (조건 `nh_bait_set` 그리고 꺼짐(`nh_wyvern_left`); `wyvern_baited` 죽음(death_flags)) → [`nh_wyvern_slain`](../10_World_State_and_Flags/flags_klmn.md#nh_wyvern_slain) · `data/maps/noonhold.json:315`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [벼랑의 푸른 어미](../03_NPC_Database/noonhold__wyvern_mother.md)(`wyvern_mother`) (조건 꺼짐(`nh_bait_set`) 그리고 꺼짐(`nh_wyvern_left`); `wyvern_mother` 죽음(death_flags)) → [`nh_wyvern_slain`](../10_World_State_and_Flags/flags_klmn.md#nh_wyvern_slain) · `data/maps/noonhold.json:59`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md)의 벼랑의 푸른 어미(`wyvern_baited`) (조건 `nh_bait_set` 그리고 꺼짐(`nh_wyvern_left`); `wyvern_baited` 죽음(death_flags)) → [`nh_wyvern_slain`](../10_World_State_and_Flags/flags_klmn.md#nh_wyvern_slain) · `data/maps/noonhold.json:60`
 - 시뮬레이션에서 켜짐: side, side_fight
-- [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `bait_stake` (조건 `nh_bait_known` 그리고 꺼짐(`nh_wyvern_slain`) 그리고 꺼짐(`nh_wyvern_left`); 장치 작동) → [`nh_bait_set`](../10_World_State_and_Flags/flags_klmn.md#nh_bait_set) · `data/maps/noonhold.json:534`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `bait_stake` (조건 `nh_bait_known` 그리고 꺼짐(`nh_wyvern_slain`) 그리고 꺼짐(`nh_wyvern_left`); 장치 작동) → [`nh_bait_set`](../10_World_State_and_Flags/flags_klmn.md#nh_bait_set) · `data/maps/noonhold.json:83`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ### left — 완료

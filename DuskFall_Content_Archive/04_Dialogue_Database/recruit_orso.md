@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오르소 케인](../03_NPC_Database/orso.md)에게 말 걸기(칸 60,23) | `act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) 그리고 꺼짐(`orso_came`) | `data/maps/vartan_march.json:695` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오르소 케인](../03_NPC_Database/orso.md)에게 말 걸기(칸 60,23) | `act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) 그리고 꺼짐(`orso_came`) | `data/maps/vartan_march.json:186` |
 
 ## 시작 노드
 
@@ -171,4 +171,4 @@ flowchart TD
 | [`orso_met`](../10_World_State_and_Flags/flags_opqr.md#orso_met) | ⚠ 쓰는 곳 없음 |
 | [`orso_scared`](../10_World_State_and_Flags/flags_opqr.md#orso_scared) | 이 대화 안에서만 쓰임 |
 | [`knows_relic_trade`](../10_World_State_and_Flags/flags_klmn.md#knows_relic_trade) | 퀘스트 [입장료](../05_Quest_Database/cq_orso.md) — 퀘스트 단계 trade |
-| [`orso_freed`](../10_World_State_and_Flags/flags_opqr.md#orso_freed) | 대화 [orso_relics](../04_Dialogue_Database/orso_relics.md) — 구역 진입 대화 조건<br>[캠프](../02_World_and_Maps/camp.md)의 [오르소 케인](../03_NPC_Database/orso.md)(`orso`) — 인물·적 등장 조건 |
+| [`orso_freed`](../10_World_State_and_Flags/flags_opqr.md#orso_freed) | 대화 [orso_relics](../04_Dialogue_Database/orso_relics.md) — 구역 진입 대화 조건<br>[숲속 캠프](../02_World_and_Maps/camp.md)의 [오르소 케인](../03_NPC_Database/orso.md)(`orso`) — 인물·적 등장 조건<br>[밀밭 가 캠프](../02_World_and_Maps/camp_amber.md)의 [오르소 케인](../03_NPC_Database/orso.md)(`orso`) — 인물·적 등장 조건<br>[재 들판 캠프](../02_World_and_Maps/camp_ash.md)의 [오르소 케인](../03_NPC_Database/orso.md)(`orso`) — 인물·적 등장 조건<br>[바위 밑 캠프](../02_World_and_Maps/camp_cave.md)의 [오르소 케인](../03_NPC_Database/orso.md)(`orso`) — 인물·적 등장 조건<br>[성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md)의 [오르소 케인](../03_NPC_Database/orso.md)(`orso`) — 인물·적 등장 조건<br>[옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md)의 [오르소 케인](../03_NPC_Database/orso.md)(`orso`) — 인물·적 등장 조건<br>[무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md)의 [오르소 케인](../03_NPC_Database/orso.md)(`orso`) — 인물·적 등장 조건<br>[갈대섬 캠프](../02_World_and_Maps/camp_marsh.md)의 [오르소 케인](../03_NPC_Database/orso.md)(`orso`) — 인물·적 등장 조건<br>[눈막이 캠프](../02_World_and_Maps/camp_snow.md)의 [오르소 케인](../03_NPC_Database/orso.md)(`orso`) — 인물·적 등장 조건 |

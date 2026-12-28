@@ -1,6 +1,6 @@
 # 전투·죽음·물러남
 
-282개. 원본 JSON: [events.json](events.json)
+291개. 원본 JSON: [events.json](events.json)
 
 ## 초소 지하 감방
 
@@ -40,7 +40,7 @@
 
 ### 잿개울 골짜기 — 코볼트 굴 앞
 
-`combat:ashbrook_vale/av_kobolds` · `data/maps/ashbrook_vale.json:1453`
+`combat:ashbrook_vale/av_kobolds` · `data/maps/ashbrook_vale.json:840`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 코볼트 전사 ×4
@@ -49,7 +49,7 @@
 
 ### 잿개울 골짜기 — 불탄 농가
 
-`combat:ashbrook_vale/farm` · `data/maps/ashbrook_vale.json:1425`
+`combat:ashbrook_vale/farm` · `data/maps/ashbrook_vale.json:838`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 늑대 ×2 · 증원 2번
@@ -59,7 +59,7 @@
 
 ### 잿개울 골짜기 — 골짜기 남쪽 길목
 
-`combat:ashbrook_vale/south_road` · `data/maps/ashbrook_vale.json:1455`
+`combat:ashbrook_vale/south_road` · `data/maps/ashbrook_vale.json:842`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다 · 등장 조건 `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`)
 - 내용: 적: 고블린 두목 ×1, 고블린 졸개 ×3, 일어선 피난민 ×2 · 조건이 맞으면 아군 참전
@@ -69,7 +69,7 @@
 
 ### 잿개울 골짜기 — 다리 통행소
 
-`combat:ashbrook_vale/toll` · `data/maps/ashbrook_vale.json:1457`
+`combat:ashbrook_vale/toll` · `data/maps/ashbrook_vale.json:844`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 산적 ×2 · 증원 3번
@@ -79,7 +79,7 @@
 
 ### 잿개울 골짜기 — 고블린 움푹 땅
 
-`combat:ashbrook_vale/hollow` · `data/maps/ashbrook_vale.json:1423`
+`combat:ashbrook_vale/hollow` · `data/maps/ashbrook_vale.json:838`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 고블린 두목 ×1, 고블린 전사 ×2 · 증원 2번
@@ -89,7 +89,7 @@
 
 ### 잿개울 골짜기 — 무너진 감시탑
 
-`combat:ashbrook_vale/tower` · `data/maps/ashbrook_vale.json:1426`
+`combat:ashbrook_vale/tower` · `data/maps/ashbrook_vale.json:838`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 산적 두목 ×1, 산적 ×1 · 증원 1번
@@ -99,7 +99,7 @@
 
 ### 잿개울 골짜기 — 거미 숲
 
-`combat:ashbrook_vale/grove` · `data/maps/ashbrook_vale.json:1424`
+`combat:ashbrook_vale/grove` · `data/maps/ashbrook_vale.json:838`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 거대 거미 ×2 · 증원 2번
@@ -109,7 +109,7 @@
 
 ### 잿개울 골짜기 — 길가 사당
 
-`combat:ashbrook_vale/shrine` · `data/maps/ashbrook_vale.json:1461`
+`combat:ashbrook_vale/shrine` · `data/maps/ashbrook_vale.json:848`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다 · 등장 조건 `bruna_fight_together` 그리고 꺼짐(`bruna_recruited`)
 - 내용: 적: 일어선 피난민 ×6 · 조건이 맞으면 아군 참전
@@ -133,7 +133,7 @@
 
 ### 언덕길 — 바위 협로
 
-`combat:ember_road/ambush` · `data/maps/ember_road.json:874`
+`combat:ember_road/ambush` · `data/maps/ember_road.json:641`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 재망토 부관 사이라 ×1, 재망토 기사 ×4 · 증원 1번
@@ -143,7 +143,7 @@
 
 ### 언덕길 — 불탄 마차 행렬
 
-`combat:ember_road/wreck` · `data/maps/ember_road.json:875`
+`combat:ember_road/wreck` · `data/maps/ember_road.json:642`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 늘어진 그림자 ×4 · 매복 있음 · 증원 2번
@@ -152,7 +152,7 @@
 
 ### 언덕길 — 늑대 굴
 
-`combat:ember_road/wolf_den` · `data/maps/ember_road.json:876`
+`combat:ember_road/wolf_den` · `data/maps/ember_road.json:643`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 다이어 울프 ×1, 늑대 ×3 · 증원 2번
@@ -167,7 +167,7 @@
 
 ### 바르탄 영지 — 저녁을 부르는 모임
 
-`combat:vartan_march/vm_cult` · `data/maps/vartan_march.json:1506`
+`combat:vartan_march/vm_cult` · `data/maps/vartan_march.json:458`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 광신도 지도자 ×1, 광신도 ×4
@@ -176,7 +176,7 @@
 
 ### 바르탄 영지 — 버려진 초소
 
-`combat:vartan_march/border_watch` · `data/maps/vartan_march.json:1514`
+`combat:vartan_march/border_watch` · `data/maps/vartan_march.json:466`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 호박 망령 ×2, 돌아오지 못한 말몰이 ×1 · 증원 2번
@@ -185,20 +185,20 @@
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 이름 있는 인물의 죽음 | 간장독 할머니을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_denna`, 켜짐 `spared_denna` | [`dead_denna`](../10_World_State_and_Flags/flags_def.md#dead_denna) → 퀘스트 [할머니의 간장독](../05_Quest_Database/sq_soy_crock.md) | `data/maps/vartan_march.json:538` |
-| 이름 있는 인물의 죽음 | 과부 이다을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_ida`, 켜짐 `spared_ida` | [`dead_ida`](../10_World_State_and_Flags/flags_def.md#dead_ida) → 이름의 책 `ida`<br>[`spared_ida`](../10_World_State_and_Flags/flags_stuv.md#spared_ida) → 이름의 책 `ida`(막힘) | `data/maps/vartan_march.json:599` |
-| 이름 있는 인물의 죽음 | 보르스 데일을(를) 쓰러뜨린다 | 꺼짐(`torvan_captain_killed`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_bors`, 켜짐 `spared_bors` | [`dead_bors`](../10_World_State_and_Flags/flags_def.md#dead_bors) → 퀘스트 [일곱째 관문](../05_Quest_Database/cq_torvan.md); 이름의 책 `bors`<br>[`spared_bors`](../10_World_State_and_Flags/flags_stuv.md#spared_bors) → 이름의 책 `bors`(막힘) | `data/maps/vartan_march.json:619` |
-| 이름 있는 인물의 죽음 | 미오의 어머니을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_mio_mother`, 켜짐 `spared_mio_mother` | [`dead_mio_mother`](../10_World_State_and_Flags/flags_def.md#dead_mio_mother) → 이름의 책 `mio_mother`<br>[`spared_mio_mother`](../10_World_State_and_Flags/flags_stuv.md#spared_mio_mother) → 이름의 책 `mio_mother`(막힘) | `data/maps/vartan_march.json:631` |
-| 이름 있는 인물의 죽음 | 오렐 수사을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_orel`, 켜짐 `spared_orel` | [`dead_orel`](../10_World_State_and_Flags/flags_def.md#dead_orel) → 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 5(막힘); [호박 평원](../02_World_and_Maps/amber_fields.md)의 [오렐 수사](../03_NPC_Database/orel.md)(`orel`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오렐 수사](../03_NPC_Database/orel.md)(`inn_orel`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [늦게 온 상인](../03_NPC_Database/calledan__inn_keeper_other.md)(`inn_keeper_other`) 등 5곳<br>[`spared_orel`](../10_World_State_and_Flags/flags_stuv.md#spared_orel) → 이름의 책 `orel`(막힘) | `data/maps/vartan_march.json:668` |
-| 적이 물러남 | 오드릭 바르탄의 HP가 25% 이하가 되면 | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | …그만. 데려가라. 일 년이다. 일 년 뒤엔 너희 몫이다. | 켜짐 `act1_refugees_saved`, 켜짐 `odric_yielded` | [`act1_refugees_saved`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) → 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md); 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md); 대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md); 대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) 등 56곳 | `data/maps/vartan_march.json:737` |
-| 이름 있는 인물의 죽음 | 오드릭 바르탄을(를) 쓰러뜨린다 | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_odric`, 켜짐 `spared_odric` | [`dead_odric`](../10_World_State_and_Flags/flags_def.md#dead_odric) → [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`)(막힘); 퀘스트 [등을 켜 둔 집](../05_Quest_Database/sq_swallowed_vartan.md); 이름의 책 `odric`<br>[`spared_odric`](../10_World_State_and_Flags/flags_stuv.md#spared_odric) → 이름의 책 `odric`(막힘) | `data/maps/vartan_march.json:737` |
-| 적이 물러남 | 이렌 콜의 HP가 15% 이하가 되면 | 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`) | …여기까지입니다. 경계 안에서 다시 뵙지요. | 켜짐 `iren_fled_tithe` | — | `data/maps/vartan_march.json:754` |
+| 이름 있는 인물의 죽음 | 간장독 할머니을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_denna`, 켜짐 `spared_denna` | [`dead_denna`](../10_World_State_and_Flags/flags_def.md#dead_denna) → 퀘스트 [할머니의 간장독](../05_Quest_Database/sq_soy_crock.md) | `data/maps/vartan_march.json:29` |
+| 이름 있는 인물의 죽음 | 과부 이다을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_ida`, 켜짐 `spared_ida` | [`dead_ida`](../10_World_State_and_Flags/flags_def.md#dead_ida) → 이름의 책 `ida`<br>[`spared_ida`](../10_World_State_and_Flags/flags_stuv.md#spared_ida) → 이름의 책 `ida`(막힘) | `data/maps/vartan_march.json:90` |
+| 이름 있는 인물의 죽음 | 보르스 데일을(를) 쓰러뜨린다 | 꺼짐(`torvan_captain_killed`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_bors`, 켜짐 `spared_bors` | [`dead_bors`](../10_World_State_and_Flags/flags_def.md#dead_bors) → 퀘스트 [일곱째 관문](../05_Quest_Database/cq_torvan.md); 이름의 책 `bors`<br>[`spared_bors`](../10_World_State_and_Flags/flags_stuv.md#spared_bors) → 이름의 책 `bors`(막힘) | `data/maps/vartan_march.json:110` |
+| 이름 있는 인물의 죽음 | 미오의 어머니을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_mio_mother`, 켜짐 `spared_mio_mother` | [`dead_mio_mother`](../10_World_State_and_Flags/flags_def.md#dead_mio_mother) → 이름의 책 `mio_mother`<br>[`spared_mio_mother`](../10_World_State_and_Flags/flags_stuv.md#spared_mio_mother) → 이름의 책 `mio_mother`(막힘) | `data/maps/vartan_march.json:122` |
+| 이름 있는 인물의 죽음 | 오렐 수사을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_orel`, 켜짐 `spared_orel` | [`dead_orel`](../10_World_State_and_Flags/flags_def.md#dead_orel) → 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 5(막힘); [호박 평원](../02_World_and_Maps/amber_fields.md)의 [오렐 수사](../03_NPC_Database/orel.md)(`orel`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오렐 수사](../03_NPC_Database/orel.md)(`inn_orel`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [늦게 온 상인](../03_NPC_Database/calledan__inn_keeper_other.md)(`inn_keeper_other`) 등 5곳<br>[`spared_orel`](../10_World_State_and_Flags/flags_stuv.md#spared_orel) → 이름의 책 `orel`(막힘) | `data/maps/vartan_march.json:159` |
+| 적이 물러남 | 오드릭 바르탄의 HP가 25% 이하가 되면 | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | …그만. 데려가라. 일 년이다. 일 년 뒤엔 너희 몫이다. | 켜짐 `act1_refugees_saved`, 켜짐 `odric_yielded` | [`act1_refugees_saved`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) → 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md); 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md); 대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md); 대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) 등 64곳 | `data/maps/vartan_march.json:228` |
+| 이름 있는 인물의 죽음 | 오드릭 바르탄을(를) 쓰러뜨린다 | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_odric`, 켜짐 `spared_odric` | [`dead_odric`](../10_World_State_and_Flags/flags_def.md#dead_odric) → [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`)(막힘); 퀘스트 [등을 켜 둔 집](../05_Quest_Database/sq_swallowed_vartan.md); 이름의 책 `odric`<br>[`spared_odric`](../10_World_State_and_Flags/flags_stuv.md#spared_odric) → 이름의 책 `odric`(막힘) | `data/maps/vartan_march.json:228` |
+| 적이 물러남 | 이렌 콜의 HP가 15% 이하가 되면 | 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`) | …여기까지입니다. 경계 안에서 다시 뵙지요. | 켜짐 `iren_fled_tithe` | — | `data/maps/vartan_march.json:245` |
 
 ## 호박 평원
 
 ### 호박 평원 — 타는 두렁
 
-`combat:amber_fields/af_ember` · `data/maps/amber_fields.json:2470`
+`combat:amber_fields/af_ember` · `data/maps/amber_fields.json:1891`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 불 정령 ×1
@@ -207,7 +207,7 @@
 
 ### 호박 평원 — 떨어진 해 구덩이
 
-`combat:amber_fields/crater` · `data/maps/amber_fields.json:2476`
+`combat:amber_fields/crater` · `data/maps/amber_fields.json:1897`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다 · 등장 조건 꺼짐(`ashcloak_truce`) 그리고 꺼짐(`ashcloak_allied`)
 - 내용: 적: 호박 망령 ×4, 재망토 정찰병 ×2 · 증원 2번
@@ -216,7 +216,7 @@
 
 ### 호박 평원 — (이름 없는 구역 `field_wraiths_a`)
 
-`combat:amber_fields/field_wraiths_a` · `data/maps/amber_fields.json:2479`
+`combat:amber_fields/field_wraiths_a` · `data/maps/amber_fields.json:1900`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 호박 망령 ×2, 새참을 알리던 이 ×1
@@ -225,7 +225,7 @@
 
 ### 호박 평원 — (이름 없는 구역 `field_wraiths_b`)
 
-`combat:amber_fields/field_wraiths_b` · `data/maps/amber_fields.json:2480`
+`combat:amber_fields/field_wraiths_b` · `data/maps/amber_fields.json:1901`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 호박 망령 ×4, 와이번 ×1 · 증원 1번
@@ -234,7 +234,7 @@
 
 ### 호박 평원 — 꺼진 등불 길
 
-`combat:amber_fields/lamps` · `data/maps/amber_fields.json:2481`
+`combat:amber_fields/lamps` · `data/maps/amber_fields.json:1902`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 늘어진 그림자 ×3, 등불 끄던 이 ×1 · 매복 있음 · 증원 2번
@@ -243,7 +243,7 @@
 
 ### 호박 평원 — 멈춘 축제 행렬
 
-`combat:amber_fields/royal_road` · `data/maps/amber_fields.json:2483`
+`combat:amber_fields/royal_road` · `data/maps/amber_fields.json:1904`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다 · 등장 조건 `house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`) / 꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`) / 꺼짐(`house_kept_freed`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_ashcloak_done`) 그리고 `ashcloak_slain` 그리고 (`seen_ashcloak_hunt` 또는 `marok_forgave`) / 꺼짐(`house_kept_freed`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`ashcloak_slain`)
 - 내용: 적: 황혼 물든 마법사 ×2, 사제 시종 ×1, 저녁의 집 수사 ×2, 재망토 복수조 ×6, 황혼 사냥개 ×6 · 매복 있음 · 증원 2번
@@ -276,15 +276,15 @@
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 이름 있는 인물의 죽음 | 원장 세레이 담을(를) 쓰러뜨린다 | 꺼짐(`serei_went_down`) 그리고 꺼짐(`dead_serei`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_serei`, 켜짐 `spared_serei` | [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) → 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 4(막힘); 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 5; 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1; 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2(막힘) 등 10곳<br>[`spared_serei`](../10_World_State_and_Flags/flags_stuv.md#spared_serei) → 이름의 책 `serei`(막힘) | `data/maps/house_of_evening.json:461` |
-| 이름 있는 인물의 죽음 | 원장 세레이 담을(를) 쓰러뜨린다 | `serei_went_down` 그리고 꺼짐(`dead_serei`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_serei`, 켜짐 `spared_serei` | [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) → 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 4(막힘); 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 5; 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1; 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2(막힘) 등 10곳<br>[`spared_serei`](../10_World_State_and_Flags/flags_stuv.md#spared_serei) → 이름의 책 `serei`(막힘) | `data/maps/house_of_evening.json:472` |
-| 적이 물러남 | 이렌 콜의 HP가 15% 이하가 되면 | 꺼짐(`iren_recruited`) 그리고 꺼짐(`iren_withdrew`) | …여기까지예요. 원장님을… 부탁드려요. | 켜짐 `iren_fled_shelter` | — | `data/maps/house_of_evening.json:570` |
+| 이름 있는 인물의 죽음 | 원장 세레이 담을(를) 쓰러뜨린다 | 꺼짐(`serei_went_down`) 그리고 꺼짐(`dead_serei`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_serei`, 켜짐 `spared_serei` | [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) → 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 4(막힘); 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 5; 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1; 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2(막힘) 등 10곳<br>[`spared_serei`](../10_World_State_and_Flags/flags_stuv.md#spared_serei) → 이름의 책 `serei`(막힘) | `data/maps/house_of_evening.json:17` |
+| 이름 있는 인물의 죽음 | 원장 세레이 담을(를) 쓰러뜨린다 | `serei_went_down` 그리고 꺼짐(`dead_serei`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_serei`, 켜짐 `spared_serei` | [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) → 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 4(막힘); 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 5; 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1; 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2(막힘) 등 10곳<br>[`spared_serei`](../10_World_State_and_Flags/flags_stuv.md#spared_serei) → 이름의 책 `serei`(막힘) | `data/maps/house_of_evening.json:28` |
+| 적이 물러남 | 이렌 콜의 HP가 15% 이하가 되면 | 꺼짐(`iren_recruited`) 그리고 꺼짐(`iren_withdrew`) | …여기까지예요. 원장님을… 부탁드려요. | 켜짐 `iren_fled_shelter` | — | `data/maps/house_of_evening.json:126` |
 
 ## 옛 천문관
 
 ### 옛 천문관 — (이름 없는 구역 `stacks`)
 
-`combat:old_observatory/stacks` · `data/maps/old_observatory.json:194`
+`combat:old_observatory/stacks` · `data/maps/old_observatory.json:11`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 황혼 물든 마법사 ×3 · 증원 1번
@@ -293,7 +293,7 @@
 
 ### 옛 천문관 — (이름 없는 구역 `calc_room`)
 
-`combat:old_observatory/calc_room` · `data/maps/old_observatory.json:365`
+`combat:old_observatory/calc_room` · `data/maps/old_observatory.json:11`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 부원장 오스렐 ×1, 황혼 물든 마법사 ×3 · 증원 1번
@@ -304,7 +304,7 @@
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 이름 있는 인물의 죽음 | 부원장 오스렐을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_osrel`, 켜짐 `spared_osrel` | [`dead_osrel`](../10_World_State_and_Flags/flags_def.md#dead_osrel) → 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 7(막힘); 대화 [osrel](../04_Dialogue_Database/osrel.md)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [천문원장 오스렐](../03_NPC_Database/osrel.md)(`osrel_square`)(막힘); 이름의 책 `osrel`<br>[`spared_osrel`](../10_World_State_and_Flags/flags_stuv.md#spared_osrel) → 이름의 책 `osrel`(막힘) | `data/maps/old_observatory.json:431` |
+| 이름 있는 인물의 죽음 | 부원장 오스렐을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_osrel`, 켜짐 `spared_osrel` | [`dead_osrel`](../10_World_State_and_Flags/flags_def.md#dead_osrel) → 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 7(막힘); 대화 [osrel](../04_Dialogue_Database/osrel.md)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [천문원장 오스렐](../03_NPC_Database/osrel.md)(`osrel_square`)(막힘); 이름의 책 `osrel`<br>[`spared_osrel`](../10_World_State_and_Flags/flags_stuv.md#spared_osrel) → 이름의 책 `osrel`(막힘) | `data/maps/old_observatory.json:11` |
 
 ## 고갯길
 
@@ -334,7 +334,7 @@
 
 ### 일곱째 관문 — 일곱째 관문 광장
 
-`combat:seventh_gate/square` · `data/maps/seventh_gate.json:843`
+`combat:seventh_gate/square` · `data/maps/seventh_gate.json:775`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다 · 등장 조건 꺼짐(`seventh_anchor_cut`)
 - 내용: 적: 호박 망령 ×4, 성문 밑에서 굶던 이 ×1 · 증원 2번
@@ -358,7 +358,7 @@
 
 ### 올루네 사원 — 담 밖의 풀밭
 
-`combat:olune_sanctum/os_chimera` · `data/maps/olune_sanctum.json:805`
+`combat:olune_sanctum/os_chimera` · `data/maps/olune_sanctum.json:41`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 키메라 ×1
@@ -367,7 +367,7 @@
 
 ### 올루네 사원 — (이름 없는 구역 `cloister`)
 
-`combat:olune_sanctum/cloister` · `data/maps/olune_sanctum.json:808`
+`combat:olune_sanctum/cloister` · `data/maps/olune_sanctum.json:44`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다 · 등장 조건 꺼짐(`os_priests_rest`)
 - 내용: 적: 일어선 사제 ×6 · 증원 2번
@@ -376,7 +376,7 @@
 
 ### 올루네 사원 — 종탑
 
-`combat:olune_sanctum/bell_tower` · `data/maps/olune_sanctum.json:459`
+`combat:olune_sanctum/bell_tower` · `data/maps/olune_sanctum.json:11`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 종 지기 ×1, 일어선 사제 ×3 · 증원 2번
@@ -386,7 +386,7 @@
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 이름 있는 인물의 죽음 | 원장 세레이 담을(를) 쓰러뜨린다 | `serei_met_bruna` 그리고 꺼짐(`dead_serei`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_serei`, 켜짐 `spared_serei` | [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) → 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 4(막힘); 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 5; 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1; 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2(막힘) 등 10곳<br>[`spared_serei`](../10_World_State_and_Flags/flags_stuv.md#spared_serei) → 이름의 책 `serei`(막힘) | `data/maps/olune_sanctum.json:823` |
+| 이름 있는 인물의 죽음 | 원장 세레이 담을(를) 쓰러뜨린다 | `serei_met_bruna` 그리고 꺼짐(`dead_serei`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_serei`, 켜짐 `spared_serei` | [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) → 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 4(막힘); 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 5; 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1; 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2(막힘) 등 10곳<br>[`spared_serei`](../10_World_State_and_Flags/flags_stuv.md#spared_serei) → 이름의 책 `serei`(막힘) | `data/maps/olune_sanctum.json:59` |
 
 ## 호박 정원
 
@@ -414,7 +414,7 @@
 
 ### 왕도 칼레단 — 등 꺼진 뒷마당
 
-`combat:calledan/ca_devil` · `data/maps/calledan.json:3261`
+`combat:calledan/ca_devil` · `data/maps/calledan.json:13`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 뿔 악마 ×1
@@ -423,7 +423,7 @@
 
 ### 왕도 칼레단 — 축제 거리
 
-`combat:calledan/festival_street` · `data/maps/calledan.json:3263`
+`combat:calledan/festival_street` · `data/maps/calledan.json:15`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 호박 망령 ×5, 축제 종지기 ×1
@@ -432,7 +432,7 @@
 
 ### 왕도 칼레단 — 축제 광장
 
-`combat:calledan/square` · `data/maps/calledan.json:3265`
+`combat:calledan/square` · `data/maps/calledan.json:17`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다 · 등장 조건 `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 `ashcloak_slain` / `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` / `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` 그리고 꺼짐(`dead_serei`) / `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 꺼짐(`house_kept_freed`)
 - 내용: 적: 재망토 기사 ×4, 원장 세레이 담 ×1, 저녁의 집 수사 ×2, 황혼 물든 마법사 ×3 · 증원 3번 · 구역을 빠져나가면 끝남 · 조건이 맞으면 아군 참전
@@ -443,7 +443,7 @@
 
 ### 왕도 칼레단 — 천문원 구역
 
-`combat:calledan/observatory_quarter` · `data/maps/calledan.json:3266`
+`combat:calledan/observatory_quarter` · `data/maps/calledan.json:18`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다 · 등장 조건 꺼짐(`observatory_calmed`)
 - 내용: 적: 황혼 물든 마법사 ×5 · 증원 2번
@@ -452,7 +452,7 @@
 
 ### 왕도 칼레단 — 서쪽 망루
 
-`combat:calledan/west_tower` · `data/maps/calledan.json:882`
+`combat:calledan/west_tower` · `data/maps/calledan.json:11`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 깊은 그림자 ×5 · 증원 1번
@@ -461,7 +461,7 @@
 
 ### 왕도 칼레단 — 칼레단 하수로
 
-`combat:calledan/sewer` · `data/maps/calledan.json:1447`
+`combat:calledan/sewer` · `data/maps/calledan.json:11`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 거대 거미 ×4, 깊은 그림자 ×3 · 증원 1번
@@ -470,35 +470,35 @@
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 이름 있는 인물의 죽음 | 마로크 엘스을(를) 쓰러뜨린다 | `ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_marok`, 켜짐 `spared_marok` | [`dead_marok`](../10_World_State_and_Flags/flags_def.md#dead_marok) → 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 1(막힘); 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 2(막힘); 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 3; 대화 [camp_sayra_act3/greet](../04_Dialogue_Database/camp_sayra_act3.md#node-greet) 선택지 2(막힘) 등 9곳<br>[`spared_marok`](../10_World_State_and_Flags/flags_stuv.md#spared_marok) → 이름의 책 `marok`(막힘) | `data/maps/calledan.json:3295` |
-| 이름 있는 인물의 죽음 | 원장 세레이 담을(를) 쓰러뜨린다 | (`house_protected` 또는 `house_seized`) 그리고 꺼짐(`dead_serei`) 그리고 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_serei`, 켜짐 `spared_serei` | [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) → 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 4(막힘); 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 5; 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1; 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2(막힘) 등 10곳<br>[`spared_serei`](../10_World_State_and_Flags/flags_stuv.md#spared_serei) → 이름의 책 `serei`(막힘) | `data/maps/calledan.json:3339` |
-| 이름 있는 인물의 죽음 | 부원장 오스렐을(를) 쓰러뜨린다 | 꺼짐(`dead_osrel`) 그리고 꺼짐(`square_blocked`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_osrel`, 켜짐 `spared_osrel` | [`dead_osrel`](../10_World_State_and_Flags/flags_def.md#dead_osrel) → 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 7(막힘); 대화 [osrel](../04_Dialogue_Database/osrel.md)(막힘); 이름의 책 `osrel`<br>[`spared_osrel`](../10_World_State_and_Flags/flags_stuv.md#spared_osrel) → 이름의 책 `osrel`(막힘) | `data/maps/calledan.json:3372` |
-| 이름 있는 인물의 죽음 | 점등인 카일렌 모르을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_lamplighter`, 켜짐 `gate_open`, 켜짐 `spared_lamplighter` | [`dead_lamplighter`](../10_World_State_and_Flags/flags_def.md#dead_lamplighter) → 이름의 책 `lamplighter`; 코드 `brand`<br>[`gate_open`](../10_World_State_and_Flags/flags_ghij.md#gate_open) → 대화 [gnomon_gate](../04_Dialogue_Database/gnomon_gate.md)(막힘); 대화 [gnomon_gate](../04_Dialogue_Database/gnomon_gate.md); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [긴 그림자](../03_NPC_Database/calledan__gate_shade_0.md)(`gate_shade_0`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [긴 그림자](../03_NPC_Database/calledan__gate_shade_0.md)(`gate_shade_1`)(막힘) 등 9곳<br>[`spared_lamplighter`](../10_World_State_and_Flags/flags_stuv.md#spared_lamplighter) → 이름의 책 `lamplighter`(막힘) | `data/maps/calledan.json:3533` |
-| 이름 있는 인물의 죽음 | 오드릭 바르탄을(를) 쓰러뜨린다 | 꺼짐(`dead_odric`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_odric`, 켜짐 `spared_odric` | [`dead_odric`](../10_World_State_and_Flags/flags_def.md#dead_odric) → 퀘스트 [등을 켜 둔 집](../05_Quest_Database/sq_swallowed_vartan.md); 이름의 책 `odric`<br>[`spared_odric`](../10_World_State_and_Flags/flags_stuv.md#spared_odric) → 이름의 책 `odric`(막힘) | `data/maps/calledan.json:3549` |
-| 이름 있는 인물의 죽음 | 다리야을(를) 쓰러뜨린다 | `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_dariya`, 켜짐 `spared_dariya` | [`dead_dariya`](../10_World_State_and_Flags/flags_def.md#dead_dariya) → [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [장터에서 온 빚꾼](../03_NPC_Database/calledan__lm_debtor_square.md)(`lm_debtor_square`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya_gate`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [장터에서 온 빚꾼](../03_NPC_Database/calledan__lm_debtor_square.md)(`lm_debtor_gate`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md) 아군 참전 `gate_square`(막힘) 등 8곳<br>[`spared_dariya`](../10_World_State_and_Flags/flags_stuv.md#spared_dariya) → 이름의 책 `dariya`(막힘) | `data/maps/calledan.json:3662` |
-| 이름 있는 인물의 죽음 | 다리야을(를) 쓰러뜨린다 | `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 (`act3_with_ashcloak` 또는 `act3_with_house` 또는 `act3_alone` 또는 `square_passed`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_dariya`, 켜짐 `spared_dariya` | [`dead_dariya`](../10_World_State_and_Flags/flags_def.md#dead_dariya) → [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya_square`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [장터에서 온 빚꾼](../03_NPC_Database/calledan__lm_debtor_square.md)(`lm_debtor_square`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [장터에서 온 빚꾼](../03_NPC_Database/calledan__lm_debtor_square.md)(`lm_debtor_gate`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md) 아군 참전 `gate_square`(막힘) 등 8곳<br>[`spared_dariya`](../10_World_State_and_Flags/flags_stuv.md#spared_dariya) → 이름의 책 `dariya`(막힘) | `data/maps/calledan.json:3686` |
-| 이름 있는 인물의 죽음 | 재망토 하벨을(를) 쓰러뜨린다 | `lg_home` 그리고 `lg_free_havel` 그리고 꺼짐(`dead_lg_havel`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_lg_havel`, 켜짐 `spared_lg_havel` | [`dead_lg_havel`](../10_World_State_and_Flags/flags_def.md#dead_lg_havel) → [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [재망토 하벨](../03_NPC_Database/lg_havel.md)(`havel`)(막힘); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [재망토 하벨](../03_NPC_Database/lg_havel.md)(`havel_wait`)(막힘); 이름의 책 `lg_havel`<br>[`spared_lg_havel`](../10_World_State_and_Flags/flags_stuv.md#spared_lg_havel) → 이름의 책 `lg_havel`(막힘) | `data/maps/calledan.json:3712` |
-| 이름 있는 인물의 죽음 | 노래꾼 시에나을(를) 쓰러뜨린다 | `lg_home` 그리고 `lg_free_siena` | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_lg_siena`, 켜짐 `spared_lg_siena` | [`dead_lg_siena`](../10_World_State_and_Flags/flags_def.md#dead_lg_siena) → [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [노래꾼 시에나](../03_NPC_Database/lg_siena.md)(`siena`)(막힘); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [노래꾼 시에나](../03_NPC_Database/lg_siena.md)(`siena_wait`)(막힘); 이름의 책 `lg_siena`<br>[`spared_lg_siena`](../10_World_State_and_Flags/flags_stuv.md#spared_lg_siena) → 이름의 책 `lg_siena`(막힘) | `data/maps/calledan.json:3725` |
-| 이름 있는 인물의 죽음 | 심부름꾼 미로을(를) 쓰러뜨린다 | `lg_home` 그리고 `lg_free_miro` | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_lg_miro`, 켜짐 `spared_lg_miro` | [`dead_lg_miro`](../10_World_State_and_Flags/flags_def.md#dead_lg_miro) → [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [심부름꾼 미로](../03_NPC_Database/lg_miro.md)(`miro`)(막힘); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [심부름꾼 미로](../03_NPC_Database/lg_miro.md)(`miro_wait`)(막힘); 이름의 책 `lg_miro`<br>[`spared_lg_miro`](../10_World_State_and_Flags/flags_stuv.md#spared_lg_miro) → 이름의 책 `lg_miro`(막힘) | `data/maps/calledan.json:3738` |
-| 이름 있는 인물의 죽음 | 서기 도르나을(를) 쓰러뜨린다 | `lg_home` 그리고 `lg_free_dorna` | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_lg_dorna`, 켜짐 `spared_lg_dorna` | [`dead_lg_dorna`](../10_World_State_and_Flags/flags_def.md#dead_lg_dorna) → [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [서기 도르나](../03_NPC_Database/lg_dorna.md)(`dorna`)(막힘); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [서기 도르나](../03_NPC_Database/lg_dorna.md)(`dorna_wait`)(막힘); 이름의 책 `lg_dorna`<br>[`spared_lg_dorna`](../10_World_State_and_Flags/flags_stuv.md#spared_lg_dorna) → 이름의 책 `lg_dorna`(막힘) | `data/maps/calledan.json:3751` |
-| 이름 있는 인물의 죽음 | 등지기 베라을(를) 쓰러뜨린다 | `lg_home` 그리고 `lg_free_vera` 그리고 꺼짐(`lg_fled`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_lg_vera`, 켜짐 `spared_lg_vera` | [`dead_lg_vera`](../10_World_State_and_Flags/flags_def.md#dead_lg_vera) → [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등지기 베라](../03_NPC_Database/lg_vera.md)(`vera`)(막힘); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등지기 베라](../03_NPC_Database/lg_vera.md)(`vera_wait`)(막힘); 이름의 책 `lg_vera`<br>[`spared_lg_vera`](../10_World_State_and_Flags/flags_stuv.md#spared_lg_vera) → 이름의 책 `lg_vera`(막힘) | `data/maps/calledan.json:3764` |
-| 이름 있는 인물의 죽음 | 빵장수 파벨을(를) 쓰러뜨린다 | `lg_home` 그리고 `lg_free_pavel` 그리고 `lg_pavel_turned` | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_lg_pavel`, 켜짐 `spared_lg_pavel` | [`dead_lg_pavel`](../10_World_State_and_Flags/flags_def.md#dead_lg_pavel) → [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)(`pavel`)(막힘); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)(`pavel_wait`)(막힘); 이름의 책 `lg_pavel`<br>[`spared_lg_pavel`](../10_World_State_and_Flags/flags_stuv.md#spared_lg_pavel) → 이름의 책 `lg_pavel`(막힘) | `data/maps/calledan.json:3777` |
-| 이름 있는 인물의 죽음 | 판사 로엔 하스트을(를) 쓰러뜨린다 | `lg_home` 그리고 `lg_judge_free` | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_lg_roen`, 켜짐 `spared_lg_roen` | [`dead_lg_roen`](../10_World_State_and_Flags/flags_def.md#dead_lg_roen) → [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [판사 로엔 하스트](../03_NPC_Database/lg_roen.md)(`roen`)(막힘); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [판사 로엔 하스트](../03_NPC_Database/lg_roen.md)(`roen_wait`)(막힘); 이름의 책 `lg_roen`<br>[`spared_lg_roen`](../10_World_State_and_Flags/flags_stuv.md#spared_lg_roen) → 이름의 책 `lg_roen`(막힘) | `data/maps/calledan.json:3790` |
-| 이름 있는 인물의 죽음 | 루카을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_fence_ruka`, 켜짐 `dead_ruka`, 켜짐 `spared_fence_ruka` | [`dead_fence_ruka`](../10_World_State_and_Flags/flags_def.md#dead_fence_ruka) → 이름의 책 `fence_ruka`<br>[`spared_fence_ruka`](../10_World_State_and_Flags/flags_stuv.md#spared_fence_ruka) → 이름의 책 `fence_ruka`(막힘) | `data/maps/calledan.json:3803` |
-| 이름 있는 인물의 죽음 | 할다을(를) 쓰러뜨린다 | `bell_5` 그리고 `act1_refugees_saved` 그리고 꺼짐(`dead_halda`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_halda`, 켜짐 `spared_halda` | [`dead_halda`](../10_World_State_and_Flags/flags_def.md#dead_halda) → 대화 [ose_healer/greet](../04_Dialogue_Database/ose_healer.md#node-greet) 선택지 2(막힘); 대화 [ose_healer/greet](../04_Dialogue_Database/ose_healer.md#node-greet) 선택지 3; 이름의 책 `halda`<br>[`spared_halda`](../10_World_State_and_Flags/flags_stuv.md#spared_halda) → 이름의 책 `halda`(막힘) | `data/maps/calledan.json:3816` |
-| 이름 있는 인물의 죽음 | 수금 수사 페넬을(를) 쓰러뜨린다 | (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_fenel`, 켜짐 `spared_fenel` | [`dead_fenel`](../10_World_State_and_Flags/flags_def.md#dead_fenel) → 대화 [fenel_note](../04_Dialogue_Database/fenel_note.md)(막힘); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_vault`)(막힘); 이름의 책 `fenel`<br>[`spared_fenel`](../10_World_State_and_Flags/flags_stuv.md#spared_fenel) → 대화 [fenel_last/greet](../04_Dialogue_Database/fenel_last.md#node-greet) 선택지 1; 대화 [fenel_note](../04_Dialogue_Database/fenel_note.md); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_vault`); 이름의 책 `fenel`(막힘) | `data/maps/calledan.json:3828` |
-| 이름 있는 인물의 죽음 | 베 짜는 레나을(를) 쓰러뜨린다 | `db_oda_covered` 그리고 꺼짐(`renna_answered`) 그리고 꺼짐(`dead_renna`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_renna`, 켜짐 `spared_renna` | [`dead_renna`](../10_World_State_and_Flags/flags_def.md#dead_renna) → 대화 [db_pim/greet](../04_Dialogue_Database/db_pim.md#node-greet) 선택지 2; 이름의 책 `renna`<br>[`spared_renna`](../10_World_State_and_Flags/flags_stuv.md#spared_renna) → 이름의 책 `renna`(막힘) | `data/maps/calledan.json:3840` |
-| 이름 있는 인물의 죽음 | 눈먼 셀마을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_selma`, 켜짐 `spared_selma` | [`dead_selma`](../10_World_State_and_Flags/flags_def.md#dead_selma) → 퀘스트 [마지막 손님](../05_Quest_Database/sq_last_cup.md) | `data/maps/calledan.json:617` |
-| 이름 있는 인물의 죽음 | 할다을(를) 쓰러뜨린다 | `act1_refugees_saved` | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_halda`, 켜짐 `spared_halda` | [`dead_halda`](../10_World_State_and_Flags/flags_def.md#dead_halda) → 대화 [ose_healer/greet](../04_Dialogue_Database/ose_healer.md#node-greet) 선택지 2(막힘); 대화 [ose_healer/greet](../04_Dialogue_Database/ose_healer.md#node-greet) 선택지 3; [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [할다](../03_NPC_Database/halda.md)(`halda`)(막힘); 이름의 책 `halda`<br>[`spared_halda`](../10_World_State_and_Flags/flags_stuv.md#spared_halda) → 이름의 책 `halda`(막힘) | `data/maps/calledan.json:759` |
-| 이름 있는 인물의 죽음 | 오렐 수사을(를) 쓰러뜨린다 | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`dead_orel`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_orel`, 켜짐 `spared_orel` | [`dead_orel`](../10_World_State_and_Flags/flags_def.md#dead_orel) → 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 5(막힘); [호박 평원](../02_World_and_Maps/amber_fields.md)의 [오렐 수사](../03_NPC_Database/orel.md)(`orel`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [늦게 온 상인](../03_NPC_Database/calledan__inn_keeper_other.md)(`inn_keeper_other`); 이름의 책 `orel`<br>[`spared_orel`](../10_World_State_and_Flags/flags_stuv.md#spared_orel) → 이름의 책 `orel`(막힘) | `data/maps/calledan.json:771` |
-| 이름 있는 인물의 죽음 | 테반 루크을(를) 쓰러뜨린다 | 꺼짐(`first_anchor_cut`) 그리고 꺼짐(`seventh_anchor_cut`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_teven`, 켜짐 `spared_teven` | [`dead_teven`](../10_World_State_and_Flags/flags_def.md#dead_teven) → 퀘스트 [서쪽 망루의 닻](../05_Quest_Database/sq_first_anchor.md); 종 `bell_4`(막힘); 이름의 책 `teven`<br>[`spared_teven`](../10_World_State_and_Flags/flags_stuv.md#spared_teven) → 이름의 책 `teven`(막힘) | `data/maps/calledan.json:1110` |
-| 이름 있는 인물의 죽음 | 원장 세레이 담을(를) 쓰러뜨린다 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` 그리고 꺼짐(`dead_serei`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_serei`, 켜짐 `spared_serei` | [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) → 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 4(막힘); 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 5; 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1; 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2(막힘) 등 10곳<br>[`spared_serei`](../10_World_State_and_Flags/flags_stuv.md#spared_serei) → 이름의 책 `serei`(막힘) | `data/maps/calledan.json:3441` |
+| 이름 있는 인물의 죽음 | 마로크 엘스을(를) 쓰러뜨린다 | `ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_marok`, 켜짐 `spared_marok` | [`dead_marok`](../10_World_State_and_Flags/flags_def.md#dead_marok) → 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 1(막힘); 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 2(막힘); 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 3; 대화 [camp_sayra_act3/greet](../04_Dialogue_Database/camp_sayra_act3.md#node-greet) 선택지 2(막힘) 등 9곳<br>[`spared_marok`](../10_World_State_and_Flags/flags_stuv.md#spared_marok) → 이름의 책 `marok`(막힘) | `data/maps/calledan.json:47` |
+| 이름 있는 인물의 죽음 | 원장 세레이 담을(를) 쓰러뜨린다 | (`house_protected` 또는 `house_seized`) 그리고 꺼짐(`dead_serei`) 그리고 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_serei`, 켜짐 `spared_serei` | [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) → 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 4(막힘); 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 5; 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1; 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2(막힘) 등 10곳<br>[`spared_serei`](../10_World_State_and_Flags/flags_stuv.md#spared_serei) → 이름의 책 `serei`(막힘) | `data/maps/calledan.json:91` |
+| 이름 있는 인물의 죽음 | 부원장 오스렐을(를) 쓰러뜨린다 | 꺼짐(`dead_osrel`) 그리고 꺼짐(`square_blocked`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_osrel`, 켜짐 `spared_osrel` | [`dead_osrel`](../10_World_State_and_Flags/flags_def.md#dead_osrel) → 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 7(막힘); 대화 [osrel](../04_Dialogue_Database/osrel.md)(막힘); 이름의 책 `osrel`<br>[`spared_osrel`](../10_World_State_and_Flags/flags_stuv.md#spared_osrel) → 이름의 책 `osrel`(막힘) | `data/maps/calledan.json:124` |
+| 이름 있는 인물의 죽음 | 점등인 카일렌 모르을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_lamplighter`, 켜짐 `gate_open`, 켜짐 `spared_lamplighter` | [`dead_lamplighter`](../10_World_State_and_Flags/flags_def.md#dead_lamplighter) → 이름의 책 `lamplighter`; 코드 `brand`<br>[`gate_open`](../10_World_State_and_Flags/flags_ghij.md#gate_open) → 대화 [gnomon_gate](../04_Dialogue_Database/gnomon_gate.md)(막힘); 대화 [gnomon_gate](../04_Dialogue_Database/gnomon_gate.md); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [긴 그림자](../03_NPC_Database/calledan__gate_shade_0.md)(`gate_shade_0`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [긴 그림자](../03_NPC_Database/calledan__gate_shade_0.md)(`gate_shade_1`)(막힘) 등 9곳<br>[`spared_lamplighter`](../10_World_State_and_Flags/flags_stuv.md#spared_lamplighter) → 이름의 책 `lamplighter`(막힘) | `data/maps/calledan.json:285` |
+| 이름 있는 인물의 죽음 | 오드릭 바르탄을(를) 쓰러뜨린다 | 꺼짐(`dead_odric`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_odric`, 켜짐 `spared_odric` | [`dead_odric`](../10_World_State_and_Flags/flags_def.md#dead_odric) → 퀘스트 [등을 켜 둔 집](../05_Quest_Database/sq_swallowed_vartan.md); 이름의 책 `odric`<br>[`spared_odric`](../10_World_State_and_Flags/flags_stuv.md#spared_odric) → 이름의 책 `odric`(막힘) | `data/maps/calledan.json:301` |
+| 이름 있는 인물의 죽음 | 다리야을(를) 쓰러뜨린다 | `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_dariya`, 켜짐 `spared_dariya` | [`dead_dariya`](../10_World_State_and_Flags/flags_def.md#dead_dariya) → [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [장터에서 온 빚꾼](../03_NPC_Database/calledan__lm_debtor_square.md)(`lm_debtor_square`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya_gate`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [장터에서 온 빚꾼](../03_NPC_Database/calledan__lm_debtor_square.md)(`lm_debtor_gate`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md) 아군 참전 `gate_square`(막힘) 등 8곳<br>[`spared_dariya`](../10_World_State_and_Flags/flags_stuv.md#spared_dariya) → 이름의 책 `dariya`(막힘) | `data/maps/calledan.json:414` |
+| 이름 있는 인물의 죽음 | 다리야을(를) 쓰러뜨린다 | `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 (`act3_with_ashcloak` 또는 `act3_with_house` 또는 `act3_alone` 또는 `square_passed`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_dariya`, 켜짐 `spared_dariya` | [`dead_dariya`](../10_World_State_and_Flags/flags_def.md#dead_dariya) → [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya_square`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [장터에서 온 빚꾼](../03_NPC_Database/calledan__lm_debtor_square.md)(`lm_debtor_square`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [장터에서 온 빚꾼](../03_NPC_Database/calledan__lm_debtor_square.md)(`lm_debtor_gate`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md) 아군 참전 `gate_square`(막힘) 등 8곳<br>[`spared_dariya`](../10_World_State_and_Flags/flags_stuv.md#spared_dariya) → 이름의 책 `dariya`(막힘) | `data/maps/calledan.json:438` |
+| 이름 있는 인물의 죽음 | 재망토 하벨을(를) 쓰러뜨린다 | `lg_home` 그리고 `lg_free_havel` 그리고 꺼짐(`dead_lg_havel`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_lg_havel`, 켜짐 `spared_lg_havel` | [`dead_lg_havel`](../10_World_State_and_Flags/flags_def.md#dead_lg_havel) → [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [재망토 하벨](../03_NPC_Database/lg_havel.md)(`havel`)(막힘); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [재망토 하벨](../03_NPC_Database/lg_havel.md)(`havel_wait`)(막힘); 이름의 책 `lg_havel`<br>[`spared_lg_havel`](../10_World_State_and_Flags/flags_stuv.md#spared_lg_havel) → 이름의 책 `lg_havel`(막힘) | `data/maps/calledan.json:464` |
+| 이름 있는 인물의 죽음 | 노래꾼 시에나을(를) 쓰러뜨린다 | `lg_home` 그리고 `lg_free_siena` | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_lg_siena`, 켜짐 `spared_lg_siena` | [`dead_lg_siena`](../10_World_State_and_Flags/flags_def.md#dead_lg_siena) → [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [노래꾼 시에나](../03_NPC_Database/lg_siena.md)(`siena`)(막힘); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [노래꾼 시에나](../03_NPC_Database/lg_siena.md)(`siena_wait`)(막힘); 이름의 책 `lg_siena`<br>[`spared_lg_siena`](../10_World_State_and_Flags/flags_stuv.md#spared_lg_siena) → 이름의 책 `lg_siena`(막힘) | `data/maps/calledan.json:477` |
+| 이름 있는 인물의 죽음 | 심부름꾼 미로을(를) 쓰러뜨린다 | `lg_home` 그리고 `lg_free_miro` | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_lg_miro`, 켜짐 `spared_lg_miro` | [`dead_lg_miro`](../10_World_State_and_Flags/flags_def.md#dead_lg_miro) → [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [심부름꾼 미로](../03_NPC_Database/lg_miro.md)(`miro`)(막힘); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [심부름꾼 미로](../03_NPC_Database/lg_miro.md)(`miro_wait`)(막힘); 이름의 책 `lg_miro`<br>[`spared_lg_miro`](../10_World_State_and_Flags/flags_stuv.md#spared_lg_miro) → 이름의 책 `lg_miro`(막힘) | `data/maps/calledan.json:490` |
+| 이름 있는 인물의 죽음 | 서기 도르나을(를) 쓰러뜨린다 | `lg_home` 그리고 `lg_free_dorna` | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_lg_dorna`, 켜짐 `spared_lg_dorna` | [`dead_lg_dorna`](../10_World_State_and_Flags/flags_def.md#dead_lg_dorna) → [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [서기 도르나](../03_NPC_Database/lg_dorna.md)(`dorna`)(막힘); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [서기 도르나](../03_NPC_Database/lg_dorna.md)(`dorna_wait`)(막힘); 이름의 책 `lg_dorna`<br>[`spared_lg_dorna`](../10_World_State_and_Flags/flags_stuv.md#spared_lg_dorna) → 이름의 책 `lg_dorna`(막힘) | `data/maps/calledan.json:503` |
+| 이름 있는 인물의 죽음 | 등지기 베라을(를) 쓰러뜨린다 | `lg_home` 그리고 `lg_free_vera` 그리고 꺼짐(`lg_fled`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_lg_vera`, 켜짐 `spared_lg_vera` | [`dead_lg_vera`](../10_World_State_and_Flags/flags_def.md#dead_lg_vera) → [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등지기 베라](../03_NPC_Database/lg_vera.md)(`vera`)(막힘); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등지기 베라](../03_NPC_Database/lg_vera.md)(`vera_wait`)(막힘); 이름의 책 `lg_vera`<br>[`spared_lg_vera`](../10_World_State_and_Flags/flags_stuv.md#spared_lg_vera) → 이름의 책 `lg_vera`(막힘) | `data/maps/calledan.json:516` |
+| 이름 있는 인물의 죽음 | 빵장수 파벨을(를) 쓰러뜨린다 | `lg_home` 그리고 `lg_free_pavel` 그리고 `lg_pavel_turned` | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_lg_pavel`, 켜짐 `spared_lg_pavel` | [`dead_lg_pavel`](../10_World_State_and_Flags/flags_def.md#dead_lg_pavel) → [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)(`pavel`)(막힘); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)(`pavel_wait`)(막힘); 이름의 책 `lg_pavel`<br>[`spared_lg_pavel`](../10_World_State_and_Flags/flags_stuv.md#spared_lg_pavel) → 이름의 책 `lg_pavel`(막힘) | `data/maps/calledan.json:529` |
+| 이름 있는 인물의 죽음 | 판사 로엔 하스트을(를) 쓰러뜨린다 | `lg_home` 그리고 `lg_judge_free` | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_lg_roen`, 켜짐 `spared_lg_roen` | [`dead_lg_roen`](../10_World_State_and_Flags/flags_def.md#dead_lg_roen) → [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [판사 로엔 하스트](../03_NPC_Database/lg_roen.md)(`roen`)(막힘); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [판사 로엔 하스트](../03_NPC_Database/lg_roen.md)(`roen_wait`)(막힘); 이름의 책 `lg_roen`<br>[`spared_lg_roen`](../10_World_State_and_Flags/flags_stuv.md#spared_lg_roen) → 이름의 책 `lg_roen`(막힘) | `data/maps/calledan.json:542` |
+| 이름 있는 인물의 죽음 | 루카을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_fence_ruka`, 켜짐 `dead_ruka`, 켜짐 `spared_fence_ruka` | [`dead_fence_ruka`](../10_World_State_and_Flags/flags_def.md#dead_fence_ruka) → 이름의 책 `fence_ruka`<br>[`spared_fence_ruka`](../10_World_State_and_Flags/flags_stuv.md#spared_fence_ruka) → 이름의 책 `fence_ruka`(막힘) | `data/maps/calledan.json:555` |
+| 이름 있는 인물의 죽음 | 할다을(를) 쓰러뜨린다 | `bell_5` 그리고 `act1_refugees_saved` 그리고 꺼짐(`dead_halda`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_halda`, 켜짐 `spared_halda` | [`dead_halda`](../10_World_State_and_Flags/flags_def.md#dead_halda) → 대화 [ose_healer/greet](../04_Dialogue_Database/ose_healer.md#node-greet) 선택지 2(막힘); 대화 [ose_healer/greet](../04_Dialogue_Database/ose_healer.md#node-greet) 선택지 3; 이름의 책 `halda`<br>[`spared_halda`](../10_World_State_and_Flags/flags_stuv.md#spared_halda) → 이름의 책 `halda`(막힘) | `data/maps/calledan.json:568` |
+| 이름 있는 인물의 죽음 | 수금 수사 페넬을(를) 쓰러뜨린다 | (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_fenel`, 켜짐 `spared_fenel` | [`dead_fenel`](../10_World_State_and_Flags/flags_def.md#dead_fenel) → 대화 [fenel_note](../04_Dialogue_Database/fenel_note.md)(막힘); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_vault`)(막힘); 이름의 책 `fenel`<br>[`spared_fenel`](../10_World_State_and_Flags/flags_stuv.md#spared_fenel) → 대화 [fenel_last/greet](../04_Dialogue_Database/fenel_last.md#node-greet) 선택지 1; 대화 [fenel_note](../04_Dialogue_Database/fenel_note.md); [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_vault`); 이름의 책 `fenel`(막힘) | `data/maps/calledan.json:580` |
+| 이름 있는 인물의 죽음 | 베 짜는 레나을(를) 쓰러뜨린다 | `db_oda_covered` 그리고 꺼짐(`renna_answered`) 그리고 꺼짐(`dead_renna`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_renna`, 켜짐 `spared_renna` | [`dead_renna`](../10_World_State_and_Flags/flags_def.md#dead_renna) → 대화 [db_pim/greet](../04_Dialogue_Database/db_pim.md#node-greet) 선택지 2; 이름의 책 `renna`<br>[`spared_renna`](../10_World_State_and_Flags/flags_stuv.md#spared_renna) → 이름의 책 `renna`(막힘) | `data/maps/calledan.json:592` |
+| 이름 있는 인물의 죽음 | 눈먼 셀마을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_selma`, 켜짐 `spared_selma` | [`dead_selma`](../10_World_State_and_Flags/flags_def.md#dead_selma) → 퀘스트 [마지막 손님](../05_Quest_Database/sq_last_cup.md) | `data/maps/calledan.json:11` |
+| 이름 있는 인물의 죽음 | 할다을(를) 쓰러뜨린다 | `act1_refugees_saved` | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_halda`, 켜짐 `spared_halda` | [`dead_halda`](../10_World_State_and_Flags/flags_def.md#dead_halda) → 대화 [ose_healer/greet](../04_Dialogue_Database/ose_healer.md#node-greet) 선택지 2(막힘); 대화 [ose_healer/greet](../04_Dialogue_Database/ose_healer.md#node-greet) 선택지 3; [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [할다](../03_NPC_Database/halda.md)(`halda`)(막힘); 이름의 책 `halda`<br>[`spared_halda`](../10_World_State_and_Flags/flags_stuv.md#spared_halda) → 이름의 책 `halda`(막힘) | `data/maps/calledan.json:11` |
+| 이름 있는 인물의 죽음 | 오렐 수사을(를) 쓰러뜨린다 | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`dead_orel`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_orel`, 켜짐 `spared_orel` | [`dead_orel`](../10_World_State_and_Flags/flags_def.md#dead_orel) → 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 5(막힘); [호박 평원](../02_World_and_Maps/amber_fields.md)의 [오렐 수사](../03_NPC_Database/orel.md)(`orel`)(막힘); [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [늦게 온 상인](../03_NPC_Database/calledan__inn_keeper_other.md)(`inn_keeper_other`); 이름의 책 `orel`<br>[`spared_orel`](../10_World_State_and_Flags/flags_stuv.md#spared_orel) → 이름의 책 `orel`(막힘) | `data/maps/calledan.json:11` |
+| 이름 있는 인물의 죽음 | 테반 루크을(를) 쓰러뜨린다 | 꺼짐(`first_anchor_cut`) 그리고 꺼짐(`seventh_anchor_cut`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_teven`, 켜짐 `spared_teven` | [`dead_teven`](../10_World_State_and_Flags/flags_def.md#dead_teven) → 퀘스트 [서쪽 망루의 닻](../05_Quest_Database/sq_first_anchor.md); 종 `bell_4`(막힘); 이름의 책 `teven`<br>[`spared_teven`](../10_World_State_and_Flags/flags_stuv.md#spared_teven) → 이름의 책 `teven`(막힘) | `data/maps/calledan.json:11` |
+| 이름 있는 인물의 죽음 | 원장 세레이 담을(를) 쓰러뜨린다 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` 그리고 꺼짐(`dead_serei`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_serei`, 켜짐 `spared_serei` | [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei) → 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 4(막힘); 대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 5; 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1; 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2(막힘) 등 10곳<br>[`spared_serei`](../10_World_State_and_Flags/flags_stuv.md#spared_serei) → 이름의 책 `serei`(막힘) | `data/maps/calledan.json:193` |
 
 ## 해시계탑
 
 ### 해시계탑 — (이름 없는 구역 `hall`)
 
-`combat:gnomon/hall` · `data/maps/gnomon.json:101`
+`combat:gnomon/hall` · `data/maps/gnomon.json:110`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 호박 망령 ×8 · 증원 2번
@@ -507,7 +507,7 @@
 
 ### 해시계탑 — (이름 없는 구역 `gallery`)
 
-`combat:gnomon/gallery` · `data/maps/gnomon.json:292`
+`combat:gnomon/gallery` · `data/maps/gnomon.json:304`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다 · 등장 조건 꺼짐(`kings_order`)
 - 내용: 적: 궁정 마법사 ×6, 왕의 시종 골렘 ×2 · 증원 1번
@@ -517,7 +517,7 @@
 
 ### 해시계탑 — (이름 없는 구역 `gnomon_top`)
 
-`combat:gnomon/gnomon_top` · `data/maps/gnomon.json:884`
+`combat:gnomon/gnomon_top` · `data/maps/gnomon.json:908`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다 · 등장 조건 `iren_fought_last` / `sayra_fought_last`
 - 내용: 적: 이렌 콜 ×2, 사이라 벨 ×2 · 증원 2번
@@ -527,11 +527,11 @@
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 이름 있는 인물의 죽음 | 저녁의 대사제 브루나을(를) 쓰러뜨린다 | `bruna_voice_embraced` | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_bruna_foe`, 켜짐 `spared_bruna_foe` | [`dead_bruna_foe`](../10_World_State_and_Flags/flags_def.md#dead_bruna_foe) → 퀘스트 [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md); 이름의 책 `bruna_foe`<br>[`spared_bruna_foe`](../10_World_State_and_Flags/flags_stuv.md#spared_bruna_foe) → 이름의 책 `bruna_foe`(막힘) | `data/maps/gnomon.json:621` |
-| 이름 있는 인물의 죽음 | 마렌을(를) 쓰러뜨린다 | 꺼짐(`maren_freed`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_maren`, 켜짐 `spared_maren` | [`dead_maren`](../10_World_State_and_Flags/flags_def.md#dead_maren) → 이름의 책 `maren`<br>[`spared_maren`](../10_World_State_and_Flags/flags_stuv.md#spared_maren) → 이름의 책 `maren`(막힘) | `data/maps/gnomon.json:837` |
-| 이름 있는 인물의 죽음 | 베스페론을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `act3_vesperon_fell`, 켜짐 `dead_vesperon`, 켜짐 `spared_vesperon` | [`act3_vesperon_fell`](../10_World_State_and_Flags/flags_abc.md#act3_vesperon_fell) → 대화 [bruna_bell](../04_Dialogue_Database/bruna_bell.md); 대화 [iren_last](../04_Dialogue_Database/iren_last.md); 대화 [last_bell](../04_Dialogue_Database/last_bell.md); 대화 [last_bell/greet](../04_Dialogue_Database/last_bell.md#node-greet) 선택지 1 등 12곳<br>[`dead_vesperon`](../10_World_State_and_Flags/flags_def.md#dead_vesperon) → 이름의 책 `vesperon`<br>[`spared_vesperon`](../10_World_State_and_Flags/flags_stuv.md#spared_vesperon) → 이름의 책 `vesperon`(막힘) | `data/maps/gnomon.json:1221` |
-| 이름 있는 인물의 죽음 | 이렌 콜을(를) 쓰러뜨린다 | `iren_fought_last` | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_iren`, 켜짐 `spared_iren` | — | `data/maps/gnomon.json:1232` |
-| 이름 있는 인물의 죽음 | 사이라 벨을(를) 쓰러뜨린다 | `sayra_fought_last` | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_sayra`, 켜짐 `spared_sayra` | — | `data/maps/gnomon.json:1233` |
+| 이름 있는 인물의 죽음 | 저녁의 대사제 브루나을(를) 쓰러뜨린다 | `bruna_voice_embraced` | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_bruna_foe`, 켜짐 `spared_bruna_foe` | [`dead_bruna_foe`](../10_World_State_and_Flags/flags_def.md#dead_bruna_foe) → 퀘스트 [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md); 이름의 책 `bruna_foe`<br>[`spared_bruna_foe`](../10_World_State_and_Flags/flags_stuv.md#spared_bruna_foe) → 이름의 책 `bruna_foe`(막힘) | `data/maps/gnomon.json:639` |
+| 이름 있는 인물의 죽음 | 마렌을(를) 쓰러뜨린다 | 꺼짐(`maren_freed`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_maren`, 켜짐 `spared_maren` | [`dead_maren`](../10_World_State_and_Flags/flags_def.md#dead_maren) → 이름의 책 `maren`<br>[`spared_maren`](../10_World_State_and_Flags/flags_stuv.md#spared_maren) → 이름의 책 `maren`(막힘) | `data/maps/gnomon.json:861` |
+| 이름 있는 인물의 죽음 | 베스페론을(를) 쓰러뜨린다 | — | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `act3_vesperon_fell`, 켜짐 `dead_vesperon`, 켜짐 `spared_vesperon` | [`act3_vesperon_fell`](../10_World_State_and_Flags/flags_abc.md#act3_vesperon_fell) → 대화 [bruna_bell](../04_Dialogue_Database/bruna_bell.md); 대화 [iren_last](../04_Dialogue_Database/iren_last.md); 대화 [last_bell](../04_Dialogue_Database/last_bell.md); 대화 [last_bell/greet](../04_Dialogue_Database/last_bell.md#node-greet) 선택지 1 등 12곳<br>[`dead_vesperon`](../10_World_State_and_Flags/flags_def.md#dead_vesperon) → 이름의 책 `vesperon`<br>[`spared_vesperon`](../10_World_State_and_Flags/flags_stuv.md#spared_vesperon) → 이름의 책 `vesperon`(막힘) | `data/maps/gnomon.json:1245` |
+| 이름 있는 인물의 죽음 | 이렌 콜을(를) 쓰러뜨린다 | `iren_fought_last` | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_iren`, 켜짐 `spared_iren` | — | `data/maps/gnomon.json:1256` |
+| 이름 있는 인물의 죽음 | 사이라 벨을(를) 쓰러뜨린다 | `sayra_fought_last` | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_sayra`, 켜짐 `spared_sayra` | — | `data/maps/gnomon.json:1257` |
 
 ## 종골
 
@@ -580,7 +580,7 @@
 
 ### 한낮 수도원 — 마른 폭포 협곡
 
-`combat:noonhold/dry_gorge` · `data/maps/noonhold.json:14`
+`combat:noonhold/dry_gorge` · `data/maps/noonhold.json:15`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 재가 된 순례자 ×2, 재가 되라고 말하던 이 ×1 · 증원 1번
@@ -589,7 +589,7 @@
 
 ### 한낮 수도원 — 재 창고
 
-`combat:noonhold/ash_cellar` · `data/maps/noonhold.json:779`
+`combat:noonhold/ash_cellar` · `data/maps/noonhold.json:175`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 재가 된 순례자 ×12
@@ -598,7 +598,7 @@
 
 ### 한낮 수도원 — 와이번 둥지
 
-`combat:noonhold/wyvern_nest` · `data/maps/noonhold.json:17`
+`combat:noonhold/wyvern_nest` · `data/maps/noonhold.json:18`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다 · 등장 조건 꺼짐(`nh_bait_set`) 그리고 꺼짐(`nh_wyvern_left`)
 - 내용: 적: 벼랑의 푸른 어미 ×1
@@ -609,7 +609,7 @@
 
 ### 한낮 수도원 — 미끼 터
 
-`combat:noonhold/bait_shelf` · `data/maps/noonhold.json:16`
+`combat:noonhold/bait_shelf` · `data/maps/noonhold.json:17`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다 · 등장 조건 `nh_bait_set` 그리고 꺼짐(`nh_wyvern_left`)
 - 내용: 적: 벼랑의 푸른 어미 ×1
@@ -621,21 +621,21 @@
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
 | 이름 있는 인물의 죽음 | 헤스타 하른을(를) 쓰러뜨린다 | 꺼짐(`nh_hesta_lie`) 그리고 꺼짐(`dead_hesta_harn`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_hesta_harn`, 켜짐 `spared_hesta_harn` | [`dead_hesta_harn`](../10_World_State_and_Flags/flags_def.md#dead_hesta_harn) → 퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md); 이름의 책 `hesta_harn`<br>[`spared_hesta_harn`](../10_World_State_and_Flags/flags_stuv.md#spared_hesta_harn) → 이름의 책 `hesta_harn`(막힘) | `data/maps/noonhold.json:26` |
-| 이름 있는 인물의 죽음 | 사냥꾼 게르트을(를) 쓰러뜨린다 | 꺼짐(`nh_mirrors_bright`) 그리고 꺼짐(`dead_nh_gert`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_nh_gert`, 켜짐 `spared_nh_gert` | [`dead_nh_gert`](../10_World_State_and_Flags/flags_def.md#dead_nh_gert) → [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [사냥꾼 게르트](../03_NPC_Database/nh_gert.md)(`gert_back`)(막힘); 이름의 책 `nh_gert`<br>[`spared_nh_gert`](../10_World_State_and_Flags/flags_stuv.md#spared_nh_gert) → 이름의 책 `nh_gert`(막힘) | `data/maps/noonhold.json:39` |
-| 이름 있는 인물의 죽음 | 사냥꾼 게르트을(를) 쓰러뜨린다 | `nh_mirrors_bright` 그리고 (`nh_mirrors_dark` 또는 `nh_mirror_broken`) 그리고 꺼짐(`dead_nh_gert`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_nh_gert`, 켜짐 `spared_nh_gert` | [`dead_nh_gert`](../10_World_State_and_Flags/flags_def.md#dead_nh_gert) → [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [사냥꾼 게르트](../03_NPC_Database/nh_gert.md)(`gert`)(막힘); 이름의 책 `nh_gert`<br>[`spared_nh_gert`](../10_World_State_and_Flags/flags_stuv.md#spared_nh_gert) → 이름의 책 `nh_gert`(막힘) | `data/maps/noonhold.json:52` |
-| 이름 있는 인물의 죽음 | 처마지기 노나을(를) 쓰러뜨린다 | 꺼짐(`nh_mirrors_bright`) 그리고 꺼짐(`dead_nh_nona`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_nh_nona`, 켜짐 `spared_nh_nona` | [`dead_nh_nona`](../10_World_State_and_Flags/flags_def.md#dead_nh_nona) → 대화 [nh_yuni/eaves](../04_Dialogue_Database/nh_yuni.md#node-eaves) 선택지 2; 대화 [nh_yuni/eaves2](../04_Dialogue_Database/nh_yuni.md#node-eaves2) 선택지 2; [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [처마지기 노나](../03_NPC_Database/nh_nona.md)(`nona_back`)(막힘); 이름의 책 `nh_nona`<br>[`spared_nh_nona`](../10_World_State_and_Flags/flags_stuv.md#spared_nh_nona) → 이름의 책 `nh_nona`(막힘) | `data/maps/noonhold.json:65` |
-| 이름 있는 인물의 죽음 | 처마지기 노나을(를) 쓰러뜨린다 | `nh_mirrors_bright` 그리고 (`nh_mirrors_dark` 또는 `nh_mirror_broken`) 그리고 꺼짐(`dead_nh_nona`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_nh_nona`, 켜짐 `spared_nh_nona` | [`dead_nh_nona`](../10_World_State_and_Flags/flags_def.md#dead_nh_nona) → 대화 [nh_yuni/eaves](../04_Dialogue_Database/nh_yuni.md#node-eaves) 선택지 2; 대화 [nh_yuni/eaves2](../04_Dialogue_Database/nh_yuni.md#node-eaves2) 선택지 2; [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [처마지기 노나](../03_NPC_Database/nh_nona.md)(`nona`)(막힘); 이름의 책 `nh_nona`<br>[`spared_nh_nona`](../10_World_State_and_Flags/flags_stuv.md#spared_nh_nona) → 이름의 책 `nh_nona`(막힘) | `data/maps/noonhold.json:78` |
-| 이름 있는 인물의 죽음 | 욜 하른을(를) 쓰러뜨린다 | `nh_yol_free` 그리고 꺼짐(`dead_yol_harn`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_yol_harn`, 켜짐 `spared_yol_harn` | [`dead_yol_harn`](../10_World_State_and_Flags/flags_def.md#dead_yol_harn) → [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [욜 하른](../03_NPC_Database/yol_harn.md)(`yol_cell`)(막힘); 이름의 책 `yol_harn`<br>[`spared_yol_harn`](../10_World_State_and_Flags/flags_stuv.md#spared_yol_harn) → 이름의 책 `yol_harn`(막힘) | `data/maps/noonhold.json:91` |
-| 이름 있는 인물의 죽음 | 견습 수사 유니을(를) 쓰러뜨린다 | `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_nh_yuni`, 켜짐 `spared_nh_yuni` | [`dead_nh_yuni`](../10_World_State_and_Flags/flags_def.md#dead_nh_yuni) → [호박 평원](../02_World_and_Maps/amber_fields.md)의 [치유사 유니](../03_NPC_Database/nh_yuni.md)(`yuni_mill`)(막힘); [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [치유사 유니](../03_NPC_Database/nh_yuni.md)(`yuni_cell`)(막힘); 이름의 책 `nh_yuni`<br>[`spared_nh_yuni`](../10_World_State_and_Flags/flags_stuv.md#spared_nh_yuni) → 이름의 책 `nh_yuni`(막힘) | `data/maps/noonhold.json:104` |
-| 이름 있는 인물의 죽음 | 견습 수사 유니을(를) 쓰러뜨린다 | 꺼짐(`nh_yuni_free`) 그리고 꺼짐(`dead_nh_yuni`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_nh_yuni`, 켜짐 `spared_nh_yuni` | [`dead_nh_yuni`](../10_World_State_and_Flags/flags_def.md#dead_nh_yuni) → [호박 평원](../02_World_and_Maps/amber_fields.md)의 [치유사 유니](../03_NPC_Database/nh_yuni.md)(`yuni_mill`)(막힘); [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [치유사 유니](../03_NPC_Database/nh_yuni.md)(`yuni_eaves`)(막힘); 이름의 책 `nh_yuni`<br>[`spared_nh_yuni`](../10_World_State_and_Flags/flags_stuv.md#spared_nh_yuni) → 이름의 책 `nh_yuni`(막힘) | `data/maps/noonhold.json:117` |
-| 이름 있는 인물의 죽음 | 욜 하른을(를) 쓰러뜨린다 | 꺼짐(`nh_yol_free`) 그리고 꺼짐(`nh_yol_burned`) 그리고 꺼짐(`dead_yol_harn`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_yol_harn`, 켜짐 `spared_yol_harn` | [`dead_yol_harn`](../10_World_State_and_Flags/flags_def.md#dead_yol_harn) → [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [욜 하른](../03_NPC_Database/yol_harn.md)(`yol_eaves`)(막힘); 이름의 책 `yol_harn`<br>[`spared_yol_harn`](../10_World_State_and_Flags/flags_stuv.md#spared_yol_harn) → 이름의 책 `yol_harn`(막힘) | `data/maps/noonhold.json:130` |
-| 이름 있는 인물의 죽음 | 옛 원장 에드빈을(를) 쓰러뜨린다 | 꺼짐(`nh_edwin_free`) 그리고 꺼짐(`dead_edwin_sorel`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_edwin_sorel`, 켜짐 `spared_edwin_sorel` | [`dead_edwin_sorel`](../10_World_State_and_Flags/flags_def.md#dead_edwin_sorel) → [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin_noon`)(막힘); [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin_court`)(막힘); [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `noon_great_mirror`; 이름의 책 `edwin_sorel`<br>[`spared_edwin_sorel`](../10_World_State_and_Flags/flags_stuv.md#spared_edwin_sorel) → 이름의 책 `edwin_sorel`(막힘) | `data/maps/noonhold.json:143` |
-| 이름 있는 인물의 죽음 | 옛 원장 에드빈을(를) 쓰러뜨린다 | `nh_edwin_free` 그리고 `nh_harun_down` 그리고 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`dead_edwin_sorel`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_edwin_sorel`, 켜짐 `spared_edwin_sorel` | [`dead_edwin_sorel`](../10_World_State_and_Flags/flags_def.md#dead_edwin_sorel) → [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin`)(막힘); [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin_court`)(막힘); [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `noon_great_mirror`; 이름의 책 `edwin_sorel`<br>[`spared_edwin_sorel`](../10_World_State_and_Flags/flags_stuv.md#spared_edwin_sorel) → 이름의 책 `edwin_sorel`(막힘) | `data/maps/noonhold.json:156` |
-| 이름 있는 인물의 죽음 | 원장 에드빈을(를) 쓰러뜨린다 | `nh_mirrors_dark` 그리고 꺼짐(`dead_edwin_sorel`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_edwin_sorel`, 켜짐 `spared_edwin_sorel` | [`dead_edwin_sorel`](../10_World_State_and_Flags/flags_def.md#dead_edwin_sorel) → [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin`)(막힘); [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin_noon`)(막힘); [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `noon_great_mirror`; 이름의 책 `edwin_sorel`<br>[`spared_edwin_sorel`](../10_World_State_and_Flags/flags_stuv.md#spared_edwin_sorel) → 이름의 책 `edwin_sorel`(막힘) | `data/maps/noonhold.json:169` |
-| 이름 있는 인물의 죽음 | 문지기 수사 가브을(를) 쓰러뜨린다 | 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_gav`, 켜짐 `nh_gate_open`, 켜짐 `spared_gav` | [`dead_gav`](../10_World_State_and_Flags/flags_def.md#dead_gav) → 이름의 책 `gav`<br>[`nh_gate_open`](../10_World_State_and_Flags/flags_klmn.md#nh_gate_open) → 대화 [nh_gav](../04_Dialogue_Database/nh_gav.md)(막힘); 대화 [nh_gav](../04_Dialogue_Database/nh_gav.md)<br>[`spared_gav`](../10_World_State_and_Flags/flags_stuv.md#spared_gav) → 이름의 책 `gav`(막힘) | `data/maps/noonhold.json:181` |
-| 이름 있는 인물의 죽음 | 원장 하룬 벨을(를) 쓰러뜨린다 | 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_harun_vell`, 켜짐 `nh_harun_down`, 켜짐 `nh_harun_slain`, 켜짐 `spared_harun_vell` | [`dead_harun_vell`](../10_World_State_and_Flags/flags_def.md#dead_harun_vell) → 이름의 책 `harun_vell`<br>[`nh_harun_down`](../10_World_State_and_Flags/flags_klmn.md#nh_harun_down) → 대화 [nh_harun](../04_Dialogue_Database/nh_harun.md)(막힘); 대화 [nh_harun](../04_Dialogue_Database/nh_harun.md); 대화 [nh_yol/greet](../04_Dialogue_Database/nh_yol.md#node-greet) 선택지 4; [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin_noon`) 등 12곳<br>[`nh_harun_slain`](../10_World_State_and_Flags/flags_klmn.md#nh_harun_slain) → 대화 [nh_edwin_after](../04_Dialogue_Database/nh_edwin_after.md); 퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md)<br>[`spared_harun_vell`](../10_World_State_and_Flags/flags_stuv.md#spared_harun_vell) → 이름의 책 `harun_vell`(막힘) | `data/maps/noonhold.json:259` |
-| 이름 있는 인물의 죽음 | 벼랑의 푸른 어미을(를) 쓰러뜨린다 | 꺼짐(`nh_bait_set`) 그리고 꺼짐(`nh_wyvern_left`) | 죽으면 켜지는 깃발 | 켜짐 `nh_wyvern_slain` | [`nh_wyvern_slain`](../10_World_State_and_Flags/flags_klmn.md#nh_wyvern_slain) → 대화 [nh_gert](../04_Dialogue_Database/nh_gert.md); 대화 [nh_wyvern](../04_Dialogue_Database/nh_wyvern.md)(막힘); [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `bait_stake`(막힘); 퀘스트 [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) 등 6곳 | `data/maps/noonhold.json:306` |
-| 이름 있는 인물의 죽음 | 벼랑의 푸른 어미을(를) 쓰러뜨린다 | `nh_bait_set` 그리고 꺼짐(`nh_wyvern_left`) | 죽으면 켜지는 깃발 | 켜짐 `nh_wyvern_slain` | [`nh_wyvern_slain`](../10_World_State_and_Flags/flags_klmn.md#nh_wyvern_slain) → 대화 [nh_gert](../04_Dialogue_Database/nh_gert.md); 대화 [nh_wyvern](../04_Dialogue_Database/nh_wyvern.md)(막힘); [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `bait_stake`(막힘); 퀘스트 [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) 등 6곳 | `data/maps/noonhold.json:315` |
+| 이름 있는 인물의 죽음 | 사냥꾼 게르트을(를) 쓰러뜨린다 | 꺼짐(`nh_mirrors_bright`) 그리고 꺼짐(`dead_nh_gert`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_nh_gert`, 켜짐 `spared_nh_gert` | [`dead_nh_gert`](../10_World_State_and_Flags/flags_def.md#dead_nh_gert) → [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [사냥꾼 게르트](../03_NPC_Database/nh_gert.md)(`gert_back`)(막힘); 이름의 책 `nh_gert`<br>[`spared_nh_gert`](../10_World_State_and_Flags/flags_stuv.md#spared_nh_gert) → 이름의 책 `nh_gert`(막힘) | `data/maps/noonhold.json:27` |
+| 이름 있는 인물의 죽음 | 사냥꾼 게르트을(를) 쓰러뜨린다 | `nh_mirrors_bright` 그리고 (`nh_mirrors_dark` 또는 `nh_mirror_broken`) 그리고 꺼짐(`dead_nh_gert`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_nh_gert`, 켜짐 `spared_nh_gert` | [`dead_nh_gert`](../10_World_State_and_Flags/flags_def.md#dead_nh_gert) → [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [사냥꾼 게르트](../03_NPC_Database/nh_gert.md)(`gert`)(막힘); 이름의 책 `nh_gert`<br>[`spared_nh_gert`](../10_World_State_and_Flags/flags_stuv.md#spared_nh_gert) → 이름의 책 `nh_gert`(막힘) | `data/maps/noonhold.json:28` |
+| 이름 있는 인물의 죽음 | 처마지기 노나을(를) 쓰러뜨린다 | 꺼짐(`nh_mirrors_bright`) 그리고 꺼짐(`dead_nh_nona`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_nh_nona`, 켜짐 `spared_nh_nona` | [`dead_nh_nona`](../10_World_State_and_Flags/flags_def.md#dead_nh_nona) → 대화 [nh_yuni/eaves](../04_Dialogue_Database/nh_yuni.md#node-eaves) 선택지 2; 대화 [nh_yuni/eaves2](../04_Dialogue_Database/nh_yuni.md#node-eaves2) 선택지 2; [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [처마지기 노나](../03_NPC_Database/nh_nona.md)(`nona_back`)(막힘); 이름의 책 `nh_nona`<br>[`spared_nh_nona`](../10_World_State_and_Flags/flags_stuv.md#spared_nh_nona) → 이름의 책 `nh_nona`(막힘) | `data/maps/noonhold.json:29` |
+| 이름 있는 인물의 죽음 | 처마지기 노나을(를) 쓰러뜨린다 | `nh_mirrors_bright` 그리고 (`nh_mirrors_dark` 또는 `nh_mirror_broken`) 그리고 꺼짐(`dead_nh_nona`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_nh_nona`, 켜짐 `spared_nh_nona` | [`dead_nh_nona`](../10_World_State_and_Flags/flags_def.md#dead_nh_nona) → 대화 [nh_yuni/eaves](../04_Dialogue_Database/nh_yuni.md#node-eaves) 선택지 2; 대화 [nh_yuni/eaves2](../04_Dialogue_Database/nh_yuni.md#node-eaves2) 선택지 2; [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [처마지기 노나](../03_NPC_Database/nh_nona.md)(`nona`)(막힘); 이름의 책 `nh_nona`<br>[`spared_nh_nona`](../10_World_State_and_Flags/flags_stuv.md#spared_nh_nona) → 이름의 책 `nh_nona`(막힘) | `data/maps/noonhold.json:30` |
+| 이름 있는 인물의 죽음 | 욜 하른을(를) 쓰러뜨린다 | `nh_yol_free` 그리고 꺼짐(`dead_yol_harn`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_yol_harn`, 켜짐 `spared_yol_harn` | [`dead_yol_harn`](../10_World_State_and_Flags/flags_def.md#dead_yol_harn) → [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [욜 하른](../03_NPC_Database/yol_harn.md)(`yol_cell`)(막힘); 이름의 책 `yol_harn`<br>[`spared_yol_harn`](../10_World_State_and_Flags/flags_stuv.md#spared_yol_harn) → 이름의 책 `yol_harn`(막힘) | `data/maps/noonhold.json:31` |
+| 이름 있는 인물의 죽음 | 견습 수사 유니을(를) 쓰러뜨린다 | `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_nh_yuni`, 켜짐 `spared_nh_yuni` | [`dead_nh_yuni`](../10_World_State_and_Flags/flags_def.md#dead_nh_yuni) → [호박 평원](../02_World_and_Maps/amber_fields.md)의 [치유사 유니](../03_NPC_Database/nh_yuni.md)(`yuni_mill`)(막힘); [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [치유사 유니](../03_NPC_Database/nh_yuni.md)(`yuni_cell`)(막힘); 이름의 책 `nh_yuni`<br>[`spared_nh_yuni`](../10_World_State_and_Flags/flags_stuv.md#spared_nh_yuni) → 이름의 책 `nh_yuni`(막힘) | `data/maps/noonhold.json:32` |
+| 이름 있는 인물의 죽음 | 견습 수사 유니을(를) 쓰러뜨린다 | 꺼짐(`nh_yuni_free`) 그리고 꺼짐(`dead_nh_yuni`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_nh_yuni`, 켜짐 `spared_nh_yuni` | [`dead_nh_yuni`](../10_World_State_and_Flags/flags_def.md#dead_nh_yuni) → [호박 평원](../02_World_and_Maps/amber_fields.md)의 [치유사 유니](../03_NPC_Database/nh_yuni.md)(`yuni_mill`)(막힘); [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [치유사 유니](../03_NPC_Database/nh_yuni.md)(`yuni_eaves`)(막힘); 이름의 책 `nh_yuni`<br>[`spared_nh_yuni`](../10_World_State_and_Flags/flags_stuv.md#spared_nh_yuni) → 이름의 책 `nh_yuni`(막힘) | `data/maps/noonhold.json:33` |
+| 이름 있는 인물의 죽음 | 욜 하른을(를) 쓰러뜨린다 | 꺼짐(`nh_yol_free`) 그리고 꺼짐(`nh_yol_burned`) 그리고 꺼짐(`dead_yol_harn`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_yol_harn`, 켜짐 `spared_yol_harn` | [`dead_yol_harn`](../10_World_State_and_Flags/flags_def.md#dead_yol_harn) → [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [욜 하른](../03_NPC_Database/yol_harn.md)(`yol_eaves`)(막힘); 이름의 책 `yol_harn`<br>[`spared_yol_harn`](../10_World_State_and_Flags/flags_stuv.md#spared_yol_harn) → 이름의 책 `yol_harn`(막힘) | `data/maps/noonhold.json:34` |
+| 이름 있는 인물의 죽음 | 옛 원장 에드빈을(를) 쓰러뜨린다 | 꺼짐(`nh_edwin_free`) 그리고 꺼짐(`dead_edwin_sorel`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_edwin_sorel`, 켜짐 `spared_edwin_sorel` | [`dead_edwin_sorel`](../10_World_State_and_Flags/flags_def.md#dead_edwin_sorel) → [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin_noon`)(막힘); [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin_court`)(막힘); [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `noon_great_mirror`; 이름의 책 `edwin_sorel`<br>[`spared_edwin_sorel`](../10_World_State_and_Flags/flags_stuv.md#spared_edwin_sorel) → 이름의 책 `edwin_sorel`(막힘) | `data/maps/noonhold.json:35` |
+| 이름 있는 인물의 죽음 | 옛 원장 에드빈을(를) 쓰러뜨린다 | `nh_edwin_free` 그리고 `nh_harun_down` 그리고 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`dead_edwin_sorel`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_edwin_sorel`, 켜짐 `spared_edwin_sorel` | [`dead_edwin_sorel`](../10_World_State_and_Flags/flags_def.md#dead_edwin_sorel) → [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin`)(막힘); [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin_court`)(막힘); [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `noon_great_mirror`; 이름의 책 `edwin_sorel`<br>[`spared_edwin_sorel`](../10_World_State_and_Flags/flags_stuv.md#spared_edwin_sorel) → 이름의 책 `edwin_sorel`(막힘) | `data/maps/noonhold.json:36` |
+| 이름 있는 인물의 죽음 | 원장 에드빈을(를) 쓰러뜨린다 | `nh_mirrors_dark` 그리고 꺼짐(`dead_edwin_sorel`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_edwin_sorel`, 켜짐 `spared_edwin_sorel` | [`dead_edwin_sorel`](../10_World_State_and_Flags/flags_def.md#dead_edwin_sorel) → [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin`)(막힘); [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin_noon`)(막힘); [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `noon_great_mirror`; 이름의 책 `edwin_sorel`<br>[`spared_edwin_sorel`](../10_World_State_and_Flags/flags_stuv.md#spared_edwin_sorel) → 이름의 책 `edwin_sorel`(막힘) | `data/maps/noonhold.json:37` |
+| 이름 있는 인물의 죽음 | 문지기 수사 가브을(를) 쓰러뜨린다 | 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_gav`, 켜짐 `nh_gate_open`, 켜짐 `spared_gav` | [`dead_gav`](../10_World_State_and_Flags/flags_def.md#dead_gav) → 이름의 책 `gav`<br>[`nh_gate_open`](../10_World_State_and_Flags/flags_klmn.md#nh_gate_open) → 대화 [nh_gav](../04_Dialogue_Database/nh_gav.md)(막힘); 대화 [nh_gav](../04_Dialogue_Database/nh_gav.md)<br>[`spared_gav`](../10_World_State_and_Flags/flags_stuv.md#spared_gav) → 이름의 책 `gav`(막힘) | `data/maps/noonhold.json:38` |
+| 이름 있는 인물의 죽음 | 원장 하룬 벨을(를) 쓰러뜨린다 | 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_harun_vell`, 켜짐 `nh_harun_down`, 켜짐 `nh_harun_slain`, 켜짐 `spared_harun_vell` | [`dead_harun_vell`](../10_World_State_and_Flags/flags_def.md#dead_harun_vell) → 이름의 책 `harun_vell`<br>[`nh_harun_down`](../10_World_State_and_Flags/flags_klmn.md#nh_harun_down) → 대화 [nh_harun](../04_Dialogue_Database/nh_harun.md)(막힘); 대화 [nh_harun](../04_Dialogue_Database/nh_harun.md); 대화 [nh_yol/greet](../04_Dialogue_Database/nh_yol.md#node-greet) 선택지 4; [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin_noon`) 등 12곳<br>[`nh_harun_slain`](../10_World_State_and_Flags/flags_klmn.md#nh_harun_slain) → 대화 [nh_edwin_after](../04_Dialogue_Database/nh_edwin_after.md); 퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md)<br>[`spared_harun_vell`](../10_World_State_and_Flags/flags_stuv.md#spared_harun_vell) → 이름의 책 `harun_vell`(막힘) | `data/maps/noonhold.json:46` |
+| 이름 있는 인물의 죽음 | 벼랑의 푸른 어미을(를) 쓰러뜨린다 | 꺼짐(`nh_bait_set`) 그리고 꺼짐(`nh_wyvern_left`) | 죽으면 켜지는 깃발 | 켜짐 `nh_wyvern_slain` | [`nh_wyvern_slain`](../10_World_State_and_Flags/flags_klmn.md#nh_wyvern_slain) → 대화 [nh_gert](../04_Dialogue_Database/nh_gert.md); 대화 [nh_wyvern](../04_Dialogue_Database/nh_wyvern.md)(막힘); [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `bait_stake`(막힘); 퀘스트 [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) 등 6곳 | `data/maps/noonhold.json:59` |
+| 이름 있는 인물의 죽음 | 벼랑의 푸른 어미을(를) 쓰러뜨린다 | `nh_bait_set` 그리고 꺼짐(`nh_wyvern_left`) | 죽으면 켜지는 깃발 | 켜짐 `nh_wyvern_slain` | [`nh_wyvern_slain`](../10_World_State_and_Flags/flags_klmn.md#nh_wyvern_slain) → 대화 [nh_gert](../04_Dialogue_Database/nh_gert.md); 대화 [nh_wyvern](../04_Dialogue_Database/nh_wyvern.md)(막힘); [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `bait_stake`(막힘); 퀘스트 [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) 등 6곳 | `data/maps/noonhold.json:60` |
 
 ## 하루장터
 
@@ -1040,22 +1040,22 @@
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 이름 있는 인물의 죽음 | 기록관 에벤을(를) 쓰러뜨린다 | (`dead_ma_fire_a` 또는 꺼짐(`ma_call_fire`)) 그리고 (`dead_ma_fire_b` 또는 꺼짐(`ma_call_fire`)) 그리고 (`dead_ma_white` 또는 꺼짐(`ma_call_white`)) 그리고 (`dead_ma_black` 또는 꺼짐(`ma_call_black`)) 그리고 (`dead_ma_green` 또는 꺼짐(`ma_call_green`)) 그리고 (`dead_ma_blue` 또는 꺼짐(`ma_call_blue`)) 그리고 (`dead_ma_red` 또는 꺼짐(`ma_call_red`)) 그리고 (`dead_ma_balor` 또는 꺼짐(`ma_call_balor`)) 그리고 (`dead_ma_pit` 또는 꺼짐(`ma_call_pit`)) 그리고 꺼짐(`ma_wrote`) 그리고 꺼짐(`dead_ma_eben`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_ma_eben`, 켜짐 `spared_ma_eben` | [`dead_ma_eben`](../10_World_State_and_Flags/flags_def.md#dead_ma_eben) → 퀘스트 [왕이 이긴 싸움들](../05_Quest_Database/sq_kings_victories.md) | `data/maps/memory_arena.json:155` |
-| 이름 있는 인물의 죽음 | 형 카드룬을(를) 쓰러뜨린다 | `ma_call_fire` 그리고 꺼짐(`dead_ma_fire_a`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_ma_fire_a`, 켜짐 `spared_ma_fire_a` | [`dead_ma_fire_a`](../10_World_State_and_Flags/flags_def.md#dead_ma_fire_a) → [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`); [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_fire_a` | `data/maps/memory_arena.json:65` |
-| 이름 있는 인물의 죽음 | 아우 카드렉을(를) 쓰러뜨린다 | `ma_call_fire` 그리고 꺼짐(`dead_ma_fire_b`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_ma_fire_b`, 켜짐 `spared_ma_fire_b` | [`dead_ma_fire_b`](../10_World_State_and_Flags/flags_def.md#dead_ma_fire_b) → [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`); [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_fire_b` | `data/maps/memory_arena.json:75` |
-| 이름 있는 인물의 죽음 | 긴 겨울을(를) 쓰러뜨린다 | `ma_call_white` 그리고 꺼짐(`dead_ma_white`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_ma_white`, 켜짐 `spared_ma_white` | [`dead_ma_white`](../10_World_State_and_Flags/flags_def.md#dead_ma_white) → 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 3; 대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 3; 대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 3; [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`) 등 9곳 | `data/maps/memory_arena.json:85` |
-| 이름 있는 인물의 죽음 | 늪의 어머니을(를) 쓰러뜨린다 | `ma_call_black` 그리고 꺼짐(`dead_ma_black`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_ma_black`, 켜짐 `spared_ma_black` | [`dead_ma_black`](../10_World_State_and_Flags/flags_def.md#dead_ma_black) → 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 4; 대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 4; 대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 4; [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`) 등 9곳 | `data/maps/memory_arena.json:95` |
-| 이름 있는 인물의 죽음 | 거짓말하는 숲을(를) 쓰러뜨린다 | `ma_call_green` 그리고 꺼짐(`dead_ma_green`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_ma_green`, 켜짐 `spared_ma_green` | [`dead_ma_green`](../10_World_State_and_Flags/flags_def.md#dead_ma_green) → 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 5; 대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 5; 대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 5; [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`) 등 6곳 | `data/maps/memory_arena.json:105` |
-| 이름 있는 인물의 죽음 | 모래 위의 천둥을(를) 쓰러뜨린다 | `ma_call_blue` 그리고 꺼짐(`dead_ma_blue`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_ma_blue`, 켜짐 `spared_ma_blue` | [`dead_ma_blue`](../10_World_State_and_Flags/flags_def.md#dead_ma_blue) → 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 6; 대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 6; 대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 6; [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`) 등 6곳 | `data/maps/memory_arena.json:115` |
-| 이름 있는 인물의 죽음 | 성을 먹은 불을(를) 쓰러뜨린다 | `ma_call_red` 그리고 꺼짐(`dead_ma_red`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_ma_red`, 켜짐 `spared_ma_red` | [`dead_ma_red`](../10_World_State_and_Flags/flags_def.md#dead_ma_red) → 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 7; 대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 7; 대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 7; [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`) 등 9곳 | `data/maps/memory_arena.json:125` |
-| 이름 있는 인물의 죽음 | 재의 왕자을(를) 쓰러뜨린다 | `ma_call_balor` 그리고 꺼짐(`dead_ma_balor`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_ma_balor`, 켜짐 `spared_ma_balor` | [`dead_ma_balor`](../10_World_State_and_Flags/flags_def.md#dead_ma_balor) → 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 8; 대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 8; 대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 8; [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`) 등 6곳 | `data/maps/memory_arena.json:135` |
-| 이름 있는 인물의 죽음 | 계약을 쓴 자을(를) 쓰러뜨린다 | `ma_call_pit` 그리고 꺼짐(`dead_ma_pit`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_ma_pit`, 켜짐 `spared_ma_pit` | [`dead_ma_pit`](../10_World_State_and_Flags/flags_def.md#dead_ma_pit) → 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 9; 대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 9; 대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 9; [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`) 등 6곳 | `data/maps/memory_arena.json:145` |
+| 이름 있는 인물의 죽음 | 기록관 에벤을(를) 쓰러뜨린다 | (`dead_ma_fire_a` 또는 꺼짐(`ma_call_fire`)) 그리고 (`dead_ma_fire_b` 또는 꺼짐(`ma_call_fire`)) 그리고 (`dead_ma_white` 또는 꺼짐(`ma_call_white`)) 그리고 (`dead_ma_black` 또는 꺼짐(`ma_call_black`)) 그리고 (`dead_ma_green` 또는 꺼짐(`ma_call_green`)) 그리고 (`dead_ma_blue` 또는 꺼짐(`ma_call_blue`)) 그리고 (`dead_ma_red` 또는 꺼짐(`ma_call_red`)) 그리고 (`dead_ma_balor` 또는 꺼짐(`ma_call_balor`)) 그리고 (`dead_ma_pit` 또는 꺼짐(`ma_call_pit`)) 그리고 꺼짐(`ma_wrote`) 그리고 꺼짐(`dead_ma_eben`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_ma_eben`, 켜짐 `spared_ma_eben` | [`dead_ma_eben`](../10_World_State_and_Flags/flags_def.md#dead_ma_eben) → 퀘스트 [왕이 이긴 싸움들](../05_Quest_Database/sq_kings_victories.md) | `data/maps/memory_arena.json:30` |
+| 이름 있는 인물의 죽음 | 형 카드룬을(를) 쓰러뜨린다 | `ma_call_fire` 그리고 꺼짐(`dead_ma_fire_a`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_ma_fire_a`, 켜짐 `spared_ma_fire_a` | [`dead_ma_fire_a`](../10_World_State_and_Flags/flags_def.md#dead_ma_fire_a) → [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`); [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_fire_a` | `data/maps/memory_arena.json:21` |
+| 이름 있는 인물의 죽음 | 아우 카드렉을(를) 쓰러뜨린다 | `ma_call_fire` 그리고 꺼짐(`dead_ma_fire_b`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_ma_fire_b`, 켜짐 `spared_ma_fire_b` | [`dead_ma_fire_b`](../10_World_State_and_Flags/flags_def.md#dead_ma_fire_b) → [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`); [기억의 투기장](../02_World_and_Maps/memory_arena.md) 맵 변화 `dead_ma_fire_b` | `data/maps/memory_arena.json:22` |
+| 이름 있는 인물의 죽음 | 긴 겨울을(를) 쓰러뜨린다 | `ma_call_white` 그리고 꺼짐(`dead_ma_white`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_ma_white`, 켜짐 `spared_ma_white` | [`dead_ma_white`](../10_World_State_and_Flags/flags_def.md#dead_ma_white) → 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 3; 대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 3; 대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 3; [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`) 등 9곳 | `data/maps/memory_arena.json:23` |
+| 이름 있는 인물의 죽음 | 늪의 어머니을(를) 쓰러뜨린다 | `ma_call_black` 그리고 꺼짐(`dead_ma_black`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_ma_black`, 켜짐 `spared_ma_black` | [`dead_ma_black`](../10_World_State_and_Flags/flags_def.md#dead_ma_black) → 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 4; 대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 4; 대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 4; [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`) 등 9곳 | `data/maps/memory_arena.json:24` |
+| 이름 있는 인물의 죽음 | 거짓말하는 숲을(를) 쓰러뜨린다 | `ma_call_green` 그리고 꺼짐(`dead_ma_green`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_ma_green`, 켜짐 `spared_ma_green` | [`dead_ma_green`](../10_World_State_and_Flags/flags_def.md#dead_ma_green) → 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 5; 대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 5; 대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 5; [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`) 등 6곳 | `data/maps/memory_arena.json:25` |
+| 이름 있는 인물의 죽음 | 모래 위의 천둥을(를) 쓰러뜨린다 | `ma_call_blue` 그리고 꺼짐(`dead_ma_blue`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_ma_blue`, 켜짐 `spared_ma_blue` | [`dead_ma_blue`](../10_World_State_and_Flags/flags_def.md#dead_ma_blue) → 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 6; 대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 6; 대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 6; [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`) 등 6곳 | `data/maps/memory_arena.json:26` |
+| 이름 있는 인물의 죽음 | 성을 먹은 불을(를) 쓰러뜨린다 | `ma_call_red` 그리고 꺼짐(`dead_ma_red`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_ma_red`, 켜짐 `spared_ma_red` | [`dead_ma_red`](../10_World_State_and_Flags/flags_def.md#dead_ma_red) → 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 7; 대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 7; 대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 7; [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`) 등 9곳 | `data/maps/memory_arena.json:27` |
+| 이름 있는 인물의 죽음 | 재의 왕자을(를) 쓰러뜨린다 | `ma_call_balor` 그리고 꺼짐(`dead_ma_balor`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_ma_balor`, 켜짐 `spared_ma_balor` | [`dead_ma_balor`](../10_World_State_and_Flags/flags_def.md#dead_ma_balor) → 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 8; 대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 8; 대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 8; [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`) 등 6곳 | `data/maps/memory_arena.json:28` |
+| 이름 있는 인물의 죽음 | 계약을 쓴 자을(를) 쓰러뜨린다 | `ma_call_pit` 그리고 꺼짐(`dead_ma_pit`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_ma_pit`, 켜짐 `spared_ma_pit` | [`dead_ma_pit`](../10_World_State_and_Flags/flags_def.md#dead_ma_pit) → 대화 [ma_eben/where](../04_Dialogue_Database/ma_eben.md#node-where) 선택지 9; 대화 [ma_eben/again](../04_Dialogue_Database/ma_eben.md#node-again) 선택지 9; 대화 [ma_eben/again2](../04_Dialogue_Database/ma_eben.md#node-again2) 선택지 9; [기억의 투기장](../02_World_and_Maps/memory_arena.md)의 [기록관 에벤](../03_NPC_Database/ma_eben.md)(`ma_eben`) 등 6곳 | `data/maps/memory_arena.json:29` |
 
 ## 바르탄, 먹힌 뒤
 
 ### 바르탄, 먹힌 뒤 — (이름 없는 구역 `tithe_gate`)
 
-`combat:vartan_swallowed/tithe_gate` · `data/maps/vartan_swallowed.json:926`
+`combat:vartan_swallowed/tithe_gate` · `data/maps/vartan_swallowed.json:50`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다
 - 내용: 적: 황혼 사냥개 ×3, 와이트 ×1
@@ -1064,13 +1064,67 @@
 
 ### 바르탄, 먹힌 뒤 — 등을 켜 둔 장원
 
-`combat:vartan_swallowed/manor` · `data/maps/vartan_swallowed.json:925`
+`combat:vartan_swallowed/manor` · `data/maps/vartan_swallowed.json:49`
 
 - 시작: 적이 파티를 보거나 파티가 먼저 친다 · 등장 조건 꺼짐(`vs_lamp_carried`)
 - 내용: 적: 호박 망령 ×15, 깊은 그림자 ×3
 - 결과 깃발: `zone_cleared:manor`
 - 시뮬레이션에서 실제로 싸움: 없음
 - 뒤따르는 것: `zone_cleared:manor` → 퀘스트 [등을 켜 둔 집](../05_Quest_Database/sq_swallowed_vartan.md)
+
+## 숲속 캠프
+
+| 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
+|---|---|---|---|---|---|---|
+| 이름 있는 인물의 죽음 | 리네을(를) 쓰러뜨린다 | `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_rine_child`, 켜짐 `spared_rine_child` | — | `data/maps/camp.json:314` |
+
+## 밀밭 가 캠프
+
+| 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
+|---|---|---|---|---|---|---|
+| 이름 있는 인물의 죽음 | 리네을(를) 쓰러뜨린다 | `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_rine_child`, 켜짐 `spared_rine_child` | — | `data/maps/camp_amber.json:319` |
+
+## 무너진 담 밑 캠프
+
+| 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
+|---|---|---|---|---|---|---|
+| 이름 있는 인물의 죽음 | 리네을(를) 쓰러뜨린다 | `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_rine_child`, 켜짐 `spared_rine_child` | — | `data/maps/camp_march.json:333` |
+
+## 눈막이 캠프
+
+| 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
+|---|---|---|---|---|---|---|
+| 이름 있는 인물의 죽음 | 리네을(를) 쓰러뜨린다 | `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_rine_child`, 켜짐 `spared_rine_child` | — | `data/maps/camp_snow.json:314` |
+
+## 옛 단 위의 캠프
+
+| 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
+|---|---|---|---|---|---|---|
+| 이름 있는 인물의 죽음 | 리네을(를) 쓰러뜨린다 | `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_rine_child`, 켜짐 `spared_rine_child` | — | `data/maps/camp_crag.json:333` |
+
+## 재 들판 캠프
+
+| 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
+|---|---|---|---|---|---|---|
+| 이름 있는 인물의 죽음 | 리네을(를) 쓰러뜨린다 | `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_rine_child`, 켜짐 `spared_rine_child` | — | `data/maps/camp_ash.json:313` |
+
+## 갈대섬 캠프
+
+| 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
+|---|---|---|---|---|---|---|
+| 이름 있는 인물의 죽음 | 리네을(를) 쓰러뜨린다 | `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_rine_child`, 켜짐 `spared_rine_child` | — | `data/maps/camp_marsh.json:308` |
+
+## 성문 밖 여인숙 마당
+
+| 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
+|---|---|---|---|---|---|---|
+| 이름 있는 인물의 죽음 | 리네을(를) 쓰러뜨린다 | `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_rine_child`, 켜짐 `spared_rine_child` | — | `data/maps/camp_city.json:280` |
+
+## 바위 밑 캠프
+
+| 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
+|---|---|---|---|---|---|---|
+| 이름 있는 인물의 죽음 | 리네을(를) 쓰러뜨린다 | `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) | 죽이면 dead_, 비살상이면 spared_ 깃발 | 켜짐 `dead_rine_child`, 켜짐 `spared_rine_child` | — | `data/maps/camp_cave.json:305` |
 
 ## 테스트 공간
 

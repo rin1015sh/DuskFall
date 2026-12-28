@@ -26,7 +26,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 순례자 들 | 98,128 | `pilgrim_3` | 중립 | 꺼짐(`waiting_sent_home`) | [house_waiting](../04_Dialogue_Database/house_waiting.md) | `data/maps/house_of_evening.json:645` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 순례자 들 | 98,128 | `pilgrim_3` | 중립 | 꺼짐(`waiting_sent_home`) | [house_waiting](../04_Dialogue_Database/house_waiting.md) | `data/maps/house_of_evening.json:201` |
 
 겉모습: 인형 설정 `{"hair": "#a89c8c", "tunic": "#5a6450"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [해시계탑](../02_World_and_Maps/gnomon.md) | (이름 없는 구역 `gnomon_top`) > 꼭대기 — 해시계 바늘 끝 | 183,43 | `vesperon` | 중립 | 항상 | [vesperon_last](../04_Dialogue_Database/vesperon_last.md) | `data/maps/gnomon.json:1221` |
+| [해시계탑](../02_World_and_Maps/gnomon.md) | (이름 없는 구역 `gnomon_top`) > 꼭대기 — 해시계 바늘 끝 | 183,43 | `vesperon` | 중립 | 항상 | [vesperon_last](../04_Dialogue_Database/vesperon_last.md) | `data/maps/gnomon.json:1245` |
 
 **장면 인물로 놓인 자리**
 

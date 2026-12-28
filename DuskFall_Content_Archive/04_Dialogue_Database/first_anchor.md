@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [테반 루크](../03_NPC_Database/teven.md)에게 말 걸기(칸 209,78) | 꺼짐(`first_anchor_cut`) 그리고 꺼짐(`seventh_anchor_cut`) | `data/maps/calledan.json:1110` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [테반 루크](../03_NPC_Database/teven.md)에게 말 걸기(칸 209,78) | 꺼짐(`first_anchor_cut`) 그리고 꺼짐(`seventh_anchor_cut`) | `data/maps/calledan.json:11` |
 
 ## 시작 노드
 

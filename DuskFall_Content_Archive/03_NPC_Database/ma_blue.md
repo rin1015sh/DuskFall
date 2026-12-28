@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [기억의 투기장](../02_World_and_Maps/memory_arena.md) | 왕이 이긴 싸움들 | 25,15 | `ma_blue` | 적 | `ma_call_blue` 그리고 꺼짐(`dead_ma_blue`) | — | `data/maps/memory_arena.json:115` |
+| [기억의 투기장](../02_World_and_Maps/memory_arena.md) | 왕이 이긴 싸움들 | 25,15 | `ma_blue` | 적 | `ma_call_blue` 그리고 꺼짐(`dead_ma_blue`) | — | `data/maps/memory_arena.json:26` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/kirdui.webp`
 

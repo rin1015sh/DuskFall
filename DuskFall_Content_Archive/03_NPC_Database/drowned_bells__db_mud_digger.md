@@ -26,7 +26,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [종골](../02_World_and_Maps/drowned_bells.md) | 물에 잠겼던 집 4 > 물에 묻은 마을 | 44,59 | `db_mud_digger` | 중립 | 항상 | [st_mud_digger](../04_Dialogue_Database/st_mud_digger.md) | `data/maps/drowned_bells.json:1837` |
+| [종골](../02_World_and_Maps/drowned_bells.md) | 물에 잠겼던 집 4 > 물에 묻은 마을 | 44,59 | `db_mud_digger` | 중립 | 항상 | [st_mud_digger](../04_Dialogue_Database/st_mud_digger.md) | `data/maps/drowned_bells.json:1507` |
 
 겉모습: 인형 설정 `{"hair": "#2a2220", "skin": "#b08060", "tunic": "#5a4a3a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

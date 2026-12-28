@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [문지기 수사 가브](../03_NPC_Database/gav.md)에게 말 걸기(칸 38,50) | 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) | `data/maps/noonhold.json:181` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [문지기 수사 가브](../03_NPC_Database/gav.md)에게 말 걸기(칸 38,50) | 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) | `data/maps/noonhold.json:38` |
 | 구역 진입: [한낮 수도원](../02_World_and_Maps/noonhold.md) 구역 「무너진 아랫계단」(`broken_stairs`) · 필요한 인물 `gav` | 꺼짐(`nh_gate_open`) | `data/dialogues/nh_gav.json:9` |
 
 ## 시작 노드

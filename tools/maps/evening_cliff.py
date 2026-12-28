@@ -19,7 +19,25 @@ lay("호박 평원에서")['points']=[[158,128.5],[144,129],[128,131],[110,130],
 lay("순례자 들 → 서쪽")['points']=[[60,131],[44,131],[30,126],[27,112],[26,96],[24,70],[22,44],[22,32]]
 lay('수도원 고원').update(points=[[34,54],[128,54],[128,122],[33,122]],wobble=0)
 c=lay("회랑 안뜰"); N=28; c['points']=[[round(83.5+13.2*math.cos(2*math.pi*i/N),2),round(97.5+13.2*math.sin(2*math.pi*i/N),2)] for i in range(N)]; c["height"]=4
-void={"type":"mask","note_ko":TAG+" 안개 낀 허공","rows":s.rows(),"legend":{"v":{"material":"stone","floor":"void","height":0,"flags":["impassable"]}}}
+def ragged(rows):
+    """바다 쪽 허공의 네 턱을 바위 코로 깨고 안개 속에 바위기둥을 세운다(2026-12-28 — 사용자: 경계가 자로 잰 듯하다)"""
+    from math import sin, hypot
+    g=[list(r) for r in rows]
+    wav=lambda t,a: 0.5+0.28*sin(t*0.21+a)+0.22*sin(t*0.53+a*2.7)
+    for y in range(140):
+        for x in range(122,160):
+            if g[y][x]!='v' or y>121: continue
+            n=1+11*wav(x,0.8)**1.5; e=158.6-6.5*wav(y,2.1)**1.4; so=120.5-5*wav(x*1.4,4.0)**1.6
+            if y<n: g[y][x]='N'
+            elif x>e: g[y][x]='E'
+            elif y>so and x>132: g[y][x]=' '
+    for cx,cy,r,k in [(143,31,2.6,'S'),(148,36,1.5,'E'),(139,58,1.7,'E'),(147,79,3.0,'S'),(142,84,1.6,'E'),(150,104,2.0,'E')]:
+        for y in range(int(cy-r-1),int(cy+r+2)):
+            for x in range(int(cx-r-1),int(cx+r+2)):
+                if g[y][x]=='v' and hypot(x-cx,(y-cy)*1.1)<r+0.5*sin(x*2.3+y*1.7): g[y][x]=k
+    return [''.join(r) for r in g]
+ROCK={k:{"material":"stone","floor":"ground_rock","height":h,"clear":True,"flags":["impassable"]} for k,h in (("N",5),("E",3),("S",5))}
+void={"type":"mask","note_ko":TAG+" 안개 낀 허공","rows":ragged(s.rows()),"legend":{"v":{"material":"stone","floor":"void","height":0,"flags":["impassable"]},**ROCK}}
 terr=[{"type":"region","note_ko":TAG+" 절벽 정원(높이 6)","points":[[39,59],[61,59],[61,75],[39,75]],"height":6,"wobble":0,"material":"grass","floor":"ground_meadow","edge":"none"},
  {"type":"path","note_ko":TAG+" 절벽 정원 돌계단","points":[[50.5,84],[50.5,73],[50.5,62]],"width":3,"material":"stone","floor":"floor_flag"},
  {"type":"path","note_ko":TAG+" 정원 가로 길","points":[[40,80],[50,81],[50,89],[62,89]],"width":2,"material":"stone","floor":"floor_flag"}]

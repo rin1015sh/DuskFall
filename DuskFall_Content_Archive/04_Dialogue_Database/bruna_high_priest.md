@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [해시계탑](../02_World_and_Maps/gnomon.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)에게 말 걸기(칸 147,8) | `bruna_voice_embraced` | `data/maps/gnomon.json:621` |
+| [해시계탑](../02_World_and_Maps/gnomon.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)에게 말 걸기(칸 147,8) | `bruna_voice_embraced` | `data/maps/gnomon.json:639` |
 | 구역 진입: [해시계탑](../02_World_and_Maps/gnomon.md) 구역 「chapel」(`chapel`) · 필요한 인물 `high_priest_bruna` | `bruna_voice_embraced` | `data/dialogues/bruna_high_priest.json:5` |
 
 ## 시작 노드

@@ -7,7 +7,7 @@
 | 상태 | **부분 구현** |
 | 한 사람으로 묶은 근거 | 동료 이름 |
 | 소속(세력) | `top_iren`, `house`, `iren`, `vartan` — 공동체 저녁의 집 |
-| 맵 | [캠프](../02_World_and_Maps/camp.md), [해시계탑](../02_World_and_Maps/gnomon.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
+| 맵 | [숲속 캠프](../02_World_and_Maps/camp.md), [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md), [재 들판 캠프](../02_World_and_Maps/camp_ash.md), [바위 밑 캠프](../02_World_and_Maps/camp_cave.md), [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md), [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md), [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md), [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md), [눈막이 캠프](../02_World_and_Maps/camp_snow.md), [해시계탑](../02_World_and_Maps/gnomon.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 | 처음 태도 | 적, 파티 합류 가능 |
 | 전투 능력 | [이렌 콜](../08_Combat_and_Character_Database/monsters.md#iren_foe) 수치 |
 | 대화 | 가능 |
@@ -27,11 +27,19 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [캠프](../02_World_and_Maps/camp.md) | — | 9,4 | `iren` | 동료 | (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`) | [recruit_iren_camp](../04_Dialogue_Database/recruit_iren_camp.md) | `data/maps/camp.json:170` |
-| [해시계탑](../02_World_and_Maps/gnomon.md) | (이름 없는 구역 `gnomon_top`) > 꼭대기 — 해시계 바늘 끝 | 186,44 | `iren_foe` | 적 | `iren_fought_last` | — | `data/maps/gnomon.json:1232` |
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 지하 쉼터 | 100,49 | `iren_guard` | 동료 | 꺼짐(`iren_recruited`) 그리고 꺼짐(`iren_withdrew`) | [iren_shelter_guard](../04_Dialogue_Database/iren_shelter_guard.md) | `data/maps/house_of_evening.json:570` |
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | (이름 없는 구역 `shelter_old`) > 지하 쉼터 | 62,15 | `iren` | 동료 | `iren_withdrew` 그리고 꺼짐(`iren_recruited`) | [iren_hospice](../04_Dialogue_Database/iren_hospice.md) | `data/maps/house_of_evening.json:581` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | (이름 없는 구역 `tithe_gate`) | 110,97 | `iren` | 동료 | 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`) | [iren_tithe](../04_Dialogue_Database/iren_tithe.md) | `data/maps/vartan_march.json:754` |
+| [숲속 캠프](../02_World_and_Maps/camp.md) | — | 13,21 | `iren` | 동료 | (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`) | [recruit_iren_camp](../04_Dialogue_Database/recruit_iren_camp.md) | `data/maps/camp.json:317` |
+| [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md) | — | 13,21 | `iren` | 동료 | (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`) | [recruit_iren_camp](../04_Dialogue_Database/recruit_iren_camp.md) | `data/maps/camp_amber.json:322` |
+| [재 들판 캠프](../02_World_and_Maps/camp_ash.md) | — | 13,21 | `iren` | 동료 | (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`) | [recruit_iren_camp](../04_Dialogue_Database/recruit_iren_camp.md) | `data/maps/camp_ash.json:316` |
+| [바위 밑 캠프](../02_World_and_Maps/camp_cave.md) | — | 13,21 | `iren` | 동료 | (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`) | [recruit_iren_camp](../04_Dialogue_Database/recruit_iren_camp.md) | `data/maps/camp_cave.json:308` |
+| [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md) | — | 13,21 | `iren` | 동료 | (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`) | [recruit_iren_camp](../04_Dialogue_Database/recruit_iren_camp.md) | `data/maps/camp_city.json:283` |
+| [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md) | — | 13,21 | `iren` | 동료 | (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`) | [recruit_iren_camp](../04_Dialogue_Database/recruit_iren_camp.md) | `data/maps/camp_crag.json:336` |
+| [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md) | — | 13,21 | `iren` | 동료 | (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`) | [recruit_iren_camp](../04_Dialogue_Database/recruit_iren_camp.md) | `data/maps/camp_march.json:336` |
+| [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md) | — | 13,21 | `iren` | 동료 | (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`) | [recruit_iren_camp](../04_Dialogue_Database/recruit_iren_camp.md) | `data/maps/camp_marsh.json:311` |
+| [눈막이 캠프](../02_World_and_Maps/camp_snow.md) | — | 13,21 | `iren` | 동료 | (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`) | [recruit_iren_camp](../04_Dialogue_Database/recruit_iren_camp.md) | `data/maps/camp_snow.json:317` |
+| [해시계탑](../02_World_and_Maps/gnomon.md) | (이름 없는 구역 `gnomon_top`) > 꼭대기 — 해시계 바늘 끝 | 186,44 | `iren_foe` | 적 | `iren_fought_last` | — | `data/maps/gnomon.json:1256` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 지하 쉼터 | 100,49 | `iren_guard` | 동료 | 꺼짐(`iren_recruited`) 그리고 꺼짐(`iren_withdrew`) | [iren_shelter_guard](../04_Dialogue_Database/iren_shelter_guard.md) | `data/maps/house_of_evening.json:126` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | (이름 없는 구역 `shelter_old`) > 지하 쉼터 | 62,15 | `iren` | 동료 | `iren_withdrew` 그리고 꺼짐(`iren_recruited`) | [iren_hospice](../04_Dialogue_Database/iren_hospice.md) | `data/maps/house_of_evening.json:137` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | (이름 없는 구역 `tithe_gate`) | 110,97 | `iren` | 동료 | 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`) | [iren_tithe](../04_Dialogue_Database/iren_tithe.md) | `data/maps/vartan_march.json:245` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_archer.webp`
 
@@ -50,7 +58,15 @@
 
 전체 분기: [recruit_iren_camp](../04_Dialogue_Database/recruit_iren_camp.md) · 기획 메모: [C-이렌-1 뒤] 호송을 마친 밤, 이렌이 야영지로 찾아온다. 마음이 상했으면(cool) 이백 냥의 무게를 묻고, 답이 가벼우면 하룻밤 더 생각한다(wait_iren). 돌려보내면(iren_went_home) 저녁의 집 쉼터 계단에 선다.
 
-- 언제: 캠프의 이렌 콜에게 말 걸기(칸 9,4) — (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`)
+- 언제: 숲속 캠프의 이렌 콜에게 말 걸기(칸 13,21) — (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`)
+- 언제: 밀밭 가 캠프의 이렌 콜에게 말 걸기(칸 13,21) — (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`)
+- 언제: 재 들판 캠프의 이렌 콜에게 말 걸기(칸 13,21) — (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`)
+- 언제: 바위 밑 캠프의 이렌 콜에게 말 걸기(칸 13,21) — (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`)
+- 언제: 성문 밖 여인숙 마당의 이렌 콜에게 말 걸기(칸 13,21) — (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`)
+- 언제: 옛 단 위의 캠프의 이렌 콜에게 말 걸기(칸 13,21) — (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`)
+- 언제: 무너진 담 밑 캠프의 이렌 콜에게 말 걸기(칸 13,21) — (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`)
+- 언제: 갈대섬 캠프의 이렌 콜에게 말 걸기(칸 13,21) — (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`)
+- 언제: 눈막이 캠프의 이렌 콜에게 말 걸기(칸 13,21) — (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`)
 - 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
 - 말머리: `wait_iren`이면 → `waiting`
 - 말머리: `iren_weighed`이면 → `morning`
@@ -314,8 +330,8 @@
 | 언제 | 원문 | 원본 |
 |---|---|---|
 | HP 50% — 「이렌 — 맹세를 버린다」 | 왕께 드린 맹세였다. 이제 나한테 남은 건 이 칼뿐이야. | `data/monsters/iren_foe.json:1` |
-| HP 15% 이하에서 물러날 때(저녁의 집 본원) | …여기까지예요. 원장님을… 부탁드려요. | `data/maps/house_of_evening.json:570` |
-| HP 15% 이하에서 물러날 때(바르탄 영지) | …여기까지입니다. 경계 안에서 다시 뵙지요. | `data/maps/vartan_march.json:754` |
+| HP 15% 이하에서 물러날 때(저녁의 집 본원) | …여기까지예요. 원장님을… 부탁드려요. | `data/maps/house_of_evening.json:126` |
+| HP 15% 이하에서 물러날 때(바르탄 영지) | …여기까지입니다. 경계 안에서 다시 뵙지요. | `data/maps/vartan_march.json:245` |
 | 마지막 전투의 약속 발동(상대 vesperon) | 손, 놓지 마세요. 한 번은 돌아올게요. | `data/content/vows.json:75` |
 
 ## 결말 뒤 이야기

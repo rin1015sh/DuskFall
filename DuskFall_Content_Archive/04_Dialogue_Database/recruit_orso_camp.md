@@ -5,7 +5,7 @@
 | 화자 | 오르소 케인 / Orso Kane |
 | 인물 | [오르소 케인](../03_NPC_Database/orso.md) |
 | 상태 | **구현 완료** |
-| 맵 | [캠프](../02_World_and_Maps/camp.md) |
+| 맵 | [숲속 캠프](../02_World_and_Maps/camp.md), [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md), [재 들판 캠프](../02_World_and_Maps/camp_ash.md), [바위 밑 캠프](../02_World_and_Maps/camp_cave.md), [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md), [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md), [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md), [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md), [눈막이 캠프](../02_World_and_Maps/camp_snow.md) |
 | 태도 | friendly |
 | 규모 | 노드 10 · 선택지 15(조건 2, 판정 0) · 끝 4 |
 | 실행 확인 | 엔진에서 선택지 15/15 실행, 줄거리 시뮬레이션이 노드 3/10 방문 |
@@ -16,7 +16,15 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [캠프](../02_World_and_Maps/camp.md)의 [오르소 케인](../03_NPC_Database/orso.md)에게 말 걸기(칸 6,4) | `orso_freed` | `data/maps/camp.json:173` |
+| [숲속 캠프](../02_World_and_Maps/camp.md)의 [오르소 케인](../03_NPC_Database/orso.md)에게 말 걸기(칸 17,26) | `orso_freed` | `data/maps/camp.json:318` |
+| [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md)의 [오르소 케인](../03_NPC_Database/orso.md)에게 말 걸기(칸 17,26) | `orso_freed` | `data/maps/camp_amber.json:323` |
+| [재 들판 캠프](../02_World_and_Maps/camp_ash.md)의 [오르소 케인](../03_NPC_Database/orso.md)에게 말 걸기(칸 17,26) | `orso_freed` | `data/maps/camp_ash.json:317` |
+| [바위 밑 캠프](../02_World_and_Maps/camp_cave.md)의 [오르소 케인](../03_NPC_Database/orso.md)에게 말 걸기(칸 17,26) | `orso_freed` | `data/maps/camp_cave.json:309` |
+| [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md)의 [오르소 케인](../03_NPC_Database/orso.md)에게 말 걸기(칸 17,26) | `orso_freed` | `data/maps/camp_city.json:284` |
+| [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md)의 [오르소 케인](../03_NPC_Database/orso.md)에게 말 걸기(칸 17,26) | `orso_freed` | `data/maps/camp_crag.json:337` |
+| [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md)의 [오르소 케인](../03_NPC_Database/orso.md)에게 말 걸기(칸 17,26) | `orso_freed` | `data/maps/camp_march.json:337` |
+| [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md)의 [오르소 케인](../03_NPC_Database/orso.md)에게 말 걸기(칸 17,26) | `orso_freed` | `data/maps/camp_marsh.json:312` |
+| [눈막이 캠프](../02_World_and_Maps/camp_snow.md)의 [오르소 케인](../03_NPC_Database/orso.md)에게 말 걸기(칸 17,26) | `orso_freed` | `data/maps/camp_snow.json:318` |
 
 ## 시작 노드
 

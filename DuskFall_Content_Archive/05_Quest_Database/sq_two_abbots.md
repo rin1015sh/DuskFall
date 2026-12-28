@@ -81,7 +81,7 @@ flowchart TD
 
 **대화 태그 `nh_old_sermon`**
 
-- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 강론대의 두루마리 `nave_sermon` (살펴보기 성공) · `data/maps/noonhold.json:1202`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 강론대의 두루마리 `nave_sermon` (살펴보기 성공) · `data/maps/noonhold.json:448`
 
 **`nh_edwin_free`**
 
@@ -90,7 +90,7 @@ flowchart TD
 **`nh_harun_down`**
 
 - 대화 [nh_harun/yield](../04_Dialogue_Database/nh_harun.md#node-yield) 선택지 1 「(일으켜 세워 데리고 나간다)」 (조건 `nh_altar_hands` 그리고 `nh_register`; 설득(매력) DC 14 성공) · `data/dialogues/nh_harun.json:34`
-- [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장 하룬 벨](../03_NPC_Database/harun_vell.md)(`abbot_harun`) (조건 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`); `abbot_harun` 죽음(death_flags)) · `data/maps/noonhold.json:259`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장 하룬 벨](../03_NPC_Database/harun_vell.md)(`abbot_harun`) (조건 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`); `abbot_harun` 죽음(death_flags)) · `data/maps/noonhold.json:46`
 
 **`nh_harun_kept`**
 
@@ -107,7 +107,7 @@ flowchart TD
 
 조건: 대화 태그 `nh_old_sermon`
 
-- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 강론대의 두루마리 `nave_sermon` (살펴보기 성공) → [`nh_old_sermon`](../10_World_State_and_Flags/flags_klmn.md#nh_old_sermon) · `data/maps/noonhold.json:1202`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 강론대의 두루마리 `nave_sermon` (살펴보기 성공) → [`nh_old_sermon`](../10_World_State_and_Flags/flags_klmn.md#nh_old_sermon) · `data/maps/noonhold.json:448`
 
 ### edwin
 
@@ -141,7 +141,7 @@ flowchart TD
 
 조건: 깃발 `nh_harun_slain`
 
-- [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장 하룬 벨](../03_NPC_Database/harun_vell.md)(`abbot_harun`) (조건 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`); `abbot_harun` 죽음(death_flags)) → [`nh_harun_slain`](../10_World_State_and_Flags/flags_klmn.md#nh_harun_slain) · `data/maps/noonhold.json:259`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장 하룬 벨](../03_NPC_Database/harun_vell.md)(`abbot_harun`) (조건 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`); `abbot_harun` 죽음(death_flags)) → [`nh_harun_slain`](../10_World_State_and_Flags/flags_klmn.md#nh_harun_slain) · `data/maps/noonhold.json:46`
 - 시뮬레이션에서 켜짐: side_fight
 
 ### choose
@@ -153,7 +153,7 @@ flowchart TD
 조건: (깃발 `nh_harun_down` 그리고 아님 깃발 `nh_mirrors_dark` 그리고 아님 깃발 `nh_mirror_broken`)
 
 - 대화 [nh_harun/yield](../04_Dialogue_Database/nh_harun.md#node-yield) 선택지 1 「(일으켜 세워 데리고 나간다)」 (조건 `nh_altar_hands` 그리고 `nh_register`; 설득(매력) DC 14 성공) → [`nh_harun_down`](../10_World_State_and_Flags/flags_klmn.md#nh_harun_down) · `data/dialogues/nh_harun.json:34`
-- [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장 하룬 벨](../03_NPC_Database/harun_vell.md)(`abbot_harun`) (조건 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`); `abbot_harun` 죽음(death_flags)) → [`nh_harun_down`](../10_World_State_and_Flags/flags_klmn.md#nh_harun_down) · `data/maps/noonhold.json:259`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장 하룬 벨](../03_NPC_Database/harun_vell.md)(`abbot_harun`) (조건 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`); `abbot_harun` 죽음(death_flags)) → [`nh_harun_down`](../10_World_State_and_Flags/flags_klmn.md#nh_harun_down) · `data/maps/noonhold.json:46`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +110(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: side, side_fight
 - `nh_mirrors_dark`이(가) 꺼져 있어야 한다
@@ -180,7 +180,7 @@ flowchart TD
 조건: 깃발 `nh_mirror_broken`
 
 - 대화 [nh_edwin_noon/smash](../04_Dialogue_Database/nh_edwin_noon.md#node-smash) 선택지 1 「(조각 하나를 집는다)」 → [`nh_mirror_broken`](../10_World_State_and_Flags/flags_klmn.md#nh_mirror_broken) · `data/dialogues/nh_edwin_noon.json:12`
-- [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `noon_great_mirror` (조건 `nh_harun_down` 그리고 `dead_edwin_sorel` 그리고 꺼짐(`nh_mirrors_dark`); 장치 작동) → [`nh_mirror_broken`](../10_World_State_and_Flags/flags_klmn.md#nh_mirror_broken) · `data/maps/noonhold.json:1429`
+- [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `noon_great_mirror` (조건 `nh_harun_down` 그리고 `dead_edwin_sorel` 그리고 꺼짐(`nh_mirrors_dark`); 장치 작동) → [`nh_mirror_broken`](../10_World_State_and_Flags/flags_klmn.md#nh_mirror_broken) · `data/maps/noonhold.json:539`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +75(맵별 배율 적용); 아이템 얻음: 깨진 정오 ×1
 
 ### bright — 완료

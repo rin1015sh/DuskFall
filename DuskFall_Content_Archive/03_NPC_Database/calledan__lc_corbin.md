@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 술집 '마지막 잔' > 술집 '마지막 잔' | 40,107 | `lc_corbin` | 중립 | 항상 | [sq_corbin](../04_Dialogue_Database/sq_corbin.md) | `data/maps/calledan.json:650` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 술집 '마지막 잔' > 술집 '마지막 잔' | 40,107 | `lc_corbin` | 중립 | 항상 | [sq_corbin](../04_Dialogue_Database/sq_corbin.md) | `data/maps/calledan.json:11` |
 
 겉모습: 인형 설정 `{"hair": "#6a3a1e", "skin": "#c89a78", "tunic": "#7a5a2a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

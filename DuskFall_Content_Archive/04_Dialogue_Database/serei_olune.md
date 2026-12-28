@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [올루네 사원](../02_World_and_Maps/olune_sanctum.md)의 [원장 세레이](../03_NPC_Database/serei.md)에게 말 걸기(칸 43,28) | `serei_met_bruna` 그리고 꺼짐(`dead_serei`) | `data/maps/olune_sanctum.json:823` |
+| [올루네 사원](../02_World_and_Maps/olune_sanctum.md)의 [원장 세레이](../03_NPC_Database/serei.md)에게 말 걸기(칸 43,28) | `serei_met_bruna` 그리고 꺼짐(`dead_serei`) | `data/maps/olune_sanctum.json:59` |
 
 ## 시작 노드
 

@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [레오닉 바르탄](../03_NPC_Database/leonic.md)에게 말 걸기(칸 71,92) | 꺼짐(`leonic_recruited`) | `data/maps/vartan_march.json:590` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [레오닉 바르탄](../03_NPC_Database/leonic.md)에게 말 걸기(칸 71,92) | 꺼짐(`leonic_recruited`) | `data/maps/vartan_march.json:81` |
 
 ## 시작 노드
 

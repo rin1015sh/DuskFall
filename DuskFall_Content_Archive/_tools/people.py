@@ -51,13 +51,14 @@ def build(db):
             elif 'name' in s and len(story_name.get(ko(nm), ())) == 1:
                 k, by = next(iter(story_name[ko(nm)])), '같은 이름의 story_id 인물'
             elif own or not hostile:
-                grp = (m, ko(nm), s.get('dialogue', ''), s.get('faction', ''))
+                mm = 'camp' if d.get('camp') else m  # 지역별 캠프 아홉 곳의 사람은 같은 사람
+                grp = (mm, ko(nm), s.get('dialogue', ''), s.get('faction', ''))
                 k, by = None, '맵·이름·대화·세력이 같음'
                 for q in P.values():
                     if q.get('grp') == grp:
                         k = q['id']
                 if k is None:
-                    k = '%s.%s' % (m, s['id'])
+                    k = '%s.%s' % (mm, s['id'])
                     get(k, nm, 'npc')['grp'] = grp
             else:
                 continue

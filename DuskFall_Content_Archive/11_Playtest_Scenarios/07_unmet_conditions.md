@@ -36,7 +36,7 @@
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/amber_fields.json:2626` |
+| 원본 | `data/maps/amber_fields.json:2047` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [호박 평원](../02_World_and_Maps/amber_fields.md) |
 
@@ -93,7 +93,7 @@
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/ashbrook_vale.json:1468` |
+| 원본 | `data/maps/ashbrook_vale.json:855` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) |
 
@@ -131,17 +131,17 @@
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/calledan.json:4050` |
+| 원본 | `data/maps/calledan.json:802` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## UC-008 캠프: 조건이 없으면 보이지 않아야 할 말 6개
+## UC-008 숲속 캠프: 조건이 없으면 보이지 않아야 할 말 6개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-008 |
-| 목적 | 캠프: 조건이 없으면 보이지 않아야 할 말 6개 |
-| 시작 조건 | 캠프. 깃발을 켜지 않은 상태 |
+| 목적 | 숲속 캠프: 조건이 없으면 보이지 않아야 할 말 6개 |
+| 시작 조건 | 숲속 캠프. 깃발을 켜지 않은 상태 |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 기본 파티(파이터, 로그) |
 | 행동 | 아래 대화를 열어 그 말이 보이지 않는지 본다. 이야기 순서를 거스르지 않고 확인하려면 새 게임에서 그 맵에 처음 닿았을 때 본다. |
@@ -152,7 +152,7 @@
 | 실패 시 확인할 사항 | 선택지의 `requires`를 본다 |
 | 원본 | `data/dialogues` |
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
-| 관련 문서 | [캠프](../02_World_and_Maps/camp.md) |
+| 관련 문서 | [숲속 캠프](../02_World_and_Maps/camp.md) |
 
 ## UC-009 숯굽는 숲: 조건이 없으면 보이지 않아야 할 말 14개
 
@@ -264,7 +264,7 @@
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/ember_road.json:888` |
+| 원본 | `data/maps/ember_road.json:655` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [언덕길](../02_World_and_Maps/ember_road.md) |
 
@@ -378,7 +378,7 @@
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/gnomon.json:462` |
+| 원본 | `data/maps/gnomon.json:478` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [해시계탑](../02_World_and_Maps/gnomon.md) |
 
@@ -473,7 +473,7 @@
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/house_of_evening.json:701` |
+| 원본 | `data/maps/house_of_evening.json:257` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 
@@ -644,7 +644,7 @@
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/noonhold.json:512` |
+| 원본 | `data/maps/noonhold.json:81` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
@@ -682,7 +682,7 @@
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/old_observatory.json:767` |
+| 원본 | `data/maps/old_observatory.json:15` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [옛 천문관](../02_World_and_Maps/old_observatory.md) |
 
@@ -720,7 +720,7 @@
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/olune_sanctum.json:900` |
+| 원본 | `data/maps/olune_sanctum.json:136` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [올루네 사원](../02_World_and_Maps/olune_sanctum.md) |
 
@@ -872,7 +872,7 @@
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/tithe_cells.json:467` |
+| 원본 | `data/maps/tithe_cells.json:394` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) |
 
@@ -895,22 +895,22 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
-## UC-048 바르탄 영지: 잠긴 물건 7개
+## UC-048 바르탄 영지: 잠긴 물건 8개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-048 |
-| 목적 | 바르탄 영지: 잠긴 물건 7개 |
+| 목적 | 바르탄 영지: 잠긴 물건 8개 |
 | 시작 조건 | 바르탄 영지 |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 열쇠 없이 |
-| 행동 | `vm_cult_chest` 칸 96,65: DC 15.0<br>`servant_door` 칸 50,34: DC 15.0<br>`cellar_door` 칸 61,29: DC 25.0<br>`relic_chest` 칸 62,27: DC 20.0<br>`manor_strongbox` 칸 77,31: DC 15.0<br>`gallery_chest` 칸 218,14: DC 15.0<br>`east_wing_chest` 칸 266,86: DC 15.0 |
+| 행동 | `vm_cult_chest` 칸 96,65: DC 15.0<br>`servant_door` 칸 50,34: DC 15.0<br>`cellar_door` 칸 61,29: DC 25.0<br>`relic_chest` 칸 62,27: DC 20.0<br>`manor_strongbox` 칸 77,31: DC 15.0<br>`gallery_chest` 칸 218,14: DC 15.0<br>`bf_plinth_chest` 칸 143,24: DC 15.0<br>`east_wing_chest` 칸 266,86: DC 15.0 |
 | 대화 선택지 | 없음 |
 | 예상 결과 | 열쇠가 없으면 자물쇠 따기 판정을 한다<br>실패하면 열리지 않는다 |
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/vartan_march.json:1527` |
+| 원본 | `data/maps/vartan_march.json:478` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -933,21 +933,21 @@
 | 미리 돌려 본 결과 | 모든 선택지를 조건 없음과 조건 채움으로 한 번씩 실행했다(`13_Raw_Data/engine/dialogue_exec.json`의 visible_empty, visible_met) |
 | 관련 문서 | [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) |
 
-## UC-050 바르탄, 먹힌 뒤: 잠긴 물건 1개
+## UC-050 바르탄, 먹힌 뒤: 잠긴 물건 2개
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | UC-050 |
-| 목적 | 바르탄, 먹힌 뒤: 잠긴 물건 1개 |
+| 목적 | 바르탄, 먹힌 뒤: 잠긴 물건 2개 |
 | 시작 조건 | 바르탄, 먹힌 뒤 |
 | 빠른 시작 | `godot --path . -- --map=vartan_swallowed --level=6 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 열쇠 없이 |
-| 행동 | `servant_door` 칸 50,34: DC 15.0 |
+| 행동 | `servant_door` 칸 50,34: DC 15.0<br>`bf_plinth_chest` 칸 143,24: DC 15.0 |
 | 대화 선택지 | 없음 |
 | 예상 결과 | 열쇠가 없으면 자물쇠 따기 판정을 한다<br>실패하면 열리지 않는다 |
 | 확인할 월드 상태 | 열린 물건만 상태가 바뀐다 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock`을 본다 |
-| 원본 | `data/maps/vartan_swallowed.json:933` |
+| 원본 | `data/maps/vartan_swallowed.json:54` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) |

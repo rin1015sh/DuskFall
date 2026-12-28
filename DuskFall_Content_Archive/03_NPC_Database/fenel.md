@@ -27,7 +27,7 @@
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
 | [호박 평원](../02_World_and_Maps/amber_fields.md) | (이름 없는 구역 `debt_ambush`) | 48,90 | `fenel` | 중립 | `act1_odric_blackmailed` | [debt_collector](../04_Dialogue_Database/debt_collector.md) | `data/maps/amber_fields.json:1169` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 66,75 | `fenel_last` | 중립 | (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)) | [fenel_last](../04_Dialogue_Database/fenel_last.md) | `data/maps/calledan.json:3828` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 66,75 | `fenel_last` | 중립 | (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)) | [fenel_last](../04_Dialogue_Database/fenel_last.md) | `data/maps/calledan.json:580` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 왕의 압수품 > 물 감옥 | 199,5 | `fenel_vault` | 중립 | 꺼짐(`fenel_vault_done`) 그리고 꺼짐(`lg_gate_up`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)) | [fenel_vault](../04_Dialogue_Database/fenel_vault.md) | `data/maps/lightless_gaol.json:406` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/dried_pilgrim.webp`

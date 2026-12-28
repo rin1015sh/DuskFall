@@ -16,124 +16,124 @@
 | 맵 변화 | 깃발 `knows_wagon_chest`이(가) 켜지면 | `knows_wagon_chest` | 지도 표시 「식량 궤짝(잠김)」 | — | — | `data/maps/ashbrook_vale.json:823` |
 | 맵 변화 | 깃발 `wagon_latch_known`이(가) 켜지면 | `wagon_latch_known` | 자물쇠 열림 wagon_chest | — | — | `data/maps/ashbrook_vale.json:824` |
 | 맵 변화 | 깃발 `knows_brush_goblin`이(가) 켜지면 | `knows_brush_goblin` | 지도 표시 「덤불에 숨은 고블린」 | — | — | `data/maps/ashbrook_vale.json:825` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `torvan_met` | 이야기 장면 `refugee_grave` 칸 [83, 102] | — | — | `data/maps/ashbrook_vale.json:846` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `torvan_graves_done` | 이야기 장면 `refugee_grave` 칸 [86, 102] | — | — | `data/maps/ashbrook_vale.json:847` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [75, 105] | — | — | `data/maps/ashbrook_vale.json:848` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [75, 105] | — | — | `data/maps/ashbrook_vale.json:849` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [78, 104] | — | — | `data/maps/ashbrook_vale.json:850` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [78, 104] | — | — | `data/maps/ashbrook_vale.json:851` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [81, 106] | — | — | `data/maps/ashbrook_vale.json:852` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [81, 106] | — | — | `data/maps/ashbrook_vale.json:853` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [75, 114] | — | — | `data/maps/ashbrook_vale.json:854` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [75, 114] | — | — | `data/maps/ashbrook_vale.json:855` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [78, 115] | — | — | `data/maps/ashbrook_vale.json:856` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [78, 115] | — | — | `data/maps/ashbrook_vale.json:857` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [81, 113] | — | — | `data/maps/ashbrook_vale.json:858` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [81, 113] | — | — | `data/maps/ashbrook_vale.json:859` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `goblins_resettled` | 이야기 장면 `settled_in` 칸 [19, 116] | — | — | `data/maps/ashbrook_vale.json:867` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `torvan_met` | 이야기 장면 `refugee_grave` 칸 [83, 102] | — | — | `data/maps/ashbrook_vale.json:838` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `torvan_graves_done` | 이야기 장면 `refugee_grave` 칸 [86, 102] | — | — | `data/maps/ashbrook_vale.json:838` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [75, 105] | — | — | `data/maps/ashbrook_vale.json:838` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [75, 105] | — | — | `data/maps/ashbrook_vale.json:838` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [78, 104] | — | — | `data/maps/ashbrook_vale.json:838` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [78, 104] | — | — | `data/maps/ashbrook_vale.json:838` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [81, 106] | — | — | `data/maps/ashbrook_vale.json:838` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [81, 106] | — | — | `data/maps/ashbrook_vale.json:838` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [75, 114] | — | — | `data/maps/ashbrook_vale.json:838` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [75, 114] | — | — | `data/maps/ashbrook_vale.json:838` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [78, 115] | — | — | `data/maps/ashbrook_vale.json:838` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [78, 115] | — | — | `data/maps/ashbrook_vale.json:838` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`bruna_fight_together`) | 이야기 장면 `refugee_grave` 칸 [81, 113] | — | — | `data/maps/ashbrook_vale.json:838` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bruna_fight_together` | 이야기 장면 `opened_grave` 칸 [81, 113] | — | — | `data/maps/ashbrook_vale.json:838` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `goblins_resettled` | 이야기 장면 `settled_in` 칸 [19, 116] | — | — | `data/maps/ashbrook_vale.json:838` |
 
 ## 언덕길
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`cut_ember_ashcloaks`) | 배경 `ash_heap_0`(custom) — 이 나타남 | — | — | `data/maps/ember_road.json:1480` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`cut_ember_ashcloaks`) | 배경 `ash_heap_1`(custom) — 이 나타남 | — | — | `data/maps/ember_road.json:1481` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`cut_ember_ashcloaks`) | 배경 `ash_heap_2`(custom) — 이 나타남 | — | — | `data/maps/ember_road.json:1482` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`cut_ember_ashcloaks`) | 배경 `ash_heap_3`(custom) — 이 나타남 | — | — | `data/maps/ember_road.json:1483` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`cut_ember_ashcloaks`) | 배경 `ash_heap_0`(custom) — 이 나타남 | — | — | `data/maps/ember_road.json:1247` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`cut_ember_ashcloaks`) | 배경 `ash_heap_1`(custom) — 이 나타남 | — | — | `data/maps/ember_road.json:1248` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`cut_ember_ashcloaks`) | 배경 `ash_heap_2`(custom) — 이 나타남 | — | — | `data/maps/ember_road.json:1249` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`cut_ember_ashcloaks`) | 배경 `ash_heap_3`(custom) — 이 나타남 | — | — | `data/maps/ember_road.json:1250` |
 
 ## 바르탄 영지
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 맵 변화 | 깃발 `act1_odric_blackmailed`이(가) 켜지면 | `act1_odric_blackmailed` | 자물쇠 열림 cellar_door; 지도 표시 「서고 열쇠 — 지하 창고」 | — | — | `data/maps/vartan_march.json:1521` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `act1_odric_blackmailed` | 이야기 장면 `tithe_taken` 칸 [72, 31] | — | — | `data/maps/vartan_march.json:976` |
-| 출입 제한 구역 침입 | 허락 없이 들어가 들킨다 | — | 경고 「거기 서! 장원은 손님 아니면 못 들어온다. 당장 나가.」 뒤 유예 기본, 계속 있으면 범죄 | — | — | `data/maps/vartan_march.json:1519` |
+| 맵 변화 | 깃발 `act1_odric_blackmailed`이(가) 켜지면 | `act1_odric_blackmailed` | 자물쇠 열림 cellar_door; 지도 표시 「서고 열쇠 — 지하 창고」 | — | — | `data/maps/vartan_march.json:473` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `act1_odric_blackmailed` | 이야기 장면 `tithe_taken` 칸 [72, 31] | — | — | `data/maps/vartan_march.json:456` |
+| 출입 제한 구역 침입 | 허락 없이 들어가 들킨다 | — | 경고 「거기 서! 장원은 손님 아니면 못 들어온다. 당장 나가.」 뒤 유예 기본, 계속 있으면 범죄 | — | — | `data/maps/vartan_march.json:471` |
 
 ## 호박 평원
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
 | 맵 변화 | 깃발 `dream3_seen`이(가) 켜지면 | `dream3_seen` | 지도 표시 「꽃잎이 떠 있는 곳」 | — | — | `data/maps/amber_fields.json:1495` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_3` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/amber_fields.json:2457` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_4` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/amber_fields.json:2458` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_5` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/amber_fields.json:2459` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `dream3_seen` | 이야기 장면 `still_petals` 칸 [154, 95] — 호박 정원으로 드는 자리(2026-12-24) | — | — | `data/maps/amber_fields.json:1896` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `act1_refugees_saved` | 이야기 장면 `settled_in` 칸 [23, 106] | — | — | `data/maps/amber_fields.json:1899` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`act1_refugees_saved`) | 이야기 장면 `family_fled` 칸 [23, 106] | — | — | `data/maps/amber_fields.json:1900` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_3` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/amber_fields.json:1889` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_4` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/amber_fields.json:1889` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_5` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/amber_fields.json:1889` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `dream3_seen` | 이야기 장면 `still_petals` 칸 [154, 95] — 호박 정원으로 드는 자리(2026-12-24) | — | — | `data/maps/amber_fields.json:1889` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `act1_refugees_saved` | 이야기 장면 `settled_in` 칸 [23, 106] | — | — | `data/maps/amber_fields.json:1889` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`act1_refugees_saved`) | 이야기 장면 `family_fled` 칸 [23, 106] | — | — | `data/maps/amber_fields.json:1889` |
 
 ## 저녁의 집 본원
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 맵 변화 | 깃발 `house_cure_offered`이(가) 켜지면 | `house_cure_offered` | 자물쇠 열림 main_gate | — | — | `data/maps/house_of_evening.json:1519` |
-| 맵 변화 | 깃발 `iren_recruited`이(가) 켜지면 | `iren_recruited` | 자물쇠 열림 main_gate | — | — | `data/maps/house_of_evening.json:1520` |
-| 맵 변화 | 깃발 `sewer_grate_forced`이(가) 켜지면 | `sewer_grate_forced` | 자물쇠 열림 sewer_grate | — | — | `data/maps/house_of_evening.json:1521` |
-| 맵 변화 | 깃발 `evening_lamp_broken`이(가) 켜지면 | `evening_lamp_broken` | 물체 부서짐 evening_lamp | — | — | `data/maps/house_of_evening.json:1522` |
-| 맵 변화 | 깃발 `shelter_ledger_taken`이(가) 켜지면 | `shelter_ledger_taken` | 지도 표시 「명부를 원장 앞에」 | — | — | `data/maps/house_of_evening.json:1523` |
-| 맵 변화 | 깃발 `house_kept_freed`이(가) 켜지면 | `house_kept_freed` | 장치 {"do": "off", "light": "evening_lamp"} | — | — | `data/maps/house_of_evening.json:1524` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_4` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/house_of_evening.json:1470` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_5` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/house_of_evening.json:1471` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`evening_lamp_broken`) 그리고 꺼짐(`house_kept_freed`) | 칸 [76, 9, 13, 45]의 빛·색이 바뀜 | — | — | `data/maps/house_of_evening.json:1475` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 칸 [43, 9, 79, 45]의 빛·색이 바뀜 | — | — | `data/maps/house_of_evening.json:1476` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `evening_lamp_broken` | 이야기 장면 `quiet_prayer` 칸 [84, 35] | — | — | `data/maps/house_of_evening.json:723` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 배경 `wake_w0`(shaft) — 이 나타남 | — | — | `data/maps/house_of_evening.json:3062` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 배경 `wake_w1`(shaft) — 이 나타남 | — | — | `data/maps/house_of_evening.json:3063` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 배경 `wake_w2`(shaft) — 이 나타남 | — | — | `data/maps/house_of_evening.json:3064` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 배경 `wake_w3`(shaft) — 이 나타남 | — | — | `data/maps/house_of_evening.json:3065` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 배경 `wake_w4`(shaft) — 이 나타남 | — | — | `data/maps/house_of_evening.json:3066` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 배경 `wake_w5`(shaft) — 이 나타남 | — | — | `data/maps/house_of_evening.json:3067` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 배경 `wake_e0`(shaft) — 이 나타남 | — | — | `data/maps/house_of_evening.json:3068` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 배경 `wake_e1`(shaft) — 이 나타남 | — | — | `data/maps/house_of_evening.json:3069` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 배경 `wake_e2`(shaft) — 이 나타남 | — | — | `data/maps/house_of_evening.json:3070` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 배경 `wake_e3`(shaft) — 이 나타남 | — | — | `data/maps/house_of_evening.json:3071` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 배경 `wake_e4`(shaft) — 이 나타남 | — | — | `data/maps/house_of_evening.json:3072` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 배경 `wake_e5`(shaft) — 이 나타남 | — | — | `data/maps/house_of_evening.json:3073` |
-| 출입 제한 구역 침입 | 허락 없이 들어가 들킨다 | — | 경고 「손님이 아니시군요. 여긴 쉬는 분들의 집이에요 — 나가 주세요.」 뒤 유예 기본, 계속 있으면 범죄 | — | — | `data/maps/house_of_evening.json:1493` |
-| 출입 제한 구역 침입 | 허락 없이 들어가 들킨다 | — | 경고 「손님이 아니시군요. 여긴 쉬는 분들의 집이에요 — 나가 주세요.」 뒤 유예 기본, 계속 있으면 범죄 | — | — | `data/maps/house_of_evening.json:1499` |
-| 출입 제한 구역 침입 | 허락 없이 들어가 들킨다 | — | 경고 「손님이 아니시군요. 여긴 쉬는 분들의 집이에요 — 나가 주세요.」 뒤 유예 기본, 계속 있으면 범죄 | — | — | `data/maps/house_of_evening.json:1505` |
-| 출입 제한 구역 침입 | 허락 없이 들어가 들킨다 | — | 경고 「손님이 아니시군요. 여긴 쉬는 분들의 집이에요 — 나가 주세요.」 뒤 유예 기본, 계속 있으면 범죄 | — | — | `data/maps/house_of_evening.json:1511` |
+| 맵 변화 | 깃발 `house_cure_offered`이(가) 켜지면 | `house_cure_offered` | 자물쇠 열림 main_gate | — | — | `data/maps/house_of_evening.json:306` |
+| 맵 변화 | 깃발 `iren_recruited`이(가) 켜지면 | `iren_recruited` | 자물쇠 열림 main_gate | — | — | `data/maps/house_of_evening.json:307` |
+| 맵 변화 | 깃발 `sewer_grate_forced`이(가) 켜지면 | `sewer_grate_forced` | 자물쇠 열림 sewer_grate | — | — | `data/maps/house_of_evening.json:308` |
+| 맵 변화 | 깃발 `evening_lamp_broken`이(가) 켜지면 | `evening_lamp_broken` | 물체 부서짐 evening_lamp | — | — | `data/maps/house_of_evening.json:309` |
+| 맵 변화 | 깃발 `shelter_ledger_taken`이(가) 켜지면 | `shelter_ledger_taken` | 지도 표시 「명부를 원장 앞에」 | — | — | `data/maps/house_of_evening.json:310` |
+| 맵 변화 | 깃발 `house_kept_freed`이(가) 켜지면 | `house_kept_freed` | 장치 {"do": "off", "light": "evening_lamp"} | — | — | `data/maps/house_of_evening.json:311` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_4` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/house_of_evening.json:266` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_5` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/house_of_evening.json:266` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`evening_lamp_broken`) 그리고 꺼짐(`house_kept_freed`) | 칸 [76, 9, 13, 45]의 빛·색이 바뀜 | — | — | `data/maps/house_of_evening.json:266` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 칸 [43, 9, 79, 45]의 빛·색이 바뀜 | — | — | `data/maps/house_of_evening.json:266` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `evening_lamp_broken` | 이야기 장면 `quiet_prayer` 칸 [84, 35] | — | — | `data/maps/house_of_evening.json:266` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 배경 `wake_w0`(shaft) — 이 나타남 | — | — | `data/maps/house_of_evening.json:1848` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 배경 `wake_w1`(shaft) — 이 나타남 | — | — | `data/maps/house_of_evening.json:1848` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 배경 `wake_w2`(shaft) — 이 나타남 | — | — | `data/maps/house_of_evening.json:1848` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 배경 `wake_w3`(shaft) — 이 나타남 | — | — | `data/maps/house_of_evening.json:1848` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 배경 `wake_w4`(shaft) — 이 나타남 | — | — | `data/maps/house_of_evening.json:1848` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 배경 `wake_w5`(shaft) — 이 나타남 | — | — | `data/maps/house_of_evening.json:1848` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 배경 `wake_e0`(shaft) — 이 나타남 | — | — | `data/maps/house_of_evening.json:1848` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 배경 `wake_e1`(shaft) — 이 나타남 | — | — | `data/maps/house_of_evening.json:1848` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 배경 `wake_e2`(shaft) — 이 나타남 | — | — | `data/maps/house_of_evening.json:1848` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 배경 `wake_e3`(shaft) — 이 나타남 | — | — | `data/maps/house_of_evening.json:1848` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 배경 `wake_e4`(shaft) — 이 나타남 | — | — | `data/maps/house_of_evening.json:1848` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `house_kept_freed` | 배경 `wake_e5`(shaft) — 이 나타남 | — | — | `data/maps/house_of_evening.json:1848` |
+| 출입 제한 구역 침입 | 허락 없이 들어가 들킨다 | — | 경고 「손님이 아니시군요. 여긴 쉬는 분들의 집이에요 — 나가 주세요.」 뒤 유예 기본, 계속 있으면 범죄 | — | — | `data/maps/house_of_evening.json:280` |
+| 출입 제한 구역 침입 | 허락 없이 들어가 들킨다 | — | 경고 「손님이 아니시군요. 여긴 쉬는 분들의 집이에요 — 나가 주세요.」 뒤 유예 기본, 계속 있으면 범죄 | — | — | `data/maps/house_of_evening.json:286` |
+| 출입 제한 구역 침입 | 허락 없이 들어가 들킨다 | — | 경고 「손님이 아니시군요. 여긴 쉬는 분들의 집이에요 — 나가 주세요.」 뒤 유예 기본, 계속 있으면 범죄 | — | — | `data/maps/house_of_evening.json:292` |
+| 출입 제한 구역 침입 | 허락 없이 들어가 들킨다 | — | 경고 「손님이 아니시군요. 여긴 쉬는 분들의 집이에요 — 나가 주세요.」 뒤 유예 기본, 계속 있으면 범죄 | — | — | `data/maps/house_of_evening.json:298` |
 
 ## 옛 천문관
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 맵 변화 | 깃발 `act1_odric_blackmailed`이(가) 켜지면 | `act1_odric_blackmailed` | 자물쇠 열림 observatory_door; 지도 표시 「오드릭의 서고 열쇠가 맞는다」 | — | — | `data/maps/old_observatory.json:793` |
-| 맵 변화 | 깃발 `observatory_sealed_open`이(가) 켜지면 | `observatory_sealed_open` | 자물쇠 열림 observatory_door | — | — | `data/maps/old_observatory.json:797` |
-| 맵 변화 | 조건 `ob_ring_a` | — | 물이 빠짐 바깥 고리 다리 | — | — | `data/maps/old_observatory.json:941` |
-| 맵 변화 | 조건 `ob_ring_b` | — | 물이 빠짐 안쪽 고리 다리 | — | — | `data/maps/old_observatory.json:942` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`ob_dome_open`) | 배경 `dome_w`(custom) — 이 나타남 | — | — | `data/maps/old_observatory.json:946` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `ob_dome_open` | 배경 `dome_open_w`(custom) — 이 나타남 | — | — | `data/maps/old_observatory.json:947` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`ob_dome_open`) | 배경 `dome_e`(custom) — 이 나타남 | — | — | `data/maps/old_observatory.json:948` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `ob_dome_open` | 배경 `dome_open_e`(custom) — 이 나타남 | — | — | `data/maps/old_observatory.json:949` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `ob_dome_open` | 배경 `dome_beam`(shaft) — 이 나타남 | — | — | `data/maps/old_observatory.json:950` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `ob_ring_a` | 배경 `ring_walk`(custom) 건물 `observatory` — 이 돌아감 | — | — | `data/maps/old_observatory.json:611` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `ob_ring_b` | 배경 `ring_heart`(custom) 건물 `observatory` — 이 돌아감 | — | — | `data/maps/old_observatory.json:621` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `ob_dome_open` | 배경 `top_beam`(shaft) 건물 `observatory` — 이 나타남 | — | — | `data/maps/old_observatory.json:622` |
+| 맵 변화 | 깃발 `act1_odric_blackmailed`이(가) 켜지면 | `act1_odric_blackmailed` | 자물쇠 열림 observatory_door; 지도 표시 「오드릭의 서고 열쇠가 맞는다」 | — | — | `data/maps/old_observatory.json:41` |
+| 맵 변화 | 깃발 `observatory_sealed_open`이(가) 켜지면 | `observatory_sealed_open` | 자물쇠 열림 observatory_door | — | — | `data/maps/old_observatory.json:45` |
+| 맵 변화 | 조건 `ob_ring_a` | — | 물이 빠짐 바깥 고리 다리 | — | — | `data/maps/old_observatory.json:135` |
+| 맵 변화 | 조건 `ob_ring_b` | — | 물이 빠짐 안쪽 고리 다리 | — | — | `data/maps/old_observatory.json:136` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`ob_dome_open`) | 배경 `dome_w`(custom) — 이 나타남 | — | — | `data/maps/old_observatory.json:138` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `ob_dome_open` | 배경 `dome_open_w`(custom) — 이 나타남 | — | — | `data/maps/old_observatory.json:138` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`ob_dome_open`) | 배경 `dome_e`(custom) — 이 나타남 | — | — | `data/maps/old_observatory.json:138` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `ob_dome_open` | 배경 `dome_open_e`(custom) — 이 나타남 | — | — | `data/maps/old_observatory.json:138` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `ob_dome_open` | 배경 `dome_beam`(shaft) — 이 나타남 | — | — | `data/maps/old_observatory.json:138` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `ob_ring_a` | 배경 `ring_walk`(custom) 건물 `observatory` — 이 돌아감 | — | — | `data/maps/old_observatory.json:11` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `ob_ring_b` | 배경 `ring_heart`(custom) 건물 `observatory` — 이 돌아감 | — | — | `data/maps/old_observatory.json:11` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `ob_dome_open` | 배경 `top_beam`(shaft) 건물 `observatory` — 이 나타남 | — | — | `data/maps/old_observatory.json:11` |
 
 ## 일곱째 관문
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 화면 변화(그림만) | 조건이 맞는 동안 | `seventh_anchor_cut` | 맵 전체의 빛·색이 바뀜, 소리 `far_bell` | — | — | `data/maps/seventh_gate.json:1242` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`seventh_anchor_cut`) | 칸 [0, 38, 80, 30]의 빛·색이 바뀜 | — | — | `data/maps/seventh_gate.json:1243` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`seventh_anchor_cut`) | 배경 `weight_w`(custom) — 이 나타남 | — | — | `data/maps/seventh_gate.json:1362` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`seventh_anchor_cut`) | 배경 `weight_chain_w`(custom) — 이 나타남 | — | — | `data/maps/seventh_gate.json:1363` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `seventh_anchor_cut` | 배경 `weight_down_w`(custom) — 이 나타남 | — | — | `data/maps/seventh_gate.json:1364` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`seventh_anchor_cut`) | 배경 `weight_e`(custom) — 이 나타남 | — | — | `data/maps/seventh_gate.json:1367` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`seventh_anchor_cut`) | 배경 `weight_chain_e`(custom) — 이 나타남 | — | — | `data/maps/seventh_gate.json:1368` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `seventh_anchor_cut` | 배경 `weight_down_e`(custom) — 이 나타남 | — | — | `data/maps/seventh_gate.json:1369` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`seventh_anchor_cut`) | 배경 `chain_square`(custom) — 이 나타남 | — | — | `data/maps/seventh_gate.json:1372` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `seventh_anchor_cut` | 배경 `heap_a`(custom) — 이 나타남 | — | — | `data/maps/seventh_gate.json:1373` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `seventh_anchor_cut` | 배경 `heap_b`(custom) — 이 나타남 | — | — | `data/maps/seventh_gate.json:1374` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `seventh_anchor_cut` | 맵 전체의 빛·색이 바뀜, 소리 `far_bell` | — | — | `data/maps/seventh_gate.json:1159` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`seventh_anchor_cut`) | 칸 [0, 38, 80, 30]의 빛·색이 바뀜 | — | — | `data/maps/seventh_gate.json:1159` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`seventh_anchor_cut`) | 배경 `weight_w`(custom) — 이 나타남 | — | — | `data/maps/seventh_gate.json:1181` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`seventh_anchor_cut`) | 배경 `weight_chain_w`(custom) — 이 나타남 | — | — | `data/maps/seventh_gate.json:1182` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `seventh_anchor_cut` | 배경 `weight_down_w`(custom) — 이 나타남 | — | — | `data/maps/seventh_gate.json:1183` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`seventh_anchor_cut`) | 배경 `weight_e`(custom) — 이 나타남 | — | — | `data/maps/seventh_gate.json:1186` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`seventh_anchor_cut`) | 배경 `weight_chain_e`(custom) — 이 나타남 | — | — | `data/maps/seventh_gate.json:1187` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `seventh_anchor_cut` | 배경 `weight_down_e`(custom) — 이 나타남 | — | — | `data/maps/seventh_gate.json:1188` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`seventh_anchor_cut`) | 배경 `chain_square`(custom) — 이 나타남 | — | — | `data/maps/seventh_gate.json:1191` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `seventh_anchor_cut` | 배경 `heap_a`(custom) — 이 나타남 | — | — | `data/maps/seventh_gate.json:1192` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `seventh_anchor_cut` | 배경 `heap_b`(custom) — 이 나타남 | — | — | `data/maps/seventh_gate.json:1193` |
 
 ## 올루네 사원
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 맵 변화 | 조건 `os_bell_w` | — | 물이 빠짐 서쪽 정원 — 서쪽 종 | — | — | `data/maps/olune_sanctum.json:1279` |
-| 맵 변화 | 조건 `os_bell_e` | — | 물이 빠짐 동쪽 정원 — 동쪽 종 | — | — | `data/maps/olune_sanctum.json:1633` |
-| 맵 변화 | 조건 `os_bell_n` | — | 물이 빠짐 납골당 안쪽 방 — 북쪽 종 | — | — | `data/maps/olune_sanctum.json:1957` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | (`bruna_goddess_released` 또는 `olune_released`) | 맵 전체의 빛·색이 바뀜, 소리 `far_bell` | — | — | `data/maps/olune_sanctum.json:1107` |
+| 맵 변화 | 조건 `os_bell_w` | — | 물이 빠짐 서쪽 정원 — 서쪽 종 | — | — | `data/maps/olune_sanctum.json:332` |
+| 맵 변화 | 조건 `os_bell_e` | — | 물이 빠짐 동쪽 정원 — 동쪽 종 | — | — | `data/maps/olune_sanctum.json:686` |
+| 맵 변화 | 조건 `os_bell_n` | — | 물이 빠짐 납골당 안쪽 방 — 북쪽 종 | — | — | `data/maps/olune_sanctum.json:1010` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | (`bruna_goddess_released` 또는 `olune_released`) | 맵 전체의 빛·색이 바뀜, 소리 `far_bell` | — | — | `data/maps/olune_sanctum.json:329` |
 | 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`os_bell_w`) | 배경 `lantern`(lantern) — 이 나타남 | — | — | `data/maps/olune_sanctum.json:3` |
 | 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`os_bell_w`) | 배경 `lantern`(lantern) — 이 나타남 | — | — | `data/maps/olune_sanctum.json:3` |
 | 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`os_bell_w`) | 배경 `lantern`(lantern) — 이 나타남 | — | — | `data/maps/olune_sanctum.json:3` |
@@ -154,9 +154,9 @@
 | 화면 변화(그림만) | 조건이 맞는 동안 | `os_bell_e` | 배경 `lantern`(lantern) — 이 나타남 | — | — | `data/maps/olune_sanctum.json:3` |
 | 화면 변화(그림만) | 조건이 맞는 동안 | `os_bell_e` | 배경 `lantern`(lantern) — 이 나타남 | — | — | `data/maps/olune_sanctum.json:3` |
 | 화면 변화(그림만) | 조건이 맞는 동안 | `os_bell_e` | 배경 `lantern`(lantern) — 이 나타남 | — | — | `data/maps/olune_sanctum.json:3` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`olune_watching`) | 배경 `olune_closed`(custom) 건물 `sanctum` — 이 나타남 | — | — | `data/maps/olune_sanctum.json:343` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `olune_watching` 그리고 모두 꺼짐(`bruna_goddess_released` 또는 `bruna_mantle_taken` 또는 `bruna_voice_embraced` 또는 `olune_released` 또는 `olune_given_to_king`) | 배경 `olune_open`(custom) 건물 `sanctum` — 이 나타남 | — | — | `data/maps/olune_sanctum.json:345` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `olune_watching` 그리고 (`bruna_goddess_released` 또는 `bruna_mantle_taken` 또는 `bruna_voice_embraced` 또는 `olune_released` 또는 `olune_given_to_king`) | 배경 `olune_after`(custom) 건물 `sanctum` — 이 나타남 | — | — | `data/maps/olune_sanctum.json:356` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`olune_watching`) | 배경 `olune_closed`(custom) 건물 `sanctum` — 이 나타남 | — | — | `data/maps/olune_sanctum.json:11` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `olune_watching` 그리고 모두 꺼짐(`bruna_goddess_released` 또는 `bruna_mantle_taken` 또는 `bruna_voice_embraced` 또는 `olune_released` 또는 `olune_given_to_king`) | 배경 `olune_open`(custom) 건물 `sanctum` — 이 나타남 | — | — | `data/maps/olune_sanctum.json:11` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `olune_watching` 그리고 (`bruna_goddess_released` 또는 `bruna_mantle_taken` 또는 `bruna_voice_embraced` 또는 `olune_released` 또는 `olune_given_to_king`) | 배경 `olune_after`(custom) 건물 `sanctum` — 이 나타남 | — | — | `data/maps/olune_sanctum.json:11` |
 
 ## 호박 정원
 
@@ -168,30 +168,30 @@
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 맵 변화 | 깃발 `march_lamp_1`이(가) 켜지면 | `march_lamp_1` | 장치 {"do": "on", "light": "march_lamp_1"} | — | — | `data/maps/calledan.json:4026` |
-| 맵 변화 | 깃발 `march_lamp_2`이(가) 켜지면 | `march_lamp_2` | 장치 {"do": "on", "light": "march_lamp_2"} | — | — | `data/maps/calledan.json:4027` |
-| 맵 변화 | 깃발 `march_lamp_3`이(가) 켜지면 | `march_lamp_3` | 장치 {"do": "on", "light": "march_lamp_3"} | — | — | `data/maps/calledan.json:4028` |
-| 맵 변화 | 깃발 `march_lamp_4`이(가) 켜지면 | `march_lamp_4` | 장치 {"do": "on", "light": "march_lamp_4"} | — | — | `data/maps/calledan.json:4029` |
-| 맵 변화 | 깃발 `march_lamp_5`이(가) 켜지면 | `march_lamp_5` | 장치 {"do": "on", "light": "march_lamp_5"} | — | — | `data/maps/calledan.json:4030` |
-| 맵 변화 | 깃발 `march_lamp_6`이(가) 켜지면 | `march_lamp_6` | 장치 {"do": "on", "light": "march_lamp_6"} | — | — | `data/maps/calledan.json:4031` |
-| 맵 변화 | 깃발 `seventh_anchor_kept`이(가) 켜지면 | `seventh_anchor_kept` | 물체 부서짐 tower_rubble | — | — | `data/maps/calledan.json:4032` |
-| 맵 변화 | 깃발 `sewer_way_found`이(가) 켜지면 | `sewer_way_found` | 지도 표시 「해시계탑 지하」 | — | — | `data/maps/calledan.json:4033` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_6` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4909` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | (`act3_alone` 또는 `act3_with_ashcloak` 또는 `act3_with_house`) | 맵 전체의 빛·색이 바뀜, 소리 `far_bell` | — | — | `data/maps/calledan.json:4910` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `march_lamp_1` | 칸 [58, 49, 37, 33]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4911` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `march_lamp_2` | 칸 [58, 49, 37, 33]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4911` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `march_lamp_3` | 칸 [58, 49, 37, 33]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4911` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `march_lamp_4` | 칸 [58, 49, 37, 33]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4911` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `march_lamp_5` | 칸 [58, 49, 37, 33]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4911` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `march_lamp_6` | 칸 [58, 49, 37, 33]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4911` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_a` | 칸 [113, 57, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4915` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_b` | 칸 [113, 66, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4916` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_c` | 칸 [113, 77, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4917` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_d` | 칸 [120, 80, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4918` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_e` | 칸 [131, 80, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4919` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_f` | 칸 [140, 74, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4920` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_g` | 칸 [140, 58, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4921` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `gate_open` | 칸 [113, 57, 41, 37]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:4922` |
+| 맵 변화 | 깃발 `march_lamp_1`이(가) 켜지면 | `march_lamp_1` | 장치 {"do": "on", "light": "march_lamp_1"} | — | — | `data/maps/calledan.json:778` |
+| 맵 변화 | 깃발 `march_lamp_2`이(가) 켜지면 | `march_lamp_2` | 장치 {"do": "on", "light": "march_lamp_2"} | — | — | `data/maps/calledan.json:779` |
+| 맵 변화 | 깃발 `march_lamp_3`이(가) 켜지면 | `march_lamp_3` | 장치 {"do": "on", "light": "march_lamp_3"} | — | — | `data/maps/calledan.json:780` |
+| 맵 변화 | 깃발 `march_lamp_4`이(가) 켜지면 | `march_lamp_4` | 장치 {"do": "on", "light": "march_lamp_4"} | — | — | `data/maps/calledan.json:781` |
+| 맵 변화 | 깃발 `march_lamp_5`이(가) 켜지면 | `march_lamp_5` | 장치 {"do": "on", "light": "march_lamp_5"} | — | — | `data/maps/calledan.json:782` |
+| 맵 변화 | 깃발 `march_lamp_6`이(가) 켜지면 | `march_lamp_6` | 장치 {"do": "on", "light": "march_lamp_6"} | — | — | `data/maps/calledan.json:783` |
+| 맵 변화 | 깃발 `seventh_anchor_kept`이(가) 켜지면 | `seventh_anchor_kept` | 물체 부서짐 tower_rubble | — | — | `data/maps/calledan.json:784` |
+| 맵 변화 | 깃발 `sewer_way_found`이(가) 켜지면 | `sewer_way_found` | 지도 표시 「해시계탑 지하」 | — | — | `data/maps/calledan.json:785` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_6` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:1633` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | (`act3_alone` 또는 `act3_with_ashcloak` 또는 `act3_with_house`) | 맵 전체의 빛·색이 바뀜, 소리 `far_bell` | — | — | `data/maps/calledan.json:1633` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `march_lamp_1` | 칸 [58, 49, 37, 33]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:1633` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `march_lamp_2` | 칸 [58, 49, 37, 33]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:1633` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `march_lamp_3` | 칸 [58, 49, 37, 33]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:1633` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `march_lamp_4` | 칸 [58, 49, 37, 33]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:1633` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `march_lamp_5` | 칸 [58, 49, 37, 33]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:1633` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `march_lamp_6` | 칸 [58, 49, 37, 33]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:1633` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_a` | 칸 [113, 57, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:1633` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_b` | 칸 [113, 66, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:1633` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_c` | 칸 [113, 77, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:1633` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_d` | 칸 [120, 80, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:1633` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_e` | 칸 [131, 80, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:1633` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_f` | 칸 [140, 74, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:1633` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `ca_lit_g` | 칸 [140, 58, 17, 17]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:1633` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `gate_open` | 칸 [113, 57, 41, 37]의 빛·색이 바뀜 | — | — | `data/maps/calledan.json:1633` |
 
 ## 종골
 
@@ -203,23 +203,23 @@
 | 맵 변화 | 깃발 `db_pit_dry`이(가) 켜지면 | `db_pit_dry` | 지도 표시 「드러난 종 구덩이」 | — | — | `data/maps/drowned_bells.json:658` |
 | 맵 변화 | 조건 `db_lower_dry` | — | 물이 빠짐 아랫마을 — 첫째 수문 | — | — | `data/maps/drowned_bells.json:641` |
 | 맵 변화 | 조건 `db_pit_dry` | — | 물이 빠짐 종 구덩이 어귀 — 둘째 수문 | — | — | `data/maps/drowned_bells.json:642` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_3` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/drowned_bells.json:675` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_4` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/drowned_bells.json:676` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_5` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/drowned_bells.json:677` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `db_lower_dry` | 구역 `lower_town`의 빛·색이 바뀜, 소리 `far_bell` | — | — | `data/maps/drowned_bells.json:681` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_3` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/drowned_bells.json:660` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_4` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/drowned_bells.json:660` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_5` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/drowned_bells.json:660` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `db_lower_dry` | 구역 `lower_town`의 빛·색이 바뀜, 소리 `far_bell` | — | — | `data/maps/drowned_bells.json:660` |
 
 ## 한낮 수도원
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 맵 변화 | 깃발 `nh_mirrors_aligned`이(가) 켜지면 | `nh_mirrors_aligned` | 자물쇠 열림 noon_vault_door | — | — | `data/maps/noonhold.json:833` |
-| 맵 변화 | 깃발 `nh_monks_told`이(가) 켜지면 | `nh_monks_told` | 자물쇠 열림 penance_door; 자물쇠 열림 edwin_door | — | — | `data/maps/noonhold.json:834` |
-| 맵 변화 | 깃발 `nh_harun_down`이(가) 켜지면 | `nh_harun_down` | 자물쇠 열림 penance_door; 자물쇠 열림 edwin_door | — | — | `data/maps/noonhold.json:835` |
-| 맵 변화 | 깃발 `nh_hesta_met`이(가) 켜지면 | `nh_hesta_met` | 지도 표시 「욜이 올라간 본당」 | — | — | `data/maps/noonhold.json:836` |
-| 맵 변화 | 깃발 `nh_bait_known`이(가) 켜지면 | `nh_bait_known` | 지도 표시 「게르트의 미끼 말뚝」 | — | — | `data/maps/noonhold.json:837` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) | 구역 `mirror_court`의 빛·색이 바뀜 | — | — | `data/maps/noonhold.json:855` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | (`nh_mirrors_dark` 또는 `nh_mirror_broken`) | 구역 `mirror_court`의 빛·색이 바뀜 | — | — | `data/maps/noonhold.json:856` |
-| 출입 제한 구역 침입 | 허락 없이 들어가 들킨다 | — | 경고 「숙사입니다. 순례자는 아래층까지만 드십시오.」 뒤 유예 기본, 계속 있으면 범죄 | — | — | `data/maps/noonhold.json:825` |
+| 맵 변화 | 깃발 `nh_mirrors_aligned`이(가) 켜지면 | `nh_mirrors_aligned` | 자물쇠 열림 noon_vault_door | — | — | `data/maps/noonhold.json:197` |
+| 맵 변화 | 깃발 `nh_monks_told`이(가) 켜지면 | `nh_monks_told` | 자물쇠 열림 penance_door; 자물쇠 열림 edwin_door | — | — | `data/maps/noonhold.json:198` |
+| 맵 변화 | 깃발 `nh_harun_down`이(가) 켜지면 | `nh_harun_down` | 자물쇠 열림 penance_door; 자물쇠 열림 edwin_door | — | — | `data/maps/noonhold.json:199` |
+| 맵 변화 | 깃발 `nh_hesta_met`이(가) 켜지면 | `nh_hesta_met` | 지도 표시 「욜이 올라간 본당」 | — | — | `data/maps/noonhold.json:200` |
+| 맵 변화 | 깃발 `nh_bait_known`이(가) 켜지면 | `nh_bait_known` | 지도 표시 「게르트의 미끼 말뚝」 | — | — | `data/maps/noonhold.json:201` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) | 구역 `mirror_court`의 빛·색이 바뀜 | — | — | `data/maps/noonhold.json:221` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | (`nh_mirrors_dark` 또는 `nh_mirror_broken`) | 구역 `mirror_court`의 빛·색이 바뀜 | — | — | `data/maps/noonhold.json:222` |
+| 출입 제한 구역 침입 | 허락 없이 들어가 들킨다 | — | 경고 「숙사입니다. 순례자는 아래층까지만 드십시오.」 뒤 유예 기본, 계속 있으면 범죄 | — | — | `data/maps/noonhold.json:194` |
 
 ## 하루장터
 
@@ -231,10 +231,10 @@
 | 맵 변화 | 깃발 `lm_roof_known`이(가) 켜지면 | `lm_roof_known` | 지도 표시 「지붕으로 오르는 사다리」 | — | — | `data/maps/lent_market.json:1301` |
 | 맵 변화 | 깃발 `lm_dariya_met`이(가) 켜지면 | `lm_dariya_met` | 지도 표시 「조합장 — 다리야의 빚」 | — | — | `data/maps/lent_market.json:1302` |
 | 맵 변화 | 깃발 `lm_sand_burned`이(가) 켜지면 | `lm_sand_burned` | 물체 부서짐 lamp_plaza_a; 물체 부서짐 lamp_plaza_b; 물체 부서짐 lamp_plaza_c; 물체 부서짐 lamp_plaza_d; 물체 부서짐 lamp_yard_a; 물체 부서짐 lamp_yard_b; 물체 부서짐 lamp_hall_a; 물체 부서짐 lamp_hall_b; 장치 {"cell": [33.0, 37.0], "radius": 2.0, "surface": "slow_time"}; 장치 {"cell": [44.0, 40.0], "radius": 2.0, "surface": "slow_time"}; 장치 {"cell": [22.0, 36.0], "radius": 2.0, "surface": "slow_time"}; 장치 {"cell": [47.0, 23.0], "radius": 2.0, "surface": "slow_time"} | — | — | `data/maps/lent_market.json:1303` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_3` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/lent_market.json:1336` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_4` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/lent_market.json:1337` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_5` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/lent_market.json:1338` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `lm_sand_burned` | 구역 `plaza`의 빛·색이 바뀜 | — | — | `data/maps/lent_market.json:1342` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_3` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/lent_market.json:1321` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_4` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/lent_market.json:1321` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `bell_5` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/lent_market.json:1321` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `lm_sand_burned` | 구역 `plaza`의 빛·색이 바뀜 | — | — | `data/maps/lent_market.json:1321` |
 | 출입 제한 구역 침입 | 허락 없이 들어가 들킨다 | — | 경고 「거기 누구냐. 위아래층은 조합 사람만 다닌다. 지금 나가라.」 뒤 유예 2.0, 계속 있으면 범죄 | — | — | `data/maps/lent_market.json:1268` |
 | 출입 제한 구역 침입 | 허락 없이 들어가 들킨다 | — | 경고 「거기 누구냐. 위아래층은 조합 사람만 다닌다. 지금 나가라.」 뒤 유예 2.0, 계속 있으면 범죄 | — | — | `data/maps/lent_market.json:1275` |
 | 출입 제한 구역 침입 | 허락 없이 들어가 들킨다 | — | 경고 「거기 누구냐. 위아래층은 조합 사람만 다닌다. 지금 나가라.」 뒤 유예 2.0, 계속 있으면 범죄 | — | — | `data/maps/lent_market.json:1282` |
@@ -251,9 +251,9 @@
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 맵 변화 | 깃발 `sw_loop_broken`이(가) 켜지면 | `sw_loop_broken` | 지도 표시 「항해사 아인」 | — | — | `data/maps/starwreck.json:338` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `sw_line_lit` | 배경 `star_line`(shaft) — 이 나타남 | — | — | `data/maps/starwreck.json:335` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`sw_heart_broken`) 그리고 꺼짐(`sw_signal_off`) | 배경 `heart_beam`(shaft) 건물 `starship` — 이 나타남 | — | — | `data/maps/starwreck.json:584` |
+| 맵 변화 | 깃발 `sw_loop_broken`이(가) 켜지면 | `sw_loop_broken` | 지도 표시 「항해사 아인」 | — | — | `data/maps/starwreck.json:333` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `sw_line_lit` | 배경 `star_line`(shaft) — 이 나타남 | — | — | `data/maps/starwreck.json:332` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`sw_heart_broken`) 그리고 꺼짐(`sw_signal_off`) | 배경 `heart_beam`(shaft) 건물 `starship` — 이 나타남 | — | — | `data/maps/starwreck.json:338` |
 
 ## 빛 없는 옥
 
@@ -284,20 +284,20 @@
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
 | 맵 변화 | 조건 꺼짐(`ff_thaw`) | — | 물이 빠짐 river | — | — | `data/maps/frozen_ford.json:701` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`ff_thaw`) | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/frozen_ford.json:791` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `ff_thaw` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/frozen_ford.json:792` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`ff_thaw`) | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/frozen_ford.json:765` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `ff_thaw` | 맵 전체의 빛·색이 바뀜 | — | — | `data/maps/frozen_ford.json:765` |
 
 ## 거인의 돌계단
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 맵 변화 | 조건 `gs_laid` | — | 물이 빠짐 last_three | — | — | `data/maps/giant_stair.json:345` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`gs_laid`) | 이야기 장면 `fallen_step` 칸 [28, 26] — 밀려 떨어진 단 | — | — | `data/maps/giant_stair.json:363` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`gs_laid`) | 이야기 장면 `fallen_step` 칸 [31, 25] — 밀려 떨어진 단 | — | — | `data/maps/giant_stair.json:364` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`gs_laid`) | 이야기 장면 `fallen_step` 칸 [29, 23] — 밀려 떨어진 단 | — | — | `data/maps/giant_stair.json:365` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`gs_laid`) | 이야기 장면 `fallen_step` 칸 [32, 22] — 밀려 떨어진 단 | — | — | `data/maps/giant_stair.json:366` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`gs_laid`) | 이야기 장면 `fallen_step` 칸 [27, 21] — 밀려 떨어진 단 | — | — | `data/maps/giant_stair.json:367` |
-| 화면 변화(그림만) | 조건이 맞는 동안 | `gs_met` | 이야기 장면 `sat_together` 칸 [31, 13] — 둘이 앉은 자리 | — | — | `data/maps/giant_stair.json:368` |
+| 맵 변화 | 조건 `gs_laid` | — | 물이 빠짐 last_three | — | — | `data/maps/giant_stair.json:340` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`gs_laid`) | 이야기 장면 `fallen_step` 칸 [28, 26] — 밀려 떨어진 단 | — | — | `data/maps/giant_stair.json:342` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`gs_laid`) | 이야기 장면 `fallen_step` 칸 [31, 25] — 밀려 떨어진 단 | — | — | `data/maps/giant_stair.json:342` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`gs_laid`) | 이야기 장면 `fallen_step` 칸 [29, 23] — 밀려 떨어진 단 | — | — | `data/maps/giant_stair.json:342` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`gs_laid`) | 이야기 장면 `fallen_step` 칸 [32, 22] — 밀려 떨어진 단 | — | — | `data/maps/giant_stair.json:342` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | 꺼짐(`gs_laid`) | 이야기 장면 `fallen_step` 칸 [27, 21] — 밀려 떨어진 단 | — | — | `data/maps/giant_stair.json:342` |
+| 화면 변화(그림만) | 조건이 맞는 동안 | `gs_met` | 이야기 장면 `sat_together` 칸 [31, 13] — 둘이 앉은 자리 | — | — | `data/maps/giant_stair.json:342` |
 
 ## 해 없는 시험
 
@@ -334,31 +334,31 @@
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 맵 변화 | 깃발 `dead_ma_white`이(가) 켜지면 | `dead_ma_white` | 장치 {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}; 장치 {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}; 장치 {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0} | — | — | `data/maps/memory_arena.json:521` |
-| 맵 변화 | 깃발 `dead_ma_black`이(가) 켜지면 | `dead_ma_black` | 장치 {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}; 장치 {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}; 장치 {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0} | — | — | `data/maps/memory_arena.json:529` |
-| 맵 변화 | 깃발 `dead_ma_green`이(가) 켜지면 | `dead_ma_green` | 장치 {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}; 장치 {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}; 장치 {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0} | — | — | `data/maps/memory_arena.json:537` |
-| 맵 변화 | 깃발 `dead_ma_blue`이(가) 켜지면 | `dead_ma_blue` | 장치 {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}; 장치 {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}; 장치 {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0} | — | — | `data/maps/memory_arena.json:545` |
-| 맵 변화 | 깃발 `dead_ma_red`이(가) 켜지면 | `dead_ma_red` | 장치 {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}; 장치 {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}; 장치 {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0} | — | — | `data/maps/memory_arena.json:553` |
-| 맵 변화 | 깃발 `dead_ma_balor`이(가) 켜지면 | `dead_ma_balor` | 장치 {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}; 장치 {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}; 장치 {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0} | — | — | `data/maps/memory_arena.json:561` |
-| 맵 변화 | 깃발 `dead_ma_pit`이(가) 켜지면 | `dead_ma_pit` | 장치 {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}; 장치 {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}; 장치 {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0} | — | — | `data/maps/memory_arena.json:569` |
-| 맵 변화 | 깃발 `dead_ma_fire_a`이(가) 켜지면 | `dead_ma_fire_a` | 장치 {"count": "ma_brothers", "flag": "ma_fire_done", "need": 2.0} | — | — | `data/maps/memory_arena.json:577` |
-| 맵 변화 | 깃발 `dead_ma_fire_b`이(가) 켜지면 | `dead_ma_fire_b` | 장치 {"count": "ma_brothers", "flag": "ma_fire_done", "need": 2.0} | — | — | `data/maps/memory_arena.json:578` |
-| 맵 변화 | 깃발 `ma_fire_done`이(가) 켜지면 | `ma_fire_done` | 장치 {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}; 장치 {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}; 장치 {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0} | — | — | `data/maps/memory_arena.json:579` |
-| 맵 변화 | 조건 (`dead_ma_black` 또는 꺼짐(`ma_call_black`)) | — | 물이 빠짐 ma_mire_0 | — | — | `data/maps/memory_arena.json:306` |
-| 맵 변화 | 조건 (`dead_ma_black` 또는 꺼짐(`ma_call_black`)) | — | 물이 빠짐 ma_mire_1 | — | — | `data/maps/memory_arena.json:329` |
-| 맵 변화 | 조건 (`dead_ma_black` 또는 꺼짐(`ma_call_black`)) | — | 물이 빠짐 ma_mire_2 | — | — | `data/maps/memory_arena.json:352` |
-| 맵 변화 | 조건 (`dead_ma_white` 또는 꺼짐(`ma_call_white`)) | — | 물이 빠짐 ma_ice_0 | — | — | `data/maps/memory_arena.json:375` |
-| 맵 변화 | 조건 (`dead_ma_white` 또는 꺼짐(`ma_call_white`)) | — | 물이 빠짐 ma_ice_1 | — | — | `data/maps/memory_arena.json:399` |
-| 맵 변화 | 조건 (`dead_ma_white` 또는 꺼짐(`ma_call_white`)) | — | 물이 빠짐 ma_ice_2 | — | — | `data/maps/memory_arena.json:423` |
-| 맵 변화 | 조건 (`dead_ma_red` 또는 꺼짐(`ma_call_red`)) | — | 물이 빠짐 ma_fire_0 | — | — | `data/maps/memory_arena.json:447` |
-| 맵 변화 | 조건 (`dead_ma_red` 또는 꺼짐(`ma_call_red`)) | — | 물이 빠짐 ma_fire_1 | — | — | `data/maps/memory_arena.json:471` |
-| 맵 변화 | 조건 (`dead_ma_red` 또는 꺼짐(`ma_call_red`)) | — | 물이 빠짐 ma_fire_2 | — | — | `data/maps/memory_arena.json:495` |
+| 맵 변화 | 깃발 `dead_ma_white`이(가) 켜지면 | `dead_ma_white` | 장치 {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}; 장치 {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}; 장치 {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0} | — | — | `data/maps/memory_arena.json:116` |
+| 맵 변화 | 깃발 `dead_ma_black`이(가) 켜지면 | `dead_ma_black` | 장치 {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}; 장치 {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}; 장치 {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0} | — | — | `data/maps/memory_arena.json:117` |
+| 맵 변화 | 깃발 `dead_ma_green`이(가) 켜지면 | `dead_ma_green` | 장치 {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}; 장치 {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}; 장치 {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0} | — | — | `data/maps/memory_arena.json:118` |
+| 맵 변화 | 깃발 `dead_ma_blue`이(가) 켜지면 | `dead_ma_blue` | 장치 {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}; 장치 {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}; 장치 {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0} | — | — | `data/maps/memory_arena.json:119` |
+| 맵 변화 | 깃발 `dead_ma_red`이(가) 켜지면 | `dead_ma_red` | 장치 {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}; 장치 {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}; 장치 {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0} | — | — | `data/maps/memory_arena.json:120` |
+| 맵 변화 | 깃발 `dead_ma_balor`이(가) 켜지면 | `dead_ma_balor` | 장치 {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}; 장치 {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}; 장치 {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0} | — | — | `data/maps/memory_arena.json:121` |
+| 맵 변화 | 깃발 `dead_ma_pit`이(가) 켜지면 | `dead_ma_pit` | 장치 {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}; 장치 {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}; 장치 {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0} | — | — | `data/maps/memory_arena.json:122` |
+| 맵 변화 | 깃발 `dead_ma_fire_a`이(가) 켜지면 | `dead_ma_fire_a` | 장치 {"count": "ma_brothers", "flag": "ma_fire_done", "need": 2.0} | — | — | `data/maps/memory_arena.json:123` |
+| 맵 변화 | 깃발 `dead_ma_fire_b`이(가) 켜지면 | `dead_ma_fire_b` | 장치 {"count": "ma_brothers", "flag": "ma_fire_done", "need": 2.0} | — | — | `data/maps/memory_arena.json:124` |
+| 맵 변화 | 깃발 `ma_fire_done`이(가) 켜지면 | `ma_fire_done` | 장치 {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}; 장치 {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}; 장치 {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0} | — | — | `data/maps/memory_arena.json:125` |
+| 맵 변화 | 조건 (`dead_ma_black` 또는 꺼짐(`ma_call_black`)) | — | 물이 빠짐 ma_mire_0 | — | — | `data/maps/memory_arena.json:105` |
+| 맵 변화 | 조건 (`dead_ma_black` 또는 꺼짐(`ma_call_black`)) | — | 물이 빠짐 ma_mire_1 | — | — | `data/maps/memory_arena.json:106` |
+| 맵 변화 | 조건 (`dead_ma_black` 또는 꺼짐(`ma_call_black`)) | — | 물이 빠짐 ma_mire_2 | — | — | `data/maps/memory_arena.json:107` |
+| 맵 변화 | 조건 (`dead_ma_white` 또는 꺼짐(`ma_call_white`)) | — | 물이 빠짐 ma_ice_0 | — | — | `data/maps/memory_arena.json:108` |
+| 맵 변화 | 조건 (`dead_ma_white` 또는 꺼짐(`ma_call_white`)) | — | 물이 빠짐 ma_ice_1 | — | — | `data/maps/memory_arena.json:109` |
+| 맵 변화 | 조건 (`dead_ma_white` 또는 꺼짐(`ma_call_white`)) | — | 물이 빠짐 ma_ice_2 | — | — | `data/maps/memory_arena.json:110` |
+| 맵 변화 | 조건 (`dead_ma_red` 또는 꺼짐(`ma_call_red`)) | — | 물이 빠짐 ma_fire_0 | — | — | `data/maps/memory_arena.json:111` |
+| 맵 변화 | 조건 (`dead_ma_red` 또는 꺼짐(`ma_call_red`)) | — | 물이 빠짐 ma_fire_1 | — | — | `data/maps/memory_arena.json:112` |
+| 맵 변화 | 조건 (`dead_ma_red` 또는 꺼짐(`ma_call_red`)) | — | 물이 빠짐 ma_fire_2 | — | — | `data/maps/memory_arena.json:113` |
 
 ## 바르탄, 먹힌 뒤
 
 | 종류 | 트리거 | 조건 | 내용 | 결과 | 뒤따르는 것 | 원본 |
 |---|---|---|---|---|---|---|
-| 맵 변화 | 깃발 `vs_lamp_carried`이(가) 켜지면 | `vs_lamp_carried` | 장치 {"do": "off", "light": "vs_porch_lamp"}; 장치 {"do": "on", "light": "vs_hall_lamp"} | — | — | `data/maps/vartan_swallowed.json:1692` |
+| 맵 변화 | 깃발 `vs_lamp_carried`이(가) 켜지면 | `vs_lamp_carried` | 장치 {"do": "off", "light": "vs_porch_lamp"}; 장치 {"do": "on", "light": "vs_hall_lamp"} | — | — | `data/maps/vartan_swallowed.json:736` |
 
 ## 맵을 가리지 않음
 

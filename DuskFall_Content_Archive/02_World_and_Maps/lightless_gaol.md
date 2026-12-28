@@ -107,14 +107,14 @@
 
 ### (이름 없는 구역 gaol_store)
 
-`gaol_store` · 구역 · `data/maps/lightless_gaol.json:1066`
+`gaol_store` · 구역 · `data/maps/lightless_gaol.json:996`
 
 - 물체·장치: 상자·담긴 물건(잠김) 1개(`store_chest`); 상자·담긴 물건 1개(`store_crate`)
 - 드나드는 길: 위층으로 올라가기
 
 ### (이름 없는 구역 question_room)
 
-`question_room` · 구역 · `data/maps/lightless_gaol.json:1439`
+`question_room` · 구역 · `data/maps/lightless_gaol.json:1369`
 
 - 사람: [서기 도르나](../03_NPC_Database/lg_dorna.md) (꺼짐(`lg_free_dorna`) 그리고 꺼짐(`dead_lg_dorna`))
 - 살펴볼 것: 심문실 화로(조사 DC 12)
@@ -147,7 +147,7 @@
 
 ### (이름 없는 구역 nine_locks)
 
-`nine_locks` · 구역 · `data/maps/lightless_gaol.json:1636`
+`nine_locks` · 구역 · `data/maps/lightless_gaol.json:1566`
 
 - 물체·장치: 장치 9개(`nine_1`, `nine_2`, `nine_3`, `nine_4`, `nine_5`, `nine_6`, `nine_7`, `nine_8` 등)
 
@@ -170,7 +170,7 @@
 
 ### (이름 없는 구역 deep_passage)
 
-`deep_passage` · 구역 · `data/maps/lightless_gaol.json:1639`
+`deep_passage` · 구역 · `data/maps/lightless_gaol.json:1569`
 
 - 물체·장치: 상자·담긴 물건 1개(`deep_crate`)
 - 드나드는 길: 깊은 독방으로 내려가기; 토사 물길로 배수로에 🔒
@@ -197,7 +197,7 @@
 
 ### 옥사
 
-`gaol` · 건물 1층 · `data/maps/lightless_gaol.json:991`
+`gaol` · 건물 1층 · `data/maps/lightless_gaol.json:921`
 
 도면 메모: 옥사 — 1층 첫째 옥(감방 다섯·초소·큰 빗장), 2층 심문실·간수장 방·막사, 지하 증거 보관실(아홉 자물쇠)·물 감옥·마지막 문
 
@@ -309,32 +309,32 @@
 - 성공: 여덟 사람이 수문까지 와서 죽었습니다. 손가락뼈가 쇠살 사이로 나가 있습니다. 감개는 물 건너에 있어서 누군가 남아 감아야 문이 열립니다. 아무도 남겠다고 하지 않았거나, 모두가 남겠다고 했을 겁니다. — 켜지는 태그 [`lg_drain_known`](../10_World_State_and_Flags/flags_klmn.md#lg_drain_known)
 - 실패: 수문 앞에 뼈가 쌓여 있는데, 몇 사람인지 가려내기도 어렵습니다. 모두 문 쪽으로 쓰러졌습니다. 정작 문을 여는 장치는 이쪽에 보이지 않습니다.
 
-**죄수 명부** `gaol_register` — 조사 DC 12 · 칸 26,17 · (이름 없는 구역 `guard_post`) · `data/maps/lightless_gaol.json:1335`
+**죄수 명부** `gaol_register` — 조사 DC 12 · 칸 26,17 · (이름 없는 구역 `guard_post`) · `data/maps/lightless_gaol.json:1265`
 
 - 성공: 하벨은 문을 닫으라는 명을 거슬렀고, 시에나는 금지된 노래를 불렀고, 파벨은 저녁이 길다고 말했고, 미로는 편지를 날랐답니다. 위층의 도르나는 판결문을 베꼈고, 아래층의 베라는 등불을 껐습니다. 그런데 파벨의 줄만 잉크 색이 다릅니다. 분명 나중에 써 넣은 이름입니다. — 켜지는 태그 [`lg_register`](../10_World_State_and_Flags/flags_klmn.md#lg_register), [`lg_pavel_ink`](../10_World_State_and_Flags/flags_klmn.md#lg_pavel_ink)
 - 실패: 명부에는 이름이 여섯입니다. 하벨, 시에나, 파벨, 미로가 있고, 위층에 도르나, 아래층에 베라가 있습니다. 죄목은 번져서 읽을 수 없는데, 그중 한 줄이 어딘가 튑니다. — 켜지는 태그 [`lg_register`](../10_World_State_and_Flags/flags_klmn.md#lg_register)
 
-**빈 감방의 벽** `cell_tally` — 통찰 DC 13 · 칸 31,5 · 첫째 옥 · `data/maps/lightless_gaol.json:1354`
+**빈 감방의 벽** `cell_tally` — 통찰 DC 13 · 칸 31,5 · 첫째 옥 · `data/maps/lightless_gaol.json:1284`
 
 - 성공: 바깥은 십오 년이 지났는데 벽에 그은 날짜는 스무 개에서 끝납니다. 햇빛이 든 적 없는 곳이라 저녁도 반만 들어왔습니다. 여기 갇힌 사람들은 느려졌을 뿐입니다. 벽 밑의 돌 하나는 새로 끼웠습니다. — 켜지는 태그 [`lg_slow_time`](../10_World_State_and_Flags/flags_klmn.md#lg_slow_time)
 - 실패: 벽에 날짜를 센 금이 스무 개 그어져 있습니다. 바깥은 열다섯 해가 지났는데 여기는 스무 밤입니다. 벽 밑 어딘가에서는 바람이 새어 나옵니다. — 켜지는 태그 [`lg_slow_time`](../10_World_State_and_Flags/flags_klmn.md#lg_slow_time)
 
-**심문실 화로** `ash_brazier` — 조사 DC 12 · 칸 159,4 · (이름 없는 구역 `question_room`) · `data/maps/lightless_gaol.json:1527`
+**심문실 화로** `ash_brazier` — 조사 DC 12 · 칸 159,4 · (이름 없는 구역 `question_room`) · `data/maps/lightless_gaol.json:1457`
 
 - 성공: 재 속에 종이가 반쪽 남아 있습니다. 「…왕은 백성의 끝을 세금이라 부를 수 없다. 이에 본 법정은」 거기서 찢겼고, 뒷면에는 간수장의 장갑 자국이 엄지 모양으로 찍혀 있습니다. — 켜지는 태그 [`lg_half`](../10_World_State_and_Flags/flags_klmn.md#lg_half)
 - 실패: 당신은 재 속에서 종이 반쪽을 건집니다. 「…백성의 끝을 세금이라 부를 수 없다.」 그 뒤는 찢겨 나갔습니다. 불에 든 종이치고는 용케도 덜 탔네요. — 켜지는 태그 [`lg_half`](../10_World_State_and_Flags/flags_klmn.md#lg_half)
 
-**간수장의 서랍** `warden_desk` — 손재주 DC 15 · 칸 168,4 · 간수장의 방 · `data/maps/lightless_gaol.json:1549`
+**간수장의 서랍** `warden_desk` — 손재주 DC 15 · 칸 168,4 · 간수장의 방 · `data/maps/lightless_gaol.json:1479`
 
 - 성공: 서랍이 소리 없이 열립니다. 안에는 '아홉 가운데 일곱째'라는 꼬리표가 달린 작은 열쇠와, 접어 둔 왕의 명령서가 있습니다. 「판사는 살려 두어라. 죽이면 그 말이 옳은 것이 된다.」 — 켜지는 태그 [`lg_key_seven`](../10_World_State_and_Flags/flags_klmn.md#lg_key_seven), [`lg_royal_order`](../10_World_State_and_Flags/flags_klmn.md#lg_royal_order)
 - 실패: 서랍이 삐걱거려서 손에 잡히는 종이 한 장만 얼른 꺼냈습니다. 왕의 명령서입니다. 「판사는 살려 두어라.」 서랍 안쪽에서는 열쇠 꼬리표가 짤랑거렸습니다. — 켜지는 태그 [`lg_royal_order`](../10_World_State_and_Flags/flags_klmn.md#lg_royal_order)
 
-**압수품 선반** `seal_press` — 조사 DC 12 · 칸 196,4 · 왕의 압수품 · `data/maps/lightless_gaol.json:1901`
+**압수품 선반** `seal_press` — 조사 DC 12 · 칸 196,4 · 왕의 압수품 · `data/maps/lightless_gaol.json:1831`
 
 - 성공: 왕이 빼앗은 물건마다 꼬리표가 달려 있습니다. 아이의 해시계, 종 없는 종틀, 새벽을 그린 그림이 있고, 맨 끝에 아직 인주가 묻은 법정의 인장이 있습니다. 「하스트 판사. 돌려주지 말 것.」 — 켜지는 태그 [`lg_seal`](../10_World_State_and_Flags/flags_klmn.md#lg_seal)
 - 실패: 선반의 물건은 모두 누군가에게서 빼앗은 것이고, 하나하나 꼬리표가 달렸습니다. 맨 끝에 있는 법정 인장에는 '하스트 판사'라고 적혀 있습니다. 나머지 꼬리표는 먼지에 묻혀 읽을 수 없습니다. — 켜지는 태그 [`lg_seal`](../10_World_State_and_Flags/flags_klmn.md#lg_seal)
 
-**문에 새긴 글** `last_door_words` — 통찰 DC 13 · 칸 198,18 · 물 감옥 · `data/maps/lightless_gaol.json:1920`
+**문에 새긴 글** `last_door_words` — 통찰 DC 13 · 칸 198,18 · 물 감옥 · `data/maps/lightless_gaol.json:1850`
 
 - 성공: 안쪽에서 판 글자가 문을 뚫고 나와 있습니다. 「[slow]열지 마시오.[/slow]」 문에는 자물쇠가 없습니다. 십오 년 동안 잠긴 적이 없습니다. — 켜지는 태그 [`lg_last_words`](../10_World_State_and_Flags/flags_klmn.md#lg_last_words)
 - 실패: 문에 글이 새겨져 있습니다. 「열지 마시오」 그런데 획의 깊이가 이상합니다. 문 앞에 서서도 어느 쪽에서 한 말인지 헷갈립니다. — 켜지는 태그 [`lg_last_words`](../10_World_State_and_Flags/flags_klmn.md#lg_last_words)
@@ -351,50 +351,50 @@
 | `yard_crate` | 상자·담긴 물건 | 옥문 앞마당 | 46,39 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×18, [보급 꾸러미](../07_Item_and_Equipment_Database/item_food.md#supply_pack) ×1<br>내구 8 · AC 15 | `500` |
 | `ledge_crate` | 상자·담긴 물건 | (이름 없는 구역 `wall_ledge`) | 14,12 | 안에 든 것: [어둠의 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_darkness) ×3, [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×1<br>내구 8 · AC 15 | `501` |
 | `drain_chest` | 상자·담긴 물건(잠김) | 큰 배수로 | 62,10 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×70, [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×1<br>정해진 전리품: [그늘 두른 가죽 갑옷](../07_Item_and_Equipment_Database/magic_armor.md#shade_cloaked_leather)<br>내구 12 · AC 15 | `504` |
-| `cell_havel` | 문(잠김) | 첫째 옥 | 20,9 | 잠김 DC 15, 열쇠 `lg_cell_keys`<br>내구 45 · AC 19 | `1077` |
-| `cell_siena` | 문(잠김) | 첫째 옥 | 25,9 | 잠김 DC 15, 열쇠 `lg_cell_keys`<br>내구 45 · AC 19 | `1088` |
-| `cell_empty` | 문(잠김) | 첫째 옥 | 30,9 | 잠김 DC 10, 열쇠 `lg_cell_keys`<br>내구 45 · AC 19 | `1099` |
-| `cell_pavel` | 문(잠김) | 첫째 옥 | 35,9 | 잠김 DC 15, 열쇠 `lg_cell_keys`<br>내구 45 · AC 19 | `1110` |
-| `cell_miro` | 문(잠김) | 첫째 옥 | 40,9 | 잠김 DC 15, 열쇠 `lg_cell_keys`<br>내구 45 · AC 19 | `1121` |
-| `post_door` | 문 | 옥사 | 32,18 | 내구 45 · AC 19 | `1132` |
-| `store_door` | 문(잠김) | 옥사 | 38,18 | 잠김 DC 15, 열쇠 `lg_cell_keys`<br>내구 45 · AC 19 | `1142` |
-| `snuff_lamp_corr_w` | 장치 | 첫째 옥 | 23,10 | 작동 → 빛 lamp_corr_w<br>내구 30 · AC 19 | `1153` |
-| `snuff_lamp_corr_e` | 장치 | 첫째 옥 | 42,10 | 작동 → 빛 lamp_corr_e<br>내구 30 · AC 19 | `1163` |
-| `snuff_lamp_hall` | 장치 | (이름 없는 구역 `gate_hall`) | 33,21 | 작동 → 빛 lamp_hall<br>내구 30 · AC 19 | `1173` |
-| `snuff_lamp_post` | 장치 | (이름 없는 구역 `guard_post`) | 30,18 | 작동 → 빛 lamp_post<br>내구 30 · AC 19 | `1183` |
-| `snuff_lamp_mess` | 장치 | (이름 없는 구역 `guard_post`) | 25,22 | 작동 → 빛 lamp_mess<br>내구 30 · AC 19 | `1193` |
-| `shackle_havel` | 장치 | 첫째 옥 | 22,7 | 쓸 수 있는 조건: `lg_met_havel`<br>작동 → 깃발 `lg_free_havel` 켬 · note {"en": "Footsteps fade toward the drain", "ko": "배수로 쪽으로 발소리가 멀어집니다"}<br>작동 → 깃발 `lg_saved_1` 켬(lg_saved 1.0개를 모두 하면)<br>작동 → 깃발 `lg_saved_3` 켬(lg_saved 3.0개를 모두 하면)<br>작동 → 깃발 `lg_saved_6` 켬(lg_saved 6.0개를 모두 하면)<br>내구 30 · AC 19 | `1203` |
-| `shackle_siena` | 장치 | 첫째 옥 | 27,7 | 쓸 수 있는 조건: `lg_met_siena` 그리고 꺼짐(`lg_riot`)<br>작동 → 깃발 `lg_free_siena` 켬 · note {"en": "Footsteps fade toward the drain", "ko": "배수로 쪽으로 발소리가 멀어집니다"}<br>작동 → 깃발 `lg_saved_1` 켬(lg_saved 1.0개를 모두 하면)<br>작동 → 깃발 `lg_saved_3` 켬(lg_saved 3.0개를 모두 하면)<br>작동 → 깃발 `lg_saved_6` 켬(lg_saved 6.0개를 모두 하면)<br>내구 30 · AC 19 | `1226` |
-| `shackle_pavel` | 장치 | 첫째 옥 | 37,7 | 쓸 수 있는 조건: `lg_met_pavel` 그리고 꺼짐(`lg_riot`)<br>작동 → 깃발 `lg_free_pavel` 켬 · note {"en": "Footsteps fade toward the drain", "ko": "배수로 쪽으로 발소리가 멀어집니다"}<br>작동 → 깃발 `lg_saved_1` 켬(lg_saved 1.0개를 모두 하면)<br>작동 → 깃발 `lg_saved_3` 켬(lg_saved 3.0개를 모두 하면)<br>작동 → 깃발 `lg_saved_6` 켬(lg_saved 6.0개를 모두 하면)<br>내구 30 · AC 19 | `1249` |
-| `shackle_miro` | 장치 | 첫째 옥 | 39,8 | 쓸 수 있는 조건: `lg_met_miro`<br>작동 → 깃발 `lg_free_miro` 켬 · note {"en": "Footsteps fade toward the drain", "ko": "배수로 쪽으로 발소리가 멀어집니다"}<br>작동 → 깃발 `lg_saved_1` 켬(lg_saved 1.0개를 모두 하면)<br>작동 → 깃발 `lg_saved_3` 켬(lg_saved 3.0개를 모두 하면)<br>작동 → 깃발 `lg_saved_6` 켬(lg_saved 6.0개를 모두 하면)<br>내구 30 · AC 19 | `1272` |
-| `key_board` | 상자·담긴 물건 | (이름 없는 구역 `guard_post`) | 22,15 | 안에 든 것: [감방 열쇠 뭉치](../07_Item_and_Equipment_Database/item_misc.md#lg_cell_keys) ×1<br>내구 10 · AC 13 | `1294` |
-| `master_bar` | 장치 | (이름 없는 구역 `guard_post`) | 19,16 | 작동 → 문 [20.0, 9.0]<br>작동 → 문 [25.0, 9.0]<br>작동 → 문 [35.0, 9.0]<br>작동 → 문 [40.0, 9.0]<br>작동 → 깃발 `lg_riot` 켬 · note {"en": "The iron doors swing wide together, and the corridor fills with shouting", "ko": "쇠문이 한꺼번에 열립니다. 복도가 고함으로 가득 찹니다"}<br>내구 30 · AC 19 | `1296` |
-| `store_chest` | 상자·담긴 물건(잠김) | (이름 없는 구역 `gaol_store`) | 46,22 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×90, [성수](../07_Item_and_Equipment_Database/item_gear.md#holy_water) ×2, [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×1<br>내구 12 · AC 15 | `1320` |
-| `mess_crate` | 상자·담긴 물건 | (이름 없는 구역 `guard_post`) | 20,22 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×14, [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) ×3<br>내구 8 · AC 15 | `1330` |
-| `store_crate` | 상자·담긴 물건 | (이름 없는 구역 `gaol_store`) | 40,17 | 안에 든 것: [기름병](../07_Item_and_Equipment_Database/item_gear.md#oil_flask) ×2, [보급 꾸러미](../07_Item_and_Equipment_Database/item_food.md#supply_pack) ×1<br>내구 8 · AC 15 | `1331` |
-| `snuff_lamp_upper` | 장치 | (이름 없는 구역 `gaol_upper`) | 165,11 | 작동 → 빛 lamp_upper<br>내구 30 · AC 19 | `1448` |
-| `snuff_lamp_barrack` | 장치 | (이름 없는 구역 `gaol_upper`) | 160,20 | 작동 → 빛 lamp_barrack<br>내구 30 · AC 19 | `1458` |
-| `question_door` | 문(잠김) | 심문실과 간수장의 방 | 156,10 | 잠김 DC 15, 열쇠 `lg_cell_keys`<br>내구 45 · AC 19 | `1468` |
-| `office_door` | 문 | 심문실과 간수장의 방 | 169,10 | 내구 45 · AC 19 | `1479` |
-| `shackle_dorna` | 장치 | (이름 없는 구역 `question_room`) | 155,6 | 쓸 수 있는 조건: `lg_met_dorna`<br>작동 → 깃발 `lg_free_dorna` 켬 · note {"en": "Footsteps fade toward the drain", "ko": "배수로 쪽으로 발소리가 멀어집니다"}<br>작동 → 깃발 `lg_saved_1` 켬(lg_saved 1.0개를 모두 하면)<br>작동 → 깃발 `lg_saved_3` 켬(lg_saved 3.0개를 모두 하면)<br>작동 → 깃발 `lg_saved_6` 켬(lg_saved 6.0개를 모두 하면)<br>내구 30 · AC 19 | `1489` |
-| `warden_chest` | 상자·담긴 물건(잠김) | 간수장의 방 | 164,8 | 잠김 DC 20<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×160, [간수장의 등유리](../07_Item_and_Equipment_Database/item_gear.md#lantern_glass) ×1, [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) ×1<br>내구 12 · AC 15 | `1513` |
-| `barrack_crate` | 상자·담긴 물건 | (이름 없는 구역 `gaol_upper`) | 163,17 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×26, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×2<br>내구 8 · AC 15 | `1523` |
-| `vault_door` | 문(잠김) | 물 감옥 | 204,4 | 잠김 DC 25<br>내구 45 · AC 19 | `1651` |
-| `last_door` | 문 | 물 감옥 | 197,19 | 내구 45 · AC 19 | `1662` |
-| `deep_door` | 문(잠김) | 물 감옥 | 218,19 | 잠김 DC 15, 열쇠 `lg_cell_keys`<br>내구 45 · AC 19 | `1672` |
-| `nine_1` | 장치 | (이름 없는 구역 `nine_locks`) | 207,7 | 판정 손재주 DC 14<br>작동 → 깃발 `lg_vault_open` 켬(lg_nine 9.0개를 모두 하면)<br>내구 30 · AC 19 | `1683` |
-| `nine_2` | 장치 | (이름 없는 구역 `nine_locks`) | 209,7 | 판정 손재주 DC 17<br>작동 → 깃발 `lg_vault_open` 켬(lg_nine 9.0개를 모두 하면)<br>내구 30 · AC 19 | `1701` |
-| `nine_3` | 장치 | (이름 없는 구역 `nine_locks`) | 211,7 | 판정 운동 DC 16<br>작동 → 깃발 `lg_vault_open` 켬(lg_nine 9.0개를 모두 하면)<br>내구 30 · AC 19 | `1719` |
-| `nine_4` | 장치 | (이름 없는 구역 `nine_locks`) | 213,7 | 판정 비전학 DC 15<br>작동 → 깃발 `lg_vault_open` 켬(lg_nine 9.0개를 모두 하면)<br>내구 30 · AC 19 | `1737` |
-| `nine_5` | 장치 | (이름 없는 구역 `nine_locks`) | 217,7 | 판정 역사 DC 14<br>작동 → 깃발 `lg_vault_open` 켬(lg_nine 9.0개를 모두 하면)<br>내구 30 · AC 19 | `1755` |
-| `nine_6` | 장치 | (이름 없는 구역 `nine_locks`) | 219,7 | 판정 감지 DC 15<br>작동 → 깃발 `lg_vault_open` 켬(lg_nine 9.0개를 모두 하면)<br>내구 30 · AC 19 | `1773` |
-| `nine_7` | 장치 | (이름 없는 구역 `nine_locks`) | 209,2 | 쓸 수 있는 조건: `lg_key_seven`<br>작동 → 깃발 `lg_vault_open` 켬(lg_nine 9.0개를 모두 하면)<br>내구 30 · AC 19 | `1791` |
-| `nine_8` | 장치 | (이름 없는 구역 `nine_locks`) | 212,2 | 쓸 수 있는 조건: `lg_wax_mold`<br>작동 → 깃발 `lg_vault_open` 켬(lg_nine 9.0개를 모두 하면)<br>내구 30 · AC 19 | `1809` |
-| `nine_9` | 장치 | (이름 없는 구역 `nine_locks`) | 216,2 | 쓸 수 있는 조건: `lg_taul_wire`<br>작동 → 깃발 `lg_vault_open` 켬(lg_nine 9.0개를 모두 하면)<br>내구 30 · AC 19 | `1827` |
-| `royal_seizures` | 상자·담긴 물건(잠김) | 왕의 압수품 | 197,2 | 잠김 DC 0<br>안에 든 것: [낮을 세던 검](../07_Item_and_Equipment_Database/magic_weapons.md#day_counter) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×240, [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) ×1<br>내구 12 · AC 15 | `1846` |
-| `water_valve` | 장치 | 물 감옥 | 198,10 | 작동 → 깃발 `lg_water_dry` 켬 · note {"en": "Black water spins away. On the floor beneath it, several shapes stand up", "ko": "검은 물이 소용돌이치며 빠집니다. 드러난 바닥에서 여럿이 일어섭니다"}<br>내구 30 · AC 19 | `1857` |
-| `shackle_vera` | 장치 | 물 감옥 | 202,14 | 쓸 수 있는 조건: `lg_met_vera`<br>작동 → 깃발 `lg_free_vera` 켬 · note {"en": "Footsteps fade toward the drain", "ko": "배수로 쪽으로 발소리가 멀어집니다"}<br>작동 → 깃발 `lg_saved_1` 켬(lg_saved 1.0개를 모두 하면)<br>작동 → 깃발 `lg_saved_3` 켬(lg_saved 3.0개를 모두 하면)<br>작동 → 깃발 `lg_saved_6` 켬(lg_saved 6.0개를 모두 하면)<br>내구 30 · AC 19 | `1874` |
-| `deep_crate` | 상자·담긴 물건 | (이름 없는 구역 `deep_passage`) | 221,23 | 안에 든 것: [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×1, [보급 꾸러미](../07_Item_and_Equipment_Database/item_food.md#supply_pack) ×1<br>내구 8 · AC 15 | `1896` |
+| `cell_havel` | 문(잠김) | 첫째 옥 | 20,9 | 잠김 DC 15, 열쇠 `lg_cell_keys`<br>내구 45 · AC 19 | `1007` |
+| `cell_siena` | 문(잠김) | 첫째 옥 | 25,9 | 잠김 DC 15, 열쇠 `lg_cell_keys`<br>내구 45 · AC 19 | `1018` |
+| `cell_empty` | 문(잠김) | 첫째 옥 | 30,9 | 잠김 DC 10, 열쇠 `lg_cell_keys`<br>내구 45 · AC 19 | `1029` |
+| `cell_pavel` | 문(잠김) | 첫째 옥 | 35,9 | 잠김 DC 15, 열쇠 `lg_cell_keys`<br>내구 45 · AC 19 | `1040` |
+| `cell_miro` | 문(잠김) | 첫째 옥 | 40,9 | 잠김 DC 15, 열쇠 `lg_cell_keys`<br>내구 45 · AC 19 | `1051` |
+| `post_door` | 문 | 옥사 | 32,18 | 내구 45 · AC 19 | `1062` |
+| `store_door` | 문(잠김) | 옥사 | 38,18 | 잠김 DC 15, 열쇠 `lg_cell_keys`<br>내구 45 · AC 19 | `1072` |
+| `snuff_lamp_corr_w` | 장치 | 첫째 옥 | 23,10 | 작동 → 빛 lamp_corr_w<br>내구 30 · AC 19 | `1083` |
+| `snuff_lamp_corr_e` | 장치 | 첫째 옥 | 42,10 | 작동 → 빛 lamp_corr_e<br>내구 30 · AC 19 | `1093` |
+| `snuff_lamp_hall` | 장치 | (이름 없는 구역 `gate_hall`) | 33,21 | 작동 → 빛 lamp_hall<br>내구 30 · AC 19 | `1103` |
+| `snuff_lamp_post` | 장치 | (이름 없는 구역 `guard_post`) | 30,18 | 작동 → 빛 lamp_post<br>내구 30 · AC 19 | `1113` |
+| `snuff_lamp_mess` | 장치 | (이름 없는 구역 `guard_post`) | 25,22 | 작동 → 빛 lamp_mess<br>내구 30 · AC 19 | `1123` |
+| `shackle_havel` | 장치 | 첫째 옥 | 22,7 | 쓸 수 있는 조건: `lg_met_havel`<br>작동 → 깃발 `lg_free_havel` 켬 · note {"en": "Footsteps fade toward the drain", "ko": "배수로 쪽으로 발소리가 멀어집니다"}<br>작동 → 깃발 `lg_saved_1` 켬(lg_saved 1.0개를 모두 하면)<br>작동 → 깃발 `lg_saved_3` 켬(lg_saved 3.0개를 모두 하면)<br>작동 → 깃발 `lg_saved_6` 켬(lg_saved 6.0개를 모두 하면)<br>내구 30 · AC 19 | `1133` |
+| `shackle_siena` | 장치 | 첫째 옥 | 27,7 | 쓸 수 있는 조건: `lg_met_siena` 그리고 꺼짐(`lg_riot`)<br>작동 → 깃발 `lg_free_siena` 켬 · note {"en": "Footsteps fade toward the drain", "ko": "배수로 쪽으로 발소리가 멀어집니다"}<br>작동 → 깃발 `lg_saved_1` 켬(lg_saved 1.0개를 모두 하면)<br>작동 → 깃발 `lg_saved_3` 켬(lg_saved 3.0개를 모두 하면)<br>작동 → 깃발 `lg_saved_6` 켬(lg_saved 6.0개를 모두 하면)<br>내구 30 · AC 19 | `1156` |
+| `shackle_pavel` | 장치 | 첫째 옥 | 37,7 | 쓸 수 있는 조건: `lg_met_pavel` 그리고 꺼짐(`lg_riot`)<br>작동 → 깃발 `lg_free_pavel` 켬 · note {"en": "Footsteps fade toward the drain", "ko": "배수로 쪽으로 발소리가 멀어집니다"}<br>작동 → 깃발 `lg_saved_1` 켬(lg_saved 1.0개를 모두 하면)<br>작동 → 깃발 `lg_saved_3` 켬(lg_saved 3.0개를 모두 하면)<br>작동 → 깃발 `lg_saved_6` 켬(lg_saved 6.0개를 모두 하면)<br>내구 30 · AC 19 | `1179` |
+| `shackle_miro` | 장치 | 첫째 옥 | 39,8 | 쓸 수 있는 조건: `lg_met_miro`<br>작동 → 깃발 `lg_free_miro` 켬 · note {"en": "Footsteps fade toward the drain", "ko": "배수로 쪽으로 발소리가 멀어집니다"}<br>작동 → 깃발 `lg_saved_1` 켬(lg_saved 1.0개를 모두 하면)<br>작동 → 깃발 `lg_saved_3` 켬(lg_saved 3.0개를 모두 하면)<br>작동 → 깃발 `lg_saved_6` 켬(lg_saved 6.0개를 모두 하면)<br>내구 30 · AC 19 | `1202` |
+| `key_board` | 상자·담긴 물건 | (이름 없는 구역 `guard_post`) | 22,15 | 안에 든 것: [감방 열쇠 뭉치](../07_Item_and_Equipment_Database/item_misc.md#lg_cell_keys) ×1<br>내구 10 · AC 13 | `1224` |
+| `master_bar` | 장치 | (이름 없는 구역 `guard_post`) | 19,16 | 작동 → 문 [20.0, 9.0]<br>작동 → 문 [25.0, 9.0]<br>작동 → 문 [35.0, 9.0]<br>작동 → 문 [40.0, 9.0]<br>작동 → 깃발 `lg_riot` 켬 · note {"en": "The iron doors swing wide together, and the corridor fills with shouting", "ko": "쇠문이 한꺼번에 열립니다. 복도가 고함으로 가득 찹니다"}<br>내구 30 · AC 19 | `1226` |
+| `store_chest` | 상자·담긴 물건(잠김) | (이름 없는 구역 `gaol_store`) | 46,22 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×90, [성수](../07_Item_and_Equipment_Database/item_gear.md#holy_water) ×2, [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×1<br>내구 12 · AC 15 | `1250` |
+| `mess_crate` | 상자·담긴 물건 | (이름 없는 구역 `guard_post`) | 20,22 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×14, [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) ×3<br>내구 8 · AC 15 | `1260` |
+| `store_crate` | 상자·담긴 물건 | (이름 없는 구역 `gaol_store`) | 40,17 | 안에 든 것: [기름병](../07_Item_and_Equipment_Database/item_gear.md#oil_flask) ×2, [보급 꾸러미](../07_Item_and_Equipment_Database/item_food.md#supply_pack) ×1<br>내구 8 · AC 15 | `1261` |
+| `snuff_lamp_upper` | 장치 | (이름 없는 구역 `gaol_upper`) | 165,11 | 작동 → 빛 lamp_upper<br>내구 30 · AC 19 | `1378` |
+| `snuff_lamp_barrack` | 장치 | (이름 없는 구역 `gaol_upper`) | 160,20 | 작동 → 빛 lamp_barrack<br>내구 30 · AC 19 | `1388` |
+| `question_door` | 문(잠김) | 심문실과 간수장의 방 | 156,10 | 잠김 DC 15, 열쇠 `lg_cell_keys`<br>내구 45 · AC 19 | `1398` |
+| `office_door` | 문 | 심문실과 간수장의 방 | 169,10 | 내구 45 · AC 19 | `1409` |
+| `shackle_dorna` | 장치 | (이름 없는 구역 `question_room`) | 155,6 | 쓸 수 있는 조건: `lg_met_dorna`<br>작동 → 깃발 `lg_free_dorna` 켬 · note {"en": "Footsteps fade toward the drain", "ko": "배수로 쪽으로 발소리가 멀어집니다"}<br>작동 → 깃발 `lg_saved_1` 켬(lg_saved 1.0개를 모두 하면)<br>작동 → 깃발 `lg_saved_3` 켬(lg_saved 3.0개를 모두 하면)<br>작동 → 깃발 `lg_saved_6` 켬(lg_saved 6.0개를 모두 하면)<br>내구 30 · AC 19 | `1419` |
+| `warden_chest` | 상자·담긴 물건(잠김) | 간수장의 방 | 164,8 | 잠김 DC 20<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×160, [간수장의 등유리](../07_Item_and_Equipment_Database/item_gear.md#lantern_glass) ×1, [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) ×1<br>내구 12 · AC 15 | `1443` |
+| `barrack_crate` | 상자·담긴 물건 | (이름 없는 구역 `gaol_upper`) | 163,17 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×26, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×2<br>내구 8 · AC 15 | `1453` |
+| `vault_door` | 문(잠김) | 물 감옥 | 204,4 | 잠김 DC 25<br>내구 45 · AC 19 | `1581` |
+| `last_door` | 문 | 물 감옥 | 197,19 | 내구 45 · AC 19 | `1592` |
+| `deep_door` | 문(잠김) | 물 감옥 | 218,19 | 잠김 DC 15, 열쇠 `lg_cell_keys`<br>내구 45 · AC 19 | `1602` |
+| `nine_1` | 장치 | (이름 없는 구역 `nine_locks`) | 207,7 | 판정 손재주 DC 14<br>작동 → 깃발 `lg_vault_open` 켬(lg_nine 9.0개를 모두 하면)<br>내구 30 · AC 19 | `1613` |
+| `nine_2` | 장치 | (이름 없는 구역 `nine_locks`) | 209,7 | 판정 손재주 DC 17<br>작동 → 깃발 `lg_vault_open` 켬(lg_nine 9.0개를 모두 하면)<br>내구 30 · AC 19 | `1631` |
+| `nine_3` | 장치 | (이름 없는 구역 `nine_locks`) | 211,7 | 판정 운동 DC 16<br>작동 → 깃발 `lg_vault_open` 켬(lg_nine 9.0개를 모두 하면)<br>내구 30 · AC 19 | `1649` |
+| `nine_4` | 장치 | (이름 없는 구역 `nine_locks`) | 213,7 | 판정 비전학 DC 15<br>작동 → 깃발 `lg_vault_open` 켬(lg_nine 9.0개를 모두 하면)<br>내구 30 · AC 19 | `1667` |
+| `nine_5` | 장치 | (이름 없는 구역 `nine_locks`) | 217,7 | 판정 역사 DC 14<br>작동 → 깃발 `lg_vault_open` 켬(lg_nine 9.0개를 모두 하면)<br>내구 30 · AC 19 | `1685` |
+| `nine_6` | 장치 | (이름 없는 구역 `nine_locks`) | 219,7 | 판정 감지 DC 15<br>작동 → 깃발 `lg_vault_open` 켬(lg_nine 9.0개를 모두 하면)<br>내구 30 · AC 19 | `1703` |
+| `nine_7` | 장치 | (이름 없는 구역 `nine_locks`) | 209,2 | 쓸 수 있는 조건: `lg_key_seven`<br>작동 → 깃발 `lg_vault_open` 켬(lg_nine 9.0개를 모두 하면)<br>내구 30 · AC 19 | `1721` |
+| `nine_8` | 장치 | (이름 없는 구역 `nine_locks`) | 212,2 | 쓸 수 있는 조건: `lg_wax_mold`<br>작동 → 깃발 `lg_vault_open` 켬(lg_nine 9.0개를 모두 하면)<br>내구 30 · AC 19 | `1739` |
+| `nine_9` | 장치 | (이름 없는 구역 `nine_locks`) | 216,2 | 쓸 수 있는 조건: `lg_taul_wire`<br>작동 → 깃발 `lg_vault_open` 켬(lg_nine 9.0개를 모두 하면)<br>내구 30 · AC 19 | `1757` |
+| `royal_seizures` | 상자·담긴 물건(잠김) | 왕의 압수품 | 197,2 | 잠김 DC 0<br>안에 든 것: [낮을 세던 검](../07_Item_and_Equipment_Database/magic_weapons.md#day_counter) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×240, [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) ×1<br>내구 12 · AC 15 | `1776` |
+| `water_valve` | 장치 | 물 감옥 | 198,10 | 작동 → 깃발 `lg_water_dry` 켬 · note {"en": "Black water spins away. On the floor beneath it, several shapes stand up", "ko": "검은 물이 소용돌이치며 빠집니다. 드러난 바닥에서 여럿이 일어섭니다"}<br>내구 30 · AC 19 | `1787` |
+| `shackle_vera` | 장치 | 물 감옥 | 202,14 | 쓸 수 있는 조건: `lg_met_vera`<br>작동 → 깃발 `lg_free_vera` 켬 · note {"en": "Footsteps fade toward the drain", "ko": "배수로 쪽으로 발소리가 멀어집니다"}<br>작동 → 깃발 `lg_saved_1` 켬(lg_saved 1.0개를 모두 하면)<br>작동 → 깃발 `lg_saved_3` 켬(lg_saved 3.0개를 모두 하면)<br>작동 → 깃발 `lg_saved_6` 켬(lg_saved 6.0개를 모두 하면)<br>내구 30 · AC 19 | `1804` |
+| `deep_crate` | 상자·담긴 물건 | (이름 없는 구역 `deep_passage`) | 221,23 | 안에 든 것: [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×1, [보급 꾸러미](../07_Item_and_Equipment_Database/item_food.md#supply_pack) ×1<br>내구 8 · AC 15 | `1826` |
 
 ## 층·굴·지름길
 

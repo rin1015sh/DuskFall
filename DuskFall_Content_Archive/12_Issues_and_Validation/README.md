@@ -16,17 +16,17 @@
 
 | 검사 | 본 수 | 걸린 수 | 걸린 것 | 방법 |
 |---|---|---|---|---|
-| 존재하지 않는 대화 노드 참조 | 4949 | 0 | 없음 | 모든 goto·success·fail·start를 노드 목록과 대조 |
-| 겹치는 노드 id | 3154 | 0 | 없음 | 대화 안에서 id가 두 번 나오는지 |
+| 존재하지 않는 대화 노드 참조 | 4950 | 0 | 없음 | 모든 goto·success·fail·start를 노드 목록과 대조 |
+| 겹치는 노드 id | 3170 | 0 | 없음 | 대화 안에서 id가 두 번 나오는지 |
 | 엔진에서 선택지 실행 실패 | 4631 | 0 | 없음 | 모든 선택지를 dialogue.gd로 실행(판정은 20과 1 두 번) |
-| 도달할 수 없는 노드와 선택지 | 7504 | 31 | ff_hruna/family 선택지 4<br>gs_chimera/lion_y 선택지 1<br>gs_chimera/lion_y 선택지 6<br>gs_chimera/lion_n 선택지 1<br>gs_chimera/lion_n 선택지 4<br>gs_chimera/lion_n 선택지 5<br>gs_chimera/goat_y 선택지 2<br>gs_chimera/goat_y 선택지 5<br>gs_chimera/goat_n 선택지 2<br>gs_chimera/goat_n 선택지 4<br>gs_chimera/goat_n 선택지 6<br>gs_chimera/dragon_y 선택지 3<br>gs_chimera/dragon_n 선택지 3<br>gs_chimera/dragon_n 선택지 5<br>gs_chimera/dragon_n 선택지 6<br>tc_odile/who 선택지 1<br>tc_odile/rest 선택지 2<br>tc_odile/gone 선택지 3<br>tc_odile/come 선택지 3<br>tc_odile/come 선택지 4<br>tc_revolt/oil 선택지 2<br>tc_revolt/jent_ok 선택지 3<br>tc_revolt/jent_no 선택지 3<br>tc_tis/where 선택지 1<br>tc_tis/quake 선택지 2<br>tc_tis/bait 선택지 2<br>tc_tis/bait 선택지 6<br>tc_tis/no_bait 선택지 2<br>tc_tis/no_bait 선택지 6<br>tc_tis/tools 선택지 4<br>그 밖의 1개 | 대화 안의 조건을 함께 들고 모든 길을 따라감 |
-| 여는 곳이 없는 대화 | 472 | 0 | 없음 | 배치·구역·깃발·휴식·코드 트리거를 모두 모음 |
+| 도달할 수 없는 노드와 선택지 | 7520 | 31 | ff_hruna/family 선택지 4<br>gs_chimera/lion_y 선택지 1<br>gs_chimera/lion_y 선택지 6<br>gs_chimera/lion_n 선택지 1<br>gs_chimera/lion_n 선택지 4<br>gs_chimera/lion_n 선택지 5<br>gs_chimera/goat_y 선택지 2<br>gs_chimera/goat_y 선택지 5<br>gs_chimera/goat_n 선택지 2<br>gs_chimera/goat_n 선택지 4<br>gs_chimera/goat_n 선택지 6<br>gs_chimera/dragon_y 선택지 3<br>gs_chimera/dragon_n 선택지 3<br>gs_chimera/dragon_n 선택지 5<br>gs_chimera/dragon_n 선택지 6<br>tc_odile/who 선택지 1<br>tc_odile/rest 선택지 2<br>tc_odile/gone 선택지 3<br>tc_odile/come 선택지 3<br>tc_odile/come 선택지 4<br>tc_revolt/oil 선택지 2<br>tc_revolt/jent_ok 선택지 3<br>tc_revolt/jent_no 선택지 3<br>tc_tis/where 선택지 1<br>tc_tis/quake 선택지 2<br>tc_tis/bait 선택지 2<br>tc_tis/bait 선택지 6<br>tc_tis/no_bait 선택지 2<br>tc_tis/no_bait 선택지 6<br>tc_tis/tools 선택지 4<br>그 밖의 1개 | 대화 안의 조건을 함께 들고 모든 길을 따라감 |
+| 여는 곳이 없는 대화 | 473 | 0 | 없음 | 배치·구역·깃발·휴식·코드 트리거를 모두 모음 |
 | 채울 수 없는 퀘스트 단계 | 588 | 0 | 없음 | 단계 조건의 깃발·구역을 켜는 곳이 있는지 |
 | 끝낼 수 없는 퀘스트 | 69 | 0 | 없음 | 채울 수 있는 완료 단계가 하나도 없는지 |
-| 잘못된 맵·인물·물체·구역 참조 | 1596 | 0 | 없음 | 이동 도착 자리, 맵 변화 대상, 구역, 조우 소환자, 배치 몬스터·대화 |
-| 스스로 어긋나는 조건 | 5569 | 0 | 없음 | 같은 조건 안에서 켜짐과 꺼짐을 함께 요구하는지 |
+| 잘못된 맵·인물·물체·구역 참조 | 1677 | 0 | 없음 | 이동 도착 자리, 맵 변화 대상, 구역, 조우 소환자, 배치 몬스터·대화 |
+| 스스로 어긋나는 조건 | 5617 | 0 | 없음 | 같은 조건 안에서 켜짐과 꺼짐을 함께 요구하는지 |
 | 정의되지 않은 아이템 참조 | 1045 | 0 | 없음 | 조건·열쇠·대화 보상·배경 장비의 아이템 id를 아이템 데이터와 대조 |
-| 여러 맵에 나오는데 죽음이 기록되지 않는 인물 | 31 | 0 | 없음 | story_id가 없으면 dead_ 깃발이 켜지지 않는다 |
+| 여러 맵에 나오는데 죽음이 기록되지 않는 인물 | 33 | 0 | 없음 | story_id가 없으면 dead_ 깃발이 켜지지 않는다 |
 | 보상을 되풀이해 받는 선택지 | 83 | 0 | 없음 | 보상을 받은 상태로 대화를 다시 열어 같은 선택지에 닿는지. 엔진이 한 번만 주는 보상은 뺀다 |
 | 배타여야 할 결과가 함께 켜짐 | 15 | 1 | seventh_anchor_kept 뒤에 seventh_anchor_cut(node:seventh_anchor/cut) | 큰 갈림길 15묶음에서 한 결과를 낸 뒤 다른 결과에 닿는지 |
 | `!a\|b` 조건(엔진은 「둘 다 꺼짐」으로 읽는다) | 7 | 0 | 없음 | 나온 곳을 모두 찾아 앞뒤 내용과 대조. 여기 적은 것은 뜻이 어긋난 것만이다 |
@@ -87,7 +87,7 @@
 
 페넬의 등장 조건 `!dead_fenel|spared_fenel`이 같은 까닭으로 「죽지도 살려 주지도 않았을 때」가 된다. 비살상으로 쓰러뜨려 `spared_fenel`이 켜지면 페넬이 나오지 않는다.
 
-- 위치: `data/maps/calledan.json:3837`, `data/maps/lightless_gaol.json:406`, `data/dialogues/fenel_note.json:78`
+- 위치: `data/maps/calledan.json:589`, `data/maps/lightless_gaol.json:406`, `data/dialogues/fenel_note.json:78`
 - 근거: 그래서 `fenel_last/greet` 1번 선택지와 `spared` 노드는 조건이 채워질 수 없다.
 - 영향: 페넬을 살려 준 플레이어는 칼레단의 마지막 만남과 옥의 만남, 쪽지를 모두 놓친다.
 - 확인 방법: 정적 분석(도달할 수 없는 노드·선택지)
@@ -142,7 +142,7 @@
 
 단계 `clear`는 `zone_cleared: south_road`를 기다리는데, 시작을 감옥으로 옮기며 새로 만든 남쪽 길 구역이 잿개울 골짜기의 `zone_rewards`에 없었다.
 
-- 위치: `data/content/quests.json:139`, `data/maps/ashbrook_vale.json:2196`
+- 위치: `data/content/quests.json:139`, `data/maps/ashbrook_vale.json:1583`
 - 근거: A-01과 같은 까닭이다. 식량을 나누는 길(`goblins_fed_watch`)만 끝났다.
 - 영향: 일지에 끝없이 진행 중으로 남았다.
 - 확인 방법: 아카이브를 다시 만들며 자동 검사 「채울 수 없는 퀘스트 단계」가 찾았다

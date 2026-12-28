@@ -110,9 +110,9 @@ flowchart TD
 
 조건: 대화 태그 `tithe_ledger_found`
 
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 영주의 장부 `tithe_ledger` (살펴보기 성공) → [`tithe_ledger_found`](../10_World_State_and_Flags/flags_stuv.md#tithe_ledger_found) · `data/maps/vartan_march.json:1742`
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 맨 아래 서랍 `tithe_ledger_leonic` (조건 [동행: leonic] 그리고 꺼짐(`tithe_ledger_found`); 살펴보기 성공) → [`tithe_ledger_found`](../10_World_State_and_Flags/flags_stuv.md#tithe_ledger_found) · `data/maps/vartan_march.json:1763`
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 맨 아래 서랍 `tithe_ledger_leonic` (조건 [동행: leonic] 그리고 꺼짐(`tithe_ledger_found`); 살펴보기 실패) → [`tithe_ledger_found`](../10_World_State_and_Flags/flags_stuv.md#tithe_ledger_found) · `data/maps/vartan_march.json:1763`
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 영주의 장부 `tithe_ledger` (살펴보기 성공) → [`tithe_ledger_found`](../10_World_State_and_Flags/flags_stuv.md#tithe_ledger_found) · `data/maps/vartan_march.json:511`
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 맨 아래 서랍 `tithe_ledger_leonic` (조건 [동행: leonic] 그리고 꺼짐(`tithe_ledger_found`); 살펴보기 성공) → [`tithe_ledger_found`](../10_World_State_and_Flags/flags_stuv.md#tithe_ledger_found) · `data/maps/vartan_march.json:511`
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 맨 아래 서랍 `tithe_ledger_leonic` (조건 [동행: leonic] 그리고 꺼짐(`tithe_ledger_found`); 살펴보기 실패) → [`tithe_ledger_found`](../10_World_State_and_Flags/flags_stuv.md#tithe_ledger_found) · `data/maps/vartan_march.json:511`
 
 ### saved — 완료
 
@@ -125,7 +125,7 @@ flowchart TD
 - 대화 [tithe_night/leonic_defy](../04_Dialogue_Database/tithe_night.md#node-leonic_defy) 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 (조건 [동행: leonic]; 설득(매력) DC 12 성공) → [`act1_refugees_saved`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) · `data/dialogues/tithe_night.json:37`
 - 대화 [tithe_night/stand_down](../04_Dialogue_Database/tithe_night.md#node-stand_down) 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지키는 걸로요.」 (설득(매력) DC 18 성공) → [`act1_refugees_saved`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) · `data/dialogues/tithe_night.json:61`
 - 대화 [tithe_night/fight](../04_Dialogue_Database/tithe_night.md#node-fight) 「그 줄 풀어. 두 번 말 안 해.」 (그 인물(대화 상대)이 쓰러지거나 물러나면) → [`act1_refugees_saved`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) · `data/dialogues/tithe_night.json:63`
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) (조건 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`); `odric` 물러남(HP 25%)) → [`act1_refugees_saved`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) · `data/maps/vartan_march.json:737`
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) (조건 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`); `odric` 물러남(HP 25%)) → [`act1_refugees_saved`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) · `data/maps/vartan_march.json:228`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +250(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: alt, fight, king, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
@@ -221,7 +221,7 @@ flowchart TD
 - [호박 평원](../02_World_and_Maps/amber_fields.md) 화면 `story4` — 바닥 이야기 장면이 나타남(꺼져 있어야 함)
 - [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [할다](../03_NPC_Database/halda.md)(`halda`) — 인물·적 등장 조건
 - [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [할다](../03_NPC_Database/halda.md)(`inn_halda`) — 인물·적 등장 조건
-- 그 밖에 16곳 — [`act1_refugees_saved`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved)
+- 그 밖에 24곳 — [`act1_refugees_saved`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved)
 
 **`act1_refugees_given`** (단계 given)
 

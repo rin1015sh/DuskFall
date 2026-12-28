@@ -92,7 +92,7 @@ flowchart TD
 
 **대화 태그 `border_stone_read`**
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 국경 표석 `border_stone` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1840`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 국경 표석 `border_stone` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1227`
 
 ## 단계와 풀이 길
 
@@ -135,7 +135,7 @@ flowchart TD
 
 조건: 대화 태그 `isern_line_shrine`
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 글자가 있는 디딤돌 `isern_line_a` (살펴보기 성공) → [`isern_line_shrine`](../10_World_State_and_Flags/flags_ghij.md#isern_line_shrine) · `data/maps/ashbrook_vale.json:1861`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 글자가 있는 디딤돌 `isern_line_a` (살펴보기 성공) → [`isern_line_shrine`](../10_World_State_and_Flags/flags_ghij.md#isern_line_shrine) · `data/maps/ashbrook_vale.json:1248`
 
 ### line_farm
 
@@ -145,7 +145,7 @@ flowchart TD
 
 조건: 대화 태그 `isern_line_farm`
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 농가 울타리의 고임돌 `isern_line_b` (살펴보기 성공) → [`isern_line_farm`](../10_World_State_and_Flags/flags_ghij.md#isern_line_farm) · `data/maps/ashbrook_vale.json:1875`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 농가 울타리의 고임돌 `isern_line_b` (살펴보기 성공) → [`isern_line_farm`](../10_World_State_and_Flags/flags_ghij.md#isern_line_farm) · `data/maps/ashbrook_vale.json:1262`
 
 ### line_bridge
 
@@ -155,7 +155,7 @@ flowchart TD
 
 조건: 대화 태그 `isern_line_bridge`
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 다리 옆 빨랫돌 `isern_line_c` (살펴보기 성공) → [`isern_line_bridge`](../10_World_State_and_Flags/flags_ghij.md#isern_line_bridge) · `data/maps/ashbrook_vale.json:1889`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 다리 옆 빨랫돌 `isern_line_c` (살펴보기 성공) → [`isern_line_bridge`](../10_World_State_and_Flags/flags_ghij.md#isern_line_bridge) · `data/maps/ashbrook_vale.json:1276`
 
 ### done — 완료
 

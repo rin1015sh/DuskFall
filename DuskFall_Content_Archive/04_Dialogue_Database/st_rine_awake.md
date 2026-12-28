@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 그 자리의 사람에게 말 걸기(칸 40,59) | `seventh_anchor_cut` 그리고 꺼짐(`torvan_daughter_woken`) | `data/maps/seventh_gate.json:935` |
+| [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 그 자리의 사람에게 말 걸기(칸 40,59) | `seventh_anchor_cut` 그리고 꺼짐(`torvan_daughter_woken`) | `data/maps/seventh_gate.json:867` |
 
 ## 시작 노드
 

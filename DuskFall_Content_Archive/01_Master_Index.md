@@ -1,26 +1,26 @@
 # 전체 색인
 
-게임 커밋 `8155e7a9`의 데이터다.
+게임 커밋 `8d3667ab`의 데이터다.
 
 ## 콘텐츠 수와 상태
 
 | 종류 | 전체 | 구현 완료 | 부분 구현 | 미구현 | 사용되지 않음 | 확인 필요 |
 |---|---|---|---|---|---|---|
-| [맵](02_World_and_Maps/README.md) | 33 | 27 | — | — | 6 | — |
-| [인물](03_NPC_Database/README.md) | 356 | 335 | 16 | — | 1 | 4 |
-| [대화](04_Dialogue_Database/README.md) | 472 | 449 | 23 | — | — | — |
+| [맵](02_World_and_Maps/README.md) | 41 | 35 | — | — | 6 | — |
+| [인물](03_NPC_Database/README.md) | 357 | 336 | 16 | — | 1 | 4 |
+| [대화](04_Dialogue_Database/README.md) | 473 | 450 | 23 | — | — | — |
 | [퀘스트](05_Quest_Database/README.md) | 69 | 69 | — | — | — | — |
-| [이벤트](06_Event_Database/README.md) | 1456 | 1444 | — | — | 12 | — |
+| [이벤트](06_Event_Database/README.md) | 1474 | 1462 | — | — | 12 | — |
 | [아이템](07_Item_and_Equipment_Database/README.md) | 1045 | 1044 | — | — | 1 | — |
 | [몬스터](08_Combat_and_Character_Database/monsters.md) | 139 | 137 | — | — | 2 | — |
 | [주문](08_Combat_and_Character_Database/README.md) | 310 | 191 | — | — | 119 | — |
 | [클래스 기능](08_Combat_and_Character_Database/README.md) | 375 | 375 | — | — | — | — |
 
-대화는 노드 3,154개, 선택지 4,350개다. 고를 말이 둘 이상인 갈림길은 1132곳, 조건이 붙은 선택지는 1045개, 판정이 붙은 선택지는 281개다.
+대화는 노드 3,170개, 선택지 4,350개다. 고를 말이 둘 이상인 갈림길은 1132곳, 조건이 붙은 선택지는 1045개, 판정이 붙은 선택지는 281개다.
 
 퀘스트는 단계 588개이고, 그 가운데 끝나는 단계(완료·실패)가 210개다.
 
-깃발은 1,699개다. 켜는 곳과 읽는 곳이 모두 있는 것 1364개, 켜지지만 읽는 곳이 없는 것 281개, 읽지만 켜는 곳이 없는 것 52개, 개발용 2개다.
+깃발은 1,701개다. 켜는 곳과 읽는 곳이 모두 있는 것 1364개, 켜지지만 읽는 곳이 없는 것 283개, 읽지만 켜는 곳이 없는 것 52개, 개발용 2개다.
 
 ## 맵
 
@@ -29,7 +29,7 @@
 | 1막 | [잿개울 골짜기](02_World_and_Maps/ashbrook_vale.md) | 20 | 25 | 27 | 35 | 26 | 구현 완료 |
 | 1막 | [언덕길](02_World_and_Maps/ember_road.md) | 4 | 13 | 16 | 19 | 6 | 구현 완료 |
 | 1막 | [초소 지하 감방](02_World_and_Maps/tithe_cells.md) | 8 | 8 | 4 | 21 | 6 | 구현 완료 |
-| 1막 | [바르탄 영지](02_World_and_Maps/vartan_march.md) | 51 | 8 | 20 | 36 | 47 | 구현 완료 |
+| 1막 | [바르탄 영지](02_World_and_Maps/vartan_march.md) | 51 | 8 | 24 | 39 | 47 | 구현 완료 |
 | 2막 | [호박 평원](02_World_and_Maps/amber_fields.md) | 46 | 36 | 34 | 41 | 36 | 구현 완료 |
 | 2막 | [호박 정원](02_World_and_Maps/amber_garden.md) | 0 | 6 | 16 | 2 | 1 | 구현 완료 |
 | 2막 | [고갯길](02_World_and_Maps/high_pass.md) | 1 | 3 | 4 | 3 | 1 | 구현 완료 |
@@ -39,7 +39,15 @@
 | 2막 | [일곱째 관문](02_World_and_Maps/seventh_gate.md) | 6 | 9 | 22 | 13 | 8 | 구현 완료 |
 | 3막 | [왕도 칼레단](02_World_and_Maps/calledan.md) | 67 | 34 | 51 | 60 | 59 | 구현 완료 |
 | 3막 | [해시계탑](02_World_and_Maps/gnomon.md) | 6 | 10 | 15 | 13 | 12 | 구현 완료 |
-| 공용 | [캠프](02_World_and_Maps/camp.md) | 5 | 0 | 0 | 0 | 5 | 구현 완료 |
+| 공용 | [숲속 캠프](02_World_and_Maps/camp.md) | 5 | 0 | 0 | 0 | 5 | 구현 완료 |
+| 공용 | [밀밭 가 캠프](02_World_and_Maps/camp_amber.md) | 5 | 0 | 0 | 0 | 5 | 구현 완료 |
+| 공용 | [재 들판 캠프](02_World_and_Maps/camp_ash.md) | 5 | 0 | 0 | 0 | 5 | 구현 완료 |
+| 공용 | [바위 밑 캠프](02_World_and_Maps/camp_cave.md) | 5 | 0 | 0 | 0 | 5 | 구현 완료 |
+| 공용 | [성문 밖 여인숙 마당](02_World_and_Maps/camp_city.md) | 5 | 0 | 0 | 0 | 5 | 구현 완료 |
+| 공용 | [옛 단 위의 캠프](02_World_and_Maps/camp_crag.md) | 5 | 0 | 0 | 0 | 5 | 구현 완료 |
+| 공용 | [무너진 담 밑 캠프](02_World_and_Maps/camp_march.md) | 5 | 0 | 0 | 0 | 5 | 구현 완료 |
+| 공용 | [갈대섬 캠프](02_World_and_Maps/camp_marsh.md) | 5 | 0 | 0 | 0 | 5 | 구현 완료 |
+| 공용 | [눈막이 캠프](02_World_and_Maps/camp_snow.md) | 5 | 0 | 0 | 0 | 5 | 구현 완료 |
 | 곁가지 지역 | [숯굽는 숲](02_World_and_Maps/charcoal_wood.md) | 15 | 7 | 8 | 14 | 14 | 구현 완료 |
 | 곁가지 지역 | [종골](02_World_and_Maps/drowned_bells.md) | 15 | 12 | 22 | 31 | 14 | 구현 완료 |
 | 곁가지 지역 | [얼어붙은 여울](02_World_and_Maps/frozen_ford.md) | 9 | 7 | 9 | 9 | 12 | 구현 완료 |
@@ -52,7 +60,7 @@
 | 곁가지 지역 | [한낮 수도원](02_World_and_Maps/noonhold.md) | 26 | 9 | 12 | 28 | 15 | 구현 완료 |
 | 곁가지 지역 | [별배 무덤](02_World_and_Maps/starwreck.md) | 5 | 14 | 10 | 21 | 7 | 구현 완료 |
 | 곁가지 지역 | [해 없는 시험](02_World_and_Maps/sunless_trial.md) | 1 | 0 | 4 | 13 | 2 | 구현 완료 |
-| 곁가지 지역 | [바르탄, 먹힌 뒤](02_World_and_Maps/vartan_swallowed.md) | 1 | 10 | 13 | 13 | 2 | 구현 완료 |
+| 곁가지 지역 | [바르탄, 먹힌 뒤](02_World_and_Maps/vartan_swallowed.md) | 1 | 10 | 17 | 16 | 2 | 구현 완료 |
 | 개발·시범(본편과 이어지지 않음) | [숲 여울](02_World_and_Maps/forest_ford.md) | 0 | 4 | 0 | 0 | 0 | 사용되지 않음 |
 | 개발·시범(본편과 이어지지 않음) | [바위 언덕길](02_World_and_Maps/hill_path.md) | 0 | 5 | 1 | 3 | 0 | 사용되지 않음 |
 | 개발·시범(본편과 이어지지 않음) | [테스트 공간](02_World_and_Maps/sandbox.md) | 0 | 5 | 0 | 5 | 0 | 사용되지 않음 |

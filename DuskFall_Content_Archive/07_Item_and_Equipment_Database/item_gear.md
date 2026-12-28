@@ -163,7 +163,7 @@
 - 설명: 화살: 반경 1칸, 민첩 내성 DC 13 실패 시 2d4 냉기 피해, 얼음 표면
 - 데이터 메모: BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 반경 1칸 2d4 냉기(민첩 내성 무효) + 얼음 표면 2턴.
 - 값 10 gp · 무게 0.05 kg
-- 얻는 곳: [바르탄 영지](../02_World_and_Maps/vartan_march.md): 물체·상자 `watch_pack` ×4; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 증원 시체 — 영지 경비(조우 `vm_manor`); 상점 「캠프 보급관」 재고 ×5 · 상점 무작위 진열 후보(캠프 보급관, 이름 없는 가게)
+- 얻는 곳: [바르탄 영지](../02_World_and_Maps/vartan_march.md): 물체·상자 `watch_pack` ×4; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 물체·상자 `bf_plinth_chest`(잠김 DC 15) ×3; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 물체·상자 `bf_quiver` ×5; [바르탄 영지](../02_World_and_Maps/vartan_march.md): 증원 시체 — 영지 경비(조우 `vm_manor`); [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md): 물체·상자 `bf_plinth_chest`(잠김 DC 15) ×3; [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md): 물체·상자 `bf_quiver` ×5; 상점 「캠프 보급관」 재고 ×5 · 상점 무작위 진열 후보(캠프 보급관, 이름 없는 가게)
 - 쓰는 곳: 마시기·던지기·쓰기
 - 아이콘 `assets/icons/items.png#76(x=576,y=96,48px)` · 원본 `data/content/items.json:5146`
 

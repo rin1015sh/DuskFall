@@ -11,7 +11,7 @@ ashcloak_knight,재망토 기사,Ashcloak Knight,2,0.5,combatant,18,13,6,humanoi
 ashcloak_veteran,재망토 고참 기사,Ashcloak Veteran,4,2,combatant,45,16,6,humanoid,medium,38,amber_fields calledan lightless_gaol,0,0,구현 완료,data/monsters/ashcloak_veteran.json:1
 balor,발로르,Balor,12,19,boss,287,19,8,fiend,huge,1,memory_arena,0,0,구현 완료,data/monsters/balor.json:1
 bandit,산적,Bandit,1,0.125,combatant,11,12,6,humanoid,medium,11,ashbrook_vale calledan tithe_cells,0,0,구현 완료,data/monsters/bandit.json:1
-bandit_captain,산적 두목,Bandit Captain,4,2,elite,52,15,6,humanoid,medium,4,ashbrook_vale camp lent_market,0,0,구현 완료,data/monsters/bandit_captain.json:1
+bandit_captain,산적 두목,Bandit Captain,4,2,elite,52,15,6,humanoid,medium,12,ashbrook_vale camp camp_amber camp_ash camp_cave camp_city camp_crag camp_march camp_marsh camp_snow lent_market,0,0,구현 완료,data/monsters/bandit_captain.json:1
 belic,채권관 벨리크,"Belic, Officer of Debts",12,12,miniboss,240,18,6,fiend,large,1,name_library,1,1,구현 완료,data/monsters/belic.json:1
 bell_crier,종 울리는 망자,The Knell-Ringer,3,1,elite,27,12,6,undead,medium,6,amber_fields calledan drowned_bells,0,0,구현 완료,data/monsters/bell_crier.json:1
 bell_keeper,종 지기,Bell Keeper,8,5,miniboss,112,15,6,undead,medium,1,olune_sanctum,1,2,구현 완료,data/monsters/bell_keeper.json:1
@@ -24,7 +24,7 @@ cap_walker,버섯 걸음이,Cap Walker,5,3,combatant,62,13,5,plant,medium,9,grey
 cat,고양이,Cat,1,0,zero,2,12,8,beast,small,7,lent_market,0,0,구현 완료,data/monsters/cat.json:1
 cave_aurochs,동굴 들소,Cave Aurochs,3,1,zero,23,11,8,beast,large,0,,0,0,구현 완료,data/monsters/cave_aurochs.json:1
 chimera,키메라,Chimera,8,6,combatant,114,14,6,monstrosity,large,1,olune_sanctum,0,0,구현 완료,data/monsters/chimera.json:1
-commoner,평민,Commoner,1,0,civilian,4,10,6,humanoid,medium,195,amber_fields ashbrook_vale calledan camp charcoal_wood drowned_bells ember_road frozen_ford giant_stair gnomon high_pass house_of_evening lent_market lightless_gaol memory_arena name_library noonhold seventh_gate starwreck tithe_cells vartan_march vartan_swallowed,0,0,구현 완료,data/monsters/commoner.json:1
+commoner,평민,Commoner,1,0,civilian,4,10,6,humanoid,medium,203,amber_fields ashbrook_vale calledan camp camp_amber camp_ash camp_cave camp_city camp_crag camp_march camp_marsh camp_snow charcoal_wood drowned_bells ember_road frozen_ford giant_stair gnomon high_pass house_of_evening lent_market lightless_gaol memory_arena name_library noonhold seventh_gate starwreck tithe_cells vartan_march vartan_swallowed,0,0,구현 완료,data/monsters/commoner.json:1
 companion_bear,곰 동료,Bear Companion,2,0.5,zero,19,11,8,beast,medium,0,,0,0,구현 완료,data/monsters/companion_bear.json:1
 companion_boar,멧돼지 동료,Boar Companion,2,0.5,zero,11,11,8,beast,medium,0,,0,0,구현 완료,data/monsters/companion_boar.json:1
 companion_dire_raven,큰까마귀 동료,Dire Raven Companion,2,0.5,zero,13,16,2,beast,small,0,,0,0,구현 완료,data/monsters/companion_dire_raven.json:1

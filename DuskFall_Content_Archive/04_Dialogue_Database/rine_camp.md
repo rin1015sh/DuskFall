@@ -3,9 +3,9 @@
 | 항목 | 내용 |
 |---|---|
 | 화자 | 리네 / Rine |
-| 인물 | [리네](../03_NPC_Database/rine.md) |
+| 인물 | [리네](../03_NPC_Database/rine_child.md) |
 | 상태 | **구현 완료** |
-| 맵 | [캠프](../02_World_and_Maps/camp.md) |
+| 맵 | [숲속 캠프](../02_World_and_Maps/camp.md), [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md), [재 들판 캠프](../02_World_and_Maps/camp_ash.md), [바위 밑 캠프](../02_World_and_Maps/camp_cave.md), [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md), [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md), [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md), [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md), [눈막이 캠프](../02_World_and_Maps/camp_snow.md) |
 | 태도 | friendly |
 | 규모 | 노드 5 · 선택지 4(조건 0, 판정 0) · 끝 3 |
 | 실행 확인 | 엔진에서 선택지 4/4 실행, 줄거리 시뮬레이션이 노드 2/5 방문 |
@@ -16,7 +16,15 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [캠프](../02_World_and_Maps/camp.md)의 [리네](../03_NPC_Database/rine.md)에게 말 걸기(칸 7,6) | `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) | `data/maps/camp.json:121` |
+| [숲속 캠프](../02_World_and_Maps/camp.md)의 [리네](../03_NPC_Database/rine_child.md)에게 말 걸기(칸 22,23) | `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) | `data/maps/camp.json:314` |
+| [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md)의 [리네](../03_NPC_Database/rine_child.md)에게 말 걸기(칸 22,23) | `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) | `data/maps/camp_amber.json:319` |
+| [재 들판 캠프](../02_World_and_Maps/camp_ash.md)의 [리네](../03_NPC_Database/rine_child.md)에게 말 걸기(칸 22,23) | `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) | `data/maps/camp_ash.json:313` |
+| [바위 밑 캠프](../02_World_and_Maps/camp_cave.md)의 [리네](../03_NPC_Database/rine_child.md)에게 말 걸기(칸 22,23) | `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) | `data/maps/camp_cave.json:305` |
+| [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md)의 [리네](../03_NPC_Database/rine_child.md)에게 말 걸기(칸 22,23) | `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) | `data/maps/camp_city.json:280` |
+| [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md)의 [리네](../03_NPC_Database/rine_child.md)에게 말 걸기(칸 22,23) | `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) | `data/maps/camp_crag.json:333` |
+| [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md)의 [리네](../03_NPC_Database/rine_child.md)에게 말 걸기(칸 22,23) | `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) | `data/maps/camp_march.json:333` |
+| [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md)의 [리네](../03_NPC_Database/rine_child.md)에게 말 걸기(칸 22,23) | `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) | `data/maps/camp_marsh.json:308` |
+| [눈막이 캠프](../02_World_and_Maps/camp_snow.md)의 [리네](../03_NPC_Database/rine_child.md)에게 말 걸기(칸 22,23) | `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) | `data/maps/camp_snow.json:314` |
 
 ## 시작 노드
 

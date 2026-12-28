@@ -7,7 +7,7 @@
 | 상태 | **부분 구현** |
 | 한 사람으로 묶은 근거 | 동료 이름 |
 | 소속(세력) | — |
-| 맵 | [왕도 칼레단](../02_World_and_Maps/calledan.md), [캠프](../02_World_and_Maps/camp.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
+| 맵 | [왕도 칼레단](../02_World_and_Maps/calledan.md), [숲속 캠프](../02_World_and_Maps/camp.md), [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md), [재 들판 캠프](../02_World_and_Maps/camp_ash.md), [바위 밑 캠프](../02_World_and_Maps/camp_cave.md), [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md), [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md), [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md), [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md), [눈막이 캠프](../02_World_and_Maps/camp_snow.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 | 처음 태도 | 파티 합류 가능 |
 | 전투 능력 | 동료 클래스 바드, 배경·종족 {"species": "half_orc"} |
 | 대화 | 가능 |
@@ -29,8 +29,16 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [캠프](../02_World_and_Maps/camp.md) | — | 6,4 | `orso` | 동료 | `orso_freed` | [recruit_orso_camp](../04_Dialogue_Database/recruit_orso_camp.md) | `data/maps/camp.json:173` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 바르탄 장원 본채 > 바르탄 장원 | 60,23 | `orso` | 동료 | `act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) 그리고 꺼짐(`orso_came`) | [recruit_orso](../04_Dialogue_Database/recruit_orso.md) | `data/maps/vartan_march.json:695` |
+| [숲속 캠프](../02_World_and_Maps/camp.md) | — | 17,26 | `orso` | 동료 | `orso_freed` | [recruit_orso_camp](../04_Dialogue_Database/recruit_orso_camp.md) | `data/maps/camp.json:318` |
+| [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md) | — | 17,26 | `orso` | 동료 | `orso_freed` | [recruit_orso_camp](../04_Dialogue_Database/recruit_orso_camp.md) | `data/maps/camp_amber.json:323` |
+| [재 들판 캠프](../02_World_and_Maps/camp_ash.md) | — | 17,26 | `orso` | 동료 | `orso_freed` | [recruit_orso_camp](../04_Dialogue_Database/recruit_orso_camp.md) | `data/maps/camp_ash.json:317` |
+| [바위 밑 캠프](../02_World_and_Maps/camp_cave.md) | — | 17,26 | `orso` | 동료 | `orso_freed` | [recruit_orso_camp](../04_Dialogue_Database/recruit_orso_camp.md) | `data/maps/camp_cave.json:309` |
+| [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md) | — | 17,26 | `orso` | 동료 | `orso_freed` | [recruit_orso_camp](../04_Dialogue_Database/recruit_orso_camp.md) | `data/maps/camp_city.json:284` |
+| [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md) | — | 17,26 | `orso` | 동료 | `orso_freed` | [recruit_orso_camp](../04_Dialogue_Database/recruit_orso_camp.md) | `data/maps/camp_crag.json:337` |
+| [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md) | — | 17,26 | `orso` | 동료 | `orso_freed` | [recruit_orso_camp](../04_Dialogue_Database/recruit_orso_camp.md) | `data/maps/camp_march.json:337` |
+| [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md) | — | 17,26 | `orso` | 동료 | `orso_freed` | [recruit_orso_camp](../04_Dialogue_Database/recruit_orso_camp.md) | `data/maps/camp_marsh.json:312` |
+| [눈막이 캠프](../02_World_and_Maps/camp_snow.md) | — | 17,26 | `orso` | 동료 | `orso_freed` | [recruit_orso_camp](../04_Dialogue_Database/recruit_orso_camp.md) | `data/maps/camp_snow.json:318` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 바르탄 장원 본채 > 바르탄 장원 | 60,23 | `orso` | 동료 | `act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) 그리고 꺼짐(`orso_came`) | [recruit_orso](../04_Dialogue_Database/recruit_orso.md) | `data/maps/vartan_march.json:186` |
 
 겉모습: 몬스터·클래스 기본 인형
 
@@ -48,7 +56,15 @@
 
 전체 분기: [recruit_orso_camp](../04_Dialogue_Database/recruit_orso_camp.md) · 기획 메모: [1-S06 뒤] 풀려난 오르소가 그날 밤 야영지로 찾아온다(유물을 어떻게 했는지에 따라 첫마디가 다르다). '얼마면 나를 팔 거야?' — 마음이 상했으면(cool) 하룻밤 신발을 신고 잔다(wait_orso).
 
-- 언제: 캠프의 오르소 케인에게 말 걸기(칸 6,4) — `orso_freed`
+- 언제: 숲속 캠프의 오르소 케인에게 말 걸기(칸 17,26) — `orso_freed`
+- 언제: 밀밭 가 캠프의 오르소 케인에게 말 걸기(칸 17,26) — `orso_freed`
+- 언제: 재 들판 캠프의 오르소 케인에게 말 걸기(칸 17,26) — `orso_freed`
+- 언제: 바위 밑 캠프의 오르소 케인에게 말 걸기(칸 17,26) — `orso_freed`
+- 언제: 성문 밖 여인숙 마당의 오르소 케인에게 말 걸기(칸 17,26) — `orso_freed`
+- 언제: 옛 단 위의 캠프의 오르소 케인에게 말 걸기(칸 17,26) — `orso_freed`
+- 언제: 무너진 담 밑 캠프의 오르소 케인에게 말 걸기(칸 17,26) — `orso_freed`
+- 언제: 갈대섬 캠프의 오르소 케인에게 말 걸기(칸 17,26) — `orso_freed`
+- 언제: 눈막이 캠프의 오르소 케인에게 말 걸기(칸 17,26) — `orso_freed`
 - 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
 - 말머리: `wait_orso`이면 → `sleeping`
 - 말머리: `orso_slept`이면 → `morning`

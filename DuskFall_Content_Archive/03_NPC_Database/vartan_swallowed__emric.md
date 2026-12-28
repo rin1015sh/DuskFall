@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) | 등을 켜 둔 장원 | 70,38 | `emric` | 중립 | 꺼짐(`vs_steward_rested`) | [vartan_steward](../04_Dialogue_Database/vartan_steward.md) | `data/maps/vartan_swallowed.json:360` |
+| [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) | 등을 켜 둔 장원 | 70,38 | `emric` | 중립 | 꺼짐(`vs_steward_rested`) | [vartan_steward](../04_Dialogue_Database/vartan_steward.md) | `data/maps/vartan_swallowed.json:27` |
 
 겉모습: 인형 설정 `{"hair": "#c8c4bc", "skin": "#d8b090", "tunic": "#3a3440", "weapon": "apprentice_acid_staff"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

@@ -188,7 +188,7 @@
 
 | 언제 | 무엇 | 내용 | 원본 |
 |---|---|---|---|
-| 물이 빠짐 `gs_laid` | 물 | {"note": "last_three"} | `data/maps/giant_stair.json:345` |
+| 물이 빠짐 `gs_laid` | 물 | {"note": "last_three"} | `data/maps/giant_stair.json:340` |
 
 화면이 바뀌는 것(규칙에는 영향 없음):
 

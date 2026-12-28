@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [저녁의 집 수사](../03_NPC_Database/calledan__gate_brother_0.md)에게 말 걸기(칸 138,60) | 꺼짐(`act3_with_house`) | `data/maps/calledan.json:3560` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [저녁의 집 수사](../03_NPC_Database/calledan__gate_brother_0.md)에게 말 걸기(칸 138,60) | 꺼짐(`act3_with_house`) | `data/maps/calledan.json:312` |
 
 ## 시작 노드
 

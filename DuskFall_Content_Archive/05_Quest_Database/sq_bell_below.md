@@ -204,10 +204,10 @@ flowchart TD
 
 조건: 깃발 `db_vault_open`
 
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `tune_cracked` (장치 작동(순서 3.0/4.0번째)) → [`db_vault_open`](../10_World_State_and_Flags/flags_def.md#db_vault_open) · `data/maps/drowned_bells.json:1077`
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `tune_small` (장치 작동(순서 1.0/4.0번째)) → [`db_vault_open`](../10_World_State_and_Flags/flags_def.md#db_vault_open) · `data/maps/drowned_bells.json:1102`
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `tune_mute` (장치 작동(순서 4.0/4.0번째)) → [`db_vault_open`](../10_World_State_and_Flags/flags_def.md#db_vault_open) · `data/maps/drowned_bells.json:1127`
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `tune_great` (장치 작동(순서 2.0/4.0번째)) → [`db_vault_open`](../10_World_State_and_Flags/flags_def.md#db_vault_open) · `data/maps/drowned_bells.json:1152`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `tune_cracked` (장치 작동(순서 3.0/4.0번째)) → [`db_vault_open`](../10_World_State_and_Flags/flags_def.md#db_vault_open) · `data/maps/drowned_bells.json:747`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `tune_small` (장치 작동(순서 1.0/4.0번째)) → [`db_vault_open`](../10_World_State_and_Flags/flags_def.md#db_vault_open) · `data/maps/drowned_bells.json:772`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `tune_mute` (장치 작동(순서 4.0/4.0번째)) → [`db_vault_open`](../10_World_State_and_Flags/flags_def.md#db_vault_open) · `data/maps/drowned_bells.json:797`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `tune_great` (장치 작동(순서 2.0/4.0번째)) → [`db_vault_open`](../10_World_State_and_Flags/flags_def.md#db_vault_open) · `data/maps/drowned_bells.json:822`
 
 ### held
 
@@ -228,7 +228,7 @@ flowchart TD
 
 조건: 깃발 `db_pit_dry`
 
-- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `pit_valve` (장치 작동) → [`db_pit_dry`](../10_World_State_and_Flags/flags_def.md#db_pit_dry) · `data/maps/drowned_bells.json:1279`
+- [종골](../02_World_and_Maps/drowned_bells.md) 물체·장치 `pit_valve` (장치 작동) → [`db_pit_dry`](../10_World_State_and_Flags/flags_def.md#db_pit_dry) · `data/maps/drowned_bells.json:949`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ### rests

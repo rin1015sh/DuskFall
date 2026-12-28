@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [해시계탑](../02_World_and_Maps/gnomon.md) | (이름 없는 구역 `chapel`) > 4층 — 종 없는 예배당 | 150,9 | `chapel_brother_1` | 중립 | `bruna_voice_embraced` | [st_gnomon_brother_b](../04_Dialogue_Database/st_gnomon_brother_b.md) | `data/maps/gnomon.json:642` |
+| [해시계탑](../02_World_and_Maps/gnomon.md) | (이름 없는 구역 `chapel`) > 4층 — 종 없는 예배당 | 150,9 | `chapel_brother_1` | 중립 | `bruna_voice_embraced` | [st_gnomon_brother_b](../04_Dialogue_Database/st_gnomon_brother_b.md) | `data/maps/gnomon.json:660` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/dried_pilgrim.webp`
 

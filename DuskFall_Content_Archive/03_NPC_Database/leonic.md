@@ -27,7 +27,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 71,92 | `leonic` | 동료 | 꺼짐(`leonic_recruited`) | [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) | `data/maps/vartan_march.json:590` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 71,92 | `leonic` | 동료 | 꺼짐(`leonic_recruited`) | [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) | `data/maps/vartan_march.json:81` |
 
 겉모습: 몬스터·클래스 기본 인형
 

@@ -67,23 +67,33 @@ func curtain(d: Dictionary) -> void:
 	var h := float(d.get("h", 13.0))
 	var fold := float(d.get("fold", 2.4))
 	var n := 28
-	var at := func(t: float) -> Vector3: return Vector3(sin(t * TAU * 2.0) * fold + sin(t * TAU * 5.0) * fold * 0.4, 0, (t - 0.5) * ln)
+	var z0 := float((d.get("cell", [0, 0]) as Array)[1])
+	var at := func(t: float) -> Vector3:  # 줄 전체가 구불구불 흐른다(맵 자리로 이어 — 조각끼리 끊기지 않게). 곧으면 겹친 빛이 네모난 띠로 보인다
+		var z := (t - 0.5) * ln
+		var w := z0 + z
+		return Vector3(sin(w * 0.13) * 1.7 + sin(w * 0.31 + 1.3) * 1.0 + (sin(t * TAU * 2.0) * fold + sin(t * TAU * 5.0) * fold * 0.4) * (0.6 + 0.4 * sin(w * 0.21)), 0, z)
 	var steps := [[0.0, 0.5], [0.12, 0.62], [0.35, 0.42], [0.65, 0.2], [1.0, 0.0]]
 	for i in n:
 		var a: Vector3 = at.call(float(i) / n)
 		var b: Vector3 = at.call(float(i + 1) / n)
-		var dens := 0.55 + 0.45 * clampf(absf(b.x - a.x) * 1.6, 0.0, 1.0)  # 우리 쪽을 보는 폭이 진하다
+		# 꺾이는 끝은 빛이 겹쳐 곧은 변으로 보이므로 옅게(점마다 기울기로)
+		var ka: float = pow(clampf(absf(at.call(float(i) / n + 0.01).x - at.call(float(i) / n - 0.01).x) * 1.5, 0.0, 1.0), 1.6) * 0.55
+		var kb: float = pow(clampf(absf(at.call(float(i + 1) / n + 0.01).x - at.call(float(i + 1) / n - 0.01).x) * 1.5, 0.0, 1.0), 1.6) * 0.55
 		for k in steps.size() - 1:
 			var y0: float = steps[k][0] * h
 			var y1: float = steps[k + 1][0] * h
-			var c0 := Color(1.0, 0.7, 0.32, float(steps[k][1]) * dens)
-			var c1 := Color(1.0, 0.62 + 0.1 * k, 0.34 + 0.08 * k, float(steps[k + 1][1]) * dens)
+			var c0 := Color(1.0, 0.7, 0.32, float(steps[k][1]))
+			var c1 := Color(1.0, 0.62 + 0.1 * k, 0.34 + 0.08 * k, float(steps[k + 1][1]))
+			var a0 := Color(c0, c0.a * ka)
+			var b0 := Color(c0, c0.a * kb)
+			var a1 := Color(c1, c1.a * ka)
+			var b1 := Color(c1, c1.a * kb)
 			var u0 := float(i) / n
 			var u1 := float(i + 1) / n
 			var up0 := Vector3(0, y0, 0)
 			var up1 := Vector3(0, y1, 0)
-			_tri("glow", a + up0, b + up0, b + up1, Vector3(0, 0, 1), c0, c0, c1, Vector2(u0, 0), Vector2(u1, 0), Vector2(u1, 1))
-			_tri("glow", a + up0, b + up1, a + up1, Vector3(0, 0, 1), c0, c1, c1, Vector2(u0, 0), Vector2(u1, 1), Vector2(u0, 1))
+			_tri("glow", a + up0, b + up0, b + up1, Vector3(0, 0, 1), a0, b0, b1, Vector2(u0, 0), Vector2(u1, 0), Vector2(u1, 1))
+			_tri("glow", a + up0, b + up1, a + up1, Vector3(0, 0, 1), a0, b1, a1, Vector2(u0, 0), Vector2(u1, 1), Vector2(u0, 1))
 	var half := ln * 0.5
 	var side := -1.0 if bool(d.get("flip", false)) else 1.0  # flip = 너머가 서쪽(먹힌 바르탄 — 장막이 지나갔다)
 	var cols := [[-7.0, 0.0], [-2.5, 0.12], [0.0, 0.42], [1.0, 0.62], [3.0, 0.5], [30.0, 0.62]]  # 너머가 빛에 잠긴다(왼쪽 = 이쪽)

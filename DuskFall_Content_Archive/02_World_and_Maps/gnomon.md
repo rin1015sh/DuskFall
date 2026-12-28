@@ -22,8 +22,8 @@
 
 | 나가는 곳 | 도착 | 도착 자리 | 조건 | 원본 |
 |---|---|---|---|---|
-| 해시계탑 정문 광장으로 [27, 55] | [왕도 칼레단](../02_World_and_Maps/calledan.md) | `gnomon_back_entry` | 조건 없음(항상) | `data/maps/gnomon.json:1398` |
-| 하수로로 [227, 18] | [왕도 칼레단](../02_World_and_Maps/calledan.md) | `sewer_back_entry` | 조건 없음(항상) | `data/maps/gnomon.json:1399` |
+| 해시계탑 정문 광장으로 [27, 55] | [왕도 칼레단](../02_World_and_Maps/calledan.md) | `gnomon_back_entry` | 조건 없음(항상) | `data/maps/gnomon.json:1426` |
+| 하수로로 [227, 18] | [왕도 칼레단](../02_World_and_Maps/calledan.md) | `sewer_back_entry` | 조건 없음(항상) | `data/maps/gnomon.json:1427` |
 
 | 들어오는 곳 | 이름 | 조건 |
 |---|---|---|
@@ -34,13 +34,13 @@
 
 ### 해시계탑 앞뜰
 
-`gnomon_yard` · 구역 · 이동 지점 해시계탑 앞뜰 · `data/maps/gnomon.json:1388`
+`gnomon_yard` · 구역 · 이동 지점 해시계탑 앞뜰 · `data/maps/gnomon.json:1416`
 
 - 드나드는 길: 비계 오르기
 
 ### (이름 없는 구역 hall)
 
-`hall` · 구역 · `data/maps/gnomon.json:101`
+`hall` · 구역 · `data/maps/gnomon.json:110`
 
 - 적: 호박 망령 ×4
 - 살펴볼 것: 왕의 상(역사 DC 10)
@@ -49,7 +49,7 @@
 
 ### (이름 없는 구역 gallery)
 
-`gallery` · 구역 · `data/maps/gnomon.json:292`
+`gallery` · 구역 · `data/maps/gnomon.json:304`
 
 - 적: 궁정 마법사 ×3; 왕의 시종 골렘 ×1 (꺼짐(`kings_order`))
 - 살펴볼 것: 왕실의 초상(역사 DC 10)
@@ -57,7 +57,7 @@
 
 ### 왕의 방
 
-`kings_rooms` · 구역 · `data/maps/gnomon.json:423`
+`kings_rooms` · 구역 · `data/maps/gnomon.json:440`
 
 - 살펴볼 것: 왕의 침대(통찰 DC 10), 왕의 책상(조사 DC 12), 아이들의 방(통찰 DC 8), 시종의 자리(통찰 DC 5)
 - 물체·장치: 상자·담긴 물건(잠김) 1개(`king_chest`)
@@ -66,7 +66,7 @@
 
 ### (이름 없는 구역 chapel)
 
-`chapel` · 구역 · `data/maps/gnomon.json:574`
+`chapel` · 구역 · `data/maps/gnomon.json:592`
 
 - 사람: [브루나 오스케](../03_NPC_Database/bruna.md) (`bruna_voice_embraced`); [저녁의 수사](../03_NPC_Database/gnomon__chapel_brother_0.md) (`bruna_voice_embraced`); [저녁의 수사](../03_NPC_Database/gnomon__chapel_brother_1.md) (`bruna_voice_embraced`); [저녁의 수사](../03_NPC_Database/gnomon__chapel_brother_2.md) (`bruna_voice_embraced`)
 - 살펴볼 것: 종이 걸려 있던 자리(종교 DC 8)
@@ -76,28 +76,28 @@
 
 ### 닻의 방
 
-`anchor_chamber` · 구역 · `data/maps/gnomon.json:701`
+`anchor_chamber` · 구역 · `data/maps/gnomon.json:723`
 
 - 살펴볼 것: 바닥의 이름들(역사 DC 12)
 - 사건: 대화 [spare_anchor](../04_Dialogue_Database/spare_anchor.md); 컷신 `gnomon_anchors`([해시계탑](../02_World_and_Maps/gnomon.md))
 
 ### 계산의 방
 
-`calc_chamber` · 구역 · `data/maps/gnomon.json:790`
+`calc_chamber` · 구역 · `data/maps/gnomon.json:813`
 
 - 사람: [마렌](../03_NPC_Database/maren.md) (꺼짐(`maren_freed`))
 - 사건: 대화 [isern_maren](../04_Dialogue_Database/isern_maren.md)
 
 ### (이름 없는 구역 last_stair)
 
-`last_stair` · 구역 · `data/maps/gnomon.json:790`
+`last_stair` · 구역 · `data/maps/gnomon.json:813`
 
 - 드나드는 길: 위층으로 올라가기
 - 사건: 대화 [gnomon_threshold](../04_Dialogue_Database/gnomon_threshold.md)
 
 ### (이름 없는 구역 gnomon_top)
 
-`gnomon_top` · 구역 · `data/maps/gnomon.json:884`
+`gnomon_top` · 구역 · `data/maps/gnomon.json:908`
 
 - 사람: [베스페론](../03_NPC_Database/vesperon.md); [이렌 콜](../03_NPC_Database/iren.md) (`iren_fought_last`); [사이라 벨](../03_NPC_Database/sayra.md) (`sayra_fought_last`)
 - 살펴볼 것: 해(감지 DC 5), 해시계판(조사 DC 5)
@@ -106,7 +106,7 @@
 
 ### (이름 없는 구역 gnomon_cellar)
 
-`gnomon_cellar` · 구역 · `data/maps/gnomon.json:1274`
+`gnomon_cellar` · 구역 · `data/maps/gnomon.json:1298`
 
 - 살펴볼 것: 누가 자던 자리(통찰 DC 8)
 - 물체·장치: 상자·담긴 물건 1개(`cellar_crate`)
@@ -187,7 +187,7 @@
 
 ### 해시계탑
 
-`gnomon_tower` · 건물 1층 · `data/maps/gnomon.json:35`
+`gnomon_tower` · 건물 1층 · `data/maps/gnomon.json:41`
 
 도면 메모: 해시계탑 — 지하(하수로 출구) · 1층 홀(gn_floor1) · 2층 회랑(gn_floor2, 왕명 패) · 3층 왕의 방 · 4층 예배당(gn_floor4 — 브루나 갈래) · 5층 닻의 방 · 6층 계산의 방 · 꼭대기 해시계판(top_vesperon)
 
@@ -200,12 +200,12 @@
 
 | 인물 | 자리 | 칸 | 세력 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|
-| [브루나 오스케](../03_NPC_Database/bruna.md) | (이름 없는 구역 `chapel`) | 147,8 | gn_chapel | `bruna_voice_embraced` | [bruna_high_priest](../04_Dialogue_Database/bruna_high_priest.md) | `621` |
-| [저녁의 수사](../03_NPC_Database/gnomon__chapel_brother_0.md) | (이름 없는 구역 `chapel`) | 144,9 | gn_chapel | `bruna_voice_embraced` | [st_gnomon_brother_a](../04_Dialogue_Database/st_gnomon_brother_a.md) | `632` |
-| [저녁의 수사](../03_NPC_Database/gnomon__chapel_brother_1.md) | (이름 없는 구역 `chapel`) | 150,9 | gn_chapel | `bruna_voice_embraced` | [st_gnomon_brother_b](../04_Dialogue_Database/st_gnomon_brother_b.md) | `642` |
-| [저녁의 수사](../03_NPC_Database/gnomon__chapel_brother_2.md) | (이름 없는 구역 `chapel`) | 152,10 | gn_chapel | `bruna_voice_embraced` | [st_gnomon_brother_c](../04_Dialogue_Database/st_gnomon_brother_c.md) | `652` |
-| [마렌](../03_NPC_Database/maren.md) | 계산의 방 | 183,15 | — | 꺼짐(`maren_freed`) | [isern_maren](../04_Dialogue_Database/isern_maren.md) | `837` |
-| [베스페론](../03_NPC_Database/vesperon.md) | (이름 없는 구역 `gnomon_top`) | 183,43 | gn_top | 항상 | [vesperon_last](../04_Dialogue_Database/vesperon_last.md) | `1221` |
+| [브루나 오스케](../03_NPC_Database/bruna.md) | (이름 없는 구역 `chapel`) | 147,8 | gn_chapel | `bruna_voice_embraced` | [bruna_high_priest](../04_Dialogue_Database/bruna_high_priest.md) | `639` |
+| [저녁의 수사](../03_NPC_Database/gnomon__chapel_brother_0.md) | (이름 없는 구역 `chapel`) | 144,9 | gn_chapel | `bruna_voice_embraced` | [st_gnomon_brother_a](../04_Dialogue_Database/st_gnomon_brother_a.md) | `650` |
+| [저녁의 수사](../03_NPC_Database/gnomon__chapel_brother_1.md) | (이름 없는 구역 `chapel`) | 150,9 | gn_chapel | `bruna_voice_embraced` | [st_gnomon_brother_b](../04_Dialogue_Database/st_gnomon_brother_b.md) | `660` |
+| [저녁의 수사](../03_NPC_Database/gnomon__chapel_brother_2.md) | (이름 없는 구역 `chapel`) | 152,10 | gn_chapel | `bruna_voice_embraced` | [st_gnomon_brother_c](../04_Dialogue_Database/st_gnomon_brother_c.md) | `670` |
+| [마렌](../03_NPC_Database/maren.md) | 계산의 방 | 183,15 | — | 꺼짐(`maren_freed`) | [isern_maren](../04_Dialogue_Database/isern_maren.md) | `861` |
+| [베스페론](../03_NPC_Database/vesperon.md) | (이름 없는 구역 `gnomon_top`) | 183,43 | gn_top | 항상 | [vesperon_last](../04_Dialogue_Database/vesperon_last.md) | `1245` |
 
 ### 굳은 사람·장면 인물(그림. 대화가 달린 사람은 말을 걸 수 있다)
 
@@ -233,11 +233,11 @@
 
 | 자리 | 적 | 수 | 등장 조건 | 특징 | 원본 |
 |---|---|---|---|---|---|
-| (이름 없는 구역 `hall`) | 호박 망령 (`amber_wraith`) | 4 | 항상 | — | `247` |
-| (이름 없는 구역 `gallery`) | 궁정 마법사 (`court_mage`) | 3 | 항상 | — | `379` |
-| (이름 없는 구역 `gallery`) | 왕의 시종 골렘 (`king_golem`) | 1 | 꺼짐(`kings_order`) | — | `382` |
-| (이름 없는 구역 `gnomon_top`) | [이렌 콜](../03_NPC_Database/iren.md) (`iren_foe`) | 1 | `iren_fought_last` | — | `1232` |
-| (이름 없는 구역 `gnomon_top`) | [사이라 벨](../03_NPC_Database/sayra.md) (`sayra_foe`) | 1 | `sayra_fought_last` | — | `1233` |
+| (이름 없는 구역 `hall`) | 호박 망령 (`amber_wraith`) | 4 | 항상 | — | `254` |
+| (이름 없는 구역 `gallery`) | 궁정 마법사 (`court_mage`) | 3 | 항상 | — | `389` |
+| (이름 없는 구역 `gallery`) | 왕의 시종 골렘 (`king_golem`) | 1 | 꺼짐(`kings_order`) | — | `392` |
+| (이름 없는 구역 `gnomon_top`) | [이렌 콜](../03_NPC_Database/iren.md) (`iren_foe`) | 1 | `iren_fought_last` | — | `1256` |
+| (이름 없는 구역 `gnomon_top`) | [사이라 벨](../03_NPC_Database/sayra.md) (`sayra_foe`) | 1 | `sayra_fought_last` | — | `1257` |
 
 ### 조우 덧붙임(증원·정예·전리품)
 
@@ -272,77 +272,77 @@
 
 ## 살펴보기
 
-**왕의 상** `hall_king` — 역사 DC 10 · 칸 27,17 · (이름 없는 구역 `hall`) · `data/maps/gnomon.json:217`
+**왕의 상** `hall_king` — 역사 DC 10 · 칸 27,17 · (이름 없는 구역 `hall`) · `data/maps/gnomon.json:224`
 
 - 성공: 책을 든 왕의 상이고, 받침에 해마다 새긴 금이 140개 있습니다. 마지막 금 옆에는 누가 손톱으로 「이제 그만 새겨도 되겠지.」라고 써 놓았습니다.
 - 실패: 책을 든 왕의 상입니다. 받침에 금이 촘촘한데, 당신은 세다가 자꾸 틀립니다. 끝 쪽에 손톱자국 같은 것도 있지만 너무 얕아서 읽히지 않습니다.
 
-**경비 근무표** `hall_roster` — 통찰 DC 8 · 칸 20,19 · 해시계탑 · `data/maps/gnomon.json:232`
+**경비 근무표** `hall_roster` — 통찰 DC 8 · 칸 20,19 · 해시계탑 · `data/maps/gnomon.json:239`
 
 - 성공: 마지막 해넘이제 날의 경비 근무표입니다. 저녁 교대 칸에 이름이 넷 있습니다. 저녁이 오지 않았으니, 그 넷은 아직도 교대하지 못한 겁니다.
 - 실패: 경비 근무표에 이름과 시각이 빽빽합니다. 어느 줄에선가 자꾸 눈이 걸리는데, 무엇이 이상한지는 짚어 내지 못하겠습니다.
 
-**굳은 시종장** `chamberlain_ex` — 감지 DC 8 · 칸 117,5 · 2층 — 왕궁 회랑 · `data/maps/gnomon.json:342`
+**굳은 시종장** `chamberlain_ex` — 감지 DC 8 · 칸 117,5 · 2층 — 왕궁 회랑 · `data/maps/gnomon.json:352`
 
 - 성공: 계단 앞에 굳은 시종장이 「왕명」이라고 새긴 쇠 패를 들고 있습니다. 회랑의 쇠 골렘에게 보이면 길을 비키라는 표입니다. 당신이 손가락을 하나씩 펴서 패를 꺼내자, 멀리서 쇳소리가 한 번 나더니 멎습니다. — 켜지는 태그 [`kings_order`](../10_World_State_and_Flags/flags_klmn.md#kings_order)
 - 실패: 시종장이 쇠 패를 꽉 쥔 채 굳어 있습니다. 당신이 아무리 애를 써도 손가락이 펴지지 않습니다.
 
-**왕실의 초상** `gallery_painting` — 역사 DC 10 · 칸 110,3 · (이름 없는 구역 `gallery`) · `data/maps/gnomon.json:358`
+**왕실의 초상** `gallery_painting` — 역사 DC 10 · 칸 110,3 · (이름 없는 구역 `gallery`) · `data/maps/gnomon.json:368`
 
 - 성공: 왕과 왕비, 아이 셋, 손자를 그린 초상입니다. 왕만 빼고 모두 얼굴에 흰 꽃이 한 송이씩 붙어 있고, 꽃마다 날짜가 적혀 있습니다.
 - 실패: 왕실 식구를 그린 큰 그림입니다. 화가 말고 다른 사람이 손을 댄 데가 있는 것 같은데, 높이 걸려 있어 자세히 보이지 않습니다.
 
-**왕의 침대** `king_bed` — 통찰 DC 10 · 칸 116,41 · 왕의 방 · `data/maps/gnomon.json:475`
+**왕의 침대** `king_bed` — 통찰 DC 10 · 칸 116,41 · 왕의 방 · `data/maps/gnomon.json:491`
 
 - 성공: 이불에 접힌 자국이 그대로인 것을 보니 15년 동안 아무도 눕지 않았습니다. 그런데 베개 옆에 개켜 둔 여자 옷 한 벌은 다릅니다. 매일 새로 개킨 자국이 있거든요.
 - 실패: 왕의 침대는 이불 주름이 자로 잰 듯 반듯합니다. 온 방에 먼지가 앉았는데 딱 한 군데만 먼지가 없군요.
 
-**왕의 책상** `king_desk` — 조사 DC 12 · 칸 106,54 · 왕의 방 · `data/maps/gnomon.json:490`
+**왕의 책상** `king_desk` — 조사 DC 12 · 칸 106,54 · 왕의 방 · `data/maps/gnomon.json:506`
 
 - 성공: 편지 초안이 백 장 넘게 쌓여 있는데, 모두 첫 줄이 똑같습니다. 「백성들에게. 미안하다.」 둘째 줄이 있는 것은 한 장도 없습니다.
 - 실패: 쓰다 만 편지가 수북이 쌓여 있습니다. 어느 것이나 첫 줄만 쓰고 그 뒤로는 비워 두었습니다.
 
-**아이들의 방** `children_room` — 통찰 DC 8 · 칸 118,54 · 왕의 방 · `data/maps/gnomon.json:502`
+**아이들의 방** `children_room` — 통찰 DC 8 · 칸 118,54 · 왕의 방 · `data/maps/gnomon.json:518`
 
 - 성공: 작은 침대가 두 개 있고, 벽에는 아이들 키를 잰 금이 있습니다. 셋의 금이 모두 같은 높이에서 멈췄습니다.
 - 실패: 작은 침대와 낮은 문고리가 있는 방입니다. 벽에 누가 금을 그어 두었는데, 벽지 무늬와 섞여 잘 알아볼 수 없습니다.
 
-**시종의 자리** `servant_niche` — 통찰 DC 5 · 칸 102,45 · 왕의 방 · `data/maps/gnomon.json:512`
+**시종의 자리** `servant_niche` — 통찰 DC 5 · 칸 102,45 · 왕의 방 · `data/maps/gnomon.json:528`
 
 - 성공: 벽 속에 한 사람이 지날 만한 길이 있고, 등잔 옆에는 「전하께서 오늘도 식사를 물리셨다.」라는 쪽지가 겹겹이 붙어 있습니다. 날짜만 모두 다릅니다. 사다리는 위로 이어져, 예배당 벽 뒤를 지나 5층까지 올라갑니다.
 - 실패: 벽 속에 틈이 하나 있습니다. 쪽지가 하도 겹겹이 붙어서 읽을 수가 없습니다. 머리 위 어두운 데서 찬 바람이 내려옵니다.
 
-**종이 걸려 있던 자리** `no_bell` — 종교 DC 8 · 칸 149,4 · (이름 없는 구역 `chapel`) · `data/maps/gnomon.json:604`
+**종이 걸려 있던 자리** `no_bell` — 종교 DC 8 · 칸 149,4 · (이름 없는 구역 `chapel`) · `data/maps/gnomon.json:622`
 
 - 성공: 종은 없고 틀만 남았는데, 놋쇠 판에 「여기에 종을 걸지 말 것 — 왕명.」이라고 적혀 있습니다. 판을 뒤집어 보니 누가 작게 새겨 놓았군요. 「그래도 매일 줄을 당겨 봅니다.」
 - 실패: 종이 걸려 있던 틀입니다. 놋쇠 판의 글은 하도 닦여서 희미합니다. 판을 박은 못 하나가 헐거워져 있네요.
 
-**바닥의 이름들** `anchor_names` — 역사 DC 12 · 칸 147,50 · 닻의 방 · `data/maps/gnomon.json:738`
+**바닥의 이름들** `anchor_names` — 역사 DC 12 · 칸 147,50 · 닻의 방 · `data/maps/gnomon.json:760`
 
 - 성공: 원 둘레에 일곱 이름이 있습니다. 첫째는 테반 루크, 일곱째는 카스 엘스, 가운데 넷은 왕의 신하들입니다. 이름마다 옆에 같은 글씨로 「자원함.」이라고 적혀 있는데, 하나만 다릅니다. 「[slow]내가 부탁함.[/slow]」
 - 실패: 원 둘레에 일곱 이름이 새겨져 있습니다. 많이 닳아서 다 읽을 수는 없습니다. 당신은 몇 글자를 더듬다가 손을 뗍니다.
 
-**벽의 계산식** `calc_wall` — 비전학 DC 14 · 칸 183,4 · 6층 — 계산의 방 · `data/maps/gnomon.json:820`
+**벽의 계산식** `calc_wall` — 비전학 DC 14 · 칸 183,4 · 6층 — 계산의 방 · `data/maps/gnomon.json:844`
 
 - 성공: 일곱 점을 잇는 계산식인데, 한 군데도 틀리지 않았습니다. 맨 아래에 작은 글씨가 있습니다. 「검산 — 마렌. 맞음. 근데 이거 사람 숫자야?」 거기에 대답은 적혀 있지 않습니다.
 - 실패: 벽이 온통 계산식입니다. 일곱 점을 잇는 것 같기는 한데, 무엇을 구하려던 것인지는 따라갈 수가 없습니다.
 
-**해** `top_sun_ex` — 감지 DC 5 · 칸 183,40 · (이름 없는 구역 `gnomon_top`) · `data/maps/gnomon.json:1179`
+**해** `top_sun_ex` — 감지 DC 5 · 칸 183,40 · (이름 없는 구역 `gnomon_top`) · `data/maps/gnomon.json:1203`
 
 - 성공: 해가 손을 뻗으면 닿을 듯 가까운데 뜨겁지는 않습니다. 가까이서 보니 [gold][tremble]가장자리가 떨리고 있습니다.[/tremble][/gold]
 - 실패: 당신이 손으로 해를 가리자 손가락 사이가 붉게 비칩니다. 이렇게 가까운데도 얼굴이 익지 않는군요. 눈이 시려서 더는 볼 수가 없습니다.
 
-**해시계판** `top_dial_ex` — 조사 DC 5 · 칸 184,50 · (이름 없는 구역 `gnomon_top`) · `data/maps/gnomon.json:1199`
+**해시계판** `top_dial_ex` — 조사 DC 5 · 칸 184,50 · (이름 없는 구역 `gnomon_top`) · `data/maps/gnomon.json:1223`
 
 - 성공: 이 바닥 전체가 해시계이고, 바늘의 그림자가 시계 방향으로 돕니다. 그림자 안은 서늘해서 해의 빛이 닿지 않는데, 아마 왕의 빛도 마찬가지일 겁니다. 바깥 고리에는 이음매를 따라 금이 가 있어서 큰 충격이 오면 버티지 못하겠습니다.
 - 실패: 바닥 전체가 해시계판이고, 바늘의 그림자가 천천히 돕니다. 그림자가 당신의 발등을 스치고 지나갈 때는 잠깐 눈이 편합니다.
 
-**누가 자던 자리** `cellar_beds` — 통찰 DC 8 · 칸 225,6 · (이름 없는 구역 `gnomon_cellar`) · `data/maps/gnomon.json:1301`
+**누가 자던 자리** `cellar_beds` — 통찰 DC 8 · 칸 225,6 · (이름 없는 구역 `gnomon_cellar`) · `data/maps/gnomon.json:1325`
 
 - 성공: 담요가 두 장 있고 벽에는 날을 센 금이 있습니다. 서른까지 세고는, 그 뒤로 금 대신 해를 그렸군요. 똑같은 해를 줄줄이 그려 놓았습니다.
 - 실패: 누가 자던 자리입니다. 벽에 금을 긋다가, 도중부터 동그라미로 바뀝니다.
 
-**비계 널** `scaffold_ex` — 생존 DC 10 · 칸 252,2 · 바깥 비계 — 위 발판 · `data/maps/gnomon.json:1362`
+**비계 널** `scaffold_ex` — 생존 DC 10 · 칸 252,2 · 바깥 비계 — 위 발판 · `data/maps/gnomon.json:1386`
 
 - 성공: 안쪽 널은 단단합니다. 바깥쪽 널 넷은 색이 다른데, 밟으면 꺼질 만큼 썩었습니다. 탑 벽에 붙어 걸으면 괜찮겠습니다.
 - 실패: 널이 군데군데 낡아서, 디딜 때마다 어느 쪽에선가 삐걱 소리가 납니다. 탑 벽 쪽은 조용한 편이네요.
@@ -351,19 +351,19 @@
 
 | id | 종류 | 자리 | 칸 | 내용 | 원본 |
 |---|---|---|---|---|---|
-| `hall_shutter_a` | 장치 | (이름 없는 구역 `hall`) | 24,21 | 판정 손재주 DC 12<br>작동 → 빛 hall_win_a<br>내구 15 · AC 15 | `133` |
-| `hall_shutter_b` | 장치 | (이름 없는 구역 `hall`) | 30,21 | 판정 손재주 DC 12<br>작동 → 빛 hall_win_b<br>내구 15 · AC 15 | `151` |
-| `hall_shutter_c` | 장치 | (이름 없는 구역 `hall`) | 17,25 | 판정 손재주 DC 12<br>작동 → 빛 hall_win_c<br>내구 15 · AC 15 | `169` |
-| `hall_shutter_d` | 장치 | (이름 없는 구역 `hall`) | 37,25 | 판정 손재주 DC 12<br>작동 → 빛 hall_win_d<br>내구 15 · AC 15 | `187` |
-| `guard_crate` | 상자·담긴 물건 | 해시계탑 | 34,19 | 안에 든 것: [여러 표적 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_many_targets) ×3, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×70, [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) ×2<br>정해진 전리품: [아다만틴 부목 갑옷](../07_Item_and_Equipment_Database/magic_armor.md#adamantine_splint_mail)<br>내구 8 · AC 15 | `206` |
-| `gal_crate` | 상자·담긴 물건 | 2층 — 왕궁 회랑 | 107,4 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×90, [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) ×1<br>정해진 전리품: [숨 돌려주는 손](../07_Item_and_Equipment_Database/magic_accessories.md#hands_of_returning_breath)<br>내구 8 · AC 15 | `339` |
-| `king_chest` | 상자·담긴 물건(잠김) | 왕의 방 | 118,42 | 잠김 DC 20<br>안에 든 것: [영웅의 영약](../07_Item_and_Equipment_Database/item_potion.md#elixir_of_heroism) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×260, [궁극 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_supreme_healing) ×1, [주문 두루마리: 상급 회복](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_greater_restoration) ×1<br>정해진 전리품: [무지개 대지팡이](../07_Item_and_Equipment_Database/magic_weapons.md#prismatic_archstaff)<br>내구 12 · AC 15 | `462` |
-| `chapel_crate` | 상자·담긴 물건 | (이름 없는 구역 `chapel`) | 156,10 | 안에 든 것: [성수](../07_Item_and_Equipment_Database/item_gear.md#holy_water) ×2, [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) ×2<br>정해진 전리품: [새벽 피 철퇴](../07_Item_and_Equipment_Database/magic_weapons.md#dawnblood_mace)<br>내구 8 · AC 15 | `601` |
-| `mirror_a` | 장치 | (이름 없는 구역 `gnomon_top`) | 179,45 | 쓸 수 있는 조건: `vesperon_fight`<br>판정 손재주 DC 15<br>작동 → action sun_blade · dim vesperon · note {"en": "The Sun Blade dims", "ko": "해의 칼이 흐려졌습니다"}<br>작동 → 빛 top_a<br>작동 → 깃발 `act3_vesperon_fell` 켬(top_mirrors 4.0개를 모두 하면)<br>작동 → note {"en": "Vesperon falls to his knees", "ko": "베스페론이 무릎을 꿇었습니다"} · 세력 진정 gn_top · 조건 `act3_vesperon_fell`<br>내구 40 · AC 15 | `1081` |
-| `mirror_b` | 장치 | (이름 없는 구역 `gnomon_top`) | 187,45 | 쓸 수 있는 조건: `vesperon_fight`<br>판정 손재주 DC 15<br>작동 → action sun_blade · dim vesperon · note {"en": "The Sun Blade dims", "ko": "해의 칼이 흐려졌습니다"}<br>작동 → 빛 top_b<br>작동 → 깃발 `act3_vesperon_fell` 켬(top_mirrors 4.0개를 모두 하면)<br>작동 → note {"en": "Vesperon falls to his knees", "ko": "베스페론이 무릎을 꿇었습니다"} · 세력 진정 gn_top · 조건 `act3_vesperon_fell`<br>내구 40 · AC 15 | `1105` |
-| `mirror_c` | 장치 | (이름 없는 구역 `gnomon_top`) | 179,52 | 쓸 수 있는 조건: `vesperon_fight`<br>판정 손재주 DC 15<br>작동 → action sun_blade · dim vesperon · note {"en": "The Sun Blade dims", "ko": "해의 칼이 흐려졌습니다"}<br>작동 → 빛 top_c<br>작동 → 깃발 `act3_vesperon_fell` 켬(top_mirrors 4.0개를 모두 하면)<br>작동 → note {"en": "Vesperon falls to his knees", "ko": "베스페론이 무릎을 꿇었습니다"} · 세력 진정 gn_top · 조건 `act3_vesperon_fell`<br>내구 40 · AC 15 | `1129` |
-| `mirror_d` | 장치 | (이름 없는 구역 `gnomon_top`) | 187,52 | 쓸 수 있는 조건: `vesperon_fight`<br>판정 손재주 DC 15<br>작동 → action sun_blade · dim vesperon · note {"en": "The Sun Blade dims", "ko": "해의 칼이 흐려졌습니다"}<br>작동 → 빛 top_d<br>작동 → 깃발 `act3_vesperon_fell` 켬(top_mirrors 4.0개를 모두 하면)<br>작동 → note {"en": "Vesperon falls to his knees", "ko": "베스페론이 무릎을 꿇었습니다"} · 세력 진정 gn_top · 조건 `act3_vesperon_fell`<br>내구 40 · AC 15 | `1153` |
-| `cellar_crate` | 상자·담긴 물건 | (이름 없는 구역 `gnomon_cellar`) | 228,8 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×48, [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×2, [보급 꾸러미](../07_Item_and_Equipment_Database/item_food.md#supply_pack) ×1<br>내구 8 · AC 15 | `1297` |
+| `hall_shutter_a` | 장치 | (이름 없는 구역 `hall`) | 24,21 | 판정 손재주 DC 12<br>작동 → 빛 hall_win_a<br>내구 15 · AC 15 | `140` |
+| `hall_shutter_b` | 장치 | (이름 없는 구역 `hall`) | 30,21 | 판정 손재주 DC 12<br>작동 → 빛 hall_win_b<br>내구 15 · AC 15 | `158` |
+| `hall_shutter_c` | 장치 | (이름 없는 구역 `hall`) | 17,25 | 판정 손재주 DC 12<br>작동 → 빛 hall_win_c<br>내구 15 · AC 15 | `176` |
+| `hall_shutter_d` | 장치 | (이름 없는 구역 `hall`) | 37,25 | 판정 손재주 DC 12<br>작동 → 빛 hall_win_d<br>내구 15 · AC 15 | `194` |
+| `guard_crate` | 상자·담긴 물건 | 해시계탑 | 34,19 | 안에 든 것: [여러 표적 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_many_targets) ×3, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×70, [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) ×2<br>정해진 전리품: [아다만틴 부목 갑옷](../07_Item_and_Equipment_Database/magic_armor.md#adamantine_splint_mail)<br>내구 8 · AC 15 | `213` |
+| `gal_crate` | 상자·담긴 물건 | 2층 — 왕궁 회랑 | 107,4 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×90, [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) ×1<br>정해진 전리품: [숨 돌려주는 손](../07_Item_and_Equipment_Database/magic_accessories.md#hands_of_returning_breath)<br>내구 8 · AC 15 | `349` |
+| `king_chest` | 상자·담긴 물건(잠김) | 왕의 방 | 118,42 | 잠김 DC 20<br>안에 든 것: [영웅의 영약](../07_Item_and_Equipment_Database/item_potion.md#elixir_of_heroism) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×260, [궁극 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_supreme_healing) ×1, [주문 두루마리: 상급 회복](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_greater_restoration) ×1<br>정해진 전리품: [무지개 대지팡이](../07_Item_and_Equipment_Database/magic_weapons.md#prismatic_archstaff)<br>내구 12 · AC 15 | `478` |
+| `chapel_crate` | 상자·담긴 물건 | (이름 없는 구역 `chapel`) | 156,10 | 안에 든 것: [성수](../07_Item_and_Equipment_Database/item_gear.md#holy_water) ×2, [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) ×2<br>정해진 전리품: [새벽 피 철퇴](../07_Item_and_Equipment_Database/magic_weapons.md#dawnblood_mace)<br>내구 8 · AC 15 | `619` |
+| `mirror_a` | 장치 | (이름 없는 구역 `gnomon_top`) | 179,45 | 쓸 수 있는 조건: `vesperon_fight`<br>판정 손재주 DC 15<br>작동 → action sun_blade · dim vesperon · note {"en": "The Sun Blade dims", "ko": "해의 칼이 흐려졌습니다"}<br>작동 → 빛 top_a<br>작동 → 깃발 `act3_vesperon_fell` 켬(top_mirrors 4.0개를 모두 하면)<br>작동 → note {"en": "Vesperon falls to his knees", "ko": "베스페론이 무릎을 꿇었습니다"} · 세력 진정 gn_top · 조건 `act3_vesperon_fell`<br>내구 40 · AC 15 | `1105` |
+| `mirror_b` | 장치 | (이름 없는 구역 `gnomon_top`) | 187,45 | 쓸 수 있는 조건: `vesperon_fight`<br>판정 손재주 DC 15<br>작동 → action sun_blade · dim vesperon · note {"en": "The Sun Blade dims", "ko": "해의 칼이 흐려졌습니다"}<br>작동 → 빛 top_b<br>작동 → 깃발 `act3_vesperon_fell` 켬(top_mirrors 4.0개를 모두 하면)<br>작동 → note {"en": "Vesperon falls to his knees", "ko": "베스페론이 무릎을 꿇었습니다"} · 세력 진정 gn_top · 조건 `act3_vesperon_fell`<br>내구 40 · AC 15 | `1129` |
+| `mirror_c` | 장치 | (이름 없는 구역 `gnomon_top`) | 179,52 | 쓸 수 있는 조건: `vesperon_fight`<br>판정 손재주 DC 15<br>작동 → action sun_blade · dim vesperon · note {"en": "The Sun Blade dims", "ko": "해의 칼이 흐려졌습니다"}<br>작동 → 빛 top_c<br>작동 → 깃발 `act3_vesperon_fell` 켬(top_mirrors 4.0개를 모두 하면)<br>작동 → note {"en": "Vesperon falls to his knees", "ko": "베스페론이 무릎을 꿇었습니다"} · 세력 진정 gn_top · 조건 `act3_vesperon_fell`<br>내구 40 · AC 15 | `1153` |
+| `mirror_d` | 장치 | (이름 없는 구역 `gnomon_top`) | 187,52 | 쓸 수 있는 조건: `vesperon_fight`<br>판정 손재주 DC 15<br>작동 → action sun_blade · dim vesperon · note {"en": "The Sun Blade dims", "ko": "해의 칼이 흐려졌습니다"}<br>작동 → 빛 top_d<br>작동 → 깃발 `act3_vesperon_fell` 켬(top_mirrors 4.0개를 모두 하면)<br>작동 → note {"en": "Vesperon falls to his knees", "ko": "베스페론이 무릎을 꿇었습니다"} · 세력 진정 gn_top · 조건 `act3_vesperon_fell`<br>내구 40 · AC 15 | `1177` |
+| `cellar_crate` | 상자·담긴 물건 | (이름 없는 구역 `gnomon_cellar`) | 228,8 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×48, [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×2, [보급 꾸러미](../07_Item_and_Equipment_Database/item_food.md#supply_pack) ×1<br>내구 8 · AC 15 | `1321` |
 
 ## 층·굴·지름길
 

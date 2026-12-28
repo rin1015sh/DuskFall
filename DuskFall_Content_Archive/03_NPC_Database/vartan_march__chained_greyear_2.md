@@ -25,7 +25,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 바르탄 광산 | 101,20 | `chained_greyear_2` | 중립 | `goblins_sold` | [st_greyear_2](../04_Dialogue_Database/st_greyear_2.md) | `data/maps/vartan_march.json:726` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 바르탄 광산 | 101,20 | `chained_greyear_2` | 중립 | `goblins_sold` | [st_greyear_2](../04_Dialogue_Database/st_greyear_2.md) | `data/maps/vartan_march.json:217` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/goblin.webp`
 

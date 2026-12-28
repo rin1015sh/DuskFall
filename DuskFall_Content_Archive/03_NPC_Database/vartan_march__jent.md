@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 69,93 | `jent` | 중립 | `tc_rebels_free` | [st_jent_march](../04_Dialogue_Database/st_jent_march.md) | `data/maps/vartan_march.json:573` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 69,93 | `jent` | 중립 | `tc_rebels_free` | [st_jent_march](../04_Dialogue_Database/st_jent_march.md) | `data/maps/vartan_march.json:64` |
 
 겉모습: 인형 설정 `{"hair": "#6a3a1e", "skin": "#c8a080", "tunic": "#7a6a50", "weapon": "club"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

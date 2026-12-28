@@ -70,12 +70,12 @@ flowchart TD
 **`has_dawn_shard`**
 
 - 대화 [marok_camp/truce](../04_Dialogue_Database/marok_camp.md#node-truce) 「사이라가 그랬어요. 경계 안에서 당신을 찾으라고.」 (조건 `ashcloak_truce` 그리고 꺼짐(`ashcloak_allied`)) · `data/dialogues/marok_camp.json:52`
-- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 유리 흙 `fallen_sunshard` (살펴보기 성공) · `data/maps/amber_fields.json:3116`
+- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 유리 흙 `fallen_sunshard` (살펴보기 성공) · `data/maps/amber_fields.json:2537`
 
 **대화 태그 `has_dawn_shard`**
 
 - 대화 [marok_camp/truce](../04_Dialogue_Database/marok_camp.md#node-truce) 「사이라가 그랬어요. 경계 안에서 당신을 찾으라고.」 (조건 `ashcloak_truce` 그리고 꺼짐(`ashcloak_allied`)) · `data/dialogues/marok_camp.json:52`
-- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 유리 흙 `fallen_sunshard` (살펴보기 성공) · `data/maps/amber_fields.json:3116`
+- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 유리 흙 `fallen_sunshard` (살펴보기 성공) · `data/maps/amber_fields.json:2537`
 
 ## 단계와 풀이 길
 
@@ -88,7 +88,7 @@ flowchart TD
 조건: 깃발 `has_dawn_shard`
 
 - 대화 [marok_camp/truce](../04_Dialogue_Database/marok_camp.md#node-truce) 「사이라가 그랬어요. 경계 안에서 당신을 찾으라고.」 (조건 `ashcloak_truce` 그리고 꺼짐(`ashcloak_allied`)) → [`has_dawn_shard`](../10_World_State_and_Flags/flags_ghij.md#has_dawn_shard) · `data/dialogues/marok_camp.json:52`
-- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 유리 흙 `fallen_sunshard` (살펴보기 성공) → [`has_dawn_shard`](../10_World_State_and_Flags/flags_ghij.md#has_dawn_shard) · `data/maps/amber_fields.json:3116`
+- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 유리 흙 `fallen_sunshard` (살펴보기 성공) → [`has_dawn_shard`](../10_World_State_and_Flags/flags_ghij.md#has_dawn_shard) · `data/maps/amber_fields.json:2537`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 아이템 얻음: 새벽 조각; 아이템 얻음: 새벽 조각 ×1
 - 시뮬레이션에서 켜짐: alt, black, king, leave, seat, solo, talk, x_rite, x_walk
 
@@ -101,7 +101,7 @@ flowchart TD
 조건: 대화 태그 `has_dawn_shard`
 
 - 대화 [marok_camp/truce](../04_Dialogue_Database/marok_camp.md#node-truce) 「사이라가 그랬어요. 경계 안에서 당신을 찾으라고.」 (조건 `ashcloak_truce` 그리고 꺼짐(`ashcloak_allied`)) → [`has_dawn_shard`](../10_World_State_and_Flags/flags_ghij.md#has_dawn_shard) · `data/dialogues/marok_camp.json:52`
-- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 유리 흙 `fallen_sunshard` (살펴보기 성공) → [`has_dawn_shard`](../10_World_State_and_Flags/flags_ghij.md#has_dawn_shard) · `data/maps/amber_fields.json:3116`
+- [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 유리 흙 `fallen_sunshard` (살펴보기 성공) → [`has_dawn_shard`](../10_World_State_and_Flags/flags_ghij.md#has_dawn_shard) · `data/maps/amber_fields.json:2537`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 아이템 얻음: 새벽 조각; 아이템 얻음: 새벽 조각 ×1
 - 시뮬레이션에서 켜짐: alt, black, king, leave, seat, solo, talk, x_rite, x_walk
 
@@ -160,7 +160,15 @@ flowchart TD
 - 대화 [torvan_gate/stayed](../04_Dialogue_Database/torvan_gate.md#node-stayed) — 조건부 대사
 - 대화 [torvan_rine](../04_Dialogue_Database/torvan_rine.md) — 구역 진입 대화 조건(꺼져 있어야 함)
 - 대화 [vesperon_last/q1](../04_Dialogue_Database/vesperon_last.md#node-q1) 선택지 1 — 선택지 조건
-- [캠프](../02_World_and_Maps/camp.md)의 [리네](../03_NPC_Database/rine.md)(`rine`) — 인물·적 등장 조건
+- [숲속 캠프](../02_World_and_Maps/camp.md)의 [리네](../03_NPC_Database/rine_child.md)(`rine`) — 인물·적 등장 조건
+- [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md)의 [리네](../03_NPC_Database/rine_child.md)(`rine`) — 인물·적 등장 조건
+- [재 들판 캠프](../02_World_and_Maps/camp_ash.md)의 [리네](../03_NPC_Database/rine_child.md)(`rine`) — 인물·적 등장 조건
+- [바위 밑 캠프](../02_World_and_Maps/camp_cave.md)의 [리네](../03_NPC_Database/rine_child.md)(`rine`) — 인물·적 등장 조건
+- [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md)의 [리네](../03_NPC_Database/rine_child.md)(`rine`) — 인물·적 등장 조건
+- [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md)의 [리네](../03_NPC_Database/rine_child.md)(`rine`) — 인물·적 등장 조건
+- [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md)의 [리네](../03_NPC_Database/rine_child.md)(`rine`) — 인물·적 등장 조건
+- [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md)의 [리네](../03_NPC_Database/rine_child.md)(`rine`) — 인물·적 등장 조건
+- [눈막이 캠프](../02_World_and_Maps/camp_snow.md)의 [리네](../03_NPC_Database/rine_child.md)(`rine`) — 인물·적 등장 조건
 - [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [토르방 하르크](../03_NPC_Database/torvan.md)(`torvan_waiting`) — 인물·적 등장 조건(꺼져 있어야 함)
 - [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `rine` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
 - [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 장면 인물 `rine_awake` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)

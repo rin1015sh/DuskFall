@@ -15,9 +15,9 @@
 | 대화 선택지 | greet → 4번 「[레오닉] (레오닉이 앞으로 나선다)」<br>leonic → 1번 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 (판정 설득(매력) DC 12 — 성공) |
 | 예상 결과 | leonic_defy 노드에 닿는다: 「레오닉이 모자를 벗습니다. 숨겨 온 뿔이 드러나자 경비병 몇이 눈을 피합니다. 레오닉: 「[stern]경비대. [drop]줄을 푸십시오.[/dr」 |
 | 확인할 월드 상태 | `act1_refugees_saved` 켜짐 |
-| 후속 콘텐츠 | 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 긴 휴식 장면 조건<br>대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 캠프 대화 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 긴 휴식 장면 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 캠프 대화 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 긴 휴식 장면 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 캠프 대화 조건<br>그 밖의 49곳은 깃발 문서에 있다 |
+| 후속 콘텐츠 | 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 긴 휴식 장면 조건<br>대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 캠프 대화 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 긴 휴식 장면 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 캠프 대화 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 긴 휴식 장면 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 캠프 대화 조건<br>그 밖의 57곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | tithe_night 조건과 leonic_defy 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:737`<br>`data/dialogues/tithe_night.json:37` |
+| 원본 | `data/maps/vartan_march.json:228`<br>`data/dialogues/tithe_night.json:37` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [tithe_night](../04_Dialogue_Database/tithe_night.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -34,9 +34,9 @@
 | 대화 선택지 | greet → 1번 「한 명만 골라서 물어봐도 돼요? 가고 싶으냐고.」<br>want → 1번 「그 셈에 당신 이름은 안 들어 있네요.」<br>decide → 1번 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지키는 걸로요.」 (판정 설득(매력) DC 18 — 성공) |
 | 예상 결과 | stand_down 노드에 닿는다: 「오드릭은 줄 선 사람들을 입속으로 세어 나가다가 그만둡니다. 「[stern]…일 년이오. 일 년 안에 다른 길을 가져오시오. 못 가져오면, 그때」 |
 | 확인할 월드 상태 | `act1_refugees_saved` 켜짐 |
-| 후속 콘텐츠 | 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 긴 휴식 장면 조건<br>대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 캠프 대화 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 긴 휴식 장면 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 캠프 대화 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 긴 휴식 장면 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 캠프 대화 조건<br>그 밖의 49곳은 깃발 문서에 있다 |
+| 후속 콘텐츠 | 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 긴 휴식 장면 조건<br>대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 캠프 대화 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 긴 휴식 장면 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 캠프 대화 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 긴 휴식 장면 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 캠프 대화 조건<br>그 밖의 57곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | tithe_night 조건과 stand_down 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:737`<br>`data/dialogues/tithe_night.json:61` |
+| 원본 | `data/maps/vartan_march.json:228`<br>`data/dialogues/tithe_night.json:61` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [tithe_night](../04_Dialogue_Database/tithe_night.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -53,9 +53,9 @@
 | 대화 선택지 | greet → 7번 「그 줄 풀어. 두 번 말 안 해.」 |
 | 예상 결과 | fight 노드에 닿는다: 「「[stern]일 년 치를 여기서 잃을 수는 없소. [b]경비대![/b][/stern]」 오드릭이 뒤로 물러서며 덧붙입니다. 「줄은 다치지 않게」<br>전투가 시작된다 |
 | 확인할 월드 상태 | `act1_refugees_saved` 켜짐 |
-| 후속 콘텐츠 | 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 긴 휴식 장면 조건<br>대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 캠프 대화 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 긴 휴식 장면 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 캠프 대화 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 긴 휴식 장면 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 캠프 대화 조건<br>그 밖의 49곳은 깃발 문서에 있다 |
+| 후속 콘텐츠 | 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 긴 휴식 장면 조건<br>대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 캠프 대화 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 긴 휴식 장면 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 캠프 대화 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 긴 휴식 장면 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 캠프 대화 조건<br>그 밖의 57곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | tithe_night 조건과 fight 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:737`<br>`data/dialogues/tithe_night.json:63` |
+| 원본 | `data/maps/vartan_march.json:228`<br>`data/dialogues/tithe_night.json:63` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [tithe_night](../04_Dialogue_Database/tithe_night.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -74,7 +74,7 @@
 | 확인할 월드 상태 | `act1_refugees_given` 켜짐 |
 | 후속 콘텐츠 | 대화 [abbess_serei/shelter](../04_Dialogue_Database/abbess_serei.md#node-shelter) 선택지 2 — 선택지 조건<br>대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 긴 휴식 장면 조건<br>대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 캠프 대화 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 긴 휴식 장면 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 캠프 대화 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 긴 휴식 장면 조건<br>그 밖의 59곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | tithe_night 조건과 given 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:737`<br>`data/dialogues/tithe_night.json:60` |
+| 원본 | `data/maps/vartan_march.json:228`<br>`data/dialogues/tithe_night.json:60` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [tithe_night](../04_Dialogue_Database/tithe_night.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -93,7 +93,7 @@
 | 확인할 월드 상태 | `act1_odric_blackmailed` 켜짐 |
 | 후속 콘텐츠 | 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 긴 휴식 장면 조건<br>대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 캠프 대화 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 긴 휴식 장면 조건<br>대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 캠프 대화 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 긴 휴식 장면 조건<br>대화 [bond_leonic_2](../04_Dialogue_Database/bond_leonic_2.md) — 캠프 대화 조건<br>그 밖의 51곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | tithe_night 조건과 blackmail 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:737`<br>`data/dialogues/tithe_night.json:62` |
+| 원본 | `data/maps/vartan_march.json:228`<br>`data/dialogues/tithe_night.json:62` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [tithe_night](../04_Dialogue_Database/tithe_night.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -186,7 +186,7 @@
 | 대화 선택지 | greet → 1번 「메라가 안부 전하래요. 죽 남았다고.」<br>mera → 1번 「죽 식기 전에 같이 내려가요.」 (판정 설득(매력) DC 10 — 성공) |
 | 예상 결과 | truce 노드에 닿는다: 「사이라가 제일 먼저 시위를 풉니다. 「[tired]…내려. 다들 내려.[/tired]」 그 말에 바위 위 여기저기서 참았던 숨을 내쉽니다. 「[」 |
 | 확인할 월드 상태 | `ashcloak_truce` 켜짐 |
-| 후속 콘텐츠 | 대화 [ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md) — 시작 노드 갈림(settled)<br>대화 [eve_of_border/greet](../04_Dialogue_Database/eve_of_border.md#node-greet) 선택지 1 — 선택지 조건<br>대화 [kiln_couple](../04_Dialogue_Database/kiln_couple.md) — 시작 노드 갈림(after_truce)<br>대화 [marok_camp/greet](../04_Dialogue_Database/marok_camp.md#node-greet) 선택지 6 — 선택지 조건<br>꺼짐: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/_groups.md#amber_fieldscrater_scout_0)(`crater_scout_0`) — 인물·적 등장 조건<br>[호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/amber_fields__crater_ally_0.md)(`crater_ally_0`) — 인물·적 등장 조건<br>그 밖의 4곳은 깃발 문서에 있다 |
+| 후속 콘텐츠 | 대화 [ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md) — 시작 노드 갈림(settled)<br>대화 [eve_of_border/greet](../04_Dialogue_Database/eve_of_border.md#node-greet) 선택지 1 — 선택지 조건<br>대화 [kiln_couple](../04_Dialogue_Database/kiln_couple.md) — 시작 노드 갈림(after_truce)<br>대화 [marok_camp/greet](../04_Dialogue_Database/marok_camp.md#node-greet) 선택지 6 — 선택지 조건<br>꺼짐: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/_groups.md#amber_fieldscrater_scout_0)(`crater_scout_0`) — 인물·적 등장 조건<br>[호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/amber_fields__crater_ally_0.md)(`crater_ally_0`) — 인물·적 등장 조건<br>그 밖의 12곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | ashcloak_ambush 조건과 truce 노드의 효과를 본다 |
 | 원본 | `data/maps/ember_road.json:562`<br>`data/dialogues/ashcloak_ambush.json:222` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
@@ -245,7 +245,7 @@
 | 확인할 월드 상태 | `house_kept_freed` 켜짐 |
 | 후속 콘텐츠 | 대화 [abbess_serei](../04_Dialogue_Database/abbess_serei.md) — 시작 노드 갈림(after)<br>대화 [fenel_last/line](../04_Dialogue_Database/fenel_last.md#node-line) 선택지 2 — 선택지 조건<br>대화 [house_cook](../04_Dialogue_Database/house_cook.md) — 시작 노드 갈림(freed)<br>대화 [house_doubter](../04_Dialogue_Database/house_doubter.md) — 시작 노드 갈림(freed)<br>대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1 — 선택지 조건<br>꺼짐: 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2 — 선택지 조건<br>그 밖의 50곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | abbess_serei 조건과 freed_peace 노드의 효과를 본다 |
-| 원본 | `data/maps/house_of_evening.json:472`<br>`data/dialogues/abbess_serei.json:53` |
+| 원본 | `data/maps/house_of_evening.json:28`<br>`data/dialogues/abbess_serei.json:53` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [abbess_serei](../04_Dialogue_Database/abbess_serei.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 
@@ -264,7 +264,7 @@
 | 확인할 월드 상태 | `house_kept_freed` 켜짐 |
 | 후속 콘텐츠 | 대화 [abbess_serei](../04_Dialogue_Database/abbess_serei.md) — 시작 노드 갈림(after)<br>대화 [fenel_last/line](../04_Dialogue_Database/fenel_last.md#node-line) 선택지 2 — 선택지 조건<br>대화 [house_cook](../04_Dialogue_Database/house_cook.md) — 시작 노드 갈림(freed)<br>대화 [house_doubter](../04_Dialogue_Database/house_doubter.md) — 시작 노드 갈림(freed)<br>대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1 — 선택지 조건<br>꺼짐: 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2 — 선택지 조건<br>그 밖의 50곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | abbess_serei 조건과 freed_fight 노드의 효과를 본다 |
-| 원본 | `data/maps/house_of_evening.json:472`<br>`data/dialogues/abbess_serei.json:54` |
+| 원본 | `data/maps/house_of_evening.json:28`<br>`data/dialogues/abbess_serei.json:54` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [abbess_serei](../04_Dialogue_Database/abbess_serei.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 
@@ -283,7 +283,7 @@
 | 확인할 월드 상태 | `house_kept_freed` 켜짐 |
 | 후속 콘텐츠 | 대화 [abbess_serei](../04_Dialogue_Database/abbess_serei.md) — 시작 노드 갈림(after)<br>대화 [fenel_last/line](../04_Dialogue_Database/fenel_last.md#node-line) 선택지 2 — 선택지 조건<br>대화 [house_cook](../04_Dialogue_Database/house_cook.md) — 시작 노드 갈림(freed)<br>대화 [house_doubter](../04_Dialogue_Database/house_doubter.md) — 시작 노드 갈림(freed)<br>대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1 — 선택지 조건<br>꺼짐: 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2 — 선택지 조건<br>그 밖의 50곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | abbess_serei 조건과 lamp_broken 노드의 효과를 본다 |
-| 원본 | `data/maps/house_of_evening.json:461`<br>`data/dialogues/abbess_serei.json:60` |
+| 원본 | `data/maps/house_of_evening.json:17`<br>`data/dialogues/abbess_serei.json:60` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [abbess_serei](../04_Dialogue_Database/abbess_serei.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 
@@ -302,7 +302,7 @@
 | 확인할 월드 상태 | `house_protected` 켜짐 |
 | 후속 콘텐츠 | 대화 [abbess_serei](../04_Dialogue_Database/abbess_serei.md) — 시작 노드 갈림(after)<br>대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 4 — 선택지 조건<br>대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1 — 선택지 조건<br>꺼짐: 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2 — 선택지 조건<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_square`) — 인물·적 등장 조건<br>그 밖의 4곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | abbess_serei 조건과 protected 노드의 효과를 본다 |
-| 원본 | `data/maps/house_of_evening.json:472`<br>`data/dialogues/abbess_serei.json:55` |
+| 원본 | `data/maps/house_of_evening.json:28`<br>`data/dialogues/abbess_serei.json:55` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [abbess_serei](../04_Dialogue_Database/abbess_serei.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 
@@ -321,7 +321,7 @@
 | 확인할 월드 상태 | `house_seized` 켜짐 |
 | 후속 콘텐츠 | 대화 [abbess_serei](../04_Dialogue_Database/abbess_serei.md) — 시작 노드 갈림(after)<br>대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 6 — 선택지 조건<br>대화 [camp_torvan_act2/greet](../04_Dialogue_Database/camp_torvan_act2.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1 — 선택지 조건<br>꺼짐: 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2 — 선택지 조건<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_square`) — 인물·적 등장 조건<br>그 밖의 4곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | abbess_serei 조건과 seized 노드의 효과를 본다 |
-| 원본 | `data/maps/house_of_evening.json:472`<br>`data/dialogues/abbess_serei.json:56` |
+| 원본 | `data/maps/house_of_evening.json:28`<br>`data/dialogues/abbess_serei.json:56` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [abbess_serei](../04_Dialogue_Database/abbess_serei.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 
@@ -340,7 +340,7 @@
 | 확인할 월드 상태 | `house_seized` 켜짐 |
 | 후속 콘텐츠 | 대화 [abbess_serei](../04_Dialogue_Database/abbess_serei.md) — 시작 노드 갈림(after)<br>대화 [calledan_factions/greet](../04_Dialogue_Database/calledan_factions.md#node-greet) 선택지 6 — 선택지 조건<br>대화 [camp_torvan_act2/greet](../04_Dialogue_Database/camp_torvan_act2.md#node-greet) 선택지 5 — 선택지 조건<br>대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 1 — 선택지 조건<br>꺼짐: 대화 [orel_letters/greet](../04_Dialogue_Database/orel_letters.md#node-greet) 선택지 2 — 선택지 조건<br>[왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_square`) — 인물·적 등장 조건<br>그 밖의 4곳은 깃발 문서에 있다 |
 | 실패 시 확인할 사항 | abbess_serei 조건과 seize_fight 노드의 효과를 본다 |
-| 원본 | `data/maps/house_of_evening.json:472`<br>`data/dialogues/abbess_serei.json:57` |
+| 원본 | `data/maps/house_of_evening.json:28`<br>`data/dialogues/abbess_serei.json:57` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [abbess_serei](../04_Dialogue_Database/abbess_serei.md), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 
@@ -578,7 +578,7 @@
 | --- | --- |
 | 테스트 ID | DB-031 |
 | 목적 | 첫 꿈의 표식: mark_spread_1 |
-| 시작 조건 | 캠프 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `dream1_seen` |
+| 시작 조건 | 숲속 캠프 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `dream1_seen` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 긴 휴식 · 우선순위 10. |
@@ -589,7 +589,7 @@
 | 실패 시 확인할 사항 | dream_garden_1 조건과 accept 노드의 효과를 본다 |
 | 원본 | `data/dialogues/dream_garden_1.json:5`<br>`data/dialogues/dream_garden_1.json:157` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
-| 관련 문서 | [dream_garden_1](../04_Dialogue_Database/dream_garden_1.md), [캠프](../02_World_and_Maps/camp.md) |
+| 관련 문서 | [dream_garden_1](../04_Dialogue_Database/dream_garden_1.md), [숲속 캠프](../02_World_and_Maps/camp.md) |
 
 ## DB-032 첫 꿈의 표식: mark_refused_1
 
@@ -597,7 +597,7 @@
 | --- | --- |
 | 테스트 ID | DB-032 |
 | 목적 | 첫 꿈의 표식: mark_refused_1 |
-| 시작 조건 | 캠프 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `dream1_seen` |
+| 시작 조건 | 숲속 캠프 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `dream1_seen` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 긴 휴식 · 우선순위 10. |
@@ -608,7 +608,7 @@
 | 실패 시 확인할 사항 | dream_garden_1 조건과 refuse 노드의 효과를 본다 |
 | 원본 | `data/dialogues/dream_garden_1.json:5`<br>`data/dialogues/dream_garden_1.json:175` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
-| 관련 문서 | [dream_garden_1](../04_Dialogue_Database/dream_garden_1.md), [캠프](../02_World_and_Maps/camp.md) |
+| 관련 문서 | [dream_garden_1](../04_Dialogue_Database/dream_garden_1.md), [숲속 캠프](../02_World_and_Maps/camp.md) |
 
 ## DB-033 셋째 꿈의 표식: mark_spread_2
 
@@ -616,7 +616,7 @@
 | --- | --- |
 | 테스트 ID | DB-033 |
 | 목적 | 셋째 꿈의 표식: mark_spread_2 |
-| 시작 조건 | 캠프 · 켜져 있어야 할 깃발: `act2_started`, `house_truth_seen` · 꺼져 있어야 할 깃발: `dream3_seen` |
+| 시작 조건 | 숲속 캠프 · 켜져 있어야 할 깃발: `act2_started`, `house_truth_seen` · 꺼져 있어야 할 깃발: `dream3_seen` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=act2_started,house_truth_seen --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 긴 휴식 · 우선순위 40. |
@@ -627,7 +627,7 @@
 | 실패 시 확인할 사항 | dream_garden_3 조건과 accept 노드의 효과를 본다 |
 | 원본 | `data/dialogues/dream_garden_3.json:5`<br>`data/dialogues/dream_garden_3.json:77` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
-| 관련 문서 | [dream_garden_3](../04_Dialogue_Database/dream_garden_3.md), [캠프](../02_World_and_Maps/camp.md) |
+| 관련 문서 | [dream_garden_3](../04_Dialogue_Database/dream_garden_3.md), [숲속 캠프](../02_World_and_Maps/camp.md) |
 
 ## DB-034 셋째 꿈의 표식: mark_refused_2
 
@@ -635,7 +635,7 @@
 | --- | --- |
 | 테스트 ID | DB-034 |
 | 목적 | 셋째 꿈의 표식: mark_refused_2 |
-| 시작 조건 | 캠프 · 켜져 있어야 할 깃발: `act2_started`, `house_truth_seen` · 꺼져 있어야 할 깃발: `dream3_seen` |
+| 시작 조건 | 숲속 캠프 · 켜져 있어야 할 깃발: `act2_started`, `house_truth_seen` · 꺼져 있어야 할 깃발: `dream3_seen` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=act2_started,house_truth_seen --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 긴 휴식 · 우선순위 40. |
@@ -646,7 +646,7 @@
 | 실패 시 확인할 사항 | dream_garden_3 조건과 refuse 노드의 효과를 본다 |
 | 원본 | `data/dialogues/dream_garden_3.json:5`<br>`data/dialogues/dream_garden_3.json:91` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
-| 관련 문서 | [dream_garden_3](../04_Dialogue_Database/dream_garden_3.md), [캠프](../02_World_and_Maps/camp.md) |
+| 관련 문서 | [dream_garden_3](../04_Dialogue_Database/dream_garden_3.md), [숲속 캠프](../02_World_and_Maps/camp.md) |
 
 ## DB-035 넷째 꿈의 표식: mark_spread_3
 
@@ -654,7 +654,7 @@
 | --- | --- |
 | 테스트 ID | DB-035 |
 | 목적 | 넷째 꿈의 표식: mark_spread_3 |
-| 시작 조건 | 캠프 · 켜져 있어야 할 깃발: `act3_started` · 꺼져 있어야 할 깃발: `dream4_seen` |
+| 시작 조건 | 숲속 캠프 · 켜져 있어야 할 깃발: `act3_started` · 꺼져 있어야 할 깃발: `dream4_seen` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=act3_started --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 긴 휴식 · 우선순위 80. |
@@ -665,7 +665,7 @@
 | 실패 시 확인할 사항 | dream_garden_4 조건과 accept 노드의 효과를 본다 |
 | 원본 | `data/dialogues/dream_garden_4.json:5`<br>`data/dialogues/dream_garden_4.json:66` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
-| 관련 문서 | [dream_garden_4](../04_Dialogue_Database/dream_garden_4.md), [캠프](../02_World_and_Maps/camp.md) |
+| 관련 문서 | [dream_garden_4](../04_Dialogue_Database/dream_garden_4.md), [숲속 캠프](../02_World_and_Maps/camp.md) |
 
 ## DB-036 넷째 꿈의 표식: mark_refused_3
 
@@ -673,7 +673,7 @@
 | --- | --- |
 | 테스트 ID | DB-036 |
 | 목적 | 넷째 꿈의 표식: mark_refused_3 |
-| 시작 조건 | 캠프 · 켜져 있어야 할 깃발: `act3_started` · 꺼져 있어야 할 깃발: `dream4_seen` |
+| 시작 조건 | 숲속 캠프 · 켜져 있어야 할 깃발: `act3_started` · 꺼져 있어야 할 깃발: `dream4_seen` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=act3_started --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 긴 휴식 · 우선순위 80. |
@@ -684,7 +684,7 @@
 | 실패 시 확인할 사항 | dream_garden_4 조건과 refuse 노드의 효과를 본다 |
 | 원본 | `data/dialogues/dream_garden_4.json:5`<br>`data/dialogues/dream_garden_4.json:80` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
-| 관련 문서 | [dream_garden_4](../04_Dialogue_Database/dream_garden_4.md), [캠프](../02_World_and_Maps/camp.md) |
+| 관련 문서 | [dream_garden_4](../04_Dialogue_Database/dream_garden_4.md), [숲속 캠프](../02_World_and_Maps/camp.md) |
 
 ## DB-037 칼레단 광장의 편: act3_with_ashcloak
 
@@ -910,7 +910,7 @@
 | 확인할 월드 상태 | `isern_reversed_calc` 켜짐 |
 | 후속 콘텐츠 | 꺼짐: 대화 [isern_maren](../04_Dialogue_Database/isern_maren.md) — 구역 진입 대화 조건<br>대화 [last_bell/greet](../04_Dialogue_Database/last_bell.md#node-greet) 선택지 6 — 선택지 조건 |
 | 실패 시 확인할 사항 | isern_maren 조건과 reversed 노드의 효과를 본다 |
-| 원본 | `data/maps/gnomon.json:837`<br>`data/dialogues/isern_maren.json:170` |
+| 원본 | `data/maps/gnomon.json:861`<br>`data/dialogues/isern_maren.json:170` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [isern_maren](../04_Dialogue_Database/isern_maren.md), [해시계탑](../02_World_and_Maps/gnomon.md) |
 
@@ -929,7 +929,7 @@
 | 확인할 월드 상태 | `isern_took_heir` 켜짐 |
 | 후속 콘텐츠 | 꺼짐: 대화 [isern_maren](../04_Dialogue_Database/isern_maren.md) — 구역 진입 대화 조건<br>대화 [isern_maren](../04_Dialogue_Database/isern_maren.md) — 시작 노드 갈림(after_heir)<br>에필로그 `isern/isern_6` — 에필로그 장면<br>에필로그 `isern/isern_7` — 에필로그 장면<br>꺼짐: 에필로그 `love_isern` — 에필로그 묶음 love_isern |
 | 실패 시 확인할 사항 | isern_maren 조건과 heir 노드의 효과를 본다 |
-| 원본 | `data/maps/gnomon.json:837`<br>`data/dialogues/isern_maren.json:201` |
+| 원본 | `data/maps/gnomon.json:861`<br>`data/dialogues/isern_maren.json:201` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [isern_maren](../04_Dialogue_Database/isern_maren.md), [해시계탑](../02_World_and_Maps/gnomon.md) |
 
@@ -948,7 +948,7 @@
 | 확인할 월드 상태 | `isern_fled_with_maren` 켜짐 |
 | 후속 콘텐츠 | 꺼짐: 대화 [isern_maren](../04_Dialogue_Database/isern_maren.md) — 구역 진입 대화 조건<br>에필로그 `isern/isern_8` — 에필로그 장면<br>꺼짐: 에필로그 `love_isern` — 에필로그 묶음 love_isern |
 | 실패 시 확인할 사항 | isern_maren 조건과 fled 노드의 효과를 본다 |
-| 원본 | `data/maps/gnomon.json:837`<br>`data/dialogues/isern_maren.json:216` |
+| 원본 | `data/maps/gnomon.json:861`<br>`data/dialogues/isern_maren.json:216` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [isern_maren](../04_Dialogue_Database/isern_maren.md), [해시계탑](../02_World_and_Maps/gnomon.md) |
 

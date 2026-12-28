@@ -3,7 +3,15 @@ amber_fields,호박 평원,The Amber Fields,2막,구현 완료,283,140,6.0,30,46
 amber_garden,호박 정원,The Amber Garden,2막,구현 완료,66,50,8.0,7,0,6,7,16,2,0,0,1,1,1,2,8,alt black dead fight king leave seat solo talk x_erase x_rite x_walk,data/maps/amber_garden.json
 ashbrook_vale,잿개울 골짜기,Ashbrook Vale,1막,구현 완료,254,140,2.0,14,20,25,0,27,35,5,0,3,2,26,3,67,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/ashbrook_vale.json
 calledan,왕도 칼레단,"Calledan, the Royal City",3막,구현 완료,298,140,10.0,54,67,34,118,51,57,2,0,13,4,59,2,138,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/calledan.json
-camp,캠프,Camp,공용,구현 완료,12,9,,1,5,0,0,0,0,0,0,0,1,5,0,7,,data/maps/camp.json
+camp,숲속 캠프,Forest Camp,공용,구현 완료,50,38,,1,5,0,0,0,0,0,0,0,1,5,0,7,,data/maps/camp.json
+camp_amber,밀밭 가 캠프,Wheatfield Camp,공용,구현 완료,50,38,,1,5,0,0,0,0,0,0,0,1,5,0,0,,data/maps/camp_amber.json
+camp_ash,재 들판 캠프,Ashfield Camp,공용,구현 완료,50,38,,1,5,0,0,0,0,0,0,0,1,5,0,0,,data/maps/camp_ash.json
+camp_cave,바위 밑 캠프,Camp under the Rock,공용,구현 완료,50,38,,1,5,0,0,0,0,0,0,0,1,5,0,0,,data/maps/camp_cave.json
+camp_city,성문 밖 여인숙 마당,Inn Yard by the City Gate,공용,구현 완료,95,38,,3,5,0,0,0,0,0,0,0,1,5,0,0,,data/maps/camp_city.json
+camp_crag,옛 단 위의 캠프,Camp on the Old Terrace,공용,구현 완료,50,38,,1,5,0,0,0,0,0,0,0,1,5,0,0,,data/maps/camp_crag.json
+camp_march,무너진 담 밑 캠프,Camp under the Broken Wall,공용,구현 완료,50,38,,1,5,0,0,0,0,0,0,0,1,5,0,0,,data/maps/camp_march.json
+camp_marsh,갈대섬 캠프,Reed Island Camp,공용,구현 완료,50,38,,1,5,0,0,0,0,0,0,0,1,5,0,0,,data/maps/camp_marsh.json
+camp_snow,눈막이 캠프,Snowbreak Camp,공용,구현 완료,50,38,,1,5,0,0,0,0,0,0,0,1,5,0,0,,data/maps/camp_snow.json
 charcoal_wood,숯굽는 숲,Charcoal Wood,곁가지 지역,구현 완료,132,54,4.0,8,15,7,7,8,13,0,0,3,1,14,1,45,side side_fight,data/maps/charcoal_wood.json
 drowned_bells,종골,Bellhollow,곁가지 지역,구현 완료,219,84,3.0,27,15,12,11,22,31,0,0,8,1,14,1,42,side side_fight,data/maps/drowned_bells.json
 ember_road,언덕길,The Hill Road,1막,구현 완료,162,80,3.0,7,4,13,0,16,19,4,0,5,4,6,2,40,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/ember_road.json
@@ -30,5 +38,5 @@ sunless_trial,해 없는 시험,The Sunless Trial,곁가지 지역,구현 완료
 terrain_presets_demo,지형 프리셋 모음,Terrain Preset Gallery,개발·시범(본편과 이어지지 않음),사용되지 않음,40,26,,0,0,0,0,0,0,0,0,0,0,0,0,0,,data/maps/terrain_presets_demo.json
 test_arena,시험 동굴,Test Cave,개발·시범(본편과 이어지지 않음),사용되지 않음,16,12,,1,0,1,0,1,2,1,0,0,0,1,0,3,,data/maps/test_arena.json
 tithe_cells,초소 지하 감방,The Cells Below the Watch,1막,구현 완료,107,35,1.0,10,8,8,0,4,21,0,0,0,1,6,1,50,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/tithe_cells.json
-vartan_march,바르탄 영지,The Vartan March,1막,구현 완료,287,140,4.0,20,51,8,0,20,34,2,1,8,2,47,3,69,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/vartan_march.json
-vartan_swallowed,"바르탄, 먹힌 뒤","Vartan, After",곁가지 지역,구현 완료,287,140,8.0,13,1,10,19,13,13,0,1,8,1,2,0,15,,data/maps/vartan_swallowed.json
+vartan_march,바르탄 영지,The Vartan March,1막,구현 완료,287,140,4.0,20,51,8,0,24,37,2,1,8,2,47,3,70,alt black dead fight king leave min min_fight seat side side_fight solo talk x_erase x_rite x_walk,data/maps/vartan_march.json
+vartan_swallowed,"바르탄, 먹힌 뒤","Vartan, After",곁가지 지역,구현 완료,287,140,8.0,13,1,10,19,17,16,0,1,8,1,2,0,17,,data/maps/vartan_swallowed.json

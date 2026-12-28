@@ -311,7 +311,7 @@
  "zones": [],
  "objects": [],
  "spawns": [
-  {"id": "rine", "cell": [22, 23], "monster": "commoner", "team": "neutral", "facing": [0, 1], "name": {"ko": "리네", "en": "Rine"}, "dialogue": "rine_camp", "look": {"skin": "#e0b088", "hair": "#8a5a30", "tunic": "#b8564a", "weapon": "", "scale": 0.66}, "when": ["torvan_daughter_woken", "!torvan_left"]},
+  {"id": "rine", "cell": [22, 23], "monster": "commoner", "team": "neutral", "facing": [0, 1], "name": {"ko": "리네", "en": "Rine"}, "dialogue": "rine_camp", "look": {"skin": "#e0b088", "hair": "#8a5a30", "tunic": "#b8564a", "weapon": "", "scale": 0.66}, "when": ["torvan_daughter_woken", "!torvan_left"], "story_id": "rine_child"},
   {"id": "camp_keeper", "cell": [30, 19], "team": "neutral", "facing": [-1, 0], "dialogue": "camp_keeper", "monster": "bandit_captain"},
   {"id": "sayra", "cell": [36, 20], "team": "neutral", "facing": [-1, 0], "dialogue": "recruit_sayra", "companion": {"class": "ranger", "build": {"species": "half_elf", "lineage": "half_elf_wood", "background": "urchin", "skills": ["perception", "survival", "athletics"]}, "name": {"ko": "사이라 벨", "en": "Sayra Bell"}}, "when": ["act1_refugees_saved", "ashcloak_truce"]},
   {"id": "iren", "cell": [13, 21], "team": "neutral", "facing": [1, 0], "dialogue": "recruit_iren_camp", "companion": {"class": "paladin", "build": {"species": "astran", "astral_knowledge": "cha", "background": "outlander", "skills": ["insight", "religion"]}, "name": {"ko": "이렌 콜", "en": "Sir Iren Kol"}}, "when": ["iren_let_one_go|iren_convoy_complete", "!iren_went_home"]},

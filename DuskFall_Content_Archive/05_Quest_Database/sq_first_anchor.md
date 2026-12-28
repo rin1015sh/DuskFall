@@ -107,7 +107,7 @@ flowchart TD
 
 조건: 깃발 `dead_teven`
 
-- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [테반 루크](../03_NPC_Database/teven.md)(`teven`) (조건 꺼짐(`first_anchor_cut`) 그리고 꺼짐(`seventh_anchor_cut`); `teven` 죽음) → [`dead_teven`](../10_World_State_and_Flags/flags_def.md#dead_teven) · `data/maps/calledan.json:1110`
+- [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [테반 루크](../03_NPC_Database/teven.md)(`teven`) (조건 꺼짐(`first_anchor_cut`) 그리고 꺼짐(`seventh_anchor_cut`); `teven` 죽음) → [`dead_teven`](../10_World_State_and_Flags/flags_def.md#dead_teven) · `data/maps/calledan.json:11`
 
 ## 닫히는 조건
 

@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [한낮 수도원](../02_World_and_Maps/noonhold.md) | (이름 없는 구역 `noon_dorm`) > 수사 숙사 | 172,7 | `dorm_monk` | 중립 | 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`nh_monks_told`) | [nh_monk](../04_Dialogue_Database/nh_monk.md) | `data/maps/noonhold.json:247` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md) | (이름 없는 구역 `noon_dorm`) > 수사 숙사 | 172,7 | `dorm_monk` | 중립 | 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`nh_monks_told`) | [nh_monk](../04_Dialogue_Database/nh_monk.md) | `data/maps/noonhold.json:45` |
 
 겉모습: 인형 설정 `{"accent": "#f0e0a8", "accent2": "#a8742a", "outfit_parts": ["stole"], "tunic": "#d8c48a"}` · 그림 `res://assets/actors/monsters/coffin_bearer.webp`
 

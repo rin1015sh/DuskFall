@@ -1,6 +1,6 @@
 # 월드와 맵
 
-맵 33개(본편 27, 이어지지 않는 개발·시범 맵 6), 안의 장소 419곳.
+맵 41개(본편 35, 이어지지 않는 개발·시범 맵 6), 안의 장소 429곳.
 
 파일: [maps.json](maps.json) · [maps.csv](maps.csv) · [places.csv](places.csv) · [map_contents.csv](map_contents.csv)
 
@@ -47,7 +47,15 @@ flowchart LR
     vartan_swallowed["바르탄, 먹힌 뒤"]
   end
   subgraph g4["공용"]
-    camp["캠프"]
+    camp["숲속 캠프"]
+    camp_amber["밀밭 가 캠프"]
+    camp_march["무너진 담 밑 캠프"]
+    camp_snow["눈막이 캠프"]
+    camp_crag["옛 단 위의 캠프"]
+    camp_ash["재 들판 캠프"]
+    camp_marsh["갈대섬 캠프"]
+    camp_city["성문 밖 여인숙 마당"]
+    camp_cave["바위 밑 캠프"]
   end
   amber_fields -. "dream3_seen" .-> amber_garden
   amber_fields <--> olune_sanctum
@@ -88,7 +96,7 @@ flowchart LR
 | [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) | 1.0 | 10 | 8 | 8 | 4 | 21 | 0 | 6 | 1 | 구현 완료 |
 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 2.0 | 14 | 20 | 25 | 27 | 35 | 5 | 26 | 3 | 구현 완료 |
 | [언덕길](../02_World_and_Maps/ember_road.md) | 3.0 | 7 | 4 | 13 | 16 | 19 | 4 | 6 | 2 | 구현 완료 |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 4.0 | 20 | 51 | 8 | 20 | 34 | 2 | 47 | 3 | 구현 완료 |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 4.0 | 20 | 51 | 8 | 24 | 37 | 2 | 47 | 3 | 구현 완료 |
 
 ## 2막
 
@@ -125,13 +133,21 @@ flowchart LR
 | [이름의 서고](../02_World_and_Maps/name_library.md) | 11.0 | 8 | 6 | 3 | 6 | 9 | 0 | 9 | 1 | 구현 완료 |
 | [해 없는 시험](../02_World_and_Maps/sunless_trial.md) | 8.0 | 8 | 1 | 0 | 4 | 10 | 0 | 2 | 0 | 구현 완료 |
 | [기억의 투기장](../02_World_and_Maps/memory_arena.md) | 12.0 | 2 | 1 | 9 | 2 | 1 | 0 | 1 | 1 | 구현 완료 |
-| [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) | 8.0 | 13 | 1 | 10 | 13 | 13 | 0 | 2 | 0 | 구현 완료 |
+| [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) | 8.0 | 13 | 1 | 10 | 17 | 16 | 0 | 2 | 0 | 구현 완료 |
 
 ## 공용
 
 | 맵 | 레벨 | 장소 | 인물 | 적 | 살펴보기 | 장치·상자 | 함정 | 대화 | 컷신 | 상태 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [캠프](../02_World_and_Maps/camp.md) | — | 1 | 5 | 0 | 0 | 0 | 0 | 5 | 0 | 구현 완료 |
+| [숲속 캠프](../02_World_and_Maps/camp.md) | — | 1 | 5 | 0 | 0 | 0 | 0 | 5 | 0 | 구현 완료 |
+| [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md) | — | 1 | 5 | 0 | 0 | 0 | 0 | 5 | 0 | 구현 완료 |
+| [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md) | — | 1 | 5 | 0 | 0 | 0 | 0 | 5 | 0 | 구현 완료 |
+| [눈막이 캠프](../02_World_and_Maps/camp_snow.md) | — | 1 | 5 | 0 | 0 | 0 | 0 | 5 | 0 | 구현 완료 |
+| [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md) | — | 1 | 5 | 0 | 0 | 0 | 0 | 5 | 0 | 구현 완료 |
+| [재 들판 캠프](../02_World_and_Maps/camp_ash.md) | — | 1 | 5 | 0 | 0 | 0 | 0 | 5 | 0 | 구현 완료 |
+| [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md) | — | 1 | 5 | 0 | 0 | 0 | 0 | 5 | 0 | 구현 완료 |
+| [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md) | — | 3 | 5 | 0 | 0 | 0 | 0 | 5 | 0 | 구현 완료 |
+| [바위 밑 캠프](../02_World_and_Maps/camp_cave.md) | — | 1 | 5 | 0 | 0 | 0 | 0 | 5 | 0 | 구현 완료 |
 
 ## 개발·시범(본편과 이어지지 않음)
 

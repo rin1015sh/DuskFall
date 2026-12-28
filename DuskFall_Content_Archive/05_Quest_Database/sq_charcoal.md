@@ -110,7 +110,7 @@ flowchart TD
 
 **대화 태그 `cw_sled_seen`**
 
-- [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 숯 부스러기가 떨어진 길 `charcoal_track_sign` (살펴보기 성공) · `data/maps/ember_road.json:1247`
+- [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 숯 부스러기가 떨어진 길 `charcoal_track_sign` (살펴보기 성공) · `data/maps/ember_road.json:1014`
 
 **`cw_met`**
 
@@ -157,7 +157,7 @@ flowchart TD
 
 조건: 대화 태그 `cw_sled_seen`
 
-- [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 숯 부스러기가 떨어진 길 `charcoal_track_sign` (살펴보기 성공) → [`cw_sled_seen`](../10_World_State_and_Flags/flags_abc.md#cw_sled_seen) · `data/maps/ember_road.json:1247`
+- [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 숯 부스러기가 떨어진 길 `charcoal_track_sign` (살펴보기 성공) → [`cw_sled_seen`](../10_World_State_and_Flags/flags_abc.md#cw_sled_seen) · `data/maps/ember_road.json:1014`
 
 ### mago
 

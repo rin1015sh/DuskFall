@@ -26,7 +26,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `inn_common`) > 여관 '느린 해' | 19,113 | `inn_elder` | 중립 | `house_kept_freed` | [calledan_awakened](../04_Dialogue_Database/calledan_awakened.md) | `data/maps/calledan.json:794` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | (이름 없는 구역 `inn_common`) > 여관 '느린 해' | 19,113 | `inn_elder` | 중립 | `house_kept_freed` | [calledan_awakened](../04_Dialogue_Database/calledan_awakened.md) | `data/maps/calledan.json:11` |
 
 겉모습: 인형 설정 `{"hair": "#d8d4c8", "skin": "#d0a888", "tunic": "#7a7468", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

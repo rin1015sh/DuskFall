@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)에게 말 걸기(칸 139,63) | 꺼짐(`dead_odric`) | `data/maps/calledan.json:3549` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)에게 말 걸기(칸 139,63) | 꺼짐(`dead_odric`) | `data/maps/calledan.json:301` |
 
 ## 시작 노드
 

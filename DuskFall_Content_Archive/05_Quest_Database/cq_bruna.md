@@ -246,7 +246,7 @@ flowchart TD
 
 조건: 깃발 `dead_bruna_foe`
 
-- [해시계탑](../02_World_and_Maps/gnomon.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)(`high_priest_bruna`) (조건 `bruna_voice_embraced`; `high_priest_bruna` 죽음) → [`dead_bruna_foe`](../10_World_State_and_Flags/flags_def.md#dead_bruna_foe) · `data/maps/gnomon.json:621`
+- [해시계탑](../02_World_and_Maps/gnomon.md)의 [브루나 오스케](../03_NPC_Database/bruna.md)(`high_priest_bruna`) (조건 `bruna_voice_embraced`; `high_priest_bruna` 죽음) → [`dead_bruna_foe`](../10_World_State_and_Flags/flags_def.md#dead_bruna_foe) · `data/maps/gnomon.json:639`
 
 ## 닫히는 조건
 

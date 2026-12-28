@@ -55,7 +55,7 @@ class Reach:
 
     def _global(self):
         db = self.db
-        camp = 'camp' in self.maps
+        camp = any(m.startswith('camp') for m in self.maps)
         for i, d in db.dlg.items():
             if i in self.dlg:
                 self._dialogue(i)
@@ -82,6 +82,8 @@ class Reach:
             for g in GATE_DAYS:
                 if g['after'] == i and 'gate_day_done' in self.flags:
                     why = '「문을 닫은 날」이 끝난 뒤'
+            if i == 'camp_party':
+                why = '캠프에서 동료를 들이거나 쉬게 할 때의 대답(camp_party.gd)'
             if i in ('law_confront', 'law_body'):
                 why = '범죄 추궁(law.gd DIALOGUE)'
             if i in ('pick_blackmail', 'pick_recruit', 'pick_fear'):
@@ -152,6 +154,8 @@ class Reach:
         if any(e.get('once', True) for e in (d['on_enter'] if isinstance(d.get('on_enter'), list) else [d['on_enter']] if d.get('on_enter') else [])) or 'on_flags' in d:
             self.put(self.flags, 'seen_' + i, '대화 ' + i)
         todo = [d['start']] + [s['node'] for s in d.get('starts', []) if self.ok(s['requires'])]
+        if i == 'camp_party':  # 엔진이 join_<이름>·rest_<이름>을 고른다
+            todo += list(N)
         seen = set()
         while todo:
             n = todo.pop()
@@ -187,7 +191,7 @@ class Reach:
             if self.ok(t.get('when')):
                 self.put(self.maps, t['to'], '맵 이동 칸 %s' % m)
         if m not in ('sandbox', 'test_arena'):
-            self.put(self.maps, 'camp', '캠프(긴 휴식)')
+            self.put(self.maps, d.get('camp_map', 'camp'), '캠프(긴 휴식)')
         for s in d.get('spawns', []):
             if not self.ok(s.get('when')):
                 continue

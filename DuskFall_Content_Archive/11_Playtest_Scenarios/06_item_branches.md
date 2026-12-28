@@ -17,7 +17,7 @@
 | 확인할 월드 상태 | 소지품에서 치유 물약 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `ashcloak_armory` 호박 평원 물체·장치 `ashcloak_armory`; 품·시체 — 재망토 기사 `ashcloak_camp_2` 호박 평원의 재망토 기사(`ashcloak_camp_2`); 품·시체 — 재망토 기사 `ashcloak_camp_3` 호박 평원의 재망토 기사(`ashcloak_camp_3`) |
 | 실패 시 확인할 사항 | hada_march 조건과 seal 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:549`<br>`data/dialogues/hada_march.json:14` |
+| 원본 | `data/maps/vartan_march.json:40`<br>`data/dialogues/hada_march.json:14` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [hada_march](../04_Dialogue_Database/hada_march.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -55,7 +55,7 @@
 | 확인할 월드 상태 | 소지품에서 보급 꾸러미 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 시체 — 저녁의 집 수사 `rr_house_3` 호박 평원의 저녁의 집 수사(`rr_house_3`); 증원 시체 — 재망토 고참 기사(조우 `af_ashcloak_hunt`) 조우 `af_ashcloak_hunt`; 물체·상자 `arbor_chest` 호박 정원 물체·장치 `arbor_chest` |
 | 실패 시 확인할 사항 | calledan_halda 조건과 greet 노드의 효과를 본다 |
-| 원본 | `data/maps/calledan.json:3816`<br>`data/dialogues/calledan_halda.json:13` |
+| 원본 | `data/maps/calledan.json:568`<br>`data/dialogues/calledan_halda.json:13` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [calledan_halda](../04_Dialogue_Database/calledan_halda.md), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -549,7 +549,7 @@
 | 확인할 월드 상태 | 칸이 열린다 |
 | 후속 콘텐츠 | 얻는 곳: 품·시체 — 졸린 간수 `gaoler` 초소 지하 감방의 졸린 간수(`gaoler`); 대화 `tc_gaoler` 노드 `fooled` 대화 tc_gaoler/fooled |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock.key`를 본다 |
-| 원본 | `data/maps/tithe_cells.json:467` |
+| 원본 | `data/maps/tithe_cells.json:394` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [간수의 열쇠 꾸러미](../07_Item_and_Equipment_Database/item_misc.md#tc_ring), [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) |
 
@@ -568,7 +568,7 @@
 | 확인할 월드 상태 | 칸이 열린다 |
 | 후속 콘텐츠 | 얻는 곳: 품·시체 — 졸린 간수 `gaoler` 초소 지하 감방의 졸린 간수(`gaoler`); 대화 `tc_gaoler` 노드 `fooled` 대화 tc_gaoler/fooled |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock.key`를 본다 |
-| 원본 | `data/maps/tithe_cells.json:498` |
+| 원본 | `data/maps/tithe_cells.json:425` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [간수의 열쇠 꾸러미](../07_Item_and_Equipment_Database/item_misc.md#tc_ring), [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) |
 
@@ -606,7 +606,7 @@
 | 확인할 월드 상태 | 소지품에서 새벽 조각 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 살펴보기 「유리 흙」 성공 호박 평원 살펴보기 유리 흙 `fallen_sunshard`; 대화 `marok_camp` 노드 `truce` 대화 marok_camp/truce |
 | 실패 시 확인할 사항 | torvan_rine_alone 조건과 shard 노드의 효과를 본다 |
-| 원본 | `data/maps/seventh_gate.json:915`<br>`data/dialogues/torvan_rine_alone.json:66` |
+| 원본 | `data/maps/seventh_gate.json:847`<br>`data/dialogues/torvan_rine_alone.json:66` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [torvan_rine_alone](../04_Dialogue_Database/torvan_rine_alone.md), [일곱째 관문](../02_World_and_Maps/seventh_gate.md) |
 
@@ -901,7 +901,7 @@
 | --- | --- |
 | 테스트 ID | IT-048 |
 | 목적 | 봉한 상자을(를) 지니고 있을 때 |
-| 시작 조건 | 캠프 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `bx_night` |
+| 시작 조건 | 숲속 캠프 · 켜져 있어야 할 깃발: 없음 · 꺼져 있어야 할 깃발: `bx_night` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --debug=1 --give=sealed_box` |
 | 필요한 캐릭터·아이템 | 봉한 상자<br>[소지품: sealed_box] |
 | 행동 | 긴 휴식 · 우선순위 35. |
@@ -912,7 +912,7 @@
 | 실패 시 확인할 사항 | sq_box_night 조건과 open 노드의 효과를 본다 |
 | 원본 | `data/dialogues/sq_box_night.json:5`<br>`data/dialogues/sq_box_night.json:11` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
-| 관련 문서 | [sq_box_night](../04_Dialogue_Database/sq_box_night.md), [캠프](../02_World_and_Maps/camp.md) |
+| 관련 문서 | [sq_box_night](../04_Dialogue_Database/sq_box_night.md), [숲속 캠프](../02_World_and_Maps/camp.md) |
 
 ## IT-049 봉한 상자을(를) 지니고 있을 때
 
@@ -948,7 +948,7 @@
 | 확인할 월드 상태 | 소지품에서 봉한 상자 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `sq_rund` 노드 `take` 대화 sq_rund/take |
 | 실패 시 확인할 사항 | sq_feren 조건과 greet 노드의 효과를 본다 |
-| 원본 | `data/maps/calledan.json:639`<br>`data/dialogues/sq_feren.json:10` |
+| 원본 | `data/maps/calledan.json:11`<br>`data/dialogues/sq_feren.json:10` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_feren](../04_Dialogue_Database/sq_feren.md), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -1100,7 +1100,7 @@
 | 확인할 월드 상태 | 소지품에서 오데트의 가느다란 반지 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 대화 `sq_odette` 노드 `own` 대화 sq_odette/own; 대화 `sq_odette` 노드 `told` 대화 sq_odette/told; 대화 `sq_odette` 노드 `pay` 대화 sq_odette/pay |
 | 실패 시 확인할 사항 | sq_feren 조건과 greet 노드의 효과를 본다 |
-| 원본 | `data/maps/calledan.json:639`<br>`data/dialogues/sq_feren.json:10` |
+| 원본 | `data/maps/calledan.json:11`<br>`data/dialogues/sq_feren.json:10` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_feren](../04_Dialogue_Database/sq_feren.md), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -1119,7 +1119,7 @@
 | 확인할 월드 상태 | 소지품에서 예순 해 된 간장독 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `denna_crock` 바르탄 영지 물체·장치 `denna_crock` |
 | 실패 시 확인할 사항 | sq_denna 조건과 wait 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:538`<br>`data/dialogues/sq_denna.json:17` |
+| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:17` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1138,7 +1138,7 @@
 | 확인할 월드 상태 | 소지품에서 예순 해 된 간장독 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `denna_crock` 바르탄 영지 물체·장치 `denna_crock` |
 | 실패 시 확인할 사항 | sq_denna 조건과 wait 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:538`<br>`data/dialogues/sq_denna.json:17` |
+| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:17` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1157,7 +1157,7 @@
 | 확인할 월드 상태 | 소지품에서 예순 해 된 간장독 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `denna_crock` 바르탄 영지 물체·장치 `denna_crock` |
 | 실패 시 확인할 사항 | sq_denna 조건과 wait 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:538`<br>`data/dialogues/sq_denna.json:17` |
+| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:17` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1176,7 +1176,7 @@
 | 확인할 월드 상태 | 소지품에서 예순 해 된 간장독 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `denna_crock` 바르탄 영지 물체·장치 `denna_crock` |
 | 실패 시 확인할 사항 | sq_denna 조건과 wait 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:538`<br>`data/dialogues/sq_denna.json:17` |
+| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:17` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1195,7 +1195,7 @@
 | 확인할 월드 상태 | 소지품에서 예순 해 된 간장독 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `denna_crock` 바르탄 영지 물체·장치 `denna_crock` |
 | 실패 시 확인할 사항 | sq_denna 조건과 whole 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:538`<br>`data/dialogues/sq_denna.json:19` |
+| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:19` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1214,7 +1214,7 @@
 | 확인할 월드 상태 | 소지품에서 간장 한 국자 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳:  |
 | 실패 시 확인할 사항 | sq_denna 조건과 wait 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:538`<br>`data/dialogues/sq_denna.json:17` |
+| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:17` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1233,7 +1233,7 @@
 | 확인할 월드 상태 | 소지품에서 간장 한 국자 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳:  |
 | 실패 시 확인할 사항 | sq_denna 조건과 wait 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:538`<br>`data/dialogues/sq_denna.json:17` |
+| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:17` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1252,7 +1252,7 @@
 | 확인할 월드 상태 | 소지품에서 간장 한 국자 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳:  |
 | 실패 시 확인할 사항 | sq_denna 조건과 seed 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:538`<br>`data/dialogues/sq_denna.json:22` |
+| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:22` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1271,7 +1271,7 @@
 | 확인할 월드 상태 | 소지품에서 간장 한 국자 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳:  |
 | 실패 시 확인할 사항 | sq_denna 조건과 mended 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:538`<br>`data/dialogues/sq_denna.json:23` |
+| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:23` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1290,7 +1290,7 @@
 | 확인할 월드 상태 | 소지품에서 간장 한 국자 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳:  |
 | 실패 시 확인할 사항 | sq_denna 조건과 swap_no 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:538`<br>`data/dialogues/sq_denna.json:25` |
+| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:25` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1309,7 +1309,7 @@
 | 확인할 월드 상태 | 소지품에서 빈 독 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `camp_crock` 바르탄 영지 물체·장치 `camp_crock` |
 | 실패 시 확인할 사항 | sq_denna 조건과 wait 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:538`<br>`data/dialogues/sq_denna.json:17` |
+| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:17` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1328,7 +1328,7 @@
 | 확인할 월드 상태 | 소지품에서 빈 독 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `camp_crock` 바르탄 영지 물체·장치 `camp_crock` |
 | 실패 시 확인할 사항 | sq_denna 조건과 honest 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:538`<br>`data/dialogues/sq_denna.json:20` |
+| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:20` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1347,7 +1347,7 @@
 | 확인할 월드 상태 | 소지품에서 빈 독 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `camp_crock` 바르탄 영지 물체·장치 `camp_crock` |
 | 실패 시 확인할 사항 | sq_denna 조건과 seed 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:538`<br>`data/dialogues/sq_denna.json:22` |
+| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:22` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1366,7 +1366,7 @@
 | 확인할 월드 상태 | 소지품에서 빈 독 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `camp_crock` 바르탄 영지 물체·장치 `camp_crock` |
 | 실패 시 확인할 사항 | sq_denna 조건과 swap_ok 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:538`<br>`data/dialogues/sq_denna.json:24` |
+| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:24` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1385,7 +1385,7 @@
 | 확인할 월드 상태 | 소지품에서 빈 독 하나가 줄어드는지 본다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `camp_crock` 바르탄 영지 물체·장치 `camp_crock` |
 | 실패 시 확인할 사항 | sq_denna 조건과 flee 노드의 효과를 본다 |
-| 원본 | `data/maps/vartan_march.json:538`<br>`data/dialogues/sq_denna.json:26` |
+| 원본 | `data/maps/vartan_march.json:29`<br>`data/dialogues/sq_denna.json:26` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [sq_denna](../04_Dialogue_Database/sq_denna.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
@@ -1575,7 +1575,7 @@
 | 확인할 월드 상태 | 칸이 열린다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `key_board` 빛 없는 옥 물체·장치 `key_board` |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock.key`를 본다 |
-| 원본 | `data/maps/lightless_gaol.json:1077` |
+| 원본 | `data/maps/lightless_gaol.json:1007` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [감방 열쇠 뭉치](../07_Item_and_Equipment_Database/item_misc.md#lg_cell_keys), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 
@@ -1594,7 +1594,7 @@
 | 확인할 월드 상태 | 칸이 열린다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `key_board` 빛 없는 옥 물체·장치 `key_board` |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock.key`를 본다 |
-| 원본 | `data/maps/lightless_gaol.json:1088` |
+| 원본 | `data/maps/lightless_gaol.json:1018` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [감방 열쇠 뭉치](../07_Item_and_Equipment_Database/item_misc.md#lg_cell_keys), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 
@@ -1613,7 +1613,7 @@
 | 확인할 월드 상태 | 칸이 열린다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `key_board` 빛 없는 옥 물체·장치 `key_board` |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock.key`를 본다 |
-| 원본 | `data/maps/lightless_gaol.json:1099` |
+| 원본 | `data/maps/lightless_gaol.json:1029` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [감방 열쇠 뭉치](../07_Item_and_Equipment_Database/item_misc.md#lg_cell_keys), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 
@@ -1632,7 +1632,7 @@
 | 확인할 월드 상태 | 칸이 열린다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `key_board` 빛 없는 옥 물체·장치 `key_board` |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock.key`를 본다 |
-| 원본 | `data/maps/lightless_gaol.json:1110` |
+| 원본 | `data/maps/lightless_gaol.json:1040` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [감방 열쇠 뭉치](../07_Item_and_Equipment_Database/item_misc.md#lg_cell_keys), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 
@@ -1651,7 +1651,7 @@
 | 확인할 월드 상태 | 칸이 열린다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `key_board` 빛 없는 옥 물체·장치 `key_board` |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock.key`를 본다 |
-| 원본 | `data/maps/lightless_gaol.json:1121` |
+| 원본 | `data/maps/lightless_gaol.json:1051` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [감방 열쇠 뭉치](../07_Item_and_Equipment_Database/item_misc.md#lg_cell_keys), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 
@@ -1670,7 +1670,7 @@
 | 확인할 월드 상태 | 칸이 열린다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `key_board` 빛 없는 옥 물체·장치 `key_board` |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock.key`를 본다 |
-| 원본 | `data/maps/lightless_gaol.json:1142` |
+| 원본 | `data/maps/lightless_gaol.json:1072` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [감방 열쇠 뭉치](../07_Item_and_Equipment_Database/item_misc.md#lg_cell_keys), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 
@@ -1689,7 +1689,7 @@
 | 확인할 월드 상태 | 칸이 열린다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `key_board` 빛 없는 옥 물체·장치 `key_board` |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock.key`를 본다 |
-| 원본 | `data/maps/lightless_gaol.json:1468` |
+| 원본 | `data/maps/lightless_gaol.json:1398` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [감방 열쇠 뭉치](../07_Item_and_Equipment_Database/item_misc.md#lg_cell_keys), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 
@@ -1708,7 +1708,7 @@
 | 확인할 월드 상태 | 칸이 열린다 |
 | 후속 콘텐츠 | 얻는 곳: 물체·상자 `key_board` 빛 없는 옥 물체·장치 `key_board` |
 | 실패 시 확인할 사항 | 맵 데이터의 `lock.key`를 본다 |
-| 원본 | `data/maps/lightless_gaol.json:1672` |
+| 원본 | `data/maps/lightless_gaol.json:1602` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [감방 열쇠 뭉치](../07_Item_and_Equipment_Database/item_misc.md#lg_cell_keys), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 

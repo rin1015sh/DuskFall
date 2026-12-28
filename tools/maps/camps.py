@@ -174,6 +174,8 @@ def build(cid, c, kit):
     sp = []
     for s in OLD['spawns']:
         s = dict(s)
+        if s['id'] == 'rine':
+            s['story_id'] = 'rine_child'  # 한 캠프에서 죽으면 다른 캠프에도 없다
         if s['id'] in cells:
             s['cell'] = list(cells[s['id']])
             if s['id'] in HOMES:

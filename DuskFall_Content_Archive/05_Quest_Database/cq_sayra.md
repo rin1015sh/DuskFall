@@ -10,7 +10,7 @@
 | 상태 | **구현 완료** |
 | 시작하게 하는 인물 | [사이라 벨](../03_NPC_Database/sayra.md) |
 | 관련 인물 | [사이라 벨](../03_NPC_Database/sayra.md), [재망토 단장 마로크](../03_NPC_Database/marok.md) |
-| 맵 | [캠프](../02_World_and_Maps/camp.md), [호박 평원](../02_World_and_Maps/amber_fields.md), [일곱째 관문](../02_World_and_Maps/seventh_gate.md), [해시계탑](../02_World_and_Maps/gnomon.md) |
+| 맵 | [숲속 캠프](../02_World_and_Maps/camp.md), [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md), [재 들판 캠프](../02_World_and_Maps/camp_ash.md), [바위 밑 캠프](../02_World_and_Maps/camp_cave.md), [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md), [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md), [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md), [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md), [눈막이 캠프](../02_World_and_Maps/camp_snow.md), [호박 평원](../02_World_and_Maps/amber_fields.md), [일곱째 관문](../02_World_and_Maps/seventh_gate.md), [해시계탑](../02_World_and_Maps/gnomon.md) |
 | 끝나는 단계 | `cloak`, `lowered`, `fought`, `end_oath_set`, `end_oath_endless` |
 | 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |

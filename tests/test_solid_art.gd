@@ -4,6 +4,7 @@ extends "res://tests/test_case.gd"
 const SolidProps := preload("res://scenes/kit/solid_props.gd")
 const Grand := preload("res://scenes/battle/monument_mesh.gd")
 const TerrainRuin := preload("res://scenes/battle/terrain_ruin.gd")
+const MapShapes := preload("res://scripts/rules/map_shapes.gd")
 
 
 func _solid(id: String, v: String, opts: Dictionary) -> int:
@@ -85,3 +86,43 @@ func test_skins_exist() -> void:
 		for k: String in skin:
 			var tex: String = str(skin[k]["tex"]) if skin[k] is Dictionary else str(skin[k])
 			assert_true(["ink_tex", "ruin_tex", "build_tex"].any(func(d: String) -> bool: return ResourceLoader.exists("res://assets/%s/%s.png" % [d, tex])), "%s: %s → %s" % [m["id"], k, tex])
+
+
+## 판박이 방: 다른 두 집의 같은 층이 가구 자리까지 거의 똑같으면 안 된다(2026-12-28 — 사용자: 모든 방의 인상이 똑같다)
+func test_no_copied_rooms() -> void:
+	var seen: Array = []
+	for m: Dictionary in RulesDB.entries("map"):
+		for h: Dictionary in m.get("houses", []):
+			var k := 0
+			for s: Dictionary in h.get("storeys", []):
+				var own := {}
+				for p: Array in s.get("props", []):
+					own["%s.%s@%d,%d" % [p[0], p[1], int(p[2]), int(p[3])]] = true
+				k += 1
+				if own.size() < 5:
+					continue
+				for o: Array in seen:
+					if o[0] == h["id"]:  # 같은 집의 두 때(바르탄 영지와 먹힌 바르탄)
+						continue
+					var both: int = own.keys().filter(func(q: String) -> bool: return o[2].has(q)).size()
+					assert_true(both < 0.7 * (own.size() + o[2].size() - both), "%s %s %d층 = %s %d층" % [m["id"], h["id"], k, o[0], o[1]])
+				seen.append([h["id"], k, own])
+
+
+## 굴 바위 지붕이 남쪽에서 방바닥을 덮지 않는다(cave_lid.gd)
+func test_cave_lid_never_hides_floor() -> void:
+	var n := 0
+	for m: Dictionary in RulesDB.entries("map"):
+		var caves: Array = m.get("floors", []).filter(func(f: Dictionary) -> bool: return f.get("kind", "") == "cave")
+		if caves.is_empty():
+			continue
+		var t := MapShapes.bake(m)
+		var w: int = t["w"]
+		for f: Dictionary in caves:
+			var r := Rect2i(int(f["rect"][0]), int(f["rect"][1]), int(f["rect"][2]), int(f["rect"][3]))
+			for x in range(r.position.x, r.end.x):
+				for y in range(r.position.y + 1, r.end.y - 1):
+					if t["floor"][y * w + x] == "cave_roof" and t["floor"][(y - 1) * w + x] != "cave_roof" and t["floor"][(y + 1) * w + x] == "cave_roof":
+						n += 1
+						assert_true(t["height"][y * w + x] <= t["height"][(y - 1) * w + x], "%s %s (%d, %d)" % [m["id"], f["id"], x, y])
+	assert_true(n > 100, "굴 남쪽 턱 %d칸" % n)

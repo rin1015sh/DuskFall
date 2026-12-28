@@ -82,7 +82,7 @@ flowchart TD
 
 - 대화 [recruit_bruna/mark](../04_Dialogue_Database/recruit_bruna.md#node-mark) 「치유사를 찾고 있었어요. 이 손등의 낙인 때문에.」 (조건 꺼짐(`knows_dusk_handprint`)) · `data/dialogues/recruit_bruna.json:20`
 - 대화 [recruit_bruna_camp/mark](../04_Dialogue_Database/recruit_bruna_camp.md#node-mark) 「치유사를 찾고 있어요. 이 손등의 낙인 때문에.」 (조건 꺼짐(`knows_dusk_handprint`)) · `data/dialogues/recruit_bruna_camp.json:19`
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 장례 기록장 `shrine_register` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1975`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 장례 기록장 `shrine_register` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1362`
 
 **`bruna_fight_together`**
 
@@ -127,7 +127,7 @@ flowchart TD
 
 조건: (깃발 `bruna_graves_laid` 또는 (깃발 `bruna_fight_together` 그리고 깃발 `bruna_recruited` 그리고 아님 깃발 `bruna_song_sung`))
 
-- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 길가 사당 (조건 `bruna_fight_together`; 구역의 적을 모두 처리) → [`bruna_graves_laid`](../10_World_State_and_Flags/flags_abc.md#bruna_graves_laid) · `data/maps/ashbrook_vale.json:2202`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 길가 사당 (조건 `bruna_fight_together`; 구역의 적을 모두 처리) → [`bruna_graves_laid`](../10_World_State_and_Flags/flags_abc.md#bruna_graves_laid) · `data/maps/ashbrook_vale.json:1589`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 구역 정리 경험치
 - 시뮬레이션에서 켜짐: dead, fight, min_fight, side_fight, x_erase
 - 대화 [recruit_bruna/fight_prep](../04_Dialogue_Database/recruit_bruna.md#node-fight_prep) 「같이 막을게요.」 (조건 꺼짐(`bruna_fight_together`)) → [`bruna_fight_together`](../10_World_State_and_Flags/flags_abc.md#bruna_fight_together) · `data/dialogues/recruit_bruna.json:40`

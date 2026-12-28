@@ -22,7 +22,7 @@
 
 | 나가는 곳 | 도착 | 도착 자리 | 조건 | 원본 |
 |---|---|---|---|---|
-| 책을 덮고 나가기 [25, 45] | [이름의 서고](../02_World_and_Maps/name_library.md) | `book_entry` | 조건 없음(항상) | `data/maps/memory_arena.json:230` |
+| 책을 덮고 나가기 [25, 45] | [이름의 서고](../02_World_and_Maps/name_library.md) | `book_entry` | 조건 없음(항상) | `data/maps/memory_arena.json:67` |
 
 | 들어오는 곳 | 이름 | 조건 |
 |---|---|---|
@@ -40,7 +40,7 @@
 
 ### 기억의 투기장 남문
 
-`ma_gate` · 구역 · 이동 지점 기억의 투기장 남문 · `data/maps/memory_arena.json:56`
+`ma_gate` · 구역 · 이동 지점 기억의 투기장 남문 · `data/maps/memory_arena.json:13`
 
 - 물체·장치: 상자·담긴 물건 1개(`ma_supply`)
 
@@ -48,7 +48,7 @@
 
 | 인물 | 자리 | 칸 | 세력 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|
-| [기록관 에벤](../03_NPC_Database/ma_eben.md) | 왕이 이긴 싸움들 | 27,33 | ma_book | (`dead_ma_fire_a` 또는 꺼짐(`ma_call_fire`)) 그리고 (`dead_ma_fire_b` 또는 꺼짐(`ma_call_fire`)) 그리고 (`dead_ma_white` 또는 꺼짐(`ma_call_white`)) 그리고 (`dead_ma_black` 또는 꺼짐(`ma_call_black`)) 그리고 (`dead_ma_green` 또는 꺼짐(`ma_call_green`)) 그리고 (`dead_ma_blue` 또는 꺼짐(`ma_call_blue`)) 그리고 (`dead_ma_red` 또는 꺼짐(`ma_call_red`)) 그리고 (`dead_ma_balor` 또는 꺼짐(`ma_call_balor`)) 그리고 (`dead_ma_pit` 또는 꺼짐(`ma_call_pit`)) 그리고 꺼짐(`ma_wrote`) 그리고 꺼짐(`dead_ma_eben`) | [ma_eben](../04_Dialogue_Database/ma_eben.md) | `155` |
+| [기록관 에벤](../03_NPC_Database/ma_eben.md) | 왕이 이긴 싸움들 | 27,33 | ma_book | (`dead_ma_fire_a` 또는 꺼짐(`ma_call_fire`)) 그리고 (`dead_ma_fire_b` 또는 꺼짐(`ma_call_fire`)) 그리고 (`dead_ma_white` 또는 꺼짐(`ma_call_white`)) 그리고 (`dead_ma_black` 또는 꺼짐(`ma_call_black`)) 그리고 (`dead_ma_green` 또는 꺼짐(`ma_call_green`)) 그리고 (`dead_ma_blue` 또는 꺼짐(`ma_call_blue`)) 그리고 (`dead_ma_red` 또는 꺼짐(`ma_call_red`)) 그리고 (`dead_ma_balor` 또는 꺼짐(`ma_call_balor`)) 그리고 (`dead_ma_pit` 또는 꺼짐(`ma_call_pit`)) 그리고 꺼짐(`ma_wrote`) 그리고 꺼짐(`dead_ma_eben`) | [ma_eben](../04_Dialogue_Database/ma_eben.md) | `30` |
 
 ### 굳은 사람·장면 인물(그림. 대화가 달린 사람은 말을 걸 수 있다)
 
@@ -88,15 +88,15 @@
 
 | 자리 | 적 | 수 | 등장 조건 | 특징 | 원본 |
 |---|---|---|---|---|---|
-| 왕이 이긴 싸움들 | [형 카드룬](../03_NPC_Database/ma_fire_a.md) (`fire_giant`) | 1 | `ma_call_fire` 그리고 꺼짐(`dead_ma_fire_a`) | — | `65` |
-| 왕이 이긴 싸움들 | [아우 카드렉](../03_NPC_Database/ma_fire_b.md) (`fire_giant`) | 1 | `ma_call_fire` 그리고 꺼짐(`dead_ma_fire_b`) | — | `75` |
-| 왕이 이긴 싸움들 | [긴 겨울](../03_NPC_Database/ma_white.md) (`adult_white_dragon`) | 1 | `ma_call_white` 그리고 꺼짐(`dead_ma_white`) | — | `85` |
-| 왕이 이긴 싸움들 | [늪의 어머니](../03_NPC_Database/ma_black.md) (`adult_black_dragon`) | 1 | `ma_call_black` 그리고 꺼짐(`dead_ma_black`) | — | `95` |
-| 왕이 이긴 싸움들 | [거짓말하는 숲](../03_NPC_Database/ma_green.md) (`adult_green_dragon`) | 1 | `ma_call_green` 그리고 꺼짐(`dead_ma_green`) | — | `105` |
-| 왕이 이긴 싸움들 | [모래 위의 천둥](../03_NPC_Database/ma_blue.md) (`adult_blue_dragon`) | 1 | `ma_call_blue` 그리고 꺼짐(`dead_ma_blue`) | — | `115` |
-| 왕이 이긴 싸움들 | [성을 먹은 불](../03_NPC_Database/ma_red.md) (`adult_red_dragon`) | 1 | `ma_call_red` 그리고 꺼짐(`dead_ma_red`) | — | `125` |
-| 왕이 이긴 싸움들 | [재의 왕자](../03_NPC_Database/ma_balor.md) (`balor`) | 1 | `ma_call_balor` 그리고 꺼짐(`dead_ma_balor`) | — | `135` |
-| 왕이 이긴 싸움들 | [계약을 쓴 자](../03_NPC_Database/ma_pit.md) (`contract_writer`) | 1 | `ma_call_pit` 그리고 꺼짐(`dead_ma_pit`) | — | `145` |
+| 왕이 이긴 싸움들 | [형 카드룬](../03_NPC_Database/ma_fire_a.md) (`fire_giant`) | 1 | `ma_call_fire` 그리고 꺼짐(`dead_ma_fire_a`) | — | `21` |
+| 왕이 이긴 싸움들 | [아우 카드렉](../03_NPC_Database/ma_fire_b.md) (`fire_giant`) | 1 | `ma_call_fire` 그리고 꺼짐(`dead_ma_fire_b`) | — | `22` |
+| 왕이 이긴 싸움들 | [긴 겨울](../03_NPC_Database/ma_white.md) (`adult_white_dragon`) | 1 | `ma_call_white` 그리고 꺼짐(`dead_ma_white`) | — | `23` |
+| 왕이 이긴 싸움들 | [늪의 어머니](../03_NPC_Database/ma_black.md) (`adult_black_dragon`) | 1 | `ma_call_black` 그리고 꺼짐(`dead_ma_black`) | — | `24` |
+| 왕이 이긴 싸움들 | [거짓말하는 숲](../03_NPC_Database/ma_green.md) (`adult_green_dragon`) | 1 | `ma_call_green` 그리고 꺼짐(`dead_ma_green`) | — | `25` |
+| 왕이 이긴 싸움들 | [모래 위의 천둥](../03_NPC_Database/ma_blue.md) (`adult_blue_dragon`) | 1 | `ma_call_blue` 그리고 꺼짐(`dead_ma_blue`) | — | `26` |
+| 왕이 이긴 싸움들 | [성을 먹은 불](../03_NPC_Database/ma_red.md) (`adult_red_dragon`) | 1 | `ma_call_red` 그리고 꺼짐(`dead_ma_red`) | — | `27` |
+| 왕이 이긴 싸움들 | [재의 왕자](../03_NPC_Database/ma_balor.md) (`balor`) | 1 | `ma_call_balor` 그리고 꺼짐(`dead_ma_balor`) | — | `28` |
+| 왕이 이긴 싸움들 | [계약을 쓴 자](../03_NPC_Database/ma_pit.md) (`contract_writer`) | 1 | `ma_call_pit` 그리고 꺼짐(`dead_ma_pit`) | — | `29` |
 
 ### 조우 덧붙임(증원·정예·전리품)
 
@@ -105,12 +105,12 @@
 
 ## 살펴보기
 
-**왕의 자리** `ma_box` — 통찰 DC 13 · 칸 26,36 · 왕이 이긴 싸움들 · `data/maps/memory_arena.json:248`
+**왕의 자리** `ma_box` — 통찰 DC 13 · 칸 26,36 · 왕이 이긴 싸움들 · `data/maps/memory_arena.json:75`
 
 - 성공: 관중석 높은 자리에 젊은 왕이 손을 들고 서 있습니다. 머리가 아직 검습니다. 이긴 사람의 손짓인데, 얼굴은 모래판 위의 누군가를 세고 있습니다. 한 명이 모자란 얼굴입니다.
 - 실패: 관중석 높은 자리에 젊은 왕이 손을 들고 서 있습니다. 머리가 아직 검습니다. 이긴 사람의 손짓입니다.
 
-**관중석** `ma_crowd_look` — 감지 DC 12 · 칸 10,25 · 왕이 이긴 싸움들 · `data/maps/memory_arena.json:268`
+**관중석** `ma_crowd_look` — 감지 DC 12 · 칸 10,25 · 왕이 이긴 싸움들 · `data/maps/memory_arena.json:76`
 
 - 성공: 관중의 얼굴이 자세히 보면 몇 가지뿐입니다. 글쓴이가 아는 얼굴이 많지 않았나 봅니다. 맨 앞줄 끝의 한 사람만은 주름까지 그려져 있습니다. 책을 무릎에 올려놓은 젊은이입니다.
 - 실패: 똑같은 얼굴 셋이 나란히 앉아 있습니다. 그 뒤에도 같은 셋입니다.
@@ -119,7 +119,7 @@
 
 | id | 종류 | 자리 | 칸 | 내용 | 원본 |
 |---|---|---|---|---|---|
-| `ma_supply` | 상자·담긴 물건 | 기억의 투기장 남문 | 24,40 | 안에 든 것: [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×2, [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) ×2, [보급 꾸러미](../07_Item_and_Equipment_Database/item_food.md#supply_pack) ×2<br>내구 8 · AC 15 | `237` |
+| `ma_supply` | 상자·담긴 물건 | 기억의 투기장 남문 | 24,40 | 안에 든 것: [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×2, [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) ×2, [보급 꾸러미](../07_Item_and_Equipment_Database/item_food.md#supply_pack) ×2<br>내구 8 · AC 15 | `72` |
 
 ## 숨은 것과 함정
 
@@ -129,41 +129,41 @@
 
 | 언제 | 무엇 | 내용 | 원본 |
 |---|---|---|---|
-| 깃발이 켜지면 [`dead_ma_white`](../10_World_State_and_Flags/flags_def.md#dead_ma_white) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}} | `data/maps/memory_arena.json:521` |
-| 깃발이 켜지면 [`dead_ma_white`](../10_World_State_and_Flags/flags_def.md#dead_ma_white) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}} | `data/maps/memory_arena.json:521` |
-| 깃발이 켜지면 [`dead_ma_white`](../10_World_State_and_Flags/flags_def.md#dead_ma_white) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0}} | `data/maps/memory_arena.json:521` |
-| 깃발이 켜지면 [`dead_ma_black`](../10_World_State_and_Flags/flags_def.md#dead_ma_black) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}} | `data/maps/memory_arena.json:529` |
-| 깃발이 켜지면 [`dead_ma_black`](../10_World_State_and_Flags/flags_def.md#dead_ma_black) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}} | `data/maps/memory_arena.json:529` |
-| 깃발이 켜지면 [`dead_ma_black`](../10_World_State_and_Flags/flags_def.md#dead_ma_black) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0}} | `data/maps/memory_arena.json:529` |
-| 깃발이 켜지면 [`dead_ma_green`](../10_World_State_and_Flags/flags_def.md#dead_ma_green) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}} | `data/maps/memory_arena.json:537` |
-| 깃발이 켜지면 [`dead_ma_green`](../10_World_State_and_Flags/flags_def.md#dead_ma_green) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}} | `data/maps/memory_arena.json:537` |
-| 깃발이 켜지면 [`dead_ma_green`](../10_World_State_and_Flags/flags_def.md#dead_ma_green) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0}} | `data/maps/memory_arena.json:537` |
-| 깃발이 켜지면 [`dead_ma_blue`](../10_World_State_and_Flags/flags_def.md#dead_ma_blue) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}} | `data/maps/memory_arena.json:545` |
-| 깃발이 켜지면 [`dead_ma_blue`](../10_World_State_and_Flags/flags_def.md#dead_ma_blue) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}} | `data/maps/memory_arena.json:545` |
-| 깃발이 켜지면 [`dead_ma_blue`](../10_World_State_and_Flags/flags_def.md#dead_ma_blue) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0}} | `data/maps/memory_arena.json:545` |
-| 깃발이 켜지면 [`dead_ma_red`](../10_World_State_and_Flags/flags_def.md#dead_ma_red) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}} | `data/maps/memory_arena.json:553` |
-| 깃발이 켜지면 [`dead_ma_red`](../10_World_State_and_Flags/flags_def.md#dead_ma_red) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}} | `data/maps/memory_arena.json:553` |
-| 깃발이 켜지면 [`dead_ma_red`](../10_World_State_and_Flags/flags_def.md#dead_ma_red) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0}} | `data/maps/memory_arena.json:553` |
-| 깃발이 켜지면 [`dead_ma_balor`](../10_World_State_and_Flags/flags_def.md#dead_ma_balor) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}} | `data/maps/memory_arena.json:561` |
-| 깃발이 켜지면 [`dead_ma_balor`](../10_World_State_and_Flags/flags_def.md#dead_ma_balor) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}} | `data/maps/memory_arena.json:561` |
-| 깃발이 켜지면 [`dead_ma_balor`](../10_World_State_and_Flags/flags_def.md#dead_ma_balor) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0}} | `data/maps/memory_arena.json:561` |
-| 깃발이 켜지면 [`dead_ma_pit`](../10_World_State_and_Flags/flags_def.md#dead_ma_pit) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}} | `data/maps/memory_arena.json:569` |
-| 깃발이 켜지면 [`dead_ma_pit`](../10_World_State_and_Flags/flags_def.md#dead_ma_pit) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}} | `data/maps/memory_arena.json:569` |
-| 깃발이 켜지면 [`dead_ma_pit`](../10_World_State_and_Flags/flags_def.md#dead_ma_pit) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0}} | `data/maps/memory_arena.json:569` |
-| 깃발이 켜지면 [`dead_ma_fire_a`](../10_World_State_and_Flags/flags_def.md#dead_ma_fire_a) | 장치 | {"link": {"count": "ma_brothers", "flag": "ma_fire_done", "need": 2.0}} | `data/maps/memory_arena.json:577` |
-| 깃발이 켜지면 [`dead_ma_fire_b`](../10_World_State_and_Flags/flags_def.md#dead_ma_fire_b) | 장치 | {"link": {"count": "ma_brothers", "flag": "ma_fire_done", "need": 2.0}} | `data/maps/memory_arena.json:578` |
-| 깃발이 켜지면 [`ma_fire_done`](../10_World_State_and_Flags/flags_klmn.md#ma_fire_done) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}} | `data/maps/memory_arena.json:579` |
-| 깃발이 켜지면 [`ma_fire_done`](../10_World_State_and_Flags/flags_klmn.md#ma_fire_done) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}} | `data/maps/memory_arena.json:579` |
-| 깃발이 켜지면 [`ma_fire_done`](../10_World_State_and_Flags/flags_klmn.md#ma_fire_done) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0}} | `data/maps/memory_arena.json:579` |
-| 물이 빠짐 (`dead_ma_black` 또는 꺼짐(`ma_call_black`)) | 물 | {"note": "ma_mire_0"} | `data/maps/memory_arena.json:306` |
-| 물이 빠짐 (`dead_ma_black` 또는 꺼짐(`ma_call_black`)) | 물 | {"note": "ma_mire_1"} | `data/maps/memory_arena.json:329` |
-| 물이 빠짐 (`dead_ma_black` 또는 꺼짐(`ma_call_black`)) | 물 | {"note": "ma_mire_2"} | `data/maps/memory_arena.json:352` |
-| 물이 빠짐 (`dead_ma_white` 또는 꺼짐(`ma_call_white`)) | 물 | {"note": "ma_ice_0"} | `data/maps/memory_arena.json:375` |
-| 물이 빠짐 (`dead_ma_white` 또는 꺼짐(`ma_call_white`)) | 물 | {"note": "ma_ice_1"} | `data/maps/memory_arena.json:399` |
-| 물이 빠짐 (`dead_ma_white` 또는 꺼짐(`ma_call_white`)) | 물 | {"note": "ma_ice_2"} | `data/maps/memory_arena.json:423` |
-| 물이 빠짐 (`dead_ma_red` 또는 꺼짐(`ma_call_red`)) | 물 | {"note": "ma_fire_0"} | `data/maps/memory_arena.json:447` |
-| 물이 빠짐 (`dead_ma_red` 또는 꺼짐(`ma_call_red`)) | 물 | {"note": "ma_fire_1"} | `data/maps/memory_arena.json:471` |
-| 물이 빠짐 (`dead_ma_red` 또는 꺼짐(`ma_call_red`)) | 물 | {"note": "ma_fire_2"} | `data/maps/memory_arena.json:495` |
+| 깃발이 켜지면 [`dead_ma_white`](../10_World_State_and_Flags/flags_def.md#dead_ma_white) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}} | `data/maps/memory_arena.json:116` |
+| 깃발이 켜지면 [`dead_ma_white`](../10_World_State_and_Flags/flags_def.md#dead_ma_white) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}} | `data/maps/memory_arena.json:116` |
+| 깃발이 켜지면 [`dead_ma_white`](../10_World_State_and_Flags/flags_def.md#dead_ma_white) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0}} | `data/maps/memory_arena.json:116` |
+| 깃발이 켜지면 [`dead_ma_black`](../10_World_State_and_Flags/flags_def.md#dead_ma_black) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}} | `data/maps/memory_arena.json:117` |
+| 깃발이 켜지면 [`dead_ma_black`](../10_World_State_and_Flags/flags_def.md#dead_ma_black) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}} | `data/maps/memory_arena.json:117` |
+| 깃발이 켜지면 [`dead_ma_black`](../10_World_State_and_Flags/flags_def.md#dead_ma_black) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0}} | `data/maps/memory_arena.json:117` |
+| 깃발이 켜지면 [`dead_ma_green`](../10_World_State_and_Flags/flags_def.md#dead_ma_green) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}} | `data/maps/memory_arena.json:118` |
+| 깃발이 켜지면 [`dead_ma_green`](../10_World_State_and_Flags/flags_def.md#dead_ma_green) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}} | `data/maps/memory_arena.json:118` |
+| 깃발이 켜지면 [`dead_ma_green`](../10_World_State_and_Flags/flags_def.md#dead_ma_green) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0}} | `data/maps/memory_arena.json:118` |
+| 깃발이 켜지면 [`dead_ma_blue`](../10_World_State_and_Flags/flags_def.md#dead_ma_blue) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}} | `data/maps/memory_arena.json:119` |
+| 깃발이 켜지면 [`dead_ma_blue`](../10_World_State_and_Flags/flags_def.md#dead_ma_blue) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}} | `data/maps/memory_arena.json:119` |
+| 깃발이 켜지면 [`dead_ma_blue`](../10_World_State_and_Flags/flags_def.md#dead_ma_blue) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0}} | `data/maps/memory_arena.json:119` |
+| 깃발이 켜지면 [`dead_ma_red`](../10_World_State_and_Flags/flags_def.md#dead_ma_red) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}} | `data/maps/memory_arena.json:120` |
+| 깃발이 켜지면 [`dead_ma_red`](../10_World_State_and_Flags/flags_def.md#dead_ma_red) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}} | `data/maps/memory_arena.json:120` |
+| 깃발이 켜지면 [`dead_ma_red`](../10_World_State_and_Flags/flags_def.md#dead_ma_red) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0}} | `data/maps/memory_arena.json:120` |
+| 깃발이 켜지면 [`dead_ma_balor`](../10_World_State_and_Flags/flags_def.md#dead_ma_balor) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}} | `data/maps/memory_arena.json:121` |
+| 깃발이 켜지면 [`dead_ma_balor`](../10_World_State_and_Flags/flags_def.md#dead_ma_balor) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}} | `data/maps/memory_arena.json:121` |
+| 깃발이 켜지면 [`dead_ma_balor`](../10_World_State_and_Flags/flags_def.md#dead_ma_balor) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0}} | `data/maps/memory_arena.json:121` |
+| 깃발이 켜지면 [`dead_ma_pit`](../10_World_State_and_Flags/flags_def.md#dead_ma_pit) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}} | `data/maps/memory_arena.json:122` |
+| 깃발이 켜지면 [`dead_ma_pit`](../10_World_State_and_Flags/flags_def.md#dead_ma_pit) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}} | `data/maps/memory_arena.json:122` |
+| 깃발이 켜지면 [`dead_ma_pit`](../10_World_State_and_Flags/flags_def.md#dead_ma_pit) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0}} | `data/maps/memory_arena.json:122` |
+| 깃발이 켜지면 [`dead_ma_fire_a`](../10_World_State_and_Flags/flags_def.md#dead_ma_fire_a) | 장치 | {"link": {"count": "ma_brothers", "flag": "ma_fire_done", "need": 2.0}} | `data/maps/memory_arena.json:123` |
+| 깃발이 켜지면 [`dead_ma_fire_b`](../10_World_State_and_Flags/flags_def.md#dead_ma_fire_b) | 장치 | {"link": {"count": "ma_brothers", "flag": "ma_fire_done", "need": 2.0}} | `data/maps/memory_arena.json:124` |
+| 깃발이 켜지면 [`ma_fire_done`](../10_World_State_and_Flags/flags_klmn.md#ma_fire_done) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_3", "need": 3.0}} | `data/maps/memory_arena.json:125` |
+| 깃발이 켜지면 [`ma_fire_done`](../10_World_State_and_Flags/flags_klmn.md#ma_fire_done) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_5", "need": 5.0}} | `data/maps/memory_arena.json:125` |
+| 깃발이 켜지면 [`ma_fire_done`](../10_World_State_and_Flags/flags_klmn.md#ma_fire_done) | 장치 | {"link": {"count": "ma_pages", "flag": "ma_won_8", "need": 8.0}} | `data/maps/memory_arena.json:125` |
+| 물이 빠짐 (`dead_ma_black` 또는 꺼짐(`ma_call_black`)) | 물 | {"note": "ma_mire_0"} | `data/maps/memory_arena.json:105` |
+| 물이 빠짐 (`dead_ma_black` 또는 꺼짐(`ma_call_black`)) | 물 | {"note": "ma_mire_1"} | `data/maps/memory_arena.json:106` |
+| 물이 빠짐 (`dead_ma_black` 또는 꺼짐(`ma_call_black`)) | 물 | {"note": "ma_mire_2"} | `data/maps/memory_arena.json:107` |
+| 물이 빠짐 (`dead_ma_white` 또는 꺼짐(`ma_call_white`)) | 물 | {"note": "ma_ice_0"} | `data/maps/memory_arena.json:108` |
+| 물이 빠짐 (`dead_ma_white` 또는 꺼짐(`ma_call_white`)) | 물 | {"note": "ma_ice_1"} | `data/maps/memory_arena.json:109` |
+| 물이 빠짐 (`dead_ma_white` 또는 꺼짐(`ma_call_white`)) | 물 | {"note": "ma_ice_2"} | `data/maps/memory_arena.json:110` |
+| 물이 빠짐 (`dead_ma_red` 또는 꺼짐(`ma_call_red`)) | 물 | {"note": "ma_fire_0"} | `data/maps/memory_arena.json:111` |
+| 물이 빠짐 (`dead_ma_red` 또는 꺼짐(`ma_call_red`)) | 물 | {"note": "ma_fire_1"} | `data/maps/memory_arena.json:112` |
+| 물이 빠짐 (`dead_ma_red` 또는 꺼짐(`ma_call_red`)) | 물 | {"note": "ma_fire_2"} | `data/maps/memory_arena.json:113` |
 
 깃발에 따라 나타나거나 사라지는 인물:
 

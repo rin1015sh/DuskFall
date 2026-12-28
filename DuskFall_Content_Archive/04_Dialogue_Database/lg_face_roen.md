@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [판사 로엔 하스트](../03_NPC_Database/lg_roen.md)에게 말 걸기(칸 76,81) | `lg_home` 그리고 `lg_judge_free` | `data/maps/calledan.json:3790` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [판사 로엔 하스트](../03_NPC_Database/lg_roen.md)에게 말 걸기(칸 76,81) | `lg_home` 그리고 `lg_judge_free` | `data/maps/calledan.json:542` |
 
 ## 시작 노드
 

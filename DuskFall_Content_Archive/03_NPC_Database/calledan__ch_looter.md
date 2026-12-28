@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 거리 서 1 | 16,69 | `ch_looter` | 중립 | 꺼짐(`square_blocked`) | [st_looter](../04_Dialogue_Database/st_looter.md) | `data/maps/calledan.json:1931` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 거리 서 1 | 16,69 | `ch_looter` | 중립 | 꺼짐(`square_blocked`) | [st_looter](../04_Dialogue_Database/st_looter.md) | `data/maps/calledan.json:11` |
 
 겉모습: 인형 설정 `{"hair": "#3a2a20", "skin": "#b08060", "tunic": "#4a4a3a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

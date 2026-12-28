@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [해시계탑](../02_World_and_Maps/gnomon.md) | 계산의 방 > 6층 — 계산의 방 | 183,15 | `maren` | 중립 | 꺼짐(`maren_freed`) | [isern_maren](../04_Dialogue_Database/isern_maren.md) | `data/maps/gnomon.json:837` |
+| [해시계탑](../02_World_and_Maps/gnomon.md) | 계산의 방 > 6층 — 계산의 방 | 183,15 | `maren` | 중립 | 꺼짐(`maren_freed`) | [isern_maren](../04_Dialogue_Database/isern_maren.md) | `data/maps/gnomon.json:861` |
 
 겉모습: 인형 설정 `{"hair": "#5a3a24", "hair_style": "hair_long", "skin": "#c89878", "tunic": "#3a6a6a", "weapon": ""}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

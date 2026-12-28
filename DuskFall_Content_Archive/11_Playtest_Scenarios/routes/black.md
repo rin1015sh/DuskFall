@@ -107,7 +107,7 @@
 - [sq_bean](../../04_Dialogue_Database/sq_bean.md): 2번 「(귀 뒤를 긁어 준다)」
 - [vartan_recruiter](../../04_Dialogue_Database/vartan_recruiter.md): 1번 「사람이 아니어도 된다고요?」 → 1번 「(다른 걸 묻는다)」 → 2번 「바르탄 영지는 어떤 곳이에요?」 → 1번 「(다른 걸 묻는다)」 → 3번 「관심 없어요. 광산은 어두워서요.」 ⇒ `vartan_recruiter_met`
 
-### 캠프
+### 숲속 캠프
 
 - [camp_isern_act1](../../04_Dialogue_Database/camp_isern_act1.md): 3번 「누구한테 쓰는 편지예요?」 → 1번 「…」 → 5번 「엘프는 잠을 안 잔다던데, 밤새 뭐 해요?」 → 1번 「…」 → 6번 「방해했네요. 마저 써요.」 ⇒ `isern_told_maren`
 - [bond_torvan_1](../../04_Dialogue_Database/bond_torvan_1.md): 1번 「왜 내 것만 덮어 놨어요?」 → 1번 「나도 봤어요. 당신은 늘 나보다도 늦게 먹죠.」 ⇒ `bond_torvan_1`, `spark_torvan`
@@ -134,7 +134,7 @@
 - [sq_rund](../../04_Dialogue_Database/sq_rund.md): 듣기만 한다
 - [kiln_couple](../../04_Dialogue_Database/kiln_couple.md): 1번 「손등을 보고도 주네요.」 → 1번 「…그럼 염치없이 한 잔만 더요.」 → 2번 「이 앞길은 어때요? 조심할 거라도 있어요?」 → 1번 「바위 위에 누가 있군요.」 → 1번 「우리한테 왜 알려 줘요? 그 애들도 손님인데.」 → 1번 「그 바위, 얼마나 단단해요?」 → 2번 「못 들은 걸로 할게요.」 ⇒ `ember_warned`, `kiln_message`
 
-### 캠프
+### 숲속 캠프
 
 - [bond_isern_1](../../04_Dialogue_Database/bond_isern_1.md): 1번 「왜 그런 걸 세요?」 → 1번 「세 번은 당신 때문이에요. 자꾸 쳐다보게 돼서.」 ⇒ `bond_isern_1`, `spark_isern`
 - [camp_torvan_act1](../../04_Dialogue_Database/camp_torvan_act1.md): 3번 「그 나무 말, 누구 거예요?」 → 1번 「(나무 말을 돌려준다)」 → 5번 「베스페론이라는 이름, 알아요?」 → 1번 「(다른 걸 묻는다)」 → 7번 「무슨 생각을 그렇게 해요? 칼 다 닳겠네.」 → 1번 「(다른 걸 묻는다)」 → 8번 「쉬어요.」 ⇒ `torvan_told_rine`
@@ -259,7 +259,7 @@
 - [sq_rowan](../../04_Dialogue_Database/sq_rowan.md): 1번 「누나 소식은?」 → 1번 「그 문에 가면 찾아볼게.」 ⇒ `wl_sister`
 - [sq_denna](../../04_Dialogue_Database/sq_denna.md): 1번 「먹고 다녀요.」
 
-### 캠프
+### 숲속 캠프
 
 - [bond_tis_1](../../04_Dialogue_Database/bond_tis_1.md): 1번 「셋 다 비었죠? 동전은 당신 소매에 있고.」 → 1번 「내 비밀은 이거예요. 컵 말고 당신만 보고 있었어요.」 ⇒ `bond_tis_1`, `spark_tis`
 - [bond_torvan_2](../../04_Dialogue_Database/bond_torvan_2.md): 1번 「나도 당신 쪽을 보고 자요.」 → 1번 「(보초를 바꿔 달라고 한다)」 ⇒ `love_torvan`, `bond_torvan_2`
@@ -338,7 +338,7 @@
 - [st_stillvale_3](../../04_Dialogue_Database/st_stillvale_3.md): 1번 「그럼 왜 물고 있어요?」
 - [st_stillvale_4](../../04_Dialogue_Database/st_stillvale_4.md): 1번 「겨울이 안 오면요?」
 
-### 캠프
+### 숲속 캠프
 
 - [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 2번 「티스. 고요골에서 나온 뒤로 농담을 한 번도 안 했어.」 → 1번 「엄마 목소리 말고. 네 목소리로 네 이름을 불러 봐.」 [설득(매력) DC 13 성공] → 1번 「(동전을 주워 건넨다)」 → 3번 「아버지는 좀 어때?」 → 1번 「(다른 걸 묻는다)」 → 4번 「엄마가 계속 물어보지? 아빠 괜찮냐고.」 → 1번 「(더 묻지 않는다)」 → 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」 ⇒ `tis_own_voice`
 - [camp_orso_act2](../../04_Dialogue_Database/camp_orso_act2.md): 6번 「수도가 가까워지네.」 → 1번 「…」 → 7번 「쉬어.」
@@ -430,7 +430,7 @@
 - [house_cook](../../04_Dialogue_Database/house_cook.md): 듣기만 한다
 - [st_pilgrim_d](../../04_Dialogue_Database/st_pilgrim_d.md): 1번 「(웃는다)」
 
-### 캠프
+### 숲속 캠프
 
 - [bond_tis_2](../../04_Dialogue_Database/bond_tis_2.md): 1번 「믿어요. 다른 목소리였어도 알아들었을 거예요.」 → 1번 「(촛불을 끈다)」 ⇒ `love_tis`, `bond_tis_2`
 - [bond_orso_1](../../04_Dialogue_Database/bond_orso_1.md): 1번 「신청곡 받아요?」 → 1번 「끊긴 데서부터 들려줘요. 나머지는 같이 써요.」 ⇒ `bond_orso_1`, `spark_orso`
@@ -483,7 +483,7 @@
 - [st_stillvale_5](../../04_Dialogue_Database/st_stillvale_5.md): 1번 「(짐작해서 말해 준다) 점심 지났어요.」
 - [st_stillvale_4](../../04_Dialogue_Database/st_stillvale_4.md): 1번 「겨울이 안 오면요?」
 
-### 캠프
+### 숲속 캠프
 
 - [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 2번 「티스. 고요골에서 나온 뒤로 농담을 한 번도 안 했어.」 → 1번 「엄마 목소리 말고. 네 목소리로 네 이름을 불러 봐.」 [설득(매력) DC 13 성공] → 1번 「(동전을 주워 건넨다)」 → 3번 「아버지는 좀 어때?」 → 1번 「(다른 걸 묻는다)」 → 4번 「엄마가 계속 물어보지? 아빠 괜찮냐고.」 → 1번 「(더 묻지 않는다)」 → 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」 ⇒ `tis_own_voice`
 - [camp_orso_act2](../../04_Dialogue_Database/camp_orso_act2.md): 2번 「엄마가 준 방울을 내줬네.」 → 1번 「…」 → 6번 「수도가 가까워지네.」 → 1번 「…」 → 7번 「쉬어.」
@@ -563,7 +563,7 @@
 - [hp_dorrin](../../04_Dialogue_Database/hp_dorrin.md): 1번 「계속 쌓아 둬요. 찾으러 올 거예요.」 → 1번 「발 조심하세요.」 ⇒ `hp_bag_back`, `hp_kept`
 - [hp_dorrin](../../04_Dialogue_Database/hp_dorrin.md): 1번 「튼튼하게 짜요.」
 
-### 캠프
+### 숲속 캠프
 
 - [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 2번 「티스. 고요골에서 나온 뒤로 농담을 한 번도 안 했어.」 → 1번 「엄마 목소리 말고. 네 목소리로 네 이름을 불러 봐.」 [설득(매력) DC 13 성공] → 1번 「(동전을 주워 건넨다)」 → 3번 「아버지는 좀 어때?」 → 1번 「(다른 걸 묻는다)」 → 4번 「엄마가 계속 물어보지? 아빠 괜찮냐고.」 → 1번 「(더 묻지 않는다)」 → 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」 ⇒ `tis_own_voice`
 - [camp_orso_act2](../../04_Dialogue_Database/camp_orso_act2.md): 2번 「엄마가 준 방울을 내줬네.」 → 1번 「…」 → 6번 「수도가 가까워지네.」 → 1번 「…」 → 7번 「쉬어.」
@@ -599,7 +599,7 @@
 - [gate_villager](../../04_Dialogue_Database/gate_villager.md): 1번 「이제 어디로 갈 거예요?」
 - [gate_villager](../../04_Dialogue_Database/gate_villager.md): 1번 「이제 어디로 갈 거예요?」
 
-### 캠프
+### 숲속 캠프
 
 - [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 2번 「티스. 고요골에서 나온 뒤로 농담을 한 번도 안 했어.」 → 1번 「엄마 목소리 말고. 네 목소리로 네 이름을 불러 봐.」 [설득(매력) DC 13 성공] → 1번 「(동전을 주워 건넨다)」 → 3번 「아버지는 좀 어때?」 → 1번 「(다른 걸 묻는다)」 → 4번 「엄마가 계속 물어보지? 아빠 괜찮냐고.」 → 1번 「(더 묻지 않는다)」 → 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」 ⇒ `tis_own_voice`
 - [camp_orso_act2](../../04_Dialogue_Database/camp_orso_act2.md): 2번 「엄마가 준 방울을 내줬네.」 → 1번 「…」 → 6번 「수도가 가까워지네.」 → 1번 「…」 → 7번 「쉬어.」
@@ -630,7 +630,7 @@
 
 - [hp_dorrin](../../04_Dialogue_Database/hp_dorrin.md): 1번 「뭐라고 하던가요?」 → 1번 「(고개를 끄덕인다)」
 
-### 캠프
+### 숲속 캠프
 
 - [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 2번 「티스. 고요골에서 나온 뒤로 농담을 한 번도 안 했어.」 → 1번 「엄마 목소리 말고. 네 목소리로 네 이름을 불러 봐.」 [설득(매력) DC 13 성공] → 1번 「(동전을 주워 건넨다)」 → 3번 「아버지는 좀 어때?」 → 1번 「(다른 걸 묻는다)」 → 4번 「엄마가 계속 물어보지? 아빠 괜찮냐고.」 → 1번 「(더 묻지 않는다)」 → 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」 ⇒ `tis_own_voice`
 - [camp_orso_act2](../../04_Dialogue_Database/camp_orso_act2.md): 2번 「엄마가 준 방울을 내줬네.」 → 1번 「…」 → 6번 「수도가 가까워지네.」 → 1번 「…」 → 7번 「쉬어.」
@@ -687,7 +687,7 @@
 - [olune_last](../../04_Dialogue_Database/olune_last.md): 1번 「[브루나] (한 걸음 나가 무릎을 꿇는다)」 → 1번 「손은 왜 그래요? 그래서 못 떠나신 거예요?」 → 1번 「사제들한테 대답한 그 목소리는요?」 → 4번 「이대로 해가 지면 어떻게 돼요?」 → 1번 「절반이나요.」 → 1번 「편히 보내 드려요, 브루나. 당신 일이잖아요.」 ⇒ `knows_vesperon_goal`, `knows_sunset_cost`, `bruna_goddess_released`
 - [trial_stair](../../04_Dialogue_Database/trial_stair.md): 1번 「(글자를 손으로 짚어 본다)」 ⇒ `tl_told`
 
-### 캠프
+### 숲속 캠프
 
 - [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 2번 「티스. 고요골에서 나온 뒤로 농담을 한 번도 안 했어.」 → 1번 「엄마 목소리 말고. 네 목소리로 네 이름을 불러 봐.」 [설득(매력) DC 13 성공] → 1번 「(동전을 주워 건넨다)」 → 3번 「아버지는 좀 어때?」 → 1번 「(다른 걸 묻는다)」 → 4번 「엄마가 계속 물어보지? 아빠 괜찮냐고.」 → 1번 「(더 묻지 않는다)」 → 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」 ⇒ `tis_own_voice`
 - [camp_orso_act2](../../04_Dialogue_Database/camp_orso_act2.md): 2번 「엄마가 준 방울을 내줬네.」 → 1번 「…」 → 6번 「수도가 가까워지네.」 → 1번 「…」 → 7번 「쉬어.」
@@ -742,7 +742,7 @@
 
 - [garden_vesperon](../../04_Dialogue_Database/garden_vesperon.md): 1번 「왜 해를 멈췄어요?」 → 1번 「(말없이 다음 말을 기다린다)」 → 1번 「(끝까지 듣는다)」 → 1번 「기억은 해 둘게요. 약속은 아니에요.」 ⇒ `vesperon_met`, `knows_vesperon_goal`, `vesperon_heard_out`
 
-### 캠프
+### 숲속 캠프
 
 - [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 2번 「티스. 고요골에서 나온 뒤로 농담을 한 번도 안 했어.」 → 1번 「엄마 목소리 말고. 네 목소리로 네 이름을 불러 봐.」 [설득(매력) DC 13 성공] → 1번 「(동전을 주워 건넨다)」 → 3번 「아버지는 좀 어때?」 → 1번 「(다른 걸 묻는다)」 → 4번 「엄마가 계속 물어보지? 아빠 괜찮냐고.」 → 1번 「(더 묻지 않는다)」 → 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」 ⇒ `tis_own_voice`
 - [camp_orso_act2](../../04_Dialogue_Database/camp_orso_act2.md): 2번 「엄마가 준 방울을 내줬네.」 → 1번 「…」 → 6번 「수도가 가까워지네.」 → 1번 「…」 → 7번 「쉬어.」
@@ -841,7 +841,7 @@
 - [calledan_awakened](../../04_Dialogue_Database/calledan_awakened.md): 1번 「위험해요. 여관에 있어요.」
 - [calledan_inn_orel](../../04_Dialogue_Database/calledan_inn_orel.md): 5번 「농가 고블린들은 잘 있어요?」 → 1번 「잘 먹었다고 하면 돼요.」 → 1번 「물건 좀 볼게요.」
 
-### 캠프
+### 숲속 캠프
 
 - [camp_tis_act2](../../04_Dialogue_Database/camp_tis_act2.md): 2번 「티스. 고요골에서 나온 뒤로 농담을 한 번도 안 했어.」 → 1번 「엄마 목소리 말고. 네 목소리로 네 이름을 불러 봐.」 [설득(매력) DC 13 성공] → 1번 「(동전을 주워 건넨다)」 → 3번 「아버지는 좀 어때?」 → 1번 「(다른 걸 묻는다)」 → 4번 「엄마가 계속 물어보지? 아빠 괜찮냐고.」 → 1번 「(더 묻지 않는다)」 → 6번 「내 말투 흉내 내지 마.」 → 1번 「(다른 걸 묻는다)」 → 7번 「잘 자.」 ⇒ `tis_own_voice`
 - [camp_orso_act3](../../04_Dialogue_Database/camp_orso_act3.md): 2번 「엄마 앞에서 부른 거, 무슨 노래였어?」 → 1번 「…」 → 4번 「끝나면 뭐 할 거야?」 → 1번 「…」 → 5번 「쉬어.」

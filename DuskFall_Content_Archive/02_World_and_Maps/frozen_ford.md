@@ -107,7 +107,7 @@
 
 ### 엘케의 집
 
-`ff_h_elke` · 건물 1층 · `data/maps/frozen_ford.json:1066`
+`ff_h_elke` · 건물 1층 · `data/maps/frozen_ford.json:772`
 
 도면 메모: 엘케의 집
 
@@ -224,7 +224,7 @@
 - 성공: 벽이 땀을 흘립니다. 안쪽에서 무언가 뜨거운 것이 자고 있습니다. 이 속도면 거인들이 갇힌 얼음은 [b]밑에서부터[/b] 무너집니다. 깨어나는 게 아니라, 깔립니다. — 켜지는 태그 [`ff_worm_seen`](../10_World_State_and_Flags/flags_def.md#ff_worm_seen)
 - 실패: 벽이 땀을 흘립니다. 여름날의 돌담처럼 따뜻합니다.
 
-**벙어리장갑 한 짝** `ch_elke_mittens` — 통찰 DC 10 · 칸 40,45 · 엘케의 집 · `data/maps/frozen_ford.json:1093`
+**벙어리장갑 한 짝** `ch_elke_mittens` — 통찰 DC 10 · 칸 40,45 · 엘케의 집 · `data/maps/frozen_ford.json:799`
 
 - 성공: 열다섯 해 동안 해마다 한 짝씩 떴습니다. 모두 왼손입니다. 오른손 것은 그 사람이 끼고 나갔습니다.
 - 실패: 털실로 뜬 벙어리장갑이 상자에 가득합니다.

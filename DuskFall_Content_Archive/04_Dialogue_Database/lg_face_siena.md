@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [노래꾼 시에나](../03_NPC_Database/lg_siena.md)에게 말 걸기(칸 72,81) | `lg_home` 그리고 `lg_free_siena` | `data/maps/calledan.json:3725` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [노래꾼 시에나](../03_NPC_Database/lg_siena.md)에게 말 걸기(칸 72,81) | `lg_home` 그리고 `lg_free_siena` | `data/maps/calledan.json:477` |
 
 ## 시작 노드
 

@@ -28,8 +28,8 @@
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | 길가 사당 | 64,112 | `bruna` | 동료 | 꺼짐(`bruna_at_march`) | [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) | `data/maps/ashbrook_vale.json:748` |
-| [해시계탑](../02_World_and_Maps/gnomon.md) | (이름 없는 구역 `chapel`) > 4층 — 종 없는 예배당 | 147,8 | `high_priest_bruna` | 중립 | `bruna_voice_embraced` | [bruna_high_priest](../04_Dialogue_Database/bruna_high_priest.md) | `data/maps/gnomon.json:621` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 52,95 | `bruna` | 동료 | 꺼짐(`bruna_recruited`) 그리고 꺼짐(`dead_bruna`) | [recruit_bruna_camp](../04_Dialogue_Database/recruit_bruna_camp.md) | `data/maps/vartan_march.json:651` |
+| [해시계탑](../02_World_and_Maps/gnomon.md) | (이름 없는 구역 `chapel`) > 4층 — 종 없는 예배당 | 147,8 | `high_priest_bruna` | 중립 | `bruna_voice_embraced` | [bruna_high_priest](../04_Dialogue_Database/bruna_high_priest.md) | `data/maps/gnomon.json:639` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 52,95 | `bruna` | 동료 | 꺼짐(`bruna_recruited`) 그리고 꺼짐(`dead_bruna`) | [recruit_bruna_camp](../04_Dialogue_Database/recruit_bruna_camp.md) | `data/maps/vartan_march.json:142` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/dried_pilgrim.webp`
 

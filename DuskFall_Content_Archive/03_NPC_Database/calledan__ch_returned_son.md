@@ -26,7 +26,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 남쪽 거리 집 1 | 64,116 | `ch_returned_son` | 중립 | 항상 | [st_returned_son](../04_Dialogue_Database/st_returned_son.md) | `data/maps/calledan.json:2979` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 남쪽 거리 집 1 | 64,116 | `ch_returned_son` | 중립 | 항상 | [st_returned_son](../04_Dialogue_Database/st_returned_son.md) | `data/maps/calledan.json:11` |
 
 겉모습: 인형 설정 `{"hair": "#7a3a1e", "skin": "#d8b088", "tunic": "#5a5a6a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

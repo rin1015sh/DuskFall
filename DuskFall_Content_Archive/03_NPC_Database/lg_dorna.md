@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 87,80 | `lg_face_dorna` | 중립 | `lg_home` 그리고 `lg_free_dorna` | [lg_face_dorna](../04_Dialogue_Database/lg_face_dorna.md) | `data/maps/calledan.json:3751` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 87,80 | `lg_face_dorna` | 중립 | `lg_home` 그리고 `lg_free_dorna` | [lg_face_dorna](../04_Dialogue_Database/lg_face_dorna.md) | `data/maps/calledan.json:503` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | (이름 없는 구역 `question_room`) > 심문실과 간수장의 방 | 154,6 | `dorna` | 중립 | 꺼짐(`lg_free_dorna`) 그리고 꺼짐(`dead_lg_dorna`) | [lg_dorna](../04_Dialogue_Database/lg_dorna.md) | `data/maps/lightless_gaol.json:117` |
 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) | 큰 배수로 | 51,13 | `dorna_wait` | 중립 | `lg_free_dorna` 그리고 꺼짐(`lg_gate_up`) 그리고 꺼짐(`dead_lg_dorna`) | [lg_waiting](../04_Dialogue_Database/lg_waiting.md) | `data/maps/lightless_gaol.json:130` |
 

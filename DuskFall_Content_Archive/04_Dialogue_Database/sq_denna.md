@@ -17,7 +17,7 @@
 | 방법 | 조건 | 원본 |
 |---|---|---|
 | [호박 평원](../02_World_and_Maps/amber_fields.md)의 [간장독 할머니](../03_NPC_Database/denna.md)에게 말 걸기(칸 27,112) | `act1_refugees_saved` 그리고 `cr_done` | `data/maps/amber_fields.json:794` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [간장독 할머니](../03_NPC_Database/denna.md)에게 말 걸기(칸 48,106) | 조건 없음(항상) | `data/maps/vartan_march.json:538` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [간장독 할머니](../03_NPC_Database/denna.md)에게 말 걸기(칸 48,106) | 조건 없음(항상) | `data/maps/vartan_march.json:29` |
 
 ## 시작 노드
 

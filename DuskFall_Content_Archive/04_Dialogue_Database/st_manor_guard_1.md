@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [바르탄 병사](../03_NPC_Database/vartan_march__manor_guard_1.md)에게 말 걸기(칸 71,48) | 조건 없음(항상) | `data/maps/vartan_march.json:689` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [바르탄 병사](../03_NPC_Database/vartan_march__manor_guard_1.md)에게 말 걸기(칸 71,48) | 조건 없음(항상) | `data/maps/vartan_march.json:180` |
 
 ## 시작 노드
 

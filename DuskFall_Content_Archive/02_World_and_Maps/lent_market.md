@@ -112,7 +112,7 @@
 
 ### (이름 없는 구역 hall_floor)
 
-`hall_floor` · 구역 · `data/maps/lent_market.json:1649`
+`hall_floor` · 구역 · `data/maps/lent_market.json:1542`
 
 - 사람: [저울지기 벨로](../03_NPC_Database/vello.md) (꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`)); [조합장 살로메 바인](../03_NPC_Database/salome.md) (꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) 그리고 꺼짐(`lm_uprising`))
 - 드나드는 길: 위층으로 올라가기; 위층으로 올라가기
@@ -174,7 +174,7 @@
 
 ### 저울 회관
 
-`hall` · 건물 1층 · `data/maps/lent_market.json:1608`
+`hall` · 건물 1층 · `data/maps/lent_market.json:1501`
 
 도면 메모: 저울 회관 — 1층 창구(조합장 살로메), 2층 문서고(계약서·신조), 지하 금고(모래시계 셋 = 차례, 따기 20)
 
@@ -183,7 +183,7 @@
 
 ### 빚꾼 여인숙
 
-`inn` · 건물 1층 · `data/maps/lent_market.json:1930`
+`inn` · 건물 1층 · `data/maps/lent_market.json:1823`
 
 도면 메모: 빚꾼 여인숙 — 다리야와 유스가 묵는 방, 쉼터
 
@@ -191,7 +191,7 @@
 
 ### 저울추 가게
 
-`lm_h_weights` · 건물 1층 · `data/maps/lent_market.json:1977`
+`lm_h_weights` · 건물 1층 · `data/maps/lent_market.json:1870`
 
 도면 메모: 저울추 가게
 
@@ -200,7 +200,7 @@
 
 ### 등잔 가게
 
-`lm_h_lamps` · 건물 1층 · `data/maps/lent_market.json:2032`
+`lm_h_lamps` · 건물 1층 · `data/maps/lent_market.json:1925`
 
 도면 메모: 등잔 가게
 
@@ -209,7 +209,7 @@
 
 ### 늙은 시계공 집
 
-`lm_h_clock` · 건물 1층 · `data/maps/lent_market.json:2075`
+`lm_h_clock` · 건물 1층 · `data/maps/lent_market.json:1968`
 
 도면 메모: 늙은 시계공 집
 
@@ -218,7 +218,7 @@
 
 ### 밥집
 
-`lm_h_eatery` · 건물 1층 · `data/maps/lent_market.json:2138`
+`lm_h_eatery` · 건물 1층 · `data/maps/lent_market.json:2031`
 
 도면 메모: 밥집
 
@@ -227,7 +227,7 @@
 
 ### 빈 쪽방
 
-`lm_h_empty` · 건물 1층 · `data/maps/lent_market.json:2181`
+`lm_h_empty` · 건물 1층 · `data/maps/lent_market.json:2074`
 
 도면 메모: 빈 쪽방
 
@@ -236,7 +236,7 @@
 
 ### 겹친 쪽방
 
-`lm_h_double` · 건물 1층 · `data/maps/lent_market.json:2183`
+`lm_h_double` · 건물 1층 · `data/maps/lent_market.json:2076`
 
 도면 메모: 겹친 쪽방
 
@@ -245,7 +245,7 @@
 
 ### 무너져 가는 쪽방
 
-`lm_h_ruin` · 건물 1층 · `data/maps/lent_market.json:2243`
+`lm_h_ruin` · 건물 1층 · `data/maps/lent_market.json:2127`
 
 도면 메모: 무너져 가는 쪽방
 
@@ -304,11 +304,11 @@
 | [하를](../03_NPC_Database/lent_market__sd_harl.md) | 하루장터 | 40,30 | lm_folk | `sd_sold` | [sd_harl](../04_Dialogue_Database/sd_harl.md) | `606` |
 | [밥집 주인](../03_NPC_Database/lent_market__sd_ama.md) | 하루장터 | 27,48 | lm_folk | `sd_sold` | [sd_ama](../04_Dialogue_Database/sd_ama.md) | `607` |
 | [보미](../03_NPC_Database/lent_market__sd_bomi.md) | 하루장터 | 37,45 | lm_folk | `sd_sold` | [sd_bomi](../04_Dialogue_Database/sd_bomi.md) | `608` |
-| [저울추 깎는 놀](../03_NPC_Database/lent_market__lm_weigher.md) | 저울추 가게 | 32,28 | folk | 항상 | [st_weigher](../04_Dialogue_Database/st_weigher.md) | `2016` |
-| [등잔 가게 미라](../03_NPC_Database/lent_market__lm_lamplighter.md) | 등잔 가게 | 46,28 | folk | 항상 | [st_lamplighter](../04_Dialogue_Database/st_lamplighter.md) | `2060` |
-| [늙은 시계공 하르](../03_NPC_Database/lent_market__lm_clockmaker.md) | 늙은 시계공 집 | 14,45 | folk | 항상 | [st_clockmaker](../04_Dialogue_Database/st_clockmaker.md) | `2122` |
-| [밥집 도나](../03_NPC_Database/lent_market__lm_cook.md) | 밥집 | 24,44 | folk | 항상 | [st_market_cook](../04_Dialogue_Database/st_market_cook.md) | `2166` |
-| [낮에 자는 로브](../03_NPC_Database/lent_market__lm_shift_day.md) | 겹친 쪽방 | 58,58 | folk | 항상 | [st_shift_day](../04_Dialogue_Database/st_shift_day.md) | `2227` |
+| [저울추 깎는 놀](../03_NPC_Database/lent_market__lm_weigher.md) | 저울추 가게 | 32,28 | folk | 항상 | [st_weigher](../04_Dialogue_Database/st_weigher.md) | `1909` |
+| [등잔 가게 미라](../03_NPC_Database/lent_market__lm_lamplighter.md) | 등잔 가게 | 46,28 | folk | 항상 | [st_lamplighter](../04_Dialogue_Database/st_lamplighter.md) | `1953` |
+| [늙은 시계공 하르](../03_NPC_Database/lent_market__lm_clockmaker.md) | 늙은 시계공 집 | 14,45 | folk | 항상 | [st_clockmaker](../04_Dialogue_Database/st_clockmaker.md) | `2015` |
+| [밥집 도나](../03_NPC_Database/lent_market__lm_cook.md) | 밥집 | 24,44 | folk | 항상 | [st_market_cook](../04_Dialogue_Database/st_market_cook.md) | `2059` |
+| [낮에 자는 로브](../03_NPC_Database/lent_market__lm_shift_day.md) | 겹친 쪽방 | 58,58 | folk | 항상 | [st_shift_day](../04_Dialogue_Database/st_shift_day.md) | `2111` |
 
 ### 굳은 사람·장면 인물(그림. 대화가 달린 사람은 말을 걸 수 있다)
 
@@ -407,47 +407,47 @@
 - 성공: 먼지 위에 네모난 자국이 남아 있습니다. 장부 한 권이 있던 자리입니다. 여기 있던 쪽지는 당신이 이미 읽었습니다.
 - 실패: 선반의 먼지가 딱 책 한 권 크기로 네모나게 비어 있습니다. 둘레를 더듬어 봐도 손에 잡히는 것이 없습니다.
 
-**빌린 하루의 계약서** `lent_contract` — 조사 DC 13 · 칸 184,5 · 회관 문서고 · `data/maps/lent_market.json:1694`
+**빌린 하루의 계약서** `lent_contract` — 조사 DC 13 · 칸 184,5 · 회관 문서고 · `data/maps/lent_market.json:1587`
 
 - 성공: 계약서에는 갚는 날이 이렇게 정해져 있습니다. 「[letter]빌린 하루는 [gold]그 하루가 저물 때[/gold] 갚는다. 갚지 못하면 하루에 하루를 더한다.[/letter]」 그런데 이 땅에서는 열다섯 해 동안 하루도 저문 적이 없습니다. 갚을 날이 온 적도, 이자가 붙은 적도 없습니다. — 켜지는 태그 [`lm_loophole`](../10_World_State_and_Flags/flags_klmn.md#lm_loophole)
 - 실패: 글자는 작고 줄은 끝도 없이 많은데, 갚는 날을 정한 줄로 자꾸 눈이 돌아갑니다. 어딘가 이상합니다. 하지만 그게 어디인지는 짚어 낼 수가 없습니다.
 
-**조합의 신조 액자** `vault_motto` — 역사 DC 12 · 칸 191,4 · 회관 문서고 · `data/maps/lent_market.json:1715`
+**조합의 신조 액자** `vault_motto` — 역사 DC 12 · 칸 191,4 · 회관 문서고 · `data/maps/lent_market.json:1608`
 
 - 성공: 액자에는 조합의 신조가 적혀 있습니다. 「한낮부터 팔아라. 밤은 덤으로 주어라. 저녁은 맨 끝에, 가장 비싸게 팔아라.」 뒤집어 보니 흰 것, 검은 것, 붉은 것, 모래시계 셋이 차례로 그려져 있습니다. 이것이 금고의 차례입니다.
 - 실패: 액자에는 조합의 신조가 적혀 있습니다. 「한낮부터 팔아라. 밤은 덤으로 주어라. 저녁은 맨 끝에, 가장 비싸게 팔아라.」 과연 장사꾼다운 말입니다. 그런데 액자가 벽에서 조금 떠 있네요.
 
-**빚 장부** `debt_ledger` — 조사 DC 10 · 칸 184,33 · 시간 금고 · `data/maps/lent_market.json:1905`
+**빚 장부** `debt_ledger` — 조사 DC 10 · 칸 184,33 · 시간 금고 · `data/maps/lent_market.json:1798`
 
 - 성공: 이름마다 빌린 하루와 갚을 하루가 적혀 있습니다. 다리야는 하루를 빌렸는데 갚을 것이 삼천 하루이고, 그 밑에 작은 글씨가 있습니다. 「동생 쪽이 모래가 더 나온다.」 당신은 장부를 통째로 품에 넣습니다. — 켜지는 태그 [`lm_ledger`](../10_World_State_and_Flags/flags_klmn.md#lm_ledger)
 - 실패: 장부에는 이름마다 빌린 날과 갚을 날이 적혀 있습니다. 다리야는 하루를 빌려 삼천 하루를 갚아야 한답니다. 작은 글씨까지 볼 틈이 없어, 당신은 장부를 통째로 품에 넣습니다. — 켜지는 태그 [`lm_ledger`](../10_World_State_and_Flags/flags_klmn.md#lm_ledger)
 
-**추 한 벌** `ch_weight_set` — 조사 DC 10 · 칸 33,28 · 저울추 가게 · `data/maps/lent_market.json:2002`
+**추 한 벌** `ch_weight_set` — 조사 DC 10 · 칸 33,28 · 저울추 가게 · `data/maps/lent_market.json:1895`
 
 - 성공: '한 시간'이라고 새긴 추가 둘입니다. 하나가 조금 가볍습니다. 가벼운 쪽에 '회관 납품'이라는 꼬리표가 달려 있습니다.
 - 실패: 놋쇠 추가 크기대로 늘어서 있습니다.
 
-**벽에 걸린 시계들** `ch_clock_wall` — 감지 DC 10 · 칸 15,44 · 늙은 시계공 집 · `data/maps/lent_market.json:2105`
+**벽에 걸린 시계들** `ch_clock_wall` — 감지 DC 10 · 칸 15,44 · 늙은 시계공 집 · `data/maps/lent_market.json:1998`
 
 - 성공: 시계 열셋이 저마다 다른 때를 가리킵니다. 귀를 기울이니 하나만 소리가 나지 않습니다. 멈춘 게 아닙니다. 그 하나만 다른 것들보다 아주 느리게 갑니다.
 - 실패: 똑딱 소리가 겹쳐서 빗소리처럼 들립니다.
 
-**문에 붙은 딱지** `ch_empty_bill` — 조사 DC 10 · 칸 47,57 · 빈 쪽방 · `data/maps/lent_market.json:2181`
+**문에 붙은 딱지** `ch_empty_bill` — 조사 DC 10 · 칸 47,57 · 빈 쪽방 · `data/maps/lent_market.json:2074`
 
 - 성공: 「[letter]세 들어 살던 이 — 이레치 밀림. 이레 가져감.[/letter]」 이 방에 살던 사람은 방세 대신 한 주를 냈습니다. 침대의 이불은 반듯이 개어져 있습니다.
 - 실패: 조합 도장이 찍힌 딱지입니다. 반은 뜯겨 나갔습니다.
 
-**벽의 분필 글씨** `sd_wall` — 감지 DC 5 · 칸 46,55 · 빈 쪽방 · 조건 `sd_sold` · `data/maps/lent_market.json:2181`
+**벽의 분필 글씨** `sd_wall` — 감지 DC 5 · 칸 46,55 · 빈 쪽방 · 조건 `sd_sold` · `data/maps/lent_market.json:2074`
 
 - 성공: 이름 넷이 적혀 있던 자리입니다. 문질러 지운 분필 가루가 바닥에 떨어져 있습니다.
 - 실패: 벽에 분필 가루가 허옇게 번져 있습니다.
 
-**침대에 그은 분필 줄** `ch_double_bed` — 통찰 DC 10 · 칸 60,57 · 겹친 쪽방 · `data/maps/lent_market.json:2210`
+**침대에 그은 분필 줄** `ch_double_bed` — 통찰 DC 10 · 칸 60,57 · 겹친 쪽방 · `data/maps/lent_market.json:2094`
 
 - 성공: 분필 줄로 침대를 반 갈라 놓았습니다. 한쪽에 '낮', 다른 쪽에 '밤'. 줄 위에 사탕이 하나 놓여 있고 '밤 사람 먹어요'라고 적혀 있습니다.
 - 실패: 침대 한가운데 분필 줄이 그어져 있습니다.
 
-**바닥의 모래** `ch_sand_floor` — 생존 DC 10 · 칸 47,67 · 무너져 가는 쪽방 · `data/maps/lent_market.json:2269`
+**바닥의 모래** `ch_sand_floor` — 생존 DC 10 · 칸 47,67 · 무너져 가는 쪽방 · `data/maps/lent_market.json:2146`
 
 - 성공: 모래 위에 비질한 자국이 있습니다. 문가에 모래 한 무더기가 단정하게 쌓여 있습니다.
 - 실패: 바닥이 온통 모래입니다. 발이 빠집니다.
@@ -481,17 +481,17 @@
 | `alley_crate` | 상자·담긴 물건 | 등 꺼진 골목 | 43,70 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×18, [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×1<br>내구 8 · AC 15 | `988` |
 | `roof_chest` | 상자·담긴 물건(잠김) | 지붕길 | 62,47 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×90, [정확의 기름](../07_Item_and_Equipment_Database/item_gear.md#oil_of_accuracy) ×1, [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×1<br>정해진 전리품: [곡예꾼의 덧신](../07_Item_and_Equipment_Database/magic_accessories.md#tumblers_slippers)<br>내구 12 · AC 15 | `991` |
 | `sift_chest` | 상자·담긴 물건(잠김) | 체질장 | 139,26 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×80, [성수](../07_Item_and_Equipment_Database/item_gear.md#holy_water) ×1, [시간 모래 한 줌](../07_Item_and_Equipment_Database/item_gear.md#hourglass_sand) ×2<br>정해진 전리품: [꿰뚫는 눈치의 반지](../07_Item_and_Equipment_Database/magic_accessories.md#ring_of_keen_insight)<br>내구 12 · AC 15 | `1003` |
-| `archive_chest` | 상자·담긴 물건(잠김) | 회관 문서고 | 194,6 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×70, [시간 모래 한 줌](../07_Item_and_Equipment_Database/item_gear.md#hourglass_sand) ×1<br>내구 12 · AC 15 | `1738` |
-| `glass_black` | 장치 | (이름 없는 구역 `vault_front`) | 186,27 | 쓸 수 있는 조건: 꺼짐(`lm_vault_open`)<br>작동 → 깃발 `lm_vault_open` 켬(순서 2.0/3.0) · note {"en": "The sand stops halfway", "ko": "모래가 떨어지다 말고 멈춥니다"} · 순서가 틀리면 → 깃발 `lm_alarm` 켬, note {"en": "The great scale in the alcove unfolds its arms. A bell rings", "ko": "벽감에 서 있던 저울이 팔을 뻗습니다. 종이 웁니다"}<br>내구 30 · AC 19 | `1785` |
-| `glass_red` | 장치 | (이름 없는 구역 `vault_front`) | 188,27 | 쓸 수 있는 조건: 꺼짐(`lm_vault_open`)<br>작동 → 깃발 `lm_vault_open` 켬(순서 3.0/3.0) · note {"en": "The sand stops halfway", "ko": "모래가 떨어지다 말고 멈춥니다"} · 순서가 틀리면 → 깃발 `lm_alarm` 켬, note {"en": "The great scale in the alcove unfolds its arms. A bell rings", "ko": "벽감에 서 있던 저울이 팔을 뻗습니다. 종이 웁니다"}<br>내구 30 · AC 19 | `1811` |
-| `glass_white` | 장치 | (이름 없는 구역 `vault_front`) | 190,27 | 쓸 수 있는 조건: 꺼짐(`lm_vault_open`)<br>작동 → 깃발 `lm_vault_open` 켬(순서 1.0/3.0) · note {"en": "The sand stops halfway", "ko": "모래가 떨어지다 말고 멈춥니다"} · 순서가 틀리면 → 깃발 `lm_alarm` 켬, note {"en": "The great scale in the alcove unfolds its arms. A bell rings", "ko": "벽감에 서 있던 저울이 팔을 뻗습니다. 종이 웁니다"}<br>내구 30 · AC 19 | `1837` |
-| `hours_door` | 문(잠김) | 시간 금고 | 187,30 | 잠김 DC 20<br>내구 60 · AC 19 | `1863` |
-| `first_hour_stand` | 장치 | 시간 금고 | 188,32 | 작동 → 깃발 `lm_first_hour` 켬 · note {"en": "A single grain rolls inside the ring", "ko": "반지 안쪽에서 모래 한 알이 구릅니다"}<br>내구 30 · AC 19 | `1874` |
-| `hours_chest` | 상자·담긴 물건(잠김) | 시간 금고 | 192,33 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×140, [시간 모래 한 줌](../07_Item_and_Equipment_Database/item_gear.md#hourglass_sand) ×2<br>내구 12 · AC 15 | `1892` |
-| `lm_lamp_crate` | 상자·담긴 물건 | 등잔 가게 | 43,28 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×10, [기름병](../07_Item_and_Equipment_Database/item_gear.md#oil_flask) ×2<br>내구 12 · AC 15 | `2057` |
-| `lm_eatery_shelf` | 상자·담긴 물건 | 밥집 | 26,44 | 안에 든 것: [흑맥주 스튜](../07_Item_and_Equipment_Database/item_food.md#stout_stew) ×1, [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) ×2<br>내구 12 · AC 15 | `2163` |
-| `lm_empty_box` | 상자·담긴 물건 | 빈 쪽방 | 49,56 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×6<br>내구 12 · AC 15 | `2181` |
-| `lm_ruin_box` | 상자·담긴 물건 | 무너져 가는 쪽방 | 49,66 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×11<br>내구 12 · AC 15 | `2266` |
+| `archive_chest` | 상자·담긴 물건(잠김) | 회관 문서고 | 194,6 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×70, [시간 모래 한 줌](../07_Item_and_Equipment_Database/item_gear.md#hourglass_sand) ×1<br>내구 12 · AC 15 | `1631` |
+| `glass_black` | 장치 | (이름 없는 구역 `vault_front`) | 186,27 | 쓸 수 있는 조건: 꺼짐(`lm_vault_open`)<br>작동 → 깃발 `lm_vault_open` 켬(순서 2.0/3.0) · note {"en": "The sand stops halfway", "ko": "모래가 떨어지다 말고 멈춥니다"} · 순서가 틀리면 → 깃발 `lm_alarm` 켬, note {"en": "The great scale in the alcove unfolds its arms. A bell rings", "ko": "벽감에 서 있던 저울이 팔을 뻗습니다. 종이 웁니다"}<br>내구 30 · AC 19 | `1678` |
+| `glass_red` | 장치 | (이름 없는 구역 `vault_front`) | 188,27 | 쓸 수 있는 조건: 꺼짐(`lm_vault_open`)<br>작동 → 깃발 `lm_vault_open` 켬(순서 3.0/3.0) · note {"en": "The sand stops halfway", "ko": "모래가 떨어지다 말고 멈춥니다"} · 순서가 틀리면 → 깃발 `lm_alarm` 켬, note {"en": "The great scale in the alcove unfolds its arms. A bell rings", "ko": "벽감에 서 있던 저울이 팔을 뻗습니다. 종이 웁니다"}<br>내구 30 · AC 19 | `1704` |
+| `glass_white` | 장치 | (이름 없는 구역 `vault_front`) | 190,27 | 쓸 수 있는 조건: 꺼짐(`lm_vault_open`)<br>작동 → 깃발 `lm_vault_open` 켬(순서 1.0/3.0) · note {"en": "The sand stops halfway", "ko": "모래가 떨어지다 말고 멈춥니다"} · 순서가 틀리면 → 깃발 `lm_alarm` 켬, note {"en": "The great scale in the alcove unfolds its arms. A bell rings", "ko": "벽감에 서 있던 저울이 팔을 뻗습니다. 종이 웁니다"}<br>내구 30 · AC 19 | `1730` |
+| `hours_door` | 문(잠김) | 시간 금고 | 187,30 | 잠김 DC 20<br>내구 60 · AC 19 | `1756` |
+| `first_hour_stand` | 장치 | 시간 금고 | 188,32 | 작동 → 깃발 `lm_first_hour` 켬 · note {"en": "A single grain rolls inside the ring", "ko": "반지 안쪽에서 모래 한 알이 구릅니다"}<br>내구 30 · AC 19 | `1767` |
+| `hours_chest` | 상자·담긴 물건(잠김) | 시간 금고 | 192,33 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×140, [시간 모래 한 줌](../07_Item_and_Equipment_Database/item_gear.md#hourglass_sand) ×2<br>내구 12 · AC 15 | `1785` |
+| `lm_lamp_crate` | 상자·담긴 물건 | 등잔 가게 | 43,28 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×10, [기름병](../07_Item_and_Equipment_Database/item_gear.md#oil_flask) ×2<br>내구 12 · AC 15 | `1950` |
+| `lm_eatery_shelf` | 상자·담긴 물건 | 밥집 | 26,44 | 안에 든 것: [흑맥주 스튜](../07_Item_and_Equipment_Database/item_food.md#stout_stew) ×1, [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) ×2<br>내구 12 · AC 15 | `2056` |
+| `lm_empty_box` | 상자·담긴 물건 | 빈 쪽방 | 49,56 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×6<br>내구 12 · AC 15 | `2074` |
+| `lm_ruin_box` | 상자·담긴 물건 | 무너져 가는 쪽방 | 49,66 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×11<br>내구 12 · AC 15 | `2143` |
 
 그 밖에 부술 수 있기만 한 물체 1개(목록은 maps.json).
 

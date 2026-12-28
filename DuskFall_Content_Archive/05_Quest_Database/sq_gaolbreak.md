@@ -187,7 +187,7 @@ flowchart TD
 
 - 대화 [lg_well/answer](../04_Dialogue_Database/lg_well.md#node-answer) 선택지 1 「(밧줄을 살핀다)」 · `data/dialogues/lg_well.json:12`
 - 대화 [lg_well/listen](../04_Dialogue_Database/lg_well.md#node-listen) 선택지 1 「(밧줄을 살핀다)」 · `data/dialogues/lg_well.json:13`
-- [왕도 칼레단](../02_World_and_Maps/calledan.md) 살펴보기 탑 마당의 마른 우물 `gaol_well_look` (살펴보기 성공) · `data/maps/calledan.json:4664`
+- [왕도 칼레단](../02_World_and_Maps/calledan.md) 살펴보기 탑 마당의 마른 우물 `gaol_well_look` (살펴보기 성공) · `data/maps/calledan.json:1416`
 
 **`lg_rule`**
 
@@ -214,7 +214,7 @@ flowchart TD
 - 맵 [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) (맵 방문) → `map:lightless_gaol` · `data/maps/lightless_gaol.json:1`
 - 대화 [lg_well/answer](../04_Dialogue_Database/lg_well.md#node-answer) 선택지 1 「(밧줄을 살핀다)」 → [`lg_knock`](../10_World_State_and_Flags/flags_klmn.md#lg_knock) · `data/dialogues/lg_well.json:12`
 - 대화 [lg_well/listen](../04_Dialogue_Database/lg_well.md#node-listen) 선택지 1 「(밧줄을 살핀다)」 → [`lg_knock`](../10_World_State_and_Flags/flags_klmn.md#lg_knock) · `data/dialogues/lg_well.json:13`
-- [왕도 칼레단](../02_World_and_Maps/calledan.md) 살펴보기 탑 마당의 마른 우물 `gaol_well_look` (살펴보기 성공) → [`lg_knock`](../10_World_State_and_Flags/flags_klmn.md#lg_knock) · `data/maps/calledan.json:4664`
+- [왕도 칼레단](../02_World_and_Maps/calledan.md) 살펴보기 탑 마당의 마른 우물 `gaol_well_look` (살펴보기 성공) → [`lg_knock`](../10_World_State_and_Flags/flags_klmn.md#lg_knock) · `data/maps/calledan.json:1416`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
 
 ### rule
@@ -236,8 +236,8 @@ flowchart TD
 
 조건: (깃발 `lg_register` 또는 깃발 `lg_met_miro`)
 
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 죄수 명부 `gaol_register` (살펴보기 성공) → [`lg_register`](../10_World_State_and_Flags/flags_klmn.md#lg_register) · `data/maps/lightless_gaol.json:1335`
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 죄수 명부 `gaol_register` (살펴보기 실패) → [`lg_register`](../10_World_State_and_Flags/flags_klmn.md#lg_register) · `data/maps/lightless_gaol.json:1335`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 죄수 명부 `gaol_register` (살펴보기 성공) → [`lg_register`](../10_World_State_and_Flags/flags_klmn.md#lg_register) · `data/maps/lightless_gaol.json:1265`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 죄수 명부 `gaol_register` (살펴보기 실패) → [`lg_register`](../10_World_State_and_Flags/flags_klmn.md#lg_register) · `data/maps/lightless_gaol.json:1265`
 - 대화 [lg_miro/way](../04_Dialogue_Database/lg_miro.md#node-way) 선택지 1 「이번엔 우리가 남아서 돌릴게.」 → [`lg_met_miro`](../10_World_State_and_Flags/flags_klmn.md#lg_met_miro) · `data/dialogues/lg_miro.json:13`
 - 시뮬레이션에서 켜짐: side, side_fight
 
@@ -249,7 +249,7 @@ flowchart TD
 
 조건: 깃발 `lg_riot`
 
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `master_bar` (장치 작동) → [`lg_riot`](../10_World_State_and_Flags/flags_klmn.md#lg_riot) · `data/maps/lightless_gaol.json:1296`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `master_bar` (장치 작동) → [`lg_riot`](../10_World_State_and_Flags/flags_klmn.md#lg_riot) · `data/maps/lightless_gaol.json:1226`
 - 시뮬레이션에서 켜짐: side, side_fight
 
 ### gate
@@ -260,12 +260,12 @@ flowchart TD
 
 조건: (깃발 `lg_saved_1` 또는 깃발 `lg_drain_known`)
 
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_havel` (조건 `lg_met_havel`; 장치 작동(lg_saved 1개 모두)) → [`lg_saved_1`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_1) · `data/maps/lightless_gaol.json:1203`
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_siena` (조건 `lg_met_siena` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 1개 모두)) → [`lg_saved_1`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_1) · `data/maps/lightless_gaol.json:1226`
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_pavel` (조건 `lg_met_pavel` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 1개 모두)) → [`lg_saved_1`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_1) · `data/maps/lightless_gaol.json:1249`
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_miro` (조건 `lg_met_miro`; 장치 작동(lg_saved 1개 모두)) → [`lg_saved_1`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_1) · `data/maps/lightless_gaol.json:1272`
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_dorna` (조건 `lg_met_dorna`; 장치 작동(lg_saved 1개 모두)) → [`lg_saved_1`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_1) · `data/maps/lightless_gaol.json:1489`
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_vera` (조건 `lg_met_vera`; 장치 작동(lg_saved 1개 모두)) → [`lg_saved_1`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_1) · `data/maps/lightless_gaol.json:1874`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_havel` (조건 `lg_met_havel`; 장치 작동(lg_saved 1개 모두)) → [`lg_saved_1`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_1) · `data/maps/lightless_gaol.json:1133`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_siena` (조건 `lg_met_siena` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 1개 모두)) → [`lg_saved_1`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_1) · `data/maps/lightless_gaol.json:1156`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_pavel` (조건 `lg_met_pavel` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 1개 모두)) → [`lg_saved_1`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_1) · `data/maps/lightless_gaol.json:1179`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_miro` (조건 `lg_met_miro`; 장치 작동(lg_saved 1개 모두)) → [`lg_saved_1`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_1) · `data/maps/lightless_gaol.json:1202`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_dorna` (조건 `lg_met_dorna`; 장치 작동(lg_saved 1개 모두)) → [`lg_saved_1`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_1) · `data/maps/lightless_gaol.json:1419`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_vera` (조건 `lg_met_vera`; 장치 작동(lg_saved 1개 모두)) → [`lg_saved_1`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_1) · `data/maps/lightless_gaol.json:1804`
 - 시뮬레이션에서 켜짐: side, side_fight
 - 대화 [dead_gaol_eight/a1](../04_Dialogue_Database/dead_gaol_eight.md#node-a1) 「이 물길은 어디로 나가요?」 (조건 꺼짐(`dead_gaol_eight_q1`)) → [`lg_drain_known`](../10_World_State_and_Flags/flags_klmn.md#lg_drain_known) · `data/dialogues/dead_gaol_eight.json:19`
 - 대화 [lg_miro/way](../04_Dialogue_Database/lg_miro.md#node-way) 선택지 1 「이번엔 우리가 남아서 돌릴게.」 → [`lg_drain_known`](../10_World_State_and_Flags/flags_klmn.md#lg_drain_known) · `data/dialogues/lg_miro.json:13`
@@ -299,12 +299,12 @@ flowchart TD
 - 대화 [lg_after/none](../04_Dialogue_Database/lg_after.md#node-none) 선택지 1 「(걷는다)」 → [`lg_home`](../10_World_State_and_Flags/flags_klmn.md#lg_home) · `data/dialogues/lg_after.json:17`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +120(맵별 배율 적용); 경험치 +150(맵별 배율 적용); 경험치 +220(맵별 배율 적용); 경험치 +300(맵별 배율 적용); 금화 +80; 아이템 얻음: 간수의 고리 ×1; 아이템 얻음: 여섯 번 기운 망토 ×1
 - 시뮬레이션에서 켜짐: side, side_fight
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_havel` (조건 `lg_met_havel`; 장치 작동(lg_saved 6개 모두)) → [`lg_saved_6`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_6) · `data/maps/lightless_gaol.json:1203`
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_siena` (조건 `lg_met_siena` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 6개 모두)) → [`lg_saved_6`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_6) · `data/maps/lightless_gaol.json:1226`
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_pavel` (조건 `lg_met_pavel` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 6개 모두)) → [`lg_saved_6`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_6) · `data/maps/lightless_gaol.json:1249`
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_miro` (조건 `lg_met_miro`; 장치 작동(lg_saved 6개 모두)) → [`lg_saved_6`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_6) · `data/maps/lightless_gaol.json:1272`
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_dorna` (조건 `lg_met_dorna`; 장치 작동(lg_saved 6개 모두)) → [`lg_saved_6`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_6) · `data/maps/lightless_gaol.json:1489`
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_vera` (조건 `lg_met_vera`; 장치 작동(lg_saved 6개 모두)) → [`lg_saved_6`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_6) · `data/maps/lightless_gaol.json:1874`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_havel` (조건 `lg_met_havel`; 장치 작동(lg_saved 6개 모두)) → [`lg_saved_6`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_6) · `data/maps/lightless_gaol.json:1133`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_siena` (조건 `lg_met_siena` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 6개 모두)) → [`lg_saved_6`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_6) · `data/maps/lightless_gaol.json:1156`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_pavel` (조건 `lg_met_pavel` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 6개 모두)) → [`lg_saved_6`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_6) · `data/maps/lightless_gaol.json:1179`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_miro` (조건 `lg_met_miro`; 장치 작동(lg_saved 6개 모두)) → [`lg_saved_6`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_6) · `data/maps/lightless_gaol.json:1202`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_dorna` (조건 `lg_met_dorna`; 장치 작동(lg_saved 6개 모두)) → [`lg_saved_6`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_6) · `data/maps/lightless_gaol.json:1419`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_vera` (조건 `lg_met_vera`; 장치 작동(lg_saved 6개 모두)) → [`lg_saved_6`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_6) · `data/maps/lightless_gaol.json:1804`
 - `lg_vera_stayed`이(가) 꺼져 있어야 한다
 
 ### home_vera — 완료
@@ -340,12 +340,12 @@ flowchart TD
 - 대화 [lg_after/none](../04_Dialogue_Database/lg_after.md#node-none) 선택지 1 「(걷는다)」 → [`lg_home`](../10_World_State_and_Flags/flags_klmn.md#lg_home) · `data/dialogues/lg_after.json:17`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +120(맵별 배율 적용); 경험치 +150(맵별 배율 적용); 경험치 +220(맵별 배율 적용); 경험치 +300(맵별 배율 적용); 금화 +80; 아이템 얻음: 간수의 고리 ×1; 아이템 얻음: 여섯 번 기운 망토 ×1
 - 시뮬레이션에서 켜짐: side, side_fight
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_havel` (조건 `lg_met_havel`; 장치 작동(lg_saved 3개 모두)) → [`lg_saved_3`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_3) · `data/maps/lightless_gaol.json:1203`
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_siena` (조건 `lg_met_siena` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 3개 모두)) → [`lg_saved_3`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_3) · `data/maps/lightless_gaol.json:1226`
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_pavel` (조건 `lg_met_pavel` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 3개 모두)) → [`lg_saved_3`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_3) · `data/maps/lightless_gaol.json:1249`
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_miro` (조건 `lg_met_miro`; 장치 작동(lg_saved 3개 모두)) → [`lg_saved_3`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_3) · `data/maps/lightless_gaol.json:1272`
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_dorna` (조건 `lg_met_dorna`; 장치 작동(lg_saved 3개 모두)) → [`lg_saved_3`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_3) · `data/maps/lightless_gaol.json:1489`
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_vera` (조건 `lg_met_vera`; 장치 작동(lg_saved 3개 모두)) → [`lg_saved_3`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_3) · `data/maps/lightless_gaol.json:1874`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_havel` (조건 `lg_met_havel`; 장치 작동(lg_saved 3개 모두)) → [`lg_saved_3`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_3) · `data/maps/lightless_gaol.json:1133`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_siena` (조건 `lg_met_siena` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 3개 모두)) → [`lg_saved_3`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_3) · `data/maps/lightless_gaol.json:1156`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_pavel` (조건 `lg_met_pavel` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 3개 모두)) → [`lg_saved_3`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_3) · `data/maps/lightless_gaol.json:1179`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_miro` (조건 `lg_met_miro`; 장치 작동(lg_saved 3개 모두)) → [`lg_saved_3`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_3) · `data/maps/lightless_gaol.json:1202`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_dorna` (조건 `lg_met_dorna`; 장치 작동(lg_saved 3개 모두)) → [`lg_saved_3`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_3) · `data/maps/lightless_gaol.json:1419`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_vera` (조건 `lg_met_vera`; 장치 작동(lg_saved 3개 모두)) → [`lg_saved_3`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_3) · `data/maps/lightless_gaol.json:1804`
 - 시뮬레이션에서 켜짐: side, side_fight
 - `lg_saved_6`이(가) 꺼져 있어야 한다
 - `lg_vera_stayed`이(가) 꺼져 있어야 한다
@@ -365,12 +365,12 @@ flowchart TD
 - 대화 [lg_after/none](../04_Dialogue_Database/lg_after.md#node-none) 선택지 1 「(걷는다)」 → [`lg_home`](../10_World_State_and_Flags/flags_klmn.md#lg_home) · `data/dialogues/lg_after.json:17`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +120(맵별 배율 적용); 경험치 +150(맵별 배율 적용); 경험치 +220(맵별 배율 적용); 경험치 +300(맵별 배율 적용); 금화 +80; 아이템 얻음: 간수의 고리 ×1; 아이템 얻음: 여섯 번 기운 망토 ×1
 - 시뮬레이션에서 켜짐: side, side_fight
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_havel` (조건 `lg_met_havel`; 장치 작동(lg_saved 1개 모두)) → [`lg_saved_1`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_1) · `data/maps/lightless_gaol.json:1203`
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_siena` (조건 `lg_met_siena` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 1개 모두)) → [`lg_saved_1`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_1) · `data/maps/lightless_gaol.json:1226`
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_pavel` (조건 `lg_met_pavel` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 1개 모두)) → [`lg_saved_1`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_1) · `data/maps/lightless_gaol.json:1249`
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_miro` (조건 `lg_met_miro`; 장치 작동(lg_saved 1개 모두)) → [`lg_saved_1`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_1) · `data/maps/lightless_gaol.json:1272`
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_dorna` (조건 `lg_met_dorna`; 장치 작동(lg_saved 1개 모두)) → [`lg_saved_1`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_1) · `data/maps/lightless_gaol.json:1489`
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_vera` (조건 `lg_met_vera`; 장치 작동(lg_saved 1개 모두)) → [`lg_saved_1`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_1) · `data/maps/lightless_gaol.json:1874`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_havel` (조건 `lg_met_havel`; 장치 작동(lg_saved 1개 모두)) → [`lg_saved_1`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_1) · `data/maps/lightless_gaol.json:1133`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_siena` (조건 `lg_met_siena` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 1개 모두)) → [`lg_saved_1`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_1) · `data/maps/lightless_gaol.json:1156`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_pavel` (조건 `lg_met_pavel` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 1개 모두)) → [`lg_saved_1`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_1) · `data/maps/lightless_gaol.json:1179`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_miro` (조건 `lg_met_miro`; 장치 작동(lg_saved 1개 모두)) → [`lg_saved_1`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_1) · `data/maps/lightless_gaol.json:1202`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_dorna` (조건 `lg_met_dorna`; 장치 작동(lg_saved 1개 모두)) → [`lg_saved_1`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_1) · `data/maps/lightless_gaol.json:1419`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_vera` (조건 `lg_met_vera`; 장치 작동(lg_saved 1개 모두)) → [`lg_saved_1`](../10_World_State_and_Flags/flags_klmn.md#lg_saved_1) · `data/maps/lightless_gaol.json:1804`
 - 시뮬레이션에서 켜짐: side, side_fight
 - `lg_saved_3`이(가) 꺼져 있어야 한다
 

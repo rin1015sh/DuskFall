@@ -1,6 +1,6 @@
 # 여러 분기가 겹칠 때
 
-시험 179개.
+시험 195개.
 
 ## MX-001 대화 ashcloak_hunt/greet 선택지 1: ashcloak_fled + 꺼짐 mark_spread_2
 
@@ -65,7 +65,7 @@
 | --- | --- |
 | 테스트 ID | MX-004 |
 | 목적 | 대화 bond_bruna_2: act1_refugees_saved + act1_refugees_given + act1_odric_blackmailed + act2_started |
-| 시작 조건 | 캠프. 켤 깃발: `bond_bruna_1`, `act1_refugees_saved` · 끌 깃발: `bond_bruna_2` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `bond_bruna_1`, `act1_refugees_saved` · 끌 깃발: `bond_bruna_2` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=bond_bruna_1,act1_refugees_saved --debug=1` |
 | 필요한 캐릭터·아이템 | [favor: bruna_30] |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`act1_refugees_given`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/given` 「좋아요. 이백에 하죠.」<br>`act1_odric_blackmailed`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/blackmail` 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」<br>`act2_started`을(를) 켜는 곳: 대화 `border_threshold/cross` 「넘는다. 남은 일은 여기 두고 간다.」 |
@@ -84,7 +84,7 @@
 | --- | --- |
 | 테스트 ID | MX-005 |
 | 목적 | 대화 bond_isern_2: act1_refugees_saved + act1_refugees_given + act1_odric_blackmailed + act2_started |
-| 시작 조건 | 캠프. 켤 깃발: `bond_isern_1`, `act1_refugees_saved` · 끌 깃발: `bond_isern_2` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `bond_isern_1`, `act1_refugees_saved` · 끌 깃발: `bond_isern_2` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=bond_isern_1,act1_refugees_saved --debug=1` |
 | 필요한 캐릭터·아이템 | [favor: isern_40] |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`act1_refugees_given`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/given` 「좋아요. 이백에 하죠.」<br>`act1_odric_blackmailed`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/blackmail` 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」<br>`act2_started`을(를) 켜는 곳: 대화 `border_threshold/cross` 「넘는다. 남은 일은 여기 두고 간다.」 |
@@ -103,7 +103,7 @@
 | --- | --- |
 | 테스트 ID | MX-006 |
 | 목적 | 대화 bond_leonic_2: act1_refugees_saved + act1_refugees_given + act1_odric_blackmailed + act2_started |
-| 시작 조건 | 캠프. 켤 깃발: `bond_leonic_1`, `act1_refugees_saved` · 끌 깃발: `bond_leonic_2` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `bond_leonic_1`, `act1_refugees_saved` · 끌 깃발: `bond_leonic_2` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=bond_leonic_1,act1_refugees_saved --debug=1` |
 | 필요한 캐릭터·아이템 | [favor: leonic_20] |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`act1_refugees_given`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/given` 「좋아요. 이백에 하죠.」<br>`act1_odric_blackmailed`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/blackmail` 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」<br>`act2_started`을(를) 켜는 곳: 대화 `border_threshold/cross` 「넘는다. 남은 일은 여기 두고 간다.」 |
@@ -122,7 +122,7 @@
 | --- | --- |
 | 테스트 ID | MX-007 |
 | 목적 | 대화 bond_orso_2: act1_refugees_saved + act1_refugees_given + act1_odric_blackmailed + act2_started |
-| 시작 조건 | 캠프. 켤 깃발: `bond_orso_1`, `act1_refugees_saved` · 끌 깃발: `bond_orso_2` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `bond_orso_1`, `act1_refugees_saved` · 끌 깃발: `bond_orso_2` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=bond_orso_1,act1_refugees_saved --debug=1` |
 | 필요한 캐릭터·아이템 | [favor: orso_30] |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`act1_refugees_given`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/given` 「좋아요. 이백에 하죠.」<br>`act1_odric_blackmailed`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/blackmail` 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」<br>`act2_started`을(를) 켜는 곳: 대화 `border_threshold/cross` 「넘는다. 남은 일은 여기 두고 간다.」 |
@@ -141,7 +141,7 @@
 | --- | --- |
 | 테스트 ID | MX-008 |
 | 목적 | 대화 bond_orso_3: orso_told_mother + orso_confessed + orso_lied + orso_paid_off + orso_took_loot + orso_returned_relics |
-| 시작 조건 | 캠프. 켤 깃발: `bond_orso_2`, `orso_told_mother` · 끌 깃발: `bond_orso_3` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `bond_orso_2`, `orso_told_mother` · 끌 깃발: `bond_orso_3` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=bond_orso_2,orso_told_mother --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`orso_told_mother`을(를) 켜는 곳: 오르소 케인 대화 `camp_orso_act1/origin` 「어디 출신이야?」<br>`orso_confessed`을(를) 켜는 곳: 페란 대화 `orso_toll/confessed` 「사실대로 말해, 오르소.」<br>`orso_lied`을(를) 켜는 곳: 페란 대화 `orso_toll/lied` 「세상에 가수가 한둘이에요? 다른 사람이었겠죠.」<br>`orso_paid_off`을(를) 켜는 곳: 페란 대화 `orso_toll/paid` 「보상할게요. 금화 100닢이에요.」<br>`orso_took_loot`을(를) 켜는 곳: 오르소 케인 대화 `orso_relics/took` 「다 가져가자. 주인들은 안 돌아와.」<br>`orso_returned_relics`을(를) 켜는 곳: 오르소 케인 대화 `orso_relics/returned` 「피난민 캠프에 돌려주자. 가족이 있을 거야.」 |
@@ -160,7 +160,7 @@
 | --- | --- |
 | 테스트 ID | MX-009 |
 | 목적 | 대화 bond_sayra_2: act1_refugees_saved + act1_refugees_given + act1_odric_blackmailed + act2_started |
-| 시작 조건 | 캠프. 켤 깃발: `bond_sayra_1`, `act1_refugees_saved` · 끌 깃발: `bond_sayra_2` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `bond_sayra_1`, `act1_refugees_saved` · 끌 깃발: `bond_sayra_2` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=bond_sayra_1,act1_refugees_saved --debug=1` |
 | 필요한 캐릭터·아이템 | [favor: sayra_30] |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`act1_refugees_given`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/given` 「좋아요. 이백에 하죠.」<br>`act1_odric_blackmailed`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/blackmail` 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」<br>`act2_started`을(를) 켜는 곳: 대화 `border_threshold/cross` 「넘는다. 남은 일은 여기 두고 간다.」 |
@@ -179,7 +179,7 @@
 | --- | --- |
 | 테스트 ID | MX-010 |
 | 목적 | 대화 bond_sayra_3: sayra_let_go_revealed + sayra_forgiven + sayra_exiled + sayra_marok_accepts + sayra_confessed_player + sayra_confessed_torvan |
-| 시작 조건 | 캠프. 켤 깃발: `bond_sayra_2`, `sayra_let_go_revealed` · 끌 깃발: `bond_sayra_3` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `bond_sayra_2`, `sayra_let_go_revealed` · 끌 깃발: `bond_sayra_3` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=bond_sayra_2,sayra_let_go_revealed --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`sayra_let_go_revealed`을(를) 켜는 곳: 사이라 벨 대화 `sayra_gate/know` 「아는 애야?」<br>`sayra_forgiven`을(를) 켜는 곳: 사이라 벨 대화 `sayra_gate/forgive` 「토르방, 그 손을 놓게 만든 건 당신이 닫던 문이에요.」<br>`sayra_exiled`을(를) 켜는 곳: 재망토 단장 마로크 대화 `marok_camp/exiled` 「숨기려면 숨길 수 있었어요. 제 발로 와서 당신한테 제일 먼…」<br>`sayra_marok_accepts`을(를) 켜는 곳: 재망토 단장 마로크 대화 `marok_camp/accepts` 「숨기려면 숨길 수 있었어요. 제 발로 와서 당신한테 제일 먼…」<br>`sayra_confessed_player`을(를) 켜는 곳: 사이라 벨 대화 `sayra_gate/comfort` 「네 잘못 아니야.」<br>`sayra_confessed_torvan`을(를) 켜는 곳: 사이라 벨 대화 `sayra_gate/forgive` 「토르방, 그 손을 놓게 만든 건 당신이 닫던 문이에요.」 / 사이라 벨 대화 `sayra_gate/cold` 「토르방, 그 손을 놓게 만든 건 당신이 닫던 문이에요.」 |
@@ -198,7 +198,7 @@
 | --- | --- |
 | 테스트 ID | MX-011 |
 | 목적 | 대화 bond_tis_2: act1_refugees_saved + act1_refugees_given + act1_odric_blackmailed + act2_started |
-| 시작 조건 | 캠프. 켤 깃발: `bond_tis_1`, `act1_refugees_saved` · 끌 깃발: `bond_tis_2` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `bond_tis_1`, `act1_refugees_saved` · 끌 깃발: `bond_tis_2` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=bond_tis_1,act1_refugees_saved --debug=1` |
 | 필요한 캐릭터·아이템 | [favor: tis_40] |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`act1_refugees_given`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/given` 「좋아요. 이백에 하죠.」<br>`act1_odric_blackmailed`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/blackmail` 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」<br>`act2_started`을(를) 켜는 곳: 대화 `border_threshold/cross` 「넘는다. 남은 일은 여기 두고 간다.」 |
@@ -217,7 +217,7 @@
 | --- | --- |
 | 테스트 ID | MX-012 |
 | 목적 | 대화 bond_tis_3: tis_own_voice + tis_mother_let_go + tis_mother_tricked + tis_mother_exposed |
-| 시작 조건 | 캠프. 켤 깃발: `bond_tis_2`, `tis_own_voice` · 끌 깃발: `bond_tis_3` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `bond_tis_2`, `tis_own_voice` · 끌 깃발: `bond_tis_3` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=bond_tis_2,tis_own_voice --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`tis_own_voice`을(를) 켜는 곳: 티스 마르로우 대화 `camp_tis_act2/own` 「엄마 목소리 말고. 네 목소리로 네 이름을 불러 봐.」<br>`tis_mother_let_go`을(를) 켜는 곳: 로웨나 마르로우 대화 `tis_rowena/let_go` 「티스, 네 엄마야. 네가 정해.」<br>`tis_mother_tricked`을(를) 켜는 곳: 로웨나 마르로우 대화 `tis_rowena/tricked` 「티스, 거짓말로라도 데리고 나가자. 아빠가 죽어 간다고 해.」<br>`tis_mother_exposed`을(를) 켜는 곳: 로웨나 마르로우 대화 `tis_rowena/exposed` 「그럼 재망토에 이 마을을 알릴게요. 그 사람들이 다 끝내 주…」 |
@@ -236,7 +236,7 @@
 | --- | --- |
 | 테스트 ID | MX-013 |
 | 목적 | 대화 bond_torvan_2: act1_refugees_saved + act1_refugees_given + act1_odric_blackmailed + act2_started |
-| 시작 조건 | 캠프. 켤 깃발: `bond_torvan_1`, `act1_refugees_saved` · 끌 깃발: `bond_torvan_2` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `bond_torvan_1`, `act1_refugees_saved` · 끌 깃발: `bond_torvan_2` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=bond_torvan_1,act1_refugees_saved --debug=1` |
 | 필요한 캐릭터·아이템 | [favor: torvan_40] |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`act1_refugees_given`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/given` 「좋아요. 이백에 하죠.」<br>`act1_odric_blackmailed`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/blackmail` 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」<br>`act2_started`을(를) 켜는 곳: 대화 `border_threshold/cross` 「넘는다. 남은 일은 여기 두고 간다.」 |
@@ -255,7 +255,7 @@
 | --- | --- |
 | 테스트 ID | MX-014 |
 | 목적 | 대화 bond_torvan_3: torvan_daughter_woken + torvan_daughter_left |
-| 시작 조건 | 캠프. 켤 깃발: `bond_torvan_2`, `torvan_daughter_woken` · 끌 깃발: `bond_torvan_3` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `bond_torvan_2`, `torvan_daughter_woken` · 끌 깃발: `bond_torvan_3` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=bond_torvan_2,torvan_daughter_woken --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`torvan_daughter_woken`을(를) 켜는 곳: 토르방 하르크 대화 `torvan_rine/woken` 「(뒤따라 뛴다)」 / 토르방 하르크 대화 `torvan_rine_alone/woken` 「(숨을 죽인다)」<br>`torvan_daughter_left`을(를) 켜는 곳: 토르방 하르크 대화 `torvan_rine/left` 「지금은 두고, 해가 질 때까지 기다려요.」 |
@@ -426,7 +426,7 @@
 | --- | --- |
 | 테스트 ID | MX-023 |
 | 목적 | 대화 camp_bruna_act2: act2_started + 꺼짐 act3_started |
-| 시작 조건 | 캠프. 켤 깃발: `act2_started` · 끌 깃발: `act3_started` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `act2_started` · 끌 깃발: `act3_started` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=act2_started --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act2_started`을(를) 켜는 곳: 대화 `border_threshold/cross` 「넘는다. 남은 일은 여기 두고 간다.」<br>`act3_started`을(를) 켜는 곳: 대화 `calledan_threshold/cross` 「넘는다. 저녁 들판에는 다시 못 온다.」 |
@@ -445,7 +445,7 @@
 | --- | --- |
 | 테스트 ID | MX-024 |
 | 목적 | 대화 camp_iren_act2: act2_started + 꺼짐 act3_started |
-| 시작 조건 | 캠프. 켤 깃발: `act2_started` · 끌 깃발: `act3_started` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `act2_started` · 끌 깃발: `act3_started` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=act2_started --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act2_started`을(를) 켜는 곳: 대화 `border_threshold/cross` 「넘는다. 남은 일은 여기 두고 간다.」<br>`act3_started`을(를) 켜는 곳: 대화 `calledan_threshold/cross` 「넘는다. 저녁 들판에는 다시 못 온다.」 |
@@ -464,7 +464,7 @@
 | --- | --- |
 | 테스트 ID | MX-025 |
 | 목적 | 대화 camp_isern_act2: act2_started + 꺼짐 act3_started |
-| 시작 조건 | 캠프. 켤 깃발: `act2_started` · 끌 깃발: `act3_started` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `act2_started` · 끌 깃발: `act3_started` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=act2_started --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act2_started`을(를) 켜는 곳: 대화 `border_threshold/cross` 「넘는다. 남은 일은 여기 두고 간다.」<br>`act3_started`을(를) 켜는 곳: 대화 `calledan_threshold/cross` 「넘는다. 저녁 들판에는 다시 못 온다.」 |
@@ -483,7 +483,7 @@
 | --- | --- |
 | 테스트 ID | MX-026 |
 | 목적 | 대화 camp_last_night: dream4_seen + act3_alone + act3_with_ashcloak + act3_with_house + 꺼짐 last_night_seen |
-| 시작 조건 | 캠프. 켤 깃발: `dream4_seen`, `act3_alone` · 끌 깃발: `last_night_seen` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `dream4_seen`, `act3_alone` · 끌 깃발: `last_night_seen` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=dream4_seen,act3_alone --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`dream4_seen`을(를) 켜는 곳: 베스페론 대화 `dream_garden_4/gift` 「이번엔 무슨 선물인데요?」<br>`act3_alone`을(를) 켜는 곳: 대화 `calledan_factions/osrel` 「이세른, 저 마법사들 중에 오스렐이 있어요? 주문부터 멈추게…」 / 대화 `calledan_factions/alone` 「어느 쪽 편도 안 들어요. 다들 비켜요.」<br>`act3_with_ashcloak`을(를) 켜는 곳: 대화 `calledan_factions/ashcloak` 「(마로크에게) 약속대로 왔어요. 우리가 설 자리는 어디예요?」 / 대화 `calledan_factions/ashcloak_cut` 「(마로크에게) 약속대로 왔어요. 카스가 지키던 데를 지나서요.」<br>`act3_with_house`을(를) 켜는 곳: 대화 `calledan_factions/house` 「(세레이에게) 원장님, 저 문 좀 열어 주시겠어요?」 / 대화 `calledan_factions/house_seized` 「(수사들에게) 이 집이 누구 말을 듣는지 잊었어? 문으로 가.」<br>`last_night_seen`을(를) 켜는 곳: 대화 `camp_last_night/sleep` 「(불을 끄고 눕는다)」 |
@@ -502,7 +502,7 @@
 | --- | --- |
 | 테스트 ID | MX-027 |
 | 목적 | 대화 camp_leonic_act2: act2_started + 꺼짐 act3_started |
-| 시작 조건 | 캠프. 켤 깃발: `act2_started` · 끌 깃발: `act3_started` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `act2_started` · 끌 깃발: `act3_started` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=act2_started --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act2_started`을(를) 켜는 곳: 대화 `border_threshold/cross` 「넘는다. 남은 일은 여기 두고 간다.」<br>`act3_started`을(를) 켜는 곳: 대화 `calledan_threshold/cross` 「넘는다. 저녁 들판에는 다시 못 온다.」 |
@@ -521,7 +521,7 @@
 | --- | --- |
 | 테스트 ID | MX-028 |
 | 목적 | 대화 camp_orso_act2: act2_started + 꺼짐 act3_started |
-| 시작 조건 | 캠프. 켤 깃발: `act2_started` · 끌 깃발: `act3_started` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `act2_started` · 끌 깃발: `act3_started` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=act2_started --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act2_started`을(를) 켜는 곳: 대화 `border_threshold/cross` 「넘는다. 남은 일은 여기 두고 간다.」<br>`act3_started`을(를) 켜는 곳: 대화 `calledan_threshold/cross` 「넘는다. 저녁 들판에는 다시 못 온다.」 |
@@ -540,7 +540,7 @@
 | --- | --- |
 | 테스트 ID | MX-029 |
 | 목적 | 대화 camp_sayra_act2: act2_started + 꺼짐 act3_started |
-| 시작 조건 | 캠프. 켤 깃발: `act2_started` · 끌 깃발: `act3_started` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `act2_started` · 끌 깃발: `act3_started` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=act2_started --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act2_started`을(를) 켜는 곳: 대화 `border_threshold/cross` 「넘는다. 남은 일은 여기 두고 간다.」<br>`act3_started`을(를) 켜는 곳: 대화 `calledan_threshold/cross` 「넘는다. 저녁 들판에는 다시 못 온다.」 |
@@ -559,7 +559,7 @@
 | --- | --- |
 | 테스트 ID | MX-030 |
 | 목적 | 대화 camp_torvan_act2/greet 선택지 3: torvan_daughter_left + 꺼짐 torvan_daughter_woken |
-| 시작 조건 | 캠프. 켤 깃발: `torvan_daughter_left` · 끌 깃발: `torvan_daughter_woken` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `torvan_daughter_left` · 끌 깃발: `torvan_daughter_woken` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=act2_started,torvan_daughter_left --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`torvan_daughter_left`을(를) 켜는 곳: 토르방 하르크 대화 `torvan_rine/left` 「지금은 두고, 해가 질 때까지 기다려요.」<br>`torvan_daughter_woken`을(를) 켜는 곳: 토르방 하르크 대화 `torvan_rine/woken` 「(뒤따라 뛴다)」 / 토르방 하르크 대화 `torvan_rine_alone/woken` 「(숨을 죽인다)」 |
@@ -578,7 +578,7 @@
 | --- | --- |
 | 테스트 ID | MX-031 |
 | 목적 | 대화 camp_torvan_act2/greet 선택지 5: house_seized + torvan_daughter_woken |
-| 시작 조건 | 캠프. 켤 깃발: `house_seized`, `torvan_daughter_woken` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `house_seized`, `torvan_daughter_woken` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=act2_started,house_seized,torvan_daughter_woken --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`house_seized`을(를) 켜는 곳: 원장 세레이 대화 `abbess_serei/seized` 「이제 이 집은 우리 거야. 수사들부터 물려.」 / 원장 세레이 대화 `abbess_serei/seize_fight` 「이제 이 집은 우리 거야. 수사들부터 물려.」 전투 뒤<br>`torvan_daughter_woken`을(를) 켜는 곳: 토르방 하르크 대화 `torvan_rine/woken` 「(뒤따라 뛴다)」 / 토르방 하르크 대화 `torvan_rine_alone/woken` 「(숨을 죽인다)」 |
@@ -654,7 +654,7 @@
 | --- | --- |
 | 테스트 ID | MX-035 |
 | 목적 | 대화 dream_garden_3: act2_started + 꺼짐 dream3_seen + house_truth_seen + knows_seven_anchors + has_dawn_shard + vesperon_met |
-| 시작 조건 | 캠프. 켤 깃발: `act2_started`, `house_truth_seen` · 끌 깃발: `dream3_seen` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `act2_started`, `house_truth_seen` · 끌 깃발: `dream3_seen` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=act2_started,house_truth_seen --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act2_started`을(를) 켜는 곳: 대화 `border_threshold/cross` 「넘는다. 남은 일은 여기 두고 간다.」<br>`dream3_seen`을(를) 켜는 곳: 베스페론 대화 `dream_garden_3/greet`<br>`house_truth_seen`을(를) 켜는 곳: 원장 세레이 대화 `abbess_serei/called` 「왕께서 부르신다고요?」 / 원장 세레이 대화 `abbess_serei/shelter`<br>`knows_seven_anchors`을(를) 켜는 곳: 재망토 단장 마로크 대화 `marok_camp/anchors` 「닻이 뭐예요?」 / 재망토 단장 마로크 대화 `marok_camp/son` 「일곱째 관문에도 닻이 있어요?」<br>`has_dawn_shard`을(를) 켜는 곳: 재망토 단장 마로크 대화 `marok_camp/truce` 「사이라가 그랬어요. 경계 안에서 당신을 찾으라고.」 / 호박 평원 살펴보기 유리 흙 `fallen_sunshard`(살펴보기 성공)<br>`vesperon_met`을(를) 켜는 곳: 베스페론 대화 `garden_vesperon/greet` |
@@ -673,7 +673,7 @@
 | --- | --- |
 | 테스트 ID | MX-036 |
 | 목적 | 대화 eve_of_border: act1_refugees_saved + act1_refugees_given + act1_odric_blackmailed + 꺼짐 act1_seven_truth |
-| 시작 조건 | 캠프. 켤 깃발: `act1_refugees_saved` · 끌 깃발: `act1_seven_truth` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `act1_refugees_saved` · 끌 깃발: `act1_seven_truth` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=act1_refugees_saved --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`act1_refugees_given`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/given` 「좋아요. 이백에 하죠.」<br>`act1_odric_blackmailed`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/blackmail` 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」<br>`act1_seven_truth`을(를) 켜는 곳: 대화 `eve_of_border/letter` 「(사이라의 전령이 두고 간 편지를 편다)」 / 대화 `eve_of_border/hymn` 「(이렌이 건넨 낡은 찬송집을 편다)」 |
@@ -1319,7 +1319,7 @@
 | --- | --- |
 | 테스트 ID | MX-070 |
 | 목적 | 대화 night_anchor: first_anchor_cut + 꺼짐 act3_started |
-| 시작 조건 | 캠프. 켤 깃발: `first_anchor_cut` · 끌 깃발: `act3_started`, `night_anchor` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `first_anchor_cut` · 끌 깃발: `act3_started`, `night_anchor` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=first_anchor_cut --debug=1` |
 | 필요한 캐릭터·아이템 | ([here: torvan] 또는 [here: tis] 또는 [here: isern] 또는 [here: bruna] 또는 [here: leonic] 또는 [here: iren] 또는 [here: sayra] 또는 [here: orso]) |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`first_anchor_cut`을(를) 켜는 곳: 테반 루크 대화 `first_anchor/cut` 「비슷해요. 당신을 끊으러 왔어요.」<br>`act3_started`을(를) 켜는 곳: 대화 `calledan_threshold/cross` 「넘는다. 저녁 들판에는 다시 못 온다.」 |
@@ -1338,7 +1338,7 @@
 | --- | --- |
 | 테스트 ID | MX-071 |
 | 목적 | 대화 night_border: act2_started + 꺼짐 act3_started |
-| 시작 조건 | 캠프. 켤 깃발: `act2_started` · 끌 깃발: `act3_started`, `night_border` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `act2_started` · 끌 깃발: `act3_started`, `night_border` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=act2_started --debug=1` |
 | 필요한 캐릭터·아이템 | ([here: torvan] 또는 [here: tis] 또는 [here: isern] 또는 [here: bruna] 또는 [here: leonic] 또는 [here: iren] 또는 [here: sayra] 또는 [here: orso]) |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act2_started`을(를) 켜는 곳: 대화 `border_threshold/cross` 「넘는다. 남은 일은 여기 두고 간다.」<br>`act3_started`을(를) 켜는 곳: 대화 `calledan_threshold/cross` 「넘는다. 저녁 들판에는 다시 못 온다.」 |
@@ -1357,7 +1357,7 @@
 | --- | --- |
 | 테스트 ID | MX-072 |
 | 목적 | 대화 night_tithe: act1_refugees_saved + act1_refugees_given + act1_odric_blackmailed + 꺼짐 act3_started |
-| 시작 조건 | 캠프. 켤 깃발: `act1_refugees_saved` · 끌 깃발: `act3_started`, `night_tithe` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `act1_refugees_saved` · 끌 깃발: `act3_started`, `night_tithe` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=act1_refugees_saved --debug=1` |
 | 필요한 캐릭터·아이템 | ([here: torvan] 또는 [here: tis] 또는 [here: isern] 또는 [here: bruna] 또는 [here: leonic] 또는 [here: iren] 또는 [here: sayra] 또는 [here: orso]) |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`act1_refugees_given`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/given` 「좋아요. 이백에 하죠.」<br>`act1_odric_blackmailed`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/blackmail` 「그 장부, 지금 내 손에 있어. 올해 헌납은 없어.」<br>`act3_started`을(를) 켜는 곳: 대화 `calledan_threshold/cross` 「넘는다. 저녁 들판에는 다시 못 온다.」 |
@@ -1376,7 +1376,7 @@
 | --- | --- |
 | 테스트 ID | MX-073 |
 | 목적 | 대화 night_well: wl_heard + 꺼짐 wl_done + 꺼짐 wl_out + 꺼짐 wl_gone + 꺼짐 act2_started |
-| 시작 조건 | 캠프. 켤 깃발: `wl_heard` · 끌 깃발: `wl_done`, `wl_out`, `wl_gone`, `act2_started` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `wl_heard` · 끌 깃발: `wl_done`, `wl_out`, `wl_gone`, `act2_started` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=wl_heard --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`wl_heard`을(를) 켜는 곳: 대화 `sq_well/greet`<br>`wl_done`을(를) 켜는 곳: 간장독 할머니 대화 `sq_denna/boy` 「이 아이를 좀 맡아 주시겠어요?」 / 대화 `sq_well/out2` 「이제 나와. 캠프에 자리를 알아봐 줄게.」<br>`wl_out`을(를) 켜는 곳: 대화 `sq_well/out` 「이제 나와. 숨을 곳을 알아.」 / 대화 `sq_well/out2` 「이제 나와. 캠프에 자리를 알아봐 줄게.」<br>`wl_gone`을(를) 켜는 곳: 대화 `night_well/greet`<br>`act2_started`을(를) 켜는 곳: 대화 `border_threshold/cross` 「넘는다. 남은 일은 여기 두고 간다.」 |
@@ -2012,7 +2012,7 @@
 | 확인할 월드 상태 | 조건: `seventh_anchor_cut` 그리고 꺼짐(`torvan_daughter_woken`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/seventh_gate.json:935` |
+| 원본 | `data/maps/seventh_gate.json:867` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [st_rine_awake](../04_Dialogue_Database/st_rine_awake.md) |
 
@@ -2022,7 +2022,7 @@
 | --- | --- |
 | 테스트 ID | MX-107 |
 | 목적 | 대화 torvan_gate/greet 선택지 5: torvan_daughter_left + 꺼짐 torvan_daughter_woken |
-| 시작 조건 | 캠프. 켤 깃발: `torvan_daughter_left` · 끌 깃발: `torvan_daughter_woken` |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `torvan_daughter_left` · 끌 깃발: `torvan_daughter_woken` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=last_night_seen,torvan_daughter_left --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`torvan_daughter_left`을(를) 켜는 곳: 토르방 하르크 대화 `torvan_rine/left` 「지금은 두고, 해가 질 때까지 기다려요.」<br>`torvan_daughter_woken`을(를) 켜는 곳: 토르방 하르크 대화 `torvan_rine/woken` 「(뒤따라 뛴다)」 / 토르방 하르크 대화 `torvan_rine_alone/woken` 「(숨을 죽인다)」 |
@@ -2525,7 +2525,7 @@
 | 확인할 월드 상태 | 조건: `ashcloak_allied` 그리고 꺼짐(`dead_marok`) 그리고 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:3295` |
+| 원본 | `data/maps/calledan.json:47` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2544,7 +2544,7 @@
 | 확인할 월드 상태 | 조건: (`house_protected` 또는 `house_seized`) 그리고 꺼짐(`dead_serei`) 그리고 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:3339` |
+| 원본 | `data/maps/calledan.json:91` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2563,7 +2563,7 @@
 | 확인할 월드 상태 | 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` 그리고 꺼짐(`dead_serei`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:3441` |
+| 원본 | `data/maps/calledan.json:193` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2582,7 +2582,7 @@
 | 확인할 월드 상태 | 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:3450` |
+| 원본 | `data/maps/calledan.json:202` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2601,7 +2601,7 @@
 | 확인할 월드 상태 | 조건: `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 꺼짐(`house_kept_freed`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:3468` |
+| 원본 | `data/maps/calledan.json:220` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2620,7 +2620,7 @@
 | 확인할 월드 상태 | 조건: `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 `square_blocked` 그리고 꺼짐(`square_passed`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:3662` |
+| 원본 | `data/maps/calledan.json:414` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2639,7 +2639,7 @@
 | 확인할 월드 상태 | 조건: `lm_dariya_free` 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`dead_dariya`) 그리고 (`act3_with_ashcloak` 또는 `act3_with_house` 또는 `act3_alone` 또는 `square_passed`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:3686` |
+| 원본 | `data/maps/calledan.json:438` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2658,7 +2658,7 @@
 | 확인할 월드 상태 | 조건: `lg_home` 그리고 `lg_free_havel` 그리고 꺼짐(`dead_lg_havel`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:3712` |
+| 원본 | `data/maps/calledan.json:464` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2677,7 +2677,7 @@
 | 확인할 월드 상태 | 조건: `lg_home` 그리고 `lg_judge_free` |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:3790` |
+| 원본 | `data/maps/calledan.json:542` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2696,7 +2696,7 @@
 | 확인할 월드 상태 | 조건: `bell_5` 그리고 `act1_refugees_saved` 그리고 꺼짐(`dead_halda`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:3816` |
+| 원본 | `data/maps/calledan.json:568` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2715,7 +2715,7 @@
 | 확인할 월드 상태 | 조건: (`fenel_trail_1` 또는 `fenel_vault_done` 또는 `debt_shifted_to_odric` 또는 `debt_forged` 또는 `orso_given_to_house` 또는 `spared_fenel`) 그리고 꺼짐(`fenel_closed`) 그리고 (`spared_fenel` 또는 꺼짐(`dead_fenel`)) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:3828` |
+| 원본 | `data/maps/calledan.json:580` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2734,7 +2734,7 @@
 | 확인할 월드 상태 | 조건: `db_oda_covered` 그리고 꺼짐(`renna_answered`) 그리고 꺼짐(`dead_renna`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:3840` |
+| 원본 | `data/maps/calledan.json:592` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2753,7 +2753,7 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`dead_orel`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:771` |
+| 원본 | `data/maps/calledan.json:11` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2772,7 +2772,7 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`act1_refugees_saved`) 그리고 `dead_orel` |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:783` |
+| 원본 | `data/maps/calledan.json:11` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -2791,53 +2791,357 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`first_anchor_cut`) 그리고 꺼짐(`seventh_anchor_cut`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/calledan.json:1110` |
+| 원본 | `data/maps/calledan.json:11` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
-## MX-148 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
+## MX-148 숲속 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | MX-148 |
-| 목적 | 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left |
-| 시작 조건 | 캠프. 켤 깃발: `torvan_daughter_woken` · 끌 깃발: `torvan_left` |
+| 목적 | 숲속 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `torvan_daughter_woken` · 끌 깃발: `torvan_left` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=torvan_daughter_woken --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`torvan_daughter_woken`을(를) 켜는 곳: 토르방 하르크 대화 `torvan_rine/woken` 「(뒤따라 뛴다)」 / 토르방 하르크 대화 `torvan_rine_alone/woken` 「(숨을 죽인다)」<br>`torvan_left`을(를) 켜는 곳: 토르방 하르크 대화 `camp_torvan_act1/gone` 「경계 안에 당신 딸이 있어요. 혼자 가서 어떻게 찾을 건데요?」 / 토르방 하르크 대화 `camp_torvan_act2/leave_seized` 「짐을 쌌네요. 저녁의 집 때문이에요?」 |
-| 대화 선택지 | [캠프](../02_World_and_Maps/camp.md)의 [리네](../03_NPC_Database/rine.md)(`rine`) |
+| 대화 선택지 | [숲속 캠프](../02_World_and_Maps/camp.md)의 [리네](../03_NPC_Database/rine_child.md)(`rine`) |
 | 예상 결과 | 조건이 다 맞으면 리네이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
 | 확인할 월드 상태 | 조건: `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/camp.json:121` |
+| 원본 | `data/maps/camp.json:314` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
-| 관련 문서 | [캠프](../02_World_and_Maps/camp.md) |
+| 관련 문서 | [숲속 캠프](../02_World_and_Maps/camp.md) |
 
-## MX-149 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
+## MX-149 숲속 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | MX-149 |
-| 목적 | 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce |
-| 시작 조건 | 캠프. 켤 깃발: `act1_refugees_saved`, `ashcloak_truce` |
+| 목적 | 숲속 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce |
+| 시작 조건 | 숲속 캠프. 켤 깃발: `act1_refugees_saved`, `ashcloak_truce` |
 | 빠른 시작 | `godot --path . -- --map=camp --level=6 --create=0 --flags=act1_refugees_saved,ashcloak_truce --debug=1` |
 | 필요한 캐릭터·아이템 | 없음 |
 | 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`ashcloak_truce`을(를) 켜는 곳: 사이라 벨 대화 `ashcloak_ambush/truce` 「죽 식기 전에 같이 내려가요.」 |
-| 대화 선택지 | [캠프](../02_World_and_Maps/camp.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) |
+| 대화 선택지 | [숲속 캠프](../02_World_and_Maps/camp.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) |
 | 예상 결과 | 조건이 다 맞으면 사이라 벨이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
 | 확인할 월드 상태 | 조건: `act1_refugees_saved` 그리고 `ashcloak_truce` |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/camp.json:146` |
+| 원본 | `data/maps/camp.json:316` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
-| 관련 문서 | [캠프](../02_World_and_Maps/camp.md) |
+| 관련 문서 | [숲속 캠프](../02_World_and_Maps/camp.md) |
 
-## MX-150 숯굽는 숲의 마고의 남편 루드(`rud`): 꺼짐 cw_free + 꺼짐 cw_deal + 꺼짐 cw_drove + 꺼짐 dead_rud
+## MX-150 밀밭 가 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
 
 | 항목 | 내용 |
 | --- | --- |
 | 테스트 ID | MX-150 |
+| 목적 | 밀밭 가 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left |
+| 시작 조건 | 밀밭 가 캠프. 켤 깃발: `torvan_daughter_woken` · 끌 깃발: `torvan_left` |
+| 빠른 시작 | `godot --path . -- --map=camp_amber --level=6 --create=0 --flags=torvan_daughter_woken --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`torvan_daughter_woken`을(를) 켜는 곳: 토르방 하르크 대화 `torvan_rine/woken` 「(뒤따라 뛴다)」 / 토르방 하르크 대화 `torvan_rine_alone/woken` 「(숨을 죽인다)」<br>`torvan_left`을(를) 켜는 곳: 토르방 하르크 대화 `camp_torvan_act1/gone` 「경계 안에 당신 딸이 있어요. 혼자 가서 어떻게 찾을 건데요?」 / 토르방 하르크 대화 `camp_torvan_act2/leave_seized` 「짐을 쌌네요. 저녁의 집 때문이에요?」 |
+| 대화 선택지 | [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md)의 [리네](../03_NPC_Database/rine_child.md)(`rine`) |
+| 예상 결과 | 조건이 다 맞으면 리네이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/maps/camp_amber.json:319` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md) |
+
+## MX-151 밀밭 가 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-151 |
+| 목적 | 밀밭 가 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce |
+| 시작 조건 | 밀밭 가 캠프. 켤 깃발: `act1_refugees_saved`, `ashcloak_truce` |
+| 빠른 시작 | `godot --path . -- --map=camp_amber --level=6 --create=0 --flags=act1_refugees_saved,ashcloak_truce --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`ashcloak_truce`을(를) 켜는 곳: 사이라 벨 대화 `ashcloak_ambush/truce` 「죽 식기 전에 같이 내려가요.」 |
+| 대화 선택지 | [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) |
+| 예상 결과 | 조건이 다 맞으면 사이라 벨이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: `act1_refugees_saved` 그리고 `ashcloak_truce` |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/maps/camp_amber.json:321` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md) |
+
+## MX-152 재 들판 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-152 |
+| 목적 | 재 들판 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left |
+| 시작 조건 | 재 들판 캠프. 켤 깃발: `torvan_daughter_woken` · 끌 깃발: `torvan_left` |
+| 빠른 시작 | `godot --path . -- --map=camp_ash --level=6 --create=0 --flags=torvan_daughter_woken --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`torvan_daughter_woken`을(를) 켜는 곳: 토르방 하르크 대화 `torvan_rine/woken` 「(뒤따라 뛴다)」 / 토르방 하르크 대화 `torvan_rine_alone/woken` 「(숨을 죽인다)」<br>`torvan_left`을(를) 켜는 곳: 토르방 하르크 대화 `camp_torvan_act1/gone` 「경계 안에 당신 딸이 있어요. 혼자 가서 어떻게 찾을 건데요?」 / 토르방 하르크 대화 `camp_torvan_act2/leave_seized` 「짐을 쌌네요. 저녁의 집 때문이에요?」 |
+| 대화 선택지 | [재 들판 캠프](../02_World_and_Maps/camp_ash.md)의 [리네](../03_NPC_Database/rine_child.md)(`rine`) |
+| 예상 결과 | 조건이 다 맞으면 리네이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/maps/camp_ash.json:313` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [재 들판 캠프](../02_World_and_Maps/camp_ash.md) |
+
+## MX-153 재 들판 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-153 |
+| 목적 | 재 들판 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce |
+| 시작 조건 | 재 들판 캠프. 켤 깃발: `act1_refugees_saved`, `ashcloak_truce` |
+| 빠른 시작 | `godot --path . -- --map=camp_ash --level=6 --create=0 --flags=act1_refugees_saved,ashcloak_truce --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`ashcloak_truce`을(를) 켜는 곳: 사이라 벨 대화 `ashcloak_ambush/truce` 「죽 식기 전에 같이 내려가요.」 |
+| 대화 선택지 | [재 들판 캠프](../02_World_and_Maps/camp_ash.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) |
+| 예상 결과 | 조건이 다 맞으면 사이라 벨이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: `act1_refugees_saved` 그리고 `ashcloak_truce` |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/maps/camp_ash.json:315` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [재 들판 캠프](../02_World_and_Maps/camp_ash.md) |
+
+## MX-154 바위 밑 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-154 |
+| 목적 | 바위 밑 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left |
+| 시작 조건 | 바위 밑 캠프. 켤 깃발: `torvan_daughter_woken` · 끌 깃발: `torvan_left` |
+| 빠른 시작 | `godot --path . -- --map=camp_cave --level=6 --create=0 --flags=torvan_daughter_woken --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`torvan_daughter_woken`을(를) 켜는 곳: 토르방 하르크 대화 `torvan_rine/woken` 「(뒤따라 뛴다)」 / 토르방 하르크 대화 `torvan_rine_alone/woken` 「(숨을 죽인다)」<br>`torvan_left`을(를) 켜는 곳: 토르방 하르크 대화 `camp_torvan_act1/gone` 「경계 안에 당신 딸이 있어요. 혼자 가서 어떻게 찾을 건데요?」 / 토르방 하르크 대화 `camp_torvan_act2/leave_seized` 「짐을 쌌네요. 저녁의 집 때문이에요?」 |
+| 대화 선택지 | [바위 밑 캠프](../02_World_and_Maps/camp_cave.md)의 [리네](../03_NPC_Database/rine_child.md)(`rine`) |
+| 예상 결과 | 조건이 다 맞으면 리네이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/maps/camp_cave.json:305` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [바위 밑 캠프](../02_World_and_Maps/camp_cave.md) |
+
+## MX-155 바위 밑 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-155 |
+| 목적 | 바위 밑 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce |
+| 시작 조건 | 바위 밑 캠프. 켤 깃발: `act1_refugees_saved`, `ashcloak_truce` |
+| 빠른 시작 | `godot --path . -- --map=camp_cave --level=6 --create=0 --flags=act1_refugees_saved,ashcloak_truce --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`ashcloak_truce`을(를) 켜는 곳: 사이라 벨 대화 `ashcloak_ambush/truce` 「죽 식기 전에 같이 내려가요.」 |
+| 대화 선택지 | [바위 밑 캠프](../02_World_and_Maps/camp_cave.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) |
+| 예상 결과 | 조건이 다 맞으면 사이라 벨이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: `act1_refugees_saved` 그리고 `ashcloak_truce` |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/maps/camp_cave.json:307` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [바위 밑 캠프](../02_World_and_Maps/camp_cave.md) |
+
+## MX-156 성문 밖 여인숙 마당의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-156 |
+| 목적 | 성문 밖 여인숙 마당의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left |
+| 시작 조건 | 성문 밖 여인숙 마당. 켤 깃발: `torvan_daughter_woken` · 끌 깃발: `torvan_left` |
+| 빠른 시작 | `godot --path . -- --map=camp_city --level=6 --create=0 --flags=torvan_daughter_woken --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`torvan_daughter_woken`을(를) 켜는 곳: 토르방 하르크 대화 `torvan_rine/woken` 「(뒤따라 뛴다)」 / 토르방 하르크 대화 `torvan_rine_alone/woken` 「(숨을 죽인다)」<br>`torvan_left`을(를) 켜는 곳: 토르방 하르크 대화 `camp_torvan_act1/gone` 「경계 안에 당신 딸이 있어요. 혼자 가서 어떻게 찾을 건데요?」 / 토르방 하르크 대화 `camp_torvan_act2/leave_seized` 「짐을 쌌네요. 저녁의 집 때문이에요?」 |
+| 대화 선택지 | [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md)의 [리네](../03_NPC_Database/rine_child.md)(`rine`) |
+| 예상 결과 | 조건이 다 맞으면 리네이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/maps/camp_city.json:280` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md) |
+
+## MX-157 성문 밖 여인숙 마당의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-157 |
+| 목적 | 성문 밖 여인숙 마당의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce |
+| 시작 조건 | 성문 밖 여인숙 마당. 켤 깃발: `act1_refugees_saved`, `ashcloak_truce` |
+| 빠른 시작 | `godot --path . -- --map=camp_city --level=6 --create=0 --flags=act1_refugees_saved,ashcloak_truce --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`ashcloak_truce`을(를) 켜는 곳: 사이라 벨 대화 `ashcloak_ambush/truce` 「죽 식기 전에 같이 내려가요.」 |
+| 대화 선택지 | [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) |
+| 예상 결과 | 조건이 다 맞으면 사이라 벨이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: `act1_refugees_saved` 그리고 `ashcloak_truce` |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/maps/camp_city.json:282` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md) |
+
+## MX-158 옛 단 위의 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-158 |
+| 목적 | 옛 단 위의 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left |
+| 시작 조건 | 옛 단 위의 캠프. 켤 깃발: `torvan_daughter_woken` · 끌 깃발: `torvan_left` |
+| 빠른 시작 | `godot --path . -- --map=camp_crag --level=6 --create=0 --flags=torvan_daughter_woken --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`torvan_daughter_woken`을(를) 켜는 곳: 토르방 하르크 대화 `torvan_rine/woken` 「(뒤따라 뛴다)」 / 토르방 하르크 대화 `torvan_rine_alone/woken` 「(숨을 죽인다)」<br>`torvan_left`을(를) 켜는 곳: 토르방 하르크 대화 `camp_torvan_act1/gone` 「경계 안에 당신 딸이 있어요. 혼자 가서 어떻게 찾을 건데요?」 / 토르방 하르크 대화 `camp_torvan_act2/leave_seized` 「짐을 쌌네요. 저녁의 집 때문이에요?」 |
+| 대화 선택지 | [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md)의 [리네](../03_NPC_Database/rine_child.md)(`rine`) |
+| 예상 결과 | 조건이 다 맞으면 리네이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/maps/camp_crag.json:333` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md) |
+
+## MX-159 옛 단 위의 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-159 |
+| 목적 | 옛 단 위의 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce |
+| 시작 조건 | 옛 단 위의 캠프. 켤 깃발: `act1_refugees_saved`, `ashcloak_truce` |
+| 빠른 시작 | `godot --path . -- --map=camp_crag --level=6 --create=0 --flags=act1_refugees_saved,ashcloak_truce --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`ashcloak_truce`을(를) 켜는 곳: 사이라 벨 대화 `ashcloak_ambush/truce` 「죽 식기 전에 같이 내려가요.」 |
+| 대화 선택지 | [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) |
+| 예상 결과 | 조건이 다 맞으면 사이라 벨이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: `act1_refugees_saved` 그리고 `ashcloak_truce` |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/maps/camp_crag.json:335` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md) |
+
+## MX-160 무너진 담 밑 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-160 |
+| 목적 | 무너진 담 밑 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left |
+| 시작 조건 | 무너진 담 밑 캠프. 켤 깃발: `torvan_daughter_woken` · 끌 깃발: `torvan_left` |
+| 빠른 시작 | `godot --path . -- --map=camp_march --level=6 --create=0 --flags=torvan_daughter_woken --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`torvan_daughter_woken`을(를) 켜는 곳: 토르방 하르크 대화 `torvan_rine/woken` 「(뒤따라 뛴다)」 / 토르방 하르크 대화 `torvan_rine_alone/woken` 「(숨을 죽인다)」<br>`torvan_left`을(를) 켜는 곳: 토르방 하르크 대화 `camp_torvan_act1/gone` 「경계 안에 당신 딸이 있어요. 혼자 가서 어떻게 찾을 건데요?」 / 토르방 하르크 대화 `camp_torvan_act2/leave_seized` 「짐을 쌌네요. 저녁의 집 때문이에요?」 |
+| 대화 선택지 | [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md)의 [리네](../03_NPC_Database/rine_child.md)(`rine`) |
+| 예상 결과 | 조건이 다 맞으면 리네이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/maps/camp_march.json:333` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md) |
+
+## MX-161 무너진 담 밑 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-161 |
+| 목적 | 무너진 담 밑 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce |
+| 시작 조건 | 무너진 담 밑 캠프. 켤 깃발: `act1_refugees_saved`, `ashcloak_truce` |
+| 빠른 시작 | `godot --path . -- --map=camp_march --level=6 --create=0 --flags=act1_refugees_saved,ashcloak_truce --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`ashcloak_truce`을(를) 켜는 곳: 사이라 벨 대화 `ashcloak_ambush/truce` 「죽 식기 전에 같이 내려가요.」 |
+| 대화 선택지 | [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) |
+| 예상 결과 | 조건이 다 맞으면 사이라 벨이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: `act1_refugees_saved` 그리고 `ashcloak_truce` |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/maps/camp_march.json:335` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md) |
+
+## MX-162 갈대섬 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-162 |
+| 목적 | 갈대섬 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left |
+| 시작 조건 | 갈대섬 캠프. 켤 깃발: `torvan_daughter_woken` · 끌 깃발: `torvan_left` |
+| 빠른 시작 | `godot --path . -- --map=camp_marsh --level=6 --create=0 --flags=torvan_daughter_woken --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`torvan_daughter_woken`을(를) 켜는 곳: 토르방 하르크 대화 `torvan_rine/woken` 「(뒤따라 뛴다)」 / 토르방 하르크 대화 `torvan_rine_alone/woken` 「(숨을 죽인다)」<br>`torvan_left`을(를) 켜는 곳: 토르방 하르크 대화 `camp_torvan_act1/gone` 「경계 안에 당신 딸이 있어요. 혼자 가서 어떻게 찾을 건데요?」 / 토르방 하르크 대화 `camp_torvan_act2/leave_seized` 「짐을 쌌네요. 저녁의 집 때문이에요?」 |
+| 대화 선택지 | [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md)의 [리네](../03_NPC_Database/rine_child.md)(`rine`) |
+| 예상 결과 | 조건이 다 맞으면 리네이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/maps/camp_marsh.json:308` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md) |
+
+## MX-163 갈대섬 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-163 |
+| 목적 | 갈대섬 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce |
+| 시작 조건 | 갈대섬 캠프. 켤 깃발: `act1_refugees_saved`, `ashcloak_truce` |
+| 빠른 시작 | `godot --path . -- --map=camp_marsh --level=6 --create=0 --flags=act1_refugees_saved,ashcloak_truce --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`ashcloak_truce`을(를) 켜는 곳: 사이라 벨 대화 `ashcloak_ambush/truce` 「죽 식기 전에 같이 내려가요.」 |
+| 대화 선택지 | [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) |
+| 예상 결과 | 조건이 다 맞으면 사이라 벨이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: `act1_refugees_saved` 그리고 `ashcloak_truce` |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/maps/camp_marsh.json:310` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md) |
+
+## MX-164 눈막이 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-164 |
+| 목적 | 눈막이 캠프의 리네(`rine`): torvan_daughter_woken + 꺼짐 torvan_left |
+| 시작 조건 | 눈막이 캠프. 켤 깃발: `torvan_daughter_woken` · 끌 깃발: `torvan_left` |
+| 빠른 시작 | `godot --path . -- --map=camp_snow --level=6 --create=0 --flags=torvan_daughter_woken --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`torvan_daughter_woken`을(를) 켜는 곳: 토르방 하르크 대화 `torvan_rine/woken` 「(뒤따라 뛴다)」 / 토르방 하르크 대화 `torvan_rine_alone/woken` 「(숨을 죽인다)」<br>`torvan_left`을(를) 켜는 곳: 토르방 하르크 대화 `camp_torvan_act1/gone` 「경계 안에 당신 딸이 있어요. 혼자 가서 어떻게 찾을 건데요?」 / 토르방 하르크 대화 `camp_torvan_act2/leave_seized` 「짐을 쌌네요. 저녁의 집 때문이에요?」 |
+| 대화 선택지 | [눈막이 캠프](../02_World_and_Maps/camp_snow.md)의 [리네](../03_NPC_Database/rine_child.md)(`rine`) |
+| 예상 결과 | 조건이 다 맞으면 리네이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/maps/camp_snow.json:314` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [눈막이 캠프](../02_World_and_Maps/camp_snow.md) |
+
+## MX-165 눈막이 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-165 |
+| 목적 | 눈막이 캠프의 사이라 벨(`sayra`): act1_refugees_saved + ashcloak_truce |
+| 시작 조건 | 눈막이 캠프. 켤 깃발: `act1_refugees_saved`, `ashcloak_truce` |
+| 빠른 시작 | `godot --path . -- --map=camp_snow --level=6 --create=0 --flags=act1_refugees_saved,ashcloak_truce --debug=1` |
+| 필요한 캐릭터·아이템 | 없음 |
+| 행동 | 모든 조건을 맞춘 때와 하나씩 뒤집은 때를 견준다.<br>`act1_refugees_saved`을(를) 켜는 곳: 오드릭 바르탄 대화 `tithe_night/leonic_defy` 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 / 오드릭 바르탄 대화 `tithe_night/stand_down` 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지…」<br>`ashcloak_truce`을(를) 켜는 곳: 사이라 벨 대화 `ashcloak_ambush/truce` 「죽 식기 전에 같이 내려가요.」 |
+| 대화 선택지 | [눈막이 캠프](../02_World_and_Maps/camp_snow.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) |
+| 예상 결과 | 조건이 다 맞으면 사이라 벨이(가) 나온다<br>하나라도 어긋나면 그렇지 않다 |
+| 확인할 월드 상태 | 조건: `act1_refugees_saved` 그리고 `ashcloak_truce` |
+| 후속 콘텐츠 | 없음 |
+| 실패 시 확인할 사항 | `requires`/`when`을 본다 |
+| 원본 | `data/maps/camp_snow.json:316` |
+| 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
+| 관련 문서 | [눈막이 캠프](../02_World_and_Maps/camp_snow.md) |
+
+## MX-166 숯굽는 숲의 마고의 남편 루드(`rud`): 꺼짐 cw_free + 꺼짐 cw_deal + 꺼짐 cw_drove + 꺼짐 dead_rud
+
+| 항목 | 내용 |
+| --- | --- |
+| 테스트 ID | MX-166 |
 | 목적 | 숯굽는 숲의 마고의 남편 루드(`rud`): 꺼짐 cw_free + 꺼짐 cw_deal + 꺼짐 cw_drove + 꺼짐 dead_rud |
 | 시작 조건 | 숯굽는 숲. 켤 깃발: 없음 · 끌 깃발: `cw_free`, `cw_deal`, `cw_drove`, `dead_rud` |
 | 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --debug=1` |
@@ -2852,11 +3156,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) |
 
-## MX-151 숯굽는 숲의 마고의 남편 루드(`rud_yard`): cw_free + cw_deal + cw_drove + dead_cw_captain + 꺼짐 dead_rud
+## MX-167 숯굽는 숲의 마고의 남편 루드(`rud_yard`): cw_free + cw_deal + cw_drove + dead_cw_captain + 꺼짐 dead_rud
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-151 |
+| 테스트 ID | MX-167 |
 | 목적 | 숯굽는 숲의 마고의 남편 루드(`rud_yard`): cw_free + cw_deal + cw_drove + dead_cw_captain + 꺼짐 dead_rud |
 | 시작 조건 | 숯굽는 숲. 켤 깃발: `cw_free` · 끌 깃발: `dead_rud` |
 | 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --flags=cw_free --debug=1` |
@@ -2871,11 +3175,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) |
 
-## MX-152 숯굽는 숲의 카락 검은손(`cw_captain`): 꺼짐 cw_drove + 꺼짐 dead_cw_captain
+## MX-168 숯굽는 숲의 카락 검은손(`cw_captain`): 꺼짐 cw_drove + 꺼짐 dead_cw_captain
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-152 |
+| 테스트 ID | MX-168 |
 | 목적 | 숯굽는 숲의 카락 검은손(`cw_captain`): 꺼짐 cw_drove + 꺼짐 dead_cw_captain |
 | 시작 조건 | 숯굽는 숲. 켤 깃발: 없음 · 끌 깃발: `cw_drove`, `dead_cw_captain` |
 | 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --debug=1` |
@@ -2890,11 +3194,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) |
 
-## MX-153 숯굽는 숲의 조는 간수 보름(`cw_jailer`): 꺼짐 cw_deal + 꺼짐 cw_drove + 꺼짐 cw_free
+## MX-169 숯굽는 숲의 조는 간수 보름(`cw_jailer`): 꺼짐 cw_deal + 꺼짐 cw_drove + 꺼짐 cw_free
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-153 |
+| 테스트 ID | MX-169 |
 | 목적 | 숯굽는 숲의 조는 간수 보름(`cw_jailer`): 꺼짐 cw_deal + 꺼짐 cw_drove + 꺼짐 cw_free |
 | 시작 조건 | 숯굽는 숲. 켤 깃발: 없음 · 끌 깃발: `cw_deal`, `cw_drove`, `cw_free` |
 | 빠른 시작 | `godot --path . -- --map=charcoal_wood --level=4 --create=0 --debug=1` |
@@ -2909,11 +3213,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) |
 
-## MX-154 종골의 뱃사공 핌(`pim`): 꺼짐 db_hagen_done + 꺼짐 dead_pim
+## MX-170 종골의 뱃사공 핌(`pim`): 꺼짐 db_hagen_done + 꺼짐 dead_pim
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-154 |
+| 테스트 ID | MX-170 |
 | 목적 | 종골의 뱃사공 핌(`pim`): 꺼짐 db_hagen_done + 꺼짐 dead_pim |
 | 시작 조건 | 종골. 켤 깃발: 없음 · 끌 깃발: `db_hagen_done`, `dead_pim` |
 | 빠른 시작 | `godot --path . -- --map=drowned_bells --level=3 --create=0 --debug=1` |
@@ -2928,11 +3232,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [종골](../02_World_and_Maps/drowned_bells.md) |
 
-## MX-155 종골의 뱃사공 핌(`pim_pit`): db_hagen_done + 꺼짐 db_bell_right + 꺼짐 db_bell_broken + 꺼짐 db_bell_sold + 꺼짐 dead_pim
+## MX-171 종골의 뱃사공 핌(`pim_pit`): db_hagen_done + 꺼짐 db_bell_right + 꺼짐 db_bell_broken + 꺼짐 db_bell_sold + 꺼짐 dead_pim
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-155 |
+| 테스트 ID | MX-171 |
 | 목적 | 종골의 뱃사공 핌(`pim_pit`): db_hagen_done + 꺼짐 db_bell_right + 꺼짐 db_bell_broken + 꺼짐 db_bell_sold + 꺼짐 dead_pim |
 | 시작 조건 | 종골. 켤 깃발: `db_hagen_done` · 끌 깃발: `db_bell_right`, `db_bell_broken`, `db_bell_sold`, `dead_pim` |
 | 빠른 시작 | `godot --path . -- --map=drowned_bells --level=3 --create=0 --flags=db_hagen_done --debug=1` |
@@ -2947,11 +3251,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [종골](../02_World_and_Maps/drowned_bells.md) |
 
-## MX-156 종골의 뱃사공 핌(`pim_after`): db_bell_right + db_bell_broken + 꺼짐 dead_pim
+## MX-172 종골의 뱃사공 핌(`pim_after`): db_bell_right + db_bell_broken + 꺼짐 dead_pim
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-156 |
+| 테스트 ID | MX-172 |
 | 목적 | 종골의 뱃사공 핌(`pim_after`): db_bell_right + db_bell_broken + 꺼짐 dead_pim |
 | 시작 조건 | 종골. 켤 깃발: `db_bell_right` · 끌 깃발: `dead_pim` |
 | 빠른 시작 | `godot --path . -- --map=drowned_bells --level=3 --create=0 --flags=db_bell_right --debug=1` |
@@ -2966,11 +3270,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [종골](../02_World_and_Maps/drowned_bells.md) |
 
-## MX-157 언덕길의 이세른 몰라스(`isern`): 꺼짐 isern_recruited + 꺼짐 dead_isern
+## MX-173 언덕길의 이세른 몰라스(`isern`): 꺼짐 isern_recruited + 꺼짐 dead_isern
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-157 |
+| 테스트 ID | MX-173 |
 | 목적 | 언덕길의 이세른 몰라스(`isern`): 꺼짐 isern_recruited + 꺼짐 dead_isern |
 | 시작 조건 | 언덕길. 켤 깃발: 없음 · 끌 깃발: `isern_recruited`, `dead_isern` |
 | 빠른 시작 | `godot --path . -- --map=ember_road --level=3 --create=0 --debug=1` |
@@ -2985,11 +3289,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [언덕길](../02_World_and_Maps/ember_road.md) |
 
-## MX-158 얼어붙은 여울의 카락 검은손(`karak_ford`): cw_deal + cw_drove + 꺼짐 dead_cw_captain
+## MX-174 얼어붙은 여울의 카락 검은손(`karak_ford`): cw_deal + cw_drove + 꺼짐 dead_cw_captain
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-158 |
+| 테스트 ID | MX-174 |
 | 목적 | 얼어붙은 여울의 카락 검은손(`karak_ford`): cw_deal + cw_drove + 꺼짐 dead_cw_captain |
 | 시작 조건 | 얼어붙은 여울. 켤 깃발: `cw_deal` · 끌 깃발: `dead_cw_captain` |
 | 빠른 시작 | `godot --path . -- --map=frozen_ford --level=8 --create=0 --flags=cw_deal --debug=1` |
@@ -3004,11 +3308,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) |
 
-## MX-159 회색귀 옛 굴의 회색귀 두목 그루샥(`grushak`): goblins_resettled + 꺼짐 gw_grushak_guides + 꺼짐 dead_grushak
+## MX-175 회색귀 옛 굴의 회색귀 두목 그루샥(`grushak`): goblins_resettled + 꺼짐 gw_grushak_guides + 꺼짐 dead_grushak
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-159 |
+| 테스트 ID | MX-175 |
 | 목적 | 회색귀 옛 굴의 회색귀 두목 그루샥(`grushak`): goblins_resettled + 꺼짐 gw_grushak_guides + 꺼짐 dead_grushak |
 | 시작 조건 | 회색귀 옛 굴. 켤 깃발: `goblins_resettled` · 끌 깃발: `gw_grushak_guides`, `dead_grushak` |
 | 빠른 시작 | `godot --path . -- --map=greyear_warren --level=7 --create=0 --flags=goblins_resettled --debug=1` |
@@ -3023,11 +3327,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) |
 
-## MX-160 회색귀 옛 굴의 회색귀 두목 그루샥(`grushak_well`): goblins_resettled + gw_grushak_guides + 꺼짐 dead_grushak
+## MX-176 회색귀 옛 굴의 회색귀 두목 그루샥(`grushak_well`): goblins_resettled + gw_grushak_guides + 꺼짐 dead_grushak
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-160 |
+| 테스트 ID | MX-176 |
 | 목적 | 회색귀 옛 굴의 회색귀 두목 그루샥(`grushak_well`): goblins_resettled + gw_grushak_guides + 꺼짐 dead_grushak |
 | 시작 조건 | 회색귀 옛 굴. 켤 깃발: `goblins_resettled`, `gw_grushak_guides` · 끌 깃발: `dead_grushak` |
 | 빠른 시작 | `godot --path . -- --map=greyear_warren --level=7 --create=0 --flags=goblins_resettled,gw_grushak_guides --debug=1` |
@@ -3042,11 +3346,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) |
 
-## MX-161 저녁의 집 본원의 이렌 콜(`iren_guard`): 꺼짐 iren_recruited + 꺼짐 iren_withdrew
+## MX-177 저녁의 집 본원의 이렌 콜(`iren_guard`): 꺼짐 iren_recruited + 꺼짐 iren_withdrew
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-161 |
+| 테스트 ID | MX-177 |
 | 목적 | 저녁의 집 본원의 이렌 콜(`iren_guard`): 꺼짐 iren_recruited + 꺼짐 iren_withdrew |
 | 시작 조건 | 저녁의 집 본원. 켤 깃발: 없음 · 끌 깃발: `iren_recruited`, `iren_withdrew` |
 | 빠른 시작 | `godot --path . -- --map=house_of_evening --level=7 --create=0 --debug=1` |
@@ -3057,15 +3361,15 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`iren_recruited`) 그리고 꺼짐(`iren_withdrew`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/house_of_evening.json:570` |
+| 원본 | `data/maps/house_of_evening.json:126` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 
-## MX-162 저녁의 집 본원의 이렌 콜(`iren`): iren_withdrew + 꺼짐 iren_recruited
+## MX-178 저녁의 집 본원의 이렌 콜(`iren`): iren_withdrew + 꺼짐 iren_recruited
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-162 |
+| 테스트 ID | MX-178 |
 | 목적 | 저녁의 집 본원의 이렌 콜(`iren`): iren_withdrew + 꺼짐 iren_recruited |
 | 시작 조건 | 저녁의 집 본원. 켤 깃발: `iren_withdrew` · 끌 깃발: `iren_recruited` |
 | 빠른 시작 | `godot --path . -- --map=house_of_evening --level=7 --create=0 --flags=iren_withdrew --debug=1` |
@@ -3076,15 +3380,15 @@
 | 확인할 월드 상태 | 조건: `iren_withdrew` 그리고 꺼짐(`iren_recruited`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/house_of_evening.json:581` |
+| 원본 | `data/maps/house_of_evening.json:137` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) |
 
-## MX-163 하루장터의 다리야(`dariya`): 꺼짐 lm_dariya_lost + 꺼짐 dead_dariya
+## MX-179 하루장터의 다리야(`dariya`): 꺼짐 lm_dariya_lost + 꺼짐 dead_dariya
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-163 |
+| 테스트 ID | MX-179 |
 | 목적 | 하루장터의 다리야(`dariya`): 꺼짐 lm_dariya_lost + 꺼짐 dead_dariya |
 | 시작 조건 | 하루장터. 켤 깃발: 없음 · 끌 깃발: `lm_dariya_lost`, `dead_dariya` |
 | 빠른 시작 | `godot --path . -- --map=lent_market --level=6 --create=0 --debug=1` |
@@ -3099,11 +3403,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [하루장터](../02_World_and_Maps/lent_market.md) |
 
-## MX-164 하루장터의 거간꾼 트릭(`trick`): 꺼짐 lm_heist_returned + 꺼짐 lm_trick_gone
+## MX-180 하루장터의 거간꾼 트릭(`trick`): 꺼짐 lm_heist_returned + 꺼짐 lm_trick_gone
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-164 |
+| 테스트 ID | MX-180 |
 | 목적 | 하루장터의 거간꾼 트릭(`trick`): 꺼짐 lm_heist_returned + 꺼짐 lm_trick_gone |
 | 시작 조건 | 하루장터. 켤 깃발: 없음 · 끌 깃발: `lm_heist_returned`, `lm_trick_gone` |
 | 빠른 시작 | `godot --path . -- --map=lent_market --level=6 --create=0 --debug=1` |
@@ -3118,11 +3422,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [하루장터](../02_World_and_Maps/lent_market.md) |
 
-## MX-165 빛 없는 옥의 판사 로엔 하스트(`roen`): 꺼짐 lg_judge_free + 꺼짐 dead_lg_roen
+## MX-181 빛 없는 옥의 판사 로엔 하스트(`roen`): 꺼짐 lg_judge_free + 꺼짐 dead_lg_roen
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-165 |
+| 테스트 ID | MX-181 |
 | 목적 | 빛 없는 옥의 판사 로엔 하스트(`roen`): 꺼짐 lg_judge_free + 꺼짐 dead_lg_roen |
 | 시작 조건 | 빛 없는 옥. 켤 깃발: 없음 · 끌 깃발: `lg_judge_free`, `dead_lg_roen` |
 | 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --debug=1` |
@@ -3137,11 +3441,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 
-## MX-166 빛 없는 옥의 판사 로엔 하스트(`roen_wait`): lg_judge_free + 꺼짐 lg_gate_up + 꺼짐 dead_lg_roen
+## MX-182 빛 없는 옥의 판사 로엔 하스트(`roen_wait`): lg_judge_free + 꺼짐 lg_gate_up + 꺼짐 dead_lg_roen
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-166 |
+| 테스트 ID | MX-182 |
 | 목적 | 빛 없는 옥의 판사 로엔 하스트(`roen_wait`): lg_judge_free + 꺼짐 lg_gate_up + 꺼짐 dead_lg_roen |
 | 시작 조건 | 빛 없는 옥. 켤 깃발: `lg_judge_free` · 끌 깃발: `lg_gate_up`, `dead_lg_roen` |
 | 빠른 시작 | `godot --path . -- --map=lightless_gaol --level=9 --create=0 --flags=lg_judge_free --debug=1` |
@@ -3156,11 +3460,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) |
 
-## MX-167 이름의 서고의 채권관 벨리크(`nl_belic`): 꺼짐 nl_void + 꺼짐 nl_evicted + 꺼짐 dead_nl_belic
+## MX-183 이름의 서고의 채권관 벨리크(`nl_belic`): 꺼짐 nl_void + 꺼짐 nl_evicted + 꺼짐 dead_nl_belic
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-167 |
+| 테스트 ID | MX-183 |
 | 목적 | 이름의 서고의 채권관 벨리크(`nl_belic`): 꺼짐 nl_void + 꺼짐 nl_evicted + 꺼짐 dead_nl_belic |
 | 시작 조건 | 이름의 서고. 켤 깃발: 없음 · 끌 깃발: `nl_void`, `nl_evicted`, `dead_nl_belic` |
 | 빠른 시작 | `godot --path . -- --map=name_library --level=10 --create=0 --debug=1` |
@@ -3175,11 +3479,11 @@
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [이름의 서고](../02_World_and_Maps/name_library.md) |
 
-## MX-168 한낮 수도원의 치유사 유니(`yuni_eaves`): nh_yuni_free + 꺼짐 dead_nh_yuni
+## MX-184 한낮 수도원의 치유사 유니(`yuni_eaves`): nh_yuni_free + 꺼짐 dead_nh_yuni
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-168 |
+| 테스트 ID | MX-184 |
 | 목적 | 한낮 수도원의 치유사 유니(`yuni_eaves`): nh_yuni_free + 꺼짐 dead_nh_yuni |
 | 시작 조건 | 한낮 수도원. 켤 깃발: `nh_yuni_free` · 끌 깃발: `dead_nh_yuni` |
 | 빠른 시작 | `godot --path . -- --map=noonhold --level=4 --create=0 --flags=nh_yuni_free --debug=1` |
@@ -3190,15 +3494,15 @@
 | 확인할 월드 상태 | 조건: `nh_yuni_free` 그리고 꺼짐(`dead_nh_yuni`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/noonhold.json:104` |
+| 원본 | `data/maps/noonhold.json:32` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
-## MX-169 한낮 수도원의 치유사 유니(`yuni_cell`): 꺼짐 nh_yuni_free + 꺼짐 dead_nh_yuni
+## MX-185 한낮 수도원의 치유사 유니(`yuni_cell`): 꺼짐 nh_yuni_free + 꺼짐 dead_nh_yuni
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-169 |
+| 테스트 ID | MX-185 |
 | 목적 | 한낮 수도원의 치유사 유니(`yuni_cell`): 꺼짐 nh_yuni_free + 꺼짐 dead_nh_yuni |
 | 시작 조건 | 한낮 수도원. 켤 깃발: 없음 · 끌 깃발: `nh_yuni_free`, `dead_nh_yuni` |
 | 빠른 시작 | `godot --path . -- --map=noonhold --level=4 --create=0 --debug=1` |
@@ -3209,15 +3513,15 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`nh_yuni_free`) 그리고 꺼짐(`dead_nh_yuni`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/noonhold.json:117` |
+| 원본 | `data/maps/noonhold.json:33` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
-## MX-170 한낮 수도원의 옛 원장 에드빈(`edwin_noon`): nh_edwin_free + nh_harun_down + 꺼짐 nh_mirrors_dark + 꺼짐 nh_mirror_broken + 꺼짐 dead_edwin_sorel
+## MX-186 한낮 수도원의 옛 원장 에드빈(`edwin_noon`): nh_edwin_free + nh_harun_down + 꺼짐 nh_mirrors_dark + 꺼짐 nh_mirror_broken + 꺼짐 dead_edwin_sorel
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-170 |
+| 테스트 ID | MX-186 |
 | 목적 | 한낮 수도원의 옛 원장 에드빈(`edwin_noon`): nh_edwin_free + nh_harun_down + 꺼짐 nh_mirrors_dark + 꺼짐 nh_mirror_broken + 꺼짐 dead_edwin_sorel |
 | 시작 조건 | 한낮 수도원. 켤 깃발: `nh_edwin_free`, `nh_harun_down` · 끌 깃발: `nh_mirrors_dark`, `nh_mirror_broken`, `dead_edwin_sorel` |
 | 빠른 시작 | `godot --path . -- --map=noonhold --level=4 --create=0 --flags=nh_edwin_free,nh_harun_down --debug=1` |
@@ -3228,15 +3532,15 @@
 | 확인할 월드 상태 | 조건: `nh_edwin_free` 그리고 `nh_harun_down` 그리고 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`dead_edwin_sorel`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/noonhold.json:156` |
+| 원본 | `data/maps/noonhold.json:36` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
-## MX-171 한낮 수도원의 숙사 지기 수사(`dorm_monk`): 꺼짐 nh_mirror_broken + 꺼짐 nh_monks_told
+## MX-187 한낮 수도원의 숙사 지기 수사(`dorm_monk`): 꺼짐 nh_mirror_broken + 꺼짐 nh_monks_told
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-171 |
+| 테스트 ID | MX-187 |
 | 목적 | 한낮 수도원의 숙사 지기 수사(`dorm_monk`): 꺼짐 nh_mirror_broken + 꺼짐 nh_monks_told |
 | 시작 조건 | 한낮 수도원. 켤 깃발: 없음 · 끌 깃발: `nh_mirror_broken`, `nh_monks_told` |
 | 빠른 시작 | `godot --path . -- --map=noonhold --level=4 --create=0 --debug=1` |
@@ -3247,15 +3551,15 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`nh_mirror_broken`) 그리고 꺼짐(`nh_monks_told`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/noonhold.json:247` |
+| 원본 | `data/maps/noonhold.json:45` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
-## MX-172 한낮 수도원의 원장의 호위 수사(`abbot_guard_0`): 꺼짐 nh_harun_down + 꺼짐 nh_monks_told
+## MX-188 한낮 수도원의 원장의 호위 수사(`abbot_guard_0`): 꺼짐 nh_harun_down + 꺼짐 nh_monks_told
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-172 |
+| 테스트 ID | MX-188 |
 | 목적 | 한낮 수도원의 원장의 호위 수사(`abbot_guard_0`): 꺼짐 nh_harun_down + 꺼짐 nh_monks_told |
 | 시작 조건 | 한낮 수도원. 켤 깃발: 없음 · 끌 깃발: `nh_harun_down`, `nh_monks_told` |
 | 빠른 시작 | `godot --path . -- --map=noonhold --level=4 --create=0 --debug=1` |
@@ -3266,15 +3570,15 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`nh_harun_down`) 그리고 꺼짐(`nh_monks_told`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/noonhold.json:271` |
+| 원본 | `data/maps/noonhold.json:47` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
-## MX-173 일곱째 관문의 토르방 하르크(`torvan_waiting`): torvan_left + 꺼짐 torvan_daughter_woken + 꺼짐 seventh_anchor_cut
+## MX-189 일곱째 관문의 토르방 하르크(`torvan_waiting`): torvan_left + 꺼짐 torvan_daughter_woken + 꺼짐 seventh_anchor_cut
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-173 |
+| 테스트 ID | MX-189 |
 | 목적 | 일곱째 관문의 토르방 하르크(`torvan_waiting`): torvan_left + 꺼짐 torvan_daughter_woken + 꺼짐 seventh_anchor_cut |
 | 시작 조건 | 일곱째 관문. 켤 깃발: `torvan_left` · 끌 깃발: `torvan_daughter_woken`, `seventh_anchor_cut` |
 | 빠른 시작 | `godot --path . -- --map=seventh_gate --level=8 --create=0 --flags=torvan_left --debug=1` |
@@ -3285,15 +3589,15 @@
 | 확인할 월드 상태 | 조건: `torvan_left` 그리고 꺼짐(`torvan_daughter_woken`) 그리고 꺼짐(`seventh_anchor_cut`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/seventh_gate.json:915` |
+| 원본 | `data/maps/seventh_gate.json:847` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [일곱째 관문](../02_World_and_Maps/seventh_gate.md) |
 
-## MX-174 바르탄 영지의 티스 마르로우(`tis`): 꺼짐 tis_recruited + 꺼짐 dead_tis
+## MX-190 바르탄 영지의 티스 마르로우(`tis`): 꺼짐 tis_recruited + 꺼짐 dead_tis
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-174 |
+| 테스트 ID | MX-190 |
 | 목적 | 바르탄 영지의 티스 마르로우(`tis`): 꺼짐 tis_recruited + 꺼짐 dead_tis |
 | 시작 조건 | 바르탄 영지. 켤 깃발: 없음 · 끌 깃발: `tis_recruited`, `dead_tis` |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --debug=1` |
@@ -3304,15 +3608,15 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/vartan_march.json:610` |
+| 원본 | `data/maps/vartan_march.json:101` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
-## MX-175 바르탄 영지의 토르방 하르크(`torvan`): 꺼짐 torvan_recruited + 꺼짐 dead_torvan
+## MX-191 바르탄 영지의 토르방 하르크(`torvan`): 꺼짐 torvan_recruited + 꺼짐 dead_torvan
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-175 |
+| 테스트 ID | MX-191 |
 | 목적 | 바르탄 영지의 토르방 하르크(`torvan`): 꺼짐 torvan_recruited + 꺼짐 dead_torvan |
 | 시작 조건 | 바르탄 영지. 켤 깃발: 없음 · 끌 깃발: `torvan_recruited`, `dead_torvan` |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --debug=1` |
@@ -3323,15 +3627,15 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`torvan_recruited`) 그리고 꺼짐(`dead_torvan`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/vartan_march.json:642` |
+| 원본 | `data/maps/vartan_march.json:133` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
-## MX-176 바르탄 영지의 브루나 오스케(`bruna`): 꺼짐 bruna_recruited + 꺼짐 dead_bruna
+## MX-192 바르탄 영지의 브루나 오스케(`bruna`): 꺼짐 bruna_recruited + 꺼짐 dead_bruna
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-176 |
+| 테스트 ID | MX-192 |
 | 목적 | 바르탄 영지의 브루나 오스케(`bruna`): 꺼짐 bruna_recruited + 꺼짐 dead_bruna |
 | 시작 조건 | 바르탄 영지. 켤 깃발: 없음 · 끌 깃발: `bruna_recruited`, `dead_bruna` |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --debug=1` |
@@ -3342,15 +3646,15 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`bruna_recruited`) 그리고 꺼짐(`dead_bruna`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/vartan_march.json:651` |
+| 원본 | `data/maps/vartan_march.json:142` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
-## MX-177 바르탄 영지의 오르소 케인(`orso`): act1_odric_blackmailed + 꺼짐 orso_recruited
+## MX-193 바르탄 영지의 오르소 케인(`orso`): act1_odric_blackmailed + 꺼짐 orso_recruited
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-177 |
+| 테스트 ID | MX-193 |
 | 목적 | 바르탄 영지의 오르소 케인(`orso`): act1_odric_blackmailed + 꺼짐 orso_recruited |
 | 시작 조건 | 바르탄 영지. 켤 깃발: `act1_odric_blackmailed` · 끌 깃발: `orso_recruited`, `orso_came` |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --flags=act1_odric_blackmailed --debug=1` |
@@ -3361,15 +3665,15 @@
 | 확인할 월드 상태 | 조건: `act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) 그리고 꺼짐(`orso_came`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/vartan_march.json:695` |
+| 원본 | `data/maps/vartan_march.json:186` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
-## MX-178 바르탄 영지의 이렌 콜(`iren`): 꺼짐 iren_withdrew + 꺼짐 iren_recruited + 꺼짐 act1_refugees_saved + 꺼짐 act1_odric_blackmailed + 꺼짐 iren_let_one_go + 꺼짐 iren_convoy_complete
+## MX-194 바르탄 영지의 이렌 콜(`iren`): 꺼짐 iren_withdrew + 꺼짐 iren_recruited + 꺼짐 act1_refugees_saved + 꺼짐 act1_odric_blackmailed + 꺼짐 iren_let_one_go + 꺼짐 iren_convoy_complete
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-178 |
+| 테스트 ID | MX-194 |
 | 목적 | 바르탄 영지의 이렌 콜(`iren`): 꺼짐 iren_withdrew + 꺼짐 iren_recruited + 꺼짐 act1_refugees_saved + 꺼짐 act1_odric_blackmailed + 꺼짐 iren_let_one_go + 꺼짐 iren_convoy_complete |
 | 시작 조건 | 바르탄 영지. 켤 깃발: 없음 · 끌 깃발: `iren_withdrew`, `iren_recruited`, `act1_refugees_saved`, `act1_odric_blackmailed`, `iren_let_one_go`, `iren_convoy_complete` |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --debug=1` |
@@ -3380,15 +3684,15 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/vartan_march.json:754` |
+| 원본 | `data/maps/vartan_march.json:245` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
 
-## MX-179 바르탄 영지의 저녁의 집 수사(`tithe_monk_0`): 꺼짐 iren_withdrew + 꺼짐 act1_refugees_saved + 꺼짐 act1_refugees_given + 꺼짐 act1_odric_blackmailed
+## MX-195 바르탄 영지의 저녁의 집 수사(`tithe_monk_0`): 꺼짐 iren_withdrew + 꺼짐 act1_refugees_saved + 꺼짐 act1_refugees_given + 꺼짐 act1_odric_blackmailed
 
 | 항목 | 내용 |
 | --- | --- |
-| 테스트 ID | MX-179 |
+| 테스트 ID | MX-195 |
 | 목적 | 바르탄 영지의 저녁의 집 수사(`tithe_monk_0`): 꺼짐 iren_withdrew + 꺼짐 act1_refugees_saved + 꺼짐 act1_refugees_given + 꺼짐 act1_odric_blackmailed |
 | 시작 조건 | 바르탄 영지. 켤 깃발: 없음 · 끌 깃발: `iren_withdrew`, `act1_refugees_saved`, `act1_refugees_given`, `act1_odric_blackmailed` |
 | 빠른 시작 | `godot --path . -- --map=vartan_march --level=4 --create=0 --debug=1` |
@@ -3399,6 +3703,6 @@
 | 확인할 월드 상태 | 조건: 꺼짐(`iren_withdrew`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `requires`/`when`을 본다 |
-| 원본 | `data/maps/vartan_march.json:765` |
+| 원본 | `data/maps/vartan_march.json:256` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [바르탄 영지](../02_World_and_Maps/vartan_march.md) |

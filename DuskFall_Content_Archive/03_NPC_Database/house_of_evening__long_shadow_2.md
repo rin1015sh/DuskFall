@@ -28,7 +28,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 지하 쉼터 | 91,45 | `long_shadow_2` | 중립 | 꺼짐(`evening_lamp_broken`) | [st_house_shadow_b](../04_Dialogue_Database/st_house_shadow_b.md) | `data/maps/house_of_evening.json:568` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 지하 쉼터 | 91,45 | `long_shadow_2` | 중립 | 꺼짐(`evening_lamp_broken`) | [st_house_shadow_b](../04_Dialogue_Database/st_house_shadow_b.md) | `data/maps/house_of_evening.json:124` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/ghoul.webp`
 

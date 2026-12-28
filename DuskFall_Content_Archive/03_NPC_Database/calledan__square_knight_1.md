@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 62,72 | `square_knight_1` | 중립 | 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`) | [st_square_knight_b](../04_Dialogue_Database/st_square_knight_b.md) | `data/maps/calledan.json:3317` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 62,72 | `square_knight_1` | 중립 | 꺼짐(`act3_with_ashcloak`) 그리고 꺼짐(`square_blocked`) | [st_square_knight_b](../04_Dialogue_Database/st_square_knight_b.md) | `data/maps/calledan.json:69` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_archer.webp`
 

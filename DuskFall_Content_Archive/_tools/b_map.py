@@ -5,7 +5,7 @@ import b_item
 ROLE_KO = {  # 원본 note_ko 첫 문장과 이어진 자리에서 읽은 역할(기획 메모가 근거)
 }
 ACT = [('1막', ['tithe_cells', 'ashbrook_vale', 'ember_road', 'vartan_march']), ('2막', ['amber_fields', 'house_of_evening', 'old_observatory', 'high_pass', 'seventh_gate', 'olune_sanctum', 'amber_garden']), ('3막', ['calledan', 'gnomon']),
-       ('곁가지 지역', ['drowned_bells', 'noonhold', 'lent_market', 'greyear_warren', 'starwreck', 'lightless_gaol', 'charcoal_wood', 'frozen_ford', 'giant_stair', 'name_library', 'sunless_trial', 'memory_arena', 'vartan_swallowed']), ('공용', ['camp']), ('개발·시범(본편과 이어지지 않음)', ['sandbox', 'test_arena', 'terrain_presets_demo', 'forest_ford', 'hill_path', 'sunken_ruin'])]
+       ('곁가지 지역', ['drowned_bells', 'noonhold', 'lent_market', 'greyear_warren', 'starwreck', 'lightless_gaol', 'charcoal_wood', 'frozen_ford', 'giant_stair', 'name_library', 'sunless_trial', 'memory_arena', 'vartan_swallowed']), ('공용', ['camp', 'camp_amber', 'camp_march', 'camp_snow', 'camp_crag', 'camp_ash', 'camp_marsh', 'camp_city', 'camp_cave']), ('개발·시범(본편과 이어지지 않음)', ['sandbox', 'test_arena', 'terrain_presets_demo', 'forest_ford', 'hill_path', 'sunken_ruin'])]
 KIND_KO = {'cave': '굴 입구', 'stairs': '계단', 'ladder': '사다리', 'rope': '밧줄', 'door': '문', 'hole': '구멍', 'upper': '위층', 'cellar': '지하'}
 
 
@@ -162,7 +162,7 @@ def build(c):
         seen = {}
         for j, t in enumerate(d.get('transitions', [])):
             seen.setdefault((t['to'], t['spawn'], tuple(t.get('when', []))), []).append((j, t))
-        rec['exits_note'] = '도착 자리가 `return`인 길은 떠나온 맵의 떠나온 자리로 돌아간다(여기 적힌 맵은 적힌 곳이 없을 때의 기본값 — scripts/rules/travel.gd:41).' if m == 'camp' else ''
+        rec['exits_note'] = '도착 자리가 `return`인 길은 떠나온 맵의 떠나온 자리로 돌아간다(여기 적힌 맵은 적힌 곳이 없을 때의 기본값 — scripts/rules/travel.gd:41).' if m.startswith('camp') else ''
         rec['exits'] = [dict(to=k[0], spawn=k[1], requires=list(k[2]), cond=cond_ko(k[2]), name=L[0][1]['name'], cells=[cell(t) for _, t in L], src=S.ref('transitions', L[0][0])) for k, L in seen.items()]
         for i, r in c.dialogues.items():
             if m in r['maps']:
@@ -412,7 +412,7 @@ def page(c, r):
                                          ['실행 확인', ('줄거리 시뮬레이션 %s이(가) 지나감' % ', '.join(r['sim_routes'])) if r['sim_routes'] else '줄거리 시뮬레이션이 들르지 않음(맵 짓기는 엔진에서 확인)'], ['원본', '`%s`' % r['source']], ['기획 메모(원본 note_ko)', r['note_ko']]]))
     o += ['## 배치도', '', '![%s 배치도](images/%s.png)' % (ko(r['name']), m), '', '밝을수록 높은 땅이다. 테두리 색은 장소마다 다르다. 바깥 오른쪽에 따로 떨어진 칸은 층·지하·굴이다.', '', '## 이어진 맵', '']
     o.append(table(['나가는 곳', '도착', '도착 자리', '조건', '원본'], [[ko(x['name']) + (' %s' % x['cells'][0] if x['cells'] else ''), L('map', x['to']), '`%s`' % x['spawn'], x['cond'], '`%s`' % x['src']] for x in r['exits']]) + ('\n' + r['exits_note'] + '\n' if r['exits_note'] else '') if r['exits'] else '나가는 곳이 없다.\n')
-    o.append(table(['들어오는 곳', '이름', '조건'], [[L('map', x['frm']) if x['frm'] else '—', ko(x['name']), x['cond']] for x in r['entries']]) if r['entries'] else ('들어오는 맵 이동이 없다. ' + ('새 게임이 여기서 시작한다.\n' if m == START_MAP else '긴 휴식(캠프로) 때 들어온다.\n' if m == 'camp' else '\n')))
+    o.append(table(['들어오는 곳', '이름', '조건'], [[L('map', x['frm']) if x['frm'] else '—', ko(x['name']), x['cond']] for x in r['entries']]) if r['entries'] else ('들어오는 맵 이동이 없다. ' + ('새 게임이 여기서 시작한다.\n' if m == START_MAP else '긴 휴식(캠프로) 때 들어온다.\n' if m.startswith('camp') else '\n')))
     o += ['## 안의 장소', '']
     ex = {x['id']: x for x in r['examines']}
     ob = {x['id']: x for x in r['objects']}
@@ -603,7 +603,7 @@ def world_graph(c, recs):
             G.append('  end')
     done = set()
     for (a, b), L in E.items():
-        if (a, b) in done or b in DEV_MAPS or a == 'camp':
+        if (a, b) in done or b in DEV_MAPS or a.startswith('camp'):
             continue
         cond = [x for x in L if x['requires'] or x.get('node')]
         t = '; '.join(sorted({x['cond'] if x['requires'] else '대화 ' + x['node'] for x in cond})) if len(cond) == len(L) else ''

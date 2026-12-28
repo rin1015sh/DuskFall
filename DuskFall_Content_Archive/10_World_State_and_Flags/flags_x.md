@@ -6,21 +6,21 @@
 
 배경 목표 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 머리 없는 석상 `tower_statue` (살펴보기) · `data/maps/ashbrook_vale.json:1903`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 머리 없는 석상 `tower_statue` (살펴보기) · `data/maps/ashbrook_vale.json:1290`
 - 바꾸는 것 없음
 
 ## zone_cleared:af_ember
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 타는 두렁 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/amber_fields.json:2470`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 타는 두렁 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/amber_fields.json:1891`
 - 바꾸는 것 없음
 
 ## zone_cleared:ambush
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [언덕길](../02_World_and_Maps/ember_road.md) 구역 바위 협로 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ember_road.json:874`
+- 켬: [언덕길](../02_World_and_Maps/ember_road.md) 구역 바위 협로 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ember_road.json:641`
 - 바꾸는 것 없음
 
 ## zone_cleared:arena
@@ -34,28 +34,28 @@
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 구역 재 창고 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/noonhold.json:779`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 구역 재 창고 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/noonhold.json:175`
 - 바꾸는 것 없음
 
 ## zone_cleared:ashcloak_camp
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 재망토 야영지 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/amber_fields.json:2474`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 재망토 야영지 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/amber_fields.json:1895`
 - 바꾸는 것 없음
 
 ## zone_cleared:ashcloak_hunt
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 ashcloak_hunt (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/amber_fields.json:2475`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 ashcloak_hunt (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/amber_fields.json:1896`
 - 바꾸는 것 없음
 
 ## zone_cleared:av_kobolds
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 코볼트 굴 앞 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:1453`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 코볼트 굴 앞 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:840`
 - 바꾸는 것 없음
 
 ## zone_cleared:belfry
@@ -76,35 +76,35 @@
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 구역 종루 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/olune_sanctum.json:459`
+- 켬: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 구역 종루 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/olune_sanctum.json:11`
 - 바꾸는 것 없음
 
 ## zone_cleared:border_watch
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 구역 버려진 초소 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/vartan_march.json:1514`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 구역 버려진 초소 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/vartan_march.json:466`
 - 바꾸는 것 없음
 
 ## zone_cleared:broken_stairs
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 구역 무너진 아랫계단 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/noonhold.json:13`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 구역 무너진 아랫계단 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/noonhold.json:14`
 - 바꾸는 것 없음
 
 ## zone_cleared:ca_devil
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 구역 등 꺼진 뒷마당 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/calledan.json:3261`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 구역 등 꺼진 뒷마당 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/calledan.json:13`
 - 바꾸는 것 없음
 
 ## zone_cleared:calc_room
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 구역 calc_room (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/old_observatory.json:365`
+- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 구역 calc_room (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/old_observatory.json:11`
 - 바꾸는 것 없음
 
 ## zone_cleared:cap_forest
@@ -118,15 +118,15 @@
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 구역 저녁의 집 회랑 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/house_of_evening.json:1483`
-- 켬: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 구역 cloister (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/olune_sanctum.json:808`
+- 켬: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 구역 저녁의 집 회랑 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/house_of_evening.json:270`
+- 켬: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 구역 cloister (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/olune_sanctum.json:44`
 - 바꾸는 것 없음
 
 ## zone_cleared:crater
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 떨어진 해 구덩이 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/amber_fields.json:2476`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 떨어진 해 구덩이 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/amber_fields.json:1897`
 - 바꾸는 것 없음
 
 ## zone_cleared:cw_gnolls
@@ -140,7 +140,7 @@
 
 구역 정리 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 debt_ambush (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/amber_fields.json:2478`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 debt_ambush (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/amber_fields.json:1899`
 - 바꿈: 퀘스트 [미뤄진 헌납](../05_Quest_Database/sq_deferred_tithe.md) — 퀘스트 단계 fought (완료)
 
 ## zone_cleared:dragon_rock
@@ -154,21 +154,21 @@
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 구역 마른 폭포 협곡 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/noonhold.json:14`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 구역 마른 폭포 협곡 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/noonhold.json:15`
 - 바꾸는 것 없음
 
 ## zone_cleared:farm
 
 구역 정리 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 불탄 농가 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:1425`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 불탄 농가 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:838`
 - 바꿈: 퀘스트 [잿개울 골짜기의 짐승들](../05_Quest_Database/ashbrook_beasts.md) — 퀘스트 단계 farm
 
 ## zone_cleared:festival_street
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 구역 축제 거리 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/calledan.json:3263`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 구역 축제 거리 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/calledan.json:15`
 - 바꾸는 것 없음
 
 ## zone_cleared:ff_water
@@ -189,14 +189,14 @@
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 field_wraiths_a (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/amber_fields.json:2479`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 field_wraiths_a (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/amber_fields.json:1900`
 - 바꾸는 것 없음
 
 ## zone_cleared:field_wraiths_b
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 field_wraiths_b (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/amber_fields.json:2480`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 field_wraiths_b (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/amber_fields.json:1901`
 - 바꾸는 것 없음
 
 ## zone_cleared:first_gaol
@@ -210,7 +210,7 @@
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [해시계탑](../02_World_and_Maps/gnomon.md) 구역 gallery (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/gnomon.json:292`
+- 켬: [해시계탑](../02_World_and_Maps/gnomon.md) 구역 gallery (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/gnomon.json:304`
 - 바꾸는 것 없음
 
 ## zone_cleared:gaol_yard
@@ -231,7 +231,7 @@
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 구역 해시계탑 정문 광장 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/calledan.json:3268`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 구역 해시계탑 정문 광장 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/calledan.json:20`
 - 바꾸는 것 없음
 
 ## zone_cleared:giant_bank
@@ -245,7 +245,7 @@
 
 구역 정리 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 거미 숲 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:1424`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 거미 숲 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:838`
 - 바꿈: 퀘스트 [잿개울 골짜기의 짐승들](../05_Quest_Database/ashbrook_beasts.md) — 퀘스트 단계 grove (완료)
 
 ## zone_cleared:gs_red_dragon
@@ -273,7 +273,7 @@
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [해시계탑](../02_World_and_Maps/gnomon.md) 구역 hall (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/gnomon.json:101`
+- 켬: [해시계탑](../02_World_and_Maps/gnomon.md) 구역 hall (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/gnomon.json:110`
 - 바꾸는 것 없음
 
 ## zone_cleared:heart_hold
@@ -294,7 +294,7 @@
 
 구역 정리 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 고블린 움푹 땅 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:1423`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 고블린 움푹 땅 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:838`
 - 바꿈: 퀘스트 [움푹 땅의 회색귀](../05_Quest_Database/ashbrook_hollow.md) — 퀘스트 단계 cleared (완료)
 
 ## zone_cleared:hp_nest
@@ -329,7 +329,7 @@
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 꺼진 등불 길 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/amber_fields.json:2481`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 꺼진 등불 길 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/amber_fields.json:1902`
 - 바꾸는 것 없음
 
 ## zone_cleared:lower_town
@@ -343,8 +343,8 @@
 
 구역 정리 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 구역 바르탄 장원 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/vartan_march.json:1510`
-- 켬: [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 구역 등을 켜 둔 장원 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/vartan_swallowed.json:925`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 구역 바르탄 장원 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/vartan_march.json:462`
+- 켬: [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 구역 등을 켜 둔 장원 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/vartan_swallowed.json:49`
 - 바꿈: 퀘스트 [등을 켜 둔 집](../05_Quest_Database/sq_swallowed_vartan.md) — 퀘스트 단계 hall
 
 ## zone_cleared:mother_cap
@@ -386,21 +386,21 @@
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 구역 정오의 방 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/noonhold.json:778`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 구역 정오의 방 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/noonhold.json:174`
 - 바꾸는 것 없음
 
 ## zone_cleared:noon_vault
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 구역 해가 세 든 방 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/noonhold.json:11`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 구역 해가 세 든 방 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/noonhold.json:12`
 - 바꾸는 것 없음
 
 ## zone_cleared:observatory_quarter
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 구역 천문원 구역 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/calledan.json:3266`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 구역 천문원 구역 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/calledan.json:18`
 - 바꾸는 것 없음
 
 ## zone_cleared:oil_store
@@ -414,7 +414,7 @@
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 구역 담 밖의 풀밭 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/olune_sanctum.json:805`
+- 켬: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 구역 담 밖의 풀밭 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/olune_sanctum.json:41`
 - 바꾸는 것 없음
 
 ## zone_cleared:plaza
@@ -435,7 +435,7 @@
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 멈춘 축제 행렬 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/amber_fields.json:2483`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 구역 멈춘 축제 행렬 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/amber_fields.json:1904`
 - 바꾸는 것 없음
 
 ## zone_cleared:salvage
@@ -449,14 +449,14 @@
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 구역 칼레단 하수로 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/calledan.json:1447`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 구역 칼레단 하수로 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/calledan.json:11`
 - 바꾸는 것 없음
 
 ## zone_cleared:shelter
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 구역 지하 쉼터 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/house_of_evening.json:1488`
+- 켬: [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) 구역 지하 쉼터 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/house_of_evening.json:275`
 - 바꾸는 것 없음
 
 ## zone_cleared:ship_deck
@@ -470,7 +470,7 @@
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 길가 사당 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:1461`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 길가 사당 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:848`
 - 바꾸는 것 없음
 
 ## zone_cleared:sift_hall
@@ -484,21 +484,21 @@
 
 구역 정리 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 south_road (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:1455`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 south_road (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:842`
 - 바꿈: 퀘스트 [남쪽 길의 고블린](../05_Quest_Database/road_goblins.md) — 퀘스트 단계 clear (완료)
 
 ## zone_cleared:square
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 구역 일곱째 관문 광장 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/seventh_gate.json:843`
+- 켬: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) 구역 일곱째 관문 광장 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/seventh_gate.json:775`
 - 바꾸는 것 없음
 
 ## zone_cleared:stacks
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 구역 stacks (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/old_observatory.json:194`
+- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 구역 stacks (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/old_observatory.json:11`
 - 바꾸는 것 없음
 
 ## zone_cleared:stair_four
@@ -533,22 +533,22 @@
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 구역 tithe_gate (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/vartan_march.json:1513`
-- 켬: [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 구역 tithe_gate (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/vartan_swallowed.json:926`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 구역 tithe_gate (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/vartan_march.json:465`
+- 켬: [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) 구역 tithe_gate (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/vartan_swallowed.json:50`
 - 바꾸는 것 없음
 
 ## zone_cleared:toll
 
 구역 정리 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 다리 통행소 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:1457`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 다리 통행소 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:844`
 - 바꿈: 퀘스트 [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md) — 퀘스트 단계 toll_cleared
 
 ## zone_cleared:tower
 
 구역 정리 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 무너진 감시탑 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:1426`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 무너진 감시탑 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ashbrook_vale.json:838`
 - 바꿈: 퀘스트 [다리 통행소의 산적](../05_Quest_Database/ashbrook_toll.md) — 퀘스트 단계 tower (완료)
 
 ## zone_cleared:tower_stair
@@ -569,7 +569,7 @@
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 구역 저녁을 부르는 모임 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/vartan_march.json:1506`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 구역 저녁을 부르는 모임 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/vartan_march.json:458`
 - 바꾸는 것 없음
 
 ## zone_cleared:war_camp
@@ -604,14 +604,14 @@
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 구역 west_tower (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/calledan.json:882`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 구역 west_tower (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/calledan.json:11`
 - 바꾸는 것 없음
 
 ## zone_cleared:wolf_den
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [언덕길](../02_World_and_Maps/ember_road.md) 구역 늑대 굴 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ember_road.json:876`
+- 켬: [언덕길](../02_World_and_Maps/ember_road.md) 구역 늑대 굴 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ember_road.json:643`
 - 바꾸는 것 없음
 
 ## zone_cleared:worg_hollow
@@ -625,7 +625,7 @@
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [언덕길](../02_World_and_Maps/ember_road.md) 구역 불탄 마차 행렬 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ember_road.json:875`
+- 켬: [언덕길](../02_World_and_Maps/ember_road.md) 구역 불탄 마차 행렬 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/ember_road.json:642`
 - 바꾸는 것 없음
 
 ## zone_cleared:wreck_field
@@ -639,5 +639,5 @@
 
 구역 정리 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 구역 와이번 둥지 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/noonhold.json:17`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 구역 와이번 둥지 (구역의 적을 모두 처리(쓰러뜨리거나 평화 해결)) · `data/maps/noonhold.json:18`
 - 바꾸는 것 없음

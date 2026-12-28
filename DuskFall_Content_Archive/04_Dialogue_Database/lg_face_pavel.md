@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)에게 말 걸기(칸 90,78) | `lg_home` 그리고 `lg_free_pavel` 그리고 `lg_pavel_turned` | `data/maps/calledan.json:3777` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)에게 말 걸기(칸 90,78) | `lg_home` 그리고 `lg_free_pavel` 그리고 `lg_pavel_turned` | `data/maps/calledan.json:529` |
 
 ## 시작 노드
 

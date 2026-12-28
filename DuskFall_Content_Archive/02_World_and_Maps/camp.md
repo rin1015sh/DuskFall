@@ -1,20 +1,20 @@
-# 캠프 (camp)
+# 숲속 캠프 (camp)
 
 | 항목 | 내용 |
 |---|---|
-| 영어 이름 | Camp |
+| 영어 이름 | Forest Camp |
 | 상태 | **구현 완료** |
 | 위치 | 공용 |
-| 크기 | 12×9칸(층·굴 자리 포함) |
+| 크기 | 50×38칸(층·굴 자리 포함) |
 | 권장 레벨 | — |
 | 빛 | dim |
 | 실행 확인 | 줄거리 시뮬레이션이 들르지 않음(맵 짓기는 엔진에서 확인) |
 | 원본 | `data/maps/camp.json` |
-| 기획 메모(원본 note_ko) | 긴 휴식 장소(룰북 7단계 캠프: 별도 장면). 들어오면 긴 휴식, 쉬는 동료와 교체, 캠프지기(부활 200gp·보급관 상점). 아래 출구로 떠난다. |
+| 기획 메모(원본 note_ko) | 긴 휴식 장소(룰북 7단계 캠프: 별도 장면). tools/maps/camps.py가 굽는다. 쉬는 동료는 camp_spots의 제 자리에 선다. 캠프지기(부활·재분배·보급관). |
 
 ## 배치도
 
-![캠프 배치도](images/camp.png)
+![숲속 캠프 배치도](images/camp.png)
 
 밝을수록 높은 땅이다. 테두리 색은 장소마다 다르다. 바깥 오른쪽에 따로 떨어진 칸은 층·지하·굴이다.
 
@@ -22,7 +22,7 @@
 
 | 나가는 곳 | 도착 | 도착 자리 | 조건 | 원본 |
 |---|---|---|---|---|
-| 캠프 떠나기 [5, 8] | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | `return` | 조건 없음(항상) | `data/maps/camp.json:185` |
+| 캠프 떠나기 [23, 37] | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) | `return` | 조건 없음(항상) | `data/maps/camp.json:323` |
 
 도착 자리가 `return`인 길은 떠나온 맵의 떠나온 자리로 돌아간다(여기 적힌 맵은 적힌 곳이 없을 때의 기본값 — scripts/rules/travel.gd:41).
 
@@ -34,17 +34,17 @@
 
 `_outside` · 나머지
 
-- 사람: [리네](../03_NPC_Database/rine.md) (`torvan_daughter_woken` 그리고 꺼짐(`torvan_left`)); [캠프지기 우르사](../03_NPC_Database/camp__camp_keeper.md); [사이라 벨](../03_NPC_Database/sayra.md) (`act1_refugees_saved` 그리고 `ashcloak_truce`); [이렌 콜](../03_NPC_Database/iren.md) ((`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`)); [오르소 케인](../03_NPC_Database/orso.md) (`orso_freed`)
+- 사람: [리네](../03_NPC_Database/rine_child.md) (`torvan_daughter_woken` 그리고 꺼짐(`torvan_left`)); [캠프지기 우르사](../03_NPC_Database/camp__camp_keeper.md); [사이라 벨](../03_NPC_Database/sayra.md) (`act1_refugees_saved` 그리고 `ashcloak_truce`); [이렌 콜](../03_NPC_Database/iren.md) ((`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`)); [오르소 케인](../03_NPC_Database/orso.md) (`orso_freed`)
 
 ## 등장 인물
 
 | 인물 | 자리 | 칸 | 세력 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|
-| [리네](../03_NPC_Database/rine.md) | 구역 밖 | 7,6 | — | `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) | [rine_camp](../04_Dialogue_Database/rine_camp.md) | `121` |
-| [캠프지기 우르사](../03_NPC_Database/camp__camp_keeper.md) | 구역 밖 | 8,5 | — | 항상 | [camp_keeper](../04_Dialogue_Database/camp_keeper.md) | `132` |
-| [사이라 벨](../03_NPC_Database/sayra.md) | 구역 밖 | 3,5 | — | `act1_refugees_saved` 그리고 `ashcloak_truce` | [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) | `146` |
-| [이렌 콜](../03_NPC_Database/iren.md) | 구역 밖 | 9,4 | — | (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`) | [recruit_iren_camp](../04_Dialogue_Database/recruit_iren_camp.md) | `170` |
-| [오르소 케인](../03_NPC_Database/orso.md) | 구역 밖 | 6,4 | — | `orso_freed` | [recruit_orso_camp](../04_Dialogue_Database/recruit_orso_camp.md) | `173` |
+| [리네](../03_NPC_Database/rine_child.md) | 구역 밖 | 22,23 | — | `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) | [rine_camp](../04_Dialogue_Database/rine_camp.md) | `314` |
+| [캠프지기 우르사](../03_NPC_Database/camp__camp_keeper.md) | 구역 밖 | 30,19 | — | 항상 | [camp_keeper](../04_Dialogue_Database/camp_keeper.md) | `315` |
+| [사이라 벨](../03_NPC_Database/sayra.md) | 구역 밖 | 36,20 | — | `act1_refugees_saved` 그리고 `ashcloak_truce` | [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) | `316` |
+| [이렌 콜](../03_NPC_Database/iren.md) | 구역 밖 | 13,21 | — | (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`) | [recruit_iren_camp](../04_Dialogue_Database/recruit_iren_camp.md) | `317` |
+| [오르소 케인](../03_NPC_Database/orso.md) | 구역 밖 | 17,26 | — | `orso_freed` | [recruit_orso_camp](../04_Dialogue_Database/recruit_orso_camp.md) | `318` |
 
 ## 적
 
@@ -84,11 +84,11 @@
 
 | 종류 | 이름 | 언제 |
 |---|---|---|
-| 대화 | [camp_keeper](../04_Dialogue_Database/camp_keeper.md) | 의 산적 두목에게 말 걸기(칸 8,5) |
-| 대화 | [recruit_iren_camp](../04_Dialogue_Database/recruit_iren_camp.md) | 의 이렌 콜에게 말 걸기(칸 9,4) — (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`) |
-| 대화 | [recruit_orso_camp](../04_Dialogue_Database/recruit_orso_camp.md) | 의 오르소 케인에게 말 걸기(칸 6,4) — `orso_freed` |
-| 대화 | [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) | 의 사이라 벨에게 말 걸기(칸 3,5) — `act1_refugees_saved` 그리고 `ashcloak_truce` |
-| 대화 | [rine_camp](../04_Dialogue_Database/rine_camp.md) | 의 리네에게 말 걸기(칸 7,6) — `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
+| 대화 | [camp_keeper](../04_Dialogue_Database/camp_keeper.md) | 의 산적 두목에게 말 걸기(칸 30,19) |
+| 대화 | [recruit_iren_camp](../04_Dialogue_Database/recruit_iren_camp.md) | 의 이렌 콜에게 말 걸기(칸 13,21) — (`iren_let_one_go` 또는 `iren_convoy_complete`) 그리고 꺼짐(`iren_went_home`) |
+| 대화 | [recruit_orso_camp](../04_Dialogue_Database/recruit_orso_camp.md) | 의 오르소 케인에게 말 걸기(칸 17,26) — `orso_freed` |
+| 대화 | [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) | 의 사이라 벨에게 말 걸기(칸 36,20) — `act1_refugees_saved` 그리고 `ashcloak_truce` |
+| 대화 | [rine_camp](../04_Dialogue_Database/rine_camp.md) | 의 리네에게 말 걸기(칸 22,23) — `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
 
 ## 관련 퀘스트
 

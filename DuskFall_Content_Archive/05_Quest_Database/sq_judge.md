@@ -110,8 +110,8 @@ flowchart TD
 
 **`lg_half`**
 
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 심문실 화로 `ash_brazier` (살펴보기 성공) · `data/maps/lightless_gaol.json:1527`
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 심문실 화로 `ash_brazier` (살펴보기 실패) · `data/maps/lightless_gaol.json:1527`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 심문실 화로 `ash_brazier` (살펴보기 성공) · `data/maps/lightless_gaol.json:1457`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 심문실 화로 `ash_brazier` (살펴보기 실패) · `data/maps/lightless_gaol.json:1457`
 
 **`lg_judge_known`**
 
@@ -138,8 +138,8 @@ flowchart TD
 - 대화 [lg_roen/bye](../04_Dialogue_Database/lg_roen.md#node-bye) 「조금 더 찾아볼게요.」 → [`lg_judge_known`](../10_World_State_and_Flags/flags_klmn.md#lg_judge_known) · `data/dialogues/lg_roen.json:63`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +200(맵별 배율 적용); 아이템 얻음: 하스트의 판사봉 ×1
 - 시뮬레이션에서 켜짐: side, side_fight
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 심문실 화로 `ash_brazier` (살펴보기 성공) → [`lg_half`](../10_World_State_and_Flags/flags_klmn.md#lg_half) · `data/maps/lightless_gaol.json:1527`
-- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 심문실 화로 `ash_brazier` (살펴보기 실패) → [`lg_half`](../10_World_State_and_Flags/flags_klmn.md#lg_half) · `data/maps/lightless_gaol.json:1527`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 심문실 화로 `ash_brazier` (살펴보기 성공) → [`lg_half`](../10_World_State_and_Flags/flags_klmn.md#lg_half) · `data/maps/lightless_gaol.json:1457`
+- [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 심문실 화로 `ash_brazier` (살펴보기 실패) → [`lg_half`](../10_World_State_and_Flags/flags_klmn.md#lg_half) · `data/maps/lightless_gaol.json:1457`
 
 ### bask
 

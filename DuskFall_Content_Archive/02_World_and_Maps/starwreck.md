@@ -140,7 +140,7 @@
 
 ### 별배
 
-`starship` · 건물 1층 · `data/maps/starwreck.json:530`
+`starship` · 건물 1층 · `data/maps/starwreck.json:338`
 
 도면 메모: 별배 — 1층 별심장 방(부러진 옆구리로 들어감), 2층 선실, 3층 기운 갑판
 
@@ -151,7 +151,7 @@
 
 ### 부러진 뱃머리
 
-`prow` · 건물 1층 · `data/maps/starwreck.json:948`
+`prow` · 건물 1층 · `data/maps/starwreck.json:338`
 
 도면 메모: 부러진 뱃머리 — 안쪽 상자·배 이름
 
@@ -236,32 +236,32 @@
 - 성공: 배가 땅을 긁은 자국은 동쪽에서 왔고, 마지막에 갑자기 휩니다. 누가 그 순간에 키를 꺾었습니다. 그러지 않았으면 이 배는 고요골에 떨어졌을 겁니다. — 켜지는 태그 [`sw_ain_turned`](../10_World_State_and_Flags/flags_stuv.md#sw_ain_turned)
 - 실패: 배가 땅을 길게 긁었는데, 곧게 오다가 끝에서 휩니다. 바위에 튕겼나 싶어 둘러봐도 바위가 없습니다.
 
-**별심장** `heart_look` — 비전학 DC 14 · 칸 41,20 · 별심장 방 · `data/maps/starwreck.json:650`
+**별심장** `heart_look` — 비전학 DC 14 · 칸 41,20 · 별심장 방 · `data/maps/starwreck.json:338`
 
 - 성공: 이것은 [gold]살아 있는 별의 씨앗[/gold]입니다. 배를 밀던 힘이 스무 해째 갇혀 마지막 한 시간을 되감고 있습니다. 멈추려면 그날 하지 못한 일을 차례대로 해 주거나, 식을 고쳐 고리를 끊거나, 깨뜨려야 합니다. 다만 깨뜨리면 신호를 보낼 힘도 사라집니다. — 켜지는 태그 [`sw_heart_seen`](../10_World_State_and_Flags/flags_stuv.md#sw_heart_seen)
 - 실패: 푸른 구슬이 심장처럼 뛰고, 그 박자마다 배가 조금씩 흔들립니다. 깨뜨릴 수는 있을 것 같습니다. 무엇이 함께 깨질지를 모르겠습니다.
 
-**항해 일지** `ship_log` — 조사 DC 10 · 칸 165,4 · 기운 선실 · `data/maps/starwreck.json:803`
+**항해 일지** `ship_log` — 조사 DC 10 · 칸 165,4 · 기운 선실 · `data/maps/starwreck.json:338`
 
 - 성공: 항해 일지의 마지막 쪽입니다. 「[letter]하늘이 비틀렸다. 별판이 거짓말을 한다. 아인이 맞추겠다고 했으나 기다리지 못했다. 종도 없이 돛을 접었고, 갑판에서 셋이 날아갔다. 순서가 틀렸다. [shake]모두 내 탓이다.[/shake] 선장 오르마.[/letter]」 같은 글을 스무 번쯤 겹쳐 적어 놓았습니다. — 켜지는 태그 [`sw_log_read`](../10_World_State_and_Flags/flags_stuv.md#sw_log_read)
 - 실패: 항해 일지의 마지막 쪽인데, 같은 글을 자꾸 덧써서 새카맣습니다. '순서가 틀렸다'와 '선장 오르마'만 겨우 읽힙니다.
 
-**복도의 당직 수칙** `crew_rules` — 조사 DC 8 · 칸 156,7 · 기운 선실 · `data/maps/starwreck.json:824`
+**복도의 당직 수칙** `crew_rules` — 조사 DC 8 · 칸 156,7 · 기운 선실 · `data/maps/starwreck.json:338`
 
 - 성공: 복도에 당직 수칙이 붙어 있습니다. 「하늘이 비틀리면: 하나, 별판부터. 어디로 떨어지는지 모르면 나머지는 소용없다. 둘, 종. 사람이 먼저 붙잡게. 셋, 돛. 넷, 심장은 맨 마지막에 덮는다.」 그 밑에 누가 한 줄 적어 놓았습니다. 「외웠음. 진짜 외웠음. 피오.」 — 켜지는 태그 [`sw_order_known`](../10_World_State_and_Flags/flags_stuv.md#sw_order_known)
 - 실패: 하늘이 비틀릴 때의 수칙입니다. 「하나, 별판부터. 둘, 종.」 셋째 줄은 손때에 묻혔고, 끝줄에서는 '심장'이라는 말만 보입니다. 밑에는 피오라는 사람의 낙서가 있습니다.
 
-**별판의 셈** `star_math` — 비전학 DC 17 · 칸 152,7 · 기운 선실 · `data/maps/starwreck.json:845`
+**별판의 셈** `star_math` — 비전학 DC 17 · 칸 152,7 · 기운 선실 · `data/maps/starwreck.json:338`
 
 - 성공: 바늘은 한 시간을 갔다가 되돌아옵니다. [gold]해가 움직인다고 가정한 줄[/gold]이 틀렸는데, 스무 해 전 이 하늘에서 그 가정이 깨진 겁니다. 옆의 빈 석판에 그 한 줄만 고쳐 새기면 고리가 풀립니다. — 켜지는 태그 [`sw_loop_math`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_math)
 - 실패: 바늘이 되돌아올 때마다 당신은 식을 처음부터 다시 짚습니다. 이 하늘에 맞지 않는 줄이 분명 있는데, 어느 줄인지 찾지 못하겠습니다.
 
-**난간의 세 자리** `lost_three` — 감지 DC 11 · 칸 158,29 · 기운 갑판 · `data/maps/starwreck.json:927`
+**난간의 세 자리** `lost_three` — 감지 DC 11 · 칸 158,29 · 기운 갑판 · `data/maps/starwreck.json:338`
 
 - 성공: 난간이 세 군데 바깥으로 휘었고, 휜 자리마다 손자국이 있습니다. 한 시간마다 손자국이 생겼다가 [fade]하나씩 놓칩니다.[/fade] 종이 먼저 울렸다면 셋 다 난간을 붙잡고 버텼을 겁니다.
 - 실패: 난간이 군데군데 휘어 있습니다. 휜 데를 잡아 보니 방금까지 누가 쥐던 것처럼 미지근합니다. 그런데 갑판에는 다른 사람이 없습니다.
 
-**뱃머리 조각** `figurehead` — 역사 DC 11 · 칸 9,26 · 부러진 뱃머리 · `data/maps/starwreck.json:989`
+**뱃머리 조각** `figurehead` — 역사 DC 11 · 칸 9,26 · 부러진 뱃머리 · `data/maps/starwreck.json:338`
 
 - 성공: 뱃머리에는 눈을 가린 사람이 두 팔을 벌리고 있고, 밑판에 배의 이름과 뜻이 적혀 있습니다. 「<대답하는 이>. 하늘이 부르면 간다.」 스무 해 전에 이 하늘이 불렀고, 이 배 한 척이 대답한 겁니다.
 - 실패: 눈을 가린 사람이 두 팔을 벌리고 있습니다. 누구를 맞이하는 것 같기도 하고, 떨어지는 것 같기도 합니다. 밑판은 그을음에 덮여 읽을 수 없습니다.
@@ -280,17 +280,17 @@
 | `field_crate` | 상자·담긴 물건 | 파편밭 | 9,17 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×45, [별가루](../07_Item_and_Equipment_Database/item_gear.md#star_powder) ×1<br>내구 8 · AC 15 | `179` |
 | `bridge_pack` | 상자·담긴 물건(잠김) | (이름 없는 구역 `debris_bridge`) | 17,23 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×60, [별빛 갈고리칼](../07_Item_and_Equipment_Database/magic_weapons.md#star_cutter) ×1<br>정해진 전리품: [전투 집중의 투구](../07_Item_and_Equipment_Database/magic_accessories.md#helm_of_battle_focus)<br>내구 12 · AC 15 | `181` |
 | `camp_cache` | 상자·담긴 물건(잠김) | 분화구 아래 | 125,10 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×80, [이렌 콜의 쪽지](../07_Item_and_Equipment_Database/item_misc.md#kols_letter) ×1, [별가루](../07_Item_and_Equipment_Database/item_gear.md#star_powder) ×2<br>내구 12 · AC 15 | `194` |
-| `starheart` | 상자·담긴 물건 | 별심장 방 | 43,20 | 안에 든 것: [별심장 조각](../07_Item_and_Equipment_Database/magic_accessories.md#starheart_shard) ×1<br>부수면 → 깃발 `sw_heart_broken` 켬 · note {"en": "The starheart shatters. The whole ship lets out a long breath", "ko": "별심장이 깨졌습니다. 배 전체가 긴 숨을 내쉽니다"}<br>부수면 → 깃발 `sw_loop_broken` 켬<br>내구 70 · AC 17 | `589` |
-| `ward_pylon_a` | 장치 | 별심장 방 | 36,18 | 판정 비전학 DC 14<br>작동 → action warden_slam · dim heart_warden · note {"en": "The light drains from the Warden's fists", "ko": "파수의 주먹에서 빛이 빠져나갑니다"}<br>작동 → action star_ray · dim heart_warden<br>내구 30 · AC 19 | `600` |
-| `ward_pylon_b` | 장치 | 별심장 방 | 36,23 | 판정 비전학 DC 14<br>작동 → action warden_slam · dim heart_warden · note {"en": "The light drains from the Warden's fists", "ko": "파수의 주먹에서 빛이 빠져나갑니다"}<br>작동 → action star_ray · dim heart_warden<br>내구 30 · AC 19 | `618` |
-| `hold_locker` | 상자·담긴 물건(잠김) | 별심장 방 | 47,18 | 잠김 DC 20<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×160, [별가루](../07_Item_and_Equipment_Database/item_gear.md#star_powder) ×3<br>내구 12 · AC 15 | `637` |
-| `hour_table` | 장치 | 기운 선실 | 150,7 | 쓸 수 있는 조건: 꺼짐(`sw_loop_broken`)<br>작동 → 깃발 `sw_loop_broken` 켬(순서 1.0/4.0)<br>내구 30 · AC 19 | `728` |
-| `hour_heart` | 장치 | 기운 선실 | 170,7 | 쓸 수 있는 조건: 꺼짐(`sw_loop_broken`)<br>작동 → 깃발 `sw_loop_broken` 켬(순서 4.0/4.0) · note {"en": "For the first time the ship falls all the way. Then there is quiet, and after twenty years the next moment comes", "ko": "배가 처음으로 끝까지 떨어지고, 고요해집니다. 스무 해 만에 다음 순간이 옵니다"}<br>내구 30 · AC 19 | `745` |
-| `loop_cut` | 장치 | 기운 선실 | 149,5 | 쓸 수 있는 조건: `sw_loop_math` 그리고 꺼짐(`sw_loop_broken`)<br>작동 → 깃발 `sw_loop_broken` 켬 · note {"en": "The loop comes undone. After twenty years the needle on the star table moves forward", "ko": "고리가 풀립니다. 별판의 바늘이 스무 해 만에 앞으로 갑니다"}<br>내구 30 · AC 19 | `771` |
-| `captain_chest` | 상자·담긴 물건(잠김) | 기운 선실 | 163,4 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×95, [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) ×1, [별가루](../07_Item_and_Equipment_Database/item_gear.md#star_powder) ×2<br>내구 12 · AC 15 | `790` |
-| `hour_bell` | 장치 | 기운 갑판 | 154,30 | 쓸 수 있는 조건: 꺼짐(`sw_loop_broken`)<br>작동 → 깃발 `sw_loop_broken` 켬(순서 2.0/4.0)<br>내구 30 · AC 19 | `891` |
-| `hour_sail` | 장치 | 기운 갑판 | 160,36 | 쓸 수 있는 조건: 꺼짐(`sw_loop_broken`)<br>작동 → 깃발 `sw_loop_broken` 켬(순서 3.0/4.0)<br>내구 30 · AC 19 | `908` |
-| `prow_chest` | 상자·담긴 물건(잠김) | 부러진 뱃머리 | 14,23 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×70, [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×2, [별가루](../07_Item_and_Equipment_Database/item_gear.md#star_powder) ×2<br>내구 12 · AC 15 | `976` |
+| `starheart` | 상자·담긴 물건 | 별심장 방 | 43,20 | 안에 든 것: [별심장 조각](../07_Item_and_Equipment_Database/magic_accessories.md#starheart_shard) ×1<br>부수면 → 깃발 `sw_heart_broken` 켬 · note {"en": "The starheart shatters. The whole ship lets out a long breath", "ko": "별심장이 깨졌습니다. 배 전체가 긴 숨을 내쉽니다"}<br>부수면 → 깃발 `sw_loop_broken` 켬<br>내구 70 · AC 17 | `338` |
+| `ward_pylon_a` | 장치 | 별심장 방 | 36,18 | 판정 비전학 DC 14<br>작동 → action warden_slam · dim heart_warden · note {"en": "The light drains from the Warden's fists", "ko": "파수의 주먹에서 빛이 빠져나갑니다"}<br>작동 → action star_ray · dim heart_warden<br>내구 30 · AC 19 | `338` |
+| `ward_pylon_b` | 장치 | 별심장 방 | 36,23 | 판정 비전학 DC 14<br>작동 → action warden_slam · dim heart_warden · note {"en": "The light drains from the Warden's fists", "ko": "파수의 주먹에서 빛이 빠져나갑니다"}<br>작동 → action star_ray · dim heart_warden<br>내구 30 · AC 19 | `338` |
+| `hold_locker` | 상자·담긴 물건(잠김) | 별심장 방 | 47,18 | 잠김 DC 20<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×160, [별가루](../07_Item_and_Equipment_Database/item_gear.md#star_powder) ×3<br>내구 12 · AC 15 | `338` |
+| `hour_table` | 장치 | 기운 선실 | 150,7 | 쓸 수 있는 조건: 꺼짐(`sw_loop_broken`)<br>작동 → 깃발 `sw_loop_broken` 켬(순서 1.0/4.0)<br>내구 30 · AC 19 | `338` |
+| `hour_heart` | 장치 | 기운 선실 | 170,7 | 쓸 수 있는 조건: 꺼짐(`sw_loop_broken`)<br>작동 → 깃발 `sw_loop_broken` 켬(순서 4.0/4.0) · note {"en": "For the first time the ship falls all the way. Then there is quiet, and after twenty years the next moment comes", "ko": "배가 처음으로 끝까지 떨어지고, 고요해집니다. 스무 해 만에 다음 순간이 옵니다"}<br>내구 30 · AC 19 | `338` |
+| `loop_cut` | 장치 | 기운 선실 | 149,5 | 쓸 수 있는 조건: `sw_loop_math` 그리고 꺼짐(`sw_loop_broken`)<br>작동 → 깃발 `sw_loop_broken` 켬 · note {"en": "The loop comes undone. After twenty years the needle on the star table moves forward", "ko": "고리가 풀립니다. 별판의 바늘이 스무 해 만에 앞으로 갑니다"}<br>내구 30 · AC 19 | `338` |
+| `captain_chest` | 상자·담긴 물건(잠김) | 기운 선실 | 163,4 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×95, [최상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_superior_healing) ×1, [별가루](../07_Item_and_Equipment_Database/item_gear.md#star_powder) ×2<br>내구 12 · AC 15 | `338` |
+| `hour_bell` | 장치 | 기운 갑판 | 154,30 | 쓸 수 있는 조건: 꺼짐(`sw_loop_broken`)<br>작동 → 깃발 `sw_loop_broken` 켬(순서 2.0/4.0)<br>내구 30 · AC 19 | `338` |
+| `hour_sail` | 장치 | 기운 갑판 | 160,36 | 쓸 수 있는 조건: 꺼짐(`sw_loop_broken`)<br>작동 → 깃발 `sw_loop_broken` 켬(순서 3.0/4.0)<br>내구 30 · AC 19 | `338` |
+| `prow_chest` | 상자·담긴 물건(잠김) | 부러진 뱃머리 | 14,23 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×70, [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×2, [별가루](../07_Item_and_Equipment_Database/item_gear.md#star_powder) ×2<br>내구 12 · AC 15 | `338` |
 
 ## 층·굴·지름길
 
@@ -317,7 +317,7 @@
 
 | 언제 | 무엇 | 내용 | 원본 |
 |---|---|---|---|
-| 깃발이 켜지면 [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) | 지도 표시 | 항해사 아인 {"cell": [169.0, 33.0]} | `data/maps/starwreck.json:338` |
+| 깃발이 켜지면 [`sw_loop_broken`](../10_World_State_and_Flags/flags_stuv.md#sw_loop_broken) | 지도 표시 | 항해사 아인 {"cell": [169.0, 33.0]} | `data/maps/starwreck.json:333` |
 
 화면이 바뀌는 것(규칙에는 영향 없음):
 

@@ -22,7 +22,7 @@
 
 | 나가는 곳 | 도착 | 도착 자리 | 조건 | 원본 |
 |---|---|---|---|---|
-| 언덕길로 [2, 136] | [언덕길](../02_World_and_Maps/ember_road.md) | `vartan_entry` | 조건 없음(항상) | `data/maps/vartan_march.json:960` |
+| 언덕길로 [2, 136] | [언덕길](../02_World_and_Maps/ember_road.md) | `vartan_entry` | 조건 없음(항상) | `data/maps/vartan_march.json:451` |
 | 대화로 넘어감 | [호박 평원](../02_World_and_Maps/amber_fields.md) | `border_entry` | 대화 `border_threshold/cross`에 도착 | `data/dialogues/border_threshold.json:82` |
 
 | 들어오는 곳 | 이름 | 조건 |
@@ -33,7 +33,7 @@
 
 ### 저녁을 부르는 모임
 
-`vm_cult` · 구역 · `data/maps/vartan_march.json:1506`
+`vm_cult` · 구역 · `data/maps/vartan_march.json:458`
 
 - 적: 광신도 지도자 ×1; 광신도 ×4
 - 살펴볼 것: 땅에 그은 원(생존 DC 10)
@@ -42,13 +42,13 @@
 
 ### (이름 없는 구역 old_well)
 
-`old_well` · 구역 · `data/maps/vartan_march.json:1507`
+`old_well` · 구역 · `data/maps/vartan_march.json:459`
 
 - 사건: 대화 [sq_well](../04_Dialogue_Database/sq_well.md)
 
 ### 피난민 캠프
 
-`camp` · 구역 · 이동 지점 피난민 캠프, 캠프 동문 · `data/maps/vartan_march.json:1508`
+`camp` · 구역 · 이동 지점 피난민 캠프, 캠프 동문 · `data/maps/vartan_march.json:460`
 
 - 사람: [로완](../03_NPC_Database/vartan_march__rowan_boy.md) (`wl_out`); [간장독 할머니](../03_NPC_Database/denna.md); [하다](../03_NPC_Database/vartan_march__hada.md) (`tc_rebels_free`); [오빈](../03_NPC_Database/vartan_march__obin.md) (`tc_rebels_free`); [젠트](../03_NPC_Database/vartan_march__jent.md) (`tc_rebels_free`); [레오닉 바르탄](../03_NPC_Database/leonic.md) (꺼짐(`leonic_recruited`)); [과부 이다](../03_NPC_Database/ida.md); [티스 마르로우](../03_NPC_Database/tis.md) (꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`)); [보르스 데일](../03_NPC_Database/bors.md) (꺼짐(`torvan_captain_killed`)); [미오의 어머니](../03_NPC_Database/mio_mother.md); [토르방 하르크](../03_NPC_Database/torvan.md) (꺼짐(`torvan_recruited`) 그리고 꺼짐(`dead_torvan`)); [브루나 오스케](../03_NPC_Database/bruna.md) (꺼짐(`bruna_recruited`) 그리고 꺼짐(`dead_bruna`)); [피난민](../03_NPC_Database/vartan_march__refugee_0.md); [피난민](../03_NPC_Database/vartan_march__refugee_1.md); [피난민](../03_NPC_Database/vartan_march__refugee_2.md); [피난민](../03_NPC_Database/vartan_march__refugee_3.md); [피난민](../03_NPC_Database/vartan_march__refugee_4.md); [피난민](../03_NPC_Database/vartan_march__refugee_5.md); [피난민](../03_NPC_Database/vartan_march__refugee_6.md); [피난민](../03_NPC_Database/vartan_march__refugee_7.md)
 - 살펴볼 것: 아이들 그림(통찰 DC 8), 피난민 명단(조사 DC 10)
@@ -56,13 +56,13 @@
 
 ### 저녁의 집 출장소
 
-`outpost` · 구역 · 이동 지점 저녁의 집 출장소 · `data/maps/vartan_march.json:954`
+`outpost` · 구역 · 이동 지점 저녁의 집 출장소 · `data/maps/vartan_march.json:445`
 
 - 사람: [오렐 수사](../03_NPC_Database/orel.md); [저녁의 집 수사](../03_NPC_Database/vartan_march__house_monk.md)
 
 ### 바르탄 장원
 
-`manor` · 구역 · `data/maps/vartan_march.json:1510`
+`manor` · 구역 · `data/maps/vartan_march.json:462`
 
 - 사람: [바르탄 병사](../03_NPC_Database/vartan_march__manor_guard_2.md); [바르탄 병사](../03_NPC_Database/vartan_march__manor_guard_3.md); [바르탄 병사](../03_NPC_Database/vartan_march__manor_guard_4.md); [바르탄 병사](../03_NPC_Database/vartan_march__manor_guard_5.md); [오르소 케인](../03_NPC_Database/orso.md) (`act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) 그리고 꺼짐(`orso_came`))
 - 살펴볼 것: 영주의 장부(조사 DC 14), 맨 아래 서랍(조사 DC 5), 마구간 건초(감지 DC 15), 영주 일가 초상(역사 DC 12), 빈 방(조사 DC 10), 값이 매겨진 살림(역사 DC 10)
@@ -72,13 +72,13 @@
 
 ### (이름 없는 구역 relic_vault)
 
-`relic_vault` · 구역 · `data/maps/vartan_march.json:1511`
+`relic_vault` · 구역 · `data/maps/vartan_march.json:463`
 
 - 사건: 대화 [orso_relics](../04_Dialogue_Database/orso_relics.md)
 
 ### 바르탄 광산
 
-`mine` · 구역 · `data/maps/vartan_march.json:1512`
+`mine` · 구역 · `data/maps/vartan_march.json:464`
 
 - 사람: [사슬에 묶인 회색귀](../03_NPC_Database/vartan_march__chained_greyear_0.md) (`goblins_sold`); [사슬에 묶인 회색귀](../03_NPC_Database/vartan_march__chained_greyear_1.md) (`goblins_sold`); [사슬에 묶인 회색귀](../03_NPC_Database/vartan_march__chained_greyear_2.md) (`goblins_sold`)
 - 살펴볼 것: 사슬에 묶인 회색귀(통찰 DC 8), 갱도 벽 눈금(조사 DC 12)
@@ -87,7 +87,7 @@
 
 ### (이름 없는 구역 tithe_gate)
 
-`tithe_gate` · 구역 · `data/maps/vartan_march.json:1513`
+`tithe_gate` · 구역 · `data/maps/vartan_march.json:465`
 
 - 사람: [오드릭 바르탄](../03_NPC_Database/odric.md) (꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`)); [이렌 콜](../03_NPC_Database/iren.md) (꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`)); [저녁의 집 수사](../03_NPC_Database/vartan_march__tithe_monk_0.md) (꺼짐(`iren_withdrew`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`)); [바르탄 병사](../03_NPC_Database/vartan_march__tithe_guard_0.md) 2명 (꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`)); [바르탄 병사](../03_NPC_Database/vartan_march__tithe_guard_1.md) 2명 (꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`)); [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_0.md) 2명 (꺼짐(`act1_refugees_given`)); [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_1.md) 2명 (꺼짐(`act1_refugees_given`)); [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_2.md) 2명 (꺼짐(`act1_refugees_given`)); [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_3.md) 2명 (꺼짐(`act1_refugees_given`)); [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_4.md) 2명 (꺼짐(`act1_refugees_given`)); [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_5.md) 2명 (꺼짐(`act1_refugees_given`))
 - 살펴볼 것: 묶인 줄(북쪽)(손재주 DC 12), 묶인 줄(가운데)(손재주 DC 12), 묶인 줄(남쪽)(손재주 DC 12), 능선 위 괸 바위(감지 DC 12)
@@ -97,7 +97,7 @@
 
 ### 버려진 초소
 
-`border_watch` · 구역 · `data/maps/vartan_march.json:1514`
+`border_watch` · 구역 · `data/maps/vartan_march.json:466`
 
 - 사람: [돌아오지 못한 말몰이](../03_NPC_Database/_groups.md#vartan_marchamber_wraith_2)
 - 적: 호박 망령 ×2
@@ -107,14 +107,15 @@
 
 ### 황혼 경계
 
-`border` · 구역 · `data/maps/vartan_march.json:1515`
+`border` · 구역 · `data/maps/vartan_march.json:467`
 
 - 살펴볼 것: 경계 앞 표지석(비전학 DC 12)
+- 물체·장치: 상자·담긴 물건 1개(`bf_quiver`)
 - 사건: 대화 [border_threshold](../04_Dialogue_Database/border_threshold.md); 대화 [iren_convoy](../04_Dialogue_Database/iren_convoy.md); 컷신 `vartan_border`([바르탄 영지](../02_World_and_Maps/vartan_march.md))
 
 ### 바르탄 갱도
 
-`mine_gallery` · 층·지하·굴 · 어두움 · `data/maps/vartan_march.json:1516`
+`mine_gallery` · 층·지하·굴 · 어두움 · `data/maps/vartan_march.json:468`
 
 - 살펴볼 것: 캐다 만 벽(조사 DC 10)
 - 물체·장치: 상자·담긴 물건 1개(`gallery_crate`); 상자·담긴 물건(잠김) 1개(`gallery_chest`)
@@ -122,7 +123,7 @@
 
 ### 유리 온실
 
-`greenhouse` · 구역 · `data/maps/vartan_march.json:1517`
+`greenhouse` · 구역 · `data/maps/vartan_march.json:469`
 
 - 살펴볼 것: 유리 값 청구서(조사 DC 10)
 - 드나드는 길: 온실 난로 굴로 내려가기
@@ -156,7 +157,7 @@
 
 ### 바르탄 장원 본채
 
-`vartan_manor` · 건물 1층 · `data/maps/vartan_march.json:2354`
+`vartan_manor` · 건물 1층 · `data/maps/vartan_march.json:830`
 
 도면 메모: 바르탄 장원 본채 — 지하(포도주·식료·무기·빨래·땔감), 1층(유물 보관실·계단 방·서재·홀·주방·집사 방·식당), 2층(숨은 방·영주 침실·도서실·복도·레오닉 방·응접실·하녀 방)
 
@@ -167,7 +168,7 @@
 
 ### 서쪽 날개
 
-`manor_west` · 건물 1층 · `data/maps/vartan_march.json:2603`
+`manor_west` · 건물 1층 · `data/maps/vartan_march.json:1079`
 
 도면 메모: 서쪽 날개 — 손님맞이 방. 앞에서 보이는 데만 꾸몄다
 
@@ -175,7 +176,7 @@
 
 ### 동쪽 날개
 
-`manor_east` · 건물 1층 · `data/maps/vartan_march.json:2660`
+`manor_east` · 건물 1층 · `data/maps/vartan_march.json:1136`
 
 도면 메모: 동쪽 날개 — 팔려고 덮어 둔 살림
 
@@ -187,72 +188,73 @@
 `_outside` · 나머지
 
 - 사람: [바르탄 병사](../03_NPC_Database/vartan_march__manor_guard_0.md); [바르탄 병사](../03_NPC_Database/vartan_march__manor_guard_1.md)
-- 물체·장치: 상자·담긴 물건 1개(`denna_crock`); 문(잠김) 1개(`servant_door`); 굴릴 수 있는 바위 1개(`gate_boulder_n`); 부수면 일이 생기는 물체 1개(`gate_wedge_n`)
+- 살펴볼 것: 기마상(역사 DC 13), 길가 제단(통찰 DC 12), 깃발 언덕(역사 DC 14), 쓰러진 방첨탑(운동 DC 13)
+- 물체·장치: 상자·담긴 물건 2개(`denna_crock`, `bf_camp_pack`); 문(잠김) 1개(`servant_door`); 굴릴 수 있는 바위 1개(`gate_boulder_n`); 부수면 일이 생기는 물체 1개(`gate_wedge_n`); 상자·담긴 물건(잠김) 1개(`bf_plinth_chest`)
 
 ## 등장 인물
 
 | 인물 | 자리 | 칸 | 세력 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|
-| [로완](../03_NPC_Database/vartan_march__rowan_boy.md) | 피난민 캠프 | 50,106 | refugees | `wl_out` | [sq_rowan](../04_Dialogue_Database/sq_rowan.md) | `526` |
-| [간장독 할머니](../03_NPC_Database/denna.md) | 피난민 캠프 | 48,106 | refugees | 항상 | [sq_denna](../04_Dialogue_Database/sq_denna.md) | `538` |
-| [하다](../03_NPC_Database/vartan_march__hada.md) | 피난민 캠프 | 68,95 | refugees | `tc_rebels_free` | [hada_march](../04_Dialogue_Database/hada_march.md) | `549` |
-| [오빈](../03_NPC_Database/vartan_march__obin.md) | 피난민 캠프 | 71,95 | refugees | `tc_rebels_free` | [st_obin_march](../04_Dialogue_Database/st_obin_march.md) | `561` |
-| [젠트](../03_NPC_Database/vartan_march__jent.md) | 피난민 캠프 | 69,93 | refugees | `tc_rebels_free` | [st_jent_march](../04_Dialogue_Database/st_jent_march.md) | `573` |
-| [레오닉 바르탄](../03_NPC_Database/leonic.md) | 피난민 캠프 | 71,92 | — | 꺼짐(`leonic_recruited`) | [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) | `590` |
-| [과부 이다](../03_NPC_Database/ida.md) | 피난민 캠프 | 58,104 | refugees | 항상 | [tis_ida](../04_Dialogue_Database/tis_ida.md) | `599` |
-| [티스 마르로우](../03_NPC_Database/tis.md) | 피난민 캠프 | 59,105 | — | 꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`) | [recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md) | `610` |
-| [보르스 데일](../03_NPC_Database/bors.md) | 피난민 캠프 | 49,101 | refugees | 꺼짐(`torvan_captain_killed`) | [torvan_bors](../04_Dialogue_Database/torvan_bors.md) | `619` |
-| [미오의 어머니](../03_NPC_Database/mio_mother.md) | 피난민 캠프 | 62,87 | refugees | 항상 | [bruna_mio](../04_Dialogue_Database/bruna_mio.md) | `631` |
-| [토르방 하르크](../03_NPC_Database/torvan.md) | 피난민 캠프 | 86,105 | — | 꺼짐(`torvan_recruited`) 그리고 꺼짐(`dead_torvan`) | [recruit_torvan_march](../04_Dialogue_Database/recruit_torvan_march.md) | `642` |
-| [브루나 오스케](../03_NPC_Database/bruna.md) | 피난민 캠프 | 52,95 | — | 꺼짐(`bruna_recruited`) 그리고 꺼짐(`dead_bruna`) | [recruit_bruna_camp](../04_Dialogue_Database/recruit_bruna_camp.md) | `651` |
-| [피난민](../03_NPC_Database/vartan_march__refugee_0.md) | 피난민 캠프 | 66,92 | refugees | 항상 | [st_refugee_0](../04_Dialogue_Database/st_refugee_0.md) | `659` |
-| [피난민](../03_NPC_Database/vartan_march__refugee_1.md) | 피난민 캠프 | 74,93 | refugees | 항상 | [st_refugee_1](../04_Dialogue_Database/st_refugee_1.md) | `660` |
-| [피난민](../03_NPC_Database/vartan_march__refugee_2.md) | 피난민 캠프 | 57,90 | refugees | 항상 | [st_refugee_2](../04_Dialogue_Database/st_refugee_2.md) | `661` |
-| [피난민](../03_NPC_Database/vartan_march__refugee_3.md) | 피난민 캠프 | 80,95 | refugees | 항상 | [st_refugee_3](../04_Dialogue_Database/st_refugee_3.md) | `662` |
-| [피난민](../03_NPC_Database/vartan_march__refugee_4.md) | 피난민 캠프 | 62,108 | refugees | 항상 | [st_refugee_4](../04_Dialogue_Database/st_refugee_4.md) | `663` |
-| [피난민](../03_NPC_Database/vartan_march__refugee_5.md) | 피난민 캠프 | 88,88 | refugees | 항상 | [st_refugee_5](../04_Dialogue_Database/st_refugee_5.md) | `664` |
-| [피난민](../03_NPC_Database/vartan_march__refugee_6.md) | 피난민 캠프 | 53,86 | refugees | 항상 | [st_refugee_6](../04_Dialogue_Database/st_refugee_6.md) | `665` |
-| [피난민](../03_NPC_Database/vartan_march__refugee_7.md) | 피난민 캠프 | 77,112 | refugees | 항상 | [st_refugee_7](../04_Dialogue_Database/st_refugee_7.md) | `666` |
-| [오렐 수사](../03_NPC_Database/orel.md) | 저녁의 집 출장소 | 24,70 | house | 항상 | [house_outpost](../04_Dialogue_Database/house_outpost.md) | `668` |
-| [저녁의 집 수사](../03_NPC_Database/vartan_march__house_monk.md) | 저녁의 집 출장소 | 28,73 | house | 항상 | [st_march_monk](../04_Dialogue_Database/st_march_monk.md) | `679` |
-| [바르탄 병사](../03_NPC_Database/vartan_march__manor_guard_0.md) | 구역 밖 | 65,48 | vartan_manor | 항상 | [st_manor_guard_0](../04_Dialogue_Database/st_manor_guard_0.md) | `688` |
-| [바르탄 병사](../03_NPC_Database/vartan_march__manor_guard_1.md) | 구역 밖 | 71,48 | vartan_manor | 항상 | [st_manor_guard_1](../04_Dialogue_Database/st_manor_guard_1.md) | `689` |
-| [바르탄 병사](../03_NPC_Database/vartan_march__manor_guard_2.md) | 바르탄 장원 | 53,42 | vartan_manor | 항상 | [st_manor_guard_2](../04_Dialogue_Database/st_manor_guard_2.md) | `690` |
-| [바르탄 병사](../03_NPC_Database/vartan_march__manor_guard_3.md) | 바르탄 장원 | 84,30 | vartan_manor | 항상 | [st_manor_guard_3](../04_Dialogue_Database/st_manor_guard_3.md) | `691` |
-| [바르탄 병사](../03_NPC_Database/vartan_march__manor_guard_4.md) | 바르탄 장원 | 76,18 | vartan_manor | 항상 | [st_manor_guard_4](../04_Dialogue_Database/st_manor_guard_4.md) | `692` |
-| [바르탄 병사](../03_NPC_Database/vartan_march__manor_guard_5.md) | 바르탄 장원 본채 | 64,34 | vartan_manor | 항상 | [st_manor_guard_5](../04_Dialogue_Database/st_manor_guard_5.md) | `693` |
-| [오르소 케인](../03_NPC_Database/orso.md) | 바르탄 장원 본채 | 60,23 | — | `act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) 그리고 꺼짐(`orso_came`) | [recruit_orso](../04_Dialogue_Database/recruit_orso.md) | `695` |
-| [사슬에 묶인 회색귀](../03_NPC_Database/vartan_march__chained_greyear_0.md) | 바르탄 광산 | 102,22 | greyears | `goblins_sold` | [st_greyear_0](../04_Dialogue_Database/st_greyear_0.md) | `704` |
-| [사슬에 묶인 회색귀](../03_NPC_Database/vartan_march__chained_greyear_1.md) | 바르탄 광산 | 100,21 | greyears | `goblins_sold` | [st_greyear_1](../04_Dialogue_Database/st_greyear_1.md) | `715` |
-| [사슬에 묶인 회색귀](../03_NPC_Database/vartan_march__chained_greyear_2.md) | 바르탄 광산 | 101,20 | greyears | `goblins_sold` | [st_greyear_2](../04_Dialogue_Database/st_greyear_2.md) | `726` |
-| [오드릭 바르탄](../03_NPC_Database/odric.md) | (이름 없는 구역 `tithe_gate`) | 108,94 | vartan | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | [tithe_night](../04_Dialogue_Database/tithe_night.md) | `737` |
-| [이렌 콜](../03_NPC_Database/iren.md) | (이름 없는 구역 `tithe_gate`) | 110,97 | vartan | 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`) | [iren_tithe](../04_Dialogue_Database/iren_tithe.md) | `754` |
-| [저녁의 집 수사](../03_NPC_Database/vartan_march__tithe_monk_0.md) | (이름 없는 구역 `tithe_gate`) | 113,92 | vartan | 꺼짐(`iren_withdrew`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | [st_tithe_monk](../04_Dialogue_Database/st_tithe_monk.md) | `765` |
-| [바르탄 병사](../03_NPC_Database/vartan_march__tithe_guard_0.md) | (이름 없는 구역 `tithe_gate`) | 105,90 | vartan | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | [st_tithe_guard_a](../04_Dialogue_Database/st_tithe_guard_a.md) | `776` |
-| [바르탄 병사](../03_NPC_Database/vartan_march__tithe_guard_1.md) | (이름 없는 구역 `tithe_gate`) | 105,98 | vartan | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | [st_tithe_guard_b](../04_Dialogue_Database/st_tithe_guard_b.md) | `786` |
-| [바르탄 병사](../03_NPC_Database/vartan_march__tithe_guard_0.md) | (이름 없는 구역 `tithe_gate`) | 111,89 | vartan | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | [st_tithe_guard_a](../04_Dialogue_Database/st_tithe_guard_a.md) | `796` |
-| [바르탄 병사](../03_NPC_Database/vartan_march__tithe_guard_1.md) | (이름 없는 구역 `tithe_gate`) | 111,100 | vartan | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | [st_tithe_guard_b](../04_Dialogue_Database/st_tithe_guard_b.md) | `806` |
-| [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_0.md) | (이름 없는 구역 `tithe_gate`) | 119,87 | bound_refugees | 꺼짐(`act1_refugees_given`) | [st_bound_a](../04_Dialogue_Database/st_bound_a.md) | `816` |
-| [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_1.md) | (이름 없는 구역 `tithe_gate`) | 120,88 | bound_refugees | 꺼짐(`act1_refugees_given`) | [st_bound_b](../04_Dialogue_Database/st_bound_b.md) | `827` |
-| [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_2.md) | (이름 없는 구역 `tithe_gate`) | 119,89 | bound_refugees | 꺼짐(`act1_refugees_given`) | [st_bound_c](../04_Dialogue_Database/st_bound_c.md) | `838` |
-| [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_3.md) | (이름 없는 구역 `tithe_gate`) | 121,90 | bound_refugees | 꺼짐(`act1_refugees_given`) | [st_bound_d](../04_Dialogue_Database/st_bound_d.md) | `849` |
-| [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_4.md) | (이름 없는 구역 `tithe_gate`) | 119,92 | bound_refugees | 꺼짐(`act1_refugees_given`) | [st_bound_e](../04_Dialogue_Database/st_bound_e.md) | `860` |
-| [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_5.md) | (이름 없는 구역 `tithe_gate`) | 120,93 | bound_refugees | 꺼짐(`act1_refugees_given`) | [st_bound_f](../04_Dialogue_Database/st_bound_f.md) | `871` |
-| [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_5.md) | (이름 없는 구역 `tithe_gate`) | 121,95 | bound_refugees | 꺼짐(`act1_refugees_given`) | [st_bound_f](../04_Dialogue_Database/st_bound_f.md) | `882` |
-| [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_0.md) | (이름 없는 구역 `tithe_gate`) | 119,96 | bound_refugees | 꺼짐(`act1_refugees_given`) | [st_bound_a](../04_Dialogue_Database/st_bound_a.md) | `893` |
-| [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_1.md) | (이름 없는 구역 `tithe_gate`) | 120,98 | bound_refugees | 꺼짐(`act1_refugees_given`) | [st_bound_b](../04_Dialogue_Database/st_bound_b.md) | `904` |
-| [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_2.md) | (이름 없는 구역 `tithe_gate`) | 119,99 | bound_refugees | 꺼짐(`act1_refugees_given`) | [st_bound_c](../04_Dialogue_Database/st_bound_c.md) | `915` |
-| [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_3.md) | (이름 없는 구역 `tithe_gate`) | 121,100 | bound_refugees | 꺼짐(`act1_refugees_given`) | [st_bound_d](../04_Dialogue_Database/st_bound_d.md) | `926` |
-| [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_4.md) | (이름 없는 구역 `tithe_gate`) | 120,101 | bound_refugees | 꺼짐(`act1_refugees_given`) | [st_bound_e](../04_Dialogue_Database/st_bound_e.md) | `937` |
+| [로완](../03_NPC_Database/vartan_march__rowan_boy.md) | 피난민 캠프 | 50,106 | refugees | `wl_out` | [sq_rowan](../04_Dialogue_Database/sq_rowan.md) | `17` |
+| [간장독 할머니](../03_NPC_Database/denna.md) | 피난민 캠프 | 48,106 | refugees | 항상 | [sq_denna](../04_Dialogue_Database/sq_denna.md) | `29` |
+| [하다](../03_NPC_Database/vartan_march__hada.md) | 피난민 캠프 | 68,95 | refugees | `tc_rebels_free` | [hada_march](../04_Dialogue_Database/hada_march.md) | `40` |
+| [오빈](../03_NPC_Database/vartan_march__obin.md) | 피난민 캠프 | 71,95 | refugees | `tc_rebels_free` | [st_obin_march](../04_Dialogue_Database/st_obin_march.md) | `52` |
+| [젠트](../03_NPC_Database/vartan_march__jent.md) | 피난민 캠프 | 69,93 | refugees | `tc_rebels_free` | [st_jent_march](../04_Dialogue_Database/st_jent_march.md) | `64` |
+| [레오닉 바르탄](../03_NPC_Database/leonic.md) | 피난민 캠프 | 71,92 | — | 꺼짐(`leonic_recruited`) | [recruit_leonic](../04_Dialogue_Database/recruit_leonic.md) | `81` |
+| [과부 이다](../03_NPC_Database/ida.md) | 피난민 캠프 | 58,104 | refugees | 항상 | [tis_ida](../04_Dialogue_Database/tis_ida.md) | `90` |
+| [티스 마르로우](../03_NPC_Database/tis.md) | 피난민 캠프 | 59,105 | — | 꺼짐(`tis_recruited`) 그리고 꺼짐(`dead_tis`) | [recruit_tis_camp](../04_Dialogue_Database/recruit_tis_camp.md) | `101` |
+| [보르스 데일](../03_NPC_Database/bors.md) | 피난민 캠프 | 49,101 | refugees | 꺼짐(`torvan_captain_killed`) | [torvan_bors](../04_Dialogue_Database/torvan_bors.md) | `110` |
+| [미오의 어머니](../03_NPC_Database/mio_mother.md) | 피난민 캠프 | 62,87 | refugees | 항상 | [bruna_mio](../04_Dialogue_Database/bruna_mio.md) | `122` |
+| [토르방 하르크](../03_NPC_Database/torvan.md) | 피난민 캠프 | 86,105 | — | 꺼짐(`torvan_recruited`) 그리고 꺼짐(`dead_torvan`) | [recruit_torvan_march](../04_Dialogue_Database/recruit_torvan_march.md) | `133` |
+| [브루나 오스케](../03_NPC_Database/bruna.md) | 피난민 캠프 | 52,95 | — | 꺼짐(`bruna_recruited`) 그리고 꺼짐(`dead_bruna`) | [recruit_bruna_camp](../04_Dialogue_Database/recruit_bruna_camp.md) | `142` |
+| [피난민](../03_NPC_Database/vartan_march__refugee_0.md) | 피난민 캠프 | 66,92 | refugees | 항상 | [st_refugee_0](../04_Dialogue_Database/st_refugee_0.md) | `150` |
+| [피난민](../03_NPC_Database/vartan_march__refugee_1.md) | 피난민 캠프 | 74,93 | refugees | 항상 | [st_refugee_1](../04_Dialogue_Database/st_refugee_1.md) | `151` |
+| [피난민](../03_NPC_Database/vartan_march__refugee_2.md) | 피난민 캠프 | 57,90 | refugees | 항상 | [st_refugee_2](../04_Dialogue_Database/st_refugee_2.md) | `152` |
+| [피난민](../03_NPC_Database/vartan_march__refugee_3.md) | 피난민 캠프 | 80,95 | refugees | 항상 | [st_refugee_3](../04_Dialogue_Database/st_refugee_3.md) | `153` |
+| [피난민](../03_NPC_Database/vartan_march__refugee_4.md) | 피난민 캠프 | 62,108 | refugees | 항상 | [st_refugee_4](../04_Dialogue_Database/st_refugee_4.md) | `154` |
+| [피난민](../03_NPC_Database/vartan_march__refugee_5.md) | 피난민 캠프 | 88,88 | refugees | 항상 | [st_refugee_5](../04_Dialogue_Database/st_refugee_5.md) | `155` |
+| [피난민](../03_NPC_Database/vartan_march__refugee_6.md) | 피난민 캠프 | 53,86 | refugees | 항상 | [st_refugee_6](../04_Dialogue_Database/st_refugee_6.md) | `156` |
+| [피난민](../03_NPC_Database/vartan_march__refugee_7.md) | 피난민 캠프 | 77,112 | refugees | 항상 | [st_refugee_7](../04_Dialogue_Database/st_refugee_7.md) | `157` |
+| [오렐 수사](../03_NPC_Database/orel.md) | 저녁의 집 출장소 | 24,70 | house | 항상 | [house_outpost](../04_Dialogue_Database/house_outpost.md) | `159` |
+| [저녁의 집 수사](../03_NPC_Database/vartan_march__house_monk.md) | 저녁의 집 출장소 | 28,73 | house | 항상 | [st_march_monk](../04_Dialogue_Database/st_march_monk.md) | `170` |
+| [바르탄 병사](../03_NPC_Database/vartan_march__manor_guard_0.md) | 구역 밖 | 65,48 | vartan_manor | 항상 | [st_manor_guard_0](../04_Dialogue_Database/st_manor_guard_0.md) | `179` |
+| [바르탄 병사](../03_NPC_Database/vartan_march__manor_guard_1.md) | 구역 밖 | 71,48 | vartan_manor | 항상 | [st_manor_guard_1](../04_Dialogue_Database/st_manor_guard_1.md) | `180` |
+| [바르탄 병사](../03_NPC_Database/vartan_march__manor_guard_2.md) | 바르탄 장원 | 53,42 | vartan_manor | 항상 | [st_manor_guard_2](../04_Dialogue_Database/st_manor_guard_2.md) | `181` |
+| [바르탄 병사](../03_NPC_Database/vartan_march__manor_guard_3.md) | 바르탄 장원 | 84,30 | vartan_manor | 항상 | [st_manor_guard_3](../04_Dialogue_Database/st_manor_guard_3.md) | `182` |
+| [바르탄 병사](../03_NPC_Database/vartan_march__manor_guard_4.md) | 바르탄 장원 | 76,18 | vartan_manor | 항상 | [st_manor_guard_4](../04_Dialogue_Database/st_manor_guard_4.md) | `183` |
+| [바르탄 병사](../03_NPC_Database/vartan_march__manor_guard_5.md) | 바르탄 장원 본채 | 64,34 | vartan_manor | 항상 | [st_manor_guard_5](../04_Dialogue_Database/st_manor_guard_5.md) | `184` |
+| [오르소 케인](../03_NPC_Database/orso.md) | 바르탄 장원 본채 | 60,23 | — | `act1_odric_blackmailed` 그리고 꺼짐(`orso_recruited`) 그리고 꺼짐(`orso_came`) | [recruit_orso](../04_Dialogue_Database/recruit_orso.md) | `186` |
+| [사슬에 묶인 회색귀](../03_NPC_Database/vartan_march__chained_greyear_0.md) | 바르탄 광산 | 102,22 | greyears | `goblins_sold` | [st_greyear_0](../04_Dialogue_Database/st_greyear_0.md) | `195` |
+| [사슬에 묶인 회색귀](../03_NPC_Database/vartan_march__chained_greyear_1.md) | 바르탄 광산 | 100,21 | greyears | `goblins_sold` | [st_greyear_1](../04_Dialogue_Database/st_greyear_1.md) | `206` |
+| [사슬에 묶인 회색귀](../03_NPC_Database/vartan_march__chained_greyear_2.md) | 바르탄 광산 | 101,20 | greyears | `goblins_sold` | [st_greyear_2](../04_Dialogue_Database/st_greyear_2.md) | `217` |
+| [오드릭 바르탄](../03_NPC_Database/odric.md) | (이름 없는 구역 `tithe_gate`) | 108,94 | vartan | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | [tithe_night](../04_Dialogue_Database/tithe_night.md) | `228` |
+| [이렌 콜](../03_NPC_Database/iren.md) | (이름 없는 구역 `tithe_gate`) | 110,97 | vartan | 꺼짐(`iren_withdrew`) 그리고 꺼짐(`iren_recruited`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_odric_blackmailed`) 그리고 꺼짐(`iren_let_one_go`) 그리고 꺼짐(`iren_convoy_complete`) | [iren_tithe](../04_Dialogue_Database/iren_tithe.md) | `245` |
+| [저녁의 집 수사](../03_NPC_Database/vartan_march__tithe_monk_0.md) | (이름 없는 구역 `tithe_gate`) | 113,92 | vartan | 꺼짐(`iren_withdrew`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | [st_tithe_monk](../04_Dialogue_Database/st_tithe_monk.md) | `256` |
+| [바르탄 병사](../03_NPC_Database/vartan_march__tithe_guard_0.md) | (이름 없는 구역 `tithe_gate`) | 105,90 | vartan | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | [st_tithe_guard_a](../04_Dialogue_Database/st_tithe_guard_a.md) | `267` |
+| [바르탄 병사](../03_NPC_Database/vartan_march__tithe_guard_1.md) | (이름 없는 구역 `tithe_gate`) | 105,98 | vartan | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | [st_tithe_guard_b](../04_Dialogue_Database/st_tithe_guard_b.md) | `277` |
+| [바르탄 병사](../03_NPC_Database/vartan_march__tithe_guard_0.md) | (이름 없는 구역 `tithe_gate`) | 111,89 | vartan | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | [st_tithe_guard_a](../04_Dialogue_Database/st_tithe_guard_a.md) | `287` |
+| [바르탄 병사](../03_NPC_Database/vartan_march__tithe_guard_1.md) | (이름 없는 구역 `tithe_gate`) | 111,100 | vartan | 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) | [st_tithe_guard_b](../04_Dialogue_Database/st_tithe_guard_b.md) | `297` |
+| [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_0.md) | (이름 없는 구역 `tithe_gate`) | 119,87 | bound_refugees | 꺼짐(`act1_refugees_given`) | [st_bound_a](../04_Dialogue_Database/st_bound_a.md) | `307` |
+| [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_1.md) | (이름 없는 구역 `tithe_gate`) | 120,88 | bound_refugees | 꺼짐(`act1_refugees_given`) | [st_bound_b](../04_Dialogue_Database/st_bound_b.md) | `318` |
+| [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_2.md) | (이름 없는 구역 `tithe_gate`) | 119,89 | bound_refugees | 꺼짐(`act1_refugees_given`) | [st_bound_c](../04_Dialogue_Database/st_bound_c.md) | `329` |
+| [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_3.md) | (이름 없는 구역 `tithe_gate`) | 121,90 | bound_refugees | 꺼짐(`act1_refugees_given`) | [st_bound_d](../04_Dialogue_Database/st_bound_d.md) | `340` |
+| [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_4.md) | (이름 없는 구역 `tithe_gate`) | 119,92 | bound_refugees | 꺼짐(`act1_refugees_given`) | [st_bound_e](../04_Dialogue_Database/st_bound_e.md) | `351` |
+| [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_5.md) | (이름 없는 구역 `tithe_gate`) | 120,93 | bound_refugees | 꺼짐(`act1_refugees_given`) | [st_bound_f](../04_Dialogue_Database/st_bound_f.md) | `362` |
+| [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_5.md) | (이름 없는 구역 `tithe_gate`) | 121,95 | bound_refugees | 꺼짐(`act1_refugees_given`) | [st_bound_f](../04_Dialogue_Database/st_bound_f.md) | `373` |
+| [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_0.md) | (이름 없는 구역 `tithe_gate`) | 119,96 | bound_refugees | 꺼짐(`act1_refugees_given`) | [st_bound_a](../04_Dialogue_Database/st_bound_a.md) | `384` |
+| [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_1.md) | (이름 없는 구역 `tithe_gate`) | 120,98 | bound_refugees | 꺼짐(`act1_refugees_given`) | [st_bound_b](../04_Dialogue_Database/st_bound_b.md) | `395` |
+| [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_2.md) | (이름 없는 구역 `tithe_gate`) | 119,99 | bound_refugees | 꺼짐(`act1_refugees_given`) | [st_bound_c](../04_Dialogue_Database/st_bound_c.md) | `406` |
+| [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_3.md) | (이름 없는 구역 `tithe_gate`) | 121,100 | bound_refugees | 꺼짐(`act1_refugees_given`) | [st_bound_d](../04_Dialogue_Database/st_bound_d.md) | `417` |
+| [묶인 피난민](../03_NPC_Database/vartan_march__bound_refugee_4.md) | (이름 없는 구역 `tithe_gate`) | 120,101 | bound_refugees | 꺼짐(`act1_refugees_given`) | [st_bound_e](../04_Dialogue_Database/st_bound_e.md) | `428` |
 
 ## 적
 
 | 자리 | 적 | 수 | 등장 조건 | 특징 | 원본 |
 |---|---|---|---|---|---|
-| 저녁을 부르는 모임 | 광신도 지도자 (`cultist_fanatic`) | 1 | 항상 | — | `520` |
-| 저녁을 부르는 모임 | 광신도 (`cultist`) | 4 | 항상 | — | `521` |
-| 버려진 초소 | 호박 망령 (`amber_wraith`) | 2 | 항상 | — | `947` |
-| 버려진 초소 | [돌아오지 못한 말몰이](../03_NPC_Database/_groups.md#vartan_marchamber_wraith_2) (`ghoul`) | 1 | 항상 | — | `949` |
+| 저녁을 부르는 모임 | 광신도 지도자 (`cultist_fanatic`) | 1 | 항상 | — | `11` |
+| 저녁을 부르는 모임 | 광신도 (`cultist`) | 4 | 항상 | — | `12` |
+| 버려진 초소 | 호박 망령 (`amber_wraith`) | 2 | 항상 | — | `438` |
+| 버려진 초소 | [돌아오지 못한 말몰이](../03_NPC_Database/_groups.md#vartan_marchamber_wraith_2) (`ghoul`) | 1 | 항상 | — | `440` |
 
 ### 조우 덧붙임(증원·정예·전리품)
 
@@ -280,102 +282,122 @@
 
 ## 살펴보기
 
-**땅에 그은 원** `vm_cult_sign` — 생존 DC 10 · 칸 90,67 · 저녁을 부르는 모임 · `data/maps/vartan_march.json:1740`
+**땅에 그은 원** `vm_cult_sign` — 생존 DC 10 · 칸 90,67 · 저녁을 부르는 모임 · `data/maps/vartan_march.json:511`
 
 - 성공: 뗏장을 걷어 원을 그렸습니다. 한가운데 말뚝에는 물방울무늬 손수건이 묶여 있습니다. 오래 묶어 둔 것은 아닙니다.
 - 실패: 누가 풀밭을 둥글게 벗겨 놓았습니다. 발자국이 너무 많아 몇이 다녀갔는지는 모르겠습니다.
 
-**영주의 장부** `tithe_ledger` — 조사 DC 14 · 칸 76,25 · 바르탄 장원 본채 · `data/maps/vartan_march.json:1742`
+**영주의 장부** `tithe_ledger` — 조사 DC 14 · 칸 76,25 · 바르탄 장원 본채 · `data/maps/vartan_march.json:511`
 
 - 성공: 한 권만 책등이 유난히 닳아 있어 펼쳐 보니, 영주가 [red]사람[/red]을 센 장부입니다. 「[letter]바르탄 영지 — 올해의 헌납. 4년째: 72명. 경계 멈춤 확인. 저녁의 집 담 수사에게 인계. 5년째: 68명. 그중 아이 셋 — 수사가 아이는 받지 않겠다 함. 다른 마을로 보냄. … 11년째: 70명 예정. 잿개울 피난민으로 채울 것. 레오닉에게는 말하지 말 것. 그 애는 이걸로 경계가 멈춘 줄 안다. 그렇게 두는 게 낫다.[/letter]」 — 켜지는 태그 [`tithe_ledger_found`](../10_World_State_and_Flags/flags_stuv.md#tithe_ledger_found)
 - 실패: 지붕 값, 종자 값, 말 먹이 값이 줄 맞춘 글씨로 끝없이 이어집니다. 한 권만 책등이 유난히 닳았습니다. 그런데 하필 복도에서 발소리가 납니다.
 
-**맨 아래 서랍** `tithe_ledger_leonic` — 조사 DC 5 · 칸 74,26 · 바르탄 장원 본채 · 조건 [동행: leonic] 그리고 꺼짐(`tithe_ledger_found`) · `data/maps/vartan_march.json:1763`
+**맨 아래 서랍** `tithe_ledger_leonic` — 조사 DC 5 · 칸 74,26 · 바르탄 장원 본채 · 조건 [동행: leonic] 그리고 꺼짐(`tithe_ledger_found`) · `data/maps/vartan_march.json:511`
 
 - 성공: 레오닉이 맨 아래 서랍을 엽니다. 「아버지는 중요한 건 늘 여기 두셨습니다.」 장부를 펴던 손이 멈추더니, 한 줄을 소리 내어 읽습니다. 「[tremble]…‘레오닉에게는 말하지 말 것.’[/tremble]」 — 켜지는 태그 [`tithe_ledger_found`](../10_World_State_and_Flags/flags_stuv.md#tithe_ledger_found)
 - 실패: 레오닉이 맨 아래 서랍에서 장부를 꺼내 폅니다. 한 줄에서 눈이 멎고, 장부를 덮으려다 맙니다. 거기에는 이렇게 적혀 있습니다. 「레오닉에게는 말하지 말 것.」 — 켜지는 태그 [`tithe_ledger_found`](../10_World_State_and_Flags/flags_stuv.md#tithe_ledger_found)
 
-**초소 일지** `watch_log` — 조사 DC 8 · 칸 140,44 · 버려진 초소 · `data/maps/vartan_march.json:1786`
+**초소 일지** `watch_log` — 조사 DC 8 · 칸 140,44 · 버려진 초소 · `data/maps/vartan_march.json:511`
 
 - 성공: 초소 일지에는 경비병이 그날 본 일이 적혀 있습니다. 「[letter]경계가 오늘 아침 이백 걸음 왔다. 대장은 영주님이 막으실 거라 했다. 점심때 멈췄다. 저녁에 동쪽 천막 사람들이 안 보였다. 대장은 묻지 말라 했다.[/letter]」
 - 실패: 일지의 마지막 장이 호박빛으로 굳어 넘어가지 않습니다. '…묻지 말라'라는 말만 읽힙니다.
 
-**초소 등잔** `watch_lamp_note` — 감지 DC 10 · 칸 135,49 · 버려진 초소 · `data/maps/vartan_march.json:1801`
+**초소 등잔** `watch_lamp_note` — 감지 DC 10 · 칸 135,49 · 버려진 초소 · `data/maps/vartan_march.json:511`
 
 - 성공: 등잔 옆 지렛대에 손때가 짙은 것을 보니 자주 당기던 물건입니다. 그리고 굳은 경비병들은 모두 [gold]등잔 불빛이 닿지 않는 자리[/gold]에 서 있습니다.
 - 실패: 등잔은 꺼졌고 옆에 지렛대가 있습니다. 굳은 경비병들은 다들 한쪽으로 치우쳐 서 있네요. 왜 하필 거기였을까요?
 
-**묶인 줄(북쪽)** `rope_north` — 손재주 DC 12 · 칸 118,88 · (이름 없는 구역 `tithe_gate`) · 조건 꺼짐(`act1_refugees_given`) · `data/maps/vartan_march.json:1821`
+**묶인 줄(북쪽)** `rope_north` — 손재주 DC 12 · 칸 118,88 · (이름 없는 구역 `tithe_gate`) · 조건 꺼짐(`act1_refugees_given`) · `data/maps/vartan_march.json:511`
 
 - 성공: 밧줄이 소리 없이 풀립니다. 묶여 있던 사람은 숨을 멈추고 있다가, 당신에게 고개를 끄덕입니다. — 켜지는 태그 [`rope_cut_north`](../10_World_State_and_Flags/flags_opqr.md#rope_cut_north)
 - 실패: 매듭이 단단해서 풀리지 않습니다. 그러는 사이 경비 하나가 이쪽을 돌아봅니다.
 
-**묶인 줄(가운데)** `rope_middle` — 손재주 DC 12 · 칸 118,94 · (이름 없는 구역 `tithe_gate`) · 조건 꺼짐(`act1_refugees_given`) · `data/maps/vartan_march.json:1835`
+**묶인 줄(가운데)** `rope_middle` — 손재주 DC 12 · 칸 118,94 · (이름 없는 구역 `tithe_gate`) · 조건 꺼짐(`act1_refugees_given`) · `data/maps/vartan_march.json:511`
 
 - 성공: 밧줄이 풀립니다. 아이를 안은 여자가 소리 없이 줄 뒤로 물러섭니다. — 켜지는 태그 [`rope_cut_middle`](../10_World_State_and_Flags/flags_opqr.md#rope_cut_middle)
 - 실패: 밧줄이 삐걱 소리를 냅니다. 그 소리를 들었는지 경비 하나가 이쪽으로 걸어옵니다.
 
-**묶인 줄(남쪽)** `rope_south` — 손재주 DC 12 · 칸 118,100 · (이름 없는 구역 `tithe_gate`) · 조건 꺼짐(`act1_refugees_given`) · `data/maps/vartan_march.json:1846`
+**묶인 줄(남쪽)** `rope_south` — 손재주 DC 12 · 칸 118,100 · (이름 없는 구역 `tithe_gate`) · 조건 꺼짐(`act1_refugees_given`) · `data/maps/vartan_march.json:511`
 
 - 성공: 마지막 매듭까지 풀렸습니다. 줄 끝에 있던 노인이 손목을 문지릅니다. — 켜지는 태그 [`rope_cut_south`](../10_World_State_and_Flags/flags_opqr.md#rope_cut_south)
 - 실패: 매듭을 잡은 손이 미끄러집니다. 바로 그때 누군가 기침을 합니다.
 
-**사슬에 묶인 회색귀** `chained_greyears` — 통찰 DC 8 · 칸 99,23 · 바르탄 광산 · 조건 `goblins_sold` · `data/maps/vartan_march.json:1857`
+**사슬에 묶인 회색귀** `chained_greyears` — 통찰 DC 8 · 칸 99,23 · 바르탄 광산 · 조건 `goblins_sold` · `data/maps/vartan_march.json:511`
 
 - 성공: 사슬에 묶인 회색귀들은 모두 낯익은 얼굴인데, 아무도 당신을 보지 않습니다. 늙은 니브만이 고개를 들었다가 다시 숙입니다.
 - 실패: 사슬 끄는 소리와 곡괭이 소리가 들립니다. 고개를 드는 사람이 없어 얼굴은 보이지 않습니다.
 
-**경계 앞 표지석** `border_stone` — 비전학 DC 12 · 칸 151,92 · 황혼 경계 · `data/maps/vartan_march.json:1873`
+**경계 앞 표지석** `border_stone` — 비전학 DC 12 · 칸 151,92 · 황혼 경계 · `data/maps/vartan_march.json:511`
 
 - 성공: 돌 위의 빛이 아주 천천히, 꼭 해가 지는 속도로 움직입니다. 저 너머 들판은 같은 저녁에 멈춰 있습니다.
 - 실패: 돌이 따뜻합니다. 손을 대고 있으면 어디선가 저녁 냄새가 납니다.
 
-**능선 위 괸 바위** `gate_boulders_look` — 감지 DC 12 · 칸 100,90 · (이름 없는 구역 `tithe_gate`) · `data/maps/vartan_march.json:1888`
+**능선 위 괸 바위** `gate_boulders_look` — 감지 DC 12 · 칸 100,90 · (이름 없는 구역 `tithe_gate`) · `data/maps/vartan_march.json:511`
 
 - 성공: 양쪽 능선 끝에 큰 바위를 쐐기로 괴어 놓았습니다. 아마 길을 막으려던 것 같습니다. 쐐기를 맞히면 바위가 굴러 내려와 협로를 쓸어 버릴 겁니다.
 - 실패: 능선 양쪽에 바위가 솟아 있습니다. 산이 저 혼자 저렇게 짝을 맞춰 놓지는 않을 텐데요.
 
-**갱도 벽 눈금** `mine_tally` — 조사 DC 12 · 칸 105,20 · 바르탄 광산 · `data/maps/vartan_march.json:1903`
+**갱도 벽 눈금** `mine_tally` — 조사 DC 12 · 칸 105,20 · 바르탄 광산 · `data/maps/vartan_march.json:511`
 
 - 성공: 광부들은 갱도 벽에 하루에 하나씩 눈금을 그었습니다. 마지막 줄 옆에 글이 새겨져 있습니다. 「해가 안 진다 — 오늘도」
 - 실패: 갱도 벽에 빗금이 빽빽한데, 수레를 센 것인지 날을 센 것인지 모르겠습니다. 끝에 글이 있지만 돌가루가 덮여 읽히지 않습니다.
 
-**마구간 건초** `stable_hay` — 감지 DC 15 · 칸 55,20 · 바르탄 장원 · `data/maps/vartan_march.json:1923`
+**마구간 건초** `stable_hay` — 감지 DC 15 · 칸 55,20 · 바르탄 장원 · `data/maps/vartan_march.json:511`
 
 - 성공: 건초 속에서 마부가 감춰 둔 주머니가 나옵니다. 영주 몰래 모은 돈과 함께 편지 한 장이 들어 있습니다. 「아이들은 보내지 마십시오.」 — 얻는 것 [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing), [말린 소시지 꿰미](../07_Item_and_Equipment_Database/item_food.md#dried_sausage_links)
 - 실패: 아무리 뒤져도 건초뿐입니다. 한쪽이 유난히 눌린 것을 보니, 누가 자주 앉아 쉬던 자리인가 봅니다.
 
-**영주 일가 초상** `lord_portrait` — 역사 DC 12 · 칸 70,30 · 바르탄 장원 본채 · `data/maps/vartan_march.json:1941`
+**영주 일가 초상** `lord_portrait` — 역사 DC 12 · 칸 70,30 · 바르탄 장원 본채 · `data/maps/vartan_march.json:511`
 
 - 성공: 젊은 오드릭과 아내, 어린 레오닉을 그린 초상입니다. 그런데 아내의 얼굴만 칼로 그어져 있습니다.
 - 실패: 영주 일가의 초상인데 볕을 받아 번들거립니다. 이리저리 비켜서서 봐도 얼굴 하나가 끝내 보이지 않습니다.
 
-**아이들 그림** `camp_drawings` — 통찰 DC 8 · 칸 74,108 · 피난민 캠프 · `data/maps/vartan_march.json:1961`
+**아이들 그림** `camp_drawings` — 통찰 DC 8 · 칸 74,108 · 피난민 캠프 · `data/maps/vartan_march.json:511`
 
 - 성공: 분필로 그린 해 가운데에 사람이 둘 있는데, 하나는 누워 있고 하나는 손을 흔듭니다. 그림 옆에 아이가 쓴 글이 있습니다. 「엄마 돌아와」
 - 실패: 바닥에 분필 그림이 있습니다. 해는 알아보겠는데, 그 밑의 선은 사람인지 산인지 모르겠습니다. 글씨는 사람들 발에 쓸려 지워졌습니다.
 
-**피난민 명단** `camp_roll` — 조사 DC 10 · 칸 62,100 · 피난민 캠프 · `data/maps/vartan_march.json:1981`
+**피난민 명단** `camp_roll` — 조사 DC 10 · 칸 62,100 · 피난민 캠프 · `data/maps/vartan_march.json:511`
 
 - 성공: 영지 서기가 어떤 이름 옆에는 점을 찍어 두었습니다. 세어 보니 점 찍힌 이름이 일흔 개입니다. — 켜지는 태그 [`camp_roll_seen`](../10_World_State_and_Flags/flags_abc.md#camp_roll_seen)
 - 실패: 피난민의 이름이 길게 이어지고, 군데군데 잉크가 튀었습니다. 그런데 튄 자리가 하나같이 이름 옆입니다.
 
-**캐다 만 벽** `gallery_wall` — 조사 DC 10 · 칸 218,16 · 무너진 갱도 · `data/maps/vartan_march.json:1999`
+**캐다 만 벽** `gallery_wall` — 조사 DC 10 · 칸 218,16 · 무너진 갱도 · `data/maps/vartan_march.json:511`
 
 - 성공: 은맥은 스무 해 전에 끊겼는데 곡괭이 자국은 서쪽으로 계속 이어집니다. 은을 찾던 것이 아닙니다. 채권자 몰래 드나들려고 저택 포도주 방까지 길을 판 겁니다.
 - 실패: 은이 비치는 데가 하나도 없는데 곡괭이질은 멀리까지 이어졌습니다. 안쪽에서 시큼한 냄새가 흘러옵니다.
 
-**유리 값 청구서** `glass_bill` — 조사 DC 10 · 칸 43,27 · 유리 온실 · `data/maps/vartan_march.json:2019`
+**유리 값 청구서** `glass_bill` — 조사 DC 10 · 칸 43,27 · 유리 온실 · `data/maps/vartan_march.json:511`
 
 - 성공: 못에 청구서가 열두 장 꽂혀 있는데, 유리 값이 저택 값과 맞먹습니다. 그렇게 지은 온실에 화분마다 이름표만 있고, 이름표에 적힌 꽃은 하나도 피어 있지 않습니다.
 - 실패: 못에 꽂힌 청구서는 습기에 번져 숫자를 읽을 수 없습니다. 화분이 이렇게 많은데 꽃 냄새가 나지 않네요.
 
-**빈 방** `west_empty` — 조사 DC 10 · 칸 264,66 · 서쪽 날개 2층 · `data/maps/vartan_march.json:2636`
+**기마상** `bf_rider` — 역사 DC 13 · 칸 140,25 · 구역 밖 · `data/maps/vartan_march.json:511`
+
+- 성공: 첫 바르탄 영주입니다. 창끝이 가리키는 쪽은 원래 늪이었는데, 지금은 빛의 벽입니다. 받침 뒤쪽에 누가 최근에 상자를 밀어 넣었습니다.
+- 실패: 창이 중간에서 부러졌습니다. 부러진 자리만 반짝입니다.
+
+**길가 제단** `bf_shrine` — 통찰 DC 12 · 칸 138,91 · 구역 밖 · `data/maps/vartan_march.json:511`
+
+- 성공: 신발이 아홉 켤레. 전부 빛의 벽 쪽을 보고 놓여 있습니다. 맨발로 걸어 들어간 사람들입니다.
+- 실패: 촛농이 아직 말랑합니다.
+
+**깃발 언덕** `bf_banners` — 역사 DC 14 · 칸 133,125 · 구역 밖 · `data/maps/vartan_march.json:511`
+
+- 성공: 부대 깃발 열하나. 아래 무덤은 여덟입니다. 셋은 묻을 것이 돌아오지 않았습니다.
+- 실패: 바람이 없는데 깃발이 한쪽으로만 굳어 있습니다.
+
+**쓰러진 방첨탑** `bf_obelisk` — 운동 DC 13 · 칸 130,15 · 구역 밖 · `data/maps/vartan_march.json:511`
+
+- 성공: 윗동을 밀어 굴리자 글이 드러납니다. '여기부터 바르탄의 저녁.' 뒷면에는 누가 칼로 '저녁뿐'이라고 새겼습니다.
+- 실패: 세 토막 다 꿈쩍하지 않습니다.
+
+**빈 방** `west_empty` — 조사 DC 10 · 칸 264,66 · 서쪽 날개 2층 · `data/maps/vartan_march.json:1112`
 
 - 성공: 창가에 휘장만 걸렸을 뿐 방은 텅 비었습니다. 벽지도 밖에서 창으로 보이는 높이까지만 발랐습니다. 바닥에는 가구를 끌고 나간 자국이 겹겹입니다.
 - 실패: 휘장이 걸린 방인데 발소리가 유난히 크게 울립니다. 밖에서 창을 올려다봤을 때는 이런 방인 줄 몰랐습니다.
 
-**값이 매겨진 살림** `east_tags` — 역사 DC 10 · 칸 75,41 · 동쪽 날개 · `data/maps/vartan_march.json:2677`
+**값이 매겨진 살림** `east_tags` — 역사 DC 10 · 칸 75,41 · 동쪽 날개 · `data/maps/vartan_march.json:1153`
 
 - 성공: 은식기에도, 그림에도, 요람에도 칼레단 전당포의 딱지가 붙어 있습니다. 그런데 요람의 딱지만 누가 떼려다 만 흔적이 있습니다.
 - 실패: 물건마다 작은 종이가 달려 있습니다. 작은 글씨 사이에 숫자가 섞여 있습니다.
@@ -384,40 +406,43 @@
 
 | id | 종류 | 자리 | 칸 | 내용 | 원본 |
 |---|---|---|---|---|---|
-| `vm_cult_chest` | 상자·담긴 물건(잠김) | 저녁을 부르는 모임 | 96,65 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×60, [주문 두루마리: 액운](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_bane) ×1, [주문 두루마리: 명령](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_command) ×1, [주문 두루마리: 상처 유발](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_inflict_wounds) ×1<br>내구 12 · AC 15 | `1527` |
-| `camp_crock` | 상자·담긴 물건 | 피난민 캠프 | 57,109 | 안에 든 것: [빈 독](../07_Item_and_Equipment_Database/item_misc.md#plain_crock) ×1<br>내구 12 · AC 13 | `1529` |
-| `denna_crock` | 상자·담긴 물건 | 구역 밖 | 19,121 | 안에 든 것: [예순 해 된 간장독](../07_Item_and_Equipment_Database/item_misc.md#soy_crock) ×1<br>내구 12 · AC 13 | `1530` |
-| `servant_door` | 문(잠김) | 구역 밖 | 50,34 | 잠김 DC 15<br>내구 18 · AC 15 | `1534` |
-| `manor_door` | 문 | 바르탄 장원 본채 | 68,37 | 내구 18 · AC 15 | `1541` |
-| `cellar_door` | 문(잠김) | 바르탄 장원 본채 | 61,29 | 잠김 DC 25<br>내구 30 · AC 19 | `1544` |
-| `watch_lamp_lever` | 장치 | 버려진 초소 | 134,50 | 작동 → 빛 watch_lamp<br>내구 20 · AC 19 | `1553` |
-| `tithe_oil_a` | 쏟아지는 통 | (이름 없는 구역 `tithe_gate`) | 104,86 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 15 | `1560` |
-| `tithe_oil_b` | 쏟아지는 통 | (이름 없는 구역 `tithe_gate`) | 104,102 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 15 | `1561` |
-| `tithe_oil_c` | 쏟아지는 통 | (이름 없는 구역 `tithe_gate`) | 110,103 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 15 | `1562` |
-| `relic_chest` | 상자·담긴 물건(잠김) | 바르탄 장원 본채 | 62,27 | 잠김 DC 20<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×80, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×2<br>내구 12 · AC 15 | `1565` |
-| `manor_strongbox` | 상자·담긴 물건(잠김) | 바르탄 장원 본채 | 77,31 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×120, [주문 두루마리: 상처 치료](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_cure_wounds) ×1<br>내구 12 · AC 15 | `1577` |
-| `watch_locker` | 상자·담긴 물건 | 버려진 초소 | 136,42 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×40, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×2<br>정해진 전리품: [수호 고리 반지](../07_Item_and_Equipment_Database/magic_accessories.md#warding_loop_ring)<br>내구 8 · AC 15 | `1587` |
-| `ration_sacks` | 상자·담긴 물건 | 피난민 캠프 | 72,88 | 안에 든 것: [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) ×2<br>주인: `refugees`(훔치면 범죄)<br>내구 4 · AC 10 | `1588` |
-| `gate_boulder_n` | 굴릴 수 있는 바위 | 구역 밖 | 111,81 | 굴리면 3d6 bludgeoning(내성 민첩 DC 13, 최대 22칸)<br>내구 60 · AC 17 | `1590` |
-| `gate_wedge_n` | 부수면 일이 생기는 물체 | 구역 밖 | 110,81 | 부수면 → 굴러가는 바위 gate_boulder_n<br>내구 6 · AC 12 | `1599` |
-| `gate_boulder_s` | 굴릴 수 있는 바위 | (이름 없는 구역 `tithe_gate`) | 113,105 | 굴리면 3d6 bludgeoning(내성 민첩 DC 13, 최대 22칸)<br>내구 60 · AC 17 | `1601` |
-| `gate_wedge_s` | 부수면 일이 생기는 물체 | (이름 없는 구역 `tithe_gate`) | 114,105 | 부수면 → 굴러가는 바위 gate_boulder_s<br>내구 6 · AC 12 | `1610` |
-| `mine_keg_0` | 터지는 물체 | 바르탄 광산 | 99,27 | 부서지면 반경 2칸 3d6 fire(DC 13) — 화약통이 터졌다<br>쏟아지는 표면: 화염 반경 1칸<br>내구 3 · AC 13 | `1612` |
-| `mine_keg_1` | 터지는 물체 | 바르탄 광산 | 100,28 | 부서지면 반경 2칸 3d6 fire(DC 13) — 화약통이 터졌다<br>쏟아지는 표면: 화염 반경 1칸<br>내구 3 · AC 13 | `1623` |
-| `mine_keg_2` | 터지는 물체 | 바르탄 광산 | 106,27 | 부서지면 반경 2칸 3d6 fire(DC 13) — 화약통이 터졌다<br>쏟아지는 표면: 화염 반경 1칸<br>내구 3 · AC 13 | `1634` |
-| `mine_bucket` | 떨어뜨릴 수 있는 물체 | 바르탄 광산 | 103,23 | 부서지면 반경 1칸 3d6 bludgeoning(DC 13) — 매단 짐이 떨어졌다<br>내구 2 · AC 12 | `1645` |
-| `hall_chandelier` | 떨어뜨릴 수 있는 물체 | 바르탄 장원 본채 | 66,33 | 부서지면 반경 1칸 3d6 bludgeoning(DC 13) — 매단 짐이 떨어졌다<br>내구 2 · AC 12 | `1656` |
-| `kitchen_oil_a` | 쏟아지는 통 | 바르탄 장원 본채 | 58,34 | 쏟아지는 표면: 기름 반경 1칸<br>내구 1 · AC 10 | `1666` |
-| `kitchen_oil_b` | 쏟아지는 통 | 바르탄 장원 본채 | 59,35 | 쏟아지는 표면: 기름 반경 1칸<br>내구 1 · AC 10 | `1667` |
-| `manor_linen` | 상자·담긴 물건 | 바르탄 장원 본채 | 79,32 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×30, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>주인: `vartan_manor`(훔치면 범죄)<br>내구 12 · AC 15 | `1669` |
-| `cistern_tap` | 장치 | 피난민 캠프 | 63,97 | 작동 → 표면 water<br>내구 10 · AC 15 | `1681` |
-| `camp_water_a` | 쏟아지는 통 | 피난민 캠프 | 57,88 | 쏟아지는 표면: 물 반경 1칸<br>내구 4 · AC 15 | `1689` |
-| `camp_water_b` | 쏟아지는 통 | 피난민 캠프 | 88,110 | 쏟아지는 표면: 물 반경 1칸<br>내구 4 · AC 15 | `1690` |
-| `camp_medicine` | 상자·담긴 물건 | 피난민 캠프 | 80,92 | 안에 든 것: [해독제](../07_Item_and_Equipment_Database/item_potion.md#antidote) ×1, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>주인: `refugees`(훔치면 범죄)<br>내구 8 · AC 15 | `1691` |
-| `watch_pack` | 상자·담긴 물건 | 버려진 초소 | 138,54 | 안에 든 것: [얼음 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_ice) ×4, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×12<br>내구 4 · AC 10 | `1692` |
-| `gallery_crate` | 상자·담긴 물건 | 무너진 갱도 | 218,9 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×18, [기름병](../07_Item_and_Equipment_Database/item_gear.md#oil_flask) ×2<br>내구 8 · AC 15 | `1693` |
-| `gallery_chest` | 상자·담긴 물건(잠김) | 무너진 갱도 | 218,14 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×90, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×2<br>정해진 전리품: [자유 의지의 투구](../07_Item_and_Equipment_Database/magic_accessories.md#helm_of_free_will)<br>내구 12 · AC 15 | `1696` |
-| `east_wing_chest` | 상자·담긴 물건(잠김) | 동쪽 날개 2층 | 266,86 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×65, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>내구 12 · AC 15 | `2702` |
+| `vm_cult_chest` | 상자·담긴 물건(잠김) | 저녁을 부르는 모임 | 96,65 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×60, [주문 두루마리: 액운](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_bane) ×1, [주문 두루마리: 명령](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_command) ×1, [주문 두루마리: 상처 유발](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_inflict_wounds) ×1<br>내구 12 · AC 15 | `478` |
+| `camp_crock` | 상자·담긴 물건 | 피난민 캠프 | 57,109 | 안에 든 것: [빈 독](../07_Item_and_Equipment_Database/item_misc.md#plain_crock) ×1<br>내구 12 · AC 13 | `478` |
+| `denna_crock` | 상자·담긴 물건 | 구역 밖 | 19,121 | 안에 든 것: [예순 해 된 간장독](../07_Item_and_Equipment_Database/item_misc.md#soy_crock) ×1<br>내구 12 · AC 13 | `478` |
+| `servant_door` | 문(잠김) | 구역 밖 | 50,34 | 잠김 DC 15<br>내구 18 · AC 15 | `478` |
+| `manor_door` | 문 | 바르탄 장원 본채 | 68,37 | 내구 18 · AC 15 | `478` |
+| `cellar_door` | 문(잠김) | 바르탄 장원 본채 | 61,29 | 잠김 DC 25<br>내구 30 · AC 19 | `478` |
+| `watch_lamp_lever` | 장치 | 버려진 초소 | 134,50 | 작동 → 빛 watch_lamp<br>내구 20 · AC 19 | `478` |
+| `tithe_oil_a` | 쏟아지는 통 | (이름 없는 구역 `tithe_gate`) | 104,86 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 15 | `478` |
+| `tithe_oil_b` | 쏟아지는 통 | (이름 없는 구역 `tithe_gate`) | 104,102 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 15 | `478` |
+| `tithe_oil_c` | 쏟아지는 통 | (이름 없는 구역 `tithe_gate`) | 110,103 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 15 | `478` |
+| `relic_chest` | 상자·담긴 물건(잠김) | 바르탄 장원 본채 | 62,27 | 잠김 DC 20<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×80, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×2<br>내구 12 · AC 15 | `478` |
+| `manor_strongbox` | 상자·담긴 물건(잠김) | 바르탄 장원 본채 | 77,31 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×120, [주문 두루마리: 상처 치료](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_cure_wounds) ×1<br>내구 12 · AC 15 | `478` |
+| `watch_locker` | 상자·담긴 물건 | 버려진 초소 | 136,42 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×40, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×2<br>정해진 전리품: [수호 고리 반지](../07_Item_and_Equipment_Database/magic_accessories.md#warding_loop_ring)<br>내구 8 · AC 15 | `478` |
+| `ration_sacks` | 상자·담긴 물건 | 피난민 캠프 | 72,88 | 안에 든 것: [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) ×2<br>주인: `refugees`(훔치면 범죄)<br>내구 4 · AC 10 | `478` |
+| `gate_boulder_n` | 굴릴 수 있는 바위 | 구역 밖 | 111,81 | 굴리면 3d6 bludgeoning(내성 민첩 DC 13, 최대 22칸)<br>내구 60 · AC 17 | `478` |
+| `gate_wedge_n` | 부수면 일이 생기는 물체 | 구역 밖 | 110,81 | 부수면 → 굴러가는 바위 gate_boulder_n<br>내구 6 · AC 12 | `478` |
+| `gate_boulder_s` | 굴릴 수 있는 바위 | (이름 없는 구역 `tithe_gate`) | 113,105 | 굴리면 3d6 bludgeoning(내성 민첩 DC 13, 최대 22칸)<br>내구 60 · AC 17 | `478` |
+| `gate_wedge_s` | 부수면 일이 생기는 물체 | (이름 없는 구역 `tithe_gate`) | 114,105 | 부수면 → 굴러가는 바위 gate_boulder_s<br>내구 6 · AC 12 | `478` |
+| `mine_keg_0` | 터지는 물체 | 바르탄 광산 | 99,27 | 부서지면 반경 2칸 3d6 fire(DC 13) — 화약통이 터졌다<br>쏟아지는 표면: 화염 반경 1칸<br>내구 3 · AC 13 | `478` |
+| `mine_keg_1` | 터지는 물체 | 바르탄 광산 | 100,28 | 부서지면 반경 2칸 3d6 fire(DC 13) — 화약통이 터졌다<br>쏟아지는 표면: 화염 반경 1칸<br>내구 3 · AC 13 | `478` |
+| `mine_keg_2` | 터지는 물체 | 바르탄 광산 | 106,27 | 부서지면 반경 2칸 3d6 fire(DC 13) — 화약통이 터졌다<br>쏟아지는 표면: 화염 반경 1칸<br>내구 3 · AC 13 | `478` |
+| `mine_bucket` | 떨어뜨릴 수 있는 물체 | 바르탄 광산 | 103,23 | 부서지면 반경 1칸 3d6 bludgeoning(DC 13) — 매단 짐이 떨어졌다<br>내구 2 · AC 12 | `478` |
+| `hall_chandelier` | 떨어뜨릴 수 있는 물체 | 바르탄 장원 본채 | 66,33 | 부서지면 반경 1칸 3d6 bludgeoning(DC 13) — 매단 짐이 떨어졌다<br>내구 2 · AC 12 | `478` |
+| `kitchen_oil_a` | 쏟아지는 통 | 바르탄 장원 본채 | 58,34 | 쏟아지는 표면: 기름 반경 1칸<br>내구 1 · AC 10 | `478` |
+| `kitchen_oil_b` | 쏟아지는 통 | 바르탄 장원 본채 | 59,35 | 쏟아지는 표면: 기름 반경 1칸<br>내구 1 · AC 10 | `478` |
+| `manor_linen` | 상자·담긴 물건 | 바르탄 장원 본채 | 79,32 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×30, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>주인: `vartan_manor`(훔치면 범죄)<br>내구 12 · AC 15 | `478` |
+| `cistern_tap` | 장치 | 피난민 캠프 | 63,97 | 작동 → 표면 water<br>내구 10 · AC 15 | `478` |
+| `camp_water_a` | 쏟아지는 통 | 피난민 캠프 | 57,88 | 쏟아지는 표면: 물 반경 1칸<br>내구 4 · AC 15 | `478` |
+| `camp_water_b` | 쏟아지는 통 | 피난민 캠프 | 88,110 | 쏟아지는 표면: 물 반경 1칸<br>내구 4 · AC 15 | `478` |
+| `camp_medicine` | 상자·담긴 물건 | 피난민 캠프 | 80,92 | 안에 든 것: [해독제](../07_Item_and_Equipment_Database/item_potion.md#antidote) ×1, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>주인: `refugees`(훔치면 범죄)<br>내구 8 · AC 15 | `478` |
+| `watch_pack` | 상자·담긴 물건 | 버려진 초소 | 138,54 | 안에 든 것: [얼음 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_ice) ×4, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×12<br>내구 4 · AC 10 | `478` |
+| `gallery_crate` | 상자·담긴 물건 | 무너진 갱도 | 218,9 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×18, [기름병](../07_Item_and_Equipment_Database/item_gear.md#oil_flask) ×2<br>내구 8 · AC 15 | `478` |
+| `gallery_chest` | 상자·담긴 물건(잠김) | 무너진 갱도 | 218,14 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×90, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×2<br>정해진 전리품: [자유 의지의 투구](../07_Item_and_Equipment_Database/magic_accessories.md#helm_of_free_will)<br>내구 12 · AC 15 | `478` |
+| `bf_plinth_chest` | 상자·담긴 물건(잠김) | 구역 밖 | 143,24 | 잠김 DC 15<br>안에 든 것: [얼음 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_ice) ×3, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×110, [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×1<br>내구 12 · AC 15 | `478` |
+| `bf_quiver` | 상자·담긴 물건 | 황혼 경계 | 148,112 | 안에 든 것: [얼음 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_ice) ×5, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×18<br>내구 8 · AC 12 | `478` |
+| `bf_camp_pack` | 상자·담긴 물건 | 구역 밖 | 137,73 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×23, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>내구 4 · AC 10 | `478` |
+| `east_wing_chest` | 상자·담긴 물건(잠김) | 동쪽 날개 2층 | 266,86 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×65, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>내구 12 · AC 15 | `1178` |
 
 그 밖에 부술 수 있기만 한 물체 2개(목록은 maps.json).
 
@@ -457,8 +482,8 @@
 
 | 언제 | 무엇 | 내용 | 원본 |
 |---|---|---|---|
-| 깃발이 켜지면 [`act1_odric_blackmailed`](../10_World_State_and_Flags/flags_abc.md#act1_odric_blackmailed) | 자물쇠 열림 | {"object": "cellar_door"} | `data/maps/vartan_march.json:1521` |
-| 깃발이 켜지면 [`act1_odric_blackmailed`](../10_World_State_and_Flags/flags_abc.md#act1_odric_blackmailed) | 지도 표시 | 서고 열쇠 — 지하 창고 {"object": "cellar_door"} | `data/maps/vartan_march.json:1521` |
+| 깃발이 켜지면 [`act1_odric_blackmailed`](../10_World_State_and_Flags/flags_abc.md#act1_odric_blackmailed) | 자물쇠 열림 | {"object": "cellar_door"} | `data/maps/vartan_march.json:473` |
+| 깃발이 켜지면 [`act1_odric_blackmailed`](../10_World_State_and_Flags/flags_abc.md#act1_odric_blackmailed) | 지도 표시 | 서고 열쇠 — 지하 창고 {"object": "cellar_door"} | `data/maps/vartan_march.json:473` |
 
 화면이 바뀌는 것(규칙에는 영향 없음):
 
@@ -583,7 +608,7 @@
 | [고블린 노리개](../07_Item_and_Equipment_Database/item_material.md#goblin_trinket) | 시체 — 사슬에 묶인 회색귀 `chained_greyear_0` — 조건: `goblins_sold` |
 | [곤봉](../07_Item_and_Equipment_Database/basic_weapons_armor.md#club) | 품·시체 — 보르스 데일 `bors` — 조건: 꺼짐(`torvan_captain_killed`)<br>품·시체 — 묶인 피난민 12명(총 ×12)<br>품·시체 — 간장독 할머니 `denna`<br>품·시체 — 하다 `hada` — 조건: `tc_rebels_free`<br>품·시체 — 과부 이다 `ida`<br>품·시체 — 젠트 `jent` — 조건: `tc_rebels_free`<br>품·시체 — 미오의 어머니 `mio_mother`<br>품·시체 — 오빈 `obin` — 조건: `tc_rebels_free`<br>품·시체 — 피난민 8명(총 ×8)<br>품·시체 — 로완 `rowan_boy` — 조건: `wl_out` |
 | [귀 접힌 책](../07_Item_and_Equipment_Database/item_misc.md#dog_eared_book) | 품·시체 — 묶인 피난민 2명(총 ×2) |
-| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `vm_cult_chest`(잠김 DC 15) ×60<br>물체·상자 `relic_chest`(잠김 DC 20) ×80<br>물체·상자 `manor_strongbox`(잠김 DC 15) ×120<br>물체·상자 `watch_locker` ×40<br>물체·상자 `manor_linen` ×30<br>물체·상자 `watch_pack` ×12<br>물체·상자 `gallery_crate` ×18<br>물체·상자 `gallery_chest`(잠김 DC 15) ×90<br>물체·상자 `east_wing_chest`(잠김 DC 15) ×65<br>품·시체 — 보르스 데일 `bors` ×3 — 조건: 꺼짐(`torvan_captain_killed`)<br>품·시체 — 묶인 피난민 12명(총 ×103)<br>시체 — 사슬에 묶인 회색귀 2명(총 ×4)<br>품·시체 — 간장독 할머니 `denna` ×4<br>품·시체 — 하다 `hada` ×3 — 조건: `tc_rebels_free`<br>품·시체 — 저녁의 집 수사 2명(총 ×22)<br>품·시체 — 과부 이다 `ida` ×4<br>품·시체 — 젠트 `jent` ×4 — 조건: `tc_rebels_free`<br>품·시체 — 영지 경비 10명(총 ×255)<br>품·시체 — 미오의 어머니 `mio_mother` ×3<br>품·시체 — 오빈 `obin` ×3 — 조건: `tc_rebels_free`<br>품·시체 — 오렐 수사 `orel` ×31<br>품·시체 — 피난민 8명(총 ×21)<br>품·시체 — 로완 `rowan_boy` — 조건: `wl_out`<br>시체 — 광신도 3명(총 ×27)<br>증원 시체 — 영지 경비(조우 `vm_manor`) 4명(총 ×41)<br>증원 시체 — 사제 시종(조우 `vm_manor`) ×14 |
+| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 물체·상자 `vm_cult_chest`(잠김 DC 15) ×60<br>물체·상자 `relic_chest`(잠김 DC 20) ×80<br>물체·상자 `manor_strongbox`(잠김 DC 15) ×120<br>물체·상자 `watch_locker` ×40<br>물체·상자 `manor_linen` ×30<br>물체·상자 `watch_pack` ×12<br>물체·상자 `gallery_crate` ×18<br>물체·상자 `gallery_chest`(잠김 DC 15) ×90<br>물체·상자 `bf_plinth_chest`(잠김 DC 15) ×110<br>물체·상자 `bf_quiver` ×18<br>물체·상자 `bf_camp_pack` ×23<br>물체·상자 `east_wing_chest`(잠김 DC 15) ×65<br>품·시체 — 보르스 데일 `bors` ×3 — 조건: 꺼짐(`torvan_captain_killed`)<br>품·시체 — 묶인 피난민 12명(총 ×103)<br>시체 — 사슬에 묶인 회색귀 2명(총 ×4)<br>품·시체 — 간장독 할머니 `denna` ×4<br>품·시체 — 하다 `hada` ×3 — 조건: `tc_rebels_free`<br>품·시체 — 저녁의 집 수사 2명(총 ×22)<br>품·시체 — 과부 이다 `ida` ×4<br>품·시체 — 젠트 `jent` ×4 — 조건: `tc_rebels_free`<br>품·시체 — 영지 경비 10명(총 ×255)<br>품·시체 — 미오의 어머니 `mio_mother` ×3<br>품·시체 — 오빈 `obin` ×3 — 조건: `tc_rebels_free`<br>품·시체 — 오렐 수사 `orel` ×31<br>품·시체 — 피난민 8명(총 ×21)<br>품·시체 — 로완 `rowan_boy` — 조건: `wl_out`<br>시체 — 광신도 3명(총 ×27)<br>증원 시체 — 영지 경비(조우 `vm_manor`) 4명(총 ×41)<br>증원 시체 — 사제 시종(조우 `vm_manor`) ×14 |
 | [기도 패](../07_Item_and_Equipment_Database/item_material.md#prayer_tag) | 시체 — 광신도 2명(총 ×2)<br>증원 시체 — 사제 시종(조우 `vm_manor`) |
 | [기름병](../07_Item_and_Equipment_Database/item_gear.md#oil_flask) | 물체·상자 `gallery_crate` ×2 |
 | [깨끗한 붕대](../07_Item_and_Equipment_Database/item_misc.md#bandage) | 시체 — 오드릭 바르탄 `odric` — 조건: 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`)<br>품·시체 — 영지 경비 2명(총 ×2) |
@@ -612,6 +637,7 @@
 | [빈 독](../07_Item_and_Equipment_Database/item_misc.md#plain_crock) | 물체·상자 `camp_crock` |
 | [빨간 사과](../07_Item_and_Equipment_Database/item_food.md#red_apple) | 품·시체 — 묶인 피난민 5명(총 ×5) |
 | [삶은 감자](../07_Item_and_Equipment_Database/item_food.md#boiled_potato) | 시체 — 오드릭 바르탄 `odric` — 조건: 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) |
+| [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) | 물체·상자 `bf_plinth_chest`(잠김 DC 15) |
 | [수면 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_sleep) | 품·시체 — 오렐 수사 `orel` |
 | [수의 조각](../07_Item_and_Equipment_Database/item_material.md#shroud_scrap) | 시체 — 호박 망령 `amber_wraith_0`<br>증원 시체 — 호박 망령(조우 `vm_border_watch`) |
 | [수호 고리 반지](../07_Item_and_Equipment_Database/magic_accessories.md#warding_loop_ring) | 정해진 상자 `watch_locker` |
@@ -620,7 +646,7 @@
 | [스며드는 그늘의 건틀릿](../07_Item_and_Equipment_Database/magic_accessories.md#gauntlets_of_creeping_shade) | 이름 있는 전리품 — 영지 경비 `tithe_guard_0` — 조건: 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) |
 | [식탁 와인](../07_Item_and_Equipment_Database/item_food.md#table_wine) | 품·시체 — 영지 경비 `tithe_guard_3` — 조건: 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) |
 | [어둠 조각](../07_Item_and_Equipment_Database/item_material.md#dusk_shard) | 시체 — 호박 망령 `amber_wraith_0`<br>증원 시체 — 호박 망령(조우 `vm_border_watch`) |
-| [얼음 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_ice) | 물체·상자 `watch_pack` ×4<br>증원 시체 — 영지 경비(조우 `vm_manor`) |
+| [얼음 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_ice) | 물체·상자 `watch_pack` ×4<br>물체·상자 `bf_plinth_chest`(잠김 DC 15) ×3<br>물체·상자 `bf_quiver` ×5<br>증원 시체 — 영지 경비(조우 `vm_manor`) |
 | [예순 해 된 간장독](../07_Item_and_Equipment_Database/item_misc.md#soy_crock) | 물체·상자 `denna_crock` |
 | [오렌지](../07_Item_and_Equipment_Database/item_food.md#orange) | 품·시체 — 묶인 피난민 `bound_refugee_10` — 조건: 꺼짐(`act1_refugees_given`) |
 | [웨지 감자](../07_Item_and_Equipment_Database/item_food.md#potato_wedges) | 품·시체 — 영지 경비 `tithe_guard_2` — 조건: 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`) |
@@ -636,7 +662,7 @@
 | [주문 두루마리: 액운](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_bane) | 물체·상자 `vm_cult_chest`(잠김 DC 15) |
 | [주문 두루마리: 요정불](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_faerie_fire) | 증원 시체 — 사제 시종(조우 `vm_manor`) |
 | [창](../07_Item_and_Equipment_Database/basic_weapons_armor.md#spear) | 품·시체 — 영지 경비 10명(총 ×10)<br>증원 시체 — 영지 경비(조우 `vm_manor`) 4명(총 ×4) |
-| [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) | 물체·상자 `relic_chest`(잠김 DC 20) ×2<br>물체·상자 `watch_locker` ×2<br>물체·상자 `manor_linen`<br>물체·상자 `camp_medicine`<br>물체·상자 `gallery_chest`(잠김 DC 15) ×2<br>물체·상자 `east_wing_chest`(잠김 DC 15)<br>살펴보기 「마구간 건초」 성공<br>품·시체 — 영지 경비 5명(총 ×5)<br>품·시체 — 저녁의 집 수사 `tithe_monk_0` — 조건: 꺼짐(`iren_withdrew`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`)<br>대화 [hada_march/seal](../04_Dialogue_Database/hada_march.md#node-seal) |
+| [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) | 물체·상자 `relic_chest`(잠김 DC 20) ×2<br>물체·상자 `watch_locker` ×2<br>물체·상자 `manor_linen`<br>물체·상자 `camp_medicine`<br>물체·상자 `gallery_chest`(잠김 DC 15) ×2<br>물체·상자 `bf_camp_pack`<br>물체·상자 `east_wing_chest`(잠김 DC 15)<br>살펴보기 「마구간 건초」 성공<br>품·시체 — 영지 경비 5명(총 ×5)<br>품·시체 — 저녁의 집 수사 `tithe_monk_0` — 조건: 꺼짐(`iren_withdrew`) 그리고 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`)<br>대화 [hada_march/seal](../04_Dialogue_Database/hada_march.md#node-seal) |
 | [커피](../07_Item_and_Equipment_Database/item_food.md#coffee) | 품·시체 — 영지 경비 `manor_guard_2` |
 | [타다 남은 초](../07_Item_and_Equipment_Database/item_misc.md#candle_stub) | 품·시체 — 보르스 데일 `bors` — 조건: 꺼짐(`torvan_captain_killed`)<br>시체 — 사슬에 묶인 회색귀 `chained_greyear_2` — 조건: `goblins_sold` |
 | [태엽 부스러기](../07_Item_and_Equipment_Database/item_material.md#clear_spring) | 품·시체 — 묶인 피난민 2명(총 ×2)<br>시체 — 광신도 `vm_cult_3` |

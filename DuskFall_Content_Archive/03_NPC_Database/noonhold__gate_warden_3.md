@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 거울 뜰 | 42,47 | `gate_warden_3` | 중립 | 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) | [nh_monk](../04_Dialogue_Database/nh_monk.md) | `data/maps/noonhold.json:213` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 거울 뜰 | 42,47 | `gate_warden_3` | 중립 | 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) | [nh_monk](../04_Dialogue_Database/nh_monk.md) | `data/maps/noonhold.json:42` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/coffin_bearer.webp`
 

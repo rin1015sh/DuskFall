@@ -6,7 +6,7 @@
 
 ### act1_refugees_saved
 
-[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) · 켜는 곳 4 · 바꾸는 곳 43 · 막는 곳 14
+[깃발 문서](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) · 켜는 곳 4 · 바꾸는 곳 51 · 막는 곳 14
 
 ```mermaid
 flowchart LR
@@ -58,7 +58,7 @@ flowchart LR
   x16 ==> x17
   x16 ==> x17
   x16 ==> x17
-  x18["그 밖의 45곳"]
+  x18["그 밖의 53곳"]
   x1 --> x18
   x7 -. "막음" .-> x6
   x19["대화 bond_bruna_3"]
@@ -565,7 +565,7 @@ flowchart LR
 
 ### ashcloak_truce
 
-[깃발 문서](../10_World_State_and_Flags/flags_abc.md#ashcloak_truce) · 켜는 곳 1 · 바꾸는 곳 9 · 막는 곳 2
+[깃발 문서](../10_World_State_and_Flags/flags_abc.md#ashcloak_truce) · 켜는 곳 1 · 바꾸는 곳 17 · 막는 곳 2
 
 ```mermaid
 flowchart LR
@@ -601,32 +601,36 @@ flowchart LR
   x1 -. "막음" .-> x14
   x15["호박 평원의 재망토 정찰병( crater_ally_1 )"]
   x1 --> x15
-  x16["캠프의 사이라 벨( sayra )"]
+  x16["숲속 캠프의 사이라 벨( sayra )"]
   x1 --> x16
-  x17["퀘스트 재 망토"]
+  x17["밀밭 가 캠프의 사이라 벨( sayra )"]
   x1 --> x17
-  x18["사건 장부  d_ashcloak_truce "]
+  x18["재 들판 캠프의 사이라 벨( sayra )"]
   x1 --> x18
+  x19["바위 밑 캠프의 사이라 벨( sayra )"]
+  x1 --> x19
+  x20["그 밖의 7곳"]
+  x1 --> x20
   x4 --> x3
-  x19["대화 ashcloak_hunt"]
-  x4 --> x19
-  x20["대화 ashcloak_hunt/greet 선택지 1"]
-  x4 --> x20
-  x21["대화 ashcloak_hunt/greet 선택지 2"]
+  x21["대화 ashcloak_hunt"]
   x4 --> x21
-  x22["대화 marok_camp/greet 선택지 7"]
+  x22["대화 ashcloak_hunt/greet 선택지 1"]
   x4 --> x22
-  x23["그 밖의 4곳"]
+  x23["대화 ashcloak_hunt/greet 선택지 2"]
   x4 --> x23
-  x24["대화 ashcloak_ambush/greet 선택지 3"]
-  x5 --> x24
-  x25["대화 ashcloak_ambush/decide 선택지 2"]
-  x6 --> x25
-  x26["대화 ashcloak_ambush/greet 선택지 1"]
-  x9 --> x26
+  x24["대화 marok_camp/greet 선택지 7"]
+  x4 --> x24
+  x25["그 밖의 4곳"]
+  x4 --> x25
+  x26["대화 ashcloak_ambush/greet 선택지 3"]
+  x5 --> x26
+  x27["대화 ashcloak_ambush/decide 선택지 2"]
+  x6 --> x27
+  x28["대화 ashcloak_ambush/greet 선택지 1"]
+  x9 --> x28
   x9 --> x8
-  x27["대화 kiln_couple/rocks 선택지 1"]:::neg
-  x9 -. "막음" .-> x27
+  x29["대화 kiln_couple/rocks 선택지 1"]:::neg
+  x9 -. "막음" .-> x29
   x10 -. "막음" .-> x8
 ```
 
@@ -1259,7 +1263,7 @@ flowchart LR
   x19 -. "막음" .-> x30
   x35["대화 camp_torvan_act2/greet 선택지 5"]
   x19 --> x35
-  x36["그 밖의 21곳"]
+  x36["그 밖의 29곳"]
   x19 --> x36
 ```
 

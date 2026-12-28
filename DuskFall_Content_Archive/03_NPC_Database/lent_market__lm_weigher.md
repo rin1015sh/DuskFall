@@ -27,7 +27,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md) | 저울추 가게 > 하루장터 | 32,28 | `lm_weigher` | 중립 | 항상 | [st_weigher](../04_Dialogue_Database/st_weigher.md) | `data/maps/lent_market.json:2016` |
+| [하루장터](../02_World_and_Maps/lent_market.md) | 저울추 가게 > 하루장터 | 32,28 | `lm_weigher` | 중립 | 항상 | [st_weigher](../04_Dialogue_Database/st_weigher.md) | `data/maps/lent_market.json:1909` |
 
 겉모습: 인형 설정 `{"hair": "#8a8078", "skin": "#d8b088", "tunic": "#5a5a4a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

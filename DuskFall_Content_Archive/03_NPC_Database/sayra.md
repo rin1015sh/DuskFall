@@ -7,7 +7,7 @@
 | 상태 | **부분 구현** |
 | 한 사람으로 묶은 근거 | 동료 이름 |
 | 소속(세력) | `ashcloak`, `top_sayra` — 공동체 잿빛 망토 |
-| 맵 | [캠프](../02_World_and_Maps/camp.md), [언덕길](../02_World_and_Maps/ember_road.md), [해시계탑](../02_World_and_Maps/gnomon.md), [일곱째 관문](../02_World_and_Maps/seventh_gate.md) |
+| 맵 | [숲속 캠프](../02_World_and_Maps/camp.md), [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md), [재 들판 캠프](../02_World_and_Maps/camp_ash.md), [바위 밑 캠프](../02_World_and_Maps/camp_cave.md), [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md), [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md), [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md), [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md), [눈막이 캠프](../02_World_and_Maps/camp_snow.md), [언덕길](../02_World_and_Maps/ember_road.md), [해시계탑](../02_World_and_Maps/gnomon.md), [일곱째 관문](../02_World_and_Maps/seventh_gate.md) |
 | 처음 태도 | 적, 파티 합류 가능 |
 | 전투 능력 | [재망토 부관 사이라](../08_Combat_and_Character_Database/monsters.md#sayra_bell), [사이라 벨](../08_Combat_and_Character_Database/monsters.md#sayra_foe) 수치 |
 | 대화 | 가능 |
@@ -29,9 +29,17 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [캠프](../02_World_and_Maps/camp.md) | — | 3,5 | `sayra` | 동료 | `act1_refugees_saved` 그리고 `ashcloak_truce` | [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) | `data/maps/camp.json:146` |
+| [숲속 캠프](../02_World_and_Maps/camp.md) | — | 36,20 | `sayra` | 동료 | `act1_refugees_saved` 그리고 `ashcloak_truce` | [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) | `data/maps/camp.json:316` |
+| [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md) | — | 36,20 | `sayra` | 동료 | `act1_refugees_saved` 그리고 `ashcloak_truce` | [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) | `data/maps/camp_amber.json:321` |
+| [재 들판 캠프](../02_World_and_Maps/camp_ash.md) | — | 36,20 | `sayra` | 동료 | `act1_refugees_saved` 그리고 `ashcloak_truce` | [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) | `data/maps/camp_ash.json:315` |
+| [바위 밑 캠프](../02_World_and_Maps/camp_cave.md) | — | 36,20 | `sayra` | 동료 | `act1_refugees_saved` 그리고 `ashcloak_truce` | [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) | `data/maps/camp_cave.json:307` |
+| [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md) | — | 36,20 | `sayra` | 동료 | `act1_refugees_saved` 그리고 `ashcloak_truce` | [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) | `data/maps/camp_city.json:282` |
+| [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md) | — | 36,20 | `sayra` | 동료 | `act1_refugees_saved` 그리고 `ashcloak_truce` | [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) | `data/maps/camp_crag.json:335` |
+| [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md) | — | 36,20 | `sayra` | 동료 | `act1_refugees_saved` 그리고 `ashcloak_truce` | [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) | `data/maps/camp_march.json:335` |
+| [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md) | — | 36,20 | `sayra` | 동료 | `act1_refugees_saved` 그리고 `ashcloak_truce` | [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) | `data/maps/camp_marsh.json:310` |
+| [눈막이 캠프](../02_World_and_Maps/camp_snow.md) | — | 36,20 | `sayra` | 동료 | `act1_refugees_saved` 그리고 `ashcloak_truce` | [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) | `data/maps/camp_snow.json:316` |
 | [언덕길](../02_World_and_Maps/ember_road.md) | 바위 협로 | 40,29 | `sayra` | 적 | 항상 | [ashcloak_ambush](../04_Dialogue_Database/ashcloak_ambush.md) | `data/maps/ember_road.json:562` |
-| [해시계탑](../02_World_and_Maps/gnomon.md) | (이름 없는 구역 `gnomon_top`) > 꼭대기 — 해시계 바늘 끝 | 185,43 | `sayra_foe` | 적 | `sayra_fought_last` | — | `data/maps/gnomon.json:1233` |
+| [해시계탑](../02_World_and_Maps/gnomon.md) | (이름 없는 구역 `gnomon_top`) > 꼭대기 — 해시계 바늘 끝 | 185,43 | `sayra_foe` | 적 | `sayra_fought_last` | — | `data/maps/gnomon.json:1257` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_archer.webp`, `res://assets/actors/monsters/raider_archer.webp`
 
@@ -53,7 +61,15 @@
 
 전체 분기: [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) · 기획 메모: [1-19] 선 루트 전용 영입 — 헌납을 막은 밤(act1_refugees_saved) + 재망토와 휴전(ashcloak_truce)이면 사이라가 캠프에 찾아옴(엔진: 플래그 스폰). 첫날은 거절하고 열 걸음 밖에서 하룻밤 지켜본다(wait_sayra — 긴 휴식에 지워짐). 이튿날 합류.
 
-- 언제: 캠프의 사이라 벨에게 말 걸기(칸 3,5) — `act1_refugees_saved` 그리고 `ashcloak_truce`
+- 언제: 숲속 캠프의 사이라 벨에게 말 걸기(칸 36,20) — `act1_refugees_saved` 그리고 `ashcloak_truce`
+- 언제: 밀밭 가 캠프의 사이라 벨에게 말 걸기(칸 36,20) — `act1_refugees_saved` 그리고 `ashcloak_truce`
+- 언제: 재 들판 캠프의 사이라 벨에게 말 걸기(칸 36,20) — `act1_refugees_saved` 그리고 `ashcloak_truce`
+- 언제: 바위 밑 캠프의 사이라 벨에게 말 걸기(칸 36,20) — `act1_refugees_saved` 그리고 `ashcloak_truce`
+- 언제: 성문 밖 여인숙 마당의 사이라 벨에게 말 걸기(칸 36,20) — `act1_refugees_saved` 그리고 `ashcloak_truce`
+- 언제: 옛 단 위의 캠프의 사이라 벨에게 말 걸기(칸 36,20) — `act1_refugees_saved` 그리고 `ashcloak_truce`
+- 언제: 무너진 담 밑 캠프의 사이라 벨에게 말 걸기(칸 36,20) — `act1_refugees_saved` 그리고 `ashcloak_truce`
+- 언제: 갈대섬 캠프의 사이라 벨에게 말 걸기(칸 36,20) — `act1_refugees_saved` 그리고 `ashcloak_truce`
+- 언제: 눈막이 캠프의 사이라 벨에게 말 걸기(칸 36,20) — `act1_refugees_saved` 그리고 `ashcloak_truce`
 - 말머리: 다른 조건이 맞지 않으면(보통 첫 대화) → `greet`
 - 말머리: `wait_sayra`이면 → `watching`
 - 말머리: `sayra_asked`이면 → `morning`

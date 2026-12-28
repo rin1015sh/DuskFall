@@ -89,6 +89,6 @@
 | [부치지 못한 편지](../05_Quest_Database/cq_isern.md) | [이세른 몰라스](../03_NPC_Database/isern.md) | 잿개울 골짜기, 언덕길, 옛 천문관, 해시계탑 | 16 | 5 | fight, king, leave, seat, talk, x_erase, x_rite, x_walk | 구현 완료 |
 | [하루를 닫는 노래](../05_Quest_Database/cq_bruna.md) | [브루나 오스케](../03_NPC_Database/bruna.md) | 잿개울 골짜기, 바르탄 영지, 올루네 사원, 해시계탑 | 13 | 5 | alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, x_rite, x_walk | 구현 완료 |
 | [등불 값](../05_Quest_Database/cq_leonic.md) | [레오닉 바르탄](../03_NPC_Database/leonic.md) | 바르탄 영지, 왕도 칼레단 | 12 | 3 | alt | 구현 완료 |
-| [멈춘 숨](../05_Quest_Database/cq_iren.md) | [이렌 콜](../03_NPC_Database/iren.md) | 캠프, 저녁의 집 본원, 바르탄 영지, 해시계탑 | 14 | 4 | — | 구현 완료 |
-| [놓은 손](../05_Quest_Database/cq_sayra.md) | [사이라 벨](../03_NPC_Database/sayra.md) | 캠프, 호박 평원, 일곱째 관문, 해시계탑 | 18 | 5 | alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk | 구현 완료 |
-| [입장료](../05_Quest_Database/cq_orso.md) | [오르소 케인](../03_NPC_Database/orso.md) | 캠프, 바르탄 영지, 호박 평원, 왕도 칼레단, 해시계탑 | 12 | 4 | black, x_walk | 구현 완료 |
+| [멈춘 숨](../05_Quest_Database/cq_iren.md) | [이렌 콜](../03_NPC_Database/iren.md) | 숲속 캠프, 밀밭 가 캠프, 재 들판 캠프, 바위 밑 캠프, 성문 밖 여인숙 마당 등 | 14 | 4 | — | 구현 완료 |
+| [놓은 손](../05_Quest_Database/cq_sayra.md) | [사이라 벨](../03_NPC_Database/sayra.md) | 숲속 캠프, 밀밭 가 캠프, 재 들판 캠프, 바위 밑 캠프, 성문 밖 여인숙 마당 등 | 18 | 5 | alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk | 구현 완료 |
+| [입장료](../05_Quest_Database/cq_orso.md) | [오르소 케인](../03_NPC_Database/orso.md) | 숲속 캠프, 밀밭 가 캠프, 재 들판 캠프, 바위 밑 캠프, 성문 밖 여인숙 마당 등 | 12 | 4 | black, x_walk | 구현 완료 |

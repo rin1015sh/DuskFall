@@ -29,13 +29,13 @@
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
 | [호박 평원](../02_World_and_Maps/amber_fields.md) | 버려진 물방앗간 | 40,120 | `bors` | 중립 | `act1_refugees_saved` 그리고 `torvan_captain_spared` | [st_bors_mill](../04_Dialogue_Database/st_bors_mill.md) | `data/maps/amber_fields.json:850` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 49,101 | `bors` | 중립 | 꺼짐(`torvan_captain_killed`) | [torvan_bors](../04_Dialogue_Database/torvan_bors.md) | `data/maps/vartan_march.json:619` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md) | 피난민 캠프 | 49,101 | `bors` | 중립 | 꺼짐(`torvan_captain_killed`) | [torvan_bors](../04_Dialogue_Database/torvan_bors.md) | `data/maps/vartan_march.json:110` |
 
 **장면 인물로 놓인 자리**
 
 | 맵 | 칸 | 조건 | 원본 |
 |---|---|---|---|
-| [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | 43,13 | `torvan_captain_given` | `data/maps/seventh_gate.json:968` |
+| [일곱째 관문](../02_World_and_Maps/seventh_gate.md) | 43,13 | `torvan_captain_given` | `data/maps/seventh_gate.json:900` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

@@ -18,7 +18,7 @@
 |---|---|---|
 | [호박 평원](../02_World_and_Maps/amber_fields.md)의 [로완의 누이 리스](../03_NPC_Database/amber_fields__lis_mill.md)에게 말 걸기(칸 30,111) | `act1_refugees_saved` 그리고 `wl_saved` | `data/maps/amber_fields.json:770` |
 | [호박 평원](../02_World_and_Maps/amber_fields.md)의 [로완](../03_NPC_Database/amber_fields__rowan_mill.md)에게 말 걸기(칸 29,111) | `act1_refugees_saved` 그리고 (`wl_saved` 또는 `wl_gone`) | `data/maps/amber_fields.json:782` |
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [로완](../03_NPC_Database/vartan_march__rowan_boy.md)에게 말 걸기(칸 50,106) | `wl_out` | `data/maps/vartan_march.json:526` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [로완](../03_NPC_Database/vartan_march__rowan_boy.md)에게 말 걸기(칸 50,106) | `wl_out` | `data/maps/vartan_march.json:17` |
 
 ## 시작 노드
 

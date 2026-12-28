@@ -28,11 +28,11 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 88,68 | `serei_square` | 중립 | (`house_protected` 또는 `house_seized`) 그리고 꺼짐(`dead_serei`) 그리고 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`) | [st_serei_square](../04_Dialogue_Database/st_serei_square.md) | `data/maps/calledan.json:3339` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 75,70 | `block_serei` | 적 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` 그리고 꺼짐(`dead_serei`) | — | `data/maps/calledan.json:3441` |
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 원장 회관 > (이름 없는 구역 `abbess_hall`) | 113,66 | `serei` | 중립 | 꺼짐(`serei_went_down`) 그리고 꺼짐(`dead_serei`) | [abbess_serei](../04_Dialogue_Database/abbess_serei.md) | `data/maps/house_of_evening.json:461` |
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 지하 쉼터 | 82,34 | `serei_below` | 중립 | `serei_went_down` 그리고 꺼짐(`dead_serei`) | [abbess_serei](../04_Dialogue_Database/abbess_serei.md) | `data/maps/house_of_evening.json:472` |
-| [올루네 사원](../02_World_and_Maps/olune_sanctum.md) | — | 43,28 | `serei` | 중립 | `serei_met_bruna` 그리고 꺼짐(`dead_serei`) | [serei_olune](../04_Dialogue_Database/serei_olune.md) | `data/maps/olune_sanctum.json:823` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 88,68 | `serei_square` | 중립 | (`house_protected` 또는 `house_seized`) 그리고 꺼짐(`dead_serei`) 그리고 꺼짐(`act3_with_house`) 그리고 꺼짐(`square_blocked`) | [st_serei_square](../04_Dialogue_Database/st_serei_square.md) | `data/maps/calledan.json:91` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 75,70 | `block_serei` | 적 | `square_blocked` 그리고 꺼짐(`square_passed`) 그리고 꺼짐(`ashcloak_slain`) 그리고 `house_kept_freed` 그리고 꺼짐(`dead_serei`) | — | `data/maps/calledan.json:193` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 원장 회관 > (이름 없는 구역 `abbess_hall`) | 113,66 | `serei` | 중립 | 꺼짐(`serei_went_down`) 그리고 꺼짐(`dead_serei`) | [abbess_serei](../04_Dialogue_Database/abbess_serei.md) | `data/maps/house_of_evening.json:17` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 지하 쉼터 | 82,34 | `serei_below` | 중립 | `serei_went_down` 그리고 꺼짐(`dead_serei`) | [abbess_serei](../04_Dialogue_Database/abbess_serei.md) | `data/maps/house_of_evening.json:28` |
+| [올루네 사원](../02_World_and_Maps/olune_sanctum.md) | — | 43,28 | `serei` | 중립 | `serei_met_bruna` 그리고 꺼짐(`dead_serei`) | [serei_olune](../04_Dialogue_Database/serei_olune.md) | `data/maps/olune_sanctum.json:59` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/dried_pilgrim.webp`
 

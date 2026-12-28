@@ -94,7 +94,7 @@
 
 ### 주물 공방
 
-`foundry` · 건물 1층 · `data/maps/drowned_bells.json:996`
+`foundry` · 건물 1층 · `data/maps/drowned_bells.json:666`
 
 도면 메모: 주물 공방 — 1층 도가니(아랫마을 물이 빠져야 들어감), 2층 종장이의 방(편지·조율종 넷), 지하 물길(금고 = 조율종 차례 또는 따기 20, 둘째 수문)
 
@@ -110,21 +110,21 @@
 
 ### (이름 없는 구역 foundry_culvert)
 
-`foundry_culvert` · 구역 · `data/maps/drowned_bells.json:1251`
+`foundry_culvert` · 구역 · `data/maps/drowned_bells.json:921`
 
 - 물체·장치: 문(잠김) 1개(`vault_door`); 상자·담긴 물건(잠김) 1개(`founder_chest`); 장치 1개(`pit_valve`)
 - 드나드는 길: 위층으로 올라가기
 
 ### (이름 없는 구역 tower_nave)
 
-`tower_nave` · 구역 · `data/maps/drowned_bells.json:1324`
+`tower_nave` · 구역 · `data/maps/drowned_bells.json:994`
 
 - 물체·장치: 상자·담긴 물건 1개(`nave_crate`)
 - 드나드는 길: 위층으로 올라가기
 
 ### (이름 없는 구역 rope_room)
 
-`rope_room` · 구역 · `data/maps/drowned_bells.json:1335`
+`rope_room` · 구역 · `data/maps/drowned_bells.json:1005`
 
 - 살펴볼 것: 문패 더미(통찰 DC 10)
 - 드나드는 길: 위층으로 올라가기; 위층으로 올라가기
@@ -170,7 +170,7 @@
 
 ### 종탑
 
-`tower` · 건물 1층 · `data/maps/drowned_bells.json:1299`
+`tower` · 건물 1층 · `data/maps/drowned_bells.json:969`
 
 도면 메모: 종탑 — 1층 예배칸, 2층 문패 더미, 3층 종루(종줄 = 네 라운드 버티기, 채석장에서 밧줄로도 들어온다)
 
@@ -179,7 +179,7 @@
 
 ### 촌장 댁
 
-`db_h_oda` · 건물 1층 · `data/maps/drowned_bells.json:1408`
+`db_h_oda` · 건물 1층 · `data/maps/drowned_bells.json:1078`
 
 도면 메모: 촌장 댁
 
@@ -188,7 +188,7 @@
 
 ### 베 짜는 집
 
-`db_h_renna` · 건물 1층 · `data/maps/drowned_bells.json:1471`
+`db_h_renna` · 건물 1층 · `data/maps/drowned_bells.json:1141`
 
 도면 메모: 베 짜는 집
 
@@ -197,7 +197,7 @@
 
 ### 그물 집
 
-`db_h_nets` · 건물 1층 · `data/maps/drowned_bells.json:1523`
+`db_h_nets` · 건물 1층 · `data/maps/drowned_bells.json:1193`
 
 도면 메모: 그물 집
 
@@ -206,7 +206,7 @@
 
 ### 물에 잠겼던 집 0
 
-`db_h_sunk_0` · 건물 1층 · `data/maps/drowned_bells.json:1582`
+`db_h_sunk_0` · 건물 1층 · `data/maps/drowned_bells.json:1252`
 
 도면 메모: 물에 잠겼던 집 0
 
@@ -215,7 +215,7 @@
 
 ### 물에 잠겼던 집 1
 
-`db_h_sunk_1` · 건물 1층 · `data/maps/drowned_bells.json:1625`
+`db_h_sunk_1` · 건물 1층 · `data/maps/drowned_bells.json:1295`
 
 도면 메모: 물에 잠겼던 집 1
 
@@ -224,7 +224,7 @@
 
 ### 물에 잠겼던 집 2
 
-`db_h_sunk_2` · 건물 1층 · `data/maps/drowned_bells.json:1686`
+`db_h_sunk_2` · 건물 1층 · `data/maps/drowned_bells.json:1356`
 
 도면 메모: 물에 잠겼던 집 2
 
@@ -233,7 +233,7 @@
 
 ### 물에 잠겼던 집 3
 
-`db_h_sunk_3` · 건물 1층 · `data/maps/drowned_bells.json:1733`
+`db_h_sunk_3` · 건물 1층 · `data/maps/drowned_bells.json:1403`
 
 도면 메모: 물에 잠겼던 집 3
 
@@ -242,7 +242,7 @@
 
 ### 물에 잠겼던 집 4
 
-`db_h_sunk_4` · 건물 1층 · `data/maps/drowned_bells.json:1798`
+`db_h_sunk_4` · 건물 1층 · `data/maps/drowned_bells.json:1468`
 
 도면 메모: 물에 잠겼던 집 4
 
@@ -251,7 +251,7 @@
 
 ### 물에 잠겼던 집 5
 
-`db_h_sunk_5` · 건물 1층 · `data/maps/drowned_bells.json:1852`
+`db_h_sunk_5` · 건물 1층 · `data/maps/drowned_bells.json:1522`
 
 도면 메모: 물에 잠겼던 집 5
 
@@ -275,8 +275,8 @@
 | [인양꾼](../03_NPC_Database/drowned_bells__diver_0.md) | 인양꾼 터 | 49,69 | salvagers | 항상 | [db_diver](../04_Dialogue_Database/db_diver.md) | `144` |
 | [인양꾼](../03_NPC_Database/drowned_bells__diver_0.md) | 인양꾼 터 | 34,70 | salvagers | 항상 | [db_diver](../04_Dialogue_Database/db_diver.md) | `145` |
 | [인양꾼](../03_NPC_Database/drowned_bells__diver_0.md) | 인양꾼 터 | 51,71 | salvagers | 항상 | [db_diver](../04_Dialogue_Database/db_diver.md) | `146` |
-| [그물 집 사브](../03_NPC_Database/drowned_bells__db_net_widow.md) | 그물 집 | 20,19 | folk | 항상 | [st_net_widow](../04_Dialogue_Database/st_net_widow.md) | `1566` |
-| [진흙 파는 토비](../03_NPC_Database/drowned_bells__db_mud_digger.md) | 물에 잠겼던 집 4 | 44,59 | folk | 항상 | [st_mud_digger](../04_Dialogue_Database/st_mud_digger.md) | `1837` |
+| [그물 집 사브](../03_NPC_Database/drowned_bells__db_net_widow.md) | 그물 집 | 20,19 | folk | 항상 | [st_net_widow](../04_Dialogue_Database/st_net_widow.md) | `1236` |
+| [진흙 파는 토비](../03_NPC_Database/drowned_bells__db_mud_digger.md) | 물에 잠겼던 집 4 | 44,59 | folk | 항상 | [st_mud_digger](../04_Dialogue_Database/st_mud_digger.md) | `1507` |
 
 ### 굳은 사람·장면 인물(그림. 대화가 달린 사람은 말을 걸 수 있다)
 
@@ -378,62 +378,62 @@
 - 성공: 집집마다 문간에 사람이 서 있던 자국이 있는데, 모두 물이 들어오기 전에 이미 멈춰 있었습니다. 이들을 앗아간 것은 물이 아닙니다. 종이 먼저였습니다. — 켜지는 태그 [`db_doorways`](../10_World_State_and_Flags/flags_def.md#db_doorways)
 - 실패: 집마다 문이 열려 있습니다. 달아난 것이라면 세간을 챙겼을 텐데 전부 그대로입니다. 문간 바닥의 얼룩은 모양이 이상하네요.
 
-**벽에 새긴 가락** `tuning_verse` — 종교 DC 10 · 칸 178,4 · 종장이의 방 · `data/maps/drowned_bells.json:1179`
+**벽에 새긴 가락** `tuning_verse` — 종교 DC 10 · 칸 178,4 · 종장이의 방 · `data/maps/drowned_bells.json:849`
 
 - 성공: 벽에 노래 구절이 새겨져 있고 줄마다 손때가 묻었습니다. 「새벽은 가장 작은 입으로 말하고, 한낮은 가장 큰 배로 웃는다. 저녁은 금이 가야 제 소리가 나고, 밤은 혀가 없다.」 이것은 종 넷을 치는 차례입니다. [gold]작은 종, 큰 종, 금 간 종, 추 없는 종[/gold]입니다.
 - 실패: 벽에 노래 구절이 새겨져 있습니다. 「새벽은 가장 작은 입으로 말하고, 한낮은 가장 큰 배로 웃는다. 저녁은 금이 가야 제 소리가 나고, 밤은 혀가 없다.」 네 줄이 전부이고, 무엇을 두고 한 말인지는 적혀 있지 않습니다.
 
-**책상 위의 편지** `hagen_letter` — 조사 DC 10 · 칸 187,8 · 종장이의 방 · `data/maps/drowned_bells.json:1199`
+**책상 위의 편지** `hagen_letter` — 조사 DC 10 · 칸 187,8 · 종장이의 방 · `data/maps/drowned_bells.json:869`
 
 - 성공: 책상 위에 봉투도 없는 편지가 놓여 있습니다. 「[letter]오다, 종이 멎지 않소. 소리가 닿은 아이들이 문간에서 느려지고 있소. 장정 쉰하나를 데리고 내려가 추를 떼겠소. 우리가 올라올 때까지 수문을 붙들어 주시오. 하겐.[/letter]」 뒷면에는 다른 글씨로 답장이 한 줄 적혀 있습니다. 「[whisper]미안해요.[/whisper]」 — 켜지는 태그 [`db_letter`](../10_World_State_and_Flags/flags_def.md#db_letter)
 - 실패: 하겐이라는 사람이 촌장 오다에게 쓴 편지인데, 젖어서 다 번지고 끝만 남았습니다. 「…올라올 때까지 수문을 붙들어 주시오.」 뒷면에는 다른 글씨로 한마디가 있습니다. 「미안해요.」 — 켜지는 태그 [`db_letter`](../10_World_State_and_Flags/flags_def.md#db_letter)
 
-**문패 더미** `nameplates` — 통찰 DC 10 · 칸 183,57 · (이름 없는 구역 `rope_room`) · `data/maps/drowned_bells.json:1339`
+**문패 더미** `nameplates` — 통찰 DC 10 · 칸 183,57 · (이름 없는 구역 `rope_room`) · `data/maps/drowned_bells.json:1009`
 
 - 성공: 물이 차오르는 동안 마을 사람들이 집마다 문패를 떼어 여기에 모아 두었습니다. 도망칠 시간에 이름을 옮긴 겁니다. 모두 쉰두 장이고, 맨 위는 「로트 — 하겐, 미레」입니다. — 켜지는 태그 [`db_nameplates`](../10_World_State_and_Flags/flags_def.md#db_nameplates)
 - 실패: 집집에서 떼어 온 문패가 쉰두 장 쌓여 있습니다. 버린 것치고는 가지런한데, 누가 왜 옮겼는지는 어디에도 적혀 있지 않습니다. — 켜지는 태그 [`db_nameplates`](../10_World_State_and_Flags/flags_def.md#db_nameplates)
 
-**공고문 초안** `ch_oda_draft` — 통찰 DC 10 · 칸 39,12 · 촌장 댁 · `data/maps/drowned_bells.json:1452`
+**공고문 초안** `ch_oda_draft` — 통찰 DC 10 · 칸 39,12 · 촌장 댁 · `data/maps/drowned_bells.json:1122`
 
 - 성공: 같은 공고문을 열한 번 고쳐 썼습니다. 처음 장에는 '바엘 둔이 닫았다'라고 되어 있고, 셋째 장부터 '망가뜨렸다'로 바뀝니다. 다섯째 장의 그 낱말만 종이가 찢어지도록 눌러 썼습니다.
 - 실패: 마을 공고문을 여러 번 고쳐 쓴 종이입니다. 귀퉁이가 그을렸습니다.
 
-**짜다 만 천** `ch_renna_loom` — 감지 DC 10 · 칸 49,12 · 베 짜는 집 · `data/maps/drowned_bells.json:1503`
+**짜다 만 천** `ch_renna_loom` — 감지 DC 10 · 칸 49,12 · 베 짜는 집 · `data/maps/drowned_bells.json:1173`
 
 - 성공: 물빛 천에 지붕들이 짜여 있습니다. 못 밑의 마을입니다. 집집마다 창문에 노란 실을 한 올씩 넣었는데, 한 집만 빠져 있습니다.
 - 실패: 푸른 천이 베틀에 반쯤 걸려 있습니다.
 
-**벽의 그물** `ch_net_knots` — 손재주 DC 10 · 칸 21,18 · 그물 집 · `data/maps/drowned_bells.json:1549`
+**벽의 그물** `ch_net_knots` — 손재주 DC 10 · 칸 21,18 · 그물 집 · `data/maps/drowned_bells.json:1219`
 
 - 성공: 매듭 묶은 손이 둘입니다. 하나는 왼손잡이였습니다. 왼손잡이의 매듭은 그물 가운데서 끊기고, 나머지는 다른 손이 끝까지 이어 묶었습니다.
 - 실패: 촘촘하게 묶은 그물입니다. 한 군데도 터지지 않았습니다.
 
-**진흙이 찬 솥** `ch_sunk_pot` — 조사 DC 10 · 칸 17,33 · 물에 잠겼던 집 0 · `data/maps/drowned_bells.json:1610`
+**진흙이 찬 솥** `ch_sunk_pot` — 조사 DC 10 · 칸 17,33 · 물에 잠겼던 집 0 · `data/maps/drowned_bells.json:1280`
 
 - 성공: 솥 안 진흙을 걷어 내자 숟가락이 다섯 나옵니다. 넷은 크고 하나는 작습니다.
 - 실패: 솥 안에 못 바닥 진흙이 굳어 있습니다.
 
-**벽에 난 줄** `ch_sunk_wall` — 자연 DC 10 · 칸 26,35 · 물에 잠겼던 집 1 · `data/maps/drowned_bells.json:1666`
+**벽에 난 줄** `ch_sunk_wall` — 자연 DC 10 · 칸 26,35 · 물에 잠겼던 집 1 · `data/maps/drowned_bells.json:1336`
 
 - 성공: 벽의 물자국이 세 줄입니다. 가장 낮은 줄에만 손톱 긁힌 자리가 있습니다. 물이 거기까지 찼을 때, 이 집에는 아직 움직이는 사람이 있었습니다.
 - 실패: 물이 빠지며 남긴 줄이 벽에 여럿 나 있습니다.
 
-**종이배** `ch_sunk_boat` — 통찰 DC 10 · 칸 32,48 · 물에 잠겼던 집 2 · `data/maps/drowned_bells.json:1713`
+**종이배** `ch_sunk_boat` — 통찰 DC 10 · 칸 32,48 · 물에 잠겼던 집 2 · `data/maps/drowned_bells.json:1383`
 
 - 성공: 아이의 손바닥에 종이배가 놓여 있습니다. 열다섯 해를 물속에 있었는데 젖지 않았습니다. 호박빛이 배까지 함께 감쌌습니다.
 - 실패: 아이가 무언가를 두 손에 받쳐 들고 있습니다.
 
-**바닥의 가락지** `ch_sunk_ring` — 통찰 DC 10 · 칸 47,50 · 물에 잠겼던 집 3 · `data/maps/drowned_bells.json:1775`
+**바닥의 가락지** `ch_sunk_ring` — 통찰 DC 10 · 칸 47,50 · 물에 잠겼던 집 3 · `data/maps/drowned_bells.json:1445`
 
 - 성공: 마주 선 두 사람 사이에 가락지가 떨어져 있습니다. 던진 것인지, 끼워 주려다 놓친 것인지는 알 수 없습니다. 둘의 표정은 양쪽 다 어울립니다.
 - 실패: 진흙 속에서 무언가 반짝입니다.
 
-**뒤집힌 침대** `ch_sunk_bed` — 운동 DC 10 · 칸 42,58 · 물에 잠겼던 집 4 · `data/maps/drowned_bells.json:1825`
+**뒤집힌 침대** `ch_sunk_bed` — 운동 DC 10 · 칸 42,58 · 물에 잠겼던 집 4 · `data/maps/drowned_bells.json:1495`
 
 - 성공: 침대를 들추자 나무 병정 하나와 짝 없는 양말 다섯이 나옵니다. 침대 밑은 어느 집이나 같습니다.
 - 실패: 침대가 진흙에 단단히 박혀 있습니다.
 
-**병 속의 편지** `ch_sunk_letter` — 역사 DC 10 · 칸 32,56 · 물에 잠겼던 집 5 · `data/maps/drowned_bells.json:1877`
+**병 속의 편지** `ch_sunk_letter` — 역사 DC 10 · 칸 32,56 · 물에 잠겼던 집 5 · `data/maps/drowned_bells.json:1547`
 
 - 성공: 「[letter]물이 들면 북쪽 언덕으로 갈 것. 나는 무릎이 아프니 기다리지 말 것. / 기다리면 혼난다.[/letter]」 병마개는 단단히 막혀 있습니다.
 - 실패: 진흙에 반쯤 묻힌 병 속에 종이가 있습니다.
@@ -456,23 +456,23 @@
 | `knell_a` | 장치 | 종 구덩이 | 140,10 | 판정 공연 DC 12<br>작동 → note {"en": "one of the drowned lies down", "ko": "물속의 사람이 자리에 눕습니다"} · vanish drowned_villager<br>내구 30 · AC 19 | `315` |
 | `knell_b` | 장치 | 종 구덩이 | 154,23 | 판정 공연 DC 12<br>작동 → note {"en": "one of the drowned lies down", "ko": "물속의 사람이 자리에 눕습니다"} · vanish drowned_villager<br>내구 30 · AC 19 | `333` |
 | `knell_c` | 장치 | 종 구덩이 | 157,12 | 판정 공연 DC 12<br>작동 → action founders_hammer · dim hagen_rote · note {"en": "Hagen's hands shake", "ko": "하겐의 손이 떨립니다"}<br>내구 30 · AC 19 | `351` |
-| `tune_cracked` | 장치 | 종장이의 방 | 179,3 | 작동 → 깃발 `db_vault_open` 켬(순서 3.0/4.0) · note {"en": "The four notes lock together. Somewhere below, a bolt slides back", "ko": "네 음이 맞물렸습니다. 아래층 어딘가에서 빗장 풀리는 소리가 들립니다"}<br>내구 30 · AC 19 | `1077` |
-| `tune_small` | 장치 | 종장이의 방 | 180,3 | 작동 → 깃발 `db_vault_open` 켬(순서 1.0/4.0) · note {"en": "The four notes lock together. Somewhere below, a bolt slides back", "ko": "네 음이 맞물렸습니다. 아래층 어딘가에서 빗장 풀리는 소리가 들립니다"}<br>내구 30 · AC 19 | `1102` |
-| `tune_mute` | 장치 | 종장이의 방 | 182,5 | 작동 → 깃발 `db_vault_open` 켬(순서 4.0/4.0) · note {"en": "The four notes lock together. Somewhere below, a bolt slides back", "ko": "네 음이 맞물렸습니다. 아래층 어딘가에서 빗장 풀리는 소리가 들립니다"}<br>내구 30 · AC 19 | `1127` |
-| `tune_great` | 장치 | 종장이의 방 | 183,3 | 작동 → 깃발 `db_vault_open` 켬(순서 2.0/4.0) · note {"en": "The four notes lock together. Somewhere below, a bolt slides back", "ko": "네 음이 맞물렸습니다. 아래층 어딘가에서 빗장 풀리는 소리가 들립니다"}<br>내구 30 · AC 19 | `1152` |
-| `vault_door` | 문(잠김) | (이름 없는 구역 `foundry_culvert`) | 184,32 | 잠김 DC 20<br>내구 40 · AC 19 | `1255` |
-| `founder_chest` | 상자·담긴 물건(잠김) | (이름 없는 구역 `foundry_culvert`) | 184,30 | 잠김 DC 0<br>안에 든 것: [종 가루](../07_Item_and_Equipment_Database/item_gear.md#bell_dust) ×2, [종장이의 앞치마](../07_Item_and_Equipment_Database/magic_armor.md#founders_apron) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×45<br>내구 12 · AC 15 | `1268` |
-| `pit_valve` | 장치 | (이름 없는 구역 `foundry_culvert`) | 179,31 | 작동 → 깃발 `db_pit_dry` 켬 · note {"en": "Water drains beneath your feet for a long while. The bell pit lies open", "ko": "발밑에서 물 빠지는 소리가 오래 이어집니다. 종 구덩이가 드러났습니다"}<br>내구 30 · AC 19 | `1279` |
-| `nave_crate` | 상자·담긴 물건 | (이름 없는 구역 `tower_nave`) | 15,42 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×9, [성수](../07_Item_and_Equipment_Database/item_gear.md#holy_water) ×1, [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) ×3<br>내구 8 · AC 15 | `1326` |
-| `belfry_rope` | 장치 | 물 위의 종루 | 211,3 | 작동 → 깃발 `db_tower_rung` 켬 · note {"en": "Wet footsteps climb the stairs", "ko": "젖은 발소리가 계단을 올라옵니다"}<br>내구 30 · AC 19 | `1374` |
-| `ringer_locker` | 상자·담긴 물건(잠김) | 물 위의 종루 | 216,9 | 잠김 DC 25<br>안에 든 것: [물막이 방패](../07_Item_and_Equipment_Database/magic_armor.md#floodgate_shield) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×40<br>내구 12 · AC 15 | `1391` |
-| `db_oda_chest` | 상자·담긴 물건(잠김) | 촌장 댁 | 40,11 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×40<br>내구 12 · AC 15 | `1439` |
-| `db_renna_basket` | 상자·담긴 물건 | 베 짜는 집 | 52,12 | 안에 든 것: [베이글](../07_Item_and_Equipment_Database/item_food.md#bagel) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×12<br>내구 12 · AC 15 | `1500` |
-| `db_sunk_box_0` | 상자·담긴 물건 | 물에 잠겼던 집 0 | 17,34 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×18<br>내구 12 · AC 15 | `1607` |
-| `db_sunk_box_1` | 상자·담긴 물건(잠김) | 물에 잠겼던 집 1 | 30,35 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×26, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>내구 12 · AC 15 | `1653` |
-| `db_sunk_box_2` | 상자·담긴 물건 | 물에 잠겼던 집 2 | 35,47 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×7<br>내구 12 · AC 15 | `1710` |
-| `db_sunk_box_3` | 상자·담긴 물건(잠김) | 물에 잠겼던 집 3 | 49,48 | 잠김 DC 10<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×33<br>내구 12 · AC 15 | `1762` |
-| `db_sunk_box_5` | 상자·담긴 물건 | 물에 잠겼던 집 5 | 32,56 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×15<br>내구 12 · AC 15 | `1874` |
+| `tune_cracked` | 장치 | 종장이의 방 | 179,3 | 작동 → 깃발 `db_vault_open` 켬(순서 3.0/4.0) · note {"en": "The four notes lock together. Somewhere below, a bolt slides back", "ko": "네 음이 맞물렸습니다. 아래층 어딘가에서 빗장 풀리는 소리가 들립니다"}<br>내구 30 · AC 19 | `747` |
+| `tune_small` | 장치 | 종장이의 방 | 180,3 | 작동 → 깃발 `db_vault_open` 켬(순서 1.0/4.0) · note {"en": "The four notes lock together. Somewhere below, a bolt slides back", "ko": "네 음이 맞물렸습니다. 아래층 어딘가에서 빗장 풀리는 소리가 들립니다"}<br>내구 30 · AC 19 | `772` |
+| `tune_mute` | 장치 | 종장이의 방 | 182,5 | 작동 → 깃발 `db_vault_open` 켬(순서 4.0/4.0) · note {"en": "The four notes lock together. Somewhere below, a bolt slides back", "ko": "네 음이 맞물렸습니다. 아래층 어딘가에서 빗장 풀리는 소리가 들립니다"}<br>내구 30 · AC 19 | `797` |
+| `tune_great` | 장치 | 종장이의 방 | 183,3 | 작동 → 깃발 `db_vault_open` 켬(순서 2.0/4.0) · note {"en": "The four notes lock together. Somewhere below, a bolt slides back", "ko": "네 음이 맞물렸습니다. 아래층 어딘가에서 빗장 풀리는 소리가 들립니다"}<br>내구 30 · AC 19 | `822` |
+| `vault_door` | 문(잠김) | (이름 없는 구역 `foundry_culvert`) | 184,32 | 잠김 DC 20<br>내구 40 · AC 19 | `925` |
+| `founder_chest` | 상자·담긴 물건(잠김) | (이름 없는 구역 `foundry_culvert`) | 184,30 | 잠김 DC 0<br>안에 든 것: [종 가루](../07_Item_and_Equipment_Database/item_gear.md#bell_dust) ×2, [종장이의 앞치마](../07_Item_and_Equipment_Database/magic_armor.md#founders_apron) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×45<br>내구 12 · AC 15 | `938` |
+| `pit_valve` | 장치 | (이름 없는 구역 `foundry_culvert`) | 179,31 | 작동 → 깃발 `db_pit_dry` 켬 · note {"en": "Water drains beneath your feet for a long while. The bell pit lies open", "ko": "발밑에서 물 빠지는 소리가 오래 이어집니다. 종 구덩이가 드러났습니다"}<br>내구 30 · AC 19 | `949` |
+| `nave_crate` | 상자·담긴 물건 | (이름 없는 구역 `tower_nave`) | 15,42 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×9, [성수](../07_Item_and_Equipment_Database/item_gear.md#holy_water) ×1, [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) ×3<br>내구 8 · AC 15 | `996` |
+| `belfry_rope` | 장치 | 물 위의 종루 | 211,3 | 작동 → 깃발 `db_tower_rung` 켬 · note {"en": "Wet footsteps climb the stairs", "ko": "젖은 발소리가 계단을 올라옵니다"}<br>내구 30 · AC 19 | `1044` |
+| `ringer_locker` | 상자·담긴 물건(잠김) | 물 위의 종루 | 216,9 | 잠김 DC 25<br>안에 든 것: [물막이 방패](../07_Item_and_Equipment_Database/magic_armor.md#floodgate_shield) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×40<br>내구 12 · AC 15 | `1061` |
+| `db_oda_chest` | 상자·담긴 물건(잠김) | 촌장 댁 | 40,11 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×40<br>내구 12 · AC 15 | `1109` |
+| `db_renna_basket` | 상자·담긴 물건 | 베 짜는 집 | 52,12 | 안에 든 것: [베이글](../07_Item_and_Equipment_Database/item_food.md#bagel) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×12<br>내구 12 · AC 15 | `1170` |
+| `db_sunk_box_0` | 상자·담긴 물건 | 물에 잠겼던 집 0 | 17,34 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×18<br>내구 12 · AC 15 | `1277` |
+| `db_sunk_box_1` | 상자·담긴 물건(잠김) | 물에 잠겼던 집 1 | 30,35 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×26, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>내구 12 · AC 15 | `1323` |
+| `db_sunk_box_2` | 상자·담긴 물건 | 물에 잠겼던 집 2 | 35,47 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×7<br>내구 12 · AC 15 | `1380` |
+| `db_sunk_box_3` | 상자·담긴 물건(잠김) | 물에 잠겼던 집 3 | 49,48 | 잠김 DC 10<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×33<br>내구 12 · AC 15 | `1432` |
+| `db_sunk_box_5` | 상자·담긴 물건 | 물에 잠겼던 집 5 | 32,56 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×15<br>내구 12 · AC 15 | `1544` |
 
 ## 층·굴·지름길
 

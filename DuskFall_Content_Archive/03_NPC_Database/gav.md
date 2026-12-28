@@ -25,7 +25,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 무너진 아랫계단 | 38,50 | `gav` | 중립 | 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) | [nh_gav](../04_Dialogue_Database/nh_gav.md) | `data/maps/noonhold.json:181` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 무너진 아랫계단 | 38,50 | `gav` | 중립 | 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`) | [nh_gav](../04_Dialogue_Database/nh_gav.md) | `data/maps/noonhold.json:38` |
 
 겉모습: 인형 설정 `{"accent": "#f0e0a8", "accent2": "#a8742a", "armor": "chain_shirt", "hair": "#2e241c", "hair_style": "hair_short", "outfit_parts": ["stole"], "skin": "#a87850", "tunic": "#d8c48a", "weapon": "spear"}` · 그림 `res://assets/actors/monsters/coffin_bearer.webp`
 

@@ -20,8 +20,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 순례자 처마 | 46,67 | `yol_eaves` | 중립 | `nh_yol_free` 그리고 꺼짐(`dead_yol_harn`) | [nh_yol](../04_Dialogue_Database/nh_yol.md) | `data/maps/noonhold.json:91` |
-| [한낮 수도원](../02_World_and_Maps/noonhold.md) | (이름 없는 구역 `noon_dorm`) > 수사 숙사 | 182,9 | `yol_cell` | 중립 | 꺼짐(`nh_yol_free`) 그리고 꺼짐(`nh_yol_burned`) 그리고 꺼짐(`dead_yol_harn`) | [nh_yol](../04_Dialogue_Database/nh_yol.md) | `data/maps/noonhold.json:130` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 순례자 처마 | 46,67 | `yol_eaves` | 중립 | `nh_yol_free` 그리고 꺼짐(`dead_yol_harn`) | [nh_yol](../04_Dialogue_Database/nh_yol.md) | `data/maps/noonhold.json:31` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md) | (이름 없는 구역 `noon_dorm`) > 수사 숙사 | 182,9 | `yol_cell` | 중립 | 꺼짐(`nh_yol_free`) 그리고 꺼짐(`nh_yol_burned`) 그리고 꺼짐(`dead_yol_harn`) | [nh_yol](../04_Dialogue_Database/nh_yol.md) | `data/maps/noonhold.json:34` |
 
 겉모습: 인형 설정 `{"hair": "#2e241c", "hair_style": "hair_short", "skin": "#b88860", "tunic": "#5a6a7a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

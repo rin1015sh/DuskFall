@@ -38,7 +38,7 @@
 
 ### 바위 협로
 
-`ambush` · 구역 · `data/maps/ember_road.json:874`
+`ambush` · 구역 · `data/maps/ember_road.json:641`
 
 - 사람: [사이라 벨](../03_NPC_Database/sayra.md)
 - 적: 재망토 기사 ×4
@@ -49,7 +49,7 @@
 
 ### 불탄 마차 행렬
 
-`wreck` · 구역 · `data/maps/ember_road.json:875`
+`wreck` · 구역 · `data/maps/ember_road.json:642`
 
 - 적: 늘어진 그림자 ×4
 - 살펴볼 것: 불탄 문서함(조사 DC 12), 벼랑에 걸린 마차(조사 DC 10)
@@ -59,7 +59,7 @@
 
 ### 늑대 굴
 
-`wolf_den` · 구역 · `data/maps/ember_road.json:876`
+`wolf_den` · 구역 · `data/maps/ember_road.json:643`
 
 - 적: 다이어 울프 ×1; 늑대 ×3
 - 살펴볼 것: 새끼 늑대(동물 조련 DC 10), 돌무더기 밑(감지 DC 15), 갉힌 뼈(생존 DC 12)
@@ -70,14 +70,14 @@
 
 ### 마차 떨어진 골
 
-`gorge` · 구역 · `data/maps/ember_road.json:877`
+`gorge` · 구역 · `data/maps/ember_road.json:644`
 
 - 물체·장치: 상자·담긴 물건(잠김) 1개(`gorge_strongbox`)
 - 드나드는 길: 마차 밧줄을 타고 협곡으로; 바위 틈으로 내려가기; 바위 다리 밑으로 지나가기
 
 ### 재가 스민 굴
 
-`wolf_tunnel` · 층·지하·굴 · 어두움 · `data/maps/ember_road.json:878`
+`wolf_tunnel` · 층·지하·굴 · 어두움 · `data/maps/ember_road.json:645`
 
 - 살펴볼 것: 한 방향으로 난 발자국(생존 DC 12)
 - 물체·장치: 상자·담긴 물건 1개(`burrow_pack`)
@@ -85,7 +85,7 @@
 
 ### 외딴 바위 섬
 
-`stone_span` · 구역 · `data/maps/ember_road.json:879`
+`stone_span` · 구역 · `data/maps/ember_road.json:646`
 
 - 살펴볼 것: 허물어진 망루(조사 DC 10)
 - 물체·장치: 상자·담긴 물건 1개(`stack_crate`)
@@ -142,82 +142,82 @@
 
 ## 살펴보기
 
-**불탄 문서함** `wreck_chest` — 조사 DC 12 · 칸 71,24 · 불탄 마차 행렬 · `data/maps/ember_road.json:1015`
+**불탄 문서함** `wreck_chest` — 조사 DC 12 · 칸 71,24 · 불탄 마차 행렬 · `data/maps/ember_road.json:782`
 
 - 성공: 불탄 문서함에서 글씨가 남은 종이 한 장이 나옵니다. 「[letter]…해의 길 계산, 제7항. 기울기 0.0037. 일곱 점에서 묶을 것. 서명: I. M.[/letter]」 — 켜지는 태그 [`wreck_calc_found`](../10_World_State_and_Flags/flags_wxyz.md#wreck_calc_found)
 - 실패: 문서함의 종이는 대부분 재가 됐습니다. 숫자 몇 개와 'I.'로 시작하는 서명만 겨우 알아볼 수 있습니다. — 켜지는 태그 [`wreck_calc_found`](../10_World_State_and_Flags/flags_wxyz.md#wreck_calc_found)
 
-**재망토 가방** `ashcloak_orders` — 조사 DC 8 · 칸 44,30 · 바위 협로 · `data/maps/ember_road.json:1037`
+**재망토 가방** `ashcloak_orders` — 조사 DC 8 · 칸 44,30 · 바위 협로 · `data/maps/ember_road.json:804`
 
 - 성공: 가방에서 명령서가 나옵니다. 「[letter]낙인자는 [red]보는 즉시.[/red] 말을 섞지 말 것. 그들은 자기가 무엇인지 모른다 — 그래서 위험하다. 왕은 다시 고르고 있다. — 마로크 엘스[/letter]」 함께 든 일지에는 이렇게 적혀 있습니다. 「베스페론. 오늘도 그 이름을 쓰지 않으려고 '왕'이라고 썼다.」 — 켜지는 태그 [`knows_vesperon_name`](../10_World_State_and_Flags/flags_klmn.md#knows_vesperon_name)
 - 실패: 마로크 엘스가 서명한 명령서에 「낙인자는 보는 즉시.」라고 적혀 있습니다. 함께 든 일지는 반쯤 탔는데, 이름 하나를 자꾸 피해서 쓴 것 같습니다.
 
-**새끼 늑대** `amber_pup` — 동물 조련 DC 10 · 칸 9,23 · 늑대 굴 · `data/maps/ember_road.json:1058`
+**새끼 늑대** `amber_pup` — 동물 조련 DC 10 · 칸 9,23 · 늑대 굴 · `data/maps/ember_road.json:825`
 
 - 성공: 새끼 늑대의 눈이 호박빛입니다. 울지도 않는데 숨은 쉬고 있습니다. 해가 지는 것처럼 아주 느리게 쉽니다.
 - 실패: 새끼 늑대입니다. 당신이 손을 내밀어도 피하지 않는데, 눈을 한 번 깜빡이는 데 이상할 만큼 시간이 걸립니다.
 
-**길 위의 발자국** `ambush_tracks` — 생존 DC 12 · 칸 30,52 · 구역 밖 · `data/maps/ember_road.json:1072`
+**길 위의 발자국** `ambush_tracks` — 생존 DC 12 · 칸 30,52 · 구역 밖 · `data/maps/ember_road.json:839`
 
 - 성공: 장화 다섯 켤레가 길을 벗어나 양쪽 바위로 올라갔습니다. 그중 하나는 가벼운 사람인데 큰 바위 쪽으로 갔군요. 활시위에 먹이는 밀랍 냄새가 납니다.
 - 실패: 수레 자국 위로 발자국이 어지럽게 찍혀 있습니다. 그중 몇은 길 한가운데서 뚝 끊깁니다.
 
-**괴어 둔 바위** `nw_boulder_look` — 조사 DC 10 · 칸 26,38 · 바위 협로 · `data/maps/ember_road.json:1087`
+**괴어 둔 바위** `nw_boulder_look` — 조사 DC 10 · 칸 26,38 · 바위 협로 · `data/maps/ember_road.json:854`
 
 - 성공: 이 바위는 쐐기 하나로 버티고 있습니다. 쐐기를 부수면 동쪽 바위 턱을 지나 그 아래 길까지 굴러갈 겁니다.
 - 실패: 바위가 금방이라도 구를 것 같은데 구르지 않습니다. 밑이 그늘져서 무엇이 받치고 있는지는 보이지 않습니다.
 
-**괴어 둔 바위** `se_boulder_look` — 조사 DC 10 · 칸 54,46 · 바위 협로 · `data/maps/ember_road.json:1107`
+**괴어 둔 바위** `se_boulder_look` — 조사 DC 10 · 칸 54,46 · 바위 협로 · `data/maps/ember_road.json:874`
 
 - 성공: 누군가 일부러 괴어 둔 바위입니다. 쐐기를 치우면 서쪽 바위 턱 위를 쓸고 지나갈 겁니다.
 - 실패: 둥근 바위 하나가 길 위쪽에 얹혀 있고, 둘레의 흙이 파헤쳐져 있습니다.
 
-**돌무더기 밑** `hill_cache` — 감지 DC 15 · 칸 24,33 · 늑대 굴 · `data/maps/ember_road.json:1117`
+**돌무더기 밑** `hill_cache` — 감지 DC 15 · 칸 24,33 · 늑대 굴 · `data/maps/ember_road.json:884`
 
 - 성공: 돌 밑에서 기름 먹인 천 꾸러미가 나옵니다. 누군가 피난길에 숨겨 두고, 찾으러 오지 않았습니다. — 얻는 것 [연금술사의 불](../07_Item_and_Equipment_Database/item_gear.md#alchemists_fire), [연금술사의 불](../07_Item_and_Equipment_Database/item_gear.md#alchemists_fire), [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing)
 - 실패: 돌무더기가 하나 있습니다. 길 표시로 쌓은 것치고는 낮고, 무덤이라고 하기에는 작습니다.
 
-**엎어진 전령** `dead_courier` — 조사 DC 12 · 칸 56,36 · 구역 밖 · `data/maps/ember_road.json:1130`
+**엎어진 전령** `dead_courier` — 조사 DC 12 · 칸 56,36 · 구역 밖 · `data/maps/ember_road.json:897`
 
 - 성공: 전령 한 사람이 재에 반쯤 묻혀 있습니다. 가방 속 편지는 다 타 버렸지만, 허리띠에 찬 주머니는 멀쩡합니다. — 얻는 것 [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing), [주문 두루마리: 축복](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_bless)
 - 실패: 누군가 재에 반쯤 묻혀 있고, 타 버린 가방에서는 종이 재가 날립니다. 냄새가 지독해서 더 뒤질 수가 없습니다.
 
-**길가 사당** `roadside_shrine` — 종교 DC 10 · 칸 19,66 · 구역 밖 · `data/maps/ember_road.json:1151`
+**길가 사당** `roadside_shrine` — 종교 DC 10 · 칸 19,66 · 구역 밖 · `data/maps/ember_road.json:918`
 
 - 성공: 해 질 녘에게 바친 작은 사당인데, 누군가 오늘도 초를 새로 갈아 놓았습니다. 이 길에 아직 사람이 다닌다는 뜻이지요.
 - 실패: 해 질 녘에게 바친 작은 사당입니다. 버려진 길가에 있는 것치고는 어쩐지 깨끗하군요.
 
-**갉힌 뼈** `den_bones` — 생존 DC 12 · 칸 19,30 · 늑대 굴 · `data/maps/ember_road.json:1166`
+**갉힌 뼈** `den_bones` — 생존 DC 12 · 칸 19,30 · 늑대 굴 · `data/maps/ember_road.json:933`
 
 - 성공: 사람 뼈인가 했는데 소와 사슴의 뼈입니다. 이 늑대들은 사람을 피해 온 겁니다. 굴 안쪽에는 새끼들이 있습니다.
 - 실패: 뼈가 수북이 쌓였고 이빨 자국이 깊은데, 무엇의 뼈인지는 가려내지 못하겠습니다. 굴 안쪽에서 가느다란 숨소리가 들립니다.
 
-**한 방향으로 난 발자국** `burrow_marks` — 생존 DC 12 · 칸 147,11 · 재가 스민 굴 · `data/maps/ember_road.json:1186`
+**한 방향으로 난 발자국** `burrow_marks` — 생존 DC 12 · 칸 147,11 · 재가 스민 굴 · `data/maps/ember_road.json:953`
 
 - 성공: 늑대 발자국이 모두 서쪽으로만 나 있습니다. 불이 산을 타던 밤에 난 자국입니다. 앞발 자국 사이로 새끼를 물고 간 침 자국이 점점이 떨어져 있습니다.
 - 실패: 발자국이 서로 밟고 밟혀 있는 것을 보니 여러 마리가 한꺼번에 지나갔습니다. 무엇이 그렇게 급했는지는 흙만 봐서는 모르겠군요.
 
-**벼랑에 걸린 마차** `hanging_wagon` — 조사 DC 10 · 칸 68,32 · 불탄 마차 행렬 · `data/maps/ember_road.json:1206`
+**벼랑에 걸린 마차** `hanging_wagon` — 조사 DC 10 · 칸 68,32 · 불탄 마차 행렬 · `data/maps/ember_road.json:973`
 
 - 성공: 밧줄 두 가닥이 십오 년째 마차를 붙들고 있습니다. 짐칸에는 이름표가 달린 신발이 가지런히 놓여 있네요. 아이 것이 넷이고, 어른 것이 하나입니다.
 - 실패: 마차가 벼랑 밖으로 반쯤 나가 있습니다. 당신이 다가설 때마다 밧줄이 삐걱거려서, 짐칸은 들여다보지 못했습니다.
 
-**해를 새긴 이정표** `noon_milestone` — 종교 DC 9 · 칸 59,12 · 구역 밖 · `data/maps/ember_road.json:1226`
+**해를 새긴 이정표** `noon_milestone` — 종교 DC 9 · 칸 59,12 · 구역 밖 · `data/maps/ember_road.json:993`
 
 - 성공: 이정표에 「한낮 수도원 — 천 계단. 브란의 집에는 저녁이 없다.」라고 적혀 있고, 밑에 새로 판 글이 있습니다. 「손등에 표식 든 이는 올라오라. 정오가 태워 준다.」 그 밑에는 누가 숯으로 서툴게 써 놓았습니다. 「내려온 사람 못 봄.」 — 켜지는 태그 [`nh_heard_road`](../10_World_State_and_Flags/flags_klmn.md#nh_heard_road)
 - 실패: 해를 새긴 이정표에 「한낮 수도원 — 천 계단」이라고 적혀 있습니다. 그 밑은 끌 자국과 숯 글씨가 겹쳐서 둘 다 알아볼 수가 없습니다.
 
-**숯 부스러기가 떨어진 길** `charcoal_track_sign` — 생존 DC 9 · 칸 29,30 · 바위 협로 · `data/maps/ember_road.json:1247`
+**숯 부스러기가 떨어진 길** `charcoal_track_sign` — 생존 DC 9 · 칸 29,30 · 바위 협로 · `data/maps/ember_road.json:1014`
 
 - 성공: 북쪽으로 난 길에 숯 부스러기가 떨어져 있습니다. 숯을 실은 썰매가 여러 번 [b]북쪽으로[/b] 갔습니다. 돌아온 자국에는 숯이 없는데도 더 깊습니다. 그 옆에 맨발 자국이 몇 번 내렸다 탔습니다. — 켜지는 태그 [`cw_sled_seen`](../10_World_State_and_Flags/flags_abc.md#cw_sled_seen)
 - 실패: 북쪽으로 난 길에 숯 부스러기가 떨어져 있습니다. 저 너머 나무들 위로 연기 네 줄기가 보입니다. 하나는 아주 가늡니다.
 
-**허물어진 망루** `stack_tower_marks` — 조사 DC 10 · 칸 82,61 · 외딴 바위 섬 · `data/maps/ember_road.json:1268`
+**허물어진 망루** `stack_tower_marks` — 조사 DC 10 · 칸 82,61 · 외딴 바위 섬 · `data/maps/ember_road.json:1035`
 
 - 성공: 안벽에 날짜를 센 금이 칠십 줄 넘게 그어져 있습니다. 마지막 줄 옆에 「아직 아무도 안 옴」이라고 적혀 있습니다.
 - 실패: 안벽에 금이 빽빽하게 그어져 있습니다.
 
-**다리 앞 바퀴 자국** `span_ruts` — 생존 DC 11 · 칸 89,13 · 구역 밖 · `data/maps/ember_road.json:1280`
+**다리 앞 바퀴 자국** `span_ruts` — 생존 DC 11 · 칸 89,13 · 구역 밖 · `data/maps/ember_road.json:1047`
 
 - 성공: 깊은 바퀴 자국이 돌다리 앞에서 모두 되돌아섰습니다. 건너간 마차는 한 대도 없습니다.
 - 실패: 바퀴 자국이 어지럽게 얽혀 있습니다.
@@ -226,25 +226,25 @@
 
 | id | 종류 | 자리 | 칸 | 내용 | 원본 |
 |---|---|---|---|---|---|
-| `ashcloak_satchel` | 상자·담긴 물건 | 바위 협로 | 43,31 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×25, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>내구 4 · AC 10 | `882` |
-| `isern_lamp_oil` | 쏟아지는 통 | 불탄 마차 행렬 | 61,30 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 15 | `883` |
-| `oil_barrel` | 쏟아지는 통 | 바위 협로 | 40,46 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 15 | `884` |
-| `den_hoard` | 상자·담긴 물건 | 늑대 굴 | 7,26 | 안에 든 것: [보호의 망토](../07_Item_and_Equipment_Database/magic_accessories.md#cloak_of_protection) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×35<br>내구 4 · AC 10 | `885` |
-| `wagon_strongbox` | 상자·담긴 물건(잠김) | 불탄 마차 행렬 | 66,31 | 잠김 DC 10<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×60, [주문 두루마리: 상처 치료](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_cure_wounds) ×1<br>내구 12 · AC 15 | `888` |
-| `ridge_cache` | 상자·담긴 물건 | 구역 밖 | 50,62 | 안에 든 것: [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) ×2, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>내구 8 · AC 15 | `898` |
-| `wayside_supplies` | 상자·담긴 물건 | 구역 밖 | 24,61 | 안에 든 것: [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) ×2<br>내구 8 · AC 15 | `899` |
-| `nw_boulder` | 굴릴 수 있는 바위 | 바위 협로 | 27,39 | 굴리면 3d6 bludgeoning(내성 민첩 DC 13, 최대 14칸)<br>내구 60 · AC 17 | `901` |
-| `nw_wedge` | 부수면 일이 생기는 물체 | 바위 협로 | 27,40 | 부수면 → 굴러가는 바위 nw_boulder<br>내구 6 · AC 12 | `910` |
-| `se_boulder` | 굴릴 수 있는 바위 | 바위 협로 | 53,44 | 굴리면 3d6 bludgeoning(내성 민첩 DC 13, 최대 14칸)<br>내구 60 · AC 17 | `912` |
-| `se_wedge` | 부수면 일이 생기는 물체 | 바위 협로 | 53,45 | 부수면 → 굴러가는 바위 se_boulder<br>내구 6 · AC 12 | `921` |
-| `ambush_keg` | 터지는 물체 | 바위 협로 | 44,36 | 부서지면 반경 2칸 3d6 fire(DC 13) — 화약통이 터졌다<br>쏟아지는 표면: 화염 반경 1칸<br>내구 3 · AC 13 | `923` |
-| `wayside_water` | 쏟아지는 통 | 구역 밖 | 22,62 | 쏟아지는 표면: 물 반경 1칸<br>내구 4 · AC 15 | `933` |
-| `wreck_water` | 쏟아지는 통 | 불탄 마차 행렬 | 63,26 | 쏟아지는 표면: 물 반경 1칸<br>내구 4 · AC 15 | `934` |
-| `ledge_lookout_kit` | 상자·담긴 물건 | 바위 협로 | 36,35 | 안에 든 것: [불의 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_fire) ×3, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×18<br>정해진 전리품: [흔들림 없는 시위 장갑](../07_Item_and_Equipment_Database/magic_accessories.md#gloves_of_the_steady_draw)<br>내구 12 · AC 15 | `936` |
-| `wreck_spill` | 상자·담긴 물건 | 불탄 마차 행렬 | 72,28 | 안에 든 것: [말린 소시지 꿰미](../07_Item_and_Equipment_Database/item_food.md#dried_sausage_links) ×1, [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) ×2<br>내구 4 · AC 10 | `946` |
-| `burrow_pack` | 상자·담긴 물건 | 재가 스민 굴 | 156,18 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×22, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>내구 8 · AC 15 | `947` |
-| `gorge_strongbox` | 상자·담긴 물건(잠김) | 마차 떨어진 골 | 70,40 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×70, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>정해진 전리품: [도약꾼의 반지](../07_Item_and_Equipment_Database/magic_accessories.md#leapers_ring)<br>내구 12 · AC 15 | `950` |
-| `stack_crate` | 상자·담긴 물건 | 외딴 바위 섬 | 78,62 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×28, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>내구 8 · AC 15 | `960` |
+| `ashcloak_satchel` | 상자·담긴 물건 | 바위 협로 | 43,31 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×25, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>내구 4 · AC 10 | `649` |
+| `isern_lamp_oil` | 쏟아지는 통 | 불탄 마차 행렬 | 61,30 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 15 | `650` |
+| `oil_barrel` | 쏟아지는 통 | 바위 협로 | 40,46 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 15 | `651` |
+| `den_hoard` | 상자·담긴 물건 | 늑대 굴 | 7,26 | 안에 든 것: [보호의 망토](../07_Item_and_Equipment_Database/magic_accessories.md#cloak_of_protection) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×35<br>내구 4 · AC 10 | `652` |
+| `wagon_strongbox` | 상자·담긴 물건(잠김) | 불탄 마차 행렬 | 66,31 | 잠김 DC 10<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×60, [주문 두루마리: 상처 치료](../07_Item_and_Equipment_Database/item_scroll.md#spell_scroll_cure_wounds) ×1<br>내구 12 · AC 15 | `655` |
+| `ridge_cache` | 상자·담긴 물건 | 구역 밖 | 50,62 | 안에 든 것: [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) ×2, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>내구 8 · AC 15 | `665` |
+| `wayside_supplies` | 상자·담긴 물건 | 구역 밖 | 24,61 | 안에 든 것: [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) ×2<br>내구 8 · AC 15 | `666` |
+| `nw_boulder` | 굴릴 수 있는 바위 | 바위 협로 | 27,39 | 굴리면 3d6 bludgeoning(내성 민첩 DC 13, 최대 14칸)<br>내구 60 · AC 17 | `668` |
+| `nw_wedge` | 부수면 일이 생기는 물체 | 바위 협로 | 27,40 | 부수면 → 굴러가는 바위 nw_boulder<br>내구 6 · AC 12 | `677` |
+| `se_boulder` | 굴릴 수 있는 바위 | 바위 협로 | 53,44 | 굴리면 3d6 bludgeoning(내성 민첩 DC 13, 최대 14칸)<br>내구 60 · AC 17 | `679` |
+| `se_wedge` | 부수면 일이 생기는 물체 | 바위 협로 | 53,45 | 부수면 → 굴러가는 바위 se_boulder<br>내구 6 · AC 12 | `688` |
+| `ambush_keg` | 터지는 물체 | 바위 협로 | 44,36 | 부서지면 반경 2칸 3d6 fire(DC 13) — 화약통이 터졌다<br>쏟아지는 표면: 화염 반경 1칸<br>내구 3 · AC 13 | `690` |
+| `wayside_water` | 쏟아지는 통 | 구역 밖 | 22,62 | 쏟아지는 표면: 물 반경 1칸<br>내구 4 · AC 15 | `700` |
+| `wreck_water` | 쏟아지는 통 | 불탄 마차 행렬 | 63,26 | 쏟아지는 표면: 물 반경 1칸<br>내구 4 · AC 15 | `701` |
+| `ledge_lookout_kit` | 상자·담긴 물건 | 바위 협로 | 36,35 | 안에 든 것: [불의 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_fire) ×3, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×18<br>정해진 전리품: [흔들림 없는 시위 장갑](../07_Item_and_Equipment_Database/magic_accessories.md#gloves_of_the_steady_draw)<br>내구 12 · AC 15 | `703` |
+| `wreck_spill` | 상자·담긴 물건 | 불탄 마차 행렬 | 72,28 | 안에 든 것: [말린 소시지 꿰미](../07_Item_and_Equipment_Database/item_food.md#dried_sausage_links) ×1, [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) ×2<br>내구 4 · AC 10 | `713` |
+| `burrow_pack` | 상자·담긴 물건 | 재가 스민 굴 | 156,18 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×22, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>내구 8 · AC 15 | `714` |
+| `gorge_strongbox` | 상자·담긴 물건(잠김) | 마차 떨어진 골 | 70,40 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×70, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>정해진 전리품: [도약꾼의 반지](../07_Item_and_Equipment_Database/magic_accessories.md#leapers_ring)<br>내구 12 · AC 15 | `717` |
+| `stack_crate` | 상자·담긴 물건 | 외딴 바위 섬 | 78,62 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×28, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>내구 8 · AC 15 | `727` |
 
 ## 층·굴·지름길
 

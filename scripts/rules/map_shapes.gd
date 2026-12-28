@@ -38,6 +38,7 @@ extends RefCounted
 const MapStamps := preload("res://scripts/rules/map_stamps.gd")
 const MapTerrain := preload("res://scripts/rules/map_terrain.gd")
 const HousePlans := preload("res://scripts/rules/house_plans.gd")
+const CaveLid = preload("res://scripts/rules/cave_lid.gd")
 const RampartCells := preload("res://scripts/rules/rampart_cells.gd")
 const LIGHT := {"bright": 2, "dim": 1, "dark": 0}
 const DEFAULT_MATERIAL := "stone"
@@ -112,6 +113,7 @@ static func _bake(map: Dictionary, presets: Dictionary) -> Dictionary:
 				_layer_mask(t, layer)
 			"scatter":
 				_layer_scatter(t, layer, li, map)
+	CaveLid.apply(t, map)
 	_apply_stamps(t, map, presets, false)
 	return t
 

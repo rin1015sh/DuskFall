@@ -89,8 +89,8 @@ flowchart TD
 
 **대화 태그 `db_letter`**
 
-- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 책상 위의 편지 `hagen_letter` (살펴보기 성공) · `data/maps/drowned_bells.json:1199`
-- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 책상 위의 편지 `hagen_letter` (살펴보기 실패) · `data/maps/drowned_bells.json:1199`
+- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 책상 위의 편지 `hagen_letter` (살펴보기 성공) · `data/maps/drowned_bells.json:869`
+- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 책상 위의 편지 `hagen_letter` (살펴보기 실패) · `data/maps/drowned_bells.json:869`
 
 **`db_renna_witness`**
 
@@ -151,8 +151,8 @@ flowchart TD
 
 조건: 대화 태그 `db_letter`
 
-- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 책상 위의 편지 `hagen_letter` (살펴보기 성공) → [`db_letter`](../10_World_State_and_Flags/flags_def.md#db_letter) · `data/maps/drowned_bells.json:1199`
-- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 책상 위의 편지 `hagen_letter` (살펴보기 실패) → [`db_letter`](../10_World_State_and_Flags/flags_def.md#db_letter) · `data/maps/drowned_bells.json:1199`
+- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 책상 위의 편지 `hagen_letter` (살펴보기 성공) → [`db_letter`](../10_World_State_and_Flags/flags_def.md#db_letter) · `data/maps/drowned_bells.json:869`
+- [종골](../02_World_and_Maps/drowned_bells.md) 살펴보기 책상 위의 편지 `hagen_letter` (살펴보기 실패) → [`db_letter`](../10_World_State_and_Flags/flags_def.md#db_letter) · `data/maps/drowned_bells.json:869`
 
 ### confessed — 완료
 

@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [사냥꾼 게르트](../03_NPC_Database/nh_gert.md)에게 말 걸기(칸 50,69) | 꺼짐(`nh_mirrors_bright`) 그리고 꺼짐(`dead_nh_gert`) | `data/maps/noonhold.json:39` |
-| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [사냥꾼 게르트](../03_NPC_Database/nh_gert.md)에게 말 걸기(칸 50,69) | `nh_mirrors_bright` 그리고 (`nh_mirrors_dark` 또는 `nh_mirror_broken`) 그리고 꺼짐(`dead_nh_gert`) | `data/maps/noonhold.json:52` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [사냥꾼 게르트](../03_NPC_Database/nh_gert.md)에게 말 걸기(칸 50,69) | 꺼짐(`nh_mirrors_bright`) 그리고 꺼짐(`dead_nh_gert`) | `data/maps/noonhold.json:27` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [사냥꾼 게르트](../03_NPC_Database/nh_gert.md)에게 말 걸기(칸 50,69) | `nh_mirrors_bright` 그리고 (`nh_mirrors_dark` 또는 `nh_mirror_broken`) 그리고 꺼짐(`dead_nh_gert`) | `data/maps/noonhold.json:28` |
 
 ## 시작 노드
 

@@ -108,7 +108,7 @@
 - [torvan_graves](../../04_Dialogue_Database/torvan_graves.md): 9번 「일어나. 죽은 놈들은 어디 안 가. 네 칼이 필요해.」 [위협(매력) DC 14 성공] ⇒ `torvan_recruited`, `torvan_coerced`
 - [tis_road](../../04_Dialogue_Database/tis_road.md): 4번 「빚 갚으러 온 거야?」 → 1번 「통행소에서 네 이름, 한 번도 안 불었어.」 → 1번 「가자.」 ⇒ `tis_road_met`, `tis_recruited`
 
-### 캠프
+### 숲속 캠프
 
 - [dream_garden_1](../../04_Dialogue_Database/dream_garden_1.md): 3번 「내 손에 이거, 당신이 한 거예요?」 → 1번 「(손을 잡는다) 어떻게 쓰는 건지 알려 주세요.」 ⇒ `mark_spread_1`, `dream1_seen`
 
@@ -231,7 +231,7 @@
 - [nh_yol](../../04_Dialogue_Database/nh_yol.md): 듣기만 한다
 - [nh_gert](../../04_Dialogue_Database/nh_gert.md): 듣기만 한다
 
-### 캠프
+### 숲속 캠프
 
 - [bond_torvan_1](../../04_Dialogue_Database/bond_torvan_1.md): 2번 「나도 봤어요. 당신은 늘 나보다도 늦게 먹죠.」 ⇒ `bond_torvan_1`, `spark_torvan`
 - [bond_tis_1](../../04_Dialogue_Database/bond_tis_1.md): 2번 「내 비밀은 이거예요. 컵 말고 당신만 보고 있었어요.」 ⇒ `bond_tis_1`, `spark_tis`
@@ -246,7 +246,7 @@
 - [recruit_bruna_camp](../../04_Dialogue_Database/recruit_bruna_camp.md): 3번 「발 쪽을 들게요. 어디로 모셔요?」 → 1번 「(끊기는 자리를 이어 부른다)」 → 1번 「같이 가요. 삽은 제가 들게요.」 ⇒ `bruna_met`, `bruna_at_march`, `bruna_camp_funeral`, `bruna_recruited`
 - [tithe_night](../../04_Dialogue_Database/tithe_night.md): 7번 「그 줄 풀어. 두 번 말 안 해.」
 
-### 캠프
+### 숲속 캠프
 
 - [bond_torvan_2](../../04_Dialogue_Database/bond_torvan_2.md): 1번 「나도 당신 쪽을 보고 자요.」 → 1번 「(보초를 바꿔 달라고 한다)」 ⇒ `love_torvan`, `bond_torvan_2`
 - [bond_tis_2](../../04_Dialogue_Database/bond_tis_2.md): 1번 「믿어요. 다른 목소리였어도 알아들었을 거예요.」 → 1번 「(촛불을 끈다)」 ⇒ `love_tis`, `bond_tis_2`
@@ -264,7 +264,7 @@
 
 - [lamplighter_bells](../../04_Dialogue_Database/lamplighter_bells.md): 7번 「할 말 다 했으면 비켜 줘요. 칼레단으로 갈 거니까.」 ⇒ `knows_seven_bells`, `knows_wick`
 
-### 캠프
+### 숲속 캠프
 
 - [camp_bruna_act2](../../04_Dialogue_Database/camp_bruna_act2.md): 1번 「(가까이 다가간다)」 → 2번 「…할 말이 있어요. 우리, 그만해요.」 ⇒ `ended_bruna`
 - [night_border](../../04_Dialogue_Database/night_border.md): 9번 「(자리에 눕는다)」 ⇒ `night_border`
@@ -371,7 +371,7 @@
 - [sq_cat_granny](../../04_Dialogue_Database/sq_cat_granny.md): 듣기만 한다
 - [sq_pepper](../../04_Dialogue_Database/sq_pepper.md): 듣기만 한다
 
-### 캠프
+### 숲속 캠프
 
 - [night_tithe](../../04_Dialogue_Database/night_tithe.md): 9번 「(자리에 눕는다)」 ⇒ `night_tithe`
 
@@ -444,7 +444,7 @@
 - [calledan_factions](../../04_Dialogue_Database/calledan_factions.md): 8번 「어느 쪽 편도 안 들어요. 다들 비켜요.」 → 1번 「(세 무리가 서로 노려보는 틈으로 빠져나간다)」 [은신(민첩) DC 15 성공] ⇒ `act3_alone`, `square_passed`
 - [gnomon_gate](../../04_Dialogue_Database/gnomon_gate.md): 10번 「비켜. 안 비키면 베고 지나간다.」
 
-### 캠프
+### 숲속 캠프
 
 - [dream_garden_4](../../04_Dialogue_Database/dream_garden_4.md): 1번 「이번엔 무슨 선물인데요?」 → 1번 「(손을 잡는다)」 ⇒ `dream4_seen`, `mark_spread_3`
 
@@ -468,7 +468,7 @@
 - [lg_roen](../../04_Dialogue_Database/lg_roen.md): 듣기만 한다
 - [lg_roen](../../04_Dialogue_Database/lg_roen.md): 듣기만 한다
 
-### 캠프
+### 숲속 캠프
 
 - [torvan_gate](../../04_Dialogue_Database/torvan_gate.md): 3번 「문 앞에는 다른 사람도 설 수 있어요. 아이 곁에는 당신뿐이…」 [설득(매력) DC 18 성공] ⇒ `torvan_stayed_with_rine`
 - [tis_last_night](../../04_Dialogue_Database/tis_last_night.md): 1번 「(말없이 곁에 선다)」 ⇒ `tis_last_night_seen`, `tis_last_lie`

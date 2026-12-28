@@ -10,7 +10,7 @@
 | 상태 | **구현 완료** |
 | 시작하게 하는 인물 | [오르소 케인](../03_NPC_Database/orso.md) |
 | 관련 인물 | [오르소 케인](../03_NPC_Database/orso.md), [수금 수사 페넬](../03_NPC_Database/fenel.md), [페란](../03_NPC_Database/feran.md) |
-| 맵 | [캠프](../02_World_and_Maps/camp.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md), [호박 평원](../02_World_and_Maps/amber_fields.md), [왕도 칼레단](../02_World_and_Maps/calledan.md), [해시계탑](../02_World_and_Maps/gnomon.md) |
+| 맵 | [숲속 캠프](../02_World_and_Maps/camp.md), [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md), [재 들판 캠프](../02_World_and_Maps/camp_ash.md), [바위 밑 캠프](../02_World_and_Maps/camp_cave.md), [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md), [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md), [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md), [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md), [눈막이 캠프](../02_World_and_Maps/camp_snow.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md), [호박 평원](../02_World_and_Maps/amber_fields.md), [왕도 칼레단](../02_World_and_Maps/calledan.md), [해시계탑](../02_World_and_Maps/gnomon.md) |
 | 끝나는 단계 | `given`, `ring`, `sang`, `end_unvisited` |
 | 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
 | 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |

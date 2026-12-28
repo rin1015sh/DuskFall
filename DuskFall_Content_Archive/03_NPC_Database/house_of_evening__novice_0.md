@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 저녁의 집 예배당 > (이름 없는 구역 `chapel`) | 71,70 | `novice_0` | 중립 | 항상 | [st_novice](../04_Dialogue_Database/st_novice.md) | `data/maps/house_of_evening.json:601` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 저녁의 집 예배당 > (이름 없는 구역 `chapel`) | 71,70 | `novice_0` | 중립 | 항상 | [st_novice](../04_Dialogue_Database/st_novice.md) | `data/maps/house_of_evening.json:157` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [미라](../03_NPC_Database/calledan__gd_mira.md)에게 말 걸기(칸 34,121) | `gd_out_mira` | `data/maps/calledan.json:3863` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) 그 자리의 사람에게 말 걸기(칸 33,121) | `gd_out_mira` | `data/maps/calledan.json:4014` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [미라](../03_NPC_Database/calledan__gd_mira.md)에게 말 걸기(칸 34,121) | `gd_out_mira` | `data/maps/calledan.json:615` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) 그 자리의 사람에게 말 걸기(칸 33,121) | `gd_out_mira` | `data/maps/calledan.json:766` |
 
 ## 시작 노드
 

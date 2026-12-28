@@ -32,7 +32,7 @@
 
 ### 시험의 들머리
 
-`tl_entry` · 구역 · 이동 지점 시험의 들머리 · `data/maps/sunless_trial.json:451`
+`tl_entry` · 구역 · 이동 지점 시험의 들머리 · `data/maps/sunless_trial.json:402`
 
 - 살펴볼 것: 남서쪽 문의 글(종교 DC 12), 남동쪽 문의 글(종교 DC 12)
 
@@ -76,7 +76,7 @@
 
 ### 해 없는 시험
 
-`trial` · 건물 1층 · 이동 지점 시험의 들머리 · `data/maps/sunless_trial.json:357`
+`trial` · 건물 1층 · 이동 지점 시험의 들머리 · `data/maps/sunless_trial.json:308`
 
 도면 메모: 해 없는 시험 — 들머리·가운데 방·네 방·제단
 

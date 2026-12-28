@@ -24,7 +24,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 66,80 | `renna_asks` | 중립 | `db_oda_covered` 그리고 꺼짐(`renna_answered`) 그리고 꺼짐(`dead_renna`) | [calledan_renna](../04_Dialogue_Database/calledan_renna.md) | `data/maps/calledan.json:3840` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 축제 광장 | 66,80 | `renna_asks` | 중립 | `db_oda_covered` 그리고 꺼짐(`renna_answered`) 그리고 꺼짐(`dead_renna`) | [calledan_renna](../04_Dialogue_Database/calledan_renna.md) | `data/maps/calledan.json:592` |
 | [종골](../02_World_and_Maps/drowned_bells.md) | 말뚝마을 | 48,18 | `renna` | 중립 | 꺼짐(`db_bell_sold`) | [db_renna](../04_Dialogue_Database/db_renna.md) | `data/maps/drowned_bells.json:53` |
 
 겉모습: 인형 설정 `{"accent": "#b8864a", "hair": "#8a8074", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "skin": "#b88860", "tunic": "#7a4a4a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`

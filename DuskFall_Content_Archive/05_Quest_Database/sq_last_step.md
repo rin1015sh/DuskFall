@@ -144,7 +144,7 @@ flowchart TD
 - 대화 [gs_borun/belt](../04_Dialogue_Database/gs_borun.md#node-belt) 「벼랑으로 올라가 보고 싶어요. 줄이 있을까요?」 (조건 꺼짐(`gs_rope`)) → [`gs_rope`](../10_World_State_and_Flags/flags_ghij.md#gs_rope) · `data/dialogues/gs_borun.json:19`
 - 대화 [gs_chimera/pass](../04_Dialogue_Database/gs_chimera.md#node-pass) 「그럼 표결합시다.」 (조건 `gs_vote_lion` 그리고 `gs_vote_goat`) → [`gs_rope`](../10_World_State_and_Flags/flags_ghij.md#gs_rope) · `data/dialogues/gs_chimera.json:22`
 - [거인의 돌계단](../02_World_and_Maps/giant_stair.md)의 [세 입](../03_NPC_Database/gs_three.md)(`three_mouths`) (조건 꺼짐(`dead_gs_three`); `three_mouths` 죽음(death_flags)) → [`gs_rope`](../10_World_State_and_Flags/flags_ghij.md#gs_rope) · `data/maps/giant_stair.json:122`
-- [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 지름길 `42.0,22.0-40.0,18.0` (빗장·밧줄을 풂(a쪽 끝에서)) → [`gs_rope`](../10_World_State_and_Flags/flags_ghij.md#gs_rope) · `data/maps/giant_stair.json:338`
+- [거인의 돌계단](../02_World_and_Maps/giant_stair.md) 지름길 `42.0,22.0-40.0,18.0` (빗장·밧줄을 풂(a쪽 끝에서)) → [`gs_rope`](../10_World_State_and_Flags/flags_ghij.md#gs_rope) · `data/maps/giant_stair.json:333`
 - 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +200(맵별 배율 적용)
 - 시뮬레이션에서 켜짐: side, side_fight
 

@@ -112,7 +112,7 @@
 | 확인할 월드 상태 | `dead_dariya` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya_gate`), [하루장터](../02_World_and_Maps/lent_market.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:3662` |
+| 원본 | `data/maps/calledan.json:414` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [다리야](../03_NPC_Database/dariya.md), [`dead_dariya`](../10_World_State_and_Flags/flags_def.md#dead_dariya), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -169,7 +169,7 @@
 | 확인할 월드 상태 | `dead_edwin_sorel` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin_court`), [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin_noon`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/noonhold.json:143` |
+| 원본 | `data/maps/noonhold.json:35` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md), [`dead_edwin_sorel`](../10_World_State_and_Flags/flags_def.md#dead_edwin_sorel), [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
@@ -473,7 +473,7 @@
 | 확인할 월드 상태 | `dead_harun_vell` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/noonhold.json:259` |
+| 원본 | `data/maps/noonhold.json:46` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [원장 하룬 벨](../03_NPC_Database/harun_vell.md), [`dead_harun_vell`](../10_World_State_and_Flags/flags_def.md#dead_harun_vell), [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
@@ -663,7 +663,7 @@
 | 확인할 월드 상태 | `dead_lamplighter` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:3533` |
+| 원본 | `data/maps/calledan.json:285` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [점등인 카일렌 모르](../03_NPC_Database/lamplighter.md), [`dead_lamplighter`](../10_World_State_and_Flags/flags_def.md#dead_lamplighter), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -720,7 +720,7 @@
 | 확인할 월드 상태 | `dead_lg_dorna` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [서기 도르나](../03_NPC_Database/lg_dorna.md)(`dorna`), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [서기 도르나](../03_NPC_Database/lg_dorna.md)(`dorna_wait`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:3751` |
+| 원본 | `data/maps/calledan.json:503` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [서기 도르나](../03_NPC_Database/lg_dorna.md), [`dead_lg_dorna`](../10_World_State_and_Flags/flags_def.md#dead_lg_dorna), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -739,7 +739,7 @@
 | 확인할 월드 상태 | `dead_lg_havel` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [재망토 하벨](../03_NPC_Database/lg_havel.md)(`havel`), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [재망토 하벨](../03_NPC_Database/lg_havel.md)(`havel_wait`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:3712` |
+| 원본 | `data/maps/calledan.json:464` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [재망토 하벨](../03_NPC_Database/lg_havel.md), [`dead_lg_havel`](../10_World_State_and_Flags/flags_def.md#dead_lg_havel), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -758,7 +758,7 @@
 | 확인할 월드 상태 | `dead_lg_miro` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [심부름꾼 미로](../03_NPC_Database/lg_miro.md)(`miro`), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [심부름꾼 미로](../03_NPC_Database/lg_miro.md)(`miro_wait`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:3738` |
+| 원본 | `data/maps/calledan.json:490` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [심부름꾼 미로](../03_NPC_Database/lg_miro.md), [`dead_lg_miro`](../10_World_State_and_Flags/flags_def.md#dead_lg_miro), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -777,7 +777,7 @@
 | 확인할 월드 상태 | `dead_lg_pavel` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)(`pavel`), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)(`pavel_wait`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:3777` |
+| 원본 | `data/maps/calledan.json:529` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [빵장수 파벨](../03_NPC_Database/lg_pavel.md), [`dead_lg_pavel`](../10_World_State_and_Flags/flags_def.md#dead_lg_pavel), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -796,7 +796,7 @@
 | 확인할 월드 상태 | `dead_lg_roen` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [판사 로엔 하스트](../03_NPC_Database/lg_roen.md)(`roen`), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [판사 로엔 하스트](../03_NPC_Database/lg_roen.md)(`roen_wait`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:3790` |
+| 원본 | `data/maps/calledan.json:542` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [판사 로엔 하스트](../03_NPC_Database/lg_roen.md), [`dead_lg_roen`](../10_World_State_and_Flags/flags_def.md#dead_lg_roen), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -815,7 +815,7 @@
 | 확인할 월드 상태 | `dead_lg_siena` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [노래꾼 시에나](../03_NPC_Database/lg_siena.md)(`siena`), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [노래꾼 시에나](../03_NPC_Database/lg_siena.md)(`siena_wait`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:3725` |
+| 원본 | `data/maps/calledan.json:477` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [노래꾼 시에나](../03_NPC_Database/lg_siena.md), [`dead_lg_siena`](../10_World_State_and_Flags/flags_def.md#dead_lg_siena), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -853,7 +853,7 @@
 | 확인할 월드 상태 | `dead_lg_vera` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등지기 베라](../03_NPC_Database/lg_vera.md)(`vera`), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등지기 베라](../03_NPC_Database/lg_vera.md)(`vera_wait`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:3764` |
+| 원본 | `data/maps/calledan.json:516` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [등지기 베라](../03_NPC_Database/lg_vera.md), [`dead_lg_vera`](../10_World_State_and_Flags/flags_def.md#dead_lg_vera), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -872,7 +872,7 @@
 | 확인할 월드 상태 | `dead_ma_balor` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/memory_arena.json:135` |
+| 원본 | `data/maps/memory_arena.json:28` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [재의 왕자](../03_NPC_Database/ma_balor.md), [`dead_ma_balor`](../10_World_State_and_Flags/flags_def.md#dead_ma_balor), [기억의 투기장](../02_World_and_Maps/memory_arena.md) |
 
@@ -891,7 +891,7 @@
 | 확인할 월드 상태 | `dead_ma_black` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/memory_arena.json:95` |
+| 원본 | `data/maps/memory_arena.json:24` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [늪의 어머니](../03_NPC_Database/ma_black.md), [`dead_ma_black`](../10_World_State_and_Flags/flags_def.md#dead_ma_black), [기억의 투기장](../02_World_and_Maps/memory_arena.md) |
 
@@ -910,7 +910,7 @@
 | 확인할 월드 상태 | `dead_ma_blue` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/memory_arena.json:115` |
+| 원본 | `data/maps/memory_arena.json:26` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [모래 위의 천둥](../03_NPC_Database/ma_blue.md), [`dead_ma_blue`](../10_World_State_and_Flags/flags_def.md#dead_ma_blue), [기억의 투기장](../02_World_and_Maps/memory_arena.md) |
 
@@ -929,7 +929,7 @@
 | 확인할 월드 상태 | `dead_ma_eben` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/memory_arena.json:155` |
+| 원본 | `data/maps/memory_arena.json:30` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [기록관 에벤](../03_NPC_Database/ma_eben.md), [`dead_ma_eben`](../10_World_State_and_Flags/flags_def.md#dead_ma_eben), [기억의 투기장](../02_World_and_Maps/memory_arena.md) |
 
@@ -948,7 +948,7 @@
 | 확인할 월드 상태 | `dead_ma_fire_a` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/memory_arena.json:65` |
+| 원본 | `data/maps/memory_arena.json:21` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [형 카드룬](../03_NPC_Database/ma_fire_a.md), [`dead_ma_fire_a`](../10_World_State_and_Flags/flags_def.md#dead_ma_fire_a), [기억의 투기장](../02_World_and_Maps/memory_arena.md) |
 
@@ -967,7 +967,7 @@
 | 확인할 월드 상태 | `dead_ma_fire_b` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/memory_arena.json:75` |
+| 원본 | `data/maps/memory_arena.json:22` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [아우 카드렉](../03_NPC_Database/ma_fire_b.md), [`dead_ma_fire_b`](../10_World_State_and_Flags/flags_def.md#dead_ma_fire_b), [기억의 투기장](../02_World_and_Maps/memory_arena.md) |
 
@@ -986,7 +986,7 @@
 | 확인할 월드 상태 | `dead_ma_green` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/memory_arena.json:105` |
+| 원본 | `data/maps/memory_arena.json:25` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [거짓말하는 숲](../03_NPC_Database/ma_green.md), [`dead_ma_green`](../10_World_State_and_Flags/flags_def.md#dead_ma_green), [기억의 투기장](../02_World_and_Maps/memory_arena.md) |
 
@@ -1005,7 +1005,7 @@
 | 확인할 월드 상태 | `dead_ma_pit` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/memory_arena.json:145` |
+| 원본 | `data/maps/memory_arena.json:29` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [계약을 쓴 자](../03_NPC_Database/ma_pit.md), [`dead_ma_pit`](../10_World_State_and_Flags/flags_def.md#dead_ma_pit), [기억의 투기장](../02_World_and_Maps/memory_arena.md) |
 
@@ -1024,7 +1024,7 @@
 | 확인할 월드 상태 | `dead_ma_red` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/memory_arena.json:125` |
+| 원본 | `data/maps/memory_arena.json:27` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [성을 먹은 불](../03_NPC_Database/ma_red.md), [`dead_ma_red`](../10_World_State_and_Flags/flags_def.md#dead_ma_red), [기억의 투기장](../02_World_and_Maps/memory_arena.md) |
 
@@ -1043,7 +1043,7 @@
 | 확인할 월드 상태 | `dead_ma_white` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/memory_arena.json:85` |
+| 원본 | `data/maps/memory_arena.json:23` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [긴 겨울](../03_NPC_Database/ma_white.md), [`dead_ma_white`](../10_World_State_and_Flags/flags_def.md#dead_ma_white), [기억의 투기장](../02_World_and_Maps/memory_arena.md) |
 
@@ -1119,7 +1119,7 @@
 | 확인할 월드 상태 | `dead_nh_gert` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [사냥꾼 게르트](../03_NPC_Database/nh_gert.md)(`gert_back`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/noonhold.json:39` |
+| 원본 | `data/maps/noonhold.json:27` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [사냥꾼 게르트](../03_NPC_Database/nh_gert.md), [`dead_nh_gert`](../10_World_State_and_Flags/flags_def.md#dead_nh_gert), [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
@@ -1138,7 +1138,7 @@
 | 확인할 월드 상태 | `dead_nh_nona` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [처마지기 노나](../03_NPC_Database/nh_nona.md)(`nona_back`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/noonhold.json:65` |
+| 원본 | `data/maps/noonhold.json:29` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [처마지기 노나](../03_NPC_Database/nh_nona.md), [`dead_nh_nona`](../10_World_State_and_Flags/flags_def.md#dead_nh_nona), [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 
@@ -1290,7 +1290,7 @@
 | 확인할 월드 상태 | `dead_odric` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:3549` |
+| 원본 | `data/maps/calledan.json:301` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [오드릭 바르탄](../03_NPC_Database/odric.md), [`dead_odric`](../10_World_State_and_Flags/flags_def.md#dead_odric), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -1347,7 +1347,7 @@
 | 확인할 월드 상태 | `dead_osrel` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [옛 천문관](../02_World_and_Maps/old_observatory.md)의 [천문원장 오스렐](../03_NPC_Database/osrel.md)(`osrel`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:3372` |
+| 원본 | `data/maps/calledan.json:124` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [천문원장 오스렐](../03_NPC_Database/osrel.md), [`dead_osrel`](../10_World_State_and_Flags/flags_def.md#dead_osrel), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -1404,7 +1404,7 @@
 | 확인할 월드 상태 | `dead_renna` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [종골](../02_World_and_Maps/drowned_bells.md)의 [베 짜는 레나](../03_NPC_Database/renna.md)(`renna`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:3840` |
+| 원본 | `data/maps/calledan.json:592` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [베 짜는 레나](../03_NPC_Database/renna.md), [`dead_renna`](../10_World_State_and_Flags/flags_def.md#dead_renna), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -1442,7 +1442,7 @@
 | 확인할 월드 상태 | `dead_selma` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:617` |
+| 원본 | `data/maps/calledan.json:11` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [눈먼 셀마](../03_NPC_Database/selma.md), [`dead_selma`](../10_World_State_and_Flags/flags_def.md#dead_selma), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -1461,7 +1461,7 @@
 | 확인할 월드 상태 | `dead_serei` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`block_serei`), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei`), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei_below`), [올루네 사원](../02_World_and_Maps/olune_sanctum.md)의 [원장 세레이](../03_NPC_Database/serei.md)(`serei`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:3339` |
+| 원본 | `data/maps/calledan.json:91` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [원장 세레이](../03_NPC_Database/serei.md), [`dead_serei`](../10_World_State_and_Flags/flags_def.md#dead_serei), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -1499,7 +1499,7 @@
 | 확인할 월드 상태 | `dead_teven` 켜짐 |
 | 후속 콘텐츠 | 없음 |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/calledan.json:1110` |
+| 원본 | `data/maps/calledan.json:11` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [테반 루크](../03_NPC_Database/teven.md), [`dead_teven`](../10_World_State_and_Flags/flags_def.md#dead_teven), [왕도 칼레단](../02_World_and_Maps/calledan.md) |
 
@@ -1518,7 +1518,7 @@
 | 확인할 월드 상태 | `dead_yol_harn` 켜짐 |
 | 후속 콘텐츠 | 다음 자리에 다시 나오지 않는다: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [욜 하른](../03_NPC_Database/yol_harn.md)(`yol_cell`) |
 | 실패 시 확인할 사항 | `scripts/rules/battle_results.gd`의 dead_/spared_ 기록과 배치의 `story_id`를 본다 |
-| 원본 | `data/maps/noonhold.json:91` |
+| 원본 | `data/maps/noonhold.json:31` |
 | 미리 돌려 본 결과 | 엔진 자동 확인 없음 |
 | 관련 문서 | [욜 하른](../03_NPC_Database/yol_harn.md), [`dead_yol_harn`](../10_World_State_and_Flags/flags_def.md#dead_yol_harn), [한낮 수도원](../02_World_and_Maps/noonhold.md) |
 

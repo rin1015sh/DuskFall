@@ -148,7 +148,7 @@
 - 켬: 대화 [tithe_night/leonic_defy](../04_Dialogue_Database/tithe_night.md#node-leonic_defy) 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 (조건 [동행: leonic]; 설득(매력) DC 12 성공) · `data/dialogues/tithe_night.json:37`
 - 켬: 대화 [tithe_night/stand_down](../04_Dialogue_Database/tithe_night.md#node-stand_down) 「칸을 하나 더 만들어요. 피난민을 무장시켜서 경계를 같이 지키는 걸로요.」 (설득(매력) DC 18 성공) · `data/dialogues/tithe_night.json:61`
 - 켬: 대화 [tithe_night/fight](../04_Dialogue_Database/tithe_night.md#node-fight) 「그 줄 풀어. 두 번 말 안 해.」 (그 인물(대화 상대)이 쓰러지거나 물러나면) · `data/dialogues/tithe_night.json:63`
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) (조건 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`); `odric` 물러남(HP 25%)) · `data/maps/vartan_march.json:737`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) (조건 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`); `odric` 물러남(HP 25%)) · `data/maps/vartan_march.json:228`
 - 바꿈: 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 긴 휴식 장면 조건
 - 바꿈: 대화 [bond_bruna_2](../04_Dialogue_Database/bond_bruna_2.md) — 캠프 대화 조건
 - 바꿈: 대화 [bond_isern_2](../04_Dialogue_Database/bond_isern_2.md) — 긴 휴식 장면 조건
@@ -191,7 +191,15 @@
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [할다](../03_NPC_Database/halda.md)(`inn_halda`) — 인물·적 등장 조건
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [오렐 수사](../03_NPC_Database/orel.md)(`inn_orel`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [늦게 온 상인](../03_NPC_Database/calledan__inn_keeper_other.md)(`inn_keeper_other`) — 인물·적 등장 조건(꺼져 있어야 함)
-- 바꿈: [캠프](../02_World_and_Maps/camp.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) — 인물·적 등장 조건
+- 바꿈: [숲속 캠프](../02_World_and_Maps/camp.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) — 인물·적 등장 조건
+- 바꿈: [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) — 인물·적 등장 조건
+- 바꿈: [재 들판 캠프](../02_World_and_Maps/camp_ash.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) — 인물·적 등장 조건
+- 바꿈: [바위 밑 캠프](../02_World_and_Maps/camp_cave.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) — 인물·적 등장 조건
+- 바꿈: [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) — 인물·적 등장 조건
+- 바꿈: [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) — 인물·적 등장 조건
+- 바꿈: [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) — 인물·적 등장 조건
+- 바꿈: [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) — 인물·적 등장 조건
+- 바꿈: [눈막이 캠프](../02_World_and_Maps/camp_snow.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) — 인물·적 등장 조건
 - 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [이렌 콜](../03_NPC_Database/iren.md)(`iren`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [저녁의 집 수사](../03_NPC_Database/vartan_march__tithe_monk_0.md)(`tithe_monk_0`) — 인물·적 등장 조건(꺼져 있어야 함)
@@ -435,11 +443,11 @@
 
 - 켬: 대화 [vesperon_last/fight](../04_Dialogue_Database/vesperon_last.md#node-fight) 「더 들을 말 없어. (칼을 뽑는다)」 (그 인물(대화 상대)이 쓰러지거나 물러나면) · `data/dialogues/vesperon_last.json:153`
 - 켬: 대화 [vesperon_last/shaken](../04_Dialogue_Database/vesperon_last.md#node-shaken) 「(왜 끝나야 하는지, 그 답만 닿았다. 칼을 뽑는다)」 (조건 `vesperon_heard_out` 그리고 `torvan_daughter_woken` 그리고 `king_q1` 그리고 꺼짐(`king_q2`) 그리고 꺼짐(`king_q3`); 설득(매력) DC 20 실패; 설득(매력) DC 20 실패; 그 인물(대화 상대)이 쓰러지거나 물러나면) · `data/dialogues/vesperon_last.json:177`
-- 켬: [해시계탑](../02_World_and_Maps/gnomon.md)의 [베스페론](../03_NPC_Database/vesperon.md)(`vesperon`) (`vesperon` 죽음(death_flags)) · `data/maps/gnomon.json:1221`
-- 켬: [해시계탑](../02_World_and_Maps/gnomon.md) 물체·장치 `mirror_a` (조건 `vesperon_fight`; 장치 작동(top_mirrors 4개 모두)) · `data/maps/gnomon.json:1081`
-- 켬: [해시계탑](../02_World_and_Maps/gnomon.md) 물체·장치 `mirror_b` (조건 `vesperon_fight`; 장치 작동(top_mirrors 4개 모두)) · `data/maps/gnomon.json:1105`
-- 켬: [해시계탑](../02_World_and_Maps/gnomon.md) 물체·장치 `mirror_c` (조건 `vesperon_fight`; 장치 작동(top_mirrors 4개 모두)) · `data/maps/gnomon.json:1129`
-- 켬: [해시계탑](../02_World_and_Maps/gnomon.md) 물체·장치 `mirror_d` (조건 `vesperon_fight`; 장치 작동(top_mirrors 4개 모두)) · `data/maps/gnomon.json:1153`
+- 켬: [해시계탑](../02_World_and_Maps/gnomon.md)의 [베스페론](../03_NPC_Database/vesperon.md)(`vesperon`) (`vesperon` 죽음(death_flags)) · `data/maps/gnomon.json:1245`
+- 켬: [해시계탑](../02_World_and_Maps/gnomon.md) 물체·장치 `mirror_a` (조건 `vesperon_fight`; 장치 작동(top_mirrors 4개 모두)) · `data/maps/gnomon.json:1105`
+- 켬: [해시계탑](../02_World_and_Maps/gnomon.md) 물체·장치 `mirror_b` (조건 `vesperon_fight`; 장치 작동(top_mirrors 4개 모두)) · `data/maps/gnomon.json:1129`
+- 켬: [해시계탑](../02_World_and_Maps/gnomon.md) 물체·장치 `mirror_c` (조건 `vesperon_fight`; 장치 작동(top_mirrors 4개 모두)) · `data/maps/gnomon.json:1153`
+- 켬: [해시계탑](../02_World_and_Maps/gnomon.md) 물체·장치 `mirror_d` (조건 `vesperon_fight`; 장치 작동(top_mirrors 4개 모두)) · `data/maps/gnomon.json:1177`
 - 바꿈: 대화 [bruna_bell](../04_Dialogue_Database/bruna_bell.md) — 이어지는 장면 조건
 - 바꿈: 대화 [iren_last](../04_Dialogue_Database/iren_last.md) — 이어지는 장면 조건
 - 바꿈: 대화 [last_bell](../04_Dialogue_Database/last_bell.md) — 이어지는 장면 조건
@@ -688,7 +696,15 @@
 - 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/amber_fields__crater_ally_0.md)(`crater_ally_0`) — 인물·적 등장 조건
 - 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/_groups.md#amber_fieldscrater_scout_0)(`crater_scout_1`) — 인물·적 등장 조건(꺼져 있어야 함)
 - 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 정찰병](../03_NPC_Database/amber_fields__crater_ally_0.md)(`crater_ally_1`) — 인물·적 등장 조건
-- 바꿈: [캠프](../02_World_and_Maps/camp.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) — 인물·적 등장 조건
+- 바꿈: [숲속 캠프](../02_World_and_Maps/camp.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) — 인물·적 등장 조건
+- 바꿈: [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) — 인물·적 등장 조건
+- 바꿈: [재 들판 캠프](../02_World_and_Maps/camp_ash.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) — 인물·적 등장 조건
+- 바꿈: [바위 밑 캠프](../02_World_and_Maps/camp_cave.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) — 인물·적 등장 조건
+- 바꿈: [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) — 인물·적 등장 조건
+- 바꿈: [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) — 인물·적 등장 조건
+- 바꿈: [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) — 인물·적 등장 조건
+- 바꿈: [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) — 인물·적 등장 조건
+- 바꿈: [눈막이 캠프](../02_World_and_Maps/camp_snow.md)의 [사이라 벨](../03_NPC_Database/sayra.md)(`sayra`) — 인물·적 등장 조건
 - 바꿈: 퀘스트 [재 망토](../05_Quest_Database/mq_ashcloak.md) — 퀘스트 단계 truce
 - 바꿈: 사건 장부 `d_ashcloak_truce` — 사건 장부
 
@@ -696,7 +712,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 지름길 `91.0,22.0-210.0,33.0` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/ashbrook_vale.json:2378`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 지름길 `91.0,22.0-210.0,33.0` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/ashbrook_vale.json:1765`
 - 바꿈: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 지름길 `91.0,22.0-210.0,33.0` — 지름길 열림
 
 ## bandit_toll_passed
@@ -1111,7 +1127,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 국경 표석 `border_stone` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1840`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 국경 표석 `border_stone` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1227`
 - 바꿈: 퀘스트 [떼어 간 석 줄](../05_Quest_Database/watch_inscription.md) — 퀘스트 시작
 
 ## brand_tinted
@@ -1227,7 +1243,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: dead, fight, min_fight, side_fight, x_erase
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 길가 사당 (조건 `bruna_fight_together`; 구역의 적을 모두 처리) · `data/maps/ashbrook_vale.json:2202`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 구역 길가 사당 (조건 `bruna_fight_together`; 구역의 적을 모두 처리) · `data/maps/ashbrook_vale.json:1589`
 - 바꿈: 대화 [recruit_bruna](../04_Dialogue_Database/recruit_bruna.md) — 시작 노드 갈림(laid)
 - 바꿈: 대화 [recruit_bruna/greet](../04_Dialogue_Database/recruit_bruna.md#node-greet) 선택지 4 — 선택지 조건
 - 바꿈: 대화 [recruit_bruna/greet](../04_Dialogue_Database/recruit_bruna.md#node-greet) 선택지 7 — 선택지 조건(꺼져 있어야 함)
@@ -1294,7 +1310,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 통행세 판 `toll_board` (살펴보기 성공) · `data/maps/ashbrook_vale.json:2029`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 통행세 판 `toll_board` (살펴보기 성공) · `data/maps/ashbrook_vale.json:1416`
 - 바꿈: 대화 [recruit_bruna/ask](../04_Dialogue_Database/recruit_bruna.md#node-ask) 선택지 3 — 선택지 조건
 - 바꿈: 대화 [recruit_bruna/terms](../04_Dialogue_Database/recruit_bruna.md#node-terms) 선택지 1 — 선택지 조건
 - 바꿈: 대화 [recruit_bruna/waiting](../04_Dialogue_Database/recruit_bruna.md#node-waiting) 선택지 2 — 선택지 조건
@@ -1657,63 +1673,63 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_a` (장치 작동) · `data/maps/calledan.json:4124`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_a` (장치 작동) · `data/maps/calledan.json:876`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 화면 `mood13` — 빛과 색이 바뀜
 
 ## ca_lit_b
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_b` (장치 작동) · `data/maps/calledan.json:4149`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_b` (장치 작동) · `data/maps/calledan.json:901`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 화면 `mood14` — 빛과 색이 바뀜
 
 ## ca_lit_c
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_c` (장치 작동) · `data/maps/calledan.json:4174`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_c` (장치 작동) · `data/maps/calledan.json:926`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 화면 `mood15` — 빛과 색이 바뀜
 
 ## ca_lit_d
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_d` (장치 작동) · `data/maps/calledan.json:4199`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_d` (장치 작동) · `data/maps/calledan.json:951`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 화면 `mood16` — 빛과 색이 바뀜
 
 ## ca_lit_e
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_e` (장치 작동) · `data/maps/calledan.json:4224`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_e` (장치 작동) · `data/maps/calledan.json:976`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 화면 `mood17` — 빛과 색이 바뀜
 
 ## ca_lit_f
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_f` (장치 작동) · `data/maps/calledan.json:4249`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_f` (장치 작동) · `data/maps/calledan.json:1001`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 화면 `mood18` — 빛과 색이 바뀜
 
 ## ca_lit_g
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_g` (장치 작동) · `data/maps/calledan.json:4274`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_g` (장치 작동) · `data/maps/calledan.json:1026`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 화면 `mood19` — 빛과 색이 바뀜
 
 ## ca_roof_rope
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 지름길 `51.0,79.0-283.0,38.0` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/calledan.json:5108`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 지름길 `51.0,79.0-283.0,38.0` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/calledan.json:1653`
 - 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 지름길 `51.0,79.0-283.0,38.0` — 지름길 열림
 
 ## camp_roll_seen
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 피난민 명단 `camp_roll` (살펴보기 성공) · `data/maps/vartan_march.json:1981`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 피난민 명단 `camp_roll` (살펴보기 성공) · `data/maps/vartan_march.json:511`
 - 바꿈: 대화 [recruit_leonic/greet](../04_Dialogue_Database/recruit_leonic.md#node-greet) 선택지 5 — 선택지 조건
 - 바꿈: 퀘스트 [점 찍힌 이름](../05_Quest_Database/leonic_roll.md) — 퀘스트 단계 roll
 
@@ -1728,7 +1744,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 수도원 기록부 `chapter_register` (살펴보기 성공) · `data/maps/amber_fields.json:3272`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 수도원 기록부 `chapter_register` (살펴보기 성공) · `data/maps/amber_fields.json:2693`
 - 바꾸는 것 없음
 
 ## charmed
@@ -2676,7 +2692,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 숯 부스러기가 떨어진 길 `charcoal_track_sign` (살펴보기 성공) · `data/maps/ember_road.json:1247`
+- 켬: [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 숯 부스러기가 떨어진 길 `charcoal_track_sign` (살펴보기 성공) · `data/maps/ember_road.json:1014`
 - 바꿈: 퀘스트 [검은손의 겨울](../05_Quest_Database/sq_charcoal.md) — 퀘스트 시작
 - 바꿈: 퀘스트 [검은손의 겨울](../05_Quest_Database/sq_charcoal.md) — 퀘스트 단계 sled
 

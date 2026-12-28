@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [벼랑의 푸른 어미](../03_NPC_Database/noonhold__wyvern_mother.md)에게 말 걸기(칸 67,31) | 꺼짐(`nh_bait_set`) 그리고 꺼짐(`nh_wyvern_left`) | `data/maps/noonhold.json:306` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [벼랑의 푸른 어미](../03_NPC_Database/noonhold__wyvern_mother.md)에게 말 걸기(칸 67,31) | 꺼짐(`nh_bait_set`) 그리고 꺼짐(`nh_wyvern_left`) | `data/maps/noonhold.json:59` |
 | 구역 진입: [한낮 수도원](../02_World_and_Maps/noonhold.md) 구역 「와이번 둥지」(`wyvern_nest`) · 필요한 인물 `wyvern_mother` | 꺼짐(`nh_wyvern_slain`) 그리고 꺼짐(`nh_wyvern_left`) | `data/dialogues/nh_wyvern.json:8` |
 
 ## 시작 노드

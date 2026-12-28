@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [테오](../03_NPC_Database/calledan__gd_teo.md)에게 말 걸기(칸 36,126) | `gd_out_teo` | `data/maps/calledan.json:3865` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [테오](../03_NPC_Database/calledan__gd_teo.md)에게 말 걸기(칸 36,126) | `gd_out_teo` | `data/maps/calledan.json:617` |
 
 ## 시작 노드
 

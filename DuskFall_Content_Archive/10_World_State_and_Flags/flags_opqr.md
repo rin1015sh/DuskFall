@@ -6,37 +6,37 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 물체·장치 `sun_lens` (장치 작동) · `data/maps/old_observatory.json:542`
+- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 물체·장치 `sun_lens` (장치 작동) · `data/maps/old_observatory.json:11`
 - 바꿈: [옛 천문관](../02_World_and_Maps/old_observatory.md) 화면 `mover1_dome_w` — 움직이는 배경이 나타남(꺼져 있어야 함)
 - 바꿈: [옛 천문관](../02_World_and_Maps/old_observatory.md) 화면 `mover2_dome_open_w` — 움직이는 배경이 나타남
 - 바꿈: [옛 천문관](../02_World_and_Maps/old_observatory.md) 화면 `mover3_dome_e` — 움직이는 배경이 나타남(꺼져 있어야 함)
 - 바꿈: [옛 천문관](../02_World_and_Maps/old_observatory.md) 화면 `mover4_dome_open_e` — 움직이는 배경이 나타남
 - 바꿈: [옛 천문관](../02_World_and_Maps/old_observatory.md) 화면 `mover5_dome_beam` — 움직이는 배경이 나타남
-- 바꿈: [옛 천문관](../02_World_and_Maps/old_observatory.md) 화면 `mover13_top_beam` — 움직이는 배경이 나타남
+- 바꿈: [옛 천문관](../02_World_and_Maps/old_observatory.md) 화면 `mover14_top_beam` — 움직이는 배경이 나타남
 - 바꿈: 컷신 `observatory_dome`([옛 천문관](../02_World_and_Maps/old_observatory.md)) — 컷신 조건
 
 ## ob_dome_rope
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 지름길 `56.0,24.0-187.0,13.0` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/old_observatory.json:937`
+- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 지름길 `56.0,24.0-187.0,13.0` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/old_observatory.json:131`
 - 바꿈: [옛 천문관](../02_World_and_Maps/old_observatory.md) 지름길 `56.0,24.0-187.0,13.0` — 지름길 열림
 
 ## ob_ring_a
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 물체·장치 `ring_crank_a` (장치 작동) · `data/maps/old_observatory.json:522`
+- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 물체·장치 `ring_crank_a` (장치 작동) · `data/maps/old_observatory.json:11`
 - 바꿈: [옛 천문관](../02_World_and_Maps/old_observatory.md) 물 `ring_a` — 물이 빠지는 조건
-- 바꿈: [옛 천문관](../02_World_and_Maps/old_observatory.md) 화면 `mover11_ring_walk` — 움직이는 배경이 돌아감
+- 바꿈: [옛 천문관](../02_World_and_Maps/old_observatory.md) 화면 `mover12_ring_walk` — 움직이는 배경이 돌아감
 
 ## ob_ring_b
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 물체·장치 `ring_crank_b` (장치 작동) · `data/maps/old_observatory.json:532`
+- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 물체·장치 `ring_crank_b` (장치 작동) · `data/maps/old_observatory.json:11`
 - 바꿈: [옛 천문관](../02_World_and_Maps/old_observatory.md) 물 `ring_b` — 물이 빠지는 조건
-- 바꿈: [옛 천문관](../02_World_and_Maps/old_observatory.md) 화면 `mover12_ring_heart` — 움직이는 배경이 돌아감
+- 바꿈: [옛 천문관](../02_World_and_Maps/old_observatory.md) 화면 `mover13_ring_heart` — 움직이는 배경이 돌아감
 
 ## observatory_calmed
 
@@ -138,7 +138,7 @@
 
 이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: fight, min_fight, side_fight, x_erase
 
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) (조건 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`); `odric` 물러남(HP 25%)) · `data/maps/vartan_march.json:737`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [오드릭 바르탄](../03_NPC_Database/odric.md)(`odric`) (조건 꺼짐(`act1_refugees_saved`) 그리고 꺼짐(`act1_refugees_given`) 그리고 꺼짐(`act1_odric_blackmailed`); `odric` 물러남(HP 25%)) · `data/maps/vartan_march.json:228`
 - 바꾸는 것 없음
 
 ## olune_given_to_king
@@ -282,7 +282,15 @@
 - 켬: 대화 [recruit_orso/free](../04_Dialogue_Database/recruit_orso.md#node-free) 「꺼내 줄게. 대신 같이 가자.」 · `data/dialogues/recruit_orso.json:30`
 - 바꿈: 대화 [orso_relics](../04_Dialogue_Database/orso_relics.md) — 구역 진입 대화 조건
 - 바꿈: 대화 [recruit_orso](../04_Dialogue_Database/recruit_orso.md) — 시작 노드 갈림(freed)
-- 바꿈: [캠프](../02_World_and_Maps/camp.md)의 [오르소 케인](../03_NPC_Database/orso.md)(`orso`) — 인물·적 등장 조건
+- 바꿈: [숲속 캠프](../02_World_and_Maps/camp.md)의 [오르소 케인](../03_NPC_Database/orso.md)(`orso`) — 인물·적 등장 조건
+- 바꿈: [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md)의 [오르소 케인](../03_NPC_Database/orso.md)(`orso`) — 인물·적 등장 조건
+- 바꿈: [재 들판 캠프](../02_World_and_Maps/camp_ash.md)의 [오르소 케인](../03_NPC_Database/orso.md)(`orso`) — 인물·적 등장 조건
+- 바꿈: [바위 밑 캠프](../02_World_and_Maps/camp_cave.md)의 [오르소 케인](../03_NPC_Database/orso.md)(`orso`) — 인물·적 등장 조건
+- 바꿈: [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md)의 [오르소 케인](../03_NPC_Database/orso.md)(`orso`) — 인물·적 등장 조건
+- 바꿈: [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md)의 [오르소 케인](../03_NPC_Database/orso.md)(`orso`) — 인물·적 등장 조건
+- 바꿈: [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md)의 [오르소 케인](../03_NPC_Database/orso.md)(`orso`) — 인물·적 등장 조건
+- 바꿈: [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md)의 [오르소 케인](../03_NPC_Database/orso.md)(`orso`) — 인물·적 등장 조건
+- 바꿈: [눈막이 캠프](../02_World_and_Maps/camp_snow.md)의 [오르소 케인](../03_NPC_Database/orso.md)(`orso`) — 인물·적 등장 조건
 
 ## orso_given_to_house
 
@@ -427,7 +435,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 물체·장치 `court_bell_e` (장치 작동) · `data/maps/olune_sanctum.json:938`
+- 켬: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 물체·장치 `court_bell_e` (장치 작동) · `data/maps/olune_sanctum.json:174`
 - 바꿈: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 물 `east_garden` — 물이 빠지는 조건
 - 바꿈: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 화면 `mover5_lantern` — 움직이는 배경이 나타남(꺼져 있어야 함)
 - 바꿈: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 화면 `mover6_lantern` — 움직이는 배경이 나타남(꺼져 있어야 함)
@@ -445,14 +453,14 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 물체·장치 `court_bell_n` (장치 작동) · `data/maps/olune_sanctum.json:920`
+- 켬: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 물체·장치 `court_bell_n` (장치 작동) · `data/maps/olune_sanctum.json:156`
 - 바꿈: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 물 `crypt_room` — 물이 빠지는 조건
 
 ## os_bell_w
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 물체·장치 `court_bell_w` (장치 작동) · `data/maps/olune_sanctum.json:902`
+- 켬: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 물체·장치 `court_bell_w` (장치 작동) · `data/maps/olune_sanctum.json:138`
 - 바꿈: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 물 `west_garden` — 물이 빠지는 조건
 - 바꿈: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 화면 `mover0_lantern` — 움직이는 배경이 나타남(꺼져 있어야 함)
 - 바꿈: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 화면 `mover1_lantern` — 움직이는 배경이 나타남(꺼져 있어야 함)
@@ -489,7 +497,7 @@
 
 이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
 
-- 켬: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 지름길 `60.0,27.0-172.0,27.0` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/olune_sanctum.json:801`
+- 켬: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 지름길 `60.0,27.0-172.0,27.0` (빗장·밧줄을 풂(a쪽 끝에서)) · `data/maps/olune_sanctum.json:37`
 - 바꿈: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) 지름길 `60.0,27.0-172.0,27.0` — 지름길 열림
 
 ## osrel_withdrew
@@ -563,7 +571,7 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 살펴보기 이름의 책 `book_of_names` (살펴보기 성공) · `data/maps/calledan.json:1209`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 살펴보기 이름의 책 `book_of_names` (살펴보기 성공) · `data/maps/calledan.json:11`
 - 바꿈: 대화 [lamplighter_bells/deal](../04_Dialogue_Database/lamplighter_bells.md#node-deal) 선택지 4 — 선택지 조건
 - 바꿈: 대화 [nl_belic/then](../04_Dialogue_Database/nl_belic.md#node-then) 선택지 2 — 선택지 조건
 - 바꿈: 대화 [nl_belic/stop](../04_Dialogue_Database/nl_belic.md#node-stop) 선택지 1 — 선택지 조건
@@ -609,28 +617,28 @@
 
 대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 묶인 줄(가운데) `rope_middle` (조건 꺼짐(`act1_refugees_given`); 살펴보기 성공) · `data/maps/vartan_march.json:1835`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 묶인 줄(가운데) `rope_middle` (조건 꺼짐(`act1_refugees_given`); 살펴보기 성공) · `data/maps/vartan_march.json:511`
 - 바꾸는 것 없음
 
 ## rope_cut_north
 
 대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 묶인 줄(북쪽) `rope_north` (조건 꺼짐(`act1_refugees_given`); 살펴보기 성공) · `data/maps/vartan_march.json:1821`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 묶인 줄(북쪽) `rope_north` (조건 꺼짐(`act1_refugees_given`); 살펴보기 성공) · `data/maps/vartan_march.json:511`
 - 바꾸는 것 없음
 
 ## rope_cut_south
 
 대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 묶인 줄(남쪽) `rope_south` (조건 꺼짐(`act1_refugees_given`); 살펴보기 성공) · `data/maps/vartan_march.json:1846`
+- 켬: [바르탄 영지](../02_World_and_Maps/vartan_march.md) 살펴보기 묶인 줄(남쪽) `rope_south` (조건 꺼짐(`act1_refugees_given`); 살펴보기 성공) · `data/maps/vartan_march.json:511`
 - 바꾸는 것 없음
 
 ## rowena_letter_seen
 
 대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
 
-- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 공중의 편지 `frozen_letter` (살펴보기 성공) · `data/maps/amber_fields.json:3293`
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 공중의 편지 `frozen_letter` (살펴보기 성공) · `data/maps/amber_fields.json:2714`
 - 바꾸는 것 없음
 
 ## rr_ashcloak_done

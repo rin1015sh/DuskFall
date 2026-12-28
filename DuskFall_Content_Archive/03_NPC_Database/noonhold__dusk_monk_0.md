@@ -20,8 +20,8 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 거울 뜰 | 41,43 | `dusk_monk_0` | 중립 | (`nh_mirrors_dark` 또는 `nh_mirror_broken`) | [nh_monk](../04_Dialogue_Database/nh_monk.md) | `data/maps/noonhold.json:275` |
-| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 거울 뜰 | 37,41 | `dusk_monk_1` | 중립 | (`nh_mirrors_dark` 또는 `nh_mirror_broken`) | [nh_monk](../04_Dialogue_Database/nh_monk.md) | `data/maps/noonhold.json:287` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 거울 뜰 | 41,43 | `dusk_monk_0` | 중립 | (`nh_mirrors_dark` 또는 `nh_mirror_broken`) | [nh_monk](../04_Dialogue_Database/nh_monk.md) | `data/maps/noonhold.json:50` |
+| [한낮 수도원](../02_World_and_Maps/noonhold.md) | 거울 뜰 | 37,41 | `dusk_monk_1` | 중립 | (`nh_mirrors_dark` 또는 `nh_mirror_broken`) | [nh_monk](../04_Dialogue_Database/nh_monk.md) | `data/maps/noonhold.json:51` |
 
 겉모습: 인형 설정 `{"accent": "#f0e0a8", "accent2": "#a8742a", "hair": "#6a3a1e", "outfit_parts": ["stole"], "skin": "#c8a080", "tunic": "#d8c48a"}` · 그림 `res://assets/actors/monsters/raider_cutthroat.webp`
 

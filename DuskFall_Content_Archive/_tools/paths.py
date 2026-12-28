@@ -76,6 +76,8 @@ def run(db, i):
                 base = b
         if base is not None:
             todo.append((d['start'], base, ((d['start'], None),)))
+            if i == 'camp_party':  # 엔진이 join_<이름>·rest_<이름>으로 바로 들어간다
+                todo += [(n['id'], base, ((n['id'], None),)) for n in d['nodes']]
     while todo:
         nid, a, path = todo.pop(0)
         n = N.get(nid)

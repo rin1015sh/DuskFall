@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [등지기 베라](../03_NPC_Database/lg_vera.md)에게 말 걸기(칸 84,81) | `lg_home` 그리고 `lg_free_vera` 그리고 꺼짐(`lg_fled`) | `data/maps/calledan.json:3764` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [등지기 베라](../03_NPC_Database/lg_vera.md)에게 말 걸기(칸 84,81) | `lg_home` 그리고 `lg_free_vera` 그리고 꺼짐(`lg_fled`) | `data/maps/calledan.json:516` |
 
 ## 시작 노드
 

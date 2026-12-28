@@ -16,8 +16,8 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [긴 그림자](../03_NPC_Database/house_of_evening__long_shadow_0.md)에게 말 걸기(칸 73,30) | 꺼짐(`evening_lamp_broken`) | `data/maps/house_of_evening.json:566` |
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [긴 그림자](../03_NPC_Database/house_of_evening__long_shadow_0.md)에게 말 걸기(칸 91,17) | 꺼짐(`evening_lamp_broken`) | `data/maps/house_of_evening.json:567` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [긴 그림자](../03_NPC_Database/house_of_evening__long_shadow_0.md)에게 말 걸기(칸 73,30) | 꺼짐(`evening_lamp_broken`) | `data/maps/house_of_evening.json:122` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md)의 [긴 그림자](../03_NPC_Database/house_of_evening__long_shadow_0.md)에게 말 걸기(칸 91,17) | 꺼짐(`evening_lamp_broken`) | `data/maps/house_of_evening.json:123` |
 
 ## 시작 노드
 

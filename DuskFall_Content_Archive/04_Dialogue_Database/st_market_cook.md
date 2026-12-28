@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [하루장터](../02_World_and_Maps/lent_market.md)의 [밥집 도나](../03_NPC_Database/lent_market__lm_cook.md)에게 말 걸기(칸 24,44) | 조건 없음(항상) | `data/maps/lent_market.json:2166` |
+| [하루장터](../02_World_and_Maps/lent_market.md)의 [밥집 도나](../03_NPC_Database/lent_market__lm_cook.md)에게 말 걸기(칸 24,44) | 조건 없음(항상) | `data/maps/lent_market.json:2059` |
 
 ## 시작 노드
 

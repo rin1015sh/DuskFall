@@ -20,9 +20,9 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 천문원 구역 | 107,30 | `calm_mage_0` | 중립 | `observatory_calmed` | [calledan_calm_mage](../04_Dialogue_Database/calledan_calm_mage.md) | `data/maps/calledan.json:3500` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 천문원 구역 | 117,31 | `calm_mage_1` | 중립 | `observatory_calmed` | [calledan_calm_mage](../04_Dialogue_Database/calledan_calm_mage.md) | `data/maps/calledan.json:3511` |
-| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 천문원 구역 | 110,38 | `calm_mage_2` | 중립 | `observatory_calmed` | [calledan_calm_mage](../04_Dialogue_Database/calledan_calm_mage.md) | `data/maps/calledan.json:3522` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 천문원 구역 | 107,30 | `calm_mage_0` | 중립 | `observatory_calmed` | [calledan_calm_mage](../04_Dialogue_Database/calledan_calm_mage.md) | `data/maps/calledan.json:252` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 천문원 구역 | 117,31 | `calm_mage_1` | 중립 | `observatory_calmed` | [calledan_calm_mage](../04_Dialogue_Database/calledan_calm_mage.md) | `data/maps/calledan.json:263` |
+| [왕도 칼레단](../02_World_and_Maps/calledan.md) | 천문원 구역 | 110,38 | `calm_mage_2` | 중립 | `observatory_calmed` | [calledan_calm_mage](../04_Dialogue_Database/calledan_calm_mage.md) | `data/maps/calledan.json:274` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/grave_keeper.webp`
 

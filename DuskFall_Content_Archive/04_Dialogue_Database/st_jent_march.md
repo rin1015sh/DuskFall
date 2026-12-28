@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [젠트](../03_NPC_Database/vartan_march__jent.md)에게 말 걸기(칸 69,93) | `tc_rebels_free` | `data/maps/vartan_march.json:573` |
+| [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [젠트](../03_NPC_Database/vartan_march__jent.md)에게 말 걸기(칸 69,93) | `tc_rebels_free` | `data/maps/vartan_march.json:64` |
 
 ## 시작 노드
 

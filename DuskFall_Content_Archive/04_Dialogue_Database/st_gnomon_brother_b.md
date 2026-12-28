@@ -16,7 +16,7 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [해시계탑](../02_World_and_Maps/gnomon.md)의 [저녁의 수사](../03_NPC_Database/gnomon__chapel_brother_1.md)에게 말 걸기(칸 150,9) | `bruna_voice_embraced` | `data/maps/gnomon.json:642` |
+| [해시계탑](../02_World_and_Maps/gnomon.md)의 [저녁의 수사](../03_NPC_Database/gnomon__chapel_brother_1.md)에게 말 걸기(칸 150,9) | `bruna_voice_embraced` | `data/maps/gnomon.json:660` |
 
 ## 시작 노드
 

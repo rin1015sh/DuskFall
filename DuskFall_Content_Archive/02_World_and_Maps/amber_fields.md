@@ -54,7 +54,7 @@
 
 ### 타는 두렁
 
-`af_ember` · 구역 · `data/maps/amber_fields.json:2470`
+`af_ember` · 구역 · `data/maps/amber_fields.json:1891`
 
 - 적: 불 정령 ×1
 - 살펴볼 것: 재가 된 허수아비(생존 DC 10)
@@ -63,7 +63,7 @@
 
 ### 저녁 안으로
 
-`entry` · 구역 · 이동 지점 경계 안쪽 · `data/maps/amber_fields.json:2471`
+`entry` · 구역 · 이동 지점 경계 안쪽 · `data/maps/amber_fields.json:1892`
 
 - 살펴볼 것: 경계가 서 있던 자리(감지 DC 8)
 
@@ -91,7 +91,7 @@
 
 ### 재망토 야영지
 
-`ashcloak_camp` · 구역 · `data/maps/amber_fields.json:2474`
+`ashcloak_camp` · 구역 · `data/maps/amber_fields.json:1895`
 
 - 사람: [재망토 단장 마로크](../03_NPC_Database/marok.md); [재망토 기사](../03_NPC_Database/amber_fields__ashcloak_camp_0.md); [재망토 기사](../03_NPC_Database/amber_fields__ashcloak_camp_1.md); [재망토 기사](../03_NPC_Database/amber_fields__ashcloak_camp_2.md); [재망토 기사](../03_NPC_Database/amber_fields__ashcloak_camp_3.md)
 - 살펴볼 것: 기름 홈통(조사 DC 10), 갈라진 가장자리(생존 DC 13), 언덕 위의 배(역사 DC 10)
@@ -100,7 +100,7 @@
 
 ### (이름 없는 구역 ashcloak_hunt)
 
-`ashcloak_hunt` · 구역 · `data/maps/amber_fields.json:2475`
+`ashcloak_hunt` · 구역 · `data/maps/amber_fields.json:1896`
 
 - 사람: [재망토 정찰대](../03_NPC_Database/amber_fields__hunt_scout_0.md) 3명 (`ashcloak_fled`); [재망토 복수조](../03_NPC_Database/amber_fields__hunt_avenger_0.md) 5명 (`ashcloak_slain`)
 - 살펴볼 것: 협곡 위 바위(조사 DC 12), 절벽 위 괸 바위(감지 DC 12)
@@ -109,7 +109,7 @@
 
 ### 떨어진 해 구덩이
 
-`crater` · 구역 · `data/maps/amber_fields.json:2476`
+`crater` · 구역 · `data/maps/amber_fields.json:1897`
 
 - 사람: [재망토 정찰병](../03_NPC_Database/_groups.md#amber_fieldscrater_scout_0) 2명 (꺼짐(`ashcloak_truce`) 그리고 꺼짐(`ashcloak_allied`)); [재망토 정찰병](../03_NPC_Database/amber_fields__crater_ally_0.md) 2명 ((`ashcloak_truce` 또는 `ashcloak_allied`))
 - 적: 호박 망령 ×4
@@ -130,7 +130,7 @@
 
 ### (이름 없는 구역 debt_ambush)
 
-`debt_ambush` · 구역 · `data/maps/amber_fields.json:2478`
+`debt_ambush` · 구역 · `data/maps/amber_fields.json:1899`
 
 - 사람: [수금 수사 페넬](../03_NPC_Database/fenel.md) (`act1_odric_blackmailed`); [저녁의 집 수사](../03_NPC_Database/amber_fields__debt_0.md) 2명 (`act1_odric_blackmailed`); [저녁의 집 경비](../03_NPC_Database/amber_fields__debt_2.md) 2명 (`act1_odric_blackmailed`)
 - 물체·장치: 상자·담긴 물건(잠김) 1개(`debt_cart_box`)
@@ -138,7 +138,7 @@
 
 ### (이름 없는 구역 field_wraiths_a)
 
-`field_wraiths_a` · 구역 · `data/maps/amber_fields.json:2479`
+`field_wraiths_a` · 구역 · `data/maps/amber_fields.json:1900`
 
 - 사람: [새참을 알리던 이](../03_NPC_Database/_groups.md#amber_fieldsfield_wraith_a_2)
 - 적: 호박 망령 ×2
@@ -146,7 +146,7 @@
 
 ### (이름 없는 구역 field_wraiths_b)
 
-`field_wraiths_b` · 구역 · `data/maps/amber_fields.json:2480`
+`field_wraiths_b` · 구역 · `data/maps/amber_fields.json:1901`
 
 - 적: 호박 망령 ×4; 와이번 ×1
 - 살펴볼 것: 허공에 걸린 화살(감지 DC 8)
@@ -156,7 +156,7 @@
 
 ### 꺼진 등불 길
 
-`lamps` · 구역 · 이동 지점 왕도 초입 · `data/maps/amber_fields.json:2481`
+`lamps` · 구역 · 이동 지점 왕도 초입 · `data/maps/amber_fields.json:1902`
 
 - 사람: [등불 끄던 이](../03_NPC_Database/_groups.md#amber_fieldslamp_shade_2)
 - 적: 늘어진 그림자 ×3
@@ -174,7 +174,7 @@
 
 ### 멈춘 축제 행렬
 
-`royal_road` · 구역 · `data/maps/amber_fields.json:2483`
+`royal_road` · 구역 · `data/maps/amber_fields.json:1904`
 
 - 사람: [황혼 물든 마법사](../03_NPC_Database/rr_house_0.md) (`house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`)); [저녁의 집 수사](../03_NPC_Database/_groups.md#amber_fieldsrr_house_3) 2명 (`house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`)); [재망토 복수조](../03_NPC_Database/rr_ashcloak_0.md) (꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`)); [재망토 복수조](../03_NPC_Database/_groups.md#amber_fieldsrr_ashcloak_1) 5명 (꺼짐(`house_kept_freed`) 그리고 `ashcloak_slain` 그리고 꺼짐(`seen_ashcloak_hunt`) 그리고 꺼짐(`marok_forgave`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_hounds_done`)); [황혼 사냥개](../03_NPC_Database/rr_hound_0.md) (꺼짐(`house_kept_freed`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`ashcloak_slain`)); [황혼 사냥개](../03_NPC_Database/rr_hound_late_0.md) (꺼짐(`house_kept_freed`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_ashcloak_done`) 그리고 `ashcloak_slain` 그리고 (`seen_ashcloak_hunt` 또는 `marok_forgave`))
 - 적: 황혼 물든 마법사 ×1 (`house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`)); 사제 시종 ×1 (`house_kept_freed` 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`rr_hounds_done`)); 황혼 사냥개 ×2 (꺼짐(`house_kept_freed`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_ashcloak_done`) 그리고 꺼짐(`ashcloak_slain`)); 황혼 사냥개 ×2 (꺼짐(`house_kept_freed`) 그리고 꺼짐(`rr_house_done`) 그리고 꺼짐(`rr_ashcloak_done`) 그리고 `ashcloak_slain` 그리고 (`seen_ashcloak_hunt` 또는 `marok_forgave`))
@@ -184,19 +184,19 @@
 
 ### 점등인의 언덕
 
-`hill` · 구역 · 이동 지점 점등인의 언덕 · `data/maps/amber_fields.json:2484`
+`hill` · 구역 · 이동 지점 점등인의 언덕 · `data/maps/amber_fields.json:1905`
 
 - 사건: 대화 [lamplighter_bells](../04_Dialogue_Database/lamplighter_bells.md)
 
 ### (이름 없는 구역 calledan_gate)
 
-`calledan_gate` · 구역 · `data/maps/amber_fields.json:2485`
+`calledan_gate` · 구역 · `data/maps/amber_fields.json:1906`
 
 - 사건: 대화 [calledan_threshold](../04_Dialogue_Database/calledan_threshold.md)
 
 ### 굳은 강 밑
 
-`river_under` · 층·지하·굴 · `data/maps/amber_fields.json:2486`
+`river_under` · 층·지하·굴 · `data/maps/amber_fields.json:1907`
 
 - 살펴볼 것: 강의 배(자연 DC 10), 강바닥의 잠자리(조사 DC 10)
 - 물체·장치: 상자·담긴 물건(잠김) 1개(`river_chest`); 상자·담긴 물건 1개(`river_crate`)
@@ -204,7 +204,7 @@
 
 ### 해가 쪼갠 틈
 
-`sun_rift` · 구역 · `data/maps/amber_fields.json:2487`
+`sun_rift` · 구역 · `data/maps/amber_fields.json:1908`
 
 - 살펴볼 것: 틈 가장자리(자연 DC 12)
 
@@ -431,172 +431,172 @@
 
 ## 살펴보기
 
-**재가 된 허수아비** `af_ember_sign` — 생존 DC 10 · 칸 93,96 · 타는 두렁 · `data/maps/amber_fields.json:2975`
+**재가 된 허수아비** `af_ember_sign` — 생존 DC 10 · 칸 93,96 · 타는 두렁 · `data/maps/amber_fields.json:2396`
 
 - 성공: 허수아비가 선 채로 재가 되었습니다. 모자 챙까지 그대로인데, 손가락으로 건드리자 어깨부터 소리 없이 내려앉습니다.
 - 실패: 밭 가운데 잿빛 허수아비가 서 있습니다. 손을 대자마자 가루가 됩니다.
 
-**허공에 걸린 화살** `hung_arrows` — 감지 DC 8 · 칸 125,104 · (이름 없는 구역 `field_wraiths_b`) · `data/maps/amber_fields.json:2977`
+**허공에 걸린 화살** `hung_arrows` — 감지 DC 8 · 칸 125,104 · (이름 없는 구역 `field_wraiths_b`) · `data/maps/amber_fields.json:2398`
 
 - 성공: 화살 수십 대가 가슴 높이에 떠 있습니다. 깃은 아직 떨리는 모양 그대로입니다. 꺼진 등 밑에 나방 한 마리가 떨어져 있습니다. 부싯돌을 켜자, 불빛이 닿은 쪽 날개만 한 번 퍼덕입니다.
 - 실패: 화살 수십 대가 가슴 높이에 떠 있습니다. 촉은 모두 동쪽을 봅니다. 줄 끝에 꺼진 등이 하나 서 있습니다.
 
-**떠 있는 꽃잎** `garden_petals` — 감지 DC 8 · 칸 155,95 · (이름 없는 구역 `field_wraiths_a`) · `data/maps/amber_fields.json:2992`
+**떠 있는 꽃잎** `garden_petals` — 감지 DC 8 · 칸 155,95 · (이름 없는 구역 `field_wraiths_a`) · `data/maps/amber_fields.json:2413`
 
 - 성공: 이 들판에는 꽃나무가 한 그루도 없는데, 흰 꽃잎 몇 장이 허리 높이에 떠 있습니다. 바람이 부는데도 꿈쩍하지 않습니다. 꽃잎은 동쪽으로 갈수록 많아지고, 그 너머로 담 같은 것이 보였다 안 보였다 합니다.
 - 실패: 당신은 꽃잎 한 장을 손끝으로 밀어 봅니다. 꽃잎은 밀리지 않습니다. 그런데 이 들에 이런 꽃을 피울 나무가 있었던가요?
 
-**추수꾼** `moment_harvester` — 통찰 DC 8 · 칸 30,67 · 구역 밖 · `data/maps/amber_fields.json:3012`
+**추수꾼** `moment_harvester` — 통찰 DC 8 · 칸 30,67 · 구역 밖 · `data/maps/amber_fields.json:2433`
 
 - 성공: 추수꾼이 마지막 이삭 한 줌을 앞에 두고 낫을 들어 올린 채 멈춰 있습니다. 베어 놓은 단은 벌써 다 묶었고, 겉옷은 돌담에 개켜 두었습니다. 분명 이것만 베고 집에 갈 참이었을 겁니다.
 - 실패: 추수꾼이 낫을 들어 올린 채 굳어 있고, 발치에는 이삭이 조금 남아 있습니다. 그런데 눈은 낫 끝이 아니라 다른 데를 보고 있네요.
 
-**우체부** `moment_postman` — 통찰 DC 8 · 칸 48,79 · 구역 밖 · `data/maps/amber_fields.json:3032`
+**우체부** `moment_postman` — 통찰 DC 8 · 칸 48,79 · 구역 밖 · `data/maps/amber_fields.json:2453`
 
 - 성공: 우체부의 손에 편지가 한 통 들려 있습니다. 봉투에는 「큰 해넘이제 날 꼭 전할 것」이라고 적혀 있고, 받는 이의 주소는 칼레단입니다.
 - 실패: 우체부가 봉투 하나를 꼭 쥐고 있는데, 하필 엄지가 글씨를 덮고 있습니다. 당신이 펴 보려 해도 그 엄지는 펴지지 않습니다.
 
-**연인 둘** `moment_lovers` — 통찰 DC 8 · 칸 58,63 · 구역 밖 · `data/maps/amber_fields.json:3052`
+**연인 둘** `moment_lovers` — 통찰 DC 8 · 칸 58,63 · 구역 밖 · `data/maps/amber_fields.json:2473`
 
 - 성공: 두 사람은 막 입을 맞추려던 참입니다. 그대로 15년째, 아직도 막 맞추려던 참입니다.
 - 실패: 두 사람이 손바닥 하나 들어갈까 말까 하게 바짝 마주 서 있습니다. 어쩌면 다투던 중인지도 모르겠습니다.
 
-**아이와 개** `moment_child` — 통찰 DC 8 · 칸 70,77 · 구역 밖 · `data/maps/amber_fields.json:3064`
+**아이와 개** `moment_child` — 통찰 DC 8 · 칸 70,77 · 구역 밖 · `data/maps/amber_fields.json:2485`
 
 - 성공: 아이가 던진 막대기가 공중에 멈춰 있고, 개는 그걸 물려고 막 뛰어오르는 중입니다. 둘의 놀이는 거기서 끝나지도 이어지지도 않습니다.
 - 실패: 아이는 팔을 크게 휘두른 채 웃고 있고, 개는 네 발이 다 땅에서 떨어져 있습니다. 둘이 똑같은 데를 올려다보고 있네요.
 
-**늙은 사제** `moment_priest` — 통찰 DC 8 · 칸 88,83 · 구역 밖 · `data/maps/amber_fields.json:3084`
+**늙은 사제** `moment_priest` — 통찰 DC 8 · 칸 88,83 · 구역 밖 · `data/maps/amber_fields.json:2505`
 
 - 성공: 늙은 사제가 종을 칠 망치를 들어 올리고 있습니다. 그 순간은 아직도 오지 않았습니다.
 - 실패: 늙은 사제가 팔을 치켜든 채 서 있는데, 한 손으로 버틸 만한 무게가 아닙니다. 눈은 서쪽에 가 있습니다.
 
-**병사** `moment_soldier` — 통찰 DC 8 · 칸 100,67 · 구역 밖 · `data/maps/amber_fields.json:3096`
+**병사** `moment_soldier` — 통찰 DC 8 · 칸 100,67 · 구역 밖 · `data/maps/amber_fields.json:2517`
 
 - 성공: 이 병사는 동쪽, 그러니까 경계 쪽으로 뛰다가 멈췄습니다. 뒤에서 쫓아오는 것은 없고, 얼굴은 웃고 있습니다.
 - 실패: 병사 하나가 뛰던 모습 그대로 멈춰 있습니다. 달아나던 길인지 달려가던 길인지, 발만 봐서는 알 수가 없습니다.
 
-**유리 흙** `fallen_sunshard` — 감지 DC 14 · 칸 111,47 · 떨어진 해 구덩이 · `data/maps/amber_fields.json:3116`
+**유리 흙** `fallen_sunshard` — 감지 DC 14 · 칸 111,47 · 떨어진 해 구덩이 · `data/maps/amber_fields.json:2537`
 
 - 성공: 유리처럼 녹은 흙 속에서 손바닥만 한 조각 하나가 아직 숨 쉬듯 깜빡이고 있습니다. 당신이 집어 들자 손등의 반원이 그것을 알아봅니다. — 켜지는 태그 [`has_dawn_shard`](../10_World_State_and_Flags/flags_ghij.md#has_dawn_shard) · 얻는 것 [새벽 조각](../07_Item_and_Equipment_Database/item_misc.md#dawn_shard)
 - 실패: 여기 흙은 유리처럼 녹아 있습니다. 방금 어디선가 빛이 깜빡인 것 같은데, 다시 보면 그저 번들거리는 흙입니다.
 
-**우물가 게시판** `stillvale_rules` — 조사 DC 1 · 칸 86,113 · 고요골 · `data/maps/amber_fields.json:3138`
+**우물가 게시판** `stillvale_rules` — 조사 DC 1 · 칸 86,113 · 고요골 · `data/maps/amber_fields.json:2559`
 
 - 성공: 우물가 게시판에 마을 규칙이 또박또박 적혀 있습니다. 「고요골 규칙: 1. 서두르지 말 것. 2. 이름을 부르지 말 것. 3. 내일 일은 내일도 오지 않는다.」
 - 실패: 「고요골 규칙」까지는 또렷한데, 그 밑은 손때에 번들거려 읽히지 않습니다.
 
-**협곡 위 바위** `canyon_rocks` — 조사 DC 12 · 칸 38,16 · (이름 없는 구역 `ashcloak_hunt`) · `data/maps/amber_fields.json:3153`
+**협곡 위 바위** `canyon_rocks` — 조사 DC 12 · 칸 38,16 · (이름 없는 구역 `ashcloak_hunt`) · `data/maps/amber_fields.json:2574`
 
 - 성공: 협곡 서쪽 벽에 위로 오를 만한 틈이 하나 있습니다. 저 위에서는 길 전체가 내려다보이겠군요. 활을 쏜다면 저 자리를 먼저 잡는 쪽이 이길 겁니다.
 - 실패: 협곡 벽이 가파르게 솟아 있어 위쪽은 보이지 않습니다. 당신은 목이 뻐근해질 때까지 올려다보다가 그만둡니다.
 
-**절벽 위 괸 바위** `canyon_boulders_look` — 감지 DC 12 · 칸 41,30 · (이름 없는 구역 `ashcloak_hunt`) · `data/maps/amber_fields.json:3170`
+**절벽 위 괸 바위** `canyon_boulders_look` — 감지 DC 12 · 칸 41,30 · (이름 없는 구역 `ashcloak_hunt`) · `data/maps/amber_fields.json:2591`
 
 - 성공: 양쪽 절벽 끝에 바위가 쐐기 하나로 걸려 있습니다. 아래 협곡 길은 좁아서 피할 데가 없습니다. 위에서 쐐기를 치면 길이 한 번은 깨끗이 쓸리겠네요.
 - 실패: 절벽 끝에 바위들이 아슬아슬하게 얹혀 있습니다. 굴러온 돌이 저런 자리에 저절로 멈춰 서는 일은 드뭅니다.
 
-**기름 홈통** `oil_chute_look` — 조사 DC 10 · 칸 85,24 · 재망토 야영지 · `data/maps/amber_fields.json:3190`
+**기름 홈통** `oil_chute_look` — 조사 DC 10 · 칸 85,24 · 재망토 야영지 · `data/maps/amber_fields.json:2611`
 
 - 성공: 나무 홈통이 비탈 아래로 이어지고, 위쪽 통에는 기름이 가득 들어 있습니다. 레버를 당기면 언덕길이 온통 미끄러워질 겁니다. 거기 불까지 붙이면 더 볼만하겠지요.
 - 실패: 비탈을 따라 나무 홈통이 내려갑니다. 물길인가 싶은데, 물길치고는 냄새가 미끈합니다.
 
-**멈춘 물레바퀴** `mill_wheel` — 비전학 DC 10 · 칸 26,108 · 버려진 물방앗간 · `data/maps/amber_fields.json:3205`
+**멈춘 물레바퀴** `mill_wheel` — 비전학 DC 10 · 칸 26,108 · 버려진 물방앗간 · `data/maps/amber_fields.json:2626`
 
 - 성공: 바퀴 날개 사이에 물이 맺힌 채 떨어지지 않습니다. 당신이 물방울 하나를 손끝으로 밀어 보아도 움직이지 않습니다. 멈춘 것은 시간이 아니라 물입니다.
 - 실패: 바퀴 축은 멀쩡합니다. 그런데 당신이 온몸으로 밀어도 바퀴는 돌지 않고, 어디에 걸렸는지도 보이지 않습니다.
 
-**갈라진 가장자리** `crater_lip_look` — 생존 DC 13 · 칸 98,29 · 떨어진 해 구덩이 · `data/maps/amber_fields.json:3225`
+**갈라진 가장자리** `crater_lip_look` — 생존 DC 13 · 칸 98,29 · 떨어진 해 구덩이 · `data/maps/amber_fields.json:2646`
 
 - 성공: 가장자리 흙은 밑이 텅 비어 있습니다. 한 사람은 버티겠지만 둘이 올라서면 무너질 겁니다. 적을 이리로 꾀어낼 수만 있다면 쓸모가 있겠군요.
 - 실패: 가장자리에서 잔돌이 자꾸 굴러떨어집니다. 바닥에 닿는 소리가 생각보다 늦게 들립니다.
 
-**삐걱이는 마루** `stillvale_floor_look` — 감지 DC 12 · 칸 91,120 · 고요골 집 · `data/maps/amber_fields.json:3240`
+**삐걱이는 마루** `stillvale_floor_look` — 감지 DC 12 · 칸 91,120 · 고요골 집 · `data/maps/amber_fields.json:2661`
 
 - 성공: 당신이 발로 두드려 보니 마루 밑이 비어 있습니다. 아래에 저장고가 있는 모양인데, 잘못 디디면 그대로 꺼질 것 같습니다.
 - 실패: 한 걸음 디딜 때마다 마루가 삐걱거리며 웁니다. 그저 낡아서일까요, 아니면 다른 까닭이 있는 걸까요?
 
-**차려진 식탁** `stillvale_table` — 통찰 DC 8 · 칸 76,106 · 고요골 집 · `data/maps/amber_fields.json:3255`
+**차려진 식탁** `stillvale_table` — 통찰 DC 8 · 칸 76,106 · 고요골 집 · `data/maps/amber_fields.json:2676`
 
 - 성공: 상 위의 국은 아직 따뜻합니다. 숟가락 하나가 입으로 가다 멈춘 자리에 그대로 떠 있는데, 정작 먹던 사람이 없습니다.
 - 실패: 상이 말끔히 차려져 있어서 누가 방금 일어난 자리 같습니다. 그런데 의자가 뒤로 밀린 흔적이 없네요.
 
-**수도원 기록부** `chapter_register` — 조사 DC 13 · 칸 16,42 · 출장 수도원 예배당 · `data/maps/amber_fields.json:3272`
+**수도원 기록부** `chapter_register` — 조사 DC 13 · 칸 16,42 · 출장 수도원 예배당 · `data/maps/amber_fields.json:2693`
 
 - 성공: 수도원 기록부에 「헌납 인계 — 바르탄 70.」이라는 줄이 있습니다. 그 밑에는 다른 사람이 「인계받은 사람들은 어디로 갔는가?」라고 적어 두었습니다. 대답은 어디에도 없습니다. — 켜지는 태그 [`chapter_register_read`](../10_World_State_and_Flags/flags_abc.md#chapter_register_read)
 - 실패: 기도 시간과 초 값만 몇 해 치가 이어지고, 한 쪽은 눌어붙어 떨어지지 않습니다. 어딘가에 맞춰 볼 다른 장부가 있을 겁니다.
 
-**공중의 편지** `frozen_letter` — 감지 DC 8 · 칸 49,77 · 구역 밖 · `data/maps/amber_fields.json:3293`
+**공중의 편지** `frozen_letter` — 감지 DC 8 · 칸 49,77 · 구역 밖 · `data/maps/amber_fields.json:2714`
 
 - 성공: 우편배달부의 손에서 떨어지던 편지가 무릎 높이에 떠 있습니다. 당신이 몸을 숙여 읽어 보니, 겉봉에 「고요골 로웨나에게 — 아버지가.」라고 적혀 있습니다. — 켜지는 태그 [`rowena_letter_seen`](../10_World_State_and_Flags/flags_opqr.md#rowena_letter_seen)
 - 실패: 떨어지다 만 편지 한 통이 겉봉을 땅으로 향한 채 떠 있습니다. 당신이 돌려 보려 해도 돌아가지 않습니다. 배달부는 고요골 쪽으로 가던 길이었습니다.
 
-**굳은 여인** `feran_wife` — 통찰 DC 8 · 칸 130,63 · (이름 없는 구역 `feran`) · `data/maps/amber_fields.json:3314`
+**굳은 여인** `feran_wife` — 통찰 DC 8 · 칸 130,63 · (이름 없는 구역 `feran`) · `data/maps/amber_fields.json:2735`
 
 - 성공: 여인의 맨손가락에 반지 자국만 희게 남아 있습니다. 온몸이 굳었는데 그 손만 따뜻합니다. 누군가 아주 오랫동안 이 손을 감싸 쥐고 있었던 게 분명합니다.
 - 실패: 여인의 얼굴은 편안해 보입니다. 한쪽 손만 앞으로 나와 있습니다. 비어 있는데, 손가락은 무언가를 쥔 듯 굽었습니다.
 
-**휘어진 가로등** `bent_lamp` — 통찰 DC 8 · 칸 111,72 · 꺼진 등불 길 · `data/maps/amber_fields.json:3334`
+**휘어진 가로등** `bent_lamp` — 통찰 DC 8 · 칸 111,72 · 꺼진 등불 길 · `data/maps/amber_fields.json:2755`
 
 - 성공: 가로등 기둥에 점등인이 하루에 하나씩 새긴 줄이 빼곡합니다. 마지막 줄은 반만 그어져 있습니다. 해가 지지 않았으니, 그날은 불을 켤 필요가 없었습니다.
 - 실패: 휘어진 가로등 기둥의 눈높이에 칼자국이 촘촘히 나 있습니다. 누가 장난으로 낸 것치고는 간격이 너무 고릅니다.
 
-**꽃수레** `festival_cart` — 통찰 DC 8 · 칸 133,78 · 멈춘 축제 행렬 · `data/maps/amber_fields.json:3354`
+**꽃수레** `festival_cart` — 통찰 DC 8 · 칸 133,78 · 멈춘 축제 행렬 · `data/maps/amber_fields.json:2775`
 
 - 성공: 수레에 해넘이제 때 뿌릴 꽃이 가득한데, 15년째 한 송이도 시들지 않았습니다. 수레꾼은 해가 지면 던지려고 꽃 한 줌을 쥐고 기다리는 중입니다.
 - 실패: 꽃을 가득 실은 수레인데 수레꾼은 팔 생각도 내릴 생각도 없어 보입니다. 주먹 하나를 꼭 쥔 채 서쪽만 보고 있습니다.
 
-**강의 배** `river_ceiling` — 자연 DC 10 · 칸 236,20 · 굳은 강 밑 · `data/maps/amber_fields.json:3374`
+**강의 배** `river_ceiling` — 자연 DC 10 · 칸 236,20 · 굳은 강 밑 · `data/maps/amber_fields.json:2795`
 
 - 성공: 당신의 머리 위로 강이 지나가고, 물고기 한 마리의 그림자가 지느러미를 편 채 걸려 있습니다. 손을 뻗어 만져 보아도 손끝이 젖지 않습니다. 저 물은 떨어질 순간을 아직 만나지 못한 겁니다.
 - 실패: 강이 머리 위로 지나가는데 물소리가 나지 않습니다. 저만한 물이 한 방울도 쏟아지지 않으니, 당신의 어깨가 자꾸 움츠러듭니다.
 
-**강바닥의 잠자리** `river_bed_note` — 조사 DC 10 · 칸 211,10 · 굳은 강 밑 · `data/maps/amber_fields.json:3394`
+**강바닥의 잠자리** `river_bed_note` — 조사 DC 10 · 칸 211,10 · 굳은 강 밑 · `data/maps/amber_fields.json:2815`
 
 - 성공: 방앗간 일꾼이 지내던 잠자리입니다. 벽에 금이 열일곱 줄 있고, 고요골 저장고까지 파 들어간 길도 이 사람 솜씨입니다. 마지막 줄 옆에는 「거기 사람들은 배고프단 말을 안 한다. 이상하다.」라고 적혀 있습니다.
 - 실패: 짚자리와 빈 그릇이 있습니다. 벽에 뭔가 새겨 두었는데 물이끼가 다 덮어 버렸습니다.
 
-**언덕 위의 배** `camp_boats` — 역사 DC 10 · 칸 80,9 · 재망토 야영지 · `data/maps/amber_fields.json:3409`
+**언덕 위의 배** `camp_boats` — 역사 DC 10 · 칸 80,9 · 재망토 야영지 · `data/maps/amber_fields.json:2830`
 
 - 성공: 강배가 다섯 척 있습니다. 물이 멈춘 날 강에 박혀 버린 것을 재망토가 이 언덕까지 끌어 올렸습니다. 뱃전에는 '내일', '모레', '다음 봄'이라는 옛 이름이 남아 있네요.
 - 실패: 물도 없는 언덕에 강배들이 올라와 있습니다. 밑창은 긁힌 자국투성이이고, 뱃전의 글씨는 칠이 벗겨져 읽을 수가 없습니다.
 
-**멈춘 파도** `wave_look` — 자연 DC 12 · 칸 58,53 · 구역 밖 · `data/maps/amber_fields.json:3429`
+**멈춘 파도** `wave_look` — 자연 DC 12 · 칸 58,53 · 구역 밖 · `data/maps/amber_fields.json:2850`
 
 - 성공: 밀밭은 바람에 눕던 모습 그대로 굳어 버렸습니다. 당신이 이삭 하나를 꺾자 유리처럼 부러집니다. 부러진 자리에서 십오 년 전 여름 냄새가 납니다.
 - 실패: 바람도 없는데 밀밭이 한쪽으로 누워 있습니다. 당신의 옷자락이 스치자 어디선가 유리 긁는 소리가 납니다.
 
-**작은 발자국** `small_prints` — 생존 DC 10 · 칸 15,28 · 구역 밖 · `data/maps/amber_fields.json:3449`
+**작은 발자국** `small_prints` — 생존 DC 10 · 칸 15,28 · 구역 밖 · `data/maps/amber_fields.json:2870`
 
 - 성공: 고블린 발자국인데, 들어간 자국은 없고 나온 자국뿐입니다. 열다섯 해 전 것이 굳은 흙에 그대로 남았습니다. 그중 하나는 가다가 자꾸 돌아서서 북서쪽을 보았군요. — 켜지는 태그 [`gw_prints`](../10_World_State_and_Flags/flags_ghij.md#gw_prints)
 - 실패: 작은 맨발 자국이 북서쪽 숲에서 나와 있습니다. 아이들 발인가 했는데 발톱이 깁니다. 흙이 굳어 버려 언제 찍힌 것인지는 가늠이 안 됩니다.
 
-**북쪽의 불빛** `far_fall` — 감지 DC 9 · 칸 106,20 · 구역 밖 · `data/maps/amber_fields.json:3470`
+**북쪽의 불빛** `far_fall` — 감지 DC 9 · 칸 106,20 · 구역 밖 · `data/maps/amber_fields.json:2891`
 
 - 성공: 북쪽 하늘에서 불빛 하나가 떨어집니다. 그런데 잠시 뒤, 똑같은 불빛이 똑같은 자리에서 또 떨어집니다. — 켜지는 태그 [`sw_fall_seen`](../10_World_State_and_Flags/flags_stuv.md#sw_fall_seen)
 - 실패: 북쪽 하늘에서 뭔가 번쩍했는데, 당신이 고개를 돌렸을 때는 벌써 사라지고 없습니다. 한 박자 늦게 그쪽에서 소리가 옵니다.
 
-**모래가 묻은 이정표** `lent_market_sign` — 조사 DC 9 · 칸 54,110 · 구역 밖 · `data/maps/amber_fields.json:3491`
+**모래가 묻은 이정표** `lent_market_sign` — 조사 DC 9 · 칸 54,110 · 구역 밖 · `data/maps/amber_fields.json:2912`
 
 - 성공: 이정표에 「하루 팝니다. 남쪽으로 반나절.」이라고 적혀 있습니다. 밑동에 흘린 호박빛 모래에 발을 대자, 저리던 다리가 가벼워집니다. 고요골에서 온 수레바퀴 자국이 남쪽으로 이어지는데, 갈 때 난 자국이 더 깊습니다. — 켜지는 태그 [`lm_heard_road`](../10_World_State_and_Flags/flags_klmn.md#lm_heard_road)
 - 실패: 「하루 팝니다」까지는 읽히는데, 아랫줄은 모래가 엉겨 뭉개졌습니다. 멀쩡한 것은 남쪽을 가리키는 화살표뿐입니다.
 
-**경계가 서 있던 자리** `border_gone` — 감지 DC 8 · 칸 5,67 · 저녁 안으로 · 조건 `bell_5` · `data/maps/amber_fields.json:3512`
+**경계가 서 있던 자리** `border_gone` — 감지 DC 8 · 칸 5,67 · 저녁 안으로 · 조건 `bell_5` · `data/maps/amber_fields.json:2933`
 
 - 성공: 빛의 벽은 사라지고 땅에 불에 그은 듯한 금만 남았습니다. 금 너머 바르탄의 들도 이제 이쪽과 같은 빛깔입니다. 멀리 언덕 위에 [gold]노란 등불[/gold] 하나가 보이는데, 이 풍경에서 흔들리는 것은 그것뿐입니다.
 - 실패: 벽이 섰던 자리가 휑합니다. 이제 한 걸음이면 저쪽입니다. 멀리서 뭔가 움직인 것 같은데, 다시 보면 보이지 않습니다.
 
-**녹지 않은 눈** `frozen_track` — 생존 DC 12 · 칸 135,24 · 구역 밖 · `data/maps/amber_fields.json:3533`
+**녹지 않은 눈** `frozen_track` — 생존 DC 12 · 칸 135,24 · 구역 밖 · `data/maps/amber_fields.json:2954`
 
 - 성공: 여기부터 북쪽으로만 눈이 쌓여 있습니다. 숯 부스러기가 떨어진 썰매 자국이 [b]북쪽으로[/b] 나 있고, 그 옆을 네 발가락짜리 작은 발자국들이 나란히 갔습니다. 노래라도 불렀는지 발걸음이 모두 맞습니다. — 켜지는 태그 [`ff_track_seen`](../10_World_State_and_Flags/flags_def.md#ff_track_seen)
 - 실패: 여기부터 북쪽으로만 눈이 쌓여 있습니다. 선을 그은 것처럼 뚜렷합니다. 눈송이 몇 개는 떨어지다 말고 떠 있습니다.
 
-**파인 길** `drag_road` — 생존 DC 12 · 칸 81,127 · 고요골 · `data/maps/amber_fields.json:3554`
+**파인 길** `drag_road` — 생존 DC 12 · 칸 81,127 · 고요골 · `data/maps/amber_fields.json:2975`
 
 - 성공: 무거운 돌을 끌고 간 자국이 남쪽으로 나 있습니다. 발자국은 네모나고, 보폭이 한 치도 다르지 않습니다. 같은 길을 수천 번 오간 자국입니다. 고요골의 묘지에서 빈자리가 난 것도 이 길가입니다. — 켜지는 태그 [`gs_track_seen`](../10_World_State_and_Flags/flags_ghij.md#gs_track_seen)
 - 실패: 무거운 돌을 끌고 간 자국이 남쪽으로 나 있습니다. 그 끝에, 하늘 쪽으로 올라가다 만 무언가가 보입니다.
 
-**틈 가장자리** `rift_edge` — 자연 DC 12 · 칸 85,73 · 해가 쪼갠 틈 · `data/maps/amber_fields.json:3575`
+**틈 가장자리** `rift_edge` — 자연 DC 12 · 칸 85,73 · 해가 쪼갠 틈 · `data/maps/amber_fields.json:2996`
 
 - 성공: 갈라진 벽에 밀 뿌리가 아직 매달려 있습니다. 돌을 떨어뜨리니 열을 셀 때까지 소리가 나지 않다가, 돌이 다시 손 높이로 천천히 떠오릅니다.
 - 실패: 돌을 떨어뜨려 봅니다. 바닥에 닿는 소리가 들리지 않습니다.
@@ -605,54 +605,54 @@
 
 | id | 종류 | 자리 | 칸 | 내용 | 원본 |
 |---|---|---|---|---|---|
-| `af_ember_crate` | 상자·담긴 물건 | 타는 두렁 | 100,95 | 안에 든 것: [원소 처치 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_elemental_slaying) ×2, [산 저항의 영약](../07_Item_and_Equipment_Database/item_potion.md#elixir_of_acid_resistance) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×70<br>내구 8 · AC 15 | `2533` |
-| `field_lamp_a` | 장치 | (이름 없는 구역 `field_wraiths_b`) | 129,103 | 작동 → 빛 field_lamp_a<br>작동 → volley field_volley_a<br>내구 20 · AC 19 | `2535` |
-| `field_lamp_b` | 장치 | (이름 없는 구역 `field_wraiths_b`) | 131,115 | 작동 → 빛 field_lamp_b<br>작동 → volley field_volley_b<br>내구 20 · AC 19 | `2552` |
-| `field_lamp_c` | 장치 | (이름 없는 구역 `field_wraiths_b`) | 125,115 | 작동 → 빛 field_lamp_c<br>작동 → volley field_flame<br>내구 20 · AC 19 | `2569` |
-| `sun_shard_0` | 터지는 물체 | 떨어진 해 구덩이 | 104,44 | 부서지면 반경 2칸 3d6 radiant(DC 13)<br>내구 6 · AC 12 | `2592` |
-| `sun_shard_1` | 터지는 물체 | 떨어진 해 구덩이 | 110,52 | 부서지면 반경 2칸 3d6 radiant(DC 13)<br>내구 6 · AC 12 | `2601` |
-| `sun_shard_2` | 터지는 물체 | 떨어진 해 구덩이 | 118,44 | 부서지면 반경 2칸 3d6 radiant(DC 13)<br>내구 6 · AC 12 | `2610` |
-| `sun_shard_3` | 터지는 물체 | 떨어진 해 구덩이 | 114,38 | 부서지면 반경 2칸 3d6 radiant(DC 13)<br>내구 6 · AC 12 | `2619` |
-| `mill_door` | 문 | 물방앗간 | 32,112 | 내구 18 · AC 15 | `2621` |
-| `ashcloak_oil_a` | 쏟아지는 통 | 재망토 야영지 | 92,20 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 15 | `2622` |
-| `ashcloak_oil_b` | 쏟아지는 통 | 재망토 야영지 | 70,14 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 15 | `2623` |
-| `ashcloak_chest` | 상자·담긴 물건(잠김) | 재망토 야영지 | 80,6 | 잠김 DC 20<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×150, [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×2<br>정해진 전리품: [긴 행군의 정강이받이](../07_Item_and_Equipment_Database/magic_accessories.md#greaves_of_the_long_march)<br>내구 12 · AC 15 | `2626` |
-| `house_offering_box` | 상자·담긴 물건(잠김) | 출장 수도원 예배당 | 20,40 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×90, [수면 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_sleep) ×2<br>주인: `house`(훔치면 범죄)<br>내구 8 · AC 15 | `2638` |
-| `stillvale_larder` | 상자·담긴 물건 | 고요골 집 | 93,120 | 안에 든 것: [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) ×2, [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) ×3<br>주인: `house`(훔치면 범죄)<br>내구 8 · AC 15 | `2649` |
-| `debt_cart_box` | 상자·담긴 물건(잠김) | (이름 없는 구역 `debt_ambush`) | 47,92 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×120<br>내구 12 · AC 15 | `2652` |
-| `canyon_boulder_w` | 굴릴 수 있는 바위 | (이름 없는 구역 `ashcloak_hunt`) | 37,20 | 굴리면 6d6 bludgeoning(내성 민첩 DC 15, 최대 14칸)<br>내구 60 · AC 17 | `2663` |
-| `canyon_wedge_w` | 부수면 일이 생기는 물체 | (이름 없는 구역 `ashcloak_hunt`) | 36,20 | 부수면 → 굴러가는 바위 canyon_boulder_w<br>내구 6 · AC 12 | `2672` |
-| `canyon_boulder_e` | 굴릴 수 있는 바위 | (이름 없는 구역 `ashcloak_hunt`) | 44,12 | 굴리면 6d6 bludgeoning(내성 민첩 DC 15, 최대 14칸)<br>내구 60 · AC 17 | `2674` |
-| `canyon_wedge_e` | 부수면 일이 생기는 물체 | (이름 없는 구역 `ashcloak_hunt`) | 45,12 | 부수면 → 굴러가는 바위 canyon_boulder_e<br>내구 6 · AC 12 | `2683` |
-| `ashcloak_keg_a` | 터지는 물체 | 재망토 야영지 | 75,20 | 부서지면 반경 2칸 4d6 fire(DC 15) — 화약통이 터졌다<br>쏟아지는 표면: 화염 반경 1칸<br>내구 3 · AC 13 | `2685` |
-| `ashcloak_keg_b` | 터지는 물체 | 재망토 야영지 | 93,14 | 부서지면 반경 2칸 4d6 fire(DC 15) — 화약통이 터졌다<br>쏟아지는 표면: 화염 반경 1칸<br>내구 3 · AC 13 | `2696` |
-| `oil_chute` | 장치 | 재망토 야영지 | 84,23 | 작동 → 표면 oil<br>내구 10 · AC 15 | `2707` |
-| `ashcloak_armory` | 상자·담긴 물건 | 재망토 야영지 | 76,8 | 안에 든 것: [불의 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_fire) ×4, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>주인: `ashcloak`(훔치면 범죄)<br>내구 12 · AC 15 | `2716` |
-| `mill_sluice` | 장치 | 버려진 물방앗간 | 37,106 | 작동 → 표면 water<br>내구 10 · AC 15 | `2728` |
-| `mill_hoist` | 떨어뜨릴 수 있는 물체 | 버려진 물방앗간 | 33,114 | 부서지면 반경 1칸 3d8 bludgeoning(DC 15) — 매단 짐이 떨어졌다<br>내구 2 · AC 12 | `2737` |
-| `mill_water` | 쏟아지는 통 | 버려진 물방앗간 | 39,110 | 쏟아지는 표면: 물 반경 1칸<br>내구 4 · AC 15 | `2747` |
-| `stillvale_cellar_box` | 상자·담긴 물건(잠김) | 고요골 집 | 93,120 | 잠김 DC 10<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×40, [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×1<br>주인: `stillvale`(훔치면 범죄)<br>내구 12 · AC 15 | `2749` |
-| `stillvale_rain_0` | 쏟아지는 통 | 고요골 집 | 68,107 | 쏟아지는 표면: 물 반경 1칸<br>내구 4 · AC 15 | `2761` |
-| `stillvale_rain_1` | 쏟아지는 통 | 고요골 | 85,107 | 쏟아지는 표면: 물 반경 1칸<br>내구 4 · AC 15 | `2762` |
-| `stillvale_rain_2` | 쏟아지는 통 | 고요골 | 72,121 | 쏟아지는 표면: 물 반경 1칸<br>내구 4 · AC 15 | `2763` |
-| `chapter_oil` | 쏟아지는 통 | 출장 수도원 예배당 | 22,40 | 쏟아지는 표면: 기름 반경 1칸<br>내구 1 · AC 10 | `2764` |
-| `dead_lamp_0` | 장치 | 꺼진 등불 길 | 106,70 | 판정 손재주 DC 12<br>작동 → 빛 dead_lamp_0<br>작동 → vanish long_shadow<br>내구 20 · AC 19 | `2766` |
-| `dead_lamp_1` | 장치 | 꺼진 등불 길 | 116,73 | 판정 손재주 DC 12<br>작동 → 빛 dead_lamp_1<br>작동 → vanish long_shadow<br>내구 20 · AC 19 | `2784` |
-| `dead_lamp_2` | 장치 | 꺼진 등불 길 | 108,77 | 판정 손재주 DC 12<br>작동 → 빛 dead_lamp_2<br>작동 → vanish long_shadow<br>내구 20 · AC 19 | `2802` |
-| `dead_lamp_3` | 장치 | 꺼진 등불 길 | 113,79 | 판정 손재주 DC 12<br>작동 → 빛 dead_lamp_3<br>작동 → vanish long_shadow<br>내구 20 · AC 19 | `2820` |
-| `dead_lamp_4` | 장치 | 꺼진 등불 길 | 118,80 | 판정 손재주 DC 12<br>작동 → 빛 dead_lamp_4<br>작동 → vanish long_shadow<br>내구 20 · AC 19 | `2838` |
-| `royal_lamp_0` | 장치 | 멈춘 축제 행렬 | 129,74 | 판정 손재주 DC 12<br>작동 → 빛 royal_lamp_0<br>내구 20 · AC 19 | `2856` |
-| `royal_lamp_1` | 장치 | 멈춘 축제 행렬 | 139,75 | 판정 손재주 DC 12<br>작동 → 빛 royal_lamp_1<br>내구 20 · AC 19 | `2874` |
-| `royal_lamp_2` | 장치 | 멈춘 축제 행렬 | 140,82 | 판정 손재주 DC 12<br>작동 → 빛 royal_lamp_2<br>내구 20 · AC 19 | `2892` |
-| `river_chest` | 상자·담긴 물건(잠김) | 굳은 강 밑 | 232,23 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×85, [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×1<br>정해진 전리품: [떠돌이 악사의 장갑](../07_Item_and_Equipment_Database/magic_accessories.md#gloves_of_the_wandering_minstrel)<br>내구 12 · AC 15 | `2911` |
-| `river_crate` | 상자·담긴 물건 | 굳은 강 밑 | 218,10 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×14, [기름병](../07_Item_and_Equipment_Database/item_gear.md#oil_flask) ×1<br>내구 8 · AC 15 | `2921` |
+| `af_ember_crate` | 상자·담긴 물건 | 타는 두렁 | 100,95 | 안에 든 것: [원소 처치 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_elemental_slaying) ×2, [산 저항의 영약](../07_Item_and_Equipment_Database/item_potion.md#elixir_of_acid_resistance) ×1, [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×70<br>내구 8 · AC 15 | `1954` |
+| `field_lamp_a` | 장치 | (이름 없는 구역 `field_wraiths_b`) | 129,103 | 작동 → 빛 field_lamp_a<br>작동 → volley field_volley_a<br>내구 20 · AC 19 | `1956` |
+| `field_lamp_b` | 장치 | (이름 없는 구역 `field_wraiths_b`) | 131,115 | 작동 → 빛 field_lamp_b<br>작동 → volley field_volley_b<br>내구 20 · AC 19 | `1973` |
+| `field_lamp_c` | 장치 | (이름 없는 구역 `field_wraiths_b`) | 125,115 | 작동 → 빛 field_lamp_c<br>작동 → volley field_flame<br>내구 20 · AC 19 | `1990` |
+| `sun_shard_0` | 터지는 물체 | 떨어진 해 구덩이 | 104,44 | 부서지면 반경 2칸 3d6 radiant(DC 13)<br>내구 6 · AC 12 | `2013` |
+| `sun_shard_1` | 터지는 물체 | 떨어진 해 구덩이 | 110,52 | 부서지면 반경 2칸 3d6 radiant(DC 13)<br>내구 6 · AC 12 | `2022` |
+| `sun_shard_2` | 터지는 물체 | 떨어진 해 구덩이 | 118,44 | 부서지면 반경 2칸 3d6 radiant(DC 13)<br>내구 6 · AC 12 | `2031` |
+| `sun_shard_3` | 터지는 물체 | 떨어진 해 구덩이 | 114,38 | 부서지면 반경 2칸 3d6 radiant(DC 13)<br>내구 6 · AC 12 | `2040` |
+| `mill_door` | 문 | 물방앗간 | 32,112 | 내구 18 · AC 15 | `2042` |
+| `ashcloak_oil_a` | 쏟아지는 통 | 재망토 야영지 | 92,20 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 15 | `2043` |
+| `ashcloak_oil_b` | 쏟아지는 통 | 재망토 야영지 | 70,14 | 쏟아지는 표면: 기름 반경 1칸<br>내구 4 · AC 15 | `2044` |
+| `ashcloak_chest` | 상자·담긴 물건(잠김) | 재망토 야영지 | 80,6 | 잠김 DC 20<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×150, [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×2<br>정해진 전리품: [긴 행군의 정강이받이](../07_Item_and_Equipment_Database/magic_accessories.md#greaves_of_the_long_march)<br>내구 12 · AC 15 | `2047` |
+| `house_offering_box` | 상자·담긴 물건(잠김) | 출장 수도원 예배당 | 20,40 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×90, [수면 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_sleep) ×2<br>주인: `house`(훔치면 범죄)<br>내구 8 · AC 15 | `2059` |
+| `stillvale_larder` | 상자·담긴 물건 | 고요골 집 | 93,120 | 안에 든 것: [꿀 햄](../07_Item_and_Equipment_Database/item_food.md#honeyed_ham) ×2, [흰 빵](../07_Item_and_Equipment_Database/item_food.md#white_bread) ×3<br>주인: `house`(훔치면 범죄)<br>내구 8 · AC 15 | `2070` |
+| `debt_cart_box` | 상자·담긴 물건(잠김) | (이름 없는 구역 `debt_ambush`) | 47,92 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×120<br>내구 12 · AC 15 | `2073` |
+| `canyon_boulder_w` | 굴릴 수 있는 바위 | (이름 없는 구역 `ashcloak_hunt`) | 37,20 | 굴리면 6d6 bludgeoning(내성 민첩 DC 15, 최대 14칸)<br>내구 60 · AC 17 | `2084` |
+| `canyon_wedge_w` | 부수면 일이 생기는 물체 | (이름 없는 구역 `ashcloak_hunt`) | 36,20 | 부수면 → 굴러가는 바위 canyon_boulder_w<br>내구 6 · AC 12 | `2093` |
+| `canyon_boulder_e` | 굴릴 수 있는 바위 | (이름 없는 구역 `ashcloak_hunt`) | 44,12 | 굴리면 6d6 bludgeoning(내성 민첩 DC 15, 최대 14칸)<br>내구 60 · AC 17 | `2095` |
+| `canyon_wedge_e` | 부수면 일이 생기는 물체 | (이름 없는 구역 `ashcloak_hunt`) | 45,12 | 부수면 → 굴러가는 바위 canyon_boulder_e<br>내구 6 · AC 12 | `2104` |
+| `ashcloak_keg_a` | 터지는 물체 | 재망토 야영지 | 75,20 | 부서지면 반경 2칸 4d6 fire(DC 15) — 화약통이 터졌다<br>쏟아지는 표면: 화염 반경 1칸<br>내구 3 · AC 13 | `2106` |
+| `ashcloak_keg_b` | 터지는 물체 | 재망토 야영지 | 93,14 | 부서지면 반경 2칸 4d6 fire(DC 15) — 화약통이 터졌다<br>쏟아지는 표면: 화염 반경 1칸<br>내구 3 · AC 13 | `2117` |
+| `oil_chute` | 장치 | 재망토 야영지 | 84,23 | 작동 → 표면 oil<br>내구 10 · AC 15 | `2128` |
+| `ashcloak_armory` | 상자·담긴 물건 | 재망토 야영지 | 76,8 | 안에 든 것: [불의 화살](../07_Item_and_Equipment_Database/item_gear.md#arrow_of_fire) ×4, [치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_healing) ×1<br>주인: `ashcloak`(훔치면 범죄)<br>내구 12 · AC 15 | `2137` |
+| `mill_sluice` | 장치 | 버려진 물방앗간 | 37,106 | 작동 → 표면 water<br>내구 10 · AC 15 | `2149` |
+| `mill_hoist` | 떨어뜨릴 수 있는 물체 | 버려진 물방앗간 | 33,114 | 부서지면 반경 1칸 3d8 bludgeoning(DC 15) — 매단 짐이 떨어졌다<br>내구 2 · AC 12 | `2158` |
+| `mill_water` | 쏟아지는 통 | 버려진 물방앗간 | 39,110 | 쏟아지는 표면: 물 반경 1칸<br>내구 4 · AC 15 | `2168` |
+| `stillvale_cellar_box` | 상자·담긴 물건(잠김) | 고요골 집 | 93,120 | 잠김 DC 10<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×40, [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×1<br>주인: `stillvale`(훔치면 범죄)<br>내구 12 · AC 15 | `2170` |
+| `stillvale_rain_0` | 쏟아지는 통 | 고요골 집 | 68,107 | 쏟아지는 표면: 물 반경 1칸<br>내구 4 · AC 15 | `2182` |
+| `stillvale_rain_1` | 쏟아지는 통 | 고요골 | 85,107 | 쏟아지는 표면: 물 반경 1칸<br>내구 4 · AC 15 | `2183` |
+| `stillvale_rain_2` | 쏟아지는 통 | 고요골 | 72,121 | 쏟아지는 표면: 물 반경 1칸<br>내구 4 · AC 15 | `2184` |
+| `chapter_oil` | 쏟아지는 통 | 출장 수도원 예배당 | 22,40 | 쏟아지는 표면: 기름 반경 1칸<br>내구 1 · AC 10 | `2185` |
+| `dead_lamp_0` | 장치 | 꺼진 등불 길 | 106,70 | 판정 손재주 DC 12<br>작동 → 빛 dead_lamp_0<br>작동 → vanish long_shadow<br>내구 20 · AC 19 | `2187` |
+| `dead_lamp_1` | 장치 | 꺼진 등불 길 | 116,73 | 판정 손재주 DC 12<br>작동 → 빛 dead_lamp_1<br>작동 → vanish long_shadow<br>내구 20 · AC 19 | `2205` |
+| `dead_lamp_2` | 장치 | 꺼진 등불 길 | 108,77 | 판정 손재주 DC 12<br>작동 → 빛 dead_lamp_2<br>작동 → vanish long_shadow<br>내구 20 · AC 19 | `2223` |
+| `dead_lamp_3` | 장치 | 꺼진 등불 길 | 113,79 | 판정 손재주 DC 12<br>작동 → 빛 dead_lamp_3<br>작동 → vanish long_shadow<br>내구 20 · AC 19 | `2241` |
+| `dead_lamp_4` | 장치 | 꺼진 등불 길 | 118,80 | 판정 손재주 DC 12<br>작동 → 빛 dead_lamp_4<br>작동 → vanish long_shadow<br>내구 20 · AC 19 | `2259` |
+| `royal_lamp_0` | 장치 | 멈춘 축제 행렬 | 129,74 | 판정 손재주 DC 12<br>작동 → 빛 royal_lamp_0<br>내구 20 · AC 19 | `2277` |
+| `royal_lamp_1` | 장치 | 멈춘 축제 행렬 | 139,75 | 판정 손재주 DC 12<br>작동 → 빛 royal_lamp_1<br>내구 20 · AC 19 | `2295` |
+| `royal_lamp_2` | 장치 | 멈춘 축제 행렬 | 140,82 | 판정 손재주 DC 12<br>작동 → 빛 royal_lamp_2<br>내구 20 · AC 19 | `2313` |
+| `river_chest` | 상자·담긴 물건(잠김) | 굳은 강 밑 | 232,23 | 잠김 DC 15<br>안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×85, [상급 치유 물약](../07_Item_and_Equipment_Database/item_potion.md#potion_of_greater_healing) ×1<br>정해진 전리품: [떠돌이 악사의 장갑](../07_Item_and_Equipment_Database/magic_accessories.md#gloves_of_the_wandering_minstrel)<br>내구 12 · AC 15 | `2332` |
+| `river_crate` | 상자·담긴 물건 | 굳은 강 밑 | 218,10 | 안에 든 것: [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) ×14, [기름병](../07_Item_and_Equipment_Database/item_gear.md#oil_flask) ×1<br>내구 8 · AC 15 | `2342` |
 
 ## 층·굴·지름길
 
 | 길 | 되돌아오는 이름 | 종류 | 이쪽 | 저쪽 | 열리는 조건 |
 |---|---|---|---|---|---|
 | 마른 강둑 구멍으로 | 강둑으로 올라가기 | 굴 입구 | 버려진 물방앗간 21,104 | 굳은 강 밑 210,8 | 항상 |
-| 고요골 저장고로 | 자루 뒤 구멍으로 | 계단 | 굳은 강 밑 250,28 | 저장고 273,71 | 항상 |
+| 고요골 저장고로 | 자루 뒤 구멍으로 | 계단 | 굳은 강 밑 250,28 | 저장고 270,72 | 항상 |
 | 녹아내린 틈으로 | 해 구덩이로 올라가기 | 굴 입구 | 떨어진 해 구덩이 124,47 | 굳은 강 밑 248,7 | 항상 |
 | 위층으로 올라가기 | 아래층으로 내려가기 | 계단 | 고요골 집 78,102 | 고요골 집 2층 274,2 | 항상 |
 | 위층으로 올라가기 | 아래층으로 내려가기 | 계단 | 물방앗간 35,103 | 물방앗간 2층 276,24 | 항상 |

@@ -118,7 +118,7 @@ flowchart TD
 조건: 깃발 `dead_denna`
 
 - [호박 평원](../02_World_and_Maps/amber_fields.md)의 [간장독 할머니](../03_NPC_Database/denna.md)(`denna_mill`) (조건 `act1_refugees_saved` 그리고 `cr_done`; `denna_mill` 죽음) → [`dead_denna`](../10_World_State_and_Flags/flags_def.md#dead_denna) · `data/maps/amber_fields.json:794`
-- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [간장독 할머니](../03_NPC_Database/denna.md)(`denna`) (`denna` 죽음) → [`dead_denna`](../10_World_State_and_Flags/flags_def.md#dead_denna) · `data/maps/vartan_march.json:538`
+- [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [간장독 할머니](../03_NPC_Database/denna.md)(`denna`) (`denna` 죽음) → [`dead_denna`](../10_World_State_and_Flags/flags_def.md#dead_denna) · `data/maps/vartan_march.json:29`
 
 ## 닫히는 조건
 

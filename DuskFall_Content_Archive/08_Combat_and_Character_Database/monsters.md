@@ -16,7 +16,7 @@
 | [재망토 고참 기사](#ashcloak_veteran) | 4 | combatant | 45 | 16 | 38 | 구현 완료 |
 | [발로르](#balor) | 12 | boss | 287 | 19 | 1 | 구현 완료 |
 | [산적](#bandit) | 1 | combatant | 11 | 12 | 11 | 구현 완료 |
-| [산적 두목](#bandit_captain) | 4 | elite | 52 | 15 | 4 | 구현 완료 |
+| [산적 두목](#bandit_captain) | 4 | elite | 52 | 15 | 12 | 구현 완료 |
 | [채권관 벨리크](#belic) | 12 | miniboss | 240 | 18 | 1 | 구현 완료 |
 | [종 울리는 망자](#bell_crier) | 3 | elite | 27 | 12 | 6 | 구현 완료 |
 | [종 지기](#bell_keeper) | 8 | miniboss | 112 | 15 | 1 | 구현 완료 |
@@ -29,7 +29,7 @@
 | [고양이](#cat) | 1 | zero | 2 | 12 | 7 | 구현 완료 |
 | [동굴 들소](#cave_aurochs) | 3 | zero | 23 | 11 | 0 | 구현 완료 |
 | [키메라](#chimera) | 8 | combatant | 114 | 14 | 1 | 구현 완료 |
-| [평민](#commoner) | 1 | civilian | 4 | 10 | 195 | 구현 완료 |
+| [평민](#commoner) | 1 | civilian | 4 | 10 | 203 | 구현 완료 |
 | [곰 동료](#companion_bear) | 2 | zero | 19 | 11 | 0 | 구현 완료 |
 | [멧돼지 동료](#companion_boar) | 2 | zero | 11 | 11 | 0 | 구현 완료 |
 | [큰까마귀 동료](#companion_dire_raven) | 2 | zero | 13 | 16 | 0 | 구현 완료 |
@@ -344,7 +344,7 @@
 - 행동: **경쇠뇌** — 원거리 공격 명중 +5, 사거리 12칸, 1d8+3 관통
 - 연속 공격 `{"count": 2, "actions": ["scimitar", "light_crossbow"]}`
 - 행동 방식: `{"style": "skirmisher"}`
-- 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×1, [캠프](../02_World_and_Maps/camp.md) ×1(중립), [하루장터](../02_World_and_Maps/lent_market.md) ×2(중립)
+- 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×1, [숲속 캠프](../02_World_and_Maps/camp.md) ×1(중립), [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md) ×1(중립), [재 들판 캠프](../02_World_and_Maps/camp_ash.md) ×1(중립), [바위 밑 캠프](../02_World_and_Maps/camp_cave.md) ×1(중립), [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md) ×1(중립), [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md) ×1(중립), [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md) ×1(중립), [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md) ×1(중립), [눈막이 캠프](../02_World_and_Maps/camp_snow.md) ×1(중립), [하루장터](../02_World_and_Maps/lent_market.md) ×2(중립)
 
 ## belic
 
@@ -537,7 +537,7 @@
 - 행동: **곤봉** — 근접 공격 명중 +2, 사거리 1칸, 1d4 타격
 - 행동 방식: `{"style": "melee"}`
 - 원본 메모: SRD 평민(Commoner). 피란민·마을 사람 — 대개 중립 배경 인물로 둔다.
-- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×21(중립), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×7(중립), [왕도 칼레단](../02_World_and_Maps/calledan.md) ×27(중립), [캠프](../02_World_and_Maps/camp.md) ×1(중립), [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) ×6(중립), [종골](../02_World_and_Maps/drowned_bells.md) ×10(중립), [언덕길](../02_World_and_Maps/ember_road.md) ×3(중립), [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) ×2(중립), [거인의 돌계단](../02_World_and_Maps/giant_stair.md) ×1(중립), [해시계탑](../02_World_and_Maps/gnomon.md) ×1(중립), [고갯길](../02_World_and_Maps/high_pass.md) ×1(중립), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) ×10(중립), [하루장터](../02_World_and_Maps/lent_market.md) ×32(중립), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) ×13(중립), [기억의 투기장](../02_World_and_Maps/memory_arena.md) ×1(중립), [이름의 서고](../02_World_and_Maps/name_library.md) ×3(중립), [한낮 수도원](../02_World_and_Maps/noonhold.md) ×14(중립), [일곱째 관문](../02_World_and_Maps/seventh_gate.md) ×5(중립), [별배 무덤](../02_World_and_Maps/starwreck.md) ×5(중립), [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) ×3(중립), [바르탄 영지](../02_World_and_Maps/vartan_march.md) ×28(중립), [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) ×1(중립)
+- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×21(중립), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×7(중립), [왕도 칼레단](../02_World_and_Maps/calledan.md) ×27(중립), [숲속 캠프](../02_World_and_Maps/camp.md) ×1(중립), [밀밭 가 캠프](../02_World_and_Maps/camp_amber.md) ×1(중립), [재 들판 캠프](../02_World_and_Maps/camp_ash.md) ×1(중립), [바위 밑 캠프](../02_World_and_Maps/camp_cave.md) ×1(중립), [성문 밖 여인숙 마당](../02_World_and_Maps/camp_city.md) ×1(중립), [옛 단 위의 캠프](../02_World_and_Maps/camp_crag.md) ×1(중립), [무너진 담 밑 캠프](../02_World_and_Maps/camp_march.md) ×1(중립), [갈대섬 캠프](../02_World_and_Maps/camp_marsh.md) ×1(중립), [눈막이 캠프](../02_World_and_Maps/camp_snow.md) ×1(중립), [숯굽는 숲](../02_World_and_Maps/charcoal_wood.md) ×6(중립), [종골](../02_World_and_Maps/drowned_bells.md) ×10(중립), [언덕길](../02_World_and_Maps/ember_road.md) ×3(중립), [얼어붙은 여울](../02_World_and_Maps/frozen_ford.md) ×2(중립), [거인의 돌계단](../02_World_and_Maps/giant_stair.md) ×1(중립), [해시계탑](../02_World_and_Maps/gnomon.md) ×1(중립), [고갯길](../02_World_and_Maps/high_pass.md) ×1(중립), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) ×10(중립), [하루장터](../02_World_and_Maps/lent_market.md) ×32(중립), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) ×13(중립), [기억의 투기장](../02_World_and_Maps/memory_arena.md) ×1(중립), [이름의 서고](../02_World_and_Maps/name_library.md) ×3(중립), [한낮 수도원](../02_World_and_Maps/noonhold.md) ×14(중립), [일곱째 관문](../02_World_and_Maps/seventh_gate.md) ×5(중립), [별배 무덤](../02_World_and_Maps/starwreck.md) ×5(중립), [초소 지하 감방](../02_World_and_Maps/tithe_cells.md) ×3(중립), [바르탄 영지](../02_World_and_Maps/vartan_march.md) ×28(중립), [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) ×1(중립)
 
 ## companion_bear
 

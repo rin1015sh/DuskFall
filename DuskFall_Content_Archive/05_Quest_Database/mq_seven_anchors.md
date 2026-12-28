@@ -113,9 +113,9 @@ flowchart TD
 
 - 대화 [marok_camp/anchors](../04_Dialogue_Database/marok_camp.md#node-anchors) 「닻이 뭐예요?」 · `data/dialogues/marok_camp.json:42`
 - 대화 [marok_camp/son](../04_Dialogue_Database/marok_camp.md#node-son) 「일곱째 관문에도 닻이 있어요?」 · `data/dialogues/marok_camp.json:46`
-- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster` (조건 꺼짐([동행: isern]); 살펴보기 성공) · `data/maps/old_observatory.json:221`
-- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster_isern` (조건 [동행: isern]; 살펴보기 성공) · `data/maps/old_observatory.json:238`
-- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster_isern` (조건 [동행: isern]; 살펴보기 실패) · `data/maps/old_observatory.json:238`
+- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster` (조건 꺼짐([동행: isern]); 살펴보기 성공) · `data/maps/old_observatory.json:11`
+- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster_isern` (조건 [동행: isern]; 살펴보기 성공) · `data/maps/old_observatory.json:11`
+- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster_isern` (조건 [동행: isern]; 살펴보기 실패) · `data/maps/old_observatory.json:11`
 
 **`isern_memory_restored`**
 
@@ -126,9 +126,9 @@ flowchart TD
 
 - 대화 [marok_camp/anchors](../04_Dialogue_Database/marok_camp.md#node-anchors) 「닻이 뭐예요?」 · `data/dialogues/marok_camp.json:42`
 - 대화 [marok_camp/son](../04_Dialogue_Database/marok_camp.md#node-son) 「일곱째 관문에도 닻이 있어요?」 · `data/dialogues/marok_camp.json:46`
-- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster` (조건 꺼짐([동행: isern]); 살펴보기 성공) · `data/maps/old_observatory.json:221`
-- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster_isern` (조건 [동행: isern]; 살펴보기 성공) · `data/maps/old_observatory.json:238`
-- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster_isern` (조건 [동행: isern]; 살펴보기 실패) · `data/maps/old_observatory.json:238`
+- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster` (조건 꺼짐([동행: isern]); 살펴보기 성공) · `data/maps/old_observatory.json:11`
+- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster_isern` (조건 [동행: isern]; 살펴보기 성공) · `data/maps/old_observatory.json:11`
+- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster_isern` (조건 [동행: isern]; 살펴보기 실패) · `data/maps/old_observatory.json:11`
 
 ## 단계와 풀이 길
 
@@ -142,9 +142,9 @@ flowchart TD
 
 - 대화 [marok_camp/anchors](../04_Dialogue_Database/marok_camp.md#node-anchors) 「닻이 뭐예요?」 → [`knows_seven_anchors`](../10_World_State_and_Flags/flags_klmn.md#knows_seven_anchors) · `data/dialogues/marok_camp.json:42`
 - 대화 [marok_camp/son](../04_Dialogue_Database/marok_camp.md#node-son) 「일곱째 관문에도 닻이 있어요?」 → [`knows_seven_anchors`](../10_World_State_and_Flags/flags_klmn.md#knows_seven_anchors) · `data/dialogues/marok_camp.json:46`
-- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster` (조건 꺼짐([동행: isern]); 살펴보기 성공) → [`knows_seven_anchors`](../10_World_State_and_Flags/flags_klmn.md#knows_seven_anchors) · `data/maps/old_observatory.json:221`
-- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster_isern` (조건 [동행: isern]; 살펴보기 성공) → [`knows_seven_anchors`](../10_World_State_and_Flags/flags_klmn.md#knows_seven_anchors) · `data/maps/old_observatory.json:238`
-- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster_isern` (조건 [동행: isern]; 살펴보기 실패) → [`knows_seven_anchors`](../10_World_State_and_Flags/flags_klmn.md#knows_seven_anchors) · `data/maps/old_observatory.json:238`
+- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster` (조건 꺼짐([동행: isern]); 살펴보기 성공) → [`knows_seven_anchors`](../10_World_State_and_Flags/flags_klmn.md#knows_seven_anchors) · `data/maps/old_observatory.json:11`
+- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster_isern` (조건 [동행: isern]; 살펴보기 성공) → [`knows_seven_anchors`](../10_World_State_and_Flags/flags_klmn.md#knows_seven_anchors) · `data/maps/old_observatory.json:11`
+- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster_isern` (조건 [동행: isern]; 살펴보기 실패) → [`knows_seven_anchors`](../10_World_State_and_Flags/flags_klmn.md#knows_seven_anchors) · `data/maps/old_observatory.json:11`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite
 
 ### list_read
@@ -157,9 +157,9 @@ flowchart TD
 
 - 대화 [marok_camp/anchors](../04_Dialogue_Database/marok_camp.md#node-anchors) 「닻이 뭐예요?」 → [`knows_seven_anchors`](../10_World_State_and_Flags/flags_klmn.md#knows_seven_anchors) · `data/dialogues/marok_camp.json:42`
 - 대화 [marok_camp/son](../04_Dialogue_Database/marok_camp.md#node-son) 「일곱째 관문에도 닻이 있어요?」 → [`knows_seven_anchors`](../10_World_State_and_Flags/flags_klmn.md#knows_seven_anchors) · `data/dialogues/marok_camp.json:46`
-- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster` (조건 꺼짐([동행: isern]); 살펴보기 성공) → [`knows_seven_anchors`](../10_World_State_and_Flags/flags_klmn.md#knows_seven_anchors) · `data/maps/old_observatory.json:221`
-- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster_isern` (조건 [동행: isern]; 살펴보기 성공) → [`knows_seven_anchors`](../10_World_State_and_Flags/flags_klmn.md#knows_seven_anchors) · `data/maps/old_observatory.json:238`
-- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster_isern` (조건 [동행: isern]; 살펴보기 실패) → [`knows_seven_anchors`](../10_World_State_and_Flags/flags_klmn.md#knows_seven_anchors) · `data/maps/old_observatory.json:238`
+- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster` (조건 꺼짐([동행: isern]); 살펴보기 성공) → [`knows_seven_anchors`](../10_World_State_and_Flags/flags_klmn.md#knows_seven_anchors) · `data/maps/old_observatory.json:11`
+- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster_isern` (조건 [동행: isern]; 살펴보기 성공) → [`knows_seven_anchors`](../10_World_State_and_Flags/flags_klmn.md#knows_seven_anchors) · `data/maps/old_observatory.json:11`
+- [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster_isern` (조건 [동행: isern]; 살펴보기 실패) → [`knows_seven_anchors`](../10_World_State_and_Flags/flags_klmn.md#knows_seven_anchors) · `data/maps/old_observatory.json:11`
 - 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite
 
 ### marok

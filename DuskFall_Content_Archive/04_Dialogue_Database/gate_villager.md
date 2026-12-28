@@ -16,10 +16,10 @@
 
 | 방법 | 조건 | 원본 |
 |---|---|---|
-| [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md)에게 말 걸기(칸 38,55) | `seventh_anchor_cut` | `data/maps/seventh_gate.json:867` |
-| [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md)에게 말 걸기(칸 42,53) | `seventh_anchor_cut` | `data/maps/seventh_gate.json:879` |
-| [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md)에게 말 걸기(칸 33,46) | `seventh_anchor_cut` | `data/maps/seventh_gate.json:891` |
-| [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md)에게 말 걸기(칸 47,46) | `seventh_anchor_cut` | `data/maps/seventh_gate.json:903` |
+| [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md)에게 말 걸기(칸 38,55) | `seventh_anchor_cut` | `data/maps/seventh_gate.json:799` |
+| [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md)에게 말 걸기(칸 42,53) | `seventh_anchor_cut` | `data/maps/seventh_gate.json:811` |
+| [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md)에게 말 걸기(칸 33,46) | `seventh_anchor_cut` | `data/maps/seventh_gate.json:823` |
+| [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [관문 마을 사람](../03_NPC_Database/seventh_gate__awake_0.md)에게 말 걸기(칸 47,46) | `seventh_anchor_cut` | `data/maps/seventh_gate.json:835` |
 
 ## 시작 노드
 

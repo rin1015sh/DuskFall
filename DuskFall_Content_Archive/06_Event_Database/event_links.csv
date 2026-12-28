@@ -50,6 +50,14 @@ dialogue:ashcloak_ambush#1,ashcloak_truce,spawn:amber_fields/crater_ally_0,인�
 dialogue:ashcloak_ambush#1,ashcloak_truce,spawn:amber_fields/crater_scout_1,인물·적 등장 조건,True
 dialogue:ashcloak_ambush#1,ashcloak_truce,spawn:amber_fields/crater_ally_1,인물·적 등장 조건,False
 dialogue:ashcloak_ambush#1,ashcloak_truce,spawn:camp/sayra,인물·적 등장 조건,False
+dialogue:ashcloak_ambush#1,ashcloak_truce,spawn:camp_amber/sayra,인물·적 등장 조건,False
+dialogue:ashcloak_ambush#1,ashcloak_truce,spawn:camp_ash/sayra,인물·적 등장 조건,False
+dialogue:ashcloak_ambush#1,ashcloak_truce,spawn:camp_cave/sayra,인물·적 등장 조건,False
+dialogue:ashcloak_ambush#1,ashcloak_truce,spawn:camp_city/sayra,인물·적 등장 조건,False
+dialogue:ashcloak_ambush#1,ashcloak_truce,spawn:camp_crag/sayra,인물·적 등장 조건,False
+dialogue:ashcloak_ambush#1,ashcloak_truce,spawn:camp_march/sayra,인물·적 등장 조건,False
+dialogue:ashcloak_ambush#1,ashcloak_truce,spawn:camp_marsh/sayra,인물·적 등장 조건,False
+dialogue:ashcloak_ambush#1,ashcloak_truce,spawn:camp_snow/sayra,인물·적 등장 조건,False
 dialogue:ashcloak_ambush#1,ashcloak_truce,quest:mq_ashcloak,퀘스트 단계 truce,False
 dialogue:ashcloak_ambush#1,ashcloak_truce,deed:d_ashcloak_truce,사건 장부,False
 dialogue:ashcloak_ambush#1,isern_flinched,option:camp_isern_act1/calc/0,선택지 조건,False
@@ -441,6 +449,14 @@ dialogue:camp_tis_act2#0,tis_own_voice,option:tis_last_night/greet/2,선택지 �
 dialogue:camp_tis_act2#0,tis_own_voice,quest:cq_tis,퀘스트 단계 own,False
 dialogue:camp_torvan_act1#0,ended_torvan,epilogue:love_torvan,에필로그 묶음 love_torvan,True
 dialogue:camp_torvan_act1#0,torvan_left,spawn:camp/rine,인물·적 등장 조건,True
+dialogue:camp_torvan_act1#0,torvan_left,spawn:camp_amber/rine,인물·적 등장 조건,True
+dialogue:camp_torvan_act1#0,torvan_left,spawn:camp_ash/rine,인물·적 등장 조건,True
+dialogue:camp_torvan_act1#0,torvan_left,spawn:camp_cave/rine,인물·적 등장 조건,True
+dialogue:camp_torvan_act1#0,torvan_left,spawn:camp_city/rine,인물·적 등장 조건,True
+dialogue:camp_torvan_act1#0,torvan_left,spawn:camp_crag/rine,인물·적 등장 조건,True
+dialogue:camp_torvan_act1#0,torvan_left,spawn:camp_march/rine,인물·적 등장 조건,True
+dialogue:camp_torvan_act1#0,torvan_left,spawn:camp_marsh/rine,인물·적 등장 조건,True
+dialogue:camp_torvan_act1#0,torvan_left,spawn:camp_snow/rine,인물·적 등장 조건,True
 dialogue:camp_torvan_act1#0,torvan_left,spawn:seventh_gate/torvan_waiting,인물·적 등장 조건,False
 dialogue:camp_torvan_act1#0,torvan_left,quest:cq_torvan,퀘스트 단계 left,False
 dialogue:camp_torvan_act1#0,torvan_left,quest:cq_torvan,퀘스트 단계 end_torvan_left (완료),False
@@ -454,6 +470,14 @@ dialogue:camp_torvan_act1#0,torvan_trusts_party,option:torvan_gate/greet/3,선�
 dialogue:camp_torvan_act2#0,ended_torvan,epilogue:love_torvan,에필로그 묶음 love_torvan,True
 dialogue:camp_torvan_act2#0,torvan_accepts_rine,quest:cq_torvan,퀘스트 단계 accepts,False
 dialogue:camp_torvan_act2#0,torvan_left,spawn:camp/rine,인물·적 등장 조건,True
+dialogue:camp_torvan_act2#0,torvan_left,spawn:camp_amber/rine,인물·적 등장 조건,True
+dialogue:camp_torvan_act2#0,torvan_left,spawn:camp_ash/rine,인물·적 등장 조건,True
+dialogue:camp_torvan_act2#0,torvan_left,spawn:camp_cave/rine,인물·적 등장 조건,True
+dialogue:camp_torvan_act2#0,torvan_left,spawn:camp_city/rine,인물·적 등장 조건,True
+dialogue:camp_torvan_act2#0,torvan_left,spawn:camp_crag/rine,인물·적 등장 조건,True
+dialogue:camp_torvan_act2#0,torvan_left,spawn:camp_march/rine,인물·적 등장 조건,True
+dialogue:camp_torvan_act2#0,torvan_left,spawn:camp_marsh/rine,인물·적 등장 조건,True
+dialogue:camp_torvan_act2#0,torvan_left,spawn:camp_snow/rine,인물·적 등장 조건,True
 dialogue:camp_torvan_act2#0,torvan_left,spawn:seventh_gate/torvan_waiting,인물·적 등장 조건,False
 dialogue:camp_torvan_act2#0,torvan_left,quest:cq_torvan,퀘스트 단계 left,False
 dialogue:camp_torvan_act2#0,torvan_left,quest:cq_torvan,퀘스트 단계 end_torvan_left (완료),False
@@ -743,6 +767,14 @@ dialogue:gw_mother#1,tl_taste_said,option:gw_mother/why/4,선택지 조건,True
 dialogue:iren_convoy#0,iren_convoy_complete,node:abbess_serei/given_line,조건부 대사,False
 dialogue:iren_convoy#0,iren_convoy_complete,node:recruit_iren_camp/greet,조건부 대사,False
 dialogue:iren_convoy#0,iren_convoy_complete,spawn:camp/iren,인물·적 등장 조건,False
+dialogue:iren_convoy#0,iren_convoy_complete,spawn:camp_amber/iren,인물·적 등장 조건,False
+dialogue:iren_convoy#0,iren_convoy_complete,spawn:camp_ash/iren,인물·적 등장 조건,False
+dialogue:iren_convoy#0,iren_convoy_complete,spawn:camp_cave/iren,인물·적 등장 조건,False
+dialogue:iren_convoy#0,iren_convoy_complete,spawn:camp_city/iren,인물·적 등장 조건,False
+dialogue:iren_convoy#0,iren_convoy_complete,spawn:camp_crag/iren,인물·적 등장 조건,False
+dialogue:iren_convoy#0,iren_convoy_complete,spawn:camp_march/iren,인물·적 등장 조건,False
+dialogue:iren_convoy#0,iren_convoy_complete,spawn:camp_marsh/iren,인물·적 등장 조건,False
+dialogue:iren_convoy#0,iren_convoy_complete,spawn:camp_snow/iren,인물·적 등장 조건,False
 dialogue:iren_convoy#0,iren_convoy_complete,spawn:vartan_march/iren,인물·적 등장 조건,True
 dialogue:iren_convoy#0,iren_convoy_complete,quest:cq_iren,퀘스트 단계 complete,False
 dialogue:iren_convoy#0,iren_let_one_go,node:abbess_serei/given_line,조건부 대사,False
@@ -750,6 +782,14 @@ dialogue:iren_convoy#0,iren_let_one_go,option:camp_iren_act1/greet/3,선택지 �
 dialogue:iren_convoy#0,iren_let_one_go,option:iren_hospice/truth/2,선택지 조건,False
 dialogue:iren_convoy#0,iren_let_one_go,option:iren_last/greet/2,선택지 조건,False
 dialogue:iren_convoy#0,iren_let_one_go,spawn:camp/iren,인물·적 등장 조건,False
+dialogue:iren_convoy#0,iren_let_one_go,spawn:camp_amber/iren,인물·적 등장 조건,False
+dialogue:iren_convoy#0,iren_let_one_go,spawn:camp_ash/iren,인물·적 등장 조건,False
+dialogue:iren_convoy#0,iren_let_one_go,spawn:camp_cave/iren,인물·적 등장 조건,False
+dialogue:iren_convoy#0,iren_let_one_go,spawn:camp_city/iren,인물·적 등장 조건,False
+dialogue:iren_convoy#0,iren_let_one_go,spawn:camp_crag/iren,인물·적 등장 조건,False
+dialogue:iren_convoy#0,iren_let_one_go,spawn:camp_march/iren,인물·적 등장 조건,False
+dialogue:iren_convoy#0,iren_let_one_go,spawn:camp_marsh/iren,인물·적 등장 조건,False
+dialogue:iren_convoy#0,iren_let_one_go,spawn:camp_snow/iren,인물·적 등장 조건,False
 dialogue:iren_convoy#0,iren_let_one_go,spawn:vartan_march/iren,인물·적 등장 조건,True
 dialogue:iren_convoy#0,iren_let_one_go,quest:cq_iren,퀘스트 단계 let_one,False
 dialogue:iren_convoy#0,iren_let_one_go,epilogue:iren/iren_6_haskin,에필로그 장면,False
@@ -785,6 +825,14 @@ dialogue:iren_last#0,iren_kept_by_king,quest:cq_iren,퀘스트 단계 king (완�
 dialogue:iren_last#0,iren_kept_by_king,epilogue:iren/iren_3,에필로그 장면,False
 dialogue:iren_last#0,iren_kept_by_king,epilogue:love_iren,에필로그 묶음 love_iren,True
 dialogue:iren_shelter_guard#1,iren_went_home,spawn:camp/iren,인물·적 등장 조건,True
+dialogue:iren_shelter_guard#1,iren_went_home,spawn:camp_amber/iren,인물·적 등장 조건,True
+dialogue:iren_shelter_guard#1,iren_went_home,spawn:camp_ash/iren,인물·적 등장 조건,True
+dialogue:iren_shelter_guard#1,iren_went_home,spawn:camp_cave/iren,인물·적 등장 조건,True
+dialogue:iren_shelter_guard#1,iren_went_home,spawn:camp_city/iren,인물·적 등장 조건,True
+dialogue:iren_shelter_guard#1,iren_went_home,spawn:camp_crag/iren,인물·적 등장 조건,True
+dialogue:iren_shelter_guard#1,iren_went_home,spawn:camp_march/iren,인물·적 등장 조건,True
+dialogue:iren_shelter_guard#1,iren_went_home,spawn:camp_marsh/iren,인물·적 등장 조건,True
+dialogue:iren_shelter_guard#1,iren_went_home,spawn:camp_snow/iren,인물·적 등장 조건,True
 dialogue:iren_shelter_guard#1,iren_withdrew,dialogue:iren_hospice,구역 진입 대화 조건,False
 dialogue:iren_shelter_guard#1,iren_withdrew,option:vesperon_last/q2/3,선택지 조건,False
 dialogue:iren_shelter_guard#1,iren_withdrew,spawn:house_of_evening/iren_guard,인물·적 등장 조건,True
@@ -1671,6 +1719,14 @@ dialogue:tithe_night#1,act1_refugees_saved,spawn:calledan/inn_halda,인물·적 
 dialogue:tithe_night#1,act1_refugees_saved,spawn:calledan/inn_orel,인물·적 등장 조건,True
 dialogue:tithe_night#1,act1_refugees_saved,spawn:calledan/inn_keeper_other,인물·적 등장 조건,True
 dialogue:tithe_night#1,act1_refugees_saved,spawn:camp/sayra,인물·적 등장 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,spawn:camp_amber/sayra,인물·적 등장 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,spawn:camp_ash/sayra,인물·적 등장 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,spawn:camp_cave/sayra,인물·적 등장 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,spawn:camp_city/sayra,인물·적 등장 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,spawn:camp_crag/sayra,인물·적 등장 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,spawn:camp_march/sayra,인물·적 등장 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,spawn:camp_marsh/sayra,인물·적 등장 조건,False
+dialogue:tithe_night#1,act1_refugees_saved,spawn:camp_snow/sayra,인물·적 등장 조건,False
 dialogue:tithe_night#1,act1_refugees_saved,spawn:vartan_march/odric,인물·적 등장 조건,True
 dialogue:tithe_night#1,act1_refugees_saved,spawn:vartan_march/iren,인물·적 등장 조건,True
 dialogue:tithe_night#1,act1_refugees_saved,spawn:vartan_march/tithe_monk_0,인물·적 등장 조건,True
@@ -1740,6 +1796,14 @@ dialogue:torvan_rine#0,torvan_daughter_woken,node:torvan_gate/stayed,조건부 �
 dialogue:torvan_rine#0,torvan_daughter_woken,node:torvan_gate/stayed,조건부 대사,False
 dialogue:torvan_rine#0,torvan_daughter_woken,option:vesperon_last/q1/0,선택지 조건,False
 dialogue:torvan_rine#0,torvan_daughter_woken,spawn:camp/rine,인물·적 등장 조건,False
+dialogue:torvan_rine#0,torvan_daughter_woken,spawn:camp_amber/rine,인물·적 등장 조건,False
+dialogue:torvan_rine#0,torvan_daughter_woken,spawn:camp_ash/rine,인물·적 등장 조건,False
+dialogue:torvan_rine#0,torvan_daughter_woken,spawn:camp_cave/rine,인물·적 등장 조건,False
+dialogue:torvan_rine#0,torvan_daughter_woken,spawn:camp_city/rine,인물·적 등장 조건,False
+dialogue:torvan_rine#0,torvan_daughter_woken,spawn:camp_crag/rine,인물·적 등장 조건,False
+dialogue:torvan_rine#0,torvan_daughter_woken,spawn:camp_march/rine,인물·적 등장 조건,False
+dialogue:torvan_rine#0,torvan_daughter_woken,spawn:camp_marsh/rine,인물·적 등장 조건,False
+dialogue:torvan_rine#0,torvan_daughter_woken,spawn:camp_snow/rine,인물·적 등장 조건,False
 dialogue:torvan_rine#0,torvan_daughter_woken,spawn:seventh_gate/torvan_waiting,인물·적 등장 조건,True
 dialogue:torvan_rine#0,torvan_daughter_woken,figure:seventh_gate/rine,굳은 사람·장면 인물 등장 조건,True
 dialogue:torvan_rine#0,torvan_daughter_woken,figure:seventh_gate/rine_awake,굳은 사람·장면 인물 등장 조건,True
@@ -1776,6 +1840,14 @@ dialogue:torvan_rine#1,torvan_daughter_woken,node:torvan_gate/stayed,조건부 �
 dialogue:torvan_rine#1,torvan_daughter_woken,node:torvan_gate/stayed,조건부 대사,False
 dialogue:torvan_rine#1,torvan_daughter_woken,option:vesperon_last/q1/0,선택지 조건,False
 dialogue:torvan_rine#1,torvan_daughter_woken,spawn:camp/rine,인물·적 등장 조건,False
+dialogue:torvan_rine#1,torvan_daughter_woken,spawn:camp_amber/rine,인물·적 등장 조건,False
+dialogue:torvan_rine#1,torvan_daughter_woken,spawn:camp_ash/rine,인물·적 등장 조건,False
+dialogue:torvan_rine#1,torvan_daughter_woken,spawn:camp_cave/rine,인물·적 등장 조건,False
+dialogue:torvan_rine#1,torvan_daughter_woken,spawn:camp_city/rine,인물·적 등장 조건,False
+dialogue:torvan_rine#1,torvan_daughter_woken,spawn:camp_crag/rine,인물·적 등장 조건,False
+dialogue:torvan_rine#1,torvan_daughter_woken,spawn:camp_march/rine,인물·적 등장 조건,False
+dialogue:torvan_rine#1,torvan_daughter_woken,spawn:camp_marsh/rine,인물·적 등장 조건,False
+dialogue:torvan_rine#1,torvan_daughter_woken,spawn:camp_snow/rine,인물·적 등장 조건,False
 dialogue:torvan_rine#1,torvan_daughter_woken,spawn:seventh_gate/torvan_waiting,인물·적 등장 조건,True
 dialogue:torvan_rine#1,torvan_daughter_woken,figure:seventh_gate/rine,굳은 사람·장면 인물 등장 조건,True
 dialogue:torvan_rine#1,torvan_daughter_woken,figure:seventh_gate/rine_awake,굳은 사람·장면 인물 등장 조건,True
@@ -4194,15 +4266,15 @@ examine:old_observatory/anchor_roster_isern,knows_seven_anchors,quest:mq_seven_a
 examine:old_observatory/osrel_calc,knows_sunset_cost,quest:mq_halfsun,퀘스트 단계 cost,False
 examine:old_observatory/osrel_calc_isern,knows_sunset_cost,quest:mq_halfsun,퀘스트 단계 cost,False
 object:old_observatory/ring_crank_a,ob_ring_a,flood:old_observatory/ring_a,물이 빠지는 조건,False
-object:old_observatory/ring_crank_a,ob_ring_a,scenery:old_observatory/mover11_ring_walk,움직이는 배경이 돌아감,False
+object:old_observatory/ring_crank_a,ob_ring_a,scenery:old_observatory/mover12_ring_walk,움직이는 배경이 돌아감,False
 object:old_observatory/ring_crank_b,ob_ring_b,flood:old_observatory/ring_b,물이 빠지는 조건,False
-object:old_observatory/ring_crank_b,ob_ring_b,scenery:old_observatory/mover12_ring_heart,움직이는 배경이 돌아감,False
+object:old_observatory/ring_crank_b,ob_ring_b,scenery:old_observatory/mover13_ring_heart,움직이는 배경이 돌아감,False
 object:old_observatory/sun_lens,ob_dome_open,scenery:old_observatory/mover1_dome_w,움직이는 배경이 나타남,True
 object:old_observatory/sun_lens,ob_dome_open,scenery:old_observatory/mover2_dome_open_w,움직이는 배경이 나타남,False
 object:old_observatory/sun_lens,ob_dome_open,scenery:old_observatory/mover3_dome_e,움직이는 배경이 나타남,True
 object:old_observatory/sun_lens,ob_dome_open,scenery:old_observatory/mover4_dome_open_e,움직이는 배경이 나타남,False
 object:old_observatory/sun_lens,ob_dome_open,scenery:old_observatory/mover5_dome_beam,움직이는 배경이 나타남,False
-object:old_observatory/sun_lens,ob_dome_open,scenery:old_observatory/mover13_top_beam,움직이는 배경이 나타남,False
+object:old_observatory/sun_lens,ob_dome_open,scenery:old_observatory/mover14_top_beam,움직이는 배경이 나타남,False
 object:old_observatory/sun_lens,ob_dome_open,cutscene:observatory_dome,컷신 조건,False
 combat:old_observatory/calc_room,dead_osrel,option:calledan_factions/greet/6,선택지 조건,True
 combat:old_observatory/calc_room,dead_osrel,dialogue:osrel,구역 진입 대화 조건,True
@@ -4347,7 +4419,7 @@ examine:starwreck/star_math,sw_loop_math,quest:sq_long_fall,퀘스트 단계 mat
 object:starwreck/starheart,sw_heart_broken,option:sw_ain/choice/0,선택지 조건,True
 object:starwreck/starheart,sw_heart_broken,option:sw_ain/choice/2,선택지 조건,True
 object:starwreck/starheart,sw_heart_broken,option:sw_madi/greet/3,선택지 조건,False
-object:starwreck/starheart,sw_heart_broken,scenery:starwreck/mover4_heart_beam,움직이는 배경이 나타남,True
+object:starwreck/starheart,sw_heart_broken,scenery:starwreck/mover8_heart_beam,움직이는 배경이 나타남,True
 object:starwreck/starheart,sw_heart_broken,quest:sq_long_fall,퀘스트 단계 landed (완료),True
 object:starwreck/starheart,sw_heart_broken,quest:sq_long_fall,퀘스트 단계 shattered (완료),False
 object:starwreck/starheart,sw_loop_broken,dialogue:sw_captain,구역 진입 대화 조건,True
@@ -4615,6 +4687,14 @@ retreat:vartan_march/odric,act1_refugees_saved,spawn:calledan/inn_halda,인물·
 retreat:vartan_march/odric,act1_refugees_saved,spawn:calledan/inn_orel,인물·적 등장 조건,True
 retreat:vartan_march/odric,act1_refugees_saved,spawn:calledan/inn_keeper_other,인물·적 등장 조건,True
 retreat:vartan_march/odric,act1_refugees_saved,spawn:camp/sayra,인물·적 등장 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,spawn:camp_amber/sayra,인물·적 등장 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,spawn:camp_ash/sayra,인물·적 등장 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,spawn:camp_cave/sayra,인물·적 등장 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,spawn:camp_city/sayra,인물·적 등장 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,spawn:camp_crag/sayra,인물·적 등장 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,spawn:camp_march/sayra,인물·적 등장 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,spawn:camp_marsh/sayra,인물·적 등장 조건,False
+retreat:vartan_march/odric,act1_refugees_saved,spawn:camp_snow/sayra,인물·적 등장 조건,False
 retreat:vartan_march/odric,act1_refugees_saved,spawn:vartan_march/iren,인물·적 등장 조건,True
 retreat:vartan_march/odric,act1_refugees_saved,spawn:vartan_march/tithe_monk_0,인물·적 등장 조건,True
 retreat:vartan_march/odric,act1_refugees_saved,spawn:vartan_march/tithe_guard_0,인물·적 등장 조건,True

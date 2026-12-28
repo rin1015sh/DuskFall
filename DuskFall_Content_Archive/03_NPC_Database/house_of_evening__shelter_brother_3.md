@@ -20,7 +20,7 @@
 
 | 맵 | 장소 | 칸 | 배치 id | 태도 | 등장 조건 | 대화 | 원본 |
 |---|---|---|---|---|---|---|---|
-| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 지하 쉼터 | 92,31 | `shelter_brother_3` | 중립 | 항상 | [st_shelter_d](../04_Dialogue_Database/st_shelter_d.md) | `data/maps/house_of_evening.json:557` |
+| [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) | 지하 쉼터 | 92,31 | `shelter_brother_3` | 중립 | 항상 | [st_shelter_d](../04_Dialogue_Database/st_shelter_d.md) | `data/maps/house_of_evening.json:113` |
 
 겉모습: 몬스터·클래스 기본 인형 · 그림 `res://assets/actors/monsters/coffin_bearer.webp`
 
