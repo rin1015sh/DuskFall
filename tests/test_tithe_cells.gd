@@ -283,6 +283,22 @@ func test_cards_in_a_fight() -> void:
 	assert_eq(str(Tutor.due(w)["id"]), "turns")
 
 
+## 특수 화살·바르는 독은 처음 손에 넣었을 때, 싸움 밖에서
+func test_cards_for_arrows_and_coatings() -> void:
+	var w := _new_game()
+	Tutor.begin(w, true)
+	for id: String in ["move", "check"]:
+		Tutor.mark(w, id)
+	var c: Node = w["party"][0]
+	c.inventory["arrow_of_fire"] = 1
+	c.inventory["basic_poison"] = 1
+	assert_eq(str(Tutor.due(w)["id"]), "arrows")
+	Tutor.mark(w, "arrows")
+	assert_eq(str(Tutor.due(w)["id"]), "coating")
+	c.inventory["basic_poison"] = 0
+	assert_true(Tutor.due(w).is_empty(), "다 썼으면 뜨지 않는다")
+
+
 func test_every_card_can_come_up() -> void:
 	var zones: Array = RulesDB.get_entry("map", "tithe_cells")["zones"].map(func(z: Dictionary) -> String: return str(z["id"]))
 	var Icons: Variant = load("res://scenes/ui/action_icons.gd")

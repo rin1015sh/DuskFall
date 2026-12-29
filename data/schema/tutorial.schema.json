@@ -16,6 +16,7 @@
           "requires": {"type": "array", "items": {"type": "string"}},
           "combat": {"type": "boolean"}, "my_turn": {"type": "boolean"}, "round": {"type": "integer"},
           "did": {"$comment": "겪은 일(tutor.gd did)", "enum": ["roll", "save", "steal", "short_rest", "long_rest", "favor"]},
+          "carries": {"$comment": "파티의 누군가 이런 소모품을 지녔다(아이템 use.<이름>)", "enum": ["arrow", "coat", "throw"]},
           "hurt": {"type": "boolean"}, "down": {"type": "boolean"}, "level_ready": {"type": "boolean"}}},
         "source": {"const": "original"}}}}
   }

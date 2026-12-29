@@ -70,6 +70,9 @@ static func met(world: Dictionary, w: Dictionary) -> bool:
 		return false
 	if fighting and int(tm.round_number) < int(w.get("round", 1)):
 		return false
+	if w.has("carries") and not party.any(func(c: Node) -> bool: return c.inventory.keys().any(func(id: String) -> bool:
+			return int(c.inventory[id]) > 0 and RulesDB.get_entry("item", id).get("use", {}).has(w["carries"]))):
+		return false
 	if w.get("hurt", false) and not party.any(func(c: Node) -> bool: return c.hp * 2 <= c.hp_max):
 		return false
 	if w.get("down", false) and not party.any(func(c: Node) -> bool: return c.is_down()) \

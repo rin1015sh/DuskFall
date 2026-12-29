@@ -132,7 +132,7 @@
 | 붉게 물든 활엽수(tree_russet) | 기존 활엽수 원본 → assets/dungeon_kit/flora_red.webp | `python3 tools/art/make_russet_trees.py && python3 tools/pixelize_kit.py flora_red` | 활엽수 원본을 고칠 때 |
 | 나무 잎 샘플 3종(기존 키트 나무, 기법 비교 — 게임에 아직 안 씀) | assets/dungeon_kit/flora.webp → docs/art/samples/tree_leaf_still.png·tree_leaf_anim.gif | `python3 tools/tree_leaf_samples.py docs/art/samples` | 나무 잎 기법 고를 때 |
 | 해질녘 팔레트 견본 | assets/pixel/dusk_palette.json → docs/art/palette_dusk.png | `python3 tools/palette_sheet.py` | 팔레트를 고칠 때 |
-| 배움 카드 그림 25장(480×210 도트 — 배경 + 물건 아이콘) | 붓(배경·입체 명암) `tools/art/tutor_kit.py`, 카드별 그림 `tools/art/tutor_art.py` → assets/ui/tutor/<카드 id>.png | `python3 tools/art/tutor_art.py [--only=…]` → import(무손실 compress/mode=0) | 배움 카드 그림 |
+| 배움 카드 그림 27장(480×210 도트 — 배경 + 물건 아이콘) | 붓(배경·입체 명암) `tools/art/tutor_kit.py`, 카드별 그림 `tools/art/tutor_art.py` → assets/ui/tutor/<카드 id>.png | `python3 tools/art/tutor_art.py [--only=…]` → import(무손실 compress/mode=0) | 배움 카드 그림 |
 | 스킬 아이콘(행동·주문·기능·재주·선택지) | 문양 `tools/art/skill_icons/motifs.py` + 한 줄 조리법 `recipes.txt` | `python3 tools/art/skill_icons/bake.py` 뒤 `godot --headless --path . --import` | assets/icons/skills.png·skills.json |
 | 아이콘 시트 | 코드 → docs/screens/icon_sheet.png | `godot --path . -s res://tools/icon_sheet.gd` | 아이콘 확인 |
 | 캐릭터 전후 시트 | 인형 → png | `xvfb-run -a godot --path . --rendering-driver opengl3 res://tools/char_sheet.tscn -- --preset=classes --out=<png>` (preset: classes·species·faces·people·beasts·cast·motion) | 캐릭터 그림·동작을 바꾼 뒤 |
