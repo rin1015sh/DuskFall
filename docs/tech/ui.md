@@ -122,7 +122,7 @@
 
 ## 배움 카드 (2026-12-26, 화면 전체 2026-12-28)
 
-- 그 상황이 처음 왔을 때 규칙 하나를 화면을 덮는 카드 한 장으로: 위 = 도트 삽화(`assets/ui/tutor/<id>.png`, 480×210 도트), 아래 = TIP·제목·설명·확인. 세로로 긴 화면에서는 남는 높이를 설명이 갖는다(ART_RATIO). 글·조건 `data/content/tutorials.json`(tutorial_v1), 고르기 `scripts/rules/tutor.gd`(due·met), 그리기 `scenes/ui/tutor_card.gd`.
+- 그 상황이 처음 왔을 때 규칙 하나를 화면을 덮는 카드 한 장으로: 위 = 단순한 배경에 도트 아이콘(`assets/ui/tutor/<id>.png`, 480×210 도트), 아래 = TIP·제목·설명·확인. 세로로 긴 화면에서는 남는 높이를 설명이 갖는다(ART_RATIO). 글·조건 `data/content/tutorials.json`(tutorial_v1), 고르기 `scripts/rules/tutor.gd`(due·met), 그리기 `scenes/ui/tutor_card.gd`.
 - 조건 `when`: map·zone·requires(대화 조건 문법)·combat(없으면 탐험 중에만)·my_turn·round·hurt·down·level_ready·seen(먼저 읽은 카드). 적힌 것이 모두 맞아야 하고, 여럿이면 `order`가 작은 것.
 - 떠 있는 동안 `get_tree().paused`로 게임이 멈춘다(캡처 때는 아님). 대화·컷신·판정·적의 차례·화면 전환·다른 창이 있으면 그것이 끝난 뒤에 뜬다. 확인 = 단추·Space·Enter·Esc — 누른 채인 Space가 턴 종료로 새지 않게 뗄 때까지 삼킨다. 여는 순간 `router.reset()`(누르던 손가락 잊기). 상태 `world["tutor"] = {on, seen}`은 저장·맵 이동에 따라간다. 없으면(옛 저장) 꺼진 것.
 - 다시 보기·켜고 끄기 = 일지 'TIP'. 새 카드를 더하면 그림도 한 장(`tools/art/tutor_art.py`의 @scene 함수 — 없으면 tests/test_tutor_card.gd가 실패). 캡처 `--tutorial=1`.

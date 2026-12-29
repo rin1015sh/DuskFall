@@ -1,12 +1,14 @@
-"""배움 카드 그림의 붓(2026-12-28): 480×210 도트 화폭. 바탕색(바닥·벽·소품·인물)을 칠하고, 빛을 도트 무늬로 끊어 곱하고, 스스로 빛나는 것을 얹는다.
-장면은 tutor_art.py. 인물은 tools/tutor_figures.gd가 게임 인형을 낮은 눈높이에서 찍은 것."""
-import math, os, random
+"""배움 카드 그림의 붓(2026-12-28): 480×210 도트 화폭에 단순한 배경 + 입체감 있는 물건 아이콘. 그림은 tutor_art.py.
+물건 = 모양(마스크) 여럿을 차례로 part()에 넣는다 — 가장자리에서 안쪽으로 둥글게 부푼 것으로 보고 왼쪽 위 빛으로 다섯 단계 명암과 어두운 외곽선을 준다.
+at(x, y, 배율, 도)로 자리를 정하고 그 안의 좌표로 그린다."""
+import math, random
 import numpy as np
 from PIL import Image, ImageDraw
 
 W, H = 480, 210
 BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0 - 0.47
 YY, XX = np.mgrid[0:H, 0:W].astype(float)
+B = BAYER[YY.astype(int) % 4, XX.astype(int) % 4]
 DIGITS = {'0': '01110 10001 10011 10101 11001 10001 01110', '1': '00100 01100 00100 00100 00100 00100 01110', '2': '01110 10001 00001 00110 01000 10000 11111',
           '3': '11110 00001 00001 01110 00001 00001 11110', '4': '00010 00110 01010 10010 11111 00010 00010', '5': '11111 10000 11110 00001 00001 10001 01110',
           '6': '00110 01000 10000 11110 10001 10001 01110', '7': '11111 00001 00010 00100 01000 01000 01000', '8': '01110 10001 10001 01110 10001 10001 01110',
@@ -27,246 +29,118 @@ def mix(a, b, t):
 
 
 class Art:
-    figs = ''
-
-    def __init__(s, base='#2a2622', seed=1):
-        s.im = Image.new('RGB', (W, H), base)
-        s.d = ImageDraw.Draw(s.im)
+    def __init__(s, tone='#4a3a5c', seed=1, glow='#d8a860', at=(240, 105), rings=True):
+        """단순한 배경: 한 색조의 어둠 + 가운데 번지는 빛 + 옅은 고리 무늬"""
         s.r = random.Random(seed)
-        s.light = np.zeros((H, W, 3))
-        s.glow = Image.new('RGBA', (W, H), (0, 0, 0, 0))  # 스스로 빛나는 것(빛을 곱하지 않는다)
+        d = np.sqrt(((XX - at[0]) / 1.35) ** 2 + (YY - at[1]) ** 2) / 175
+        t = np.clip(1 - d, 0, 1) * 0.85 + B * 0.11
+        t = np.round(np.clip(t, 0, 1) * 9) / 9
+        a = np.array(rgb(mix(tone, '#08070a', 0.8)), float)
+        c = np.array(rgb(tone), float)
+        px = a + (c - a) * t[..., None]
+        if rings:
+            r = np.sqrt((XX - at[0]) ** 2 + (YY - at[1]) ** 2)
+            on = (np.abs(r - 92) < .7) | (np.abs(r - 97) < .5) | (np.abs(r - 150) < .6)
+            ang = np.arctan2(YY - at[1], XX - at[0])
+            on |= (np.abs(ang * 24 / math.pi - np.round(ang * 24 / math.pi)) * r < 1.6) & (r > 101) & (r < np.where(np.round(ang * 24 / math.pi) % 4 == 0, 118, 108))
+            px[on] = px[on] * 0.72 + np.array(rgb(glow)) * 0.28
+        s.glow = Image.fromarray(px.clip(0, 255).astype('uint8')).convert('RGBA')
         s.g = ImageDraw.Draw(s.glow)
-        s.figures = []  # 테두리 빛을 두를 자리
-        s.lamps = []
+        s.at(0, 0)
 
-    # ---- 빛 ----
-    def ambient(s, c, k=1.0):
-        s.light += np.array(rgb(c)) / 255.0 * k
+    # ---- 자리와 모양 ----
+    def at(s, x, y, k=1.0, deg=0.0, flip=False):
+        s.t = (x, y, k, math.cos(math.radians(deg)), math.sin(math.radians(deg)), -1 if flip else 1)
+        return s
 
-    def lamp(s, x, y, c, r, k=1.0, squash=1.0, rim=True):
-        d = np.sqrt((XX - x) ** 2 + ((YY - y) * squash) ** 2) / r
-        f = np.clip(1.0 - d, 0, 1) ** 1.6
-        s.light += f[..., None] * np.array(rgb(c)) / 255.0 * k
-        if rim:
-            s.lamps.append((x, y, rgb(c), r, k))
+    def pt(s, p):
+        x, y, k, c, n, f = s.t
+        u, v = p[0] * f * k, p[1] * k
+        return x + u * c - v * n, y + u * n + v * c
 
-    def shaft(s, pts, c, k=0.5, soft=6):
-        """빛줄기: 네모 pts 안이 밝다"""
-        from PIL import ImageFilter
+    def P(s, pts, smooth=0):
+        """다각형. smooth = 모서리를 둥글리는 횟수"""
+        for _ in range(smooth):
+            q = []
+            for i, a in enumerate(pts):
+                b = pts[(i + 1) % len(pts)]
+                q += [(a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25), (a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75)]
+            pts = q
         m = Image.new('L', (W, H), 0)
-        ImageDraw.Draw(m).polygon(pts, fill=255)
-        a = np.asarray(m.filter(ImageFilter.GaussianBlur(soft))) / 255.0
-        s.light += a[..., None] * np.array(rgb(c)) / 255.0 * k
+        ImageDraw.Draw(m).polygon([s.pt(p) for p in pts], fill=255)
+        return np.asarray(m) > 0
 
-    def dark(s, box, k, soft=20):
-        from PIL import ImageFilter
-        m = Image.new('L', (W, H), 0)
-        ImageDraw.Draw(m).rectangle(box, fill=255)
-        s.light *= (1 - np.asarray(m.filter(ImageFilter.GaussianBlur(soft))) / 255.0 * k)[..., None]
+    def E(s, x, y, rx, ry=None):
+        ry = ry or rx
+        return s.P([(x + rx * math.cos(i / 48 * 6.2832), y + ry * math.sin(i / 48 * 6.2832)) for i in range(48)])
 
-    # ---- 바탕 ----
-    def sky(s, cols, y0=0, y1=H):
-        """위에서 아래로 색 띠(경계는 도트로 섞는다)"""
-        a = np.asarray(s.im).copy()
-        n = len(cols) - 1
-        t = np.clip((YY - y0) / max(1, y1 - y0), 0, 0.9999) * n + BAYER[YY.astype(int) % 4, XX.astype(int) % 4] * 0.9
-        i = np.clip(np.round(t), 0, n).astype(int)
-        pal = np.array([rgb(c) for c in cols])
-        m = (YY >= y0) & (YY < y1)
-        a[m] = pal[i][m]
-        s.im.paste(Image.fromarray(a.astype('uint8')))
+    def R(s, x0, y0, x1, y1):
+        return s.P([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
 
-    def bricks(s, box, col='#6a6459', h=13, w=26, gap='#2c2824', rough=0.16):
-        """돌벽: 한 장씩 바탕이 다르고 위·왼쪽이 밝고 아래·오른쪽이 어둡다"""
-        x0, y0, x1, y1 = box
-        s.d.rectangle((x0, y0, x1 - 1, y1 - 1), fill=gap)
-        y, row = y0, 0
-        while y < y1:
-            hh = h + s.r.randint(-2, 2)
-            x = x0 - s.r.randint(0, w)
-            while x < x1:
-                ww = w + s.r.randint(-8, 8)
-                c = mix(col, '#000000' if s.r.random() < 0.5 else '#d8ccb0', s.r.random() * rough)
-                a, b, e, f = max(x0, x), y, min(x1 - 1, x + ww - 2), min(y1 - 1, y + hh - 2)
-                if e > a and f > b:
-                    s.d.rectangle((a, b, e, f), fill=c)
-                    s.d.line((a, b, e, b), fill=mix(c, '#e8dcc0', 0.22))
-                    s.d.line((a, b, a, f), fill=mix(c, '#e8dcc0', 0.12))
-                    s.d.line((a, f, e, f), fill=mix(c, '#000000', 0.32))
-                    s.d.line((e, b, e, f), fill=mix(c, '#000000', 0.25))
-                    for _ in range(s.r.randint(1, 4)):  # 패인 자국
-                        px, py = s.r.randint(a, e), s.r.randint(b, f)
-                        s.d.line((px, py, min(e, px + s.r.randint(0, 3)), py), fill=mix(c, '#000000', 0.22))
-                    if s.r.random() < 0.12:
-                        px = s.r.randint(a, e)
-                        s.d.line((px, b, min(e, px + 3), min(f, b + 6)), fill=mix(c, '#000000', 0.45))
-                x += ww
-            y += hh
-            row += 1
-
-    def floor(s, y0, col='#5a5148', tile=40, rows=7, gap=None, vx=W / 2):
-        """돌바닥: 소실점 쪽으로 좁아지는 판"""
-        gap = gap or mix(col, '#000000', 0.5)
-        s.d.rectangle((0, y0, W, H), fill=col)
-        ys = [y0 + (H - y0 + 6) * (i / rows) ** 1.7 for i in range(rows + 1)]
-        for i in range(rows):
-            a, b = ys[i], ys[i + 1]
-            ka, kb = 0.55 + 0.75 * (a - y0) / (H - y0), 0.55 + 0.75 * (b - y0) / (H - y0)
-            off = tile * 0.5 * (i % 2)
-            for n in range(-14, 15):
-                xa, xb = n * tile + off, (n + 1) * tile + off
-                c = mix(col, '#000000' if s.r.random() < 0.55 else '#d8ccb0', s.r.random() * 0.13)
-                q = [(vx + xa * ka, a), (vx + xb * ka, a), (vx + xb * kb, b), (vx + xa * kb, b)]
-                s.d.polygon(q, fill=c)
-                s.d.line((q[0], q[1]), fill=gap)
-                s.d.line((q[0], q[3]), fill=gap)
-                s.d.line((q[0][0] + 1, a + 1, q[1][0] - 1, a + 1), fill=mix(c, '#e8dcc0', 0.15))
-
-    def speck(s, box, cols, n, size=1):
-        x0, y0, x1, y1 = box
-        for _ in range(n):
-            x, y = s.r.randint(x0, x1), s.r.randint(y0, y1)
-            s.d.rectangle((x, y, x + s.r.randint(0, size), y), fill=s.r.choice(cols))
-
-    def hills(s, y, amp, col, seed=0, rough=1.0, top=None):
-        """능선: 아래를 채우고 마루에 밝은 선"""
-        r = random.Random(seed)
-        ph = [r.random() * 6.28 for _ in range(5)]
-        pts = [y + amp * (0.6 * math.sin(x * 0.012 + ph[0]) + 0.3 * math.sin(x * 0.031 + ph[1]) + 0.12 * rough * math.sin(x * 0.11 + ph[2]) + 0.07 * rough * math.sin(x * 0.27 + ph[3])) for x in range(W)]
-        for x, yy in enumerate(pts):
-            s.d.line((x, yy, x, H), fill=col)
-            if top:
-                s.d.point((x, yy), fill=top)
-                if (x + int(yy)) % 3:
-                    s.d.point((x, yy + 1), fill=mix(top, col, 0.5))
-        return pts
-
-    def poly(s, pts, col, hi=None, lo=None):
-        s.d.polygon(pts, fill=col)
-        n = len(pts)
-        for i in range(n):  # 빛은 왼쪽 위
-            a, b = pts[i], pts[(i + 1) % n]
-            nx, ny = (b[1] - a[1]), -(b[0] - a[0])
-            cx, cy = sum(p[0] for p in pts) / n, sum(p[1] for p in pts) / n
-            mx, my = (a[0] + b[0]) / 2 - cx, (a[1] + b[1]) / 2 - cy
-            if nx * mx + ny * my < 0:
-                nx, ny = -nx, -ny
-            s.d.line((a, b), fill=(hi or mix(col, '#fff0d0', 0.3)) if nx + ny * 1.6 < 0 else (lo or mix(col, '#000000', 0.45)))
-
-    def rock(s, x, y, r, col='#6a645a', seed=0):
-        """깨진 돌: 윗면(밝음)·왼 앞면·오른 옆면(그늘) 세 면이 갈린다"""
-        q = random.Random(seed * 31 + int(x))
-        j = lambda a: a * r * q.uniform(0.86, 1.14)
-        A, B, C = (x - j(.95), y - j(.2)), (x - j(.45), y - j(.8)), (x + j(.35), y - j(.86))
-        D, E, F = (x + j(.92), y - j(.3)), (x + j(.86), y + j(.42)), (x + j(.25), y + j(.8))
-        G, I = (x - j(.55), y + j(.7)), (x - j(.98), y + j(.28))
-        M, N = (x - j(.3), y - j(.18)), (x + j(.34), y - j(.1))
-        dk = mix(col, '#000000', 0.62)
-        for pts, c in (([A, B, C, D, N, M], mix(col, '#f4e8cc', 0.3)), ([A, M, N, F, G, I], mix(col, '#000000', 0.08)), ([N, D, E, F], mix(col, '#000000', 0.42))):
-            s.d.polygon(pts, fill=c)
-        s.d.line((A, M, N, D), fill=mix(col, '#fff4d8', 0.5))
-        s.d.line((N, F), fill=mix(col, '#000000', 0.25))
-        s.d.line((M, (x - r * .4, y + r * .3), (x - r * .22, y + r * .62)), fill=mix(col, '#000000', 0.4))
-        s.d.line((B, (x - r * .1, y - r * .5)), fill=mix(col, '#000000', 0.18))
-        s.d.line((A, B, C, D, E, F, G, I, A), fill=dk)
-        for _ in range(int(r)):
-            px, py = x + q.uniform(-.7, .7) * r, y + q.uniform(-.55, .6) * r
-            s.d.point((px, py), fill=mix(col, '#000000', 0.35))
-
-    def beam(s, box, col='#5a3e2a', vert=False):
-        """나무 들보: 결 줄"""
-        x0, y0, x1, y1 = box
-        s.d.rectangle(box, fill=col)
-        for i in range(2, (x1 - x0 if vert else y1 - y0), 3):
-            c = mix(col, '#000000', 0.12 + 0.2 * s.r.random())
-            if vert:
-                s.d.line((x0 + i, y0, x0 + i, y1), fill=c)
-            else:
-                s.d.line((x0, y0 + i, x1, y0 + i), fill=c)
-        s.d.line((x0, y0, x0 if vert else x1, y1 if vert else y0), fill=mix(col, '#f0d8a8', 0.35))
-        s.d.line((x1, y0, x1, y1) if vert else (x0, y1, x1, y1), fill=mix(col, '#000000', 0.55))
-
-    def bars(s, box, step=13, col='#3e3c40', w=3):
-        x0, y0, x1, y1 = box
-        for x in range(x0, x1, step):
-            s.d.rectangle((x, y0, x + w - 1, y1), fill=col)
-            s.d.line((x, y0, x, y1), fill=mix(col, '#e8dcc8', 0.45))
-            s.d.line((x + w - 1, y0, x + w - 1, y1), fill=mix(col, '#000000', 0.5))
-        for y in (y0 + 8, (y0 + y1) // 2, y1 - 10):
-            s.d.rectangle((x0, y, x1, y + 3), fill=col)
-            s.d.line((x0, y, x1, y), fill=mix(col, '#e8dcc8', 0.4))
-
-    def barrel(s, x, y, r=15, h=40, col='#6a452a'):
-        """y = 밑바닥"""
-        for i in range(-r, r + 1):
-            t = i / r
-            b = int(3 * (1 - t * t))
-            c = mix(col, '#f0d0a0', 0.22 * (0.4 - t)) if t < 0.4 else mix(col, '#000000', 0.55 * (t - 0.4))
-            if (i + r) % 6 == 0:
-                c = mix(c, '#000000', 0.45)
-            s.d.line((x + i, y - h - b // 3, x + i, y + b), fill=c)
-        for yy in (y - h + 6, y - 8):
-            s.d.line((x - r, yy, x + r, yy), fill='#3a3836')
-            s.d.line((x - r, yy + 1, x + r, yy + 1), fill='#77716a')
-            s.d.line((x - r, yy + 2, x + r, yy + 2), fill='#2a2826')
-        s.d.ellipse((x - r, y - h - 5, x + r, y - h + 4), fill=mix(col, '#000000', 0.25), outline=mix(col, '#f0d0a0', 0.25))
-
-    def crate(s, x, y, w=36, h=30, col='#6e5034'):
-        s.d.rectangle((x, y - h, x + w, y), fill=col)
-        for i in range(0, h, 8):
-            s.d.line((x, y - i, x + w, y - i), fill=mix(col, '#000000', 0.45))
-            s.d.line((x, y - i + 1, x + w, y - i + 1), fill=mix(col, '#f0d8a8', 0.16))
-        for xx in (x, x + w - 4):
-            s.d.rectangle((xx, y - h, xx + 4, y), fill=mix(col, '#000000', 0.18), outline=mix(col, '#000000', 0.5))
-        s.d.line((x, y - h, x + w, y - h), fill=mix(col, '#f0d8a8', 0.4))
-
-    def sack(s, x, y, r=14, col='#8a7450'):
-        s.d.ellipse((x - r, y - r * 1.5, x + r, y), fill=col)
-        s.d.chord((x - r, y - r * 1.5, x + r, y), 0, 110, fill=mix(col, '#000000', 0.32))
-        s.d.polygon([(x - 4, y - r * 1.4), (x + 4, y - r * 1.4), (x + 7, y - r * 1.4 - 8), (x - 6, y - r * 1.4 - 7)], fill=mix(col, '#f0d8a8', 0.15))
-        s.d.line((x - 5, y - r * 1.4, x + 5, y - r * 1.4), fill='#4a3420')
-        for i in range(3):
-            s.d.line((x - 3 + i * 4, y - r * 1.3, x - 5 + i * 5, y - r * 0.6), fill=mix(col, '#000000', 0.22))
-
-    # ---- 인물 ----
-    def fig(s, name, x, y, flip=False, shadow=True, tint=None, crop=None):
-        """발 가운데가 (x, y). 빛 쪽 테두리는 done()에서"""
-        im = Image.open('%s/%s.png' % (s.figs, name)).convert('RGBA')
-        if flip:
-            im = im.transpose(Image.FLIP_LEFT_RIGHT)
-        bb = im.getbbox()
-        cx = im.width // 2
-        im = im.crop((0, 0, im.width, bb[3]))
-        if crop:
-            im = im.crop((0, 0, im.width, im.height - crop))
-        a = np.asarray(im).copy()
-        a[..., 3] = np.where(a[..., 3] > 127, 255, 0)
-        t = np.array(rgb(tint)) / 255.0 if tint else np.ones(3)
-        a[..., :3] = (a[..., :3] * t * 1.45 + 6).clip(0, 255)  # 어두운 배경에서 떠 보이게 한 단계 밝게
-        im = Image.fromarray(a)
-        if shadow:
-            w = min(26, max(12, (bb[2] - bb[0]) * 0.32))
-            s.shade(x, y - 1, w)
-        s.im.paste(im, (int(x - cx), int(y - im.height)), im)
+    def L(s, pts, w):
         m = np.zeros((H, W), bool)
-        ox, oy = int(x - cx), int(y - im.height)
-        al = a[..., 3] > 0
-        for yy in range(max(0, -oy), min(al.shape[0], H - oy)):
-            x0, x1 = max(0, -ox), min(al.shape[1], W - ox)
-            m[yy + oy, x0 + ox:x1 + ox] = al[yy, x0:x1]
-        for f in s.figures:
-            f[0] &= ~m
-        s.figures.append([m, x, y - im.height * 0.5])
-        return m
+        for a, b in zip(pts, pts[1:]):
+            d = math.hypot(b[0] - a[0], b[1] - a[1]) or 1
+            nx, ny = -(b[1] - a[1]) / d * w / 2, (b[0] - a[0]) / d * w / 2
+            m |= s.P([(a[0] + nx, a[1] + ny), (b[0] + nx, b[1] + ny), (b[0] - nx, b[1] - ny), (a[0] - nx, a[1] - ny)]) | s.E(b[0], b[1], w / 2)
+        return m | s.E(pts[0][0], pts[0][1], w / 2)
 
-    def shade(s, x, y, w, k=0.55):
-        a = np.asarray(s.im).astype(float)
-        d = ((XX - x) / w) ** 2 + ((YY - y) / (w * 0.26)) ** 2
-        on = (d < 1) & ((d < 0.6) | ((XX + YY) % 2 == 0))
-        a[on] *= 1 - k
-        s.im.paste(Image.fromarray(a.astype('uint8')))
+    # ---- 칠하기 ----
+    def part(s, m, col, bevel=7, mat='', edge='#120c0c', hi='#fff0d0', flat=0.0):
+        """모양 하나: 명암 다섯 단계 + 외곽선. mat = wood(결) · metal(띠 반사) · rough(얼룩)"""
+        h, e = np.zeros((H, W)), m.copy()
+        for i in range(int(bevel)):
+            h[e] = i + 1
+            q = e.copy()
+            q[1:] &= e[:-1]; q[:-1] &= e[1:]; q[:, 1:] &= e[:, :-1]; q[:, :-1] &= e[:, 1:]
+            if i % 2:
+                q[1:, 1:] &= e[:-1, :-1]; q[:-1, :-1] &= e[1:, 1:]; q[1:, :-1] &= e[:-1, 1:]; q[:-1, 1:] &= e[1:, :-1]
+            e = q
+        z = np.sqrt(np.clip(1 - (1 - h / bevel) ** 2, 0, 1)) * bevel
+        for _ in range(1 + int(bevel) // 3):  # 큰 덩이는 더 매끈하게
+            z = (z * 2 + np.roll(z, 1, 0) + np.roll(z, -1, 0) + np.roll(z, 1, 1) + np.roll(z, -1, 1)) / 6
+        gy, gx = np.gradient(z)
+        n = np.sqrt(gx ** 2 + gy ** 2 + 1)
+        v = (gx * .55 + gy * .72 + .5) / n - .42
+        ys = np.nonzero(m)
+        if not len(ys[0]):
+            return
+        y0, y1, x0, x1 = ys[0].min(), ys[0].max(), ys[1].min(), ys[1].max()
+        v -= flat + .3 * ((YY - y0) / max(1, y1 - y0) - .45) + .16 * ((XX - x0) / max(1, x1 - x0) - .5)
+        if mat == 'wood':
+            v += .13 * np.sin(XX * .16 + np.sin(YY * .09) * 2 + YY * 1.35)
+        elif mat == 'metal':
+            v += .34 * np.clip(np.sin((XX + YY * .55) * .13 + 1.2), .55, 1) - .24
+        elif mat == 'rough':
+            q = np.random.RandomState(s.r.randint(0, 9999)).rand(H, W)
+            v += (q > .9) * -.2 + (q < .05) * .16
+        l = np.clip(np.round((v + B * .1) * 5), -3, 3).astype(int) + 3
+        ramp = np.array([mix(col, '#0c0710', .72), mix(col, '#140a14', .5), mix(col, '#180c14', .25), rgb(col), mix(col, hi, .24), mix(col, hi, .5), mix(col, hi, .8)])
+        a = np.asarray(s.glow).copy()
+        o = m.copy()
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (0, 2), (2, 0), (1, 2), (2, 1)):
+            o |= np.roll(np.roll(m, dy, 0), dx, 1)
+        a[o & ~m, :3] = rgb(edge)
+        a[m, :3] = ramp[l][m]
+        s.glow = Image.fromarray(a)
+        s.g = ImageDraw.Draw(s.glow)
 
-    # ---- 빛나는 것 ----
+    def ink(s, m, col):
+        """평평한 칠(무늬·새김)"""
+        a = np.asarray(s.glow).copy()
+        a[m, :3] = rgb(col)
+        s.glow = Image.fromarray(a)
+        s.g = ImageDraw.Draw(s.glow)
+
+    def shade(s, x, y, w, k=.6):
+        """바닥 그늘"""
+        a = np.asarray(s.glow).copy().astype(float)
+        d = ((XX - x) / w) ** 2 + ((YY - y) / (w * .17)) ** 2
+        on = (d < 1) & ((d < .55) | ((XX + YY) % 2 == 0))
+        a[on, :3] *= 1 - k
+        s.glow = Image.fromarray(a.astype('uint8'))
+        s.g = ImageDraw.Draw(s.glow)
+
     def flame(s, x, y, h=12, w=None, core=True):
         w = w or h * 0.42
         sw = s.r.uniform(-0.25, 0.25)
@@ -281,21 +155,9 @@ class Art:
                 Q.append((cx + ww * 0.9, yy))
             s.g.polygon(L + Q[::-1], fill=rgb(c) + (255,))
 
-    def torch(s, x, y, r=150, k=1.3, col='#ffb060'):
-        s.d.polygon([(x - 3, y), (x + 3, y), (x + 1, y + 18), (x - 1, y + 18)], fill='#4a3020')
-        s.d.rectangle((x - 4, y - 1, x + 4, y + 2), fill='#5a5450')
-        s.d.rectangle((x - 2, y + 12, x + 6, y + 14), fill='#3a3634')
-        s.flame(x, y, 15)
-        s.lamp(x, y - 6, col, r, k)
-        s.sparks(x, y - 14, 5, 14)
-
     def sparks(s, x, y, n, spread, cols=('#ffd070', '#ff9a3c')):
         for _ in range(n):
             s.g.point((x + s.r.uniform(-spread, spread) * 0.6, y - s.r.uniform(0, spread * 1.6)), fill=rgb(s.r.choice(cols)) + (255,))
-
-    def dust(s, box, n, col='#f0dcb0'):
-        for _ in range(n):
-            s.g.point((s.r.randint(box[0], box[2]), s.r.randint(box[1], box[3])), fill=rgb(col) + (s.r.choice([90, 150, 210]),))
 
     def text(s, x, y, t, col='#fff0c8', k=2, edge='#241810', layer=None):
         """(x, y) = 가운데"""
@@ -360,46 +222,11 @@ class Art:
         s.glow = Image.fromarray(a.clip(0, 255).astype('uint8'))
         s.g = ImageDraw.Draw(s.glow)
 
-    def slash(s, cx, cy, r, a0, a1, col='#fff0d0', w=9):
-        """칼이 지나간 자리: 끝으로 갈수록 가늘다"""
-        for i in range(160):
-            t = i / 159
-            a = math.radians(a0 + (a1 - a0) * t)
-            ww = w * math.sin(t * math.pi * 0.92) ** 0.8
-            for k in range(int(ww)):
-                c = '#ffffff' if k < ww * 0.35 else col if k < ww * 0.7 else mix(col, '#c06030', 0.55)
-                s.g.rectangle((cx + math.cos(a) * (r - k), cy + math.sin(a) * (r - k), cx + math.cos(a) * (r - k) + 1, cy + math.sin(a) * (r - k)), fill=rgb(c) + (255,))
+    def twinkle(s, x, y, r=7, col='#fffbe0'):
+        for i in range(-r, r + 1):
+            for q in ((x + i, y), (x, y + i)):
+                s.g.point(q, fill=rgb(col) + (255,))
+        s.g.rectangle((x - 1, y - 1, x + 1, y + 1), fill=rgb(col) + (255,))
 
-    def tile_mark(s, x, y, w, col, k=0.45, h=None):
-        """바닥에 눕힌 네모 칸 표시"""
-        h = h or w * 0.34
-        q = [(x - w * 0.42, y - h / 2), (x + w * 0.42, y - h / 2), (x + w * 0.54, y + h / 2), (x - w * 0.54, y + h / 2)]
-        s.g.polygon(q, fill=rgb(col) + (int(255 * k),))
-        for i in range(4):
-            s.g.line((q[i], q[(i + 1) % 4]), fill=rgb(mix(col, '#ffffff', 0.35)) + (230,))
-
-    # ---- 마무리 ----
-    def done(s, vignette=0.55, rim=1.0):
-        a = np.asarray(s.im).astype(float) / 255.0
-        L = s.light.copy()
-        lum = L.max(2, keepdims=True)
-        n = 9.0
-        q = np.round(np.clip(lum, 0, 2.2) * n + BAYER[YY.astype(int) % 4, XX.astype(int) % 4][..., None] * 0.85) / n
-        L = L / np.maximum(lum, 1e-5) * np.maximum(q, 0.03)
-        v = 1 - vignette * np.clip((((XX - W / 2) / (W * 0.62)) ** 2 + ((YY - H / 2) / (H * 0.72)) ** 2), 0, 1) ** 1.6
-        out = a * L * v[..., None]
-        for m, fx, fy in s.figures:  # 등불 쪽 가장자리가 빛난다
-            for lx, ly, c, r, k in s.lamps:
-                dx, dy = lx - fx, ly - fy
-                dist = math.hypot(dx, dy)
-                if dist > r * 1.1 or dist < 1:
-                    continue
-                e = np.zeros_like(m)
-                sx, sy = int(round(dx / dist * 1.3)), int(round(dy / dist * 1.3))
-                e = m & ~np.roll(np.roll(m, -sx, 1), -sy, 0)
-                out[e] += np.array(c) / 255.0 * 0.5 * k * rim * (1 - dist / (r * 1.1))
-        out = np.clip(out, 0, 1)
-        out = out ** 0.82
-        im = Image.fromarray((out * 255).astype('uint8')).quantize(176, method=Image.MEDIANCUT, dither=Image.NONE).convert('RGBA')
-        im.alpha_composite(s.glow)
-        return im.convert('RGB')
+    def done(s):
+        return s.glow.convert('RGB').quantize(128, method=Image.MEDIANCUT, dither=Image.NONE).convert('RGB')

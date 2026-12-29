@@ -132,7 +132,7 @@
 | 붉게 물든 활엽수(tree_russet) | 기존 활엽수 원본 → assets/dungeon_kit/flora_red.webp | `python3 tools/art/make_russet_trees.py && python3 tools/pixelize_kit.py flora_red` | 활엽수 원본을 고칠 때 |
 | 나무 잎 샘플 3종(기존 키트 나무, 기법 비교 — 게임에 아직 안 씀) | assets/dungeon_kit/flora.webp → docs/art/samples/tree_leaf_still.png·tree_leaf_anim.gif | `python3 tools/tree_leaf_samples.py docs/art/samples` | 나무 잎 기법 고를 때 |
 | 해질녘 팔레트 견본 | assets/pixel/dusk_palette.json → docs/art/palette_dusk.png | `python3 tools/palette_sheet.py` | 팔레트를 고칠 때 |
-| 배움 카드 삽화 25장(480×210 도트) | 배경·빛 `tools/art/tutor_kit.py`, 장면 `tools/art/tutor_art.py`, 인물 = 게임 인형을 낮은 눈높이로 찍음 `tools/tutor_figures.gd` → assets/ui/tutor/<카드 id>.png | 명령 세 줄은 tutor_art.py 머리말 → import(무손실 compress/mode=0) | 배움 카드 그림 |
+| 배움 카드 그림 25장(480×210 도트 — 배경 + 물건 아이콘) | 붓(배경·입체 명암) `tools/art/tutor_kit.py`, 카드별 그림 `tools/art/tutor_art.py` → assets/ui/tutor/<카드 id>.png | `python3 tools/art/tutor_art.py [--only=…]` → import(무손실 compress/mode=0) | 배움 카드 그림 |
 | 스킬 아이콘(행동·주문·기능·재주·선택지) | 문양 `tools/art/skill_icons/motifs.py` + 한 줄 조리법 `recipes.txt` | `python3 tools/art/skill_icons/bake.py` 뒤 `godot --headless --path . --import` | assets/icons/skills.png·skills.json |
 | 아이콘 시트 | 코드 → docs/screens/icon_sheet.png | `godot --path . -s res://tools/icon_sheet.gd` | 아이콘 확인 |
 | 캐릭터 전후 시트 | 인형 → png | `xvfb-run -a godot --path . --rendering-driver opengl3 res://tools/char_sheet.tscn -- --preset=classes --out=<png>` (preset: classes·species·faces·people·beasts·cast·motion) | 캐릭터 그림·동작을 바꾼 뒤 |
@@ -181,7 +181,7 @@
 
 | 날짜 | 결정 | 이유 |
 | --- | --- | --- |
-| 2026-12-28 | **배움 카드는 화면을 덮고 위에 도트 삽화가 있다**: 옆에서 본 낮은 눈높이, 어두운 배경에 빛 하나, 주인공은 얼굴이 가려진 후드 차림(누구를 만들었든 어울리게). 눈·주사위·붉은 칸처럼 뜻을 나르는 것만 밝게 | 사용자: 화면을 가득 채우고 위에는 이해를 돕거나 분위기를 챙기는 픽셀 일러스트를 |
+| 2026-12-29 | **배움 카드 그림 = 단순한 배경에 물건 아이콘 하나둘**(20면체·방패·모래시계·열쇠). 사람과 장면은 그리지 않고, 픽토그램보다는 명암과 재질을 준다 | 사용자: 인물이 든 삽화(먼저 만든 안) 말고 간단한 아이콘과 배경이면 충분하다, 픽토그램보다는 묘사를 조금 더 |
 | 2026-12-28 | **용은 화면을 채운다**: 이어진 목·꼬리와 막 날개, 성룡 4×4칸·젊은 용 3×3칸. 다른 우두머리는 사람 모습 그대로 둔다(큰 형태를 만들어 보았으나 사용자 결정으로 넣지 않았다) | 사용자: 용이 장난감 같다 → "용만 하고 보스급은 건들지 마" |
 | 2026-12-28 | **스킬 아이콘 = 어두운 칸에 빛나는 문양**, 색 = 피해 종류·계열, 형태 = 하는 일, 작은 문양으로 갈래 구별. 스킬마다 그림이 다르다(tests/test_skill_ui.gd) | 사용자: 직관적이지 않고 분별이 안 된다, BG3 같은 색과 형태로. 그림은 베끼지 않고 관례만 |
 | 2026-12-28 | **큰 광장의 바닥은 무늬 하나로 읽히게**: 작은 원이 되풀이되는 무늬 바닥(옛 mosaic)은 게임에서 뺐다(다시 만들지 않는다). 호박 정원은 호박색 돌이 박힌 육각 포석(hexa). 가운데를 도는 큰 무늬는 `grand` `sun_plaza`처럼 돌을 고리로 놓고 바깥은 한 재질로 | 사용자: 칼레단 축제 광장의 가운데 타일과 둥근 조약돌이 어울리지 않는다, 원형 조약돌 타일을 게임에서 빼 달라 |
