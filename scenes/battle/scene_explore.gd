@@ -13,6 +13,7 @@ const UiText := preload("res://scenes/ui/ui_text.gd")
 const DeviceText := preload("res://scenes/ui/device_text.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
 const Progression := preload("res://scripts/rules/progression.gd")
+const TalkReach := preload("res://scripts/rules/talk_reach.gd")
 const CompanionTalk := preload("res://scripts/rules/companion_talk.gd")
 
 var s: BattleScene
@@ -310,6 +311,24 @@ func _approach(cell: Vector2i) -> bool:
 	return g.distance(g.cell_of(s.selected), cell) <= 1 and not s.world["turns"].in_combat
 
 
+## 말 걸기: 창살 너머로 통하면 그 자리에서(멀면 창살 앞까지 걸어가서), 아니면 옆 칸까지
+func _approach_talk(cell: Vector2i) -> bool:
+	var at := TalkReach.spot(s.world, s.selected, cell, s.party)
+	if at.x < 0:
+		return _approach(cell)
+	if at == s.world["grid"].cell_of(s.selected):
+		return true
+	if not s.explore.live:
+		s.explore.move_to(s.selected, at)
+		return s.world["grid"].cell_of(s.selected) == at and not s.world["turns"].in_combat
+	var who: Node = s.selected
+	s.explore.take_lead(who)
+	s.explore.walk_to(who, at, Vector2(-1, -1), func() -> void:
+		if s.selected == who and not s.world["turns"].in_combat and s.world["grid"].cell_of(who) == at:
+			_explore_execute(cell))
+	return false
+
+
 func _explore_execute(cell: Vector2i) -> void:
 	s.follow = true
 	var a := _explore_action(cell)
@@ -328,7 +347,7 @@ func _explore_execute(cell: Vector2i) -> void:
 			if _approach(cell):  # 옆까지 가서 때린다 — 싸움이 열리는지는 누가 보았는지로(witness.gd)
 				s.act_ui._act_execute("attack", cell)
 		"talk":
-			if _approach(cell):
+			if _approach_talk(cell):
 				s.dialog_ui._open_dialogue(a.get("dialogue", a["creature"].get_meta("dialogue", "")), a["creature"])
 		"pick":
 			if _approach(cell):

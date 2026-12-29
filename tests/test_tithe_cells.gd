@@ -84,6 +84,67 @@ func test_tis_walks_with_you_then_leaves_and_can_be_met_again() -> void:
 	assert_eq(Dialogue.start(next, "recruit_tis", next["party"][0], who(next, "tis")).node_id, "tc_again", "처음 보는 사이가 아니다")
 
 
+## 창살 너머로 말이 통하고, 대사는 말하는 사람이 선 자리를 따른다(2026-12-29)
+func test_talking_through_the_bars() -> void:
+	const TalkReach := preload("res://scripts/rules/talk_reach.gd")
+	var w := _new_game()
+	var c: Node = w["party"][0]
+	var g: Node = w["grid"]
+	var at: Vector2i = g.cell_of(who(w, "tis"))
+	var spot := TalkReach.spot(w, c, at, w["party"])
+	assert_true(spot.x >= 2 and spot.x <= 6 and spot.y <= 5, "잠긴 내 방 안에서: %s" % spot)
+	g.place(c, spot)
+	assert_eq(TalkReach.spot(w, c, at, w["party"]), spot, "그 자리에서 바로")
+	var d: RefCounted = Dialogue.start(w, "tc_tis", c, who(w, "tis"))
+	assert_true("창살 사이로" in d.text()["ko"], d.text()["ko"])
+	assert_true(d.options().any(func(o: Dictionary) -> bool: return "내 문 좀" in o["text"]["ko"]))
+	assert_false(TalkReach.across(w, Vector2i(4, 4), g.cell_of(who(w, "gaoler"))), "멀면 안 통한다")
+
+
+func test_tis_sees_where_you_stand() -> void:
+	for p: Array in [[Vector2i(10, 4), "벌떡 일어섭니다"], [Vector2i(9, 7), "창살 안쪽에서"]]:
+		var w := _new_game("fighter", "tithe_cells", {"tc_cell_open": true})
+		w["grid"].place(w["party"][0], p[0])
+		var d: RefCounted = Dialogue.start(w, "tc_tis", w["party"][0], who(w, "tis"))
+		assert_true(p[1] in d.text()["ko"], d.text()["ko"])
+		var said: Array = d.options().map(func(o: Dictionary) -> String: return o["text"]["ko"])
+		assert_true("같이 나가자." in said, str(said))
+		assert_false(said.any(func(t: String) -> bool: return "내 문 좀" in t or "공구만" in t or "창살을 힘으로" in t), str(said))
+	var w2 := _new_game("fighter", "tithe_cells", {"tc_cell_open": true, "tc_gaoler_fooled": true})
+	w2["party"][0].inventory["tc_ring"] = 1
+	w2["grid"].place(w2["party"][0], Vector2i(10, 4))
+	var d2 := talk(w2, "tc_tis", "tis", ["quake", "join"])
+	assert_true("벌써 갖고 있네" in d2.text()["ko"], d2.text()["ko"])
+	assert_false("자물쇠에" in d2.text()["ko"])
+
+
+func test_obin_and_jent_speak_for_themselves() -> void:
+	for p: Array in [["obin", {}, "greet"], ["obin", {"tc_revolt_met": true}, "wait"], ["obin", {"tc_oil_won": true}, "won"], ["obin", {"tc_oil_won": true, "tc_rebels_free": true}, "free"],
+			["jent", {}, "greet"], ["jent", {"tc_revolt_met": true}, "wait"], ["jent", {"tc_oil_won": true}, "won"]]:
+		var w := _new_game("fighter", "tithe_cells", p[1])
+		var n := who(w, p[0])
+		assert_eq(Dialogue.start(w, str(n.get_meta("dialogue")), w["party"][0], n).node_id, p[2], str(p))
+	var w2 := _new_game("fighter", "tithe_cells", {"tc_revolt_met": true})
+	talk(w2, "tc_jent", "jent", ["calm"])
+	assert_true(flag(w2, "tc_jent_ok"))
+
+
+func test_no_camp_says_where_you_can_sleep() -> void:
+	var w := _new_game()
+	assert_true("의무실" in preload("res://scripts/rules/travel.gd").can_go_camp(w, w["party"][0]))
+
+
+## 발견했지만 싸우지 않은 상대가 끝없이 야영을 막지 않는다
+func test_wariness_fades_so_you_can_rest() -> void:
+	var w := _new_game()
+	var c: Node = w["party"][0]
+	who(w, "gaoler").awareness[c] = {"state": "alerted", "last": Vector2i(4, 4)}
+	assert_true(Rest.blocked_reason(w, w["party"]) != "")
+	for i in 100:
+		w["explore"]._decay_awareness()
+	assert_eq(Rest.blocked_reason(w, w["party"]), "")
+
+
 func test_refusing_her_still_makes_you_acquainted() -> void:
 	var w := _new_game("fighter", "ashbrook_vale", {"tc_tis_met": true})
 	assert_eq(Dialogue.start(w, "recruit_tis", w["party"][0], who(w, "tis")).node_id, "tc_again")

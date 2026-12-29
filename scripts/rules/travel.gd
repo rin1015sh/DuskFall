@@ -106,6 +106,12 @@ static func _free_near(grid: Node, at: Vector2i, taken: Array) -> Vector2i:
 	return at
 
 
+## 캠프를 못 치는 까닭(맵 no_camp_why — 어디로 가면 쉴 수 있는지까지)
+static func no_camp_reason(world: Dictionary) -> String:
+	var why: Dictionary = RulesDB.get_entry("map", str(world.get("map_id", ""))).get("no_camp_why", {})
+	return load("res://scenes/ui/ui_text.gd").name_of(why) if not why.is_empty() else "여기서는 캠프를 칠 수 없다"
+
+
 ## 캠프로: 돌아올 자리를 적어 둔다. 캠프 불가 구역이면 못 간다(Tiny Hut 예외는 Rest가 판단).
 static func can_go_camp(world: Dictionary, leader: Node) -> String:
 	if world.get("turns") != null and world["turns"].in_combat:
@@ -115,5 +121,5 @@ static func can_go_camp(world: Dictionary, leader: Node) -> String:
 		return why
 	var g: Node = world["grid"]
 	if g.has_flag(g.cell_of(leader), "no_camp") and world.get("tiny_hut", {}).is_empty():
-		return "여기서는 캠프를 칠 수 없다"
+		return no_camp_reason(world)
 	return ""

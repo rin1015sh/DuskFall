@@ -326,3 +326,8 @@
 - `scripts/ai/satchel.gd`: 턴 시작에 `open`(가속 물약 → 독 → 투척병), 원거리 공격 직전에 `shoot`(특수 화살 — `Ammo.shoot_as_monster`). 새 소모품은 `use.throw`·`use.coat`·`use.arrow`만 있으면 저절로 쓴다. 치유 물약은 `tactics.gd _drink`.
 - `ai.role: "archer"` + `scripts/ai/archer.gd keep_away`: 쏜 뒤 남은 이동력으로 물러난다(시야·사거리 유지, 붙잡혔으면 안 움직임).
 - `kin`: 갈라진 잡몹의 원본 id — 세력 기본값. 이름을 적는 목록(pockets·idle_sets·loot_tables)에는 새 id도 함께 적는다.
+
+## 창살 너머 대화·선 자리 (talk_reach.gd, 2026-12-29)
+- 창살 = 그림 소품 `bars`(막지만 시야는 끊지 않음). `spot()`이 말 걸 칸을 고르고, 대화가 열릴 때 `note()`가 `world.talk_from`에 선 자리를 적는다.
+- 대화 데이터: 노드 `says [{requires, text}]`와 선택지 `requires`에 `across:bars`·`room:<id>`. 방은 맵 `talk_rooms [{id, rect}]`(전투 구역 zones와 따로).
+- 문으로 드나드는 방·순서를 바꿔 갈 수 있는 자리의 대사는 플레이어가 한 일을 단정하지 않는다. 단정해야 하면 `says`로 가른다.

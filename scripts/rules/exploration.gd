@@ -533,7 +533,7 @@ func _walk_toward(o: Node, cell: Vector2i, n: int) -> void:
 		steps += 1
 
 
-## 알아챔이 시간이 지나면 풀린다: 의심 10턴(1분), 수색 100턴(10분). 발견은 전투로 이어지므로 그대로(changes.md).
+## 알아챔이 시간이 지나면 풀린다: 의심 10턴(1분), 수색 100턴(10분). 발견했는데 싸우지 않은 쪽(말로 넘긴 상대)도 100턴 — 끝없이 남아 야영을 막았다(2026-12-29).
 const SUSPICIOUS_TURNS := 10
 const SEARCHING_TURNS := 100
 
@@ -545,7 +545,7 @@ func _decay_awareness() -> void:
 		for k in o.awareness.keys():
 			var a: Dictionary = o.awareness[k]
 			var st: String = a.get("state", "")
-			if st != "suspicious" and st != "searching":
+			if st == "":
 				continue
 			a["turns"] = int(a.get("turns", 0)) + 1
 			if a["turns"] >= (SUSPICIOUS_TURNS if st == "suspicious" else SEARCHING_TURNS):

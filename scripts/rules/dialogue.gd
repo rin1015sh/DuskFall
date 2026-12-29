@@ -55,6 +55,7 @@ static func start(w: Dictionary, id: String, who: Node, with_npc: Node = null) -
 	s.speaker = who
 	s.npc = with_npc
 	w["talking_to"] = str(with_npc.name) if with_npc != null else ""  # 그 사람이 기억하는 일(knows:)
+	load("res://scripts/rules/talk_reach.gd").note(w, who, with_npc)  # 어디 서서 말하는가(across:·room:)
 	s.first_node = start_node(w, d)
 	s._enter(s.first_node)
 	return s
