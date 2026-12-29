@@ -22,6 +22,13 @@ const NORTH := 3  ## 세트 방의 북쪽 벽 두께(칸) — tools/dungeon_kit/
 static var art_dir := ""
 static var look_dir := ""  # 화면 마감이 덮어쓰는 시트 폴더(screen_look kit_dir) — 없는 시트는 art_dir
 
+## 한 장으로 세우는 것(2026-12-29 사용자 — 쓸데없이 흔들린다): 장마다 몸체가 다른 자리·다른 모양으로 그려져, 빛이 아니라 물건이 통째로 떨렸다.
+## 빛의 일렁임은 광원(flicker)이 낸다. 몸체가 고정된 나머지는 tools/steady_frames.py가 불꽃 자리만 움직이게 맞춘다.
+const STILL := ["lantern.lit", "lantern_hanging.lit", "magic_lamp.blue", "magic_lamp.red", "magic_lamp.violet", "ceiling_block.dust",
+	"brazier.embers", "crucible.molten", "candles.lit", "offerings.candles", "votive_rack.lit", "censer.smoking", "censer_hanging.smoking",
+	"quench_tub.steam", "reliquary.open", "pillar_white.glowing", "lock_pedestal.locked", "lock_pedestal.unlocked", "powder_keg.lit",
+	"tree_thorn.stir", "tree_thorn.glow", "door_seal.sealed"]
+
 var data: Dictionary = {}
 var px: int = 64
 var depth_k: float = 0.72
@@ -38,6 +45,10 @@ static func open(path: String = DEFAULT_PATH) -> RefCounted:
 		kit.data = parsed
 		kit.px = int(kit.data.get("px_per_tile", 64))
 		kit.depth_k = float(kit.data.get("depth_k", 0.72))
+		for key: String in STILL:
+			var v: Dictionary = kit._variants(key.get_slice(".", 0)).get(key.get_slice(".", 1), {})
+			if v.has("frames"):
+				v["frames"] = (v["frames"] as Array).slice(0, 1)
 	return kit
 
 

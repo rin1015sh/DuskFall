@@ -101,6 +101,7 @@
   반사광(바닥 아닌 면이 앞 0.7칸 바닥의 광원 빛을 흙빛 bounce_tint로, 광원을 바로 보는 면은 덜 — bounce_k 0.32), 은은한 번짐(pixel_post bloom — 도트 해상도 세 고리 24점, 밝기 0.86↑만),
   해질녘 팔레트 당김(pixel_post pull — dusk_palette.json 계단 색(강조 뺌)의 Oklab 거리 가중 평균 쪽으로 28%, 밝기는 지킴·불·효과는 그대로 — 딱 맞추지 않아 띠 없음). 끄기 `--light2=0`, 하나씩 `--ao=0 --bounce=0 --bloom=0 --pull=0`.
   칸 어둠(지형 셰이더 dark_tex·소품·인형 색) = scenes/battle/light_field.gd dark_of: 맵 기본 빛 어둠에서 시야선 닿는 광원 거리로 매끄럽게(밝음 반지름 끝 ≈ 0.36, 어스름 끝 → 기본), 규칙 빛 단계 테두리(밝음 ≤ 0.36·어스름 0.3~0.72·어둠 ≥ 0.7). 그림자 칸(shadow 플래그 — 2막 저녁 그림자)은 기본 어둠 0.3(SHADOW_DARK), 꺼진 광원(off)은 건너뜀. 빛 단계 캐시도 여기(map_view는 위임, 그림 어둠만 바뀐 칸 = _dark_changed).
+  움직이는 키트 그림(2026-12-29): 불꽃·빛·물·연기만 장마다 다르고 몸체는 같다(tools/steady_frames.py). 몸체가 통째로 다르게 그려진 것은 DungeonKit.STILL이 첫 장만 쓴다 — 빛의 일렁임은 광원 flicker.
   바람(2026-12-22 약하게 되살림): prop.gdshader wind_dots + Kit3D.SWAY(그림 이름 → 세기, INSTANCE_CUSTOM z) — 판 윗부분만 도트 단위로. 끄기 `--wind=0`.
   구운 잎(나무·덤불, 2026-11-30 — 잎 샘플 C, 옛 셰이더 잎 덩어리는 수세미처럼 보여 걷어 냄): 도트 변환(tools/pixelize_kit.py leaf_c, LEAF_C)이
   수관 덩어리를 원본 밝기에서 그대로 읽어(가까운 흐림 + 먼 흐림 차 = 덩이 사이 골) 명암 5면으로 나누고, 면 경계·윤곽만 잎 모양으로, 면 안은 드문 잎 자국만(tools/leaf_paint.py, 2026-12-22 — 둥근 덩이를 새로 얹던 _paint_clumps는 원본 덩어리를 지워 뺌). 잎 색 = 원본 밝은 잎 색조의 5단 계단(leaf_paint.ramp)(어두운 쪽 차갑게·밝은 쪽 따뜻하게, 채도 낮은 눈은 틀지 않음), 열매·꽃은 그대로.

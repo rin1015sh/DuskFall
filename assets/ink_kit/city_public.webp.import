@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/city_public.webp-af8f7a75507864db7a9c0e30619b
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.9
 compress/uastc_level=0

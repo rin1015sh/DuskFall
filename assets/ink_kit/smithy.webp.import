@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/smithy.webp-ce8eb9876a1972f543ed1b7296c458ea.
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.9
 compress/uastc_level=0

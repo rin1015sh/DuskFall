@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/furniture.webp-4c42f8537b6587ede5f2ebdedf37e4
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.9
 compress/uastc_level=0

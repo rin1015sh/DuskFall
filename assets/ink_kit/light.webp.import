@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/light.webp-80e4814aacb3fd22b8e5e457a48fa2d5.c
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.9
 compress/uastc_level=0

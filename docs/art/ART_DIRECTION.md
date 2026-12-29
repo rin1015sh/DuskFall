@@ -161,6 +161,7 @@
 | 먹선 화풍 건물 덧붙이(2026-12-23) | tools/art/make_ink_dress.py → assets/ink_tex/dress.png | `python3 tools/art/make_ink_dress.py` 뒤 import(자리는 building_dress.gd ATLAS와 같게) | 담쟁이·장작·처마 무늬 |
 | 먹선 화풍 실내 벽 장식(2026-12-23) | tools/art/make_ink_walls.py → assets/ink_tex/wallart.png·paper.png | `python3 tools/art/make_ink_walls.py` 뒤 import(자리는 building_inner.gd ART와 같게) | 태피스트리·그림·선반·촛대·벽지 |
 | 먹선 화풍 소품 시트 16장(2026-12-23) | tools/art/make_ink_props.py → assets/ink_kit/<시트>.webp | `python3 tools/art/make_ink_props.py` 뒤 import | 옛 시트를 재질별 색표로 다시 칠함(윤곽·발 자리 그대로) |
+| 움직이는 물건의 몸체 고정(2026-12-29) | assets/ink_kit·pixel_kit 시트를 제자리에서 고침 | `python3 tools/steady_frames.py` 뒤 import(먹선 시트는 무손실 compress/mode=0) | **pixelize_kit.py·make_ink_props.py를 돌린 뒤 반드시 이어서.** 불꽃·빛·물 자리만 장마다 다르다. 몸체가 통째로 다른 것은 scenes/kit/dungeon_kit.gd STILL |
 | 소품 몸통 상자(2026-12-23) | tools/art/make_solid_rects.py → assets/dungeon_kit/solid_rects.json | `python3 tools/art/make_solid_rects.py` | 겹침 정리(prop_order.gd)용 — 키트 그림이 바뀌면 |
 | 먹선 화풍 동굴 소품(2026-12-23) | tools/art/make_ink_cave.py → assets/ink_kit/nature.webp | `python3 tools/art/make_ink_cave.py`(make_ink_ground.py 뒤) 뒤 import | 석순·종유석·버섯·뿌리 |
 | 먹선 화풍 덩굴·이끼·벽 뿌리(2026-12-24) | tools/art/make_ink_wild.py(그리개 ink_tree.py) → assets/ink_kit(nature·flora 같은 칸) | `python3 tools/art/make_ink_wild.py`(make_ink_cave.py 뒤) 뒤 import | 덩굴·담쟁이·이끼 방석·벽 이끼·벽 뿌리·선반 버섯·흔들리는/빛나는 가시나무 |
@@ -182,6 +183,7 @@
 
 | 날짜 | 결정 | 이유 |
 | --- | --- | --- |
+| 2026-12-29 | 붙박이 물건은 움직이지 않는다. 여러 장 그림에서 움직이는 것은 불꽃·빛·물·연기뿐이고 몸체는 모든 장이 같다(사용자 — 감방 등잔·벽돌더미가 흔들림) | |
 | 2026-12-29 | **배움 카드 그림 = 단순한 배경에 물건 아이콘 하나둘**(20면체·방패·모래시계·열쇠). 사람과 장면은 그리지 않고, 픽토그램보다는 명암과 재질을 준다 | 사용자: 인물이 든 삽화(먼저 만든 안) 말고 간단한 아이콘과 배경이면 충분하다, 픽토그램보다는 묘사를 조금 더 |
 | 2026-12-28 | **용은 화면을 채운다**: 이어진 목·꼬리와 막 날개, 성룡 4×4칸·젊은 용 3×3칸. 다른 우두머리는 사람 모습 그대로 둔다(큰 형태를 만들어 보았으나 사용자 결정으로 넣지 않았다) | 사용자: 용이 장난감 같다 → "용만 하고 보스급은 건들지 마" |
 | 2026-12-28 | **스킬 아이콘 = 어두운 칸에 빛나는 문양**, 색 = 피해 종류·계열, 형태 = 하는 일, 작은 문양으로 갈래 구별. 스킬마다 그림이 다르다(tests/test_skill_ui.gd) | 사용자: 직관적이지 않고 분별이 안 된다, BG3 같은 색과 형태로. 그림은 베끼지 않고 관례만 |

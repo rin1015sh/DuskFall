@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/ink_meadow.png-17f7a252ba17247ed945eb47c9d16c
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.9
 compress/uastc_level=0

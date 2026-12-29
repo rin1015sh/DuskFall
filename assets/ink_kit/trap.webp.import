@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/trap.webp-62bca588101ccac26ec7f379f5a47ca0.ct
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.9
 compress/uastc_level=0
