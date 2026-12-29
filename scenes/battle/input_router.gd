@@ -55,6 +55,12 @@ func handle(event: InputEvent, now_ms: int) -> void:
 		pan.emit(-event.delta * 20.0)
 
 
+## 화면을 덮는 창이 떴다(배움 카드): 누르던 손가락·단추를 잊는다 — 떼는 신호가 창으로 가서 기록이 남지 않게
+func reset() -> void:
+	_touches.clear()
+	state = State.IDLE
+
+
 ## 시간 흐름(길게 누르기 판정). 매 프레임 부른다.
 func update(now_ms: int) -> void:
 	if state == State.TOUCH_DOWN and now_ms - _press_ms >= LONG_PRESS_MS:

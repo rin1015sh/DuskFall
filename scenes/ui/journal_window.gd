@@ -233,7 +233,7 @@ func _names(world: Dictionary) -> void:
 		_line(UiText.t("names_hint"), S.TEXT_DIM, 13)
 
 
-## 배운 것(배움 카드 — tutor.gd): 읽은 카드를 다시, 새 설명 켜고 끄기
+## TIP(배움 카드 — tutor.gd): 읽은 카드를 다시, 새 설명 켜고 끄기
 func _learned(world: Dictionary) -> void:
 	body.add_child(S.title(UiText.t("tutor_title"), 20))
 	var b := _row(UiText.t("tutor_on" if Tutor.is_on(world) else "tutor_off"), S.GOLD_SOFT, true)

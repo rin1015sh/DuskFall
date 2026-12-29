@@ -1,7 +1,7 @@
 extends RefCounted
 ## 배움 카드(2026-12-26, data/content/tutorials.json): 그 상황이 처음 왔을 때 규칙 하나를 짧게 알려 준다.
 ##   world["tutor"] = {"on": bool, "seen": {카드 id: true}} — 저장·맵 이동에 따라간다. 없으면(옛 저장·시험) 아무것도 보이지 않는다.
-##   무엇을 보여 줄지만 정한다. 그리기는 scenes/ui/tutor_card.gd, 다시 보기는 일지 '배운 것'.
+##   무엇을 보여 줄지만 정한다. 그리기는 scenes/ui/tutor_card.gd, 다시 보기는 일지 'TIP'.
 
 const Dialogue := preload("res://scripts/rules/dialogue.gd")
 
