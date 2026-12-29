@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/marble.png-71c9ded2715d232f678211be9b04bb33.c
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.9
 compress/uastc_level=0

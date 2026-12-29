@@ -448,9 +448,12 @@ func _p_wall_low(p: Dictionary) -> void:
 	var y := _y(p, x0, z0)
 	# 2026-12-20: 조각 사이 0.02 틈(세로 실선) 없이 맞붙이고, 높이는 이웃끼리 크게 튀지 않게(무너진 담 윤곽)
 	var hh := rnd.randf_range(0.35, 0.7)
+	# 돌리면 돌도 그 방향으로 줄짓는다(2026-12-29 — 자리는 가로로 두고 돌만 돌려서 토막토막 떨어져 보였다). 담 가운데는 그대로
+	var turn := Basis(Vector3.UP, float(p.get("rot", 0.0)))
+	var mid := Vector3(x0 + ln * 0.5, 0.0, z0)
 	for i in int(ln / 0.5):
 		hh = clampf(hh + rnd.randf_range(-0.22, 0.22), 0.15, 0.78)
-		_box("ashlar", Vector3(x0 + i * 0.5 + 0.25, y + hh * 0.5, z0), Vector3(0.25, hh * 0.5, 0.2), Basis(Vector3.UP, float(p.get("rot", 0.0))), Color.WHITE.darkened(0.06 * (i % 2)), "block_top")
+		_box("ashlar", mid + turn * Vector3(i * 0.5 + 0.25 - ln * 0.5, 0.0, 0.0) + Vector3(0.0, y + hh * 0.5, 0.0), Vector3(0.25, hh * 0.5, 0.2), turn, Color.WHITE.darkened(0.06 * (i % 2)), "block_top")
 	_rubble(Vector3(x0 + ln * 0.5, y, z0 + 0.5), 4, ln * 0.4)
 
 

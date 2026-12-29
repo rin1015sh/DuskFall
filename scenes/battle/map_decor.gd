@@ -70,6 +70,8 @@ func _build_props() -> void:
 	for i in all.size():
 		var p: Dictionary = all[i]
 		var cell := Vector2i(int(p["at"][0]), int(p["at"][1]))
+		if moved.get(i, Vector3.ZERO) == PropOrder.DROP:
+			continue  # 다른 소품 몸통에 파묻힌 장식
 		if ruin and bool(p.get("scatter", false)) and String(p["id"]) in GROUND_DETAIL and mv.grid.in_bounds(cell) \
 				and mv._rand(cell, Vector2i(5, 5), 131) >= RUIN_OPEN_K and not _near_feature(cell, mv._floor_id(cell)):
 			continue  # 디테일 위계: 걷는 넓은 바닥 가운데 바닥 디테일은 솎는다
@@ -81,7 +83,9 @@ func _build_props() -> void:
 			continue
 		var solid := Kit3D.Solid.has(String(p["id"]))
 		var node: Node3D = Kit3D.make(mv.kit, p["id"], p.get("v", ""), (p.duplicate() if solid else {}).merged({"seed": hash(cell)})) if solid else Kit3D.make(mv.kit, p["id"], p.get("v", ""), {"flip": p.get("flip", false), "up": p.get("up", 0.0), "scale": float(p.get("scale", 1.0)) * (mv.bld_b.fit_scale(String(p["id"]), String(p.get("v", "")), cell) if mv.bld_b != null else 1.0)})
-		var mv_by: Vector3 = Vector3.ZERO if solid else moved.get(i, Vector3.ZERO)
+		var mv_by: Vector3 = moved.get(i, Vector3.ZERO)
+		if solid:
+			mv_by.z = 0.0
 		node.position = mv._prop_pos(cell, float(p.get("dx", 0.0)) + mv_by.x, float(p.get("dy", 0.0)) + mv_by.y)
 		node.position.y += mv_by.z
 		if mv_by.z != 0.0 and node.has_node("CastShadow"):

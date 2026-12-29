@@ -42,7 +42,7 @@ func face(c: Vector2i, y0: float, y1: float) -> void:
 		return
 	var z := float(c.y + 1)
 	var bas := Basis.IDENTITY
-	t._box("block_top", Vector3(c.x + 0.5, y1 - 0.07, z + 0.07), Vector3(0.5, 0.07, 0.13), bas, Color(0.94, 0.94, 0.92), "block_top")  # 앞으로 나온 갓
+	t._box("block_top", Vector3(c.x + 0.5, y1 - 0.06, z + 0.1), Vector3(0.5, 0.07, 0.1), bas, Color(0.94, 0.94, 0.92), "block_top")  # 앞으로 나온 갓(윗면 앞에서 시작하고 쌓은 돌보다 0.01 높다 — 같은 높이로 겹치면 점선이 깜빡인다)
 	_veil(c.x, c.x + 1.0, y1 - 0.5, y1 - 0.14, z + 0.14, 0.42)
 	if posmod(c.x, GAP) != 2 or not _same(c, Vector2i.LEFT) or not _same(c, Vector2i.RIGHT):
 		return

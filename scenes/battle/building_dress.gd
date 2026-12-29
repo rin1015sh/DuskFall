@@ -49,6 +49,8 @@ static func ivy(m, b: Dictionary, eave_y: float, eave: float) -> void:
 	if not on():
 		return
 	var rc: Rect2i = b["rect"]
+	if eave_y - m._base(Vector2i(rc.position.x, rc.end.y - 1)) > 4.2:
+		return  # 높은 집은 처마 바로 밑이 위층 창이다 — 담쟁이가 창을 덮었다(2026-12-29)
 	var z: float = float(rc.end.y) - 0.5 + m.HT + eave + 0.06
 	var s := rc.position.x * 7 + rc.position.y
 	m._grp = "roof"

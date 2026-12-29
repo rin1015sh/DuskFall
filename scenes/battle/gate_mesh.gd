@@ -12,15 +12,19 @@ const STONE2 := Color(0.3, 0.29, 0.26)
 func _ring_link(c: Vector3, ax: Vector3, side: Vector3, sz: float, col: Color) -> void:
 	var up := ax.cross(side).normalized()
 	var n := 10
+	# 네 면 모두, 마디 이음새는 같은 점을 나눠 쓴다(2026-12-29 — 한쪽 면이 없어 뒤의 먹선이 검은 톱니로 드러났다)
+	var w := up * sz * 0.13
 	for i in n:
-		var p := func(t: float) -> Vector3: return c + ax * cos(t) * sz * 0.62 + side * sin(t) * sz * 0.36
-		var a: Vector3 = p.call(TAU * i / n)
-		var b: Vector3 = p.call(TAU * (i + 1) / n)
-		var w := up * sz * 0.13
-		var o := ((a + b) * 0.5 - c).normalized() * sz * 0.13
-		_quad1("m", a - w + o, b - w + o, b + w + o, a + w + o, o, col)
-		_quad1("m", a + w + o, b + w + o, b + w - o, a + w - o, up, col * 1.5)
-		_quad1("m", a - w - o, b - w - o, b + w - o, a + w - o, -o, col * 0.6)
+		var q: Array[Vector3] = []
+		for t: float in [TAU * i / n, TAU * (i + 1) / n]:
+			var m := c + ax * cos(t) * sz * 0.62 + side * sin(t) * sz * 0.36
+			var o := (ax * cos(t) * 0.36 + side * sin(t) * 0.62).normalized() * sz * 0.13
+			q.append_array([m - o, m + o])
+		var out := (q[1] + q[3] - q[0] - q[2]).normalized()
+		_quad1("m", q[1] - w, q[3] - w, q[3] + w, q[1] + w, out, col)
+		_quad1("m", q[1] + w, q[3] + w, q[2] + w, q[0] + w, up, col * 1.5)
+		_quad1("m", q[0] - w, q[2] - w, q[3] - w, q[1] - w, -up, col * 1.5)
+		_quad1("m", q[0] + w, q[2] + w, q[2] - w, q[0] - w, -out, col * 0.6)
 
 
 func span(d: Dictionary) -> void:

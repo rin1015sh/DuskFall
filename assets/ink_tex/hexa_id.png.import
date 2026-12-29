@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/hexa_id.png-3769f78457034a20c9e2c2af42549484.
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.9
 compress/uastc_level=0

@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/glass.png-979674a3328c77818bd46e518724a087.ct
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.9
 compress/uastc_level=0

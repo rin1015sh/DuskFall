@@ -162,6 +162,7 @@
 | 먹선 화풍 실내 벽 장식(2026-12-23) | tools/art/make_ink_walls.py → assets/ink_tex/wallart.png·paper.png | `python3 tools/art/make_ink_walls.py` 뒤 import(자리는 building_inner.gd ART와 같게) | 태피스트리·그림·선반·촛대·벽지 |
 | 먹선 화풍 소품 시트 16장(2026-12-23) | tools/art/make_ink_props.py → assets/ink_kit/<시트>.webp | `python3 tools/art/make_ink_props.py` 뒤 import | 옛 시트를 재질별 색표로 다시 칠함(윤곽·발 자리 그대로) |
 | 움직이는 물건의 몸체 고정(2026-12-29) | assets/ink_kit·pixel_kit 시트를 제자리에서 고침 | `python3 tools/steady_frames.py` 뒤 import(먹선 시트는 무손실 compress/mode=0) | **pixelize_kit.py·make_ink_props.py를 돌린 뒤 반드시 이어서.** 불꽃·빛·물 자리만 장마다 다르다. 몸체가 통째로 다른 것은 scenes/kit/dungeon_kit.gd STILL |
+| 소품 겹침 점검(2026-12-29) | 모든 맵의 소품·물체 | `godot --headless --path . -s res://tools/prop_overlap.gd -- --list` (한 맵만 `--map=<id>`) |
 | 소품 몸통 상자(2026-12-23) | tools/art/make_solid_rects.py → assets/dungeon_kit/solid_rects.json | `python3 tools/art/make_solid_rects.py` | 겹침 정리(prop_order.gd)용 — 키트 그림이 바뀌면 |
 | 먹선 화풍 동굴 소품(2026-12-23) | tools/art/make_ink_cave.py → assets/ink_kit/nature.webp | `python3 tools/art/make_ink_cave.py`(make_ink_ground.py 뒤) 뒤 import | 석순·종유석·버섯·뿌리 |
 | 먹선 화풍 덩굴·이끼·벽 뿌리(2026-12-24) | tools/art/make_ink_wild.py(그리개 ink_tree.py) → assets/ink_kit(nature·flora 같은 칸) | `python3 tools/art/make_ink_wild.py`(make_ink_cave.py 뒤) 뒤 import | 덩굴·담쟁이·이끼 방석·벽 이끼·벽 뿌리·선반 버섯·흔들리는/빛나는 가시나무 |
@@ -197,6 +198,7 @@
 | 2026-12-27 | **비스듬한 집 되돌림**(칼레단 13채를 다시 곧게, 장치도 뺌). 성벽의 비스듬한 모서리는 둔다 | 사용자: 대각선 건물은 롤백 |
 | 2026-12-27 | 돔의 열린 틈·골을 검게 두지 않는다(닫힌 구리 덧문, 밝은 골) | 사용자: 파란 돔에 검은 균열이 있다 |
 | 2026-12-27 | **바위·통나무·돌무더기 = 입체를 계산해 굽는다**(ink_solid.py), 밑동이 낮은 턱에 잘리지 않게 당긴다(prop_order.clear_front) | 사용자: 통나무 오른쪽 끝이 각지게 끊기고 바위가 납작하다 |
+| 2026-12-29 | **담은 반듯하게, 벽 장식은 벽 높이에 맞는 것만**: 빠진 갓돌·이끼 판·높은 집 처마 담쟁이를 뺀다. 소품 몸통은 서로 파고들지 않는다 | 사용자: 벽·담 균열과 에셋 겹침이 심각하다 |
 | 2026-12-23 | **아이템 아이콘 940개 = 새 캐릭터 명암 + 그늘 쪽에만 옅은 제 색 선**([시안 B](samples/icon_lab/compare.png), icon_tone.gd). 모양·구도는 그대로. 검은 테두리(2026-12-12)는 그만. 소지품·전리품 창이 아이콘 채도를 낮추던 보정은 아이템에는 안 씀, 단축 막대 무기 칸도 같은 도트 아이콘 | 사용자 결정(추천 시안으로 전부) — 캐릭터와 그림체를 맞춤, 어두운 칸에서도 가는 무기가 읽힘 |
 | 2026-12-23 | **캐릭터 둘레 검은 외곽선 뺌**(캐릭터·몬스터만 — 배경 사물의 먹선은 화풍이라 둠, 생성·소지품·레벨 업 창 인형도 같이). **캐릭터가 받는 등불·주문 빛을 0.38배**로 줄이고 색도 35% 옅게 | 사용자: 검은색 외곽선 빼고, 빛 효과를 너무 세게 받는 것 같음 — 등불 곁에서 옷·피부 색이 주황 한 덩이로 날아갔다 |
 | 2026-12-23 | **캐릭터 = 시안 05(명암 단계 확장)를 기준으로 전면 개편**: 음영 7단, 또렷한 얼굴·장화·자락, 같은 인물·색·비율은 유지. 동작은 무기·피해 종류·세기마다 다르게, 효과는 원소마다 모양이 다르게(색만 바꾼 같은 구체 금지). 큰 효과로 동작을 가리지 않는다(쓰러짐 연기 뺌). 둔기에는 날 궤적을 붙이지 않는다. 앞서 "캐릭터는 건드리지 않는다"는 맵 마감(먹선 화풍)에 대한 결정으로 계속 유효 — 맵 마감이 인형 색을 바꾸지 않는다. 전후 [char_overhaul](samples/char_overhaul/README.md) | 사용자 지시서(캐릭터 스프라이트·모션·이펙트 전면 개편, 5번 시안을 최종 기준) |

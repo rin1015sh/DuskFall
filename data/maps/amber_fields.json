@@ -2105,7 +2105,7 @@
    "owner": "house",
    "loot": {"gold": 90, "potion_of_sleep": 2}
   },
-  {"cell": [93, 120], "id": "stillvale_larder", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "owner": "house", "loot": {"honeyed_ham": 2, "white_bread": 3}},
+  {"cell": [95, 121], "id": "stillvale_larder", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "owner": "house", "loot": {"honeyed_ham": 2, "white_bread": 3}},
   {
    "cell": [47, 92],
    "id": "debt_cart_box",

@@ -44,3 +44,11 @@ static func _at(im: Image, f: Array, x: int, y: int) -> Color:
 	if px < 0 or py < 0 or px >= int(f[2]) or py >= int(f[3]):
 		return Color(0, 0, 0, 0)
 	return im.get_pixel(int(f[0]) + px, int(f[1]) + py)
+
+
+## 바닥 재질(특히 돌마다 번호·가운데를 적은 _id 그림)은 무손실로 가져온다 — 손실 압축이면 돌 한 장이 조각조각 잘려 두 바닥이 얼룩으로 겹친다(2026-12-29).
+func test_ground_textures_are_lossless() -> void:
+	for dir: String in ["res://assets/ink_tex/", "res://assets/ruin_tex/"]:
+		for f: String in DirAccess.get_files_at(dir):
+			if f.ends_with(".png.import"):
+				assert_true(FileAccess.get_file_as_string(dir + f).contains("compress/mode=0"), "%s 무손실" % f)

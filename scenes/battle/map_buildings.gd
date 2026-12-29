@@ -21,7 +21,7 @@ const PropOrder := preload("res://scenes/battle/prop_order.gd")
 const HT := 0.27        # 벽 반 두께(칸) — 규칙은 한 칸 전부 막힘
 const CUT_H := 0.1      # 사라진 벽이 바닥에 남기는 자취(여기 벽이 있다)
 const FADE_SEC := 0.22
-const HOLD_SEC := 0.5   # 마우스가 벗어난 뒤 이만큼 있다가 닫는다(깜빡임 방지)
+const HOLD_SEC := 1.6   # 나가거나 마우스가 벗어난 뒤 이만큼 있다가 닫는다(깜빡임 방지)
 const CAP_K := Color(0.6, 0.57, 0.55)  # 자른 면은 어둡게 — 마루와 갈리게
 const DOOR_H := 2.9     # 문 구멍은 이보다 높지 않게(높은 방앗간 1층)
 const DOOR_LO := Color(0.24, 0.22, 0.2)
@@ -414,6 +414,10 @@ func _foot(c: Vector2i) -> void:
 				break
 		if k == "" and not air:
 			k = "cobble"  # 바깥 담·바위와 맞붙은 집: 벽이 얇아져 드러난 틈
+			var side := c + Vector2i(d.x, 0)
+			if not owner.has(side) and grid.in_bounds(side) and not is_front(list[owner[c]], c):  # 두 벽 사이가 검은 틈으로 갈라지지 않게 윗면을 잇는다(2026-12-29)
+				k = "block_top"
+				h = maxf(h, minf(_top_of(list[owner[c]], h), mv.ruin_t.top_h(side)) - 0.012)
 		if k == "":
 			continue
 		var x0 := c.x + (0.0 if d.x < 0 else 0.5)
@@ -621,7 +625,8 @@ func update(delta: float, cells: Array, hover: Vector2i) -> void:
 			if rc.grow(1).has_point(c) or c.y < rc.position.y and Rect2i(rc.position - Vector2i(0, back), Vector2i(rc.size.x, back)).has_point(c):
 				want = true
 				break
-		if rc.has_point(hover):
+		b["over_t"] = float(b.get("over_t", 0.0)) + delta if rc.has_point(hover) else 0.0
+		if float(b["over_t"]) >= Walls.HOVER_SEC:  # 스치는 마우스로는 지붕을 걷지 않는다
 			want = true
 		if forced != "":
 			want = forced == "open"

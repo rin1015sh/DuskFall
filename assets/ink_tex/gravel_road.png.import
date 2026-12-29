@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/gravel_road.png-13dadc31e3c648900cd75e3c0784a
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.9
 compress/uastc_level=0

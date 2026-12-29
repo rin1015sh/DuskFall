@@ -40,7 +40,7 @@ const SURROUND_BIOMES := {
 }
 const DECOR_KIT := "res://assets/pixel_decor/kit.json"
 const RUIN_DECOR := {"face": 0.32, "rubble": 0.22, "foot_tuft": 0.6}  # 윗면 풀은 뺌(2026-12-14 — 벽면에 붙은 듯 보여 위아래가 헷갈림)
-const RUIN_FACE_ART := [["vines", 3], ["wall_moss", 3], ["wall_roots", 1.5]]
+const RUIN_FACE_ART := [["vines", 3], ["wall_roots", 1.5]]  # 이끼 판은 뺌(2026-12-29 — 벽에 붙인 형광 종이처럼 보였다)
 const CAP_T := 0.2        # 갓돌 두께(유닛)
 const CAP_OV := 0.07       # 벽면 밖으로 내민 길이(약 2도트)
 const CAP_SHADOW := 0.22   # 갓돌 밑 벽면 그림자 띠 높이
@@ -497,14 +497,22 @@ func _build_ruin_decor(mul: float = 1.0, wild: bool = true) -> void:
 		var top := _vis_top(c)
 		var base := V.wall_base(mv.grid, c)
 		var tint := mv._tint(south if open_south else c)
-		if open_south and not low:
+		var stuff := func(q: Vector2i) -> bool: return mv._props_at.has(q) or not (mv.grid.object_at(q) as Dictionary).is_empty()  # 놓인 소품·물체
+		var busy: bool = stuff.call(c) or stuff.call(south)
+		var hung := false
+		if open_south and not low and not busy:
 			if mv._rand(c, Vector2i(1, 0), 223) < float(RUIN_DECOR["face"]) * mul and top - base > 1.6:
 				var id := MapView3D._pick_weighted(RUIN_FACE_ART, mv._rand(c, Vector2i(2, 0), 227))
-				var vs: PackedStringArray = mv.kit.variants(id)
-				if not vs.is_empty():
-					var n := mv.decor_b._add_prop(id, vs[int(mv._rand(c, Vector2i(3, 0), 229) * vs.size()) % vs.size()], mv._prop_pos(c, (mv._rand(c, Vector2i(4, 0), 233) - 0.5) * 30.0, 0.0), c, {"flip": mv._rand(c, Vector2i(5, 0), 239) < 0.5})
-					Kit3D.tint(n, tint)
-			if mv._rand(c, Vector2i(6, 0), 241) < float(RUIN_DECOR["rubble"]) * mul:
+				var fit := face_fit(mv.kit, id, top - base)
+				if not fit.is_empty() and posmod(c.x, 5) != 2:  # 버팀 기둥(wall_relief) 자리는 비운다
+					var v := fit[int(mv._rand(c, Vector2i(3, 0), 229) * fit.size()) % fit.size()]
+					hung = true
+					var at := mv._prop_pos(c, (mv._rand(c, Vector2i(4, 0), 233) - 0.5) * 30.0, 0.0)
+					at.y = face_y(mv.kit, id, v, base, top)
+					var n := mv.decor_b._add_prop(id, v, at, c, {"flip": mv._rand(c, Vector2i(5, 0), 239) < 0.5})
+					Kit3D.tint(n, tint.darkened(0.45))  # 그늘진 벽면에 맞춘다
+			var side_busy: bool = stuff.call(south + Vector2i.LEFT) or stuff.call(south + Vector2i.RIGHT) or mv._props_at.has(c + Vector2i.LEFT)  # 잔해는 한 칸 반 폭이라 옆 칸까지 본다
+			if not hung and not side_busy and posmod(c.x, 5) in [0, 4] and mv._rand(c, Vector2i(6, 0), 241) < float(RUIN_DECOR["rubble"]) * mul:
 				var rv: PackedStringArray = mv.kit.variants("rubble")
 				var pt := Vector2(c.x + 0.2 + mv._rand(c, Vector2i(7, 0), 251) * 0.6, c.y + 1.12)
 				var rn := mv.decor_b._add_prop("rubble", rv[int(mv._rand(c, Vector2i(8, 0), 257) * rv.size()) % rv.size()], Vector3(pt.x, float(mv.grid.height(south)), pt.y), c, {"flip": mv._rand(c, Vector2i(9, 0), 263) < 0.5})
@@ -517,6 +525,23 @@ func _build_ruin_decor(mul: float = 1.0, wild: bool = true) -> void:
 				var q := Vector2(c.x + mv._rand(c, Vector2i(12, j), 277), c.y + 1.06 + mv._rand(c, Vector2i(13, j), 281) * 0.12)
 				var tvj := tv[int(mv._rand(c, Vector2i(14, j), 283) * tv.size()) % tv.size()]
 				mv.decor_b._decor(dk, "tuft", tvj, mv._rand(c, Vector2i(15, j), 293) < 0.5, Vector3(q.x, float(mv.grid.height(south)), q.y), tint)
+
+
+## 벽면 그림 가운데 이 벽 높이 안에 들어가는 변형들 — 키 큰 덩굴이 담 위로 삐져나와 떠 있는 덤불처럼 보였다(2026-12-29)
+static func face_fit(kit: RefCounted, id: String, h: float) -> PackedStringArray:
+	var out := PackedStringArray()
+	for v: String in kit.variants(id):
+		if v in ["hang_short", "hang_mid"]:
+			continue  # 낮은 담에서는 잎 뭉치만 떠서 작은 나무처럼 보인다 — 짧은 덩굴은 담쟁이(ruin_mesh _ivy)가 맡는다
+		if float(kit._frames(id, v)[0][3]) / V.STEP_PX <= h - 0.15:
+			out.append(v)
+	return out
+
+
+## 벽면 그림의 발 높이: 위에서 늘어지는 그림(발이 그림보다 아래)은 벽 위 갓돌 밑에, 땅에서 오르는 그림은 땅에 맞춘다
+static func face_y(kit: RefCounted, id: String, v: String, base: float, top: float) -> float:
+	var f: Array = kit._frames(id, v)[0]
+	return top - 0.12 - float(f[5]) / V.STEP_PX if float(f[5]) > float(f[3]) + 1.0 else base
 
 
 ## 맵 밖 점의 바닥 높이: 가장 가까운 놀이 영역 점(자연 지형은 그려진 바닥, 벽 칸은 벽이 서는 바닥)

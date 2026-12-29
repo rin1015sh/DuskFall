@@ -10,6 +10,7 @@
 // 정점 색 = 음영·어둠. 빛 없음.
 shader_type spatial;
 render_mode unshaded, cull_disabled;
+#include "res://scenes/battle/dot_anchor.gdshaderinc"
 #include "res://scenes/battle/view_clip.gdshaderinc"
 
 uniform sampler2D tex : source_color, filter_nearest;
@@ -279,13 +280,14 @@ void fragment() {
 			}
 			col = mix(col, rock, rw);
 			if (rw > 0.35 && cut_r <= 0.0) {
+				ivec2 dc = dot_cell(wpos, VIEW_MATRIX, abs(dFdx(VERTEX.x)));
 				for (int i = 0; i < actor_count; i++) {
 					vec4 a = actors[i];
 					if (wpos.z > a.z + 0.35) {
 						vec3 av = (VIEW_MATRIX * vec4(a.xyz, 1.0)).xyz;
 						vec2 d = VERTEX.xy - av.xy;
 						if (abs(d.x) < 0.42 * a.w && d.y > -0.3 && d.y < 1.6 * a.w) {
-							if (mod(floor(FRAGCOORD.x) + floor(FRAGCOORD.y), 2.0) < 1.0) {
+							if (((dc.x + dc.y) & 1) == 0) {
 								discard;
 							}
 						}
@@ -313,7 +315,8 @@ void fragment() {
 				// 화면에서 발보다 아래(= 캐릭터 앞 땅)는 지우지 않는다 — 그 뒤는 땅속이라 빈 구멍만 보인다
 				if (dd < 1.0 && VERTEX.y > feet - 0.05) {
 					// 4×4 베이어 디더: 가장자리 0.7..1에서 차츰
-					int bi = int(mod(FRAGCOORD.y, 4.0)) * 4 + int(mod(FRAGCOORD.x, 4.0));
+					ivec2 b4 = dot_cell(wpos, VIEW_MATRIX, abs(dFdx(VERTEX.x))) & ivec2(3);
+					int bi = b4.y * 4 + b4.x;
 					float bayer = (BAYER4[bi] + 0.5) / 16.0;
 					if (smoothstep(1.0, 0.7, dd) > bayer) {
 						discard;

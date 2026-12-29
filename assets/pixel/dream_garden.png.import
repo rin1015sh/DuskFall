@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/dream_garden.png-d9020f65129c51bf83db860ec04f
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.9
 compress/uastc_level=0

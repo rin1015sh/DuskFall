@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/flag.png-04f877d75a8963307550f1848cb0f6d9.cte
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.9
 compress/uastc_level=0

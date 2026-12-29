@@ -7,6 +7,7 @@ extends RefCounted
 ## 그림 전용 — 처음 지을 때 한 번 재고 굳힌다(칸이 바뀌어도 점 자리는 그대로라 덩어리 사이 틈이 없다).
 
 const Blend := preload("res://scenes/battle/terrain_blend.gd")
+const Cave := preload("res://scenes/battle/map_cave.gd")
 const VoidSky := preload("res://scenes/battle/void_sky.gd")
 const PASSES := 10     # 펴기
 const SNAP := 0.95      # 타원에 붙이는 거리(칸)
@@ -53,7 +54,7 @@ func _init(t: RefCounted, grid: Node, sub: int) -> void:
 			if not ids.has(k):
 				ids[k] = ids.size()
 			key[i] = ids[k]
-			stiff[i] = 1 if t.is_stair(c) else (2 if t.cliff_kind(c) == "m" and not t.round_at(c) else 0)
+			stiff[i] = 1 if t.is_stair(c) else (2 if t.cliff_kind(c) == "m" and not t.round_at(c) or k == "caveroof" and not Cave.at(t.mv, c) else 0)  # 지은 지하의 검은 천장 판은 벽에 딱 맞는 네모(구석으로 밑돌이 샜다)
 	# 점마다 이어진 방향(비트) — 절벽 선·재질 선 따로
 	var cliff := PackedByteArray()
 	var soft := PackedByteArray()

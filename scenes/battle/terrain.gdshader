@@ -3,6 +3,7 @@
 // cutaway: 캐릭터 앞(남쪽)을 가리는 벽·절벽은 그 캐릭터가 보이게 체크무늬로 반쯤 지운다(옛 2D 반투명 대신).
 shader_type spatial;
 render_mode unshaded, cull_disabled;
+#include "res://scenes/battle/dot_anchor.gdshaderinc"
 #include "res://scenes/battle/view_clip.gdshaderinc"
 
 uniform sampler2D tex : source_color, filter_nearest;
@@ -36,13 +37,14 @@ void fragment() {
 	}
 	ALBEDO = c.rgb;
 	if (cutaway) {
+		ivec2 dc = dot_cell(wpos, VIEW_MATRIX, abs(dFdx(VERTEX.x)));
 		for (int i = 0; i < actor_count; i++) {
 			vec4 a = actors[i];
 			if (wpos.z > a.z + 0.35) {
 				vec3 av = (VIEW_MATRIX * vec4(a.xyz, 1.0)).xyz;
 				vec2 d = VERTEX.xy - av.xy;
 				if (abs(d.x) < 0.42 * a.w && d.y > -0.3 && d.y < 1.6 * a.w) {
-					if (mod(floor(FRAGCOORD.x) + floor(FRAGCOORD.y), 2.0) < 1.0) {
+					if (((dc.x + dc.y) & 1) == 0) {
 						discard;
 					}
 				}

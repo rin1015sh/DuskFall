@@ -7,7 +7,8 @@ const SEE := 0.8       # 높이 1이 북쪽으로 가리는 칸 수(카메라 �
 const LINTEL_H := 2.7  # 안쪽 문 구멍 높이
 const YARD := -2       # 집 뒤(북쪽) 마당 — 뒷벽이 가리는 자리
 const LOW_SEC := 0.1   # 방이 바뀌고 이만큼 뒤에 벽을 바꾼다
-const HOVER_SEC := 0.35  # 마우스가 다른 방에 이만큼 머물면 그 방도 보여 준다(스치는 것은 무시)
+const HOVER_SEC := 0.35  # 아무도 없는 집: 마우스가 이만큼 머문 방을 보여 준다(스치는 것은 무시)
+const RISE_SEC := 1.6  # 방을 비우고 이만큼 지나야 벽이 돌아온다 — 일행이 줄지어 문을 지날 때 벽이 깜빡이지 않게
 const GHOST_SEC := 0.25
 
 static var _only := {}  # 이 칸들만 쌓는다(빈 값 = 전부) — 사라지고 나타나는 벽 그물
@@ -23,12 +24,9 @@ static func update(m, b: Dictionary, i: int, delta: float, cells: Array, hover: 
 		b["hover_z"] = hz
 		b["hover_t"] = 0.0
 	b["hover_t"] = float(b.get("hover_t", 0.0)) + delta
-	if zones.is_empty() or float(b["hover_t"]) >= HOVER_SEC:
-		b["hover_on"] = hz
-	for z: int in b.get("hover_on", []):
-		if not zones.has(z):
-			zones.append(z)
-	zones.sort()
+	if zones.is_empty() and float(b["hover_t"]) >= HOVER_SEC:  # 누가 안에 있으면 마우스로는 벽을 바꾸지 않는다
+		zones = hz.duplicate()
+	zones = hold_zones(b, zones, delta if m.forced == "" else RISE_SEC)
 	if zones.is_empty() or zones == b.get("zones", []):
 		b["low_wait"] = 0.0
 		return
@@ -42,15 +40,12 @@ static func update(m, b: Dictionary, i: int, delta: float, cells: Array, hover: 
 	var old: Dictionary = b.get("low", {})
 	if low == old:
 		return
+	var moves := moves_of(b, old, low)
 	_end(b)
-	var fall := {}
 	var rise := {}
-	for c: Vector2i in low:
-		if not old.has(c):
-			fall[c] = true
-	for c: Vector2i in old:
-		if not low.has(c):
-			rise[c] = true
+	for q: Array in moves:
+		if q[2] > 0.5:
+			rise.merge(q[0])
 	b["low"] = low
 	for c: Vector2i in m.owner:
 		if m.owner[c] == i and not m.is_front(b, c):
@@ -65,9 +60,51 @@ static func update(m, b: Dictionary, i: int, delta: float, cells: Array, hover: 
 	_rebuild(m, b, i)
 	b["low"] = low
 	b["ghosts"] = []
-	for q: Array in [[fall, 1.0, 0.0], [rise, 0.0, 1.0]]:
-		if not (q[0] as Dictionary).is_empty():
-			b["ghosts"].append(_ghost(m, b, i, q[0], q[1], q[2]))
+	for q: Array in moves:
+		b["ghosts"].append(_ghost(m, b, i, q[0], q[1], q[2]))
+
+
+## 지금 보여야 하는 방 + 방금 비운 방(RISE_SEC 안). 걷는 것은 바로, 세우는 것은 늦게
+static func hold_zones(b: Dictionary, now: Array, delta: float) -> Array:
+	var seen: Dictionary = b.get("seen_z", {})
+	for z: int in seen.keys():
+		seen[z] = float(seen[z]) + delta
+		if float(seen[z]) >= RISE_SEC:
+			seen.erase(z)
+	for z: int in now:
+		seen[z] = 0.0
+	b["seen_z"] = seen
+	var out := seen.keys()
+	out.sort()
+	return out
+
+
+## 바뀌는 벽 묶음 [[칸들, 지금 비친 정도, 갈 곳]]: 비치던 중이면 그 정도에서 잇는다(처음부터 다시 하면 벽이 번쩍 섰다 사라진다)
+static func moves_of(b: Dictionary, old: Dictionary, low: Dictionary) -> Array:
+	var at := {}
+	for g: Dictionary in b.get("ghosts", []):
+		for c: Vector2i in g["cells"]:
+			at[c] = float(g["f"])
+	var sets := {}
+	for c: Vector2i in low.merged(old):
+		var goal := 0.0 if low.has(c) else 1.0
+		if low.has(c) == old.has(c) and not at.has(c):
+			continue
+		var f := float(at.get(c, 1.0 - goal))
+		if f == goal:
+			continue
+		var k := Vector2(f, goal)
+		if not sets.has(k):
+			sets[k] = {}
+		sets[k][c] = true
+	# 다 서지 못한 채 다시 걷히지도 않은 칸(옛 목록에 없는 비치는 칸)
+	for c: Vector2i in at:
+		if not low.has(c) and not old.has(c) and float(at[c]) < 1.0:
+			var k := Vector2(float(at[c]), 1.0)
+			if not sets.has(k):
+				sets[k] = {}
+			sets[k][c] = true
+	return sets.keys().map(func(k: Vector2) -> Array: return [sets[k], k.x, k.y])
 
 
 static func _tick(m, b: Dictionary, i: int, delta: float) -> void:
@@ -100,7 +137,7 @@ static func _ghost(m, b: Dictionary, i: int, cells: Dictionary, f: float, goal: 
 	build(m, b, i)
 	_only = {}
 	_raised = false
-	var g := {"node": Node3D.new(), "mats": [], "f": f, "goal": goal}
+	var g := {"node": Node3D.new(), "mats": [], "f": f, "goal": goal, "cells": cells}
 	(b["nodes"]["inner"] as Node3D).add_child(g["node"])
 	_commit(m, g["node"], g["mats"], f)
 	return g

@@ -704,6 +704,9 @@ func _masonry(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: 
 	var bas := Basis(along, Vector3.UP, n)
 	var plane := _plane(c0, n)
 	var s0 := c0.dot(along)
+	if absf(n.x) > 0.5:  # 동·서쪽 면은 카메라에서 안 보인다 — 내민 돌만 벽 옆에 검은 톱니로 새어 나왔다(2026-12-29)
+		_curb(c, c0, c1, n, y0, y1)
+		return
 	for course: Array in wall_courses(y0, y1):
 		var yb: float = course[0]
 		var yt: float = course[1]
@@ -714,13 +717,11 @@ func _masonry(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: 
 			var t0: float = blk[0] - s0
 			var t1: float = blk[1] - s0
 			var h: float = blk[2]
-			if h < 0.04:
-				continue  # 빠진 돌
 			var pro := fmod(h * 7.31, 1.0) * 0.04
 			var ctr := c0.lerp(c1, (t0 + t1) * 0.5) + n * (pro * 0.5 + 0.04)
 			ctr.y = (yb + gb + yt - gt) * 0.5
 			var shade := _shade((yb + yt) * 0.5, y0, y1).darkened(fmod(h * 3.17, 1.0) * 0.12)
-			_box("ashlar", ctr, Vector3((t1 - t0) * 0.5, (yt - gt - yb - gb) * 0.5, 0.05 + pro * 0.5), bas, shade, "block_top")
+			_box("ashlar", ctr, Vector3((t1 - t0) * 0.5, (yt - gt - yb - gb) * 0.5, 0.05 + pro * 0.5), bas, shade, "ashlar")  # 돌 하나하나의 윗면은 면과 같은 돌 — 밝은 갓돌 재질이면 가로로 밝은 금이 간다
 	_curb(c, c0, c1, n, y0, y1)
 	if o == Vector2i.DOWN:
 		relief.face(c, y0, y1)
@@ -739,8 +740,6 @@ func _curb(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: flo
 	var along := (c1 - c0).normalized()
 	var s0 := c0.dot(along)
 	for blk: Array in course_blocks(-7, _plane(c0, n), s0, s0 + 1.0, 0.6, 0.12):
-		if float(blk[2]) < 0.12:
-			continue
 		var ctr := c0.lerp(c1, (blk[0] + blk[1]) * 0.5 - s0) - n * 0.1
 		ctr.y = y1 + 0.06
 		_box("masonry", ctr, Vector3((blk[1] - blk[0]) * 0.5, 0.07, 0.2), Basis(along, Vector3.UP, n), Color.WHITE, "block_top")

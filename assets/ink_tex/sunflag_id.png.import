@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/sunflag_id.png-8bbc858cc45698c27f72d3cde77bff
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.9
 compress/uastc_level=0

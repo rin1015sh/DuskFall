@@ -41,6 +41,23 @@ func test_rules_untouched() -> void:
 
 
 ## 안쪽 벽은 모두 같은 높이로 이어지고, 사람이 있는 방을 가리는 칸만 낮아진다(2026-12-23)
+## 벽이 비치는 도중 다시 바뀌어도 지금 비치던 정도에서 이어 간다. 그 안에 있는 동안에는 마우스가 벽을 바꾸지 않는다.
+func test_walls_do_not_flicker() -> void:
+	var gv := _view()
+	var b: RefCounted = gv[1].bld_b
+	var out := Vector2i(-99, -99)
+	b.update(1.0, [Vector2i(3, 3)], out)
+	b.update(3.0, [Vector2i(3, 3)], out)
+	var d: Dictionary = b.list[0]
+	assert_true(d["front_down"], "안에 있으면 앞벽이 걷힌다")
+	for i in 12:  # 문턱을 드나든다
+		b.update(0.1, [Vector2i(4, 4) if i % 2 == 0 else Vector2i(4, 6)], out)
+		assert_true(d["front_down"], "문을 드나드는 동안 벽은 그대로 %d" % i)
+	for i in 6:
+		b.update(0.1, [Vector2i(3, 3)], Vector2i(i, 1))
+		assert_true(d["front_down"], "마우스가 스쳐도 그대로 %d" % i)
+
+
 func test_inner_walls() -> void:
 	var g := make_grid(["..........", ".#######..", ".#.....#..", ".#.....#..", ".###.###..", ".#.....#..", ".#.....#..", ".#.....#..", ".#.....#..", ".#.....#..", ".###.###..", "..........", ".........."], "grass")
 	var root: Node3D = own(Node3D.new())
@@ -65,11 +82,14 @@ func test_inner_walls() -> void:
 		if g.has_flag(Vector2i(x, 4), "wall"):
 			assert_true(d["low"].has(Vector2i(x, 4)), "가리는 벽은 한 면이 통째로 %d" % x)
 	assert_false(d["low"].has(Vector2i(1, 2)), "안 가리는 옆벽은 그대로")
-	assert_false(d["front_down"], "북쪽 방에서는 앞벽이 가리지 않으니 선다")
+	assert_true(d["front_down"], "방을 막 옮긴 동안에는 앞벽을 다시 세우지 않는다(문을 드나들 때 깜빡임)")
 	assert_eq((d["ghosts"] as Array).size(), 1, "사라지는 벽이 비치는 중")
 	b.update(1.0, [Vector2i(3, 2)], out)
 	assert_eq((d["ghosts"] as Array).size(), 0, "다 사라지면 비치는 그물을 치운다")
+	assert_false(d["front_down"], "잠시 뒤에는 앞벽이 선다")
 	b.update(1.0, [Vector2i(3, 8)], out)
+	assert_true(d["low"].has(Vector2i(3, 4)), "막 나온 방의 칸막이는 잠시 그대로")
+	b.update(2.0, [Vector2i(3, 8)], out)
 	assert_near(b._wall_y(d, Vector2i(3, 4)), b._wall_y(d, Vector2i(2, 1)), 0.001, "나가면 다시 선다")
 	assert_true(d["front_down"], "남쪽 방에서는 앞벽이 사라진다")
 	b.update(1.0, [Vector2i(3, 2)], out)

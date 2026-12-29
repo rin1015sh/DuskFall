@@ -655,7 +655,7 @@ func _prop_pos(cell: Vector2i, dx: float, dy: float) -> Vector3:
 		var south := cell + Vector2i.DOWN
 		var base: float = maxf(V.wall_base(grid, cell), float(grid.height(south)) if grid.in_bounds(south) and not grid.has_flag(south, "wall") else 0.0)
 		# 옛 2D: 발이 벽면 아래 끝에서 (0.2칸 − dy)px 위
-		return Vector3(x, base + maxf(0.0, (V.T * 0.2 - dy) / V.STEP_PX), cell.y + 1.02)
+		return Vector3(x, base + maxf(0.0, (V.T * 0.2 - dy) / V.STEP_PX), cell.y + (1.16 if ruin_t != null and not (bld_b != null and bld_b.owns(cell)) else 1.02))  # 쌓은 돌은 면에서 0.13까지 나온다 — 그 앞에 건다
 	var z := cell.y + 0.8 + dy / V.T
 	return Vector3(x, ground_at(Vector2(x, z)) if natural != null or ruin_t != null else (float(grid.height(cell)) if grid.in_bounds(cell) else 0.0), z)
 

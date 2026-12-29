@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/plaster_in.png-254efa48eaed3e7863dd0136f54f4d
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.9
 compress/uastc_level=0

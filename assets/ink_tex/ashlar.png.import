@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/ashlar.png-f10a017ede3a085b8ba6d36bb42ea837.c
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.9
 compress/uastc_level=0

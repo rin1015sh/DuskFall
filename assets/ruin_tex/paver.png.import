@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/paver.png-b223ae8e4c78d992f189bc959ac59317.ct
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.9
 compress/uastc_level=0

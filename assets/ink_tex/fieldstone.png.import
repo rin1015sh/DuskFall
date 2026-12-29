@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/fieldstone.png-56f43e55509f722874a7afb59949ca
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.9
 compress/uastc_level=0

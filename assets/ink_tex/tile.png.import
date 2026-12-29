@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/tile.png-49a57a9b9ce4bd3693ee348bcd1f0934.cte
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.9
 compress/uastc_level=0

@@ -128,11 +128,12 @@ static func plan(mv, props: Array) -> Dictionary:
 			it["r"] = Rect2(it["r"].position + Vector2(best.x, best.y * V.SIN_P), it["r"].size)
 			it["at"] += best
 			out[it["i"]] = Vector3(best.x, best.y, 0.0)
+	_settle(mv, props, out)
 	return out
 
 
-static func _item(mv, items: Array[Dictionary], i: int, id: String, v: String, cell: Vector2i, off: Vector2, flip: bool, k: float) -> void:
-	if not mv.grid.in_bounds(cell) or mv.grid.has_flag(cell, "wall") or _loose(id):
+static func _item(mv, items: Array[Dictionary], i: int, id: String, v: String, cell: Vector2i, off: Vector2, flip: bool, k: float, loose := false) -> void:
+	if not mv.grid.in_bounds(cell) or mv.grid.has_flag(cell, "wall") or not loose and _loose(id):
 		return
 	var b := body(mv.kit, id, v, flip)
 	if b.size == Vector2.ZERO:
@@ -163,6 +164,141 @@ static func _crowd(r: Rect2, others: Array) -> float:
 		if x.size.x > 0.0 and x.size.y > 0.0:
 			s += x.get_area() / maxf(1.0, minf(r.get_area(), (o["r"] as Rect2).get_area()))
 	return s
+
+
+## 발밑 상자끼리 서로 파고든 쌍(점검 도구 tools/prop_overlap.gd). moved = plan()의 결과
+const FOOT := 26.0  # 발밑으로 보는 높이(도트)
+const CLASH := 0.3  # 작은 쪽 발밑이 이만큼 넘게 겹치면 파고든 것
+const GROWN := ["tree", "bush", "grass", "weeds", "flowers", "fern", "reed", "cattail", "hedge", "vines", "roots", "clump", "tuft", "crows", "fence", "palisade", "iron_fence",
+	"wall", "wood_railing", "railing", "bars", "mine_track", "bridge", "ladder", "stair", "rope_crossing", "house", "road", "mushroom", "toadstool", "banner", "clothesline"]
+
+
+static func foot(r: Rect2) -> Rect2:
+	var h := minf(r.size.y, FOOT)
+	return Rect2(r.position.x + r.size.x * 0.1, r.end.y - h, r.size.x * 0.8, h)
+
+
+static func _grown(id: String) -> bool:
+	return GROWN.any(func(p: String) -> bool: return id.begins_with(p))
+
+
+static func solid_items(mv, props: Array, moved: Dictionary) -> Array[Dictionary]:
+	var items: Array[Dictionary] = []
+	for i in props.size():
+		var p: Dictionary = props[i]
+		var id := String(p["id"])
+		var by: Variant = moved.get(i, Vector3.ZERO)
+		if by == null or by == DROP or _grown(id) or p.has("alpha") or float(p.get("dy", 0.0)) < -30.0 or float(p.get("up", 0.0)) != 0.0 or (by as Vector3).z != 0.0 or String(mv.kit.info(id).get("layer", "stand")) != "stand":
+			continue
+		_item(mv, items, i, id, String(p.get("v", "")), Vector2i(int(p["at"][0]), int(p["at"][1])), Vector2(float(p.get("dx", 0.0)) + by.x, float(p.get("dy", 0.0)) + by.y), bool(p.get("flip", false)), float(p.get("scale", 1.0)), true)
+	for o: Dictionary in mv.map.get("objects", []):
+		var a := String(o.get("art", ""))
+		if a != "" and not o.has("art_up") and not o.has("door") and not _grown(a) and String(mv.kit.info(a.get_slice(".", 0)).get("layer", "stand")) == "stand":
+			_item(mv, items, -1, a.get_slice(".", 0), a.get_slice(".", 1), Vector2i(int(o["cell"][0]), int(o["cell"][1])), Vector2.ZERO, false, 1.0, true)
+	return items
+
+
+static func clashes(mv, props: Array, moved: Dictionary) -> Array:
+	var items := solid_items(mv, props, moved)
+	items.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return x["r"].position.x < y["r"].position.x)
+	var out: Array = []
+	for i in items.size():
+		var a := foot(items[i]["r"])
+		for j in range(i + 1, items.size()):
+			if (items[j]["r"] as Rect2).position.x > (items[i]["r"] as Rect2).end.x:
+				break
+			var b := foot(items[j]["r"])
+			var x := a.intersection(b)
+			if items[i]["h"] != items[j]["h"] or x.size.x <= 0.0 or x.size.y <= 0.0:
+				continue
+			var k := x.get_area() / minf(a.get_area(), b.get_area())
+			if k > CLASH:
+				var sc := [items[i]["i"], items[j]["i"]].filter(func(n: int) -> bool: return n >= 0 and bool((props[n] as Dictionary).get("scatter", false)))
+				out.append({"a": items[i]["id"], "b": items[j]["id"], "ia": items[i]["i"], "ib": items[j]["i"], "cell": items[i]["cell"], "k": k, "scatter": not sc.is_empty()})
+	return out
+
+
+## 몸통끼리 많이 겹친 쌍(덤불·바위·잔해까지, 나무·울타리·벽 장식은 뺀다). 앞뒤로 선 것은 겹쳐 보여도 되므로 깊이가 한 칸 안일 때만
+const HEAP := 0.42
+const TALL := ["tree", "fence", "palisade", "iron_fence", "wall", "wood_railing", "railing", "bars", "mine_track", "bridge", "ladder", "stair", "rope_crossing", "house",
+	"road", "banner", "clothesline", "grass", "weeds", "flowers", "reed", "cattail", "clump", "tuft", "crows", "vines", "roots", "tent", "street_tree", "hedge"]
+
+
+static func heap_items(mv, props: Array, moved: Dictionary) -> Array[Dictionary]:
+	var items: Array[Dictionary] = []
+	for i in props.size():
+		var p: Dictionary = props[i]
+		var id := String(p["id"])
+		var by: Vector3 = moved.get(i, Vector3.ZERO)
+		if by == DROP:
+			continue
+		if TALL.any(func(q: String) -> bool: return id.begins_with(q)) or p.has("alpha") or p.has("up") or float(p.get("dy", 0.0)) < -30.0 or by.z != 0.0 or String(mv.kit.info(id).get("layer", "stand")) != "stand":
+			continue
+		_item(mv, items, i, id, String(p.get("v", "")), Vector2i(int(p["at"][0]), int(p["at"][1])), Vector2(float(p.get("dx", 0.0)) + by.x, float(p.get("dy", 0.0)) + by.y), bool(p.get("flip", false)), float(p.get("scale", 1.0)), true)
+	for o: Dictionary in mv.map.get("objects", []):
+		var a := String(o.get("art", ""))
+		if a != "" and not o.has("art_up") and not o.has("door") and String(mv.kit.info(a.get_slice(".", 0)).get("layer", "stand")) == "stand" and not TALL.any(func(q: String) -> bool: return a.begins_with(q)):
+			_item(mv, items, -1, a.get_slice(".", 0), a.get_slice(".", 1), Vector2i(int(o["cell"][0]), int(o["cell"][1])), Vector2.ZERO, false, 1.0, true)
+	return items
+
+
+static func heaps(mv, props: Array, moved: Dictionary) -> Array:
+	var items := heap_items(mv, props, moved)
+	items.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return x["r"].position.x < y["r"].position.x)
+	var out: Array = []
+	for i in items.size():
+		for j in range(i + 1, items.size()):
+			if (items[j]["r"] as Rect2).position.x > (items[i]["r"] as Rect2).end.x:
+				break
+			if absf(items[i]["at"].y - items[j]["at"].y) > V.T * 1.05:
+				continue
+			var k := _crowd(items[i]["r"], [items[j]])
+			if k > HEAP:
+				out.append({"a": items[i]["id"], "b": items[j]["id"], "ia": items[i]["i"], "ib": items[j]["i"], "cell": items[i]["cell"], "k": k,
+					"scatter": [items[i]["i"], items[j]["i"]].any(func(n: int) -> bool: return n >= 0 and bool((props[n] as Dictionary).get("scatter", false)))})
+	return out
+
+
+## 그래도 몸통이 겹친 쌍 정리(2026-12-29): 흩뿌린 장식은 빼고, 똑같은 것이 한 자리에 둘이면 하나만, 직접 놓은 것은 더 멀리 비켜 놓는다.
+## 잇대어 놓는 것(책장·술청)과 물체끼리(바위를 괸 버팀목)는 그대로.
+const DROP := Vector3(INF, INF, INF)
+const JOIN := ["bookshelf", "inn_bar", "counter"]
+const FAR := [0, 16, -16, 28, -28, 40, -40, 52, -52]
+
+
+static func _settle(mv, props: Array, moved: Dictionary) -> void:
+	for turn in 3:
+		for q: Dictionary in heaps(mv, props, moved):
+			var pair: Array = [q["ia"], q["ib"]]
+			if pair.any(func(n: int) -> bool: return n >= 0 and moved.get(n, Vector3.ZERO) == DROP) or q["a"] == q["b"] and JOIN.any(func(j: String) -> bool: return String(q["a"]).begins_with(j)):
+				continue
+			var own: Array = pair.filter(func(n: int) -> bool: return n >= 0)
+			var loose: Array = own.filter(func(n: int) -> bool: return bool((props[n] as Dictionary).get("scatter", false)))
+			if not loose.is_empty():
+				var wild: Array = loose.filter(func(n: int) -> bool: return _loose(String((props[n] as Dictionary)["id"])))
+				moved[(wild if not wild.is_empty() else loose)[-1]] = DROP  # 살림살이보다 덤불·버섯을 뺀다
+			elif q["a"] == q["b"] and float(q["k"]) > 0.95 and not own.is_empty():
+				moved[own[-1]] = DROP
+			elif not own.is_empty():
+				_push(mv, props, moved, own)
+
+
+## 직접 놓은 소품 하나를 가장 덜 겹치는 가까운 자리로(두 소품이면 덜 움직이는 쪽)
+static func _push(mv, props: Array, moved: Dictionary, own: Array) -> void:
+	var items := heap_items(mv, props, moved)
+	var best: Array = [INF, -1, Vector2.ZERO]
+	for it: Dictionary in items:
+		if not it["i"] in own:
+			continue
+		var others := items.filter(func(o: Dictionary) -> bool: return o["i"] != it["i"] and absi(o["cell"].x - it["cell"].x) <= 3 and absi(o["cell"].y - it["cell"].y) <= 3)
+		for dy: int in MOVES_Y:
+			for dx: int in FAR:
+				if (dx != 0 or dy != 0) and _room(mv, it, dx, dy):
+					var c := _crowd(Rect2(it["r"].position + Vector2(dx, dy * V.SIN_P), it["r"].size), others) + (absf(dx) + absf(dy)) * 0.002
+					if c < best[0]:
+						best = [c, it["i"], Vector2(dx, dy)]
+	if best[1] >= 0:
+		moved[best[1]] = (moved.get(best[1], Vector3.ZERO) as Vector3) + Vector3(best[2].x, best[2].y, 0.0)
 
 
 static func _table_for(it: Dictionary, others: Array) -> Dictionary:

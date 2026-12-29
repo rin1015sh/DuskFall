@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/cobble.png-9028365abe60301d148b69c0129a4b81.c
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.9
 compress/uastc_level=0

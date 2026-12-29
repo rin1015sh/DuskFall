@@ -61,3 +61,30 @@ func test_rects_match_kit() -> void:
 			if String(kit.info(id).get("layer", "stand")) == "stand" and PropOrder.body(kit, id, String(p.get("v", ""))).size == Vector2.ZERO and not id in miss:
 				miss.append(id)
 	assert_eq(miss, [], "몸통 상자 없는 소품")
+
+
+## 어느 맵에서도 소품 몸통이 서로 파고들지 않는다(잇댄 책장·술청, 바위를 괸 버팀목 물체끼리는 뺀다) — 도구 tools/prop_overlap.gd
+func test_props_do_not_pile_up() -> void:
+	for f: String in DirAccess.get_files_at("res://data/maps"):
+		var id := f.get_basename()
+		if not f.ends_with(".json") or id in ["sandbox", "test_arena"]:
+			continue
+		var b: Dictionary = load("res://scripts/rules/world_builder.gd").build(id, {})
+		for n: Node in b.get("nodes", []):
+			own(n)
+		var h := Host.new()
+		h.grid = b["world"]["grid"]
+		own(h.grid)
+		h.kit = load("res://scenes/kit/dungeon_kit.gd").open()
+		h.map = RulesDB.get_entry("map", id)
+		var props: Array = (h.map.get("art", {}) as Dictionary).get("props", [])
+		for q: Dictionary in PropOrder.heaps(h, props, PropOrder.plan(h, props)):
+			if q["ia"] < 0 and q["ib"] < 0 or PropOrder.JOIN.any(func(j: String) -> bool: return String(q["a"]).begins_with(j)):
+				continue
+			assert_true(float(q["k"]) < 0.6, "%s %s: %s × %s 겹침 %.2f" % [id, q["cell"], q["a"], q["b"], q["k"]])
+
+
+class Host:
+	var grid: Node
+	var kit: RefCounted
+	var map: Dictionary

@@ -6,6 +6,7 @@
 // 어둠(dark_tex)·층 자르기(view_clip)·거울 카메라 버림·벽 앞 캐릭터 비침(cutaway)은 terrain.gdshader와 같다.
 shader_type spatial;
 render_mode unshaded, cull_disabled;
+#include "res://scenes/battle/dot_anchor.gdshaderinc"
 #include "res://scenes/battle/view_clip.gdshaderinc"
 
 uniform sampler2D tex : source_color, filter_nearest, repeat_enable;
@@ -128,7 +129,7 @@ void fragment() {
 		discard;
 	}
 	if (fade < 0.999) {
-		ivec2 q4 = ivec2(mod(floor(FRAGCOORD.xy), 4.0));
+		ivec2 q4 = dot_cell(wpos, VIEW_MATRIX, abs(dFdx(VERTEX.x))) & ivec2(3);
 		int m4[16] = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
 		if ((float(m4[q4.y * 4 + q4.x]) + 0.5) / 16.0 > fade) discard;
 	}
@@ -239,13 +240,14 @@ void fragment() {
 	}
 	ALBEDO = col;
 	if (cutaway && an.y < 0.6) {
+		ivec2 dc = dot_cell(wpos, VIEW_MATRIX, abs(dFdx(VERTEX.x)));
 		for (int i = 0; i < actor_count; i++) {
 			vec4 a = actors[i];
 			if (wpos.z > a.z + 0.35) {
 				vec3 av = (VIEW_MATRIX * vec4(a.xyz, 1.0)).xyz;
 				vec2 d = VERTEX.xy - av.xy;
 				if (abs(d.x) < 0.42 * a.w && d.y > -0.3 && d.y < 1.6 * a.w) {
-					if (mod(floor(FRAGCOORD.x) + floor(FRAGCOORD.y), 2.0) < 1.0) {
+					if (((dc.x + dc.y) & 1) == 0) {
 						discard;
 					}
 				}

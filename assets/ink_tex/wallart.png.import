@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/wallart.png-f8a55de3771d8d6ee8d092ca95fba7b4.
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.9
 compress/uastc_level=0
