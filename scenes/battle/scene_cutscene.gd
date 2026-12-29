@@ -201,7 +201,7 @@ func _step(st: Dictionary) -> void:
 func _plate(id: String) -> void:
 	if id == "":
 		_pic.close()
-	elif PlateView.ready_to_show(id):
+	elif PlateView.ready_to_show(RulesDB.get_entry("plate", id)):
 		_pic.world = s.world
 		_pic.open(RulesDB.get_entry("plate", id))
 

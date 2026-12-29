@@ -89,6 +89,7 @@
         }
       }
     },
+    "speaker_look": {"$comment": "말하는 이가 맵에 없을 때(꿈속의 노인) 대화창 초상과 그림(plates cast speaker)이 쓰는 인형 모습 — 몬스터 art.doll과 같은 꼴", "type": "object"},
     "speaker_figure": {
       "$comment": "말하는 이가 생물이 아니라 맵 figures의 모습일 때(누워 있는 올루네) — 대화창 초상과 카메라가 그 figure를 쓴다.",
       "type": "string",

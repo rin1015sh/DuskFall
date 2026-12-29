@@ -39,6 +39,72 @@
     ]
    },
    "air": "petals",
+   "source": "original",
+   "stand_in": {
+    "image": "res://assets/pixel/dream_garden.png",
+    "cast": [
+     {
+      "who": "speaker",
+      "at": [
+       360,
+       246
+      ],
+      "scale": 2.5,
+      "face": 0,
+      "anim": "chore_sit",
+      "tint": "#a87868"
+     }
+    ],
+    "front": "res://assets/pixel/dream_flower.png"
+   }
+  },
+  {
+   "id": "dream_empty_hands",
+   "at": [
+    "dream_garden_3:greet"
+   ],
+   "brief_ko": "같은 정원, 일어선 노인의 빈 두 손. 꽃은 없다",
+   "air": "petals",
+   "stand_in": {
+    "image": "res://assets/pixel/dream_garden.png",
+    "cast": [
+     {
+      "who": "speaker",
+      "at": [
+       330,
+       250
+      ],
+      "scale": 2.5,
+      "face": 0,
+      "anim": "idle",
+      "tint": "#a87868"
+     }
+    ]
+   },
+   "source": "original"
+  },
+  {
+   "id": "last_dream",
+   "at": [
+    "dream_garden_4:greet"
+   ],
+   "brief_ko": "꽃잎이 모두 떨어져 쌓인 정원. 금관을 무릎에 내려놓은 노인",
+   "stand_in": {
+    "image": "res://assets/pixel/dream_garden_fallen.png",
+    "cast": [
+     {
+      "who": "speaker",
+      "at": [
+       360,
+       246
+      ],
+      "scale": 2.5,
+      "face": 0,
+      "anim": "chore_sit",
+      "tint": "#a87868"
+     }
+    ]
+   },
    "source": "original"
   },
   {

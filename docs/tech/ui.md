@@ -141,3 +141,8 @@
 - 자리는 1280×720 기준 `stage`에 놓고 화면에 맞춰 0.6~1.4배. 주사위는 화면 밖에서 굴러오므로 창 전체 층에 따로 그린다(`dice.place(자리, 반지름)`).
 - 20면체: `FACES` 면 순서 = 숫자, `settle(n)` 멎은 자세, `pose(...)` 구르는 자리·높이·자세(남은 거리 ÷ 반지름만큼 되감음), 튀는 박자 `BOUNCES`(소리도 여기). 소리 만들기 `python3 tools/audio/make_dice.py`.
 - 누르면 구르기·셈을 건너뛴다. 캡처: `--roll=before|adv|win|fail|nat20|nat1|anim`(anim은 `--fixed-fps 30 --shots=… --frames=95`, `--roll_adv`), 고른 말 `--roll_line=…`.
+
+## 대화창 말 자리와 장면 그림의 대역 (2026-12-29)
+- 말 자리 높이(`dialog_pages._fit`)는 매 프레임 잰다. RichTextLabel의 `minimum_size_changed`는 줄 수가 같으면 오지 않는다 — 신호로 되돌리지 않는다.
+- `plates.json`의 `stand_in {image, cast, front}`: 원화(`assets/illust/<id>.png`)가 없을 때 까는 배경과 인형. 원화가 생기면 저절로 쓰지 않는다. `cast who "speaker"` = 대화 `speaker_look`(대화창 초상도 이것).
+- 꿈의 정원 그림은 `tools/make_dream_garden.py`가 만든다.

@@ -2,209 +2,30 @@
   "schema": "dialogue_v1",
   "id": "dream_garden_1",
   "note_ko": "[1-07] 첫 긴 휴식의 꿈. 정원의 노인(베스페론 — 이름 없음). 낙인 첫 수락/거부(B1-4).",
-  "on_long_rest": {
-    "requires": [
-      "!dream1_seen"
-    ],
-    "priority": 10
-  },
-  "speaker": {
-    "ko": "정원의 노인",
-    "en": "Old Man in the Garden"
-  },
+  "on_long_rest": {"requires": ["!dream1_seen"], "priority": 10},
+  "speaker": {"ko": "정원의 노인", "en": "Old Man in the Garden"},
+  "speaker_look": {"skin": "#d8b59a", "hair": "#e8e4da", "hair_style": "hair_long", "beard": "beard_full", "body_type": "body_m", "eye_style": "eye_sleepy", "eye_color": "#c88a3a", "tunic": "#7a5a46", "outfit_parts": ["shawl"], "accent": "#b89868", "accent2": "#8a5a2a", "mood": "calm"},
   "attitude": "friendly",
   "start": "greet",
   "source": "original",
   "nodes": [
-    {
-      "id": "greet",
-      "text": {
-        "ko": "저녁 빛이 든 정원입니다. 떨어지던 꽃잎들이 공중에 그대로 멈춰 있습니다. 백발의 노인이 시든 꽃 하나를 두 손으로 받치고 앉아 있다가, 당신을 보고 고개를 듭니다. 「[smile]아, 왔구나. 이리 와서 앉거라. [wave]여기서는 아무것도 서두르지 않아도 된단다.[/wave][/smile]」",
-        "en": "You're in a garden, in evening light. The petals that were falling have simply stopped in the air. A white-haired old man sits cupping a withered flower in both hands, and he looks up when he sees you. \"[smile]Ah, there you are. Come and sit by me. [wave]There's nothing here, you know, that needs to be hurried.[/wave][/smile]\""
-      },
-      "auto": [
-        {
-          "ability": "wis",
-          "skill": "insight",
-          "dc": 14,
-          "tag": "dream_old_man_sad",
-          "line": {
-            "ko": "노인은 꽃에 물을 주지도, 볕 쪽으로 돌려 주지도 않습니다. 꽃잎 밑에 두 손을 받치고, 그저 떨어지지 않게 막고만 있습니다.",
-            "en": "The old man doesn't water the flower, or turn it toward the light. He just holds his two hands under the petals, and all he's doing is keeping them from falling."
-          }
-        }
-      ],
-      "options": [
-        {
-          "text": {
-            "ko": "여기가 어디예요?",
-            "en": "Where is this?"
-          },
-          "goto": "where"
-        },
-        {
-          "text": {
-            "ko": "날 기다린 것처럼 말하네요. 누구세요?",
-            "en": "You talk as if you'd been expecting me. Who are you?"
-          },
-          "goto": "who"
-        },
-        {
-          "text": {
-            "ko": "내 손에 이거, 당신이 한 거예요?",
-            "en": "This thing on my hand. Did you do it?"
-          },
-          "goto": "mark"
-        },
-        {
-          "marks": ["mercy"],
-          "text": {
-            "ko": "그 꽃, 놓아 주세요. 벌써 졌어요.",
-            "en": "That flower. Let it go. It's already wilted."
-          },
-          "requires": [
-            "dream_old_man_sad"
-          ],
-          "goto": "flower"
-        }
-      ]
-    },
-    {
-      "id": "where",
-      "text": {
-        "ko": "「정원이란다. 아주 오래된 정원인데, 해가 제일 고울 때 멈추어서 그 뒤로는 한 번도 저물지 않았지. 너는 많이 피곤해 보이는구나. 하기야 여기 오는 아이들은 다들 그렇더라.」",
-        "en": "\"A garden, child. A very old one. It stopped when the light was at its loveliest, and it hasn't grown dark since. How tired you look. But then, all the children who come here do.\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "(다른 걸 묻는다)",
-            "en": "(Ask something else)"
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "who",
-      "text": {
-        "ko": "「[smile]늙은이지. 보다시피 정원 일을 하는. 이름은, 글쎄, 이름 같은 것은 다 끝난 사람들 묘비에나 새기는 것이라서 아직 끝나지 않은 나는 쓸 일이 별로 없단다.[/smile]」",
-        "en": "\"[smile]An old man who keeps a garden, as you see. A name? Well, names are what they carve on the stones of people who are finished, and since I'm not finished yet, I've very little use for mine.[/smile]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "(다른 걸 묻는다)",
-            "en": "(Ask something else)"
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "mark",
-      "text": {
-        "ko": "「그건 병이 아니란다. 너는 아픈 게 아니라 [gold]남겨진[/gold] 거야. 끝을 마다한 너를 무언가가 골라 준 게지.」 노인이 꽃을 받치던 한 손을 떼어 당신 손등에 얹습니다. 「힘이 들거든 이걸 꼭 쥐어 보거라. 쓰러지는 그 순간을 멈추어 둘 수 있으니, 한 번은 쓰러지지 않을 게다.」",
-        "en": "\"It isn't a sickness. You're not ill, child, you were [gold]kept[/gold]. You refused an ending, and something chose you for it.\" The old man takes one hand away from the flower and lays it on yours. \"When things grow hard, hold on to this. It will stop the very moment of falling, and so, once, you won't fall.\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "(손을 잡는다) 어떻게 쓰는 건지 알려 주세요.",
-            "en": "(Take his hand) Show me how it's done."
-          },
-          "goto": "accept"
-        },
-        {
-          "text": {
-            "ko": "(손을 뺀다) 내 것도 아닌 힘은 됐어요.",
-            "en": "(Pull away) I'll pass on power that isn't mine."
-          },
-          "goto": "refuse"
-        },
-        {
-          "text": {
-            "ko": "공짜로 주는 것치고는 너무 다정한데요. 대가는요?",
-            "en": "You're very kind for someone giving things away. What does it cost?"
-          },
-          "goto": "cost"
-        }
-      ]
-    },
-    {
-      "id": "cost",
-      "text": {
-        "ko": "노인이 웃습니다. 「[smile]대가라. 젊은 사람들은 늘 셈부터 하더구나. 쓰면 쓸수록 저녁이 네 몸에 조금씩 더 오래 머물 게다. 그뿐이야. 그리고 저녁은, 있어 보면 알겠지만, [wave]참 따뜻하단다.[/wave][/smile]」",
-        "en": "The old man smiles. \"[smile]What it costs. The young always begin with the sums. The more you use it, the longer the evening will linger in you, a little at a time. That's all. And the evening is [wave]so very warm[/wave], as you'll find once you've sat in it.[/smile]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "(그래도 손을 잡는다)",
-            "en": "(Take his hand anyway)"
-          },
-          "goto": "accept"
-        },
-        {
-          "text": {
-            "ko": "(손을 뺀다) 내 몸엔 내가 있을 거예요.",
-            "en": "(Pull away) The only one staying in me is me."
-          },
-          "goto": "refuse"
-        }
-      ]
-    },
-    {
-      "id": "accept",
-      "text": {
-        "ko": "「[smile]그래, 착하구나.[/smile]」 당신 손등의 반원이 [gold]호박빛[/gold]으로 달아오릅니다. 막 떨어지려던 꽃잎 하나가 공중에 멈춰 섭니다. 「끝이라는 건 고를 수 있는 것이고, 너는 그걸 고르지 않아도 된단다. 그 말만 기억해 두렴.」",
-        "en": "\"[smile]There. Good child.[/smile]\" The half-circle on your hand begins to glow [gold]amber[/gold]. A petal that was just about to fall stops still in the air. \"An ending is a thing one chooses, and you needn't ever choose it. Only remember that much for me.\""
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "mark_spread_1"
-        },
-        {
-          "type": "set_flag",
-          "flag": "dream1_seen"
-        }
-      ],
-      "end": true
-    },
-    {
-      "id": "refuse",
-      "text": {
-        "ko": "노인은 섭섭한 기색 없이 손을 거둡니다. 「그래도 된단다. 문은 늘 열려 있으니까.」 그 사이에 받치고 있던 꽃에서 꽃잎이 한 장 떨어집니다. 노인의 눈이 꽃잎을 따라 내려가더니, 다시 올라오지 않습니다.",
-        "en": "The old man takes back his hand, and he doesn't seem hurt at all. \"That's quite all right. The door is always open.\" But in that moment a petal has dropped from the flower he was holding. His eyes follow it down to the ground, and they don't come up again."
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "mark_refused_1"
-        },
-        {
-          "type": "set_flag",
-          "flag": "dream1_seen"
-        }
-      ],
-      "end": true
-    },
-    {
-      "id": "flower",
-      "text": {
-        "ko": "노인이 꽃을 더 꼭 감쌉니다. 「[sad]놓으면 떨어지고, 떨어지면 그걸로 끝인데, 그래도 놓으라는 말이구나. …너는 아직 젊어서 그 말을 쉽게 하는 거란다.[/sad]」",
-        "en": "The old man cups the flower closer. \"[sad]If I let go it will fall, and once it's fallen that's the end of it, and still you tell me to let go. ...You're young yet, child. That's why it's so easy for you to say.[/sad]\""
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "…그럼 내 손의 이건요? 이것도 못 떨어지게 붙든 거예요?",
-            "en": "...Then what's this on my hand? Is this you holding on, too?"
-          },
-          "goto": "mark"
-        }
-      ]
-    }
+    {"id": "greet", "text": {"ko": "저녁 빛이 가득한 정원입니다. 떨어지던 꽃잎들이 공중에 그대로 멈춰 있습니다. 돌 의자에 앉은 백발의 노인이 시든 꽃 하나를 두 손으로 받치고 있습니다. 노인이 당신을 보고 고개를 듭니다. 「[smile]아, 왔구나. 이리 와서 앉거라. [wave]여기서는 아무것도 서두르지 않아도 된단다.[/wave][/smile]」", "en": "You're in a garden full of evening light. The petals that were falling have simply stopped in the air. On a stone bench sits a white-haired old man, a withered flower cupped in both hands. He looks up when he sees you. \"[smile]Ah, there you are. Come and sit by me. [wave]There's nothing here, you know, that needs to be hurried.[/wave][/smile]\""}, "says": [{"requires": ["map:tithe_cells"], "text": {"ko": "저녁 빛이 가득한 정원입니다. 침대도, 약 냄새도, 돌벽도 없습니다. 떨어지던 꽃잎들이 공중에 그대로 멈춰 있습니다. 돌 의자에 앉은 백발의 노인이 시든 꽃 하나를 두 손으로 받치고 있습니다. 노인이 당신을 보고 고개를 듭니다. 「[smile]아, 왔구나. 그런 데서도 용케 잠이 들었어. 이리 와서 앉거라. [wave]여기까지 쫓아올 사람은 없단다.[/wave][/smile]」", "en": "You're in a garden full of evening light. The bed is gone, and the smell of medicine, and the stone walls. The petals that were falling have simply stopped in the air. On a stone bench sits a white-haired old man, a withered flower cupped in both hands. He looks up when he sees you. \"[smile]Ah, there you are. How clever of you, to fall asleep in a place like that. Come and sit by me. [wave]No one will chase you as far as this.[/wave][/smile]\""}}], "auto": [{"ability": "wis", "skill": "insight", "dc": 14, "tag": "dream_old_man_sad", "line": {"ko": "노인은 꽃에 물을 주지도, 볕 쪽으로 돌려 주지도 않습니다. 꽃잎 밑에 두 손을 받치고, 그저 떨어지지 않게 막고만 있습니다.", "en": "The old man doesn't water the flower, or turn it toward the light. He just holds his two hands under the petals, and all he's doing is keeping them from falling."}}], "options": [{"text": {"ko": "여기가 어디예요?", "en": "Where is this?"}, "requires": ["!dream1_where"], "goto": "where"}, {"text": {"ko": "날 기다린 것처럼 말하네요. 누구세요?", "en": "You talk as if you'd been expecting me. Who are you?"}, "requires": ["!dream1_who"], "goto": "who"}, {"text": {"ko": "왜 꽃을 그렇게 들고 있어요?", "en": "Why are you holding the flower like that?"}, "requires": ["!dream1_flower", "!dream_old_man_sad"], "goto": "hold"}, {"marks": ["mercy"], "text": {"ko": "그 꽃, 놓아 주세요. 벌써 졌어요.", "en": "That flower. Let it go. It's already wilted."}, "requires": ["!dream1_flower", "dream_old_man_sad"], "goto": "flower"}, {"text": {"ko": "이제 깨고 싶어요.", "en": "I'd like to wake up now."}, "requires": ["!dream1_wake"], "goto": "wake_up"}, {"text": {"ko": "(손등을 내민다) 이거, 당신이 한 거예요?", "en": "(Hold out your hand) This. Did you do it?"}, "goto": "mark"}]},
+    {"id": "where", "text": {"ko": "「정원이란다. 해가 제일 고울 때 멈추어서, 그 뒤로는 한 번도 저물지 않았지.」 노인이 옆자리에 내려앉다 만 꽃잎을 손등으로 살살 밀어냅니다. 꽃잎은 밀린 자리에 다시 멈춥니다. 「너는 많이 피곤해 보이는구나. 하기야 여기 오는 아이들은 다들 그렇더라.」", "en": "\"It's a garden. It stopped when the light was at its loveliest, and it hasn't grown dark since.\" With the back of his hand he nudges aside a petal that never quite landed on the seat next to him. It stops again where he left it. \"How tired you look. But then, all the children who come here do.\""}, "effects": [{"type": "set_flag", "flag": "dream1_where"}], "options": [{"text": {"ko": "나 말고 누가 또 왔는데요?", "en": "Who else has been here?"}, "goto": "others"}, {"text": {"ko": "여기가 어디예요?", "en": "Where is this?"}, "requires": ["!dream1_where"], "goto": "where"}, {"text": {"ko": "날 기다린 것처럼 말하네요. 누구세요?", "en": "You talk as if you'd been expecting me. Who are you?"}, "requires": ["!dream1_who"], "goto": "who"}, {"text": {"ko": "왜 꽃을 그렇게 들고 있어요?", "en": "Why are you holding the flower like that?"}, "requires": ["!dream1_flower", "!dream_old_man_sad"], "goto": "hold"}, {"marks": ["mercy"], "text": {"ko": "그 꽃, 놓아 주세요. 벌써 졌어요.", "en": "That flower. Let it go. It's already wilted."}, "requires": ["!dream1_flower", "dream_old_man_sad"], "goto": "flower"}, {"text": {"ko": "이제 깨고 싶어요.", "en": "I'd like to wake up now."}, "requires": ["!dream1_wake"], "goto": "wake_up"}, {"text": {"ko": "(손등을 내민다) 이거, 당신이 한 거예요?", "en": "(Hold out your hand) This. Did you do it?"}, "goto": "mark"}]},
+    {"id": "others", "text": {"ko": "「여럿 있었지. 앉자마자 울던 아이도 있었고, 화부터 내던 아이도 있었고.」 노인이 정원을 둘러봅니다. 빈 돌 의자가 몇 개 더 있습니다. 「[slow]지금은 다들 제 할 일을 하고 있단다.[/slow] 만나거든 내 안부를 전해 주렴.」", "en": "\"Oh, several. One of them wept the moment he sat down, and one came in already angry.\" He looks about the garden. There are a few more stone seats, all empty. \"[slow]They're all busy now with what they have to do.[/slow] If you should meet them, give them my regards.\""}, "options": [{"text": {"ko": "여기가 어디예요?", "en": "Where is this?"}, "requires": ["!dream1_where"], "goto": "where"}, {"text": {"ko": "날 기다린 것처럼 말하네요. 누구세요?", "en": "You talk as if you'd been expecting me. Who are you?"}, "requires": ["!dream1_who"], "goto": "who"}, {"text": {"ko": "왜 꽃을 그렇게 들고 있어요?", "en": "Why are you holding the flower like that?"}, "requires": ["!dream1_flower", "!dream_old_man_sad"], "goto": "hold"}, {"marks": ["mercy"], "text": {"ko": "그 꽃, 놓아 주세요. 벌써 졌어요.", "en": "That flower. Let it go. It's already wilted."}, "requires": ["!dream1_flower", "dream_old_man_sad"], "goto": "flower"}, {"text": {"ko": "이제 깨고 싶어요.", "en": "I'd like to wake up now."}, "requires": ["!dream1_wake"], "goto": "wake_up"}, {"text": {"ko": "(손등을 내민다) 이거, 당신이 한 거예요?", "en": "(Hold out your hand) This. Did you do it?"}, "goto": "mark"}]},
+    {"id": "who", "text": {"ko": "「[smile]늙은이지. 보다시피 꽃이나 돌보는. 이름은 있다만, 오늘은 묻지 말아 주렴. 들으면 너는 여기 오기 싫어질 테고, 나는 오랜만에 온 손님을 잃을 테니까.[/smile]」", "en": "\"[smile]An old man who looks after flowers, as you see. I do have a name, but don't ask me for it today. If you heard it you mightn't care to come again, and I should lose the first guest I've had in a long while.[/smile]\""}, "effects": [{"type": "set_flag", "flag": "dream1_who"}], "options": [{"text": {"ko": "그렇게 말하면 더 궁금한데요.", "en": "That only makes me more curious."}, "goto": "name"}, {"text": {"ko": "여기가 어디예요?", "en": "Where is this?"}, "requires": ["!dream1_where"], "goto": "where"}, {"text": {"ko": "날 기다린 것처럼 말하네요. 누구세요?", "en": "You talk as if you'd been expecting me. Who are you?"}, "requires": ["!dream1_who"], "goto": "who"}, {"text": {"ko": "왜 꽃을 그렇게 들고 있어요?", "en": "Why are you holding the flower like that?"}, "requires": ["!dream1_flower", "!dream_old_man_sad"], "goto": "hold"}, {"marks": ["mercy"], "text": {"ko": "그 꽃, 놓아 주세요. 벌써 졌어요.", "en": "That flower. Let it go. It's already wilted."}, "requires": ["!dream1_flower", "dream_old_man_sad"], "goto": "flower"}, {"text": {"ko": "이제 깨고 싶어요.", "en": "I'd like to wake up now."}, "requires": ["!dream1_wake"], "goto": "wake_up"}, {"text": {"ko": "(손등을 내민다) 이거, 당신이 한 거예요?", "en": "(Hold out your hand) This. Did you do it?"}, "goto": "mark"}]},
+    {"id": "name", "text": {"ko": "「[smile]그럴 테지. 그럼 궁금한 채로 두자꾸나. 다음에 만날 핑계가 하나 생겼으니 나는 좋구나.[/smile]」", "en": "\"[smile]I'm sure it does. Then let's leave you curious. It gives us a reason to meet again, and I like that.[/smile]\""}, "options": [{"text": {"ko": "여기가 어디예요?", "en": "Where is this?"}, "requires": ["!dream1_where"], "goto": "where"}, {"text": {"ko": "날 기다린 것처럼 말하네요. 누구세요?", "en": "You talk as if you'd been expecting me. Who are you?"}, "requires": ["!dream1_who"], "goto": "who"}, {"text": {"ko": "왜 꽃을 그렇게 들고 있어요?", "en": "Why are you holding the flower like that?"}, "requires": ["!dream1_flower", "!dream_old_man_sad"], "goto": "hold"}, {"marks": ["mercy"], "text": {"ko": "그 꽃, 놓아 주세요. 벌써 졌어요.", "en": "That flower. Let it go. It's already wilted."}, "requires": ["!dream1_flower", "dream_old_man_sad"], "goto": "flower"}, {"text": {"ko": "이제 깨고 싶어요.", "en": "I'd like to wake up now."}, "requires": ["!dream1_wake"], "goto": "wake_up"}, {"text": {"ko": "(손등을 내민다) 이거, 당신이 한 거예요?", "en": "(Hold out your hand) This. Did you do it?"}, "goto": "mark"}]},
+    {"id": "hold", "text": {"ko": "「손을 떼면 떨어질 테니까.」 노인은 그 말만 하고 한참 꽃을 들여다봅니다. 받친 손끝이 하얗습니다. 오래 그러고 있었던 모양입니다.", "en": "\"Because if I take my hands away, it will fall.\" He says no more than that, and looks down at the flower for a long while. His fingertips have gone white from holding it."}, "effects": [{"type": "set_flag", "flag": "dream1_flower"}], "options": [{"marks": ["mercy"], "text": {"ko": "팔 안 아파요? 잠깐 들어 줄게요.", "en": "Don't your arms ache? I could hold it a moment."}, "goto": "offer_hold"}, {"text": {"ko": "여기가 어디예요?", "en": "Where is this?"}, "requires": ["!dream1_where"], "goto": "where"}, {"text": {"ko": "날 기다린 것처럼 말하네요. 누구세요?", "en": "You talk as if you'd been expecting me. Who are you?"}, "requires": ["!dream1_who"], "goto": "who"}, {"text": {"ko": "왜 꽃을 그렇게 들고 있어요?", "en": "Why are you holding the flower like that?"}, "requires": ["!dream1_flower", "!dream_old_man_sad"], "goto": "hold"}, {"marks": ["mercy"], "text": {"ko": "그 꽃, 놓아 주세요. 벌써 졌어요.", "en": "That flower. Let it go. It's already wilted."}, "requires": ["!dream1_flower", "dream_old_man_sad"], "goto": "flower"}, {"text": {"ko": "이제 깨고 싶어요.", "en": "I'd like to wake up now."}, "requires": ["!dream1_wake"], "goto": "wake_up"}, {"text": {"ko": "(손등을 내민다) 이거, 당신이 한 거예요?", "en": "(Hold out your hand) This. Did you do it?"}, "goto": "mark"}]},
+    {"id": "offer_hold", "text": {"ko": "노인이 눈을 크게 뜹니다. 꽃을 건넬 듯 두 손이 조금 나왔다가, 도로 가슴께로 돌아갑니다. 「[slow]…그런 말을 해 준 아이는 네가 처음이구나.[/slow] 마음만 받으마. 이건 내가 떨어뜨리면 안 되는 거라서.」", "en": "The old man's eyes widen. His hands come forward a little, as if to pass you the flower, and then go back to his chest. \"[slow]...No child has ever offered me that before.[/slow] I'll take the thought, and thank you. But I mustn't be the one to drop it.\""}, "options": [{"text": {"ko": "여기가 어디예요?", "en": "Where is this?"}, "requires": ["!dream1_where"], "goto": "where"}, {"text": {"ko": "날 기다린 것처럼 말하네요. 누구세요?", "en": "You talk as if you'd been expecting me. Who are you?"}, "requires": ["!dream1_who"], "goto": "who"}, {"text": {"ko": "왜 꽃을 그렇게 들고 있어요?", "en": "Why are you holding the flower like that?"}, "requires": ["!dream1_flower", "!dream_old_man_sad"], "goto": "hold"}, {"marks": ["mercy"], "text": {"ko": "그 꽃, 놓아 주세요. 벌써 졌어요.", "en": "That flower. Let it go. It's already wilted."}, "requires": ["!dream1_flower", "dream_old_man_sad"], "goto": "flower"}, {"text": {"ko": "이제 깨고 싶어요.", "en": "I'd like to wake up now."}, "requires": ["!dream1_wake"], "goto": "wake_up"}, {"text": {"ko": "(손등을 내민다) 이거, 당신이 한 거예요?", "en": "(Hold out your hand) This. Did you do it?"}, "goto": "mark"}]},
+    {"id": "flower", "text": {"ko": "노인이 꽃을 더 꼭 감쌉니다. 「[sad]놓으면 떨어지고, 떨어지면 그걸로 끝인데, 그래도 놓으라는 말이구나. …너는 아직 젊어서 그 말을 쉽게 하는 거란다.[/sad]」", "en": "The old man cups the flower closer. \"[sad]If I let go it will fall, and once it's fallen that's the end of it, and still you tell me to let go. ...You're young yet, child. That's why it's so easy for you to say.[/sad]\""}, "effects": [{"type": "set_flag", "flag": "dream1_flower"}], "options": [{"text": {"ko": "누가 준 꽃인데요?", "en": "Who gave it to you?"}, "goto": "giver"}, {"text": {"ko": "…그럼 내 손의 이건요? 이것도 못 떨어지게 붙든 거예요?", "en": "...Then what's this on my hand? Is this you holding on, too?"}, "goto": "mark"}, {"text": {"ko": "여기가 어디예요?", "en": "Where is this?"}, "requires": ["!dream1_where"], "goto": "where"}, {"text": {"ko": "날 기다린 것처럼 말하네요. 누구세요?", "en": "You talk as if you'd been expecting me. Who are you?"}, "requires": ["!dream1_who"], "goto": "who"}, {"text": {"ko": "왜 꽃을 그렇게 들고 있어요?", "en": "Why are you holding the flower like that?"}, "requires": ["!dream1_flower", "!dream_old_man_sad"], "goto": "hold"}, {"marks": ["mercy"], "text": {"ko": "그 꽃, 놓아 주세요. 벌써 졌어요.", "en": "That flower. Let it go. It's already wilted."}, "requires": ["!dream1_flower", "dream_old_man_sad"], "goto": "flower"}, {"text": {"ko": "이제 깨고 싶어요.", "en": "I'd like to wake up now."}, "requires": ["!dream1_wake"], "goto": "wake_up"}]},
+    {"id": "giver", "text": {"ko": "「[sad]아내가 심었단다.[/sad]」 노인은 꽃잎의 마른 가장자리를 엄지로 쓸어 봅니다. 「심은 사람은 가고 꽃만 남았으니, 이것만이라도 두어야 하지 않겠느냐.」", "en": "\"[sad]My wife planted it.[/sad]\" He runs his thumb along the dry edge of a petal. \"She's gone and the flower is still here. Wouldn't you want to keep that much, at least?\""}, "options": [{"text": {"ko": "여기가 어디예요?", "en": "Where is this?"}, "requires": ["!dream1_where"], "goto": "where"}, {"text": {"ko": "날 기다린 것처럼 말하네요. 누구세요?", "en": "You talk as if you'd been expecting me. Who are you?"}, "requires": ["!dream1_who"], "goto": "who"}, {"text": {"ko": "왜 꽃을 그렇게 들고 있어요?", "en": "Why are you holding the flower like that?"}, "requires": ["!dream1_flower", "!dream_old_man_sad"], "goto": "hold"}, {"marks": ["mercy"], "text": {"ko": "그 꽃, 놓아 주세요. 벌써 졌어요.", "en": "That flower. Let it go. It's already wilted."}, "requires": ["!dream1_flower", "dream_old_man_sad"], "goto": "flower"}, {"text": {"ko": "이제 깨고 싶어요.", "en": "I'd like to wake up now."}, "requires": ["!dream1_wake"], "goto": "wake_up"}, {"text": {"ko": "(손등을 내민다) 이거, 당신이 한 거예요?", "en": "(Hold out your hand) This. Did you do it?"}, "goto": "mark"}]},
+    {"id": "wake_up", "text": {"ko": "「그러렴. 붙잡지 않으마.」 노인이 턱으로 당신 뒤를 가리킵니다. 정원 끝에 쪽문이 하나 열려 있습니다. 「그런데 가기 전에 [slow]네 손등[/slow]은 한번 보여 주지 않겠느냐. 아까부터 자꾸 만지작거리던데.」", "en": "\"Go, then. I won't keep you.\" With his chin he points behind you, where a little gate stands open at the end of the garden. \"But before you do, won't you let me see [slow]the back of your hand[/slow]? You've been rubbing at it ever since you came.\""}, "effects": [{"type": "set_flag", "flag": "dream1_wake"}], "options": [{"text": {"ko": "여기가 어디예요?", "en": "Where is this?"}, "requires": ["!dream1_where"], "goto": "where"}, {"text": {"ko": "날 기다린 것처럼 말하네요. 누구세요?", "en": "You talk as if you'd been expecting me. Who are you?"}, "requires": ["!dream1_who"], "goto": "who"}, {"text": {"ko": "왜 꽃을 그렇게 들고 있어요?", "en": "Why are you holding the flower like that?"}, "requires": ["!dream1_flower", "!dream_old_man_sad"], "goto": "hold"}, {"marks": ["mercy"], "text": {"ko": "그 꽃, 놓아 주세요. 벌써 졌어요.", "en": "That flower. Let it go. It's already wilted."}, "requires": ["!dream1_flower", "dream_old_man_sad"], "goto": "flower"}, {"text": {"ko": "이제 깨고 싶어요.", "en": "I'd like to wake up now."}, "requires": ["!dream1_wake"], "goto": "wake_up"}, {"text": {"ko": "(손등을 내민다) 이거, 당신이 한 거예요?", "en": "(Hold out your hand) This. Did you do it?"}, "goto": "mark"}]},
+    {"id": "mark", "text": {"ko": "노인이 당신의 손등에 새겨진 잿빛 반원을 들여다봅니다. 「아프지는 않지? 병이 아니란다. 너는 아픈 게 아니라 [gold]남겨진[/gold] 거야.」 그러고는 꽃을 받치던 한 손을 떼어 당신 앞에 내밉니다. 「쓰는 법을 알려 주마. 크게 다쳐 쓰러지려는 순간에 이걸 꼭 쥐면, 한 번은 쓰러지지 않고 버틸 수 있단다.」", "en": "The old man studies the ashen half-circle on the back of your hand. \"It doesn't hurt, does it? It isn't a sickness. You're not ill, child, you were [gold]kept[/gold].\" Then he takes one hand from the flower and holds it out to you. \"I'll show you how to use it. When you're badly hurt and about to fall, close your hand tight on this, and once, you'll stay on your feet.\""}, "options": [{"text": {"ko": "왜 하필 나예요?", "en": "Why me?"}, "requires": ["!dream1_why"], "goto": "why_me"}, {"text": {"ko": "공짜로 주는 것치고는 너무 다정한데요. 대가는요?", "en": "You're very kind for someone giving things away. What does it cost?"}, "requires": ["!dream1_cost"], "goto": "cost"}, {"text": {"ko": "이걸 지울 수는 없어요?", "en": "Can't you just take it off?"}, "requires": ["!dream1_remove"], "goto": "remove"}, {"text": {"ko": "(손을 잡는다) 어떻게 쓰는지 알려 주세요.", "en": "(Take his hand) Show me how to use it."}, "goto": "accept"}, {"text": {"ko": "(손을 뺀다) 내 것도 아닌 힘은 됐어요.", "en": "(Pull away) I'll pass on power that isn't mine."}, "goto": "refuse"}]},
+    {"id": "why_me", "text": {"ko": "「하늘이 흔들리던 밤에, 아직 끝내지 못한 것을 그렇게 꼭 쥐고 있던 사람이 너였단다. 내려앉을 데를 찾던 것이 네 손을 고른 게지.」 노인이 꽃을 받친 손을 내려다봅니다. 「[slow]나도 그렇게 쥐어 본 적이 있어서,[/slow] 네가 어떤 얼굴로 올지 궁금했어.」", "en": "\"The night the sky shook, you were the one holding on so tightly to something you hadn't finished. It was looking for a place to settle, and it chose your hand.\" The old man looks down at the hand beneath the flower. \"[slow]I've held on like that myself.[/slow] So I wondered what sort of face you'd have, when you came.\""}, "effects": [{"type": "set_flag", "flag": "dream1_why"}], "options": [{"text": {"ko": "왜 하필 나예요?", "en": "Why me?"}, "requires": ["!dream1_why"], "goto": "why_me"}, {"text": {"ko": "공짜로 주는 것치고는 너무 다정한데요. 대가는요?", "en": "You're very kind for someone giving things away. What does it cost?"}, "requires": ["!dream1_cost"], "goto": "cost"}, {"text": {"ko": "이걸 지울 수는 없어요?", "en": "Can't you just take it off?"}, "requires": ["!dream1_remove"], "goto": "remove"}, {"text": {"ko": "(손을 잡는다) 어떻게 쓰는지 알려 주세요.", "en": "(Take his hand) Show me how to use it."}, "goto": "accept"}, {"text": {"ko": "(손을 뺀다) 내 것도 아닌 힘은 됐어요.", "en": "(Pull away) I'll pass on power that isn't mine."}, "goto": "refuse"}]},
+    {"id": "cost", "text": {"ko": "노인이 웃습니다. 「[smile]젊은 사람들은 늘 셈부터 하더구나. 잘하는 일이야.[/smile] 쓰면 쓸수록 그 자국이 조금씩 번질 게다. 저녁도 네 몸에 조금씩 더 오래 머물 테고.」 그게 다냐고 묻기도 전에 노인이 먼저 고개를 끄덕입니다. 「더 있지. 하지만 [slow]그건 네가 물어볼 줄 알게 되었을 때 이야기하자꾸나.[/slow]」", "en": "The old man smiles. \"[smile]The young always begin with the sums. Quite right, too.[/smile] The more you use it, the further that mark will spread, a little at a time. And the evening will stay in you a little longer.\" Before you can ask whether that's all, he nods. \"There's more, yes. But [slow]let's speak of it when you know what to ask.[/slow]\""}, "effects": [{"type": "set_flag", "flag": "dream1_cost"}], "options": [{"text": {"ko": "왜 하필 나예요?", "en": "Why me?"}, "requires": ["!dream1_why"], "goto": "why_me"}, {"text": {"ko": "공짜로 주는 것치고는 너무 다정한데요. 대가는요?", "en": "You're very kind for someone giving things away. What does it cost?"}, "requires": ["!dream1_cost"], "goto": "cost"}, {"text": {"ko": "이걸 지울 수는 없어요?", "en": "Can't you just take it off?"}, "requires": ["!dream1_remove"], "goto": "remove"}, {"text": {"ko": "(손을 잡는다) 어떻게 쓰는지 알려 주세요.", "en": "(Take his hand) Show me how to use it."}, "goto": "accept"}, {"text": {"ko": "(손을 뺀다) 내 것도 아닌 힘은 됐어요.", "en": "(Pull away) I'll pass on power that isn't mine."}, "goto": "refuse"}]},
+    {"id": "remove", "text": {"ko": "「떼어 내 달라는 말이구나.」 노인이 엄지로 반원의 가장자리를 가만히 눌러 봅니다. 「[sad]그건 내가 해 줄 수 없단다.[/sad] 못 하는 것인지 안 하는 것인지 묻고 싶겠지. 그래, 묻고 싶을 게다.」 노인은 끝내 어느 쪽인지 말하지 않습니다.", "en": "\"You'd like it taken off.\" With his thumb he presses gently at the edge of the half-circle. \"[sad]That I can't do for you.[/sad] You'll want to ask whether I can't or I won't. Yes, I expect you will.\" He never does say which."}, "effects": [{"type": "set_flag", "flag": "dream1_remove"}], "options": [{"text": {"ko": "왜 하필 나예요?", "en": "Why me?"}, "requires": ["!dream1_why"], "goto": "why_me"}, {"text": {"ko": "공짜로 주는 것치고는 너무 다정한데요. 대가는요?", "en": "You're very kind for someone giving things away. What does it cost?"}, "requires": ["!dream1_cost"], "goto": "cost"}, {"text": {"ko": "이걸 지울 수는 없어요?", "en": "Can't you just take it off?"}, "requires": ["!dream1_remove"], "goto": "remove"}, {"text": {"ko": "(손을 잡는다) 어떻게 쓰는지 알려 주세요.", "en": "(Take his hand) Show me how to use it."}, "goto": "accept"}, {"text": {"ko": "(손을 뺀다) 내 것도 아닌 힘은 됐어요.", "en": "(Pull away) I'll pass on power that isn't mine."}, "goto": "refuse"}]},
+    {"id": "accept", "text": {"ko": "마르고 따뜻한 손입니다. 당신 손등의 반원이 [gold]호박빛[/gold]으로 달아오릅니다. 막 떨어지려던 꽃잎 하나가 공중에 멈춰 섭니다. 「[smile]그래, 그렇게 쥐는 거란다. 잘하는구나.[/smile] 끝이라는 건 고를 수 있는 것이고, 너는 그걸 고르지 않아도 된단다. 그 말만 기억해 두렴.」", "en": "His hand is dry and warm. The half-circle on yours begins to glow [gold]amber[/gold]. A petal that was just about to fall stops still in the air. \"[smile]Yes, close it just like that. Well done.[/smile] An ending is a thing one chooses, and you needn't ever choose it. Only remember that much for me.\""}, "effects": [{"type": "set_flag", "flag": "mark_spread_1"}, {"type": "set_flag", "flag": "dream1_seen"}], "options": [{"text": {"ko": "(눈을 뜬다)", "en": "(Open your eyes)"}, "goto": "dawn_warm"}]},
+    {"id": "refuse", "text": {"ko": "노인은 섭섭한 기색 없이 손을 거둡니다. 「그래도 된단다. 문은 늘 열려 있으니까.」 그사이 받치고 있던 꽃에서 꽃잎이 한 장 떨어집니다. 노인의 눈이 꽃잎을 따라 내려가더니, 다시 올라오지 않습니다.", "en": "The old man takes back his hand, and he doesn't seem hurt at all. \"That's quite all right. The door is always open.\" But in that moment a petal has dropped from the flower he was holding. His eyes follow it down to the ground, and they don't come up again."}, "effects": [{"type": "set_flag", "flag": "mark_refused_1"}, {"type": "set_flag", "flag": "dream1_seen"}], "options": [{"text": {"ko": "(눈을 뜬다)", "en": "(Open your eyes)"}, "goto": "dawn_cold"}]},
+    {"id": "dawn_warm", "text": {"ko": "눈을 뜹니다. 정원은 없습니다. 손등의 반원에 호박빛이 조금 남아 있다가 천천히 꺼집니다. 손바닥은 아직도 누가 쥐고 있는 것처럼 따뜻합니다.", "en": "You open your eyes. The garden is gone. A little amber light lingers in the half-circle on your hand, then slowly goes out. Your palm is still warm, as if someone were holding it."}, "end": true},
+    {"id": "dawn_cold", "text": {"ko": "눈을 뜹니다. 정원은 없습니다. 손등의 반원은 잠들기 전과 똑같은 잿빛입니다. 이불 위에 마른 꽃잎이 한 장 떨어져 있습니다. 집으려고 하자 재처럼 부서집니다.", "en": "You open your eyes. The garden is gone. The half-circle on your hand is the same ashen grey it was when you fell asleep. A single dry petal lies on your blanket. When you reach for it, it crumbles like ash."}, "end": true}
   ]
 }

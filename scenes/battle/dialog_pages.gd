@@ -86,7 +86,6 @@ func setup(col: VBoxContainer, root: Control) -> void:
 	_build_caption(root)
 	letter = LetterView.new()
 	letter.closed.connect(_letter_closed)
-	s.dlg_text.minimum_size_changed.connect(_fit)
 	for l: RichTextLabel in [s.dlg_text, tale]:
 		l.typed.connect(_on_typed)
 		l.shouted.connect(_kick)
@@ -209,6 +208,7 @@ func _blank() -> void:
 
 func _show(i: int, unfold := true) -> void:
 	at = i
+	roll.scroll_vertical = 0
 	var p: Dictionary = pages[i]
 	_since = 0.0
 	tools.visible = not _open
@@ -286,20 +286,28 @@ static func _face(c: Node, mood := "") -> Texture2D:
 	return Portrait.texture_for(c, mood) if mood != "" else t
 
 
-## 대화 상대가 생물이 아니라 맵에 놓인 모습(figures)일 때
+## 대화 상대가 생물이 아닐 때: 맵에 놓인 모습(figures) 또는 대화 데이터 speaker_look(꿈속의 노인)
 func _figure_face(mood: String) -> Texture2D:
 	var fig: Dictionary = s.dialog_ui._speaker_figure()
-	if not fig.has("look"):
+	var look: Dictionary = fig.get("look", s.dlg.data.get("speaker_look", {}))
+	if look.is_empty():
 		return null
-	var doll := Node.new()  # 겉모습 계산용(생물 아님 — map_figures와 같음)
-	doll.set_meta("monster", "figure")
-	doll.set_meta("art", {"doll": fig["look"]})
+	var doll := look_node(look)
 	var t := _face(doll, mood)
 	doll.free()
 	return t
 
 
-## 말 자리의 높이를 글에 맞춘다(TEXT_MAX를 넘으면 그 안에서 굴린다)
+## 겉모습 계산용(생물 아님 — map_figures와 같음). 쓰고 나서 free
+static func look_node(look: Dictionary) -> Node:
+	var n := Node.new()
+	n.set_meta("monster", "figure")
+	n.set_meta("art", {"doll": look})
+	return n
+
+
+## 말 자리의 높이를 글에 맞춘다(TEXT_MAX를 넘으면 그 안에서 굴린다). 매 프레임 본다 — minimum_size_changed는 앞 글과 줄 수가 같으면
+## 오지 않아, 그때마다 자리가 0으로 접힌 채 말이 보이지 않았다(2026-12-29)
 func _fit() -> void:
 	var h: float = s.dlg_text.get_combined_minimum_size().y if s.dlg_text.get_total_character_count() > 0 else 0.0
 	if is_equal_approx(roll.custom_minimum_size.y, minf(h, TEXT_MAX)):
@@ -383,6 +391,8 @@ func _process(delta: float) -> void:
 		_next_face = null
 	caption.offset_top = 12 if s.dialog_ui.plate_win.showing != "" else 64  # 그림이 화면을 덮으면 위쪽 단추 자리가 빈다
 	caption.visible = s.dlg != null and s.dlg_panel.visible and tale.get_total_character_count() > 0 and not letter.visible and s._roll_ctx.is_empty()
+	if s.dlg != null and s.dlg_panel.visible:
+		_fit()
 	if reading() and not _cur.typing:
 		next_label.modulate.a = 0.55 + 0.45 * sin(_since * 5.0)
 

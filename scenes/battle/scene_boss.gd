@@ -103,7 +103,7 @@ func _build(b: Node, d: Dictionary) -> void:
 	layer.layer = 55
 	s.add_child(layer)
 	var pic := str(d.get("plate", ""))
-	if pic != "" and PlateView.ready_to_show(pic):
+	if pic != "" and PlateView.ready_to_show(RulesDB.get_entry("plate", pic)):
 		var v := PlateView.new()
 		layer.add_child(v)
 		v.world = s.world

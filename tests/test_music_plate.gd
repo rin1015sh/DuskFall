@@ -64,7 +64,11 @@ func test_plate_cast_and_air() -> void:
 			assert_true(preload("res://scenes/ui/plate_air.gd").has_kind(p["air"]), p["id"])
 		for at: String in p.get("off", []):
 			assert_true(RulesDB.has_entry("dialogue", at.get_slice(":", 0)), at)
-		for c: Dictionary in p.get("cast", []):
+		var alt: Dictionary = p.get("stand_in", {})  # 원화가 오기 전에 쓰는 배경과 인형
+		for k: String in ["image", "front"]:
+			if alt.has(k):
+				assert_eq((load(alt[k]) as Texture2D).get_size(), Plate.SIZE, alt[k])
+		for c: Dictionary in p.get("cast", []) + alt.get("cast", []):
 			assert_false(Plate.TALK.has_point(Vector2(c["at"][0], c["at"][1])), "%s: 대화창이 %s를 가린다" % [p["id"], c["who"]])
 			assert_true(Rect2(Vector2.ZERO, Plate.SIZE).has_point(Vector2(c["at"][0], c["at"][1])), p["id"])
 			assert_true(anims.has(c.get("anim", "idle")), p["id"])

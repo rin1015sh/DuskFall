@@ -5,7 +5,8 @@ extends Control
 ## 그림 도트 하나 = 화면 두 점(게임 화면과 같은 크기). 16:9에서는 640×360만 보이므로 남는 자리로 천천히 흐른다(pan).
 ## 장비가 바뀌는 파티원은 그림에 그리지 않는다: cast가 지금 입은 그대로의 인형을 그림 위에 세운다(doll_rig — 그림과 같은 도트 크기, tint로 그림 빛에 맞춤).
 ## 앞 그림 <id>_front.png(투명)가 있으면 cast 앞에 겹치고 조금 더 빨리 흐른다. air = 떠다니는 것(plate_air.gd).
-## 그림 파일이 없으면 아무 일도 없다. 캡처·자리 확인: --plate=<id>, 놀면서 자리 확인: --plate_guide(파일이 없는 자리에 구도 안내 틀을 깐다).
+## 그림 파일이 없으면 stand_in {image, cast, front}(간단한 배경 + 인형)을 대신 쓰고, 그것도 없으면 아무 일도 없다. cast who "speaker" = 말하는 이(대화 speaker_look).
+## 캡처·자리 확인: --plate=<id>, 놀면서 자리 확인: --plate_guide(파일이 없는 자리에 구도 안내 틀을 깐다).
 
 const S := preload("res://scenes/ui/ui_style.gd")
 const Air := preload("res://scenes/ui/plate_air.gd")
@@ -34,14 +35,14 @@ static func file_of(id: String, layer: String = "") -> String:
 	return DIR + id + layer + ".png"
 
 
-static func ready_to_show(id: String) -> bool:
-	return guide or ResourceLoader.exists(file_of(id))
+static func ready_to_show(p: Dictionary) -> bool:
+	return not p.is_empty() and (guide or p.has("stand_in") or ResourceLoader.exists(file_of(str(p["id"]))))
 
 
 ## 이 노드에 걸린 그림(파일이 있고 아직 안 본 것). 없으면 {}
 static func due(w: Dictionary, at: String) -> Dictionary:
 	for p: Dictionary in RulesDB.entries_ro("plate"):
-		if at in p["at"] and not w.get("heard", {}).has("plate_" + str(p["id"])) and ready_to_show(p["id"]):
+		if at in p["at"] and not w.get("heard", {}).has("plate_" + str(p["id"])) and ready_to_show(p):
 			return p
 	return {}
 
@@ -180,15 +181,26 @@ func _build(p: Dictionary) -> Control:
 	sheet.add_child(dim)
 	var id := str(p["id"])
 	var back: Control
-	if ResourceLoader.exists(file_of(id)):
+	var own := ResourceLoader.exists(file_of(id))
+	var alt: Dictionary = {} if own else p.get("stand_in", {})
+	if own:
 		back = _picture(file_of(id))
+	elif not alt.is_empty():
+		back = _picture(str(alt["image"]))
 	else:
 		back = _guide(p)
 	_layer(sheet, back, 1.0)
-	for c: Dictionary in p.get("cast", []):
+	for c: Dictionary in alt.get("cast", p.get("cast", [])):
+		if str(c["who"]) == "speaker":
+			var n: Node = preload("res://scenes/battle/dialog_pages.gd").look_node(RulesDB.get_entry("dialogue", str(p["at"][0]).get_slice(":", 0)).get("speaker_look", {}))
+			_layer(sheet, _stand(n, c), 1.0)
+			n.free()
+			continue
 		var who := actor(world, str(c["who"]))
 		if who != null:
 			_layer(sheet, _stand(who, c), 1.0)
+	if alt.has("front"):
+		_layer(sheet, _picture(str(alt["front"])), 1.0)
 	if ResourceLoader.exists(file_of(id, "_front")):
 		_layer(sheet, _picture(file_of(id, "_front")), FRONT_PAN)
 	if p.has("air"):

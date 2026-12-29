@@ -7,7 +7,7 @@ extends RefCounted
 ##   kin:<공동체>(이웃 이상) · shunned:<공동체>(꺼림 이하) · knows:theft(지금 말하는 상대가 기억) · law:<추궁 상태> · wanted:any(어디서든 쫓기는 중) · names:read(이름의 책을 다 읽어 줬다)
 ##   spell:speak_with_dead(쓸 수 있는 주문) · item:tithe_ledger(파티 소지품 — item:star_rivet*5는 다섯 개) · level:5(그 레벨 이상)
 ##   most:tis_deceit(세 번 이상 본 표식 중 그 동료가 가장 많이 본 것)
-##   across:bars(창살을 사이에 두고) · room:cell_tis(말하는 사람이 그 방 안에 — 맵 talk_rooms) — talk_reach.gd
+##   across:bars(창살을 사이에 두고) · room:cell_tis(말하는 사람이 그 방 안에 — 맵 talk_rooms) — talk_reach.gd · map:tithe_cells(지금 있는 맵)
 ## 말하는 사람(who)을 모르는 자리(시작 노드·구역 대화·맵 조건)에서는 살아 있는 파티원 중 한 명이라도 맞으면 된다.
 ## 선택지 앞 꼬리표는 label이 만든다(글에 적지 않는다).
 
@@ -84,6 +84,8 @@ static func met(w: Dictionary, who: Variant, k: String) -> bool:
 			return load("res://scripts/rules/names_book.gd").met(w, v)
 		"law":
 			return load("res://scripts/rules/law.gd").met(w, v)
+		"map":
+			return str(w.get("map_id", "")) == v
 		"across", "room":
 			return load("res://scripts/rules/talk_reach.gd").met(w, head, v)
 	if who is Node and is_instance_valid(who):
@@ -143,6 +145,8 @@ static func problem(k: String, exists: Callable) -> String:
 		return "" if exists.call(HEADS[head], v.get_slice("*", 0)) else "%s '%s'이(가) 없다" % [head, v]
 	if head == "prof":
 		return "" if SKILLS.has(v) else "기술 '%s'이(가) 없다" % v
+	if head == "map":
+		return "" if not RulesDB.get_entry("map", v).is_empty() else "맵 '%s'이(가) 없다" % v
 	if head == "across":
 		return "" if v == "bars" else "across:bars만 있다"
 	if head == "room":

@@ -137,6 +137,63 @@
         }
        }
       }
+     },
+     "stand_in": {
+      "$comment": "원화가 오기 전에 쓰는 간단한 배경과 인형. 원화 파일이 생기면 쓰지 않는다",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "image"
+      ],
+      "properties": {
+       "image": {
+        "type": "string"
+       },
+       "cast": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "who",
+          "at"
+         ],
+         "properties": {
+          "who": {
+           "type": "string"
+          },
+          "at": {
+           "type": "array",
+           "minItems": 2,
+           "maxItems": 2,
+           "items": {
+            "type": "number"
+           }
+          },
+          "scale": {
+           "type": "number",
+           "minimum": 0.5,
+           "maximum": 4
+          },
+          "face": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 7
+          },
+          "anim": {
+           "type": "string"
+          },
+          "tint": {
+           "type": "string",
+           "pattern": "^#[0-9a-f]{6}$"
+          }
+         }
+        }
+       },
+       "front": {
+        "type": "string"
+       }
+      }
      }
     }
    }
