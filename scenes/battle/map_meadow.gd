@@ -18,6 +18,7 @@ const SWAP := {"grass_tall": "", "weeds": "", "flowers": ""}
 ## 유적 재질 위에서 겉도는 옛 바닥 판(회색 자갈 원반·흙 조각): 손으로 놓은 것도 묻힌 돌 무리로, 흙 조각은 셋에 하나만
 const STONY := {"gravel": 1.0, "road_patch": 0.34}
 const EDGE := 0.6  # 무리 문턱(높을수록 드묾)
+const OPEN_EDGE := 0.13  # 먹선: 트인 땅(길가·들 한가운데 — 나무·벽·바위·턱·물이 바로 곁에 없는 칸)의 문턱을 이만큼 올린다. 무리의 가운데만 남아 덩어리로 읽힌다(2027-01-01)
 
 var mv
 var dk: RefCounted
@@ -59,6 +60,23 @@ func group(c: Vector2i) -> String:
 		if mv.grid.in_bounds(c + d) and mv.grid.surface_id(c + d).contains("water"):
 			return "wet"
 	return ["rich", "sage", "gold"][clampi(int(noise(Vector2(c), 13.0, 5.0) * 3.0), 0, 2)]
+
+
+## 기댈 것(나무·소품·벽·바위·두 단 넘는 턱·물)이 바로 곁(1칸)에 있나 — 풀은 여기에 모이고, 트인 땅은 조용하다.
+## 걸어 오르는 한 단 언덕은 치지 않는다(바깥 맵 풀밭의 절반이 걸린다). 2칸까지 보아도 마찬가지로 거의 모두가 '곁'이 된다.
+func _sheltered(c: Vector2i) -> bool:
+	var h: int = mv.grid.height(c)
+	for y in range(-1, 2):
+		for x in range(-1, 2):
+			var n := c + Vector2i(x, y)
+			if not mv.grid.in_bounds(n):
+				continue
+			if mv.grid.has_flag(n, "wall") or absi(mv.grid.height(n) - h) > 1 or not mv.grid.object_at(n).is_empty() or mv.grid.surface_id(n).contains("water"):
+				return true
+			for p: Node3D in mv._props_at.get(n, []):
+				if String(p.get_meta("kit_layer", "stand")) == "stand":
+					return true
+	return false
 
 
 func _shaded(c: Vector2i) -> bool:
@@ -116,6 +134,10 @@ func build(busy: Dictionary) -> void:
 		var want := maxf(0.0, f - (EDGE - 0.08 if ink else EDGE) + (-0.22 if ash else 0.14 if wheat else 0.0)) * 7.0
 		if want <= 0.0:
 			continue
+		if ink and not wheat and not _sheltered(c):
+			want -= OPEN_EDGE * 7.0
+			if want <= 0.0:
+				continue
 		var n := int(want) + (1 if mv._rand(c, Vector2i(0, 43), 79) < want - floorf(want) else 0)
 		for i in mini(n, 3):
 			var r := _pick(c, i + 1)
@@ -140,7 +162,7 @@ func _fringe(c: Vector2i, key: String) -> void:
 		var at: Vector2 = Vector2(c) + Vector2(0.5, 0.5) + Vector2(d) * 0.46 + Vector2(-d.y, d.x) * (mv._rand(c, d, 157) - 0.5) * 0.7
 		_put("clump", "edge_%s%d" % [col, int(mv._rand(c, d, 163) * 3.0) % 3], c, at)
 	var r: float = mv._rand(c, Vector2i(7, 7), 167)
-	if r < (0.03 if ash else 0.14):
+	if r < (0.03 if ash else 0.14) and (wheat or r < 0.03 or _sheltered(c)):
 		_put("clump", "edge_%s%d" % [col, int(r * 100.0) % 3], c, Vector2(c) + Vector2(0.5, 0.5))
 	elif r > 0.985:
 		_put("clump", "twig_a" if r > 0.993 else "twig_b", c, Vector2(c) + Vector2(0.5, 0.5))
