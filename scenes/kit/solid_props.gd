@@ -1,17 +1,19 @@
 extends RefCounted
 ## 입체 소품(2026-12-28 — 사용자: 책장·침대·거울·종·창살이 평면이고 다 똑같다): 키트 그림 대신 그물로 세우는 물건.
-## Kit3D.make가 has(id)이면 이쪽으로 돌린다. 모양은 scenes/battle/furniture_mesh.gd·earth_mesh.gd·seat_mesh.gd의 함수(TABLE), 색·모양 갈래는 맵(theme)과 자리(seed)와 데이터 opts로 고른다.
+## Kit3D.make가 has(id)이면 이쪽으로 돌린다. 모양은 scenes/battle/furniture_mesh.gd·earth_mesh.gd·seat_mesh.gd·table_mesh.gd의 함수(TABLE), 색·모양 갈래는 맵(theme)과 자리(seed)와 데이터 opts로 고른다.
 ## 원점 = 물건 칸 가운데에서 남으로 0.3칸(키트 그림 발 자리와 같다).
 
-const Mesh3 := preload("res://scenes/battle/seat_mesh.gd")
+const Mesh3 := preload("res://scenes/battle/table_mesh.gd")
 const BODY := preload("res://scenes/battle/mover.gdshader")
 const INK := preload("res://scenes/battle/mover_ink.gdshader")
 const GLASS := preload("res://scenes/kit/mirror_glass.gdshader")
 const GLOW := preload("res://scenes/battle/mover_glow.gdshader")
 const SHADE := preload("res://scenes/battle/prop_shade.gdshader")
+const FLAME := preload("res://scenes/battle/candle_flame.gdshader")
 const TABLE := {"bed": "bed", "bunk_bed": "bunk", "bookshelf": "shelf", "bookshelf_tall": "shelf", "great_mirror": "mirror", "great_bell": "great_bell",
 	"temple_bell": "temple_bell", "statue_robed": "robed", "grave": "grave", "bars": "bars", "locked_door": "door", "house_door": "door", "roots": "roots",
-	"stairs_up": "steps_up", "stairs_down": "steps_down", "tree_foot": "tree_foot", "dug_hole": "dug_hole", "chair": "chair"}
+	"stairs_up": "steps_up", "stairs_down": "steps_down", "tree_foot": "tree_foot", "dug_hole": "dug_hole", "chair": "chair",
+	"stool": "stool", "tavern_table": "tavern_table", "round_table": "round_table", "table": "table", "long_table": "long_table", "inn_bar": "inn_bar"}
 
 static var on := false     # 먹선 화풍 3D 화면일 때만(map_view가 켠다)
 static var theme := ""     # 맵 art.wear
@@ -30,7 +32,7 @@ static func mat(k: String, fade := 1.0) -> ShaderMaterial:
 		k = "%s%d" % [k, roundi(fade * 10.0)]
 	if not _m.has(k):
 		var s := ShaderMaterial.new()
-		s.shader = {"m": BODY, "ink": INK, "glass": GLASS, "glow": GLOW, "shade": SHADE}[base]
+		s.shader = {"m": BODY, "ink": INK, "glass": GLASS, "glow": GLOW, "shade": SHADE, "food": BODY, "flame": FLAME}[base]
 		if k == "shade":
 			s.render_priority = 2  # 깔개(1) 위에
 		if k != base:
@@ -114,7 +116,7 @@ static func _ink_like(m: Material) -> bool:
 
 ## 몸통 재질이면 먹선까지 둘(비치는 물건은 같은 만큼 비치는 먹선)
 static func _with_ink(m: ShaderMaterial) -> Array:
-	if m.shader != BODY:
+	if m.shader != BODY or m == _m.get("food"):  # 상 위 음식은 먹선 없이
 		return [m]
 	var f: Variant = m.get_shader_parameter("fade")
 	return [m, mat("ink", 1.0 if f == null else float(f))]

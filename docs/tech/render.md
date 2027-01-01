@@ -267,3 +267,4 @@
 - 흙더미 외곽은 느린 물결 셋으로 흔든다. 빠른 물결 하나면 별 모양이 된다.
 - 밤·지하의 등불 가장자리는 night_x로 넓게 푼다. 밝기 점검은 지도 그림에서 세 색 모두 205를 넘는 점의 비율(1% 아래).
 - 입체 의자(2027-01-01): `seat_mesh.gd`(solid_props TABLE `chair`, opts `style` slat·spindle·panel, `cushion`). 깔개 위에 서는 낮은 가구는 카메라 쪽으로 `PULL` 0.55 당긴다(눕힌 판 밀기 0.45보다 앞). 바닥 그늘은 재질 키 `shade`(prop_shade.gdshader, `_shade(점들)`).
+- 입체 걸상·탁자·술청(2027-01-01): `table_mesh.gd`. 키 큰 가구는 `_near(y)`로 다리만 당긴다(통째로 당기면 앞에 선 사람을 가린다). 크기는 solid_rects.json과 8도트 안. 재질 키 `food`(먹선 없음 — `_food = true`로 그린 것)·`flame`.

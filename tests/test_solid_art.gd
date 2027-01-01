@@ -145,3 +145,32 @@ func test_chair_faces_and_stands_on_rugs() -> void:
 		n.free()
 	SolidProps.on = false
 	assert_eq(seen.size(), 6, "여섯 모양이 모두 다르다")
+
+
+## 입체 걸상·탁자·술청: 키트 그림과 같은 크기(겹침·상 위 물건 자리가 그 크기를 쓴다), 바닥 그늘, 다리는 깔개보다 앞, 상 위 음식은 합쳐도 먹선이 없다
+func test_tables_match_kit_size() -> void:
+	const Tables := preload("res://scenes/battle/table_mesh.gd")
+	const V := preload("res://scenes/battle/view3d.gd")
+	var rects: Dictionary = preload("res://scenes/battle/prop_order.gd").rects()
+	assert_true(Tables.LOW > 0.45 and Tables.new()._near(0.0) == Tables.LOW and Tables.new()._near(0.7) == 0.0, "다리만 당긴다")
+	SolidProps.on = true
+	for key: String in ["stool.base", "table.intact", "table.set", "long_table.empty", "long_table.set", "tavern_table.meal", "round_table.plain", "round_table.cloth", "inn_bar.straight"]:
+		var n: Node3D = SolidProps.make(key.get_slice(".", 0), key.get_slice(".", 1), {"seed": 2})
+		var box := Rect2()
+		var has := {}
+		for c: MeshInstance3D in n.get_children():
+			var m := c.material_override as ShaderMaterial
+			has[m.shader] = true
+			if m != SolidProps.mat("m"):
+				continue
+			for p: Vector3 in c.mesh.get_faces():
+				var q := Vector2(p.x * V.T, (p.z + c.position.z) * V.T * V.SIN_P - p.y * V.STEP_PX)
+				box = Rect2(q, Vector2.ZERO) if box == Rect2() else box.expand(q)
+		n.free()
+		assert_true(has.has(SolidProps.SHADE), key + " 그늘")
+		var r: Array = rects[key]
+		for d: Array in [[box.position.x, r[0]], [box.position.y, r[1]], [box.end.x, r[2]], [box.end.y, r[3]]]:
+			assert_true(absf(float(d[0]) - float(d[1])) <= 8.0, "%s 크기 %s ≠ %s" % [key, box, r])
+	assert_eq(SolidProps._with_ink(SolidProps.mat("food")).size(), 1, "음식은 먹선 없음")
+	assert_eq(SolidProps._with_ink(SolidProps.mat("m")).size(), 2, "몸통은 먹선")
+	SolidProps.on = false
