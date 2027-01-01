@@ -126,3 +126,22 @@ func test_cave_lid_never_hides_floor() -> void:
 						n += 1
 						assert_true(t["height"][y * w + x] <= t["height"][(y - 1) * w + x], "%s %s (%d, %d)" % [m["id"], f["id"], x, y])
 	assert_true(n > 100, "굴 남쪽 턱 %d칸" % n)
+
+
+## 입체 의자: 보는 쪽마다 모양이 다르고, 낮은 다리가 깔개에 묻히지 않게 눕힌 그림보다 더 당겨져 있고, 바닥 그늘이 있다
+func test_chair_faces_and_stands_on_rugs() -> void:
+	const Seat := preload("res://scenes/battle/seat_mesh.gd")
+	var push := FileAccess.get_file_as_string("res://scenes/kit/flat_push.gdshaderinc").get_slice("FLAT_PUSH = ", 1).to_float()
+	assert_true(push > 0.0 and Seat.PULL > push, "눕힌 그림보다 앞")
+	SolidProps.on = true
+	var seen := {}
+	for v: String in ["s", "n", "e", "w", "toppled", "broken"]:
+		var n: Node3D = SolidProps.make("chair", v, {"seed": 1})
+		var shade := false
+		for c: MeshInstance3D in n.get_children():
+			shade = shade or (c.material_override as ShaderMaterial).shader == SolidProps.SHADE
+		assert_true(shade, v + " 그늘")
+		seen[str((n.get_child(0) as MeshInstance3D).mesh.get_faces())] = v
+		n.free()
+	SolidProps.on = false
+	assert_eq(seen.size(), 6, "여섯 모양이 모두 다르다")

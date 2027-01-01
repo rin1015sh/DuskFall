@@ -266,3 +266,4 @@
 - 땅: surround_apron(맵 밖 이음 땅), soft_bank(한 단 차이의 풀·흙·눈 — 법선은 TILT만큼만 눕혀 검은 골을 막고, `crest_mask`가 마루 자리 그림을 만들어 map_light.banks → lighting["banks"] → pixel_outline `bank_tex`로 넘겨 선을 긋지 않는다), round_wall(`art.round_walls` [{oval, y1}] — 휜 돌단), hanging_rock(허공을 보는 남쪽 변의 바위 덩이), roof_floor(지붕 위 길).
 - 흙더미 외곽은 느린 물결 셋으로 흔든다. 빠른 물결 하나면 별 모양이 된다.
 - 밤·지하의 등불 가장자리는 night_x로 넓게 푼다. 밝기 점검은 지도 그림에서 세 색 모두 205를 넘는 점의 비율(1% 아래).
+- 입체 의자(2027-01-01): `seat_mesh.gd`(solid_props TABLE `chair`, opts `style` slat·spindle·panel, `cushion`). 깔개 위에 서는 낮은 가구는 카메라 쪽으로 `PULL` 0.55 당긴다(눕힌 판 밀기 0.45보다 앞). 바닥 그늘은 재질 키 `shade`(prop_shade.gdshader, `_shade(점들)`).
