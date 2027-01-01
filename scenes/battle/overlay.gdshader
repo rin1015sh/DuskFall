@@ -299,11 +299,12 @@ void fragment() {
 				body = mix(mud, wd * 0.7, steep * 0.8);
 				a = mix(m > 0.3 ? 0.9 : 0.5, 0.96, steep);
 			} else if (m < 1.75 + lap * 0.5) {
-				body = br > mix(0.36, 0.5, steep) ? foam : mix(body, foam, 0.3);
+				// 거품은 군데군데만, 물빛이 섞인 한 단 어두운 색으로 — 고른 흰 줄은 물을 종이처럼 오려 보이게 한다(2027-01-01)
+				body = br > mix(0.60, 0.66, steep) ? mix(body, foam, 0.55) : mix(body, foam, br > 0.5 ? 0.2 : 0.0);
 			} else if (m < 2.5 + lap) {
 				body *= 0.86;
-			} else if (m < 3.0 + lap && br > 0.55) {
-				body = mix(body, foam, 0.42);  // 뒤따르는 둘째 줄
+			} else if (m < 3.0 + lap && br > 0.64) {
+				body = mix(body, foam, 0.3);  // 뒤따르는 둘째 줄
 			}
 			if (water_still < 0.5) {  // 굳은 둥근 물결: 돌이 떨어진 자리에서 퍼진 밝은 마루 + 바로 안쪽 그늘
 				float rg = fract(distance(ps, still_at) * 1.5 + (vnoise(ps * 3.5) - 0.5) * 0.35);
