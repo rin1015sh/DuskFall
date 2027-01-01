@@ -19,6 +19,8 @@ const SHADE_LEN := 0.5  # 그늘 길이 / 높이
 const SEAT_Y := 0.46
 const BACK_Y := 1.12
 
+var _food := false  # true면 먹선 없는 재질로(table_mesh.gd _tri)
+
 
 ## v: s·n·e·w 보는 쪽 · toppled 넘어짐 · broken 부서짐. opts "style": slat 가로 살 · spindle 세로 살 · panel 통판, "cushion": 방석 색
 func chair(v: String, o: Dictionary) -> void:
@@ -67,7 +69,7 @@ func _chair_body(wood: Color, style: String, broken: bool, o: Dictionary) -> voi
 	box(Vector3(0, SEAT_Y - 0.045, 0), Vector3(hw - 0.01, 0.035, 0.18), wood * 0.66)  # 앉는 판 밑 테
 	box(Vector3(0, SEAT_Y + 0.01, 0.0), Vector3(hw + 0.03, 0.028, 0.225), wood * 1.5)
 	for x: float in [-0.08, 0.08]:  # 널 이음
-		box(Vector3(x, SEAT_Y + 0.036, 0.0), Vector3(0.008, 0.004, 0.2), wood * 0.95)
+		box(Vector3(x, SEAT_Y + 0.036, 0.0), Vector3(0.016, 0.004, 0.2), wood * 0.95)
 	if o.has("cushion"):
 		ball_sq(Vector3(0, SEAT_Y + 0.05, 0.01), Vector3(hw, 0.05, 0.19), _c(o["cushion"], Color.WHITE))
 	var z := func(y: float) -> float: return lerpf(-0.18, -0.27, (y - SEAT_Y) / (BACK_Y - SEAT_Y))
@@ -76,6 +78,7 @@ func _chair_body(wood: Color, style: String, broken: bool, o: Dictionary) -> voi
 		bar(Vector3(-hw, 0.9, z.call(0.9)), Vector3(hw * 0.5, 0.7, z.call(0.7)), 0.035, wood * 1.2)
 		return
 	box(Vector3(0, BACK_Y - 0.06, z.call(BACK_Y - 0.06)), Vector3(hw + 0.03, 0.065, 0.032), wood * 1.3)  # 머리 가로대
+	_food = true  # 살 사이는 몇 도트뿐이라 먹선까지 두르면 검게 뭉친다
 	match style:
 		"slat":
 			for y: float in [0.68, 0.86]:
@@ -86,6 +89,7 @@ func _chair_body(wood: Color, style: String, broken: bool, o: Dictionary) -> voi
 				bar(Vector3(x, SEAT_Y, -0.18), Vector3(x, BACK_Y - 0.1, z.call(BACK_Y - 0.1)), 0.02, wood * 1.15)
 		_:
 			_back_panel(hw - 0.03, wood, z)
+	_food = false
 
 
 func _back_panel(hw: float, wood: Color, z: Callable) -> void:

@@ -14,7 +14,6 @@ const GREEN := Color(0.34, 0.5, 0.16)
 const APPLE := Color(0.75, 0.16, 0.1)
 
 var _low := false
-var _food := false
 
 
 func _tri(key: String, a: Vector3, b: Vector3, c: Vector3, hint: Vector3, ca: Color, cb: Color, cc: Color, ua := Vector2.ZERO, ub := Vector2.ZERO, uc := Vector2.ZERO) -> void:
@@ -31,6 +30,23 @@ func _tri(key: String, a: Vector3, b: Vector3, c: Vector3, hint: Vector3, ca: Co
 		b += inv * _pull(_near((xf * b).y))
 		c += inv * _pull(_near((xf * c).y))
 	super(key, a, b, c, hint, ca, cb, cc, ua, ub, uc)
+
+
+## 둥근 것은 반 마디 돌려 놓는다 — 꼭짓점이 맨 위·맨 옆에 오면 윤곽에서 도트 하나가 톡 튀어나온다
+func lathe(key: String, base: Vector3, prof: Array, n: int, col := Color.WHITE, squash := 1.0) -> void:
+	var was := xf
+	xf = was * Transform3D(Basis(), base) * Transform3D(Basis(Vector3.UP, PI / n), Vector3.ZERO)
+	super(key, Vector3.ZERO, prof, n, col, squash)
+	xf = was
+
+
+## 윗면도 옆면과 같은 마디 수·각도로(어긋나면 테가 들쭉날쭉하다)
+func disc_flat(c: Vector3, r: float, col: Color) -> void:
+	var n := 20 if r > 0.3 else 12
+	for i in n:
+		var a := TAU * (i + 0.5) / n
+		var b := TAU * (i + 1.5) / n
+		_tri("m", c, c + Vector3(cos(a), 0, sin(a)) * r, c + Vector3(cos(b), 0, sin(b)) * r, Vector3.UP, col, col, col)
 
 
 func _near(y: float) -> float:
@@ -105,12 +121,12 @@ func tavern_table(v: String, _o: Dictionary) -> void:
 		_plate(Vector3(-0.24, 0.8, 0.06), 0.15)
 		_ham(Vector3(-0.24, 0.83, 0.06))
 		_loaf(Vector3(0.24, 0.8, 0.14), 0.13)
-		_cheese(Vector3(0.2, 0.8, -0.2))
+		_cheese(Vector3(0.22, 0.8, -0.14))
 		_mug(Vector3(-0.06, 0.8, 0.3), true)
 		if v == "candle":
 			_candle(Vector3(0.0, 0.8, -0.06))
 		else:
-			_mug(Vector3(-0.08, 0.8, -0.3), true)
+			_mug(Vector3(-0.08, 0.8, -0.2), true)
 	_ground(0.32, _round_pts(0.26, 0.52, 0.8))
 
 
@@ -151,7 +167,7 @@ func _pedestal(z: float, r: float, h: float, wood: Color) -> void:
 	disc_flat(Vector3(0, h + 0.003, 0), r - 0.045, wood * 1.55)
 	for x: float in [-0.34, 0.0, 0.36]:  # 널 이음
 		var l := sqrt(maxf(0.0, pow(r - 0.05, 2) - pow(x * r * 1.6, 2)))
-		_quad1("m", Vector3(x * r * 1.6 - 0.008, h + 0.006, -l), Vector3(x * r * 1.6 + 0.008, h + 0.006, -l), Vector3(x * r * 1.6 + 0.008, h + 0.006, l), Vector3(x * r * 1.6 - 0.008, h + 0.006, l), Vector3.UP, wood * 1.15)
+		_quad1("m", Vector3(x * r * 1.6 - 0.016, h + 0.006, -l), Vector3(x * r * 1.6 + 0.016, h + 0.006, -l), Vector3(x * r * 1.6 + 0.016, h + 0.006, l), Vector3(x * r * 1.6 - 0.016, h + 0.006, l), Vector3.UP, wood * 1.15)
 
 
 # ── 네모 탁자 ──────────────────────────────────────
@@ -192,7 +208,7 @@ func _top(hw: float, hd: float, h: float, wood: Color) -> void:
 		var k: float = [1.5, 1.38, 1.56, 1.44][i]
 		box(Vector3(0, h - 0.04, -hd + w * (i + 0.5)), Vector3(hw, 0.04, w * 0.5), wood * k)
 		if i > 0:
-			box(Vector3(0, h + 0.001, -hd + w * i), Vector3(hw, 0.003, 0.012), wood * 0.85)
+			box(Vector3(0, h + 0.001, -hd + w * i), Vector3(hw, 0.003, 0.02), wood * 1.0)
 	for s: float in [-1.0, 1.0]:
 		box(Vector3(s * (hw - 0.07), h + 0.002, 0), Vector3(0.05, 0.006, hd), wood * 1.3)
 
@@ -267,11 +283,14 @@ func _keg(p: Vector3, wood: Color) -> void:
 		box(p + Vector3(s * 0.13, 0.03, 0.02), Vector3(0.03, 0.03, 0.17), wood * 0.7)
 	xf = was * Transform3D(Basis(Vector3.RIGHT, PI * 0.5), p + Vector3(0, 0.24, -0.18))
 	lathe("m", Vector3.ZERO, [[0.17, 0.0], [0.2, 0.1], [0.2, 0.28], [0.17, 0.38]], 14, wood * 1.15)
+	var was_food := _food
+	_food = true  # 테와 마구리 안쪽에는 먹선을 두지 않는다(몇 도트 사이에 선이 끊겨 점으로 보인다)
 	for y: float in [0.05, 0.3]:
 		lathe("m", Vector3.ZERO, [[0.2, y], [0.205, y + 0.02], [0.2, y + 0.045]], 14, wood * 0.5)
 	xf = was
-	disc(p + Vector3(0, 0.24, 0.205), 0.155, 0.01, wood * 1.5, 14)
-	box(p + Vector3(0, 0.24, 0.22), Vector3(0.145, 0.012, 0.004), wood * 0.9)
+	disc(p + Vector3(0, 0.24, 0.205), 0.175, 0.012, wood * 0.6, 14)  # 마구리 테(통 속이 비어 보이지 않게 꽉 막는다)
+	disc(p + Vector3(0, 0.24, 0.222), 0.14, 0.01, wood * 1.55, 12)
+	_food = was_food
 	bar(p + Vector3(0, 0.15, 0.2), p + Vector3(0, 0.15, 0.3), 0.022, GOLD)
 	bar(p + Vector3(0, 0.15, 0.27), p + Vector3(0, 0.22, 0.27), 0.016, GOLD_L)
 
@@ -301,16 +320,20 @@ func _loaf(p: Vector3, r: float) -> void:
 
 
 func _cheese(p: Vector3) -> void:
-	_under(p, 0.11)
-	lathe("m", p, [[0.1, 0.01], [0.1, 0.09]], 10, CHEESE * 0.8)
-	disc_flat(p + Vector3(0, 0.092, 0), 0.1, CHEESE)
-	_tri("m", p + Vector3(0, 0.096, 0), p + Vector3(0.1, 0.096, 0.02), p + Vector3(0.04, 0.096, 0.1), Vector3.UP, CHEESE * 0.5, CHEESE * 0.5, CHEESE * 0.5)
+	_under(p, 0.13)
+	lathe("m", p, [[0.13, 0.01], [0.13, 0.08]], 12, CHEESE * 0.7)
+	disc_flat(p + Vector3(0, 0.08, 0), 0.13, CHEESE)
+	box(p + Vector3(0.05, 0.084, 0.05), Vector3(0.045, 0.004, 0.045), CHEESE * 0.5)  # 도려낸 쐐기
 
 
 func _mug(p: Vector3, full: bool) -> void:
 	_under(p, 0.085)
 	lathe("m", p, [[0.065, 0.0], [0.06, 0.16]], 8, PEWTER * 0.85)
-	disc_flat(p + Vector3(0, 0.162, 0), 0.062, CREAM * 1.25 if full else Color(0.08, 0.06, 0.05))
+	if full:
+		lathe("m", p, [[0.068, 0.15], [0.068, 0.2]], 8, CREAM * 1.6)
+		disc_flat(p + Vector3(0, 0.2, 0), 0.068, CREAM * 1.35)
+	else:
+		disc_flat(p + Vector3(0, 0.162, 0), 0.055, Color(0.08, 0.06, 0.05))
 	bar(p + Vector3(0.06, 0.05, 0), p + Vector3(0.11, 0.05, 0), 0.014, PEWTER * 0.7)
 	bar(p + Vector3(0.11, 0.05, 0), p + Vector3(0.11, 0.13, 0), 0.014, PEWTER * 0.7)
 

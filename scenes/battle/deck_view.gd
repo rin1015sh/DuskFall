@@ -38,6 +38,7 @@ func setup(v: Node3D, w: Dictionary) -> void:
 	_body = ShaderMaterial.new()
 	_body.shader = BODY
 	_ink.shader = preload("res://scenes/battle/mover_ink.gdshader")
+	_ink.render_priority = 3  # 먹선은 불투명한 것 뒤에(mover_ink.gdshader)
 	for d: Dictionary in v.art().get("decks", []):
 		var e := {"d": d, "segs": [], "nodes": []}
 		_decks.append(e)

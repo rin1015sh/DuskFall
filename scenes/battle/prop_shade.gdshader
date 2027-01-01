@@ -8,9 +8,11 @@ varying vec3 wpos;
 
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	// SNAP_V
 }
 
 void fragment() {
+	// SNAP_F
 	if (view_clipped(wpos, CAMERA_VISIBLE_LAYERS)) {
 		discard;
 	}

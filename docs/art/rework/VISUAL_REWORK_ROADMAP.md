@@ -1,6 +1,6 @@
 # 시각 리워크 로드맵 — 2027-01-01
 
-> **상태(2027-01-01)**: M0·M1·M2 끝([기록 1](log/M2_ground.md)·[기록 2](log/M2_ground_2.md)). M3는 N2(꽃·버섯) 끝([기록](log/M3_flowers.md)), P1은 의자([기록](log/M3_chair.md))와 걸상·탁자·술청([기록](log/M3_tables.md)) 끝. 나머지는 마일스톤마다 승인을 받고 시작한다. 번호(G1·P1…)는 [에셋 목록](ASSET_REWORK_LIST.md).
+> **상태(2027-01-01)**: M0·M1·M2 끝([기록 1](log/M2_ground.md)·[기록 2](log/M2_ground_2.md)). M3는 N2(꽃·버섯) 끝([기록](log/M3_flowers.md)), P1은 의자([기록](log/M3_chair.md))와 걸상·탁자·술청([기록](log/M3_tables.md)) 끝, 입체 소품 먹선 1도트([기록](log/M3_ink.md)). 나머지는 마일스톤마다 승인을 받고 시작한다. 번호(G1·P1…)는 [에셋 목록](ASSET_REWORK_LIST.md).
 
 ## 차례와 의존
 

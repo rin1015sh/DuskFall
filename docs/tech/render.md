@@ -268,3 +268,4 @@
 - 밤·지하의 등불 가장자리는 night_x로 넓게 푼다. 밝기 점검은 지도 그림에서 세 색 모두 205를 넘는 점의 비율(1% 아래).
 - 입체 의자(2027-01-01): `seat_mesh.gd`(solid_props TABLE `chair`, opts `style` slat·spindle·panel, `cushion`). 깔개 위에 서는 낮은 가구는 카메라 쪽으로 `PULL` 0.55 당긴다(눕힌 판 밀기 0.45보다 앞). 바닥 그늘은 재질 키 `shade`(prop_shade.gdshader, `_shade(점들)`).
 - 입체 걸상·탁자·술청(2027-01-01): `table_mesh.gd`. 키 큰 가구는 `_near(y)`로 다리만 당긴다(통째로 당기면 앞에 선 사람을 가린다). 크기는 solid_rects.json과 8도트 안. 재질 키 `food`(먹선 없음 — `_food = true`로 그린 것)·`flame`.
+- 입체 소품의 도트 맞춤·먹선(2027-01-01): `solid_props.snapped_shader`가 셰이더의 `// SNAP_V`·`// SNAP_F` 표식에 `dot_snap.gdshaderinc`를 붙이고, `_node`가 벌 수만큼 겹친 MultiMesh로 그린다(몸통 4, 먹선 4방향×4). 1도트 = 1화소면 1/4만(`set_dot` — pixel_view.sync). 먹선은 깊이를 남기지 않아(투명 단계, 우선순위 3) 화면 외곽선과 겹쳐 한 줄이 된다. `INK_BACK`보다 얕은 주름에는 선이 없다. 소품의 가는 줄은 1도트(1/32칸)보다 넓게 만든다. 맵 movers·배는 예전처럼 부풀린 껍질이다.

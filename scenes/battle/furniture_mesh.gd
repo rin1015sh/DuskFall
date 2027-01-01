@@ -553,7 +553,7 @@ func robed(v: String, o: Dictionary) -> void:
 	for i in 7:
 		var a := PI * (0.1 + 0.8 * i / 6.0)
 		var u := Vector3(cos(a), 0, sin(a) * 0.78)
-		bar(b + u * 0.315 + Vector3(0, 0.02, 0), b + u * 0.205 + Vector3(0, 0.7, 0), 0.012, st * 0.5)
+		bar(b + u * 0.315 + Vector3(0, 0.02, 0), b + u * 0.205 + Vector3(0, 0.7, 0), 0.02, st * 0.55)
 	var hd := b + Vector3(0, 1.4, 0.05 if not weep else 0.12)
 	ball_sq(hd, Vector3(0.17, 0.2, 0.17), st * 0.95)
 	_quad("m", hd + Vector3(-0.1, -0.12, 0.13), hd + Vector3(0.1, -0.12, 0.13), hd + Vector3(0.085, 0.1, 0.165), hd + Vector3(-0.085, 0.1, 0.165), Vector3(0, 0, 1), [st * 0.55, st * 0.55, st * 0.25, st * 0.25])  # 두건 속 그늘

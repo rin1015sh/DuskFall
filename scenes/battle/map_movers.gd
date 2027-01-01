@@ -40,6 +40,7 @@ func setup(v: Node3D, w: Dictionary) -> void:
 	_body.shader = BODY
 	_ink = ShaderMaterial.new()
 	_ink.shader = INK
+	_ink.render_priority = 3  # 먹선은 불투명한 것 뒤에(mover_ink.gdshader)
 	for d: Dictionary in v.map.get("movers", []):
 		_list.append({"d": d, "root": null, "parts": [], "speed": float(d.get("speed", 1.0)), "t": float(hash(d["cell"]) % 100) * 0.1, "show": bool(d.get("show", true))})
 	_sync()

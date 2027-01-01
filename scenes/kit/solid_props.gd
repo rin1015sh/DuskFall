@@ -20,6 +20,13 @@ static var theme := ""     # 맵 art.wear
 static var _m := {}
 static var _cache := {}    # [종류, 갈래, 맵 옷, 자리 난수 % KINDS, opts] → 그물(같은 것은 한 번만 짠다 — 맵 부르는 시간)
 const KINDS := 7
+const INK_BACK := 0.22  # 먹선을 몸통보다 이만큼 뒤에(세계 단위): 이보다 얕은 주름·장식에는 선이 안 생겨 뭉치지 않는다
+const INK_PRIO := 3  # 깔개(1)·그늘(2) 위, 효과·빛 판 아래
+const SNAP := 4       # 도트 격자에 맞추는 벌 수(dot_snap.gdshaderinc)
+const SNAP_INK := 16  # 먹선: 상하좌우 × 벌
+static var _sh := {}
+const GROUP := "dot_snap"
+static var _dot := 2  # 지금 1도트 = 화면 버퍼 몇 화소
 
 
 static func has(id: String) -> bool:
@@ -32,13 +39,67 @@ static func mat(k: String, fade := 1.0) -> ShaderMaterial:
 		k = "%s%d" % [k, roundi(fade * 10.0)]
 	if not _m.has(k):
 		var s := ShaderMaterial.new()
-		s.shader = {"m": BODY, "ink": INK, "glass": GLASS, "glow": GLOW, "shade": SHADE, "food": BODY, "flame": FLAME}[base]
+		s.shader = snapped_shader({"m": BODY, "ink": INK, "glass": GLASS, "glow": GLOW, "shade": SHADE, "food": BODY, "flame": FLAME}[base])
+		if base == "ink":
+			s.render_priority = INK_PRIO
 		if k == "shade":
 			s.render_priority = 2  # 깔개(1) 위에
 		if k != base:
 			s.set_shader_parameter("fade", roundi(fade * 10.0) * 0.1)
 		_m[k] = s
 	return _m[k]
+
+
+## 셰이더에 도트 맞춤을 붙인 사본(표식 "// SNAP_V"·"// SNAP_F"가 있는 것만)
+static func snapped_shader(src: Shader) -> Shader:
+	if not src.code.contains("// SNAP_V"):
+		return src
+	if not _sh.has(src):
+		var line := "1.0" if src == INK else "0.0"
+		var s := Shader.new()
+		s.code = src.code.replace("void vertex() {", "#include \"res://scenes/battle/dot_snap.gdshaderinc\"\nvarying flat int snap_id;\n\nvoid vertex() {") \
+			.replace("// SNAP_V", "snap_id = %s;\n\tvec4 vp = MODELVIEW_MATRIX * vec4(VERTEX, 1.0);\n\tvp.z -= %s;\n\tPOSITION = snap_pos(PROJECTION_MATRIX * vp, INSTANCE_ID, VIEWPORT_SIZE, %s);" % ["INSTANCE_ID / 4" if src == INK else "INSTANCE_ID", INK_BACK if src == INK else 0.0, line]) \
+			.replace("// SNAP_F", "if (!snap_mine(FRAGCOORD.xy, snap_id)) {\n\t\tdiscard;\n\t}") \
+			.replace("cull_front", "cull_disabled").replace("VERTEX += NORMAL * width;", "")
+		_sh[src] = s
+	return _sh[src]
+
+
+## 1도트의 화소 수가 바뀌면(확대 단계 — pixel_view.sync) 안 쓰는 벌을 끈다
+static func set_dot(px: int, tree: SceneTree) -> void:
+	if px == _dot:
+		return
+	_dot = px
+	for n: MultiMeshInstance3D in tree.get_nodes_in_group(GROUP):
+		var c := n.multimesh.instance_count
+		n.multimesh.visible_instance_count = c if px > 1 else c / 4
+
+
+## 그물 하나를 그리는 노드. 도트 맞춤 재질이면 벌 수만큼 겹친 MultiMesh(그리기 호출은 하나)
+static func _node(mesh: Mesh, m: ShaderMaterial) -> GeometryInstance3D:
+	var n := (SNAP_INK if _ink_like(m) else SNAP) if m.shader.code.contains("snap_id") else 0
+	var out: GeometryInstance3D
+	if n == 0:
+		out = MeshInstance3D.new()
+		(out as MeshInstance3D).mesh = mesh
+	else:
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = mesh
+		mm.instance_count = n
+		for i in n:
+			mm.set_instance_transform(i, Transform3D())
+		mm.visible_instance_count = n if _dot > 1 else n / 4
+		out = MultiMeshInstance3D.new()
+		(out as MultiMeshInstance3D).multimesh = mm
+		out.add_to_group(GROUP)
+	out.material_override = m
+	out.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return out
+
+
+static func mesh_of(n: Node) -> Mesh:
+	return (n as MultiMeshInstance3D).multimesh.mesh if n is MultiMeshInstance3D else (n as MeshInstance3D).mesh if n is MeshInstance3D else null
 
 
 static func make(id: String, v: String, opts: Dictionary) -> Node3D:
@@ -67,19 +128,10 @@ static func make(id: String, v: String, opts: Dictionary) -> Node3D:
 		_cache[key] = f.commit_all()
 	var ms: Dictionary = _cache[key]
 	for k: String in ms:
-		var mi := MeshInstance3D.new()
-		mi.mesh = ms[k]
-		mi.position.z = -0.3
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		mi.material_override = mat(k, fade)
-		out.add_child(mi)
-		if k == "m":
-			var ln := MeshInstance3D.new()
-			ln.mesh = ms[k]
-			ln.position.z = -0.3
-			ln.material_override = mat("ink", fade)
-			ln.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			out.add_child(ln)
+		for m: ShaderMaterial in _with_ink(mat(k, fade)):
+			var mi := _node(ms[k], m)
+			mi.position.z = -0.3
+			out.add_child(mi)
 	return out
 
 
@@ -91,32 +143,28 @@ static func merge(nodes: Array, into: Node3D, chunk := 10) -> void:
 			continue
 		var c := Vector2i(floori(n.position.x / chunk), floori(n.position.z / chunk))
 		for ch: Node in n.get_children():
-			if not (ch is MeshInstance3D) or _ink_like((ch as MeshInstance3D).material_override):
+			if not (ch is GeometryInstance3D) or _ink_like((ch as GeometryInstance3D).material_override):
 				continue
-			var key := [c, (ch as MeshInstance3D).material_override]
+			var key := [c, (ch as GeometryInstance3D).material_override]
 			if not g.has(key):
 				g[key] = SurfaceTool.new()
 				(g[key] as SurfaceTool).begin(Mesh.PRIMITIVE_TRIANGLES)
-			(g[key] as SurfaceTool).append_from((ch as MeshInstance3D).mesh, 0, n.transform * (ch as MeshInstance3D).transform)
+			(g[key] as SurfaceTool).append_from(mesh_of(ch), 0, n.transform * (ch as Node3D).transform)
 		for ch: Node in n.get_children():
 			ch.queue_free()
 	for key: Array in g:
 		var mesh := (g[key] as SurfaceTool).commit()
 		for m: ShaderMaterial in _with_ink(key[1]):
-			var mi := MeshInstance3D.new()
-			mi.mesh = mesh
-			mi.material_override = m
-			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			into.add_child(mi)
+			into.add_child(_node(mesh, m))
 
 
 static func _ink_like(m: Material) -> bool:
-	return (m as ShaderMaterial).shader == INK
+	return (m as ShaderMaterial).shader == snapped_shader(INK)
 
 
 ## 몸통 재질이면 먹선까지 둘(비치는 물건은 같은 만큼 비치는 먹선)
 static func _with_ink(m: ShaderMaterial) -> Array:
-	if m.shader != BODY or m == _m.get("food"):  # 상 위 음식은 먹선 없이
+	if m.shader != snapped_shader(BODY) or m == _m.get("food"):  # 상 위 음식은 먹선 없이
 		return [m]
 	var f: Variant = m.get_shader_parameter("fade")
 	return [m, mat("ink", 1.0 if f == null else float(f))]

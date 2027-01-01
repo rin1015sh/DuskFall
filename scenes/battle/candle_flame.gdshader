@@ -11,9 +11,11 @@ void vertex() {
 	float s = fract(sin(t * 12.9 + floor(wpos.x + 0.5) * 7.3 + floor(wpos.z) * 3.1) * 437.5);
 	VERTEX.x += (floor(s * 3.0) - 1.0) * 0.031 * UV.y;
 	VERTEX.y += (s - 0.5) * 0.06 * UV.y;
+	// SNAP_V
 }
 
 void fragment() {
+	// SNAP_F
 	if (view_clipped(wpos, CAMERA_VISIBLE_LAYERS)) {
 		discard;
 	}

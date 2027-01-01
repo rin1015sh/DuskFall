@@ -11,8 +11,8 @@ func _solid(id: String, v: String, opts: Dictionary) -> int:
 	var n: Node3D = SolidProps.make(id, v, opts)
 	var tris := 0
 	for c: Node in n.get_children():
-		if c is MeshInstance3D and c.mesh != null:
-			tris += (c.mesh as Mesh).get_faces().size() / 3
+		if SolidProps.mesh_of(c) != null:
+			tris += SolidProps.mesh_of(c).get_faces().size() / 3
 	n.free()
 	return tris
 
@@ -56,7 +56,7 @@ func test_door_stub_is_low() -> void:
 		var n: Node3D = SolidProps.make("locked_door", "closed", o)
 		var y := 0.0
 		for c: Node in n.get_children():
-			y = maxf(y, (c as MeshInstance3D).mesh.get_aabb().end.y)
+			y = maxf(y, SolidProps.mesh_of(c).get_aabb().end.y)
 		n.free()
 		return y
 	assert_true(top.call({"stub": true, "h": 0.32}) < 0.7, "밑동")
@@ -138,10 +138,10 @@ func test_chair_faces_and_stands_on_rugs() -> void:
 	for v: String in ["s", "n", "e", "w", "toppled", "broken"]:
 		var n: Node3D = SolidProps.make("chair", v, {"seed": 1})
 		var shade := false
-		for c: MeshInstance3D in n.get_children():
-			shade = shade or (c.material_override as ShaderMaterial).shader == SolidProps.SHADE
+		for c: GeometryInstance3D in n.get_children():
+			shade = shade or (c.material_override as ShaderMaterial).shader == SolidProps.snapped_shader(SolidProps.SHADE)
 		assert_true(shade, v + " 그늘")
-		seen[str((n.get_child(0) as MeshInstance3D).mesh.get_faces())] = v
+		seen[str(SolidProps.mesh_of(n.get_child(0)).get_faces())] = v
 		n.free()
 	SolidProps.on = false
 	assert_eq(seen.size(), 6, "여섯 모양이 모두 다르다")
@@ -158,19 +158,47 @@ func test_tables_match_kit_size() -> void:
 		var n: Node3D = SolidProps.make(key.get_slice(".", 0), key.get_slice(".", 1), {"seed": 2})
 		var box := Rect2()
 		var has := {}
-		for c: MeshInstance3D in n.get_children():
+		for c: GeometryInstance3D in n.get_children():
 			var m := c.material_override as ShaderMaterial
 			has[m.shader] = true
 			if m != SolidProps.mat("m"):
 				continue
-			for p: Vector3 in c.mesh.get_faces():
+			for p: Vector3 in SolidProps.mesh_of(c).get_faces():
 				var q := Vector2(p.x * V.T, (p.z + c.position.z) * V.T * V.SIN_P - p.y * V.STEP_PX)
 				box = Rect2(q, Vector2.ZERO) if box == Rect2() else box.expand(q)
 		n.free()
-		assert_true(has.has(SolidProps.SHADE), key + " 그늘")
+		assert_true(has.has(SolidProps.snapped_shader(SolidProps.SHADE)), key + " 그늘")
 		var r: Array = rects[key]
 		for d: Array in [[box.position.x, r[0]], [box.position.y, r[1]], [box.end.x, r[2]], [box.end.y, r[3]]]:
 			assert_true(absf(float(d[0]) - float(d[1])) <= 8.0, "%s 크기 %s ≠ %s" % [key, box, r])
 	assert_eq(SolidProps._with_ink(SolidProps.mat("food")).size(), 1, "음식은 먹선 없음")
 	assert_eq(SolidProps._with_ink(SolidProps.mat("m")).size(), 2, "몸통은 먹선")
 	SolidProps.on = false
+
+
+## 먹선(2027-01-01 사용자 — 둥근 테두리가 안 맞고 옅은 선이 겹친다): 몸통 벌 4·먹선 벌 16, 먹선은 깊이를 안 남기고(겹선 방지) 껍질로 부풀리지 않는다
+func test_ink_is_one_dot() -> void:
+	SolidProps.on = true
+	var n: Node3D = SolidProps.make("round_table", "plain", {"seed": 2})
+	var ink := SolidProps.mat("ink")
+	var count := {}
+	for c: Node in n.get_children():
+		if c is MultiMeshInstance3D:
+			count[(c as MultiMeshInstance3D).material_override] = (c as MultiMeshInstance3D).multimesh.instance_count
+	n.free()
+	SolidProps.on = false
+	assert_eq(count.get(SolidProps.mat("m"), 0), 4, "몸통 벌")
+	assert_eq(count.get(ink, 0), 16, "먹선 벌")
+	assert_true(ink.shader.code.contains("depth_draw_never") and ink.render_priority == SolidProps.INK_PRIO, "먹선 깊이")
+	assert_true(not ink.shader.code.contains("NORMAL * width") and not ink.shader.code.contains("SNAP_"), "먹선은 1도트 밀기")
+	for k: String in ["m", "shade", "flame"]:
+		assert_true(SolidProps.mat(k).shader.code.contains("snap_mine"), k + " 도트 맞춤")
+	# 1도트 = 1화소면 벌의 1/4만 그린다(멀리 볼 때의 부담)
+	var tree := Engine.get_main_loop() as SceneTree
+	SolidProps.set_dot(1, tree)
+	var far := SolidProps._node(BoxMesh.new(), ink) as MultiMeshInstance3D
+	assert_eq(far.multimesh.visible_instance_count, 4, "멀리")
+	tree.root.add_child(far)
+	SolidProps.set_dot(2, tree)
+	assert_eq(far.multimesh.visible_instance_count, 16, "가까이")
+	far.free()
