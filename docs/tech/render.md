@@ -204,7 +204,7 @@
 - `tex_dir`(assets/ink_tex — 없는 재질은 ruin_tex), `kit_dir`(assets/ink_kit — DungeonKit._sheet가 먼저 찾음, 없는 시트는 pixel_kit), `sun_k`(해 높이 배율 — 벽 그림자 길이), `patch_mul`(그늘 얼룩), `air_k`(뿌연 공기), `cast_*`(소품 그림자 색·진하기·길이), `kit_tone`.
 - 남북 용마루 지붕은 먹선일 때 조각이 세로로 서고 단이 박공 선을 따른다(building_roofs._slope).
 - 건물 덧붙이 building_dress.gd: 처마 무늬·장작·담쟁이, 반쯤 연 두 짝 문. 재질 폴더가 바뀐 맵만(on()). 규칙 칸은 그대로.
-- 들풀: map_meadow가 `kit_dir`의 meadow_kit.json(ink_meadow.png)을 쓴다. 풀 칸이 풀 아닌 바닥과 맞닿은 변에 낮은 풀 술(_fringe), 땅 경계는 ruin_terrain `tuft_edge`(세로 풀잎 모양 자르기 + 안쪽 그늘).
+- 들풀: map_meadow가 `kit_dir`의 meadow_kit.json(ink_meadow.png)을 쓴다. 꽃(bloom·flowers)과 버섯은 이름마다 변형 여섯(`_0`~`_5`, `_shape`가 자리로 고름 — 손으로 놓은 것은 `ALT`). 풀 칸이 풀 아닌 바닥과 맞닿은 변에 낮은 풀 술(_fringe), 땅 경계는 ruin_terrain `tuft_edge`(세로 풀잎 모양 자르기 + 안쪽 그늘).
 - 물: 아래 "물 (2026-12-27)". 얼음은 그대로.
 - 인형(doll_rig·doll.gdshader)은 마감이 건드리지 않는다(사용자 결정).
 - 캐릭터 가리기(2026-12-23, actor_mask.gd·actor_mask.gdshaderinc): 보이는 캐릭터 판 자리(x·z·반너비·발 높이, 최대 32)를 매 프레임 화면 셰이더에 넘긴다. 깊이로 되짚은 자리가 그 판 위면 캐릭터 도트 —

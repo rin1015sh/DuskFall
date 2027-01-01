@@ -17,6 +17,10 @@ const GROUPS := {
 const SWAP := {"grass_tall": "", "weeds": "", "flowers": ""}
 ## 유적 재질 위에서 겉도는 옛 바닥 판(회색 자갈 원반·흙 조각): 손으로 놓은 것도 묻힌 돌 무리로, 흙 조각은 셋에 하나만
 const STONY := {"gravel": 1.0, "road_patch": 0.34}
+## 손으로 놓은 꽃·버섯의 다른 그림(먹선, 2027-01-01 N2): 자리마다 변형 여섯 가운데 하나 [들풀 시트 이름 앞머리]
+const ALT := {"flowers": {"white": "white", "violet": "violet", "yellow": "yellow", "red": "red", "mixed_a": "mixed_a", "mixed_b": "mixed_b"},
+	"mushroom": {"cluster_a": "brown", "cluster_b": "brown", "cluster_c": "brown", "pale": "pale"}}
+const SHAPES := 6  # 변형 수(make_ink_ground WILD·BED·MUSH)
 const EDGE := 0.6  # 무리 문턱(높을수록 드묾)
 const OPEN_EDGE := 0.13  # 먹선: 트인 땅(길가·들 한가운데 — 나무·벽·바위·턱·물이 바로 곁에 없는 칸)의 문턱을 이만큼 올린다. 무리의 가운데만 남아 덩어리로 읽힌다(2027-01-01)
 
@@ -106,6 +110,13 @@ func swap(p: Dictionary, c: Vector2i) -> bool:
 	if not mv.grid.in_bounds(c):
 		return false
 	var id := String(p["id"])
+	var alt := String((ALT.get(id, {}) as Dictionary).get(String(p.get("v", "")), "")) if ink else ""
+	if alt != "" and not (bool(p.get("scatter", false)) and SWAP.has(id)):
+		# 칸 안에서 자리를 흩는다 — 맵 데이터가 같은 간격으로 놓아도 줄지어 보이지 않게
+		var q: Vector3 = mv._prop_pos(c, float(p.get("dx", 0.0)), float(p.get("dy", 0.0)))
+		var off := Vector2(mv._rand(c, Vector2i(3, 5), 109) - 0.5, mv._rand(c, Vector2i(3, 6), 113) - 0.8) * 0.64
+		_put(id, "%s_%d" % [alt, _shape(c, 5)], c, Vector2(q.x, q.z) + off)
+		return true
 	if not STONY.has(id) and not (bool(p.get("scatter", false)) and SWAP.has(id)):
 		return false
 	var at := Vector2(c) + Vector2(0.5 + float(p.get("dx", 0.0)), 0.5 + float(p.get("dy", 0.0)))
@@ -144,7 +155,14 @@ func build(busy: Dictionary) -> void:
 			_put(r[0], r[1], c, Vector2(c) + Vector2(mv._rand(c, Vector2i(i, 44), 83), mv._rand(c, Vector2i(i, 45), 89)) * 0.9 + Vector2(0.05, 0.05))
 
 
+## 변형 번호. 이웃 칸끼리 다른 번호가 되게 자리로 먼저 돌리고 난수로 흩는다.
+func _shape(c: Vector2i, salt: int) -> int:
+	return (c.x + c.y * 3 + int(mv._rand(c, Vector2i(salt, 48), 103) * 3.0)) % SHAPES
+
+
 func _put(id: String, v: String, c: Vector2i, at: Vector2) -> void:
+	if id == "bloom" and ink:
+		v = "%s_%d" % [v, _shape(c, int(at.x * 32.0))]
 	mv.decor_b._decor(dk, id, v, mv._rand(c, Vector2i(int(at.x * 32.0), 46), 97) < 0.5, Vector3(at.x, float(mv.grid.height(c)), at.y), mv._tint(c), true, true)
 
 

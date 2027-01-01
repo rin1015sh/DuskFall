@@ -31,6 +31,13 @@ func test_meadow_names() -> void:
 	for g: String in MapMeadow.GROUPS:
 		for r: Array in MapMeadow.GROUPS[g]:
 			assert_true((kit["assets"][r[0]]["variants"] as Dictionary).has(r[1]), "들풀 %s.%s" % [r[0], r[1]])
+	# 되풀이 막는 변형(2027-01-01 N2): 이름이 빠지면 첫 그림으로 조용히 되돌아가므로 여기서 잡는다
+	for k in MapMeadow.SHAPES:
+		for v: String in ["spike_violet", "spike_rose", "umbel_white", "umbel_gold", "daisy_white", "daisy_gold"]:
+			assert_true((kit["assets"]["bloom"]["variants"] as Dictionary).has("%s_%d" % [v, k]), "꽃 %s_%d" % [v, k])
+		for id: String in MapMeadow.ALT:
+			for v: String in MapMeadow.ALT[id].values():
+				assert_true((kit["assets"][id]["variants"] as Dictionary).has("%s_%d" % [v, k]), "%s %s_%d" % [id, v, k])
 	for c: String in ["g", "s", "d"]:
 		for i in 3:
 			assert_true((kit["assets"]["clump"]["variants"] as Dictionary).has("edge_%s%d" % [c, i]), "풀 술 " + c)
@@ -62,3 +69,11 @@ func test_dolls_untouched() -> void:
 	for l: String in ScreenLook.LOOKS:
 		for k: String in ScreenLook.LOOKS[l]:
 			assert_false(k.begins_with("doll"), "%s 마감에 인형 값이 없다" % l)
+
+
+## 들 버섯은 사람 무릎 아래(1칸 = 32도트, 사람 키 약 48도트): 갓까지 16도트를 넘지 않는다
+func test_mushrooms_are_small() -> void:
+	var kit: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/ink_kit/meadow_kit.json"))
+	for v: String in kit["assets"]["mushroom"]["variants"]:
+		var f: Array = kit["assets"]["mushroom"]["variants"][v]["frames"][0]
+		assert_true(float(f[5]) / 2.0 <= 16.0, "버섯 %s 키 %.0f도트" % [v, float(f[5]) / 2.0])

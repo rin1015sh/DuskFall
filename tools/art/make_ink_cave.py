@@ -151,12 +151,13 @@ def shroom(p, x, y, h, rw, cap, spots=None, seed=0):
             p.dot(cx + a * rw, cy + b * rh, spots)
 
 
-def mushrooms(w, h, fx, fy, seed, cap, parts, spots=None):
+def mushrooms(w, h, fx, fy, seed, cap, parts, spots=None, k=0.78):
+    """k: 칸 높이·폭에 대한 크기 — 들 버섯은 사람 무릎 아래(0.58), 굴의 빛버섯·독버섯은 조금 크게(0.78). 2027-01-01 전에는 1이라 허리까지 왔다."""
     p = Pic(w, h, seed)
-    p.shade(fx + 2, fy + 1, min(fx, w - fx) * 0.8, 3.5, 80)
-    m = min(fx, w - fx) - 2
+    p.shade(fx + 1, fy + 1, min(fx, w - fx) * 0.8 * k, 3.0 * k, 80)
+    m = (min(fx, w - fx) - 2) * k
     for i, (dx, hh, rw) in enumerate(parts):
-        shroom(p, fx + dx * m, fy + (i % 3) - 1, (fy - rw * m * 1.12) * hh * 0.9, rw * m, cap, spots, seed + i)
+        shroom(p, fx + dx * m, fy + (i % 3) - 1, (fy * k - rw * m * 1.12) * hh * 0.9, rw * m, cap, spots, seed + i)
     return p
 
 
@@ -184,9 +185,11 @@ JOBS = [
     ("stalactite", "cluster_b", lambda *z: stalactite(*z, 214, [(0.15, 0.7, 0.17), (0.4, 0.98, 0.24), (0.66, 0.55, 0.17), (0.86, 0.78, 0.17)])),
     ("stalactite", "dripping", lambda *z: stalactite(*z, 215, [(0.5, 1.0, 0.5), (0.2, 0.45, 0.24)], True)),
     ("column_natural", "a", lambda *z: column(*z, 221)), ("column_natural", "b", lambda *z: column(*z, 222)),
-    ("mushroom", "cluster_a", lambda *z: mushrooms(*z, 231, CAP, M3)), ("mushroom", "cluster_b", lambda *z: mushrooms(*z, 232, CAP, [(0.55, 0.85, 0.28), (-0.5, 0.6, 0.24), (-0.05, 1.0, 0.34)])),
-    ("mushroom", "cluster_c", lambda *z: mushrooms(*z, 233, CAP, [(-0.6, 0.7, 0.24), (0.1, 0.9, 0.28), (0.62, 0.65, 0.22), (-0.2, 0.5, 0.2)])),
-    ("mushroom", "big", lambda *z: mushrooms(*z, 234, CAP, [(-0.7, 0.4, 0.18), (0.72, 0.5, 0.2), (0.0, 1.0, 0.55)])), ("mushroom", "pale", lambda *z: mushrooms(*z, 235, PALE, M3)),
+    ("mushroom", "cluster_a", lambda *z: mushrooms(*z, 231, CAP, [(-0.15, 1.1, 0.36), (0.5, 0.62, 0.26), (0.95, 0.4, 0.18), (-0.8, 0.45, 0.2)], None, 0.6)),
+    ("mushroom", "cluster_b", lambda *z: mushrooms(*z, 232, CAP, [(0.35, 0.9, 0.34), (-0.35, 0.7, 0.28)], None, 0.6)),
+    ("mushroom", "cluster_c", lambda *z: mushrooms(*z, 233, CAP, [(-0.9, 0.5, 0.2), (-0.3, 0.8, 0.26), (0.25, 0.55, 0.2), (0.7, 0.95, 0.28), (1.15, 0.45, 0.18)], None, 0.62)),
+    ("mushroom", "big", lambda *z: mushrooms(*z, 234, CAP, [(0.0, 1.0, 0.5), (0.85, 0.42, 0.2), (-0.75, 0.3, 0.16), (1.2, 0.26, 0.14)], None, 0.72)),
+    ("mushroom", "pale", lambda *z: mushrooms(*z, 235, PALE, [(0.3, 1.1, 0.32), (-0.45, 0.85, 0.28), (0.9, 0.5, 0.2)], None, 0.6)),
     ("toadstool", "red_a", lambda *z: mushrooms(*z, 241, RED, M3, PALE[5])), ("toadstool", "red_b", lambda *z: mushrooms(*z, 242, RED, [(0.5, 0.7, 0.26), (-0.1, 1.0, 0.42)], PALE[5])),
     ("toadstool", "glow_a", lambda *z: mushrooms(*z, 243, GLOW_G, M3, GLOW_G[6])), ("toadstool", "glow_b", lambda *z: mushrooms(*z, 244, GLOW_G, [(-0.6, 0.7, 0.24), (0.55, 0.9, 0.28), (0.0, 1.0, 0.34)], GLOW_G[6])),
     ("toadstool", "glow_violet", lambda *z: mushrooms(*z, 245, GLOW_V, M3, GLOW_V[6])),

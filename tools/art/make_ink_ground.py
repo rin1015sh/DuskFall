@@ -18,6 +18,8 @@ GREEN = pal("#1d2816", "#2a391d", "#3b4f27", "#526a31", "#6d843d", "#8b9f4e", "#
 SAGE = pal("#222a1e", "#313d2a", "#455439", "#5d6d49", "#78885a", "#95a26f", "#b2ba89")
 STRAW = pal("#30261a", "#4a3a24", "#6a5531", "#8b7340", "#a88f54", "#c4ad6e", "#dcc98e")
 REED = pal("#2a2517", "#433a22", "#615531", "#807243", "#9d8e57", "#b9aa70", "#d0c38c")
+CAP = pal("#2c1a12", "#4a2d1c", "#6b4427", "#8c5e34", "#a87a47", "#c29a62", "#d8b985")  # make_ink_cave와 같은 버섯 색
+PALE = pal("#3a352b", "#5a5342", "#7d745c", "#9f957a", "#bdb396", "#d6cdb0", "#ebe4cb")
 WOOD = pal("#3a2618", "#6b4a2e", "#94704a", "#b8946a", "#d2b288")
 CHAR = pal("#0e0c0d", "#181516", "#231f20", "#302b2b", "#3f3838", "#514847", "#665b58")
 STONE = pal("#24241f", "#38382f", "#504f44", "#69675a", "#838071", "#9d9988", "#b7b29f")
@@ -81,17 +83,66 @@ ROSE = pal("#7c3a44", "#b8606a", "#dc9a96")
 RED = pal("#6e2119", "#b23c28", "#dd7148")
 
 
-def flowers(w, h, fx, fy, seed, cols, green=GREEN):
+def sprout(p, x, y, n, col, r, ln=(3, 6)):
+    """꽃 밑동의 잎 몇 장: 낮게 벌어진다. 세 단만(밑 그늘·몸·끝)."""
+    for i in range(n):
+        u = (i + 0.5) / n * 2 - 1 + r.normal(0, 0.15)
+        k = int(r.integers(*ln))
+        for j in range(k):
+            p.dot(round(x + u * (0.6 + j * 0.75)), round(y - j * (0.95 - 0.35 * abs(u))), col[1 if j == 0 else 3 if j < k - 1 else 4])
+
+
+def posy(p, x, y, h, kind, cols, r, green=SAGE, rich=False):
+    """꽃 한 포기. kind: round(들꽃) · spike(이삭꽃) · umbel(우산꽃) · bud(덜 핀 것)"""
+    sprout(p, x, y, int(r.integers(3, 6)), green, r)
+    lean = r.uniform(-0.22, 0.22)
+    for j in range(int(h)):
+        p.dot(round(x + lean * j), round(y - j), green[2 if j < h * 0.5 else 3])
+    tx, ty = round(x + lean * h), round(y - h)
+    lo, mid, hi = cols
+    if kind == "spike":
+        n = int(np.clip(h * 0.45, 3, 7))
+        for j in range(n):
+            for d in (-1, 0, 1):
+                if d == 0 or 0 < j < n - 1:
+                    p.dot(tx + d, ty + j, hi if d < 0 and j < n - 2 else mid if d <= 0 else lo)
+    elif kind == "umbel":
+        w = 2 if h < 9 else 3
+        for d in range(-w, w + 1):
+            p.dot(tx + d, ty + (abs(d) == w), mid)
+            if abs(d) < w:
+                p.dot(tx + d, ty - 1, mid if cols is WHITE else hi)
+            if abs(d) < w and d % 2:
+                p.dot(tx + d, ty + 1, lo)
+    elif kind == "bud":
+        p.dot(tx, ty, mid), p.dot(tx, ty + 1, lo)
+    else:
+        bloom(p, tx, ty, cols, rich or h > 6)
+        if rich and h > 6:  # 정원 꽃: 꽃잎 하나씩 더 — 둥근 다섯 도트 꽃
+            for ox, oy, k in ((-2, 0, mid), (2, 0, lo), (0, -2, mid), (0, 2, lo)):
+                p.dot(tx + ox, ty + oy, k)
+
+
+def drift(w, h, fx, fy, seed, kind, cols, n, wide, tall, green=SAGE, rich=False):
+    """꽃 무리: 크고 작은 포기가 고르지 않게 모인다. 키는 가운데가 크고 가장자리로 낮아지며, 셋에 하나는 덜 핀 것."""
     p = Pic(w, h, seed)
     r = p.r
-    pts = sorted(((r.uniform(-1, 1), r.uniform(-1, 1)) for _ in range(9)), key=lambda q: q[1])
-    for i, (u, v) in enumerate(pts):
-        x, y = fx + u * (w * 0.5 - 9) * 0.8, fy + v * 3
-        tuft(p, x, y, 6, 4, green, 0.8, 1.5)
-        for _ in range(2):
-            x1, y1 = blade(p, x, y, r.normal(0, 0.25), max(4, min(13, y - 3)) * r.uniform(0.65, 1.0), r.normal(0, 0.2), green, 0.6)
-            bloom(p, round(x1), round(y1), cols[i % len(cols)], r.random() < 0.6)
+    pts = []
+    for i in range(n):
+        for _ in range(30):  # 꽃머리가 한 덩이로 뭉치지 않게 서로 4도트 넘게
+            u, v = r.normal(0, 0.5), r.uniform(-1, 1)
+            q = (fx + np.clip(u, -1, 1) * wide, fy + v * min(3.0, wide * 0.3), tall * (1 - 0.45 * min(1, abs(u))) * r.uniform(0.6, 1.0))
+            if all(abs(q[0] - o[0]) > 4 or abs((q[1] - q[2]) - (o[1] - o[2])) > 4 for o in pts):
+                break
+        pts.append(q)
+    for i, (x, y, t) in enumerate(sorted(pts, key=lambda q: q[1])):
+        small = n > 2 and i % (4 if rich else 3) == 1
+        posy(p, x, y, max(3, t * (0.6 if small else 1)), "bud" if small and kind == "round" else kind, cols[i % len(cols)], r, green, rich)
     return p
+
+
+def flowers(w, h, fx, fy, seed, cols, green=GREEN):
+    return drift(w, h, fx, fy, seed, "round", cols, 11, min(fx, w - fx) - 5, fy - 4, green, True)
 
 
 def grass(w, h, fx, fy, seed, col, n=3, seeds=False):
@@ -381,6 +432,31 @@ def m_flower(cols, h, n, s, low=False, green=SAGE):
     return p, 17, h + 5
 
 
+# 무리 모양 [포기 수, 반폭, 키 배율]. 들꽃은 성글게, 정원 꽃(손으로 놓은 flowers)은 빽빽하게
+WILD = ((2, 3, 1.0), (4, 7, 0.9), (7, 12, 1.0), (10, 21, 0.8), (5, 9, 1.15), (6, 17, 0.9))
+BED = ((6, 7, 1.0), (9, 11, 1.1), (13, 17, 0.9), (16, 23, 0.85), (10, 14, 1.2), (8, 18, 1.0))
+
+
+def m_vary(name, kind, cols, tall, green, s, rich=False):
+    out = {}
+    for i, (n, wide, t) in enumerate(BED if rich else WILD):
+        p = drift(wide * 2 + 16, tall + 14, wide + 8, tall + 8, s + i, kind, cols, n, wide, tall * t, green, rich)
+        out["%s_%d" % (name, i)] = (p, wide + 8, tall + 8)
+    return out
+
+
+# 버섯 무리 [(자리 x, y), 키, 갓 반지름] — 사람 발목~무릎(도트 4~11). 홑것·어미와 새끼·흩어진 것·촘촘한 것
+MUSH = [[(0, 0, 7, 4)], [(-2, 0, 10, 5), (6, 1, 4, 2.5)], [(-8, 0, 5, 3), (-1, -2, 8, 4), (5, 2, 4, 2.2), (11, -1, 6, 3)], [(-4, 1, 4, 2.4), (0, -1, 6, 3), (4, 1, 3, 2), (-9, -1, 3, 2), (9, 0, 5, 2.6)], [(-3, 0, 7, 3.5), (4, 1, 6, 3.5)], [(0, 0, 4, 3), (-7, 1, 3, 2), (7, -2, 3, 2.2)]]
+
+
+def m_mush(cap, parts, s):
+    from make_ink_cave import shroom
+    p = Pic(38, 26, s)
+    for i, (x, y, h, rw) in enumerate(sorted(parts, key=lambda q: q[1])):
+        shroom(p, 18 + x, 20 + y, h, rw, cap, None, s + i)
+    return p, 18, 20
+
+
 def m_edge(col, w, h, s):
     """땅 경계 풀 술: 낮고 넓게 — 아래로 늘어진 잎이 흙을 덮는다."""
     p = Pic(w + 10, h + 9, s)
@@ -404,7 +480,7 @@ def m_twig(s):
 
 
 def meadow():
-    a = {"clump": {}, "bloom": {}, "stones": {}}
+    a = {"clump": {}, "bloom": {}, "stones": {}, "flowers": {}, "mushroom": {}}
     c, b, s = a["clump"], a["bloom"], a["stones"]
     c["fan_a"], c["fan_b"] = m_tuft(GREEN, 13, 13, 1), m_tuft(SAGE, 11, 11, 2)
     c["arch_a"], c["arch_b"], c["arch_dry"] = m_tuft(GREEN, 14, 13, 3, 0.8, 1.2), m_tuft(SAGE, 12, 11, 4, 0.8, 1.2), m_tuft(STRAW, 12, 12, 5, 0.8, 1.2)
@@ -420,10 +496,21 @@ def meadow():
     b["spike_violet"], b["spike_rose"] = m_flower(VIOL, 18, 5, 51), m_flower(ROSE, 16, 4, 52)
     b["umbel_white"], b["umbel_gold"] = m_flower(WHITE, 17, 5, 53), m_flower(YELL, 15, 5, 54)
     b["daisy_white"], b["daisy_gold"] = m_flower(WHITE, 8, 6, 55, True, GREEN), m_flower(YELL, 8, 5, 56, True, GREEN)
+    # 같은 그림이 되풀이되지 않게(2027-01-01 N2): 이름마다 크기와 퍼짐이 다른 무리 여섯을 더한다. 고르는 쪽은 map_meadow._vary
+    for k, (name, kind, col, tall, green) in enumerate((("spike_violet", "spike", VIOL, 15, SAGE), ("spike_rose", "spike", ROSE, 14, SAGE), ("umbel_white", "umbel", WHITE, 14, SAGE),
+            ("umbel_gold", "umbel", YELL, 13, SAGE), ("daisy_white", "round", WHITE, 7, GREEN), ("daisy_gold", "round", YELL, 7, GREEN))):
+        b.update(m_vary(name, kind, [col], tall, green, 300 + k * 10))
+    f = a["flowers"] = {}
+    for k, (name, cols) in enumerate((("white", [WHITE]), ("violet", [VIOL]), ("yellow", [YELL]), ("red", [RED]), ("mixed_a", [WHITE, VIOL, YELL]), ("mixed_b", [YELL, WHITE, ROSE]))):
+        f.update(m_vary(name, "round", cols, 11, GREEN, 400 + k * 10, True))
+    m = a["mushroom"] = {}
+    for k, (name, cap) in enumerate((("brown", CAP), ("pale", PALE))):
+        for i, parts in enumerate(MUSH):
+            m["%s_%d" % (name, i)] = m_mush(cap, parts, 500 + k * 20 + i)
     s["a"], s["b"] = m_stones(61, [(3, 8), (-9, 4), (11, 3)]), m_stones(62, [(-4, 6), (6, 5)])
     s["c"], s["d"] = m_stones(63, [(-6, 7), (6, 8), (-14, 3), (0, 3)]), m_stones(64, [(0, 5), (7, 3)])
     W, x, y, rowh = 512, 2, 2, 0
-    sheet = np.zeros((512, W, 4), np.uint8)
+    sheet = np.zeros((2048, W, 4), np.uint8)
     kit = {"px_per_tile": 64, "depth_k": 0.72, "assets": {}}
     for aid, vs in a.items():
         out = {}
