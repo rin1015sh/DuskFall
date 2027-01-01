@@ -10,6 +10,7 @@
 
 | 영역 | 상태 | 비고 |
 | --- | --- | --- |
+| **시각 리워크: 진단·설계** | 분석 끝 2027-01-01, 승인 기다림 | 그래픽은 아직 안 바꿈. [진단](art/rework/VISUAL_AUDIT.md)·[가이드(제안)](art/rework/ART_DIRECTION_GUIDE.md)·[에셋 목록](art/rework/ASSET_REWORK_LIST.md)·[로드맵](art/rework/VISUAL_REWORK_ROADMAP.md)·[검수표](art/rework/VISUAL_QA_CHECKLIST.md). 정할 것: 첫 묶음(M1 + 풀·흙·단차 선), 어두운 적의 옷 색, 몬스터 도트 밀도 |
 | **붙박이 물건 떨림 없애기(등잔·돌더미·촛대 몸체)** | 완료 2026-12-29 | [DEVLOG](DEVLOG.md). 불꽃·빛·물·연기만 움직인다 |
 | **첫 꿈의 노인: 빈칸으로 나오던 대답·정원 배경·대사** | 완료 2026-12-29 | [DEVLOG](DEVLOG.md). 원화가 오면 배경은 저절로 바뀐다 |
 | **감방 대화가 선 자리·한 일을 따름 · 창살 너머 대화 · 오빈·젠트 대화 · 야영 안내** | 완료 2026-12-29 | [DEVLOG](DEVLOG.md). 다른 맵의 대사도 같은 눈으로 훑을 차례 |
