@@ -1,6 +1,6 @@
 # 에셋 리워크 목록 (제안) — 2027-01-01
 
-> 끝난 것: **G1·G2·G3**(2027-01-01, [기록](log/M2_ground.md)). 나머지는 아직 고치지 않았다. 번호는 [로드맵](VISUAL_REWORK_ROADMAP.md)과 [검수표](VISUAL_QA_CHECKLIST.md)에서 그대로 쓴다.
+> 끝난 것: **G1~G6**(2027-01-01, [기록 1](log/M2_ground.md)·[기록 2](log/M2_ground_2.md)). 나머지는 아직 고치지 않았다. 번호는 [로드맵](VISUAL_REWORK_ROADMAP.md)과 [검수표](VISUAL_QA_CHECKLIST.md)에서 그대로 쓴다.
 > P0 = 전체 통일성을 해침, P1 = 화면 완성도를 크게 떨어뜨림, P2 = 개별 품질, P3 = 마무리.
 > 파일 이름·경로·시트 칸·발 자리·충돌 상자는 바꾸지 않는다. 시트는 도구로 굽기 때문에 고치는 곳은 대개 `tools/art/*.py`다.
 
