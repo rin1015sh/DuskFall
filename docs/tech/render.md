@@ -263,6 +263,6 @@
 - 맵 `movers`의 `{"kind": "grand", "fn": <함수>, "cell": [x, y](소수 가능), "y", "facade"}`가 monument_mesh의 함수를 부른다. 움직이지 않는 큰 구조물도 여기 둔다. 규칙 칸(막힘)은 맵 `flags`로 따로.
 - 입체 소품 scenes/kit/solid_props.gd: TABLE의 소품 id는 키트 그림 대신 그물로 선다. 꼴은 자리 난수·맵 `art.wear`·데이터 opts(size·style·col). `alpha`는 점묘로 비친다(fade). 벽을 걷어 볼 때 문은 같은 opts에 `stub`을 붙여 밑동만 세운다(prop_order._stub).
 - 문 방향·틈은 map_surfaces.solid_fit이 양옆 벽(굴 바위 포함)을 보고 정한다.
-- 땅: surround_apron(맵 밖 이음 땅), soft_bank(한 단 차이의 풀·흙·눈), round_wall(`art.round_walls` [{oval, y1}] — 휜 돌단), hanging_rock(허공을 보는 남쪽 변의 바위 덩이), roof_floor(지붕 위 길).
+- 땅: surround_apron(맵 밖 이음 땅), soft_bank(한 단 차이의 풀·흙·눈 — 법선은 TILT만큼만 눕혀 검은 골을 막고, `crest_mask`가 마루 자리 그림을 만들어 map_light.banks → lighting["banks"] → pixel_outline `bank_tex`로 넘겨 선을 긋지 않는다), round_wall(`art.round_walls` [{oval, y1}] — 휜 돌단), hanging_rock(허공을 보는 남쪽 변의 바위 덩이), roof_floor(지붕 위 길).
 - 흙더미 외곽은 느린 물결 셋으로 흔든다. 빠른 물결 하나면 별 모양이 된다.
 - 밤·지하의 등불 가장자리는 night_x로 넓게 푼다. 밝기 점검은 지도 그림에서 세 색 모두 205를 넘는 점의 비율(1% 아래).

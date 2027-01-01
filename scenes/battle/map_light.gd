@@ -6,8 +6,10 @@ const LIGHT_RES := 4
 static var sun_k := 1.0  # 화면 마감의 해 높이 배율(screen_look — 클수록 벽 그림자가 짧다)
 const SUN_TAN := 0.72  # 해질녘 낮은 해(2026-11-30 — 0.9에서 낮춤, 그림자가 더 길게)
 const LightField := preload("res://scenes/battle/light_field.gd")
+const SoftBank := preload("res://scenes/battle/soft_bank.gd")
 const TerrainNatural := preload("res://scenes/battle/terrain_natural.gd")  # 해 방향(SUN)
 
+var banks := {}  # 흙둔덕 마루 자리 그림(soft_bank.crest_mask — 외곽선이 읽는다)
 var mv: MapView3D
 
 
@@ -118,6 +120,7 @@ func update_skip_maps(cells: Vector2i, base: float, lit: Dictionary, fresh: bool
 
 ## 드리운 그림자 그림(L8, 1 없음 → 0 짙음): 맵 안 바닥 화소마다 해 쪽(TerrainNatural.SUN)으로 거슬러 가며 해를 가리는 더 높은 칸(벽 윗면·높은 땅)
 func _build_shadows(org: Vector2, iw: int, ih: int) -> Image:
+	banks = SoftBank.crest_mask(mv.ruin_t, mv.grid.size) if mv.ruin_t != null else {}  # 높이가 바뀌면 함께 다시
 	var img := Image.create(iw, ih, false, Image.FORMAT_L8)
 	img.fill(Color(1, 1, 1))
 	var dir := Vector2(TerrainNatural.SUN.x, TerrainNatural.SUN.z).normalized()  # 해 쪽

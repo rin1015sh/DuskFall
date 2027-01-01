@@ -42,7 +42,7 @@ def points(seed, dx, dy, jit=0.9):
 
 # ── 땅 ─────────────────────────────────────
 
-BLADES = [  # 풀 다발 도장: (dx, dy, 단계 차) — 밑동 어둡게, 끝 밝게
+BLADES = [  # 벽·돌 틈에 돋는 풀(grow) 도장 — 바닥 풀밭은 아래 TUFTS: (dx, dy, 단계 차) — 밑동 어둡게, 끝 밝게
     [(-2, 0, -1), (-1, 0, -1), (0, 0, -1), (1, 0, -1), (-2, -1, 0), (0, -1, 0), (1, -1, 0), (-3, -2, 1), (0, -2, 0), (2, -2, 1), (0, -3, 1)],
     [(-1, 0, -1), (0, 0, -1), (1, 0, -1), (-1, -1, 0), (1, -1, 0), (-2, -2, 1), (1, -2, 0), (2, -3, 1)],
     [(0, 0, -1), (1, 0, -1), (0, -1, 0), (-1, -2, 1), (2, -1, 0), (3, -2, 1)],
@@ -54,38 +54,89 @@ BLADES = [  # 풀 다발 도장: (dx, dy, 단계 차) — 밑동 어둡게, 끝 
 ]
 
 
-def turf(seed, cuts, dx=6, dy=4, base=2, amp=1):
-    """풀밭: 넓은 얼룩(단계 바탕) 위에 다발을 빈틈없이."""
-    tone = blobs(seed, 5, cuts, rough=7.0) + base
-    fine = warp(fbm(20, seed + 3), seed + 4, 4.0)
-    tone = tone + (fine > 0.72).astype(int) - (fine < 0.3).astype(int)
+def half(p):
+    """색표 이웃 단계 사이에 반 단을 끼운다(0, 0.5, 1 …) — 조용한 자리의 결은 반 단 차이로만."""
+    p = np.asarray(p, float)
+    o = np.zeros((len(p) * 2 - 1, 3))
+    o[::2] = p
+    o[1::2] = (p[1:] + p[:-1]) / 2
+    return np.round(o).astype(np.uint8)
+
+
+TUFTS = [  # 풀 다발 도장: (dx, dy, 단계 차) — 밑동 어둡게, 끝 밝게. 잎은 늘 이어진다(외톨이 도트 금지 — 2027-01-01 시각 리워크 G1)
+    [(-1, 0, -1), (0, 0, -1), (1, 0, -1), (2, 0, -1), (-1, -1, 0), (0, -1, 0), (1, -1, 0), (2, -1, 0), (-2, -2, 1), (-2, -1, 1), (0, -2, 0), (0, -3, 1), (0, -4, 1), (2, -2, 1), (2, -3, 1)],
+    [(-2, 0, -1), (-1, 0, -1), (0, 0, -1), (1, 0, -1), (-2, -1, 0), (-1, -1, 0), (0, -1, 0), (1, -1, 0), (-2, -2, 0), (-3, -3, 1), (-3, -2, 1), (0, -2, 1), (0, -3, 1), (1, -2, 0)],
+    [(-1, 0, -1), (0, 0, -1), (1, 0, -1), (-1, -1, 0), (0, -1, 0), (1, -1, 0), (1, -2, 1), (2, -2, 1), (2, -3, 1), (-1, -2, 1), (-1, -3, 1)],
+    [(-1, 0, -1), (0, 0, -1), (1, 0, -1), (-1, -1, 0), (0, -1, 0), (1, -1, 0), (0, -2, 1), (0, -3, 1)],
+]
+
+
+def turf(seed, cuts, quiet=0.5):
+    """풀밭(반 단 레벨 — half 색표로 칠한다): 넓은 얼룩 → 중간 얼룩(반 단) → 다발. 다발은 빈틈없이 덮되, 몇 칸 크기의 조용한 자리(quiet 아래)는 반 단 차이로만."""
+    tone = blobs(seed, 5, cuts, rough=7.0) + 2
+    fine = warp(fbm(14, seed + 3), seed + 4, 4.0)
+    tone = 2 * tone + (fine > 0.66).astype(int) - (fine < 0.34).astype(int) + (fine > 0.78).astype(int) - (fine < 0.22).astype(int)
     lv = tone - 1
-    pts, rng = points(seed + 9, dx, dy)
-    big = len(BLADES) - 2
+    lively = warp(fbm(7, seed + 17), seed + 18, 6.0) > quiet
+    pts, rng = points(seed + 9, 6, 4)
     for x, y in pts:
-        st = BLADES[big + int(rng.integers(2))] if rng.random() < 0.45 else BLADES[int(rng.integers(big))]
+        k = 2 if lively[y, x] else 1
         s = 1 if rng.random() < 0.5 else -1
-        t = tone[y, x] + (1 if rng.random() < 0.16 else 0) * amp
-        for ox, oy, d in st:
-            lv[(y + oy) % N, (x + ox * s) % N] = t + d
-    return np.maximum(lv, 0)
+        t = tone[y, x] + (1 if rng.random() < 0.16 and k > 1 else 0)
+        for ox, oy, d in TUFTS[int(rng.integers(len(TUFTS)))]:
+            lv[(y + oy) % N, (x + ox * s) % N] = t + d * k
+    return np.clip(lv, 0, 13)
 
 
 def grass():
     lv = turf(31, (0.36, 0.66))
-    p = pal("#26331f", "#33442a", "#40532f", "#4f6335", "#61753c", "#768847", "#8c9a52", "#8c9a52")
+    p = half(pal("#26331f", "#33442a", "#40532f", "#4f6335", "#61753c", "#768847", "#8c9a52", "#8c9a52"))
     # 흙이 비치는 자리(마른 갈색 풀) — 색만 바꾼다
-    q = pal("#2d2c1e", "#3d3a26", "#4c462c", "#5d5533", "#6d663b", "#7f7a45", "#8f8a50", "#8f8a50")
+    q = half(pal("#2d2c1e", "#3d3a26", "#4c462c", "#5d5533", "#6d663b", "#7f7a45", "#8f8a50", "#8f8a50"))
     bare = blobs(37, 4, (0.76,), rough=9.0) > 0
     return np.where(bare[..., None], E.paint(lv, q), E.paint(lv, p))
 
 
 def grass_dry():
-    return E.paint(turf(41, (0.36, 0.7)), pal("#3a3422", "#4e452a", "#625733", "#776a3d", "#8b7d48", "#9f9156", "#b3a566", "#b3a566"))
+    return E.paint(turf(41, (0.36, 0.7)), half(pal("#3a3422", "#4e452a", "#625733", "#776a3d", "#8b7d48", "#9f9156", "#b3a566", "#b3a566")))
 
 
 def moss():
-    return E.paint(turf(51, (0.4, 0.75)), pal("#1e2a1d", "#293824", "#34462a", "#415530", "#506538", "#617643", "#72854c", "#72854c"))
+    return E.paint(turf(51, (0.4, 0.75)), half(pal("#1e2a1d", "#293824", "#34462a", "#415530", "#506538", "#617643", "#72854c", "#72854c")))
+
+
+def soil(seed, tracks=26):
+    """길(반 단 레벨 0~8, 바탕 6): 넓은 얼룩 반 단 → 쓸린 긴 자국 → 흙덩이는 몇 칸씩 모인 무리로만, 크기 셋.
+    걷는 자리는 비교적 비어 있다(2027-01-01 시각 리워크 G2 — 같은 크기·어둡기의 얼룩이 길을 덮던 것)."""
+    rng = np.random.default_rng(seed)
+
+    def w(freq, sd, amp):
+        return warp(fbm(freq, sd), sd + 1, amp)
+    big, mid = w(5, seed + 1, 8.0), w(13, seed + 3, 6.0)
+    lv = 6 + (big > 0.6).astype(int) - (big < 0.4).astype(int) + (mid > 0.72).astype(int) - (mid < 0.3).astype(int)
+    for _ in range(tracks):
+        px, py = rng.random(2) * N
+        a = rng.choice([0.1, -0.25, 0.5, -0.55]) + rng.normal(0, 0.15)
+        cv, ln, wd = rng.normal(0, 0.008), int(rng.integers(30, 90)), int(rng.integers(2, 5))
+        for t in range(ln):
+            px += np.cos(a); py += np.sin(a) * 0.78; a += cv
+            for k in range(max(1, int(round(wd * min(1, 4 * t / ln, 4 * (ln - t) / ln))))):
+                lv[int(py - np.cos(a) * k) % N, int(px + np.sin(a) * k) % N] = 7 if k else 6
+            if 6 < t < ln - 6 and (t // 7) % 3:
+                lv[int(py + 1) % N, int(px) % N] = 5
+    z = w(6, seed + 7, 6.0) - 0.5  # 무리가 지는 자리
+    large = w(22, seed + 9, 5.0)
+    clod = (large < 0.17 + z * 0.62) | (w(46, seed + 11, 4.0) < 0.15 + z * 0.72) | (w(84, seed + 13, 3.0) < 0.1 + z * 0.55)
+    lit = ~clod & np.roll(clod, 1, 0) & (w(30, seed + 15, 2.0) > 0.45)
+    lv = np.where(clod, np.minimum(lv, 5) - 1, lv)
+    lv = np.where(large < 0.05 + z * 0.5, 3, lv)
+    return np.clip(np.where(lit, lv + 1, lv), 0, 8)
+
+
+def stony(lv, seed, count, p):
+    """반 단 레벨 땅 위에 잔돌. p = 땅 다섯 색 + 잔돌 밝음·몸·어둠"""
+    none = np.full((N, N), -1)
+    return np.where((pebbles(none, seed, count, 0, 1, 2) < 0)[..., None], E.paint(lv, half(p[:5])), E.paint(np.maximum(none, 0), p[5:]))
 
 
 def dirt_map(seed, dense=0.5, tracks=46):
@@ -134,11 +185,11 @@ DIRT = pal("#372a20", "#513d2b", "#665138", "#786447", "#847152", "#8f7e60", "#6
 
 
 def dirt():
-    return E.paint(pebbles(dirt_map(61), 62, 26, 5, 6, 7), DIRT)
+    return stony(soil(61), 62, 26, DIRT)
 
 
 def gravel_road():
-    return E.paint(pebbles(dirt_map(66, 0.5, 14), 67, 210, 5, 6, 7), pal("#332c25", "#474035", "#585144", "#6b6353", "#777060", "#928b78", "#746d5d", "#3a342b"))
+    return stony(soil(66), 67, 190, pal("#332c25", "#474035", "#585144", "#6b6353", "#777060", "#928b78", "#746d5d", "#3a342b"))
 
 
 def furrow():

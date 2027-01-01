@@ -51,7 +51,7 @@ BG3류 CRPG. 타일 격자 + 2D 일러스트 3/4 탑뷰(위에서 살짝 비스�
 | 맵 굽기 | `docs/tech/maps.md` · `docs/maps/MAP_PIPELINE.md` | 글자 지도·도형 층·강·다리·맵 점검·미리보기 |
 | 규칙 쪽 장치 | `docs/tech/systems.md` | 자유 탐험 걷기·소지품·장비·주문 준비·반응 묻기·퀘스트·주문 쓰는 몬스터 |
 | **지금 화풍(먹선)** | `docs/art/INK_STYLE.md` | 그림을 새로 만들거나 고칠 때 먼저 — 규칙 10·색표·만드는 차례·점검, 맵 `art.look: "ink"` |
-| 시각 리워크(제안·승인 기다림) | `docs/art/rework/` | 진단·가이드·에셋 목록·로드맵·검수표. 승인 전 정본은 INK_STYLE |
+| 시각 리워크 | `docs/art/rework/` | 진단·가이드·에셋 목록·로드맵(어디까지 했나)·검수표·전후 기록. 정본은 INK_STYLE |
 | 장비 디자인 | `docs/art/GEAR_DESIGN.md` | 등급별 만듦새·부품·디자인 데이터 한 줄·아이콘 굽기(장비를 새로 만들 때) |
 | 일러스트·컷신 | `docs/art/ILLUST_PLAN.md` | 장면 목록·구도·프롬프트·장비가 바뀌는 문제·변환법 |
 | 아트 원칙 | `docs/art/ART_DIRECTION.md` | 해질녘 디렉션(1절)·원칙(2절)·굽기(3절)·결정(4절) |

@@ -32,6 +32,13 @@ uniform vec2 plant_origin = vec2(0.0);
 uniform vec2 plant_size = vec2(1.0);
 uniform float plant_k = 0.74;       // 선 자리 밝기(1 = 선 없음)
 
+// 걸어 오르내리는 한 단 흙둔덕의 마루(2027-01-01 시각 리워크 G3): 카메라 뒤로 내려가는 비탈이 깊이를 끊어 길과 풀밭을 가로지르던 선 → 긋지 않고
+// 한 도트만 살짝 어둡게. 자리 그림(soft_bank.crest_mask)은 칸마다 [땅 높이 아래끝, 위끝]. 벼랑·담·사물의 선은 그대로다.
+uniform bool bank_on = false;
+uniform sampler2D bank_tex : filter_nearest, repeat_disable;
+uniform vec2 bank_size = vec2(1.0);
+uniform float bank_k = 0.9;
+
 // 인물 둘레 가라앉히기(2026-12-25, 기획서 8-3 G1): 캐릭터 둘레 배경의 튀는 잔점만 이웃 평균 쪽으로 누르고 조금 어둡게 — 인형은 건드리지 않는다
 uniform float actor_focus = 1.0;  // 0 = 끔
 
@@ -108,7 +115,8 @@ void fragment() {
 	vec3 mul = vec3(1.0);
 	bool edge = best - n0 > depth_threshold;
 	bool plant = false;
-	if (edge && (actor_n > 0 || plant_on)) {
+	bool bank = false;
+	if (edge && (actor_n > 0 || plant_on || bank_on)) {
 		// 캐릭터 둘레에는 선을 긋지 않는다(2026-12-23 사용자) — 앞선 이웃 도트의 세계 자리가 캐릭터 판 위면 건너뜀
 		vec2 suv = (vec2(best_c) + 0.5) / vec2(VIEWPORT_SIZE);
 		vec4 v = INV_PROJECTION_MATRIX * vec4(vec3(suv, texelFetch(depth_tex, clamp(best_c, ivec2(0), lim), 0).r) * 2.0 - 1.0, 1.0);
@@ -117,8 +125,15 @@ void fragment() {
 			edge = false;
 		}
 		plant = plant_on && texture(plant_tex, (bw.xz - plant_origin) / plant_size).r > 0.5;
+		vec2 buv = bw.xz / bank_size;
+		if (bank_on && buv.x >= 0.0 && buv.y >= 0.0 && buv.x < 1.0 && buv.y < 1.0) {
+			vec2 span = texture(bank_tex, buv).rg;
+			bank = bw.y > span.x && bw.y < span.y;
+		}
 	}
-	if (edge && plant) {
+	if (edge && bank) {
+		mul = vec3(bank_k);
+	} else if (edge && plant) {
 		mul = vec3(plant_k);
 	} else if (edge) {
 		mul = line_mul(here, col_at(best_c, lim), own, line_dark);

@@ -542,7 +542,7 @@ func _build_lighting(lit: Dictionary = {}, los_changed := true) -> void:
 	lighting.merge(MapAir.light_params(map))
 	lighting["roof_lv"] = base
 	lighting["grade"] = _grade_strength()
-	lighting["plants"] = plant_mask
+	lighting.merge({"plants": plant_mask, "banks": light_b.banks}, true)
 	lighting["elev"] = _elev if _elev.z > 0.0 else light_b.elev_from_grid()  # 블록 지형도 낮은 곳 어둡게(유적 화풍)
 	lighting_version += 1
 	# 물 그림 층(그림자·빛 반짝임)도 같은 빛 지도를 본다
