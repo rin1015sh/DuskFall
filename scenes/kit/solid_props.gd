@@ -1,9 +1,9 @@
 extends RefCounted
 ## 입체 소품(2026-12-28 — 사용자: 책장·침대·거울·종·창살이 평면이고 다 똑같다): 키트 그림 대신 그물로 세우는 물건.
-## Kit3D.make가 has(id)이면 이쪽으로 돌린다. 모양은 scenes/battle/furniture_mesh.gd·earth_mesh.gd·seat_mesh.gd·table_mesh.gd의 함수(TABLE), 색·모양 갈래는 맵(theme)과 자리(seed)와 데이터 opts로 고른다.
+## Kit3D.make가 has(id)이면 이쪽으로 돌린다. 모양은 scenes/battle/furniture_mesh.gd·earth_mesh.gd·seat_mesh.gd·table_mesh.gd·store_mesh.gd의 함수(TABLE), 색·모양 갈래는 맵(theme)과 자리(seed)와 데이터 opts로 고른다.
 ## 원점 = 물건 칸 가운데에서 남으로 0.3칸(키트 그림 발 자리와 같다).
 
-const Mesh3 := preload("res://scenes/battle/table_mesh.gd")
+const Mesh3 := preload("res://scenes/battle/store_mesh.gd")
 const BODY := preload("res://scenes/battle/mover.gdshader")
 const INK := preload("res://scenes/battle/mover_ink.gdshader")
 const GLASS := preload("res://scenes/kit/mirror_glass.gdshader")
@@ -13,7 +13,8 @@ const FLAME := preload("res://scenes/battle/candle_flame.gdshader")
 const TABLE := {"bed": "bed", "bunk_bed": "bunk", "bookshelf": "shelf", "bookshelf_tall": "shelf", "great_mirror": "mirror", "great_bell": "great_bell",
 	"temple_bell": "temple_bell", "statue_robed": "robed", "grave": "grave", "bars": "bars", "locked_door": "door", "house_door": "door", "roots": "roots",
 	"stairs_up": "steps_up", "stairs_down": "steps_down", "tree_foot": "tree_foot", "dug_hole": "dug_hole", "chair": "chair",
-	"stool": "stool", "tavern_table": "tavern_table", "round_table": "round_table", "table": "table", "long_table": "long_table", "inn_bar": "inn_bar"}
+	"stool": "stool", "tavern_table": "tavern_table", "round_table": "round_table", "table": "table", "long_table": "long_table", "inn_bar": "inn_bar",
+	"bench": "long_seat", "kitchen_table": "worktop", "armchair": "armchair", "cabinet": "dish_case", "barrel": "cask", "inn_keg": "tap_cask"}
 
 static var on := false     # 먹선 화풍 3D 화면일 때만(map_view가 켠다)
 static var theme := ""     # 맵 art.wear
@@ -42,6 +43,8 @@ static func mat(k: String, fade := 1.0) -> ShaderMaterial:
 		s.shader = snapped_shader({"m": BODY, "ink": INK, "glass": GLASS, "glow": GLOW, "shade": SHADE, "food": BODY, "flame": FLAME}[base])
 		if base == "ink":
 			s.render_priority = INK_PRIO
+		if s.shader == snapped_shader(BODY):
+			s.set_shader_parameter("grain", 0.0)  # 도트마다 다른 밝기는 얼룩이 된다 — 붓 얼룩 두 단만 남긴다
 		if k == "shade":
 			s.render_priority = 2  # 깔개(1) 위에
 		if k != base:
@@ -60,6 +63,7 @@ static func snapped_shader(src: Shader) -> Shader:
 		s.code = src.code.replace("void vertex() {", "#include \"res://scenes/battle/dot_snap.gdshaderinc\"\nvarying flat int snap_id;\n\nvoid vertex() {") \
 			.replace("// SNAP_V", "snap_id = %s;\n\tvec4 vp = MODELVIEW_MATRIX * vec4(VERTEX, 1.0);\n\tvp.z -= %s;\n\tPOSITION = snap_pos(PROJECTION_MATRIX * vp, INSTANCE_ID, VIEWPORT_SIZE, %s);" % ["INSTANCE_ID / 4" if src == INK else "INSTANCE_ID", INK_BACK if src == INK else 0.0, line]) \
 			.replace("// SNAP_F", "if (!snap_mine(FRAGCOORD.xy, snap_id)) {\n\t\tdiscard;\n\t}") \
+			.replace("ivec2(FRAGCOORD.xy) % 4", "ivec2(FRAGCOORD.xy / dot_px) % 4") \
 			.replace("cull_front", "cull_disabled").replace("VERTEX += NORMAL * width;", "")
 		_sh[src] = s
 	return _sh[src]

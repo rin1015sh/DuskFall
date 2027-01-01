@@ -269,3 +269,5 @@
 - 입체 의자(2027-01-01): `seat_mesh.gd`(solid_props TABLE `chair`, opts `style` slat·spindle·panel, `cushion`). 깔개 위에 서는 낮은 가구는 카메라 쪽으로 `PULL` 0.55 당긴다(눕힌 판 밀기 0.45보다 앞). 바닥 그늘은 재질 키 `shade`(prop_shade.gdshader, `_shade(점들)`).
 - 입체 걸상·탁자·술청(2027-01-01): `table_mesh.gd`. 키 큰 가구는 `_near(y)`로 다리만 당긴다(통째로 당기면 앞에 선 사람을 가린다). 크기는 solid_rects.json과 8도트 안. 재질 키 `food`(먹선 없음 — `_food = true`로 그린 것)·`flame`.
 - 입체 소품의 도트 맞춤·먹선(2027-01-01): `solid_props.snapped_shader`가 셰이더의 `// SNAP_V`·`// SNAP_F` 표식에 `dot_snap.gdshaderinc`를 붙이고, `_node`가 벌 수만큼 겹친 MultiMesh로 그린다(몸통 4, 먹선 4방향×4). 1도트 = 1화소면 1/4만(`set_dot` — pixel_view.sync). 먹선은 깊이를 남기지 않아(투명 단계, 우선순위 3) 화면 외곽선과 겹쳐 한 줄이 된다. `INK_BACK`보다 얕은 주름에는 선이 없다. 소품의 가는 줄은 1도트(1/32칸)보다 넓게 만든다. 맵 movers·배는 예전처럼 부풀린 껍질이다.
+- 입체 살림 가구(2027-01-01): `store_mesh.gd`(table_mesh를 이음). 키 큰 가구는 `_low_top`을 제 키로 — 도중에 꺾이면 문짝 장식이 묻힌다. 재질 `m`의 옆면은 `_tri`가 왼쪽 ×1.14·오른쪽 ×0.8. 점검 `tools/check_props.sh`(새 id는 그 묶음에도).
+- 맞닿은 그림자(`pixel_light.gdshader` contact_ao): `AO_MIN` 2.0 — 한두 방향만 가린 약한 값은 버린다. 낮추면 사물 윤곽이 바닥에 옅게 복사된다.

@@ -154,7 +154,7 @@ func test_tables_match_kit_size() -> void:
 	var rects: Dictionary = preload("res://scenes/battle/prop_order.gd").rects()
 	assert_true(Tables.LOW > 0.45 and Tables.new()._near(0.0) == Tables.LOW and Tables.new()._near(0.7) == 0.0, "다리만 당긴다")
 	SolidProps.on = true
-	for key: String in ["stool.base", "table.intact", "table.set", "long_table.empty", "long_table.set", "tavern_table.meal", "round_table.plain", "round_table.cloth", "inn_bar.straight"]:
+	for key: String in ["stool.base", "table.intact", "table.set", "long_table.empty", "long_table.set", "tavern_table.meal", "round_table.plain", "round_table.cloth", "inn_bar.straight", "bench.base", "kitchen_table.clean", "armchair.s", "armchair.e", "cabinet.closed", "barrel.intact", "inn_keg.plain"]:
 		var n: Node3D = SolidProps.make(key.get_slice(".", 0), key.get_slice(".", 1), {"seed": 2})
 		var box := Rect2()
 		var has := {}
@@ -202,3 +202,48 @@ func test_ink_is_one_dot() -> void:
 	SolidProps.set_dot(2, tree)
 	assert_eq(far.multimesh.visible_instance_count, 16, "가까이")
 	far.free()
+
+
+## 재발 방지(2027-01-01 사용자 — 다시는 이런 일 없게): 화면 점검 묶음에 모든 입체 소품이 들어 있고, 점검이 기대는 성질이 살아 있다
+func test_prop_check_covers_every_solid_prop() -> void:
+	const OFF_LIST := ["tree_foot", "dug_hole"]  # 맵 코드가 짓는 부속(키트 갈래가 없어 진열할 수 없다)
+	var sh := FileAccess.get_file_as_string("res://tools/check_props.sh")
+	var ids := {}
+	for line: String in sh.split("\n"):
+		if line.length() > 2 and line[1] == "=" and line[0] in "ABCD":
+			for id: String in line.substr(2).split(","):
+				ids[id.strip_edges()] = true
+	for id: String in SolidProps.TABLE:
+		assert_true(ids.has(id) or id in OFF_LIST, id + " — tools/check_props.sh 묶음에 없다")
+	var skill := FileAccess.get_file_as_string("res://.claude/skills/verify/SKILL.md")
+	assert_true(skill.contains("tools/check_props.sh"), "/verify가 그림 점검을 부른다")
+
+
+func test_every_solid_material_sits_on_the_dot_grid() -> void:
+	for k: String in ["m", "glass", "glow", "shade", "food", "flame"]:
+		assert_true(SolidProps.mat(k).shader.code.contains("snap_mine"), k + " 도트 맞춤")
+	for k: String in ["m", "food"]:
+		assert_eq(SolidProps.mat(k).get_shader_parameter("grain"), 0.0, k + " 도트마다 다른 밝기 없음")
+	assert_true(SolidProps.mat("m").shader.code.contains("FRAGCOORD.xy / dot_px"), "비침 점묘도 도트 단위")
+
+
+## 해는 왼쪽 위: 가구의 왼쪽 면이 오른쪽 면보다 밝다(INK_STYLE 6)
+func test_furniture_is_lit_from_the_left() -> void:
+	SolidProps.on = true
+	for key: String in ["table.intact", "bench.base", "cabinet.closed", "kitchen_table.clean"]:
+		var n: Node3D = SolidProps.make(key.get_slice(".", 0), key.get_slice(".", 1), {"seed": 2})
+		var sum := {-1: 0.0, 1: 0.0}
+		var cnt := {-1: 0, 1: 0}
+		for c: GeometryInstance3D in n.get_children():
+			if c.material_override != SolidProps.mat("m"):
+				continue
+			var arr := SolidProps.mesh_of(c).surface_get_arrays(0)
+			for i in (arr[Mesh.ARRAY_NORMAL] as PackedVector3Array).size():
+				var nx: float = arr[Mesh.ARRAY_NORMAL][i].x
+				if absf(nx) > 0.9:
+					var side := 1 if nx > 0.0 else -1
+					sum[side] += (arr[Mesh.ARRAY_COLOR][i] as Color).get_luminance()
+					cnt[side] += 1
+		n.free()
+		assert_true(cnt[-1] > 0 and cnt[1] > 0 and sum[-1] / maxi(cnt[-1], 1) > 1.2 * sum[1] / maxi(cnt[1], 1), "%s 왼 %s 오른 %s" % [key, sum, cnt])
+	SolidProps.on = false

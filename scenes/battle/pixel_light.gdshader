@@ -153,6 +153,8 @@ const vec2 RING0[8] = vec2[8](vec2(1.0, 0.0), vec2(0.70710678, 0.70710678), vec2
 const vec2 RING1[8] = vec2[8](vec2(0.92387953, 0.38268343), vec2(0.38268343, 0.92387953), vec2(-0.38268343, 0.92387953), vec2(-0.92387953, 0.38268343),
 	vec2(-0.92387953, -0.38268343), vec2(-0.38268343, -0.92387953), vec2(0.38268343, -0.92387953), vec2(0.92387953, -0.38268343));
 
+const float AO_MIN = 2.0;
+
 float contact_ao(vec2 uv, float d, vec3 n, vec3 wx, vec3 wy, vec3 wz) {
 	float occ = 0.0;
 	vec2 tex = 1.0 / vec2(textureSize(depth_tex, 0));
@@ -173,7 +175,9 @@ float contact_ao(vec2 uv, float d, vec3 n, vec3 wx, vec3 wy, vec3 wz) {
 			occ += smoothstep(0.45, 0.85, up / dist) * smoothstep(0.08, 0.2, up) * (1.0 - smoothstep(rw * 0.9, rw * 2.4, dist));
 		}
 	}
-	return clamp(occ / 4.0, 0.0, 1.0);
+	// 한두 방향만 가린 약한 값은 버린다: 여덟 방향으로만 읽어서, 남기면 사물의 윤곽이 바닥에 옅게 여러 번 복사된다(2027-01-01).
+	// 벽 밑·구석은 여러 방향이 함께 가려 그대로 남는다.
+	return smoothstep(AO_MIN, 4.5, occ);
 }
 
 // 광원 빛(glow_tex)을 0.3칸 둘레 다섯 점 평균으로 — 칸 단위 시야선 가장자리를 부드럽게

@@ -207,7 +207,7 @@ func _plant_band(biome: Dictionary, biome_id: String, w: int, keep: Callable) ->
 					vs = PackedStringArray(row[2])
 				if not vs.is_empty():
 					var v := vs[int(mv._rand(c, Vector2i(5, 5), 79) * vs.size()) % vs.size()]
-					var node: Node3D = Kit3D.make(mv.kit, id, v, {"flip": mv._rand(c, Vector2i(6, 6), 83) < 0.5})
+					var node: Node3D = Kit3D.make(mv.kit, id, v, {"flip": mv._rand(c, Vector2i(6, 6), 83) < 0.5, "seed": hash(c)})
 					node.position = Vector3(pt.x, _edge_height(pt), pt.y)
 					if id.begins_with("boulder") or id.begins_with("rock"):
 						node.scale *= 0.65 + 0.6 * mv._rand(c, Vector2i(7, 3), 113)

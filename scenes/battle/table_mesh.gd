@@ -14,11 +14,18 @@ const GREEN := Color(0.34, 0.5, 0.16)
 const APPLE := Color(0.75, 0.16, 0.1)
 
 var _low := false
+var _low_top := LOW_TOP  # 키 큰 면(문짝)이 있는 가구는 제 키로 바꾼다 — 도중에 꺾이면 면에 붙인 장식이 묻힌다
 
 
 func _tri(key: String, a: Vector3, b: Vector3, c: Vector3, hint: Vector3, ca: Color, cb: Color, cc: Color, ua := Vector2.ZERO, ub := Vector2.ZERO, uc := Vector2.ZERO) -> void:
+	if key == "m" and not _food:  # 해는 왼쪽 위(INK_STYLE 6): 옆으로 돌아간 면만 왼쪽은 한 단 밝게, 오른쪽은 한 단 어둡게
+		var w := (xf.basis * hint).normalized()
+		var lit := 1.0 if absf(w.x) < 0.45 or w.y > 0.7 else (1.14 if w.x < 0.0 else 0.8)
+		ca = Color(ca.r * lit, ca.g * lit, ca.b * lit)
+		cb = Color(cb.r * lit, cb.g * lit, cb.b * lit)
+		cc = Color(cc.r * lit, cc.g * lit, cc.b * lit)
 	if _food and key == "m":
-		var q := hint.normalized()
+		var q := (xf.basis * hint).normalized()
 		var k := 0.84 + 0.26 * q.y - 0.14 * q.x
 		key = "food"
 		ca = Color(ca.r * k, ca.g * k, ca.b * k)
@@ -50,7 +57,7 @@ func disc_flat(c: Vector3, r: float, col: Color) -> void:
 
 
 func _near(y: float) -> float:
-	return LOW * clampf(1.0 - y / LOW_TOP, 0.0, 1.0)
+	return LOW * clampf(1.0 - y / _low_top, 0.0, 1.0)
 
 
 ## 잇대어 놓는 상(긴 상·술청)은 나무 색이 자리마다 다르면 이은 데가 드러난다
@@ -228,7 +235,7 @@ func _halves(hw: float, hd: float, h: float, wood: Color) -> void:
 		_stand_at(0.24, Transform3D(Basis(Vector3.BACK, s * t), Vector3(s * hw * 0.5 * cos(t), 0.1 + hw * 0.5 * sin(t), 0)))
 		for i in 4:
 			var w := hd * 0.5
-			var cut := 0.06 * float((i * 7 + int(s)) % 3)  # 부러진 끝은 들쭉날쭉
+			var cut := 0.045 * i  # 부러진 틈은 이쪽으로 벌어진다(사이에 구멍이 남으면 검은 점이 된다)
 			box(Vector3(s * cut * 0.5, 0, -hd + w * (i + 0.5)), Vector3(hw * 0.5 - cut * 0.5, 0.04, w * 0.5), wood * [1.5, 1.32, 1.56, 1.4][i])
 		_stand_at(0.24)
 		for q: float in [-1.0, 1.0]:
@@ -277,7 +284,7 @@ func _bar_top(c: Vector3, hw: float, hd: float, wood: Color) -> void:
 
 
 ## 눕힌 술통: 마구리가 이쪽을 본다
-func _keg(p: Vector3, wood: Color) -> void:
+func _keg(p: Vector3, wood: Color, tap := true) -> void:
 	var was := xf
 	for s: float in [-1.0, 1.0]:
 		box(p + Vector3(s * 0.13, 0.03, 0.02), Vector3(0.03, 0.03, 0.17), wood * 0.7)
@@ -291,6 +298,8 @@ func _keg(p: Vector3, wood: Color) -> void:
 	disc(p + Vector3(0, 0.24, 0.205), 0.175, 0.012, wood * 0.6, 14)  # 마구리 테(통 속이 비어 보이지 않게 꽉 막는다)
 	disc(p + Vector3(0, 0.24, 0.222), 0.14, 0.01, wood * 1.55, 12)
 	_food = was_food
+	if not tap:
+		return
 	bar(p + Vector3(0, 0.15, 0.2), p + Vector3(0, 0.15, 0.3), 0.022, GOLD)
 	bar(p + Vector3(0, 0.15, 0.27), p + Vector3(0, 0.22, 0.27), 0.016, GOLD_L)
 
