@@ -10,7 +10,7 @@ from PIL import Image
 import ink_broad as B
 import ink_tree as T
 from make_ink_cave import CAP, GLOW_V
-from make_ink_flora import BARK, BARK_GREY, LEAF, OUT, Pic, ROOT, bare
+from make_ink_flora import BARK, BARK_GREY, LEAF, OUT, Pic, ROOT, bare, pal
 from make_ink_ground import MOSS, STONE
 
 IVY = LEAF["deep"]
@@ -79,9 +79,49 @@ def cushion(w, h, seed, pal, blobs, squash=0.7):
     return p
 
 
-def patch(w, h, ox, oy, seed, pal=MOSS):
-    r = np.random.default_rng(seed)
-    return cushion(w, h, seed, pal, [(0.5, 0.5, 0.36)] + [(0.5 + np.cos(a) * 0.22, 0.5 + np.sin(a) * 0.2, r.uniform(0.16, 0.26)) for a in r.uniform(0, 6.28, 5)])
+# 바닥 이끼는 풀색 안에서 네 단만(2027-01-01 — 밝은 MOSS는 화면 보정을 지나면 형광 판이 된다). 벽 이끼는 그대로 MOSS
+FLOOR_MOSS = pal("#202c19", "#2b3a20", "#374826", "#43552c")
+FLOOR_DRY = pal("#332c1b", "#443a22", "#554829", "#665733")
+
+
+def patch(w, h, ox, oy, seed, col=FLOOR_MOSS):
+    """바닥 이끼: 판 하나가 아니라 크기가 다른 얇은 방석 무리. 가운데는 이어지고 가장자리로 갈수록 작게 떨어져 풀 사이로 사라진다."""
+    p = Pic(w, h, seed)
+    r = p.r
+    yy, xx = np.mgrid[0:h, 0:w] + 0.5
+    n = T.vnoise(r, w, h, 5)
+    n = (n - n.mean()) / n.std()
+    z = np.zeros((h, w))
+    for i in range(13):  # 큰 것 둘은 가운데, 작은 것은 바깥으로 흩어진다
+        k = i / 12
+        a, far = i * 2.4 + r.uniform(-0.4, 0.4), 0.10 + k * 0.30
+        x, y, s = w * (0.5 + np.cos(a) * far), h * (0.5 + np.sin(a) * far), w * (0.17 - 0.12 * k ** 0.6)
+        d = 1 - ((xx - x) / s) ** 2 - ((yy - y) / (s * 0.62)) ** 2 + n * 0.16
+        z = np.maximum(z, np.sqrt(np.clip(d, 0, 1)) * s * 0.5)  # 방석마다 제 둥근 등
+    m = open_up(z > 0.4)
+    gy, gx = np.gradient(z)
+    lit = gx * 0.8 + gy  # 왼쪽 위를 보는 면이 밝다
+    for y, x in zip(*np.nonzero(m)):
+        lv = 2 if lit[y, x] > -0.12 else 1
+        if y + 1 < h and not m[y + 1, x] or x + 1 < w and not m[y, x + 1]:
+            lv = 0
+        elif lit[y, x] > 0.42:
+            lv = 3
+        p.dot(x, y, col[lv])
+    # 사이사이 삐져나온 풀잎: 판의 윤곽을 끊는다
+    ys, xs = np.nonzero(m)
+    for i in r.choice(len(xs), max(4, len(xs) // 90), replace=False):
+        for j in range(int(r.integers(2, 5))):
+            if ys[i] - j > 0:
+                p.dot(xs[i], ys[i] - j, col[3 if j else 1])
+    return p
+
+
+def open_up(m):
+    """2×2보다 작은 점과 실 가닥을 지운다(외톨이 도트 없음)."""
+    q = np.pad(m, 1)
+    c = q[:-1, :-1] & q[1:, :-1] & q[:-1, 1:] & q[1:, 1:]
+    return (c[1:, 1:] | c[:-1, 1:] | c[1:, :-1] | c[:-1, :-1])
 
 
 def wall_moss(w, h, ox, oy, seed, side):
@@ -175,7 +215,7 @@ JOBS = {
     "nature": [("vines", v, 0, lambda *z, s=s, n=n, d=d: hang(*z, s, n, d)) for v, s, n, d in (("hang_short", 401, 4, False), ("hang_mid", 402, 5, False), ("hang_long", 403, 5, False), ("dead", 404, 4, True))]
     + [("vines", "ivy_a", 0, lambda *z: ivy(*z, 405)), ("vines", "ivy_b", 0, lambda *z: ivy(*z, 406))]
     + [("moss_patch", v, 0, lambda *z, s=s: patch(*z, s)) for v, s in (("a", 411), ("b", 412), ("c", 413), ("d", 414))]
-    + [("moss_patch", "dry", 0, lambda *z: patch(*z, 415, DRY))]
+    + [("moss_patch", "dry", 0, lambda *z: patch(*z, 415, FLOOR_DRY))]
     + [("wall_moss", v, 0, lambda *z, s=s, k=k: wall_moss(*z, s, k)) for v, s, k in (("base_a", 421, "base"), ("base_b", 422, "base"), ("top_a", 423, "top"), ("top_b", 424, "top"), ("patch", 425, "patch"))]
     + [("wall_roots", v, 0, lambda *z, s=s: wall_roots(*z, s)) for v, s in (("a", 431), ("b", 432), ("c", 433))]
     + [("mushroom_shelf", v, 0, lambda *z, s=s: shelf(*z, s)) for v, s in (("a", 441), ("b", 442))],
