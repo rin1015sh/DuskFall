@@ -147,3 +147,6 @@
 - 말 자리 높이(`dialog_pages._fit`)는 매 프레임 잰다. RichTextLabel의 `minimum_size_changed`는 줄 수가 같으면 오지 않는다 — 신호로 되돌리지 않는다.
 - `plates.json`의 `stand_in {image, cast, front}`: 원화(`assets/illust/<id>.png`)가 없을 때 까는 배경과 인형. 원화가 생기면 저절로 쓰지 않는다. `cast who "speaker"` = 대화 `speaker_look`(대화창 초상도 이것).
 - 꿈의 정원 그림은 `tools/make_dream_garden.py`가 만든다.
+
+## 큰 알림의 차례 (2027-01-02)
+- `notify_feed.wait_big(초)`: 그동안 큰 글을 띄우지 않는다. 이미 떠 있던 글도 거두어 뒤로 미룬다(전투 시작 카드가 증원 안내를 가리던 것). 큰 창이 열린 동안에도 시간이 멈춘다. 시험 tests/test_hud_stack.gd.

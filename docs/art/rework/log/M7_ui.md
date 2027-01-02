@@ -6,3 +6,4 @@
 - U4 살펴볼 것 표식: 노란 칸 네모 → 작은 금색 마름모.
 - 잔풀(화면을 보다 찾음): 옛 시트 pixel_decor/decor.png의 덤불이 밑동이 일자로 잘린 민무늬 네모로 보였다. 깎아 보아도 덩어리가 남아, 이미 있는 먹선 들풀(meadow_kit clump·flowers·stones)로 바꿔 놓는다(map_decor INK_SWAP). 옛 시트는 그대로 둔다.
 - 시험: tests/test_hud_stack.gd(막대 겹침·큰 알림 미루기). 전체 시험 통과.
+- 뒤이어 고침: 올린 우선권 카드가 증원 안내를 가렸다 → 떠 있는 큰 글도 거두었다가 뒤에 다시 띄운다(`notify_feed.wait_big`).

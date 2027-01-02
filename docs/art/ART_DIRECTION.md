@@ -170,6 +170,9 @@
 | 먹선 화풍 사원 소품(2026-12-24) | tools/art/make_ink_temple.py → assets/ink_kit/temple.webp + kit.json(great_bell·headstone·open_grave) | `python3 tools/art/build_ink.py` 뒤 import | 큰 종(기운·선·매달린)·비석 다섯·열린 무덤 둘 |
 | 입체 소품 점검(2027-01-01) | tools/check_props.sh(진열 tools/prop_gallery.gd, 재기 tools/visual_measure.py) | `tools/check_props.sh <폴더>` 약 1분 | 기준을 넘으면 실패. 그림도 직접 본다 |
 | 맵 화면 도트 점검(2027-01-02) | tools/check_dots.sh(찍기 tools/visual_shots.gd, 재기 tools/visual_measure.py) | `tools/check_dots.sh <폴더>` 약 1분 | 어긋난 도트 0.5%를 넘으면 실패 |
+| 인물 색차 점검(2027-01-02) | tools/check_actors.sh(actor_contrast.gd·.py) | `tools/check_actors.sh <폴더>` 약 1분 | 몸의 밝은 면과 바닥의 색차 0.10 미만이면 실패 |
+| 걸음 재기(2027-01-02) | tools/check_gait.tscn | `xvfb-run -a godot --path . --rendering-driver opengl3 res://tools/check_gait.tscn -- [--anims=walk,run,sneak]` | 발 미끄러짐·골반·고리 이음 |
+| 키트 시트 정리(2027-01-02) | tools/art/ink_tidy.py·ink_snowfoot.py → assets/ink_kit | `build_ink.py`가 마지막에 돌린다. 점검 `ink_tidy.py --check` | 외톨이 점·점 구멍·섞인 격자·눈 원반. 움직이는 그림은 steady_frames.py를 따로 돌려야 저장소와 가까워진다([까닭](rework/log/M8_final.md)) |
 | 캐릭터 시안 비교판(2026-12-23, 게임에 안 씀) | tools/char_lab/ → docs/art/samples/char_lab/ | [README](samples/char_lab/README.md) '다시 만들기' | 시안 11가지 — 사용자가 고르기 전에는 게임 인형을 바꾸지 않는다 |
 | 들풀·들꽃·묻힌 돌(2026-12-22) | tools/art/make_meadow.py → assets/pixel_decor/meadow.png + kit.json(clump·bloom·stones) | `python3 tools/art/make_meadow.py` 뒤 import(make_decor.py를 다시 돌리면 이것도 다시) | 들 식생 바꿀 때 |
 | 그래픽 일관성 검사(2026-12-22) | tools/art/check_art.py — 재질 자글거림·외톨이 점·색 수·이음, 장식 2×2 도트 격자, 캡처 밝기 폭 | `python3 tools/art/check_art.py [--shots <폴더> --dot 2]` | 재질·장식을 새로 그린 뒤 |
@@ -186,6 +189,9 @@
 
 | 날짜 | 결정 | 이유 |
 | --- | --- | --- |
+| 2027-01-02 | **화면의 모든 것은 1도트**: 몬스터·하늘·벼랑·창까지. 몬스터의 반 도트(2026-11-27)는 없앤다 | 사용자: 도트 규격이 안 맞는 것은 알아서 고쳐라. 점검 9시점 어긋남 0.0% |
+| 2027-01-02 | **행인 둘레 선 없음, 옅은 잔상·겹선은 보이는 대로 고친다.** 그림자는 한 겹만 | 사용자 지시 |
+| 2027-01-02 | 인물 가독성은 몸의 밝은 면과 바닥의 색차 0.10으로 잰다(전에는 평균 0.12). 모자란 짐승 셋만 털색을 밝힘, 인형은 그대로 | 평균은 어두운 옷의 인물을 모두 떨어뜨려 기준이 되지 못했다 |
 | 2027-01-01 | **시각 리워크 방향: 먹선 화풍은 그대로, 디테일이 놓이는 자리를 정한다** — 바닥은 조용하게, 가장자리는 풍성하게, 인물과 쓸 물건은 또렷하게. "땅은 비우지 않는다"는 "채우되 길과 싸움터는 약하게"로 보충 | 사용자 승인. 풀밭의 외톨이 도트가 12.7~15.7%라 인물과 길이 묻혔다 — [진단](rework/VISUAL_AUDIT.md) |
 | 2027-01-01 | 걸어 오르는 한 단 둔덕에는 외곽선을 긋지 않는다. 벼랑·담·돌단·사물은 그대로 | 선이 길과 풀밭을 갈랐다 |
 | 2027-01-01 | 어두운 적의 옷 색은 바닥을 고친 뒤 다시 재고, 모자란 인물만 밝힌다. 몬스터의 반 도트는 유지하고 시안을 본 뒤 정한다 | 사용자 승인(권장안). 인형을 건드리지 않는다는 2026-12-23 결정은 그때까지 그대로 |

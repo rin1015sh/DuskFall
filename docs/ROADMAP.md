@@ -10,7 +10,7 @@
 
 | 영역 | 상태 | 비고 |
 | --- | --- | --- |
-| **시각 리워크** | M0·M1·M2 끝 2027-01-01 | 전후 기록 [1](art/rework/log/M2_ground.md)·[2](art/rework/log/M2_ground_2.md)·[로드맵](art/rework/VISUAL_REWORK_ROADMAP.md). 사용자가 화면 확인할 차례(한 단 높이가 전투에서 읽히는지, 아이패드). M3 꽃·버섯 끝([기록](art/rework/log/M3_flowers.md)). 의자·걸상·탁자·술청을 입체로([기록](art/rework/log/M3_tables.md)), 먹선을 1도트로([기록](art/rework/log/M3_ink.md)). 남은 실내 가구도 입체로([기록](art/rework/log/M3_store.md)), 세션 검토와 재발 방지([검토](art/rework/log/REVIEW_2027-01-01.md)). 큰 구조물도 1도트로([기록](art/rework/log/M3_big.md)). 벼랑·담·건물 벽·창도([기록](art/rework/log/M3_dots.md)). 다음 후보: 활엽수, 굳은 행인 둘레 선 |
+| **시각 리워크** | M0~M8 끝 2027-01-02 | [통합 검수](art/rework/log/M8_final.md)·[도트 글 15항목](art/rework/log/PIXEL_15.md)·[전후 비교 페이지](https://claude.ai/artifact/FUq6f6kPwrYvRHyABLxpem)(비공개). 사용자가 화면 확인할 차례: 아이패드 속도와 시야(약 8% 가까워짐). 못 미친 것과 남은 것은 통합 검수 끝 |
 | **붙박이 물건 떨림 없애기(등잔·돌더미·촛대 몸체)** | 완료 2026-12-29 | [DEVLOG](DEVLOG.md). 불꽃·빛·물·연기만 움직인다 |
 | **첫 꿈의 노인: 빈칸으로 나오던 대답·정원 배경·대사** | 완료 2026-12-29 | [DEVLOG](DEVLOG.md). 원화가 오면 배경은 저절로 바뀐다 |
 | **감방 대화가 선 자리·한 일을 따름 · 창살 너머 대화 · 오빈·젠트 대화 · 야영 안내** | 완료 2026-12-29 | [DEVLOG](DEVLOG.md). 다른 맵의 대사도 같은 눈으로 훑을 차례 |
