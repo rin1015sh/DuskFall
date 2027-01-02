@@ -16,7 +16,6 @@ render_mode unshaded, depth_test_disabled, depth_draw_never, cull_disabled, blen
 #include "res://scenes/battle/actor_mask.gdshaderinc"
 
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest;
-#include "res://scenes/battle/dot_unify.gdshaderinc"
 uniform sampler2D glow_tex : filter_linear;
 uniform sampler2D info_tex : filter_linear;
 uniform sampler2D shadow_tex : filter_linear;
@@ -158,6 +157,7 @@ const float AO_MIN = 2.0;
 
 float contact_ao(vec2 uv, float d, vec3 n, vec3 wx, vec3 wy, vec3 wz) {
 	float occ = 0.0;
+	float touch = 0.0;  // 가까운 고리가 가린 만큼
 	vec2 tex = 1.0 / vec2(textureSize(depth_tex, 0));
 	float nx = dot(n, wx);
 	float ny = dot(n, wy);
@@ -175,10 +175,12 @@ float contact_ao(vec2 uv, float d, vec3 n, vec3 wx, vec3 wy, vec3 wz) {
 			float dist = length(wx * o.x + wy * o.y + wz * (d2 - d));
 			occ += smoothstep(0.45, 0.85, up / dist) * smoothstep(0.08, 0.2, up) * (1.0 - smoothstep(rw * 0.9, rw * 2.4, dist));
 		}
+		touch = ring == 0 ? occ : touch;
 	}
 	// 한두 방향만 가린 약한 값은 버린다: 여덟 방향으로만 읽어서, 남기면 사물의 윤곽이 바닥에 옅게 여러 번 복사된다(2027-01-01).
 	// 벽 밑·구석은 여러 방향이 함께 가려 그대로 남는다.
-	return smoothstep(AO_MIN, 4.5, occ);
+	// 가까운 고리가 비었으면 맞닿은 것이 아니다(2027-01-02): 사물 아래 몇 도트 떨어진 바닥에 옅은 얼룩이 따로 떠 있었다.
+	return smoothstep(AO_MIN, 4.5, occ) * smoothstep(0.25, 1.0, touch);
 }
 
 // 광원 빛(glow_tex)을 0.3칸 둘레 다섯 점 평균으로 — 칸 단위 시야선 가장자리를 부드럽게
@@ -194,18 +196,15 @@ vec3 glow_soft(vec2 p) {
 
 void fragment() {
 	// 그림 도트 격자로 끊기(2026-12-20 그래픽 재정립 A): 버퍼는 몬스터 촘촘한 도트 때문에 그림 1도트 = dot_blk화소 —
-	// 빛·그림자·맞닿은 그림자·깊이 어둠을 화소마다 재면 도트보다 잘게 얼룩진다. 도트의 가운데 화소 깊이로 재고, 캐릭터가 걸친
-	// 도트만 제 깊이로(dot_unify.gdshaderinc).
+	// 빛·그림자·맞닿은 그림자·깊이 어둠을 화소마다 재면 도트보다 잘게 얼룩진다. 도트의 첫 화소 깊이로 재고, 그 도트 안에서
+	// 깊이가 크게 다른 화소(사물 가장자리)만 제 깊이로.
 	vec2 suv = SCREEN_UV;
-	int blk = (CAMERA_VISIBLE_LAYERS & (1u << 18u)) != 0u ? 1 : dot_blk;  // 거울 그림은 이미 1도트 = 1화소
-	if (blk > 1) {
+	if (dot_blk > 1) {
 		vec2 vs = vec2(textureSize(depth_tex, 0));
-		ivec2 pp = ivec2(floor(FRAGCOORD.xy));
-		ivec2 pc = min(dot_mid(pp, blk), ivec2(vs) - 1);
-		if (abs(texelFetch(depth_tex, pc, 0).r - texelFetch(depth_tex, pp, 0).r) >= 0.0005) {
-			pc = dot_rep(pp, blk, vs, INV_PROJECTION_MATRIX, INV_VIEW_MATRIX);
+		vec2 uvc = (floor(FRAGCOORD.xy / float(dot_blk)) * float(dot_blk) + 0.5) / vs;
+		if (abs(texture(depth_tex, uvc).r - texture(depth_tex, SCREEN_UV).r) < 0.0005) {
+			suv = uvc;
 		}
-		suv = (vec2(pc) + 0.5) / vs;
 	}
 	float d = texture(depth_tex, suv).r;
 	vec3 outc = mode == 0 ? vec3(1.0) : vec3(0.0);

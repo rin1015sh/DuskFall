@@ -2,27 +2,47 @@ extends SceneTree
 # 입체 소품 진열(2027-01-01): 소품의 모든 갈래를 빈 바닥에 줄지어 세워 한 장으로 찍는다 — 맵에 안 쓰인 갈래(부서진 것·넘어진 것)도 눈으로 본다.
 # 실행: xvfb-run -a godot --path . --rendering-driver opengl3 --fixed-fps 60 --resolution 1920x1080 -s res://tools/prop_gallery.gd -- --map=calledan --create=0 --roofs=open --seed=1 --shot=/dev/null --frames=999999
 #   --grab=<png 앞머리> --at=<빈 바닥 칸 x,y> --ids=<소품,소품…> [--step=<칸 간격 가로,세로>] [--old](키트 그림으로 — 전후 비교) [--wear=<맵 옷>] [--zoom=0.5]
+#   --sets="이름:소품,소품…:간격 가로,세로:줄 수;…" = 맵을 한 번만 부르고 묶음마다 <grab>_<이름>.png로(--ids·--step·--cols 대신)
+#   --window = 도트 버퍼 대신 실제 창에 찍힌 최종 화면(UI 숨김 — 1080p에서 1도트 3px). 없으면 버퍼 그대로(1도트 1px)
 #   --bare = 바닥을 지우고 소품만(재기용 — 바닥의 어긋남이 섞이지 않는다)
 # 모든 입체 소품을 한 번에 재는 것은 tools/check_props.sh(/verify가 부른다)
 # 기다리는 동안 그리기를 끈다(--fixed-fps 60 필요, GPU 입자가 생기면 걷을 것)
 const V := preload("res://scenes/battle/view3d.gd")
 const Kit := preload("res://scenes/kit/kit3d.gd")
-var opt := {"grab": "", "at": "0,0", "ids": "", "step": "2,2", "wear": "", "zoom": "1", "cols": "7"}
+var opt := {"grab": "", "at": "0,0", "ids": "", "step": "2,2", "wear": "", "zoom": "1", "cols": "7", "sets": ""}
 var old := false
 var bare := false
 var wait := 90
-var made := false
+var window := false
+var sets: PackedStringArray = []
+var tag := ""
+var placed: Array[Node3D] = []
 
 
 func _initialize() -> void:
 	for a in OS.get_cmdline_user_args():
 		old = old or a == "--old"
 		bare = bare or a == "--bare"
+		window = window or a == "--window"
 		for k: String in opt:
 			if a.begins_with("--%s=" % k):
 				opt[k] = a.get_slice("=", 1)
+	sets = String(opt["sets"]).split(";", false)
+	_next_set()
 	RenderingServer.render_loop_enabled = false
 	change_scene_to_file("res://scenes/battle/battle_scene.tscn")
+
+
+func _next_set() -> bool:
+	if sets.is_empty():
+		return false
+	var p := sets[0].split(":")
+	sets.remove_at(0)
+	tag = "_" + p[0]
+	opt["ids"] = p[1]
+	opt["step"] = p[2]
+	opt["cols"] = p[3]
+	return true
 
 
 func _process(_d: float) -> bool:
@@ -36,8 +56,16 @@ func _process(_d: float) -> bool:
 		RenderingServer.render_loop_enabled = true
 	if wait > 0:
 		return false
-	s.pixel.pvp.get_texture().get_image().save_png(String(opt["grab"]) + ".png")
-	quit()
+	(root if window else s.pixel.pvp).get_texture().get_image().save_png(String(opt["grab"]) + tag + ".png")
+	if _next_set():
+		for n in placed:
+			n.free()
+		placed.clear()
+		RenderingServer.render_loop_enabled = false
+		wait = 14
+		_place(s)
+	else:
+		quit()
 	return false
 
 
@@ -53,6 +81,8 @@ func _place(s: Node) -> void:
 			(c as Node3D).visible = false
 	for c in s.views:
 		(s.views[c] as Node3D).visible = false
+	if window:
+		s.ui.visible = false
 	if bare:
 		for c: Node in mv.get_children():
 			if c is Node3D and c != mv.sorted:
@@ -67,6 +97,7 @@ func _place(s: Node) -> void:
 		ground.material_override = mt
 		ground.position = V.pos(Vector2i(_ints("at")), s.world["grid"].height(Vector2i(_ints("at")))) - Vector3(0, 0.02, 0)
 		mv.sorted.add_child(ground)
+		placed.append(ground)
 	Kit.Solid.theme = String(opt["wear"])
 	Kit.Solid.on = not old
 	var at := Vector2i(_ints("at"))
@@ -78,6 +109,7 @@ func _place(s: Node) -> void:
 			var n: Node3D = Kit.make(mv.kit, id, v, {"seed": 3 + i})
 			n.position = mv._prop_pos(at, 0.0, 0.0) + Vector3((i % cols) * step.x, 0, (i / cols) * step.y)
 			mv.sorted.add_child(n)
+			placed.append(n)
 			print("PROP ", i, " ", id, ".", v)
 			i += 1
 	var rows := (i - 1) / cols

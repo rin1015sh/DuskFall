@@ -210,7 +210,7 @@ func test_prop_check_covers_every_solid_prop() -> void:
 	var sh := FileAccess.get_file_as_string("res://tools/check_props.sh")
 	var ids := {}
 	for line: String in sh.split("\n"):
-		if line.length() > 2 and line[1] == "=" and line[0] in "ABCD":
+		if line.length() > 2 and line[1] == "=" and line[0] in "ABCDEFG":
 			for id: String in line.substr(2).split(","):
 				ids[id.strip_edges()] = true
 	for id: String in SolidProps.TABLE:

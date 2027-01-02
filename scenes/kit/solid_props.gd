@@ -1,9 +1,9 @@
 extends RefCounted
 ## 입체 소품(2026-12-28 — 사용자: 책장·침대·거울·종·창살이 평면이고 다 똑같다): 키트 그림 대신 그물로 세우는 물건.
-## Kit3D.make가 has(id)이면 이쪽으로 돌린다. 모양은 scenes/battle/furniture_mesh.gd·earth_mesh.gd·seat_mesh.gd·table_mesh.gd·store_mesh.gd의 함수(TABLE), 색·모양 갈래는 맵(theme)과 자리(seed)와 데이터 opts로 고른다.
+## Kit3D.make가 has(id)이면 이쪽으로 돌린다. 모양은 scenes/battle/furniture_mesh.gd·earth_mesh.gd·seat_mesh.gd·table_mesh.gd·store_mesh.gd·goods_mesh.gd의 함수(TABLE), 색·모양 갈래는 맵(theme)과 자리(seed)와 데이터 opts로 고른다.
 ## 원점 = 물건 칸 가운데에서 남으로 0.3칸(키트 그림 발 자리와 같다).
 
-const Mesh3 := preload("res://scenes/battle/store_mesh.gd")
+const Mesh3 := preload("res://scenes/battle/goods_mesh.gd")
 const BODY := preload("res://scenes/battle/mover.gdshader")
 const INK := preload("res://scenes/battle/mover_ink.gdshader")
 const GLASS := preload("res://scenes/kit/mirror_glass.gdshader")
@@ -14,7 +14,9 @@ const TABLE := {"bed": "bed", "bunk_bed": "bunk", "bookshelf": "shelf", "bookshe
 	"temple_bell": "temple_bell", "statue_robed": "robed", "grave": "grave", "bars": "bars", "locked_door": "door", "house_door": "door", "roots": "roots",
 	"stairs_up": "steps_up", "stairs_down": "steps_down", "tree_foot": "tree_foot", "dug_hole": "dug_hole", "chair": "chair",
 	"stool": "stool", "tavern_table": "tavern_table", "round_table": "round_table", "table": "table", "long_table": "long_table", "inn_bar": "inn_bar",
-	"bench": "long_seat", "kitchen_table": "worktop", "armchair": "armchair", "cabinet": "dish_case", "barrel": "cask", "inn_keg": "tap_cask"}
+	"bench": "long_seat", "kitchen_table": "worktop", "armchair": "armchair", "cabinet": "dish_case", "barrel": "cask", "inn_keg": "tap_cask",
+	"counter": "counter", "keg_rack": "keg_rack", "display_cabinet": "glass_case", "pew": "pew", "desk": "desk", "shop_counter": "shop_counter", "goods_shelf": "goods_shelf",
+	"gear_table": "gear_table", "dresser": "dresser", "crate": "crate", "chest": "chest", "cart": "cart", "market_stall": "market_stall"}
 
 static var on := false     # 먹선 화풍 3D 화면일 때만(map_view가 켠다)
 static var theme := ""     # 맵 art.wear

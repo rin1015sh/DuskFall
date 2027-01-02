@@ -181,42 +181,70 @@ def stone(w, h, fx, fy, seed, half, tall, kind, lean=0.0):
 
 
 def grave(w, h, fx, fy, seed, flip):
-    """빈 무덤: 안에서 열린 구덩이 — 북쪽 흙벽이 보이고 바닥은 어둡다. 옆에 밀려난 흙더미와 널."""
+    """빈 무덤: 안에서 열린 구덩이 — 북쪽 흙벽이 보이고 바닥은 어둡다. 옆에 밀려난 흙더미와 널.
+    2027-01-02(P3): 모서리가 둥글고 둘레가 2~3도트 덩어리로 무너진 구덩이, 가운데가 부푼 흙더미(옛 것은 자로 자른 네모와 길쭉한 타원이었다)."""
     q = Pic(w, h, seed)
     r = q.r
-    gw, gh = 12, 21
+    gw, gh = 12.5, 21.5
     m = -1 if flip else 1
-    wob = [r.integers(-1, 2) for _ in range(200)]
-    # 흙더미(구덩이 옆 — 안에서 밀려나온 쪽)
-    for k in range(260):
-        a, d = r.uniform(0, 6.283), np.sqrt(r.random())
-        x = fx + m * (gw + 9) + np.cos(a) * d * 8
-        y = fy + 2 + np.sin(a) * d * 19
-        lv = 3.6 - np.cos(a) * d * 1.6 - np.sin(a) * d * 1.0 + r.normal(0, 0.5)
-        for ox, oy, dl in ((0, 0, 0.4), (1, 0, 0), (0, 1, -0.7), (1, 1, -1.2)):
-            q.dot(x + ox, y + oy, lvl(SOIL, lv + dl))
-    for y in range(-gh, gh + 1):
-        for x in range(-gw - 3, gw + 4):
-            ww = gw + wob[y + 60]
-            hh = gh + wob[x + 120]
-            ix, iy = abs(x) - ww, abs(y) - hh
-            if ix > 2 or iy > 2 or (ix > 0 and iy > 0):
+    ph = r.uniform(0, 6.283, 4)
+    wave = lambda t: np.sin(t * 2 + ph[0]) * 0.05 + np.sin(t * 5 + ph[1]) * 0.045 + np.sin(t * 9 + ph[2]) * 0.03
+
+    def rim(x, y):
+        """1 = 구덩이 둘레(둥근 네모), 안은 < 1"""
+        d = (abs(x / gw) ** 3.4 + abs(y / gh) ** 3.4) ** (1 / 3.4)
+        return d + wave(np.arctan2(y / gh, x / gw))
+
+    # 흙더미: 세 덩이가 이어진 둔덕. 왼쪽 위가 밝고 바깥은 풀 사이로 흩어진다
+    mounds = [(gw + 9.5, -9, 7.5, 9), (gw + 11, 3, 8.5, 10), (gw + 8.5, 13, 6.5, 7.5)]
+    for y in range(-26, 27):
+        for x in range(0, int(gw) + 22):
+            best = None
+            for cx, cy, rx, ry in mounds:
+                dx, dy = (x - cx) / rx, (y - cy) / ry
+                d = np.hypot(dx, dy) + wave(np.arctan2(dy, dx)) * 1.6
+                if d < 1 and (best is None or d < best[0]):
+                    best = (d, dx, dy)
+            if best is None:
                 continue
-            if ix > 0 or iy > 0:  # 헝클어진 테
-                if r.random() < 0.8:
-                    q.dot(fx + x, fy + y, lvl(SOIL, 4.4 + r.normal(0, 0.6)))
+            d, dx, dy = best
+            up = np.sqrt(max(0.0, 1 - d * d))
+            lv = 2.0 + up * 1.7 - dx * m * 0.9 - dy * 1.3
+            if (x // 2 * 7 + y // 2 * 13 + seed) % 9 == 0:  # 흙덩이: 2도트짜리
+                lv += 1.1 if up > 0.4 else -0.9
+            q.dot(fx + m * x, fy + y, lvl(SOIL, np.round(lv)))
+    for k in range(9):  # 굴러 나간 흙덩이
+        a = r.uniform(-1.3, 1.3)
+        x, y = gw + 11 + np.cos(a) * 11, np.sin(a) * 19
+        for ox, oy, l in ((0, 0, 4), (1, 0, 3), (0, 1, 2), (1, 1, 1)):
+            q.dot(fx + m * (x + ox), fy + y + oy, lvl(SOIL, l))
+    for y in range(-25, 26):
+        for x in range(-16, 17):
+            d = rim(x + 0.5, y + 0.5)
+            if d > 1.16:
                 continue
-            dn = y + hh  # 북쪽 가장자리에서
-            if dn < 11:
-                lv = 3.4 - dn * 0.26 + r.normal(0, 0.35) + (0.7 if (dn + x // 4) % 4 == 0 else 0)
-            elif abs(x) > ww - 2:
-                lv = 1.8 if x > 0 else 1.0
+            if d > 1.0:  # 무너진 테: 위·왼쪽은 그늘진 안턱, 아래·오른쪽은 볕 받는 턱
+                q.dot(fx + x, fy + y, lvl(SOIL, 5 if y > 4 or x > 6 else 4 if d > 1.08 else 3))
+                continue
+            north = sum(1 for i in range(1, 13) if rim(x + 0.5, y + 0.5 - i) <= 1.0)  # 북쪽 가장자리에서 몇 도트
+            side = rim(x + 2.6, y + 0.5) > 1.0
+            if north < 3:
+                lv = 3
+            elif north < 7:
+                lv = 2 if (x // 3 + north // 2) % 3 else 3
+            elif north < 11:
+                lv = 2 if (x // 4) % 2 else 1
+            elif side:
+                lv = 2
             else:
-                lv = 0.35 + r.random() * 0.5
+                lv = 1 if y < 8 or (x // 3 + y // 3) % 4 == 0 else 0.9
             q.dot(fx + x, fy + y, lvl(SOIL, lv))
-    for k in range(14):  # 바닥의 삭은 널 한 장
+    for k in range(13):  # 바닥의 삭은 널 두 장
         for t in range(4):
-            q.dot(fx - 6 + t, fy - 3 + k, lvl(WOOD, 1.7 - t * 0.4))
+            if k > 1 or t > 1:
+                q.dot(fx - 7 + t, fy - 2 + k, lvl(WOOD, 2.6 - t * 0.5))
+            if 2 < k < 11:
+                q.dot(fx + 2 + t, fy - 4 + k, lvl(WOOD, 2.0 - t * 0.5))
     return q
 
 

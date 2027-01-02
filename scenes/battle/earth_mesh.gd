@@ -50,7 +50,7 @@ func steps_up(v: String, o: Dictionary) -> void:
 			_ashlar(Vector3(s * (hw + 0.1), h * 0.5, 0.36 - 0.3 * i), Vector3(0.1, h * 0.5, 0.15), st * _r.randf_range(0.74, 0.95))
 		_ashlar(Vector3(s * (hw + 0.1), 0.3, 0.56), Vector3(0.13, 0.3, 0.1), st * 0.95)
 		ball(Vector3(s * (hw + 0.1), 0.68, 0.56), 0.1, st * 1.05)
-	_quad1("m", Vector3(-hw, 1.02, -0.42), Vector3(hw, 1.02, -0.42), Vector3(hw, 1.75, -0.44), Vector3(-hw, 1.75, -0.44), Vector3(0, 0, 1), Color(0.02, 0.02, 0.025))  # 위로 이어지는 어둠
+	_quad1("m", Vector3(-hw, 1.02, -0.42), Vector3(hw, 1.02, -0.42), Vector3(hw, 1.75, -0.44), Vector3(-hw, 1.75, -0.44), Vector3(0, 0, 1), st * 0.13)  # 위로 이어지는 어둠
 	for s: float in [-1.0, 1.0]:
 		_ashlar(Vector3(s * (hw + 0.07), 1.35, -0.42), Vector3(0.09, 0.42, 0.09), st * 0.86)
 	_ashlar(Vector3(0, 1.82, -0.42), Vector3(hw + 0.2, 0.1, 0.11), st)
@@ -63,12 +63,12 @@ func steps_down(_v: String, o: Dictionary) -> void:
 	_begin(o)
 	var st: Color = STONES.get(theme, STONES[""])
 	var hw := 0.52
-	_quad1("m", Vector3(-hw, 0.012, -0.5), Vector3(hw, 0.012, -0.5), Vector3(hw, 0.012, 0.42), Vector3(-hw, 0.012, 0.42), Vector3.UP, Color(0.012, 0.012, 0.016))
+	_quad1("m", Vector3(-hw, 0.012, -0.5), Vector3(hw, 0.012, -0.5), Vector3(hw, 0.012, 0.42), Vector3(-hw, 0.012, 0.42), Vector3.UP, st * 0.13)
 	for i in 6:  # 내려갈수록 좁고 어둡게 그린 디딤(바닥 밑은 땅에 가리니 눈속임으로)
 		var k := 1.0 - i / 6.0
 		var z := 0.36 - 0.135 * i
 		var w := hw - 0.025 * i
-		var c := st * (0.12 + 1.05 * k * k)
+		var c := st * (0.2 + 0.97 * k * k)
 		_quad1("m", Vector3(-w, 0.016 + 0.001 * i, z - 0.085), Vector3(w, 0.016 + 0.001 * i, z - 0.085), Vector3(w, 0.016 + 0.001 * i, z), Vector3(-w, 0.016 + 0.001 * i, z), Vector3.UP, c)
 		_quad1("m", Vector3(-w, 0.018 + 0.001 * i, z - 0.018), Vector3(w, 0.018 + 0.001 * i, z - 0.018), Vector3(w, 0.018 + 0.001 * i, z), Vector3(-w, 0.018 + 0.001 * i, z), Vector3.UP, c * 1.35)
 	for s: float in [-1.0, 1.0]:
@@ -152,11 +152,11 @@ func dug_hole(_v: String, o: Dictionary) -> void:
 		var q1 := Vector3(cos(b), 0, sin(b) * 0.8)
 		var w0 := 0.36 + 0.04 * sin(i * 2.3)
 		var w1 := 0.36 + 0.04 * sin((i + 1) % n * 2.3)
-		var deep := Color(0.01, 0.008, 0.008)
+		var deep := soil * (0.34 if sin(a) < -0.35 else 0.2)  # 북쪽 안벽은 한 단 밝게 — 새까만 판이 아니라 파인 자리로 보인다
 		_tri("m", Vector3(0, 0.014, 0.05), q0 * w0 + Vector3(0, 0.014, 0), q1 * w1 + Vector3(0, 0.014, 0), Vector3.UP, deep, deep, deep)
 		var hi := 0.1 + 0.07 * maxf(0.0, -sin(a))
 		var hj := 0.1 + 0.07 * maxf(0.0, -sin(b))
-		_quad("m", q0 * w0 + Vector3(0, 0.014, 0), q1 * w1 + Vector3(0, 0.014, 0), q1 * (w1 + 0.1) + Vector3(0, hj, 0), q0 * (w0 + 0.1) + Vector3(0, hi, 0), -q0 + Vector3(0, 0.6, 0), [soil * 0.25, soil * 0.25, soil * 1.1, soil * 1.1])
+		_quad("m", q0 * w0 + Vector3(0, 0.014, 0), q1 * w1 + Vector3(0, 0.014, 0), q1 * (w1 + 0.1) + Vector3(0, hj, 0), q0 * (w0 + 0.1) + Vector3(0, hi, 0), -q0 + Vector3(0, 0.6, 0), [soil * 0.4, soil * 0.4, soil * 1.1, soil * 1.1])
 		_quad("m", q0 * (w0 + 0.1) + Vector3(0, hi, 0), q1 * (w1 + 0.1) + Vector3(0, hj, 0), q1 * (w1 + 0.32) - Vector3(0, 0.02, 0), q0 * (w0 + 0.32) - Vector3(0, 0.02, 0), q0 + Vector3.UP, [soil * 1.3, soil * 1.3, soil * 0.85, soil * 0.85])
 		if _r.randf() < 0.55:
 			ball_sq(q0 * _r.randf_range(0.5, 0.72) + Vector3(0, 0.05, 0), Vector3(0.08, 0.06, 0.07) * _r.randf_range(0.6, 1.4), Color(0.33, 0.32, 0.3) * _r.randf_range(0.8, 1.2))
