@@ -64,8 +64,8 @@
     "image": "res://assets/actors/monsters/gale_wolf.webp",
     "doll": {
       "body": "quad",
-      "skin": "#5a5650",
-      "skin2": "#9a9488",
+      "skin": "#77726a",
+      "skin2": "#b0aa9c",
       "hair": "#3a3632",
       "extras": [
         "ears_pointed",

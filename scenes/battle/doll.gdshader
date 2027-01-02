@@ -5,6 +5,7 @@ shader_type spatial;
 //   kind 0 피부(단 폭 넓게, 그늘 붉게) · 1 천(빛점 없음, 주름) · 2 가죽(좁은 번들거림) · 3 쇠(하늘·지평선·땅 반사 띠) · 4 머리카락(결 줄 + 빛 고리)
 //   · 5 나무(길이 결) · 6 날(등줄 두 단 + 날 선)
 //   pattern: 0 없음 · 1 사슬 · 2 비늘 · 3 징 · 4 단색(눈 — 음영 없음) · 5 누빔 · 6 띠 · 8 큰 비늘 · 7 주름(망토·로브·치마 — 세로 골이 아래로 갈수록 깊다)
+//   짐승 등·어깨(2027-01-02 시각 리워크 C2 — 배율 1에서 털·비늘·돌이 갈리게, 볕 받는 쪽에만): 9 털 다발 · 10 가죽 비늘 · 11 돌 금
 //   무늬 한 칸은 화면 2도트에 맞춘다(그보다 잘면 모아레로 지글거린다). 부위 자기 좌표(lp)라 움직여도 몸에 붙어 있다.
 render_mode unshaded, cull_back, depth_draw_opaque;
 
@@ -27,6 +28,7 @@ uniform bool cloth_end = false;  // 자락 끝단(테) — 끝과 같은 만큼 
 
 varying vec3 wn;
 varying vec3 lp;
+varying vec3 lw;  // 부위 자기 좌표를 크기까지 친 것(반지름 1인 공을 늘려 쓰는 짐승 몸에서도 무늬 칸이 고르다)
 varying vec3 nloc;
 
 void vertex() {
@@ -44,6 +46,7 @@ void vertex() {
 	}
 	wn = (MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz;
 	lp = VERTEX;
+	lw = VERTEX * vec3(length(MODEL_MATRIX[0].xyz), length(MODEL_MATRIX[1].xyz), length(MODEL_MATRIX[2].xyz));
 	nloc = NORMAL;
 }
 
@@ -151,6 +154,26 @@ void fragment() {
 				float e = fract(yy) - us * us * 2.4;
 				if (e > 0.0 && e < 0.3) o *= 0.86;  // 겹친 비늘의 둥근 그늘(큰 짐승 — dragon_body.gd)
 				else if (e >= 0.3 && e < 0.5 && d > 0.3) o *= 1.07;
+			} else if (pattern == 9 && d > 0.1) {
+				// 털: 몸을 따라 뒤로 눕는 짧은 다발 — 2도트 너비, 4~5도트 길이. 밝은 것과 짙은 것이 섞인다
+				vec2 q = vec2((lw.x + lw.y) * 0.72, lw.z + lw.y * 0.35) / vec2(2.2, 6.0);
+				q.y += h1(floor(q.x) + 5.0);
+				float t = h1(floor(q.x) * 7.0 + floor(q.y) * 3.0);
+				if (fract(q.y) < 0.62) o *= t > 0.66 ? 1.2 : (t < 0.34 ? 0.8 : 1.0);
+			} else if (pattern == 10 && d > 0.0) {
+				// 가죽 비늘: 어긋난 벽돌 배열의 굵은 비늘 — 아랫선만 짙고 윗머리는 한 단 밝다
+				vec2 q = vec2((lw.x + lw.y) * 0.72, lw.z + lw.y * 0.35) / vec2(4.4, 4.0);
+				q.x += mod(floor(q.y), 2.0) * 0.5;
+				vec2 e = fract(q);
+				if (e.y < 0.45 - abs(e.x - 0.5) * 0.3 && e.y > 0.02) o *= abs(e.x - 0.5) > 0.3 ? 0.8 : 1.0;
+				else if (e.y > 0.55) o *= abs(e.x - 0.5) > 0.24 ? 0.8 : 1.14;
+			} else if (pattern == 11 && d > -0.1) {
+				// 돌: 꺾인 금 한 줄과 그 옆 밝은 모
+				vec2 q = vec2((lw.x + lw.y) * 0.72, lw.z + lw.y * 0.35);
+				float e = q.y + abs(fract(q.x / 9.0) - 0.5) * 7.0 + floor(q.x / 9.0) * 4.0;
+				float k = mod(e, 11.0);
+				if (k < 2.0) o *= 0.68;
+				else if (k < 4.0) o *= 1.14;
 			}
 		}
 		ALBEDO = o * bright;

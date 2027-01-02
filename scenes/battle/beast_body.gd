@@ -45,13 +45,19 @@ static func _seg(r: Node3D, p: Node3D, m: Material, at: Vector3, to: Vector3, r1
 	_b(r, p, m, to, Vector3.ONE * r2)
 
 
+## 살갗 재질 → 등·어깨에 얹는 무늬(doll.gdshader — 9 털 · 10 가죽 비늘 · 11 돌 금). 매끈한 살갗은 없음
+static func coat(kind: int) -> int:
+	return {K.HAIR: 9, K.LEATHER: 10, K.CLOTH: 11}.get(kind, 0)
+
+
 static func quad(r: Node3D) -> void:
 	var cs: Array = r._cols()
 	var skin: Color = cs[0]
 	var sk: int = r._skin_kind()
-	var m: Material = r._mat(skin, 0, sk)
-	var up: Material = r._mat(skin.darkened(0.1), 0, sk)
-	var lt: Material = r._mat(skin.lightened(0.07), 0, sk)
+	var pt := coat(sk)
+	var m: Material = r._mat(skin, pt, sk)
+	var up: Material = r._mat(skin.darkened(0.1), pt, sk)
+	var lt: Material = r._mat(skin.lightened(0.07), pt, sk)
 	var belly: Material = r._mat(cs[1], 0, sk)
 	var hm: Material = r._mat(cs[2], 0, K.HAIR)
 	var horn: Material = r._mat(Color(str(r.look.get("horn_color", "#d8cbb0"))), 0, K.WOOD)
