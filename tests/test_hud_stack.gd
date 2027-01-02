@@ -27,6 +27,11 @@ func test_big_notice_waits_for_combat_intro() -> void:
 	for i in 3:
 		n._process(0.1)
 	assert_eq(n.big_texts(), ["증원"], "연출이 지나면 뜬다")
+	n.wait_big(0.2)
+	assert_eq(n.big_texts(), [], "이미 뜬 글도 거두어 우선권 카드와 겹치지 않게")
+	for i in 3:
+		n._process(0.1)
+	assert_eq(n.big_texts(), ["증원"], "거둔 글은 뒤에 다시 뜬다")
 	n.blocked = func() -> bool: return true
 	n._process(0.1)
 	assert_false(n.feed.visible or n.big_box.visible, "큰 창이 열린 동안은 감춘다")

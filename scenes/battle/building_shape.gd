@@ -8,6 +8,7 @@ extends RefCounted
 
 const FRONT := 0.05   # 바깥 법선이 이만큼 남쪽이면 앞벽
 const SPLIT := 0.5    # 휜 벽을 나누는 폭(칸)
+const WALL_IN := 0.54  # 둘레선에서 벽 안면까지(벽 두께 — map_buildings.HT × 2)
 const RIM := 0.95     # 둘레선에서 이 안이면 바깥벽 칸
 
 
@@ -256,11 +257,43 @@ static func _floor(m, b: Dictionary, _i: int, k: int, y0: float) -> void:
 			for d: Vector2i in [Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i(1, 1), Vector2i(-1, 1)]:
 				var n := c + d
 				if m.grid.in_bounds(n) and not m.grid.has_flag(n, "wall") and not m.room.has(n):
-					m._flat(m.mv.ruin_t.top_key(n), Rect2(c.x, c.y, 1, 1), m.mv.ruin_t.floor_h(n), 0.86)
+					_yard(m, b, c, m.mv.ruin_t.top_key(n), m.mv.ruin_t.floor_h(n))
 					break
-		var sq := PackedVector2Array([Vector2(c), Vector2(c) + Vector2(1, 0), Vector2(c) + Vector2(1, 1), Vector2(c) + Vector2(0, 1)])
-		for q: PackedVector2Array in Geometry2D.intersect_polygons(sq, poly):
-			fan(m, fk, q, y0 + 0.006, Color(0.8, 0.8, 0.8))
+		for j in 3:  # 1/3칸 조각마다 벽 밑 그늘 — 벽 칸만 어두운 계단 무늬로 서지 않게
+			for i in 3:
+				var o := Vector2(c) + Vector2(i, j) / 3.0
+				var sq := PackedVector2Array([o, o + Vector2(1, 0) / 3.0, o + Vector2(1, 1) / 3.0, o + Vector2(0, 1) / 3.0])
+				for q: PackedVector2Array in Geometry2D.intersect_polygons(sq, poly):
+					var t := Geometry2D.triangulate_polygon(q)
+					for n in range(0, t.size(), 3):
+						var v := [q[t[n]], q[t[n + 1]], q[t[n + 2]]]
+						m._tri(fk, _v(v[0], y0 + 0.006), _v(v[1], y0 + 0.006), _v(v[2], y0 + 0.006), Vector3.UP, _foot_col(b, v[0]), _foot_col(b, v[1]), _foot_col(b, v[2]))
+
+
+static func _foot_col(b: Dictionary, p: Vector2) -> Color:
+	var k := 1.0 - 0.5 * foot_dark(b, p)
+	return Color(k, k, k)
+
+
+## 벽 칸 가운데 집 밖으로 드러난 마당: 1/3칸 조각마다 벽 밑 그늘 — 이웃 땅(terrain_ruin._ao)과 같은 식이라 칸 모양이 안 보인다(2027-01-02)
+static func _yard(m, b: Dictionary, c: Vector2i, key: String, y: float) -> void:
+	var at := func(i: int, j: int) -> Vector2: return Vector2(c) + Vector2(i, j) / 3.0
+	for j in 3:
+		for i in 3:
+			var q := [at.call(i, j), at.call(i + 1, j), at.call(i + 1, j + 1), at.call(i, j + 1)]
+			var col := q.map(func(p: Vector2) -> Color: return _foot_col(b, p))
+			m._quad(key, _v(q[0], y), _v(q[1], y), _v(q[2], y), _v(q[3], y), Vector3.UP, col)
+
+
+## 바닥 점 p의 벽 밑 그늘(1 = 벽에 닿음 → 0 = 0.9칸 떨어짐): 칸이 아니라 건물 둘레에서 잰다. 집 안쪽 점은 벽 안면부터
+static func foot_dark(b: Dictionary, p: Vector2) -> float:
+	var o: PackedVector2Array = b["outline"]
+	var best := INF
+	for i in o.size():
+		best = minf(best, Geometry2D.get_closest_point_to_segment(p, o[i], o[(i + 1) % o.size()]).distance_to(p))
+	if Geometry2D.is_point_in_polygon(p, o):
+		best = maxf(0.0, best - WALL_IN)
+	return clampf(1.0 - best / 0.9, 0.0, 1.0)
 
 
 ## 평평한 여러모꼴 판

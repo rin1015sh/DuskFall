@@ -562,7 +562,12 @@ var _shadow_tex: Texture2D
 
 func _info_cell(c: Vector2i, org: Vector2) -> void:
 	var o := (c - Vector2i(org)) * LIGHT_RES
-	_l_info.fill_rect(Rect2i(o, Vector2i(LIGHT_RES, LIGHT_RES)), Color(float(_light_lv[_ci(c)]) * 0.5, bld_b.roof_y(c) / 32.0 if bld_b != null else 0.0, float(grid.base_light(c)) * 0.5))
+	var col := Color(float(_light_lv[_ci(c)]) * 0.5, bld_b.roof_code(c) if bld_b != null else 0.0, float(grid.base_light(c)) * 0.5)
+	_l_info.fill_rect(Rect2i(o, Vector2i(LIGHT_RES, LIGHT_RES)), col)
+	if bld_b != null and not bld_b.shaped(c).is_empty():  # 둥글거나 비스듬한 집의 벽 칸: 벽 안쪽 조각은 방으로(칸 계단이 안 보이게)
+		for k in LIGHT_RES * LIGHT_RES:
+			var q := Vector2i(k % LIGHT_RES, k / LIGHT_RES)
+			_l_info.set_pixelv(o + q, Color(col.r, bld_b.roof_code(c, Vector2(c) + (Vector2(q) + Vector2(0.5, 0.5)) / LIGHT_RES), col.b))
 
 
 ## 수관 그늘: 나무(키트 id tree_*)마다 수관 크기 둥근 그늘을 칸당 CANOPY_RES 화소 그림에 모아 바닥 셰이더(맵·둘레)에 준다.

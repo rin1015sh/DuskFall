@@ -219,7 +219,9 @@ void fragment() {
 		bool on_roof = false;
 		float room = 0.0;  // 방 안이고 바탕이 밝은 만큼
 		if (texture(flat_tex, uv).r < 0.5) {
-			float roof_y = inf.g * 32.0;
+			// 지붕 높이는 섞지 않고 제 칸 값으로: 섞으면 벽 칸 가장자리가 지붕으로 읽혀 밝은 띠가 섰다(땅의 계단 띠·벽의 세로 줄, 2027-01-02)
+			float rg = texelFetch(info_tex, ivec2(uv * vec2(textureSize(info_tex, 0))), 0).g;
+			float roof_y = mod(rg, 0.5) * 32.0;  // 0.5 넘으면 방 안 칸(벽 칸 아님)
 			inf = texture(info_tex, (ragged(p) - l_origin) / l_size).rgb;
 			// 빛 단계 색 틀기도 칸 경계가 안 보이게 반 칸 둘레 평균
 			lv_s = (inf.r * 2.0 + texture(info_tex, (p + vec2(0.5, 0.0) - l_origin) / l_size).r + texture(info_tex, (p - vec2(0.5, 0.0) - l_origin) / l_size).r
@@ -229,7 +231,7 @@ void fragment() {
 			if (on_roof) {
 				lv_s = roof_lv;
 				inf.b = roof_lv;
-			} else if (roof_y > 0.05) {
+			} else if (rg > 0.5) {
 				room = clamp(inf.b, 0.0, 1.0);
 				inf.b *= 0.5;  // 방 안 등불은 한낮에도 반은 산다
 			}

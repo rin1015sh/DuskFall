@@ -13,6 +13,7 @@ const VoidSky := preload("res://scenes/battle/void_sky.gd")
 const V := preload("res://scenes/battle/view3d.gd")
 const Contour := preload("res://scenes/battle/ruin_contour.gd")
 const Meadow := preload("res://scenes/battle/map_meadow.gd")
+const BldShape := preload("res://scenes/battle/building_shape.gd")
 const Blend := preload("res://scenes/battle/terrain_blend.gd")  # 재질이 바뀌는 자리
 const WallRelief := preload("res://scenes/battle/wall_relief.gd")  # 돌담 버팀 기둥·갓
 const Cave := preload("res://scenes/battle/map_cave.gd")  # 동굴 구역(맵 art.caves)
@@ -412,6 +413,10 @@ func _ao(c: Vector2i, px: float, pz: float) -> float:
 				continue
 			var nh := top_h(n)
 			if nh <= hc:
+				continue
+			var hb: Dictionary = mv.bld_b.shaped(n) if mv.bld_b != null else {}
+			if not hb.is_empty():  # 둥글거나 비스듬한 집: 벽 칸이 아니라 둘레에서 잰다
+				dark = maxf(dark, BldShape.foot_dark(hb, Vector2(px, pz)))
 				continue
 			var rx := clampf(px, n.x, n.x + 1)
 			var rz := clampf(pz, n.y, n.y + 1)

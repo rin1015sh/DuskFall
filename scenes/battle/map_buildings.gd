@@ -114,6 +114,11 @@ func _init(host) -> void:
 	_find_steps()
 
 
+func shaped(c: Vector2i) -> Dictionary:
+	var i: int = owner.get(c, -1)
+	return list[i] if i >= 0 and (list[i] as Dictionary).has("outline") else {}
+
+
 func owns(c: Vector2i) -> bool:
 	return owner.has(c)
 
@@ -172,6 +177,14 @@ func floor_key(c: Vector2i) -> String:
 	if house_room(c) and not steps.has(c) and grid.height(c) >= int(list[room[c]]["data"]["base"]) + 2:
 		return "floorboard"  # 복층 마루는 늘 널(돌바닥 예배당에서도 높은 곳이 갈린다)
 	return String(list[room[c]]["data"].get("floor", list[room[c]]["style"].get("floor", ""))) if room.has(c) else ""
+
+
+## 빛 판이 읽는 지붕 값: 벽 높이/32(0.5 미만), 방 안 바닥 칸이면 0.5를 더한다(pixel_light.gdshader)
+## p = 둥글거나 비스듬한 집 벽 칸 안의 한 점(벽 안면 안쪽이면 방으로 친다)
+func roof_code(c: Vector2i, p := Vector2.INF) -> float:
+	var y := minf(roof_y(c) / 32.0, 0.49)
+	var indoor := room.has(c) or p != Vector2.INF and Geometry2D.is_point_in_polygon(p, shaped(c)["inline"])
+	return y + 0.5 if y > 0.001 and indoor else y
 
 
 ## 지붕 덮인 집 칸의 벽 윗높이(빛 판이 이보다 높은 면을 지붕으로 본다), 아니면 0

@@ -204,9 +204,14 @@ func big(key: String, text: String, n: int = 0, col: Color = S.GOLD, secs: float
 	tw.tween_property(lb, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
-## 큰 알림을 secs초 미룬다
+## 큰 알림을 secs초 미룬다. 이미 떠 있는 것도 거두었다가 뒤에 다시 띄운다(증원 예고가 우선권 카드에 가려 읽히지 않았다, 2027-01-02)
 func wait_big(secs: float) -> void:
 	_hold = maxf(_hold, secs)
+	for key: String in _big:
+		var b: Dictionary = _big[key]
+		if is_instance_valid(b["label"]) and not b.has("leaving"):
+			_later.append([key, b["base"], b["n"], b["label"].get_theme_color("font_color"), b["timer"]])
+	hush()
 
 
 func _big_line(text: String, n: int) -> String:
