@@ -42,6 +42,7 @@
   죽은 적 그늘색 가라앉힘(actor_view DEAD_SHADE)·쓰러진 아군 사망 내성 점(Hud._death_dots), 마우스 올림 정보 = 칸 옆 상자 하나(칩 + 글, 대상 판은 이름·HP·상태).
   색 표 단일 출처 = ui_style(DAMAGE_COL·SCHOOL_COL·RARITY_COL·school_deep·rarity_deep·SCREEN_*·ACCENT), 이름 = UiText(damage_name·ability_name).
   전투 시작 = 배너(전투 시작!·기습!·기습당했다!) + 우선권 줄(scenes/ui/initiative_intro.gd — 턴 순서 초상·이니셔티브 숫자·기습 딱지, scene_flow._combat_intro). 캡처 `--give= --xp= --notify_err=`.
+  큰 알림·우선권 줄은 큰 창(notify.blocked)·반응 창(init_intro.busy)이 떠 있으면 숨고 시간도 멈춘다. 체력 막대는 도트 단위로 그리고 겹치면 위로 비킨다(actor_view Hud.stack, tests/test_hud_stack.gd — 2027-01-02).
 
   주문 즐겨찾기 Actions.favorites(단축 막대 맨 앞, 주문서 ★), 화면 크기 바뀌면 battle_scene._on_viewport_resized. 캡처 `--fav=주문,주문`(--spellbook과), `--resize=WxH --resize_at=<프레임>`.
   연출 캡처(몬스터 행동은 `--do=monster:<행동 id>@x,y --monster=<id> --map=test_arena`, 아이템·행동 키는 `--do=act:<키>@x,y --give=<아이템>`(행동하는 캐릭터에게도 하나), 시트는 godot `--fixed-fps 30` — docs/tech/fx.md): `--do=<행동>@x,y --do_by=<생물> --do_from=x,y --do_at=<프레임> --shots=f1,f2,... --sheet_scale=0.5`(한 장 시트), `--roll=anim`(판정 주사위). 범위 주문 피해 숫자는 고리가 닿을 때(vfx._delay_for).

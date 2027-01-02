@@ -23,6 +23,9 @@ var big_box: VBoxContainer
 var _big: Dictionary = {}  # 열쇠 → {label, n, base, timer}
 var error_label: Label
 var _rows: Dictionary = {}  # 합칠 열쇠 → {row, label, n, base, timer}
+var blocked := Callable()  # 큰 창이 열려 있는가 — 열린 동안은 감추고 시간도 멈춘다(창 글자를 덮지 않게, 닫으면 이어서 보인다)
+var _hold := 0.0  # 큰 알림을 미루는 남은 시간(전투 시작 연출이 같은 자리를 쓴다)
+var _later: Array = []  # 미뤄 둔 큰 알림 [key, text, n, col, secs]
 var _err_t := 0.0  # 실패 글 남은 시간(초)
 
 
@@ -172,6 +175,9 @@ func push(key: String, text: String, n: int = 0, col: Color = S.TEXT, icon: Text
 
 ## 굵은 글(경험치·레벨 업). n > 0이면 "+n 글"이고 같은 열쇠는 더한다.
 func big(key: String, text: String, n: int = 0, col: Color = S.GOLD, secs: float = 2.2) -> void:
+	if _hold > 0.0:
+		_later.append([key, text, n, col, secs])
+		return
 	if _big.has(key) and is_instance_valid(_big[key]["label"]) and not _big[key].has("leaving"):
 		var r: Dictionary = _big[key]
 		r["n"] = int(r["n"]) + n
@@ -196,6 +202,11 @@ func big(key: String, text: String, n: int = 0, col: Color = S.GOLD, secs: float
 	var tw := lb.create_tween().set_parallel()
 	tw.tween_property(lb, "modulate", Color.WHITE, 0.2)
 	tw.tween_property(lb, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## 큰 알림을 secs초 미룬다
+func wait_big(secs: float) -> void:
+	_hold = maxf(_hold, secs)
 
 
 func _big_line(text: String, n: int) -> String:
@@ -240,6 +251,18 @@ func _process(delta: float) -> void:
 	if _err_t > 0.0:
 		_err_t -= delta
 		error_label.modulate.a = clampf(_err_t / 0.3, 0.0, 1.0)
+	if _hold > 0.0:
+		_hold -= delta
+		if _hold <= 0.0:
+			var late := _later
+			_later = []
+			for a: Array in late:
+				big.callv(a)
+	var covered: bool = blocked.is_valid() and blocked.call()
+	feed.visible = not covered
+	big_box.visible = not covered
+	if covered:
+		return
 	for key: String in _big.keys():
 		var b: Dictionary = _big[key]
 		if not is_instance_valid(b["label"]):

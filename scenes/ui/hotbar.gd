@@ -1,6 +1,6 @@
 extends HBoxContainer
 ## 하단 단축 막대(BG3 배치 참고, 표현 계층):
-##   원형 초상(HP 고리) | 무기 세트(근접·원거리) | [턴 자원 표시] [아이콘 칸 — 구역 사이 붉은 구분선] [아래 탭] | 모래시계(턴 종료) · 보조 원 버튼
+##   원형 초상(HP 고리) | 무기 세트(근접·원거리) | [턴 자원 표시] [아이콘 칸 — 구역 사이 청동 구분선] [아래 탭] | 모래시계(턴 종료) · 보조 원 버튼
 ## 규칙은 모른다 — 행동 목록·사용 가능 여부는 scripts/rules/actions.gd가 준다.
 
 signal action_chosen(key: String)
@@ -398,7 +398,7 @@ func _draw_sections(world: Dictionary, c: Node, explore: bool, lists: Dictionary
 		if not first:
 			var div := ColorRect.new()
 			div.color = S.DIVIDER
-			div.custom_minimum_size = Vector2(4, SLOT.y * 2 + 3)
+			div.custom_minimum_size = Vector2(2, SLOT.y * 2 + 3)
 			sections.add_child(div)
 		first = false
 		var g := GridContainer.new()

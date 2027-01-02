@@ -17,7 +17,7 @@ static func style_button(b: Button) -> void:
 	b.add_theme_color_override("font_hover_color", Color(1.0, 0.9, 0.62))
 	b.add_theme_color_override("font_focus_color", Color(1.0, 0.9, 0.62))
 	b.add_theme_color_override("font_pressed_color", S.GOLD)
-	b.add_theme_color_override("font_disabled_color", Color(S.TEXT_DIM, 0.45))
+	b.add_theme_color_override("font_disabled_color", Color(S.TEXT_DIM, 0.72))
 
 
 ## 틀 없는 메뉴 줄(2026-12-26): 평소엔 글만, 고르면 왼쪽에 금 막대와 옅은 빛. 손가락으로 누를 높이는 그대로 둔다.

@@ -327,7 +327,7 @@ func _equip_slot(c: Node, slot: String, size_px: int = 46) -> Control:
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		l.add_theme_font_size_override("font_size", 10)
-		l.add_theme_color_override("font_color", Color(S.TEXT_DIM, 0.6))
+		l.add_theme_color_override("font_color", Color(S.TEXT_DIM, 0.8))  # 빈 칸 글자 대비 3:1 넘게(0.6은 2.8:1)
 		p.add_child(l)
 		p.tooltip_text = "%s — %s" % [UiText.t("slot_" + slot), UiText.t("empty_slot")]
 	return p

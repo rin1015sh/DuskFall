@@ -402,6 +402,11 @@ func _build_ui() -> void:
 	root.add_child(tutor)
 	s.notify = NotifyFeed.new()
 	root.add_child(s.notify)
+	s.notify.blocked = func() -> bool:
+		for w: Variant in [s.sheet, s.spellbook, s.level_win, s.map_win, s.save_win]:
+			if w != null and (w as CanvasItem).visible:
+				return true
+		return false
 	s.defeat_win = DefeatScreen.new()
 	s.defeat_win.load_pressed.connect(s.flow._defeat_load)
 	s.defeat_win.restart_pressed.connect(func() -> void: s.get_tree().reload_current_scene())
@@ -416,13 +421,17 @@ func _build_ui() -> void:
 	if s.flow._use_fade():
 		s.fade.cover_now()  # 첫 화면이 그려지기 전에 덮고 _ready 끝에서 지역 이름과 함께 걷어 낸다
 	s.banner = S.title("", 44)
-	s.banner.set_anchors_preset(Control.PRESET_CENTER)
+	s.banner.set_anchors_preset(Control.PRESET_TOP_WIDE)  # 화면 폭 전체에서 가운데 정렬(글자 폭만큼 오른쪽으로 밀려 있었다, 2027-01-02)
+	s.banner.offset_top = InitiativeIntro.TOP - 6
+	s.banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	s.banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	s.banner.add_theme_color_override("font_outline_color", Color.BLACK)
 	s.banner.add_theme_constant_override("outline_size", 8)
 	s.banner.visible = false
 	root.add_child(s.banner)
 	s.init_intro = InitiativeIntro.new()
 	root.add_child(s.init_intro)
+	s.init_intro.busy = func() -> bool: return s.reaction_prompt != null and s.reaction_prompt.visible
 	s.boss_bar = BossBar.new()
 	s.boss_bar.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	s.boss_bar.position = Vector2(-BossBar.W / 2.0, 80)

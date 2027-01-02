@@ -75,7 +75,59 @@ class Hud extends Node2D:
 	## 화면 위 표시: HP 막대·임시 HP·알아챔(?, !). 3D 발 위치를 화면에 투영해 그린다.
 	## HP는 탄·효과가 닿을 때(_last_hp — hold 동안 그대로) 줄고, 흰 막대가 따라 줄어든다(HpBar.trail_of — 검토 P2-1).
 	static var off := false  # 컷신 중에는 감춘다
+	static var all: Array = []  # 지금 있는 표시들(막대가 서로 비키게)
+	static var slots := {}  # 생물 그림 → 막대를 위로 올린 화소(화면)
+	static var slot_frame := -1
+	const W := 46.0
+	const H := 8.0  # 막대 높이 4도트: 테 1 + 속 2 + 테 1(옛 6은 테가 반 도트였다)
+	const DOT := 2.0  # 1도트(그리는 단위)
+	const GAP := 2.0
 	var view: Node3D
+
+	func _enter_tree() -> void:
+		all.append(self)
+
+	func _exit_tree() -> void:
+		all.erase(self)
+
+	func has_bar() -> bool:
+		var c: Node = view.creature if view != null else null
+		return c != null and not c.dead and view.visible and (c.team == "party" or view.reveal_hp)
+
+	## 붙어 선 이들의 막대가 겹치면 뒤쪽(화면 위) 것이 위로 비킨다(2027-01-02 — 넷이 붙으면 둘만 보였다). 프레임에 한 번.
+	static func lay_out(cam: Camera3D, z: float) -> void:
+		var f := Engine.get_process_frames()
+		if f == slot_frame:
+			return
+		slot_frame = f
+		slots = {}
+		var at: Array = []
+		for h: Node2D in all:
+			if h.has_bar():
+				var p := cam.unproject_position(h.view.global_position + Vector3(0, float(int(h.view.creature.altitude)), 0))
+				at.append([p.y, p.x, h.view, p.y - (h.view.sprite_px_height() + H) * z])
+		at.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0] or (a[0] == b[0] and a[1] < b[1]))
+		var tops: Array = at.map(func(a: Array) -> Vector2: return Vector2(a[1] - W * 0.5 * z, a[3]))
+		var ups := stack(tops, Vector2(W, H) * z, GAP * z)
+		for i in ups.size():
+			slots[at[i][2]] = ups[i]
+
+	## 막대 왼쪽 위 자리들(앞사람부터) → 저마다 위로 올릴 화소
+	static func stack(tops: Array, sz: Vector2, gap: float) -> Array:
+		var placed: Array = []
+		var ups: Array = []
+		for t: Vector2 in tops:
+			var y := t.y
+			var again := true
+			while again:
+				again = false
+				for q: Vector2 in placed:
+					if absf(q.x - t.x) < sz.x + gap and absf(q.y - y) < sz.y + gap - 0.01:
+						y = q.y - sz.y - gap
+						again = true
+			placed.append(Vector2(t.x, y))
+			ups.append(t.y - y)
+		return ups
 
 	func _process(_d: float) -> void:
 		if view != null and view.creature != null and HpBar.trailing(view.creature):
@@ -89,18 +141,20 @@ class Hud extends Node2D:
 		var air: float = float(int(c.altitude))
 		var foot := cam.unproject_position(view.global_position + Vector3(0, air, 0))
 		var z: float = view.get_viewport().get_visible_rect().size.y / (cam.size * V.T) if cam.projection == Camera3D.PROJECTION_ORTHOGONAL else 1.0
+		foot = (foot / (DOT * z)).round() * DOT * z  # 글자·막대도 화면 도트 자리에(참고 글 05·08)
 		draw_set_transform(foot, 0, Vector2(z, z))
 		var head: float = view.sprite_px_height()
-		var top := Vector2(0, -head - 6)
-		var w := 46.0
+		lay_out(cam, z)
+		var top := Vector2(-DOT * 0.5, -snappedf(head + H + float(slots.get(view, 0.0)) / z, DOT))
+		var w := W
 		var ratio: float = clampf(float(view._last_hp) / maxf(c.hp_max, 1), 0.0, 1.0)
 		var trail: float = HpBar.trail_of(c, ratio)
 		if c.team == "party" or view.reveal_hp:
-			draw_rect(Rect2(top + Vector2(-w / 2, 0), Vector2(w, 6)), Color(0, 0, 0, 0.7))
+			draw_rect(Rect2(top + Vector2(-w / 2, 0), Vector2(w, H)), Color(0.05, 0.04, 0.035))
 			var col2: Color = {"party": Color(0.3, 0.85, 0.35), "enemy": Color(0.9, 0.3, 0.25)}.get(c.team, Color(0.9, 0.75, 0.3))
 			if trail > ratio:
-				draw_rect(Rect2(top + Vector2(-w / 2 + 1, 1), Vector2((w - 2) * trail, 4)), HpBar.TRAIL_COL)
-			draw_rect(Rect2(top + Vector2(-w / 2 + 1, 1), Vector2((w - 2) * ratio, 4)), col2)
+				draw_rect(Rect2(top + Vector2(-w / 2 + DOT, DOT), Vector2(snappedf((w - DOT * 2.0) * trail, DOT), H - DOT * 2.0)), HpBar.TRAIL_COL)
+			draw_rect(Rect2(top + Vector2(-w / 2 + DOT, DOT), Vector2(ceilf((w - DOT * 2.0) * ratio / DOT) * DOT, H - DOT * 2.0)), col2)
 		# 알아챔 표시(5단계): 의심·수색 = ?, 발견 = !
 		var mark := ""
 		for k in c.awareness:
@@ -114,7 +168,7 @@ class Hud extends Node2D:
 			draw_string(f, top + Vector2(-6, -8), mark, HORIZONTAL_ALIGNMENT_LEFT, -1, 26,
 				Color(1, 0.25, 0.2) if mark == "!" else Color(1, 0.85, 0.2))
 		if c.temp_hp > 0 and (c.team == "party" or view.reveal_hp):
-			draw_rect(Rect2(top + Vector2(-w / 2, -3), Vector2(minf(w, c.temp_hp * 4.0), 2)), Color(0.6, 0.8, 1.0))
+			draw_rect(Rect2(top + Vector2(-w / 2, -DOT), Vector2(minf(w, c.temp_hp * 4.0), DOT)), Color(0.6, 0.8, 1.0))
 		if c.team == "party" and c.is_down():
 			_death_dots(c, Vector2(0, -34))
 

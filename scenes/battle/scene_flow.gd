@@ -181,7 +181,8 @@ func _combat_intro() -> void:
 			else:
 				foe_surprised = true
 	var key := "surprised_banner" if party_surprised else ("surprise_banner" if foe_surprised else "combat_start")
-	s._flash_banner(UiText.t(key), 2.0, S.WARN if party_surprised else S.GOLD)
+	s._flash_banner(UiText.t(key), s.init_intro.BANNER_T, S.WARN if party_surprised else S.GOLD)
+	s.notify.wait_big(s.init_intro.STAY)  # 큰 알림(증원 예고·경험치)은 우선권 줄이 지나간 뒤에
 	Sfx.play(Sfx.combat_start_key(s.foes))
 	s.init_intro.show_order(tm.order)
 	var boss := _combat_boss()

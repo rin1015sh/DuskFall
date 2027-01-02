@@ -1,6 +1,6 @@
 extends Control
 ## 전투 시작 우선권 보이기(2026-12-06 사용자 '우선권도 전투 시작 때 아이콘이랑 함께').
-## 배너(전투 시작!·기습!·기습당했다!) 아래에 턴 순서대로 초상 + 이니셔티브 숫자(d4 + 민첩)를 한 장씩 튀어나오게 늘어놓고
+## 배너(전투 시작!·기습!·기습당했다!)가 지나간 그 자리에(2027-01-02 — 한 번에 하나, 인물을 덮지 않게 턴 줄 아래) 턴 순서대로 초상 + 이니셔티브 숫자(d4 + 민첩)를 한 장씩 튀어나오게 늘어놓고
 ## 2.6초 뒤 사라진다. 파티는 청록·적은 붉은 아래 띠, 기습당한 생물은 '기습' 딱지(첫 턴 이동·행동·반응 없음).
 ## 규칙은 모른다 — battle_scene이 TurnManager.order를 넘긴다.
 
@@ -9,9 +9,12 @@ const UiText := preload("res://scenes/ui/ui_text.gd")
 
 const STAY := 2.6
 const MAX_CARDS := 12
+const TOP := 150.0  # 턴 줄·보스 막대 아래 — 배너·큰 알림과 같은 자리를 차례로 쓴다
+const BANNER_T := 0.9  # 배너가 먼저 머무는 시간
 
 var row: HBoxContainer
 var _t := 0.0
+var busy := Callable()  # 가운데 창(반응 묻기)이 떠 있는가 — 떠 있으면 비켜 준다
 
 
 func _ready() -> void:
@@ -20,11 +23,9 @@ func _ready() -> void:
 	row = HBoxContainer.new()
 	row.anchor_left = 0.5
 	row.anchor_right = 0.5
-	row.anchor_top = 0.5
-	row.anchor_bottom = 0.5
 	row.offset_left = -400
 	row.offset_right = 400
-	row.offset_top = 70  # 가운데 배너 바로 아래
+	row.offset_top = TOP
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 8)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -45,7 +46,7 @@ func show_order(order: Array) -> void:
 		row.add_child(card)
 		card.modulate = Color(1, 1, 1, 0)
 		var tw := card.create_tween()
-		tw.tween_interval(0.12 + 0.07 * n)
+		tw.tween_interval(BANNER_T + 0.07 * n)
 		tw.tween_property(card, "modulate", Color(1.3, 1.3, 1.3, 1.0), 0.12)
 		tw.tween_property(card, "modulate", Color.WHITE, 0.15)
 		n += 1
@@ -98,6 +99,7 @@ func _card(c: Node) -> Control:
 func _process(delta: float) -> void:
 	if not visible:
 		return
+	row.visible = not (busy.is_valid() and busy.call())
 	_t -= minf(delta, 0.1)
 	if _t < 0.4:
 		modulate.a = clampf(_t / 0.4, 0.0, 1.0)

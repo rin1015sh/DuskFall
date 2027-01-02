@@ -26,6 +26,10 @@ const SCATTER := {
 }
 const SCATTER_EDGE := 1.2
 const DECOR_KIT := "res://assets/pixel_decor/kit.json"
+## 먹선 맵에서는 옛 잔풀 시트(밑동이 일자로 잘린 민무늬 덩어리·새까만 밑줄) 대신 들풀 시트의 같은 것을 쓴다(2027-01-02). [id, 변형들 — 옛 변형 a·b·c… 차례]
+const INK_SWAP := {"tuft": ["clump", ["low_a", "fan_a", "low_a", "low_b", "arch_a", "tall_a"]], "flowers": ["flowers", ["white_0", "yellow_0", "red_0", "violet_0"]], "pebble": ["stones", ["d"]]}
+const TUFT_DRY := ["low_dry", "arch_dry", "low_dry", "low_dry", "arch_dry", "tall_dry"]
+const TUFT_SHADE := ["low_b", "fan_b", "low_b", "dock_b", "arch_b", "fan_b"]
 const RUIN_SCATTER := 0.4  # 유적 지형 맵 흩뿌림 배율
 ## 바닥 디테일 소품(맵 도형 층 scatter의 안 막는 것 중): 유적 맵 넓은 바닥 가운데서는 RUIN_OPEN_K만 남긴다
 const GROUND_DETAIL := ["grass_tall", "flowers", "weeds", "gravel", "footprints", "straw_scatter", "fallen_leaves", "moss_patch",
@@ -255,6 +259,16 @@ func _lay_xform(xf: Transform3D) -> Transform3D:
 
 
 func _decor(dk: RefCounted, id: String, v: String, flip: bool, pos: Vector3, tint: Color, decal_lift := false, lay := false) -> void:
+	if INK_SWAP.has(id) and DungeonKit.look_dir != "":
+		var ink: RefCounted = DungeonKit.open(DungeonKit.look_dir.path_join("meadow_kit.json"))
+		if not ink.data.is_empty():
+			dk = ink
+			var set_of: Array = INK_SWAP[id][1]
+			if id == "tuft":
+				var key: String = mv.ruin_t.top_key(Vector2i(floori(pos.x), floori(pos.z))) if mv.ruin_t != null else "grass"
+				set_of = TUFT_DRY if key == "grass_dry" else TUFT_SHADE if key == "moss" else set_of
+			v = set_of[maxi(0, v.unicode_at(0) - 97) % set_of.size()]
+			id = INK_SWAP[id][0]
 	if decal_lift and String(dk.info(id).get("layer", "stand")) == "decal":
 		pos.y += V.LIFT
 	if MapView3D.batch_decor and MapView3D.art_dots > 0.0 and not Kit3D.BATCH_SKIP.has(id) and not Kit3D.GLOWING.has(id):

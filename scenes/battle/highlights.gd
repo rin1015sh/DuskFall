@@ -309,7 +309,22 @@ func _explore_marks(g: Node) -> void:
 	for e: Dictionary in scene.world.get("examines", []):
 		if Interact.examine_open(scene.world, e):
 			var ec := Vector2i(int(e["cell"][0]), int(e["cell"][1]))
-			_cell(g, ec, Color(1, 0.9, 0.3, 0.06), Color(1, 0.9, 0.3, 0.7))
+			_gem(Vector2(ec) + Vector2(0.5, 0.86))
+
+## 살펴볼 것 표식(2027-01-02 — 노란 칸 네모 대신): 칸 앞쪽에 놓인 작은 금색 마름모. 도트 단위로 쌓아 계단이 고르다.
+## 카메라 쪽으로 당겨 앞칸 표지판·수풀에는 안 가리고 지붕에는 가린다(직교 카메라라 화면 자리는 같다)
+func _gem(at: Vector2) -> void:
+	const DOT := 1.0 / 32.0
+	const DARK := Color(0.13, 0.09, 0.05, 1.0)
+	var o := _at(at) + Vector3(0, V.SIN_P, cos(V.PITCH)) * 1.5
+	for lay: Array in [[4, DARK, 0], [3, Color(0.78, 0.6, 0.28, 1.0), 0], [1, Color(1.0, 0.9, 0.6, 1.0), -1]]:
+		var r: int = lay[0]
+		for dy in range(-r, r + 1):
+			var w := (r - absi(dy) + 0.5) * DOT
+			var x := float(lay[2]) * DOT
+			var z0 := (dy - 0.5 + float(lay[2])) * DOT / V.SIN_P
+			var z1 := z0 + DOT / V.SIN_P
+			_quad(o + Vector3(x - w, 0, z0), o + Vector3(x + w, 0, z0), o + Vector3(x + w, 0, z1), o + Vector3(x - w, 0, z1), lay[1])
 
 ## 매끄러운 범위 윤곽(칸 좌표 → 화면: 바닥 기준)
 func _shape_outline(sh: Dictionary, col: Color) -> void:
