@@ -16,6 +16,7 @@ KIT = os.path.join(ROOT, "assets/dungeon_kit/kit.json")
 OUT = os.path.join(ROOT, "assets/ink_kit")
 KEEP = ("flowers", "mushroom", "toadstool", "tuft", "fern", "clump", "grass", "weeds", "cattail", "crystal", "mana_orb", "rune", "magic", "coin", "gem", "web", "cobweb")
 GROOVED = ("temple_column",)
+PIERCED = ("headstone",)  # 돌인데 한 줄로 구멍이 뚫려 땅이 점선처럼 비치던 것
 RICH, TONES = 96, 48  # 한 그림의 색 수: 이보다 많으면 묶는다(키트 그림 가운데값 24색, 가장 많아도 74색)
 GAP = 24  # 여덟 이웃 어느 것과도 이만큼(255 중) 넘게 다르면 외톨이
 EIGHT = [(y, x) for y in (-1, 0, 1) for x in (-1, 0, 1) if y or x]
@@ -71,6 +72,19 @@ def mend(a):
     return a
 
 
+def plug(a):
+    """돌에 뚫린 1도트 구멍(양옆이 돌)을 윗 도트 색으로 메운다"""
+    on = a[..., 3] > 127
+    hole = ~on
+    hole[:, 1:-1] &= on[:, :-2] & on[:, 2:]
+    hole[:, [0, -1]] = False
+    hole[[0, -1]] = False
+    for y, x in zip(*np.where(hole)):
+        if on[y - 1, x] and on[y + 1, x]:
+            a[y, x] = a[y - 1, x]
+    return a
+
+
 def dots_of(c):
     """2×2 화소 → 도트 하나. 반 도트짜리 검은 줄(격자가 어긋난 장에 남은 것)은 버리고 옆 색을 쓴다"""
     h, w = (c.shape[0] + 1) // 2, (c.shape[1] + 1) // 2
@@ -122,6 +136,8 @@ def main():
                     a = narrow(a)
                     if aid in GROOVED:
                         a = mend(a)
+                    if aid in PIERCED:
+                        a = plug(a)
                     if not aid.startswith(KEEP):
                         fixed += int(lone(a)[0].sum())
                         raw = a.copy()

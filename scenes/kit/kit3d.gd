@@ -12,6 +12,7 @@ const GLOW_SHADER := preload("res://scenes/kit/glow_prop.gdshader")
 const CAST_SHADER := preload("res://scenes/kit/cast_shadow.gdshader")
 ## 드리운 그림자(도트 화면, 맵 빛이 밝음·어스름일 때 — map_view가 정한다): 세기(0 = 끔). 해는 TerrainNatural.SUN 쪽 → 그림자는 반대쪽으로 길이 CAST_LEN × 그림 키.
 static var cast_strength := 0.0
+const CAST_ALONE := 1.5  # 구워진 발밑 그늘을 뺀 판(shade_cut)은 드리운 그림자 하나로 서니 그만큼 진하게 — 입체 소품 그늘(prop_shade)과 비슷한 밝기
 const CAST_TINT := Vector3(0.11, 0.1, 0.19)
 static var cast_tint := CAST_TINT  # 화면 마감이 바꾸는 값 셋(screen_look.apply_static): 색·세기 배율·길이 배율
 static var cast_k := 1.0
@@ -127,7 +128,7 @@ static func make(kit: RefCounted, id: String, variant: String = "", opts: Dictio
 		sprite.set_meta("foot_lift", footprint_shift(h - o.y) * ps)  # 물 반사 짝(map_view._build_refl_doubles)이 되돌린다
 		if casts:
 			var tree := id.begins_with("tree_")
-			holder.add_child(make_cast_shadow(sprite as Sprite3D, o, Vector2(w, h), ps, flip, cast_strength * (0.7 if tree else 1.0), CAST_LEN_TREE if tree else CAST_LEN))
+			holder.add_child(make_cast_shadow(sprite as Sprite3D, o, Vector2(w, h), ps, flip, cast_strength * (0.7 if tree else 1.0) * (1.0 if CUT_SKIP.has(id) else CAST_ALONE), CAST_LEN_TREE if tree else CAST_LEN))
 	sprite.name = "Sprite"
 	holder.add_child(sprite)
 	holder.set_meta("sprite", sprite)

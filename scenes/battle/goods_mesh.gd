@@ -424,17 +424,17 @@ func crate(v: String, _o: Dictionary) -> void:
 ## 상자 몸: 널 세 장 위에 밝은 틀과 빗장(앞면), 윗면 널 셋
 func _crate_body(r: float, h: float, wood: Color, v: String) -> void:
 	var top := h * (0.62 if v == "broken" else 1.0)
-	box(Vector3(0, top * 0.5, 0), Vector3(r - 0.025, top * 0.5, r - 0.025), wood * 0.95)
+	box(Vector3(0, top * 0.5, 0), Vector3(r - 0.025, top * 0.5, r - 0.025), wood * 0.72)
 	_plain(func() -> void:
 		for i in 2:
-			box(Vector3((i - 0.5) * r * 0.66, top * 0.5, r - 0.02), Vector3(0.016, top * 0.5 - 0.06, 0.006), wood * 0.55))
+			box(Vector3((i - 0.5) * r * 0.66, top * 0.5, r - 0.02), Vector3(0.016, top * 0.5 - 0.06, 0.006), wood * 0.4))
 	for s: float in [-1.0, 1.0]:  # 앞 틀
 		var hh := h if v != "broken" or s < 0.0 else top
-		box(Vector3(s * (r - 0.04), hh * 0.5, r - 0.02), Vector3(0.05, hh * 0.5, 0.03), wood * 1.45)
+		box(Vector3(s * (r - 0.04), hh * 0.5, r - 0.02), Vector3(0.05, hh * 0.5, 0.03), wood * 1.12)
 		box(Vector3(s * (r - 0.03), top * 0.5, 0), Vector3(0.032, top * 0.5, r - 0.03), wood * 1.1)
-	box(Vector3(0, 0.05, r - 0.02), Vector3(r - 0.05, 0.05, 0.028), wood * 1.4)
-	box(Vector3(0, top - 0.05, r - 0.02), Vector3(r - 0.05, 0.05, 0.028), wood * 1.45)
-	_plain(func() -> void: bar(Vector3(-r + 0.1, 0.1, r + 0.0), Vector3(r - 0.1, top - 0.1, r + 0.0), 0.04, wood * 1.3))
+	box(Vector3(0, 0.05, r - 0.02), Vector3(r - 0.05, 0.05, 0.028), wood * 1.0)
+	box(Vector3(0, top - 0.05, r - 0.02), Vector3(r - 0.05, 0.05, 0.028), wood * 1.15)
+	_plain(func() -> void: bar(Vector3(-r + 0.1, 0.1, r + 0.0), Vector3(r - 0.1, top - 0.1, r + 0.0), 0.04, wood * 1.02))
 	if v in ["open", "broken"]:
 		_plain(func() -> void:
 			box(Vector3(0, top + 0.003, 0), Vector3(r - 0.07, 0.004, r - 0.07), INSIDE)
@@ -446,10 +446,16 @@ func _crate_body(r: float, h: float, wood: Color, v: String) -> void:
 				ball_sq(Vector3(0.0, top - 0.02, 0), Vector3(0.18, 0.06, 0.16), STRAW * 0.8))
 	else:
 		for i in 3:
-			box(Vector3(0, top + 0.02, (i - 1) * r * 0.64), Vector3(r, 0.022, r * 0.32), wood * [1.75, 1.6, 1.8][i])
-		_seams(Vector3(0, top + 0.042, 0), r, r * 0.96, 3, wood * 0.95)
+			box(Vector3(0, top + 0.02, (i - 1) * r * 0.64), Vector3(r, 0.022, r * 0.32), wood * [1.38, 1.26, 1.42][i])
+		_seams(Vector3(0, top + 0.042, 0), r, r * 0.96, 3, wood * 0.7)
 		for x: float in [-r + 0.05, r - 0.05]:  # 덮개 양 끝의 덧댄 널
-			box(Vector3(x, top + 0.05, 0), Vector3(0.05, 0.014, r), wood * 1.95)
+			box(Vector3(x, top + 0.05, 0), Vector3(0.05, 0.014, r), wood * 1.55)
+		_plain(func() -> void:  # 뚜껑 밑 그늘 한 줄: 윗면과 앞면을 가른다
+			box(Vector3(0, top - 0.016, r + 0.012), Vector3(r - 0.01, 0.02, 0.006), wood * 0.3)
+			if v == "":  # 쌓은 상자: 옆 상자와 붙는 모서리에도 어두운 줄
+				for s: float in [-1.0, 1.0]:
+					box(Vector3(s * (r - 0.012), top * 0.5, r + 0.012), Vector3(0.016, top * 0.5, 0.006), wood * 0.62)
+				box(Vector3(0, 0.014, r + 0.012), Vector3(r, 0.016, 0.006), wood * 0.62))
 
 
 # ── 궤짝 ───────────────────────────────────────────
