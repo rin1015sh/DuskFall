@@ -18,6 +18,7 @@ static var cast_k := 1.0
 static var cast_len_k := 1.0
 const CAST_LEN := 1.1  # 해질녘 낮은 해(2026-11-30 — 0.7에서 늘림)
 const CAST_LEN_TREE := 0.8  # 나무는 수관 그늘이 있어 조금 짧게
+const CUT_SKIP := {"seal_wall": true, "seal_barrier": true, "gas_vent": true}  # 비치는 것이 그림자가 아니라 몸인 판
 const CAST_SKIP := {"clump": true, "bloom": true, "stones": true, "tuft": true, "flowers": true, "pebble": true, "leaf": true}
 ## 깊이 외곽선을 붙이지 않을 잔장식(깊이를 쓰지 않는 판 — 작은 풀·꽃·돌이 검은 가시처럼 보이지 않게)
 const NO_OUTLINE := {"clump": true, "bloom": true, "stones": true, "tuft": true, "flowers": true, "pebble": true}
@@ -107,6 +108,7 @@ static func make(kit: RefCounted, id: String, variant: String = "", opts: Dictio
 		return holder
 	setup_sprite(sprite, ps, flat)
 	sprite.flip_h = flip
+	var casts := not flat and cast_strength > 0.0 and sprite is Sprite3D and not GLOWING.has(id) and not CAST_SKIP.has(id) and h - o.y < h * 0.6
 	var no_line := NO_OUTLINE.has(id) or GLOWING.has(id)
 	if no_line and not flat:
 		sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED  # 반투명 패스 — 깊이를 쓰지 않아 화면 외곽선이 붙지 않는다(잘라 내기는 깊이를 쓴다)
@@ -116,14 +118,14 @@ static func make(kit: RefCounted, id: String, variant: String = "", opts: Dictio
 		var sw := float(SWAY.get(id, 0.0)) if wind and not flat else 0.0
 		if sw > 0.0:
 			sprite.set_meta("sway", sw)
-		_add_stand(sprite, no_line or flat, 1 if flat else 0, sw)
+		_add_stand(sprite, no_line or flat, 1 if flat else 0, sw, casts and not CUT_SKIP.has(id))
 	# 가운데 정렬한 판을 옮겨 원점(발) 픽셀이 노드 위치에 오게 한다
 	var cx := (o.x - w * 0.5) if flip else (w * 0.5 - o.x)
 	sprite.position = Vector3(cx, o.y - h * 0.5 + float(opts.get("up", 0.0)) * kit.px, 0.0) * ps
 	if not flat:
 		sprite.position += footprint_shift(h - o.y) * ps
 		sprite.set_meta("foot_lift", footprint_shift(h - o.y) * ps)  # 물 반사 짝(map_view._build_refl_doubles)이 되돌린다
-		if cast_strength > 0.0 and sprite is Sprite3D and not GLOWING.has(id) and not CAST_SKIP.has(id) and h - o.y < h * 0.6:
+		if casts:
 			var tree := id.begins_with("tree_")
 			holder.add_child(make_cast_shadow(sprite as Sprite3D, o, Vector2(w, h), ps, flip, cast_strength * (0.7 if tree else 1.0), CAST_LEN_TREE if tree else CAST_LEN))
 	sprite.name = "Sprite"
@@ -230,7 +232,7 @@ static func _add_glow(sp: SpriteBase3D) -> void:
 static var _never_shader: Shader
 
 
-static func _add_stand(sp: SpriteBase3D, no_line: bool, prio: int = 0, sway: float = 0.0) -> void:
+static func _add_stand(sp: SpriteBase3D, no_line: bool, prio: int = 0, sway: float = 0.0, cut: bool = false) -> void:
 	var tex: Texture2D = null
 	if sp is Sprite3D:
 		tex = (sp as Sprite3D).texture
@@ -243,7 +245,7 @@ static func _add_stand(sp: SpriteBase3D, no_line: bool, prio: int = 0, sway: flo
 	if tex == null:
 		return
 	var kind := "never" if no_line else "prepass"
-	var key := "stand:%d:%s:%d:%.1f" % [tex.get_rid().get_id(), kind, prio, sway]
+	var key := "stand:%d:%s:%d:%.1f:%s" % [tex.get_rid().get_id(), kind, prio, sway, cut]
 	if not _mats.has(key):
 		if _never_shader == null:
 			_never_shader = Shader.new()
@@ -252,6 +254,7 @@ static func _add_stand(sp: SpriteBase3D, no_line: bool, prio: int = 0, sway: flo
 		m.shader = _never_shader if no_line else PROP_SHADER
 		m.set_shader_parameter("texture_albedo", tex)
 		m.set_shader_parameter("sway", sway)
+		m.set_shader_parameter("shade_cut", cut)
 		m.set_meta("stand_kind", kind)
 		m.render_priority = prio  # 눕힌 판(바닥 그림)은 바닥 위(1)
 		_mats[key] = m
@@ -331,12 +334,13 @@ static func _batch_info(s: Sprite3D) -> Dictionary:
 	if tex == null or tex.atlas == null or tex.margin != Rect2() or s.billboard != BaseMaterial3D.BILLBOARD_DISABLED:
 		return {}
 	var m := s.material_override as ShaderMaterial
-	var out := {"kind": "never", "strength": 0.0}
+	var out := {"kind": "never", "strength": 0.0, "cut": false}
 	if m != null:
 		if m.shader == CAST_SHADER:
 			out["kind"] = "cast"
 			out["strength"] = float(m.get_shader_parameter("strength"))
 		elif m.has_meta("stand_kind"):
+			out["cut"] = bool(m.get_shader_parameter("shade_cut"))
 			out["kind"] = String(m.get_meta("stand_kind"))  # 서 있는 판 재질(_add_stand) — 묶음 셰이더도 같은 판 셰이더
 		else:
 			return {}
@@ -344,7 +348,7 @@ static func _batch_info(s: Sprite3D) -> Dictionary:
 		out["kind"] = "prepass"  # 불투명 부분 깊이(외곽선 붙음) — 나무·덤불·풀
 	elif s.alpha_cut != SpriteBase3D.ALPHA_CUT_DISABLED:
 		return {}  # 그 밖 잘라 내기 판은 표준 재질 그대로(드묾)
-	out["tkey"] = "%d|%s|%d|%.5f|%.3f" % [tex.atlas.get_rid().get_id(), out["kind"], s.render_priority, s.pixel_size, float(out["strength"])]
+	out["tkey"] = "%d|%s|%d|%.5f|%.3f|%s" % [tex.atlas.get_rid().get_id(), out["kind"], s.render_priority, s.pixel_size, float(out["strength"]), out["cut"]]
 	return out
 
 
@@ -463,6 +467,8 @@ static func _plan_add(st: Dictionary, hxf: Transform3D, parts: Array, tint: Vari
 			mat.set_shader_parameter("texture_albedo", tex.atlas)
 			mat.set_shader_parameter("sheet_px", tex.atlas.get_size())
 			mat.set_shader_parameter("pixel_size", pr["ps"])
+			if info["cut"]:
+				mat.set_shader_parameter("shade_cut", true)
 			if info["kind"] == "cast":
 				mat.set_shader_parameter("strength", info["strength"])
 				mat.set_shader_parameter("tint", cast_tint)

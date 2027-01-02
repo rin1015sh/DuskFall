@@ -1,0 +1,117 @@
+"""외톨이 도트 정리(2027-01-02, 도트 참고 글 06): 키트 그림의 1도트짜리 튀는 점 → 가장 가까운 이웃 색.
+반투명은 건드리지 않고 재기만 한다 — 그림에 든 것은 발밑 그림자 한 단계뿐이고, 어두운 맵은 그것이 유일한 그림자다(밝은 맵은 kit3d가 뺀다).
+같은 칸·같은 윤곽·같은 발 자리. 다시 돌려도 윤곽은 같다(남은 0.1% 안쪽만 조금 더 준다).
+
+python3 tools/art/ink_tidy.py [--check]      build_ink.py의 마지막 걸음. --check는 남은 비율만 낸다(1%를 넘으면 실패)
+뜻이 있는 점은 둔다: 꽃송이·갓의 반점·반짝임(KEEP).
+"""
+import json
+import os
+import sys
+import numpy as np
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+KIT = os.path.join(ROOT, "assets/dungeon_kit/kit.json")
+OUT = os.path.join(ROOT, "assets/ink_kit")
+KEEP = ("flowers", "mushroom", "toadstool", "tuft", "fern", "clump", "grass", "weeds", "cattail", "crystal", "mana_orb", "rune", "magic", "coin", "gem", "web", "cobweb")
+GAP = 24  # 여덟 이웃 어느 것과도 이만큼(255 중) 넘게 다르면 외톨이
+EIGHT = [(y, x) for y in (-1, 0, 1) for x in (-1, 0, 1) if y or x]
+
+
+def lone(a):
+    """(외톨이인가, 가장 가까운 이웃 색)"""
+    on = np.pad(a[..., 3] > 127, 1)
+    c = np.pad(a[..., :3].astype(int), ((1, 1), (1, 1), (0, 0)))
+    best, col = np.full(a.shape[:2], 999), a[..., :3].copy()
+    h, w = a.shape[:2]
+    for dy, dx in EIGHT:
+        n, m = c[1 + dy:1 + dy + h, 1 + dx:1 + dx + w], on[1 + dy:1 + dy + h, 1 + dx:1 + dx + w]
+        d = np.where(m, np.abs(n - c[1:-1, 1:-1]).max(-1), 999)
+        k = d < best
+        best[k], col[k] = d[k], n[k]
+    return (a[..., 3] > 127) & (best > GAP) & (best < 999), col
+
+
+def tidy(a):
+    for _ in range(6):
+        m, col = lone(a)
+        if not m.any():
+            break
+        ys, xs = np.where(m)
+        k = (ys + xs) % 2 == 0  # 맞붙은 외톨이끼리 색을 바꿔 물지 않게 반씩
+        if not k.any():
+            k[:] = True
+        a[ys[k], xs[k], :3] = col[ys[k], xs[k]]
+    return a
+
+
+def dots_of(c):
+    """2×2 화소 → 도트 하나. 반 도트짜리 검은 줄(격자가 어긋난 장에 남은 것)은 버리고 옆 색을 쓴다"""
+    h, w = (c.shape[0] + 1) // 2, (c.shape[1] + 1) // 2
+    b = np.pad(c, ((0, h * 2 - c.shape[0]), (0, w * 2 - c.shape[1]), (0, 0)), mode="edge")
+    a = b[::2, ::2].copy()
+    ink = lambda q: (q[..., 3] > 127) & (q[..., :3].max(-1) < 24)
+    for dy, dx in ((0, 1), (1, 0), (1, 1)):
+        q = b[dy::2, dx::2]
+        m = ink(a) & ~ink(q)
+        a[m] = q[m]
+    return a
+
+
+def hold(a, raw, base, dx, dy):
+    """움직이는 그림의 가만히 있는 몸: 정리 전에 첫 장과 같던 도트는 정리 뒤에도 첫 장과 같게(따로 정리하면 장마다 달라져 자글거린다 — 참고 글 01)"""
+    raw0, a0 = base[0], base[1]
+    h, w = a.shape[:2]
+    ys, xs = np.mgrid[0:h, 0:w]
+    y0, x0 = ys - dy, xs - dx
+    ok = (y0 >= 0) & (x0 >= 0) & (y0 < raw0.shape[0]) & (x0 < raw0.shape[1])
+    y0, x0 = np.where(ok, y0, 0), np.where(ok, x0, 0)
+    ok &= (raw == raw0[y0, x0]).all(-1)
+    a[ok] = a0[y0, x0][ok]
+
+
+def main():
+    check = "--check" in sys.argv
+    kit = json.load(open(KIT))["assets"]
+    sheets, seen = {}, set()
+    dots = left = fixed = soft = 0
+    for aid, e in kit.items():
+        for v in e.get("variants", {}).values():
+            sh = v.get("sheet", e.get("sheet"))
+            p = os.path.join(OUT, "%s.webp" % sh)
+            if e.get("sheet") and os.path.exists(p):
+                px = sheets.setdefault(p, np.asarray(Image.open(p).convert("RGBA")).copy())
+                base = None  # 첫 장의 (정리 전, 정리 뒤, 발 자리)
+                for f in v["frames"]:
+                    x, y, w, h = (int(q) for q in f[:4])
+                    # 도트 격자는 첫 장의 것으로: 시트에서 홀수 자리에 놓인 장은 몸이 첫 장 격자, 불꽃이 시트 격자라 한 장에 반 도트가 섞여 있었다(참고 글 08)
+                    x, y = x - int(v["frames"][0][0]) % 2, y - int(v["frames"][0][1]) % 2
+                    if (p, x, y) in seen:
+                        continue
+                    seen.add((p, x, y))
+                    c = px[y:y + h + 1, x:x + w + 1]  # 한 줄 넉넉히 — 칸 사이는 두 줄 떠 있다
+                    a = dots_of(c)
+                    soft += int(((a[..., 3] > 127) & (a[..., 3] < 255)).sum())  # 몸통에 번진 가장자리(옅은 잔상)
+                    if not aid.startswith(KEEP):
+                        fixed += int(lone(a)[0].sum())
+                        raw = a.copy()
+                        a = tidy(a)
+                        if base is None:
+                            base = (raw, a.copy(), f[4] // 2, f[5] // 2)
+                        else:
+                            hold(a, raw, base, int(f[4] // 2 - base[2]), int(f[5] // 2 - base[3]))
+                        left += int(lone(a)[0].sum())
+                    dots += int((a[..., 3] > 127).sum())
+                    if not check:
+                        c[:] = np.repeat(np.repeat(a, 2, 0), 2, 1)[:c.shape[0], :c.shape[1]]
+    if check:
+        print("먹선 외톨이 %.2f%% · 번진 가장자리 %.2f%%" % (fixed / dots * 100, soft / dots * 100))
+        sys.exit(1 if fixed / dots > 0.01 or soft / dots > 0.01 else 0)
+    for p, px in sheets.items():
+        Image.fromarray(px, "RGBA").save(p, lossless=True, quality=80, method=4, exact=False)
+    print("먹선 정리: 외톨이 %d → %d (도트 %d)" % (fixed, left, dots))
+
+
+if __name__ == "__main__":
+    main()

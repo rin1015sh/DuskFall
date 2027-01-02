@@ -16,6 +16,7 @@ uniform vec2 sheet_px = vec2(1.0);
 uniform float flat_k = 0.0;
 uniform vec3 haze = vec3(0.2, 0.24, 0.25);
 uniform float sway = 0.0;
+uniform bool shade_cut = false;  // 그림에 구워진 발밑 그림자 빼기 — 드리운 그림자가 따로 있는 판(겹치면 둘레에 옅은 회색 고리가 남았다, 2027-01-02)
 
 float wind_dots(vec2 w, float amp) {
 	float t = floor(TIME * 8.0) / 8.0;
@@ -38,6 +39,9 @@ void fragment() {
 		discard;
 	}
 	vec4 c = texture(texture_albedo, dot_uv(UV, FRAGCOORD.xy));
+	if (shade_cut && c.a < 0.5) {
+		discard;
+	}
 	vec3 a = kit_tone_of(c.rgb);
 	ALBEDO = mix(a, haze + (a - haze) * 0.45, flat_k) * COLOR.rgb;
 	ALPHA = c.a * COLOR.a;
