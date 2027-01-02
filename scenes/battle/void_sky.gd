@@ -70,12 +70,25 @@ static func _mist(mv: Node3D, cfg: Dictionary) -> void:
 			if not wr.has_point(c + d):
 				for q in 24:
 					cs[c + d * q] = true
+	# 판 끝에서 안쪽으로 몇 칸인가(0~3) — 셰이더가 끝으로 갈수록 안개를 뜯는다
+	var deep := {}
+	for c: Vector2i in cs:
+		var d := 3
+		for y in range(-2, 3):
+			for x in range(-2, 3):
+				if not cs.has(c + Vector2i(x, y)):
+					d = mini(d, maxi(absi(x), absi(y)) - 1)
+		deep[c] = d
+	var at := func(c: Vector2i, v: Vector2) -> float:
+		var q := c + Vector2i(v)
+		return minf(minf(deep.get(q, 0), deep.get(q - Vector2i(1, 0), 0)), minf(deep.get(q - Vector2i(0, 1), 0), deep.get(q - Vector2i(1, 1), 0))) / 3.0
 	for k in (cfg["mist"] as Array).size():
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
 		for c: Vector2i in cs:
 			for v: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 0), Vector2(1, 1), Vector2(0, 1)]:
 				st.set_normal(Vector3.UP)
+				st.set_color(Color(1, 1, 1, at.call(c, v)))
 				st.add_vertex(Vector3(c.x + v.x, float(cfg["mist"][k]), c.y + v.y))
 		var m := ShaderMaterial.new()
 		m.shader = MIST

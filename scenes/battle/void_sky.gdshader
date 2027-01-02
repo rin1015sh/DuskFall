@@ -40,7 +40,7 @@ void fragment() {
 	// 구름 층 셋: 멀수록 어둡고 납작하다
 	float a = fbm(p * vec2(0.07, 0.16));
 	float b = fbm(p * vec2(0.13, 0.3) + 21.0);
-	float d = hash(floor(p * 32.0)) * 0.03;
+	float d = noise(p * vec2(5.0, 8.0)) * 0.03;  // 단 경계를 4~6도트 덩이로 흔든다(1도트 점묘는 외톨이 점 띠로 보였다 — 2027-01-02)
 	vec3 c = mix(lo, mid, floor(clamp((a + d - 0.28) * 2.4, 0.0, 1.0) * 5.0) / 5.0);
 	float top = smoothstep(0.5, 0.74, b + d);
 	c = mix(c, mix(mid, hi, 0.45), floor(top * 4.0) / 4.0 * 0.75);

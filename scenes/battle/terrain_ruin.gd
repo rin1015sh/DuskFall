@@ -140,14 +140,18 @@ static func make_mat(key: String, shader: Shader, skin := {}) -> ShaderMaterial:
 		m.set_shader_parameter("glow", 0.75)
 	m.set_shader_parameter("cutaway", base in ["rock", "masonry", "ashlar", "block_top", "carved"])
 	m.set_shader_parameter("gain", 1.25 if base.begins_with("leaves") or base == "fern" else (1.2 if base == "rock" else 1.0))  # 바위 면(2026-12-22): 1.0은 절벽이 검은 띠로 뭉쳤다
+	m.set_shader_parameter("side_knee", 0.56 if base == "rock" and tex_dir != "" else 9.0)
 	m.set_shader_parameter("relief", base == "rock")  # 바위 면 둔덕 음영(셰이더 — UV.x 평면 번호)
 	return m
 
 
 ## 드리운 그늘 띠 재질(꼭짓점 색·알파 — 검정을 투명하게 얹는다)
-static func make_veil() -> ShaderMaterial:
-	var m := ShaderMaterial.new()
-	m.shader = preload("res://scenes/battle/shade_veil.gdshader")
+static func make_veil() -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.vertex_color_use_as_albedo = true
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	return m
 
 

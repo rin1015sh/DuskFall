@@ -32,6 +32,7 @@ uniform float fill_k = 0.0;      // 카메라 쪽(남) 면 채움 빛(끔 — �
 uniform float wrap = 0.3;
 uniform int bands = 3;
 uniform float shade_min = 0.5;
+uniform float side_knee = 9.0;    // 벼랑 옆면은 이 밝기를 넘는 만큼을 0.28배로 누른다(2027-01-02 B2): 해를 받는 서쪽 면이 윗면과 같은 밝기라 높이가 안 읽혔다
 uniform float top_gain = 1.08;
 uniform bool relief = false;      // 바위 면 둔덕(2026-12-20 최적화 — 그물 대신 화소마다): UV.x = 평면 번호
 uniform vec4 limewash = vec4(0.0);  // 회칠한 담(맵 art.limewash {재질: [r, g, b, 덮는 정도]})
@@ -190,9 +191,18 @@ void fragment() {
 			vec2 mid = (floor(vec2(wpos.x, sv) * 32.0) + 0.5) / 32.0 + off;  // 돌 가운데(도트 격자 — 한 돌은 모두 같은 점을 읽는다)
 			float dc = dot(texture(mask, vec2(mid.x, (mid.y + 0.625 * wpos.y) / 0.780625) / map_size).rgb, mask_ch) * 1.3333 - 0.3333;
 			if (dc < mix(stone_keep.x, stone_keep.y, st.r)) discard;
-			// 가장자리 돌 틈에는 풀이 올라온다
-			if (st.a < 0.3 && dist < 0.12 + 0.75 * (nse * 0.6 + blade * 0.4)) discard;
 			rim_shade = 1.0 - 0.1 * (1.0 - smoothstep(0.1, 0.6, dc)) * st.r;
+			if (dist < 0.9 && st.a > 0.16) {
+				// 남은 돌의 바깥 둘레 1도트 = 줄눈(2027-01-02 B4): 이음 없이 잘린 밝은 판이 딴 바닥 위에 붙인 종이처럼 보였다
+				for (int k = 0; k < 4; k++) {
+					vec2 o = vec2(k == 0 ? 1.0 : (k == 1 ? -1.0 : 0.0), k == 2 ? 1.0 : (k == 3 ? -1.0 : 0.0));
+					vec2 at = vec2(wpos.x, sv) * 32.0 + o;
+					vec4 sn = texture(stone_tex, (floor(at) + 0.5) / 32.0 / tex_units);
+					vec2 mn = (floor(at) + 0.5) / 32.0 + (floor(sn.gb * 255.0 + 0.5) - 128.0) / 32.0;
+					float dn = dot(texture(mask, vec2(mn.x, (mn.y + 0.625 * wpos.y) / 0.780625) / map_size).rgb, mask_ch) * 1.3333 - 0.3333;
+					if (dn < mix(stone_keep.x, stone_keep.y, sn.r)) rim_shade = 0.42;
+				}
+			}
 		} else if (tuft_edge) {
 			// 도트 기둥마다 잎 높이가 다르다: 세로로 긴 잡음. 넓은 물결이 경계선을, 다발과 잎이 성긴 자리를 만든다
 			float cut = -0.24 + 0.8 * (lo * 0.4 + nse * 0.34 + blade * 0.26);
@@ -216,6 +226,7 @@ void fragment() {
 	if (bands > 0) {
 		s = floor(s * float(bands) * 2.0 + 0.5) / (float(bands) * 2.0);
 	}
+	if (an.y < 0.55) s = min(s, side_knee + (s - side_knee) * 0.28);
 	s = max(s, shade_min) * mix(1.0, top_gain, smoothstep(0.7, 0.95, n.y));
 	c.rgb = mix(c.rgb, limewash.rgb * (0.62 + 0.9 * dot(c.rgb, vec3(0.3, 0.59, 0.11))), limewash.a);
 	vec3 col = c.rgb * skin_tint * COLOR.rgb * s * gain * relief_ao * rim_shade;

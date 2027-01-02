@@ -158,9 +158,10 @@ func _piece(l: Dictionary, nrm: Vector2, ln: float, t0: float, t1: float) -> voi
 	var b := lerpf(0.0, ln, t1)
 	var basis := Basis(Vector3.UP, atan2(nrm.x, nrm.y))
 	var cnt := maxi(1, roundi((b - a) / 0.98))
+	var skip := rnd.randi() % 6
 	for i in cnt:
 		var t := (a + (b - a) * (float(i) + 0.5) / cnt) / ln
-		_merlon(_p(t, half - 0.04, y1 + PAR), basis, 1.0 if rnd.randf() > 0.06 else 0.45)
+		_merlon(_p(t, half - 0.04, y1 + PAR), basis, 0.45 if i % 6 == skip or rnd.randf() < 0.06 else 1.0)  # 여섯 개마다 하나는 무너진 이빨(같은 것이 이어지지 않게)
 	if plain:
 		return
 	# 버팀벽과 살받이 틈(양쪽 — 카메라가 보는 쪽만 보인다)

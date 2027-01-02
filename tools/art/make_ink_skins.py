@@ -239,16 +239,32 @@ def verdigris():
 
 # ── 바위 윗면(2026-12-29 — 갈라진 암석판이 거의 모든 맵의 산등성이·굴에 깔려 있었다) ──────────
 def caveroof():
-    """굴 바깥 바위 덩이: 거의 검은 바위 — 눈이 굴 방으로만 간다"""
+    """굴 바깥 바위 덩이: 어두운 통바위 — 큰 판과 금이 읽히되 방 바닥보다는 늘 어둡다.
+    2027-01-02(B1): 거의 검은 한 색이라 지하 맵의 반이 빈 직사각형으로 보였다 → 큰 바위 판 + 끊긴 금 + 왼쪽 위 모 한 단."""
+    s, _ = T.stones(46, 1405, sy=SY, sx=0.8)
+    k = int(s.max()) + 1
+    s = np.random.default_rng(1410).integers(0, 17, k)[s]  # 이웃한 판 몇을 한 덩이로 — 벌집처럼 고르지 않게
+    bend = lambda seed: ((warp(fbm(9, seed), seed + 1, 6.0) - 0.5) * 34 + (fbm(30, seed + 2) - 0.5) * 7).astype(int)
+    s = s[(yy + bend(1411)) % N, (xx + bend(1421)) % N]
+    tone = np.random.default_rng(1406).choice([2, 3, 3, 3], k)[s]
     m = warp(fbm(6, 1401), 1402, 10.0)
-    f = warp(fbm(34, 1403), 1404, 3.0)
-    lv = 2 + (m > 0.6).astype(int) - (m < 0.36).astype(int) + (f > 0.76).astype(int) - (f < 0.24).astype(int)
-    pts, rng = T.points(1405, 16, 12)
-    for x, y in pts:  # 짧은 빗금(먹선)
-        if rng.random() < 0.5:
-            for t in range(int(rng.integers(3, 8))):
-                lv[(y + t // 2) % N, (x + t) % N] = max(0, lv[(y + t // 2) % N, (x + t) % N] - 1)
-    return T.E.paint(np.clip(lv, 0, 5), pal("#0b0c0f", "#101216", "#15181d", "#1b1f25", "#22272e", "#2a3038"))
+    f = warp(fbm(26, 1403), 1404, 3.0)
+    lv = tone + (m > 0.62).astype(int) - (m < 0.36).astype(int) + (f > 0.74).astype(int) - (f < 0.26).astype(int)
+    lv = np.clip(lv, 1, 5)
+    near = lambda dy, dx: s != np.roll(np.roll(s, dy, 0), dx, 1)
+    rim = (near(3, 0) | near(0, 3)) & (fbm(20, 1407) > 0.4)  # 판의 왼쪽 위 모
+    lv = np.where(rim, lv + 1, lv)
+    low = (near(-3, 0) | near(0, -3)) & ~rim
+    lv = np.where(low, np.maximum(lv - 1, 1), lv)
+    crack = (near(1, 0) | near(0, 1)) & (fbm(14, 1408) > 0.34)
+    lv = np.where(crack, 0, lv)
+    pts, rng = T.points(1409, 14, 12)
+    for x, y in pts:  # 판 안의 짧은 금(2도트 너비의 꺾임 — 외톨이 도트 없이)
+        if rng.random() < 0.28:
+            n = int(rng.integers(5, 12))
+            for t in range(n):
+                lv[(y + t // 2) % N, (x + t) % N] = 0 if t < n - 2 else 1
+    return T.E.paint(np.clip(lv, 0, 6), pal("#14161b", "#1f232a", "#282d35", "#323841", "#3c434d", "#474f5a", "#535c67"))
 
 
 def strata():

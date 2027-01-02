@@ -26,6 +26,7 @@ void fragment() {
 	vec2 p = floor(wpos.xz * vec2(32.0, 25.0)) / vec2(32.0, 25.0);
 	p.x += floor(TIME * 6.0) / 6.0 * speed;
 	float a = noise(p * vec2(0.16, 0.42) + seed) * 0.6 + noise(p * vec2(0.4, 0.95) - seed) * 0.28 + noise(p * vec2(1.1, 2.2)) * 0.12;
+	a -= (1.0 - COLOR.a) * 0.42;  // 안개 판의 끝(땅 밑 두 칸 안쪽)으로 갈수록 뜯겨 사라진다 — 곧은 세로 경계가 벼랑에 보였다(2027-01-02)
 	ALBEDO = col * (0.92 + 0.12 * step(0.62, a));
 	ALPHA = floor(smoothstep(0.44, 0.82, a) * 5.0) / 5.0 * 0.55;
 }
