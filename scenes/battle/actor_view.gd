@@ -293,7 +293,7 @@ func _unhook() -> void:
 
 ## 판정 결과에 맞춰 동작(공격·시전·피격)을 한 번 재생한다.
 ## 근접은 무기 종류의 동작(cutout_looks motion — 없으면 피해 종류 vfx.melee_style), 주문 공격 굴림은 시전 동작이 이미 맡았다.
-## 빗나간 대상은 맞는 순간 몸을 피한다(dodge).
+## 빗나간 대상은 맞는 순간 몸을 피한다(dodge). 갑옷·방패에 막힌 것이면 막는다(guard — vfx_guard.blocked).
 func _on_attack_anim(res: Dictionary) -> void:
 	if _rig == null or res.get("preview", false):
 		return
@@ -327,7 +327,7 @@ func _on_attack_anim(res: Dictionary) -> void:
 		var at: float = V2.SHOT_RELEASE if str(atk.get("kind", "melee")) == "ranged" else V2.SWING_HIT
 		get_tree().create_timer(maxf(at - 0.1, 0.0)).timeout.connect(func() -> void:
 			if Motion.is_calm(_rig):
-				_rig.play("dodge"))
+				_rig.play("guard" if _has_anim("guard") and V2.Guard.blocked(res) else "dodge"))
 
 
 ## 무기 스킬 공격의 동작 이름(없으면 ""): 스킬 id 동작이 공격 종류(근접·원거리)와 맞으면 그것,

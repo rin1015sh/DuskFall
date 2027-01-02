@@ -6,6 +6,7 @@ extends RefCounted
 ## map_view의 빛 캐시(_light_lv·_dark·_src_snap)를 대신 잰다 — map_view가 1,200줄을 넘어 여기로 떼어 냄.
 
 const V := preload("res://scenes/battle/view3d.gd")
+const LampField := preload("res://scenes/battle/lamp_field.gd")
 
 ## 광원 빛이 가장 밝은 곳의 어둠(DARK_ALPHA 밝음과 같다)
 const LIT_DARK := 0.06
@@ -21,7 +22,7 @@ static var dark_ease := 0.0
 
 
 ## 칸 c의 그림 어둠(0 = 밝음 ~ 0.82 = 어둠). lv = 규칙 빛 단계(구름이 빛을 막으면 어둠 그대로).
-static func dark_of(grid: Node, c: Vector2i, lv: int) -> float:
+static func dark_of(grid: Node, c: Vector2i, lv: int, los := Callable()) -> float:
 	var base: float = V.DARK_ALPHA[clampi(grid.base_light(c), 0, 2)]
 	if base <= LIT_DARK and grid.has_flag(c, "shadow"):
 		base = SHADOW_DARK  # 저녁 그림자 칸(규칙 빛은 밝음 — shadow.gd): 조금만 어둡게, 광원이 비추면 다시 밝게
@@ -32,7 +33,7 @@ static func dark_of(grid: Node, c: Vector2i, lv: int) -> float:
 		var sc: Vector2i = src_cell(grid, src)
 		var reach := float(int(src.get("bright", 0)) + int(src.get("dim", 0))) + 0.5
 		var d := Vector2(c - sc).length()
-		if d >= reach + 0.5 or not grid.has_line_of_sight(sc, c, true):
+		if d >= reach + 0.5 or not (los.call(sc, c) if los.is_valid() else grid.has_line_of_sight(sc, c, true)):
 			continue
 		var f := falloff(d, float(int(src.get("bright", 0))) + 0.5, reach + 0.5)
 		best = minf(best, lerpf(base, LIT_DARK, f))
@@ -67,7 +68,7 @@ static func src_cell(grid: Node, src: Dictionary) -> Vector2i:
 	return src.get("cell", Vector2i(-999, -999))
 
 
-## 도트 빛 판에 넘길 광원: [Vector4(x, 높이, z, 반지름), Color] — 세계 좌표(1칸 = 1유닛, 칸 가운데)
+## 도트 빛 판에 넘길 광원: [Vector4(x, 높이, z, 반지름), Color, 일렁임, 든 생물 또는 null] — 세계 좌표(1칸 = 1유닛, 칸 가운데)
 static func lamps(grid: Node, ground: Callable, color_of: Callable) -> Array:
 	var out: Array = []
 	for src: Dictionary in _sources(grid):
@@ -80,7 +81,7 @@ static func lamps(grid: Node, ground: Callable, color_of: Callable) -> Array:
 		if grid.has_flag(sc, "wall"):
 			p.y += 0.6  # 벽에 건 횃불: 벽면 앞
 		var reach := float(int(src.get("bright", 0)) + int(src.get("dim", 0))) + 1.0
-		out.append([Vector4(p.x, h, p.y, reach), color_of.call(String(src.get("id", "")))])
+		out.append([Vector4(p.x, h, p.y, reach), color_of.call(String(src.get("id", ""))), LampField.flicker_of(String(src.get("id", ""))), src.get("creature")])
 	return out
 
 
@@ -111,6 +112,50 @@ static func source_snapshot(grid: Node) -> Dictionary:
 		var key := "%d,%d,%d,%d" % [sc.x, sc.y, int(src.get("bright", 0)), int(src.get("dim", 0))]
 		out[key] = int(out.get(key, 0)) + 1
 	return out
+
+
+## 광원 칸마다 어느 칸이 보이나(벽만 — has_line_of_sight walls_only)의 기억
+class Sight extends RefCounted:
+	var _grid: Node
+	var _w := 0
+	var _by := {}  # 광원 칸 → PackedByteArray(0 아직, 1 보임, 2 안 보임)
+
+	func _init(grid: Node) -> void:
+		_grid = grid
+		_w = grid.size.x
+
+	## 지금 있는 광원 것만 남긴다(걸은 자리마다 쌓이지 않게)
+	func keep(snap: Dictionary) -> void:
+		var at := {}
+		for key: String in snap:
+			at[Vector2i(int(key.get_slice(",", 0)), int(key.get_slice(",", 1)))] = true
+		for c: Vector2i in _by.keys():
+			if not at.has(c):
+				_by.erase(c)
+
+	func sees(a: Vector2i, b: Vector2i) -> bool:
+		if not _by.has(a):
+			var blank := PackedByteArray()
+			blank.resize(_w * _grid.size.y)
+			_by[a] = blank
+		var i := b.y * _w + b.x
+		var v: int = _by[a][i]
+		if v == 0:
+			v = 1 if _grid.has_line_of_sight(a, b, true) else 2
+			_by[a][i] = v
+		return v == 1
+
+
+## 빛을 든 사람이 칸을 넘었나(걷는 동안 매 프레임 — 든 빛이 없으면 바로 끝난다). 전에는 도착해야 빛이 따라왔다(2027-01-02)
+static func bearer_moved(mv: Node) -> bool:
+	for src: Dictionary in mv.grid.light_sources:
+		var c: Variant = src.get("creature")
+		if c == null or src.get("off", false) or not is_instance_valid(c) or not mv.grid.has_creature(c):
+			continue
+		var at: Vector2i = mv.grid.cell_of(c)
+		if not mv._src_snap.has("%d,%d,%d,%d" % [at.x, at.y, int(src.get("bright", 0)), int(src.get("dim", 0))]):
+			return true
+	return false
 
 
 ## 빛이 달라질 수 있는 칸만 다시 잰다: 달라진 광원 둘레, 기본 빛·구름이 바뀐 칸, 벽이 바뀐 칸을 비추는 광원 둘레.
@@ -154,15 +199,21 @@ static func update_light(mv: Node, ch: Dictionary) -> Dictionary:
 		var r: int = ring[1]
 		for y in range(maxi(cen.y - r, 0), mini(cen.y + r + 1, grid.size.y)):
 			for x in range(maxi(cen.x - r, 0), mini(cen.x + r + 1, grid.size.x)):
-				cand[Vector2i(x, y)] = true
+				if (x - cen.x) * (x - cen.x) + (y - cen.y) * (y - cen.y) <= r * r:  # 네모 귀퉁이는 빛이 닿지 않는다
+					cand[Vector2i(x, y)] = true
+	# 시야선 기억: 칸 데이터가 그대로면(불 든 사람이 걷기만 하면) 서 있는 광원의 시야선은 다시 긋지 않는다
+	if mv._sight == null or not ch.is_empty():
+		mv._sight = Sight.new(grid)
+	(mv._sight as Sight).keep(snap)
+	var los: Callable = (mv._sight as Sight).sees
 	var out := {}
 	var dk_out := {}
 	for c: Vector2i in cand:
 		if not grid.in_bounds(c):
 			continue
-		var lv: int = grid.light_at(c)
+		var lv: int = grid.light_at(c, los)
 		var i: int = c.y * grid.size.x + c.x
-		var dk := dark_of(grid, c, lv)
+		var dk := dark_of(grid, c, lv, los)
 		if lv != mv._light_lv[i]:
 			mv._light_lv[i] = lv
 			out[c] = true

@@ -8,6 +8,10 @@ shader_type spatial;
 render_mode unshaded, cull_disabled;
 #include "res://scenes/battle/dot_anchor.gdshaderinc"
 #include "res://scenes/battle/view_clip.gdshaderinc"
+#include "res://scenes/battle/lamp_field.gdshaderinc"
+
+// 결(2027-01-02): 불 쪽 이웃 도트가 어두우면(줄눈·골) 불을 보는 모서리라 밝고, 밝으면 그늘진다. 재질마다 세기가 다르다(terrain_ruin.GRAIN). 불빛이 닿는 곳에서만
+uniform float grain_k = 0.5;
 
 uniform sampler2D tex : source_color, filter_nearest, repeat_enable;
 uniform float tex_units = 2.0;
@@ -252,6 +256,22 @@ void fragment() {
 		}
 		float dk = texture(dark_tex, q / dark_size).r;
 		col *= mix(an.y < 0.6 ? mix(dk, 1.0, FACE_LIFT) : dk, 1.0, glow);
+	}
+	vec2 lat = wpos.xz + (an.y < 0.6 ? n.xz * 0.4 : vec2(0.0));
+	vec4 lit = lamp_lit(lat);
+	if (lit.w > 0.0) {
+		col *= mix(lit.rgb, vec3(1.0), glow);
+		if (grain_k > 0.0 && lit.w > 0.04 && uv_mode == 0) {
+			vec2 to = lamp_toward(lat);
+			to = an.y < 0.6 ? vec2(to.x * 0.8, 0.8 * length(to)) : vec2(to.x, to.y * 0.78);  // 벽은 아래에서 비춘다
+			vec2 px = to / 32.0 / tex_units;
+			const vec3 LUM = vec3(0.3, 0.59, 0.11);
+			float h0 = dot(texture(tex, uv).rgb, LUM);
+			float h1 = dot(texture(tex, uv + px).rgb, LUM) * 0.6 + dot(texture(tex, uv + px * 2.0).rgb, LUM) * 0.4;
+			float rel = clamp((h0 - h1) / max(h0 + h1, 0.05) * 5.0, -1.0, 1.0);
+			rel = floor(rel * 2.0 + 0.5) * 0.5;  // 다섯 단으로 끊는다
+			col *= 1.0 + rel * grain_k * lamp_conf.z * smoothstep(0.0, 0.5, lit.w) * 0.5;
+		}
 	}
 	ALBEDO = col;
 	if (cutaway && an.y < 0.6) {

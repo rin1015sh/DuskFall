@@ -161,7 +161,7 @@ func test_lines_off_and_flat_push() -> void:
 	var mo := (n.get_meta("sprite") as SpriteBase3D).material_override as ShaderMaterial
 	assert_true(mo != null and mo.render_priority == 1, "바닥 그림 = 판 셰이더, 바닥 위")
 	assert_true(mo.shader.code.contains("depth_draw_never"), "바닥 그림은 깊이 안 씀")
-	assert_true(Kit3D.PROP_SHADER.code.contains("flat_pushed") and Kit3D.CAST_SHADER.code.contains("flat_pushed"), "눕힌 판 밀기")
+	assert_true(Kit3D.PROP_SHADER.code.contains("flat_pushed") and Kit3D.CAST_SHADER.code.contains("vp.z += FLAT_PUSH"), "눕힌 판 밀기")  # 그림자는 꼭짓점을 스스로 눕히므로(lamp_field) 민 만큼만 같다
 	n.free()
 
 

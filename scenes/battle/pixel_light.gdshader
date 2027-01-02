@@ -149,6 +149,42 @@ vec3 lamp_term(vec3 n, vec3 w, vec4 lp) {
 	return vec3(min(sm, 1.0), clamp(sa, 0.0, 1.7), wt);
 }
 
+// 불의 일렁임(2027-01-02): 불마다 따로, 되풀이되지 않는 잡음 두 겹 — 줄곧 살짝 떨다가 이따금 푹 꺼진다. 등불·마법 빛은 거의 고르다(lamp_col.w).
+// 0 = 가장 밝음. 곱하기 판이 이만큼 어둡게 한다
+float flicker_of(int k) {
+	float s = float(k) * 13.7;
+	float tremble = vnoise(vec2(TIME * 7.0 + s, s));
+	float gust = smoothstep(0.55, 0.95, vnoise(vec2(TIME * 1.3 + s * 2.1, s + 5.0)));
+	return (0.45 * tremble + 0.55 * gust) * lamp_col[k].w;
+}
+
+// 인물이 불 쪽 옆구리에 받는 빛 0~1: 그림 판은 납작하니 가운데에서 옆으로 둥근 몸이라 친다
+float actor_side(vec3 w) {
+	float sx = 0.0;
+	for (int k = 0; k < 64; k++) {
+		if (k >= actor_n) {
+			break;
+		}
+		vec4 b = actor_box[k];
+		if (abs(w.x - b.x) < b.z && abs(w.z - b.y) < b.z * 0.45) {
+			sx = clamp((w.x - b.x) / max(b.z * 0.3, 0.2), -1.0, 1.0);
+			break;
+		}
+	}
+	vec2 n = normalize(vec2(sx * 1.4, 1.0 - 0.7 * abs(sx)));
+	float s = 0.0;
+	for (int k = 0; k < 16; k++) {
+		if (k >= lamp_n) {
+			break;
+		}
+		vec2 d = lamp_pos[k].xz - w.xz;
+		float r = length(d);
+		float f = clamp(1.0 - r / max(lamp_pos[k].w, 0.5), 0.0, 1.0);
+		s += f * smoothstep(0.3, 0.9, r) * max(dot(n, d / max(r, 0.001)), 0.0);
+	}
+	return min(s, 1.0);
+}
+
 // 맞닿은 그림자(화면 깊이로 — 반구 가림): 이 점의 면 앞쪽에 솟은 것(벽·인형·소품)이 가까이 있으면 어둡다. 0~1
 const vec2 RING0[8] = vec2[8](vec2(1.0, 0.0), vec2(0.70710678, 0.70710678), vec2(0.0, 1.0), vec2(-0.70710678, 0.70710678),
 	vec2(-1.0, 0.0), vec2(-0.70710678, -0.70710678), vec2(0.0, -1.0), vec2(0.70710678, -0.70710678));
@@ -243,6 +279,7 @@ void fragment() {
 		if (mode == 0 ? (ao_k > 0.0 || i > 0.02) : !dim) {
 			nrm = normal_at(suv, d, w_x, w_y, w_z, INV_VIEW_MATRIX[2].xyz);
 		}
+		float dip = 0.0;
 		vec3 dirs = vec3(0.0);  // x·y = 무게 곱한 합, z = 무게 합
 		if (normal_k > 0.0 && (mode == 0 ? i > 0.02 : !dim)) {
 			for (int k = 0; k < 16; k++) {
@@ -251,11 +288,13 @@ void fragment() {
 				}
 				vec3 t = lamp_term(nrm, w, lamp_pos[k]);
 				dirs += vec3(t.x * t.z, t.y * t.z, t.z);
+				dip += t.z > 0.0 ? t.z * flicker_of(k) : 0.0;
 			}
 		}
 		float dmul = dirs.z > 0.0001 ? dirs.x / dirs.z : 1.0;
 		float dadd = dirs.z > 0.0001 ? dirs.y / dirs.z : 1.0;
 		float dk = clamp(dirs.z * 3.0, 0.0, 1.0) * normal_k;
+		dip = dirs.z > 0.0001 ? dip / dirs.z : 0.0;
 		if (mode == 0) {
 			float lv = lv_s;
 			vec3 tint = lv > 0.5 ? mix(dusk, warm, (lv - 0.5) * 2.0) : mix(night, dusk, lv * 2.0);
@@ -275,6 +314,9 @@ void fragment() {
 			// 광원을 등진 면은 어둡게 — 광원 빛이 닿는 곳만(기본 빛이 밝은 맵에선 약하게)
 			outc *= mix(1.0, dmul, dk * smoothstep(0.02, 0.25, i) * (1.0 - 0.7 * inf.b));
 			if (i > 0.005) {  // 등불 색은 재질에 곱해 물들인다(2026-12-28) — 더하기만 하면 그림이 하얗게 날아가 형태가 사라졌다
+				outc *= 1.0 - 0.24 * dip * smoothstep(0.03, 0.6, i) * (1.0 - 0.85 * inf.b);
+				// 불빛이 닿는 곳에서는 밤·저녁의 차가운 색이 빠진다(겹치면 횃불이 누런 초록이 됐다) — 밝기는 그대로
+				outc *= mix(vec3(1.0), vec3(dot(tint, vec3(0.3, 0.59, 0.11))) / tint, 0.85 * smoothstep(0.02, 0.4, i));
 				outc *= mix(vec3(1.0), g / i, lamp_tint * smoothstep(0.0, 0.7, i) * (1.0 - 0.6 * inf.b));
 			}
 			if (ao_k > 0.0) {
@@ -309,7 +351,7 @@ void fragment() {
 				}
 			}
 			if (i > 0.005) {
-				float fl = 1.0 + 0.08 * sin(TIME * 7.3 + p.x * 2.1) * sin(TIME * 4.1 + p.y * 1.7);  // 일렁임
+				float fl = 1.0 - 0.3 * dip;
 				float e = i * fl / (i * fl + 0.6);  // 가운데로 갈수록 천천히 밝아진다(전: 0.8에서 꽉 차 하얀 원반)
 				float dir = mix(1.0, dadd, dk);  // 광원을 보는 면은 더 밝게, 등진 면은 덜
 				// 맵 기본 빛(광원 뺀)이 밝은 곳에서는 약하게, 어두운 곳일수록 빛 웅덩이가 산다
@@ -332,6 +374,11 @@ void fragment() {
 			}
 			if (actor) {
 				outc = mix(outc, vec3(dot(outc, vec3(0.3, 0.55, 0.15))), 0.35) * actor_glow;
+				if (i > 0.03) {
+					float side_k = actor_side(w);
+					side_k = floor(side_k * 4.0 + 0.5) * 0.25;
+					outc += g / i * side_k * smoothstep(0.03, 0.6, i) * 0.15 * (1.0 - 0.8 * inf.b) * (1.0 - 0.3 * dip);
+				}
 				outc += vec3(0.030, 0.036, 0.050) * actor_lift * (1.0 - smoothstep(0.05, 0.4, inf.b));  // 어두운 맵(옥·굴)에서 인물이 배경에 묻히지 않게 — 선이 아니라 옅은 빛(2026-12-25 G3)
 			}
 		}

@@ -1085,7 +1085,8 @@ func has_line_of_sight(a: Vector2i, b: Vector2i, walls_only: bool = false, throu
 # ---------- 빛·가려짐 ----------
 
 ## 칸의 빛 단계: 기본 빛과 광원(원형 마스크, 시야선이 닿는 칸) 중 밝은 쪽. 마법 어둠은 늘 어둠.
-func light_at(c: Vector2i) -> int:
+## los(광원 칸, 칸) → bool: 그림 쪽이 기억해 둔 시야선을 쓸 때(LightField.Sight). 없으면 그 자리에서 잰다
+func light_at(c: Vector2i, los := Callable()) -> int:
 	if cloud_id(c) != "" and RulesDB.get_entry("surface", cloud_id(c)).get("ignores_darkvision", false):
 		return Light.DARK
 	var level := base_light(c)
@@ -1099,9 +1100,9 @@ func light_at(c: Vector2i) -> int:
 		var r2 := d.x * d.x + d.y * d.y
 		var bright: int = src["bright"]
 		var dim: int = bright + int(src.get("dim", 0))
-		if r2 <= bright * bright + bright and has_line_of_sight(src_cell, c, true):
+		if r2 <= bright * bright + bright and (los.call(src_cell, c) if los.is_valid() else has_line_of_sight(src_cell, c, true)):
 			level = Light.BRIGHT
-		elif r2 <= dim * dim + dim and has_line_of_sight(src_cell, c, true):
+		elif r2 <= dim * dim + dim and (los.call(src_cell, c) if los.is_valid() else has_line_of_sight(src_cell, c, true)):
 			level = maxi(level, Light.DIM)
 	return level
 

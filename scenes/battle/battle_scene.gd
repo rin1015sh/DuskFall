@@ -762,6 +762,8 @@ func _process(delta: float) -> void:
 	if exploring and dlg == null and not cut.playing and explore != null and explore.live and not world["turns"].in_combat:
 		var was: bool = not explore.walks.is_empty()
 		explore.advance(delta)
+		if was and preload("res://scenes/battle/light_field.gd").bearer_moved(map_view):
+			map_view.refresh()  # 든 횃불의 빛은 걷는 동안에도 따라온다
 		_check_combat()
 		if was and explore.walks.is_empty():
 			_refresh()  # 다 걸었다 — 단축 막대·상태 줄을 새 자리로

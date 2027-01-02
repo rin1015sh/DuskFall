@@ -68,3 +68,7 @@
 - `scenes/battle/late_shadow.gd`: actor_view가 놓은 드리운 그림자(`_cast`)를 프레임 끝에 옮긴다(지난 자리만큼 뒤로, 야영에서는 돌아섬). 재질은 그림마다 나눠 쓰므로 주인공 것만 복제해 짙게 한다.
 - `Sfx.fall_silent(초)` / `Sfx.end_silence(풀벌레)`: 모든 버스를 끈다. 침묵 중에는 컷신의 `hush(false)`가 소리를 되살리지 못한다. 일곱째 종 뒤의 저장·맵 이동도 침묵으로 시작한다(town_life). 결말 하늘(`epilogue_screen.SKIES`)의 `wake` = 풀벌레가 우는 초, 없으면 끝까지 침묵.
 - 소리 다시 만들기: `python3 tools/audio/make_insects.py`(numpy·ffmpeg).
+
+## 막음 (2027-01-02)
+
+- `vfx_guard.gd`: 갑옷 몫 3 이상이나 방패 2가 없었으면 맞았을 굴림이면 피하기 대신 막는다(인형 동작 `guard`, 소리 `block`, 작은 불티, 반 걸음 밀림). 판정 결과를 읽기만 한다.

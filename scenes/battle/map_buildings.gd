@@ -18,6 +18,9 @@ const Walls := preload("res://scenes/battle/building_walls.gd")
 const Wear := preload("res://scenes/battle/building_wear.gd")  # 지역 옷
 const Shape := preload("res://scenes/battle/building_shape.gd")  # 둥근 탑·여덟모·ㄷ자(2026-12-24)
 const PropOrder := preload("res://scenes/battle/prop_order.gd")
+const WindowLight := preload("res://scenes/battle/window_light.gd")
+var face_y0 := 0.0
+var panes: Array = []  # 지금 쌓는 집 앞벽의 창 자리(building_styles.window가 적는다)
 const HT := 0.27        # 벽 반 두께(칸) — 규칙은 한 칸 전부 막힘
 const CUT_H := 0.1      # 사라진 벽이 바닥에 남기는 자취(여기 벽이 있다)
 const FADE_SEC := 0.22
@@ -363,6 +366,8 @@ func _build_one(i: int, parent: Node3D) -> void:
 		Roofs.new(self, b).build()
 	_grp = "base"
 	var meshes := commit_all()
+	var sun: MeshInstance3D = WindowLight.build(self, b, panes) if int(b["data"].get("storey", 0)) >= 0 else null
+	panes.clear()
 	var root := Node3D.new()
 	root.name = "building_%d" % i
 	parent.add_child(root)
@@ -396,6 +401,10 @@ func _build_one(i: int, parent: Node3D) -> void:
 			b["by"][g].append(mat)
 		mi.material_override = mat
 		(b["nodes"][g] as Node3D).add_child(mi)
+	if sun != null:
+		var hold := Node3D.new()  # 벽을 다시 쌓을 때(building_walls._rebuild) 지워지지 않게 한 겹 안에
+		hold.add_child(sun)
+		(b["nodes"]["inner"] as Node3D).add_child(hold)
 	(b["nodes"]["cut"] as Node3D).visible = false
 	(b["nodes"]["inner"] as Node3D).visible = _inner_seen(b)
 
@@ -515,6 +524,7 @@ func _face(b: Dictionary, x0: float, x1: float, z: float, y0: float, outer: bool
 	var y1 := _top_of(b, y0)
 	if outer:
 		_grp = "front"
+		face_y0 = y0
 		Style.outer_wall(self, b, x0, x1, y0, y1, z)
 		if bool(st.get("porch", false)):
 			Dress.logs(self, x0, x1, y0, z, row)

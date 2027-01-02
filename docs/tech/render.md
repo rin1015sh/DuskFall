@@ -102,6 +102,15 @@
   해질녘 팔레트 당김(pixel_post pull — dusk_palette.json 계단 색(강조 뺌)의 Oklab 거리 가중 평균 쪽으로 28%, 밝기는 지킴·불·효과는 그대로 — 딱 맞추지 않아 띠 없음). 끄기 `--light2=0`, 하나씩 `--ao=0 --bounce=0 --bloom=0 --pull=0`.
   칸 어둠(지형 셰이더 dark_tex·소품·인형 색) = scenes/battle/light_field.gd dark_of: 맵 기본 빛 어둠에서 시야선 닿는 광원 거리로 매끄럽게(밝음 반지름 끝 ≈ 0.36, 어스름 끝 → 기본), 규칙 빛 단계 테두리(밝음 ≤ 0.36·어스름 0.3~0.72·어둠 ≥ 0.7). 그림자 칸(shadow 플래그 — 2막 저녁 그림자)은 기본 어둠 0.3(SHADOW_DARK), 꺼진 광원(off)은 건너뜀. 빛 단계 캐시도 여기(map_view는 위임, 그림 어둠만 바뀐 칸 = _dark_changed).
   입체 물건(solid_props)은 `mover.gdshader` dark_tex로 같은 어둠을 받는다(`map_light._init_dark_tex` → `solid_props.set_dark`, 2027-01-02). 지형의 세운 면은 어둠을 FACE_LIFT(0.32)만큼 덜 받아 결이 남고, 걷힌 벽의 단면 색은 `map_buildings.cut_col`(어두운 맵은 두 단 밝게).
+  불 그림자·결·발자리(2027-01-02, 기록 art/rework/log/L1_light.md):
+  - 빛 지도를 다른 재질도 읽는다: 전역 셰이더 값 lamp_tex·glow·info·box·conf(`lamp_field.gd`가 채움), 읽는 함수는 `lamp_field.gdshaderinc`(cast_of 그림자 축, lamp_lit 곱할 색, lamp_toward 불 쪽).
+  - 그림자(`cast_shadow.gdshader`): 발까지의 벡터를 **변환의 셋째 축 x·z**에 담는다. `instance uniform`은 쓰지 않는다(GL Compatibility 한도 4,096 — 넘으면 물건이 깨진다). 겹침은 스텐실로 한 겹.
+  - 바닥 결(`ruin_terrain.gdshader` grain_k): 무늬 밝기 차를 불 쪽과 견줌, 다섯 단. 재질 세기 표는 `terrain_ruin.gd` GRAIN.
+  - 일렁임: `LampField.flicker_of(id)` — 불꽃만 흔들리고 마법·달빛은 0.
+  - 창 빛(`window_light.*`): 남쪽 벽 창(`building_styles`가 panes에 적음)마다 바닥에 더하기 판. 벽에 걸리면 버린다.
+  - 발자리(`step_field.*`, 전역 step_tex 24칸): 풀 눕힘 step_lean(prop), 물결 step_ring(overlay). `pixel_view._mask_actors`에서 그리기 직전에 채운다.
+  - 든 빛: 걷는 동안 칸을 넘으면 `LightField.bearer_moved` → map_view.refresh. 시야선은 `LightField.Sight`가 기억(칸 데이터가 바뀌면 버림).
+  - 끄기 `--relief=0`·`--lamp_cast=0`.
   움직이는 키트 그림(2026-12-29): 불꽃·빛·물·연기만 장마다 다르고 몸체는 같다(tools/steady_frames.py). 몸체가 통째로 다르게 그려진 것은 DungeonKit.STILL이 첫 장만 쓴다 — 빛의 일렁임은 광원 flicker.
   바람(2026-12-22 약하게 되살림): prop.gdshader wind_dots + Kit3D.SWAY(그림 이름 → 세기, INSTANCE_CUSTOM z) — 판 윗부분만 도트 단위로. 끄기 `--wind=0`.
   구운 잎(나무·덤불, 2026-11-30 — 잎 샘플 C, 옛 셰이더 잎 덩어리는 수세미처럼 보여 걷어 냄): 도트 변환(tools/pixelize_kit.py leaf_c, LEAF_C)이

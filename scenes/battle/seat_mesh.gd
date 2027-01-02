@@ -15,7 +15,9 @@ const SEAT_WOOD := {
 ## 눕힌 바닥 그림(깔개)은 카메라 쪽으로 0.45 당겨 그린다(flat_push.gdshaderinc) — 낮은 다리가 깔개에 묻히지 않게 그보다 더 당긴다. 직교라 화면 자리는 그대로
 const PULL := 0.55
 const FOOT := 0.27  # 발 자리를 키트 그림과 맞춤(남으로)
-const SHADE_LEN := 0.5  # 그늘 길이 / 높이
+const SHADE_LEN := 0.5  # 그늘 길이 / 높이(prop_shade.gdshader SUN_V와 같다)
+const SHADE_TIER := 0.3
+const SHADE_SIDES := 12
 const SEAT_Y := 0.46
 const BACK_Y := 1.12
 
@@ -45,15 +47,44 @@ func _pull(k: float) -> Vector3:
 	return Vector3(0, V3.SIN_P, V3.COS_P) * k
 
 
-## 바닥 그늘: 점들을 해 반대쪽으로 눕혀 감싼 한 덩이(겹쳐 진해지지 않게 조각을 나누지 않는다)
+## 바닥 그늘: 점들을 해 반대쪽으로 눕힌 덩이. 높이를 색 알파에 적어 셰이더가 불 반대쪽으로 다시 눕힌다(prop_shade — 겹친 도트는 스텐실이 한 번만 어둡게).
+## 높이가 비슷한 점끼리 테 하나 — 테마다 덮개, 이웃 테끼리 옆면. 어느 쪽으로 눕혀도 틈이 없다.
 func _shade(pts: Array[Vector3]) -> void:
 	var away := -Vector2(Natural.SUN.x, Natural.SUN.z).normalized()
-	var flat := PackedVector2Array()
+	var tiers := {}
 	for p: Vector3 in pts:
-		flat.append(Vector2(p.x, p.z) + away * p.y * SHADE_LEN)
-	var hull := Geometry2D.convex_hull(flat)
-	for i in range(1, hull.size() - 2):
-		_tri("shade", Vector3(hull[0].x, 0, hull[0].y), Vector3(hull[i].x, 0, hull[i].y), Vector3(hull[i + 1].x, 0, hull[i + 1].y), Vector3.UP, Color.WHITE, Color.WHITE, Color.WHITE)
+		var k := floori(maxf(p.y, 0.0) / SHADE_TIER)
+		if not tiers.has(k):
+			tiers[k] = []
+		tiers[k].append(p)
+	var keys := tiers.keys()
+	keys.sort()
+	var was: Array[Vector3] = []
+	for k: int in keys:
+		var ring: Array[Vector3] = []
+		for i in SHADE_SIDES:
+			var d := Vector2.from_angle(TAU * (i + 0.5) / SHADE_SIDES)
+			var best: Vector3 = tiers[k][0]
+			for p: Vector3 in tiers[k]:
+				if Vector2(p.x, p.z).dot(d) > Vector2(best.x, best.z).dot(d) + 0.0001:
+					best = p
+			ring.append(best)
+		var lay := func(a: Vector3, b: Vector3, c: Vector3) -> void:
+			var v: Array[Vector3] = []
+			var col: Array[Color] = []
+			for p: Vector3 in [a, b, c]:
+				var h := clampf(p.y, 0.0, 4.0)
+				v.append(Vector3(p.x + away.x * h * SHADE_LEN, 0, p.z + away.y * h * SHADE_LEN))
+				col.append(Color(1, 1, 1, h / 4.0))
+			_tri("shade", v[0], v[1], v[2], Vector3.UP, col[0], col[1], col[2])
+		for i in range(1, SHADE_SIDES - 1):
+			lay.call(ring[0], ring[i], ring[i + 1])
+		if not was.is_empty():
+			for i in SHADE_SIDES:
+				var j := (i + 1) % SHADE_SIDES
+				lay.call(was[i], was[j], ring[j])
+				lay.call(was[i], ring[j], ring[i])
+		was = ring
 
 
 func _chair_body(wood: Color, style: String, broken: bool, o: Dictionary) -> void:

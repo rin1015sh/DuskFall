@@ -26,6 +26,8 @@ const Actions := preload("res://scripts/rules/actions.gd")
 const DiceExpr := preload("res://scripts/rules/dice_expr.gd")
 const ABIL := ["str", "dex", "con", "int", "wis", "cha"]
 
+const UiMotion := preload("res://scenes/ui/ui_motion.gd")
+var _worn := {}  # 장비 칸마다 마지막으로 본 것(바뀐 칸만 반짝)
 var frame: Control
 var root_box: VBoxContainer
 var tabs: HBoxContainer
@@ -310,6 +312,8 @@ func _weapon_stats(c: Node, w: int) -> Control:
 func _equip_slot(c: Node, slot: String, size_px: int = 46) -> Control:
 	var id := str(c.equipment.get(slot, ""))
 	var p := ItemSlot.new()
+	if UiMotion.changed(_worn, c, slot, id):
+		UiMotion.flash(p)  # 방금 낀 장비
 	p.sheet = self
 	p.kind = "slot"
 	p.slot = slot

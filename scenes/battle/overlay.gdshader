@@ -64,6 +64,7 @@ uniform sampler2D dark_tex : filter_linear, repeat_disable;
 uniform vec2 dark_size = vec2(1.0);
 varying vec3 wpos;
 #include "res://scenes/battle/water_surface.gdshaderinc"
+#include "res://scenes/battle/step_field.gdshaderinc"
 
 float hash(vec2 p) {
 	p = fract(p * vec2(0.1031, 0.1030));
@@ -311,6 +312,9 @@ void fragment() {
 				if (rg < 0.10) body = mix(body, vec3(0.80, 0.66, 0.42), 0.55);
 				else if (rg < 0.22) body *= 0.72;
 			}
+			float ring = step_ring(ps);  // 물을 걷는 발이 낸 고리
+			if (ring > 0.15 && wn(ps * 2.3 + 11.0).x > 0.4) body = mix(body, foam, 0.6 * ring);  // 군데군데 끊긴다
+			else if (ring < -0.15) body *= 1.0 + 0.22 * ring;
 			// 빛 웅덩이 안: 화면 빛 층이 퍼진 빛을 더하므로 물은 미리 어둡게
 			body *= 1.0 - 0.4 * gl * (1.0 - bright);
 			col = vec4(body * mix(1.0, lift, 0.72), a);

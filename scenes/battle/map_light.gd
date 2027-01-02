@@ -43,7 +43,7 @@ func _glow_of(src: Dictionary, sc: Vector2i, org: Vector2, iw: int, ih: int) -> 
 			var c := Vector2i(floori(pt.x), floori(pt.y))
 			if mv.grid.in_bounds(c):
 				if not seen.has(c):
-					seen[c] = mv.grid.has_line_of_sight(sc, c, true)
+					seen[c] = mv._sight.sees(sc, c) if mv._sight != null else mv.grid.has_line_of_sight(sc, c, true)
 				if not seen[c]:
 					continue
 			var k := pow(1.0 - d, 1.6) * boost
@@ -51,7 +51,13 @@ func _glow_of(src: Dictionary, sc: Vector2i, org: Vector2, iw: int, ih: int) -> 
 	return {"lo": Vector2i(x0, y0), "size": Vector2i(sw, sh), "px": px}
 
 
-## glow 그림의 네모 r을 지금 광원들의 빛 합으로 다시 칠한다(한 색 1 상한)
+## 1을 넘으면 색을 지키며 누른다. 색마다 따로 자르면(2027-01-02까지) 붉은색만 먼저 잘려 불 한가운데가 초록으로 떴다
+static func keep_hue(c: Color) -> Color:
+	var m := maxf(c.r, maxf(c.g, c.b))
+	return c if m <= 1.0 else Color(c.r / m, c.g / m, c.b / m)
+
+
+## glow 그림의 네모 r을 지금 광원들의 빛 합으로 다시 칠한다(가장 센 색 1 상한 — keep_hue)
 func _glow_rect(r: Rect2i) -> void:
 	if r.size.x <= 0 or r.size.y <= 0:
 		return
@@ -71,11 +77,11 @@ func _glow_rect(r: Rect2i) -> void:
 				var g := epx[ei + x]
 				if g.r + g.g + g.b > 0.0:
 					var a := acc[ai + x]
-					acc[ai + x] = Color(minf(1.0, a.r + g.r), minf(1.0, a.g + g.g), minf(1.0, a.b + g.b))
+					acc[ai + x] = Color(a.r + g.r, a.g + g.g, a.b + g.b)
 	var i := 0
 	for y in range(r.position.y, r.end.y):
 		for x in range(r.position.x, r.end.x):
-			mv._l_glow.set_pixel(x, y, acc[i])
+			mv._l_glow.set_pixel(x, y, keep_hue(acc[i]))
 			i += 1
 
 

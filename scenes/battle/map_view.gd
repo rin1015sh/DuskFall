@@ -21,6 +21,7 @@ const CLIFF_ROCKS: Array[String] = ["cliff_warm", "cliff_gray", "cliff_dark"]
 const V := preload("res://scenes/battle/view3d.gd")
 const DungeonKit := preload("res://scenes/kit/dungeon_kit.gd")
 const Kit3D := preload("res://scenes/kit/kit3d.gd")
+const LampField := preload("res://scenes/battle/lamp_field.gd")
 const TERRAIN_SHADER := preload("res://scenes/battle/terrain.gdshader")
 const OVERLAY_SHADER := preload("res://scenes/battle/overlay.gdshader")
 const FLOOR_SHADER := preload("res://scenes/battle/floor.gdshader")
@@ -149,6 +150,7 @@ var _light_lv := PackedByteArray()
 var _dark := PackedFloat32Array()
 ## 광원 모습("x,y,밝음,어스름" → 개수): 달라진 광원 둘레만 빛을 다시 잰다(들고 다니는 횃불)
 var _src_snap := {}
+var _sight: RefCounted  # 광원 시야선 기억(LightField.Sight)
 var _dark_changed := {}  # 그림 어둠이 달라진 칸(빛 단계는 그대로여도 — LightField.update_light)
 ## 처음 refresh는 전부 쌓는다
 var held_ms := 0  # 이 시각(ms)까지 바뀐 칸 그리기를 미룸 — vfx_items: 던진 병이 떨어질 때 표면이 보이게(바뀐 칸은 grid에 쌓임)
@@ -216,7 +218,8 @@ func build(g: Node, sorted_layer: Node3D, map_data: Dictionary = {}) -> void:
 	# 드리운 그림자: 해가 있는 맵(밝음·어스름)만, 도트 화면에서
 	Kit3D.Solid.on = art_dots > 0.0 and String(art().get("look", "")) == "ink"
 	Kit3D.Solid.theme = String(art().get("wear", ""))
-	Kit3D.cast_strength = 0.0 if art_dots <= 0.0 else {"bright": 0.45, "dim": 0.26}.get(String(map.get("light", "bright")), 0.0)
+	# 어두운 맵에도 판은 둔다 — 불이 비출 때만 보인다(lamp_field.gdshaderinc, 2027-01-02)
+	Kit3D.cast_strength = 0.0 if art_dots <= 0.0 else 0.45
 	sorted = sorted_layer
 	kit = DungeonKit.open()
 	kit.add_more()
@@ -421,8 +424,8 @@ const SUN_TAN := 0.72  # 해질녘 낮은 해(2026-11-30 — 0.9에서 낮춤, �
 const LIGHT_COLORS := [["fire", Color(1.0, 0.6, 0.26)], ["torch", Color(1.0, 0.62, 0.28)], ["brazier", Color(1.0, 0.58, 0.24)],
 	["ember", Color(1.0, 0.5, 0.22)], ["camp", Color(1.0, 0.62, 0.3)], ["den_glow", Color(0.3, 0.46, 0.37)], ["sewer", Color(0.46, 0.58, 0.36)], ["glow", Color(0.55, 0.78, 1.0)], ["moon", Color(0.7, 0.8, 1.0)],
 	["flame", Color(1.0, 0.6, 0.3)], ["evening_lamp", Color(1.0, 0.95, 0.8)], ["last_lamp", Color(1.0, 0.9, 0.62)],  # 이야기의 등불은 불꽃보다 희고 맑다
-	["lamp", Color(1.0, 0.84, 0.56)], ["lantern", Color(1.0, 0.76, 0.44)], ["candle", Color(1.0, 0.74, 0.42)],
-	["light", Color(1.0, 0.92, 0.7)], ["carried", Color(1.0, 0.82, 0.5)]]
+	["lamp", Color(1.0, 0.75, 0.43)], ["lantern", Color(1.0, 0.76, 0.44)], ["candle", Color(1.0, 0.74, 0.42)],
+	["light", Color(1.0, 0.85, 0.6)], ["carried", Color(1.0, 0.74, 0.4)]]  # 등불·횃불 = 호박색 #e8a84a(2027-01-02 — 옅으면 푸른 돌 위에서 초록이 됐다)
 var lighting: Dictionary = {}
 
 
@@ -542,6 +545,7 @@ func _build_lighting(lit: Dictionary = {}, los_changed := true) -> void:
 	lighting["patch"] = _patch_strength()
 	lighting.merge(MapAir.light_params(map))
 	lighting["roof_lv"] = base
+	lighting["sun_w"] = LampField.SUN_W.get(String(map.get("light", "bright")), 0.0)
 	lighting["grade"] = _grade_strength()
 	lighting.merge({"plants": plant_mask, "banks": light_b.banks, "mist": (art().get("void", {}) as Dictionary).get("mist", [])}, true)
 	lighting["elev"] = _elev if _elev.z > 0.0 else light_b.elev_from_grid()  # 블록 지형도 낮은 곳 어둡게(유적 화풍)

@@ -142,6 +142,7 @@ func _build_ui() -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.theme = S.theme()
 	s.ui.add_child(root)
+	preload("res://scenes/ui/ui_motion.gd").watch(root)
 	# 위: 라운드와 턴 순서 막대
 	var top := HBoxContainer.new()
 	top.set_anchors_preset(Control.PRESET_CENTER_TOP)

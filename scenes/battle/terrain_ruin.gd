@@ -145,7 +145,19 @@ static func make_mat(key: String, shader: Shader, skin := {}) -> ShaderMaterial:
 	m.set_shader_parameter("gain", 1.25 if base.begins_with("leaves") or base in ["fern", "caveroof"] else (1.2 if base == "rock" else (1.1 if base == "rock_top" and tex_dir != "" else 1.0)))  # 바위 면(2026-12-22): 1.0은 절벽이 검은 띠로 뭉쳤다. 윗면은 조금 밝혀 옆면과 가른다(2027-01-02)
 	m.set_shader_parameter("side_knee", 0.5 if base == "rock" and tex_dir != "" else 9.0)
 	m.set_shader_parameter("relief", base == "rock")  # 바위 면 둔덕 음영(셰이더 — UV.x 평면 번호)
+	var grain := 0.5
+	for row: Array in GRAIN:
+		if look in (row[1] as Array) or base in (row[1] as Array):
+			grain = float(row[0])
+			break
+	m.set_shader_parameter("grain_k", grain)
 	return m
+
+
+## 불빛을 받는 결의 세기(ruin_terrain grain_k): 쌓은 돌·바위는 거칠고, 나무는 결만, 풀·눈·회벽은 부드럽다. 없는 키는 0.5
+const GRAIN := [[1.0, ["cobble", "flag", "herring", "hexa", "longslab", "lozenge", "ruinslab", "paver", "masonry", "ashlar", "block_top", "rock", "rock_top", "cave", "fieldstone", "brick", "greenbrick", "scree", "strata"]],
+	[0.6, ["planks", "floorboard", "logwall", "timber", "dirt", "gravel_road", "furrow", "shingle", "slate", "tile", "scale", "ice", "marble", "sunflag", "whitestone", "sandstone", "iron", "gilt", "verdigris"]],
+	[0.25, ["grass", "grass_dry", "moss", "snow", "plaster", "plaster_in", "thatch", "ash", "sand", "paper", "web"]]]
 
 
 ## 드리운 그늘 띠 재질(꼭짓점 색·알파 — 검정을 투명하게 얹는다)

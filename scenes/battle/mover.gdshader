@@ -2,6 +2,7 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_opaque;
 #include "res://scenes/battle/view_clip.gdshaderinc"
+#include "res://scenes/battle/lamp_field.gdshaderinc"
 
 uniform float grain = 0.07;
 // 닳아 사라지는 물건(소품 alpha): 색이 바랜다. 점묘로 뚫으면 물방울무늬·외톨이 도트로 보였다(2027-01-02, 참고 글 06)
@@ -47,4 +48,5 @@ void fragment() {
 	if (dark_on && all(greaterThan(cell, vec2(0.0))) && all(lessThan(cell, vec2(1.0)))) {
 		ALBEDO *= texture(dark_tex, cell).r;
 	}
+	ALBEDO *= mix(vec3(1.0), lamp_lit(wpos.xz).rgb, 0.7);  // 면 방향은 빛 판이 본다
 }

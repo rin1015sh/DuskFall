@@ -75,6 +75,10 @@ static func door_prop(m, cx: float, z: float) -> bool:
 ## 창 하나: 깊은 구멍 → 유리 → 틀 → 창턱(kind casement 덧문 달린 창 · shutter 닫힌 널창 · mullion 돌기둥 창 · lancet 뾰족 아치)
 static func window(m, kind: String, cx: float, y0: float, y1: float, z: float, lit: bool, r: float, back := "plaster_in") -> void:
 	var glass := "glass_lit" if lit else "glass"
+	if m._grp == "front" and m.warp == null and kind != "shutter":
+		var hw0 := 0.27 if kind == "casement" else 0.46
+		var h0 := clampf((y1 - y0) * 0.62, minf(0.78, y1 - y0), 1.15) if kind == "casement" else minf(1.6, y1 - y0)
+		m.panes.append([cx - hw0, cx + hw0, y1 - h0 - 0.08, y1 - 0.08, z, m.face_y0])
 	match kind:
 		"casement", "shutter":
 			var hw := 0.27

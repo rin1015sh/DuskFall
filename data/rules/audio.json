@@ -14,6 +14,7 @@
     "hit_blunt": {"files": ["sfx/hit_blunt_heavy", "sfx/hit_blunt"]},
     "hit_crit": {"files": ["sfx/hit_heavy"], "db": 2.0},
     "hit_slime": {"files": ["sfx/hit_slime"]},
+    "block": {"files": ["sfx/guard", "sfx/hit_metal"], "db": -4.0},
     "miss": {"files": ["sfx/miss", "sfx/miss_light", "sfx/whoosh_faint"], "db": -3.0},
     "throw": {"files": ["sfx/whoosh_faint"], "db": -2.0},
     "glass_break": {"files": ["sfx/glass_break"], "db": -2.0},

@@ -8,6 +8,8 @@ render_mode unshaded, cull_disabled, depth_prepass_alpha, blend_mix;
 #include "res://scenes/battle/view_clip.gdshaderinc"
 #include "res://scenes/kit/flat_push.gdshaderinc"
 #include "res://scenes/kit/kit_tone.gdshaderinc"
+#include "res://scenes/battle/lamp_field.gdshaderinc"
+#include "res://scenes/battle/step_field.gdshaderinc"
 
 uniform sampler2D texture_albedo : source_color, filter_nearest;
 uniform vec2 sheet_px = vec2(1.0);
@@ -17,6 +19,8 @@ uniform float flat_k = 0.0;
 uniform vec3 haze = vec3(0.2, 0.24, 0.25);
 uniform float sway = 0.0;
 uniform bool shade_cut = false;  // 그림에 구워진 발밑 그림자 빼기 — 드리운 그림자가 따로 있는 판(겹치면 둘레에 옅은 회색 고리가 남았다, 2027-01-02)
+
+varying flat vec3 lit;  // 발밑이 받는 불빛(지형과 같은 값 — 나무·풀이 땅과 함께 밝아진다)
 
 float wind_dots(vec2 w, float amp) {
 	float t = floor(TIME * 8.0) / 8.0;
@@ -30,7 +34,11 @@ void vertex() {
 	// BATCH_EXPAND
 	if (sw > 0.0 && VERTEX.y > 0.0) {
 		VERTEX.x += wind_dots(MODEL_MATRIX[3].xz, sw) / 32.0;
+		float lean = step_lean(MODEL_MATRIX[3].xz);  // 밟고 지나가면 바깥쪽으로 눕고, 떠나면 천천히 일어난다
+		VERTEX.x += floor(lean * (3.0 + sw * 2.0) + 0.5) / 32.0;
+		VERTEX.y *= 1.0 - 0.28 * floor(abs(lean) * 4.0 + 0.5) / 4.0;
 	}
+	lit = mix(vec3(1.0), lamp_lit(MODEL_MATRIX[3].xz).rgb, 0.75);
 	POSITION = flat_pushed(VERTEX, NORMAL, MODEL_MATRIX, MODELVIEW_MATRIX, PROJECTION_MATRIX);
 }
 
@@ -43,6 +51,6 @@ void fragment() {
 		discard;
 	}
 	vec3 a = kit_tone_of(c.rgb);
-	ALBEDO = mix(a, haze + (a - haze) * 0.45, flat_k) * COLOR.rgb;
+	ALBEDO = mix(a, haze + (a - haze) * 0.45, flat_k) * COLOR.rgb * lit;
 	ALPHA = c.a * COLOR.a;
 }

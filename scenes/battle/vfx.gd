@@ -27,6 +27,7 @@ const FX_LIGHT := {"fire": Color(1.0, 0.55, 0.2), "cold": Color(0.5, 0.75, 1.0),
 ## 상태 이상 → 고리 효과(머리 위 head = true / 발밑) — 표는 vfx_status.gd(2026-12-13 넓힘)
 const Status := preload("res://scenes/battle/vfx_status.gd")
 const Spells := preload("res://scenes/battle/vfx_spells.gd")
+const Guard := preload("res://scenes/battle/vfx_guard.gd")
 const Cast := preload("res://scenes/battle/vfx_cast.gd")  # 시전 준비·탄 꼬리·맞은 자리·무거운 타격(2026-12-23)
 const Contraptions := preload("res://scenes/battle/vfx_contraptions.gd")  # 굴러가는 바위·무너지는 바닥(2026-12-19)
 const STATUS_FX := Status.FX
@@ -390,7 +391,9 @@ func _on_attack(res: Dictionary) -> void:
 		_play("crit", _body(t), {"light": "holy", "power": 1.0, "delay": fly})
 	_text_delay = fly  # 이어지는 피해 숫자도 탄이 닿을 때
 	_hold(t, fly)  # 대상의 피격·쓰러짐 그림도 탄이 닿을 때(판정은 이미 끝났다)
-	if not hit:
+	if Guard.blocked(res):
+		Guard.clang(self, a, t, fly)
+	elif not hit:
 		_later(fly, func() -> void: Sfx.play("miss"))
 	var wd := Words.attack_word(res)  # 빗나감(흰)·대실패(빨강)·치명타!(노랑) — 몸 가운데
 	if not wd.is_empty():

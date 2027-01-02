@@ -17,7 +17,10 @@ void fragment() {
 	float mx = max(max(c.r, c.g), c.b);
 	float sat = mx - min(min(c.r, c.g), c.b);
 	bool flame = (sat > 0.32 && mx > 0.55 && c.r >= c.b) || mx > 0.8;  // 불꽃 가운데 흰빛도 불꽃
-	if (!flame && c.a > 0.5) {
+	if (!flame && c.a < 0.5 && max(max(c.r, c.g), c.b) < 0.4) {
+		discard;  // 그림에 구워진 어두운 둥근 그늘 — 불 둘레에 잔상처럼 남았다(2027-01-02)
+	}
+	if (!flame) {
 		c.rgb *= body_dark * vec3(0.94, 0.97, 1.06);
 	}
 	ALBEDO = kit_tone_of(c.rgb) * COLOR.rgb;

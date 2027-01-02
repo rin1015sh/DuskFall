@@ -203,7 +203,8 @@ static func set_cast_transform(sh: Sprite3D, foot: Vector2, size: Vector2, ps: f
 	var b := Basis(Vector3.UP, atan2(-away.x, -away.y)) * Basis(Vector3.RIGHT, -PI / 2.0) * Basis.from_scale(Vector3(1.0, float(sh.get_meta("cast_len", CAST_LEN)), 1.0))
 	var fx := (foot.x - size.x * 0.5) * (-1.0 if flip else 1.0)
 	var local := Vector3(-fx, -(size.y * 0.5 - foot.y), 0.0) * ps
-	sh.transform = Transform3D(b, b * local + Vector3(0, 0.012, 0))
+	var to := -(b * local)  # 판 가운데에서 발까지: 안 쓰는 셋째 축에 담는다 — 셰이더가 발을 축으로 불 반대쪽에 눕힌다
+	sh.transform = Transform3D(Basis(b.x, b.y, Vector3(to.x, 1.0, to.z)), Vector3(0, 0.012, 0) - to)
 
 
 ## 빛을 내는 물건 재질(glow_prop.gdshader — 불꽃은 그대로, 몸통은 어둡게, 깊이 안 씀). 시트마다 하나.
@@ -500,7 +501,8 @@ static func _plan_add(st: Dictionary, hxf: Transform3D, parts: Array, tint: Vari
 			for cx: float in [-1.0, 1.0]:
 				for cy: float in [-1.0, 1.0]:
 					ab = ab.expand(xf * Vector3(half.x * cx, half.y * cy, 0.0))
-			g["aabb"] = ab
+			g["aabb"] = ab.grow(2.0) if info["kind"] == "cast" and not g.has("wide") else ab  # 불 반대쪽으로 도는 만큼
+			g["wide"] = true
 
 
 static func _frame_key(r: Rect2, _info: Dictionary) -> String:

@@ -19,6 +19,8 @@ const BACK_LAYER := 1 << 15  # 배경 카메라의 빛 판(그 카메라만 — 
 const MAIN_MASK := 0xFFFFF & ~REFL_LAYER & ~BACK_LAYER
 const BACK_MASK := 0xFFFFF & ~REFL_LAYER & ~OUTLINE_LAYER
 const REFL_MASK := 0xFFFFF & ~OUTLINE_LAYER & ~WATER_LAYER & ~MAIN_ONLY_LAYER & ~BACK_LAYER
+const LampField := preload("res://scenes/battle/lamp_field.gd")
+const StepField := preload("res://scenes/battle/step_field.gd")
 const Seat := preload("res://scenes/battle/dot_seat.gd")
 const V_T := 64.0  # 확대 1에서 세계 1유닛 = 64px(view3d.T)
 const ART_DOT := 1.0 / 32.0  # 그림 1도트 = 세계 1/32유닛(키트 64px 그림의 2×2화소)
@@ -461,6 +463,7 @@ func set_lighting(d: Dictionary, mv: Node = null) -> void:
 		_lamps = LightField.lamps(mv.grid, mv.ground_at, mv._light_color)
 		_lamp_t = 0
 		_pick_lamps()
+	LampField.set_map(d)
 	for m in _light_mats + _back_mats:
 		m.set_shader_parameter("on", not d.is_empty())
 		if not d.is_empty():
@@ -502,7 +505,9 @@ const DUSK_PALETTE := "res://assets/pixel/dusk_palette.json"
 func _setup_light2() -> void:
 	var ua := OS.get_cmdline_user_args()
 	var off := "--light2=0" in ua
-	# 하나씩 끄기(비교): --ao=0 --bounce=0 --bloom=0 --pull=0
+	LampField.relief = 0.0 if "--relief=0" in ua else 1.0
+	LampField.casting = not "--lamp_cast=0" in ua
+	# 하나씩 끄기(비교): --relief=0(재질 결) --lamp_cast=0(불 그림자) --ao=0 --bounce=0 --bloom=0 --pull=0
 	for m in _light_mats + _back_mats:
 		for k: String in ["ao", "bounce"]:
 			if off or ("--%s=0" % k) in ua:
@@ -561,7 +566,7 @@ func _pick_lamps() -> void:
 	for l: Array in list:
 		pos.append(l[0])
 		var c: Color = l[1]
-		col.append(Vector4(c.r, c.g, c.b, 1.0))
+		col.append(Vector4(c.r, c.g, c.b, float(l[2])))
 	var n := pos.size()
 	pos.resize(LAMP_MAX)
 	col.resize(LAMP_MAX)
@@ -569,6 +574,23 @@ func _pick_lamps() -> void:
 		m.set_shader_parameter("lamp_pos", pos)
 		m.set_shader_parameter("lamp_col", col)
 		m.set_shader_parameter("lamp_n", n)
+	LampField.set_lamps(pos, col, n)
+
+
+## 든 횃불은 사람과 함께 매끄럽게(빛 지도는 칸이 바뀔 때만 고친다)
+func _carry_lamps() -> void:
+	var moved := false
+	for l: Array in _lamps:
+		var v: Variant = _actors.get(l[3]) if l[3] != null and is_instance_valid(l[3]) else null
+		if v == null or not is_instance_valid(v):
+			continue
+		var at: Vector3 = (v as Node3D).global_position
+		var was: Vector4 = l[0]
+		if Vector2(at.x - was.x, at.z - was.z).length_squared() > 0.0002:
+			l[0] = Vector4(at.x, at.y + LightField.HELD_H, at.z, was.w)
+			moved = true
+	if moved:
+		_pick_lamps()
 
 
 var _actors := {}  # 생물 → actor_view(actor_mask.gd)
@@ -588,6 +610,8 @@ func set_actors(views: Dictionary, center: Vector3) -> void:
 func _mask_actors() -> void:
 	if vp != null and source != null and is_inside_tree():
 		var stills := get_tree().get_nodes_in_group(Seat.STILL)
+		_carry_lamps()
+		StepField.update(_actors, _actors_at, get_process_delta_time())
 		Seat.apply(_actors, stills, cam, ART_DOT)
 		preload("res://scenes/battle/actor_mask.gd").apply(_light_mats.slice(1) + [_line], _actors, _actors_at, cam, stills)
 
