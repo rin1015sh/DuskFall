@@ -94,7 +94,8 @@ python3 tools/visual_measure.py /tmp/shots/ashbrook_vale_gate_base.png --box=826
 - [ ] 누른 칸과 고른 칸이 같음(배율 네 단계)
 - [ ] 벼랑 끝·함정·위험한 표면을 여전히 알아봄
 - [ ] `tools/frame_profile.gd`: 그리기 호출·삼각형이 5% 넘게 늘지 않음
-- [ ] `python3 tools/art/build_ink.py --check`
+- [ ] `python3 tools/art/build_ink.py --check`(같은 시트를 읽는 점검과 함께 돌리지 않는다)
+- [ ] `python3 tools/art/ink_broad.py`: 활엽수 수관 겹침 0.75 이하
 - [ ] 씬·리소스 경로 오류 없음
 - [ ] 웹판과 아이패드에서 열림(사용자 확인)
 

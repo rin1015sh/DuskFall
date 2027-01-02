@@ -11,7 +11,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-STEPS = ["make_ink_textures.py", "make_ink_skins.py", "make_ink_flora.py", "make_ink_ground.py", "make_ink_cave.py", "make_ink_wild.py", "make_ink_dress.py", "make_ink_walls.py", "make_ink_props.py", "make_ink_trace.py", "make_ink_temple.py", "../steady_frames.py", "ink_hollows.py", "ink_snowfoot.py", "ink_tidy.py"]  # flora → ground → cave → wild 차례(같은 시트에 이어 그림). steady_frames는 소품을 다 그린 뒤, 정리(hollows·snowfoot·tidy) 앞
+STEPS = ["make_ink_textures.py", "make_ink_skins.py", "make_ink_flora.py", "ink_more.py", "make_ink_ground.py", "make_ink_cave.py", "make_ink_wild.py", "make_ink_dress.py", "make_ink_walls.py", "make_ink_props.py", "make_ink_trace.py", "make_ink_temple.py", "../steady_frames.py", "ink_hollows.py", "ink_snowfoot.py", "ink_tidy.py"]  # flora → ground → cave → wild 차례(같은 시트에 이어 그림). steady_frames는 소품을 다 그린 뒤, 정리(hollows·snowfoot·tidy) 앞
 DIRS = [os.path.join(ROOT, "assets", d) for d in ("ink_tex", "ink_kit")]
 
 

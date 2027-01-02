@@ -114,7 +114,7 @@ F("herald",75,47,V("#c8a080","#8a8074","#8a2f34",armor="sunwarmed_robe"),[0,1],R
 for n,(x,y,f) in enumerate([(115,109,[1,1]),(131,113,[-1,1]),(121,121,[1,0]),(129,121,[-1,0])]): F("mourner_%d"%n,x,y,person(),f,ST)
 # 사슬에 묶인 바르탄 사람들(산 사람 — 풀려나면 사라진다)
 VN=["!leonic_opened_land","!lamplighter_remembers"]
-for n,(x,y) in enumerate([(142,62),(143,63),(144,62),(145,63),(142,64),(144,64),(143,65),(145,65)]): F("vartan_bound_%d"%n,x,y,V(rnd.choice(SKIN),rnd.choice(HAIR),rnd.choice(["#5a4a3a","#6a5a48","#4a4a44"])),[-1,0],ST,amber=False,when=VN)
+for n,(x,y) in enumerate([(142,62),(143,63),(144,62),(145,63),(142,64),(144,64),(143,65),(145,65)]): F("vartan_bound_%d"%n,x,y,V(rnd.choice(SKIN),rnd.choice(HAIR),(rnd.choice(["#5a4a3a","#6a5a48","#4a4a44"]),["#5a4a3a","#4c5868","#6e4a42","#4a4a44","#6a5a48","#55645a","#4a4a44","#6a5a48"][n])[1]),[-1,0],ST,amber=False,when=VN)
 # ── 스폰 ──
 sq=lambda i,c,m,f,when,name=None,**k:{"id":i,"cell":c,"monster":m,"team":"neutral","faction":k.pop("faction"),"facing":f,"when":when,**({"name":name} if name else {}),**k}
 KN=T("재망토 기사","Ashcloak Knight"); MG=T("황혼 물든 마법사","Dusk-Stained Mage"); PR=T("저녁의 집 수사","Brother of the House")

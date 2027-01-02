@@ -215,8 +215,8 @@ JOBS = {
         ("bush", "a", lambda *z: bush(*z, 31)), ("bush", "b", lambda *z: bush(*z, 32, "deep", kind="upright")), ("bush", "wide", lambda *z: bush(*z, 33, "green", None, 1.3, "low")),
         ("bush", "flowering", lambda *z: bush(*z, 34, "olive", BLOOM, 1.0, "round")), ("bush", "dry", lambda *z: bush(*z, 35, "autumn", kind="upright", size=3.4, sparse=0.35)),
     ],
-    "flora_red": [("tree_russet", "a", lambda *z: broadleaf(*z, 3, "red", 0.32, kind="round")), ("tree_russet", "b", lambda *z: broadleaf(*z, 5, "red", 0.34, 6.5, kind="tall")),
-        ("tree_russet", "c", lambda *z: broadleaf(*z, 8, "red", 0.32, 11, kind="oak")), ("tree_russet", "young", lambda *z: broadleaf(*z, 9, "red", 0.36, 5.0, kind="umbrella", size=5.0))],
+    "flora_red": [("tree_russet", "a", lambda *z: broadleaf(*z, 3, "red", 0.32, kind="round~")), ("tree_russet", "b", lambda *z: broadleaf(*z, 5, "red", 0.34, 6.5, kind="tall~")),
+        ("tree_russet", "c", lambda *z: broadleaf(*z, 8, "red", 0.32, 11, kind="oak_b")), ("tree_russet", "young", lambda *z: broadleaf(*z, 9, "red", 0.36, 5.0, kind="umbrella~", size=5.0))],
 }
 
 

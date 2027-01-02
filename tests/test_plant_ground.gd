@@ -55,3 +55,37 @@ func test_canopy_reaches_ruin_ground() -> void:
 	var view := _view([{"id": "tree_broadleaf", "v": "a", "at": [4, 4]}])
 	assert_true(view._mats["rt_grass"].get_shader_parameter("canopy_on") == true)
 	assert_true(view._mats["rt_grass"].get_shader_parameter("canopy") is Texture2D)
+
+
+## 한 화면에 같은 나무가 되풀이되지 않는다(2027-01-02 M8): 물든 나무 여섯을 나란히 심어도 그림 × 좌우가 셋을 넘겨 겹치지 않고, 바로 옆은 다른 그림
+func test_neighbours_differ() -> void:
+	var was := MapView.DungeonKit.look_dir
+	MapView.DungeonKit.look_dir = "res://assets/ink_kit"
+	var kit: RefCounted = MapView.DungeonKit.open()
+	kit.add_more()
+	MapView.DungeonKit.look_dir = was
+	for v: String in ["autumn", "bare", "a"]:
+		var seen := []
+		var last := ""
+		for x in range(0, 18, 3):
+			var q := PlantGround.unlike({"id": "tree_broadleaf", "v": v, "at": [x, 0]}, Vector2i(x, 0), seen, true, kit)
+			assert_true(q["v"] != last, "%s 나무 옆에 같은 그림" % v)
+			assert_true(String(q["v"]) in kit.variants("tree_broadleaf"), String(q["v"]))
+			last = q["v"]
+		var n := {}
+		for s: Array in seen:
+			n[[s[2], s[3]]] = int(n.get([s[2], s[3]], 0)) + 1
+		assert_true(n.values().max() <= 2, "%s 가장 잦은 그림 %s" % [v, n])
+
+
+## 덤 변형은 키트에 있는 종류에만 얹고, 그림 칸이 시트 안에 있다
+func test_more_variants_fit_sheet() -> void:
+	var more: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/ink_kit/flora_more.json"))
+	var size := (load("res://assets/ink_kit/flora_more.webp") as Texture2D).get_size()
+	var kit: RefCounted = MapView.DungeonKit.open()
+	for id: String in more["variants"]:
+		assert_true(kit.has(id), id)
+		for v: String in more["variants"][id]:
+			assert_false(v in kit.variants(id), "%s.%s 는 기존 변형을 덮지 않는다" % [id, v])
+			var f: Array = more["variants"][id][v]["frames"][0]
+			assert_true(f[0] + f[2] <= size.x and f[1] + f[3] <= size.y, "%s.%s 칸" % [id, v])

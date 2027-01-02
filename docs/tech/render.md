@@ -101,6 +101,7 @@
   반사광(바닥 아닌 면이 앞 0.7칸 바닥의 광원 빛을 흙빛 bounce_tint로, 광원을 바로 보는 면은 덜 — bounce_k 0.32), 은은한 번짐(pixel_post bloom — 도트 해상도 세 고리 24점, 밝기 0.86↑만),
   해질녘 팔레트 당김(pixel_post pull — dusk_palette.json 계단 색(강조 뺌)의 Oklab 거리 가중 평균 쪽으로 28%, 밝기는 지킴·불·효과는 그대로 — 딱 맞추지 않아 띠 없음). 끄기 `--light2=0`, 하나씩 `--ao=0 --bounce=0 --bloom=0 --pull=0`.
   칸 어둠(지형 셰이더 dark_tex·소품·인형 색) = scenes/battle/light_field.gd dark_of: 맵 기본 빛 어둠에서 시야선 닿는 광원 거리로 매끄럽게(밝음 반지름 끝 ≈ 0.36, 어스름 끝 → 기본), 규칙 빛 단계 테두리(밝음 ≤ 0.36·어스름 0.3~0.72·어둠 ≥ 0.7). 그림자 칸(shadow 플래그 — 2막 저녁 그림자)은 기본 어둠 0.3(SHADOW_DARK), 꺼진 광원(off)은 건너뜀. 빛 단계 캐시도 여기(map_view는 위임, 그림 어둠만 바뀐 칸 = _dark_changed).
+  입체 물건(solid_props)은 `mover.gdshader` dark_tex로 같은 어둠을 받는다(`map_light._init_dark_tex` → `solid_props.set_dark`, 2027-01-02). 지형의 세운 면은 어둠을 FACE_LIFT(0.32)만큼 덜 받아 결이 남고, 걷힌 벽의 단면 색은 `map_buildings.cut_col`(어두운 맵은 두 단 밝게).
   움직이는 키트 그림(2026-12-29): 불꽃·빛·물·연기만 장마다 다르고 몸체는 같다(tools/steady_frames.py). 몸체가 통째로 다르게 그려진 것은 DungeonKit.STILL이 첫 장만 쓴다 — 빛의 일렁임은 광원 flicker.
   바람(2026-12-22 약하게 되살림): prop.gdshader wind_dots + Kit3D.SWAY(그림 이름 → 세기, INSTANCE_CUSTOM z) — 판 윗부분만 도트 단위로. 끄기 `--wind=0`.
   구운 잎(나무·덤불, 2026-11-30 — 잎 샘플 C, 옛 셰이더 잎 덩어리는 수세미처럼 보여 걷어 냄): 도트 변환(tools/pixelize_kit.py leaf_c, LEAF_C)이
@@ -179,6 +180,7 @@
 - 드리운 그늘 변: pixel_light가 shadow_tex를 물결로 비켜 읽는다(줄어들기만 — 벽 윗면에 번지지 않게). 물결은 높이도 쓴다 — 서 있는 판(나무)은 z가 한 줄이라 안 그러면 세로 직선이 된다.
 - 바깥벽(building_relief.gd): 옆면이 안 보이는 카메라라 ① 윗면 ② 왼쪽 밝은 모 ③ 오른쪽 어두운 모 ④ 벽 그림자로 깊이를 낸다. 앞으로 1칸 나온 것은 벽을 1.25칸 아래까지 가리므로 밑 그림자는 그만큼 길게(`cast_down`). 그림자는 벽 재질을 어둡게 한 판이라 앞벽이 걷힐 때 같이 사라진다(veil 쓰지 않음). 양식: `stone`(벽기둥·버팀벽·돌림띠)·`frame`(회벽)·`posts`(널집).
 - 나무 앉히기(plant_ground.gd — map_decor가 둘레까지 놓은 뒤, 묶기 전에 한 번): ① `mask` 식물 판 자리 그림(칸당 8화소, 판 폭 × 한 줄 — 선 판은 z가 일정) → 외곽선 셰이더가 앞선 도트를 세계 x·z로 되짚어 식물이면 `plant_k` 0.74로만 누른다 ② `_foot` 밑동 앞 낮은 풀(풀 종류를 따름). `PLANTS`에 없는 키트 id는 보통 선.
+- 나무 되풀이(2027-01-02): `plant_ground.unlike`가 10칸 안에서 가장 덜 선 그림 × 좌우를 고른다(바로 곁은 다른 그림). 고를 그림은 SWAP, kit.json에 없는 이름(autumn_b·snowy_b…)은 `dungeon_kit.add_more`가 먹선 화풍에서만 얹는 덤 시트 flora_more(tools/art/ink_more.py). 들꽃은 `map_meadow._fresh`가 화면(20×14칸) 단위로 같은 일을 한다.
 - 수관 그늘(map_surround._build_canopy): 유적 지형 재질(rt_*)에도 넣는다. 그림 R = 세기, G = 나무가 선 땅 높이 × 8(그보다 0.9 넘게 높은 벽 윗면에는 지지 않음).
 - 돌담(wall_relief.gd): 높이 1.4 이상 남쪽 면에 갓과 다섯 칸마다 버팀 기둥. 소품·`ruin_build` 조각 옆은 비운다.
 

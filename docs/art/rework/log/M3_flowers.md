@@ -17,7 +17,7 @@
 | forest_ford | 6 | **3** |
 | greyear_warren | 3 | 3 (`big` 버섯) |
 
-목표는 3이다. house_of_evening과 olune_sanctum은 4로 하나 넘는다.
+목표는 3이다. house_of_evening과 olune_sanctum은 4로 하나 넘었으나 M8에서 둘 다 2로 내렸다(`map_meadow._fresh`).
 
 ## 고친 것
 

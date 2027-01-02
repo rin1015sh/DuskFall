@@ -48,6 +48,11 @@ var _wall_vis := {}  # 칸 → 고르기 광선용 벽 높이(view3d.cell_top)
 var _tint := {}  # 짓는 집의 옷 색(building_wear.gd)
 
 
+## 걷힌 벽의 단면 색: 마루보다 어둡게. 어둑한 맵에서는 그늘이 한 번 더 곱해져 새까만 판이 되므로 두 단 올린다(2027-01-02 B1)
+func cut_col() -> Color:
+	return Color(0.34, 0.31, 0.29) if str(mv.map.get("light", "bright")) == "bright" else Color(0.56, 0.52, 0.49)
+
+
 func _init(host) -> void:
 	mv = host
 	grid = mv.grid
@@ -464,7 +469,7 @@ func _cap(i: int, b: Dictionary, c: Vector2i) -> void:
 		var open := arm.map(func(v: bool) -> bool: return not v) if r == rects[0] else ([true, true, false, false] if r.size.x > r.size.y * 0.99 and r.position.x > c.x + 0.01 and r.end.x < c.x + 0.99 else [false, false, true, true])
 		for g: Array in ([["front", y], ["cut", _base(c) + CUT_H]] if front else [["base", y]]):
 			_grp = g[0]
-			_top(String(st["cap"]), r, g[1], CAP_K if g[0] != "cut" else Color(0.34, 0.31, 0.29))
+			_top(String(st["cap"]), r, g[1], CAP_K if g[0] != "cut" else cut_col())
 			if g[0] != "cut":
 				_coping(String(st["cap"]), r, g[1], open, 0.07)
 		_grp = "base"

@@ -87,7 +87,7 @@ func _build_props() -> void:
 			continue  # 검게 덮은 굴 지붕 위에 떠 있지 않게
 		if meadow != null and meadow.swap(p, cell):
 			continue
-		p = PlantGround.unlike(p, cell, trees, i >= strewn and i < strewn + (mv._table.get("props", []) as Array).size())
+		p = PlantGround.unlike(p, cell, trees, i >= strewn and i < strewn + (mv._table.get("props", []) as Array).size(), mv.kit)
 		var solid := Kit3D.Solid.has(String(p["id"]))
 		var node: Node3D = Kit3D.make(mv.kit, p["id"], p.get("v", ""), (p.duplicate() if solid else {}).merged({"seed": hash(cell)})) if solid else Kit3D.make(mv.kit, p["id"], p.get("v", ""), {"flip": p.get("flip", false), "up": p.get("up", 0.0), "scale": float(p.get("scale", 1.0)) * (mv.bld_b.fit_scale(String(p["id"]), String(p.get("v", "")), cell) if mv.bld_b != null else 1.0)})
 		var mv_by: Vector3 = moved.get(i, Vector3.ZERO)

@@ -405,7 +405,7 @@ static func _cap(m, b: Dictionary, i: int, c: Vector2i) -> void:
 	var ht := float(m.HT)
 	var hw := 0.5 - ht
 	var low: bool = y < m._base(c) + float(m.CUT_H) + 0.05
-	var ck: Color = Color(0.34, 0.31, 0.29) if low else m.CAP_K  # 사라진 벽 자취는 어둡게 깔린 돌 줄
+	var ck: Color = m.cut_col() if low else m.CAP_K  # 사라진 벽 자취는 어둡게 깔린 돌 줄
 	var own := {}
 	for d: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
 		own[d] = m._own(i, c + d)
@@ -418,6 +418,6 @@ static func _cap(m, b: Dictionary, i: int, c: Vector2i) -> void:
 			continue
 		var r := Rect2(c.x if d.x < 0 else c.x + 1.0 - hw, c.y + hw, hw, ht * 2.0) if d.x != 0 else Rect2(c.x + hw, c.y if d.y < 0 else c.y + 1.0 - hw, ht * 2.0, hw)
 		var yy := minf(y, _y(m, b, c + d))
-		m._top(key, r, yy, ck if yy > m._base(c) + 0.2 else Color(0.34, 0.31, 0.29))
+		m._top(key, r, yy, ck if yy > m._base(c) + 0.2 else m.cut_col())
 		if yy > m._base(c) + 0.2:
 			m._coping(key, r, yy, [false, false, true, true] if d.x != 0 else [true, true, false, false], 0.07)

@@ -55,7 +55,26 @@ static func mat(k: String, fade := 1.0) -> ShaderMaterial:
 		if k != base:
 			s.set_shader_parameter("fade", roundi(fade * 10.0) * 0.1)
 		_m[k] = s
+		_darken(s)
 	return _m[k]
+
+
+## 칸 어둠 그림(map_light._init_dark_tex): 몸통 재질에 넣는다. 나중에 만드는 재질도 같은 값을 받는다
+static var _dark: Array = []
+
+
+static func set_dark(tex: Texture2D, size: Vector2) -> void:
+	_dark = [tex, size]
+	for m: ShaderMaterial in _m.values():
+		_darken(m)
+
+
+static func _darken(m: ShaderMaterial) -> void:
+	if _dark.is_empty() or m.shader != snapped_shader(BODY):
+		return
+	m.set_shader_parameter("dark_on", true)
+	m.set_shader_parameter("dark_tex", _dark[0])
+	m.set_shader_parameter("dark_size", _dark[1])
 
 
 ## 셰이더에 도트 맞춤을 붙인 사본(표식 "// SNAP_V"·"// SNAP_F"가 있는 것만)

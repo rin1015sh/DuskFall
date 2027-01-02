@@ -115,7 +115,7 @@ func swap(p: Dictionary, c: Vector2i) -> bool:
 		# 칸 안에서 자리를 흩는다 — 맵 데이터가 같은 간격으로 놓아도 줄지어 보이지 않게
 		var q: Vector3 = mv._prop_pos(c, float(p.get("dx", 0.0)), float(p.get("dy", 0.0)))
 		var off := Vector2(mv._rand(c, Vector2i(3, 5), 109) - 0.5, mv._rand(c, Vector2i(3, 6), 113) - 0.8) * 0.64
-		_put(id, "%s_%d" % [alt, _shape(c, 5)], c, Vector2(q.x, q.z) + off)
+		_put(id, alt, c, Vector2(q.x, q.z) + off, 5)
 		return true
 	if not STONY.has(id) and not (bool(p.get("scatter", false)) and SWAP.has(id)):
 		return false
@@ -160,10 +160,41 @@ func _shape(c: Vector2i, salt: int) -> int:
 	return (c.x + c.y * 3 + int(mv._rand(c, Vector2i(salt, 48), 103) * 3.0)) % SHAPES
 
 
-func _put(id: String, v: String, c: Vector2i, at: Vector2) -> void:
-	if id == "bloom" and ink:
-		v = "%s_%d" % [v, _shape(c, int(at.x * 32.0))]
-	mv.decor_b._decor(dk, id, v, mv._rand(c, Vector2i(int(at.x * 32.0), 46), 97) < 0.5, Vector3(at.x, float(mv.grid.height(c)), at.y), mv._tint(c), true, true)
+## 한 화면 안(VIEW)에서 가장 덜 쓴 그림(변형 × 좌우)을 고른다 — 같은 꽃이 한 화면에 여러 번 보이지 않게(2027-01-02: 3회 이하).
+## 비기면 이웃과 다르게 돌린 번호(_shape)부터.
+const VIEW := Vector2i(20, 14)
+var _used := {}  # "이름_번호" → [[칸, 좌우], …]
+
+
+func _fresh(name: String, c: Vector2i, salt: int, flip: bool) -> Array:
+	var first := _shape(c, salt)
+	var best := [name + "_%d" % first, flip]
+	var low := 1 << 20
+	for i in SHAPES * 2:
+		var v := "%s_%d" % [name, (first + i) % SHAPES]
+		var f := flip != (i >= SHAPES)
+		var n := 0
+		for u: Array in _used.get(v, []):
+			var d: Vector2i = (u[0] - c).abs()
+			if u[1] == f and d.x < VIEW.x and d.y < VIEW.y:
+				n += 1
+		if n < low:
+			low = n
+			best = [v, f]
+	if not _used.has(best[0]):
+		_used[best[0]] = []
+	_used[best[0]].append([c, best[1]])
+	return best
+
+
+## salt ≥ 0 = 이름 뒤에 변형 번호를 붙이는 그림
+func _put(id: String, v: String, c: Vector2i, at: Vector2, salt := -1) -> void:
+	var flip: bool = mv._rand(c, Vector2i(int(at.x * 32.0), 46), 97) < 0.5
+	if ink and (id == "bloom" or salt >= 0):
+		var pick := _fresh(v, c, salt if salt >= 0 else int(at.x * 32.0), flip)
+		v = pick[0]
+		flip = pick[1]
+	mv.decor_b._decor(dk, id, v, flip, Vector3(at.x, float(mv.grid.height(c)), at.y), mv._tint(c), true, true)
 
 
 ## 땅 경계 풀 술(먹선): 풀 칸이 풀 아닌 바닥과 맞닿은 변마다 낮은 풀을 걸친다 — 흙이 풀 밑으로 들어가 보이게. 풀밭 안에도 드문드문.

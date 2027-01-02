@@ -219,6 +219,7 @@ func build(g: Node, sorted_layer: Node3D, map_data: Dictionary = {}) -> void:
 	Kit3D.cast_strength = 0.0 if art_dots <= 0.0 else {"bright": 0.45, "dim": 0.26}.get(String(map.get("light", "bright")), 0.0)
 	sorted = sorted_layer
 	kit = DungeonKit.open()
+	kit.add_more()
 	kit.tileset()
 	_table = MapShapes.bake(map) if not map.is_empty() else {}
 	_make_mat("floors", FLOOR_SHADER, false)

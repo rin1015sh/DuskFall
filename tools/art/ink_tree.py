@@ -267,6 +267,7 @@ def broad_tree(p, fx, fy, leaf, bark, trunk, tw, lean=0.0, kind="round", moss=No
         for s in (-0.6, 0.55):
             b = q[int(len(q) * r.uniform(0.45, 0.7))]
             tube(p, curve(r, b[0], b[1], a + s, ln * 0.42, 0.3), tw * 0.24, 1.0, bark, 0.9, ridge=0)
+    kind = kind.rstrip("~")
     slim = kind in ("tall", "umbrella") and tw < 9  # 거목은 굵은 가지가 이미 보인다
     if slim:
         forks(p, body, top, fy, tw, bark, 0.34 if kind == "tall" else 0.62)

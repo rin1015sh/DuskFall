@@ -52,6 +52,17 @@ static func open(path: String = DEFAULT_PATH) -> RefCounted:
 	return kit
 
 
+## 화풍에만 있는 덤 변형(look_dir의 flora_more.json — tools/art/ink_more.py)을 얹는다. 맵 데이터는 이 이름을 모른다: 같은 나무가 나란할 때만 골라 쓴다.
+func add_more() -> void:
+	var path := look_dir.path_join("flora_more.json")
+	if look_dir == "" or not FileAccess.file_exists(path):
+		return
+	var more: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	(data["sheets"] as Dictionary).merge(more["sheets"])
+	for id: String in more["variants"]:
+		_variants(id).merge(more["variants"][id])
+
+
 func has(id: String) -> bool:
 	return _assets().has(id)
 
@@ -98,7 +109,7 @@ func texture(id: String, variant: String = "", frame: int = 0) -> AtlasTexture:
 		return null
 	var f: Array = fr[posmod(frame, fr.size())]
 	var t := AtlasTexture.new()
-	t.atlas = _sheet(String(info(id).get("sheet", "")))
+	t.atlas = _sheet(String((_variants(id)[_variant_name(id, variant)] as Dictionary).get("sheet", info(id).get("sheet", ""))))
 	t.region = Rect2(float(f[0]), float(f[1]), float(f[2]), float(f[3]))
 	_tex[key] = t
 	return t

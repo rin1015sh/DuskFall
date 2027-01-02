@@ -1,0 +1,143 @@
+{
+ "sheets": {
+  "flora_more": {
+   "path": "res://assets/ink_kit/flora_more.webp"
+  }
+ },
+ "variants": {
+  "tree_broadleaf": {
+   "autumn_b": {
+    "frames": [
+     [
+      0,
+      0,
+      178,
+      336,
+      75.6,
+      311.4
+     ]
+    ],
+    "sheet": "flora_more"
+   },
+   "autumn_c": {
+    "frames": [
+     [
+      180,
+      0,
+      202,
+      314,
+      129.6,
+      288.4
+     ]
+    ],
+    "sheet": "flora_more"
+   },
+   "bare_b": {
+    "frames": [
+     [
+      384,
+      0,
+      182,
+      254,
+      108.6,
+      229.4
+     ]
+    ],
+    "sheet": "flora_more"
+   },
+   "bare_c": {
+    "frames": [
+     [
+      568,
+      0,
+      182,
+      254,
+      108.6,
+      229.4
+     ]
+    ],
+    "sheet": "flora_more"
+   },
+   "young_b": {
+    "frames": [
+     [
+      752,
+      0,
+      184,
+      216,
+      98.6,
+      198.4
+     ]
+    ],
+    "sheet": "flora_more"
+   },
+   "d": {
+    "frames": [
+     [
+      938,
+      0,
+      248,
+      392,
+      132.6,
+      362.4
+     ]
+    ],
+    "sheet": "flora_more"
+   }
+  },
+  "tree_pine": {
+   "c": {
+    "frames": [
+     [
+      1188,
+      0,
+      388,
+      414,
+      153.6,
+      356.4
+     ]
+    ],
+    "sheet": "flora_more"
+   },
+   "d": {
+    "frames": [
+     [
+      1578,
+      0,
+      332,
+      352,
+      123.6,
+      294.4
+     ]
+    ],
+    "sheet": "flora_more"
+   },
+   "snowy_b": {
+    "frames": [
+     [
+      1912,
+      0,
+      388,
+      414,
+      153.6,
+      356.4
+     ]
+    ],
+    "sheet": "flora_more"
+   },
+   "snowy_c": {
+    "frames": [
+     [
+      2302,
+      0,
+      332,
+      352,
+      123.6,
+      294.4
+     ]
+    ],
+    "sheet": "flora_more"
+   }
+  }
+ }
+}

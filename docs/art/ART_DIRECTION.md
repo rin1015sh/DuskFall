@@ -172,6 +172,7 @@
 | 맵 화면 도트 점검(2027-01-02) | tools/check_dots.sh(찍기 tools/visual_shots.gd, 재기 tools/visual_measure.py) | `tools/check_dots.sh <폴더>` 약 1분 | 어긋난 도트 0.5%를 넘으면 실패 |
 | 인물 색차 점검(2027-01-02) | tools/check_actors.sh(actor_contrast.gd·.py) | `tools/check_actors.sh <폴더>` 약 1분 | 몸의 밝은 면과 바닥의 색차 0.10 미만이면 실패 |
 | 걸음 재기(2027-01-02) | tools/check_gait.tscn | `xvfb-run -a godot --path . --rendering-driver opengl3 res://tools/check_gait.tscn -- [--anims=walk,run,sneak]` | 발 미끄러짐·골반·고리 이음 |
+| 먹선 덤 나무(2027-01-02) | tools/art/ink_more.py → assets/ink_kit/flora_more.webp·json(물든·마른·어린·눈 나무의 다른 수형) | `python3 tools/art/ink_more.py` 뒤 import. `build_ink.py`에도 들어 있다 | 맵 데이터는 이 이름을 쓰지 않는다 — `plant_ground.unlike`가 골라 세운다 |
 | 키트 시트 정리(2027-01-02) | tools/art/ink_tidy.py·ink_snowfoot.py → assets/ink_kit | `build_ink.py`가 마지막에 돌린다. 점검 `ink_tidy.py --check` | 외톨이 점·점 구멍·섞인 격자·눈 원반. 움직이는 그림은 steady_frames.py를 따로 돌려야 저장소와 가까워진다([까닭](rework/log/M8_final.md)) |
 | 캐릭터 시안 비교판(2026-12-23, 게임에 안 씀) | tools/char_lab/ → docs/art/samples/char_lab/ | [README](samples/char_lab/README.md) '다시 만들기' | 시안 11가지 — 사용자가 고르기 전에는 게임 인형을 바꾸지 않는다 |
 | 들풀·들꽃·묻힌 돌(2026-12-22) | tools/art/make_meadow.py → assets/pixel_decor/meadow.png + kit.json(clump·bloom·stones) | `python3 tools/art/make_meadow.py` 뒤 import(make_decor.py를 다시 돌리면 이것도 다시) | 들 식생 바꿀 때 |

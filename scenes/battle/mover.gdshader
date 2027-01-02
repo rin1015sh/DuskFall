@@ -6,6 +6,10 @@ render_mode unshaded, cull_disabled, depth_draw_opaque;
 uniform float grain = 0.07;
 // 닳아 사라지는 물건(소품 alpha): 색이 바랜다. 점묘로 뚫으면 물방울무늬·외톨이 도트로 보였다(2027-01-02, 참고 글 06)
 uniform float fade = 1.0;
+// 칸 어둠 그림(map_light — 지형과 같은 값): 세운 그림은 판 색으로 받는데 입체 물건만 빠져, 동굴·밤에 저 혼자 밝았다(2027-01-02)
+uniform bool dark_on = false;
+uniform sampler2D dark_tex : filter_linear, repeat_disable;
+uniform vec2 dark_size = vec2(1.0);
 const vec3 WORN = vec3(0.47, 0.48, 0.47);
 varying vec3 wpos;
 varying vec3 lpos;
@@ -39,4 +43,8 @@ void fragment() {
 	k *= 1.0 + (h(q) - 0.5) * grain * 2.0;
 	vec3 c = COLOR.rgb * k;
 	ALBEDO = mix(mix(vec3(dot(c, vec3(0.3, 0.59, 0.11))), WORN, 0.6), c, smoothstep(0.1, 1.0, fade));
+	vec2 cell = wpos.xz / dark_size;
+	if (dark_on && all(greaterThan(cell, vec2(0.0))) && all(lessThan(cell, vec2(1.0)))) {
+		ALBEDO *= texture(dark_tex, cell).r;
+	}
 }

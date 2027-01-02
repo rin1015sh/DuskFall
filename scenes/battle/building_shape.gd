@@ -234,7 +234,7 @@ static func _ring(m, b: Dictionary, grp: String, front: bool, y: float) -> void:
 		var nz := -(a[j] - a[i]).normalized().x
 		if (nz > FRONT) != front:
 			continue
-		var col: Color = Color(0.34, 0.31, 0.29) if cut else m.CAP_K
+		var col: Color = m.cut_col() if cut else m.CAP_K
 		m._quad1(key, _v(a[i], y), _v(a[j], y), _v(e[j], y), _v(e[i], y), Vector3.UP, col)
 		if not cut:  # 갓돌 테(바깥·안쪽 밝은 줄)
 			for q: Array in [[a, e, 1.2], [e, a, 0.72]]:

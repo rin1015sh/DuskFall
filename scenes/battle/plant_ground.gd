@@ -13,31 +13,36 @@ const PLANTS := ["tree_", "bush", "street_tree", "hedge", "thicket", "vine"]
 const FOOT := [Vector2(-0.24, 0.07), Vector2(0.2, 0.09), Vector2(-0.02, 0.15)]
 
 
-## 이웃한 같은 나무를 다르게(2027-01-02): 다섯 칸 안에 같은 갈래가 있으면 a·b·c 가운데 안 쓴 것으로(크기·막힘은 같은 종류라 그대로).
-## 그래도 같으면 그 이웃과 같은 쪽을 보게 — 좌우를 뒤집어 나란히 서면 나비처럼 맞붙은 대칭이 된다.
+## 같은 나무가 되풀이되지 않게(2027-01-02): 화면 반(NEAR) 안에 가장 덜 선 그림 × 좌우를 고른다(크기·막힘은 같은 종류라 그대로).
+## 바로 곁(4×2칸)에는 되도록 다른 그림을, 어쩔 수 없이 같으면 같은 쪽을 보게 — 좌우를 뒤집어 나란히 서면 나비처럼 맞붙은 대칭이 된다.
+const NEAR := 10
 const MIRROR := ["tree_broadleaf", "tree_russet", "tree_pine", "tree_giant", "street_tree"]
-const SWAP := {"tree_broadleaf": ["a", "b", "c"], "tree_russet": ["a", "b", "c"], "tree_pine": ["a", "b"], "tree_giant": ["a", "b"]}
-static func unlike(p: Dictionary, cell: Vector2i, seen: Array, strewn := false) -> Dictionary:
+const SWAP := {"tree_broadleaf": [["a", "b", "c", "d"], ["autumn", "autumn_b", "autumn_c"], ["bare", "bare_b", "bare_c"], ["young", "young_b"]], "tree_russet": [["a", "b", "c"]],
+	"tree_pine": [["a", "b", "c", "d"], ["snowy", "snowy_b", "snowy_c"]], "tree_giant": [["a", "b"]]}  # kit.json에 없는 이름은 덤 변형(dungeon_kit.add_more)
+static func unlike(p: Dictionary, cell: Vector2i, seen: Array, strewn := false, kit: RefCounted = null) -> Dictionary:
 	var id := String(p["id"])
 	if not id in MIRROR:
 		return p
-	var near := seen.filter(func(q: Array) -> bool: return q[1] == id and maxi(absi(q[0].x - cell.x), absi(q[0].y - cell.y)) <= 5)
+	var near := seen.filter(func(q: Array) -> bool: return q[1] == id and maxi(absi(q[0].x - cell.x), absi(q[0].y - cell.y)) <= NEAR)
 	var v := String(p.get("v", ""))
-	var used := near.map(func(q: Array) -> String: return q[2])
-	var pool: Array = SWAP.get(id, [])
-	if v in pool and v in used:
-		for w: String in pool:
-			if not w in used:
-				v = w
-				break
-	var flip := hash(cell) % 2 == 0
-	for q: Array in near:
-		if q[2] == v and absi(q[0].x - cell.x) <= 4 and absi(q[0].y - cell.y) <= 2:
-			flip = q[3]
-	if not strewn and p.has("flip"):
-		flip = bool(p["flip"])  # 손으로 놓은 나무는 데이터대로(흩뿌린 나무의 좌우는 마구잡이라 여기서 다시 고른다)
-	seen.append([cell, id, v, flip])
-	return p.merged({"v": v, "flip": flip}, true)
+	var pool: Array = [v]
+	for g: Array in SWAP.get(id, []):
+		if v in g:
+			pool = g.filter(func(w: String) -> bool: return w == v or kit == null or w in kit.variants(id))
+	var own := hash(cell) % 2 == 0
+	var fixed: bool = not strewn and p.has("flip")  # 손으로 놓은 나무는 데이터대로(흩뿌린 나무의 좌우는 마구잡이라 여기서 다시 고른다)
+	var best := [v, own, INF]
+	for w: String in pool:
+		for f: bool in ([bool(p["flip"])] if fixed else [own, not own]):
+			var cost := 0.0 if w == v else 0.1
+			for q: Array in near:
+				if q[2] == w:
+					var close := absi(q[0].x - cell.x) <= 4 and absi(q[0].y - cell.y) <= 2
+					cost += (1.0 if q[3] == f else 0.3) + ((20.0 if q[3] == f else 60.0) if close else 0.0)
+			if cost < float(best[2]):
+				best = [w, f, cost]
+	seen.append([cell, id, best[0], best[1]])
+	return p.merged({"v": best[0], "flip": best[1]}, true)
 
 
 static func is_plant(id: String) -> bool:

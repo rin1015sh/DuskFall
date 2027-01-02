@@ -210,6 +210,7 @@ func _init_dark_tex() -> void:
 		if data[i] != most:
 			_dark_flat.fill_rect(Rect2i(i % mv.grid.size.x - 2, i / mv.grid.size.x - 2, 5, 5), Color.BLACK)
 	_dark_flat_tex = ImageTexture.create_from_image(_dark_flat)
+	preload("res://scenes/kit/solid_props.gd").set_dark(mv._dark_tex, Vector2(mv.grid.size))  # 입체 물건(2027-01-02)
 	for m: Variant in _dark_mats():
 		if m is ShaderMaterial:
 			(m as ShaderMaterial).set_shader_parameter("dark_on", true)

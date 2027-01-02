@@ -276,6 +276,8 @@ func _ready() -> void:
 		flow._begin_battle()
 		return
 	exploring = true
+	if party.is_empty():
+		return  # 야영지 맵을 --map으로 바로 띄운 캡처(일행은 야영할 때 들어온다)
 	selected = party[0]
 	if args.has("sneak"):
 		explore.set_sneak(selected, true)

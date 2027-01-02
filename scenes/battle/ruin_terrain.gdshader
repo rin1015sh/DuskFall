@@ -50,6 +50,7 @@ uniform vec2 canopy_origin = vec2(0.0);
 uniform vec2 canopy_size = vec2(1.0);
 uniform sampler2D canopy_near : filter_nearest, repeat_disable;  // 칸마다: 둘레 1칸 안에 수관 그늘이 있다(없는 칸은 잡음을 세지 않는다)
 uniform float canopy_dark = 0.28;
+const float FACE_LIFT = 0.32;  // 어둠 속 세운 면(벽·벼랑)은 바닥보다 덜 가라앉힌다: 그늘 색이 한 번 더 곱해져 돌 줄눈까지 새까만 판이 됐다(2027-01-02 B1)
 uniform bool dark_on = false;
 uniform sampler2D dark_tex : filter_linear, repeat_disable;
 uniform vec2 dark_size = vec2(1.0);
@@ -249,7 +250,8 @@ void fragment() {
 			// 그늘 구역의 네모 가장자리를 흩뜨린다(pixel_light ragged와 같은 자리값)
 			q += (vec2(vnoise(q * 0.8 + 3.7), vnoise(q * 0.8 + 51.3)) - 0.5) * 0.9 + (vec2(vnoise(q * 2.9 + 9.1), vnoise(q * 2.9 + 77.7)) - 0.5) * 0.35;
 		}
-		col *= mix(texture(dark_tex, q / dark_size).r, 1.0, glow);
+		float dk = texture(dark_tex, q / dark_size).r;
+		col *= mix(an.y < 0.6 ? mix(dk, 1.0, FACE_LIFT) : dk, 1.0, glow);
 	}
 	ALBEDO = col;
 	if (cutaway && an.y < 0.6) {
