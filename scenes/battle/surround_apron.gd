@@ -6,6 +6,7 @@ extends RefCounted
 
 const VoidSky := preload("res://scenes/battle/void_sky.gd")
 const Blend := preload("res://scenes/battle/terrain_blend.gd")
+const CHUNK := 16  # 둘레 땅 그물을 나누는 칸(2027-01-02 — 마을 둘레가 그물 하나라 여관 안에서도 7만 삼각형을 그렸다)
 const RES := 2           # 칸마다 조각 수
 const REACH := 3.5       # 가장자리 땅이 이만큼(칸) 이어진 뒤 둘레 땅으로 바뀐다(물결 ±)
 const STEEP := 2.2       # 반 칸에 이만큼 넘게 오르내리면 바위 면
@@ -190,12 +191,13 @@ func build(w: int, keep: Callable) -> void:
 					q2.append(ps[v] + Vector3(0, up, 0))
 					c2.append(Color(cs[v], Blend.enc(_dist(ks, id[v], nx, int(list[n])))))
 				_quad(tools, String(ORDER[list[n]]) + "_blend", q2, c2, [ns[id[0]], ns[id[1]], ns[id[2]], ns[id[3]]])
-	for k: String in tools:
+	for id: Array in tools:  # [재질, 덩어리 칸] — 화면 밖 덩어리는 안 그린다
+		var k: String = id[0]
 		if not mv._mats.has("rt_" + k):
 			continue
 		var mi := MeshInstance3D.new()
-		mi.name = "apron_" + k
-		mi.mesh = (tools[k] as SurfaceTool).commit()
+		mi.name = "apron_%s_%d_%d" % [k, id[1].x, id[1].y]
+		mi.mesh = (tools[id] as SurfaceTool).commit()
 		mi.material_override = mv._mats["rt_" + k]
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mv.add_child(mi)
@@ -215,11 +217,12 @@ func _dist(ks: PackedInt32Array, q: int, nx: int, k: int) -> float:
 
 
 func _quad(tools: Dictionary, k: String, p: Array[Vector3], c: Array[Color], n4: Array) -> void:
-	if not tools.has(k):
+	var id := [k, Vector2i(floori(p[0].x / CHUNK), floori(p[0].z / CHUNK))]
+	if not tools.has(id):
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		tools[k] = st
-	var s: SurfaceTool = tools[k]
+		tools[id] = st
+	var s: SurfaceTool = tools[id]
 	var lie := 1.0 if k == "rock" else 0.4  # 땅은 조금 눕혀 비탈이 검게 뭉치지 않게
 	for v: int in [0, 1, 2, 0, 2, 3]:
 		s.set_normal(Vector3.UP.lerp(n4[v], lie).normalized())

@@ -150,3 +150,4 @@
 
 ## 큰 알림의 차례 (2027-01-02)
 - `notify_feed.wait_big(초)`: 그동안 큰 글을 띄우지 않는다. 이미 떠 있던 글도 거두어 뒤로 미룬다(전투 시작 카드가 증원 안내를 가리던 것). 큰 창이 열린 동안에도 시간이 멈춘다. 시험 tests/test_hud_stack.gd.
+- 줄바꿈(2027-01-02): `scenes/ui/word_wrap.gd`가 새로 생기는 Label·RichTextLabel·Button의 빈 언어를 `ko@lw=phrase`로 채워 띄어쓴 곳에서 끊는다(TermInspect가 시작할 때 건다). 글상자에 언어를 직접 주면 그대로 둔다.

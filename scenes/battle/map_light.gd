@@ -129,6 +129,7 @@ func _build_shadows(org: Vector2, iw: int, ih: int) -> Image:
 	# 칸마다 해를 가리는 높이(벽 = 그려진 벽 윗면, 바닥 = 칸 높이, 덮은 가장자리는 없음 −∞) — 한 번만 잰다
 	var tops := PackedFloat32Array()
 	tops.resize(gw * gh)
+	var outs := {}  # 둥글거나 비스듬한 집의 칸 → 집 둘레: 벽 칸 네모가 아니라 둘레 안만 해를 가린다(2027-01-02 — 배 옆 땅의 네모 계단 그늘)
 	# 자연 지형은 땅이 제 그림자를 그물에 부드럽게 굽는다(terrain_natural) — 여기서는 벽만 그림자를 드리운다
 	# (칸 정수 높이로 재면 완만한 비탈의 1단계 턱마다 네모난 그늘 띠가 생긴다)
 	for c: Vector2i in mv.grid.all_cells():
@@ -138,10 +139,14 @@ func _build_shadows(org: Vector2, iw: int, ih: int) -> Image:
 			tops[mv._ci(c)] = -INF
 		else:
 			tops[mv._ci(c)] = mv.surround_b._vis_top(c) if wall else float(mv.grid.height(c))
+			var hb: Dictionary = mv.bld_b.shaped(c) if wall and mv.bld_b != null else {}
+			if not hb.is_empty():
+				outs[c] = hb["outline"]
 	for c: Vector2i in mv.grid.all_cells():
-		if (mv.grid.has_flag(c, "wall") and not (mv.ruin_t != null and mv.ruin_t.rim.has(c))) or mv._veil.has(c) or (mv.bld_b != null and mv.bld_b.roofed(c)):
+		var yard: bool = outs.has(c)  # 벽 칸에서 집 둘레 밖으로 남은 땅
+		if (mv.grid.has_flag(c, "wall") and not yard and not (mv.ruin_t != null and mv.ruin_t.rim.has(c))) or mv._veil.has(c) or (mv.bld_b != null and mv.bld_b.roofed(c)):
 			continue  # 지붕 있는 방 안은 해 그림자 없음(걷었을 때 벽 그늘이 방을 덮지 않게)
-		var h := float(mv.grid.height(c))
+		var h := float(MapView3D.V.wall_base(mv.grid, c)) if yard else float(mv.grid.height(c))
 		# 해 쪽 6칸 안에 더 높은 칸이 없으면 건너뛴다(낮은 해 — 그림자가 길다)
 		var any := false
 		for dy in range(-6 if dir.y < 0.0 else 0, 1 if dir.y < 0.0 else 7):
@@ -155,6 +160,8 @@ func _build_shadows(org: Vector2, iw: int, ih: int) -> Image:
 		for sy in LIGHT_RES:
 			for sx in LIGHT_RES:
 				var pt := Vector2(c) + (Vector2(sx, sy) + Vector2(0.5, 0.5)) / LIGHT_RES
+				if yard and Geometry2D.is_point_in_polygon(pt, outs[c]):
+					continue
 				var sh := 1.0
 				var s2 := 0.25
 				while s2 <= 6.0:
@@ -163,6 +170,9 @@ func _build_shadows(org: Vector2, iw: int, ih: int) -> Image:
 					var qy2 := floori(q.y)
 					if qx2 >= 0 and qy2 >= 0 and qx2 < gw and qy2 < gh and tops[qy2 * gw + qx2] != -INF:
 						var top := tops[qy2 * gw + qx2]
+						var oc := Vector2i(qx2, qy2)
+						if outs.has(oc) and not Geometry2D.is_point_in_polygon(q, outs[oc]):
+							top = -INF
 						if top - h > s2 * SUN_TAN * sun_k:
 							sh = 0.0 if top - h > s2 * SUN_TAN * sun_k + 0.35 else 0.5
 							break

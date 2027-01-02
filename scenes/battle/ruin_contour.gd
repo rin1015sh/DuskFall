@@ -41,6 +41,8 @@ func _init(t: RefCounted, grid: Node, sub: int) -> void:
 	var fh := PackedFloat32Array()
 	var key := PackedInt32Array()
 	var stiff := PackedByteArray()  # 1 = 계단, 2 = 쌓은 돌
+	var gap := PackedByteArray()  # 1 = 허공, 2 = 벽·건물이 선 칸(허공 쪽 변도 곧다)
+	gap.resize(gw * gh)
 	fh.resize(gw * gh)
 	key.resize(gw * gh)
 	stiff.resize(gw * gh)
@@ -54,6 +56,7 @@ func _init(t: RefCounted, grid: Node, sub: int) -> void:
 			if not ids.has(k):
 				ids[k] = ids.size()
 			key[i] = ids[k]
+			gap[i] = 1 if t.is_void(c) else (2 if grid.has_flag(c, "wall") and not t.is_rock(c) or t.mv.bld_b != null and (t.mv.bld_b.owns(c) or t.mv.bld_b.house_room(c)) else 0)
 			stiff[i] = 1 if t.is_stair(c) else (2 if t.cliff_kind(c) == "m" and not t.round_at(c) or k == "caveroof" and not Cave.at(t.mv, c) else 0)  # 지은 지하의 검은 천장 판은 벽에 딱 맞는 네모(구석으로 밑돌이 샜다)
 	# 점마다 이어진 방향(비트) — 절벽 선·재질 선 따로
 	var cliff := PackedByteArray()
@@ -75,9 +78,12 @@ func _init(t: RefCounted, grid: Node, sub: int) -> void:
 				var step := absf(fh[i] - fh[j]) > 0.01
 				if t.mv.bld_b != null and t.mv.bld_b.house_room(Vector2i(x, y)) and t.mv.bld_b.house_room(Vector2i(x + (1 if e == 0 else 0), y + (0 if e == 0 else 1))):
 					continue  # 도면 집 안(복층 가장자리)은 곧다
-				if not step and key[i] == key[j] and not stair:
+				var brink := (gap[i] == 1) != (gap[j] == 1)  # 허공에 닿은 변: 칸 높이·재질이 같아도 벼랑이다(2027-01-02 — 포장 바닥만 네모 계단으로 끊겼다)
+				if not step and key[i] == key[j] and not stair and not brink:
 					continue
 				var hold := stair or (step and stiff[i if fh[i] > fh[j] else j] == 2)
+				if brink:
+					hold = stair or gap[i] == 2 or gap[j] == 2
 				var px := (x + 1) * s if e == 0 else x * s
 				var py := y * s if e == 0 else (y + 1) * s
 				var stride := w if e == 0 else 1
@@ -92,13 +98,13 @@ func _init(t: RefCounted, grid: Node, sub: int) -> void:
 					if hold:
 						fixed[a] = 1
 					var bits := (fwd if q < s else 0) | (back if q > 0 else 0)
-					if step:
+					if step or brink:
 						cliff[a] |= bits
 					else:
 						soft[a] |= bits
-					if step and q < s:
+					if (step or brink) and q < s:
 						var o := Vector2(1, 0) if e == 0 else Vector2(0, 1)
-						edges.append([a, a + stride, o if fh[i] > fh[j] else -o])
+						edges.append([a, a + stride, o if (gap[j] == 1 if brink else fh[i] > fh[j]) else -o])
 	_relax(pts, cliff, soft, fixed)
 	for ed: Array in edges:
 		var a: int = ed[0]

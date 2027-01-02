@@ -70,8 +70,31 @@ def cut(r: np.ndarray) -> int:
     left = keep
     gone = on & ~left
     big = np.repeat(np.repeat(gone, 2, 0), 2, 1)[:r.shape[0], :r.shape[1]]
-    r[big] = 0
+    shade = r[(r[..., 3] > 0) & (r[..., 3] < 200)]  # 비운 자리는 발밑 그림자로 메운다 — 투명하게 두면 어두운 맵에서 그림자가 빈 고리였다
+    r[big] = shade[0] if len(shade) else 0
     return int(gone.sum())
+
+
+def rim(r: np.ndarray) -> int:
+    """눈 바위 밑면에 맞닿아 남은 밝은 눈 줄(먹선 안쪽의 옅은 겹선으로 보인다)을 그림자로 바꾼다. 여러 번 돌려도 같다."""
+    d = r[::2, ::2]
+    on = d[..., 3] > 200
+    lum = d[..., :3] @ np.array([.299, .587, .114])
+    ys = np.where(on.any(1))[0]
+    foot = ys[0] + int((ys[-1] - ys[0] + 1) * 0.72)
+    left = on.copy()
+    while True:
+        p = np.pad(~left, 1, constant_values=True)
+        edge = left & (lum > 90) & (p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:])
+        edge[:foot] = False
+        lit = edge & (lum > 130)
+        if not lit.any():
+            break
+        left &= ~edge
+    gone = np.repeat(np.repeat(on & ~left, 2, 0), 2, 1)[:r.shape[0], :r.shape[1]]
+    shade = r[(r[..., 3] > 0) & (r[..., 3] < 200)]
+    r[gone] = shade[0] if len(shade) else 0
+    return int((on & ~left).sum())
 
 
 def main():
@@ -80,7 +103,10 @@ def main():
         path = os.path.join(ROOT, "assets/ink_kit/%s.webp" % kit[a]["sheet"])
         im = np.asarray(Image.open(path).convert("RGBA")).copy()
         x, y, w, h = [int(q) for q in kit[a]["variants"][v]["frames"][0][:4]]
+        x, y, w, h = x + x % 2, y + y % 2, w - x % 2, h - y % 2  # 도트는 시트의 짝수 줄에 맞아 있다 — 홀수 칸에서 시작하면 반 도트씩 잘린다
         n = cut(im[y:y + h, x:x + w])
+        if v == "snowcap":
+            n += rim(im[y:y + h, x:x + w])
         print(a, v, "비운 도트", n)
         if n:
             Image.fromarray(im).save(path, lossless=True, exact=True, quality=100)

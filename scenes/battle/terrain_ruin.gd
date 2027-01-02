@@ -142,8 +142,8 @@ static func make_mat(key: String, shader: Shader, skin := {}) -> ShaderMaterial:
 		m.set_shader_parameter("sun_k", 0.0)
 		m.set_shader_parameter("glow", 0.75)
 	m.set_shader_parameter("cutaway", base in ["rock", "masonry", "ashlar", "block_top", "carved"])
-	m.set_shader_parameter("gain", 1.25 if base.begins_with("leaves") or base == "fern" else (1.2 if base == "rock" else 1.0))  # 바위 면(2026-12-22): 1.0은 절벽이 검은 띠로 뭉쳤다
-	m.set_shader_parameter("side_knee", 0.56 if base == "rock" and tex_dir != "" else 9.0)
+	m.set_shader_parameter("gain", 1.25 if base.begins_with("leaves") or base == "fern" else (1.2 if base == "rock" else (1.1 if base == "rock_top" and tex_dir != "" else 1.0)))  # 바위 면(2026-12-22): 1.0은 절벽이 검은 띠로 뭉쳤다. 윗면은 조금 밝혀 옆면과 가른다(2027-01-02)
+	m.set_shader_parameter("side_knee", 0.5 if base == "rock" and tex_dir != "" else 9.0)
 	m.set_shader_parameter("relief", base == "rock")  # 바위 면 둔덕 음영(셰이더 — UV.x 평면 번호)
 	return m
 

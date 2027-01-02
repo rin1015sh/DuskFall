@@ -25,6 +25,8 @@ static var _cache := {}    # [종류, 갈래, 맵 옷, 자리 난수 % KINDS, op
 const KINDS := 7
 const INK_BACK := 0.22  # 먹선을 몸통보다 이만큼 뒤에(세계 단위): 이보다 얕은 주름·장식에는 선이 안 생겨 뭉치지 않는다
 const TO_CAM := Vector3(0.0, 0.780625, 0.625)  # 카메라 쪽(view3d.PITCH — 돌지 않는다)
+const TO_MIRROR := Vector3(0.0, -0.780625, 0.625)  # 물 반사 카메라 쪽(수면 아래에서 올려다본다)
+const EDGE_ON := 0.004  # 카메라와 나란한 면: 한 도트도 안 찍힌다
 const INK_PRIO := 3  # 깔개(1)·그늘(2) 위, 효과·빛 판 아래
 const SNAP := 4       # 도트 격자에 맞추는 벌 수(dot_snap.gdshaderinc)
 const SNAP_INK := 16  # 먹선: 상하좌우 × 벌
@@ -184,17 +186,20 @@ static func merge(nodes: Array, into: Node3D, chunk := 10) -> void:
 	for key: Array in g:
 		var mesh := (g[key] as SurfaceTool).commit()
 		for m: ShaderMaterial in _with_ink(key[1]):
-			into.add_child(_node(facing(mesh) if _ink_like(m) else mesh, m))
+			into.add_child(_node(facing(mesh) if _ink_like(m) else facing(mesh, true), m))
 
 
-## 카메라를 보는 면만 남긴 그물(먹선용): 카메라는 돌지 않으니 등진 면의 윤곽은 앞면 윤곽과 같다 — 벌이 16이라 삼각형이 크게 준다. 도는 물건에는 쓰지 않는다
-static func facing(mesh: Mesh) -> Mesh:
+## 화면에 찍힐 면만 남긴 그물: 카메라는 돌지 않으니 등진 면의 윤곽은 앞면 윤곽과 같고, 카메라와 나란한 면(반듯한 상자 옆면)은 안 찍힌다
+## — 벌이 4·16이라 삼각형이 크게 준다. 도는 물건에는 쓰지 않는다. body = 몸통용(물에 비치는 밑면은 남긴다), 아니면 먹선용.
+static func facing(mesh: Mesh, body := false) -> Mesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	st.set_color(Color.WHITE)
 	var arr := mesh.surface_get_arrays(0)
 	var vs: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
 	var ns: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
+	var has_col: bool = body and arr[Mesh.ARRAY_COLOR] != null
+	var has_uv: bool = body and arr[Mesh.ARRAY_TEX_UV] != null
 	var ix: PackedInt32Array = arr[Mesh.ARRAY_INDEX] if arr[Mesh.ARRAY_INDEX] != null else PackedInt32Array(range(vs.size()))
 	var edges := {}  # 변 → 쓰는 면 수. 하나뿐이면 열린 가장자리(왕관 살·망토처럼 안쪽 면도 보이는 얇은 판)라 등진 면도 남긴다
 	for i in range(0, ix.size(), 3):
@@ -206,13 +211,25 @@ static func facing(mesh: Mesh) -> Mesh:
 			if edges[_edge(vs[ix[i + j]], vs[ix[i + (j + 1) % 3]])] == 1:
 				return true
 		return false
+	var away := func(i: int, dir: Vector3) -> bool:
+		return maxf(maxf(ns[ix[i]].dot(dir), ns[ix[i + 1]].dot(dir)), ns[ix[i + 2]].dot(dir)) < -0.02
 	var kept := 0
 	for i in range(0, ix.size(), 3):
-		if not open.call(i) and maxf(maxf(ns[ix[i]].dot(TO_CAM), ns[ix[i + 1]].dot(TO_CAM)), ns[ix[i + 2]].dot(TO_CAM)) < -0.02:
+		var flat := (vs[ix[i + 1]] - vs[ix[i]]).cross(vs[ix[i + 2]] - vs[ix[i]]).normalized()
+		if absf(flat.dot(TO_CAM)) < EDGE_ON and (not body or absf(flat.dot(TO_MIRROR)) < EDGE_ON):
+			continue
+		if away.call(i, TO_CAM) and (not body or away.call(i, TO_MIRROR)) and not open.call(i):
 			continue
 		kept += 1
 		for j in 3:
-			st.add_vertex(vs[ix[i + j]])
+			var k := ix[i + j]
+			if body:
+				st.set_normal(ns[k])
+				if has_col:
+					st.set_color(arr[Mesh.ARRAY_COLOR][k])
+				if has_uv:
+					st.set_uv(arr[Mesh.ARRAY_TEX_UV][k])
+			st.add_vertex(vs[k])
 	return st.commit() if kept > 0 else mesh
 
 

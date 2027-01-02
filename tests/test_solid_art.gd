@@ -286,6 +286,9 @@ func test_ink_keeps_open_sheets() -> void:
 	bx.box(Vector3.ZERO, Vector3.ONE, Color.WHITE)
 	var m: Mesh = bx.commit_all()["m"]
 	assert_true(SolidProps.facing(m).get_faces().size() < m.get_faces().size(), "닫힌 상자의 뒷면은 뺀다")
+	assert_eq(SolidProps.facing(m).get_faces().size() / 3, 4, "먹선: 반듯한 상자는 윗면·앞면만(옆면은 카메라와 나란하다)")
+	assert_eq(SolidProps.facing(m, true).get_faces().size() / 3, 6, "몸통: 물에 비치는 밑면까지")
+	assert_true(SolidProps.facing(m, true).surface_get_arrays(0)[Mesh.ARRAY_COLOR] != null, "몸통은 색을 잃지 않는다")
 
 
 ## 먹선은 그물을 16번 겹친다 — 삼각형이 많은 구조물은 가볍게 만들거나(꽃송이) map_movers.PLAIN에 넣는다

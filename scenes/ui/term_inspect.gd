@@ -20,6 +20,7 @@ var _on_ms := 0
 
 
 func _ready() -> void:
+	preload("res://scenes/ui/word_wrap.gd").hook(get_tree())
 	layer = 120
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_button = Button.new()

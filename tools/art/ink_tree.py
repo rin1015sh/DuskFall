@@ -267,8 +267,37 @@ def broad_tree(p, fx, fy, leaf, bark, trunk, tw, lean=0.0, kind="round", moss=No
         for s in (-0.6, 0.55):
             b = q[int(len(q) * r.uniform(0.45, 0.7))]
             tube(p, curve(r, b[0], b[1], a + s, ln * 0.42, 0.3), tw * 0.24, 1.0, bark, 0.9, ridge=0)
+    slim = kind in ("tall", "umbrella") and tw < 9  # 거목은 굵은 가지가 이미 보인다
+    if slim:
+        forks(p, body, top, fy, tw, bark, 0.34 if kind == "tall" else 0.62)
+    wood, was = p.a == 255, p.c.copy()
     B.crown(p, front, leaf, (cx, cy, rx, ry), B.STYLE, holes=1 - density, core=B.CORE.get(kind, 0.6))
+    if slim:
+        under_leaves(p, wood, was, bark)
     return cx, cy, rx, ry
+
+
+def forks(p, body, top, fy, tw, bark, spread):
+    """가는 줄기에서 잎 속으로 갈라져 올라가는 가지 셋(2027-01-02 — 자작나무 줄기가 수관에 꽂은 막대처럼 떨어져 보였다)."""
+    r = np.random.default_rng(int(fy * 10))  # 수관 난수를 건드리지 않게 따로
+    for side, low, ln in ((1, 0.34, 0.46), (-1, 0.22, 0.4), (1, 0.1, 0.3)):
+        y = top + (fy - top) * low
+        b = body[int(np.argmin(np.abs(body[:, 1] - y)))]
+        q = curve(r, b[0] + side * tw * 0.2, b[1], -np.pi / 2 + side * spread, (fy - top) * ln + (18 if spread < 0.5 else 8), 0.2)  # 끝이 잎 속에 묻히게
+        tube(p, q, tw * 0.46, 1.4, bark, 1.2 if side > 0 else 0.6, ridge=0)
+
+
+def under_leaves(p, wood, was, bark, deep=3, reach=8):
+    """잎 바로 밑의 줄기·가지를 한두 단 어둡게: 수관이 줄기 위에 얹혀 보이게 하는 그늘."""
+    leaf = (p.a == 255) & (~wood | (p.c != was).any(-1))
+    bare, ramp = wood & ~leaf, bark.astype(int)
+    for y, x in zip(*np.nonzero(bare)):
+        up = leaf[max(0, y - reach):y, x][::-1]
+        if not up.any():
+            continue
+        d = int(np.argmax(up)) + 1
+        lv = int(np.argmin(np.abs(ramp - p.c[y, x]).sum(-1)))
+        p.c[y, x] = bark[max(0, lv - (3 if d <= deep else 1))]
 
 
 def bare_tree(p, fx, fy, bark, tw, spread=0.6, depth=3, moss=None):
