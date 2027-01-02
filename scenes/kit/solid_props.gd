@@ -22,6 +22,7 @@ static var _m := {}
 static var _cache := {}    # [종류, 갈래, 맵 옷, 자리 난수 % KINDS, opts] → 그물(같은 것은 한 번만 짠다 — 맵 부르는 시간)
 const KINDS := 7
 const INK_BACK := 0.22  # 먹선을 몸통보다 이만큼 뒤에(세계 단위): 이보다 얕은 주름·장식에는 선이 안 생겨 뭉치지 않는다
+const TO_CAM := Vector3(0.0, 0.780625, 0.625)  # 카메라 쪽(view3d.PITCH — 돌지 않는다)
 const INK_PRIO := 3  # 깔개(1)·그늘(2) 위, 효과·빛 판 아래
 const SNAP := 4       # 도트 격자에 맞추는 벌 수(dot_snap.gdshaderinc)
 const SNAP_INK := 16  # 먹선: 상하좌우 × 벌
@@ -64,6 +65,7 @@ static func snapped_shader(src: Shader) -> Shader:
 			.replace("// SNAP_V", "snap_id = %s;\n\tvec4 vp = MODELVIEW_MATRIX * vec4(VERTEX, 1.0);\n\tvp.z -= %s;\n\tPOSITION = snap_pos(PROJECTION_MATRIX * vp, INSTANCE_ID, VIEWPORT_SIZE, %s);" % ["INSTANCE_ID / 4" if src == INK else "INSTANCE_ID", INK_BACK if src == INK else 0.0, line]) \
 			.replace("// SNAP_F", "if (!snap_mine(FRAGCOORD.xy, snap_id)) {\n\t\tdiscard;\n\t}") \
 			.replace("ivec2(FRAGCOORD.xy) % 4", "ivec2(FRAGCOORD.xy / dot_px) % 4") \
+			.replace("abs(dFdx(VERTEX.x))", "abs(dFdx(VERTEX.x)) * dot_px") \
 			.replace("cull_front", "cull_disabled").replace("VERTEX += NORMAL * width;", "")
 		_sh[src] = s
 	return _sh[src]
@@ -100,6 +102,28 @@ static func _node(mesh: Mesh, m: ShaderMaterial) -> GeometryInstance3D:
 	out.material_override = m
 	out.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return out
+
+
+## 큰 구조물(map_movers·deck_view)의 그물 하나 → 도트에 맞춘 노드들. key "m" = 꼭짓점 색, 그 밖 = 지형 재질(mats의 "rt_<key>"). 색을 따로 바꾸는 재질(빛)은 own으로. still = 돌지 않는 것
+static func big(mesh: Mesh, key: String, mats: Dictionary, ink: bool, own: ShaderMaterial = null, still := false) -> Array:
+	var body := own if own != null else _terrain_mat(key, mats)
+	var out: Array = [_node(mesh, body)]
+	var flat := still and mesh.get_aabb().size.y < INK_BACK  # 바닥 무늬: 먹선이 바닥 밑에 묻혀 안 보인다
+	if ink and not flat:
+		out.append(_node(facing(mesh) if still else mesh, mat("ink")))
+	return out
+
+
+## 지형 재질의 도트 맞춤 사본. "rt_"로 시작하는 이름이라 어둠·수관 그늘(map_light·map_surround)이 같이 찾아 넣는다
+static func _terrain_mat(key: String, mats: Dictionary) -> ShaderMaterial:
+	if key == "m" or not mats.has("rt_" + key):
+		return mat("m")
+	var id := "rt_snap_" + key
+	if not mats.has(id):
+		var m: ShaderMaterial = (mats["rt_" + key] as ShaderMaterial).duplicate()
+		m.shader = snapped_shader(m.shader)
+		mats[id] = m
+	return mats[id]
 
 
 static func mesh_of(n: Node) -> Mesh:
@@ -159,7 +183,42 @@ static func merge(nodes: Array, into: Node3D, chunk := 10) -> void:
 	for key: Array in g:
 		var mesh := (g[key] as SurfaceTool).commit()
 		for m: ShaderMaterial in _with_ink(key[1]):
-			into.add_child(_node(mesh, m))
+			into.add_child(_node(facing(mesh) if _ink_like(m) else mesh, m))
+
+
+## 카메라를 보는 면만 남긴 그물(먹선용): 카메라는 돌지 않으니 등진 면의 윤곽은 앞면 윤곽과 같다 — 벌이 16이라 삼각형이 크게 준다. 도는 물건에는 쓰지 않는다
+static func facing(mesh: Mesh) -> Mesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_color(Color.WHITE)
+	var arr := mesh.surface_get_arrays(0)
+	var vs: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+	var ns: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
+	var ix: PackedInt32Array = arr[Mesh.ARRAY_INDEX] if arr[Mesh.ARRAY_INDEX] != null else PackedInt32Array(range(vs.size()))
+	var edges := {}  # 변 → 쓰는 면 수. 하나뿐이면 열린 가장자리(왕관 살·망토처럼 안쪽 면도 보이는 얇은 판)라 등진 면도 남긴다
+	for i in range(0, ix.size(), 3):
+		for j in 3:
+			var e := _edge(vs[ix[i + j]], vs[ix[i + (j + 1) % 3]])
+			edges[e] = int(edges.get(e, 0)) + 1
+	var open := func(i: int) -> bool:
+		for j in 3:
+			if edges[_edge(vs[ix[i + j]], vs[ix[i + (j + 1) % 3]])] == 1:
+				return true
+		return false
+	var kept := 0
+	for i in range(0, ix.size(), 3):
+		if not open.call(i) and maxf(maxf(ns[ix[i]].dot(TO_CAM), ns[ix[i + 1]].dot(TO_CAM)), ns[ix[i + 2]].dot(TO_CAM)) < -0.02:
+			continue
+		kept += 1
+		for j in 3:
+			st.add_vertex(vs[ix[i + j]])
+	return st.commit() if kept > 0 else mesh
+
+
+static func _edge(a: Vector3, b: Vector3) -> int:
+	var x := hash(a.snappedf(0.002))
+	var y := hash(b.snappedf(0.002))
+	return hash(Vector2i(mini(x, y), maxi(x, y)))
 
 
 static func _ink_like(m: Material) -> bool:

@@ -283,10 +283,10 @@ func _deck_star(c: Vector3, r: float) -> void:
 	inlay(r * 0.6, r * 0.64, 0.006, GOLD_D * 1.4, 40)
 	for i in 16:
 		var a := TAU * i / 16.0
-		var q := r * (0.9 if i % 4 == 0 else (0.56 if i % 2 == 0 else 0.34))
+		var q := r * (0.9 if i % 4 == 0 else (0.56 if i % 2 == 0 else 0.38))
 		var u := Vector3(sin(a), 0, -cos(a))
-		var s := Vector3(cos(a), 0, sin(a)) * r * 0.09
-		var up := Vector3(0, 0.01 + 0.002 * (i % 2), 0)
+		var s := Vector3(cos(a), 0, sin(a)) * r * (0.09 if i % 2 == 0 else 0.13)
+		var up := Vector3(0, 0.01 + 0.001 * i + (0.032 if i % 4 == 0 else (0.016 if i % 2 == 0 else 0.0)), 0)  # 살마다 높이가 달라야 한다(같으면 겹친 데가 빗살처럼 얼룩진다). 긴 살이 위
 		_tri("m", up + u * q, up + s, up, Vector3.UP, GOLD_L, GOLD, GOLD)
 		_tri("m", up + u * q, up - s, up, Vector3.UP, GOLD_D, GOLD_D * 0.9, GOLD_D)
 	for i in 26:

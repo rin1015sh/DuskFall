@@ -247,3 +247,69 @@ func test_furniture_is_lit_from_the_left() -> void:
 		n.free()
 		assert_true(cnt[-1] > 0 and cnt[1] > 0 and sum[-1] / maxi(cnt[-1], 1) > 1.2 * sum[1] / maxi(cnt[1], 1), "%s 왼 %s 오른 %s" % [key, sum, cnt])
 	SolidProps.on = false
+
+
+## 큰 구조물(거인·첨탑·배·광장 — 2027-01-02)도 도트에 맞춘 재질로만 그리고, 아주 큰 그물에는 먹선 벌을 겹치지 않는다
+func test_big_pieces_sit_on_the_dot_grid() -> void:
+	for f: String in ["map_movers", "deck_view"]:
+		var code := FileAccess.get_file_as_string("res://scenes/battle/%s.gd" % f)
+		assert_true(code.contains("Solid.big(") and not code.contains("mover_ink") and not code.contains("mover.gdshader"), f + "는 Solid.big으로만")
+	var rt := ShaderMaterial.new()
+	rt.shader = preload("res://scenes/battle/ruin_terrain.gdshader")
+	rt.set_shader_parameter("gain", 1.2)
+	var mats := {"rt_marble": rt}
+	var ns: Array = SolidProps.big(BoxMesh.new(), "marble", mats, true, null, true)
+	assert_eq(ns.size(), 2, "몸통과 먹선")
+	var m: ShaderMaterial = ns[0].material_override
+	assert_true(m == mats.get("rt_snap_marble") and m.shader.code.contains("snap_mine") and m.get_shader_parameter("gain") == 1.2, "돌 재질 사본은 rt_ 이름으로(어둠이 찾는다)")
+	assert_true(not m.shader.code.contains("abs(dFdx(VERTEX.x)))"), "점무늬 칸은 도트 단위")
+	assert_true(not rt.shader.code.contains("snap_mine"), "지형이 쓰는 원본은 그대로")
+	var faces: int = SolidProps.mesh_of(ns[1]).get_faces().size() / 3
+	assert_true(faces >= 4 and faces <= 8, "먹선은 카메라를 보는 면만: %d" % faces)
+	for n: Node in ns:
+		n.free()
+	var rug := Grand.new()
+	rug.box(Vector3.ZERO, Vector3(3, 0.05, 3), Color.WHITE)
+	ns = SolidProps.big(rug.commit_all()["m"], "m", {}, true, null, true)
+	assert_eq(ns.size(), 1, "바닥 무늬는 몸통만(먹선이 바닥 밑에 묻힌다)")
+	ns[0].free()
+
+
+## 안쪽 면이 보이는 얇은 판(왕관 살)은 등져 있어도 먹선을 갖고, 닫힌 상자의 뒷면은 뺀다
+func test_ink_keeps_open_sheets() -> void:
+	var sheet := Grand.new()
+	sheet._tri("m", Vector3.ZERO, Vector3.RIGHT, Vector3.UP, Vector3(0, 0, -1), Color.WHITE, Color.WHITE, Color.WHITE)
+	sheet._tri("m", Vector3(0, 0, 3), Vector3(1, 0, 3), Vector3(0, 1, 3), Vector3(0, 0, 1), Color.WHITE, Color.WHITE, Color.WHITE)
+	assert_eq(SolidProps.facing(sheet.commit_all()["m"]).get_faces().size() / 3, 2, "열린 판은 남는다")
+	var bx := Grand.new()
+	bx.box(Vector3.ZERO, Vector3.ONE, Color.WHITE)
+	var m: Mesh = bx.commit_all()["m"]
+	assert_true(SolidProps.facing(m).get_faces().size() < m.get_faces().size(), "닫힌 상자의 뒷면은 뺀다")
+
+
+## 먹선은 그물을 16번 겹친다 — 삼각형이 많은 구조물은 가볍게 만들거나(꽃송이) map_movers.PLAIN에 넣는다
+func test_big_pieces_stay_light() -> void:
+	const Movers := preload("res://scenes/battle/map_movers.gd")
+	for m: Dictionary in RulesDB.entries("map"):
+		for d: Dictionary in m.get("movers", []):
+			if str(d["kind"]) != "grand" or Movers.PLAIN.has(d["fn"]):
+				continue
+			var g := Grand.new()
+			g.reseed(hash(d["cell"]) % 97)
+			g.call(str(d["fn"]), d)
+			var ms: Dictionary = g.commit_all()
+			if ms.has("m"):
+				var n: int = SolidProps.facing(ms["m"]).get_faces().size() / 3
+				assert_true(n < 14000, "%s %s: 카메라 쪽 삼각형 %d" % [m["id"], d["fn"], n])
+
+
+## 붙박이 구조물은 맵을 열 때마다 같은 모양이다(거인 계단의 돌 배치가 매번 달랐다)
+func test_grand_is_the_same_every_time() -> void:
+	var d := {"kind": "grand", "fn": "giant_riser", "cell": [30, 62.5]}
+	var sizes := {}
+	for i in 3:
+		var g := Grand.new()
+		g.reseed(7)
+		g.giant_riser(d)
+		sizes[g.commit_all()["m"].get_faces()] = true
+	assert_eq(sizes.size(), 1, "같은 씨앗 = 같은 돌")

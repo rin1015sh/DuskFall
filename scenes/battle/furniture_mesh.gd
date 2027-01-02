@@ -7,6 +7,12 @@ var theme := ""
 var xf := Transform3D()
 var _r := RandomNumberGenerator.new()
 
+
+## 씨앗을 주지 않은 난수는 맵을 열 때마다 다르다 — 거인 계단의 돌 배치가 매번 바뀌었다
+func reseed(v: int) -> void:
+	seed_v = v
+	_r.seed = v + 1
+
 const BOOKS := [Color(0.3, 0.05, 0.05), Color(0.05, 0.1, 0.27), Color(0.06, 0.2, 0.1), Color(0.44, 0.27, 0.07), Color(0.17, 0.06, 0.22), Color(0.2, 0.1, 0.05), Color(0.56, 0.47, 0.32), Color(0.05, 0.21, 0.23), Color(0.07, 0.06, 0.07), Color(0.36, 0.14, 0.06)]
 ## 이불·천 색: 지역마다 다르다 [바탕, 무늬]
 const QUILTS := {

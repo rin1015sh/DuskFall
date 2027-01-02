@@ -71,7 +71,7 @@ func _quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, col: Color) -> void:
 
 ## 칸 평면 점(칸 단위) → 그 자리 바닥 위(자연 지형은 언덕 면을 따라)
 func _at(p: Vector2) -> Vector3:
-	return V.flat(p, scene.map_view.ground_at(p) + V.LIFT * 2.0)
+	return V.flat(p, scene.map_view.ground_at(p) + V.LIFT * 4.0)
 
 ## 바닥 위 선(굵기 w 유닛). 점마다 그 칸 높이.
 func _line(pts: Array, w: float, col: Color) -> void:

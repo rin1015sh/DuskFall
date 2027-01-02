@@ -483,10 +483,10 @@ func evening_court(d: Dictionary) -> void:
 			var n := 16
 			for t in n:
 				var a := lerpf(a0, a1, (t + 0.5) / n)
-				ball_sq(Vector3(sin(a) * q, 0.17, -cos(a) * q), Vector3(0.36, 0.25, 0.3), Color(0.1, 0.17, 0.09) * _r.randf_range(0.8, 1.35))
+				_blob("m", Vector3(sin(a) * q, 0.17, -cos(a) * q), Vector3(0.36, 0.25, 0.3), 1, 0.0, 4, 10, Color(0.1, 0.17, 0.09) * _r.randf_range(0.8, 1.35))
 		for q in range(1, 5):
 			for e: float in [a0, a1]:
-				ball_sq(Vector3(sin(e), 0, -cos(e)) * (5.9 + q * 0.9) + Vector3(0, 0.17, 0), Vector3(0.34, 0.25, 0.34), Color(0.1, 0.17, 0.09) * _r.randf_range(0.8, 1.35))
+				_blob("m", Vector3(sin(e), 0, -cos(e)) * (5.9 + q * 0.9) + Vector3(0, 0.17, 0), Vector3(0.34, 0.25, 0.34), 1, 0.0, 4, 10, Color(0.1, 0.17, 0.09) * _r.randf_range(0.8, 1.35))
 		for t in 110:
 			var a := lerpf(a0 + 0.06, a1 - 0.06, _r.randf())
 			var q := sqrt(lerpf(6.4 * 6.4, 9.9 * 9.9, _r.randf()))
@@ -494,8 +494,7 @@ func evening_court(d: Dictionary) -> void:
 			var col: Color = [Color(0.42, 0.3, 0.62), Color(0.78, 0.76, 0.82), Color(0.24, 0.26, 0.56)][band]
 			var p := Vector3(sin(a) * q, 0, -cos(a) * q)
 			var h := _r.randf_range(0.22, 0.4)
-			bar(p, p + Vector3(0, h, 0), 0.022, Color(0.14, 0.24, 0.1))
-			ball_sq(p + Vector3(0, h, 0), Vector3(0.1, 0.08, 0.1), col * _r.randf_range(0.85, 1.2))
+			_bloom(p, h, 0.1, col * _r.randf_range(0.85, 1.2))
 	moon_fountain({})
 
 
@@ -527,6 +526,21 @@ func moon_fountain(_d: Dictionary) -> void:
 		_quad1("m", c + Vector3(cos(a), sin(a), 0) * 1.05 + Vector3(0, 0, 0.16), c + Vector3(cos(b), sin(b), 0) * 1.05 + Vector3(0, 0, 0.16), c + Vector3(cos(b), sin(b), 0) * 1.05 - Vector3(0, 0, 0.16), c + Vector3(cos(a), sin(a), 0) * 1.05 - Vector3(0, 0, 0.16), Vector3(cos(a), sin(a), 0), GOLD_D)
 		_quad1("m", c + Vector3(cos(a), sin(a), 0) * (1.05 - w.call(a)) + Vector3(0, 0, 0.16), c + Vector3(cos(b), sin(b), 0) * (1.05 - w.call(b)) + Vector3(0, 0, 0.16), c + Vector3(cos(b), sin(b), 0) * (1.05 - w.call(b)) - Vector3(0, 0, 0.16), c + Vector3(cos(a), sin(a), 0) * (1.05 - w.call(a)) - Vector3(0, 0, 0.16), Vector3(-cos(a), -sin(a), 0.2), IVORY * 0.7)
 	bar(Vector3(0, 1.6, 0), Vector3(0, 2.05, 0), 0.1, GOLD_D)
+
+
+## 멀리서 몇 도트로만 보이는 꽃송이: 카메라를 보는 판 둘(줄기 + 여덟모 꽃, 위는 밝고 아래는 어둡게). 구와 각재로 하면 한 송이에 삼각형 150개였다
+func _bloom(p: Vector3, h: float, r: float, col: Color) -> void:
+	var cam := Vector3(0, 0.780625, 0.625)
+	var v := Vector3(0, 0.625, -0.780625)
+	var s := Vector3(0.024, 0, 0)
+	_quad1("m", p - s, p + s, p + s + Vector3(0, h, 0), p - s + Vector3(0, h, 0), Vector3(0, 0, 1), Color(0.14, 0.24, 0.1))
+	var c := p + Vector3(0, h, 0) + cam * 0.06
+	for i in 8:
+		var a := TAU * (i + 0.5) / 8.0
+		var b := TAU * (i + 1.5) / 8.0
+		var q0 := Vector3.RIGHT * cos(a) * r + v * sin(a) * r * 0.9
+		var q1 := Vector3.RIGHT * cos(b) * r + v * sin(b) * r * 0.9
+		_tri("m", c, c + q0, c + q1, cam, col, col * (0.92 + 0.2 * sin(a)), col * (0.92 + 0.2 * sin(b)))
 
 
 ## 어둑한 홀 바닥에 깐 달길: {"w": 가로, "l": 세로} — 가운데 긴 융단 + 달 무늬

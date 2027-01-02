@@ -62,6 +62,7 @@ varying vec3 wnrm;
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	// SNAP_V
 }
 
 float h2(vec2 q) {
@@ -125,6 +126,7 @@ vec3 rock_relief(float pid, float s, float y) {
 }
 
 void fragment() {
+	// SNAP_F
 	if (view_clipped((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, CAMERA_VISIBLE_LAYERS)) {
 		discard;
 	}

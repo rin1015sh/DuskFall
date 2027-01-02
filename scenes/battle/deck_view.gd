@@ -8,7 +8,7 @@ const V := preload("res://scenes/battle/view3d.gd")
 const Meshes := preload("res://scenes/battle/mover_meshes.gd")
 const Pieces := preload("res://scenes/battle/deck_pieces.gd")
 const Arena := preload("res://scripts/rules/arena.gd")
-const BODY := preload("res://scenes/battle/mover.gdshader")
+const Solid := preload("res://scenes/kit/solid_props.gd")
 const GLOW := preload("res://scenes/battle/mover_glow.gdshader")
 const SHADE := preload("res://scenes/battle/deck_shade.gdshader")
 const SEGS := 16
@@ -16,8 +16,6 @@ const FALL_SEC := 1.5
 
 var view: Node3D
 var world: Dictionary
-var _body: ShaderMaterial
-var _ink := ShaderMaterial.new()
 var _decks: Array = []
 var _glow_mat: ShaderMaterial
 var _t := 0.0
@@ -35,10 +33,6 @@ func setup(v: Node3D, w: Dictionary) -> void:
 	view = v
 	world = w
 	name = "deck_view"
-	_body = ShaderMaterial.new()
-	_body.shader = BODY
-	_ink.shader = preload("res://scenes/battle/mover_ink.gdshader")
-	_ink.render_priority = 3  # 먹선은 불투명한 것 뒤에(mover_ink.gdshader)
 	for d: Dictionary in v.art().get("decks", []):
 		var e := {"d": d, "segs": [], "nodes": []}
 		_decks.append(e)
@@ -64,7 +58,7 @@ func _done(id: String) -> bool:
 func _glow() -> ShaderMaterial:
 	if _glow_mat == null:
 		_glow_mat = ShaderMaterial.new()
-		_glow_mat.shader = GLOW
+		_glow_mat.shader = Solid.snapped_shader(GLOW)
 	return _glow_mat
 
 
@@ -73,17 +67,9 @@ func _put(m: Meshes, e: Dictionary) -> Node3D:
 	add_child(out)
 	var ms := m.commit_all()
 	for k: String in ms:
-		var mi := MeshInstance3D.new()
-		mi.mesh = ms[k]
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		mi.material_override = _body if k == "m" else _glow() if k == "glow" else view._mats["rt_" + k]
-		out.add_child(mi)
-		if k == "m" and str(e["d"].get("kind", "planks")) == "planks":  # 난간·받침 기둥의 먹선
-			var ln := MeshInstance3D.new()
-			ln.mesh = mi.mesh
-			ln.material_override = _ink
-			ln.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			out.add_child(ln)
+		var ink := k == "m" and str(e["d"].get("kind", "planks")) == "planks"  # 난간·받침 기둥의 먹선
+		for n: Node in Solid.big(ms[k], k, view._mats, ink, _glow() if k == "glow" else null, true):
+			out.add_child(n)
 	e["nodes"].append(out)
 	return out
 

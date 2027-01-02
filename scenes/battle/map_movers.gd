@@ -12,10 +12,11 @@ const V := preload("res://scenes/battle/view3d.gd")
 const Meshes := preload("res://scenes/battle/mover_meshes.gd")
 const Dialogue := preload("res://scripts/rules/dialogue.gd")
 const Trials := preload("res://scripts/rules/trials.gd")
-const BODY := preload("res://scenes/battle/mover.gdshader")
-const INK := preload("res://scenes/battle/mover_ink.gdshader")
+const Solid := preload("res://scenes/kit/solid_props.gd")  # 도트 맞춤·먹선은 입체 소품과 같은 길
 const Grand := preload("res://scenes/battle/monument_mesh.gd")  # grand_mesh(큰 구조물) + 입체 소품 + 큰 건축 + 방 세간
 const INK_KINDS := {"pendulum": 1, "gear": 1, "chain": 1, "bell": 1, "orrery": 1, "wheel": 1, "scaffold": 1, "isle": 1, "grand": 1}  # 먹선을 두르는 종류
+## 삼각형이 아주 많아 먹선 벌(16)을 겹치지 않는 것: 몸통이 도트에 맞아 있어 화면 외곽선이 1도트로 긋는다. 자잘한 것이 모인 그물(꽃밭)은 외곽선이 사라지므로 넣지 않는다
+const PLAIN := {"ship_hull": 1, "ship_deck": 1}
 const GLOW := preload("res://scenes/battle/mover_glow.gdshader")
 const FPS := 12.0
 const NEAR := 26.0
@@ -25,8 +26,6 @@ var view: Node3D
 var world: Dictionary
 var focus: Callable
 var _list: Array = []  # {"d", "root", "parts": [Node3D], "t", "speed", "sig"}
-var _body: ShaderMaterial
-var _ink: ShaderMaterial
 var _t := 0.0
 var _tick := -1
 var _sig := -1
@@ -36,11 +35,6 @@ func setup(v: Node3D, w: Dictionary) -> void:
 	view = v
 	world = w
 	name = "map_movers"
-	_body = ShaderMaterial.new()
-	_body.shader = BODY
-	_ink = ShaderMaterial.new()
-	_ink.shader = INK
-	_ink.render_priority = 3  # 먹선은 불투명한 것 뒤에(mover_ink.gdshader)
 	for d: Dictionary in v.map.get("movers", []):
 		_list.append({"d": d, "root": null, "parts": [], "speed": float(d.get("speed", 1.0)), "t": float(hash(d["cell"]) % 100) * 0.1, "show": bool(d.get("show", true))})
 	_sync()
@@ -166,27 +160,19 @@ func _node(m: Meshes, e: Dictionary, parent: Node3D) -> Node3D:
 	parent.add_child(out)
 	var ms := m.commit_all()
 	for k: String in ms:
-		var mi := MeshInstance3D.new()
-		mi.mesh = ms[k]
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var g: ShaderMaterial = null
 		if k == "glow":
-			var g := ShaderMaterial.new()
-			g.shader = GLOW
+			g = ShaderMaterial.new()
+			g.shader = Solid.snapped_shader(GLOW)
 			g.render_priority = 24
 			g.set_shader_parameter("streak", float(e["d"].get("streak", 0.55 if str(e["d"]["kind"]) == "shaft" else 0.0)))
 			if not e.has("glow"):
 				e["glow"] = []
 			e["glow"].append(g)
-			mi.material_override = g
-		else:
-			mi.material_override = _body if k == "m" or not view._mats.has("rt_" + k) else view._mats["rt_" + k]  # 그 밖의 키 = 지형 재질(붙박이만 — 무늬가 세계 자리에 붙는다)
-			if INK_KINDS.has(str(e["d"]["kind"])) and bool(e["d"].get("ink", true)):
-				var ln := MeshInstance3D.new()
-				ln.mesh = mi.mesh
-				ln.material_override = _ink
-				ln.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-				out.add_child(ln)
-		out.add_child(mi)
+		var still: bool = str(e["d"]["kind"]) in ["grand", "scaffold"] and not e["d"].has("turn_when")
+		var ink: bool = g == null and INK_KINDS.has(str(e["d"]["kind"])) and bool(e["d"].get("ink", true)) and not PLAIN.has(e["d"].get("fn", ""))
+		for n: Node in Solid.big(ms[k], k, view._mats, ink, g, still):  # "m" 밖의 키 = 지형 재질(붙박이만 — 무늬가 세계 자리에 붙는다)
+			out.add_child(n)
 	return out
 
 
@@ -210,7 +196,7 @@ func _build(e: Dictionary) -> void:
 	if str(d["kind"]) == "grand":  # 붙박이 큰 구조물(grand_mesh.gd 함수 이름 = fn)
 		var gm := Grand.new()
 		gm.theme = str(view.art().get("wear", ""))
-		gm.seed_v = hash(d["cell"]) % 97
+		gm.reseed(hash(d["cell"]) % 97)
 		gm.call(str(d["fn"]), d)
 		_node(gm, e, root)
 		return

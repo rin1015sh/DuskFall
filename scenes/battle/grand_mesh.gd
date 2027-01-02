@@ -250,7 +250,7 @@ func dial_floor(d: Dictionary) -> void:
 	if d.has("fill"):
 		inlay(r0, r1, 0.008, Color(float(d["fill"][0]), float(d["fill"][1]), float(d["fill"][2])), 72)
 	for q: Array in [[r0, 0.16], [r0 + 0.42, 0.05], [lerpf(r0, r1, 0.62), 0.07], [r1 - 0.62, 0.05], [r1, 0.18]]:
-		inlay(float(q[0]) - float(q[1]) - 0.035, float(q[0]) + 0.035, 0.012, LINE * 1.5)
+		inlay(float(q[0]) - float(q[1]) - 0.042, float(q[0]) + 0.042, 0.012, LINE * 1.5)
 		inlay(float(q[0]) - float(q[1]), float(q[0]), 0.016, GOLD * k)
 	for h in hours:
 		var a := TAU * h / hours
