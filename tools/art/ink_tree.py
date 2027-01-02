@@ -267,7 +267,7 @@ def broad_tree(p, fx, fy, leaf, bark, trunk, tw, lean=0.0, kind="round", moss=No
         for s in (-0.6, 0.55):
             b = q[int(len(q) * r.uniform(0.45, 0.7))]
             tube(p, curve(r, b[0], b[1], a + s, ln * 0.42, 0.3), tw * 0.24, 1.0, bark, 0.9, ridge=0)
-    B.crown(p, front, leaf, (cx, cy, rx, ry), B.STYLE, holes=1 - density)
+    B.crown(p, front, leaf, (cx, cy, rx, ry), B.STYLE, holes=1 - density, core=B.CORE.get(kind, 0.6))
     return cx, cy, rx, ry
 
 

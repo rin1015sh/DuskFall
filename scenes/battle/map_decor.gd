@@ -67,6 +67,8 @@ func _build_props() -> void:
 	var meadow: RefCounted = MapMeadow.new(mv) if ruin and bool(mv.art().get("meadow", true)) and MapView3D.art_dots > 0.0 else null
 	var all: Array = mv.art().get("props", []) + MapStamps.props(mv.map) + (mv._table.get("props", []) as Array) + (RuinProps.kit_trees(mv.art().get("ruin_build", [])) if ruin else [])
 	var moved := PropOrder.plan(mv, all) if MapView3D.art_dots > 0.0 else {}
+	var trees: Array = []
+	var strewn := (mv.art().get("props", []) as Array).size() + MapStamps.props(mv.map).size()  # 여기부터 도형 층이 흩뿌린 소품
 	for i in all.size():
 		var p: Dictionary = all[i]
 		var cell := Vector2i(int(p["at"][0]), int(p["at"][1]))
@@ -81,6 +83,7 @@ func _build_props() -> void:
 			continue  # 검게 덮은 굴 지붕 위에 떠 있지 않게
 		if meadow != null and meadow.swap(p, cell):
 			continue
+		p = PlantGround.unlike(p, cell, trees, i >= strewn and i < strewn + (mv._table.get("props", []) as Array).size())
 		var solid := Kit3D.Solid.has(String(p["id"]))
 		var node: Node3D = Kit3D.make(mv.kit, p["id"], p.get("v", ""), (p.duplicate() if solid else {}).merged({"seed": hash(cell)})) if solid else Kit3D.make(mv.kit, p["id"], p.get("v", ""), {"flip": p.get("flip", false), "up": p.get("up", 0.0), "scale": float(p.get("scale", 1.0)) * (mv.bld_b.fit_scale(String(p["id"]), String(p.get("v", "")), cell) if mv.bld_b != null else 1.0)})
 		var mv_by: Vector3 = moved.get(i, Vector3.ZERO)

@@ -208,7 +208,7 @@ JOBS = {
     "flora": [
         ("tree_broadleaf", "a", lambda *z: broadleaf(*z, 3, trunk=0.32, kind="round")), ("tree_broadleaf", "b", lambda *z: broadleaf(*z, 5, "deep", 0.34, 6.5, kind="tall", bark=BARK_PALE)),
         ("tree_broadleaf", "c", lambda *z: broadleaf(*z, 8, "green", 0.32, 11, kind="oak", moss=True)), ("tree_broadleaf", "young", lambda *z: broadleaf(*z, 9, "green", 0.36, 5.0, kind="umbrella", size=5.0)),
-        ("tree_broadleaf", "autumn", lambda *z: broadleaf(*z, 4, "autumn", 0.32, kind="oak")), ("tree_broadleaf", "fruit", lambda *z: broadleaf(*z, 12, "olive", 0.34, 8.5, fruit=FRUIT, kind="umbrella")),
+        ("tree_broadleaf", "autumn", lambda *z: broadleaf(*z, 4, "autumn", 0.32, kind="wind")), ("tree_broadleaf", "fruit", lambda *z: broadleaf(*z, 12, "olive", 0.34, 8.5, fruit=FRUIT, kind="orchard")),
         ("tree_broadleaf", "bare", lambda *z: bare(*z, 21)),
         ("tree_pine", "a", lambda *z: scots(*z, 14)), ("tree_pine", "b", lambda *z: fir(*z, 15, half=55)), ("tree_pine", "young", lambda *z: fir(*z, 16, half=36)),
         ("tree_pine", "dead", lambda *z: bare(*z, 24, BARK_GREY, 5.5)),

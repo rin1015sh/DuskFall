@@ -5,11 +5,39 @@ extends RefCounted
 ##    서 있는 판은 z가 일정하니 판 폭 × 한 줄을 칠해 두고, 깊이로 되짚은 세계 자리(x, z)로 읽는다.
 ## 땅의 수관 그늘은 map_surround._build_canopy(유적 지형 재질에도 넣는다).
 
+const PropOrder := preload("res://scenes/battle/prop_order.gd")
 const Kit3D := preload("res://scenes/kit/kit3d.gd")
 const RES := 8  # 칸당 화소
 const PAD := 14  # 맵 둘레(칸)
 const PLANTS := ["tree_", "bush", "street_tree", "hedge", "thicket", "vine"]
 const FOOT := [Vector2(-0.24, 0.07), Vector2(0.2, 0.09), Vector2(-0.02, 0.15)]
+
+
+## 이웃한 같은 나무를 다르게(2027-01-02): 다섯 칸 안에 같은 갈래가 있으면 a·b·c 가운데 안 쓴 것으로(크기·막힘은 같은 종류라 그대로).
+## 그래도 같으면 그 이웃과 같은 쪽을 보게 — 좌우를 뒤집어 나란히 서면 나비처럼 맞붙은 대칭이 된다.
+const MIRROR := ["tree_broadleaf", "tree_russet", "tree_pine", "tree_giant", "street_tree"]
+const SWAP := {"tree_broadleaf": ["a", "b", "c"], "tree_russet": ["a", "b", "c"], "tree_pine": ["a", "b"], "tree_giant": ["a", "b"]}
+static func unlike(p: Dictionary, cell: Vector2i, seen: Array, strewn := false) -> Dictionary:
+	var id := String(p["id"])
+	if not id in MIRROR:
+		return p
+	var near := seen.filter(func(q: Array) -> bool: return q[1] == id and maxi(absi(q[0].x - cell.x), absi(q[0].y - cell.y)) <= 5)
+	var v := String(p.get("v", ""))
+	var used := near.map(func(q: Array) -> String: return q[2])
+	var pool: Array = SWAP.get(id, [])
+	if v in pool and v in used:
+		for w: String in pool:
+			if not w in used:
+				v = w
+				break
+	var flip := hash(cell) % 2 == 0
+	for q: Array in near:
+		if q[2] == v and absi(q[0].x - cell.x) <= 4 and absi(q[0].y - cell.y) <= 2:
+			flip = q[3]
+	if not strewn and p.has("flip"):
+		flip = bool(p["flip"])  # 손으로 놓은 나무는 데이터대로(흩뿌린 나무의 좌우는 마구잡이라 여기서 다시 고른다)
+	seen.append([cell, id, v, flip])
+	return p.merged({"v": v, "flip": flip}, true)
 
 
 static func is_plant(id: String) -> bool:
@@ -28,15 +56,28 @@ static func plants(mv: Node3D) -> Array[Node3D]:
 	return out
 
 
+## 작은 것(몸통이 가로나 세로로 8도트가 안 되는 자갈·버섯·잔해 — 2027-01-02, 시각 리워크 P4): 1도트 검은 테가 물건보다 굵어 보여 식물처럼 옅은 선으로
+const SMALL := 16.0  # 키트 도트(1칸 = 64) = 그림 8도트
+static func small(mv: Node3D) -> Array[Node3D]:
+	var out: Array[Node3D] = []
+	for n: Node in mv.sorted.get_children():
+		if n is Node3D and n.has_meta("kit_id") and (n.get_meta("sprite") if n.has_meta("sprite") else null) is Sprite3D and not is_plant(String(n.get_meta("kit_id"))):
+			var b := PropOrder.body(mv.kit, String(n.get_meta("kit_id")), String(n.get_meta("kit_variant", ""))).size * (n as Node3D).scale.x
+			if b.x > 0.0 and minf(b.x, b.y) < SMALL:
+				out.append(n)
+	return out
+
+
 static func build(mv: Node3D, meadow: RefCounted) -> void:
 	var list := plants(mv)
-	if list.is_empty():
+	var soft := list + small(mv)
+	if soft.is_empty():
 		return
-	mv.plant_mask = mask(list, mv.grid.size)
+	mv.plant_mask = mask(soft, mv.grid.size)
 	if not mv.lighting.is_empty():
 		mv.lighting["plants"] = mv.plant_mask
 	_roots(mv, list)
-	if meadow == null or meadow.dk.data.is_empty() or not meadow.ink:
+	if list.is_empty() or meadow == null or meadow.dk.data.is_empty() or not meadow.ink:
 		return
 	for n in list:
 		if String(n.get_meta("kit_id")).begins_with("tree_"):
@@ -74,6 +115,8 @@ static func _foot(mv: Node3D, meadow: RefCounted, n: Node3D) -> void:
 
 ## ③ 입체 뿌리(2026-12-29): 줄기 그림 발치에 뿌리·흙·자갈 그물을 세운다(earth_mesh.tree_foot). 줄기 색은 그림 밑동에서 읽는다.
 const SOIL := {"grass": "#4c4024", "grass_dry": "#6a5430", "moss": "#3f3d22", "snow": "#a8b0ba"}
+## 키트 그림은 화면에서 한 번 더 밝아진다(kit_tone) — 그물 뿌리도 그만큼 올려야 줄기와 같은 색이다(2027-01-02: 1.1이라 뿌리만 새까만 거미처럼 보였다)
+const BARK_GAIN := 2.5
 static var _bark := {}
 
 
@@ -113,6 +156,7 @@ static func _bark_of(n: Node3D) -> String:
 				if q.a > 0.6 and q.r > q.g * 1.05:  # 이끼·풀 도트는 뺀다
 					sum += Vector3(q.r, q.g, q.b)
 					k += 1.0
-		var c := Color(0.24, 0.16, 0.11) if k < 4.0 else Color(sum.x / k, sum.y / k, sum.z / k).srgb_to_linear() * 1.1
+		var c := Color(0.24, 0.16, 0.11) if k < 4.0 else Color(sum.x / k, sum.y / k, sum.z / k).srgb_to_linear() * BARK_GAIN
+		c = c.lerp(Color(c.get_luminance(), c.get_luminance(), c.get_luminance()), 0.25)
 		_bark[key] = c.to_html(false)
 	return _bark[key]

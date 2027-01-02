@@ -20,6 +20,24 @@ def _blur(a, k):
     return a
 
 
+def tidy(p, on, pal, rounds=3):
+    """잎 결 묶기(2027-01-02, 참고 글 06 고아 픽셀): 위아래왼오른쪽 어디에도 같은 색 이웃이 없는 도트를 둘레에서 가장 흔한 색으로.
+    잎 끝(바깥 둘레)은 그대로 둔다."""
+    lum = pal.astype(float) @ np.array([0.3, 0.59, 0.11])
+    idx = np.full(on.shape, -1)
+    for k in range(len(pal)):
+        idx[on & (p.c == pal[k]).all(-1)] = k
+    for _ in range(rounds):
+        q = np.pad(idx, 1, constant_values=-1)
+        near = [q[1 + dy:q.shape[0] - 1 + dy, 1 + dx:q.shape[1] - 1 + dx] for dy, dx in ((0, 1), (1, 0), (0, -1), (-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1))]
+        same = sum((n == idx).astype(int) for n in near[:4])
+        votes = np.stack([sum((n == k).astype(int) * (2 if i < 4 else 1) for i, n in enumerate(near)) for k in range(len(pal))], -1)
+        lone = (idx >= 0) & (same == 0) & (votes.sum(-1) >= 6)
+        idx[lone] = votes.argmax(-1)[lone]
+    m = idx >= 0
+    p.c[m] = pal[idx[m]]
+
+
 def volume(p, balls, pal, base=3.1, gain=1.0, needle=4.0, sp=2.0, floor=0.0, wide=0, own=0.42):
     """balls = [(x, y, z, rx, ry, 솔잎 방향, 전체 면 노멀(3), 단 더하기)]. 높이판 → 빛·그늘 → 솔잎."""
     r, h, w = p.r, p.h, p.w
@@ -45,6 +63,7 @@ def volume(p, balls, pal, base=3.1, gain=1.0, needle=4.0, sp=2.0, floor=0.0, wid
     solid = z > -900
     if not solid.any():
         return
+    before = p.c.copy(), p.a.copy()
     lit = (n0 @ LIGHT) * 0.62 + (n1 @ LIGHT) * own
     flat = np.hypot(LIGHT[0], LIGHT[1])
     ux, uy, rise = LIGHT[0] / flat, LIGHT[1] / flat, 0.55
@@ -88,6 +107,7 @@ def volume(p, balls, pal, base=3.1, gain=1.0, needle=4.0, sp=2.0, floor=0.0, wid
                     p.dot(round(qx + sx), round(qy + sy), col)
                 if f > 0.15 and t > 2.0:
                     p.dot(round(qx - sx), round(qy - sy), pal[int(np.clip(round(c - 1.3), 0, 7))])
+    tidy(p, (p.a != before[1]) | (p.c != before[0]).any(-1), pal)
 
 
 def fir(p, fx, fy, half, leaf, bark, T):
