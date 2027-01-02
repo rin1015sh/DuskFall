@@ -78,9 +78,11 @@ var _post: ShaderMaterial
 ## 해질녘 보정 세기 강제(--grade, 음수 = 맵 art.time을 따름)
 var grade_override := -1.0
 var _line: ShaderMaterial
+var _dot_views: Array[MeshInstance3D] = []  # 지형·건물 가장자리를 1도트로(1도트 = 1화소면 끈다)
 var line_view: MeshInstance3D  # 외곽선 판(마감이 켜고 끈다)
 var outline_fixed := false  # --pixel_outline으로 정해 둠
 var _lo := Vector2i.ZERO
+var unify := not "--dot_unify=0" in OS.get_cmdline_user_args()  # 비교용으로 끄기
 
 
 ## 다른 화면(에필로그)이 다 덮은 동안 세계를 그리지 않는다. 되돌리는 길은 없다 — 그 화면이 끝나면 장면을 새로 연다.
@@ -240,6 +242,19 @@ func _add_outline() -> void:
 	mi.position = Vector3(0, 0, -2)
 	cam.add_child(mi)
 	line_view = mi
+	# 도트 통일 판 둘: 불투명한 것 바로 뒤, 비치는 것보다 먼저(dot_unify.gdshader)
+	var near_sh: Shader = preload("res://scenes/battle/dot_unify.gdshader")
+	var far_sh := Shader.new()
+	far_sh.code = near_sh.code.replace("depth_draw_always", "depth_draw_always, depth_test_inverted").replace("FARTHER = false", "FARTHER = true")
+	for sh: Shader in [near_sh, far_sh]:
+		var v := mi.duplicate() as MeshInstance3D
+		var m := ShaderMaterial.new()
+		m.shader = sh
+		m.render_priority = -128
+		m.set_shader_parameter("clear_col", RenderingServer.get_default_clear_color())
+		v.material_override = m
+		cam.add_child(v)
+		_dot_views.append(v)
 
 
 ## 거울 카메라: 물 높이에 대고 도트 카메라를 뒤집은 자리(아래)에서 위로 올려다본다(회전만 — 그림은 위아래가 뒤집혀 담기고
@@ -571,7 +586,7 @@ func set_actors(views: Dictionary, center: Vector3) -> void:
 
 func _mask_actors() -> void:
 	if vp != null and source != null and is_inside_tree():
-		preload("res://scenes/battle/actor_mask.gd").apply(_light_mats.slice(1) + [_line], _actors, _actors_at, cam)
+		preload("res://scenes/battle/actor_mask.gd").apply(_light_mats + [_line] + _dot_views.map(func(v: MeshInstance3D) -> Material: return v.material_override), _actors, _actors_at, cam)
 
 
 ## 원래 카메라를 따라 도트 카메라를 맞춘다(매 프레임).
@@ -650,6 +665,9 @@ func sync() -> void:
 
 
 func _sync_tail(blk: int) -> void:
+	for v in _dot_views:
+		v.visible = blk * ss > 1 and unify
+		(v.material_override as ShaderMaterial).set_shader_parameter("depth_range", cam.far - cam.near)
 	if _line != null:
 		_line.set_shader_parameter("ss", float(ss * blk))  # 외곽선 두께 = 그림 1도트
 		_line.set_shader_parameter("depth_range", cam.far - cam.near)

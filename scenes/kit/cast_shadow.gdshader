@@ -4,6 +4,7 @@ shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never, blend_mix, shadows_disabled, fog_disabled;
 #include "res://scenes/battle/view_clip.gdshaderinc"
 #include "res://scenes/kit/flat_push.gdshaderinc"
+#include "res://scenes/kit/kit_tone.gdshaderinc"
 
 uniform sampler2D texture_albedo : source_color, filter_nearest;
 uniform float strength = 0.3;
@@ -19,7 +20,7 @@ void fragment() {
 	if (view_clipped((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, CAMERA_VISIBLE_LAYERS)) {
 		discard;
 	}
-	float a = texture(texture_albedo, UV).a;
+	float a = texture(texture_albedo, dot_uv(UV, FRAGCOORD.xy)).a;
 	ALBEDO = tint;
 	ALPHA = a > 0.5 ? strength : 0.0;
 }

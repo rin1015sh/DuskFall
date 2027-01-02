@@ -169,6 +169,7 @@
 | 먹선 화풍 흔적·눈·불탄 집(2026-12-23) | tools/art/make_ink_trace.py → assets/ink_kit(trace·flora·structure에 이어 그림)·assets/ink_tex/web.png | `python3 tools/art/build_ink.py` 뒤 import(혼자 돌리면 차례가 어긋나 앞 그림이 지워질 수 있다) | 견본표 `--sheet <png>` |
 | 먹선 화풍 사원 소품(2026-12-24) | tools/art/make_ink_temple.py → assets/ink_kit/temple.webp + kit.json(great_bell·headstone·open_grave) | `python3 tools/art/build_ink.py` 뒤 import | 큰 종(기운·선·매달린)·비석 다섯·열린 무덤 둘 |
 | 입체 소품 점검(2027-01-01) | tools/check_props.sh(진열 tools/prop_gallery.gd, 재기 tools/visual_measure.py) | `tools/check_props.sh <폴더>` 약 1분 | 기준을 넘으면 실패. 그림도 직접 본다 |
+| 맵 화면 도트 점검(2027-01-02) | tools/check_dots.sh(찍기 tools/visual_shots.gd, 재기 tools/visual_measure.py) | `tools/check_dots.sh <폴더>` 약 1분 | 어긋난 도트 0.5%를 넘으면 실패 |
 | 캐릭터 시안 비교판(2026-12-23, 게임에 안 씀) | tools/char_lab/ → docs/art/samples/char_lab/ | [README](samples/char_lab/README.md) '다시 만들기' | 시안 11가지 — 사용자가 고르기 전에는 게임 인형을 바꾸지 않는다 |
 | 들풀·들꽃·묻힌 돌(2026-12-22) | tools/art/make_meadow.py → assets/pixel_decor/meadow.png + kit.json(clump·bloom·stones) | `python3 tools/art/make_meadow.py` 뒤 import(make_decor.py를 다시 돌리면 이것도 다시) | 들 식생 바꿀 때 |
 | 그래픽 일관성 검사(2026-12-22) | tools/art/check_art.py — 재질 자글거림·외톨이 점·색 수·이음, 장식 2×2 도트 격자, 캡처 밝기 폭 | `python3 tools/art/check_art.py [--shots <폴더> --dot 2]` | 재질·장식을 새로 그린 뒤 |

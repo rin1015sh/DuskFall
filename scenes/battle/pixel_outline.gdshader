@@ -14,6 +14,7 @@ render_mode unshaded, depth_test_disabled, depth_draw_never, cull_disabled, blen
 
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest;
 uniform sampler2D screen_tex : hint_screen_texture, filter_nearest;
+#include "res://scenes/battle/dot_unify.gdshaderinc"
 uniform float ss = 2.0;  // 그림 1도트 = 버퍼 화소 수
 uniform float depth_range = 119.0;
 uniform float depth_threshold = 0.45;
@@ -111,7 +112,7 @@ void fragment() {
 		}
 	}
 	vec3 here = col_at(c, lim);
-	vec3 own = col_at(p, lim);
+	vec3 own = col_at(dot_rep(p, t, VIEWPORT_SIZE, INV_PROJECTION_MATRIX, INV_VIEW_MATRIX), lim);
 	vec3 mul = vec3(1.0);
 	bool edge = best - n0 > depth_threshold;
 	bool plant = false;

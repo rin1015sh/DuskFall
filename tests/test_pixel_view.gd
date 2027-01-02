@@ -455,3 +455,24 @@ func test_dot_grid_projection() -> void:
 	assert_true(rt.contains("SCR_V = vec3(0.0, -0.625, 0.780625)") and rt.contains("dot(wpos, SCR_V)"), "재질 화면 세로 투영")
 	var lt: String = (load("res://scenes/battle/pixel_light.gdshader") as Shader).code
 	assert_true(lt.contains("uniform int dot_blk"), "빛 판 도트 단위")
+
+
+## 도트 통일 판: 색·빛·외곽선이 같은 대표 화소를 고르고, 비치는 것보다 먼저 그리며, 캐릭터와 아직 안 그려진 자리는 건드리지 않는다
+func test_dot_unify() -> void:
+	const INC := "#include \"res://scenes/battle/dot_unify.gdshaderinc\""
+	for f: String in ["dot_unify", "pixel_light", "pixel_outline"]:
+		var code := FileAccess.get_file_as_string("res://scenes/battle/%s.gdshader" % f)
+		assert_true(code.contains(INC) and code.contains("dot_rep("), f + "이 대표 화소를 함께 쓴다")
+		assert_true(code.find(INC) > code.find("sampler2D depth_tex"), f + ": 깊이 그림 선언 뒤에 넣는다")
+	var main := FileAccess.get_file_as_string("res://scenes/battle/dot_unify.gdshader")
+	assert_true(main.contains("FARTHER = false") and main.contains("depth_draw_always") and main.contains("clear_col"), "먼 쪽 사본을 만드는 표식")
+	var pv := PixelView.new()
+	pv.cam = Camera3D.new()
+	pv._add_outline()
+	assert_eq(pv._dot_views.size(), 2, "가까운 쪽·먼 쪽")
+	var far: Shader = (pv._dot_views[1].material_override as ShaderMaterial).shader
+	assert_true(far.code.contains("depth_test_inverted") and far.code.contains("FARTHER = true"), "먼 쪽은 뒤집은 깊이 시험")
+	for v in pv._dot_views:
+		assert_eq(v.material_override.render_priority, -128, "비치는 것보다 먼저")
+	pv.cam.free()
+	pv.free()
