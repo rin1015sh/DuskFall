@@ -7,6 +7,7 @@ const V := preload("res://scenes/battle/view3d.gd")
 const Kit3D := preload("res://scenes/kit/kit3d.gd")
 const Cutout := preload("res://scripts/rules/cutout.gd")
 const Doll := preload("res://scenes/battle/doll_rig.gd")
+const Beast := preload("res://scenes/battle/beast_rig.gd")
 const Facing8 := preload("res://scenes/battle/facing8.gd")
 const Actor := preload("res://scenes/battle/actor_view.gd")
 const Figures := preload("res://scripts/rules/figures.gd")
@@ -80,7 +81,7 @@ func _build(f: Dictionary) -> Node3D:
 	var src := Node.new()  # 겉모습 계산용(생물 아님)
 	src.set_meta("monster", "figure")
 	src.set_meta("art", {"doll": f["look"]})
-	var lk := Cutout.look(src)
+	var lk: Dictionary = f["lk"] if f.has("lk") else Cutout.look(src)  # lk = 다 만든 모습을 그대로(재기 도구 — tools/actor_contrast.gd)
 	var iced := bool(f.get("ice", false))
 	if iced or bool(f.get("amber", true)):
 		lk = _amber_look(lk, ICE if iced else RESIN)
@@ -92,7 +93,7 @@ func _build(f: Dictionary) -> Node3D:
 	vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 	vp.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
 	out.add_child(vp)
-	var rig: Node3D = Doll.new()
+	var rig: Node3D = (Beast if Cutout.is_beast(lk) else Doll).new()
 	var size := float(f.get("size", 1.0))
 	rig.dot = Actor.CUT_K * size / Actor.PIXEL_DOT_PX
 	vp.add_child(rig)
@@ -120,6 +121,7 @@ func _build(f: Dictionary) -> Node3D:
 	var k: Color = view._tint(cell)
 	sp.modulate = Color(AMBER.r * k.r, AMBER.g * k.g, AMBER.b * k.b) if amber else (Color(k.r, k.g * 1.08, k.b * 1.25) if iced else k)
 	body.add_child(sp)
+	sp.add_to_group(preload("res://scenes/battle/dot_seat.gd").STILL)
 	if Kit3D.cast_strength > 0.0:
 		var at := Vector2(sz.x * 0.5, sz.y - foot)
 		out.add_child(Kit3D.make_cast_shadow(sp, at, sz, Actor.PIXEL_DOT_PX / V.T, false))
@@ -138,7 +140,7 @@ static func _amber_look(v: Variant, resin := RESIN) -> Variant:
 	if v is String and (v as String).length() == 7 and (v as String).begins_with("#"):
 		var c := Color(v as String)
 		var lum := 0.45 + 0.75 * c.get_luminance()
-		return "#" + c.lerp(Color(resin.r * lum, resin.g * lum, resin.b * lum), 0.72).to_html(false)
+		return "#" + c.lerp(Color(resin.r * lum, resin.g * lum, resin.b * lum), 0.5).to_html(false)
 	return v
 
 

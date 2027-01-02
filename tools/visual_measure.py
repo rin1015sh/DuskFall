@@ -3,11 +3,12 @@
 
 쓰기: python3 tools/visual_measure.py <그림…> [--dot=2] [--box=x0,y0,x1,y1]
   --dot  화면 1도트가 몇 화소인가(tools/visual_shots.gd 캡처는 2)
+  --phase 도트 경계가 그림 왼쪽 위에서 시작하지 않는 화면(창 캡처): 어긋남이 가장 적은 시작 자리를 찾아 잰다
   --max-off 어긋남%가 이 값을 넘으면 실패(종료 코드 1) — tools/check_props.sh
   --max-ghost 한 색 바닥의 옅은 헛윤곽(그림자도 먹선도 아닌 자국)%가 이 값을 넘으면 실패
   --mark 어긋난 도트를 붉게 칠한 그림을 이 폴더에 저장한다(무엇이 어긋났는지 찾기)
   --box  인물 상자(화소) — 몸 가운데와 둘레의 밝기 차·색차 ΔE(Oklab)도 낸다. 상자 하나, 그림 하나씩.
-어긋남% = 한 도트 안의 화소끼리 색이 12(255 중) 넘게 다른 도트의 비율 — 그림이 도트 격자에서 벗어났거나 칸 크기가 다르다(믹셀). 사람·몬스터는 본래 반 도트라 사람 없는 화면으로 잰다.
+어긋남% = 한 도트 안의 화소끼리 색이 12(255 중) 넘게 다른 도트의 비율 — 그림이 도트 격자에서 벗어났거나 칸 크기가 다르다(믹셀). 인물도 도트에 앉으므로(2027-01-02 dot_seat.gd) 사람이 있는 화면도 잰다.
 외톨이% = 위아래왼오른쪽 네 이웃 모두와 밝기가 0.05 넘게 다른 도트의 비율.
 """
 import sys
@@ -32,12 +33,19 @@ def box(x, r):
 
 
 def main():
-    opt = dict(a[2:].split("=") for a in sys.argv[1:] if a.startswith("--"))
+    opt = dict((a[2:] + "=1").split("=")[:2] for a in sys.argv[1:] if a.startswith("--"))
     dot = int(opt.get("dot", 2))
     fail = False
     print("그림 | 밝기 가운데 5% 95% | 채도 | 잡음 잔·중·큰 | 외톨이% | 어긋남%")
     for p in [a for a in sys.argv[1:] if not a.startswith("--")]:
         rgb = np.array(Image.open(p).convert("RGB"))
+        if "phase" in opt:
+            def miss(y, x):
+                g = rgb[y:, x:].astype(int)
+                g = g[:g.shape[0] // dot * dot, :g.shape[1] // dot * dot].reshape(g.shape[0] // dot, dot, -1, dot, 3)
+                return ((g.max((1, 3)) - g.min((1, 3))).max(-1) > 12).mean()
+            y0, x0 = min(((y, x) for y in range(dot) for x in range(dot)), key=lambda q: miss(*q))
+            rgb = rgb[y0:, x0:]
         full = oklab(rgb)
         h, w = rgb.shape[0] // dot, rgb.shape[1] // dot
         cell = rgb[:h * dot, :w * dot].astype(int).reshape(h, dot, w, dot, 3)

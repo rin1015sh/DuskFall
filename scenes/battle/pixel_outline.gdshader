@@ -14,7 +14,6 @@ render_mode unshaded, depth_test_disabled, depth_draw_never, cull_disabled, blen
 
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest;
 uniform sampler2D screen_tex : hint_screen_texture, filter_nearest;
-#include "res://scenes/battle/dot_unify.gdshaderinc"
 uniform float ss = 2.0;  // 그림 1도트 = 버퍼 화소 수
 uniform float depth_range = 119.0;
 uniform float depth_threshold = 0.45;
@@ -79,10 +78,10 @@ bool about(float v, float want) {
 }
 
 // 이 화면 자리가 캐릭터 둘레 타원 안에 얼마나 깊이 드는가(0~1). 타원 = 몸 가운데에서 가로 0.8칸·세로 1.05칸
-uniform vec3 actor_mid[32];  // 캐릭터 몸 가운데(카메라 좌표 — actor_mask.gd가 매 프레임)
+uniform vec3 actor_mid[64];  // 캐릭터 몸 가운데(카메라 좌표 — actor_mask.gd가 매 프레임)
 float calm_at(vec3 at) {
 	float k_max = 0.0;
-	for (int k = 0; k < 32; k++) {
+	for (int k = 0; k < 64; k++) {
 		if (k >= actor_n) {
 			break;
 		}
@@ -112,7 +111,7 @@ void fragment() {
 		}
 	}
 	vec3 here = col_at(c, lim);
-	vec3 own = col_at(dot_rep(p, t, VIEWPORT_SIZE, INV_PROJECTION_MATRIX, INV_VIEW_MATRIX), lim);
+	vec3 own = col_at(p, lim);
 	vec3 mul = vec3(1.0);
 	bool edge = best - n0 > depth_threshold;
 	bool plant = false;

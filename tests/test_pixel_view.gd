@@ -457,22 +457,35 @@ func test_dot_grid_projection() -> void:
 	assert_true(lt.contains("uniform int dot_blk"), "빛 판 도트 단위")
 
 
-## 도트 통일 판: 색·빛·외곽선이 같은 대표 화소를 고르고, 비치는 것보다 먼저 그리며, 캐릭터와 아직 안 그려진 자리는 건드리지 않는다
-func test_dot_unify() -> void:
-	const INC := "#include \"res://scenes/battle/dot_unify.gdshaderinc\""
-	for f: String in ["dot_unify", "pixel_light", "pixel_outline"]:
-		var code := FileAccess.get_file_as_string("res://scenes/battle/%s.gdshader" % f)
-		assert_true(code.contains(INC) and code.contains("dot_rep("), f + "이 대표 화소를 함께 쓴다")
-		assert_true(code.find(INC) > code.find("sampler2D depth_tex"), f + ": 깊이 그림 선언 뒤에 넣는다")
-	var main := FileAccess.get_file_as_string("res://scenes/battle/dot_unify.gdshader")
-	assert_true(main.contains("FARTHER = false") and main.contains("depth_draw_always") and main.contains("clear_col"), "먼 쪽 사본을 만드는 표식")
-	var pv := PixelView.new()
-	pv.cam = Camera3D.new()
-	pv._add_outline()
-	assert_eq(pv._dot_views.size(), 2, "가까운 쪽·먼 쪽")
-	var far: Shader = (pv._dot_views[1].material_override as ShaderMaterial).shader
-	assert_true(far.code.contains("depth_test_inverted") and far.code.contains("FARTHER = true"), "먼 쪽은 뒤집은 깊이 시험")
-	for v in pv._dot_views:
-		assert_eq(v.material_override.render_priority, -128, "비치는 것보다 먼저")
-	pv.cam.free()
-	pv.free()
+## 1도트 = 화면 정수 px: 창 배율이 정수가 아니어도(아이패드 2360×1640) 도트 크기가 섞이지 않는다
+func test_even_zoom() -> void:
+	for st: float in [1.0, 1.5, 2360.0 / 1280.0, 2.0, 2.28, 3.0]:
+		for z: float in PixelView.ZOOM_STEPS:
+			var e := PixelView.even_zoom(z, st)
+			var px := PixelView.DOTS_PX * e * st
+			assert_true(absf(px - roundf(px)) < 1e-4 and px >= 1.0, "배율 %.2f 확대 %.1f → %.3fpx" % [st, z, px])
+			assert_true(e / z > 0.66 and e / z < 1.34 or px < 2.01, "확대가 크게 달라지지 않는다 %.2f → %.2f" % [z, e])
+	assert_eq(PixelView.even_zoom(1.0, 1.5), 1.0, "1080p 기본 확대는 그대로")
+
+
+## 인물 그림의 왼쪽 위가 도트 격자에 놓이고, 옮긴 거리는 반 도트 이하, 앞뒤(z)는 그대로
+func test_actor_sits_on_dots() -> void:
+	const Seat := preload("res://scenes/battle/dot_seat.gd")
+	var b := V.camera_transform(Vector3.ZERO).basis
+	var step := PixelView.ART_DOT
+	for p: Vector3 in [Vector3(10.513, 1.2, 7.68), Vector3(-3.007, 0.0, 2.2), Vector3(0.011, 3.31, 40.9)]:
+		var off := Seat.offset(p, b, step)
+		var q := p + off
+		for ax: Vector3 in [b.x, b.y]:
+			var v := q.dot(ax) / step
+			assert_true(absf(v - roundf(v)) < 1e-3, "격자 위 %s" % str(p))
+			assert_true(absf(off.dot(ax)) <= step * 0.5 + 1e-5, "반 도트 이하")
+		assert_eq(off.z, 0.0, "앞뒤 그대로")
+
+
+## 셰이더와 코드의 캐릭터 수가 같다(하나만 늘리면 뒤쪽 캐릭터에 둘레 선이 생긴다)
+func test_actor_mask_size_matches() -> void:
+	var n: int = preload("res://scenes/battle/actor_mask.gd").MAX
+	for f: String in ["actor_mask.gdshaderinc", "pixel_outline.gdshader"]:
+		var code := FileAccess.get_file_as_string("res://scenes/battle/" + f)
+		assert_true(code.contains("[%d]" % n) and code.contains("k < %d" % n), f)

@@ -19,6 +19,7 @@ const BACK_LAYER := 1 << 15  # 배경 카메라의 빛 판(그 카메라만 — 
 const MAIN_MASK := 0xFFFFF & ~REFL_LAYER & ~BACK_LAYER
 const BACK_MASK := 0xFFFFF & ~REFL_LAYER & ~OUTLINE_LAYER
 const REFL_MASK := 0xFFFFF & ~OUTLINE_LAYER & ~WATER_LAYER & ~MAIN_ONLY_LAYER & ~BACK_LAYER
+const Seat := preload("res://scenes/battle/dot_seat.gd")
 const V_T := 64.0  # 확대 1에서 세계 1유닛 = 64px(view3d.T)
 const ART_DOT := 1.0 / 32.0  # 그림 1도트 = 세계 1/32유닛(키트 64px 그림의 2×2화소)
 const DOTS_PX := 2.0  # 확대 1에서 그림 1도트 = 캔버스 2px
@@ -27,6 +28,19 @@ const ZOOM_STEPS := [0.5, 1.0, 1.5, 2.0]
 
 
 ## 연속 확대 → 가장 가까운 단계(로그 거리)
+## 1도트가 실제 화면에서 정수 px가 되는 확대(2027-01-02): 창이 1280×720의 정수 배가 아니면(아이패드 1.84배) 도트가 3px·4px로 섞였다.
+## stretch = 캔버스 1px이 실제 몇 px인가. 딱 가운데면 기본 확대(1) 쪽으로.
+static func even_zoom(z: float, stretch: float) -> float:
+	var d := DOTS_PX * z * maxf(stretch, 0.01)
+	var n := roundf(d - 0.01) if z > 1.0 else roundf(d + 0.01)
+	return maxf(n, 1.0) / d * z
+
+
+## 캔버스 1px = 실제 화면 몇 px(창 크기 / 1280×720 늘림)
+static func screen_scale(v: Viewport) -> float:
+	return maxf(v.get_screen_transform().get_scale().y, 0.01) if v != null else 1.0
+
+
 static func snap_zoom(z: float) -> float:
 	var best: float = ZOOM_STEPS[0]
 	for s: float in ZOOM_STEPS:
@@ -78,11 +92,9 @@ var _post: ShaderMaterial
 ## 해질녘 보정 세기 강제(--grade, 음수 = 맵 art.time을 따름)
 var grade_override := -1.0
 var _line: ShaderMaterial
-var _dot_views: Array[MeshInstance3D] = []  # 지형·건물 가장자리를 1도트로(1도트 = 1화소면 끈다)
 var line_view: MeshInstance3D  # 외곽선 판(마감이 켜고 끈다)
 var outline_fixed := false  # --pixel_outline으로 정해 둠
 var _lo := Vector2i.ZERO
-var unify := not "--dot_unify=0" in OS.get_cmdline_user_args()  # 비교용으로 끄기
 
 
 ## 다른 화면(에필로그)이 다 덮은 동안 세계를 그리지 않는다. 되돌리는 길은 없다 — 그 화면이 끝나면 장면을 새로 연다.
@@ -242,19 +254,6 @@ func _add_outline() -> void:
 	mi.position = Vector3(0, 0, -2)
 	cam.add_child(mi)
 	line_view = mi
-	# 도트 통일 판 둘: 불투명한 것 바로 뒤, 비치는 것보다 먼저(dot_unify.gdshader)
-	var near_sh: Shader = preload("res://scenes/battle/dot_unify.gdshader")
-	var far_sh := Shader.new()
-	far_sh.code = near_sh.code.replace("depth_draw_always", "depth_draw_always, depth_test_inverted").replace("FARTHER = false", "FARTHER = true")
-	for sh: Shader in [near_sh, far_sh]:
-		var v := mi.duplicate() as MeshInstance3D
-		var m := ShaderMaterial.new()
-		m.shader = sh
-		m.render_priority = -128
-		m.set_shader_parameter("clear_col", RenderingServer.get_default_clear_color())
-		v.material_override = m
-		cam.add_child(v)
-		_dot_views.append(v)
 
 
 ## 거울 카메라: 물 높이에 대고 도트 카메라를 뒤집은 자리(아래)에서 위로 올려다본다(회전만 — 그림은 위아래가 뒤집혀 담기고
@@ -586,7 +585,9 @@ func set_actors(views: Dictionary, center: Vector3) -> void:
 
 func _mask_actors() -> void:
 	if vp != null and source != null and is_inside_tree():
-		preload("res://scenes/battle/actor_mask.gd").apply(_light_mats + [_line] + _dot_views.map(func(v: MeshInstance3D) -> Material: return v.material_override), _actors, _actors_at, cam)
+		var stills := get_tree().get_nodes_in_group(Seat.STILL)
+		Seat.apply(_actors, stills, cam, ART_DOT)
+		preload("res://scenes/battle/actor_mask.gd").apply(_light_mats.slice(1) + [_line], _actors, _actors_at, cam, stills)
 
 
 ## 원래 카메라를 따라 도트 카메라를 맞춘다(매 프레임).
@@ -598,10 +599,11 @@ func sync() -> void:
 		_pick_lamps()
 	var screen := get_viewport().get_visible_rect().size
 	var u := source.size / screen.y  # 캔버스 1px = 세계 몇 유닛
-	# 그림 1도트(지형 그림 2×2화소 = 세계 1/32유닛) = 화면 2 × 확대 px. 화면 버퍼 1화소 = 그 절반(몬스터 촘촘한 도트용, 최소 캔버스 1px).
+	# 그림 1도트(지형 그림 2×2화소 = 세계 1/32유닛) = 화면 2 × 확대 px. 화면 버퍼 1화소 = 1도트(2027-01-02 — 전에는 반 도트까지 그려 가장자리·하늘·고리가 반 도트씩 어긋났다). 최소 캔버스 1px.
 	var zoom := 1.0 / (V_T * u)
-	var bpx := maxf(zoom, 1.0)  # 버퍼 1화소 = 캔버스 몇 px
-	var blk := int(round(DOTS_PX * zoom / bpx))  # 그림 1도트 = 버퍼 몇 화소(1 또는 2)
+	var st := screen_scale(get_viewport())
+	var bpx := maxf(roundf(zoom * DOTS_PX * st), 1.0) / st  # 버퍼 1화소 = 캔버스 몇 px(실제 화면에서는 꼭 정수 px)
+	var blk := int(round(DOTS_PX * zoom / bpx))  # 그림 1도트 = 버퍼 몇 화소(늘 1. 그 아래로 줄이면 1화소에 여러 도트)
 	blk = maxi(blk, 1)
 	var lo := Vector2i(int(ceil(screen.x / bpx)) + 2 * blk, int(ceil(screen.y / bpx)) + 2 * blk)
 	lo += Vector2i(posmod(-lo.x, 2 * blk), posmod(-lo.y, 2 * blk))  # 그림 도트 2개 배수: 가운데가 도트 경계에
@@ -636,8 +638,11 @@ func sync() -> void:
 		bcam.near = cam.near
 		bcam.far = cam.far
 	var full := Vector2(lo) * bpx
-	rect.size = full
-	rect.position = screen / 2.0 - full / 2.0 + Vector2(da, -db) / u
+	rect.size = (full * st).round()
+	# 실제 화소에 딱 놓는다: 도트 경계가 화소 가운데에 걸리면 어떤 줄은 한 px 넓고 어떤 줄은 좁아진다(2027-01-02)
+	# (그림 판은 자리를 캔버스 px로 반올림하니 층의 변환으로 놓는다)
+	var sv := get_viewport().get_screen_transform().get_scale().max(Vector2(0.01, 0.01))  # 가로·세로가 아주 조금 다를 수 있다(889.5줄 → 889줄)
+	layer.transform = Transform2D(0.0, Vector2.ONE / sv, 0.0, ((screen / 2.0 - full / 2.0 + Vector2(da, -db) / u) * sv).round() / sv)
 	_post.set_shader_parameter("lo_size", Vector2(lo))
 	_post.set_shader_parameter("ss", ss)
 	# 디더 무늬를 세계에 붙인다: 화면 왼쪽 위 화소의 세계 화소 번호(아래가 +y)
@@ -665,9 +670,6 @@ func sync() -> void:
 
 
 func _sync_tail(blk: int) -> void:
-	for v in _dot_views:
-		v.visible = blk * ss > 1 and unify
-		(v.material_override as ShaderMaterial).set_shader_parameter("depth_range", cam.far - cam.near)
 	if _line != null:
 		_line.set_shader_parameter("ss", float(ss * blk))  # 외곽선 두께 = 그림 1도트
 		_line.set_shader_parameter("depth_range", cam.far - cam.near)

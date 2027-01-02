@@ -14,7 +14,8 @@ description: 데이터 검증, 금지어 검사, 헤드리스 테스트를 돌�
    실패하면 늘어난 기능을 새 파일로 떼어 낸다. 기준 파일을 줄였다면 `--update`로 기준을 낮춘다(기준을 손으로 올리지 않는다).
 5. 입체 소품을 건드렸으면(`scenes/kit/`, `scenes/battle/*_mesh.gd`, `mover*.gdshader`, `dot_snap.gdshaderinc`, `pixel_*.gdshader`) 그림 점검: `tools/check_props.sh <저장 폴더>`(약 1분).
    실패면 `_mark.png`의 붉은 자리를 고친다. 통과해도 찍힌 그림을 직접 열어 본다 — 수치는 모양이 나쁜 것을 못 잡는다.
-   지형·건물·화면 셰이더(`ruin_terrain`·`floor`·`dot_unify`·`pixel_*`·`shade_veil`·`cast_shadow`)를 건드렸으면 `tools/check_dots.sh <저장 폴더>`(약 1분)도.
+   지형·건물·화면 셰이더(`ruin_terrain`·`floor`·`pixel_*`·`cast_shadow`)를 건드렸으면 `tools/check_dots.sh <저장 폴더>`(약 1분)도.
+   인물·몬스터 색이나 `doll.gdshader`·`pixel_light.gdshader`를 건드렸으면 `tools/check_actors.sh <저장 폴더>`(약 1분), 키트 그림(`assets/ink_kit`)을 다시 구웠으면 `python3 tools/art/ink_tidy.py --check`도.
 6. 결과를 표로 보고한다(검사, 통과 여부, 실패 위치). 실패가 있으면 고친 뒤 다시 돌린다. 원인이 룰북 해석 문제면 고치기 전에 사용자에게 묻는다.
 
 도구 파일이 아직 없으면 만들고, 만든 사실을 보고한다.
