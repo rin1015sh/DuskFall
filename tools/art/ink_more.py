@@ -10,18 +10,29 @@ import numpy as np
 from PIL import Image
 from make_ink_flora import LEAF, TRUNK, OUT, ROOT, bare, broadleaf, fir, scots
 
-SNOW = [tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) for c in ("#aebfca", "#dde5e8", "#f0f3f3")]
+SNOW = [tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) for c in ("#8fa3b2", "#c6d2da", "#eef2f2")]
+
+
+def around(v, on, r=4):
+    """둘레 (2r+1)² 도트의 평균(그림 안만)"""
+    w = np.pad(on.astype(float), r)
+    x = np.pad(np.where(on, v, 0.0), r)
+    n = sum(np.roll(w, (i, j), (0, 1)) for i in range(-r, r + 1) for j in range(-r, r + 1))
+    t = sum(np.roll(x, (i, j), (0, 1)) for i in range(-r, r + 1) for j in range(-r, r + 1))
+    return (t / np.maximum(n, 1))[r:-r, r:-r]
 
 
 def snowy(w, h, fx, fy, seed, half):
-    """전나무 + 가지 등에 쌓인 눈: 잎의 밝은 단(빛 받는 윗면)만 눈으로 바꾼다 — 그늘진 배는 푸른 잎 그대로."""
-    p = fir(w, h, fx, fy, seed, half=half)
-    im = p.image()
-    a = np.asarray(im).copy()
+    """전나무 + 가지 등에 쌓인 눈: 둘레보다 밝은 잎(가지의 윗면)만 눈으로. 그늘 쪽 가지에도 얹히되 푸른 그늘색이다."""
+    a = np.asarray(fir(w, h, fx, fy, seed, half=half).image()).copy()
     lum = a[..., :3].astype(float) @ np.array([.299, .587, .114])
     on = (a[..., 3] > 127) & (a[..., 1].astype(int) >= a[..., 0].astype(int))
-    for lo, c in zip((82, 92, 116), SNOW):
-        a[on & (lum >= lo), :3] = c
+    mean = around(lum, on)
+    top = around((lum > mean).astype(float), on, 1) > 0.5  # 1도트 부스러기는 덩이로
+    top |= around(top.astype(float), on, 2) > 0.62  # 덩이 속 구멍은 메운다
+    snow = on & top
+    for lo, c in zip((0, 46, 74), SNOW):
+        a[snow & (mean >= lo), :3] = c
     return Image.fromarray(a)
 
 
