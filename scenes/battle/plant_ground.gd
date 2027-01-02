@@ -158,5 +158,8 @@ static func _bark_of(n: Node3D) -> String:
 					k += 1.0
 		var c := Color(0.24, 0.16, 0.11) if k < 4.0 else Color(sum.x / k, sum.y / k, sum.z / k).srgb_to_linear() * BARK_GAIN
 		c = c.lerp(Color(c.get_luminance(), c.get_luminance(), c.get_luminance()), 0.25)
+		if c.get_luminance() > 0.45:  # 흰 줄기(자작나무): 뿌리까지 밝히면 줄기보다 튀는 흰 거미로 보인다(2027-01-02)
+			c *= 0.45 / c.get_luminance()
+			c.a = 1.0
 		_bark[key] = c.to_html(false)
 	return _bark[key]

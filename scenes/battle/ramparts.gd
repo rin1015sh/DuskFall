@@ -146,7 +146,7 @@ func _piece(l: Dictionary, nrm: Vector2, ln: float, t0: float, t1: float) -> voi
 	# 순찰로
 	_strip(deck, t0, t1, -half, y1, half, y1, up, Color(0.82, 0.82, 0.84), Color(0.66, 0.66, 0.7))
 	# 바깥 성가퀴 아랫벽 · 안쪽 난간
-	for q: Array in [[half + 0.13, half - 0.21, PAR], [-half - 0.13, -half + 0.12, 0.2]]:
+	for q: Array in [[half + 0.13, half - 0.21, PAR], [-half - 0.13, -half + 0.12, 0.28]]:  # 안쪽 난간: 0.2면 안뜰 땅(3.0)과 높이가 같아 풀과 번갈아 비쳤다(2027-01-02)
 		var oa: float = q[0]
 		var ob: float = q[1]
 		var f := out * signf(oa - ob)

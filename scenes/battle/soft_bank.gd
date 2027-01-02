@@ -15,7 +15,7 @@ const Blend := preload("res://scenes/battle/terrain_blend.gd")
 
 static func fits(tr, c: Vector2i, n: Vector2i, y0: float, y1: float) -> bool:
 	return y1 - y0 <= 1.01 and tr.grid.in_bounds(n) and tr.soft_banks and tr.top_key(c) in SOFT and not tr.is_void(n) and not tr.is_stair(n) \
-		and not tr.is_stair(c) and not tr.grid.has_flag(c, "wall") and not tr.grid.has_flag(n, "wall")
+		and not tr.is_stair(c) and (not tr.grid.has_flag(c, "wall") or tr.rim.has(c)) and (not tr.grid.has_flag(n, "wall") or tr.rim.has(n))  # 테두리 벽 칸은 땅으로 그린다 — 여기만 바위 면이 서서 맵 끝에 검은 조각이 남았다(2027-01-02)
 
 
 static func _n1(p: Vector3, k: float, s: float) -> float:

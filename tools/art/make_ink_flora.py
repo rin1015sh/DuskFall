@@ -203,7 +203,7 @@ def bush(w, h, fx, fy, seed, leaf="green", bloom=None, wide=1.0, kind="round", s
 
 FRUIT = pal("#a82a1c", "#d8583c")
 BLOOM = pal("#c9bd94", "#f0e8c8", "#c98f3a")
-BARK_PALE = pal("#2a2622", "#4a443c", "#7a7266", "#a39a8a", "#c0b8a6", "#d6cfbd", "#e8e2d2")  # 자작나무
+BARK_PALE = pal("#2a2622", "#433d36", "#665e53", "#847a6b", "#9c9282", "#afa592", "#c0b7a4")  # 자작나무(2027-01-02 한 단 낮춤 — 밤 야영지에서 줄기만 하얗게 튀었다)
 JOBS = {
     "flora": [
         ("tree_broadleaf", "a", lambda *z: broadleaf(*z, 3, trunk=0.32, kind="round")), ("tree_broadleaf", "b", lambda *z: broadleaf(*z, 5, "deep", 0.34, 6.5, kind="tall", bark=BARK_PALE)),

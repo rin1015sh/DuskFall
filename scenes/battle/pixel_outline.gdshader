@@ -38,6 +38,7 @@ uniform bool bank_on = false;
 uniform sampler2D bank_tex : filter_nearest, repeat_disable;
 uniform vec2 bank_size = vec2(1.0);
 uniform float bank_k = 0.9;
+uniform vec2 mist_y = vec2(-9999.0);  // 낭떠러지 안개(void.mist) 첫 겹·둘째 겹 높이: 이 아래로 잠길수록 먹선도 사라진다 — 구름 속에 벼랑 윤곽이 실금으로 비쳤다(2027-01-02)
 
 // 인물 둘레 가라앉히기(2026-12-25, 기획서 8-3 G1): 캐릭터 둘레 배경의 튀는 잔점만 이웃 평균 쪽으로 누르고 조금 어둡게 — 인형은 건드리지 않는다
 uniform float actor_focus = 1.0;  // 0 = 끔
@@ -116,7 +117,8 @@ void fragment() {
 	bool edge = best - n0 > depth_threshold;
 	bool plant = false;
 	bool bank = false;
-	if (edge && (actor_n > 0 || plant_on || bank_on)) {
+	float sunk = 0.0;
+	if (edge && (actor_n > 0 || plant_on || bank_on || mist_y.x > -9000.0)) {
 		// 캐릭터 둘레에는 선을 긋지 않는다(2026-12-23 사용자) — 앞선 이웃 도트의 세계 자리가 캐릭터 판 위면 건너뜀
 		vec2 suv = (vec2(best_c) + 0.5) / vec2(VIEWPORT_SIZE);
 		vec4 v = INV_PROJECTION_MATRIX * vec4(vec3(suv, texelFetch(depth_tex, clamp(best_c, ivec2(0), lim), 0).r) * 2.0 - 1.0, 1.0);
@@ -124,11 +126,13 @@ void fragment() {
 		if (on_actor(bw)) {
 			edge = false;
 		}
+		sunk = mist_y.x > -9000.0 ? clamp((mist_y.x - bw.y) / max(mist_y.x - mist_y.y, 0.1), 0.0, 1.0) : 0.0;
 		plant = plant_on && texture(plant_tex, (bw.xz - plant_origin) / plant_size).r > 0.5;
 		vec2 buv = bw.xz / bank_size;
-		if (bank_on && buv.x >= 0.0 && buv.y >= 0.0 && buv.x < 1.0 && buv.y < 1.0) {
+		vec2 off = max(max(-bw.xz, bw.xz - bank_size), 0.0);  // 맵 밖 한 칸 반(둘레 이음 땅 비탈)은 가장자리 칸을 이어 읽는다
+		if (bank_on && max(off.x, off.y) < 1.5) {
 			vec2 span = texture(bank_tex, buv).rg;
-			bank = bw.y > span.x && bw.y < span.y;
+			bank = bw.y > span.x - (max(off.x, off.y) > 0.0 ? 0.8 : 0.0) && bw.y < span.y;
 		}
 	}
 	if (edge && bank) {
@@ -136,7 +140,7 @@ void fragment() {
 	} else if (edge && plant) {
 		mul = vec3(plant_k);
 	} else if (edge) {
-		mul = line_mul(here, col_at(best_c, lim), own, line_dark);
+		mul = mix(line_mul(here, col_at(best_c, lim), own, line_dark), vec3(1.0), sunk);
 	} else if (crease_on) {
 		// 볼록 모서리: 이 도트에서 화면 위로 두 도트는 수평면(1도트마다 crease_top씩 멀어짐), 아래로 1~2도트 구간은 세운 면(crease_face씩).
 		// 모서리가 도트 가운데를 지나도 한 도트에만 찍히게: 위쪽 구간(이 도트 → 위 1도트)은 순수 수평이어야 한다(모서리를 품은 다음 도트는 탈락).

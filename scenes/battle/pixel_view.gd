@@ -484,6 +484,8 @@ func set_lighting(d: Dictionary, mv: Node = null) -> void:
 			_line.set_shader_parameter("plant_tex", pm["tex"])
 			_line.set_shader_parameter("plant_origin", pm["origin"])
 			_line.set_shader_parameter("plant_size", pm["size"])
+		var my: Array = d.get("mist", [])
+		_line.set_shader_parameter("mist_y", Vector2(my[0], my[1]) if my.size() > 1 else Vector2(-9999.0, -9999.0))
 		var bm: Dictionary = d.get("banks", {})
 		_line.set_shader_parameter("bank_on", not bm.is_empty())
 		if not bm.is_empty():

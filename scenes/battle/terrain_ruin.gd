@@ -50,6 +50,7 @@ var _out_h := -OUT_DROP
 var _key_memo := {}
 var _art_round: Variant = false
 var soft_banks := true
+var open_rim := false
 var rim := {}  # 땅으로 그리는 테두리 벽 칸(surround_apron.gd)
 var _under := {}  # 칸 → [그림 높이, 재질 키]
 ## 벽을 바위 덩이로(맵 art.ruin_walls = "rock" — 2026-12-20 사용자: 1칸 벽은 인위적): 벽 칸이 쌓은 돌 상자 대신 쪼개진 바위 언덕.
@@ -93,6 +94,7 @@ func _init(host) -> void:
 	if art.has("void"):
 		_void = VoidSky.cells(mv._table)
 		_edge_dist()
+	open_rim = Apron.opens(mv)
 	Apron.fill_rim(self)
 	var lo := 999
 	for c: Vector2i in grid.all_cells():
@@ -548,6 +550,8 @@ func _faces(c: Vector2i) -> void:
 			nh = minf(nh, floor_h(n))
 		if is_void(n):  # 허공에 뜬 땅: 밑이 울퉁불퉁한 바위로 끝난다
 			nh = top - hang(c)
+		if rim.has(c) and not grid.in_bounds(n):
+			continue  # 맵 끝: 이음 땅(surround_apron)이 덮는다 — 땅으로 그리는 테두리 칸은 바위 면을 안 세운다
 		if nh >= top - 0.01:
 			continue
 		var c0 := Vector3(c.x + (e[1] as Vector2).x, 0, c.y + (e[1] as Vector2).y)
@@ -688,7 +692,8 @@ func _rock(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: flo
 	# 담쟁이(높은 벽 몇 곳)
 	if y1 - y0 >= 2.0 and rnd.randf() < 0.14:
 		var hp := p0.lerp(p1, rnd.randf_range(0.2, 0.8)) + n * 0.2
-		_ivy(hp, along, n, y1, rnd.randf_range(1.0, minf(3.0, y1 - y0)), rnd)
+		if not open_rim or grid.in_bounds(c + Vector2i(roundi(n.x), roundi(n.z))):  # 맵 끝 벼랑은 이음 땅이 덮는다 — 담쟁이 윗변만 한 줄 삐져나왔다
+			_ivy(hp, along, n, y1, rnd.randf_range(1.0, minf(3.0, y1 - y0)), rnd)
 
 
 ## 쌓은 돌 벽 한 칸 면(2026-12-20 다시 — 칸마다 돌을 새로 놓아 칸 경계마다 모든 단에 세로 이음이 생겨 벽을 가르는 긴 실선이 되었다):
@@ -728,7 +733,8 @@ func _masonry(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: 
 		relief.face(c, y0, y1)
 	if y1 - y0 >= 1.5 and rnd.randf() < 0.12:
 		var hp := c0.lerp(c1, rnd.randf_range(0.2, 0.8)) + n * 0.15
-		_ivy(hp, along, n, y1, rnd.randf_range(0.8, minf(2.5, y1 - y0)), rnd)
+		if not open_rim or grid.in_bounds(c + Vector2i(roundi(n.x), roundi(n.z))):  # 맵 끝 벼랑은 이음 땅이 덮는다 — 담쟁이 윗변만 한 줄 삐져나왔다
+			_ivy(hp, along, n, y1, rnd.randf_range(0.8, minf(2.5, y1 - y0)), rnd)
 
 
 ## 돌바닥 턱의 갓돌(세계 위치 수열 — 칸 경계에서 끊기지 않음). 북쪽 변도 두른다: 면은 안 보여도 돌바닥이 일자로 잘려 보였다(2026-12-24)

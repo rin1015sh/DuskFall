@@ -156,7 +156,7 @@ func _build_props() -> void:
 func _make_translucent(node: Node3D, a: float) -> void:
 	a = clampf(a, 0.1, 1.0)
 	if bool(node.get_meta("solid", false)):
-		return  # 입체 소품은 제 재질이 점묘로 비친다(solid_props.gd fade)
+		return  # 입체 소품은 제 재질이 색으로 바랜다(mover.gdshader fade)
 	node.set_meta("alpha", a)
 	var sp: Variant = node.get_meta("sprite") if node.has_meta("sprite") else null
 	if sp is SpriteBase3D:
@@ -266,7 +266,7 @@ func _decor(dk: RefCounted, id: String, v: String, flip: bool, pos: Vector3, tin
 			var set_of: Array = INK_SWAP[id][1]
 			if id == "tuft":
 				var key: String = mv.ruin_t.top_key(Vector2i(floori(pos.x), floori(pos.z))) if mv.ruin_t != null else "grass"
-				set_of = TUFT_DRY if key == "grass_dry" else TUFT_SHADE if key == "moss" else set_of
+				set_of = TUFT_DRY if key == "grass_dry" or str(mv.art().get("meadow_look", "")) in ["wheat", "ash"] else TUFT_SHADE if key == "moss" else set_of
 			v = set_of[maxi(0, v.unicode_at(0) - 97) % set_of.size()]
 			id = INK_SWAP[id][0]
 	if decal_lift and String(dk.info(id).get("layer", "stand")) == "decal":

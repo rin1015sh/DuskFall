@@ -15,6 +15,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 KIT = os.path.join(ROOT, "assets/dungeon_kit/kit.json")
 OUT = os.path.join(ROOT, "assets/ink_kit")
 KEEP = ("flowers", "mushroom", "toadstool", "tuft", "fern", "clump", "grass", "weeds", "cattail", "crystal", "mana_orb", "rune", "magic", "coin", "gem", "web", "cobweb")
+GROOVED = ("temple_column",)
+RICH, TONES = 96, 48  # 한 그림의 색 수: 이보다 많으면 묶는다(키트 그림 가운데값 24색, 가장 많아도 74색)
 GAP = 24  # 여덟 이웃 어느 것과도 이만큼(255 중) 넘게 다르면 외톨이
 EIGHT = [(y, x) for y in (-1, 0, 1) for x in (-1, 0, 1) if y or x]
 
@@ -43,6 +45,29 @@ def tidy(a):
         if not k.any():
             k[:] = True
         a[ys[k], xs[k], :3] = col[ys[k], xs[k]]
+    return a
+
+
+def narrow(a):
+    """색이 RICH보다 많은 그림(물감처럼 번진 그림 — 팔레트가 없다)을 TONES색으로 묶는다(참고 글 14). 나머지 그림은 그대로"""
+    on = a[..., 3] > 127
+    if len(np.unique(a[on][:, :3], axis=0)) <= RICH:
+        return a
+    q = Image.fromarray(a[on][:, :3].reshape(1, -1, 3).astype(np.uint8), "RGB").quantize(TONES, method=Image.Quantize.MEDIANCUT, kmeans=4, dither=Image.Dither.NONE)
+    a[on, :3] = np.asarray(q.convert("RGB")).reshape(-1, 3)
+    return a
+
+
+def mend(a):
+    """세로 홈이 1~3도트씩 끊겨 바느질 자국처럼 보이는 기둥(GROOVED): 위아래가 홈인 빈 자리를 홈 색으로 잇는다"""
+    on = a[..., 3] > 127
+    lum = a[..., :3].astype(int).sum(-1) // 3
+    dark = on & (lum < 62)
+    for x in range(1, a.shape[1] - 1):
+        ys = np.where(dark[:, x])[0]
+        for p, q in zip(ys[:-1], ys[1:]):
+            if 2 <= q - p <= 4 and on[p:q, x].all() and (lum[p + 1:q, x - 1] > 80).all() and (lum[p + 1:q, x + 1] > 80).all():
+                a[p + 1:q, x, :3] = a[p, x, :3]
     return a
 
 
@@ -75,7 +100,7 @@ def main():
     check = "--check" in sys.argv
     kit = json.load(open(KIT))["assets"]
     sheets, seen = {}, set()
-    dots = left = fixed = soft = 0
+    dots = left = fixed = soft = rich = 0
     for aid, e in kit.items():
         for v in e.get("variants", {}).values():
             sh = v.get("sheet", e.get("sheet"))
@@ -93,6 +118,10 @@ def main():
                     c = px[y:y + h + 1, x:x + w + 1]  # 한 줄 넉넉히 — 칸 사이는 두 줄 떠 있다
                     a = dots_of(c)
                     soft += int(((a[..., 3] > 127) & (a[..., 3] < 255)).sum())  # 몸통에 번진 가장자리(옅은 잔상)
+                    rich += int(len(np.unique(a[a[..., 3] > 127][:, :3], axis=0)) > RICH)
+                    a = narrow(a)
+                    if aid in GROOVED:
+                        a = mend(a)
                     if not aid.startswith(KEEP):
                         fixed += int(lone(a)[0].sum())
                         raw = a.copy()
@@ -106,8 +135,8 @@ def main():
                     if not check:
                         c[:] = np.repeat(np.repeat(a, 2, 0), 2, 1)[:c.shape[0], :c.shape[1]]
     if check:
-        print("먹선 외톨이 %.2f%% · 번진 가장자리 %.2f%%" % (fixed / dots * 100, soft / dots * 100))
-        sys.exit(1 if fixed / dots > 0.01 or soft / dots > 0.01 else 0)
+        print("먹선 외톨이 %.2f%% · 번진 가장자리 %.2f%% · 색이 %d개 넘는 그림 %d장" % (fixed / dots * 100, soft / dots * 100, RICH, rich))
+        sys.exit(1 if fixed / dots > 0.01 or soft / dots > 0.01 or rich else 0)
     for p, px in sheets.items():
         Image.fromarray(px, "RGBA").save(p, lossless=True, quality=80, method=4, exact=False)
     print("먹선 정리: 외톨이 %d → %d (도트 %d)" % (fixed, left, dots))

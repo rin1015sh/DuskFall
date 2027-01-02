@@ -8,6 +8,7 @@ const VoidSky := preload("res://scenes/battle/void_sky.gd")
 const Blend := preload("res://scenes/battle/terrain_blend.gd")
 const RES := 2           # 칸마다 조각 수
 const REACH := 3.5       # 가장자리 땅이 이만큼(칸) 이어진 뒤 둘레 땅으로 바뀐다(물결 ±)
+const STEEP := 2.2       # 반 칸에 이만큼 넘게 오르내리면 바위 면
 const INDOOR := ["cave", "dungeon"]
 const LOWS := {"flag": "gravel_road", "paver": "gravel_road", "cobble": "gravel_road", "floorboard": "dirt", "furrow": "dirt"}
 ## 겹침 차례(뒤가 위) — 돌바닥은 거리 그림이 맵 안에만 있어 늘 밑에 깐다
@@ -83,7 +84,12 @@ func _edge(p: Vector2, d: float) -> Vector2i:
 func height(p: Vector2) -> float:
 	var d := _out(p)
 	if d < 0.05:
-		return t.top_h(_edge(p, 0.0))
+		var h0: float = t.top_h(_edge(p, 0.0))
+		for o: Vector2 in [Vector2(-0.02, -0.02), Vector2(0.02, -0.02), Vector2(-0.02, 0.02)]:  # 한 단 계단의 모서리: 높은 쪽에 맞춘다 — 낮은 쪽이면 맵 끝에 세모난 틈이 드러났다(2027-01-02)
+			var h1: float = t.top_h(_edge(p + o, 0.0))
+			if h1 > h0 and h1 - h0 < 1.01:
+				h0 = h1
+		return h0
 	# 멀어질수록 둘레 칸을 넓게 고른다 — 칸 계단이 비탈이 된다
 	var s := 0.0
 	var n := 0.0
@@ -105,7 +111,7 @@ func key(p: Vector2) -> String:
 		k = String(LOWS.get(k, k))
 	if not k in ORDER:
 		k = home
-	if d > REACH + _nz.get_noise_2dv(p * 1.3) * 5.0:
+	if d > maxf(1.1, REACH + _nz.get_noise_2dv(p * 1.3) * 5.0):  # 적어도 한 칸은 가장자리 땅 그대로 — 0 밑으로 내려가면 맵 끝에서 일자로 갈렸다
 		k = patch if _nx.get_noise_2dv(p + Vector2(300, 90)) > 0.32 else home
 	return k
 
@@ -138,6 +144,19 @@ func build(w: int, keep: Callable) -> void:
 				var p := Vector2(o) + Vector2(i, j) / float(RES)
 				hs[j * nx + i] = height(p)
 				ks[j * nx + i] = ORDER.find(key(p))
+	# 꼭짓점 법선: 조각마다 따로 주면 반 칸짜리 네모 명암이 보였다(2027-01-02) — 이웃 높이로 이어지게
+	var ns: Array[Vector3] = []
+	ns.resize(nx * ny)
+	for j in ny:
+		for i in nx:
+			var q := j * nx + i
+			if ks[q] < 0:
+				continue
+			var x0 := q - 1 if i > 0 and ks[q - 1] >= 0 else q
+			var x1 := q + 1 if i < nx - 1 and ks[q + 1] >= 0 else q
+			var z0 := q - nx if j > 0 and ks[q - nx] >= 0 else q
+			var z1 := q + nx if j < ny - 1 and ks[q + nx] >= 0 else q
+			ns[q] = Vector3((hs[x0] - hs[x1]) * RES / maxf(x1 - x0, 1.0), 1.0, (hs[z0] - hs[z1]) * RES / maxf((z1 - z0) / float(nx), 1.0)).normalized()
 	var tools := {}
 	for j in ny - 1:
 		for i in nx - 1:
@@ -152,14 +171,15 @@ func build(w: int, keep: Callable) -> void:
 				ps.append(Vector3(p2.x, hs[q], p2.y))
 				var k: float = MapView3D._surround_fade(p2, Rect2(r), w)
 				cs.append(Color(k, k, k))
-			var steep := maxf(absf(hs[id[0]] - hs[id[3]]), absf(hs[id[1]] - hs[id[2]])) > 0.9 or maxf(absf(hs[id[0]] - hs[id[1]]), absf(hs[id[3]] - hs[id[2]])) > 1.2
+			# 아주 가파른 곳만 바위(전 0.9·1.2는 비탈 여기저기 네모난 바위 조각이 박혔다)
+			var steep := maxf(absf(hs[id[0]] - hs[id[3]]), absf(hs[id[1]] - hs[id[2]])) > STEEP or maxf(absf(hs[id[0]] - hs[id[1]]), absf(hs[id[3]] - hs[id[2]])) > STEEP
 			var kinds := {}
 			for q: int in id:
 				kinds[ks[q]] = true
 			var list := kinds.keys()
 			list.sort()
 			var base := String(ORDER[list[0]])
-			_quad(tools, "rock" if steep and base != "snow" else Blend.mat_key(base), ps, cs)
+			_quad(tools, "rock" if steep and base != "snow" else Blend.mat_key(base), ps, cs, [ns[id[0]], ns[id[1]], ns[id[2]], ns[id[3]]])
 			if steep:
 				continue
 			for n in range(1, list.size()):
@@ -169,7 +189,7 @@ func build(w: int, keep: Callable) -> void:
 				for v in 4:
 					q2.append(ps[v] + Vector3(0, up, 0))
 					c2.append(Color(cs[v], Blend.enc(_dist(ks, id[v], nx, int(list[n])))))
-				_quad(tools, String(ORDER[list[n]]) + "_blend", q2, c2)
+				_quad(tools, String(ORDER[list[n]]) + "_blend", q2, c2, [ns[id[0]], ns[id[1]], ns[id[2]], ns[id[3]]])
 	for k: String in tools:
 		if not mv._mats.has("rt_" + k):
 			continue
@@ -194,17 +214,15 @@ func _dist(ks: PackedInt32Array, q: int, nx: int, k: int) -> float:
 	return (s / maxf(n, 1.0) - 0.5) * 1.3
 
 
-func _quad(tools: Dictionary, k: String, p: Array[Vector3], c: Array[Color]) -> void:
+func _quad(tools: Dictionary, k: String, p: Array[Vector3], c: Array[Color], n4: Array) -> void:
 	if not tools.has(k):
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
 		tools[k] = st
 	var s: SurfaceTool = tools[k]
-	var nrm := (p[3] - p[0]).cross(p[1] - p[0]).normalized()
-	if k != "rock":
-		nrm = Vector3.UP.lerp(nrm, 0.4).normalized()
+	var lie := 1.0 if k == "rock" else 0.4  # 땅은 조금 눕혀 비탈이 검게 뭉치지 않게
 	for v: int in [0, 1, 2, 0, 2, 3]:
-		s.set_normal(nrm)
+		s.set_normal(Vector3.UP.lerp(n4[v], lie).normalized())
 		s.set_color(c[v])
 		s.set_uv(Vector2(41, 0))
 		s.add_vertex(p[v])

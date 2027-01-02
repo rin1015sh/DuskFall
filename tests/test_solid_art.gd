@@ -224,7 +224,8 @@ func test_every_solid_material_sits_on_the_dot_grid() -> void:
 		assert_true(SolidProps.mat(k).shader.code.contains("snap_mine"), k + " 도트 맞춤")
 	for k: String in ["m", "food"]:
 		assert_eq(SolidProps.mat(k).get_shader_parameter("grain"), 0.0, k + " 도트마다 다른 밝기 없음")
-	assert_true(SolidProps.mat("m").shader.code.contains("FRAGCOORD.xy / dot_px"), "비침 점묘도 도트 단위")
+	for k: String in ["m", "food"]:  # 바랜 물건은 구멍(점묘)이 아니라 색으로 — 물방울무늬·외톨이 도트가 됐다(2027-01-02)
+		assert_true(not SolidProps.mat(k).shader.code.contains("BAYER") and SolidProps.mat(k).shader.code.contains("WORN"), k + " 바램은 색으로")
 
 
 ## 해는 왼쪽 위: 가구의 왼쪽 면이 오른쪽 면보다 밝다(INK_STYLE 6)

@@ -7,8 +7,7 @@ render_mode unshaded, cull_front, depth_draw_never;
 
 uniform float width = 0.034;
 uniform vec3 ink = vec3(0.012, 0.009, 0.012);
-uniform float fade = 1.0;
-const float BAYER[16] = {0.03, 0.53, 0.16, 0.66, 0.78, 0.28, 0.91, 0.41, 0.22, 0.72, 0.09, 0.59, 0.97, 0.47, 0.84, 0.34};
+uniform float fade = 1.0;  // 바랜 물건은 먹선도 옅게(mover.gdshader와 같은 값)
 varying vec3 wpos;
 
 void vertex() {
@@ -22,12 +21,6 @@ void fragment() {
 	if (view_clipped(wpos, CAMERA_VISIBLE_LAYERS)) {
 		discard;
 	}
-	if (fade < 1.0) {
-		ivec2 px = ivec2(FRAGCOORD.xy) % 4;
-		if (BAYER[px.y * 4 + px.x] > fade) {
-			discard;
-		}
-	}
-	ALBEDO = ink;
+	ALBEDO = mix(vec3(0.2, 0.2, 0.2), ink, smoothstep(0.3, 1.0, fade));
 	ALPHA = 1.0;
 }

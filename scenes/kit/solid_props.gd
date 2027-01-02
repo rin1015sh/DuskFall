@@ -66,7 +66,6 @@ static func snapped_shader(src: Shader) -> Shader:
 		s.code = src.code.replace("void vertex() {", "#include \"res://scenes/battle/dot_snap.gdshaderinc\"\nvarying flat int snap_id;\n\nvoid vertex() {") \
 			.replace("// SNAP_V", "snap_id = %s;\n\tvec4 vp = MODELVIEW_MATRIX * vec4(VERTEX, 1.0);\n\tvp.z -= %s;\n\tPOSITION = snap_pos(PROJECTION_MATRIX * vp, INSTANCE_ID, VIEWPORT_SIZE, %s);" % ["INSTANCE_ID / 4" if src == INK else "INSTANCE_ID", INK_BACK if src == INK else 0.0, line]) \
 			.replace("// SNAP_F", "if (!snap_mine(FRAGCOORD.xy, snap_id)) {\n\t\tdiscard;\n\t}") \
-			.replace("ivec2(FRAGCOORD.xy) % 4", "ivec2(FRAGCOORD.xy / dot_px) % 4") \
 			.replace("abs(dFdx(VERTEX.x))", "abs(dFdx(VERTEX.x)) * dot_px") \
 			.replace("cull_front", "cull_disabled").replace("VERTEX += NORMAL * width;", "")
 		_sh[src] = s

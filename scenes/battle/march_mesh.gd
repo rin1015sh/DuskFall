@@ -72,7 +72,7 @@ func curtain(d: Dictionary) -> void:
 		var z := (t - 0.5) * ln
 		var w := z0 + z
 		return Vector3(sin(w * 0.13) * 1.7 + sin(w * 0.31 + 1.3) * 1.0 + (sin(t * TAU * 2.0) * fold + sin(t * TAU * 5.0) * fold * 0.4) * (0.6 + 0.4 * sin(w * 0.21)), 0, z)
-	var steps := [[0.0, 0.5], [0.12, 0.62], [0.35, 0.42], [0.65, 0.2], [1.0, 0.0]]
+	var steps := [[0.0, 0.0], [0.07, 0.34], [0.16, 0.6], [0.35, 0.42], [0.65, 0.2], [1.0, 0.0]]  # 밑변은 0에서 — 0.5로 시작하면 땅에 곧은 금이 보였다
 	for i in n:
 		var a: Vector3 = at.call(float(i) / n)
 		var b: Vector3 = at.call(float(i + 1) / n)

@@ -60,6 +60,8 @@ uniform int lamp_n = 0;
 uniform vec4 mist = vec4(0.0);
 uniform vec3 mist_col = vec3(0.62, 0.72, 0.76);
 uniform float haze = 0.0;
+// 밝은 맵의 방 안(지붕 덮인 칸, 2027-01-02 L3): 등불이 안 닿는 구석을 가라앉혀 빛 웅덩이가 보이게. 칸 밝기 규칙(light_grid)은 그대로다
+uniform vec3 room_shade = vec3(0.76, 0.75, 0.8);
 uniform float roof_lv = 1.0;  // 바깥 빛 단계(맵 기본 — 지붕 면이 쓴다)
 uniform float normal_k = 1.0;  // 면 방향 빛 세기(0 = 끔, 비교 --normal_light=0)
 // 빛 2단계(2026-12-12): 맞닿은 그림자(ao_k — 벽 밑·발밑·소품 밑 접지 어둠), 반사광(bounce_k — 빛 받은 바닥이 옆 벽·인형을 비춤)
@@ -215,6 +217,7 @@ void fragment() {
 		vec3 inf = texture(info_tex, uv).rgb;
 		float lv_s = inf.r;
 		bool on_roof = false;
+		float room = 0.0;  // 방 안이고 바탕이 밝은 만큼
 		if (texture(flat_tex, uv).r < 0.5) {
 			float roof_y = inf.g * 32.0;
 			inf = texture(info_tex, (ragged(p) - l_origin) / l_size).rgb;
@@ -226,6 +229,9 @@ void fragment() {
 			if (on_roof) {
 				lv_s = roof_lv;
 				inf.b = roof_lv;
+			} else if (roof_y > 0.05) {
+				room = clamp(inf.b, 0.0, 1.0);
+				inf.b *= 0.5;  // 방 안 등불은 한낮에도 반은 산다
 			}
 		}
 		bool dim = texture(dim_tex, uv).r > 0.5;  // 이 둘레에는 광원 빛이 없다
@@ -263,6 +269,7 @@ void fragment() {
 			}
 			float sh = smoothstep(0.36, 0.64, sg);  // 그림자 가장자리(2026-12-22: 0.15~0.85는 반 칸 넘게 번져 흐려 보였다)
 			outc = tint * mix(shade, vec3(1.0), sh);
+			outc *= mix(vec3(1.0), room_shade, room * (1.0 - smoothstep(0.05, 0.5, i)));
 			// 광원을 등진 면은 어둡게 — 광원 빛이 닿는 곳만(기본 빛이 밝은 맵에선 약하게)
 			outc *= mix(1.0, dmul, dk * smoothstep(0.02, 0.25, i) * (1.0 - 0.7 * inf.b));
 			if (i > 0.005) {  // 등불 색은 재질에 곱해 물들인다(2026-12-28) — 더하기만 하면 그림이 하얗게 날아가 형태가 사라졌다
